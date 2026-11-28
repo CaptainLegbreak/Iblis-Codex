@@ -116,7 +116,7 @@ void __fastcall DFLOOR_UpdateFloorView(D2ViewStrc* pView)
         unsigned int nLeft = nCount;
         while (nLeft--)
         {
-            for (D2LightNodeStrc* pNode = pCell->pLightList; pNode; pNode = pNode->pNext)
+            for (D2LightNodeStrc* pNode = pCell->pRoofList; pNode; pNode = pNode->pNext)
             {
                 D2LightObjStrc* pObj = pNode->pObj;
                 const unsigned int dwFlags = pObj->dwFlags;
