@@ -624,7 +624,6 @@ enum D2C_CA2Constants
     LEVEL_8 = 8,
     LEVEL_107 = 107,
     LEVEL_108 = 108,
-    MODE_2 = 2,
     VK_MENU = 0x12,
     VK_F4 = 0x73,
     NUM_HOTKEYS = 114,
@@ -3029,29 +3028,6 @@ void __fastcall SCMD_SetMonsterClientFlags(D2UnitStrc* pUnit, unsigned short nFl
         else
         {
             pUnit->pMonsterData->nClientFlags &= ~nFlags;
-        }
-    }
-}
-
-// 0x00463C00
-void __fastcall SCMD_HandleMonsterModeChange(D2UnitStrc* pUnit, unsigned char nOldMode, unsigned char nNewMode)
-{
-    int nOld = nOldMode;
-    int nNew = nNewMode;
-    if (pUnit && pUnit->dwUnitType == UNIT_MONSTER && nOld != nNew)
-    {
-        D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pUnit);
-        if (pRoom)
-        {
-            if (nNew == MODE_2)
-            {
-                DUNGEON_IncreaseAlliedCountOfRoom(pRoom);
-            }
-            else if (nOld == MODE_2)
-            {
-                DUNGEON_DecreaseAlliedCountOfRoom(pRoom);
-            }
-            D2Common_10214(pUnit);
         }
     }
 }

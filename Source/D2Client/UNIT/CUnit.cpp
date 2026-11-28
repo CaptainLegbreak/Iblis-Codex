@@ -613,6 +613,17 @@ static inline D2MonStatsTxt* MONSTATS_GetRecordInline(int nMonsterId)
     return 0;
 }
 
+// 0x00463830
+int __fastcall PLAYER_GetBaseIdFromMonsterId(int nMonsterId)
+{
+    D2MonStatsTxt* pMonStatsTxtRecord = MONSTATS_GetRecordInline(nMonsterId);
+    if (pMonStatsTxtRecord)
+    {
+        return pMonStatsTxtRecord->nBaseId;
+    }
+    return nMonsterId;
+}
+
 static inline int MONSTATS_GetBaseIdInline(int nClassId)
 {
     D2MonStatsTxt* pMonStatsTxtRecord = MONSTATS_GetRecordInline(nClassId);
@@ -845,6 +856,31 @@ static void __stdcall SCMD_PlaceUnitInRoom(D2UnitStrc* pUnit, D2ActiveRoomStrc* 
 void __stdcall sub_G05_Emit_00463BC0(D2UnitStrc* pUnit, D2ActiveRoomStrc* pRoom, int nX, int nY)
 {
     SCMD_PlaceUnitInRoom(pUnit, pRoom, nX, nY);
+}
+
+void __stdcall DUNGEON_IncreaseAlliedCountOfRoom(D2ActiveRoomStrc* pRoom); // 0x00619EE0
+
+// 0x00463C00
+void __fastcall SCMD_HandleMonsterModeChange(D2UnitStrc* pUnit, unsigned char nOldMode, unsigned char nNewMode)
+{
+    int nOld = nOldMode;
+    int nNew = nNewMode;
+    if (pUnit && pUnit->dwUnitType == UNIT_MONSTER && nOld != nNew)
+    {
+        D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pUnit);
+        if (pRoom)
+        {
+            if (nNew == MONMODE_WALK)
+            {
+                DUNGEON_IncreaseAlliedCountOfRoom(pRoom);
+            }
+            else if (nOld == MONMODE_WALK)
+            {
+                DUNGEON_DecreaseAlliedCountOfRoom(pRoom);
+            }
+            D2Common_10214(pUnit);
+        }
+    }
 }
 
 // 0x00463C60
