@@ -191,27 +191,6 @@ void* __cdecl UI_GetFocusCel(); // 0x00453AB0
 
 int gnSelectionFrame; // 0x007C0E50
 
-struct Obj004B8580 {
-    unsigned int dwUnknown00;
-    unsigned int dwUnknown04;
-    unsigned int dwUnknown08;
-    unsigned int dwUnknown0C;
-    unsigned int f_10;
-    unsigned int dwUnknown14;
-    unsigned int dwUnknown18;
-    unsigned int dwUnknown1C;
-    unsigned int dwUnknown20;
-    unsigned int dwUnknown24;
-    unsigned int dwUnknown28;
-    unsigned int dwUnknown2C;
-    unsigned int dwUnknown30;
-    unsigned int dwUnknown34;
-    unsigned int dwUnknown38;
-    unsigned int dwUnknown3C;
-    unsigned int dwUnknown40;
-    int nValue44;
-};
-
 int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
 
 Unicode* __fastcall sub_00526790(Unicode* pDest, const Unicode* pSource, int nCount); // 0x00526790
@@ -1075,9 +1054,9 @@ void __fastcall DIALOG_LayoutDialog(D2ClientDialogStrc* pDialog)
 }
 
 // 0x004B8580
-extern "C" __declspec(dllexport) int __fastcall sub_004B8580(Obj004B8580* pObj) {
-    if (pObj) {
-        return pObj->nValue44;
+int __fastcall sub_004B8580(D2ClientDialogStrc* pDialog) {
+    if (pDialog) {
+        return pDialog->nHover;
     }
     return -1;
 }
