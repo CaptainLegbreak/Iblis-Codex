@@ -35611,6 +35611,11 @@
      "name": "?BNDOWNLOAD_HandleRequiredWork@@YIHPBXI@Z"
     },
     {
+     "va": "0x00521B00",
+     "length": 56,
+     "name": "BNSEND_DispatchPacket"
+    },
+    {
      "va": "0x00521B40",
      "length": 10,
      "name": "?BNDOWNLOAD_GetTime@@YAJPAJ@Z"
@@ -36298,12 +36303,13 @@
      "va": "0x00520650",
      "length": 6,
      "name": "sub_00520650_GetInfoText"
-    },
-    {
-     "va": "0x00521B00",
-     "length": 56,
-     "name": "BNSEND_DispatchPacket"
-    },
+    }
+   ]
+  },
+  {
+   "file": "Source/D2BNClient/Unknown_00521BF0.cpp",
+   "rank": 0,
+   "functions": [
     {
      "va": "0x00521BF0",
      "length": 449,
