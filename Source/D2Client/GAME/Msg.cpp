@@ -405,7 +405,7 @@ void __fastcall MSG_SendPvpCommand(int nCommand, int nUnitId, int bSet)
 }
 
 // 0x00478780
-void __fastcall MSG_SendPartyCommand(unsigned char nCommand, int nUnitId)
+void __fastcall MSG_SendPartyCommand(int nCommand, int nUnitId)
 {
     D2PacketParty6Strc tPacket;
     memset(&tPacket, 0, sizeof(tPacket));
