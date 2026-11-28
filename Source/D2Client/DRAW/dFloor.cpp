@@ -1,5 +1,6 @@
 #include "FogApi.h"
 #include "D2GfxApi.h"
+#include "D2ClientView.h"
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(void);
 
 extern "C" const char gszEmptyAssertText;                                                                   // 0x006CC837
@@ -14,14 +15,6 @@ struct D2GridCellStrc
     unsigned char nBlue;
     int nX;
     int nY;
-};
-
-struct D2GridRectStrc
-{
-    int nLeft;
-    int nTop;
-    int nRight;
-    int nBottom;
 };
 
 struct D2GridInfoStrc
@@ -53,25 +46,6 @@ struct D2LightNodeStrc
     int nY;
     D2LightObjStrc* pObj;
     D2LightNodeStrc* pNext;
-};
-
-struct D2LightCellStrc
-{
-    char pad0x00[0x1C];
-    D2LightNodeStrc* pHead;
-    int unk0x20;
-};
-
-struct D2ViewStrc
-{
-    char pad0x00[0x14];
-    D2GridRectStrc tRect;
-    int nOffX;
-    int nOffY;
-    char pad0x2C[0xEAA8 - 0x2C];
-    D2LightCellStrc* pCells;
-    int unk0xEAAC;
-    int nSize;
 };
 
 extern void* gpGlobal_007A0634;                                                                             // 0x007A0634
@@ -128,9 +102,9 @@ void __fastcall DFLOOR_UpdateFloorView(D2ViewStrc* pView)
     const int nDetail = DLIGHTMAP_GetRenderMode();
     const int bPerspective = D2GFX_CheckPerspective();
     const int nCorners = D2GFX_CheckLowQuality();
-    const int nOffX = 0x50 - pView->nOffX;
-    const int nOffY = -0x50 - pView->nOffY;
-    const unsigned int nCount = pView->nSize * pView->nSize;
+    const int nOffX = 0x50 - pView->nPosX;
+    const int nOffY = -0x50 - pView->nPosY;
+    const unsigned int nCount = pView->tGrid.nSize * pView->tGrid.nSize;
     const int nMode = UI_GetPanelSlideMode();
     D2GridCellStrc tLarge[8 * 8];
     D2GridCellStrc tSmall[6 * 6];
@@ -138,11 +112,11 @@ void __fastcall DFLOOR_UpdateFloorView(D2ViewStrc* pView)
     for (unsigned int nLayer = 1; nLayer <= 4; ++nLayer)
     {
         const unsigned int nMask = nLayer << 14;
-        D2LightCellStrc* pCell = pView->pCells;
+        D2ViewCellStrc* pCell = pView->tGrid.pCells;
         unsigned int nLeft = nCount;
         while (nLeft--)
         {
-            for (D2LightNodeStrc* pNode = pCell->pHead; pNode; pNode = pNode->pNext)
+            for (D2LightNodeStrc* pNode = pCell->pRoofList; pNode; pNode = pNode->pNext)
             {
                 D2LightObjStrc* pObj = pNode->pObj;
                 const unsigned int dwFlags = pObj->dwFlags;
@@ -192,9 +166,9 @@ void __fastcall DFLOOR_UpdateFloorView(D2ViewStrc* pView)
                 D2GridInfoStrc* pInfo = pObj->pInfo;
                 const int nX = pObj->nX + nOffX;
                 const int nY = pObj->nY - pInfo->wZ + nOffY;
-                D2GridRectStrc* ptRect = &pView->tRect;
+                tagRECT* ptRect = &pView->tClipRect;
                 D2_ASSERT(ptRect, 0x76);
-                if (nX < ptRect->nLeft || nX >= ptRect->nRight || nY < ptRect->nTop || nY >= ptRect->nBottom)
+                if (nX < ptRect->left || nX >= ptRect->right || nY < ptRect->top || nY >= ptRect->bottom)
                 {
                     continue;
                 }

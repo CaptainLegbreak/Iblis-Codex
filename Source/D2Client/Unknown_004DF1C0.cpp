@@ -20,6 +20,7 @@
 #include "D2CommonApi2.h"
 #include "D2GfxApi.h"
 #include "D2WardenRC4.h"
+#include "D2ClientView.h"
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
 
@@ -44,29 +45,6 @@ struct D2UnitLightNodeStrc
     int nY;
     D2CellPosStrc* pPos;
     D2UnitLightNodeStrc* pNext;
-};
-
-struct D2TileLightEntryStrc
-{
-    int unk0x00[5];
-    D2TileLightNodeStrc* pFadeList;
-    D2UnitLightNodeStrc* pUnitList;
-    int unk0x1C;
-    D2TileLightNodeStrc* pList;
-};
-
-struct D2TileLightCtxStrc
-{
-    int unk0x00;
-    int nX;
-    int nY;
-    int unk0x0C[6];
-    int f_24;
-    int f_28;
-    char unk0x2C[0xEAA8 - 0x2C];
-    D2TileLightEntryStrc* pEntries;
-    int unk0xEAAC;
-    unsigned int nSize;
 };
 
 extern D2LightOffsetsStrc gaLightOffsetsA[]; // 0x0072ABC8
@@ -165,13 +143,13 @@ static D2LightOffsetsStrc* __stdcall WALL2_GetLightOffsets(D2TileLibraryEntryStr
 }
 
 // 0x004DF1C0
-void __fastcall sub_004DF1C0_UpdateFadingTileLights(D2TileLightCtxStrc* pCtx)
+void __fastcall sub_004DF1C0_UpdateFadingTileLights(D2ViewStrc* pCtx)
 {
-    int nCount = pCtx->nSize * pCtx->nSize;
-    D2TileLightEntryStrc* pEntry = pCtx->pEntries;
+    int nCount = pCtx->tGrid.nSize * pCtx->tGrid.nSize;
+    D2ViewCellStrc* pEntry = pCtx->tGrid.pCells;
     while (nCount--)
     {
-        if (pEntry->pFadeList)
+        if (pEntry->pWallList)
         {
 // build: symbol ?UI_GetPanelSlideMode@* 0x0045AE90
             const int nScreenPanels = UI_GetPanelSlideMode();
@@ -179,7 +157,7 @@ void __fastcall sub_004DF1C0_UpdateFadingTileLights(D2TileLightCtxStrc* pCtx)
             const int nLightDetail = DLIGHTMAP_GetRenderMode();
             const unsigned int nTick = GetTickCount();
             const int bFade = nLightDetail >= 4;
-            for (D2TileLightNodeStrc* pNode = pEntry->pFadeList; pNode; pNode = pNode->pNext)
+            for (D2TileLightNodeStrc* pNode = pEntry->pWallList; pNode; pNode = pNode->pNext)
             {
                 D2DrlgTileDataStrc* pTileData = pNode->pTileData;
                 D2_ASSERT(pTileData->nTileType != 15, 0xF9);
@@ -249,8 +227,8 @@ void __fastcall sub_004DF1C0_UpdateFadingTileLights(D2TileLightCtxStrc* pCtx)
                 }
                 else
                 {
-                    nX = pCtx->nX - pCtx->f_24 + pTileData->nWidth;
-                    nY = pTileData->nHeight - pCtx->f_28 + pCtx->nY;
+                    nX = pCtx->tViewRect.left - pCtx->nPosX + pTileData->nWidth;
+                    nY = pTileData->nHeight - pCtx->nPosY + pCtx->tViewRect.top;
                 }
 
                 int bDrawn;
