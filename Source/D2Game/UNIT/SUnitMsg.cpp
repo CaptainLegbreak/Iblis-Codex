@@ -567,18 +567,7 @@ void __fastcall SUNITMSG_QueueItemSkillOnUnit(D2UnitStrc* pUnit, int nSkillId, u
     pMsg->p99.dwUnitGUID = nUnitGUID;
     pMsg->p99.nParam = nSkillParam;
 
-    if (!pUnit->pMsgFirst)
-    {
-        pUnit->pMsgFirst = pMsg;
-    }
-
-    if (pUnit->pMsgLast)
-    {
-        pUnit->pMsgLast->pNext = pMsg;
-    }
-
-    pUnit->pMsgLast = pMsg;
-    UNITROOM_RefreshUnit(pUnit);
+    SUNITMSG_AppendUnitMessage(pUnit, pMsg);
 }
 
 // 0x00571840
@@ -1025,10 +1014,4 @@ void __fastcall SUNITMSG_SendQueuedMessages(D2UnitStrc* pUnit, D2ClientStrc* pCl
         }
     }
 }
-
-void __fastcall sub_M120_Emit_00571790(D2UnitStrc* pUnit, D2UnitPacketListStrc* pMsg)
-{
-    SUNITMSG_AppendUnitMessage(pUnit, pMsg);
-}
-
 
