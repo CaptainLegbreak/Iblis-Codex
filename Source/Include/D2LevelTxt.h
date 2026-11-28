@@ -118,12 +118,12 @@ struct D2UniqueItemsTxt
     short wId; // 0x00
     char szName[32]; // 0x02
     unsigned short wTblIndex; // 0x22
-    int nVersion; // 0x24
+    unsigned short nVersion; // 0x24
+    unsigned short pad0x26; // 0x26
     unsigned int dwCode; // 0x28
     unsigned char nUniqueItemFlags[4]; // 0x2C
     int nRarity; // 0x30
-    unsigned char nLevel; // 0x34
-    unsigned char pad0x35; // 0x35
+    short nLevel; // 0x34
     unsigned short wLvlReq; // 0x36
     char nChrTransform; // 0x38
     char nInvTransform; // 0x39
