@@ -820,7 +820,7 @@ void __fastcall WALL2_FreeViewCells(D2ViewStrc* pView); // 0x004DCF30
 void __fastcall DFLOOR_UpdateFloorView(D2ViewStrc* pView); // 0x004DEA70
 void __fastcall WALL2_UpdateView(void* pArg); // 0x004DED10
 void __cdecl WALL2_UpdateRoomColor(); // 0x004DED20
-void __fastcall sub_004DF480_UpdateAllTileLights(D2TileLightCtxStrc* pCtx); // 0x004DF480
+void __fastcall sub_004DF480_UpdateAllTileLights(D2ViewStrc* pView); // 0x004DF480
 void __cdecl sub_004DF800_StopAllSlots(); // 0x004DF800
 void __cdecl sub_004DF890_ReleaseFinishedSlots(); // 0x004DF890
 int __cdecl sub_004DF940_IsPositionalSoundEnabled(); // 0x004DF940

@@ -8,28 +8,9 @@
 #include "D2ClientSound.h"
 #include "D2ClientTileLight.h"
 #include "D2GfxApi.h"
+#include "D2ClientView.h"
 
 
-
-struct D2TileLightEntryStrc
-{
-    int unk0x00[8];
-    D2TileLightNodeStrc* pList;
-};
-
-struct D2TileLightCtxStrc
-{
-    int unk0x00;
-    int nX;
-    int nY;
-    int unk0x0C[6];
-    int f_24;
-    int f_28;
-    char unk0x2C[0xEAA8 - 0x2C];
-    D2TileLightEntryStrc* pEntries;
-    int unk0xEAAC;
-    unsigned int nSize;
-};
 
 extern D2LightOffsetsStrc gaLightOffsetsA[]; // 0x0072ABC8
 
@@ -51,7 +32,7 @@ static D2LightOffsetsStrc* __stdcall sub_004DEDB0_GetLightOffsets(D2TileLibraryE
 }
 
 // 0x004DEDF0
-static void __stdcall sub_004DEDF0_UpdateTileLights(D2TileLightEntryStrc* pEntry, D2TileLightCtxStrc* pCtx)
+static void __stdcall sub_004DEDF0_UpdateTileLights(D2ViewCellStrc* pEntry, D2ViewStrc* pCtx)
 {
     if (!pEntry->pList)
         return;
@@ -99,8 +80,8 @@ static void __stdcall sub_004DEDF0_UpdateTileLights(D2TileLightEntryStrc* pEntry
         }
         else
         {
-            nX = pCtx->nX - pCtx->f_24 + pTileData->nWidth;
-            nY = pTileData->nHeight - pCtx->f_28 + pCtx->nY;
+            nX = pCtx->tViewRect.left - pCtx->nPosX + pTileData->nWidth;
+            nY = pTileData->nHeight - pCtx->nPosY + pCtx->tViewRect.top;
         }
 
         int bDrawn;
@@ -115,10 +96,10 @@ static void __stdcall sub_004DEDF0_UpdateTileLights(D2TileLightEntryStrc* pEntry
 }
 
 // 0x004DF480
-void __fastcall sub_004DF480_UpdateAllTileLights(D2TileLightCtxStrc* pCtx)
+void __fastcall sub_004DF480_UpdateAllTileLights(D2ViewStrc* pCtx)
 {
     int nCount = pCtx->nSize * pCtx->nSize;
-    D2TileLightEntryStrc* pEntry = pCtx->pEntries;
+    D2ViewCellStrc* pEntry = pCtx->pCells;
     while (nCount--)
     {
         sub_004DEDF0_UpdateTileLights(pEntry, pCtx);
