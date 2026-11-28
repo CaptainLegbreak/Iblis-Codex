@@ -17086,26 +17086,6 @@
    ]
   },
   {
-   "file": "Source/D2Client/Unknown_00463720.cpp",
-   "rank": 0,
-   "functions": [
-    {
-     "va": "0x00463720",
-     "length": 22,
-     "name": "?ITEMS_CheckUnitFlagEx@@YIHPAUD2UnitStrc@@I@Z"
-    },
-    {
-     "va": "0x00463740",
-     "length": 170
-    },
-    {
-     "va": "0x00463810",
-     "length": 23,
-     "name": "?sub_00463810_GetMonsterName@@YIPBUUnicode@@PAUD2UnitStrc@@@Z"
-    }
-   ]
-  },
-  {
    "file": "Source/D2Client/Unknown_00463BC0.cpp",
    "rank": 0,
    "functions": [
@@ -17121,9 +17101,23 @@
    "rank": 0,
    "functions": [
     {
+     "va": "0x00463720",
+     "length": 22,
+     "name": "?ITEMS_CheckUnitFlagEx@@YIHPAUD2UnitStrc@@I@Z"
+    },
+    {
+     "va": "0x00463740",
+     "length": 170
+    },
+    {
      "va": "0x004637F0",
      "length": 23,
      "name": "?CUNIT_GetMonsterComponents@@YIPAEPAUD2UnitStrc@@@Z"
+    },
+    {
+     "va": "0x00463810",
+     "length": 23,
+     "name": "?sub_00463810_GetMonsterName@@YIPBUUnicode@@PAUD2UnitStrc@@@Z"
     },
     {
      "va": "0x00463860",
