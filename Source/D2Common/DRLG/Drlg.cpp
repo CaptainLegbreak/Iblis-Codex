@@ -101,11 +101,11 @@ extern "C" void __fastcall DRLGROOM_FreeRoomEx(D2DrlgRoomStrc*); // 0x0066C100
 
 extern "C" void __fastcall DRLGPRESET_FreeDrlgMap(void*, D2DrlgMapStrc*); // 0x006683D0
 
-extern "C" void __fastcall DRLGOUTDOORS_FreeOutdoorInfo(D2DrlgLevelStrc*, int); // 0x006754C0
+void __fastcall DRLGOUTDOORS_FreeOutdoorInfo(D2DrlgLevelStrc*, int); // 0x006754C0
 
-extern "C" void __fastcall DRLGPRESET_ResetDrlgMap(D2DrlgLevelStrc*, int); // 0x006674D0
+void __fastcall DRLGPRESET_ResetDrlgMap(D2DrlgLevelStrc*, int); // 0x006674D0
 
-extern "C" void __fastcall DRLGMAZE_ResetMazeRecord(D2DrlgLevelStrc*, int); // 0x00673FE0
+void __fastcall DRLGMAZE_ResetMazeRecord(D2DrlgLevelStrc*, int); // 0x00673FE0
 
 extern "C" int __stdcall DRLG_FreeInactiveVisRoomTiles(D2DrlgLevelStrc*); // 0x00643060
 
