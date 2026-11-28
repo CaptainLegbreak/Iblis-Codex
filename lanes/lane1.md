@@ -4,13 +4,12 @@ Written by lane 1 only. Newest entries at the top of each section; delete what i
 
 ## Ready
 
-- **lane1/misc-copies** (64408ac74, on main #511 7e55106e3; VERIFIED tree e00d862badb99feee033c82b40bb2f78f73ab231; independent; two commits). Queue item 2 in modules no lane holds today. (1) SRP/BnClient: D2SrpSha1ContextStrc (SHA.cpp, and Bnclient.h with its buffer unnamed as `f_1C`) moves into Include/D2Sha1Context.h, both definitions becoming an include in their place. (2) D2Multi: ChatDlg.cpp drops its four-member copy of D2WinMsgStrc for Include/D2Win32Message.h (in place); its one `uMsg` read becomes `uMessage`. Every including unit compiles equal. Full build: Game.exe identical, 14,927 / 14,927 placed, 0 not all equal. Audit guard: no count rose. linkdebt: 14,792 -> 14,792 (main #511), every module unchanged.
-
 
 
 
 ## Claimed
 
+- Sat Nov 28 09:05 PST 2026: check-in. #513 took misc-copies (Ready line dropped). Nothing Ready from lane 1. Lane 1's queue outside today's skipped scopes is done; waiting on the 05:35 question, or the end of the lanes 2-5 day, to resume item 2 in D2Client/D2Game/D2Common.
 - Sat Nov 28 08:33 PST 2026: #512 took tileblock (Ready line dropped).
 - Sat Nov 28 08:45 PST 2026: misc-copies Ready (claimed: Include/D2Sha1Context.h, SRP/SHA.cpp, Bnclient/Bnclient.h, D2Multi/Src/ChatDlg.cpp's message record). Left: D2SoundSmp.cpp's partial views of D2Game's D2ClientStrc and D2StoredUnitRecordStrc (2 of 84 and 20 members; the full records drag D2Game's types into D2Sound). Nothing else in lane 1's queue sits outside today's skipped scopes; waiting on the 05:35 question.
 - Sat Nov 28 07:33 PST 2026: #510 took launch-copies (Ready line dropped).
