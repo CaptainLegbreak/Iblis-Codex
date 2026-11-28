@@ -41,10 +41,6 @@ struct D2AiCallback11ArgStrc;
 
 struct D2UbersAiCallbackArgStrc;
 
-struct Obj005DD220;
-
-struct Obj005DD230;
-
 struct D2MonStatsTxt;
 
 #include "D2GameFuncs.h"
@@ -110,19 +106,6 @@ struct D2UbersAiCallbackArgStrc
     int nDiabloSpawner;
     int nBaalMinions;
     int nDiabloMinions;
-};
-
-struct Obj005DD220
-{
-    unsigned int dwUnknown00;
-    unsigned int dwUnknown04;
-    unsigned short wFlags08;
-};
-
-struct Obj005DD230 {
-    unsigned int dwUnknown00;
-    unsigned int dwUnknown04;
-    unsigned short wFlags08;
 };
 
 extern D2DataTablesStrc* sgptDataTables; // 0x00744304
@@ -1294,18 +1277,25 @@ D2UnitStrc* __fastcall AIUTIL_TargetCallback_Ubers(D2GameStrc* pGame, D2UnitStrc
 }
 
 // 0x005DD220
-extern "C" __declspec(dllexport) int __fastcall AIUTIL_CheckAiControlFlag(Obj005DD220* pObj, unsigned short wMask) {
-    if (pObj->wFlags08 & wMask)
+int __fastcall AIUTIL_CheckAiControlFlag(D2AiControlStrc* pAiControl, unsigned short nFlag)
+{
+    if (pAiControl->nAiFlags & nFlag)
+    {
         return 1;
+    }
     return 0;
 }
 
 // 0x005DD230
-extern "C" __declspec(dllexport) void __fastcall AIUTIL_ToggleAiControlFlag(Obj005DD230* pObj, unsigned short wMask, int bSet) {
-    if (bSet) {
-        pObj->wFlags08 |= wMask;
-    } else {
-        pObj->wFlags08 &= ~wMask;
+void __fastcall AIUTIL_ToggleAiControlFlag(D2AiControlStrc* pAiControl, unsigned short nFlag, int bSet)
+{
+    if (bSet)
+    {
+        pAiControl->nAiFlags |= nFlag;
+    }
+    else
+    {
+        pAiControl->nAiFlags &= ~nFlag;
     }
 }
 
@@ -1756,7 +1746,7 @@ D2UnitStrc* __fastcall AIUTIL_FindAiTarget(D2GameStrc* pGame, D2UnitStrc* pUnit,
     int* pVision = 0;
     int nOldVisionToggle = 0;
     int bCheckCollision;
-    int bHadFlag = AIUTIL_CheckAiControlFlag((Obj005DD220*)pAiControl, 0x40);
+    int bHadFlag = AIUTIL_CheckAiControlFlag(pAiControl, 0x40);
     if (bHadFlag)
     {
         bCheckCollision = 1;
@@ -1765,7 +1755,7 @@ D2UnitStrc* __fastcall AIUTIL_FindAiTarget(D2GameStrc* pGame, D2UnitStrc* pUnit,
         bCheckCollision = 0;
     else
     {
-        bCheckCollision = !AIUTIL_CheckAiControlFlag((Obj005DD220*)pAiControl, 8);
+        bCheckCollision = !AIUTIL_CheckAiControlFlag(pAiControl, 8);
         const int nType = pUnit ? pUnit->dwUnitType : UNIT_INVALID;
         if (nType == UNIT_MONSTER)
         {
@@ -1778,7 +1768,7 @@ D2UnitStrc* __fastcall AIUTIL_FindAiTarget(D2GameStrc* pGame, D2UnitStrc* pUnit,
         }
     }
     if (bCheckCollision && bHadFlag)
-        AIUTIL_ToggleAiControlFlag((Obj005DD230*)pAiControl, 0x40, 0);
+        AIUTIL_ToggleAiControlFlag(pAiControl, 0x40, 0);
 
     D2UnitStrc* pTarget = 0;
     int nDistance;
