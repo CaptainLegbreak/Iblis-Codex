@@ -73,7 +73,92 @@ typedef int (__fastcall* QUESTUNITITERATE)(D2GameStrc* pGame, D2UnitStrc* pUnit,
 
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
 
-extern char gpAct3Q5NpcMessages[]; // 0x007408B8
+D2NPCMessageTableStrc gpAct3Q5NpcMessages[8] = { // 0x007408B8
+    {
+        {
+            { MONSTER_ORMUS, 594, 0, 1 }
+        },
+        1
+    },
+    {
+        {
+            { MONSTER_ALKOR, 595, 0, 2 },
+            { MONSTER_ORMUS, 597, 0, 2 },
+            { MONSTER_MESHIF2, 599, 0, 2 },
+            { MONSTER_ASHEARA, 601, 0, 2 },
+            { MONSTER_HRATLI, 603, 0, 2 },
+            { MONSTER_CAIN3, 605, 0, 2 },
+            { MONSTER_NATALYA, 607, 0, 2 }
+        },
+        7
+    },
+    {
+        {
+            { MONSTER_ALKOR, 596, 0, 2 },
+            { MONSTER_ORMUS, 598, 0, 2 },
+            { MONSTER_MESHIF2, 600, 0, 2 },
+            { MONSTER_ASHEARA, 602, 0, 2 },
+            { MONSTER_HRATLI, 604, 0, 2 },
+            { MONSTER_CAIN3, 606, 0, 2 },
+            { MONSTER_NATALYA, 608, 0, 2 }
+        },
+        7
+    },
+    {
+        {
+            { MONSTER_ALKOR, 609, 0, 2 },
+            { MONSTER_ORMUS, 611, 0, 2 },
+            { MONSTER_MESHIF2, 612, 0, 2 },
+            { MONSTER_ASHEARA, 614, 0, 2 },
+            { MONSTER_HRATLI, 616, 0, 2 },
+            { MONSTER_CAIN3, 618, 0, 2 },
+            { MONSTER_NATALYA, 619, 0, 2 }
+        },
+        7
+    },
+    {
+        {
+            { MONSTER_ALKOR, 610, 0, 2 },
+            { MONSTER_MESHIF2, 613, 0, 2 },
+            { MONSTER_ASHEARA, 615, 0, 2 },
+            { MONSTER_HRATLI, 617, 0, 2 },
+            { MONSTER_NATALYA, 620, 0, 2 }
+        },
+        5
+    },
+    {
+        {
+            { MONSTER_ALKOR, 621, 0, 2 },
+            { MONSTER_ORMUS, 622, 0, 2 },
+            { MONSTER_MESHIF2, 623, 0, 2 },
+            { MONSTER_ASHEARA, 624, 0, 2 },
+            { MONSTER_HRATLI, 625, 0, 2 },
+            { MONSTER_CAIN3, 626, 0, 1 },
+            { MONSTER_NATALYA, 627, 0, 2 }
+        },
+        7
+    },
+    {
+        {
+            { MONSTER_ALKOR, 621, 0, 2 },
+            { MONSTER_ORMUS, 622, 0, 2 },
+            { MONSTER_MESHIF2, 623, 0, 2 },
+            { MONSTER_ASHEARA, 624, 0, 2 },
+            { MONSTER_HRATLI, 625, 0, 2 },
+            { MONSTER_CAIN3, 626, 0, 2 },
+            { MONSTER_NATALYA, 627, 0, 2 }
+        },
+        7
+    },
+    {
+        {
+            { -1, 0, 0, 2 }
+        },
+        0
+    }
+};
+
+unsigned int gnA3Q5NpcActivateIndices[8] = { 0xFFFFFFFF, 0, 1, 2, 3, 4, 5, 6 }; // 0x00740ED8
 
 void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
 
@@ -249,8 +334,6 @@ int __fastcall ACT3Q5_UnitIterate_StatusCyclerEx(D2GameStrc* pGame, D2UnitStrc* 
 }
 
 struct D2ObjInitFnStrc;
-
-extern unsigned int gnA3Q5NpcActivateIndices[8]; // 0x00740ED8
 
 
 int __fastcall QUESTS_CheckPlayerGUID(D2QuestDataStrc* pQuest, int dwGUID); // 0x005452C0

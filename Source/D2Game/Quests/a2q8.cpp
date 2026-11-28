@@ -46,6 +46,21 @@ enum
 #define QFLAG_REWARDGRANTED 0
 
 
+D2NPCMessageTableStrc gpAct2Q8NpcMessages[2] = { // 0x0073BD58
+    {
+        {
+            { MONSTER_ACT2GUARD5, 303, 0, 1 }
+        },
+        1
+    },
+    {
+        {
+            { -1, 0, 0, 2 }
+        },
+        0
+    }
+};
+
 // 0x0059E3C0
 void __fastcall ACT2Q8_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg)
 {

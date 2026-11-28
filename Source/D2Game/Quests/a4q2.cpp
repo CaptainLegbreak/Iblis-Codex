@@ -93,7 +93,55 @@ int __fastcall ACT4Q2_UnitIterate_StatusCyclerEx(D2GameStrc*, D2UnitStrc*, void*
 
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
 
-extern int gpAct4Q2NpcMessages[]; // 0x0073DBB8
+D2NPCMessageTableStrc gpAct4Q2NpcMessages[7] = { // 0x0073DBB8
+    {
+        {
+            { MONSTER_TYRAEL2, 681, 0, 1 }
+        },
+        1
+    },
+    {
+        {
+            { MONSTER_TYRAEL2, 683, 0, 2 },
+            { MONSTER_CAIN4, 682, 0, 2 }
+        },
+        2
+    },
+    {
+        {
+            { MONSTER_TYRAEL2, 684, 0, 1 },
+            { MONSTER_CAIN4, 685, 0, 1 }
+        },
+        2
+    },
+    {
+        {
+            { MONSTER_TYRAEL2, 684, 0, 2 },
+            { MONSTER_CAIN4, 685, 0, 2 }
+        },
+        2
+    },
+    {
+        {
+            { MONSTER_TYRAEL2, 20000, 0, 1 },
+            { MONSTER_CAIN4, 20001, 0, 1 }
+        },
+        2
+    },
+    {
+        {
+            { MONSTER_TYRAEL2, 20000, 0, 2 },
+            { MONSTER_CAIN4, 20001, 0, 2 }
+        },
+        2
+    },
+    {
+        {
+            { -1, 0, 0, 2 }
+        },
+        0
+    }
+};
 
 void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
 

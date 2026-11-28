@@ -6,6 +6,22 @@
 #include "D2UnitData.h"
 #include "D2Path.h"
 
+// One line an NPC has for a quest: the NPC, the string, and the menu it is offered from.
+struct D2NPCMessageStrc
+{
+    int nNPCNo; // 0x00
+    unsigned short nStringIndex; // 0x04
+    unsigned short nPad; // 0x06
+    int nMenu; // 0x08
+};
+
+// The lines of one quest state. A quest's table has one of these per state; QUESTS_NPCMessage reads the state's entry.
+struct D2NPCMessageTableStrc
+{
+    D2NPCMessageStrc pMessages[16]; // 0x00
+    int nMessages; // 0xC0
+};
+
 struct D2ActiveRoomStrc;
 struct D2MapAIStrc;
 struct D2UnitStrc;
@@ -769,6 +785,8 @@ struct D2QuestTimerStrc
     D2QuestTimerStrc* pNext; // 0x10
 };
 
+D2_CHECK_SIZE(D2NPCMessageStrc, 0xC);
+D2_CHECK_SIZE(D2NPCMessageTableStrc, 0xC4);
 D2_CHECK_SIZE(D2Act1Quest1Strc, 0x8C);
 D2_CHECK_SIZE(D2Act1Quest2Strc, 0xC);
 D2_CHECK_SIZE(D2Act1Quest3Strc, 0xA4);

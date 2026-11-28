@@ -219,10 +219,6 @@ extern "C" const char gszAct4Q2SourceFile[]; // 0x006E2DA4
 
 extern "C" const char gszAct4Q3SourceFile[];
 
-extern char gpAct4Q3NpcMessages[];
-
-extern char gpAct4Q4NpcMessages[];
-
 
 
 

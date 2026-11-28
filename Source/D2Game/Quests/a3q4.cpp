@@ -47,7 +47,80 @@ extern "C" __declspec(dllimport) int __stdcall IsBadCodePtr(FARPROC lpfn); // 0x
 
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
 
-extern char gpAct3Q4NpcMessages[]; // 0x007401D0
+D2NPCMessageTableStrc gpAct3Q4NpcMessages[9] = { // 0x007401D0
+    {
+        {
+            { MONSTER_CAIN3, 527, 0, 1 },
+            { MONSTER_ASHEARA, 528, 0, 2 }
+        },
+        2
+    },
+    {
+        {
+            { MONSTER_MESHIF2, 529, 0, 1 }
+        },
+        1
+    },
+    {
+        {
+            { MONSTER_CAIN3, 531, 0, 2 },
+            { MONSTER_ALKOR, 534, 0, 1 },
+            { MONSTER_NATALYA, 530, 0, 2 },
+            { MONSTER_HRATLI, 532, 0, 2 },
+            { MONSTER_ASHEARA, 533, 0, 2 }
+        },
+        5
+    },
+    {
+        {
+            { MONSTER_CAIN3, 531, 0, 1 },
+            { MONSTER_HRATLI, 532, 0, 2 },
+            { MONSTER_ASHEARA, 533, 0, 2 }
+        },
+        3
+    },
+    {
+        {
+            { MONSTER_ALKOR, 534, 0, 2 },
+            { MONSTER_ORMUS, 535, 0, 2 },
+            { MONSTER_HRATLI, 536, 0, 2 },
+            { MONSTER_NATALYA, 537, 0, 2 }
+        },
+        4
+    },
+    {
+        {
+            { MONSTER_ALKOR, 538, 0, 1 },
+            { MONSTER_MESHIF2, 539, 0, 2 },
+            { MONSTER_CAIN3, 540, 0, 2 },
+            { MONSTER_ORMUS, 541, 0, 2 }
+        },
+        4
+    },
+    {
+        {
+            { MONSTER_ALKOR, 538, 0, 2 },
+            { MONSTER_MESHIF2, 539, 0, 2 },
+            { MONSTER_CAIN3, 540, 0, 2 },
+            { MONSTER_ORMUS, 541, 0, 2 },
+            { MONSTER_NATALYA, 542, 0, 2 }
+        },
+        5
+    },
+    {
+        {
+            { MONSTER_CAIN3, 527, 0, 2 },
+            { MONSTER_ASHEARA, 528, 0, 2 }
+        },
+        2
+    },
+    {
+        {
+            { -1, 0, 0, 2 }
+        },
+        0
+    }
+};
 
 void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
 

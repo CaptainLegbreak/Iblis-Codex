@@ -123,14 +123,72 @@ struct D2GameStrc;
 
 struct D2UnitStrc;
 
-extern "C" unsigned int gnAct1Quest3NpcIndices[]; // 0x00737630
-
 
 D2UnitStrc* __fastcall SUNIT_GetServerUnit(D2GameStrc* ptGame, int nUnitType, int nUnitGUID); // 0x00552F60
 
 
 void __fastcall ACT1Q3_UnitIterate_CheckForMalus(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pArgs);        // 0x00591CA0
 
+
+D2NPCMessageTableStrc gpAct1Q3NpcMessages[6] = { // 0x00737198
+    {
+        {
+            { MONSTER_CHARSI, 146, 0, 1 }
+        },
+        1
+    },
+    {
+        {
+            { MONSTER_AKARA, 148, 0, 2 },
+            { MONSTER_KASHYA, 149, 0, 2 },
+            { MONSTER_CAIN5, 147, 0, 2 },
+            { MONSTER_CHARSI, 150, 0, 2 },
+            { MONSTER_GHEED, 151, 0, 2 },
+            { MONSTER_WARRIV1, 153, 0, 2 }
+        },
+        6
+    },
+    {
+        {
+            { MONSTER_KASHYA, 156, 0, 2 },
+            { MONSTER_WARRIV1, 159, 0, 2 },
+            { MONSTER_CHARSI, 157, 0, 2 },
+            { MONSTER_CAIN5, 154, 0, 2 },
+            { MONSTER_AKARA, 155, 0, 2 },
+            { MONSTER_GHEED, 158, 0, 2 }
+        },
+        6
+    },
+    {
+        {
+            { MONSTER_KASHYA, 162, 0, 2 },
+            { MONSTER_WARRIV1, 165, 0, 2 },
+            { MONSTER_CHARSI, 163, 0, 0 },
+            { MONSTER_CAIN5, 160, 0, 2 },
+            { MONSTER_AKARA, 161, 0, 2 },
+            { MONSTER_GHEED, 164, 0, 2 }
+        },
+        6
+    },
+    {
+        {
+            { MONSTER_KASHYA, 162, 0, 2 },
+            { MONSTER_WARRIV1, 165, 0, 2 },
+            { MONSTER_CAIN5, 160, 0, 2 },
+            { MONSTER_AKARA, 161, 0, 2 },
+            { MONSTER_GHEED, 164, 0, 2 }
+        },
+        5
+    },
+    {
+        {
+            { -1, 0, 0, 2 }
+        },
+        0
+    }
+};
+
+extern "C" unsigned int gnAct1Quest3NpcIndices[6] = { 0xFFFFFFFF, 0, 1, 2, 3, 4 }; // 0x00737630
 
 // 0x005912E0
 int __fastcall ACT1Q3_UnitIterate_StatusCyclerEx(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData)

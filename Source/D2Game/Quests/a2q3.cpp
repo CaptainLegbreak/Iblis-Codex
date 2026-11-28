@@ -109,7 +109,94 @@ enum
     QUESTSTATEFLAG_A2Q3 = 11,
 };
 
-extern char gpAct2Q3NpcMessages[]; // 0x0073A188
+D2NPCMessageTableStrc gpAct2Q3NpcMessages[6] = { // 0x0073A188
+    {
+        {
+            { MONSTER_ATMA, 344, 0, 2 },
+            { MONSTER_WARRIV2, 343, 0, 2 },
+            { MONSTER_GREIZ, 341, 0, 2 },
+            { MONSTER_ELZIX, 342, 0, 2 },
+            { MONSTER_DROGNAN, 348, 0, 1 },
+            { MONSTER_LYSANDER, 347, 0, 2 },
+            { MONSTER_CAIN2, 350, 0, 2 },
+            { MONSTER_MESHIF1, 349, 0, 2 },
+            { MONSTER_GEGLASH, 345, 0, 2 },
+            { MONSTER_JERHYN, 340, 0, 2 },
+            { MONSTER_FARA, 346, 0, 2 }
+        },
+        11
+    },
+    {
+        {
+            { MONSTER_ATMA, 344, 0, 2 },
+            { MONSTER_WARRIV2, 343, 0, 2 },
+            { MONSTER_GREIZ, 341, 0, 2 },
+            { MONSTER_ELZIX, 342, 0, 2 },
+            { MONSTER_DROGNAN, 348, 0, 2 },
+            { MONSTER_LYSANDER, 347, 0, 2 },
+            { MONSTER_CAIN2, 350, 0, 2 },
+            { MONSTER_MESHIF1, 349, 0, 2 },
+            { MONSTER_GEGLASH, 345, 0, 2 },
+            { MONSTER_JERHYN, 340, 0, 2 },
+            { MONSTER_FARA, 346, 0, 2 }
+        },
+        11
+    },
+    {
+        {
+            { MONSTER_ATMA, 361, 0, 2 },
+            { MONSTER_WARRIV2, 353, 0, 2 },
+            { MONSTER_GREIZ, 352, 0, 2 },
+            { MONSTER_ELZIX, 359, 0, 2 },
+            { MONSTER_DROGNAN, 358, 0, 2 },
+            { MONSTER_LYSANDER, 357, 0, 2 },
+            { MONSTER_CAIN2, 360, 0, 2 },
+            { MONSTER_MESHIF1, 355, 0, 2 },
+            { MONSTER_JERHYN, 351, 0, 2 },
+            { MONSTER_GEGLASH, 354, 0, 2 },
+            { MONSTER_FARA, 356, 0, 2 }
+        },
+        11
+    },
+    {
+        {
+            { MONSTER_ATMA, 368, 0, 1 },
+            { MONSTER_WARRIV2, 366, 0, 1 },
+            { MONSTER_GREIZ, 363, 0, 1 },
+            { MONSTER_ELZIX, 364, 0, 1 },
+            { MONSTER_DROGNAN, 371, 0, 1 },
+            { MONSTER_LYSANDER, 370, 0, 1 },
+            { MONSTER_CAIN2, 372, 0, 1 },
+            { MONSTER_MESHIF1, 367, 0, 1 },
+            { MONSTER_GEGLASH, 365, 0, 1 },
+            { MONSTER_JERHYN, 362, 0, 1 }
+        },
+        10
+    },
+    {
+        {
+            { MONSTER_ATMA, 368, 0, 2 },
+            { MONSTER_WARRIV2, 366, 0, 2 },
+            { MONSTER_GREIZ, 363, 0, 2 },
+            { MONSTER_JERHYN, 362, 0, 2 },
+            { MONSTER_ELZIX, 364, 0, 2 },
+            { MONSTER_DROGNAN, 371, 0, 2 },
+            { MONSTER_LYSANDER, 370, 0, 2 },
+            { MONSTER_MESHIF1, 367, 0, 2 },
+            { MONSTER_GEGLASH, 365, 0, 2 },
+            { MONSTER_FARA, 369, 0, 2 }
+        },
+        10
+    },
+    {
+        {
+            { -1, 0, 0, 2 }
+        },
+        0
+    }
+};
+
+int gnAct2Q3NpcMessageIndices[6] = { -1, 0, 1, 2, 3, 0 }; // 0x0073A620
 
 void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
 
@@ -542,8 +629,6 @@ bool __fastcall ACT2Q3_ActiveFilterCallback(D2QuestDataStrc* pQuest, int nNpcId,
 
 int __fastcall QUESTS_CheckPlayerGUID(D2QuestDataStrc* pQuest, int dwGUID); // 0x005452C0
 
-
-extern int gnAct2Q3NpcMessageIndices[]; // 0x0073A620
 
 // 0x0059A270
 void __fastcall ACT2Q3_Callback00_NpcActivate(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg)

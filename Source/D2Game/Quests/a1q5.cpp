@@ -133,7 +133,60 @@ extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 
 
 extern "C" __declspec(dllimport) int __stdcall IsBadCodePtr(FARPROC lpfn); // 0x006CC34C
 
-extern char gpAct1Q5NpcMessages[]; // 0x00737ED8
+D2NPCMessageTableStrc gpAct1Q5NpcMessages[5] = { // 0x00737ED8
+    {
+        {
+            { MONSTER_CAIN5, 131, 0, 2 },
+            { MONSTER_CHARSI, 129, 0, 2 },
+            { MONSTER_AKARA, 130, 0, 2 },
+            { MONSTER_WARRIV1, 132, 0, 2 },
+            { MONSTER_KASHYA, 133, 0, 2 },
+            { MONSTER_GHEED, 128, 0, 2 }
+        },
+        6
+    },
+    {
+        {
+            { MONSTER_KASHYA, 134, 0, 2 },
+            { MONSTER_WARRIV1, 136, 0, 2 },
+            { MONSTER_CHARSI, 137, 0, 2 },
+            { MONSTER_AKARA, 138, 0, 2 },
+            { MONSTER_CAIN5, 135, 0, 2 },
+            { MONSTER_GHEED, 139, 0, 2 }
+        },
+        6
+    },
+    {
+        {
+            { MONSTER_KASHYA, 140, 0, 0 },
+            { MONSTER_WARRIV1, 141, 0, 0 },
+            { MONSTER_CAIN5, 145, 0, 0 },
+            { MONSTER_CHARSI, 144, 0, 0 },
+            { MONSTER_AKARA, 143, 0, 0 },
+            { MONSTER_GHEED, 142, 0, 0 }
+        },
+        6
+    },
+    {
+        {
+            { MONSTER_KASHYA, 140, 0, 2 },
+            { MONSTER_WARRIV1, 141, 0, 2 },
+            { MONSTER_CAIN5, 145, 0, 2 },
+            { MONSTER_CHARSI, 144, 0, 2 },
+            { MONSTER_AKARA, 143, 0, 2 },
+            { MONSTER_GHEED, 142, 0, 2 }
+        },
+        6
+    },
+    {
+        {
+            { -1, 0, 0, 2 }
+        },
+        0
+    }
+};
+
+unsigned int gnAct1Q5NpcMessageIndices[6] = { 0xFFFFFFFF, 0xFFFFFFFF, 0, 1, 2, 3 }; // 0x007382AC
 
 void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
 
@@ -410,8 +463,6 @@ void __fastcall ACT1Q5_Callback10_PlayerLeavesGame(D2QuestDataStrc* pQuestData, 
     }
 }
 
-
-extern unsigned int gnAct1Q5NpcMessageIndices[]; // 0x007382AC
 
 __forceinline int ACT1Q5_ContainsGUID_Inline(const int* pGUIDs, int nCount, int nUnitId)
 {

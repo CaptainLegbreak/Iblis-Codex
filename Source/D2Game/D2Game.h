@@ -199,9 +199,6 @@ extern D2EventTimerStrc* __fastcall SUNIT_GetTimerFromUnit(D2UnitStrc*); // 0x00
 extern Difficulty* __stdcall sub_00611D30_Difficulty(int); // 0x00611D30
 extern Tables* tables; // 0x00744304
 extern char gbQuestStateInitializationEnabled; // 0x0073150C
-extern char gpAct1Q3NpcMessages[]; // 0x00737198
-extern char gpAct1Q4NpcMessages[]; // 0x00737668
-extern char gpAct2Q2NpcMessages[]; // 0x00739918
 extern const char empty_assert; // 0x006CC837
 extern const char gszNpcSourceFile[]; // 0x006E15F0
 extern const int gaSlotRows[]; // 0x006E0B9C

@@ -204,8 +204,6 @@ extern "C" int __cdecl sprintf(char* szDest, const char* szFormat, ...); // 0x00
 
 struct D2ObjInitFnStrc;
 
-extern int gnA1Q4MessageIndices[]; // 0x00737648
-
 int __fastcall QUESTS_CheckPlayerGUID(D2QuestDataStrc* pQuest, int nId); // 0x005452C0
 
 typedef int(__fastcall* QUESTTIMERFN)(D2GameStrc*, D2QuestDataStrc*);
@@ -346,6 +344,100 @@ static inline int UNITS_GetClassIdOrNone(D2UnitStrc* pUnit)
 
     return pUnit->dwClassId;
 }
+
+int gnA1Q4MessageIndices[8] = { -1, 0, 1, 2, 3, 4, 5, 6 }; // 0x00737648
+
+D2NPCMessageTableStrc gpAct1Q4NpcMessages[11] = { // 0x00737668
+    {
+        {
+            { MONSTER_AKARA, 97, 0, 1 }
+        },
+        1
+    },
+    {
+        {
+            { MONSTER_AKARA, 99, 0, 2 },
+            { MONSTER_KASHYA, 98, 0, 2 },
+            { MONSTER_CHARSI, 100, 0, 2 },
+            { MONSTER_GHEED, 102, 0, 2 },
+            { MONSTER_WARRIV1, 101, 0, 2 }
+        },
+        5
+    },
+    {
+        {
+            { MONSTER_KASHYA, 105, 0, 2 },
+            { MONSTER_WARRIV1, 107, 0, 2 },
+            { MONSTER_CHARSI, 103, 0, 2 },
+            { MONSTER_AKARA, 104, 0, 2 },
+            { MONSTER_GHEED, 106, 0, 2 }
+        },
+        5
+    },
+    {
+        {
+            { MONSTER_KASHYA, 108, 0, 2 },
+            { MONSTER_WARRIV1, 111, 0, 2 },
+            { MONSTER_CHARSI, 109, 0, 2 },
+            { MONSTER_AKARA, 112, 0, 0 },
+            { MONSTER_GHEED, 110, 0, 2 }
+        },
+        5
+    },
+    {
+        {
+            { MONSTER_KASHYA, 113, 0, 2 },
+            { MONSTER_WARRIV1, 116, 0, 2 },
+            { MONSTER_CHARSI, 114, 0, 2 },
+            { MONSTER_AKARA, 117, 0, 2 },
+            { MONSTER_GHEED, 115, 0, 2 }
+        },
+        5
+    },
+    {
+        {
+            { MONSTER_KASHYA, 119, 0, 2 },
+            { MONSTER_WARRIV1, 122, 0, 2 },
+            { MONSTER_CHARSI, 121, 0, 2 },
+            { MONSTER_CAIN5, 123, 0, 1 },
+            { MONSTER_AKARA, 118, 0, 1 },
+            { MONSTER_GHEED, 120, 0, 2 }
+        },
+        6
+    },
+    {
+        {
+            { MONSTER_CAIN5, 125, 0, 1 }
+        },
+        1
+    },
+    {
+        {
+            { MONSTER_CAIN5, 123, 0, 2 },
+            { MONSTER_AKARA, 118, 0, 2 },
+            { MONSTER_GHEED, 120, 0, 2 }
+        },
+        3
+    },
+    {
+        {
+            { MONSTER_CAIN5, 125, 0, 2 }
+        },
+        1
+    },
+    {
+        {
+            { MONSTER_CAIN1, 124, 0, 1 }
+        },
+        1
+    },
+    {
+        {
+            { -1, 0, 0, 2 }
+        },
+        0
+    }
+};
 
 // 0x005920D0
 int __fastcall ACT1Q4_UnitIterate_StatusCyclerEx(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData)

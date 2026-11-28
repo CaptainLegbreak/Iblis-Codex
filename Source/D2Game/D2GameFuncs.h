@@ -958,10 +958,3 @@ extern int gnQuestInitTableCount; // 0x00731888
 extern int gnQuestIntroTableCount; // 0x007318AC
 extern int gnBaseStatIdsToSend[]; // 0x00731AD8
 extern unsigned int gnA5Q4NpcIndices[]; // 0x007350E8
-extern char gpAct1IntroNpcMessages[]; // 0x007361F8
-extern char gpAct1Q0NpcMessages[]; // 0x00736460
-extern char gpAct2Q8NpcMessages[]; // 0x0073BD58
-extern char gpAct4Q0NpcMessages[]; // 0x0073D580
-extern char gpAct4Q1NpcMessages[]; // 0x0073D708
-extern char gpAct3IntroNpcMessages[]; // 0x0073E850
-extern char gpAct3Q0NpcMessages[]; // 0x0073EAA0

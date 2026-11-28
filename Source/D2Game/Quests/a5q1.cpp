@@ -96,8 +96,6 @@ void __fastcall SUNIT_AttachSound(D2UnitStrc* pUnit, int nUpdateType, D2UnitStrc
 typedef int(__fastcall* QUESTUNITITERATE)(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData);
 
 
-extern unsigned int gnA5Q1NpcIndices[]; // 0x00733928
-
 
 void __fastcall QUESTS_CreateTimer(D2QuestDataStrc* pQuest, QUESTUPDATE pfnCallback, int nTicks); // 0x00543F10
 
@@ -130,12 +128,6 @@ extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);
 void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
 
 extern "C" const char gszAct4Q3SourceFile[];
-
-extern char gpAct4Q3NpcMessages[];
-
-extern char gpAct4Q4NpcMessages[];
-
-extern char gpAct3IntroNpcMessages[];
 
 
 void __fastcall QUESTS_QuickRemovePlayerGUID(D2QuestDataStrc* pQuest, D2QuestArgStrc* pQuestArg); // 0x00545310
@@ -182,7 +174,78 @@ int __fastcall ACT5Q1_UnitIterate_StatusCyclerEx(D2GameStrc* pGame, D2UnitStrc* 
 
 typedef void (__fastcall* PartyCallbackFunction)(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pArgs);
 
-extern char gpAct5Q1NpcMessages[]; // 0x00733308
+D2NPCMessageTableStrc gpAct5Q1NpcMessages[8] = { // 0x00733308
+    {
+        {
+            { MONSTER_LARZUK, 20077, 0, 0 }
+        },
+        1
+    },
+    {
+        {
+            { MONSTER_LARZUK, 20078, 0, 2 },
+            { MONSTER_CAIN6, 20079, 0, 2 },
+            { MONSTER_DREHYA, 20080, 0, 2 },
+            { MONSTER_MALAH, 20081, 0, 2 },
+            { MONSTER_NIHLATHAK, 20082, 0, 2 },
+            { MONSTER_QUAL_KEHK, 20083, 0, 2 }
+        },
+        6
+    },
+    {
+        {
+            { MONSTER_LARZUK, 20084, 0, 2 },
+            { MONSTER_CAIN6, 20085, 0, 2 },
+            { MONSTER_DREHYA, 20086, 0, 2 },
+            { MONSTER_MALAH, 20087, 0, 2 },
+            { MONSTER_NIHLATHAK, 20088, 0, 2 },
+            { MONSTER_QUAL_KEHK, 20089, 0, 2 }
+        },
+        6
+    },
+    {
+        {
+            { MONSTER_LARZUK, 20090, 0, 0 },
+            { MONSTER_CAIN6, 20091, 0, 2 },
+            { MONSTER_DREHYA, 20092, 0, 2 },
+            { MONSTER_MALAH, 20093, 0, 2 },
+            { MONSTER_NIHLATHAK, 20094, 0, 2 },
+            { MONSTER_QUAL_KEHK, 20095, 0, 2 }
+        },
+        6
+    },
+    {
+        {
+            { MONSTER_LARZUK, 20090, 0, 2 },
+            { MONSTER_CAIN6, 20091, 0, 2 },
+            { MONSTER_DREHYA, 20092, 0, 2 },
+            { MONSTER_MALAH, 20093, 0, 2 },
+            { MONSTER_NIHLATHAK, 20094, 0, 2 },
+            { MONSTER_QUAL_KEHK, 20095, 0, 2 }
+        },
+        6
+    },
+    {
+        {
+            { -1, 0, 0, 2 }
+        },
+        0
+    },
+    {
+        {
+            { -1, 0, 0, 2 }
+        },
+        0
+    },
+    {
+        {
+            { -1, 0, 0, 2 }
+        },
+        0
+    }
+};
+
+unsigned int gnA5Q1NpcIndices[6] = { 0xFFFFFFFF, 0, 1, 2, 3, 4 }; // 0x00733928
 
 void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
 

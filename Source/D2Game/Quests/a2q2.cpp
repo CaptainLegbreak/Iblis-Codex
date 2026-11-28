@@ -101,6 +101,75 @@ enum D2C_P08QuestConstants
 #define QFLAG_ENTERAREA 4
 
 
+D2NPCMessageTableStrc gpAct2Q2NpcMessages[11] = { // 0x00739918
+    {
+        {
+            { MONSTER_CAIN2, 335, 0, 0 }
+        },
+        1
+    },
+    {
+        {
+            { MONSTER_CAIN2, 336, 0, 0 }
+        },
+        1
+    },
+    {
+        {
+            { MONSTER_CAIN2, 337, 0, 0 }
+        },
+        1
+    },
+    {
+        {
+            { MONSTER_CAIN2, 338, 0, 0 }
+        },
+        1
+    },
+    {
+        {
+            { MONSTER_CAIN2, 339, 0, 0 }
+        },
+        1
+    },
+    {
+        {
+            { MONSTER_CAIN2, 339, 0, 2 }
+        },
+        1
+    },
+    {
+        {
+            { MONSTER_CAIN2, 335, 0, 2 }
+        },
+        1
+    },
+    {
+        {
+            { MONSTER_CAIN2, 336, 0, 2 }
+        },
+        1
+    },
+    {
+        {
+            { MONSTER_CAIN2, 337, 0, 2 }
+        },
+        1
+    },
+    {
+        {
+            { MONSTER_CAIN2, 338, 0, 2 }
+        },
+        1
+    },
+    {
+        {
+            { -1, 0, 0, 2 }
+        },
+        0
+    }
+};
+
 // 0x00599510
 static int __stdcall ACT2Q2_ShouldUpdateQuestStatus(D2GameStrc* pGame, D2UnitStrc* pUnit)
 {
