@@ -27,6 +27,7 @@ Scope (COORDINATOR.md, LANES 2-5 RESTART): private struct definitions in D2Game 
   - Small offset views whose owning record I couldn't name (MonsterMode.cpp's D2Field14Strc/D2UnkFieldsStrc, Objects.cpp's D2WarpDelayStrc, ObjMode.cpp's D2ContextDataStrc, Debug.cpp's D2Game5347F0Strc, SUnit.cpp's D2W11RoomTile* pair, Unknown_005EFB80.cpp's D2Record5F6E20Strc).
 
 ### Status
+- 21:01 UTC: check-in. Main is #516; aiflags-views still Ready (merges cleanly). Read the 12:55 PT restart of lanes 7, 8, 9: no overlap with my files (lane 7 renames placeholder functions in D2Game/D2Common; lane 9 takes private structs outside D2Client/D2Game/D2Common). Nothing addressed to lane 5. Closing note above is current.
 - 20:40 UTC: claims released except AiUtil.cpp (aiflags-views Ready). Scope is down to the items in the closing note, each waiting on another lane; I keep checking the board.
 - 20:17 UTC: #516 took moneval-, anim- and plrsave-views (lines dropped). aiflags-views still Ready.
 - 20:05 UTC: aiflags-views Ready (four lane-5 branches Ready: moneval-, anim-, plrsave-, aiflags-views).
