@@ -1,6 +1,6 @@
 // A piece of text.cpp, kept as its own file because its declarations disagree with text.cpp's: SOUNDINST_ArmHint
-// and sub_004B9A00 take an int here where text.cpp's prototypes take D2SoundStrc* and D2UnitStrc*, and it reads a
-// D2TextBoxStrc field (unknown16) the shared struct doesn't have. It joins once those agree.
+// and sub_004B9A00 take an int here where text.cpp's prototypes take D2SoundStrc* and D2UnitStrc*, and the image
+// expands TEXT_FreeTextBox (0x0049D410) here but calls it at text.cpp's other sites.
 #include "D2Client.h"
 #include "D2ClientFuncs.h"
 #include "D2ClientTextState.h"
@@ -8,18 +8,16 @@
 #include "D2Structs.h"
 #include "FogApi.h"
 #include "D2LangApi.h"
+#include "D2ClientTextBox.h"
+#include "D2WinSplitText.h"
 
-struct D2TextRowStrc { void* pText; D2TextRowStrc* pNext; };
-#pragma pack(push, 2)
-struct D2TextBlockStrc { D2TextRowStrc* pLines; unsigned char unknown04[0x12]; int unknown16; };
-#pragma pack(pop)
 
 void __fastcall GAME_ResetMouseState(); // 0x0044DA40
 D2SoundStrc* __fastcall SOUNDINST_FindSoundHandle(int nSound); // 0x004B9610
 void __fastcall SOUNDINST_ArmHint(D2SoundStrc* pSound, int nZero, int nZero2, int nMode); // 0x004B9EF0
 extern "C" void __fastcall NPCMENU_ClearNpcInventoryAndSound(int nUnitId); // 0x004B3830
 void __fastcall SELECT_SetSelectionRect(D2RectStrc* pRect); // 0x00467430
-D2TextBlockStrc* __fastcall TEXT_CreateTextBox(const Unicode* pText, int nMode); // 0x004A05E0
+D2TextBoxStrc* __fastcall TEXT_CreateTextBox(const Unicode* pText, int nMode); // 0x004A05E0
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 int __fastcall sub_004B9A00(int nSound, D2UnitStrc* pUnit, int nMode, int nZero, int nZero2); // 0x004B9A00
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(); // 0x006CC260
@@ -28,30 +26,30 @@ void __fastcall SCMD_RegisterMsgHandlers(void* hWnd, void* pHandlers, int nCount
 
 extern const char gszTextSourceFile[]; // 0x006DA13C
 extern unsigned char gaTextMsgHandlers[]; // 0x00722600
-extern D2TextBlockStrc* gpTextBox; // 0x007BF0A4
-extern D2TextBlockStrc* gpMainTextBox; // 0x007BF1A8
+extern D2TextBoxStrc* gpTextBox; // 0x007BF0A4
+extern D2TextBoxStrc* gpMainTextBox; // 0x007BF1A8
 extern int gbTextBoxDone; // 0x007BF1BC
 extern int gnPreviousTextActive_007BF1C4; // 0x007BF1C4
 static int gnHandlersSet_007BF27C; // 0x007BF27C
 
 // 0x0049D370
-static void TEXT_FreeTextLines(D2TextRowStrc* pLine)
+static void TEXT_FreeTextLines(D2SplittedTextStrc* pLine)
 {
     while (pLine)
     {
-        D2TextRowStrc* pNext = pLine->pNext;
-        FOG_Free(pLine->pText, gszTextSourceFile, 0x60F, 0);
+        D2SplittedTextStrc* pNext = pLine->pNextLine;
+        FOG_Free(pLine->wszLine, gszTextSourceFile, 0x60F, 0);
         FOG_Free(pLine, gszTextSourceFile, 0x610, 0);
         pLine = pNext;
     }
 }
 
 // 0x0049D410
-__forceinline void __stdcall TEXT_FreeTextBox(D2TextBlockStrc* pBox)
+__forceinline void __stdcall TEXT_FreeTextBox(D2TextBoxStrc* pBox)
 {
     if (pBox)
     {
-        TEXT_FreeTextLines(pBox->pLines);
+        TEXT_FreeTextLines(pBox->pFirst);
         FOG_Free(pBox, gszTextSourceFile, 0x68E, 0);
     }
 }
@@ -131,7 +129,7 @@ void __fastcall TEXT_ShowNpcMessage(D2UnitStrc* pUnit, unsigned short nMessage, 
             gtTextState.hHintSound = sub_004B9A00(nSound, CUNIT_GetPlayerUnit(), 5, 0, 0);
             gnHintId = nSound;
         }
-        gpTextBox->unknown16 = 0;
+        gpTextBox->nScroll = 0;
         gnTextActive = 1;
         if (!gnHandlersSet_007BF27C)
         {

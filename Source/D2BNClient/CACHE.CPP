@@ -1,4 +1,5 @@
 #include "D2BNClient.h"
+#include "CCritSect.h"
 #include "D2GameTypes.h"
 #include "D2SysTypes.h"
 #include "D2Primitives.h"
@@ -24,20 +25,6 @@ void __cdecl CACHE_FreeCache(); // 0x00519300
 int __cdecl CACHE_LoadCache(); // 0x005193E0
 
 static void* ghCacheFile; // 0x0072FB78
-
-extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(D2CriticalSectionStrc* pLock); // 0x006CC214
-
-extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(D2CriticalSectionStrc* pLock); // 0x006CC218
-
-extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(D2CriticalSectionStrc* pLock); // 0x006CC210
-extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(D2CriticalSectionStrc* pLock); // 0x006CC1FC
-
-// A critical section for the whole run: initialized before main, deleted at exit.
-struct CCritSect : D2CriticalSectionStrc
-{
-    CCritSect() { InitializeCriticalSection(this); }
-    ~CCritSect() { DeleteCriticalSection(this); }
-};
 
 // build: symbol ??__EgtCacheLock@@YAXXZ 0x006CAEA0
 // build: symbol ??__FgtCacheLock@@YAXXZ 0x006CB440
@@ -319,7 +306,7 @@ void __cdecl CACHE_DeleteCacheFile()
 // 0x00519300
 void __cdecl CACHE_FreeCache()
 {
-    EnterCriticalSection(&gtCacheLock);
+    gtCacheLock.Enter();
     gbCacheLoaded = 0;
     if (gpCacheBlockTable)
     {
@@ -346,7 +333,7 @@ void __cdecl CACHE_FreeCache()
         SMemFree(gpCacheCryptTable, ".\\CACHE.CPP", 0x165, 0);
         gpCacheCryptTable = 0;
     }
-    LeaveCriticalSection(&gtCacheLock);
+    gtCacheLock.Leave();
 }
 
 // 0x005193C0
@@ -369,7 +356,7 @@ int __cdecl CACHE_LoadCache()
     unsigned long nHeaderRead;
     D2CacheHeaderStrc* pHeader;
 
-    EnterCriticalSection(&gtCacheLock);
+    gtCacheLock.Enter();
     if (gbCacheLoaded)
     {
         CACHE_FreeCache();
@@ -381,7 +368,7 @@ int __cdecl CACHE_LoadCache()
     if (ghCacheFile == (void*)-1)
     {
         CACHE_FreeCache();
-        LeaveCriticalSection(&gtCacheLock);
+        gtCacheLock.Leave();
         return 0;
     }
 
@@ -525,7 +512,7 @@ create:
         if (ghCacheFile == (void*)-1)
         {
             CACHE_FreeCache();
-            LeaveCriticalSection(&gtCacheLock);
+            gtCacheLock.Leave();
             return 0;
         }
 
@@ -549,7 +536,7 @@ loaded:
         gbCacheLoaded = 1;
     }
 
-    LeaveCriticalSection(&gtCacheLock);
+    gtCacheLock.Leave();
     return 1;
 }
 
@@ -613,16 +600,16 @@ int __fastcall CACHE_LoadCachedFile(const char* szName,D2FileTimeStrc* time,void
  if(time){memset(time,0,sizeof(*time));} if(data)*data=0;if(size)*size=0;
  if(!szName||!*szName||!data||!size||!gbCacheLoaded)return 0;
  int archiveError=0,fileError=0;
- EnterCriticalSection(&gtCacheLock);
+ gtCacheLock.Enter();
  int index=CACHE_FindHashEntry(szName,0);
- if(index==-1){LeaveCriticalSection(&gtCacheLock);return 0;}
+ if(index==-1){gtCacheLock.Leave();return 0;}
  unsigned int block=gpCacheHashTable[index].dwBlockIndex;
  if(block>=gpCacheHeader->nBlockTableSize) archiveError=1;
  else if(sub_00519920_ReadEntry(szName,time,data,size,block,&archiveError,&fileError)) goto unlock;
  if(archiveError){BNDOWNLOAD_LogPrintf(gszCorruptCache,archiveError);CACHE_ResetCache();}
  else {BNDOWNLOAD_LogPrintf(gszCorruptFile,szName,fileError);sub_005191D0_DeleteHashEntries(szName);}
  if(*data){SMemFree(*data,gszCacheFile,0x2DE,0);*data=0;}*size=0;
-unlock: LeaveCriticalSection(&gtCacheLock);return !fileError&&!archiveError;
+unlock: gtCacheLock.Leave();return !fileError&&!archiveError;
 }
 
 // 0x00519DB0
@@ -637,7 +624,7 @@ int __fastcall CACHE_WriteCachedFile(const char* szName, const void* pData, unsi
     }
 
     int nError = 0;
-    EnterCriticalSection(&gtCacheLock);
+    gtCacheLock.Enter();
     sub_005191D0_DeleteHashEntries(szName);
 
     const unsigned int nNeeded = nSize + 0x144;
@@ -850,7 +837,7 @@ Fail:
     CACHE_ResetCache();
 
 Done:
-    LeaveCriticalSection(&gtCacheLock);
+    gtCacheLock.Leave();
     return nError == 0;
 }
 

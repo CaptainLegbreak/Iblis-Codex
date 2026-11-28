@@ -3,7 +3,6 @@
 
 #include "D2Structs.h"
 #include "D2CommonApi.h"
-typedef unsigned int DWORD;
 
 extern "C" D2UnitStrc* __fastcall CUNIT_GetPathTargetUnit(D2UnitStrc* pUnit); // 0x004648F0
 extern "C" int __stdcall ITEMS_CheckItemFlag(D2UnitStrc* pItem, unsigned int dwFlag, int nLine, const char* szFile); // 0x006280A0

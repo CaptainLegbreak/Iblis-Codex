@@ -10,6 +10,7 @@
 #include "D2ClientTypes.h"
 #include "D2ClientUi.h"
 #include "D2ClientGame.h"
+#include "D2ClientWardenModule.h"
 #include "D2StormTypes.h"
 #include "D2Win32Types.h"
 #include "D2ItemsWorld.h"
@@ -67,10 +68,8 @@ struct D2EscMenuUIStateStrc;
 
 struct D2InvRectStrc;
 
-class WardenModule;
 
 
-struct D2ClientSlotObjStrc;
 
 
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
@@ -83,8 +82,6 @@ extern "C" const char gszEmptyAssertText; // 0x006CC837
 
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
-
-typedef int (__fastcall* AREASCANFN)(void* pArg, D2UnitStrc* pUnit);
 
 
 
@@ -124,8 +121,6 @@ int __fastcall SKILLDESC_AddSetPropText(D2UnitStrc* pItem, int nArg1, int nArg2,
 void __fastcall sub_00467430(D2RectStrc* pRect); // 0x00467430
 
 D2TextBoxStrc* __fastcall TEXT_CreateTextBox(const Unicode* wszText, int nMode); // 0x004A05E0
-
-void __fastcall SKILLS_ScanArea(D2UnitStrc* pUnit, int nX, int nY, int nRange, int nFlags, AREASCANFN pfCallback, void* pArg, int bCheckType); // 0x004C5C40
 
 int __fastcall SKILLS_ScanFindCallback(void* pArg, D2UnitStrc* pUnit); // 0x004C5E70
 
@@ -223,43 +218,6 @@ extern int gnGlobal_007BEEE8; // 0x007BEEE8
 
 int __fastcall MSG_SendWardenPacket(const void* pData, int nSize); // 0x00478830
 
-struct D2ClientSlotObjStrc
-{
-    virtual void Slot0(int* pValue, int nSize);
-    virtual void Slot1();
-    virtual void Slot2(int nArg1, int nArg2, int* pOut);
-    virtual void Slot3(int nArg);
-};
-
-namespace NWardenClient
-{
-struct Library;
-}
-
-typedef D2ClientSlotObjStrc* (__fastcall* WARDENCREATEFN)(NWardenClient::Library* pIface);
-
-class WardenModule
-{
-public:
-    WardenModule();
-    ~WardenModule();                                                                // 0x004E06A0
-    void* operator new(unsigned int nSize)
-    {
-        return SMemAlloc(nSize, ".\\WARDEN\\WardenClient.cpp", 0x10D, 0);
-    }
-    void operator delete(void* pMemory)
-    {
-        SMemFree(pMemory, ".\\WARDEN\\WardenClient.cpp", 0x117, 0);
-    }
-    bool sub_004E0730_Load(void* pData, int nSize);                         // 0x004E0730
-    void* GetEntry(int nOrdinal);                                // 0x004E0700
-
-    void* pImage;
-    int unk0x04;
-    int nImports;
-    D2ClientSlotObjStrc* pObj;
-    WARDENCREATEFN pfnCreate;
-};
 
 struct D2Warden47F930Strc
 {
@@ -608,7 +566,7 @@ fail:
 WardenModule::WardenModule()
 {
     pImage = 0;
-    unk0x04 = 0;
+    dwImageSize = 0;
     nImports = 0;
     pObj = 0;
     pfnCreate = 0;

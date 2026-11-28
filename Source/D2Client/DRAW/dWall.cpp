@@ -2,17 +2,12 @@
 #include "D2GfxApi.h"
 #include "D2DrlgMaps.h"
 #include "D2ClientView.h"
+#include "D2Client.h"
 extern "C" const char gszEmptyAssertText;                                                                   // 0x006CC837
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode);                                               // 0x00681E09
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(void);                               // 0x006CC260
-
-struct D2LightPairStrc
-{
-    int nA;
-    int nB;
-};
 
 int __cdecl UI_GetPanelSlideMode();                                                                         // 0x0045AE90
 int __cdecl DLIGHTMAP_GetRenderMode();                                                                                 // 0x00477730
@@ -21,16 +16,16 @@ int __stdcall TILE_TileDrawLit(D2TileLibraryEntryStrc* pTile, int nX, int nY, un
 int __stdcall TILE_TileDrawTrans(D2TileLibraryEntryStrc* pTile, int nX, int nY, unsigned int* pLight, int nGamma, unsigned char nAlpha); // 0x004F6950
 
 extern unsigned int gaLightSampleCounts[];                                                           // 0x006DB9D8
-extern D2LightPairStrc gaLightOffsetsB[][6];                                                         // 0x0072A9E8
-extern D2LightPairStrc gaLightOffsetsA[][6];                                                         // 0x0072ABC8
+extern D2LightOffsetsStrc gaLightOffsetsB[];                                                         // 0x0072A9E8
+extern D2LightOffsetsStrc gaLightOffsetsA[];                                                         // 0x0072ABC8
 
 // build: symbol ?WALL2_GetLightOffsets@* 0x004DEDB0
-static D2LightPairStrc* __stdcall WALL2_GetLightOffsets(D2TileLibraryEntryStrc* pTile, unsigned int* pCount, int bAlternate)
+static D2LightOffsetsStrc* __stdcall WALL2_GetLightOffsets(D2TileLibraryEntryStrc* pTile, unsigned int* pCount, int bAlternate)
 {
     *pCount = gaLightSampleCounts[pTile->nLightDirection];
     if (bAlternate)
-        return gaLightOffsetsA[pTile->nLightDirection];
-    return gaLightOffsetsB[pTile->nLightDirection];
+        return &gaLightOffsetsA[pTile->nLightDirection];
+    return &gaLightOffsetsB[pTile->nLightDirection];
 }
 
 // 0x004DEF80
@@ -86,12 +81,12 @@ void __stdcall DWALL_DrawCellTiles(D2ViewCellStrc* pCell, int nPass, D2ViewStrc*
         if (!(ptTile->dwFlags & 0x408) && nPass != ((ptTile->dwFlags & 0x1C000) != 0))
         {
             unsigned int nCount;
-            const D2LightPairStrc* pPairs = WALL2_GetLightOffsets(ptTile->pTile, &nCount, ptTile->dwPopFlags & 1);
+            const D2LightOffsetsStrc* pOffsets = WALL2_GetLightOffsets(ptTile->pTile, &nCount, ptTile->dwPopFlags & 1);
             unsigned int aLight[8];
             for (unsigned int i = 0; i < nCount; ++i)
             {
                 unsigned char nC0, nC1, nC2, nC3;
-                SCMD_ReadGridCell(pNode->nX + 8 * pPairs[i].nA, pNode->nY + 8 * pPairs[i].nB, &nC0, &nC1, &nC2, &nC3);
+                SCMD_ReadGridCell(pNode->nX + 8 * pOffsets->aOffset[i].nX, pNode->nY + 8 * pOffsets->aOffset[i].nY, &nC0, &nC1, &nC2, &nC3);
                 nC0 = nC0 > 0 ? nC0 : 0;
                 aLight[i] = (((((nC3 << 8) | nC2) << 8) | nC1) << 8) | nC0;
             }

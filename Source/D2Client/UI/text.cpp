@@ -312,14 +312,6 @@ unsigned char gnSelectedTab; // 0x007BCC04
 unsigned char gbOpenMercInvPending; // 0x007BEEE4
 
 
-struct D2ClientStringListStrc
-{
-    Unicode* pStrings[6];
-    unsigned short nCount;
-    unsigned char f_1A[4];
-    unsigned char unk0x1E[8];
-};
-
 extern "C" void* __cdecl memset(void* pDst, int nValue, size_t nSize); // 0x00681EF0
 
 extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, size_t nSize); // 0x00681EB0
@@ -1600,17 +1592,17 @@ void __fastcall TEXT_AdjustTextPos(D2TextBoxPosStrc* pBox, D2TextPointStrc* pPoi
 }
 
 // 0x0049DB10
-D2ClientStringListStrc* __fastcall TEXT_CloneStringList(D2ClientStringListStrc* pSource)
+D2TextNodeStrc* __fastcall TEXT_CloneStringList(D2TextNodeStrc* pSource)
 {
-    D2ClientStringListStrc* pCopy = (D2ClientStringListStrc*)FOG_Alloc(0x26, ".\\UI\\text.cpp", 0x9D0, 0);
+    D2TextNodeStrc* pCopy = (D2TextNodeStrc*)FOG_Alloc(0x26, ".\\UI\\text.cpp", 0x9D0, 0);
     memset(pCopy, 0, 0x26);
-    for (int i = 0; i < pSource->nCount; ++i)
+    for (int i = 0; i < pSource->nLines; ++i)
     {
-        pCopy->pStrings[i] = (Unicode*)FOG_Alloc((UNICODE_StrLen(pSource->pStrings[i]) + 1) * sizeof(Unicode), ".\\UI\\text.cpp", 0x9D4, 0);
-        sub_005267E0(pCopy->pStrings[i], pSource->pStrings[i]);
+        pCopy->pLines[i] = (Unicode*)FOG_Alloc((UNICODE_StrLen(pSource->pLines[i]) + 1) * sizeof(Unicode), ".\\UI\\text.cpp", 0x9D4, 0);
+        sub_005267E0(pCopy->pLines[i], pSource->pLines[i]);
     }
-    pCopy->nCount = pSource->nCount;
-    *(int*)pCopy->f_1A = *(int*)pSource->f_1A;
+    pCopy->nLines = pSource->nLines;
+    pCopy->nColor = pSource->nColor;
     return pCopy;
 }
 

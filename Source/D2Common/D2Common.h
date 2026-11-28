@@ -425,7 +425,7 @@ unsigned int* __stdcall D2COMMON_STATES_GetStatFlags(D2UnitStrc* pUnit); // 0x00
 int __stdcall D2Common_10236(D2UnitStrc* pUnit, int a2); // 0x00650350
 D2UnitStrc* __stdcall D2Common_10434(D2UnitStrc* pUnit, int a2); // 0x00623990
 void __stdcall D2Common_10474(D2UnitStrc* pUnused, D2StatListStrc* pStatList); // 0x006277E0
-int __stdcall D2Common_11033(int nLevel, int nParam, int nMax); // 0x00645B20
+int __stdcall SKILLS_CalcDiminishingValue(int nLevel, int nParam, int nMax); // 0x00645B20
 int __fastcall DATATBLS_AppendMemoryBuffer(char** ppCodes, int* pSize, int* pSizeEx, void* pBuffer, int nBufferSize); // 0x006118B0
 void __fastcall DATATBLS_FreeTreasureClassEx(); // 0x00654D50
 void __fastcall DATATBLS_GetBinFileHandle(void* hArchive, const char* szFile, char** ppFileHandle, int* pSize, int* pSizeEx); // 0x00613E90

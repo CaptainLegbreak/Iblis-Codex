@@ -2729,7 +2729,7 @@ int __fastcall D2GAME_EventFunc23(D2GameStrc* pGame, int nEvent, D2UnitStrc* pAt
         return 0;
     }
 
-    const int nPercentage = D2Common_11034(nSkillLevel, nSkillId);
+    const int nPercentage = SKILLS_EvaluateDm12(nSkillLevel, nSkillId);
     if (nPercentage <= 0)
     {
         return 0;

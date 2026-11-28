@@ -617,4 +617,27 @@ void __fastcall DATATBLS_UnloadMissilesTxt()
     sgtDataTables.nMissilesTxtRecordCount = 0;
 }
 
+// This one reads the tables record itself; DATATBLS_GetMissilesTxtRecord above goes through sgptDataTables.
+static D2MissilesTxt* DATATBLS_GetMissilesTxtRecordFromTables(int nMissileId)
+{
+    if (nMissileId >= 0 && nMissileId < sgtDataTables.nMissilesTxtRecordCount)
+    {
+        return &sgtDataTables.pMissilesTxt[nMissileId];
+    }
+
+    return 0;
+}
+
+// 0x00663270
+int __stdcall DATATBLS_GetMissileVelocityFromMissilesTxt(int nMissileId, int nLevel)
+{
+    D2MissilesTxt* pMissilesTxtRecord = DATATBLS_GetMissilesTxtRecordFromTables(nMissileId);
+    if (pMissilesTxtRecord)
+    {
+        return pMissilesTxtRecord->nVel + nLevel * pMissilesTxtRecord->nVelLev / 8;
+    }
+
+    return 0;
+}
+
 #include "gen/data/Source/D2Common/DATATBLS/MissileTbls.inc"

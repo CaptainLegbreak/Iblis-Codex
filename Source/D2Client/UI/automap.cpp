@@ -34,16 +34,15 @@
 #include "D2WinApi2.h"
 #include "D2ClientOverlay.h"
 #include "D2ClientPacketTable.h"
+#include "D2ClientWardenModule.h"
 
 #define OFFSET(T, M) ((unsigned int)&(((T*)0)->M))
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
 
-struct D2WardenIfaceStrc;
 
 struct D2CriticalSectionStrc;
 
-struct D2FogBlockStrc;
 
 struct D2CharSaveIdStrc;
 
@@ -71,9 +70,7 @@ struct D2UiRectStrc;
 
 struct D2UiRecordStrc;
 
-struct D2ClientSlotObjStrc;
 
-class WardenModule;
 
 struct D2GfxLightStrc;
 
@@ -104,13 +101,6 @@ struct D2PacketListStrc;
 
 struct D2MonStats2Txt;
 
-struct D2FogBlockStrc
-{
-    D2FogBlockStrc* pNext;
-    unsigned int dwSize;
-    int unk0x08[3];
-    int bInUse;
-};
 
 struct D2CharSaveIdStrc
 {
@@ -961,7 +951,7 @@ extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 
 extern "C" long __cdecl _time32(long* pTime); // 0x006850E6
 
 
-void __fastcall UnlinkAndFreeHeap(D2FogBlockStrc** ppLink); // 0x00411A80
+void __fastcall UnlinkAndFreeHeap(D2SMemHeapStrc** ppLink); // 0x00411A80
 
 
 void __stdcall FOG_Encode14BitsToString(unsigned char* pStream, unsigned short nValue); // 0x006BBF40
@@ -972,7 +962,7 @@ extern unsigned long gadwLogOpenTick[20]; // 0x0075E7E0
 
 extern unsigned long gadwLogWriteTick[20]; // 0x0075D2F0
 
-extern D2FogBlockStrc* gapFreeBlocks_007768B8[0x100]; // 0x007768B8
+extern D2SMemHeapStrc* gapFreeBlocks_007768B8[0x100]; // 0x007768B8
 
 extern D2CriticalSectionStrc gaFreeBlockLocks_00776CC0[0x100]; // 0x00776CC0
 
@@ -1039,28 +1029,6 @@ struct D2AutomapPairStrc
     int nValue;
 };
 
-struct D2ClientSlotObjStrc
-{
-    virtual void Slot0(int* pValue, int nSize);
-    virtual void Slot1();
-    virtual void Slot2(int nArg1, int nArg2, int* pOut);
-};
-
-class WardenModule
-{
-public:
-    ~WardenModule();
-    void operator delete(void* pMemory)
-    {
-        SMemFree(pMemory, ".\\WARDEN\\WardenClient.cpp", 0x117, 0);
-    }
-
-    void* pImage;
-    int unk0x04;
-    int nImports;
-    D2ClientSlotObjStrc* pObj;
-    D2ClientSlotObjStrc* (__fastcall* pfnCreate)(D2WardenIfaceStrc* pIface);
-};
 
 extern D2DataTablesStrc* sgptDataTables; // 0x00744304
 
@@ -1214,7 +1182,6 @@ struct D2TileLibraryEntryStrc;
 
 struct D2DrlgLevelStrc;
 
-struct D2AutomapRoomStrc;
 
 struct D2MonStatsTxt;
 
@@ -1235,20 +1202,12 @@ int gnRevealSkip; // 0x007A51A4
 
 int gnMiniMapY;                                                                                    // 0x007A51D8
 
-struct D2AutomapRoomStrc
-{
-    char unk0x00[0x34];
-    int nPosX;
-    int nPosY;
-    char unk0x3C[0x1C];
-    D2DrlgLevelStrc* pLevel;
-};
 
 void* __stdcall DRLG_GetLevelTypeFromLevelId(int nLevelId); // 0x00642750
 
 int __fastcall DATATBLS_GetAutomapCellId(void* pAutomapLevelType, int nAutomapTileType, int nStyle, int nSequence); // 0x0061FFF0
 
-D2AutomapRoomStrc* __fastcall DUNGEON_GetRoomExFromRoom(D2ActiveRoomStrc* pRoom); // 0x0061AAE0
+D2DrlgRoomStrc* __fastcall DUNGEON_GetRoomExFromRoom(D2ActiveRoomStrc* pRoom); // 0x0061AAE0
 
 D2DrlgTileDataStrc* __stdcall DUNGEON_GetWallTilesFromRoom(D2ActiveRoomStrc* pRoom, unsigned int* pCount); // 0x006196A0
 
@@ -1536,11 +1495,11 @@ void __cdecl AUTOMAP_ReleaseFreeBlocks()
         {
             EnterCriticalSection(pLock);
             gabFreeBlockDirty[i] = 0;
-            D2FogBlockStrc** ppLink = &gapFreeBlocks_007768B8[i];
+            D2SMemHeapStrc** ppLink = &gapFreeBlocks_007768B8[i];
             while (*ppLink)
             {
-                D2FogBlockStrc* pBlock = *ppLink;
-                if (!pBlock->bInUse && pBlock->dwSize < 0x80000000)
+                D2SMemHeapStrc* pBlock = *ppLink;
+                if (!pBlock->nBlocks && pBlock->dwId < 0x80000000)
                     UnlinkAndFreeHeap(ppLink);
                 else
                     ppLink = &pBlock->pNext;
@@ -2160,14 +2119,14 @@ D2AutomapCellStrc* __cdecl AUTOMAP_AllocAutomapCell()
 }
 
 // 0x00457CF0
-static void __stdcall AUTOMAP_RevealAutomapTile(D2DrlgTileDataStrc* pTileData, D2AutomapRoomStrc* pRoom, D2AutomapCellStrc** ppRoot)
+static void __stdcall AUTOMAP_RevealAutomapTile(D2DrlgTileDataStrc* pTileData, D2DrlgRoomStrc* pRoom, D2AutomapCellStrc** ppRoot)
 {
     if (pTileData->dwFlags & 0x40000)
     {
         return;
     }
     pTileData->dwFlags |= 0x40000;
-    void* pLevelType = DRLG_GetLevelTypeFromLevelId(pRoom->pLevel->eLevelId);
+    void* pLevelType = DRLG_GetLevelTypeFromLevelId(pRoom->ptDrlgLevel->eLevelId);
     const int nType = TileGetType(pTileData->pTile);
     const int nStyle = TileGetStyle(pTileData->pTile);
     const int nSequence = TileGetSequence(pTileData->pTile);
@@ -2177,8 +2136,8 @@ static void __stdcall AUTOMAP_RevealAutomapTile(D2DrlgTileDataStrc* pTileData, D
         return;
     }
     D2AutomapCellStrc* pCell = AUTOMAP_AllocAutomapCell();
-    int nX = pRoom->nPosX + pTileData->nPosX;
-    int nY = pRoom->nPosY + pTileData->nPosY;
+    int nX = pRoom->pDrlgCoord.nPosX + pTileData->nPosX;
+    int nY = pRoom->pDrlgCoord.nPosY + pTileData->nPosY;
     DUNGEON_GameTileToClientCoords(&nX, &nY);
     nX /= 10;
     nY /= 10;
@@ -2767,7 +2726,7 @@ void __stdcall AUTOMAP_RevealRoomObjects(D2ActiveRoomStrc* pRoom, D2AutomapCellS
 void __stdcall AUTOMAP_RevealRoomTiles(D2ActiveRoomStrc* pActiveRoom, int bRevealAll, D2AutomapLayerStrc* pLayer)
 {
     unsigned int nCount = 0;
-    D2AutomapRoomStrc* pRoom = DUNGEON_GetRoomExFromRoom(pActiveRoom);
+    D2DrlgRoomStrc* pRoom = DUNGEON_GetRoomExFromRoom(pActiveRoom);
 // build: symbol ?DUNGEON_GetFloorTilesFromRoom@* 0x00619660
     D2DrlgTileDataStrc* pTiles = DUNGEON_GetFloorTilesFromRoom(pActiveRoom, &nCount);
     for (unsigned int i = 0; i < nCount; i++)

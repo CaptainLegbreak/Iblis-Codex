@@ -69,19 +69,6 @@ static inline D2IdeaUInt16 IdeaMul(D2IdeaUInt16 a, D2IdeaUInt16 b)
 
 void __fastcall sub_00524780_SetKey(int nIndex, int bEncrypt, const D2IdeaUserKeyStrc* pUserKey); // 0x00524780
 
-// 0x00521B50
-void __cdecl sub_00521B50_ReseedLogin()
-{
-    gtBigPair.sub_005285A0_Init(gnSrpSize1, gabSrpData1, gnSrpSize2, gabSrpData2);
-    gtBigPair.sub_00528620_InitRandom(GetTickCount());
-}
-
-// 0x00521B90
-void __cdecl sub_00521B90_ClearSrpState()
-{
-    gtBigPair.sub_00528630_Release();
-}
-
 #include "gen/data/Source/Bnclient/Unknown_00520DC0.inc"
 
 #include "D2BnCryptTypes.h"
