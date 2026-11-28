@@ -706,13 +706,7 @@ struct D2CelFileStrc;
 
 extern D2ModuleInterfaceStrc gtInterface; // 0x0070CD14
 
-struct D2WinMsgStrc
-{
-    void* hWnd;
-    unsigned int uMsg;
-    unsigned int wParam;
-    int lParam;
-};
+#include "D2Win32Message.h"
 
 void __fastcall ARCHIVE_FreeCellFile(D2CelFileStrc* pCellFile); // 0x004FAAE0
 
