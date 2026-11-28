@@ -67467,7 +67467,7 @@
     {
      "va": "0x00643A30",
      "length": 33,
-     "name": "D2Common_10959"
+     "name": "SKILLS_GetSkillListLight"
     },
     {
      "va": "0x00643A60",
@@ -67570,27 +67570,27 @@
     {
      "va": "0x00644380",
      "length": 48,
-     "name": "D2Common_10969"
+     "name": "SKILLS_GetFirstExportValue"
     },
     {
      "va": "0x006443B0",
      "length": 51,
-     "name": "D2Common_10970"
+     "name": "SKILLS_SetFirstExportValue"
     },
     {
      "va": "0x006443F0",
      "length": 48,
-     "name": "D2Common_10971"
+     "name": "SKILLS_GetSecondExportValue"
     },
     {
      "va": "0x00644420",
      "length": 51,
-     "name": "D2Common_10972"
+     "name": "SKILLS_SetSecondExportValue"
     },
     {
      "va": "0x00644460",
      "length": 53,
-     "name": "D2Common_10973"
+     "name": "SKILLS_ClearExportValues"
     },
     {
      "va": "0x006444A0",
@@ -67828,7 +67828,7 @@
     {
      "va": "0x00645A70",
      "length": 22,
-     "name": "D2Common_11028"
+     "name": "SKILLS_GetLevelDiminishFactor"
     },
     {
      "va": "0x00645A90",
@@ -67838,17 +67838,17 @@
     {
      "va": "0x00645B20",
      "length": 65,
-     "name": "D2Common_11033"
+     "name": "SKILLS_CalcDiminishingValue"
     },
     {
      "va": "0x00645B70",
      "length": 77,
-     "name": "D2Common_11034"
+     "name": "SKILLS_EvaluateDm12"
     },
     {
      "va": "0x00645BC0",
      "length": 77,
-     "name": "D2Common_11035"
+     "name": "SKILLS_EvaluateDm34"
     },
     {
      "va": "0x00645C10",
@@ -68061,7 +68061,7 @@
     {
      "va": "0x00647E00",
      "length": 209,
-     "name": "D2Common_11032"
+     "name": "SKILLS_GetPassiveMasteryValue"
     },
     {
      "va": "0x00647EE0",

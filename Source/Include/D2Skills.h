@@ -15,7 +15,7 @@ struct D2SkillStrc
     D2SkillStrc* pNextSkill; // 0x04
     int dwSkillMode; // 0x08
     unsigned int dwFlags; // 0x0C
-    int nExportValues[2]; // 0x10: read and written only by D2Common_10969-10973
+    int nExportValues[2]; // 0x10: read and written only by SKILLS_GetFirstExportValue .. SKILLS_ClearExportValues
     unsigned int nXpos; // 0x18
     unsigned int nYpos; // 0x1C
     unsigned int nPar3; // 0x20
