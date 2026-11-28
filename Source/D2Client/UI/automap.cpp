@@ -34,12 +34,12 @@
 #include "D2WinApi2.h"
 #include "D2ClientOverlay.h"
 #include "D2ClientPacketTable.h"
+#include "D2ClientWardenModule.h"
 
 #define OFFSET(T, M) ((unsigned int)&(((T*)0)->M))
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
 
-struct D2WardenIfaceStrc;
 
 struct D2CriticalSectionStrc;
 
@@ -71,9 +71,7 @@ struct D2UiRectStrc;
 
 struct D2UiRecordStrc;
 
-struct D2ClientSlotObjStrc;
 
-class WardenModule;
 
 struct D2GfxLightStrc;
 
@@ -1039,28 +1037,6 @@ struct D2AutomapPairStrc
     int nValue;
 };
 
-struct D2ClientSlotObjStrc
-{
-    virtual void Slot0(int* pValue, int nSize);
-    virtual void Slot1();
-    virtual void Slot2(int nArg1, int nArg2, int* pOut);
-};
-
-class WardenModule
-{
-public:
-    ~WardenModule();
-    void operator delete(void* pMemory)
-    {
-        SMemFree(pMemory, ".\\WARDEN\\WardenClient.cpp", 0x117, 0);
-    }
-
-    void* pImage;
-    int unk0x04;
-    int nImports;
-    D2ClientSlotObjStrc* pObj;
-    D2ClientSlotObjStrc* (__fastcall* pfnCreate)(D2WardenIfaceStrc* pIface);
-};
 
 extern D2DataTablesStrc* sgptDataTables; // 0x00744304
 
