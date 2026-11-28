@@ -111,9 +111,9 @@ struct D2MonSoundsTxt
 struct D2BeltsTxt
 {
     unsigned char nIndex; // 0x00
-    unsigned char pad0x01; // 0x01
-    unsigned short pad0x02; // 0x02
-    int nBoxes; // 0x04
+    unsigned char pad0x01[3]; // 0x01
+    unsigned char nBoxes; // 0x04
+    unsigned char pad0x05[3]; // 0x05
     D2InvRectStrc beltBoxes[16]; // 0x08
 };
 
