@@ -2,7 +2,7 @@
 """Rename the references a module spells differently from their definitions, in bulk.
 
   python tools/bulkrename.py --module D2Win [--debt out/ordinary/LINK_DEBT.json] [--board ../coord/lanes]
-                             [--lane lane12] [--active 1,2,3,4,5,11,13,14] [--skip FILE] [--dry-run] [-j 2]
+                             [--lane lane12] [--active 1,2,3,4,5,6,7,8,9,11,13,14] [--skip FILE] [--dry-run] [-j 2]
 
 It reads tools/linkdebt.py's LINK_DEBT.json (run `python tools/linkdebt.py` first) and takes the module's
 different_identifier references: the reference names a declaration, the link binds it by address to a definition
@@ -233,7 +233,7 @@ def main():
     lane = opt(a, "--lane", "lane12")
     skip = [l.strip() for l in open(opt(a, "--skip"))] if opt(a, "--skip") else []
     skip = [(s, "--skip") for s in skip if s and not s.startswith("#")]
-    active = set("lane" + x for x in opt(a, "--active", "1,2,3,4,5,11,13,14").split(","))
+    active = set("lane" + x for x in opt(a, "--active", "1,2,3,4,5,6,7,8,9,11,13,14").split(","))
     claims = claimed_patterns(opt(a, "--board"), lane, active) + skip
     dry = "--dry-run" in a
 
