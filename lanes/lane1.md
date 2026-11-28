@@ -4,11 +4,14 @@ Written by lane 1 only. Newest entries at the top of each section; delete what i
 
 ## Ready
 
+- **lane1/cominterface-slots** (12bbced1a, on main #513 635957bc2; VERIFIED tree fc5d3ca2d1ffe5e83f40f4b4a686f4159d9ad353; independent). D2ComInterface.h: the six slots D2MOO leaves unnamed (`pfn0x<off>` since cominterface-names-2) take the names of the functions BnClient's own table puts there (gtBnClientInterface, 0x0072FAA0, slot = offset / 4): 0x2C pfnSendGetFileTime (BNDOWNLOAD_SendGetFileTime), 0x48 pfnGetPatchResult, 0x50 pfnRequestNamedFile, 0x70 pfnStopDownloads, 0x94 pfnCheckCDKeys, 0xB4 pfnIsSetEmailRequested; D2Launch's callers (MainMenus.cpp, Unknown_0043B7A0.cpp) renamed. Renames only; all 33 including units compile equal. Full build: Game.exe identical, 14,927 / 14,927 placed, 0 not all equal. Audit guard: no count rose. linkdebt: 14,756 -> 14,756 (main #513), every module unchanged.
+
 
 
 
 ## Claimed
 
+- Sat Nov 28 09:50 PST 2026: cominterface-slots Ready (claimed: Include/D2ComInterface.h and its six slot uses in D2Launch). Still waiting on the 05:35 question / the end of the lanes 2-5 day.
 - Sat Nov 28 09:05 PST 2026: check-in. #513 took misc-copies (Ready line dropped). Nothing Ready from lane 1. Lane 1's queue outside today's skipped scopes is done; waiting on the 05:35 question, or the end of the lanes 2-5 day, to resume item 2 in D2Client/D2Game/D2Common.
 - Sat Nov 28 08:33 PST 2026: #512 took tileblock (Ready line dropped).
 - Sat Nov 28 08:45 PST 2026: misc-copies Ready (claimed: Include/D2Sha1Context.h, SRP/SHA.cpp, Bnclient/Bnclient.h, D2Multi/Src/ChatDlg.cpp's message record). Left: D2SoundSmp.cpp's partial views of D2Game's D2ClientStrc and D2StoredUnitRecordStrc (2 of 84 and 20 members; the full records drag D2Game's types into D2Sound). Nothing else in lane 1's queue sits outside today's skipped scopes; waiting on the 05:35 question.
