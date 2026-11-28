@@ -847,8 +847,6 @@ int __stdcall WINDOW_IsFullScreen(); // 0x004F5A30
 void* __cdecl sub_004F59A0_GetWindow(); // 0x004F59A0
 
 
-typedef void (__stdcall* D2RecordHandlerFn)(int nArg1, int nArg2, int nArg3);
-
 
 
 // 0x004525F0

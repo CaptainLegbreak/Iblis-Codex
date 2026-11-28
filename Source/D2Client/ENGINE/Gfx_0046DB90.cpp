@@ -100,8 +100,6 @@ extern "C" const char gszPathFormat[]; // 0x006D4124
 
 extern const char* gaszHashedFileNames[]; // 0x006D6C30
 
-typedef unsigned long DWORD;
-
 extern "C" int __cdecl sprintf(char* szDest, const char* szFormat, ...); // 0x006823FD
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(); // 0x006CC260

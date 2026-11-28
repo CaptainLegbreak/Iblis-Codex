@@ -321,8 +321,6 @@ int __stdcall ITEMS_CheckIfSocketable(D2UnitStrc* pItem); // 0x00629900
 
 unsigned char __stdcall ITEMS_GetMaxSockets(D2UnitStrc* pItem); // 0x0062BC20
 
-typedef void (__fastcall *UnitCallback)(D2UnitStrc*);
-
 extern unsigned int gSelectionState; // 0x007BCC50
 
 extern unsigned char gPaletteA;
@@ -332,8 +330,6 @@ extern unsigned char gPaletteB;
 extern unsigned char gPaletteC;
 
 extern unsigned char gPaletteD;
-
-void __fastcall CUNIT_ForEachObject(UnitCallback callback); // 0x004649D0
 
 void __fastcall sub_00489DA0(D2UnitStrc* unit); // 0x00489DA0
 
@@ -810,10 +806,6 @@ extern D2InventoryGridInfoStrc gtCubeGrid;        // 0x007BCB70
 void __cdecl sub_0048A730_SwapWeapons(); // 0x0048A730
 
 extern "C" void __cdecl sub_004B90B0_SendState(); // 0x004B90B0
-
-typedef int (__fastcall *D2BodyClickFn)(D2UnitStrc*,D2InventoryStrc*,int);
-
-extern D2BodyClickFn gaBodyClick[]; // 0x00721E58
 
 static void __stdcall INV_DrawGridCells(D2InventoryGridInfoStrc* pGrid, int nX, int nY, unsigned char nWidth, unsigned char nHeight, int nColor); // 0x004839D0
 

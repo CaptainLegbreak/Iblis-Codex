@@ -1031,7 +1031,6 @@ int __cdecl GAME_IsExpansion(); // 0x0044DCC0
 
 extern D2ButtonLayoutStrc gaButtonLayouts[]; // 0x007241C0
 
-typedef void (__stdcall* B27RecordHandler)(int, int, int);
 typedef int (__cdecl* B27UIAction)();
 extern "C" int __cdecl NPCMENU_ResurrectMercWait(); // 0x004B1DD0
 
@@ -1083,10 +1082,7 @@ extern "C" int gB27_007BCBF0;
 
 
 
-extern "C" B27RecordHandler gpfnRecordHandler;
 extern "C" unsigned int gnVirtualPlayerCount;
-
-extern "C" B27RecordHandler __fastcall sub_005173D3_ExchangeRecordHandler(B27RecordHandler handler); // 0x005173D3
 
 static inline int TEXT_FindEntryIndex(int nId);
 D2UnitStrc* __cdecl SELECT_GetSelectedUnit(); // 0x00467A10
