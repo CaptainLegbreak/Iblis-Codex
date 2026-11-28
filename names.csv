@@ -5510,7 +5510,7 @@ address,name,source,alias
 0x004DF480,sub_004DF480_UpdateAllTileLights,placeholder,
 0x004DF4B0,sub_004DF4B0_DrawCellNode,placeholder,
 0x004DF510,sub_004DF510_DrawCellNodes,placeholder,
-0x004DF630,ITEM_QueryCacheAddress,inferred,
+0x004DF630,SOUNDINST_ReadWaveFormat,inferred,
 0x004DF6C0,GFXUTIL_ApplySoundEnviron,inferred,
 0x004DF770,sub_004DF770_IsType,inferred,
 0x004DF790,sub_004DF790_ReleaseSlotObject,placeholder,
