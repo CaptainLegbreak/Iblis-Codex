@@ -2838,7 +2838,8 @@ extern "C" void __cdecl BNDOWNLOAD_HandleStartAdvex(); // 0x00520D60
 extern "C" void __cdecl BNDOWNLOAD_HandleLogonChallengeEx(); // 0x00520D70
 extern "C" void __cdecl BNDOWNLOAD_HandleLogonResponse(); // 0x00520DA0
 extern "C" void __cdecl BNDOWNLOAD_HandleStatus(); // 0x00520DC0
-extern "C" void __cdecl BNDOWNLOAD_HandleReportVersion(); // 0x00520E50
+struct D2VersionReplyStrc;
+int __fastcall BNDOWNLOAD_HandleReportVersion(D2VersionReplyStrc* pReply, int nSize); // 0x00520E50
 extern "C" void __cdecl BNDOWNLOAD_HandleStartVersioning(); // 0x00520F60
 extern "C" void __cdecl BNDOWNLOAD_HandlePing(); // 0x00520FC0
 extern "C" void __cdecl BNDOWNLOAD_HandleCdKeyReply(); // 0x00520FE0
