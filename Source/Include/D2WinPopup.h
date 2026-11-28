@@ -11,9 +11,8 @@ struct D2WinPopUpLineStrc
     void (__stdcall* pfHandleMouseInput)(); // 0x80
 };
 
-struct D2WinPopUpStrc
+struct D2WinPopUpStrc : D2WinControlStrc
 {
-    D2WinControlStrc controlHeader; // 0x00
     int nLines; // 0x40
     D2WinPopUpLineStrc lines[8]; // 0x44
     int nCurrentLine; // 0x464
