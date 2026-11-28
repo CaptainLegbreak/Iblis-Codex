@@ -648,9 +648,9 @@ struct D2Cache006BA830Strc
 
 void __fastcall sub_006BA830_FreeCache(D2Cache006BA830Strc* pCache, int bFree); // 0x006BA830
 
-void __fastcall D3DSUBTILECACHE_SubtileCacheDestroy(D2Object006BADC0Strc* pObject, int bFree); // 0x006BADC0
+void __fastcall D3DSUBTILECACHE_SubtileCacheDestroy(D2SubtilePoolStrc* pPool, int bReleaseAll); // 0x006BADC0
 
-void __fastcall D3DFLOORCACHE_FloorCacheDestroy(D2Object006BB3E0Strc* pObject, int bFree); // 0x006BB3E0
+void __fastcall D3DFLOORCACHE_FloorCacheDestroy(D2FloorPoolStrc* pPool, int bReleaseAll); // 0x006BB3E0
 
 
 extern D2Object006BADC0Strc gtSubtileCache; // 0x0096FC80
@@ -752,7 +752,7 @@ extern int gnGammaScale; // 0x0074C020
 extern D2GammaControlStrc* gpGammaControl_00970E74; // 0x00970E74
 
 
-void __fastcall D3DCORE_LogDDrawError(const char* szMessage, int nResult); // 0x006B20E0
+void __fastcall D3DCORE_LogDDrawError(const char* szWhere, int hResult); // 0x006B20E0
 
 extern "C" void* __cdecl memcpy(void* pDest, const void* pSource, unsigned int nBytes);
 
@@ -881,7 +881,7 @@ extern "C" HRESULT __stdcall DirectDrawEnumerateA(LPDDENUMCALLBACKA pCallback, v
 
 void __cdecl LOGMANAGER_WriteLogLine(const char* szFormat, ...) throw();                                                  // 0x00410610
 
-void __fastcall D3DCORE_LogDDrawError(const char* szMessage, long hResult) throw();                      // 0x006B20E0
+void __fastcall D3DCORE_LogDDrawError(const char* szWhere, int hResult); // 0x006B20E0
 
 void __fastcall D3DCORE_SaveVideoConfig(int nRender, int nDevice);                                     // 0x006B2F60
 
@@ -981,7 +981,7 @@ typedef char CheckD3DCapsSize[sizeof(D3DDEVICEDESC)==0xfc?1:-1];
 typedef char CheckIdentifierSize[sizeof(DDDEVICEIDENTIFIER)==0x428?1:-1];
 typedef char CheckRendererSize[sizeof(D2RendererInfoStrc)==0x3c0?1:-1];
 extern "C" char* __cdecl sub_00687330_Strncpy(char*,const char*,unsigned int); // 0x00687330
-void __fastcall D3DCORE_LogDDrawError(const char*,HRESULT) throw(); // 0x006B20E0
+void __fastcall D3DCORE_LogDDrawError(const char* szWhere, int hResult); // 0x006B20E0
 int __stdcall D3DCORE_EnumerateDisplayMode(DDSURFACEDESC2*,void*); // 0x006B3FD0
 int __stdcall D3D_EnumTextureFormatCallback(void*,void*); // 0x006B1B60
 extern IDirectDraw4* gpIDirectDraw4_00970E60; // 0x00970E60
@@ -2789,7 +2789,7 @@ extern "C" void __cdecl D3DSPRITE_DebugFillBackBuffer(); // 0x006B7100
 extern "C" void __cdecl D3DSPRITE_DrawFlatSprite(); // 0x006B6730
 extern "C" void __cdecl D3DSPRITE_DrawSpriteClipped(); // 0x006B6EE0
 extern "C" void __cdecl D3DSPRITE_DrawSpriteRows(); // 0x006B6C90
-extern "C" void __cdecl D3DSPRITE_DrawSpriteShadow(); // 0x006B7000
+void __fastcall D3DSPRITE_DrawSpriteShadow(D2GfxDataStrc* pContext, int nX, int nY); // 0x006B7000
 extern "C" void __cdecl sub_006B7630_DrawTextV(); // 0x006B7630
 extern "C" void __cdecl sub_006B76C0_Nop(); // 0x006B76C0
 extern "C" void __cdecl sub_006B77B0_Call(); // 0x006B77B0
@@ -2803,9 +2803,9 @@ extern "C" void __cdecl sub_006B86F0_DrawShadow(); // 0x006B86F0
 extern "C" void __cdecl sub_006B8E60_DrawRelay(); // 0x006B8E60
 extern "C" void __cdecl sub_006B8E90_DrawWallTile(); // 0x006B8E90
 extern "C" void __cdecl sub_006B9170_DrawGrid(); // 0x006B9170
-extern "C" void __cdecl sub_006B9850_SetOrigin(); // 0x006B9850
-extern "C" void __cdecl sub_006B9860_Project(); // 0x006B9860
-extern "C" void __cdecl sub_006B9910_ProjectPoint(); // 0x006B9910
+void __fastcall sub_006B9850_SetOrigin(int x, int y); // 0x006B9850
+void __fastcall sub_006B9860_Project(int x, int y, int z, int* outX, int* outY); // 0x006B9860
+void __fastcall sub_006B9910_ProjectPoint(int nX, int nY, int nUnused, int* pScreenX, int* pScreenY, int bAlternate); // 0x006B9910
 extern "C" void __cdecl sub_006B9A00_ResetScale(); // 0x006B9A00
 extern "C" void __cdecl D3DSPRITE_CelDraw(); // 0x006B6B40
 extern "C" void __cdecl D3DSPRITE_CelDrawColor(); // 0x006B6BF0

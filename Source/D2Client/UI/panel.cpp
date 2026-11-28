@@ -279,7 +279,7 @@ void* gpPartyBarCel; // 0x007BF028
 
 void __cdecl PARTY_DrawPlayerName(); // 0x0049A580
 
-int __stdcall STATLIST_GetUnitBaseStat(D2UnitStrc* pUnit, int nStatId, int nLayer);                         // 0x006253B0
+int __stdcall STATLIST_GetUnitBaseStat(D2UnitStrc* pUnit, int nStatId, unsigned short nLayer); // 0x006253B0
 
 
 

@@ -1033,7 +1033,7 @@ void __stdcall CHAT_DrawImeText(int nX, int nY)
     CHAT_DrawBlinkingCaret(nTextY, 4, nWidth2 + nTextX + nWidth - 0x83);
 }
 
-D2SplittedTextStrc* __fastcall D2WINFONT_SplitText(const Unicode* pText, int* pLineCount, int nWidth);       // 0x00502970
+D2SplittedTextStrc* __fastcall D2WINFONT_SplitText(const Unicode* wszText, int* pLineCount, int nWidth); // 0x00502970
 
 // 0x0047B720
 void __cdecl CHAT_DrawChatPanel()

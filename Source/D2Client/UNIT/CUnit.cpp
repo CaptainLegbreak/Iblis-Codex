@@ -164,7 +164,7 @@ D2GfxLightStrc* __stdcall D2Common_10958(D2UnitStrc* pUnit, void* pValue);      
 
 
 
-void __fastcall SCMD_FreePacketBuffer(void* pArg);                                                  // 0x0045F9F0
+void __fastcall SCMD_FreePacketBuffer(D2UnitStrc* pUnit); // 0x0045F9F0
 
 
 void __stdcall sub_006488A0_SetDirection(D2DynamicPathStrc* pPath, int nDirection);                         // 0x006488A0

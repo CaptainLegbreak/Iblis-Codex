@@ -170,7 +170,7 @@ void __fastcall sub_005123B0_DDrawDebugFillBackBuffer(int nX, int nY)
 
 struct D2CelStrc;
 
-int __stdcall D2CMPSpriteValidate(D2GfxDataStrc* pContext, int nArg2, int nArg3); // 0x006001F0
+int __stdcall D2CMPSpriteValidate(D2CmpSpriteContextStrc* context, int async, int flags); // 0x006001F0
 int gnDDrawClipLeft;                                                                                // 0x0088129C
 
 // 0x005120A0
@@ -217,7 +217,7 @@ void __fastcall sub_005121A0_DrawClipped(D2CmpCelContextStrc* context, int x, in
 }
 
 struct D2CelStrc;
-int __stdcall D2CMPSpriteValidate(D2CmpCelContextStrc* pContext, int nArg2, int nArg3); // 0x006001F0
+int __stdcall D2CMPSpriteValidate(D2CmpSpriteContextStrc* context, int async, int flags); // 0x006001F0
 extern int* gpShadowTable_007C9150; // 0x007C9150
 
 // 0x005122E0
