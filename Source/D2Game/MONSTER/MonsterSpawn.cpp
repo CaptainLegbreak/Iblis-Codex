@@ -61,16 +61,6 @@ struct D2Act3Quest6Strc;
 
 struct D2Act3Quest7Strc;
 
-struct D2UnkMonCreateStrc2
-{
-    int nRecordCount;
-    int unk0x04;
-    unsigned char unk0x08;
-    unsigned char pad0x09[3];
-    D2UnkMonCreateStrc3 records[4];
-};
-
-
 #include "D2GameFuncs.h"
 #include "D2CommonApi2.h"
 #include "D2CMPApi.h"

@@ -1156,6 +1156,54 @@ struct Record
     unsigned char tail[3];
 };
 
+// Records several D2Game files share. The block is 64 names (docs/declaration-order.md), so no includer's
+// count moves modulo 64; keep it that way when changing it.
+typedef void (__fastcall* QUESTINIT)(D2QuestDataStrc* pQuestData);
+
+struct D2QuestIntroTableStrc
+{
+    QUESTINIT pfInit; // 0x00
+    unsigned char nAct; // 0x04
+    unsigned char pad0x05[3]; // 0x05
+};
+
+typedef void (__fastcall* LevelCallback)(unsigned int, int);
+
+struct D2ServerCallbacks
+{
+    char unk_00[44]; // 0x00
+    LevelCallback levelUp; // 0x2C
+};
+
+struct D2Unk0056DCC0Strc
+{
+    int nUnk0x00; // 0x00
+    int nUnk0x04; // 0x04
+    int nUnk0x08; // 0x08
+    int f_C; // 0x0C
+    int f_10; // 0x10
+    int nUnk0x14; // 0x14
+    int nUnk0x18; // 0x18
+    int nUnk0x1C; // 0x1C
+    void* pUnk0x20; // 0x20
+};
+
+struct D2UnkMonCreateStrc2
+{
+    int nRecordCount; // 0x00
+    int unk0x04; // 0x04
+    unsigned char unk0x08; // 0x08
+    unsigned char pad0x09[3]; // 0x09
+    D2UnkMonCreateStrc3 records[4]; // 0x0C
+};
+
+D2_CHECK_SIZE(D2QuestIntroTableStrc, 0x08);
+D2_CHECK_SIZE(D2ServerCallbacks, 0x30);
+D2_CHECK_OFFSET(D2ServerCallbacks, levelUp, 0x2C);
+D2_CHECK_SIZE(D2Unk0056DCC0Strc, 0x24);
+D2_CHECK_SIZE(D2UnkMonCreateStrc3, 0x0C);
+D2_CHECK_SIZE(D2UnkMonCreateStrc2, 0x3C);
+
 typedef unsigned int size_t;
 
 typedef unsigned __int64 uint64_t;
