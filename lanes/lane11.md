@@ -4,6 +4,7 @@ The naming part of the link debt (tools/linkdebt.py): declarations still carryin
 
 ## Ready
 
+- **lane11/names-d2common-tilesub 1255af68b, on main #509** (queue item 5, D2Common). TileSub.cpp's 7 placeholder functions take DRLGTILESUB_, the prefix of D2MOO's DrlgTileSub.cpp. They are the floor and wall grid getters, preset units, substitution-group placement and test, the whole-level pass and the waypoint/shrine pass. The earlier flip was a name clash, not a codegen change: the file already has a 4-parameter DRLGTILESUB_GetWallGridEntry, so the checker found no symbol for 0x0066F380. That function is DRLGTILESUB_GetFirstWallGridEntry. Plan: lanes/names/prefix-d2common-tilesub.tsv. Link debt unchanged (every spelling renamed together). Audit guard: no count rose. Full build: VERIFIED tree b2dd2f3dae3d001e067911b2946b0c1d8b7e9ce3, Game.exe identical, 14,927 / 14,927 placed, borrowed code 0, borrowed data 253 B, 0 not all equal.
 - **lane11/names-d2common-cube 24d87cd54, on main #509** (queue item 5, D2Common). The cubemain parser takes D2MOO's names, from HoradricCube.cpp at the 1.14d addresses:
     - sub_00668600_CubeMainInputParser -> DATATBLS_CubeMainInputParser
     - sub_00669080_CubeInputLinker -> DATATBLS_CubeMainInputLinker
@@ -75,6 +76,7 @@ The naming part of the link debt (tools/linkdebt.py): declarations still carryin
 
 ## Claimed
 
+- Sat Nov 28 07:38 PST 2026: check-in. names-d2common-tilesub posted. Next: D2Game files with a clear subject.
 - Sat Nov 28 07:15 PST 2026: check-in. names-d2common-cube posted; next, why TileSub.cpp flips on a pure rename.
 - Sat Nov 28 06:21 PST 2026: check-in. Declaration-order units of string-literals-2: MonsterTbls.cpp, MonsterAI.cpp and SUNITNPC.CPP are no longer claimed and stay equal with the `""` literal; they go in the next branch. D2Comp.cpp 0x005041B0 and ItemTbls_00634DC0.cpp 0x00634DC0: probing which shift of the count ahead of the function (docs/declaration-order.md steps 2-4) makes them equal again (none in 1-8 for D2Comp so far). The D2Client units wait for the end of today's restart.
 - Sat Nov 28 05:34 PST 2026: check-in. string-literals-2 is on main. string-spellings-1 and string-literals-3 are posted. Next: the same for D2Client, Storm, Fog and D2CMP once today's restart is over; the 7 declaration-order units of string-literals-2; then queue item 5 outside the restart modules.

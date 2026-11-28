@@ -1,0 +1,8 @@
+va	old_name	new_name	source	file	confidence	reason
+0x0066F350	sub_0066F350_GetFloorGridEntry	DRLGTILESUB_GetFloorGridEntry	inferred	Source/D2Common/DRLG/TileSub.cpp	medium	DRLGTILESUB: D2MOO DrlgTileSub.cpp prefix
+0x0066F380	sub_0066F380_GetWallGridEntry	DRLGTILESUB_GetFirstWallGridEntry	inferred	Source/D2Common/DRLG/TileSub.cpp	medium	DRLGTILESUB: D2MOO DrlgTileSub.cpp prefix
+0x0066FA10	sub_0066FA10_AddPresetUnits	DRLGTILESUB_AddPresetUnits	inferred	Source/D2Common/DRLG/TileSub.cpp	medium	DRLGTILESUB: D2MOO DrlgTileSub.cpp prefix
+0x0066FAD0	sub_0066FAD0_PlaceSubstGroup	DRLGTILESUB_PlaceSubstGroup	inferred	Source/D2Common/DRLG/TileSub.cpp	medium	DRLGTILESUB: D2MOO DrlgTileSub.cpp (unnamed there, 1.14d 0x0066FAD0)
+0x0066FCF0	sub_0066FCF0_CanPlaceSubstGroup	DRLGTILESUB_CanPlaceSubstGroup	inferred	Source/D2Common/DRLG/TileSub.cpp	medium	DRLGTILESUB: D2MOO DrlgTileSub.cpp (unnamed there, 1.14d 0x0066FCF0)
+0x0066FF50	sub_0066FF50_SubstituteAll	DRLGTILESUB_SubstituteAll	inferred	Source/D2Common/DRLG/TileSub.cpp	medium	DRLGTILESUB: D2MOO DrlgTileSub.cpp prefix
+0x006707A0	sub_006707A0_SubstWaypointShrine	DRLGTILESUB_SubstWaypointShrine	inferred	Source/D2Common/DRLG/TileSub.cpp	medium	DRLGTILESUB: D2MOO DrlgTileSub.cpp (unnamed there, 1.14d 0x006707A0)
