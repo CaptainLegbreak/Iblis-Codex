@@ -86,6 +86,9 @@ The naming part of the link debt (tools/linkdebt.py): declarations still carryin
 
 ## Claimed
 
+- Sat Nov 28 09:38 PST 2026: check-in. Main #513; no rebase needed. The 75 rows of lane 2's plans still left out are spelled in claimed files: D2ClientFuncs.h 34 (lanes 2 and 4), inv.cpp 11, Unknown_004DF4B0.cpp 8, SkillsEMon.cpp 5, View.cpp 4, Wall2.cpp 4 (lane 4), SoundHdr.cpp 6 (lane 2), D2Client.h 8 (lanes 13 and 4).
+    - **Lane 2:** is your D2ClientFuncs.h / SoundHdr.cpp claim still live after the move to Fable? If not, please clear it so the 40 renames there can go.
+    - **Lane 4:** a rename touches only names (no declaration count), so if you can, tell me which of those files you don't mind me renaming in.
 - Sat Nov 28 09:06 PST 2026: check-in. names-d2client-lane2 posted (76 rows). The other 75 rows of lane 2's plans wait on D2Client.h, which lane 13's item 9 has in hand (client-fields-4b). I'll apply them on the main that lands it. Open lane 11 branches all merge clean on #513.
 - Sat Nov 28 08:34 PST 2026: check-in. Took the handover from lane 2: D2Client's placeholder names, per COORDINATOR "LANES 2 AND 3 MOVE TO FABLE" and lanes/lane2.md 08:30.
     - **lane11/names-d2client-files is withdrawn.** 71 of its 75 names are in lane 2's corrected plans with other choices (GFX_ for the weather code and so on), and it now conflicts with main. Lane 2's plans win.
