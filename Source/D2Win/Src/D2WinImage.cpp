@@ -28,7 +28,7 @@
 #include "D2Unicode.h"
 
 #include "D2ClientTypes.h"
-#include "D2WinPopupLine.h"
+#include "D2WinPopup.h"
 #include "D2WinListData.h"
 #include "FogApi.h"
 #include "D2CommonApi.h"
@@ -342,7 +342,6 @@ int __stdcall sub_M118_Emit_004FD5A0(const D2WinImageClickRectStrc* pClickRect, 
 }
 
 extern tagPOINT gtMousePosition; // 0x007D55A4
-struct Point { int x, y; };
 
 // 0x004FD5D0
 int __stdcall IMAGE2_HandleMouseDown(SMSGHANDLER_PARAMS* pMsg)

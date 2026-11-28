@@ -1131,7 +1131,7 @@ unsigned short __fastcall MONSTERUNIQUE_GetNameSeed(D2UnitStrc* pUnit)
 }
 
 // 0x005A0160
-extern "C" __declspec(dllexport) void __fastcall sub_005A0160(D2UnitStrc* pUnit, unsigned short wValue) {
+extern "C" __declspec(dllexport) void __fastcall MONSTERUNIQUE_SetNameSeed(D2UnitStrc* pUnit, unsigned short wValue) {
     if (pUnit && pUnit->dwUnitType == UNIT_MONSTER && pUnit->pMonsterData) {
         pUnit->pMonsterData->wNameSeed = wValue;
     }
@@ -1182,7 +1182,7 @@ short __fastcall MONSTERUNIQUE_GetBossHcIdx(D2UnitStrc* pUnit)
 }
 
 // 0x005A0200
-extern "C" __declspec(dllexport) void __fastcall sub_005A0200(D2UnitStrc* pUnit, unsigned short wValue) {
+extern "C" __declspec(dllexport) void __fastcall MONSTERUNIQUE_SetBossHcIdx(D2UnitStrc* pUnit, unsigned short wValue) {
     if (pUnit && pUnit->dwUnitType == UNIT_MONSTER && pUnit->pMonsterData) {
         pUnit->pMonsterData->wBossHcIdx = wValue;
     }
@@ -3632,7 +3632,7 @@ D2UnitStrc* __fastcall D2GAME_SpawnSuperUnique(D2GameStrc* pGame, D2ActiveRoomSt
             pMonsterData->nTypeFlag |= 2;
         }
     }
-    sub_005A0200(pMonster, nSuperUnique);
+    MONSTERUNIQUE_SetBossHcIdx(pMonster, nSuperUnique);
 
     unsigned char bUModUsageTable[256];
     memset(bUModUsageTable, 0, sgptDataTables->nMonUModTxtRecordCount);

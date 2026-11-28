@@ -34,8 +34,8 @@ void __fastcall GAME_CalcCdKeyChecksum(char* szKey, unsigned int* pChecksum); //
 int __fastcall WINMAIN_DecodeCdKey(const char* szCdKey, unsigned int* pProduct, unsigned int* pValue); // 0x00449920
 int __cdecl WINMAIN_PopStateValue(); // 0x0044B480
 int __stdcall WINMAIN_ShowCommandLineHelp(const D2CmdParamsStrc* pParams, int nUnused); // 0x0044B4E0
-int __stdcall WINMAIN_HandleExtraArgument(int nArg); // 0x0044B5C0
-int __stdcall WINMAIN_HandleArgumentError(int nArg); // 0x0044B5D0
+int __stdcall WINMAIN_HandleExtraArgument(const char* szArgument); // 0x0044B5C0
+int __stdcall WINMAIN_HandleArgumentError(const char* szArgument); // 0x0044B5D0
 int __stdcall WINMAIN_SetLaunchMode(const D2CmdParamsStrc* pParams, int nUnused); // 0x0044B600
 int __stdcall WINMAIN_LauncherRun(void* hInstance, D2ConfigStrc* pRecord); // 0x0044B8A0
 int __stdcall WINMAIN_PollSystemPackets(int nUnused); // 0x0044BAD0

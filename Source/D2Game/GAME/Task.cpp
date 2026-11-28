@@ -121,7 +121,7 @@ struct D2TaskGameStrc
 
 
 // 0x005641C0
-void __fastcall sub_005641C0_Init(D2LinkStrc* list)
+void __fastcall TASK_InitList(D2LinkStrc* list)
 {
     list->pPrev = list;
     list->pNext = list;

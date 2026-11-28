@@ -2719,7 +2719,8 @@ D2UnitStrc* __fastcall OBJMODE_DropFromChestTCWithQuality(D2ObjOperateFnStrc* pO
 
     int nItemDropCount = 0;
     D2UnitStrc* ppDroppableItems[6] = {};
-    sub_0055A6D0_DropTC(ptGame, pOp->hObject, pOp->hPlayer, pTCExRecord, nItemQuality, nTCIndex, 0, ppDroppableItems, &nItemDropCount, 6);
+// build: symbol ?ITEMS_DropTreasureClass@* 0x0055A6D0
+    ITEMS_DropTreasureClass(ptGame, pOp->hObject, pOp->hPlayer, pTCExRecord, nItemQuality, nTCIndex, 0, ppDroppableItems, &nItemDropCount, 6);
     return ppDroppableItems[0];
 }
 

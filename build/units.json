@@ -8513,22 +8513,6 @@
    ]
   },
   {
-   "file": "Source/D2Launch/Unknown_0042E5A0.cpp",
-   "rank": 0,
-   "functions": [
-    {
-     "va": "0x0042E620",
-     "length": 10,
-     "name": "?isNewline@Unicode@@QBEHXZ"
-    },
-    {
-     "va": "0x0042E630",
-     "length": 32,
-     "name": "?isAlpha@Unicode@@QBEHXZ"
-    }
-   ]
-  },
-  {
    "file": "Source/D2Launch/Src/CharSel.cpp",
    "rank": 0,
    "functions": [
@@ -9016,6 +9000,16 @@
      "va": "0x0042E610",
      "length": 4,
      "name": "@sub_0042E610_GetValue@4"
+    },
+    {
+     "va": "0x0042E620",
+     "length": 10,
+     "name": "?isNewline@Unicode@@QBEHXZ"
+    },
+    {
+     "va": "0x0042E630",
+     "length": 32,
+     "name": "?isAlpha@Unicode@@QBEHXZ"
     },
     {
      "va": "0x0042E650",
@@ -36675,7 +36669,7 @@
     {
      "va": "0x0052BEC0",
      "length": 3,
-     "name": "sub_0052BEC0_Nop"
+     "name": "GAME_DefaultUnusedCallback24"
     },
     {
      "va": "0x0052BEE0",
@@ -36705,27 +36699,27 @@
     {
      "va": "0x0052BF30",
      "length": 3,
-     "name": "sub_0052BF30_Nop"
+     "name": "GAME_DefaultUnusedCallback40"
     },
     {
      "va": "0x0052BF40",
      "length": 3,
-     "name": "?sub_0052BF40_Stub@@YGXHHHH@Z"
+     "name": "?GAME_DefaultUnusedCallback44@@YGXHHHH@Z"
     },
     {
      "va": "0x0052BF50",
      "length": 3,
-     "name": "sub_0052BF50_Return0"
+     "name": "GAME_DefaultUnusedCallback48"
     },
     {
      "va": "0x0052BF60",
      "length": 3,
-     "name": "sub_0052BF60_Return0"
+     "name": "GAME_DefaultUnusedCallback4C"
     },
     {
      "va": "0x0052BF70",
      "length": 3,
-     "name": "sub_0052BF70_Return0"
+     "name": "GAME_DefaultUnusedCallback50"
     },
     {
      "va": "0x0052BF80",
@@ -37204,12 +37198,12 @@
     {
      "va": "0x0052E650",
      "length": 85,
-     "name": "?sub_0052E650_Ptr@D2StormHashTable0052E650Strc@@QAEPADIH@Z"
+     "name": "?Ptr@D2StormHashTable0052E650Strc@@QAEPADIH@Z"
     },
     {
      "va": "0x0052E6B0",
      "length": 20,
-     "name": "sub_0052E6B0"
+     "name": "?Ptr@D2GameDataTableStrc@@QAEPAUD2GameStrc@@I@Z"
     },
     {
      "va": "0x0052E6D0",
@@ -37419,7 +37413,7 @@
     {
      "va": "0x00530820",
      "length": 148,
-     "name": "sub_00530820_New"
+     "name": "?New@D2GameDataTableStrc@@QAEPAUD2GameStrc@@IPAUHASHKEY_NONE@@HH@Z"
     },
     {
      "va": "0x005308C0",
@@ -40098,7 +40092,7 @@
     {
      "va": "0x005347B0",
      "length": 3,
-     "name": "?sub_005347B0_Stub5@@YIXHHHHH@Z"
+     "name": "?DEBUG_ReportHitChance@@YIXHHHHH@Z"
     },
     {
      "va": "0x005347C0",
@@ -40113,7 +40107,7 @@
     {
      "va": "0x005347E0",
      "length": 3,
-     "name": "?sub_005347E0_Stub5@@YIXHHHHH@Z"
+     "name": "?DEBUG_ReportAbsorb@@YIXHHHHH@Z"
     },
     {
      "va": "0x005347F0",
@@ -40415,7 +40409,7 @@
     {
      "va": "0x00536B40",
      "length": 10,
-     "name": "@SUNITPROXY_GetSeedFromNpcControl@4"
+     "name": "?SUNITPROXY_GetSeedFromNpcControl@@YIPATD2SeedStrc@@PAUD2GameStrc@@@Z"
     },
     {
      "va": "0x00536B50",
@@ -42521,7 +42515,7 @@
     {
      "va": "0x00543520",
      "length": 19,
-     "name": "sub_00543520"
+     "name": "QUESTS_GetPlayerQuestRecord"
     },
     {
      "va": "0x00543540",
@@ -42813,12 +42807,12 @@
     {
      "va": "0x00545290",
      "length": 39,
-     "name": "@QUESTS_QuickCheckPlayerGUID@8"
+     "name": "?QUESTS_QuickCheckPlayerGUID@@YIHPAUD2QuestGUIDStrc@@H@Z"
     },
     {
      "va": "0x005452C0",
      "length": 42,
-     "name": "@QUESTS_CheckPlayerGUID@8"
+     "name": "?QUESTS_CheckPlayerGUID@@YIHPAUD2QuestDataStrc@@H@Z"
     },
     {
      "va": "0x005452F0",
@@ -44152,7 +44146,7 @@
     {
      "va": "0x00553970",
      "length": 11,
-     "name": "@SUNIT_SetTimerOnUnit@8"
+     "name": "?SUNIT_SetTimerOnUnit@@YIXPAUD2UnitStrc@@PAUD2EventTimerStrc@@@Z"
     },
     {
      "va": "0x00553980",
@@ -44840,7 +44834,7 @@
     {
      "va": "0x005641C0",
      "length": 6,
-     "name": "?sub_005641C0_Init@@YIXPAUD2LinkStrc@@@Z"
+     "name": "?TASK_InitList@@YIXPAUD2LinkStrc@@@Z"
     },
     {
      "va": "0x005641D0",
@@ -46207,17 +46201,17 @@
     {
      "va": "0x00572DA0",
      "length": 24,
-     "name": "@MONSTERAI_GetInteractUnitCount@4"
+     "name": "?MONSTERAI_GetInteractUnitCount@@YIHPAUD2MonsterInteractStrc@@@Z"
     },
     {
      "va": "0x00572DC0",
      "length": 27,
-     "name": "@MONSTERAI_HasInteractUnit@4"
+     "name": "?MONSTERAI_HasInteractUnit@@YIHPAUD2MonsterInteractStrc@@@Z"
     },
     {
      "va": "0x00572DE0",
      "length": 26,
-     "name": "@MONSTERAI_IsInteractingWith@8"
+     "name": "?MONSTERAI_IsInteractingWith@@YIHPAUD2MonsterInteractStrc@@PAUD2UnitStrc@@@Z"
     },
     {
      "va": "0x00572E00",
@@ -52402,7 +52396,7 @@
     {
      "va": "0x005A0160",
      "length": 21,
-     "name": "@sub_005A0160@8"
+     "name": "@MONSTERUNIQUE_SetNameSeed@8"
     },
     {
      "va": "0x005A0180",
@@ -52417,12 +52411,12 @@
     {
      "va": "0x005A01E0",
      "length": 26,
-     "name": "@sub_005A01E0@4"
+     "name": "@MONSTERUNIQUE_GetBossHcIdx@4"
     },
     {
      "va": "0x005A0200",
      "length": 21,
-     "name": "@sub_005A0200@8"
+     "name": "@MONSTERUNIQUE_SetBossHcIdx@8"
     },
     {
      "va": "0x005A0220",

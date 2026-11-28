@@ -3,6 +3,7 @@
 #include "D2GfxTypes.h"
 #include "D2GlideTypes.h"
 #include "D2DrlgMaps.h"
+#include "D2CoordPair.h"
 #include "FogApi.h"
 #include "D2CMPApi.h"
 #include "D2GlideApi.h"
@@ -283,7 +284,6 @@ extern "C" const char gszEmptyAssertText; // 0x006CC837
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
 
-struct D2CoordPairStrc { int nX; int nY; };
 static void __stdcall sub_006C8DA0_DrawLine(const D2CoordPairStrc* pFrom, const D2CoordPairStrc* pTo, unsigned char nColor); // 0x006C8DA0
 
 // 0x006C8F70

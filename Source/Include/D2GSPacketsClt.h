@@ -25,6 +25,14 @@ struct D2GSPacketClt13 // 0x09 bytes, read by D2GAME_PACKETCALLBACK_Rcv0x13_Inte
     int dwUnitGUID; // 0x05
 };
 
+struct D2GSPacketClt14 // variable size, read by D2GAME_PACKETCALLBACK_Rcv0x14_HandleOverheadChat
+{
+    unsigned char nHeader; // 0x00
+    unsigned char nMessageType; // 0x01
+    unsigned char nLang; // 0x02
+    char szMessage[256]; // 0x03: the text, then a name (both zero-terminated)
+};
+
 struct D2GSPacketClt16 // 0x0D bytes, read by D2GAME_PACKETCALLBACK_Rcv0x16_PickItemOnGround
 {
     unsigned char nHeader; // 0x00

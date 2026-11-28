@@ -810,7 +810,7 @@ void __fastcall ACT3Q5_UnitIterate_DeleteKhalimItems(D2GameStrc* pGame, D2UnitSt
 
 struct D2ObjOperateFnStrc;
 
-D2BitBufferStrc* __fastcall sub_00543520(D2GameStrc* pGame, D2UnitStrc* pPlayer); // 0x00543520
+D2BitBufferStrc* __fastcall QUESTS_GetPlayerQuestRecord(D2GameStrc* pGame, D2UnitStrc* pPlayer); // 0x00543520
 
 
 
@@ -840,9 +840,9 @@ int __fastcall OBJECTS_OperateFunction53_CompellingOrb(D2ObjOperateFnStrc* pOp, 
                 QUESTS_DeleteItem(pOp->pGame, pOp->hPlayer, ' 2fq');
 
                 pQuestFlags = PLAYER_GetQuestFlags(pOp->pGame, pOp->hPlayer);
-                if (QUESTRECORD_GetQuestState(pQuestFlags, 21, 4) && !QUESTRECORD_GetQuestState(sub_00543520(pOp->pGame, pOp->hPlayer), 21, 0))
+                if (QUESTRECORD_GetQuestState(pQuestFlags, 21, 4) && !QUESTRECORD_GetQuestState(QUESTS_GetPlayerQuestRecord(pOp->pGame, pOp->hPlayer), 21, 0))
                 {
-                    QUESTRECORD_SetQuestState(sub_00543520(pOp->pGame, pOp->hPlayer), 21, 0);
+                    QUESTRECORD_SetQuestState(QUESTS_GetPlayerQuestRecord(pOp->pGame, pOp->hPlayer), 21, 0);
                 }
 
                 D2UnitStrc* pCompellingOrb = SUNIT_GetServerUnit(pOp->pGame, 1, pQuestDataEx->nCompellingOrbGUID);

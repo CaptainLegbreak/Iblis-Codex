@@ -166,13 +166,6 @@ void __fastcall ITEM_ShowTimedHint(void* pOwner, int nDelayA, int nDelayC, unsig
 
 
 
-struct D2PalShiftNodeStrc
-{
-    int nId;
-    char unk0x04[0x1000];
-    D2PalShiftNodeStrc* pNext;
-};
-
 
 void __cdecl VIEW_FreeCels(); // 0x00475EB0
 

@@ -92,7 +92,7 @@ char* __fastcall DEBUG_ClearText(int nUnused, char* szText)
 }
 
 // 0x005347B0
-void __fastcall sub_005347B0_Stub5(int nUnused1, int nUnused2, int nUnused3, int nUnused4, int nUnused5)
+void __fastcall DEBUG_ReportHitChance(int nUnused1, int nUnused2, int nUnused3, int nUnused4, int nUnused5)
 {
 }
 
@@ -107,7 +107,7 @@ void __fastcall DEBUG_Stub9(int nUnused1, int nUnused2, int nUnused3, int nUnuse
 }
 
 // 0x005347E0
-void __fastcall sub_005347E0_Stub5(int nUnused1, int nUnused2, int nUnused3, int nUnused4, int nUnused5)
+void __fastcall DEBUG_ReportAbsorb(int nUnused1, int nUnused2, int nUnused3, int nUnused4, int nUnused5)
 {
 }
 

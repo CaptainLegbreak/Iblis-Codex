@@ -25,8 +25,6 @@ struct UnicodeChar;
 
 struct SMSGHANDLER_PARAMS;
 
-struct Obj004FDA80;
-
 // build: symbol _strncpy 0x00687330
 struct Unicode
 {
@@ -76,16 +74,11 @@ int __fastcall D2Win_10127_SetFont(int nArg); // 0x00502EF0
 void __fastcall sub_00526F20_ToUnicode(Unicode* pDst, const char* szSrc, int nMaxLength); // 0x00526F20
 
 
-struct Obj004FDA80
-{
-    unsigned short wValue00;
-};
-
 extern "C" unsigned int __cdecl strlen(const char* szString);
 
 extern "C" char* __cdecl strcpy(char* szDest, const char* szSource);
 
-extern "C" int __fastcall sub_004FDA80_IsColorCodePrefix(Obj004FDA80* pObj); // 0x004FDA80
+extern "C" int __fastcall sub_004FDA80_IsColorCodePrefix(const Unicode* pChar); // 0x004FDA80
 
 extern "C" unsigned short* __fastcall sub_005267E0_2(unsigned short* pDst, const unsigned short* pSrc); // 0x005267E0
 
@@ -440,7 +433,6 @@ static void __stdcall EDITBOX_GetCaretPosition(int* pX, int* pY, D2WinEditBoxStr
 
 extern tagPOINT gtMousePosition; // 0x007D55A4
 
-struct Point { int x, y; };
 
 // 0x004FE710
 int __stdcall EDITBOX_HandleMultiLineMouseDown(SMSGHANDLER_PARAMS* pMsg)
@@ -1241,7 +1233,7 @@ int __fastcall D2Win_10074(D2WinEditBoxStrc* pEditBox, char nChar)
         if (!D2Win_10128(nChar))
         {
             const unsigned int dwEditBoxFlags = pEditBox->dwEditBoxFlags;
-            if (!((dwEditBoxFlags & 0x20) && sub_004FDA80_IsColorCodePrefix((Obj004FDA80*)&wKey))
+            if (!((dwEditBoxFlags & 0x20) && sub_004FDA80_IsColorCodePrefix((Unicode*)&wKey))
                 && !((dwEditBoxFlags & 8) && nChar == '\r')
                 && !((dwEditBoxFlags & 0x10) && nChar == 0x0E)
                 && nChar != 0x16 && nChar != 3 && nChar != 0x18 && nChar != 1)
