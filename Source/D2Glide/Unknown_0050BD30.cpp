@@ -58,7 +58,7 @@ extern void (__stdcall* gpfnGrDrawVertexArray)(int nMode, int nCount, void** ppV
 
 void __fastcall GLPERSPECTIVE_PerspectiveTransform(int nX, int nY, int nZ, int* pScreenX, int* pScreenY); // 0x0050DD60
 
-int gaGlideDebugFontCharWidths[96]; // 0x008802C8
+extern int gaGlideDebugFontCharWidths[96]; // 0x008802C8
 
 int gnGlideDebugFontTmu; // 0x00880450
 

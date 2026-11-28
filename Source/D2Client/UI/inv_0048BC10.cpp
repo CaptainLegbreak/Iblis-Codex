@@ -205,9 +205,9 @@ void __cdecl INV_CloseCubePanel(); // 0x0048A050
 
 extern int gnInvMouseX; // 0x007BCA4C
 
-D2InventoryGridInfoStrc gtNpcInvGrid; // 0x007BCB58
+extern D2InventoryGridInfoStrc gtNpcInvGrid; // 0x007BCB58
 
-D2InvRectStrc gtNpcInvRect; // 0x007BCBB0
+extern D2InvRectStrc gtNpcInvRect; // 0x007BCBB0
 
 extern int gnInvMouseY; // 0x007BCBD8
 
@@ -300,7 +300,7 @@ int __stdcall INV_IsCursorInRect(int nLeft, int nTop, int nRight, int nBottom); 
 
 extern D2BodyLocRectStrc gaBodyLocRects[11];                                                       // 0x007BCD38
 
-int gbBuySellPressed;                                                                                      // 0x007BCEA0
+extern int gbBuySellPressed; // 0x007BCEA0
 
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);                                // 0x00681EF0
 
