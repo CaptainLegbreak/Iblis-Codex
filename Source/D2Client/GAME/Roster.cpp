@@ -21,18 +21,6 @@ struct D2RosterGroupStrc;
 
 struct D2RosterCorpseStrc;
 
-struct Obj00479B80;
-
-struct Obj00479BA0;
-
-struct Obj00479D20;
-
-struct Obj0047A1B0;
-
-struct Obj0047A1E0;
-
-struct Obj0047A670;
-
 extern D2RosterPetStrc* gpRosterPets; // 0x007BB5BC
 
 
@@ -53,60 +41,6 @@ void __fastcall MSG_SendPartyCommand(int nCommand, int nUnitId); // 0x00478780
 void __cdecl ROSTER_RebuildRosterOrder(); // 0x00479AB0
 
 
-
-struct Obj00479B80 {
-    unsigned int dwUnknown00;
-    unsigned int dwUnknown04;
-    unsigned int dwUnknown08;
-    unsigned int dwUnknown0C;
-    unsigned int f_10;
-    unsigned int dwUnknown14;
-    unsigned int dwValue18;
-};
-
-struct Obj00479BA0 {
-    unsigned int dwUnknown00;
-    unsigned int dwUnknown04;
-    unsigned int dwUnknown08;
-    unsigned int dwUnknown0C;
-    unsigned int f_10;
-    unsigned int dwUnknown14;
-    unsigned int dwUnknown18;
-    unsigned int dwValue1C;
-};
-
-struct Obj00479D20 {
-    unsigned int dwUnknown00;
-    unsigned int dwUnknown04;
-    unsigned int dwUnknown08;
-    unsigned int dwUnknown0C;
-    unsigned int f_10;
-    unsigned int dwUnknown14;
-    unsigned int dwUnknown18;
-    unsigned int dwUnknown1C;
-    unsigned int dwUnknown20;
-    unsigned int dwUnknown24;
-    unsigned int dwUnknown28;
-    unsigned int dwUnknown2C;
-    unsigned int dwValue30;
-};
-
-struct Obj0047A1B0 { unsigned char bUnknown00[0x28]; unsigned int dwValue28; unsigned int dwValue2C; };
-
-struct Obj0047A1E0 {
-    unsigned int dwUnknown00;
-    unsigned int dwUnknown04;
-    unsigned int dwUnknown08;
-    unsigned int dwUnknown0C;
-    unsigned int f_10;
-    unsigned int dwUnknown14;
-    unsigned int dwUnknown18;
-    unsigned int dwUnknown1C;
-    unsigned int dwUnknown20;
-    unsigned int dwValue24;
-};
-
-struct Obj0047A670 { unsigned char bUnknown00[0x1C]; int nMode1C; };
 
 struct D2PlayerDataStrc;
 
@@ -748,11 +682,11 @@ unsigned char* __fastcall ROSTER_GetGuildName(D2StoredUnitRecordStrc* pRosterUni
 }
 
 // 0x00479B80
-extern "C" __declspec(dllexport) unsigned int __fastcall ROSTER_GetKillCount(Obj00479B80* pObj) {
-    if (!pObj) {
+int __fastcall ROSTER_GetKillCount(D2StoredUnitRecordStrc* pEntry) {
+    if (!pEntry) {
         return 0;
     }
-    return pObj->dwValue18;
+    return pEntry->dwKillCount;
 }
 
 // 0x00479B90
@@ -767,9 +701,9 @@ int __fastcall ROSTER_GetLevel(D2StoredUnitRecordStrc* pEntry)
 }
 
 // 0x00479BA0
-extern "C" __declspec(dllexport) unsigned int __fastcall ROSTER_GetClassId(Obj00479BA0* pObj) {
-    if (pObj) {
-        return pObj->dwValue1C;
+int __fastcall ROSTER_GetClassId(D2StoredUnitRecordStrc* pEntry) {
+    if (pEntry) {
+        return pEntry->dwClassId;
     }
     return 0;
 }
@@ -857,9 +791,9 @@ int __fastcall ROSTER_TestHostileFlag(D2StoredUnitRecordStrc* pEntry)
 }
 
 // 0x00479D20
-extern "C" __declspec(dllexport) unsigned int __fastcall ROSTER_GetPartyFlags(Obj00479D20* pObj) {
-    if (pObj) {
-        return pObj->dwValue30;
+int __fastcall ROSTER_GetPartyFlags(D2StoredUnitRecordStrc* pEntry) {
+    if (pEntry) {
+        return pEntry->dwPartyFlags;
     }
     return 1;
 }
@@ -1154,20 +1088,20 @@ int __fastcall ROSTER_IsNotSquelched(int nUnitId)
 }
 
 // 0x0047A1B0
-extern "C" __declspec(dllexport) void __fastcall ROSTER_GetPosition(Obj0047A1B0* pObj, unsigned int* pFirst, unsigned int* pSecond) {
-    if (pObj) {
-        *pFirst = pObj->dwValue28;
-        *pSecond = pObj->dwValue2C;
+void __fastcall ROSTER_GetPosition(D2StoredUnitRecordStrc* pEntry, int* pX, int* pY) {
+    if (pEntry) {
+        *pX = pEntry->dwPosX;
+        *pY = pEntry->dwPosY;
     } else {
-        *pFirst = 0;
-        *pSecond = 0;
+        *pX = 0;
+        *pY = 0;
     }
 }
 
 // 0x0047A1E0
-extern "C" __declspec(dllexport) unsigned int __fastcall ROSTER_GetLevelId(Obj0047A1E0* pObj) {
-    if (pObj) {
-        return pObj->dwValue24;
+int __fastcall ROSTER_GetLevelId(D2StoredUnitRecordStrc* pEntry) {
+    if (pEntry) {
+        return pEntry->dwLevelId;
     }
     return 0;
 }
@@ -1406,9 +1340,9 @@ int __fastcall ROSTER_PlayerAllowsLoot(D2StoredUnitRecordStrc* pEntry)
 }
 
 // 0x0047A670
-extern "C" __declspec(dllexport) int __fastcall ROSTER_IsMaleClass(Obj0047A670* pObj) {
-    if (pObj) {
-        switch (pObj->nMode1C) {
+int __fastcall ROSTER_IsMaleClass(D2StoredUnitRecordStrc* pEntry) {
+    if (pEntry) {
+        switch (pEntry->dwClassId) {
         case 0:
         case 1:
         case 6:
