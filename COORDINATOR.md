@@ -572,6 +572,8 @@ Note for item 3, from lane 2: in inv_0048BC10 and inv_0048DD90 (lane 4's), the g
 
 ## Merge log (newest first)
 
+- #520 (j273, 16:05 PT): 18 branches across lanes 1, 3, 4, 7, 8, 9, 11. Game.exe identical, casts 4,502 -> 4,484. Rebase onto #520: lane 11 unsourced-literals-4, lane 4 run-islands-7. **lanes/backlog.md now regenerated after every round.**
+
 - #519 (j272, 15:40 PT): 18 branches across lanes 1-9. Game.exe identical. Held: lane 11 unsourced-literals-4 (conflict in this round: rebase onto #519). Iblis-Engine #32 merged (sync to #517).
 
 - #518 (j271, 14:50 PT): 13 branches, the first from lanes 7 (names-d2game-a), 8 (types-d2client-a) and 9 (structs-d2gdi, structs-d2win); lane 1 plrmsg-chat; lane 3 noinline-needless; lane 4 overlay-record, packet-table, warp-record-2; lane 5 monster2-views, quests-guid-views, unit2-views; lane 6 files-d2launch. Game.exe identical. Lane 3 flags-doc-2: superseded by -3 (in #517), drop it. Iblis-Engine #31 merged (architecture decisions doc).
