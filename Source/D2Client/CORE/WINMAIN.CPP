@@ -1900,28 +1900,6 @@ extern char gszModulePath[260]; // 0x007A0320
 extern int gnLaunchResult; // 0x007A0440
 
 
-// 0x0044C6E0
-void __cdecl WINMAIN_DrainPacketQueues()
-{
-    unsigned char pBuffer[0x200];
-    int nLength;
-    do
-    {
-        nLength = CLIENT_DequeueSystemPacket(pBuffer, sizeof(pBuffer));
-        SCMD_HandleSystemPacket(pBuffer, nLength);
-        Sleep(0);
-    }
-    while (nLength != -1);
-
-    do
-    {
-        nLength = CLIENT_DequeueGamePacket(pBuffer, sizeof(pBuffer));
-        SCMD_ProcessPackets(pBuffer, nLength);
-        Sleep(0);
-    }
-    while (nLength != -1);
-}
-
 // 0x0044B4E0
 int __stdcall WINMAIN_ShowCommandLineHelp(const D2CmdParamsStrc* pParams, int nUnused)
 {
