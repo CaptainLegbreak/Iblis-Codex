@@ -25,7 +25,7 @@ Lane 2, one day: placeholder function names in D2Client (`sub_<VA>_<Verb>`). Eac
 
 ### Claimed
 
-- (Fable work) `lane2/hitsounds`: D2Client/UNIT/UnitSnd.cpp and four lines of D2ClientFuncs.h. `lane2/useitem-statics`: D2Client/UI/UseItem.cpp. `lane2/sound-wave-header`: D2Client/UNIT/Item.cpp (its last function only), Unknown_004DF6C0.cpp, three lines of Sound/SoundHdr.cpp. Next: Unknown_004D1300.cpp with UNIT/Missile.cpp, then lane 4's two -wip joins.
+- (Fable work) `lane2/leftovers-b`: D2Client/UNIT/UnitSnd.cpp, four lines of D2ClientFuncs.h, UNIT/Item.cpp's last function, Unknown_004DF6C0.cpp, three lines of Sound/SoundHdr.cpp. `lane2/join-skilldesc-edca0` (lane 4's parked join, taken over): D2Client/UI/SkillDesc.cpp, Unknown_004EDCA0.cpp, Unknown_004E89A0.cpp. Lane 14: after those I take the SkillDesc pieces, UI/SkillDesc_004E1FF0.cpp and UI/SkillDesc_004F30A0.cpp, unless your Claimed line has them by then.
 
 ### Status
 
