@@ -222,8 +222,6 @@ int __cdecl wsprintfA(char* szOut, const char* szFormat, ...);             // 0x
 static int __stdcall SKILLDESC_GetWeaponDamage(int*, int*, int*, int, D2SkillStrc*, int, D2UnitStrc*, int, D2UnitStrc*, int); // 0x004E86F0
 
 
-extern const D2ElemDamageStatsStrc gaElemDamageStats[4];                                          // 0x006DBEF4
-
 #define D2_MAX(a, b) ((a) > (b) ? (a) : (b))
 
 #define D2_MIN(a, b) ((a) < (b) ? (a) : (b))
@@ -244,6 +242,12 @@ extern D2SkillTextPositionStrc gaSkillTextPositions[]; // 0x0072D840
 extern "C" const char gszFormatD[]; // 0x006D57BC
 
 extern const char gszSkillDescFile[]; // 0x006DBF24
+
+// The two elemental-damage tables are declared here, after the names above, on purpose: 0x004E89A0 reloads its two
+// output pointers in an order that depends on how many names precede these two (docs/declaration-order.md).
+// Measured here: equal from 12 names fewer to 10 names more ahead of them, not equal from 15 more.
+extern const D2ElemDamageStatsStrc gaElemDamageStats[4]; // 0x006DBEF4
+extern const int gaElemDamageColors[4]; // 0x006DBEE4
 
 void __fastcall GAME_StrToUpper(Unicode*); // 0x00452180
 
@@ -475,7 +479,7 @@ static int SKILLDESC_AddTextPair(Unicode* wszText, unsigned short nString1, unsi
 static int __stdcall SKILLDESC_AddValueAfterText(Unicode* wszText, unsigned short nStringBefore, unsigned short nStringAfter, int bPlus, int bPercent, int nValue); // 0x004ECB80
 static int __stdcall SKILLDESC_AddFormattedText(Unicode* wszText, int nValue, unsigned short nString); // 0x004ECC80
 static int SKILLDESC_AddNextLevelParam(int nSkillId, int nSkillLevel, Unicode* wszText); // 0x004ED0D0
-static int __stdcall SKILLDESC_AddSeconds(int nFrames, unsigned short nString, int bPlus, Unicode* wszText); // 0x004EDB30
+static int __stdcall SKILLDESC_AddSeconds(Unicode* wszText, int nFrames, unsigned short nString, int bPlus); // 0x004EDB30
 static int SKILLDESC_AddSecondsPlus(unsigned short nString, int nFrames, Unicode* wszText); // 0x004EDC30
 static int __stdcall SKILLDESC_AddElemDuration(Unicode* wszText, D2SkillsTxt* pSkillsTxt, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel); // 0x004EDC40
 int __fastcall SKILLDESC_CltDoLobMissile(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel); // 0x004EFDF0
@@ -2908,52 +2912,7 @@ static inline int ApplyRatio_Inline(int nValue, int nMultiplier, int nDivisor)
     return nMultiplier * nValue / nDivisor;
 }
 
-static inline void AddPoisonDamage_Inline(D2UnitStrc* pUnit, int* pMaxDamage, int* pMinDamage, int* pColor)
-{
-    int nMin = STATLIST_UnitGetStatValue(pUnit, STAT_POISONMINDAM, 0);
-    int nMax = STATLIST_UnitGetStatValue(pUnit, STAT_POISONMAXDAM, 0);
-    if (nMax)
-    {
-        int nMastery = STATLIST_UnitGetStatValue(pUnit, STAT_PASSIVE_POIS_MASTERY, 0);
-        if (nMastery)
-        {
-            nMin += ApplyRatio_Inline(nMin, nMastery, 100);
-            nMax += ApplyRatio_Inline(nMax, nMastery, 100);
-        }
-
-        int nLength = STATLIST_UnitGetStatValue(pUnit, STAT_SKILL_POISON_OVERRIDE_LENGTH, 0);
-        if (nLength <= 0)
-        {
-            int nCount = STATLIST_UnitGetStatValue(pUnit, STAT_POISON_COUNT, 0);
-            if (nCount <= 1)
-            {
-                nCount = 1;
-            }
-            nLength = STATLIST_UnitGetStatValue(pUnit, STAT_POISONLENGTH, 0) / nCount;
-        }
-
-        nMax = nLength * nMax >> 8;
-        nMin = nLength * nMin >> 8;
-        *pColor = 2;
-        *pMinDamage += nMin;
-        *pMaxDamage += nMax;
-    }
-    else
-    {
-    }
-}
-
-static inline void AddPoisonDamageAndClamp_Inline(D2UnitStrc* pUnit, int* pMaxDamage, int* pMinDamage, int* pColor)
-{
-    AddPoisonDamage_Inline(pUnit, pMaxDamage, pMinDamage, pColor);
-
-    if (*pMaxDamage > 0)
-    {
-        *pMinDamage = *pMinDamage < 1 ? 1 : *pMinDamage;
-        *pMaxDamage = D2_MAX(*pMinDamage + 1, *pMaxDamage);
-    }
-}
-
+// 0x004E89A0
 int __stdcall sub_004E89A0_GetElementalDamage(D2UnitStrc* pUnit, int* pMinDamage, int* pMaxDamage, int* pColor, D2SkillStrc* pSkill)
 {
     for (int i = 0; i < 4; ++i)
@@ -2979,12 +2938,44 @@ int __stdcall sub_004E89A0_GetElementalDamage(D2UnitStrc* pUnit, int* pMinDamage
         *pMaxDamage += nMax;
         if (nMin || nMax)
         {
-// build: symbol ?gaElemDamageColors@* 0x006DBEE4
             *pColor = gaElemDamageColors[i];
         }
     }
 
-    AddPoisonDamageAndClamp_Inline(pUnit, pMaxDamage, pMinDamage, pColor);
+    int nPoisonMin = STATLIST_UnitGetStatValue(pUnit, STAT_POISONMINDAM, 0);
+    int nPoisonMax = STATLIST_UnitGetStatValue(pUnit, STAT_POISONMAXDAM, 0);
+    if (nPoisonMax)
+    {
+        int nMastery = STATLIST_UnitGetStatValue(pUnit, STAT_PASSIVE_POIS_MASTERY, 0);
+        if (nMastery)
+        {
+            nPoisonMin += ApplyRatio_Inline(nPoisonMin, nMastery, 100);
+            nPoisonMax += ApplyRatio_Inline(nPoisonMax, nMastery, 100);
+        }
+
+        int nLength = STATLIST_UnitGetStatValue(pUnit, STAT_SKILL_POISON_OVERRIDE_LENGTH, 0);
+        if (nLength <= 0)
+        {
+            int nCount = STATLIST_UnitGetStatValue(pUnit, STAT_POISON_COUNT, 0);
+            if (nCount <= 1)
+            {
+                nCount = 1;
+            }
+            nLength = STATLIST_UnitGetStatValue(pUnit, STAT_POISONLENGTH, 0) / nCount;
+        }
+
+        nPoisonMax = nLength * nPoisonMax >> 8;
+        nPoisonMin = nLength * nPoisonMin >> 8;
+        *pColor = 2;
+        *pMinDamage += nPoisonMin;
+        *pMaxDamage += nPoisonMax;
+    }
+
+    if (*pMaxDamage > 0)
+    {
+        *pMinDamage = *pMinDamage < 1 ? 1 : *pMinDamage;
+        *pMaxDamage = D2_MAX(*pMinDamage + 1, *pMaxDamage);
+    }
 
     if (pSkill)
     {
@@ -4611,31 +4602,16 @@ static inline int SkillParam_0D0(int nSkillId, int nLevel)
     return pSkillsTxt->dwParam[0] + (nLevel - 1) * pSkillsTxt->dwParam[1];
 }
 
+// 0x004EDCA0
 static int __stdcall sub_004EDCA0_AddElemDamageOverTime(D2UnitStrc* pUnit, Unicode* wszText, D2SkillsTxt* pSkillsTxt, int nSkillId, int nSkillLevel)
 {
     const int nLength = SKILLS_GetElementalLength(pUnit, nSkillId, nSkillLevel, 0);
-    const int nMin = SKILLS_GetMinElemDamage(pUnit, nSkillId, nSkillLevel, 1) * nLength >> 8;
-    const int nMax = SKILLS_GetMaxElemDamage(pUnit, nSkillId, nSkillLevel, 1) * nLength >> 8;
-    SKILLDESC_AddSeconds(nLength, 0x2B0E, 0, wszText);
-    const int nElemType = pSkillsTxt->nEType;
-    Unicode wszNumber[32];
-    char szNumber[32];
-    const unsigned short nString = sub_004E6F60_GetElemDamageText(nElemType);
-    if (nString)
-    {
-        if (IsSingleValue(nMin, nMax))
-        {
-            wsprintfA(szNumber, gszFormatD, nMin);
-        }
-        else
-        {
-            wsprintfA(szNumber, gszFmtRange, nMin, nMax);
-        }
-        sub_00526320_ToUnicode(wszNumber, szNumber, 32);
-        sub_00526700(wszText, D2LANG_GetStringFromTblIndex(nString));
-        sub_00526700(wszText, wszNumber);
-        sub_00526700(wszText, D2LANG_GetStringFromTblIndex(0xF9E));
-    }
+    int nMin = SKILLS_GetMinElemDamage(pUnit, nSkillId, nSkillLevel, 1);
+    int nMax = SKILLS_GetMaxElemDamage(pUnit, nSkillId, nSkillLevel, 1);
+    nMin = nMin * nLength >> 8;
+    nMax = nMax * nLength >> 8;
+    SKILLDESC_AddSeconds(wszText, nLength, 0x2B0E, 0);
+    SKILLDESC_AddElemRange(wszText, nMin, 0, nMax, pSkillsTxt->nEType);
     return 1;
 }
 
@@ -5327,7 +5303,7 @@ static int SKILLDESC_AddNextLevelParam(int nSkillId, int nSkillLevel, Unicode* w
 
 
 // 0x004EDB30
-static int __stdcall SKILLDESC_AddSeconds(int nFrames, unsigned short nString, int bPlus, Unicode* wszText)
+static int __stdcall SKILLDESC_AddSeconds(Unicode* wszText, int nFrames, unsigned short nString, int bPlus)
 {
     Unicode wszNumber[32];
     const int nSeconds = nFrames / 25;
@@ -5357,7 +5333,7 @@ static int __stdcall SKILLDESC_AddSeconds(int nFrames, unsigned short nString, i
 // 0x004EDC30
 static int SKILLDESC_AddSecondsPlus(unsigned short nString, int nFrames, Unicode* wszText)
 {
-    return SKILLDESC_AddSeconds(nFrames, nString, 1, wszText);
+    return SKILLDESC_AddSeconds(wszText, nFrames, nString, 1);
 }
 
 
@@ -5380,7 +5356,7 @@ static int __stdcall SKILLDESC_AddElemDuration(Unicode* wszText, D2SkillsTxt* pS
             return 0;
         }
 
-        return SKILLDESC_AddSeconds(nLength, nString, 0, wszText);
+        return SKILLDESC_AddSeconds(wszText, nLength, nString, 0);
     }
 
     return 0;
@@ -5993,7 +5969,7 @@ int __fastcall SKILLDESC_AddSkillLine(D2UnitStrc* pUnit, Unicode* wszText, D2Ski
 
     case 12:
         AppendString(wszText, nStringB);
-        SKILLDESC_AddSeconds(nCalcA, nStringA, 0, wszText);
+        SKILLDESC_AddSeconds(wszText, nCalcA, nStringA, 0);
         break;
 
     case 13:
@@ -6065,7 +6041,7 @@ int __fastcall SKILLDESC_AddSkillLine(D2UnitStrc* pUnit, Unicode* wszText, D2Ski
             return 0;
         }
         nFrames = pMissilesTxt->wLevRange * nSkillLevel + pMissilesTxt->wRange;
-        SKILLDESC_AddSeconds(nFrames, nStringA, 0, wszText);
+        SKILLDESC_AddSeconds(wszText, nFrames, nStringA, 0);
         break;
 
     case 24:
@@ -6140,14 +6116,14 @@ int __fastcall SKILLDESC_AddSkillLine(D2UnitStrc* pUnit, Unicode* wszText, D2Ski
             return 0;
         }
         nFrames = pMissilesTxt->wLevRange * nSkillLevel + pMissilesTxt->wRange;
-        SKILLDESC_AddSeconds(nFrames, nStringA, 0, wszText);
+        SKILLDESC_AddSeconds(wszText, nFrames, nStringA, 0);
         break;
 
     case 31:
     {
         D2DifficultyLevelsTxt* pDifficultyLevelsTxt = DATATBLS_GetDifficultyLevelsTxtRecord(GAME_GetDifficulty());
         const int nDivisor = pDifficultyLevelsTxt->dwAiCurseDivisor;
-        SKILLDESC_AddSeconds(nDivisor > 0 ? nCalcA / nDivisor : nCalcA, nStringA, 0, wszText);
+        SKILLDESC_AddSeconds(wszText, nDivisor > 0 ? nCalcA / nDivisor : nCalcA, nStringA, 0);
         break;
     }
 
@@ -6300,7 +6276,7 @@ int __fastcall SKILLDESC_AddSkillLine(D2UnitStrc* pUnit, Unicode* wszText, D2Ski
         break;
 
     case 57:
-        SKILLDESC_AddSeconds(nCalcA, nStringA, 1, wszText);
+        SKILLDESC_AddSeconds(wszText, nCalcA, nStringA, 1);
         break;
 
     case 58:
