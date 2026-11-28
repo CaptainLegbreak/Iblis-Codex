@@ -1456,12 +1456,6 @@ static inline int sub_00488B00_PanelTop()
     return gnScreenHeight + gnPanelOffsetY - 0x6D;
 }
 
-// 0x0044BFF0
-int __cdecl INV_IsRightClickConsumed()
-{
-    return gbRightClickConsumed != 0;
-}
-
 // 0x004521C0
 Unicode* __fastcall INV_PrefixColorCode(Unicode* pText, int nDigit)
 {

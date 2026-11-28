@@ -9148,6 +9148,11 @@
      "name": "?GAME_IsLeftClickRepeating@@YAHXZ"
     },
     {
+     "va": "0x0044BFF0",
+     "length": 12,
+     "name": "?INV_IsRightClickConsumed@@YAHXZ"
+    },
+    {
      "va": "0x0044C000",
      "length": 96,
      "name": "?GAME_StartClick@@YAXXZ"
@@ -9240,6 +9245,11 @@
      "va": "0x0044C6B0",
      "length": 43,
      "name": "?GAME_CloseAllPanels@@YAXXZ"
+    },
+    {
+     "va": "0x0044C6E0",
+     "length": 111,
+     "name": "?WINMAIN_DrainPacketQueues@@YAXXZ"
     },
     {
      "va": "0x0044C750",
@@ -12877,11 +12887,6 @@
      "name": "?WINMAIN_LauncherRun@@YGHPAXPAUD2ClientCharRecordStrc@@@Z"
     },
     {
-     "va": "0x0044C6E0",
-     "length": 111,
-     "name": "?WINMAIN_DrainPacketQueues@@YAXXZ"
-    },
-    {
      "va": "0x006CA9A0",
      "length": 11
     },
@@ -13326,11 +13331,6 @@
    "file": "Source/D2Client/UI/inv.cpp",
    "rank": 0,
    "functions": [
-    {
-     "va": "0x0044BFF0",
-     "length": 12,
-     "name": "?INV_IsRightClickConsumed@@YAHXZ"
-    },
     {
      "va": "0x004521C0",
      "length": 176,
