@@ -1473,196 +1473,121 @@ void __cdecl CMDTBL_SetUIVar3()
     SPELLSEL_SetSkillSelectRight(0);
 }
 
+// 0x00468B20
+static inline void sub_00468B20_HandleHotkey(int nHotkey)
+{
+    if (GAME_IsExitPending())
+        return;
+    if (CUNIT_IsPlayerDeadOrMissing())
+        return;
+    if (nHotkey > 8 && !GAME_IsExpansion())
+        return;
+    D2_ASSERT(nHotkey >= 0 || nHotkey <= 15, 0xFC);
+    if (GAME_GetUIVarState(3))
+        SPELLSEL_AssignHotkey(nHotkey);
+    else
+        SPELLSEL_SelectHotkey(nHotkey);
+}
+
+void __fastcall sub_M115_Emit_00468B20(int nHotkey)
+{
+    sub_00468B20_HandleHotkey(nHotkey);
+}
+
 // 0x00468B90
 void __cdecl CMDTBL_Hotkey0()
 {
-    if (!GAME_IsExitPending() && !CUNIT_IsPlayerDeadOrMissing())
-    {
-        if (GAME_GetUIVarState(3))
-            SPELLSEL_AssignHotkey(0);
-        else
-            SPELLSEL_SelectHotkey(0);
-    }
+    sub_00468B20_HandleHotkey(0);
 }
 
 // 0x00468BC0
 void __cdecl CMDTBL_Hotkey1()
 {
-    if (!GAME_IsExitPending() && !CUNIT_IsPlayerDeadOrMissing())
-    {
-        if (GAME_GetUIVarState(3))
-            SPELLSEL_AssignHotkey(1);
-        else
-            SPELLSEL_SelectHotkey(1);
-    }
+    sub_00468B20_HandleHotkey(1);
 }
 
 // 0x00468BF0
 void __cdecl CMDTBL_Hotkey2()
 {
-    if (!GAME_IsExitPending() && !CUNIT_IsPlayerDeadOrMissing())
-    {
-        if (GAME_GetUIVarState(3))
-            SPELLSEL_AssignHotkey(2);
-        else
-            SPELLSEL_SelectHotkey(2);
-    }
+    sub_00468B20_HandleHotkey(2);
 }
 
 // 0x00468C20
 void __cdecl CMDTBL_Hotkey3()
 {
-    if (!GAME_IsExitPending() && !CUNIT_IsPlayerDeadOrMissing())
-    {
-        if (GAME_GetUIVarState(3))
-            SPELLSEL_AssignHotkey(3);
-        else
-            SPELLSEL_SelectHotkey(3);
-    }
+    sub_00468B20_HandleHotkey(3);
 }
 
 // 0x00468C50
 void __cdecl CMDTBL_Hotkey4()
 {
-    if (!GAME_IsExitPending() && !CUNIT_IsPlayerDeadOrMissing())
-    {
-        if (GAME_GetUIVarState(3))
-            SPELLSEL_AssignHotkey(4);
-        else
-            SPELLSEL_SelectHotkey(4);
-    }
+    sub_00468B20_HandleHotkey(4);
 }
 
 // 0x00468C80
 void __cdecl CMDTBL_Hotkey5()
 {
-    if (!GAME_IsExitPending() && !CUNIT_IsPlayerDeadOrMissing())
-    {
-        if (GAME_GetUIVarState(3))
-            SPELLSEL_AssignHotkey(5);
-        else
-            SPELLSEL_SelectHotkey(5);
-    }
+    sub_00468B20_HandleHotkey(5);
 }
 
 // 0x00468CB0
 void __cdecl CMDTBL_Hotkey6()
 {
-    if (!GAME_IsExitPending() && !CUNIT_IsPlayerDeadOrMissing())
-    {
-        if (GAME_GetUIVarState(3))
-            SPELLSEL_AssignHotkey(6);
-        else
-            SPELLSEL_SelectHotkey(6);
-    }
+    sub_00468B20_HandleHotkey(6);
 }
 
 // 0x00468CE0
 void __cdecl CMDTBL_Hotkey7()
 {
-    if (!GAME_IsExitPending() && !CUNIT_IsPlayerDeadOrMissing())
-    {
-        if (GAME_GetUIVarState(3))
-            SPELLSEL_AssignHotkey(7);
-        else
-            SPELLSEL_SelectHotkey(7);
-    }
+    sub_00468B20_HandleHotkey(7);
 }
 
 // 0x00468D10
 void __cdecl CMDTBL_Hotkey8()
 {
-    if (!GAME_IsExitPending() && !CUNIT_IsPlayerDeadOrMissing())
-    {
-        if (GAME_GetUIVarState(3))
-            SPELLSEL_AssignHotkey(8);
-        else
-            SPELLSEL_SelectHotkey(8);
-    }
+    sub_00468B20_HandleHotkey(8);
 }
 
 // 0x00468D40
 void __cdecl CMDTBL_Hotkey9()
 {
-    if (!GAME_IsExitPending() && !CUNIT_IsPlayerDeadOrMissing() && GAME_IsExpansion())
-    {
-        if (GAME_GetUIVarState(3))
-            SPELLSEL_AssignHotkey(9);
-        else
-            SPELLSEL_SelectHotkey(9);
-    }
+    sub_00468B20_HandleHotkey(9);
 }
 
 // 0x00468D80
 void __cdecl CMDTBL_Hotkey10()
 {
-    if (!GAME_IsExitPending() && !CUNIT_IsPlayerDeadOrMissing() && GAME_IsExpansion())
-    {
-        if (GAME_GetUIVarState(3))
-            SPELLSEL_AssignHotkey(10);
-        else
-            SPELLSEL_SelectHotkey(10);
-    }
+    sub_00468B20_HandleHotkey(10);
 }
 
 // 0x00468DC0
 void __cdecl CMDTBL_Hotkey11()
 {
-    if (!GAME_IsExitPending() && !CUNIT_IsPlayerDeadOrMissing() && GAME_IsExpansion())
-    {
-        if (GAME_GetUIVarState(3))
-            SPELLSEL_AssignHotkey(11);
-        else
-            SPELLSEL_SelectHotkey(11);
-    }
+    sub_00468B20_HandleHotkey(11);
 }
 
 // 0x00468E00
 void __cdecl CMDTBL_Hotkey12()
 {
-    if (!GAME_IsExitPending() && !CUNIT_IsPlayerDeadOrMissing() && GAME_IsExpansion())
-    {
-        if (GAME_GetUIVarState(3))
-            SPELLSEL_AssignHotkey(12);
-        else
-            SPELLSEL_SelectHotkey(12);
-    }
+    sub_00468B20_HandleHotkey(12);
 }
 
 // 0x00468E40
 void __cdecl CMDTBL_Hotkey13()
 {
-    if (!GAME_IsExitPending() && !CUNIT_IsPlayerDeadOrMissing() && GAME_IsExpansion())
-    {
-        if (GAME_GetUIVarState(3))
-            SPELLSEL_AssignHotkey(13);
-        else
-            SPELLSEL_SelectHotkey(13);
-    }
+    sub_00468B20_HandleHotkey(13);
 }
 
 // 0x00468E80
 void __cdecl CMDTBL_Hotkey14()
 {
-    if (!GAME_IsExitPending() && !CUNIT_IsPlayerDeadOrMissing() && GAME_IsExpansion())
-    {
-        if (GAME_GetUIVarState(3))
-            SPELLSEL_AssignHotkey(14);
-        else
-            SPELLSEL_SelectHotkey(14);
-    }
+    sub_00468B20_HandleHotkey(14);
 }
 
 // 0x00468EC0
 void __cdecl CMDTBL_Hotkey15()
 {
-    if (!GAME_IsExitPending() && !CUNIT_IsPlayerDeadOrMissing() && GAME_IsExpansion())
-    {
-        if (GAME_GetUIVarState(3))
-            SPELLSEL_AssignHotkey(15);
-        else
-            SPELLSEL_SelectHotkey(15);
-    }
+    sub_00468B20_HandleHotkey(15);
 }
 
 // 0x00468F00
