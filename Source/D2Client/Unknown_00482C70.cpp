@@ -38,10 +38,6 @@
 #include "FogApi2.h"
 #include "D2WinApi2.h"
 
-struct D2ClientInterfaceStrc;
-
-struct D2LowQualityItemsTxt;
-
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
 
 #define OFFSET(T,F) ((unsigned int)&(((T*)0)->F))
@@ -54,32 +50,12 @@ struct D2MonsterDataStrc;
 
 struct D2ClientNotifyStrc;
 
-struct D2ClientNodeStrc;
-
-struct D2RosterSubStrc;
-
-struct D2RosterEntryStrc;
-
-struct D2ClientSlotObjStrc;
-
-struct D2ClientSlotHolderStrc;
-
-struct D2ClientRecordStrc;
-
 struct D2ItemStatCostTxt;
 
 
 struct D2StaticPathStrc;
 
 struct D2InventoryGridInfoStrc;
-
-struct RangeNode;
-
-struct LookupNode;
-
-struct ColorView;
-
-union PackedWord;
 
 struct SMSGHANDLER_PARAMS;
 
@@ -99,65 +75,6 @@ extern int gbRightClickConsumed; // 0x007A0670
 
 extern int gbPopupDismissed; // 0x007A5254
 
-
-struct D2ClientNodeStrc
-{
-    char unk0x00[0x08];
-    int nId;
-    char unk0x0C[0x08];
-    int nValueA;
-    int nValueB;
-    char unk0x1C[0x14];
-    D2ClientNodeStrc* pNext;
-};
-
-struct D2RosterSubStrc
-{
-    int nUnk0x00;
-    D2RosterSubStrc* pNext;
-};
-
-struct D2RosterEntryStrc
-{
-    char unk0x00[0x34];
-    void* pResource;
-    D2RosterSubStrc* pSubList;
-    char unk0x3C[0x44];
-    D2RosterEntryStrc* pNext;
-};
-
-struct D2ClientSlotObjStrc
-{
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2(int nArg1, int nArg2, int* pOut);
-};
-
-struct D2ClientSlotHolderStrc
-{
-    char unk0x00[0x0C];
-    D2ClientSlotObjStrc* pObj;
-};
-
-struct D2ClientRecordStrc
-{
-    unsigned char nId;
-    unsigned char nType;
-    unsigned char nFlag;
-    unsigned char nValue0;
-    unsigned char nValue1;
-    unsigned char f_5;
-    unsigned char nValue3;
-    unsigned char nUnk0x07;
-    int nUnk0x08;
-    int f_C;
-    int f_10;
-    int nUnk0x14;
-    int nUnk0x18;
-    int nUnk0x1C;
-    int nUnk0x20;
-    int nUnk0x24;
-};
 
 extern "C" const char gszEmptyAssertText; // 0x006CC837
 
@@ -186,8 +103,6 @@ D2UnitStrc* __cdecl SELECT_GetSelectedUnit(); // 0x00467A10
 
 void __cdecl sub_0048A730(); // 0x0048A730
 
-
-void __fastcall sub_0049EB10_PostRecord(D2ClientRecordStrc* pRecord); // 0x0049EB10
 
 void __stdcall sub_004A1770(SMSGHANDLER_PARAMS* pMsg); // 0x004A1770
 
@@ -222,15 +137,9 @@ extern int gbLeavingGame; // 0x007A0620
 
 
 
-extern D2ClientNodeStrc* gpNodeList_007BB5BC; // 0x007BB5BC
-
-extern D2RosterEntryStrc* gpRosterListA_007BB5C0; // 0x007BB5C0
-
 extern int gdwGlobal_007BB5DC; // 0x007BB5DC
 
 extern unsigned char gnGlobal_007BB5E0; // 0x007BB5E0
-
-extern D2ClientSlotHolderStrc* gpSlotHolder; // 0x007BC990
 
 
 extern int gnRecipeScrollColor; // 0x007BCEA4
@@ -322,62 +231,6 @@ int __fastcall NPCMENU_HandleTradeClick(D2UnitStrc* pPlayer, D2UnitStrc* pItem, 
 void __cdecl sub_K04_EmitUse(int nValue);
 
 
-
-struct RangeNode
-{
-    char gap00[0x204];
-    unsigned int start;
-    unsigned int size;
-    RangeNode* next;
-};
-
-struct LookupNode
-{
-    char gap00[0x8];
-    unsigned int key;
-    char gapAfterKey[0x10];
-    unsigned int value;
-    char gapAfterValue[0x10];
-    LookupNode* next;
-};
-
-struct ColorView
-{
-    char gap00[0x10];
-    unsigned int color;
-};
-
-union PackedWord
-{
-    unsigned int word;
-    struct Bytes
-    {
-        unsigned char low;
-        unsigned char high;
-        unsigned char third;
-        unsigned char fourth;
-    } bytes;
-};
-
-typedef char packed_word_size[sizeof(PackedWord)==4?1:-1];
-
-typedef char packed_high_lane[OFFSET(PackedWord::Bytes,high)==1?1:-1];
-
-typedef char RangeNode_start[OFFSET(RangeNode,start)==0x204?1:-1];
-
-typedef char RangeNode_size[OFFSET(RangeNode,size)==0x208?1:-1];
-
-typedef char RangeNode_next[OFFSET(RangeNode,next)==0x20C?1:-1];
-
-typedef char LookupNode_key[OFFSET(LookupNode,key)==0x8?1:-1];
-
-typedef char LookupNode_value[OFFSET(LookupNode,value)==0x1C?1:-1];
-
-typedef char LookupNode_next[OFFSET(LookupNode,next)==0x30?1:-1];
-
-typedef char ColorView_color[OFFSET(ColorView,color)==0x10?1:-1];
-
-extern "C" LookupNode* gLookupHead_007BB5BC;
 
 extern "C" unsigned int gValue_007A065C;
 
@@ -584,32 +437,11 @@ extern D2HirelingIconRecordStrc* gpHirelingRecords_007BEEAC; // 0x007BEEAC
 
 
 
-struct D2ClientCacheEntryStrc
-{
-    unsigned char unk0x00[0x4C];
-    unsigned char bLocked;
-    unsigned char unk0x4D[0x2F];
-    unsigned char dwLastUse[4];
-    unsigned char unk0x80[0x0A];
-    unsigned char nRefCount[4];
-};
-
-struct D2ClientStateStrc
-{
-    char unk0x00[0x11D];
-    unsigned char bFlag0x11D;
-    char unk0x11E[0x0B];
-    unsigned char bFlag0x129;
-    unsigned char bFlag0x12A;
-};
-
 
 void __fastcall SOUNDHDR_ReleaseCacheEntry(int nId);                                                    // 0x004823E0
 
 void __stdcall INV_UpdateInventoryHover(SMSGHANDLER_PARAMS* pMsg);                                          // 0x004873A0
 
-
-void __fastcall sub_0049FF90_Close(int nArg, D2ClientStateStrc* pState);                                    // 0x0049FF90
 
 
 
@@ -623,8 +455,6 @@ int __stdcall sub_004F6480(D2GfxDataStrc* pContext, int nX, int nY, int nGamma, 
 void __stdcall PATH_SetTargetUnit(D2DynamicPathStrc* pPath, D2UnitStrc* pTargetUnit);                       // 0x00648B90
 
 
-
-extern D2ClientCacheEntryStrc* sgptSoundHeaderTable;                                                     // 0x007BC9A0
 
 extern int gnCacheEntries_007BC9A4;                                                                         // 0x007BC9A4
 
@@ -814,8 +644,6 @@ void __cdecl sub_004972B0_InitializePalette(); // 0x004972B0
 
 
 
-D2ClientInterfaceStrc* __cdecl sub_0044D540_GetClientInterface();                                           // 0x0044D540
-
 
 extern char gszClientCharName[];                                                                         // 0x007A05C4
 
@@ -920,8 +748,6 @@ int __stdcall ITEMS_GetFileIndex(D2UnitStrc* pItem);                            
 
 
 
-
-D2LowQualityItemsTxt* __stdcall DATATBLS_GetLowQualityItemsTxtRecord(int nId);                              // 0x006375C0
 
 int __stdcall INVENTORY_GetItemCount(D2InventoryStrc* pInventory); // 0x0063CD60
 
@@ -1248,12 +1074,6 @@ extern "C" { int gnFlag_007C02EC; } // 0x007C02EC
 
 
 
-
-struct D2ClientInterfaceStrc
-{
-    char unk0x00[0x5C];
-    int (__cdecl* pfnGetVersion)();
-};
 
 
 
@@ -1806,12 +1626,6 @@ struct D2SkillStrc;
 
 
 struct D2InventoryStrc;
-
-struct D2LowQualityItemsTxt
-{
-    char szName[0x20];
-    unsigned short wTblId;
-};
 
 
 #pragma intrinsic(memset, strcpy, strcat, strlen)

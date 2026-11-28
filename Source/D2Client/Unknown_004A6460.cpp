@@ -70,24 +70,6 @@ struct D2SplittedTextStrc;
 
 struct SMSGHANDLER_PARAMS;
 
-struct ByteRecord;
-
-struct PacketWords;
-
-struct PacketShorts;
-
-struct Digest;
-
-struct HashState;
-
-struct Member;
-
-struct ClassRecord;
-
-struct ClassTableView;
-
-struct UnitView;
-
 class ListBoxImplementation;
 
 
@@ -185,161 +167,13 @@ void __stdcall TEXT_OpenTextPanel(int bFlag); // 0x0049FBA0
 
 
 
-struct ByteRecord
-{
-    char gap00[0x3E];
-    unsigned char value;
-    char tail[0x4F];
-};
-
-#pragma pack(push, 1)
-
-struct PacketWords
-{
-    char prefix[1];
-    unsigned short kind;
-    unsigned short wSlots[6];
-};
-
-struct PacketShorts
-{
-    char prefix[1];
-    unsigned short kind;
-    unsigned short a;
-    unsigned short b;
-    unsigned short c;
-};
-
-#pragma pack(pop)
-
-struct Digest
-{
-    unsigned int a;
-    unsigned int b;
-    unsigned int c;
-    unsigned int d;
-    unsigned int e;
-};
-
-struct HashState
-{
-    unsigned int a;
-    unsigned int b;
-    unsigned int c;
-    unsigned int d;
-    unsigned int e;
-    unsigned int lowCount;
-    unsigned int highCount;
-    char block[0x40];
-};
-
-struct Member
-{
-    short value;
-};
-
-struct ClassRecord
-{
-    char gap00[2];
-    short relation;
-    short next;
-    char gapToMembers[0x16A];
-    Member members[8];
-    char tail[0x28];
-};
-
-struct ClassTableView
-{
-    char gap00[0xA78];
-    ClassRecord* records;
-    char gapAfterRecords[4];
-    int count;
-};
-
-struct UnitView
-{
-    unsigned int type;
-    int classId;
-};
-
-typedef char ByteRecord_value[OFFSET(ByteRecord,value)==0x3E?1:-1];
-
-typedef char PacketWords_kind[OFFSET(PacketWords,kind)==0x1?1:-1];
-
-typedef char PacketWords_wSlots[OFFSET(PacketWords,wSlots)==0x3?1:-1];
-
-typedef char PacketShorts_kind[OFFSET(PacketShorts,kind)==0x1?1:-1];
-
-typedef char PacketShorts_a[OFFSET(PacketShorts,a)==0x3?1:-1];
-
-typedef char PacketShorts_b[OFFSET(PacketShorts,b)==0x5?1:-1];
-
-typedef char PacketShorts_c[OFFSET(PacketShorts,c)==0x7?1:-1];
-
-typedef char ClassRecord_relation[OFFSET(ClassRecord,relation)==0x2?1:-1];
-
-typedef char ClassRecord_next[OFFSET(ClassRecord,next)==0x4?1:-1];
-
-typedef char ClassRecord_members[OFFSET(ClassRecord,members)==0x170?1:-1];
-
-typedef char ClassTableView_records[OFFSET(ClassTableView,records)==0xA78?1:-1];
-
-typedef char ClassTableView_count[OFFSET(ClassTableView,count)==0xA80?1:-1];
-
-typedef char UnitView_type[OFFSET(UnitView,type)==0x0?1:-1];
-
-typedef char UnitView_classId[OFFSET(UnitView,classId)==0x4?1:-1];
-
-typedef char Digest_a[OFFSET(Digest,a)==0x0?1:-1];
-
-typedef char Digest_b[OFFSET(Digest,b)==0x4?1:-1];
-
-typedef char Digest_c[OFFSET(Digest,c)==0x8?1:-1];
-
-typedef char Digest_d[OFFSET(Digest,d)==0xC?1:-1];
-
-typedef char Digest_e[OFFSET(Digest,e)==0x10?1:-1];
-
-typedef char HashState_a[OFFSET(HashState,a)==0x0?1:-1];
-
-typedef char HashState_b[OFFSET(HashState,b)==0x4?1:-1];
-
-typedef char HashState_c[OFFSET(HashState,c)==0x8?1:-1];
-
-typedef char HashState_d[OFFSET(HashState,d)==0xC?1:-1];
-
-typedef char HashState_e[OFFSET(HashState,e)==0x10?1:-1];
-
-typedef char HashState_lowCount[OFFSET(HashState,lowCount)==0x14?1:-1];
-
-typedef char HashState_highCount[OFFSET(HashState,highCount)==0x18?1:-1];
-
-typedef char ByteRecord_size[sizeof(ByteRecord)==0x8E?1:-1];
-
-typedef char PacketWords_size[sizeof(PacketWords)==0xF?1:-1];
-
-typedef char PacketShorts_size[sizeof(PacketShorts)==0x9?1:-1];
-
-typedef char Digest_size[sizeof(Digest)==0x14?1:-1];
-
-typedef char HashState_size[sizeof(HashState)==0x5C?1:-1];
-
-typedef char Member_size[sizeof(Member)==0x2?1:-1];
-
-typedef char ClassRecord_size[sizeof(ClassRecord)==0x1A8?1:-1];
-
 // build: symbol _sgptSoundHeaderTable 0x007BC9A0
-extern "C" ByteRecord* sgptSoundHeaderTable;
 
 extern "C" int gRecordCount_007BC9A4;
 
 extern "C" unsigned int gValue_007BF254; // 0x007BF254
 
 
-
-extern "C" HashState gatBnHashCtx[];
-
-extern "C" ClassTableView* gClassTable_00744304;
 
 static bool TEXT_ConvertHoverText(int nLangId, Unicode* wszText, const char* szText); // 0x0049E280
 
@@ -378,8 +212,6 @@ extern D2TextBoxStrc* gpTextBox; // 0x007BF0A4
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
 
-struct D2TextNodeStrc;
-
 struct D2RectStrc;
 
 extern "C" const char gszEmptyAssertText; // 0x006CC837
@@ -390,23 +222,12 @@ extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
 #pragma pack(push, 2)
 
-struct D2TextNodeStrc
-{
-    Unicode* pLines[6];
-    unsigned short nLines;
-    int nColor;
-    unsigned int dwEndTick;
-    D2TextNodeStrc* pNext;
-};
-
 #pragma pack(pop)
 
 
 
 Unicode* __fastcall sub_00526790(Unicode* pDest, const Unicode* pSource, int nCount); // 0x00526790
 
-
-D2TextNodeStrc* __fastcall TEXT_CloneStringList(D2TextNodeStrc* pSource); // 0x0049DB10
 
 extern D2TextListStrc gtOverheadTextList; // 0x007BF1EA
 
@@ -470,8 +291,6 @@ int __cdecl sub_00525150();
 
 #define STAT_LEVEL 12
 
-struct D2SliderButtonStrc;
-
 
 
 
@@ -496,24 +315,11 @@ void __stdcall TEXT_LoadQuestPage(int nPage, int nArg); // 0x004A3220
 
 #pragma pack(push, 2)
 
-struct D2SliderButtonStrc
-{
-    unsigned short nStringId;
-    void (__cdecl* pfnClick)();
-    int unk0x06;
-    int nLeft;
-    int nRight;
-    int nTop;
-    int nBottom;
-};
-
 
 #pragma pack(pop)
 
 
 
-
-extern D2SliderButtonStrc gaKeyConfigButtons[3]; // 0x007246D8
 
 
 
@@ -541,13 +347,6 @@ extern int gnAutomapHeight; // 0x007A521C
 
 
 #pragma pack(push, 2)
-
-struct D2ClientListEntryStrc
-{
-    int nId;
-    unsigned short nString;
-    unsigned char unk0x06[4];
-};
 
 #pragma pack(pop)
 
@@ -702,8 +501,6 @@ int __cdecl MONSTER_GetQuestFlags(); // 0x004B32D0
 static int TEXT_FindQuestIndex(int nKey);
 
 
-struct D2StringSoundStrc;
-
 
 
 extern D2MsgHandlerEntryStrc gaDialogWheelHandlers[]; // 0x007273E4
@@ -726,19 +523,9 @@ extern void* gpWaypointIconCel; // 0x007BF079
 
 
 
-struct D2StringSoundStrc
-{
-    unsigned short wStringId;
-    unsigned short wSoundId;
-};
-
 extern "C" const char gszFormatD[]; // 0x006D57BC
 
 extern "C" const char gszFormatSound[]; // 0x006DA194
-
-extern D2StringSoundStrc* gapClassStringSounds[]; // 0x00722F1C
-
-extern D2StringSoundStrc gaMonStringSounds[]; // 0x00723750
 
 static void __stdcall TEXT_ShowHoverText(const Unicode* wszText, D2UnitStrc* pUnit, D2HoverTextStrc* pHoverText, D2CoordStrc* pPos); // 0x004A0A00
 
@@ -764,8 +551,6 @@ struct D2ActiveRoomStrc;
 
 struct D2StoredUnitRecordStrc;
 
-struct D2GSPacketSrv5A;
-
 struct D2SuperUniquesTxt;
 
 void __fastcall SKILLDESC_BuildPropText(D2UnitStrc* pItem, Unicode* wszText, int nArg, int bFlag, int nArg2); // 0x004E6410
@@ -776,24 +561,6 @@ Unicode* __fastcall sub_00526700(Unicode* pDst, const Unicode* pSrc); // 0x00526
 
 extern Unicode gwszTradePartnerName[]; // 0x007C0E84
 
-#pragma pack(push, 1)
-
-struct D2GSPacketSrv5A
-{
-    unsigned char nHeader;
-    unsigned char nType;
-    unsigned char nColor;
-    int dwParam;
-    unsigned char nParam;
-    union
-    {
-        char szText[32];
-        char szTextData[2][16];
-    };
-};
-
-#pragma pack(pop)
-
 extern "C" char* __cdecl strcpy(char* szDst, const char* szSrc);
 
 extern "C" int __cdecl strcmp(const char* sz1, const char* sz2);
@@ -802,8 +569,6 @@ void __fastcall TEXT_PrintPartyText(const Unicode* wszText, char nColor); // 0x0
 
 
 extern D2DrlgActStrc* gpGlobal_007A0634; // 0x007A0634
-
-static int TEXT_FormatPartyEvent(Unicode* pOut, D2GSPacketSrv5A* pPacket); // 0x0049E8F0
 
 void __fastcall TEXT_PrintChatLine(const Unicode* wszText, char nColor); // 0x0049E3A0
 
@@ -931,10 +696,6 @@ extern D2QuestPosStrc gaQuestPos[]; // 0x00723EA8
 
 
 
-extern D2ClientListEntryStrc gaKeyConfigEntries[]; // 0x00724268
-
-extern D2ClientListEntryStrc gaKeyConfigEntriesExp[]; // 0x00724468
-
 static int TEXT_GetWeaponBlock(D2UnitStrc* pUnit); // 0x004A70C0
 
 static int TEXT_AddToHitFactor(D2UnitStrc* pUnit, int nAttackRate); // 0x004A7300
@@ -963,8 +724,6 @@ extern D2QuestTableStrc gaQuestTable[41]; // 0x00723F30
 
 Unicode* __fastcall strncpy(Unicode* pDest, const Unicode* pSource, int nCount); // 0x00526790
 
-
-static void TEXT_FreeTextNode(D2TextNodeStrc* pNode); // 0x0049D490
 
 
 
