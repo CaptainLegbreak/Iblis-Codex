@@ -1450,14 +1450,14 @@ void __cdecl CMDTBL_ToggleSetting()
 }
 
 // 0x00468AB0
-void __cdecl sub_00468AB0_ToggleSetting()
+void __cdecl CMDTBL_ToggleAutomapPartyNames()
 {
 // build: symbol ?AUTOMAP_SaveAutomapPartyNames@* 0x004577F0
     AUTOMAP_SaveAutomapPartyNames(!AUTOMAP_GetAutomapPartyNames());
 }
 
 // 0x00468AD0
-void __cdecl sub_00468AD0_ToggleSetting()
+void __cdecl CMDTBL_ToggleAutomapLeft()
 {
     AUTOMAP_SaveAutomapLeft(!AUTOMAP_GetAutomapLeft());
 }

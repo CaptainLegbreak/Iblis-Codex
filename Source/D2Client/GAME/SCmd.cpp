@@ -91,8 +91,6 @@ struct D2PlayerStatPacketStrc;
 
 struct D2UnitStatPacket2Strc;
 
-struct D2SkillPacketStrc;
-
 struct D2Packet18RecordStrc;
 
 struct D2Packet95RecordStrc;
@@ -469,19 +467,6 @@ struct D2UnitStatPacket2Strc
 
 
 #pragma pack(push, 1)
-struct D2SkillPacketStrc
-{
-    unsigned char nHeader;
-    unsigned char nMode;
-    unsigned short wSkillId;
-    unsigned short f_4;
-    unsigned char nUnitType;
-    unsigned int dwUnitId;
-    unsigned char nTargetType;
-    unsigned int dwTargetId;
-    int nX;
-    int nY;
-};
 #pragma pack(pop)
 
 
@@ -647,18 +632,9 @@ int gnPopUpTextY; // 0x007A2D24
 
 int gnPopUpTextMode; // 0x007A2D28
 
-struct D2ClientSightPacketStrc;
-
 void __fastcall GAME_ShowLoadingMessage(int nError); // 0x0044E380
 
 #pragma pack(push, 1)
-struct D2ClientSightPacketStrc
-{
-    unsigned char unk0x00;
-    unsigned short nX;
-    unsigned short nY;
-    unsigned char nLevelId;
-};
 #pragma pack(pop)
 
 extern "C" void __stdcall DUNGEON_SetClientIsInSight(void* pAct, int nLevelId, int nX, int nY, void* pRoom); // 0x0061A070
@@ -853,8 +829,6 @@ struct D2StatListStrc;
 
 struct D2UnitStrc;
 
-struct D2EnvironmentPacketStrc;
-
 struct D2PacketSpawnStrc;
 
 struct D2MonStatsTxt;
@@ -870,13 +844,6 @@ __declspec(noreturn)
 void __cdecl exit(int nCode); // 0x00681E09
 
 #pragma pack(push, 1)
-struct D2SkillEndPacketStrc
-{
-    unsigned char nHeader;
-    unsigned char nUnitType;
-    int nUnitId;
-    unsigned short nSkillId;
-};
 #pragma pack(pop)
 
 
@@ -898,13 +865,6 @@ struct D2ChatMessageStrc
 
 
 #pragma pack(push, 1)
-struct D2EnvironmentPacketStrc
-{
-    unsigned char nHeader;
-    int nIndex;
-    int nTicks;
-    unsigned char bEclipse;
-};
 #pragma pack(pop)
 
 extern D2DrlgActStrc* gpDrlgAct_007A0634; // 0x007A0634
@@ -1376,7 +1336,7 @@ void __fastcall SCMD_HandleLogoutComplete(void* pPacket)
 }
 
 // 0x0045CAB0
-void __fastcall SCMD_HandleSetClientInSight(D2ClientSightPacketStrc* pPacket)
+void __fastcall SCMD_HandleSetClientInSight(D2GSPacketSrv07* pPacket)
 {
     unsigned short nX = pPacket->nX;
     unsigned short nY = pPacket->nY;
@@ -1391,7 +1351,7 @@ void __fastcall SCMD_HandleSetClientInSight(D2ClientSightPacketStrc* pPacket)
 }
 
 // 0x0045CB20
-void __fastcall SCMD_HandleUnsetClientInSight(D2ClientSightPacketStrc* pPacket)
+void __fastcall SCMD_HandleUnsetClientInSight(D2GSPacketSrv08* pPacket)
 {
     unsigned short nX = pPacket->nX;
     unsigned short nY = pPacket->nY;
@@ -1611,14 +1571,14 @@ void __fastcall sub_0045D150_PacketNop(const unsigned char* pPacket)
 }
 
 // 0x0045D160
-void __fastcall SCMD_HandleReassignUnit(const unsigned char* pPacket)
+void __fastcall SCMD_HandleReassignUnit(const D2GSPacketSrv15* pPacket)
 {
-    const unsigned short nX = *(const unsigned short*)(pPacket + 6);
-    const unsigned short nY = *(const unsigned short*)(pPacket + 8);
-    D2UnitStrc* pUnit = CUNIT_FindClientUnit(*(const int*)(pPacket + 2), pPacket[1]);
+    const unsigned short nX = pPacket->nPosX;
+    const unsigned short nY = pPacket->nPosY;
+    D2UnitStrc* pUnit = CUNIT_FindClientUnit(pPacket->dwUnitGUID, pPacket->nUnitType);
     if (!pUnit)
         return;
-    CUNIT_SetUnitPosition(pUnit, nX, nY, pPacket[0xA]);
+    CUNIT_SetUnitPosition(pUnit, nX, nY, pPacket->bReassign);
     D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pUnit);
     if (pRoom)
     {
@@ -1949,19 +1909,19 @@ void __fastcall SCMD_HandleMercStatUpdate(D2UnitStatPacketStrc* pPacket)
 }
 
 // 0x0045D5E0
-void __fastcall SCMD_HandleUnitSkill(D2SkillPacketStrc* pPacket)
+void __fastcall SCMD_HandleUnitSkill(D2GSPacketSrvA3* pPacket)
 {
-    D2UnitStrc* pUnit = CUNIT_FindClientUnit(pPacket->dwUnitId, pPacket->nUnitType);
+    D2UnitStrc* pUnit = CUNIT_FindClientUnit(pPacket->nUnitGUID, pPacket->nUnitType);
     if (!pUnit)
     {
         return;
     }
 
-    D2UnitStrc* pTarget = CUNIT_FindClientUnit(pPacket->dwTargetId, pPacket->nTargetType);
+    D2UnitStrc* pTarget = CUNIT_FindClientUnit(pPacket->nTargetGUID, pPacket->nTargetType);
     const int nX = pPacket->nX;
     const int nY = pPacket->nY;
-    const short nSkillId = pPacket->wSkillId;
-    const short nSkillLevel = pPacket->f_4;
+    const short nSkillId = pPacket->nSkillId;
+    const short nSkillLevel = pPacket->nSkillLevel;
     D2SkillsTxt* pSkillsTxtRecord = SKILLS_GetSkillsTxtRecord(nSkillId);
     if (!pSkillsTxtRecord)
     {
@@ -1970,20 +1930,20 @@ void __fastcall SCMD_HandleUnitSkill(D2SkillPacketStrc* pPacket)
 
     if (pSkillsTxtRecord->nFlags[SKILLSFLAGINDEX_PROGRESSIVE >> 3] & gdwBitMasks[SKILLSFLAGINDEX_PROGRESSIVE & 7])
     {
-        SKILLS_DoSkill(pUnit, pTarget, nSkillId, nSkillLevel, nX, nY, pPacket->nMode);
+        SKILLS_DoSkill(pUnit, pTarget, nSkillId, nSkillLevel, nX, nY, pPacket->nSeed);
     }
     else
     {
-        SKILLS_DoSkillPrgFunc(pUnit, pTarget, nSkillId, nSkillLevel, nX, nY, pPacket->nMode);
+        SKILLS_DoSkillPrgFunc(pUnit, pTarget, nSkillId, nSkillLevel, nX, nY, pPacket->nSeed);
     }
 }
 
 // 0x0045D6A0
-void __fastcall SCMD_HandleSkillEnd(D2SkillEndPacketStrc* pPacket)
+void __fastcall SCMD_HandleSkillEnd(D2GSPacketSrvA5* pPacket)
 {
     D2UnitStrc* pUnit;
     const int nUnitType = pPacket->nUnitType;
-    const int nUnitId = pPacket->nUnitId;
+    const int nUnitId = pPacket->nUnitGUID;
     const unsigned short nSkillId = pPacket->nSkillId;
     pUnit = CUNIT_FindClientUnit(nUnitId, nUnitType);
     if (!pUnit)
@@ -2444,13 +2404,13 @@ void __fastcall SCMD_HandleRefreshItemsRecord(const D2GSPacketSrv48* pPacket)
 }
 
 // 0x0045E300
-void __fastcall SCMD_HandleInitEnvironment(D2EnvironmentPacketStrc* pPacket)
+void __fastcall SCMD_HandleInitEnvironment(D2GSPacketSrv53* pPacket)
 {
-    const int nIndex = pPacket->nIndex;
+    const int nIndex = pPacket->nCycleIndex;
     const int nTicks = pPacket->nTicks;
     if (gpDrlgAct_007A0634 == CUNIT_GetPlayerUnit()->pDrlgAct)
     {
-        ENVIRONMENT_InitializeEnvironment(gpDrlgAct_007A0634, CUNIT_GetPlayerRoom(), nIndex, nTicks, pPacket->bEclipse);
+        ENVIRONMENT_InitializeEnvironment(gpDrlgAct_007A0634, CUNIT_GetPlayerRoom(), nIndex, nTicks, pPacket->nEclipse);
         CUNIT_UpdateObjectsForPeriod();
 
         D2UnitStrc* pPlayer = CUNIT_GetPlayerUnit();
@@ -2493,14 +2453,14 @@ void __fastcall SCMD_HandleMercForHire(const D2GSPacketSrv4E* pPacket)
 }
 
 // 0x0045E400
-void __fastcall SCMD_HandleMonsterEnchants(const unsigned char* p)
+void __fastcall SCMD_HandleMonsterEnchants(const D2GSPacketSrv57* pPacket)
 {
-    const int nId = *(const int*)(p + 1);
-    const unsigned short n6 = *(const unsigned short*)(p + 6);
-    const unsigned short n8 = *(const unsigned short*)(p + 8);
-    const unsigned short nA = *(const unsigned short*)(p + 0xA);
-    const unsigned short nC = *(const unsigned short*)(p + 0xC);
-    if (p[5] == 1)
+    const int nId = pPacket->dwUnitGUID;
+    const unsigned short n6 = pPacket->nNameSeed;
+    const unsigned short n8 = pPacket->nUMods01;
+    const unsigned short nA = pPacket->nUMods23;
+    const unsigned short nC = pPacket->bChampion;
+    if (pPacket->nUnitType == 1)
     {
         D2UnitStrc* pUnit = CUNIT_FindClientUnit(nId, 1);
         if (pUnit)
@@ -3240,9 +3200,9 @@ void __fastcall SCMD_HandleAddUnitStates(D2GSPacketSrvAA* pPacket)
 }
 
 // 0x0045F120
-void __fastcall SCMD_HandleUnitLife(unsigned char* pPacket)
+void __fastcall SCMD_HandleUnitLife(D2GSPacketSrvAB* pPacket)
 {
-    D2UnitStrc* pUnit = CUNIT_FindClientUnit(*(int*)(pPacket + 2), pPacket[1]);
+    D2UnitStrc* pUnit = CUNIT_FindClientUnit(pPacket->dwUnitGUID, pPacket->nUnitType);
     if (!pUnit)
         return;
     if (pUnit == CUNIT_GetPlayerUnit2())
@@ -3251,9 +3211,9 @@ void __fastcall SCMD_HandleUnitLife(unsigned char* pPacket)
     if (bFlag)
         return;
     if (pUnit->dwUnitType == UNIT_MONSTER)
-        STATLIST_SetUnitStat(pUnit, STAT_HITPOINTS, pPacket[6] << 8, bFlag);
+        STATLIST_SetUnitStat(pUnit, STAT_HITPOINTS, pPacket->nLife << 8, bFlag);
     else
-        ROSTER_SetPartyLife(*(int*)(pPacket + 2), pPacket[6] * 100 / 128);
+        ROSTER_SetPartyLife(pPacket->dwUnitGUID, pPacket->nLife * 100 / 128);
 }
 
 // 0x0045F190

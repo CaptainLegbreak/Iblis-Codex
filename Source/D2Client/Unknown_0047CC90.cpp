@@ -145,7 +145,7 @@ struct D2MenuItemStrc
 
 
 
-int __cdecl sub_004DF980_IsSoundMode1Or2(); // 0x004DF980
+int __cdecl SOUNDINST_IsSoundMode1Or2(); // 0x004DF980
 
 void __fastcall VIEW_SetGamma(void* pArg); // 0x004776C0
 
@@ -324,7 +324,7 @@ void __fastcall ESCMENU_MusicVolumeOption(D2MenuItemStrc* pItem, int nArg)
 // 0x0047CE50
 void __fastcall ESCMENU_SoundModeOption(D2MenuItemStrc* pItem, int nArg)
 {
-    pItem->dwMoveCount = sub_004DF980_IsSoundMode1Or2();
+    pItem->dwMoveCount = SOUNDINST_IsSoundMode1Or2();
 }
 
 // 0x0047CE70
@@ -724,7 +724,7 @@ void __fastcall ESCMENU_3DSoundSelect(D2MenuItemStrc* pItem, SMSGHANDLER_PARAMS*
 // 0x0047CE60
 int __fastcall ESCMENU_Is3DBiasEnabled()
 {
-    return sub_004DF980_IsSoundMode1Or2();
+    return SOUNDINST_IsSoundMode1Or2();
 }
 
 // 0x0047CEB0

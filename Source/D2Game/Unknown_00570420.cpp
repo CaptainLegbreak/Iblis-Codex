@@ -42,10 +42,6 @@ typedef void (__fastcall* SUNIT_IterateFn)(D2GameStrc* pGame, D2UnitStrc* pUnit,
 
 void __fastcall SUNIT_IterateLivingPlayers(D2GameStrc* pGame, SUNIT_IterateFn pfIterate, void* pArg); // 0x005538D0
 
-typedef void (__fastcall* LevelCallback)(unsigned int, int);
-
-struct D2ServerCallbacks { char unk_00[44]; LevelCallback levelUp; };
-
 extern D2ServerCallbacks* gpServerCallbacks; // 0x00883D50
 void __fastcall SUNITPROXY_InitializeNpcEventChain(D2GameStrc*,D2UnitStrc*,int); // 0x00536850
 void __fastcall SUNIT_AttachSound(D2UnitStrc*,int,D2UnitStrc*); // 0x00553380

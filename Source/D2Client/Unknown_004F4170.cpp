@@ -47,7 +47,7 @@ static inline int UNITS_GetUnitId(D2UnitStrc* pUnit)
 }
 
 // 0x004F4170
-int __fastcall sub_004F4170_SkillStartMultiTarget(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
+int __fastcall SKILLS_StartMultiTarget(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
 {
     if (!SKILLS_CanThrow(pUnit))
     {

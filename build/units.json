@@ -8298,7 +8298,8 @@
     "/O2",
     "/Oy-",
     "/Ob2",
-    "/Gd"
+    "/Gd",
+    "/TC"
    ]
   },
   {
@@ -8597,7 +8598,8 @@
     "/O2",
     "/Oy-",
     "/Ob2",
-    "/Gd"
+    "/Gd",
+    "/TC"
    ]
   },
   {
@@ -8621,7 +8623,8 @@
     "/O2",
     "/Oy-",
     "/Ob2",
-    "/Gd"
+    "/Gd",
+    "/TC"
    ]
   },
   {
@@ -17120,7 +17123,7 @@
     {
      "va": "0x0045FB80",
      "length": 64,
-     "name": "?sub_004AB5F0_IsMouseInRect@@YGHHHHH@Z"
+     "name": "?SKILLTREE_IsMouseInRect@@YGHHHHH@Z"
     }
    ],
    "flags": [
@@ -17305,7 +17308,7 @@
     {
      "va": "0x0045FDE0",
      "length": 74,
-     "name": "?sub_0045FDE0_DrawLoadingScreen@@YAXXZ"
+     "name": "?UI_DrawLoadingScreen2@@YAXXZ"
     },
     {
      "va": "0x0045FE30",
@@ -17436,7 +17439,7 @@
     {
      "va": "0x00463BC0",
      "length": 49,
-     "name": "?sub_00463BC0_PlaceUnitInRoom@@YGXPAUD2UnitStrc@@PAUD2ActiveRoomStrc@@HH@Z"
+     "name": "?SCMD_PlaceUnitInRoom@@YGXPAUD2UnitStrc@@PAUD2ActiveRoomStrc@@HH@Z"
     }
    ]
   },
@@ -18325,12 +18328,12 @@
     {
      "va": "0x00468AB0",
      "length": 19,
-     "name": "?sub_00468AB0_ToggleSetting@@YAXXZ"
+     "name": "?CMDTBL_ToggleAutomapPartyNames@@YAXXZ"
     },
     {
      "va": "0x00468AD0",
      "length": 19,
-     "name": "?sub_00468AD0_ToggleSetting@@YAXXZ"
+     "name": "?CMDTBL_ToggleAutomapLeft@@YAXXZ"
     },
     {
      "va": "0x00468AF0",
@@ -19609,7 +19612,7 @@
     {
      "va": "0x00472240",
      "length": 50,
-     "name": "?sub_00472240_RollMaskOffset@@YIHPATD2SeedStrc@@HH@Z"
+     "name": "?SEED_RollMaskedWithOffset@@YIHPATD2SeedStrc@@HH@Z"
     },
     {
      "va": "0x00472280",
@@ -19639,7 +19642,7 @@
     {
      "va": "0x004723F0",
      "length": 6,
-     "name": "?sub_004723F0_GetPhase@@YAHXZ"
+     "name": "?GFX_GetWeatherPhase@@YAHXZ"
     },
     {
      "va": "0x00472400",
@@ -19648,12 +19651,12 @@
     {
      "va": "0x00472550",
      "length": 57,
-     "name": "?sub_00472550_ResetWeather@@YAXXZ"
+     "name": "?GFX_ResetWeather@@YAXXZ"
     },
     {
      "va": "0x00472590",
      "length": 125,
-     "name": "?sub_00472590_SetSplash@@YGXHH@Z"
+     "name": "?GFX_SetSplash@@YGXHH@Z"
     },
     {
      "va": "0x00472610",
@@ -19677,7 +19680,7 @@
     {
      "va": "0x00472C20",
      "length": 37,
-     "name": "?sub_00472C20_PlayerMoved@@YIXH@Z"
+     "name": "?GFX_OnPlayerMoved@@YIXH@Z"
     },
     {
      "va": "0x00472C50",
@@ -19687,12 +19690,12 @@
     {
      "va": "0x00472C80",
      "length": 137,
-     "name": "?sub_00472C80_StepSplashes@@YIXH@Z"
+     "name": "?GFX_StepSplashes@@YIXH@Z"
     },
     {
      "va": "0x00472D10",
      "length": 137,
-     "name": "?sub_00472D10_StepBubbles@@YIXH@Z"
+     "name": "?GFX_StepBubbles@@YIXH@Z"
     },
     {
      "va": "0x00472DA0",
@@ -19707,7 +19710,7 @@
     {
      "va": "0x00472FB0",
      "length": 209,
-     "name": "?sub_00472FB0_GetPeriodLight@@YGXPAEH0@Z"
+     "name": "?GFX_GetPeriodLight@@YGXPAEH0@Z"
     },
     {
      "va": "0x00473090",
@@ -19720,17 +19723,17 @@
     {
      "va": "0x00473470",
      "length": 584,
-     "name": "?sub_00473470_DrawWeatherParticles@@YAXXZ"
+     "name": "?GFX_DrawWeatherParticles@@YAXXZ"
     },
     {
      "va": "0x004736C0",
      "length": 95,
-     "name": "_sub_004736C0_DrawPanelShade"
+     "name": "_GFX_DrawPanelShade"
     },
     {
      "va": "0x00473720",
      "length": 66,
-     "name": "?sub_00473720_GetLevelWeather@@YAXPAH0@Z"
+     "name": "?GFX_GetLevelWeather@@YAXPAH0@Z"
     },
     {
      "va": "0x00473770",
@@ -19749,7 +19752,7 @@
     {
      "va": "0x00473A70",
      "length": 391,
-     "name": "?sub_00473A70_DrawWeatherSplashes@@YIXPAUD2WeatherStrc@@PAUD2WeatherLayerStateStrc@@@Z"
+     "name": "?GFX_DrawWeatherSplashes@@YIXPAUD2WeatherStrc@@PAUD2WeatherLayerStateStrc@@@Z"
     },
     {
      "va": "0x00473C00",
@@ -19818,7 +19821,7 @@
     {
      "va": "0x00473F50",
      "length": 299,
-     "name": "?sub_00473F50_UpdateWeather@@YAXXZ"
+     "name": "?GFX_UpdateWeather@@YAXXZ"
     }
    ]
   },
@@ -20211,7 +20214,7 @@
     {
      "va": "0x00477980",
      "length": 600,
-     "name": "?sub_00477980_DrawFpsStats@@YIXXZ"
+     "name": "?VIEW_DrawFpsStats@@YIXXZ"
     },
     {
      "va": "0x00477BE0",
@@ -23336,7 +23339,7 @@
     {
      "va": "0x00497780",
      "length": 52,
-     "name": "?sub_00497780_Bounds@@YAHHH@Z"
+     "name": "?PANEL_IsInMiniPanelButton@@YAHHH@Z"
     },
     {
      "va": "0x004977C0",
@@ -24751,17 +24754,17 @@
     {
      "va": "0x004AA9C0",
      "length": 140,
-     "name": "?sub_004AA9C0_GetSkillRowY@@YAHE@Z"
+     "name": "?SKILLTREE_GetSkillRowY@@YAHE@Z"
     },
     {
      "va": "0x004AAA50",
      "length": 66,
-     "name": "?sub_004AAA50_GetSkillColumnX@@YAHE@Z"
+     "name": "?SKILLTREE_GetSkillColumnX@@YAHE@Z"
     },
     {
      "va": "0x004AAAA0",
      "length": 54,
-     "name": "?sub_004AAAA0_DrawSkillTreeText@@YGXHPBUUnicode@@@Z"
+     "name": "?SKILLTREE_DrawText@@YGXHPBUUnicode@@@Z"
     },
     {
      "va": "0x004AAAE0",
@@ -24789,22 +24792,22 @@
     {
      "va": "0x004AB5F0",
      "length": 64,
-     "name": "?sub_004AB5F0_IsMouseInRect@@YGHHHHH@Z"
+     "name": "?SKILLTREE_IsMouseInRect@@YGHHHHH@Z"
     },
     {
      "va": "0x004AB630",
      "length": 377,
-     "name": "?sub_004AB630_DrawTabHint@@YAXXZ"
+     "name": "?SKILLTREE_DrawTabHint@@YAXXZ"
     },
     {
      "va": "0x004AB7B0",
      "length": 36,
-     "name": "?sub_004AB7B0_CheckTickElapsed@@YAHXZ"
+     "name": "?SKILLTREE_CheckClickDelay@@YAHXZ"
     },
     {
      "va": "0x004AB7E0",
      "length": 1098,
-     "name": "?sub_004AB7E0_SkillTreeLButtonDown@@YGXPAUSMSGHANDLER_PARAMS@@@Z"
+     "name": "?SKILLTREE_OnLButtonDown@@YGXPAUSMSGHANDLER_PARAMS@@@Z"
     },
     {
      "va": "0x004ABC30",
@@ -29695,12 +29698,12 @@
     {
      "va": "0x004DEDB0",
      "length": 49,
-     "name": "?sub_004DEDB0_GetLightOffsets@@YGPAUD2LightOffsetsStrc@@PAUD2TileLibraryEntryStrc@@PAIH@Z"
+     "name": "?WALL2_GetLightOffsets@@YGPAUD2LightOffsetsStrc@@PAUD2TileLibraryEntryStrc@@PAIH@Z"
     },
     {
      "va": "0x004DEDF0",
      "length": 386,
-     "name": "?sub_004DEDF0_UpdateTileLights@@YGXPAUD2TileLightEntryStrc@@PAUD2TileLightCtxStrc@@@Z"
+     "name": "?WALL2_UpdateTileLights@@YGXPAUD2TileLightEntryStrc@@PAUD2TileLightCtxStrc@@@Z"
     },
     {
      "va": "0x004DF480",
@@ -29846,17 +29849,17 @@
     {
      "va": "0x004E12D0",
      "length": 19,
-     "name": "?sub_004E12D0_SkillClearTargetFlags@@YIHPAUD2UnitStrc@@HH@Z"
+     "name": "?SKILLS_ClearTargetFlags@@YIHPAUD2UnitStrc@@HH@Z"
     },
     {
      "va": "0x004E1720",
      "length": 19,
-     "name": "?sub_004E1720_SkillSetTargetFlags@@YIHPAUD2UnitStrc@@HH@Z"
+     "name": "?SKILLS_SetTargetFlags@@YIHPAUD2UnitStrc@@HH@Z"
     },
     {
      "va": "0x004E1740",
      "length": 39,
-     "name": "?sub_004E1740_SkillNeedTarget@@YIHPAUD2UnitStrc@@HH@Z"
+     "name": "?SKILLS_NeedTarget@@YIHPAUD2UnitStrc@@HH@Z"
     },
     {
      "va": "0x004E1C80",
@@ -29901,7 +29904,7 @@
     {
      "va": "0x004DF790",
      "length": 26,
-     "name": "?sub_004DF790_ReleaseSlotObject@@YIXPAUD2SlotStrc@@@Z"
+     "name": "?SOUNDINST_ReleaseSlotObject@@YIXPAUD2SlotStrc@@@Z"
     },
     {
      "va": "0x004DF7B0",
@@ -29931,12 +29934,12 @@
     {
      "va": "0x004DF900",
      "length": 7,
-     "name": "?sub_004DF900_GetSlotSampleCount@@YIIPAUD2SlotStrc@@@Z"
+     "name": "?SOUNDINST_GetSlotSampleCount@@YIIPAUD2SlotStrc@@@Z"
     },
     {
      "va": "0x004DF910",
      "length": 5,
-     "name": "?sub_004DF910_GetSoundMode@@YAHXZ"
+     "name": "?SOUNDINST_GetSoundMode@@YAHXZ"
     },
     {
      "va": "0x004DF920",
@@ -29961,7 +29964,7 @@
     {
      "va": "0x004DF980",
      "length": 33,
-     "name": "?sub_004DF980_IsSoundMode1Or2@@YAHXZ"
+     "name": "?SOUNDINST_IsSoundMode1Or2@@YAHXZ"
     },
     {
      "va": "0x004DF9B0",
@@ -29976,22 +29979,22 @@
     {
      "va": "0x004DFA40",
      "length": 18,
-     "name": "?sub_004DFA40_IsSlotPlaying@@YIHPAUD2SlotStrc@@@Z"
+     "name": "?SOUNDINST_IsSlotPlaying@@YIHPAUD2SlotStrc@@@Z"
     },
     {
      "va": "0x004DFA60",
      "length": 56,
-     "name": "?sub_004DFA60_ShutdownSound@@YAXXZ"
+     "name": "?SOUNDINST_ShutdownSound@@YAXXZ"
     },
     {
      "va": "0x004DFAA0",
      "length": 176,
-     "name": "?sub_004DFAA0_InitSoundChannels@@YAHH@Z"
+     "name": "?SOUNDINST_InitSoundChannels@@YAHH@Z"
     },
     {
      "va": "0x004DFB50",
      "length": 207,
-     "name": "?sub_004DFB50_GetFreeSlot@@YGPAUD2SlotStrc@@PAUD2SlotObjectStrc@@H@Z"
+     "name": "?SOUNDINST_GetFreeSlot@@YGPAUD2SlotStrc@@PAUD2SlotObjectStrc@@H@Z"
     },
     {
      "va": "0x004DFC20",
@@ -30029,7 +30032,7 @@
     {
      "va": "0x004E0370",
      "length": 536,
-     "name": "?sub_004E0370_GetNpcSoundRecord@@YAPAUD2NpcSoundStrc@@PAUD2UnitStrc@@@Z"
+     "name": "?SOUNDINST_GetNpcSoundRecord@@YAPAUD2NpcSoundStrc@@PAUD2UnitStrc@@@Z"
     },
     {
      "va": "0x004E0590",
@@ -30073,7 +30076,7 @@
     {
      "va": "0x004E1320",
      "length": 220,
-     "name": "?sub_004E1320_CastMissileBurst@@YIHPAUD2UnitStrc@@HH@Z"
+     "name": "?SKILLS_CastMissileBurst@@YIHPAUD2UnitStrc@@HH@Z"
     }
    ]
   },
@@ -31396,7 +31399,7 @@
     {
      "va": "0x004F1640",
      "length": 173,
-     "name": "?sub_004F1640_AuraStateOverlay@@YIHPAUD2UnitStrc@@HH@Z"
+     "name": "?SKILLS_AuraStateOverlay@@YIHPAUD2UnitStrc@@HH@Z"
     },
     {
      "va": "0x004F1A30",
@@ -31405,17 +31408,17 @@
     {
      "va": "0x004F1C80",
      "length": 251,
-     "name": "?sub_004F1C80_SkillCltDoSpray@@YIHPAUD2UnitStrc@@HH@Z"
+     "name": "?SKILLS_CltDoSpray@@YIHPAUD2UnitStrc@@HH@Z"
     },
     {
      "va": "0x004F1F20",
      "length": 228,
-     "name": "?sub_004F1F20_FireTwinCltMissiles@@YIHPAUD2UnitStrc@@HH@Z"
+     "name": "?SKILLS_FireTwinCltMissiles@@YIHPAUD2UnitStrc@@HH@Z"
     },
     {
      "va": "0x004F2060",
      "length": 95,
-     "name": "?sub_004F2060_CheckTargetSetFlag@@YIHPAUD2UnitStrc@@HH@Z"
+     "name": "?SKILLS_CheckTargetSetFlag@@YIHPAUD2UnitStrc@@HH@Z"
     },
     {
      "va": "0x004F2260",
@@ -31429,37 +31432,37 @@
     {
      "va": "0x004F2B20",
      "length": 188,
-     "name": "?sub_004F2B20_CreateMissileRing@@YGXPAUD2UnitStrc@@HHHHHIH@Z"
+     "name": "?SKILLS_CltCreateMissileRing@@YGXPAUD2UnitStrc@@HHHHHIH@Z"
     },
     {
      "va": "0x004F2DD0",
      "length": 188,
-     "name": "?sub_004F2DD0_CreateMissileRing2@@YGXPAUD2UnitStrc@@HHHHHIH@Z"
+     "name": "?SKILLS_CltCreateMissileRing2@@YGXPAUD2UnitStrc@@HHHHHIH@Z"
     },
     {
      "va": "0x004F2F20",
      "length": 189,
-     "name": "?sub_004F2F20_CltSkillMissileRing@@YIHPAUD2UnitStrc@@HH@Z"
+     "name": "?SKILLS_CltMissileRing@@YIHPAUD2UnitStrc@@HH@Z"
     },
     {
      "va": "0x004F2FE0",
      "length": 189,
-     "name": "?sub_004F2FE0_CltSkillMissileRing2@@YIHPAUD2UnitStrc@@HH@Z"
+     "name": "?SKILLS_CltMissileRing2@@YIHPAUD2UnitStrc@@HH@Z"
     },
     {
      "va": "0x004F3290",
      "length": 280,
-     "name": "?sub_004F3290_CreateMissileBurst@@YGXPAUD2UnitStrc@@HHHHHIH@Z"
+     "name": "?SKILLS_CltCreateMissileBurst@@YGXPAUD2UnitStrc@@HHHHHIH@Z"
     },
     {
      "va": "0x004F3430",
      "length": 149,
-     "name": "?sub_004F3430_CltSkillMissileBurst@@YIHPAUD2UnitStrc@@HH@Z"
+     "name": "?SKILLS_CltMissileBurst@@YIHPAUD2UnitStrc@@HH@Z"
     },
     {
      "va": "0x004F3870",
      "length": 86,
-     "name": "?sub_004F3870_SetTargetPosParams@@YIHPAUD2UnitStrc@@HH@Z"
+     "name": "?SKILLS_SetTargetPosParams@@YIHPAUD2UnitStrc@@HH@Z"
     }
    ]
   },
@@ -31502,12 +31505,12 @@
     {
      "va": "0x004F4140",
      "length": 14,
-     "name": "?sub_004F4140_CanThrowCheck@@YIHPAUD2UnitStrc@@HH@Z"
+     "name": "?SKILLS_CanThrowCheck@@YIHPAUD2UnitStrc@@HH@Z"
     },
     {
      "va": "0x004F4150",
      "length": 29,
-     "name": "?sub_004F4150_ClearSkillParam@@YIHPAUD2UnitStrc@@HH@Z"
+     "name": "?SKILLS_ClearSkillParam@@YIHPAUD2UnitStrc@@HH@Z"
     }
    ]
   },

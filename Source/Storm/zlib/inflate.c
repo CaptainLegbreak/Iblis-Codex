@@ -1,4 +1,3 @@
-#include "Storm.h"
 // Altered from the original zlib source.
 #define ZLIB_VERSION    "1.2.8"
 #define Z_VERSION_ERROR (-6)
@@ -71,9 +70,34 @@
         bits -= bits & 7; \
     } while (0)
 
-struct inflate_state;
-struct code;
-struct gz_header;
+#define Z_NULL 0
+#define Z_OK 0
+#define Z_STREAM_END 1
+#define Z_NEED_DICT 2
+#define Z_STREAM_ERROR (-2)
+#define Z_DATA_ERROR (-3)
+#define Z_MEM_ERROR (-4)
+#define Z_BUF_ERROR (-5)
+#define Z_FINISH 4
+#define Z_BLOCK 5
+#define Z_DEFLATED 8
+#define MAX_WBITS 15
+#define ZSWAP32(q) ((((q) >> 24) & 0xff) + (((q) >> 8) & 0xff00) + \
+                    (((q) & 0xff00) << 8) + (((q) & 0xff) << 24))
+typedef unsigned int size_t;
+typedef void* (__fastcall* alloc_func)(void* opaque, unsigned int items, unsigned int size);
+typedef void (__fastcall* free_func)(void* opaque, void* address);
+typedef struct inflate_state inflate_state;
+typedef struct z_stream z_stream;
+typedef struct gz_header gz_header;
+typedef struct code code;
+struct code
+{
+    unsigned char op;
+    unsigned char bits;
+    unsigned short val;
+};
+
 
 struct inflate_state
 {
@@ -131,8 +155,8 @@ struct z_stream
     unsigned long reserved;
 };
 
-extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, size_t nSize); // 0x006829C0
-extern "C" unsigned long __fastcall adler32(unsigned long adler, const unsigned char* buf, unsigned int len); // 0x0042B660
+void* __cdecl memcpy(void* pDst, const void* pSrc, size_t nSize); // 0x006829C0
+unsigned long __fastcall adler32(unsigned long adler, const unsigned char* buf, unsigned int len); // 0x0042B660
 
 typedef enum {
     HEAD,
@@ -192,7 +216,7 @@ struct gz_header
     int done;
 };
 
-extern "C" unsigned long __fastcall crc32(unsigned long crc, const unsigned char* buf, unsigned int len); // 0x0042DC00
+unsigned long __fastcall crc32(unsigned long crc, const unsigned char* buf, unsigned int len); // 0x0042DC00
 void __fastcall inflate_fast(z_stream* strm, unsigned start); // 0x0042DCA0
 int __fastcall inflate_table(codetype type, unsigned short* lens, unsigned codes, code** table, unsigned* bits, unsigned short* work); // 0x0042E120
 extern const code lenfix[512]; // 0x006D0300
@@ -1153,7 +1177,7 @@ long __fastcall inflateMark(z_stream* strm)
             (state->mode == MATCH ? state->was - state->length : 0));
 }
 
-extern "C" const code gData_006D0300[512] = { // 0x006D0300
+const code gData_006D0300[512] = { // 0x006D0300
     { 96, 0x7, 0 },
     { 0, 0x8, 80 },
     { 0, 0x8, 16 },
@@ -1669,7 +1693,7 @@ extern "C" const code gData_006D0300[512] = { // 0x006D0300
 };
 #pragma comment(linker, "/alternatename:?lenfix_006D0300@@3QBUcode@@B=_gData_006D0300")
 
-extern "C" const code gData_006D0B00[32] = { // 0x006D0B00
+const code gData_006D0B00[32] = { // 0x006D0B00
     { 16, 0x5, 1 },
     { 23, 0x5, 257 },
     { 19, 0x5, 17 },
@@ -1705,5 +1729,5 @@ extern "C" const code gData_006D0B00[32] = { // 0x006D0B00
 };
 #pragma comment(linker, "/alternatename:?distfix_006D0B00@@3QBUcode@@B=_gData_006D0B00")
 
-extern "C" const unsigned short gData_006D0B80[19] = { 16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15 }; // 0x006D0B80
+const unsigned short gData_006D0B80[19] = { 16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15 }; // 0x006D0B80
 #pragma comment(linker, "/alternatename:?order_006D0B80@@3QBGB=_gData_006D0B80")

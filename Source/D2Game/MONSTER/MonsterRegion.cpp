@@ -294,16 +294,6 @@ typedef char QUESTINIT_check_data[sizeof(D2QuestDataStrc) == 0xF8 ? 1 : -1];
 
 typedef char QUESTINIT_check_info[sizeof(D2QuestInfoStrc) == 0x24 ? 1 : -1];
 
-typedef void (__fastcall* QUESTINIT)(D2QuestDataStrc* pQuestData);
-
-struct D2QuestIntroTableStrc
-{
-    QUESTINIT pfInit;
-    unsigned char nAct;
-    unsigned char pad0x05[3];
-};
-
-
 extern D2QuestIntroTableStrc sgQuestIntro[];                                                  // 0x0073188C
 
 

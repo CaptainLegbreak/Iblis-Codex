@@ -1,4 +1,3 @@
-#include "Storm.h"
 // Altered from the original zlib source.
 #define OFF 1
 #define PUP(a) *++(a)
@@ -14,6 +13,16 @@ typedef enum
     LENS,
     DISTS
 } codetype;
+
+typedef struct z_stream z_stream;
+typedef struct inflate_state inflate_state;
+typedef struct code code;
+struct code
+{
+    unsigned char op;
+    unsigned char bits;
+    unsigned short val;
+};
 
 struct z_stream
 {

@@ -46,17 +46,15 @@ void* __fastcall GAME_LoadUiCelFile(const char* szFile); // 0x004520C0
 
 void __fastcall ARCHIVE_FreeClientCellFile(void* pCel); // 0x00478A00
 
-extern D2HotspotStrc gaUseItemHotspots[]; // 0x00727900
-
 int gnUseItemNpcValue; // 0x007C5478
 
-extern int gnAnvilObjectId; // 0x007C547C
+static int gnAnvilObjectId; // 0x007C547C
 
 unsigned long gdwUseItemClickTick; // 0x007C5488
 
 int gnAnvilItemId;                                                                                      // 0x007C5480
 
-extern int gnUseItemPanelMode; // 0x007C5470
+static int gnUseItemPanelMode; // 0x007C5470
 
 struct D2ClientDialogStrc* gpUseItemConfirmDialog;                                                                                  // 0x007C5484
 
@@ -85,6 +83,11 @@ int __cdecl NPCMENU_GetUseItemMode(); // 0x004B1670
 void* __cdecl WINDOW_GetWindow(); // 0x004F59A0
 
 void __fastcall AUTOMAP_UnregisterHandlerTable(void* hWnd, D2MsgHandlerEntryStrc* pTable, unsigned int nCount); // 0x00451E10
+
+// USEITEM_DrawUseItemPanel (0x004BFDD0) matches only with this declaration here (docs/declaration-order.md):
+// it needs 18 to 59 more names ahead of gaUseItemHotspots than the top of the declarations gives; this place
+// gives 35.
+extern D2HotspotStrc gaUseItemHotspots[]; // 0x00727900
 
 void __fastcall DIALOG_DestroyDialog(void* pRes); // 0x004B8020
 
@@ -153,9 +156,7 @@ void __cdecl GAME_ResetMouseState(); // 0x0044DA40
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
 void __cdecl NPCMENU_CloseNpc2(); // 0x004B3FB0
 
-static int gnFlag_007C5470; // 0x007C5470
 
-static int gnValue_007C547C; // 0x007C547C
 
 // 0x004BF9D0
 void __cdecl USEITEM_InitUseItemPanel()
@@ -684,8 +685,8 @@ void __fastcall USEITEM_HandleUseItemPacket(D2GSPacketSrv58* pPacket)
     switch (pPacket->nAction)
     {
     case 0:
-        gnFlag_007C5470 = 0;
-        gnValue_007C547C = pPacket->nUnitId;
+        gnUseItemPanelMode = 0;
+        gnAnvilObjectId = pPacket->nUnitId;
         USEITEM_OpenPanel();
         return;
 

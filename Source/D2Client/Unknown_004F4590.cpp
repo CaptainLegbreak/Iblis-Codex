@@ -17,7 +17,7 @@ static inline D2SkillsTxt* DATATBLS_GetSkillsTxtRecord(int nSkillId)
 }
 
 // 0x004F4590
-int __fastcall sub_004F4590_DoSkillSound(D2UnitStrc* pUnit, int nSkillId, int nUnused)
+int __fastcall SKILLS_DoSkillSound(D2UnitStrc* pUnit, int nSkillId, int nUnused)
 {
     if (pUnit->nActionFrame == 3)
     {
