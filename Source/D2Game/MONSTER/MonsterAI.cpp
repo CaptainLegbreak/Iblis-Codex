@@ -54,18 +54,6 @@ struct D2PetInfoStrc;
 
 struct D2SkillsTxt;
 
-struct Node00572DA0;
-
-struct List00572DA0;
-
-struct Node00572DC0;
-
-struct List00572DC0;
-
-struct Node00572DE0;
-
-struct List00572DE0;
-
 struct D2MonsterDataStrc;
 
 struct D2PackedGuidStrc;
@@ -113,30 +101,6 @@ void __fastcall D2GAME_SetSkills(D2UnitStrc* pUnit, int nSkillId, int nSkillLeve
 
 
 void __fastcall FOG_FreeServerMemory(D2PoolSystemStrc* pMemPool, void* pMemory, const char* szFile, int nLine, int n0); // 0x0040B480
-
-struct Node00572DA0 {
-    unsigned int dwValue00;
-    unsigned int dwUnknown04;
-    Node00572DA0* pNext;
-};
-
-struct List00572DA0 {
-    Node00572DA0* pHead;
-};
-
-struct Node00572DC0 {
-    unsigned int dwValue00;
-    unsigned int dwUnknown04;
-    Node00572DC0* pNext;
-};
-
-struct List00572DC0 {
-    Node00572DC0* pHead;
-};
-
-struct Node00572DE0 { int nId; unsigned int dwUnknown04; Node00572DE0* pNext; };
-
-struct List00572DE0 { Node00572DE0* pHead; };
 
 int __fastcall GAME_GetUnitGUID(D2UnitStrc* pUnit); // 0x00451F50
 
@@ -424,20 +388,26 @@ static int __stdcall MONSTERAI_TryStartNpcInteraction(D2GameStrc* pGame, D2Monst
 }
 
 // 0x00572DA0
-extern "C" __declspec(dllexport) int __fastcall MONSTERAI_GetInteractUnitCount(List00572DA0* pList) {
+int __fastcall MONSTERAI_GetInteractUnitCount(D2MonsterInteractStrc* pMonInteract)
+{
     int nCount = 0;
-    for (Node00572DA0* pNode = pList->pHead; pNode; pNode = pNode->pNext) {
-        if (pNode->dwValue00) {
-            nCount++;
+    for (D2InteractInfoStrc* pInteractInfo = pMonInteract->pInteractInfo; pInteractInfo; pInteractInfo = pInteractInfo->pNext)
+    {
+        if (pInteractInfo->pUnit)
+        {
+            ++nCount;
         }
     }
     return nCount;
 }
 
 // 0x00572DC0
-extern "C" __declspec(dllexport) int __fastcall MONSTERAI_HasInteractUnit(List00572DC0* pList) {
-    for (Node00572DC0* pNode = pList->pHead; pNode; pNode = pNode->pNext) {
-        if (pNode->dwValue00) {
+int __fastcall MONSTERAI_HasInteractUnit(D2MonsterInteractStrc* pMonInteract)
+{
+    for (D2InteractInfoStrc* pInteractInfo = pMonInteract->pInteractInfo; pInteractInfo; pInteractInfo = pInteractInfo->pNext)
+    {
+        if (pInteractInfo->pUnit)
+        {
             return 1;
         }
     }
@@ -445,9 +415,12 @@ extern "C" __declspec(dllexport) int __fastcall MONSTERAI_HasInteractUnit(List00
 }
 
 // 0x00572DE0
-extern "C" __declspec(dllexport) int __fastcall MONSTERAI_IsInteractingWith(List00572DE0* pList, int nId) {
-    for (Node00572DE0* pNode = pList->pHead; pNode; pNode = pNode->pNext) {
-        if (pNode->nId == nId) {
+int __fastcall MONSTERAI_IsInteractingWith(D2MonsterInteractStrc* pMonInteract, D2UnitStrc* pUnit)
+{
+    for (D2InteractInfoStrc* pInteractInfo = pMonInteract->pInteractInfo; pInteractInfo; pInteractInfo = pInteractInfo->pNext)
+    {
+        if (pInteractInfo->pUnit == pUnit)
+        {
             return 1;
         }
     }

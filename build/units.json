@@ -46219,17 +46219,17 @@
     {
      "va": "0x00572DA0",
      "length": 24,
-     "name": "@MONSTERAI_GetInteractUnitCount@4"
+     "name": "?MONSTERAI_GetInteractUnitCount@@YIHPAUD2MonsterInteractStrc@@@Z"
     },
     {
      "va": "0x00572DC0",
      "length": 27,
-     "name": "@MONSTERAI_HasInteractUnit@4"
+     "name": "?MONSTERAI_HasInteractUnit@@YIHPAUD2MonsterInteractStrc@@@Z"
     },
     {
      "va": "0x00572DE0",
      "length": 26,
-     "name": "@MONSTERAI_IsInteractingWith@8"
+     "name": "?MONSTERAI_IsInteractingWith@@YIHPAUD2MonsterInteractStrc@@PAUD2UnitStrc@@@Z"
     },
     {
      "va": "0x00572E00",
