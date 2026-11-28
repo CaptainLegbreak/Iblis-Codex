@@ -6949,7 +6949,7 @@
    "file": "Source/Main/Unknown_004053F0.cpp",
    "form": "declared_owner",
    "fwd": null,
-   "head": "extern D2IniEntryStrc gaIniEntries_00705040[58] = ",
+   "head": "extern D2CmdArgStrc gaCmdArguments[58] = ",
    "model": {
     "elem": {
      "k": "struct",
@@ -6980,8 +6980,23 @@
          "size": 1
         },
         "k": "arr",
-        "n": 54,
-        "size": 54
+        "n": 27,
+        "size": 27
+       }
+      ],
+      [
+       "szCommand",
+       54,
+       {
+        "elem": {
+         "k": "prim",
+         "kind": "c",
+         "name": "char",
+         "size": 1
+        },
+        "k": "arr",
+        "n": 27,
+        "size": 27
        }
       ],
       [
@@ -6995,22 +7010,7 @@
        }
       ],
       [
-       "pad0x52",
-       82,
-       {
-        "elem": {
-         "k": "prim",
-         "kind": "c",
-         "name": "char",
-         "size": 1
-        },
-        "k": "arr",
-        "n": 2,
-        "size": 2
-       }
-      ],
-      [
-       "nOffset",
+       "nIndex",
        84,
        {
         "k": "prim",
@@ -7030,21 +7030,21 @@
        }
       ]
      ],
-     "name": "D2IniEntryStrc",
+     "name": "D2CmdArgStrc",
      "size": 92
     },
     "k": "arr",
     "n": 58,
     "size": 5336
    },
-   "name": "gaIniEntries_00705040",
+   "name": "gaCmdArguments",
    "pointers": [],
    "region": "data",
    "size": 5336,
    "stars": 0,
    "struct": null,
    "tail": "; // 0x00705040",
-   "type": "D2IniEntryStrc",
+   "type": "D2CmdArgStrc",
    "va": "0x00705040",
    "sourced": true
   },
