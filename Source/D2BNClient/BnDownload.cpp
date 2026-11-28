@@ -2695,6 +2695,27 @@ long __stdcall sub_M106_Emit_0051DC70(long* pTime)
     return BNDOWNLOAD_GetTime(pTime);
 }
 
+extern const unsigned char gabSrpData1[]; // 0x00730164
+
+extern int gnSrpSize1; // 0x00730168
+
+extern const unsigned char gabSrpData2[]; // 0x0073016C
+
+extern int gnSrpSize2; // 0x0073018C
+
+// 0x00521B50
+void __cdecl sub_00521B50_ReseedLogin()
+{
+    gtBigPair.sub_005285A0_Init(gnSrpSize1, gabSrpData1, gnSrpSize2, gabSrpData2);
+    gtBigPair.sub_00528620_InitRandom(GetTickCount());
+}
+
+// 0x00521B90
+void __cdecl sub_00521B90_ClearSrpState()
+{
+    gtBigPair.sub_00528630_Release();
+}
+
 // 0x00521BA0
 unsigned int __cdecl BNDOWNLOAD_GetUILanguageId()
 {
