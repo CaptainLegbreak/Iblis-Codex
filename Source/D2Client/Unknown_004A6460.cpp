@@ -629,7 +629,7 @@ const Unicode* __fastcall CMDTBL_GetKeyText(int nKey, int nArg2); // 0x00469DE0
 
 extern D2KeyConfigButtonStrc gaButtons_007246D8[3]; // 0x007246D8
 
-extern unsigned int gdwMessageTick_007C02C8; // 0x007C02C8
+extern unsigned int gdwMessageTick; // 0x007C02C8
 
 
 

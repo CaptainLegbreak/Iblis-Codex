@@ -262,7 +262,7 @@ unsigned char gbColor; // 0x007C0C50
 // 0x004AB2F0
 void __cdecl sub_004AB2F0_SetBlackColor()
 {
-    gbColor = D2Win_10034_MixRGB(0, 0, 0);
+    gbColor = PALETTE_FindPaletteIndex(0, 0, 0);
 }
 
 void __fastcall AUTOMAP_DrawFramedBox(int nX, int nY, int nWidth, int nHeight, int nArg5, int nArg6); // 0x0046EFD0
@@ -279,7 +279,7 @@ void __stdcall SKILLTREE_DrawTabHoverText(int nMode)
     int nBoxY = 0;
 
 LOOP:
-    gbColor = D2Win_10034_MixRGB(0, 0, 0);
+    gbColor = PALETTE_FindPaletteIndex(0, 0, 0);
     if (nX >= gnScreenWidth - gnPanelOffsetX - 0x59 && nX <= gnScreenWidth - gnPanelOffsetX + 1)
     {
         if (nMode == 1)
