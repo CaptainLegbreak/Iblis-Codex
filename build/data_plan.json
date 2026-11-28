@@ -82818,7 +82818,7 @@
      36,
      "0x0052BEC0",
      "names.json",
-     "sub_0052BEC0_Nop",
+     "GAME_DefaultUnusedCallback24",
      0,
      "func"
     ],
@@ -82874,7 +82874,7 @@
      64,
      "0x0052BF30",
      "names.json",
-     "sub_0052BF30_Nop",
+     "GAME_DefaultUnusedCallback40",
      0,
      "func"
     ],
@@ -82882,7 +82882,7 @@
      68,
      "0x0052BF40",
      "names.json",
-     "sub_0052BF40_Stub",
+     "GAME_DefaultUnusedCallback44",
      0,
      "func"
     ],
@@ -82890,7 +82890,7 @@
      72,
      "0x0052BF50",
      "names.json",
-     "sub_0052BF50_Return0",
+     "GAME_DefaultUnusedCallback48",
      0,
      "func"
     ],
@@ -82898,7 +82898,7 @@
      76,
      "0x0052BF60",
      "names.json",
-     "sub_0052BF60_Return0",
+     "GAME_DefaultUnusedCallback4C",
      0,
      "func"
     ],
@@ -82906,7 +82906,7 @@
      80,
      "0x0052BF70",
      "names.json",
-     "sub_0052BF70_Return0",
+     "GAME_DefaultUnusedCallback50",
      0,
      "func"
     ],

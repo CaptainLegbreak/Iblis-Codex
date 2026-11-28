@@ -206,7 +206,7 @@ extern int gnCrossbowQuiverItemId; // 0x00883E9C
 
 extern int gnArrowQuiverItemId; // 0x00883EA0
 
-D2BitBufferStrc* __fastcall sub_00543520(D2GameStrc*,D2UnitStrc*); // 0x00543520
+D2BitBufferStrc* __fastcall QUESTS_GetPlayerQuestRecord(D2GameStrc*,D2UnitStrc*); // 0x00543520
 
 
 void __fastcall SUNITNPC_RemovePurchasedItemFromStore(D2GameStrc*,D2UnitStrc*,D2UnitStrc*,D2UnitStrc*,int); // 0x00576F50
@@ -1641,7 +1641,7 @@ int __fastcall SUNITNPC_BuyItem(D2GameStrc* ptGame,D2UnitStrc* pPlayer,D2UnitStr
         int nFree;
         int nOldQuantity=STATLIST_UnitGetStatValue(pItem,STAT_QUANTITY,0);
         STATLIST_SetUnitStat(pItem,STAT_QUANTITY,1,0);
-        nCost=ITEMS_GetTransactionCost(pPlayer,pItem,ptGame->nDifficulty,sub_00543520(ptGame,pPlayer),!pNpc ? -1:pNpc->dwClassId,0);
+        nCost=ITEMS_GetTransactionCost(pPlayer,pItem,ptGame->nDifficulty,QUESTS_GetPlayerQuestRecord(ptGame,pPlayer),!pNpc ? -1:pNpc->dwClassId,0);
         STATLIST_SetUnitStat(pItem,STAT_QUANTITY,nOldQuantity,0);
         int nAffordable=(unsigned int)(nGold+nStashGold)/(unsigned int)nCost;
         D2UnitStrc* pStack=sub_00577700_FindStack(ptGame,pPlayer,pItem,&nFree);
@@ -1823,7 +1823,7 @@ int __fastcall D2GAME_NPC_Repair(D2GameStrc* ptGame, D2UnitStrc* pUnit, int nNpc
         }
 
         const int nNpcClassId = pNpc->dwClassId;
-        ITEMS_GetAllRepairCosts(ptGame, pUnit, nNpcClassId, ptGame->nDifficulty, sub_00543520(ptGame, pUnit), SUNITNPC_RepairItemCallback);
+        ITEMS_GetAllRepairCosts(ptGame, pUnit, nNpcClassId, ptGame->nDifficulty, QUESTS_GetPlayerQuestRecord(ptGame, pUnit), SUNITNPC_RepairItemCallback);
         SEND_0x2A(2, 0x9E8, 1);
         return 0;
     }
@@ -1866,7 +1866,7 @@ lNotRepairable:
     }
 
     const int nVendorId = pNpc->dwClassId;
-    const int nTransactionCosts = ITEMS_GetTransactionCost(pUnit, pItem, ptGame->nDifficulty, sub_00543520(ptGame, pUnit), nVendorId, 3);
+    const int nTransactionCosts = ITEMS_GetTransactionCost(pUnit, pItem, ptGame->nDifficulty, QUESTS_GetPlayerQuestRecord(ptGame, pUnit), nVendorId, 3);
     if (!SUNITNPC_SpendGold(ptGame, pUnit, nTransactionCosts))
     {
         const int nGold = STATLIST_UnitGetStatValue(pUnit, STAT_GOLD, 0);
@@ -2671,7 +2671,7 @@ int __fastcall D2GAME_STORES_SellItem(D2GameStrc* ptGame,D2UnitStrc* player,int 
     if (GetMode(item)==itemMode) {
     if (!ITEMS_IsNotQuestItem(item)) { SEND_ERROR(9,0x4DE); return 3; }
     const int vendorId=npc->dwClassId;
-    int price=ITEMS_GetTransactionCost(player,item,ptGame->nDifficulty,sub_00543520(ptGame,player),vendorId,1);
+    int price=ITEMS_GetTransactionCost(player,item,ptGame->nDifficulty,QUESTS_GetPlayerQuestRecord(ptGame,player),vendorId,1);
     int keep=1;
     if (ITEMS_GetItemQuality(item)==ITEMQUAL_INFERIOR) { const char* name=DATATBLS_GetLowQualityItemsTxtRecord(ITEMS_GetFileIndex(item))->name; if (!_stricmp(name,"Cracked")) keep=0; }
     if (ITEMS_CheckItemFlag(item,0x100,0x505,gszNpcSourceFile)) keep=0;
@@ -2705,7 +2705,7 @@ int __fastcall D2GAME_STORES_SellItem(D2GameStrc* ptGame,D2UnitStrc* player,int 
                         const int quantity=ITEMS_GetTotalMaxStack(copy);
                         STATLIST_SetUnitStat(copy,STAT_QUANTITY,quantity,0);
                         const int vendorId=npc->dwClassId;
-                        int newPrice=ITEMS_GetTransactionCost(player,copy,ptGame->nDifficulty,sub_00543520(ptGame,player),vendorId,1);
+                        int newPrice=ITEMS_GetTransactionCost(player,copy,ptGame->nDifficulty,QUESTS_GetPlayerQuestRecord(ptGame,player),vendorId,1);
                         if (price>newPrice) price=newPrice;
                     }
                 }
@@ -2718,7 +2718,7 @@ int __fastcall D2GAME_STORES_SellItem(D2GameStrc* ptGame,D2UnitStrc* player,int 
                 const int quantity=ITEMS_GetTotalMaxStack(copy);
                         STATLIST_SetUnitStat(copy,STAT_QUANTITY,quantity,0);
                 const int vendorId=npc->dwClassId;
-                        int newPrice=ITEMS_GetTransactionCost(player,copy,ptGame->nDifficulty,sub_00543520(ptGame,player),vendorId,1);
+                        int newPrice=ITEMS_GetTransactionCost(player,copy,ptGame->nDifficulty,QUESTS_GetPlayerQuestRecord(ptGame,player),vendorId,1);
                 if (price>newPrice) price=newPrice;
             }
         }
@@ -2936,7 +2936,7 @@ int __fastcall NPC_HandleDialogMessage(D2GameStrc* pGame, D2UnitStrc* pPlayer, i
         }
 
         D2UnitStrc* pInput = SUNIT_GetServerUnit(pGame, UNIT_ITEM, nItemGUID);
-        if (!QUESTRECORD_GetQuestState(sub_00543520(pGame, pPlayer), 3, 1))
+        if (!QUESTRECORD_GetQuestState(QUESTS_GetPlayerQuestRecord(pGame, pPlayer), 3, 1))
         {
             packet58.nAction = 7;
             D2GAME_SendPacket0x58(pClient, &packet58);
@@ -3025,14 +3025,14 @@ int __fastcall NPC_HandleDialogMessage(D2GameStrc* pGame, D2UnitStrc* pPlayer, i
     else if (nClassId == 0x94)
     {
         if (pGame->nDifficulty == 2
-            && QUESTRECORD_GetQuestState(sub_00543520(pGame, pPlayer), 1, 0) == 1
-            && !QUESTRECORD_GetQuestState(sub_00543520(pGame, pPlayer), 0x29, 1)
-            && !QUESTRECORD_GetQuestState(sub_00543520(pGame, pPlayer), 0x29, 0))
+            && QUESTRECORD_GetQuestState(QUESTS_GetPlayerQuestRecord(pGame, pPlayer), 1, 0) == 1
+            && !QUESTRECORD_GetQuestState(QUESTS_GetPlayerQuestRecord(pGame, pPlayer), 0x29, 1)
+            && !QUESTRECORD_GetQuestState(QUESTS_GetPlayerQuestRecord(pGame, pPlayer), 0x29, 0))
         {
             ACT1Q1_SetRespecRewardPending(pGame, pPlayer);
         }
 
-        if (QUESTRECORD_GetQuestState(sub_00543520(pGame, pPlayer), 0x29, 1))
+        if (QUESTRECORD_GetQuestState(QUESTS_GetPlayerQuestRecord(pGame, pPlayer), 0x29, 1))
         {
             SKILLS_ResetSkillsAndRefundPoints(pGame, pPlayer);
 // build: symbol ?PLAYERSTATS_ResetToBaseStats@* 0x00570C80
@@ -3055,7 +3055,7 @@ int __fastcall NPC_HandleDialogMessage(D2GameStrc* pGame, D2UnitStrc* pPlayer, i
         }
 
         D2UnitStrc* pInput = SUNIT_GetServerUnit(pGame, UNIT_ITEM, nItemGUID);
-        if (!QUESTRECORD_GetQuestState(sub_00543520(pGame, pPlayer), 0x23, 1))
+        if (!QUESTRECORD_GetQuestState(QUESTS_GetPlayerQuestRecord(pGame, pPlayer), 0x23, 1))
         {
             packet58.nAction = 7;
             D2GAME_SendPacket0x58(pClient, &packet58);
@@ -3154,7 +3154,7 @@ int __fastcall NPC_HandleDialogMessage(D2GameStrc* pGame, D2UnitStrc* pPlayer, i
         }
 
         D2UnitStrc* pInput = SUNIT_GetServerUnit(pGame, UNIT_ITEM, nItemGUID);
-        if (!QUESTRECORD_GetQuestState(sub_00543520(pGame, pPlayer), 0x26, 1))
+        if (!QUESTRECORD_GetQuestState(QUESTS_GetPlayerQuestRecord(pGame, pPlayer), 0x26, 1))
         {
             packet58.nAction = 7;
             D2GAME_SendPacket0x58(pClient, &packet58);
@@ -3217,7 +3217,7 @@ int __fastcall NPC_HandleDialogMessage(D2GameStrc* pGame, D2UnitStrc* pPlayer, i
     }
     else if (nClassId == 0x9B)
     {
-        if (!QUESTRECORD_GetQuestState(sub_00543520(pGame, pPlayer), 6, 0))
+        if (!QUESTRECORD_GetQuestState(QUESTS_GetPlayerQuestRecord(pGame, pPlayer), 6, 0))
         {
             return 0;
         }
@@ -3239,7 +3239,7 @@ int __fastcall NPC_HandleDialogMessage(D2GameStrc* pGame, D2UnitStrc* pPlayer, i
     }
     else if (nClassId == 0xD2)
     {
-        if (nType || !QUESTRECORD_GetQuestState(sub_00543520(pGame, pPlayer), 0xE, 0))
+        if (nType || !QUESTRECORD_GetQuestState(QUESTS_GetPlayerQuestRecord(pGame, pPlayer), 0xE, 0))
         {
             return 0;
         }
@@ -3263,7 +3263,7 @@ int __fastcall NPC_HandleDialogMessage(D2GameStrc* pGame, D2UnitStrc* pPlayer, i
     }
     else if (nClassId == 0x16F)
     {
-        if (nType || !pGame->bExpansion || !QUESTRECORD_GetQuestState(sub_00543520(pGame, pPlayer), 0x1A, 0))
+        if (nType || !pGame->bExpansion || !QUESTRECORD_GetQuestState(QUESTS_GetPlayerQuestRecord(pGame, pPlayer), 0x1A, 0))
         {
             return 0;
         }

@@ -119,7 +119,7 @@ void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char
 
 void __fastcall PARTY_IteratePartyMembers(D2GameStrc* pGame, unsigned short nPartyId, PartyCallbackFunction pCallback, void* pArgs); // 0x00540510
 
-D2BitBufferStrc* __fastcall sub_00543520(D2GameStrc* pGame, D2UnitStrc* pPlayer);    // 0x00543520
+D2BitBufferStrc* __fastcall QUESTS_GetPlayerQuestRecord(D2GameStrc* pGame, D2UnitStrc* pPlayer);    // 0x00543520
 
 void __fastcall QUESTS_CreateTimer(D2QuestDataStrc* pQuest, QUESTUPDATE pfnCallback, int nTicks); // 0x00543F10
 
@@ -388,7 +388,7 @@ void __fastcall ACT5Q4_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2Q
         QUESTRECORD_SetQuestState(QUESTS_GetQuestFlagsInline(pQuestData->pGame, pQuestArg->pPlayer), QUESTSTATEFLAG_A5Q4, QFLAG_ENTERAREA);
 
         if (!QUESTRECORD_GetQuestState(QUESTS_GetQuestFlagsInline(pQuestData->pGame, pQuestArg->pPlayer), QUESTSTATEFLAG_A5Q4, QFLAG_PRIMARYGOALDONE)
-            && (pQuestData->bNotIntro || !QUESTRECORD_GetQuestState(sub_00543520(pQuestData->pGame, pQuestArg->pPlayer), QUESTSTATEFLAG_A5Q4, QFLAG_REWARDPENDING)))
+            && (pQuestData->bNotIntro || !QUESTRECORD_GetQuestState(QUESTS_GetPlayerQuestRecord(pQuestData->pGame, pQuestArg->pPlayer), QUESTSTATEFLAG_A5Q4, QFLAG_REWARDPENDING)))
         {
             return;
         }

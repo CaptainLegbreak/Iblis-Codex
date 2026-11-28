@@ -578,7 +578,8 @@ int __fastcall ACT3Q6_UnitIterate_AttachCompletionSound(D2GameStrc* pGame, D2Uni
     return 0;
 }
 
-static inline D2BitBufferStrc* sub_00543520(D2GameStrc* pGame, D2UnitStrc* pPlayer)
+// build: symbol ?QUESTS_GetPlayerQuestRecord@* 0x00543520
+static inline D2BitBufferStrc* QUESTS_GetPlayerQuestRecord(D2GameStrc* pGame, D2UnitStrc* pPlayer)
 {
     return UNITS_GetPlayerData(pPlayer)->pQuestData[pGame->nDifficulty];
 }
@@ -595,16 +596,16 @@ void __fastcall ACT3Q6_Callback08_MonsterKilled(D2QuestDataStrc* pQuestData, D2Q
     D2Act3Quest6Strc* pQuestDataEx = (D2Act3Quest6Strc*)pQuestData->pQuestDataEx;
     if (pQuestData->bNotIntro)
     {
-        if (pQuestArg->pPlayer && !QUESTRECORD_GetQuestState(sub_00543520(pQuestData->pGame, pQuestArg->pPlayer), QUESTSTATEFLAG_A3Q6, QFLAG_REWARDGRANTED))
+        if (pQuestArg->pPlayer && !QUESTRECORD_GetQuestState(QUESTS_GetPlayerQuestRecord(pQuestData->pGame, pQuestArg->pPlayer), QUESTSTATEFLAG_A3Q6, QFLAG_REWARDGRANTED))
         {
             D2Game_10034_Return(pQuestData, pQuestArg, 62);
 
-            if (!QUESTRECORD_GetQuestState(sub_00543520(pQuestData->pGame, pQuestArg->pPlayer), QUESTSTATEFLAG_A3Q6, QFLAG_CUSTOM7))
+            if (!QUESTRECORD_GetQuestState(QUESTS_GetPlayerQuestRecord(pQuestData->pGame, pQuestArg->pPlayer), QUESTSTATEFLAG_A3Q6, QFLAG_CUSTOM7))
             {
                 ++((D2Act3Quest6Strc*)pQuestData->pQuestDataEx)->nSoulstonesToDrop;
             }
 
-            ACT3Q6_SetCompletionStates(pQuestArg->pGame, pQuestArg->pPlayer, sub_00543520(pQuestData->pGame, pQuestArg->pPlayer));
+            ACT3Q6_SetCompletionStates(pQuestArg->pGame, pQuestArg->pPlayer, QUESTS_GetPlayerQuestRecord(pQuestData->pGame, pQuestArg->pPlayer));
         }
 
         SUNIT_IterateUnitsOfType(pQuestArg->pGame, UNIT_PLAYER, pQuestArg->pTarget, ACT3Q6_UnitIterate_UpdateQuestStateAfterMonsterKill);

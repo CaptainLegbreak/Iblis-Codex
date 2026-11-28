@@ -163,7 +163,7 @@ struct D2GSPacketSrv27
 extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize); // 0x00681CE0
 
 
-D2BitBufferStrc* __fastcall sub_00543520(D2GameStrc* pGame, D2UnitStrc* pPlayer); // 0x00543520
+D2BitBufferStrc* __fastcall QUESTS_GetPlayerQuestRecord(D2GameStrc* pGame, D2UnitStrc* pPlayer); // 0x00543520
 
 
 void __fastcall QUESTS_SendCurrentFlags(D2GameStrc* pGame, D2ClientStrc* pClient); // 0x00544520
@@ -419,7 +419,7 @@ static int __stdcall MONSTERAI_TryStartNpcInteraction(D2GameStrc* pGame, D2Monst
 
     QUESTS_SendCurrentFlags(pGame, pClient);
     const int nTargetGUID = !pTarget ? -1 : pTarget->dwUnitId;
-    D2GAME_SendPacket0x28(pClient, 0x28, 1, nTargetGUID, sub_00543520(pGame, pUnit), nQuestFlags);
+    D2GAME_SendPacket0x28(pClient, 0x28, 1, nTargetGUID, QUESTS_GetPlayerQuestRecord(pGame, pUnit), nQuestFlags);
     return 0;
 }
 

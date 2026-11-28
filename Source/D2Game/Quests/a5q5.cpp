@@ -152,7 +152,7 @@ typedef int (__fastcall *Iter)(D2GameStrc*,D2UnitStrc*,void*);
 
 int __stdcall ACT5Q5_ActivateAncientStatues(D2QuestDataStrc*,D2Act5Quest5Strc*); // 0x0058BF40
 
-D2BitBufferStrc* __fastcall sub_00543520(D2GameStrc*,D2UnitStrc*); // 0x00543520
+D2BitBufferStrc* __fastcall QUESTS_GetPlayerQuestRecord(D2GameStrc*,D2UnitStrc*); // 0x00543520
 
 
 #define NPC_SHIFT 0
@@ -575,11 +575,11 @@ void __fastcall ACT5Q5_Callback11_ScrollMessage(D2QuestDataStrc* q,D2QuestArgStr
  QUESTRECORD_SetQuestState(pQuestFlags,39,4);
  return;}
  switch(npc){
- case 511: if(msg==20167)QUESTRECORD_SetQuestState(sub_00543520(q->pGame,a->pPlayer),q->eFilter,5);break;
- case 520: if(msg==20165)QUESTRECORD_SetQuestState(sub_00543520(q->pGame,a->pPlayer),q->eFilter,6);break;
- case 512: if(msg==20166)QUESTRECORD_SetQuestState(sub_00543520(q->pGame,a->pPlayer),q->eFilter,7);break;
- case 513: if(msg==20168)QUESTRECORD_SetQuestState(sub_00543520(q->pGame,a->pPlayer),q->eFilter,8);break;
- case 515: if(msg==20164)QUESTRECORD_SetQuestState(sub_00543520(q->pGame,a->pPlayer),q->eFilter,9);break;
+ case 511: if(msg==20167)QUESTRECORD_SetQuestState(QUESTS_GetPlayerQuestRecord(q->pGame,a->pPlayer),q->eFilter,5);break;
+ case 520: if(msg==20165)QUESTRECORD_SetQuestState(QUESTS_GetPlayerQuestRecord(q->pGame,a->pPlayer),q->eFilter,6);break;
+ case 512: if(msg==20166)QUESTRECORD_SetQuestState(QUESTS_GetPlayerQuestRecord(q->pGame,a->pPlayer),q->eFilter,7);break;
+ case 513: if(msg==20168)QUESTRECORD_SetQuestState(QUESTS_GetPlayerQuestRecord(q->pGame,a->pPlayer),q->eFilter,8);break;
+ case 515: if(msg==20164)QUESTRECORD_SetQuestState(QUESTS_GetPlayerQuestRecord(q->pGame,a->pPlayer),q->eFilter,9);break;
  }
 }
 
@@ -854,7 +854,7 @@ void __fastcall ACT5Q5_Callback08_MonsterKilled(D2QuestDataStrc* pQuestData, D2Q
 
     if (pQuestArg->pPlayer)
     {
-        D2BitBufferStrc* pQuestFlags = sub_00543520(pQuestData->pGame, pQuestArg->pPlayer);
+        D2BitBufferStrc* pQuestFlags = QUESTS_GetPlayerQuestRecord(pQuestData->pGame, pQuestArg->pPlayer);
         if (!QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q5, QFLAG_REWARDGRANTED) && STATLIST_GetUnitBaseStat(pQuestArg->pPlayer, STAT_LEVEL, 0) >= 20 * (pQuestData->pGame->nDifficulty + 1))
         {
             QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q5, QFLAG_REWARDGRANTED);
