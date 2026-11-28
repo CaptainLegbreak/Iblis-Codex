@@ -40421,7 +40421,7 @@
     {
      "va": "0x00536B40",
      "length": 10,
-     "name": "@SUNITPROXY_GetSeedFromNpcControl@4"
+     "name": "?SUNITPROXY_GetSeedFromNpcControl@@YIPATD2SeedStrc@@PAUD2GameStrc@@@Z"
     },
     {
      "va": "0x00536B50",
@@ -44164,7 +44164,7 @@
     {
      "va": "0x00553970",
      "length": 11,
-     "name": "@SUNIT_SetTimerOnUnit@8"
+     "name": "?SUNIT_SetTimerOnUnit@@YIXPAUD2UnitStrc@@PAUD2EventTimerStrc@@@Z"
     },
     {
      "va": "0x00553980",
