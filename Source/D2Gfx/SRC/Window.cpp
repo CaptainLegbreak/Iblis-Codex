@@ -189,7 +189,7 @@ struct D2CacheStatsStrc;
 
 extern int gfFixedAspectRatio; // 0x0072DA7C
 
-extern int gnDisplayType; // 0x007C8CB0
+int gnDisplayType; // 0x007C8CB0
 
 typedef long (__stdcall* WNDPROC)(void*, unsigned int, unsigned int, long);
 
@@ -209,7 +209,7 @@ extern "C" int __cdecl atexit(void (__cdecl*)()); // 0x00683824
 
 void __cdecl ERRORMANAGER_RaiseErrorReport(int, const char*, int, const char*, ...); // 0x00408900
 
-extern WNDPROC gpfnGfxWndProc; // 0x007C8CAC
+WNDPROC gpfnGfxWndProc; // 0x007C8CAC
 
 extern const char* gszWindowClassName; // 0x007C9158
 
