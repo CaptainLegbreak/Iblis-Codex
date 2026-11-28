@@ -9,9 +9,11 @@ New chat (COORDINATOR.md, "LANES 7, 8 AND 9 RESTART FOR THE REST OF THE DAY", 12
 ### Ready
 
 ### Claimed
+- Sat Nov 28 14:05 PST 2026: Source/D2Gdi/Src/gdiCore.cpp, Source/D2Gdi/Unknown_006C8A60.cpp, Source/D2DDraw/Unknown_00511DF0.cpp, Source/D2Win/D2Win.h (one line), new Include/D2CropRect.h and Include/D2CelClip.h (lane9/structs-d2gdi, lane9/structs-d2ddraw stacked on it). Next: Source/D2Direct3D/ (D2Direct3D.h and the private structs of its .cpp files).
 - Sat Nov 28 12:58 PST 2026: **Source/D2Win/** (all files: D2Win.h and the private structs of D2WinMain.cpp, D2WinEditBox.cpp, D2WinAccountList.cpp, D2WinImage.cpp, D2WinPopup.cpp, D2WinScrollbar.cpp, D2WinPalette.cpp, D2WinTextBox.cpp, D2WRegister.cpp, Unknown_004FDA80.cpp, Unknown_004F6F60.cpp). Next after it, claimed as each starts: D2Gdi/D2DDraw (D2CoordPairStrc), Fog, D2Launch/D2Multi (after lanes 8 and 11 post their files).
 
 ### Status
+- Sat Nov 28 14:05 PST 2026: three branches built, every touched unit equal: lane9/structs-d2win (D2Win: the Control/Point/Obj views become D2WinControlStrc/tagPOINT; D2WinPopUpStrc, D2Palette256Strc and D2WinCommandRegisterStrc one definition each), lane9/structs-d2gdi and lane9/structs-d2ddraw (D2CoordPairStrc from D2CoordPair.h; the renderers' clip rectangle is D2Win's D2CropRectStrc, moved to Include/D2CropRect.h). Full builds and linkdebt running; Ready lines follow. **For every lane:** wine 9 here crashed at start (`free(): invalid pointer`, every compile a COMPILE_ERROR) with this session's very large environment; a `wine` wrapper first on PATH that runs /usr/bin/wine under `env -i` with only PATH, HOME, WINEDEBUG, INCLUDE and LIB fixes it.
 - Sat Nov 28 12:58 PST 2026: started. Census of struct/union/class definitions in .cpp files outside D2Client/D2Game/D2Common: about 736 in 20 modules, about 290 with another definition of the same name elsewhere (D2CMP 153, D2Direct3D 136, D2Multi 80, Storm 78, D2BNClient 66, Fog 52, D2Win 36, D2Hell 33, D2Launch 25, D2Sound 25, the rest under 10). Setup (toolchain + CRT) downloading. First branch: lane9/structs-d2win.
 
 ## Earlier record (the chat before the restart)
