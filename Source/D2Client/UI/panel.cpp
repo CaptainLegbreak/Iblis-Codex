@@ -822,6 +822,36 @@ int __cdecl HIREABLES_GetBeltRowCount()
     }
 }
 
+// 0x00497C50
+void __stdcall INV_DrawWarningIcon(int nFrame)
+{
+    int nX = gnScreenWidth - 0x37;
+    int nY = 0x9B;
+    for (unsigned int i = 0; i < 6; ++i)
+    {
+        if (!gabSlots[i])
+        {
+            gabSlots[i] = 1;
+            nX -= 0x28 * i;
+            break;
+        }
+    }
+    D2GfxDataStrc tContext;
+    memset(&tContext, 0, sizeof(tContext));
+    tContext.pCelFile = gpInvWarnCel;
+    tContext.nDirection = 0;
+    tContext.nFrame = nFrame;
+    if (GAME_GetUIVarState(0xA))
+    {
+        if (ROSTER_IsAnyoneHostile())
+        {
+            nY = 0xC6;
+        }
+        nY += 0x1E;
+    }
+    sub_004F6480(&tContext, nX, nY, -1, 5, 0);
+}
+
 // 0x00498D50
 void __fastcall VIEW_SetBeltSlotValue(int nX, int nArg)
 {

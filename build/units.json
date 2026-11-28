@@ -13306,16 +13306,6 @@
      "name": "?VIEW_GetPlayerInteractState@@YIHPAUD2UnitStrc@@@Z"
     },
     {
-     "va": "0x004879D0",
-     "length": 64,
-     "name": "?VIEW_ResetSelectionForUnit@@YIXPAUD2UnitStrc@@@Z"
-    },
-    {
-     "va": "0x00487CA0",
-     "length": 27,
-     "name": "?VIEW_SetNpcMenuMode@@YAHXZ"
-    },
-    {
      "va": "0x004D1640",
      "length": 118,
      "name": "?VIEW_SpawnDirectionalMissile@@YIPAUD2UnitStrc@@PAU1@H@Z"
@@ -13641,6 +13631,11 @@
      "name": "?INV_IsOverGoldButton@@YAHHH@Z"
     },
     {
+     "va": "0x00486E00",
+     "length": 3,
+     "name": "sub_00486E00_Return0"
+    },
+    {
      "va": "0x00486E10",
      "length": 69,
      "name": "?INV_IsInNpcPanelRect@@YIHHH@Z"
@@ -13678,6 +13673,11 @@
      "va": "0x00487990",
      "length": 56,
      "name": "?INV_ResetHover@@YAXXZ"
+    },
+    {
+     "va": "0x004879D0",
+     "length": 64,
+     "name": "?VIEW_ResetSelectionForUnit@@YIXPAUD2UnitStrc@@@Z"
     },
     {
      "va": "0x00487A10",
@@ -13718,6 +13718,11 @@
      "va": "0x00487C60",
      "length": 51,
      "name": "?INV_AdvancePendingNpcState@@YAXXZ"
+    },
+    {
+     "va": "0x00487CA0",
+     "length": 27,
+     "name": "?VIEW_SetNpcMenuMode@@YAHXZ"
     },
     {
      "va": "0x00487CC0",
@@ -13928,6 +13933,11 @@
      "va": "0x00489AC0",
      "length": 516,
      "name": "?INV_StashClickMsg@@YGXPAUSMSGHANDLER_PARAMS@@@Z"
+    },
+    {
+     "va": "0x00489CD0",
+     "length": 3,
+     "name": "sub_00489CD0_Nop"
     },
     {
      "va": "0x00489CE0",
@@ -14213,11 +14223,6 @@
      "va": "0x004927C0",
      "length": 550,
      "name": "?INV_CubeButtonUpMsg@@YGXPAUSMSGHANDLER_PARAMS@@@Z"
-    },
-    {
-     "va": "0x00497C50",
-     "length": 157,
-     "name": "INV_DrawWarningIcon"
     },
     {
      "va": "0x00498A20",
@@ -19553,19 +19558,9 @@
      "name": "?sub_00475DE0_FreeIfSet@@YIXPAX@Z"
     },
     {
-     "va": "0x00486E00",
-     "length": 3,
-     "name": "sub_00486E00_Return0"
-    },
-    {
      "va": "0x00489870",
      "length": 6,
      "name": "DLIGHTMAP_GetNpcButtonHandled"
-    },
-    {
-     "va": "0x00489CD0",
-     "length": 3,
-     "name": "sub_00489CD0_Nop"
     },
     {
      "va": "0x0048BDF0",
@@ -22715,6 +22710,11 @@
     {
      "va": "0x00497A40",
      "length": 524
+    },
+    {
+     "va": "0x00497C50",
+     "length": 157,
+     "name": "INV_DrawWarningIcon"
     },
     {
      "va": "0x00497CF0",

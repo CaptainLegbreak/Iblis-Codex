@@ -1416,21 +1416,10 @@ int gbCacheStatsChecked;                                                        
 
 
 
-// 0x00486E00
-int __cdecl sub_00486E00_Return0()
-{
-    return 0;
-}
-
 // 0x00489870
 int __cdecl DLIGHTMAP_GetNpcButtonHandled()
 {
     return gbNpcButtonHandled;
-}
-
-// 0x00489CD0
-void __stdcall sub_00489CD0_Nop(int nUnused1)
-{
 }
 
 // 0x0048BDF0
