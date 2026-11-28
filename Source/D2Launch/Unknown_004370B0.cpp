@@ -97,7 +97,7 @@ extern D2WinControlStrc* gpEdit_007799E0; // 0x007799E0
 void __cdecl MAINMENUS_DestroyControls(); // 0x0042F3F0
 
 
-int __stdcall MAINMENUS_FilterRestrictedChar(void* pControl, int nUnused, const char* pChar); // 0x0042FEF0
+int __stdcall MAINMENUS_FilterRestrictedChar(D2WinControlStrc* pControl, int nUnused, const char* pChar); // 0x0042FEF0
 
 void __cdecl MAINMENUS_CreateLoginScreen(); // 0x00432100
 
