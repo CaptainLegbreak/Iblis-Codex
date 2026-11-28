@@ -1093,7 +1093,6 @@ int __cdecl MAINMENUS_ShowTerms(); // 0x00433810
 int __stdcall CONTROL_Destroy(D2WinControlStrc** ppControl); // 0x004F95C0
 
 
-Unicode* __fastcall sub_00526790(Unicode* pDest, const Unicode* pSource, int nCount); // 0x00526790
 
 
 
@@ -1110,7 +1109,6 @@ char* __cdecl GAME_GetPreferredRealm(); // 0x00437D00
 int __stdcall CHATDLG_RequestCharCreate(const char* szName, int nClass, int nFlags); // 0x00449DF0
 
 
-Unicode* __fastcall sub_00526700(Unicode* pDest, const Unicode* pSource); // 0x00526700
 
 
 void __cdecl MAINMENUS_LoadFrontEndCells(); // 0x0042E6D0
@@ -3767,7 +3765,7 @@ static int __stdcall MAINMENUS_SetMultilineText(D2WinControlStrc* pControl, int 
     Unicode aBuffer[0x400];
     for (int i = 0; i < 0x400; ++i)
         aBuffer[i].wChar = 0;
-    sub_00526790(aBuffer, pText, 0x400);
+    Unicode::strncpy(aBuffer, pText, 0x400);
     Unicode* pChar = aBuffer;
     Unicode* pLine = pChar;
     while (pChar->wChar)
@@ -5491,8 +5489,8 @@ void __cdecl MAINMENUS_CreateRealmCharacter()
                     char szName[80];
                     sprintf(szName, "%s", gpLaunchRecord->szCharName);
                     sub_00526320_ToUnicode(wszName, szName, 100);
-                    sub_00526700(wszText, wszName);
-                    sub_00526700(wszText, wszTail);
+                    Unicode::strcat(wszText, wszName);
+                    Unicode::strcat(wszText, wszTail);
                     MAINMENUS_ShowText(wszText, MAINMENUS_CreateCharCreateScreen);
                     return;
                 }

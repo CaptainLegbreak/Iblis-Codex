@@ -529,7 +529,6 @@ extern "C" __declspec(dllimport) int __cdecl wsprintfA(char* szOut, const char* 
 
 Unicode* __fastcall sub_005267E0(Unicode* pDst, const Unicode* pSrc); // 0x005267E0
 
-Unicode* __fastcall sub_00526700(Unicode* pDst, const Unicode* pSrc); // 0x00526700
 
 
 
@@ -606,17 +605,17 @@ void __fastcall SPELLSEL_DrawSkillQuantity(short* pId, int nState, int nQuantity
     const unsigned short nNameId = SKILLDESC_GetSkillDescStringId(*pId, 0);
     const int nTextId = SKILLDESC_GetSkillDescStringId(*pId, 1);
     sub_005267E0(wszText, D2LANG_GetStringFromTblIndex(nTextId));
-    sub_00526700(wszText, wszNewline);
-    sub_00526700(wszText, D2LANG_GetStringFromTblIndex(0x105C));
-    sub_00526700(wszText, D2LANG_GetStringFromTblIndex(0xF9D));
+    Unicode::strcat(wszText, wszNewline);
+    Unicode::strcat(wszText, D2LANG_GetStringFromTblIndex(0x105C));
+    Unicode::strcat(wszText, D2LANG_GetStringFromTblIndex(0xF9D));
     Unicode wszNumber[10];
     char szNumber[12];
 // build: symbol ?gszFormatI@* 0x006D6454
     wsprintfA(szNumber, gszFormatI, nQuantity);
     sub_00526320_ToUnicode(wszNumber, szNumber, 9);
-    sub_00526700(wszText, wszNumber);
-    sub_00526700(wszText, wszNewline);
-    sub_00526700(wszText, D2LANG_GetStringFromTblIndex(nNameId));
+    Unicode::strcat(wszText, wszNumber);
+    Unicode::strcat(wszText, wszNewline);
+    Unicode::strcat(wszText, D2LANG_GetStringFromTblIndex(nNameId));
     D2Win_10129_DrawFramedText(wszText, nX, nY - 0x32, nState, 1);
 }
 

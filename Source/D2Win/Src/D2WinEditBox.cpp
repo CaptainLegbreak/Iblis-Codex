@@ -50,9 +50,7 @@ int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
 
 Unicode* __fastcall sub_005267E0(Unicode* pDst, const Unicode* pSrc); // 0x005267E0
 
-Unicode* __fastcall sub_00526790(Unicode* pDest, const Unicode* pSource, int nCount); // 0x00526790
 
-Unicode* __fastcall sub_00526700(Unicode* pDest, const Unicode* pSource); // 0x00526700
 
 
 struct UnicodeChar : Unicode
@@ -969,7 +967,7 @@ static void EDITBOX_DeleteSelection(D2WinEditBoxStrc* pEditBox)
     const int nEnd = pEditBox->nSelectionStart > pEditBox->nSelectionEnd ? pEditBox->nSelectionStart : pEditBox->nSelectionEnd;
     if (nStart)
     {
-        sub_00526790(wszHead, (Unicode*)pEditBox->wszText, nStart);
+        Unicode::strncpy(wszHead, (Unicode*)pEditBox->wszText, nStart);
     }
     else
     {
@@ -977,7 +975,7 @@ static void EDITBOX_DeleteSelection(D2WinEditBoxStrc* pEditBox)
     }
     sub_005267E0(wszTail, (Unicode*)&pEditBox->wszText[nEnd]);
     sub_005267E0((Unicode*)pEditBox->wszText, wszHead);
-    sub_00526700((Unicode*)pEditBox->wszText, wszTail);
+    Unicode::strcat((Unicode*)pEditBox->wszText, wszTail);
     const int nLength = UNICODE_StrLen((Unicode*)pEditBox->wszText);
     if (nStart <= nLength)
     {
@@ -1628,7 +1626,7 @@ int __fastcall EDITBOX_DrawSingleLine(D2WinEditBoxStrc* pEditBox)
         D2Win_10127_SetFont(pEditBox->eFont);
         int nX = pEditBox->nTextInsetX + pEditBox->controlHeader.nImageX;
         const int nY = pEditBox->nTextInsetY - pEditBox->controlHeader.nHeight + pEditBox->controlHeader.nImageY + 16;
-        sub_00526790(wszText, (Unicode*)&pEditBox->wszText[pEditBox->nFirstVisibleChar], pEditBox->nLastVisibleChar - pEditBox->nFirstVisibleChar + 1);
+        Unicode::strncpy(wszText, (Unicode*)&pEditBox->wszText[pEditBox->nFirstVisibleChar], pEditBox->nLastVisibleChar - pEditBox->nFirstVisibleChar + 1);
         const int nLength = UNICODE_StrLen(wszText);
         if (pEditBox->dwEditBoxFlags & 1)
         {
@@ -1652,8 +1650,8 @@ int __fastcall EDITBOX_DrawSingleLine(D2WinEditBoxStrc* pEditBox)
             UnicodeChar wszTail[256];
             const int nStart = EDITBOX_MAX(0, EDITBOX_MIN(pEditBox->nSelectionStart, pEditBox->nSelectionEnd) - pEditBox->nFirstVisibleChar);
             const int nCount = EDITBOX_MAX(0, EDITBOX_MAX(pEditBox->nSelectionStart, pEditBox->nSelectionEnd) - pEditBox->nFirstVisibleChar - nStart);
-            sub_00526790(wszHead, wszText, nStart);
-            sub_00526790(wszSelected, &wszText[nStart], nCount);
+            Unicode::strncpy(wszHead, wszText, nStart);
+            Unicode::strncpy(wszSelected, &wszText[nStart], nCount);
             sub_005267E0(wszTail, &wszText[nStart + nCount]);
             int nWidth1;
             int nWidth2;
