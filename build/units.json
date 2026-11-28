@@ -30126,6 +30126,10 @@
      "name": "?SKILLDESC_AddElemDuration@@YGHPAUUnicode@@PAUD2SkillsTxt@@HHPAUD2UnitStrc@@@Z"
     },
     {
+     "va": "0x004EDCA0",
+     "length": 289
+    },
+    {
      "va": "0x004EDDD0",
      "length": 195,
      "name": "?SKILLDESC_AddAttackInfo@@YGHPAUUnicode@@HPAUD2SkillsTxt@@PAUD2UnitStrc@@H@Z"
@@ -30239,16 +30243,6 @@
     {
      "va": "0x004F4A30",
      "length": 494
-    }
-   ]
-  },
-  {
-   "file": "Source/D2Client/Unknown_004EDCA0.cpp",
-   "rank": 1,
-   "functions": [
-    {
-     "va": "0x004EDCA0",
-     "length": 289
     }
    ]
   },
