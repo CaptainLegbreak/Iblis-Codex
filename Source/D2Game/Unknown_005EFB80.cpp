@@ -579,10 +579,6 @@ enum D2C_M86ReanimatedHordeAi
 
 struct D2UnitFindArgStrc;
 
-struct Target005F6630;
-
-struct Obj005F6630;
-
 struct D2Record5F6E20Strc;
 
 enum D2C_BruteAIParams
@@ -624,19 +620,6 @@ void __stdcall D2COMMON_10475_PostStatToStatList(D2UnitStrc* pUnit, D2StatListSt
 
 void __stdcall UNITFINDS_InitializeUnitFindData(D2PoolSystemStrc* pMemPool, D2UnitFindDataStrc* pUnitFindData, D2ActiveRoomStrc* pRoom, int nX, int nY, int nSize, UNITFINDTEST pfnUnitTest, D2UnitFindArgStrc* pUnitFindArg); // 0x0065A950
 
-
-struct Target005F6630
-{
-    unsigned char bUnknown00[0x14];
-    unsigned int dwValue14;
-    unsigned int dwValue18;
-};
-
-struct Obj005F6630
-{
-    unsigned char bUnknown00[0xA8];
-    unsigned int dwValueA8;
-};
 
 struct D2Record5F6E20Strc
 {
@@ -1011,10 +994,11 @@ int __fastcall AITHINK_UnitFindCallback_Willowisp(D2UnitStrc* pUnit)
 }
 
 // 0x005F6630
-extern "C" __declspec(dllexport) void __fastcall AITHINK_InitializeSpawnTimerAndCount(Obj005F6630* pObj, int nUnusedEdx, Target005F6630** ppTarget) {
-    Target005F6630* pTarget = *ppTarget;
-    pTarget->dwValue14 = pObj->dwValueA8;
-    pTarget->dwValue18 = 0;
+extern "C" __declspec(dllexport) void __fastcall AITHINK_InitializeSpawnTimerAndCount(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam)
+{
+    D2AiControlStrc* pAiControl = pAiTickParam->pAiControl;
+    pAiControl->dwAiParam[0] = pGame->dwGameFrame;
+    pAiControl->dwAiParam[1] = 0;
 }
 
 // 0x005F7240
