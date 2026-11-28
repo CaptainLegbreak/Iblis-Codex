@@ -41,6 +41,7 @@ delete what is done. The queue is in COORDINATOR.md under "LANE 14 QUEUE".
 
 ## Status
 
+- Sat Nov 28 10:41 PST 2026: status. Ready: scaffolding-8 (merge-tree clean on #514; #514 touched none of its three files). Iblis-Engine PR #28 (sync to #513) open. Item 4 still waits on lane 12's answer to the header proposal. Continuing item 3.
 - Sat Nov 28 10:09 PST 2026: check-in. Ready: scaffolding-8 (merge-tree clean on #513). Iblis-Engine PR #28 syncs to #513 (#27 merged): 2,698 aliases, 913 unresolved, 396 duplicates, 116 refusals. Continuing item 3.
 - Sat Nov 28 09:37 PST 2026: status. #513 took scaffolding-7. Ready: scaffolding-8. Iblis-Engine sync to #513 next. Continuing item 3.
 - Sat Nov 28 08:36 PST 2026: check-in. Ready: scaffolding-7 (merge-tree clean on #512). Iblis-Engine PR #27 syncs to #512 (#26 merged). Continuing item 3.
