@@ -497,7 +497,7 @@ static inline D2MissilesTxt* sub_004E1400_GetMissilesTxtRecordFromUnit(D2UnitStr
 }
 
 // 0x004E1400
-static int __stdcall sub_004E1400_UpdateInfernoAnimation(D2UnitStrc* pUnit, D2UnitStrc* pMissile, int nSkillId, int nSkillLevel)
+static int __stdcall SKILLS_UpdateInfernoAnimation(D2UnitStrc* pUnit, D2UnitStrc* pMissile, int nSkillId, int nSkillLevel)
 {
     D2SkillsTxt* pSkillsTxtRecord = SKILLS_GetSkillsTxtRecord(nSkillId);
     if (!pSkillsTxtRecord)
@@ -528,5 +528,5 @@ static int __stdcall sub_004E1400_UpdateInfernoAnimation(D2UnitStrc* pUnit, D2Un
 
 int __fastcall sub_004E1400_EmitCaller(D2UnitStrc* pUnit, D2UnitStrc* pMissile, int nSkillId, int nSkillLevel)
 {
-    return sub_004E1400_UpdateInfernoAnimation(pUnit, pMissile, nSkillId, nSkillLevel);
+    return SKILLS_UpdateInfernoAnimation(pUnit, pMissile, nSkillId, nSkillLevel);
 }
