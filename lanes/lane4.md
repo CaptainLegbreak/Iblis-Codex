@@ -8,6 +8,7 @@ Scope: D2Client's 61 `Unknown_<VA>.cpp` files (Blizzard file names from `__FILE_
 
 ### Status
 
+- Sat Nov 28 15:10:36 PST 2026: check-in, main still #518. Ready since the last check-in: light-offsets, automap-room, join-cmdtbl-67df0, client-copies. All 22 open branches merge clean onto #518. Still verifying (two chains): join-cunit-63720, run-islands-7, then the rest of the stack. Found on the way: Unknown_004BC500.cpp is an object of its own (No join list).
 - Sat Nov 28 14:39:49 PST 2026: check-in. #518 took overlay-record, packet-table and warp-record-2 (Ready lines dropped). Ready: dead-structs-6, warden-module, textbox-piece-2, client-views, dead-structs-7. All 22 open branches merge clean onto #518. The stack now starts at dead-structs-6.
 - Sat Nov 28 14:18:16 PST 2026: **lane4/run-islands-6** (four functions in inv.cpp's run to it, one of inv.cpp's in panel.cpp's run to panel.cpp; inv.cpp equal) and **lane4/run-islands-7** (0x454970 to ui.cpp) on run-islands-5; queued. Of lanes/lane4-islands.tsv's 53, 25 are moved in my branches; the rest are pieces, separate objects, emit-helper pairs, or need their old file's private types (listed in the status above).
 - Sat Nov 28 14:14:54 PST 2026: **lane4/run-islands-4** (0x4804D0 to UnitMode.cpp) and **lane4/run-islands-5** (0x44C6E0 from WINMAIN.CPP and 0x44BFF0 from inv.cpp to Game.cpp; inv.cpp builds equal without it) on run-islands-3; queued. A second verify chain now runs beside the first for the branches off the stack (textbox-piece-2, client-views, light-offsets, join-cmdtbl-67df0).
