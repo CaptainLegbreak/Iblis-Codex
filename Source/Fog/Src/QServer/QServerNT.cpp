@@ -161,8 +161,7 @@ static int QSERVERNT_PostRead(D2QueueServerStrc* pServer, D2QClientStrc* ptClien
     unsigned long nRoom = sizeof(ptClient->pBuffer) - ptClient->nReadBytes;
     if (!nRoom)
     {
-// build: symbol ?gszQServerNTFile@* 0x006FC8A0
-        QSrvCloseRemoteConnection(pServer, ptClient->nId, gszQServerNTFile, 0x3ED);
+        QSrvCloseRemoteConnection(pServer, ptClient->nId, ".\\Src\\QServer\\QServerNT.cpp", 0x3ED);
         LeaveCriticalSection(pLock);
         return 0;
     }
@@ -173,7 +172,7 @@ static int QSERVERNT_PostRead(D2QueueServerStrc* pServer, D2QClientStrc* ptClien
     {
         unsigned int nId = ptClient->nId;
         LeaveCriticalSection(pLock);
-        QSrvCloseRemoteConnection(pServer, nId, gszQServerNTFile, 0x408);
+        QSrvCloseRemoteConnection(pServer, nId, ".\\Src\\QServer\\QServerNT.cpp", 0x408);
         QSERVER_ReleaseClient(pServer, ptClient);
         return 0;
     }
@@ -188,7 +187,7 @@ static int QSERVERNT_PostRead(D2QueueServerStrc* pServer, D2QClientStrc* ptClien
         else
         {
             QSERVER_ReleaseClient(pServer, ptClient);
-            QSrvCloseRemoteConnection(pServer, ptClient->nId, gszQServerNTFile, 0x430);
+            QSrvCloseRemoteConnection(pServer, ptClient->nId, ".\\Src\\QServer\\QServerNT.cpp", 0x430);
             return 0;
         }
     }
@@ -248,14 +247,14 @@ static unsigned int __stdcall sQSNTAccept(int nSlot, int* pAddrLen, D2QueueServe
 
     if (!nReason && QSERVER_CheckRecordThreshold(pServer, &pAddr->sin_addr.s_addr))
     {
-        QSERVER_BanAddress(pServer, &pAddr->sin_addr.s_addr, gszQServerNTFile, 0x4A9);
+        QSERVER_BanAddress(pServer, &pAddr->sin_addr.s_addr, ".\\Src\\QServer\\QServerNT.cpp", 0x4A9);
         nReason = 2;
     }
     QueryPerformanceCounter(&pServer->aStats[nSlot].aTimes[3]);
 
     if (!nReason && !QSERVER_CheckReconnectFlood(pServer, (const int*)&pAddr->sin_addr.s_addr) && !pServer->HasMaskedKey(pAddr->sin_addr.s_addr))
     {
-        QSERVER_HackListAddress(pServer, gszQServerNTFile, pAddr->sin_addr.s_addr, 0x4B2);
+        QSERVER_HackListAddress(pServer, ".\\Src\\QServer\\QServerNT.cpp", pAddr->sin_addr.s_addr, 0x4B2);
         nReason = 3;
     }
     QueryPerformanceCounter(&pServer->aStats[nSlot].aTimes[4]);
@@ -266,7 +265,7 @@ static unsigned int __stdcall sQSNTAccept(int nSlot, int* pAddrLen, D2QueueServe
         ++pServer->aStats[nSlot].nRejected;
         LeaveCriticalSection(pLock);
         const char* szReason = nReason == 1 ? "user on hack list" : (nReason == 2 ? "user logged on twice" : "user spamming with reconnects");
-        LOGMANAGER_LogWritePrefixedLine(gszHack, "[sQSNTAccept]               *** Deleted socket %d (%s) - %s ***", (unsigned int)pAddrLen, inet_ntoa(pAddr->sin_addr.s_addr), szReason);
+        LOGMANAGER_LogWritePrefixedLine("HACK", "[sQSNTAccept]               *** Deleted socket %d (%s) - %s ***", (unsigned int)pAddrLen, inet_ntoa(pAddr->sin_addr.s_addr), szReason);
         FOG_SOCKET_CloseSocket((unsigned int)pAddrLen);
         return (unsigned int)-1;
     }
@@ -297,7 +296,7 @@ static unsigned int __stdcall sQSNTAccept(int nSlot, int* pAddrLen, D2QueueServe
     QueryPerformanceCounter(&pServer->aStats[nSlot].aTimes[7]);
 
     if (pServer->pfnOnAccept)
-        pServer->pfnOnAccept(pServer, ptClient->nId, gszQServerNTFile, 0x4F9);
+        pServer->pfnOnAccept(pServer, ptClient->nId, ".\\Src\\QServer\\QServerNT.cpp", 0x4F9);
     QueryPerformanceCounter(&pServer->aStats[nSlot].aTimes[8]);
 
     EnterCriticalSection(pLock);
@@ -324,7 +323,7 @@ static int sQSNTWriteFromQueue(D2QueueServerStrc* pServer, D2QClientStrc* ptClie
     if (!bWritten && nError != 0x3E5)
     {
         QSERVER_ReleaseClient(pServer, ptClient);
-        QSrvCloseRemoteConnection(pServer, ptClient->iId, gszQServerNTFile, 0x527);
+        QSrvCloseRemoteConnection(pServer, ptClient->iId, ".\\Src\\QServer\\QServerNT.cpp", 0x527);
         return 0;
     }
 
@@ -346,7 +345,7 @@ static int QSERVERNT_PopWrite(D2QClientStrc* pClient)
     pClient->tWrite.nFlags &= ~4;
     LeaveCriticalSection(&pClient->tLock);
     if (pNode)
-        FOG_Free(pNode, gszQServerNTFile, 0x578, 0);
+        FOG_Free(pNode, ".\\Src\\QServer\\QServerNT.cpp", 0x578, 0);
     return 1;
 }
 
@@ -364,7 +363,7 @@ unsigned long __stdcall QSERVERNT_AcceptThread(void* pParam)
     D2QWorkerArgStrc* pArg = (D2QWorkerArgStrc*)pParam;
     D2QueueServerStrc* pServer = pArg->pServer;
     int nSlot = pArg->nSlot;
-    FOG_Free(pArg, gszQServerNTFile, 0x10D, 0);
+    FOG_Free(pArg, ".\\Src\\QServer\\QServerNT.cpp", 0x10D, 0);
 
     D2QTickStrc tNext;
     tNext.nTick = GetTickCount();
@@ -559,7 +558,7 @@ int __fastcall QSERVERNT_ServiceSlot(D2QueueServerStrc* pServer, int nSlot, unsi
                     sub_006BE300_Nop("QSRV", "[NTRdQ]          0 bytes on client %d refcount=%d %s", pClient->nId, pClient->nRefCount,
                                      bRead ? "READ" : (bWrite ? "WRITE" : "*UNKNOWN*"));
                     if (pClient->hSocket != (void*)-1)
-                        QSrvCloseRemoteConnection(pServer, pClient->nId, gszQServerNTFile, 0x35D);
+                        QSrvCloseRemoteConnection(pServer, pClient->nId, ".\\Src\\QServer\\QServerNT.cpp", 0x35D);
                     QSERVER_ReleaseClient(pServer, pClient);
                 }
                 else if (bWrite)
@@ -571,7 +570,7 @@ int __fastcall QSERVERNT_ServiceSlot(D2QueueServerStrc* pServer, int nSlot, unsi
                     pClient->tWrite.nFlags &= ~4;
                     LeaveCriticalSection(&pClient->tLock);
                     if (pNode)
-                        FOG_Free(pNode, gszQServerNTFile, 0x578, 0);
+                        FOG_Free(pNode, ".\\Src\\QServer\\QServerNT.cpp", 0x578, 0);
                     EnterCriticalSection(&pClient->tLock);
                     if (!pClient->bClosing)
                         sQSNTWriteFromQueue(pServer, pClient);
@@ -604,7 +603,7 @@ int __fastcall QSERVERNT_ServiceSlot(D2QueueServerStrc* pServer, int nSlot, unsi
                 if (pOverlapped && pClient)
                 {
                     sub_006BE300_Nop("QSRV", "[NTRdQ]          I/O err %d on client %d refcount=%d", nError, pClient->nId, pClient->nRefCount);
-                    QSrvCloseRemoteConnection(pServer, pClient->nId, gszQServerNTFile, 0x3BD);
+                    QSrvCloseRemoteConnection(pServer, pClient->nId, ".\\Src\\QServer\\QServerNT.cpp", 0x3BD);
                     QSERVER_ReleaseClient(pServer, pClient);
                 }
                 else
@@ -676,7 +675,7 @@ int __fastcall QSERVERNT_SendLocal(D2QueueServerStrc* pServer, D2QClientStrc* pC
         {
             nError = pClient->iId;
             LeaveCriticalSection(pLock);
-            QSrvCloseRemoteConnection(pServer, nError, gszQServerNTFile, 0x220);
+            QSrvCloseRemoteConnection(pServer, nError, ".\\Src\\QServer\\QServerNT.cpp", 0x220);
             QSERVER_ReleaseClient(pServer, pClient);
             return 0;
         }
@@ -689,7 +688,7 @@ int __fastcall QSERVERNT_SendLocal(D2QueueServerStrc* pServer, D2QClientStrc* pC
             {
                 nError = pClient->iId;
                 LeaveCriticalSection(pLock);
-                QSrvCloseRemoteConnection(pServer, nError, gszQServerNTFile, 0x234);
+                QSrvCloseRemoteConnection(pServer, nError, ".\\Src\\QServer\\QServerNT.cpp", 0x234);
                 return 0;
             }
             nBytesSent = 0;

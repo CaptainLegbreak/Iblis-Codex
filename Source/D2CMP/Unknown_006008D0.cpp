@@ -94,12 +94,12 @@ void __fastcall D2CMP_LoadItemPalShift(const char* szName, int nIndex)
 // 0x00600B80
 void __cdecl D2CMP_LoadItemPalShifts()
 {
-    D2CMP_LoadItemPalShift(gszPalShiftGrey, 1);
-    D2CMP_LoadItemPalShift(gszPalShiftGrey2, 2);
-    D2CMP_LoadItemPalShift(gszTxtField_gold, 3);
-    D2CMP_LoadItemPalShift(gszPalShiftBrown, 4);
-    D2CMP_LoadItemPalShift(gszPalShiftGreyBrown, 5);
-    D2CMP_LoadItemPalShift(gszPalShiftInvGrey, 6);
-    D2CMP_LoadItemPalShift(gszPalShiftInvGrey2, 7);
-    D2CMP_LoadItemPalShift(gszPalShiftInvGreyBrown, 8);
+    D2CMP_LoadItemPalShift("grey", 1);
+    D2CMP_LoadItemPalShift("grey2", 2);
+    D2CMP_LoadItemPalShift("gold", 3);
+    D2CMP_LoadItemPalShift("brown", 4);
+    D2CMP_LoadItemPalShift("greybrown", 5);
+    D2CMP_LoadItemPalShift("invgrey", 6);
+    D2CMP_LoadItemPalShift("invgrey2", 7);
+    D2CMP_LoadItemPalShift("invgreybrown", 8);
 }

@@ -210,17 +210,17 @@ void __cdecl QSERVER98_ServerThread(D2QueueServerStrc* server)
 // build: symbol ?RefreshRecord@* 0x006BE980
                     if(server->RefreshRecord(buffers.address.address)) FOG_SOCKET_CloseSocket(accepted);
                     else if(QSERVER_CheckRecordThreshold(server,&buffers.address.address)) {
-                        QSERVER_BanAddress(server,&buffers.address.address,gszSource,0x138);
+                        QSERVER_BanAddress(server,&buffers.address.address,".\\Src\\QServer\\QServer98.cpp",0x138);
                         FOG_SOCKET_CloseSocket(accepted);
                     }
                     else if(!QSERVER_CheckReconnectFlood(server,(const int*)&buffers.address.address)) {
-                        LOGMANAGER_LogWritePrefixedLine(gszHack,gszReconnect);
-                        QSERVER_HackListAddress(server,gszSource,buffers.address.address,0x142);
+                        LOGMANAGER_LogWritePrefixedLine("HACK",gszReconnect);
+                        QSERVER_HackListAddress(server,".\\Src\\QServer\\QServer98.cpp",buffers.address.address,0x142);
                         FOG_SOCKET_CloseSocket(accepted);
                     }
                     else {
                         node=QSrvAddClient(server,accepted,buffers.address.address);
-                        if(server->pfnOnNewClient) server->pfnOnNewClient(server,node->iId,gszSource,0x91);
+                        if(server->pfnOnNewClient) server->pfnOnNewClient(server,node->iId,".\\Src\\QServer\\QServer98.cpp",0x91);
                     }
                     LeaveCriticalSection(&server->tLock);
                     bDone=1;
@@ -239,9 +239,9 @@ void __cdecl QSERVER98_ServerThread(D2QueueServerStrc* server)
                             EnterCriticalSection(&node->tLock); node->nReadBytes+=received; LeaveCriticalSection(&node->tLock);
                             QSERVER_ProcessReceived(server,node); SetEvent(server->hEvent);
                         }
-                        else QSrvCloseRemoteConnection(server,node->iId,gszSource,0x192);
+                        else QSrvCloseRemoteConnection(server,node->iId,".\\Src\\QServer\\QServer98.cpp",0x192);
                     }
-                    else QSrvCloseRemoteConnection(server,node->iId,gszSource,0x192);
+                    else QSrvCloseRemoteConnection(server,node->iId,".\\Src\\QServer\\QServer98.cpp",0x192);
                 }
                 else sub_006B0174_Receive(socket,buffers.discard,0x5b4,0);
                 LeaveCriticalSection(&server->tLock);

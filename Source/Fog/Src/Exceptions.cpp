@@ -286,7 +286,7 @@ extern "C" void __fastcall EXCEPTIONS_FreeModuleList(D2ModuleInfoStrc* pList)
     while (pList)
     {
         D2ModuleInfoStrc* pNext = pList->pNext;
-        FOG_Free(pList, gszExceptionsCppFile, 0x1F7, 0);
+        FOG_Free(pList, ".\\Src\\Exceptions.cpp", 0x1F7, 0);
         pList = pNext;
     }
 }
@@ -426,7 +426,7 @@ D2ModuleInfoStrc* __stdcall EXCEPTIONS_GetModuleListPsapi(void* hProcess)
                 LOGMANAGER_LogWritePrefixedLine("", "ERROR: PSAPI GetModuleBaseNameA (%d)", GetLastError());
                 goto failed;
             }
-            D2ModuleInfoStrc* pEntry = (D2ModuleInfoStrc*)FOG_Alloc(sizeof(D2ModuleInfoStrc), gszExceptionsCppFile, 0x2D3, 0);
+            D2ModuleInfoStrc* pEntry = (D2ModuleInfoStrc*)FOG_Alloc(sizeof(D2ModuleInfoStrc), ".\\Src\\Exceptions.cpp", 0x2D3, 0);
             memset(pEntry, 0, sizeof(D2ModuleInfoStrc));
             strcpy(pEntry->szPath, szFileName);
             strcpy(pEntry->szName, szBaseName);
@@ -784,7 +784,7 @@ int __cdecl s_DoSymInitialize()
                     do
                     {
                         D2ModuleInfoStrc* pNext = pModule->pNext;
-                        FOG_Free(pModule, gszExceptionsCppFile_006CD628, 0x1F7, 0);
+                        FOG_Free(pModule, ".\\Src\\Exceptions.cpp", 0x1F7, 0);
                         pModule = pNext;
                     }
                     while (pModule);
@@ -1155,7 +1155,7 @@ int __fastcall EXCEPTIONS_ReadCrashDump(char* pBuffer, unsigned int* pnSize)
 
     const long nFileSize = ftell(pFile);
     fseek(pFile, 0, 0);
-    char* pData = (char*)FOG_Alloc(nFileSize, gszExceptionsCppFile, 0x75B, 0);
+    char* pData = (char*)FOG_Alloc(nFileSize, ".\\Src\\Exceptions.cpp", 0x75B, 0);
     fread(pData, 1, nFileSize, pFile);
     fclose(pFile);
     DeleteFileA(szPath);

@@ -147,7 +147,7 @@ int __fastcall CHATDLG_UpdateSaveFlags(const char* szName)
     unsigned long dwRead;
 
     FOG_GetSavePath(szDir, 0x400);
-    sprintf(szPath, gszSaveFormat_006D4230, szDir, szName);
+    sprintf(szPath, "%s%s.d2s", szDir, szName);
 
     void* hFile = FOG_CreateFileA(szPath, 0xC0000000, 0, 0, 3, 0x8000000, 0);
     if (!hFile)

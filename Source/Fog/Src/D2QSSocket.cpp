@@ -357,7 +357,7 @@ D2ThreadRecord006BC5A0Strc* __stdcall D2QSSOCKET_CreateRecord(const char* szName
 {
     D2_ASSERT(szName, 0x242);
     D2_ASSERT(strlen(szName) < 0x103, 0x243);
-    D2ThreadRecord006BC5A0Strc* pRecord = (D2ThreadRecord006BC5A0Strc*)FOG_Alloc(sizeof(D2ThreadRecord006BC5A0Strc), gszSocketFile, 0x245, 0);
+    D2ThreadRecord006BC5A0Strc* pRecord = (D2ThreadRecord006BC5A0Strc*)FOG_Alloc(sizeof(D2ThreadRecord006BC5A0Strc), ".\\Src\\D2QSSocket.cpp", 0x245, 0);
     if (pRecord)
     {
         memset(pRecord, 0, sizeof(D2ThreadRecord006BC5A0Strc));
