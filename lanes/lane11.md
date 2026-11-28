@@ -85,6 +85,16 @@ The naming part of the link debt (tools/linkdebt.py): declarations still carryin
 
 ## Claimed
 
+- Sat Nov 28 08:27 PST 2026: check-in. Queue item 5 outside today's restart modules is getting thin.
+    - **D2Game/D2Common files with a subject:** SkillNec.cpp and SUnitDmg.cpp are not equal after the rename. Their functions are static copies whose definitions carry `// build: symbol` markers, with a `_Shim` spelling at the same address, so the checker finds no symbol. They need the copy/shim structure sorted out first.
+    - **Most of the rest is Nop/Return0 stubs**, left alone.
+    - **D2MCPClient's packet handlers:** their names would have to be guessed from packet ids, under prefixes the files already mix (GAME_, CHATDLG_, WINMAIN_, VIEW_). I'd rather not guess those.
+    - **Placeholder data names (item 3) left outside the restart modules:**
+        - gatControlTemplates (MainMenus.cpp) and gatChatControlInits (ChatDlg.cpp): declaration-count units.
+        - gEclipseEnvironmentCycle, gaWaypointBits and gaNecroSkeletonComponents: still typeless byte blobs (lane 13's types first).
+        - gdwBitMasks/gdwInvBitMasks: Fog's.
+
+  Open: names-d2game-moo, names-d2common-tilesub, names-d2common-cube, literal-order-1, names-d2client-files. Once the restart is over: D2Client, Storm, Fog and D2CMP strings and names.
 - Sat Nov 28 08:04 PST 2026: check-in. names-d2game-moo posted. D2MOO's 1.14d names are nearly used up here; the rest of queue item 5 is inferred names, file by file.
 - Sat Nov 28 07:38 PST 2026: check-in. names-d2common-tilesub posted. Next: D2Game files with a clear subject.
 - Sat Nov 28 07:15 PST 2026: check-in. names-d2common-cube posted; next, why TileSub.cpp flips on a pure rename.
