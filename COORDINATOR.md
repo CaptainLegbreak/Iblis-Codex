@@ -534,6 +534,8 @@ Note for item 3, from lane 2: in inv_0048BC10 and inv_0048DD90 (lane 4's), the g
 
 ## Merge log (newest first)
 
+- #514 (j267, 10:05 PT): lane 3 zlib-c (**flag ruling: accepted**: inflate.c, inffast.c, inftrees.c take /TC like the other six zlib files, so the zlib units are uniform); lane 2 useitem-statics; lane 13 client-fields-4b; lane 4 server-records-2, skillsnec-unit; lane 5 d2game-shared-types; lane 11 names-d2client-lane2. Game.exe identical. Rebase onto #514: lane 2 hitsounds.
+
 - #513 (j266, 09:20 PT): lane 5 d2common-datatbls-2, root-overseer-views; lane 4 overlay-txt, rc4-header; lane 14 scaffolding-7; lane 2 names-game-3 (lane 2's last names branch; D2Client names go back to lane 11); lane 1 misc-copies. Game.exe identical. Rebase onto #513: lane 13 client-fields-4. Iblis-Engine #27 merged.
 
 - #512 (j265, 08:45 PT): lane 13 client-fields-3; lane 1 tileblock; lane 4 missile-params, server-records; lane 5 d2common-env, unused-structs-2; lane 11 names-d2common-tilesub. Game.exe identical. Iblis-Engine #26 merged.
