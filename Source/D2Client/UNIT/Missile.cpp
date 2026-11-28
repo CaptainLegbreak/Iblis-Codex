@@ -3587,20 +3587,12 @@ void __fastcall MISSILE_CltDoTimedSound(D2UnitStrc* pMissile)
     MISSILE_CltDoCommon(pMissile);
 }
 
+static inline void MISSILE_ApplyAnimSpeedSteps(D2UnitStrc* pMissile, int nFrame);
+
 // 0x004D6590
 void __fastcall MISSILE_CltDoAnimSpeedSteps(D2UnitStrc* pMissile)
 {
-    switch (MISSILE_GetRemainingFrames(pMissile))
-    {
-    case CLTDO_SLOW_FRAME:
-        GFXUTIL_SetMotionVectorD(pMissile, 0, 0, CLTDO_SLOW_FLAG, 0);
-        UNITS_SetAnimationSpeed(pMissile, pMissile->wAnimSpeed >> 1);
-        break;
-
-    case CLTDO_FAST_FRAME:
-        UNITS_SetAnimationSpeed(pMissile, pMissile->wAnimSpeed * 2);
-        break;
-    }
+    MISSILE_ApplyAnimSpeedSteps(pMissile, MISSILE_GetRemainingFrames(pMissile));
 
     MISSILE_CltDoCommon(pMissile);
 }
@@ -5662,12 +5654,6 @@ D2UnitStrc* __fastcall MISSILE_SubmitTargetRequest(D2UnitStrc* pUnit, int nArg0,
 struct D2ActiveRoomStrc;
 
 struct D2DynamicPathStrc;
-
-void __fastcall sub_M130_Emit_004CD290(D2UnitStrc* pMissile)
-{
-    MISSILE_ApplyAnimSpeedSteps(pMissile, MISSILE_GetRemainingFrames(pMissile));
-}
-
 
 // 0x004CDDB0
 void __fastcall MISSILE_SpawnMissilesInRange(D2UnitStrc* pUnit, const int* pMissiles, int nMissiles, int nRange, int nOffset, int nChance)
