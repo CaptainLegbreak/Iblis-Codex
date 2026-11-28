@@ -139,7 +139,7 @@ struct D2DSGuid { unsigned long a; unsigned short b; unsigned short c; unsigned 
 
 struct D2DSBufferCaps { unsigned long dwSize; unsigned long dwFlags; unsigned long dwBufferBytes; unsigned long dwUnlockTransferRate; unsigned long dwPlayCpuOverhead; };
 
-struct D2DSCaps { unsigned long dwSize; unsigned long a[10]; unsigned long dwMaxHw3DAllBuffers; unsigned long b[13]; };
+struct D2DSCaps { unsigned long dwSize; unsigned long a[10]; unsigned long dwMaxHw3DAllBuffers; unsigned long b[12]; };
 
 struct D2DSUnknown
 {
@@ -202,7 +202,7 @@ void __cdecl D2SOUNDSMP_StartSoundThread(); // 0x00516510
 
 extern D2DSPropertySet* gpPropertySet_008816D8; // 0x008816D8
 
-extern D2DSCaps gtDSCaps; // 0x008816E0
+D2DSCaps gtDSCaps; // 0x008816E0
 
 extern int gbEaxEnabled; // 0x00881770
 
