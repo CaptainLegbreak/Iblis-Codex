@@ -694,11 +694,6 @@ static inline D2SkillStrc* SKILLS_GetSkillByIdAndOwner(D2UnitStrc* pUnit, int nS
 }
 
 // Nothing in the game calls 0x6437E0; this caller keeps its out-of-line copy.
-D2SkillStrc* __stdcall sub_M113_Emit_006437E0(D2UnitStrc* pUnit, int nSkillId, int nOwnerGUID)
-{
-    return SKILLS_GetSkillByIdAndOwner(pUnit, nSkillId, nOwnerGUID);
-}
-
 // 0x00643810
 static D2SkillStrc* SKILLS_GetHighestLevelSkillFromSkillId(D2UnitStrc* pUnit, int nSkillId)
 {
@@ -815,18 +810,7 @@ D2SkillStrc* __fastcall SKILLS_GetUsedSkillFromSkillList(D2SkillListStrc* pSkill
 // 0x006439B0
 D2SkillStrc* __fastcall SKILLS_GetSkillById(D2UnitStrc* pUnit, int nSkillId, int nOwnerGUID)
 {
-    if (!pUnit->pSkills)
-        return 0;
-    D2SkillStrc* pSkill = pUnit->pSkills->pFirstSkill;
-    if (!pSkill)
-        return 0;
-    while (pSkill)
-    {
-        if (pSkill->pSkillsTxt->nSkillId == nSkillId && pSkill->nOwnerGUID == nOwnerGUID)
-            break;
-        pSkill = pSkill->pNextSkill;
-    }
-    return pSkill;
+    return SKILLS_GetSkillByIdAndOwner(pUnit, nSkillId, nOwnerGUID);
 }
 
 // 0x006439F0

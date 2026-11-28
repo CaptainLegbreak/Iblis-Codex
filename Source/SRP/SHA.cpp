@@ -26,12 +26,7 @@ extern "C" unsigned int __cdecl _rotl(unsigned int nValue, int nShift);
 
 #define R4(v,w,x,y,z,i) z+=(w^x^y)+blk(i)+0xCA62C1D6+rol(v,5);w=rol(w,30);
 
-struct D2SrpSha1ContextStrc
-{
-    unsigned int aState[5];
-    unsigned int aCount[2];
-    unsigned char aBuffer[64];
-};
+#include "D2Sha1Context.h"
 
 void __fastcall sub_00529F80_SHA1Update(FindSignatureTag* context, unsigned char* data, unsigned int len); // 0x00529F80
 
