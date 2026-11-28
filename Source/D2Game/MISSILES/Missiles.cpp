@@ -16,7 +16,7 @@
 
 typedef void(__fastcall* MISSILEINITFUNC)(D2UnitStrc* pMissile, int nInitArg);
 
-extern "C" D2DataTablesStrc* sgptDataTables;                                                                // 0x00744304
+extern D2DataTablesStrc* sgptDataTables;                                                                           // 0x00744304
 
 extern unsigned int gdwBitMasks[];                                                                          // 0x006CE268
 
