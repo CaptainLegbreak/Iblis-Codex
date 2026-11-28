@@ -563,6 +563,8 @@ Note for item 3, from lane 2: in inv_0048BC10 and inv_0048DD90 (lane 4's), the g
 
 ## Merge log (newest first)
 
+- #518 (j271, 14:50 PT): 13 branches, the first from lanes 7 (names-d2game-a), 8 (types-d2client-a) and 9 (structs-d2gdi, structs-d2win); lane 1 plrmsg-chat; lane 3 noinline-needless; lane 4 overlay-record, packet-table, warp-record-2; lane 5 monster2-views, quests-guid-views, unit2-views; lane 6 files-d2launch. Game.exe identical. Lane 3 flags-doc-2: superseded by -3 (in #517), drop it. Iblis-Engine #31 merged (architecture decisions doc).
+
 - #517 (j270, 14:15 PT): 22 branches (lanes 1, 2, 3, 4, 5, 6, 11, 13, 14). Game.exe identical, casts 4,620 -> 4,606. linkdebt 13,723 (type_disagreement 3,355). Rebase: lane 3 flags-doc-2 (superseded by -3?). Lanes 7, 8, 9: no Ready branches yet. Iblis-Engine #29 (sync to #515: 819 unresolved) and #30 (R1 runtime audit: four runtime functions differ from 2005; replacements in Source/Runtime) merged.
 
 - #515 (j268, 11:55 PT): 22 branches. Lane 13 datatables-4b, client-fields-6, bss-defs-2/-3; lane 3 d2client-gs, ehsc-modules, fog-eha, palshift-pragma (pragma optimize 2 -> 4 allowed: the one function's on/off pair), plain-monsterspawn, gdi-debugtext; lane 1 cominterface-slots, unk-fields-2; lane 14 scaffolding-8; lane 4 dead-structs-4b, view-struct-4, view-wall2; lane 5 seven D2Game view branches; lane 11 diffid-d2client-root, -ui. Game.exe identical, casts 4,636 -> 4,629. Held: lane 2 join-skilldesc-2 (conflict: rebase onto #515); lane 3 fog-retaddr (not accepted, ruling above). Iblis-Engine #28 merged.
