@@ -46,7 +46,63 @@ typedef int (__fastcall* QUESTUNITITERATE)(D2GameStrc* pGame, D2UnitStrc* pUnit,
 typedef void (__fastcall* PartyCallbackFunction)(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pArgs);
 
 
-extern char gpAct3Q1NpcMessages[]; // 0x0073ECF0
+D2NPCMessageTableStrc gpAct3Q1NpcMessages[6] = { // 0x0073ECF0
+    {
+        {
+            { MONSTER_ALKOR, 549, 0, 1 }
+        },
+        1
+    },
+    {
+        {
+            { MONSTER_ALKOR, 550, 0, 2 },
+            { MONSTER_ORMUS, 551, 0, 2 },
+            { MONSTER_MESHIF2, 552, 0, 2 },
+            { MONSTER_ASHEARA, 553, 0, 2 },
+            { MONSTER_HRATLI, 554, 0, 2 },
+            { MONSTER_CAIN3, 555, 0, 2 },
+            { MONSTER_NATALYA, 556, 0, 2 }
+        },
+        7
+    },
+    {
+        {
+            { MONSTER_ALKOR, 557, 0, 2 },
+            { MONSTER_ORMUS, 558, 0, 2 },
+            { MONSTER_MESHIF2, 559, 0, 2 },
+            { MONSTER_ASHEARA, 560, 0, 2 },
+            { MONSTER_HRATLI, 561, 0, 2 },
+            { MONSTER_CAIN3, 562, 0, 2 },
+            { MONSTER_NATALYA, 563, 0, 2 }
+        },
+        7
+    },
+    {
+        {
+            { MONSTER_ALKOR, 564, 0, 1 },
+            { MONSTER_ORMUS, 565, 0, 2 },
+            { MONSTER_MESHIF2, 566, 0, 2 },
+            { MONSTER_ASHEARA, 567, 0, 2 },
+            { MONSTER_HRATLI, 568, 0, 2 },
+            { MONSTER_CAIN3, 569, 0, 2 },
+            { MONSTER_NATALYA, 570, 0, 2 }
+        },
+        7
+    },
+    {
+        {
+            { MONSTER_CAIN3, 569, 0, 2 },
+            { MONSTER_NATALYA, 570, 0, 2 }
+        },
+        2
+    },
+    {
+        {
+            { -1, 0, 0, 2 }
+        },
+        0
+    }
+};
 void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
 D2QuestDataStrc* __fastcall QUESTS_GetQuestData(D2GameStrc* pGame, int nId); // 0x00543640
 #include "D2GameFuncs.h"

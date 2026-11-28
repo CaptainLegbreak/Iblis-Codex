@@ -2,6 +2,7 @@
 #include "D2GameTypes.h"
 #include "D2Structs.h"
 #include "D2UnitData.h"
+#include "D2QuestData.h"
 #include "D2MonsterIds.h"
 #include "D2LanguageNames.h"
 
@@ -146,7 +147,7 @@ void __fastcall ACT5Intro_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, 
 
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);
 
-extern unsigned char gaAct5IntroNpcMessages[]; // 0x00732FF8
+extern D2NPCMessageTableStrc gaAct5IntroNpcMessages[4]; // 0x00732FF8
 
 // 0x0058EA50
 void __fastcall ACT5Intro_InitQuestData(D2QuestDataStrc* pQuestData)

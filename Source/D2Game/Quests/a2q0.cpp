@@ -19,7 +19,7 @@ void __fastcall ACT2Q0_Callback13_PlayerStartedGame(D2QuestDataStrc* pQuestData,
 
 #include "D2GameFuncs.h"
 
-extern "C" char gpAct2Q0NpcMessages[]; // 0x00738FC8
+extern D2NPCMessageTableStrc gpAct2Q0NpcMessages[3]; // 0x00738FC8
 
 bool __fastcall ACT3Q7_StatusFilterCallback(D2QuestDataStrc* pQuest, D2UnitStrc* pPlayer, D2BitBufferStrc* pGlobalFlags, D2BitBufferStrc* pFlags, unsigned char* pStatus); // 0x00598770
 
@@ -177,7 +177,7 @@ bool __fastcall ACT2Intro_StatusFilterCallback(D2QuestDataStrc* pQuest, D2UnitSt
     return false;
 }
 
-extern "C" char gpAct2IntroNpcMessages[]; // 0x00738D60
+extern D2NPCMessageTableStrc gpAct2IntroNpcMessages[3]; // 0x00738D60
 
 
 // 0x005985C0

@@ -37,10 +37,6 @@ extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 
 
 typedef int (__fastcall* QUESTUNITITERATE)(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData);
 
-extern "C" char gpAct2IntroNpcMessages[]; // 0x00738D60
-
-extern "C" char gpAct2Q0NpcMessages[]; // 0x00738FC8
-
 void __fastcall ACT2Intro_Callback00_NpcActivate(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg); // 0x005984C0
 
 void __fastcall ACT2Intro_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg); // 0x005983E0
@@ -87,7 +83,96 @@ enum
     QUESTSTATEFLAG_A2Q1 = 9,
 };
 
-extern char gpAct2Q1NpcMessages[];                                                                          // 0x00739218
+D2NPCMessageTableStrc gpAct2Q1NpcMessages[9] = { // 0x00739218
+    {
+        {
+            { 176, 304, 0, 0 }
+        },
+        1
+    },
+    {
+        {
+            { 176, 310, 0, 2 },
+            { 175, 307, 0, 2 },
+            { 198, 305, 0, 2 },
+            { 199, 306, 0, 2 },
+            { 177, 312, 0, 2 },
+            { 202, 313, 0, 2 },
+            { 244, 314, 0, 2 },
+            { 210, 311, 0, 2 },
+            { 200, 308, 0, 2 },
+            { 178, 309, 0, 2 }
+        },
+        10
+    },
+    {
+        {
+            { 176, 317, 0, 2 },
+            { 175, 315, 0, 2 },
+            { 198, 318, 0, 2 },
+            { 199, 320, 0, 2 },
+            { 177, 322, 0, 2 },
+            { 202, 321, 0, 2 },
+            { 244, 324, 0, 2 },
+            { 210, 316, 0, 2 },
+            { 200, 319, 0, 2 },
+            { 178, 323, 0, 2 }
+        },
+        10
+    },
+    {
+        {
+            { 176, 334, 0, 1 },
+            { 198, 325, 0, 2 },
+            { 199, 330, 0, 2 },
+            { 177, 326, 0, 2 },
+            { 202, 327, 0, 2 },
+            { 244, 333, 0, 2 },
+            { 210, 328, 0, 2 },
+            { 200, 329, 0, 2 },
+            { 178, 332, 0, 2 }
+        },
+        9
+    },
+    {
+        {
+            { 175, 331, 0, 2 },
+            { 176, 334, 0, 2 },
+            { 198, 325, 0, 2 },
+            { 199, 330, 0, 2 },
+            { 177, 326, 0, 2 },
+            { 244, 333, 0, 2 },
+            { 210, 328, 0, 2 },
+            { 200, 329, 0, 2 },
+            { 178, 332, 0, 2 }
+        },
+        9
+    },
+    {
+        {
+            { -1, 0, 0, 2 }
+        },
+        0
+    },
+    {
+        {
+            { -1, 0, 0, 2 }
+        },
+        0
+    },
+    {
+        {
+            { -1, 0, 0, 2 }
+        },
+        0
+    },
+    {
+        {
+            { -1, 0, 0, 2 }
+        },
+        0
+    }
+};
 
 
 void __fastcall QUESTS_QuickRemovePlayerGUID(D2QuestDataStrc* pQuest, D2QuestArgStrc* pQuestArg); // 0x00545310

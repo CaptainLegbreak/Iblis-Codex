@@ -251,12 +251,6 @@ void __fastcall QUESTS_SendLogUpdate(D2UnitStrc*, int); // 0x005458E0
 
 extern "C" const char gszAct4Q3SourceFile[];
 
-extern char gpAct4Q3NpcMessages[];
-
-extern char gpAct4Q4NpcMessages[];
-
-extern char gpAct3IntroNpcMessages[];
-
 
 int __stdcall ITEMS_GetBaseCode(D2UnitStrc* pItem); // 0x00628590
 

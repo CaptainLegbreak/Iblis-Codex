@@ -131,7 +131,80 @@ extern "C" __declspec(dllimport) int __stdcall IsBadCodePtr(FARPROC lpfn); // 0x
 
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
 
-extern int gpAct5Q5NpcMessages[]; // 0x00735100
+D2NPCMessageTableStrc gpAct5Q5NpcMessages[9] = { // 0x00735100
+    {
+        {
+            { MONSTER_QUAL_KEHK, 20153, 0, 0 }
+        },
+        1
+    },
+    {
+        {
+            { MONSTER_LARZUK, 20157, 0, 2 },
+            { MONSTER_CAIN6, 20155, 0, 2 },
+            { MONSTER_MALAH, 20158, 0, 2 },
+            { MONSTER_QUAL_KEHK, 20154, 0, 2 },
+            { MONSTER_DREHYA, 20156, 0, 2 }
+        },
+        5
+    },
+    {
+        {
+            { MONSTER_LARZUK, 20162, 0, 2 },
+            { MONSTER_CAIN6, 20160, 0, 2 },
+            { MONSTER_DREHYA, 20161, 0, 2 },
+            { MONSTER_MALAH, 20163, 0, 2 },
+            { MONSTER_QUAL_KEHK, 20159, 0, 2 }
+        },
+        5
+    },
+    {
+        {
+            { MONSTER_LARZUK, 20167, 0, 2 },
+            { MONSTER_CAIN6, 20165, 0, 2 },
+            { MONSTER_DREHYA, 20166, 0, 2 },
+            { MONSTER_MALAH, 20168, 0, 2 },
+            { MONSTER_QUAL_KEHK, 20164, 0, 2 }
+        },
+        5
+    },
+    {
+        {
+            { MONSTER_ANCIENTSTATUE1, 20002, 0, 0 },
+            { MONSTER_ANCIENTSTATUE2, 20002, 0, 0 },
+            { MONSTER_ANCIENTSTATUE3, 20002, 0, 0 }
+        },
+        3
+    },
+    {
+        {
+            { MONSTER_LARZUK, 20167, 0, 0 },
+            { MONSTER_CAIN6, 20165, 0, 0 },
+            { MONSTER_DREHYA, 20166, 0, 0 },
+            { MONSTER_MALAH, 20168, 0, 0 },
+            { MONSTER_QUAL_KEHK, 20164, 0, 0 }
+        },
+        5
+    },
+    {
+        {
+            { -1, 0, 0, 2 }
+        },
+        0
+    },
+    {
+        {
+            { -1, 0, 0, 2 }
+        },
+        0
+    },
+    {
+        {
+            { -1, 0, 0, 2 }
+        },
+        0
+    }
+};
 
 void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
 

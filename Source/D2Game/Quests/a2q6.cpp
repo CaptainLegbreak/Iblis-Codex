@@ -74,7 +74,92 @@ extern "C" void* __cdecl memset(void*,int,unsigned int);
 
 void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
 
-extern char npc_messages[]; // 0x0073B288
+D2NPCMessageTableStrc npc_messages[8] = { // 0x0073B288
+    {
+        {
+            { MONSTER_JERHYN, 430, 0, 1 }
+        },
+        1
+    },
+    {
+        {
+            { MONSTER_ATMA, 434, 0, 2 },
+            { MONSTER_WARRIV2, 433, 0, 2 },
+            { MONSTER_GREIZ, 441, 0, 2 },
+            { MONSTER_ELZIX, 432, 0, 2 },
+            { MONSTER_JERHYN, 431, 0, 2 },
+            { MONSTER_DROGNAN, 439, 0, 2 },
+            { MONSTER_LYSANDER, 438, 0, 2 },
+            { MONSTER_CAIN2, 440, 0, 2 },
+            { MONSTER_MESHIF1, 436, 0, 2 },
+            { MONSTER_GEGLASH, 435, 0, 2 },
+            { MONSTER_FARA, 437, 0, 2 }
+        },
+        11
+    },
+    {
+        {
+            { MONSTER_TYRAEL1, 302, 0, 1 }
+        },
+        1
+    },
+    {
+        {
+            { MONSTER_ATMA, 445, 0, 2 },
+            { MONSTER_WARRIV2, 446, 0, 2 },
+            { MONSTER_GREIZ, 451, 0, 2 },
+            { MONSTER_ELZIX, 443, 0, 2 },
+            { MONSTER_DROGNAN, 449, 0, 2 },
+            { MONSTER_JERHYN, 442, 0, 1 },
+            { MONSTER_TYRAEL1, 302, 0, 1 },
+            { MONSTER_LYSANDER, 444, 0, 2 },
+            { MONSTER_CAIN2, 452, 0, 2 },
+            { MONSTER_MESHIF1, 450, 0, 2 },
+            { MONSTER_GEGLASH, 448, 0, 2 },
+            { MONSTER_FARA, 447, 0, 2 }
+        },
+        12
+    },
+    {
+        {
+            { MONSTER_ATMA, 445, 0, 2 },
+            { MONSTER_WARRIV2, 446, 0, 2 },
+            { MONSTER_GREIZ, 451, 0, 2 },
+            { MONSTER_ELZIX, 443, 0, 2 },
+            { MONSTER_DROGNAN, 449, 0, 2 },
+            { MONSTER_JERHYN, 442, 0, 2 },
+            { MONSTER_TYRAEL1, 302, 0, 1 },
+            { MONSTER_LYSANDER, 444, 0, 2 },
+            { MONSTER_CAIN2, 452, 0, 2 },
+            { MONSTER_GEGLASH, 448, 0, 2 },
+            { MONSTER_FARA, 447, 0, 2 }
+        },
+        11
+    },
+    {
+        {
+            { MONSTER_MESHIF1, 450, 0, 1 }
+        },
+        1
+    },
+    {
+        {
+            { MONSTER_ATMA, 445, 0, 1 },
+            { MONSTER_WARRIV2, 446, 0, 1 },
+            { MONSTER_DROGNAN, 449, 0, 1 },
+            { MONSTER_LYSANDER, 444, 0, 1 },
+            { MONSTER_CAIN2, 452, 0, 1 },
+            { MONSTER_FARA, 447, 0, 1 }
+        },
+        6
+    },
+    {
+        {
+            { -1, 0, 0, 2 }
+        },
+        0
+    }
+};
 
 void __fastcall ACT2Q6_Callback03_ChangedLevel(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg); // 0x0059D1C0
 

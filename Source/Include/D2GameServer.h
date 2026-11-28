@@ -149,14 +149,6 @@ struct D2MessageThreadArgsStrc
     char szMessage[0x100]; // 0x08
 };
 
-struct D2NPCMessageStrc
-{
-    int nNPCNo; // 0x00
-    unsigned short nStringIndex; // 0x04
-    unsigned short nPad; // 0x06
-    int nMenu; // 0x08
-};
-
 struct D2ObjectRoomCoordStrc
 {
     D2ActiveRoomStrc* pRoom; // 0x00
@@ -182,7 +174,6 @@ struct D2NpcConfigTableStrc
 
 D2_CHECK_SIZE(D2UnitInfoStrc, 0x34);
 D2_CHECK_SIZE(D2MessageThreadArgsStrc, 0x108);
-D2_CHECK_SIZE(D2NPCMessageStrc, 0xC);
 D2_CHECK_SIZE(D2ObjectRoomCoordStrc, 0x10);
 D2_CHECK_SIZE(D2NpcConfigStrc, 0x8);
 D2_CHECK_SIZE(D2NpcConfigTableStrc, 0x204);

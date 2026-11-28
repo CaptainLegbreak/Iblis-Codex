@@ -96,9 +96,60 @@ extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);    
 
 void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
 
-extern char gpAct4Q3NpcMessages[];                                                                          // 0x0073E140
+D2NPCMessageTableStrc gpAct4Q3NpcMessages[5] = { // 0x0073E140
+    {
+        {
+            { MONSTER_CAIN4, 678, 0, 1 }
+        },
+        1
+    },
+    {
+        {
+            { MONSTER_CAIN4, 679, 0, 1 }
+        },
+        1
+    },
+    {
+        {
+            { MONSTER_CAIN4, 680, 0, 1 }
+        },
+        1
+    },
+    {
+        {
+            { MONSTER_CAIN4, 680, 0, 2 }
+        },
+        1
+    },
+    {
+        {
+            { -1, 0, 0, 2 }
+        },
+        0
+    }
+};
 
-extern char gpAct4Q4NpcMessages[];                                                                          // 0x0073E5C0
+D2NPCMessageTableStrc gpAct4Q4NpcMessages[3] = { // 0x0073E5C0
+    {
+        {
+            { MONSTER_MALACHAI, 668, 0, 1 }
+        },
+        1
+    },
+    {
+        {
+            { MONSTER_MALACHAI, 669, 0, 1 }
+        },
+        1
+    },
+    {
+        {
+            { -1, 0, 0, 2 }
+        },
+        0
+    }
+};
+
 
 
 void __fastcall QUESTS_QuickRemovePlayerGUID(D2QuestDataStrc* pQuest, D2QuestArgStrc* pQuestArg); // 0x00545310

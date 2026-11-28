@@ -155,7 +155,64 @@ typedef int(__fastcall* QUESTUNITITERATE)(D2GameStrc* pGame, D2UnitStrc* pUnit, 
 
 typedef void(__fastcall* PartyCallbackFunction)(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pArgs);
 
-extern int gpAct1Q6NpcMessages[]; // 0x007382E0
+D2NPCMessageTableStrc gpAct1Q6NpcMessages[6] = { // 0x007382E0
+    {
+        {
+            { MONSTER_CAIN5, 166, 0, 1 }
+        },
+        1
+    },
+    {
+        {
+            { MONSTER_AKARA, 168, 0, 2 },
+            { MONSTER_KASHYA, 172, 0, 2 },
+            { MONSTER_CHARSI, 169, 0, 2 },
+            { MONSTER_CAIN5, 167, 0, 2 },
+            { MONSTER_GHEED, 170, 0, 2 },
+            { MONSTER_WARRIV1, 171, 0, 2 }
+        },
+        6
+    },
+    {
+        {
+            { MONSTER_KASHYA, 178, 0, 2 },
+            { MONSTER_WARRIV1, 177, 0, 2 },
+            { MONSTER_GHEED, 175, 0, 2 },
+            { MONSTER_CAIN5, 173, 0, 2 },
+            { MONSTER_CHARSI, 176, 0, 2 },
+            { MONSTER_AKARA, 174, 0, 2 }
+        },
+        6
+    },
+    {
+        {
+            { MONSTER_KASHYA, 181, 0, 0 },
+            { MONSTER_CAIN5, 184, 0, 0 },
+            { MONSTER_CHARSI, 180, 0, 2 },
+            { MONSTER_GHEED, 182, 0, 2 },
+            { MONSTER_WARRIV1, 183, 0, 0 },
+            { MONSTER_AKARA, 179, 0, 0 }
+        },
+        6
+    },
+    {
+        {
+            { MONSTER_KASHYA, 181, 0, 2 },
+            { MONSTER_CAIN5, 184, 0, 2 },
+            { MONSTER_CHARSI, 180, 0, 2 },
+            { MONSTER_GHEED, 182, 0, 2 },
+            { MONSTER_WARRIV1, 183, 0, 2 },
+            { MONSTER_AKARA, 179, 0, 2 }
+        },
+        6
+    },
+    {
+        {
+            { -1, 0, 0, 2 }
+        },
+        0
+    }
+};
 
 void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
 

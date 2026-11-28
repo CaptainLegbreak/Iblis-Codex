@@ -47,7 +47,62 @@ typedef void (__fastcall* PartyCallbackFunction)(D2GameStrc* pGame, D2UnitStrc* 
 
 
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
-extern char gpAct2Q5NpcMessages[]; // 0x0073AF68
+D2NPCMessageTableStrc gpAct2Q5NpcMessages[4] = { // 0x0073AF68
+    {
+        {
+            { MONSTER_ATMA, 414, 0, 2 },
+            { MONSTER_WARRIV2, 413, 0, 2 },
+            { MONSTER_GREIZ, 408, 0, 2 },
+            { MONSTER_ELZIX, 417, 0, 2 },
+            { MONSTER_DROGNAN, 410, 0, 2 },
+            { MONSTER_LYSANDER, 411, 0, 2 },
+            { MONSTER_CAIN2, 418, 0, 2 },
+            { MONSTER_MESHIF1, 412, 0, 2 },
+            { MONSTER_JERHYN, 409, 0, 2 },
+            { MONSTER_GEGLASH, 415, 0, 2 },
+            { MONSTER_FARA, 416, 0, 2 }
+        },
+        11
+    },
+    {
+        {
+            { MONSTER_ATMA, 427, 0, 1 },
+            { MONSTER_WARRIV2, 424, 0, 1 },
+            { MONSTER_GREIZ, 419, 0, 1 },
+            { MONSTER_ELZIX, 423, 0, 1 },
+            { MONSTER_DROGNAN, 422, 0, 1 },
+            { MONSTER_LYSANDER, 426, 0, 1 },
+            { MONSTER_CAIN2, 429, 0, 1 },
+            { MONSTER_MESHIF1, 425, 0, 1 },
+            { MONSTER_JERHYN, 421, 0, 1 },
+            { MONSTER_GEGLASH, 420, 0, 1 },
+            { MONSTER_FARA, 428, 0, 1 }
+        },
+        11
+    },
+    {
+        {
+            { MONSTER_ATMA, 427, 0, 2 },
+            { MONSTER_WARRIV2, 424, 0, 2 },
+            { MONSTER_GREIZ, 419, 0, 2 },
+            { MONSTER_ELZIX, 423, 0, 2 },
+            { MONSTER_DROGNAN, 422, 0, 2 },
+            { MONSTER_LYSANDER, 426, 0, 2 },
+            { MONSTER_CAIN2, 429, 0, 2 },
+            { MONSTER_MESHIF1, 425, 0, 2 },
+            { MONSTER_JERHYN, 421, 0, 2 },
+            { MONSTER_GEGLASH, 420, 0, 2 },
+            { MONSTER_FARA, 428, 0, 2 }
+        },
+        11
+    },
+    {
+        {
+            { -1, 0, 0, 2 }
+        },
+        0
+    }
+};
 void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
 void __fastcall QUESTS_CreateTimer(D2QuestDataStrc* pQuest, QUESTUPDATE pfnCallback, int nTicks); // 0x00543F10
 void __fastcall QUESTS_StatusCyclerEx(D2GameStrc* game,D2UnitStrc* player,unsigned char id); // 0x00544190

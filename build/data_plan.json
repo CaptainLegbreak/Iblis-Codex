@@ -2075,8 +2075,8 @@
    "state": "included"
   },
   "Source/D2Game/Quests/a5q3.cpp": {
-   "bytes": 612,
-   "definitions": 24,
+   "bytes": 2572,
+   "definitions": 25,
    "externs": [],
    "fn_types": {},
    "include": "gen/data/Source/D2Game/Quests/a5q3.inc",
@@ -2084,8 +2084,8 @@
    "state": "included"
   },
   "Source/D2Game/Quests/a1q0.cpp": {
-   "bytes": 10804,
-   "definitions": 17,
+   "bytes": 4728,
+   "definitions": 12,
    "externs": [],
    "fn_types": {},
    "include": "gen/data/Source/D2Game/Quests/a1q0.inc",
@@ -2617,8 +2617,8 @@
    "state": "included"
   },
   "Source/D2Game/Quests/a4q1.cpp": {
-   "bytes": 4752,
-   "definitions": 12,
+   "bytes": 1808,
+   "definitions": 9,
    "externs": [],
    "fn_types": {},
    "include": "gen/data/Source/D2Game/Quests/a4q1.inc",
@@ -3314,8 +3314,8 @@
    "static_definitions": 1
   },
   "Source/D2Game/Quests/a1q2.cpp": {
-   "bytes": 24,
-   "definitions": 1,
+   "bytes": 1224,
+   "definitions": 2,
    "externs": [],
    "fn_types": {},
    "include": "gen/data/Source/D2Game/Quests/a1q2.inc",
@@ -3396,8 +3396,8 @@
    "state": "included"
   },
   "Source/D2Game/Quests/a2q0.cpp": {
-   "bytes": 12700,
-   "definitions": 16,
+   "bytes": 3876,
+   "definitions": 10,
    "externs": [],
    "fn_types": {},
    "include": "gen/data/Source/D2Game/Quests/a2q0.inc",
@@ -4239,8 +4239,8 @@
    "state": "included"
   },
   "Source/D2Game/Quests/a5q0.cpp": {
-   "bytes": 12048,
-   "definitions": 15,
+   "bytes": 1072,
+   "definitions": 9,
    "externs": [],
    "fn_types": {},
    "include": "gen/data/Source/D2Game/Quests/a5q0.inc",
@@ -4398,8 +4398,8 @@
    "state": "included"
   },
   "Source/D2Game/Quests/a3q0.cpp": {
-   "bytes": 11560,
-   "definitions": 13,
+   "bytes": 1360,
+   "definitions": 7,
    "externs": [],
    "fn_types": {},
    "include": "gen/data/Source/D2Game/Quests/a3q0.inc",
@@ -4452,6 +4452,167 @@
    "include": "gen/data/Source/D2Client/SKILLS/SkillsEMon.inc",
    "lang": "cpp",
    "state": "included"
+  },
+  "Source/D2Game/Quests/a1q1.cpp": {
+   "bytes": 0,
+   "definitions": 0,
+   "lang": "cpp",
+   "state": "sourced",
+   "sourced": 1
+  },
+  "Source/D2Game/Quests/a1q5.cpp": {
+   "bytes": 0,
+   "definitions": 0,
+   "lang": "cpp",
+   "state": "sourced",
+   "sourced": 1
+  },
+  "Source/D2Game/Quests/a1q6.cpp": {
+   "bytes": 0,
+   "definitions": 0,
+   "lang": "cpp",
+   "state": "sourced",
+   "sourced": 1
+  },
+  "Source/D2Game/Quests/a2q1.cpp": {
+   "bytes": 0,
+   "definitions": 0,
+   "lang": "cpp",
+   "state": "sourced",
+   "sourced": 1
+  },
+  "Source/D2Game/Quests/a2q3.cpp": {
+   "bytes": 0,
+   "definitions": 0,
+   "lang": "cpp",
+   "state": "sourced",
+   "sourced": 1
+  },
+  "Source/D2Game/Quests/a2q4.cpp": {
+   "bytes": 0,
+   "definitions": 0,
+   "lang": "cpp",
+   "state": "sourced",
+   "sourced": 1
+  },
+  "Source/D2Game/Quests/a2q5.cpp": {
+   "bytes": 0,
+   "definitions": 0,
+   "lang": "cpp",
+   "state": "sourced",
+   "sourced": 1
+  },
+  "Source/D2Game/Quests/a2q6.cpp": {
+   "bytes": 0,
+   "definitions": 0,
+   "lang": "cpp",
+   "state": "sourced",
+   "sourced": 1
+  },
+  "Source/D2Game/Quests/a2q7.cpp": {
+   "bytes": 0,
+   "definitions": 0,
+   "lang": "cpp",
+   "state": "sourced",
+   "sourced": 1
+  },
+  "Source/D2Game/Quests/a3q1.cpp": {
+   "bytes": 0,
+   "definitions": 0,
+   "lang": "cpp",
+   "state": "sourced",
+   "sourced": 1
+  },
+  "Source/D2Game/Quests/a3q2.cpp": {
+   "bytes": 0,
+   "definitions": 0,
+   "lang": "cpp",
+   "state": "sourced",
+   "sourced": 1
+  },
+  "Source/D2Game/Quests/a3q3.cpp": {
+   "bytes": 0,
+   "definitions": 0,
+   "lang": "cpp",
+   "state": "sourced",
+   "sourced": 1
+  },
+  "Source/D2Game/Quests/a3q4.cpp": {
+   "bytes": 0,
+   "definitions": 0,
+   "lang": "cpp",
+   "state": "sourced",
+   "sourced": 1
+  },
+  "Source/D2Game/Quests/a3q5.cpp": {
+   "bytes": 0,
+   "definitions": 0,
+   "lang": "cpp",
+   "state": "sourced",
+   "sourced": 1
+  },
+  "Source/D2Game/Quests/a3q6.cpp": {
+   "bytes": 0,
+   "definitions": 0,
+   "lang": "cpp",
+   "state": "sourced",
+   "sourced": 1
+  },
+  "Source/D2Game/Quests/a4q2.cpp": {
+   "bytes": 0,
+   "definitions": 0,
+   "lang": "cpp",
+   "state": "sourced",
+   "sourced": 1
+  },
+  "Source/D2Game/Quests/a4q3.cpp": {
+   "bytes": 0,
+   "definitions": 0,
+   "lang": "cpp",
+   "state": "sourced",
+   "sourced": 2
+  },
+  "Source/D2Game/Quests/a5q1.cpp": {
+   "bytes": 0,
+   "definitions": 0,
+   "lang": "cpp",
+   "state": "sourced",
+   "sourced": 1
+  },
+  "Source/D2Game/Quests/a5q2.cpp": {
+   "bytes": 0,
+   "definitions": 0,
+   "lang": "cpp",
+   "state": "sourced",
+   "sourced": 1
+  },
+  "Source/D2Game/Quests/a5q4.cpp": {
+   "bytes": 0,
+   "definitions": 0,
+   "lang": "cpp",
+   "state": "sourced",
+   "sourced": 1
+  },
+  "Source/D2Game/Quests/a5q5.cpp": {
+   "bytes": 0,
+   "definitions": 0,
+   "lang": "cpp",
+   "state": "sourced",
+   "sourced": 1
+  },
+  "Source/D2Game/Quests/a5q6.cpp": {
+   "bytes": 0,
+   "definitions": 0,
+   "lang": "cpp",
+   "state": "sourced",
+   "sourced": 1
+  },
+  "Source/D2Game/Unknown_00596BB0.cpp": {
+   "bytes": 0,
+   "definitions": 0,
+   "lang": "cpp",
+   "state": "sourced",
+   "sourced": 1
   }
  },
  "definitions": [
@@ -91298,21 +91459,88 @@
    "cname": null,
    "declared": true,
    "decorated": null,
-   "file": "Source/D2Game/Quests/a5q0.cpp",
-   "fill": 1568,
+   "file": "Source/D2Game/Quests/a5q1.cpp",
+   "fill": 8,
    "form": "declared",
    "fwd": null,
-   "head": "extern char gpAct5Q1NpcMessages[1568] = ",
+   "head": "extern D2NPCMessageTableStrc gpAct5Q1NpcMessages[8] = ",
    "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
     "k": "arr",
-    "n": 1568,
-    "size": 1568
+    "n": 8,
+    "size": 1568,
+    "elem": {
+     "k": "struct",
+     "name": "D2NPCMessageTableStrc",
+     "size": 196,
+     "members": [
+      [
+       "pMessages",
+       0,
+       {
+        "k": "arr",
+        "n": 16,
+        "size": 192,
+        "elem": {
+         "k": "struct",
+         "name": "D2NPCMessageStrc",
+         "size": 12,
+         "members": [
+          [
+           "nNPCNo",
+           0,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ],
+          [
+           "nStringIndex",
+           4,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nPad",
+           6,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nMenu",
+           8,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ]
+         ]
+        }
+       }
+      ],
+      [
+       "nMessages",
+       192,
+       {
+        "k": "prim",
+        "kind": "s",
+        "name": "int",
+        "size": 4
+       }
+      ]
+     ]
+    }
    },
    "name": "gpAct5Q1NpcMessages",
    "pointers": [],
@@ -91321,8 +91549,9 @@
    "stars": 0,
    "struct": null,
    "tail": "; // 0x00733308",
-   "type": "char",
-   "va": "0x00733308"
+   "type": "D2NPCMessageTableStrc",
+   "va": "0x00733308",
+   "sourced": true
   },
   {
    "alias": false,
@@ -91390,21 +91619,88 @@
    "cname": null,
    "declared": true,
    "decorated": null,
-   "file": "Source/D2Game/Quests/a5q0.cpp",
-   "fill": 2352,
+   "file": "Source/D2Game/Quests/a5q2.cpp",
+   "fill": 12,
    "form": "declared",
    "fwd": null,
-   "head": "extern char gpAct5Q2NpcMessages[2352] = ",
+   "head": "extern D2NPCMessageTableStrc gpAct5Q2NpcMessages[12] = ",
    "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
     "k": "arr",
-    "n": 2352,
-    "size": 2352
+    "n": 12,
+    "size": 2352,
+    "elem": {
+     "k": "struct",
+     "name": "D2NPCMessageTableStrc",
+     "size": 196,
+     "members": [
+      [
+       "pMessages",
+       0,
+       {
+        "k": "arr",
+        "n": 16,
+        "size": 192,
+        "elem": {
+         "k": "struct",
+         "name": "D2NPCMessageStrc",
+         "size": 12,
+         "members": [
+          [
+           "nNPCNo",
+           0,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ],
+          [
+           "nStringIndex",
+           4,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nPad",
+           6,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nMenu",
+           8,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ]
+         ]
+        }
+       }
+      ],
+      [
+       "nMessages",
+       192,
+       {
+        "k": "prim",
+        "kind": "s",
+        "name": "int",
+        "size": 4
+       }
+      ]
+     ]
+    }
    },
    "name": "gpAct5Q2NpcMessages",
    "pointers": [],
@@ -91413,8 +91709,9 @@
    "stars": 0,
    "struct": null,
    "tail": "; // 0x00733940",
-   "type": "char",
-   "va": "0x00733940"
+   "type": "D2NPCMessageTableStrc",
+   "va": "0x00733940",
+   "sourced": true
   },
   {
    "alias": false,
@@ -92133,21 +92430,88 @@
    "cname": null,
    "declared": true,
    "decorated": null,
-   "file": "Source/D2Game/Quests/a5q0.cpp",
-   "fill": 1960,
+   "file": "Source/D2Game/Quests/a5q3.cpp",
+   "fill": 10,
    "form": "declared",
    "fwd": null,
-   "head": "extern char gpAct5Q3NpcMessages[1960] = ",
+   "head": "extern D2NPCMessageTableStrc gpAct5Q3NpcMessages[10] = ",
    "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
     "k": "arr",
-    "n": 1960,
-    "size": 1960
+    "n": 10,
+    "size": 1960,
+    "elem": {
+     "k": "struct",
+     "name": "D2NPCMessageTableStrc",
+     "size": 196,
+     "members": [
+      [
+       "pMessages",
+       0,
+       {
+        "k": "arr",
+        "n": 16,
+        "size": 192,
+        "elem": {
+         "k": "struct",
+         "name": "D2NPCMessageStrc",
+         "size": 12,
+         "members": [
+          [
+           "nNPCNo",
+           0,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ],
+          [
+           "nStringIndex",
+           4,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nPad",
+           6,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nMenu",
+           8,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ]
+         ]
+        }
+       }
+      ],
+      [
+       "nMessages",
+       192,
+       {
+        "k": "prim",
+        "kind": "s",
+        "name": "int",
+        "size": 4
+       }
+      ]
+     ]
+    }
    },
    "name": "gpAct5Q3NpcMessages",
    "pointers": [],
@@ -92156,25 +92520,107 @@
    "stars": 0,
    "struct": null,
    "tail": "; // 0x00734320",
-   "type": "char",
+   "type": "D2NPCMessageTableStrc",
    "va": "0x00734320"
   },
   {
    "alias": false,
-   "cname": "gData_00734AC8",
+   "cname": null,
    "declared": true,
-   "decorated": "?gpAct5Q4NpcMessages@@3UD2NPCMessageTableStrc@@A",
-   "file": "Source/D2Game/Quests/a5q0.cpp",
-   "form": "bytes",
-   "fwd": "extern \"C\" struct d2data_00734AC8_t gData_00734AC8; // 0x00734AC8",
-   "head": "extern \"C\" struct d2data_00734AC8_t gData_00734AC8 = ",
+   "decorated": null,
+   "file": "Source/D2Game/Quests/a5q4.cpp",
+   "form": "declared",
+   "fwd": null,
+   "head": "extern D2NPCMessageTableStrc gpAct5Q4NpcMessages[8] = ",
    "name": "gpAct5Q4NpcMessages",
    "pointers": [],
    "region": "data",
    "size": 1568,
-   "struct": "#pragma pack(push, 1)\nstruct d2data_00734AC8_t\n{\n    unsigned char b0[1568];\n};\n#pragma pack(pop)",
-   "tail": "; // 0x00734AC8\n#pragma comment(linker, \"/alternatename:?gpAct5Q4NpcMessages@@3UD2NPCMessageTableStrc@@A=_gData_00734AC8\")",
-   "va": "0x00734AC8"
+   "struct": null,
+   "tail": "; // 0x00734AC8",
+   "va": "0x00734AC8",
+   "type": "D2NPCMessageTableStrc",
+   "stars": 0,
+   "model": {
+    "k": "arr",
+    "n": 8,
+    "size": 1568,
+    "elem": {
+     "k": "struct",
+     "name": "D2NPCMessageTableStrc",
+     "size": 196,
+     "members": [
+      [
+       "pMessages",
+       0,
+       {
+        "k": "arr",
+        "n": 16,
+        "size": 192,
+        "elem": {
+         "k": "struct",
+         "name": "D2NPCMessageStrc",
+         "size": 12,
+         "members": [
+          [
+           "nNPCNo",
+           0,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ],
+          [
+           "nStringIndex",
+           4,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nPad",
+           6,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nMenu",
+           8,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ]
+         ]
+        }
+       }
+      ],
+      [
+       "nMessages",
+       192,
+       {
+        "k": "prim",
+        "kind": "s",
+        "name": "int",
+        "size": 4
+       }
+      ]
+     ]
+    }
+   },
+   "fill": 8,
+   "sourced": true
   },
   {
    "alias": false,
@@ -92243,21 +92689,88 @@
    "cname": null,
    "declared": true,
    "decorated": null,
-   "file": "Source/D2Game/Quests/a5q0.cpp",
-   "fill": 441,
+   "file": "Source/D2Game/Quests/a5q5.cpp",
+   "fill": 9,
    "form": "declared",
    "fwd": null,
-   "head": "extern int gpAct5Q5NpcMessages[441] = ",
+   "head": "extern D2NPCMessageTableStrc gpAct5Q5NpcMessages[9] = ",
    "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "s",
-     "name": "int",
-     "size": 4
-    },
     "k": "arr",
-    "n": 441,
-    "size": 1764
+    "n": 9,
+    "size": 1764,
+    "elem": {
+     "k": "struct",
+     "name": "D2NPCMessageTableStrc",
+     "size": 196,
+     "members": [
+      [
+       "pMessages",
+       0,
+       {
+        "k": "arr",
+        "n": 16,
+        "size": 192,
+        "elem": {
+         "k": "struct",
+         "name": "D2NPCMessageStrc",
+         "size": 12,
+         "members": [
+          [
+           "nNPCNo",
+           0,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ],
+          [
+           "nStringIndex",
+           4,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nPad",
+           6,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nMenu",
+           8,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ]
+         ]
+        }
+       }
+      ],
+      [
+       "nMessages",
+       192,
+       {
+        "k": "prim",
+        "kind": "s",
+        "name": "int",
+        "size": 4
+       }
+      ]
+     ]
+    }
    },
    "name": "gpAct5Q5NpcMessages",
    "pointers": [],
@@ -92266,8 +92779,9 @@
    "stars": 0,
    "struct": null,
    "tail": "; // 0x00735100",
-   "type": "int",
-   "va": "0x00735100"
+   "type": "D2NPCMessageTableStrc",
+   "va": "0x00735100",
+   "sourced": true
   },
   {
    "alias": false,
@@ -92352,21 +92866,88 @@
    "cname": null,
    "declared": true,
    "decorated": null,
-   "file": "Source/D2Game/Quests/a5q0.cpp",
-   "fill": 1764,
+   "file": "Source/D2Game/Quests/a5q6.cpp",
+   "fill": 9,
    "form": "declared",
    "fwd": null,
-   "head": "extern char gpAct5Q6NpcMessages[1764] = ",
+   "head": "extern D2NPCMessageTableStrc gpAct5Q6NpcMessages[9] = ",
    "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
     "k": "arr",
-    "n": 1764,
-    "size": 1764
+    "n": 9,
+    "size": 1764,
+    "elem": {
+     "k": "struct",
+     "name": "D2NPCMessageTableStrc",
+     "size": 196,
+     "members": [
+      [
+       "pMessages",
+       0,
+       {
+        "k": "arr",
+        "n": 16,
+        "size": 192,
+        "elem": {
+         "k": "struct",
+         "name": "D2NPCMessageStrc",
+         "size": 12,
+         "members": [
+          [
+           "nNPCNo",
+           0,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ],
+          [
+           "nStringIndex",
+           4,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nPad",
+           6,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nMenu",
+           8,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ]
+         ]
+        }
+       }
+      ],
+      [
+       "nMessages",
+       192,
+       {
+        "k": "prim",
+        "kind": "s",
+        "name": "int",
+        "size": 4
+       }
+      ]
+     ]
+    }
    },
    "name": "gpAct5Q6NpcMessages",
    "pointers": [],
@@ -92375,8 +92956,9 @@
    "stars": 0,
    "struct": null,
    "tail": "; // 0x00735800",
-   "type": "char",
-   "va": "0x00735800"
+   "type": "D2NPCMessageTableStrc",
+   "va": "0x00735800",
+   "sourced": true
   },
   {
    "alias": false,
@@ -92384,20 +92966,87 @@
    "declared": true,
    "decorated": null,
    "file": "Source/D2Game/Quests/a5q0.cpp",
-   "fill": 784,
+   "fill": 4,
    "form": "declared",
    "fwd": null,
-   "head": "extern unsigned char gaAct5IntroNpcMessages[784] = ",
+   "head": "extern D2NPCMessageTableStrc gaAct5IntroNpcMessages[4] = ",
    "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "u",
-     "name": "unsigned char",
-     "size": 1
-    },
     "k": "arr",
-    "n": 784,
-    "size": 784
+    "n": 4,
+    "size": 784,
+    "elem": {
+     "k": "struct",
+     "name": "D2NPCMessageTableStrc",
+     "size": 196,
+     "members": [
+      [
+       "pMessages",
+       0,
+       {
+        "k": "arr",
+        "n": 16,
+        "size": 192,
+        "elem": {
+         "k": "struct",
+         "name": "D2NPCMessageStrc",
+         "size": 12,
+         "members": [
+          [
+           "nNPCNo",
+           0,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ],
+          [
+           "nStringIndex",
+           4,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nPad",
+           6,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nMenu",
+           8,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ]
+         ]
+        }
+       }
+      ],
+      [
+       "nMessages",
+       192,
+       {
+        "k": "prim",
+        "kind": "s",
+        "name": "int",
+        "size": 4
+       }
+      ]
+     ]
+    }
    },
    "name": "gaAct5IntroNpcMessages",
    "pointers": [],
@@ -92406,7 +93055,7 @@
    "stars": 0,
    "struct": null,
    "tail": "; // 0x00732FF8",
-   "type": "unsigned char",
+   "type": "D2NPCMessageTableStrc",
    "va": "0x00732FF8"
   },
   {
@@ -92504,41 +93153,190 @@
   },
   {
    "alias": false,
-   "cname": "gData_007366B0",
+   "cname": null,
    "declared": true,
-   "decorated": "?gpAct1Q1NpcMessages@@3UD2NPCMessageTableStrc@@A",
-   "file": "Source/D2Game/Quests/a1q0.cpp",
-   "form": "bytes",
-   "fwd": "extern \"C\" struct d2data_007366B0_t gData_007366B0; // 0x007366B0",
-   "head": "extern \"C\" struct d2data_007366B0_t gData_007366B0 = ",
+   "decorated": null,
+   "file": "Source/D2Game/Quests/a1q1.cpp",
+   "form": "declared",
+   "fwd": null,
+   "head": "extern D2NPCMessageTableStrc gpAct1Q1NpcMessages[8] = ",
    "name": "gpAct1Q1NpcMessages",
    "pointers": [],
    "region": "data",
    "size": 1568,
-   "struct": "#pragma pack(push, 1)\nstruct d2data_007366B0_t\n{\n    unsigned char b0[1568];\n};\n#pragma pack(pop)",
-   "tail": "; // 0x007366B0\n#pragma comment(linker, \"/alternatename:?gpAct1Q1NpcMessages@@3UD2NPCMessageTableStrc@@A=_gData_007366B0\")",
-   "va": "0x007366B0"
+   "struct": null,
+   "tail": "; // 0x007366B0",
+   "va": "0x007366B0",
+   "type": "D2NPCMessageTableStrc",
+   "stars": 0,
+   "model": {
+    "k": "arr",
+    "n": 8,
+    "size": 1568,
+    "elem": {
+     "k": "struct",
+     "name": "D2NPCMessageTableStrc",
+     "size": 196,
+     "members": [
+      [
+       "pMessages",
+       0,
+       {
+        "k": "arr",
+        "n": 16,
+        "size": 192,
+        "elem": {
+         "k": "struct",
+         "name": "D2NPCMessageStrc",
+         "size": 12,
+         "members": [
+          [
+           "nNPCNo",
+           0,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ],
+          [
+           "nStringIndex",
+           4,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nPad",
+           6,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nMenu",
+           8,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ]
+         ]
+        }
+       }
+      ],
+      [
+       "nMessages",
+       192,
+       {
+        "k": "prim",
+        "kind": "s",
+        "name": "int",
+        "size": 4
+       }
+      ]
+     ]
+    }
+   },
+   "fill": 8,
+   "sourced": true
   },
   {
    "alias": false,
    "cname": null,
    "declared": true,
    "decorated": null,
-   "file": "Source/D2Game/Quests/a1q0.cpp",
-   "fill": 1176,
+   "file": "Source/D2Game/Quests/a1q2.cpp",
+   "fill": 6,
    "form": "declared",
    "fwd": null,
-   "head": "extern char gpAct1Q2NpcMessages[1176] = ",
+   "head": "extern D2NPCMessageTableStrc gpAct1Q2NpcMessages[6] = ",
    "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
     "k": "arr",
-    "n": 1176,
-    "size": 1176
+    "n": 6,
+    "size": 1176,
+    "elem": {
+     "k": "struct",
+     "name": "D2NPCMessageTableStrc",
+     "size": 196,
+     "members": [
+      [
+       "pMessages",
+       0,
+       {
+        "k": "arr",
+        "n": 16,
+        "size": 192,
+        "elem": {
+         "k": "struct",
+         "name": "D2NPCMessageStrc",
+         "size": 12,
+         "members": [
+          [
+           "nNPCNo",
+           0,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ],
+          [
+           "nStringIndex",
+           4,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nPad",
+           6,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nMenu",
+           8,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ]
+         ]
+        }
+       }
+      ],
+      [
+       "nMessages",
+       192,
+       {
+        "k": "prim",
+        "kind": "s",
+        "name": "int",
+        "size": 4
+       }
+      ]
+     ]
+    }
    },
    "name": "gpAct1Q2NpcMessages",
    "pointers": [],
@@ -92547,7 +93345,7 @@
    "stars": 0,
    "struct": null,
    "tail": "; // 0x00736CE8",
-   "type": "char",
+   "type": "D2NPCMessageTableStrc",
    "va": "0x00736CE8"
   },
   {
@@ -92648,21 +93446,88 @@
    "cname": null,
    "declared": true,
    "decorated": null,
-   "file": "Source/D2Game/Quests/a2q0.cpp",
-   "fill": 1176,
+   "file": "Source/D2Game/Quests/a2q3.cpp",
+   "fill": 6,
    "form": "declared",
    "fwd": null,
-   "head": "extern char gpAct2Q3NpcMessages[1176] = ",
+   "head": "extern D2NPCMessageTableStrc gpAct2Q3NpcMessages[6] = ",
    "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
     "k": "arr",
-    "n": 1176,
-    "size": 1176
+    "n": 6,
+    "size": 1176,
+    "elem": {
+     "k": "struct",
+     "name": "D2NPCMessageTableStrc",
+     "size": 196,
+     "members": [
+      [
+       "pMessages",
+       0,
+       {
+        "k": "arr",
+        "n": 16,
+        "size": 192,
+        "elem": {
+         "k": "struct",
+         "name": "D2NPCMessageStrc",
+         "size": 12,
+         "members": [
+          [
+           "nNPCNo",
+           0,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ],
+          [
+           "nStringIndex",
+           4,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nPad",
+           6,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nMenu",
+           8,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ]
+         ]
+        }
+       }
+      ],
+      [
+       "nMessages",
+       192,
+       {
+        "k": "prim",
+        "kind": "s",
+        "name": "int",
+        "size": 4
+       }
+      ]
+     ]
+    }
    },
    "name": "gpAct2Q3NpcMessages",
    "pointers": [],
@@ -92671,29 +93536,97 @@
    "stars": 0,
    "struct": null,
    "tail": "; // 0x0073A188",
-   "type": "char",
-   "va": "0x0073A188"
+   "type": "D2NPCMessageTableStrc",
+   "va": "0x0073A188",
+   "sourced": true
   },
   {
    "alias": false,
    "cname": null,
    "declared": true,
    "decorated": null,
-   "file": "Source/D2Game/Quests/a2q0.cpp",
-   "fill": 1568,
+   "file": "Source/D2Game/Quests/a2q6.cpp",
+   "fill": 8,
    "form": "declared",
    "fwd": null,
-   "head": "extern char npc_messages[1568] = ",
+   "head": "extern D2NPCMessageTableStrc npc_messages[8] = ",
    "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
     "k": "arr",
-    "n": 1568,
-    "size": 1568
+    "n": 8,
+    "size": 1568,
+    "elem": {
+     "k": "struct",
+     "name": "D2NPCMessageTableStrc",
+     "size": 196,
+     "members": [
+      [
+       "pMessages",
+       0,
+       {
+        "k": "arr",
+        "n": 16,
+        "size": 192,
+        "elem": {
+         "k": "struct",
+         "name": "D2NPCMessageStrc",
+         "size": 12,
+         "members": [
+          [
+           "nNPCNo",
+           0,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ],
+          [
+           "nStringIndex",
+           4,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nPad",
+           6,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nMenu",
+           8,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ]
+         ]
+        }
+       }
+      ],
+      [
+       "nMessages",
+       192,
+       {
+        "k": "prim",
+        "kind": "s",
+        "name": "int",
+        "size": 4
+       }
+      ]
+     ]
+    }
    },
    "name": "npc_messages",
    "pointers": [],
@@ -92702,29 +93635,97 @@
    "stars": 0,
    "struct": null,
    "tail": "; // 0x0073B288",
-   "type": "char",
-   "va": "0x0073B288"
+   "type": "D2NPCMessageTableStrc",
+   "va": "0x0073B288",
+   "sourced": true
   },
   {
    "alias": false,
    "cname": null,
    "declared": true,
    "decorated": null,
-   "file": "Source/D2Game/Quests/a1q0.cpp",
-   "fill": 980,
+   "file": "Source/D2Game/Quests/a1q5.cpp",
+   "fill": 5,
    "form": "declared",
    "fwd": null,
-   "head": "extern char gpAct1Q5NpcMessages[980] = ",
+   "head": "extern D2NPCMessageTableStrc gpAct1Q5NpcMessages[5] = ",
    "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
     "k": "arr",
-    "n": 980,
-    "size": 980
+    "n": 5,
+    "size": 980,
+    "elem": {
+     "k": "struct",
+     "name": "D2NPCMessageTableStrc",
+     "size": 196,
+     "members": [
+      [
+       "pMessages",
+       0,
+       {
+        "k": "arr",
+        "n": 16,
+        "size": 192,
+        "elem": {
+         "k": "struct",
+         "name": "D2NPCMessageStrc",
+         "size": 12,
+         "members": [
+          [
+           "nNPCNo",
+           0,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ],
+          [
+           "nStringIndex",
+           4,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nPad",
+           6,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nMenu",
+           8,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ]
+         ]
+        }
+       }
+      ],
+      [
+       "nMessages",
+       192,
+       {
+        "k": "prim",
+        "kind": "s",
+        "name": "int",
+        "size": 4
+       }
+      ]
+     ]
+    }
    },
    "name": "gpAct1Q5NpcMessages",
    "pointers": [],
@@ -92733,29 +93734,97 @@
    "stars": 0,
    "struct": null,
    "tail": "; // 0x00737ED8",
-   "type": "char",
-   "va": "0x00737ED8"
+   "type": "D2NPCMessageTableStrc",
+   "va": "0x00737ED8",
+   "sourced": true
   },
   {
    "alias": false,
    "cname": null,
    "declared": true,
    "decorated": null,
-   "file": "Source/D2Game/Quests/a1q0.cpp",
-   "fill": 294,
+   "file": "Source/D2Game/Quests/a1q6.cpp",
+   "fill": 6,
    "form": "declared",
    "fwd": null,
-   "head": "extern int gpAct1Q6NpcMessages[294] = ",
+   "head": "extern D2NPCMessageTableStrc gpAct1Q6NpcMessages[6] = ",
    "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "s",
-     "name": "int",
-     "size": 4
-    },
     "k": "arr",
-    "n": 294,
-    "size": 1176
+    "n": 6,
+    "size": 1176,
+    "elem": {
+     "k": "struct",
+     "name": "D2NPCMessageTableStrc",
+     "size": 196,
+     "members": [
+      [
+       "pMessages",
+       0,
+       {
+        "k": "arr",
+        "n": 16,
+        "size": 192,
+        "elem": {
+         "k": "struct",
+         "name": "D2NPCMessageStrc",
+         "size": 12,
+         "members": [
+          [
+           "nNPCNo",
+           0,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ],
+          [
+           "nStringIndex",
+           4,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nPad",
+           6,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nMenu",
+           8,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ]
+         ]
+        }
+       }
+      ],
+      [
+       "nMessages",
+       192,
+       {
+        "k": "prim",
+        "kind": "s",
+        "name": "int",
+        "size": 4
+       }
+      ]
+     ]
+    }
    },
    "name": "gpAct1Q6NpcMessages",
    "pointers": [],
@@ -92764,8 +93833,9 @@
    "stars": 0,
    "struct": null,
    "tail": "; // 0x007382E0",
-   "type": "int",
-   "va": "0x007382E0"
+   "type": "D2NPCMessageTableStrc",
+   "va": "0x007382E0",
+   "sourced": true
   },
   {
    "alias": false,
@@ -92828,24 +93898,103 @@
    "va": "0x00736444"
   },
   {
-   "alias": true,
-   "cname": "gData_00738778",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "?gaAct1Q7NpcMessages@@3PAEA",
-   "file": "Source/D2Game/Quests/a1q0.cpp",
-   "fill": 1236,
-   "form": "bytes",
-   "fwd": "extern \"C\" struct d2data_00738778_t gData_00738778; // 0x00738778",
-   "head": "extern \"C\" struct d2data_00738778_t gData_00738778 = ",
+   "decorated": null,
+   "file": "Source/D2Game/Unknown_00596BB0.cpp",
+   "fill": 6,
+   "form": "declared",
+   "fwd": null,
+   "head": "extern D2NPCMessageTableStrc gaAct1Q7NpcMessages[6] = ",
    "name": "gaAct1Q7NpcMessages",
    "pointers": [],
    "region": "data",
    "size": 1176,
    "stars": 0,
-   "struct": "#pragma pack(push, 1)\nstruct d2data_00738778_t\n{\n    unsigned char b0[1176];\n};\n#pragma pack(pop)",
-   "tail": "; // 0x00738778\n#pragma comment(linker, \"/alternatename:?gaAct1Q7NpcMessages@@3PAEA=_gData_00738778\")",
-   "type": "unsigned char",
-   "va": "0x00738778"
+   "struct": null,
+   "tail": "; // 0x00738778",
+   "type": "D2NPCMessageTableStrc",
+   "va": "0x00738778",
+   "model": {
+    "k": "arr",
+    "n": 6,
+    "size": 1176,
+    "elem": {
+     "k": "struct",
+     "name": "D2NPCMessageTableStrc",
+     "size": 196,
+     "members": [
+      [
+       "pMessages",
+       0,
+       {
+        "k": "arr",
+        "n": 16,
+        "size": 192,
+        "elem": {
+         "k": "struct",
+         "name": "D2NPCMessageStrc",
+         "size": 12,
+         "members": [
+          [
+           "nNPCNo",
+           0,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ],
+          [
+           "nStringIndex",
+           4,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nPad",
+           6,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nMenu",
+           8,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ]
+         ]
+        }
+       }
+      ],
+      [
+       "nMessages",
+       192,
+       {
+        "k": "prim",
+        "kind": "s",
+        "name": "int",
+        "size": 4
+       }
+      ]
+     ]
+    }
+   },
+   "sourced": true
   },
   {
    "alias": false,
@@ -93055,20 +94204,87 @@
    "declared": true,
    "decorated": null,
    "file": "Source/D2Game/Quests/a2q0.cpp",
-   "fill": 588,
+   "fill": 3,
    "form": "declared",
    "fwd": null,
-   "head": "extern \"C\" char gpAct2IntroNpcMessages[588] = ",
+   "head": "extern D2NPCMessageTableStrc gpAct2IntroNpcMessages[3] = ",
    "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
     "k": "arr",
-    "n": 588,
-    "size": 588
+    "n": 3,
+    "size": 588,
+    "elem": {
+     "k": "struct",
+     "name": "D2NPCMessageTableStrc",
+     "size": 196,
+     "members": [
+      [
+       "pMessages",
+       0,
+       {
+        "k": "arr",
+        "n": 16,
+        "size": 192,
+        "elem": {
+         "k": "struct",
+         "name": "D2NPCMessageStrc",
+         "size": 12,
+         "members": [
+          [
+           "nNPCNo",
+           0,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ],
+          [
+           "nStringIndex",
+           4,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nPad",
+           6,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nMenu",
+           8,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ]
+         ]
+        }
+       }
+      ],
+      [
+       "nMessages",
+       192,
+       {
+        "k": "prim",
+        "kind": "s",
+        "name": "int",
+        "size": 4
+       }
+      ]
+     ]
+    }
    },
    "name": "gpAct2IntroNpcMessages",
    "pointers": [],
@@ -93077,7 +94293,7 @@
    "stars": 0,
    "struct": null,
    "tail": "; // 0x00738D60",
-   "type": "char",
+   "type": "D2NPCMessageTableStrc",
    "va": "0x00738D60"
   },
   {
@@ -93086,29 +94302,96 @@
    "declared": true,
    "decorated": null,
    "file": "Source/D2Game/Quests/a2q0.cpp",
-   "fill": 592,
+   "fill": 3,
    "form": "declared",
    "fwd": null,
-   "head": "extern \"C\" char gpAct2Q0NpcMessages[592] = ",
+   "head": "extern D2NPCMessageTableStrc gpAct2Q0NpcMessages[3] = ",
    "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
     "k": "arr",
-    "n": 592,
-    "size": 592
+    "n": 3,
+    "size": 588,
+    "elem": {
+     "k": "struct",
+     "name": "D2NPCMessageTableStrc",
+     "size": 196,
+     "members": [
+      [
+       "pMessages",
+       0,
+       {
+        "k": "arr",
+        "n": 16,
+        "size": 192,
+        "elem": {
+         "k": "struct",
+         "name": "D2NPCMessageStrc",
+         "size": 12,
+         "members": [
+          [
+           "nNPCNo",
+           0,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ],
+          [
+           "nStringIndex",
+           4,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nPad",
+           6,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nMenu",
+           8,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ]
+         ]
+        }
+       }
+      ],
+      [
+       "nMessages",
+       192,
+       {
+        "k": "prim",
+        "kind": "s",
+        "name": "int",
+        "size": 4
+       }
+      ]
+     ]
+    }
    },
    "name": "gpAct2Q0NpcMessages",
    "pointers": [],
    "region": "data",
-   "size": 592,
+   "size": 588,
    "stars": 0,
    "struct": null,
    "tail": "; // 0x00738FC8",
-   "type": "char",
+   "type": "D2NPCMessageTableStrc",
    "va": "0x00738FC8"
   },
   {
@@ -93116,21 +94399,88 @@
    "cname": null,
    "declared": true,
    "decorated": null,
-   "file": "Source/D2Game/Quests/a2q0.cpp",
-   "fill": 1764,
+   "file": "Source/D2Game/Quests/a2q1.cpp",
+   "fill": 9,
    "form": "declared",
    "fwd": null,
-   "head": "extern char gpAct2Q1NpcMessages[1764] = ",
+   "head": "extern D2NPCMessageTableStrc gpAct2Q1NpcMessages[9] = ",
    "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
     "k": "arr",
-    "n": 1764,
-    "size": 1764
+    "n": 9,
+    "size": 1764,
+    "elem": {
+     "k": "struct",
+     "name": "D2NPCMessageTableStrc",
+     "size": 196,
+     "members": [
+      [
+       "pMessages",
+       0,
+       {
+        "k": "arr",
+        "n": 16,
+        "size": 192,
+        "elem": {
+         "k": "struct",
+         "name": "D2NPCMessageStrc",
+         "size": 12,
+         "members": [
+          [
+           "nNPCNo",
+           0,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ],
+          [
+           "nStringIndex",
+           4,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nPad",
+           6,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nMenu",
+           8,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ]
+         ]
+        }
+       }
+      ],
+      [
+       "nMessages",
+       192,
+       {
+        "k": "prim",
+        "kind": "s",
+        "name": "int",
+        "size": 4
+       }
+      ]
+     ]
+    }
    },
    "name": "gpAct2Q1NpcMessages",
    "pointers": [],
@@ -93139,8 +94489,9 @@
    "stars": 0,
    "struct": null,
    "tail": "; // 0x00739218",
-   "type": "char",
-   "va": "0x00739218"
+   "type": "D2NPCMessageTableStrc",
+   "va": "0x00739218",
+   "sourced": true
   },
   {
    "alias": false,
@@ -93240,21 +94591,88 @@
    "cname": null,
    "declared": true,
    "decorated": null,
-   "file": "Source/D2Game/Quests/a2q0.cpp",
-   "fill": 2352,
+   "file": "Source/D2Game/Quests/a2q4.cpp",
+   "fill": 12,
    "form": "declared",
    "fwd": null,
-   "head": "extern char gpAct2Q4NpcMessages[2352] = ",
+   "head": "extern D2NPCMessageTableStrc gpAct2Q4NpcMessages[12] = ",
    "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
     "k": "arr",
-    "n": 2352,
-    "size": 2352
+    "n": 12,
+    "size": 2352,
+    "elem": {
+     "k": "struct",
+     "name": "D2NPCMessageTableStrc",
+     "size": 196,
+     "members": [
+      [
+       "pMessages",
+       0,
+       {
+        "k": "arr",
+        "n": 16,
+        "size": 192,
+        "elem": {
+         "k": "struct",
+         "name": "D2NPCMessageStrc",
+         "size": 12,
+         "members": [
+          [
+           "nNPCNo",
+           0,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ],
+          [
+           "nStringIndex",
+           4,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nPad",
+           6,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nMenu",
+           8,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ]
+         ]
+        }
+       }
+      ],
+      [
+       "nMessages",
+       192,
+       {
+        "k": "prim",
+        "kind": "s",
+        "name": "int",
+        "size": 4
+       }
+      ]
+     ]
+    }
    },
    "name": "gpAct2Q4NpcMessages",
    "pointers": [],
@@ -93263,29 +94681,97 @@
    "stars": 0,
    "struct": null,
    "tail": "; // 0x0073A638",
-   "type": "char",
-   "va": "0x0073A638"
+   "type": "D2NPCMessageTableStrc",
+   "va": "0x0073A638",
+   "sourced": true
   },
   {
    "alias": false,
    "cname": null,
    "declared": true,
    "decorated": null,
-   "file": "Source/D2Game/Quests/a2q0.cpp",
-   "fill": 784,
+   "file": "Source/D2Game/Quests/a2q5.cpp",
+   "fill": 4,
    "form": "declared",
    "fwd": null,
-   "head": "extern char gpAct2Q5NpcMessages[784] = ",
+   "head": "extern D2NPCMessageTableStrc gpAct2Q5NpcMessages[4] = ",
    "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
     "k": "arr",
-    "n": 784,
-    "size": 784
+    "n": 4,
+    "size": 784,
+    "elem": {
+     "k": "struct",
+     "name": "D2NPCMessageTableStrc",
+     "size": 196,
+     "members": [
+      [
+       "pMessages",
+       0,
+       {
+        "k": "arr",
+        "n": 16,
+        "size": 192,
+        "elem": {
+         "k": "struct",
+         "name": "D2NPCMessageStrc",
+         "size": 12,
+         "members": [
+          [
+           "nNPCNo",
+           0,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ],
+          [
+           "nStringIndex",
+           4,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nPad",
+           6,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nMenu",
+           8,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ]
+         ]
+        }
+       }
+      ],
+      [
+       "nMessages",
+       192,
+       {
+        "k": "prim",
+        "kind": "s",
+        "name": "int",
+        "size": 4
+       }
+      ]
+     ]
+    }
    },
    "name": "gpAct2Q5NpcMessages",
    "pointers": [],
@@ -93294,8 +94780,9 @@
    "stars": 0,
    "struct": null,
    "tail": "; // 0x0073AF68",
-   "type": "char",
-   "va": "0x0073AF68"
+   "type": "D2NPCMessageTableStrc",
+   "va": "0x0073AF68",
+   "sourced": true
   },
   {
    "alias": false,
@@ -93333,21 +94820,88 @@
    "cname": null,
    "declared": true,
    "decorated": null,
-   "file": "Source/D2Game/Quests/a2q0.cpp",
-   "fill": 1176,
+   "file": "Source/D2Game/Quests/a2q7.cpp",
+   "fill": 6,
    "form": "declared",
    "fwd": null,
-   "head": "extern char gpAct2Q7NpcMessages[1176] = ",
+   "head": "extern D2NPCMessageTableStrc gpAct2Q7NpcMessages[6] = ",
    "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
     "k": "arr",
-    "n": 1176,
-    "size": 1176
+    "n": 6,
+    "size": 1176,
+    "elem": {
+     "k": "struct",
+     "name": "D2NPCMessageTableStrc",
+     "size": 196,
+     "members": [
+      [
+       "pMessages",
+       0,
+       {
+        "k": "arr",
+        "n": 16,
+        "size": 192,
+        "elem": {
+         "k": "struct",
+         "name": "D2NPCMessageStrc",
+         "size": 12,
+         "members": [
+          [
+           "nNPCNo",
+           0,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ],
+          [
+           "nStringIndex",
+           4,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nPad",
+           6,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nMenu",
+           8,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ]
+         ]
+        }
+       }
+      ],
+      [
+       "nMessages",
+       192,
+       {
+        "k": "prim",
+        "kind": "s",
+        "name": "int",
+        "size": 4
+       }
+      ]
+     ]
+    }
    },
    "name": "gpAct2Q7NpcMessages",
    "pointers": [],
@@ -93356,8 +94910,9 @@
    "stars": 0,
    "struct": null,
    "tail": "; // 0x0073B8C0",
-   "type": "char",
-   "va": "0x0073B8C0"
+   "type": "D2NPCMessageTableStrc",
+   "va": "0x0073B8C0",
+   "sourced": true
   },
   {
    "alias": true,
@@ -98909,21 +100464,88 @@
    "cname": null,
    "declared": true,
    "decorated": null,
-   "file": "Source/D2Game/Quests/a4q1.cpp",
-   "fill": 343,
+   "file": "Source/D2Game/Quests/a4q2.cpp",
+   "fill": 7,
    "form": "declared",
    "fwd": null,
-   "head": "extern int gpAct4Q2NpcMessages[343] = ",
+   "head": "extern D2NPCMessageTableStrc gpAct4Q2NpcMessages[7] = ",
    "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "s",
-     "name": "int",
-     "size": 4
-    },
     "k": "arr",
-    "n": 343,
-    "size": 1372
+    "n": 7,
+    "size": 1372,
+    "elem": {
+     "k": "struct",
+     "name": "D2NPCMessageTableStrc",
+     "size": 196,
+     "members": [
+      [
+       "pMessages",
+       0,
+       {
+        "k": "arr",
+        "n": 16,
+        "size": 192,
+        "elem": {
+         "k": "struct",
+         "name": "D2NPCMessageStrc",
+         "size": 12,
+         "members": [
+          [
+           "nNPCNo",
+           0,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ],
+          [
+           "nStringIndex",
+           4,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nPad",
+           6,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nMenu",
+           8,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ]
+         ]
+        }
+       }
+      ],
+      [
+       "nMessages",
+       192,
+       {
+        "k": "prim",
+        "kind": "s",
+        "name": "int",
+        "size": 4
+       }
+      ]
+     ]
+    }
    },
    "name": "gpAct4Q2NpcMessages",
    "pointers": [],
@@ -98932,29 +100554,97 @@
    "stars": 0,
    "struct": null,
    "tail": "; // 0x0073DBB8",
-   "type": "int",
-   "va": "0x0073DBB8"
+   "type": "D2NPCMessageTableStrc",
+   "va": "0x0073DBB8",
+   "sourced": true
   },
   {
    "alias": false,
    "cname": null,
    "declared": true,
    "decorated": null,
-   "file": "Source/D2Game/Quests/a4q1.cpp",
-   "fill": 980,
+   "file": "Source/D2Game/Quests/a4q3.cpp",
+   "fill": 5,
    "form": "declared",
    "fwd": null,
-   "head": "extern char gpAct4Q3NpcMessages[980] = ",
+   "head": "extern D2NPCMessageTableStrc gpAct4Q3NpcMessages[5] = ",
    "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
     "k": "arr",
-    "n": 980,
-    "size": 980
+    "n": 5,
+    "size": 980,
+    "elem": {
+     "k": "struct",
+     "name": "D2NPCMessageTableStrc",
+     "size": 196,
+     "members": [
+      [
+       "pMessages",
+       0,
+       {
+        "k": "arr",
+        "n": 16,
+        "size": 192,
+        "elem": {
+         "k": "struct",
+         "name": "D2NPCMessageStrc",
+         "size": 12,
+         "members": [
+          [
+           "nNPCNo",
+           0,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ],
+          [
+           "nStringIndex",
+           4,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nPad",
+           6,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nMenu",
+           8,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ]
+         ]
+        }
+       }
+      ],
+      [
+       "nMessages",
+       192,
+       {
+        "k": "prim",
+        "kind": "s",
+        "name": "int",
+        "size": 4
+       }
+      ]
+     ]
+    }
    },
    "name": "gpAct4Q3NpcMessages",
    "pointers": [],
@@ -98963,28 +100653,108 @@
    "stars": 0,
    "struct": null,
    "tail": "; // 0x0073E140",
-   "type": "char",
-   "va": "0x0073E140"
+   "type": "D2NPCMessageTableStrc",
+   "va": "0x0073E140",
+   "sourced": true
   },
   {
-   "alias": true,
-   "cname": "gData_0073E5C0",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "?gpAct4Q4NpcMessages@@3PADA",
-   "file": "Source/D2Game/Quests/a4q1.cpp",
-   "fill": 656,
-   "form": "bytes",
-   "fwd": "extern \"C\" struct d2data_0073E5C0_t gData_0073E5C0; // 0x0073E5C0",
-   "head": "extern \"C\" struct d2data_0073E5C0_t gData_0073E5C0 = ",
+   "decorated": null,
+   "file": "Source/D2Game/Quests/a4q3.cpp",
+   "fill": 3,
+   "form": "declared",
+   "fwd": null,
+   "head": "extern D2NPCMessageTableStrc gpAct4Q4NpcMessages[3] = ",
    "name": "gpAct4Q4NpcMessages",
    "pointers": [],
    "region": "data",
-   "size": 592,
+   "size": 588,
    "stars": 0,
-   "struct": "#pragma pack(push, 1)\nstruct d2data_0073E5C0_t\n{\n    unsigned char b0[592];\n};\n#pragma pack(pop)",
-   "tail": "; // 0x0073E5C0\n#pragma comment(linker, \"/alternatename:?gpAct4Q4NpcMessages@@3PADA=_gData_0073E5C0\")",
-   "type": "char",
-   "va": "0x0073E5C0"
+   "struct": null,
+   "tail": "; // 0x0073E5C0",
+   "type": "D2NPCMessageTableStrc",
+   "va": "0x0073E5C0",
+   "model": {
+    "k": "arr",
+    "n": 3,
+    "size": 588,
+    "elem": {
+     "k": "struct",
+     "name": "D2NPCMessageTableStrc",
+     "size": 196,
+     "members": [
+      [
+       "pMessages",
+       0,
+       {
+        "k": "arr",
+        "n": 16,
+        "size": 192,
+        "elem": {
+         "k": "struct",
+         "name": "D2NPCMessageStrc",
+         "size": 12,
+         "members": [
+          [
+           "nNPCNo",
+           0,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ],
+          [
+           "nStringIndex",
+           4,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nPad",
+           6,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nMenu",
+           8,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ]
+         ]
+        }
+       }
+      ],
+      [
+       "nMessages",
+       192,
+       {
+        "k": "prim",
+        "kind": "s",
+        "name": "int",
+        "size": 4
+       }
+      ]
+     ]
+    }
+   },
+   "sourced": true
   },
   {
    "alias": false,
@@ -99239,21 +101009,88 @@
    "cname": null,
    "declared": true,
    "decorated": null,
-   "file": "Source/D2Game/Quests/a3q0.cpp",
-   "fill": 1176,
+   "file": "Source/D2Game/Quests/a3q1.cpp",
+   "fill": 6,
    "form": "declared",
    "fwd": null,
-   "head": "extern char gpAct3Q1NpcMessages[1176] = ",
+   "head": "extern D2NPCMessageTableStrc gpAct3Q1NpcMessages[6] = ",
    "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
     "k": "arr",
-    "n": 1176,
-    "size": 1176
+    "n": 6,
+    "size": 1176,
+    "elem": {
+     "k": "struct",
+     "name": "D2NPCMessageTableStrc",
+     "size": 196,
+     "members": [
+      [
+       "pMessages",
+       0,
+       {
+        "k": "arr",
+        "n": 16,
+        "size": 192,
+        "elem": {
+         "k": "struct",
+         "name": "D2NPCMessageStrc",
+         "size": 12,
+         "members": [
+          [
+           "nNPCNo",
+           0,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ],
+          [
+           "nStringIndex",
+           4,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nPad",
+           6,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nMenu",
+           8,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ]
+         ]
+        }
+       }
+      ],
+      [
+       "nMessages",
+       192,
+       {
+        "k": "prim",
+        "kind": "s",
+        "name": "int",
+        "size": 4
+       }
+      ]
+     ]
+    }
    },
    "name": "gpAct3Q1NpcMessages",
    "pointers": [],
@@ -99262,60 +101099,196 @@
    "stars": 0,
    "struct": null,
    "tail": "; // 0x0073ECF0",
-   "type": "char",
-   "va": "0x0073ECF0"
+   "type": "D2NPCMessageTableStrc",
+   "va": "0x0073ECF0",
+   "sourced": true
   },
   {
    "alias": false,
    "cname": null,
    "declared": true,
    "decorated": null,
-   "file": "Source/D2Game/Quests/a3q0.cpp",
-   "fill": 2552,
+   "file": "Source/D2Game/Quests/a3q2.cpp",
+   "fill": 13,
    "form": "declared",
    "fwd": null,
-   "head": "extern char gpAct3Q2NpcMessages[2552] = ",
+   "head": "extern D2NPCMessageTableStrc gpAct3Q2NpcMessages[13] = ",
    "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
     "k": "arr",
-    "n": 2552,
-    "size": 2552
+    "n": 13,
+    "size": 2548,
+    "elem": {
+     "k": "struct",
+     "name": "D2NPCMessageTableStrc",
+     "size": 196,
+     "members": [
+      [
+       "pMessages",
+       0,
+       {
+        "k": "arr",
+        "n": 16,
+        "size": 192,
+        "elem": {
+         "k": "struct",
+         "name": "D2NPCMessageStrc",
+         "size": 12,
+         "members": [
+          [
+           "nNPCNo",
+           0,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ],
+          [
+           "nStringIndex",
+           4,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nPad",
+           6,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nMenu",
+           8,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ]
+         ]
+        }
+       }
+      ],
+      [
+       "nMessages",
+       192,
+       {
+        "k": "prim",
+        "kind": "s",
+        "name": "int",
+        "size": 4
+       }
+      ]
+     ]
+    }
    },
    "name": "gpAct3Q2NpcMessages",
    "pointers": [],
    "region": "data",
-   "size": 2552,
+   "size": 2548,
    "stars": 0,
    "struct": null,
    "tail": "; // 0x0073F1A0",
-   "type": "char",
-   "va": "0x0073F1A0"
+   "type": "D2NPCMessageTableStrc",
+   "va": "0x0073F1A0",
+   "sourced": true
   },
   {
    "alias": false,
    "cname": null,
    "declared": true,
    "decorated": null,
-   "file": "Source/D2Game/Quests/a3q0.cpp",
-   "fill": 1568,
+   "file": "Source/D2Game/Quests/a3q3.cpp",
+   "fill": 8,
    "form": "declared",
    "fwd": null,
-   "head": "extern char gpAct3Q3NpcMessages[1568] = ",
+   "head": "extern D2NPCMessageTableStrc gpAct3Q3NpcMessages[8] = ",
    "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
     "k": "arr",
-    "n": 1568,
-    "size": 1568
+    "n": 8,
+    "size": 1568,
+    "elem": {
+     "k": "struct",
+     "name": "D2NPCMessageTableStrc",
+     "size": 196,
+     "members": [
+      [
+       "pMessages",
+       0,
+       {
+        "k": "arr",
+        "n": 16,
+        "size": 192,
+        "elem": {
+         "k": "struct",
+         "name": "D2NPCMessageStrc",
+         "size": 12,
+         "members": [
+          [
+           "nNPCNo",
+           0,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ],
+          [
+           "nStringIndex",
+           4,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nPad",
+           6,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nMenu",
+           8,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ]
+         ]
+        }
+       }
+      ],
+      [
+       "nMessages",
+       192,
+       {
+        "k": "prim",
+        "kind": "s",
+        "name": "int",
+        "size": 4
+       }
+      ]
+     ]
+    }
    },
    "name": "gpAct3Q3NpcMessages",
    "pointers": [],
@@ -99324,60 +101297,196 @@
    "stars": 0,
    "struct": null,
    "tail": "; // 0x0073FB98",
-   "type": "char",
-   "va": "0x0073FB98"
+   "type": "D2NPCMessageTableStrc",
+   "va": "0x0073FB98",
+   "sourced": true
   },
   {
    "alias": false,
    "cname": null,
    "declared": true,
    "decorated": null,
-   "file": "Source/D2Game/Quests/a3q0.cpp",
-   "fill": 1768,
+   "file": "Source/D2Game/Quests/a3q4.cpp",
+   "fill": 9,
    "form": "declared",
    "fwd": null,
-   "head": "extern char gpAct3Q4NpcMessages[1768] = ",
+   "head": "extern D2NPCMessageTableStrc gpAct3Q4NpcMessages[9] = ",
    "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
     "k": "arr",
-    "n": 1768,
-    "size": 1768
+    "n": 9,
+    "size": 1764,
+    "elem": {
+     "k": "struct",
+     "name": "D2NPCMessageTableStrc",
+     "size": 196,
+     "members": [
+      [
+       "pMessages",
+       0,
+       {
+        "k": "arr",
+        "n": 16,
+        "size": 192,
+        "elem": {
+         "k": "struct",
+         "name": "D2NPCMessageStrc",
+         "size": 12,
+         "members": [
+          [
+           "nNPCNo",
+           0,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ],
+          [
+           "nStringIndex",
+           4,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nPad",
+           6,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nMenu",
+           8,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ]
+         ]
+        }
+       }
+      ],
+      [
+       "nMessages",
+       192,
+       {
+        "k": "prim",
+        "kind": "s",
+        "name": "int",
+        "size": 4
+       }
+      ]
+     ]
+    }
    },
    "name": "gpAct3Q4NpcMessages",
    "pointers": [],
    "region": "data",
-   "size": 1768,
+   "size": 1764,
    "stars": 0,
    "struct": null,
    "tail": "; // 0x007401D0",
-   "type": "char",
-   "va": "0x007401D0"
+   "type": "D2NPCMessageTableStrc",
+   "va": "0x007401D0",
+   "sourced": true
   },
   {
    "alias": false,
    "cname": null,
    "declared": true,
    "decorated": null,
-   "file": "Source/D2Game/Quests/a3q0.cpp",
-   "fill": 1568,
+   "file": "Source/D2Game/Quests/a3q5.cpp",
+   "fill": 8,
    "form": "declared",
    "fwd": null,
-   "head": "extern char gpAct3Q5NpcMessages[1568] = ",
+   "head": "extern D2NPCMessageTableStrc gpAct3Q5NpcMessages[8] = ",
    "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
     "k": "arr",
-    "n": 1568,
-    "size": 1568
+    "n": 8,
+    "size": 1568,
+    "elem": {
+     "k": "struct",
+     "name": "D2NPCMessageTableStrc",
+     "size": 196,
+     "members": [
+      [
+       "pMessages",
+       0,
+       {
+        "k": "arr",
+        "n": 16,
+        "size": 192,
+        "elem": {
+         "k": "struct",
+         "name": "D2NPCMessageStrc",
+         "size": 12,
+         "members": [
+          [
+           "nNPCNo",
+           0,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ],
+          [
+           "nStringIndex",
+           4,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nPad",
+           6,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nMenu",
+           8,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ]
+         ]
+        }
+       }
+      ],
+      [
+       "nMessages",
+       192,
+       {
+        "k": "prim",
+        "kind": "s",
+        "name": "int",
+        "size": 4
+       }
+      ]
+     ]
+    }
    },
    "name": "gpAct3Q5NpcMessages",
    "pointers": [],
@@ -99386,8 +101495,9 @@
    "stars": 0,
    "struct": null,
    "tail": "; // 0x007408B8",
-   "type": "char",
-   "va": "0x007408B8"
+   "type": "D2NPCMessageTableStrc",
+   "va": "0x007408B8",
+   "sourced": true
   },
   {
    "alias": false,
@@ -99456,21 +101566,88 @@
    "cname": null,
    "declared": true,
    "decorated": null,
-   "file": "Source/D2Game/Quests/a3q0.cpp",
-   "fill": 1568,
+   "file": "Source/D2Game/Quests/a3q6.cpp",
+   "fill": 8,
    "form": "declared",
    "fwd": null,
-   "head": "extern \"C\" char gpAct3Q6NpcMessages[1568] = ",
+   "head": "extern D2NPCMessageTableStrc gpAct3Q6NpcMessages[8] = ",
    "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
     "k": "arr",
-    "n": 1568,
-    "size": 1568
+    "n": 8,
+    "size": 1568,
+    "elem": {
+     "k": "struct",
+     "name": "D2NPCMessageTableStrc",
+     "size": 196,
+     "members": [
+      [
+       "pMessages",
+       0,
+       {
+        "k": "arr",
+        "n": 16,
+        "size": 192,
+        "elem": {
+         "k": "struct",
+         "name": "D2NPCMessageStrc",
+         "size": 12,
+         "members": [
+          [
+           "nNPCNo",
+           0,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ],
+          [
+           "nStringIndex",
+           4,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nPad",
+           6,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nMenu",
+           8,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ]
+         ]
+        }
+       }
+      ],
+      [
+       "nMessages",
+       192,
+       {
+        "k": "prim",
+        "kind": "s",
+        "name": "int",
+        "size": 4
+       }
+      ]
+     ]
+    }
    },
    "name": "gpAct3Q6NpcMessages",
    "pointers": [],
@@ -99479,8 +101656,9 @@
    "stars": 0,
    "struct": null,
    "tail": "; // 0x00740EF8",
-   "type": "char",
-   "va": "0x00740EF8"
+   "type": "D2NPCMessageTableStrc",
+   "va": "0x00740EF8",
+   "sourced": true
   },
   {
    "alias": false,

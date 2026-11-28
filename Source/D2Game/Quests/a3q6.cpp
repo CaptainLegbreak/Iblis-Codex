@@ -139,7 +139,91 @@ bool __fastcall ACT3Q6_SeqCallback(D2QuestDataStrc* pQuestData); // 0x005BCC60
 
 void __fastcall ACT3Q6_Callback13_PlayerStartedGame(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg); // 0x005BCC80
 
-extern "C" char gpAct3Q6NpcMessages[]; // 0x00740EF8
+D2NPCMessageTableStrc gpAct3Q6NpcMessages[8] = { // 0x00740EF8
+    {
+        {
+            { MONSTER_ORMUS, 628, 0, 1 }
+        },
+        1
+    },
+    {
+        {
+            { MONSTER_ALKOR, 629, 0, 2 },
+            { MONSTER_ORMUS, 631, 0, 2 },
+            { MONSTER_MESHIF2, 633, 0, 2 },
+            { MONSTER_ASHEARA, 635, 0, 2 },
+            { MONSTER_HRATLI, 637, 0, 2 },
+            { MONSTER_CAIN3, 639, 0, 2 },
+            { MONSTER_NATALYA, 641, 0, 2 }
+        },
+        7
+    },
+    {
+        {
+            { MONSTER_ALKOR, 630, 0, 2 },
+            { MONSTER_ORMUS, 632, 0, 2 },
+            { MONSTER_MESHIF2, 634, 0, 2 },
+            { MONSTER_HRATLI, 638, 0, 2 },
+            { MONSTER_CAIN3, 640, 0, 2 },
+            { MONSTER_NATALYA, 642, 0, 2 }
+        },
+        6
+    },
+    {
+        {
+            { MONSTER_ALKOR, 643, 0, 2 },
+            { MONSTER_ORMUS, 645, 0, 2 },
+            { MONSTER_MESHIF2, 647, 0, 2 },
+            { MONSTER_ASHEARA, 649, 0, 2 },
+            { MONSTER_HRATLI, 651, 0, 2 },
+            { MONSTER_CAIN3, 653, 0, 2 },
+            { MONSTER_NATALYA, 655, 0, 2 }
+        },
+        7
+    },
+    {
+        {
+            { MONSTER_ALKOR, 644, 0, 2 },
+            { MONSTER_ORMUS, 646, 0, 2 },
+            { MONSTER_MESHIF2, 648, 0, 2 },
+            { MONSTER_ASHEARA, 650, 0, 2 },
+            { MONSTER_HRATLI, 652, 0, 2 },
+            { MONSTER_CAIN3, 654, 0, 2 },
+            { MONSTER_NATALYA, 656, 0, 2 }
+        },
+        7
+    },
+    {
+        {
+            { MONSTER_ALKOR, 657, 0, 1 },
+            { MONSTER_ORMUS, 658, 0, 1 },
+            { MONSTER_MESHIF2, 659, 0, 1 },
+            { MONSTER_ASHEARA, 660, 0, 1 },
+            { MONSTER_HRATLI, 661, 0, 1 },
+            { MONSTER_CAIN3, 662, 0, 1 },
+            { MONSTER_NATALYA, 663, 0, 1 }
+        },
+        7
+    },
+    {
+        {
+            { MONSTER_ALKOR, 657, 0, 2 },
+            { MONSTER_ORMUS, 658, 0, 2 },
+            { MONSTER_MESHIF2, 659, 0, 2 },
+            { MONSTER_ASHEARA, 660, 0, 2 },
+            { MONSTER_HRATLI, 661, 0, 2 },
+            { MONSTER_CAIN3, 662, 0, 2 },
+            { MONSTER_NATALYA, 663, 0, 2 }
+        },
+        7
+    },
+    {
+        {
+            { -1, 0, 0, 2 }
+        },
+        0
+    }
+};
 
 struct D2QuestDataStrc;
 
