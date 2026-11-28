@@ -140,17 +140,13 @@ int __cdecl D2Win_10185_CheckCharMpq()
 }
 
 extern "C" const char gszD2XVideoMpq[]; // 0x006DC788
-extern D2ArchiveHandleStrc* gpD2VideoMPQ; // 0x007D5614
-extern D2ArchiveHandleStrc* gpD2CharMPQ; // 0x007D5610
-extern D2ArchiveHandleStrc* gpD2XTalkMPQ; // 0x007D5618
-extern D2ArchiveHandleStrc* gpD2MusicMPQ; // 0x007D5628
-extern D2ArchiveHandleStrc* gpD2XMusicMPQ; // 0x007D5604
+D2ArchiveHandleStrc* gpD2VideoMPQ; // 0x007D5614
+D2ArchiveHandleStrc* gpD2CharMPQ; // 0x007D5610
+D2ArchiveHandleStrc* gpD2XTalkMPQ; // 0x007D5618
+D2ArchiveHandleStrc* gpD2MusicMPQ; // 0x007D5628
+D2ArchiveHandleStrc* gpD2XMusicMPQ; // 0x007D5604
 typedef int (__cdecl* DiscCallback)();
-extern void* ghXMusicMpq; // 0x007D5604
-extern void* ghCharMpq; // 0x007D5610
-extern void* ghMusicMpq; // 0x007D5628
-extern void* ghXTalkMpq; // 0x007D5618
-extern void* ghXVideoMpq; // 0x007D562C
+D2ArchiveHandleStrc* gpD2XVideoMPQ; // 0x007D562C
 
 // 0x004FAD10
 int __fastcall ARCHIVE_LoadVideoArchives(void* pfShowMessage, void* hFile, int bExpansion)
@@ -277,22 +273,22 @@ void __cdecl ARCHIVE_FreeArchives()
 // 0x004FAEC0
 int __fastcall ARCHIVE_LoadExpansionArchives(DiscCallback play,DiscCallback expansion,void* file,D2ConfigStrc* config) {
     if (FOG_UseDirect()) { play=0; expansion=0; }
-    ghXVideoMpq=0;
+    gpD2XVideoMPQ=0;
     int bOk;
 // build: symbol ?FOG_IsExpansion@* 0x00408F20
     if (!(FOG_IsExpansion() && (!config || config->pfnAllowExpansion()))) {
-        ghCharMpq=ARCHIVE_LoadMPQFile("d2char.mpq",file,play,1000);
-        ghMusicMpq=ARCHIVE_LoadMPQFile("d2music.mpq",file,play,1000);
-        ghXMusicMpq=0;
-        ghXTalkMpq=0;
-        bOk = ghCharMpq && ghMusicMpq;
+        gpD2CharMPQ=ARCHIVE_LoadMPQFile("d2char.mpq",file,play,1000);
+        gpD2MusicMPQ=ARCHIVE_LoadMPQFile("d2music.mpq",file,play,1000);
+        gpD2XMusicMPQ=0;
+        gpD2XTalkMPQ=0;
+        bOk = gpD2CharMPQ && gpD2MusicMPQ;
     } else {
-        ghCharMpq=ARCHIVE_LoadMPQFile("d2char.mpq",0,play,1000);
-        ghMusicMpq=ARCHIVE_LoadMPQFile("d2music.mpq",0,play,1000);
-        ghXMusicMpq=ARCHIVE_LoadMPQFile("d2Xmusic.mpq",file,expansion,3000);
-        ghXTalkMpq=ARCHIVE_LoadMPQFile("d2Xtalk.mpq",file,expansion,3000);
-        ghXVideoMpq=ARCHIVE_LoadMPQFile("d2Xvideo.mpq",file,expansion,3000);
-        bOk = ghCharMpq && ghMusicMpq && ghXMusicMpq && ghXTalkMpq && ghXVideoMpq;
+        gpD2CharMPQ=ARCHIVE_LoadMPQFile("d2char.mpq",0,play,1000);
+        gpD2MusicMPQ=ARCHIVE_LoadMPQFile("d2music.mpq",0,play,1000);
+        gpD2XMusicMPQ=ARCHIVE_LoadMPQFile("d2Xmusic.mpq",file,expansion,3000);
+        gpD2XTalkMPQ=ARCHIVE_LoadMPQFile("d2Xtalk.mpq",file,expansion,3000);
+        gpD2XVideoMPQ=ARCHIVE_LoadMPQFile("d2Xvideo.mpq",file,expansion,3000);
+        bOk = gpD2CharMPQ && gpD2MusicMPQ && gpD2XMusicMPQ && gpD2XTalkMPQ && gpD2XVideoMPQ;
     }
     if (!bOk) { ARCHIVE_UnloadExpansionArchives(); return 0; }
     return 1;
