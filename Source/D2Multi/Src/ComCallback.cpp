@@ -2520,7 +2520,7 @@ static inline void* COMCALLBACK_AddEntry(const char* szName, const unsigned char
 // 0x00449330
 int __fastcall CHATDLG_OnShowUser(int nFlags, int nUnused, const char* szName, const unsigned char* pStat)
 {
-    COMCALLBACK_AddChannelUser(szName, pStat, nFlags);
+    COMCALLBACK_AddEntry(szName, pStat, nFlags);
     return 1;
 }
 
@@ -2736,11 +2736,6 @@ int __fastcall COMCALLBACK_IsValidKeyText(const char* szKey)
         }
     }
     return 1;
-}
-
-void* __fastcall sub_M109_Emit_00449320(const char* szName, const unsigned char* pStat)
-{
-    return COMCALLBACK_AddEntry(szName, pStat, 7);
 }
 
 extern "C" char gData_0070CD94[]; // 0x0070CD94
