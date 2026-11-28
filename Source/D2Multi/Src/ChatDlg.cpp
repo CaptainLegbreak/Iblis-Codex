@@ -4762,7 +4762,7 @@ static void CHATDLG_ShowGameInfo(int nIndex)
     }
 }
 
-int __stdcall sub_004450D0_OnGameListEvent(SMSGHANDLER_PARAMS* pMsg)
+static int __stdcall sub_004450D0_OnGameListEvent(SMSGHANDLER_PARAMS* pMsg)
 {
 // build: symbol ?gpGameList@* 0x00798BC0
     const int nSelection = sub_004FB990_GetSelection(gpGameList);

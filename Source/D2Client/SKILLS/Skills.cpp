@@ -315,10 +315,7 @@ D2UnitStrc* __fastcall SKILLS_ScanFindUnit(D2UnitStrc* pUnit, int nX, int nY, in
 
 
 
-bool R0052E0F0::sub_0052E0F0_IsOpen()
-{
-    return m_pFile != 0;
-}
+
 
 bool R00601DC0::sub_00601DC0_IsOpen()
 {
@@ -365,50 +362,23 @@ void __fastcall SKILLS_ClearUnitActionState(D2PacketUnitRecordStrc* pPacket)
     }
 }
 
-int __stdcall OBJECTS_SpawnNothing(int nArg)
-{
-    return 1;
-}
+int __stdcall OBJECTS_SpawnNothing(int nArg); // 0x00551FF0
 
-int __stdcall SKILLS_Return1(int nArg)
-{
-    return 1;
-}
+int __stdcall SKILLS_Return1(int nArg); // 0x00643880
 
-int __stdcall sub_00646260_AlwaysOne(int nArg)
-{
-    return 1;
-}
+int __stdcall sub_00646260_AlwaysOne(int nArg); // 0x00646260
 
-int __stdcall sub_00646270_AlwaysOne(int nArg)
-{
-    return 1;
-}
+int __stdcall sub_00646270_AlwaysOne(int nArg); // 0x00646270
 
-int __fastcall SKILLS_GetMinimum(int nA, int nB, int nUnused1, int nUnused2)
-{
-    return nA < nB ? nA : nB;
-}
+int __fastcall SKILLS_GetMinimum(int nA, int nB, int nUnused1, int nUnused2); // 0x006436E0
 
-int __fastcall MISSILE_GetMinimum(int nA, int nB, int nUnused1, int nUnused2)
-{
-    return nA < nB ? nA : nB;
-}
+int __fastcall MISSILE_GetMinimum(int nA, int nB, int nUnused1, int nUnused2); // 0x0064B700
 
-int __fastcall SKILLS_GetMaximum(int nA, int nB, int nUnused1, int nUnused2)
-{
-    return nA > nB ? nA : nB;
-}
+int __fastcall SKILLS_GetMaximum(int nA, int nB, int nUnused1, int nUnused2); // 0x006436F0
 
-int __fastcall MISSILE_GetMaximum(int nA, int nB, int nUnused1, int nUnused2)
-{
-    return nA > nB ? nA : nB;
-}
+int __fastcall MISSILE_GetMaximum(int nA, int nB, int nUnused1, int nUnused2); // 0x0064B710
 
-int __stdcall sub_00648390_AlwaysZero(int nUnused1, int nUnused2)
-{
-    return 0;
-}
+int __stdcall sub_00648390_AlwaysZero(int nUnused1, int nUnused2); // 0x00648390
 
 // 0x004C51D0
 int __cdecl sub_004C51D0_GetStatesTxtRecordCount()
@@ -1515,7 +1485,7 @@ int __fastcall SKILLS_CallStartSkill(D2UnitStrc* pUnit, int nSkillId, int nSkill
 }
 
 // build: symbol ?ITEM_GetAdjacentPosition@* 0x004C51E0
-void __fastcall ITEM_GetAdjacentPosition(D2UnitStrc* pUnit, int* pX, int* pY)
+static void __fastcall ITEM_GetAdjacentPosition(D2UnitStrc* pUnit, int* pX, int* pY)
 {
     const int nDirection = UNITS_GetDirection(pUnit) >> 3;
     int aOffsetX[8] = { 0, -1, -2, -1, 0, 1, 2, 1 };

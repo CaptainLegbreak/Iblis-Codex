@@ -961,26 +961,7 @@ void __cdecl STRTABLE_InitUnitSuffixes()
     }
 }
 
-Unicode* __fastcall Unicode::strncat(Unicode* dest, const Unicode* src, int count)
-{
-    Unicode* pEnd = dest;
-    while (pEnd->wChar)
-    {
-        ++pEnd;
-    }
 
-    while (count--)
-    {
-        if (!src->wChar)
-        {
-            break;
-        }
-        *pEnd++ = *src++;
-    }
-
-    pEnd->wChar = 0;
-    return dest;
-}
 
 // 0x00525920
 static D2TblHeaderStrc* STRTABLE_LoadTblFile(const char* szPath)
