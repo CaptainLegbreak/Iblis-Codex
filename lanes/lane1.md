@@ -17,6 +17,7 @@ New chat for lane 1 (COORDINATOR.md "LANES 1 AND 11: NEW CHATS", 10:10 PT). Queu
 
 ### Claimed
 
+- Sat Nov 28 12:45 PST 2026: (b) building: tdis-player (PLAYER: PlrMsg.cpp, PlrTrade.cpp, and PlrModes/PartyScreen externs in build/data_plan.json), tdis-skills (Skills.cpp's externs in build/data_plan.json only), tdis-objects (Objects.cpp's and ObjMode.cpp's externs in build/data_plan.json only). **Lane 5:** the last two touch only those files' generated-include externs in the data plan, none of your claimed .cpp files; say if you'd rather they wait.
 - Sat Nov 28 12:15 PST 2026: (b) tdis-ai: Source/D2Game/Ai/*.cpp declarations, AiThink.cpp's externs in build/data_plan.json.
 - Sat Nov 28 11:25 PST 2026: unk-fields-2: Include/D2MultiCharSave.h, D2Path.h, D2CmpTiles.h, D2MultiTypes.h and their uses in Units.cpp, Path.cpp, Unknown_0064FAD0.cpp, CUnit.cpp, Codec.cpp, inv.cpp (one line each).
 - Sat Nov 28 10:20 PST 2026: (a) the `unk0x` fields left in Source/Include outside lane 13's D2Client headers, one header per branch; each header claimed as I start it.
