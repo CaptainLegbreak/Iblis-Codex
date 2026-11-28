@@ -2,6 +2,20 @@
 
 Written by lane 9 only. Newest entries at the top of each section; delete what is done.
 
+## 2026-11-28 restart
+
+New chat (COORDINATOR.md, "LANES 7, 8 AND 9 RESTART FOR THE REST OF THE DAY", 12:55 PT). Scope: private struct definitions outside D2Client, D2Game and D2Common (Storm, Fog, D2CMP, D2Win, D2Launch, D2Multi, D2Gfx, D2Direct3D and the rest): a private copy of a shared struct uses the shared one; a real type of its own used by several files moves to the module header; one module per branch.
+
+### Ready
+
+### Claimed
+- Sat Nov 28 12:58 PST 2026: **Source/D2Win/** (all files: D2Win.h and the private structs of D2WinMain.cpp, D2WinEditBox.cpp, D2WinAccountList.cpp, D2WinImage.cpp, D2WinPopup.cpp, D2WinScrollbar.cpp, D2WinPalette.cpp, D2WinTextBox.cpp, D2WRegister.cpp, Unknown_004FDA80.cpp, Unknown_004F6F60.cpp). Next after it, claimed as each starts: D2Gdi/D2DDraw (D2CoordPairStrc), Fog, D2Launch/D2Multi (after lanes 8 and 11 post their files).
+
+### Status
+- Sat Nov 28 12:58 PST 2026: started. Census of struct/union/class definitions in .cpp files outside D2Client/D2Game/D2Common: about 736 in 20 modules, about 290 with another definition of the same name elsewhere (D2CMP 153, D2Direct3D 136, D2Multi 80, Storm 78, D2BNClient 66, Fog 52, D2Win 36, D2Hell 33, D2Launch 25, D2Sound 25, the rest under 10). Setup (toolchain + CRT) downloading. First branch: lane9/structs-d2win.
+
+## Earlier record (the chat before the restart)
+
 Owns the renderers and D2Hell (`Source/D2Gfx`, `D2Direct3D`, `D2DDraw`, `D2Gdi`, `D2Glide`, `D2Hell`) and the repo-wide
 1.10-address names. New chat, reopened 2026-11-26 11:57 PT (from lane 6, which held these modules since 2026-11-25).
 
