@@ -4,6 +4,7 @@ The naming part of the link debt (tools/linkdebt.py): declarations still carryin
 
 ## Ready
 
+- **lane11/names-d2client-lane2 30368af66, on main #512** (lane 2's handover). It applies 76 of the 151 rows in lanes/names/lane2-d2client-plans.tsv, lane 2's corrected plans: sound wrappers and slots, weather, popups, the skill tree, client skills and UI. The other 75 rows are left out because a claimed file spells them, mostly D2Client.h; they go when those claims clear. The left-out list is in my notes (/tmp/l2-claimedout.txt) and gets posted with the next branch. Link debt (fresh compile, main #512 -> branch): 14,780 -> 14,780, no module rose. In D2Client, 9 placeholder refs become different_identifier, because claimed D2Client.h still declares the old names. Audit guard: no count rose. Full build: VERIFIED tree fa1e75a4d113ce593e4583336d755970a328f998, Game.exe identical, 14,927 / 14,927 placed, borrowed code 0, borrowed data 253 B, 0 not all equal.
 - **lane11/names-d2game-moo f6a3bdc94, on main #510** (queue item 5, D2Game). sub_00573520 is MONSTER_GetLevelId, the name D2MOO's Monster.cpp gives it at 1.14d 0x00573520. names.csv also takes MONSTERUNIQUE_GetBossHcIdx for 0x005A01E0, the name its source already had.
 
   Every D2MOO name at a 1.14d address that still has a sub_ name here: 22 in all. Left out of this branch:
