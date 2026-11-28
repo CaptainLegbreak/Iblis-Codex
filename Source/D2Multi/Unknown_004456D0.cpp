@@ -27,8 +27,8 @@ extern "C" size_t __cdecl strlen(const char* szString);
 int __fastcall CHATDLG_SetupLogin(D2LaunchLoginStrc* pLogin, const char* szText0x37); // 0x0043FE40
 void __fastcall CHATDLG_ShowTimedMessage(const Unicode* pText, D2LaunchCallback pfnDone); // 0x004401C0
 int __stdcall CHATDLG_CheckStartAdvResult(int nUnused); // 0x00443840
-void __stdcall sub_004FA590_RunLoop(D2LaunchCallback pfnCallback); // 0x004FA590
-const Unicode* __fastcall sub_004FDD90_GetEditText(D2WinControlStrc* pControl); // 0x004FDD90
+void __stdcall D2Win_RunMessageLoop(D2LaunchCallback pfnCallback); // 0x004FA590
+const Unicode* __fastcall D2Win_10077_EDITBOX_GetText(D2WinControlStrc* pControl); // 0x004FDD90
 extern "C" const char gszMaxPlayer[]; // 0x006D57C0
 extern "C" const char gszLvlRest[]; // 0x006D57CC
 extern "C" const char gszDiffLevel[]; // 0x006D57DC
@@ -37,7 +37,7 @@ extern D2ConfigStrc* gpCharInfo; // 0x0077BBD8
 extern D2WinControlStrc* gpCreateName; // 0x00798C2C
 extern D2WinControlStrc* gpCreatePassword; // 0x00798C30
 extern D2WinControlStrc* gpCreateDesc; // 0x00798C34
-extern D2WinControlStrc* gpEditBox_00798C3C; // 0x00798C3C
+extern D2WinControlStrc* gpLevelDiffEdit; // 0x00798C3C
 extern D2WinControlStrc* gpLevelDiffCheck; // 0x00798C40
 extern int gfCreateGameCancelled; // 0x00798CC4
 extern int gnDiffSelect; // 0x00798CD0
@@ -56,23 +56,23 @@ int __stdcall sub_004456D0_SubmitCreateGame(int nArg)
     if (!sub_004F9710_TestFlag(gpCreateButton))
         return 0;
 
-    pName = sub_004FDD90_GetEditText(gpCreateName);
+    pName = D2Win_10077_EDITBOX_GetText(gpCreateName);
     if (pName)
     {
         UNICODE_ToAscii(szName, pName, 0xFF);
         if (strlen(szName) < 1)
             return 0;
 
-        pPassword = sub_004FDD90_GetEditText(gpCreatePassword);
-        pDesc = sub_004FDD90_GetEditText(gpCreateDesc);
+        pPassword = D2Win_10077_EDITBOX_GetText(gpCreatePassword);
+        pDesc = D2Win_10077_EDITBOX_GetText(gpCreateDesc);
 // build: symbol ?MCPCONNECT_QueryAddress@* 0x00449B30
         if (MCPCONNECT_QueryAddress())
         {
-            const Unicode* pMaxPlayers = sub_004FDD90_GetEditText(gpMaxPlayerControl);
+            const Unicode* pMaxPlayers = D2Win_10077_EDITBOX_GetText(gpMaxPlayerControl);
             tLogin.nValue0x44 = 1;
             if (sub_00500960_IsPressed(gpLevelDiffCheck))
             {
-                const Unicode* pLevel = sub_004FDD90_GetEditText(gpEditBox_00798C3C);
+                const Unicode* pLevel = D2Win_10077_EDITBOX_GetText(gpLevelDiffEdit);
                 UNICODE_ToAscii(szNumber, pLevel, 3);
                 tLogin.nValue0x45 = atoi(szNumber);
             }
@@ -120,7 +120,7 @@ int __stdcall sub_004456D0_SubmitCreateGame(int nArg)
 
             gpLaunchFuncs->pfnRefreshGame(tLogin.szText0x00, tLogin.szText0x10, szDesc, nFlags);
             CHATDLG_ShowTimedMessage(D2LANG_GetStringFromTblIndex(0x147B), 0);
-            sub_004FA590_RunLoop(CHATDLG_CheckStartAdvResult);
+            D2Win_RunMessageLoop(CHATDLG_CheckStartAdvResult);
 // build: symbol ?CHATDLG_DestroyPopupControls@* 0x0043EA20
             CHATDLG_DestroyPopupControls();
 
@@ -135,7 +135,7 @@ int __stdcall sub_004456D0_SubmitCreateGame(int nArg)
         else
         {
             char szValue[5];
-            const Unicode* pValue = sub_004FDD90_GetEditText(gpMaxPlayerControl);
+            const Unicode* pValue = D2Win_10077_EDITBOX_GetText(gpMaxPlayerControl);
             UNICODE_ToUtf8(szValue, pValue, 5);
             SRegSaveValue("Diablo II", "MAX_PLAYER", 0, atoi(szValue));
             SRegSaveValue("Diablo II", "DIFF_LEVEL", 0, gnDiffSelect);
@@ -145,7 +145,7 @@ int __stdcall sub_004456D0_SubmitCreateGame(int nArg)
             }
             else
             {
-                pValue = sub_004FDD90_GetEditText(gpEditBox_00798C3C);
+                pValue = D2Win_10077_EDITBOX_GetText(gpLevelDiffEdit);
                 UNICODE_ToUtf8(szValue, pValue, 5);
                 SRegSaveValue("Diablo II", "LVL_REST", 0, atoi(szValue));
             }
@@ -161,7 +161,7 @@ int __stdcall sub_004456D0_SubmitCreateGame(int nArg)
 
         gfCreateGameCancelled = 0;
         CHATDLG_ShowTimedMessage(D2LANG_GetStringFromTblIndex(0x147B), CHATDLG_SetCancel);
-        sub_004FA590_RunLoop(CHATDLG_PollMcp);
+        D2Win_RunMessageLoop(CHATDLG_PollMcp);
         CHATDLG_DestroyPopupControls();
         if (gfCreateGameCancelled)
 // build: symbol ?CHARSEL_CancelGameCreate@* 0x0043F850

@@ -40,7 +40,7 @@ extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize
 
 void __stdcall FOG_Encode14BitsToString(unsigned char* pStream, unsigned short nValue); // 0x006BBF40
 
-extern const char gszDefaultSaveName_0070CCC8[]; // 0x0070CCC8
+extern const char gtCharSaveId[]; // 0x0070CCC8
 
 unsigned int __stdcall FOG_ComputeChecksum(const unsigned char* pData, unsigned int nSize); // 0x00411130
 extern "C" const char gszSaveFormat_006D4230[]; // 0x006D4230
@@ -109,7 +109,7 @@ int __fastcall sub_0043C8A0_ReadSaveSummary(const char* szName, unsigned char* p
         if (!pComponents[0])
         {
             for (int i = 0; i < 11; ++i)
-                *pOut++ = gszDefaultSaveName_0070CCC8[i];
+                *pOut++ = gtCharSaveId[i];
         }
         else
         {
