@@ -477,7 +477,7 @@ static int SKILLDESC_AddTextPair(Unicode* wszText, unsigned short nString1, unsi
 static int __stdcall SKILLDESC_AddValueAfterText(Unicode* wszText, unsigned short nStringBefore, unsigned short nStringAfter, int bPlus, int bPercent, int nValue); // 0x004ECB80
 static int __stdcall SKILLDESC_AddFormattedText(Unicode* wszText, int nValue, unsigned short nString); // 0x004ECC80
 static int SKILLDESC_AddNextLevelParam(int nSkillId, int nSkillLevel, Unicode* wszText); // 0x004ED0D0
-static int __stdcall SKILLDESC_AddSeconds(int nFrames, unsigned short nString, int bPlus, Unicode* wszText); // 0x004EDB30
+static int __stdcall SKILLDESC_AddSeconds(Unicode* wszText, int nFrames, unsigned short nString, int bPlus); // 0x004EDB30
 static int SKILLDESC_AddSecondsPlus(unsigned short nString, int nFrames, Unicode* wszText); // 0x004EDC30
 static int __stdcall SKILLDESC_AddElemDuration(Unicode* wszText, D2SkillsTxt* pSkillsTxt, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel); // 0x004EDC40
 int __fastcall SKILLDESC_CltDoLobMissile(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel); // 0x004EFDF0
@@ -4613,31 +4613,16 @@ static inline int SkillParam_0D0(int nSkillId, int nLevel)
     return pSkillsTxt->dwParam[0] + (nLevel - 1) * pSkillsTxt->dwParam[1];
 }
 
+// 0x004EDCA0
 static int __stdcall sub_004EDCA0_AddElemDamageOverTime(D2UnitStrc* pUnit, Unicode* wszText, D2SkillsTxt* pSkillsTxt, int nSkillId, int nSkillLevel)
 {
     const int nLength = SKILLS_GetElementalLength(pUnit, nSkillId, nSkillLevel, 0);
-    const int nMin = SKILLS_GetMinElemDamage(pUnit, nSkillId, nSkillLevel, 1) * nLength >> 8;
-    const int nMax = SKILLS_GetMaxElemDamage(pUnit, nSkillId, nSkillLevel, 1) * nLength >> 8;
-    SKILLDESC_AddSeconds(nLength, 0x2B0E, 0, wszText);
-    const int nElemType = pSkillsTxt->nEType;
-    Unicode wszNumber[32];
-    char szNumber[32];
-    const unsigned short nString = sub_004E6F60_GetElemDamageText(nElemType);
-    if (nString)
-    {
-        if (IsSingleValue(nMin, nMax))
-        {
-            wsprintfA(szNumber, gszFormatD, nMin);
-        }
-        else
-        {
-            wsprintfA(szNumber, gszFmtRange, nMin, nMax);
-        }
-        sub_00526320_ToUnicode(wszNumber, szNumber, 32);
-        sub_00526700(wszText, D2LANG_GetStringFromTblIndex(nString));
-        sub_00526700(wszText, wszNumber);
-        sub_00526700(wszText, D2LANG_GetStringFromTblIndex(0xF9E));
-    }
+    int nMin = SKILLS_GetMinElemDamage(pUnit, nSkillId, nSkillLevel, 1);
+    int nMax = SKILLS_GetMaxElemDamage(pUnit, nSkillId, nSkillLevel, 1);
+    nMin = nMin * nLength >> 8;
+    nMax = nMax * nLength >> 8;
+    SKILLDESC_AddSeconds(wszText, nLength, 0x2B0E, 0);
+    SKILLDESC_AddElemRange(wszText, nMin, 0, nMax, pSkillsTxt->nEType);
     return 1;
 }
 
@@ -5329,7 +5314,7 @@ static int SKILLDESC_AddNextLevelParam(int nSkillId, int nSkillLevel, Unicode* w
 
 
 // 0x004EDB30
-static int __stdcall SKILLDESC_AddSeconds(int nFrames, unsigned short nString, int bPlus, Unicode* wszText)
+static int __stdcall SKILLDESC_AddSeconds(Unicode* wszText, int nFrames, unsigned short nString, int bPlus)
 {
     Unicode wszNumber[32];
     const int nSeconds = nFrames / 25;
@@ -5359,7 +5344,7 @@ static int __stdcall SKILLDESC_AddSeconds(int nFrames, unsigned short nString, i
 // 0x004EDC30
 static int SKILLDESC_AddSecondsPlus(unsigned short nString, int nFrames, Unicode* wszText)
 {
-    return SKILLDESC_AddSeconds(nFrames, nString, 1, wszText);
+    return SKILLDESC_AddSeconds(wszText, nFrames, nString, 1);
 }
 
 
@@ -5382,7 +5367,7 @@ static int __stdcall SKILLDESC_AddElemDuration(Unicode* wszText, D2SkillsTxt* pS
             return 0;
         }
 
-        return SKILLDESC_AddSeconds(nLength, nString, 0, wszText);
+        return SKILLDESC_AddSeconds(wszText, nLength, nString, 0);
     }
 
     return 0;
@@ -5995,7 +5980,7 @@ int __fastcall SKILLDESC_AddSkillLine(D2UnitStrc* pUnit, Unicode* wszText, D2Ski
 
     case 12:
         AppendString(wszText, nStringB);
-        SKILLDESC_AddSeconds(nCalcA, nStringA, 0, wszText);
+        SKILLDESC_AddSeconds(wszText, nCalcA, nStringA, 0);
         break;
 
     case 13:
@@ -6067,7 +6052,7 @@ int __fastcall SKILLDESC_AddSkillLine(D2UnitStrc* pUnit, Unicode* wszText, D2Ski
             return 0;
         }
         nFrames = pMissilesTxt->wLevRange * nSkillLevel + pMissilesTxt->wRange;
-        SKILLDESC_AddSeconds(nFrames, nStringA, 0, wszText);
+        SKILLDESC_AddSeconds(wszText, nFrames, nStringA, 0);
         break;
 
     case 24:
@@ -6142,14 +6127,14 @@ int __fastcall SKILLDESC_AddSkillLine(D2UnitStrc* pUnit, Unicode* wszText, D2Ski
             return 0;
         }
         nFrames = pMissilesTxt->wLevRange * nSkillLevel + pMissilesTxt->wRange;
-        SKILLDESC_AddSeconds(nFrames, nStringA, 0, wszText);
+        SKILLDESC_AddSeconds(wszText, nFrames, nStringA, 0);
         break;
 
     case 31:
     {
         D2DifficultyLevelsTxt* pDifficultyLevelsTxt = DATATBLS_GetDifficultyLevelsTxtRecord(GAME_GetDifficulty());
         const int nDivisor = pDifficultyLevelsTxt->dwAiCurseDivisor;
-        SKILLDESC_AddSeconds(nDivisor > 0 ? nCalcA / nDivisor : nCalcA, nStringA, 0, wszText);
+        SKILLDESC_AddSeconds(wszText, nDivisor > 0 ? nCalcA / nDivisor : nCalcA, nStringA, 0);
         break;
     }
 
@@ -6302,7 +6287,7 @@ int __fastcall SKILLDESC_AddSkillLine(D2UnitStrc* pUnit, Unicode* wszText, D2Ski
         break;
 
     case 57:
-        SKILLDESC_AddSeconds(nCalcA, nStringA, 1, wszText);
+        SKILLDESC_AddSeconds(wszText, nCalcA, nStringA, 1);
         break;
 
     case 58:
