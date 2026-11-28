@@ -1534,10 +1534,7 @@ void __fastcall SCMD_HandleGameQuestInfo(const unsigned char* pPacket)
     NPCMENU_CopyQuestBuffer(pPacket + 1);
 }
 
-void __fastcall OBJMODE_HandleQuestObjectEvent(D2GameStrc* pGame, D2UnitStrc* pObject)
-{
-    QUESTS_ObjectEvents(pGame, pObject);
-}
+void __fastcall OBJMODE_HandleQuestObjectEvent(D2GameStrc* pGame, D2UnitStrc* pObject); // 0x00581A10
 
 // 0x0045D3B0
 static void SCMD_RefreshUnitItems(D2UnitStrc* pUnit)
@@ -2760,7 +2757,7 @@ void __fastcall SCMD_HandleAssignSkills(const D2GSPacketSrv94* pPacket)
 }
 
 // build: symbol ?ERRORMANAGER_GetBitWidth@* 0x00409000
-int __fastcall ERRORMANAGER_GetBitWidth(unsigned int nValue)
+static int __fastcall ERRORMANAGER_GetBitWidth(unsigned int nValue)
 {
     if (!nValue)
     {

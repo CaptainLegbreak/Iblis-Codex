@@ -1319,10 +1319,7 @@ static void __stdcall DRLGPRESET_InitPopsLocations(D2DrlgMapStrc* pDrlgMap, int 
     }
 }
 
-D2Storm4167B0Strc::~D2Storm4167B0Strc()
-{
-    tLink.Unlink();
-}
+
 
 // 0x00666EB0
 char* __fastcall DRLGPRESET_GetLinkRawNext(D2StormLinkStrc* pLink)
@@ -1336,10 +1333,7 @@ int __fastcall DRLGPRESET_SetPickedFileInDrlgMap(D2DrlgMapStrc* pDrlgMap, int nP
     return pDrlgMap->nPickedFile = nPickedFile;
 }
 
-D2Storm4168F0Strc::~D2Storm4168F0Strc()
-{
-    tLink.Unlink();
-}
+
 
 static inline unsigned int SEED_RollRandomNumber(D2SeedStrc* pSeed)
 {

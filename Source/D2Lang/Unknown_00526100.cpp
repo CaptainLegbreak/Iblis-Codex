@@ -124,11 +124,7 @@ int __fastcall sub_005262A0_Utf8CountChars(const char* pSrc, int nCount)
     return n;
 }
 
-int __fastcall sub_005262F0_UnicodeCharUtf8Length(const Unicode* pChar)
-{
-    char szBuffer[8];
-    return sub_00526190_UnicodeCharToUtf8(szBuffer, *pChar);
-}
+int __fastcall sub_005262F0_UnicodeCharUtf8Length(const Unicode* pChar); // 0x005262F0
 
 
 // 0x00526320
