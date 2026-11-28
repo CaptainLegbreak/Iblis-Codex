@@ -20,6 +20,7 @@
 #include "D2CommonApi2.h"
 #include "D2CommonApi3.h"
 #include "D2WinApi2.h"
+#include "D2MonTypeTxt.h"
 
 #define UNIT_ITEM 4
 
@@ -42,8 +43,6 @@ union D2SeedStrc;
 struct D2MonsterDataStrc;
 
 struct D2SoundEnvironTxtStrc;
-
-struct D2MonTypeTxt;
 
 struct D2ItemStatCostTxt;
 
@@ -160,11 +159,6 @@ void __fastcall SOUNDINST_ArmHint(int nKey, int nGroup, int nOffset, unsigned in
 void __fastcall SOUNDINST_StopSound(int nHandle); // 0x004BA840
 
 extern "C" int __fastcall SKILLDESC_RandomInRange(int nMin, int nMax); // 0x004E4100
-
-struct D2MonTypeTxt
-{
-    int unk0x00[3];
-};
 
 
 extern const int gaSetMaskToBonusMappingTable[0x40]; // 0x006DBD90

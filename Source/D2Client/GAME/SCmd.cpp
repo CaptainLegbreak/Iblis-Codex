@@ -842,19 +842,6 @@ void __cdecl exit(int nCode); // 0x00681E09
 
 
 
-struct D2ChatMessageStrc
-{
-    unsigned char nHeader;
-    unsigned char nType;
-    unsigned char f_2;
-    unsigned char nUnitType;
-    int nUnitId;
-    unsigned char nColor;
-    unsigned char nSubType;
-    char szName[0x10];
-    char szText[0x100];
-};
-
 
 
 #pragma pack(push, 1)
@@ -2287,18 +2274,18 @@ void __fastcall SCMD_HandleUnitCastAtPosition(D2UnitStrc* pUnit, const D2GSPacke
 // 0x0045DFC0
 void __fastcall SCMD_HandleChatMessage(const D2GSPacketSrv26* pPacket)
 {
-    D2ChatMessageStrc tMessage;
+    D2GSPacketSrv26 tMessage;
     const char* szName = pPacket->szName;
     tMessage.nHeader = pPacket->nHeader;
-    tMessage.nType = pPacket->nMessageType;
-    tMessage.f_2 = pPacket->nLang;
+    tMessage.nMessageType = pPacket->nMessageType;
+    tMessage.nLang = pPacket->nLang;
     tMessage.nUnitType = pPacket->nUnitType;
-    tMessage.nUnitId = pPacket->dwUnitGUID;
-    tMessage.nColor = pPacket->nMessageColor;
-    tMessage.nSubType = pPacket->nNameColor;
+    tMessage.dwUnitGUID = pPacket->dwUnitGUID;
+    tMessage.nMessageColor = pPacket->nMessageColor;
+    tMessage.nNameColor = pPacket->nNameColor;
     SStrCopy(tMessage.szName, szName, 0x10);
     szName += SStrLen(szName) + 1;
-    SStrCopy(tMessage.szText, szName, 0x100);
+    SStrCopy(tMessage.szMessage, szName, 0x100);
     TEXT_HandleChatPacket(&tMessage);
 }
 

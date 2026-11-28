@@ -29,6 +29,7 @@
 #include "StormApi2.h"
 #include "D2WinApi2.h"
 #include "D2WardenRC4.h"
+#include "D2ClientTextBox.h"
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
 
@@ -45,8 +46,6 @@ struct D2MsgHandlerEntryStrc;
 struct Unicode;
 
 struct D2RectStrc;
-
-struct D2TextBoxStrc;
 
 struct D2WaypointMenuEntryStrc;
 
@@ -83,13 +82,6 @@ extern "C" const char gszEmptyAssertText; // 0x006CC837
 
 
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
-
-struct D2TextBoxStrc
-{
-    char unk0x00[0x16];
-    char nScroll[4];
-    char unk0x1A[0x12];
-};
 
 
 typedef int (__fastcall* AREASCANFN)(void* pArg, D2UnitStrc* pUnit);
@@ -999,7 +991,7 @@ void __fastcall WARDENCLIENT_OpenTextPanel(unsigned short nStringId, int bSide, 
     D2_ASSERT(gpTextBox, 0x1063);
     D2Win_10127_SetFont(nOldFont);
 
-    *(int*)gpTextBox->nScroll = 0;
+    gpTextBox->nScroll = 0;
     gnTextActive = 1;
     gtTextState.bTextPanelOpen = 1;
     if (!gbTextHandlersRegistered)
