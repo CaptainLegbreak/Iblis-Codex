@@ -8,6 +8,15 @@ first; the extra definitions of duplicated globals removed. Branches lane12/<top
 it is on main; from #473, based on main.
 
 ## Ready
+- Sat Nov 28 10:30 PST 2026: **lane12/types-7** (467a886b3, on localcopy-3; take localcopy-3 first or this one alone, it contains it): queue
+  item 3, type_disagreement. tools12/batchagree.py: per unit, its own declarations of the addresses it disagrees on take
+  the definition's prototype (a function-pointer typedef the unit lacks written out), all at once, halved until every
+  kept change leaves the unit equal; headers untouched, lanes 2-5's scopes left alone. 48 files, one declaration line
+  each, plus by hand ARCHIVE_LoadMPQFile (D2Lang), DUNGEON_AllocAct's callback typedefs (D2Game Level.cpp, they were
+  __fastcall, the definition's are __stdcall), BNDOWNLOAD_HandleReportVersion (D2BNClient). Full build equal,
+  VERIFIED tree dff218b1263d97c8d765830259b1b28958b937f0. linkdebt vs localcopy-3: 14,689 -> 14,441
+  (type_disagreement 3,874 -> 3,626; D2Game -68, D2BNClient -50, D2Client -43, D2Common -36, D2Direct3D -33, D2Glide
+  -9, D2Lang -3, D2DDraw/D2Gdi/D2Win -2; no module rises). auditguard: no count rose. Merges clean with main 4fa160075.
 - Sat Nov 28 8:17 PST 2026: **lane12/localcopy-3** (59c8f65e4, on main cbf2717e3 #510; **includes statics-1, which it replaces**): item 7's
   definitions several objects export. tools12/dupmap.py lists every external definition (not pick-any COMDAT) more than one
   object exports, with each copy's address and the link's home: on #510, 295 functions and 81 globals (lane 14's 324/84).
@@ -20,8 +29,6 @@ it is on main; from #473, based on main.
   where a declaration now meets a definition of another type); D2Client -105, D2Glide -3, D2Game -2, D2Multi -1, no module
   rises. auditguard vs main: no count rose (pointer casts 4,654 -> 4,647). Merges clean with 7e55106e3.
 ## Claimed
-- Sat Nov 28 9:29 PST 2026 status: localcopy-3 still merges clean with #513. types-7 running: 42 of ~300 units done, 203 refs agreed so far (most of the rest fail because the caller's file doesn't see the definition's struct names, or the unit's code changes).
-- Sat Nov 28 8:39 PST 2026: **lane12/types-7** (from localcopy-3): queue item 3, type_disagreement. A unit's own declarations of the addresses it disagrees on take the definition's prototype (a function-pointer typedef written out where the unit lacks it), all at once per unit, halved until every kept change leaves the unit equal. Files: the units with type_disagreement refs (312), outside today's lane 2-5 scopes (Storm, Fog, D2CMP, D2Client Unknown_ files, SkillDesc, D2Game SKILLS/Quests, D2Common DATATBLS). Declarations only, one line each; headers not touched.
 - Sat Nov 28 3:22 PST 2026: status. Ready: abi-1, abi-2. Waiting on two answers (Questions): the void ruling vs the cast audit, and
   whether the register-shim group goes to the Fable chat. Next without an answer: item 7's 157 declarations with
   no `// 0x` marker (lane 14's 18:20 list, if it is on the board) and the 60 renamed_definition statics.
