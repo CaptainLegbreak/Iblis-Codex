@@ -1,3 +1,47 @@
+struct D2UnitStrc;
+struct D2ActiveRoomStrc;
+struct D2InventoryStrc;
+struct D2DynamicPathStrc;
+struct D2StatListStrc;
+struct SMSGHANDLER_PARAMS;
+struct D2CharSelCacheStrc;
+struct D2StatesTxt;
+struct D2DataTablesStrc;
+struct D2LaunchRequestStrc;
+struct D2UnitDropItemsPacketStrc;
+struct D2GridCellStrc;
+struct D2CelFileStrc;
+struct Unicode;
+struct D2ComInterfaceStrc;
+struct D2ConfigStrc;
+struct D2FuncRecordStrc;
+struct D2LaunchCharEntryStrc;
+extern "C" char* __cdecl strstr(const char* szString, const char* szSubString); // 0x00686900
+extern "C" int __stdcall CHARSEL_CreateNotice(const Unicode* pTitle, const Unicode* pText, int nState, unsigned char nSel); // 0x0043A460
+
+// Pinned above the includes (docs/declaration-order.md): CHARSEL_Redraw (0x00439210) matches the original only with 26 to 26 names
+// declared ahead of this one, and 26 are. Add or remove nothing above it.
+extern "C" const char gszLevelFormat[]; // 0x006D4E24
+
+extern "C" int __cdecl strcmp(const char* sz1, const char* sz2);
+int __fastcall MAINMENUS_ShowOptionDescription(unsigned int nArg, int nMode, int nStringId1, int nStringId2); // 0x004307A0
+void __fastcall CHARSEL_JoinSelectedWithDifficulty(SMSGHANDLER_PARAMS* pMsg, int nMode); // 0x00439AF0
+struct D2WinControlStrc;
+void __fastcall sub_004FC660_SetValue(D2WinControlStrc* pControl, int nValue); // 0x004FC660
+int __cdecl MAINMENUS_FreeSlots(); // 0x00430A20
+
+// Pinned above the includes (docs/declaration-order.md): CHARSEL_Redraw (0x00439210) matches the original only with 43 to 43 names
+// declared ahead of this one, and 43 are. Add or remove nothing above it.
+extern "C" const char gszEmptyAssertText; // 0x006CC837
+
+extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
+extern "C" void* __stdcall SMemAlloc(unsigned int nSize, const char* szFile, int nLine, unsigned int dwFlags); // 0x00413020
+void __stdcall sub_0063BE30(D2InventoryStrc* pInventory, int nBodyLoc); // 0x0063BE30
+
+// Pinned above the includes (docs/declaration-order.md): CHARSEL_Redraw (0x00439210) matches the original only with 53 to 56 names
+// declared ahead of this one, and 56 are. Add or remove nothing above it.
+extern "C" const char gszNameTagFormat[]; // 0x006D4E34
+
 #include "D2Launch.h"
 
 #include "D2ClientTypes.h"
@@ -31,57 +75,11 @@ static long BNDOWNLOAD_GetTime(long* pTime);
 
 #pragma intrinsic(strlen)
 
-struct D2UnitStrc;
-
-struct D2ActiveRoomStrc;
-
-struct D2InventoryStrc;
-
-struct D2DynamicPathStrc;
-
-struct D2StatListStrc;
-
-struct SMSGHANDLER_PARAMS;
-
-struct D2CharSelCacheStrc;
-
-struct D2StatesTxt;
-
-struct D2DataTablesStrc;
-
-struct D2LaunchRequestStrc;
-
-struct D2UnitDropItemsPacketStrc;
-
-struct D2GridCellStrc;
-
-struct D2CelFileStrc;
-
-struct Unicode;
-
-struct D2ComInterfaceStrc;
-
-struct D2ConfigStrc;
-
-struct D2FuncRecordStrc;
-
-struct D2LaunchCharEntryStrc;
-
-extern "C" char* __cdecl strstr(const char* szString, const char* szSubString); // 0x00686900
-
-extern "C" int __stdcall CHARSEL_CreateNotice(const Unicode* pTitle, const Unicode* pText, int nState, unsigned char nSel); // 0x0043A460
 
 static int gnCharEntryCount; // 0x00779DC4
 
 extern int gdwGlobal_0070CC08; // 0x0070CC08
 
-extern "C" int __cdecl strcmp(const char* sz1, const char* sz2);
-
-int __fastcall MAINMENUS_ShowOptionDescription(unsigned int nArg, int nMode, int nStringId1, int nStringId2); // 0x004307A0
-
-void __fastcall CHARSEL_JoinSelectedWithDifficulty(SMSGHANDLER_PARAMS* pMsg, int nMode); // 0x00439AF0
-
-void __fastcall sub_004FC660_SetValue(D2WinControlStrc* pControl, int nValue); // 0x004FC660
 
 D2WinControlStrc* gpControl_007795E0;                                                                       // 0x007795E0
 
@@ -91,9 +89,6 @@ D2LaunchSlotStrc** gppSlots;                                                    
 
 int gnSlotCount;                                                                                     // 0x0077998C
 
-
-
-int __cdecl MAINMENUS_FreeSlots(); // 0x00430A20
 
 D2CharSelCacheStrc* gpCharSelCache; // 0x00779DE8
 
@@ -120,14 +115,8 @@ typedef void (__stdcall* D2RecordHandlerFn)(int nArg1, int nArg2, int nArg3);
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long nMilliseconds); // 0x006CC258
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
-
-extern "C" void* __stdcall SMemAlloc(unsigned int nSize, const char* szFile, int nLine, unsigned int dwFlags); // 0x00413020
 
 extern "C" int __stdcall SMemFree(void* pMemory, const char* szFile, int nLine, unsigned int dwFlags); // 0x00412650
-
-void __stdcall sub_0063BE30(D2InventoryStrc* pInventory, int nBodyLoc); // 0x0063BE30
-
 
 
 void __stdcall sub_00649190_SetPathMode(D2UnitStrc* pUnit, int nMode); // 0x00649190
@@ -161,7 +150,6 @@ void __stdcall CHARSEL_AddToScrollValue(int nDelta); // 0x00439E60
 int __stdcall CHARSEL_HandleListKey(SMSGHANDLER_PARAMS* pMsg); // 0x00439E90
 
 static int gnTopRow; // 0x00779DC8
-
 
 
 void __fastcall MAINMENUS_ShowText(const Unicode* pText, D2LaunchDoneFn pfnDone); // 0x00433450
@@ -334,7 +322,6 @@ extern "C" __declspec(dllimport) void __stdcall OutputDebugStringA(const char* s
 void __cdecl MAINMENUS_DestroyControls();                                                                // 0x0042F3F0
 
 
-
 extern "C" void __cdecl MAINMENUS_ConfigureLanguageLayout(); // 0x00432EF0
 
 int __stdcall MAINMENUS_PollCharDelete(int nArg);                                                                       // 0x00433020
@@ -444,7 +431,6 @@ void __cdecl CHARSEL_UpdateStatus(); // 0x0043A270
 #pragma intrinsic(memset)
 
 
-
 D2CompositeUnitStrc* __stdcall sub_005066C0_CreateComposite(int nSel, int nMode, unsigned char* pFlags, unsigned char* pColors);
 
 char* gpszName; // 0x00779DB0
@@ -503,8 +489,6 @@ class BNGatewayAccess;
 void __cdecl CHARSEL_CreateCharListControls(); // 0x0043A800
 
 
-
-
 void __cdecl CHARSEL_FreeCharList(); // 0x00438EA0
 
 void __fastcall D2Win_10046(D2WinControlStrc* pTextBox, const char* szText, int nColor); // 0x004FCFF0
@@ -528,8 +512,6 @@ public:
     int m_nNumGateways;
     int m_nCurGateway;
 };
-
-
 
 
 void __cdecl CHARSEL_InitCharList(); // 0x0043AE30
@@ -662,7 +644,6 @@ extern "C" char* __cdecl strcat(char* szDest, const char* szSource);
 #pragma intrinsic(strcat, strlen)
 
 
-
 void __stdcall D2Win_10156(D2CompositeUnitStrc* pCompositeUnit, int nFlags);                                // 0x00505360
 
 const char* __stdcall D2Win_10161(int nA, int nB, int nC, int nD);                                         // 0x005068A0
@@ -721,9 +702,6 @@ static D2LaunchCharEntryStrc* gpCurrentCharEntry; // 0x00779DC0
 
 extern unsigned int gdwInverseMasks[]; // 0x006CE2E8
 
-extern "C" const char gszNameTagFormat[]; // 0x006D4E34
-
-extern "C" const char gszLevelFormat[]; // 0x006D4E24
 
 int __cdecl CHARSEL_UpdateSelection(); // 0x004390A0
 
