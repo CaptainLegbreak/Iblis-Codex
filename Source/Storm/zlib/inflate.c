@@ -1,4 +1,7 @@
 // Altered from the original zlib source.
+#include "zlib/zlib.h"
+#include "zlib/inftrees.h"
+#include "zlib/inflate.h"
 #define ZLIB_VERSION    "1.2.8"
 #define Z_VERSION_ERROR (-6)
 #define Z_TREES         6
@@ -85,136 +88,15 @@
 #define ZSWAP32(q) ((((q) >> 24) & 0xff) + (((q) >> 8) & 0xff00) + \
                     (((q) & 0xff00) << 8) + (((q) & 0xff) << 24))
 typedef unsigned int size_t;
-typedef void* (__fastcall* alloc_func)(void* opaque, unsigned int items, unsigned int size);
-typedef void (__fastcall* free_func)(void* opaque, void* address);
-typedef struct inflate_state inflate_state;
-typedef struct z_stream z_stream;
-typedef struct gz_header gz_header;
-typedef struct code code;
-struct code
-{
-    unsigned char op;
-    unsigned char bits;
-    unsigned short val;
-};
 
 
-struct inflate_state
-{
-    int mode;
-    int last;
-    int wrap;
-    int havedict;
-    int flags;
-    unsigned int dmax;
-    unsigned long check;
-    unsigned long total;
-    gz_header* head;
-    unsigned int wbits;
-    unsigned int wsize;
-    unsigned int whave;
-    unsigned int wnext;
-    unsigned char* window;
-    unsigned long hold;
-    unsigned int bits;
-    unsigned int length;
-    unsigned int offset;
-    unsigned int extra;
-    const code* lencode;
-    const code* distcode;
-    unsigned int lenbits;
-    unsigned int distbits;
-    unsigned int ncode;
-    unsigned int nlen;
-    unsigned int ndist;
-    unsigned int have;
-    code* next;
-    unsigned short lens[320];
-    unsigned short work[288];
-    code codes[1444];
-    int sane;
-    int back;
-    unsigned int was;
-};
 
-struct z_stream
-{
-    const unsigned char* next_in;
-    unsigned int avail_in;
-    unsigned long total_in;
-    unsigned char* next_out;
-    unsigned int avail_out;
-    unsigned long total_out;
-    char* msg;
-    inflate_state* state;
-    void* (__fastcall* zalloc)(void* opaque, unsigned int items, unsigned int size);
-    void (__fastcall* zfree)(void* opaque, void* address);
-    void* opaque;
-    int data_type;
-    unsigned long adler;
-    unsigned long reserved;
-};
 
 void* __cdecl memcpy(void* pDst, const void* pSrc, size_t nSize); // 0x006829C0
 unsigned long __fastcall adler32(unsigned long adler, const unsigned char* buf, unsigned int len); // 0x0042B660
 
-typedef enum {
-    HEAD,
-    FLAGS,
-    TIME,
-    OS,
-    EXLEN,
-    EXTRA,
-    NAME,
-    COMMENT,
-    HCRC,
-    DICTID,
-    DICT,
-    TYPE,
-    TYPEDO,
-    STORED,
-    COPY_,
-    COPY,
-    TABLE,
-    LENLENS,
-    CODELENS,
-    LEN_,
-    LEN,
-    LENEXT,
-    DIST,
-    DISTEXT,
-    MATCH,
-    LIT,
-    CHECK,
-    LENGTH,
-    DONE,
-    BAD,
-    MEM,
-    SYNC
-} inflate_mode;
 
-typedef enum {
-    CODES,
-    LENS = 1,
-    DISTS = 2
-} codetype;
 
-struct gz_header
-{
-    int text;
-    unsigned long time;
-    int xflags;
-    int os;
-    unsigned char* extra;
-    unsigned int extra_len;
-    unsigned int extra_max;
-    unsigned char* name;
-    unsigned int name_max;
-    unsigned char* comment;
-    unsigned int comm_max;
-    int hcrc;
-    int done;
-};
 
 unsigned long __fastcall crc32(unsigned long crc, const unsigned char* buf, unsigned int len); // 0x0042DC00
 void __fastcall inflate_fast(z_stream* strm, unsigned start); // 0x0042DCA0
@@ -231,10 +113,10 @@ void __fastcall zcfree(void* opaque, void* ptr); // 0x0042DC90
 // 0x00429810
 int __fastcall inflateResetKeep(z_stream* strm)
 {
-    inflate_state* state;
+    struct inflate_state* state;
 
     if (strm == 0 || strm->state == 0) return -2;
-    state = strm->state;
+    state = (struct inflate_state*)strm->state;
     strm->total_in = strm->total_out = state->total = 0;
     strm->msg = 0;
     if (state->wrap)
@@ -255,9 +137,9 @@ int __fastcall inflateResetKeep(z_stream* strm)
 // 0x00429880
 int __fastcall inflateReset(z_stream* strm)
 {
-    inflate_state* state;
+    struct inflate_state* state;
     if (strm == 0 || strm->state == 0) return Z_STREAM_ERROR;
-    state = (inflate_state*)strm->state;
+    state = (struct inflate_state*)strm->state;
     state->wsize = 0;
     state->whave = 0;
     state->wnext = 0;
@@ -268,10 +150,10 @@ int __fastcall inflateReset(z_stream* strm)
 int __fastcall inflateReset2(z_stream* strm, int windowBits)
 {
     int wrap;
-    inflate_state* state;
+    struct inflate_state* state;
 
     if (strm == 0 || strm->state == 0) return Z_STREAM_ERROR;
-    state = (inflate_state*)strm->state;
+    state = (struct inflate_state*)strm->state;
 
     if (windowBits < 0)
     {
@@ -302,7 +184,7 @@ int __fastcall inflateReset2(z_stream* strm, int windowBits)
 int __fastcall inflateInit2_(z_stream* strm, int windowBits, const char* version, int stream_size)
 {
     int ret;
-    inflate_state* state;
+    struct inflate_state* state;
 
     if (version == Z_NULL || version[0] != ZLIB_VERSION[0] || stream_size != (int)(sizeof(z_stream)))
         return Z_VERSION_ERROR;
@@ -314,9 +196,9 @@ int __fastcall inflateInit2_(z_stream* strm, int windowBits, const char* version
         strm->opaque = (void*)0;
     }
     if (strm->zfree == (free_func)0) strm->zfree = zcfree;
-    state = (inflate_state*)(*strm->zalloc)(strm->opaque, 1, sizeof(inflate_state));
+    state = (struct inflate_state*)(*strm->zalloc)(strm->opaque, 1, sizeof(struct inflate_state));
     if (state == Z_NULL) return Z_MEM_ERROR;
-    strm->state = state;
+    strm->state = (struct internal_state*)state;
     state->window = Z_NULL;
     ret = inflateReset2(strm, windowBits);
     if (ret != Z_OK)
@@ -336,10 +218,10 @@ int __fastcall inflateInit_(z_stream* strm, const char* version, int stream_size
 // 0x00429A30
 int __fastcall inflatePrime(z_stream* strm, int bits, int value)
 {
-    inflate_state* state;
+    struct inflate_state* state;
 
     if (strm == Z_NULL || strm->state == Z_NULL) return Z_STREAM_ERROR;
-    state = (inflate_state*)strm->state;
+    state = (struct inflate_state*)strm->state;
     if (bits < 0) {
         state->hold = 0;
         state->bits = 0;
@@ -353,7 +235,7 @@ int __fastcall inflatePrime(z_stream* strm, int bits, int value)
 }
 
 // 0x00429AA0
-static void fixedtables(inflate_state* state)
+static void fixedtables(struct inflate_state* state)
 {
     state->lencode = lenfix;
     state->lenbits = 9;
@@ -364,10 +246,10 @@ static void fixedtables(inflate_state* state)
 // 0x00429AC0
 static int __stdcall updatewindow(z_stream* strm, const unsigned char* end, unsigned copy)
 {
-    inflate_state* state;
+    struct inflate_state* state;
     unsigned dist;
 
-    state = strm->state;
+    state = (struct inflate_state*)strm->state;
     if (state->window == 0) {
         state->window = (unsigned char*)(*strm->zalloc)(strm->opaque, 1U << state->wbits, sizeof(unsigned char));
         if (state->window == 0) return 1;
@@ -404,7 +286,7 @@ static int __stdcall updatewindow(z_stream* strm, const unsigned char* end, unsi
 // 0x00429BB0
 int __fastcall inflate(z_stream* strm, int flush)
 {
-    inflate_state* state;
+    struct inflate_state* state;
     const unsigned char* next;
     unsigned char* put;
     unsigned have, left;
@@ -423,7 +305,7 @@ int __fastcall inflate(z_stream* strm, int flush)
         (strm->next_in == 0 && strm->avail_in != 0))
         return Z_STREAM_ERROR;
 
-    state = strm->state;
+    state = (struct inflate_state*)strm->state;
     if (state->mode == TYPE) state->mode = TYPEDO;
     LOAD();
     in = have;
@@ -984,10 +866,10 @@ int __fastcall inflate(z_stream* strm, int flush)
 // 0x0042B170
 int __fastcall inflateEnd(z_stream* strm)
 {
-    inflate_state* state;
+    struct inflate_state* state;
     if (strm == Z_NULL || strm->state == Z_NULL || strm->zfree == (free_func)0)
         return Z_STREAM_ERROR;
-    state = (inflate_state*)strm->state;
+    state = (struct inflate_state*)strm->state;
     if (state->window != Z_NULL)
         ZFREE(strm, state->window);
     ZFREE(strm, strm->state);
@@ -998,9 +880,9 @@ int __fastcall inflateEnd(z_stream* strm)
 // 0x0042B1B0
 int __fastcall inflateGetDictionary(z_stream* strm, unsigned char* dictionary, unsigned int* dictLength)
 {
-    inflate_state* state;
+    struct inflate_state* state;
     if (strm == 0 || strm->state == 0) return Z_STREAM_ERROR;
-    state = (inflate_state*)strm->state;
+    state = (struct inflate_state*)strm->state;
     if (state->whave && dictionary != 0)
     {
         memcpy(dictionary, state->window + state->wnext, state->whave - state->wnext);
@@ -1013,12 +895,12 @@ int __fastcall inflateGetDictionary(z_stream* strm, unsigned char* dictionary, u
 // 0x0042B220
 int __fastcall inflateSetDictionary(z_stream* strm, const unsigned char* dictionary, unsigned dictLength)
 {
-    inflate_state* state;
+    struct inflate_state* state;
     unsigned long dictid;
     int ret;
 
     if (strm == 0 || strm->state == 0) return -2;
-    state = strm->state;
+    state = (struct inflate_state*)strm->state;
     if (state->wrap != 0 && state->mode != 10)
         return -2;
     if (state->mode == 10) {
@@ -1039,9 +921,9 @@ int __fastcall inflateSetDictionary(z_stream* strm, const unsigned char* diction
 // 0x0042B2D0
 int __fastcall inflateGetHeader(z_stream* strm, gz_header* head)
 {
-    inflate_state* state;
+    struct inflate_state* state;
     if (strm == 0 || strm->state == 0) return Z_STREAM_ERROR;
-    state = (inflate_state*)strm->state;
+    state = (struct inflate_state*)strm->state;
     if ((state->wrap & 2) == 0) return Z_STREAM_ERROR;
     state->head = head;
     head->done = 0;
@@ -1075,10 +957,10 @@ int __fastcall inflateSync(z_stream* strm)
     unsigned len;
     unsigned long in, out;
     unsigned char buf[4];
-    inflate_state* state;
+    struct inflate_state* state;
 
     if (strm == 0 || strm->state == 0) return -2;
-    state = strm->state;
+    state = (struct inflate_state*)strm->state;
     if (strm->avail_in == 0 && state->bits < 8) return -5;
 
     if (state->mode != 31) {
@@ -1111,25 +993,25 @@ int __fastcall inflateSync(z_stream* strm)
 // 0x0042B460
 int __fastcall inflateSyncPoint(z_stream* strm)
 {
-    inflate_state* state;
+    struct inflate_state* state;
     if (strm == 0 || strm->state == 0) return Z_STREAM_ERROR;
-    state = (inflate_state*)strm->state;
+    state = (struct inflate_state*)strm->state;
     return state->mode == STORED && state->bits == 0;
 }
 
 // 0x0042B490
 int __fastcall inflateCopy(z_stream* dest, z_stream* source)
 {
-    inflate_state* state;
-    inflate_state* copy;
+    struct inflate_state* state;
+    struct inflate_state* copy;
     unsigned char* window;
     unsigned int wsize;
 
     if (dest == Z_NULL || source == Z_NULL || source->state == Z_NULL || source->zalloc == 0 || source->zfree == 0)
         return Z_STREAM_ERROR;
-    state = (inflate_state*)source->state;
+    state = (struct inflate_state*)source->state;
 
-    copy = (inflate_state*)source->zalloc(source->opaque, 1, sizeof(inflate_state));
+    copy = (struct inflate_state*)source->zalloc(source->opaque, 1, sizeof(struct inflate_state));
     if (copy == Z_NULL) return Z_MEM_ERROR;
     window = Z_NULL;
     if (state->window != Z_NULL) {
@@ -1141,7 +1023,7 @@ int __fastcall inflateCopy(z_stream* dest, z_stream* source)
     }
 
     memcpy(dest, source, sizeof(z_stream));
-    memcpy(copy, state, sizeof(inflate_state));
+    memcpy(copy, state, sizeof(struct inflate_state));
     if (state->lencode >= state->codes && state->lencode <= state->codes + ENOUGH - 1) {
         copy->lencode = copy->codes + (state->lencode - state->codes);
         copy->distcode = copy->codes + (state->distcode - state->codes);
@@ -1159,9 +1041,9 @@ int __fastcall inflateCopy(z_stream* dest, z_stream* source)
 // 0x0042B5E0
 int __fastcall inflateUndermine(z_stream* strm, int subvert)
 {
-    inflate_state* state;
+    struct inflate_state* state;
     if (strm == 0 || strm->state == 0) return Z_STREAM_ERROR;
-    state = (inflate_state*)strm->state;
+    state = (struct inflate_state*)strm->state;
     state->sane = 1;
     return Z_DATA_ERROR;
 }
@@ -1169,9 +1051,9 @@ int __fastcall inflateUndermine(z_stream* strm, int subvert)
 // 0x0042B610
 long __fastcall inflateMark(z_stream* strm)
 {
-    inflate_state* state;
+    struct inflate_state* state;
     if (strm == 0 || strm->state == 0) return -1L << 16;
-    state = (inflate_state*)strm->state;
+    state = (struct inflate_state*)strm->state;
     return ((long)(state->back) << 16) +
         (state->mode == COPY ? state->length :
             (state->mode == MATCH ? state->was - state->length : 0));

@@ -1,64 +1,21 @@
 // Altered from the original zlib source.
+#include "zlib/zlib.h"
+#include "zlib/inftrees.h"
+#include "zlib/inflate.h"
 #define OFF 1
 #define PUP(a) *++(a)
-#define TYPE 11
-#define BAD 29
 #define MAXBITS 15
 #define ENOUGH_LENS 852
 #define ENOUGH_DISTS 592
 
-typedef enum
-{
-    CODES,
-    LENS,
-    DISTS
-} codetype;
 
-typedef struct z_stream z_stream;
-typedef struct inflate_state inflate_state;
-typedef struct code code;
-struct code
-{
-    unsigned char op;
-    unsigned char bits;
-    unsigned short val;
-};
 
-struct z_stream
-{
-    unsigned char* next_in;
-    unsigned int avail_in;
-    unsigned long total_in;
-    unsigned char* next_out;
-    unsigned int avail_out;
-    unsigned long total_out;
-    char* msg;
-    void* state;
-};
 
-struct inflate_state
-{
-    int mode;
-    char pad04[0x24];
-    unsigned int wsize;
-    unsigned int whave;
-    unsigned int wnext;
-    unsigned char* window;
-    unsigned long hold;
-    unsigned int bits;
-    char pad40[0xC];
-    const code* lencode;
-    const code* distcode;
-    unsigned int lenbits;
-    unsigned int distbits;
-    char pad5C[0x1B64];
-    int sane;
-};
 
 // 0x0042DCA0
 void __fastcall inflate_fast(z_stream* strm, unsigned start)
 {
-    inflate_state* state;
+    struct inflate_state* state;
     const unsigned char* in;
     const unsigned char* last;
     unsigned char* out;
@@ -80,7 +37,7 @@ void __fastcall inflate_fast(z_stream* strm, unsigned start)
     unsigned dist;
     unsigned char* from;
 
-    state = (inflate_state*)strm->state;
+    state = (struct inflate_state*)strm->state;
     in = strm->next_in - OFF;
     last = in + (strm->avail_in - 5);
     out = strm->next_out - OFF;
