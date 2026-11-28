@@ -179,6 +179,8 @@ D2NPCMessageTableStrc gpAct5Q4NpcMessages[8] = { // 0x00734AC8
     }
 };
 
+unsigned int gnA5Q4NpcIndices[6] = { 0xFFFFFFFF, 0, 1, 2, 3, 4 }; // 0x007350E8
+
 void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
 
 void __fastcall PARTY_IteratePartyMembers(D2GameStrc* pGame, unsigned short nPartyId, PartyCallbackFunction pCallback, void* pArgs); // 0x00540510

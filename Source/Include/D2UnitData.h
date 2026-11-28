@@ -12,6 +12,7 @@ struct D2BitBufferStrc;
 struct D2WaypointDataStrc;
 struct D2ArenaUnitStrc;
 struct D2PlayerListStrc;
+struct D2NPCMessageTableStrc;
 struct D2PlayerPetStrc;
 struct D2PlayerTradeStrc;
 struct D2PlrIntroStrc;
@@ -144,7 +145,7 @@ struct D2QuestDataStrc
     void* pQuestDataEx; // 0x18
     D2QuestGUIDStrc tPlayerGUIDs; // 0x1C
     QUESTCALLBACK pCallback[15]; // 0xA0
-    void* pNPCMessages; // 0xDC
+    D2NPCMessageTableStrc* pNPCMessages; // 0xDC
     int eFilter; // 0xE0
     int eFilter2; // 0xE4
     QUESTSTATUSFILTER pfStatusFilter; // 0xE8

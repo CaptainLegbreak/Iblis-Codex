@@ -9,6 +9,47 @@
 #include "D2GameFuncs.h"
 
 
+unsigned int gdwAct5Q2RuneCodes[3] = { 0x20373072, 0x20383072, 0x20393072 }; // 0x00732FEC
+
+D2NPCMessageTableStrc gaAct5IntroNpcMessages[4] = { // 0x00732FF8
+    {
+        {
+            { MONSTER_DREHYA, 20014, 0, 0 },
+            { MONSTER_MALAH, 20037, 0, 0 },
+            { MONSTER_NIHLATHAK, 20053, 0, 0 },
+            { MONSTER_QUAL_KEHK, 20065, 0, 0 },
+            { MONSTER_CAIN6, 20003, 0, 0 }
+        },
+        5
+    },
+    {
+        {
+            { MONSTER_DREHYA, 20014, 0, 0 },
+            { MONSTER_MALAH, 20039, 0, 0 },
+            { MONSTER_NIHLATHAK, 20054, 0, 0 },
+            { MONSTER_QUAL_KEHK, 20067, 0, 0 },
+            { MONSTER_CAIN6, 20003, 0, 0 }
+        },
+        5
+    },
+    {
+        {
+            { MONSTER_DREHYA, 20014, 0, 0 },
+            { MONSTER_MALAH, 20038, 0, 0 },
+            { MONSTER_NIHLATHAK, 20055, 0, 0 },
+            { MONSTER_QUAL_KEHK, 20066, 0, 0 },
+            { MONSTER_CAIN6, 20003, 0, 0 }
+        },
+        5
+    },
+    {
+        {
+            { -1, 0, 0, 2 }
+        },
+        0
+    }
+};
+
 // 0x00586B50
 void __fastcall ACT5Intro_Callback00_NpcActivate(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg)
 {
@@ -147,7 +188,6 @@ void __fastcall ACT5Intro_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, 
 
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);
 
-extern D2NPCMessageTableStrc gaAct5IntroNpcMessages[4]; // 0x00732FF8
 
 // 0x0058EA50
 void __fastcall ACT5Intro_InitQuestData(D2QuestDataStrc* pQuestData)
@@ -164,5 +204,3 @@ void __fastcall ACT5Intro_InitQuestData(D2QuestDataStrc* pQuestData)
     pQuestData->pfStatusFilter = ACT5Intro_StatusFilterCallback;
     pQuestData->pfActiveFilter = ACT5Intro_ActiveFilterCallback;
 }
-
-#include "gen/data/Source/D2Game/Quests/a5q0.inc"

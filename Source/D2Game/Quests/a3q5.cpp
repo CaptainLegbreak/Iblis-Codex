@@ -158,6 +158,8 @@ D2NPCMessageTableStrc gpAct3Q5NpcMessages[8] = { // 0x007408B8
     }
 };
 
+unsigned int gnA3Q5NpcActivateIndices[8] = { 0xFFFFFFFF, 0, 1, 2, 3, 4, 5, 6 }; // 0x00740ED8
+
 void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
 
 void __fastcall QUESTS_StatusCyclerEx(D2GameStrc* game,D2UnitStrc* player,unsigned char id); // 0x00544190
@@ -332,8 +334,6 @@ int __fastcall ACT3Q5_UnitIterate_StatusCyclerEx(D2GameStrc* pGame, D2UnitStrc* 
 }
 
 struct D2ObjInitFnStrc;
-
-extern unsigned int gnA3Q5NpcActivateIndices[8]; // 0x00740ED8
 
 
 int __fastcall QUESTS_CheckPlayerGUID(D2QuestDataStrc* pQuest, int dwGUID); // 0x005452C0

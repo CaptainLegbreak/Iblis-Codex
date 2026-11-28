@@ -88,8 +88,6 @@ extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
 extern "C" __declspec(dllimport) int __stdcall IsBadCodePtr(FARPROC lpfn); // 0x006CC34C
 
-extern "C" unsigned int gnAct1Quest1NpcIndices[]; // 0x00736CD0
-
 
 int __fastcall QUESTS_CheckPlayerGUID(D2QuestDataStrc* pQuest, int dwGUID); // 0x005452C0
 
@@ -185,6 +183,8 @@ D2NPCMessageTableStrc gpAct1Q1NpcMessages[8] = { // 0x007366B0
         0
     }
 };
+
+extern "C" unsigned int gnAct1Quest1NpcIndices[6] = { 0xFFFFFFFF, 0, 1, 2, 3, 4 }; // 0x00736CD0
 
 void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
 

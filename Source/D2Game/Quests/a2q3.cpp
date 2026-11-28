@@ -196,6 +196,8 @@ D2NPCMessageTableStrc gpAct2Q3NpcMessages[6] = { // 0x0073A188
     }
 };
 
+int gnAct2Q3NpcMessageIndices[6] = { -1, 0, 1, 2, 3, 0 }; // 0x0073A620
+
 void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
 
 void __fastcall QUESTS_StatusCyclerEx(D2GameStrc* game,D2UnitStrc* player,unsigned char id); // 0x00544190
@@ -627,8 +629,6 @@ bool __fastcall ACT2Q3_ActiveFilterCallback(D2QuestDataStrc* pQuest, int nNpcId,
 
 int __fastcall QUESTS_CheckPlayerGUID(D2QuestDataStrc* pQuest, int dwGUID); // 0x005452C0
 
-
-extern int gnAct2Q3NpcMessageIndices[]; // 0x0073A620
 
 // 0x0059A270
 void __fastcall ACT2Q3_Callback00_NpcActivate(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg)

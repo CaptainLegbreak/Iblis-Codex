@@ -174,6 +174,8 @@ D2NPCMessageTableStrc gpAct2Q1NpcMessages[9] = { // 0x00739218
     }
 };
 
+int gnAct2Q1NpcMessageIndices[7] = { -1, 0, 1, 2, 3, 4, 0 }; // 0x007398FC
+
 
 void __fastcall QUESTS_QuickRemovePlayerGUID(D2QuestDataStrc* pQuest, D2QuestArgStrc* pQuestArg); // 0x00545310
 
@@ -372,8 +374,6 @@ int __fastcall QUESTS_CheckPlayerGUID(D2QuestDataStrc* pQuest, int dwGUID); // 0
 #define QFLAG_REWARDGRANTED 0
 
 #define QFLAG_REWARDPENDING 1
-
-extern int gnAct2Q1NpcMessageIndices[]; // 0x007398FC
 
 // 0x00598C40
 void __fastcall ACT2Q1_Callback00_NpcActivate(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg)

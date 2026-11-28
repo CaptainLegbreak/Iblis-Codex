@@ -148,6 +148,8 @@ D2NPCMessageTableStrc gpAct5Q6NpcMessages[9] = { // 0x00735800
     }
 };
 
+unsigned int gnA5Q6NpcActivateIndices[6] = { 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0, 1, 2 }; // 0x00735EE4
+
 void __fastcall QUESTS_ResetPlayerGUIDCount(D2QuestGUIDStrc* pQuestGUID);                                   // 0x00545300
 
 
@@ -157,8 +159,6 @@ void __fastcall ACT5Q6_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2Q
 
 void __fastcall ACT5Q6_Callback00_NpcActivate(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg);     // 0x0058D9F0
 
-
-extern unsigned int gnA5Q6NpcActivateIndices[4]; // 0x00735EE4
 
 void __fastcall ACT5Q6_Callback10_PlayerLeavesGame(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg); // 0x0058DCF0
 

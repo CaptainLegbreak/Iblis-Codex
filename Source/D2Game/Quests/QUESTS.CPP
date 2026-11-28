@@ -564,7 +564,7 @@ void __fastcall QUESTS_DeleteItem(D2GameStrc* pGame, D2UnitStrc* pPlayer, int dw
 // 0x00543790
 void __fastcall QUESTS_InitScrollTextChain(D2QuestDataStrc* pQuest, D2TextHeaderStrc* pTextControl, int nNPCID, int nIndex)
 {
-    D2NPCMessageTableStrc* pTables = (D2NPCMessageTableStrc*)pQuest->pNPCMessages;
+    D2NPCMessageTableStrc* pTables = pQuest->pNPCMessages;
 
     for (int i = 0; i < pTables[nIndex].nMessages; ++i)
     {

@@ -161,6 +161,8 @@ D2NPCMessageTableStrc npc_messages[8] = { // 0x0073B288
     }
 };
 
+unsigned int gnAct2Quest6DialogIndex[6] = { 0xFFFFFFFF, 0, 1, 2, 3, 4 }; // 0x0073B8A8
+
 void __fastcall ACT2Q6_Callback03_ChangedLevel(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg); // 0x0059D1C0
 
 void __fastcall ACT2Q6_Callback00_NpcActivate(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg); // 0x0059C3C0
@@ -253,8 +255,6 @@ static void __stdcall ACT2Q6_SetPrimaryGoalDoneAndLeaveTown(D2GameStrc* pGame, D
 
 
 int __fastcall QUESTS_CheckPlayerGUID(D2QuestDataStrc*, int); // 0x005452C0
-
-extern unsigned int gnAct2Quest6DialogIndex[]; // 0x0073B8A8
 
 
 enum D2C_P08QuestConstants

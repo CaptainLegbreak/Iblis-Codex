@@ -28,6 +28,58 @@ inline D2BitBufferStrc* PLAYER_GetQuestFlags(D2GameStrc* pGame, D2UnitStrc* pPla
 }
 
 
+
+D2NPCMessageTableStrc gpAct3IntroNpcMessages[3] = { // 0x0073E850
+    {
+        {
+            { MONSTER_NATALYA, 453, 0, 0 },
+            { MONSTER_CAIN3, 458, 0, 0 },
+            { MONSTER_MESHIF2, 478, 0, 0 },
+            { MONSTER_ASHEARA, 490, 0, 0 },
+            { MONSTER_ALKOR, 501, 0, 0 },
+            { MONSTER_ORMUS, 514, 0, 0 }
+        },
+        6
+    },
+    {
+        {
+            { MONSTER_NATALYA, 453, 0, 0 },
+            { MONSTER_MESHIF2, 479, 0, 0 },
+            { MONSTER_ASHEARA, 491, 0, 0 },
+            { MONSTER_ALKOR, 502, 0, 0 },
+            { MONSTER_ORMUS, 515, 0, 0 }
+        },
+        5
+    },
+    {
+        {
+            { -1, 0, 0, 2 }
+        },
+        0
+    }
+};
+
+D2NPCMessageTableStrc gpAct3Q0NpcMessages[3] = { // 0x0073EAA0
+    {
+        {
+            { MONSTER_HRATLI, 465, 0, 1 }
+        },
+        1
+    },
+    {
+        {
+            { MONSTER_HRATLI, 466, 0, 1 }
+        },
+        1
+    },
+    {
+        {
+            { -1, 0, 0, 2 }
+        },
+        0
+    }
+};
+
 // 0x005B6C60
 void __fastcall ACT3Intro_Callback11_ScrollMessage(void* pUnused, D2QuestArgStrc* pArgs)
 {
@@ -233,4 +285,3 @@ void __fastcall ACT3Q0_InitQuestData(D2QuestDataStrc* pQuestData)
 }
 
 
-#include "gen/data/Source/D2Game/Quests/a3q0.inc"

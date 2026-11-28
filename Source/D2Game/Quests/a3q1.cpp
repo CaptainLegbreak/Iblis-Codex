@@ -103,6 +103,8 @@ D2NPCMessageTableStrc gpAct3Q1NpcMessages[6] = { // 0x0073ECF0
         0
     }
 };
+
+int gnAct3Q1NpcMessageIndices[6] = { -1, 0, 1, 2, 3, 4 }; // 0x0073F188
 void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
 D2QuestDataStrc* __fastcall QUESTS_GetQuestData(D2GameStrc* pGame, int nId); // 0x00543640
 #include "D2GameFuncs.h"
@@ -345,8 +347,6 @@ int __fastcall ACT3Q1_UnitIterate_UpdateQuestStateFlags(D2GameStrc* pGame, D2Uni
 
 int __fastcall QUESTS_CheckPlayerGUID(D2QuestDataStrc* pQuest, int dwGUID); // 0x005452C0
 
-
-extern int gnAct3Q1NpcMessageIndices[]; // 0x0073F188
 
 // 0x005B7400
 void __fastcall ACT3Q1_Callback00_NpcActivate(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg)

@@ -84,8 +84,6 @@ short __fastcall SUNIT_GetPartyId(D2UnitStrc* pPlayer); // 0x00554630
 
 void __fastcall ACT3Q6_UnitIterate_SetPrimaryGoalDone(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData);
 
-extern unsigned gnAct3Q6NpcMessageIndices[]; // 0x00741518
-
 int __fastcall QUESTS_CheckPlayerGUID(D2QuestDataStrc* pQuest, int nUnitGUID); // 0x005452C0
 
 enum { QUEST_ID = 22 };
@@ -224,6 +222,8 @@ D2NPCMessageTableStrc gpAct3Q6NpcMessages[8] = { // 0x00740EF8
         0
     }
 };
+
+unsigned gnAct3Q6NpcMessageIndices[8] = { 0xFFFFFFFF, 0, 1, 2, 3, 4, 5, 6 }; // 0x00741518
 
 struct D2QuestDataStrc;
 

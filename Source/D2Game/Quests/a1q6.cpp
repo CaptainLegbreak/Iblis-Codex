@@ -214,6 +214,8 @@ D2NPCMessageTableStrc gpAct1Q6NpcMessages[6] = { // 0x007382E0
     }
 };
 
+unsigned int gnAct1Q6NpcMessageIndices[7] = { 0xFFFFFFFF, 0, 1, 2, 3, 4, 0 }; // 0x007382C4
+
 void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
 
 void __fastcall PARTY_IteratePartyMembers(D2GameStrc* pGame, unsigned short nPartyId, PartyCallbackFunction pCallback, void* pArgs); // 0x00540510
@@ -260,8 +262,6 @@ int __fastcall ACT1Q6_UnitIterate_SetPrimaryGoalDoneForPartyMembers(D2GameStrc* 
 bool __fastcall ACT1Q6_Timer_StatusCycler(D2GameStrc* pGame, D2QuestDataStrc* pQuest); // 0x00596500
 
 void __fastcall QUESTS_StatusCyclerEx(D2GameStrc* game,D2UnitStrc* player,unsigned char id); // 0x00544190
-
-extern unsigned int gnAct1Q6NpcMessageIndices[]; // 0x007382C4
 
 inline D2BitBufferStrc* QUESTS_GetPlayerQuestFlags_Inline(D2GameStrc* pGame, D2UnitStrc* pPlayer)
 {

@@ -206,6 +206,8 @@ D2NPCMessageTableStrc gpAct5Q5NpcMessages[9] = { // 0x00735100
     }
 };
 
+unsigned int gnA5Q5NpcActivateIndices[7] = { 0xFFFFFFFF, 0, 1, 2, 3, 4, 0 }; // 0x007357E4
+
 void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
 
 void __fastcall ACT5Q5_Callback02_NpcDeactivate(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg); // 0x0058BE80
@@ -240,8 +242,6 @@ struct D2BitBufferStrc;
 
 struct D2TextHeaderStrc;
 
-
-extern unsigned int gnA5Q5NpcActivateIndices[];  // 0x007357E4
 
 
 #define UNIT_OBJECT 2
