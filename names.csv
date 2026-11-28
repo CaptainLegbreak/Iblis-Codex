@@ -8893,7 +8893,7 @@ address,name,source,alias
 0x00573140,MONSTERAI_IsInteractionReady,d2moo,
 0x00573180,MONSTERAI_CloseNpcInteractions,d2moo,
 0x00573270,MONSTERAI_AssignHireling,d2moo,
-0x00573470,sub_00573470_GetMonStats2Record,placeholder,
+0x00573470,MONSTER_GetMonPropTxtRecord,inferred,
 0x005734C0,MONSTER_SetAiState,declared,
 0x005734E0,MONSTER_GetAiState,declared,
 0x00573500,MONSTER_SetLevelId,declared,

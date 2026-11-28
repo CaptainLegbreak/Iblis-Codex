@@ -41981,20 +41981,14 @@
    ]
   },
   {
-   "file": "Source/D2Game/Unknown_0053EFC0.cpp",
+   "file": "Source/D2Game/GAME/CCmd.cpp",
    "rank": 0,
    "functions": [
     {
      "va": "0x0053EFC0",
      "length": 43,
-     "name": "@CCMD_IsStringZeroTerminated@8"
-    }
-   ]
-  },
-  {
-   "file": "Source/D2Game/GAME/CCmd.cpp",
-   "rank": 0,
-   "functions": [
+     "name": "CCMD_IsStringZeroTerminated"
+    },
     {
      "va": "0x0053EFF0",
      "length": 263,
@@ -46301,20 +46295,14 @@
    ]
   },
   {
-   "file": "Source/D2Game/Unknown_00573470.cpp",
+   "file": "Source/D2Game/MONSTER/Monster.cpp",
    "rank": 0,
    "functions": [
     {
      "va": "0x00573470",
      "length": 70,
-     "name": "sub_00573470_GetMonStats2Record"
-    }
-   ]
-  },
-  {
-   "file": "Source/D2Game/MONSTER/Monster.cpp",
-   "rank": 0,
-   "functions": [
+     "name": "MONSTER_GetMonPropTxtRecord"
+    },
     {
      "va": "0x005734C0",
      "length": 20,
