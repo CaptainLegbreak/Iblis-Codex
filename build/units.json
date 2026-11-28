@@ -61886,6 +61886,10 @@
      "name": "?DATATBLS_GetBinFileHandle@@YIXPAXPBDPAPAXPAH3@Z"
     },
     {
+     "va": "0x00613F80",
+     "length": 15520
+    },
+    {
      "va": "0x00617C20",
      "length": 7,
      "name": "?DATATBLS_LoadSkills@@YIXPAX@Z"
@@ -61934,16 +61938,6 @@
      "va": "0x00625560",
      "length": 61,
      "name": "STATLIST_GetUnitStatBonus"
-    }
-   ]
-  },
-  {
-   "file": "Source/D2Common/DATATBLS/DataTbls_00613F80.cpp",
-   "rank": 0,
-   "functions": [
-    {
-     "va": "0x00613F80",
-     "length": 15520
     }
    ]
   },
