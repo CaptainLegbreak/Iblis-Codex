@@ -371,7 +371,7 @@ extern D2MonCmdRecordStrc gaMonCmdRecords[];                                    
 
 void __cdecl GAME_ResetMouseState(); // 0x0044DA40
 
-void __fastcall AUTOMAP_SetUnitFlag(D2UnitStrc* pUnit, int nArg, int nValue);                                      // 0x00457460
+extern "C" void __fastcall AUTOMAP_SetUnitFlag(D2UnitStrc* pUnit, unsigned int dwMask, int bSet); // 0x00457460
 
 
 
