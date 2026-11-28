@@ -37,7 +37,7 @@ extern D2ConfigStrc* gpCharInfo; // 0x0077BBD8
 extern D2WinControlStrc* gpCreateName; // 0x00798C2C
 extern D2WinControlStrc* gpCreatePassword; // 0x00798C30
 extern D2WinControlStrc* gpCreateDesc; // 0x00798C34
-extern D2WinControlStrc* gpEditBox_00798C3C; // 0x00798C3C
+extern D2WinControlStrc* gpLevelDiffEdit; // 0x00798C3C
 extern D2WinControlStrc* gpLevelDiffCheck; // 0x00798C40
 extern int gfCreateGameCancelled; // 0x00798CC4
 extern int gnDiffSelect; // 0x00798CD0
@@ -72,7 +72,7 @@ int __stdcall sub_004456D0_SubmitCreateGame(int nArg)
             tLogin.nValue0x44 = 1;
             if (sub_00500960_IsPressed(gpLevelDiffCheck))
             {
-                const Unicode* pLevel = sub_004FDD90_GetEditText(gpEditBox_00798C3C);
+                const Unicode* pLevel = sub_004FDD90_GetEditText(gpLevelDiffEdit);
                 UNICODE_ToAscii(szNumber, pLevel, 3);
                 tLogin.nValue0x45 = atoi(szNumber);
             }
@@ -145,7 +145,7 @@ int __stdcall sub_004456D0_SubmitCreateGame(int nArg)
             }
             else
             {
-                pValue = sub_004FDD90_GetEditText(gpEditBox_00798C3C);
+                pValue = sub_004FDD90_GetEditText(gpLevelDiffEdit);
                 UNICODE_ToUtf8(szValue, pValue, 5);
                 SRegSaveValue("Diablo II", "LVL_REST", 0, atoi(szValue));
             }
