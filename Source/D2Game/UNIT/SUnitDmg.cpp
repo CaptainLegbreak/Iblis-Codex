@@ -128,28 +128,25 @@ int __fastcall GAME_GetUnitGUID(D2UnitStrc* pUnit); // 0x00451F50
 
 static int SUNITDMG_ApplyPierce(Context* c, Record* r, int nResistance);
 
-struct Unit
-{
-    int type;
-};
-
 struct Context
 {
-    Game* game;
-    Difficulty* difficulty;
-    Unit* attacker;
-    Unit* defender;
+    D2GameStrc* game;
+    D2DifficultyLevelsTxt* difficulty;
+    D2UnitStrc* attacker;
+    D2UnitStrc* defender;
     int attackerFlag;
     int defenderFlag;
-    Damage* damage;
-    int zeroReduction;
-    int flatReduction1;
-    int flatReduction2;
+    D2DamageStrc* damage;
+    int nDamageReduction[3];
 };
 
 extern Record gVar_00732980_Records[12]; // 0x00732980
 
-extern int __fastcall sub_00451F30_HasFlags(Unit*,unsigned int); // 0x00451F30
+extern int __fastcall sub_00451F30_HasFlags(D2UnitStrc*,unsigned int); // 0x00451F30
+
+void __fastcall DEBUG_Stub9(D2GameStrc*,D2UnitStrc*,D2UnitStrc*,int,int,int,int,const char*,unsigned char); // 0x005347D0
+
+void __fastcall DEBUG_ReportAbsorb(D2GameStrc*,D2UnitStrc*,D2UnitStrc*,int,const char*); // 0x005347E0
 
 typedef void (__fastcall* StatListRemoveCallback)(D2UnitStrc* pUnit, int nState, D2StatListStrc* pStatList);
 
@@ -414,7 +411,7 @@ static int __cdecl SUNITDMG_GetDamageReductionShift(Context* c);
 
 static void __cdecl SUNITDMG_ApplyFreezeDurationModifiers(Context* c);
 
-void __fastcall SUNITDMG_CalculateTotalDamage(Game* game,Unit* attacker,Unit* defender,Damage* damage);
+void __fastcall SUNITDMG_CalculateTotalDamage(D2GameStrc* game,D2UnitStrc* attacker,D2UnitStrc* defender,D2DamageStrc* damage);
 
 static int __cdecl SUNITDMG_GetEffectiveResistance(Context* c,Record* r);
 
@@ -1312,14 +1309,14 @@ static int __cdecl SUNITDMG_GetEffectiveResistance(Context* c,Record* r)
 {
     int resistance=0;
     if(r->resistanceStat!=-1)
-        resistance=sub_00625480_Stat(c->defender,r->resistanceStat,0);
+        resistance=STATLIST_UnitGetStatValue(c->defender,r->resistanceStat,0);
     resistance=SUNITDMG_ApplyPierce(c,r,resistance);
     if(!c->defenderFlag && r->resistanceStat!=36 && r->resistanceStat!=37)
     {
-        if(FIELD(c->game,112)) resistance+=FIELD(c->difficulty,0);
+        if(c->game->bExpansion) resistance+=c->difficulty->dwResistPenalty;
         else
         {
-            switch(BYTEFIELD(c->game,109))
+            switch(c->game->nDifficulty)
             {
             case 1: resistance-=20; break;
             case 2: resistance-=50; break;
@@ -1341,7 +1338,7 @@ static int __cdecl SUNITDMG_GetEffectiveResistance(Context* c,Record* r)
             int maximum=75;
             const int nMaximumStat=r->maximumStat;
             if(nMaximumStat!=-1)
-                maximum=sub_00625480_Stat(c->defender,nMaximumStat,0)+75;
+                maximum=STATLIST_UnitGetStatValue(c->defender,nMaximumStat,0)+75;
             else if(r->resistanceStat==36) maximum=50;
             if(maximum>=95) maximum=95;
             resistance=(resistance>-100 ? resistance : -100)<maximum ? (resistance>-100 ? resistance : -100) : maximum;
@@ -1394,19 +1391,19 @@ static int __cdecl sub_0057BF10_Absorb(Record* r,Context* c,int amount)
 {
     if(r->absorbPercentStat!=-1)
     {
-        int percent=sub_00625480_Stat(c->defender,r->absorbPercentStat,0);
+        int percent=STATLIST_UnitGetStatValue(c->defender,r->absorbPercentStat,0);
         if(percent>=40) percent=40;
         if(percent>0)
         {
             int absorbed=DATATBLS_ApplyRatio(amount,percent,100);
-            FIELD(c->damage,72)+=absorbed;
+            c->damage->dwAbsLife+=absorbed;
             amount-=absorbed;
         }
-        int absorbed=sub_00625480_Stat(c->defender,r->absorbFlatStat,0)<<8;
+        int absorbed=STATLIST_UnitGetStatValue(c->defender,r->absorbFlatStat,0)<<8;
         if(absorbed>0)
         {
             if(absorbed>=amount) absorbed=amount;
-            FIELD(c->damage,72)+=absorbed;
+            c->damage->dwAbsLife+=absorbed;
             amount-=absorbed;
         }
     }
@@ -1425,13 +1422,13 @@ static int __stdcall SUNITDMG_ApplyResistancesAndAbsorb(int ignore,Context* c,Re
     {
         if(resistance>0) resistance=0;
     }
-    else amount-=FIELD(c,28+4*r->reductionIndex);
+    else amount-=c->nDamageReduction[r->reductionIndex];
     if(amount>0 && resistance)
     {
         if(resistance>=100) resistance=100;
         amount=DATATBLS_ApplyRatio(amount,100-resistance,100);
     }
-    DEBUG_Stub9(c->game,c->attacker,c->defender,originalAmount,resistance,FIELD(c,28+4*r->reductionIndex),amount,r->name,r->flags);
+    DEBUG_Stub9(c->game,c->attacker,c->defender,originalAmount,resistance,c->nDamageReduction[r->reductionIndex],amount,r->name,r->flags);
     originalAmount=amount;
     if(!ignore)
     {
@@ -1448,10 +1445,10 @@ static int __cdecl SUNITDMG_GetDamageReductionShift(Context* c)
 {
     if(c->attacker && c->defender && c->attacker!=c->defender)
     {
-        if(c->defender->type==0)
+        if(c->defender->dwUnitType==0)
         {
-            if(c->attacker->type==0 || MONSTERS_GetHirelingTypeId(c->attacker)) return 17;
-            Unit* attacker=c->attacker;
+            if(c->attacker->dwUnitType==0 || MONSTERS_GetHirelingTypeId(c->attacker)) return 17;
+            D2UnitStrc* attacker=c->attacker;
             if(sub_00451F30_HasFlags(attacker,0x80000000u) || MONSTERS_GetHirelingTypeId(attacker)) return 17;
         }
         else
@@ -1459,13 +1456,13 @@ static int __cdecl SUNITDMG_GetDamageReductionShift(Context* c)
             if(MONSTERS_GetHirelingTypeId(c->defender) && MONSTERS_GetHirelingTypeId(c->attacker)) return 25;
             if(MONSTERS_GetHirelingTypeId(c->attacker) && MONSTERS_IsBoss(0,c->defender))
             {
-                Difficulty* difficulty=c->difficulty;
-                if(difficulty) return FIELD(difficulty,56);
+                D2DifficultyLevelsTxt* difficulty=c->difficulty;
+                if(difficulty) return difficulty->dwHireableBossDamagePercent;
                 return 100;
             }
             if(MONSTERS_IsPrimeEvil(c->attacker))
             {
-                Unit* defender=c->defender;
+                D2UnitStrc* defender=c->defender;
                 if(sub_00451F30_HasFlags(defender,0x80000000u)) return MONSTERS_GetHirelingTypeId(defender) ? 200 : 400;
             }
         }
@@ -1476,41 +1473,41 @@ static int __cdecl SUNITDMG_GetDamageReductionShift(Context* c)
 // 0x0057C140
 static void __cdecl SUNITDMG_ApplyFreezeDurationModifiers(Context* c)
 {
-    if(FIELD(c->damage,48)>0 || FIELD(c->damage,52)>0)
+    if(c->damage->dwColdLen>0 || c->damage->dwFrzLen>0)
     {
         if(STATLIST_UnitGetItemStatOrSkillStatValue(c->defender,153,0))
         {
-            FIELD(c->damage,48)=0;
-            FIELD(c->damage,52)=0;
+            c->damage->dwColdLen=0;
+            c->damage->dwFrzLen=0;
         }
         else if(STATLIST_UnitGetItemStatOrSkillStatValue(c->defender,118,0))
         {
-            FIELD(c->damage,48)/=2;
-            FIELD(c->damage,52)/=2;
+            c->damage->dwColdLen/=2;
+            c->damage->dwFrzLen/=2;
         }
     }
-    if(FIELD(c->damage,44)>0 && STATES_CheckState(c->defender,133)) FIELD(c->damage,44)=0;
-    if(FIELD(c->damage,24)>0 && STATES_CheckState(c->defender,131)) FIELD(c->damage,24)=0;
+    if(c->damage->dwPoisLen>0 && STATES_CheckState(c->defender,133)) c->damage->dwPoisLen=0;
+    if(c->damage->dwBurnLen>0 && STATES_CheckState(c->defender,131)) c->damage->dwBurnLen=0;
 }
 
 // 0x0057C1E0
-void __fastcall SUNITDMG_CalculateTotalDamage(Game* game,Unit* attacker,Unit* defender,Damage* damage)
+void __fastcall SUNITDMG_CalculateTotalDamage(D2GameStrc* game,D2UnitStrc* attacker,D2UnitStrc* defender,D2DamageStrc* damage)
 {
     Context c;
     c.game=game;
-    c.difficulty=sub_00611D30_Difficulty(BYTEFIELD(game,109));
+    c.difficulty=DATATBLS_GetDifficultyLevelsTxtRecord(game->nDifficulty);
     c.attacker=attacker;
     c.defender=defender;
     c.damage=damage;
-    c.attackerFlag=attacker && attacker->type==1 && !MONSTERS_GetHirelingTypeId(attacker);
-    c.defenderFlag=defender && defender->type==1 && !MONSTERS_GetHirelingTypeId(defender);
-    c.zeroReduction=0;
-    int reduction=sub_00625480_Stat(defender,34,0)<<8;
-    if(reduction>0 && FIELD(damage,84)>0) reduction=DATATBLS_ApplyRatio(reduction,FIELD(damage,84),1024);
-    c.flatReduction1=reduction;
-    reduction=sub_00625480_Stat(defender,35,0)<<8;
-    if(reduction>0 && FIELD(damage,84)>0) reduction=DATATBLS_ApplyRatio(reduction,FIELD(damage,84),1024);
-    c.flatReduction2=reduction;
+    c.attackerFlag=attacker && attacker->dwUnitType==1 && !MONSTERS_GetHirelingTypeId(attacker);
+    c.defenderFlag=defender && defender->dwUnitType==1 && !MONSTERS_GetHirelingTypeId(defender);
+    c.nDamageReduction[0]=0;
+    int reduction=STATLIST_UnitGetStatValue(defender,34,0)<<8;
+    if(reduction>0 && damage->dwPiercePct>0) reduction=DATATBLS_ApplyRatio(reduction,damage->dwPiercePct,1024);
+    c.nDamageReduction[1]=reduction;
+    reduction=STATLIST_UnitGetStatValue(defender,35,0)<<8;
+    if(reduction>0 && damage->dwPiercePct>0) reduction=DATATBLS_ApplyRatio(reduction,damage->dwPiercePct,1024);
+    c.nDamageReduction[2]=reduction;
     int scale=SUNITDMG_GetDamageReductionShift(&c);
     if(scale!=100)
     {
@@ -1529,23 +1526,23 @@ void __fastcall SUNITDMG_CalculateTotalDamage(Game* game,Unit* attacker,Unit* de
     SUNITEVENT_Trigger(game,11,defender,attacker,damage);
     SUNITDMG_ApplyFreezeDurationModifiers(&c);
     int ignore=0;
-    if(defender && defender->type==1)
+    if(defender && defender->dwUnitType==1)
     {
         int classB=MONSTERS_IsUndead(defender);
         int classA=MONSTERS_IsDemon(defender);
-        if(classB && (FIELD(damage,0)&256)) ignore=1;
-        if(classA && (FIELD(damage,0)&512)) ignore=1;
-        if(!classB && !classA && (FIELD(damage,0)&1024)) ignore=1;
+        if(classB && (damage->dwHitFlags&256)) ignore=1;
+        if(classA && (damage->dwHitFlags&512)) ignore=1;
+        if(!classB && !classA && (damage->dwHitFlags&1024)) ignore=1;
     }
-    else if(FIELD(damage,0)&1024) ignore=1;
+    else if(damage->dwHitFlags&1024) ignore=1;
     Record* r=gVar_00732980_Records;
     for(int i=0;i<12;++i,++r)
     {
         if(r->requiresAttackerFlag && !c.attackerFlag) break;
         SUNITDMG_ApplyResistancesAndAbsorb(ignore,&c,r);
     }
-    FIELD(damage,76)=FIELD(damage,8)+(FIELD(damage,40)+FIELD(damage,36)+FIELD(damage,32)+FIELD(damage,28)+FIELD(damage,16));
-    if(c.attackerFlag) FIELD(damage,76)+=FIELD(damage,56);
+    damage->dwDmgTotal=damage->dwPhysDamage+(damage->dwPoisDamage+damage->dwColdDamage+damage->dwMagDamage+damage->dwLtngDamage+damage->dwFireDamage);
+    if(c.attackerFlag) damage->dwDmgTotal+=damage->dwLifeLeech;
 }
 
 static inline D2MonStatsTxt* MONSTERS_GetMonStatsTxtRecordFromUnitInline(D2UnitStrc* pUnit)
