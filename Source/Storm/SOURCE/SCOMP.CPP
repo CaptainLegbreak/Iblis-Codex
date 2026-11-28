@@ -1,4 +1,5 @@
 #include "Storm.h"
+#include "CCritSect.h"
 #include "D2GameTypes.h"
 #include "D2StormLink.h"
 #include "stpl.h"
@@ -217,12 +218,6 @@ struct CHuffmanCache : CHuffman
     unsigned int Decompress(void* pOutput, unsigned int nOutputSize, CBitInput* pInput);   // 0x0041F740
 };
 
-
-extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(D2CriticalSectionStrc* pLock); // 0x006CC218
-
-extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(D2CriticalSectionStrc* pLock); // 0x006CC214
-
-extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(D2CriticalSectionStrc* pLock); // 0x006CC1FC
 
 extern "C" void* __stdcall SMemAlloc(unsigned int nSize, const char* szFile, int nLine, unsigned int dwFlags); // 0x00413020
 
@@ -902,15 +897,6 @@ static void* gpWorkBuffer_0077920C; // 0x0077920C
 
 static unsigned long gdwWorkBufferOwner_00779210; // 0x00779210
 
-extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(D2CriticalSectionStrc* pLock); // 0x006CC210
-
-// A critical section for the whole run: initialized before main, deleted at exit.
-struct CCritSect : D2CriticalSectionStrc
-{
-    CCritSect() { InitializeCriticalSection(this); }
-    ~CCritSect() { DeleteCriticalSection(this); }
-};
-
 // build: symbol ??__EgtWorkBufferLock_00779214@@YAXXZ 0x006CA8C0
 // build: symbol ??__FgtWorkBufferLock_00779214@@YAXXZ 0x006CB300
 static CCritSect gtWorkBufferLock_00779214; // 0x00779214
@@ -918,7 +904,7 @@ static CCritSect gtWorkBufferLock_00779214; // 0x00779214
 // 0x0041E440
 static void* s_AllocDecompressBuffer(unsigned int nSize, int* pbShared)
 {
-    EnterCriticalSection(&gtWorkBufferLock_00779214);
+    gtWorkBufferLock_00779214.Enter();
     const unsigned long dwThreadId = GetCurrentThreadId();
     if (!gpWorkBuffer_0077920C)
     {
@@ -930,7 +916,7 @@ static void* s_AllocDecompressBuffer(unsigned int nSize, int* pbShared)
     {
         void* pBuffer = SMemAlloc(nSize, ".\\SOURCE\\SCOMP.CPP", 0x626, 0);
         *pbShared = 0;
-        LeaveCriticalSection(&gtWorkBufferLock_00779214);
+        gtWorkBufferLock_00779214.Leave();
         return pBuffer;
     }
     if (gnWorkBufferSize_00779208 < nSize)
@@ -942,7 +928,7 @@ static void* s_AllocDecompressBuffer(unsigned int nSize, int* pbShared)
     *pbShared = 1;
     gdwWorkBufferOwner_00779210 = dwThreadId;
     void* pBuffer = gpWorkBuffer_0077920C;
-    LeaveCriticalSection(&gtWorkBufferLock_00779214);
+    gtWorkBufferLock_00779214.Leave();
     return pBuffer;
 }
 
@@ -953,15 +939,15 @@ static void __stdcall FreeWorkBuffer(int bShared, void* pBuffer)
     {
         return;
     }
-    EnterCriticalSection(&gtWorkBufferLock_00779214);
+    gtWorkBufferLock_00779214.Enter();
     if (bShared)
     {
         gdwWorkBufferOwner_00779210 = 0;
-        LeaveCriticalSection(&gtWorkBufferLock_00779214);
+        gtWorkBufferLock_00779214.Leave();
         return;
     }
     SMemFree(pBuffer, ".\\SOURCE\\SCOMP.CPP", 0x647, 0);
-    LeaveCriticalSection(&gtWorkBufferLock_00779214);
+    gtWorkBufferLock_00779214.Leave();
 }
 
 #define OVERLAP(a, b, n) ((a) + (n) > (b) && (b) + (n) > (a))
