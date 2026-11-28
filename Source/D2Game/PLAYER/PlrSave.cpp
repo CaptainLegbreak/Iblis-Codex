@@ -307,7 +307,7 @@ extern "C" const char gszPlrSaveSourceFile[]; // 0x006E09AC
 
 typedef int (__stdcall* FARPROC)();
 
-extern int gnUnchangedSaveCount; // 0x00883D6C
+int gnUnchangedSaveCount; // 0x00883D6C
 
 extern "C" __declspec(dllimport) int __stdcall IsBadCodePtr(FARPROC lpfn); // 0x006CC34C
 
