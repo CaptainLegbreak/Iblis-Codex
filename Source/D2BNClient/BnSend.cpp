@@ -2570,20 +2570,6 @@ void* __cdecl sub_00520650_GetInfoText()
     return gszInfoText;
 }
 
-// Kept noinline: BNSEND_SplitPackets (0x51C760) calls this out of line in the image; without it the compiler inlines it there.
-// 0x00521B00
-__declspec(noinline) int __fastcall BNSEND_DispatchPacket(unsigned char nId, const void* pData, int nSize)
-{
-    int nResult = 0;
-    if (nId < 0x5E)
-    {
-        if (gapfnPacketHandlers[nId])
-            nResult = gapfnPacketHandlers[nId](pData, nSize);
-        ganSlotArrayA[nId] = 1;
-    }
-    return nResult;
-}
-
 static unsigned int GetUILanguageId()
 {
     void* hKernel = LoadLibraryA(gszKernel32);

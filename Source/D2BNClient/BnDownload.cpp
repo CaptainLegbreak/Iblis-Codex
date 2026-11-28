@@ -2643,6 +2643,23 @@ int __fastcall BNDOWNLOAD_HandleRequiredWork(const void* pData, unsigned int nSi
     return 1;
 }
 
+typedef int (__fastcall* D2BnPacketHandler)(const void* pData, int nSize);
+
+extern D2BnPacketHandler gapfnPacketHandlers[]; // 0x0072FFB0
+
+// 0x00521B00
+int __fastcall BNSEND_DispatchPacket(unsigned char nId, const void* pData, int nSize)
+{
+    int nResult = 0;
+    if (nId < 0x5E)
+    {
+        if (gapfnPacketHandlers[nId])
+            nResult = gapfnPacketHandlers[nId](pData, nSize);
+        ganSlotArrayA[nId] = 1;
+    }
+    return nResult;
+}
+
 // 0x00521B40
 static long BNDOWNLOAD_GetTime(long* pTime)
 {
