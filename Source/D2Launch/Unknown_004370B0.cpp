@@ -9,6 +9,7 @@
 #include "D2MultiTypes.h"
 #include "D2LangApi.h"
 #include "D2WinApi.h"
+#include "D2WinControls.h"
 
 struct D2ComInterfaceStrc;
 
@@ -35,14 +36,14 @@ void __cdecl MAINMENUS_DestroyControls(); // 0x0042F3F0
 
 
 
-int __stdcall CONTROL_SetFocusedEditBox(D2WinControlStrc* pEditBox); // 0x004F91C0
+int __stdcall CONTROL_SetFocusedEditBox(D2WinEditBoxStrc* pEditBox); // 0x004F91C0
 
 int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
 
 extern D2ConfigStrc* gpLaunchRecord; // 0x007795D4
 
 
-int __fastcall D2Win_10051(D2WinControlStrc* pTextBox, const Unicode* wszText, int nColor, char bIsWrapped, int nIndent); // 0x004FC9B0
+int __fastcall D2Win_10051(D2WinTextBoxStrc* ptTextData, const Unicode* wszText, int nColor, char bIsWrapped, int nIndent); // 0x004FC9B0
 
 void __fastcall MAINMENUS_ShowText(const Unicode* pText, D2LaunchDoneFn pfnDone); // 0x00433450
 
@@ -120,7 +121,7 @@ extern D2WinControlStrc* gpControl_007799D4; // 0x007799D4
 void __cdecl MAINMENUS_UpdateTwoEditOk(); // 0x00436CF0
 
 
-const Unicode* __fastcall D2Win_10077_EDITBOX_GetText(D2WinControlStrc*); // 0x004FDD90
+const Unicode* __fastcall D2Win_10077_EDITBOX_GetText(D2WinEditBoxStrc* pEditBox); // 0x004FDD90
 
 
 
@@ -222,8 +223,8 @@ int __stdcall MAINMENUS_OnConnectCancel(int nArg)
 // 0x00436CF0
 void __cdecl MAINMENUS_UpdateTwoEditOk()
 {
- const Unicode* pText1=D2Win_10077_EDITBOX_GetText(gpEdit_007799CC);
- const Unicode* pText2=D2Win_10077_EDITBOX_GetText(gpEdit_007799D0);
+ const Unicode* pText1=D2Win_10077_EDITBOX_GetText(static_cast<D2WinEditBoxStrc*>(gpEdit_007799CC));
+ const Unicode* pText2=D2Win_10077_EDITBOX_GetText(static_cast<D2WinEditBoxStrc*>(gpEdit_007799D0));
  int bOk=UNICODE_StrLen(pText1)>0;
  bOk|=UNICODE_StrLen(pText2)>0;
  CONTROL_SetEnabled(gpControl_007799D4,bOk);
@@ -258,7 +259,7 @@ void __cdecl CHARSEL_CreateConnectScreen()
     gpControl_007799D4 = MAINMENUS_CreateControl(0x128);
     MAINMENUS_CreateControl(0x129);
     MAINMENUS_CreateControl(0x12A);
-    CONTROL_SetFocusedEditBox(gpEdit_007799CC);
+    CONTROL_SetFocusedEditBox(static_cast<D2WinEditBoxStrc*>(gpEdit_007799CC));
     sub_004FDDD0_LinkTab(gpEdit_007799CC, gpEdit_007799D0);
     sub_004FDDD0_LinkTab(gpEdit_007799D0, gpEdit_007799CC);
     MAINMENUS_UpdateTwoEditOk();
@@ -308,9 +309,9 @@ void __cdecl MAINMENUS_CreateEmailScreen()
     }
     CHARSEL_CreateBaseScreen();
     D2WinControlStrc* pControl = MAINMENUS_CreateControl(0x12B);
-    D2Win_10051(pControl, D2LANG_GetStringFromTblIndex(0x2B6A), 0x0, 0x0, 0x0);
+    D2Win_10051(static_cast<D2WinTextBoxStrc*>(pControl), D2LANG_GetStringFromTblIndex(0x2B6A), 0x0, 0x0, 0x0);
     pControl = MAINMENUS_CreateControl(0x12E);
-    D2Win_10051(pControl, D2LANG_GetStringFromTblIndex(0x2B5F), 0x0, 0x0, 0x0);
+    D2Win_10051(static_cast<D2WinTextBoxStrc*>(pControl), D2LANG_GetStringFromTblIndex(0x2B5F), 0x0, 0x0, 0x0);
     MAINMENUS_CreateControl(0x12F);
     pControl = MAINMENUS_CreateControl(0x130);
     sub_004FD060_SetText(pControl, D2LANG_GetStringFromTblIndex(0x1468));
@@ -324,7 +325,7 @@ void __cdecl MAINMENUS_CreateEmailScreen()
     gpEdit_007799E0 = MAINMENUS_CreateControl(0x134);
     sub_004FDB00_SetEnterCallback(gpEdit_007799E0, MAINMENUS_OnEditChange);
     sub_004FFE10_SetTextA(gpEdit_007799DC, gpLaunchRecord->szAccount);
-    CONTROL_SetFocusedEditBox(gpEdit_007799DC);
+    CONTROL_SetFocusedEditBox(static_cast<D2WinEditBoxStrc*>(gpEdit_007799DC));
     sub_004FDDD0_LinkTab(gpEdit_007799DC, gpEdit_007799E0);
     sub_004FDDD0_LinkTab(gpEdit_007799E0, gpEdit_007799DC);
     gpButton = MAINMENUS_CreateControl(0x12C);
@@ -349,13 +350,13 @@ void __cdecl MAINMENUS_CreateInfoScreen()
     }
     CHARSEL_CreateBaseScreen();
     D2WinControlStrc* pControl = MAINMENUS_CreateControl(0x135);
-    D2Win_10051(pControl, D2LANG_GetStringFromTblIndex(0x2B65), 0x0, 0x0, 0x0);
+    D2Win_10051(static_cast<D2WinTextBoxStrc*>(pControl), D2LANG_GetStringFromTblIndex(0x2B65), 0x0, 0x0, 0x0);
     pControl = MAINMENUS_CreateControl(0x136);
-    D2Win_10051(pControl, D2LANG_GetStringFromTblIndex(0x2B66), 0x0, 0x0, 0x0);
+    D2Win_10051(static_cast<D2WinTextBoxStrc*>(pControl), D2LANG_GetStringFromTblIndex(0x2B66), 0x0, 0x0, 0x0);
     pControl = MAINMENUS_CreateControl(0x137);
-    D2Win_10051(pControl, D2LANG_GetStringFromTblIndex(0x2B67), 0x0, 0x0, 0x0);
+    D2Win_10051(static_cast<D2WinTextBoxStrc*>(pControl), D2LANG_GetStringFromTblIndex(0x2B67), 0x0, 0x0, 0x0);
     pControl = MAINMENUS_CreateControl(0x138);
-    D2Win_10051(pControl, D2LANG_GetStringFromTblIndex(0x2B68), 0x0, 0x0, 0x0);
+    D2Win_10051(static_cast<D2WinTextBoxStrc*>(pControl), D2LANG_GetStringFromTblIndex(0x2B68), 0x0, 0x0, 0x0);
     MAINMENUS_CreateControl(0x139);
     MAINMENUS_CreateControl(0x13A);
     MAINMENUS_CreateControl(0x13B);
@@ -432,9 +433,9 @@ void __cdecl MAINMENUS_CreatePasswordScreen()
     }
     CHARSEL_CreateBaseScreen();
     D2WinControlStrc* pControl = MAINMENUS_CreateControl(0x13D);
-    D2Win_10051(pControl, D2LANG_GetStringFromTblIndex(0x2B6C), 0x0, 0x0, 0x0);
+    D2Win_10051(static_cast<D2WinTextBoxStrc*>(pControl), D2LANG_GetStringFromTblIndex(0x2B6C), 0x0, 0x0, 0x0);
     pControl = MAINMENUS_CreateControl(0x13E);
-    D2Win_10051(pControl, D2LANG_GetStringFromTblIndex(0x2B70), 0x0, 0x0, 0x0);
+    D2Win_10051(static_cast<D2WinTextBoxStrc*>(pControl), D2LANG_GetStringFromTblIndex(0x2B70), 0x0, 0x0, 0x0);
     MAINMENUS_CreateControl(0x13F);
     pControl = MAINMENUS_CreateControl(0x140);
     sub_004FD060_SetText(pControl, D2LANG_GetStringFromTblIndex(0x1468));
@@ -460,7 +461,7 @@ void __cdecl MAINMENUS_CreatePasswordScreen()
     sub_004FDB00_SetEnterCallback(gpNewPasswordConfirmEdit, sub_004372A0_OnEnter);
     gpPasswordOk = MAINMENUS_CreateControl(0x14B);
     MAINMENUS_CreateControl(0x14C);
-    CONTROL_SetFocusedEditBox(gpChangePwAccountEdit);
+    CONTROL_SetFocusedEditBox(static_cast<D2WinEditBoxStrc*>(gpChangePwAccountEdit));
     sub_004FDDD0_LinkTab(gpChangePwAccountEdit, gpOldPasswordEdit);
     sub_004FDDD0_LinkTab(gpOldPasswordEdit, gpNewPasswordEdit);
     sub_004FDDD0_LinkTab(gpNewPasswordEdit, gpNewPasswordConfirmEdit);
@@ -519,7 +520,7 @@ void __cdecl MAINMENUS_CreateStatusScreen()
     D2Win_10030_CONTROL_ToggleFourthFlag(pOther, 0x1);
     D2WinControlStrc* pText = MAINMENUS_CreateFromTemplate(0xE4);
     D2Win_10030_CONTROL_ToggleFourthFlag(pText, 0x1);
-    D2Win_10051(pText, D2LANG_GetStringFromTblIndex(0x1433), 0x0, 0x0, 0x0);
+    D2Win_10051(static_cast<D2WinTextBoxStrc*>(pText), D2LANG_GetStringFromTblIndex(0x1433), 0x0, 0x0, 0x0);
     gpStatusText = MAINMENUS_CreateFromTemplate(0xE5);
     D2Win_10030_CONTROL_ToggleFourthFlag(gpStatusText, 0x1);
     gpCounterText = MAINMENUS_CreateFromTemplate(0xE6);
