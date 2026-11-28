@@ -17086,17 +17086,6 @@
    ]
   },
   {
-   "file": "Source/D2Client/Unknown_00463BC0.cpp",
-   "rank": 0,
-   "functions": [
-    {
-     "va": "0x00463BC0",
-     "length": 49,
-     "name": "?SCMD_PlaceUnitInRoom@@YGXPAUD2UnitStrc@@PAUD2ActiveRoomStrc@@HH@Z"
-    }
-   ]
-  },
-  {
    "file": "Source/D2Client/UNIT/CUnit.cpp",
    "rank": 0,
    "functions": [
@@ -17172,6 +17161,11 @@
      "va": "0x00463B80",
      "length": 53,
      "name": "?CUNIT_QueueIdleMove@@YAXPAUD2UnitStrc@@@Z"
+    },
+    {
+     "va": "0x00463BC0",
+     "length": 49,
+     "name": "?SCMD_PlaceUnitInRoom@@YGXPAUD2UnitStrc@@PAUD2ActiveRoomStrc@@HH@Z"
     },
     {
      "va": "0x00463C60",
