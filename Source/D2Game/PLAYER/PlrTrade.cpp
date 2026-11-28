@@ -125,7 +125,7 @@ void __stdcall ITEMS_SetInvPage(D2UnitStrc* pItem, unsigned char nPage); // 0x00
 
 void __stdcall ITEMS_SetItemCell(D2UnitStrc* pItem, unsigned char nItemCell); // 0x00628320
 
-int __stdcall ITEMS_GetEarLevel(D2UnitStrc* pItem); // 0x006283A0
+unsigned char __stdcall ITEMS_GetEarLevel(D2UnitStrc* pItem); // 0x006283A0
 
 
 int __stdcall ITEMS_GetItemType(D2UnitStrc* pItem); // 0x0062B400
