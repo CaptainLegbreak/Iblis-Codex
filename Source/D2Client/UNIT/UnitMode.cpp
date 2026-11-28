@@ -34,7 +34,6 @@ struct D2UnitStrc;
 
 #define D2_ABS(n) ((n) < 0 ? -(n) : (n))
 
-struct D2ClientSkillCmdStrc;
 
 struct D2PlayerDataStrc;
 
@@ -48,16 +47,6 @@ struct D2UnitTargetStrc;
 
 
 
-struct D2ClientSkillCmdStrc
-{
-    int nSkillId;
-    int nOwnerGUID;
-    int nTargetType;
-    int f_C;
-    int unk0x10;
-    int unk0x14;
-    int unk0x18;
-};
 
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);
 
@@ -68,7 +57,7 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount();
 
 
 
-int __fastcall SKILLS_StartSkillOnUnit(D2UnitStrc* pUnit, D2ClientSkillCmdStrc* pArgs); // 0x004C6EB0
+int __fastcall SKILLS_StartSkillOnUnit(D2UnitStrc* pUnit, D2ClientSkillArgsStrc* pArgs); // 0x004C6EB0
 
 
 void __stdcall PATH_SetTargetUnit(D2DynamicPathStrc* pPath, D2UnitStrc* pTargetUnit); // 0x00648B90
@@ -455,7 +444,7 @@ void __fastcall UNITMODE_InteractWithUnit(unsigned short nType, int nUnitId)
         {
             UNITS_UpdateDirectionAndSpeed(pPlayer, CLIENTS_GetUnitX(pUnit), CLIENTS_GetUnitY(pUnit));
 
-            D2ClientSkillCmdStrc tCmd;
+            D2ClientSkillArgsStrc tCmd;
             memset(&tCmd, 0, sizeof(tCmd));
             tCmd.nSkillId = SKILLS_GetSkillIdFromSkill(SKILLS_GetHighestLevelSkillFromUnitAndId(pPlayer, SKILL_KICK), ".\\UNIT\\UnitMode.cpp", 525);
             if (pUnit->dwClassId == 404)
@@ -494,8 +483,8 @@ void __fastcall UNITMODE_InteractWithUnit(unsigned short nType, int nUnitId)
             }
 
             tCmd.nOwnerGUID = -1;
-            tCmd.nTargetType = 2;
-            tCmd.f_C = nUnitId;
+            tCmd.nArg1 = 2;
+            tCmd.nArg2 = nUnitId;
             SKILLS_StartSkillOnUnit(pPlayer, &tCmd);
         }
         break;
