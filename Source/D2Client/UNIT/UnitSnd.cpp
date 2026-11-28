@@ -1,6 +1,7 @@
 #include "D2StateIds.h"
 #include "D2StatIds.h"
 #include "D2Client.h"
+#include "D2ClientFuncs.h"
 #include "D2DataTbls.h"
 #include "D2Txt.h"
 #include "D2Structs.h"
@@ -40,8 +41,6 @@ struct D2DirRateStrc;
 
 struct D2SkillsTxt;
 
-extern "C" const char gszEmptyAssertText; // 0x006CC837
-
 
 
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
@@ -67,25 +66,13 @@ D2SuperUniquesTxt* __stdcall DATATBLS_GetSuperUniquesTxtRecord(int nSuperUniqueI
 
 D2MonStatsTxt* __fastcall DATATBLS_GetMonStatsTxtRecord(int nMonsterId); // 0x00451F80
 
-short __fastcall MONUNIQUE_GetBossHcIdx(D2UnitStrc* pUnit); // 0x004AC7C0
-
-int __fastcall MONSTER_IsUniqueMonster(D2UnitStrc* pUnit); // 0x004AE360
-
-int __fastcall MONSTER_IsMinionMonster(D2UnitStrc* pUnit); // 0x004AE380
+// UNITSND_GetHitSounds matches only with this declaration here (docs/declaration-order.md): keep the count of
+// names ahead of it a multiple of 64.
+extern "C" const char gszEmptyAssertText; // 0x006CC837
 
 int __fastcall MONSTER_IsSuperUniqueMonster(D2UnitStrc* pUnit); // 0x004AE3A0
 
-int __fastcall MONSTERREGION_CheckMonStats2Flag(int nMonsterId, int nFlag); // 0x004638A0
-
-int __fastcall CUNIT_GetMonsterBaseId(D2UnitStrc* pUnit); // 0x00463860
-
-D2UnitStrc* __cdecl CUNIT_GetPlayerUnit(); // 0x00463DD0
-
-int __fastcall CUNIT_IsDeadOrDying(D2UnitStrc* pUnit); // 0x00464820
-
 int __fastcall sub_004B9A00(int nSoundId, D2UnitStrc* pUnit, int nArg2, int nArg3, int nArg4); // 0x004B9A00
-
-void __fastcall SOUNDINST_SetValue(int nKey, int nValue); // 0x004B9B50
 
 int __fastcall SOUNDINST_HasActiveHint(void* pEntry); // 0x004B9BE0
 
@@ -103,8 +90,6 @@ int __fastcall SOUNDHDR_GetGroupStart(int nId); // 0x00481890
 
 void __fastcall SOUNDHDR_AddVariantRefs(int nIndex, int nDelta); // 0x004822B0
 
-int __cdecl sub_0044DB00_GetTickCounter(); // 0x0044DB00
-
 int __fastcall SKILLDESC_RollPlayerSeed(int nRange); // 0x004E40A0
 
 extern "C" int __fastcall SKILLDESC_RandomInRange(int nMin, int nMax); // 0x004E4100
@@ -115,21 +100,11 @@ int __fastcall UNITSND_GetModeSound(D2UnitStrc* pUnit, int nMode); // 0x004CA810
 
 int __fastcall UNITSND_GetUnitFloorMaterial(D2UnitStrc* pUnit); // 0x004CADB0
 
-unsigned int __fastcall UNITSND_GetAnimRate(D2UnitStrc* pUnit, unsigned int nDirection); // 0x004CA500
-
-void* __fastcall UNITSND_FindUnitSfxInRange(D2UnitStrc* pUnit, int nId); // 0x004CA900
-
 void __fastcall UNITSND_PurgeUnitHints(D2UnitStrc* pUnit); // 0x004CAA10
-
-D2UnitStrc* __fastcall CUNIT_FindClientUnit(unsigned int nUnitId, int nUnitType); // 0x00463990
 
 D2SkillsTxt* __fastcall SCMD_GetSkillsTxtRecord(int nSkillId); // 0x0045C4B0
 
 void __fastcall TEXT_SetSpeechHoverText(D2UnitStrc* pUnit, int nStringId); // 0x004A0200
-
-void __fastcall UNITSND_PlayPlayerSpeech(D2UnitStrc* pUnit, unsigned short nStringId); // 0x004CB9C0
-
-int __fastcall SOUNDINST_PickNpcSound(D2UnitStrc* pUnit, int nType); // 0x004E0590
 
 void __fastcall sub_004DCE10_UpdateTimedHint(int nDelay, int nArg); // 0x004DCE10
 
@@ -147,8 +122,6 @@ unsigned int gnNeutralDelay; // 0x007C88C0
 int gaLevelVisited[1024]; // 0x007C78B8
 int gnLastLevelId; // 0x007C88CC
 
-void __fastcall UNITSND_PlayAttackSound(D2UnitStrc* pUnit, int nMode, int bDelay);                     // 0x004CB6A0
-
 static int UNITSND_GetUnitSndClassId(D2UnitStrc* pUnit);                                               // 0x004CA2C0
 
 static int UNITSND_GetUnitSndType(D2UnitStrc* pUnit);                                                  // 0x004CA320
@@ -163,8 +136,6 @@ static void UNITSND_PlaySkillSound(D2UnitStrc* pUnit, int nMode);               
 
 static void __stdcall UNITSND_PlayHitSound(D2UnitStrc* pUnit, int nMode);                              // 0x004CC410
 
-void __fastcall UNITSND_UpdateUnitSound(D2UnitStrc* pUnit, int nMode, int bModeGiven); // 0x004CC5B0
-
 static D2UnitSndPlayerStrc* UNITSND_GetPlayerSoundRecord(unsigned int nClass); // 0x004CA3E0
 
 static unsigned int UNITSND_ReadSoundTick(D2UnitStrc* pUnit); // 0x004CAB30
@@ -177,19 +148,13 @@ static void __stdcall UNITSND_WriteAsyncSoundTick(D2UnitStrc* pUnit, unsigned in
 
 static void __stdcall UNITSND_WriteStepSoundTick(D2UnitStrc* pUnit, unsigned int nTicks); // 0x004CAC30
 
-void __fastcall UNITSND_ReleaseSkillSfx(D2UnitStrc* pUnit); // 0x004CB190
-
 void __stdcall UNITSND_ReleaseNeutralSfx(D2UnitStrc* pUnit, int bArm); // 0x004CB220
 
 static int __stdcall UNITSND_GetObjectStopSound(D2UnitStrc* pUnit, int nMode, int nOldMode); // 0x004CB380
 
 static int UNITSND_GetObjectModeSound(D2UnitStrc* pUnit, int nMode); // 0x004CB3E0
 
-void __fastcall UNITSND_UpdateModeSound(D2UnitStrc* pUnit); // 0x004CB460
-
 static void UNITSND_PlayFleeSound(D2UnitStrc* pUnit); // 0x004CB950
-
-void __fastcall UNITSND_PlayInitSound(D2UnitStrc* pUnit); // 0x004CC380
 
 struct D2StaticPathStrc;
 
@@ -199,19 +164,13 @@ struct D2TileLibraryEntryStrc;
 
 struct D2SoundEnvironTxtStrc;
 
-D2SoundEnvironTxtStrc* __fastcall SOUNDHDR_GetSoundEnvironTxtRecord(int nEnvironId); // 0x00481920
-
 void __fastcall UNITSND_GetHitSounds(D2UnitStrc* pUnit, int nHitClass, int bParam, int* pSound1, int* pSound2); // 0x004CA560
-
-void __fastcall UNITSND_UpdateFootsteps(D2UnitStrc* pUnit); // 0x004CAF60
 
 extern struct D2TimedHintEntryStrc;
 
 extern struct D2TimedHintNodeStrc;
 
 void __fastcall D2SOUNDUTIL_ListAddHead(D2TimedHintNodeStrc** ppList, D2TimedHintEntryStrc* pEntry); // 0x00516950
-
-int __cdecl CUNIT_IsPlayerDeadOrMissing(); // 0x00463DF0
 
 void __fastcall ITEM_ShowTimedHint(int nStringId, int nDelayA, int nDelayC, unsigned int nIndex, int nArgE, int nDelayF, int nArgG); // 0x004DCD40
 
@@ -231,12 +190,6 @@ struct D2LevelSpeechStrc
 };
 
 extern D2LevelSpeechStrc* gapLevelSpeeches[15]; // 0x0072A2C4
-
-int __fastcall TEXT_TestQuestCondition(int nCondition); // 0x004A4180
-
-int __cdecl SOUNDINST_IsSpeechPlaying(); // 0x004B9C20
-
-int __cdecl SOUNDINST_IsSoundSystemInit(); // 0x004DF880
 
 unsigned char __fastcall SOUNDHDR_GetGroupSize(int nId); // 0x004818C0
 

@@ -907,9 +907,9 @@ extern void* gpBuySellCel; // 0x007C0DC8
 extern void* gpGoldBtnCel; // 0x007C0DCC
 extern D2UnitStrc* gpNpcPlayerUnit; // 0x007C0DD4
 extern int gaLevelVisited[]; // 0x007C78B8
-extern int gnNeutralTick; // 0x007C88B8
-extern int gnSfxTick; // 0x007C88BC
-extern int gnNeutralDelay; // 0x007C88C0
-extern int gnLastRequestTick; // 0x007C88C4
+extern unsigned int gnNeutralTick; // 0x007C88B8
+extern unsigned int gnSfxTick; // 0x007C88BC
+extern unsigned int gnNeutralDelay; // 0x007C88C0
+extern unsigned int gnLastRequestTick; // 0x007C88C4
 extern int gnLastRequestSound; // 0x007C88C8
 extern unsigned int gdwFadeTick; // 0x007C89CC
