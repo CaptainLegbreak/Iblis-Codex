@@ -194,7 +194,7 @@ it is on main; from #473, based on main.
     D2Win/Src/D2WinProgressBar.cpp (1): D2GFX_DrawBox
 
 ## Questions (owner's ruling: void definitions whose callers use a result)
-- Sat Nov 28 3:22 PST 2026: **lane 14's __thiscall and argument-byte groups are register shims, not wrong types.** Checked by hand:
+- (answered 15:05 PT: lane 2's, listed in Notes for other lanes) Sat Nov 28 3:22 PST 2026: **lane 14's __thiscall and argument-byte groups are register shims, not wrong types.** Checked by hand:
   PLRMSG_CheckBeltItem/CursorItem/StoredItem/StoredOrEquippedItem are defined __fastcall (pGame, nUnused, pUnit,
   guid) and called through a fake class (`((D2GameItemChecks*)pGame)->PLRMSG_CheckBeltItem(pUnit, guid)`, __thiscall)
   so the call leaves edx alone, as the original's caller did; D3DFLOORCACHE_FloorCacheUnlink/Release and the
@@ -204,7 +204,7 @@ it is on main; from #473, based on main.
   agree byte-for-byte without a forcing construct; they look like Fable items (the original's callers saw another
   header). The D2Launch Name/Realm/SetCurGateway/Unload (__stdcall vs __thiscall) and the D2Hell/Fog Destroy pairs
   look the same way. I'll leave this group unless you want them listed in the flip-unit section for the Fable chat.
-- Sat Nov 28 2:49 PST 2026: **the void ruling's second step conflicts with the audit rule.** For the other 35 "return eax vs void"
+- (answered 15:05 PT: go ahead under AUDIT_ALLOW, list in lanes/from-lane12-for-engine.md; doing it after bulkrename's runs) Sat Nov 28 2:49 PST 2026: **the void ruling's second step conflicts with the audit rule.** For the other 35 "return eax vs void"
   items (the D2Win *_Destroy family, whose last call CONTROL_RemoveFromList is void itself; the SBig* functions,
   whose last statements call static void helpers; INV_FormatArgs, the DRLGOUTDOORS grid setters, CmpDoLensEffect,
   the iterator callbacks, ...) the definitions are void and their bytes leave nothing meaningful in eax, so the
@@ -225,6 +225,19 @@ it is on main; from #473, based on main.
   (unsigned short)nLayerArg;`) if that keeps its bytes. I won't do either without a ruling.
 
 ## Notes for other lanes
+- Sat Nov 28 15:24 PST 2026, **for lane 2 (the coordinator's 15:05 ruling: the register-shim group is yours; I write only in this file,
+  so it is here rather than in lanes/lane2.md's Questions).** Calls written so the caller leaves a register alone,
+  which a single declaration can't reproduce (with one declaration the compiler loads it and the caller's bytes change):
+  - **PLRMSG_CheckBeltItem / CheckCursorItem / CheckStoredItem / CheckStoredOrEquippedItem** (D2Game PLAYER/PlrMsg.cpp):
+    defined `__fastcall (pGame, nUnused, pUnit, guid)`, called through a fake `__thiscall` class
+    (`((D2GameItemChecks*)pGame)->PLRMSG_Check...(pUnit, guid)`), so the call sets ecx and leaves edx as it was.
+  - **D3DFLOORCACHE_FloorCacheUnlink / FloorCacheRelease, D3DSUBTILECACHE_SubtileCacheUnlink / SubtileCacheRelease**
+    (D2Direct3D): each declared twice in its own file as `__fastcall` overloads with one and two parameters; the
+    one-parameter call site doesn't load edx.
+  - **D2Launch Name / Realm / SetCurGateway / Unload** (__stdcall in the callers, __thiscall at the definition) and the
+    **D2Hell / Fog Destroy pairs** (`sub_005174E2_DestroyMember`, `sub_0051763C_Destroy`, Fog `Destroy`: __fastcall vs
+    __thiscall): the same pattern (lane 14's 20:30 PT list in lanes/from-lane14.md).
+  For the engine these are real: under VS 2022 the callee reads a register the caller never set.
 - Sat Nov 28 8:17 PST 2026, **for the naming owners (lane 11; lanes 2-5 in today's scopes): one name, several functions.** These names are defined at more than one address, so an ordinary link can bind only one of them (a callback copied from one quest file to another kept the first quest's name, a Storm template member got one name in every module): `D2ChatStormListCStrc::D2ChatStormListCStrc` (SFILE.CPP 0x00418470, SERR.CPP 0x0041C6E0, SEVT.CPP 0x00426C60, Ignorelist.cpp 0x0060E800); `D2ListStrc::D2ListStrc` (Unknown_00517623.cpp 0x00517628, Unknown_005176D3.cpp 0x005176E4); `D2Warden47F930Strc::D2Warden47F930Strc` (Game.cpp 0x0044DF10, WardenClient.cpp 0x0047F930); `ACT1Q1_Callback10_PlayerLeavesGame` (a5q2.cpp 0x00587F20, a1q1.cpp 0x005901F0); `ACT3Q5_Callback10_PlayerLeavesGame` (a2q1.cpp 0x00598980, a2q2.cpp 0x00599A10, a2q4.cpp 0x0059AD40, a2q5.cpp 0x0059BF70, a3q1.cpp 0x005B7610, a3q4.cpp 0x005BA990, a3q5.cpp 0x005BB400); `ACT3Q7_StatusFilterCallback` (a2q0.cpp 0x00598770, Unknown_00596BB0.cpp 0x00596BB0, a2q7.cpp 0x0059E2B0, a2q8.cpp 0x0059E4A0, a3q0.cpp 0x005B6F90, a4q1.cpp 0x005B3740, a4q3.cpp 0x005B69E0, a3q7.cpp 0x005BD0B0); `ACT4Q3_Callback10_PlayerLeavesGame` (a5q1.cpp 0x005870D0, a4q1.cpp 0x005B3E30, a4q3.cpp 0x005B6050); `AITHINK_Fn001_100_Idle_Buffy` (AiThink4.cpp 0x005E7F50, AiThink.cpp 0x005B0CD0); `ARCHIVE_LoadCellFileWithFileSize` (ARCHIVE.CPP 0x00478950, D2WinArchive.cpp 0x004FAA40); `DRLGPRESET_GetLinkRawNext` (SFILE.CPP 0x00416800, Game.cpp 0x0044BDD0, Game.cpp 0x0052E100, Unknown_00650D70.cpp 0x00650E90, Preset.cpp 0x00666EB0); `GAME_GetGamesCount` (Game.cpp 0x0052DB30, D2Net.cpp 0x0052BFE0); `D2ChatStormListAStrc::IGNORELIST_GetStringListHead` (SFILE.CPP 0x004177C0, SEVT.CPP 0x00426A60, Game.cpp 0x0044ED00); `D2ChatStormListAStrc::IGNORELIST_ResetStringList` (LogManager.cpp 0x0040F860, SFILE.CPP 0x004179F0, SERR.CPP 0x0041C540, SEVT.CPP 0x00426AC0, Game.cpp 0x0044EE50); `ITEMMODE_CheckEquipRequirements` (Item.cpp 0x004C10E0, ItemMode.cpp 0x0055DB00); `MISSILES_ToWord` (strtable.cpp 0x00525010, Missiles.cpp 0x0059FFF0); `MISSMODE_CatapultChargedBall_LightningTrailingJavelin_SubmissileInitFunc` (Missile.cpp 0x004CCCC0, MissMode.cpp 0x005AC040); `MONSTERMODE_EventUpdateStatListExpirations` (PlrModes.cpp 0x00580800, MonsterMode.cpp 0x005A7EF0); `MONSTERMODE_GetHpPercent128` (PlrModes.cpp 0x005805D0, MonsterEval.cpp 0x005A5650); `MONSTERMODE_GetTargetTimerPtr` (Unknown_0041E9C0.cpp 0x00420E60, Unknown_0041F6A0.cpp 0x00420E70, MonsterMode.cpp 0x005A6250); `OBJMODE_DropItemWithCodeAndQuality` (Skills.cpp 0x0056DAB0, ObjMode.cpp 0x00585970); `PLAYER_CloseInteraction` (PlrSave.cpp 0x005350F0, Player.cpp 0x005351C0); `PLRMODE_ModeCheck_Death` (SCmd.cpp 0x0053B210, PlrModes.cpp 0x0057F070); `SKILLDESC_InitCappedChargedPath` (SkillDesc_004E1FF0.cpp 0x004E2ED0, SkillSor.cpp 0x005C9290); `SKILLDESC_ToggleStateOffCallback` (Item.cpp 0x004C21E0, SkillDesc_004E1FF0.cpp 0x004E3050, MissMode.cpp 0x005ADAF0, SkillAss.cpp 0x005D3310); `SKILLS_GetFirstSkillFromSkillList` (Inventory.cpp 0x0063D630, Skills.cpp 0x00643910); `SKILLS_Return0` (ComCallback.cpp 0x00446880, Game.cpp 0x0052E090, Skills.cpp 0x00646000); `SKILLS_SrvSt65_Throw_LeftHandThrow` (Skills.cpp 0x0056CAB0, SkillBar.cpp 0x005DA8B0); `WARDENCLIENT_SwapBytes` (SBig.cpp 0x004212C0, WardenClient.cpp 0x0047F8B0); `D2StormArray408Strc::sub_0051D690_Init` (ErrorManager.cpp 0x00407260, BNNews.cpp 0x0051D690, Ignorelist.cpp 0x0060F940); `sub_0060E280_AddLinkOffset` (Game.cpp 0x0044DED0, Ignorelist.cpp 0x0060E280); `sub_0060E360_AddLinkOffset` (Game.cpp 0x0044DEF0, Ignorelist.cpp 0x0060E360).
 - For lane 11 (the D2Multi/D2Launch renames): in CharSel.cpp, MainMenus.cpp, ChatDlg.cpp and ComCallback.cpp these
   private declarations keep a type other than their definition's, because the unit's code changes with the
