@@ -213,9 +213,7 @@ int __stdcall PATH_ComputeDirectionFromPreciseCoords(D2FP32_16 tStart, D2FP32_16
 
 static int PATH_MissileToTarget(D2DynamicPathStrc* pPath, D2UnitStrc* pUnit);
 
-void __cdecl sub_00403F50_Nop()
-{
-}
+void __cdecl sub_00403F50_Nop(); // 0x00403F50
 
 inline unsigned int PATH_InlineGetUnitX(D2UnitStrc* pUnit)
 {

@@ -845,7 +845,7 @@ static inline unsigned __int64 SEED_RollNextHL_Inline(D2SeedStrc* pSeed, unsigne
 }
 
 // build: symbol ?CUNIT_ValidateMonsterId@* 0x00463900
-int __fastcall CUNIT_ValidateMonsterId(int nMonsterId)
+static int __fastcall CUNIT_ValidateMonsterId(int nMonsterId)
 {
  if(nMonsterId<0 || nMonsterId>=sgptDataTables->nMonStatsTxtRecordCount) return -1;
  return nMonsterId;

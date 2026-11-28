@@ -42,8 +42,6 @@ void __fastcall sub_0066A270_Nop(void* hArchive)
 }
 
 // build: symbol ?D2COMMON_10916_Return@* 0x0066A280
-void __fastcall D2COMMON_10916_Return()
-{
-}
+void __fastcall D2COMMON_10916_Return(); // 0x0066A280
 
 #include "gen/data/Source/D2Common/Unknown_0066A1A0.inc"

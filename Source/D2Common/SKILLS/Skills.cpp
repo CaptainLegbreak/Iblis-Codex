@@ -340,22 +340,7 @@ static D2SkillStrc* SKILLS_GetHighestLevelSkillFromSkillId(D2UnitStrc* pUnit, in
 static int __stdcall SKILLS_GetKickDamage(D2UnitStrc* pUnit, int bMin);
 
 // build: symbol ?SKILLS_ScaleUpDirection@* 0x004C5390
-void __fastcall SKILLS_ScaleUpDirection(int* pX, int* pY)
-{
-    int nDistance = *pX * *pX + *pY * *pY;
-    if (nDistance < 4)
-    {
-        *pX <<= 2;
-        *pY <<= 2;
-        nDistance = *pX * *pX + *pY * *pY;
-    }
-
-    if (nDistance < 16)
-    {
-        *pX <<= 1;
-        *pY <<= 1;
-    }
-}
+void __fastcall SKILLS_ScaleUpDirection(int* pX, int* pY); // 0x004C5390
 
 // 0x00643340
 void __stdcall DUNGEON_ClientTileDrawPositionToGameCoords(int nX, int nY, int* pX, int* pY)

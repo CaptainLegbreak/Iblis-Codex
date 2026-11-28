@@ -2192,10 +2192,7 @@ static inline D2MonStatsTxt* DESC_GetMonStatsTxtRecord(int nMonsterId)
 
 
 
-D2Storm4167B0Strc::~D2Storm4167B0Strc()
-{
-    f_0.Unlink();
-}
+
 
 
 
@@ -2649,10 +2646,7 @@ int __stdcall GAME_UpdateClients(int bForceUpdate1, int bForceUpdate2)
 
 
 
-D2Storm4168F0Strc::~D2Storm4168F0Strc()
-{
-    f_0.Unlink();
-}
+
 
 
 

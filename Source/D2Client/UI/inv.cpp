@@ -6103,19 +6103,7 @@ void __cdecl INV_ClearTradeFlag()
 }
 
 // build: symbol ?GRID_UnlockCDKeys@* 0x005239C0
-void __cdecl GRID_UnlockCDKeys()
-{
-    if (gResourceA)
-    {
-        ReleaseResource(gResourceA);
-        gResourceA = 0;
-    }
-    if (gResourceB)
-    {
-        ReleaseResource(gResourceB);
-        gResourceB = 0;
-    }
-}
+void __cdecl GRID_UnlockCDKeys(); // 0x005239C0
 
 // 0x0048A700
 void __cdecl INV_ToggleWeaponSwitch()

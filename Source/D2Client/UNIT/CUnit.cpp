@@ -3329,40 +3329,12 @@ void __fastcall CUNIT_SetDialogState(int nState)
 
 
 // build: symbol ?DDDEBUGFONT_FreeDebugFont@* 0x005125B0
-void __cdecl DDDEBUGFONT_FreeDebugFont()
-{
-    if (gpDDrawDebugFontGlyphs)
-    {
-        FOG_Free(gpDDrawDebugFontGlyphs, ".\\Src\\ddDebugFont.cpp", 0x5D, 0);
-        gpDDrawDebugFontGlyphs = 0;
-    }
-}
+void __cdecl DDDEBUGFONT_FreeDebugFont(); // 0x005125B0
 
 // build: symbol ?BNSEND_FreeGamesList@* 0x0051B210
-void __cdecl BNSEND_FreeGamesList()
-{
-    if (gpReply)
-    {
-        FOG_Free(gpReply, ".\\BnSend.cpp", 0x36A, 0);
-    }
-
-    gpReply = 0;
-}
+void __cdecl BNSEND_FreeGamesList(); // 0x0051B210
 
 // build: symbol ?GRID_UnlockCDKeys@* 0x005239C0
-void __cdecl GRID_UnlockCDKeys()
-{
-    if (gpGidFileData)
-    {
-        SFileUnloadFile(gpGidFileData);
-        gpGidFileData = 0;
-    }
-
-    if (gpClhFileData)
-    {
-        SFileUnloadFile(gpClhFileData);
-        gpClhFileData = 0;
-    }
-}
+void __cdecl GRID_UnlockCDKeys(); // 0x005239C0
 
 #include "gen/data/Source/D2Client/UNIT/CUnit.inc"
