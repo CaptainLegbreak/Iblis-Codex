@@ -1,0 +1,72 @@
+gapCellFiles_007797E0	gapAssassinCelFiles	renamed
+gapCellFiles_007797F4	gapDruidCelFiles	renamed
+gapCellFiles_00779808	gapAmazonCelFiles	renamed
+gapCellFiles_0077981C	gapNecromancerCelFiles	renamed
+gapCellFiles_00779830	gapBarbarianCelFiles	renamed
+gapCellFiles_00779844	gapSorceressCelFiles	renamed
+gapCellFiles_00779858	gapPaladinCelFiles	renamed
+gapCellFiles_00779888	gapNecromancerSCelFiles	renamed
+gapCellFiles_0077989C	gapSorceressSCelFiles	renamed
+gdwGlobal_0070CC08	gnSelectionB	renamed
+gnCount_00779DC4	gnCharEntryCount	renamed
+gnGatewayValue_007795BC	gpfnGatewayDone	renamed
+gnGlobal_0070CC04	gnSelectionA	renamed
+gnGlobal_0070CC08	gnSelectionB	renamed
+gnGlobal_007795EC	gnLaunchMode	renamed
+gnGlobal_00779DC4	gnCharEntryCount	renamed
+gnLaunchDirectFlags	gnStormDirectFlags	renamed
+gpCharEntry_00779DC0	gpCurrentCharEntry	renamed
+gpCharSelect_007795D4	gpLaunchRecord	renamed
+gpConfig_007795D4	gpLaunchRecord	renamed
+gpFuncTable_0077ABF0	gpFuncTable	renamed
+gszBaseName_00779B68	gszCharName	renamed
+sub_0040B3C0	FOG_Free	left: a unit fails
+sub_0042E6A0	MAINMENUS_SetGatewayValue	renamed
+sub_0042E6B0	MAINMENUS_SetGatewayFlag	renamed
+sub_004309B0_ClearState	MAINMENUS_ClearLaunchState	renamed
+sub_00432400_GetStatus	MAINMENUS_PollStatus	left: a unit fails
+sub_00438F70	CHARSEL_ScanCharFiles	renamed
+sub_00449AC0_GetHandle	GAME_GetWaitHandle	renamed
+sub_00449B70_Receive	WINMAIN_PollMcpConnection	left: a unit fails
+sub_004F90A0	D2Win_10005	left: a unit fails
+sub_004F95C0_ControlDestroy	CONTROL_Destroy	left: a unit fails
+sub_004F9710_TestFlag	CONTROL_IsEnabled	left: a unit fails
+sub_004F9710_TestFlags	CONTROL_IsEnabled	left: a unit fails
+sub_004F9740_ControlSetState	CONTROL_SetVisible	left: a unit fails
+sub_004F9740_SetControlState	CONTROL_SetVisible	left: a unit fails
+sub_004FA450_SetActive	CONTROL_SetEscapeButton	left: a unit fails
+sub_004FA550	D2Win_10016	left: a unit fails
+sub_004FA590_RunLoop	D2Win_RunMessageLoop	renamed
+sub_004FA9B0_LoadCellFile	ARCHIVE_LoadCellFile	left: a unit fails
+sub_004FAC80	D2Win_GetArchive	renamed
+sub_004FB500	D2Win_10028	left: a unit fails
+sub_004FB6A0_ClearText	D2Win_10047	left: a unit fails
+sub_004FB740	D2Win_10062	renamed
+sub_004FB950_GetFirstVisible	D2Win_10054	left: a unit fails
+sub_004FB990_GetSelection	D2Win_10049	renamed
+sub_004FB9D0_Select	D2Win_10050_TEXTBOX_SetLine	renamed
+sub_004FBB30_GetText	D2Win_10048	left: a unit fails
+sub_004FC620_GetValue	D2Win_10192	left: a unit fails
+sub_004FC660_SetValue	D2Win_10193	renamed
+sub_004FC9B0_SetText	D2Win_10051	left: a unit fails
+sub_004FCF80_SetTextA	D2Win_10045	left: a unit fails
+sub_004FCFF0_SetTextA	D2Win_10046	left: a unit fails
+sub_004FD060_SetText	D2Win_10044	left: a unit fails
+sub_004FD830	TIMER_DisableSpaceKey	left: a unit fails
+sub_004FDA50	TIMER_SetRepeating	left: a unit fails
+sub_004FDAD0_SetKeyCallback	EDITBOX_SetKeyFilter	left: a unit fails
+sub_004FDB00_SetEnterCallback	EDITBOX_SetChangeCallback	left: a unit fails
+sub_004FDD50_SetMaxLength	EDITBOX_SetMaxLength	left: a unit fails
+sub_004FDD90_GetEditText	D2Win_10077_EDITBOX_GetText	left: a unit fails
+sub_004FDDD0_LinkTab	D2Win_10080_EDITBOX_SetNextEditBox	left: a unit fails
+sub_004FFE10_SetTextA	D2Win_10076	left: a unit fails
+sub_005041B0_Destroy	D2Win_10142_CompUnitDestroy	renamed
+sub_005041B0_FreeAnim	D2Win_10142_CompUnitDestroy	renamed
+sub_005042F0_SetAnimMode	D2Win_10143	renamed
+sub_005051A0_SetAnimField	D2Win_10149	renamed
+sub_00505260_SetAnimField	D2Win_10151	renamed
+sub_005052B0_SetAnimX	D2Win_10152	renamed
+sub_005052F0_SetAnimY	D2Win_10153	renamed
+sub_00505360_SetAnimFlags	D2Win_10156	renamed
+sub_005066C0_CreateComposite	D2COMP_CreateCompositeUnit	renamed
+sub_00525150_Language	STRTABLE_GetLanguage	renamed
