@@ -7,7 +7,7 @@
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount();                                    // 0x006CC260
 extern "C" unsigned int __cdecl strlen(const char* szString);
-const Unicode* __fastcall sub_004FBB30_GetText(D2WinControlStrc* pControl);                                 // 0x004FBB30
+const Unicode* __fastcall D2Win_10048(D2WinControlStrc* pControl);                                 // 0x004FBB30
 void __fastcall EDITBOX_SetText(D2WinControlStrc* pControl, const Unicode* pText);                 // 0x004FF5A0
 
 extern D2LaunchGameRecStrc gaNewGames[];                                                           // 0x0077BDC8
@@ -64,7 +64,7 @@ int __stdcall sub_004450D0_OnGameListEvent(SMSGHANDLER_PARAMS* pMsg)
 // build: symbol ?MCPCONNECT_QueryAddress@* 0x00449B30
         if (MCPCONNECT_QueryAddress())
         {
-            const Unicode* pText = sub_004FBB30_GetText(gpGameList);
+            const Unicode* pText = D2Win_10048(gpGameList);
             if (pText)
             {
                 char szText[0x100];
