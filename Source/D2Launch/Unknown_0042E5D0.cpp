@@ -16,6 +16,8 @@ struct Unicode
     Unicode() {}
     Unicode(unsigned short wValue) : wChar(wValue) {}
     Unicode toUpper() const;
+    int isNewline() const;
+    int isAlpha() const;
 };
 
 class BNGatewayAccess
@@ -153,8 +155,22 @@ extern D2CelFileStrc* gapCellFiles_00779888[3]; // 0x00779888
 
 extern D2CelFileStrc* gapCellFiles_0077989C[3]; // 0x0077989C
 
+extern "C" int __cdecl isalpha(int c);                                                                      // 0x00686DA5
+
 // 0x0042E610
 extern "C" unsigned short __fastcall sub_0042E610_GetValue(const Value* object) { return object->value; }
+
+// 0x0042E620
+int Unicode::isNewline() const
+{
+    return wChar == L'\n';
+}
+
+// 0x0042E630
+int Unicode::isAlpha() const
+{
+    return (wChar < 0x80 && ::isalpha((char)wChar));
+}
 
 // 0x0042E650
 Unicode Unicode::toUpper() const
