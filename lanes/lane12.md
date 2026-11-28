@@ -8,6 +8,13 @@ first; the extra definitions of duplicated globals removed. Branches lane12/<top
 it is on main; from #473, based on main.
 
 ## Ready
+- Sat Nov 28 15:44 PST 2026: **lane12/bulkrename-d2game** (7c38e4be1, on bulkrename-d2client-2; merges clean with main 14df6abc1): bulkrename
+  --module D2Game: 6 names in 4 files (outside lane 1's and lanes 5-7's claims). Full build equal, VERIFIED tree
+  0b3fdc95c48bc5f507fc97fd5798a90148db46c7. linkdebt: different_identifier -5 (D2Game 2,562 -> 2,557), no module rises;
+  auditguard vs 1e3ab50eb: no count rose. D2Common, D2Launch and D2Multi ran too: D2Common 0 (its pairs are in files
+  lanes 1, 5, 7 claim), D2Launch's and D2Multi's renames landed in lane 11's Unknown_0042E5D0.cpp / Unknown_004456D0.cpp,
+  which main has since renamed itself, so I dropped them. Reports: tools/bulkrename.py writes
+  out/ordinary/BULKRENAME_<module>.txt (renamed, put back with the compiler's error or namecount's reading, left by reason).
 - Sat Nov 28 15:11 PST 2026: **lane12/bulkrename-d2client-2** (1452c1521, on bulkrename-d2client, contains it; merges clean with main
   5ac5aafd0): bulkrename now renames a name declared only in .cpp files file by file, so one unit that fails keeps only
   its own old spelling. D2Client again: 10 names in 19 files (Unicode::strcat / strncpy for sub_00526700 / sub_00526790,
