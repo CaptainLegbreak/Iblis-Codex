@@ -106,15 +106,7 @@ struct D2AutomapRecordStrc;
 
 struct D2PoolSystemStrc;
 
-#pragma pack(push, 1)
-
-#pragma pack(pop)
-
-typedef void (__fastcall* D2InitHandlerFn)(void* pArg);
-
 typedef void (__stdcall* D2RecordHandlerFn)(int nArg1, int nArg2, int nArg3);
-
-typedef int (__stdcall* D2LoadStringFn)(int nId, char* szBuffer, unsigned int nSize);
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(void);                                // 0x006CC260
 
@@ -183,8 +175,6 @@ int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
 extern "C" const char gszLngFileName[];                                                            // 0x006D5EE0
 
 extern int gbInitHandlersResult;                                                                              // 0x0070F414
-
-extern D2InitHandlerFn gpfnInitHandlers[52];                                                       // 0x0070F488
 
 
 extern D2DataTablesStrc* sgptDataTables;                                                                    // 0x00744304

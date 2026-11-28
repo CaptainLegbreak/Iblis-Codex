@@ -105,8 +105,6 @@ struct D2PacketTableEntryStrc;
 
 struct D2MonStats2Txt;
 
-typedef unsigned char BOOLEAN;
-
 struct D2FogBlockStrc
 {
     D2FogBlockStrc* pNext;
@@ -1154,8 +1152,6 @@ enum D2C_F06UiConstants
     BODYLOC_LARM = 5,
 };
 
-typedef void (__stdcall* SMSGHANDLER)(SMSGHANDLER_PARAMS* pMsg);
-
 
 typedef void (__fastcall* D2PacketHandlerFn)(void* pArg, unsigned char* pPacket);
 
@@ -1165,8 +1161,6 @@ struct D2PacketTableEntryStrc
     int nSize;
     D2PacketHandlerFn f_8;
 };
-
-void __fastcall SCMD_UnregisterMsgHandler(void* hWnd, int nType, int nId, SMSGHANDLER pfnHandler); // 0x00451D10
 
 
 

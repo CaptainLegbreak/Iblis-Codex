@@ -62,22 +62,10 @@ extern D2MsgHandlerEntryStrc gaChatInputHandlers[]; // 0x00712FA8
 
 struct HKL__;
 
-typedef HIMC__* HIMC;
 
 
-
-
-extern "C" int __stdcall ImmReleaseContext(int hWnd, HIMC hImc); // 0x006B00B4
-
-extern "C" int __stdcall ImmGetOpenStatus(HIMC hImc); // 0x006B00BA
-
-extern "C" HIMC __stdcall ImmGetContext(int hWnd); // 0x006B00C6
-
-extern "C" unsigned long __stdcall ImmGetCandidateListCountA(HIMC hImc, unsigned long* pListCount); // 0x006B00D2
 
 extern "C" int __stdcall ImmIsIME(HKL__* hKl); // 0x006B00D8
-
-extern "C" int __stdcall ImmGetConversionStatus(HIMC hImc, unsigned long* pConversion, unsigned long* pSentence); // 0x006B00DE
 
 extern "C" __declspec(dllimport) HKL__* __stdcall GetKeyboardLayout(unsigned long idThread); // 0x006CC4C0
 

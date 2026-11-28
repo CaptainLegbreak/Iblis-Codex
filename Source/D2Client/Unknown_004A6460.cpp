@@ -473,8 +473,6 @@ static int TEXT_IsOnPressedButton(int nX, int nY);
 
 int __fastcall sub_004B9A00(int nSoundId, int nArg1, int nArg2, int nArg3, int nArg4); // 0x004B9A00
 
-typedef void (__fastcall* UNITFN)(D2UnitStrc* pUnit);
-
 
 
 extern "C" void __cdecl GAME_ConfigureEnvironmentOrDefer(); // 0x0044C820
@@ -483,8 +481,6 @@ extern "C" void __cdecl GAME_ConfigureEnvironmentOrDefer(); // 0x0044C820
 
 
 
-
-void __fastcall CUNIT_ForEachMonster(UNITFN pfnCallback); // 0x00464990
 
 
 
@@ -575,10 +571,6 @@ void __fastcall TEXT_PrintChatLine(const Unicode* wszText, char nColor); // 0x00
 
 extern "C" __declspec(dllimport) int __stdcall SetRect(D2RectStrc* pRect, int nLeft, int nTop, int nRight, int nBottom);
 
-
-void __fastcall CUNIT_ForEachPlayer(UNITFN pfnCallback); // 0x00464950
-
-void __fastcall CUNIT_ForEachObject(UNITFN pfnCallback); // 0x004649D0
 
 void __fastcall sub_00476070_GetViewRect(D2ViewStrc* pView, int* pLeft, int* pTop, int* pRight, int* pBottom); // 0x00476070
 

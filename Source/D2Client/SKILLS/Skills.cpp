@@ -205,8 +205,6 @@ void __stdcall D2COMMON_10160_PathUpdateDirection(D2DynamicPathStrc* pDynamicPat
 
 void __stdcall D2COMMON_10170_PathSetTargetPos(D2DynamicPathStrc* pPath, int nX, int nY); // 0x00648AD0
 
-typedef int (__fastcall* D2UnitFindCallback)(D2UnitStrc* pUnit, void* pArg);
-
 
 extern const int gaSpiralOuterY[7]; // 0x006DADC0
 

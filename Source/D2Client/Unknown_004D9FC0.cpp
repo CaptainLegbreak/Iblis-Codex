@@ -17,19 +17,13 @@
 
 struct D2StatesTxt;
 
-typedef void (__fastcall* CLIENTSTATEFN)(D2UnitStrc* pUnit, int nState);
-
 
 
 
 extern unsigned int gdwBitMasks[]; // 0x006CE268
 
-extern CLIENTSTATEFN gpfnClientStateSetFuncs[]; // 0x0072A690
-
 extern D2DataTablesStrc* sgptDataTables; // 0x00744304
 
-
-extern CLIENTSTATEFN gpfnClientStateRemFuncs[]; // 0x0072A710
 
 typedef char check_pointer_width[sizeof(void*)==4?1:-1];
 

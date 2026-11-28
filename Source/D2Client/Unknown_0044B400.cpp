@@ -124,8 +124,6 @@ struct D2GameDataTableStrc;
 
 struct D2ClientInterfaceStrc;
 
-typedef void (__fastcall* D2McpCallback)(int nId, unsigned int nSize, const unsigned char* pData);
-
 
 
 
@@ -184,14 +182,6 @@ void __cdecl RECORD_LoadRecordFile();                                           
 
 
 extern "C" void* __cdecl memcpy(void*,const void*,unsigned int);
-
-typedef void (__fastcall* PacketCallback)(int,int,int,unsigned char,const unsigned char*);
-
-typedef void (__cdecl* CompletionCallback)();
-
-extern PacketCallback gpfnChunkCallback; // 0x00799300
-
-extern CompletionCallback gpfnChunkComplete; // 0x00799304
 
 static int gnChunkPosition; // 0x0079930C
 

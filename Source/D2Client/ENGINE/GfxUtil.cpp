@@ -122,8 +122,6 @@ struct D2OffsetTableRefStrc
     void* GetEntry(int nId); // 0x004E0700
 };
 
-typedef int (__fastcall* UNITCALLBACKFN)(D2UnitStrc* pUnit, D2UnitStrc* pOther, void* pArg1, void* pArg2);
-
 extern "C" const char gszEmptyAssertText; // 0x006CC837
 
 
