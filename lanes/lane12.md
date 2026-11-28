@@ -8,6 +8,17 @@ first; the extra definitions of duplicated globals removed. Branches lane12/<top
 it is on main; from #473, based on main.
 
 ## Ready
+- Sat Nov 28 14:33 PST 2026: **lane12/bulkrename-d2client** (7c444230e, on main 1e3ab50eb; independent of decls-12, merges clean with main 5ac5aafd0):
+  **tools/bulkrename.py** (first item, the 12:25 entry) and its first two runs, D2Win (pilot) and D2Client: a module's
+  different_identifier references take the definition's name, tree-wide where safe (every declaration of the old name
+  at one address, none of the new name at another); the old name's declarations take the definition's own prototype or
+  extern; a static member's callers write Class::name. Left and listed: placeholder definitions (lane 11),
+  renamed_definition, members, names only in build/data_plan.json's externs, claimed files, and anything that changes a
+  unit (with the compiler's error or namecount.py's reading). Full build equal, VERIFIED tree
+  fb18849a095f5c747615b0390f1ec96fd871edb8. linkdebt vs main: 14,115 -> 14,048 (different_identifier 5,060 -> 4,993;
+  D2Client -38, D2Win -20, D2Lang -5, D2Game -4; no module rises). auditguard: no count rose. Small, because in this
+  version one unit that fails drops the pair everywhere; **-2 (renames file by file) is running** and should take most of
+  the ~1,400 refs the dry run counts for D2Client.
 - Sat Nov 28 13:12 PST 2026: **lane12/decls-12** (216b74e10, on main 1e3ab50eb; **replaces localcopy-3, types-7, types-8 and types-10**, all
   withdrawn: main moved under each of them). One branch, six commits: (1) statics-1, static copies of globals become
   extern declarations; (2) every function several objects export: each copy outside the link's home becomes a
