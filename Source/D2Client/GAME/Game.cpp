@@ -265,13 +265,7 @@ struct D2ConfigStrc;
 
 struct D2ClientInfoStrc;
 
-class WardenModule;
-
 struct D2Warden47F930Strc;
-
-struct D2WardenModuleHolderAStrc;
-
-struct D2WardenModuleHolderBStrc;
 
 struct D2GameStrc;
 
@@ -1046,21 +1040,6 @@ unsigned char gnClientDifficulty;                                               
 
 void* __stdcall SMemAlloc(unsigned int nSize, const char* szFile, int nLine, unsigned int nFlags); // 0x00413020
 
-extern "C" const char szWardenClientFile[];
-
-class WardenModule
-{
-public:
-    WardenModule();
-    ~WardenModule();
-
-    void* pImage;
-    int unk0x04;
-    int nImports;
-    int unk0x0C;
-    void* f_10;
-};
-
 struct D2Warden47F930Strc
 {
     int n00;
@@ -1068,20 +1047,6 @@ struct D2Warden47F930Strc
     int n08;
 
     D2Warden47F930Strc();
-};
-
-struct D2WardenModuleHolderAStrc
-{
-    WardenModule tModule;
-
-    ~D2WardenModuleHolderAStrc();
-};
-
-struct D2WardenModuleHolderBStrc
-{
-    WardenModule tModule;
-
-    ~D2WardenModuleHolderBStrc();
 };
 
 typedef void (__stdcall* AUTOMAPFN)(void* pRoom);
@@ -3963,54 +3928,6 @@ void __stdcall GAME_HandleCloseMessage(SMSGHANDLER_PARAMS* pMsg)
     pMsg->lResult = 0;
 }
 
-D2WardenModuleHolderAStrc::~D2WardenModuleHolderAStrc()
-{
-}
-
-WardenModule::WardenModule()
-{
-    pImage = 0;
-    unk0x04 = 0;
-    nImports = 0;
-    unk0x0C = 0;
-    f_10 = 0;
-}
-
-D2WardenModuleHolderBStrc::~D2WardenModuleHolderBStrc()
-{
-}
-
-// build: symbol ?WARDENCLIENT_AllocLoaderMemory@* 0x0047FBF0
-void* __fastcall WARDENCLIENT_AllocLoaderMemory(unsigned int nSize)
-{
-    return SMemAlloc(nSize, szWardenClientFile, 0x10D, 0);
-}
-
-// build: symbol ?WARDENCLIENT_FreeLoaderMemory@* 0x0047FC10
-void __fastcall WARDENCLIENT_FreeLoaderMemory(void* pMemory)
-{
-    SMemFree(pMemory, szWardenClientFile, 0x117, 0);
-}
-
-namespace NWardenClient
-{
-struct Library
-{
-    Library();
-    virtual void Slot00() = 0;
-    virtual void Draw() = 0;
-    virtual void Slot02() = 0;
-    virtual void Slot03() = 0;
-    virtual void Slot04() = 0;
-    virtual void Slot05() = 0;
-    virtual void Slot06() = 0;
-};
-}
-
-NWardenClient::Library::Library()
-{
-}
-
 // 0x0044E100
 void __fastcall GAME_LoadAct(unsigned char nAct, unsigned int dwGameSeed, unsigned int dwObjectSeed, int nTownLevelId)
 {
@@ -4597,14 +4514,6 @@ D2StormListAStrc::D2StormListAStrc(const D2StormListAStrc& source)
 inline void* __cdecl operator new(unsigned int nSize, void* pWhere) throw()
 {
     return pWhere;
-}
-
-// build: symbol ?WARDENCLIENT_SwapBytes@* 0x0047F8B0
-void __fastcall WARDENCLIENT_SwapBytes(unsigned char* pA, unsigned char* pB)
-{
-    unsigned char nTemp = *pA;
-    *pA = *pB;
-    *pB = nTemp;
 }
 
 inline void __cdecl operator delete(void* pMemory)
