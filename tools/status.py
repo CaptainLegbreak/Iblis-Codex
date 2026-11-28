@@ -154,7 +154,13 @@ ASSUME_RE = re.compile(r'\b(%s)\b' % '|'.join(ASSUME_MACROS))
 # lower and is coloured after the two type temporaries of the link lookups.
 # 0x44CD70 GAME_TickKeepAlive and 0x44EFA0 GAME_RunGameFrame (D2Client): the original tests gpClientConfig bit 2 and
 # runs the same code either way, so the test is the original's and nothing depends on it.
-ARMS_ORIGINAL = {0x0044CD70, 0x0044EFA0, 0x006BD780}
+# 0x5E3930 AITHINK_PetMove (D2Game AiThink4.cpp): twice (0x5E3A13 and 0x5E3B30) the original compares bRun with 0, pushes
+# the same two arguments on either side and joins at one call of the walk function (0x5DEE50); further down the same
+# test picks between the run function (0x5DEDE0) and the walk function. The test and its two equal arms are in the
+# original's bytes, so the source had them.
+# 0x5852E0 OBJMODE_MainObeliskHandler (D2Game ObjMode.cpp), case 2: the original loads hObject->dwAnimMode at 0x58534C
+# and never reads the register again. The load is what is left of a test whose two arms compiled to the same code.
+ARMS_ORIGINAL = {0x0044CD70, 0x0044EFA0, 0x006BD780, 0x005E3930, 0x005852E0}
 # A volatile local the original had. 0x4027C0 LOGMANAGER_DbgHelpThreadProc (Fog, the /GL crash-handler run) begins
 # `mov dword ptr [ebp-4],0; mov eax,[ebp-4]` with eax then unused, before the call to the thread-name helper. About 80
 # plain forms (in its /EHa file, in the /GL unit and in a standalone cl /GL + link /LTCG build) delete a read nobody
