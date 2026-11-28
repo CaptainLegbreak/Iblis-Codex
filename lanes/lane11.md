@@ -4,6 +4,15 @@ The naming part of the link debt (tools/linkdebt.py): declarations still carryin
 
 ## Ready
 
+- **lane11/names-d2game-moo f6a3bdc94, on main #510** (queue item 5, D2Game). sub_00573520 is MONSTER_GetLevelId, the name D2MOO's Monster.cpp gives it at 1.14d 0x00573520. names.csv also takes MONSTERUNIQUE_GetBossHcIdx for 0x005A01E0, the name its source already had.
+
+  Every D2MOO name at a 1.14d address that still has a sub_ name here: 22 in all. Left out of this branch:
+    - **AIGENERAL_GetCurrentAiCommandFromUnit, MONSTERUNIQUE_CheckMonTypeFlag and AIUTIL_FindTargetInAdjacentActiveRooms.** Units already have their own local copies under those names.
+    - **0x006CAF10.** The compiler's dynamic initializer of gnTargetMsPerFrame, not a function to name.
+    - **SUnit.cpp's SUNIT_GetInteractInfo.** The file is claimed.
+    - **D2Common's DRLG_GenerateJungles.** It goes in a D2Common branch.
+
+  Plan: lanes/names/prefix-d2game-moo.tsv. Link debt unchanged. Audit guard: no count rose. Full build: VERIFIED tree 748d312d5b28b46c507236668e7304d1f5d94e9d, Game.exe identical, 14,927 / 14,927 placed, borrowed code 0, borrowed data 253 B, 0 not all equal.
 - **lane11/names-d2common-tilesub 1255af68b, on main #509** (queue item 5, D2Common). TileSub.cpp's 7 placeholder functions take DRLGTILESUB_, the prefix of D2MOO's DrlgTileSub.cpp. They are the floor and wall grid getters, preset units, substitution-group placement and test, the whole-level pass and the waypoint/shrine pass. The earlier flip was a name clash, not a codegen change: the file already has a 4-parameter DRLGTILESUB_GetWallGridEntry, so the checker found no symbol for 0x0066F380. That function is DRLGTILESUB_GetFirstWallGridEntry. Plan: lanes/names/prefix-d2common-tilesub.tsv. Link debt unchanged (every spelling renamed together). Audit guard: no count rose. Full build: VERIFIED tree b2dd2f3dae3d001e067911b2946b0c1d8b7e9ce3, Game.exe identical, 14,927 / 14,927 placed, borrowed code 0, borrowed data 253 B, 0 not all equal.
 - **lane11/names-d2common-cube 24d87cd54, on main #509** (queue item 5, D2Common). The cubemain parser takes D2MOO's names, from HoradricCube.cpp at the 1.14d addresses:
     - sub_00668600_CubeMainInputParser -> DATATBLS_CubeMainInputParser
@@ -76,6 +85,7 @@ The naming part of the link debt (tools/linkdebt.py): declarations still carryin
 
 ## Claimed
 
+- Sat Nov 28 08:04 PST 2026: check-in. names-d2game-moo posted. D2MOO's 1.14d names are nearly used up here; the rest of queue item 5 is inferred names, file by file.
 - Sat Nov 28 07:38 PST 2026: check-in. names-d2common-tilesub posted. Next: D2Game files with a clear subject.
 - Sat Nov 28 07:15 PST 2026: check-in. names-d2common-cube posted; next, why TileSub.cpp flips on a pure rename.
 - Sat Nov 28 06:21 PST 2026: check-in. Declaration-order units of string-literals-2: MonsterTbls.cpp, MonsterAI.cpp and SUNITNPC.CPP are no longer claimed and stay equal with the `""` literal; they go in the next branch. D2Comp.cpp 0x005041B0 and ItemTbls_00634DC0.cpp 0x00634DC0: probing which shift of the count ahead of the function (docs/declaration-order.md steps 2-4) makes them equal again (none in 1-8 for D2Comp so far). The D2Client units wait for the end of today's restart.

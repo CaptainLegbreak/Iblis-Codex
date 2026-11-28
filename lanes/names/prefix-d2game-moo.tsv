@@ -1,0 +1,3 @@
+va	old_name	new_name	source	file	confidence	reason
+0x00573520	sub_00573520	MONSTER_GetLevelId	D2MOO	Source/D2Game/MONSTER/Monster.cpp	high	D2MOO D2Game/src/MONSTER/Monster.cpp at 1.14d 0x00573520
+0x005A01E0	sub_005A01E0	MONSTERUNIQUE_GetBossHcIdx	D2MOO	Source/D2Game/MONSTER/MonsterUnique.cpp	high	D2MOO D2Game/src/MONSTER/MonsterUnique.cpp at 1.14d 0x005A01E0
