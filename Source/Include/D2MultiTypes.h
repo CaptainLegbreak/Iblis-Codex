@@ -173,8 +173,8 @@ struct D2ConfigStrc
         int nValue209;
     };
     unsigned char nArenaTemplate; // 0x20D
-    unsigned char unk0x20E; // 0x20E
-    unsigned char unk0x20F; // 0x20F
+    unsigned char nArenaParam1; // 0x20E
+    unsigned char nArenaParam2; // 0x20F
     char nByte210; // 0x210
     int (__cdecl* pfnAllowExpansion)(); // 0x211
     unsigned char bTxt; // 0x215
