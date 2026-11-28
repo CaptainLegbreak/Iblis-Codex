@@ -274,7 +274,7 @@ unsigned char __fastcall MONSTERMODE_GetHpPercent128(D2UnitStrc* pUnit); // 0x00
 D2SkillsTxt* __fastcall SCMD_GetSkillsTxtRecord(int nSkillId); // 0x0045C4B0
 
 
-void __fastcall sub_005347B0_Stub5(D2GameStrc* pGame, D2UnitStrc* pAttacker, D2UnitStrc* pDefender, int nChance, int nRand); // 0x005347B0
+void __fastcall DEBUG_ReportHitChance(D2GameStrc* pGame, D2UnitStrc* pAttacker, D2UnitStrc* pDefender, int nChance, int nRand); // 0x005347B0
 
 int __fastcall MONSTERUNIQUE_CheckMonTypeFlag(D2UnitStrc* pUnit, int nFlag); // 0x005A0180
 
@@ -1436,7 +1436,8 @@ static int __stdcall SUNITDMG_ApplyResistancesAndAbsorb(int ignore,Context* c,Re
     if(!ignore)
     {
         amount=sub_0057BF10_Absorb(r,c,amount);
-        sub_005347E0_ReportAbsorb(c->game,c->attacker,c->defender,originalAmount-amount,r->name);
+// build: symbol ?DEBUG_ReportAbsorb@* 0x005347E0
+        DEBUG_ReportAbsorb(c->game,c->attacker,c->defender,originalAmount-amount,r->name);
     }
     *field=amount;
     return amount;
@@ -2881,7 +2882,7 @@ int __fastcall SUNITDMG_IsHitSuccessful(D2UnitStrc* pAttacker, D2UnitStrc* pDefe
     pSeed->nLowSeed = (unsigned int)lSeed;
     const int nRand = (unsigned int)lSeed % 100;
 
-    sub_005347B0_Stub5(SUNIT_GetGameFromUnit(pAttacker), pAttacker, pDefender, nChanceToHit, nRand);
+    DEBUG_ReportHitChance(SUNIT_GetGameFromUnit(pAttacker), pAttacker, pDefender, nChanceToHit, nRand);
     if (nRand < nChanceToHit)
     {
         SUNITDMG_PreventMonsterHeal(pAttacker, pDefender);

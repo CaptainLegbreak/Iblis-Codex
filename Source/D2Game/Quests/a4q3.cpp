@@ -77,7 +77,7 @@ typedef void (__fastcall* PartyCallback)(D2GameStrc*,D2UnitStrc*,void*);
 void __fastcall SUNIT_AttachSound(D2UnitStrc*,int,D2UnitStrc*); // 0x00553380
 
 
-D2BitBufferStrc* __fastcall sub_00543520(D2GameStrc*,D2UnitStrc*); // 0x00543520
+D2BitBufferStrc* __fastcall QUESTS_GetPlayerQuestRecord(D2GameStrc*,D2UnitStrc*); // 0x00543520
 
 short __fastcall SUNIT_GetPartyId(D2UnitStrc* pPlayer); // 0x00554630
 
@@ -348,7 +348,7 @@ int __fastcall OBJECTS_OperateFunction49_HellForge(D2ObjOperateFnStrc* operation
     UNITS_ChangeAnimMode(operation->hObject,3);
     data->nHellforgeMode=3;
     QUESTS_DeleteItem(operation->pGame,operation->hPlayer,0x20686668);
-    flags=sub_00543520(operation->pGame,operation->hPlayer);
+    flags=QUESTS_GetPlayerQuestRecord(operation->pGame,operation->hPlayer);
     QUESTRECORD_SetQuestState(flags,27,13);
     QUESTRECORD_SetQuestState(flags,27,1);
     QUESTRECORD_ResetIntermediateStateFlags(flags,quest->eFilter);
