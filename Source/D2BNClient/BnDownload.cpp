@@ -1,4 +1,5 @@
 #include "D2BNClient.h"
+#include "BNGatewayAccess.h"
 #include "CCritSect.h"
 
 #include "D2GfxTypes.h"
@@ -125,15 +126,6 @@ struct D2BnAdInfoStrc
     unsigned int nDataSize;
 };
 
-class BNGatewayAccess
-{
-public:
-    void __stdcall UpdateGatewaysFromIni(char* szText);                                                     // 0x00518850
-    void __stdcall Unload();                                                                         // 0x00517ED0
-
-private:
-    int unk0x00[9];
-};
 
 typedef int (__stdcall* D2CheckRevisionFn)(const char* szFile1, const char* szFile2, const char* szFile3, const char* szValue, int* pVersion, int* pChecksum, char* szExeInfo);
 
