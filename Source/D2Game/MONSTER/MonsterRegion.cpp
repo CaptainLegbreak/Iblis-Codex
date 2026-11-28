@@ -477,7 +477,8 @@ D2MonsterRegionStrc* __fastcall MONSTERREGION_GetMonsterRegionFromLevelId(D2Mons
     return ppMonsterRegion[nLevelId];
 }
 
-void __stdcall MONSTERCHOOSE_GenerateComponentVariants(D2SeedStrc* pSeed, D2MonRegDataStrc* pMonRegData, int nCount); // 0x005BDB20
+struct D2MonPresetStrc;
+void __stdcall MONSTERCHOOSE_GenerateComponentVariants(D2SeedStrc* pSeed, D2MonPresetStrc* pPreset, int nCount); // 0x005BDB20
 
 static inline int MONSTERREGION_SanitizeMonsterId(int nMonsterId)
 {

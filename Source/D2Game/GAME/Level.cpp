@@ -38,9 +38,9 @@ void __fastcall PLAYER_ClearTargetIfMatch(D2GameStrc* pGame, D2UnitStrc* pUnit, 
 
 void __fastcall D2GAME_PACKETS_SendPacket0x07(D2ClientStrc*, int, int, int); // 0x0053BC50
 
-typedef void (__fastcall* AUTOMAPFN)(void*);
+typedef void (__stdcall* AUTOMAPFN)(void* pRoom);
 
-typedef void (__fastcall* TOWNAUTOMAPFN)(void*);
+typedef void (__stdcall* TOWNAUTOMAPFN)(int nLevelId, int nPickedFile, int nX, int nY);
 
 int __fastcall ARENA_GetAlternateStartTown(D2GameStrc* pGame); // 0x0053F5D0
 D2DrlgActStrc* __stdcall DUNGEON_AllocAct(unsigned char nAct, unsigned int nInitSeed, int bClient, D2GameStrc* pGame, unsigned char nDifficulty, D2PoolSystemStrc* pMemPool, int nTownLevelId, AUTOMAPFN pfAutoMap, TOWNAUTOMAPFN pfTownAutoMap); // 0x006194A0

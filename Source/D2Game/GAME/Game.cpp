@@ -848,7 +848,7 @@ int __cdecl FOG_CreateNewPoolSystem(D2PoolSystemStrc** ppPoolSystem, const char*
 unsigned short __cdecl sub_0052C170_AllocGameId();
 
 
-int __fastcall OBJRGN_AllocObjectControl(D2GameStrc* pGame); // 0x00546C60
+unsigned int __fastcall OBJRGN_AllocObjectControl(D2GameStrc* ptGame); // 0x00546C60
 
 
 void __fastcall TASK_QueueGame(void* pTask, int nArg, unsigned int hGame); // 0x00564A00
