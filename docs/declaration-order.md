@@ -79,6 +79,41 @@ have not seen the type yet, so it cannot be balanced for every unit at once.
 
 Leave a one-line comment at a declaration placed this way, so nobody sorts it back.
 
+## Pinning: making a function immune
+
+A header change moves every name declared after it, in the headers and in the unit alike. A sensitive function
+stops caring once each name it depends on is declared **in the unit's own file, above the first `#include`**:
+the only names ahead of it are then the few the unit puts there itself.
+
+The count that works is not zero. Each name has a range of counts at which its function is equal, and above the
+includes that range has to be reached with real declarations. A pin is built like this:
+
+1. Above the first `#include`, move up the unit's own forward declarations (`struct X;`, 1 name each) and
+   prototypes (1 name plus 1 per parameter), in the order they have below the includes, until the count is inside
+   the range. Nothing new is declared; the declarations only change place.
+2. Then the sensitive declaration, under a comment that names the function, the range and the count.
+3. A function that depends on several names gets them one after another, each at its own count.
+
+To find what a function depends on, and the range:
+
+- **Is the unit immune?** Add 1, 5, 13, 21, ... 61 unused `extern int` lines after the first include and build
+  each. A unit that stays equal nine times is immune.
+- **Which name?** Put 32 unused lines at a file-scope position and build. The function flips while the position
+  is ahead of the name it depends on, so halving the positions finds the declaration. If it still flips with the
+  lines directly ahead of the function, it depends on its own string literals, and no pin can help: only a count
+  kept at a multiple of 64 does.
+- **Which counts?** Declare the name above the includes behind k unused lines, with 64 minus k more after the
+  last include so that nothing else moves, for k from 0 to 63. The equal ones are the range.
+- Repeat until the unit is immune. A function usually depends on more than one name, and the strings it passes
+  are the first suspects.
+
+`python tools/namecount.py --unpinned` lists every symbol of the table below that a header can still move, and
+exits with status 1 if there is one. `--known` shows each pin and whether its count is still inside its range.
+Run it after any edit above a unit's includes.
+
+Do not add, remove or reorder anything above a pinned declaration. A rename or a type change there is free, as
+everywhere.
+
 ## When it is not the count
 
 Before moving anything, shift the count through all 64 values (unused `extern int` lines after the unit's last
@@ -91,13 +126,32 @@ which is what the game has. A flip that survives all 64 counts is evidence about
 
 ## Known cases
 
-| Function | Unit | Depends on |
-|---|---|---|
-| `UNITSND_GetHitSounds` (0x004CA560) | D2Client/UNIT/UnitSnd.cpp | `gszEmptyAssertText` |
-| `INV_DrawItemTooltip` (0x0048DD90) | D2Client/UI/inv_0048DD90.cpp | `gszEmptyAssertText` and the `NPCMENU_ClearUnicode` prototype |
-| 0x0048BC10 | D2Client/UI/inv_0048BC10.cpp | `gwszRecipeScrollText` |
-| 0x00488100 | D2Client/UI/inv.cpp | `szFmtD_006D57BC` |
-| 0x00439210 | D2Launch/Src/CharSel.cpp | `gszLevelFormat` |
-| 0x006571A0 | D2Common/DATATBLS/MonsterTbls.cpp | `gszTxtField_mS1` |
-| `DATATBLS_LoadRareSuffix_PrefixTxt` (0x00633F40) | D2Common/DATATBLS/ItemTbls.cpp | `sgtRareItemModsDataTblDesc` and its own string literals; 14 of the 64 counts are equal, so a cast removed from an earlier function in the file can flip it |
-| `DATATBLS_LoadMissilesTxt` (0x00661B20) | D2Common/DATATBLS/MissileTbls.cpp | `gszTxtField_Missile` (the first of its 150 field-name strings); equal at only two counts in 64, two apart |
+The Pinned column is what `tools/namecount.py --unpinned` checks. `` `name` N of LO-HI `` means the name is declared
+above its unit's includes with N names ahead of it, and its function was measured equal from LO to HI names. A cell
+that starts with "no" marks a function no pin can protect.
+
+| Function | Unit | Depends on | Pinned |
+|---|---|---|---|
+| `UNITSND_GetHitSounds` (0x004CA560) | D2Client/UNIT/UnitSnd.cpp | `gszEmptyAssertText` | `gszEmptyAssertText` 49 of 34-55 |
+| `CHARSEL_Redraw` (0x00439210) | D2Launch/Src/CharSel.cpp | `gszLevelFormat`, `gszEmptyAssertText`, `gszNameTagFormat` | `gszLevelFormat` 26 of 16-33; `gszEmptyAssertText` 43 of 34-58; `gszNameTagFormat` 56 of 51-58 |
+| `INV_DrawItemTooltip` (0x0048DD90) | D2Client/UI/inv_0048DD90.cpp | `gszEmptyAssertText`, `NPCMENU_ClearUnicode` (its prototype) | `gszEmptyAssertText` 17 of 17-33; `NPCMENU_ClearUnicode` 33 of 33-76 |
+| 0x0048BC10 | D2Client/UI/inv_0048BC10.cpp | `gwszRecipeScrollText` | no: it also depends on the count ahead of its own string literals |
+| 0x00488100 | D2Client/UI/inv.cpp | `szFmtD_006D57BC` | |
+| 0x00488B00 | D2Client/UI/inv.cpp | not found yet | |
+| 0x006571A0 | D2Common/DATATBLS/MonsterTbls.cpp | `gszTxtField_mS1`, `sgtDataTables` | no: it also depends on the `sub_00555C90_GetItemTypesTxtRecord` prototype, which D2Common.h declares again after any pin |
+| `DATATBLS_LoadRareSuffix_PrefixTxt` (0x00633F40) | D2Common/DATATBLS/ItemTbls.cpp | `sgtRareItemModsDataTblDesc` | no: it depends on the count ahead of its own string literals; 14 of the 64 counts are equal, so a cast removed from an earlier function in the file can flip it |
+| `DATATBLS_LoadMissilesTxt` (0x00661B20) | D2Common/DATATBLS/MissileTbls.cpp | `gszTxtField_Missile` (the first of its 150 field-name strings) and at least one more name | |
+| 0x0065ADC0, 0x0065B1B0 | D2Common/DATATBLS/TokTbls.cpp | | no: both depend on the count ahead of their own string literals |
+| 0x0061FCF0 | D2Common/DATATBLS/LvlTbls.cpp | `gszEmptyAssertText`, `gaAutomapIndex` | |
+| 0x00594960 | D2Game/Quests/a1q5.cpp | a name declared by the id headers under D2GameFuncs.h, not found yet | |
+
+### What cannot be pinned
+
+- **A function that depends on its own string literals or local tables.** Those get their place where the function
+  is defined, below every header, so they move with every header change. Pinning the function's other names does
+  not make it immune.
+- **A prototype a header declares.** A prototype counts again at every redeclaration, and the last one before the
+  function decides. Pinned above the includes, it is declared again by the header and moves with it. A prototype
+  only the unit declares can be pinned (`NPCMENU_ClearUnicode` above).
+
+For the units of such functions the multiple-of-64 rule is still the only protection.
