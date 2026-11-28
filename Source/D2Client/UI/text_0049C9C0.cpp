@@ -34,13 +34,13 @@ extern int gnPanelOffsetX; // 0x007A2858
 extern int gnPanelOffsetY; // 0x007A285C
 extern D2WaypointEntryStrc gaWaypointEntries[]; // 0x007BF03C
 extern unsigned char gbWaypointClosePressed; // 0x007BF06C
-extern int gnWaypointSelected; // 0x007BF06D
+extern "C" int gnWaypointSelected; // 0x007BF06D
 extern D2WaypointLayoutStrc gaLayouts[]; // 0x007224E8
 extern void* gpWaypointBackgroundCel; // 0x007BF071
 extern void* gpWaypointActTabsCel; // 0x007BF075
 extern void* gpWaypointIconCel; // 0x007BF079
 extern int gnWaypointId; // 0x007BF07D
-extern unsigned char gbSent; // 0x007BF085
+extern char gbSent; // 0x007BF085
 extern int gnWaypointAct; // 0x007BF086
 extern int gnWaypointCount; // 0x007BF08A
 extern int gnWaypointEnabledCount; // 0x007BF08E
