@@ -559,8 +559,8 @@ void __fastcall UNITS_SetTileUnitCoords(D2UnitStrc* pUnit, int nX, int nY, int n
     D2StaticPathStrc* pStaticPath = pUnit->pStaticPath;
     pStaticPath->tGameCoords.nX = nX;
     pStaticPath->tGameCoords.nY = nY;
-    *(int*)&pStaticPath->unk0x14[0] = nUnk0x14;
-    *(int*)&pStaticPath->unk0x14[4] = nUnk0x18;
+    pStaticPath->unused0x14[0] = nUnk0x14;
+    pStaticPath->unused0x14[1] = nUnk0x18;
 }
 
 // 0x006203B0

@@ -726,7 +726,7 @@ void __stdcall PATH_SetVelocity(D2DynamicPathStrc* pDynamicPath, int nVelocity, 
     {
         if (nVelocity != pDynamicPath->dwVelocity)
         {
-            pDynamicPath->unk0x38 = 15;
+            pDynamicPath->nStepCounter = 15;
         }
         pDynamicPath->dwVelocity = nVelocity;
         pDynamicPath->dwMaxVelocity = nVelocity;
@@ -1130,7 +1130,7 @@ int __stdcall D2Common_10142(D2DynamicPathStrc* pPath, D2UnitStrc* pUnit, int bA
                         if (pPath->dwCurrentPointIdx < pPath->dwPathPoints)
                         {
                             PATH_CheckPathInRoom(pPath);
-                            pPath->unk0x38 = 0;
+                            pPath->nStepCounter = 0;
                             pPath->tPrevTargetCoord.X = pPath->tTargetCoord.X;
                             pPath->tPrevTargetCoord.Y = pPath->tTargetCoord.Y;
                             const unsigned int nFlags = pPath->dwFlags;
@@ -1522,9 +1522,9 @@ int __stdcall PATH_GetStepNum(D2DynamicPathStrc* pDynamicPath)
 }
 
 // 0x006490C0
-void __stdcall D2Common_10207(D2DynamicPathStrc* pDynamicPath, char a2, char dwSpeed)
+void __stdcall D2Common_10207(D2DynamicPathStrc* pDynamicPath, char nSpeedParam, char dwSpeed)
 {
-    pDynamicPath->unk0x67 = a2;
+    pDynamicPath->nSpeedParam = nSpeedParam;
     pDynamicPath->dwSpeed = dwSpeed;
 }
 
@@ -1748,7 +1748,7 @@ void __stdcall D2COMMON_10212_PATH_SetMoveFlags(D2UnitStrc* pUnit, int bSet)
     {
         pUnit->dwFlagEx &= ~UNITFLAGEX_UNK_PATH_RELATED;
     }
-    ptPath->unk0x38 = 0;
+    ptPath->nStepCounter = 0;
 }
 
 // 0x00649210
@@ -1759,10 +1759,10 @@ void __stdcall D2Common_10213(D2UnitStrc* pUnit)
         D2DynamicPathStrc* ptPath = pUnit->pDynamicPath;
         D2_ASSERT(ptPath, 2485);
 
-        ++ptPath->unk0x38;
-        if ((int)ptPath->unk0x38 > 1)
+        ++ptPath->nStepCounter;
+        if ((int)ptPath->nStepCounter > 1)
         {
-            ptPath->unk0x38 = 0;
+            ptPath->nStepCounter = 0;
             if (!D2Common_10227(pUnit))
             {
                 if (D2Common_10236(pUnit, PATH_GetTargetUnit(pUnit->pDynamicPath) != 0))
@@ -2042,7 +2042,7 @@ static int PATH_ComputePathClassicMissile(D2DynamicPathStrc* pPath)
 
     pPath->PathPoints[0] = pPath->tTargetCoord;
     pPath->dwPathPoints = PATH_ONE;
-    pPath->unk0x38 = 0;
+    pPath->nStepCounter = 0;
     PATH_ComputeVelocityAndDirectionVectorsToNextPoint(pPath, PATH_ONE, PATH_ONE);
 
     D2ActiveRoomStrc* pRoom = pPath->pRoom;

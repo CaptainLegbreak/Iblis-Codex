@@ -1922,13 +1922,13 @@ void __fastcall CUNIT_SyncFromServerUnit(D2UnitStrc* pUnit)
     pDst->dwClientCoordY = pSrc->dwClientCoordY;
     pDst->dwCurrentPointIdx = pSrc->dwCurrentPointIdx;
     pDst->dwPathPoints = pSrc->dwPathPoints;
-    pDst->unk0x38 = pSrc->unk0x38;
+    pDst->nStepCounter = pSrc->nStepCounter;
     pDst->tTargetCoord = pSrc->tTargetCoord;
     pDst->tPrevTargetCoord = pSrc->tPrevTargetCoord;
     pDst->tFinalTargetCoord = pSrc->tFinalTargetCoord;
     pDst->dwTargetType = pSrc->dwTargetType;
     pDst->dwTargetId = pSrc->dwTargetId;
-    pDst->unk0x67 = pSrc->unk0x67;
+    pDst->nSpeedParam = pSrc->nSpeedParam;
     pDst->dwSpeed = pSrc->dwSpeed;
     pDst->dwVelocity = pSrc->dwVelocity;
     pDst->nPreviousVelocity = pSrc->nPreviousVelocity;
