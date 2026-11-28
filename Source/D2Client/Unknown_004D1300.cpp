@@ -124,7 +124,6 @@ static inline unsigned int SEED_RollLimitedRandomNumberInline(D2SeedStrc* pSeed,
     return SEED_RollRandomNumber(pSeed) & (nMax - 1);
 }
 
-struct D2StormPhaseStrc { int nFrameLimit,nPeriod,bSpawn; };
 
 static int MISSILE_UseCharge(D2UnitStrc* pMissile);                                            // 0x004CD310
 

@@ -6,6 +6,7 @@
 #include "D2ClientFuncs.h"
 #include "D2UnitData.h"
 #include "D2Structs.h"
+#include "D2Drlg.h"
 #include "D2Path.h"
 #include "D2Structs.h"
 #include "D2DataTbls.h"
@@ -54,7 +55,6 @@ D2UnitStrc* __cdecl sub_00463DE0_GetStoredUnit();
 D2UnitStrc* __fastcall CUNIT_GetPathTargetUnit(D2UnitStrc* pUnit); // 0x004648F0
 void __fastcall VIEW_SetPetEntryValue(D2UnitStrc* pOwner, D2UnitStrc* pRecord, int nValue); // 0x00467410
 
-struct D2ActiveRoomStrc { char unknown0[76]; int x, y, width, height; };
 
 void __fastcall DLIGHTMAP_ReleaseLight(D2R01LightStrc* pLight); // 0x004743D0
 void __fastcall UNITMODE_DoUnitAction(int nMode, D2UnitStrc* pUnit, int nArg1, int nArg2, int nArg3); // 0x00481030
@@ -84,13 +84,13 @@ int __fastcall ITEMS_CheckUnitFlagEx(D2UnitStrc* pUnit, unsigned int dwMask)
 D2ActiveRoomStrc* __fastcall COLLISION_GetRoomBySubTileCoordinates(D2ActiveRoomStrc* room, int x, int y)
 {
     if (!room) return 0;
-    if (x >= room->x && x < room->x + room->width && y >= room->y && y < room->y + room->height) return room;
+    if (x >= room->tCoords.nSubtileX && x < room->tCoords.nSubtileX + room->tCoords.nSubtileWidth && y >= room->tCoords.nSubtileY && y < room->tCoords.nSubtileY + room->tCoords.nSubtileHeight) return room;
     D2ActiveRoomStrc** adjacent = 0;
     int count = 0;
     DUNGEON_GetAdjacentRoomsListFromRoom(room, &adjacent, &count);
     for (unsigned int i = 0; i < (unsigned int)count; ++i) {
-        if (adjacent[i] && x >= adjacent[i]->x && x < adjacent[i]->x + adjacent[i]->width
-            && y >= adjacent[i]->y && y < adjacent[i]->y + adjacent[i]->height)
+        if (adjacent[i] && x >= adjacent[i]->tCoords.nSubtileX && x < adjacent[i]->tCoords.nSubtileX + adjacent[i]->tCoords.nSubtileWidth
+            && y >= adjacent[i]->tCoords.nSubtileY && y < adjacent[i]->tCoords.nSubtileY + adjacent[i]->tCoords.nSubtileHeight)
             return adjacent[i];
     }
     return 0;
