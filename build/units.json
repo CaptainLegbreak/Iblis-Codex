@@ -73509,12 +73509,12 @@
     {
      "va": "0x0066F350",
      "length": 37,
-     "name": "sub_0066F350_GetFloorGridEntry"
+     "name": "DRLGTILESUB_GetFloorGridEntry"
     },
     {
      "va": "0x0066F380",
      "length": 37,
-     "name": "sub_0066F380_GetWallGridEntry"
+     "name": "DRLGTILESUB_GetFirstWallGridEntry"
     },
     {
      "va": "0x0066F3B0",
@@ -73539,7 +73539,7 @@
     {
      "va": "0x0066FA10",
      "length": 186,
-     "name": "sub_0066FA10_AddPresetUnits"
+     "name": "DRLGTILESUB_AddPresetUnits"
     },
     {
      "va": "0x0066FAD0",
@@ -73548,7 +73548,7 @@
     {
      "va": "0x0066FCF0",
      "length": 262,
-     "name": "sub_0066FCF0_CanPlaceSubstGroup"
+     "name": "DRLGTILESUB_CanPlaceSubstGroup"
     },
     {
      "va": "0x0066FE00",
@@ -73586,7 +73586,7 @@
     {
      "va": "0x006707A0",
      "length": 105,
-     "name": "sub_006707A0_SubstWaypointShrine"
+     "name": "DRLGTILESUB_SubstWaypointShrine"
     }
    ]
   },
