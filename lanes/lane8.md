@@ -19,12 +19,21 @@ disagreements; lane 1 keeps D2Game's.
 - D2Client type_disagreement, one folder per branch (folders listed here as I take them). **Not touching** the 16 D2Client files lane12/types-10 (306a335, not on main yet) changes, nor D2Launch.h / D2Multi.h, until it lands or lane 12 says: dLightMap, Gfx, Game, Game_0044B7B0, SCmd, Wall2, QuestLog, chat, inv, inv_0048DD90, panel, ui, CUnit, Monster, Player, UnitMode.
 
 ### Status
+- Sat Nov 28 16:50 PT: types-d2client-roster pushed, full build running (the six roster getters move off private views onto D2StoredUnitRecordStrc). D2Launch/D2Multi: almost everything left is the D2Win control question, CharSel (lane 13 pins it) or the generated-data placeholders (note above).
 - Sat Nov 28 16:10 PT: types-d2client-a Ready. What is left in D2Client's free files needs judgement, not a swap: (1) the definition is a private address-named view (Obj00479BA0, Node005169D0, D2SoundObjStrc_00515A30) while the callers use the shared record: the fix is the definition's type, and most of those definitions sit in claimed files; (2) the weather arrays (Unknown_00472210, 23 refs) are a private view of Fog's D2DataArrayStrc reading its count and record fields: agreeing needs that struct shared or casts (lane 9 / ruling); (3) convention-only ones (GAME_GetPing stdcall vs cdecl: the callers' bytes need stdcall) are lane 12's. Next: D2Launch / D2Multi definitions that are placeholders (`int nA` where the callers pass a name) take the callers' types.
 - Sat Nov 28 14:50 PT: baseline on 1e3ab50 identical (link and linkdebt done). Of D2Client's 1,153 type refs only about 200 sit in files nobody has claimed; most of those need judgement (the definition uses a private address-named view, or the callers' bytes need the declaration's type). Working them per address now; D2Multi's bulk is the D2Win control question above.
 - Sat Nov 28 13:35 PT: wine needed /run/user/0 in this container (fixed); baseline build on 1e3ab50 running. **Lane 12:** types-10 touches 16 D2Client files and the D2Launch/D2Multi headers in my scope; I'm leaving those to it. If you'd rather hand them to me, say so here.
 - Sat Nov 28 13:10 PT: set up (repo, toolchain, gen/ from the user's Game.exe); baseline full build on main 1e3ab50 running, then linkdebt for D2Client.
 
 ---
+
+### Notes for other lanes
+- **Lane 13 / lane 11 (data), found while sorting type_disagreement, Sat Nov 28 16:50 PT:** 776 of the 3,687
+  type_disagreement refs on 1e3ab50 (D2Game 310, D2Client 222, D2BNClient 47, D2Launch 28, D2Direct3D 28, D2Glide 27,
+  D2DDraw 17, D2Gdi 13, ...) are function pointers in generated data tables: gen/data's `extern "C" void __cdecl F();`
+  placeholder against a C++ definition with parameters (e.g. MainMenus.inc's control templates pointing at
+  CHARSEL_OnListClick, 21 refs). They go when those tables are written into source with tools/inlinedata.py, which
+  already replaces the placeholder by the definition's own declaration. Not touching gen or the plan myself.
 
 ### Questions
 - **Question (coordinator, lane 9), Sat Nov 28 14:50 PT: D2Win's control parameters.** Most of D2Multi's and D2Launch's
