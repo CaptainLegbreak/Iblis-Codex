@@ -277,12 +277,6 @@ enum D2C_DamageFlags
 };
 
 
-struct Damage {
-    unsigned int hitFlags; unsigned short resultFlags,extra;
-    int physical,enhancedPercent,fire,burn,burnLength,lightning,magic,cold,poison,
-        poisonLength,coldLength,freezeLength,lifeLeech,manaLeech,staminaLeech,stunLength;
-};
-
 enum { ZERO_DAMAGE=0 };
 
 static int __stdcall MISSMODE_CheckDistanceAndLineOfSight(int nMaxDistanceSq, int nX, int nY, D2ActiveRoomStrc* pRoom, int nOffsetX, int nOffsetY);
@@ -1184,22 +1178,22 @@ void __fastcall MISSMODE_AddDamageValue(D2GameStrc* pGame, D2UnitStrc* pMissile,
 static inline int GetClassId(D2UnitStrc* unit) { return unit->dwClassId; }
 
 // 0x005A8FB0
-void __fastcall MISSMODE_SetDamageValue(Game* game,D2UnitStrc* missile,D2UnitStrc* owner,Damage* damage,int value)
+void __fastcall MISSMODE_SetDamageValue(D2GameStrc* pGame, D2UnitStrc* pMissile, D2UnitStrc* pOwner, D2DamageStrc* pDamage, int nValue)
 {
-    if (!missile) return;
-    switch (MISSILE_GetElemTypeFromMissileId(GetClassId(missile))) {
-    case 0: damage->physical=value; break;
-    case 1: damage->fire=value; break;
-    case 2: damage->lightning=value; break;
-    case 3: damage->magic=value; break;
-    case 4: damage->cold=value; if (value<=ZERO_DAMAGE) damage->coldLength=0; break;
-    case 5: damage->poison=value; if (value<=ZERO_DAMAGE) damage->poisonLength=0; break;
-    case 6: damage->lifeLeech=value; break;
-    case 7: damage->manaLeech=value; break;
-    case 8: damage->staminaLeech=value; break;
-    case 9: damage->stunLength=value; break;
-    case 11: damage->burn=value; if (value<=ZERO_DAMAGE) damage->burnLength=0; break;
-    case 12: damage->cold=value; if (value<=ZERO_DAMAGE) damage->freezeLength=0; break;
+    if (!pMissile) return;
+    switch (MISSILE_GetElemTypeFromMissileId(GetClassId(pMissile))) {
+    case 0: pDamage->dwPhysDamage=nValue; break;
+    case 1: pDamage->dwFireDamage=nValue; break;
+    case 2: pDamage->dwLtngDamage=nValue; break;
+    case 3: pDamage->dwMagDamage=nValue; break;
+    case 4: pDamage->dwColdDamage=nValue; if (nValue<=ZERO_DAMAGE) pDamage->dwColdLen=0; break;
+    case 5: pDamage->dwPoisDamage=nValue; if (nValue<=ZERO_DAMAGE) pDamage->dwPoisLen=0; break;
+    case 6: pDamage->dwLifeLeech=nValue; break;
+    case 7: pDamage->dwManaLeech=nValue; break;
+    case 8: pDamage->dwStamLeech=nValue; break;
+    case 9: pDamage->dwStunLen=nValue; break;
+    case 11: pDamage->dwBurnDamage=nValue; if (nValue<=ZERO_DAMAGE) pDamage->dwBurnLen=0; break;
+    case 12: pDamage->dwColdDamage=nValue; if (nValue<=ZERO_DAMAGE) pDamage->dwFrzLen=0; break;
     }
 }
 

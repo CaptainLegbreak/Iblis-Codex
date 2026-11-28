@@ -52934,7 +52934,7 @@
     {
      "va": "0x005A8FB0",
      "length": 292,
-     "name": "?MISSMODE_SetDamageValue@@YIXPAUGame@@PAUUnit@@1PAUDamage@@H@Z"
+     "name": "?MISSMODE_SetDamageValue@@YIXPAUD2GameStrc@@PAUD2UnitStrc@@1PAUD2DamageStrc@@H@Z"
     },
     {
      "va": "0x005A90E0",
