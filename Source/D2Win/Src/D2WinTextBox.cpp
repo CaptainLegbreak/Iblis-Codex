@@ -287,75 +287,7 @@ extern unsigned long gdwPaletteFlashTick; // 0x00841B6C
 
 
 // build: symbol ?SKILLDESC_BuildSocketFillerText@* 0x004E6850
-void __fastcall SKILLDESC_BuildSocketFillerText(D2UnitStrc* pItem, Unicode* pBuffer, int nSize)
-{
-    Unicode wszTemp[0x100];
-    for (int i = 0; i < 0x100; ++i)
-        wszTemp[i].wChar = 0;
-
-    D2_ASSERT(ITEMSIsA(pItem, 0x35), 0x21A);
-    D2ItemsTxt* pItemsTxt = DATATBLS_GetItemsTxtRecord(!pItem ? -1 : pItem->dwClassId);
-    D2_ASSERT(pItemsTxt, 0x21C);
-    pBuffer[0].wChar = 0;
-
-    if (ITEMSIsA(pItem, 0x14))
-    {
-        D2GemsTxt* pGemsTxt = DATATBLS_GetGemsTxtRecord(pItemsTxt->dwGemOffset);
-        D2_ASSERT(pGemsTxt, 0x223);
-        sub_00526700(pBuffer, D2LANG_GetStringFromTblIndex(0xF9E));
-        wszTemp[0].wChar = 0;
-        sub_00526700(wszTemp, D2LANG_GetStringFromTblIndex(0x2B42));
-        sub_00526700(wszTemp, D2LANG_GetStringFromTblIndex(0xF9B));
-        SKILLDESC_BuildItemPropText(pItem, (int)pGemsTxt, 2, pBuffer, nSize, (int)wszTemp);
-        sub_00526700(pBuffer, D2LANG_GetStringFromTblIndex(0xF9E));
-        wszTemp[0].wChar = 0;
-        sub_00526700(wszTemp, D2LANG_GetStringFromTblIndex(0x2B41));
-        sub_00526700(wszTemp, D2LANG_GetStringFromTblIndex(0xF9B));
-        SKILLDESC_BuildItemPropText(pItem, (int)pGemsTxt, 1, pBuffer, nSize, (int)wszTemp);
-        sub_00526700(pBuffer, D2LANG_GetStringFromTblIndex(0xF9E));
-        wszTemp[0].wChar = 0;
-        sub_00526700(wszTemp, D2LANG_GetStringFromTblIndex(0x2B44));
-        sub_00526700(wszTemp, D2LANG_GetStringFromTblIndex(0xF9B));
-        SKILLDESC_BuildItemPropText(pItem, (int)pGemsTxt, 1, pBuffer, nSize, (int)wszTemp);
-        sub_00526700(pBuffer, D2LANG_GetStringFromTblIndex(0xF9E));
-        wszTemp[0].wChar = 0;
-        sub_00526700(wszTemp, D2LANG_GetStringFromTblIndex(0x2B43));
-        sub_00526700(wszTemp, D2LANG_GetStringFromTblIndex(0xF9B));
-        SKILLDESC_BuildItemPropText(pItem, (int)pGemsTxt, 0, pBuffer, nSize, (int)wszTemp);
-    }
-    else if (ITEMSIsA(pItem, 0x4A))
-    {
-        D2GemsTxt* pGemsTxt = DATATBLS_GetGemsTxtRecord(pItemsTxt->dwGemOffset);
-        D2_ASSERT(pGemsTxt, 0x245);
-        sub_00526700(pBuffer, D2LANG_GetStringFromTblIndex(0xF9E));
-        wszTemp[0].wChar = 0;
-        sub_00526700(wszTemp, D2LANG_GetStringFromTblIndex(0x2B42));
-        sub_00526700(wszTemp, D2LANG_GetStringFromTblIndex(0xF9B));
-        TEXT_BuildItemPropTextB(pItem, (int)pGemsTxt, 2, pBuffer, nSize, (int)wszTemp);
-        sub_00526700(pBuffer, D2LANG_GetStringFromTblIndex(0xF9E));
-        wszTemp[0].wChar = 0;
-        sub_00526700(wszTemp, D2LANG_GetStringFromTblIndex(0x2B41));
-        sub_00526700(wszTemp, D2LANG_GetStringFromTblIndex(0xF9B));
-        TEXT_BuildItemPropTextB(pItem, (int)pGemsTxt, 1, pBuffer, nSize, (int)wszTemp);
-        sub_00526700(pBuffer, D2LANG_GetStringFromTblIndex(0xF9E));
-        wszTemp[0].wChar = 0;
-        sub_00526700(wszTemp, D2LANG_GetStringFromTblIndex(0x2B44));
-        sub_00526700(wszTemp, D2LANG_GetStringFromTblIndex(0xF9B));
-        TEXT_BuildItemPropTextB(pItem, (int)pGemsTxt, 1, pBuffer, nSize, (int)wszTemp);
-        sub_00526700(pBuffer, D2LANG_GetStringFromTblIndex(0xF9E));
-        wszTemp[0].wChar = 0;
-        sub_00526700(wszTemp, D2LANG_GetStringFromTblIndex(0x2B43));
-        sub_00526700(wszTemp, D2LANG_GetStringFromTblIndex(0xF9B));
-        TEXT_BuildItemPropTextB(pItem, (int)pGemsTxt, 0, pBuffer, nSize, (int)wszTemp);
-    }
-    else
-    {
-        return;
-    }
-
-    sub_00526700(pBuffer, D2LANG_GetStringFromTblIndex(0xF9E));
-    sub_00526700(pBuffer, D2LANG_GetStringFromTblIndex(0xF9E));
-}
+void __fastcall SKILLDESC_BuildSocketFillerText(D2UnitStrc* pItem, Unicode* pBuffer, int nSize); // 0x004E6850
 
 // 0x004FB480
 int __fastcall D2Win_10177(unsigned char nAct)
