@@ -190,7 +190,7 @@ Unicode* __fastcall sub_00526F20(Unicode* pDst, const char* szSrc, int nMaxLengt
 
 int __stdcall STATLIST_UnitGetStatValue(D2UnitStrc* pUnit, int nStatId, unsigned short nLayer); // 0x00625480
 
-int __stdcall STATLIST_UnitGetItemStatOrSkillStatValue(D2UnitStrc* pUnit, int nStatId, int nLayer);         // 0x00625500
+int __stdcall STATLIST_UnitGetItemStatOrSkillStatValue(D2UnitStrc* pUnit, int nStatId, unsigned short nLayer); // 0x00625500
 
 
 int __stdcall STATLIST_GetMaxDurabilityFromUnit(D2UnitStrc* pUnit);                                         // 0x00625E00
@@ -332,7 +332,7 @@ void __stdcall INV_DrawItemTooltip(D2UnitStrc* pUnit, int bOther);              
 
 int __fastcall NPCMENU_GetInteractNpcId(int* pLow);                                                         // 0x004B3230
 
-const Unicode* __cdecl MONSTER_GetTradePartnerName();                                                                      // 0x004B9060
+Unicode* __cdecl MONSTER_GetTradePartnerName(); // 0x004B9060
 
 int __cdecl MONSTER_GetSecondaryTradeGold();                                                                                 // 0x004B90F0
 

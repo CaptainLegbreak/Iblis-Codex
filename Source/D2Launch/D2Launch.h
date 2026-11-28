@@ -204,7 +204,7 @@ void __fastcall D2SOUNDSMP_FadeOutMasterVolume(int nArg); // 0x00515F50
 char* __fastcall UNICODE_ToUtf8(char* szDest, const Unicode* pSource, int nMaxLength); // 0x005263E0
 void __stdcall D2Win_10030_CONTROL_ToggleFourthFlag(D2WinControlStrc* pControl, int bSet); // 0x004FA420
 void __stdcall MCPCONNECT_SetPacket(const char* pData, int nSize); // 0x00449E70
-void __stdcall WINDOW_OpenSmackCutscene(const char* szFile, int nMode, int nArg); // 0x004F5D90
+void __stdcall WINDOW_OpenSmackCutscene(const char* szFile, int nResolution, void* pfFrame); // 0x004F5D90
 void __stdcall sub_004FA450_SetActive(D2WinControlStrc* pControl); // 0x004FA450
 void __stdcall CLIENT_Initialize(int nArg, const char* szAddress); // 0x0052A750
 

@@ -59,9 +59,9 @@ unsigned long __stdcall BNSEND_ResolveHostThread(void* pArguments); // 0x0051BEE
 
 void __fastcall BNNEWS_SelectNewsFile(int bAlternate); // 0x0051D260
 
-void __fastcall BNSEND_SendEnterChat(const char* szArg1, const char* szArg2, int nArg3); // 0x0051AE10
+int __fastcall BNSEND_SendEnterChat(const char* szArg1, const char* szArg2, int nArg3); // 0x0051AE10
 
-void __fastcall BNSEND_JoinChannel(const char* szText, int nArg2, int nArg3); // 0x0051ACA0
+int __fastcall BNSEND_JoinChannel(const char* szChannel, int bFlag, int bNoExpansion); // 0x0051ACA0
 
 int __fastcall BNMESSQUEUE_SetError(int nError); // 0x005204A0
 

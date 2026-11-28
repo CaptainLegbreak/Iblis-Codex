@@ -44,7 +44,7 @@ extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 
 
 int __stdcall PATH_GetXPosition(D2DynamicPathStrc* hPath); // 0x006488C0
 
-unsigned int __stdcall PATH_GetYPosition(D2DynamicPathStrc* pPath); // 0x00648900
+int __stdcall PATH_GetYPosition(D2DynamicPathStrc* hPath); // 0x00648900
 
 D2ActiveRoomStrc* __stdcall UNITS_GetRoom(D2UnitStrc* pUnit); // 0x00620BB0
 

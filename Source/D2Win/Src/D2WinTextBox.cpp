@@ -59,7 +59,7 @@ int __fastcall D2Win_10127_SetFont(int nArg); // 0x00502EF0
 
 int __stdcall CONTROL_AppendToList(D2WinTextBoxStrc* pControl); // 0x004F9210
 
-D2WinScrollBarStrc* __fastcall SCROLLBAR_Create(int nX, int nY, int nWidth, int nHeight, D2CelFileStrc* pCellFile, int pfnHandler); // 0x005084F0
+D2WinScrollBarStrc* __fastcall SCROLLBAR_Create(int nX, int nY, int nWidth, int nHeight, D2CelFileStrc* pCellFile, D2WinMsgHandler pfnHandler); // 0x005084F0
 
 int __fastcall SCROLLBAR_SetTextBox(D2WinScrollBarStrc* pScrollBar, D2WinTextBoxStrc* pTextBox); // 0x00507FD0
 

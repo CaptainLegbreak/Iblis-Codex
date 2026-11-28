@@ -246,9 +246,9 @@ extern int gnViewEffectMagnitude; // 0x007B9534
 
 extern D2RosterPetStrc* gpRosterPets; // 0x007BB5BC
 
-void __cdecl INV_ReturnToStashState(); // 0x00489880
+extern "C" void __cdecl INV_ReturnToStashState(); // 0x00489880
 
-void __cdecl INV_ClearGoldDialogFlag(); // 0x004A7A80
+extern "C" void __cdecl INV_ClearGoldDialogFlag(); // 0x004A7A80
 
 
 
@@ -260,7 +260,7 @@ void __cdecl UI_CloseGoldDialog(); // 0x00453EE0
 
 int __fastcall sub_004B9A00(int nSoundId, D2UnitStrc* pUnit, int nArg2, int nArg3, int nArg4); // 0x004B9A00
 
-void __fastcall DIALOG_DrawDialog(void* pObj); // 0x004B8100
+void __fastcall DIALOG_DrawDialog(D2ClientDialogStrc* pDialog); // 0x004B8100
 
 
 
@@ -807,7 +807,7 @@ void __fastcall ROSTER_SetCtrlState(void* pPanel, int nValue);                  
 
 void __fastcall DIALOG_AddTextLine(D2ClientDialogStrc* pDialog, const Unicode* wszText, int nHeight, int nArg4, int nType, int nFont, int (__cdecl* pfnCallback)(), int bEnabled); // 0x004B85F0
 
-void __fastcall DIALOG_AddWidget(void* pPanel, void* pControl, int nArg3, int nArg4);                // 0x004B7C00
+void __fastcall DIALOG_AddWidget(D2ClientDialogStrc* pDialog, void* pWidget, int nArg8, int nArgC); // 0x004B7C00
 
 extern "C" void __cdecl sub_004B90B0_SendState(); // 0x004B90B0
 
