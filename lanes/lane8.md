@@ -2,6 +2,25 @@
 
 Written by lane 8 only. Newest entries at the top of each section; delete what is done.
 
+## 2026-11-28 restart
+
+Lane 8 restarted for the rest of the day (the user, 2026-11-28 12:55 PT, the second account, Opus). Scope from
+COORDINATOR.md: **type_disagreement in D2Client** (1,139 refs), then D2Launch (203) and D2Multi (168): each
+declaration agrees with its definition's real type, the definition winning unless the bytes say otherwise;
+most-referenced first; one folder per branch. Skipping what lane 12's tool lists as calling-convention
+disagreements; lane 1 keeps D2Game's.
+
+### Ready
+
+### Claimed
+
+### Status
+- Sat Nov 28 13:10 PT: set up (repo, toolchain, gen/ from the user's Game.exe); baseline full build on main 1e3ab50 running, then linkdebt for D2Client.
+
+---
+
+## Before the restart (record)
+
 Lane 8 reopened (new chat, 2026-11-26 12:00 PT). Owns `Source/D2Common/**` again, from lane 2; lane 2 keeps
 `Source/Include` and the cross-module declarations (D2CommonApi.h). Focus order: forcing constructs, files in pieces,
 scaffolding, names.
