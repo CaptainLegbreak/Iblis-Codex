@@ -35628,6 +35628,16 @@
      "name": "?BNDOWNLOAD_GetTime@@YAJPAJ@Z"
     },
     {
+     "va": "0x00521B50",
+     "length": 51,
+     "name": "?sub_00521B50_ReseedLogin@@YAXXZ"
+    },
+    {
+     "va": "0x00521B90",
+     "length": 10,
+     "name": "?sub_00521B90_ClearSrpState@@YAXXZ"
+    },
+    {
      "va": "0x00521BA0",
      "length": 71
     },
@@ -37451,16 +37461,6 @@
    "file": "Source/Bnclient/Unknown_00520DC0.cpp",
    "rank": 0,
    "functions": [
-    {
-     "va": "0x00521B50",
-     "length": 51,
-     "name": "?sub_00521B50_ReseedLogin@@YAXXZ"
-    },
-    {
-     "va": "0x00521B90",
-     "length": 10,
-     "name": "?sub_00521B90_ClearSrpState@@YAXXZ"
-    },
     {
      "va": "0x00522BB0",
      "length": 10,
