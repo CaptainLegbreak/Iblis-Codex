@@ -3,13 +3,10 @@
 #include "D2GfxTypes.h"
 
 #include "D2Win32Types.h"
+#include "D2WinPalette.h"
 #include "FogApi.h"
 #include "D2CMPApi.h"
 
-struct D2Palette256Strc
-{
-    unsigned char data[256];
-};
 
 struct D2TransPaletteStrc
 {

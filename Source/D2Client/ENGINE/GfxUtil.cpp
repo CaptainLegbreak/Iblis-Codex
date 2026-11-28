@@ -2,6 +2,7 @@
 #include "D2StatIds.h"
 #include "D2Client.h"
 #include "D2ClientFuncs.h"
+#include "D2ClientRoster.h"
 #include "D2Structs.h"
 #include "D2DataTbls.h"
 #include "D2UnitData.h"
@@ -55,7 +56,6 @@ struct D2KeyedNodeStrc;
 
 struct D2CltUnitEventStrc;
 
-struct D2RosterInfoStrc;
 
 struct D2DrawBoundsArgStrc;
 
@@ -142,21 +142,6 @@ struct D2KeyedNodeStrc
     int nKeyA;
     int nKeyB;
     D2KeyedNodeStrc* pNext;
-};
-
-struct D2RosterInfoStrc
-{
-    int dwUnitId;
-    union
-    {
-        unsigned int dwPartyFlags;
-        struct
-        {
-            unsigned short wPartyFlags;
-            unsigned short wPartyFlagsHigh;
-        };
-    };
-    D2RosterInfoStrc* pNext;
 };
 
 struct D2DrawBoundsArgStrc

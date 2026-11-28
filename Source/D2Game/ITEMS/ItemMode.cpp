@@ -384,7 +384,7 @@ extern D2QuestItemPairStrc gaQuestItemPairs[4]; // 0x00731FEC
 int __stdcall ITEMS_GetFileIndex(D2UnitStrc* pItem); // 0x00629DA0
 
 
-D2BitBufferStrc* __fastcall sub_00543520(D2GameStrc* pGame, D2UnitStrc* pPlayer); // 0x00543520
+D2BitBufferStrc* __fastcall QUESTS_GetPlayerQuestRecord(D2GameStrc* pGame, D2UnitStrc* pPlayer); // 0x00543520
 
 
 
@@ -1728,38 +1728,38 @@ int __fastcall ITEMMODE_CanPickUpItem(D2GameStrc* pGame, D2UnitStrc* pUnit, D2Un
     }
     else if (nItemCode == ' 43j')
     {
-        if (QUESTRECORD_GetQuestState(sub_00543520(pGame, pUnit), QUESTSTATEFLAG_A3Q4, QFLAG_REWARDGRANTED))
+        if (QUESTRECORD_GetQuestState(QUESTS_GetPlayerQuestRecord(pGame, pUnit), QUESTSTATEFLAG_A3Q4, QFLAG_REWARDGRANTED))
         {
             return 0;
         }
     }
     else if (nItemCode == ' zyx')
     {
-        if (!QUESTRECORD_GetQuestState(sub_00543520(pGame, pUnit), QUESTSTATEFLAG_A3Q4, QFLAG_CUSTOM1))
+        if (!QUESTRECORD_GetQuestState(QUESTS_GetPlayerQuestRecord(pGame, pUnit), QUESTSTATEFLAG_A3Q4, QFLAG_CUSTOM1))
         {
             return 0;
         }
     }
     else if (nItemCode == ' 33g')
     {
-        if (QUESTRECORD_GetQuestState(sub_00543520(pGame, pUnit), QUESTSTATEFLAG_A3Q3, QFLAG_CUSTOM3))
+        if (QUESTRECORD_GetQuestState(QUESTS_GetPlayerQuestRecord(pGame, pUnit), QUESTSTATEFLAG_A3Q3, QFLAG_CUSTOM3))
         {
             return 0;
         }
 
-        if (QUESTRECORD_GetQuestState(sub_00543520(pGame, pUnit), QUESTSTATEFLAG_A3Q3, QFLAG_CUSTOM4))
+        if (QUESTRECORD_GetQuestState(QUESTS_GetPlayerQuestRecord(pGame, pUnit), QUESTSTATEFLAG_A3Q3, QFLAG_CUSTOM4))
         {
             return 0;
         }
     }
     else if (nItemCode == ' 2rt')
     {
-        if (!QUESTRECORD_GetQuestState(sub_00543520(pGame, pUnit), QUESTSTATEFLAG_A5Q3, QFLAG_CUSTOM4))
+        if (!QUESTRECORD_GetQuestState(QUESTS_GetPlayerQuestRecord(pGame, pUnit), QUESTSTATEFLAG_A5Q3, QFLAG_CUSTOM4))
         {
             return 0;
         }
 
-        if (QUESTRECORD_GetQuestState(sub_00543520(pGame, pUnit), QUESTSTATEFLAG_A5Q3, QFLAG_CUSTOM3))
+        if (QUESTRECORD_GetQuestState(QUESTS_GetPlayerQuestRecord(pGame, pUnit), QUESTSTATEFLAG_A5Q3, QFLAG_CUSTOM3))
         {
             return 0;
         }
@@ -1768,14 +1768,14 @@ int __fastcall ITEMMODE_CanPickUpItem(D2GameStrc* pGame, D2UnitStrc* pUnit, D2Un
     const int nQuest = pItemsTxtRecord->nQuest;
     if (nQuest - 1 == QUESTSTATEFLAG_A2Q1)
     {
-        if (QUESTRECORD_GetQuestState(sub_00543520(pGame, pUnit), QUESTSTATEFLAG_A2Q2, QFLAG_REWARDGRANTED) && pItemsTxtRecord->dwCode != ' xob')
+        if (QUESTRECORD_GetQuestState(QUESTS_GetPlayerQuestRecord(pGame, pUnit), QUESTSTATEFLAG_A2Q2, QFLAG_REWARDGRANTED) && pItemsTxtRecord->dwCode != ' xob')
         {
             return 0;
         }
     }
     else if (nQuest - 1 == QUESTSTATEFLAG_A1Q4)
     {
-        if (QUESTRECORD_GetQuestState(sub_00543520(pGame, pUnit), QUESTSTATEFLAG_A1Q4, QFLAG_REWARDGRANTED) && pItemsTxtRecord->dwCode != ' gel')
+        if (QUESTRECORD_GetQuestState(QUESTS_GetPlayerQuestRecord(pGame, pUnit), QUESTSTATEFLAG_A1Q4, QFLAG_REWARDGRANTED) && pItemsTxtRecord->dwCode != ' gel')
         {
             return 0;
         }
@@ -2239,7 +2239,8 @@ void __fastcall ITEMS_DropTreasureClassById(D2GameStrc* pGame, D2UnitStrc* pMons
     D2TCExShortStrc* pTCRecord = DATATBLS_GetTreasureClassExRecordFromIdAndLevel(nTCId, nLevel);
     if (pTCRecord)
     {
-        sub_0055A6D0_DropTC(pGame, pMonster, pPlayer, pTCRecord, nQuality, nItemLevel, bIgnoreNoDrop, ppItems, pnItemsDropped, nMaxItems);
+// build: symbol ?ITEMS_DropTreasureClass@* 0x0055A6D0
+        ITEMS_DropTreasureClass(pGame, pMonster, pPlayer, pTCRecord, nQuality, nItemLevel, bIgnoreNoDrop, ppItems, pnItemsDropped, nMaxItems);
     }
 }
 
@@ -3026,7 +3027,7 @@ int __fastcall ITEMMODE_UseStoredItemAtCoordinates(D2GameStrc* ptGame, D2UnitStr
         return 1;
     }
     D2ItemsTxt* record = DATATBLS_GetItemsTxtRecord(UNITS_GetWeaponClass(item));
-    D2BitBufferStrc* flags = sub_00543520(ptGame, hUnit);
+    D2BitBufferStrc* flags = QUESTS_GetPlayerQuestRecord(ptGame, hUnit);
     if (record->dwCode == 0x20737361) {
         ITEMMODE_ClearTargetingFlags(hUnit, ".\\ITEMS\\ItemMode.cpp", 0x10D5);
         if (QUESTRECORD_GetQuestState(flags, 9, 5)) {

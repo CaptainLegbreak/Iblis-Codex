@@ -1,20 +1,12 @@
 #include "D2Client.h"
 #include "D2ClientFuncs.h"
+#include "D2ClientRoster.h"
 #include "D2Structs.h"
 #include "FogApi.h"
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
 struct D2CltUnitEventStrc;
-struct D2RosterInfoStrc;
 
-
-struct D2RosterInfoStrc
-{
-    int dwUnitId;
-    unsigned short wPartyFlags;
-    unsigned short wPartyFlagsHigh;
-    D2RosterInfoStrc* pNext;
-};
 
 extern "C" const char gszEmptyAssertText; // 0x006CC837
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09

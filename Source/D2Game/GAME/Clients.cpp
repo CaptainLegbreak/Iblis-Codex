@@ -1650,10 +1650,10 @@ struct D2GameDataTableStrc
     void sub_0052E5B0(D2GameStrc* pGame);
     void DeleteUnlock(D2GameStrc* pGame, int nLockHandle);                                                  // 0x0052E5D0
     D2GameStrc* Ptr(unsigned int nHashValue, const D2HashKeyNoneStrc* pKey);                                // 0x0052E650
-    D2GameStrc* sub_0052E6B0(unsigned int nHashValue);
+    D2GameStrc* Ptr(unsigned int nHashValue); // 0x0052E6B0
     unsigned int GenerateHandle(); // 0x0052E6D0
     int MonitorFullness(unsigned int nSlot);                                                                   // 0x00530600
-    D2GameStrc* sub_00530820_New(unsigned int nHashVal, HASHKEY_NONE* pKey, int nExtraBytes, int nFlags);
+    D2GameStrc* New(unsigned int nHashVal, HASHKEY_NONE* pKey, int nExtraBytes, int nFlags); // 0x00530820
     D2GameStrc* NewHandle(unsigned int* pHandle); // 0x005308C0
     D2GameStrc* NewLock(unsigned int* pHandle, int* pLockedHandle); // 0x005308F0
     D2GameStrc* Lock(unsigned int nHashValue, int* pLockHandle, int bForWriting);

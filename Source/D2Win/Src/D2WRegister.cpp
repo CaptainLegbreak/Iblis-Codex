@@ -1,5 +1,6 @@
 #include "D2Win32Types.h"
 #include "D2Win.h"
+#include "D2WinRegister.h"
 #include "FogApi.h"
 
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
@@ -17,12 +18,6 @@ int __stdcall SMsgUnregisterKeyDown(void* hWnd, int nId, D2WinMsgHandler pfnHand
 int __stdcall SMsgUnregisterKeyUp(void* hWnd, int nId, D2WinMsgHandler pfnHandler); // 0x00420CB0
 int __stdcall SMsgUnregisterMessage(void* hWnd, int nId, D2WinMsgHandler pfnHandler); // 0x00420CD0
 
-struct D2WinCommandRegisterStrc
-{
-    int nType;
-    int nId;
-    D2WinMsgHandler pCallback;
-};
 
 // 0x00506C40
 void __fastcall WREGISTER_RegisterCommand(void* hWnd, int nType, int nId, D2WinMsgHandler pCallback)

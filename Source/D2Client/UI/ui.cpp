@@ -27,6 +27,7 @@
 #include "D2CommonApi3.h"
 #include "D2WinApi2.h"
 #include "D2LaunchApi.h"
+#include "D2TxtTables.h"
 
 struct D2CelFileStrc;
 
@@ -366,14 +367,6 @@ extern "C" const char gszFormatD[]; // 0x006D57BC
 
 int __fastcall ROSTER_GetKillCount(D2StoredUnitRecordStrc* pRecord); // 0x00479B80
 
-struct D2TileRectStrc
-{
-    int unk0x00;
-    int nX;
-    int nY;
-    unsigned int nWidth;
-    unsigned int nHeight;
-};
 
 extern "C" __declspec(dllimport) int __stdcall SetRect(tagRECT* lprc, int xLeft, int yTop, int xRight, int yBottom); // 0x006CC498
 
@@ -2399,13 +2392,13 @@ void __fastcall UI_DrawUnitHover(D2UnitStrc* pUnit)
             return;
         }
 // build: symbol ?DUNGEON_GetLvlWarpTxtRecordFromRoomAndUnit@* 0x00619620
-        D2TileRectStrc* pRect = DUNGEON_GetLvlWarpTxtRecordFromRoomAndUnit(pRoom, pUnit);
-        if (!pRect)
+        D2LvlWarpTxt* pWarp = DUNGEON_GetLvlWarpTxtRecordFromRoomAndUnit(pRoom, pUnit);
+        if (!pWarp)
         {
             return;
         }
-        const int nX = (pRect->nWidth >> 1) + pRect->nX + gnHoverX;
-        const int nY = (pRect->nHeight >> 1) + pRect->nY + gnHoverY;
+        const int nX = (pWarp->dwSelectDX >> 1) + pWarp->dwSelectX + gnHoverX;
+        const int nY = (pWarp->dwSelectDY >> 1) + pWarp->dwSelectY + gnHoverY;
         Unicode wszText[0xC8] = { 0 };
         const Unicode* pText = (const Unicode*)pLevelsTxt->wszLevelWarp;
         if (nLevelId == LEVEL_DENOFEVIL)

@@ -22,6 +22,7 @@
 #include "D2LangApi.h"
 #include "D2ClientApi.h"
 #include "D2WinApi2.h"
+#include "D2ClientHireling.h"
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
 
@@ -36,7 +37,6 @@ struct D2GfxLightStrc;
 
 struct Unicode;
 
-struct D2HirelingInfoStrc;
 
 struct D2HirelingTxt;
 
@@ -72,12 +72,6 @@ struct D2MonStatsInitStrc;
 
 struct D2MonAnimRecStrc;
 
-struct D2HirelingInfoStrc
-{
-    unsigned short wNameId;
-    unsigned short unk0x02;
-    int nSeed;
-};
 
 extern "C" const char gszEmptyAssertText; // 0x006CC837
 

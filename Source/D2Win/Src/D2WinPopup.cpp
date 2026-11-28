@@ -19,7 +19,7 @@
 #include "D2Unicode.h"
 
 #include "D2Win32Types.h"
-#include "D2WinPopupLine.h"
+#include "D2WinPopup.h"
 #include "FogApi.h"
 #include "D2GfxApi.h"
 
@@ -35,13 +35,6 @@ typedef int (__stdcall* D2WinMsgHandler)(SMSGHANDLER_PARAMS* pMsg);
 typedef int (__fastcall* D2WinControlFn)(D2WinControlStrc* pControl);
 
 
-struct D2WinPopUpStrc
-{
-    D2WinControlStrc controlHeader;
-    int nLines;
-    D2WinPopUpLineStrc lines[8];
-    int nCurrentLine;
-};
 
 
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode);                                               // 0x00681E09

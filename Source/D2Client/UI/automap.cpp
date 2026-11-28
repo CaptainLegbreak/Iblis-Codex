@@ -32,6 +32,8 @@
 #include "D2CMPApi.h"
 #include "StormApi2.h"
 #include "D2WinApi2.h"
+#include "D2ClientOverlay.h"
+#include "D2ClientPacketTable.h"
 
 #define OFFSET(T, M) ((unsigned int)&(((T*)0)->M))
 
@@ -60,8 +62,6 @@ struct PlayerListHead;
 struct D2UnitTargetStrc;
 
 struct D2SkillsTxt;
-
-struct D2UnitOverlayStrc;
 
 struct D2OverlayTxt;
 
@@ -101,7 +101,6 @@ struct D2DrlgCoordsStrc;
 
 struct D2PacketListStrc;
 
-struct D2PacketTableEntryStrc;
 
 struct D2MonStats2Txt;
 
@@ -1034,25 +1033,6 @@ void __fastcall ARCHIVE_FreeClientCellFile(void* pCel); // 0x00478A00
 
 
 
-struct D2UnitOverlayStrc
-{
-    int nType;
-    int nOverlay;
-    int nUnk0x08;
-    int f_C;
-    int unk0x10[2];
-    int nFrame;
-    int nFrames;
-    int nOffsetX;
-    int nOffsetY;
-    int unk0x28[3];
-    int bFront;
-    int unk0x38;
-    int nUnk0x3C;
-    char unk0x40[0x64];
-    D2UnitOverlayStrc* pNext;
-};
-
 struct D2AutomapPairStrc
 {
     int nIndex;
@@ -1153,14 +1133,6 @@ enum D2C_F06UiConstants
 };
 
 
-typedef void (__fastcall* D2PacketHandlerFn)(void* pArg, unsigned char* pPacket);
-
-struct D2PacketTableEntryStrc
-{
-    void* pfnHandler;
-    int nSize;
-    D2PacketHandlerFn f_8;
-};
 
 
 
@@ -1200,7 +1172,7 @@ void __stdcall STATLIST_MergeStatLists(D2UnitStrc* pTarget, D2UnitStrc* pUnit, i
 
 
 
-D2PacketListStrc* __fastcall CUNIT_GetPacketList(void* pArg); // 0x00464770
+D2PacketListStrc* __fastcall CUNIT_GetPacketList(D2UnitStrc* pUnit); // 0x00464770
 
 
 
@@ -1227,7 +1199,6 @@ extern int gnPanelSlideOffsetX; // 0x007A5214
 
 extern int gnPacketRecordSize; // 0x007A5230
 
-extern D2PacketTableEntryStrc gaPacketTable[]; // 0x007114D0
 
 
 
@@ -3997,9 +3968,9 @@ void __fastcall AUTOMAP_RefreshItemStats(D2UnitStrc* pUnit)
 }
 
 // 0x0045FA40
-void __fastcall AUTOMAP_ProcessUnitPacketBuffer(void* pArg)
+void __fastcall AUTOMAP_ProcessUnitPacketBuffer(D2UnitStrc* pUnit)
 {
-    D2PacketListStrc* pBuffer = CUNIT_GetPacketList(pArg);
+    D2PacketListStrc* pBuffer = CUNIT_GetPacketList(pUnit);
     if (!pBuffer)
     {
         return;
@@ -4020,8 +3991,8 @@ void __fastcall AUTOMAP_ProcessUnitPacketBuffer(void* pArg)
         {
             D2_ASSERT((unsigned short)nSize == pEntry->nSize, 0x1534);
         }
-        D2_ASSERT(pEntry->f_8, 0x1536);
-        pEntry->f_8(pArg, pPacket);
+        D2_ASSERT(pEntry->pfnUnitHandler, 0x1536);
+        pEntry->pfnUnitHandler(pUnit, pPacket);
     }
     if (pBuffer->nCount)
     {
@@ -4156,7 +4127,7 @@ void __fastcall AUTOMAP_RemoveUnitOverlay(D2UnitStrc* pUnit, int nArg, int nValu
             return;
         }
         const int nType = pOverlay->nType;
-        if ((nType == 4 || nType == 9) && (pOverlay->nUnk0x08 == nValue || pOverlay->f_C == nValue))
+        if ((nType == 4 || nType == 9) && (pOverlay->nCurrent == nValue || pOverlay->nNextOverlay == nValue))
         {
             GFX_RemoveStateOverlay(pUnit, pOverlay);
             return;

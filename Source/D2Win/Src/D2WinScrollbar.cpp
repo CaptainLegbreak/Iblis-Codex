@@ -14,7 +14,7 @@
 #include "D2Win32Types.h"
 
 #include "D2StormTypes.h"
-#include "D2WinPopupLine.h"
+#include "D2WinPopup.h"
 #include "FogApi.h"
 
 #define WM_LBUTTONDOWN 0x201
@@ -34,8 +34,6 @@ struct D2WinScrollBarStrc;
 struct Unicode;
 
 struct D2WinPopUpLineStrc;
-
-struct D2WinPopUpStrc;
 
 typedef int (__stdcall* D2WinMsgHandler)(SMSGHANDLER_PARAMS* pMsg);
 
@@ -62,13 +60,6 @@ enum D2C_WinControlTypes
 };
 
 
-struct D2WinPopUpStrc
-{
-    D2WinControlStrc controlHeader;
-    int nLines;
-    D2WinPopUpLineStrc lines[8];
-    int nCurrentLine;
-};
 
 int __stdcall CONTROL_AppendToList(D2WinControlStrc* pControl); // 0x004F9210
 

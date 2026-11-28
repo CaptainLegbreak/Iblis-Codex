@@ -1964,14 +1964,14 @@ int __stdcall WINMAIN_HandlePlaybackOption(const D2CmdParamsStrc* pParams, int n
 }
 
 // 0x0044B5C0
-int __stdcall WINMAIN_HandleExtraArgument(int nArg)
+int __stdcall WINMAIN_HandleExtraArgument(const char* szArgument)
 {
     WINMAIN_ShowCommandLineHelp(0, 0);
     return 0;
 }
 
 // 0x0044B5D0
-int __stdcall WINMAIN_HandleArgumentError(int nArg)
+int __stdcall WINMAIN_HandleArgumentError(const char* szArgument)
 {
     return WINMAIN_ShowCommandLineHelp(0, 0);
 }

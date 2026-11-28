@@ -2340,26 +2340,27 @@ int __fastcall D2GAME_PACKETCALLBACK_Rcv0x12(D2GameStrc* pGame, D2UnitStrc* pUni
 // 0x0054A290
 int __fastcall D2GAME_PACKETCALLBACK_Rcv0x14_HandleOverheadChat(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pPacket, int nSize)
 {
+    const D2GSPacketClt14* pPacket14 = (const D2GSPacketClt14*)pPacket;
     if (nSize < 4 || nSize > 275)
     {
         return 3;
     }
 
-    const int nStringLength = SStrLen((char*)pPacket + 3);
+    const int nStringLength = SStrLen(pPacket14->szMessage);
     if (nStringLength <= 0)
     {
         return 0;
     }
 
     char szText[256];
-    SStrCopy(szText, (char*)pPacket + 3, sizeof(szText));
+    SStrCopy(szText, pPacket14->szMessage, sizeof(szText));
     if (nStringLength >= 256)
     {
         return 2;
     }
 
     char szName[16];
-    SStrCopy(szName, (char*)pPacket + nStringLength + 4, sizeof(szName));
+    SStrCopy(szName, pPacket14->szMessage + nStringLength + 1, sizeof(szName));
 
     if (SStrChr(szText, -1))
     {
@@ -2378,7 +2379,7 @@ int __fastcall D2GAME_PACKETCALLBACK_Rcv0x14_HandleOverheadChat(D2GameStrc* pGam
         return 0;
     }
 
-    CHAT_SetLangIdInHoverMsg(pHoverText, *((unsigned char*)pPacket + 2));
+    CHAT_SetLangIdInHoverMsg(pHoverText, pPacket14->nLang);
 
     if (pUnit)
     {

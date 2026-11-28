@@ -285,7 +285,8 @@ void __fastcall ACT3Q1_InitTomeObject(D2QuestDataStrc* pQuestData, D2ObjInitFnSt
     }
 }
 
-inline D2BitBufferStrc* sub_00543520(D2GameStrc* pGame, D2UnitStrc* pPlayer)
+// build: symbol ?QUESTS_GetPlayerQuestRecord@* 0x00543520
+inline D2BitBufferStrc* QUESTS_GetPlayerQuestRecord(D2GameStrc* pGame, D2UnitStrc* pPlayer)
 {
     return UNITS_GetPlayerData(pPlayer)->pQuestData[pGame->nDifficulty];
 }
@@ -455,7 +456,7 @@ void __fastcall ACT3Q1_Callback03_ChangedLevel(D2QuestDataStrc* pQuestData, D2Qu
         return;
     }
 
-    D2BitBufferStrc* pQuestFlags = sub_00543520(pQuestData->pGame, pQuestArg->pPlayer);
+    D2BitBufferStrc* pQuestFlags = QUESTS_GetPlayerQuestRecord(pQuestData->pGame, pQuestArg->pPlayer);
     if (QUESTRECORD_GetQuestState(pQuestFlags, pQuestData->eFilter, 0) == 1
         || QUESTRECORD_GetQuestState(pQuestFlags, pQuestData->eFilter, 0) == 1)
     {
@@ -556,7 +557,7 @@ void __fastcall ACT3Q1_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2Q
     D2Act3Quest1Strc* pQuestDataEx = (D2Act3Quest1Strc*)pQuestData->pQuestDataEx;
     const unsigned short nNpcNo = pQuestArg->nNPCNo;
     const unsigned short nMessageIndex = pQuestArg->nMessageIndex;
-    D2BitBufferStrc* pQuestFlags = sub_00543520(pQuestArg->pGame, pQuestArg->pPlayer);
+    D2BitBufferStrc* pQuestFlags = QUESTS_GetPlayerQuestRecord(pQuestArg->pGame, pQuestArg->pPlayer);
 
     if (QUESTRECORD_GetQuestState(pQuestFlags, 17, 0) == 1 || nNpcNo != 254)
     {
@@ -687,7 +688,7 @@ void __fastcall ACT3Q1_Callback14_PlayerJoinedGame(D2QuestDataStrc* pQuestData, 
 // 0x005B7C10
 void __fastcall ACT3Q1_Callback13_PlayerStartedGame(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg)
 {
-    D2BitBufferStrc* pQuestFlags = sub_00543520(pQuestArg->pGame, pQuestArg->pPlayer);
+    D2BitBufferStrc* pQuestFlags = QUESTS_GetPlayerQuestRecord(pQuestArg->pGame, pQuestArg->pPlayer);
     if (QUESTRECORD_GetQuestState(pQuestFlags, 17, 0) == 1)
     {
         QUESTS_SetGlobalState(pQuestData->pGame, 17, 13);

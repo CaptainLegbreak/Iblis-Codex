@@ -29,7 +29,7 @@
 #include "D2StormTypes.h"
 
 #include "D2TxtTables.h"
-#include "D2WinPopupLine.h"
+#include "D2WinPopup.h"
 #include "FogApi.h"
 #include "D2LangApi.h"
 #include "FogApi2.h"
