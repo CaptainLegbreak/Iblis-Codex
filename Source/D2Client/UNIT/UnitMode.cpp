@@ -181,6 +181,12 @@ int __fastcall UNITMODE_SetPathTargetPos(D2UnitStrc* pUnit, int nX, int nY)
     return D2Common_10142(pPath, pUnit, UNITS_GetFlag21Inl(pUnit));
 }
 
+// 0x004804D0
+unsigned int __cdecl VIEW_GetPingScaled()
+{
+    return (sub_0044CE60_GetPing() + 0x32) >> 7;
+}
+
 // 0x004804E0
 void __fastcall UNITMODE_SetPosition(D2UnitStrc* pUnit, unsigned short nX, unsigned short nY, int nMode, int nTargetX, int nTargetY)
 {
