@@ -160,11 +160,6 @@
      "name": "ERRORMANAGER_CreateDirectoryUtf8"
     },
     {
-     "va": "0x00404E60",
-     "length": 181,
-     "name": "ERRORMANAGER_EnumLoadedModules"
-    },
-    {
      "va": "0x004067C0",
      "length": 11,
      "name": "?ERRORMANAGER_SetBasePathToCurrent@@YAHXZ"
@@ -1207,65 +1202,6 @@
      "name": "?ERRORMANAGER_GetThreadContext@@YAEKPAUD2ThreadContextStrc@@@Z"
     },
     {
-     "va": "0x00404730",
-     "length": 33,
-     "name": "?ERRORMANAGER_GetImageKind@@YAHPBUD2ImageOptionalHeaderStrc@@@Z"
-    },
-    {
-     "va": "0x00404760",
-     "length": 25,
-     "name": "?ERRORMANAGER_IsDosHeaderValid@@YA_NPBUD2ImageDosHeaderStrc@@@Z"
-    },
-    {
-     "va": "0x00404780",
-     "length": 76,
-     "name": "?ERRORMANAGER_IsNtHeaderValid@@YA_NPBUD2ImageNtHeadersStrc@@@Z"
-    },
-    {
-     "va": "0x00404850",
-     "length": 14,
-     "name": "AUTOMAP_IsDebugDirectorySizeValid"
-    },
-    {
-     "va": "0x00404860",
-     "length": 36,
-     "name": "?ERRORMANAGER_SetNb10Info@@YAXPAUD2CrashModuleStrc@@PBUD2CvNb10Strc@@@Z"
-    },
-    {
-     "va": "0x00404890",
-     "length": 33,
-     "name": "?ERRORMANAGER_CopyRsdsGuid@@YAXPAUD2CrashModuleStrc@@PBUD2CvRsdsStrc@@@Z"
-    },
-    {
-     "va": "0x004048C0",
-     "length": 60,
-     "name": "?ERRORMANAGER_ReadCodeView@@YA_NPBKPAUD2CrashModuleStrc@@I@Z"
-    },
-    {
-     "va": "0x00404900",
-     "length": 150,
-     "name": "?ERRORMANAGER_FindCodeView@@YG_NPBUD2ImageDosHeaderStrc@@PBUD2ImageDebugDirStrc@@PAUD2CrashModuleStrc@@K@Z"
-    },
-    {
-     "va": "0x00404F40",
-     "length": 32,
-     "name": "?ERRORMANAGER_GetDebugDirectory64@@YGXPAK0PBUD2ImageOptionalHeader64Strc@@@Z"
-    },
-    {
-     "va": "0x00404F60",
-     "length": 32
-    },
-    {
-     "va": "0x00404F80",
-     "length": 111,
-     "name": "?ERRORMANAGER_ReadNb10@@YA_NPAUD2CrashModuleStrc@@PBUD2CvNb10Strc@@@Z"
-    },
-    {
-     "va": "0x00404FF0",
-     "length": 107,
-     "name": "?ERRORMANAGER_ReadRsds@@YA_NPBUD2CvRsdsStrc@@PAUD2CrashModuleStrc@@@Z"
-    },
-    {
      "va": "0x00405060",
      "length": 493
     }
@@ -2105,16 +2041,6 @@
      "va": "0x00404330",
      "length": 136,
      "name": "?ERRORMANAGER_FileExistsUtf8@@YG_NPBD@Z"
-    },
-    {
-     "va": "0x00404C60",
-     "length": 350,
-     "name": "?ERRORMANAGER_EnumModulesPsapi@@YG_NPAX@Z"
-    },
-    {
-     "va": "0x00404DC0",
-     "length": 159,
-     "name": "?ERRORMANAGER_EnumModulesToolhelp@@YA_NPAX@Z"
     }
    ],
    "flags": [
@@ -2134,12 +2060,7 @@
   {
    "file": "Source/Fog/Unknown_004047D0.cpp",
    "rank": 1,
-   "functions": [
-    {
-     "va": "0x004047D0",
-     "length": 113
-    }
-   ],
+   "functions": [],
    "flags": [
     "/nologo",
     "/c",
@@ -2595,12 +2516,7 @@
   {
    "file": "Source/Fog/Unknown_004049A0.cpp",
    "rank": 1,
-   "functions": [
-    {
-     "va": "0x004049A0",
-     "length": 265
-    }
-   ],
+   "functions": [],
    "flags": [
     "/nologo",
     "/c",
@@ -2620,8 +2536,90 @@
    "rank": 1,
    "functions": [
     {
+     "va": "0x00404730",
+     "length": 33,
+     "name": "?ERRORMANAGER_GetImageKind@@YAHPBUD2ImageOptionalHeaderStrc@@@Z"
+    },
+    {
+     "va": "0x00404760",
+     "length": 25,
+     "name": "?ERRORMANAGER_IsDosHeaderValid@@YA_NPBUD2ImageDosHeaderStrc@@@Z"
+    },
+    {
+     "va": "0x00404780",
+     "length": 76,
+     "name": "?ERRORMANAGER_IsNtHeaderValid@@YA_NPBUD2ImageNtHeadersStrc@@@Z"
+    },
+    {
+     "va": "0x004047D0",
+     "length": 113
+    },
+    {
+     "va": "0x00404850",
+     "length": 14,
+     "name": "AUTOMAP_IsDebugDirectorySizeValid"
+    },
+    {
+     "va": "0x00404860",
+     "length": 36,
+     "name": "?ERRORMANAGER_SetNb10Info@@YAXPAUD2CrashModuleStrc@@PBUD2CvNb10Strc@@@Z"
+    },
+    {
+     "va": "0x00404890",
+     "length": 33,
+     "name": "?ERRORMANAGER_CopyRsdsGuid@@YAXPAUD2CrashModuleStrc@@PBUD2CvRsdsStrc@@@Z"
+    },
+    {
+     "va": "0x004048C0",
+     "length": 60,
+     "name": "?ERRORMANAGER_ReadCodeView@@YA_NPBKPAUD2CrashModuleStrc@@I@Z"
+    },
+    {
+     "va": "0x00404900",
+     "length": 150,
+     "name": "?ERRORMANAGER_FindCodeView@@YG_NPBUD2ImageDosHeaderStrc@@PBUD2ImageDebugDirStrc@@PAUD2CrashModuleStrc@@K@Z"
+    },
+    {
+     "va": "0x004049A0",
+     "length": 265
+    },
+    {
      "va": "0x00404AB0",
      "length": 419
+    },
+    {
+     "va": "0x00404C60",
+     "length": 350,
+     "name": "?ERRORMANAGER_EnumModulesPsapi@@YG_NPAX@Z"
+    },
+    {
+     "va": "0x00404DC0",
+     "length": 159,
+     "name": "?ERRORMANAGER_EnumModulesToolhelp@@YA_NPAX@Z"
+    },
+    {
+     "va": "0x00404E60",
+     "length": 181,
+     "name": "ERRORMANAGER_EnumLoadedModules"
+    },
+    {
+     "va": "0x00404F40",
+     "length": 32,
+     "name": "?ERRORMANAGER_GetDebugDirectory64@@YGXPAK0PBUD2ImageOptionalHeader64Strc@@@Z"
+    },
+    {
+     "va": "0x00404F60",
+     "length": 32
+    },
+    {
+     "va": "0x00404F80",
+     "length": 111,
+     "name": "?ERRORMANAGER_ReadNb10@@YA_NPAUD2CrashModuleStrc@@PBUD2CvNb10Strc@@@Z"
+    },
+    {
+     "va": "0x00404FF0",
+     "length": 107,
+     "name": "?ERRORMANAGER_ReadRsds@@YA_NPBUD2CvRsdsStrc@@PAUD2CrashModuleStrc@@@Z"
     }
    ],
    "flags": [
@@ -2636,7 +2634,12 @@
     "/Oy-",
     "/Ob2",
     "/Gd",
-    "/Oy"
+    "/EHsc"
+   ],
+   "ltcg": true,
+   "link": [
+    "/OPT:REF",
+    "/OPT:ICF"
    ]
   },
   {

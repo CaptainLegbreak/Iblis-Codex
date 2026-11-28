@@ -54,18 +54,46 @@ struct D2CrashModuleListStrc
 };
 
 
-static bool __stdcall ERRORMANAGER_VisitModule(void* pContext, const D2ImageDosHeaderStrc* pImage, const wchar_t* wszName, int nNameLength); // 0x00404AB0
+bool __stdcall ERRORMANAGER_VisitModule(void* pContext, const D2ImageDosHeaderStrc* pImage, const wchar_t* wszName, int nNameLength); // 0x00404AB0
+extern "C" int __cdecl strncpy_s(char* szDest, size_t nDestSize, const char* szSource, size_t nCount);      // 0x006859D2
 extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, size_t nSize);
 extern "C" void* __cdecl memset(void* pDst, int nValue, size_t nSize);
 
 BOOLEAN __stdcall AUTOMAP_IsDebugDirectorySizeValid(unsigned int nValue);
-static bool __stdcall ERRORMANAGER_ReadImageInfo(D2CrashModuleStrc* pModule, const D2ImageDosHeaderStrc* pImage); // 0x004049A0
+bool __stdcall ERRORMANAGER_ReadImageInfo(D2CrashModuleStrc* pModule, const D2ImageDosHeaderStrc* pImage); // 0x004049A0
+bool ERRORMANAGER_ReadNb10(D2CrashModuleStrc* pModule, const D2CvNb10Strc* pCv); // 0x00404F80
+bool ERRORMANAGER_ReadRsds(const D2CvRsdsStrc* pCv, D2CrashModuleStrc* pModule); // 0x00404FF0
 
-int ERRORMANAGER_GetImageKind(const D2ImageOptionalHeaderStrc* pHeader); // 0x00404730
-bool ERRORMANAGER_IsDosHeaderValid(const D2ImageDosHeaderStrc* pImage); // 0x00404760
+// build: symbol ?ERRORMANAGER_GetImageKind@* 0x00404730
+static int ERRORMANAGER_GetImageKind(const D2ImageOptionalHeaderStrc* pHeader)
+{
+    if (pHeader->Magic == 0x10B)
+    {
+        return 1;
+    }
+    if (pHeader->Magic == 0x20B)
+    {
+        return 2;
+    }
+    return 0;
+}
 
-// 0x00404780
-static inline bool ERRORMANAGER_IsNtHeaderValid(const D2ImageNtHeadersStrc* pNt)
+// build: symbol ?ERRORMANAGER_IsDosHeaderValid@* 0x00404760
+static bool ERRORMANAGER_IsDosHeaderValid(const D2ImageDosHeaderStrc* pImage)
+{
+    if (IsBadReadPtr(pImage, 0x40))
+    {
+        return false;
+    }
+    if (pImage->e_magic != 0x5A4D)
+    {
+        return false;
+    }
+    return true;
+}
+
+// build: symbol ?ERRORMANAGER_IsNtHeaderValid@* 0x00404780
+static bool ERRORMANAGER_IsNtHeaderValid(const D2ImageNtHeadersStrc* pNt)
 {
     if (IsBadReadPtr(pNt, 4))
     {
@@ -90,26 +118,133 @@ static inline bool ERRORMANAGER_IsNtHeaderValid(const D2ImageNtHeadersStrc* pNt)
     return true;
 }
 
-bool ERRORMANAGER_GetDebugDirectory(unsigned long* pSize, unsigned long* pRva, const D2ImageOptionalHeaderStrc* pHeader); // 0x004047D0
+bool ERRORMANAGER_GetDebugDirectory(const D2ImageOptionalHeaderStrc* pHeader, unsigned long* pRva, unsigned long* pSize); // 0x004047D0
+static bool ERRORMANAGER_GetDebugDirectory(const D2ImageOptionalHeaderStrc* pHeader, unsigned long* pRva, unsigned long* pSize)
+{
+    const int nKind = ERRORMANAGER_GetImageKind(pHeader);
+    if (!nKind)
+    {
+        return false;
+    }
+    *pRva = 0;
+    *pSize = -1;
+    unsigned long nRva;
+    unsigned long nSize;
+    if (nKind == 2)
+    {
+        const D2ImageOptionalHeader64Strc* pHeader64 = (const D2ImageOptionalHeader64Strc*)pHeader;
+        if (pHeader64->NumberOfRvaAndSizes <= 6)
+        {
+            return false;
+        }
+        nSize = pHeader64->DataDirectory[6].Size;
+        nRva = pHeader64->DataDirectory[6].VirtualAddress;
+    }
+    else
+    {
+        if (pHeader->NumberOfRvaAndSizes <= 6)
+        {
+            return false;
+        }
+        nSize = pHeader->DataDirectory[6].Size;
+        nRva = pHeader->DataDirectory[6].VirtualAddress;
+    }
+    *pSize = nSize;
+    *pRva = nRva;
+    return (!nRva && !nSize) || (nRva && AUTOMAP_IsDebugDirectorySizeValid(*pSize));
+}
 
-BOOLEAN __stdcall AUTOMAP_IsDebugDirectorySizeValid(unsigned int nValue); // 0x00404850
+static BOOLEAN __stdcall AUTOMAP_IsDebugDirectorySizeValid(unsigned int nValue)
+{
+    return nValue >= 0x1C;
+}
 
-// 0x00404860
+// build: symbol ?ERRORMANAGER_SetNb10Info@* 0x00404860
 static void ERRORMANAGER_SetNb10Info(D2CrashModuleStrc* pModule, const D2CvNb10Strc* pCv)
 {
     pModule->nTimeStamp = pCv->dwSignature;
     memset(&pModule->tGuid, 0, sizeof(pModule->tGuid));
 }
 
-// 0x00404890
+// build: symbol ?ERRORMANAGER_CopyRsdsGuid@* 0x00404890
 static void ERRORMANAGER_CopyRsdsGuid(D2CrashModuleStrc* pModule, const D2CvRsdsStrc* pCv)
 {
     pModule->tGuid = pCv->tGuid;
 }
 
-bool __stdcall ERRORMANAGER_FindCodeView(const D2ImageDosHeaderStrc* pImage, const D2ImageDebugDirStrc* pDirs, D2CrashModuleStrc* pModule, unsigned long nSize); // 0x00404900
+// 0x00404F80
+static bool ERRORMANAGER_ReadNb10(D2CrashModuleStrc* pModule, const D2CvNb10Strc* pCv)
+{
+    if (IsBadReadPtr(pCv, 0x14))
+    {
+        return false;
+    }
+    if (IsBadStringPtrA(pCv->szPdbName, 0x104))
+    {
+        return false;
+    }
+    strncpy_s(pModule->szPath, sizeof(pModule->szPath), pCv->szPdbName, -1);
+    pModule->nAge = pCv->dwAge;
+    ERRORMANAGER_SetNb10Info(pModule, pCv);
+    return true;
+}
 
-static bool __stdcall ERRORMANAGER_ReadImageInfo(D2CrashModuleStrc* pModule, const D2ImageDosHeaderStrc* pImage)
+// 0x00404FF0
+static bool ERRORMANAGER_ReadRsds(const D2CvRsdsStrc* pCv, D2CrashModuleStrc* pModule)
+{
+    if (IsBadReadPtr(pCv, 0x1C))
+    {
+        return false;
+    }
+    if (IsBadStringPtrA(pCv->szPdbName, 0x104))
+    {
+        return false;
+    }
+    strncpy_s(pModule->szPath, sizeof(pModule->szPath), pCv->szPdbName, -1);
+    pModule->nAge = pCv->dwAge;
+    ERRORMANAGER_CopyRsdsGuid(pModule, pCv);
+    return true;
+}
+
+// build: symbol ?ERRORMANAGER_ReadCodeView@* 0x004048C0
+static bool ERRORMANAGER_ReadCodeView(const unsigned long* pCv, D2CrashModuleStrc* pModule, unsigned int nSize)
+{
+    if (nSize < 4)
+    {
+        return false;
+    }
+    if (IsBadReadPtr(pCv, nSize))
+    {
+        return false;
+    }
+    if (*pCv == 0x3031424E)
+    {
+        return ERRORMANAGER_ReadNb10(pModule, (const D2CvNb10Strc*)pCv);
+    }
+    if (*pCv == 0x53445352)
+    {
+        return ERRORMANAGER_ReadRsds((const D2CvRsdsStrc*)pCv, pModule);
+    }
+    return false;
+}
+
+// build: symbol ?ERRORMANAGER_FindCodeView@* 0x00404900
+bool __stdcall ERRORMANAGER_FindCodeView(const D2ImageDosHeaderStrc* pImage, const D2ImageDebugDirStrc* pDirs, D2CrashModuleStrc* pModule, unsigned long nSize)
+{
+    const unsigned int nCount = nSize / sizeof(D2ImageDebugDirStrc);
+    for (unsigned int i = 0; i < nCount; i++)
+    {
+        const unsigned long* pData = (const unsigned long*)((const char*)pImage + pDirs[i].AddressOfRawData);
+        if (pDirs[i].Type == 2 && ERRORMANAGER_ReadCodeView(pData, pModule, pDirs[i].SizeOfData))
+        {
+            return true;
+        }
+    }
+    return false;
+}
+
+// 0x004049A0
+bool __stdcall ERRORMANAGER_ReadImageInfo(D2CrashModuleStrc* pModule, const D2ImageDosHeaderStrc* pImage)
 {
     pModule->pBase = (void*)pImage;
     if (!ERRORMANAGER_IsDosHeaderValid(pImage))
@@ -133,7 +268,7 @@ static bool __stdcall ERRORMANAGER_ReadImageInfo(D2CrashModuleStrc* pModule, con
     }
     unsigned long nRva = 0;
     unsigned long nSize = 0;
-    if (ERRORMANAGER_GetDebugDirectory(&nSize, &nRva, &pNt->OptionalHeader) && nRva && nSize)
+    if (ERRORMANAGER_GetDebugDirectory(&pNt->OptionalHeader, &nRva, &nSize) && nRva && nSize)
     {
         const D2ImageDebugDirStrc* pDirs = (const D2ImageDebugDirStrc*)((const char*)pImage + nRva);
         if (!IsBadReadPtr(pDirs, nSize) && AUTOMAP_IsDebugDirectorySizeValid(nSize))
@@ -143,6 +278,7 @@ static bool __stdcall ERRORMANAGER_ReadImageInfo(D2CrashModuleStrc* pModule, con
     }
     return true;
 }
+
 
 static inline void CrashModule_ToUtf8(D2CrashModuleStrc* pModule, const wchar_t* wszSource, int nSourceLength)
 {
@@ -162,9 +298,9 @@ static inline void CrashModule_ToUtf8(D2CrashModuleStrc* pModule, const wchar_t*
 }
 
 // 0x00404AB0
-static bool __stdcall ERRORMANAGER_VisitModule(void* pContext, const D2ImageDosHeaderStrc* pImage, const wchar_t* wszName, int nNameLength)
+bool __stdcall ERRORMANAGER_VisitModule(void* pContext, const D2ImageDosHeaderStrc* pImage, const wchar_t* wszName, int nNameLength)
 {
-    __declspec(align(8)) D2CrashModuleStrc tModule;
+    D2CrashModuleStrc tModule;
     CrashModule_ToUtf8(&tModule, wszName, nNameLength);
     char* pName = 0;
     char* pSep = strrchr(tModule.szName, '/');
@@ -206,7 +342,7 @@ static bool __stdcall ERRORMANAGER_VisitModule(void* pContext, const D2ImageDosH
 
 extern void* gahPsapiModules[0x400]; // 0x00992B20
 
-// build: symbol ?ERRORMANAGER_EnumModulesPsapi@* 0x00404C60
+// 0x00404C60
 bool __stdcall ERRORMANAGER_EnumModulesPsapi(void* pContext)
 {
     void* hProcess = GetCurrentProcess();
@@ -230,7 +366,7 @@ bool __stdcall ERRORMANAGER_EnumModulesPsapi(void* pContext)
                 D2PsapiModuleInfoStrc tInfo;
                 if (pfnGetModuleInformation(hProcess, gahPsapiModules[i], &tInfo, 0xC))
                 {
-                    __declspec(align(8)) wchar_t wszName[0x104];
+                    wchar_t wszName[0x104];
                     if (!pfnGetModuleBaseNameW(hProcess, gahPsapiModules[i], wszName, 0x104))
                     {
                         wszName[0] = 0;
@@ -248,4 +384,65 @@ bool __stdcall ERRORMANAGER_EnumModulesPsapi(void* pContext)
 
     FreeLibrary(hPsapi);
     return false;
+}
+
+extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* hObject);                                  // 0x006CC134
+extern "C" unsigned long __readfsdword(unsigned long nOffset);
+#pragma intrinsic(__readfsdword)
+extern "C" __declspec(dllimport) void* __stdcall GetModuleHandleW(const wchar_t* wszModuleName); // 0x006CC2DC
+
+// 0x00404DC0
+static bool ERRORMANAGER_EnumModulesToolhelp(void* pContext)
+{
+    void* hSnapshot = CreateToolhelp32Snapshot(8, 0);
+    if (hSnapshot == (void*)-1)
+    {
+        return false;
+    }
+    D2ModuleEntry32Strc tEntry;
+    tEntry.dwSize = 0x428;
+    if (Module32FirstW(hSnapshot, &tEntry))
+    {
+        do
+        {
+            if (!ERRORMANAGER_VisitModule(pContext, (const D2ImageDosHeaderStrc*)tEntry.modBaseAddr, tEntry.szModule, -1))
+            {
+                break;
+            }
+            tEntry.dwSize = 0x428;
+        } while (Module32NextW(hSnapshot, &tEntry));
+    }
+    CloseHandle(hSnapshot);
+    return true;
+}
+
+inline D2TebStrc* D2_NtCurrentTeb()
+{
+    return (D2TebStrc*)__readfsdword(0x18);
+}
+
+// 0x00404E60
+bool __fastcall ERRORMANAGER_EnumLoadedModules(void* pContext)
+{
+    if (!GetModuleHandleW(L"ntdll.dll"))
+    {
+        return false;
+    }
+    __try
+    {
+        D2LdrDataStrc* pLdr = D2_NtCurrentTeb()->ProcessEnvironmentBlock->Ldr;
+        D2ListEntryStrc* pHead = &pLdr->InMemoryOrderModuleList;
+        for (D2ListEntryStrc* pLink = pHead->Flink; pLink != pHead; pLink = pLink->Flink)
+        {
+            D2LdrEntryStrc* pEntry = (D2LdrEntryStrc*)((char*)pLink - 8);
+            if (!ERRORMANAGER_VisitModule(pContext, (const D2ImageDosHeaderStrc*)pEntry->DllBase, pEntry->FullDllName.Buffer, pEntry->FullDllName.Length))
+            {
+                break;
+            }
+        }
+    }
+    __except (1)
+    {
+    }
+    return true;
 }
