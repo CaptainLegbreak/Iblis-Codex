@@ -19,7 +19,7 @@
 #include "D2MultiTypes.h"
 #include "D2WinPopup.h"
 #include "D2WinListData.h"
-#include "D2WinPalette.h"
+#include "D2Palette256.h"
 #include "D2WinRegister.h"
 #include "FogApi.h"
 #include "StormApi.h"

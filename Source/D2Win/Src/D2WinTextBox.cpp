@@ -22,7 +22,7 @@
 #include "D2WinTypes.h"
 
 #include "D2Unicode.h"
-#include "D2WinPalette.h"
+#include "D2Palette256.h"
 #include "FogApi.h"
 #include "D2CommonApi.h"
 #include "D2LangApi.h"

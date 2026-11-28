@@ -3,7 +3,7 @@
 #include "D2GfxTypes.h"
 
 #include "D2Win32Types.h"
-#include "D2WinPalette.h"
+#include "D2Palette256.h"
 #include "FogApi.h"
 #include "D2CMPApi.h"
 
