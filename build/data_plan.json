@@ -2866,10 +2866,10 @@
    "bytes": 936,
    "definitions": 9,
    "externs": [
-    "extern \"C\" void __cdecl PATH_AStar_ComputePath(); // 0x0067B850",
-    "extern \"C\" void __cdecl PATH_BackupTurn_Compute(); // 0x00679E60",
-    "extern \"C\" void __cdecl PATH_Knockback_Client(); // 0x00679FD0",
-    "extern \"C\" void __cdecl PATH_Straight_Compute(); // 0x00679ED0",
+    "int __fastcall PATH_AStar_ComputePath(D2PathInfoStrc*); // 0x0067B850",
+    "int __fastcall PATH_BackupTurn_Compute(D2PathInfoStrc*); // 0x00679E60",
+    "int __fastcall PATH_Knockback_Client(D2PathInfoStrc*); // 0x00679FD0",
+    "int __fastcall PATH_Straight_Compute(D2PathInfoStrc*); // 0x00679ED0",
     "extern \"C\" void __cdecl sub_00679C80(); // 0x00679C80",
     "extern \"C\" void __cdecl sub_00679E50(); // 0x00679E50",
     "extern \"C\" void __cdecl sub_00679F70(); // 0x00679F70",
@@ -3732,9 +3732,9 @@
    "definitions": 20,
    "externs": [
     "extern \"C\" void __cdecl sub_006760F0(); // 0x006760F0",
-    "extern \"C\" void __cdecl DRLGOUTROOM_LinkLevelsByLevelCoords(); // 0x0067D830",
-    "extern \"C\" void __cdecl DRLGOUTROOM_LinkLevelsByLevelDef(); // 0x0067D8E0",
-    "extern \"C\" void __cdecl DRLGOUTROOM_LinkLevelsByOffsetCoords(); // 0x0067D980",
+    "int __fastcall DRLGOUTROOM_LinkLevelsByLevelCoords(D2DrlgLevelLinkDataStrc*); // 0x0067D830",
+    "int __fastcall DRLGOUTROOM_LinkLevelsByLevelDef(D2DrlgLevelLinkDataStrc*); // 0x0067D8E0",
+    "int __fastcall DRLGOUTROOM_LinkLevelsByOffsetCoords(D2DrlgLevelLinkDataStrc*); // 0x0067D980",
     "extern \"C\" void __cdecl sub_00676AE0(); // 0x00676AE0"
    ],
    "fn_types": {},
