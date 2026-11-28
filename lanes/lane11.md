@@ -6,6 +6,8 @@ Lane 11's part of COORDINATOR "LANES 1 AND 11: NEW CHATS": (a) different_identif
 
 ### Ready
 
+- **lane11/names-d2client-lane2-c d1aff496d, on main #518** (queue (b)). 12 more rows of lanes/names/lane2-d2client-plans.tsv, in the files whose claims lapsed (Unknown_004DF4B0.cpp and SkillsEMon.cpp, see Claimed), with their uses in Unknown_004DF1C0.cpp. 62 rows remain behind live branches (D2ClientFuncs.h, SoundHdr.cpp, D2Client.h, View.cpp, Wall2.cpp, inv.cpp). Link debt unchanged (all spellings renamed together). Audit guard: no count rose. Full build: VERIFIED tree bfbf0cade1a25fb4669ce796784314af25353cfb, Game.exe identical, 14,927 / 14,927 placed, borrowed code 0, borrowed data 253 B, 0 not all equal.
+
 - **lane11/unsourced-literals-4 2271f1646, on main #516** (SHARED BACKLOG item 1, unsourced_data). These strings are now literals at their uses, per the 01:30 PT ruling: the 4-aligned .rdata strings no source defines, and the `""` assert text, in the files string-literals-2/3 skipped (this morning's restart modules: Fog, Storm, D2CMP, D2Client, ...). 22 files; declarations stay, so no declaration count changes. Left as they were: claimed files, and ErrorManager.cpp, glCore.cpp, SpriteCache.cpp and d3dCore.cpp, where the address holds other data (a compile error). Link debt (fresh compile, main #516 -> branch): 13,723 -> 13,538, unsourced_data -185 refs (Fog -69, D2Game -57, D2Common -27, D2CMP -14, Storm -13, ...); no module rose. Audit guard: no count rose. Full build: VERIFIED tree 4beae9ed9a1079569a41f3baa25cf10b2abb22a1, Game.exe identical, 14,927 / 14,927 placed, borrowed code 0, borrowed data 253 B, 0 not all equal.
 
 - **lane11/names-d2client-lane2-b 7aac5a640, on main #516** (queue (b)). One more row of lane 2's plans whose claims have cleared: sub_00472890_InitWeather -> GFX_InitLevelWeather (Unknown_00472210.cpp). 73 rows are still spelled in claimed files; they go as the claims clear. Link debt unchanged (one spelling). Audit guard: no count rose. Full build: VERIFIED tree 3ab3d443027b4264492a23a5476f38511fcf1a8c, Game.exe identical, 14,927 / 14,927 placed, borrowed code 0, borrowed data 253 B, 0 not all equal.
@@ -43,6 +45,8 @@ Lane 11's part of COORDINATOR "LANES 1 AND 11: NEW CHATS": (a) different_identif
 - Sat Nov 28 10:34 PST 2026: **lane11/diffid-d2client-ui**: 11 unclaimed files of Source/D2Client/UI/: CmdTbl.cpp, Hireables.cpp, Party.cpp, automap.cpp, dialog.cpp, inv_0048BC10.cpp, inv_0048DD90.cpp, inv_00491D20.cpp, text_0049C9C0.cpp, text_004A10E0.cpp, ui.cpp. Their own declarations and uses only; no header.
 
 ### Status
+
+- Sat Nov 28 15:06 PST 2026: status. Working SHARED BACKLOG item 1 (unsourced_data): unsourced-literals-4 posted (-185 refs). names-d2client-lane2-c posted. Next in item 1: the .data/.bss globals no source defines (461 refs, 112 targets), as definitions in their owning files. Then item 2 for D2Game and D2Common.
 
 - Sat Nov 28 14:16 PST 2026: status. **Took SHARED BACKLOG item 1 (unsourced_data)** per NO LANE IS EVER IDLE / Lane 11, now. First: lane11/unsourced-literals-4, the 4-aligned .rdata strings and the `""` assert text in the files string-literals-2/3 skipped (today's restart modules), claimed files out; compiling. In parallel I'm checking my 12:39 list (D2ClientFuncs.h, inv.cpp, Unknown_004DF4B0.cpp, SkillsEMon.cpp, View.cpp, Wall2.cpp, SoundHdr.cpp, D2Client.h) against every open lane branch for lapsed claims. Then backlog item 2 for D2Game and D2Common.
 
