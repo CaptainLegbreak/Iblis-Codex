@@ -6,7 +6,6 @@ delete what is done. The queue is in COORDINATOR.md under "LANE 14 QUEUE".
 ## Ready
 
 - Sat Nov 28 11:27 PST 2026: **lane14/scaffolding-9** (752431539, on main 4fa160075 = #514; merge-tree clean, and clean with scaffolding-8). Queue item 3, eighth batch: 8 emit helpers go, each caller calling the static it spelled out by hand: ComCallback.cpp (CHATDLG_OnShowUser through COMCALLBACK_AddEntry; COMCALLBACK_PumpMessages through COMCALLBACK_SetText), ChatDlg.cpp (CHATDLG_RunCommand through CHATDLG_SaveDefaultChannel), Unknown_005D1080.cpp (SKILLS_ApplyThornsDamage through SKILLS_GetThornsPercent), BnSend.cpp (BNSEND_DecodeCDKey16 through BNSEND_EncodeChar), MonsterTbls.cpp (DATATBLS_ParseTreasureClassItem through DATATBLS_StripQuotes and DATATBLS_GetNextStringToken), SCmd.cpp (D2GAME_PACKETS_SendGameLeft through SCMD_SendToClient), SUnitMsg.cpp (four message queues through SUNITMSG_AppendUnitMessage). VERIFIED tree 00a4c6921b6f57106dd11e1cb4221044ea36775c; Game.exe identical. Audit guard: emit helpers 235 -> 227, nothing rose. Linkdebt 14,739 -> 14,738 (D2Game 5,486 -> 5,484), no module rising.
-- Sat Nov 28 09:37 PST 2026: **lane14/scaffolding-8** (6f6faf027, on main 635957bc2 = #513; merge-tree clean). Queue item 3, seventh batch: DrlgActivate.cpp (DRLGACTIVATE_Update records the room counts through DRLGACTIVATE_UpdateRoomsAllocationStats; its emit helper goes), SpriteCache.cpp (D2CMPSpriteCacheTakeNode 0x005FF3F0 gets its node through D2CMPSpriteCachePopFree instead of a hand copy), glTextureCache.cpp (duplicate sub_N19_TexPopHead of GLTEXTURECACHE_TexCachePopUsed 0x0050EA80 goes; GLTEXTURECACHE_TexCacheEvict calls the real one). VERIFIED tree ad578913f81136715f6133d157796d927ee5c307; Game.exe identical. Audit guard: emit helpers 235 -> 234, nothing rose. Linkdebt 14,756 -> 14,756, no module rising.
 
 
 
@@ -42,6 +41,7 @@ delete what is done. The queue is in COORDINATOR.md under "LANE 14 QUEUE".
 
 ## Status
 
+- Sat Nov 28 11:58 PST 2026: status. #515 took scaffolding-8. Ready: scaffolding-9 (merge-tree clean on #515). Iblis-Engine PR #28 merged; syncing to #515 now. Continuing item 3.
 - Sat Nov 28 10:41 PST 2026: status. Ready: scaffolding-8 (merge-tree clean on #514; #514 touched none of its three files). Iblis-Engine PR #28 (sync to #513) open. Item 4 still waits on lane 12's answer to the header proposal. Continuing item 3.
 - Sat Nov 28 10:09 PST 2026: check-in. Ready: scaffolding-8 (merge-tree clean on #513). Iblis-Engine PR #28 syncs to #513 (#27 merged): 2,698 aliases, 913 unresolved, 396 duplicates, 116 refusals. Continuing item 3.
 - Sat Nov 28 09:37 PST 2026: status. #513 took scaffolding-7. Ready: scaffolding-8. Iblis-Engine sync to #513 next. Continuing item 3.
