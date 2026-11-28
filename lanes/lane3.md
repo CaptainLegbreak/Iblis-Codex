@@ -58,7 +58,7 @@ Tested each unit with its module's default flags; listed are the functions that 
 
 ### Status
 
-- *19:27 UTC:* gdi-debugtext, storm-h-zlib and flags-doc posted Ready. Eleven Ready lines are up; eight of them ask a flag ruling. Verifying: d2winmain-while, then construct-notes (two comment-only changes).
+- *19:27 UTC:* gdi-debugtext, storm-h-zlib and flags-doc posted Ready. Nine Ready lines are open; six of them ask a flag ruling (palshift-pragma, fog-eha, d2client-gs, fog-retaddr, ehsc-modules, gdi-debugtext). Verifying: d2winmain-while, then construct-notes (two comment-only changes).
 - *18:44 UTC:* fog-retaddr and ehsc-modules posted Ready. D2WinMain.cpp's /Ob1 is solved (the for-step rule, Compiler notes). Verifying: gdi-debugtext, storm-h-zlib, flags-doc (docs/per-file-flags.md), d2winmain-while.
 - *18:26 UTC:* d2client-gs posted Ready; zlib-c is in #514. Read five more constructs (notes above); none has a plain form yet. Still verifying: fog-retaddr, ehsc-modules (now also drops 15 recorded options that change nothing and 7 that equal the default), gdi-debugtext, storm-h-zlib (Storm.h's unused zlib macros).
 - *17:59 UTC:* fog-eha posted Ready. Verifying in turn: d2client-gs, fog-retaddr, ehsc-modules (stacked on d2client-gs), gdi-debugtext. docs/per-file-flags.md is written and goes up after those, so it describes what they leave.
