@@ -1532,8 +1532,8 @@ void __fastcall sub_00477CA0_SendPacket67(const char* szName)
     memcpy(tPacket.aWord, gpClientConfig->aWord207, sizeof(tPacket.aWord));
     memcpy(tPacket.aFlags, gpClientConfig->aState209, sizeof(tPacket.aFlags));
     tPacket.nByte13 = gpClientConfig->nArenaTemplate;
-    tPacket.nByte2B = gpClientConfig->unk0x20E;
-    tPacket.nByte2C = gpClientConfig->unk0x20F;
+    tPacket.nByte2B = gpClientConfig->nArenaParam1;
+    tPacket.nByte2C = gpClientConfig->nArenaParam2;
     tPacket.nByte14 = gpClientConfig->nByte210;
     SStrCopy(tPacket.szCharName, gszClientCharName, 0x7FFFFFFF);
 // build: symbol ?CLIENT_Send@* 0x0052AE50

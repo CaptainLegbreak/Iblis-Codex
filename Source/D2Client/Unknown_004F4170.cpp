@@ -11,7 +11,7 @@
 
 extern D2DataTablesStrc* sgptDataTables;                                                                    // 0x00744304
 
-D2UnitStrc* __fastcall sub_004C5EB0_FindDestination(D2UnitStrc* pUnit, int nX, int nY, int nRange, int nArg5, int nUnitId, int* pCount); // 0x004C5EB0
+D2UnitStrc* __fastcall SKILLS_ScanFindUnit(D2UnitStrc* pUnit, int nX, int nY, int nRange, int nArg5, int nUnitId, int* pCount); // 0x004C5EB0
 
 #define D2_MIN(a, b) ((a) < (b) ? (a) : (b))
 #define D2_MAX(a, b) ((a) > (b) ? (a) : (b))
@@ -71,7 +71,7 @@ int __fastcall SKILLS_StartMultiTarget(D2UnitStrc* pUnit, int nSkillId, int nSki
     int nCount = 0;
     if (!pTarget)
     {
-        pTarget = sub_004C5EB0_FindDestination(pUnit, 0, 0, nRange, 3, -1, &nCount);
+        pTarget = SKILLS_ScanFindUnit(pUnit, 0, 0, nRange, 3, -1, &nCount);
     }
     else
     {

@@ -14,7 +14,6 @@ extern unsigned char* gpGlideFloorDecodeBuffer; // 0x00880C00
 
 int gdwGlobal_0087EFB8; // 0x0087EFB8
 
-static D2GlideTexCacheEntryStrc* sub_N19_TexPopHead(D2GlideTexCacheStrc* pCache);
 
 // 0x0050E890
 int __fastcall GLTEXTURECACHE_TexCacheInit(D2GlideTexCacheStrc* pCache, unsigned int nStart, unsigned int nEnd, unsigned int nBlockSize)
@@ -190,7 +189,7 @@ void __fastcall GLTEXTURECACHE_TexCacheEvict(D2GlideTexCacheStrc* pCache)
 {
     if (!pCache->nUsed)
         return;
-    D2GlideTexCacheEntryStrc* pEntry = sub_N19_TexPopHead(pCache);
+    D2GlideTexCacheEntryStrc* pEntry = GLTEXTURECACHE_TexCachePopUsed(pCache);
     if (pEntry)
     {
         if (pEntry->pOwner)
@@ -292,21 +291,6 @@ static int GLTEXTURECACHE_TexCacheAlloc(D2GlideTexCacheStrc* pList)
     pList->nUsed += 1;
     pList->pTail = pNode;
     return pNode->nId + 1;
-}
-
-static D2GlideTexCacheEntryStrc* sub_N19_TexPopHead(D2GlideTexCacheStrc* pCache)
-{
-    D2GlideTexCacheEntryStrc* pEntry = pCache->pHead;
-    if (!pEntry)
-        return 0;
-    pCache->pHead = pEntry->pNext;
-    if (pCache->pHead)
-        pCache->pHead->pPrev = 0;
-    else
-        pCache->pTail = 0;
-    pEntry->pNext = 0;
-    pEntry->pPrev = 0;
-    return pEntry;
 }
 
 // 0x0050ED10

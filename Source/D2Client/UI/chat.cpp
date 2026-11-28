@@ -787,32 +787,6 @@ static void CHAT_DrawBlinkingCaret(int nY, int nColor, int nX)
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
 
-struct D2MenuItemStrc;
-
-typedef void(__fastcall* MENUSELECT)(D2MenuItemStrc*, SMSGHANDLER_PARAMS*);
-
-typedef void(__fastcall* MENUOPTION)(D2MenuItemStrc*, int);
-
-typedef void(__fastcall* MENUUPDATE)(D2MenuItemStrc*, int);
-
-struct D2MenuItemStrc
-{
-    unsigned int dwType;
-    int bExpansion;
-    int nHeight;
-    char szImage[260];
-    MENUENABLED pfEnabled;
-    MENUSELECT pfSelect;
-    MENUOPTION pfOption;
-    MENUUPDATE pfUpdate;
-    unsigned int dwCount;
-    unsigned int dwMoveCount;
-    unsigned int dwSliderType;
-    char szChoices[4][260];
-    D2CelFileStrc* pImage;
-    D2CelFileStrc* pChoices[4];
-};
-
 
 
 

@@ -80,11 +80,11 @@ int __stdcall ITEMS_CheckItemFlag(D2UnitStrc*,unsigned int,int,const char*); // 
 
 
 
-extern int gnGlobal_007BEEDC; // 0x007BEEDC
+extern int gbPopupShown; // 0x007BEEDC
 
 static int gbPopupPending; // 0x007BEEE0
 
-extern int gnGlobal_007BEEE8; // 0x007BEEE8
+extern int gdwPopupTick; // 0x007BEEE8
 
 void* gpHelpBorderCel; // 0x007BEEEC
 
@@ -424,7 +424,7 @@ void __stdcall WARDENCLIENT_HandlePetIconClick(SMSGHANDLER_PARAMS* pMsg)
     const int bHit = gnPetIconPopupState != 2 && InBox(nX, nY, gnGlobal_007BEED4, gnGlobal_007BEED4 + 0x2E, 0x18, 0x18 + 0x24);
     if (!bHit)
     {
-        gnGlobal_007BEEE8 = 0;
+        gdwPopupTick = 0;
         return;
     }
     if (HIREABLES_CanEquipHirelingItem(1))
@@ -488,7 +488,7 @@ void __cdecl HIREABLES_TogglePetIconPopup()
         if (!GAME_GetConnectionType())
         {
             gnPetIconPopupState = 2;
-            gnGlobal_007BEEE8 = 0;
+            gdwPopupTick = 0;
             UI_SetUIVar(0x23, 1, 0);
         }
         else
@@ -507,7 +507,7 @@ void __cdecl HIREABLES_TogglePetIconPopup()
         else
         {
             gnPetIconPopupState = 2;
-            gnGlobal_007BEEE8 = 0;
+            gdwPopupTick = 0;
             UI_SetUIVar(0x23, 1, 0);
         }
         break;
@@ -997,13 +997,13 @@ void __stdcall sub_00420290_HandleMsg(SMSGHANDLER_PARAMS* pMsg); // 0x00420290
 
 D2CelFileStrc* __fastcall ARCHIVE_LoadClientCellFile(const char* szFile, int nType); // 0x004788B0
 
-extern void* gpCellFile_007BEF78; // 0x007BEF78
+extern void* gpArrowCel; // 0x007BEF78
 
 extern void* gpCellFile_007BEF10; // 0x007BEF10
 
-extern void* gpCellFile_007BEF2C; // 0x007BEF2C
+extern void* gpMenuPanelCel; // 0x007BEF2C
 
-extern void* gpCellFile_007BEF20; // 0x007BEF20
+extern void* gpSkillPointsCel; // 0x007BEF20
 
 extern int gdwGlobal_007BEEFC; // 0x007BEEFC
 
@@ -1351,11 +1351,11 @@ void __cdecl INV_LoadPanelCels()
     {
         if (bExpansion)
         {
-            sprintf(szPath, "%s\\UI\\InvChar6", szDataLocal_006D41A8);
+            sprintf(szPath, "%s\\UI\\InvChar6", gszDataLocal);
         }
         else
         {
-            sprintf(szPath, "%s\\UI\\InvChar", szDataLocal_006D41A8);
+            sprintf(szPath, "%s\\UI\\InvChar", gszDataLocal);
         }
         gpInvCharCel = ARCHIVE_LoadClientCellFile(szPath, 0);
     }
@@ -1363,7 +1363,7 @@ void __cdecl INV_LoadPanelCels()
     {
         gpInvCharCel = GAME_LoadUiCelFile(bExpansion ? "Panel\\InvChar6" : "Panel\\InvChar");
     }
-    gpCellFile_007BEF78 = GAME_LoadUiCelFile("Panel\\Arrow");
+    gpArrowCel = GAME_LoadUiCelFile("Panel\\Arrow");
     gpInvWarnCel = GAME_LoadUiCelFile("Panel\\Invwarn");
     gpDuroIconCel = GAME_LoadUiCelFile("Panel\\DuroIcon");
     gpGemSocketCel = GAME_LoadUiCelFile("Panel\\GemSocket");
@@ -1371,8 +1371,8 @@ void __cdecl INV_LoadPanelCels()
     gpHlthManaCel = GAME_LoadUiCelFile("Panel\\Hlthmana");
     gpOverlapCel = GAME_LoadUiCelFile("Panel\\overlap");
     gpStateButtonCel = GAME_LoadUiCelFile("Panel\\menubutton");
-    gpCellFile_007BEF2C = GAME_LoadUiCelFile("Panel\\menupanel");
-    gpCellFile_007BEF20 = GAME_LoadUiCelFile("Panel\\skillpoints");
+    gpMenuPanelCel = GAME_LoadUiCelFile("Panel\\menupanel");
+    gpSkillPointsCel = GAME_LoadUiCelFile("Panel\\skillpoints");
     gpRunButtonCel = GAME_LoadUiCelFile("Panel\\runbutton");
     gpHostilePicCel = GAME_LoadUiCelFile("Panel\\hostilepic");
     memset(gabGlobal_007BEF30, 0, sizeof(gabGlobal_007BEF30));
@@ -1586,9 +1586,9 @@ void __cdecl HIREABLES_UpdateHirelingPanel()
 {
     if (gnPetIconPopupState == 2)
     {
-        gnGlobal_007BEEE8 = 0;
+        gdwPopupTick = 0;
         gbPopupPending = 0;
-        gnGlobal_007BEEDC = 0;
+        gbPopupShown = 0;
         return;
     }
     D2UnitStrc* pPlayer = CUNIT_GetPlayerUnit();
@@ -1603,9 +1603,9 @@ void __cdecl HIREABLES_UpdateHirelingPanel()
         D2UnitStrc* pPet;
         if (nPetId == -1 || ((pPet = CUNIT_FindClientUnit(nPetId, 1)) != 0 && CUNIT_IsDeadOrDying(pPet)))
         {
-            gnGlobal_007BEEDC = 0;
+            gbPopupShown = 0;
             gbPopupPending = 0;
-            gnGlobal_007BEEE8 = 0;
+            gdwPopupTick = 0;
         }
         if (!GAME_GetUIVarState(0x13))
         {
@@ -1614,9 +1614,9 @@ void __cdecl HIREABLES_UpdateHirelingPanel()
     }
     else
     {
-        gnGlobal_007BEEE8 = 0;
+        gdwPopupTick = 0;
         gbPopupPending = 0;
-        gnGlobal_007BEEDC = 0;
+        gbPopupShown = 0;
         if (GAME_GetUIVarState(0x13))
         {
             UI_SetUIVar(0x13, 1, 0);

@@ -62,8 +62,6 @@ int __fastcall MINIPANEL_IsInMiniPanelRect(int nX, int nY); // 0x0047F190
 
 int __fastcall sub_004B9A00(int nSoundId, int nArg1, int nArg2, int nArg3, int nArg4); // 0x004B9A00
 
-typedef void (__stdcall* MSGHANDLERFN)(SMSGHANDLER_PARAMS* pMsg);
-
 struct Message
 {
     char pad00[10];
@@ -136,7 +134,7 @@ struct D2RectStrc;
 
 void __fastcall sub_00451E10_RegisterHandlerTable(void* hWnd, D2MsgHandlerEntryStrc* pTable, int nCount); // 0x00451E10
 
-void __fastcall sub_00467430(D2RectStrc* pRect); // 0x00467430
+void __fastcall SELECT_SetSelectionRect(D2RectStrc* pRect); // 0x00467430
 
 void __fastcall ARCHIVE_FreeClientCellFile(void* pCel); // 0x00478A00
 
@@ -876,7 +874,7 @@ void __fastcall DIALOG_DestroyDialog(void* pRes)
         sub_00451E10_RegisterHandlerTable(WINDOW_GetWindow(), gaDialogHandlers, 0xE);
         sub_00451E10_RegisterHandlerTable(WINDOW_GetWindow(), gaDialogWheelHandlers, 1);
         CUNIT_SetDialogState(1);
-        sub_00467430(0);
+        SELECT_SetSelectionRect(0);
         gbDialogHandlersRegistered = 0;
         D2ClientDialogStrc* pDialog = gpDialogList;
         D2DialogWidgetNodeStrc* pNode = pDialog->pWidgets;
@@ -1140,7 +1138,7 @@ void __fastcall DIALOG_AddTextLine(D2ClientDialogStrc* pDialog, const Unicode* w
     tRect.nLeft = pDialog->nX;
     tRect.nBottom = pDialog->nY + pDialog->nHeight;
     tRect.nRight = pDialog->nX + pDialog->nWidth;
-    sub_00467430(&tRect);
+    SELECT_SetSelectionRect(&tRect);
     if (pDialog->nHover == -1 && bEnabled)
         DIALOG_SelectLine(pDialog, nIndex);
 }

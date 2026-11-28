@@ -33,6 +33,20 @@
   "/Gd"
  ],
  "module_flags": {
+  "Fog": [
+   "/nologo",
+   "/c",
+   "/TP",
+   "/Zl",
+   "/Z7",
+   "/Gy",
+   "/MT",
+   "/O2",
+   "/Oy-",
+   "/Ob2",
+   "/Gd",
+   "/EHa"
+  ],
   "Storm": [
    "/nologo",
    "/c",
@@ -99,7 +113,8 @@
    "/Oy-",
    "/Ob2",
    "/Gd",
-   "/GS-"
+   "/GS-",
+   "/EHsc"
   ],
   "D2DDraw": [
    "/nologo",
@@ -212,6 +227,48 @@
    "/Ob2",
    "/Gd",
    "/GS-"
+  ],
+  "D2Client": [
+   "/nologo",
+   "/c",
+   "/TP",
+   "/Zl",
+   "/Z7",
+   "/Gy",
+   "/MT",
+   "/O2",
+   "/Oy-",
+   "/Ob2",
+   "/Gd",
+   "/GS-"
+  ],
+  "D2CMP": [
+   "/nologo",
+   "/c",
+   "/TP",
+   "/Zl",
+   "/Z7",
+   "/Gy",
+   "/MT",
+   "/O2",
+   "/Oy-",
+   "/Ob2",
+   "/Gd",
+   "/EHsc"
+  ],
+  "D2Common": [
+   "/nologo",
+   "/c",
+   "/TP",
+   "/Zl",
+   "/Z7",
+   "/Gy",
+   "/MT",
+   "/O2",
+   "/Oy-",
+   "/Ob2",
+   "/Gd",
+   "/EHsc"
   ]
  }
 }

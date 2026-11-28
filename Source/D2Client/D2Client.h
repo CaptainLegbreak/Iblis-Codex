@@ -365,8 +365,6 @@ extern unsigned short gawRosterLootFemale[2][2]; // 0x00722468
 extern unsigned short gwBlinkDelay; // 0x00713000
 extern unsigned short gnHirelingName; // 0x00725494
 extern unsigned short gwGlobal_007C02C4; // 0x007C02C4
-extern void __stdcall sub_00619730_Coordinates(Room*,RoomCoordinates*); // 0x00619730
-extern void __stdcall sub_00619C40_Rectangle(Room*,Rectangle*); // 0x00619C40
 extern void* gpGemSocketCel; // 0x007BEF14
 extern void* gpInvWarnCel; // 0x007BEF24
 extern void* gpHostilePicCel; // 0x007BEF28
@@ -377,11 +375,6 @@ extern void* gpOverlapCel; // 0x007BEF80
 extern void* gpChatBuffer_007BB5F4; // 0x007BB5F4
 extern D2ClientDialogStrc* gpGoldPanel; // 0x007A27A0
 extern void* gpRunButtonCel; // 0x007BEF0C
-extern void* gpGlobal_007C0D47; // 0x007C0D47
-extern void* gpRes_007C0D5F; // 0x007C0D5F
-extern void* gpRes_007C0D6B; // 0x007C0D6B
-extern void* gpRes_007C0D6F; // 0x007C0D6F
-extern void* gpRes_007C0D77; // 0x007C0D77
 extern void* gpStateButtonCel; // 0x007BEF70
 float __cdecl sub_00473C80(); // 0x00473C80
 float __stdcall FOG_10083_Cos_LUT(int nAngle); // 0x0040B330
@@ -874,7 +867,7 @@ void __stdcall sub_004A4AD0_Press(int nX, int nY); // 0x004A4AD0
 void __stdcall NPCMENU_SendTradeRequest(int nArg1, int nArg2); // 0x004B2650
 void __stdcall PARTICLE_ResetGfxMotion(D2UnitStrc* pUnit); // 0x004DA000
 void __stdcall GFXUTIL_SetMotionVectorD(D2UnitStrc* pUnit, int nArg2, int nArg3, int nArg4, int nArg5); // 0x004DA250
-void __stdcall WALL2_VisitRoom(D2ActiveRoomStrc* pRoom, D2WallRoomArgStrc* pArg); // 0x004DD7C0
+int __stdcall WALL2_VisitRoom(D2ActiveRoomStrc* pRoom, D2WallRoomArgStrc* pArg); // 0x004DD7C0
 void __stdcall D2GFX_SetTownMode(int bTown); // 0x004F5190
 void __stdcall WINDOW_ShowCursor(int nArg); // 0x004F59F0
 void __stdcall SCALE_AdjustPerspectivePosition(int nX, int nY, int nZ, int* pOutX, int* pOutY); // 0x004F6760
@@ -1451,14 +1444,25 @@ union D2CompCodeStrc
 struct D2CompRecordStrc
 {
     unsigned char nComponent;
-    char unk0x01[4];
+    unsigned char bShadow;
+    unsigned char bSelectable;
+    unsigned char nOverrideTransLvl;
+    unsigned char nNewTransLvl;
     char szCode[4];
 };
 
 struct D2CompEntryStrc
 {
     unsigned char nCount;
-    char unk0x01[0x1B];
+    unsigned char nFramesPerDirection;
+    unsigned char nDirections;
+    unsigned char nVersion;
+    unsigned int unused0x04;
+    unsigned int nBoxLeft;
+    unsigned int nBoxRight;
+    unsigned int nBoxTop;
+    unsigned int nBoxBottom;
+    unsigned int nAnimSpeed;
     D2CompRecordStrc aComps[16];
 };
 

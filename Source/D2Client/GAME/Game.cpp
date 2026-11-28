@@ -1177,10 +1177,6 @@ struct D2PoolSystemStrc;
 
 typedef void (__fastcall* D2InitHandlerFn)(void* pArg);
 
-typedef void (__stdcall* D2RecordHandlerFn)(int nArg1, int nArg2, int nArg3);
-
-typedef int (__stdcall* D2LoadStringFn)(int nId, char* szBuffer, unsigned int nSize);
-
 extern "C" __declspec(dllimport) void* __stdcall LoadLibraryExA(const char* szFileName, void* hFile, unsigned long dwFlags); // 0x006CC348
 
 extern "C" __declspec(dllimport) void* __stdcall LoadAcceleratorsA(void* hInstance, const char* szTableName); // 0x006CC4A0
@@ -1236,8 +1232,6 @@ void __cdecl CHAT_ResetChatHistory();                                           
 
 
 
-D2RecordHandlerFn __fastcall sub_005173D3_SetRecordHandler(D2RecordHandlerFn pfnHandler);                  // 0x005173D3
-
 Unicode* __fastcall sub_005267E0(Unicode* pDest, const Unicode* pSource);                                 // 0x005267E0
 
 extern "C" const char gszLngFileName[];                                                            // 0x006D5EE0
@@ -1277,8 +1271,6 @@ D2LoadingTimerStrc gtLoadingTimer;                                              
 
 
 extern void* ghAccelerators;                                                                             // 0x007A0708
-
-extern D2RecordHandlerFn gpfnPrevHandler;                                                          // 0x007A2764
 
 extern int gbRecordHandlerInstalled;                                                                              // 0x007A2780
 
@@ -1399,11 +1391,7 @@ struct D2Storm416A90Strc;
 struct D2FlagWordStrc;
 extern "C" __declspec(dllimport) unsigned long __stdcall GetModuleFileNameA(void* hModule, char* szFileName, unsigned long nSize); // 0x006CC1BC
 
-typedef long (__stdcall* WNDPROC)(void* hWnd, unsigned int uMsg, unsigned int wParam, long lParam);
-
 int __stdcall WINMAIN_ProcessCommandLine(void* pArg); // 0x0044B6B0
-
-int __stdcall D2Win_10014_SetWndProc(WNDPROC wndProc); // 0x004F8FC0
 
 int __stdcall SCMD_WindowProc(void* hWnd, unsigned int uMessage, unsigned int wParam, int lParam); // 0x00451B30
 
@@ -1520,7 +1508,6 @@ extern int gbLoadingAfterUnload; // 0x007A27B8
 
 struct D2MessageStrc { void* hWnd; unsigned int uMessage,wParam,lParam,time; int x,y; };
 struct D2VersionInfoStrc { unsigned long dwSize; char unknown04[144]; };
-typedef int (__stdcall* D2IdleHandler)(int);
 typedef unsigned long (__stdcall* D2ThreadProc)(void*);
 extern "C" __declspec(dllimport) int __stdcall GetVersionExA(D2VersionInfoStrc*); // 0x006CC1F8
 
@@ -1617,8 +1604,6 @@ struct D2SaveHeaderStrc
     unsigned int dwMagic;
     unsigned int dwVersion;
 };
-#pragma pack(push, 1)
-#pragma pack(pop)
 char gszClientCharName[16]; // 0x007A05C4
 
 unsigned char* gpSaveBuffer; // 0x007A5224
@@ -1688,8 +1673,6 @@ void __cdecl AUTOMAP_UpdateAutomapOrigin(); // 0x0045B440
 void __fastcall UI_DrawUIPanels(D2ViewStrc* pView); // 0x00456EE0
 void __fastcall sub_00468820_Nop(int nArg1, int nArg2); // 0x00468820
 void __fastcall VIEW_DrawFpsStats(); // 0x00477980
-#pragma pack(push, 1)
-#pragma pack(pop)
 extern unsigned short gawLoadingStrings[]; // 0x0070F384
 int gnLoadingIndex; // 0x007A05D4
 D2PongDataStrc gtPongData; // 0x007A04D4

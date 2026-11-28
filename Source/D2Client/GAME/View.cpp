@@ -32,6 +32,7 @@
 #include "D2CommonApi3.h"
 #include "D2ClientApi.h"
 #include "D2WinApi2.h"
+#include "D2ClientView.h"
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
 
@@ -50,8 +51,6 @@ struct D2ClientRecordStrc;
 struct D2ClientEntryStrc;
 
 struct D2ClientTimedBoxStrc;
-
-struct D2ClientViewStrc;
 
 struct D2DrlgCoordsStrc;
 
@@ -75,8 +74,6 @@ struct D2ActiveRoomStrc;
 
 struct D2PresetUnitStrc;
 
-struct D2ViewStrc;
-
 struct D2ClientListLinkStrc
 {
     D2ClientListLinkStrc* pPrevLink;
@@ -92,28 +89,6 @@ struct D2ClientRecordStrc
 {
     int unk0x00[3];
     int nKey;
-};
-
-struct D2ClientViewStrc
-{
-    unsigned int dwFlags;
-    union
-    {
-        struct
-        {
-            tagRECT tViewRect;
-        };
-        struct
-        {
-            int nValue04;
-            int nValue08;
-            int nValue0C;
-            int nValue10;
-        };
-    };
-    tagRECT tClipRect;
-    int nPosX;
-    int nPosY;
 };
 
 extern "C" const char gszEmptyAssertText; // 0x006CC837
@@ -190,19 +165,6 @@ void __fastcall ITEM_ShowTimedHint(void* pOwner, int nDelayA, int nDelayC, unsig
 
 
 
-
-struct D2ViewStrc
-{
-    unsigned int dwFlags;
-    tagRECT tRect;
-    unsigned char unk_14[0x10];
-    int nPosX;
-    int nPosY;
-    void* pLerpData;
-    void* pLerpTable;
-    void* pLerpRows;
-    unsigned int dwDrawFlags;
-};
 
 struct D2PalShiftNodeStrc
 {
@@ -351,24 +313,11 @@ static int gnBaseGuard; // 0x007B9574
 
 static void VIEW_DrawSummitBackdrop(D2UnitStrc* pPlayer); // 0x00476460
 
-struct Obj004DCF10
-{
-    unsigned int flags;
-    tagRECT rect;
-    unsigned char beforeRows[0x18];
-    void* rows;
-    void* data;
-    void* table;
-    unsigned char unusedTail[0xEABC - 0x38];
-};
-
-typedef char Obj004DCF10Size[(sizeof(Obj004DCF10) == 0xEABC) ? 1 : -1];
-
 #define SYN_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
 
 void __fastcall sub_004DDDF0_Nop(void* rows, void* data); // 0x004DDDF0
 
-extern "C" void __fastcall WALL2_ResetViewCells(Obj004DCF10*); // 0x004DCF10
+extern "C" void __fastcall WALL2_ResetViewCells(D2ViewStrc*); // 0x004DCF10
 
 int gdwLightTick;        // 0x007B9530
 
@@ -565,26 +514,26 @@ void __fastcall SCMD_StartTimedEffect(int nArg0, int nArg1, int nArg2, int nArg3
 }
 
 // 0x00476B10
-Obj004DCF10* __cdecl VIEW_CreateView()
+D2ViewStrc* __cdecl VIEW_CreateView()
 {
     SYN_ASSERT(gppLerpRows, 0x119);
     SYN_ASSERT(gpLerpTable16, 0x11A);
     SYN_ASSERT(gpLerpTable32, 0x11B);
 
-    Obj004DCF10* view = static_cast<Obj004DCF10*>(FOG_Alloc(sizeof(Obj004DCF10), ".\\GAME\\View.cpp", 0x11D, 0));
-    SetRect(&view->rect, 0, 0, 0, 0);
+    D2ViewStrc* view = static_cast<D2ViewStrc*>(FOG_Alloc(sizeof(D2ViewStrc), ".\\GAME\\View.cpp", 0x11D, 0));
+    SetRect(&view->tViewRect, 0, 0, 0, 0);
 
     void* const rows = gppLerpRows;
     void* const data = gpLerpTable16;
     void* const table = gpLerpTable32;
 
-    view->flags = 0;
-    view->rows = rows;
-    view->data = data;
-    view->table = table;
+    view->dwFlags = 0;
+    view->pLerpRows = rows;
+    view->pLerpTable16 = data;
+    view->pLerpTable32 = table;
     sub_004DDDF0_Nop(rows, data);
     WALL2_ResetViewCells(view);
-    view->flags |= 1;
+    view->dwFlags |= 1;
     gdwLightTick = 0;
     return view;
 }
@@ -592,7 +541,7 @@ Obj004DCF10* __cdecl VIEW_CreateView()
 // 0x00476BC0
 void __fastcall VIEW_PrepareSceneLighting(D2ViewStrc* pView)
 {
-    if (!pView->tRect.right && !pView->tRect.bottom)
+    if (!pView->tViewRect.right && !pView->tViewRect.bottom)
     {
         return;
     }
@@ -654,19 +603,19 @@ void __fastcall VIEW_PrepareSceneLighting(D2ViewStrc* pView)
         }
     }
 
-    if (pView->dwDrawFlags & gdwBitMasks[0])
+    if (pView->tGrid.dwFlags & gdwBitMasks[0])
     {
-        sub_004DF480_UpdateAllTileLights((D2TileLightCtxStrc*)pView);
+        sub_004DF480_UpdateAllTileLights(pView);
     }
 // build: symbol ?WALL2_UpdateView@* 0x004DED10
     WALL2_UpdateView(pView);
     sub_00473C00_DrawWeatherLayers();
-    if (pView->dwDrawFlags & gdwBitMasks[3])
+    if (pView->tGrid.dwFlags & gdwBitMasks[3])
     {
         ((D2CellGridViewStrc*)pView)->sub_004DF510_DrawCellNodes();
     }
     sub_004DF1C0(pView);
-    if (pView->dwDrawFlags & gdwBitMasks[1])
+    if (pView->tGrid.dwFlags & gdwBitMasks[1])
     {
         DFLOOR_UpdateFloorView(pView);
     }
@@ -693,7 +642,7 @@ void __fastcall VIEW_SetViewDirty(D2ViewStrc* pView)
 }
 
 // 0x00476000
-void __fastcall VIEW_SetViewRects(D2ClientViewStrc* pView, int nLeft, int nTop, int nRight, int nBottom)
+void __fastcall VIEW_SetViewRects(D2ViewStrc* pView, int nLeft, int nTop, int nRight, int nBottom)
 {
     if (!pView)
         return;
@@ -711,16 +660,16 @@ void __fastcall VIEW_SetViewRects(D2ClientViewStrc* pView, int nLeft, int nTop, 
 }
 
 // 0x00476070
-void __fastcall VIEW_GetViewRect(D2ClientViewStrc* pView, int* pValue04, int* pValue08, int* pValue0C, int* pValue10)
+void __fastcall VIEW_GetViewRect(D2ViewStrc* pView, int* pValue04, int* pValue08, int* pValue0C, int* pValue10)
 {
-    *pValue04 = pView->nValue04;
-    *pValue08 = pView->nValue08;
-    *pValue0C = pView->nValue0C;
-    *pValue10 = pView->nValue10;
+    *pValue04 = pView->tViewRect.left;
+    *pValue08 = pView->tViewRect.top;
+    *pValue0C = pView->tViewRect.right;
+    *pValue10 = pView->tViewRect.bottom;
 }
 
 // 0x004760A0
-void __fastcall VIEW_SetViewPos(D2ClientViewStrc* pView, int nX, int nY)
+void __fastcall VIEW_SetViewPos(D2ViewStrc* pView, int nX, int nY)
 {
     if (pView->nPosX != nX || pView->nPosY != nY)
     {
@@ -738,7 +687,7 @@ void __fastcall VIEW_GetViewOffset(D2ViewStrc* pView, int* pX, int* pY)
 }
 
 // 0x004760E0
-void __fastcall VIEW_ViewToGameCoords(D2ClientViewStrc* pView, int nX, int nY, int* pX, int* pY)
+void __fastcall VIEW_ViewToGameCoords(D2ViewStrc* pView, int nX, int nY, int* pX, int* pY)
 {
     D2_ASSERT(pView, 0x1CD);
     D2_ASSERT(pX, 0x1CE);
@@ -750,7 +699,7 @@ void __fastcall VIEW_ViewToGameCoords(D2ClientViewStrc* pView, int nX, int nY, i
 void __fastcall VIEW_PrepareView(D2ViewStrc* pView, int nArg)
 {
     D2_ASSERT(pView, 0x1DD);
-    if (pView->tRect.right || pView->tRect.bottom)
+    if (pView->tViewRect.right || pView->tViewRect.bottom)
     {
 // build: symbol ?UI_GetPanelSlideMode@* 0x0045AE90
         if (UI_GetPanelSlideMode() != 3)

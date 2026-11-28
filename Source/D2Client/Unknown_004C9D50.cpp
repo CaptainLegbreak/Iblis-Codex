@@ -58,10 +58,10 @@ int __fastcall MISSILE_DoSkillWithTempTarget(void* pArg1, int nArg2, int nArg3, 
 int __fastcall sub_004B9A00(int nSoundId, D2UnitStrc* pUnit, int nArg2, int nArg3, int nArg4); // 0x004B9A00
 
 
-void __stdcall D2COMMON_10170_PathSetTargetPos(D2DynamicPathStrc* pPath, int nX, int nY); // 0x00648AD0
+void __stdcall PATH_SetTargetPos(D2DynamicPathStrc* pPath, int nX, int nY); // 0x00648AD0
 
 
-D2UnitStrc* __fastcall sub_004C5EB0_FindDestination(D2UnitStrc* pUnit, int nX, int nY, int nRange, int nArg5, int nUnitId, int nArg7); // 0x004C5EB0
+D2UnitStrc* __fastcall SKILLS_ScanFindUnit(D2UnitStrc* pUnit, int nX, int nY, int nRange, int nArg5, int nUnitId, int nArg7); // 0x004C5EB0
 
 #define SKILLSFLAGINDEX_LOB 1
 
@@ -95,7 +95,7 @@ inline D2SkillsTxt* DATATBLS_GetSkillsTxtRecordStd(int nSkillId)
 // 0x004C9D50
 static inline D2UnitStrc* sub_004C9D50_FindDestinationById(D2UnitStrc* pUnit, int nUnitId)
 {
-    return sub_004C5EB0_FindDestination(pUnit, 0, 0, 3, 3, nUnitId, 0);
+    return SKILLS_ScanFindUnit(pUnit, 0, 0, 3, 3, nUnitId, 0);
 }
 
 // 0x004C9D70
@@ -274,7 +274,7 @@ int __fastcall MISSILE_DoSkillWithTempTarget(D2UnitStrc* pUnit, int nSkillId, in
     }
     else
     {
-        D2COMMON_10170_PathSetTargetPos(pUnit->pDynamicPath, nX, nY);
+        PATH_SetTargetPos(pUnit->pDynamicPath, nX, nY);
     }
 
     int nResult = 0;
@@ -317,7 +317,7 @@ restore:
     }
     else
     {
-        D2COMMON_10170_PathSetTargetPos(pUnit->pDynamicPath, nOldX, nOldY);
+        PATH_SetTargetPos(pUnit->pDynamicPath, nOldX, nOldY);
     }
 
     if (bFlag)

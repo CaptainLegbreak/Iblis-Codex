@@ -131,10 +131,6 @@ extern unsigned int gdwBitMasks[]; // 0x006CE268
 unsigned int __fastcall ITEMS_RollLimitedRandomNumber(D2SeedStrc* pSeed, int nMax); // 0x0045C3E0
 
 
-extern D2UniqueNameTxt* gpUniqueNameTxtTables[4]; // 0x0096D488
-
-extern int gnUniqueNameTxtRecordCounts[4]; // 0x0096D498
-
 extern Unicode gwszDataTablesDefault; // 0x0096D4B4
 
 struct D2TCExInfoStrc
@@ -519,7 +515,7 @@ typedef unsigned int size_t;
 
 #include "D2UniqueNameTablesStrc.h"
 
-extern D2UniqueNameTablesStrc gUniqueNameTables; // 0x0096D488
+D2UniqueNameTablesStrc gUniqueNameTables; // 0x0096D488
 
 void __fastcall DATATBLS_LoadMonLvlTxt(void* hArchive); // 0x00659500
 
@@ -590,7 +586,6 @@ int __fastcall DATATBLS_CheckNestedMonsterTypes(int nMonType1, int nMonType2);
 extern "C" const char gszTxtField_gold[]; // 0x006DCD90
 
 extern "C" const char gszField_006D9060[]; // 0x006D9060
-
 
 
 int gnTreasureClassItemTypes; // 0x0096D4B0
@@ -1334,7 +1329,7 @@ void __fastcall DATATBLS_LoadUniqueNameTxt(void* hArchive, const char* szName, u
 
     if (nIndex <= 3)
     {
-        gUniqueNameTables.pTables[nIndex] = DATATBLS_CompileTxt(hArchive, szName, pTbl, &gUniqueNameTables.nCounts[nIndex], 2);
+        gUniqueNameTables.pTables[nIndex] = (D2UniqueNameTxt*)DATATBLS_CompileTxt(hArchive, szName, pTbl, &gUniqueNameTables.nCounts[nIndex], 2);
     }
 }
 
@@ -1355,12 +1350,12 @@ void __cdecl DATATBLS_UnloadUniqueNameTxts()
 // 0x00653E50
 const Unicode* __fastcall DATATBLS_RollRandomUniqueNameString(D2UnitStrc* pUnit, int nTable)
 {
-    if (pUnit && gnUniqueNameTxtRecordCounts[nTable] > 0)
+    if (pUnit && gUniqueNameTables.nCounts[nTable] > 0)
     {
-        const int nRand = ITEMS_RollLimitedRandomNumber(&pUnit->pSeed, gnUniqueNameTxtRecordCounts[nTable]);
-        if (gpUniqueNameTxtTables[nTable][nRand].wStringId)
+        const int nRand = ITEMS_RollLimitedRandomNumber(&pUnit->pSeed, gUniqueNameTables.nCounts[nTable]);
+        if (gUniqueNameTables.pTables[nTable][nRand].wStringId)
         {
-            const Unicode* pString = D2LANG_GetStringFromTblIndex(gpUniqueNameTxtTables[nTable][nRand].wStringId);
+            const Unicode* pString = D2LANG_GetStringFromTblIndex(gUniqueNameTables.pTables[nTable][nRand].wStringId);
             if (pString)
             {
                 return pString;
@@ -1373,12 +1368,12 @@ const Unicode* __fastcall DATATBLS_RollRandomUniqueNameString(D2UnitStrc* pUnit,
 // 0x00653E90
 const Unicode* __fastcall DATATBLS_RollRandomUniqueTitleString(D2UnitStrc* pUnit)
 {
-    if (pUnit && gnUniqueNameTxtRecordCounts[0] > 0)
+    if (pUnit && gUniqueNameTables.nCounts[0] > 0)
     {
-        const int nRand = ITEMS_RollLimitedRandomNumber(&pUnit->pSeed, gnUniqueNameTxtRecordCounts[0]);
-        if (gpUniqueNameTxtTables[0][nRand].wStringId)
+        const int nRand = ITEMS_RollLimitedRandomNumber(&pUnit->pSeed, gUniqueNameTables.nCounts[0]);
+        if (gUniqueNameTables.pTables[0][nRand].wStringId)
         {
-            const Unicode* pString = D2LANG_GetStringFromTblIndex(gpUniqueNameTxtTables[0][nRand].wStringId);
+            const Unicode* pString = D2LANG_GetStringFromTblIndex(gUniqueNameTables.pTables[0][nRand].wStringId);
             if (pString)
             {
                 return pString;
@@ -3332,7 +3327,7 @@ void __fastcall DATATBLS_LoadSomeMonsterTxts(void* hArchive)
             { "Name", 22, 0, 0, (void*)DATATBLS_GetStringIdFromReferenceString },
             { gszTxtField_end, 0, 0, 0, 0 },
         };
-        gUniqueNameTables.pTables[0] = DATATBLS_CompileTxt(hArchive, "uniquetitle", pTbl, &gUniqueNameTables.nCounts[0], 2);
+        gUniqueNameTables.pTables[0] = (D2UniqueNameTxt*)DATATBLS_CompileTxt(hArchive, "uniquetitle", pTbl, &gUniqueNameTables.nCounts[0], 2);
     }
 
     {
@@ -3341,7 +3336,7 @@ void __fastcall DATATBLS_LoadSomeMonsterTxts(void* hArchive)
             { "Name", 22, 0, 0, (void*)DATATBLS_GetStringIdFromReferenceString },
             { gszTxtField_end, 0, 0, 0, 0 },
         };
-        gUniqueNameTables.pTables[1] = DATATBLS_CompileTxt(hArchive, "uniqueprefix", pTbl, &gUniqueNameTables.nCounts[1], 2);
+        gUniqueNameTables.pTables[1] = (D2UniqueNameTxt*)DATATBLS_CompileTxt(hArchive, "uniqueprefix", pTbl, &gUniqueNameTables.nCounts[1], 2);
     }
 
     {
@@ -3350,7 +3345,7 @@ void __fastcall DATATBLS_LoadSomeMonsterTxts(void* hArchive)
             { "Name", 22, 0, 0, (void*)DATATBLS_GetStringIdFromReferenceString },
             { gszTxtField_end, 0, 0, 0, 0 },
         };
-        gUniqueNameTables.pTables[2] = DATATBLS_CompileTxt(hArchive, "uniquesuffix", pTbl, &gUniqueNameTables.nCounts[2], 2);
+        gUniqueNameTables.pTables[2] = (D2UniqueNameTxt*)DATATBLS_CompileTxt(hArchive, "uniquesuffix", pTbl, &gUniqueNameTables.nCounts[2], 2);
     }
 
     {
@@ -3359,7 +3354,7 @@ void __fastcall DATATBLS_LoadSomeMonsterTxts(void* hArchive)
             { "Name", 22, 0, 0, (void*)DATATBLS_GetStringIdFromReferenceString },
             { gszTxtField_end, 0, 0, 0, 0 },
         };
-        gUniqueNameTables.pTables[3] = DATATBLS_CompileTxt(hArchive, "uniqueappellation", pTbl, &gUniqueNameTables.nCounts[3], 2);
+        gUniqueNameTables.pTables[3] = (D2UniqueNameTxt*)DATATBLS_CompileTxt(hArchive, "uniqueappellation", pTbl, &gUniqueNameTables.nCounts[3], 2);
     }
 
     DATATBLS_LoadMonLvlTxt(hArchive);

@@ -328,7 +328,7 @@ int gbStopMainLoop;                                                             
 
 D2WinControlStrc* gapControlsB[0x40];                                                              // 0x00779350
 
-extern int gnControlCountB;                                                                        // 0x00779944
+int gnControlCountB; // 0x00779944
 
 int __stdcall CONTROL_GetType(D2WinControlStrc* pControl);                                                  // 0x004FA490
 
@@ -435,7 +435,7 @@ D2WinControlStrc* gapControlsA[0x40]; // 0x00779450
 
 int __stdcall BACKGROUND_SetCellFile(D2CelFileStrc* pCellFile); // 0x004F9140
 
-extern int gbPaletteBusy; // 0x00779970
+int gbPaletteBusy; // 0x00779970
 
 extern "C" const char gszFeCharPalDat[]; // 0x006D39E8
 
@@ -978,7 +978,7 @@ extern "C" void __cdecl qsort(void* pBase, unsigned int nCount, unsigned int nSi
 
 int __cdecl MAINMENUS_CompareNames(const void* pEntry1, const void* pEntry2); // 0x00430B00
 
-extern D2MenuListStrc* gpMenuList; // 0x007795C0
+D2MenuListStrc* gpMenuList; // 0x007795C0
 
 int __stdcall MAINMENUS_PollCharLogon(int nArg); // 0x00432FE0
 
@@ -1013,7 +1013,7 @@ void __fastcall D2Win_10044(D2WinControlStrc* pControl, const Unicode* pText); /
 
 int __fastcall D2Win_10076(D2WinControlStrc* pControl, const char* szText); // 0x004FFE10
 
-extern int gnValue_00779980; // 0x00779980
+int gnValue_00779980; // 0x00779980
 
 int __stdcall MAINMENUS_FilterNameChar(D2WinControlStrc* pControl, int bAllowSep, const char* pChar); // 0x00430590
 
@@ -1211,13 +1211,13 @@ void* __stdcall sub_004FAC80(int nArg);                                         
 
 void __cdecl sub_0042F880_DestroyControls(); // 0x0042F880
 
-extern D2WinControlStrc* gpControl_00779338; // 0x00779338
+D2WinControlStrc* gpControl_00779338; // 0x00779338
 
-extern D2WinControlStrc* gpControl_00779588; // 0x00779588
+D2WinControlStrc* gpControl_00779588; // 0x00779588
 
-extern D2WinControlStrc* gpControl_007795A0; // 0x007795A0
+D2WinControlStrc* gpControl_007795A0; // 0x007795A0
 
-extern D2WinControlStrc* gpControl_007795A4; // 0x007795A4
+D2WinControlStrc* gpControl_007795A4; // 0x007795A4
 
 void __cdecl sub_0042F800_CreateControls(); // 0x0042F800
 
@@ -4033,7 +4033,7 @@ int __cdecl MAINMENUS_ShowTerms()
     SStrCopy(szFileName, gszTosPrefix, 128);
     SStrPack(szFileName, szLanguage, 128);
     SStrPack(szFileName, gszTextExt, 128);
-    gpFuncTable->pfn0x50(szFileName, strlen(szFileName));
+    gpFuncTable->pfnRequestNamedFile(szFileName, strlen(szFileName));
     sub_004FA590_RunLoop(MAINMENUS_PollDownloadDone);
     if (gbStopMainLoop) { MAINMENUS_DestroyControls(); return 0; }
     if (!gpFuncTable->pfnIsSocketConnected())
@@ -5016,7 +5016,7 @@ void __fastcall MAINMENUS_ShowExpansionMessage(const Unicode* pText, D2LaunchDon
 // 0x00435200
 int __stdcall MAINMENUS_CancelDownload(int nArg)
 {
-    gpFuncTable->pfn0x70();
+    gpFuncTable->pfnStopDownloads();
     gbStopMainLoop = 1;
     MAINMENUS_ShowMainMenu();
     return 1;

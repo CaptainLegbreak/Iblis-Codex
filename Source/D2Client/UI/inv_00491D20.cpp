@@ -47,7 +47,7 @@ int __fastcall ITEM_GetDropSound(D2UnitStrc* pItem); // 0x004C1D60
 void __fastcall ITEM_SetUninterruptableState(D2UnitStrc* pItem); // 0x004C21F0
 int __fastcall ITEM_IsItemActionBlocked(D2UnitStrc* pItem); // 0x004C2240
 void __fastcall UNITSND_PlayPlayerSpeech(D2UnitStrc* pUnit, unsigned short nStringId); // 0x004CB9C0
-void __fastcall sub_004DBEA0(D2UnitStrc* pUnit, int nArg2, int nArg3, unsigned int* pWidth, unsigned int* pHeight); // 0x004DBEA0
+void __fastcall GFXUTIL_GetUnitCelSize(D2UnitStrc* pUnit, int nArg2, int nArg3, unsigned int* pWidth, unsigned int* pHeight); // 0x004DBEA0
 int __stdcall ITEMS_CheckItemFlag(D2UnitStrc* pItem, unsigned int dwFlag, int nLine, const char* szFile); // 0x006280A0
 unsigned char __stdcall ITEMS_GetInvPage(D2UnitStrc* pItem); // 0x00628250
 int __stdcall INVENTORY_GetFreePosition(D2InventoryStrc* pInventory, D2UnitStrc* pItem, int nInventoryRecordId, int* pFreeX, int* pFreeY, unsigned char nPage); // 0x0063B850
@@ -143,7 +143,7 @@ static void __stdcall sub_00486BD0_GetItemCell(unsigned int nX, unsigned int nY,
     unsigned int nPixelWidth;
     unsigned int nPixelHeight;
     ITEMS_GetDimensions(pItem, &nWidth, &nHeight, gszCmnItemsH, 0x6DC);
-    sub_004DBEA0(pItem, 0, 0, &nPixelWidth, &nPixelHeight);
+    GFXUTIL_GetUnitCelSize(pItem, 0, 0, &nPixelWidth, &nPixelHeight);
     if (nWidth % 2 == 0)
     {
         nCellX = ((nPixelWidth >> 2) - pGrid->nGridLeft + nX) / pGrid->nGridBoxWidth;
@@ -435,7 +435,7 @@ int __cdecl UI_GetPanelSlideMode(); // 0x0045AE90
 void __cdecl UI_CancelCursorItemUse(); // 0x00453EC0
 int __fastcall UI_SetUIVar(unsigned int nUIVar, unsigned int nState, int nArg); // 0x00455F20
 int __fastcall AUTOMAP_IsCursorOverMiniPanelButton(SMSGHANDLER_PARAMS*); // 0x00498DC0
-void __cdecl sub_0048A730_SwapWeapons(); // 0x0048A730
+void __cdecl INV_ResetEquipSounds(); // 0x0048A730
 extern "C" void __cdecl sub_004B90B0_SendState(); // 0x004B90B0
 typedef int (__fastcall *D2BodyClickFn)(D2UnitStrc*,D2InventoryStrc*,int);
 extern D2BodyClickFn gaBodyClick[]; // 0x00721E58
@@ -616,7 +616,7 @@ USE_BODY_ACTION:
 AFTER_BODY:
             if(!handled && GAME_IsExpansion() && INV_IsOverWeaponSwapTab(x,y)) {
                 pMsg->bReturn=1;
-                sub_0048A730_SwapWeapons();
+                INV_ResetEquipSounds();
                 SMsgBreakHandlerChain(pMsg);
                 return;
             }
@@ -683,7 +683,7 @@ AFTER_BODY:
 }
 
 
-extern D2PanelButtonStrc gaPanelButtons_007BC9E0[]; // 0x007BC9E0
+extern D2PanelButtonStrc gaNpcButtons[]; // 0x007BC9E0
 extern int gnButtonCount; // 0x00722160
 extern int gnButtonRow; // 0x0072215C
 extern int gaNpcButtonX[][4]; // 0x00722168
@@ -764,23 +764,23 @@ void __stdcall INV_HandleNpcClick(SMSGHANDLER_PARAMS* msg)
         if(y>=top && y<=gtNpcInvRect.nBottom) {
             int hasSelected=0;int selected=0;int clicked=-1;
             for(int i=0;i<gnButtonCount;++i) {
-                if(gaPanelButtons_007BC9E0[i].nValue==1) {selected=i;hasSelected=1;}
+                if(gaNpcButtons[i].nValue==1) {selected=i;hasSelected=1;}
                 if(gnInvMouseX>gaNpcButtonX[gnButtonRow][i]+gnPanelOffsetX && gnInvMouseX<gaNpcButtonX[gnButtonRow][i]+gnPanelOffsetX+45 && gnInvMouseY>top && gnInvMouseY<gnPanelOffsetY+gnScreenHeight-0x41) clicked=i;
             }
             if(clicked!=-1) {
-                if(gaPanelButtons_007BC9E0[clicked].bActive==1) {
+                if(gaNpcButtons[clicked].bActive==1) {
                     sub_004B9A00(1,0,0,0,0);
                     if(hasSelected==1) {
                         if(clicked==selected) {
-                            gaPanelButtons_007BC9E0[clicked].nValue=0;gnInvPanelMode=1;
+                            gaNpcButtons[clicked].nValue=0;gnInvPanelMode=1;
                             if(CUNIT_GetPlayerUnit()) {
                                 D2InventoryStrc* inventory=CUNIT_GetPlayerUnit()->pInventory;
                                 if(inventory && !INVENTORY_GetCursorItem(inventory)) CURSOR_SetCursorItemState(0);
                             }
                         } else {
-                            gaPanelButtons_007BC9E0[clicked].nValue=1;gaPanelButtons_007BC9E0[selected].nValue=0;
+                            gaNpcButtons[clicked].nValue=1;gaNpcButtons[selected].nValue=0;
                         }
-                    } else gaPanelButtons_007BC9E0[clicked].nValue=1;
+                    } else gaNpcButtons[clicked].nValue=1;
                     gbPanelButtonClicked=1;
                 } else {INV_ResetNpcButtons();gbPanelButtonClicked=0;}
             }

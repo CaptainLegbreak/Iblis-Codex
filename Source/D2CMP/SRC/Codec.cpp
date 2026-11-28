@@ -95,13 +95,13 @@ int __fastcall CodecEncodeSprite(D2DccFrameStrc* pFrame, D2Dc6FrameStrc* pHeader
 
 extern D2CriticalSectionStrc gtCodecLock;                                                          // 0x008F03CC
 
-extern unsigned char gabDccPixels[];                                                               // 0x008F03E8
+unsigned char gabDccPixels[120000]; // 0x008F03E8
 
-extern unsigned char gabDccRunBuffer[];                                                            // 0x0090D8A8
+unsigned char gabDccRunBuffer[0x40000]; // 0x0090D8A8
 
-extern D2DccCellStrc gatDccCells[5625];                                                             // 0x0094D8A8
+D2DccCellStrc gatDccCells[5625]; // 0x0094D8A8
 
-extern D2DccFrameStrc gatDccFrames[];                                                               // 0x00969020
+D2DccFrameStrc gatDccFrames[256]; // 0x00969020
 
 extern const int ganDccFieldWidths[16];                                                             // 0x006E5F70
 
@@ -861,7 +861,7 @@ int __fastcall CodecDecodeDccData(unsigned char* pData, D2PoolSystemStrc* pMemPo
                         pHeader->nXOffset = pDone->nXOffset;
                         pHeader->nYOffset = pDone->nYOffset;
                         pHeader->nLength = pDone->nCodedBytes;
-                        pHeader->unk0x14 = 0;
+                        pHeader->nExtraLength = 0;
                         pHeader->nNextBlock = 0;
                         if (!CodecEncodeSprite(pDone, pHeader, pHeader->abData))
                         {
@@ -871,7 +871,7 @@ int __fastcall CodecDecodeDccData(unsigned char* pData, D2PoolSystemStrc* pMemPo
                             FOG_DisplayHalt("", sub_00408090(), 0x660);
                             exit(-1);
                         }
-                        pOut += pHeader->nLength + pHeader->unk0x14 + 0x23;
+                        pOut += pHeader->nLength + pHeader->nExtraLength + 0x23;
                         nPrevFrame = tIt.nFrame;
                     }
                 }

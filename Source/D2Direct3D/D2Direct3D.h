@@ -45,7 +45,6 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetLastError(); // 0x00
 extern "C" int __cdecl sprintf(char* szDest, const char* szFormat, ...); // 0x006823FD
 extern unsigned int gdwBitMasks_006CE268[]; // 0x006CE268
 extern const char gszEmptyString[]; // 0x006CC837
-extern int gnHeight_009702B8; // 0x009702B8
 
 // build: symbol ?FOG_DisplayHalt@* 0x00408A60
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }

@@ -568,7 +568,7 @@ extern SFILEOPENCALLBACK gpfnOpenFileCallback_00779060; // 0x00779060
 
 extern void* gpOpenFileCallbackParam_00779064; // 0x00779064
 
-extern unsigned int gnFileCrc_007790B0; // 0x007790B0
+unsigned int gnFileCrc_007790B0; // 0x007790B0
 
 char* __stdcall SStrDup(const char* szString); // 0x00414310
 

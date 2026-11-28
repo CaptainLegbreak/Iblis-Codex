@@ -98,7 +98,7 @@ void __fastcall NPCMENU_ClearUnicode(void* pThis);                              
 
 int __fastcall DATATBLS_ApplyRatio(int nValue, int nMultiplier, int nDivisor);                              // 0x00483360
 
-int __stdcall sub_00485410_AppendDamage(D2UnitStrc* pItem, Unicode* pText);                                // 0x00485410
+int __stdcall INV_BuildItemDamageText(D2UnitStrc* pItem, Unicode* pText);                                // 0x00485410
 
 void __stdcall INV_AppendDefense(D2UnitStrc* pUnit, D2UnitStrc* pItem, Unicode* pText);            // 0x00485EE0
 
@@ -348,11 +348,11 @@ static D2CelFileStrc* gpHoradricCel;                                            
 
 static D2CelFileStrc* gpMiniConvertCel;                                                                           // 0x007BCC28
 
-static D2CelFileStrc* gpBankCel;                                                                           // 0x007BCC2C
+static D2CelFileStrc* gArchiveA;                                                                           // 0x007BCC2C
 
-static D2CelFileStrc* gpSuperTransmogrifierCel;                                                                           // 0x007BCC30
+static D2CelFileStrc* gUiArchive;                                                                           // 0x007BCC30
 
-static D2CelFileStrc* gpTradeStashCel;                                                                           // 0x007BCC3C
+static D2CelFileStrc* gArchiveB;                                                                           // 0x007BCC3C
 
 static int gbWeaponSwitch;                                                                               // 0x007BCC4C
 
@@ -462,7 +462,7 @@ static int INV_IsOverTradeButtonLeft(int nX, int nY); // 0x00489430
 
 static int INV_IsOverTradeButtonRight(int nX, int nY); // 0x00489480
 
-extern int gnPanelX_007A2858; // 0x007A2858
+extern int gnPanelOffsetX; // 0x007A2858
 
 extern int gnPanelOffsetY; // 0x007A285C
 
@@ -483,7 +483,7 @@ extern D2InvRectStrc gtPlayerInvRect; // 0x007BCAA0
 
 static int gnInvMouseY; // 0x007BCBD8
 
-extern int gnGlobal_007BCBF0; // 0x007BCBF0
+extern int gnInvPanelMode; // 0x007BCBF0
 
 extern int gbTradeAcceptButtonDown; // 0x007BCE20
 
@@ -1321,7 +1321,7 @@ void __stdcall INV_DrawItemTooltip(D2UnitStrc* pUnit, int nFlag)
                 {
                     if (STATLIST_GetMinDamageFromUnit(gpHoverItem, 0) >= 0 && STATLIST_GetMaxDamageFromUnit(gpHoverItem, 0) >= 0)
                     {
-                        sub_00485410_AppendDamage(gpHoverItem, W(wszDamage));
+                        INV_BuildItemDamageText(gpHoverItem, W(wszDamage));
                     }
                     INV_AppendAttackSpeed(W(wszAttackSpeed), gpHoverItem);
                 }
@@ -1534,9 +1534,9 @@ void __cdecl INV_DrawInventoryPanel()
     case 14:
         if (!GAME_IsExitPending() && !CUNIT_IsPlayerDeadOrMissing())
         {
-            if (gpSuperTransmogrifierCel)
+            if (gUiArchive)
             {
-                tContext.pCelFile = gpSuperTransmogrifierCel;
+                tContext.pCelFile = gUiArchive;
                 tContext.nFrame = 0;
                 TEXTURE_CelDraw(&tContext, gnPanelOffsetX, gnScreenHeight + gnPanelOffsetY - 0xE0, -1, 5, 0);
                 tContext.nFrame = 1;
@@ -1609,15 +1609,15 @@ timer_done:
     case 12:
     case 13:
     {
-        if (gpBankCel)
+        if (gArchiveA)
         {
             if (GAME_IsExpansion())
             {
-                tContext.pCelFile = gpTradeStashCel;
+                tContext.pCelFile = gArchiveB;
             }
             else
             {
-                tContext.pCelFile = gpBankCel;
+                tContext.pCelFile = gArchiveA;
             }
             tContext.nFrame = 0;
             TEXTURE_CelDraw(&tContext, gnPanelOffsetX, gnScreenHeight + gnPanelOffsetY - 0xE0, -1, 5, 0);
@@ -1967,7 +1967,7 @@ static int INV_IsOverGoldButton(int nX, int nY)
         return 0;
     }
     if (nY >= gnScreenHeight + gnPanelOffsetY - 0x57 && nY <= gnScreenHeight + gnPanelOffsetY - 0x45
-        && nX >= gnScreenWidth - gnPanelX_007A2858 - 0xED && nX <= gnScreenWidth - gnPanelX_007A2858 - 0xD9)
+        && nX >= gnScreenWidth - gnPanelOffsetX - 0xED && nX <= gnScreenWidth - gnPanelOffsetX - 0xD9)
     {
         return 1;
     }
@@ -1976,7 +1976,7 @@ static int INV_IsOverGoldButton(int nX, int nY)
 
 static int INV_IsOverTradeButtonLeft(int nX, int nY)
 {
-    if (nX > gnPanelX_007A2858 + 0xDF && nX < gnPanelX_007A2858 + 0xFF
+    if (nX > gnPanelOffsetX + 0xDF && nX < gnPanelOffsetX + 0xFF
         && nY > gnScreenHeight + gnPanelOffsetY - 0x60 && nY < gnScreenHeight + gnPanelOffsetY - 0x40)
     {
         return 1;
@@ -1986,7 +1986,7 @@ static int INV_IsOverTradeButtonLeft(int nX, int nY)
 
 static int INV_IsOverTradeButtonRight(int nX, int nY)
 {
-    if (nX > gnPanelX_007A2858 + 0x113 && nX < gnPanelX_007A2858 + 0x133
+    if (nX > gnPanelOffsetX + 0x113 && nX < gnPanelOffsetX + 0x133
         && nY > gnScreenHeight + gnPanelOffsetY - 0x60 && nY < gnScreenHeight + gnPanelOffsetY - 0x40)
     {
         return 1;
@@ -2020,7 +2020,7 @@ int __stdcall WARDENCLIENT_HandlePanelAreaClick(SMSGHANDLER_PARAMS* pMsg)
 // 0x00492310
 void __stdcall INV_OnStashButtonUp(SMSGHANDLER_PARAMS* pMsg)
 {
-    if (gnGlobal_007BCBF0 != 0xB)
+    if (gnInvPanelMode != 0xB)
         return;
     const int nX = pMsg->nXpos;
     const int nY = pMsg->nYpos;
@@ -2136,8 +2136,8 @@ static void INV_DrawMercStats(D2UnitStrc* pUnit)
             nColor = 1;
         }
 
-        const int nLeft = gaMercStatLines[i].nLeft + gnPanelX_007A2858;
-        const int nRight = gaMercStatLines[i].nRight + gnPanelX_007A2858;
+        const int nLeft = gaMercStatLines[i].nLeft + gnPanelOffsetX;
+        const int nRight = gaMercStatLines[i].nRight + gnPanelOffsetX;
         int nY = gaMercStatLines[i].nY - gnPanelOffsetY - 2;
 
         switch (gaMercStatLines[i].nStatId)
@@ -2454,17 +2454,17 @@ void __cdecl INV_DrawMercPanel()
     tContext.pCelFile = gpCelNpcInv;
     tContext.nDirection = 0;
     tContext.nFrame = 0;
-    TEXTURE_CelDraw(&tContext, gnPanelX_007A2858, gnScreenHeight + gnPanelOffsetY - 0xE0, -1, 5, 0);
+    TEXTURE_CelDraw(&tContext, gnPanelOffsetX, gnScreenHeight + gnPanelOffsetY - 0xE0, -1, 5, 0);
     tContext.nFrame = 1;
-    TEXTURE_CelDraw(&tContext, gnPanelX_007A2858 + 0x100, gnScreenHeight + gnPanelOffsetY - 0xE0, -1, 5, 0);
+    TEXTURE_CelDraw(&tContext, gnPanelOffsetX + 0x100, gnScreenHeight + gnPanelOffsetY - 0xE0, -1, 5, 0);
     tContext.nFrame = 2;
-    TEXTURE_CelDraw(&tContext, gnPanelX_007A2858, gnScreenHeight + gnPanelOffsetY - 0x30, -1, 5, 0);
+    TEXTURE_CelDraw(&tContext, gnPanelOffsetX, gnScreenHeight + gnPanelOffsetY - 0x30, -1, 5, 0);
     tContext.nFrame = 3;
-    TEXTURE_CelDraw(&tContext, gnPanelX_007A2858 + 0x100, gnScreenHeight + gnPanelOffsetY - 0x30, -1, 5, 0);
+    TEXTURE_CelDraw(&tContext, gnPanelOffsetX + 0x100, gnScreenHeight + gnPanelOffsetY - 0x30, -1, 5, 0);
 
     tContext.pCelFile = GAME_GetBuySellButtonCells();
     tContext.nFrame = (gbBuySellPressed != 0) + 10;
-    TEXTURE_CelDraw(&tContext, gnPanelX_007A2858 + 0x110, gnScreenHeight + gnPanelOffsetY - 0x3F, -1, 5, 0);
+    TEXTURE_CelDraw(&tContext, gnPanelOffsetX + 0x110, gnScreenHeight + gnPanelOffsetY - 0x3F, -1, 5, 0);
 
     INV_DrawUnitName(pMerc);
     INV_DrawPanelLabels();

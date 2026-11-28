@@ -52,12 +52,12 @@ struct D2Dc6FrameStrc
     int nHeight; // 0x08
     int nXOffset; // 0x0C
     int nYOffset; // 0x10
-    int unk0x14; // 0x14
+    int nExtraLength; // 0x14
     int nNextBlock; // 0x18
     int nLength; // 0x1C
     unsigned char abData[1]; // 0x20
-    unsigned char unk0x21; // 0x21
-    unsigned short unk0x22; // 0x22
+    unsigned char pad0x21; // 0x21
+    unsigned short pad0x22; // 0x22
 };
 
 D2_CHECK_SIZE(D2CmpTileNodeStrc, 0x14);

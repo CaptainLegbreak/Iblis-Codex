@@ -514,7 +514,7 @@ int __cdecl sub_0043BF60_ConnectToBattleNet()
         if (!GAME_GetStopMainLoop() && gpFuncTable->pfnGetPatchState() == 0x65)
         {
             int nValue = 0;
-            const int nResult = gpFuncTable->pfn0x48(&nValue);
+            const int nResult = gpFuncTable->pfnGetPatchResult(&nValue);
             if (nValue)
             {
                 int bSkipToOpen = 0;
@@ -667,7 +667,7 @@ int __fastcall CHARSEL_Connect(D2ConfigStrc* pRecord, int bFlag, int nMode)
 
     gbBattleNetConnected = 1;
     int bConnected = gpFuncTable->pfnIsSocketConnected();
-    if (bConnected && gpFuncTable->pfn0xB4())
+    if (bConnected && gpFuncTable->pfnIsSetEmailRequested())
     {
         CHARSEL_CreateConnectScreen();
         sub_004FA590_RunLoop(sub_00436E90_AlwaysOne);

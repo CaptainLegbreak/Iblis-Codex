@@ -580,17 +580,12 @@ extern "C" const char gszD2CharMpq[]; // 0x006DC77C
 typedef int (__cdecl* DiscCallback)();
 
 
-extern void* ghXMusicMpq; // 0x007D5604
 
 int __cdecl D2Win_10185_CheckCharMpq(); // 0x004FAC90
 
-extern void* ghCharMpq; // 0x007D5610
 
-extern void* ghMusicMpq; // 0x007D5628
 
-extern void* ghXTalkMpq; // 0x007D5618
 
-extern void* ghXVideoMpq; // 0x007D562C
 
 // 0x004F8F10
 int __stdcall D2Win_InitializeSpriteCache(int bWindowed, int nResolution)

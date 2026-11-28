@@ -46,7 +46,7 @@ struct D2StaticPathStrc
         };
         D2CoordStrc tGameCoords; // 0x0C
     };
-    unsigned char unk0x14[0x8]; // 0x14
+    int unused0x14[2]; // 0x14
     unsigned char nDirection; // 0x1C
     unsigned char bRoomNeedsUpdate; // 0x1D
     unsigned char pad0x1E[2]; // 0x1E
@@ -83,7 +83,7 @@ struct D2DynamicPathStrc
     void* unused0x2C; // 0x2C
     D2UnitStrc* pUnit; // 0x30
     unsigned int dwFlags; // 0x34
-    unsigned int unk0x38; // 0x38
+    unsigned int nStepCounter; // 0x38
     unsigned int eType; // 0x3C
     unsigned int ePrevType; // 0x40
     unsigned int dwUnitSize; // 0x44
@@ -98,7 +98,7 @@ struct D2DynamicPathStrc
     unsigned char nDirection; // 0x64
     unsigned char nNewDirection; // 0x65
     unsigned char nDiffDirection; // 0x66
-    unsigned char unk0x67; // 0x67
+    unsigned char nSpeedParam; // 0x67
     unsigned char dwSpeed; // 0x68
     unsigned char unused0x69; // 0x69
     D2CoordStrc tDirectionVector; // 0x6A

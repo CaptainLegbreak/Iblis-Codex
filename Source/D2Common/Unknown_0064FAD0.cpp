@@ -1076,7 +1076,7 @@ BOOL __stdcall D2Common_10230(D2DynamicPathStrc* pDynamicPath, int nUnused, D2Ac
         return bResult;
     }
 
-    pDynamicPath->unk0x38 = 15;
+    pDynamicPath->nStepCounter = 15;
     return 1;
 }
 
