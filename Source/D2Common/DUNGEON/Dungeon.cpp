@@ -198,9 +198,8 @@ void* __fastcall FOG_ReallocPool(D2PoolSystemStrc* pMemPool, void* pMemory, int 
 
 D2SeedStrc* __stdcall ITEMS_GetItemSeed(D2UnitStrc* pItem); // 0x00627D90
 
-struct Room { char pad[0x10]; RoomEx* roomEx[2]; };
 
-void __fastcall DRLGPRESET_GetTombStoneTileCoords(RoomEx*,Coord**,int*); // 0x00666A80
+void __fastcall DRLGPRESET_GetTombStoneTileCoords(D2DrlgRoomStrc* pDrlgRoom, D2CoordStrc** ppTombStoneTiles, int* pnTombStoneTiles); // 0x00666A80
 
 enum { ROOM_SLOT = 0 };
 
@@ -1302,9 +1301,9 @@ void __stdcall DUNGEON_UpdatePops(D2ActiveRoomStrc* ptRoom, int nX, int nY, int 
 }
 
 // 0x0061AD10
-void __stdcall DUNGEON_GetTombStoneTileCoords(Room* room,Coord** tiles,int* count)
+void __stdcall DUNGEON_GetTombStoneTileCoords(D2ActiveRoomStrc* pRoom, D2CoordStrc** ppTombStoneTiles, int* pnTombStoneTiles)
 {
-    DRLGPRESET_GetTombStoneTileCoords(room->roomEx[ROOM_SLOT],tiles,count);
+    DRLGPRESET_GetTombStoneTileCoords(pRoom->pDrlgRoom, ppTombStoneTiles, pnTombStoneTiles);
 }
 
 // 0x0061AD30
