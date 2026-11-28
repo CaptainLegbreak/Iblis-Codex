@@ -4033,7 +4033,7 @@ int __cdecl MAINMENUS_ShowTerms()
     SStrCopy(szFileName, gszTosPrefix, 128);
     SStrPack(szFileName, szLanguage, 128);
     SStrPack(szFileName, gszTextExt, 128);
-    gpFuncTable->pfn0x50(szFileName, strlen(szFileName));
+    gpFuncTable->pfnRequestNamedFile(szFileName, strlen(szFileName));
     sub_004FA590_RunLoop(MAINMENUS_PollDownloadDone);
     if (gbStopMainLoop) { MAINMENUS_DestroyControls(); return 0; }
     if (!gpFuncTable->pfnIsSocketConnected())
@@ -5016,7 +5016,7 @@ void __fastcall MAINMENUS_ShowExpansionMessage(const Unicode* pText, D2LaunchDon
 // 0x00435200
 int __stdcall MAINMENUS_CancelDownload(int nArg)
 {
-    gpFuncTable->pfn0x70();
+    gpFuncTable->pfnStopDownloads();
     gbStopMainLoop = 1;
     MAINMENUS_ShowMainMenu();
     return 1;
