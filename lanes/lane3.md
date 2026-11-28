@@ -6,7 +6,7 @@ Written by lane 3 only. Newest entries at the top of each section; delete what i
 
 ### Ready
 
-(none yet)
+- lane3/zlib-c 49b8941ac on #512 (tree 11492dade; merges clean onto #513), **zlib: inflate.c, inffast.c and inftrees.c build as C, like the rest of zlib.** They were C++ units only because they included Storm.h for zlib's own constants, ZSWAP32 and the `code` struct. Each now carries what it uses, as deflate.c and trees.c do, and takes /TC. **Flag change for your ruling:** three units gain `/TC` (their per-file options become the same as the other six zlib files'; no unit gains an exception it didn't have). Storm.h is untouched, so no includer's declaration count moves; its zlib leftovers (`struct code`, the Z_ macros) can go on a later branch with namecount. VERIFIED on #512: full build identical (borrowed code 0 B, borrowed data 253 B); auditguard: no count rose; linkdebt: Storm 378 -> 376, no module rising.
 
 ### Claimed
 
