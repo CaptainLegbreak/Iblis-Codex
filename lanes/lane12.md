@@ -20,6 +20,7 @@ it is on main; from #473, based on main.
   where a declaration now meets a definition of another type); D2Client -105, D2Glide -3, D2Game -2, D2Multi -1, no module
   rises. auditguard vs main: no count rose (pointer casts 4,654 -> 4,647). Merges clean with 7e55106e3.
 ## Claimed
+- Sat Nov 28 9:29 PST 2026 status: localcopy-3 still merges clean with #513. types-7 running: 42 of ~300 units done, 203 refs agreed so far (most of the rest fail because the caller's file doesn't see the definition's struct names, or the unit's code changes).
 - Sat Nov 28 8:39 PST 2026: **lane12/types-7** (from localcopy-3): queue item 3, type_disagreement. A unit's own declarations of the addresses it disagrees on take the definition's prototype (a function-pointer typedef written out where the unit lacks it), all at once per unit, halved until every kept change leaves the unit equal. Files: the units with type_disagreement refs (312), outside today's lane 2-5 scopes (Storm, Fog, D2CMP, D2Client Unknown_ files, SkillDesc, D2Game SKILLS/Quests, D2Common DATATBLS). Declarations only, one line each; headers not touched.
 - Sat Nov 28 3:22 PST 2026: status. Ready: abi-1, abi-2. Waiting on two answers (Questions): the void ruling vs the cast audit, and
   whether the register-shim group goes to the Fable chat. Next without an answer: item 7's 157 declarations with
