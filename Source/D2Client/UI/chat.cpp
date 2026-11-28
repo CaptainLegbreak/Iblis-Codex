@@ -27,6 +27,7 @@
 #include "D2SoundApi.h"
 #include "D2WinApi2.h"
 #include "D2SquelchList.h"
+#include "D2Packets.h"
 
 struct D2MsgHandlerEntryStrc;
 
@@ -1415,16 +1416,6 @@ extern "C" int __cdecl sprintf(char* szDest, const char* szFormat, ...); // 0x00
 
 
 
-struct D2ChatMessageStrc
-{
-    unsigned char unk0x00;
-    unsigned char nType;
-    unsigned char unk0x02[6];
-    unsigned char nColor;
-    unsigned char unk0x09[0x11];
-    D2ChatTextStrc tText;
-};
-
 
 extern "C" size_t __cdecl strlen(const char* sz);
 
@@ -1558,12 +1549,12 @@ static int CHAT_HandleHelpCommand(char* szInput, const char* szCommand)
             }
             if (nTokens != 1)
             {
-                D2ChatMessageStrc tMessage;
-                tMessage.nType = 4;
-                tMessage.nColor = 3;
+                D2GSPacketSrv26 tMessage;
+                tMessage.nMessageType = 4;
+                tMessage.nMessageColor = 3;
                 D2ChatTextStrc tBuffer;
                 sprintf(tBuffer.sz, "<BattleNet>: Correct usage is: %s", szCommand);
-                tMessage.tText = tBuffer;
+                memcpy(tMessage.szMessage, &tBuffer, sizeof(tMessage.szMessage));
                 TEXT_HandleChatPacket(&tMessage);
                 return 1;
             }
@@ -1632,7 +1623,7 @@ static int __stdcall CHAT_HandleWhisperCommand(int bCheckStored, char* szInput, 
         const char c = szInput[nLength];
         if (c == ' ' || !c)
         {
-            D2ChatMessageStrc tMessage;
+            D2GSPacketSrv26 tMessage;
             char szName[0x100];
             char szMessage[0x100];
             {
@@ -1656,10 +1647,10 @@ static int __stdcall CHAT_HandleWhisperCommand(int bCheckStored, char* szInput, 
                 }
                 if (nTokens != 3)
                 {
-                    tMessage.nType = 4;
-                    tMessage.nColor = 3;
+                    tMessage.nMessageType = 4;
+                    tMessage.nMessageColor = 3;
                     sprintf(szCopy, "<BattleNet>: Correct usage is: %s (name) (message)", szCommand);
-                    memcpy(&tMessage.tText, szCopy, sizeof(tMessage.tText));
+                    memcpy(tMessage.szMessage, szCopy, sizeof(tMessage.szMessage));
                     TEXT_HandleChatPacket(&tMessage);
                     return 1;
                 }
