@@ -17714,17 +17714,6 @@
    ]
   },
   {
-   "file": "Source/D2Client/Unknown_00467DF0.cpp",
-   "rank": 0,
-   "functions": [
-    {
-     "va": "0x00468B20",
-     "length": 99,
-     "name": "?sub_00468B20_HandleHotkey@@YAXH@Z"
-    }
-   ]
-  },
-  {
    "file": "Source/D2Client/ENGINE/Cursor.cpp",
    "rank": 0,
    "functions": [
@@ -17949,6 +17938,11 @@
      "va": "0x00468B00",
      "length": 22,
      "name": "?CMDTBL_SetUIVar3@@YAXXZ"
+    },
+    {
+     "va": "0x00468B20",
+     "length": 99,
+     "name": "?sub_00468B20_HandleHotkey@@YAXH@Z"
     },
     {
      "va": "0x00468B90",
