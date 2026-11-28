@@ -1099,8 +1099,6 @@ int __stdcall COMCALLBACK_IgnoreChatEvent(int nArg1, int nArg2)
     return 1;
 }
 
-int __stdcall sub_M121_Emit_00446D00(const char* szText) { return COMCALLBACK_SetText(szText); }
-
 // 0x00446D30
 static int COMCALLBACK_GetUserRank(D2MultiChannelUserStrc* pUser)
 {
@@ -1692,7 +1690,7 @@ int __cdecl COMCALLBACK_PumpMessages()
         COMCALLBACK_DispatchMessage(&tMsg);
         break;
     case 2:
-        SStrCopy(gszText_00798CF8, (char*)&tMsg, 0x32);
+        COMCALLBACK_SetText((const char*)&tMsg);
         break;
     case 3:
         COMCALLBACK_PlayAd((ComAdStrc*)&tMsg);
