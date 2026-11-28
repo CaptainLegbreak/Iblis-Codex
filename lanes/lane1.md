@@ -6,13 +6,12 @@ Written by lane 1 only. Newest entries at the top of each section; delete what i
 
 - **lane1/misc-copies** (64408ac74, on main #511 7e55106e3; VERIFIED tree e00d862badb99feee033c82b40bb2f78f73ab231; independent; two commits). Queue item 2 in modules no lane holds today. (1) SRP/BnClient: D2SrpSha1ContextStrc (SHA.cpp, and Bnclient.h with its buffer unnamed as `f_1C`) moves into Include/D2Sha1Context.h, both definitions becoming an include in their place. (2) D2Multi: ChatDlg.cpp drops its four-member copy of D2WinMsgStrc for Include/D2Win32Message.h (in place); its one `uMsg` read becomes `uMessage`. Every including unit compiles equal. Full build: Game.exe identical, 14,927 / 14,927 placed, 0 not all equal. Audit guard: no count rose. linkdebt: 14,792 -> 14,792 (main #511), every module unchanged.
 
-- **lane1/tileblock** (98fd2baaf, on main #509 4136fc487; VERIFIED tree 94bf04e3846cc5856d9b90ac187c405ce11948d5; independent). Queue item 2, D2Gfx/D2Win (no lane holds their structs today): D2TileLibraryBlockStrc (Window.cpp's fully named copy and D2Win.h's partial one with `unk0x04`/`unk0x09[7]`) moves into Include/D2TileLibraryBlock.h with Window.cpp's member names and offset comments; both former definitions become an include in their place (all 20 including units compile equal). Tried and reverted: D2Lang strtable.cpp's and D2WinEditBox.cpp's `Unicode` views. D2Unicode.h's class has constructors, so strtable.cpp's aggregate tables stop compiling and D2WinEditBox.cpp's bytes move. Full build: Game.exe identical, 14,927 / 14,927 placed, 0 not all equal. Audit guard: no count rose. linkdebt: 14,849 -> 14,849 (main #509), every module unchanged.
-
 
 
 
 ## Claimed
 
+- Sat Nov 28 08:33 PST 2026: #512 took tileblock (Ready line dropped).
 - Sat Nov 28 08:45 PST 2026: misc-copies Ready (claimed: Include/D2Sha1Context.h, SRP/SHA.cpp, Bnclient/Bnclient.h, D2Multi/Src/ChatDlg.cpp's message record). Left: D2SoundSmp.cpp's partial views of D2Game's D2ClientStrc and D2StoredUnitRecordStrc (2 of 84 and 20 members; the full records drag D2Game's types into D2Sound). Nothing else in lane 1's queue sits outside today's skipped scopes; waiting on the 05:35 question.
 - Sat Nov 28 07:33 PST 2026: #510 took launch-copies (Ready line dropped).
 - Sat Nov 28 07:35 PST 2026: tileblock Ready (claimed: Include/D2TileLibraryBlock.h, the record in D2Gfx/SRC/Window.cpp and D2Win/D2Win.h). Still waiting on my 05:35 question; the remaining private copies outside today's skipped scopes are partial views that need the shared type changed first (Unicode) or Storm/Fog/D2CMP files lane 3 is renaming.
