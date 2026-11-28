@@ -319,7 +319,7 @@ int __stdcall D2COMMON_11018(D2UnitStrc* pUnit); // 0x00645590
 int __stdcall D2COMMON_11019(D2UnitStrc* pUnit); // 0x006455E0
 int __stdcall D2COMMON_11039_CheckWeaponIsMissileBased(D2UnitStrc* pUnit, int* pValue); // 0x00645F00
 int __stdcall D2COMMON_11068_GetCompInfo(D2UnitStrc* pMonster, int nComponent); // 0x006647C0
-int __stdcall D2Common_10087(D2ActiveRoomStrc* ptRoom); // 0x0061ABB0
+int __stdcall DUNGEON_CheckMazeRoomOutdoorFlag(D2ActiveRoomStrc* ptRoom); // 0x0061ABB0
 int __stdcall SKILLS_EvaluateDm12(int nLevel, int nSkillId); // 0x00645B70
 int __stdcall D2Common_11050(D2UnitStrc* pUnit, int a2); // 0x0063E6B0
 unsigned int __stdcall DATATBLS_GetExpRatio(int nLevel); // 0x00613E60

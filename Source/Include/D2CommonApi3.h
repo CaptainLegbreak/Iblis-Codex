@@ -39,7 +39,7 @@ D2UnitStrc* __stdcall DUNGEON_GetFirstUnitInRoom(D2ActiveRoomStrc* ptRoom); // 0
 int __stdcall DUNGEON_GetWarpDestinationLevel(D2ActiveRoomStrc* pRoom, int nSourceLevel); // 0x0061A1D0
 int __stdcall DUNGEON_HasWaypoint(D2ActiveRoomStrc* ptRoom); // 0x0061A210
 int __stdcall DUNGEON_GetActNoFromRoom(D2ActiveRoomStrc* pRoom); // 0x0061AB30
-int __stdcall D2Common_10087(D2ActiveRoomStrc* ptRoom); // 0x0061ABB0
+int __stdcall DUNGEON_CheckMazeRoomOutdoorFlag(D2ActiveRoomStrc* ptRoom); // 0x0061ABB0
 void __stdcall DUNGEON_UpdateWarpRoomSelect(D2ActiveRoomStrc* ptRoom, int nLevelId); // 0x0061AC50
 void __stdcall DUNGEON_UpdateWarpRoomDeselect(D2ActiveRoomStrc* ptRoom, int nLevelId); // 0x0061AC90
 int __stdcall DUNGEON_GetHoradricStaffTombLevelId(D2DrlgActStrc* pAct); // 0x0061AEB0
