@@ -267,7 +267,7 @@ struct D2MissilesTxt
     unsigned char nMaxVel; // 0x9C
     unsigned char pad0x9D; // 0x9D
     short wAccel; // 0x9E
-    short nAnimLen_2; // 0xA0
+    short nAnimRate; // 0xA0
     short nOffsetX; // 0xA2
     short wYoffset; // 0xA4
     short nOffsetY; // 0xA6
@@ -332,10 +332,10 @@ struct D2MissilesTxt
     short nSkill; // 0x194
     unsigned char nHitShift; // 0x196
     unsigned char unused0x197[5]; // 0x197
-    int nMissileStatValue; // 0x19C
+    int nDamageRate; // 0x19C
     unsigned char nNumDirections; // 0x1A0
     unsigned char nAnimSpeed; // 0x1A1
-    unsigned char bAltPalette; // 0x1A2
+    unsigned char nLocalBlood; // 0x1A2
     unsigned char pad0x1A3; // 0x1A3
 };
 
