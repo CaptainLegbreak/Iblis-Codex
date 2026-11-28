@@ -47,12 +47,7 @@ struct D2LangCharMapEntryStrc
     unsigned short wChar;
 };
 
-struct D2SrpSha1ContextStrc
-{
-    unsigned int aState[5];
-    unsigned int aCount[2];
-    unsigned char f_1C[64];
-};
+#include "D2Sha1Context.h"
 
 struct Unicode
 {
