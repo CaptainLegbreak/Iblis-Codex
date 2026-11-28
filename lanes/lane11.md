@@ -22,6 +22,12 @@ Lane 11's part of COORDINATOR "LANES 1 AND 11: NEW CHATS": (a) different_identif
 
 ### Claimed
 
+- Sat Nov 28 14:24 PST 2026: **lapsed claims taken (NO LANE IS EVER IDLE)**: Unknown_004DF4B0.cpp and SkillsEMon.cpp (D2Client) are mine for lane 2's plan rows. No lane branch committed in the last three hours touches either file, and the claims on them are older than two hours. Still live, so left alone:
+    - D2ClientFuncs.h and SoundHdr.cpp: lane2/fable-joins-2/-3.
+    - D2Client.h: lane 4's join-cunit-*, run-islands and others, lane2/fable-joins.
+    - View.cpp: lane 4 and lane12/decls-12, types-10.
+    - Wall2.cpp and inv.cpp: lane12/decls-12, types-10.
+
 - Sat Nov 28 12:17 PST 2026: **lane11/diffid-d2multi**: Unknown_0043C8A0.cpp, Unknown_00444020.cpp, Unknown_004450D0.cpp, Unknown_004456D0.cpp.
 
 - Sat Nov 28 12:05 PST 2026: **lane11/diffid-d2launch**: Unknown_0042E5D0.cpp, Unknown_004370B0.cpp, Unknown_0043B7A0.cpp.
