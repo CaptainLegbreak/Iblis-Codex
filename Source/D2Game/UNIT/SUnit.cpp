@@ -424,8 +424,6 @@ void __fastcall SUNIT_SpawnPresetUnit(D2GameStrc* pGame, D2ActiveRoomStrc* pRoom
 
 #define UNITFLAGEX_TELEPORTED       0x00010000
 
-struct D2AnimFrameTableStrc;
-
 
 void __stdcall STATLIST_RemoveAllStatsFromOverlay(D2UnitStrc* pUnit); // 0x00627410
 
@@ -437,13 +435,6 @@ void __fastcall MONSTER_ToggleSummonerFlag(D2UnitStrc* pUnit, int bSet, int bUpd
 D2ActiveRoomStrc* __stdcall DUNGEON_FindRoomBySubtileCoordinates(D2DrlgActStrc* pAct, int nX, int nY); // 0x00619DA0
 
 D2ActiveRoomStrc* __stdcall DUNGEON_StreamRoomAtCoords(D2DrlgActStrc* pAct, int nX, int nY); // 0x0061A140
-
-
-struct D2AnimFrameTableStrc
-{
-    char unk0x00[0x10];
-    unsigned char pFrameFlags[144];
-};
 
 
 // 0x00552D60
@@ -1205,7 +1196,7 @@ void __fastcall SUNIT_ScheduleAnimationEvents(D2GameStrc* pGame, D2UnitStrc* pUn
         return;
     }
 
-    D2AnimFrameTableStrc* pAnimData = (D2AnimFrameTableStrc*)pUnit->pAnimData;
+    D2AnimDataRecordStrc* pAnimData = pUnit->pAnimData;
     int nIndex = nFrameBonus >> 8;
     int nParam = 0;
     while (nAnimFrame + nAnimSpeed < nFrameCount)
@@ -1288,7 +1279,7 @@ void __fastcall SUNIT_RewindAnimationByPercentage(D2GameStrc* pGame, D2UnitStrc*
     }
 
     {
-        D2AnimDataRecordStrc* pAnimData = (D2AnimDataRecordStrc*)pUnit->pAnimData;
+        D2AnimDataRecordStrc* pAnimData = pUnit->pAnimData;
         int nIndex = nCalc - 1;
         int nAnimFrame = nCalc << 8;
         while (nAnimFrame + nAnimSpeed < nFrameCount)
@@ -1366,7 +1357,7 @@ void __fastcall SUNIT_RewindAnimationByFrames(D2GameStrc* pGame, D2UnitStrc* pUn
     }
 
     {
-        D2AnimDataRecordStrc* pAnimData = (D2AnimDataRecordStrc*)pUnit->pAnimData;
+        D2AnimDataRecordStrc* pAnimData = pUnit->pAnimData;
         int nIndex = nCalc - 1;
         int nAnimFrame = nCalc << 8;
         while (nAnimFrame + nAnimSpeed < nFrameCount)
@@ -1438,7 +1429,7 @@ void __fastcall D2GAME_SKILLS_RewindSkillEx(D2GameStrc* pGame, D2UnitStrc* pUnit
     }
 
     {
-        D2AnimDataRecordStrc* pAnimData = (D2AnimDataRecordStrc*)pUnit->pAnimData;
+        D2AnimDataRecordStrc* pAnimData = pUnit->pAnimData;
         int nIndex = nElapsedFrames - 1;
         int nAnimFrame = nElapsedFrames << 8;
         while (nAnimFrame + nAnimSpeed < nFrameCount)
