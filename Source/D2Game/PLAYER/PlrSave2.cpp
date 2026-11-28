@@ -1526,9 +1526,12 @@ int __fastcall PLRSAVE2_ReadStats(D2GameStrc* pGame, D2UnitStrc* pUnit, unsigned
 }
 
 // 0x0056A6F0
-void __fastcall PLRSAVE2_SetSkillIfLevelSet(Game* unused,D2UnitStrc* unit,int skill,D2SaveSkillLevelStrc level)
+void __fastcall PLRSAVE2_SetSkillIfLevelSet(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, D2SaveSkillLevelStrc level)
 {
-    if(level.value) D2GAME_SetSkills(unit,skill,level.value,REMOVE_SKILL);
+    if (level.value)
+    {
+        D2GAME_SetSkills(pUnit, nSkillId, level.value, REMOVE_SKILL);
+    }
 }
 
 // 0x0056A710
