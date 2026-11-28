@@ -36,13 +36,9 @@
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
 
-struct D2ClientListNodeStrc;
-
 struct D2StaticPathStrc;
 
 struct D2MapAIStrc;
-
-struct D2ClientListLinkStrc;
 
 struct D2PlayerDataStrc;
 
@@ -73,17 +69,6 @@ struct D2UnitStrc;
 struct D2ActiveRoomStrc;
 
 struct D2PresetUnitStrc;
-
-struct D2ClientListLinkStrc
-{
-    D2ClientListLinkStrc* pPrevLink;
-    D2ClientListNodeStrc* pNext;
-};
-
-struct D2ClientListNodeStrc : D2ClientListLinkStrc
-{
-    int nData;
-};
 
 struct D2ClientRecordStrc
 {
@@ -401,10 +386,6 @@ void __fastcall VIEW_SetPetEntryValue(void* pOwner, D2ClientRecordStrc* pRecord,
         ROSTERPETS_FindEntry(pRecord->nKey)->nValue = nValue;
     }
 }
-
-typedef void (__cdecl* LEVELEVENT_Fn)();
-
-extern LEVELEVENT_Fn gpfnLevelEvents[];                                                            // 0x007129D8
 
 unsigned int gdwLevelEventBits;                                                                    // 0x007A7458
 

@@ -92,8 +92,6 @@ struct D2TextBoxStrc
 };
 
 
-typedef int (__fastcall* AREASCANFN)(void* pArg, D2UnitStrc* pUnit);
-
 
 
 
@@ -132,8 +130,6 @@ int __fastcall SKILLDESC_AddSetPropText(D2UnitStrc* pItem, int nArg1, int nArg2,
 void __fastcall sub_00467430(D2RectStrc* pRect); // 0x00467430
 
 D2TextBoxStrc* __fastcall TEXT_CreateTextBox(const Unicode* wszText, int nMode); // 0x004A05E0
-
-void __fastcall SKILLS_ScanArea(D2UnitStrc* pUnit, int nX, int nY, int nRange, int nFlags, AREASCANFN pfCallback, void* pArg, int bCheckType); // 0x004C5C40
 
 int __fastcall SKILLS_ScanFindCallback(void* pArg, D2UnitStrc* pUnit); // 0x004C5E70
 

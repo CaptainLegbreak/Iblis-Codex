@@ -113,8 +113,6 @@ extern "C" const char gszEmptyAssertText; // 0x006CC837
 
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
-typedef void (__stdcall* SMSGHANDLER)(SMSGHANDLER_PARAMS* pMsg);
-
 
 struct D2UnitFlagsStrc
 {
@@ -168,22 +166,6 @@ extern "C" void* __cdecl memmove(void* pDst, const void* pSrc, unsigned int nSiz
 
 void __cdecl TEXT_ClearListFlags(); // 0x004A01E0
 
-
-int __stdcall SMsgRegisterCommand(void* hWnd, int nId, SMSGHANDLER pfnHandler); // 0x00420BF0
-
-int __stdcall SMsgRegisterKeyDown(void* hWnd, int nId, SMSGHANDLER pfnHandler); // 0x00420C10
-
-int __stdcall SMsgRegisterKeyUp(void* hWnd, int nId, SMSGHANDLER pfnHandler); // 0x00420C30
-
-int __stdcall SMsgRegisterMessage(void* hWnd, int nId, SMSGHANDLER pfnHandler); // 0x00420C50
-
-int __stdcall SMsgUnregisterCommand(void* hWnd, int nId, SMSGHANDLER pfnHandler); // 0x00420C70
-
-int __stdcall SMsgUnregisterKeyDown(void* hWnd, int nId, SMSGHANDLER pfnHandler); // 0x00420C90
-
-int __stdcall SMsgUnregisterKeyUp(void* hWnd, int nId, SMSGHANDLER pfnHandler); // 0x00420CB0
-
-int __stdcall SMsgUnregisterMessage(void* hWnd, int nId, SMSGHANDLER pfnHandler); // 0x00420CD0
 
 int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
 
@@ -248,9 +230,6 @@ void __cdecl GAME_SaveCharFile(); // 0x0045C520
 
 
 extern int gbGameServerReady; // 0x007A0618
-
-#pragma pack(push, 1)
-#pragma pack(pop)
 
 
 
@@ -389,12 +368,6 @@ struct D2SkillLevelEntryStrc
 };
 #pragma pack(pop)
 
-#pragma pack(push, 1)
-#pragma pack(pop)
-
-#pragma pack(push, 1)
-#pragma pack(pop)
-
 
 
 
@@ -409,9 +382,6 @@ extern "C" void __cdecl INV_ClearSkillPointsHighlight(); // 0x004AA8F0
 
 
 
-
-#pragma pack(push, 1)
-#pragma pack(pop)
 
 #pragma pack(push, 1)
 struct D2UnitStatPacketStrc
@@ -463,9 +433,6 @@ struct D2UnitStatPacket2Strc
 
 
 
-
-#pragma pack(push, 1)
-#pragma pack(pop)
 
 
 
@@ -533,9 +500,6 @@ extern "C" const char gszSCmdSourceFile[];
 
 int gnPacketRecordSize; // 0x007A5230
 
-#pragma pack(push, 1)
-#pragma pack(pop)
-
 
 extern "C" unsigned int __cdecl strlen(const char* szString);
 
@@ -554,15 +518,6 @@ struct D2GSPacketSrv5F
     unsigned char nHeader;
     int nPortalFlags;
 };
-#pragma pack(pop)
-
-#pragma pack(push, 1)
-#pragma pack(pop)
-
-#pragma pack(push, 1)
-#pragma pack(pop)
-
-#pragma pack(push, 1)
 #pragma pack(pop)
 
 
@@ -602,8 +557,6 @@ void __cdecl sub_00473CA0_Empty(); // 0x00473CA0
 
 
 
-typedef void (__fastcall* MissileInitFunc)(D2UnitStrc* pMissile, int nArg);
-
 D2UnitStrc* __fastcall MISSILE_CreateClientMissile(D2MissileStrc* pMissileParams); // 0x004CD540
 
 
@@ -622,9 +575,6 @@ int gnPopUpTextY; // 0x007A2D24
 int gnPopUpTextMode; // 0x007A2D28
 
 void __fastcall GAME_ShowLoadingMessage(int nError); // 0x0044E380
-
-#pragma pack(push, 1)
-#pragma pack(pop)
 
 extern "C" void __stdcall DUNGEON_SetClientIsInSight(void* pAct, int nLevelId, int nX, int nY, void* pRoom); // 0x0061A070
 
@@ -656,8 +606,6 @@ struct D2MonsterDataStrc;
 
 struct D2HotkeyStrc;
 
-struct D2HotkeyCommandStrc;
-
 struct D2ByteRecordStrc;
 
 struct D2PacketRecord6Strc;
@@ -685,13 +633,6 @@ enum D2C_CA2Constants
 
 
 
-
-struct D2HotkeyCommandStrc
-{
-    void (__cdecl* pfnCommand)();
-    int unk0x04;
-    int nModeFlag;
-};
 
 struct D2ByteRecordStrc
 {
@@ -786,8 +727,6 @@ extern int gbCursorVisible; // 0x007A6B08
 
 extern D2HotkeyStrc gtHotkeys_007A6F90[NUM_HOTKEYS]; // 0x007A6F90
 
-extern D2HotkeyCommandStrc gaHotkeyCommands[]; // 0x00712698
-
 extern int gnHotkeyMode; // 0x007A7418
 
 extern int gbChaosLightEvent; // 0x007A7460
@@ -821,9 +760,6 @@ extern "C"
 __declspec(noreturn)
 void __cdecl exit(int nCode); // 0x00681E09
 
-#pragma pack(push, 1)
-#pragma pack(pop)
-
 
 
 
@@ -841,9 +777,6 @@ struct D2ChatMessageStrc
 };
 
 
-
-#pragma pack(push, 1)
-#pragma pack(pop)
 
 extern D2DrlgActStrc* gpDrlgAct_007A0634; // 0x007A0634
 
@@ -893,9 +826,6 @@ void __fastcall PALSHIFT_LoadPalShift(int); // 0x00477170
 
 void __stdcall D2COMMON_10475_PostStatToStatList(D2UnitStrc*, D2StatListStrc*, int); // 0x00626E10
 
-
-#pragma pack(push, 1)
-#pragma pack(pop)
 
 void __fastcall AUTOMAP_RefreshItemStats(D2UnitStrc* pUnit);                                                            // 0x0045D3E0
 
@@ -970,8 +900,6 @@ struct D2MsgRecordChunkStrc;
 void __fastcall RECORD_RecordInputMessage(unsigned int uMessage, unsigned int wParam, int lParam); // 0x004514B0
 
 
-
-void __fastcall SCMD_RegisterMsgHandler(void* hWnd, int nType, int nId, SMSGHANDLER pfnHandler); // 0x00451C70
 
 
 struct D2MsgHandlerEntryStrc;
