@@ -9,11 +9,6 @@ extern "C" __declspec(noreturn) void __cdecl exit(int nCode);                   
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);                                // 0x00681EF0
 
 
-struct D2FindTileNodeStrc
-{
-    D2CmpTileBlockStrc* pTile;
-    D2FindTileNodeStrc* pNext;
-};
 
 
 
