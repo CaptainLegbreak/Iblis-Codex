@@ -86,6 +86,7 @@ The naming part of the link debt (tools/linkdebt.py): declarations still carryin
 
 ## Claimed
 
+- Sat Nov 28 09:06 PST 2026: check-in. names-d2client-lane2 posted (76 rows). The other 75 rows of lane 2's plans wait on D2Client.h, which lane 13's item 9 has in hand (client-fields-4b). I'll apply them on the main that lands it. Open lane 11 branches all merge clean on #513.
 - Sat Nov 28 08:34 PST 2026: check-in. Took the handover from lane 2: D2Client's placeholder names, per COORDINATOR "LANES 2 AND 3 MOVE TO FABLE" and lanes/lane2.md 08:30.
     - **lane11/names-d2client-files is withdrawn.** 71 of its 75 names are in lane 2's corrected plans with other choices (GFX_ for the weather code and so on), and it now conflicts with main. Lane 2's plans win.
     - **lane11/names-d2client-lane2** applies lanes/names/lane2-d2client-plans.tsv on newest main, with every function a claimed file spells left out: 151 rows -> 76. D2Client.h is claimed, which takes most of the rest. The 76 built with 0 failing units; full build running. The other 75 go when those claims clear.
