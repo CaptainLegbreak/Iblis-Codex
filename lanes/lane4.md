@@ -113,6 +113,7 @@ Scope: D2Client's 61 `Unknown_<VA>.cpp` files (Blizzard file names from `__FILE_
 
 ### No join (evidence against)
 
+- Unknown_004BC500.cpp (0x4BC500 OBJECTS_RollRandomNumber): only UNIT/Object.cpp calls it, it has no language-table copy and it sits right before Object.cpp's first function, but in one unit with Object.cpp its callers inline it and OBJECT_InitObject (0x4BC720) and 0x4BD900 change; the image calls it out of line from both, so it was not visible to Object.cpp's compile: an object of its own.
 - Unknown_004A9BD0.cpp (0x4B17A0, 0x4B1D70) sits inside UI/npcmenu.cpp's run but is not its object: 0x4B5C00 calls 0x4B1D70 and ignores the result; in one unit with npcmenu.cpp the compiler sees the body has no side effects and drops the call, the original keeps it.
 - Unknown_004B5810.cpp (0x4B5BC0): in npcmenu.cpp (at its address or at the end) the caller 0x4B18C0 swaps esi/edi.
 - Unknown_004BC1B0_004BE770.cpp: joined, 0x4BF430 keeps its constant in edx across the two calls where the original uses ebx (its own file header says so).
