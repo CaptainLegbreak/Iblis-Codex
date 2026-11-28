@@ -58460,12 +58460,12 @@
     {
      "va": "0x005DD220",
      "length": 15,
-     "name": "@AIUTIL_CheckAiControlFlag@8"
+     "name": "?AIUTIL_CheckAiControlFlag@@YIHPAUD2AiControlStrc@@G@Z"
     },
     {
      "va": "0x005DD230",
      "length": 27,
-     "name": "@AIUTIL_ToggleAiControlFlag@12"
+     "name": "?AIUTIL_ToggleAiControlFlag@@YIXPAUD2AiControlStrc@@GH@Z"
     },
     {
      "va": "0x005DD250",
