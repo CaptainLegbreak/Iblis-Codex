@@ -10,6 +10,8 @@
 #include "D2Win32SystemInfo.h"
 #include "D2Win32Find.h"
 #include "D2Win32Guid.h"
+#include "D2ExceptionPointers.h"
+#include "D2CrashSubmit.h"
 #include "FogApi.h"
 #include "StormApi.h"
 #include "StormApi2.h"
@@ -311,16 +313,6 @@ int __fastcall ERRORMANAGER_MoveDirectoryTree(const char* szPathA, const char* s
 
 struct D2ThreadContextStrc;
 
-struct D2CrashSubmitInfoStrc
-{
-    const char* szName;
-    const char* szLocale;
-    const char* szFrom;
-    unsigned int dwFlags;
-    const char* apszLines[16];
-    int nLines;
-};
-
 typedef void (__fastcall* D2CrashPrintFn)(void* pContext, const char* szText);
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* pAddend);              // 0x006CC208
@@ -373,8 +365,6 @@ struct AsyncDataLoadFileCallback;
 struct AsyncData;
 
 struct D2InspectorInfoStrc;
-
-struct D2CrashSubmitInfoStrc;
 
 typedef long (__stdcall* D2ExceptionFilterFn)(void* pExceptionPointers);
 
@@ -2072,8 +2062,6 @@ extern "C" const char gszRegisters[];                                           
 extern "C" const char gszThreads[];                                                                // 0x006CD140
 
 
-struct D2ExceptionPointersStrc { void* pRecord; D2ThreadContextStrc* pContext; };
-
 void __fastcall ERRORMANAGER_DumpModules(D2CrashPrintFn pfnPrint,void* pContext); // 0x00402EE0
 
 bool __fastcall ERRORMANAGER_WriteMiniDump(const char* szPath,const char* szComment,void* pExceptionPointers,unsigned long dwThreadId); // 0x00402820
@@ -2158,7 +2146,7 @@ unsigned long gdwRegValue; // 0x0074F0E0
 // 0x004082E0
 int __fastcall ERRORMANAGER_CrashHandler(D2CrashInputStrc* pInput)
 {
-    D2ThreadContextStrc* pThread = pInput->pException->pContext;
+    D2ThreadContextStrc* pThread = pInput->pException->pContextRecord;
     const long nBusy = InterlockedIncrement(&gnReportBusy);
     if (nBusy == 0)
     {

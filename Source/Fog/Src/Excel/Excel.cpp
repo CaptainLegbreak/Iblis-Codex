@@ -1,4 +1,5 @@
 #include "Fog.h"
+#include "D2Records.h"
 #include "FogApi.h"
 #include "StormApi.h"
 #include "StormApi2.h"
@@ -77,10 +78,6 @@ struct D2BinFileStrc
 #define PAD_CODE(dst) {(dst)[3]=' ';if(!small[0]){(dst)[0]=' ';(dst)[1]=' ';(dst)[2]=' ';}else{(dst)[0]=small[0];if(!small[1]){(dst)[1]=' ';(dst)[2]=' ';}else{(dst)[1]=small[1];if(!small[2]){(dst)[2]=' ';}else{(dst)[2]=small[2];if(small[3])(dst)[3]=small[3];}}}}
 
 #define PAD9(dst) {if(!small[0]){(dst)[0]=' ';(dst)[1]=' ';(dst)[2]=' ';(dst)[3]=' ';}else{(dst)[0]=small[0];if(!small[1]){(dst)[1]=' ';(dst)[2]=' ';(dst)[3]=' ';}else{(dst)[1]=small[1];if(!small[2]){(dst)[2]=' ';(dst)[3]=' ';}else{(dst)[2]=small[2];if(!small[3])(dst)[3]=' ';else (dst)[3]=small[3];}}}}
-
-struct D2BinFieldStrc;
-
-struct D2BinFieldStrc { const char* name; unsigned type; int length,offset; void* link; };
 
 static int __stdcall EXCEL_MapColumns(unsigned short* pOut, D2BinFileStrc* pList, D2BinFieldStrc* pEntries); // 0x006BCE20
 
@@ -183,26 +180,26 @@ static int __stdcall EXCEL_MapColumns(unsigned short* pOut, D2BinFileStrc* pList
     int nOut = 0;
 
     D2BinFieldStrc* pCheck = pEntries;
-    if (pCheck->type)
+    if (pCheck->nFieldType)
     {
         do
         {
-            if (pCheck->type == 5)
+            if (pCheck->nFieldType == 5)
             {
-                for (unsigned int i = 1; i < pCheck->length; ++i)
+                for (unsigned int i = 1; i < pCheck->nFieldLength; ++i)
                 {
                     ++pCheck;
-                    S_ASSERT(pCheck->type == 5, 0xC4);
+                    S_ASSERT(pCheck->nFieldType == 5, 0xC4);
                 }
             }
             ++pCheck;
-        } while (pCheck->type);
+        } while (pCheck->nFieldType);
     }
 
     SMemZero(aBuckets, sizeof(aBuckets));
 
     D2BinFieldStrc* pEntry = pEntries;
-    if (pEntry->type)
+    if (pEntry->nFieldType)
     {
         D2SNameNodeStrc* pCursor = aNodes;
         do
@@ -210,7 +207,7 @@ static int __stdcall EXCEL_MapColumns(unsigned short* pOut, D2BinFileStrc* pList
         S_ASSERT(nNodes < 0x118, 0xCC);
         ++nNodes;
         D2SNameNodeStrc* pNode = pCursor++;
-        const char* szName = pEntry->name;
+        const char* szName = pEntry->szFieldName;
         unsigned int nHash = EXCEL_HashName(szName);
         unsigned int nBucket = ((((nHash >> 8) ^ nHash) >> 16) ^ (nHash >> 8) ^ nHash) & 0xFF;
         pNode->nHash = nHash;
@@ -218,7 +215,7 @@ static int __stdcall EXCEL_MapColumns(unsigned short* pOut, D2BinFileStrc* pList
         pNode->pNext = aBuckets[nBucket];
         aBuckets[nBucket] = pNode;
             ++pEntry;
-        } while (pEntry->type);
+        } while (pEntry->nFieldType);
     }
 
     const char* szString = pList->pDataBuffer;
@@ -228,7 +225,7 @@ static int __stdcall EXCEL_MapColumns(unsigned short* pOut, D2BinFileStrc* pList
         unsigned int nBucket = ((((((nHash >> 8) ^ nHash) >> 8) ^ nHash) >> 8) ^ nHash) & 0xFF;
         for (D2SNameNodeStrc* pNode = aBuckets[nBucket]; pNode; pNode = pNode->pNext)
         {
-            if (pNode->nHash == nHash && !SStrCmpI(szString, pNode->pEntry->name, 0x7FFFFFFF))
+            if (pNode->nHash == nHash && !SStrCmpI(szString, pNode->pEntry->szFieldName, 0x7FFFFFFF))
             {
                 pNode->nHash = 0;
                 pOut[nOut++] = (unsigned short)(pNode->pEntry - pEntries);
@@ -339,7 +336,7 @@ void __stdcall FOG_ParseBinFields(D2BinFileStrc* bin,D2BinFieldStrc* fields,char
  int total=EXCEL_MapColumns(columns,bin,fields);
  int firstPass=0;
  for(int c=0;c<(int)bin->nColumns;++c) if(columns[c]!=0x7fff) {
-  switch(fields[columns[c]].type) {case 10:case 12:case 14:case 16:case 17:case 18:firstPass=1;break;}
+  switch(fields[columns[c]].nFieldType) {case 10:case 12:case 14:case 16:case 17:case 18:firstPass=1;break;}
  }
  char* originalOutput=output;
  char* input;
@@ -350,20 +347,20 @@ void __stdcall FOG_ParseBinFields(D2BinFileStrc* bin,D2BinFieldStrc* fields,char
    for(c=0;c<(int)bin->nColumns;++c) {
     if(columns[c]==0x7fff){SKIP_CELL();continue;}
     D2BinFieldStrc* field=&fields[columns[c]];
-    char* dst=output+field->offset;
-    switch(field->type) {
+    char* dst=output+field->nFieldOffset;
+    switch(field->nFieldType) {
     case 10:case 12:case 14: {
      READ_CODE(); PAD_CODE(code);
-     int index=FOG_AddLinkCode(*(void**)field->link,*(unsigned*)code);
-     switch(field->type) {
+     int index=FOG_AddLinkCode(*(void**)field->pLinker,*(unsigned*)code);
+     switch(field->nFieldType) {
       case 10:*(unsigned*)dst=*(unsigned*)code;break;
       case 12:D2_ASSERT(index<=255,0x156);*dst=code[0];break;
       case 14:D2_ASSERT(index<=65535,0x15a);*(unsigned short*)dst=*(unsigned short*)code;break;
      }break;
     }
-    case 16:{char* start=dst;char* end=dst+field->length-1;while(*input&&dst<end)*dst++=*input++;*dst=0;while(*input)++input;++input;FOG_10216_AddRecordToLinkingTable(*(D2TxtLinkStrc**)field->link,start);break;}
-    case 17:case 18:{char name[32];char* p=name;while(*input&&p<name+31)*p++=*input++;*p=0;while(*input)++input;++input;D2TxtLinkStrc* const tArg4 = *(D2TxtLinkStrc**)field->link;
-    int index=EXCEL_GetOrAddLinkIndex(tArg4,name);char* rec=output+field->offset;if(field->type==17)*(unsigned short*)rec=(unsigned short)index;else *(int*)rec=index;break;}
+    case 16:{char* start=dst;char* end=dst+field->nFieldLength-1;while(*input&&dst<end)*dst++=*input++;*dst=0;while(*input)++input;++input;FOG_10216_AddRecordToLinkingTable(*(D2TxtLinkStrc**)field->pLinker,start);break;}
+    case 17:case 18:{char name[32];char* p=name;while(*input&&p<name+31)*p++=*input++;*p=0;while(*input)++input;++input;D2TxtLinkStrc* const tArg4 = *(D2TxtLinkStrc**)field->pLinker;
+    int index=EXCEL_GetOrAddLinkIndex(tArg4,name);char* rec=output+field->nFieldOffset;if(field->nFieldType==17)*(unsigned short*)rec=(unsigned short)index;else *(int*)rec=index;break;}
     default:SKIP_CELL();break;
     }
    }
@@ -376,27 +373,27 @@ void __stdcall FOG_ParseBinFields(D2BinFileStrc* bin,D2BinFieldStrc* fields,char
    if(columns[c]==0x7fff){SKIP_CELL();continue;}
    char* start=input;
    D2BinFieldStrc* field=&fields[columns[c]];
-   int offset=field->offset;
-   char* dst=output+field->offset;
-   int length=field->length;
-   unsigned type=field->type;
+   int offset=field->nFieldOffset;
+   char* dst=output+field->nFieldOffset;
+   int length=field->nFieldLength;
+   unsigned type=field->nFieldType;
    char* end=dst+length;
    switch(type){
    case 1:case 7:{while(*input){if(dst>=end){while(*input)++input;break;}*dst++=*input++;}++input;*dst=0;break;}
    case 9:{READ_CODE();PAD9(dst);break;}
    case 10:case 12:case 14:case 16:case 17:case 18:SKIP_CELL();break;
-   case 11:case 13:case 15:{READ_CODE();PAD_CODE(code);int index=FOG_GetLinkIndexByCode(*(D2TxtLinkStrc**)field->link,*(unsigned*)code,1);switch(field->type){case 11:*(int*)dst=index;break;case 13:*dst=(char)index;break;case 15:*(unsigned short*)dst=(unsigned short)index;break;}break;}
-   case 19:case 20:case 21:{char* p=small;while(*input&&p<small+31)*p++=*input++;*p=0;while(*input)++input;++input;int index=FOG_GetLinkIndex(*(D2TxtLinkStrc**)field->link,small,1);switch(field->type){case 19:*(int*)dst=index;break;case 20:*(unsigned short*)dst=(unsigned short)index;break;case 21:*dst=(char)index;break;}break;}
+   case 11:case 13:case 15:{READ_CODE();PAD_CODE(code);int index=FOG_GetLinkIndexByCode(*(D2TxtLinkStrc**)field->pLinker,*(unsigned*)code,1);switch(field->nFieldType){case 11:*(int*)dst=index;break;case 13:*dst=(char)index;break;case 15:*(unsigned short*)dst=(unsigned short)index;break;}break;}
+   case 19:case 20:case 21:{char* p=small;while(*input&&p<small+31)*p++=*input++;*p=0;while(*input)++input;++input;int index=FOG_GetLinkIndex(*(D2TxtLinkStrc**)field->pLinker,small,1);switch(field->nFieldType){case 19:*(int*)dst=index;break;case 20:*(unsigned short*)dst=(unsigned short)index;break;case 21:*dst=(char)index;break;}break;}
    case 2:case 3:case 4:case 5:case 6:case 8:case 26:{if(*input=='-')++input;int value=0;while(*input)value=value*10+*input++-'0';if(*start=='-')value=-value;++input;switch(type){case 2:case 8:*(int*)dst=value;break;case 3:*(unsigned short*)dst=(unsigned short)value;break;case 4:case 6:*dst=(char)value;break;case 5:if(start+1!=input)*dst=(char)value;break;case 26:if(value)BITMANIP_SetBitState(dst,length);else BITMANIP_ClearBitState(dst,length);break;}break;}
-   case 22:{char callbackText[256];char* p=callbackText;while(*input){if(p>=callbackText+256){while(*input)++input;break;}*p++=*input++;}++input;*p=0;if(field->link)*(unsigned short*)dst=(unsigned short)((KeyCallback)field->link)(callbackText);break;}
-   case 23:case 24:case 25:{char callbackText[256];char* p=callbackText;while(*input){if(p>=callbackText+256){while(*input)++input;break;}*p++=*input++;}if(field->link)++input;else ++input;*p=0;if(field->link)((FieldCallback)field->link)(callbackText,output,offset,length,row,c);break;}
+   case 22:{char callbackText[256];char* p=callbackText;while(*input){if(p>=callbackText+256){while(*input)++input;break;}*p++=*input++;}++input;*p=0;if(field->pLinker)*(unsigned short*)dst=(unsigned short)((KeyCallback)field->pLinker)(callbackText);break;}
+   case 23:case 24:case 25:{char callbackText[256];char* p=callbackText;while(*input){if(p>=callbackText+256){while(*input)++input;break;}*p++=*input++;}if(field->pLinker)++input;else ++input;*p=0;if(field->pLinker)((FieldCallback)field->pLinker)(callbackText,output,offset,length,row,c);break;}
    // every field type is a listed case
    default:DEFAULT_UNREACHABLE;
    }
   }
   for(;c<total;++c){
-   D2BinFieldStrc* field=&fields[columns[c]];char* dst=output+field->offset;
-   switch(field->type){
+   D2BinFieldStrc* field=&fields[columns[c]];char* dst=output+field->nFieldOffset;
+   switch(field->nFieldType){
    case 1:*dst=0;break;
    case 2:*(int*)dst=0;break;
    case 3:*(unsigned short*)dst=0;break;
@@ -419,7 +416,7 @@ void __stdcall FOG_ParseBinFields(D2BinFileStrc* bin,D2BinFieldStrc* fields,char
    case 20:*(unsigned short*)dst=65535;break;
    case 21:*dst=-1;break;
    case 22:*(unsigned short*)dst=0;break;
-   case 23:case 24:case 25:if(field->link)((FieldCallback)field->link)(0,output,field->offset,field->length,row,c);break;
+   case 23:case 24:case 25:if(field->pLinker)((FieldCallback)field->pLinker)(0,output,field->nFieldOffset,field->nFieldLength,row,c);break;
    case 26:break;
    // every field type is a listed case
    default:DEFAULT_UNREACHABLE;
