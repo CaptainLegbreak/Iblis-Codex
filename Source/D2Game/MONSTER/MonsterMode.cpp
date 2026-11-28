@@ -254,7 +254,7 @@ int __fastcall MONSTERMODE_StartDead(D2GameStrc* pGame, D2ModeChangeStrc* pModeC
 
 void __fastcall MONSTERMODE_TryDropTreasure(D2GameStrc*, D2ModeChangeStrc*, int); // 0x005A6830
 
-void __fastcall sub_00547E50_RemoveMonster(void*, D2UnitStrc*); // 0x00547E50
+void __fastcall MONSTERREGION_RecordMonsterKill(D2MonsterRegionStrc** ppMonsterRegion, D2UnitStrc* pUnit); // 0x00547E50
 
 void __stdcall DUNGEON_SaveKilledUnitGUID(D2ActiveRoomStrc*, int); // 0x0061AFA0
 
@@ -1457,7 +1457,7 @@ int __fastcall MONSTERMODE_StartDeath(D2GameStrc* pGame, D2ModeChangeStrc* pMode
     SUNIT_SetCombatMode(pGame, pUnit, 0);
     MONSTERMODE_CleanupDeath(pModeChange->nDirection, pGame, pUnit);
     MONSTERMODE_TryDropTreasure(pGame, pModeChange, 0);
-    sub_00547E50_RemoveMonster(pGame->pMonReg, pUnit);
+    MONSTERREGION_RecordMonsterKill(pGame->pMonReg, pUnit);
     int nUnitId;
     if (!pUnit) nUnitId = -1;
     else nUnitId = pUnit->dwUnitId;
