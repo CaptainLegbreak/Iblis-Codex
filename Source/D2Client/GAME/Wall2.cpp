@@ -58,8 +58,6 @@ static int s_nPlayerY; // 0x007C8A10
 
 struct Tile;
 
-struct Path;
-
 struct Cell;
 
 struct TileRecord;
@@ -90,10 +88,6 @@ extern int __stdcall UNITS_GetClientCoordX(D2UnitStrc*); // 0x00620650
 extern int __stdcall UNITS_GetClientCoordY(D2UnitStrc*); // 0x006206B0
 
 extern void __stdcall DUNGEON_ClientTileDrawPositionToGameCoords(int,int,int*,int*); // 0x00643340
-
-extern int __stdcall PATH_GetXPosition(Path*); // 0x006488C0
-
-extern int __stdcall PATH_GetYPosition(Path*); // 0x00648900
 
 struct Cell36
 {
@@ -266,13 +260,13 @@ static inline int sub_004DCF70_Inside_inl(D2ViewGridStrc* context,int y,int x)
 static inline unsigned int UNIT_GetFlagC4_20(D2UnitStrc* unit)
 {
     if(!unit) return 0;
-    return (FIELD(unsigned int,unit,196)>>20)&1;
+    return (unit->dwFlags>>20)&1;
 }
 
 static inline unsigned int UNIT_GetFlagC8_7(D2UnitStrc* unit)
 {
     if(!unit) return 0;
-    return (FIELD(unsigned int,unit,200)>>7)&1;
+    return (unit->dwFlagEx>>7)&1;
 }
 
 // 0x004DCFA0
@@ -285,14 +279,14 @@ static void __cdecl WALL2_AddUnit(Cell* cell,D2ViewGridStrc* context,D2UnitStrc*
     node->pObject=unit;
     node->pNext=0;
     int x;
-    int type=FIELD(int,unit,0);
-    if(type==2 || (type>3 && type<=5)) x=FIELD(int,FIELD(Path*,unit,44),12);
-    else { Path* path=FIELD(Path*,unit,44); x=path ? PATH_GetXPosition(path) : 0; }
+    int type=unit->dwUnitType;
+    if(type==2 || (type>3 && type<=5)) x=unit->pStaticPath->nXPos;
+    else { D2DynamicPathStrc* path=unit->pDynamicPath; x=path ? PATH_GetXPosition(path) : 0; }
     node->nX=8*x;
     int y;
-    type=FIELD(int,unit,0);
-    if(type==2 || (type>3 && type<=5)) y=FIELD(int,FIELD(Path*,unit,44),16);
-    else { Path* path=FIELD(Path*,unit,44); y=path ? PATH_GetYPosition(path) : 0; }
+    type=unit->dwUnitType;
+    if(type==2 || (type>3 && type<=5)) y=unit->pStaticPath->nYPos;
+    else { D2DynamicPathStrc* path=unit->pDynamicPath; y=path ? PATH_GetYPosition(path) : 0; }
     node->nY=8*y;
     D2ViewNodeStrc* last=FIELD(D2ViewNodeStrc*,cell,24);
     if(!last) { FIELD(D2ViewNodeStrc*,cell,24)=node; return; }
@@ -507,14 +501,14 @@ static void __stdcall WALL2_AddSpecial(Cell* cell,D2ViewGridStrc* context,D2Unit
     node->pObject=unit;
     node->pNext=0;
     int x;
-    int type=FIELD(int,unit,0);
-    if(type==2 || (type>3 && type<=5)) x=FIELD(int,FIELD(D2DynamicPathStrc*,unit,44),12);
-    else { D2DynamicPathStrc* path=FIELD(D2DynamicPathStrc*,unit,44); x=path ? PATH_GetXPosition(path) : 0; }
+    int type=unit->dwUnitType;
+    if(type==2 || (type>3 && type<=5)) x=unit->pStaticPath->nXPos;
+    else { D2DynamicPathStrc* path=unit->pDynamicPath; x=path ? PATH_GetXPosition(path) : 0; }
     node->nX=8*x;
     int y;
-    type=FIELD(int,unit,0);
-    if(type==2 || (type>3 && type<=5)) y=FIELD(int,FIELD(D2DynamicPathStrc*,unit,44),16);
-    else { D2DynamicPathStrc* path=FIELD(D2DynamicPathStrc*,unit,44); y=path ? PATH_GetYPosition(path) : 0; }
+    type=unit->dwUnitType;
+    if(type==2 || (type>3 && type<=5)) y=unit->pStaticPath->nYPos;
+    else { D2DynamicPathStrc* path=unit->pDynamicPath; y=path ? PATH_GetYPosition(path) : 0; }
     node->nY=8*y;
     context->dwFlags|=gdwBitMasks[3];
     D2ViewNodeStrc* last=FIELD(D2ViewNodeStrc*,cell,16);
@@ -537,14 +531,14 @@ static void __stdcall WALL2_AddOverlay(Cell* cell,D2ViewGridStrc* context,D2Unit
     node->pObject=unit;
     node->pNext=0;
     int x;
-    int type=FIELD(int,unit,0);
-    if(type==2 || (type>3 && type<=5)) x=FIELD(int,FIELD(Path*,unit,44),12);
-    else { Path* path=FIELD(Path*,unit,44); x=path ? PATH_GetXPosition(path) : 0; }
+    int type=unit->dwUnitType;
+    if(type==2 || (type>3 && type<=5)) x=unit->pStaticPath->nXPos;
+    else { D2DynamicPathStrc* path=unit->pDynamicPath; x=path ? PATH_GetXPosition(path) : 0; }
     node->nX=8*x;
     int y;
-    type=FIELD(int,unit,0);
-    if(type==2 || (type>3 && type<=5)) y=FIELD(int,FIELD(Path*,unit,44),16);
-    else { Path* path=FIELD(Path*,unit,44); y=path ? PATH_GetYPosition(path) : 0; }
+    type=unit->dwUnitType;
+    if(type==2 || (type>3 && type<=5)) y=unit->pStaticPath->nYPos;
+    else { D2DynamicPathStrc* path=unit->pDynamicPath; y=path ? PATH_GetYPosition(path) : 0; }
     node->nY=8*y;
     context->dwFlags|=gdwBitMasks[3];
     D2ViewNodeStrc* last=FIELD(D2ViewNodeStrc*,cell,16);
@@ -614,7 +608,7 @@ int __stdcall WALL2_VisitRoom(D2ActiveRoomStrc* room,D2WallRoomArgStrc* pArg)
         WALL2_AddFloor(cell,room,context,tile);
     }
     if(pArg->nValue) return 1;
-    for(D2UnitStrc* unit=DUNGEON_GetFirstUnitInRoom(room);unit;unit=FIELD(D2UnitStrc*,unit,232))
+    for(D2UnitStrc* unit=DUNGEON_GetFirstUnitInRoom(room);unit;unit=unit->ptRoomNext)
     {
         int x=UNITS_GetClientCoordX(unit);
         int y=UNITS_GetClientCoordY(unit);
