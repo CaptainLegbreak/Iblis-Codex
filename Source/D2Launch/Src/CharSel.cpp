@@ -83,9 +83,9 @@ void __fastcall CHARSEL_JoinSelectedWithDifficulty(SMSGHANDLER_PARAMS* pMsg, int
 
 void __fastcall sub_004FC660_SetValue(D2WinControlStrc* pControl, int nValue); // 0x004FC660
 
-D2WinControlStrc* gpControl_007795E0;                                                                       // 0x007795E0
+extern D2WinControlStrc* gpControl_007795E0; // 0x007795E0
 
-D2WinControlStrc* gpControl_007795E4;                                                                       // 0x007795E4
+extern D2WinControlStrc* gpControl_007795E4; // 0x007795E4
 
 D2LaunchSlotStrc** gppSlots;                                                                       // 0x00779988
 

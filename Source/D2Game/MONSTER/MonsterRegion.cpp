@@ -193,7 +193,7 @@ int __fastcall MONSTERUNIQUE_CheckMonTypeFlag(D2UnitStrc* pUnit, int nFlag); // 
 
 extern "C" const char gszQuestsSourceFile[]; // 0x006E0BE4
 
-int gbQuestDebug; // 0x008846DC
+extern int gbQuestDebug; // 0x008846DC
 
 extern const D2UnkPlrMsgStrc gaUnitModeMessages[]; // 0x007319E8
 

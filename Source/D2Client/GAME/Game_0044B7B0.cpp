@@ -66,9 +66,9 @@ extern int gnSavedScreenWidth; // 0x00711474
 
 extern void (__fastcall* gpfnMcpMotdCallback)(void* pArg); // 0x00799308
 
-int gaStateStack[4]; // 0x007A0424
+extern int gaStateStack[4]; // 0x007A0424
 
-int gnStateStackCount; // 0x007A044C
+extern int gnStateStackCount; // 0x007A044C
 
 
 
@@ -78,7 +78,7 @@ extern int gbRightButtonDown; // 0x007A0654
 
 extern int gbClickHandled; // 0x007A0658
 
-int gbRightClickConsumed;                                                                                     // 0x007A0670
+extern int gbRightClickConsumed; // 0x007A0670
 
 extern int gbCinematicExit; // 0x007A0674
 
@@ -92,15 +92,15 @@ extern D2McpCallbackFn gpfnMcpPacket08Callback; // 0x007992F8
 
 extern D2McpCallbackFn gpfnMcpPacket09Callback; // 0x007992FC
 
-D2ConfigStrc* gpClientConfig; // 0x007A0438
+extern D2ConfigStrc* gpClientConfig; // 0x007A0438
 
-int gbRunKeyHeld; // 0x007A065C
+extern int gbRunKeyHeld; // 0x007A065C
 
-int gbAlwaysRun; // 0x007A0660
+extern int gbAlwaysRun; // 0x007A0660
 
 extern int gbStandStillHeld; // 0x007A0664
 
-int gbLeftClickRepeating; // 0x007A066C
+extern int gbLeftClickRepeating; // 0x007A066C
 
 struct D2AutomapRecordStrc;
 
@@ -205,7 +205,7 @@ extern unsigned long gdwLastPingTick;                                           
 
 extern int gnFramesPerSecond;                                                                              // 0x007A04A8
 
-int gdwFpsWindowStart;                                                                                     // 0x007A04B8
+extern int gdwFpsWindowStart; // 0x007A04B8
 
 extern unsigned long gdwDelayEnd;                                                                  // 0x007A04BC
 
@@ -213,7 +213,7 @@ extern int gnInteractDeadline;                                                  
 
 extern int gbExpansion;                                                                              // 0x007A04F4
 
-int gbLadder;                                                                                     // 0x007A04F8
+extern int gbLadder; // 0x007A04F8
 
 extern int gnSkillDelayUntil; // 0x007A04FC
 
@@ -223,7 +223,7 @@ extern int gdwGameStartTick;                                                    
 
 extern int gbEndScreenDismissed;                                                                              // 0x007A0608
 
-unsigned char gnClientDifficulty;                                                                        // 0x007A060C
+extern unsigned char gnClientDifficulty; // 0x007A060C
 
 extern int gbLeavingGame;                                                                              // 0x007A0620
 
