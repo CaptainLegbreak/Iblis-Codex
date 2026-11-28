@@ -979,14 +979,14 @@ D2UnitStrc* __fastcall D2GAME_SpawnNormalMonster(D2UnkMonCreateStrc* pCreate)
                 --nSteps;
             }
             const int nNext=nRadius+3;
-            *(int volatile*)&nRadius=nNext; // volatile only keeps nRadius (and nSpawnY below) in memory, as the original does
+            *(int volatile*)&nRadius=nNext; // volatile only keeps nRadius in memory, as the original does
             if(nStepX && nStepY && nFlags){if(nNext>nMaxRadius)break;}else{if(nNext>nMaxRadius)break;}
         }while(1);
     }
     if(!nSpawnX || !nSpawnY) return 0;
     if(nFlags&1) return (D2UnitStrc*)1;
     int nAllocFlags=1;if(nFlags&0x20)nAllocFlags=3;
-    D2UnitStrc* pMonster=SUNIT_AllocUnitData(1,pCreate->nMonsterId,nSpawnX,*(int volatile*)&nSpawnY,pCreate->pGame,pRoom,nAllocFlags,pCreate->nAnimMode,pCreate->nUnitGUID);
+    D2UnitStrc* pMonster=SUNIT_AllocUnitData(1,pCreate->nMonsterId,nSpawnX,nSpawnY,pCreate->pGame,pRoom,nAllocFlags,pCreate->nAnimMode,pCreate->nUnitGUID);
     if(pMonster)
     {
         int bNeverCount=nFlags&8;
