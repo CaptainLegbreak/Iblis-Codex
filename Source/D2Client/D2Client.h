@@ -52,7 +52,6 @@ struct D2StatStrc;
 struct D2StoredUnitRecordStrc;
 struct D2TextHeaderStrc;
 struct D2LvlWarpTxt;
-struct D2TileRectStrc;
 struct D2TokRecord;
 struct D2UIVarRecordStrc;
 struct D2UnitFindDataStrc;
@@ -1248,6 +1247,7 @@ struct D2ClientSkillArgsStrc
     int nArg1;
     int nArg2;
     int nSkillLevel;
+    int unk0x14[2];
 };
 
 struct D2ClientTabStrc

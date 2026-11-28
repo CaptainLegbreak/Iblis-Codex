@@ -217,8 +217,6 @@ extern void* gpWardenBuffer; // 0x007BC988
 
 extern unsigned int gnWardenBufferSize; // 0x007BC98C
 
-typedef unsigned long DWORD;
-
 extern "C" int __cdecl sprintf(char* szDest, const char* szFormat, ...); // 0x006823FD
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(); // 0x006CC260
@@ -799,8 +797,6 @@ extern int gnBaseWindAngleMin; // 0x007A89DC
 extern int gbWeatherSplash; // 0x007A8A14
 
 
-
-typedef int (__stdcall* D2CelDrawRetFn)(D2GfxDataStrc*, int, int, unsigned int, int, unsigned char*);
 
 static int gbLightningEnabled; // 0x007A8A08
 

@@ -22,14 +22,6 @@
 
 struct Unicode;
 
-struct D2DialogTimerStrc
-{
-    unsigned int dwTick;
-    char unk0x04[0x50];
-    unsigned int nVersion;
-    char unk0x58[8];
-    void (__cdecl* pfnCallback)();
-};
 
 extern "C" const char gszEmptyAssertText;                                                                   // 0x006CC837
 
@@ -101,7 +93,6 @@ static int gnInvMouseY;                                                         
 
 static int gbRedraw;                                                                               // 0x007C0280
 
-static D2DialogTimerStrc* gpTimer_007C0E54;                                                                 // 0x007C0E54
 
 
 struct D2RosterPetStrc;
