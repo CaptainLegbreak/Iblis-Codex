@@ -63623,7 +63623,7 @@
     {
      "va": "0x0061AD10",
      "length": 25,
-     "name": "?DUNGEON_GetTombStoneTileCoords@@YGXPAURoom@@PAPAUCoord@@PAH@Z"
+     "name": "?DUNGEON_GetTombStoneTileCoords@@YGXPAUD2ActiveRoomStrc@@PAPAUD2CoordStrc@@PAH@Z"
     },
     {
      "va": "0x0061AD30",
