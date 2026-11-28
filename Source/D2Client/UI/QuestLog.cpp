@@ -88,10 +88,10 @@ void __fastcall CUNIT_ForEachMonster(UNITFN pfnCallback); // 0x00464990
 
 extern "C" void __cdecl GAME_ConfigureEnvironmentOrDefer(); // 0x0044C820
 
-void __cdecl INV_ChainCinematic(); // 0x00483340
+extern "C" void __cdecl INV_ChainCinematic(); // 0x00483340
 
 
-void __cdecl INV_StopCinematic(); // 0x00483300
+extern "C" void __cdecl INV_StopCinematic(); // 0x00483300
 
 
 
