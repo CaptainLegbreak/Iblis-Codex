@@ -23,7 +23,7 @@ extern "C" const char gszEmptyAssertText; // 0x006CC837
 
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
-int __fastcall ITEM_QueryCacheAddress(D2SoundsTxt* pEntry); // 0x004DF630
+int __fastcall SOUNDINST_ReadWaveFormat(D2SoundsTxt* pEntry); // 0x004DF630
 
 
 int __stdcall INV_FreeCacheEntries(unsigned int nFree, int bTwoPasses, int bCheckAge); // 0x004824A0
@@ -129,7 +129,7 @@ static void SOUNDHDR_FinishCacheLoad(D2SoundsTxt* pEntry)
 // build: symbol ?FOG_AsyncDataGetBufferSize@* 0x0040AA40
     pEntry->nSize = FOG_AsyncDataGetBufferSize(pEntry->pAsync);
     pEntry->nState = 2;
-    ITEM_QueryCacheAddress(pEntry);
+    SOUNDINST_ReadWaveFormat(pEntry);
     gnCacheLoading -= 1;
 }
 
@@ -675,7 +675,7 @@ void __fastcall SOUNDHDR_LoadCacheEntry(int nIndex, int bDirect, int nArg)
         gdwCacheUsed += pEntry->nSize;
         SOUNDHDR_TouchCacheEntry(nIndex);
         pEntry->nState = 2;
-        ITEM_QueryCacheAddress(pEntry);
+        SOUNDINST_ReadWaveFormat(pEntry);
         return;
     }
 
