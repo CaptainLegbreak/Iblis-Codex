@@ -5089,7 +5089,7 @@ int __stdcall sub_004435D0_IsPrintableChar(void* unused1,void* unused2,const Cha
 }
 
 // 0x00443600
-int __stdcall CHATDLG_IsPrintableChar(int nA, int nB, const char* pChar)
+int __stdcall CHATDLG_IsPrintableChar(D2WinControlStrc* pControl, int nArg, const char* pChar)
 {
     const char nChar = *pChar;
     if (nChar >= 0x20 && nChar < 0x80)
