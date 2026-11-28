@@ -32,6 +32,7 @@
 #include "D2CMPApi.h"
 #include "StormApi2.h"
 #include "D2WinApi2.h"
+#include "D2ClientOverlay.h"
 
 #define OFFSET(T, M) ((unsigned int)&(((T*)0)->M))
 
@@ -60,8 +61,6 @@ struct PlayerListHead;
 struct D2UnitTargetStrc;
 
 struct D2SkillsTxt;
-
-struct D2UnitOverlayStrc;
 
 struct D2OverlayTxt;
 
@@ -1033,25 +1032,6 @@ const Unicode* __fastcall UI_GetLevelName(int nLevelId); // 0x00453E70
 void __fastcall ARCHIVE_FreeClientCellFile(void* pCel); // 0x00478A00
 
 
-
-struct D2UnitOverlayStrc
-{
-    int nType;
-    int nOverlay;
-    int nUnk0x08;
-    int f_C;
-    int unk0x10[2];
-    int nFrame;
-    int nFrames;
-    int nOffsetX;
-    int nOffsetY;
-    int unk0x28[3];
-    int bFront;
-    int unk0x38;
-    int nUnk0x3C;
-    char unk0x40[0x64];
-    D2UnitOverlayStrc* pNext;
-};
 
 struct D2AutomapPairStrc
 {
@@ -4156,7 +4136,7 @@ void __fastcall AUTOMAP_RemoveUnitOverlay(D2UnitStrc* pUnit, int nArg, int nValu
             return;
         }
         const int nType = pOverlay->nType;
-        if ((nType == 4 || nType == 9) && (pOverlay->nUnk0x08 == nValue || pOverlay->f_C == nValue))
+        if ((nType == 4 || nType == 9) && (pOverlay->nCurrent == nValue || pOverlay->nNextOverlay == nValue))
         {
             GFX_RemoveStateOverlay(pUnit, pOverlay);
             return;

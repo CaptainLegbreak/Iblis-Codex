@@ -18,6 +18,7 @@
 #include "StormApi.h"
 #include "D2CommonApi2.h"
 #include "D2GfxApi.h"
+#include "D2ClientHireling.h"
 
 struct Unicode;
 
@@ -107,16 +108,8 @@ struct D2RosterPetStrc;
 
 struct D2Packet81ArgsStrc;
 
-struct D2HirelingInfoStrc;
 
 
-struct D2HirelingInfoStrc
-{
-    unsigned short f_0;
-    unsigned short unk0x02;
-    int nSeed;
-    int unk0x08[2];
-};
 
 
 
@@ -233,7 +226,7 @@ void __fastcall ROSTERPETS_AssignMercEntry(int nKey, int nArg, int nType, int nV
     {
         D2HirelingInfoStrc tInfo;
         tInfo.nSeed = pArgs->nArg0C;
-        tInfo.f_0 = (unsigned short)pArgs->nArg10;
+        tInfo.wNameId = (unsigned short)pArgs->nArg10;
         D2UnitStrc* pUnit = CUNIT_FindClientUnit(nKey, 1);
         if (pUnit)
         {

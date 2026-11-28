@@ -33,6 +33,7 @@
 #include "D2WinApi2.h"
 #include "D2BNClientApi.h"
 #include "D2DDrawApi.h"
+#include "D2ClientHireling.h"
 
 struct D2PoolSystemStrc;
 extern "C" const char gszEmptyAssertText;                                                                   // 0x006CC837
@@ -195,14 +196,6 @@ struct D2MonsterDataLocalStrc
     D2MonsterInfo16Strc tInfo;
 };
 
-struct D2HirelingInfoStrc
-{
-    unsigned short wValue;
-    char unk0x02[2];
-    unsigned int dwValue;
-    int unk0x08;
-    int unk0x0C;
-};
 
 
 
@@ -3023,8 +3016,8 @@ D2UnitStrc* __fastcall CUNIT_AddClientMonster(D2UnitSpawnStrc* pSpawn, void* pAr
         if (pEntry)
         {
             D2HirelingInfoStrc tInfo;
-            tInfo.dwValue = pEntry->dwValue;
-            tInfo.wValue = pEntry->wValue;
+            tInfo.nSeed = pEntry->dwValue;
+            tInfo.wNameId = pEntry->wValue;
             MONSTER_InitHireling(pMonster, &tInfo);
         }
     }

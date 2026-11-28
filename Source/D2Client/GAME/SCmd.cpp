@@ -29,6 +29,7 @@
 #include "D2CommonApi2.h"
 #include "D2GfxApi.h"
 #include "D2CommonApi3.h"
+#include "D2ClientOverlay.h"
 
 struct D2ActiveRoomStrc;
 
@@ -658,8 +659,6 @@ struct D2StaticPathStrc;
 
 struct D2MonsterDataStrc;
 
-struct D2UnitOverlayStrc;
-
 struct D2HotkeyStrc;
 
 struct D2HotkeyCommandStrc;
@@ -687,15 +686,6 @@ enum D2C_CA2Constants
     NUM_HOTKEYS = 114,
     NUM_HOTKEY_COMMANDS = 0x39,
     GRID_SIZE = 48,
-};
-
-struct D2UnitOverlayStrc
-{
-    int nType;
-    int nId;
-    int nValue;
-    char unk0x0C[0x98];
-    D2UnitOverlayStrc* pNext;
 };
 
 
@@ -3478,10 +3468,10 @@ void __fastcall SCMD_SetGfxNodeValue(D2UnitStrc* pUnit, int nId, int nValue)
 
     for (D2UnitOverlayStrc* pNode = pGfxData->pOverlays; pNode; pNode = pNode->pNext)
     {
-        if (pNode->nId == nId)
+        if (pNode->nOverlay == nId)
         {
             D2_ASSERT(pNode->nType == 1, 517);
-            pNode->nValue = nValue;
+            pNode->nCurrent = nValue;
         }
     }
 }
