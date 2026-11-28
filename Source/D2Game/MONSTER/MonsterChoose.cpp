@@ -178,13 +178,6 @@ int __fastcall MONSTERCHOOSE_GetPresetMonsterId(D2GameStrc* pGame, D2MonsterRegi
     return nMonsterId;
 }
 
-struct D2SeedOwnerStrc;
-
-struct D2SeedOwnerStrc
-{
-    char unk0x00[0x6C];
-    D2SeedStrc pSeed;
-};
 
 extern void* gpDiamondMonsterFormation; // 0x007415F0
 
@@ -197,9 +190,9 @@ static inline unsigned int SEED_RollRandomNumber(D2SeedStrc* pSeed)
 }
 
 // 0x005BDFF0
-void* __fastcall MONSTERCHOOSE_RollFormation(D2SeedOwnerStrc* pOwner)
+void* __fastcall MONSTERCHOOSE_RollFormation(D2ActiveRoomStrc* pRoom)
 {
-    D2SeedStrc* pSeed = pOwner ? &pOwner->pSeed : 0;
+    D2SeedStrc* pSeed = pRoom ? &pRoom->pSeed : 0;
     SEED_RollRandomNumber(pSeed);
     return gpDiamondMonsterFormation;
 }
