@@ -33,6 +33,7 @@
 #include "StormApi2.h"
 #include "D2WinApi2.h"
 #include "D2ClientOverlay.h"
+#include "D2ClientPacketTable.h"
 
 #define OFFSET(T, M) ((unsigned int)&(((T*)0)->M))
 
@@ -100,7 +101,6 @@ struct D2DrlgCoordsStrc;
 
 struct D2PacketListStrc;
 
-struct D2PacketTableEntryStrc;
 
 struct D2MonStats2Txt;
 
@@ -1133,14 +1133,6 @@ enum D2C_F06UiConstants
 };
 
 
-typedef void (__fastcall* D2PacketHandlerFn)(void* pArg, unsigned char* pPacket);
-
-struct D2PacketTableEntryStrc
-{
-    void* pfnHandler;
-    int nSize;
-    D2PacketHandlerFn f_8;
-};
 
 
 
@@ -1180,7 +1172,7 @@ void __stdcall STATLIST_MergeStatLists(D2UnitStrc* pTarget, D2UnitStrc* pUnit, i
 
 
 
-D2PacketListStrc* __fastcall CUNIT_GetPacketList(void* pArg); // 0x00464770
+D2PacketListStrc* __fastcall CUNIT_GetPacketList(D2UnitStrc* pUnit); // 0x00464770
 
 
 
@@ -1207,7 +1199,6 @@ extern int gnPanelSlideOffsetX; // 0x007A5214
 
 extern int gnPacketRecordSize; // 0x007A5230
 
-extern D2PacketTableEntryStrc gaPacketTable[]; // 0x007114D0
 
 
 
@@ -3977,9 +3968,9 @@ void __fastcall AUTOMAP_RefreshItemStats(D2UnitStrc* pUnit)
 }
 
 // 0x0045FA40
-void __fastcall AUTOMAP_ProcessUnitPacketBuffer(void* pArg)
+void __fastcall AUTOMAP_ProcessUnitPacketBuffer(D2UnitStrc* pUnit)
 {
-    D2PacketListStrc* pBuffer = CUNIT_GetPacketList(pArg);
+    D2PacketListStrc* pBuffer = CUNIT_GetPacketList(pUnit);
     if (!pBuffer)
     {
         return;
@@ -4000,8 +3991,8 @@ void __fastcall AUTOMAP_ProcessUnitPacketBuffer(void* pArg)
         {
             D2_ASSERT((unsigned short)nSize == pEntry->nSize, 0x1534);
         }
-        D2_ASSERT(pEntry->f_8, 0x1536);
-        pEntry->f_8(pArg, pPacket);
+        D2_ASSERT(pEntry->pfnUnitHandler, 0x1536);
+        pEntry->pfnUnitHandler(pUnit, pPacket);
     }
     if (pBuffer->nCount)
     {
