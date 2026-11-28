@@ -246,9 +246,9 @@ extern unsigned int (__stdcall* gpfnGrTexMinAddress_0087EB24)(int nTmu); // 0x00
 
 extern unsigned int (__stdcall* gpfnGrTexMaxAddress_0087EB44)(int nTmu); // 0x0087EB44
 
-unsigned int gadwTmuMinAddress[2]; // 0x0087EAA4
+unsigned int gadwTmuMinAddress[3]; // 0x0087EAA4
 
-unsigned int gadwTmuMaxAddress[2]; // 0x0087EAE4
+unsigned int gadwTmuMaxAddress[3]; // 0x0087EAE4
 
 extern int gnGlideTmuCount; // 0x0087EFB4
 
