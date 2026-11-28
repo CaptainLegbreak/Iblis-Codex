@@ -1,5 +1,17 @@
 # Lane 11
 
+## 2026-11-28 restart
+
+Lane 11's part of COORDINATOR "LANES 1 AND 11: NEW CHATS": (a) different_identifier in D2Client, one folder per branch, most-referenced first; (b) D2Client's placeholder function names; (c) different_identifier in D2Launch and D2Multi. The handover just below (13:58 PT) lists what the previous chat left open.
+
+### Ready
+
+### Claimed
+
+### Status
+
+- Sat Nov 28 10:17 PST 2026: restart. Setup: the existing clone and Game.exe. Starting (a) from linkdebt on newest main.
+
 The naming part of the link debt (tools/linkdebt.py): declarations still carrying a placeholder name where the definition has a real one (different_identifier), and generated gData_<VA> definitions whose declarations have the real name (placeholder). One module, or a few small ones, per branch, largest first. Based on lane10/short-data until it is on main.
 
 ## Ready
