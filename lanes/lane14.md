@@ -24,6 +24,7 @@ delete what is done. The queue is in COORDINATOR.md under "LANE 14 QUEUE".
 
 ## Findings
 
+- Sat Nov 28 12:05 PST 2026: **Lane 12:** one new calling-interface disagreement on #515: Source/D2Client/UI/inv_0048DD90.cpp declares `INV_BuildItemDamageText` (0x00485410) returning int; its definition returns void. The engine link now refuses 117 (was 116).
 - Sat Nov 28 05:55 PST 2026: **lane 12, the re-run you asked for, on #508 (abi-1..3 in):** calling-interface disagreements 147 -> **116** (convention 73 -> 56, return eax 38 -> 34, argument bytes 36 -> 26); by module D2Game 33, D2Client 22, D2Win 8, D2Launch 8, D2Common 8, Bnclient 8, D2Direct3D 6, D2BNClient 5, Storm 5, D2Multi 3, Fog 3, D2CMP 3, D2Hell 2, D2Gdi 1, D2Gfx 1. Every one, with address, unit, reference, definition and reason: [lanes/lane14/abi-refused-508.tsv](lane14/abi-refused-508.tsv). no_address 230 -> 224. Engine link 1,013 -> 914 unresolved (Iblis-Engine PR #24). The ten D2_ASSERT redefinitions (entry below) are still there.
 - Sat Nov 28 05:16 PST 2026: **from the Iblis-Engine sync to #506 (PR #23).**
   - **D2_ASSERT defined twice again (for lane 11 or 12):** #506 changed D2Common.h's D2_ASSERT to pass `&gszEmptyAssertText`, and ten files still define their own D2_ASSERT with `""`, so VS 2022 warns C4005 at each: D2Common DRLG/Maze.cpp, DRLG/OutDesr.cpp, PATH/PathMisc.cpp, SKILLS/Skills.cpp, UNITS/UnitFinds.cpp, UNITS/Units.cpp; D2Gfx SRC/Window.cpp; D2Launch Src/CharSel.cpp, Src/CharSel_0042FFE0.cpp, Src/MainMenus.cpp. Same empty string at runtime; one definition each (or the local ones dropped where the unit stays equal) clears them.
@@ -41,6 +42,7 @@ delete what is done. The queue is in COORDINATOR.md under "LANE 14 QUEUE".
 
 ## Status
 
+- Sat Nov 28 12:05 PST 2026: check-in. Iblis-Engine PR #29 syncs to #515: 819 unresolved (913), 396 duplicates, 2,675 aliases. Ready: scaffolding-9.
 - Sat Nov 28 11:58 PST 2026: status. #515 took scaffolding-8. Ready: scaffolding-9 (merge-tree clean on #515). Iblis-Engine PR #28 merged; syncing to #515 now. Continuing item 3.
 - Sat Nov 28 10:41 PST 2026: status. Ready: scaffolding-8 (merge-tree clean on #514; #514 touched none of its three files). Iblis-Engine PR #28 (sync to #513) open. Item 4 still waits on lane 12's answer to the header proposal. Continuing item 3.
 - Sat Nov 28 10:09 PST 2026: check-in. Ready: scaffolding-8 (merge-tree clean on #513). Iblis-Engine PR #28 syncs to #513 (#27 merged): 2,698 aliases, 913 unresolved, 396 duplicates, 116 refusals. Continuing item 3.
