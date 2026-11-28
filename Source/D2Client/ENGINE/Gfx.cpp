@@ -310,7 +310,8 @@ void* __fastcall GFX_LoadUnitGfxNode(D2UnitStrc*, int, int); // 0x0046FA80
 unsigned char* __fastcall PALSHIFT_GetPalShift(D2UnitStrc*); // 0x00477530
 int __cdecl VIEW_IsAcceleratedRenderMode(); // 0x00477750
 int __fastcall GFXUTIL_GetCofLayerOverrideTransLvl(void*, int); // 0x004DB050
-unsigned char* __fastcall GFXUTIL_GetLayerOrder(void*, int, int); // 0x004DB110
+struct D2CellBlockStrc;
+unsigned char* __fastcall GFXUTIL_GetLayerOrder(D2CellBlockStrc* pBlock, int nX, int nY); // 0x004DB110
 int __fastcall GFXUTIL_GetCofLayerNewTransLvl(void*, int); // 0x004DB140
 int __fastcall GFXUTIL_GetCompTransparency(D2UnitStrc*, int, int*, int); // 0x004DB360
 unsigned char* __fastcall GFXUTIL_GetBodyLocItemShift(D2UnitStrc*, int, unsigned char*); // 0x004DB570

@@ -547,7 +547,7 @@ void __fastcall VIEW_UpdatePetLife(int nUnitId, int nLifePercent, unsigned short
 
 
 
-extern "C" void __cdecl INV_ToggleWeaponSwitch(); // 0x0048A700
+void __cdecl INV_ToggleWeaponSwitch(); // 0x0048A700
 
 
 

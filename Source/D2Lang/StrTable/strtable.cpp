@@ -16,7 +16,7 @@ struct D2LanguageInfoStrc;
 
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
-D2ArchiveHandleStrc* __fastcall ARCHIVE_LoadMPQFile(const char* szFileName, void* hFile, void* pfShowMessage, int nPriority); // 0x00517332
+D2ArchiveHandleStrc* __fastcall ARCHIVE_LoadMPQFile(const char* szName, const char* szModule, int (__stdcall* pfShowMessage)(), int nPriority); // 0x00517332
 
 extern "C" const char gszExpansionMpq[]; // 0x006CD3A0
 
