@@ -12,6 +12,7 @@
 #include "D2CommonApi.h"
 #include "D2CommonApi2.h"
 #include "D2GfxApi.h"
+#include "D2ClientView.h"
 
 
 extern int gnPanelSlideMode; // 0x007A5210
@@ -286,19 +287,6 @@ struct D2ClientUnitPointStrc
 };
 
 void __stdcall DUNGEON_GetAdjacentRoomsListFromRoom(D2ActiveRoomStrc* pRoom, D2ActiveRoomStrc*** pppRoomList, unsigned int* pnNumRooms); // 0x00619790
-
-struct D2ViewStrc
-{
-    unsigned int dwFlags;
-    tagRECT tRect;
-    unsigned char unk_14[0x10];
-    int nPosX;
-    int nPosY;
-    void* pLerpData;
-    void* pLerpTable;
-    void* pLerpRows;
-    unsigned int dwDrawFlags;
-};
 
 // 0x0045B0B0
 void __fastcall VIEW_DrawRoomUnitBoxes(D2ActiveRoomStrc* pRoom)

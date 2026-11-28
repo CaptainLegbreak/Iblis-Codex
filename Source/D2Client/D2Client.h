@@ -1674,27 +1674,6 @@ struct D2HoverCoordStrc
     int nValue;
 };
 
-struct D2ItemPacket9CStrc
-{
-    unsigned char nHeader;
-    unsigned char nAction;
-    unsigned char nSize;
-    unsigned char nCategory;
-    int dwUnitId;
-    unsigned char pData[1];
-};
-
-struct D2ItemPacket9DStrc
-{
-    unsigned char nHeader;
-    unsigned char nAction;
-    unsigned char nSize;
-    unsigned char nCategory;
-    int dwUnitId;
-    unsigned char unk0x08[5];
-    unsigned char pData[1];
-};
-
 struct D2LaunchAddressStrc
 {
     int nData0;
@@ -2015,37 +1994,6 @@ struct D2UnitSndPlayerStrc
     int nDeathSound;
     int anEventSounds[8];
     int nFootstep;
-};
-
-struct D2WallCellStrc
-{
-    char unk0x00[0x8];
-    int nX;
-    int nY;
-    char unk0x10[0x14];
-};
-
-struct D2WallCtxStrc
-{
-    char unk0x00[0x4];
-    int nLeft;
-    int nTop;
-    int nRight;
-    int nBottom;
-    char unk0x14[0x10];
-    int nX;
-    int nY;
-    char unk0x2C[0xC];
-    int nUnk0x38;
-    char unk0x3C[0xEA60];
-    int nUnk0xEA9C;
-    int nOriginX;
-    int nOriginY;
-    D2WallCellStrc* pCells;
-    int nCellCount;
-    unsigned int nSize;
-    int nWidth;
-    int nHeight;
 };
 
 #pragma pack(push, 1)
