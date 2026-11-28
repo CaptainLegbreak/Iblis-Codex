@@ -71,15 +71,10 @@ void __fastcall PLRINTRO_MaskNpcIntroFlag(D2GameStrc* pGame, D2UnitStrc* pPlayer
     BITMANIP_ClearBitState(pPlayerIntro->pNpcIntroFlags->pBuffer, PLRINTRO_GetNpcIndex(nNpcId));
 }
 
-struct Pair00572520 { unsigned int dwFirst; unsigned int dwSecond; };
-
-struct Mid00572520 { Pair00572520* pPair; };
-
-struct Obj00572520 { Mid00572520* pMid; };
-
 // 0x00572520
-extern "C" __declspec(dllexport) void __fastcall PLRINTRO_CopyQuestIntroFlagsToBuffer(Obj00572520* pObj, Pair00572520* pOut) {
-    *pOut = *pObj->pMid->pPair;
+void __fastcall PLRINTRO_CopyQuestIntroFlagsToBuffer(D2PlrIntroStrc* pPlayerIntro, unsigned char* pBuffer)
+{
+    memcpy(pBuffer, pPlayerIntro->pQuestIntroFlags->pBuffer, 8);
 }
 
 // 0x00572530
