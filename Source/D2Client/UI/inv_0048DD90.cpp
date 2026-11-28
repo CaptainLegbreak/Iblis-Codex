@@ -554,7 +554,7 @@ extern D2CelFileStrc* gpCelNpcInv; // 0x007BCE88
 
 extern int gbBuySellPressed; // 0x007BCEA0
 
-D2InventoryGridInfoStrc gtHirelingInvGrid; // 0x007BCBC0
+extern D2InventoryGridInfoStrc gtHirelingInvGrid; // 0x007BCBC0
 
 static void __stdcall INV_AppendEtherealSocketed(D2UnitStrc* pItem, Unicode* pText)
 {

@@ -1509,7 +1509,7 @@ void __fastcall SCMD_HandleSystemPacket(unsigned char* pPacket, int nLength); //
 
 void __fastcall SCMD_ProcessPackets(unsigned char* pPacket, int nLength); // 0x0045F7B0
 
-void* gpMcpConnection; // 0x00798FB4
+extern void* gpMcpConnection; // 0x00798FB4
 
 extern const char* gaszLaunchModeNames[7]; // 0x0070EE70
 
@@ -1745,7 +1745,7 @@ extern unsigned char gabChunkBuffer[]; // 0x00799318
 
 extern "C" __declspec(dllimport) int __stdcall SetEvent(void* hEvent);                                      // 0x006CC130
 
-int gaStateStack[4]; // 0x007A0424
+extern int gaStateStack[4]; // 0x007A0424
 
 extern int gnStateStackCount; // 0x007A044C
 

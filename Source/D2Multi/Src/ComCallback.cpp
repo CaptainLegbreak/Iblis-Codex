@@ -221,13 +221,13 @@ extern "C" __declspec(dllimport) unsigned int __stdcall GetTempFileNameA(const c
 
 void __fastcall COMCALLBACK_SplitName(const char* szName, char* szTitle, char* szOut); // 0x00447560
 
-D2WinControlStrc* gpProgressText; // 0x00779978
+extern D2WinControlStrc* gpProgressText; // 0x00779978
 
-D2WinControlStrc* gpProgressBar; // 0x0077997C
+extern D2WinControlStrc* gpProgressBar; // 0x0077997C
 
 D2WinControlStrc* gpCharSelectText; // 0x00779DD4
 
-int gbFlag_00779DD8; // 0x00779DD8
+extern int gbFlag_00779DD8; // 0x00779DD8
 
 int gnCounter; // 0x00779DDC
 
