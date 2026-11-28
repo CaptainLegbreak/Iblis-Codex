@@ -181,7 +181,7 @@ struct D2DDSurfaceVtbl
     void* SetClipper; // 0x70
     void* SetColorKey; // 0x74
     void* SetOverlayPosition; // 0x78
-    void* SetPalette; // 0x7C
+    long (__stdcall* SetPalette)(D2DDSurfaceStrc* pThis, void* pPalette); // 0x7C
     long (__stdcall* Unlock)(D2DDSurfaceStrc* pThis, void* pRect); // 0x80
     void* UpdateOverlay; // 0x84
     void* UpdateOverlayDisplay; // 0x88

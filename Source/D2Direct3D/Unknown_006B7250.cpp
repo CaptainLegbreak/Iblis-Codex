@@ -11,12 +11,10 @@
 #define D2_MIN(a, b) ((a) < (b) ? (a) : (b))
 
 struct D2Unknown006B7250Strc;
-struct D2SurfaceStrc;
 struct D2Device006B77B0Strc;
 struct D2Direct3DDevice006B7F70Strc;
 struct D2Unknown006B7250VtblStrc;
 struct D2RectStrc;
-struct D2SurfaceVtableStrc;
 struct D2DeviceVtbl006B77B0Strc;
 struct D2D3DRect006B7F70Strc;
 struct D2Direct3DDeviceVtbl006B7F70Strc;
@@ -64,10 +62,6 @@ void __fastcall D3DCORE_LogDDrawError(const char* szWhere, int hResult); // 0x00
 int __fastcall D3DCORE_CreateMemoryTexture(D2DDSurfaceStrc** ppSurface, D2D3DTextureStrc** ppTexture, int nWidth, int nHeight); // 0x006B3730
 int __fastcall sub_006B58A0_CreateGlyphTexture(void** ppGlyphA, D2D3DTextureStrc** ppGlyphB, int nWidth, int nHeight); // 0x006B58A0
 void __fastcall D3DCORE_CopySurface(void* pGlyphA, D2DDSurfaceStrc* pSurface, int nHeight); // 0x006B38A0
-
-struct D2SurfaceVtableStrc { void* unk[31]; int (__stdcall *SetPalette)(D2SurfaceStrc*, void*); };
-
-struct D2SurfaceStrc { D2SurfaceVtableStrc* vtable; };
 
 void __fastcall D3DCORE_LogDDrawError(const char* szWhere, int hResult); // 0x006B20E0
 
@@ -235,17 +229,17 @@ void __cdecl sub_006B72A0_CreateFontTextures()
 
 unsigned long gdwFontTextColor = 0xFFFFFF; // 0x0074C0CC
 
-D2SurfaceStrc* gaSurfaces_00971150[96]; // 0x00971150
+D2DDSurfaceStrc* gaSurfaces_00971150[96]; // 0x00971150
 
 // 0x006B74F0
 void __fastcall sub_006B74F0_SetPalette(void* pPalette)
 {
  if (!pPalette) return;
- D2SurfaceStrc** p = gaSurfaces_00971150;
+ D2DDSurfaceStrc** p = gaSurfaces_00971150;
  do {
-  D2SurfaceStrc* s = *p;
+  D2DDSurfaceStrc* s = *p;
   if (s) {
-   int result = s->vtable->SetPalette(s, pPalette);
+   int result = s->lpVtbl->SetPalette(s, pPalette);
    if (result) { D3DCORE_LogDDrawError("SetPalette (debug font surface)", result); return; }
   }
   ++p;
