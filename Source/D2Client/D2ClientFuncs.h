@@ -45,7 +45,7 @@ struct D2ItemStatCostTxt;
 struct D2GSPacketSrv47;
 struct D2GSPacketSrv48;
 struct D2PacketRecord13Strc;
-struct D2PacketRecord6Strc;
+struct D2GSPacketSrv5D;
 struct D2GSPacketSrv8A;
 struct D2GSPacketSrv58;
 struct D2GSPacketSrv3F;
@@ -617,7 +617,7 @@ void __cdecl QUESTLOG_FreeQuestCels(); // 0x004A2550
 void __cdecl QUESTLOG_FreeQuestPanel(); // 0x004A2600
 void __cdecl QUESTLOG_ResetQuestButton(); // 0x004A28D0
 void __cdecl QUESTLOG_DrawQuestButton(); // 0x004A2A80
-void __fastcall TEXT_HandleQuestEvent(int nArg, D2PacketRecord6Strc* pPacket); // 0x004A2CB0
+void __fastcall TEXT_HandleQuestEvent(int nArg, D2GSPacketSrv5D* pPacket); // 0x004A2CB0
 void __cdecl TEXT_ClearQuestFlags(); // 0x004A3020
 void __cdecl QUESTLOG_ResetQuestPages(); // 0x004A3050
 void __cdecl QUESTLOG_LoadDurielCofsOnce(); // 0x004A30A0

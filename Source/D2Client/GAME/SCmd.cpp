@@ -2517,9 +2517,9 @@ void __fastcall SCMD_HandlePlayerLeft(const D2GSPacketSrv5C* pPacket)
 }
 
 // 0x0045E540
-void __fastcall SCMD_HandleQuestEvent(const D2PacketRecord6Strc* pPacket)
+void __fastcall SCMD_HandleQuestEvent(const D2GSPacketSrv5D* pPacket)
 {
-    D2PacketRecord6Strc tPacket = *pPacket;
+    D2GSPacketSrv5D tPacket = *pPacket;
     TEXT_HandleQuestEvent(1, &tPacket);
 }
 
