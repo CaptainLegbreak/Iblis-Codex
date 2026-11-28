@@ -465,13 +465,13 @@ void __cdecl sub_004776E0_SetModeValuesOne(); // 0x004776E0
 
 void __cdecl D2GFX_DisableFixedAspectRatio(); // 0x004F5280
 
-void __cdecl INV_SetRenderModeGlide(); // 0x004776F0
+extern "C" void __cdecl INV_SetRenderModeGlide(); // 0x004776F0
 
-void __cdecl INV_SetRenderModeOpenGL(); // 0x00477700
+extern "C" void __cdecl INV_SetRenderModeOpenGL(); // 0x00477700
 
-void __cdecl INV_SetRenderModeDirect3D(); // 0x00477710
+extern "C" void __cdecl INV_SetRenderModeDirect3D(); // 0x00477710
 
-void __cdecl INV_SetRenderModeRave(); // 0x00477720
+extern "C" void __cdecl INV_SetRenderModeRave(); // 0x00477720
 
 void __fastcall VIEW_SetGamma(int nGamma); // 0x004776C0
 
@@ -1155,7 +1155,7 @@ int __cdecl FOG_CreateNewPoolSystem(D2PoolSystemStrc** ppPoolSystem, const char*
 
 
 
-void __fastcall GAME_DrawGameView(void* pArg);                                                                   // 0x0044C990
+void __fastcall GAME_DrawGameView(int bNoCursor); // 0x0044C990
 
 
 

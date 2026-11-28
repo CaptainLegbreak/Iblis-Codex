@@ -128,9 +128,9 @@ extern "C" void __fastcall sub_00480420_ValidatePath(D2UnitStrc* unit);
 
 extern "C" int __stdcall sub_00639DF0_CheckState(D2UnitStrc* unit, int state);
 
-extern "C" void __fastcall SKILLDESC_CreateBlazeMissile(D2UnitStrc* unit); // 0x004E3AB0
+void __fastcall SKILLDESC_CreateBlazeMissile(D2UnitStrc* pUnit); // 0x004E3AB0
 
-extern "C" int __fastcall SKILLSMON_UpdateSpiderLay(D2UnitStrc* unit); // 0x004E2D40
+D2UnitStrc* __fastcall SKILLSMON_UpdateSpiderLay(D2UnitStrc* pUnit); // 0x004E2D40
 
 extern "C" unsigned int __cdecl sub_0044DB10_GetFrame();
 

@@ -174,7 +174,7 @@ u8 __stdcall ITEMS_GetBodyLocation(D2UnitStrc*); // 0x00627D40
 u8 __stdcall ITEMS_GetComponent(D2UnitStrc*); // 0x00628660
 
 
-s32 __stdcall ITEMS_GetColor(D2UnitStrc*, D2UnitStrc*, u8*, s32); // 0x0062C100
+unsigned char* __stdcall ITEMS_GetColor(D2UnitStrc* pPlayer, D2UnitStrc* pItem, unsigned char* pColor, int nTransType); // 0x0062C100
 
 ItemRecord* __stdcall sub_006335F0_ItemRecord(s32); // 0x006335F0
 
