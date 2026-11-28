@@ -51442,6 +51442,11 @@
      "va": "0x0059F570",
      "length": 15,
      "name": "?ACT2Q4_IsJerhynPalaceActivated@@YIHPAUD2GameStrc@@@Z"
+    },
+    {
+     "va": "0x0059F580",
+     "length": 668,
+     "name": "?ACT2Q4_GetAndUpdatePalaceNpcState@@YIXPAUD2GameStrc@@PAUD2UnitStrc@@PAH2@Z"
     }
    ]
   },
@@ -51674,11 +51679,6 @@
    "file": "Source/D2Game/Unknown_0059F440.cpp",
    "rank": 0,
    "functions": [
-    {
-     "va": "0x0059F580",
-     "length": 668,
-     "name": "?ACT2Q4_GetAndUpdatePalaceNpcState@@YIXPAUD2GameStrc@@PAUD2UnitStrc@@PAH2@Z"
-    },
     {
      "va": "0x0059F820",
      "length": 23,

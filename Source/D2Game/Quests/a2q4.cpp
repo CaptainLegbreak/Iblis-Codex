@@ -1255,3 +1255,122 @@ void __fastcall ACT2Q4_Callback03_ChangedLevel(D2QuestDataStrc* pQuestData, D2Qu
     }
 }
 
+int __fastcall SUNIT_TeleportUnit(D2GameStrc* pGame, D2UnitStrc* pUnit, D2ActiveRoomStrc* pInputRoom, int nX, int nY, int bSkipCollisionSearch, int bSyncOtherPlayersOnly); // 0x00554EA0
+bool __fastcall ACT2Q6_IsJerhynTalkDone(D2GameStrc* pGame); // 0x0059D7C0
+unsigned char __fastcall ACT2Q6_IsAwaitingJerhynTalk(D2GameStrc* pGame); // 0x0059D7E0
+
+// 0x0059F580
+void __fastcall ACT2Q4_GetAndUpdatePalaceNpcState(D2GameStrc* pGame, D2UnitStrc* pUnit, int* pContinueAi, int* pIdle)
+{
+    D2QuestDataStrc* pQuestData11 = QUESTS_GetQuestData(pGame, 11);
+    if (!pQuestData11 || !pQuestData11->bNotIntro)
+    {
+        *pContinueAi = 1;
+        *pIdle = 0;
+        return;
+    }
+
+    D2Act2Quest4Strc* pQuestDataEx = (D2Act2Quest4Strc*)pQuestData11->pQuestDataEx;
+    if (!pQuestDataEx->bJerhynPalaceInitialized)
+    {
+        *pContinueAi = 1;
+        *pIdle = 0;
+        return;
+    }
+
+    if (QUESTS_GetGlobalState(pGame, 12, 13) || QUESTS_GetGlobalState(pGame, 14, 13) || ACT2Q6_IsJerhynTalkDone(pGame))
+    {
+        *pContinueAi = 1;
+        *pIdle = 0;
+        return;
+    }
+
+    if (pQuestDataEx->bJerhynInPalace)
+    {
+        *pContinueAi = 1;
+        *pIdle = 0;
+        return;
+    }
+
+    {
+        if (ACT2Q6_IsAwaitingJerhynTalk(pGame))
+        {
+            pQuestDataEx->unk0x12[0] = 1;
+        }
+
+        if (pQuestDataEx->unk0x12[0] == 1)
+        {
+            if (!pQuestDataEx->unk0x12[1] || pQuestDataEx->bJerhynTeleportedToPalace)
+            {
+                pQuestDataEx->bPlayerCloseToHaremBlocker = 0;
+                pQuestDataEx->nPlayerCloseToHaremBlockerGUID = 0;
+                SUNIT_IterateUnitsOfType(pQuestData11->pGame, 0, 0, ACT2Q4_UnitIterate_CheckDistanceToHaremBlocker);
+
+                if (pQuestDataEx->bPlayerCloseToHaremBlocker)
+                {
+                    AITACTICS_WalkToTargetCoordinates(pGame, pUnit, pQuestDataEx->pHaremBlockerCoords.nX, pQuestDataEx->pHaremBlockerCoords.nY);
+                    pQuestDataEx->unk0x12[1] = 1;
+                    pQuestDataEx->unk0x12[0] = 0;
+                    *pContinueAi = 0;
+                    *pIdle = 0;
+                    return;
+                }
+
+                *pContinueAi = 0;
+                *pIdle = 1;
+                return;
+            }
+
+            *pContinueAi = 0;
+            *pIdle = 1;
+
+            if (pQuestDataEx->bHaremBlockerInitialized != 1)
+            {
+                return;
+            }
+
+            if ((unsigned int)AIUTIL_GetDistanceToCoordinates(pUnit, pQuestDataEx->pHaremBlockerCoords.nX, pQuestDataEx->pHaremBlockerCoords.nY) <= 2)
+            {
+                D2UnitStrc* pHaremBlocker = SUNIT_GetServerUnit(pGame, 2, pQuestDataEx->nHaremBlockerGUID);
+                if (!pHaremBlocker)
+                {
+                    *pContinueAi = 0;
+                    *pIdle = 1;
+                    return;
+                }
+
+                D2CoordStrc pCoord;
+                UNITS_GetCoords(pHaremBlocker, &pCoord);
+                pCoord.nX += 4;
+                D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pHaremBlocker);
+                if (!COLLISION_GetFreeCoordinates(pRoom, &pCoord, 1, 0x3C01, 0) && !COLLISION_GetFreeCoordinates(pRoom, &pCoord, 2, 0x3C01, 0) && !COLLISION_GetFreeCoordinates(pRoom, &pCoord, 3, 0x3C01, 0))
+                {
+                    *pContinueAi = 0;
+                    *pIdle = 1;
+                    return;
+                }
+
+                if (!SUNIT_TeleportUnit(pGame, pUnit, pRoom, pCoord.nX, pCoord.nY, 0, 0))
+                {
+                    *pContinueAi = 0;
+                    *pIdle = 1;
+                    return;
+                }
+
+                pQuestDataEx->bJerhynTeleportedToPalace = 1;
+                pQuestDataEx->bJerhynInPalace = 1;
+                return;
+            }
+
+            pQuestDataEx->bGuardSteppedAside = 1;
+            pQuestDataEx->bGuardAtPost = 0;
+            AITACTICS_WalkToTargetCoordinates(pGame, pUnit, pQuestDataEx->pHaremBlockerCoords.nX, pQuestDataEx->pHaremBlockerCoords.nY);
+            *pIdle = 0;
+            return;
+        }
+    }
+
+    *pContinueAi = 1;
+    *pIdle = 0;
+}
+
