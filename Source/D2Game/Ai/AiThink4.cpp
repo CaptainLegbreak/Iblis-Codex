@@ -360,7 +360,7 @@ extern "C" const int gnDesertTurretIndices[64]; // 0x006E33E0
 
 extern "C" const D2CoordStrc gaDesertTurretOffsets[8]; // 0x006E33A0
 
-extern "C" void __stdcall PATH_SetTargetPos(Obj00648AD0* pObj, unsigned short wA, unsigned short wB); // 0x00648AD0
+void __stdcall PATH_SetTargetPos(D2DynamicPathStrc* pDynamicPath, unsigned short nX, unsigned short nY); // 0x00648AD0
 
 
 int __fastcall PLAYERPETS_GetTotalPetCount(D2UnitStrc*); // 0x00574F40
@@ -855,7 +855,7 @@ int __fastcall AITACTICS_RunToTargetCoordinatesDeleteAiEvent(D2GameStrc*, D2Unit
 
 void __fastcall AITHINK_CountNearbyPets(D2GameStrc*, D2UnitStrc*, D2UnitStrc*, void*); // 0x005E3900
 
-void __stdcall INVENTORY_GetDirectionDelta(unsigned char, unsigned int*, unsigned int*); // 0x0063E7E0
+void __stdcall INVENTORY_GetDirectionDelta(unsigned char, int*, int*); // 0x0063E7E0
 
 int __fastcall AITACTICS_RunCloseToTargetUnit(D2GameStrc*, D2UnitStrc*, D2UnitStrc*, unsigned char); // 0x005DF680
 
@@ -1356,7 +1356,7 @@ void __fastcall AITHINK_Fn094_DesertTurret(D2GameStrc* pGame, D2UnitStrc* pUnit,
         && MONSTERSPAWN_CheckSkillPlacement(pGame, pUnit, pMonStatsTxt->nSkill[0], pTarget, CLIENTS_GetUnitX(pTarget), CLIENTS_GetUnitY(pTarget)))
     {
         AITACTICS_UseSkill(pGame, pUnit, pMonStatsTxt->nSkillMode[0], pMonStatsTxt->nSkill[0], 0, nX, nY);
-        PATH_SetTargetPos((Obj00648AD0*)pUnit->pDynamicPath, nX, nY);
+        PATH_SetTargetPos(pUnit->pDynamicPath, nX, nY);
 
         ++pAiControl->dwAiParam[1];
 
@@ -2849,7 +2849,7 @@ int __fastcall AITHINK_PetMove(D2GameStrc* pGame, D2UnitStrc* pPlayer, D2UnitStr
         for (int i=0;i<8;++i)
         {
             int nDeltaX, nDeltaY;
-            INVENTORY_GetDirectionDelta(gnPetMoveDirections[nDirection],(unsigned int*)&nDeltaX,(unsigned int*)&nDeltaY);
+            INVENTORY_GetDirectionDelta(gnPetMoveDirections[nDirection],&nDeltaX,&nDeltaY);
             const int nX=nOwnerX+8*nDeltaX;
             const int nY=nOwnerY+8*nDeltaY;
             if (sub_0061B130_GetCoordList(UNITS_GetRoom(pPlayer),nX,nY)==pCoords)
@@ -3038,8 +3038,8 @@ int __fastcall D2GAME_AI_PetMove(D2GameStrc* pGame, D2UnitStrc* pOwner, D2UnitSt
             nDirection = INVENTORY_GetEightWayDirection(nDirection);
             int nCollision = D2Common_10095(UNITS_GetRoom(pOwner), CLIENTS_GetUnitX(pOwner), CLIENTS_GetUnitY(pOwner));
             for (int i = 0; i < 8; ++i) {
-                unsigned int nOffsetX;
-                unsigned int nOffsetY;
+                int nOffsetX;
+                int nOffsetY;
                 INVENTORY_GetDirectionDelta(gnPetDirections[nDirection], &nOffsetX, &nOffsetY);
                 nTargetX = nLastX + 8 * nOffsetX;
                 nTargetY = nLastY + 8 * nOffsetY;
@@ -9093,7 +9093,7 @@ D2UnitStrc* __fastcall AIBAAL_GetTarget(D2GameStrc* pGame, D2UnitStrc* pUnit, in
     return pTarget;
 }
 
-int __fastcall AITHINK_RollDiabloAction(D2AiControlStrc*, D2UnitStrc*, D2UnitStrc*, int, int, D2AiCmdStrc*); // 0x005E8810
+int __fastcall AITHINK_RollDiabloAction(D2AiControlStrc*, D2UnitStrc*, D2UnitStrc*, unsigned int, int, D2AiCmdStrc*); // 0x005E8810
 
 inline D2SkillsTxt* GetSkill(int nId) {
     if (nId >= 0 && nId < sgptDataTables->nSkillsTxtRecordCount) return &sgptDataTables->pSkillsTxt[nId];
