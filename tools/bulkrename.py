@@ -163,7 +163,7 @@ def claimed_patterns(board, lane, active=None):
             if sec:
                 body.append(line)
         # a Claimed section kept as a running log: only its lines that say what is claimed
-        said = [l for l in body if re.search(r"\bclaim", l, re.I)]
+        said = [l for l in body if re.search(r"\bclaim", l, re.I)] if len(body) > 12 else []
         for line in (said or body):
             if True:
                 for p in PATHISH.findall(line):
@@ -291,10 +291,22 @@ def main():
         for o, rx in tok.items():
             if rx.search(t):
                 touch[o].add(f)
+    in_header = {o for o in pairs if any(f.lower().endswith((".h", ".hpp", ".inl")) for f, _ in decl.get(o, ()))}
     for o in list(pairs):
-        cl = sorted(set(filter(None, (claimed(f) for f in touch[o]))))
-        if cl:
-            left["a file it touches is claimed (%s)" % ", ".join(cl)].append((refs_of[o], "", o, pairs[o][0]))
+        cf = sorted(f for f in touch[o] if claimed(f))
+        if not cf:
+            continue
+        cl = ", ".join(sorted(set(claimed(f) for f in cf)))
+        if o in in_header:
+            # a header's name: every file that uses it goes with it, so one claimed file holds the pair
+            left["declared in a header, a file using it is claimed (%s)" % cl].append((refs_of[o], "", o, pairs[o][0]))
+            del pairs[o]
+            continue
+        # declared in .cpp files only: each file is renamed on its own; the claimed ones are left
+        touch[o] -= set(cf)
+        left["in files other lanes claim (%s): %s" % (cl, ", ".join(os.path.basename(f) for f in cf[:4]))].append(
+            (0, "", o, pairs[o][0]))
+        if not touch[o]:
             del pairs[o]
 
     print("%s: %d pairs to rename (%d refs); left: %d refs" % (mod, len(pairs), sum(refs_of[o] for o in pairs),

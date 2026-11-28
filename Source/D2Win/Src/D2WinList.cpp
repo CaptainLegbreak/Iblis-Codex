@@ -198,7 +198,7 @@ void __stdcall LIST_LoadPentspinCellfile()
     sghPentagram = ARCHIVE_LoadCellFile(szFile, 0);
 }
 
-int __stdcall sub_004F6480(D2GfxDataStrc* pContext, int nX, int nY, int nGamma, int nDrawMode, int nPalette); // 0x004F6480
+void __stdcall TEXTURE_CelDraw(D2GfxDataStrc* pData, int nXPos, int nYPos, unsigned int dwGamma, int eDrawMode, unsigned char* pPalette); // 0x004F6480
 void __fastcall D2Win_10117_DrawText(const Unicode* wszText, int nX, int nY, int nColor, int bCentered); // 0x00502320
 
 // 0x00507160
@@ -247,8 +247,8 @@ int __fastcall LIST_Draw(D2WinControlStrc* pControl)
             const int nOffsetX = (pList->controlHeader.nWidth - pList->nWidestEntry) >> 2;
             const int nImageX1 = pList->controlHeader.nImageX + nOffsetX - 25;
             const int nImageX2 = pList->controlHeader.nImageX - nOffsetX + pList->controlHeader.nWidth - 25;
-            sub_004F6480(&tContext, nImageX1, nImageY, -1, 5, 0);
-            sub_004F6480(&tContext, nImageX2, nImageY, -1, 5, 0);
+            TEXTURE_CelDraw(&tContext, nImageX1, nImageY, -1, 5, 0);
+            TEXTURE_CelDraw(&tContext, nImageX2, nImageY, -1, 5, 0);
         }
 
         D2Win_10117_DrawText(pData->wszText, nTextX, nTextY, 0, 0);

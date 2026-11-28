@@ -114,7 +114,7 @@ extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 
 extern "C" int __cdecl strcmp(const char* szString1, const char* szString2);
 
 
-int __stdcall sub_004F6480(D2GfxDataStrc* pContext, int nX, int nY, int nGamma, int nDrawMode, int nPalette); // 0x004F6480
+void __stdcall TEXTURE_CelDraw(D2GfxDataStrc* pData, int nXPos, int nYPos, unsigned int dwGamma, int eDrawMode, unsigned char* pPalette); // 0x004F6480
 
 void __fastcall D2Win_10117_DrawText(const Unicode* wszText, int nX, int nY, int nColor, int bCentered); // 0x00502320
 
@@ -210,7 +210,7 @@ int __fastcall IMAGE2_Draw(D2WinControlStrc* pControl)
         {
             for (int j = 0; j < nColumns; ++j)
             {
-                sub_004F6480(&tContext, nX + 256 * j, nBaseY + 256 * (i + 1), -1, pImage->eDrawMode, 0);
+                TEXTURE_CelDraw(&tContext, nX + 256 * j, nBaseY + 256 * (i + 1), -1, pImage->eDrawMode, 0);
                 ++tContext.nFrame;
             }
         }
@@ -219,7 +219,7 @@ int __fastcall IMAGE2_Draw(D2WinControlStrc* pControl)
         {
             for (int i = 0; i < nColumns; ++i)
             {
-                sub_004F6480(&tContext, nX + 256 * i, pImage->controlHeader.nImageY, -1, pImage->eDrawMode, 0);
+                TEXTURE_CelDraw(&tContext, nX + 256 * i, pImage->controlHeader.nImageY, -1, pImage->eDrawMode, 0);
                 ++tContext.nFrame;
             }
         }

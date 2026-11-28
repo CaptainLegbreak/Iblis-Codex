@@ -60,7 +60,7 @@ extern D2PalShiftNodeStrc* gpPalShiftList; // 0x007B957C
 
 unsigned char gabGlobalPalShifts[0x1E][0x100]; // 0x007B9580
 
-extern int gnGlobal_007B957C; // 0x007B957C
+extern D2PalShiftNodeStrc* gpPalShiftList; // 0x007B957C
 
 int gbGlobalPalShifts; // 0x007BB380
 
@@ -124,7 +124,7 @@ void __cdecl PALSHIFT_AllocPalShiftEntries()
     {
         pEntries[i].nId = i;
     }
-    gnGlobal_007B957C = 0;
+    gpPalShiftList = 0;
     void* hFile;
     if (ARCHIVE_OpenFile(0, "Data\\Global\\Monsters\\RandTransforms.dat", &hFile, 1))
     {
