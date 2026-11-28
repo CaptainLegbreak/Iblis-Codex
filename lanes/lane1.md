@@ -8,14 +8,18 @@ New chat for lane 1 (COORDINATOR.md "LANES 1 AND 11: NEW CHATS", 10:10 PT). Queu
 
 ### Ready
 
+- **lane1/unk-fields-2** (70e12f7c3, on main #514 4fa160075; VERIFIED tree 1274aec978b314b2536760191579fc4949937d00; independent; four commits, one header each). Queue (a): 11 of the 42 `unk0x` fields in Source/Include (42 -> 31). D2MultiCharSave.h: offset comments; D2Multi's two save views read only magic/version/size/checksum and the flags words, so the spans between are `unused0x10`, `unused0x1C`, `unused0x28`. D2Path.h: the dynamic path's 0x38 is a step counter (reset at each new point, 15 when the velocity changes, toggled by D2Common_10213): `nStepCounter`; 0x67 is the byte D2Common_10207 stores beside dwSpeed: `nSpeedParam` (the export's `a2` takes the same name); the static path's 0x14 pair is only written (UNITS_SetTileUnitCoords): `int unused0x14[2]`, which drops that function's two casts. D2CmpTiles.h: the DC6 frame's 0x14 is added to its length to reach the next frame (Codec.cpp): `nExtraLength`; 0x21/0x22 are the padding after the one-byte data array. D2MultiTypes.h: D2ConfigStrc 0x20E/0x20F, between nArenaTemplate and the arena difficulty, go into the create-game packet beside them (inv.cpp): `nArenaParam1`/`nArenaParam2`. namecount --diff: only Units.cpp moves (-2 at its end, the two casts); all 276 affected units compile equal. Full build: Game.exe identical, 14,927 / 14,927 placed, 0 not all equal. Audit guard: no count rose (pointer casts 4,636 -> 4,634). linkdebt: 14,739 -> 14,739 (main #514), every module unchanged.
+
 - **lane1/cominterface-slots** (12bbced1a, on main #513 635957bc2; VERIFIED tree fc5d3ca2d1ffe5e83f40f4b4a686f4159d9ad353; independent). D2ComInterface.h: the six slots D2MOO leaves unnamed (`pfn0x<off>` since cominterface-names-2) take the names of the functions BnClient's own table puts there (gtBnClientInterface, 0x0072FAA0, slot = offset / 4): 0x2C pfnSendGetFileTime (BNDOWNLOAD_SendGetFileTime), 0x48 pfnGetPatchResult, 0x50 pfnRequestNamedFile, 0x70 pfnStopDownloads, 0x94 pfnCheckCDKeys, 0xB4 pfnIsSetEmailRequested; D2Launch's callers (MainMenus.cpp, Unknown_0043B7A0.cpp) renamed. Renames only; all 33 including units compile equal. Full build: Game.exe identical, 14,927 / 14,927 placed, 0 not all equal. Audit guard: no count rose. linkdebt: 14,756 -> 14,756 (main #513), every module unchanged.
 
 ### Claimed
 
+- Sat Nov 28 11:25 PST 2026: unk-fields-2: Include/D2MultiCharSave.h, D2Path.h, D2CmpTiles.h, D2MultiTypes.h and their uses in Units.cpp, Path.cpp, Unknown_0064FAD0.cpp, CUnit.cpp, Codec.cpp, inv.cpp (one line each).
 - Sat Nov 28 10:20 PST 2026: (a) the `unk0x` fields left in Source/Include outside lane 13's D2Client headers, one header per branch; each header claimed as I start it.
 
 ### Status
 
+- Sat Nov 28 11:25 PST 2026: unk-fields-2 Ready (31 `unk0x` left: 23 in D2Client*.h, D2DataTbls.h 5 while lane 13's datatables-4b is in flight, FieldStrc_005A6220 2 (D2Packets.h; one getter, no caller in the source yet), D2Path.h 0). Next: the D2Client headers whose fields need no edit in files lane 4 holds, then (b).
 - Sat Nov 28 10:20 PST 2026: restarted on main #514 (setup and Game.exe already in place here). cominterface-slots still Ready. Starting (a).
 
 ## Earlier record (this chat before the restart)
