@@ -104,7 +104,7 @@ void __fastcall DFLOOR_UpdateFloorView(D2ViewStrc* pView)
     const int nCorners = D2GFX_CheckLowQuality();
     const int nOffX = 0x50 - pView->nPosX;
     const int nOffY = -0x50 - pView->nPosY;
-    const unsigned int nCount = pView->nSize * pView->nSize;
+    const unsigned int nCount = pView->tGrid.nSize * pView->tGrid.nSize;
     const int nMode = UI_GetPanelSlideMode();
     D2GridCellStrc tLarge[8 * 8];
     D2GridCellStrc tSmall[6 * 6];
@@ -112,7 +112,7 @@ void __fastcall DFLOOR_UpdateFloorView(D2ViewStrc* pView)
     for (unsigned int nLayer = 1; nLayer <= 4; ++nLayer)
     {
         const unsigned int nMask = nLayer << 14;
-        D2ViewCellStrc* pCell = pView->pCells;
+        D2ViewCellStrc* pCell = pView->tGrid.pCells;
         unsigned int nLeft = nCount;
         while (nLeft--)
         {

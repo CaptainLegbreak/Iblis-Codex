@@ -938,7 +938,7 @@ void __stdcall sub_004A4AD0_Press(int nX, int nY); // 0x004A4AD0
 void __stdcall NPCMENU_SendTradeRequest(int nArg1, int nArg2); // 0x004B2650
 void __stdcall PARTICLE_ResetGfxMotion(D2UnitStrc* pUnit); // 0x004DA000
 void __stdcall GFXUTIL_SetMotionVectorD(D2UnitStrc* pUnit, int nArg2, int nArg3, int nArg4, int nArg5); // 0x004DA250
-void __stdcall WALL2_VisitRoom(D2ActiveRoomStrc* pRoom, D2WallRoomArgStrc* pArg); // 0x004DD7C0
+int __stdcall WALL2_VisitRoom(D2ActiveRoomStrc* pRoom, D2WallRoomArgStrc* pArg); // 0x004DD7C0
 void __stdcall D2GFX_SetTownMode(int bTown); // 0x004F5190
 void __stdcall WINDOW_ShowCursor(int nArg); // 0x004F59F0
 void __stdcall SCALE_AdjustPerspectivePosition(int nX, int nY, int nZ, int* pOutX, int* pOutY); // 0x004F6760

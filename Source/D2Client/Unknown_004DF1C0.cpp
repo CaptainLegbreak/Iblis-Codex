@@ -144,8 +144,8 @@ static D2LightOffsetsStrc* __stdcall sub_004DEDB0_GetLightOffsets(D2TileLibraryE
 // 0x004DF1C0
 void __fastcall sub_004DF1C0_UpdateFadingTileLights(D2ViewStrc* pCtx)
 {
-    int nCount = pCtx->nSize * pCtx->nSize;
-    D2ViewCellStrc* pEntry = pCtx->pCells;
+    int nCount = pCtx->tGrid.nSize * pCtx->tGrid.nSize;
+    D2ViewCellStrc* pEntry = pCtx->tGrid.pCells;
     while (nCount--)
     {
         if (pEntry->pFadeList)
