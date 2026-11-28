@@ -13,9 +13,9 @@ unsigned int __fastcall GLCORE_GetPaletteColor(int nPaletteIndex); // 0x005093F0
 void __fastcall GLCORE_SetTextureCombineMode(int nTmu); // 0x00509460
 void __fastcall GLCORE_SetColorCombineMode(int nState); // 0x005094B0
 void __fastcall GLCORE_SetAlphaBlendMode(int nMode); // 0x00509500
-void __cdecl sub_0050BE20_GlideDebugRefresh(); // 0x0050BE20
-void __fastcall sub_0050BF50_GlideDrawBox(int nXStart, int nYStart, int nXEnd, int nYEnd, unsigned int dwColor, int nDrawMode); // 0x0050BF50
-void __fastcall sub_0050C0F0_GlideDrawBoxAlpha(int nXStart, int nYStart, int nXEnd, int nYEnd, unsigned int dwColor, unsigned char nAlpha); // 0x0050C0F0
+void __cdecl GLIDE_DebugRefresh(); // 0x0050BE20
+void __fastcall GLIDE_DrawBox(int nXStart, int nYStart, int nXEnd, int nYEnd, unsigned int dwColor, int nDrawMode); // 0x0050BF50
+void __fastcall GLIDE_DrawBoxAlpha(int nXStart, int nYStart, int nXEnd, int nYEnd, unsigned int dwColor, unsigned char nAlpha); // 0x0050C0F0
 void __fastcall GLVERTEX_SetAmbientColor(int nRed, int nGreen, int nBlue); // 0x0050DBC0
 void __fastcall GLSUBTILECACHE_TileCacheTouch(D2GlideTileCacheStrc* pCache, int nIndex); // 0x0050F0F0
 short __fastcall GLSUBTILECACHE_TileCacheAdd(D2GlideTileCacheStrc* pCache); // 0x0050F2B0

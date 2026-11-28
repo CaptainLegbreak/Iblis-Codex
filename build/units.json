@@ -33531,7 +33531,7 @@
     {
      "va": "0x0050BD30",
      "length": 73,
-     "name": "?sub_0050BD30_GlideDrawPointCross@@YAXIHH@Z"
+     "name": "?GLIDE_DrawPointCross@@YAXIHH@Z"
     },
     {
      "va": "0x0050BD80",
@@ -33549,22 +33549,22 @@
     {
      "va": "0x0050BF40",
      "length": 9,
-     "name": "?sub_0050BF40_GlideGetBlendedShadows@@YAHXZ"
+     "name": "?GLIDE_GetBlendedShadows@@YAHXZ"
     },
     {
      "va": "0x0050BF50",
      "length": 414,
-     "name": "sub_0050BF50_GlideDrawBox"
+     "name": "GLIDE_DrawBox"
     },
     {
      "va": "0x0050C0F0",
      "length": 378,
-     "name": "sub_0050C0F0_GlideDrawBoxAlpha"
+     "name": "GLIDE_DrawBoxAlpha"
     },
     {
      "va": "0x0050C270",
      "length": 300,
-     "name": "?sub_0050C270_GlideDrawLine@@YIXHHHHEE@Z"
+     "name": "?GLIDE_DrawLine@@YIXHHHHEE@Z"
     },
     {
      "va": "0x0050C3A0",
@@ -33579,7 +33579,7 @@
     {
      "va": "0x0050C5E0",
      "length": 76,
-     "name": "?sub_0050C5E0_GlideUtilFilledRect@@YIXPAUtagRECT@@H@Z"
+     "name": "?GLIDE_UtilFilledRect@@YIXPAUtagRECT@@H@Z"
     },
     {
      "va": "0x0050C630",
@@ -33589,7 +33589,7 @@
     {
      "va": "0x0050C680",
      "length": 13,
-     "name": "?sub_0050C680_ClearBuffer@@YAXXZ"
+     "name": "?GLIDE_ClearScreen@@YAXXZ"
     },
     {
      "va": "0x0050C690",
@@ -33598,7 +33598,7 @@
     {
      "va": "0x0050C760",
      "length": 298,
-     "name": "?sub_0050C760_GlideInitVertices@@YAXXZ"
+     "name": "?GLIDE_InitVertices@@YAXXZ"
     },
     {
      "va": "0x0050C890",
@@ -33611,7 +33611,7 @@
     {
      "va": "0x0050CD40",
      "length": 141,
-     "name": "sub_0050CD40_GlideShadowTileDraw"
+     "name": "GLIDE_ShadowTileDraw"
     },
     {
      "va": "0x0050CDD0",
@@ -33624,17 +33624,17 @@
     {
      "va": "0x0050D410",
      "length": 127,
-     "name": "?sub_0050D410_GlideTileDrawAlpha@@YGHHHPAUD2GfxLightStrc@@EPAUD2TileLibraryEntryStrc@@H@Z"
+     "name": "?GLIDE_TileDrawAlpha@@YGHHHPAUD2GfxLightStrc@@EPAUD2TileLibraryEntryStrc@@H@Z"
     },
     {
      "va": "0x0050D490",
      "length": 34,
-     "name": "?sub_0050D490_GlideTileDrawTrans@@YIHPAUD2TileLibraryEntryStrc@@HHPAUD2GfxLightStrc@@HE@Z"
+     "name": "?GLIDE_TileDrawTrans@@YIHPAUD2TileLibraryEntryStrc@@HHPAUD2GfxLightStrc@@HE@Z"
     },
     {
      "va": "0x0050D4C0",
      "length": 117,
-     "name": "?sub_0050D4C0_GlideTileDrawLit@@YIHPAUD2TileLibraryEntryStrc@@HHPAUD2GfxLightStrc@@H@Z"
+     "name": "?GLIDE_TileDrawLit@@YIHPAUD2TileLibraryEntryStrc@@HHPAUD2GfxLightStrc@@H@Z"
     },
     {
      "va": "0x0050D540",
@@ -34013,12 +34013,12 @@
     {
      "va": "0x0050F910",
      "length": 111,
-     "name": "?sub_0050F910_DecodeTileRuns@@YAXPBEPAE@Z"
+     "name": "?GLIDE_DecodeTileRuns@@YAXPBEPAE@Z"
     },
     {
      "va": "0x0050FBD0",
      "length": 218,
-     "name": "?sub_0050FBD0_GlideBindTileTexture@@YIXPAUD2GlideTileStrc@@@Z"
+     "name": "?GLIDE_BindTileTexture@@YIXPAUD2GlideTileStrc@@@Z"
     },
     {
      "va": "0x0050FD10",
@@ -34028,7 +34028,7 @@
     {
      "va": "0x0050FDF0",
      "length": 554,
-     "name": "?sub_0050FDF0_GlidePlayVideoFile@@YIXPBDHP6AXXZ@Z"
+     "name": "?GLIDE_PlayVideoFile@@YIXPBDHP6AXXZ@Z"
     }
    ]
   },

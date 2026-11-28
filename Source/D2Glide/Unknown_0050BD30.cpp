@@ -62,9 +62,9 @@ int gaGlideDebugFontCharWidths[96]; // 0x008802C8
 
 int gnGlideDebugFontTmu; // 0x00880450
 
-static void sub_0050BD30_GlideDrawPointCross(unsigned int dwColor, int nX, int nY);
+static void GLIDE_DrawPointCross(unsigned int dwColor, int nX, int nY); // 0x0050BD30
 
-void sub_0050BD80_GlideDebugDrawLights();
+void GLIDE_DebugDrawLights(); // 0x0050BD80
 
 extern "C" const char gszEmptyAssertText;                                                                   // 0x006CC837
 
@@ -85,7 +85,7 @@ extern void* gapGlideTileStripB[10];                                            
 
 
 
-static void __stdcall sub_0050C690_GlideGetDrawRect(int bPerspective, int nScreenPanels, tagRECT* pRect, int* pOffset);
+static void __stdcall GLIDE_GetDrawRect(int bPerspective, int nScreenPanels, tagRECT* pRect, int* pOffset); // 0x0050C690
 
 
 D2GlideSpriteVertexStrc gaGlideTileGrid[15]; // 0x00880458
@@ -95,16 +95,16 @@ D2GlideSpriteVertexStrc gaGlideTileQuad[4]; // 0x00880600
 int gbGlideCornersScaled; // 0x00880670
 
 
-static int __stdcall sub_0050CF70_GlideTileDrawPerspective(D2TileLibraryEntryStrc* pTile, int nPosX, int nPosY, D2GfxLightStrc* pLight, int nScreenPanels);
+static int __stdcall GLIDE_TileDrawPerspective(D2TileLibraryEntryStrc* pTile, int nPosX, int nPosY, D2GfxLightStrc* pLight, int nScreenPanels); // 0x0050CF70
 
-int __stdcall sub_0050D410_GlideTileDrawAlpha(int nPosX, int nPosY, D2GfxLightStrc* pLight, unsigned char nAlpha, D2TileLibraryEntryStrc* pTile, int nScreenPanels); // 0x0050D410
+int __stdcall GLIDE_TileDrawAlpha(int nPosX, int nPosY, D2GfxLightStrc* pLight, unsigned char nAlpha, D2TileLibraryEntryStrc* pTile, int nScreenPanels); // 0x0050D410
 
-int __fastcall sub_0050D4C0_GlideTileDrawLit(D2TileLibraryEntryStrc* pTile, int nPosX, int nPosY, D2GfxLightStrc* pLight, int nScreenPanels); // 0x0050D4C0
+int __fastcall GLIDE_TileDrawLit(D2TileLibraryEntryStrc* pTile, int nPosX, int nPosY, D2GfxLightStrc* pLight, int nScreenPanels); // 0x0050D4C0
 
-static int __stdcall sub_0050CDD0_GlideTileDrawFlat(D2TileLibraryEntryStrc* pTile, int nPosX, int nPosY, D2GfxLightStrc* pLight, int nScreenPanels);
+static int __stdcall GLIDE_TileDrawFlat(D2TileLibraryEntryStrc* pTile, int nPosX, int nPosY, D2GfxLightStrc* pLight, int nScreenPanels); // 0x0050CDD0
 
 // 0x0050BD30
-static void sub_0050BD30_GlideDrawPointCross(unsigned int dwColor, int nX, int nY)
+static void GLIDE_DrawPointCross(unsigned int dwColor, int nX, int nY)
 {
     gpfnGrConstantColorValue(dwColor);
     for (int i = 0; i < 8; ++i)
@@ -120,7 +120,7 @@ static void sub_0050BD30_GlideDrawPointCross(unsigned int dwColor, int nX, int n
 }
 
 // 0x0050BD80
-void sub_0050BD80_GlideDebugDrawLights()
+void GLIDE_DebugDrawLights()
 {
     gpfnGrColorCombine(1, 0, 1, 2, 0);
     gpfnGrChromakeyMode(0);
@@ -136,7 +136,7 @@ void sub_0050BD80_GlideDebugDrawLights()
         row.remaining=32;
         do {
 // build: symbol ?gaGlideLightPalette@* 0x0072F308
-            sub_0050BD30_GlideDrawPointCross(gaGlideLightPalette[*light],coordinates.x,coordinates.y);
+            GLIDE_DrawPointCross(gaGlideLightPalette[*light],coordinates.x,coordinates.y);
             ++light;
             coordinates.y+=2;
             coordinates.x+=2;
@@ -147,7 +147,7 @@ void sub_0050BD80_GlideDebugDrawLights()
 }
 
 // 0x0050BE20
-void __cdecl sub_0050BE20_GlideDebugRefresh()
+void __cdecl GLIDE_DebugRefresh()
 {
     gpfnGrColorCombine(1, 0, 1, 2, 0);
     gpfnGrChromakeyMode(0);
@@ -162,14 +162,14 @@ void __cdecl sub_0050BE20_GlideDebugRefresh()
             if (j == 24 && i == j)
             {
                 dwColor = 0;
-                sub_0050BD30_GlideDrawPointCross(dwColor, nX, nY);
+                GLIDE_DrawPointCross(dwColor, nX, nY);
             }
             else
             {
                 const D2GlideDebugCellStrc* pCell = &gppGlideDebugBuffer[j][i];
                 const unsigned int nAlpha = pCell->nAlpha;
                 dwColor = ((pCell->nRed * nAlpha / 256 * 256 + pCell->nGreen * nAlpha / 256) * 256 + pCell->nBlue * nAlpha / 256) * 256;
-                sub_0050BD30_GlideDrawPointCross(dwColor, nX, nY);
+                GLIDE_DrawPointCross(dwColor, nX, nY);
             }
         }
     }
@@ -187,11 +187,11 @@ void __fastcall GLIDE_DebugDraw(const unsigned int* pLight, const unsigned int* 
     gnGlideDebugY = nPosY;
     memcpy(gaGlideDebugLight, pLight, 0x1000);
     memcpy(*gppGlideDebugBuffer, pPlayerLight, 0x4800);
-    sub_0050BE20_GlideDebugRefresh();
+    GLIDE_DebugRefresh();
 }
 
 // 0x0050C270
-void __fastcall sub_0050C270_GlideDrawLine(int nXStart, int nYStart, int nXEnd, int nYEnd, unsigned char nColor, unsigned char nAlpha)
+void __fastcall GLIDE_DrawLine(int nXStart, int nYStart, int nXEnd, int nYEnd, unsigned char nColor, unsigned char nAlpha)
 {
     if (nXEnd < 0 && nXStart < 0)
     {
@@ -285,10 +285,10 @@ void __fastcall GLIDE_UtilDiamond(tagRECT* pRect, int nPaletteIndex)
         return;
     }
 
-    sub_0050C270_GlideDrawLine(nCenterX, nY, nX2, nCenterY, nPaletteIndex, 0xFF);
-    sub_0050C270_GlideDrawLine(nX2, nCenterY, nCenterX, nY2, nPaletteIndex, 0xFF);
-    sub_0050C270_GlideDrawLine(nCenterX, nY2, nX, nCenterY, nPaletteIndex, 0xFF);
-    sub_0050C270_GlideDrawLine(nX, nCenterY, nCenterX, nY, nPaletteIndex, 0xFF);
+    GLIDE_DrawLine(nCenterX, nY, nX2, nCenterY, nPaletteIndex, 0xFF);
+    GLIDE_DrawLine(nX2, nCenterY, nCenterX, nY2, nPaletteIndex, 0xFF);
+    GLIDE_DrawLine(nCenterX, nY2, nX, nCenterY, nPaletteIndex, 0xFF);
+    GLIDE_DrawLine(nX, nCenterY, nCenterX, nY, nPaletteIndex, 0xFF);
 }
 
 // 0x0050C490
@@ -313,18 +313,18 @@ void __fastcall GLIDE_UtilRect(tagRECT* pRect, int nPaletteIndex)
 
     D2_ASSERT(nY2 > nY1, 0xF0);
 
-    sub_0050C270_GlideDrawLine(nX1, nY1, nX2, nY1, nPaletteIndex, 0xFF);
-    sub_0050C270_GlideDrawLine(nX2, nY1, nX2, nY2, nPaletteIndex, 0xFF);
-    sub_0050C270_GlideDrawLine(nX2, nY2, nX1, nY2, nPaletteIndex, 0xFF);
-    sub_0050C270_GlideDrawLine(nX1, nY2, nX1, nY1, nPaletteIndex, 0xFF);
+    GLIDE_DrawLine(nX1, nY1, nX2, nY1, nPaletteIndex, 0xFF);
+    GLIDE_DrawLine(nX2, nY1, nX2, nY2, nPaletteIndex, 0xFF);
+    GLIDE_DrawLine(nX2, nY2, nX1, nY2, nPaletteIndex, 0xFF);
+    GLIDE_DrawLine(nX1, nY2, nX1, nY1, nPaletteIndex, 0xFF);
 }
 
 // 0x0050C5E0
-void __fastcall sub_0050C5E0_GlideUtilFilledRect(tagRECT* pRect, int nPaletteIndex)
+void __fastcall GLIDE_UtilFilledRect(tagRECT* pRect, int nPaletteIndex)
 {
     D2_ASSERT(pRect->left <= pRect->right, 0x100);
     D2_ASSERT(pRect->top <= pRect->bottom, 0x101);
-    sub_0050BF50_GlideDrawBox(pRect->left, pRect->top, pRect->right, pRect->bottom, nPaletteIndex, 5);
+    GLIDE_DrawBox(pRect->left, pRect->top, pRect->right, pRect->bottom, nPaletteIndex, 5);
 }
 
 // 0x0050C630
@@ -335,18 +335,18 @@ void __fastcall GLIDE_UtilPoint(tagPOINT* pPoint, unsigned char nSize, int nPale
         --nSize;
         tagRECT tRect;
         SetRect(&tRect, pPoint->x - nSize, pPoint->y - nSize, pPoint->x + nSize + 1, pPoint->y + nSize + 1);
-        sub_0050BF50_GlideDrawBox(tRect.left, tRect.top, tRect.right, tRect.bottom, nPaletteIndex, 5);
+        GLIDE_DrawBox(tRect.left, tRect.top, tRect.right, tRect.bottom, nPaletteIndex, 5);
     }
 }
 
 // 0x0050C680
-void __cdecl sub_0050C680_ClearBuffer()
+void __cdecl GLIDE_ClearScreen()
 {
     gpfnGrBufferClear(0, 0, 0);
 }
 
 // 0x0050C690
-static void __stdcall sub_0050C690_GlideGetDrawRect(int bPerspective, int nScreenPanels, tagRECT* pRect, int* pOffset)
+static void __stdcall GLIDE_GetDrawRect(int bPerspective, int nScreenPanels, tagRECT* pRect, int* pOffset)
 {
     D2_ASSERT(pRect, 0x54);
 
@@ -392,7 +392,7 @@ static void __stdcall sub_0050C690_GlideGetDrawRect(int bPerspective, int nScree
 }
 
 // 0x0050C760
-void __cdecl sub_0050C760_GlideInitVertices()
+void __cdecl GLIDE_InitVertices()
 {
     gaGlideTileQuad[0].x = 0.0f;
     gaGlideTileQuad[0].y = 0.0f;
@@ -446,14 +446,14 @@ void __cdecl sub_0050C760_GlideInitVertices()
 }
 
 // 0x0050CA00
-int __fastcall sub_0050CA00_GlideShadowTileDrawPerspective(D2TileLibraryEntryStrc* pTile, int nPosX, int nPosY, int eDrawMode, int nScreenPanels)
+int __fastcall GLIDE_ShadowTileDrawPerspective(D2TileLibraryEntryStrc* pTile, int nPosX, int nPosY, int eDrawMode, int nScreenPanels)
 {
     int nResult = 0;
     int nOffset = 0;
 
     int nOne = 1;
     tagRECT tRect;
-    sub_0050C690_GlideGetDrawRect(1, nScreenPanels, &tRect, &nOffset);
+    GLIDE_GetDrawRect(1, nScreenPanels, &tRect, &nOffset);
 
     nPosX <<= 13;
     nPosY <<= 13;
@@ -484,7 +484,8 @@ int __fastcall sub_0050CA00_GlideShadowTileDrawPerspective(D2TileLibraryEntryStr
         if (GLIDE_VERTEX_IN_RECT(gaGlideTileGrid[0], tRect))
         {
 DrawVisibleTile:
-            sub_0050FBD0_GlideBindTileTexture(&pTile->pBlocks[i]);
+// build: symbol ?GLIDE_BindTileTexture@* 0x0050FBD0
+            GLIDE_BindTileTexture(&pTile->pBlocks[i]);
 
             const float fOffset = (float)nOffset;
             D2GlideSpriteVertexStrc* pVertex = gaGlideTileGrid;
@@ -526,11 +527,11 @@ DrawVisibleTile:
 }
 
 // 0x0050CDD0
-static int __stdcall sub_0050CDD0_GlideTileDrawFlat(D2TileLibraryEntryStrc* pTile, int nPosX, int nPosY, D2GfxLightStrc* pLight, int nScreenPanels)
+static int __stdcall GLIDE_TileDrawFlat(D2TileLibraryEntryStrc* pTile, int nPosX, int nPosY, D2GfxLightStrc* pLight, int nScreenPanels)
 {
     int nResult = 0;
     tagRECT tRect;
-    sub_0050C690_GlideGetDrawRect(0, nScreenPanels, &tRect, 0);
+    GLIDE_GetDrawRect(0, nScreenPanels, &tRect, 0);
     nPosY += 0x20;
 
     for (int i = 0; i < pTile->nBlocks; ++i)
@@ -546,7 +547,7 @@ static int __stdcall sub_0050CDD0_GlideTileDrawFlat(D2TileLibraryEntryStrc* pTil
             const int nY1 = nY - 0x20;
             const int nX1 = nX + 0x20;
             nResult = 1;
-            sub_0050FBD0_GlideBindTileTexture(&pTile->pBlocks[i]);
+            GLIDE_BindTileTexture(&pTile->pBlocks[i]);
 
             gaGlideTileQuad[0].x = (float)nX;
             gaGlideTileQuad[0].y = (float)nY1;
@@ -568,12 +569,12 @@ static int __stdcall sub_0050CDD0_GlideTileDrawFlat(D2TileLibraryEntryStrc* pTil
 }
 
 // 0x0050CF70
-static int __stdcall sub_0050CF70_GlideTileDrawPerspective(D2TileLibraryEntryStrc* pTile, int nPosX, int nPosY, D2GfxLightStrc* pLight, int nScreenPanels)
+static int __stdcall GLIDE_TileDrawPerspective(D2TileLibraryEntryStrc* pTile, int nPosX, int nPosY, D2GfxLightStrc* pLight, int nScreenPanels)
 {
     int nResult = 0;
     int nOffset = 0;
     tagRECT tRect;
-    sub_0050C690_GlideGetDrawRect(1, nScreenPanels, &tRect, &nOffset);
+    GLIDE_GetDrawRect(1, nScreenPanels, &tRect, &nOffset);
 
     nPosY <<= 13;
     nPosX <<= 13;
@@ -625,7 +626,7 @@ static int __stdcall sub_0050CF70_GlideTileDrawPerspective(D2TileLibraryEntryStr
             const int nMixG = (unsigned char)(((unsigned char)(aColors[2] >> 8) + (unsigned char)(aColors[0] >> 8)) >> 1);
             const int nMixB = (unsigned char)(((unsigned char)aColors[2] + (unsigned char)aColors[0]) >> 1);
             aColors[1] = (((((nMixA << 8) + nMixR) << 8) + nMixG) << 8) + nMixB;
-            sub_0050FBD0_GlideBindTileTexture(&pTile->pBlocks[i]);
+            GLIDE_BindTileTexture(&pTile->pBlocks[i]);
 
             const float fOffset = (float)nOffset;
             for (int nGridRow = 0; nGridRow < 5; ++nGridRow)
@@ -664,7 +665,7 @@ static int __stdcall sub_0050CF70_GlideTileDrawPerspective(D2TileLibraryEntryStr
 }
 
 // 0x0050D410
-static int __stdcall sub_0050D410_GlideTileDrawAlpha(int nPosX, int nPosY, D2GfxLightStrc* pLight, unsigned char nAlpha, D2TileLibraryEntryStrc* pTile, int nScreenPanels)
+static int __stdcall GLIDE_TileDrawAlpha(int nPosX, int nPosY, D2GfxLightStrc* pLight, unsigned char nAlpha, D2TileLibraryEntryStrc* pTile, int nScreenPanels)
 {
     int nResult = 0;
     if (D2CMPTileValidate(pTile, 1, 0))
@@ -683,11 +684,11 @@ static int __stdcall sub_0050D410_GlideTileDrawAlpha(int nPosX, int nPosY, D2Gfx
         GLCORE_SetTextureFilterMode(1);
         if (GLVERTEX_IsPerspective())
         {
-            nResult = sub_0050CF70_GlideTileDrawPerspective(pTile, nPosX, nPosY, pLight, nScreenPanels);
+            nResult = GLIDE_TileDrawPerspective(pTile, nPosX, nPosY, pLight, nScreenPanels);
         }
         else
         {
-            nResult = sub_0050CDD0_GlideTileDrawFlat(pTile, nPosX, nPosY, pLight, nScreenPanels);
+            nResult = GLIDE_TileDrawFlat(pTile, nPosX, nPosY, pLight, nScreenPanels);
         }
     }
 
@@ -695,13 +696,13 @@ static int __stdcall sub_0050D410_GlideTileDrawAlpha(int nPosX, int nPosY, D2Gfx
 }
 
 // 0x0050D490
-int __fastcall sub_0050D490_GlideTileDrawTrans(D2TileLibraryEntryStrc* pTile, int nPosX, int nPosY, D2GfxLightStrc* pLight, int nScreenPanels, unsigned char nAlpha)
+int __fastcall GLIDE_TileDrawTrans(D2TileLibraryEntryStrc* pTile, int nPosX, int nPosY, D2GfxLightStrc* pLight, int nScreenPanels, unsigned char nAlpha)
 {
-    return sub_0050D410_GlideTileDrawAlpha(nPosX, nPosY, pLight, nAlpha, pTile, nScreenPanels);
+    return GLIDE_TileDrawAlpha(nPosX, nPosY, pLight, nAlpha, pTile, nScreenPanels);
 }
 
 // 0x0050D4C0
-int __fastcall sub_0050D4C0_GlideTileDrawLit(D2TileLibraryEntryStrc* pTile, int nPosX, int nPosY, D2GfxLightStrc* pLight, int nScreenPanels)
+int __fastcall GLIDE_TileDrawLit(D2TileLibraryEntryStrc* pTile, int nPosX, int nPosY, D2GfxLightStrc* pLight, int nScreenPanels)
 {
     int nResult = 0;
     if (D2CMPTileValidate(pTile, 1, 0))
@@ -711,11 +712,11 @@ int __fastcall sub_0050D4C0_GlideTileDrawLit(D2TileLibraryEntryStrc* pTile, int 
         GLCORE_SetTextureFilterMode(1);
         if (GLVERTEX_IsPerspective())
         {
-            nResult = sub_0050CF70_GlideTileDrawPerspective(pTile, nPosX, nPosY, pLight, nScreenPanels);
+            nResult = GLIDE_TileDrawPerspective(pTile, nPosX, nPosY, pLight, nScreenPanels);
         }
         else
         {
-            nResult = sub_0050CDD0_GlideTileDrawFlat(pTile, nPosX, nPosY, pLight, nScreenPanels);
+            nResult = GLIDE_TileDrawFlat(pTile, nPosX, nPosY, pLight, nScreenPanels);
         }
     }
 
@@ -728,7 +729,7 @@ static inline float ScaleTexCoord(double dA, double dB, double dScale)
 }
 
 // 0x0050D540
-void __cdecl sub_0050D540_GlideInitD()
+void __cdecl GLIDE_InitTileVertices()
 {
     D2GlideSpriteVertexStrc* pVertex = &gatGlideTileVertices[0];
     for (int nRow = 0; nRow < 6; ++nRow)
@@ -778,9 +779,9 @@ void __cdecl sub_0050D540_GlideInitD()
 extern D2GfxSettingsStrc* gpGfxSettings; // 0x007C9148
 
 // The original calls this getter from 0x50CD40 instead of inlining it.
-// Kept noinline: sub_0050CD40_GlideShadowTileDraw (0x0050CD40) calls it out of line in the image; without it the compiler inlines it there.
+// Kept noinline: GLIDE_ShadowTileDraw (0x0050CD40) calls it out of line in the image; without it the compiler inlines it there.
 // 0x0050BF40
-__declspec(noinline) int __cdecl sub_0050BF40_GlideGetBlendedShadows()
+__declspec(noinline) int __cdecl GLIDE_GetBlendedShadows()
 {
     return gpGfxSettings->bBlendedShadows;
 }
@@ -831,7 +832,7 @@ extern unsigned int gnDDrawBinkFlags;                                           
 extern int gbDDrawBinkDone;                                                                        // 0x008816CC
 
 // 0x0050BF50
-void __fastcall sub_0050BF50_GlideDrawBox(int nXStart, int nYStart, int nXEnd, int nYEnd, unsigned int dwColor, int nDrawMode)
+void __fastcall GLIDE_DrawBox(int nXStart, int nYStart, int nXEnd, int nYEnd, unsigned int dwColor, int nDrawMode)
 {
     D2GlideSpriteVertexStrc vertices[4];
     const int nX1 = D2_MIN(D2_MAX(nXStart, 0), gnRenderWidth);
@@ -889,7 +890,7 @@ void __fastcall sub_0050BF50_GlideDrawBox(int nXStart, int nYStart, int nXEnd, i
 }
 
 // 0x0050C0F0
-void __fastcall sub_0050C0F0_GlideDrawBoxAlpha(int nXStart, int nYStart, int nXEnd, int nYEnd, unsigned int dwColor, unsigned char nAlpha)
+void __fastcall GLIDE_DrawBoxAlpha(int nXStart, int nYStart, int nXEnd, int nYEnd, unsigned int dwColor, unsigned char nAlpha)
 {
     D2GlideSpriteVertexStrc vertices[4];
     const int nX1 = D2_MIN(D2_MAX(nXStart, 0), gnRenderWidth);
@@ -954,7 +955,7 @@ extern D2GfxSettingsStrc* gpGfxSettings; // 0x007C9148
 extern void* gapGlideTileFan[4]; // 0x0072F670
 
 // 0x0050C890
-int __fastcall sub_0050C890_GlideTileDrawShaded(D2TileLibraryEntryStrc* pTile, int nPosX, int nPosY, unsigned char nShade, int nScreenPanels)
+int __fastcall GLIDE_TileDrawShaded(D2TileLibraryEntryStrc* pTile, int nPosX, int nPosY, unsigned char nShade, int nScreenPanels)
 {
     tagRECT tRect;
     tRect.left = 0;
@@ -985,7 +986,7 @@ int __fastcall sub_0050C890_GlideTileDrawShaded(D2TileLibraryEntryStrc* pTile, i
             int nTop = nBottom - 32;
             bDrawn = 1;
             int nRight = nLeft + 32;
-            sub_0050FBD0_GlideBindTileTexture(&pTile->pBlocks[i]);
+            GLIDE_BindTileTexture(&pTile->pBlocks[i]);
             gaGlideTileQuad[0].x = (float)nLeft;
             gaGlideTileQuad[0].y = (float)nTop;
             gaGlideTileQuad[1].x = (float)nLeft;
@@ -1014,7 +1015,7 @@ static __forceinline void GLIDE_SetTileVertex(const D2TileVertexStrc* pSource, D
 }
 
 // 0x0050D6A0
-void __fastcall sub_0050D6A0_GlideDrawFloorTile(void* pTile, const D2TileVertexStrc* pVertices, int nPosX, int nPosY, int nWorldXpos, int nWorldYpos, unsigned char nAlpha, int nScreenPanels, int bDepth)
+void __fastcall GLIDE_FloorTileDraw(void* pTile, const D2TileVertexStrc* pVertices, int nPosX, int nPosY, int nWorldXpos, int nWorldYpos, unsigned char nAlpha, int nScreenPanels, int bDepth)
 {
     if (!GLTEXTURECACHE_BindFloorTexture(pTile))
         return;
@@ -1055,17 +1056,17 @@ void __fastcall sub_0050D6A0_GlideDrawFloorTile(void* pTile, const D2TileVertexS
 
 struct D2TileLibraryEntryStrc;
 
-int __cdecl sub_0050BF40_GlideGetBlendedShadows();                                                                    // 0x0050BF40
+int __cdecl GLIDE_GetBlendedShadows();                                                                    // 0x0050BF40
 extern void (__stdcall* gpfnGrConstantColorValue)(unsigned int dwColor);                              // 0x0087EFA0
 
 // 0x0050CD40
-int __fastcall sub_0050CD40_GlideShadowTileDraw(D2TileLibraryEntryStrc* pTile, int nPosX, int nPosY, int eDrawMode, int nScreenPanels)
+int __fastcall GLIDE_ShadowTileDraw(D2TileLibraryEntryStrc* pTile, int nPosX, int nPosY, int eDrawMode, int nScreenPanels)
 {
     int nResult = 0;
     if (D2CMPTileValidate(pTile, 1, 0))
     {
         GLCORE_SetColorCombineMode(1);
-        if (sub_0050BF40_GlideGetBlendedShadows())
+        if (GLIDE_GetBlendedShadows())
         {
             GLCORE_SetAlphaBlendMode(4);
             gpfnGrConstantColorValue(0xC0);
@@ -1078,11 +1079,11 @@ int __fastcall sub_0050CD40_GlideShadowTileDraw(D2TileLibraryEntryStrc* pTile, i
         GLCORE_SetTextureFilterMode(1);
         if (GLVERTEX_IsPerspective())
         {
-            nResult = sub_0050CA00_GlideShadowTileDrawPerspective(pTile, nPosX, nPosY, eDrawMode, nScreenPanels);
+            nResult = GLIDE_ShadowTileDrawPerspective(pTile, nPosX, nPosY, eDrawMode, nScreenPanels);
         }
         else
         {
-            nResult = sub_0050C890_GlideTileDrawShaded(pTile, nPosX, nPosY, eDrawMode, nScreenPanels);
+            nResult = GLIDE_TileDrawShaded(pTile, nPosX, nPosY, eDrawMode, nScreenPanels);
         }
     }
 

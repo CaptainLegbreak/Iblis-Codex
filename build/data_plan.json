@@ -1058,13 +1058,13 @@
     "extern \"C\" void __cdecl GLSPRITE_CelDrawShadow(); // 0x0050B690",
     "extern \"C\" void __cdecl GLSPRITE_CelFlatSpriteDraw(); // 0x0050ACC0",
     "extern \"C\" void __cdecl GLSPRITE_DebugFillBackBuffer(); // 0x0050B7A0",
-    "extern \"C\" void __cdecl sub_0050C0F0_GlideDrawBoxAlpha(); // 0x0050C0F0",
-    "extern \"C\" void __cdecl sub_0050C5E0_GlideUtilFilledRect(); // 0x0050C5E0",
-    "extern \"C\" void __cdecl sub_0050C680_ClearBuffer(); // 0x0050C680",
-    "extern \"C\" void __cdecl sub_0050CD40_GlideShadowTileDraw(); // 0x0050CD40",
-    "extern \"C\" void __cdecl sub_0050D490_GlideTileDrawTrans(); // 0x0050D490",
-    "extern \"C\" void __cdecl sub_0050D4C0_GlideTileDrawLit(); // 0x0050D4C0",
-    "extern \"C\" void __cdecl sub_0050D6A0_GlideDrawFloorTile(); // 0x0050D6A0",
+    "extern \"C\" void __cdecl GLIDE_DrawBoxAlpha(); // 0x0050C0F0",
+    "extern \"C\" void __cdecl GLIDE_UtilFilledRect(); // 0x0050C5E0",
+    "extern \"C\" void __cdecl GLIDE_ClearScreen(); // 0x0050C680",
+    "extern \"C\" void __cdecl GLIDE_ShadowTileDraw(); // 0x0050CD40",
+    "extern \"C\" void __cdecl GLIDE_TileDrawTrans(); // 0x0050D490",
+    "extern \"C\" void __cdecl GLIDE_TileDrawLit(); // 0x0050D4C0",
+    "extern \"C\" void __cdecl GLIDE_FloorTileDraw(); // 0x0050D6A0",
     "extern \"C\" void __cdecl GLVERTEX_PerspectiveClearScale(); // 0x0050DF00"
    ],
    "fn_types": {},
@@ -69855,7 +69855,7 @@
      124,
      "0x0050D6A0",
      "queue_function",
-     "sub_0050D6A0_GlideDrawFloorTile",
+     "GLIDE_FloorTileDraw",
      0,
      "func"
     ],
@@ -69919,7 +69919,7 @@
      156,
      "0x0050D4C0",
      "names.json",
-     "sub_0050D4C0_GlideTileDrawLit",
+     "GLIDE_TileDrawLit",
      0,
      "func"
     ],
@@ -69927,7 +69927,7 @@
      160,
      "0x0050D490",
      "names.json",
-     "sub_0050D490_GlideTileDrawTrans",
+     "GLIDE_TileDrawTrans",
      0,
      "func"
     ],
@@ -69935,7 +69935,7 @@
      164,
      "0x0050CD40",
      "names.json",
-     "sub_0050CD40_GlideShadowTileDraw",
+     "GLIDE_ShadowTileDraw",
      0,
      "func"
     ],
@@ -69959,7 +69959,7 @@
      176,
      "0x0050C5E0",
      "names.json",
-     "sub_0050C5E0_GlideUtilFilledRect",
+     "GLIDE_UtilFilledRect",
      0,
      "func"
     ],
@@ -69975,7 +69975,7 @@
      184,
      "0x0050BF50",
      "names.json",
-     "sub_0050BF50_GlideDrawBox",
+     "GLIDE_DrawBox",
      0,
      "func"
     ],
@@ -69983,7 +69983,7 @@
      188,
      "0x0050C0F0",
      "names.json",
-     "sub_0050C0F0_GlideDrawBoxAlpha",
+     "GLIDE_DrawBoxAlpha",
      0,
      "func"
     ],
@@ -69991,7 +69991,7 @@
      192,
      "0x0050C270",
      "names.json",
-     "sub_0050C270_GlideDrawLine",
+     "GLIDE_DrawLine",
      0,
      "func"
     ],
@@ -69999,7 +69999,7 @@
      196,
      "0x0050C680",
      "names.json",
-     "sub_0050C680_ClearBuffer",
+     "GLIDE_ClearScreen",
      0,
      "func"
     ],

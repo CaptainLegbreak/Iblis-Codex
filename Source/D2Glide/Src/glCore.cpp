@@ -975,7 +975,8 @@ void __fastcall GLIDE_OpenSmackCutscene(const char* szFile, int nResolutionMode,
         }
 
         gbGlidePlayingVideo = 1;
-        sub_0050FDF0_GlidePlaySmacker(szFile, nResolutionMode, pfFrame);
+// build: symbol ?GLIDE_PlayVideoFile@* 0x0050FDF0
+        GLIDE_PlayVideoFile(szFile, nResolutionMode, pfFrame);
         gbGlidePlayingVideo = 0;
     }
 }
@@ -1210,8 +1211,10 @@ int __fastcall GLCORE_Init(D2GfxSettingsStrc* pSettings, D2TileDrawFunctionsStrc
     atexit(GLCORE_CloseAtExit);
     GLVERTEX_BuildBlendTable();
     GLPERSPECTIVE_FillPerspectiveTable();
-    sub_0050C760_GlideInitVertices();
-    sub_0050D540_GlideInitD();
+// build: symbol ?GLIDE_InitVertices@* 0x0050C760
+    GLIDE_InitVertices();
+// build: symbol ?GLIDE_InitTileVertices@* 0x0050D540
+    GLIDE_InitTileVertices();
     GLSMACK_SmackInit();
     gpRenderCriticalSection = (D2CriticalSectionStrc*)FOG_Alloc(sizeof(D2CriticalSectionStrc), ".\\Src\\glCore.cpp", 0x2D5, 0);
     InitializeCriticalSection(gpRenderCriticalSection);
@@ -1264,13 +1267,13 @@ extern "C" void __cdecl GLSPRITE_CelDrawHilight(); // 0x0050B720
 extern "C" void __cdecl GLSPRITE_CelDrawShadow(); // 0x0050B690
 extern "C" void __cdecl GLSPRITE_CelFlatSpriteDraw(); // 0x0050ACC0
 extern "C" void __cdecl GLSPRITE_DebugFillBackBuffer(); // 0x0050B7A0
-extern "C" void __cdecl sub_0050C0F0_GlideDrawBoxAlpha(); // 0x0050C0F0
-extern "C" void __cdecl sub_0050C5E0_GlideUtilFilledRect(); // 0x0050C5E0
-extern "C" void __cdecl sub_0050C680_ClearBuffer(); // 0x0050C680
-extern "C" void __cdecl sub_0050CD40_GlideShadowTileDraw(); // 0x0050CD40
-extern "C" void __cdecl sub_0050D490_GlideTileDrawTrans(); // 0x0050D490
-extern "C" void __cdecl sub_0050D4C0_GlideTileDrawLit(); // 0x0050D4C0
-extern "C" void __cdecl sub_0050D6A0_GlideDrawFloorTile(); // 0x0050D6A0
+extern "C" void __cdecl GLIDE_DrawBoxAlpha(); // 0x0050C0F0
+extern "C" void __cdecl GLIDE_UtilFilledRect(); // 0x0050C5E0
+extern "C" void __cdecl GLIDE_ClearScreen(); // 0x0050C680
+extern "C" void __cdecl GLIDE_ShadowTileDraw(); // 0x0050CD40
+extern "C" void __cdecl GLIDE_TileDrawTrans(); // 0x0050D490
+extern "C" void __cdecl GLIDE_TileDrawLit(); // 0x0050D4C0
+extern "C" void __cdecl GLIDE_FloorTileDraw(); // 0x0050D6A0
 extern "C" void __cdecl GLVERTEX_PerspectiveClearScale(); // 0x0050DF00
 
 extern "C" const char gData_006DD480[76] = "\t\tDoesn't have enough video memory (3.5 MB) to adequately run Diablo II!\n"; // 0x006DD480
