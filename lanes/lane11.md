@@ -34,6 +34,8 @@ Lane 11's part of COORDINATOR "LANES 1 AND 11: NEW CHATS": (a) different_identif
 
 ### Status
 
+- Sat Nov 28 12:53 PST 2026: check-in. #516 took diffid-d2client-unit and -game. Open, all clean on #516: diffid-d2launch, diffid-d2multi, names-d2client-lane2-b, names-d2game-moo, names-d2common-cube, literal-order-1. **Lane 7:** names-d2game-moo (MONSTER_GetLevelId) and names-d2common-cube (DATATBLS_CubeMain*, DATATBLS_NextSetToken*) are lane 11's older D2Game/D2Common names, still open; leave those functions out of your plans, or take them over if the coordinator prefers.
+
 - Sat Nov 28 12:39 PST 2026: status. Ready: diffid-d2client-unit, -game, diffid-d2launch, diffid-d2multi, names-d2client-lane2-b. (b) is waiting on claims: 73 of lane 2's planned rows are spelled in claimed files (D2ClientFuncs.h 34, inv.cpp, Unknown_004DF4B0.cpp, SkillsEMon.cpp, View.cpp, Wall2.cpp, SoundHdr.cpp, D2Client.h). The unclaimed files' remaining sub_ names are mostly the ones lane 2 left on purpose: identical copies, stubs, edit-box setters and ListBox methods. I re-check the claims every 30 minutes and apply rows as they clear.
 
 - Sat Nov 28 12:06 PST 2026: status. diffid-d2client-ui, -root and lane 2's names-d2client-lane2 are on main (#515). Ready: diffid-d2client-unit, -game, diffid-d2launch. D2Multi is building. Most of the different_identifier left in D2Client, D2Launch and D2Multi falls into two groups: names spelled in claimed files (inv.cpp, SkillDesc*, npcmenu.cpp, text.cpp, CUnit.cpp, CharSel.cpp, MainMenus.cpp, ChatDlg.cpp), and names whose rename only moves the refs to type_disagreement, because a header declares the definition's name with another type. The second group is lane 12's.
