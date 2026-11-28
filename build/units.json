@@ -77139,7 +77139,13 @@
      "va": "0x006C8910",
      "length": 28,
      "name": "?GDICORE_ForwardDraw@@YIHPAXHHHHHH@Z"
-    },
+    }
+   ]
+  },
+  {
+   "file": "Source/D2Gdi/Unknown_006C8930.cpp",
+   "rank": 0,
+   "functions": [
     {
      "va": "0x006C8930",
      "length": 46
@@ -77162,21 +77168,6 @@
      "length": 67,
      "name": "?GDICORE_DrawAlpha@@YIXHHHHHE@Z"
     }
-   ],
-   "flags": [
-    "/nologo",
-    "/c",
-    "/TP",
-    "/Zl",
-    "/Z7",
-    "/Gy",
-    "/MT",
-    "/O2",
-    "/Oy-",
-    "/Ob2",
-    "/Gd",
-    "/GS-",
-    "/Ob1"
    ]
   },
   {
