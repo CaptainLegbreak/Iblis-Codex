@@ -29,8 +29,6 @@ void __fastcall D3DCORE_LogDDrawError(const char* szWhere, int hResult); // 0x00
 
 static void D3DTEXTURECACHE_Append(D2TexPoolStrc* pList, D2TexPoolEntryStrc* pNode); // 0x006BA5C0
 
-// Kept noinline: a static whose callers here pass its arguments in registers (the #368 case).
-static __declspec(noinline) void sub_006BA5C0_AppendTail(D2TexPoolStrc* pList, D2TexPoolEntryStrc* pNode);
 
 D2TexPoolEntryStrc* __fastcall sub_006BA660_Unlink(D2TexPoolStrc* pList, int nIndex);
 
@@ -155,26 +153,6 @@ static void D3DTEXTURECACHE_Append(D2TexPoolStrc* pList, D2TexPoolEntryStrc* pNo
     pList->pInUseLast = pNode;
 }
 
-void __cdecl sub_006BA5C0_EmitCaller(D2TexPoolStrc* pList, D2TexPoolEntryStrc* pNode)
-{
-    D3DTEXTURECACHE_Append(pList, pNode);
-}
-
-static void sub_006BA5C0_AppendInUse(D2TexPoolStrc* pPool, D2TexPoolEntryStrc* pEntry)
-{
-	if (!pPool->pInUseFirst)
-	{
-		pPool->pInUseFirst = pEntry;
-		pPool->pInUseLast = pEntry;
-	}
-	else
-	{
-		pPool->pInUseLast->pNext = pEntry;
-		pEntry->pPrev = pPool->pInUseLast;
-		pPool->pInUseLast = pEntry;
-	}
-}
-
 // 0x006BA5E0
 static void D3DTEXTURECACHE_AppendSpare(D2TexPoolStrc* pPool, D2TexPoolEntryStrc* pEntry)
 {
@@ -287,22 +265,9 @@ static int D3DTEXTURECACHE_Alloc(D2TexPoolStrc* pPool)
 	D2TexPoolEntryStrc* pEntry = D3DTEXTURECACHE_PopSpare(pPool);
 	D2_ASSERT(pEntry, 215);
 	D2_ASSERT(pEntry->nIndex < pPool->nCapacity, 216);
-	sub_006BA5C0_AppendInUse(pPool, pEntry);
+	D3DTEXTURECACHE_Append(pPool, pEntry);
 	++pPool->nInUse;
 	return pEntry->nIndex + 1;
-}
-
-static void sub_006BA5C0_AppendTail(D2TexPoolStrc* pList, D2TexPoolEntryStrc* pNode)
-{
-    if (!pList->pInUseFirst)
-    {
-        pList->pInUseFirst = pNode;
-        pList->pInUseLast = pNode;
-        return;
-    }
-    pList->pInUseLast->pNext = pNode;
-    pNode->pPrev = pList->pInUseLast;
-    pList->pInUseLast = pNode;
 }
 
 // 0x006BA760
@@ -313,7 +278,7 @@ void __fastcall D3DTEXTURECACHE_MoveToTail(D2TexPoolStrc* pList, int nIndex)
         LRU_ASSERT(nIndex, 245);
         LRU_ASSERT(nIndex <= pList->nCapacity, 246);
         LRU_ASSERT(nIndex >= 1, 248);
-        sub_006BA5C0_AppendTail(pList, sub_006BA660_Unlink(pList, nIndex - 1));
+        D3DTEXTURECACHE_Append(pList, sub_006BA660_Unlink(pList, nIndex - 1));
     }
 }
 

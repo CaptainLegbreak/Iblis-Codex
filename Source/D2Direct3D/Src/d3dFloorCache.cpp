@@ -33,8 +33,6 @@ void __fastcall D3DCORE_LogDDrawError(const char* szWhere, int hResult); // 0x00
 
 D2FloorPoolEntryStrc* __fastcall D3DFLOORCACHE_FloorCacheUnlink(D2FloorPoolStrc* pList); // 0x006BB1F0
 
-// Kept noinline: a static whose callers here pass its arguments in registers (the #368 case).
-static __declspec(noinline) void sub_006BB150_AppendTail(D2FloorPoolStrc* pList, D2FloorPoolEntryStrc* pNode);
 
 D2FloorPoolEntryStrc* __fastcall D3DFLOORCACHE_FloorCacheUnlink(D2FloorPoolStrc* pList, int nIndex); // 0x006BB1F0
 
@@ -369,19 +367,6 @@ static int D3DFLOORCACHE_FloorCacheAlloc(D2FloorPoolStrc* pPool)
 	return pEntry->nIndex + 1;
 }
 
-static void sub_006BB150_AppendTail(D2FloorPoolStrc* pList, D2FloorPoolEntryStrc* pNode)
-{
-    if (!pList->pInUseFirst)
-    {
-        pList->pInUseFirst = pNode;
-        pList->pInUseLast = pNode;
-        return;
-    }
-    pList->pInUseLast->pNext = pNode;
-    pNode->pPrev = pList->pInUseLast;
-    pList->pInUseLast = pNode;
-}
-
 // 0x006BB2D0
 void __fastcall D3DFLOORCACHE_FloorCacheTouch(D2FloorPoolStrc* pList, int nIndex)
 {
@@ -390,7 +375,7 @@ void __fastcall D3DFLOORCACHE_FloorCacheTouch(D2FloorPoolStrc* pList, int nIndex
         LRU_ASSERT(nIndex, 199);
         LRU_ASSERT(nIndex <= pList->nCapacity, 200);
         LRU_ASSERT(nIndex >= 1, 201);
-        sub_006BB150_AppendTail(pList, D3DFLOORCACHE_FloorCacheUnlink(pList, nIndex - 1));
+        D3DFLOORCACHE_FloorCacheAppendUsed(pList, D3DFLOORCACHE_FloorCacheUnlink(pList, nIndex - 1));
     }
 }
 
