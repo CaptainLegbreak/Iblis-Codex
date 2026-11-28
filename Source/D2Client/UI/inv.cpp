@@ -1484,12 +1484,6 @@ Unicode* __fastcall INV_PrefixColorCode(Unicode* pText, int nDigit)
     return pText;
 }
 
-// 0x00454970
-extern "C" int __cdecl INV_GetScreenHeightMinusPanel()
-{
-    return gnScreenHeight - 49;
-}
-
 extern "C" { int gnFlag_007C02EC; } // 0x007C02EC
 
 // 0x00477CA0
