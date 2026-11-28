@@ -11,14 +11,13 @@
 #include "D2WinApi2.h"
 
 #include "D2TileLibraryBlock.h"
+#include "D2LargeInteger.h"
 
 #define D2_MAX(a, b) (((a) > (b)) ? (a) : (b))
 
 #define D2_MIN(a, b) (((a) < (b)) ? (a) : (b))
 
 int __fastcall WINDOW_SetVideoMode(int nMode); // 0x004F4FF0
-
-union D2LargeIntegerStrc;
 
 struct D2GraphicsInterfaceStrc;
 
@@ -1130,19 +1129,8 @@ struct D2GfxLightStrc;
 
 struct D2GfxLightExStrc;
 
-union D2LargeIntegerStrc;
-
 struct D2PerfStartStrc;
 
-union D2LargeIntegerStrc
-{
-    struct
-    {
-        unsigned long nLowPart;
-        long nHighPart;
-    };
-    __int64 nQuadPart;
-};
 
 struct D2PerfStartStrc
 {
@@ -1160,7 +1148,7 @@ double __cdecl D2GFX_GetPerfFrequency()
 {
     D2LargeIntegerStrc tFrequency;
     QueryPerformanceFrequency(&tFrequency);
-    return (double)tFrequency.nQuadPart;
+    return (double)tFrequency.QuadPart;
 }
 
 // 0x004F6130
@@ -1170,12 +1158,12 @@ double __cdecl D2GFX_GetElapsedMs()
 
     D2LargeIntegerStrc tNow;
     QueryPerformanceCounter(&tNow);
-    tNow.nQuadPart -= stStart.tStart.nQuadPart;
-    const double dTicks = (double)tNow.nQuadPart;
+    tNow.QuadPart -= stStart.tStart.QuadPart;
+    const double dTicks = (double)tNow.QuadPart;
 
     D2LargeIntegerStrc tFrequency;
     QueryPerformanceFrequency(&tFrequency);
-    return dTicks / ((double)tFrequency.nQuadPart / 1000.0);
+    return dTicks / ((double)tFrequency.QuadPart / 1000.0);
 }
 
 // 0x004F6190
