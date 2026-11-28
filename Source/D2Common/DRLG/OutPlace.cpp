@@ -2078,6 +2078,13 @@ RESTART:
         bSwapped = 0;
         for (nJ = 0; nJ < 2; nJ++)
         {
+            // The self-assignment emits nothing, but it is a second use of this field's address, and
+            // that makes the optimizer step a pointer to tJungles[nJ + 1].tCoord.nY through the loop,
+            // as the original does (lea eax,[ebp-0xE0]; mov edx,[eax]; cmp edx,[eax-0x38]), with the
+            // two record addresses in edx and ebx and the count in a stack slot. Without it the loop
+            // steps a pointer to the record and counts in ebx. Not equal: the plain test, locals for
+            // the keys, record or key pointers, an index from 1 or counting down, an inline swap by
+            // pointer, reference or template (17 forms).
             tJungles[nJ + 1].tCoord.nY = tJungles[nJ + 1].tCoord.nY;
             if (tJungles[nJ + 1].tCoord.nY > tJungles[nJ].tCoord.nY)
             {
