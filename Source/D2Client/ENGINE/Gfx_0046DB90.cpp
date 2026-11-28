@@ -277,7 +277,7 @@ static int GFX_LoadMonsterGfx(D2UnitStrc* pUnit, int nIndex)
     nClassId = nClassValue;
     nMode = UNITS_GetAnimOrSeqMode(pUnit);
     D2COMMON_11013_ConvertMode(pUnit, &nUnitType, &nClassId, &nMode, ".\\ENGINE\\Gfx.cpp", 0x464);
-    if (sub_0046C140_CheckMonStats2ModeFlag(nClassId, nIndex))
+    if (MONSTERUNIQUE_TestMonModeFlag(nClassId, nIndex))
     {
         if (GFXUTIL_GetGfxEntryByte(pUnit, nIndex))
         {
