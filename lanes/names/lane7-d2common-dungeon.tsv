@@ -1,0 +1,5 @@
+0x0061A460	DUNGEON_AreNearRoomsPopulated	true when every near room of the room is active and has ROOMFLAG_1 (set by GAME_PopulateRoom); gates client act start in Game.cpp
+0x0061A4D0	DUNGEON_AreRoomUnitsActive	tests ROOMFLAG_2; Game.cpp restores the room's inactive units when it is clear
+0x0061A510	DUNGEON_SetRoomUnitsActive	sets or clears ROOMFLAG_2
+0x0061A9F0	DUNGEON_UpdateLevelActivityOnRoomChange	forwards both rooms' DRLG rooms to DRLG_UpdateLevelActivityOnRoomChange
+0x0061ABB0	DUNGEON_CheckMazeRoomOutdoorFlag	returns DRLGROOM_CheckMazeRoomOutdoorFlag for the room's DRLG room
