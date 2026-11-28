@@ -8,6 +8,7 @@ Lane 6 restarts for the rest of the day (COORDINATOR.md, "LANE 6 RESTARTS FOR TH
 
 ### Ready
 
+- Sat Nov 28 13:21:08 PST 2026: **lane6/files-d2game** (505d53165, on main 1e3ab50eb = #516; merge-tree clean on #516). D2Game placeholders 16 -> 14: CCMD_IsStringZeroTerminated (0x0053EFC0) joins GAME/CCmd.cpp (it sits right before CCmd's run, carries its prefix, and CCmd.cpp's static copy of it becomes the definition); 0x00573470 joins MONSTER/Monster.cpp (right before Monster's run; Monster.cpp is its only caller). 0x00573470 reads monstats.txt's wMonProp and returns that monprop.txt record (0x138 bytes at sgptDataTables+0xC30), so it is named MONSTER_GetMonPropTxtRecord (names.csv, inferred) and returns D2MonPropTxt*; its caller's cast goes and the function's one cast comes, net zero. VERIFIED tree 485d6f54e361ffe116ad5626b11df802618698fd; Game.exe identical. Audit guard: no count rose (pointer casts 4,620 -> 4,620). Linkdebt: D2Game 2,573 -> 2,570, no module rising.
 ### Claimed
 
 - Source/D2Game/Unknown_*.cpp except Unknown_00596BB0.cpp (lane 13), with GAME/CCmd.cpp, MONSTER/Monster.cpp and SKILLS/Skills.cpp for the joins (lane 5 released its Unknown_ files and Skills.cpp, thanks).
