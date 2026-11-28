@@ -274,7 +274,7 @@ void __cdecl sub_00472610_InitWindAngle();                                      
 
 extern "C" const char gszDataGlobalPath[];                                                                  // 0x006D4118
 
-void __fastcall sub_00472890_InitWeather(int nLevelId); // 0x00472890
+void __fastcall GFX_InitLevelWeather(int nLevelId); // 0x00472890
 
 struct D2CelFileStrc;
 
@@ -538,7 +538,7 @@ static int __stdcall GFX_RollAct5Weather(int bForce)
 }
 
 // 0x00472890
-void __fastcall sub_00472890_InitWeather(int nLevelId)
+void __fastcall GFX_InitLevelWeather(int nLevelId)
 {
     GFX_RollAct5Weather(1);
     if (!gbWeatherResetDone)

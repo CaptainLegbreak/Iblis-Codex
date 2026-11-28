@@ -3280,7 +3280,7 @@
   ["0x00472590", 125, "verified", "?GFX_SetSplash@@YGXHH@Z"],
   ["0x00472610", 212, "verified", "?sub_00472610_InitWindAngle@@YAXXZ"],
   ["0x004726F0", 409, "verified"],
-  ["0x00472890", 823, "verified", "?sub_00472890_InitWeather@@YIXH@Z"],
+  ["0x00472890", 823, "verified", "?GFX_InitLevelWeather@@YIXH@Z"],
   ["0x00472BD0", 69, "verified", "?sub_00472BD0_FreeWeatherCels@@YAXXZ"],
   ["0x00472C20", 37, "verified", "?GFX_OnPlayerMoved@@YIXH@Z"],
   ["0x00472C50", 41, "verified", "?sub_00472C50_StartLightning@@YIXH@Z"],

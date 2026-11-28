@@ -3225,7 +3225,7 @@ address,name,source,alias
 0x00472590,GFX_SetSplash,inferred,
 0x00472610,sub_00472610_InitWindAngle,placeholder,
 0x004726F0,GFX_RollAct5Weather,inferred,
-0x00472890,sub_00472890_InitWeather,placeholder,
+0x00472890,GFX_InitLevelWeather,inferred,
 0x00472BD0,sub_00472BD0_FreeWeatherCels,placeholder,
 0x00472C20,GFX_OnPlayerMoved,inferred,
 0x00472C50,sub_00472C50_StartLightning,placeholder,
