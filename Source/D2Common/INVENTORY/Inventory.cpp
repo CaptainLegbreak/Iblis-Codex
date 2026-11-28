@@ -56,15 +56,7 @@
 struct D2PoolSystemStrc;
 struct D2InventoryStrc;
 
-struct Inventory;
-
-struct ItemRecord;
-
 struct AppearanceRecord;
-
-struct ItemData;
-
-struct ItemLink;
 
 struct D2ItemExtraDataStrc;
 
@@ -176,13 +168,9 @@ u8 __stdcall ITEMS_GetComponent(D2UnitStrc*); // 0x00628660
 
 s32 __stdcall ITEMS_GetColor(D2UnitStrc*, D2UnitStrc*, u8*, s32); // 0x0062C100
 
-ItemRecord* __stdcall sub_006335F0_ItemRecord(s32); // 0x006335F0
+D2UnitStrc* __stdcall INVENTORY_GetCompositItem(D2InventoryStrc*, s32); // 0x0063C050
 
-ItemRecord* __stdcall sub_00633640_RecordByCode(u32, s32*); // 0x00633640
-
-D2UnitStrc* __stdcall INVENTORY_GetCompositItem(Inventory*, s32); // 0x0063C050
-
-u32 __stdcall COMPOSIT_GetWeaponClassId(D2UnitStrc*, Inventory*, s32*, s32, s32); // 0x0064F380
+int __stdcall COMPOSIT_GetWeaponClassId(D2UnitStrc*, D2InventoryStrc*, s32*, s32, s32); // 0x0064F380
 
 s32 __stdcall COMPOSIT_IsArmorComponent(s32); // 0x0064F420
 
@@ -3349,14 +3337,14 @@ static void __cdecl INVENTORY_GetArmorComponents(D2UnitStrc* item, AppearanceSix
 {
     if (item)
     {
-        ItemRecord* record = sub_006335F0_ItemRecord(FIELD(s32, item, 4));
+        D2ItemsTxt* record = DATATBLS_GetItemsTxtRecord(item->dwClassId);
         D2_ASSERT(record, 0x121E);
-        output->f_0 = FIELD(u8, record, 0x116);
-        output->f_1 = FIELD(u8, record, 0x117);
-        output->field2 = FIELD(u8, record, 0x118);
-        output->field3 = FIELD(u8, record, 0x119);
-        output->f_4 = FIELD(u8, record, 0x11A);
-        output->field5 = FIELD(u8, record, 0x11B);
+        output->f_0 = record->nArmorComp[0];
+        output->f_1 = record->nArmorComp[1];
+        output->field2 = record->nArmorComp[2];
+        output->field3 = record->nArmorComp[3];
+        output->f_4 = record->nArmorComp[4];
+        output->field5 = record->nArmorComp[5];
     }
     else
     {
@@ -3471,7 +3459,7 @@ static void __stdcall INVENTORY_SetBowHandComponents(u8* firstOutput, u8* second
     const u8 page = ITEMS_GetBodyLocation(hItem);
     if (page == 4 || page == 5)
     {
-        Inventory* inventory = FIELD(Inventory*, unit, 0x60);
+        D2InventoryStrc* inventory = unit->pInventory;
         s32 mode;
         const u32 weapon = COMPOSIT_GetWeaponClassId(unit, inventory, &mode, -1, 1);
         const u8 slot = ITEMS_GetComponent(hItem);
@@ -3484,11 +3472,11 @@ static void __stdcall INVENTORY_SetBowHandComponents(u8* firstOutput, u8* second
                     D2UnitStrc* equipped = INVENTORY_GetCompositItem(inventory, 5);
                     if (equipped)
                     {
-                        s32 equippedId = FIELD(s32, equipped, 4);
-                        ItemRecord* record = sub_006335F0_ItemRecord(equippedId);
+                        s32 equippedId = equipped->dwClassId;
+                        D2ItemsTxt* record = DATATBLS_GetItemsTxtRecord(equippedId);
                         D2_ASSERT(record, 0x13CF);
-                        const u32 c80 = FIELD(u32, record, 0x80);
- const u32 c90 = FIELD(u32, record, 0x90);
+                        const u32 c80 = record->dwCode;
+ const u32 c90 = record->dwAltCode2;
  const s32 code = INVENTORY_FindComponentArrayIndex(c80, c90);
                         if (code <= 0)
                         {
@@ -3508,11 +3496,11 @@ static void __stdcall INVENTORY_SetBowHandComponents(u8* firstOutput, u8* second
             if (slot == 6)
             {
                 s32 recordIndex;
-                ItemRecord* record = sub_00633640_RecordByCode(0x2074696C, &recordIndex);
+                D2ItemsTxt* record = DATATBLS_GetItemRecordFromItemCode(0x2074696C, &recordIndex);
                 if (record)
                 {
-                    const u32 c80 = FIELD(u32, record, 0x80);
- const u32 c90 = FIELD(u32, record, 0x90);
+                    const u32 c80 = record->dwCode;
+ const u32 c90 = record->dwAltCode2;
  const s32 code = INVENTORY_FindComponentArrayIndex(c80, c90);
                     if (!code)
                     {
@@ -3532,16 +3520,16 @@ static void __stdcall INVENTORY_SetBowHandComponents(u8* firstOutput, u8* second
 // 0x0063DA70
 static void __stdcall INVENTORY_FillItemComponentGfxInfo(D2UnitStrc* unit, u8* firstOutput, u8* secondOutput, D2UnitStrc* item)
 {
-    Inventory* inventory = FIELD(Inventory*, unit, 0x60);
+    D2InventoryStrc* inventory = unit->pInventory;
     if (inventory)
     {
         D2UnitStrc* firstHand = INVENTORY_GetCompositItem(inventory, 5);
         D2UnitStrc* secondHand = INVENTORY_GetCompositItem(inventory, 6);
-        ItemRecord* record = sub_006335F0_ItemRecord(!item ? -1 : FIELD(s32, item, 4));
+        D2ItemsTxt* record = DATATBLS_GetItemsTxtRecord(!item ? -1 : item->dwClassId);
         D2_ASSERT(record, 0x140C);
         u8 slot = ITEMS_GetComponent(item);
-        const u32 code1 = FIELD(u32, record, 0x80);
-        const u32 code2 = FIELD(u32, record, 0x90);
+        const u32 code1 = record->dwCode;
+        const u32 code2 = record->dwAltCode2;
         const s32 code = INVENTORY_FindComponentArrayIndex(code1, code2);
         if (!code)
         {
@@ -4143,47 +4131,47 @@ static BOOL __stdcall INVENTORY_CanItemBePlacedInInventory(D2UnitStrc* pPlayer, 
     return INVENTORY_TryPlaceInFreePosition(pInventory, pInventoryGrid, pItem, nInventoryRecordId, &nHeight);
 }
 
-static inline s32 INVENTORY_CheckSignature_Inline(Inventory* inventory)
+static inline s32 INVENTORY_CheckSignature_Inline(D2InventoryStrc* inventory)
 {
-    return inventory && FIELD(u32, inventory, 0) == 0x01020304;
+    return inventory && inventory->dwSignature == 0x01020304;
 }
 
-static inline ItemData* ITEMS_GetItemData_Inline(D2UnitStrc* item)
+static inline D2ItemDataStrc* ITEMS_GetItemData_Inline(D2UnitStrc* item)
 {
-    return (item && FIELD(s32, item, 0) == 4 && FIELD(ItemData*, item, 0x14)) ? FIELD(ItemData*, item, 0x14) : 0;
+    return (item && item->dwUnitType == 4 && item->pItemData) ? item->pItemData : 0;
 }
 
 static inline D2UnitStrc* INVENTORY_GetNextItem_Inline(D2UnitStrc* item)
 {
-    const s32 nUnitType = item ? FIELD(s32, item, 0) : 6;
+    const s32 nUnitType = item ? item->dwUnitType : 6;
     if (nUnitType != 4)
     {
         return 0;
     }
-    ItemData* data = ITEMS_GetItemData_Inline(item);
+    D2ItemDataStrc* data = ITEMS_GetItemData_Inline(item);
     if (!data)
     {
         return 0;
     }
-    ItemLink* link = (ItemLink*)((u8*)data + 0x5C);
+    D2ItemExtraDataStrc* link = &data->pExtraData;
     if (!link)
     {
         return 0;
     }
-    return FIELD(D2UnitStrc*, link, 8);
+    return link->pNextItem;
 }
 
 // 0x0063E510
 void __stdcall INVENTORY_GetItemSaveGfxInfo(D2UnitStrc* unit, u8* firstOutput, u8* secondOutput)
 {
-    Inventory* inventory = FIELD(Inventory*, unit, 0x60);
+    D2InventoryStrc* inventory = unit->pInventory;
     if (INVENTORY_CheckSignature_Inline(inventory))
     {
-        for (D2UnitStrc* item = FIELD(D2UnitStrc*, inventory, 0x0C); item; item = INVENTORY_GetNextItem_Inline(item))
+        for (D2UnitStrc* item = inventory->pFirstItem; item; item = INVENTORY_GetNextItem_Inline(item))
         {
-            if (FIELD(u32, item, 0) == 4 && FIELD(s32, item, 0x10) == 1)
+            if (item->dwUnitType == 4 && item->dwAnimMode == 1)
             {
-                ItemRecord* record = sub_006335F0_ItemRecord(!item ? -1 : FIELD(s32, item, 4));
+                D2ItemsTxt* record = DATATBLS_GetItemsTxtRecord(!item ? -1 : item->dwClassId);
                 D2_ASSERT(record, 0x1446);
                 const u8 page = ITEMS_GetBodyLocation(item);
                 if (page != 1 && page != 4 && page != 5)
@@ -4229,7 +4217,7 @@ void __stdcall INVENTORY_GetItemSaveGfxInfo(D2UnitStrc* unit, u8* firstOutput, u
                 }
                 else
                 {
-                    if (!ITEMS_CheckType(FIELD(short, record, 0x11E), ITEMTYPE_CIRCLET))
+                    if (!ITEMS_CheckType(record->wType[0], ITEMTYPE_CIRCLET))
                     {
                         INVENTORY_FillItemComponentGfxInfo(unit, firstOutput, secondOutput, item);
                     }
