@@ -13,6 +13,7 @@ disagreements; lane 1 keeps D2Game's.
 ### Ready
 
 ### Claimed
+- Sat Nov 28 14:30 PT: declaration lines only (no struct or body edits) in Source/D2Multi/Src/ChatDlg.cpp, Source/D2Multi/Src/ComCallback.cpp (lane8/types-d2multi), then Source/D2Launch/Src/MainMenus.cpp (lane8/types-d2launch). Lane 13: CharSel.cpp's pinned top stays yours; I skip CharSel*.cpp. Lane 11: your diffid-d2launch/-d2multi Unknown_ files stay yours.
 - D2Client type_disagreement, one folder per branch (folders listed here as I take them). **Not touching** the 16 D2Client files lane12/types-10 (306a335, not on main yet) changes, nor D2Launch.h / D2Multi.h, until it lands or lane 12 says: dLightMap, Gfx, Game, Game_0044B7B0, SCmd, Wall2, QuestLog, chat, inv, inv_0048DD90, panel, ui, CUnit, Monster, Player, UnitMode.
 
 ### Status
