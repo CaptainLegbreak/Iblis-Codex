@@ -21,6 +21,7 @@
 #include "D2GfxApi.h"
 #include "D2WardenRC4.h"
 #include "D2ClientView.h"
+#include "D2ClientWardenModule.h"
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
 
@@ -103,19 +104,6 @@ struct WardenImportStrc
 {
     unsigned int dwNameOffset;
     unsigned int dwThunkOffset;
-};
-
-class WardenModule
-{
-public:
-    ~WardenModule();                                                                // 0x004E06A0
-    bool sub_004E0730_Load(void* pData, int nSize);
-
-    void* pImage;
-    int unk0x04;
-    int nImports;
-    int unk0x0C;
-    void* pEntry;
 };
 
 extern D2DataTablesStrc* sgptDataTables; // 0x00744304
@@ -263,8 +251,8 @@ bool WardenModule::sub_004E0730_Load(void* pData, int nSize)
     __try
     {
         WardenRawModuleStrc* pRaw = (WardenRawModuleStrc*)pData;
-        unk0x04 = pRaw->tHeader.dwImageSize;
-        pImage = VirtualAlloc(0, unk0x04, 0x1000, 4);
+        dwImageSize = pRaw->tHeader.dwImageSize;
+        pImage = VirtualAlloc(0, dwImageSize, 0x1000, 4);
         if (!pImage)
         {
             __leave;
