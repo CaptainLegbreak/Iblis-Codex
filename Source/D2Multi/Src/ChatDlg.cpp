@@ -2018,7 +2018,7 @@ void __cdecl CHATDLG_FlushChatMessages()
             CHATDLG_AddTextLines(gpChatTextBox, 0, pMessage->szText, pMessage->nColor);
         }
         CHATDLG_FreeChatMessage(pMessage);
-        D2Win_10053(gpChatTextBox, 0);
+        D2Win_10053(static_cast<D2WinTextBoxStrc*>(gpChatTextBox), 0);
     }
 }
 
@@ -2470,7 +2470,7 @@ void __cdecl CHATDLG_ClearLadderList()
     sprintf(szText, gszDash);
     sub_00526F20_ToUnicode(wszText, szText, 2);
     sub_004FCC40_AddLine(gbSelectActive, wszText, gnColor, 4, 0);
-    D2Win_10053(gbSelectActive, 0);
+    D2Win_10053(static_cast<D2WinTextBoxStrc*>(gbSelectActive), 0);
     gnSelection = -2;
 }
 
@@ -3147,7 +3147,7 @@ int __cdecl CHATDLG_FindDashLine()
 {
     char szText[0x100];
     int nLine = sub_004FB950_GetFirstVisible(gbSelectActive);
-    const int nCount = D2Win_10055(gbSelectActive);
+    const int nCount = D2Win_10055(static_cast<D2WinTextBoxStrc*>(gbSelectActive));
     const int nEnd = (nLine + nCount < gnColor) ? nLine + nCount : gnColor;
 
     for (; nLine < nEnd; ++nLine)
@@ -3236,7 +3236,7 @@ void __fastcall CHATDLG_FillLadderList(int nStart, int nCount, int nNameLength, 
 
     if (gnSelectIdA == -1)
     {
-        D2Win_10053(gbSelectActive, nStart);
+        D2Win_10053(static_cast<D2WinTextBoxStrc*>(gbSelectActive), nStart);
         gnSelectIdB = nStart;
         gnSelection = nStart;
         gnSelectIdA = nStart;
@@ -3667,8 +3667,8 @@ void __cdecl CHATDLG_CreateGatewayControls()
 
     sub_004FFE10_SetTextA(gpChannelNameEdit, (const char*)GAME_GetChannelName());
     CONTROL_SetFocusedEditBox(static_cast<D2WinEditBoxStrc*>(gpChannelNameEdit));
-    D2Win_10082(gpChannelNameEdit);
-    D2Win_10053(gpChannelListBox, 0);
+    D2Win_10082(static_cast<D2WinEditBoxStrc*>(gpChannelNameEdit));
+    D2Win_10053(static_cast<D2WinTextBoxStrc*>(gpChannelListBox), 0);
 // build: symbol ?CHATDLG_UpdateOkEnabled@* 0x0043E660
     CHATDLG_UpdateOkEnabled();
 }
@@ -4512,10 +4512,10 @@ int __cdecl CHATDLG_SendChatBuffer()
         COMCALLBACK_PrintOwnLine(gszChatBuffer);
     }
     EDITBOX_SetText(static_cast<D2WinEditBoxStrc*>(gpChatEdit), 0);
-    const int nFirst = D2Win_10055(gpChatTextBox);
+    const int nFirst = D2Win_10055(static_cast<D2WinTextBoxStrc*>(gpChatTextBox));
     const int nCount = D2Win_10052_TEXTBOX_GetNumLines(static_cast<D2WinTextBoxStrc*>(gpChatTextBox));
     if (nCount > nFirst)
-        D2Win_10053(gpChatTextBox, nCount - nFirst);
+        D2Win_10053(static_cast<D2WinTextBoxStrc*>(gpChatTextBox), nCount - nFirst);
     return 1;
 }
 
@@ -4711,11 +4711,11 @@ void __cdecl CHATDLG_FillGameListControl()
                 break;
             }
         }
-        D2Win_10053(gpGameList, nTop);
+        D2Win_10053(static_cast<D2WinTextBoxStrc*>(gpGameList), nTop);
     }
     else
     {
-        D2Win_10053(gpGameList, 0);
+        D2Win_10053(static_cast<D2WinTextBoxStrc*>(gpGameList), 0);
     }
 }
 
@@ -4750,7 +4750,7 @@ static void CHATDLG_ShowGameInfo(int nIndex)
         sub_004FCF80_SetTextA(gpGameInfoText, &pGame->szName[0x10]);
         sub_004FCF80_SetTextA(gpGameInfoText, &gszEmptyAssertText);
     }
-    D2Win_10053(gpGameInfoText, 0);
+    D2Win_10053(static_cast<D2WinTextBoxStrc*>(gpGameInfoText), 0);
     if (pGame->szName)
     {
         sub_004FFE10_SetTextA(gpJoinName, pGame->szName);
@@ -4898,7 +4898,7 @@ void __fastcall CHATDLG_ShowGameDetails(D2GameDetailsStrc* pDetails)
         }
     }
 
-    D2Win_10053(gpGameInfoText, 0);
+    D2Win_10053(static_cast<D2WinTextBoxStrc*>(gpGameInfoText), 0);
 }
 
 // 0x00443130
@@ -5803,7 +5803,7 @@ int __cdecl sub_00444020_CreateControls()
     gpControl_00798CB8 = CONTROL_Create(&gtControlInit_0070EA70);
     sub_004FA450_SetActive(gpControl_00798CB8);
     gfGameListControlsCreated = 1;
-    D2Win_10053(gpControl_00798CB4, 0);
+    D2Win_10053(static_cast<D2WinTextBoxStrc*>(gpControl_00798CB4), 0);
     return 1;
 }
 
@@ -6110,7 +6110,7 @@ void __fastcall CHATDLG_ShowProfileDialog(const char* szText, int nA, int nB)
     else
     {
         CONTROL_SetFocusedEditBox(static_cast<D2WinEditBoxStrc*>(gpSubmitEditC));
-        D2Win_10082(gpSubmitEditC);
+        D2Win_10082(static_cast<D2WinEditBoxStrc*>(gpSubmitEditC));
     }
     CHATDLG_SetPendingName(nA, nB, szText);
 }

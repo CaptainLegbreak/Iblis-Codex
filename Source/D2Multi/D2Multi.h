@@ -11,6 +11,8 @@ struct D2LaunchCharEntryStrc;
 struct D2LaunchCharSelectStrc;
 struct D2WinControlInitStrc;
 struct D2WinControlStrc;
+struct D2WinTextBoxStrc;
+struct D2WinEditBoxStrc;
 struct D2WinSmackStrc;
 
 D2SquelchListStrc* __cdecl sub_00611560_GetSquelchList(); // 0x00611560
@@ -90,9 +92,9 @@ int __cdecl sub_00449B70_Receive(); // 0x00449B70
 int __cdecl GAME_GetMcpGameToken(); // 0x00449BE0
 int __cdecl GAME_GetConnectError(); // 0x00449C00
 int __cdecl GAME_IsMcpCreateQueued(); // 0x00449E40
-int __fastcall D2Win_10053(D2WinControlStrc* pTextBox, int nLine); // 0x004FBA30
-int __fastcall D2Win_10055(D2WinControlStrc* pTextBox); // 0x004FBAB0
-int __fastcall D2Win_10082(D2WinControlStrc* pEditBox); // 0x004FDD00
+int __fastcall D2Win_10053(D2WinTextBoxStrc* pTextBox, int nLine); // 0x004FBA30
+int __fastcall D2Win_10055(D2WinTextBoxStrc* pTextBox); // 0x004FBAB0
+int __fastcall D2Win_10082(D2WinEditBoxStrc* pEditBox); // 0x004FDD00
 int __fastcall WINMAIN_SendMcpJoinGame(const char* szName, const char* szRealm, unsigned short wRequestId); // 0x0044A4E0
 int __fastcall sub_004F9710_TestFlag(D2WinControlStrc* pControl); // 0x004F9710
 int __fastcall sub_004FB950_GetFirstVisible(D2WinControlStrc* pControl); // 0x004FB950
