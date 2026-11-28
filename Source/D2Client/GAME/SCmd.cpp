@@ -30,6 +30,7 @@
 #include "D2GfxApi.h"
 #include "D2CommonApi3.h"
 #include "D2ClientOverlay.h"
+#include "D2ClientPacketTable.h"
 
 struct D2ActiveRoomStrc;
 
@@ -97,7 +98,6 @@ struct D2Packet96RecordStrc;
 
 struct D2PacketListStrc;
 
-struct D2PacketTableEntryStrc;
 
 struct D2GSPacketSrv92;
 
@@ -507,14 +507,6 @@ struct D2Packet96RecordStrc
 };
 #pragma pack(pop)
 
-typedef void (__fastcall* D2PacketHandlerFn)(unsigned char* pPacket);
-
-struct D2PacketTableEntryStrc
-{
-    D2PacketHandlerFn pfnHandler;
-    int nSize;
-    void* pfnAltHandler;
-};
 
 
 D2PacketListStrc* __fastcall CUNIT_GetPacketList(D2UnitStrc* pUnit); // 0x00464770
@@ -523,7 +515,6 @@ void __fastcall CUNIT_SetPacketList(D2UnitStrc* pUnit, D2PacketListStrc* pBuffer
 
 extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize); // 0x006829C0
 
-extern D2PacketTableEntryStrc gaPacketTable[]; // 0x007114D0
 
 int gnPacketBytes; // 0x007A6AF4
 
@@ -3316,7 +3307,7 @@ static D2PacketListStrc* SCMD_GrowPacketBuffer(D2UnitStrc* pUnit)
     {
         for (int i = 0; i < 0xAF; ++i)
         {
-            if (gaPacketTable[i].pfnAltHandler && gaPacketTable[i].nSize > gnPacketRecordSize)
+            if (gaPacketTable[i].pfnUnitHandler && gaPacketTable[i].nSize > gnPacketRecordSize)
             {
                 gnPacketRecordSize = gaPacketTable[i].nSize;
             }
@@ -3396,7 +3387,7 @@ void __fastcall SCMD_ProcessPackets(unsigned char* pData, int nSize)
 
         if (pEntry->nSize == -1 || nLength == pEntry->nSize)
         {
-            if (pEntry->pfnAltHandler)
+            if (pEntry->pfnUnitHandler)
             {
                 switch (nId)
                 {

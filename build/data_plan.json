@@ -34060,12 +34060,13 @@
        }
       ],
       [
-       "pfnAltHandler",
+       "pfnUnitHandler",
        8,
        {
+        "fn": true,
         "k": "ptr",
         "size": 4,
-        "spell": "void*"
+        "spell": "void (__fastcall *)(D2UnitStrc*, unsigned char*)"
        }
       ]
      ],
