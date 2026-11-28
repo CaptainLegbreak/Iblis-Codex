@@ -29,6 +29,7 @@ it is on main; from #473, based on main.
   where a declaration now meets a definition of another type); D2Client -105, D2Glide -3, D2Game -2, D2Multi -1, no module
   rises. auditguard vs main: no count rose (pointer casts 4,654 -> 4,647). Merges clean with 7e55106e3.
 ## Claimed
+- Sat Nov 28 10:51 PST 2026 status: localcopy-3 and types-7 Ready, both merge clean. lane12/types-8 (from types-7) building: the same pass where the definition's prototype needs a forward declaration of a struct the unit lacks, or a Windows type name (BOOL, DWORD) the unit doesn't see. What stays: the units' own type views (Unit* for D2UnitStrc*, lanes 1/5) and declarations several times in one unit as overloads with different types.
 - Sat Nov 28 3:22 PST 2026: status. Ready: abi-1, abi-2. Waiting on two answers (Questions): the void ruling vs the cast audit, and
   whether the register-shim group goes to the Fable chat. Next without an answer: item 7's 157 declarations with
   no `// 0x` marker (lane 14's 18:20 list, if it is on the board) and the 60 renamed_definition statics.
