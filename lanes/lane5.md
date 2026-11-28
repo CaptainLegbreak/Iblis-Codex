@@ -10,20 +10,13 @@ Scope (COORDINATOR.md, LANES 2-5 RESTART): private struct definitions in D2Game 
 - lane5/aiflags-views 83309ea7d (one commit): D2Game Ai. AIUTIL_CheckAiControlFlag (0x5DD220) and AIUTIL_ToggleAiControlFlag (0x5DD230) take D2AiControlStrc and read and set its nAiFlags (+0x08) with the C++ signatures D2Game.h declares (no export), instead of AiUtil.cpp's private Obj005DD220/Obj005DD230 views (gone); its three callers drop their casts. units.json names follow. VERIFIED bad0efec6cfa32d8b5c4220585bc7b8be1307e94. Audit guard: no count rose. Linkdebt: D2Game 2732 -> 2718 (type -14), no module rising. Based on main b410b2475 (#515).
 
 ### Claimed
-- Source/D2Game ITEMS/Items.cpp, MONSTER/MonsterChoose.cpp and MonsterMode.cpp, MISSILES/MissMode.cpp, OBJECTS/Objects.cpp and ObjMode.cpp, UNIT/SUnit.cpp, DEBUG/Debug.cpp: their small offset views of shared records (D2ActiveRoomStrcView, D2SeedOwnerStrc, D2DataTables, D2WarpDelayStrc and the like), one folder per branch.
-- Source/D2Game/D2Game.h (one block of shared records at the end of its struct section), and the copies it replaces: OBJECTS/objrgn.cpp, MONSTER/MonsterRegion.cpp, Quests/QUESTS.CPP (D2QuestIntroTableStrc), Unknown_00570420.cpp, SKILLS/Skills.cpp (D2ServerCallbacks, D2Unk0056DCC0Strc), OBJECTS/Objects.cpp (D2Unk0056DCC0Strc only; lane 7's 11-26 shrine claim is two days old and lane 7 is not running today), Quests/a4q1.cpp, MONSTER/MonsterSpawn.cpp (D2UnkMonCreateStrc2).
-- Source/D2Common/DRLG, DUNGEON, UNITS, ENVIRONMENT *.cpp: private copies and views of header structs (one folder per branch).
-- Source/D2Common/DATATBLS/*.cpp: private copies of header structs (ItemTbls.cpp's D2*DataTbl copies first).
-- Source/D2Game/UNIT/SUnitDmg.cpp, Unknown_005D1080.cpp: their Unit/Game/Seed views of D2UnitStrc, D2GameStrc and D2SeedStrc (one folder per branch).
-- Source/D2Game/SKILLS/*.cpp (Ready as skill-views): the private views of D2SkillsTxt, D2DataTablesStrc (use only, the header is lane 13's), D2UnitStrc and D2GameStrc (Skills, Tables, Unit, Game, MonsterData).
-- Source/D2Game/Quests/*.cpp: the quest-data and callback views (D2QuestData0058EA50Strc and the like) of D2QuestDataStrc.
-- Source/D2Game/**/*.cpp private struct definitions: (1) the ones nothing uses and the private views that only served marked copies of other files' functions (lane5/struct-copies-1, verifying); (2) next, private copies of header structs (21 in 8 files), adapting the code to the shared fields, one folder per branch: GAME first.
+- Source/D2Game/Ai/AiUtil.cpp (aiflags-views, Ready). Everything else claimed earlier today is merged and released, the Unknown_ files included (lane 6: Unknown_0054DAC0.cpp, Unknown_005EFB80.cpp and Unknown_00570420.cpp/Unknown_005D1080.cpp are free; for your file work, ItemMode.cpp's 0x555D20/0x555DA0 sit among the SUNIT functions, see the closing note).
 
 ### Closing note (kept current; the day may end any time)
 - **Done today (merged through #515):** struct-copies-2, monster-views, syn-views, quest-views, quest-ex-views, skill-views, plrtrade-views, d2common-drlg, d2common-dungeon, d2common-env, unused-structs-2, d2common-datatbls-2, root-overseer-views, d2game-shared-types (four records several D2Game files defined alike, now once in D2Game.h as an exact 64-name block), root-views-2, items-views, unit-views, missiles-views, monsterchoose-views, ai-views, missdmg-views. Also merged in #516: moneval-views, anim-views, plrsave-views. Ready above and not yet merged: the lines under Ready.
 - **No unfinished code:** every branch is pushed and verified; there is no -wip branch. Private struct definitions now: D2Game 58 files / about 270, D2Common 48 / about 185 (from 67/342 and 49/213 this morning, other lanes' work included).
 - **Left, with the reason each stopped:**
-  - ITEMS/ItemMode.cpp's Unit/Game views: with the shared signatures its callers inline the file's own copy of D2GAME_GetFreeSpaceEx (0x555DA0), even with that definition moved after them; 0x555DA0/0x555D20 sit among the SUNIT functions, so lane 14 should say where they belong first.
+  - ITEMS/ItemMode.cpp's Unit/Game views: with the shared signatures its callers inline the file's own copy of D2GAME_GetFreeSpaceEx (0x555DA0), even with that definition moved after them; 0x555DA0/0x555D20 sit among the SUNIT functions, so the file-names lane (lane 6 today) should say where they belong first.
   - UNITS/Missile.cpp's MISSILE_CalculateDamageData views: it reads a short at D2MissilesTxt+0x194, inside Include/D2Txt.h's nQty[8]; lane 1's record fix first. Its callees are also defined earlier in the unit, so check inlining.
   - UNIT/SUnitDmg.cpp's Context/Record pair: two implementations of 0x57BF10 there (one marked as a shim); whoever owns the shim should settle that first.
   - DATATBLS/DataTbls.cpp: Include/D2LevelTxt.h's D2DifficultyLevelsTxt is 0x44, the game's record 0x58 (lane 1). LvlTbls.cpp's copies of D2DrlgEnvironmentStrc/D2EnvironmentCycleStrc: D2DrlgRooms.h flips DATATBLS_LoadAutomapTxt (0x61FCF0) after #510 (needs 35 more names ahead of it, or 29 fewer); lane 13 has the file.
@@ -34,6 +27,7 @@ Scope (COORDINATOR.md, LANES 2-5 RESTART): private struct definitions in D2Game 
   - Small offset views whose owning record I couldn't name (MonsterMode.cpp's D2Field14Strc/D2UnkFieldsStrc, Objects.cpp's D2WarpDelayStrc, ObjMode.cpp's D2ContextDataStrc, Debug.cpp's D2Game5347F0Strc, SUnit.cpp's D2W11RoomTile* pair, Unknown_005EFB80.cpp's D2Record5F6E20Strc).
 
 ### Status
+- 20:40 UTC: claims released except AiUtil.cpp (aiflags-views Ready). Scope is down to the items in the closing note, each waiting on another lane; I keep checking the board.
 - 20:17 UTC: #516 took moneval-, anim- and plrsave-views (lines dropped). aiflags-views still Ready.
 - 20:05 UTC: aiflags-views Ready (four lane-5 branches Ready: moneval-, anim-, plrsave-, aiflags-views).
 - 19:41 UTC: #515 took root-views-2, items-, unit-, missiles-, monsterchoose-, ai- and missdmg-views (lines dropped). Ready: moneval-views, anim-views, plrsave-views. aiflags-views (AIUTIL_Check/ToggleAiControlFlag on D2AiControlStrc) verifying on #515.
