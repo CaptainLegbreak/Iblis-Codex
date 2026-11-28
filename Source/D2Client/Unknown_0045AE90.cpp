@@ -13,6 +13,7 @@
 #include "D2CommonApi2.h"
 #include "D2GfxApi.h"
 #include "D2ClientView.h"
+#include "D2TxtTables.h"
 
 
 extern int gnPanelSlideMode; // 0x007A5210
@@ -78,18 +79,7 @@ void __cdecl PLAYER_DrawAutomap()
 
 struct Unicode;
 
-struct D2TileRectStrc;
 
-struct D2TileRectStrc
-{
-    int unk0x00;
-    int nX;
-    int nY;
-    int nWidth;
-    int nHeight;
-    int nOffsetX;
-    int nOffsetY;
-};
 
 
 
@@ -360,18 +350,18 @@ void __stdcall AUTOMAP_DrawUnitTileRect(D2UnitStrc* pUnit)
 {
     D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pUnit);
 // build: symbol ?DUNGEON_GetLvlWarpTxtRecordFromRoomAndUnit@* 0x00619620
-    D2TileRectStrc* pTileRect = DUNGEON_GetLvlWarpTxtRecordFromRoomAndUnit(pRoom, pUnit);
-    if (!pTileRect)
+    D2LvlWarpTxt* pWarp = DUNGEON_GetLvlWarpTxtRecordFromRoomAndUnit(pRoom, pUnit);
+    if (!pWarp)
     {
         return;
     }
     int nX = UNITS_GetXPositionInline(pUnit);
     int nY = UNITS_GetYPositionInline(pUnit);
     DUNGEON_GameSubtileToClientCoords(&nX, &nY);
-    int nLeft = pTileRect->nX - gnAutomapOriginX + nX;
-    int nTop = pTileRect->nY - gnAutomapOriginY + nY;
-    int nRight = pTileRect->nWidth + nLeft;
-    int nBottom = pTileRect->nHeight + nTop;
+    int nLeft = pWarp->dwSelectX - gnAutomapOriginX + nX;
+    int nTop = pWarp->dwSelectY - gnAutomapOriginY + nY;
+    int nRight = pWarp->dwSelectDX + nLeft;
+    int nBottom = pWarp->dwSelectDY + nTop;
     D2GFX_DrawLine(nLeft, nTop, nLeft, nBottom, 0xFF, 0xFF);
     D2GFX_DrawLine(nLeft, nTop, nRight, nTop, 0xFF, 0xFF);
     D2GFX_DrawLine(nLeft, nBottom, nRight, nBottom, 0xFF, 0xFF);
@@ -385,8 +375,8 @@ void __stdcall AUTOMAP_DrawUnitTileRect(D2UnitStrc* pUnit)
     D2GFX_UtilDiamond(&tRect, 0xFF);
     nX = UNITS_GetXPositionInline(pUnit);
     nY = UNITS_GetYPositionInline(pUnit);
-    nX += pTileRect->nOffsetX;
-    nY += pTileRect->nOffsetY;
+    nX += pWarp->dwExitWalkX;
+    nY += pWarp->dwExitWalkY;
     DUNGEON_GameSubtileToClientCoords(&nX, &nY);
     nX += 1;
     tRect.left = nX - gnAutomapOriginX - 0x10;

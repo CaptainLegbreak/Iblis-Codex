@@ -47,8 +47,8 @@ struct D2LvlWarpTxt
     int dwLevelId; // 0x00
     int dwSelectX; // 0x04
     int dwSelectY; // 0x08
-    int dwSelectDX; // 0x0C
-    int dwSelectDY; // 0x10
+    unsigned int dwSelectDX; // 0x0C
+    unsigned int dwSelectDY; // 0x10
     int dwExitWalkX; // 0x14
     int dwExitWalkY; // 0x18
     int dwOffsetX; // 0x1C
