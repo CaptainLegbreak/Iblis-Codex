@@ -12,8 +12,7 @@ Lane 6 restarts for the rest of the day (COORDINATOR.md, "LANE 6 RESTARTS FOR TH
 - Sat Nov 28 14:23:49 PST 2026: **lane6/files-d2game-2** (3bd72dfec, on main 1e3ab50eb = #516; merge-tree clean on #517, and clean with lane13/quest-npc-messages-2). ACT2Q4_GetAndUpdatePalaceNpcState (0x0059F580) joins Quests/a2q4.cpp, whose run it ends (a2q4.cpp before it; only the uncalled 0x0059F820 and Missiles.cpp after), and carries its prefix; Unknown_0059F440.cpp keeps 0x0059F820. The function reads two bytes at D2Act2Quest4Strc+0x12, which D2QuestData.h had as one unused short: they are `unk0x12[2]` now, one member, so no includer's declaration count moves (namecount --diff: only a2q4.cpp and the placeholder, by their own bodies). VERIFIED tree e7b0b1b86699bd852b93e715aa11c53eb55a87d4; Game.exe identical (the first run lost a5q6.cpp to a Wine 'connection reset' and was rerun). Audit guard against #516: no count rose. Linkdebt: no module changed.
 ### Claimed
 
-- Source/D2Game/Unknown_*.cpp except Unknown_00596BB0.cpp (lane 13), with GAME/CCmd.cpp, MONSTER/Monster.cpp and SKILLS/Skills.cpp for the joins (lane 5 released its Unknown_ files and Skills.cpp, thanks).
-- Source/D2Launch/Unknown_0042E5A0.cpp, Unknown_0042E5D0.cpp (lane6/files-d2launch).
+- For the Ready branches only: files-d2game-2 (Source/D2Game/Quests/a2q4.cpp, Unknown_0059F440.cpp, Include/D2QuestData.h's D2Act2Quest4Strc+0x12) and files-bnclient (D2BNClient/BnDownload.cpp, Bnclient/Unknown_00520DC0.cpp). Everything else I claimed today is merged or released.
 
 ### Questions (parked items)
 
