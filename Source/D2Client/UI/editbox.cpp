@@ -174,7 +174,7 @@ public:
 
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
 int __fastcall sub_004B9A00(int nSoundId, int nArg1, int nArg2, int nArg3, int nArg4); // 0x004B9A00
-int __stdcall sub_004F6480(D2GfxDataStrc* pContext, int nX, int nY, int nGamma, int nDrawMode, int nPalette); // 0x004F6480
+void __stdcall TEXTURE_CelDraw(D2GfxDataStrc* pData, int nXPos, int nYPos, unsigned int dwGamma, int eDrawMode, unsigned char* pPalette); // 0x004F6480
 extern D2ButtonStringStrc gaButtonStrings[]; // 0x007275A8
 
 
@@ -429,8 +429,7 @@ int EditBoxImplementation::OnLButtonUp(SMSGHANDLER_PARAMS* pMsg)
 
 #define D2_MIN(a, b) ((a) < (b) ? (a) : (b))
 
-Unicode* __fastcall sub_00526F20(Unicode* pDst, const char* szSrc, int nMaxLength);    // 0x00526F20
-extern "C" const char gszFmtDecimal_006D57BC[];                                                             // 0x006D57BC
+extern "C" const char gszFormatD[];                                                             // 0x006D57BC
 
 // build: symbol ?OnKeyDown@EditBoxImplementation@@UAEHPAUSMSGHANDLER_PARAMS@@@Z 0x004BB620
 // 0x004BB620
@@ -565,9 +564,9 @@ int EditBoxImplementation::OnKeyDown(SMSGHANDLER_PARAMS* pMsg)
                 const unsigned int nMax = nMaxValue;
                 if (atoi(szValue) > nMax)
                 {
-                    sprintf(szValue, gszFmtDecimal_006D57BC, nMax);
+                    sprintf(szValue, gszFormatD, nMax);
                     memset(pText, 0, nMaxLength * 2);
-                    sub_00526F20(pText, szValue, nMaxLength);
+                    Unicode::win2Unicode(pText, szValue, nMaxLength);
                     const int nNewLength = UNICODE_StrLen(pText);
                     nCaret = nNewLength;
                     nTextLength = nNewLength;

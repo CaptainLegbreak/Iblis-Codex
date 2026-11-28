@@ -309,7 +309,7 @@ static CANDIDATELIST* gpImeCandidateList; // 0x007BB5F4
 
 unsigned char gbChatInputOpen; // 0x007BB5E1
 
-void __fastcall sub_00451E10_RegisterHandlerTable(void* hWnd, D2MsgHandlerEntryStrc* pTable, int nCount); // 0x00451E10
+void __fastcall AUTOMAP_UnregisterHandlerTable(void* hWnd, D2MsgHandlerEntryStrc* pTable, unsigned int nCount); // 0x00451E10
 
 
 
@@ -408,12 +408,12 @@ void __stdcall CHAT_OnImeComposition(SMSGHANDLER_PARAMS* pMsg)
 }
 
 
-void __stdcall sub_00420290_HandleMsg(SMSGHANDLER_PARAMS* pMsg); // 0x00420290
+int __stdcall SMsgBreakHandlerChain(SMSGHANDLER_PARAMS* pMsg); // 0x00420290
 
-extern int gdwGlobal_007BB5DC; // 0x007BB5DC
+extern int gnLanguageId; // 0x007BB5DC
 
 
-extern int gnGlobal_007BB5DC;                                                                               // 0x007BB5DC
+extern int gnLanguageId; // 0x007BB5DC
 
 static int gnImeState;                                                                               // 0x007BB5F0
 
@@ -423,9 +423,9 @@ void __stdcall CHAT_HandleImeStartComposition(SMSGHANDLER_PARAMS* pMsg)
     gbImeOpen = 1;
     gwGlobal_007BC850 = 0;
     gwGlobal_007BB5F8 = 0;
-    if (gnGlobal_007BB5DC == 9)
+    if (gnLanguageId == 9)
         gnImeState = 4;
-    else if (gnGlobal_007BB5DC == 8)
+    else if (gnLanguageId == 8)
         gnImeState = 5;
     pMsg->bReturn = 1;
     pMsg->lResult = 0;
@@ -438,11 +438,11 @@ void __stdcall CHAT_ResetImeCompositionMsg(SMSGHANDLER_PARAMS* pMsg)
     gwGlobal_007BC850 = 0;
     gwGlobal_007BB5F8 = 0;
     gnChatDrawCount = -2;
-    if (gdwGlobal_007BB5DC == 6)
+    if (gnLanguageId == 6)
         gbImeOpen = 0;
     pMsg->bReturn = 1;
     pMsg->lResult = 0;
-    sub_00420290_HandleMsg(pMsg);
+    SMsgBreakHandlerChain(pMsg);
 }
 
 // 0x0047AD60
@@ -726,10 +726,10 @@ void __cdecl CHAT_InitChatIme()
 // 0x0047B2E0
 void __cdecl CHAT_CloseChatInput()
 {
-    sub_00451E10_RegisterHandlerTable(WINDOW_GetWindow(), gaChatHandlers, 4);
+    AUTOMAP_UnregisterHandlerTable(WINDOW_GetWindow(), gaChatHandlers, 4);
     if (gbChatInputOpen)
     {
-        sub_00451E10_RegisterHandlerTable(WINDOW_GetWindow(), gaChatInputHandlers, 7);
+        AUTOMAP_UnregisterHandlerTable(WINDOW_GetWindow(), gaChatInputHandlers, 7);
         HIMC__* hImc = ImmGetContext(WINDOW_GetWindow());
         if (hImc)
         {
@@ -1371,7 +1371,7 @@ struct D2OptionEntryStrc;
 
 struct D2EscMenuUIStateStrc;
 
-int __stdcall sub_004F6480(D2GfxDataStrc* pContext, int nX, int nY, int nGamma, int nDrawMode, int nPalette); // 0x004F6480
+void __stdcall TEXTURE_CelDraw(D2GfxDataStrc* pData, int nXPos, int nYPos, unsigned int dwGamma, int eDrawMode, unsigned char* pPalette); // 0x004F6480
 
 
 
@@ -1450,7 +1450,7 @@ D2SplittedTextStrc* __fastcall D2WINFONT_SplitText(Unicode* pText, unsigned int*
 
 extern unsigned short gwChatHistoryCount;                                                          // 0x007BB5E4
 
-extern Unicode gawszChatHistory_007BB840[8][257];                                                           // 0x007BB840
+extern Unicode gawszChatHistory[8][0x101]; // 0x007BB840
 
 // 0x0047B3B0
 static int __stdcall CHAT_CompareCommand(const char* szText, const char* szCommand)
@@ -1494,7 +1494,7 @@ static void CHAT_PushChatHistory(const Unicode* pText)
             gnChatHistoryTail = 7;
     }
     gnChatHistoryCursor = nIndex;
-    memcpy(gawszChatHistory_007BB840[nIndex], pText, sizeof(gawszChatHistory_007BB840[0]));
+    memcpy(gawszChatHistory[nIndex], pText, sizeof(gawszChatHistory[0]));
 }
 
 #define D2_MAX(a, b) ((a) > (b) ? (a) : (b))

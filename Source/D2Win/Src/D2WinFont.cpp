@@ -131,7 +131,7 @@ static void __stdcall FONT_DrawString(const Unicode* wszText, int nX, int nY, in
 
 static void __stdcall FONT_DrawTextLineWithDrawMode(const Unicode* wszText, int nX, int nY, int nWidth, int nColor, int bCentered, int eDrawMode); // 0x00501C30
 
-int __stdcall sub_004F6480(D2GfxDataStrc* pContext, int nX, int nY, int nGamma, int nDrawMode, int nPalette); // 0x004F6480
+void __stdcall TEXTURE_CelDraw(D2GfxDataStrc* pData, int nXPos, int nYPos, unsigned int dwGamma, int eDrawMode, unsigned char* pPalette); // 0x004F6480
 
 extern "C" int __fastcall UNICODE_StrLen(const unsigned short* pText);
 
@@ -810,7 +810,7 @@ static void D2Win_10126_DrawTextFromCache(const Unicode* pText, int nX, int nY)
         {
             D2CharStrc* pChar = ((D2CharStrc* (__fastcall*)(unsigned short))gpfnGetCharInfo)(wc.wChar);
             tContext.nFrame = pChar->nImageIndex;
-            sub_004F6480(&tContext, nX, nY, -1, 5, 0);
+            TEXTURE_CelDraw(&tContext, nX, nY, -1, 5, 0);
             nX += pChar->nWidth;
         }
         else

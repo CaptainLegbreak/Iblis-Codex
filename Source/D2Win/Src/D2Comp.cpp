@@ -201,7 +201,6 @@ Unicode* __fastcall sub_00526700(Unicode*,const Unicode*); // 0x00526700
 
 int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
 
-Unicode* __fastcall sub_00526F20(Unicode*,const char*,int); // 0x00526F20
 
 
 int __fastcall D2Win_10127_SetFont(int); // 0x00502EF0
@@ -1918,7 +1917,7 @@ int __fastcall D2COMP_DrawCompositeLabel(D2CompositeUnitStrc* unit)
  if((flags & gdwBitMasks[6]) || (flags & gdwBitMasks[7])){
   const char* title=D2Win_10160_GetPlayerTitle(unit->nUnitIndex,3*((flags>>5)&1)+2*((flags>>7)&1)+((flags>>6)&1),(flags>>12)&1);
   Unicode titleText[256];
-  sub_00526F20(titleText,title,255);
+  Unicode::win2Unicode(titleText,title,255);
   memset(text,0,sizeof(text));
   sub_005267E0(text,titleText);
   sub_00526700(text,(Unicode*)unit->wszCharName);

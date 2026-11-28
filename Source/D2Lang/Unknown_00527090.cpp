@@ -40,7 +40,6 @@ struct UnicodeChar
 };
 
 Unicode* __fastcall sub_00526700(Unicode* pDest, const Unicode* pSource); // 0x00526700
-Unicode* __fastcall sub_00526F20(Unicode* pDst, const char* szSrc, int nMaxLength); // 0x00526F20
 extern "C" char* __cdecl strcpy(char* szDest, const char* szSource);
 extern "C" unsigned int __cdecl strlen(const char* szString);
 static bool sub_005271A0_EndsWithCharOf(const char* szChars, const Unicode* pText); // 0x005271A0
@@ -143,7 +142,7 @@ void __fastcall sub_005272B0_FormatText(Unicode* pDst, const Unicode* pOwner, co
             strcpy(szSuffix, "' ");
         else
             strcpy(szSuffix, "'s ");
-        sub_00526F20((Unicode*)wszSuffix, szSuffix, strlen(szSuffix));
+        Unicode::win2Unicode((Unicode*)wszSuffix, szSuffix, strlen(szSuffix));
         sub_00526700(pDst, (Unicode*)wszSuffix);
         sub_00526700(pDst, pItem);
         break;
@@ -151,7 +150,7 @@ void __fastcall sub_005272B0_FormatText(Unicode* pDst, const Unicode* pOwner, co
     case 1:
         sub_005267E0(pDst, pItem);
         strcpy(szSuffix, " de ");
-        sub_00526F20((Unicode*)wszSuffix, szSuffix, strlen(szSuffix));
+        Unicode::win2Unicode((Unicode*)wszSuffix, szSuffix, strlen(szSuffix));
         sub_00526700(pDst, (Unicode*)wszSuffix);
         sub_00526700(pDst, pOwner);
         break;
@@ -162,7 +161,7 @@ void __fastcall sub_005272B0_FormatText(Unicode* pDst, const Unicode* pOwner, co
             strcpy(szSuffix, "' ");
         else
             strcpy(szSuffix, "s ");
-        sub_00526F20((Unicode*)wszSuffix, szSuffix, strlen(szSuffix));
+        Unicode::win2Unicode((Unicode*)wszSuffix, szSuffix, strlen(szSuffix));
         sub_00526700(pDst, (Unicode*)wszSuffix);
         sub_00526700(pDst, pItem);
         break;
@@ -173,7 +172,7 @@ void __fastcall sub_005272B0_FormatText(Unicode* pDst, const Unicode* pOwner, co
             strcpy(szSuffix, " d'");
         else
             strcpy(szSuffix, " de ");
-        sub_00526F20((Unicode*)wszSuffix, szSuffix, strlen(szSuffix));
+        Unicode::win2Unicode((Unicode*)wszSuffix, szSuffix, strlen(szSuffix));
         sub_00526700(pDst, (Unicode*)wszSuffix);
         sub_00526700(pDst, pOwner);
         break;
@@ -181,7 +180,7 @@ void __fastcall sub_005272B0_FormatText(Unicode* pDst, const Unicode* pOwner, co
     case 5:
         sub_005267E0(pDst, pItem);
         strcpy(szSuffix, " di ");
-        sub_00526F20((Unicode*)wszSuffix, szSuffix, strlen(szSuffix));
+        Unicode::win2Unicode((Unicode*)wszSuffix, szSuffix, strlen(szSuffix));
         sub_00526700(pDst, (Unicode*)wszSuffix);
         sub_00526700(pDst, pOwner);
         break;
@@ -192,14 +191,14 @@ void __fastcall sub_005272B0_FormatText(Unicode* pDst, const Unicode* pOwner, co
         char szChar[2];
         sub_005267E0(pDst, pItem);
         strcpy(szChar, "(");
-        sub_00526F20((Unicode*)wszChar, szChar, 2);
+        Unicode::win2Unicode((Unicode*)wszChar, szChar, 2);
         sub_00526700(pDst, (Unicode*)wszChar);
         sub_00526700(pDst, pOwner);
         strcpy(szChar, ")");
-        sub_00526F20((Unicode*)wszChar, szChar, 2);
+        Unicode::win2Unicode((Unicode*)wszChar, szChar, 2);
         sub_00526700(pDst, (Unicode*)wszChar);
         strcpy(szChar, " ");
-        sub_00526F20((Unicode*)wszChar, szChar, 2);
+        Unicode::win2Unicode((Unicode*)wszChar, szChar, 2);
         sub_00526700(pDst, (Unicode*)wszChar);
         break;
     }

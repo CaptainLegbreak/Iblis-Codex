@@ -53,7 +53,7 @@ extern "C" void* __cdecl memset(void* destination, int value, unsigned int size)
 
 int __stdcall SCROLLBAR_HandleMouseDown(SMSGHANDLER_PARAMS* pMsg); // 0x00508120
 
-int __stdcall sub_004F6480(D2GfxDataStrc* pContext, int nX, int nY, int nGamma, int nDrawMode, int nPalette); // 0x004F6480
+void __stdcall TEXTURE_CelDraw(D2GfxDataStrc* pData, int nXPos, int nYPos, unsigned int dwGamma, int eDrawMode, unsigned char* pPalette); // 0x004F6480
 
 enum D2C_WinControlTypes
 {
@@ -189,7 +189,7 @@ int __fastcall SCROLLBAR_Draw(D2WinControlStrc* pControl)
         context.pCelFile = pCellFile;
         context.nDirection = 0;
         context.nFrame = pScrollBar->bIsLowerArrowPressed ? 3 : 1;
-        sub_004F6480(&context, nX, nY, -1, 5, 0);
+        TEXTURE_CelDraw(&context, nX, nY, -1, 5, 0);
         context.nFrame = 5;
         if (pScrollBar->controlHeader.nHeight - 10 > 10)
         {
@@ -198,15 +198,15 @@ int __fastcall SCROLLBAR_Draw(D2WinControlStrc* pControl)
             {
                 nOffset += 10;
                 nY -= 10;
-                sub_004F6480(&context, nX, nY, -1, 5, 0);
+                TEXTURE_CelDraw(&context, nX, nY, -1, 5, 0);
             } while (nOffset < pScrollBar->controlHeader.nHeight - 10);
         }
         context.nFrame = pScrollBar->bIsUpperArrowPressed != 0 ? 2 : 0;
-        sub_004F6480(&context, nX,
+        TEXTURE_CelDraw(&context, nX,
             pScrollBar->controlHeader.nImageY - pScrollBar->controlHeader.nHeight + 9,
             -1, 5, 0);
         context.nFrame = 4;
-        sub_004F6480(&context, nX,
+        TEXTURE_CelDraw(&context, nX,
             (pScrollBar->controlHeader.nHeight - 30) * pScrollBar->nCurrentStep / pScrollBar->nMaxSteps
                 - pScrollBar->controlHeader.nHeight + pScrollBar->controlHeader.nImageY + 19,
             -1, 5, 0);
