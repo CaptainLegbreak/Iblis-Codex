@@ -222,8 +222,6 @@ int __cdecl wsprintfA(char* szOut, const char* szFormat, ...);             // 0x
 static int __stdcall SKILLDESC_GetWeaponDamage(int*, int*, int*, int, D2SkillStrc*, int, D2UnitStrc*, int, D2UnitStrc*, int); // 0x004E86F0
 
 
-extern const D2ElemDamageStatsStrc gaElemDamageStats[4];                                          // 0x006DBEF4
-
 #define D2_MAX(a, b) ((a) > (b) ? (a) : (b))
 
 #define D2_MIN(a, b) ((a) < (b) ? (a) : (b))
@@ -244,6 +242,12 @@ extern D2SkillTextPositionStrc gaSkillTextPositions[]; // 0x0072D840
 extern "C" const char gszFormatD[]; // 0x006D57BC
 
 extern const char gszSkillDescFile[]; // 0x006DBF24
+
+// The two elemental-damage tables are declared here, after the names above, on purpose: 0x004E89A0 reloads its two
+// output pointers in an order that depends on how many names precede these two (docs/declaration-order.md).
+// Measured here: equal from 12 names fewer to 10 names more ahead of them, not equal from 15 more.
+extern const D2ElemDamageStatsStrc gaElemDamageStats[4]; // 0x006DBEF4
+extern const int gaElemDamageColors[4]; // 0x006DBEE4
 
 void __fastcall GAME_StrToUpper(Unicode*); // 0x00452180
 
@@ -2910,52 +2914,7 @@ static inline int ApplyRatio_Inline(int nValue, int nMultiplier, int nDivisor)
     return nMultiplier * nValue / nDivisor;
 }
 
-static inline void AddPoisonDamage_Inline(D2UnitStrc* pUnit, int* pMaxDamage, int* pMinDamage, int* pColor)
-{
-    int nMin = STATLIST_UnitGetStatValue(pUnit, STAT_POISONMINDAM, 0);
-    int nMax = STATLIST_UnitGetStatValue(pUnit, STAT_POISONMAXDAM, 0);
-    if (nMax)
-    {
-        int nMastery = STATLIST_UnitGetStatValue(pUnit, STAT_PASSIVE_POIS_MASTERY, 0);
-        if (nMastery)
-        {
-            nMin += ApplyRatio_Inline(nMin, nMastery, 100);
-            nMax += ApplyRatio_Inline(nMax, nMastery, 100);
-        }
-
-        int nLength = STATLIST_UnitGetStatValue(pUnit, STAT_SKILL_POISON_OVERRIDE_LENGTH, 0);
-        if (nLength <= 0)
-        {
-            int nCount = STATLIST_UnitGetStatValue(pUnit, STAT_POISON_COUNT, 0);
-            if (nCount <= 1)
-            {
-                nCount = 1;
-            }
-            nLength = STATLIST_UnitGetStatValue(pUnit, STAT_POISONLENGTH, 0) / nCount;
-        }
-
-        nMax = nLength * nMax >> 8;
-        nMin = nLength * nMin >> 8;
-        *pColor = 2;
-        *pMinDamage += nMin;
-        *pMaxDamage += nMax;
-    }
-    else
-    {
-    }
-}
-
-static inline void AddPoisonDamageAndClamp_Inline(D2UnitStrc* pUnit, int* pMaxDamage, int* pMinDamage, int* pColor)
-{
-    AddPoisonDamage_Inline(pUnit, pMaxDamage, pMinDamage, pColor);
-
-    if (*pMaxDamage > 0)
-    {
-        *pMinDamage = *pMinDamage < 1 ? 1 : *pMinDamage;
-        *pMaxDamage = D2_MAX(*pMinDamage + 1, *pMaxDamage);
-    }
-}
-
+// 0x004E89A0
 int __stdcall sub_004E89A0_GetElementalDamage(D2UnitStrc* pUnit, int* pMinDamage, int* pMaxDamage, int* pColor, D2SkillStrc* pSkill)
 {
     for (int i = 0; i < 4; ++i)
@@ -2981,12 +2940,44 @@ int __stdcall sub_004E89A0_GetElementalDamage(D2UnitStrc* pUnit, int* pMinDamage
         *pMaxDamage += nMax;
         if (nMin || nMax)
         {
-// build: symbol ?gaElemDamageColors@* 0x006DBEE4
             *pColor = gaElemDamageColors[i];
         }
     }
 
-    AddPoisonDamageAndClamp_Inline(pUnit, pMaxDamage, pMinDamage, pColor);
+    int nPoisonMin = STATLIST_UnitGetStatValue(pUnit, STAT_POISONMINDAM, 0);
+    int nPoisonMax = STATLIST_UnitGetStatValue(pUnit, STAT_POISONMAXDAM, 0);
+    if (nPoisonMax)
+    {
+        int nMastery = STATLIST_UnitGetStatValue(pUnit, STAT_PASSIVE_POIS_MASTERY, 0);
+        if (nMastery)
+        {
+            nPoisonMin += ApplyRatio_Inline(nPoisonMin, nMastery, 100);
+            nPoisonMax += ApplyRatio_Inline(nPoisonMax, nMastery, 100);
+        }
+
+        int nLength = STATLIST_UnitGetStatValue(pUnit, STAT_SKILL_POISON_OVERRIDE_LENGTH, 0);
+        if (nLength <= 0)
+        {
+            int nCount = STATLIST_UnitGetStatValue(pUnit, STAT_POISON_COUNT, 0);
+            if (nCount <= 1)
+            {
+                nCount = 1;
+            }
+            nLength = STATLIST_UnitGetStatValue(pUnit, STAT_POISONLENGTH, 0) / nCount;
+        }
+
+        nPoisonMax = nLength * nPoisonMax >> 8;
+        nPoisonMin = nLength * nPoisonMin >> 8;
+        *pColor = 2;
+        *pMinDamage += nPoisonMin;
+        *pMaxDamage += nPoisonMax;
+    }
+
+    if (*pMaxDamage > 0)
+    {
+        *pMinDamage = *pMinDamage < 1 ? 1 : *pMinDamage;
+        *pMaxDamage = D2_MAX(*pMinDamage + 1, *pMaxDamage);
+    }
 
     if (pSkill)
     {
