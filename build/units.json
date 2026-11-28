@@ -29525,16 +29525,6 @@
    ]
   },
   {
-   "file": "Source/D2Client/Unknown_004E89A0.cpp",
-   "rank": 1,
-   "functions": [
-    {
-     "va": "0x004E89A0",
-     "length": 1000
-    }
-   ]
-  },
-  {
    "file": "Source/D2Client/UI/SkillDesc.cpp",
    "rank": 0,
    "functions": [
@@ -29793,6 +29783,10 @@
     {
      "va": "0x004E86F0",
      "length": 675
+    },
+    {
+     "va": "0x004E89A0",
+     "length": 1000
     },
     {
      "va": "0x004E8D90",
