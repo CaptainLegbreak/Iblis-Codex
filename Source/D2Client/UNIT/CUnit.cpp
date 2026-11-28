@@ -35,6 +35,7 @@
 #include "D2DDrawApi.h"
 #include "D2ClientHireling.h"
 #include "D2TxtTables.h"
+#include "D2ClientUnitSpawn.h"
 
 struct D2PoolSystemStrc;
 extern "C" const char gszEmptyAssertText;                                                                   // 0x006CC837
@@ -123,21 +124,7 @@ int __stdcall sub_O05_EmitArg_SkillId(D2UnitStrc* pUnit);
 
 struct D2GfxLightStrc;
 
-struct D2UnitSpawnExtraStrc
-{
-    int nArg10;
-    int nArg14;
-};
 
-struct D2UnitSpawnStrc
-{
-    unsigned int nUnitId;
-    int nClassId;
-    int nX;
-    int nY;
-    D2UnitSpawnExtraStrc tExtra;
-    int nMode;
-};
 
 
 void __fastcall DLIGHTMAP_ReleaseLight(D2GfxLightStrc* pLight);                                   // 0x004743D0
@@ -457,9 +444,7 @@ static int __stdcall CUNIT_CheckMonsterSkillSelect(D2UnitStrc* pUnit, D2UnitStrc
 
 union D2SeedStrc;
 
-struct D2UnitSpawnExtraStrc;
 
-struct D2UnitSpawnStrc;
 
 typedef void (__fastcall* UNITFN)(D2UnitStrc* pUnit);
 
@@ -2928,14 +2913,14 @@ D2UnitStrc* __fastcall CUNIT_AddClientMonster(D2UnitSpawnStrc* pSpawn, void* pAr
 
     SEED_InitLowSeed(&pUnit->pSeed, pUnit->dwInitSeed);
     MONSTER_SetClientFlags(pUnit, 0);
-    MONUNIQUE_ToggleMonTypeFlag(pUnit, (unsigned short)pSpawn->tExtra.nArg10, 1);
+    MONUNIQUE_ToggleMonTypeFlag(pUnit, (unsigned short)pSpawn->tExtra.nMonTypeFlags, 1);
 // build: symbol ?MONUNIQUE_CheckMonTypeFlag@* 0x004AC7E0
     if (MONUNIQUE_CheckMonTypeFlag(pUnit, 2))
     {
         sub_004AC7A0(pUnit, nArg5);
     }
 
-    MONSTER_SetOwnerGUID(pUnit, pSpawn->tExtra.nArg14);
+    MONSTER_SetOwnerGUID(pUnit, pSpawn->tExtra.nOwnerGUID);
     MONSTERS_SetMonsterNameInMonsterData(pUnit, D2LANG_GetStringFromTblIndex(pMonStatsTxtRecord->wNameStr));
     if (pArg3)
     {

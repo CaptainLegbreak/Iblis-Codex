@@ -86,7 +86,6 @@ void __cdecl RECORD_AddRecordChunk()
 }
 
 
-struct D2ChatMessageStrc { D2WinControlStrc* pControl; unsigned int nMessage; };
 
 // 0x00451450
 void __stdcall RECORD_RecordMessage(unsigned int uMessage, unsigned int wParam, int lParam)

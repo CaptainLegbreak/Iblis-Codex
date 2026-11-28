@@ -31,6 +31,7 @@
 #include "D2CommonApi3.h"
 #include "D2ClientOverlay.h"
 #include "D2ClientPacketTable.h"
+#include "D2ClientUnitSpawn.h"
 
 struct D2ActiveRoomStrc;
 
@@ -748,9 +749,7 @@ struct D2MonStatsTxt;
 
 struct D2MonStats2Txt;
 
-struct D2UnitSpawnExtraStrc;
 
-struct D2UnitSpawnStrc;
 
 extern "C"
 __declspec(noreturn)
@@ -796,9 +795,7 @@ struct D2PacketSpawnStrc
 };
 #pragma pack(pop)
 
-struct D2UnitSpawnExtraStrc { int nFlags, nUniqueId; };
 
-struct D2UnitSpawnStrc { unsigned int nUnitId; int nClassId, nX, nY; D2UnitSpawnExtraStrc tExtra; int nMode; };
 
 
 
@@ -3128,7 +3125,7 @@ void __fastcall SCMD_HandleAssignMonster(D2PacketSpawnStrc* pPacket)
     }
     unsigned char* pMods = 0;
     unsigned short nFlags = 0;
-    int nUniqueId = -1;
+    int nOwnerGUID = -1;
     int nSpecial = 0;
     unsigned short nPalette = 0;
     if (BITMANIP_Read(&tBuffer, 1))
@@ -3145,7 +3142,7 @@ void __fastcall SCMD_HandleAssignMonster(D2PacketSpawnStrc* pPacket)
         for (unsigned char nMod = (unsigned char)BITMANIP_Read(&tBuffer, 8); nMod; nMod = (unsigned char)BITMANIP_Read(&tBuffer, 8))
             aMods[nModIndex++] = nMod;
         nPalette = (unsigned char)BITMANIP_Read(&tBuffer, 16);
-        if (BITMANIP_Read(&tBuffer, 1)) nUniqueId = BITMANIP_Read(&tBuffer, 32);
+        if (BITMANIP_Read(&tBuffer, 1)) nOwnerGUID = BITMANIP_Read(&tBuffer, 32);
     }
     D2UnitSpawnStrc tSpawn;
     memset(&tSpawn, 0, sizeof(tSpawn));
@@ -3153,8 +3150,8 @@ void __fastcall SCMD_HandleAssignMonster(D2PacketSpawnStrc* pPacket)
     tSpawn.nClassId = nClassId;
     tSpawn.nX = nX;
     tSpawn.nY = nY;
-    tSpawn.tExtra.nFlags = nFlags;
-    tSpawn.tExtra.nUniqueId = nUniqueId;
+    tSpawn.tExtra.nMonTypeFlags = nFlags;
+    tSpawn.tExtra.nOwnerGUID = nOwnerGUID;
     tSpawn.nMode = nMode;
     PALSHIFT_LoadPalShift(nClassId);
     D2UnitStrc* pUnit = CUNIT_AddClientMonster(&tSpawn, pComponents, pMods, nPalette, nSpecial, 0);
