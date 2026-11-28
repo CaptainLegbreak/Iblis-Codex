@@ -100,8 +100,6 @@ struct D2WinImageClickRectStrc;
 
 struct D2WinImageStrc;
 
-struct D2CropRectStrc;
-
 struct D2GfxDataStrc;
 
 struct D2CharStrc;

@@ -229,31 +229,31 @@ int __fastcall IMAGE2_Draw(D2WinControlStrc* pControl)
 }
 
 // 0x004FD340
-static void __stdcall IMAGE_DrawTiled(const D2CropRectStrc* pDst, const D2CropRectStrc* pSrc, D2GfxDataStrc* pGfxData)
+static void __stdcall IMAGE_DrawTiled(const D2BoundsStrc* pDst, const D2BoundsStrc* pSrc, D2GfxDataStrc* pGfxData)
 {
-    const int nSrcWidth = pSrc->nX1 - pSrc->nX0;
-    const int nDstWidth = pDst->nX1 - pDst->nX0;
-    const int nSrcHeight = pSrc->nY1 - pSrc->nY0;
-    const int nDstHeight = pDst->nY1 - pDst->nY0;
+    const int nSrcWidth = pSrc->nRight - pSrc->nLeft;
+    const int nDstWidth = pDst->nRight - pDst->nLeft;
+    const int nSrcHeight = pSrc->nBottom - pSrc->nTop;
+    const int nDstHeight = pDst->nBottom - pDst->nTop;
     if (nSrcWidth == nDstWidth && nSrcHeight == nDstHeight)
     {
-        TEXTURE_CelDrawClipped(pGfxData, pDst->nX0 - pSrc->nX0, pDst->nY1 - pSrc->nY1 + 256, (void*)pDst, DRAWMODE_NORMAL);
+        TEXTURE_CelDrawClipped(pGfxData, pDst->nLeft - pSrc->nLeft, pDst->nBottom - pSrc->nBottom + 256, (void*)pDst, DRAWMODE_NORMAL);
         return;
     }
 
     const int nColumns = (nDstWidth + nSrcWidth - 1) / nSrcWidth;
     const int nRows = (nDstHeight + nSrcHeight - 1) / nSrcHeight;
-    int nY = pDst->nY0 - pSrc->nY0 + 256;
-    D2CropRectStrc tRect;
+    int nY = pDst->nTop - pSrc->nTop + 256;
+    D2BoundsStrc tRect;
     for (int j = 0; j < nRows; ++j)
     {
-        int nX = pDst->nX0 - pSrc->nX0;
+        int nX = pDst->nLeft - pSrc->nLeft;
         for (int i = 0; i < nColumns; ++i)
         {
-            tRect.nX0 = D2_MAX(pDst->nX0, pSrc->nX0 + nX);
-            tRect.nX1 = D2_MIN(pDst->nX1, tRect.nX0 + nSrcWidth);
-            tRect.nY0 = D2_MAX(pDst->nY0, pSrc->nY0 + nY - 256);
-            tRect.nY1 = D2_MIN(pDst->nY1, tRect.nY0 + nSrcHeight);
+            tRect.nLeft = D2_MAX(pDst->nLeft, pSrc->nLeft + nX);
+            tRect.nRight = D2_MIN(pDst->nRight, tRect.nLeft + nSrcWidth);
+            tRect.nTop = D2_MAX(pDst->nTop, pSrc->nTop + nY - 256);
+            tRect.nBottom = D2_MIN(pDst->nBottom, tRect.nTop + nSrcHeight);
             TEXTURE_CelDrawClipped(pGfxData, nX, nY, &tRect, DRAWMODE_NORMAL);
             nX += nSrcWidth;
         }
@@ -296,20 +296,20 @@ int __fastcall IMAGE_Draw(D2WinControlStrc* pControl)
     nY[1] = pImage->controlHeader.nImageY - pImage->controlHeader.nHeight + nBorderY;
     nY[2] = pImage->controlHeader.nImageY - nBorderY;
     nY[3] = pImage->controlHeader.nImageY;
-    D2CropRectStrc tDst;
-    D2CropRectStrc tSrc;
+    D2BoundsStrc tDst;
+    D2BoundsStrc tSrc;
     for (int j = 0; j < 3; ++j)
     {
-        tSrc.nY0 = nSrcY[j];
-        tSrc.nY1 = nSrcY[j + 1];
+        tSrc.nTop = nSrcY[j];
+        tSrc.nBottom = nSrcY[j + 1];
         for (int i = 0; i < 3; ++i)
         {
-            tDst.nX0 = nX[i];
-            tDst.nX1 = nX[i + 1];
-            tDst.nY0 = nY[j];
-            tDst.nY1 = nY[j + 1];
-            tSrc.nX0 = nSrcX[i];
-            tSrc.nX1 = nSrcX[i + 1];
+            tDst.nLeft = nX[i];
+            tDst.nRight = nX[i + 1];
+            tDst.nTop = nY[j];
+            tDst.nBottom = nY[j + 1];
+            tSrc.nLeft = nSrcX[i];
+            tSrc.nRight = nSrcX[i + 1];
             IMAGE_DrawTiled(&tDst, &tSrc, &tGfxData);
         }
     }
