@@ -22,6 +22,7 @@
 #include "D2WinTypes.h"
 
 #include "D2Unicode.h"
+#include "D2WinPalette.h"
 #include "FogApi.h"
 #include "D2CommonApi.h"
 #include "D2LangApi.h"
@@ -222,8 +223,6 @@ extern "C" const char gszPalDat[];                                              
 
 void __fastcall D2COMP_InitEmblemColorTables();                                                                // 0x005055D0
 
-struct D2Palette256Strc;
-
 extern "C" __declspec(dllimport) int __stdcall MessageBoxA(void* hWnd, const char* szText, const char* szCaption, unsigned int nType); // 0x006CC464
 
 D2ArchiveHandleStrc* __fastcall sub_00517332_LoadMpqFile(const char* szFileName, void* hFile, void* pfShowMessage, int nPriority); // 0x00517332
@@ -242,10 +241,6 @@ extern D2ArchiveHandleStrc* gpD2XTalkMPQ; // 0x007D5618
 
 extern D2ArchiveHandleStrc* gpD2MusicMPQ; // 0x007D5628
 
-struct D2Palette256Strc
-{
-    unsigned char data[0x100];
-};
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(); // 0x006CC260
 
