@@ -2837,12 +2837,14 @@ int __fastcall BNDOWNLOAD_HandleLogonChallenge(const int* pData, unsigned int nS
 int __fastcall BNDOWNLOAD_HandleStartAdvex(const int* pData, unsigned int nSize); // 0x00520D60
 int __fastcall BNDOWNLOAD_HandleLogonChallengeEx(const int* pData, unsigned int nSize); // 0x00520D70
 int __fastcall BNDOWNLOAD_HandleLogonResponse(const int* pData, unsigned int nSize); // 0x00520DA0
-extern "C" void __cdecl BNDOWNLOAD_HandleStatus(); // 0x00520DC0
+struct D2BnReply00520DC0Strc;
+int __fastcall BNDOWNLOAD_HandleStatus(D2BnReply00520DC0Strc* pReply); // 0x00520DC0
 struct D2VersionReplyStrc;
 int __fastcall BNDOWNLOAD_HandleReportVersion(D2VersionReplyStrc* pReply, int nSize); // 0x00520E50
 int __fastcall BNDOWNLOAD_HandleStartVersioning(const D2BnStartVersioningStrc* pData, unsigned int nSize); // 0x00520F60
 int __fastcall BNDOWNLOAD_HandlePing(const void* pData, unsigned int nSize); // 0x00520FC0
-extern "C" void __cdecl BNDOWNLOAD_HandleCdKeyReply(); // 0x00520FE0
+struct D2BnReplyStrc;
+int __fastcall BNDOWNLOAD_HandleCdKeyReply(D2BnReplyStrc* pReply); // 0x00520FE0
 int __fastcall BNDOWNLOAD_HandleServerList(const void* pData, unsigned int nSize); // 0x005210A0
 int __fastcall BNDOWNLOAD_HandleGetChannelList(const void* pData, unsigned int nSize); // 0x005210C0
 int __fastcall BNDOWNLOAD_HandleGetAdvListEx(const void* pData, unsigned int nSize); // 0x005210D0
