@@ -2,6 +2,20 @@
 
 Written by lane 6 only. Newest entries at the top of each section; delete what is done.
 
+## 2026-11-28 restart
+
+Lane 6 restarts for the rest of the day (COORDINATOR.md, "LANE 6 RESTARTS FOR THE REST OF THE DAY"): Blizzard's file names for the 110 `Unknown_<VA>.cpp` files outside D2Client, from the evidence the code carries; joins where a file belongs to an existing one; the rest listed with the reason. Lane 14's findings (lanes/lane14.md, 01:00 and 01:15 PT) are the starting point: it left all 16 D2Game and 16 D2Common files with reasons, so I look for evidence it didn't use (.rdata/.data/.bss order, static callees, asserts) before listing them again.
+
+### Ready
+
+### Claimed
+
+- Source/D2Game/Unknown_*.cpp except those other lanes hold today (Unknown_00570420.cpp and Unknown_005D1080.cpp: lane 5; Unknown_00596BB0.cpp: lane 13): 00535E80, 0053EFC0, 005415A0, 0054DAC0, 00555C90, 0055B7E0, 0056B180, 00573470, 005947E0, 0059F440, 005EFB80, 005FD470, 005FD850. Next, D2Common's.
+
+### Status
+
+- Sat Nov 28 12:36:35 PST 2026: started. Read COORDINATOR.md's entry, lanes/lane14.md, docs/declaration-order.md. Baseline full build of #516 running. D2Game first.
+
 Status (Thu Nov 26 2026, 22:03 PT): decls-4 merged; names-sub-4 Ready, full build identical. Emit helpers in my modules re-tried after the joins: all 31 are still needed.
 
 ## Ready
