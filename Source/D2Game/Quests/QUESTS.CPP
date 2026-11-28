@@ -1086,8 +1086,8 @@ void __fastcall QUESTS_StatusCyclerEx(D2GameStrc* game,D2UnitStrc* player,unsign
    if(pQuestInfo->pfStatusFilter(pQuestInfo,player,game->pQuestControl->pQuestFlags,flags,&state)==1)
     packet.nState=state;
   }
-  if(pQuestInfo->eFilter==1) packet.field_4=ACT1Q1_GetMonstersToBeKilled(pQuestInfo);
-  else if(pQuestInfo->eFilter==36) packet.field_4=ACT5Q2_GetBarbsToBeRescued(pQuestInfo);
+  if(pQuestInfo->eFilter==1) packet.nParam=ACT1Q1_GetMonstersToBeKilled(pQuestInfo);
+  else if(pQuestInfo->eFilter==36) packet.nParam=ACT5Q2_GetBarbsToBeRescued(pQuestInfo);
   SCMD_SendPacket0x5D(client,&packet);
  }
 }
