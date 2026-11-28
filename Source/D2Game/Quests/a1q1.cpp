@@ -88,8 +88,6 @@ extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
 extern "C" __declspec(dllimport) int __stdcall IsBadCodePtr(FARPROC lpfn); // 0x006CC34C
 
-extern "C" unsigned int gnAct1Quest1NpcIndices[]; // 0x00736CD0
-
 
 int __fastcall QUESTS_CheckPlayerGUID(D2QuestDataStrc* pQuest, int dwGUID); // 0x005452C0
 
@@ -121,7 +119,72 @@ struct D2MonsterRegionStrc;
 
 typedef int (__fastcall* SUNIT_ITERATEFN)(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pArg);
 
-extern D2NPCMessageTableStrc gpAct1Q1NpcMessages; // 0x007366B0
+D2NPCMessageTableStrc gpAct1Q1NpcMessages[8] = { // 0x007366B0
+    {
+        {
+            { MONSTER_AKARA, 64, 0, 0 }
+        },
+        1
+    },
+    {
+        {
+            { MONSTER_AKARA, 65, 0, 2 },
+            { MONSTER_WARRIV1, 70, 0, 2 },
+            { MONSTER_GHEED, 69, 0, 2 },
+            { MONSTER_KASHYA, 66, 0, 2 },
+            { MONSTER_CHARSI, 67, 0, 2 }
+        },
+        5
+    },
+    {
+        {
+            { MONSTER_KASHYA, 72, 0, 2 },
+            { MONSTER_WARRIV1, 75, 0, 2 },
+            { MONSTER_CHARSI, 73, 0, 2 },
+            { MONSTER_AKARA, 71, 0, 2 },
+            { MONSTER_GHEED, 74, 0, 2 }
+        },
+        5
+    },
+    {
+        {
+            { MONSTER_KASHYA, 77, 0, 2 },
+            { MONSTER_WARRIV1, 80, 0, 2 },
+            { MONSTER_CHARSI, 78, 0, 2 },
+            { MONSTER_AKARA, 76, 0, 0 },
+            { MONSTER_GHEED, 79, 0, 2 }
+        },
+        5
+    },
+    {
+        {
+            { MONSTER_WARRIV1, 80, 0, 2 },
+            { MONSTER_CHARSI, 78, 0, 2 },
+            { MONSTER_GHEED, 79, 0, 2 }
+        },
+        3
+    },
+    {
+        {
+            { -1, 0, 0, 2 }
+        },
+        0
+    },
+    {
+        {
+            { -1, 0, 0, 2 }
+        },
+        0
+    },
+    {
+        {
+            { -1, 0, 0, 2 }
+        },
+        0
+    }
+};
+
+extern "C" unsigned int gnAct1Quest1NpcIndices[6] = { 0xFFFFFFFF, 0, 1, 2, 3, 4 }; // 0x00736CD0
 
 void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
 
@@ -338,7 +401,7 @@ void __fastcall ACT1Q1_InitQuestData(D2QuestDataStrc* pQuestData)
     pQuestData->pCallback[11] = ACT1Q1_Callback11_ScrollMessage;
     pQuestData->pCallback[13] = ACT1Q1_Callback13_PlayerStartedGame;
 
-    pQuestData->pNPCMessages = &gpAct1Q1NpcMessages;
+    pQuestData->pNPCMessages = gpAct1Q1NpcMessages;
     pQuestData->bActive = 1;
     pQuestData->fState = 1;
     D2Act1Quest1Strc* pQuestDataEx = (D2Act1Quest1Strc*)FOG_AllocPool(pQuestData->pGame->pMemoryPool, sizeof(D2Act1Quest1Strc), "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a1q1.cpp", 750, 0);

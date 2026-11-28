@@ -71,8 +71,6 @@ struct D2UnitGfxDataStrc;
 
 
 
-extern int gbRightClickConsumed; // 0x007A0670
-
 extern int gbPopupDismissed; // 0x007A5254
 
 

@@ -72,6 +72,11 @@ struct D2ScatterRateStrc;
 typedef void (__fastcall* MissileInitFunc)(D2UnitStrc* pMissile, int nArg);
 
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
+// memset is the library function in this file, not the compiler's built-in: MISSILE_CltDoRandomTrail (0x004D3630) and
+// MISSILE_CltDoFallingSpawn (0x004D66E0) keep their calls ahead of it and store at once after it, which the compiler
+// does only when the fill is a call it knows nothing about. The parameter blocks cleared with `= {}` are the ones
+// whose stores it schedules freely (seven functions need that form with this pragma).
+#pragma function(memset)
 
 extern D2DataTablesStrc* sgptDataTables; // 0x00744304
 
@@ -4531,8 +4536,7 @@ void __fastcall MISSILE_CltDoEruption(D2UnitStrc* pMissile)
 // 0x004CE530
 static D2UnitStrc* __stdcall MISSILE_SpawnSubMissile(D2UnitStrc* pOwner, int nMissile, int nSpread, D2UnitStrc* pMissile)
 {
-    D2MissileStrc tMissile;
-    memset(&tMissile, 0, sizeof(tMissile));
+    D2MissileStrc tMissile = {};
     tMissile.dwFlags = 2;
     tMissile.nMissile = nMissile;
     tMissile.pOwner = pOwner;
@@ -6755,8 +6759,7 @@ void __fastcall MISSILE_CreateBurstAt(D2UnitStrc* pUnit, int nX, int nY, int nCo
         }
     }
 
-    D2MissileStrc tParams;
-    memset(&tParams, 0, sizeof(tParams));
+    D2MissileStrc tParams = {};
     tParams.dwFlags = 0x01;
     tParams.dwFlags |= 0x200;
     if (pMissilesTxtRecord->nRandFrames)
@@ -6864,8 +6867,7 @@ void __fastcall MISSILE_CltDoSubMissileTimers(D2UnitStrc* pMissile)
         int nTimer = MISSILE_GetTargetY(pMissile);
         if (nTimer <= 0)
         {
-            D2MissileStrc tMissile;
-            memset(&tMissile, 0, sizeof(tMissile));
+            D2MissileStrc tMissile = {};
             tMissile.dwFlags = 0x102;
             tMissile.nMissile = pMissilesTxtRecord->wCltSubMissile[1];
             tMissile.pOwner = pOwner;
@@ -7020,8 +7022,7 @@ int __fastcall MISSILE_CreateMissileFan(D2UnitStrc* pOwner, D2UnitStrc* pOrigin,
         return 0;
     }
 
-    D2MissileStrc tMissile;
-    memset(&tMissile, 0, sizeof(tMissile));
+    D2MissileStrc tMissile = {};
     tMissile.dwFlags = 0x1F;
     tMissile.pOwner = pOwner;
     tMissile.pOrigin = pOrigin;
@@ -7059,8 +7060,7 @@ int __fastcall MISSILE_CreateChildMissile(D2UnitStrc* unit)
   range=SKILLS_EvaluateSkillFormula(owner,skill->dwCalc[0],skillId,level);
   if(range<5)range=5;
  }
- D2MissileStrc params;
- memset(&params,0,sizeof(params));
+ D2MissileStrc params = {};
  params.pOwner=owner;
  params.dwFlags=1;
  params.nMissile=missile->wCltHitSubMissile[0];
@@ -7279,7 +7279,6 @@ static inline unsigned int SEED_RollUnitSeedWideInline(D2UnitStrc* pUnit)
 // 0x004D6820
 void __fastcall MISSILE_CltDoSpreadSpawn(D2UnitStrc* pMissile)
 {
-    D2MissileStrc missileParams;
     D2UnitStrc* pNew;
     int nY;
     int nX;
@@ -7309,7 +7308,7 @@ void __fastcall MISSILE_CltDoSpreadSpawn(D2UnitStrc* pMissile)
             int nSkill = sub_0064A280_GetSkill(pMissile);
             if (pOwner)
             {
-                memset(&missileParams, 0, sizeof(missileParams));
+                D2MissileStrc missileParams = {};
                 missileParams.dwFlags = 1;
                 missileParams.pOwner = pOwner;
                 missileParams.nX = pSpread->nOffsetX + nX;
@@ -7330,7 +7329,7 @@ void __fastcall MISSILE_CltDoSpreadSpawn(D2UnitStrc* pMissile)
 
     if (nRemaining < 0xA5 && !(nRemaining % 2))
     {
-        memset(&missileParams, 0, sizeof(missileParams));
+        D2MissileStrc missileParams = {};
         missileParams.dwFlags = 0x21;
         missileParams.pOwner = pOwner;
         missileParams.nX = UNITS_GetUnitXPosition(pMissile);
@@ -7355,7 +7354,7 @@ void __fastcall MISSILE_CltDoSpreadSpawn(D2UnitStrc* pMissile)
     {
         const int nX2 = UNITS_GetUnitXPosition(pMissile) - 13;
         const int nY2 = UNITS_GetUnitYPosition(pMissile) + 3;
-        memset(&missileParams, 0, sizeof(missileParams));
+        D2MissileStrc missileParams = {};
         missileParams.dwFlags = 0x21;
         missileParams.pOwner = pOwner;
         missileParams.nX = nX2;
@@ -7439,8 +7438,7 @@ int __fastcall MISSILE_CltHitRingSubMissiles(D2UnitStrc* pMissile, D2UnitStrc* p
     const int nX = UNITS_GetUnitXPosition(pMissile);
     const int nY = UNITS_GetUnitYPosition(pMissile);
 
-    D2MissileStrc tMissile;
-    memset(&tMissile, 0, sizeof(tMissile));
+    D2MissileStrc tMissile = {};
     tMissile.pOwner = pOwner;
     tMissile.dwFlags = 0x4001;
     tMissile.nSkill = nSkill;
@@ -7633,5 +7631,179 @@ int __fastcall MISSILE_CltHitClearGlobals(D2UnitStrc* pMissile, D2UnitStrc* pUni
     }
     return 0;
 }
+
+
+
+
+struct D2MissilesTxt;
+
+struct D2MissileStrc;
+
+union D2SeedStrc;
+
+struct D2UnitStrc;
+
+struct D2DataTablesStrc;
+
+extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
+
+extern D2DataTablesStrc* sgptDataTables; // 0x00744304
+
+
+D2UnitStrc* __fastcall MISSILE_CreateClientMissile(D2MissileStrc* pMissileParams); // 0x004CD540
+
+
+extern "C" const char gszEmptyAssertText; // 0x006CC837
+
+
+extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
+
+unsigned int __fastcall SEED_RollLimitedRandomNumber(D2SeedStrc* pSeed, int nMax); // 0x0045C390
+
+
+static void __stdcall MISSILE_SpawnScattered(int nRange, int nMissile, D2UnitStrc* pMissile); // 0x004D1300
+
+
+static int MISSILE_UseCharge(D2UnitStrc* pMissile);                                            // 0x004CD310
+
+static int MISSILE_UseCharge(D2UnitStrc* pMissile); // 0x004CD310
+
+
+// 0x004D3630
+void __fastcall MISSILE_CltDoRandomTrail(D2UnitStrc* pMissile)
+{
+    D2UnitStrc* pOwner = CUNIT_GetOwnerUnit(pMissile);
+    if (PATH_HasEnteredNewSubtile(pMissile->pDynamicPath))
+    {
+        D2MissilesTxt* pMissilesTxtRecord = SKILLS_GetMissilesTxtRecord(pMissile->dwClassId);
+        if (!pMissilesTxtRecord || pMissilesTxtRecord->wCltSubMissile[0] < 0)
+        {
+            MISSILE_CltDoDefault(pMissile);
+            return;
+        }
+
+        const int nX = CLIENTS_GetUnitX(pMissile);
+        D2MissileStrc tParams;
+        memset(&tParams, 0, sizeof(tParams));
+        tParams.dwFlags = 0x21;
+        tParams.pOwner = pOwner;
+        tParams.nX = nX;
+        tParams.nY = CLIENTS_GetUnitY(pMissile);
+        tParams.nSkill = MISSILE_GetSkill(pMissile);
+        tParams.nSkillLevel = MISSILE_GetLevel(pMissile);
+        tParams.nMissile = pMissilesTxtRecord->wCltSubMissile[0];
+        D2MissilesTxt* pSubMissileTxtRecord = SKILLS_GetMissilesTxtRecord(tParams.nMissile);
+        if (!pSubMissileTxtRecord)
+        {
+            MISSILE_CltDoDefault(pMissile);
+            return;
+        }
+
+        const short nRange = pSubMissileTxtRecord->wRange;
+        if (nRange)
+        {
+            tParams.dwFlags = 0x8021;
+            tParams.nRange = nRange;
+        }
+
+        if (pMissilesTxtRecord->wCltSubMissile[1] >= 0)
+        {
+            if (pMissilesTxtRecord->wCltSubMissile[2] >= 0)
+            {
+                switch (SEED_RollLimitedRandomNumber(&pMissile->pSeed, 3))
+                {
+                case 0:
+                    tParams.nMissile = pMissilesTxtRecord->wCltSubMissile[1];
+                    break;
+                case 1:
+                    tParams.nMissile = pMissilesTxtRecord->wCltSubMissile[2];
+                    break;
+                }
+            }
+            else if (!SEED_RollLimitedRandomNumber(&pMissile->pSeed, 2))
+            {
+                tParams.nMissile = pMissilesTxtRecord->wCltSubMissile[1];
+            }
+        }
+
+        const int nChance = pMissilesTxtRecord->dwCltParam[0];
+        if (!nChance || SEED_RollLimitedRandomNumber(&pMissile->pSeed, nChance))
+            tParams.dwFlags |= 0x4000;
+
+        tParams.nTargetX = CLIENTS_GetUnitX(pMissile);
+        tParams.nTargetY = CLIENTS_GetUnitY(pMissile);
+        D2UnitStrc* pNew = MISSILE_CreateClientMissile(&tParams);
+        if (pNew)
+        {
+            const int nPrecisionX = UNITS_GetPrecisionX(pMissile);
+            const int nPrecisionY = UNITS_GetPrecisionY(pMissile);
+            D2DynamicPathStrc* pPath = pNew->pDynamicPath;
+            PATH_SetPrecisionX(pPath, nPrecisionX);
+            PATH_SetPrecisionY(pPath, nPrecisionY);
+        }
+    }
+
+    MISSILE_CltDoCommon(pMissile);
+}
+
+// 0x004D1300
+static void __stdcall MISSILE_SpawnScattered(int nRange, int nMissile, D2UnitStrc* pMissile)
+{
+    const int nOffsetX = SEED_RollLimitedRandomNumberInline(&pMissile->pSeed, 2 * nRange) - nRange;
+    const int nOffsetY = SEED_RollLimitedRandomNumberInline(&pMissile->pSeed, 2 * nRange) - nRange;
+    D2MissileStrc tParams;
+    memset(&tParams, 0, sizeof(tParams));
+    tParams.dwFlags = 0x21;
+    tParams.pOwner = CUNIT_GetOwnerUnit(pMissile);
+    tParams.nX = UNITS_GetUnitXPosition(pMissile);
+    tParams.nY = UNITS_GetUnitYPosition(pMissile);
+    tParams.nTargetX = UNITS_GetUnitXPosition(pMissile) + nOffsetX;
+    tParams.nTargetY = UNITS_GetUnitYPosition(pMissile) + nOffsetY;
+    tParams.nSkill = MISSILE_GetSkill(pMissile);
+    tParams.nSkillLevel = MISSILE_GetLevel(pMissile);
+    tParams.nMissile = nMissile;
+    MISSILE_CreateClientMissile(&tParams);
+}
+
+// 0x004D66E0
+void __fastcall MISSILE_CltDoFallingSpawn(D2UnitStrc* pMissile)
+{
+    const int nRemaining = MISSILE_GetCurrentFrame(pMissile);
+    D2MissilesTxt* pMissilesTxtRecord = SKILLS_GetMissilesTxtRecordChecked(MISSILE_IZUAL_CONTROL);
+    MISSILE_SpawnScattered(10, MISSILE_IZUAL_MIST_LOOP, pMissile);
+    if (nRemaining < pMissilesTxtRecord->wRange - pMissilesTxtRecord->dwParam[0] && nRemaining > pMissilesTxtRecord->wRange - pMissilesTxtRecord->dwParam[1])
+    {
+        D2UnitStrc* pOwner = CUNIT_GetOwnerUnit(pMissile);
+        D2SeedStrc* pSeed = &pMissile->pSeed;
+        if (pOwner)
+        {
+            const int nTargetX = CLIENTS_GetUnitX(pOwner) + SEED_RollLimitedRandomNumber(pSeed, 10) - 5;
+            D2MissileStrc tParams;
+            memset(&tParams, 0, sizeof(tParams));
+            tParams.nTargetX = nTargetX;
+            tParams.dwFlags = 0x20;
+            tParams.pOwner = pOwner;
+            tParams.pOrigin = pMissile;
+            tParams.nTargetY = SEED_RollLimitedRandomNumber(pSeed, 10) - 5 + CLIENTS_GetUnitY(pOwner);
+            tParams.nSkill = MISSILE_GetSkill(pMissile);
+            tParams.nSkillLevel = MISSILE_GetLevel(pMissile);
+            tParams.nMissile = MISSILE_IZUAL_LIGHTNING;
+            D2UnitStrc* pNew = MISSILE_CreateClientMissile(&tParams);
+            if (pNew)
+            {
+                int nRoll = SEED_RollLimitedRandomNumber(pSeed, 3);
+                nRoll += 3;
+                GFXUTIL_SetMotionVectorD(pNew, 0, 0, -nRoll, 1);
+                GFXUTIL_SetBallistic(pNew, 0, 0xF);
+                GFXUTIL_ClearMotionFlagTwo(pNew);
+            }
+        }
+    }
+
+    MISSILE_CltDoCommon(pMissile);
+}
+
+struct D2DynamicPathStrc;
+
 
 #include "gen/data/Source/D2Client/UNIT/Missile.inc"

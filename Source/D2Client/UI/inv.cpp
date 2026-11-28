@@ -80,8 +80,6 @@ struct D2ItemsTxt;
 
 struct D2UnitGfxDataStrc;
 
-extern int gbRightClickConsumed; // 0x007A0670
-
 extern int gbPopupDismissed; // 0x007A5254
 
 static D2UnitStrc* gpHoverItem; // 0x007BCBF4
@@ -1454,12 +1452,6 @@ static int sub_00483BF0_IsInGrid7BCB70(int nX, int nY)
 static inline int sub_00488B00_PanelTop()
 {
     return gnScreenHeight + gnPanelOffsetY - 0x6D;
-}
-
-// 0x0044BFF0
-int __cdecl INV_IsRightClickConsumed()
-{
-    return gbRightClickConsumed != 0;
 }
 
 // 0x004521C0

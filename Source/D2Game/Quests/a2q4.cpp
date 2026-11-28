@@ -131,7 +131,120 @@ enum
 
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
 
-extern char gpAct2Q4NpcMessages[]; // 0x0073A638
+D2NPCMessageTableStrc gpAct2Q4NpcMessages[12] = { // 0x0073A638
+    {
+        {
+            { MONSTER_DROGNAN, 373, 0, 1 }
+        },
+        1
+    },
+    {
+        {
+            { MONSTER_DROGNAN, 373, 0, 2 },
+            { MONSTER_JERHYN, 377, 0, 1 }
+        },
+        2
+    },
+    {
+        {
+            { MONSTER_ATMA, 380, 0, 2 },
+            { MONSTER_WARRIV2, 381, 0, 2 },
+            { MONSTER_GREIZ, 375, 0, 2 },
+            { MONSTER_ELZIX, 376, 0, 2 },
+            { MONSTER_DROGNAN, 383, 0, 2 },
+            { MONSTER_LYSANDER, 382, 0, 2 },
+            { MONSTER_CAIN2, 378, 0, 2 },
+            { MONSTER_JERHYN, 377, 0, 2 },
+            { MONSTER_MESHIF1, 384, 0, 2 },
+            { MONSTER_GEGLASH, 379, 0, 2 },
+            { MONSTER_FARA, 374, 0, 2 }
+        },
+        11
+    },
+    {
+        {
+            { MONSTER_ATMA, 393, 0, 2 },
+            { MONSTER_WARRIV2, 394, 0, 2 },
+            { MONSTER_GREIZ, 387, 0, 2 },
+            { MONSTER_ELZIX, 385, 0, 2 },
+            { MONSTER_DROGNAN, 388, 0, 2 },
+            { MONSTER_JERHYN, 386, 0, 2 },
+            { MONSTER_LYSANDER, 389, 0, 2 },
+            { MONSTER_CAIN2, 395, 0, 2 },
+            { MONSTER_MESHIF1, 392, 0, 2 },
+            { MONSTER_GEGLASH, 391, 0, 2 },
+            { MONSTER_FARA, 390, 0, 2 }
+        },
+        11
+    },
+    {
+        {
+            { MONSTER_ATMA, 406, 0, 1 },
+            { MONSTER_WARRIV2, 403, 0, 1 },
+            { MONSTER_GREIZ, 397, 0, 1 },
+            { MONSTER_ELZIX, 400, 0, 1 },
+            { MONSTER_JERHYN, 398, 0, 1 },
+            { MONSTER_DROGNAN, 399, 0, 1 },
+            { MONSTER_LYSANDER, 405, 0, 1 },
+            { MONSTER_CAIN2, 407, 0, 1 },
+            { MONSTER_MESHIF1, 402, 0, 1 },
+            { MONSTER_GEGLASH, 401, 0, 1 },
+            { MONSTER_FARA, 404, 0, 1 }
+        },
+        11
+    },
+    {
+        {
+            { MONSTER_WARRIV2, 403, 0, 2 },
+            { MONSTER_GREIZ, 397, 0, 2 },
+            { MONSTER_ELZIX, 400, 0, 2 },
+            { MONSTER_JERHYN, 398, 0, 2 },
+            { MONSTER_DROGNAN, 399, 0, 2 },
+            { MONSTER_LYSANDER, 405, 0, 2 },
+            { MONSTER_CAIN2, 407, 0, 2 },
+            { MONSTER_MESHIF1, 402, 0, 2 },
+            { MONSTER_GEGLASH, 401, 0, 2 },
+            { MONSTER_FARA, 404, 0, 2 }
+        },
+        10
+    },
+    {
+        {
+            { MONSTER_ACT2GUARD2, 185, 0, 1 }
+        },
+        1
+    },
+    {
+        {
+            { MONSTER_ACT2GUARD2, 186, 0, 1 }
+        },
+        1
+    },
+    {
+        {
+            { MONSTER_ACT2GUARD2, 187, 0, 1 }
+        },
+        1
+    },
+    {
+        {
+            { MONSTER_ACT2GUARD2, 188, 0, 1 }
+        },
+        1
+    },
+    {
+        {
+            { MONSTER_ACT2GUARD2, 189, 0, 1 }
+        },
+        1
+    },
+    {
+        {
+            { -1, 0, 0, 2 }
+        },
+        0
+    }
+};
 
 void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
 

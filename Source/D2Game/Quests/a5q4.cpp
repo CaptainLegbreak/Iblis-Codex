@@ -113,7 +113,73 @@ extern "C" __declspec(dllimport) int __stdcall IsBadCodePtr(FARPROC lpfn);      
 
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);                               // 0x00681EF0
 
-extern D2NPCMessageTableStrc gpAct5Q4NpcMessages;                                                           // 0x00734AC8
+D2NPCMessageTableStrc gpAct5Q4NpcMessages[8] = { // 0x00734AC8
+    {
+        {
+            { MONSTER_DREHYA, 20137, 0, 0 }
+        },
+        1
+    },
+    {
+        {
+            { MONSTER_LARZUK, 20141, 0, 2 },
+            { MONSTER_CAIN6, 20139, 0, 2 },
+            { MONSTER_MALAH, 20140, 0, 2 },
+            { MONSTER_QUAL_KEHK, 20142, 0, 2 }
+        },
+        4
+    },
+    {
+        {
+            { MONSTER_LARZUK, 20145, 0, 2 },
+            { MONSTER_CAIN6, 20144, 0, 2 },
+            { MONSTER_DREHYA, 20143, 0, 2 },
+            { MONSTER_MALAH, 20146, 0, 2 },
+            { MONSTER_QUAL_KEHK, 20147, 0, 2 }
+        },
+        5
+    },
+    {
+        {
+            { MONSTER_LARZUK, 20150, 0, 2 },
+            { MONSTER_CAIN6, 20149, 0, 2 },
+            { MONSTER_DREHYA, 20148, 0, 0 },
+            { MONSTER_MALAH, 20151, 0, 2 },
+            { MONSTER_QUAL_KEHK, 20152, 0, 2 }
+        },
+        5
+    },
+    {
+        {
+            { MONSTER_LARZUK, 20150, 0, 2 },
+            { MONSTER_CAIN6, 20149, 0, 2 },
+            { MONSTER_DREHYA, 20148, 0, 2 },
+            { MONSTER_MALAH, 20151, 0, 2 },
+            { MONSTER_QUAL_KEHK, 20152, 0, 2 }
+        },
+        5
+    },
+    {
+        {
+            { -1, 0, 0, 2 }
+        },
+        0
+    },
+    {
+        {
+            { -1, 0, 0, 2 }
+        },
+        0
+    },
+    {
+        {
+            { -1, 0, 0, 2 }
+        },
+        0
+    }
+};
+
+unsigned int gnA5Q4NpcIndices[6] = { 0xFFFFFFFF, 0, 1, 2, 3, 4 }; // 0x007350E8
 
 void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
 
@@ -633,7 +699,7 @@ void __fastcall ACT5Q4_InitQuestData(D2QuestDataStrc* pQuestData)
     pQuestData->pCallback[QUESTEVENT_NPCDEACTIVATE] = ACT5Q4_Callback02_NpcDeactivate;
     pQuestData->pCallback[QUESTEVENT_SCROLLMESSAGE] = ACT5Q4_Callback11_ScrollMessage;
     pQuestData->pCallback[QUESTEVENT_PLAYERSTARTEDGAME] = ACT5Q4_Callback13_PlayerStartedGame;
-    pQuestData->pNPCMessages = &gpAct5Q4NpcMessages;
+    pQuestData->pNPCMessages = gpAct5Q4NpcMessages;
     pQuestData->bActive = 1;
     pQuestData->fState = 0;
 

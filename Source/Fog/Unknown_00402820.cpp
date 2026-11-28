@@ -91,7 +91,6 @@ unsigned long __stdcall LOGMANAGER_DbgHelpThreadProc(void* pParam); // 0x004027C
 void __stdcall sub_M127_EmitSink(D2CrashGuidStrc* pGuid);
 extern D2CriticalSectionStrc gtSymbolLock; // 0x0098A6F0
 
-extern int gbRightClickConsumed; // 0x007A0670
 extern int gbPopupDismissed; // 0x007A5254
 extern "C" int __stdcall GetModuleInformation(void* hProcess, void* hModule, D2PsapiModuleInfoStrc* pInfo, unsigned long cb); // 0x006B13C8
 void __stdcall sub_M452_EmitSink(D2CrashModuleListStrc* pList);
@@ -337,12 +336,6 @@ void __fastcall sub_M127_Emit_00402B50(void* hProcess, D2CrashGuidStrc* pGuid)
 int __cdecl ERRORMANAGER_IsDbgHelpLoaded()
 {
     return ghDbgHelp != 0;
-}
-
-// 0x0044BFF0
-int __cdecl INV_IsRightClickConsumed()
-{
-    return gbRightClickConsumed != 0;
 }
 
 // 0x0045FDD0

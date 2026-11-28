@@ -43,6 +43,63 @@ typedef bool(__fastcall* QUESTSEQFILTER)(D2QuestDataStrc* pQuestData);
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
 
 
+
+extern "C" unsigned int gdwA1Q6ChippedGemCodes[7] = { // 0x007361DC
+    0x20766367, 0x20726367, 0x20626367, 0x20796367, 0x20676367, 0x20776367, 0x20636B73
+};
+
+D2NPCMessageTableStrc gpAct1IntroNpcMessages[3] = { // 0x007361F8
+    {
+        {
+            { MONSTER_AKARA, 11, 0, 0 },
+            { MONSTER_GHEED, 45, 0, 0 },
+            { MONSTER_CHARSI, 36, 0, 0 },
+            { MONSTER_KASHYA, 24, 0, 0 }
+        },
+        4
+    },
+    {
+        {
+            { MONSTER_AKARA, 12, 0, 0 },
+            { MONSTER_GHEED, 46, 0, 0 },
+            { MONSTER_CHARSI, 37, 0, 0 },
+            { MONSTER_KASHYA, 25, 0, 0 }
+        },
+        4
+    },
+    {
+        {
+            { -1, 0, 0, 2 }
+        },
+        0
+    }
+};
+
+extern "C" unsigned int gdwA1Q6NormalGemCodes[7] = { // 0x00736444
+    0x20767367, 0x20727367, 0x20627367, 0x20797367, 0x20677367, 0x20777367, 0x20756B73
+};
+
+D2NPCMessageTableStrc gpAct1Q0NpcMessages[3] = { // 0x00736460
+    {
+        {
+            { MONSTER_WARRIV1, 0, 0, 0 }
+        },
+        1
+    },
+    {
+        {
+            { MONSTER_WARRIV1, 1, 0, 0 }
+        },
+        1
+    },
+    {
+        {
+            { -1, 0, 0, 2 }
+        },
+        0
+    }
+};
+
 // 0x0058F870
 void __fastcall ACT1Intro_Callback11_ScrollMessage(D2QuestDataStrc* quest, D2QuestArgStrc* arg)
 {
@@ -184,7 +241,6 @@ void __fastcall ACT1Q0_InitQuestData(D2QuestDataStrc* pQuestData)
     pQuestData->pfActiveFilter = ACT1Q0_ActiveFilterCallback;
 }
 
-#include "gen/data/Source/D2Game/Quests/a1q0.inc"
 
 // 0x0058FA90
 void __fastcall ACT1Q0_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg)

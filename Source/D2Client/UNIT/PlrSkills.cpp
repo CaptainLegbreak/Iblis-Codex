@@ -1057,7 +1057,7 @@ void __stdcall PLRSKILLS_UpdateStateColor(D2UnitStrc* pUnit)
 
         if (pUnit == CUNIT_GetPlayerUnit() && pUnit->pLight)
         {
-            SCMD_SetLightColorBytes(pUnit->pLight, pStatesTxtRecord->nLightRGB[0], pStatesTxtRecord->nLightRGB[1], pStatesTxtRecord->nLightRGB[2]);
+            SCMD_SetLightColorBytes(pUnit->pLight, pStatesTxtRecord->nLightR, pStatesTxtRecord->nLightG, pStatesTxtRecord->nLightB);
         }
     }
     else

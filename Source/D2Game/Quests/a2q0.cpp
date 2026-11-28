@@ -19,7 +19,6 @@ void __fastcall ACT2Q0_Callback13_PlayerStartedGame(D2QuestDataStrc* pQuestData,
 
 #include "D2GameFuncs.h"
 
-extern "C" char gpAct2Q0NpcMessages[]; // 0x00738FC8
 
 bool __fastcall ACT3Q7_StatusFilterCallback(D2QuestDataStrc* pQuest, D2UnitStrc* pPlayer, D2BitBufferStrc* pGlobalFlags, D2BitBufferStrc* pFlags, unsigned char* pStatus); // 0x00598770
 
@@ -177,7 +176,67 @@ bool __fastcall ACT2Intro_StatusFilterCallback(D2QuestDataStrc* pQuest, D2UnitSt
     return false;
 }
 
-extern "C" char gpAct2IntroNpcMessages[]; // 0x00738D60
+extern "C" int gnAct2Quest4NpcIndices[7] = { -1, 0, 1, 2, 3, 4, 0 }; // 0x00738D44
+
+D2NPCMessageTableStrc gpAct2IntroNpcMessages[3] = { // 0x00738D60
+    {
+        {
+            { MONSTER_ELZIX, 203, 0, 0 },
+            { MONSTER_GREIZ, 190, 0, 0 },
+            { MONSTER_ATMA, 221, 0, 0 },
+            { MONSTER_GEGLASH, 230, 0, 0 },
+            { MONSTER_MESHIF1, 241, 0, 0 },
+            { MONSTER_FARA, 263, 0, 0 },
+            { MONSTER_WARRIV2, 215, 0, 0 },
+            { MONSTER_LYSANDER, 274, 0, 0 },
+            { MONSTER_DROGNAN, 285, 0, 0 }
+        },
+        9
+    },
+    {
+        {
+            { MONSTER_ELZIX, 204, 0, 0 },
+            { MONSTER_GREIZ, 190, 0, 0 },
+            { MONSTER_ATMA, 221, 0, 0 },
+            { MONSTER_GEGLASH, 231, 0, 0 },
+            { MONSTER_MESHIF1, 242, 0, 0 },
+            { MONSTER_FARA, 264, 0, 0 },
+            { MONSTER_WARRIV2, 215, 0, 0 },
+            { MONSTER_LYSANDER, 274, 0, 0 },
+            { MONSTER_DROGNAN, 286, 0, 0 }
+        },
+        9
+    },
+    {
+        {
+            { -1, 0, 0, 2 }
+        },
+        0
+    }
+};
+
+int gnArcaneThingObjectIds[7] = { 313, 312, 308, 310, 311, 309, 307 }; // 0x00738FAC
+
+D2NPCMessageTableStrc gpAct2Q0NpcMessages[3] = { // 0x00738FC8
+    {
+        {
+            { MONSTER_JERHYN, 253, 0, 0 }
+        },
+        1
+    },
+    {
+        {
+            { MONSTER_CAIN2, 125, 0, 0 }
+        },
+        1
+    },
+    {
+        {
+            { -1, 0, 0, 2 }
+        },
+        0
+    }
+};
 
 
 // 0x005985C0
@@ -315,4 +374,3 @@ void __fastcall ACT2Q0_InitQuestData(D2QuestDataStrc* pQuestData)
 }
 
 
-#include "gen/data/Source/D2Game/Quests/a2q0.inc"

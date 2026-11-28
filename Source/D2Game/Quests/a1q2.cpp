@@ -105,7 +105,7 @@ D2QuestDataStrc* __fastcall QUESTS_GetQuestData(D2GameStrc* pGame, int nId); // 
 
 void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
 
-extern char gpAct1Q2NpcMessages[]; // 0x00736CE8
+extern D2NPCMessageTableStrc gpAct1Q2NpcMessages[6]; // 0x00736CE8
 
 void __fastcall ACT1Q2_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg); // 0x00590980
 

@@ -33,7 +33,44 @@ enum
     QFLAG_PRIMARYGOALDONE = 13,
 };
 
-extern char gpAct2Q7NpcMessages[];                                                                          // 0x0073B8C0
+D2NPCMessageTableStrc gpAct2Q7NpcMessages[6] = { // 0x0073B8C0
+    {
+        {
+            { MONSTER_ACT2GUARD4, 59, 0, 1 }
+        },
+        1
+    },
+    {
+        {
+            { MONSTER_ACT2GUARD4, 60, 0, 1 }
+        },
+        1
+    },
+    {
+        {
+            { MONSTER_ACT2GUARD4, 61, 0, 1 }
+        },
+        1
+    },
+    {
+        {
+            { MONSTER_ACT2GUARD4, 62, 0, 1 }
+        },
+        1
+    },
+    {
+        {
+            { MONSTER_ACT2GUARD4, 63, 0, 1 }
+        },
+        1
+    },
+    {
+        {
+            { -1, 0, 0, 2 }
+        },
+        0
+    }
+};
 D2QuestDataStrc* __fastcall QUESTS_GetQuestData(D2GameStrc* pGame, int nId);                                // 0x00543640
 #include "D2GameFuncs.h"
 void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430

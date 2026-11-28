@@ -102,7 +102,108 @@ short __fastcall SUNIT_GetPartyId(D2UnitStrc* pPlayer); // 0x00554630
 
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
 
-extern char gpAct5Q2NpcMessages[]; // 0x00733940
+D2NPCMessageTableStrc gpAct5Q2NpcMessages[12] = { // 0x00733940
+    {
+        {
+            { MONSTER_QUAL_KEHK, 20096, 0, 0 }
+        },
+        1
+    },
+    {
+        {
+            { MONSTER_LARZUK, 20100, 0, 2 },
+            { MONSTER_CAIN6, 20098, 0, 2 },
+            { MONSTER_DREHYA, 20099, 0, 2 },
+            { MONSTER_MALAH, 20101, 0, 2 },
+            { MONSTER_NIHLATHAK, 20102, 0, 2 },
+            { MONSTER_QUAL_KEHK, 20097, 0, 2 }
+        },
+        6
+    },
+    {
+        {
+            { MONSTER_LARZUK, 20107, 0, 2 },
+            { MONSTER_CAIN6, 20105, 0, 2 },
+            { MONSTER_DREHYA, 20106, 0, 2 },
+            { MONSTER_MALAH, 20108, 0, 2 },
+            { MONSTER_NIHLATHAK, 20109, 0, 2 },
+            { MONSTER_QUAL_KEHK, 20103, 0, 2 }
+        },
+        6
+    },
+    {
+        {
+            { MONSTER_LARZUK, 20113, 0, 2 },
+            { MONSTER_CAIN6, 20111, 0, 2 },
+            { MONSTER_DREHYA, 20112, 0, 2 },
+            { MONSTER_MALAH, 20114, 0, 2 },
+            { MONSTER_NIHLATHAK, 20115, 0, 2 },
+            { MONSTER_QUAL_KEHK, 20110, 0, 0 }
+        },
+        6
+    },
+    {
+        {
+            { MONSTER_LARZUK, 20113, 0, 2 },
+            { MONSTER_CAIN6, 20111, 0, 2 },
+            { MONSTER_DREHYA, 20112, 0, 2 },
+            { MONSTER_MALAH, 20114, 0, 2 },
+            { MONSTER_NIHLATHAK, 20115, 0, 2 },
+            { MONSTER_QUAL_KEHK, 20110, 0, 2 }
+        },
+        6
+    },
+    {
+        {
+            { MONSTER_QUAL_KEHK, 20104, 0, 2 }
+        },
+        1
+    },
+    {
+        {
+            { -1, 0, 0, 2 }
+        },
+        0
+    },
+    {
+        {
+            { -1, 0, 0, 2 }
+        },
+        0
+    },
+    {
+        {
+            { -1, 0, 0, 2 }
+        },
+        0
+    },
+    {
+        {
+            { -1, 0, 0, 2 }
+        },
+        0
+    },
+    {
+        {
+            { -1, 0, 0, 2 }
+        },
+        0
+    },
+    {
+        {
+            { -1, 0, 0, 2 }
+        },
+        0
+    }
+};
+
+extern "C" unsigned int gnA5Q2NpcActivateIndices[37] = { // 0x00734270
+    0xFFFFFFFF, 0, 1, 2, 3, 4, 0x20313072, 0x20323072,
+    0x20333072, 0x20343072, 0x20353072, 0x20363072, 0x20373072, 0x20383072, 0x20393072, 0x20303172,
+    0x20313172, 0x20323172, 0x20333172, 0x20343172, 0x20353172, 0x20363172, 0x20373172, 0x20383172,
+    0x20393172, 0x20303272, 0x20313272, 0x20323272, 0x20333272, 0x20343272, 0x20353272, 0x20363272,
+    0x20373272, 0x20383272, 0x20393272, 0x20303372, 0x20313372
+};
 
 void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
 

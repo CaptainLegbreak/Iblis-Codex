@@ -528,9 +528,8 @@ D2UnitStrc* __fastcall AIGENERAL_GetMinionOwner(D2UnitStrc* pUnit)
     return SUNIT_GetServerUnit(pAiControl->pGame, pAiControl->dwOwnerTypeEx, pAiControl->dwOwnerGUIDEx);
 }
 
-// noinline: AIGENERAL_TransferMinionsToNewLeader (0x0058F530) calls AIGENERAL_AllocMinionList (0x0058F100); the image calls it out of line there.
 // 0x0058F100
-__declspec(noinline) void __fastcall AIGENERAL_AllocMinionList(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pMinion)
+void __fastcall AIGENERAL_AllocMinionList(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pMinion)
 {
     const int nType = pUnit ? pUnit->dwUnitType : UNIT_INVALID;
     if (nType != UNIT_MONSTER)
@@ -775,7 +774,8 @@ static void __stdcall AIGENERAL_TransferMinionsToNewLeader(D2UnitStrc* pUnit, D2
     }
 
     D2GameStrc* pGame = pAiControl->pGame;
-    for (D2MinionListStrc* pMinionList = pList; pMinionList; pMinionList = pMinionList->pNext)
+    D2MinionListStrc* pMinionList = pList;
+    while (pMinionList)
     {
         D2UnitStrc* pMinion = SUNIT_GetServerUnit(pGame, UNIT_MONSTER, pMinionList->dwMinionGUID);
         if (pMinion)
@@ -797,6 +797,7 @@ static void __stdcall AIGENERAL_TransferMinionsToNewLeader(D2UnitStrc* pUnit, D2
             while (pList);
             return;
         }
+        pMinionList = pMinionList->pNext;
     }
 }
 

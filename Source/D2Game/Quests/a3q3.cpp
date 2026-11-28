@@ -72,7 +72,82 @@ extern "C" __declspec(dllimport) int __stdcall IsBadCodePtr(FARPROC lpfn); // 0x
 
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
 
-extern char gpAct3Q3NpcMessages[]; // 0x0073FB98
+D2NPCMessageTableStrc gpAct3Q3NpcMessages[8] = { // 0x0073FB98
+    {
+        {
+            { MONSTER_HRATLI, 571, 0, 1 }
+        },
+        1
+    },
+    {
+        {
+            { MONSTER_ALKOR, 572, 0, 2 },
+            { MONSTER_ORMUS, 573, 0, 2 },
+            { MONSTER_MESHIF2, 574, 0, 2 },
+            { MONSTER_ASHEARA, 575, 0, 2 },
+            { MONSTER_HRATLI, 576, 0, 2 },
+            { MONSTER_CAIN3, 577, 0, 2 },
+            { MONSTER_NATALYA, 578, 0, 2 }
+        },
+        7
+    },
+    {
+        {
+            { MONSTER_ALKOR, 579, 0, 2 },
+            { MONSTER_ORMUS, 580, 0, 2 },
+            { MONSTER_MESHIF2, 581, 0, 2 },
+            { MONSTER_ASHEARA, 582, 0, 2 },
+            { MONSTER_HRATLI, 583, 0, 2 },
+            { MONSTER_CAIN3, 584, 0, 2 },
+            { MONSTER_NATALYA, 585, 0, 2 }
+        },
+        7
+    },
+    {
+        {
+            { MONSTER_ALKOR, 586, 0, 2 },
+            { MONSTER_ORMUS, 587, 0, 1 },
+            { MONSTER_MESHIF2, 588, 0, 2 },
+            { MONSTER_HRATLI, 590, 0, 2 },
+            { MONSTER_CAIN3, 591, 0, 2 },
+            { MONSTER_NATALYA, 592, 0, 2 }
+        },
+        6
+    },
+    {
+        {
+            { MONSTER_MESHIF2, 588, 0, 2 },
+            { MONSTER_ALKOR, 586, 0, 2 },
+            { MONSTER_CAIN3, 591, 0, 2 },
+            { MONSTER_NATALYA, 592, 0, 2 }
+        },
+        4
+    },
+    {
+        {
+            { MONSTER_MESHIF2, 588, 0, 2 },
+            { MONSTER_ASHEARA, 589, 0, 1 },
+            { MONSTER_ALKOR, 586, 0, 2 },
+            { MONSTER_CAIN3, 591, 0, 2 },
+            { MONSTER_NATALYA, 592, 0, 2 }
+        },
+        5
+    },
+    {
+        {
+            { MONSTER_ORMUS, 593, 0, 1 }
+        },
+        1
+    },
+    {
+        {
+            { -1, 0, 0, 2 }
+        },
+        0
+    }
+};
+
+int gnAct3Q3NpcMessageIndices[6] = { -1, 0, 1, 2, 3, 4 }; // 0x007401B8
 
 void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
 
@@ -319,8 +394,6 @@ bool __fastcall ACT3Q3_ActiveFilterCallback(D2QuestDataStrc* pQuest, int nNpcId,
 
 int __fastcall QUESTS_CheckPlayerGUID(D2QuestDataStrc* pQuest, int dwGUID); // 0x005452C0
 
-
-extern int gnAct3Q3NpcMessageIndices[]; // 0x007401B8
 
 // 0x005B8EC0
 void __fastcall ACT3Q3_Callback00_NpcActivate(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg)

@@ -185,7 +185,7 @@ void __fastcall SUNIT_AttachSound(D2UnitStrc* pUnit, int nUpdateType, D2UnitStrc
 void __stdcall SUNIT_ResetInteractInfo(D2UnitStrc* pUnit); // 0x00554190
 
 
-unsigned int __fastcall PLAYERLIST_GetHostileDelay(D2UnitStrc* pPlayer1, D2UnitStrc* pPlayer2); // 0x0055B6C0
+int __fastcall PLAYERLIST_GetHostileDelay(D2UnitStrc* pPlayer1, D2UnitStrc* pPlayer2); // 0x0055B6C0
 
 
 int __fastcall sub_0055E9A0_Return0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nItemGUID, int* pItemStatus); // 0x0055E9A0
@@ -489,7 +489,7 @@ void __stdcall PATH_SetTargetPos(D2DynamicPathStrc* pDynamicPath, unsigned short
 
 extern "C" void __stdcall PATH_SetPathTarget(D2DynamicPathStrc* pPath, D2UnitStrc* pTargetUnit); // 0x00648B90
 
-extern "C" unsigned int __stdcall PATH_GetMoveTestCollisionMask(D2DynamicPathStrc* pPath); // 0x00648CD0
+unsigned int __stdcall PATH_GetMoveTestCollisionMask(D2DynamicPathStrc* pPath); // 0x00648CD0
 
 void __stdcall PATH_SetMoveTestCollisionMask(D2DynamicPathStrc* pDynamicPath, int nMask); // 0x00648CE0
 
@@ -1478,19 +1478,23 @@ static int __stdcall PLRMSG_CheckOwnedItem(int nItemGUID, D2GameStrc* pGame, D2U
 // 0x00549290
 static inline int PLRMSG_CheckValueInRange(int nValue)
 {
-    return (unsigned int)(nValue - 1) > 9 ? 2 : 0;
+    if ((unsigned int)(nValue - 1) > 9)
+    {
+        return 2;
+    }
+    return 0;
 }
 
 // 0x005492A0
 static inline int PLRMSG_CheckBodyLocOccupied(D2UnitStrc* pUnit, int nBodyLoc)
 {
-    return INVENTORY_GetItemFromBodyLoc(pUnit->pInventory, nBodyLoc) ? 0 : 1;
+    return (INVENTORY_GetItemFromBodyLoc(pUnit->pInventory, nBodyLoc) ? -1 : 0) + 1;
 }
 
-int __stdcall sub_M114_Emit_00549080(D2UnitStrc* pUnit, const char* szName, int a, int b)
+// Keeps PLRMSG_CheckName (0x005490C0): its copies in Rcv0x14 and Rcv0x15 don't build equal as calls.
+int __stdcall sub_M114_Emit_00549080(const char* szName)
 {
-    return PLRMSG_CheckLeftSkill(pUnit) + PLRMSG_CheckRightSkill(pUnit) + PLRMSG_CheckName(szName)
-        + PLRMSG_CheckValueInRange(a) + PLRMSG_CheckBodyLocOccupied(pUnit, b) + PLRMSG_CheckSkillLevel(pUnit, a, b);
+    return PLRMSG_CheckName(szName);
 }
 
 // 0x005492C0
@@ -1637,7 +1641,11 @@ static inline int PLRMSG_CheckSkillLevel(D2UnitStrc* pUnit, int nSkillId, int nO
     {
         return 3;
     }
-    return SKILLS_GetSkillLevel(pUnit, pSkill, 1) ? 0 : 3;
+    if (!SKILLS_GetSkillLevel(pUnit, pSkill, 1))
+    {
+        return 3;
+    }
+    return 0;
 }
 
 // 0x00549520
@@ -2065,7 +2073,7 @@ int __fastcall D2GAME_PACKETCALLBACK_Rcv0x05_ShiftLeftClickSkill(D2GameStrc* pGa
         return nResult;
     }
 
-    if (!UNITS_GetLeftSkill(pUnit))
+    if (PLRMSG_CheckLeftSkill(pUnit))
     {
         return 3;
     }
@@ -2087,7 +2095,7 @@ int __fastcall D2GAME_PACKETCALLBACK_Rcv0x06_LeftSkillOnUnit(D2GameStrc* pGame, 
         return nResult;
     }
 
-    if (!UNITS_GetLeftSkill(pUnit))
+    if (PLRMSG_CheckLeftSkill(pUnit))
     {
         return 3;
     }
@@ -2109,7 +2117,7 @@ int __fastcall D2GAME_PACKETCALLBACK_Rcv0x07_ShiftLeftSkillOnUnit(D2GameStrc* pG
         return nResult;
     }
 
-    if (!UNITS_GetLeftSkill(pUnit))
+    if (PLRMSG_CheckLeftSkill(pUnit))
     {
         return 3;
     }
@@ -2131,7 +2139,7 @@ int __fastcall D2GAME_PACKETCALLBACK_Rcv0x08_ShiftLeftSkillHold(D2GameStrc* pGam
         return nResult;
     }
 
-    if (!UNITS_GetLeftSkill(pUnit))
+    if (PLRMSG_CheckLeftSkill(pUnit))
     {
         return 3;
     }
@@ -2152,7 +2160,7 @@ int __fastcall D2GAME_PACKETCALLBACK_Rcv0x09_LeftSkillOnUnitHold(D2GameStrc* pGa
         return nResult;
     }
 
-    if (!UNITS_GetLeftSkill(pUnit))
+    if (PLRMSG_CheckLeftSkill(pUnit))
     {
         return 3;
     }
@@ -2173,7 +2181,7 @@ int __fastcall D2GAME_PACKETCALLBACK_Rcv0x0A_ShiftLeftSkillOnUnitHold(D2GameStrc
         return nResult;
     }
 
-    if (!UNITS_GetLeftSkill(pUnit))
+    if (PLRMSG_CheckLeftSkill(pUnit))
     {
         return 3;
     }
@@ -2200,7 +2208,7 @@ int __fastcall D2GAME_PACKETCALLBACK_Rcv0x0C_RightSkill(D2GameStrc* pGame, D2Uni
         return nResult;
     }
 
-    if (!UNITS_GetRightSkill(pUnit))
+    if (PLRMSG_CheckRightSkill(pUnit))
     {
         return 3;
     }
@@ -2222,7 +2230,7 @@ int __fastcall D2GAME_PACKETCALLBACK_Rcv0x0D_RightSkillOnUnit(D2GameStrc* pGame,
         return nResult;
     }
 
-    if (!UNITS_GetRightSkill(pUnit))
+    if (PLRMSG_CheckRightSkill(pUnit))
     {
         return 3;
     }
@@ -2244,7 +2252,7 @@ int __fastcall D2GAME_PACKETCALLBACK_Rcv0x0E_ShiftRightSkillOnUnit(D2GameStrc* p
         return nResult;
     }
 
-    if (!UNITS_GetRightSkill(pUnit))
+    if (PLRMSG_CheckRightSkill(pUnit))
     {
         return 3;
     }
@@ -2266,7 +2274,7 @@ int __fastcall D2GAME_PACKETCALLBACK_Rcv0x0F_RightSkillHold(D2GameStrc* pGame, D
         return nResult;
     }
 
-    if (!UNITS_GetRightSkill(pUnit))
+    if (PLRMSG_CheckRightSkill(pUnit))
     {
         return 3;
     }
@@ -2287,7 +2295,7 @@ int __fastcall D2GAME_PACKETCALLBACK_Rcv0x10_RightSkillOnUnitHold(D2GameStrc* pG
         return nResult;
     }
 
-    if (!UNITS_GetRightSkill(pUnit))
+    if (PLRMSG_CheckRightSkill(pUnit))
     {
         return 3;
     }
@@ -2308,7 +2316,7 @@ int __fastcall D2GAME_PACKETCALLBACK_Rcv0x11_ShiftRightSkillOnUnitHold(D2GameStr
         return nResult;
     }
 
-    if (!UNITS_GetRightSkill(pUnit))
+    if (PLRMSG_CheckRightSkill(pUnit))
     {
         return 3;
     }
@@ -2967,9 +2975,10 @@ int __fastcall D2GAME_PACKETCALLBACK_Rcv0x1E_SwapTwo1HandedWithOne2HandedItem(D2
     }
 
     const int nLoc = nBodyLoc;
-    if (!PLRMSG_IsBodyLocValid(nLoc))
+    nResult = PLRMSG_CheckValueInRange(nLoc);
+    if (nResult)
     {
-        return 2;
+        return nResult;
     }
 
     if (nLoc != BODYLOC_RARM && nLoc != BODYLOC_LARM)
@@ -2977,7 +2986,7 @@ int __fastcall D2GAME_PACKETCALLBACK_Rcv0x1E_SwapTwo1HandedWithOne2HandedItem(D2
         return 3;
     }
 
-    nResult = (INVENTORY_GetItemFromBodyLoc(pUnit->pInventory, nLoc) ? -1 : 0) + 1;
+    nResult = PLRMSG_CheckBodyLocOccupied(pUnit, nLoc);
     if (nResult)
     {
         return nResult;
@@ -3733,23 +3742,7 @@ int __fastcall D2GAME_PACKETCALLBACK_Rcv0x3C_SelectSkill(D2GameStrc* pGame, D2Un
     const int nOwnerGUID = pPacket3C->nOwnerGUID;
     const int bLeftSkill = (unsigned int)nValue >> 31;
     const int nSkillId = nValue & 0x7FFFFFFF;
-    if (nSkillId < 0)
-    {
-        return 3;
-    }
-
-    if (nSkillId >= sgptDataTables->nSkillsTxtRecordCount)
-    {
-        return 3;
-    }
-
-    D2SkillStrc* pSkill = SKILLS_GetSkillById(pUnit, nSkillId, nOwnerGUID);
-    if (!pSkill)
-    {
-        return 3;
-    }
-
-    if (!SKILLS_GetSkillLevel(pUnit, pSkill, 1))
+    if (PLRMSG_CheckSkillLevel(pUnit, nSkillId, nOwnerGUID))
     {
         return 3;
     }

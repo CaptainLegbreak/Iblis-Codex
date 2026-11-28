@@ -74,7 +74,81 @@ void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char
 
 extern "C" const char gszA5Q6SourceFile[];                                                                  // 0x006E1AF0
 
-extern char gpAct5Q6NpcMessages[];                                                                          // 0x00735800
+D2NPCMessageTableStrc gpAct5Q6NpcMessages[9] = { // 0x00735800
+    {
+        {
+            { MONSTER_LARZUK, 20171, 0, 2 },
+            { MONSTER_CAIN6, 20170, 0, 2 },
+            { MONSTER_MALAH, 20172, 0, 2 },
+            { MONSTER_QUAL_KEHK, 20174, 0, 2 },
+            { MONSTER_DREHYA, 20173, 0, 2 }
+        },
+        5
+    },
+    {
+        {
+            { MONSTER_LARZUK, 20178, 0, 0 },
+            { MONSTER_CAIN6, 20177, 0, 0 },
+            { MONSTER_MALAH, 20179, 0, 0 },
+            { MONSTER_TYRAEL3, 20175, 0, 0 },
+            { MONSTER_QUAL_KEHK, 20180, 0, 0 },
+            { MONSTER_DREHYA, 20176, 0, 0 }
+        },
+        6
+    },
+    {
+        {
+            { MONSTER_LARZUK, 20178, 0, 0 },
+            { MONSTER_MALAH, 20179, 0, 0 },
+            { MONSTER_TYRAEL3, 20175, 0, 0 },
+            { MONSTER_QUAL_KEHK, 20180, 0, 0 },
+            { MONSTER_DREHYA, 20176, 0, 0 }
+        },
+        5
+    },
+    {
+        {
+            { MONSTER_LARZUK, 20178, 0, 2 },
+            { MONSTER_MALAH, 20179, 0, 2 },
+            { MONSTER_TYRAEL3, 20175, 0, 2 },
+            { MONSTER_QUAL_KEHK, 20180, 0, 2 },
+            { MONSTER_DREHYA, 20176, 0, 2 }
+        },
+        5
+    },
+    {
+        {
+            { MONSTER_CAIN6, 20177, 0, 0 }
+        },
+        1
+    },
+    {
+        {
+            { MONSTER_CAIN6, 20177, 0, 2 }
+        },
+        1
+    },
+    {
+        {
+            { -1, 0, 0, 2 }
+        },
+        0
+    },
+    {
+        {
+            { -1, 0, 0, 2 }
+        },
+        0
+    },
+    {
+        {
+            { -1, 0, 0, 2 }
+        },
+        0
+    }
+};
+
+unsigned int gnA5Q6NpcActivateIndices[6] = { 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0, 1, 2 }; // 0x00735EE4
 
 void __fastcall QUESTS_ResetPlayerGUIDCount(D2QuestGUIDStrc* pQuestGUID);                                   // 0x00545300
 
@@ -85,8 +159,6 @@ void __fastcall ACT5Q6_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2Q
 
 void __fastcall ACT5Q6_Callback00_NpcActivate(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg);     // 0x0058D9F0
 
-
-extern unsigned int gnA5Q6NpcActivateIndices[4]; // 0x00735EE4
 
 void __fastcall ACT5Q6_Callback10_PlayerLeavesGame(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg); // 0x0058DCF0
 

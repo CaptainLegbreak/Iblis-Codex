@@ -720,7 +720,7 @@ void __fastcall GFX_SetGfxMotionFlag(D2UnitStrc* pUnit, D2GfxMotionStrc* pMotion
 void __fastcall GFX_SetGfxBasePalShift(D2UnitGfxDataStrc* pGfxData, int nValue); // 0x0046F1C0
 void __fastcall GFX_SetGfxPalShift(D2UnitGfxDataStrc* pGfxData, int nValue); // 0x0046F220
 void __fastcall GFX_LoadMonsterCofs(int nItemId, int nArg); // 0x0046F870
-void __fastcall GFX_DrawUnitShadow(D2CellPosStrc* pPos); // 0x00471620
+int __fastcall GFX_DrawUnitShadow(D2UnitStrc* pUnit); // 0x00471620
 void __fastcall sub_00472DA0(int nX, int nY, int nSubX, int nSubY); // 0x00472DA0
 void __fastcall sub_00472EC0(int nX, int nY, int nSubX, int nSubY); // 0x00472EC0
 void __fastcall VIEW_SetViewRects(D2ViewStrc* pView, int nLeft, int nTop, int nRight, int nBottom); // 0x00476000
@@ -760,7 +760,7 @@ void __fastcall MISSILE_SubmitWithDirection(D2UnitStrc* pMissile, int nMissile);
 D2UnitStrc* __fastcall MISSILE_CltMissileHit(D2UnitStrc* pMissile, D2UnitStrc* pTarget, int bArg); // 0x004D2D70
 void __fastcall GFXUTIL_SetMotionFlag10(D2UnitStrc* pUnit, int nArg); // 0x004DA620
 void __fastcall GFXUTIL_SetGfxEntryByte(D2UnitStrc* pUnit, int nIndex, unsigned char nValue); // 0x004DB1C0
-void __fastcall sub_004DC7B0(D2CellPosStrc* pPos, unsigned int nColor, int nArg); // 0x004DC7B0
+void __fastcall sub_004DC7B0(D2UnitStrc* pUnit, unsigned int nColor, int nArg); // 0x004DC7B0
 void __fastcall GFXUTIL_ApplySoundEnviron(int nEnvironId); // 0x004DF6C0
 void __fastcall sub_004DF7B0(void* pStream); // 0x004DF7B0
 void __fastcall sub_004F9740_SetControlState(D2WinControlStrc* pControl, int bSet); // 0x004F9740

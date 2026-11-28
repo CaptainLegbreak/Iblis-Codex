@@ -96,9 +96,87 @@ extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);    
 
 void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
 
-extern char gpAct4Q3NpcMessages[];                                                                          // 0x0073E140
+D2NPCMessageTableStrc gpAct4Q3NpcMessages[5] = { // 0x0073E140
+    {
+        {
+            { MONSTER_CAIN4, 678, 0, 1 }
+        },
+        1
+    },
+    {
+        {
+            { MONSTER_CAIN4, 679, 0, 1 }
+        },
+        1
+    },
+    {
+        {
+            { MONSTER_CAIN4, 680, 0, 1 }
+        },
+        1
+    },
+    {
+        {
+            { MONSTER_CAIN4, 680, 0, 2 }
+        },
+        1
+    },
+    {
+        {
+            { -1, 0, 0, 2 }
+        },
+        0
+    }
+};
 
-extern char gpAct4Q4NpcMessages[];                                                                          // 0x0073E5C0
+D2NPCMessageTableStrc gpAct4Q4NpcMessages[3] = { // 0x0073E5C0
+    {
+        {
+            { MONSTER_MALACHAI, 668, 0, 1 }
+        },
+        1
+    },
+    {
+        {
+            { MONSTER_MALACHAI, 669, 0, 1 }
+        },
+        1
+    },
+    {
+        {
+            { -1, 0, 0, 2 }
+        },
+        0
+    }
+};
+
+unsigned int gnHellforgeRunesNormal[11] = { // 0x0073E114
+    0x20313072, 0x20323072, 0x20333072, 0x20343072, 0x20353072, 0x20363072, 0x20373072, 0x20383072,
+    0x20393072, 0x20303172, 0x20313172
+};
+
+unsigned int gnHellforgeRunesNightmare[11] = { // 0x0073E514
+    0x20323172, 0x20333172, 0x20343172, 0x20353172, 0x20363172, 0x20373172, 0x20383172, 0x20393172,
+    0x20303272, 0x20313272, 0x20323272
+};
+
+unsigned int gnHellforgeRunesHell[11] = { // 0x0073E540
+    0x20353172, 0x20363172, 0x20373172, 0x20383172, 0x20393172, 0x20303272, 0x20313272, 0x20323272,
+    0x20333272, 0x20343272, 0x20353272
+};
+
+unsigned int gnHellforgeGemsFirst[7] = { // 0x0073E56C
+    0x20767067, 0x20727067, 0x20627067, 0x20797067, 0x20677067, 0x20777067, 0x207A6B73
+};
+
+unsigned int gnHellforgeGemsMiddle[7] = { // 0x0073E588
+    0x20767A67, 0x20726C67, 0x20626C67, 0x20796C67, 0x20676C67, 0x20776C67, 0x206C6B73
+};
+
+unsigned int gnHellforgeGemsLast[7] = { // 0x0073E5A4
+    0x20767367, 0x20727367, 0x20627367, 0x20797367, 0x20677367, 0x20777367, 0x20756B73
+};
+
 
 
 void __fastcall QUESTS_QuickRemovePlayerGUID(D2QuestDataStrc* pQuest, D2QuestArgStrc* pQuestArg); // 0x00545310
@@ -399,18 +477,6 @@ void __fastcall ACT4Q3_InitQuestData(D2QuestDataStrc* pQuestData)
 
 union D2SeedStrc;
 
-
-extern unsigned int gnHellforgeRunesNormal[]; // 0x0073E114
-
-extern unsigned int gnHellforgeRunesNightmare[]; // 0x0073E514
-
-extern unsigned int gnHellforgeRunesHell[]; // 0x0073E540
-
-extern unsigned int gnHellforgeGemsFirst[]; // 0x0073E56C
-
-extern unsigned int gnHellforgeGemsMiddle[]; // 0x0073E588
-
-extern unsigned int gnHellforgeGemsLast[]; // 0x0073E5A4
 
 static inline unsigned int RollSeed(D2SeedStrc* pSeed)
 {

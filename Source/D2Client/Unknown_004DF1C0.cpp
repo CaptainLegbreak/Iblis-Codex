@@ -14,7 +14,6 @@
 #include "D2ClientUi.h"
 
 #include "D2ClientSound.h"
-#include "D2ClientTileLight.h"
 #include "FogApi.h"
 #include "D2CommonApi.h"
 #include "D2CommonApi2.h"
@@ -37,15 +36,6 @@ extern "C" const char gszEmptyAssertText; // 0x006CC837
 
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
-
-struct D2UnitLightNodeStrc
-{
-    int unk0x00;
-    int nX;
-    int nY;
-    D2CellPosStrc* pPos;
-    D2UnitLightNodeStrc* pNext;
-};
 
 extern D2LightOffsetsStrc gaLightOffsetsA[]; // 0x0072ABC8
 
@@ -157,7 +147,7 @@ void __fastcall sub_004DF1C0_UpdateFadingTileLights(D2ViewStrc* pCtx)
             const int nLightDetail = DLIGHTMAP_GetRenderMode();
             const unsigned int nTick = GetTickCount();
             const int bFade = nLightDetail >= 4;
-            for (D2TileLightNodeStrc* pNode = pEntry->pWallList; pNode; pNode = pNode->pNext)
+            for (D2ViewNodeStrc* pNode = pEntry->pWallList; pNode; pNode = pNode->pNext)
             {
                 D2DrlgTileDataStrc* pTileData = pNode->pTileData;
                 D2_ASSERT(pTileData->nTileType != 15, 0xF9);
@@ -242,14 +232,14 @@ void __fastcall sub_004DF1C0_UpdateFadingTileLights(D2ViewStrc* pCtx)
             }
         }
 
-        for (D2UnitLightNodeStrc* pUnitNode = pEntry->pUnitList; pUnitNode; pUnitNode = pUnitNode->pNext)
+        for (D2ViewNodeStrc* pUnitNode = pEntry->pUnitList; pUnitNode; pUnitNode = pUnitNode->pNext)
         {
             unsigned char nValue0;
             unsigned char nValue1;
             unsigned char nValue2;
             unsigned char nValue3;
             SCMD_ReadGridCell(pUnitNode->nX, pUnitNode->nY, &nValue0, &nValue1, &nValue2, &nValue3);
-            sub_004DC7B0(pUnitNode->pPos, (nValue3 << 24) | (nValue2 << 16) | (nValue1 << 8) | nValue0, 0);
+            sub_004DC7B0(pUnitNode->pUnit, (nValue3 << 24) | (nValue2 << 16) | (nValue1 << 8) | nValue0, 0);
         }
 
         ++pEntry;

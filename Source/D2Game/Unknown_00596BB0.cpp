@@ -3,6 +3,7 @@
 #include "D2GameStrc.h"
 #include "D2MonsterIds.h"
 #include "D2CommonApi.h"
+#include "D2QuestData.h"
 
 // 0x00596BB0
 bool __fastcall ACT3Q7_StatusFilterCallback(D2QuestDataStrc* pQuest, D2UnitStrc* pPlayer, D2BitBufferStrc* pGlobalFlags, D2BitBufferStrc* pFlags, unsigned char* pStatus)
@@ -51,7 +52,44 @@ bool __fastcall ACT1Q7_ActiveFilterCallback(D2QuestDataStrc* pQuest, int nNpcId,
 
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);
 
-extern unsigned char gaAct1Q7NpcMessages[]; // 0x00738778
+D2NPCMessageTableStrc gaAct1Q7NpcMessages[6] = { // 0x00738778
+    {
+        {
+            { MONSTER_NAVI, 59, 0, 1 }
+        },
+        1
+    },
+    {
+        {
+            { MONSTER_NAVI, 60, 0, 1 }
+        },
+        1
+    },
+    {
+        {
+            { MONSTER_NAVI, 61, 0, 1 }
+        },
+        1
+    },
+    {
+        {
+            { MONSTER_NAVI, 62, 0, 1 }
+        },
+        1
+    },
+    {
+        {
+            { MONSTER_NAVI, 63, 0, 1 }
+        },
+        1
+    },
+    {
+        {
+            { -1, 0, 0, 2 }
+        },
+        0
+    }
+};
 
 void __fastcall ACT1Q7_Callback00_NpcActivate(D2QuestDataStrc* pQuest, D2QuestArgStrc* pQuestArg); // 0x00596A90
 

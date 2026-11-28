@@ -273,22 +273,11 @@
     "extern \"C\" void __cdecl WINMAIN_HandleMcpCharListExpanded(); // 0x0044B180",
     "extern \"C\" void __cdecl WINMAIN_HandleMcpGameList(); // 0x0044B2D0",
     "extern \"C\" char gData_006F28F8[]; // 0x006F28F8",
-    "extern \"C\" void __cdecl GAME_HandleEndScreenButtonDown(); // 0x0044E460",
-    "extern \"C\" void __cdecl GAME_HandleEndScreenButtonUp(); // 0x0044E4F0",
     "extern \"C\" void __cdecl WINMAIN_StartSession(); // 0x0044BC30",
     "extern \"C\" void __cdecl WINMAIN_StopSession(); // 0x0044BD90"
    ],
    "fn_types": {},
    "include": "gen/data/Source/D2Client/GAME/Game.inc",
-   "lang": "cpp",
-   "state": "included"
-  },
-  "Source/D2Client/GAME/Game_0044D080.cpp": {
-   "bytes": 0,
-   "definitions": 0,
-   "externs": [],
-   "fn_types": {},
-   "include": "gen/data/Source/D2Client/GAME/Game_0044D080.inc",
    "lang": "cpp",
    "state": "included"
   },
@@ -1438,63 +1427,63 @@
    "externs": [
     "extern \"C\" void __cdecl OBJECTS_SpawnPresetChest(); // 0x0054F180",
     "extern \"C\" void __cdecl sub_0054F370(); // 0x0054F370",
-    "extern \"C\" void __cdecl OBJECTS_InitFunction04_TowerTome(); // 0x00595A00",
-    "extern \"C\" void __cdecl OBJECTS_InitFunction09_InifussTree(); // 0x00593FC0",
-    "extern \"C\" void __cdecl OBJECTS_InitFunction13_InvisibleObject(); // 0x00594020",
-    "extern \"C\" void __cdecl OBJECTS_InitFunction17_Waypoint(); // 0x00547210",
-    "extern \"C\" void __cdecl OBJECTS_InitFunction18_JerhynPosition(); // 0x005448B0",
-    "extern \"C\" void __cdecl OBJECTS_InitFunction19_JerhynPositionEx(); // 0x005448E0",
-    "extern \"C\" void __cdecl OBJECTS_InitFunction20_TaintedAltar(); // 0x00544910",
-    "extern \"C\" void __cdecl OBJECTS_InitFunction21_HoradricOrifice(); // 0x0059DB50",
-    "extern \"C\" void __cdecl OBJECTS_InitFunction23_LamEsenTomeStand(); // 0x00544E30",
-    "extern \"C\" void __cdecl OBJECTS_InitFunction29_ArcaneSanctuaryPortal(); // 0x0059BA40",
-    "extern \"C\" void __cdecl OBJECTS_InitFunction30_HaremBlocker(); // 0x0059B7D0",
-    "extern \"C\" void __cdecl OBJECTS_InitFunction38_TyraelsDoor(); // 0x0059DAD0",
-    "extern \"C\" void __cdecl OBJECTS_InitFunction39_GidbinnAltar(); // 0x005B9D40",
-    "extern \"C\" void __cdecl OBJECTS_InitFunction41_SewerStairs(); // 0x005B8660",
-    "extern \"C\" void __cdecl OBJECTS_InitFunction42_SewerLever(); // 0x005B86B0",
-    "extern \"C\" void __cdecl OBJECTS_InitFunction43_DarkWanderer(); // 0x005BD1F0",
-    "extern \"C\" void __cdecl OBJECTS_InitFunction44_HellGatePortal(); // 0x005BCBF0",
-    "extern \"C\" void __cdecl OBJECTS_InitFunction45_MephistoBridge(); // 0x005BCB90",
-    "extern \"C\" void __cdecl OBJECTS_InitFunction47_CountessChest(); // 0x00595A50",
-    "extern \"C\" void __cdecl OBJECTS_InitFunction49_HratliStart(); // 0x005B70B0",
-    "extern \"C\" void __cdecl OBJECTS_InitFunction50_HratliEnd(); // 0x005B7160",
-    "extern \"C\" void __cdecl OBJECTS_InitFunction52_NatalyaStart(); // 0x005BCE80",
-    "extern \"C\" void __cdecl OBJECTS_InitFunction53_StairsR(); // 0x005BBB70",
+    "void __fastcall OBJECTS_InitFunction04_TowerTome(D2ObjInitFnStrc*); // 0x00595A00",
+    "void __fastcall OBJECTS_InitFunction09_InifussTree(D2ObjInitFnStrc*); // 0x00593FC0",
+    "void __fastcall OBJECTS_InitFunction13_InvisibleObject(D2ObjInitFnStrc*); // 0x00594020",
+    "void __fastcall OBJECTS_InitFunction17_Waypoint(D2ObjInitFnStrc*); // 0x00547210",
+    "void __fastcall OBJECTS_InitFunction18_JerhynPosition(D2ObjInitFnStrc*); // 0x005448B0",
+    "void __fastcall OBJECTS_InitFunction19_JerhynPositionEx(D2ObjInitFnStrc*); // 0x005448E0",
+    "void __fastcall OBJECTS_InitFunction20_TaintedAltar(D2ObjInitFnStrc*); // 0x00544910",
+    "void __fastcall OBJECTS_InitFunction21_HoradricOrifice(D2ObjInitFnStrc*); // 0x0059DB50",
+    "void __fastcall OBJECTS_InitFunction23_LamEsenTomeStand(D2ObjInitFnStrc*); // 0x00544E30",
+    "void __fastcall OBJECTS_InitFunction29_ArcaneSanctuaryPortal(D2ObjInitFnStrc*); // 0x0059BA40",
+    "void __fastcall OBJECTS_InitFunction30_HaremBlocker(D2ObjInitFnStrc*); // 0x0059B7D0",
+    "void __fastcall OBJECTS_InitFunction38_TyraelsDoor(D2ObjInitFnStrc*); // 0x0059DAD0",
+    "void __fastcall OBJECTS_InitFunction39_GidbinnAltar(D2ObjInitFnStrc*); // 0x005B9D40",
+    "void __fastcall OBJECTS_InitFunction41_SewerStairs(D2ObjInitFnStrc*); // 0x005B8660",
+    "void __fastcall OBJECTS_InitFunction42_SewerLever(D2ObjInitFnStrc*); // 0x005B86B0",
+    "void __fastcall OBJECTS_InitFunction43_DarkWanderer(D2ObjInitFnStrc*); // 0x005BD1F0",
+    "void __fastcall OBJECTS_InitFunction44_HellGatePortal(D2ObjInitFnStrc*); // 0x005BCBF0",
+    "void __fastcall OBJECTS_InitFunction45_MephistoBridge(D2ObjInitFnStrc*); // 0x005BCB90",
+    "void __fastcall OBJECTS_InitFunction47_CountessChest(D2ObjInitFnStrc*); // 0x00595A50",
+    "void __fastcall OBJECTS_InitFunction49_HratliStart(D2ObjInitFnStrc*); // 0x005B70B0",
+    "void __fastcall OBJECTS_InitFunction50_HratliEnd(D2ObjInitFnStrc*); // 0x005B7160",
+    "void __fastcall OBJECTS_InitFunction52_NatalyaStart(D2ObjInitFnStrc*); // 0x005BCE80",
+    "void __fastcall OBJECTS_InitFunction53_StairsR(D2ObjInitFnStrc*); // 0x005BBB70",
     "extern \"C\" void __cdecl OBJECTS_InitFunction54_CainStartPosition(); // 0x005940E0",
-    "extern \"C\" void __cdecl OBJECTS_InitFunction55_DiabloStartPoint(); // 0x005B5590",
-    "extern \"C\" void __cdecl OBJECTS_InitFunction60_CompellingOrb(); // 0x005BBBA0",
-    "extern \"C\" void __cdecl OBJECTS_InitFunction61_CainPortal(); // 0x00594290",
-    "extern \"C\" void __cdecl OBJECTS_InitFunction62_CagedWussie(); // 0x005886A0",
-    "extern \"C\" void __cdecl OBJECTS_InitFunction63_AncientStatue3(); // 0x0058D150",
-    "extern \"C\" void __cdecl OBJECTS_InitFunction64_AncientStatue1(); // 0x0058D190",
-    "extern \"C\" void __cdecl OBJECTS_InitFunction65_AncientStatue2(); // 0x0058D110",
-    "extern \"C\" void __cdecl OBJECTS_InitFunction67_DrehyaStartOutsideTown(); // 0x0058A5B0",
-    "extern \"C\" void __cdecl OBJECTS_InitFunction68_NihlathakStartInTown(); // 0x0058A610",
-    "extern \"C\" void __cdecl OBJECTS_InitFunction69_NihlathakStartOutsideTown(); // 0x0058A6C0",
-    "extern \"C\" void __cdecl OBJECTS_InitFunction71_LarzukStandard(); // 0x00587840",
-    "extern \"C\" void __cdecl OBJECTS_InitFunction72_AncientsAltar(); // 0x0058D240",
-    "extern \"C\" void __cdecl OBJECTS_InitFunction73_AncientsDoor(); // 0x0058D280",
-    "extern \"C\" void __cdecl OBJECTS_InitFunction74_FrozenAnya(); // 0x0058AA50",
-    "extern \"C\" void __cdecl OBJECTS_InitFunction75_BaalsPortal(); // 0x0058E670",
-    "extern \"C\" void __cdecl OBJECTS_InitFunction76_SummitDoor(); // 0x0058D640",
-    "extern \"C\" void __cdecl OBJECTS_InitFunction77_LastPortal(); // 0x0058E710",
-    "extern \"C\" void __cdecl OBJECTS_InitFunction78_LastLastPortal(); // 0x005B5840",
-    "extern \"C\" void __cdecl OBJECTS_InitFunction79_Zoo(); // 0x0058E830",
+    "void __fastcall OBJECTS_InitFunction55_DiabloStartPoint(D2ObjInitFnStrc*); // 0x005B5590",
+    "void __fastcall OBJECTS_InitFunction60_CompellingOrb(D2ObjInitFnStrc*); // 0x005BBBA0",
+    "void __fastcall OBJECTS_InitFunction61_CainPortal(D2ObjInitFnStrc*); // 0x00594290",
+    "void __fastcall OBJECTS_InitFunction62_CagedWussie(D2ObjInitFnStrc*); // 0x005886A0",
+    "void __fastcall OBJECTS_InitFunction63_AncientStatue3(D2ObjInitFnStrc*); // 0x0058D150",
+    "void __fastcall OBJECTS_InitFunction64_AncientStatue1(D2ObjInitFnStrc*); // 0x0058D190",
+    "void __fastcall OBJECTS_InitFunction65_AncientStatue2(D2ObjInitFnStrc*); // 0x0058D110",
+    "void __fastcall OBJECTS_InitFunction67_DrehyaStartOutsideTown(D2ObjInitFnStrc*); // 0x0058A5B0",
+    "void __fastcall OBJECTS_InitFunction68_NihlathakStartInTown(D2ObjInitFnStrc*); // 0x0058A610",
+    "void __fastcall OBJECTS_InitFunction69_NihlathakStartOutsideTown(D2ObjInitFnStrc*); // 0x0058A6C0",
+    "void __fastcall OBJECTS_InitFunction71_LarzukStandard(D2ObjInitFnStrc*); // 0x00587840",
+    "void __fastcall OBJECTS_InitFunction72_AncientsAltar(D2ObjInitFnStrc*); // 0x0058D240",
+    "void __fastcall OBJECTS_InitFunction73_AncientsDoor(D2ObjInitFnStrc*); // 0x0058D280",
+    "void __fastcall OBJECTS_InitFunction74_FrozenAnya(D2ObjInitFnStrc*); // 0x0058AA50",
+    "void __fastcall OBJECTS_InitFunction75_BaalsPortal(D2ObjInitFnStrc*); // 0x0058E670",
+    "void __fastcall OBJECTS_InitFunction76_SummitDoor(D2ObjInitFnStrc*); // 0x0058D640",
+    "void __fastcall OBJECTS_InitFunction77_LastPortal(D2ObjInitFnStrc*); // 0x0058E710",
+    "void __fastcall OBJECTS_InitFunction78_LastLastPortal(D2ObjInitFnStrc*); // 0x005B5840",
+    "void __fastcall OBJECTS_InitFunction79_Zoo(D2ObjInitFnStrc*); // 0x0058E830",
     "extern \"C\" void __cdecl OBJECTS_InitFunction_005500E0(); // 0x005500E0",
-    "extern \"C\" void __cdecl OBJECTS_InitFunction15_MalusStand(); // 0x00544950",
-    "extern \"C\" void __cdecl OBJECTS_InitFunction07_CainGibbet(); // 0x00544990",
+    "void __fastcall OBJECTS_InitFunction15_MalusStand(D2ObjInitFnStrc*); // 0x00544950",
+    "void __fastcall OBJECTS_InitFunction07_CainGibbet(D2ObjInitFnStrc*); // 0x00544990",
     "extern \"C\" void __cdecl sub_005506D0(); // 0x005506D0",
-    "extern \"C\" void __cdecl OBJECTS_InitFunction70_Unused(); // 0x00587830",
-    "extern \"C\" void __cdecl OBJECTS_InitFunction66_DrehyaStartInTown(); // 0x0058EAC0",
+    "void __cdecl OBJECTS_InitFunction70_Unused(); // 0x00587830",
+    "void __fastcall OBJECTS_InitFunction66_DrehyaStartInTown(D2ObjInitFnStrc*); // 0x0058EAC0",
     "extern \"C\" void __cdecl sub_005935E0(); // 0x005935E0",
-    "extern \"C\" void __cdecl OBJECTS_InitFunction31_Unused(); // 0x00599EE0",
-    "extern \"C\" void __cdecl OBJECTS_InitFunction33_Unused(); // 0x00599EF0",
-    "extern \"C\" void __cdecl OBJECTS_InitFunction32_Unused(); // 0x00599F00",
-    "extern \"C\" void __cdecl OBJECTS_InitFunction56_Unused(); // 0x005B5620",
-    "extern \"C\" void __cdecl OBJECTS_InitFunction48_HellForge(); // 0x005B5A20",
-    "extern \"C\" void __cdecl OBJECTS_InitFunction25_Gidbinn(); // 0x005B9AE0",
-    "extern \"C\" void __cdecl OBJECTS_InitFunction37_Unused(); // 0x0059DA50",
+    "void __fastcall OBJECTS_InitFunction31_Unused(D2ObjInitFnStrc*); // 0x00599EE0",
+    "void __fastcall OBJECTS_InitFunction33_Unused(D2ObjInitFnStrc*); // 0x00599EF0",
+    "void __fastcall OBJECTS_InitFunction32_Unused(D2ObjInitFnStrc*); // 0x00599F00",
+    "void __cdecl OBJECTS_InitFunction56_Unused(); // 0x005B5620",
+    "void __fastcall OBJECTS_InitFunction48_HellForge(D2ObjInitFnStrc*); // 0x005B5A20",
+    "void __fastcall OBJECTS_InitFunction25_Gidbinn(D2ObjInitFnStrc*); // 0x005B9AE0",
+    "void __fastcall OBJECTS_InitFunction37_Unused(D2ObjInitFnStrc*); // 0x0059DA50",
     "extern \"C\" void __cdecl sub_00550C20(); // 0x00550C20",
     "extern \"C\" void __cdecl sub_005516C0(); // 0x005516C0",
     "extern \"C\" void __cdecl sub_00551850(); // 0x00551850",
@@ -1714,250 +1703,250 @@
    "bytes": 1568,
    "definitions": 11,
    "externs": [
-    "extern \"C\" void __cdecl SKILLS_SrvSt05_Jab(); // 0x005DA8F0",
-    "extern \"C\" void __cdecl SKILLS_SrvSt06_PowerStrike_ChargedStrike(); // 0x005DA940",
-    "extern \"C\" void __cdecl SKILLS_SrvSt08_Strafe(); // 0x005DACD0",
-    "extern \"C\" void __cdecl SKILLS_SrvSt10_LightningStrike(); // 0x005DB020",
-    "extern \"C\" void __cdecl SKILLS_SrvSt11_Inferno_ArcticBlast(); // 0x005C8FA0",
-    "extern \"C\" void __cdecl SKILLS_SrvSt12_Telekinesis_DragonFlight(); // 0x005C9030",
-    "extern \"C\" void __cdecl SKILLS_SrvSt13_ThunderStorm(); // 0x005C91C0",
-    "extern \"C\" void __cdecl SKILLS_SrvSt14_Hydra(); // 0x005C9220",
-    "extern \"C\" void __cdecl SKILLS_SrvSt15_RaiseSkeleton_Mage(); // 0x005C3070",
-    "extern \"C\" void __cdecl SKILLS_SrvSt16_PoisonDagger(); // 0x005C30A0",
-    "extern \"C\" void __cdecl SKILLS_SrvSt17_Poison_CorpseExplosion(); // 0x005C31C0",
-    "extern \"C\" void __cdecl SKILLS_SrvSt18_Attract(); // 0x005C3260",
-    "extern \"C\" void __cdecl SKILLS_SrvSt19_BonePrison(); // 0x005C3270",
-    "extern \"C\" void __cdecl SKILLS_SrvSt20_IronGolem(); // 0x005C32A0",
-    "extern \"C\" void __cdecl SKILLS_SrvSt21_Revive(); // 0x005C3350",
-    "extern \"C\" void __cdecl SKILLS_SrvSt22_PsychicHammer(); // 0x005D30F0",
-    "extern \"C\" void __cdecl SKILLS_SrvSt23_AssasinChargeStrikes(); // 0x005D32F0",
-    "extern \"C\" void __cdecl SKILLS_SrvSt24_DragonTalon(); // 0x005D5970",
-    "extern \"C\" void __cdecl SKILLS_SrvSt25_64_DragonClaw_MonFrenzy(); // 0x005D6330",
-    "extern \"C\" void __cdecl SKILLS_SrvSt26_BladeFury(); // 0x005D69D0",
-    "extern \"C\" void __cdecl SKILLS_SrvSt28_BladeShield(); // 0x005D7A00",
-    "extern \"C\" void __cdecl SKILLS_SrvSt29_Sacrifice(); // 0x005CE790",
+    "int __fastcall SKILLS_SrvSt05_Jab(D2GameStrc*, D2UnitStrc*, int, int); // 0x005DA8F0",
+    "int __fastcall SKILLS_SrvSt06_PowerStrike_ChargedStrike(D2GameStrc*, D2UnitStrc*, int, int); // 0x005DA940",
+    "int __fastcall SKILLS_SrvSt08_Strafe(D2GameStrc*, D2UnitStrc*, int, int); // 0x005DACD0",
+    "int __fastcall SKILLS_SrvSt10_LightningStrike(D2GameStrc*, D2UnitStrc*, int, int); // 0x005DB020",
+    "int __fastcall SKILLS_SrvSt11_Inferno_ArcticBlast(D2GameStrc*, D2UnitStrc*, int, int); // 0x005C8FA0",
+    "int __fastcall SKILLS_SrvSt12_Telekinesis_DragonFlight(D2GameStrc*, D2UnitStrc*, int, int); // 0x005C9030",
+    "int __fastcall SKILLS_SrvSt13_ThunderStorm(D2GameStrc*, D2UnitStrc*, int, int); // 0x005C91C0",
+    "int __fastcall SKILLS_SrvSt14_Hydra(D2GameStrc*, D2UnitStrc*, int, int); // 0x005C9220",
+    "int __fastcall SKILLS_SrvSt15_RaiseSkeleton_Mage(D2GameStrc*, D2UnitStrc*, int, int); // 0x005C3070",
+    "int __fastcall SKILLS_SrvSt16_PoisonDagger(D2GameStrc*, D2UnitStrc*, int, int); // 0x005C30A0",
+    "int __fastcall SKILLS_SrvSt17_Poison_CorpseExplosion(D2GameStrc*, D2UnitStrc*, int, int); // 0x005C31C0",
+    "int __fastcall SKILLS_SrvSt18_Attract(D2GameStrc*, D2UnitStrc*, int, int); // 0x005C3260",
+    "int __fastcall SKILLS_SrvSt19_BonePrison(D2GameStrc*, D2UnitStrc*, int, int); // 0x005C3270",
+    "int __fastcall SKILLS_SrvSt20_IronGolem(D2GameStrc*, D2UnitStrc*, int, int); // 0x005C32A0",
+    "int __fastcall SKILLS_SrvSt21_Revive(D2GameStrc*, D2UnitStrc*, int, int); // 0x005C3350",
+    "int __fastcall SKILLS_SrvSt22_PsychicHammer(D2GameStrc*, D2UnitStrc*, int, int); // 0x005D30F0",
+    "int __fastcall SKILLS_SrvSt23_AssasinChargeStrikes(D2GameStrc*, D2UnitStrc*, int, int); // 0x005D32F0",
+    "int __fastcall SKILLS_SrvSt24_DragonTalon(D2GameStrc*, D2UnitStrc*, int, int); // 0x005D5970",
+    "int __fastcall SKILLS_SrvSt25_64_DragonClaw_MonFrenzy(D2GameStrc*, D2UnitStrc*, int, int); // 0x005D6330",
+    "int __fastcall SKILLS_SrvSt26_BladeFury(D2GameStrc*, D2UnitStrc*, int, int); // 0x005D69D0",
+    "int __fastcall SKILLS_SrvSt28_BladeShield(D2GameStrc*, D2UnitStrc*, int, int); // 0x005D7A00",
+    "int __fastcall SKILLS_SrvSt29_Sacrifice(D2GameStrc*, D2UnitStrc*, int, int); // 0x005CE790",
     "extern \"C\" void __cdecl SKILLS_SrvSt32_Conversion_Bash_Stun_Concentrate_BearSmite(); // 0x005D7EA0",
-    "extern \"C\" void __cdecl SKILLS_SrvSt33_FindPotion_GrimWard(); // 0x005D80C0",
-    "extern \"C\" void __cdecl SKILLS_SrvSt34_FindItem(); // 0x005D8760",
-    "extern \"C\" void __cdecl SKILLS_SrvSt36_HolyShield(); // 0x005D0180",
-    "extern \"C\" void __cdecl SKILLS_SrvSt37_Zeal_Fury_BloodLordFrenzy(); // 0x005DAF40",
-    "extern \"C\" void __cdecl SKILLS_SrvSt38_Whirlwind(); // 0x005D8F50",
-    "extern \"C\" void __cdecl SKILLS_SrvSt39_Berserk(); // 0x005D97F0",
-    "extern \"C\" void __cdecl SKILLS_SrvSt40_Leap(); // 0x005D9D50",
-    "extern \"C\" void __cdecl SKILLS_SrvSt41_LeapAttack(); // 0x005DA540",
-    "extern \"C\" void __cdecl SKILLS_SrvSt42_FireHit(); // 0x005CAE40",
-    "extern \"C\" void __cdecl SKILLS_SrvSt43_MaggotEgg(); // 0x005CAF80",
-    "extern \"C\" void __cdecl SKILLS_SrvSt45_MaggotDown(); // 0x005CB270",
-    "extern \"C\" void __cdecl SKILLS_SrvSt46_AndrialSpray(); // 0x005CB4D0",
-    "extern \"C\" void __cdecl SKILLS_SrvSt48_SwarmMove(); // 0x005CBBF0",
-    "extern \"C\" void __cdecl SKILLS_SrvSt49_Nest_EvilHutSpawner(); // 0x005CBD10",
-    "extern \"C\" void __cdecl SKILLS_SrvSt50_QuickStrike(); // 0x005CBF30",
-    "extern \"C\" void __cdecl SKILLS_SrvSt51_Submerge(); // 0x005CC1D0",
-    "extern \"C\" void __cdecl SKILLS_SrvSt53_MonInferno(); // 0x005CC240",
-    "extern \"C\" void __cdecl SKILLS_SrvSt54_DiabRun(); // 0x005CD2C0",
-    "extern \"C\" void __cdecl SKILLS_SrvSt56_FeralRage_Maul(); // 0x005C7690",
-    "extern \"C\" void __cdecl SKILLS_SrvSt57_Rabies(); // 0x005C79E0",
-    "extern \"C\" void __cdecl SKILLS_SrvSt59_ImpInferno(); // 0x005D1280",
-    "extern \"C\" void __cdecl SKILLS_SrvSt60_SuckBlood(); // 0x005D1570",
-    "extern \"C\" void __cdecl SKILLS_SrvSt62_MinionSpawner(); // 0x005D2420",
-    "extern \"C\" void __cdecl SKILLS_SrvSt63_Corpse_VineCycler(); // 0x005D2A10",
+    "int __fastcall SKILLS_SrvSt33_FindPotion_GrimWard(D2GameStrc*, D2UnitStrc*, int, int); // 0x005D80C0",
+    "int __fastcall SKILLS_SrvSt34_FindItem(D2GameStrc*, D2UnitStrc*, int, int); // 0x005D8760",
+    "int __fastcall SKILLS_SrvSt36_HolyShield(D2GameStrc*, D2UnitStrc*, int, int); // 0x005D0180",
+    "int __fastcall SKILLS_SrvSt37_Zeal_Fury_BloodLordFrenzy(D2GameStrc*, D2UnitStrc*, int, int); // 0x005DAF40",
+    "int __fastcall SKILLS_SrvSt38_Whirlwind(D2GameStrc*, D2UnitStrc*, int, int); // 0x005D8F50",
+    "int __fastcall SKILLS_SrvSt39_Berserk(D2GameStrc*, D2UnitStrc*, int, int); // 0x005D97F0",
+    "int __fastcall SKILLS_SrvSt40_Leap(D2GameStrc*, D2UnitStrc*, int, int); // 0x005D9D50",
+    "int __fastcall SKILLS_SrvSt41_LeapAttack(D2GameStrc*, D2UnitStrc*, int, int); // 0x005DA540",
+    "int __fastcall SKILLS_SrvSt42_FireHit(D2GameStrc*, D2UnitStrc*, int, int); // 0x005CAE40",
+    "int __fastcall SKILLS_SrvSt43_MaggotEgg(D2GameStrc*, D2UnitStrc*, int, int); // 0x005CAF80",
+    "int __fastcall SKILLS_SrvSt45_MaggotDown(D2GameStrc*, D2UnitStrc*, int, int); // 0x005CB270",
+    "int __fastcall SKILLS_SrvSt46_AndrialSpray(D2GameStrc*, D2UnitStrc*, int, int); // 0x005CB4D0",
+    "int __fastcall SKILLS_SrvSt48_SwarmMove(D2GameStrc*, D2UnitStrc*, int, int); // 0x005CBBF0",
+    "int __fastcall SKILLS_SrvSt49_Nest_EvilHutSpawner(D2GameStrc*, D2UnitStrc*, int, int); // 0x005CBD10",
+    "int __fastcall SKILLS_SrvSt50_QuickStrike(D2GameStrc*, D2UnitStrc*, int, int); // 0x005CBF30",
+    "int __fastcall SKILLS_SrvSt51_Submerge(D2GameStrc*, D2UnitStrc*, int, int); // 0x005CC1D0",
+    "int __fastcall SKILLS_SrvSt53_MonInferno(D2GameStrc*, D2UnitStrc*, int, int); // 0x005CC240",
+    "int __fastcall SKILLS_SrvSt54_DiabRun(D2GameStrc*, D2UnitStrc*, int, int); // 0x005CD2C0",
+    "int __fastcall SKILLS_SrvSt56_FeralRage_Maul(D2GameStrc*, D2UnitStrc*, int, int); // 0x005C7690",
+    "int __fastcall SKILLS_SrvSt57_Rabies(D2GameStrc*, D2UnitStrc*, int, int); // 0x005C79E0",
+    "int __fastcall SKILLS_SrvSt59_ImpInferno(D2GameStrc*, D2UnitStrc*, int, int); // 0x005D1280",
+    "int __fastcall SKILLS_SrvSt60_SuckBlood(D2GameStrc*, D2UnitStrc*, int, int); // 0x005D1570",
+    "int __fastcall SKILLS_SrvSt62_MinionSpawner(D2GameStrc*, D2UnitStrc*, int, int); // 0x005D2420",
+    "int __fastcall SKILLS_SrvSt63_Corpse_VineCycler(D2GameStrc*, D2UnitStrc*, int, int); // 0x005D2A10",
     "extern \"C\" void __cdecl sub_0056CAB0(); // 0x0056CAB0",
-    "extern \"C\" void __cdecl SKILLS_SrvSt58_FireClaws(); // 0x005C7E00",
+    "int __fastcall SKILLS_SrvSt58_FireClaws(D2GameStrc*, D2UnitStrc*, int, int); // 0x005C7E00",
     "extern \"C\" void __cdecl sub_005CB730(); // 0x005CB730",
-    "extern \"C\" void __cdecl SKILLS_SrvSt52_Emerge(); // 0x005CC220",
-    "extern \"C\" void __cdecl SKILLS_SrvSt31_Charge(); // 0x005CF6B0",
-    "extern \"C\" void __cdecl SKILLS_SrvSt35_Vengeance(); // 0x005CFE10",
-    "extern \"C\" void __cdecl SKILLS_SrvSt61_SelfResurrect(); // 0x005D1BF0",
+    "int __fastcall SKILLS_SrvSt52_Emerge(D2GameStrc*, D2UnitStrc*, int, int); // 0x005CC220",
+    "int __fastcall SKILLS_SrvSt31_Charge(D2GameStrc*, D2UnitStrc*, int, int); // 0x005CF6B0",
+    "int __fastcall SKILLS_SrvSt35_Vengeance(D2GameStrc*, D2UnitStrc*, int, int); // 0x005CFE10",
+    "int __fastcall SKILLS_SrvSt61_SelfResurrect(D2GameStrc*, D2UnitStrc*, int, int); // 0x005D1BF0",
     "extern \"C\" void __cdecl sub_005D7090(); // 0x005D7090",
     "extern \"C\" void __cdecl sub_005DA8B0(); // 0x005DA8B0",
-    "extern \"C\" void __cdecl SKILLS_SrvSt07_Impale(); // 0x005DAB40",
-    "extern \"C\" void __cdecl SKILLS_SrvSt09_Fend(); // 0x005DAE30",
-    "extern \"C\" void __cdecl SKILLS_SrvSt44_MaggotUp(); // 0x005CB170",
-    "extern \"C\" void __cdecl SKILLS_SrvSt55_Mosquito(); // 0x005CD910",
-    "extern \"C\" void __cdecl SKILLITEM_EventFunc06_AttackerTakesDamage(); // 0x005BF670",
-    "extern \"C\" void __cdecl SKILLITEM_EventFunc08_Howl(); // 0x005BFA10",
-    "extern \"C\" void __cdecl SKILLITEM_EventFunc10_AttackerTakesLightDamage(); // 0x005BF720",
-    "extern \"C\" void __cdecl SKILLITEM_EventFunc11_ApplyFireDamage(); // 0x005BF7D0",
-    "extern \"C\" void __cdecl SKILLITEM_EventFunc12_ApplyColdDamage(); // 0x005BF880",
-    "extern \"C\" void __cdecl SKILLITEM_EventFunc15_OpenWounds(); // 0x005BFE60",
-    "extern \"C\" void __cdecl SKILLITEM_EventFunc16_CrushingBlow(); // 0x005BFFC0",
-    "extern \"C\" void __cdecl SKILLITEM_EventFunc18_HealAfterDemonKill(); // 0x005C0260",
-    "extern \"C\" void __cdecl SKILLITEM_EventFunc19_Slow(); // 0x005C0310",
-    "extern \"C\" void __cdecl SKILLITEM_EventFunc20_SkillOnAttackHitKill(); // 0x005C0470",
-    "extern \"C\" void __cdecl SKILLITEM_EventFunc21_SkillOnGetHit(); // 0x005C05A0",
-    "extern \"C\" void __cdecl SKILLITEM_EventFunc28_HealAfterKill(); // 0x005C01D0",
-    "extern \"C\" void __cdecl SKILLITEM_EventFunc29_RestInPeace(); // 0x005C0770",
-    "extern \"C\" void __cdecl SKILLITEM_EventFunc30_SkillOnDeathLevelup(); // 0x005C0670",
-    "extern \"C\" void __cdecl SKILLS_EventFunc01_ChillingArmor(); // 0x005CAB40",
-    "extern \"C\" void __cdecl SKILLS_EventFunc02_FrozenArmor(); // 0x005CAC50",
-    "extern \"C\" void __cdecl SKILLS_EventFunc03_ShiverArmor(); // 0x005CAD40",
-    "extern \"C\" void __cdecl SKILLS_EventFunc04_ReflectPhysicalDamage(); // 0x005C5F50",
-    "extern \"C\" void __cdecl SKILLS_EventFunc24_EnergyShield(); // 0x005CA6C0",
-    "extern \"C\" void __cdecl SKILLS_EventFunc27_Slow(); // 0x005C6760",
-    "extern \"C\" void __cdecl SKILLITEM_EventFunc07_Knockback(); // 0x005BF960",
+    "int __fastcall SKILLS_SrvSt07_Impale(D2GameStrc*, D2UnitStrc*, int, int); // 0x005DAB40",
+    "int __fastcall SKILLS_SrvSt09_Fend(D2GameStrc*, D2UnitStrc*, int, int); // 0x005DAE30",
+    "int __fastcall SKILLS_SrvSt44_MaggotUp(D2GameStrc*, D2UnitStrc*, int, int); // 0x005CB170",
+    "int __fastcall SKILLS_SrvSt55_Mosquito(D2GameStrc*, D2UnitStrc*, int, int); // 0x005CD910",
+    "int __fastcall SKILLITEM_EventFunc06_AttackerTakesDamage(D2GameStrc*, int, D2UnitStrc*, D2UnitStrc*, D2DamageStrc*, int, int); // 0x005BF670",
+    "int __fastcall SKILLITEM_EventFunc08_Howl(D2GameStrc*, int, D2UnitStrc*, D2UnitStrc*, D2DamageStrc*, int, int); // 0x005BFA10",
+    "int __fastcall SKILLITEM_EventFunc10_AttackerTakesLightDamage(D2GameStrc*, int, D2UnitStrc*, D2UnitStrc*, D2DamageStrc*, int, int); // 0x005BF720",
+    "int __fastcall SKILLITEM_EventFunc11_ApplyFireDamage(D2GameStrc*, int, D2UnitStrc*, D2UnitStrc*, D2DamageStrc*, int, int); // 0x005BF7D0",
+    "int __fastcall SKILLITEM_EventFunc12_ApplyColdDamage(D2GameStrc*, int, D2UnitStrc*, D2UnitStrc*, D2DamageStrc*, int, int); // 0x005BF880",
+    "int __fastcall SKILLITEM_EventFunc15_OpenWounds(D2GameStrc*, int, D2UnitStrc*, D2UnitStrc*, D2DamageStrc*, int, int); // 0x005BFE60",
+    "int __fastcall SKILLITEM_EventFunc16_CrushingBlow(D2GameStrc*, int, D2UnitStrc*, D2UnitStrc*, D2DamageStrc*, int, int); // 0x005BFFC0",
+    "int __fastcall SKILLITEM_EventFunc18_HealAfterDemonKill(D2GameStrc*, int, D2UnitStrc*, D2UnitStrc*, D2DamageStrc*, int, int); // 0x005C0260",
+    "int __fastcall SKILLITEM_EventFunc19_Slow(D2GameStrc*, int, D2UnitStrc*, D2UnitStrc*, D2DamageStrc*, int, int); // 0x005C0310",
+    "int __fastcall SKILLITEM_EventFunc20_SkillOnAttackHitKill(D2GameStrc*, int, D2UnitStrc*, D2UnitStrc*, D2DamageStrc*, int, int); // 0x005C0470",
+    "int __fastcall SKILLITEM_EventFunc21_SkillOnGetHit(D2GameStrc*, int, D2UnitStrc*, D2UnitStrc*, D2DamageStrc*, int, int); // 0x005C05A0",
+    "int __fastcall SKILLITEM_EventFunc28_HealAfterKill(D2GameStrc*, int, D2UnitStrc*, D2UnitStrc*, D2DamageStrc*, int, int); // 0x005C01D0",
+    "int __fastcall SKILLITEM_EventFunc29_RestInPeace(D2GameStrc*, int, D2UnitStrc*, D2UnitStrc*, D2DamageStrc*, int, int); // 0x005C0770",
+    "int __fastcall SKILLITEM_EventFunc30_SkillOnDeathLevelup(D2GameStrc*, int, D2UnitStrc*, D2UnitStrc*, D2DamageStrc*, int, int); // 0x005C0670",
+    "int __fastcall SKILLS_EventFunc01_ChillingArmor(D2GameStrc*, int, D2UnitStrc*, D2UnitStrc*, D2DamageStrc*, int, int); // 0x005CAB40",
+    "int __fastcall SKILLS_EventFunc02_FrozenArmor(D2GameStrc*, int, D2UnitStrc*, D2UnitStrc*, D2DamageStrc*, int, int); // 0x005CAC50",
+    "int __fastcall SKILLS_EventFunc03_ShiverArmor(D2GameStrc*, int, D2UnitStrc*, D2UnitStrc*, D2DamageStrc*, int, int); // 0x005CAD40",
+    "int __fastcall SKILLS_EventFunc04_ReflectPhysicalDamage(D2GameStrc*, int, D2UnitStrc*, D2UnitStrc*, D2DamageStrc*, int, int); // 0x005C5F50",
+    "int __fastcall SKILLS_EventFunc24_EnergyShield(D2GameStrc*, int, D2UnitStrc*, D2UnitStrc*, D2DamageStrc*, int, int); // 0x005CA6C0",
+    "int __fastcall SKILLS_EventFunc27_Slow(D2GameStrc*, int, D2UnitStrc*, D2UnitStrc*, D2DamageStrc*, int, int); // 0x005C6760",
+    "int __stdcall SKILLITEM_EventFunc07_Knockback(D2UnitStrc*, D2UnitStrc*, D2DamageStrc*, unsigned int, int); // 0x005BF960",
     "extern \"C\" void __cdecl sub_005BFAA0(); // 0x005BFAA0",
-    "extern \"C\" void __cdecl SKILLITEM_EventFunc13_DamageToMana(); // 0x005BFBB0",
-    "extern \"C\" void __cdecl SKILLITEM_EventFunc14_Freeze(); // 0x005BFC60",
-    "extern \"C\" void __cdecl SKILLITEM_EventFunc17_ManaAfterKill(); // 0x005C0130",
-    "extern \"C\" void __cdecl SKILLITEM_EventFunc31_Reanimate(); // 0x005C09E0",
-    "extern \"C\" void __cdecl SKILLS_EventFunc05_LifeTap(); // 0x005C61E0",
-    "extern \"C\" void __cdecl SKILLS_EventFunc22_AbsorbPhysicalDamage(); // 0x005C6370",
+    "int __fastcall SKILLITEM_EventFunc13_DamageToMana(D2GameStrc*, int, D2UnitStrc*, D2UnitStrc*, D2DamageStrc*, int, int); // 0x005BFBB0",
+    "int __fastcall SKILLITEM_EventFunc14_Freeze(D2GameStrc*, int, D2UnitStrc*, D2UnitStrc*, D2DamageStrc*, int, int); // 0x005BFC60",
+    "int __fastcall SKILLITEM_EventFunc17_ManaAfterKill(D2GameStrc*, int, D2UnitStrc*, D2UnitStrc*, D2DamageStrc*, int, int); // 0x005C0130",
+    "int __fastcall SKILLITEM_EventFunc31_Reanimate(D2GameStrc*, int, D2UnitStrc*, D2UnitStrc*, D2DamageStrc*, int, int); // 0x005C09E0",
+    "int __fastcall SKILLS_EventFunc05_LifeTap(D2GameStrc*, int, D2UnitStrc*, D2UnitStrc*, D2DamageStrc*, int, int); // 0x005C61E0",
+    "int __fastcall SKILLS_EventFunc22_AbsorbPhysicalDamage(D2GameStrc*, int, D2UnitStrc*, D2UnitStrc*, D2DamageStrc*, int, int); // 0x005C6370",
     "extern \"C\" void __cdecl sub_005C6530(); // 0x005C6530",
-    "extern \"C\" void __cdecl SKILLS_EventFunc26_ShareDamageWithOwner(); // 0x005C6690",
-    "extern \"C\" void __cdecl SKILLS_EventFunc25_AbsorbElementalDamage(); // 0x005C87A0",
+    "int __fastcall SKILLS_EventFunc26_ShareDamageWithOwner(D2GameStrc*, int, D2UnitStrc*, D2UnitStrc*, D2DamageStrc*, int, int); // 0x005C6690",
+    "int __fastcall SKILLS_EventFunc25_AbsorbElementalDamage(D2GameStrc*, int, D2UnitStrc*, D2UnitStrc*, D2DamageStrc*, int, int); // 0x005C87A0",
     "extern \"C\" void __cdecl SKILLS_SrvDo001_Attack_LeftHandSwing(); // 0x0056F070",
     "extern \"C\" void __cdecl SKILLS_SrvDo002_Kick_PowerStrike_MonIceSpear_Impale_Bash_Stun_Concentrate_BearSmite_Vengeance_Berserk_FireClaws(); // 0x0056F1F0",
     "extern \"C\" void __cdecl SKILLS_SrvDo003_Throw(); // 0x0056F460",
     "extern \"C\" void __cdecl SKILLS_SrvDo004_Unsummon(); // 0x0056CC20",
     "extern \"C\" void __cdecl SKILLS_SrvDo005_LeftHandThrow(); // 0x0056F550",
-    "extern \"C\" void __cdecl SKILLS_SrvDo007_Jab(); // 0x005DB2D0",
-    "extern \"C\" void __cdecl SKILLS_SrvDo011_ChargedStrike(); // 0x005DB850",
-    "extern \"C\" void __cdecl SKILLS_SrvDo016_Valkyrie(); // 0x005DC1E0",
-    "extern \"C\" void __cdecl SKILLS_SrvDo017_ChargedBolt_BoltSentry(); // 0x005C9300",
-    "extern \"C\" void __cdecl SKILLS_SrvDo018_DefensiveBuff(); // 0x005C9480",
-    "extern \"C\" void __cdecl SKILLS_SrvDo019_Inferno_ArcticBlast(); // 0x005C9640",
-    "extern \"C\" void __cdecl SKILLS_SrvDo020_StaticField(); // 0x005C9800",
-    "extern \"C\" void __cdecl SKILLS_SrvDo022_NovaAttack(); // 0x005C9B50",
-    "extern \"C\" void __cdecl SKILLS_SrvDo023_Blaze_EnergyShield_SpiderLay(); // 0x005C9C10",
-    "extern \"C\" void __cdecl SKILLS_SrvDo025_Enchant(); // 0x005CA030",
-    "extern \"C\" void __cdecl SKILLS_SrvDo026_ChainLightning(); // 0x005CA1B0",
-    "extern \"C\" void __cdecl SKILLS_SrvDo027_Teleport(); // 0x005CA360",
-    "extern \"C\" void __cdecl SKILLS_SrvDo029_ThunderStorm(); // 0x005CA4D0",
-    "extern \"C\" void __cdecl SKILLS_SrvDo030_Curse(); // 0x005C37C0",
-    "extern \"C\" void __cdecl SKILLS_SrvDo032_PoisonDagger(); // 0x005C4CD0",
-    "extern \"C\" void __cdecl SKILLS_SrvDo036_ClawsOfThunder_ProgressiveFn2(); // 0x005D4DB0",
-    "extern \"C\" void __cdecl SKILLS_SrvDo040_RoyalStrike_ProgressiveFn1(); // 0x005D5010",
-    "extern \"C\" void __cdecl SKILLS_SrvDo043_ShockField(); // 0x005D5D70",
+    "int __fastcall SKILLS_SrvDo007_Jab(D2GameStrc*, D2UnitStrc*, int, int); // 0x005DB2D0",
+    "int __fastcall SKILLS_SrvDo011_ChargedStrike(D2GameStrc*, D2UnitStrc*, int, int); // 0x005DB850",
+    "int __fastcall SKILLS_SrvDo016_Valkyrie(D2GameStrc*, D2UnitStrc*, int, int); // 0x005DC1E0",
+    "int __fastcall SKILLS_SrvDo017_ChargedBolt_BoltSentry(D2GameStrc*, D2UnitStrc*, int, int); // 0x005C9300",
+    "int __fastcall SKILLS_SrvDo018_DefensiveBuff(D2GameStrc*, D2UnitStrc*, int, int); // 0x005C9480",
+    "int __fastcall SKILLS_SrvDo019_Inferno_ArcticBlast(D2GameStrc*, D2UnitStrc*, int, int); // 0x005C9640",
+    "int __fastcall SKILLS_SrvDo020_StaticField(D2GameStrc*, D2UnitStrc*, int, int); // 0x005C9800",
+    "int __fastcall SKILLS_SrvDo022_NovaAttack(D2GameStrc*, D2UnitStrc*, int, int); // 0x005C9B50",
+    "int __fastcall SKILLS_SrvDo023_Blaze_EnergyShield_SpiderLay(D2GameStrc*, D2UnitStrc*, int, int); // 0x005C9C10",
+    "int __fastcall SKILLS_SrvDo025_Enchant(D2GameStrc*, D2UnitStrc*, int, int); // 0x005CA030",
+    "int __fastcall SKILLS_SrvDo026_ChainLightning(D2GameStrc*, D2UnitStrc*, int, int); // 0x005CA1B0",
+    "int __fastcall SKILLS_SrvDo027_Teleport(D2GameStrc*, D2UnitStrc*, int, int); // 0x005CA360",
+    "int __fastcall SKILLS_SrvDo029_ThunderStorm(D2GameStrc*, D2UnitStrc*, int, int); // 0x005CA4D0",
+    "int __fastcall SKILLS_SrvDo030_Curse(D2GameStrc*, D2UnitStrc*, int, int); // 0x005C37C0",
+    "int __fastcall SKILLS_SrvDo032_PoisonDagger(D2GameStrc*, D2UnitStrc*, int, int); // 0x005C4CD0",
+    "int __fastcall SKILLS_SrvDo036_ClawsOfThunder_ProgressiveFn2(D2GameStrc*, D2UnitStrc*, int, int); // 0x005D4DB0",
+    "int __fastcall SKILLS_SrvDo040_RoyalStrike_ProgressiveFn1(D2GameStrc*, D2UnitStrc*, int, int); // 0x005D5010",
+    "int __fastcall SKILLS_SrvDo043_ShockField(D2GameStrc*, D2UnitStrc*, int, int); // 0x005D5D70",
     "extern \"C\" void __cdecl SKILLS_SrvDo048_BladeFury(); // 0x005D68A0",
     "extern \"C\" void __cdecl SKILLS_SrvDo053_Unused(); // 0x005D7B60",
-    "extern \"C\" void __cdecl SKILLS_SrvDo054_BladeShield(); // 0x005D7E10",
-    "extern \"C\" void __cdecl SKILLS_SrvDo056_Golem(); // 0x005C5100",
-    "extern \"C\" void __cdecl SKILLS_SrvDo058_Revive(); // 0x005C56C0",
-    "extern \"C\" void __cdecl SKILLS_SrvDo059_Attract(); // 0x005C3B90",
-    "extern \"C\" void __cdecl SKILLS_SrvDo061_Confuse(); // 0x005C3F20",
-    "extern \"C\" void __cdecl SKILLS_SrvDo063_PoisonExplosion(); // 0x005C5E60",
-    "extern \"C\" void __cdecl SKILLS_SrvDo064_Sacrifice(); // 0x005CE8E0",
-    "extern \"C\" void __cdecl SKILLS_SrvDo065_BasicAura(); // 0x005CF010",
-    "extern \"C\" void __cdecl SKILLS_SrvDo068_BasicShout(); // 0x005D83E0",
-    "extern \"C\" void __cdecl SKILLS_SrvDo069_FindPotion(); // 0x005D81C0",
-    "extern \"C\" void __cdecl SKILLS_SrvDo070_DoubleSwing(); // 0x005D8470",
-    "extern \"C\" void __cdecl SKILLS_SrvDo071_Taunt(); // 0x005D8570",
-    "extern \"C\" void __cdecl SKILLS_SrvDo073_BlessedHammer(); // 0x005D0040",
-    "extern \"C\" void __cdecl SKILLS_SrvDo076_Whirlwind(); // 0x005D9580",
-    "extern \"C\" void __cdecl SKILLS_SrvDo077_Leap(); // 0x005DA370",
-    "extern \"C\" void __cdecl SKILLS_SrvDo078_LeapAttack(); // 0x005DA7E0",
-    "extern \"C\" void __cdecl SKILLS_SrvDo081_HolyFreeze(); // 0x005D0920",
-    "extern \"C\" void __cdecl SKILLS_SrvDo083_FireHit(); // 0x005CAF30",
-    "extern \"C\" void __cdecl SKILLS_SrvDo084_MaggotEgg(); // 0x005CAFA0",
-    "extern \"C\" void __cdecl SKILLS_SrvDo085_UnholyBolt_ShamanFire(); // 0x005CB0C0",
-    "extern \"C\" void __cdecl SKILLS_SrvDo086_MaggotDown(); // 0x005CB300",
-    "extern \"C\" void __cdecl SKILLS_SrvDo087_MaggotLay(); // 0x005CB3C0",
-    "extern \"C\" void __cdecl SKILLS_SrvDo088_AndrialSpray(); // 0x005CB580",
-    "extern \"C\" void __cdecl SKILLS_SrvDo089_Jump(); // 0x005CB940",
-    "extern \"C\" void __cdecl SKILLS_SrvDo090_SwarmMove(); // 0x005CBC80",
-    "extern \"C\" void __cdecl SKILLS_SrvDo091_Nest_EvilHutSpawner(); // 0x005CBE00",
-    "extern \"C\" void __cdecl SKILLS_SrvDo092_QuickStrike(); // 0x005CBF90",
-    "extern \"C\" void __cdecl SKILLS_SrvDo094_Submerge(); // 0x005CC1F0",
-    "extern \"C\" void __cdecl SKILLS_SrvDo095_MonInferno(); // 0x005CC4E0",
-    "extern \"C\" void __cdecl SKILLS_SrvDo096_ZakarumHeal_Bestow(); // 0x005CC840",
-    "extern \"C\" void __cdecl SKILLS_SrvDo097_Resurrect(); // 0x005CCB10",
+    "int __fastcall SKILLS_SrvDo054_BladeShield(D2GameStrc*, D2UnitStrc*, int, int); // 0x005D7E10",
+    "int __fastcall SKILLS_SrvDo056_Golem(D2GameStrc*, D2UnitStrc*, int, int); // 0x005C5100",
+    "int __fastcall SKILLS_SrvDo058_Revive(D2GameStrc*, D2UnitStrc*, int, int); // 0x005C56C0",
+    "int __fastcall SKILLS_SrvDo059_Attract(D2GameStrc*, D2UnitStrc*, int, int); // 0x005C3B90",
+    "int __fastcall SKILLS_SrvDo061_Confuse(D2GameStrc*, D2UnitStrc*, int, int); // 0x005C3F20",
+    "int __fastcall SKILLS_SrvDo063_PoisonExplosion(D2GameStrc*, D2UnitStrc*, int, int); // 0x005C5E60",
+    "int __fastcall SKILLS_SrvDo064_Sacrifice(D2GameStrc*, D2UnitStrc*, int, int); // 0x005CE8E0",
+    "int __fastcall SKILLS_SrvDo065_BasicAura(D2GameStrc*, D2UnitStrc*, int, int); // 0x005CF010",
+    "int __fastcall SKILLS_SrvDo068_BasicShout(D2GameStrc*, D2UnitStrc*, int, int); // 0x005D83E0",
+    "int __fastcall SKILLS_SrvDo069_FindPotion(D2GameStrc*, D2UnitStrc*, int, int); // 0x005D81C0",
+    "int __fastcall SKILLS_SrvDo070_DoubleSwing(D2GameStrc*, D2UnitStrc*, int, int); // 0x005D8470",
+    "int __fastcall SKILLS_SrvDo071_Taunt(D2GameStrc*, D2UnitStrc*, int, int); // 0x005D8570",
+    "int __fastcall SKILLS_SrvDo073_BlessedHammer(D2GameStrc*, D2UnitStrc*, int, int); // 0x005D0040",
+    "int __fastcall SKILLS_SrvDo076_Whirlwind(D2GameStrc*, D2UnitStrc*, int, int); // 0x005D9580",
+    "int __fastcall SKILLS_SrvDo077_Leap(D2GameStrc*, D2UnitStrc*, int, int); // 0x005DA370",
+    "int __fastcall SKILLS_SrvDo078_LeapAttack(D2GameStrc*, D2UnitStrc*, int, int); // 0x005DA7E0",
+    "int __fastcall SKILLS_SrvDo081_HolyFreeze(D2GameStrc*, D2UnitStrc*, int, int); // 0x005D0920",
+    "int __fastcall SKILLS_SrvDo083_FireHit(D2GameStrc*, D2UnitStrc*, int, int); // 0x005CAF30",
+    "int __fastcall SKILLS_SrvDo084_MaggotEgg(D2GameStrc*, D2UnitStrc*, int, int); // 0x005CAFA0",
+    "int __fastcall SKILLS_SrvDo085_UnholyBolt_ShamanFire(D2GameStrc*, D2UnitStrc*, int, int); // 0x005CB0C0",
+    "int __fastcall SKILLS_SrvDo086_MaggotDown(D2GameStrc*, D2UnitStrc*, int, int); // 0x005CB300",
+    "int __fastcall SKILLS_SrvDo087_MaggotLay(D2GameStrc*, D2UnitStrc*, int, int); // 0x005CB3C0",
+    "int __fastcall SKILLS_SrvDo088_AndrialSpray(D2GameStrc*, D2UnitStrc*, int, int); // 0x005CB580",
+    "int __fastcall SKILLS_SrvDo089_Jump(D2GameStrc*, D2UnitStrc*, int, int); // 0x005CB940",
+    "int __fastcall SKILLS_SrvDo090_SwarmMove(D2GameStrc*, D2UnitStrc*, int, int); // 0x005CBC80",
+    "int __fastcall SKILLS_SrvDo091_Nest_EvilHutSpawner(D2GameStrc*, D2UnitStrc*, int, int); // 0x005CBE00",
+    "int __fastcall SKILLS_SrvDo092_QuickStrike(D2GameStrc*, D2UnitStrc*, int, int); // 0x005CBF90",
+    "int __fastcall SKILLS_SrvDo094_Submerge(D2GameStrc*, D2UnitStrc*, int, int); // 0x005CC1F0",
+    "int __fastcall SKILLS_SrvDo095_MonInferno(D2GameStrc*, D2UnitStrc*, int, int); // 0x005CC4E0",
+    "int __fastcall SKILLS_SrvDo096_ZakarumHeal_Bestow(D2GameStrc*, D2UnitStrc*, int, int); // 0x005CC840",
+    "int __fastcall SKILLS_SrvDo097_Resurrect(D2GameStrc*, D2UnitStrc*, int, int); // 0x005CCB10",
     "extern \"C\" void __cdecl SKILLS_SrvDo098_MonTeleport(); // 0x005CCC80",
-    "extern \"C\" void __cdecl SKILLS_SrvDo101_FingerMageSpider(); // 0x005CCFA0",
-    "extern \"C\" void __cdecl SKILLS_SrvDo102_DiabWall(); // 0x005CD1C0",
-    "extern \"C\" void __cdecl SKILLS_SrvDo103_DiabRun(); // 0x005CD380",
-    "extern \"C\" void __cdecl SKILLS_SrvDo104_DiabPrison(); // 0x005CD5D0",
-    "extern \"C\" void __cdecl SKILLS_SrvDo105_DesertTurret(); // 0x005CD6A0",
-    "extern \"C\" void __cdecl SKILLS_SrvDo106_ArcaneTower(); // 0x005CD870",
-    "extern \"C\" void __cdecl SKILLS_SrvDo110_Hireable_RogueMissile(); // 0x005CE1B0",
-    "extern \"C\" void __cdecl SKILLS_SrvDo111_FetishAura(); // 0x005CE670",
-    "extern \"C\" void __cdecl SKILLS_SrvDo112_MonCurseCast(); // 0x005CE2B0",
-    "extern \"C\" void __cdecl SKILLS_SrvDo113_Scroll_Book(); // 0x005BF3D0",
-    "extern \"C\" void __cdecl SKILLS_SrvDo114_Raven(); // 0x005C6910",
-    "extern \"C\" void __cdecl SKILLS_SrvDo115_Vines(); // 0x005C6A80",
-    "extern \"C\" void __cdecl SKILLS_SrvDo116_Wearwolf_Wearbear(); // 0x005C6EC0",
-    "extern \"C\" void __cdecl SKILLS_SrvDo117_Firestorm(); // 0x005C7160",
-    "extern \"C\" void __cdecl SKILLS_SrvDo118_Twister_Tornado(); // 0x005C72F0",
-    "extern \"C\" void __cdecl SKILLS_SrvDo119_DruidSummon(); // 0x005C7390",
-    "extern \"C\" void __cdecl SKILLS_SrvDo120_FeralRage_Maul(); // 0x005C77C0",
-    "extern \"C\" void __cdecl SKILLS_SrvDo121_Rabies(); // 0x005C8AD0",
-    "extern \"C\" void __cdecl SKILLS_SrvDo122_Hunger(); // 0x005C7F10",
-    "extern \"C\" void __cdecl SKILLS_SrvDo125_WakeOfDestruction(); // 0x005D1170",
-    "extern \"C\" void __cdecl SKILLS_SrvDo126_ImpInferno(); // 0x005D1350",
-    "extern \"C\" void __cdecl SKILLS_SrvDo128_CryHelp(); // 0x005D1800",
-    "extern \"C\" void __cdecl SKILLS_SrvDo129_ImpTeleport(); // 0x005D1AB0",
-    "extern \"C\" void __cdecl SKILLS_SrvDo132_ImpFireMissile(); // 0x005D2090",
-    "extern \"C\" void __cdecl SKILLS_SrvDo136_DeathMaul(); // 0x005D25B0",
+    "int __fastcall SKILLS_SrvDo101_FingerMageSpider(D2GameStrc*, D2UnitStrc*, int, int); // 0x005CCFA0",
+    "int __fastcall SKILLS_SrvDo102_DiabWall(D2GameStrc*, D2UnitStrc*, int, int); // 0x005CD1C0",
+    "int __fastcall SKILLS_SrvDo103_DiabRun(D2GameStrc*, D2UnitStrc*, int, int); // 0x005CD380",
+    "int __fastcall SKILLS_SrvDo104_DiabPrison(D2GameStrc*, D2UnitStrc*, int, int); // 0x005CD5D0",
+    "int __fastcall SKILLS_SrvDo105_DesertTurret(D2GameStrc*, D2UnitStrc*, int, int); // 0x005CD6A0",
+    "int __fastcall SKILLS_SrvDo106_ArcaneTower(D2GameStrc*, D2UnitStrc*, int, int); // 0x005CD870",
+    "int __fastcall SKILLS_SrvDo110_Hireable_RogueMissile(D2GameStrc*, D2UnitStrc*, int, int); // 0x005CE1B0",
+    "int __fastcall SKILLS_SrvDo111_FetishAura(D2GameStrc*, D2UnitStrc*, int, int); // 0x005CE670",
+    "int __fastcall SKILLS_SrvDo112_MonCurseCast(D2GameStrc*, D2UnitStrc*, int, int); // 0x005CE2B0",
+    "int __fastcall SKILLS_SrvDo113_Scroll_Book(D2GameStrc*, D2UnitStrc*, int, int); // 0x005BF3D0",
+    "int __fastcall SKILLS_SrvDo114_Raven(D2GameStrc*, D2UnitStrc*, int, int); // 0x005C6910",
+    "int __fastcall SKILLS_SrvDo115_Vines(D2GameStrc*, D2UnitStrc*, int, int); // 0x005C6A80",
+    "int __fastcall SKILLS_SrvDo116_Wearwolf_Wearbear(D2GameStrc*, D2UnitStrc*, int, int); // 0x005C6EC0",
+    "int __fastcall SKILLS_SrvDo117_Firestorm(D2GameStrc*, D2UnitStrc*, int, int); // 0x005C7160",
+    "int __fastcall SKILLS_SrvDo118_Twister_Tornado(D2GameStrc*, D2UnitStrc*, int, int); // 0x005C72F0",
+    "int __fastcall SKILLS_SrvDo119_DruidSummon(D2GameStrc*, D2UnitStrc*, int, int); // 0x005C7390",
+    "int __fastcall SKILLS_SrvDo120_FeralRage_Maul(D2GameStrc*, D2UnitStrc*, int, int); // 0x005C77C0",
+    "int __fastcall SKILLS_SrvDo121_Rabies(D2GameStrc*, D2UnitStrc*, int, int); // 0x005C8AD0",
+    "int __fastcall SKILLS_SrvDo122_Hunger(D2GameStrc*, D2UnitStrc*, int, int); // 0x005C7F10",
+    "int __fastcall SKILLS_SrvDo125_WakeOfDestruction(D2GameStrc*, D2UnitStrc*, int, int); // 0x005D1170",
+    "int __fastcall SKILLS_SrvDo126_ImpInferno(D2GameStrc*, D2UnitStrc*, int, int); // 0x005D1350",
+    "int __fastcall SKILLS_SrvDo128_CryHelp(D2GameStrc*, D2UnitStrc*, int, int); // 0x005D1800",
+    "int __fastcall SKILLS_SrvDo129_ImpTeleport(D2GameStrc*, D2UnitStrc*, int, int); // 0x005D1AB0",
+    "int __fastcall SKILLS_SrvDo132_ImpFireMissile(D2GameStrc*, D2UnitStrc*, int, int); // 0x005D2090",
+    "int __fastcall SKILLS_SrvDo136_DeathMaul(D2GameStrc*, D2UnitStrc*, int, int); // 0x005D25B0",
     "extern \"C\" void __cdecl SKILLS_SrvDo138_Unused(); // 0x005D27B0",
     "extern \"C\" void __cdecl SKILLS_SrvDo142_Unused(); // 0x005D7CE0",
-    "extern \"C\" void __cdecl SKILLS_SrvDo145_PeriodicAreaDamage(); // 0x005C8380",
+    "int __fastcall SKILLS_SrvDo145_PeriodicAreaDamage(D2GameStrc*, D2UnitStrc*, int, int); // 0x005C8380",
     "extern \"C\" void __cdecl SKILLS_SrvDo147_Unused(); // 0x005D2B20",
-    "extern \"C\" void __cdecl SKILLS_SrvDo149_NecromageMissile(); // 0x005CE0B0",
-    "extern \"C\" void __cdecl SKILLS_SrvDo150_Smite(); // 0x005CE9F0",
+    "int __fastcall SKILLS_SrvDo149_NecromageMissile(D2GameStrc*, D2UnitStrc*, int, int); // 0x005CE0B0",
+    "int __fastcall SKILLS_SrvDo150_Smite(D2GameStrc*, D2UnitStrc*, int, int); // 0x005CE9F0",
     "extern \"C\" void __cdecl SKILLS_SrvDo151_Unused(); // 0x005CA260",
-    "extern \"C\" void __cdecl SKILLS_SrvDo152_DiabLight(); // 0x005CC690",
+    "int __fastcall SKILLS_SrvDo152_DiabLight(D2GameStrc*, D2UnitStrc*, int, int); // 0x005CC690",
     "extern \"C\" void __cdecl sub_005C4B00(); // 0x005C4B00",
-    "extern \"C\" void __cdecl SKILLS_ExplodeCorpse(); // 0x005C4DF0",
-    "extern \"C\" void __cdecl SKILLS_SrvDo057_IronGolem(); // 0x005C5250",
+    "int __fastcall SKILLS_ExplodeCorpse(D2GameStrc*, D2UnitStrc*, int, int); // 0x005C4DF0",
+    "int __fastcall SKILLS_SrvDo057_IronGolem(D2GameStrc*, D2UnitStrc*, int, int); // 0x005C5250",
     "extern \"C\" void __cdecl sub_005C58B0(); // 0x005C58B0",
     "extern \"C\" void __cdecl sub_005C5D00(); // 0x005C5D00",
-    "extern \"C\" void __cdecl SKILLS_SrvDo123_Volcano(); // 0x005C8080",
-    "extern \"C\" void __cdecl SKILLS_SrvDo124_Armageddon_Hurricane(); // 0x005C8190",
-    "extern \"C\" void __cdecl SKILLS_SrvDo146_PeriodicRandomMissile(); // 0x005C8520",
-    "extern \"C\" void __cdecl SKILLS_SrvDo021_Telekinesis(); // 0x005C98F0",
+    "int __fastcall SKILLS_SrvDo123_Volcano(D2GameStrc*, D2UnitStrc*, int, int); // 0x005C8080",
+    "int __fastcall SKILLS_SrvDo124_Armageddon_Hurricane(D2GameStrc*, D2UnitStrc*, int, int); // 0x005C8190",
+    "int __fastcall SKILLS_SrvDo146_PeriodicRandomMissile(D2GameStrc*, D2UnitStrc*, int, int); // 0x005C8520",
+    "int __fastcall SKILLS_SrvDo021_Telekinesis(D2GameStrc*, D2UnitStrc*, int, int); // 0x005C98F0",
     "extern \"C\" void __cdecl sub_005C9EA0(); // 0x005C9EA0",
-    "extern \"C\" void __cdecl SKILLS_SrvDo144_Hydra(); // 0x005CA910",
+    "int __fastcall SKILLS_SrvDo144_Hydra(D2GameStrc*, D2UnitStrc*, int, int); // 0x005CA910",
     "extern \"C\" void __cdecl sub_005CC050(); // 0x005CC050",
     "extern \"C\" void __cdecl sub_005CCE80(); // 0x005CCE80",
-    "extern \"C\" void __cdecl SKILLS_SrvDo107_Mosquito(); // 0x005CDA00",
+    "int __fastcall SKILLS_SrvDo107_Mosquito(D2GameStrc*, D2UnitStrc*, int, int); // 0x005CDA00",
     "extern \"C\" void __cdecl sub_005CDC10(); // 0x005CDC10",
-    "extern \"C\" void __cdecl SKILLS_SrvDo066_HolyFire_HolyShock_Sanctuary_Conviction(); // 0x005CF3A0",
+    "int __fastcall SKILLS_SrvDo066_HolyFire_HolyShock_Sanctuary_Conviction(D2GameStrc*, D2UnitStrc*, int, int); // 0x005CF3A0",
     "extern \"C\" void __cdecl sub_005CF900(); // 0x005CF900",
     "extern \"C\" void __cdecl sub_005D0350(); // 0x005D0350",
-    "extern \"C\" void __cdecl SKILLS_SrvDo080_FistOfTheHeavens(); // 0x005D0670",
-    "extern \"C\" void __cdecl SKILLS_SrvDo082_Redemption(); // 0x005D0E90",
-    "extern \"C\" void __cdecl SKILLS_SrvDo127_SuckBlood(); // 0x005D16A0",
-    "extern \"C\" void __cdecl SKILLS_SrvDo130_VineAttack(); // 0x005D1CD0",
-    "extern \"C\" void __cdecl SKILLS_SrvDo131_OverseerWhip(); // 0x005D1F70",
+    "int __fastcall SKILLS_SrvDo080_FistOfTheHeavens(D2GameStrc*, D2UnitStrc*, int, int); // 0x005D0670",
+    "int __fastcall SKILLS_SrvDo082_Redemption(D2GameStrc*, D2UnitStrc*, int, int); // 0x005D0E90",
+    "int __fastcall SKILLS_SrvDo127_SuckBlood(D2GameStrc*, D2UnitStrc*, int, int); // 0x005D16A0",
+    "int __fastcall SKILLS_SrvDo130_VineAttack(D2GameStrc*, D2UnitStrc*, int, int); // 0x005D1CD0",
+    "int __fastcall SKILLS_SrvDo131_OverseerWhip(D2GameStrc*, D2UnitStrc*, int, int); // 0x005D1F70",
     "extern \"C\" void __cdecl sub_005D3140(); // 0x005D3140",
     "extern \"C\" void __cdecl sub_005D8780(); // 0x005D8780",
-    "extern \"C\" void __cdecl SKILLS_SrvDo009_Frenzy(); // 0x005D8E00",
+    "int __fastcall SKILLS_SrvDo009_Frenzy(D2GameStrc*, D2UnitStrc*, int, int); // 0x005D8E00",
     "extern \"C\" void __cdecl sub_005DBC60(); // 0x005DBC60",
-    "extern \"C\" void __cdecl SKILLS_SrvDo099_PrimePoisonNova(); // 0x005CCD10",
-    "extern \"C\" void __cdecl SKILLS_SrvDo014_LightningStrike(); // 0x005DBE50",
-    "extern \"C\" void __cdecl SKILLS_SrvDo006_InnerSight_SlowMissiles(); // 0x005DB1C0",
-    "extern \"C\" void __cdecl SKILLS_SrvDo010_GuidedArrow_BoneSpirit(); // 0x005DB6D0",
+    "int __fastcall SKILLS_SrvDo099_PrimePoisonNova(D2GameStrc*, D2UnitStrc*, int, int); // 0x005CCD10",
+    "int __fastcall SKILLS_SrvDo014_LightningStrike(D2GameStrc*, D2UnitStrc*, int, int); // 0x005DBE50",
+    "int __fastcall SKILLS_SrvDo006_InnerSight_SlowMissiles(D2GameStrc*, D2UnitStrc*, int, int); // 0x005DB1C0",
+    "int __fastcall SKILLS_SrvDo010_GuidedArrow_BoneSpirit(D2GameStrc*, D2UnitStrc*, int, int); // 0x005DB6D0",
     "extern \"C\" void __cdecl SKILLS_SrvDo034_TigerStrike_CobraStrike_RoyalStrike(); // 0x005D3490",
-    "extern \"C\" void __cdecl SKILLS_SrvDo035_FistsOfFire_ClawsOfThunder_BladesOfIce(); // 0x005D35D0",
-    "extern \"C\" void __cdecl SKILLS_SrvDo037_ClawsOfThunder_ProgressiveFn3(); // 0x005D4E70",
-    "extern \"C\" void __cdecl SKILLS_SrvDo038_FistsOfFire_BladesOfIce_ProgressiveFn2(); // 0x005D3E80",
-    "extern \"C\" void __cdecl SKILLS_SrvDo039_FistsOfFire_BladesOfIce_ProgressiveFn3(); // 0x005D3F90",
-    "extern \"C\" void __cdecl SKILLS_SrvDo041_RoyalStrike_ProgressiveFn3(); // 0x005D5080",
-    "extern \"C\" void __cdecl SKILLS_SrvDo042_DragonTalon(); // 0x005D5A30",
-    "extern \"C\" void __cdecl SKILLS_SrvDo044_BladeSentinel(); // 0x005D6020",
-    "extern \"C\" void __cdecl SKILLS_SrvDo045_Sentry(); // 0x005D6170",
-    "extern \"C\" void __cdecl SKILLS_SrvDo046_DragonClaw(); // 0x005D6340",
-    "extern \"C\" void __cdecl SKILLS_SrvDo047_CloakOfShadows(); // 0x005D6630",
-    "extern \"C\" void __cdecl SKILLS_SrvDo049_ShadowWarrior_Master(); // 0x005D6E70",
-    "extern \"C\" void __cdecl SKILLS_SrvDo050_DragonTail(); // 0x005D7180",
-    "extern \"C\" void __cdecl SKILLS_SrvDo051_MindBlast(); // 0x005D76E0",
-    "extern \"C\" void __cdecl SKILLS_SrvDo052_DragonFlight(); // 0x005D7850",
-    "extern \"C\" void __cdecl SKILLS_SrvDo074_DoubleThrow(); // 0x005D88B0",
-    "extern \"C\" void __cdecl SKILLS_SrvDo075_GrimWard(); // 0x005D89B0",
-    "extern \"C\" void __cdecl SKILLS_SrvDo133_Impregnate(); // 0x005D2250",
-    "extern \"C\" void __cdecl SKILLS_SrvDo134_SiegeBeastStomp(); // 0x005D2320",
-    "extern \"C\" void __cdecl SKILLS_SrvDo135_MinionSpawner(); // 0x005D2490",
-    "extern \"C\" void __cdecl SKILLS_SrvDo137_FenrisRage(); // 0x005D26F0",
-    "extern \"C\" void __cdecl SKILLS_SrvDo139_BaalColdMissiles(); // 0x005D2940",
-    "extern \"C\" void __cdecl SKILLS_SrvDo140_BaalTentacle(); // 0x005D2C20",
-    "extern \"C\" void __cdecl SKILLS_SrvDo141_BaalCorpseExplode(); // 0x005D2E80",
-    "extern \"C\" void __cdecl SKILLS_SrvDo143_FistsOfFire_RoyalStrike_ProgressiveFn(); // 0x005D4F40",
-    "extern \"C\" void __cdecl SKILLS_SrvDo028_Meteor_Blizzard_Eruption_BaalTaunt_Catapult(); // 0x005CA3E0",
-    "extern \"C\" void __cdecl SKILLS_SrvDo008_MultipleShot_Teeth_ShockWave(); // 0x005DB410",
-    "extern \"C\" void __cdecl SKILLS_SrvDo012_Strafe(); // 0x005DBA40",
-    "extern \"C\" void __cdecl SKILLS_SrvDo015_Dopplezon(); // 0x005DC000",
-    "extern \"C\" void __cdecl SKILLS_HasTarget(); // 0x005CDF00",
-    "extern \"C\" void __cdecl SKILLS_SrvDo109_MonFrenzy(); // 0x005CDF10",
-    "extern \"C\" void __cdecl SKILLS_SrvDo148_DoomKnightMissile(); // 0x005CDFB0"
+    "int __fastcall SKILLS_SrvDo035_FistsOfFire_ClawsOfThunder_BladesOfIce(D2GameStrc*, D2UnitStrc*, int, int); // 0x005D35D0",
+    "int __fastcall SKILLS_SrvDo037_ClawsOfThunder_ProgressiveFn3(D2GameStrc*, D2UnitStrc*, int, int); // 0x005D4E70",
+    "int __fastcall SKILLS_SrvDo038_FistsOfFire_BladesOfIce_ProgressiveFn2(D2GameStrc*, D2UnitStrc*, int, int); // 0x005D3E80",
+    "int __fastcall SKILLS_SrvDo039_FistsOfFire_BladesOfIce_ProgressiveFn3(D2GameStrc*, D2UnitStrc*, int, int); // 0x005D3F90",
+    "int __fastcall SKILLS_SrvDo041_RoyalStrike_ProgressiveFn3(D2GameStrc*, D2UnitStrc*, int, int); // 0x005D5080",
+    "int __fastcall SKILLS_SrvDo042_DragonTalon(D2GameStrc*, D2UnitStrc*, int, int); // 0x005D5A30",
+    "int __fastcall SKILLS_SrvDo044_BladeSentinel(D2GameStrc*, D2UnitStrc*, int, int); // 0x005D6020",
+    "int __fastcall SKILLS_SrvDo045_Sentry(D2GameStrc*, D2UnitStrc*, int, int); // 0x005D6170",
+    "int __fastcall SKILLS_SrvDo046_DragonClaw(D2GameStrc*, D2UnitStrc*, int, int); // 0x005D6340",
+    "int __fastcall SKILLS_SrvDo047_CloakOfShadows(D2GameStrc*, D2UnitStrc*, int, int); // 0x005D6630",
+    "int __fastcall SKILLS_SrvDo049_ShadowWarrior_Master(D2GameStrc*, D2UnitStrc*, int, int); // 0x005D6E70",
+    "int __fastcall SKILLS_SrvDo050_DragonTail(D2GameStrc*, D2UnitStrc*, int, int); // 0x005D7180",
+    "int __fastcall SKILLS_SrvDo051_MindBlast(D2GameStrc*, D2UnitStrc*, int, int); // 0x005D76E0",
+    "int __fastcall SKILLS_SrvDo052_DragonFlight(D2GameStrc*, D2UnitStrc*, int, int); // 0x005D7850",
+    "int __fastcall SKILLS_SrvDo074_DoubleThrow(D2GameStrc*, D2UnitStrc*, int, int); // 0x005D88B0",
+    "int __fastcall SKILLS_SrvDo075_GrimWard(D2GameStrc*, D2UnitStrc*, int, int); // 0x005D89B0",
+    "int __fastcall SKILLS_SrvDo133_Impregnate(D2GameStrc*, D2UnitStrc*, int, int); // 0x005D2250",
+    "int __fastcall SKILLS_SrvDo134_SiegeBeastStomp(D2GameStrc*, D2UnitStrc*, int, int); // 0x005D2320",
+    "int __fastcall SKILLS_SrvDo135_MinionSpawner(D2GameStrc*, D2UnitStrc*, int, int); // 0x005D2490",
+    "int __fastcall SKILLS_SrvDo137_FenrisRage(D2GameStrc*, D2UnitStrc*, int, int); // 0x005D26F0",
+    "int __fastcall SKILLS_SrvDo139_BaalColdMissiles(D2GameStrc*, D2UnitStrc*, int, int); // 0x005D2940",
+    "int __fastcall SKILLS_SrvDo140_BaalTentacle(D2GameStrc*, D2UnitStrc*, int, int); // 0x005D2C20",
+    "int __fastcall SKILLS_SrvDo141_BaalCorpseExplode(D2GameStrc*, D2UnitStrc*, int, int); // 0x005D2E80",
+    "int __fastcall SKILLS_SrvDo143_FistsOfFire_RoyalStrike_ProgressiveFn(D2GameStrc*, D2UnitStrc*, int, int); // 0x005D4F40",
+    "int __fastcall SKILLS_SrvDo028_Meteor_Blizzard_Eruption_BaalTaunt_Catapult(D2GameStrc*, D2UnitStrc*, int, int); // 0x005CA3E0",
+    "int __fastcall SKILLS_SrvDo008_MultipleShot_Teeth_ShockWave(D2GameStrc*, D2UnitStrc*, int, int); // 0x005DB410",
+    "int __fastcall SKILLS_SrvDo012_Strafe(D2GameStrc*, D2UnitStrc*, int, int); // 0x005DBA40",
+    "int __fastcall SKILLS_SrvDo015_Dopplezon(D2GameStrc*, D2UnitStrc*, int, int); // 0x005DC000",
+    "int __fastcall SKILLS_HasTarget(D2GameStrc*, D2UnitStrc*, int, int); // 0x005CDF00",
+    "int __fastcall SKILLS_SrvDo109_MonFrenzy(D2GameStrc*, D2UnitStrc*, int, int); // 0x005CDF10",
+    "int __fastcall SKILLS_SrvDo148_DoomKnightMissile(D2GameStrc*, D2UnitStrc*, int, int); // 0x005CDFB0"
    ],
    "fn_types": {},
    "include": "gen/data/Source/D2Game/SKILLS/Skills.inc",
@@ -1986,15 +1975,15 @@
    "bytes": 380,
    "definitions": 3,
    "externs": [
-    "extern \"C\" void __cdecl SKILLS_EventCallback_ActiveState(); // 0x0056D790",
-    "extern \"C\" void __cdecl SKILLS_EventCallback_PeriodicSkillAura(); // 0x0056FCB0",
-    "extern \"C\" void __cdecl SKILLS_EventCallback_ItemAura(); // 0x0056FE40",
+    "void __fastcall SKILLS_EventCallback_ActiveState(D2GameStrc*, D2UnitStrc*, int, int); // 0x0056D790",
+    "void __fastcall SKILLS_EventCallback_PeriodicSkillAura(D2GameStrc*, D2UnitStrc*, int, int); // 0x0056FCB0",
+    "void __fastcall SKILLS_EventCallback_ItemAura(D2GameStrc*, D2UnitStrc*, int, int); // 0x0056FE40",
     "extern \"C\" void __cdecl sub_00580800(); // 0x00580800",
     "extern \"C\" void __cdecl sub_00580810(); // 0x00580810",
     "extern \"C\" void __cdecl sub_00580B70(); // 0x00580B70",
     "extern \"C\" void __cdecl sub_00580BE0(); // 0x00580BE0",
     "extern \"C\" void __cdecl sub_00581020(); // 0x00581020",
-    "extern \"C\" void __cdecl PlayerTradeUpdate(); // 0x005689D0",
+    "void __fastcall PlayerTradeUpdate(D2GameStrc*, D2UnitStrc*, int, int); // 0x005689D0",
     "extern \"C\" void __cdecl PLRMODE_StartID_Death(); // 0x00580EC0",
     "extern \"C\" void __cdecl PLRMODE_StartXY_WalkRunKnockback(); // 0x0057F1F0",
     "extern \"C\" void __cdecl sub_0057F070(); // 0x0057F070",
@@ -2027,45 +2016,45 @@
     "extern \"C\" void __cdecl sub_005839B0(); // 0x005839B0",
     "extern \"C\" void __cdecl sub_00583A70(); // 0x00583A70",
     "extern \"C\" void __cdecl sub_00583B30(); // 0x00583B30",
-    "extern \"C\" void __cdecl OBJECTS_OperateFunction06_TowerTome(); // 0x00594E70",
-    "extern \"C\" void __cdecl OBJECTS_OperateFunction10_CainGibbet(); // 0x00593480",
-    "extern \"C\" void __cdecl OBJECTS_OperateFunction21_HoradrimMalus(); // 0x00591AC0",
-    "extern \"C\" void __cdecl OBJECTS_OperateFunction24_TaintedSunAltar(); // 0x0059A7E0",
-    "extern \"C\" void __cdecl OBJECTS_OperateFunction25_StaffOrifice(); // 0x0059DC70",
-    "extern \"C\" void __cdecl OBJECTS_OperateFunction28_LamEsenTome(); // 0x005B7A60",
-    "extern \"C\" void __cdecl OBJECTS_OperateFunction39_HoradricCubeChest(); // 0x00599DF0",
-    "extern \"C\" void __cdecl OBJECTS_OperateFunction40_HoradricScrollChest(); // 0x00599C10",
-    "extern \"C\" void __cdecl OBJECTS_OperateFunction42_SanctuaryTome(); // 0x0059B970",
-    "extern \"C\" void __cdecl OBJECTS_OperateFunction44_SewerStairs(); // 0x005B84E0",
-    "extern \"C\" void __cdecl OBJECTS_OperateFunction52_DiabloSeal(); // 0x005B5630",
-    "extern \"C\" void __cdecl OBJECTS_OperateFunction53_CompellingOrb(); // 0x005BB980",
-    "extern \"C\" void __cdecl OBJECTS_OperateFunction54_DiabloSeal(); // 0x005B6B70",
-    "extern \"C\" void __cdecl OBJECTS_OperateFunction55_DiabloSeal(); // 0x005B6BC0",
-    "extern \"C\" void __cdecl OBJECTS_OperateFunction56_DiabloSeal(); // 0x005B6C10",
-    "extern \"C\" void __cdecl OBJECTS_OperateFunction57_KhalimChest(); // 0x005B8860",
-    "extern \"C\" void __cdecl OBJECTS_OperateFunction58_KhalimChest(); // 0x005B8940",
-    "extern \"C\" void __cdecl OBJECTS_OperateFunction59_KhalimChest(); // 0x005B8A20",
-    "extern \"C\" void __cdecl OBJECTS_OperateFunction65_AncientsAltar(); // 0x0058D310",
-    "extern \"C\" void __cdecl OBJECTS_OperateFunction66_AncientsDoor(); // 0x0058D400",
-    "extern \"C\" void __cdecl OBJECTS_OperateFunction67_FrozenAnya(); // 0x0058ABC0",
-    "extern \"C\" void __cdecl OBJECTS_OperateFunction69_InvisibleAncient(); // 0x0058D5E0",
-    "extern \"C\" void __cdecl OBJECTS_OperateFunction70_BaalPortal(); // 0x0058E6A0",
-    "extern \"C\" void __cdecl OBJECTS_OperateFunction71_SummitDoor(); // 0x0058D6A0",
-    "extern \"C\" void __cdecl OBJECTS_OperateFunction72_LastPortal(); // 0x0058E740",
-    "extern \"C\" void __cdecl OBJECTS_OperateFunction73_LastLastPortal(); // 0x005B5880",
-    "extern \"C\" void __cdecl OBJECTS_OperateFunction32_Bank(); // 0x00564CD0",
+    "int __fastcall OBJECTS_OperateFunction06_TowerTome(D2ObjOperateFnStrc*, int); // 0x00594E70",
+    "int __fastcall OBJECTS_OperateFunction10_CainGibbet(D2ObjOperateFnStrc*, int); // 0x00593480",
+    "int __fastcall OBJECTS_OperateFunction21_HoradrimMalus(D2ObjOperateFnStrc*, int); // 0x00591AC0",
+    "int __fastcall OBJECTS_OperateFunction24_TaintedSunAltar(D2ObjOperateFnStrc*, int); // 0x0059A7E0",
+    "int __fastcall OBJECTS_OperateFunction25_StaffOrifice(D2ObjOperateFnStrc*, int); // 0x0059DC70",
+    "int __fastcall OBJECTS_OperateFunction28_LamEsenTome(D2ObjOperateFnStrc*, int); // 0x005B7A60",
+    "int __fastcall OBJECTS_OperateFunction39_HoradricCubeChest(D2ObjOperateFnStrc*, int); // 0x00599DF0",
+    "int __fastcall OBJECTS_OperateFunction40_HoradricScrollChest(D2ObjOperateFnStrc*, int); // 0x00599C10",
+    "int __fastcall OBJECTS_OperateFunction42_SanctuaryTome(D2ObjOperateFnStrc*, int); // 0x0059B970",
+    "int __fastcall OBJECTS_OperateFunction44_SewerStairs(D2ObjOperateFnStrc*, int); // 0x005B84E0",
+    "int __fastcall OBJECTS_OperateFunction52_DiabloSeal(D2ObjOperateFnStrc*); // 0x005B5630",
+    "int __fastcall OBJECTS_OperateFunction53_CompellingOrb(D2ObjOperateFnStrc*, int); // 0x005BB980",
+    "int __fastcall OBJECTS_OperateFunction54_DiabloSeal(D2ObjOperateFnStrc*, int); // 0x005B6B70",
+    "int __fastcall OBJECTS_OperateFunction55_DiabloSeal(D2ObjOperateFnStrc*, int); // 0x005B6BC0",
+    "int __fastcall OBJECTS_OperateFunction56_DiabloSeal(D2ObjOperateFnStrc*, int); // 0x005B6C10",
+    "int __fastcall OBJECTS_OperateFunction57_KhalimChest(D2ObjOperateFnStrc*, int); // 0x005B8860",
+    "int __fastcall OBJECTS_OperateFunction58_KhalimChest(D2ObjOperateFnStrc*, int); // 0x005B8940",
+    "int __fastcall OBJECTS_OperateFunction59_KhalimChest(D2ObjOperateFnStrc*, int); // 0x005B8A20",
+    "int __fastcall OBJECTS_OperateFunction65_AncientsAltar(D2ObjOperateFnStrc*, int); // 0x0058D310",
+    "int __fastcall OBJECTS_OperateFunction66_AncientsDoor(D2ObjOperateFnStrc*, int); // 0x0058D400",
+    "int __fastcall OBJECTS_OperateFunction67_FrozenAnya(D2ObjOperateFnStrc*, int); // 0x0058ABC0",
+    "int __fastcall OBJECTS_OperateFunction69_InvisibleAncient(D2ObjOperateFnStrc*, int); // 0x0058D5E0",
+    "int __fastcall OBJECTS_OperateFunction70_BaalPortal(D2ObjOperateFnStrc*, int); // 0x0058E6A0",
+    "int __fastcall OBJECTS_OperateFunction71_SummitDoor(D2ObjOperateFnStrc*, int); // 0x0058D6A0",
+    "int __fastcall OBJECTS_OperateFunction72_LastPortal(D2ObjOperateFnStrc*, int); // 0x0058E740",
+    "int __fastcall OBJECTS_OperateFunction73_LastLastPortal(D2ObjOperateFnStrc*, int); // 0x005B5880",
+    "int __fastcall OBJECTS_OperateFunction32_Bank(D2ObjOperateFnStrc*, int); // 0x00564CD0",
     "extern \"C\" void __cdecl sub_00581BF0(); // 0x00581BF0",
     "extern \"C\" void __cdecl sub_00584870(); // 0x00584870",
     "extern \"C\" void __cdecl sub_00585F60(); // 0x00585F60",
-    "extern \"C\" void __cdecl OBJECTS_OperateFunction62_AncientStatue(); // 0x0058D1E0",
-    "extern \"C\" void __cdecl OBJECTS_OperateFunction63_AncientStatue(); // 0x0058D200",
-    "extern \"C\" void __cdecl OBJECTS_OperateFunction64_AncientStatue(); // 0x0058D220",
-    "extern \"C\" void __cdecl OBJECTS_OperateFunction09_Monolith(); // 0x00593710",
+    "int __fastcall OBJECTS_OperateFunction62_AncientStatue(D2ObjOperateFnStrc*, int); // 0x0058D1E0",
+    "int __fastcall OBJECTS_OperateFunction63_AncientStatue(D2ObjOperateFnStrc*, int); // 0x0058D200",
+    "int __fastcall OBJECTS_OperateFunction64_AncientStatue(D2ObjOperateFnStrc*, int); // 0x0058D220",
+    "int __fastcall OBJECTS_OperateFunction09_Monolith(D2ObjOperateFnStrc*, int); // 0x00593710",
     "extern \"C\" void __cdecl sub_00593AF0(); // 0x00593AF0",
-    "extern \"C\" void __cdecl OBJECTS_OperateFunction41_StaffOfKingsChest(); // 0x00599CF0",
-    "extern \"C\" void __cdecl OBJECTS_OperateFunction49_HellForge(); // 0x005B5C10",
+    "int __fastcall OBJECTS_OperateFunction41_StaffOfKingsChest(D2ObjOperateFnStrc*, int); // 0x00599CF0",
+    "int __fastcall OBJECTS_OperateFunction49_HellForge(D2ObjOperateFnStrc*); // 0x005B5C10",
     "extern \"C\" void __cdecl sub_005B8530(); // 0x005B8530",
-    "extern \"C\" void __cdecl OBJECTS_OperateFunction31_GidbinnDecoy(); // 0x005B9B40",
+    "int __fastcall OBJECTS_OperateFunction31_GidbinnDecoy(D2ObjOperateFnStrc*); // 0x005B9B40",
     "extern \"C\" void __cdecl OBJMODE_ObjectTimer_Light(); // 0x00581250",
     "extern \"C\" void __cdecl OBJMODE_OpenLinkPortal(); // 0x00581410"
    ],
@@ -2075,8 +2064,8 @@
    "state": "included"
   },
   "Source/D2Game/Quests/a5q3.cpp": {
-   "bytes": 612,
-   "definitions": 24,
+   "bytes": 2600,
+   "definitions": 26,
    "externs": [],
    "fn_types": {},
    "include": "gen/data/Source/D2Game/Quests/a5q3.inc",
@@ -2084,13 +2073,11 @@
    "state": "included"
   },
   "Source/D2Game/Quests/a1q0.cpp": {
-   "bytes": 10804,
-   "definitions": 17,
-   "externs": [],
-   "fn_types": {},
-   "include": "gen/data/Source/D2Game/Quests/a1q0.inc",
+   "bytes": 0,
+   "definitions": 0,
    "lang": "cpp",
-   "state": "included"
+   "state": "sourced",
+   "sourced": 4
   },
   "Source/D2Game/INVENTORY/InvMode.cpp": {
    "bytes": 124,
@@ -2383,11 +2370,11 @@
    "bytes": 952,
    "definitions": 10,
    "externs": [
-    "extern \"C\" void __cdecl SKILLS_EventCallback_ActiveState(); // 0x0056D790",
-    "extern \"C\" void __cdecl SKILLS_EventCallback_PeriodicSkillAura(); // 0x0056FCB0",
-    "extern \"C\" void __cdecl SKILLS_EventCallback_ItemAura(); // 0x0056FE40",
+    "void __fastcall SKILLS_EventCallback_ActiveState(D2GameStrc*, D2UnitStrc*, int, int); // 0x0056D790",
+    "void __fastcall SKILLS_EventCallback_PeriodicSkillAura(D2GameStrc*, D2UnitStrc*, int, int); // 0x0056FCB0",
+    "void __fastcall SKILLS_EventCallback_ItemAura(D2GameStrc*, D2UnitStrc*, int, int); // 0x0056FE40",
     "extern \"C\" void __cdecl sub_005A7EF0(); // 0x005A7EF0",
-    "extern \"C\" void __cdecl AITHINK_ExecuteMonsterAiTick(); // 0x005B1740",
+    "void __fastcall AITHINK_ExecuteMonsterAiTick(D2GameStrc*, D2UnitStrc*, int, int); // 0x005B1740",
     "extern \"C\" void __cdecl sub_005A6DE0(); // 0x005A6DE0",
     "extern \"C\" void __cdecl sub_005A72B0(); // 0x005A72B0",
     "extern \"C\" void __cdecl sub_005A7350(); // 0x005A7350",
@@ -2407,7 +2394,7 @@
     "extern \"C\" void __cdecl sub_005A8520(); // 0x005A8520",
     "extern \"C\" void __cdecl sub_005A8630(); // 0x005A8630",
     "extern \"C\" void __cdecl sub_005A8670(); // 0x005A8670",
-    "extern \"C\" void __cdecl MONSTERUNIQUE_EventExecuteUModCallbacks(); // 0x005A4370"
+    "void __fastcall MONSTERUNIQUE_EventExecuteUModCallbacks(D2GameStrc*, D2UnitStrc*, int, int); // 0x005A4370"
    ],
    "fn_types": {},
    "include": "gen/data/Source/D2Game/MONSTER/MonsterMode.inc",
@@ -2617,13 +2604,11 @@
    "state": "included"
   },
   "Source/D2Game/Quests/a4q1.cpp": {
-   "bytes": 4752,
-   "definitions": 12,
-   "externs": [],
-   "fn_types": {},
-   "include": "gen/data/Source/D2Game/Quests/a4q1.inc",
+   "bytes": 0,
+   "definitions": 0,
    "lang": "cpp",
-   "state": "included"
+   "state": "sourced",
+   "sourced": 3
   },
   "Source/D2Game/SKILLS/SkillItem.cpp": {
    "bytes": 284,
@@ -3314,8 +3299,8 @@
    "static_definitions": 1
   },
   "Source/D2Game/Quests/a1q2.cpp": {
-   "bytes": 24,
-   "definitions": 1,
+   "bytes": 1248,
+   "definitions": 3,
    "externs": [],
    "fn_types": {},
    "include": "gen/data/Source/D2Game/Quests/a1q2.inc",
@@ -3396,13 +3381,11 @@
    "state": "included"
   },
   "Source/D2Game/Quests/a2q0.cpp": {
-   "bytes": 12700,
-   "definitions": 16,
-   "externs": [],
-   "fn_types": {},
-   "include": "gen/data/Source/D2Game/Quests/a2q0.inc",
+   "bytes": 0,
+   "definitions": 0,
    "lang": "cpp",
-   "state": "included"
+   "state": "sourced",
+   "sourced": 4
   },
   "Source/D2Game/PLAYER/PartyScreen.cpp": {
    "bytes": 40,
@@ -3411,7 +3394,7 @@
     "extern \"C\" void __cdecl PARTYSCREEN_InvitationCancelled(); // 0x005A5B30",
     "extern \"C\" void __cdecl PARTYSCREEN_PlayerLeftParty(); // 0x005A5D20",
     "extern \"C\" void __cdecl PARTYSCREEN_ReceivedInvitation(); // 0x005A5BE0",
-    "extern \"C\" void __cdecl PARTYSCREEN_ToggleHostile(); // 0x005A5E50",
+    "void __fastcall PARTYSCREEN_ToggleHostile(D2GameStrc*, D2UnitStrc*, D2UnitStrc*, int, int*); // 0x005A5E50",
     "extern \"C\" void __cdecl PARTYSCREEN_ToggleIgnore(); // 0x005A5840",
     "extern \"C\" void __cdecl PARTYSCREEN_ToggleLootability(); // 0x005A57B0",
     "extern \"C\" void __cdecl PARTYSCREEN_ToggleSquelch(); // 0x005A58A0",
@@ -4239,13 +4222,11 @@
    "state": "included"
   },
   "Source/D2Game/Quests/a5q0.cpp": {
-   "bytes": 12048,
-   "definitions": 15,
-   "externs": [],
-   "fn_types": {},
-   "include": "gen/data/Source/D2Game/Quests/a5q0.inc",
+   "bytes": 0,
+   "definitions": 0,
    "lang": "cpp",
-   "state": "included"
+   "state": "sourced",
+   "sourced": 2
   },
   "Source/D2Gdi/Src/gdiCore.cpp": {
    "bytes": 216,
@@ -4398,13 +4379,11 @@
    "state": "included"
   },
   "Source/D2Game/Quests/a3q0.cpp": {
-   "bytes": 11560,
-   "definitions": 13,
-   "externs": [],
-   "fn_types": {},
-   "include": "gen/data/Source/D2Game/Quests/a3q0.inc",
+   "bytes": 0,
+   "definitions": 0,
    "lang": "cpp",
-   "state": "included"
+   "state": "sourced",
+   "sourced": 2
   },
   "Source/D2Hell/Unknown_006C9A38.cpp": {
    "bytes": 0,
@@ -4452,6 +4431,202 @@
    "include": "gen/data/Source/D2Client/SKILLS/SkillsEMon.inc",
    "lang": "cpp",
    "state": "included"
+  },
+  "Source/D2Game/Quests/a1q1.cpp": {
+   "bytes": 0,
+   "definitions": 0,
+   "lang": "cpp",
+   "state": "sourced",
+   "sourced": 2
+  },
+  "Source/D2Game/Quests/a1q5.cpp": {
+   "bytes": 0,
+   "definitions": 0,
+   "lang": "cpp",
+   "state": "sourced",
+   "sourced": 2
+  },
+  "Source/D2Game/Quests/a1q6.cpp": {
+   "bytes": 0,
+   "definitions": 0,
+   "lang": "cpp",
+   "state": "sourced",
+   "sourced": 2
+  },
+  "Source/D2Game/Quests/a2q1.cpp": {
+   "bytes": 0,
+   "definitions": 0,
+   "lang": "cpp",
+   "state": "sourced",
+   "sourced": 2
+  },
+  "Source/D2Game/Quests/a2q3.cpp": {
+   "bytes": 0,
+   "definitions": 0,
+   "lang": "cpp",
+   "state": "sourced",
+   "sourced": 2
+  },
+  "Source/D2Game/Quests/a2q4.cpp": {
+   "bytes": 0,
+   "definitions": 0,
+   "lang": "cpp",
+   "state": "sourced",
+   "sourced": 1
+  },
+  "Source/D2Game/Quests/a2q5.cpp": {
+   "bytes": 0,
+   "definitions": 0,
+   "lang": "cpp",
+   "state": "sourced",
+   "sourced": 2
+  },
+  "Source/D2Game/Quests/a2q6.cpp": {
+   "bytes": 0,
+   "definitions": 0,
+   "lang": "cpp",
+   "state": "sourced",
+   "sourced": 2
+  },
+  "Source/D2Game/Quests/a2q7.cpp": {
+   "bytes": 0,
+   "definitions": 0,
+   "lang": "cpp",
+   "state": "sourced",
+   "sourced": 1
+  },
+  "Source/D2Game/Quests/a3q1.cpp": {
+   "bytes": 0,
+   "definitions": 0,
+   "lang": "cpp",
+   "state": "sourced",
+   "sourced": 2
+  },
+  "Source/D2Game/Quests/a3q2.cpp": {
+   "bytes": 0,
+   "definitions": 0,
+   "lang": "cpp",
+   "state": "sourced",
+   "sourced": 1
+  },
+  "Source/D2Game/Quests/a3q3.cpp": {
+   "bytes": 0,
+   "definitions": 0,
+   "lang": "cpp",
+   "state": "sourced",
+   "sourced": 2
+  },
+  "Source/D2Game/Quests/a3q4.cpp": {
+   "bytes": 0,
+   "definitions": 0,
+   "lang": "cpp",
+   "state": "sourced",
+   "sourced": 1
+  },
+  "Source/D2Game/Quests/a3q5.cpp": {
+   "bytes": 0,
+   "definitions": 0,
+   "lang": "cpp",
+   "state": "sourced",
+   "sourced": 2
+  },
+  "Source/D2Game/Quests/a3q6.cpp": {
+   "bytes": 0,
+   "definitions": 0,
+   "lang": "cpp",
+   "state": "sourced",
+   "sourced": 2
+  },
+  "Source/D2Game/Quests/a4q2.cpp": {
+   "bytes": 0,
+   "definitions": 0,
+   "lang": "cpp",
+   "state": "sourced",
+   "sourced": 1
+  },
+  "Source/D2Game/Quests/a4q3.cpp": {
+   "bytes": 0,
+   "definitions": 0,
+   "lang": "cpp",
+   "state": "sourced",
+   "sourced": 8
+  },
+  "Source/D2Game/Quests/a5q1.cpp": {
+   "bytes": 0,
+   "definitions": 0,
+   "lang": "cpp",
+   "state": "sourced",
+   "sourced": 2
+  },
+  "Source/D2Game/Quests/a5q2.cpp": {
+   "bytes": 0,
+   "definitions": 0,
+   "lang": "cpp",
+   "state": "sourced",
+   "sourced": 2
+  },
+  "Source/D2Game/Quests/a5q4.cpp": {
+   "bytes": 0,
+   "definitions": 0,
+   "lang": "cpp",
+   "state": "sourced",
+   "sourced": 2
+  },
+  "Source/D2Game/Quests/a5q5.cpp": {
+   "bytes": 0,
+   "definitions": 0,
+   "lang": "cpp",
+   "state": "sourced",
+   "sourced": 2
+  },
+  "Source/D2Game/Quests/a5q6.cpp": {
+   "bytes": 0,
+   "definitions": 0,
+   "lang": "cpp",
+   "state": "sourced",
+   "sourced": 2
+  },
+  "Source/D2Game/Unknown_00596BB0.cpp": {
+   "bytes": 0,
+   "definitions": 0,
+   "lang": "cpp",
+   "state": "sourced",
+   "sourced": 1
+  },
+  "Source/D2Game/Quests/a1q3.cpp": {
+   "bytes": 0,
+   "definitions": 0,
+   "lang": "cpp",
+   "state": "sourced",
+   "sourced": 2
+  },
+  "Source/D2Game/Quests/a1q4.cpp": {
+   "bytes": 0,
+   "definitions": 0,
+   "lang": "cpp",
+   "state": "sourced",
+   "sourced": 2
+  },
+  "Source/D2Game/Quests/a2q2.cpp": {
+   "bytes": 0,
+   "definitions": 0,
+   "lang": "cpp",
+   "state": "sourced",
+   "sourced": 1
+  },
+  "Source/D2Game/Quests/a2q8.cpp": {
+   "bytes": 0,
+   "definitions": 0,
+   "lang": "cpp",
+   "state": "sourced",
+   "sourced": 1
+  },
+  "Source/D2Game/Quests/a3q7.cpp": {
+   "bytes": 0,
+   "definitions": 0,
+   "lang": "cpp",
+   "state": "sourced",
+   "sourced": 1
   }
  },
  "definitions": [
@@ -30949,7 +31124,7 @@
     [
      8,
      "0x0044E460",
-     "names.json",
+     "owner",
      "GAME_HandleEndScreenButtonDown",
      0,
      "func"
@@ -30957,7 +31132,7 @@
     [
      20,
      "0x0044E460",
-     "names.json",
+     "owner",
      "GAME_HandleEndScreenButtonDown",
      0,
      "func"
@@ -30965,7 +31140,7 @@
     [
      32,
      "0x0044E4F0",
-     "names.json",
+     "owner",
      "GAME_HandleEndScreenButtonUp",
      0,
      "func"
@@ -30973,7 +31148,7 @@
     [
      44,
      "0x0044E4F0",
-     "names.json",
+     "owner",
      "GAME_HandleEndScreenButtonUp",
      0,
      "func"
@@ -91205,38 +91380,106 @@
    "cname": null,
    "declared": true,
    "decorated": null,
-   "file": "Source/D2Game/Quests/a1q0.cpp",
-   "fill": 2160,
+   "file": "Source/D2Game/Quests/a1q4.cpp",
+   "fill": 11,
    "form": "declared",
    "fwd": null,
-   "head": "extern char gpAct1Q4NpcMessages[2160] = ",
+   "head": "extern D2NPCMessageTableStrc gpAct1Q4NpcMessages[11] = ",
    "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
     "k": "arr",
-    "n": 2160,
-    "size": 2160
+    "n": 11,
+    "size": 2156,
+    "elem": {
+     "k": "struct",
+     "name": "D2NPCMessageTableStrc",
+     "size": 196,
+     "members": [
+      [
+       "pMessages",
+       0,
+       {
+        "k": "arr",
+        "n": 16,
+        "size": 192,
+        "elem": {
+         "k": "struct",
+         "name": "D2NPCMessageStrc",
+         "size": 12,
+         "members": [
+          [
+           "nNPCNo",
+           0,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ],
+          [
+           "nStringIndex",
+           4,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nPad",
+           6,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nMenu",
+           8,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ]
+         ]
+        }
+       }
+      ],
+      [
+       "nMessages",
+       192,
+       {
+        "k": "prim",
+        "kind": "s",
+        "name": "int",
+        "size": 4
+       }
+      ]
+     ]
+    }
    },
    "name": "gpAct1Q4NpcMessages",
    "pointers": [],
    "region": "data",
-   "size": 2160,
+   "size": 2156,
    "stars": 0,
    "struct": null,
    "tail": "; // 0x00737668",
-   "type": "char",
-   "va": "0x00737668"
+   "type": "D2NPCMessageTableStrc",
+   "va": "0x00737668",
+   "sourced": true
   },
   {
    "alias": false,
    "cname": null,
    "declared": true,
    "decorated": null,
-   "file": "Source/D2Game/Quests/a5q0.cpp",
+   "file": "Source/D2Game/Quests/a5q1.cpp",
    "fill": 6,
    "form": "declared",
    "fwd": null,
@@ -91260,14 +91503,15 @@
    "struct": null,
    "tail": "; // 0x00733928",
    "type": "unsigned int",
-   "va": "0x00733928"
+   "va": "0x00733928",
+   "sourced": true
   },
   {
    "alias": false,
    "cname": null,
    "declared": true,
    "decorated": null,
-   "file": "Source/D2Game/Quests/a5q0.cpp",
+   "file": "Source/D2Game/Quests/a5q4.cpp",
    "fill": 6,
    "form": "declared",
    "fwd": null,
@@ -91291,28 +91535,96 @@
    "struct": null,
    "tail": "; // 0x007350E8",
    "type": "unsigned int",
-   "va": "0x007350E8"
+   "va": "0x007350E8",
+   "sourced": true
   },
   {
    "alias": false,
    "cname": null,
    "declared": true,
    "decorated": null,
-   "file": "Source/D2Game/Quests/a5q0.cpp",
-   "fill": 1568,
+   "file": "Source/D2Game/Quests/a5q1.cpp",
+   "fill": 8,
    "form": "declared",
    "fwd": null,
-   "head": "extern char gpAct5Q1NpcMessages[1568] = ",
+   "head": "extern D2NPCMessageTableStrc gpAct5Q1NpcMessages[8] = ",
    "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
     "k": "arr",
-    "n": 1568,
-    "size": 1568
+    "n": 8,
+    "size": 1568,
+    "elem": {
+     "k": "struct",
+     "name": "D2NPCMessageTableStrc",
+     "size": 196,
+     "members": [
+      [
+       "pMessages",
+       0,
+       {
+        "k": "arr",
+        "n": 16,
+        "size": 192,
+        "elem": {
+         "k": "struct",
+         "name": "D2NPCMessageStrc",
+         "size": 12,
+         "members": [
+          [
+           "nNPCNo",
+           0,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ],
+          [
+           "nStringIndex",
+           4,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nPad",
+           6,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nMenu",
+           8,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ]
+         ]
+        }
+       }
+      ],
+      [
+       "nMessages",
+       192,
+       {
+        "k": "prim",
+        "kind": "s",
+        "name": "int",
+        "size": 4
+       }
+      ]
+     ]
+    }
    },
    "name": "gpAct5Q1NpcMessages",
    "pointers": [],
@@ -91321,8 +91633,9 @@
    "stars": 0,
    "struct": null,
    "tail": "; // 0x00733308",
-   "type": "char",
-   "va": "0x00733308"
+   "type": "D2NPCMessageTableStrc",
+   "va": "0x00733308",
+   "sourced": true
   },
   {
    "alias": false,
@@ -91352,14 +91665,15 @@
    "struct": null,
    "tail": "; // 0x00732FEC",
    "type": "unsigned int",
-   "va": "0x00732FEC"
+   "va": "0x00732FEC",
+   "sourced": true
   },
   {
    "alias": false,
    "cname": null,
    "declared": true,
    "decorated": null,
-   "file": "Source/D2Game/Quests/a5q0.cpp",
+   "file": "Source/D2Game/Quests/a5q2.cpp",
    "fill": 37,
    "form": "declared",
    "fwd": null,
@@ -91383,28 +91697,96 @@
    "struct": null,
    "tail": "; // 0x00734270",
    "type": "unsigned int",
-   "va": "0x00734270"
+   "va": "0x00734270",
+   "sourced": true
   },
   {
    "alias": false,
    "cname": null,
    "declared": true,
    "decorated": null,
-   "file": "Source/D2Game/Quests/a5q0.cpp",
-   "fill": 2352,
+   "file": "Source/D2Game/Quests/a5q2.cpp",
+   "fill": 12,
    "form": "declared",
    "fwd": null,
-   "head": "extern char gpAct5Q2NpcMessages[2352] = ",
+   "head": "extern D2NPCMessageTableStrc gpAct5Q2NpcMessages[12] = ",
    "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
     "k": "arr",
-    "n": 2352,
-    "size": 2352
+    "n": 12,
+    "size": 2352,
+    "elem": {
+     "k": "struct",
+     "name": "D2NPCMessageTableStrc",
+     "size": 196,
+     "members": [
+      [
+       "pMessages",
+       0,
+       {
+        "k": "arr",
+        "n": 16,
+        "size": 192,
+        "elem": {
+         "k": "struct",
+         "name": "D2NPCMessageStrc",
+         "size": 12,
+         "members": [
+          [
+           "nNPCNo",
+           0,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ],
+          [
+           "nStringIndex",
+           4,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nPad",
+           6,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nMenu",
+           8,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ]
+         ]
+        }
+       }
+      ],
+      [
+       "nMessages",
+       192,
+       {
+        "k": "prim",
+        "kind": "s",
+        "name": "int",
+        "size": 4
+       }
+      ]
+     ]
+    }
    },
    "name": "gpAct5Q2NpcMessages",
    "pointers": [],
@@ -91413,15 +91795,16 @@
    "stars": 0,
    "struct": null,
    "tail": "; // 0x00733940",
-   "type": "char",
-   "va": "0x00733940"
+   "type": "D2NPCMessageTableStrc",
+   "va": "0x00733940",
+   "sourced": true
   },
   {
    "alias": false,
    "cname": null,
    "declared": true,
    "decorated": null,
-   "file": "Source/D2Game/Quests/a5q0.cpp",
+   "file": "Source/D2Game/Quests/a5q3.cpp",
    "fill": 7,
    "form": "declared",
    "fwd": null,
@@ -92133,21 +92516,88 @@
    "cname": null,
    "declared": true,
    "decorated": null,
-   "file": "Source/D2Game/Quests/a5q0.cpp",
-   "fill": 1960,
+   "file": "Source/D2Game/Quests/a5q3.cpp",
+   "fill": 10,
    "form": "declared",
    "fwd": null,
-   "head": "extern char gpAct5Q3NpcMessages[1960] = ",
+   "head": "extern D2NPCMessageTableStrc gpAct5Q3NpcMessages[10] = ",
    "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
     "k": "arr",
-    "n": 1960,
-    "size": 1960
+    "n": 10,
+    "size": 1960,
+    "elem": {
+     "k": "struct",
+     "name": "D2NPCMessageTableStrc",
+     "size": 196,
+     "members": [
+      [
+       "pMessages",
+       0,
+       {
+        "k": "arr",
+        "n": 16,
+        "size": 192,
+        "elem": {
+         "k": "struct",
+         "name": "D2NPCMessageStrc",
+         "size": 12,
+         "members": [
+          [
+           "nNPCNo",
+           0,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ],
+          [
+           "nStringIndex",
+           4,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nPad",
+           6,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nMenu",
+           8,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ]
+         ]
+        }
+       }
+      ],
+      [
+       "nMessages",
+       192,
+       {
+        "k": "prim",
+        "kind": "s",
+        "name": "int",
+        "size": 4
+       }
+      ]
+     ]
+    }
    },
    "name": "gpAct5Q3NpcMessages",
    "pointers": [],
@@ -92156,25 +92606,107 @@
    "stars": 0,
    "struct": null,
    "tail": "; // 0x00734320",
-   "type": "char",
+   "type": "D2NPCMessageTableStrc",
    "va": "0x00734320"
   },
   {
    "alias": false,
-   "cname": "gData_00734AC8",
+   "cname": null,
    "declared": true,
-   "decorated": "?gpAct5Q4NpcMessages@@3UD2NPCMessageTableStrc@@A",
-   "file": "Source/D2Game/Quests/a5q0.cpp",
-   "form": "bytes",
-   "fwd": "extern \"C\" struct d2data_00734AC8_t gData_00734AC8; // 0x00734AC8",
-   "head": "extern \"C\" struct d2data_00734AC8_t gData_00734AC8 = ",
+   "decorated": null,
+   "file": "Source/D2Game/Quests/a5q4.cpp",
+   "form": "declared",
+   "fwd": null,
+   "head": "extern D2NPCMessageTableStrc gpAct5Q4NpcMessages[8] = ",
    "name": "gpAct5Q4NpcMessages",
    "pointers": [],
    "region": "data",
    "size": 1568,
-   "struct": "#pragma pack(push, 1)\nstruct d2data_00734AC8_t\n{\n    unsigned char b0[1568];\n};\n#pragma pack(pop)",
-   "tail": "; // 0x00734AC8\n#pragma comment(linker, \"/alternatename:?gpAct5Q4NpcMessages@@3UD2NPCMessageTableStrc@@A=_gData_00734AC8\")",
-   "va": "0x00734AC8"
+   "struct": null,
+   "tail": "; // 0x00734AC8",
+   "va": "0x00734AC8",
+   "type": "D2NPCMessageTableStrc",
+   "stars": 0,
+   "model": {
+    "k": "arr",
+    "n": 8,
+    "size": 1568,
+    "elem": {
+     "k": "struct",
+     "name": "D2NPCMessageTableStrc",
+     "size": 196,
+     "members": [
+      [
+       "pMessages",
+       0,
+       {
+        "k": "arr",
+        "n": 16,
+        "size": 192,
+        "elem": {
+         "k": "struct",
+         "name": "D2NPCMessageStrc",
+         "size": 12,
+         "members": [
+          [
+           "nNPCNo",
+           0,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ],
+          [
+           "nStringIndex",
+           4,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nPad",
+           6,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nMenu",
+           8,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ]
+         ]
+        }
+       }
+      ],
+      [
+       "nMessages",
+       192,
+       {
+        "k": "prim",
+        "kind": "s",
+        "name": "int",
+        "size": 4
+       }
+      ]
+     ]
+    }
+   },
+   "fill": 8,
+   "sourced": true
   },
   {
    "alias": false,
@@ -92212,7 +92744,7 @@
    "cname": null,
    "declared": true,
    "decorated": null,
-   "file": "Source/D2Game/Quests/a1q0.cpp",
+   "file": "Source/D2Game/Quests/a1q2.cpp",
    "fill": 6,
    "form": "declared",
    "fwd": null,
@@ -92243,21 +92775,88 @@
    "cname": null,
    "declared": true,
    "decorated": null,
-   "file": "Source/D2Game/Quests/a5q0.cpp",
-   "fill": 441,
+   "file": "Source/D2Game/Quests/a5q5.cpp",
+   "fill": 9,
    "form": "declared",
    "fwd": null,
-   "head": "extern int gpAct5Q5NpcMessages[441] = ",
+   "head": "extern D2NPCMessageTableStrc gpAct5Q5NpcMessages[9] = ",
    "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "s",
-     "name": "int",
-     "size": 4
-    },
     "k": "arr",
-    "n": 441,
-    "size": 1764
+    "n": 9,
+    "size": 1764,
+    "elem": {
+     "k": "struct",
+     "name": "D2NPCMessageTableStrc",
+     "size": 196,
+     "members": [
+      [
+       "pMessages",
+       0,
+       {
+        "k": "arr",
+        "n": 16,
+        "size": 192,
+        "elem": {
+         "k": "struct",
+         "name": "D2NPCMessageStrc",
+         "size": 12,
+         "members": [
+          [
+           "nNPCNo",
+           0,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ],
+          [
+           "nStringIndex",
+           4,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nPad",
+           6,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nMenu",
+           8,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ]
+         ]
+        }
+       }
+      ],
+      [
+       "nMessages",
+       192,
+       {
+        "k": "prim",
+        "kind": "s",
+        "name": "int",
+        "size": 4
+       }
+      ]
+     ]
+    }
    },
    "name": "gpAct5Q5NpcMessages",
    "pointers": [],
@@ -92266,15 +92865,16 @@
    "stars": 0,
    "struct": null,
    "tail": "; // 0x00735100",
-   "type": "int",
-   "va": "0x00735100"
+   "type": "D2NPCMessageTableStrc",
+   "va": "0x00735100",
+   "sourced": true
   },
   {
    "alias": false,
    "cname": null,
    "declared": true,
    "decorated": null,
-   "file": "Source/D2Game/Quests/a5q0.cpp",
+   "file": "Source/D2Game/Quests/a5q5.cpp",
    "fill": 7,
    "form": "declared",
    "fwd": null,
@@ -92298,17 +92898,18 @@
    "struct": null,
    "tail": "; // 0x007357E4",
    "type": "unsigned int",
-   "va": "0x007357E4"
+   "va": "0x007357E4",
+   "sourced": true
   },
   {
    "alias": false,
    "cname": null,
    "declared": true,
    "decorated": null,
-   "file": "Source/D2Game/Quests/a5q0.cpp",
+   "file": "Source/D2Game/Quests/a5q6.cpp",
    "form": "declared",
    "fwd": null,
-   "head": "extern unsigned int gnA5Q6NpcActivateIndices[4] = ",
+   "head": "extern unsigned int gnA5Q6NpcActivateIndices[6] = ",
    "model": {
     "elem": {
      "k": "prim",
@@ -92317,56 +92918,107 @@
      "size": 4
     },
     "k": "arr",
-    "n": 4,
-    "size": 16
+    "n": 6,
+    "size": 24
    },
    "name": "gnA5Q6NpcActivateIndices",
    "pointers": [],
    "region": "data",
-   "size": 16,
+   "size": 24,
    "stars": 0,
    "struct": null,
    "tail": "; // 0x00735EE4",
    "type": "unsigned",
-   "va": "0x00735EE4"
-  },
-  {
-   "alias": false,
-   "cname": "gData_00735EF4",
-   "declared": false,
-   "decorated": null,
-   "file": "Source/D2Game/Quests/a5q0.cpp",
-   "form": "bytes",
-   "fwd": "extern \"C\" struct d2data_00735EF4_t gData_00735EF4; // 0x00735EF4",
-   "head": "extern \"C\" struct d2data_00735EF4_t gData_00735EF4 = ",
-   "name": "gData_00735EF4",
-   "pointers": [],
-   "region": "data",
-   "size": 8,
-   "struct": "#pragma pack(push, 1)\nstruct d2data_00735EF4_t\n{\n    unsigned char b0[8];\n};\n#pragma pack(pop)",
-   "tail": "; // 0x00735EF4",
-   "va": "0x00735EF4"
+   "va": "0x00735EE4",
+   "sourced": true
   },
   {
    "alias": false,
    "cname": null,
    "declared": true,
    "decorated": null,
-   "file": "Source/D2Game/Quests/a5q0.cpp",
-   "fill": 1764,
+   "file": "Source/D2Game/Quests/a5q6.cpp",
+   "fill": 9,
    "form": "declared",
    "fwd": null,
-   "head": "extern char gpAct5Q6NpcMessages[1764] = ",
+   "head": "extern D2NPCMessageTableStrc gpAct5Q6NpcMessages[9] = ",
    "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
     "k": "arr",
-    "n": 1764,
-    "size": 1764
+    "n": 9,
+    "size": 1764,
+    "elem": {
+     "k": "struct",
+     "name": "D2NPCMessageTableStrc",
+     "size": 196,
+     "members": [
+      [
+       "pMessages",
+       0,
+       {
+        "k": "arr",
+        "n": 16,
+        "size": 192,
+        "elem": {
+         "k": "struct",
+         "name": "D2NPCMessageStrc",
+         "size": 12,
+         "members": [
+          [
+           "nNPCNo",
+           0,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ],
+          [
+           "nStringIndex",
+           4,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nPad",
+           6,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nMenu",
+           8,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ]
+         ]
+        }
+       }
+      ],
+      [
+       "nMessages",
+       192,
+       {
+        "k": "prim",
+        "kind": "s",
+        "name": "int",
+        "size": 4
+       }
+      ]
+     ]
+    }
    },
    "name": "gpAct5Q6NpcMessages",
    "pointers": [],
@@ -92375,8 +93027,9 @@
    "stars": 0,
    "struct": null,
    "tail": "; // 0x00735800",
-   "type": "char",
-   "va": "0x00735800"
+   "type": "D2NPCMessageTableStrc",
+   "va": "0x00735800",
+   "sourced": true
   },
   {
    "alias": false,
@@ -92384,20 +93037,87 @@
    "declared": true,
    "decorated": null,
    "file": "Source/D2Game/Quests/a5q0.cpp",
-   "fill": 784,
+   "fill": 4,
    "form": "declared",
    "fwd": null,
-   "head": "extern unsigned char gaAct5IntroNpcMessages[784] = ",
+   "head": "extern D2NPCMessageTableStrc gaAct5IntroNpcMessages[4] = ",
    "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "u",
-     "name": "unsigned char",
-     "size": 1
-    },
     "k": "arr",
-    "n": 784,
-    "size": 784
+    "n": 4,
+    "size": 784,
+    "elem": {
+     "k": "struct",
+     "name": "D2NPCMessageTableStrc",
+     "size": 196,
+     "members": [
+      [
+       "pMessages",
+       0,
+       {
+        "k": "arr",
+        "n": 16,
+        "size": 192,
+        "elem": {
+         "k": "struct",
+         "name": "D2NPCMessageStrc",
+         "size": 12,
+         "members": [
+          [
+           "nNPCNo",
+           0,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ],
+          [
+           "nStringIndex",
+           4,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nPad",
+           6,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nMenu",
+           8,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ]
+         ]
+        }
+       }
+      ],
+      [
+       "nMessages",
+       192,
+       {
+        "k": "prim",
+        "kind": "s",
+        "name": "int",
+        "size": 4
+       }
+      ]
+     ]
+    }
    },
    "name": "gaAct5IntroNpcMessages",
    "pointers": [],
@@ -92406,8 +93126,9 @@
    "stars": 0,
    "struct": null,
    "tail": "; // 0x00732FF8",
-   "type": "unsigned char",
-   "va": "0x00732FF8"
+   "type": "D2NPCMessageTableStrc",
+   "va": "0x00732FF8",
+   "sourced": true
   },
   {
    "alias": false,
@@ -92415,20 +93136,87 @@
    "declared": true,
    "decorated": null,
    "file": "Source/D2Game/Quests/a1q0.cpp",
-   "fill": 588,
+   "fill": 3,
    "form": "declared",
    "fwd": null,
-   "head": "extern char gpAct1IntroNpcMessages[588] = ",
+   "head": "extern D2NPCMessageTableStrc gpAct1IntroNpcMessages[3] = ",
    "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
     "k": "arr",
-    "n": 588,
-    "size": 588
+    "n": 3,
+    "size": 588,
+    "elem": {
+     "k": "struct",
+     "name": "D2NPCMessageTableStrc",
+     "size": 196,
+     "members": [
+      [
+       "pMessages",
+       0,
+       {
+        "k": "arr",
+        "n": 16,
+        "size": 192,
+        "elem": {
+         "k": "struct",
+         "name": "D2NPCMessageStrc",
+         "size": 12,
+         "members": [
+          [
+           "nNPCNo",
+           0,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ],
+          [
+           "nStringIndex",
+           4,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nPad",
+           6,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nMenu",
+           8,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ]
+         ]
+        }
+       }
+      ],
+      [
+       "nMessages",
+       192,
+       {
+        "k": "prim",
+        "kind": "s",
+        "name": "int",
+        "size": 4
+       }
+      ]
+     ]
+    }
    },
    "name": "gpAct1IntroNpcMessages",
    "pointers": [],
@@ -92437,8 +93225,9 @@
    "stars": 0,
    "struct": null,
    "tail": "; // 0x007361F8",
-   "type": "char",
-   "va": "0x007361F8"
+   "type": "D2NPCMessageTableStrc",
+   "va": "0x007361F8",
+   "sourced": true
   },
   {
    "alias": false,
@@ -92446,37 +93235,105 @@
    "declared": true,
    "decorated": null,
    "file": "Source/D2Game/Quests/a1q0.cpp",
-   "fill": 592,
+   "fill": 3,
    "form": "declared",
    "fwd": null,
-   "head": "extern char gpAct1Q0NpcMessages[592] = ",
+   "head": "extern D2NPCMessageTableStrc gpAct1Q0NpcMessages[3] = ",
    "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
     "k": "arr",
-    "n": 592,
-    "size": 592
+    "n": 3,
+    "size": 588,
+    "elem": {
+     "k": "struct",
+     "name": "D2NPCMessageTableStrc",
+     "size": 196,
+     "members": [
+      [
+       "pMessages",
+       0,
+       {
+        "k": "arr",
+        "n": 16,
+        "size": 192,
+        "elem": {
+         "k": "struct",
+         "name": "D2NPCMessageStrc",
+         "size": 12,
+         "members": [
+          [
+           "nNPCNo",
+           0,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ],
+          [
+           "nStringIndex",
+           4,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nPad",
+           6,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nMenu",
+           8,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ]
+         ]
+        }
+       }
+      ],
+      [
+       "nMessages",
+       192,
+       {
+        "k": "prim",
+        "kind": "s",
+        "name": "int",
+        "size": 4
+       }
+      ]
+     ]
+    }
    },
    "name": "gpAct1Q0NpcMessages",
    "pointers": [],
    "region": "data",
-   "size": 592,
+   "size": 588,
    "stars": 0,
    "struct": null,
    "tail": "; // 0x00736460",
-   "type": "char",
-   "va": "0x00736460"
+   "type": "D2NPCMessageTableStrc",
+   "va": "0x00736460",
+   "sourced": true
   },
   {
    "alias": false,
    "cname": null,
    "declared": true,
    "decorated": null,
-   "file": "Source/D2Game/Quests/a1q0.cpp",
+   "file": "Source/D2Game/Quests/a1q1.cpp",
    "fill": 6,
    "form": "declared",
    "fwd": null,
@@ -92500,45 +93357,195 @@
    "struct": null,
    "tail": "; // 0x00736CD0",
    "type": "unsigned int",
-   "va": "0x00736CD0"
-  },
-  {
-   "alias": false,
-   "cname": "gData_007366B0",
-   "declared": true,
-   "decorated": "?gpAct1Q1NpcMessages@@3UD2NPCMessageTableStrc@@A",
-   "file": "Source/D2Game/Quests/a1q0.cpp",
-   "form": "bytes",
-   "fwd": "extern \"C\" struct d2data_007366B0_t gData_007366B0; // 0x007366B0",
-   "head": "extern \"C\" struct d2data_007366B0_t gData_007366B0 = ",
-   "name": "gpAct1Q1NpcMessages",
-   "pointers": [],
-   "region": "data",
-   "size": 1568,
-   "struct": "#pragma pack(push, 1)\nstruct d2data_007366B0_t\n{\n    unsigned char b0[1568];\n};\n#pragma pack(pop)",
-   "tail": "; // 0x007366B0\n#pragma comment(linker, \"/alternatename:?gpAct1Q1NpcMessages@@3UD2NPCMessageTableStrc@@A=_gData_007366B0\")",
-   "va": "0x007366B0"
+   "va": "0x00736CD0",
+   "sourced": true
   },
   {
    "alias": false,
    "cname": null,
    "declared": true,
    "decorated": null,
-   "file": "Source/D2Game/Quests/a1q0.cpp",
-   "fill": 1176,
+   "file": "Source/D2Game/Quests/a1q1.cpp",
    "form": "declared",
    "fwd": null,
-   "head": "extern char gpAct1Q2NpcMessages[1176] = ",
+   "head": "extern D2NPCMessageTableStrc gpAct1Q1NpcMessages[8] = ",
+   "name": "gpAct1Q1NpcMessages",
+   "pointers": [],
+   "region": "data",
+   "size": 1568,
+   "struct": null,
+   "tail": "; // 0x007366B0",
+   "va": "0x007366B0",
+   "type": "D2NPCMessageTableStrc",
+   "stars": 0,
    "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
     "k": "arr",
-    "n": 1176,
-    "size": 1176
+    "n": 8,
+    "size": 1568,
+    "elem": {
+     "k": "struct",
+     "name": "D2NPCMessageTableStrc",
+     "size": 196,
+     "members": [
+      [
+       "pMessages",
+       0,
+       {
+        "k": "arr",
+        "n": 16,
+        "size": 192,
+        "elem": {
+         "k": "struct",
+         "name": "D2NPCMessageStrc",
+         "size": 12,
+         "members": [
+          [
+           "nNPCNo",
+           0,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ],
+          [
+           "nStringIndex",
+           4,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nPad",
+           6,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nMenu",
+           8,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ]
+         ]
+        }
+       }
+      ],
+      [
+       "nMessages",
+       192,
+       {
+        "k": "prim",
+        "kind": "s",
+        "name": "int",
+        "size": 4
+       }
+      ]
+     ]
+    }
+   },
+   "fill": 8,
+   "sourced": true
+  },
+  {
+   "alias": false,
+   "cname": null,
+   "declared": true,
+   "decorated": null,
+   "file": "Source/D2Game/Quests/a1q2.cpp",
+   "fill": 6,
+   "form": "declared",
+   "fwd": null,
+   "head": "extern D2NPCMessageTableStrc gpAct1Q2NpcMessages[6] = ",
+   "model": {
+    "k": "arr",
+    "n": 6,
+    "size": 1176,
+    "elem": {
+     "k": "struct",
+     "name": "D2NPCMessageTableStrc",
+     "size": 196,
+     "members": [
+      [
+       "pMessages",
+       0,
+       {
+        "k": "arr",
+        "n": 16,
+        "size": 192,
+        "elem": {
+         "k": "struct",
+         "name": "D2NPCMessageStrc",
+         "size": 12,
+         "members": [
+          [
+           "nNPCNo",
+           0,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ],
+          [
+           "nStringIndex",
+           4,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nPad",
+           6,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nMenu",
+           8,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ]
+         ]
+        }
+       }
+      ],
+      [
+       "nMessages",
+       192,
+       {
+        "k": "prim",
+        "kind": "s",
+        "name": "int",
+        "size": 4
+       }
+      ]
+     ]
+    }
    },
    "name": "gpAct1Q2NpcMessages",
    "pointers": [],
@@ -92547,7 +93554,7 @@
    "stars": 0,
    "struct": null,
    "tail": "; // 0x00736CE8",
-   "type": "char",
+   "type": "D2NPCMessageTableStrc",
    "va": "0x00736CE8"
   },
   {
@@ -92555,21 +93562,88 @@
    "cname": null,
    "declared": true,
    "decorated": null,
-   "file": "Source/D2Game/Quests/a1q0.cpp",
-   "fill": 1176,
+   "file": "Source/D2Game/Quests/a1q3.cpp",
+   "fill": 6,
    "form": "declared",
    "fwd": null,
-   "head": "extern char gpAct1Q3NpcMessages[1176] = ",
+   "head": "extern D2NPCMessageTableStrc gpAct1Q3NpcMessages[6] = ",
    "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
     "k": "arr",
-    "n": 1176,
-    "size": 1176
+    "n": 6,
+    "size": 1176,
+    "elem": {
+     "k": "struct",
+     "name": "D2NPCMessageTableStrc",
+     "size": 196,
+     "members": [
+      [
+       "pMessages",
+       0,
+       {
+        "k": "arr",
+        "n": 16,
+        "size": 192,
+        "elem": {
+         "k": "struct",
+         "name": "D2NPCMessageStrc",
+         "size": 12,
+         "members": [
+          [
+           "nNPCNo",
+           0,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ],
+          [
+           "nStringIndex",
+           4,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nPad",
+           6,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nMenu",
+           8,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ]
+         ]
+        }
+       }
+      ],
+      [
+       "nMessages",
+       192,
+       {
+        "k": "prim",
+        "kind": "s",
+        "name": "int",
+        "size": 4
+       }
+      ]
+     ]
+    }
    },
    "name": "gpAct1Q3NpcMessages",
    "pointers": [],
@@ -92578,15 +93652,16 @@
    "stars": 0,
    "struct": null,
    "tail": "; // 0x00737198",
-   "type": "char",
-   "va": "0x00737198"
+   "type": "D2NPCMessageTableStrc",
+   "va": "0x00737198",
+   "sourced": true
   },
   {
    "alias": false,
    "cname": null,
    "declared": true,
    "decorated": null,
-   "file": "Source/D2Game/Quests/a1q0.cpp",
+   "file": "Source/D2Game/Quests/a1q3.cpp",
    "fill": 6,
    "form": "declared",
    "fwd": null,
@@ -92610,14 +93685,15 @@
    "struct": null,
    "tail": "; // 0x00737630",
    "type": "unsigned int",
-   "va": "0x00737630"
+   "va": "0x00737630",
+   "sourced": true
   },
   {
    "alias": false,
    "cname": null,
    "declared": true,
    "decorated": null,
-   "file": "Source/D2Game/Quests/a1q0.cpp",
+   "file": "Source/D2Game/Quests/a1q4.cpp",
    "fill": 8,
    "form": "declared",
    "fwd": null,
@@ -92641,28 +93717,96 @@
    "struct": null,
    "tail": "; // 0x00737648",
    "type": "int",
-   "va": "0x00737648"
+   "va": "0x00737648",
+   "sourced": true
   },
   {
    "alias": false,
    "cname": null,
    "declared": true,
    "decorated": null,
-   "file": "Source/D2Game/Quests/a2q0.cpp",
-   "fill": 1176,
+   "file": "Source/D2Game/Quests/a2q3.cpp",
+   "fill": 6,
    "form": "declared",
    "fwd": null,
-   "head": "extern char gpAct2Q3NpcMessages[1176] = ",
+   "head": "extern D2NPCMessageTableStrc gpAct2Q3NpcMessages[6] = ",
    "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
     "k": "arr",
-    "n": 1176,
-    "size": 1176
+    "n": 6,
+    "size": 1176,
+    "elem": {
+     "k": "struct",
+     "name": "D2NPCMessageTableStrc",
+     "size": 196,
+     "members": [
+      [
+       "pMessages",
+       0,
+       {
+        "k": "arr",
+        "n": 16,
+        "size": 192,
+        "elem": {
+         "k": "struct",
+         "name": "D2NPCMessageStrc",
+         "size": 12,
+         "members": [
+          [
+           "nNPCNo",
+           0,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ],
+          [
+           "nStringIndex",
+           4,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nPad",
+           6,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nMenu",
+           8,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ]
+         ]
+        }
+       }
+      ],
+      [
+       "nMessages",
+       192,
+       {
+        "k": "prim",
+        "kind": "s",
+        "name": "int",
+        "size": 4
+       }
+      ]
+     ]
+    }
    },
    "name": "gpAct2Q3NpcMessages",
    "pointers": [],
@@ -92671,29 +93815,97 @@
    "stars": 0,
    "struct": null,
    "tail": "; // 0x0073A188",
-   "type": "char",
-   "va": "0x0073A188"
+   "type": "D2NPCMessageTableStrc",
+   "va": "0x0073A188",
+   "sourced": true
   },
   {
    "alias": false,
    "cname": null,
    "declared": true,
    "decorated": null,
-   "file": "Source/D2Game/Quests/a2q0.cpp",
-   "fill": 1568,
+   "file": "Source/D2Game/Quests/a2q6.cpp",
+   "fill": 8,
    "form": "declared",
    "fwd": null,
-   "head": "extern char npc_messages[1568] = ",
+   "head": "extern D2NPCMessageTableStrc npc_messages[8] = ",
    "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
     "k": "arr",
-    "n": 1568,
-    "size": 1568
+    "n": 8,
+    "size": 1568,
+    "elem": {
+     "k": "struct",
+     "name": "D2NPCMessageTableStrc",
+     "size": 196,
+     "members": [
+      [
+       "pMessages",
+       0,
+       {
+        "k": "arr",
+        "n": 16,
+        "size": 192,
+        "elem": {
+         "k": "struct",
+         "name": "D2NPCMessageStrc",
+         "size": 12,
+         "members": [
+          [
+           "nNPCNo",
+           0,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ],
+          [
+           "nStringIndex",
+           4,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nPad",
+           6,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nMenu",
+           8,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ]
+         ]
+        }
+       }
+      ],
+      [
+       "nMessages",
+       192,
+       {
+        "k": "prim",
+        "kind": "s",
+        "name": "int",
+        "size": 4
+       }
+      ]
+     ]
+    }
    },
    "name": "npc_messages",
    "pointers": [],
@@ -92702,29 +93914,97 @@
    "stars": 0,
    "struct": null,
    "tail": "; // 0x0073B288",
-   "type": "char",
-   "va": "0x0073B288"
+   "type": "D2NPCMessageTableStrc",
+   "va": "0x0073B288",
+   "sourced": true
   },
   {
    "alias": false,
    "cname": null,
    "declared": true,
    "decorated": null,
-   "file": "Source/D2Game/Quests/a1q0.cpp",
-   "fill": 980,
+   "file": "Source/D2Game/Quests/a1q5.cpp",
+   "fill": 5,
    "form": "declared",
    "fwd": null,
-   "head": "extern char gpAct1Q5NpcMessages[980] = ",
+   "head": "extern D2NPCMessageTableStrc gpAct1Q5NpcMessages[5] = ",
    "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
     "k": "arr",
-    "n": 980,
-    "size": 980
+    "n": 5,
+    "size": 980,
+    "elem": {
+     "k": "struct",
+     "name": "D2NPCMessageTableStrc",
+     "size": 196,
+     "members": [
+      [
+       "pMessages",
+       0,
+       {
+        "k": "arr",
+        "n": 16,
+        "size": 192,
+        "elem": {
+         "k": "struct",
+         "name": "D2NPCMessageStrc",
+         "size": 12,
+         "members": [
+          [
+           "nNPCNo",
+           0,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ],
+          [
+           "nStringIndex",
+           4,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nPad",
+           6,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nMenu",
+           8,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ]
+         ]
+        }
+       }
+      ],
+      [
+       "nMessages",
+       192,
+       {
+        "k": "prim",
+        "kind": "s",
+        "name": "int",
+        "size": 4
+       }
+      ]
+     ]
+    }
    },
    "name": "gpAct1Q5NpcMessages",
    "pointers": [],
@@ -92733,29 +94013,97 @@
    "stars": 0,
    "struct": null,
    "tail": "; // 0x00737ED8",
-   "type": "char",
-   "va": "0x00737ED8"
+   "type": "D2NPCMessageTableStrc",
+   "va": "0x00737ED8",
+   "sourced": true
   },
   {
    "alias": false,
    "cname": null,
    "declared": true,
    "decorated": null,
-   "file": "Source/D2Game/Quests/a1q0.cpp",
-   "fill": 294,
+   "file": "Source/D2Game/Quests/a1q6.cpp",
+   "fill": 6,
    "form": "declared",
    "fwd": null,
-   "head": "extern int gpAct1Q6NpcMessages[294] = ",
+   "head": "extern D2NPCMessageTableStrc gpAct1Q6NpcMessages[6] = ",
    "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "s",
-     "name": "int",
-     "size": 4
-    },
     "k": "arr",
-    "n": 294,
-    "size": 1176
+    "n": 6,
+    "size": 1176,
+    "elem": {
+     "k": "struct",
+     "name": "D2NPCMessageTableStrc",
+     "size": 196,
+     "members": [
+      [
+       "pMessages",
+       0,
+       {
+        "k": "arr",
+        "n": 16,
+        "size": 192,
+        "elem": {
+         "k": "struct",
+         "name": "D2NPCMessageStrc",
+         "size": 12,
+         "members": [
+          [
+           "nNPCNo",
+           0,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ],
+          [
+           "nStringIndex",
+           4,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nPad",
+           6,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nMenu",
+           8,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ]
+         ]
+        }
+       }
+      ],
+      [
+       "nMessages",
+       192,
+       {
+        "k": "prim",
+        "kind": "s",
+        "name": "int",
+        "size": 4
+       }
+      ]
+     ]
+    }
    },
    "name": "gpAct1Q6NpcMessages",
    "pointers": [],
@@ -92764,8 +94112,9 @@
    "stars": 0,
    "struct": null,
    "tail": "; // 0x007382E0",
-   "type": "int",
-   "va": "0x007382E0"
+   "type": "D2NPCMessageTableStrc",
+   "va": "0x007382E0",
+   "sourced": true
   },
   {
    "alias": false,
@@ -92795,7 +94144,8 @@
    "struct": null,
    "tail": "; // 0x007361DC",
    "type": "unsigned int",
-   "va": "0x007361DC"
+   "va": "0x007361DC",
+   "sourced": true
   },
   {
    "alias": false,
@@ -92825,27 +94175,107 @@
    "struct": null,
    "tail": "; // 0x00736444",
    "type": "unsigned int",
-   "va": "0x00736444"
+   "va": "0x00736444",
+   "sourced": true
   },
   {
-   "alias": true,
-   "cname": "gData_00738778",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "?gaAct1Q7NpcMessages@@3PAEA",
-   "file": "Source/D2Game/Quests/a1q0.cpp",
-   "fill": 1236,
-   "form": "bytes",
-   "fwd": "extern \"C\" struct d2data_00738778_t gData_00738778; // 0x00738778",
-   "head": "extern \"C\" struct d2data_00738778_t gData_00738778 = ",
+   "decorated": null,
+   "file": "Source/D2Game/Unknown_00596BB0.cpp",
+   "fill": 6,
+   "form": "declared",
+   "fwd": null,
+   "head": "extern D2NPCMessageTableStrc gaAct1Q7NpcMessages[6] = ",
    "name": "gaAct1Q7NpcMessages",
    "pointers": [],
    "region": "data",
    "size": 1176,
    "stars": 0,
-   "struct": "#pragma pack(push, 1)\nstruct d2data_00738778_t\n{\n    unsigned char b0[1176];\n};\n#pragma pack(pop)",
-   "tail": "; // 0x00738778\n#pragma comment(linker, \"/alternatename:?gaAct1Q7NpcMessages@@3PAEA=_gData_00738778\")",
-   "type": "unsigned char",
-   "va": "0x00738778"
+   "struct": null,
+   "tail": "; // 0x00738778",
+   "type": "D2NPCMessageTableStrc",
+   "va": "0x00738778",
+   "model": {
+    "k": "arr",
+    "n": 6,
+    "size": 1176,
+    "elem": {
+     "k": "struct",
+     "name": "D2NPCMessageTableStrc",
+     "size": 196,
+     "members": [
+      [
+       "pMessages",
+       0,
+       {
+        "k": "arr",
+        "n": 16,
+        "size": 192,
+        "elem": {
+         "k": "struct",
+         "name": "D2NPCMessageStrc",
+         "size": 12,
+         "members": [
+          [
+           "nNPCNo",
+           0,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ],
+          [
+           "nStringIndex",
+           4,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nPad",
+           6,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nMenu",
+           8,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ]
+         ]
+        }
+       }
+      ],
+      [
+       "nMessages",
+       192,
+       {
+        "k": "prim",
+        "kind": "s",
+        "name": "int",
+        "size": 4
+       }
+      ]
+     ]
+    }
+   },
+   "sourced": true
   },
   {
    "alias": false,
@@ -93055,20 +94485,87 @@
    "declared": true,
    "decorated": null,
    "file": "Source/D2Game/Quests/a2q0.cpp",
-   "fill": 588,
+   "fill": 3,
    "form": "declared",
    "fwd": null,
-   "head": "extern \"C\" char gpAct2IntroNpcMessages[588] = ",
+   "head": "extern D2NPCMessageTableStrc gpAct2IntroNpcMessages[3] = ",
    "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
     "k": "arr",
-    "n": 588,
-    "size": 588
+    "n": 3,
+    "size": 588,
+    "elem": {
+     "k": "struct",
+     "name": "D2NPCMessageTableStrc",
+     "size": 196,
+     "members": [
+      [
+       "pMessages",
+       0,
+       {
+        "k": "arr",
+        "n": 16,
+        "size": 192,
+        "elem": {
+         "k": "struct",
+         "name": "D2NPCMessageStrc",
+         "size": 12,
+         "members": [
+          [
+           "nNPCNo",
+           0,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ],
+          [
+           "nStringIndex",
+           4,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nPad",
+           6,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nMenu",
+           8,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ]
+         ]
+        }
+       }
+      ],
+      [
+       "nMessages",
+       192,
+       {
+        "k": "prim",
+        "kind": "s",
+        "name": "int",
+        "size": 4
+       }
+      ]
+     ]
+    }
    },
    "name": "gpAct2IntroNpcMessages",
    "pointers": [],
@@ -93077,8 +94574,9 @@
    "stars": 0,
    "struct": null,
    "tail": "; // 0x00738D60",
-   "type": "char",
-   "va": "0x00738D60"
+   "type": "D2NPCMessageTableStrc",
+   "va": "0x00738D60",
+   "sourced": true
   },
   {
    "alias": false,
@@ -93086,51 +94584,186 @@
    "declared": true,
    "decorated": null,
    "file": "Source/D2Game/Quests/a2q0.cpp",
-   "fill": 592,
+   "fill": 3,
    "form": "declared",
    "fwd": null,
-   "head": "extern \"C\" char gpAct2Q0NpcMessages[592] = ",
+   "head": "extern D2NPCMessageTableStrc gpAct2Q0NpcMessages[3] = ",
    "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
     "k": "arr",
-    "n": 592,
-    "size": 592
+    "n": 3,
+    "size": 588,
+    "elem": {
+     "k": "struct",
+     "name": "D2NPCMessageTableStrc",
+     "size": 196,
+     "members": [
+      [
+       "pMessages",
+       0,
+       {
+        "k": "arr",
+        "n": 16,
+        "size": 192,
+        "elem": {
+         "k": "struct",
+         "name": "D2NPCMessageStrc",
+         "size": 12,
+         "members": [
+          [
+           "nNPCNo",
+           0,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ],
+          [
+           "nStringIndex",
+           4,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nPad",
+           6,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nMenu",
+           8,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ]
+         ]
+        }
+       }
+      ],
+      [
+       "nMessages",
+       192,
+       {
+        "k": "prim",
+        "kind": "s",
+        "name": "int",
+        "size": 4
+       }
+      ]
+     ]
+    }
    },
    "name": "gpAct2Q0NpcMessages",
    "pointers": [],
    "region": "data",
-   "size": 592,
+   "size": 588,
    "stars": 0,
    "struct": null,
    "tail": "; // 0x00738FC8",
-   "type": "char",
-   "va": "0x00738FC8"
+   "type": "D2NPCMessageTableStrc",
+   "va": "0x00738FC8",
+   "sourced": true
   },
   {
    "alias": false,
    "cname": null,
    "declared": true,
    "decorated": null,
-   "file": "Source/D2Game/Quests/a2q0.cpp",
-   "fill": 1764,
+   "file": "Source/D2Game/Quests/a2q1.cpp",
+   "fill": 9,
    "form": "declared",
    "fwd": null,
-   "head": "extern char gpAct2Q1NpcMessages[1764] = ",
+   "head": "extern D2NPCMessageTableStrc gpAct2Q1NpcMessages[9] = ",
    "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
     "k": "arr",
-    "n": 1764,
-    "size": 1764
+    "n": 9,
+    "size": 1764,
+    "elem": {
+     "k": "struct",
+     "name": "D2NPCMessageTableStrc",
+     "size": 196,
+     "members": [
+      [
+       "pMessages",
+       0,
+       {
+        "k": "arr",
+        "n": 16,
+        "size": 192,
+        "elem": {
+         "k": "struct",
+         "name": "D2NPCMessageStrc",
+         "size": 12,
+         "members": [
+          [
+           "nNPCNo",
+           0,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ],
+          [
+           "nStringIndex",
+           4,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nPad",
+           6,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nMenu",
+           8,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ]
+         ]
+        }
+       }
+      ],
+      [
+       "nMessages",
+       192,
+       {
+        "k": "prim",
+        "kind": "s",
+        "name": "int",
+        "size": 4
+       }
+      ]
+     ]
+    }
    },
    "name": "gpAct2Q1NpcMessages",
    "pointers": [],
@@ -93139,39 +94772,108 @@
    "stars": 0,
    "struct": null,
    "tail": "; // 0x00739218",
-   "type": "char",
-   "va": "0x00739218"
+   "type": "D2NPCMessageTableStrc",
+   "va": "0x00739218",
+   "sourced": true
   },
   {
    "alias": false,
    "cname": null,
    "declared": true,
    "decorated": null,
-   "file": "Source/D2Game/Quests/a2q0.cpp",
-   "fill": 2160,
+   "file": "Source/D2Game/Quests/a2q2.cpp",
+   "fill": 11,
    "form": "declared",
    "fwd": null,
-   "head": "extern char gpAct2Q2NpcMessages[2160] = ",
+   "head": "extern D2NPCMessageTableStrc gpAct2Q2NpcMessages[11] = ",
    "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
     "k": "arr",
-    "n": 2160,
-    "size": 2160
+    "n": 11,
+    "size": 2156,
+    "elem": {
+     "k": "struct",
+     "name": "D2NPCMessageTableStrc",
+     "size": 196,
+     "members": [
+      [
+       "pMessages",
+       0,
+       {
+        "k": "arr",
+        "n": 16,
+        "size": 192,
+        "elem": {
+         "k": "struct",
+         "name": "D2NPCMessageStrc",
+         "size": 12,
+         "members": [
+          [
+           "nNPCNo",
+           0,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ],
+          [
+           "nStringIndex",
+           4,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nPad",
+           6,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nMenu",
+           8,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ]
+         ]
+        }
+       }
+      ],
+      [
+       "nMessages",
+       192,
+       {
+        "k": "prim",
+        "kind": "s",
+        "name": "int",
+        "size": 4
+       }
+      ]
+     ]
+    }
    },
    "name": "gpAct2Q2NpcMessages",
    "pointers": [],
    "region": "data",
-   "size": 2160,
+   "size": 2156,
    "stars": 0,
    "struct": null,
    "tail": "; // 0x00739918",
-   "type": "char",
-   "va": "0x00739918"
+   "type": "D2NPCMessageTableStrc",
+   "va": "0x00739918",
+   "sourced": true
   },
   {
    "alias": false,
@@ -93202,18 +94904,19 @@
    "struct": null,
    "tail": "; // 0x00738D44",
    "type": "int",
-   "va": "0x00738D44"
+   "va": "0x00738D44",
+   "sourced": true
   },
   {
-   "alias": true,
-   "cname": "gData_0073B278",
+   "alias": false,
+   "cname": null,
    "declared": true,
    "decorated": null,
-   "file": "Source/D2Game/Quests/a2q0.cpp",
+   "file": "Source/D2Game/Quests/a2q5.cpp",
    "fill": 4,
    "form": "declared",
-   "fwd": "extern \"C\" int gData_0073B278[4]; // 0x0073B278",
-   "head": "extern \"C\" int gData_0073B278[4] = ",
+   "fwd": null,
+   "head": "extern \"C\" int gnAct2Quest5NpcIndices[4] = ",
    "model": {
     "elem": {
      "k": "prim",
@@ -93233,28 +94936,96 @@
    "struct": null,
    "tail": "; // 0x0073B278",
    "type": "int",
-   "va": "0x0073B278"
+   "va": "0x0073B278",
+   "sourced": true
   },
   {
    "alias": false,
    "cname": null,
    "declared": true,
    "decorated": null,
-   "file": "Source/D2Game/Quests/a2q0.cpp",
-   "fill": 2352,
+   "file": "Source/D2Game/Quests/a2q4.cpp",
+   "fill": 12,
    "form": "declared",
    "fwd": null,
-   "head": "extern char gpAct2Q4NpcMessages[2352] = ",
+   "head": "extern D2NPCMessageTableStrc gpAct2Q4NpcMessages[12] = ",
    "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
     "k": "arr",
-    "n": 2352,
-    "size": 2352
+    "n": 12,
+    "size": 2352,
+    "elem": {
+     "k": "struct",
+     "name": "D2NPCMessageTableStrc",
+     "size": 196,
+     "members": [
+      [
+       "pMessages",
+       0,
+       {
+        "k": "arr",
+        "n": 16,
+        "size": 192,
+        "elem": {
+         "k": "struct",
+         "name": "D2NPCMessageStrc",
+         "size": 12,
+         "members": [
+          [
+           "nNPCNo",
+           0,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ],
+          [
+           "nStringIndex",
+           4,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nPad",
+           6,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nMenu",
+           8,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ]
+         ]
+        }
+       }
+      ],
+      [
+       "nMessages",
+       192,
+       {
+        "k": "prim",
+        "kind": "s",
+        "name": "int",
+        "size": 4
+       }
+      ]
+     ]
+    }
    },
    "name": "gpAct2Q4NpcMessages",
    "pointers": [],
@@ -93263,29 +95034,97 @@
    "stars": 0,
    "struct": null,
    "tail": "; // 0x0073A638",
-   "type": "char",
-   "va": "0x0073A638"
+   "type": "D2NPCMessageTableStrc",
+   "va": "0x0073A638",
+   "sourced": true
   },
   {
    "alias": false,
    "cname": null,
    "declared": true,
    "decorated": null,
-   "file": "Source/D2Game/Quests/a2q0.cpp",
-   "fill": 784,
+   "file": "Source/D2Game/Quests/a2q5.cpp",
+   "fill": 4,
    "form": "declared",
    "fwd": null,
-   "head": "extern char gpAct2Q5NpcMessages[784] = ",
+   "head": "extern D2NPCMessageTableStrc gpAct2Q5NpcMessages[4] = ",
    "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
     "k": "arr",
-    "n": 784,
-    "size": 784
+    "n": 4,
+    "size": 784,
+    "elem": {
+     "k": "struct",
+     "name": "D2NPCMessageTableStrc",
+     "size": 196,
+     "members": [
+      [
+       "pMessages",
+       0,
+       {
+        "k": "arr",
+        "n": 16,
+        "size": 192,
+        "elem": {
+         "k": "struct",
+         "name": "D2NPCMessageStrc",
+         "size": 12,
+         "members": [
+          [
+           "nNPCNo",
+           0,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ],
+          [
+           "nStringIndex",
+           4,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nPad",
+           6,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nMenu",
+           8,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ]
+         ]
+        }
+       }
+      ],
+      [
+       "nMessages",
+       192,
+       {
+        "k": "prim",
+        "kind": "s",
+        "name": "int",
+        "size": 4
+       }
+      ]
+     ]
+    }
    },
    "name": "gpAct2Q5NpcMessages",
    "pointers": [],
@@ -93294,15 +95133,16 @@
    "stars": 0,
    "struct": null,
    "tail": "; // 0x0073AF68",
-   "type": "char",
-   "va": "0x0073AF68"
+   "type": "D2NPCMessageTableStrc",
+   "va": "0x0073AF68",
+   "sourced": true
   },
   {
    "alias": false,
    "cname": null,
    "declared": true,
    "decorated": null,
-   "file": "Source/D2Game/Quests/a2q0.cpp",
+   "file": "Source/D2Game/Quests/a2q6.cpp",
    "fill": 6,
    "form": "declared",
    "fwd": null,
@@ -93326,28 +95166,96 @@
    "struct": null,
    "tail": "; // 0x0073B8A8",
    "type": "unsigned int",
-   "va": "0x0073B8A8"
+   "va": "0x0073B8A8",
+   "sourced": true
   },
   {
    "alias": false,
    "cname": null,
    "declared": true,
    "decorated": null,
-   "file": "Source/D2Game/Quests/a2q0.cpp",
-   "fill": 1176,
+   "file": "Source/D2Game/Quests/a2q7.cpp",
+   "fill": 6,
    "form": "declared",
    "fwd": null,
-   "head": "extern char gpAct2Q7NpcMessages[1176] = ",
+   "head": "extern D2NPCMessageTableStrc gpAct2Q7NpcMessages[6] = ",
    "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
     "k": "arr",
-    "n": 1176,
-    "size": 1176
+    "n": 6,
+    "size": 1176,
+    "elem": {
+     "k": "struct",
+     "name": "D2NPCMessageTableStrc",
+     "size": 196,
+     "members": [
+      [
+       "pMessages",
+       0,
+       {
+        "k": "arr",
+        "n": 16,
+        "size": 192,
+        "elem": {
+         "k": "struct",
+         "name": "D2NPCMessageStrc",
+         "size": 12,
+         "members": [
+          [
+           "nNPCNo",
+           0,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ],
+          [
+           "nStringIndex",
+           4,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nPad",
+           6,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nMenu",
+           8,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ]
+         ]
+        }
+       }
+      ],
+      [
+       "nMessages",
+       192,
+       {
+        "k": "prim",
+        "kind": "s",
+        "name": "int",
+        "size": 4
+       }
+      ]
+     ]
+    }
    },
    "name": "gpAct2Q7NpcMessages",
    "pointers": [],
@@ -93356,28 +95264,108 @@
    "stars": 0,
    "struct": null,
    "tail": "; // 0x0073B8C0",
-   "type": "char",
-   "va": "0x0073B8C0"
+   "type": "D2NPCMessageTableStrc",
+   "va": "0x0073B8C0",
+   "sourced": true
   },
   {
-   "alias": true,
-   "cname": "gData_0073BD58",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "?gpAct2Q8NpcMessages@@3PADA",
-   "file": "Source/D2Game/Quests/a2q0.cpp",
-   "fill": 528,
-   "form": "bytes",
-   "fwd": "extern \"C\" struct d2data_0073BD58_t gData_0073BD58; // 0x0073BD58",
-   "head": "extern \"C\" struct d2data_0073BD58_t gData_0073BD58 = ",
+   "decorated": null,
+   "file": "Source/D2Game/Quests/a2q8.cpp",
+   "fill": 2,
+   "form": "declared",
+   "fwd": null,
+   "head": "extern D2NPCMessageTableStrc gpAct2Q8NpcMessages[2] = ",
    "name": "gpAct2Q8NpcMessages",
    "pointers": [],
    "region": "data",
    "size": 392,
    "stars": 0,
-   "struct": "#pragma pack(push, 1)\nstruct d2data_0073BD58_t\n{\n    unsigned char b0[392];\n};\n#pragma pack(pop)",
-   "tail": "; // 0x0073BD58\n#pragma comment(linker, \"/alternatename:?gpAct2Q8NpcMessages@@3PADA=_gData_0073BD58\")",
-   "type": "char",
-   "va": "0x0073BD58"
+   "struct": null,
+   "tail": "; // 0x0073BD58",
+   "type": "D2NPCMessageTableStrc",
+   "va": "0x0073BD58",
+   "model": {
+    "k": "arr",
+    "n": 2,
+    "size": 392,
+    "elem": {
+     "k": "struct",
+     "name": "D2NPCMessageTableStrc",
+     "size": 196,
+     "members": [
+      [
+       "pMessages",
+       0,
+       {
+        "k": "arr",
+        "n": 16,
+        "size": 192,
+        "elem": {
+         "k": "struct",
+         "name": "D2NPCMessageStrc",
+         "size": 12,
+         "members": [
+          [
+           "nNPCNo",
+           0,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ],
+          [
+           "nStringIndex",
+           4,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nPad",
+           6,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nMenu",
+           8,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ]
+         ]
+        }
+       }
+      ],
+      [
+       "nMessages",
+       192,
+       {
+        "k": "prim",
+        "kind": "s",
+        "name": "int",
+        "size": 4
+       }
+      ]
+     ]
+    }
+   },
+   "sourced": true
   },
   {
    "alias": false,
@@ -98698,20 +100686,87 @@
    "declared": true,
    "decorated": null,
    "file": "Source/D2Game/Quests/a4q1.cpp",
-   "fill": 392,
+   "fill": 2,
    "form": "declared",
    "fwd": null,
-   "head": "extern char gpAct4Q0NpcMessages[392] = ",
+   "head": "extern D2NPCMessageTableStrc gpAct4Q0NpcMessages[2] = ",
    "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
     "k": "arr",
-    "n": 392,
-    "size": 392
+    "n": 2,
+    "size": 392,
+    "elem": {
+     "k": "struct",
+     "name": "D2NPCMessageTableStrc",
+     "size": 196,
+     "members": [
+      [
+       "pMessages",
+       0,
+       {
+        "k": "arr",
+        "n": 16,
+        "size": 192,
+        "elem": {
+         "k": "struct",
+         "name": "D2NPCMessageStrc",
+         "size": 12,
+         "members": [
+          [
+           "nNPCNo",
+           0,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ],
+          [
+           "nStringIndex",
+           4,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nPad",
+           6,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nMenu",
+           8,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ]
+         ]
+        }
+       }
+      ],
+      [
+       "nMessages",
+       192,
+       {
+        "k": "prim",
+        "kind": "s",
+        "name": "int",
+        "size": 4
+       }
+      ]
+     ]
+    }
    },
    "name": "gpAct4Q0NpcMessages",
    "pointers": [],
@@ -98720,8 +100775,9 @@
    "stars": 0,
    "struct": null,
    "tail": "; // 0x0073D580",
-   "type": "char",
-   "va": "0x0073D580"
+   "type": "D2NPCMessageTableStrc",
+   "va": "0x0073D580",
+   "sourced": true
   },
   {
    "alias": false,
@@ -98879,20 +100935,87 @@
    "declared": true,
    "decorated": null,
    "file": "Source/D2Game/Quests/a4q1.cpp",
-   "fill": 1176,
+   "fill": 6,
    "form": "declared",
    "fwd": null,
-   "head": "extern char gpAct4Q1NpcMessages[1176] = ",
+   "head": "extern D2NPCMessageTableStrc gpAct4Q1NpcMessages[6] = ",
    "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
     "k": "arr",
-    "n": 1176,
-    "size": 1176
+    "n": 6,
+    "size": 1176,
+    "elem": {
+     "k": "struct",
+     "name": "D2NPCMessageTableStrc",
+     "size": 196,
+     "members": [
+      [
+       "pMessages",
+       0,
+       {
+        "k": "arr",
+        "n": 16,
+        "size": 192,
+        "elem": {
+         "k": "struct",
+         "name": "D2NPCMessageStrc",
+         "size": 12,
+         "members": [
+          [
+           "nNPCNo",
+           0,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ],
+          [
+           "nStringIndex",
+           4,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nPad",
+           6,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nMenu",
+           8,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ]
+         ]
+        }
+       }
+      ],
+      [
+       "nMessages",
+       192,
+       {
+        "k": "prim",
+        "kind": "s",
+        "name": "int",
+        "size": 4
+       }
+      ]
+     ]
+    }
    },
    "name": "gpAct4Q1NpcMessages",
    "pointers": [],
@@ -98901,29 +101024,97 @@
    "stars": 0,
    "struct": null,
    "tail": "; // 0x0073D708",
-   "type": "char",
-   "va": "0x0073D708"
+   "type": "D2NPCMessageTableStrc",
+   "va": "0x0073D708",
+   "sourced": true
   },
   {
    "alias": false,
    "cname": null,
    "declared": true,
    "decorated": null,
-   "file": "Source/D2Game/Quests/a4q1.cpp",
-   "fill": 343,
+   "file": "Source/D2Game/Quests/a4q2.cpp",
+   "fill": 7,
    "form": "declared",
    "fwd": null,
-   "head": "extern int gpAct4Q2NpcMessages[343] = ",
+   "head": "extern D2NPCMessageTableStrc gpAct4Q2NpcMessages[7] = ",
    "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "s",
-     "name": "int",
-     "size": 4
-    },
     "k": "arr",
-    "n": 343,
-    "size": 1372
+    "n": 7,
+    "size": 1372,
+    "elem": {
+     "k": "struct",
+     "name": "D2NPCMessageTableStrc",
+     "size": 196,
+     "members": [
+      [
+       "pMessages",
+       0,
+       {
+        "k": "arr",
+        "n": 16,
+        "size": 192,
+        "elem": {
+         "k": "struct",
+         "name": "D2NPCMessageStrc",
+         "size": 12,
+         "members": [
+          [
+           "nNPCNo",
+           0,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ],
+          [
+           "nStringIndex",
+           4,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nPad",
+           6,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nMenu",
+           8,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ]
+         ]
+        }
+       }
+      ],
+      [
+       "nMessages",
+       192,
+       {
+        "k": "prim",
+        "kind": "s",
+        "name": "int",
+        "size": 4
+       }
+      ]
+     ]
+    }
    },
    "name": "gpAct4Q2NpcMessages",
    "pointers": [],
@@ -98932,29 +101123,97 @@
    "stars": 0,
    "struct": null,
    "tail": "; // 0x0073DBB8",
-   "type": "int",
-   "va": "0x0073DBB8"
+   "type": "D2NPCMessageTableStrc",
+   "va": "0x0073DBB8",
+   "sourced": true
   },
   {
    "alias": false,
    "cname": null,
    "declared": true,
    "decorated": null,
-   "file": "Source/D2Game/Quests/a4q1.cpp",
-   "fill": 980,
+   "file": "Source/D2Game/Quests/a4q3.cpp",
+   "fill": 5,
    "form": "declared",
    "fwd": null,
-   "head": "extern char gpAct4Q3NpcMessages[980] = ",
+   "head": "extern D2NPCMessageTableStrc gpAct4Q3NpcMessages[5] = ",
    "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
     "k": "arr",
-    "n": 980,
-    "size": 980
+    "n": 5,
+    "size": 980,
+    "elem": {
+     "k": "struct",
+     "name": "D2NPCMessageTableStrc",
+     "size": 196,
+     "members": [
+      [
+       "pMessages",
+       0,
+       {
+        "k": "arr",
+        "n": 16,
+        "size": 192,
+        "elem": {
+         "k": "struct",
+         "name": "D2NPCMessageStrc",
+         "size": 12,
+         "members": [
+          [
+           "nNPCNo",
+           0,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ],
+          [
+           "nStringIndex",
+           4,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nPad",
+           6,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nMenu",
+           8,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ]
+         ]
+        }
+       }
+      ],
+      [
+       "nMessages",
+       192,
+       {
+        "k": "prim",
+        "kind": "s",
+        "name": "int",
+        "size": 4
+       }
+      ]
+     ]
+    }
    },
    "name": "gpAct4Q3NpcMessages",
    "pointers": [],
@@ -98963,28 +101222,108 @@
    "stars": 0,
    "struct": null,
    "tail": "; // 0x0073E140",
-   "type": "char",
-   "va": "0x0073E140"
+   "type": "D2NPCMessageTableStrc",
+   "va": "0x0073E140",
+   "sourced": true
   },
   {
-   "alias": true,
-   "cname": "gData_0073E5C0",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "?gpAct4Q4NpcMessages@@3PADA",
-   "file": "Source/D2Game/Quests/a4q1.cpp",
-   "fill": 656,
-   "form": "bytes",
-   "fwd": "extern \"C\" struct d2data_0073E5C0_t gData_0073E5C0; // 0x0073E5C0",
-   "head": "extern \"C\" struct d2data_0073E5C0_t gData_0073E5C0 = ",
+   "decorated": null,
+   "file": "Source/D2Game/Quests/a4q3.cpp",
+   "fill": 3,
+   "form": "declared",
+   "fwd": null,
+   "head": "extern D2NPCMessageTableStrc gpAct4Q4NpcMessages[3] = ",
    "name": "gpAct4Q4NpcMessages",
    "pointers": [],
    "region": "data",
-   "size": 592,
+   "size": 588,
    "stars": 0,
-   "struct": "#pragma pack(push, 1)\nstruct d2data_0073E5C0_t\n{\n    unsigned char b0[592];\n};\n#pragma pack(pop)",
-   "tail": "; // 0x0073E5C0\n#pragma comment(linker, \"/alternatename:?gpAct4Q4NpcMessages@@3PADA=_gData_0073E5C0\")",
-   "type": "char",
-   "va": "0x0073E5C0"
+   "struct": null,
+   "tail": "; // 0x0073E5C0",
+   "type": "D2NPCMessageTableStrc",
+   "va": "0x0073E5C0",
+   "model": {
+    "k": "arr",
+    "n": 3,
+    "size": 588,
+    "elem": {
+     "k": "struct",
+     "name": "D2NPCMessageTableStrc",
+     "size": 196,
+     "members": [
+      [
+       "pMessages",
+       0,
+       {
+        "k": "arr",
+        "n": 16,
+        "size": 192,
+        "elem": {
+         "k": "struct",
+         "name": "D2NPCMessageStrc",
+         "size": 12,
+         "members": [
+          [
+           "nNPCNo",
+           0,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ],
+          [
+           "nStringIndex",
+           4,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nPad",
+           6,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nMenu",
+           8,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ]
+         ]
+        }
+       }
+      ],
+      [
+       "nMessages",
+       192,
+       {
+        "k": "prim",
+        "kind": "s",
+        "name": "int",
+        "size": 4
+       }
+      ]
+     ]
+    }
+   },
+   "sourced": true
   },
   {
    "alias": false,
@@ -98992,37 +101331,105 @@
    "declared": true,
    "decorated": null,
    "file": "Source/D2Game/Quests/a3q0.cpp",
-   "fill": 592,
+   "fill": 3,
    "form": "declared",
    "fwd": null,
-   "head": "extern char gpAct3IntroNpcMessages[592] = ",
+   "head": "extern D2NPCMessageTableStrc gpAct3IntroNpcMessages[3] = ",
    "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
     "k": "arr",
-    "n": 592,
-    "size": 592
+    "n": 3,
+    "size": 588,
+    "elem": {
+     "k": "struct",
+     "name": "D2NPCMessageTableStrc",
+     "size": 196,
+     "members": [
+      [
+       "pMessages",
+       0,
+       {
+        "k": "arr",
+        "n": 16,
+        "size": 192,
+        "elem": {
+         "k": "struct",
+         "name": "D2NPCMessageStrc",
+         "size": 12,
+         "members": [
+          [
+           "nNPCNo",
+           0,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ],
+          [
+           "nStringIndex",
+           4,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nPad",
+           6,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nMenu",
+           8,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ]
+         ]
+        }
+       }
+      ],
+      [
+       "nMessages",
+       192,
+       {
+        "k": "prim",
+        "kind": "s",
+        "name": "int",
+        "size": 4
+       }
+      ]
+     ]
+    }
    },
    "name": "gpAct3IntroNpcMessages",
    "pointers": [],
    "region": "data",
-   "size": 592,
+   "size": 588,
    "stars": 0,
    "struct": null,
    "tail": "; // 0x0073E850",
-   "type": "char",
-   "va": "0x0073E850"
+   "type": "D2NPCMessageTableStrc",
+   "va": "0x0073E850",
+   "sourced": true
   },
   {
    "alias": false,
    "cname": null,
    "declared": true,
    "decorated": null,
-   "file": "Source/D2Game/Quests/a4q1.cpp",
+   "file": "Source/D2Game/Quests/a4q3.cpp",
    "fill": 11,
    "form": "declared",
    "fwd": null,
@@ -99046,14 +101453,15 @@
    "struct": null,
    "tail": "; // 0x0073E114",
    "type": "unsigned int",
-   "va": "0x0073E114"
+   "va": "0x0073E114",
+   "sourced": true
   },
   {
    "alias": false,
    "cname": null,
    "declared": true,
    "decorated": null,
-   "file": "Source/D2Game/Quests/a4q1.cpp",
+   "file": "Source/D2Game/Quests/a4q3.cpp",
    "fill": 11,
    "form": "declared",
    "fwd": null,
@@ -99077,14 +101485,15 @@
    "struct": null,
    "tail": "; // 0x0073E514",
    "type": "unsigned int",
-   "va": "0x0073E514"
+   "va": "0x0073E514",
+   "sourced": true
   },
   {
    "alias": false,
    "cname": null,
    "declared": true,
    "decorated": null,
-   "file": "Source/D2Game/Quests/a4q1.cpp",
+   "file": "Source/D2Game/Quests/a4q3.cpp",
    "fill": 11,
    "form": "declared",
    "fwd": null,
@@ -99108,14 +101517,15 @@
    "struct": null,
    "tail": "; // 0x0073E540",
    "type": "unsigned int",
-   "va": "0x0073E540"
+   "va": "0x0073E540",
+   "sourced": true
   },
   {
    "alias": false,
    "cname": null,
    "declared": true,
    "decorated": null,
-   "file": "Source/D2Game/Quests/a4q1.cpp",
+   "file": "Source/D2Game/Quests/a4q3.cpp",
    "fill": 7,
    "form": "declared",
    "fwd": null,
@@ -99139,14 +101549,15 @@
    "struct": null,
    "tail": "; // 0x0073E56C",
    "type": "unsigned int",
-   "va": "0x0073E56C"
+   "va": "0x0073E56C",
+   "sourced": true
   },
   {
    "alias": false,
    "cname": null,
    "declared": true,
    "decorated": null,
-   "file": "Source/D2Game/Quests/a4q1.cpp",
+   "file": "Source/D2Game/Quests/a4q3.cpp",
    "fill": 7,
    "form": "declared",
    "fwd": null,
@@ -99170,14 +101581,15 @@
    "struct": null,
    "tail": "; // 0x0073E588",
    "type": "unsigned int",
-   "va": "0x0073E588"
+   "va": "0x0073E588",
+   "sourced": true
   },
   {
    "alias": false,
    "cname": null,
    "declared": true,
    "decorated": null,
-   "file": "Source/D2Game/Quests/a4q1.cpp",
+   "file": "Source/D2Game/Quests/a4q3.cpp",
    "fill": 7,
    "form": "declared",
    "fwd": null,
@@ -99201,7 +101613,8 @@
    "struct": null,
    "tail": "; // 0x0073E5A4",
    "type": "unsigned int",
-   "va": "0x0073E5A4"
+   "va": "0x0073E5A4",
+   "sourced": true
   },
   {
    "alias": false,
@@ -99209,51 +101622,186 @@
    "declared": true,
    "decorated": null,
    "file": "Source/D2Game/Quests/a3q0.cpp",
-   "fill": 592,
+   "fill": 3,
    "form": "declared",
    "fwd": null,
-   "head": "extern char gpAct3Q0NpcMessages[592] = ",
+   "head": "extern D2NPCMessageTableStrc gpAct3Q0NpcMessages[3] = ",
    "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
     "k": "arr",
-    "n": 592,
-    "size": 592
+    "n": 3,
+    "size": 588,
+    "elem": {
+     "k": "struct",
+     "name": "D2NPCMessageTableStrc",
+     "size": 196,
+     "members": [
+      [
+       "pMessages",
+       0,
+       {
+        "k": "arr",
+        "n": 16,
+        "size": 192,
+        "elem": {
+         "k": "struct",
+         "name": "D2NPCMessageStrc",
+         "size": 12,
+         "members": [
+          [
+           "nNPCNo",
+           0,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ],
+          [
+           "nStringIndex",
+           4,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nPad",
+           6,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nMenu",
+           8,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ]
+         ]
+        }
+       }
+      ],
+      [
+       "nMessages",
+       192,
+       {
+        "k": "prim",
+        "kind": "s",
+        "name": "int",
+        "size": 4
+       }
+      ]
+     ]
+    }
    },
    "name": "gpAct3Q0NpcMessages",
    "pointers": [],
    "region": "data",
-   "size": 592,
+   "size": 588,
    "stars": 0,
    "struct": null,
    "tail": "; // 0x0073EAA0",
-   "type": "char",
-   "va": "0x0073EAA0"
+   "type": "D2NPCMessageTableStrc",
+   "va": "0x0073EAA0",
+   "sourced": true
   },
   {
    "alias": false,
    "cname": null,
    "declared": true,
    "decorated": null,
-   "file": "Source/D2Game/Quests/a3q0.cpp",
-   "fill": 1176,
+   "file": "Source/D2Game/Quests/a3q1.cpp",
+   "fill": 6,
    "form": "declared",
    "fwd": null,
-   "head": "extern char gpAct3Q1NpcMessages[1176] = ",
+   "head": "extern D2NPCMessageTableStrc gpAct3Q1NpcMessages[6] = ",
    "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
     "k": "arr",
-    "n": 1176,
-    "size": 1176
+    "n": 6,
+    "size": 1176,
+    "elem": {
+     "k": "struct",
+     "name": "D2NPCMessageTableStrc",
+     "size": 196,
+     "members": [
+      [
+       "pMessages",
+       0,
+       {
+        "k": "arr",
+        "n": 16,
+        "size": 192,
+        "elem": {
+         "k": "struct",
+         "name": "D2NPCMessageStrc",
+         "size": 12,
+         "members": [
+          [
+           "nNPCNo",
+           0,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ],
+          [
+           "nStringIndex",
+           4,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nPad",
+           6,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nMenu",
+           8,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ]
+         ]
+        }
+       }
+      ],
+      [
+       "nMessages",
+       192,
+       {
+        "k": "prim",
+        "kind": "s",
+        "name": "int",
+        "size": 4
+       }
+      ]
+     ]
+    }
    },
    "name": "gpAct3Q1NpcMessages",
    "pointers": [],
@@ -99262,60 +101810,196 @@
    "stars": 0,
    "struct": null,
    "tail": "; // 0x0073ECF0",
-   "type": "char",
-   "va": "0x0073ECF0"
+   "type": "D2NPCMessageTableStrc",
+   "va": "0x0073ECF0",
+   "sourced": true
   },
   {
    "alias": false,
    "cname": null,
    "declared": true,
    "decorated": null,
-   "file": "Source/D2Game/Quests/a3q0.cpp",
-   "fill": 2552,
+   "file": "Source/D2Game/Quests/a3q2.cpp",
+   "fill": 13,
    "form": "declared",
    "fwd": null,
-   "head": "extern char gpAct3Q2NpcMessages[2552] = ",
+   "head": "extern D2NPCMessageTableStrc gpAct3Q2NpcMessages[13] = ",
    "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
     "k": "arr",
-    "n": 2552,
-    "size": 2552
+    "n": 13,
+    "size": 2548,
+    "elem": {
+     "k": "struct",
+     "name": "D2NPCMessageTableStrc",
+     "size": 196,
+     "members": [
+      [
+       "pMessages",
+       0,
+       {
+        "k": "arr",
+        "n": 16,
+        "size": 192,
+        "elem": {
+         "k": "struct",
+         "name": "D2NPCMessageStrc",
+         "size": 12,
+         "members": [
+          [
+           "nNPCNo",
+           0,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ],
+          [
+           "nStringIndex",
+           4,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nPad",
+           6,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nMenu",
+           8,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ]
+         ]
+        }
+       }
+      ],
+      [
+       "nMessages",
+       192,
+       {
+        "k": "prim",
+        "kind": "s",
+        "name": "int",
+        "size": 4
+       }
+      ]
+     ]
+    }
    },
    "name": "gpAct3Q2NpcMessages",
    "pointers": [],
    "region": "data",
-   "size": 2552,
+   "size": 2548,
    "stars": 0,
    "struct": null,
    "tail": "; // 0x0073F1A0",
-   "type": "char",
-   "va": "0x0073F1A0"
+   "type": "D2NPCMessageTableStrc",
+   "va": "0x0073F1A0",
+   "sourced": true
   },
   {
    "alias": false,
    "cname": null,
    "declared": true,
    "decorated": null,
-   "file": "Source/D2Game/Quests/a3q0.cpp",
-   "fill": 1568,
+   "file": "Source/D2Game/Quests/a3q3.cpp",
+   "fill": 8,
    "form": "declared",
    "fwd": null,
-   "head": "extern char gpAct3Q3NpcMessages[1568] = ",
+   "head": "extern D2NPCMessageTableStrc gpAct3Q3NpcMessages[8] = ",
    "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
     "k": "arr",
-    "n": 1568,
-    "size": 1568
+    "n": 8,
+    "size": 1568,
+    "elem": {
+     "k": "struct",
+     "name": "D2NPCMessageTableStrc",
+     "size": 196,
+     "members": [
+      [
+       "pMessages",
+       0,
+       {
+        "k": "arr",
+        "n": 16,
+        "size": 192,
+        "elem": {
+         "k": "struct",
+         "name": "D2NPCMessageStrc",
+         "size": 12,
+         "members": [
+          [
+           "nNPCNo",
+           0,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ],
+          [
+           "nStringIndex",
+           4,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nPad",
+           6,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nMenu",
+           8,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ]
+         ]
+        }
+       }
+      ],
+      [
+       "nMessages",
+       192,
+       {
+        "k": "prim",
+        "kind": "s",
+        "name": "int",
+        "size": 4
+       }
+      ]
+     ]
+    }
    },
    "name": "gpAct3Q3NpcMessages",
    "pointers": [],
@@ -99324,60 +102008,196 @@
    "stars": 0,
    "struct": null,
    "tail": "; // 0x0073FB98",
-   "type": "char",
-   "va": "0x0073FB98"
+   "type": "D2NPCMessageTableStrc",
+   "va": "0x0073FB98",
+   "sourced": true
   },
   {
    "alias": false,
    "cname": null,
    "declared": true,
    "decorated": null,
-   "file": "Source/D2Game/Quests/a3q0.cpp",
-   "fill": 1768,
+   "file": "Source/D2Game/Quests/a3q4.cpp",
+   "fill": 9,
    "form": "declared",
    "fwd": null,
-   "head": "extern char gpAct3Q4NpcMessages[1768] = ",
+   "head": "extern D2NPCMessageTableStrc gpAct3Q4NpcMessages[9] = ",
    "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
     "k": "arr",
-    "n": 1768,
-    "size": 1768
+    "n": 9,
+    "size": 1764,
+    "elem": {
+     "k": "struct",
+     "name": "D2NPCMessageTableStrc",
+     "size": 196,
+     "members": [
+      [
+       "pMessages",
+       0,
+       {
+        "k": "arr",
+        "n": 16,
+        "size": 192,
+        "elem": {
+         "k": "struct",
+         "name": "D2NPCMessageStrc",
+         "size": 12,
+         "members": [
+          [
+           "nNPCNo",
+           0,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ],
+          [
+           "nStringIndex",
+           4,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nPad",
+           6,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nMenu",
+           8,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ]
+         ]
+        }
+       }
+      ],
+      [
+       "nMessages",
+       192,
+       {
+        "k": "prim",
+        "kind": "s",
+        "name": "int",
+        "size": 4
+       }
+      ]
+     ]
+    }
    },
    "name": "gpAct3Q4NpcMessages",
    "pointers": [],
    "region": "data",
-   "size": 1768,
+   "size": 1764,
    "stars": 0,
    "struct": null,
    "tail": "; // 0x007401D0",
-   "type": "char",
-   "va": "0x007401D0"
+   "type": "D2NPCMessageTableStrc",
+   "va": "0x007401D0",
+   "sourced": true
   },
   {
    "alias": false,
    "cname": null,
    "declared": true,
    "decorated": null,
-   "file": "Source/D2Game/Quests/a3q0.cpp",
-   "fill": 1568,
+   "file": "Source/D2Game/Quests/a3q5.cpp",
+   "fill": 8,
    "form": "declared",
    "fwd": null,
-   "head": "extern char gpAct3Q5NpcMessages[1568] = ",
+   "head": "extern D2NPCMessageTableStrc gpAct3Q5NpcMessages[8] = ",
    "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
     "k": "arr",
-    "n": 1568,
-    "size": 1568
+    "n": 8,
+    "size": 1568,
+    "elem": {
+     "k": "struct",
+     "name": "D2NPCMessageTableStrc",
+     "size": 196,
+     "members": [
+      [
+       "pMessages",
+       0,
+       {
+        "k": "arr",
+        "n": 16,
+        "size": 192,
+        "elem": {
+         "k": "struct",
+         "name": "D2NPCMessageStrc",
+         "size": 12,
+         "members": [
+          [
+           "nNPCNo",
+           0,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ],
+          [
+           "nStringIndex",
+           4,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nPad",
+           6,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nMenu",
+           8,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ]
+         ]
+        }
+       }
+      ],
+      [
+       "nMessages",
+       192,
+       {
+        "k": "prim",
+        "kind": "s",
+        "name": "int",
+        "size": 4
+       }
+      ]
+     ]
+    }
    },
    "name": "gpAct3Q5NpcMessages",
    "pointers": [],
@@ -99386,15 +102206,16 @@
    "stars": 0,
    "struct": null,
    "tail": "; // 0x007408B8",
-   "type": "char",
-   "va": "0x007408B8"
+   "type": "D2NPCMessageTableStrc",
+   "va": "0x007408B8",
+   "sourced": true
   },
   {
    "alias": false,
    "cname": null,
    "declared": true,
    "decorated": null,
-   "file": "Source/D2Game/Quests/a3q0.cpp",
+   "file": "Source/D2Game/Quests/a3q5.cpp",
    "fill": 8,
    "form": "declared",
    "fwd": null,
@@ -99418,14 +102239,15 @@
    "struct": null,
    "tail": "; // 0x00740ED8",
    "type": "unsigned",
-   "va": "0x00740ED8"
+   "va": "0x00740ED8",
+   "sourced": true
   },
   {
    "alias": false,
    "cname": null,
    "declared": true,
    "decorated": null,
-   "file": "Source/D2Game/Quests/a3q0.cpp",
+   "file": "Source/D2Game/Quests/a3q6.cpp",
    "fill": 8,
    "form": "declared",
    "fwd": null,
@@ -99449,28 +102271,96 @@
    "struct": null,
    "tail": "; // 0x00741518",
    "type": "unsigned",
-   "va": "0x00741518"
+   "va": "0x00741518",
+   "sourced": true
   },
   {
    "alias": false,
    "cname": null,
    "declared": true,
    "decorated": null,
-   "file": "Source/D2Game/Quests/a3q0.cpp",
-   "fill": 1568,
+   "file": "Source/D2Game/Quests/a3q6.cpp",
+   "fill": 8,
    "form": "declared",
    "fwd": null,
-   "head": "extern \"C\" char gpAct3Q6NpcMessages[1568] = ",
+   "head": "extern D2NPCMessageTableStrc gpAct3Q6NpcMessages[8] = ",
    "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
     "k": "arr",
-    "n": 1568,
-    "size": 1568
+    "n": 8,
+    "size": 1568,
+    "elem": {
+     "k": "struct",
+     "name": "D2NPCMessageTableStrc",
+     "size": 196,
+     "members": [
+      [
+       "pMessages",
+       0,
+       {
+        "k": "arr",
+        "n": 16,
+        "size": 192,
+        "elem": {
+         "k": "struct",
+         "name": "D2NPCMessageStrc",
+         "size": 12,
+         "members": [
+          [
+           "nNPCNo",
+           0,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ],
+          [
+           "nStringIndex",
+           4,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nPad",
+           6,
+           {
+            "k": "prim",
+            "kind": "u",
+            "name": "unsigned short",
+            "size": 2
+           }
+          ],
+          [
+           "nMenu",
+           8,
+           {
+            "k": "prim",
+            "kind": "s",
+            "name": "int",
+            "size": 4
+           }
+          ]
+         ]
+        }
+       }
+      ],
+      [
+       "nMessages",
+       192,
+       {
+        "k": "prim",
+        "kind": "s",
+        "name": "int",
+        "size": 4
+       }
+      ]
+     ]
+    }
    },
    "name": "gpAct3Q6NpcMessages",
    "pointers": [],
@@ -99479,15 +102369,16 @@
    "stars": 0,
    "struct": null,
    "tail": "; // 0x00740EF8",
-   "type": "char",
-   "va": "0x00740EF8"
+   "type": "D2NPCMessageTableStrc",
+   "va": "0x00740EF8",
+   "sourced": true
   },
   {
    "alias": false,
    "cname": null,
    "declared": true,
    "decorated": null,
-   "file": "Source/D2Game/Quests/a3q0.cpp",
+   "file": "Source/D2Game/Quests/a3q7.cpp",
    "form": "declared",
    "fwd": null,
    "head": "extern D2CoordStrc gaSpawnOffsets[8] = ",
@@ -99531,7 +102422,8 @@
    "struct": null,
    "tail": "; // 0x00741538",
    "type": "D2CoordStrc",
-   "va": "0x00741538"
+   "va": "0x00741538",
+   "sourced": true
   },
   {
    "alias": false,
@@ -154238,7 +157130,7 @@
    "cname": null,
    "declared": true,
    "decorated": null,
-   "file": "Source/D2Game/Quests/a1q0.cpp",
+   "file": "Source/D2Game/Quests/a1q5.cpp",
    "fill": 6,
    "form": "declared",
    "fwd": null,
@@ -154262,14 +157154,15 @@
    "struct": null,
    "tail": "; // 0x007382AC",
    "type": "unsigned int",
-   "va": "0x007382AC"
+   "va": "0x007382AC",
+   "sourced": true
   },
   {
    "alias": false,
    "cname": null,
    "declared": true,
    "decorated": null,
-   "file": "Source/D2Game/Quests/a1q0.cpp",
+   "file": "Source/D2Game/Quests/a1q6.cpp",
    "fill": 7,
    "form": "declared",
    "fwd": null,
@@ -154293,7 +157186,8 @@
    "struct": null,
    "tail": "; // 0x007382C4",
    "type": "unsigned int",
-   "va": "0x007382C4"
+   "va": "0x007382C4",
+   "sourced": true
   },
   {
    "alias": false,
@@ -154324,14 +157218,15 @@
    "tail": "; // 0x00738FAC",
    "type": "int",
    "va": "0x00738FAC",
-   "fill": 7
+   "fill": 7,
+   "sourced": true
   },
   {
    "alias": false,
    "cname": null,
    "declared": true,
    "decorated": null,
-   "file": "Source/D2Game/Quests/a2q0.cpp",
+   "file": "Source/D2Game/Quests/a2q1.cpp",
    "form": "declared",
    "fwd": null,
    "head": "extern int gnAct2Q1NpcMessageIndices[7] = ",
@@ -154355,14 +157250,15 @@
    "tail": "; // 0x007398FC",
    "type": "int",
    "va": "0x007398FC",
-   "fill": 7
+   "fill": 7,
+   "sourced": true
   },
   {
    "alias": false,
    "cname": null,
    "declared": true,
    "decorated": null,
-   "file": "Source/D2Game/Quests/a2q0.cpp",
+   "file": "Source/D2Game/Quests/a2q3.cpp",
    "form": "declared",
    "fwd": null,
    "head": "extern int gnAct2Q3NpcMessageIndices[6] = ",
@@ -154386,14 +157282,15 @@
    "tail": "; // 0x0073A620",
    "type": "int",
    "va": "0x0073A620",
-   "fill": 6
+   "fill": 6,
+   "sourced": true
   },
   {
    "alias": false,
    "cname": null,
    "declared": true,
    "decorated": null,
-   "file": "Source/D2Game/Quests/a3q0.cpp",
+   "file": "Source/D2Game/Quests/a3q1.cpp",
    "fill": 6,
    "form": "declared",
    "fwd": null,
@@ -154417,14 +157314,15 @@
    "struct": null,
    "tail": "; // 0x0073F188",
    "type": "int",
-   "va": "0x0073F188"
+   "va": "0x0073F188",
+   "sourced": true
   },
   {
    "alias": false,
    "cname": null,
    "declared": true,
    "decorated": null,
-   "file": "Source/D2Game/Quests/a3q0.cpp",
+   "file": "Source/D2Game/Quests/a3q3.cpp",
    "fill": 6,
    "form": "declared",
    "fwd": null,
@@ -154448,7 +157346,8 @@
    "struct": null,
    "tail": "; // 0x007401B8",
    "type": "int",
-   "va": "0x007401B8"
+   "va": "0x007401B8",
+   "sourced": true
   },
   {
    "alias": false,
@@ -154479,7 +157378,8 @@
    "struct": null,
    "tail": "; // 0x0073DBA0",
    "type": "int",
-   "va": "0x0073DBA0"
+   "va": "0x0073DBA0",
+   "sourced": true
   },
   {
    "alias": false,

@@ -251,12 +251,6 @@ void __fastcall QUESTS_SendLogUpdate(D2UnitStrc*, int); // 0x005458E0
 
 extern "C" const char gszAct4Q3SourceFile[];
 
-extern char gpAct4Q3NpcMessages[];
-
-extern char gpAct4Q4NpcMessages[];
-
-extern char gpAct3IntroNpcMessages[];
-
 
 int __stdcall ITEMS_GetBaseCode(D2UnitStrc* pItem); // 0x00628590
 
@@ -591,6 +585,68 @@ static inline D2MonStatsTxt* DATATBLS_GetMonStatsTxtRecord(int nMonsterId)
 }
 
 
+
+D2NPCMessageTableStrc gpAct4Q0NpcMessages[2] = { // 0x0073D580
+    {
+        {
+            { MONSTER_TYRAEL2, 664, 0, 1 }
+        },
+        1
+    },
+    {
+        {
+            { -1, 0, 0, 2 }
+        },
+        0
+    }
+};
+
+D2NPCMessageTableStrc gpAct4Q1NpcMessages[6] = { // 0x0073D708
+    {
+        {
+            { MONSTER_TYRAEL2, 670, 0, 1 }
+        },
+        1
+    },
+    {
+        {
+            { MONSTER_TYRAEL2, 671, 0, 2 },
+            { MONSTER_CAIN4, 672, 0, 2 }
+        },
+        2
+    },
+    {
+        {
+            { MONSTER_TYRAEL2, 673, 0, 2 },
+            { MONSTER_CAIN4, 674, 0, 2 }
+        },
+        2
+    },
+    {
+        {
+            { MONSTER_TYRAEL2, 676, 0, 1 },
+            { MONSTER_CAIN4, 677, 0, 2 },
+            { MONSTER_IZUALGHOST, 675, 0, 1 }
+        },
+        3
+    },
+    {
+        {
+            { MONSTER_TYRAEL2, 676, 0, 2 },
+            { MONSTER_CAIN4, 677, 0, 2 }
+        },
+        2
+    },
+    {
+        {
+            { -1, 0, 0, 2 }
+        },
+        0
+    }
+};
+
+int gnAct4Q1NpcMessageIndices[6] = { -1, 0, 1, 2, 3, 4 }; // 0x0073DBA0
+
 // 0x005B36A0
 void __fastcall ACT4Q0_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg)
 {
@@ -817,9 +873,6 @@ int gnAct4Q2NpcMessageIndices[] = // 0x0073D56C
     -1, 0, 1, -1, -1
 };
 
-#include "gen/data/Source/D2Game/Quests/a4q1.inc"
-
-extern int gnAct4Q1NpcMessageIndices[]; // 0x0073DBA0
 
 // 0x005B3BB0
 void __fastcall ACT4Q1_Callback00_NpcActivate(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg)

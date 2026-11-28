@@ -102,7 +102,86 @@ extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 
 
 void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
 
-extern char gpAct3Q2NpcMessages[]; // 0x0073F1A0
+D2NPCMessageTableStrc gpAct3Q2NpcMessages[13] = { // 0x0073F1A0
+    {
+        {
+            { MONSTER_CAIN3, 543, 0, 1 }
+        },
+        1
+    },
+    {
+        {
+            { MONSTER_CAIN3, 545, 0, 1 }
+        },
+        1
+    },
+    {
+        {
+            { MONSTER_CAIN3, 544, 0, 1 }
+        },
+        1
+    },
+    {
+        {
+            { MONSTER_CAIN3, 546, 0, 1 }
+        },
+        1
+    },
+    {
+        {
+            { MONSTER_CAIN3, 547, 0, 1 }
+        },
+        1
+    },
+    {
+        {
+            { MONSTER_CAIN3, 548, 0, 1 }
+        },
+        1
+    },
+    {
+        {
+            { MONSTER_CAIN3, 543, 0, 2 }
+        },
+        1
+    },
+    {
+        {
+            { MONSTER_CAIN3, 545, 0, 2 }
+        },
+        1
+    },
+    {
+        {
+            { MONSTER_CAIN3, 544, 0, 2 }
+        },
+        1
+    },
+    {
+        {
+            { MONSTER_CAIN3, 546, 0, 2 }
+        },
+        1
+    },
+    {
+        {
+            { MONSTER_CAIN3, 547, 0, 2 }
+        },
+        1
+    },
+    {
+        {
+            { MONSTER_CAIN3, 548, 0, 2 }
+        },
+        1
+    },
+    {
+        {
+            { -1, 0, 0, 2 }
+        },
+        0
+    }
+};
 
 void __fastcall QUESTS_ResetPlayerGUIDCount(D2QuestGUIDStrc* pQuestGUID); // 0x00545300
 

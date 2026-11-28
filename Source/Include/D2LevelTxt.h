@@ -106,6 +106,11 @@ struct D2DifficultyLevelsTxt
     int dwHireableBossDamagePercent; // 0x38
     int nMonsterCEDamagePercent; // 0x3C
     int dwStaticFieldMin; // 0x40
+    int dwGambleRare; // 0x44
+    int dwGambleSet; // 0x48
+    int dwGambleUnique; // 0x4C
+    int dwGambleUber; // 0x50
+    int dwGambleUltra; // 0x54
 };
 
 struct D2UniqueItemsTxt
@@ -213,7 +218,9 @@ struct D2StatesTxt
     unsigned short wGroup; // 0x1E
     unsigned char nColorPri; // 0x20
     unsigned char nColorShift; // 0x21
-    unsigned char nLightRGB[3]; // 0x22
+    unsigned char nLightR; // 0x22
+    unsigned char nLightG; // 0x23
+    unsigned char nLightB; // 0x24
     unsigned char pad0x25; // 0x25
     short wOnSound; // 0x26
     short wOffSound; // 0x28
@@ -236,28 +243,25 @@ struct D2PetTypeTxt
     short wGroup; // 0x08
     short wBaseMax; // 0x0A
     unsigned short wStringId; // 0x0C
-    union
-    {
-        struct
-        {
-            unsigned char nIconType; // 0x0E
-            char szBaseicon[209]; // 0x0F
-        };
-        struct
-        {
-            unsigned char nIconType; // 0x0E
-            char szIcon[5][32]; // 0x0F
-            char pad0xAF; // 0xAF
-            unsigned short wClass[5]; // 0xB0
-        };
-    };
+    unsigned char nIconType; // 0x0E
+    char szIcon[5][32]; // 0x0F
+    char pad0xAF; // 0xAF
+    unsigned short wClass[5]; // 0xB0
+    unsigned short pad0xBA; // 0xBA
+    int nSkillCount; // 0xBC
+    short wSkillIds[15]; // 0xC0
+    unsigned short pad0xDE; // 0xDE
 };
 
 D2_CHECK_SIZE(D2LevelsTxt, 0x220);
 D2_CHECK_SIZE(D2LvlPrestTxt, 0x1B0);
-D2_CHECK_SIZE(D2DifficultyLevelsTxt, 0x44);
+D2_CHECK_SIZE(D2DifficultyLevelsTxt, 0x58);
+D2_CHECK_OFFSET(D2DifficultyLevelsTxt, dwGambleRare, 0x44);
 D2_CHECK_SIZE(D2UniqueItemsTxt, 0x14C);
 D2_CHECK_SIZE(D2SuperUniquesTxt, 0x34);
 D2_CHECK_SIZE(D2HirelingTxt, 0x118);
 D2_CHECK_SIZE(D2StatesTxt, 0x3C);
+D2_CHECK_OFFSET(D2StatesTxt, nLightR, 0x22);
 D2_CHECK_SIZE(D2PetTypeTxt, 0xE0);
+D2_CHECK_OFFSET(D2PetTypeTxt, wClass, 0xB0);
+D2_CHECK_OFFSET(D2PetTypeTxt, nSkillCount, 0xBC);

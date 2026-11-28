@@ -9163,6 +9163,11 @@
      "name": "?GAME_IsLeftClickRepeating@@YAHXZ"
     },
     {
+     "va": "0x0044BFF0",
+     "length": 12,
+     "name": "?INV_IsRightClickConsumed@@YAHXZ"
+    },
+    {
      "va": "0x0044C000",
      "length": 96,
      "name": "?GAME_StartClick@@YAXXZ"
@@ -9895,6 +9900,11 @@
      "name": "?GAME_LoadAct@@YIXEIIH@Z"
     },
     {
+     "va": "0x0044E200",
+     "length": 372,
+     "name": "?GAME_InitGameState@@YAXXZ"
+    },
+    {
      "va": "0x0044E380",
      "length": 125,
      "name": "?GAME_ShowLoadingMessage@@YIXH@Z"
@@ -9903,6 +9913,16 @@
      "va": "0x0044E400",
      "length": 94,
      "name": "?GAME_LoadingTimerCallback@@YGHPAX@Z"
+    },
+    {
+     "va": "0x0044E460",
+     "length": 131,
+     "name": "?GAME_HandleEndScreenButtonDown@@YGXPAUSMSGHANDLER_PARAMS@@@Z"
+    },
+    {
+     "va": "0x0044E4F0",
+     "length": 163,
+     "name": "GAME_HandleEndScreenButtonUp"
     },
     {
      "va": "0x0044E5A0",
@@ -10559,30 +10579,9 @@
    ]
   },
   {
-   "file": "Source/D2Client/GAME/Game_0044D080.cpp",
-   "rank": 0,
-   "functions": [
-    {
-     "va": "0x0044E460",
-     "length": 131,
-     "name": "?GAME_HandleEndScreenButtonDown@@YGXPAUSMSGHANDLER_PARAMS@@@Z"
-    },
-    {
-     "va": "0x0044E4F0",
-     "length": 163,
-     "name": "GAME_HandleEndScreenButtonUp"
-    }
-   ]
-  },
-  {
    "file": "Source/D2Client/GAME/Game_0044B7B0.cpp",
    "rank": 0,
    "functions": [
-    {
-     "va": "0x0044E200",
-     "length": 372,
-     "name": "?GAME_InitGameState@@YAXXZ"
-    },
     {
      "va": "0x00451260",
      "length": 39,
@@ -13356,11 +13355,6 @@
    "file": "Source/D2Client/UI/inv.cpp",
    "rank": 0,
    "functions": [
-    {
-     "va": "0x0044BFF0",
-     "length": 12,
-     "name": "?INV_IsRightClickConsumed@@YAHXZ"
-    },
     {
      "va": "0x004521C0",
      "length": 176,
@@ -19231,7 +19225,7 @@
     {
      "va": "0x00472890",
      "length": 823,
-     "name": "?sub_00472890_InitWeather@@YIXH@Z"
+     "name": "?GFX_InitLevelWeather@@YIXH@Z"
     },
     {
      "va": "0x00472BD0",
@@ -27457,6 +27451,11 @@
      "name": "MISSILE_CltHitSubMissilesWithMotion"
     },
     {
+     "va": "0x004D1300",
+     "length": 410,
+     "name": "?MISSILE_SpawnScattered@@YGXHHPAUD2UnitStrc@@@Z"
+    },
+    {
      "va": "0x004D14A0",
      "length": 402,
      "name": "MISSILE_CltHitFollowUp"
@@ -27575,6 +27574,11 @@
      "va": "0x004D3540",
      "length": 233,
      "name": "?MISSILE_CltDoSubLoop@@YIXPAUD2UnitStrc@@@Z"
+    },
+    {
+     "va": "0x004D3630",
+     "length": 446,
+     "name": "?MISSILE_CltDoRandomTrail@@YIXPAUD2UnitStrc@@@Z"
     },
     {
      "va": "0x004D37F0",
@@ -27782,6 +27786,10 @@
      "name": "?MISSILE_CltDoObjectRing@@YIXPAUD2UnitStrc@@@Z"
     },
     {
+     "va": "0x004D66E0",
+     "length": 305
+    },
+    {
      "va": "0x004D6820",
      "length": 985
     },
@@ -27881,22 +27889,8 @@
    "rank": 0,
    "functions": [
     {
-     "va": "0x004D1300",
-     "length": 410,
-     "name": "?MISSILE_SpawnScattered@@YGXHHPAUD2UnitStrc@@@Z"
-    },
-    {
-     "va": "0x004D3630",
-     "length": 446,
-     "name": "?MISSILE_CltDoRandomTrail@@YIXPAUD2UnitStrc@@@Z"
-    },
-    {
      "va": "0x004D6130",
      "length": 379
-    },
-    {
-     "va": "0x004D66E0",
-     "length": 305
     }
    ]
   },
@@ -41981,20 +41975,14 @@
    ]
   },
   {
-   "file": "Source/D2Game/Unknown_0053EFC0.cpp",
+   "file": "Source/D2Game/GAME/CCmd.cpp",
    "rank": 0,
    "functions": [
     {
      "va": "0x0053EFC0",
      "length": 43,
-     "name": "@CCMD_IsStringZeroTerminated@8"
-    }
-   ]
-  },
-  {
-   "file": "Source/D2Game/GAME/CCmd.cpp",
-   "rank": 0,
-   "functions": [
+     "name": "CCMD_IsStringZeroTerminated"
+    },
     {
      "va": "0x0053EFF0",
      "length": 263,
@@ -46301,20 +46289,14 @@
    ]
   },
   {
-   "file": "Source/D2Game/Unknown_00573470.cpp",
+   "file": "Source/D2Game/MONSTER/Monster.cpp",
    "rank": 0,
    "functions": [
     {
      "va": "0x00573470",
      "length": 70,
-     "name": "sub_00573470_GetMonStats2Record"
-    }
-   ]
-  },
-  {
-   "file": "Source/D2Game/MONSTER/Monster.cpp",
-   "rank": 0,
-   "functions": [
+     "name": "MONSTER_GetMonPropTxtRecord"
+    },
     {
      "va": "0x005734C0",
      "length": 20,
@@ -58446,12 +58428,12 @@
     {
      "va": "0x005DD220",
      "length": 15,
-     "name": "@AIUTIL_CheckAiControlFlag@8"
+     "name": "?AIUTIL_CheckAiControlFlag@@YIHPAUD2AiControlStrc@@G@Z"
     },
     {
      "va": "0x005DD230",
      "length": 27,
-     "name": "@AIUTIL_ToggleAiControlFlag@12"
+     "name": "?AIUTIL_ToggleAiControlFlag@@YIXPAUD2AiControlStrc@@GH@Z"
     },
     {
      "va": "0x005DD250",
@@ -61892,6 +61874,10 @@
      "name": "?DATATBLS_GetBinFileHandle@@YIXPAXPBDPAPAXPAH3@Z"
     },
     {
+     "va": "0x00613F80",
+     "length": 15520
+    },
+    {
      "va": "0x00617C20",
      "length": 7,
      "name": "?DATATBLS_LoadSkills@@YIXPAX@Z"
@@ -61940,16 +61926,6 @@
      "va": "0x00625560",
      "length": 61,
      "name": "STATLIST_GetUnitStatBonus"
-    }
-   ]
-  },
-  {
-   "file": "Source/D2Common/DATATBLS/DataTbls_00613F80.cpp",
-   "rank": 0,
-   "functions": [
-    {
-     "va": "0x00613F80",
-     "length": 15520
     }
    ]
   },
