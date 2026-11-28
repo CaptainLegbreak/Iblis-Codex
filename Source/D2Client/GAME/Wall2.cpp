@@ -7,6 +7,7 @@
 #include "D2DrlgMaps.h"
 #include "D2Win32Types.h"
 #include "FogApi.h"
+#include "D2ClientView.h"
 
 void __stdcall DUNGEON_GetRoomCoordinates(D2ActiveRoomStrc* pRoom, D2DrlgCoordsStrc* pCoords); // 0x00619730
 
@@ -17,17 +18,11 @@ D2UnitStrc* __stdcall DUNGEON_GetFirstUnitInRoom(D2ActiveRoomStrc* pRoom); // 0x
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
 
-struct D2WallCellStrc;
-
-struct D2WallCtxStrc;
-
 struct D2StaticPathStrc;
-
-struct Obj004DCF10;
 
 struct D2WallRoomArgStrc
 {
-    D2WallCtxStrc* pCtx;
+    D2ViewStrc* pCtx;
     tagRECT tRect;
     D2ActiveRoomStrc* pRoom;
     int nValue;
@@ -53,18 +48,6 @@ unsigned int __stdcall PATH_GetYPosition(D2DynamicPathStrc* pPath); // 0x0064890
 
 D2ActiveRoomStrc* __stdcall UNITS_GetRoom(D2UnitStrc* pUnit); // 0x00620BB0
 
-struct Obj004DCF10 {
-    unsigned char bUnknown00[0x38];
-    unsigned int dwValue38;
-    unsigned char bUnknown3C[0xEA9C - 0x3C];
-    unsigned int dwValueEA9C;
-    unsigned int dwUnknownEAA0;
-    unsigned int dwUnknownEAA4;
-    unsigned int dwValueEAA8;
-    unsigned int dwUnknownEAAC;
-    unsigned int dwValueEAB0;
-};
-
 static tagRECT s_tWallRect; // 0x007C8A14
 
 static int s_nPlayerX; // 0x007C8A08
@@ -72,18 +55,6 @@ static int s_nPlayerX; // 0x007C8A08
 static int s_nCollision; // 0x007C8A0C
 
 static int s_nPlayerY; // 0x007C8A10
-
-struct D2ViewStrc
-{
-    char unk0x00[0x38];
-    int nField0x38;
-    char unk0x3C[0xEA60];
-    int nField0xEA9C;
-    char unk0xEAA0[8];
-    void* pCells;
-    char unk0xEAAC[4];
-    int nField0xEAB0;
-};
 
 struct Tile;
 
@@ -152,17 +123,17 @@ struct WallContext
 static void __stdcall WALL2_AddWall(Context* context,Cell* cell,D2ActiveRoomStrc* room,Tile* tile); // 0x004DD180
 
 // 0x004DCE60
-static void WALL2_ResizeWallCells(D2WallCtxStrc* pCtx)
+static void WALL2_ResizeWallCells(D2ViewStrc* pCtx)
 {
-    const int nWidth = (pCtx->nRight - pCtx->nLeft) / 160 + 11;
-    const int nHeight = (pCtx->nBottom - pCtx->nTop) / 80 + 12;
+    const int nWidth = (pCtx->tViewRect.right - pCtx->tViewRect.left) / 160 + 11;
+    const int nHeight = (pCtx->tViewRect.bottom - pCtx->tViewRect.top) / 80 + 12;
     const int nSize = nHeight + nWidth - 1;
     const int nCount = nSize * nSize;
     if (!pCtx->pCells || nCount != pCtx->nCellCount)
     {
         if (pCtx->pCells)
             FOG_Free(pCtx->pCells, ".\\GAME\\Wall2.cpp", 0x3A, 0);
-        pCtx->pCells = (D2WallCellStrc*)FOG_Alloc(nCount * sizeof(D2WallCellStrc), ".\\GAME\\Wall2.cpp", 0x3D, 0);
+        pCtx->pCells = (D2ViewCellStrc*)FOG_Alloc(nCount * sizeof(D2ViewCellStrc), ".\\GAME\\Wall2.cpp", 0x3D, 0);
         pCtx->nCellCount = nCount;
     }
     pCtx->nSize = nSize;
@@ -224,28 +195,28 @@ void __stdcall ENVIRONMENT_GetLightColorFromAct(void* pAct, unsigned char* pR, u
 void __fastcall SCMD_ReadGridCell(int nX, int nY, unsigned char* pB0, unsigned char* pB1, unsigned char* pB2, unsigned char* pB3); // 0x00475AA0
 
 // 0x004DDB70
-void __fastcall WALL2_PrepareWallCells(D2WallCtxStrc* pCtx, int nValue)
+void __fastcall WALL2_PrepareWallCells(D2ViewStrc* pCtx, int nValue)
 {
     WALL2_ResizeWallCells(pCtx);
     D2WallRoomArgStrc tArg;
     tArg.pCtx = pCtx;
     tArg.nValue = nValue;
     if (sub_004F51D0_IsPerspective())
-        SetRect(&tArg.tRect, pCtx->nX - 0x30, pCtx->nY - 0x30, pCtx->nRight - pCtx->nLeft + pCtx->nX + 0x30, pCtx->nBottom - pCtx->nTop + pCtx->nY);
+        SetRect(&tArg.tRect, pCtx->nPosX - 0x30, pCtx->nPosY - 0x30, pCtx->tViewRect.right - pCtx->tViewRect.left + pCtx->nPosX + 0x30, pCtx->tViewRect.bottom - pCtx->tViewRect.top + pCtx->nPosY);
     else
-        SetRect(&tArg.tRect, pCtx->nX, pCtx->nY, pCtx->nRight - pCtx->nLeft + pCtx->nX, pCtx->nBottom - pCtx->nTop + pCtx->nY);
+        SetRect(&tArg.tRect, pCtx->nPosX, pCtx->nPosY, pCtx->tViewRect.right - pCtx->tViewRect.left + pCtx->nPosX, pCtx->tViewRect.bottom - pCtx->tViewRect.top + pCtx->nPosY);
     s_tWallRect = tArg.tRect;
     pCtx->nUnk0xEA9C = 0;
-    pCtx->nUnk0x38 = 0;
+    pCtx->dwDrawFlags = 0;
     D2_ASSERT(pCtx->pCells, 0x33C);
-    memset(pCtx->pCells, 0, pCtx->nCellCount * sizeof(D2WallCellStrc));
+    memset(pCtx->pCells, 0, pCtx->nCellCount * sizeof(D2ViewCellStrc));
     D2WallPointStrc tOrigin;
-    DUNGEON_ClientTileDrawPositionToGameCoords(pCtx->nX, pCtx->nY, &tOrigin.nX, &tOrigin.nY);
+    DUNGEON_ClientTileDrawPositionToGameCoords(pCtx->nPosX, pCtx->nPosY, &tOrigin.nX, &tOrigin.nY);
     tOrigin.nX -= 3;
     tOrigin.nY -= pCtx->nWidth;
     pCtx->nOriginX = tOrigin.nX;
     pCtx->nOriginY = tOrigin.nY;
-    D2WallCellStrc* pCell = pCtx->pCells;
+    D2ViewCellStrc* pCell = pCtx->pCells;
     for (unsigned int nRow = 0; nRow < pCtx->nSize; ++nRow)
     {
         for (unsigned int nColumn = 0; nColumn < pCtx->nSize; ++nColumn)
@@ -267,11 +238,11 @@ void __fastcall WALL2_PrepareWallCells(D2WallCtxStrc* pCtx, int nValue)
 }
 
 // 0x004DCF10
-extern "C" __declspec(dllexport) void __fastcall WALL2_ResetViewCells(Obj004DCF10* pObj) {
-    pObj->dwValueEAB0 = 0;
-    pObj->dwValueEA9C = 0;
-    pObj->dwValue38 = 0;
-    pObj->dwValueEAA8 = 0;
+extern "C" __declspec(dllexport) void __fastcall WALL2_ResetViewCells(D2ViewStrc* pObj) {
+    pObj->nSize = 0;
+    pObj->nUnk0xEA9C = 0;
+    pObj->dwDrawFlags = 0;
+    pObj->pCells = 0;
 }
 
 // 0x004DCF30
@@ -283,9 +254,9 @@ void __fastcall WALL2_FreeViewCells(D2ViewStrc* pView)
     }
 
     pView->pCells = 0;
-    pView->nField0xEAB0 = 0;
-    pView->nField0xEA9C = 0;
-    pView->nField0x38 = 0;
+    pView->nSize = 0;
+    pView->nUnk0xEA9C = 0;
+    pView->dwDrawFlags = 0;
 }
 
 // 0x004DCF70
