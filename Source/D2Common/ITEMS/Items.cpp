@@ -1077,38 +1077,13 @@ inline D2SkillsTxt* DATATBLS_GetSkillsTxtRecord(int nSkillId)
 }
 
 // build: symbol @GAME_GetStatesTxtRecord@* 0x00452040
-extern "C" D2StatesTxt* __fastcall GAME_GetStatesTxtRecord(int nStateId)
-{
-    if (nStateId >= 0 && nStateId < sgptDataTables->nStatesTxtRecordCount)
-    {
-        return &sgptDataTables->pStatesTxt[nStateId];
-    }
-
-    return 0;
-}
+extern "C" D2StatesTxt* __fastcall GAME_GetStatesTxtRecord(int nStateId); // 0x00452040
 
 // build: symbol @MISSILES_GetMonLvlTxtRecord@* 0x005A0000
-extern "C" D2MonLvlTxt* __fastcall MISSILES_GetMonLvlTxtRecord(int nLevel)
-{
-    if (nLevel >= 0 && nLevel < sgptDataTables->nMonLvlTxtRecordCount)
-    {
-        return &sgptDataTables->pMonLvlTxt[nLevel];
-    }
-
-    return 0;
-}
+extern "C" D2MonLvlTxt* __fastcall MISSILES_GetMonLvlTxtRecord(int nLevel); // 0x005A0000
 
 // build: symbol @SKILLS_GetSkillsTxtParam7@* 0x005C8BC0
-extern "C" int __fastcall SKILLS_GetSkillsTxtParam7(int nSkillId)
-{
-    D2SkillsTxt* pSkillsTxtRecord = DATATBLS_GetSkillsTxtRecord(nSkillId);
-    if (!pSkillsTxtRecord)
-    {
-        return 0;
-    }
-
-    return pSkillsTxtRecord->dwParam[6];
-}
+extern "C" int __fastcall SKILLS_GetSkillsTxtParam7(int nSkillId); // 0x005C8BC0
 
 // 0x00628440
 extern "C" int __stdcall ITEMS_GetAmmoTypeFromItemType(int nItemType)
@@ -8044,30 +8019,20 @@ int __fastcall INVENTORY_RemoveItem(D2UnitStrc* pItem)
     return 0;
 }
 
-void __cdecl sub_00405A50_Nop()
-{
-}
+void __cdecl sub_00405A50_Nop(); // 0x00405A50
 
-void __cdecl sub_00405A60_Nop()
-{
-}
+void __cdecl sub_00405A60_Nop(); // 0x00405A60
 
 // 0x0063A800
 void __cdecl ITEMS_Nop()
 {
 }
 
-void __cdecl sub_004DF920_Nop()
-{
-}
+void __cdecl sub_004DF920_Nop(); // 0x004DF920
 
-void __cdecl sub_004DF930_Nop()
-{
-}
+void __cdecl sub_004DF930_Nop(); // 0x004DF930
 
-void __cdecl OBJECTS_InitFunction70_Unused()
-{
-}
+void __cdecl OBJECTS_InitFunction70_Unused(); // 0x00587830
 
 // build: symbol ?GAME_GetUnitTypeOrInvalid@* 0x0044BE50
 inline int __fastcall GAME_GetUnitTypeOrInvalid(D2UnitStrc* pUnit)

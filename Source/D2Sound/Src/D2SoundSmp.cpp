@@ -336,27 +336,15 @@ static int __stdcall D2SOUNDSMP_CreateSoundBuffer(unsigned int nFlags, D2SoundSt
 
 static const unsigned char* __stdcall D2SOUNDSMP_FindRiffChunk(const unsigned char* pData, unsigned int* pnSize, unsigned int nChunkId, unsigned int* pnChunkSize); // 0x005166D0
 
-void __cdecl sub_0042B9D0_Nop()
-{
-}
+void __cdecl sub_0042B9D0_Nop(); // 0x0042B9D0
 
-void __cdecl sub_0043CBF0_Nop()
-{
-}
+void __cdecl sub_0043CBF0_Nop(); // 0x0043CBF0
 
 // build: symbol @ROSTER_GetEntryName@* 0x004795C0
-extern "C" const char* __fastcall ROSTER_GetEntryName(D2StoredUnitRecordStrc* pEntry)
-{
-    D2_ASSERT(pEntry, 372);
-    return pEntry->szName;
-}
+extern "C" const char* __fastcall ROSTER_GetEntryName(D2StoredUnitRecordStrc* pEntry); // 0x004795C0
 
 // build: symbol @ROSTER_SetCtrlState@* 0x004B8370
-extern "C" void __fastcall ROSTER_SetCtrlState(ROSTER_SetCtrlState* pCtrl, int nState)
-{
-    D2_ASSERT(pCtrl, 1310);
-    pCtrl->nState = nState;
-}
+extern "C" void __fastcall ROSTER_SetCtrlState(ROSTER_SetCtrlState* pCtrl, int nState); // 0x004B8370
 
 // build: symbol @UNITSND_GetLinkFirst@* 0x004CA990
 extern "C" void* __fastcall UNITSND_GetLinkFirst(D2OwnerStrc_004CA990* pOwner)
@@ -372,9 +360,7 @@ extern "C" void* __fastcall UNITSND_GetLinkFirst(D2OwnerStrc_004CA990* pOwner)
 }
 
 
-void __cdecl sub_00650EA0_Nop()
-{
-}
+void __cdecl sub_00650EA0_Nop(); // 0x00650EA0
 
 
 // 0x00515110

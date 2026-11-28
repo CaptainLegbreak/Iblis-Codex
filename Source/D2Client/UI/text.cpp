@@ -4005,11 +4005,7 @@ int TEXT_FindQuestIndex(int nKey)
 }
 
 // build: symbol ?SCMD_HandleQuestEvent@* 0x0045E540
-void __fastcall SCMD_HandleQuestEvent(const D2PacketRecord6Strc* pPacket)
-{
-    D2PacketRecord6Strc tPacket = *pPacket;
-    TEXT_HandleQuestEvent(1, &tPacket);
-}
+void __fastcall SCMD_HandleQuestEvent(const D2PacketRecord6Strc* pPacket); // 0x0045E540
 
 
 
@@ -4026,10 +4022,7 @@ void __fastcall SCMD_HandleQuestEvent(const D2PacketRecord6Strc* pPacket)
 
 
 // build: symbol ?EXCEPTIONS_ReleaseAllSymbols@* 0x0040D530
-int __cdecl EXCEPTIONS_ReleaseAllSymbols()
-{
-    return EXCEPTIONS_ReleaseSymbols(1);
-}
+int __cdecl EXCEPTIONS_ReleaseAllSymbols(); // 0x0040D530
 
 
 
@@ -4039,10 +4032,7 @@ int __cdecl EXCEPTIONS_ReleaseAllSymbols()
 
 
 
-int __fastcall AITHINK_BaalThroneCheckAiParamFlag(D2AiTickParamStrc* pAiTickParam, int nFlag)
-{
-    return pAiTickParam->pAiControl->dwAiParam[1] & nFlag;
-}
+int __fastcall AITHINK_BaalThroneCheckAiParamFlag(D2AiTickParamStrc* pAiTickParam, int nFlag); // 0x005EF1E0
 
 
 

@@ -2284,7 +2284,7 @@ void __fastcall sub_0053D960_SendPacket0x78(D2ClientStrc* pClient, D2GSPacketSrv
 }
 
 // build: symbol ?ERRORMANAGER_GetBitWidth@* 0x00409000
-int __fastcall ERRORMANAGER_GetBitWidth(unsigned int nValue)
+static int __fastcall ERRORMANAGER_GetBitWidth(unsigned int nValue)
 {
     if (!nValue)
     {

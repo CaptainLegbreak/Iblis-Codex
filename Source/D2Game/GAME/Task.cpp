@@ -674,7 +674,7 @@ static inline void TASK_CloseGame(int nGameHashKey, int nTaskNumber, D2TaskStrc*
     LeaveCriticalSection(&gTaskSlotsCriticalSection);
 }
 
-void __stdcall TASK_TASK_ProcessGame(int nTaskNumber, D2TaskStrc* ptTask)
+static void __stdcall TASK_TASK_ProcessGame(int nTaskNumber, D2TaskStrc* ptTask)
 {
     const int nGameHashKey = (int)ptTask->pTaskBalanceLink.pPrev;
     D2GameStrc* pGame = GAME_LockGame(nGameHashKey);

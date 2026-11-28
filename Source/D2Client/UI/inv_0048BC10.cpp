@@ -401,14 +401,7 @@ void __stdcall INV_StashClickMsg(SMSGHANDLER_PARAMS* pMsg); // 0x00489AC0
 static void INV_AppendBookCharges(Unicode* pText);
 
 // build: symbol ?INV_IsInPlayerInvRect@* 0x00483AB0
-int __fastcall INV_IsInPlayerInvRect(int nX, int nY)
-{
-    if (nX >= gtPlayerInvRect.nLeft && nX < gtPlayerInvRect.nRight && nY >= gtPlayerInvRect.nTop && nY <= gtPlayerInvRect.nBottom)
-    {
-        return 1;
-    }
-    return 0;
-}
+int __fastcall INV_IsInPlayerInvRect(int nX, int nY); // 0x00483AB0
 
 static int sub_00483AE0_IsInGrid7BCB18(int nX, int nY)
 {
@@ -469,39 +462,14 @@ struct D2InventoryStrc;
 
 struct D2UnitStrc;
 
-int __cdecl INV_GetPanelX()
-{
-    if (!GAME_IsExpansion())
-    {
-        return gnPanelOffsetX + 0x113;
-    }
-    return gnPanelOffsetX + 0x110;
-}
+int __cdecl INV_GetPanelX(); // 0x00486AE0
 
 // build: symbol ?INV_GetPanelY@* 0x00486B00
-int __cdecl INV_GetPanelY()
-{
-    if (!GAME_IsExpansion())
-    {
-        return gnScreenHeight + gnPanelOffsetY - 0x41;
-    }
-    return gnPanelOffsetY + gnScreenHeight - 0x40;
-}
+int __cdecl INV_GetPanelY(); // 0x00486B00
 
 static int INV_IsOverGoldButton(int nX, int nY); // 0x00486DA0
 
-int __fastcall INV_IsInNpcPanelRect(int nX, int nY)
-{
-    if (nX < gnScreenWidth - gnPanelOffsetX - 0x12E || nX > gnScreenWidth - gnPanelOffsetX - 0x10E)
-    {
-        return 0;
-    }
-    if (nY < gnScreenHeight + gnPanelOffsetY - 0x60 || nY > gnScreenHeight + gnPanelOffsetY - 0x40)
-    {
-        return 0;
-    }
-    return 1;
-}
+int __fastcall INV_IsInNpcPanelRect(int nX, int nY); // 0x00486E10
 
 void __stdcall INV_NpcPanelMouseMove(SMSGHANDLER_PARAMS* pMsg); // 0x00486EF0
 
@@ -598,36 +566,10 @@ static void __stdcall INV_DrawCursorPlacement(D2InventoryStrc* pInventory, D2Inv
     INV_DrawGridCells(pGrid, CLIENTS_GetUnitX(pOther), 3, nOtherWidth, nOtherHeight, CLIENTS_GetUnitY(pOther));
 }
 
-int __cdecl INV_ResetNpcButtons()
-{
-    gaNpcButtons[0].bActive = 0;
-    gaNpcButtons[1].bActive = 0;
-    gaNpcButtons[2].bActive = 0;
-    gaNpcButtons[3].bActive = 0;
-    gnInvPanelMode = 1;
-    D2InventoryStrc* pInventory = CUNIT_GetPlayerUnit()->pInventory;
-    CURSOR_SetCursorItemState(INVENTORY_GetCursorItem(pInventory));
-    return 1;
-}
+int __cdecl INV_ResetNpcButtons(); // 0x00487BE0
 
 // build: symbol ?INV_CanUseCursor@* 0x004888C0
-int __cdecl INV_CanUseCursor()
-{
-    if (gnInvPanelMode == 1 || gnInvPanelMode == 2 || gnInvPanelMode == 4 || gnInvPanelMode == 3)
-    {
-        D2InventoryStrc* pInventory = CUNIT_GetPlayerUnit()->pInventory;
-        if (INVENTORY_GetCursorItem(pInventory))
-        {
-            return 0;
-        }
-        const int nMode = CURSOR_GetCursorState();
-        if (nMode == 7 || nMode == 1 || nMode == 4)
-        {
-            return 1;
-        }
-    }
-    return 0;
-}
+int __cdecl INV_CanUseCursor(); // 0x004888C0
 
 void __cdecl INV_RestoreSelectedShopButton(); // 0x00488F10
 
