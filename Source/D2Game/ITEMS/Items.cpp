@@ -257,8 +257,6 @@ struct D2StaticPathStrc;
 
 struct D2ItemDataStrc;
 
-struct D2ActiveRoomStrcView;
-
 extern "C" char* __cdecl strcpy(char* pDst, const char* pSrc);
 
 int __stdcall ITEMS_CheckItemFlag(D2UnitStrc* pItem, unsigned int dwFlag, int nLine, const char* szFile); // 0x006280A0
@@ -276,12 +274,6 @@ extern unsigned int gnDropHealthPotionCodeCount; // 0x00731F5C
 extern int gdwDropManaPotionCodes[4]; // 0x00731F60
 
 extern unsigned int gnDropManaPotionCodeCount; // 0x00731F70
-
-struct D2ActiveRoomStrcView
-{
-    char unk0x00[0x6C];
-    D2SeedStrc pSeed;
-};
 
 #define D2_MAX(a, b) ((a) > (b) ? (a) : (b))
 
@@ -3260,7 +3252,7 @@ D2UnitStrc* __fastcall ITEMS_DropRandomItemAtCoordinates(D2GameStrc* pGame, D2Ac
     D2SeedStrc* pSeed;
     if (pRoom)
     {
-        pSeed = &((D2ActiveRoomStrcView*)pRoom)->pSeed;
+        pSeed = &pRoom->pSeed;
     }
     else
     {
