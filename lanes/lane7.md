@@ -11,8 +11,7 @@ Lane 7's part of COORDINATOR "LANES 7, 8 AND 9 RESTART FOR THE REST OF THE DAY":
 (none yet)
 
 ### Claimed
-
-(none yet)
+- Sat Nov 28 13:20 PST 2026: **lane7/names-d2game-a**: placeholder renames (names only) in Source/D2Game D2Game.h, DEBUG/Debug.cpp, GAME/Clients.cpp, Game.cpp, Task.cpp, ITEMS/ItemMode.cpp, Items.cpp, MONSTER/MonsterAI.cpp, MonsterMode.cpp, MonsterUnique.cpp, OBJECTS/ObjMode.cpp, objrgn.cpp, PLAYER/PlrSave.cpp, Quests/QUESTS.CPP, a1q4, a3q1, a3q5, a3q6, a4q1, a4q2, a4q3, a5q1, a5q4, a5q5, UNIT/SUNITNPC.CPP, SUnit.cpp, SUnitDmg.cpp; names.csv, build/functions.json, units.json, and six D2ServerCallback slot names in build/data_plan.json. One-word renames only; nobody else's claimed lines.
 
 ### Status
 
