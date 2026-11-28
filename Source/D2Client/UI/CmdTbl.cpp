@@ -33,8 +33,6 @@ struct D2MsgHandlerEntryStrc;
 
 typedef void (__cdecl* HOTKEYCOMMANDFN)();
 
-typedef void (__stdcall* SMSGHANDLER)(SMSGHANDLER_PARAMS* pMsg);
-
 
 
 

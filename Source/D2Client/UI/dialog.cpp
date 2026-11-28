@@ -62,8 +62,6 @@ int __fastcall MINIPANEL_IsInMiniPanelRect(int nX, int nY); // 0x0047F190
 
 int __fastcall sub_004B9A00(int nSoundId, int nArg1, int nArg2, int nArg3, int nArg4); // 0x004B9A00
 
-typedef void (__stdcall* MSGHANDLERFN)(SMSGHANDLER_PARAMS* pMsg);
-
 struct Message
 {
     char pad00[10];

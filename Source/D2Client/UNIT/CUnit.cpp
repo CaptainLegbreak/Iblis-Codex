@@ -362,8 +362,6 @@ int __fastcall sub_M210_EmitTest(D2UnitStrc* pPlayer, D2UnitStrc* pUnit);
 int __fastcall sub_M210_EmitUse(D2UnitStrc* pUnit);
 
 
-typedef int (__stdcall* D2FarProcFn)();
-
 
 
 
