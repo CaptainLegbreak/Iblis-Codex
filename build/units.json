@@ -399,6 +399,11 @@
      "name": "?sub_00408080_Empty@@YAXXZ"
     },
     {
+     "va": "0x00408090",
+     "length": 4,
+     "name": "_sub_00408090"
+    },
+    {
      "va": "0x004080A0",
      "length": 3,
      "name": "sub_004080A0"
@@ -3598,30 +3603,6 @@
      "length": 322,
      "name": "?LAUNCHER_DeleteCharacterFiles@@YIXPBD0@Z"
     }
-   ]
-  },
-  {
-   "file": "Source/Fog/Unknown_00408090.cpp",
-   "rank": 0,
-   "functions": [
-    {
-     "va": "0x00408090",
-     "length": 4,
-     "name": "_sub_00408090"
-    }
-   ],
-   "flags": [
-    "/nologo",
-    "/c",
-    "/TP",
-    "/Zl",
-    "/Z7",
-    "/Gy",
-    "/MT",
-    "/O2",
-    "/Oy",
-    "/Ob2",
-    "/Gd"
    ]
   },
   {

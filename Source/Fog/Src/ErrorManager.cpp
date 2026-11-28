@@ -4172,6 +4172,16 @@ int __cdecl FOG_IsHandlingError()
     return gbWritingCrashReport;
 }
 
+// 0x00408090
+__declspec(naked) const char* __cdecl sub_00408090()
+{
+    __asm
+    {
+        mov eax, [esp]
+        ret
+    }
+}
+
 // 0x004080A0
 void __stdcall sub_004080A0(int nUnused1, int nUnused2)
 {
