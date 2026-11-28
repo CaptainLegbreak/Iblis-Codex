@@ -254,6 +254,7 @@ def main():
     pairs = {}                               # old -> (new, address, refs)
     statics = set()                          # old names whose definition is a static member: declarations go
     refs_of = collections.Counter()
+    refs_u = collections.Counter()
     for x in items:
         cat = x["category"]
         if cat not in ("different_identifier", "placeholder", "renamed_definition"):
@@ -283,6 +284,7 @@ def main():
         if old in pairs and pairs[old][0] != new:
             left["two definitions' names for one old name"].append(row); continue
         pairs[old] = (new, va, x["defining_file"], x["definition"]); refs_of[old] += x["refs"]
+        refs_u[(old, x["unit"])] += x["refs"]
 
     # which files each pair touches
     tok = {o: re.compile(r"\b%s\b" % re.escape(o)) for o in pairs}
@@ -363,11 +365,23 @@ def main():
                     break
         return "\n".join(lines)
 
+    # work items: a name declared only in .cpp files is renamed file by file, (old, file); a header's name goes
+    # with every file that uses it, (old, None)
+    work = []
+    for o in pairs:
+        if o in in_header:
+            work.append((o, None))
+        else:
+            work.extend((o, f) for f in sorted(touch[o]))
+
+    def files_of(it):
+        return touch[it[0]] if it[1] is None else {it[1]}
+
     def apply(selected):
         by_file = collections.defaultdict(dict)
-        for o in selected:
-            for f in touch[o]:
-                by_file[f][o] = pairs[o][0]
+        for it in selected:
+            for f in files_of(it):
+                by_file[f][it[0]] = pairs[it[0]][0]
         changed = []
         for f in files:
             if f in by_file:
@@ -392,47 +406,50 @@ def main():
         return changed
 
     if "--apply-only" in a:
-        print("applied to", ", ".join(apply(set(pairs)))); return 0
-    keep = set()
+        print("applied to", ", ".join(apply(set(work)))); return 0
 
-    # every pair is tried with the ones already kept; a set that changes a unit is halved, so one bad pair costs
-    # only itself. Pairs are ordered by the files they touch, so a half stays within a few units.
     def includers(hs):
         b = {os.path.basename(h) for h in hs}
         return sorted(u for u in units if includes_of(orig[u] if u in orig else read(u)) & b)
 
+    # every set is tried with the items already kept; a set that changes a unit is halved, so one bad item costs
+    # only itself. Items are ordered by file, so a half stays within a few units.
     def trial(sel):
-        ch = apply(keep | sel)
-        hs = [f for f in ch if f.lower().endswith((".h", ".hpp", ".inl"))]
+        ch = apply(sel)
         mine = set()
-        for o in sel:
-            mine |= touch[o]
-        us = sorted((set(f for f in ch if f in units) & mine) | set(includers([h for h in hs if h in mine])))
+        for it in sel:
+            mine |= files_of(it)
+        hs = [f for f in ch if f.lower().endswith((".h", ".hpp", ".inl")) and f in mine]
+        us = sorted((set(f for f in ch if f in units) & mine) | set(includers(hs)))
         return build(us, jobs)
 
-    stack = [sorted(pairs, key=lambda o: (sorted(touch[o])[:1], -refs_of[o]))]
-    hkeep = set()
+    stack = [sorted(work, key=lambda it: (sorted(files_of(it))[:1], it[0]))]
+    keep = set()
     while stack:
         s = stack.pop()
         if not s:
             continue
-        b = trial(hkeep | set(s))
+        b = trial(keep | set(s))
         if not b:
-            hkeep |= set(s); continue
+            keep |= set(s); continue
         if len(s) == 1:
             nc = namecount_reading(sorted(b))
             for u in b:
-                put_back.setdefault(u, []).append("%s: %s%s" % (s[0], why_bad(u), ("; " + nc[u]) if nc.get(u) else ""))
+                put_back.setdefault(u, []).append("%s: %s%s" % (s[0][0], why_bad(u), ("; " + nc[u]) if nc.get(u) else ""))
             continue
         k = len(s) // 2
         stack.append(s[k:]); stack.append(s[:k])
-    keep |= hkeep
     apply(keep)
-    for o in set(pairs) - keep:
-        left["put back: a unit it touches changes"].append((refs_of[o], "", o, pairs[o][0]))
-    write_report(report, mod, {o: pairs[o] for o in keep}, refs_of, put_back, left, touch)
-    print("%s: renamed %d pairs (%d refs); put back %d units; report %s" % (
-        mod, len(keep), sum(refs_of[o] for o in keep), len(put_back), rel(report)))
+    done = collections.Counter()
+    for o, f in keep:
+        done[o] += sum(r for (oo, u), r in refs_u.items() if oo == o and (f is None or u == f))
+    for o in pairs:
+        if not any(it[0] == o for it in keep):
+            left["put back: every unit it touches changes"].append((refs_of[o], "", o, pairs[o][0]))
+    kept_pairs = {o: pairs[o] for o in done}
+    write_report(report, mod, kept_pairs, done, put_back, left, touch)
+    print("%s: renamed %d names in %d files (%d refs); %d units kept an old name; report %s" % (
+        mod, len(kept_pairs), len(set(f for it in keep for f in files_of(it))), sum(done.values()), len(put_back), rel(report)))
     return 0
 
 

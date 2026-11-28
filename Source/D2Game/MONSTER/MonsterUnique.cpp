@@ -145,7 +145,7 @@ typedef void(__fastcall* CurseCallbackFunc)(D2GameStrc* pGame, D2UnitStrc* pUnit
 void __fastcall SKILLS_ApplyCurseAroundTarget(D2GameStrc* pGame, int nFlags, D2UnitStrc* pUnit, int nSkillLevel, int nRange, CurseCallbackFunc pfCurse); // 0x0056DBC0
 
 
-void __stdcall STATLIST_SetStat(D2StatListStrc* pStatList, int nStatId, int nValue, int nLayer); // 0x00627150
+void __stdcall STATLIST_SetStatIfListIsValid(D2StatListStrc* pStatList, int nStatId, int nValue, int nLayer); // 0x00627150
 
 struct D2ActiveRoomStrc;
 
@@ -1645,8 +1645,8 @@ static void __stdcall MONSTERUNIQUE_ApplyElementalDamageStats(D2UnitStrc* pUnit,
     if (pUnit && pUnit->dwUnitType == UNIT_MONSTER)
     {
         pStatList = STATLIST_GetStatListFromUnitAndFlag(pUnit, 1);
-        STATLIST_SetStat(pStatList, nMinDamageStatId, nMinDamage, 0);
-        STATLIST_SetStat(pStatList, nMaxDamageStatId, nMaxDamage, 0);
+        STATLIST_SetStatIfListIsValid(pStatList, nMinDamageStatId, nMinDamage, 0);
+        STATLIST_SetStatIfListIsValid(pStatList, nMaxDamageStatId, nMaxDamage, 0);
     }
     else
     {
@@ -1659,7 +1659,7 @@ static void __stdcall MONSTERUNIQUE_ApplyElementalDamageStats(D2UnitStrc* pUnit,
 
     const int nLength = STATLIST_UnitGetStatValue(pUnit, nLengthStatId, 0) + 40;
     if (pUnit && pUnit->dwUnitType == UNIT_MONSTER)
-        STATLIST_SetStat(pStatList, nLengthStatId, nLength, 0);
+        STATLIST_SetStatIfListIsValid(pStatList, nLengthStatId, nLength, 0);
     else
         STATLIST_SetUnitStat(pUnit, nLengthStatId, nLength, 0);
 }
@@ -2131,8 +2131,8 @@ void __fastcall MONSTERUNIQUE_AddSecondaryDamage(D2GameStrc* pGame, D2UnitStrc* 
         }
 
         D2StatListStrc* pStatList = STATLIST_GetStatListFromUnitAndFlag(pUnit, 1);
-        STATLIST_SetStat(pStatList, STAT_MINDAMAGE, nMinDamage, 0);
-        STATLIST_SetStat(pStatList, STAT_MAXDAMAGE, nMaxDamage, 0);
+        STATLIST_SetStatIfListIsValid(pStatList, STAT_MINDAMAGE, nMinDamage, 0);
+        STATLIST_SetStatIfListIsValid(pStatList, STAT_MAXDAMAGE, nMaxDamage, 0);
     }
 }
 

@@ -166,7 +166,7 @@ struct D2UnkPlrModeStrc2
     int nLeftSkillOwnerGUID;
 };
 
-unsigned char __stdcall ITEMS_GetInvPage(D2UnitStrc* pItem); // 0x00628250
+char __stdcall ITEMS_GetInventoryPage(D2UnitStrc* pItem); // 0x00628250
 
 
 unsigned int __stdcall ITEMS_CheckIfStackable(D2UnitStrc* pItem); // 0x006289F0
@@ -1226,7 +1226,7 @@ static void __stdcall PLRMODE_RestoreWeapon(D2GameStrc* pGame, unsigned char nBo
 
     D2UnitStrc* pWeaponItem = SUNIT_GetServerUnit(pGame, 0x04, nWeaponGUID);
     D2InventoryStrc* pInventory = pPlayer->pInventory;
-    if (pWeaponItem && pInventory && !ITEMS_GetInvPage(pWeaponItem) && INVENTORY_CompareWithItemsParentInventory(pInventory, pWeaponItem) && ITEMMODE_FindFreeBodyLocation(pPlayer, pWeaponItem, &nNewBodyLoc, 0))
+    if (pWeaponItem && pInventory && !ITEMS_GetInventoryPage(pWeaponItem) && INVENTORY_CompareWithItemsParentInventory(pInventory, pWeaponItem) && ITEMMODE_FindFreeBodyLocation(pPlayer, pWeaponItem, &nNewBodyLoc, 0))
     {
         nBodyLoc = nNewBodyLoc;
         D2_ASSERT(!INVENTORY_GetItemFromBodyLoc(pInventory, nNewBodyLoc), 0x4EA);

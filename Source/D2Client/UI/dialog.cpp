@@ -60,7 +60,7 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(); // 0x00
 int __fastcall MINIPANEL_IsInMiniPanelRect(int nX, int nY); // 0x0047F190
 
 
-int __fastcall sub_004B9A00(int nSoundId, int nArg1, int nArg2, int nArg3, int nArg4); // 0x004B9A00
+int __fastcall SOUNDINST_PlaySound(int nSoundId, D2UnitStrc* pUnit, int nDelay, int nArg3, int nArg4); // 0x004B9A00
 
 struct Message
 {
@@ -132,7 +132,7 @@ void __stdcall ROSTERPETS_HandleDialogEscape(SMSGHANDLER_PARAMS* pMsg);         
 struct D2RectStrc;
 
 
-void __fastcall sub_00451E10_RegisterHandlerTable(void* hWnd, D2MsgHandlerEntryStrc* pTable, int nCount); // 0x00451E10
+void __fastcall AUTOMAP_UnregisterHandlerTable(void* hWnd, D2MsgHandlerEntryStrc* pTable, unsigned int nCount); // 0x00451E10
 
 void __fastcall SELECT_SetSelectionRect(D2RectStrc* pRect); // 0x00467430
 
@@ -180,7 +180,7 @@ void __stdcall DIALOG_LButtonUpMsg(SMSGHANDLER_PARAMS* pMsg);
 
 void __stdcall DIALOG_LButtonDownMsg(SMSGHANDLER_PARAMS* pMsg);
 
-int __stdcall sub_004F6480(D2GfxDataStrc* pContext, int nX, int nY, int nGamma, int nDrawMode, int nPalette); // 0x004F6480
+void __stdcall TEXTURE_CelDraw(D2GfxDataStrc* pData, int nXPos, int nYPos, unsigned int dwGamma, int eDrawMode, unsigned char* pPalette); // 0x004F6480
 
 void __fastcall AUTOMAP_DrawFramedBox(int nX, int nY, int nWidth, int nHeight, int nArg5, int nArg6); // 0x0046EFD0
 
@@ -214,7 +214,6 @@ struct Obj004B8580 {
 
 int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
 
-Unicode* __fastcall sub_00526790(Unicode* pDest, const Unicode* pSource, int nCount); // 0x00526790
 
 
 struct ROSTER_SetCtrlState
@@ -281,7 +280,7 @@ static int __stdcall DIALOG_UpdateHoverItem(SMSGHANDLER_PARAMS* pMsg, D2ClientDi
     pDialog->nPressedItem = nItem;
     if (nItem == nOld || nItem == -1)
         return 0;
-    sub_004B9A00(1, 0, 0, 0, 0);
+    SOUNDINST_PlaySound(1, 0, 0, 0, 0);
     return 1;
 }
 
@@ -681,8 +680,8 @@ void __cdecl DIALOG_FreeDialogs()
 {
     if (gbDialogHandlersRegistered)
     {
-        sub_00451E10_RegisterHandlerTable(WINDOW_GetWindow(), gaDialogHandlers, 0xE);
-        sub_00451E10_RegisterHandlerTable(WINDOW_GetWindow(), gaDialogWheelHandlers, 1);
+        AUTOMAP_UnregisterHandlerTable(WINDOW_GetWindow(), gaDialogHandlers, 0xE);
+        AUTOMAP_UnregisterHandlerTable(WINDOW_GetWindow(), gaDialogWheelHandlers, 1);
         gnDialogHandlerRegCount -= 1;
     }
 
@@ -871,8 +870,8 @@ void __fastcall DIALOG_DestroyDialog(void* pRes)
     if (gnDialogCount == 0)
     {
         UI_TogglePanelHandlers(1);
-        sub_00451E10_RegisterHandlerTable(WINDOW_GetWindow(), gaDialogHandlers, 0xE);
-        sub_00451E10_RegisterHandlerTable(WINDOW_GetWindow(), gaDialogWheelHandlers, 1);
+        AUTOMAP_UnregisterHandlerTable(WINDOW_GetWindow(), gaDialogHandlers, 0xE);
+        AUTOMAP_UnregisterHandlerTable(WINDOW_GetWindow(), gaDialogWheelHandlers, 1);
         CUNIT_SetDialogState(1);
         SELECT_SetSelectionRect(0);
         gbDialogHandlersRegistered = 0;
@@ -924,7 +923,7 @@ void __fastcall DIALOG_DrawDialog(D2ClientDialogStrc* pDialog)
         {
             tContext.pCelFile = pDialog->pCelFile;
             tContext.nFrame = 0;
-            sub_004F6480(&tContext, pDialog->nX, pDialog->nY + pDialog->nHeight, -1, 5, 0);
+            TEXTURE_CelDraw(&tContext, pDialog->nX, pDialog->nY + pDialog->nHeight, -1, 5, 0);
         }
     }
     else
@@ -969,8 +968,8 @@ void __fastcall DIALOG_DrawDialog(D2ClientDialogStrc* pDialog)
             {
                 tContext.pCelFile = UI_GetFocusCel();
                 tContext.nFrame = gnSelectionFrame % 7;
-                sub_004F6480(&tContext, nLineX - 24, nLineY + 4, -1, 5, 0);
-                sub_004F6480(&tContext, pLine->nWidth + nLineX + 2, nLineY + 4, -1, 5, 0);
+                TEXTURE_CelDraw(&tContext, nLineX - 24, nLineY + 4, -1, 5, 0);
+                TEXTURE_CelDraw(&tContext, pLine->nWidth + nLineX + 2, nLineY + 4, -1, 5, 0);
                 ++gnSelectionFrame;
             }
         }
@@ -1130,7 +1129,7 @@ void __fastcall DIALOG_AddTextLine(D2ClientDialogStrc* pDialog, const Unicode* w
     int nLen = UNICODE_StrLen(wszText) + 1;
     if (nLen > 0x77)
         nLen = 0x77;
-    sub_00526790(pDialog->pLines[nIndex].wszText, wszText, nLen);
+    Unicode::strncpy(pDialog->pLines[nIndex].wszText, wszText, nLen);
     pDialog->pLines[nIndex].wszText[nLen].wChar = 0;
     if (bEnabled)
         pDialog->nEnabled += 1;
