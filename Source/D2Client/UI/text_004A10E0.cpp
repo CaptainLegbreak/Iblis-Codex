@@ -38,8 +38,8 @@ static void TEXT_FreeTextLines(D2SplittedTextStrc* pLine)
     while (pLine)
     {
         D2SplittedTextStrc* pNext = pLine->pNextLine;
-        FOG_Free(pLine->wszLine, gszTextSourceFile, 0x60F, 0);
-        FOG_Free(pLine, gszTextSourceFile, 0x610, 0);
+        FOG_Free(pLine->wszLine, ".\\UI\\text.cpp", 0x60F, 0);
+        FOG_Free(pLine, ".\\UI\\text.cpp", 0x610, 0);
         pLine = pNext;
     }
 }
@@ -50,7 +50,7 @@ __forceinline void __stdcall TEXT_FreeTextBox(D2TextBoxStrc* pBox)
     if (pBox)
     {
         TEXT_FreeTextLines(pBox->pFirst);
-        FOG_Free(pBox, gszTextSourceFile, 0x68E, 0);
+        FOG_Free(pBox, ".\\UI\\text.cpp", 0x68E, 0);
     }
 }
 

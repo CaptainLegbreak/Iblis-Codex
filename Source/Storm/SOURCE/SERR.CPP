@@ -267,7 +267,7 @@ static int __stdcall FormatTypeName(const char* szName, char* szOut, unsigned in
         *p = 0;
     SStrPack(szOut, " (", nSize);
     SStrPack(szOut, szName, nSize);
-    SStrPack(szOut, gszCloseParen_006CF324, nSize);
+    SStrPack(szOut, ")", nSize);
     return 1;
 }
 

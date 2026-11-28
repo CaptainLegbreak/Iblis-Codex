@@ -193,7 +193,7 @@ inline void* operator new(unsigned int, void* pMemory) throw() { return pMemory;
 inline void CMDDEF::operator delete(void* pMemory)
 {
     if (pMemory)
-        SMemFree(pMemory, gszDelete, -1, 0);
+        SMemFree(pMemory, "delete", -1, 0);
 }
 
 static inline CMDDEF* OPTION_Next(CMDDEF* pLink)
@@ -300,8 +300,8 @@ static void __stdcall ConvertString(CMDDEF* pOption, const char* szString, int* 
 {
     *pLength = SStrLen(szString);
     if (pOption->szValue)
-        SMemFree(pOption->szValue, gszSCmdFile_006FCC30, 0x8B, 0);
-    pOption->szValue = (char*)SMemAlloc(SStrLen(szString) + 1, gszSCmdFile_006FCC30, 0x8C, 0);
+        SMemFree(pOption->szValue, ".\\SOURCE\\SCMD.CPP", 0x8B, 0);
+    pOption->szValue = (char*)SMemAlloc(SStrLen(szString) + 1, ".\\SOURCE\\SCMD.CPP", 0x8C, 0);
     SStrCopy(pOption->szValue, szString, 0x7FFFFFFF);
     if (pOption->pTarget)
         SStrCopy((char*)pOption->pTarget, szString, pOption->nTargetSize);
@@ -361,14 +361,14 @@ static int __stdcall ProcessFile(const char* file, OptionContextStrc* arg1, CMDD
         return 0;
     }
     unsigned int size = GetFileSize(handle, 0);
-    char* buffer = (char*)SMemAlloc(size + 1, gszSCmdFile_006FCC30, 339, 0);
+    char* buffer = (char*)SMemAlloc(size + 1, ".\\SOURCE\\SCMD.CPP", 339, 0);
     unsigned int read;
     ReadFile(handle, buffer, size, &read, 0);
     CloseHandle(handle);
     buffer[read] = 0;
     const char* cursor = buffer;
     int result = ProcessCommandLine(&cursor, arg1, arg2, arg3, callback);
-    SMemFree(buffer, gszSCmdFile_006FCC30, 356, 0);
+    SMemFree(buffer, ".\\SOURCE\\SCMD.CPP", 356, 0);
     return result;
 }
 
@@ -552,8 +552,8 @@ static int __stdcall PerformConversion(const char* szString, int* pLength, CMDDE
                 if ((pOther->dwFlags & 0x30000) == 0x20000)
                 {
                     if (pOther->szValue)
-                        SMemFree(pOther->szValue, gszSCmdFile_006FCC30, 0x120, 0);
-                    pOther->szValue = (char*)SMemAlloc(SStrLen(pOption->szValue) + 1, gszSCmdFile_006FCC30, 0x121, 0);
+                        SMemFree(pOther->szValue, ".\\SOURCE\\SCMD.CPP", 0x120, 0);
+                    pOther->szValue = (char*)SMemAlloc(SStrLen(pOption->szValue) + 1, ".\\SOURCE\\SCMD.CPP", 0x121, 0);
                     SStrCopy(pOther->szValue, pOption->szValue, 0x7FFFFFFF);
                 }
                 else

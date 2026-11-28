@@ -908,7 +908,7 @@ void __stdcall DATATBLS_WriteBinFile(char* szFileName, void* pWriteBuffer, unsig
 {
     char szFilePath[260];
     wsprintfA(szFilePath, gszPathFormat, gszExcelDirectory, szFileName);
-    _iobuf* pFile = fopen(szFilePath, gszFileModeWb);
+    _iobuf* pFile = fopen(szFilePath, "wb");
     if (pFile)
     {
         fwrite(&nRecordCount, sizeof(nRecordCount), 1, pFile);
@@ -1029,8 +1029,8 @@ void __fastcall DATATBLS_InitUnicodeClassNamesInCharStatsTxt(void* pTable, int n
     Unicode wszOpen[16] = {};
     Unicode wszClose[16] = {};
 
-    sub_00526320_ToUnicode(wszOpen, gszOpenBracket, 16);
-    sub_00526320_ToUnicode(wszClose, gszCloseBracket, 16);
+    sub_00526320_ToUnicode(wszOpen, "<", 16);
+    sub_00526320_ToUnicode(wszClose, ">", 16);
 
     for (int i = 0; i < nRecordCount; ++i)
     {
@@ -1060,7 +1060,7 @@ static void DATATBLS_LoadSomeTxts(void* hArchive)
 
     D2BinFieldStrc pCompCodeTbl[] =
     {
-        { gszTxtField_code, 10, 0, 0, &sgtDataTables.pCompCodeLinker },
+        { "code", 10, 0, 0, &sgtDataTables.pCompCodeLinker },
         { gszTxtField_end, 0, 0, 0, 0 },
     };
     sgtDataTables.pCompCodeLinker = FOG_AllocLinker(".\\DATATBLS\\DataTbls.cpp", 115);
@@ -1070,7 +1070,7 @@ static void DATATBLS_LoadSomeTxts(void* hArchive)
     {
         D2BinFieldStrc pPlayerClassTbl[] =
         {
-            { gszTxtField_code, 10, 0, 0, &sgtDataTables.pPlayerClassLinker },
+            { "code", 10, 0, 0, &sgtDataTables.pPlayerClassLinker },
             { gszTxtField_end, 0, 0, 0, 0 },
         };
         sgtDataTables.pPlayerClassLinker = FOG_AllocLinker(".\\DATATBLS\\DataTbls.cpp", 132);
@@ -1078,7 +1078,7 @@ static void DATATBLS_LoadSomeTxts(void* hArchive)
 
         D2BinFieldStrc pBodyLocsTbl[] =
         {
-            { gszTxtField_code, 10, 0, 0, &sgtDataTables.pBodyLocsLinker },
+            { "code", 10, 0, 0, &sgtDataTables.pBodyLocsLinker },
             { gszTxtField_end, 0, 0, 0, 0 },
         };
         sgtDataTables.pBodyLocsLinker = FOG_AllocLinker(".\\DATATBLS\\DataTbls.cpp", 144);
@@ -1086,7 +1086,7 @@ static void DATATBLS_LoadSomeTxts(void* hArchive)
 
         D2BinFieldStrc pStorePageTbl[] =
         {
-            { gszTxtField_code, 10, 0, 0, &sgtDataTables.pStorePageLinker },
+            { "code", 10, 0, 0, &sgtDataTables.pStorePageLinker },
             { gszTxtField_end, 0, 0, 0, 0 },
         };
         sgtDataTables.pStorePageLinker = FOG_AllocLinker(".\\DATATBLS\\DataTbls.cpp", 156);
@@ -1094,7 +1094,7 @@ static void DATATBLS_LoadSomeTxts(void* hArchive)
 
         D2BinFieldStrc pElemTypesTbl[] =
         {
-            { gszTxtField_code, 10, 0, 0, &sgtDataTables.pElemTypesLinker },
+            { "code", 10, 0, 0, &sgtDataTables.pElemTypesLinker },
             { gszTxtField_end, 0, 0, 0, 0 },
         };
         sgtDataTables.pElemTypesLinker = FOG_AllocLinker(".\\DATATBLS\\DataTbls.cpp", 168);
@@ -1102,15 +1102,15 @@ static void DATATBLS_LoadSomeTxts(void* hArchive)
 
         D2BinFieldStrc pHitClassTbl[] =
         {
-            { gszTxtField_code, 10, 0, 0, &sgtDataTables.pHitClassLinker },
+            { "code", 10, 0, 0, &sgtDataTables.pHitClassLinker },
             { gszTxtField_end, 0, 0, 0, 0 },
         };
         sgtDataTables.pHitClassLinker = FOG_AllocLinker(".\\DATATBLS\\DataTbls.cpp", 184);
-        sgtDataTables.pHitClassTxt = DATATBLS_CompileTxt(hArchive, gszHitclassTxtName, pHitClassTbl, &nRecordCount, 4);
+        sgtDataTables.pHitClassTxt = DATATBLS_CompileTxt(hArchive, "hitclass", pHitClassTbl, &nRecordCount, 4);
 
         D2BinFieldStrc pColorsTbl[] =
         {
-            { gszTxtField_code, 10, 0, 0, &sgtDataTables.pColorsLinker },
+            { "code", 10, 0, 0, &sgtDataTables.pColorsLinker },
             { gszTxtField_end, 0, 0, 0, 0 },
         };
         sgtDataTables.pColorsLinker = FOG_AllocLinker(".\\DATATBLS\\DataTbls.cpp", 196);
@@ -1118,7 +1118,7 @@ static void DATATBLS_LoadSomeTxts(void* hArchive)
 
         D2BinFieldStrc pHireDescTbl[] =
         {
-            { gszTxtField_code, 10, 0, 0, &sgtDataTables.pHireDescLinker },
+            { "code", 10, 0, 0, &sgtDataTables.pHireDescLinker },
             { gszTxtField_end, 0, 0, 0, 0 },
         };
         sgtDataTables.pHireDescLinker = FOG_AllocLinker(".\\DATATBLS\\DataTbls.cpp", 208);
@@ -1126,7 +1126,7 @@ static void DATATBLS_LoadSomeTxts(void* hArchive)
 
         D2BinFieldStrc pMonModeTbl[] =
         {
-            { gszTxtField_code, 10, 0, 0, &sgtDataTables.pMonModeLinker },
+            { "code", 10, 0, 0, &sgtDataTables.pMonModeLinker },
             { gszTxtField_end, 0, 0, 0, 0 },
         };
         sgtDataTables.pMonModeLinker = FOG_AllocLinker(".\\DATATBLS\\DataTbls.cpp", 220);
@@ -1134,7 +1134,7 @@ static void DATATBLS_LoadSomeTxts(void* hArchive)
 
         D2BinFieldStrc pPlrModeTbl[] =
         {
-            { gszTxtField_code, 10, 0, 0, &sgtDataTables.pPlrModeLinker },
+            { "code", 10, 0, 0, &sgtDataTables.pPlrModeLinker },
             { gszTxtField_end, 0, 0, 0, 0 },
         };
         sgtDataTables.pPlrModeLinker = FOG_AllocLinker(".\\DATATBLS\\DataTbls.cpp", 232);
@@ -1150,7 +1150,7 @@ static void DATATBLS_LoadSomeTxts(void* hArchive)
 
         D2BinFieldStrc pMonPlaceTbl[] =
         {
-            { gszTxtField_code, 17, 0, 0, &sgtDataTables.pMonPlaceLinker },
+            { "code", 17, 0, 0, &sgtDataTables.pMonPlaceLinker },
             { gszTxtField_end, 0, 0, 0, 0 },
         };
         sgtDataTables.pMonPlaceLinker = FOG_AllocLinker(".\\DATATBLS\\DataTbls.cpp", 256);
@@ -1158,7 +1158,7 @@ static void DATATBLS_LoadSomeTxts(void* hArchive)
 
         D2BinFieldStrc pSkillCalcTbl[] =
         {
-            { gszTxtField_code, 10, 0, 0, &sgtDataTables.pSkillCalcLinker },
+            { "code", 10, 0, 0, &sgtDataTables.pSkillCalcLinker },
             { gszTxtField_end, 0, 0, 0, 0 },
         };
         sgtDataTables.pSkillCalcLinker = FOG_AllocLinker(".\\DATATBLS\\DataTbls.cpp", 268);
@@ -1166,7 +1166,7 @@ static void DATATBLS_LoadSomeTxts(void* hArchive)
 
         D2BinFieldStrc pMissileCalcTbl[] =
         {
-            { gszTxtField_code, 10, 0, 0, &sgtDataTables.pMissileCalcLinker },
+            { "code", 10, 0, 0, &sgtDataTables.pMissileCalcLinker },
             { gszTxtField_end, 0, 0, 0, 0 },
         };
         sgtDataTables.pMissileCalcLinker = FOG_AllocLinker(".\\DATATBLS\\DataTbls.cpp", 280);
@@ -1332,13 +1332,13 @@ void __stdcall DATATBLS_LoadExperienceTxt(void* hArchive)
 {
     D2BinFieldStrc pTbl[] =
     {
-        { gszTxtField_Amazon, 2, 0, 0, 0 },
-        { gszTxtField_Sorceress, 2, 0, 4, 0 },
-        { gszTxtField_Necromancer, 2, 0, 8, 0 },
-        { gszTxtField_Paladin, 2, 0, 12, 0 },
-        { gszTxtField_Barbarian, 2, 0, 16, 0 },
-        { gszTxtField_Druid, 2, 0, 20, 0 },
-        { gszTxtField_Assassin, 2, 0, 24, 0 },
+        { "Amazon", 2, 0, 0, 0 },
+        { "Sorceress", 2, 0, 4, 0 },
+        { "Necromancer", 2, 0, 8, 0 },
+        { "Paladin", 2, 0, 12, 0 },
+        { "Barbarian", 2, 0, 16, 0 },
+        { "Druid", 2, 0, 20, 0 },
+        { "Assassin", 2, 0, 24, 0 },
         { "ExpRatio", 2, 0, 28, 0 },
         { gszTxtField_end, 0, 0, 0, 0 },
     };
@@ -1366,7 +1366,7 @@ void __fastcall DATATBLS_GetBinFileHandle(void* hArchive, const char* szFile, ch
     if (gbCompileTxt && *ppFileHandle)
     {
         wsprintfA(szFilePath, "%s\\%s.bin", gszExcelDirectory, szFile);
-        _iobuf* pFile = fopen(szFilePath, gszFileModeWb);
+        _iobuf* pFile = fopen(szFilePath, "wb");
         if (pFile)
         {
             fwrite(*ppFileHandle, *pSize, 1, pFile);
@@ -1374,7 +1374,7 @@ void __fastcall DATATBLS_GetBinFileHandle(void* hArchive, const char* szFile, ch
         }
         FOG_FreePool(0, *ppFileHandle, ".\\DATATBLS\\DataTbls.cpp", 0x275, 0);
     }
-    *ppFileHandle = (char*)DATATBLS_ReadExcelFile(hArchive, szFile, gszBinExtension, &nSize, ".\\DATATBLS\\DataTbls.cpp", 0x27A);
+    *ppFileHandle = (char*)DATATBLS_ReadExcelFile(hArchive, szFile, ".bin", &nSize, ".\\DATATBLS\\DataTbls.cpp", 0x27A);
     *pSizeEx = nSize;
     *pSize = nSize;
 }
@@ -2004,7 +2004,7 @@ void __fastcall DATATBLS_LoadStatesTxt(void* hArchive)
         { "rcred", TXTFIELD_BIT, 27, 16, 0 },
         { "rlred", TXTFIELD_BIT, 28, 16, 0 },
         { "rpred", TXTFIELD_BIT, 29, 16, 0 },
-        { gszTxtField_exp, TXTFIELD_BIT, 30, 16, 0 },
+        { "exp", TXTFIELD_BIT, 30, 16, 0 },
         { "shatter", TXTFIELD_BIT, 31, 16, 0 },
         { "life", TXTFIELD_BIT, 32, 16, 0 },
         { "udead", TXTFIELD_BIT, 33, 16, 0 },
