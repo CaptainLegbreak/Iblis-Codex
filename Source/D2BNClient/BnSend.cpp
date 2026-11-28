@@ -2292,12 +2292,6 @@ static void __stdcall BNSEND_EncodeChar(char* pChar, unsigned int* pBits, int nF
     }
 }
 
-extern "C" void __stdcall sub_K08_EmitEncodeChar(char* pText, unsigned int* pBits, int nFlag)
-{
-    BNSEND_EncodeChar(pText, pBits, nFlag);
-    BNSEND_EncodeChar(pText + 1, pBits, nFlag);
-}
-
 // 0x0051DD10
 static unsigned int BNSEND_NibbleToHex(unsigned int nValue)
 {
@@ -2421,17 +2415,7 @@ int __fastcall BNSEND_DecodeCDKey16(int* pProduct, int* pValue1, const char* szK
     nValue = 0x13AC9741;
     for (int i = 15; i >= 0; --i)
     {
-        const char c = toupper(szBuffer[i]);
-        szBuffer[i] = c;
-        if (c <= 0x37)
-        {
-            szBuffer[i] = (nValue & 7) ^ c;
-            nValue >>= 3;
-        }
-        else if (c < 0x41)
-        {
-            szBuffer[i] = (i & 1) ^ c;
-        }
+        BNSEND_EncodeChar(&szBuffer[i], &nValue, i);
     }
 
     char szPart2[7];
