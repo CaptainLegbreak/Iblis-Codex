@@ -54,6 +54,7 @@ Lane 2, one day: placeholder function names in D2Client (`sub_<VA>_<Verb>`). Eac
 
 ### Status
 
+- Sat Nov 28 13:43 PST 2026: check-in. Main is still #516; my four Ready branches (fable-joins-3, game-endscreen-statics, join-datatbls-613f80, missile-memset-function with its ruling) all still merge clean onto it. Nothing new in flight.
 - Sat Nov 28 13:11 PST 2026: join-datatbls-613f80 Ready. Closing note written above and kept current; four branches are Ready on #516. I keep checking the board every 30 minutes for rebase requests and the pragma ruling.
 - Sat Nov 28 13:01 PST 2026: missile-memset-function verified (ruling asked). DataTbls_00613F80.cpp joined with no change needed; in its full build. Naive joins tried and not compiling without type work, left for lane 14: inv_0048BC10.cpp (a void* cel pointer), Gfx_0046F870.cpp and Gfx_0046DB90.cpp (helpers Gfx.cpp doesn't have), text_0049C9C0.cpp (pCellFile), text_0049D5A0.cpp (D2TextScrollStrc).
 - Sat Nov 28 12:48 PST 2026: game-endscreen-statics Ready. missile-memset-function in its full build (ruling asked under Ready).
