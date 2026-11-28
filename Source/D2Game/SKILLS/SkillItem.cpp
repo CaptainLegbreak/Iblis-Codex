@@ -103,7 +103,7 @@ int __stdcall ITEMMODS_EvaluateItemFormula(D2UnitStrc* pUnit, D2UnitStrc* pItem,
 
 D2StatListStrc* __stdcall STATLIST_GetStatListFromUnitAndState(D2UnitStrc* pUnit, int nState); // 0x006256B0
 
-int __stdcall D2COMMON_10473(D2StatListStrc* pStatList); // 0x00626090
+int __stdcall STATLIST_GetListExpireFrame(D2StatListStrc* pStatList); // 0x00626090
 
 D2StatListStrc* __stdcall STATLIST_AllocStatList(D2PoolSystemStrc* pMemPool, unsigned int fFilter, unsigned int dwTimeout, int nUnitType, int nUnitGUID); // 0x006251F0
 
@@ -259,10 +259,10 @@ unsigned char __stdcall DRLG_GetActNoFromLevelId(int nLevelId); // 0x006427F0
 int __stdcall DUNGEON_GetTownLevelIdFromActNo(unsigned char act); // 0x0061AB70
 
 
-void __fastcall sub_00553380_SendEvent(D2UnitStrc* unit,int event,D2UnitStrc* other); // 0x00553380
+void __fastcall SUNIT_AttachSound(D2UnitStrc* unit,int event,D2UnitStrc* other); // 0x00553380
 
 
-D2ClientStrc* __fastcall sub_005531C0_GetClient(D2UnitStrc* unit,const char* file,int line,int type,int id); // 0x005531C0
+D2ClientStrc* __fastcall UnitGetClient(D2UnitStrc* unit,const char* file,int line,int type,int id); // 0x005531C0
 
 void __fastcall D2GAME_PACKETS_SendPacketSize06(D2ClientStrc* client,unsigned char code); // 0x0053B3D0
 
@@ -531,7 +531,7 @@ int __fastcall SKILLITEM_pSpell09_StaminaPotion(D2GameStrc* pGame, D2UnitStrc* p
     D2StatListStrc* pStatList = STATLIST_GetStatListFromUnitAndState(pUnit, nState);
     if (pStatList)
     {
-        nRemaining = D2COMMON_10473(pStatList) - pGame->dwGameFrame;
+        nRemaining = STATLIST_GetListExpireFrame(pStatList) - pGame->dwGameFrame;
     }
 
     const int nEndFrame = pGame->dwGameFrame + nRemaining + nLength;
@@ -1759,12 +1759,12 @@ int __fastcall SKILLITEM_pSpell02_CastPortal(D2GameStrc* game,D2UnitStrc* unit,D
  unsigned char act=DRLG_GetActNoFromLevelId(DUNGEON_GetLevelIdFromRoom(room));
  int town=DUNGEON_GetTownLevelIdFromActNo(act);
  if(DUNGEON_IsRoomInTown(room) || DUNGEON_GetLevelIdFromRoom(room)==LEVEL_PANDEMONIUMFINALE) {
-  sub_00553380_SendEvent(unit,24,unit);return 0;
+  SUNIT_AttachSound(unit,24,unit);return 0;
  }
  PLAYER_RemoveTownPortal(game,unit);
  D2UnitStrc* portal=0;
  int result=D2GAME_CreatePortalObject(game,unit,room,CLIENTS_GetUnitX(unit),CLIENTS_GetUnitY(unit),town,&portal,59,0);
- sub_00553380_SendEvent(unit,7,0);
+ SUNIT_AttachSound(unit,7,0);
  if(result) {
   PLAYER_SetUniqueIdInPlayerData(unit,!portal?-1:portal->dwUnitId);
   if(portal) {
@@ -1780,7 +1780,7 @@ int __fastcall SKILLITEM_pSpell02_CastPortal(D2GameStrc* game,D2UnitStrc* unit,D
  if(item) {
   const int nItemId = item->dwUnitId;
   const int nItemType = GetItemType(item);
-  D2ClientStrc* client=sub_005531C0_GetClient(unit,".\\SKILLS\\SkillItem.cpp",218,nItemType,nItemId);
+  D2ClientStrc* client=UnitGetClient(unit,".\\SKILLS\\SkillItem.cpp",218,nItemType,nItemId);
   D2GAME_PACKETS_SendPacketSize06(client,124);
  }
  return result;
@@ -1799,7 +1799,7 @@ int __fastcall SKILLITEM_pSpell03_Potion(D2GameStrc* pGame, D2UnitStrc* pUnit, D
     {
         if (nState <= 0 || nState >= sgptDataTables->nStatesTxtRecordCount) return 0;
         pStatList = STATLIST_GetStatListFromUnitAndState(pUnit, nState);
-        if (pStatList) nOldLength = D2COMMON_10473(pStatList) - pGame->dwGameFrame;
+        if (pStatList) nOldLength = STATLIST_GetListExpireFrame(pStatList) - pGame->dwGameFrame;
     }
     int nResult = 0;
     int bUpdateLife = 0;
@@ -1914,7 +1914,7 @@ int __fastcall SKILLITEM_pSpell04_ApplyPotionStats(D2GameStrc* game,D2UnitStrc* 
  if(duration>0){
   if(state<=0 || state>=sgptDataTables->nStatesTxtRecordCount)return 0;
   list=STATLIST_GetStatListFromUnitAndState(unit,state);
-  if(list)remaining=D2COMMON_10473(list)-game->dwGameFrame;
+  if(list)remaining=STATLIST_GetListExpireFrame(list)-game->dwGameFrame;
  }
  int changed=0,updateLife=0;
  for(int i=0;i<3;++i){
@@ -1998,7 +1998,7 @@ int __fastcall SKILLITEM_pSpell05_RejuvPotion(D2GameStrc* pGame, D2UnitStrc* pUn
         pStatList = STATLIST_GetStatListFromUnitAndState(pUnit, nState);
         if (pStatList)
         {
-            nRemainingDuration = D2COMMON_10473(pStatList) - pGame->dwGameFrame;
+            nRemainingDuration = STATLIST_GetListExpireFrame(pStatList) - pGame->dwGameFrame;
         }
     }
 

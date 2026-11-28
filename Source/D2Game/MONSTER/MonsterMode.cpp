@@ -154,7 +154,7 @@ D2UnitStrc* __fastcall SUNIT_GetServerUnit(D2GameStrc* ptGame, int nUnitType, in
 D2UnitStrc* __fastcall SKILLS_CreateMissileAtOffset(D2GameStrc* pGame, int nMissileId, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel, int nX, int nY, int nTargetX, int nTargetY, int bCheckItemQuantity); // 0x0056ECB0
 
 
-void __stdcall D2COMMON_10170_PathSetTargetPos(D2DynamicPathStrc* pPath, int nX, int nY); // 0x00648AD0
+void __stdcall PATH_SetTargetPos(D2DynamicPathStrc* pPath, int nX, int nY); // 0x00648AD0
 
 struct D2DynamicPathStrc;
 
@@ -207,7 +207,7 @@ const D2MonModeCallbackTableStrc* __fastcall MONSTERMODE_GetCallbackTableRecord(
 
 void __fastcall AIGENERAL_UpdateMinionList(D2UnitStrc* pUnit); // 0x0058F6C0
 
-void __stdcall sub_006488A0_SetDirection(D2DynamicPathStrc* pPath, int nDirection); // 0x006488A0
+void __stdcall PATH_SetDirection(D2DynamicPathStrc* pPath, int nDirection); // 0x006488A0
 
 D2BitBufferStrc* __fastcall QUESTS_GetPlayerQuestRecord(D2GameStrc* pGame, D2UnitStrc* pPlayer); // 0x00543520
 
@@ -254,7 +254,7 @@ int __fastcall MONSTERMODE_StartDead(D2GameStrc* pGame, D2ModeChangeStrc* pModeC
 
 void __fastcall MONSTERMODE_TryDropTreasure(D2GameStrc*, D2ModeChangeStrc*, int); // 0x005A6830
 
-void __fastcall sub_00547E50_RemoveMonster(void*, D2UnitStrc*); // 0x00547E50
+void __fastcall MONSTERREGION_RecordMonsterKill(void*, D2UnitStrc*); // 0x00547E50
 
 void __stdcall DUNGEON_SaveKilledUnitGUID(D2ActiveRoomStrc*, int); // 0x0061AFA0
 
@@ -620,7 +620,7 @@ static void __stdcall MONSTERMODE_CleanupDeath(int nDirection, D2GameStrc* pGame
         PATH_SetUnitDeadCollision(pUnit, 1);
     }
 
-    sub_006488A0_SetDirection(pPath, nDirection);
+    PATH_SetDirection(pPath, nDirection);
     MONSTER_DeleteEvents(pGame, pUnit);
 }
 
@@ -886,7 +886,7 @@ void __stdcall MONSTERMODE_FireMissileVolley(D2GameStrc* pGame, D2UnitStrc* pUni
 
         int nOffsetX = 5;
         int nOffsetY = 5;
-        PATH_SetTargetUnit(pPath, 0);
+        PATH_SetPathTarget(pPath, 0);
 
         D2SeedStrc tSeed;
         SEED_InitSeed(&tSeed);
@@ -905,11 +905,11 @@ void __stdcall MONSTERMODE_FireMissileVolley(D2GameStrc* pGame, D2UnitStrc* pUni
             {
                 nOffsetY = -nOffsetY;
             }
-            D2COMMON_10170_PathSetTargetPos(pPath, nOffsetX + nX, nOffsetY + nY);
+            PATH_SetTargetPos(pPath, nOffsetX + nX, nOffsetY + nY);
             SKILLS_CreateMissileAtOffset(pGame, nMissileId, pUnit, 0, 1, 0, 0, 0, 0, 0);
         }
 
-        PATH_SetTargetUnit(pPath, pTarget);
+        PATH_SetPathTarget(pPath, pTarget);
     }
 }
 
@@ -1185,11 +1185,11 @@ int __stdcall D2GAME_ModeChange(D2GameStrc* pGame, D2ModeChangeStrc* pModeChange
     {
         if (pModeChange->pTargetUnit)
         {
-            PATH_SetTargetUnit(pPath, pModeChange->pTargetUnit);
+            PATH_SetPathTarget(pPath, pModeChange->pTargetUnit);
         }
         else
         {
-            D2COMMON_10170_PathSetTargetPos(pPath, pModeChange->nX, pModeChange->nY);
+            PATH_SetTargetPos(pPath, pModeChange->nX, pModeChange->nY);
         }
 
         PATH_SetDistance(pPath, 20);
@@ -1457,7 +1457,7 @@ int __fastcall MONSTERMODE_StartDeath(D2GameStrc* pGame, D2ModeChangeStrc* pMode
     SUNIT_SetCombatMode(pGame, pUnit, 0);
     MONSTERMODE_CleanupDeath(pModeChange->nDirection, pGame, pUnit);
     MONSTERMODE_TryDropTreasure(pGame, pModeChange, 0);
-    sub_00547E50_RemoveMonster(pGame->pMonReg, pUnit);
+    MONSTERREGION_RecordMonsterKill(pGame->pMonReg, pUnit);
     int nUnitId;
     if (!pUnit) nUnitId = -1;
     else nUnitId = pUnit->dwUnitId;

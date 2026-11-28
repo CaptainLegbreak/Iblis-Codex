@@ -495,7 +495,7 @@ void __fastcall ACT2Q2_InitQuestData(D2QuestDataStrc* pQuestData)
     pQuestData->pCallback[3] = ACT2Q2_Callback03_ChangedLevel;
     pQuestData->pCallback[0] = ACT2Q2_Callback00_NpcActivate;
     pQuestData->pCallback[11] = ACT2Q2_Callback11_ScrollMessage;
-    pQuestData->pCallback[10] = ACT2Q2_Callback10_PlayerLeavesGame;
+    pQuestData->pCallback[10] = ACT3Q5_Callback10_PlayerLeavesGame;
     pQuestData->pCallback[4] = ACT2Q2_Callback04_ItemPickedUp;
     pQuestData->pCallback[5] = ACT2Q2_Callback05_ItemDropped;
     pQuestData->pCallback[8] = ACT2Q2_Callback08_MonsterKilled;

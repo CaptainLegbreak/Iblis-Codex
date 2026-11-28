@@ -33,7 +33,7 @@ D2UnitStrc* __fastcall SUNIT_AllocUnitData(int nUnitType, int nClassId, int nX, 
 
 void __stdcall PATH_SetVelocity(D2DynamicPathStrc* pDynamicPath, int nVelocity, const char* szFile, int nLine); // 0x00648690
 
-void __stdcall D2COMMON_10170_PathSetTargetPos(D2DynamicPathStrc* pPath, int nX, int nY);                   // 0x00648AD0
+void __stdcall PATH_SetTargetPos(D2DynamicPathStrc* pPath, int nX, int nY);                   // 0x00648AD0
 
 
 
@@ -391,11 +391,11 @@ D2UnitStrc* __fastcall MISSILES_CreateMissileFromParams(D2GameStrc* pGame, D2Mis
 
     if (pTarget)
     {
-        PATH_SetTargetUnit(pPath, pTarget);
+        PATH_SetPathTarget(pPath, pTarget);
     }
     else
     {
-        D2COMMON_10170_PathSetTargetPos(pPath, nTargetX, nTargetY);
+        PATH_SetTargetPos(pPath, nTargetX, nTargetY);
     }
 
     if (pMissilesTxtRecord->nCollision)

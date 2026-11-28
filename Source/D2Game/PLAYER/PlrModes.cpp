@@ -272,7 +272,7 @@ struct D2StaticPathStrc;
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(); // 0x006CC260
 
 
-void __stdcall D2COMMON_10170_PathSetTargetPos(D2DynamicPathStrc* pPath, int nX, int nY); // 0x00648AD0
+void __stdcall PATH_SetTargetPos(D2DynamicPathStrc* pPath, int nX, int nY); // 0x00648AD0
 
 
 int __stdcall PATH_ComputeSquaredDistance(int nX1, int nY1, int nX2, int nY2); // 0x006492A0
@@ -661,7 +661,7 @@ void __fastcall PLRMODE_StartXY_WalkRunKnockback(D2GameStrc* ptGame, D2UnitStrc*
 {
     D2_ASSERT(ptGame, 0x17C);
 
-    D2COMMON_10170_PathSetTargetPos(pPlayer->pDynamicPath, nX, nY);
+    PATH_SetTargetPos(pPlayer->pDynamicPath, nX, nY);
     PLRMODE_StartMovement(ptGame, pPlayer, nMode);
 }
 
@@ -1184,7 +1184,7 @@ void __fastcall PLRMODE_StartXY_GetHit(D2GameStrc* pGame, D2UnitStrc* hPlayer, i
 // 0x0057FE90
 void __fastcall PLRMODE_StartXY_AttackCastThrowKickSpecialSequence(D2GameStrc* pGame, D2UnitStrc* pPlayer, int nMode, int nX, int nY)
 {
-    D2COMMON_10170_PathSetTargetPos(pPlayer->pDynamicPath, nX, nY);
+    PATH_SetTargetPos(pPlayer->pDynamicPath, nX, nY);
     SUNIT_SetCombatMode(pGame, pPlayer, nMode);
     UNITS_SetTargetUnitForDynamicUnit(pPlayer, 0);
     SUNIT_InitializeAnimation(pPlayer);
