@@ -2683,26 +2683,7 @@ void __fastcall MONSTER_InitHireling(D2UnitStrc* pUnit, D2HirelingInfoStrc* pInf
 }
 
 // noinline: the original calls this; without it the compiler expands it into 0x004AFF60.
-__declspec(noinline) void __fastcall CUNIT_SetOverlayWithSound(D2UnitStrc* pUnit, int nOverlay, int nArg)
-{
-    if (!pUnit)
-        return;
-
-    if (nArg > 0)
-        GFX_AddUnitOverlay(pUnit, nOverlay, 1, 0, nArg, 0, 0, 0);
-    else
-        GFX_AddUnitOverlay(pUnit, nOverlay, 2, 0, 0, 0, 0, 0);
-
-    switch (nOverlay)
-    {
-    case 0x97:
-        sub_004B9A00(0x18C, pUnit, 0, 0, 0);
-        break;
-    case 0x98:
-        sub_004B9A00(0x18D, pUnit, 0, 0, 0);
-        break;
-    }
-}
+__declspec(noinline) void __fastcall CUNIT_SetOverlayWithSound(D2UnitStrc* pUnit, int nOverlay, int nArg); // 0x00464E50
 
 static inline int sub_n5b_Distance(int nDelta)
 {

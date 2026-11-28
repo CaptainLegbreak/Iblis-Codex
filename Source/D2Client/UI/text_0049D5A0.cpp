@@ -38,7 +38,7 @@ void __fastcall AUTOMAP_DrawFramedBox(int nX, int nY, int nWidth, int nHeight, i
 int gnGlobal_007BF264;                                                                               // 0x007BF264
 
 // 0x0049D590
-unsigned int __fastcall TEXT_CalcTextOffset(unsigned int nValue)
+static unsigned int __fastcall TEXT_CalcTextOffset(unsigned int nValue)
 {
     return 0x70 - (nValue >> 10);
 }

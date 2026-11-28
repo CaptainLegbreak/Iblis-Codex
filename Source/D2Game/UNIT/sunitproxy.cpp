@@ -450,46 +450,7 @@ void __fastcall SUNITPROXY_FreeNpcControl(D2GameStrc* pGame)
     pGame->pNpcControl = 0;
 }
 
-void __stdcall SUNITPROXY_UpdateVendorInventory(D2GameStrc* pGame, unsigned char nAct, int bNoMorePlayersInLevel)
-{
-    D2NpcControlStrc* pNpcControl = pGame->pNpcControl;
-    D2NpcRecordStrc* pRecords = pNpcControl->pFirstRecord;
-    const unsigned int nTickCount = GetTickCount();
-    for (int i = 0; i < pNpcControl->nArraySize; ++i)
-    {
-        D2NpcRecordStrc* pNpcRecord = &pRecords[i];
-        if (&pNpcRecord->bVendorInit && pNpcRecord->nAct == nAct && pNpcRecord->bTrader == 1 && pNpcRecord->bTrading == 1 && pNpcRecord->bVendorInit == 1)
-        {
-            if (bNoMorePlayersInLevel)
-            {
-                D2UnitStrc* pNpc = SUNIT_GetServerUnit(pGame, UNIT_MONSTER, pNpcRecord->dwNPCGUID);
-                if (pNpc && pNpc->dwClassId == pNpcRecord->nNPC)
-                {
-                    if (!MONSTERAI_GetInteractUnitCount(sub_00535E80_GetMonInteract(pNpc)))
-                    {
-                        SUNITPROXY_AllocNpcInventory(pGame, pNpcRecord, pNpc);
-                    }
-                    else
-                    {
-                        pNpcRecord->bRefreshInventory = 1;
-                    }
-                }
-                else
-                {
-                    SUNITPROXY_AllocNpcInventory(pGame, pNpcRecord, 0);
-                }
-            }
-            else
-            {
-                if (nTickCount > pNpcRecord->dwTicks + 240000)
-                {
-                    pNpcRecord->bRefreshInventory = 1;
-                    pNpcRecord->dwTicks = nTickCount;
-                }
-            }
-        }
-    }
-}
+void __stdcall SUNITPROXY_UpdateVendorInventory(D2GameStrc* pGame, unsigned char nAct, int bNoMorePlayersInLevel); // 0x00537230
 
 // 0x00536760
 static void __stdcall SUNITPROXY_AddNpcEvent(D2UnitStrc* pUnit, int nParam, int nAction, D2GameStrc* pGame, D2NpcRecordStrc* pNpcRecord)
