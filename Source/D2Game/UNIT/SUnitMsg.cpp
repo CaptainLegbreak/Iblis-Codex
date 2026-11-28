@@ -582,18 +582,7 @@ void __fastcall SUNITMSG_QueueItemSkillOnPosition(D2UnitStrc* pUnit, int nSkillI
     pMsg->p9A.wY = nY;
     pMsg->p9A.nParam = nSkillParam;
 
-    if (!pUnit->pMsgFirst)
-    {
-        pUnit->pMsgFirst = pMsg;
-    }
-
-    if (pUnit->pMsgLast)
-    {
-        pUnit->pMsgLast->pNext = pMsg;
-    }
-
-    pUnit->pMsgLast = pMsg;
-    UNITROOM_RefreshUnit(pUnit);
+    SUNITMSG_AppendUnitMessage(pUnit, pMsg);
 }
 
 // 0x005718C0
@@ -608,18 +597,7 @@ void __fastcall D2GAME_MERCS_SendStat(D2UnitStrc* pUnit, unsigned short wStat, i
     pMsg->pStat.nStatId = (unsigned char)wStat;
     pMsg->pStat.dwValue = nValue;
 
-    if (!pUnit->pMsgFirst)
-    {
-        pUnit->pMsgFirst = pMsg;
-    }
-
-    if (pUnit->pMsgLast)
-    {
-        pUnit->pMsgLast->pNext = pMsg;
-    }
-
-    pUnit->pMsgLast = pMsg;
-    UNITROOM_RefreshUnit(pUnit);
+    SUNITMSG_AppendUnitMessage(pUnit, pMsg);
 }
 
 // 0x00571960
@@ -770,18 +748,7 @@ void __fastcall SUNITMSG_QueueSkillSelection(D2UnitStrc* pUnit, int bLeftSkill, 
     pMsg->p23.wParam = nSkillId;
     pMsg->p23.dwParam = nOwnerGUID;
 
-    if (!pUnit->pMsgFirst)
-    {
-        pUnit->pMsgFirst = pMsg;
-    }
-
-    if (pUnit->pMsgLast)
-    {
-        pUnit->pMsgLast->pNext = pMsg;
-    }
-
-    pUnit->pMsgLast = pMsg;
-    UNITROOM_RefreshUnit(pUnit);
+    SUNITMSG_AppendUnitMessage(pUnit, pMsg);
 }
 
 // 0x00571F40
