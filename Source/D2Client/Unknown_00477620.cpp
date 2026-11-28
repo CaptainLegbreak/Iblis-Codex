@@ -80,7 +80,7 @@ extern "C" int gnLightmapRenderMode; // 0x00712CCC
 
 extern "C" { int gnFlag_007BB3A8; }                                                                         // 0x007BB3A8
 
-extern int gdwGlobal_007BB38C; // 0x007BB38C
+int gdwGlobal_007BB38C; // 0x007BB38C
 
 // 0x004776D0
 void __fastcall INV_SetModeValues(int nModeValue, int nValue)

@@ -75,7 +75,7 @@ struct IndexStrip { unsigned short indices[12];unsigned short last; };
 
 extern GraphicsInterface* gGraphics; // 0x00970E64
 extern VertexBuffer* gGridBuffer; // 0x00971734
-extern IndexStrip gIndexStrips[5]; // 0x009716B0
+IndexStrip gIndexStrips[5]; // 0x009716B0
 extern const char gCreateFailure[]; // 0x006FC2C4
 extern const char gLockFailure[]; // 0x006FC330
 extern const char gUnlockFailure[]; // 0x006FC310

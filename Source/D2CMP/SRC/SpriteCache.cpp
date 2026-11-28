@@ -97,7 +97,7 @@ extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(D2CriticalS
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(D2CriticalSectionStrc* pLock); // 0x006CC1FC
 
 
-extern D2CmpPoolStrc gCmpPool; // 0x0088CAE0
+D2CmpPoolStrc gCmpPool; // 0x0088CAE0
 
 extern void* gpfnTileFreeCallback; // 0x0088CB1C
 
@@ -159,7 +159,7 @@ int __fastcall CodecDecodeDccData(void* hArg, D2PoolSystemStrc* pMemPool, int nA
 
 void __fastcall D2CMPSpriteCacheResize(D2SpriteCacheStrc* pCache, D2SpriteCacheNodeStrc* pNode, int nDelta, int nArg); // 0x005FF630
 
-extern D2CmpPoolStrc gCmpTilePool; // 0x0088DB20
+D2CmpPoolStrc gCmpTilePool; // 0x0088DB20
 
 extern int gnCmpTilePoolBlocks; // 0x00741EF8
 
@@ -405,9 +405,9 @@ extern "C" int gpGidFileData;
 
 extern "C" int gpKeyFile3Data; // 0x0088274C
 
-extern "C" int gnValue_0088CB0C; // 0x0088CB0C
+extern "C" { int gnValue_0088CB0C; } // 0x0088CB0C
 
-extern "C" int gnValue_0088CB10; // 0x0088CB10
+extern "C" { int gnValue_0088CB10; } // 0x0088CB10
 
 static int gnCmpPoolArg;                                                                           // 0x0088CB18
 

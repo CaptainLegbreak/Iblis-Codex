@@ -835,7 +835,7 @@ void __cdecl HIREABLES_FreeHelpCels()
     }
 }
 
-extern int gbHelpUiOpened;                                                                         // 0x007BEF00
+int gbHelpUiOpened;                                                                         // 0x007BEF00
 
 // 0x00494F30
 void __stdcall ROSTERPETS_HandleHelpButtonDown(SMSGHANDLER_PARAMS* pMsg)

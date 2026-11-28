@@ -211,11 +211,11 @@ extern "C" int __cdecl sprintf(char* szDest, const char* szFormat, ...); // 0x00
 D2CelFileStrc* __fastcall ARCHIVE_LoadClientCellFile(const char* szFile, int nType); // 0x004788B0
 
 
-extern void* gpWaypointBackgroundCel; // 0x007BF071
+void* gpWaypointBackgroundCel; // 0x007BF071
 
-extern void* gpWaypointActTabsCel; // 0x007BF075
+void* gpWaypointActTabsCel; // 0x007BF075
 
-extern void* gpWaypointIconCel; // 0x007BF079
+void* gpWaypointIconCel; // 0x007BF079
 
 
 
@@ -337,9 +337,9 @@ struct D2WaypointActRangeStrc;
 
 extern D2WaypointActRangeStrc gaWaypointActRanges[]; // 0x007224AC
 
-extern int gnWaypointCount; // 0x007BF08A
+int gnWaypointCount; // 0x007BF08A
 
-extern int gnWaypointEnabledCount; // 0x007BF08E
+int gnWaypointEnabledCount; // 0x007BF08E
 
 
 
