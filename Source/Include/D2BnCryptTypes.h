@@ -80,7 +80,7 @@ struct D2BigPowModStrc
 
 struct D2IdeaUserKeyStrc
 {
-    unsigned int aKey[4]; // 0x00
+    unsigned char aKey[16]; // 0x00
 };
 
 D2_CHECK_SIZE(D2SrpDigestStrc, 0x14);
