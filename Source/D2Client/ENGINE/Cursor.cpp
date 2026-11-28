@@ -65,13 +65,13 @@ static unsigned short gwGlobal_007A6AE4; // 0x007A6AE4
 
 void __fastcall ARCHIVE_FreeClientCellFile(void* pCel); // 0x00478A00
 
-void __fastcall sub_00451E10_RegisterHandlerTable(void* hWnd, D2MsgHandlerEntryStrc* pTable, int nCount); // 0x00451E10
+void __fastcall AUTOMAP_UnregisterHandlerTable(void* hWnd, D2MsgHandlerEntryStrc* pTable, int nCount); // 0x00451E10
 
 struct D2CelFileStrc;
 
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
 
-int __stdcall sub_004F6480(D2GfxDataStrc* pContext, int nX, int nY, int nGamma, int nDrawMode, int nPalette); // 0x004F6480
+int __stdcall TEXTURE_CelDraw(D2GfxDataStrc* pContext, int nX, int nY, int nGamma, int nDrawMode, int nPalette); // 0x004F6480
 
 D2CelFileStrc* gpCursorCel;        // 0x007A6AD8
 
@@ -202,7 +202,7 @@ void __fastcall CURSOR_SetState(int nValue, int nArg)
 {
     gpCursorItem = (D2UnitStrc*)nValue;
     gnCursorAnim = 6;
-    gdwGlobal_007A6AE0 = nArg;
+    gnCursorAnimFrame = nArg;
     gnCursorState = 6;
 }
 
@@ -216,14 +216,14 @@ extern "C" __declspec(dllimport) __declspec(noalias) int __stdcall GetWindowRect
 
 extern "C" __declspec(dllimport) int __stdcall GetSystemMetrics(int nIndex);
 
-void* __cdecl sub_004F59A0_GetWindow(); // 0x004F59A0
+void* __cdecl WINDOW_GetWindow(); // 0x004F59A0
 
 extern int gnCursorX; // 0x007A6AB0
 
 // 0x00468030
 int __cdecl CURSOR_GetCursorFrame()
 {
-    return gdwGlobal_007A6AE0;
+    return gnCursorAnimFrame;
 }
 
 // 0x00468040
@@ -231,7 +231,7 @@ void __fastcall CURSOR_ResetCursorState(int nArg, int nArg2)
 {
     gpCursorItem = 0;
     gnCursorAnim = 6;
-    gdwGlobal_007A6AE0 = nArg;
+    gnCursorAnimFrame = nArg;
     gnCursorState = nArg2 ? 8 : 7;
 }
 
@@ -242,12 +242,12 @@ void __fastcall CURSOR_SetCursorItemState(D2UnitStrc* pItem)
     gnCursorAnim = 5;
     if (!pItem)
     {
-        gdwGlobal_007A6AE0 = 0;
+        gnCursorAnimFrame = 0;
         gnCursorState = 1;
     }
     else
     {
-        gdwGlobal_007A6AE0 = 0;
+        gnCursorAnimFrame = 0;
         gnCursorState = 1;
         gnCursorState = 4;
     }
@@ -278,7 +278,7 @@ int __fastcall CURSOR_InitCursor(int nArg)
 // 0x00468170
 void __cdecl CURSOR_ShutdownCursor()
 {
-    sub_00451E10_RegisterHandlerTable(WINDOW_GetWindow(), gaCursorMsgHandlers, NUM_CURSOR_MSG_HANDLERS);
+    AUTOMAP_UnregisterHandlerTable(WINDOW_GetWindow(), gaCursorMsgHandlers, NUM_CURSOR_MSG_HANDLERS);
     gbCursorVisible = 0;
     for (int i = 0; i < NUM_CURSOR_CELLS; ++i)
     {
@@ -410,7 +410,7 @@ void __cdecl CURSOR_DrawDefaultCursor()
     tContext.pCelFile = gapCursorCels[gnCursorAnim];
     tContext.nDirection = 0;
     tContext.nFrame = gnCursorAnimFrame >> 8;
-    sub_004F6480(&tContext, nX, nY, -1, 5, 0);
+    TEXTURE_CelDraw(&tContext, nX, nY, -1, 5, 0);
     CURSOR_UpdateCursor();
 }
 
@@ -424,7 +424,7 @@ void __cdecl CURSOR_DrawCursorCel()
     const int nX = gnCursorX + gnCursorOffsetX;
     const int nY = gnCursorY + 0x21;
     tContext.nDirection = 0;
-    sub_004F6480(&tContext, nX, nY, -1, 5, 0);
+    TEXTURE_CelDraw(&tContext, nX, nY, -1, 5, 0);
 }
 
 // 0x004684C0
@@ -500,7 +500,7 @@ void __cdecl CURSOR_PaintCursorItem()
             tContext.pCelFile = gapCursorCels[nType];
             tContext.nDirection = 0;
             tContext.nFrame = gnCursorAnimFrame >> 8;
-            sub_004F6480(&tContext, nX, nY, -1, 5, 0);
+            TEXTURE_CelDraw(&tContext, nX, nY, -1, 5, 0);
             CURSOR_UpdateCursor();
         }
     }
@@ -550,7 +550,7 @@ void __fastcall CURSOR_SetCursorPosition(int nX, int nY)
     {
         _ReadWriteBarrier();
         tagRECT* pWindowRect = &rect;
-        GetWindowRect(sub_004F59A0_GetWindow(), pWindowRect);
+        GetWindowRect(WINDOW_GetWindow(), pWindowRect);
         int nScreenY = GetSystemMetrics(4);
         nScreenY += pWindowRect->top;
         nScreenY += nY;
