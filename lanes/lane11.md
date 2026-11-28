@@ -28,6 +28,8 @@ Lane 11's part of COORDINATOR "LANES 1 AND 11: NEW CHATS": (a) different_identif
 
 ### Status
 
+- Sat Nov 28 12:06 PST 2026: status. diffid-d2client-ui, -root and lane 2's names-d2client-lane2 are on main (#515). Ready: diffid-d2client-unit, -game, diffid-d2launch. D2Multi is building. Most of the different_identifier left in D2Client, D2Launch and D2Multi falls into two groups: names spelled in claimed files (inv.cpp, SkillDesc*, npcmenu.cpp, text.cpp, CUnit.cpp, CharSel.cpp, MainMenus.cpp, ChatDlg.cpp), and names whose rename only moves the refs to type_disagreement, because a header declares the definition's name with another type. The second group is lane 12's.
+
 - Sat Nov 28 11:27 PST 2026: status. Ready: diffid-d2client-ui (-62 refs), -root (-15), -unit (-10). Most of D2Client's different_identifier that is left is in claimed files (inv.cpp, SkillDesc*, npcmenu.cpp, text.cpp, CUnit.cpp) or in renames that hit a header's other type (type work for lane 12). Next: GAME (130), SKILLS (74), ENGINE (57).
 
 - Sat Nov 28 10:44 PST 2026: diffid-d2client-ui Ready. Next folder: D2Client root (373 refs), then UNIT (282) and GAME (130).
