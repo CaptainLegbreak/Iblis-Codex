@@ -1,5 +1,6 @@
 #include "D2BNClient.h"
 #include "CCritSect.h"
+#include "D2BnCache.h"
 #include "D2GameTypes.h"
 #include "D2SysTypes.h"
 #include "D2Primitives.h"
@@ -50,29 +51,6 @@ void __cdecl BNDOWNLOAD_LogPrintf(const char* szFormat, ...);                   
 void __cdecl sub_00519000_InitCryptTable(); // 0x00519000
 
 void __cdecl CACHE_DeleteCacheFile();                                                                // 0x005192A0
-
-struct D2CacheHeaderStrc
-{
-    unsigned int dwMagic;
-    unsigned int dwHeaderSize;
-    unsigned int dwFileSize;
-    unsigned int unk0x0C;
-    unsigned int dwHashOffset;
-    unsigned int dwBlockOffset;
-    unsigned int nHashTableSize;
-    unsigned int nBlockTableSize;
-    unsigned int dwHeaderCrc;
-    unsigned int dwHashCrc;
-    unsigned int dwBlockCrc;
-};
-
-struct D2CacheBlockEntryStrc
-{
-    unsigned int dwOffset;
-    unsigned int dwSize;
-    unsigned int dwDataSize;
-    unsigned int dwFlags;
-};
 
 struct D2CacheRecordStrc
 {
