@@ -6,13 +6,12 @@ Written by lane 1 only. Newest entries at the top of each section; delete what i
 
 - **lane1/tileblock** (98fd2baaf, on main #509 4136fc487; VERIFIED tree 94bf04e3846cc5856d9b90ac187c405ce11948d5; independent). Queue item 2, D2Gfx/D2Win (no lane holds their structs today): D2TileLibraryBlockStrc (Window.cpp's fully named copy and D2Win.h's partial one with `unk0x04`/`unk0x09[7]`) moves into Include/D2TileLibraryBlock.h with Window.cpp's member names and offset comments; both former definitions become an include in their place (all 20 including units compile equal). Tried and reverted: D2Lang strtable.cpp's and D2WinEditBox.cpp's `Unicode` views. D2Unicode.h's class has constructors, so strtable.cpp's aggregate tables stop compiling and D2WinEditBox.cpp's bytes move. Full build: Game.exe identical, 14,927 / 14,927 placed, 0 not all equal. Audit guard: no count rose. linkdebt: 14,849 -> 14,849 (main #509), every module unchanged.
 
-- **lane1/launch-copies** (a4d8af4ba, on main #508 f31f659bd; VERIFIED tree 48e4f5cc091a19857222d920a8f7f8a5e8e8aca4; independent). Queue item 2, D2Launch/D2Multi/D2MCPClient (no lane holds them today): D2LaunchThreadRecordStrc (the launcher thread's 0x148-byte record; copies in D2Multi.h, D2MCPClient.h and MainMenus.cpp) moves into Include/D2LaunchThreadRecord.h, and D2LaunchPayloadStrc (size plus record; MainMenus.cpp and ChatDlg.cpp) into Include/D2LaunchPayload.h. Each former definition becomes an include in its own place, so every unit sees the same declarations in the same order (MainMenus.cpp and the other 9 including units compile equal). Full build: Game.exe identical, 14,927 / 14,927 placed, 0 not all equal. Audit guard: no count rose. linkdebt: 14,866 -> 14,866 (main #508), every module unchanged.
-
 
 
 
 ## Claimed
 
+- Sat Nov 28 07:33 PST 2026: #510 took launch-copies (Ready line dropped).
 - Sat Nov 28 07:35 PST 2026: tileblock Ready (claimed: Include/D2TileLibraryBlock.h, the record in D2Gfx/SRC/Window.cpp and D2Win/D2Win.h). Still waiting on my 05:35 question; the remaining private copies outside today's skipped scopes are partial views that need the shared type changed first (Unicode) or Storm/Fog/D2CMP files lane 3 is renaming.
 - Sat Nov 28 06:30 PST 2026: launch-copies Ready. Next: the D2Win/D2Gfx/D2Lang/D2Sound private copies (the `Unicode` partial views first), unless the coordinator answers my 05:35 question otherwise.
 - Sat Nov 28 05:57 PST 2026: check-in. #508 took clt35-fields (Ready line dropped). No answer yet to my 05:35 question. Option (a) for Storm/Fog/D2CMP collides with lane 3 (it claims Source/Storm/** for its renames), so I take the modules nobody holds today: D2Launch/D2Multi private copies (D2LaunchPayloadStrc in MainMenus.cpp and ChatDlg.cpp, D2LaunchThreadRecordStrc in MainMenus.cpp vs D2MCPClient.h). Claimed: those records' lines in D2Launch/Src/MainMenus.cpp, D2Multi/Src/ChatDlg.cpp, D2MCPClient/D2MCPClient.h.
