@@ -33,6 +33,7 @@
 #include "D2WinApi2.h"
 #include "D2BNClientApi.h"
 #include "D2DDrawApi.h"
+#include "D2TxtTables.h"
 
 struct D2PoolSystemStrc;
 extern "C" const char gszEmptyAssertText;                                                                   // 0x006CC837
@@ -514,14 +515,6 @@ struct D2KeyConfigFileStrc;
 
 static int __stdcall CUNIT_CheckSkillSelectProc(D2UnitStrc* pPlayer, D2UnitStrc* pTarget, int nSkillId); // 0x004642B0
 
-struct D2TileRectStrc
-{
-    int unk0x00;
-    int nX;
-    int nY;
-    int nWidth;
-    int nHeight;
-};
 
 void __stdcall STATLIST_FreeModStats(void* pArg); // 0x00625960
 
@@ -1026,8 +1019,8 @@ int __fastcall CUNIT_IsPointInTileRect(D2UnitStrc* pUnit, int nX, int nY)
 
     D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pUnit);
 // build: symbol ?DUNGEON_GetLvlWarpTxtRecordFromRoomAndUnit@* 0x00619620
-    D2TileRectStrc* pRect = DUNGEON_GetLvlWarpTxtRecordFromRoomAndUnit(pRoom, pUnit);
-    if (!pRect)
+    D2LvlWarpTxt* pWarp = DUNGEON_GetLvlWarpTxtRecordFromRoomAndUnit(pRoom, pUnit);
+    if (!pWarp)
     {
         return 0;
     }
@@ -1036,9 +1029,11 @@ int __fastcall CUNIT_IsPointInTileRect(D2UnitStrc* pUnit, int nX, int nY)
     int nUnitY = UNITS_GetYPositionInline(pUnit);
     DUNGEON_GameSubtileToClientCoords(&nUnitX, &nUnitY);
 
-    const int nLeft = pRect->nX + nUnitX;
-    const int nTop = pRect->nY + nUnitY;
-    if (nX >= nLeft && nY >= nTop && nX <= nLeft + pRect->nWidth && nY <= nTop + pRect->nHeight)
+    const int nLeft = pWarp->dwSelectX + nUnitX;
+    const int nTop = pWarp->dwSelectY + nUnitY;
+    const int nRight = nLeft + pWarp->dwSelectDX;
+    const int nBottom = nTop + pWarp->dwSelectDY;
+    if (nX >= nLeft && nY >= nTop && nX <= nRight && nY <= nBottom)
     {
         return 1;
     }
