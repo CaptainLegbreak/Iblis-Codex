@@ -16,6 +16,7 @@
 #include "StormApi.h"
 #include "StormApi2.h"
 #include "D2ClientApi.h"
+#include "CrashyReport.h"
 
 struct D2PoolSystemStrc;
 typedef unsigned int size_t;
@@ -57,27 +58,6 @@ _iobuf* __stdcall ERRORMANAGER_OpenFileForWriteUtf8(const char* szPath);        
 
 char gszLogDirectory[0x400];                                                                       // 0x00992708
 
-namespace crashy
-{
-class Report
-{
-public:
-    Report();                                                               // 0x00401070
-    virtual ~Report();                                                      // 0x004010D0
-    bool OpenReport(const char* szFileName);                         // 0x00401100
-    bool Close();                                              // 0x004011F0
-    bool IsOpen();                                             // 0x00401210
-    bool AddFile(const char* szPath, bool bCopy);              // 0x00401220
-    int sub_00401380(const char* szFormat, ...);                            // 0x00401380
-    bool WriteInspectorHeader();                               // 0x00407A80
-
-    _iobuf* m_pFile;
-    char m_szText08[0x400];
-    char m_szText408[0x400];
-    int m_nLineCount;
-    char m_aszLines[16][0x400];
-};
-}
 
 extern "C" __declspec(dllimport) void __stdcall RtlCaptureContext(D2ThreadContextStrc* pContext);             // 0x006CC290
 

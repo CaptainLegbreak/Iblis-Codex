@@ -1,3 +1,4 @@
+#include "CrashyReport.h"
 typedef unsigned int size_t;
 struct _iobuf;
 
@@ -6,22 +7,6 @@ extern "C" size_t __cdecl strlen(const char* szString);
 extern "C" __declspec(dllimport) int __stdcall MultiByteToWideChar(unsigned int nCodePage, unsigned long dwFlags, const char* szSource, int nSource, wchar_t* wszDest, int nDest); // 0x006CC29C
 extern "C" __declspec(dllimport) int __stdcall CopyFileW(const wchar_t* wszExistingFile, const wchar_t* wszNewFile, int bFailIfExists); // 0x006CC2CC
 
-namespace crashy
-{
-class Report
-{
-public:
-    Report();                                                               // 0x00401070
-    virtual ~Report();                                                      // 0x004010D0
-    bool AddFile(const char* szPath, bool bCopy);              // 0x00401220
-
-    _iobuf* m_pFile;
-    char m_szText08[0x400];
-    char m_szText408[0x400];
-    int m_nLineCount;
-    char m_aszLines[16][0x400];
-};
-}
 
 static inline size_t StrLCopy(char* szDest, const char* szSource, size_t nSize)
 {
