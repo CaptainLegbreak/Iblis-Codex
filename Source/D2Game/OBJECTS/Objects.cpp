@@ -264,19 +264,6 @@ struct D2UnkPairStrc
     int nSecond;
 };
 
-struct D2Unk0056DCC0Strc
-{
-    int nUnk0x00;
-    int nUnk0x04;
-    int nUnk0x08;
-    int f_C;
-    int f_10;
-    int nUnk0x14;
-    int nUnk0x18;
-    int nUnk0x1C;
-    void* pUnk0x20;
-};
-
 enum D2C_UnitFlags
 {
     UNITFLAG_TARGETABLE = 0x00000002,

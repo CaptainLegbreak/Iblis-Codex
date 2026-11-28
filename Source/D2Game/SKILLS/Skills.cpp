@@ -444,14 +444,6 @@ typedef void (__fastcall* SUNIT_IterateFn)(D2GameStrc* pGame, D2UnitStrc* pUnit,
 
 
 
-typedef void (__fastcall* LevelCallback)(unsigned int, int);
-
-struct D2ServerCallbacks
-{
-    char unk_00[44];
-    LevelCallback levelUp;
-};
-
 extern D2ServerCallbacks* gpServerCallbacks; // 0x00883D50
 
 extern const unsigned int gdwInvBitMasks[]; // 0x006CE2E8
@@ -3246,19 +3238,6 @@ void __fastcall SKILLS_ApplyAreaEffect(D2GameStrc* pGame, D2EffectStrc* pEffect)
 }
 
 struct D2Unk0056DCC0Strc;
-
-struct D2Unk0056DCC0Strc
-{
-    int nUnk0x00;
-    int nUnk0x04;
-    int nUnk0x08;
-    int f_C;
-    int f_10;
-    int nUnk0x14;
-    int nUnk0x18;
-    int nUnk0x1C;
-    void* pUnk0x20;
-};
 
 void __fastcall SKILLS_ApplyAreaEffect(D2GameStrc* pGame, D2Unk0056DCC0Strc* pRecord); // 0x0056DCC0
 
