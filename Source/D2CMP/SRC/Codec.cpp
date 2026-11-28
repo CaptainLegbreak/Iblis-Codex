@@ -861,7 +861,7 @@ int __fastcall CodecDecodeDccData(unsigned char* pData, D2PoolSystemStrc* pMemPo
                         pHeader->nXOffset = pDone->nXOffset;
                         pHeader->nYOffset = pDone->nYOffset;
                         pHeader->nLength = pDone->nCodedBytes;
-                        pHeader->unk0x14 = 0;
+                        pHeader->nExtraLength = 0;
                         pHeader->nNextBlock = 0;
                         if (!CodecEncodeSprite(pDone, pHeader, pHeader->abData))
                         {
@@ -871,7 +871,7 @@ int __fastcall CodecDecodeDccData(unsigned char* pData, D2PoolSystemStrc* pMemPo
                             FOG_DisplayHalt("", sub_00408090(), 0x660);
                             exit(-1);
                         }
-                        pOut += pHeader->nLength + pHeader->unk0x14 + 0x23;
+                        pOut += pHeader->nLength + pHeader->nExtraLength + 0x23;
                         nPrevFrame = tIt.nFrame;
                     }
                 }
