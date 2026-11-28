@@ -73,16 +73,9 @@ void __fastcall PLAYERLIST_AddRosterInfo(int nUnitId1, int nUnitId2)
         return;
     }
 
-    D2RosterInfoStrc** ppSearch = ROSTER_GetRosterInfoList(nUnitId1);
-    if (ppSearch)
+    if (PLAYERLIST_FindRosterInfo(nUnitId1, nUnitId2))
     {
-        for (D2RosterInfoStrc* pRosterInfo = *ppSearch; pRosterInfo; pRosterInfo = pRosterInfo->pNext)
-        {
-            if (pRosterInfo->dwUnitId == nUnitId2)
-            {
-                return;
-            }
-        }
+        return;
     }
 
     D2RosterInfoStrc* pNew = (D2RosterInfoStrc*)FOG_Alloc(sizeof(D2RosterInfoStrc), ".\\UNIT\\PlayerList.cpp", 0x74, 0);
@@ -122,8 +115,6 @@ void __fastcall PLAYERLIST_InitGfxData(D2UnitStrc* pUnit)
 // 0x004DDDF0
 void __fastcall sub_004DDDF0_Nop(void* rows, void* data){
 }
-
-D2RosterInfoStrc* __stdcall sub_M121_Emit_004DC2F0(int nUnitId1, int nUnitId2) { return PLAYERLIST_FindRosterInfo(nUnitId1, nUnitId2); }
 
 // 0x004DC380
 void __fastcall PLAYERLIST_RemoveRosterInfo(int nUnitId1, int nUnitId2)
