@@ -8513,22 +8513,6 @@
    ]
   },
   {
-   "file": "Source/D2Launch/Unknown_0042E5A0.cpp",
-   "rank": 0,
-   "functions": [
-    {
-     "va": "0x0042E620",
-     "length": 10,
-     "name": "?isNewline@Unicode@@QBEHXZ"
-    },
-    {
-     "va": "0x0042E630",
-     "length": 32,
-     "name": "?isAlpha@Unicode@@QBEHXZ"
-    }
-   ]
-  },
-  {
    "file": "Source/D2Launch/Src/CharSel.cpp",
    "rank": 0,
    "functions": [
@@ -9016,6 +9000,16 @@
      "va": "0x0042E610",
      "length": 4,
      "name": "@sub_0042E610_GetValue@4"
+    },
+    {
+     "va": "0x0042E620",
+     "length": 10,
+     "name": "?isNewline@Unicode@@QBEHXZ"
+    },
+    {
+     "va": "0x0042E630",
+     "length": 32,
+     "name": "?isAlpha@Unicode@@QBEHXZ"
     },
     {
      "va": "0x0042E650",
