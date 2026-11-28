@@ -683,7 +683,7 @@ AFTER_BODY:
 }
 
 
-extern D2PanelButtonStrc gaNpcButtons[]; // 0x007BC9E0
+extern D2NpcButtonStrc gaNpcButtons[]; // 0x007BC9E0
 extern int gnButtonCount; // 0x00722160
 extern int gnButtonRow; // 0x0072215C
 extern int gaNpcButtonX[][4]; // 0x00722168
@@ -764,23 +764,23 @@ void __stdcall INV_HandleNpcClick(SMSGHANDLER_PARAMS* msg)
         if(y>=top && y<=gtNpcInvRect.nBottom) {
             int hasSelected=0;int selected=0;int clicked=-1;
             for(int i=0;i<gnButtonCount;++i) {
-                if(gaNpcButtons[i].nValue==1) {selected=i;hasSelected=1;}
+                if(gaNpcButtons[i].bActive==1) {selected=i;hasSelected=1;}
                 if(gnInvMouseX>gaNpcButtonX[gnButtonRow][i]+gnPanelOffsetX && gnInvMouseX<gaNpcButtonX[gnButtonRow][i]+gnPanelOffsetX+45 && gnInvMouseY>top && gnInvMouseY<gnPanelOffsetY+gnScreenHeight-0x41) clicked=i;
             }
             if(clicked!=-1) {
-                if(gaNpcButtons[clicked].bActive==1) {
+                if(gaNpcButtons[clicked].nId==1) {
                     sub_004B9A00(1,0,0,0,0);
                     if(hasSelected==1) {
                         if(clicked==selected) {
-                            gaNpcButtons[clicked].nValue=0;gnInvPanelMode=1;
+                            gaNpcButtons[clicked].bActive=0;gnInvPanelMode=1;
                             if(CUNIT_GetPlayerUnit()) {
                                 D2InventoryStrc* inventory=CUNIT_GetPlayerUnit()->pInventory;
                                 if(inventory && !INVENTORY_GetCursorItem(inventory)) CURSOR_SetCursorItemState(0);
                             }
                         } else {
-                            gaNpcButtons[clicked].nValue=1;gaNpcButtons[selected].nValue=0;
+                            gaNpcButtons[clicked].bActive=1;gaNpcButtons[selected].bActive=0;
                         }
-                    } else gaNpcButtons[clicked].nValue=1;
+                    } else gaNpcButtons[clicked].bActive=1;
                     gbPanelButtonClicked=1;
                 } else {INV_ResetNpcButtons();gbPanelButtonClicked=0;}
             }
