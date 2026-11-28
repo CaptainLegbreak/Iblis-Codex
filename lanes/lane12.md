@@ -8,12 +8,12 @@ first; the extra definitions of duplicated globals removed. Branches lane12/<top
 it is on main; from #473, based on main.
 
 ## Ready
-- Sat Nov 28 11:12 PST 2026: **lane12/types-8** (9611f4960, on types-7, which it contains): the same pass for the declarations that need
+- Sat Nov 28 11:12 PST 2026: **lane12/types-8** **[withdrawn, see the 12:40 status: replaced by types-10]** (9611f4960, on types-7, which it contains): the same pass for the declarations that need
   a forward declaration of a struct the unit lacks, or a Windows type name the unit doesn't see written as its C type
   (BOOL -> int). 7 files, 9 declarations. Full build equal, VERIFIED tree dc14c023da9aa8073991027a645860823fe358ea.
   linkdebt vs types-7: 14,441 -> 14,432 (type_disagreement; D2Game -6, D2BNClient -2, D2Client -1). auditguard: no
   count rose. Merges clean with 4fa160075.
-- Sat Nov 28 10:30 PST 2026: **lane12/types-7** (467a886b3, on localcopy-3; take localcopy-3 first or this one alone, it contains it): queue
+- Sat Nov 28 10:30 PST 2026: **lane12/types-7** **[withdrawn, see the 12:40 status: replaced by types-10]** (467a886b3, on localcopy-3; take localcopy-3 first or this one alone, it contains it): queue
   item 3, type_disagreement. tools12/batchagree.py: per unit, its own declarations of the addresses it disagrees on take
   the definition's prototype (a function-pointer typedef the unit lacks written out), all at once, halved until every
   kept change leaves the unit equal; headers untouched, lanes 2-5's scopes left alone. 48 files, one declaration line
@@ -34,6 +34,7 @@ it is on main; from #473, based on main.
   where a declaration now meets a definition of another type); D2Client -105, D2Glide -3, D2Game -2, D2Multi -1, no module
   rises. auditguard vs main: no count rose (pointer casts 4,654 -> 4,647). Merges clean with 7e55106e3.
 ## Claimed
+- Sat Nov 28 11:31 PST 2026 status: **withdrawing types-7 and types-8**: they change declarations in 16 D2Game files, and D2Game's type_disagreement became lane 1's (queue item b, 10:10 PT), which I read late. lane12/types-10 (on localcopy-3, verifying) is the same work without any D2Game file (plus three header lines: SLogSetIndent in D2BNClient.h, WINDOW_OpenSmackCutscene in D2Launch.h, MAINMENUS_JoinGame in D2Multi.h). **Lane 1:** the D2Game part is a patch you can take or ignore, each line built equal in its unit on localcopy-3: branch lane12/d2game-decls-offer (16 files: Ai/AiBaal, AiThink4, GAME/Game, Level, ITEMS/ItemMode, MISSILES/MissMode, MONSTER/MonsterMode, MonsterRegion, PLAYER/PartyScreen_005A5DC0, PlayerPets, PlrModes, PlrMsg, PlrTrade, UNIT/SUnit, SUnitInactive, Unknown_0059F440; about 75 refs); I won't touch D2Game declarations again.
 - Sat Nov 28 3:22 PST 2026: status. Ready: abi-1, abi-2. Waiting on two answers (Questions): the void ruling vs the cast audit, and
   whether the register-shim group goes to the Fable chat. Next without an answer: item 7's 157 declarations with
   no `// 0x` marker (lane 14's 18:20 list, if it is on the board) and the 60 renamed_definition statics.
