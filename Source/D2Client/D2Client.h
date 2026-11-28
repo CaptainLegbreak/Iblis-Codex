@@ -221,7 +221,6 @@ extern const char gszDataGlobal_006D4118[]; // 0x006D4118
 extern const char gszEmptyString[]; // 0x006CC837
 extern const char gszFormatInt_006D57BC[]; // 0x006D57BC
 extern const char* gaszQuestCelNames[]; // 0x006DA2C8
-extern const int gaElemDamageColors[4]; // 0x006DBEE4
 extern const int gaHitRingX[18]; // 0x006DB540
 extern const int gaHitRingY[18]; // 0x006DB588
 extern const int gaRandomCurseSkills[]; // 0x006DA5DC

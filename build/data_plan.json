@@ -1016,22 +1016,13 @@
    "state": "included"
   },
   "Source/D2Client/UI/SkillDesc.cpp": {
-   "bytes": 646,
-   "definitions": 19,
+   "bytes": 710,
+   "definitions": 21,
    "externs": [
     "extern \"C\" void __cdecl SKILLSMON_DescIfRecord(); // 0x004EC040"
    ],
    "fn_types": {},
    "include": "gen/data/Source/D2Client/UI/SkillDesc.inc",
-   "lang": "cpp",
-   "state": "included"
-  },
-  "Source/D2Client/Unknown_004E89A0.cpp": {
-   "bytes": 64,
-   "definitions": 2,
-   "externs": [],
-   "fn_types": {},
-   "include": "gen/data/Source/D2Client/Unknown_004E89A0.inc",
    "lang": "cpp",
    "state": "included"
   },
@@ -68095,7 +68086,7 @@
    "cname": null,
    "declared": true,
    "decorated": null,
-   "file": "Source/D2Client/Unknown_004E89A0.cpp",
+   "file": "Source/D2Client/UI/SkillDesc.cpp",
    "form": "declared",
    "fwd": null,
    "head": "extern const int gaElemDamageColors[4] = ",
@@ -68125,7 +68116,7 @@
    "cname": null,
    "declared": true,
    "decorated": null,
-   "file": "Source/D2Client/Unknown_004E89A0.cpp",
+   "file": "Source/D2Client/UI/SkillDesc.cpp",
    "form": "declared",
    "fwd": null,
    "head": "extern const D2ElemDamageStatsStrc gaElemDamageStats[4] = ",
