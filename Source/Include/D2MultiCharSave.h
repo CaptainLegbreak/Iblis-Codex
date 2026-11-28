@@ -5,22 +5,22 @@
 
 struct D2CharSaveHeaderStrc
 {
-    unsigned int dwMagic;
-    unsigned int dwVersion;
-    unsigned int dwSize;
-    unsigned int dwChecksum;
-    char unk0x10[0x13F];
+    unsigned int dwMagic; // 0x00
+    unsigned int dwVersion; // 0x04
+    unsigned int dwSize; // 0x08
+    unsigned int dwChecksum; // 0x0C
+    char unused0x10[0x13F]; // 0x10
 };
 
 struct D2CharSaveFileStrc
 {
-    unsigned int dwMagic;
-    unsigned int dwVersion;
-    unsigned int dwSize;
-    unsigned int dwChecksum;
-    char unk0x10[0x08];
-    unsigned int dwOldFlags;
-    char unk0x1C[0x08];
-    unsigned int dwFlags;
-    char unk0x28[0x1FD8];
+    unsigned int dwMagic; // 0x00
+    unsigned int dwVersion; // 0x04
+    unsigned int dwSize; // 0x08
+    unsigned int dwChecksum; // 0x0C
+    char unused0x10[0x08]; // 0x10
+    unsigned int dwOldFlags; // 0x18
+    char unused0x1C[0x08]; // 0x1C
+    unsigned int dwFlags; // 0x24
+    char unused0x28[0x1FD8]; // 0x28
 };
