@@ -31,7 +31,7 @@ private:
     int m_nCurGateway;
 };
 
-extern int gnGatewayValue_007795BC; // 0x007795BC
+extern int gpfnGatewayDone; // 0x007795BC
 
 extern int gbGatewayFlag; // 0x00779954
 
@@ -135,23 +135,23 @@ extern D2CelFileStrc* gpDownloadPatchBckgCelFile; // 0x007797D8
 
 extern D2CelFileStrc* gpDownloadPatchBall2CelFile; // 0x007797DC
 
-extern D2CelFileStrc* gapCellFiles_007797E0[5]; // 0x007797E0
+extern D2CelFileStrc* gapAssassinCelFiles[5]; // 0x007797E0
 
-extern D2CelFileStrc* gapCellFiles_007797F4[5]; // 0x007797F4
+extern D2CelFileStrc* gapDruidCelFiles[5]; // 0x007797F4
 
-extern D2CelFileStrc* gapCellFiles_00779808[5]; // 0x00779808
+extern D2CelFileStrc* gapAmazonCelFiles[5]; // 0x00779808
 
-extern D2CelFileStrc* gapCellFiles_0077981C[5]; // 0x0077981C
+extern D2CelFileStrc* gapNecromancerCelFiles[5]; // 0x0077981C
 
-extern D2CelFileStrc* gapCellFiles_00779830[5]; // 0x00779830
+extern D2CelFileStrc* gapBarbarianCelFiles[5]; // 0x00779830
 
-extern D2CelFileStrc* gapCellFiles_00779844[5]; // 0x00779844
+extern D2CelFileStrc* gapSorceressCelFiles[5]; // 0x00779844
 
-extern D2CelFileStrc* gapCellFiles_00779858[5]; // 0x00779858
+extern D2CelFileStrc* gapPaladinCelFiles[5]; // 0x00779858
 
-extern D2CelFileStrc* gapCellFiles_00779888[3]; // 0x00779888
+extern D2CelFileStrc* gapNecromancerSCelFiles[3]; // 0x00779888
 
-extern D2CelFileStrc* gapCellFiles_0077989C[3]; // 0x0077989C
+extern D2CelFileStrc* gapSorceressSCelFiles[3]; // 0x0077989C
 
 // 0x0042E610
 extern "C" unsigned short __fastcall sub_0042E610_GetValue(const Value* object) { return object->value; }

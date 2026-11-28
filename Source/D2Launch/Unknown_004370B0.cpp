@@ -46,9 +46,9 @@ int __fastcall D2Win_10051(D2WinControlStrc* pTextBox, const Unicode* wszText, i
 
 void __fastcall MAINMENUS_ShowText(const Unicode* pText, D2LaunchDoneFn pfnDone); // 0x00433450
 
-void __fastcall sub_0042E6B0(int nValue); // 0x0042E6B0
+void __fastcall MAINMENUS_SetGatewayFlag(int nValue); // 0x0042E6B0
 
-void __fastcall sub_0042E6A0(void (__cdecl* pfnCallback)()); // 0x0042E6A0
+void __fastcall MAINMENUS_SetGatewayValue(void (__cdecl* pfnCallback)()); // 0x0042E6A0
 
 void __cdecl CHARSEL_SetCancelled(); // 0x0043B810
 
@@ -511,7 +511,7 @@ void __cdecl MAINMENUS_CreateStatusScreen()
 {
     gdwStatusStart = GetTickCount();
     MAINMENUS_DestroyControls();
-    sub_0042E6B0(0x1);
+    MAINMENUS_SetGatewayFlag(0x1);
     D2WinControlStrc* pFrame = MAINMENUS_CreateFromTemplate(0xE2);
     D2Win_10033(pFrame, 0x0);
     D2Win_10030_CONTROL_ToggleFourthFlag(pFrame, 0x1);
@@ -526,7 +526,7 @@ void __cdecl MAINMENUS_CreateStatusScreen()
     D2Win_10030_CONTROL_ToggleFourthFlag(gpCounterText, 0x1);
     gnStatusStringId = -1;
     gnStatusDots = 0x0;
-    sub_0042E6A0(CHARSEL_SetCancelled);
+    MAINMENUS_SetGatewayValue(CHARSEL_SetCancelled);
     MAINMENUS_UpdateStatus();
 }
 
