@@ -19225,7 +19225,7 @@
     {
      "va": "0x00472890",
      "length": 823,
-     "name": "?sub_00472890_InitWeather@@YIXH@Z"
+     "name": "?GFX_InitLevelWeather@@YIXH@Z"
     },
     {
      "va": "0x00472BD0",
