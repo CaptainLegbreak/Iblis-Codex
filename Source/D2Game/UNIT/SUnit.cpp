@@ -86,8 +86,6 @@ struct Obj00554190;
 
 struct D2SkillsTxt;
 
-struct Obj00554650;
-
 struct D2MonsterDataStrc;
 
 struct D2MonStatsTxt;
@@ -246,8 +244,6 @@ void __stdcall STATLIST_SetStat(D2StatListStrc* pStatList, int nStatId, int nVal
 typedef int (__fastcall* EventTimerCallback)(D2GameStrc* pGame, D2UnitStrc* pUnit, int nEventType, int a4, int a5);
 
 void __fastcall EVENT_DeleteTimersByCallback(D2GameStrc* pGame, D2UnitStrc* pUnit, int nEvent, EventTimerCallback pCallback); // 0x00540EA0
-
-struct Obj00554650 { unsigned char bUnknown00[0x60]; unsigned int dwFlags60; };
 
 D2ActiveRoomStrc* __fastcall SUNIT_GetValidNextRoom(D2GameStrc* pGame, D2UnitStrc* pUnit); // 0x005545C0
 
@@ -2971,12 +2967,15 @@ D2ActiveRoomStrc* __fastcall SUNIT_GetValidNextRoom(D2GameStrc* pGame, D2UnitStr
 }
 
 // 0x00554650
-extern "C" __declspec(dllexport) int __fastcall SUNITDMG_SetHitClass(Obj00554650* pObj, unsigned int dwBits) {
-    unsigned int dwFlags = pObj->dwFlags60;
-    if (dwFlags & 0xF0) {
+int __fastcall SUNITDMG_SetHitClass(D2DamageStrc* pDamage, unsigned int nHitClass)
+{
+    const unsigned int dwHitClass = pDamage->dwHitClass;
+    if (dwHitClass & 0xF0)
+    {
         return 0;
     }
-    pObj->dwFlags60 = dwFlags | dwBits;
+
+    pDamage->dwHitClass = dwHitClass | nHitClass;
     return 1;
 }
 
