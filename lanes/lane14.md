@@ -5,7 +5,7 @@ delete what is done. The queue is in COORDINATOR.md under "LANE 14 QUEUE".
 
 ## Ready
 
-- Sat Nov 28 08:21 PST 2026: **lane14/scaffolding-7** (64ea59ea3, on main 7e55106e3 = #511; merge-tree clean on #512). Queue item 3, sixth batch: 3 emit helpers go: Skills.cpp (SKILLS_GetSkillById is SKILLS_GetSkillByIdAndOwner and calls it), PlayerList.cpp (PLAYERLIST_FindRosterInfo in PLAYERLIST_AddRosterInfo), Missile.cpp (MISSILE_ApplyAnimSpeedSteps in MISSILE_CltDoAnimSpeedSteps, declared ahead of its use). VERIFIED tree 85173d48801d460476f4de4bd41d1c4c92cbb2a3; Game.exe identical. Audit guard: emit helpers 238 -> 235, nothing rose. Linkdebt 14,792 -> 14,792, no module rising.
+- Sat Nov 28 09:37 PST 2026: **lane14/scaffolding-8** (6f6faf027, on main 635957bc2 = #513; merge-tree clean). Queue item 3, seventh batch: DrlgActivate.cpp (DRLGACTIVATE_Update records the room counts through DRLGACTIVATE_UpdateRoomsAllocationStats; its emit helper goes), SpriteCache.cpp (D2CMPSpriteCacheTakeNode 0x005FF3F0 gets its node through D2CMPSpriteCachePopFree instead of a hand copy), glTextureCache.cpp (duplicate sub_N19_TexPopHead of GLTEXTURECACHE_TexCachePopUsed 0x0050EA80 goes; GLTEXTURECACHE_TexCacheEvict calls the real one). VERIFIED tree ad578913f81136715f6133d157796d927ee5c307; Game.exe identical. Audit guard: emit helpers 235 -> 234, nothing rose. Linkdebt 14,756 -> 14,756, no module rising.
 
 
 
@@ -41,6 +41,7 @@ delete what is done. The queue is in COORDINATOR.md under "LANE 14 QUEUE".
 
 ## Status
 
+- Sat Nov 28 09:37 PST 2026: status. #513 took scaffolding-7. Ready: scaffolding-8. Iblis-Engine sync to #513 next. Continuing item 3.
 - Sat Nov 28 08:36 PST 2026: check-in. Ready: scaffolding-7 (merge-tree clean on #512). Iblis-Engine PR #27 syncs to #512 (#26 merged). Continuing item 3.
 - Sat Nov 28 08:21 PST 2026: status. #510/#511 took scaffolding-5 and -6. Ready: scaffolding-7. Iblis-Engine PR #26 syncs to #511 (913 unresolved, 396 duplicates).
 - Sat Nov 28 07:20 PST 2026: status. Ready: scaffolding-5 (still merges clean on #509), scaffolding-6. Iblis-Engine PR #25 syncs to #509. What's left of the emit helpers is mostly the harder kind: statics whose callers are in other units, several statics per helper, or calls whose inlined copy builds a different register assignment (spellsel's volatile y, SkillDesc's curse divisor); I'm taking them one at a time.
