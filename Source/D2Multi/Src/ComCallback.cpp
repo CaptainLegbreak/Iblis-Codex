@@ -32,6 +32,7 @@
 #include "D2ClientApi.h"
 #include "D2WinApi2.h"
 #include "D2LaunchApi.h"
+#include "D2WinControls.h"
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
 
@@ -112,13 +113,13 @@ extern D2LaunchNameNodeStrc* gpNameList; // 0x0077BDB4
 
 extern "C" char* __cdecl strcpy(char* szDst, const char* szSrc);
 
-void __fastcall BUTTON_SetIsPressed(D2WinControlStrc* pButton, int bIsPressed); // 0x005009A0
+extern "C" void __fastcall BUTTON_SetIsPressed(D2WinButtonStrc* pButton, int bIsPressed); // 0x005009A0
 
 int __fastcall MAINMENUS_RequestProfile(int nA, int nB, int nC, int nD); // 0x00440CA0
 
 void __cdecl CHATDLG_CreateProfileControls(); // 0x00443D50
 
-int __stdcall CONTROL_SetFocusedEditBox(D2WinControlStrc* pEditBox); // 0x004F91C0
+int __stdcall CONTROL_SetFocusedEditBox(D2WinEditBoxStrc* pEditBox); // 0x004F91C0
 
 
 
@@ -758,7 +759,7 @@ void __cdecl COMCALLBACK_BuildCreateScreen()
         sub_004FDAD0_SetKeyCallback(gpMaxPlayerControl, D2Win_10078_IsNumber);
         sub_004FDB00_SetEnterCallback(gpMaxPlayerControl, sub_004456B0_OnEnter);
         gpLevelDiffCheck = (D2WinButtonStrc *)CONTROL_Create(&gtLevelDiffCheckInit);
-        BUTTON_SetIsPressed((D2WinControlStrc *)(D2WinButtonStrc*)gpLevelDiffCheck, 1);
+        BUTTON_SetIsPressed(gpLevelDiffCheck, 1);
         gpLevelDiffBoxImage = CONTROL_Create(&gtLevelDiffBoxImageInit);
         gpLevelDiffEdit = CONTROL_Create(&gtLevelDiffEditInit);
         sub_004FFE10_SetTextA(gpLevelDiffEdit, gszLevelDiffText);
@@ -829,7 +830,7 @@ void __cdecl COMCALLBACK_BuildCreateScreen()
         sub_004FC9B0_SetText(gpHellLabel, D2LANG_GetStringFromTblIndex(0x2720), 4, 0, 0);
         if (dwDifficulty == 2)
         {
-            BUTTON_SetIsPressed((D2WinControlStrc *)(D2WinButtonStrc*)gpHellRadio, 1);
+            BUTTON_SetIsPressed(static_cast<D2WinButtonStrc*>(gpHellRadio), 1);
             gnDiffSelect = 2;
             gpCharInfo->nByte210 = 2;
             bSelected = 1;
@@ -845,7 +846,7 @@ void __cdecl COMCALLBACK_BuildCreateScreen()
         sub_004FC9B0_SetText(gpNightmareLabel, D2LANG_GetStringFromTblIndex(0x2721), 4, 0, 0);
         if (dwDifficulty == 1)
         {
-            BUTTON_SetIsPressed((D2WinControlStrc *)(D2WinButtonStrc*)gpNightmareRadio, 1);
+            BUTTON_SetIsPressed(static_cast<D2WinButtonStrc*>(gpNightmareRadio), 1);
             gnDiffSelect = 1;
             gpCharInfo->nByte210 = 1;
             bSelected = 1;
@@ -861,10 +862,10 @@ void __cdecl COMCALLBACK_BuildCreateScreen()
     gpNormalRadio = CONTROL_Create(&gtNormalRadioInit);
     if (!bSelected)
     {
-        BUTTON_SetIsPressed((D2WinControlStrc *)(D2WinButtonStrc*)gpNormalRadio, 1);
+        BUTTON_SetIsPressed(static_cast<D2WinButtonStrc*>(gpNormalRadio), 1);
         gnDiffSelect = 0;
     }
-    CONTROL_SetFocusedEditBox((D2WinControlStrc *)(D2WinEditBoxStrc*)gpCreateName);
+    CONTROL_SetFocusedEditBox(static_cast<D2WinEditBoxStrc*>((D2WinEditBoxStrc*)gpCreateName));
     if (MCPCONNECT_QueryAddress())
         CHATDLG_OnLevelRestrictToggle(0);
 }
@@ -876,9 +877,9 @@ int __stdcall COMCALLBACK_OpenJoinScreen(int nArg)
     CHATDLG_ResetLaunchState();
     gnChatLaunchMode = 3;
     CHATDLG_CreateJoinScreen();
-    BUTTON_SetIsPressed(gapChatDlgControls[CHATINIT_CONTROL_7], 0);
-    BUTTON_SetIsPressed(gapChatDlgControls[CHATINIT_CREATESCREENBUTTON], 0);
-    BUTTON_SetIsPressed(gapChatDlgControls[CHATINIT_CONTROL_C], 0);
+    BUTTON_SetIsPressed(static_cast<D2WinButtonStrc*>(gapChatDlgControls[CHATINIT_CONTROL_7]), 0);
+    BUTTON_SetIsPressed(static_cast<D2WinButtonStrc*>(gapChatDlgControls[CHATINIT_CREATESCREENBUTTON]), 0);
+    BUTTON_SetIsPressed(static_cast<D2WinButtonStrc*>(gapChatDlgControls[CHATINIT_CONTROL_C]), 0);
     return 1;
 }
 
@@ -887,9 +888,9 @@ int __stdcall COMCALLBACK_OpenCreateScreen(int nArg)
 {
     CHATDLG_ResetLaunchState();
     COMCALLBACK_BuildCreateScreen();
-    BUTTON_SetIsPressed(gapChatDlgControls[CHATINIT_CONTROL_7], 0);
-    BUTTON_SetIsPressed(gapChatDlgControls[CHATINIT_JOINSCREENBUTTON], 0);
-    BUTTON_SetIsPressed(gapChatDlgControls[CHATINIT_CONTROL_C], 0);
+    BUTTON_SetIsPressed(static_cast<D2WinButtonStrc*>(gapChatDlgControls[CHATINIT_CONTROL_7]), 0);
+    BUTTON_SetIsPressed(static_cast<D2WinButtonStrc*>(gapChatDlgControls[CHATINIT_JOINSCREENBUTTON]), 0);
+    BUTTON_SetIsPressed(static_cast<D2WinButtonStrc*>(gapChatDlgControls[CHATINIT_CONTROL_C]), 0);
     return 1;
 }
 
