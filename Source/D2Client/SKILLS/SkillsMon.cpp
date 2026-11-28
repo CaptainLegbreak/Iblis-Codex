@@ -548,6 +548,35 @@ int __fastcall SKILLSMON_RepeatOnTarget(D2UnitStrc* pUnit, int nSkillId, int nSk
     return 1;
 }
 
+inline D2SkillsTxt* DATATBLS_GetSkillsTxtRecord(int nSkillId)
+{
+    if (nSkillId >= 0 && nSkillId < sgptDataTables->nSkillsTxtRecordCount)
+    {
+        return &sgptDataTables->pSkillsTxt[nSkillId];
+    }
+
+    return 0;
+}
+
+// 0x004E24D0
+int __fastcall GFXUTIL_CltDoMissileA(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
+{
+    D2SkillsTxt* pSkillsTxtRecord = DATATBLS_GetSkillsTxtRecord(nSkillId);
+    if (!pSkillsTxtRecord)
+    {
+        return 0;
+    }
+
+    const int nMissileId = pSkillsTxtRecord->wCltMissileA;
+    if (nMissileId >= 0 && nMissileId < sgptDataTables->nMissilesTxtRecordCount)
+    {
+        AUTOMAP_RequestAtTarget(pUnit, nMissileId, nSkillId, nSkillLevel);
+        return 1;
+    }
+
+    return 0;
+}
+
 // 0x004E2530
 int __fastcall SKILLSMON_SpreadTwoMissiles(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
 {
