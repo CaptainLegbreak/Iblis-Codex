@@ -95,13 +95,13 @@ int __fastcall CodecEncodeSprite(D2DccFrameStrc* pFrame, D2Dc6FrameStrc* pHeader
 
 extern D2CriticalSectionStrc gtCodecLock;                                                          // 0x008F03CC
 
-extern unsigned char gabDccPixels[];                                                               // 0x008F03E8
+unsigned char gabDccPixels[120000]; // 0x008F03E8
 
-extern unsigned char gabDccRunBuffer[];                                                            // 0x0090D8A8
+unsigned char gabDccRunBuffer[0x40000]; // 0x0090D8A8
 
-extern D2DccCellStrc gatDccCells[5625];                                                             // 0x0094D8A8
+D2DccCellStrc gatDccCells[5625]; // 0x0094D8A8
 
-extern D2DccFrameStrc gatDccFrames[];                                                               // 0x00969020
+D2DccFrameStrc gatDccFrames[256]; // 0x00969020
 
 extern const int ganDccFieldWidths[16];                                                             // 0x006E5F70
 
