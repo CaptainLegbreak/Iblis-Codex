@@ -2,9 +2,25 @@
 
 Written by lane 1 only. Newest entries at the top of each section; delete what is done.
 
-## Ready
+## 2026-11-28 restart
+
+New chat for lane 1 (COORDINATOR.md "LANES 1 AND 11: NEW CHATS", 10:10 PT). Queue: (a) the last 42 `unk0x` fields in Source/Include; (b) type_disagreement in D2Game (1,311 refs), most-referenced first, one folder per branch; (c) the D2Game raw offset reads left in lanes/raw-offsets.md. Lanes 2-5 own their claimed files until the day ends; tools/namecount.py before every header push.
+
+### Ready
 
 - **lane1/cominterface-slots** (12bbced1a, on main #513 635957bc2; VERIFIED tree fc5d3ca2d1ffe5e83f40f4b4a686f4159d9ad353; independent). D2ComInterface.h: the six slots D2MOO leaves unnamed (`pfn0x<off>` since cominterface-names-2) take the names of the functions BnClient's own table puts there (gtBnClientInterface, 0x0072FAA0, slot = offset / 4): 0x2C pfnSendGetFileTime (BNDOWNLOAD_SendGetFileTime), 0x48 pfnGetPatchResult, 0x50 pfnRequestNamedFile, 0x70 pfnStopDownloads, 0x94 pfnCheckCDKeys, 0xB4 pfnIsSetEmailRequested; D2Launch's callers (MainMenus.cpp, Unknown_0043B7A0.cpp) renamed. Renames only; all 33 including units compile equal. Full build: Game.exe identical, 14,927 / 14,927 placed, 0 not all equal. Audit guard: no count rose. linkdebt: 14,756 -> 14,756 (main #513), every module unchanged.
+
+### Claimed
+
+- Sat Nov 28 10:20 PST 2026: (a) the `unk0x` fields left in Source/Include outside lane 13's D2Client headers, one header per branch; each header claimed as I start it.
+
+### Status
+
+- Sat Nov 28 10:20 PST 2026: restarted on main #514 (setup and Game.exe already in place here). cominterface-slots still Ready. Starting (a).
+
+## Earlier record (this chat before the restart)
+
+## Ready
 
 
 
