@@ -282,7 +282,7 @@ int __stdcall STATLIST_UnitGetStatValue(D2UnitStrc* pUnit, int nStatId, unsigned
 
 int __stdcall UNITS_IsObjectInInteractRange(D2UnitStrc* pUnit, D2UnitStrc* pObject);                        // 0x00623660
 
-void __stdcall D2Common_10153(D2DynamicPathStrc* pDynamicPath);                                             // 0x00648730
+void __stdcall PATH_ClearPathingFlagAndPoints(D2DynamicPathStrc* pDynamicPath);                                             // 0x00648730
 
 void __stdcall PATH_SetTargetUnit(D2DynamicPathStrc* pPath, D2UnitStrc* pTargetUnit);                       // 0x00648B90
 
@@ -1516,7 +1516,7 @@ check_range:
         if (pMonStatsTxt && (pMonStatsTxt->nMonStatsFlags[1] & gdwBitMasks[1]) && (pMonStatsTxt->nMonStatsFlags[1] & gdwBitMasks[0]))
         {
             if (pTarget->pDynamicPath)
-                D2Common_10153(pTarget->pDynamicPath);
+                PATH_ClearPathingFlagAndPoints(pTarget->pDynamicPath);
             pUnit = pCmd->pTarget;
             const int nId = !pUnit ? -1 : pUnit->dwUnitId;
             const int nType = !pCmd->pTarget ? 6 : pCmd->pTarget->dwUnitType;
@@ -2245,7 +2245,7 @@ extern D2PlayerModeInfoStrc gaPlayerModeInfo[]; // 0x00711E00
 struct D2DynamicPathStrc;
 struct D2RoomStrc;
 void __stdcall D2Common_10230(D2DynamicPathStrc* pPath, D2UnitStrc* pUnit, int nArg1, int nArg2, int nArg3); // 0x00650C60
-void __stdcall sub_0063E510_FillInventoryTables(D2UnitStrc* pUnit, unsigned char* pTableA, unsigned char* pTableB); // 0x0063E510
+void __stdcall INVENTORY_GetItemSaveGfxInfo(D2UnitStrc* pUnit, unsigned char* pTableA, unsigned char* pTableB); // 0x0063E510
 D2UnitStrc* __stdcall D2Common_10958(D2UnitStrc*, int); // 0x00643A00
 struct D2InventoryStrc;
 extern D2PlayerModeInfoStrc gaPlayerModeInfo[];                                                    // 0x00711E00
@@ -2268,7 +2268,7 @@ int __fastcall sub_004630E0_GetPlayerTableA(unsigned char* pTable, unsigned int 
     if (nSize < sizeof(aOther) || !pPlayer)
         return 0;
     memset(pTable, 0xFF, sizeof(aOther));
-    sub_0063E510_FillInventoryTables(pPlayer, pTable, aOther);
+    INVENTORY_GetItemSaveGfxInfo(pPlayer, pTable, aOther);
     return 1;
 }
 
@@ -2280,7 +2280,7 @@ int __fastcall sub_00463130_GetPlayerTableB(unsigned char* pTable, unsigned int 
     if (nSize < sizeof(aOther) || !pPlayer)
         return 0;
     memset(pTable, 0xFF, sizeof(aOther));
-    sub_0063E510_FillInventoryTables(pPlayer, aOther, pTable);
+    INVENTORY_GetItemSaveGfxInfo(pPlayer, aOther, pTable);
     return 1;
 }
 

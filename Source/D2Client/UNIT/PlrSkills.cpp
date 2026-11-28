@@ -45,16 +45,16 @@ extern D2DataTablesStrc* sgptDataTables; // 0x00744304
 
 extern unsigned int gdwBitMasks_006CE268[]; // 0x006CE268
 void __fastcall GFX_ResetGfx(D2UnitStrc* pUnit); // 0x0046F000
-int __fastcall sub_004B9A00(int nSoundId, D2UnitStrc* pUnit, int nArg2, int nArg3, int nArg4); // 0x004B9A00
+int __fastcall SOUNDINST_PlaySound(int nSoundId, D2UnitStrc* pUnit, int nArg2, int nArg3, int nArg4); // 0x004B9A00
 void __stdcall PLRSKILLS_UpdateStateColor(D2UnitStrc* pUnit); // 0x004D97F0
 void __fastcall PLRSKILLS_StartStateOverlays(D2UnitStrc* pUnit, int nState); // 0x004D9920
-void __stdcall STATLIST_SetStat(D2StatListStrc* pStatList, int nStatId, int nValue, unsigned short nLayer); // 0x00627150
+void __stdcall STATLIST_SetStatIfListIsValid(D2StatListStrc* pStatList, int nStatId, int nValue, unsigned short nLayer); // 0x00627150
 int __fastcall SPELLSEL_GetSkillMaxLevel(int nSkillId); // 0x004AA8B0
 int __stdcall sub_K06_EmitGettier1(int nValue);
 void __stdcall sub_K06_EmitPuttier1(int nValue, int nOther);
 int __stdcall sub_K06_EmitGettier2(int nValue);
 void __stdcall sub_K06_EmitPuttier2(int nValue, int nOther);
-void __fastcall sub_004BA790_ReleaseUnitSfx(void* pUnitSfx, D2UnitStrc* pUnit, int bForce); // 0x004BA790
+void __fastcall SOUNDINST_UpdateUnitHint(void* pUnitSfx, D2UnitStrc* pUnit, int bForce); // 0x004BA790
 D2ActiveRoomStrc* __fastcall COLLISION_GetRoomBySubTileCoordinates(D2ActiveRoomStrc* pRoom, int nSubtileX, int nSubtileY); // 0x00463740
 
 
@@ -386,7 +386,7 @@ void __fastcall PLRSKILLS_StateTieredOverlays(D2UnitStrc* pUnit, int nState)
     const int nOverlay4 = GetOverlay(pTxt->wOverlay[3]);
     const int nOldTier = STATLIST_GetStatValue(pStatList, STAT_SHORTPARAM1, 0);
     const int nTier = GetThirdsTier(nValue, nTotal);
-    STATLIST_SetStat(pStatList, STAT_SHORTPARAM1, nTier, 0);
+    STATLIST_SetStatIfListIsValid(pStatList, STAT_SHORTPARAM1, nTier, 0);
     if (nTier > nOldTier)
     {
         PLRSKILLS_StateOverlays(pUnit, nState);
@@ -568,7 +568,7 @@ void __fastcall PLRSKILLS_StateTieredOverlayPairs(D2UnitStrc* pUnit, int nState)
     const int nOverlay3 = GetOverlay(pTxt->wOverlay[2]);
     const int nOldTier = STATLIST_GetStatValue(pStatList, STAT_SHORTPARAM1, 0);
     const int nTier = GetThirdsTier(nValue, nTotal);
-    STATLIST_SetStat(pStatList, STAT_SHORTPARAM1, nTier, 0);
+    STATLIST_SetStatIfListIsValid(pStatList, STAT_SHORTPARAM1, nTier, 0);
     if (nTier > nOldTier)
     {
         PLRSKILLS_StateOverlayPairs(pUnit, nState);
@@ -647,7 +647,7 @@ void __fastcall PLRSKILLS_StatePlaySkillSound(D2UnitStrc* pUnit, int nState)
     D2SkillsTxt* pSkillsTxtRecord = DATATBLS_GetSkillsTxtRecordStd(STATLIST_GetStatValue(pStatList, STAT_MODIFIERLIST_SKILL, 0));
     if (pSkillsTxtRecord && pSkillsTxtRecord->wPrgSound > 0)
     {
-        sub_004B9A00(pSkillsTxtRecord->wPrgSound, pUnit, 0, 0, 0);
+        SOUNDINST_PlaySound(pSkillsTxtRecord->wPrgSound, pUnit, 0, 0, 0);
     }
 }
 
@@ -666,7 +666,7 @@ void __fastcall PLRSKILLS_StateStopSkillSound(D2UnitStrc* pUnit, int nState)
         void* pUnitSfx = UNITSND_FindUnitSfxInRange(pUnit, pSkillsTxtRecord->wPrgSound);
         if (pUnitSfx)
         {
-            sub_004BA790_ReleaseUnitSfx(pUnitSfx, pUnit, 1);
+            SOUNDINST_UpdateUnitHint(pUnitSfx, pUnit, 1);
         }
     }
 }
@@ -1314,7 +1314,7 @@ void __fastcall PLRSKILLS_BeginState(D2UnitStrc* pUnit, int nState)
     }
     else if (pTxt->wOnSound >= 0)
     {
-        sub_004B9A00(pTxt->wOnSound, pUnit, 0, 0, 0);
+        SOUNDINST_PlaySound(pTxt->wOnSound, pUnit, 0, 0, 0);
     }
 
     STATES_ToggleState(pUnit, nState, 1);
@@ -1355,7 +1355,7 @@ void __fastcall PLRSKILLS_EndState(D2UnitStrc* pUnit, int nState)
         }
         if (pTxt->wOffSound >= 0)
         {
-            sub_004B9A00(pTxt->wOffSound, pUnit, 0, 0, 0);
+            SOUNDINST_PlaySound(pTxt->wOffSound, pUnit, 0, 0, 0);
         }
     }
 
@@ -1427,7 +1427,7 @@ D2StatListStrc* __fastcall PLRSKILLS_SetStateStat(D2UnitStrc* pUnit, D2StatListS
         }
     }
 
-    STATLIST_SetStat(pStatList, nStatId, nValue, nLayer);
+    STATLIST_SetStatIfListIsValid(pStatList, nStatId, nValue, nLayer);
 
     if (nStatId == STAT_UNIT_MODE)
     {
