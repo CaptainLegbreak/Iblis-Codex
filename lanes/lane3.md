@@ -22,7 +22,7 @@ Written by lane 3 only. Newest entries at the top of each section; delete what i
 - **/Ob2 is implied by /O2.** Removing `/Ob2` from a unit's flags changes nothing; to test a unit without auto-inlining add `/Ob1` after it.
 - **Tools:** `tools/c2diag/iblis_pp.py` reads `IBLIS_ROOT` (default /home/claude/iblis-codex), so set it to your worktree or it preprocesses another tree's file without saying so.
 
-### Per-file flags: first pass (16:35-18:10 UTC, #512)
+### Per-file flags: first pass (17:00 UTC, #512)
 
 Tested each unit with its module's default flags; listed are the functions that then differ.
 - **zlib (9 files): /Ob2 and /TC are genuine.** With /Ob1 (Storm's default) deflate.c loses 8 of 25 functions, crc32.c 4, inflate.c 3, trees.c 2: the whole library was built with its own options. /TC is a C library. The three files without /TC (inflate.c, inffast.c, inftrees.c) were C++ only because they included Storm.h: fixed on lane3/zlib-c (Ready when the full build ends). zlib's functions are all written `__fastcall`: that is /Gr for the library, a note for later.
@@ -31,7 +31,7 @@ Tested each unit with its module's default flags; listed are the functions that 
 
 ### Status
 
-- *18:10 UTC:* first findings above (Compiler notes, Per-file flags). Two small branches building: lane3/zlib-c and lane3/plain-monsterspawn.
+- *17:00 UTC:* first findings above (Compiler notes, Per-file flags). Two small branches building: lane3/zlib-c and lane3/plain-monsterspawn.
 - *16:35 UTC:* started. 82 `volatile` on #512: 21 are Interlocked prototypes or thread flags, 3 are comments, 1 is the accepted 0x4027C0 local; about 45 casts in 20 files are the work.
 
 
