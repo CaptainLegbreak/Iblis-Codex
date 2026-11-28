@@ -1767,9 +1767,8 @@ void __stdcall GAME_RemoveUntilableRooms(D2GameStrc* pGame)
 }
 
 // Out of line as in the original: it takes an argument in edi, a convention the compiler gives only a static whose callers are all in this object.
-// Kept noinline: GAME_UpdateProgress (0x0052D870) calls it out of line in the image; without it the compiler inlines it there.
 // 0x0052D310
-static __declspec(noinline) void GAME_DeleteInactiveItems(D2GameStrc* pGame)
+static void GAME_DeleteInactiveItems(D2GameStrc* pGame)
 {
     if (!(pGame->dwGameFrame % 1500))
     {
