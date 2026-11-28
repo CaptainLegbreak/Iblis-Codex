@@ -1682,113 +1682,45 @@ int __fastcall sub_0044CCA0(unsigned int nValue, unsigned int nUnused, int nLimi
     return nCount;
 }
 
-unsigned short __stdcall SFileGetLocale()
-{
-    return gwValue_0077905C;
-}
+unsigned short __stdcall SFileGetLocale(); // 0x004166F0
 
-void __stdcall sub_00416750_Nop()
-{
-}
+void __stdcall sub_00416750_Nop(); // 0x00416750
 
-void __stdcall sub_00416760_Nop()
-{
-}
+void __stdcall sub_00416760_Nop(); // 0x00416760
 
-char* __fastcall sub_004167A0_LinkNext(D2StormLinkStrc* pLink)
-{
-    return (int)pLink->m_next > 0 ? pLink->m_next : 0;
-}
+char* __fastcall sub_004167A0_LinkNext(D2StormLinkStrc* pLink); // 0x004167A0
 
-D2Storm4167B0Strc::~D2Storm4167B0Strc()
-{
-    f_0.Unlink();
-}
 
-char* __fastcall sub_004167F0_LinkNext(D2StormLinkStrc* pLink)
-{
-    return (int)pLink->m_next > 0 ? pLink->m_next : 0;
-}
 
-char* __fastcall sub_00416820_LinkNext(D2StormLinkStrc* pLink)
-{
-    return (int)pLink->m_next > 0 ? pLink->m_next : 0;
-}
+char* __fastcall sub_004167F0_LinkNext(D2StormLinkStrc* pLink); // 0x004167F0
 
-char* __fastcall sub_00416830_LinkNext(D2StormLinkStrc* pLink)
-{
-    return (int)pLink->m_next > 0 ? pLink->m_next : 0;
-}
+char* __fastcall sub_00416820_LinkNext(D2StormLinkStrc* pLink); // 0x00416820
 
-char* __fastcall sub_00416840_LinkRawNext(D2StormLinkStrc* pLink)
-{
-    return pLink->m_next;
-}
+char* __fastcall sub_00416830_LinkNext(D2StormLinkStrc* pLink); // 0x00416830
 
-char* __fastcall sub_00416850_LinkNext(D2StormLinkStrc* pLink)
-{
-    return (int)pLink->m_next > 0 ? pLink->m_next : 0;
-}
+char* __fastcall sub_00416840_LinkRawNext(D2StormLinkStrc* pLink); // 0x00416840
 
-char* __fastcall sub_00416860_LinkPrev(D2StormLinkStrc* pLink)
-{
-    D2StormLinkStrc* pPrev = pLink->m_prevlink->m_prevlink;
-    return (int)pPrev->m_next > 0 ? pPrev->m_next : 0;
-}
+char* __fastcall sub_00416850_LinkNext(D2StormLinkStrc* pLink); // 0x00416850
 
-char* __fastcall sub_00416880_LinkRawNext(D2StormLinkStrc* pLink)
-{
-    return pLink->m_next;
-}
+char* __fastcall sub_00416860_LinkPrev(D2StormLinkStrc* pLink); // 0x00416860
 
-D2Storm4168F0Strc::~D2Storm4168F0Strc()
-{
-    f_0.Unlink();
-}
+char* __fastcall sub_00416880_LinkRawNext(D2StormLinkStrc* pLink); // 0x00416880
 
-void __fastcall sub_004169F0_InitTerminator(D2StormListStrc* pList)
-{
-    pList->m_terminator.m_prevlink = &pList->m_terminator;
-    pList->m_terminator.m_next = (char*)~(unsigned int)&pList->m_terminator;
-}
 
-void __fastcall sub_00416A00_InitTerminator(D2StormListStrc* pList)
-{
-    pList->m_terminator.m_prevlink = &pList->m_terminator;
-    pList->m_terminator.m_next = (char*)~(unsigned int)&pList->m_terminator;
-}
 
-void __fastcall sub_00416A10_InitTerminator(D2StormListStrc* pList)
-{
-    pList->m_terminator.m_prevlink = &pList->m_terminator;
-    pList->m_terminator.m_next = (char*)~(unsigned int)&pList->m_terminator;
-}
+void __fastcall sub_004169F0_InitTerminator(D2StormListStrc* pList); // 0x004169F0
 
-void __fastcall sub_00416A20_InitTerminator(D2StormListStrc* pList)
-{
-    pList->m_terminator.m_prevlink = &pList->m_terminator;
-    pList->m_terminator.m_next = (char*)~(unsigned int)&pList->m_terminator;
-}
+void __fastcall sub_00416A00_InitTerminator(D2StormListStrc* pList); // 0x00416A00
 
-void __fastcall sub_00416A30_InitTerminator(D2StormListStrc* pList)
-{
-    pList->m_terminator.m_prevlink = &pList->m_terminator;
-    pList->m_terminator.m_next = (char*)~(unsigned int)&pList->m_terminator;
-}
+void __fastcall sub_00416A10_InitTerminator(D2StormListStrc* pList); // 0x00416A10
 
-int __fastcall sub_00416A90_TestField150(D2Storm416A90Strc* pRecord)
-{
-    if (pRecord && pRecord->n150)
-        return 1;
-    return 0;
-}
+void __fastcall sub_00416A20_InitTerminator(D2StormListStrc* pList); // 0x00416A20
 
-int __fastcall sub_00416AB0_TestField14C(D2Storm416A90Strc* pRecord)
-{
-    if (pRecord && pRecord->n14C)
-        return 1;
-    return 0;
-}
+void __fastcall sub_00416A30_InitTerminator(D2StormListStrc* pList); // 0x00416A30
+
+int __fastcall sub_00416A90_TestField150(D2Storm416A90Strc* pRecord); // 0x00416A90
+
+int __fastcall sub_00416AB0_TestField14C(D2Storm416A90Strc* pRecord); // 0x00416AB0
 
 static inline int TimerExpired(D2LoadingTimerStrc* pTimer)
 {
@@ -1827,133 +1759,53 @@ static inline unsigned int SEED_RollLimitedRandomNumberInline(D2SeedStrc* pSeed,
     return SEED_RollRandomNumberInline(pSeed) & (nMax - 1);
 }
 
-sub_0040F7D0::~sub_0040F7D0()
-{
-    f_0.Unlink();
-}
 
-sub_00417780::sub_00417780()
-{
-    f_0.m_prevlink = 0;
-    f_0.m_next = 0;
-}
 
-sub_00417810::~sub_00417810()
-{
-    f_0.Unlink();
-}
 
-sub_00417850::sub_00417850()
-{
-    f_0.m_prevlink = 0;
-    f_0.m_next = 0;
-}
 
-sub_00417860::~sub_00417860()
-{
-    f_0.Unlink();
-}
 
-sub_004178B0::sub_004178B0()
-{
-    f_0.m_prevlink = 0;
-    f_0.m_next = 0;
-}
 
-sub_004178C0::~sub_004178C0()
-{
-    f_0.Unlink();
-}
 
-sub_00417900::~sub_00417900()
-{
-    f_0.Unlink();
-}
 
-sub_00417940::sub_00417940()
-{
-    f_0.m_prevlink = 0;
-    f_0.m_next = 0;
-}
 
-sub_00417950::~sub_00417950()
-{
-    f_0.Unlink();
-}
 
-sub_00417990::sub_00417990()
-{
-    f_0.m_prevlink = 0;
-    f_0.m_next = 0;
-}
 
-sub_004179B0::~sub_004179B0()
-{
-    f_0.Unlink();
-}
 
-sub_004183F0::~sub_004183F0()
-{
-    f_0.Unlink();
-}
 
-sub_00418430::~sub_00418430()
-{
-    f_0.Unlink();
-}
 
-sub_00418760::sub_00418760()
-{
-    f_0.m_prevlink = 0;
-    f_0.m_next = 0;
-}
 
-sub_00418770::sub_00418770()
-{
-    f_0.m_prevlink = 0;
-    f_0.m_next = 0;
-}
 
-sub_00418780::~sub_00418780()
-{
-    f_0.Unlink();
-}
 
-sub_004187C0::~sub_004187C0()
-{
-    f_0.Unlink();
-}
 
-sub_00418800::~sub_00418800()
-{
-    f_0.Unlink();
-}
 
-sub_00418840::~sub_00418840()
-{
-    f_0.Unlink();
-}
 
-sub_00418880::~sub_00418880()
-{
-    f_0.Unlink();
-}
 
-sub_004188C0::~sub_004188C0()
-{
-    f_0.Unlink();
-}
 
-sub_00418A40::sub_00418A40()
-{
-    f_0.m_prevlink = 0;
-    f_0.m_next = 0;
-}
 
-sub_00418BA0::~sub_00418BA0()
-{
-    f_0.Unlink();
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 sub_00418BE0::~sub_00418BE0()
 {
@@ -1965,46 +1817,19 @@ sub_00418C20::~sub_00418C20()
     f_0.Unlink();
 }
 
-sub_00418DE0::sub_00418DE0()
-{
-    f_0.m_prevlink = 0;
-    f_0.m_next = 0;
-}
 
-sub_00418DF0::sub_00418DF0()
-{
-    f_0.m_prevlink = 0;
-    f_0.m_next = 0;
-}
 
-sub_00418E00::sub_00418E00()
-{
-    f_0.m_prevlink = 0;
-    f_0.m_next = 0;
-}
 
-sub_00418E10::~sub_00418E10()
-{
-    f_0.Unlink();
-}
 
-sub_00418E50::sub_00418E50()
-{
-    f_0.m_prevlink = 0;
-    f_0.m_next = 0;
-}
 
-sub_00418FF0::sub_00418FF0()
-{
-    f_0.m_prevlink = 0;
-    f_0.m_next = 0;
-}
 
-sub_00419060::sub_00419060()
-{
-    f_0.m_prevlink = 0;
-    f_0.m_next = 0;
-}
+
+
+
+
+
+
+
 
 sub_0041C3D0::~sub_0041C3D0()
 {
@@ -2017,10 +1842,7 @@ sub_0041C4F0::sub_0041C4F0()
     f_0.m_next = 0;
 }
 
-sub_0041C500::~sub_0041C500()
-{
-    f_0.Unlink();
-}
+
 
 sub_0041C720::sub_0041C720()
 {
@@ -2055,10 +1877,7 @@ sub_004204A0::sub_004204A0()
     f_0.m_next = 0;
 }
 
-sub_004204B0::~sub_004204B0()
-{
-    f_0.Unlink();
-}
+
 
 sub_00420700::sub_00420700()
 {
@@ -2082,37 +1901,17 @@ sub_004207E0::~sub_004207E0()
     f_0.Unlink();
 }
 
-sub_00426960::~sub_00426960()
-{
-    f_0.Unlink();
-}
 
-sub_00426A80::~sub_00426A80()
-{
-    f_0.Unlink();
-}
 
-sub_00426CA0::sub_00426CA0()
-{
-    f_0.m_prevlink = 0;
-    f_0.m_next = 0;
-}
 
-sub_00426CB0::~sub_00426CB0()
-{
-    f_0.Unlink();
-}
 
-sub_00426D70::sub_00426D70()
-{
-    f_0.m_prevlink = 0;
-    f_0.m_next = 0;
-}
 
-sub_00426D80::~sub_00426D80()
-{
-    f_0.Unlink();
-}
+
+
+
+
+
+
 
 // 0x0042F6D0
 int __cdecl MAINMENUS_GetDone()
@@ -2133,7 +1932,7 @@ int __cdecl GAME_IsLaunchExpansion()
 }
 
 // build: symbol ?COMCALLBACK_NibbleToHex@* 0x00449840
-unsigned int __fastcall COMCALLBACK_NibbleToHex(unsigned int nValue)
+static unsigned int __fastcall COMCALLBACK_NibbleToHex(unsigned int nValue)
 {
     unsigned int nResult = nValue & 0xF;
     if (nResult >= 10)
@@ -3982,40 +3781,17 @@ D2ChatStormListCStrc::D2ChatStormListCStrc()
     m_terminator.m_next = (char*)~(unsigned int)&m_terminator;
 }
 
-D2ChatStormListDStrc::D2ChatStormListDStrc()
-{
-    m_linkoffset = 0;
-    m_terminator.m_prevlink = &m_terminator;
-    m_terminator.m_next = (char*)~(unsigned int)&m_terminator;
-}
 
-D2ChatStormListEStrc::D2ChatStormListEStrc()
-{
-    m_linkoffset = 0xDDDDDDDD;
-    m_terminator.m_prevlink = &m_terminator;
-    m_terminator.m_next = (char*)~(unsigned int)&m_terminator;
-}
 
-D2CommonStormSlotListAStrc::~D2CommonStormSlotListAStrc()
-{
-    UnlinkAll();
-}
 
-D2CommonStormSlotListBStrc::~D2CommonStormSlotListBStrc()
-{
-    UnlinkAll();
-}
 
-D2CommonMappingEntryNodeStrc::~D2CommonMappingEntryNodeStrc()
-{
-    if (pMapped)
-        SMemFree(pMapped, gszIgnoreListSourceFile_006E6290, 0x11, 0);
-}
 
-void D2CommonStringEntryNodeStrc::IGNORELIST_DestroyStringEntryNode()
-{
-    this->~D2CommonStringEntryNodeStrc();
-}
+
+
+
+
+
+
 
 void D2CommonStormHashTableAStrc::IGNORELIST_ClearStringTable()
 {
@@ -4374,46 +4150,22 @@ void D2ChatStormLinkStrc::sub_0060E760_Unlink()
     Unlink();
 }
 
-D2ChatStormLinkAStrc::D2ChatStormLinkAStrc()
-{
-    m_prevlink = 0;
-    m_next = 0;
-}
 
-D2ChatStormLinkBStrc::D2ChatStormLinkBStrc()
-{
-    m_prevlink = 0;
-    m_next = 0;
-}
+
+
 
 char* D2ChatStormNodeStrc::IGNORELIST_GetStringEntryKey()
 {
     return m_key;
 }
 
-D2ChatStormBaseArrayAStrc::D2ChatStormBaseArrayAStrc()
-{
-    m_alloc = 0;
-    m_count = 0;
-    m_data = 0;
-}
 
-unsigned int D2ChatStormBaseArrayAStrc::IGNORELIST_GetStringSlotArrayCount()
-{
-    return m_count;
-}
 
-D2ChatStormBaseArrayBStrc::D2ChatStormBaseArrayBStrc()
-{
-    m_alloc = 0;
-    m_count = 0;
-    m_data = 0;
-}
 
-unsigned int D2ChatStormBaseArrayBStrc::IGNORELIST_GetMappingSlotArrayCount()
-{
-    return m_count;
-}
+
+
+
+
 
 void D2ChatStormListAStrc::IGNORELIST_InitStringListTerminator()
 {
