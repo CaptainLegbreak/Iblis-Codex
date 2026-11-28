@@ -8,6 +8,16 @@ first; the extra definitions of duplicated globals removed. Branches lane12/<top
 it is on main; from #473, based on main.
 
 ## Ready
+- Sat Nov 28 15:11 PST 2026: **lane12/bulkrename-d2client-2** (1452c1521, on bulkrename-d2client, contains it; merges clean with main
+  5ac5aafd0): bulkrename now renames a name declared only in .cpp files file by file, so one unit that fails keeps only
+  its own old spelling. D2Client again: 10 names in 19 files (Unicode::strcat / strncpy for sub_00526700 / sub_00526790,
+  SOUNDINST_PlaySound, AUTOMAP_UnregisterHandlerTable, TEXTURE_CelDraw, PATH_SetDirection, ...). Full build equal,
+  VERIFIED tree 7b8ec58dd7d62897a20b0d7df90771c5e6caead9. linkdebt vs bulkrename-d2client: 14,048 -> 13,955
+  (different_identifier 4,993 -> 4,900; D2Client -63, D2Win -11, D2Lang -8, D2Game -7, D2Launch -3, D2Common -1).
+  auditguard vs its base 1e3ab50eb: no count rose. **What holds D2Client's other ~1,500 refs:** placeholder definitions
+  831 (lane 11), files in lanes 2-5's scopes of the day (most sub_00526700 callers are D2Client Unknown_ files), header
+  names with a claimed user (D2COMMON_10170_PathSetTargetPos 26, ...), and renames whose types differ in use (28 refs,
+  listed with the compiler's error). The tool runs again once the day's scopes end.
 - Sat Nov 28 14:33 PST 2026: **lane12/bulkrename-d2client** (7c444230e, on main 1e3ab50eb; independent of decls-12, merges clean with main 5ac5aafd0):
   **tools/bulkrename.py** (first item, the 12:25 entry) and its first two runs, D2Win (pilot) and D2Client: a module's
   different_identifier references take the definition's name, tree-wide where safe (every declaration of the old name
