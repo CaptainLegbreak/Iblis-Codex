@@ -1,0 +1,143 @@
+D2COMMON_10170_PathSetTargetPos	PATH_SetTargetPos	renamed
+D2COMMON_10476	STATLIST_SetListExpireFrame	renamed
+D2Common_10153	PATH_ClearPathingFlagAndPoints	renamed
+D2Win_10034_MixRGB	PALETTE_FindPaletteIndex	left: a unit fails
+ITEMS_GetInvPage	ITEMS_GetInventoryPage	left: a unit fails
+ITEMS_GetRarePrefixId	ITEMS_GetRarePrefixIndex	renamed
+ITEMS_GetRareSuffixId	ITEMS_GetRareSuffixIndex	renamed
+UNITS_GetDistanceToCoordinates	DRLG_GetDistanceToXY	renamed
+gButtonA	gbInvGoldButtonDown	renamed
+gButtonB	gbStashGoldButtonDown	renamed
+gButtonLatch	gbStashButtonClicked	renamed
+gData_007BF1B0	gpListDialog	renamed
+gPressedFrame	gbStashButtonDown	renamed
+gSelectionState	gbCubeItemClicked	renamed
+gTextRight	gnAutomapWidth	renamed
+gTextY	gnAutomapTextY	renamed
+gUiState	gnInvPanelMode	renamed
+gValue_007BCBF0	gnInvPanelMode	renamed
+gValue_007BCE2C	gbGoldButtonDisabled	renamed
+gValue_007BF254	gbTextDataOpen	renamed
+gaButtonY_00722168	gaNpcButtonX	renamed
+gaHandlers_00722600	gaTextMsgHandlers	renamed
+gaPanelButtons_007BC9E0	gaNpcButtons	renamed
+gabGlobal_007BEF30	gaOrbSmooth	left: a unit fails
+gawszChatHistory_007BB840	gawszChatHistory	left: a unit fails
+gbGoldButtonDown_007BCE30	gbInvGoldButtonDown	renamed
+gbGoldButtonDown_007BCE34	gbStashGoldButtonDown	renamed
+gdwGlobal_007A2878	gpPentspinCel	left: a unit fails
+gdwGlobal_007A2880	gpFocus16Cel	left: a unit fails
+gdwGlobal_007BB5DC	gnLanguageId	left: a unit fails
+gdwGlobal_007BF024	gpInvGoldBtnCel	left: a unit fails
+gdwGlobal_007BF250	gpTextHeader	renamed
+gnGlobal_0072215C	gnButtonRow	renamed
+gnGlobal_00722310	gdwHelpMenu	left: a unit fails
+gnGlobal_007BB5DC	gnLanguageId	left: a unit fails
+gnGlobal_007BCBF0	gnInvPanelMode	renamed
+gnGlobal_007BCC05	gnMaxTab	renamed
+gnGlobal_007BEEDC	gbPopupShown	renamed
+gnGlobal_007BEEE8	gdwPopupTick	renamed
+gnHirelingName_00725494	gnHirelingName	renamed
+gnOffsetX_007A2858	gnPanelOffsetX	renamed
+gnPanelX_007A2858	gnPanelOffsetX	renamed
+gpArmCell_007BCE7C	gpCelInvWeapons	renamed
+gpBankCel	gArchiveA	renamed
+gpBeltItemB_007BEFAC	gpBeltItemB	left: a unit fails
+gpCellBlocks_007A5158	gpAutomapCellBlocks	renamed
+gpCellFile_007BEF10	gpPopBeltCel	left: a unit fails
+gpCellFile_007BEF20	gpSkillPointsCel	renamed
+gpCellFile_007BEF2C	gpMenuPanelCel	renamed
+gpCellFile_007BEF78	gpArrowCel	renamed
+gpChatBuffer_007BB5F4	gpImeCandidateList	left: a unit fails
+gpGlobal_007A0634	gpAct	left: a unit fails
+gpGoldButtonCel_007BCC34	gpGoldButtonCel	renamed
+gpHeadCell_007BCE74	gpCelInvHelmGlove	renamed
+gpHirelingRecords_007BEEAC	gpHirelingRecords	left: a unit fails
+gpOwnerSource_007BCBF4	gpHoverItem	renamed
+gpScroin2_007BF270	gpScroin2Cel	renamed
+gpScroin3_007BF26C	gpScroin3Cel	renamed
+gpSuperTransmogrifierCel	gUiArchive	renamed
+gpTorsoCell_007BCE68	gpCelInvArmor	renamed
+gpTradeStashCel	gArchiveB	renamed
+gpfnBoundCommand_007A7404	gpfnWheelUp	renamed
+gpfnBoundCommand_007A7408	gpfnWheelDown	renamed
+gpfnBoundCommand_007A740C	gpfnMButtonUpCommand	renamed
+gszDataGlobal_006D4118	gszDataGlobal	renamed
+gszFmtDecimal_006D57BC	gszFormatD	left: a unit fails
+gszFmtInt_006D6454	gszFormatI	renamed
+gtHotkeys_007A6F90	gaHotkeys	left: a unit fails
+gtTextRect_007BF1D0	gnTextBoxX	renamed
+gwGlobal_007BB5F8	gwszImeResult	left: a unit fails
+gwGlobal_007BC850	gwszImeComposition	left: a unit fails
+sub_0040B480	FOG_FreePool	left: a unit fails
+sub_004150E0_SaveValue	SRegSaveValue	left: a unit fails
+sub_00420290_HandleMsg	SMsgBreakHandlerChain	left: a unit fails
+sub_00420290_QueueMessage	SMsgBreakHandlerChain	left: a unit fails
+sub_0044D540_GetClientInterface	GAME_GetComInterface	renamed
+sub_00451E10_RegisterHandlerTable	AUTOMAP_UnregisterHandlerTable	left: a unit fails
+sub_004521C0_SetTextColor	INV_PrefixColorCode	renamed
+sub_00454600	GAME_GetBuySellButtonCells	left: a unit fails
+sub_00454600_GetCloseButtonCell	GAME_GetBuySellButtonCells	left: a unit fails
+sub_00463DD0	CUNIT_GetPlayerUnit	left: a unit fails
+sub_00467430	SELECT_SetSelectionRect	renamed
+sub_00467FA0	CURSOR_HandleButtonUp	renamed
+sub_0046EE80_DrawCursorItem	GFX_DrawItemCel	renamed
+sub_00476070_GetViewRect	VIEW_GetViewRect	renamed
+sub_00477EE0	INV_SendLeaveGame	left: a unit fails
+sub_00478600	MSG_SendShorts	renamed
+sub_004786D0_SendPacket	MSG_SendDwords3	renamed
+sub_0047A1F0	ROSTER_GetNameEx	left: a unit fails
+sub_0047A210	ROSTER_GetUnitName	renamed
+sub_0047A210_GetPartyName	ROSTER_GetUnitName	renamed
+sub_0047AA20_GetClassOverride	DLIGHTMAP_GetCTemp	renamed
+sub_00480930	UNITMODE_InteractWithUnit	renamed
+sub_00483E40	INV_DrawItemSockets	renamed
+sub_00485410_AppendDamage	INV_BuildItemDamageText	renamed
+sub_00488B00	INV_NpcPanelButtonUpMsg	renamed
+sub_00489DA0	INV_RecordStashUnitId	renamed
+sub_0048A730	INV_ResetEquipSounds	renamed
+sub_0048A730_SwapWeapons	INV_ResetEquipSounds	renamed
+sub_0048B0A0	INV_DrawMercEmptyBodyLocs	left: a unit fails
+sub_00491D20	INV_HandleNpcClick	renamed
+sub_00492310	INV_OnStashButtonUp	renamed
+sub_0049BDD0	PARTY_OnRosterClick	renamed
+sub_0049EB10_PostRecord	TEXT_HandleEventMessage	renamed
+sub_0049FF90_Close	TEXT_OpenTextData	left: a unit fails
+sub_004A1770	TEXT_KeyUpMsg	renamed
+sub_004A2970	QUESTLOG_IsMouseOnQuestButton	renamed
+sub_004A3E40	TEXT_QuestLButtonDownMsg	renamed
+sub_004A66E0	TEXT_StatButtonDownMsg	renamed
+sub_004A6790	TEXT_SkillButtonDownMsg	renamed
+sub_004A7660_SplitAtNewLine	TEXT_SplitAtNewline	renamed
+sub_004ABC30	SKILLTREE_OnLButtonUp	renamed
+sub_004B32E0_GetQuestHistory	MONSTER_GetGameQuestFlags	renamed
+sub_004B9610_FindHint	SOUNDINST_FindSoundHandle	renamed
+sub_004B9A00	SOUNDINST_PlaySound	left: a unit fails
+sub_004B9A00_Notify	SOUNDINST_PlaySound	left: a unit fails
+sub_004B9A00_Sound	SOUNDINST_PlaySound	left: a unit fails
+sub_004BDFD0_GetObjectText	OBJECT_GetObjectOwner	left: a unit fails
+sub_004C5470_CreateMissileToTarget	AUTOMAP_RequestAtNearTarget	renamed
+sub_004C5EB0_FindDestination	SKILLS_ScanFindUnit	renamed
+sub_004CBDE0_PetCommand	UNITSND_PlayEventSound	renamed
+sub_004DBB50	GFXUTIL_InitUnitCelContext	renamed
+sub_004DBEA0	GFXUTIL_GetUnitCelSize	renamed
+sub_004E4120	SKILLDESC_RandomSpread	renamed
+sub_004EA4A0	SKILLDESC_ThrowDamageCallback	renamed
+sub_004F51D0_IsPerspective	D2GFX_CheckPerspective	left: a unit fails
+sub_004F6480	TEXTURE_CelDraw	left: a unit fails
+sub_004FB480_SetActA	D2Win_10177	renamed
+sub_00502280_SetPopUpText	D2Win_10129_DrawFramedText	left: a unit fails
+sub_00502280_SetTooltip	D2Win_10129_DrawFramedText	left: a unit fails
+sub_00524A30_LocalizedText	D2LANG_GetStringFromTblIndex	left: a unit fails
+sub_00525150	STRTABLE_GetLanguage	renamed
+sub_00611560_GetSquelchList	IGNORELIST_GetOrCreateIgnoreList	left: a unit fails
+sub_00621050	UNITS_GetInventoryRecordId	renamed
+sub_0062A0A0	ITEMS_GetTransmogrify	renamed
+sub_0062C0B0_GetItemTypeClass	ITEMS_GetClassOfClassSpecificItem	renamed
+sub_0063B9D0	INVENTORY_CanItemBePlaced	renamed
+sub_0065C180_2	DATATBLS_GetInventoryRect	renamed
+sub_0065C1F0_2	DATATBLS_GetInventoryGridInfo	renamed
+sub_0065C270_2	DATATBLS_GetInventoryComponentGrid	renamed
+szDataLocal_006D41A8	gszDataLocal	renamed
+szFmtD_006D57BC	gszFormatD	left: a unit fails
+szIntFormat_006D57BC	gszFormatD	left: a unit fails

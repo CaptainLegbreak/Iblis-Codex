@@ -6,11 +6,15 @@ Lane 11's part of COORDINATOR "LANES 1 AND 11: NEW CHATS": (a) different_identif
 
 ### Ready
 
+- **lane11/diffid-d2client-ui e0a7248c7, on main #514** (queue (a), D2Client UI). 100 placeholder spellings in the folder's own declarations and uses take their definitions' names: sub_004F6480 -> TEXTURE_CelDraw, sub_004B9A00 -> SOUNDINST_PlaySound, gtHotkeys_007A6F90 -> gaHotkeys, and the rest in lanes/names/diffid-d2client-ui.tsv. They are renamed in place with no declaration dropped, so no declaration count changes (11 .cpp files, no header). 43 are left, each listed in the tsv with its reason. Most fail because a header already declares the definition's name with another type or linkage (D2Win_10034_MixRGB -> PALETTE_FindPaletteIndex, gdwGlobal_* -> cel pointers); those are type_disagreement work. The claimed UI files (inv.cpp, SkillDesc*.cpp, npcmenu.cpp, text.cpp, QuestLog.cpp, UseItem.cpp) and their uses wait. Link debt (fresh compile, main #514 -> branch): 14,739 -> 14,689. D2Client different_identifier 2,473 -> 2,411; 11 refs now spell the right name with another type and so count as type_disagreement. No module rose. Audit guard: no count rose. Full build: VERIFIED tree 230ad211217b340eb945e152ac142f4cff2c02e8, Game.exe identical, 14,927 / 14,927 placed, borrowed code 0, borrowed data 253 B, 0 not all equal.
+
 ### Claimed
 
 - Sat Nov 28 10:34 PST 2026: **lane11/diffid-d2client-ui**: 11 unclaimed files of Source/D2Client/UI/: CmdTbl.cpp, Hireables.cpp, Party.cpp, automap.cpp, dialog.cpp, inv_0048BC10.cpp, inv_0048DD90.cpp, inv_00491D20.cpp, text_0049C9C0.cpp, text_004A10E0.cpp, ui.cpp. Their own declarations and uses only; no header.
 
 ### Status
+
+- Sat Nov 28 10:44 PST 2026: diffid-d2client-ui Ready. Next folder: D2Client root (373 refs), then UNIT (282) and GAME (130).
 
 - Sat Nov 28 10:17 PST 2026: restart. Setup: the existing clone and Game.exe. Starting (a) from linkdebt on newest main.
 
