@@ -1376,7 +1376,7 @@ int __cdecl DDCORE_GammaCanBeControlled()
 // The entry points of the DirectDraw renderer, which D2Gfx selects by video mode (gapGraphicsInterfaces).
 extern D2GraphicsInterfaceStrc gtDDrawGraphicsInterface; // 0x0072F6D0
 
-extern "C" void __cdecl DDDEBUGFONT_DebugPrintf(); // 0x00512680
+void __fastcall DDDEBUGFONT_DebugPrintf(int nX, int nY, const char* szFormat, char* args); // 0x00512680
 extern "C" void __cdecl DDRAW_CelDrawHilight(); // 0x005123A0
 extern "C" void __cdecl DDSMACK_DecodeSmacker(); // 0x00513400
 extern "C" void __cdecl DDSMACK_PlaySmacker(); // 0x005135F0
@@ -1385,7 +1385,7 @@ extern "C" void __cdecl sub_005120A0_DrawImagePalette(); // 0x005120A0
 extern "C" void __cdecl sub_005121A0_DrawClipped(); // 0x005121A0
 extern "C" void __cdecl sub_00512250_DrawCel(); // 0x00512250
 extern "C" void __cdecl sub_005122E0_DrawShadow(); // 0x005122E0
-extern "C" void __cdecl sub_005123B0_DDrawDebugFillBackBuffer(); // 0x005123B0
+void __fastcall sub_005123B0_DDrawDebugFillBackBuffer(int nX, int nY); // 0x005123B0
 extern "C" void __cdecl sub_00512930_DDrawDrawLine(); // 0x00512930
 extern "C" void __cdecl sub_00512C20_DrawDiamond(); // 0x00512C20
 extern "C" void __cdecl sub_00512CE0_DrawRect(); // 0x00512CE0
