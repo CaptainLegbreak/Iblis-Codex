@@ -288,7 +288,7 @@ struct D2LaunchRecord3Strc;
 
 void __fastcall BUTTON_SetText(D2WinControlStrc* pControl, int nMode, unsigned short* pText, int nArg); // 0x005009D0
 
-int __stdcall MAINMENUS_IsRestrictedChar(void* pControl, int nUnused, const char* pChar); // 0x0042FDE0
+int __stdcall MAINMENUS_IsRestrictedChar(D2WinControlStrc* pControl, int nUnused, const char* pChar); // 0x0042FDE0
 
 int __fastcall MAINMENUS_IsDoubleClick(SMSGHANDLER_PARAMS* pMsg); // 0x00431A60
 
@@ -1878,7 +1878,7 @@ void __cdecl MAINMENUS_ReturnToCharSelect()
 }
 
 // 0x0042FDE0
-int __stdcall MAINMENUS_IsRestrictedChar(void* pControl, int nUnused, const char* pChar)
+int __stdcall MAINMENUS_IsRestrictedChar(D2WinControlStrc* pControl, int nUnused, const char* pChar)
 {
     char c = *pChar;
     switch (c)
@@ -1901,13 +1901,13 @@ int __stdcall MAINMENUS_IsRestrictedChar(void* pControl, int nUnused, const char
 }
 
 // 0x0042FE60
-int __stdcall sub_0042FE60_FilterChar(void* pControl, int nUnused, const char* pChar)
+int __stdcall sub_0042FE60_FilterChar(D2WinControlStrc* pControl, int nUnused, const char* pChar)
 {
     return 1;
 }
 
 // 0x0042FE70
-int __stdcall MAINMENUS_FilterLoginChar(void* pControl, int nUnused, const char* pChar)
+int __stdcall MAINMENUS_FilterLoginChar(D2WinControlStrc* pControl, int nUnused, const char* pChar)
 {
     char c = *pChar;
     switch (c)
@@ -1930,13 +1930,13 @@ int __stdcall MAINMENUS_FilterLoginChar(void* pControl, int nUnused, const char*
 }
 
 // 0x0042FEF0
-int __stdcall MAINMENUS_FilterRestrictedChar(void* pControl, int nUnused, const char* pChar)
+int __stdcall MAINMENUS_FilterRestrictedChar(D2WinControlStrc* pControl, int nUnused, const char* pChar)
 {
     return MAINMENUS_IsRestrictedChar(pControl, nUnused, pChar);
 }
 
 // 0x0042FF00
-int __stdcall sub_0042FF00_FilterChar(void* pControl, int nUnused, const char* pChar)
+int __stdcall sub_0042FF00_FilterChar(D2WinControlStrc* pControl, int nUnused, const char* pChar)
 {
     return 1;
 }
@@ -5875,7 +5875,7 @@ int __stdcall MAINMENUS_OnRealmListClick(SMSGHANDLER_PARAMS* pMsg)
 }
 
 
-unsigned int __stdcall FOG_ComputeChecksum(const unsigned char* pData, unsigned int nSize); // 0x00411130
+int __stdcall FOG_ComputeChecksum(unsigned char* pData, int nSize); // 0x00411130
 extern "C" const char gszSaveFormat_006D4230[]; // 0x006D4230
 extern D2CharSaveHeaderStrc gtCharSaveHeader; // 0x0077AC10
 
@@ -5893,7 +5893,7 @@ int __fastcall CHATDLG_WriteSaveHeader(const char* szName)
     if (!hFile)
         return 0;
 
-    gtCharSaveHeader.dwChecksum = FOG_ComputeChecksum((const unsigned char*)&gtCharSaveHeader, 0x14F);
+    gtCharSaveHeader.dwChecksum = FOG_ComputeChecksum((unsigned char*)&gtCharSaveHeader, 0x14F);
     FOG_WriteFile(hFile, &gtCharSaveHeader, 0x14F, &dwWritten, 0);
 // build: symbol ?FOG_CloseFile@* 0x004069A0
     FOG_CloseFile(hFile);
