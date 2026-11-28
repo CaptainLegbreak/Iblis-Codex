@@ -37,6 +37,25 @@ Scope: D2Client's 61 `Unknown_<VA>.cpp` files (Blizzard file names from `__FILE_
 - Sat Nov 28 02:39:06 PST 2026: join-skills-c51d0 builds equal, full build running. First results: Unknown_004DC7B0.cpp is not PlrSkills.cpp's (inlining evidence, below); Missile.cpp, SkillDesc.cpp and npcmenu.cpp joins need view work, in progress.
 - Sat Nov 28 02:23:20 PST 2026: restarted on main #503. Surveying the 61 files for name evidence (file-name strings, docs/names/, D2MOO, object boundaries).
 
+### Closing note (written 11:45 PST; updated if more lands)
+
+**Done today (on main):** joins Skills.cpp <- 004C51D0 (#505); Unknown_004DF4B0 <- 004E1770, MonUnique.cpp <- 004ADD90, SkillsEMon.cpp <- 004EDA80 (#507); squelch-class-3 (Include/D2SquelchList.h) and dead-structs (#509); packets-3, light-grid, text-structs, dead-structs-3 (#511); missile-params, server-records (#512); overlay-txt, rc4-header (Include/D2WardenRC4.h) (#513); server-records-2, skillsnec-unit (#514); dead-structs-4b, view-struct-4 (Include/D2ClientView.h), view-wall2 (#515).
+
+**Still open:** the branches under Ready, plus quest-event-2 and game-warden-copies-2 (built, waiting for their full builds).
+
+**Unknown_ files:** 57 remain in D2Client; lanes/lane4-unknown-files.tsv has each one's evidence. No `__FILE__` string names any of them: every D2Client file-name string belongs to a file that exists. Separate objects (evidence above): 004A6260, 004A9BD0, 004B5810, 004BC1B0_004BE770, 004DC7B0, and by coordinator ruling 0045AE90 and 0049AF60. Parked: 004EDCA0 and 004E89A0 belong to SkillDesc.cpp's object (register-argument calls, .rdata position), but joined they differ in one callee-saved register, and the declaration count does not explain it (lane4/join-skilldesc-edca0-wip; lane 2's join-skilldesc work is the place for it now). 004D1300 -> Missile.cpp needs view work first. 004DF1C0 holds functions of several objects (tile lights, the Warden loader and RC4, a direction table): it is a split, not a join. The 0x4F0000-0x4F4600 skills run is filed across SkillDesc.cpp, SkillDesc_004E1FF0.cpp, SkillsMon.cpp and placeholders, against the .rdata order SkillsMon, SkillDesc, SkillsEMon, SkillsNec, SkillsAma.
+
+**Private structs left, and why:**
+- Game.cpp's Storm list views (D2StormLinkStrc with a constructor and destructor, D2StormListAStrc/BStrc, D2StormListArrayStrc): per-object instances of Storm's list templates; they want stpl.h's TSLink/TSList, which is lane 3's ground.
+- D2Warden47F930Strc: Game.cpp (0x44DF10) and WardenClient.cpp (0x47F930) each emit its constructor, so it looks like one inline in a shared header; not tried.
+- The UIWidget / list box / spinner classes: five views of the widget vtable that differ in inline operator new/delete and pure or defined destructors, which change code; one header needs that settled first.
+- automap.cpp's D2CharSaveHeaderStrc is D2SaveHeader.h's record; D2MultiCharSave.h has an opaque copy and D2Launch uses the global too.
+- The view cell's node lists: D2TileLightNodeStrc, D2UnitLightNodeStrc, dFloor.cpp's D2LightNodeStrc and D2ViewNodeStrc are one {type, x, y, object, next} shape; one node type wants a union for the object pointer. Wall2.cpp's tile fields match D2DrlgMaps.h's D2DrlgTileDataStrc, whose names there (nWidth/nHeight for the draw position, nRed/nGreen/nBlue for the alpha bytes) don't fit what Wall2.cpp does with them.
+- Item.cpp's unused D2PanelGfxStrc and D2TimedHintStrc (declaration-count unit: 0x4C4740 flips; moving gszEmptyAssertText back did not fix it).
+- Include/D2ClientApi.h still declares SCMD_DropUnitItems with D2UnitDropPacket.h's record (D2Launch's CharSel.cpp flips otherwise); D2Client.h's D2WallCtxStrc/D2WallCellStrc are unused (for lane 13's next 64-name removal).
+- SCmd.cpp's multi-packet views (D2PlayerStatPacketStrc for 0x19-0x1F, D2UnitStatPacketStrc for 0x9E-0xA2) and the packets D2Packets.h has no record for yet (0x27, 0x2A, 0x40, 0x65, 0x76, 0x7C, 0x8B, 0x91, 0x93).
+- 99 cross-unit function copies with build: symbol lines (note to lane 14 above).
+
 ### Ready
 
 - **lane4/dead-structs-5b** (b1eddb391, on main #514 4fa160075; VERIFIED tree e175e1b0cb066bb45109c41f38b50de3577be5e1). Four more unused typedefs: UNIT/Monster.cpp's private DWORD, UI/UseItem.cpp's SMSGHANDLER, and the second MissileInitFunc that UI/SkillDesc.cpp and SKILLS/SkillsMon.cpp declare next to D2GameTypes.h's. (Item.cpp's unused D2PanelGfxStrc/D2TimedHintStrc stay: Item.cpp is a declaration-count unit and flips without them.) The four units equal. Full build: Game.exe identical. Audit guard against #514: no count rose (pointer casts 4636 -> 4636). linkdebt: 14,739 -> 14,739 (main #514; D2Client 5,582 -> 5,582 references, 1,113 -> 1,113 targets), no module rose.
