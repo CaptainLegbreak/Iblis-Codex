@@ -568,16 +568,7 @@ void __fastcall DRLGACTIVATE_GetRoomsAllocationStats(int* pOutStatsClientAllocat
 // 0x0061B920
 void __stdcall DRLGACTIVATE_Update(D2DrlgStrc* pDrlg)
 {
-    if (DRLG_IsOnClient(pDrlg))
-    {
-        gStatsClientAllocatedRooms = pDrlg->nAllocatedRooms;
-        gStatsClientFreedRooms = pDrlg->nFreedRooms;
-    }
-    else
-    {
-        gStatsAllocatedRooms = pDrlg->nAllocatedRooms;
-        gStatsFreedRooms = pDrlg->nFreedRooms;
-    }
+    DRLGACTIVATE_UpdateRoomsAllocationStats(pDrlg);
 
     if (pDrlg->nRoomsInitSinceLastUpdate > 1)
     {
@@ -608,8 +599,6 @@ void __stdcall DRLGACTIVATE_Update(D2DrlgStrc* pDrlg)
         }
     }
 }
-
-void __stdcall sub_M121_Emit_0061B8B0(D2DrlgStrc* pDrlg) { DRLGACTIVATE_UpdateRoomsAllocationStats(pDrlg); }
 
 // 0x0061BA10
 static inline int DRLGACTIVATE_CanUntileLevel(int nLevelId)
