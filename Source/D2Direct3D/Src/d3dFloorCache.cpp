@@ -160,9 +160,6 @@ D2DDSurfaceStrc* gpMemorySurface32; // 0x00989C00
 
 int __fastcall D3DCORE_CreateMemoryTexture(void** ppSurface, void** ppTexture, int nWidth, int nHeight); // 0x006B3730
 
-extern int gTileWidth; // 0x0096F4DC
-
-
 extern int gnFloorTextureWidth; // 0x0096F4DC
 
 extern int gnFloorTextureHeight; // 0x009702B8
@@ -503,7 +500,7 @@ int __fastcall D3DFLOORCACHE_FloorCacheAdd(D2FloorPoolStrc* pPool)
 // 0x006BB5E0
 void __cdecl D3DFLOORCACHE_CreateTileSurfaces()
 {
-    D2_ASSERT(D3DCORE_CreateMemoryTexture((void**)&gpMemorySurface, (void**)&gpMemoryTexture, gTileWidth, gnHeight_009702B8), 0x27);
+    D2_ASSERT(D3DCORE_CreateMemoryTexture((void**)&gpMemorySurface, (void**)&gpMemoryTexture, gnFloorTextureWidth, gnFloorTextureHeight), 0x27);
     D2_ASSERT(D3DCORE_CreateMemoryTexture((void**)&gpSurface_00989C00, (void**)&gpMemoryTexture32, 0x20, 0x20), 0x2A);
 }
 
@@ -546,7 +543,7 @@ static void D3DFLOORCACHE_DecodeTileBlock(const unsigned char* source, unsigned 
 // 0x006BB720
 void __stdcall D3DFLOORCACHE_RenderTile(D2TileStrc* tile,unsigned short* output,int stride)
 {
- memset(output,0,gnHeight_009702B8*stride*sizeof(unsigned short));
+ memset(output,0,gnFloorTextureHeight*stride*sizeof(unsigned short));
  for(int i=0;i<tile->count;++i) {
   D2TileBlockStrc* block=&tile->blocks[i];
   unsigned short* dest=output+block->y*stride+block->x;
@@ -624,7 +621,7 @@ int __fastcall sub_006BB870_BindTileTexture(D2TileLibraryEntryStrc* pTile)
                 if (hResult) D3DCORE_LogDDrawError("Failed to unlock memory surface", hResult);
             }
             if (gnRenderFlags_0096F3A8 & gdwBitMasks[10])
-                D3DCORE_CopySurface(pNode->pSurface, (D2DDSurfaceStrc*)gpMemorySurface, gnHeight_009702B8);
+                D3DCORE_CopySurface(pNode->pSurface, (D2DDSurfaceStrc*)gpMemorySurface, gnFloorTextureHeight);
             else
                 pNode->pTexture->lpVtbl->Load(pNode->pTexture, (D2D3DTextureStrc*)gpMemoryTexture);
             gpD3DDevice_00970E78->lpVtbl->SetTexture(gpD3DDevice_00970E78, 0, pNode->pTexture);

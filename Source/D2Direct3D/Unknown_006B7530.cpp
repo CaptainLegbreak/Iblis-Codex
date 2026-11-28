@@ -73,8 +73,6 @@ struct GraphicsInterface {
 
 struct IndexStrip { unsigned short indices[12];unsigned short last; };
 
-extern int gTileWidth; // 0x0096F4DC
-extern int gTileHeight; // 0x009702B8
 extern GraphicsInterface* gGraphics; // 0x00970E64
 extern VertexBuffer* gGridBuffer; // 0x00971734
 extern IndexStrip gIndexStrips[5]; // 0x009716B0
@@ -565,9 +563,9 @@ int __fastcall sub_006B8E90_DrawWallTile(D2TileStrc* pTile, int nPosX, int nPosY
 // 0x006B8F10
 void __cdecl sub_006B8F10_CreateGridVertexBuffer()
 {
-    float xStep = (float)(160.0 / gTileWidth);
+    float xStep = (float)(160.0 / gnFloorTextureWidth);
     xStep = (float)(xStep / 10.0);
-    float yStep = (float)(80.0 / gTileHeight);
+    float yStep = (float)(80.0 / gnFloorTextureHeight);
     yStep = (float)(yStep / 10.0);
 
     BufferDescription description = { sizeof(BufferDescription) };
@@ -617,9 +615,9 @@ void __cdecl sub_006B8F10_CreateGridVertexBuffer()
                 --yBorder;
             }
 
-            float u = (float)(xBorder + 80) / gTileWidth;
+            float u = (float)(xBorder + 80) / gnFloorTextureWidth;
             u += (column - row) * xStep;
-            float v = (float)yBorder / gTileHeight;
+            float v = (float)yBorder / gnFloorTextureHeight;
             v += (column + row) * yStep;
             data->fZ = 0.5f;
             data->fRhw = 1.0f;
