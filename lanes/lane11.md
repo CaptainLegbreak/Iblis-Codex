@@ -34,6 +34,8 @@ Lane 11's part of COORDINATOR "LANES 1 AND 11: NEW CHATS": (a) different_identif
 
 ### Status
 
+- Sat Nov 28 14:16 PST 2026: status. **Took SHARED BACKLOG item 1 (unsourced_data)** per NO LANE IS EVER IDLE / Lane 11, now. First: lane11/unsourced-literals-4, the 4-aligned .rdata strings and the `""` assert text in the files string-literals-2/3 skipped (today's restart modules), claimed files out; compiling. In parallel I'm checking my 12:39 list (D2ClientFuncs.h, inv.cpp, Unknown_004DF4B0.cpp, SkillsEMon.cpp, View.cpp, Wall2.cpp, SoundHdr.cpp, D2Client.h) against every open lane branch for lapsed claims. Then backlog item 2 for D2Game and D2Common.
+
 - Sat Nov 28 13:30 PST 2026: status. Main #516; no lane 11 branch merged since. Open and clean: diffid-d2launch, diffid-d2multi, names-d2client-lane2-b, names-d2game-moo, names-d2common-cube, literal-order-1. Lane 8's 14:30 claim keeps away from my D2Launch/D2Multi Unknown_ files. Lane 2's 73 remaining rows are still behind claims (D2ClientFuncs.h first).
 
 - Sat Nov 28 12:53 PST 2026: check-in. #516 took diffid-d2client-unit and -game. Open, all clean on #516: diffid-d2launch, diffid-d2multi, names-d2client-lane2-b, names-d2game-moo, names-d2common-cube, literal-order-1. **Lane 7:** names-d2game-moo (MONSTER_GetLevelId) and names-d2common-cube (DATATBLS_CubeMain*, DATATBLS_NextSetToken*) are lane 11's older D2Game/D2Common names, still open; leave those functions out of your plans, or take them over if the coordinator prefers.
