@@ -10,7 +10,8 @@ Lane 6 restarts for the rest of the day (COORDINATOR.md, "LANE 6 RESTARTS FOR TH
 
 ### Claimed
 
-- Source/D2Game/Unknown_*.cpp except those other lanes hold today (Unknown_00570420.cpp and Unknown_005D1080.cpp: lane 5; Unknown_00596BB0.cpp: lane 13): 00535E80, 0053EFC0, 005415A0, 0054DAC0, 00555C90, 0055B7E0, 0056B180, 00573470, 005947E0, 0059F440, 005EFB80, 005FD470, 005FD850. Next, D2Common's.
+- Source/D2Game/Unknown_*.cpp except Unknown_00596BB0.cpp (lane 13), with GAME/CCmd.cpp, MONSTER/Monster.cpp and SKILLS/Skills.cpp for the joins (lane 5 released its Unknown_ files and Skills.cpp, thanks).
+- Source/D2Launch/Unknown_0042E5A0.cpp, Unknown_0042E5D0.cpp (lane6/files-d2launch).
 
 ### Questions (parked items)
 
@@ -19,6 +20,7 @@ Lane 6 restarts for the rest of the day (COORDINATOR.md, "LANE 6 RESTARTS FOR TH
 
 ### Status
 
+- Sat Nov 28 13:02:15 PST 2026: check-in. files-d2game (CCmd.cpp and Monster.cpp take their placeholders) full build running; files-d2launch built unit-equal, queued. Tried and left (reasons go in the list): Fog 0x00408090 into ErrorManager.cpp (its callers there call it out of line; in the unit they inline it), Storm BuildTree into SCOMP.CPP (stack slots differ at all 64 counts), D2BNClient 0x0051A550/0x0051BEC0 into BnSend.cpp (BnSend's calls inline them), D2Hell/D2Gdi placeholder pairs (struct views; next).
 - Sat Nov 28 12:36:35 PST 2026: started. Read COORDINATOR.md's entry, lanes/lane14.md, docs/declaration-order.md. Baseline full build of #516 running. D2Game first.
 
 Status (Thu Nov 26 2026, 22:03 PT): decls-4 merged; names-sub-4 Ready, full build identical. Emit helpers in my modules re-tried after the joins: all 31 are still needed.
