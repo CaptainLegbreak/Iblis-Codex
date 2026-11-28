@@ -62,6 +62,9 @@ Scope: D2Client's 61 `Unknown_<VA>.cpp` files (Blizzard file names from `__FILE_
 - D2Client.h's D2MonStatsInitStrc and D2LaunchThreadRecordStrc (word for word Include/'s), D2WallCtxStrc/D2WallCellStrc (unused): for lane 13's balanced removals.
 - Count-sensitive units keep their copies until pinned: Item.cpp's unused D2PanelGfxStrc/D2TimedHintStrc (0x4C4740 flips), inv.cpp's D2ClientServiceStrc view (WardenClient.cpp's too), inv_0048BC10/0048DD90.cpp's D2BodyLocRectStrc, UseItem.cpp's D2GfxDataStrc/D2SplittedTextStrc. text_0049C9C0.cpp's D2GfxDataStrc view flips 0x49C9C0 when it takes D2CelContext.h's (not the count: same at the top and the bottom of the file).
 - Different types under one name (not copies): D2StringSoundStrc, D2ClientRecordStrc, D2SlotStrc (ui.cpp vs D2ClientUi.h), D2ClientStringListStrc (D2ClientNpcMenu.h), Game.cpp's 8-byte save-header prefix.
+- automap.cpp's D2CharSaveHeaderStrc is D2SaveHeader.h's record; D2MultiCharSave.h has an opaque copy and D2Launch uses the global too.
+- D2DrlgMaps.h's D2DrlgTileDataStrc names its draw position nWidth/nHeight and its alpha, alpha-from and alpha-to bytes nRed/nGreen/nBlue; the client reads them as such (lane 11 / D2Common's owner: worth renaming).
+- SCmd.cpp's multi-packet views (D2PlayerStatPacketStrc for 0x19-0x1F, D2UnitStatPacketStrc for 0x9E-0xA2).
 - Include/D2ClientApi.h still declares SCMD_DropUnitItems with D2UnitDropPacket.h's record (D2Launch's CharSel.cpp flips otherwise).
 - 99 cross-unit function copies with build: symbol lines (note to lane 14 above).
 
