@@ -324,16 +324,6 @@ struct D2DifficultyLevelsTxt;
 
 void __fastcall FOG_FreeServerMemory(void*, void*, const char*, int, int); // 0x0040B480
 
-struct D2DifficultyLevelsGambleStrc
-{
-    int nGambleRare;
-    int nGambleSet;
-    int nGambleUnique;
-    int nGambleUber;
-    int nGambleUltra;
-};
-
-#define DIFFICULTY_GAMBLE(pDifficulty) ((D2DifficultyLevelsGambleStrc*)((pDifficulty) + 1))
 
 
 struct D2HirelingInitStrc;
@@ -2081,7 +2071,7 @@ void __fastcall D2GAME_STORES_FillGamble(D2GameStrc* pGame,D2UnitStrc* pNpc,D2Un
  if(!pGamble) return;
  D2DifficultyLevelsTxt* pDifficulty = DATATBLS_GetDifficultyLevelsTxtRecord(pGame->nDifficulty);
  if(!pDifficulty) return;
- int nQualityChance = DIFFICULTY_GAMBLE(pDifficulty)->nGambleRare+DIFFICULTY_GAMBLE(pDifficulty)->nGambleSet+DIFFICULTY_GAMBLE(pDifficulty)->nGambleUnique;
+ int nQualityChance = pDifficulty->dwGambleRare+pDifficulty->dwGambleSet+pDifficulty->dwGambleUnique;
  if(!gnRingId) DATATBLS_GetItemRecordFromItemCode(0x206E6972,&gnRingId);
  if(!gnAmuletId) DATATBLS_GetItemRecordFromItemCode(0x20756D61,&gnAmuletId);
  D2NpcGambleStrc* pNpcGamble = (D2NpcGambleStrc*)FOG_AllocPool(pGame->pMemoryPool,sizeof(D2NpcGambleStrc),gszNpcSourceFile,0xD94,0);
@@ -2108,15 +2098,15 @@ void __fastcall D2GAME_STORES_FillGamble(D2GameStrc* pGame,D2UnitStrc* pNpc,D2Un
    nItemId=gnRingId;
    if(nItems) nItemId=gnAmuletId;
   }
-  nItemId = SUNITNPC_RollGambleUpgrade(nItemId,DIFFICULTY_GAMBLE(pDifficulty)->nGambleUber,DIFFICULTY_GAMBLE(pDifficulty)->nGambleUltra,pGame,nItemLevel);
+  nItemId = SUNITNPC_RollGambleUpgrade(nItemId,pDifficulty->dwGambleUber,pDifficulty->dwGambleUltra,pGame,nItemLevel);
   int nQuality = 4;
   if(nQualityChance>0)
   {
    int nRoll=(int)(RollSeed(pSeed)%100000);
    if(nRoll<nQualityChance)
    {
-    if(nRoll<DIFFICULTY_GAMBLE(pDifficulty)->nGambleUnique) nQuality=7;
-    else if(nRoll<DIFFICULTY_GAMBLE(pDifficulty)->nGambleUnique+DIFFICULTY_GAMBLE(pDifficulty)->nGambleSet) nQuality=5;
+    if(nRoll<pDifficulty->dwGambleUnique) nQuality=7;
+    else if(nRoll<pDifficulty->dwGambleUnique+pDifficulty->dwGambleSet) nQuality=5;
     else nQuality=6;
    }
   }
