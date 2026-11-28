@@ -69,9 +69,8 @@ int __fastcall GLFLOORCACHE_FloorCacheInit(D2GlideFloorCacheStrc* pCache, unsign
     return pCache->nCount * nBlockSize + nStart;
 }
 
-// Kept noinline: a static whose callers here pass its arguments in registers (the #368 case).
 // 0x0050F4D0
-static __declspec(noinline) void GLFLOORCACHE_FloorCacheAppendUsed(D2GlideFloorCacheStrc* pCache, D2GlideFloorCacheEntryStrc* pEntry)
+static void GLFLOORCACHE_FloorCacheAppendUsed(D2GlideFloorCacheStrc* pCache, D2GlideFloorCacheEntryStrc* pEntry)
 {
     if (!pCache->pHead)
     {
@@ -239,18 +238,8 @@ static int GLFLOORCACHE_FloorCacheAlloc(D2GlideFloorCacheStrc* pCache)
     }
     D2_ASSERT(pEntry, 0x9F);
 
-    if (!pCache->pHead)
-    {
-        ++pCache->nUsed;
-        pCache->pHead = pEntry;
-        pCache->pTail = pEntry;
-        return pEntry->nId + 1;
-    }
-
-    pCache->pTail->pNext = pEntry;
-    pEntry->pPrev = pCache->pTail;
+    GLFLOORCACHE_FloorCacheAppendUsed(pCache, pEntry);
     ++pCache->nUsed;
-    pCache->pTail = pEntry;
     return pEntry->nId + 1;
 }
 
