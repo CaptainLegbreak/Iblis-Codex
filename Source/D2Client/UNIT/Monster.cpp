@@ -525,7 +525,7 @@ void __fastcall MONSTER_FreeMonsterName(D2UnitStrc* pUnit)
 }
 
 // 0x004AE110
-extern "C" __declspec(dllexport) unsigned int* __fastcall MONSTER_GetMonInteractPtr(D2UnitStrc* pUnit) {
+extern "C" unsigned int* __fastcall MONSTER_GetMonInteractPtr(D2UnitStrc* pUnit) {
     D2MonsterDataStrc* pMonsterData = (pUnit && pUnit->dwUnitType == UNIT_MONSTER) ? pUnit->pMonsterData : 0;
     if (!pMonsterData) {
         return 0;
@@ -556,14 +556,14 @@ int __fastcall MONSTER_GetOwnerGUID(D2UnitStrc* pUnit)
 }
 
 // 0x004AE150
-extern "C" __declspec(dllexport) void __fastcall MONSTER_SetOwnerGUID(D2UnitStrc* pUnit, int nValue) {
+extern "C" void __fastcall MONSTER_SetOwnerGUID(D2UnitStrc* pUnit, int nValue) {
     if (pUnit && pUnit->dwUnitType == UNIT_MONSTER && pUnit->pMonsterData) {
         pUnit->pMonsterData->nOwnerGUID = nValue;
     }
 }
 
 // 0x004AE170
-extern "C" __declspec(dllexport) int* __fastcall MONSTER_GetAiValuePtr(D2UnitStrc* pUnit) {
+extern "C" int* __fastcall MONSTER_GetAiValuePtr(D2UnitStrc* pUnit) {
     D2MonsterDataStrc* pMonsterData = (pUnit && pUnit->dwUnitType == UNIT_MONSTER) ? pUnit->pMonsterData : 0;
     if (!pMonsterData) {
         return 0;
