@@ -1,0 +1,17 @@
+0x0052BEC0	GAME_DefaultUnusedCallback24	server callback table slot 0x24 (unused0x24)
+0x0052BF30	GAME_DefaultUnusedCallback40	server callback table slot 0x40
+0x0052BF40	GAME_DefaultUnusedCallback44	server callback table slot 0x44
+0x0052BF50	GAME_DefaultUnusedCallback48	server callback table slot 0x48
+0x0052BF60	GAME_DefaultUnusedCallback4C	server callback table slot 0x4C
+0x0052BF70	GAME_DefaultUnusedCallback50	server callback table slot 0x50
+0x0052E6B0	Ptr	the game table's Ptr(handle) overload: Ptr(nHashValue, &f_44)
+0x00530820	New	the game table's New(hash, key, extra bytes, flags), as Storm's TSHashTable::New
+0x0052E650	Ptr	D2StormHashTable0052E650Strc's spelling of the table's Ptr (the other classes already say Ptr)
+0x005347B0	DEBUG_ReportHitChance	Debug.cpp stub SUNITDMG_IsHitSuccessful calls with game, attacker, defender, chance and roll
+0x005347E0	DEBUG_ReportAbsorb	Debug.cpp stub SUNITDMG_ApplyResistancesAndAbsorb calls (D2Game.h spells it _ReportAbsorb)
+0x0055A6D0	ITEMS_DropTreasureClass	drops a treasure class's items (ITEMS_DropTreasureClassById calls it)
+0x005641C0	TASK_InitList	sets a list head's prev and next to itself
+0x005A0160	MONSTERUNIQUE_SetNameSeed	sets pMonsterData->wNameSeed
+0x005A01E0	MONSTERUNIQUE_GetBossHcIdx	the definition's own name
+0x005A0200	MONSTERUNIQUE_SetBossHcIdx	sets pMonsterData->wBossHcIdx (GetBossHcIdx's pair)
+0x00543520	QUESTS_GetPlayerQuestRecord	returns the player's quest record for the game's difficulty

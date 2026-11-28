@@ -8,13 +8,14 @@ Lane 7's part of COORDINATOR "LANES 7, 8 AND 9 RESTART FOR THE REST OF THE DAY":
 
 ### Ready
 
-(none yet)
+- Sat Nov 28 13:58 PST 2026: **lane7/names-d2game-a** 9ed962d39 (on main #516; `git merge-tree` against #517 clean). VERIFIED tree 6ebbf1caf: full build identical, 0 not all equal, borrowed code 0 B, borrowed data 253 B (main's figures). Audit guard: no count rose. Linkdebt: no module rose (D2Game 2273 -> 2273 refs: placeholder 418 -> 411, the rest now name the definition by its new name; all other modules unchanged). 17 D2Game placeholders named, rows in lanes/names/lane7-d2game-a.tsv. Names only, plus two `// build: symbol` lines in GAME/Game.cpp for the two `Ptr` overloads (two methods of one name in a file share a marker otherwise).
 
 ### Claimed
-- Sat Nov 28 13:20 PST 2026: **lane7/names-d2game-a**: placeholder renames (names only) in Source/D2Game D2Game.h, DEBUG/Debug.cpp, GAME/Clients.cpp, Game.cpp, Task.cpp, ITEMS/ItemMode.cpp, Items.cpp, MONSTER/MonsterAI.cpp, MonsterMode.cpp, MonsterUnique.cpp, OBJECTS/ObjMode.cpp, objrgn.cpp, PLAYER/PlrSave.cpp, Quests/QUESTS.CPP, a1q4, a3q1, a3q5, a3q6, a4q1, a4q2, a4q3, a5q1, a5q4, a5q5, UNIT/SUNITNPC.CPP, SUnit.cpp, SUnitDmg.cpp; names.csv, build/functions.json, units.json, and six D2ServerCallback slot names in build/data_plan.json. One-word renames only; nobody else's claimed lines.
+- Sat Nov 28 13:05 PST 2026: **lane7/names-d2game-a** (Ready, held until merged): name lines in Source/D2Game D2Game.h, DEBUG/Debug.cpp, GAME/Clients.cpp, Game.cpp, Task.cpp, ITEMS/ItemMode.cpp, Items.cpp, MONSTER/MonsterAI.cpp, MonsterMode.cpp, MonsterUnique.cpp, OBJECTS/ObjMode.cpp, objrgn.cpp, Quests/QUESTS.CPP, a1q4, a3q1, a3q5, a3q6, a4q1, a4q2, a4q3, a5q1, a5q4, a5q5, UNIT/SUNITNPC.CPP, SUnitDmg.cpp; names.csv, build/functions.json, units.json, six D2ServerCallback slot names in build/data_plan.json. (PlrSave.cpp and SUnit.cpp dropped: not touched.)
 
 ### Status
 
+- Sat Nov 28 13:58 PST 2026: names-d2game-a Ready. Parked, not mine to rename today: 0x554100 (SUnit.cpp's exported C definition vs the C++ SUNIT_GetInteractInfo declarations; naming it moves PlrSave.cpp's matching C call into type_disagreement, so it waits for whoever owns SUnit's exported views, lane 5 today), and the D2Game names whose spellings sit in claimed files: 0x52DAF0, 0x535E80, 0x55B7E0, 0x573470, 0x573520, 0x58EE80, 0x5947E0, 0x5A0180, 0x5DCF70, 0x5EDC40, 0x5EE5C0, 0x5EF310, 0x5F2460 (Ai/*.cpp, MONSTER/Monster.cpp, Unknown_*.cpp, CCmd.cpp, PlrMsg.cpp). Next: D2Common, one folder per branch.
 - Sat Nov 28 13:00 PST 2026: restarted (new chat). Fresh worktree on main #516, toolchain and Game.exe in place; linkdebt for D2Game's placeholders is running. First branch: D2Game, the folder with the most placeholder names.
 
 ## Status
