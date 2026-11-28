@@ -2,6 +2,25 @@
 
 Written by lane 3 only. Newest entries at the top of each section; delete what is done.
 
+## 2026-11-28 Fable: forcing constructs and per-file flags
+
+### Ready
+
+(none yet)
+
+### Claimed
+
+- **The `volatile` casts, file by file, largest first.** Now: D2Common/DRLG/Drlg.cpp (0x564-588 pair), D2Game/SKILLS/SkillAss.cpp, D2Client/UI/SkillDesc.cpp, D2Game/Ai/AiThink.cpp. One branch per file, `lane3/plain-<file>`. Not forcing constructs and left alone: the Win32 Interlocked* prototypes and BnSend's `long volatile` thread flags (shared between threads, passed to Interlocked*).
+
+### Compiler notes
+
+(as found)
+
+### Status
+
+- *16:35 UTC:* started. 82 `volatile` on #512: 21 are Interlocked prototypes or thread flags, 3 are comments, 1 is the accepted 0x4027C0 local; about 45 casts in 20 files are the work.
+
+
 ## 2026-11-28 restart
 
 Scope for the day: placeholder function names in Storm, Fog and D2CMP, one module per branch (Blizzard's names, then D2MOO, then inferred in Blizzard's style; Storm/Fog exports by ordinal). Counted from names.csv on #503 by the file that defines each address: Storm 259, Fog 162, D2CMP 50.
