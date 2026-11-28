@@ -140,8 +140,6 @@ struct D2RectStrc;
 
 void __cdecl USEITEM_CloseUseItemPanel(); // 0x004C0090
 
-typedef void(__stdcall* SMSGHANDLER)(SMSGHANDLER_PARAMS* pMsg);
-
 int __fastcall UI_CloseUIVars(int bArg1, int nArg2); // 0x00456300
 
 void __fastcall SCMD_RegisterMsgHandlers(void* hWnd, D2MsgHandlerEntryStrc* pTable, unsigned int nCount); // 0x00451DB0
