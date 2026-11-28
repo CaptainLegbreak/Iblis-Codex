@@ -115,10 +115,6 @@ struct D2QuestInitTableStrc;
 
 struct D2GSPacketSrv91;
 
-struct Obj00545290;
-
-struct Obj005452C0;
-
 struct D2DrlgCoordsStrc;
 
 struct D2ObjOperateFnStrc;
@@ -237,19 +233,6 @@ extern D2QuestInitTableStrc sgQuestInit[]; // 0x00731510
 void __fastcall sub_0058CFD0(D2GameStrc* pGame, D2UnitStrc* pUnit); // 0x0058CFD0
 
 void __fastcall ACT5Q3_RemoveNihlathakFromTown(D2GameStrc* pGame, D2UnitStrc* pUnit); // 0x00589540
-
-struct Obj00545290
-{
-    unsigned int dwValues[32];
-    unsigned short wCount80;
-};
-
-struct Obj005452C0
-{
-    unsigned char bUnknown00[0x1C];
-    unsigned int dwValues1C[32];
-    unsigned short wCount9C;
-};
 
 void __fastcall FOG_FreeServerMemory(D2PoolSystemStrc* pMemPool, void* pMemory, const char* szFile, int nLine, int n0); // 0x0040B480
 
@@ -1807,10 +1790,13 @@ int __fastcall QUESTS_FastRemovePlayerGUID(D2QuestGUIDStrc* pGUIDs, int dwGUID)
 }
 
 // 0x00545290
-extern "C" __declspec(dllexport) int __fastcall QUESTS_QuickCheckPlayerGUID(Obj00545290* pObj, unsigned int dwValue) {
-    int nCount = pObj->wCount80;
-    for (int i = 0; i < nCount; i++) {
-        if (pObj->dwValues[i] == dwValue) {
+int __fastcall QUESTS_QuickCheckPlayerGUID(D2QuestGUIDStrc* pGUIDs, int dwGUID)
+{
+    const int nCount = pGUIDs->nPlayerCount;
+    for (int i = 0; i < nCount; ++i)
+    {
+        if (pGUIDs->nPlayerGUIDs[i] == dwGUID)
+        {
             return 1;
         }
     }
@@ -1818,10 +1804,13 @@ extern "C" __declspec(dllexport) int __fastcall QUESTS_QuickCheckPlayerGUID(Obj0
 }
 
 // 0x005452C0
-extern "C" __declspec(dllexport) int __fastcall QUESTS_CheckPlayerGUID(Obj005452C0* pObj, unsigned int dwValue) {
-    int nCount = pObj->wCount9C;
-    for (int i = 0; i < nCount; i++) {
-        if (pObj->dwValues1C[i] == dwValue) {
+int __fastcall QUESTS_CheckPlayerGUID(D2QuestDataStrc* pQuest, int dwGUID)
+{
+    const int nCount = pQuest->tPlayerGUIDs.nPlayerCount;
+    for (int i = 0; i < nCount; ++i)
+    {
+        if (pQuest->tPlayerGUIDs.nPlayerGUIDs[i] == dwGUID)
+        {
             return 1;
         }
     }

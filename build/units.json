@@ -42825,12 +42825,12 @@
     {
      "va": "0x00545290",
      "length": 39,
-     "name": "@QUESTS_QuickCheckPlayerGUID@8"
+     "name": "?QUESTS_QuickCheckPlayerGUID@@YIHPAUD2QuestGUIDStrc@@H@Z"
     },
     {
      "va": "0x005452C0",
      "length": 42,
-     "name": "@QUESTS_CheckPlayerGUID@8"
+     "name": "?QUESTS_CheckPlayerGUID@@YIHPAUD2QuestDataStrc@@H@Z"
     },
     {
      "va": "0x005452F0",
