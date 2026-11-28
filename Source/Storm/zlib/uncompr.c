@@ -1,4 +1,5 @@
 // Altered from the original zlib source.
+#include "zlib/zlib.h"
 #define Z_OK            0
 #define Z_STREAM_END    1
 #define Z_NEED_DICT     2
@@ -7,23 +8,6 @@
 #define Z_FINISH        4
 #define ZLIB_VERSION    "1.2.8"
 
-typedef struct z_stream_s
-{
-    unsigned char* next_in;
-    unsigned int avail_in;
-    unsigned long total_in;
-    unsigned char* next_out;
-    unsigned int avail_out;
-    unsigned long total_out;
-    char* msg;
-    struct internal_state* state;
-    void* (__fastcall* zalloc)(void* opaque, unsigned int items, unsigned int size);
-    void (__fastcall* zfree)(void* opaque, void* address);
-    void* opaque;
-    int data_type;
-    unsigned long adler;
-    unsigned long reserved;
-} z_stream;
 
 int __fastcall inflateInit_(z_stream* strm, const char* version, int stream_size); // 0x00429A10
 int __fastcall inflate(z_stream* strm, int flush); // 0x00429BB0

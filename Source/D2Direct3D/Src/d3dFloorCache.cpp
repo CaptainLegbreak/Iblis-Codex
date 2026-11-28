@@ -130,7 +130,7 @@ D2ComPtr006BB640Strc* gpMemoryTexture32; // 0x00989C04
 
 extern D2CacheListStrc gBlockCache_0096FC80; // 0x0096FC80
 
-extern D2CacheListStrc gTileCache_0096FC9C; // 0x0096FC9C
+D2CacheListStrc gTileCache_0096FC9C; // 0x0096FC9C
 
 void __fastcall D3DFLOORCACHE_FloorCacheRelease(D2CacheListStrc* pCache, int nIndex); // 0x006BB390
 

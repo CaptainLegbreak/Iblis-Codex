@@ -36,8 +36,8 @@ void __fastcall DIALOG_AddTextLine(void* pPanel, const Unicode* pText, int nArg3
 int __cdecl MONSTER_OnCancel(); // 0x004B8A30
 int __cdecl MONSTER_OnClose(); // 0x004B8A80
 extern D2ClientDialogStrc* gpTradeWaitDialog; // 0x007C0E6C
-extern unsigned long gdwTradeTimeoutTick; // 0x007C0E70
-extern unsigned long gdwSecondaryTradeGold; // 0x007C0E78
+unsigned long gdwTradeTimeoutTick; // 0x007C0E70
+unsigned long gdwSecondaryTradeGold; // 0x007C0E78
 extern "C" const char gszEmptyAssertText; // 0x006CC837
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 int __cdecl MONSTER_OnClose2(); // 0x004B8BA0

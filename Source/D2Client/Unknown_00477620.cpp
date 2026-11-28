@@ -80,7 +80,7 @@ extern "C" int gnLightmapRenderMode; // 0x00712CCC
 
 extern "C" { int gnFlag_007BB3A8; }                                                                         // 0x007BB3A8
 
-extern int gdwGlobal_007BB38C; // 0x007BB38C
+int gdwGlobal_007BB38C; // 0x007BB38C
 
 // 0x004776D0
 void __fastcall INV_SetModeValues(int nModeValue, int nValue)
@@ -97,25 +97,25 @@ void __cdecl sub_004776E0_SetModeValuesOne()
 }
 
 // 0x004776F0
-extern "C" void __cdecl INV_SetRenderModeGlide()
+void __cdecl INV_SetRenderModeGlide()
 {
     gnLightmapRenderMode = 4;
 }
 
 // 0x00477700
-extern "C" void __cdecl INV_SetRenderModeOpenGL()
+void __cdecl INV_SetRenderModeOpenGL()
 {
     gnLightmapRenderMode = 5;
 }
 
 // 0x00477710
-extern "C" void __cdecl INV_SetRenderModeDirect3D()
+void __cdecl INV_SetRenderModeDirect3D()
 {
     gnLightmapRenderMode = 6;
 }
 
 // 0x00477720
-extern "C" void __cdecl INV_SetRenderModeRave()
+void __cdecl INV_SetRenderModeRave()
 {
     gnLightmapRenderMode = 7;
 }

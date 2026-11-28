@@ -36,7 +36,7 @@ extern "C" __declspec(dllimport) int __stdcall SetEvent(void* hEvent); // 0x006C
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* hObject); // 0x006CC134
 extern "C" const char gszDash[]; // 0x006CCA2C
 extern const char* gaszModuleTypes[6]; // 0x007065C4
-extern void* ghCurrentProcess; // 0x0074C718
+void* ghCurrentProcess; // 0x0074C718
 extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, size_t nSize); // 0x006829C0
 typedef void* HKEY;
 extern "C" __declspec(dllimport) long __stdcall RegOpenKeyA(HKEY hKey, const char* szSubKey, HKEY* phResult); // 0x006CC040

@@ -10,10 +10,13 @@
 #include "D2Win32SystemInfo.h"
 #include "D2Win32Find.h"
 #include "D2Win32Guid.h"
+#include "D2ExceptionPointers.h"
+#include "D2CrashSubmit.h"
 #include "FogApi.h"
 #include "StormApi.h"
 #include "StormApi2.h"
 #include "D2ClientApi.h"
+#include "CrashyReport.h"
 
 struct D2PoolSystemStrc;
 typedef unsigned int size_t;
@@ -55,27 +58,6 @@ _iobuf* __stdcall ERRORMANAGER_OpenFileForWriteUtf8(const char* szPath);        
 
 char gszLogDirectory[0x400];                                                                       // 0x00992708
 
-namespace crashy
-{
-class Report
-{
-public:
-    Report();                                                               // 0x00401070
-    virtual ~Report();                                                      // 0x004010D0
-    bool OpenReport(const char* szFileName);                         // 0x00401100
-    bool Close();                                              // 0x004011F0
-    bool IsOpen();                                             // 0x00401210
-    bool AddFile(const char* szPath, bool bCopy);              // 0x00401220
-    int sub_00401380(const char* szFormat, ...);                            // 0x00401380
-    bool WriteInspectorHeader();                               // 0x00407A80
-
-    _iobuf* m_pFile;
-    char m_szText08[0x400];
-    char m_szText408[0x400];
-    int m_nLineCount;
-    char m_aszLines[16][0x400];
-};
-}
 
 extern "C" __declspec(dllimport) void __stdcall RtlCaptureContext(D2ThreadContextStrc* pContext);             // 0x006CC290
 
@@ -311,16 +293,6 @@ int __fastcall ERRORMANAGER_MoveDirectoryTree(const char* szPathA, const char* s
 
 struct D2ThreadContextStrc;
 
-struct D2CrashSubmitInfoStrc
-{
-    const char* szName;
-    const char* szLocale;
-    const char* szFrom;
-    unsigned int dwFlags;
-    const char* apszLines[16];
-    int nLines;
-};
-
 typedef void (__fastcall* D2CrashPrintFn)(void* pContext, const char* szText);
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* pAddend);              // 0x006CC208
@@ -373,8 +345,6 @@ struct AsyncDataLoadFileCallback;
 struct AsyncData;
 
 struct D2InspectorInfoStrc;
-
-struct D2CrashSubmitInfoStrc;
 
 typedef long (__stdcall* D2ExceptionFilterFn)(void* pExceptionPointers);
 
@@ -2072,8 +2042,6 @@ extern "C" const char gszRegisters[];                                           
 extern "C" const char gszThreads[];                                                                // 0x006CD140
 
 
-struct D2ExceptionPointersStrc { void* pRecord; D2ThreadContextStrc* pContext; };
-
 void __fastcall ERRORMANAGER_DumpModules(D2CrashPrintFn pfnPrint,void* pContext); // 0x00402EE0
 
 bool __fastcall ERRORMANAGER_WriteMiniDump(const char* szPath,const char* szComment,void* pExceptionPointers,unsigned long dwThreadId); // 0x00402820
@@ -2158,7 +2126,7 @@ unsigned long gdwRegValue; // 0x0074F0E0
 // 0x004082E0
 int __fastcall ERRORMANAGER_CrashHandler(D2CrashInputStrc* pInput)
 {
-    D2ThreadContextStrc* pThread = pInput->pException->pContext;
+    D2ThreadContextStrc* pThread = pInput->pException->pContextRecord;
     const long nBusy = InterlockedIncrement(&gnReportBusy);
     if (nBusy == 0)
     {

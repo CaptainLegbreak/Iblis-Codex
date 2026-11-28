@@ -266,7 +266,6 @@ extern int gaDDrawCapsTypes[8];                                                 
 
 D2PaletteTableStrc* gpGfxPaletteView;                                                                      // 0x007C9150
 
-void* gpDDrawSmackBuffer;                                                                          // 0x008816B0
 
 int __stdcall SRegLoadData(const char* szKeyName, const char* szValueName, unsigned int nFlags, void* pBuffer, unsigned int nBufferSize, unsigned int* pnBytesRead); // 0x00414DE0
 

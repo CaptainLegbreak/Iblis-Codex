@@ -39,9 +39,9 @@ extern D2WaypointLayoutStrc gaLayouts[]; // 0x007224E8
 extern void* gpWaypointBackgroundCel; // 0x007BF071
 extern void* gpWaypointActTabsCel; // 0x007BF075
 extern void* gpWaypointIconCel; // 0x007BF079
-extern int gnWaypointId; // 0x007BF07D
+int gnWaypointId; // 0x007BF07D
 extern char gbSent; // 0x007BF085
-extern int gnWaypointAct; // 0x007BF086
+int gnWaypointAct; // 0x007BF086
 extern int gnWaypointCount; // 0x007BF08A
 extern int gnWaypointEnabledCount; // 0x007BF08E
 void __stdcall TEXTURE_CelDraw(D2GfxDataStrc* pData, int nXPos, int nYPos, unsigned int dwGamma, int eDrawMode, unsigned char* pPalette); // 0x004F6480

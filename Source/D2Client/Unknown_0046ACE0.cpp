@@ -57,7 +57,7 @@ int gbPulseDone; // 0x007A745C
 #include "gen/data/Source/D2Client/Unknown_0046ACE0/gnPulseTick.inc"
 #include "D2WinApi2.h"
 extern int gbChaosLightEvent; // 0x007A7460
-extern int gnTimerEnd; // 0x007A7464
+int gnTimerEnd; // 0x007A7464
 extern int gbThroneEventPending; // 0x007A7468
 extern "C" const char gszEmptyAssertText; // 0x006CC837
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09

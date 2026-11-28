@@ -35,6 +35,7 @@
 #include "D2DDrawApi.h"
 #include "D2ClientHireling.h"
 #include "D2TxtTables.h"
+#include "D2ClientUnitSpawn.h"
 
 struct D2PoolSystemStrc;
 extern "C" const char gszEmptyAssertText;                                                                   // 0x006CC837
@@ -123,21 +124,7 @@ int __stdcall sub_O05_EmitArg_SkillId(D2UnitStrc* pUnit);
 
 struct D2GfxLightStrc;
 
-struct D2UnitSpawnExtraStrc
-{
-    int nArg10;
-    int nArg14;
-};
 
-struct D2UnitSpawnStrc
-{
-    unsigned int nUnitId;
-    int nClassId;
-    int nX;
-    int nY;
-    D2UnitSpawnExtraStrc tExtra;
-    int nMode;
-};
 
 
 void __fastcall DLIGHTMAP_ReleaseLight(D2GfxLightStrc* pLight);                                   // 0x004743D0
@@ -457,9 +444,7 @@ static int __stdcall CUNIT_CheckMonsterSkillSelect(D2UnitStrc* pUnit, D2UnitStrc
 
 union D2SeedStrc;
 
-struct D2UnitSpawnExtraStrc;
 
-struct D2UnitSpawnStrc;
 
 typedef void (__fastcall* UNITFN)(D2UnitStrc* pUnit);
 
@@ -577,6 +562,32 @@ int __stdcall CUNIT_CheckSkillSelectProc(D2UnitStrc* pPlayer, D2UnitStrc* pTarge
 
 
 
+// 0x00463720
+int __fastcall ITEMS_CheckUnitFlagEx(D2UnitStrc* pUnit, unsigned int dwMask)
+{
+    if (!pUnit)
+    {
+        return 0;
+    }
+    return (pUnit->dwFlagEx & dwMask) != 0;
+}
+
+// 0x00463740
+D2ActiveRoomStrc* __fastcall COLLISION_GetRoomBySubTileCoordinates(D2ActiveRoomStrc* room, int x, int y)
+{
+    if (!room) return 0;
+    if (x >= room->tCoords.nSubtileX && x < room->tCoords.nSubtileX + room->tCoords.nSubtileWidth && y >= room->tCoords.nSubtileY && y < room->tCoords.nSubtileY + room->tCoords.nSubtileHeight) return room;
+    D2ActiveRoomStrc** adjacent = 0;
+    int count = 0;
+    DUNGEON_GetAdjacentRoomsListFromRoom(room, &adjacent, &count);
+    for (unsigned int i = 0; i < (unsigned int)count; ++i) {
+        if (adjacent[i] && x >= adjacent[i]->tCoords.nSubtileX && x < adjacent[i]->tCoords.nSubtileX + adjacent[i]->tCoords.nSubtileWidth
+            && y >= adjacent[i]->tCoords.nSubtileY && y < adjacent[i]->tCoords.nSubtileY + adjacent[i]->tCoords.nSubtileHeight)
+            return adjacent[i];
+    }
+    return 0;
+}
+
 // 0x004637F0
 unsigned char* __fastcall CUNIT_GetMonsterComponents(D2UnitStrc* pUnit)
 {
@@ -584,6 +595,14 @@ unsigned char* __fastcall CUNIT_GetMonsterComponents(D2UnitStrc* pUnit)
     {
         return pUnit->pMonsterData->nComponent;
     }
+    return 0;
+}
+
+// 0x00463810
+const Unicode* __fastcall sub_00463810_GetMonsterName(D2UnitStrc* pUnit)
+{
+    if (pUnit && pUnit->dwUnitType == UNIT_MONSTER && pUnit->pMonsterData)
+        return pUnit->pMonsterData->wszMonName;
     return 0;
 }
 
@@ -2928,14 +2947,14 @@ D2UnitStrc* __fastcall CUNIT_AddClientMonster(D2UnitSpawnStrc* pSpawn, void* pAr
 
     SEED_InitLowSeed(&pUnit->pSeed, pUnit->dwInitSeed);
     MONSTER_SetClientFlags(pUnit, 0);
-    MONUNIQUE_ToggleMonTypeFlag(pUnit, (unsigned short)pSpawn->tExtra.nArg10, 1);
+    MONUNIQUE_ToggleMonTypeFlag(pUnit, (unsigned short)pSpawn->tExtra.nMonTypeFlags, 1);
 // build: symbol ?MONUNIQUE_CheckMonTypeFlag@* 0x004AC7E0
     if (MONUNIQUE_CheckMonTypeFlag(pUnit, 2))
     {
         sub_004AC7A0(pUnit, nArg5);
     }
 
-    MONSTER_SetOwnerGUID(pUnit, pSpawn->tExtra.nArg14);
+    MONSTER_SetOwnerGUID(pUnit, pSpawn->tExtra.nOwnerGUID);
     MONSTERS_SetMonsterNameInMonsterData(pUnit, D2LANG_GetStringFromTblIndex(pMonStatsTxtRecord->wNameStr));
     if (pArg3)
     {

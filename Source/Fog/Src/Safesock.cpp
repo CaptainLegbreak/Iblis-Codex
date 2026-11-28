@@ -12,6 +12,7 @@
 #include "FogApi.h"
 #include "D2FogSafeSock.h"
 #include "StormApi.h"
+#include "CrashyReport.h"
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
 
@@ -142,8 +143,6 @@ static D2MemPoolBlockStrc* __stdcall ERRORMANAGER_FindPoolBlock(void* pMemory, D
 
 static void ERRORMANAGER_MoveBlockToFront(D2MemPoolRecStrc* pPool, D2MemPoolBlockStrc* pBlock); // 0x00409A60
 
-int sgfAsyncDataEnabled; // 0x0075AF94
-
 extern "C" __declspec(dllimport) void* __stdcall CreateThread(void* pAttributes, unsigned long nStackSize, unsigned long (__stdcall* pfnStart)(void*), void* pParameter, unsigned long nFlags, unsigned long* pThreadId);
 
 extern "C" int __stdcall setsockopt(unsigned int nSocket, int nLevel, int nOption, const char* pValue, int nLength); // 0x006B0162
@@ -211,8 +210,6 @@ typedef int (__stdcall* SymGetSymFromAddrFn)(void* hProcess, unsigned long dwAdd
 typedef int (__stdcall* SymGetModuleInfoFn)(void* hProcess, unsigned long dwAddress, D2ImageHlpModuleStrc* pModuleInfo);
 
 typedef int (__stdcall* SymGetLineFromAddrFn)(void* hProcess, unsigned long dwAddress, unsigned long* pdwDisplacement, D2ImageHlpLineStrc* pLine);
-
-int (__stdcall* gpfnSymGetLineFromAddr)(void* hProcess, unsigned long dwAddress, unsigned long* pdwDisplacement, D2ImageHlpLineStrc* pLine); // 0x0075CFE4
 
 D2CriticalSectionStrc gtImageHlpLock; // 0x0075CFBC
 
@@ -314,26 +311,6 @@ const char* __fastcall FOG_GetHostIPAddress()
     return gszResolvedHostIP;
 }
 
-namespace crashy
-{
-class Report
-{
-public:
-    Report();                                                               // 0x00401070
-    virtual ~Report();                                                      // 0x004010D0
-    bool OpenReport(const char* szFileName);                         // 0x00401100
-    bool Close();                                              // 0x004011F0
-    bool AddFile(const char* szPath, bool bFlag);              // 0x00401220
-    int sub_00401380(const char* szFormat, ...);                                  // 0x00401380
-    bool WriteInspectorHeader();                               // 0x00407A80
-
-    _iobuf* m_pFile;
-    char m_szText08[0x400];
-    char m_szText408[0x400];
-    int m_nLineCount;
-    char m_aszLines[16][0x400];
-};
-}
 
 int gbWritingCrashReport; // 0x0074F0C8
 

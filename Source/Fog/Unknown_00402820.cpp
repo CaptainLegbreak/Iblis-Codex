@@ -3,6 +3,7 @@
 #include "D2GameTypes.h"
 #include "D2FogTypes.h"
 #include "D2ExceptionPointers.h"
+#include "D2CrashSubmit.h"
 #include "D2ClientApi.h"
 
 struct D2CriticalSectionStrc;
@@ -15,7 +16,6 @@ union D2WordArgStrc;
 struct D2ExceptionRecordStrc;
 struct D2ExceptionPointersStrc;
 struct D2CrashHandlerInfoStrc;
-struct D2CrashSubmitInfoStrc;
 struct D2ImageDosHeaderStrc;
 struct D2ImageOptionalHeaderStrc;
 struct D2ImageOptionalHeader64Strc;
@@ -128,15 +128,6 @@ extern "C" int __cdecl strncpy_s(char* szDest, size_t nDestSize, const char* szS
 extern "C" __declspec(dllimport) unsigned long __stdcall FormatMessageA(unsigned long dwFlags, const void* pSource, unsigned long dwMessageId, unsigned long dwLanguageId, char* pBuffer, unsigned long nSize, void* pArguments); // 0x006CC2B0
 extern void* gpCrashContext; // 0x00992B14
 
-struct D2CrashSubmitInfoStrc
-{
-    const char* szName;
-    const char* szLocale;
-    const char* szFrom;
-    unsigned int dwFlags;
-    const char* apszLines[16];
-    unsigned int nLines;
-};
 
 extern "C" size_t __cdecl strlen(const char* szString);
 extern char gszTextBuffer[0x400]; // 0x0098A280

@@ -2677,9 +2677,9 @@ extern unsigned int gMediumBudget; // 0x007C90E4
 extern unsigned int gSmallBudget; // 0x007C90E8
 extern BufferPool gTilePool; // 0x0096FC9C
 extern BufferPool gAuxiliaryPool; // 0x0096FC80
-extern BufferPool gLargePool; // 0x00970EC8
-extern BufferPool gMediumPool; // 0x00970EE4
-extern BufferPool gSmallPool; // 0x00970F00
+BufferPool gLargePool; // 0x00970EC8
+BufferPool gMediumPool; // 0x00970EE4
+BufferPool gSmallPool; // 0x00970F00
 char* __fastcall sub_006B76D0_InitVertices(char*); // 0x006B76D0
 char* __fastcall D3DFLOORCACHE_FloorCacheInit(BufferPool*,char*,char*,unsigned int); // 0x006BAFC0
 char* __fastcall D3DSUBTILECACHE_SubtileCacheInit(BufferPool*,char*,char*,unsigned int); // 0x006BA9A0
