@@ -62,24 +62,11 @@ struct Path;
 
 struct Cell;
 
-struct Context;
-
-struct View;
-
 struct TileRecord;
 
 struct Frame;
 
 #define FIELD(T,p,off) (*(T*)((unsigned char*)(p)+(off)))
-
-struct Node
-{
-    int type;
-    int x;
-    int y;
-    void* object;
-    Node* next;
-};
 
 
 extern "C" __declspec(dllimport) unsigned int __stdcall GetTickCount(); // 0x006CC260
@@ -108,19 +95,7 @@ extern int __stdcall PATH_GetXPosition(Path*); // 0x006488C0
 
 extern int __stdcall PATH_GetYPosition(Path*); // 0x00648900
 
-struct Cell36
-{
-    unsigned int data[9];
-};
-
-struct WallContext
-{
-    int unk0x00;
-    Node nodes[3000];
-    unsigned int count;
-};
-
-static void __stdcall WALL2_AddWall(Context* context,Cell* cell,D2ActiveRoomStrc* room,Tile* tile); // 0x004DD180
+static void __stdcall WALL2_AddWall(D2ViewGridStrc* context,Cell* cell,D2ActiveRoomStrc* room,Tile* tile); // 0x004DD180
 
 // 0x004DCE60
 static void WALL2_ResizeWallCells(D2ViewStrc* pCtx)
@@ -129,16 +104,16 @@ static void WALL2_ResizeWallCells(D2ViewStrc* pCtx)
     const int nHeight = (pCtx->tViewRect.bottom - pCtx->tViewRect.top) / 80 + 12;
     const int nSize = nHeight + nWidth - 1;
     const int nCount = nSize * nSize;
-    if (!pCtx->pCells || nCount != pCtx->nCellCount)
+    if (!pCtx->tGrid.pCells || nCount != pCtx->tGrid.nCellCount)
     {
-        if (pCtx->pCells)
-            FOG_Free(pCtx->pCells, ".\\GAME\\Wall2.cpp", 0x3A, 0);
-        pCtx->pCells = (D2ViewCellStrc*)FOG_Alloc(nCount * sizeof(D2ViewCellStrc), ".\\GAME\\Wall2.cpp", 0x3D, 0);
-        pCtx->nCellCount = nCount;
+        if (pCtx->tGrid.pCells)
+            FOG_Free(pCtx->tGrid.pCells, ".\\GAME\\Wall2.cpp", 0x3A, 0);
+        pCtx->tGrid.pCells = (D2ViewCellStrc*)FOG_Alloc(nCount * sizeof(D2ViewCellStrc), ".\\GAME\\Wall2.cpp", 0x3D, 0);
+        pCtx->tGrid.nCellCount = nCount;
     }
-    pCtx->nSize = nSize;
-    pCtx->nWidth = nWidth;
-    pCtx->nHeight = nHeight;
+    pCtx->tGrid.nSize = nSize;
+    pCtx->tGrid.nWidth = nWidth;
+    pCtx->tGrid.nHeight = nHeight;
 }
 
 static unsigned int GetUnitXPosition_Inline(D2UnitStrc* pUnit)
@@ -206,20 +181,20 @@ void __fastcall WALL2_PrepareWallCells(D2ViewStrc* pCtx, int nValue)
     else
         SetRect(&tArg.tRect, pCtx->nPosX, pCtx->nPosY, pCtx->tViewRect.right - pCtx->tViewRect.left + pCtx->nPosX, pCtx->tViewRect.bottom - pCtx->tViewRect.top + pCtx->nPosY);
     s_tWallRect = tArg.tRect;
-    pCtx->nUnk0xEA9C = 0;
-    pCtx->dwDrawFlags = 0;
-    D2_ASSERT(pCtx->pCells, 0x33C);
-    memset(pCtx->pCells, 0, pCtx->nCellCount * sizeof(D2ViewCellStrc));
+    pCtx->tGrid.nNodeCount = 0;
+    pCtx->tGrid.dwFlags = 0;
+    D2_ASSERT(pCtx->tGrid.pCells, 0x33C);
+    memset(pCtx->tGrid.pCells, 0, pCtx->tGrid.nCellCount * sizeof(D2ViewCellStrc));
     D2WallPointStrc tOrigin;
     DUNGEON_ClientTileDrawPositionToGameCoords(pCtx->nPosX, pCtx->nPosY, &tOrigin.nX, &tOrigin.nY);
     tOrigin.nX -= 3;
-    tOrigin.nY -= pCtx->nWidth;
-    pCtx->nOriginX = tOrigin.nX;
-    pCtx->nOriginY = tOrigin.nY;
-    D2ViewCellStrc* pCell = pCtx->pCells;
-    for (unsigned int nRow = 0; nRow < pCtx->nSize; ++nRow)
+    tOrigin.nY -= pCtx->tGrid.nWidth;
+    pCtx->tGrid.nOriginX = tOrigin.nX;
+    pCtx->tGrid.nOriginY = tOrigin.nY;
+    D2ViewCellStrc* pCell = pCtx->tGrid.pCells;
+    for (unsigned int nRow = 0; nRow < pCtx->tGrid.nSize; ++nRow)
     {
-        for (unsigned int nColumn = 0; nColumn < pCtx->nSize; ++nColumn)
+        for (unsigned int nColumn = 0; nColumn < pCtx->tGrid.nSize; ++nColumn)
         {
             pCell->nX = tOrigin.nX + nColumn;
             pCell->nY = tOrigin.nY + nRow;
@@ -239,45 +214,45 @@ void __fastcall WALL2_PrepareWallCells(D2ViewStrc* pCtx, int nValue)
 
 // 0x004DCF10
 extern "C" __declspec(dllexport) void __fastcall WALL2_ResetViewCells(D2ViewStrc* pObj) {
-    pObj->nSize = 0;
-    pObj->nUnk0xEA9C = 0;
-    pObj->dwDrawFlags = 0;
-    pObj->pCells = 0;
+    pObj->tGrid.nSize = 0;
+    pObj->tGrid.nNodeCount = 0;
+    pObj->tGrid.dwFlags = 0;
+    pObj->tGrid.pCells = 0;
 }
 
 // 0x004DCF30
 void __fastcall WALL2_FreeViewCells(D2ViewStrc* pView)
 {
-    if (pView->pCells)
+    if (pView->tGrid.pCells)
     {
-        FOG_Free(pView->pCells, ".\\GAME\\Wall2.cpp", 0x55, 0);
+        FOG_Free(pView->tGrid.pCells, ".\\GAME\\Wall2.cpp", 0x55, 0);
     }
 
-    pView->pCells = 0;
-    pView->nSize = 0;
-    pView->nUnk0xEA9C = 0;
-    pView->dwDrawFlags = 0;
+    pView->tGrid.pCells = 0;
+    pView->tGrid.nSize = 0;
+    pView->tGrid.nNodeCount = 0;
+    pView->tGrid.dwFlags = 0;
 }
 
 // 0x004DCF70
-static int __cdecl WALL2_Inside(Context* context,int y,int x)
+static int __cdecl WALL2_Inside(D2ViewGridStrc* context,int y,int x)
 {
-    x-=FIELD(int,context,0xEA68);
-    y-=FIELD(int,context,0xEA6C);
+    x-=context->nOriginX;
+    y-=context->nOriginY;
     if(x<0) return 0;
     if(y<0) return 0;
-    int size=FIELD(int,context,0xEA78);
+    int size=context->nSize;
     if(x>=size) return 0;
     return y<size;
 }
 
-static inline int sub_004DCF70_Inside_inl(Context* context,int y,int x)
+static inline int sub_004DCF70_Inside_inl(D2ViewGridStrc* context,int y,int x)
 {
-    x-=FIELD(int,context,0xEA68);
-    y-=FIELD(int,context,0xEA6C);
+    x-=context->nOriginX;
+    y-=context->nOriginY;
     if(x<0) return 0;
     if(y<0) return 0;
-    int size=FIELD(int,context,0xEA78);
+    int size=context->nSize;
     if(x>=size) return 0;
     if(y>=size) return 0;
     return 1;
@@ -296,28 +271,28 @@ static inline unsigned int UNIT_GetFlagC8_7(D2UnitStrc* unit)
 }
 
 // 0x004DCFA0
-static void __cdecl WALL2_AddUnit(Cell* cell,Context* context,D2UnitStrc* unit)
+static void __cdecl WALL2_AddUnit(Cell* cell,D2ViewGridStrc* context,D2UnitStrc* unit)
 {
-    unsigned int index=FIELD(unsigned int,context,0xEA64)++;
+    unsigned int index=context->nNodeCount++;
     if(index>=3000) return;
-    Node* node=&FIELD(Node,context,4)+index;
-    node->type=0;
-    node->object=unit;
-    node->next=0;
+    D2ViewNodeStrc* node=&context->aNodes[index];
+    node->nType=0;
+    node->pObject=unit;
+    node->pNext=0;
     int x;
     int type=FIELD(int,unit,0);
     if(type==2 || (type>3 && type<=5)) x=FIELD(int,FIELD(Path*,unit,44),12);
     else { Path* path=FIELD(Path*,unit,44); x=path ? PATH_GetXPosition(path) : 0; }
-    node->x=8*x;
+    node->nX=8*x;
     int y;
     type=FIELD(int,unit,0);
     if(type==2 || (type>3 && type<=5)) y=FIELD(int,FIELD(Path*,unit,44),16);
     else { Path* path=FIELD(Path*,unit,44); y=path ? PATH_GetYPosition(path) : 0; }
-    node->y=8*y;
-    Node* last=FIELD(Node*,cell,24);
-    if(!last) { FIELD(Node*,cell,24)=node; return; }
-    while(last->next) last=last->next;
-    last->next=node;
+    node->nY=8*y;
+    D2ViewNodeStrc* last=FIELD(D2ViewNodeStrc*,cell,24);
+    if(!last) { FIELD(D2ViewNodeStrc*,cell,24)=node; return; }
+    while(last->pNext) last=last->pNext;
+    last->pNext=node;
 }
 
 // 0x004DD060
@@ -356,17 +331,16 @@ static int __stdcall WALL2_Occludes(D2ActiveRoomStrc* room,Tile* tile)
 
 // @ref 0x004DD180
 // 0x004DD180
-static void __stdcall WALL2_AddWall(Context* context,Cell* cell,D2ActiveRoomStrc* room,Tile* tile)
+static void __stdcall WALL2_AddWall(D2ViewGridStrc* context,Cell* cell,D2ActiveRoomStrc* room,Tile* tile)
 {
     if(FIELD(int,tile,28)!=0 && FIELD(int,tile,28)!=13 && !(FIELD(unsigned int,tile,20)&4)) FIELD(unsigned int,cell,0)|=4;
-    WallContext* wallContext=(WallContext*)context;
-    unsigned int index=wallContext->count++;
+    unsigned int index=context->nNodeCount++;
     if(index>=3000) return;
     unsigned int expiry=GetTickCount()+500;
-    Node* node=&wallContext->nodes[index];
-    node->type=1;
-    node->object=tile;
-    node->next=0;
+    D2ViewNodeStrc* node=&context->aNodes[index];
+    node->nType=1;
+    node->pObject=tile;
+    node->pNext=0;
     if(!(FIELD(unsigned int,tile,20)&4))
     {
         int occludes=WALL2_Occludes(room,tile);
@@ -396,194 +370,194 @@ static void __stdcall WALL2_AddWall(Context* context,Cell* cell,D2ActiveRoomStrc
     {
         D2DrlgCoordsStrc coordinates;
         DUNGEON_GetRoomCoordinates(room, &coordinates);
-        node->x=8*(coordinates.nSubtileX+5*FIELD(int,tile,8));
-        node->y=8*(coordinates.nSubtileY+5*FIELD(int,tile,12));
+        node->nX=8*(coordinates.nSubtileX+5*FIELD(int,tile,8));
+        node->nY=8*(coordinates.nSubtileY+5*FIELD(int,tile,12));
     }
-    Node* last=FIELD(Node*,cell,20);
-    if(!last) { FIELD(Node*,cell,20)=node; return; }
-    Node* previous=0;
-    int order=(FIELD(unsigned int,node->object,20)>>14)&7;
-    Node* next=last->next;
+    D2ViewNodeStrc* last=FIELD(D2ViewNodeStrc*,cell,20);
+    if(!last) { FIELD(D2ViewNodeStrc*,cell,20)=node; return; }
+    D2ViewNodeStrc* previous=0;
+    int order=(FIELD(unsigned int,node->pObject,20)>>14)&7;
+    D2ViewNodeStrc* next=last->pNext;
     if(next) do
     {
-        if(order<int((FIELD(unsigned int,last->object,20)>>14)&7))
+        if(order<int((FIELD(unsigned int,last->pObject,20)>>14)&7))
         {
-            node->next=last;
-            if(previous) previous->next=node;
-            else FIELD(Node*,cell,20)=node;
+            node->pNext=last;
+            if(previous) previous->pNext=node;
+            else FIELD(D2ViewNodeStrc*,cell,20)=node;
             break;
         }
         previous=last;
-        last=previous->next;
-        next=last->next;
+        last=previous->pNext;
+        next=last->pNext;
     } while(next);
-    if(!last->next) last->next=node;
+    if(!last->pNext) last->pNext=node;
 }
 
 // @ref 0x004DD350
-static __forceinline void sub_004DD460_InsertSorted(Node** list,Node* node)
+static __forceinline void sub_004DD460_InsertSorted(D2ViewNodeStrc** list,D2ViewNodeStrc* node)
 {
-    Node* last=*list;
+    D2ViewNodeStrc* last=*list;
     if(!last) { *list=node; return; }
-    Node* previous=0;
-    int order=(FIELD(unsigned int,node->object,20)>>14)&7;
-    Node* next=last->next;
+    D2ViewNodeStrc* previous=0;
+    int order=(FIELD(unsigned int,node->pObject,20)>>14)&7;
+    D2ViewNodeStrc* next=last->pNext;
     if(next) do
     {
-        if(order<int((FIELD(unsigned int,last->object,20)>>14)&7))
+        if(order<int((FIELD(unsigned int,last->pObject,20)>>14)&7))
         {
-            node->next=last;
-            if(previous) previous->next=node;
+            node->pNext=last;
+            if(previous) previous->pNext=node;
             else *list=node;
             break;
         }
         previous=last;
-        last=previous->next;
-        next=last->next;
+        last=previous->pNext;
+        next=last->pNext;
     } while(next);
-    if(!last->next) last->next=node;
+    if(!last->pNext) last->pNext=node;
 }
 
 // 0x004DD350
-static void __stdcall WALL2_AddUpper(Cell* cell,D2ActiveRoomStrc* room,Context* context,Tile* tile)
+static void __stdcall WALL2_AddUpper(Cell* cell,D2ActiveRoomStrc* room,D2ViewGridStrc* context,Tile* tile)
 {
     if(FIELD(int,tile,28)!=0 && FIELD(int,tile,28)!=13 && !(FIELD(unsigned int,tile,20)&4)) FIELD(unsigned int,cell,0)|=4;
-    unsigned int index=FIELD(unsigned int,context,0xEA64)++;
+    unsigned int index=context->nNodeCount++;
     if(index>=3000) return;
-    Node* node=&FIELD(Node,context,4)+index;
-    node->type=1;
-    node->object=tile;
-    node->next=0;
+    D2ViewNodeStrc* node=&context->aNodes[index];
+    node->nType=1;
+    node->pObject=tile;
+    node->pNext=0;
     {
         D2DrlgCoordsStrc coordinates;
         DUNGEON_GetRoomCoordinates(room, &coordinates);
-        node->x=8*(coordinates.nSubtileX+5*FIELD(int,tile,8));
-        node->y=8*(coordinates.nSubtileY+5*FIELD(int,tile,12));
+        node->nX=8*(coordinates.nSubtileX+5*FIELD(int,tile,8));
+        node->nY=8*(coordinates.nSubtileY+5*FIELD(int,tile,12));
     }
-    FIELD(unsigned int,context,0)|=gdwBitMasks[0];
-    sub_004DD460_InsertSorted(&FIELD(Node*,cell,32),node);
+    context->dwFlags|=gdwBitMasks[0];
+    sub_004DD460_InsertSorted(&FIELD(D2ViewNodeStrc*,cell,32),node);
 }
 
 // @ref 0x004DD460
 // 0x004DD460
-static void __stdcall WALL2_AddRoof(Cell* cell,D2ActiveRoomStrc* room,Context* context,Tile* tile)
+static void __stdcall WALL2_AddRoof(Cell* cell,D2ActiveRoomStrc* room,D2ViewGridStrc* context,Tile* tile)
 {
-    unsigned int index=FIELD(unsigned int,context,0xEA64)++;
+    unsigned int index=context->nNodeCount++;
     if(index>=3000) return;
-    Node* node=&FIELD(Node,context,4)+index;
-    node->type=1;
-    node->object=tile;
-    node->next=0;
+    D2ViewNodeStrc* node=&context->aNodes[index];
+    node->nType=1;
+    node->pObject=tile;
+    node->pNext=0;
     {
         D2DrlgCoordsStrc coordinates;
         DUNGEON_GetRoomCoordinates(room, &coordinates);
-        node->x=8*(coordinates.nSubtileX+5*FIELD(int,tile,8));
-        node->y=8*(coordinates.nSubtileY+5*FIELD(int,tile,12));
+        node->nX=8*(coordinates.nSubtileX+5*FIELD(int,tile,8));
+        node->nY=8*(coordinates.nSubtileY+5*FIELD(int,tile,12));
     }
-    FIELD(unsigned int,context,0)|=gdwBitMasks[1];
-    sub_004DD460_InsertSorted(&FIELD(Node*,cell,28),node);
+    context->dwFlags|=gdwBitMasks[1];
+    sub_004DD460_InsertSorted(&FIELD(D2ViewNodeStrc*,cell,28),node);
 }
 
 // @ref 0x004DD550
 // 0x004DD550
-static void __stdcall WALL2_AddFloor(Cell* cell, D2ActiveRoomStrc* room, Context* context, Tile* tile)
+static void __stdcall WALL2_AddFloor(Cell* cell, D2ActiveRoomStrc* room, D2ViewGridStrc* context, Tile* tile)
 {
-    unsigned int index = FIELD(unsigned int, context, 0xEA64)++;
+    unsigned int index = context->nNodeCount++;
     if (index >= 3000)
     {
         return;
     }
-    Node* node = &FIELD(Node, context, 4) + index;
-    node->type = 1;
-    node->object = tile;
-    node->next = 0;
+    D2ViewNodeStrc* node = &context->aNodes[index];
+    node->nType = 1;
+    node->pObject = tile;
+    node->pNext = 0;
     {
         D2DrlgCoordsStrc coordinates;
         DUNGEON_GetRoomCoordinates(room, &coordinates);
-        node->x = 8 * (coordinates.nSubtileX + 5 * FIELD(int, tile, 8));
-        node->y = 8 * (coordinates.nSubtileY + 5 * FIELD(int, tile, 12));
+        node->nX = 8 * (coordinates.nSubtileX + 5 * FIELD(int, tile, 8));
+        node->nY = 8 * (coordinates.nSubtileY + 5 * FIELD(int, tile, 12));
     }
-    FIELD(unsigned int, context, 0) |= gdwBitMasks[3];
-    Node* last = FIELD(Node*, cell, 16);
+    context->dwFlags |= gdwBitMasks[3];
+    D2ViewNodeStrc* last = FIELD(D2ViewNodeStrc*, cell, 16);
     if (!last)
     {
-        FIELD(Node*, cell, 16) = node;
+        FIELD(D2ViewNodeStrc*, cell, 16) = node;
         return;
     }
-    while (last->next)
+    while (last->pNext)
     {
-        last = last->next;
+        last = last->pNext;
     }
-    last->next = node;
+    last->pNext = node;
 }
 
 // @ref 0x004DD600
 // 0x004DD600
-static void __stdcall WALL2_AddSpecial(Cell* cell,Context* context,D2UnitStrc* unit)
+static void __stdcall WALL2_AddSpecial(Cell* cell,D2ViewGridStrc* context,D2UnitStrc* unit)
 {
-    unsigned int index=FIELD(unsigned int,context,0xEA64)++;
+    unsigned int index=context->nNodeCount++;
     if(index>=3000) return;
-    Node* node=&FIELD(Node,context,4)+index;
-    node->type=0;
-    node->object=unit;
-    node->next=0;
+    D2ViewNodeStrc* node=&context->aNodes[index];
+    node->nType=0;
+    node->pObject=unit;
+    node->pNext=0;
     int x;
     int type=FIELD(int,unit,0);
     if(type==2 || (type>3 && type<=5)) x=FIELD(int,FIELD(D2DynamicPathStrc*,unit,44),12);
     else { D2DynamicPathStrc* path=FIELD(D2DynamicPathStrc*,unit,44); x=path ? PATH_GetXPosition(path) : 0; }
-    node->x=8*x;
+    node->nX=8*x;
     int y;
     type=FIELD(int,unit,0);
     if(type==2 || (type>3 && type<=5)) y=FIELD(int,FIELD(D2DynamicPathStrc*,unit,44),16);
     else { D2DynamicPathStrc* path=FIELD(D2DynamicPathStrc*,unit,44); y=path ? PATH_GetYPosition(path) : 0; }
-    node->y=8*y;
-    FIELD(unsigned int,context,0)|=gdwBitMasks[3];
-    Node* last=FIELD(Node*,cell,16);
-    if(!last) { FIELD(Node*,cell,16)=node; return; }
+    node->nY=8*y;
+    context->dwFlags|=gdwBitMasks[3];
+    D2ViewNodeStrc* last=FIELD(D2ViewNodeStrc*,cell,16);
+    if(!last) { FIELD(D2ViewNodeStrc*,cell,16)=node; return; }
     while(last)
     {
-        if(!last->next) break;
-        last=last->next;
+        if(!last->pNext) break;
+        last=last->pNext;
     }
-    last->next=node;
+    last->pNext=node;
 }
 
 // 0x004DD6E0
-static void __stdcall WALL2_AddOverlay(Cell* cell,Context* context,D2UnitStrc* unit)
+static void __stdcall WALL2_AddOverlay(Cell* cell,D2ViewGridStrc* context,D2UnitStrc* unit)
 {
-    unsigned int index=FIELD(unsigned int,context,0xEA64)++;
+    unsigned int index=context->nNodeCount++;
     if(index>=3000) return;
-    Node* node=&FIELD(Node,context,4)+index;
-    node->type=2;
-    node->object=unit;
-    node->next=0;
+    D2ViewNodeStrc* node=&context->aNodes[index];
+    node->nType=2;
+    node->pObject=unit;
+    node->pNext=0;
     int x;
     int type=FIELD(int,unit,0);
     if(type==2 || (type>3 && type<=5)) x=FIELD(int,FIELD(Path*,unit,44),12);
     else { Path* path=FIELD(Path*,unit,44); x=path ? PATH_GetXPosition(path) : 0; }
-    node->x=8*x;
+    node->nX=8*x;
     int y;
     type=FIELD(int,unit,0);
     if(type==2 || (type>3 && type<=5)) y=FIELD(int,FIELD(Path*,unit,44),16);
     else { Path* path=FIELD(Path*,unit,44); y=path ? PATH_GetYPosition(path) : 0; }
-    node->y=8*y;
-    FIELD(unsigned int,context,0)|=gdwBitMasks[3];
-    Node* last=FIELD(Node*,cell,16);
-    if(!last) { FIELD(Node*,cell,16)=node; return; }
-    while(last->next) last=last->next;
-    last->next=node;
+    node->nY=8*y;
+    context->dwFlags|=gdwBitMasks[3];
+    D2ViewNodeStrc* last=FIELD(D2ViewNodeStrc*,cell,16);
+    if(!last) { FIELD(D2ViewNodeStrc*,cell,16)=node; return; }
+    while(last->pNext) last=last->pNext;
+    last->pNext=node;
 }
 
 // 0x004DD7C0
-int __stdcall WALL2_VisitRoom(D2ActiveRoomStrc* room,View* view)
+int __stdcall WALL2_VisitRoom(D2ActiveRoomStrc* room,D2WallRoomArgStrc* pArg)
 {
-    Context* context=(Context*)((unsigned char*)FIELD(void*,view,0)+56);
+    D2ViewGridStrc* context=&pArg->pCtx->tGrid;
     Rectangle rectangle;
     D2Common_10052(room, &rectangle);
-    if(rectangle.left>FIELD(int,view,12)) return 1;
-    if(rectangle.top>FIELD(int,view,16)+400) return 1;
-    if(rectangle.right<FIELD(int,view,4)-200) return 1;
-    if(rectangle.bottom<FIELD(int,view,8)) return 1;
+    if(rectangle.left>pArg->tRect.right) return 1;
+    if(rectangle.top>pArg->tRect.bottom+400) return 1;
+    if(rectangle.right<pArg->tRect.left-200) return 1;
+    if(rectangle.bottom<pArg->tRect.top) return 1;
     unsigned int i;
     unsigned int count;
     Tile* tiles=DUNGEON_GetWallTilesFromRoom(room,&count);
@@ -595,15 +569,15 @@ int __stdcall WALL2_VisitRoom(D2ActiveRoomStrc* room,View* view)
         int y,x;
         DUNGEON_ClientTileDrawPositionToGameCoords(FIELD(int,tile,0),FIELD(int,tile,4),&x,&y);
         --y;
-        if(FIELD(int,tile,0)>FIELD(int,view,12)) continue;
-        if(FIELD(int,tile,0)+160<FIELD(int,view,4)) continue;
+        if(FIELD(int,tile,0)>pArg->tRect.right) continue;
+        if(FIELD(int,tile,0)+160<pArg->tRect.left) continue;
         int pixelY=FIELD(int,tile,4)-FIELD(unsigned short,record,4);
-        if(pixelY+height>FIELD(int,view,16)) continue;
-        if(pixelY-height<FIELD(int,view,8)) continue;
+        if(pixelY+height>pArg->tRect.bottom) continue;
+        if(pixelY-height<pArg->tRect.top) continue;
         if(!WALL2_Inside(context,y,x)) continue;
-        x-=FIELD(int,context,0xEA68);
-        y-=FIELD(int,context,0xEA6C);
-        Cell* cell=(Cell*)((unsigned char*)FIELD(Cell*,context,0xEA70)+36*(x+FIELD(int,context,0xEA78)*y));
+        x-=context->nOriginX;
+        y-=context->nOriginY;
+        Cell* cell=(Cell*)&context->pCells[x+context->nSize*y];
         FIELD(unsigned int,cell,0)=0;
         if(!(FIELD(unsigned int,tile,20)&0x1C000)) WALL2_AddFloor(cell,room,context,tile);
         else
@@ -624,28 +598,28 @@ int __stdcall WALL2_VisitRoom(D2ActiveRoomStrc* room,View* view)
         int y,x;
         DUNGEON_ClientTileDrawPositionToGameCoords(FIELD(int,tile,0),FIELD(int,tile,4),&x,&y);
         --y;
-        if(FIELD(int,tile,0)>FIELD(int,view,12)) continue;
-        if(FIELD(int,tile,0)+160<FIELD(int,view,4)) continue;
-        if(FIELD(int,tile,4)+height>FIELD(int,view,16)) continue;
-        if(FIELD(int,tile,4)-height<FIELD(int,view,8)) continue;
+        if(FIELD(int,tile,0)>pArg->tRect.right) continue;
+        if(FIELD(int,tile,0)+160<pArg->tRect.left) continue;
+        if(FIELD(int,tile,4)+height>pArg->tRect.bottom) continue;
+        if(FIELD(int,tile,4)-height<pArg->tRect.top) continue;
         if(!WALL2_Inside(context,y,x)) continue;
-        x-=FIELD(int,context,0xEA68);
-        y-=FIELD(int,context,0xEA6C);
-        Cell* cell=(Cell*)((unsigned char*)FIELD(Cell*,context,0xEA70)+36*(x+FIELD(int,context,0xEA78)*y));
+        x-=context->nOriginX;
+        y-=context->nOriginY;
+        Cell* cell=(Cell*)&context->pCells[x+context->nSize*y];
         WALL2_AddFloor(cell,room,context,tile);
     }
-    if(FIELD(int,view,24)) return 1;
+    if(pArg->nValue) return 1;
     for(D2UnitStrc* unit=DUNGEON_GetFirstUnitInRoom(room);unit;unit=FIELD(D2UnitStrc*,unit,232))
     {
         int x=UNITS_GetClientCoordX(unit);
         int y=UNITS_GetClientCoordY(unit);
         DUNGEON_ClientTileDrawPositionToGameCoords(x,y,&x,&y);
         if(!sub_004DCF70_Inside_inl(context,y,x)) continue;
-        x-=FIELD(int,context,0xEA68);
-        y-=FIELD(int,context,0xEA6C);
-        D2_ASSERT(x>=0 && x<FIELD(int,context,0xEA78),768);
-        D2_ASSERT(y>=0 && y<FIELD(int,context,0xEA78),769);
-        Cell* cell=(Cell*)&FIELD(Cell36*,context,0xEA70)[x+FIELD(int,context,0xEA78)*y];
+        x-=context->nOriginX;
+        y-=context->nOriginY;
+        D2_ASSERT(x>=0 && x<context->nSize,768);
+        D2_ASSERT(y>=0 && y<context->nSize,769);
+        Cell* cell=(Cell*)&context->pCells[x+context->nSize*y];
         if(CUNIT_IsUnitDead(unit)) WALL2_AddSpecial(cell,context,unit);
         else if(UNIT_GetFlagC4_20(unit)) WALL2_AddSpecial(cell,context,unit);
         else

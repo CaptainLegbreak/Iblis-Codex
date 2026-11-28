@@ -98,8 +98,8 @@ static void __stdcall WALL2_UpdateTileLights(D2ViewCellStrc* pEntry, D2ViewStrc*
 // 0x004DF480
 void __fastcall sub_004DF480_UpdateAllTileLights(D2ViewStrc* pCtx)
 {
-    int nCount = pCtx->nSize * pCtx->nSize;
-    D2ViewCellStrc* pEntry = pCtx->pCells;
+    int nCount = pCtx->tGrid.nSize * pCtx->tGrid.nSize;
+    D2ViewCellStrc* pEntry = pCtx->tGrid.pCells;
     while (nCount--)
     {
         WALL2_UpdateTileLights(pEntry, pCtx);
