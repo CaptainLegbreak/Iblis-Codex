@@ -2282,6 +2282,12 @@ void __cdecl TEXT_ClearHint()
     gtTextState.hHintSound = 0;
 }
 
+// 0x0049E8A0
+int __cdecl sub_0049E8A0()
+{
+    return gtTextState.nTextDisplaySetting;
+}
+
 // 0x0049E8B0
 D2UnitStrc* __cdecl TEXT_GetTextUnit()
 {
@@ -2694,6 +2700,12 @@ void __fastcall TEXT_ClearHoverText(D2HoverClearPacketStrc* pPacket)
             CHAT_FreeHoverMsg(0, pUnit->pHoverText);
         pUnit->pHoverText = 0;
     }
+}
+
+// 0x0049F900
+int __cdecl DLIGHTMAP_GetTextHeader()
+{
+    return gdwGlobal_007BF250;
 }
 
 // 0x0049F910

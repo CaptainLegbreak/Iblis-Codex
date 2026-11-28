@@ -1502,6 +1502,15 @@ static void sub_0046D660_AiFlagged(D2UnitStrc* pTarget, D2UnitStrc* pUnit)
     GFX_StepRandom(8, 1, 4, pUnit);
 }
 
+// 0x0046D750
+void __cdecl CUNIT_ClearAiTargets()
+{
+    for (int i = 0; i < 8; ++i)
+    {
+        gapAiTargets[i] = 0;
+    }
+}
+
 // 0x0046D780
 void __fastcall GFX_RunClientAi(D2UnitStrc* pUnit)
 {
@@ -3721,38 +3730,6 @@ unsigned char* __stdcall GFX_BuildLerpTable(unsigned int nCount, int nSteps)
         }
     }
     return pTable;
-}
-
-// 0x004795F0
-D2StoredUnitRecordStrc* __stdcall GFX_SortRosterByName(D2StoredUnitRecordStrc* pList)
-{
-    D2StoredUnitRecordStrc* pSorted = 0;
-    D2StoredUnitRecordStrc* pCurrent = pList;
-    while (pCurrent)
-    {
-        pList = pCurrent->pNext;
-        D2StoredUnitRecordStrc* pPrevious = 0;
-        for (D2StoredUnitRecordStrc* pRoster = pSorted; pRoster; pRoster = pRoster->pNext)
-        {
-            if (strcmp(pCurrent->szName, pRoster->szName) < 0)
-            {
-                break;
-            }
-            pPrevious = pRoster;
-        }
-        if (pPrevious)
-        {
-            pCurrent->pNext = pPrevious->pNext;
-            pPrevious->pNext = pCurrent;
-        }
-        else
-        {
-            pCurrent->pNext = pSorted;
-            pSorted = pCurrent;
-        }
-        pCurrent = pList;
-    }
-    return pSorted;
 }
 
 // 0x00480420
