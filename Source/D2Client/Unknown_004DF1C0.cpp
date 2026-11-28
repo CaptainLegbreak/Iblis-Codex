@@ -149,7 +149,7 @@ void __fastcall sub_004DF1C0_UpdateFadingTileLights(D2ViewStrc* pCtx)
     D2ViewCellStrc* pEntry = pCtx->tGrid.pCells;
     while (nCount--)
     {
-        if (pEntry->pFadeList)
+        if (pEntry->pWallList)
         {
 // build: symbol ?UI_GetPanelSlideMode@* 0x0045AE90
             const int nScreenPanels = UI_GetPanelSlideMode();
@@ -157,7 +157,7 @@ void __fastcall sub_004DF1C0_UpdateFadingTileLights(D2ViewStrc* pCtx)
             const int nLightDetail = DLIGHTMAP_GetRenderMode();
             const unsigned int nTick = GetTickCount();
             const int bFade = nLightDetail >= 4;
-            for (D2TileLightNodeStrc* pNode = pEntry->pFadeList; pNode; pNode = pNode->pNext)
+            for (D2TileLightNodeStrc* pNode = pEntry->pWallList; pNode; pNode = pNode->pNext)
             {
                 D2DrlgTileDataStrc* pTileData = pNode->pTileData;
                 D2_ASSERT(pTileData->nTileType != 15, 0xF9);

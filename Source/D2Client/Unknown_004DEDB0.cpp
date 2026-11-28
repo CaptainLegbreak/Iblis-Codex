@@ -34,14 +34,14 @@ static D2LightOffsetsStrc* __stdcall WALL2_GetLightOffsets(D2TileLibraryEntryStr
 // 0x004DEDF0
 static void __stdcall WALL2_UpdateTileLights(D2ViewCellStrc* pEntry, D2ViewStrc* pCtx)
 {
-    if (!pEntry->pList)
+    if (!pEntry->pUpperList)
         return;
 
 // build: symbol ?UI_GetPanelSlideMode@* 0x0045AE90
     const int nScreenPanels = UI_GetPanelSlideMode();
     const int bPerspective = sub_004F51D0_IsPerspective();
     const unsigned int nTick = GetTickCount();
-    for (D2TileLightNodeStrc* pNode = pEntry->pList; pNode; pNode = pNode->pNext)
+    for (D2TileLightNodeStrc* pNode = pEntry->pUpperList; pNode; pNode = pNode->pNext)
     {
         D2DrlgTileDataStrc* pTileData = pNode->pTileData;
         if ((pTileData->dwPopFlags & 4) && nTick >= pTileData->nPopTick)

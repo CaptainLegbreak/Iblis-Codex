@@ -9,18 +9,6 @@ struct D2TileLightNodeStrc;
 struct D2UnitLightNodeStrc;
 struct D2LightNodeStrc;
 
-struct D2ViewCellStrc
-{
-    int unk0x00[2]; // 0x00
-    int nX; // 0x08
-    int nY; // 0x0C
-    int unk0x10; // 0x10
-    D2TileLightNodeStrc* pFadeList; // 0x14
-    D2UnitLightNodeStrc* pUnitList; // 0x18
-    D2LightNodeStrc* pLightList; // 0x1C
-    D2TileLightNodeStrc* pList; // 0x20
-};
-
 struct D2ViewNodeStrc
 {
     int nType; // 0x00
@@ -28,6 +16,20 @@ struct D2ViewNodeStrc
     int nY; // 0x08
     void* pObject; // 0x0C
     D2ViewNodeStrc* pNext; // 0x10
+};
+
+// One cell of the view's grid: the lists of nodes the wall pass files into it (Wall2.cpp's WALL2_Add* callbacks).
+struct D2ViewCellStrc
+{
+    unsigned int dwFlags; // 0x00
+    int unk0x04; // 0x04
+    int nX; // 0x08
+    int nY; // 0x0C
+    D2ViewNodeStrc* pFloorList; // 0x10 floor tiles, corpses and overlays
+    D2TileLightNodeStrc* pWallList; // 0x14
+    D2UnitLightNodeStrc* pUnitList; // 0x18
+    D2LightNodeStrc* pRoofList; // 0x1C
+    D2TileLightNodeStrc* pUpperList; // 0x20 upper walls
 };
 
 // The part of the view the wall pass fills (WALL2_VisitRoom's callbacks take it): the node pool and the cell grid.
