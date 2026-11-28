@@ -121,21 +121,21 @@ struct D2ItemStatCostDescStrc
 #include "D2ItemRatioDataTbl.h"
 
 
-extern D2ItemDataTbl gItemDataTables; // 0x0096CA58
+D2ItemDataTbl gItemDataTables; // 0x0096CA58
 
 unsigned short* gpIndexOldToCurrent; // 0x0096CA78
 
-extern D2GemDataTbl gGemDataTables; // 0x0096CA90
+D2GemDataTbl gGemDataTables; // 0x0096CA90
 
 extern D2RuneDataTbl sgtRuneWordsTblDesc; // 0x0096CA98
 
-extern D2ItemRatioDataTbl gItemRatioDataTables; // 0x0096CC48
+D2ItemRatioDataTbl gItemRatioDataTables; // 0x0096CC48
 
-extern D2QualityItemDataTbl gQualityItemDataTables; // 0x0096CC50
+D2QualityItemDataTbl gQualityItemDataTables; // 0x0096CC50
 
-extern D2LowQualityItemDataTbl gLowQualityItemDataTables; // 0x0096CC58
+D2LowQualityItemDataTbl gLowQualityItemDataTables; // 0x0096CC58
 
-extern D2BookDataTbl gBookDataTables; // 0x0096CC60
+D2BookDataTbl gBookDataTables; // 0x0096CC60
 
 extern "C" const char gszEmptyAssertText; // 0x006CC837
 
@@ -154,8 +154,6 @@ extern "C" const char gszTxtField_index[]; // 0x006E9CCC
 
 
 unsigned short __stdcall D2LANG_GetTblIndex(const char* szReference, void** ppUnicode); // 0x00524D30
-
-D2ItemsTxt* gpItemsTxt; // 0x0096CA5C
 
 struct D2ItemRatioTxt
 {
@@ -208,11 +206,15 @@ enum D2C_TxtFieldTypes
     TXTFIELD_ASCII = 1,
     TXTFIELD_DWORD = 2,
     TXTFIELD_BYTE = 4,
+    TXTFIELD_ASCIITOCODE = 10,
     TXTFIELD_UNKNOWN3 = 11,
+    TXTFIELD_CODETOBYTE = 13,
     TXTFIELD_CODETOWORD = 15,
     TXTFIELD_NAMETODWORD = 19,
     TXTFIELD_CALCTODWORD = 25,
 };
+
+extern int gbLoadFromBin; // 0x00744308
 
 extern "C" unsigned int __security_cookie; // 0x00749DE0
 
@@ -233,8 +235,6 @@ extern int gbCompileTxt; // 0x0096C8B4
 
 int __fastcall DATATBLS_AppendMemoryBuffer(char** ppCodes, int* pSize, int* pSizeEx, void* pBuffer, int nBufferSize); // 0x006118B0
 int __stdcall DATATBLS_CompileExpression(const char* szFormulaString, char* pOutBuffer, int nOutBufferSize, int (__fastcall* pfnKeywordToNumber)(char*), int (__cdecl* pfnGetParameterCount)(), int (__fastcall* pfnLinkParse)(char*, int*, int, int)); // 0x006C1AE0
-
-int gnItemsTxtRecordCount; // 0x0096CA58
 
 D2ItemsTxt* gpWeaponsTxt; // 0x0096CA60
 
@@ -262,27 +262,6 @@ int __cdecl DATATBLS_CompareGambleTxtRecords(const void* pRecord1, const void* p
 D2MagicAffixDataTbl sgtMagicItemModsDataTblDesc; // 0x0096CA7C
 
 D2RareAffixDataTbl sgtRareItemModsDataTblDesc; // 0x0096CAA0
-
-
-D2QualityItemsTxt* gpQualityitemsTxt; // 0x0096CC54
-
-int gnQualityitemsTxtRecordCount; // 0x0096CC50
-
-D2GemsTxt* gpGemsTxt; // 0x0096CA94
-
-int gnGemsTxtRecordCount; // 0x0096CA90
-
-void* gpBooksTxt; // 0x0096CC64
-
-int gnBooksTxtRecordCount; // 0x0096CC60
-
-D2LowQualityItemsTxt* gpLowqualityitemsTxt; // 0x0096CC5C
-
-int gnLowqualityitemsTxtRecordCount; // 0x0096CC58
-
-void* gpItemratioTxt; // 0x0096CC4C
-
-int gnItemratioTxtRecordCount; // 0x0096CC48
 
 
 // 0x00631430
@@ -586,11 +565,11 @@ void __fastcall DATATBLS_LoadItemsTxt(void* hArchive)
     D2ItemsTxt* pArmor = (D2ItemsTxt*)DATATBLS_CompileTxt(hArchive, "armor", pTbl, &gnArmorTxtRecordCount, sizeof(D2ItemsTxt));
     D2ItemsTxt* pMisc = (D2ItemsTxt*)DATATBLS_CompileTxt(hArchive, "misc", pTbl, &gnMiscTxtRecordCount, sizeof(D2ItemsTxt));
 
-    gnItemsTxtRecordCount = gnWeaponsTxtRecordCount + gnArmorTxtRecordCount + gnMiscTxtRecordCount;
+    gItemDataTables.nItemsTxtRecordCount = gnWeaponsTxtRecordCount + gnArmorTxtRecordCount + gnMiscTxtRecordCount;
 
-    gpItemsTxt = (D2ItemsTxt*)FOG_AllocPool(0, sizeof(D2ItemsTxt) * gnItemsTxtRecordCount, ".\\DATATBLS\\ItemTbls.cpp", 399, 0);
-    D2ItemsTxt* pItems = gpItemsTxt;
-    gpWeaponsTxt = gpItemsTxt;
+    gItemDataTables.pItemsTxt = (D2ItemsTxt*)FOG_AllocPool(0, sizeof(D2ItemsTxt) * gItemDataTables.nItemsTxtRecordCount, ".\\DATATBLS\\ItemTbls.cpp", 399, 0);
+    D2ItemsTxt* pItems = gItemDataTables.pItemsTxt;
+    gpWeaponsTxt = gItemDataTables.pItemsTxt;
     memcpy(gpWeaponsTxt, pWeapons, sizeof(D2ItemsTxt) * gnWeaponsTxtRecordCount);
 
     pItems += gnWeaponsTxtRecordCount;
@@ -609,19 +588,19 @@ void __fastcall DATATBLS_LoadItemsTxt(void* hArchive)
 
     if (!gbCompileTxt)
     {
-        for (int i = 0; i < gnItemsTxtRecordCount; ++i)
+        for (int i = 0; i < gItemDataTables.nItemsTxtRecordCount; ++i)
         {
-            FOG_AddLinkCode(sgtDataTables.pItemsLinker, gpItemsTxt[i].dwCode);
+            FOG_AddLinkCode(sgtDataTables.pItemsLinker, gItemDataTables.pItemsTxt[i].dwCode);
         }
     }
 
-    gpIndexOldToCurrent = (unsigned short*)FOG_AllocPool(0, sizeof(unsigned short) * gnItemsTxtRecordCount, ".\\DATATBLS\\ItemTbls.cpp", 431, 0);
-    memset(gpIndexOldToCurrent, 0, sizeof(unsigned short) * gnItemsTxtRecordCount);
+    gpIndexOldToCurrent = (unsigned short*)FOG_AllocPool(0, sizeof(unsigned short) * gItemDataTables.nItemsTxtRecordCount, ".\\DATATBLS\\ItemTbls.cpp", 431, 0);
+    memset(gpIndexOldToCurrent, 0, sizeof(unsigned short) * gItemDataTables.nItemsTxtRecordCount);
 
     int i = 0;
-    if (i < gnItemsTxtRecordCount)
+    if (i < gItemDataTables.nItemsTxtRecordCount)
     {
-        D2ItemsTxt* pItemsTxt = gpItemsTxt;
+        D2ItemsTxt* pItemsTxt = gItemDataTables.pItemsTxt;
         int nCount = 0;
         do
         {
@@ -632,7 +611,7 @@ void __fastcall DATATBLS_LoadItemsTxt(void* hArchive)
             }
             ++i;
         }
-        while (i < gnItemsTxtRecordCount);
+        while (i < gItemDataTables.nItemsTxtRecordCount);
     }
 }
 
@@ -1001,19 +980,19 @@ void __fastcall DATATBLS_LoadQualityItemsTxt(void* hArchive)
         { gszTxtField_end, 0, 0, 0, 0 },
     };
 
-    gpQualityitemsTxt = (D2QualityItemsTxt*)DATATBLS_CompileTxt(hArchive, "qualityitems", pTbl, &gnQualityitemsTxtRecordCount, 112);
+    gQualityItemDataTables.pQualityItemsTxt = (D2QualityItemsTxt*)DATATBLS_CompileTxt(hArchive, "qualityitems", pTbl, &gQualityItemDataTables.nQualityItemsTxtRecordCount, 112);
 
     void* pUnicode = 0;
-    for (int i = 0; i < gnQualityitemsTxtRecordCount; ++i)
+    for (int i = 0; i < gQualityItemDataTables.nQualityItemsTxtRecordCount; ++i)
     {
-        if (gpQualityitemsTxt[i].szEffect1[0])
+        if (gQualityItemDataTables.pQualityItemsTxt[i].szEffect1[0])
         {
-            gpQualityitemsTxt[i].wEffect1TblId = D2LANG_GetTblIndex(gpQualityitemsTxt[i].szEffect1, &pUnicode);
+            gQualityItemDataTables.pQualityItemsTxt[i].wEffect1TblId = D2LANG_GetTblIndex(gQualityItemDataTables.pQualityItemsTxt[i].szEffect1, &pUnicode);
         }
 
-        if (gpQualityitemsTxt[i].szEffect2[0])
+        if (gQualityItemDataTables.pQualityItemsTxt[i].szEffect2[0])
         {
-            gpQualityitemsTxt[i].wEffect2TblId = D2LANG_GetTblIndex(gpQualityitemsTxt[i].szEffect2, &pUnicode);
+            gQualityItemDataTables.pQualityItemsTxt[i].wEffect2TblId = D2LANG_GetTblIndex(gQualityItemDataTables.pQualityItemsTxt[i].szEffect2, &pUnicode);
         }
     }
 }
@@ -1094,27 +1073,27 @@ void __fastcall DATATBLS_LoadGemsTxt(void* hArchive)
         { gszTxtField_end, 0, 0, 0, 0 },
     };
 
-    gpGemsTxt = (D2GemsTxt*)DATATBLS_CompileTxt(hArchive, "gems", pTbl, &gnGemsTxtRecordCount, 192);
+    gGemDataTables.pGemsTxt = (D2GemsTxt*)DATATBLS_CompileTxt(hArchive, "gems", pTbl, &gGemDataTables.nGemsTxtRecordCount, 192);
 
     char szReference[4];
     void* pUnicode = 0;
-    for (int i = 0; i < gnGemsTxtRecordCount; ++i)
+    for (int i = 0; i < gGemDataTables.nGemsTxtRecordCount; ++i)
     {
-        szReference[0] = (gpGemsTxt[i].szItemCode[0] == ' ') ? 0 : gpGemsTxt[i].szItemCode[0];
-        szReference[1] = (gpGemsTxt[i].szItemCode[1] == ' ') ? 0 : gpGemsTxt[i].szItemCode[1];
-        szReference[2] = (gpGemsTxt[i].szItemCode[2] == ' ') ? 0 : gpGemsTxt[i].szItemCode[2];
+        szReference[0] = (gGemDataTables.pGemsTxt[i].szItemCode[0] == ' ') ? 0 : gGemDataTables.pGemsTxt[i].szItemCode[0];
+        szReference[1] = (gGemDataTables.pGemsTxt[i].szItemCode[1] == ' ') ? 0 : gGemDataTables.pGemsTxt[i].szItemCode[1];
+        szReference[2] = (gGemDataTables.pGemsTxt[i].szItemCode[2] == ' ') ? 0 : gGemDataTables.pGemsTxt[i].szItemCode[2];
         szReference[3] = 0;
 
-        gpGemsTxt[i].wStringId = D2LANG_GetTblIndex(szReference, &pUnicode);
+        gGemDataTables.pGemsTxt[i].wStringId = D2LANG_GetTblIndex(szReference, &pUnicode);
     }
 
-    for (int i = 0; i < gnGemsTxtRecordCount; ++i)
+    for (int i = 0; i < gGemDataTables.nGemsTxtRecordCount; ++i)
     {
-        gpItemsTxt[i].dwGemOffset = -1;
-        int nItemCode = gpGemsTxt[i].dwItemCode;
+        gItemDataTables.pItemsTxt[i].dwGemOffset = -1;
+        int nItemCode = gGemDataTables.pGemsTxt[i].dwItemCode;
         if (nItemCode >= 0)
         {
-            gpItemsTxt[nItemCode].dwGemOffset = i;
+            gItemDataTables.pItemsTxt[nItemCode].dwGemOffset = i;
         }
     }
 }
@@ -1163,7 +1142,7 @@ void __fastcall DATATBLS_LoadBooksTxt(void* hArchive)
         { gszTxtField_end, 0, 0, 0, 0 },
     };
 
-    gpBooksTxt = DATATBLS_CompileTxt(hArchive, "books", pTbl, &gnBooksTxtRecordCount, 32);
+    gBookDataTables.pBooksTxt = (D2BooksTxt*)DATATBLS_CompileTxt(hArchive, "books", pTbl, &gBookDataTables.nBooksTxtRecordCount, 32);
 }
 
 // 0x00637490
@@ -1202,12 +1181,12 @@ void __fastcall DATATBLS_LoadLowQualityItemsTxt(void* hArchive)
         { gszTxtField_end, 0, 0, 0, 0 },
     };
 
-    gpLowqualityitemsTxt = (D2LowQualityItemsTxt*)DATATBLS_CompileTxt(hArchive, "lowqualityitems", pTbl, &gnLowqualityitemsTxtRecordCount, 34);
+    gLowQualityItemDataTables.pLowQualityItemsTxt = (D2LowQualityItemsTxt*)DATATBLS_CompileTxt(hArchive, "lowqualityitems", pTbl, &gLowQualityItemDataTables.nLowQualityItemsTxtRecordCount, 34);
 
     void* pUnicode = 0;
-    for (int i = 0; i < gnLowqualityitemsTxtRecordCount; ++i)
+    for (int i = 0; i < gLowQualityItemDataTables.nLowQualityItemsTxtRecordCount; ++i)
     {
-        gpLowqualityitemsTxt[i].wTblId = D2LANG_GetTblIndex(gpLowqualityitemsTxt[i].szName, &pUnicode);
+        gLowQualityItemDataTables.pLowQualityItemsTxt[i].wTblId = D2LANG_GetTblIndex(gLowQualityItemDataTables.pLowQualityItemsTxt[i].szName, &pUnicode);
     }
 }
 
@@ -1265,7 +1244,7 @@ void __fastcall DATATBLS_LoadItemRatioTxt(void* hArchive)
         { gszTxtField_end, 0, 0, 0, 0 },
     };
 
-    gpItemratioTxt = DATATBLS_CompileTxt(hArchive, "itemratio", pTbl, &gnItemratioTxtRecordCount, 68);
+    gItemRatioDataTables.pItemRatioTxt = (D2ItemRatioTxt*)DATATBLS_CompileTxt(hArchive, "itemratio", pTbl, &gItemRatioDataTables.nItemRatioTxtRecordCount, 68);
 }
 
 // 0x006378F0
@@ -1620,7 +1599,7 @@ void __fastcall DATATBLS_LoadGambleTxt(void* hArchive)
             const unsigned int dwItemCode = pGambleTxt[i].dwItemCode;
             const int nItemId = FOG_GetLinkIndex(sgtDataTables.pItemsLinker, dwItemCode, 0);
             D2ItemsTxt* pItemsTxtRecord;
-            D2_ASSERT(nItemId >= 0 && (pItemsTxtRecord = &gpItemsTxt[nItemId]) != 0, 0x7E0);
+            D2_ASSERT(nItemId >= 0 && (pItemsTxtRecord = &gItemDataTables.pItemsTxt[nItemId]) != 0, 0x7E0);
             pGambleTxt[i].nLevel = pItemsTxtRecord->nLevel;
             pGambleTxt[i].nItemId = nItemId;
         }
@@ -1672,16 +1651,8 @@ D2GambleDataTbl* __fastcall DATATBLS_GetGambleDataTables()
     return &gGambleDataTables;
 }
 
-enum
-{
-    TXTFIELD_ASCIITOCODE = 10,
-    TXTFIELD_CODETOBYTE = 13,
-};
-
 void __stdcall FOG_AddLinkCode(D2TxtLinkStrc* pLink, int nCode);                                                  // 0x006BD230
 
-
-extern int gbLoadFromBin;                                                                          // 0x00744308
 
 // 0x00638CD0
 int __fastcall DATATBLS_CheckItemTypesEquivalenceNested(int nItemType1, int nItemType2)

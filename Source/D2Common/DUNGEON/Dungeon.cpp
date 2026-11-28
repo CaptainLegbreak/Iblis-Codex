@@ -39,18 +39,6 @@ struct D2DrlgRoomStrc;
 
 #define ROOMFLAG_4 0x00000004
 
-#define gpUniquePrefixTxt (gpUniqueNameTxtTables[1])
-
-#define gpUniqueSuffixTxt (gpUniqueNameTxtTables[2])
-
-#define gpUniqueAppellationTxt (gpUniqueNameTxtTables[3])
-
-#define gnUniquePrefixTxtRecordCount (gnUniqueNameTxtRecordCounts[1])
-
-#define gnUniqueSuffixTxtRecordCount (gnUniqueNameTxtRecordCounts[2])
-
-#define gnUniqueAppellationTxtRecordCount (gnUniqueNameTxtRecordCounts[3])
-
 struct D2GameStrc;
 
 struct D2DrlgStrc;
@@ -232,9 +220,9 @@ void __stdcall UNITROOM_SortUnitListByTargetY(D2ActiveRoomStrc* pRoom); // 0x006
 void __fastcall DRLGROOM_InitNearRooms(D2PoolSystemStrc* pMemPool, D2DrlgRoomStrc* pDrlgRoom); // 0x0066C370
 
 
-D2UniqueNameTxt* gpUniqueNameTxtTables[4]; // 0x0096D488
+#include "D2UniqueNameTablesStrc.h"
 
-int gnUniqueNameTxtRecordCounts[4]; // 0x0096D498
+extern D2UniqueNameTablesStrc gUniqueNameTables; // 0x0096D488
 
 Unicode gwszDataTablesDefault; // 0x0096D4B4
 
@@ -1422,12 +1410,12 @@ void __stdcall DUNGEON_SetActCallbackFunc(D2DrlgActStrc* pAct, ACTCALLBACKFN pAc
 // 0x00653ED0
 const Unicode* __fastcall DATATBLS_RollRandomUniquePrefixString(D2UnitStrc* pUnit)
 {
-    if (pUnit && gnUniquePrefixTxtRecordCount > 0)
+    if (pUnit && gUniqueNameTables.nCounts[1] > 0)
     {
-        const int nRand = ITEMS_RollLimitedRandomNumber(&pUnit->pSeed, gnUniquePrefixTxtRecordCount);
-        if (gpUniquePrefixTxt[nRand].wStringId)
+        const int nRand = ITEMS_RollLimitedRandomNumber(&pUnit->pSeed, gUniqueNameTables.nCounts[1]);
+        if (gUniqueNameTables.pTables[1][nRand].wStringId)
         {
-            const Unicode* pString = D2LANG_GetStringFromTblIndex(gpUniquePrefixTxt[nRand].wStringId);
+            const Unicode* pString = D2LANG_GetStringFromTblIndex(gUniqueNameTables.pTables[1][nRand].wStringId);
             if (pString)
             {
                 return pString;
@@ -1440,12 +1428,12 @@ const Unicode* __fastcall DATATBLS_RollRandomUniquePrefixString(D2UnitStrc* pUni
 // 0x00653F10
 const Unicode* __fastcall DATATBLS_RollRandomUniqueSuffixString(D2UnitStrc* pUnit)
 {
-    if (pUnit && gnUniqueSuffixTxtRecordCount > 0)
+    if (pUnit && gUniqueNameTables.nCounts[2] > 0)
     {
-        const int nRand = ITEMS_RollLimitedRandomNumber(&pUnit->pSeed, gnUniqueSuffixTxtRecordCount);
-        if (gpUniqueSuffixTxt[nRand].wStringId)
+        const int nRand = ITEMS_RollLimitedRandomNumber(&pUnit->pSeed, gUniqueNameTables.nCounts[2]);
+        if (gUniqueNameTables.pTables[2][nRand].wStringId)
         {
-            const Unicode* pString = D2LANG_GetStringFromTblIndex(gpUniqueSuffixTxt[nRand].wStringId);
+            const Unicode* pString = D2LANG_GetStringFromTblIndex(gUniqueNameTables.pTables[2][nRand].wStringId);
             if (pString)
             {
                 return pString;
@@ -1458,12 +1446,12 @@ const Unicode* __fastcall DATATBLS_RollRandomUniqueSuffixString(D2UnitStrc* pUni
 // 0x00653F50
 const Unicode* __fastcall DATATBLS_RollRandomUniqueAppellationString(D2UnitStrc* pUnit)
 {
-    if (pUnit && gnUniqueAppellationTxtRecordCount > 0)
+    if (pUnit && gUniqueNameTables.nCounts[3] > 0)
     {
-        const int nRand = ITEMS_RollLimitedRandomNumber(&pUnit->pSeed, gnUniqueAppellationTxtRecordCount);
-        if (gpUniqueAppellationTxt[nRand].wStringId)
+        const int nRand = ITEMS_RollLimitedRandomNumber(&pUnit->pSeed, gUniqueNameTables.nCounts[3]);
+        if (gUniqueNameTables.pTables[3][nRand].wStringId)
         {
-            const Unicode* pString = D2LANG_GetStringFromTblIndex(gpUniqueAppellationTxt[nRand].wStringId);
+            const Unicode* pString = D2LANG_GetStringFromTblIndex(gUniqueNameTables.pTables[3][nRand].wStringId);
             if (pString)
             {
                 return pString;
