@@ -5,16 +5,20 @@
 #include "D2Check.h"
 #include "D2Win32Base.h"
 
-struct D2TileLightNodeStrc;
-struct D2UnitLightNodeStrc;
-struct D2LightNodeStrc;
+struct D2UnitStrc;
+struct D2DrlgTileDataStrc;
 
 struct D2ViewNodeStrc
 {
     int nType; // 0x00
     int nX; // 0x04
     int nY; // 0x08
-    void* pObject; // 0x0C
+    union // 0x0C
+    {
+        void* pObject;
+        D2UnitStrc* pUnit;
+        D2DrlgTileDataStrc* pTileData;
+    };
     D2ViewNodeStrc* pNext; // 0x10
 };
 
@@ -26,10 +30,10 @@ struct D2ViewCellStrc
     int nX; // 0x08
     int nY; // 0x0C
     D2ViewNodeStrc* pFloorList; // 0x10 floor tiles, corpses and overlays
-    D2TileLightNodeStrc* pWallList; // 0x14
-    D2UnitLightNodeStrc* pUnitList; // 0x18
-    D2LightNodeStrc* pRoofList; // 0x1C
-    D2TileLightNodeStrc* pUpperList; // 0x20 upper walls
+    D2ViewNodeStrc* pWallList; // 0x14
+    D2ViewNodeStrc* pUnitList; // 0x18
+    D2ViewNodeStrc* pRoofList; // 0x1C
+    D2ViewNodeStrc* pUpperList; // 0x20 upper walls
 };
 
 // The part of the view the wall pass fills (WALL2_VisitRoom's callbacks take it): the node pool and the cell grid.
@@ -58,6 +62,8 @@ struct D2ViewStrc
     void* pLerpTable16; // 0x30
     void* pLerpTable32; // 0x34
     D2ViewGridStrc tGrid; // 0x38
+
+    void __thiscall sub_004DF510_DrawCellNodes(); // 0x004DF510
 };
 
 D2_CHECK_SIZE(D2ViewCellStrc, 0x24);

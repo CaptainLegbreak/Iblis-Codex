@@ -1,5 +1,6 @@
 #include "FogApi.h"
 #include "D2GfxApi.h"
+#include "D2DrlgMaps.h"
 #include "D2ClientView.h"
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(void);
 
@@ -17,44 +18,13 @@ struct D2GridCellStrc
     int nY;
 };
 
-struct D2GridInfoStrc
-{
-    char pad0x00[0x4];
-    unsigned short wZ;
-};
-
-struct D2LightObjStrc
-{
-    int nX;
-    int nY;
-    char pad0x08[0xC];
-    unsigned int dwFlags;
-    D2GridInfoStrc* pInfo;
-    char pad0x1C[0x8];
-    unsigned int dwLightFlags;
-    unsigned char nAlpha;
-    unsigned char nAlphaFrom;
-    unsigned char nAlphaTo;
-    unsigned char pad0x2B;
-    unsigned int dwFadeEnd;
-};
-
-struct D2LightNodeStrc
-{
-    int unk0x00;
-    int nX;
-    int nY;
-    D2LightObjStrc* pObj;
-    D2LightNodeStrc* pNext;
-};
-
 extern void* gpGlobal_007A0634;                                                                             // 0x007A0634
 unsigned char __stdcall ENVIRONMENT_GetIntensityFromAct(void* pAct);                                                           // 0x0061C0E0
 void __stdcall ENVIRONMENT_GetLightColorFromAct(void* pAct, unsigned char* pR, unsigned char* pG, unsigned char* pB);           // 0x0061C0B0
 void __fastcall SCMD_ReadGridCell(int nX, int nY, unsigned char* pB0, unsigned char* pB1, unsigned char* pB2, unsigned char* pB3); // 0x00475AA0
 int __cdecl DLIGHTMAP_GetRenderMode(); // 0x00477730
 int __cdecl UI_GetPanelSlideMode();                                                                         // 0x0045AE90
-void __stdcall D2GFX_FloorTileDraw(D2GridInfoStrc* pInfo, D2GridCellStrc* pCells, int nX, int nY, int nSubX, int nSubY, int nAlpha, int nMode, int nArg); // 0x004F68E0
+void __stdcall D2GFX_FloorTileDraw(D2TileLibraryEntryStrc* pInfo, D2GridCellStrc* pCells, int nX, int nY, int nSubX, int nSubY, int nAlpha, int nMode, int nArg); // 0x004F68E0
 void __stdcall WALL2_FillGridLight(D2GridCellStrc* pCells, int nX, int nY, int nSubX, int nSubY, int nZ, int nMode, int bCorners); // 0x004DE070
 void __stdcall WALL2_FillCellLights(D2GridCellStrc* pCells, int nSubX, int nSubY, int nZ, int nMode, int bCorners); // 0x004DE260
 
@@ -116,39 +86,39 @@ void __fastcall DFLOOR_UpdateFloorView(D2ViewStrc* pView)
         unsigned int nLeft = nCount;
         while (nLeft--)
         {
-            for (D2LightNodeStrc* pNode = pCell->pRoofList; pNode; pNode = pNode->pNext)
+            for (D2ViewNodeStrc* pNode = pCell->pRoofList; pNode; pNode = pNode->pNext)
             {
-                D2LightObjStrc* pObj = pNode->pObj;
+                D2DrlgTileDataStrc* pObj = pNode->pTileData;
                 const unsigned int dwFlags = pObj->dwFlags;
                 if ((dwFlags & nMask) != nMask)
                 {
                     continue;
                 }
 
-                const unsigned int dwLightFlags = pObj->dwLightFlags;
+                const unsigned int dwLightFlags = pObj->dwPopFlags;
                 if (dwLightFlags & 2)
                 {
                     if (!(nDetail < 4))
                     {
-                        if (nTick >= pObj->dwFadeEnd)
+                        if (nTick >= pObj->nPopTick)
                         {
-                            const unsigned char nAlphaTo = pObj->nAlphaTo;
-                            pObj->nAlpha = nAlphaTo;
-                            pObj->dwLightFlags = dwLightFlags & ~2u;
+                            const unsigned char nAlphaTo = pObj->nBlue;
+                            pObj->nRed = nAlphaTo;
+                            pObj->dwPopFlags = dwLightFlags & ~2u;
                         }
                         else
                         {
-                            pObj->nAlpha = pObj->nAlphaFrom + (pObj->nAlphaTo - pObj->nAlphaFrom) * (int)(nTick - pObj->dwFadeEnd + 500) / 500;
+                            pObj->nRed = pObj->nGreen + (pObj->nBlue - pObj->nGreen) * (int)(nTick - pObj->nPopTick + 500) / 500;
                         }
                     }
                     else
                     {
-                        const unsigned char nAlphaTo = pObj->nAlphaTo;
-                        pObj->dwLightFlags = dwLightFlags & ~2u;
-                        pObj->nAlpha = nAlphaTo;
+                        const unsigned char nAlphaTo = pObj->nBlue;
+                        pObj->dwPopFlags = dwLightFlags & ~2u;
+                        pObj->nRed = nAlphaTo;
                     }
 
-                    if (pObj->nAlpha == 0)
+                    if (pObj->nRed == 0)
                     {
                         pObj->dwFlags = dwFlags | 0x400;
                     }
@@ -163,9 +133,9 @@ void __fastcall DFLOOR_UpdateFloorView(D2ViewStrc* pView)
                     continue;
                 }
 
-                D2GridInfoStrc* pInfo = pObj->pInfo;
-                const int nX = pObj->nX + nOffX;
-                const int nY = pObj->nY - pInfo->wZ + nOffY;
+                D2TileLibraryEntryStrc* pInfo = pObj->pTile;
+                const int nX = pObj->nWidth + nOffX;
+                const int nY = pObj->nHeight - pInfo->nRoofHeight + nOffY;
                 tagRECT* ptRect = &pView->tClipRect;
                 D2_ASSERT(ptRect, 0x76);
                 if (nX < ptRect->left || nX >= ptRect->right || nY < ptRect->top || nY >= ptRect->bottom)
@@ -177,20 +147,20 @@ void __fastcall DFLOOR_UpdateFloorView(D2ViewStrc* pView)
                 const int nSubY = pNode->nY >> 3;
                 if (DLIGHTMAP_GetRenderMode() < 4)
                 {
-                    WALL2_BuildLargeGrid(nSubX, nSubY, pInfo->wZ, tLarge);
-                    D2GFX_FloorTileDraw(pObj->pInfo, tLarge, nX, nY, nSubX, nSubY, pObj->nAlpha, nMode, 0);
+                    WALL2_BuildLargeGrid(nSubX, nSubY, pInfo->nRoofHeight, tLarge);
+                    D2GFX_FloorTileDraw(pObj->pTile, tLarge, nX, nY, nSubX, nSubY, pObj->nRed, nMode, 0);
                 }
                 else
                 {
                     if (bPerspective)
                     {
-                        WALL2_FillCellLights(tSmall, nSubX, nSubY, pInfo->wZ, nMode, nCorners);
+                        WALL2_FillCellLights(tSmall, nSubX, nSubY, pInfo->nRoofHeight, nMode, nCorners);
                     }
                     else
                     {
-                        WALL2_FillGridLight(tSmall, nX, nY, nSubX, nSubY, pInfo->wZ, nMode, nCorners);
+                        WALL2_FillGridLight(tSmall, nX, nY, nSubX, nSubY, pInfo->nRoofHeight, nMode, nCorners);
                     }
-                    D2GFX_FloorTileDraw(pObj->pInfo, tSmall, nX, nY, nSubX, nSubY, pObj->nAlpha, nMode, 0);
+                    D2GFX_FloorTileDraw(pObj->pTile, tSmall, nX, nY, nSubX, nSubY, pObj->nRed, nMode, 0);
                 }
                 pObj->dwFlags |= 0x20000;
             }
