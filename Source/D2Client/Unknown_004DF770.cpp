@@ -198,7 +198,7 @@ unsigned int __fastcall SOUNDINST_GetSlotSampleCount(D2SlotStrc* pSlot)
 // 0x004DF910
 int __cdecl SOUNDINST_GetSoundMode()
 {
-    return sub_00514C90_GetSoundMode();
+    return D2SOUND_GetSoundMixerOption();
 }
 
 // 0x004DF920
@@ -240,7 +240,7 @@ int __cdecl SOUNDINST_IsSoundMode1Or2()
         return 0;
     }
 
-    const int nMode = sub_00514C90_GetSoundMode();
+    const int nMode = D2SOUND_GetSoundMixerOption();
     if (nMode == 1 || nMode == 2)
     {
         return 1;
@@ -257,7 +257,7 @@ int __cdecl sub_004DF9B0_IsSoundMode2()
         return 0;
     }
 
-    return sub_00514C90_GetSoundMode() == 2;
+    return D2SOUND_GetSoundMixerOption() == 2;
 }
 
 // 0x004DF9D0
@@ -475,7 +475,7 @@ int __fastcall SOUNDINST_SetSoundMode(int nMode)
     if (!SOUNDINST_InitSoundChannels(nMode))
         return 0;
 
-    if (sub_00514C90_GetSoundMode() != nMode)
+    if (D2SOUND_GetSoundMixerOption() != nMode)
         D2SOUND_SetSoundMixerOption(nMode);
 
     return 1;
@@ -485,7 +485,7 @@ int __fastcall SOUNDINST_SetSoundMode(int nMode)
 void __fastcall sub_004E0050_RestartSound(int nArg)
 {
     gnSoundRestartArg = nArg;
-    if (!SOUNDINST_SetSoundMode(sub_00514C90_GetSoundMode()))
+    if (!SOUNDINST_SetSoundMode(D2SOUND_GetSoundMixerOption()))
         SOUNDINST_SetSoundMode(0);
 }
 
@@ -566,9 +566,9 @@ D2SlotStrc* __fastcall SOUNDINST_PlaySlotSound(D2SlotObjectStrc* pObject)
         nType = 1;
     if (!(nType & 1))
     {
-        if (sub_00514C90_GetSoundMode() == 1)
+        if (D2SOUND_GetSoundMixerOption() == 1)
             nType |= 2;
-        if (sub_00514C90_GetSoundMode() == 2)
+        if (D2SOUND_GetSoundMixerOption() == 2)
             nType |= 6;
     }
     D2SlotStrc* pSlot = SOUNDINST_GetFreeSlot(pObject, nType);

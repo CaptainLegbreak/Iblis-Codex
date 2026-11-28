@@ -9,7 +9,7 @@
 #include "D2CommonApi2.h"
 
 extern D2DataTablesStrc* sgptDataTables; // 0x00744304
-D2UnitStrc* __fastcall sub_004C5EB0_FindDestination(D2UnitStrc*, int, int, int, int, int, int*); // 0x004C5EB0
+D2UnitStrc* __fastcall SKILLS_ScanFindUnit(D2UnitStrc*, int, int, int, int, int, int*); // 0x004C5EB0
 
 static inline int UNITS_GetXPosition(D2UnitStrc* unit)
 {
@@ -44,7 +44,7 @@ int __fastcall SKILLS_StartMeleeTarget(D2UnitStrc* unit, int skillId, int skillL
     int count = 0;
     if (!target)
     {
-        target = sub_004C5EB0_FindDestination(unit, 0, 0, range, 0x20003, -1, &count);
+        target = SKILLS_ScanFindUnit(unit, 0, 0, range, 0x20003, -1, &count);
         if (!target)
         {
             SKILLS_SetParam1(skill, 0);

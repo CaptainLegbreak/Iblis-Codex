@@ -64,7 +64,7 @@ void __stdcall D2Common_10153(D2DynamicPathStrc* pDynamicPath);
 void __stdcall PATH_SetTargetUnit(D2DynamicPathStrc* pPath, D2UnitStrc* pTargetUnit);
 int __stdcall D2Common_10399(D2UnitStrc* pUnit1, D2UnitStrc* pUnit2); // 0x00641530
 D2SkillStrc* __fastcall SKILLS_GetSkill(D2UnitStrc* pUnit, int nSkillId, int nOwnerGUID);
-void __stdcall D2COMMON_10170_PathSetTargetPos(D2DynamicPathStrc* pPath, int nX, int nY);
+void __stdcall PATH_SetTargetPos(D2DynamicPathStrc* pPath, int nX, int nY);
 void __stdcall PATH_SetUnitDeadCollision(D2UnitStrc* pUnit, int nArg); // 0x00649F70
 void __cdecl PLAYER_RefreshAdjacentPlayers(); // 0x004608C0
 extern D2UnitStrc* gapClientUnitTable[6 * 0x80]; // 0x007A5E70

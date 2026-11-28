@@ -74,7 +74,7 @@ extern "C" __declspec(dllimport) HKL__* __stdcall GetKeyboardLayout(unsigned lon
 
 extern unsigned char gbChatInputOpen; // 0x007BB5E1
 
-void __fastcall sub_00451E10_RegisterHandlerTable(int hWnd, D2MsgHandlerEntryStrc* pTable, int nCount); // 0x00451E10
+void __fastcall AUTOMAP_UnregisterHandlerTable(int hWnd, D2MsgHandlerEntryStrc* pTable, int nCount); // 0x00451E10
 
 
 
@@ -1145,7 +1145,7 @@ void __fastcall ESCMENU_LoadOptionCels(D2OptionHeaderStrc* pHeader, D2OptionEntr
             continue;
         if (pEntries[i].szCelName[0])
         {
-            sprintf(szPath, "%s\\UI\\%s\\%s", szDataLocal_006D41A8, szLang, pEntries[i].szCelName);
+            sprintf(szPath, "%s\\UI\\%s\\%s", gszDataLocal, szLang, pEntries[i].szCelName);
             pEntries[i].pCel = ARCHIVE_LoadClientCellFile(szPath, 0);
             if (pEntries[i].nKind == 1)
             {
@@ -1153,7 +1153,7 @@ void __fastcall ESCMENU_LoadOptionCels(D2OptionHeaderStrc* pHeader, D2OptionEntr
                 for (unsigned int j = 0; j < pEntries[i].nValues; ++j)
                 {
                     D2_ASSERT(pEntries[i].szValueCels[j][0], 0x501);
-                    sprintf(szPath, "%s\\UI\\%s\\%s", szDataLocal_006D41A8, szLang, pEntries[i].szValueCels[j]);
+                    sprintf(szPath, "%s\\UI\\%s\\%s", gszDataLocal, szLang, pEntries[i].szValueCels[j]);
                     pEntries[i].pValueCels[j] = ARCHIVE_LoadClientCellFile(szPath, 0);
                 }
             }

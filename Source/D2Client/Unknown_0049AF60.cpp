@@ -80,7 +80,7 @@ void __cdecl PARTY_DrawRosterHoverHints()
 {
     D2PartyRowStrc* pRow = gpRosterUnits;
     D2StoredUnitRecordStrc* pFirst = ROSTER_GetNextStoredUnit(0);
-    gnBoxColor = D2Win_10034_MixRGB(0, 0, 0);
+    gnBoxColor = PALETTE_FindPaletteIndex(0, 0, 0);
     if (ROSTER_GetEntryIndex(pFirst) != 0xFFFF)
     {
         const int nMouseX = sub_00468730();
@@ -254,7 +254,7 @@ void __cdecl PARTY_DrawRosterButtonHints()
     D2ActiveRoomStrc* pRoom = UNITS_GetRoom(CUNIT_GetPlayerUnit());
     int bInTown = 0;
     D2StoredUnitRecordStrc* pEntry = ROSTER_GetNextStoredUnit(pFirst);
-    gnBoxColor = D2Win_10034_MixRGB(0, 0, 0);
+    gnBoxColor = PALETTE_FindPaletteIndex(0, 0, 0);
     if (pRoom && DUNGEON_IsRoomInTown(pRoom))
         bInTown = 1;
     while (pRow)
