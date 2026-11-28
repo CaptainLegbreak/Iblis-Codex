@@ -61147,33 +61147,15 @@
      "name": "D2CMPIterateAllTiles"
     },
     {
+     "va": "0x006009C0",
+     "length": 445,
+     "name": "?D2CMP_LoadItemPalShift@@YIXPBDH@Z"
+    },
+    {
      "va": "0x00600B80",
      "length": 120,
      "name": "?D2CMP_LoadItemPalShifts@@YAXXZ"
     }
-   ]
-  },
-  {
-   "file": "Source/D2CMP/Unknown_006009C0.cpp",
-   "rank": 0,
-   "functions": [
-    {
-     "va": "0x006009C0",
-     "length": 445,
-     "name": "?D2CMP_LoadItemPalShift@@YIXPBDH@Z"
-    }
-   ],
-   "flags": [
-    "/nologo",
-    "/c",
-    "/TP",
-    "/Zl",
-    "/Z7",
-    "/Gy",
-    "/MT",
-    "/Od",
-    "/Oi",
-    "/Gd"
    ]
   },
   {
