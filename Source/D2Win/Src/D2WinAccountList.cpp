@@ -85,7 +85,6 @@ int __fastcall ACCOUNTLIST_GetTextFromSelectedEntry(D2WinAccountListStrc* ptList
 }
 
 extern tagPOINT gtMousePosition; // 0x007D55A4
-struct Point { int x, y; };
 
 // 0x00507A10
 int __stdcall ACCOUNTLIST_HandleMouseDown(SMSGHANDLER_PARAMS* pMsg)

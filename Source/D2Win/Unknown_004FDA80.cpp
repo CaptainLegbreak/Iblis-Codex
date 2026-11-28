@@ -1,7 +1,8 @@
-struct Obj004FDA80 { unsigned short wValue00; };
+#include "D2Unicode.h"
+
 // 0x004FDA80
-extern "C" __declspec(dllexport) int __fastcall sub_004FDA80_IsColorCodePrefix(Obj004FDA80* pObj) {
-    unsigned short wValue = pObj->wValue00;
+extern "C" __declspec(dllexport) int __fastcall sub_004FDA80_IsColorCodePrefix(const Unicode* pChar) {
+    unsigned short wValue = pChar->wChar;
     if (wValue < 0x100) {
         return wValue == 0xFF;
     }

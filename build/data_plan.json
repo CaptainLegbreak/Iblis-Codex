@@ -73844,9 +73844,10 @@
        "pCallback",
        8,
        {
+        "fn": true,
         "k": "ptr",
         "size": 4,
-        "spell": "void*"
+        "spell": "D2WinMsgHandler"
        }
       ]
      ],
