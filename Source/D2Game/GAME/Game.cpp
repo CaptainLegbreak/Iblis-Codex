@@ -3254,7 +3254,7 @@ int __cdecl GAME_GetExpansionClientsCount()
 // 0x0052DB90
 int __cdecl GAME_GetFrameRate()
 {
-    return gdwGlobal_00731010;
+    return gnFrameRate;
 }
 
 // 0x0052DBA0
