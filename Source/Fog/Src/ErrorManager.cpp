@@ -2375,7 +2375,7 @@ typedef unsigned char Byte;
 
 extern Byte gabHuffmanCode[256]; // 0x0075B6A0
 extern Byte* gpDecodeTable_0075AFA0[256]; // 0x0075AFA0
-extern Byte gabDecodeStorage[768]; // 0x0075B3A0
+Byte gabDecodeStorage[768]; // 0x0075B3A0
 
 static inline int IsValidCodeLength(Byte length)
 {

@@ -36,7 +36,7 @@ unsigned int gdwCallerId;                                                       
 unsigned int gdwCallerWord;                                                                        // 0x007768AC
 int gnCallerLine;                                                                                  // 0x007768B0
 const char* gszCallerFile;                                                                         // 0x007768B4
-extern D2SMemHeapStrc* gapFreeBlocks_007768B8[0x100];                                                       // 0x007768B8
+D2SMemHeapStrc* gapFreeBlocks_007768B8[0x100]; // 0x007768B8
 static unsigned int gnPageSize;                                                                    // 0x00776CB8
 extern unsigned long gnFlag2;                                                                                // 0x00776CBC
 D2CriticalSectionStrc gaFreeBlockLocks_00776CC0[0x100];                                                     // 0x00776CC0
