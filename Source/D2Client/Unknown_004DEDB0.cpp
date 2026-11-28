@@ -6,7 +6,6 @@
 #include "D2ClientUi.h"
 
 #include "D2ClientSound.h"
-#include "D2ClientTileLight.h"
 #include "D2GfxApi.h"
 #include "D2ClientView.h"
 
@@ -41,7 +40,7 @@ static void __stdcall WALL2_UpdateTileLights(D2ViewCellStrc* pEntry, D2ViewStrc*
     const int nScreenPanels = UI_GetPanelSlideMode();
     const int bPerspective = sub_004F51D0_IsPerspective();
     const unsigned int nTick = GetTickCount();
-    for (D2TileLightNodeStrc* pNode = pEntry->pUpperList; pNode; pNode = pNode->pNext)
+    for (D2ViewNodeStrc* pNode = pEntry->pUpperList; pNode; pNode = pNode->pNext)
     {
         D2DrlgTileDataStrc* pTileData = pNode->pTileData;
         if ((pTileData->dwPopFlags & 4) && nTick >= pTileData->nPopTick)

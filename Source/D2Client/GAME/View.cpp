@@ -323,11 +323,6 @@ int gdwLightTick;        // 0x007B9530
 
 struct D2TileLightCtxStrc;
 
-struct D2CellGridViewStrc
-{
-    void __thiscall sub_004DF510_DrawCellNodes();                                                            // 0x004DF510
-};
-
 
 
 
@@ -612,7 +607,7 @@ void __fastcall VIEW_PrepareSceneLighting(D2ViewStrc* pView)
     sub_00473C00_DrawWeatherLayers();
     if (pView->tGrid.dwFlags & gdwBitMasks[3])
     {
-        ((D2CellGridViewStrc*)pView)->sub_004DF510_DrawCellNodes();
+        pView->sub_004DF510_DrawCellNodes();
     }
     sub_004DF1C0(pView);
     if (pView->tGrid.dwFlags & gdwBitMasks[1])

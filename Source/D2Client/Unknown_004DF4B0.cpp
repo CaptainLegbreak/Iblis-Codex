@@ -19,35 +19,16 @@
 #include "D2CommonApi2.h"
 #include "D2CommonApi3.h"
 #include "D2ClientSound.h"
-
-struct D2GridCellStrc
-{
-    int unk0x00[4];
-    D2CellNodeStrc* pNodes;
-    int f_14;
-    int unk0x18[3];
-};
-
-struct D2CellGridViewStrc
-{
-    int unk0x00;
-    int nOffsetX;
-    int nOffsetY;
-    int unk0x0C[6];
-    int nScrollX;
-    int nScrollY;
-    char unk0x2C[0xEA7C];
-    D2GridCellStrc* pCells;
-    char unk0xEAAC[0x04];
-    int nSize;
-    void __thiscall sub_004DF510_DrawCellNodes();
-};
+#include "D2DrlgMaps.h"
+#include "D2ClientView.h"
 
 int __cdecl UI_GetPanelSlideMode(); // 0x0045AE90
 
 void __fastcall SCMD_ReadGridCell(int nA, int nB, unsigned char* pByte0, unsigned char* pByte1, unsigned char* pByte2, unsigned char* pByte3); // 0x00475AA0
 
-void __stdcall DWALL_DrawCellTiles(D2GridCellStrc* pCell, int nArg, D2CellGridViewStrc* pView); // 0x004DEF80
+void __stdcall DWALL_DrawCellTiles(D2ViewCellStrc* pCell, int nArg, D2ViewStrc* pView); // 0x004DEF80
+
+int __stdcall TILE_ShadowTileDraw(D2TileLibraryEntryStrc* pTile, int nXPos, int nYPos, int eDrawMode, int nScreenPanels); // 0x004F6980
 
 extern D2DataTablesStrc* sgptDataTables; // 0x00744304
 
@@ -102,47 +83,47 @@ extern const int gaMissileVelocityPair[]; // 0x006DBAA0
 extern const int gaMissileVelocityCharged[]; // 0x006DBB38
 
 // 0x004DF4B0
-static inline void sub_004DF4B0_DrawCellNode(D2CellGridViewStrc* pView, D2CellNodeStrc* pNode, int nArg)
+static inline void sub_004DF4B0_DrawCellNode(D2ViewStrc* pView, D2ViewNodeStrc* pNode, int nArg)
 {
     const int bMode = sub_004F51D0_IsPerspective();
-    if (pNode->dwFlags & 1)
+    if (pNode->nType & 1)
     {
         if (bMode)
         {
 // build: symbol ?TILE_ShadowTileDraw@* 0x004F6980
-            TILE_ShadowTileDraw(pNode->pPos->f_18, pNode->nA, pNode->nB, 4, nArg);
+            TILE_ShadowTileDraw(pNode->pTileData->pTile, pNode->nX, pNode->nY, 4, nArg);
         }
         else
         {
-            TILE_ShadowTileDraw(pNode->pPos->f_18, pView->nOffsetX - pView->nScrollX + pNode->pPos->nX, pNode->pPos->nY - pView->nScrollY + pView->nOffsetY, 4, nArg);
+            TILE_ShadowTileDraw(pNode->pTileData->pTile, pView->tViewRect.left - pView->nPosX + pNode->pTileData->nWidth, pNode->pTileData->nHeight - pView->nPosY + pView->tViewRect.top, 4, nArg);
         }
     }
-    else if (pNode->dwFlags & 2)
+    else if (pNode->nType & 2)
     {
 // build: symbol ?GFX_DrawUnitShadow@* 0x00471620
-        GFX_DrawUnitShadow(pNode->pPos);
+        GFX_DrawUnitShadow(pNode->pUnit);
     }
 }
 
 // 0x004DF510
-void __thiscall D2CellGridViewStrc::sub_004DF510_DrawCellNodes()
+void __thiscall D2ViewStrc::sub_004DF510_DrawCellNodes()
 {
-    const int nCells = nSize;
+    const int nCells = tGrid.nSize;
     int nCount = nCells * nCells;
-    D2GridCellStrc* pCell = pCells;
+    D2ViewCellStrc* pCell = tGrid.pCells;
     const int nArg = UI_GetPanelSlideMode();
     while (nCount--)
     {
-        for (D2CellNodeStrc* pNode = pCell->pNodes; pNode; pNode = pNode->pNext)
+        for (D2ViewNodeStrc* pNode = pCell->pFloorList; pNode; pNode = pNode->pNext)
         {
-            if (!(pNode->dwFlags & 3))
+            if (!(pNode->nType & 3))
             {
                 unsigned char nByte0;
                 unsigned char nByte1;
                 unsigned char nByte2;
                 unsigned char nByte3;
-                SCMD_ReadGridCell(pNode->nA, pNode->nB, &nByte0, &nByte1, &nByte2, &nByte3);
-                sub_004DC7B0(pNode->pPos, (((nByte3 << 8 | nByte2) << 8 | nByte1) << 8) | nByte0, 0);
+                SCMD_ReadGridCell(pNode->nX, pNode->nY, &nByte0, &nByte1, &nByte2, &nByte3);
+                sub_004DC7B0(pNode->pUnit, (((nByte3 << 8 | nByte2) << 8 | nByte1) << 8) | nByte0, 0);
             }
             else
             {
@@ -150,7 +131,7 @@ void __thiscall D2CellGridViewStrc::sub_004DF510_DrawCellNodes()
             }
         }
 
-        if (pCell->f_14)
+        if (pCell->pWallList)
         {
             DWALL_DrawCellTiles(pCell, 1, this);
         }
