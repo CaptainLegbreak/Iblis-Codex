@@ -101,6 +101,28 @@ struct Data00573570 { unsigned char bUnknown00[0x5C]; unsigned short wFlags5C; }
 
 struct Unit00573570 { int nType; unsigned int dwUnknown04; unsigned int dwUnknown08; unsigned int dwUnknown0C; unsigned int dwUnknown10; Data00573570* pData; };
 
+struct D2MonPropTxt
+{
+    int nId; // 0x00
+    D2PropertyStrc pProperties[3][6]; // 0x04
+    unsigned char nChance[3][6]; // 0x124
+};
+
+// 0x00573470
+D2MonPropTxt* __fastcall MONSTER_GetMonPropTxtRecord(int nMonsterId)
+{
+    D2MonStatsTxt* pMonStatsTxtRecord = (nMonsterId >= 0 && nMonsterId < sgptDataTables->nMonStatsTxtRecordCount) ? &sgptDataTables->pMonStatsTxt[nMonsterId] : 0;
+    if (pMonStatsTxtRecord)
+    {
+        if (pMonStatsTxtRecord->wMonProp >= 0 && pMonStatsTxtRecord->wMonProp < sgptDataTables->nMonPropTxtRecordCount)
+        {
+            return &((D2MonPropTxt*)sgptDataTables->pMonPropTxt)[pMonStatsTxtRecord->wMonProp];
+        }
+    }
+
+    return 0;
+}
+
 // 0x005734C0
 void __fastcall MONSTER_SetAiState(D2UnitStrc* pUnit, int nAiState) {
     if (pUnit && pUnit->dwUnitType == UNIT_MONSTER && pUnit->pMonsterData) {
@@ -597,15 +619,7 @@ struct D2MonsterModeDataStrc;
 #define D2_MIN(a, b) ((a) < (b) ? (a) : (b))
 #define D2_MAX(a, b) ((a) > (b) ? (a) : (b))
 
-struct D2MonPropTxt
-{
-    int nId; // 0x00
-    D2PropertyStrc pProperties[3][6]; // 0x04
-    unsigned char nChance[3][6]; // 0x124
-};
-
 void __fastcall MONSTER_SetComponents(D2MonRegDataStrc* pMonRegData, D2UnitStrc* pUnit);                   // 0x005739D0
-D2MonStats2Txt* __fastcall sub_00573470_GetMonStats2Record(int nMonsterId);                                                    // 0x00573470
 D2InventoryStrc* __fastcall SUNITPROXY_GetNpcInventory(D2GameStrc* pGame, int nNpc);                        // 0x00536B20
 void __fastcall D2GAME_ITEMMODE_ServerStatlistCallback(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pOther, int nLayerStatId, int nPreviousValue, int nNewValue); // 0x0055B800
 void __fastcall D2GAME_SetSkills(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel, int bRemove);            // 0x0056DEB0
@@ -812,7 +826,7 @@ static void __stdcall MONSTER_InitializeStats(D2GameStrc* pGame, D2ActiveRoomStr
         pMonster->dwFlags |= 0x40000000;
     }
 
-    D2MonPropTxt* pMonPropTxt = (D2MonPropTxt*)sub_00573470_GetMonStats2Record(pMonster->dwClassId);
+    D2MonPropTxt* pMonPropTxt = MONSTER_GetMonPropTxtRecord(pMonster->dwClassId);
     if (pMonPropTxt)
     {
         for (int i = 0; i < 6; ++i)

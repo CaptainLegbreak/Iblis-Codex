@@ -41,7 +41,8 @@ void __fastcall CLIENTS_UnlockClientList(int nClientId); // 0x005377A0
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount();
 int __fastcall D2GAME_PACKET_Handler(D2GameStrc* pGame,D2UnitStrc* pUnit,unsigned char* pPacket,int nSize); // 0x0054D750
 
-static int CCMD_IsStringZeroTerminated(const char* pData, int nDataSize)
+// 0x0053EFC0
+int __fastcall CCMD_IsStringZeroTerminated(const char* pData, int nDataSize)
 {
     for (int i = 0; i < nDataSize; ++i)
     {
