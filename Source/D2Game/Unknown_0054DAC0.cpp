@@ -94,17 +94,9 @@ static void __stdcall MONSTERREGION_GetSpawnBounds(D2ActiveRoomStrc* pRoom, int*
     }
 }
 
-struct D2GameActsViewStrc;
-
 struct D2RoomWarpCoordsStrc;
 
 struct D2LevelsTxt;
-
-struct D2GameActsViewStrc
-{
-    char unk0x00[0xBC];
-    D2DrlgActStrc* pAct[5];
-};
 
 struct D2RoomWarpCoordsStrc
 {
@@ -177,7 +169,7 @@ static int __stdcall MONSTERREGION_IsNearWarpOrSpawn(D2GameStrc* pGame, int nX, 
 
     int nSpawnX;
     int nSpawnY;
-    DUNGEON_FindActSpawnLocation(((D2GameActsViewStrc*)pGame)->pAct[DRLG_GetActNoFromLevelId(nLevelId)], nLevelId, 11, &nSpawnX, &nSpawnY);
+    DUNGEON_FindActSpawnLocation(pGame->pAct[DRLG_GetActNoFromLevelId(nLevelId)], nLevelId, 11, &nSpawnX, &nSpawnY);
     if (nSpawnX > 0 && nSpawnY > 0)
     {
         SKILLS_GameTileToSubtileCoords(&nSpawnX, &nSpawnY);
@@ -243,12 +235,6 @@ int __fastcall MONSTERREGION_FindSpawnLocation(D2GameStrc* pGame, D2ActiveRoomSt
     return 0;
 }
 
-struct D2ActiveRoomViewStrc
-{
-    char unk0x00[0x6C];
-    D2SeedStrc pSeed;
-};
-
 struct D2FormationOffsetStrc
 {
     int nX;
@@ -271,7 +257,7 @@ int __stdcall MONSTERREGION_FindFormationSpawnLocation(D2GameStrc* pGame, D2Acti
         bHasArea = 1;
     }
 
-    D2SeedStrc* pSeed = pRoom ? &((D2ActiveRoomViewStrc*)pRoom)->pSeed : 0;
+    D2SeedStrc* pSeed = pRoom ? &pRoom->pSeed : 0;
     const int nCount = pFormation[0];
     pFormation += 3;
     for (int nTry = 0; nTry < 20; ++nTry)
