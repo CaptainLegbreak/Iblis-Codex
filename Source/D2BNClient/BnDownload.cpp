@@ -1,4 +1,5 @@
 #include "D2BNClient.h"
+#include "CCritSect.h"
 
 #include "D2GfxTypes.h"
 
@@ -46,10 +47,6 @@ struct D2BnDownloadReplyStrc;
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
 extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize); // 0x006829C0
-
-extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(D2CriticalSectionStrc* pLock); // 0x006CC218
-
-extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(D2CriticalSectionStrc* pLock); // 0x006CC214
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(long* pDestination, long nExchange, long nComparand); // 0x006CC3A0
 
@@ -178,16 +175,6 @@ void __fastcall sub_00520210_PostData(int nType, const void* pData, unsigned int
 extern "C" const char gszBnDownloadFile[]; // 0x006DF338
 
 char gszAdList[1]; // 0x00881D60
-
-extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(D2CriticalSectionStrc* pLock); // 0x006CC210
-extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(D2CriticalSectionStrc* pLock); // 0x006CC1FC
-
-// A critical section for the whole run: initialized before main, deleted at exit.
-struct CCritSect : D2CriticalSectionStrc
-{
-    CCritSect() { InitializeCriticalSection(this); }
-    ~CCritSect() { DeleteCriticalSection(this); }
-};
 
 // build: symbol ??__EgtDownloadLock@@YAXXZ 0x006CAED0
 // build: symbol ??__FgtDownloadLock@@YAXXZ 0x006CB470
@@ -586,7 +573,7 @@ static D2BnLogStrc& BNDOWNLOAD_GetLog()
 __declspec(noinline) int __cdecl BNDOWNLOAD_ConfigureLog(int nMode, int nValue)
 {
     int nResult = 0;
-    EnterCriticalSection(&gtBnLogLock);
+    gtBnLogLock.Enter();
     if (nMode == 1)
     {
         SLogClose(BNDOWNLOAD_GetLog().hLog);
@@ -597,7 +584,7 @@ __declspec(noinline) int __cdecl BNDOWNLOAD_ConfigureLog(int nMode, int nValue)
     {
         SLogSetIndent(BNDOWNLOAD_GetLog().hLog, nValue);
     }
-    LeaveCriticalSection(&gtBnLogLock);
+    gtBnLogLock.Leave();
     return nResult;
 }
 
@@ -605,11 +592,11 @@ __declspec(noinline) int __cdecl BNDOWNLOAD_ConfigureLog(int nMode, int nValue)
 void __cdecl BNDOWNLOAD_LogPrintf(const char* szFormat, ...)
 {
     char szBuffer[0x200];
-    EnterCriticalSection(&gtBnLogLock);
+    gtBnLogLock.Enter();
     _vsnprintf(szBuffer, sizeof(szBuffer), szFormat, (char*)(&szFormat + 1));
     szBuffer[sizeof(szBuffer) - 1] = 0;
     SLogWrite(BNDOWNLOAD_GetLog().hLog, szBuffer);
-    LeaveCriticalSection(&gtBnLogLock);
+    gtBnLogLock.Leave();
 }
 
 // 0x00519000
@@ -729,10 +716,10 @@ int __cdecl BNDOWNLOAD_IsReady()
 // 0x0051E370
 int __fastcall BNDOWNLOAD_SetDownloadText(const void* pSource, unsigned int nSize)
 {
-    EnterCriticalSection(&gtDownloadLock);
+    gtDownloadLock.Enter();
     SMemCopy(gszAdList, pSource, nSize);
     gnPercent = 0;
-    LeaveCriticalSection(&gtDownloadLock);
+    gtDownloadLock.Leave();
     return 1;
 }
 
@@ -965,11 +952,11 @@ void __fastcall BNDOWNLOAD_SetPercent(int nUnused, unsigned int nCurrent, unsign
 // 0x0051EA40
 void __fastcall BNDOWNLOAD_SetStatus(int nStatus)
 {
-    EnterCriticalSection(&gtDownloadLock);
+    gtDownloadLock.Enter();
     gszAdList[0] = 0;
     gszAdList[1] = 0;
     gnPercent = nStatus;
-    LeaveCriticalSection(&gtDownloadLock);
+    gtDownloadLock.Leave();
 }
 
 extern int gdwGlobal_00881C50; // 0x00881C50
@@ -1433,11 +1420,11 @@ done:
     SMemFree(pRecord, gszBnDownloadFile, 872, 0);
     if (nFinalType == 0x80000002 && gnPercent < 100)
     {
-        EnterCriticalSection(&gtDownloadLock);
+        gtDownloadLock.Enter();
         gszAdList[0] = 0;
         gszAdList[1] = 0;
         gnPercent = 101;
-        LeaveCriticalSection(&gtDownloadLock);
+        gtDownloadLock.Leave();
     }
 
     InterlockedDecrement(&gnPendingCount);
@@ -1549,7 +1536,7 @@ void __fastcall BNDOWNLOAD_HandleDownloadEvent(int nType, int nSubType, unsigned
     }
     case 0x80000002:
     {
-        EnterCriticalSection(&gtDownloadLock);
+        gtDownloadLock.Enter();
         const char* pEntry = gszAdList;
         while (*pEntry)
         {
@@ -1567,7 +1554,7 @@ void __fastcall BNDOWNLOAD_HandleDownloadEvent(int nType, int nSubType, unsigned
             D2FileTimeStrc fileTime = { 0, 0 };
             BNDOWNLOAD_RequestDownload(0x80000002, 2, 0, 0, &fileTime, szValue, 0);
         }
-        LeaveCriticalSection(&gtDownloadLock);
+        gtDownloadLock.Leave();
         break;
     }
     case 0x80000001:
@@ -1662,10 +1649,10 @@ int __fastcall BNDOWNLOAD_RequestNamedFile(const char* szText, int nLen)
         return 0;
 
     gnPercent = 0;
-    EnterCriticalSection(&gtDownloadLock);
+    gtDownloadLock.Enter();
     SMemCopy(gszAdList, szText, nLen);
     gnPercent = 0;
-    LeaveCriticalSection(&gtDownloadLock);
+    gtDownloadLock.Leave();
     SRegSaveData("Patch", "Patches", 0x82, szText, nLen + 1);
 
     D2FileTimeStrc tCachedTime;
@@ -1721,14 +1708,10 @@ int __fastcall BNDOWNLOAD_HandleChatEvent(const void* pData, unsigned int nSize)
 
 struct FindSignatureTag;
 
-extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(D2CriticalSectionStrc* pLock); // 0x006CC210
-
 struct FindSignatureTag
 {
     unsigned int dwState[5];
 };
-
-extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(D2CriticalSectionStrc* pLock); // 0x006CC1FC
 
 void* gpBnStateArg; // 0x00882000
 
