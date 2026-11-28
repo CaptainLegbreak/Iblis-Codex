@@ -45,7 +45,7 @@ extern int gnDisplayType; // 0x007C8CB0
 
 extern D2GfxSettingsStrc gGfxSettings; // 0x0072DA48
 
-int gnLightingOff; // 0x007D2340
+extern int gnLightingOff; // 0x007D2340
 
 // 0x004F8DC0
 extern "C" void __cdecl sub_004F8DC0_InitLookupTable()

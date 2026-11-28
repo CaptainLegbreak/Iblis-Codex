@@ -353,7 +353,7 @@ enum D2C_M236SuccubusWitchAi
     SUCCUBUSWITCH_AI_PARAM_WEAKEN_MY_HP_PCT = 7,
 };
 
-int gnNpcWalkSequenceCounter; // 0x0088CADC
+extern int gnNpcWalkSequenceCounter; // 0x0088CADC
 
 
 int __fastcall AITACTICS_WalkToTargetWithRandomPathType(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, unsigned int nSteps, int bDeleteAiEventCallback); // 0x005DF7D0

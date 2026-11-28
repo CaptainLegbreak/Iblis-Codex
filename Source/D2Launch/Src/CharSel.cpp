@@ -81,9 +81,9 @@ static int gnCharEntryCount; // 0x00779DC4
 extern int gdwGlobal_0070CC08; // 0x0070CC08
 
 
-D2WinControlStrc* gpControl_007795E0;                                                                       // 0x007795E0
+extern D2WinControlStrc* gpControl_007795E0; // 0x007795E0
 
-D2WinControlStrc* gpControl_007795E4;                                                                       // 0x007795E4
+extern D2WinControlStrc* gpControl_007795E4; // 0x007795E4
 
 D2LaunchSlotStrc** gppSlots;                                                                       // 0x00779988
 

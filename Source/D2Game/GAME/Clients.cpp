@@ -406,7 +406,7 @@ struct D2EventTimerQueueStrc;
 struct D2QuestGUIDStrc;
 
 
-D2UnitProxyStrc gaUnitProxyItemCache[17]; // 0x00883D78
+extern D2UnitProxyStrc gaUnitProxyItemCache[17]; // 0x00883D78
 
 void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
 
@@ -1550,11 +1550,11 @@ typedef void (__fastcall* GAME_ForEachIngameClientCallbackPtr)(D2ClientStrc*, vo
 
 
 
-D2CriticalSectionStrc gGameListLock; // 0x00882D18
+extern D2CriticalSectionStrc gGameListLock; // 0x00882D18
 
-D2GameStrc* gpGame; // 0x00882D34
+extern D2GameStrc* gpGame; // 0x00882D34
 
-int gnGamesGUIDs[1024];                                                                            // 0x00882D38
+extern int gnGamesGUIDs[1024]; // 0x00882D38
 
 
 
@@ -1681,7 +1681,7 @@ struct D2GameDataTableStrc
 extern "C" void _ReadWriteBarrier(void);
 
 
-int gdwGlobal_00882D14; // 0x00882D14
+extern int gdwGlobal_00882D14; // 0x00882D14
 
 
 #define PATHTYPE_ASTAR 1
@@ -1693,13 +1693,13 @@ int gdwGlobal_00882D14; // 0x00882D14
 #define PATHTYPE_MON_CIRCLE_CCW 6
 
 
-unsigned long gdwPlayerPos; // 0x00883D4C
+extern unsigned long gdwPlayerPos; // 0x00883D4C
 
-D2GameDataTableStrc* gpGameDataTbl; // 0x00883D38
+extern D2GameDataTableStrc* gpGameDataTbl; // 0x00883D38
 
-int gnLastGamesUpdateTimeMs; // 0x00883D58
+extern int gnLastGamesUpdateTimeMs; // 0x00883D58
 
-int gnTargetMsPerFrame; // 0x00883D60
+extern int gnTargetMsPerFrame; // 0x00883D60
 
 
 #define BUCKETS 128
@@ -1720,12 +1720,12 @@ static inline D2GameStrc* GAMELINK_Next(D2GameLinkStrc* pLink)
 
 
 
-int gnGlobal_00883D3C;                                                                                         // 0x00883D3C
+extern int gnGlobal_00883D3C; // 0x00883D3C
 
-int gnGlobal_00883D40;                                                                                         // 0x00883D40
+extern int gnGlobal_00883D40; // 0x00883D40
 
 
-int gnAct;                                                                                         // 0x00883D44
+extern int gnAct; // 0x00883D44
 
 
 
@@ -1816,7 +1816,7 @@ typedef int (__fastcall* QUESTUNITITERATE)(D2GameStrc* pGame, D2UnitStrc* pUnit,
 
 
 
-unsigned long gdwLastClientsUpdateTick;                                                                               // 0x00883D5C
+extern unsigned long gdwLastClientsUpdateTick; // 0x00883D5C
 
 
 
