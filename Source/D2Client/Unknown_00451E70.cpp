@@ -17,9 +17,6 @@
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
 struct D2MsgHandlerEntryStrc;
-struct Pad40_00451F30;
-struct Obj00451F30;
-struct Obj00451F70;
 struct D2MonStatsTxt;
 struct D2MonStats2Txt;
 struct Unicode;
@@ -38,41 +35,6 @@ extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 extern D2MsgHandlerEntryStrc gaWindowMsgHandlers[4]; // 0x0070F7E4
 void __fastcall SCMD_UnregisterMsgHandler(void* hWnd, int nType, int nId, SMSGHANDLER pfnHandler); // 0x00451D10
 void __fastcall SCMD_RegisterMsgHandlers(int hWnd, D2MsgHandlerEntryStrc* pTable, unsigned int nCount); // 0x00451DB0
-
-struct Pad40_00451F30 {
-    unsigned int dw00;
-    unsigned int dw04;
-    unsigned int dw08;
-    unsigned int f_C;
-    unsigned int dw10;
-    unsigned int dw14;
-    unsigned int dw18;
-    unsigned int dw1C;
-    unsigned int dw20;
-    unsigned int dw24;
-    unsigned int dw28;
-    unsigned int dw2C;
-    unsigned int dw30;
-    unsigned int dw34;
-    unsigned int dw38;
-    unsigned int dw3C;
-};
-
-struct Obj00451F30 {
-    Pad40_00451F30 tPad000;
-    Pad40_00451F30 tPad040;
-    Pad40_00451F30 tPad080;
-    unsigned int dwUnknownC0;
-    unsigned int dwFlagsC4;
-};
-
-struct Obj00451F70 {
-    unsigned int dwUnknown00;
-    unsigned int dwUnknown04;
-    unsigned int dwUnknown08;
-    unsigned int dwUnknown0C;
-    unsigned int dwValue10;
-};
 
 
 
@@ -326,10 +288,6 @@ void __fastcall SCMD_UnregisterWindowHandlers(void* hWnd)
 }
 
 #include "gen/data/Source/D2Client/Unknown_00451E70.inc"
-
-extern "C" __declspec(dllexport) int __fastcall sub_00451F30(Obj00451F30* pObj, unsigned int dwMask); // 0x00451F30
-
-extern "C" __declspec(dllexport) unsigned int __fastcall sub_00451F70(Obj00451F70* pObj); // 0x00451F70
 
 
 

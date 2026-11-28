@@ -22,43 +22,12 @@
 
 struct D2AutomapCellStrc;
 
-struct AUTOMAP_SetUnitFlag;
-
-struct Obj00457460;
-
 
 extern int gbAutomapLeftPrev; // 0x007A51E4
 
 extern int gbAutomapLeft; // 0x007A51E0
 
 extern int gbAutomapPartyNames; // 0x007113E8
-
-struct AUTOMAP_SetUnitFlag {
-    unsigned int dw00;
-    unsigned int dw04;
-    unsigned int dw08;
-    unsigned int f_C;
-    unsigned int dw10;
-    unsigned int dw14;
-    unsigned int dw18;
-    unsigned int dw1C;
-    unsigned int dw20;
-    unsigned int dw24;
-    unsigned int dw28;
-    unsigned int dw2C;
-    unsigned int dw30;
-    unsigned int dw34;
-    unsigned int dw38;
-    unsigned int dw3C;
-};
-
-struct Obj00457460 {
-    AUTOMAP_SetUnitFlag tPad000;
-    AUTOMAP_SetUnitFlag tPad040;
-    AUTOMAP_SetUnitFlag tPad080;
-    unsigned int dwUnknownC0;
-    unsigned int dwFlagsC4;
-};
 
 int gbAutomapLeftSaved; // 0x007A51E8
 
@@ -97,7 +66,7 @@ extern D2ShrineHandlerStrc gaShrineHandlers[];                                  
 extern int gnShrineHandlerCount;                                                                   // 0x0072779C
 
 
-void __fastcall AUTOMAP_SetUnitFlag(D2UnitStrc* pUnit, int nArg, int nValue);                                      // 0x00457460
+extern "C" void __fastcall AUTOMAP_SetUnitFlag(D2UnitStrc* pUnit, unsigned int dwMask, int bSet); // 0x00457460
 
 void __fastcall VIEW_SpawnAroundUnit(D2UnitStrc* pUnit, int nMonsterId, int nCount);               // 0x0046C320
 
@@ -216,7 +185,6 @@ static void OBJECT_SetObjectMode(D2UnitStrc* pUnit, D2UnitTargetStrc* pTarget); 
 static void __stdcall OBJECT_OperateShrine(D2UnitTargetStrc* pTarget, D2UnitStrc* pUnit); // 0x004BD5C0
 
 
-extern "C" void __fastcall AUTOMAP_SetUnitFlag(Obj00457460* pObj, unsigned int dwMask, int bSet); // 0x00457460
 
 
 

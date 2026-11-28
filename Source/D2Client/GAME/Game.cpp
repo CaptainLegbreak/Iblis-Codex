@@ -1268,7 +1268,6 @@ struct Auxiliary;
 
 struct Allocation;
 
-struct UnitPrefix;
 
 
 
@@ -1285,9 +1284,7 @@ extern unsigned long gdwTickCount_007A048C; // 0x007A048C
 
 extern unsigned int gnTickCounter_007A0498; // 0x007A0498
 
-struct UnitPrefix { unsigned int prefix0; unsigned int prefix4; unsigned int prefix8; unsigned int identifier; };
 
-typedef char check_UnitPrefix_identifier[OFFSET(UnitPrefix,identifier)==12?1:-1];
 
 
 
@@ -5128,57 +5125,16 @@ __declspec(noinline) void __cdecl GAME_RegisterWindowHandlers()
     SMsgPopRegisterState(WINDOW_GetWindow());
 }
 
-struct Pad40_00451F30;
-
-struct Obj00451F30;
-
-struct Obj00451F70;
-
 struct D2MonStats2Txt;
 
 struct D2StatesTxt;
 
-struct Pad40_00451F30 {
-    unsigned int dw00;
-    unsigned int dw04;
-    unsigned int dw08;
-    unsigned int f_C;
-    unsigned int dw10;
-    unsigned int dw14;
-    unsigned int dw18;
-    unsigned int dw1C;
-    unsigned int dw20;
-    unsigned int dw24;
-    unsigned int dw28;
-    unsigned int dw2C;
-    unsigned int dw30;
-    unsigned int dw34;
-    unsigned int dw38;
-    unsigned int dw3C;
-};
-
-struct Obj00451F30 {
-    Pad40_00451F30 tPad000;
-    Pad40_00451F30 tPad040;
-    Pad40_00451F30 tPad080;
-    unsigned int dwUnknownC0;
-    unsigned int dwFlagsC4;
-};
-
-struct Obj00451F70 {
-    unsigned int dwUnknown00;
-    unsigned int dwUnknown04;
-    unsigned int dwUnknown08;
-    unsigned int dwUnknown0C;
-    unsigned int dwValue10;
-};
-
 // 0x00451F30
-extern "C" __declspec(dllexport) int __fastcall sub_00451F30(Obj00451F30* pObj, unsigned int dwMask) {
-    if (!pObj) {
+extern "C" int __fastcall sub_00451F30(D2UnitStrc* pUnit, unsigned int dwMask)
+{
+    if (!pUnit)
         return 0;
-    }
-    return (pObj->dwFlagsC4 & dwMask) != 0;
+    return (pUnit->dwFlags & dwMask) != 0;
 }
 
 // 0x00451F50
@@ -5198,11 +5154,11 @@ int __fastcall GAME_GetUnitClassId(D2UnitStrc* pUnit)
 }
 
 // 0x00451F70
-extern "C" __declspec(dllexport) unsigned int __fastcall sub_00451F70(Obj00451F70* pObj) {
-    if (!pObj) {
+extern "C" unsigned int __fastcall sub_00451F70(D2UnitStrc* pUnit)
+{
+    if (!pUnit)
         return 0;
-    }
-    return pObj->dwValue10;
+    return pUnit->dwAnimMode;
 }
 
 // 0x00451F80
