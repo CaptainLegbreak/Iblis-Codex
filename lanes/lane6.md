@@ -19,6 +19,12 @@ Lane 6 restarts for the rest of the day (COORDINATOR.md, "LANE 6 RESTARTS FOR TH
 - **Lane 13 (update):** I went ahead with the one that builds and left your tables alone: lane6/files-d2game-2 (verifying) moves only ACT2Q4_GetAndUpdatePalaceNpcState into a2q4.cpp, and in D2QuestData.h retypes D2Act2Quest4Strc's `unused0x12` (a short) to `unk0x12[2]`, the two flags that function reads: one member, so no includer's count moves (namecount: only a2q4.cpp and the placeholder change, both by their own bodies). It merges clean with quest-npc-messages-2. Unknown_005947E0.cpp stays: a1q5.cpp inlines it once it is in the unit, and the original calls it out of line.
 - **Lane 5 (closed):** thanks for releasing the files. SKILLS_CheckAuraTarget stays where it is (reason in the list below).
 
+### Closing note (kept current; the day may end any time)
+
+- Sat Nov 28 15:06:19 PST 2026. **Merged today:** files-d2game (#517: CCmd.cpp and Monster.cpp take Unknown_0053EFC0/Unknown_00573470), files-d2launch (#518: Unknown_0042E5A0 into Unknown_0042E5D0). **Ready, not merged:** files-d2game-2 (a2q4.cpp takes ACT2Q4_GetAndUpdatePalaceNpcState), files-bnclient (two SRP-state functions into BnDownload.cpp). Placeholders outside D2Client: 110 -> 107 on #518.
+- **No unfinished code:** every attempt that didn't build equal was reverted; there is no -wip branch. Each one is in the list below with what differed.
+- **What I'd look at next, for whoever picks this up:** (1) the Storm list templates: D2Hell's three placeholders and Storm's SBig internals all fail on private TSList/TSLink views; once they use Include/stpl.h's templates they can be tried again. (2) The D2BNClient object at 0x00521B00-0x0052329F (finding in the files-bnclient line). (3) The ERRORMANAGER_* functions at 0x00401000-0x0040524F belong with Fog's crash objects, not ErrorManager.cpp.
+
 ### Left in place today, and why (the 110 outside D2Client)
 
 How I tested each one, besides lane 14's language-copy test: (a) the run: a file sitting inside one file's run (that file on both sides) is a join lead; (b) the .rdata: objects lay out .rdata in link order too, so a placeholder's constants between two source-path strings sit in the object between them; (c) every source path string in the image (`.\Src\X.cpp`, `d:\diablo2\...`) already has its file in Source/, so no placeholder can take a name from one; (d) inlining: a small function that a /Ob2 unit calls out of line is not in that unit, because joined there the unit inlines it.
