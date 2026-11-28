@@ -96,11 +96,9 @@ extern char gszTypeNameUInt[]; // 0x00708874
 extern const char gszEmptyString[]; // 0x006CC837
 extern const char gszSBmpSource[]; // 0x006FCC58
 extern const char gszBREAKCMDTypeName[]; // 0x007088D8
-extern const char* const z_errmsg[10]; // 0x006D3848
 extern const int gaADPCMIndexTable_006CFCB8[]; // 0x006CFCB8
 extern const int gaADPCMStepTable_006CFD38[]; // 0x006CFD38
 extern const unsigned char gCharacterClass[]; // 0x0074C5C8
-extern const unsigned long crc_table[8][256]; // 0x006D17C8
 extern const unsigned short gawTranslateTable[]; // 0x006FCFC0
 extern const unsigned short gawDosTranslateTable[]; // 0x006FD1C0
 extern const unsigned short gawTranslateTable_006FCFC0[]; // 0x006FCFC0
