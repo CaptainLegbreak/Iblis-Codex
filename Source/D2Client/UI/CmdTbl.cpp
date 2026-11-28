@@ -1291,7 +1291,7 @@ void __cdecl TEXT_ClearListFlags(); // 0x004A01E0
 
 void __stdcall CMDTBL_LoadKeyConfig(int bInstallDir); // 0x004698D0
 
-extern D2HotkeyStrc gaHotkeysSaved[NUM_HOTKEYS]; // 0x007A6B18
+D2HotkeyStrc gaHotkeysSaved[NUM_HOTKEYS]; // 0x007A6B18
 
 #define HOTKEY_COMMAND_LIMIT 0x38
 

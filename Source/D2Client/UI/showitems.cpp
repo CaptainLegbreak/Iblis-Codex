@@ -18,7 +18,7 @@ extern "C" const char gszEmptyAssertText;                                       
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode);                                               // 0x00681E09
 
 
-extern int gnItemLabelCount;                                                                       // 0x007C54A0
+int gnItemLabelCount;                                                                       // 0x007C54A0
 
 
 struct D2ItemLabelStrc { int nLeft,nTop,nRight,nBottom; D2UnitStrc* pItem; Unicode wszText[128]; int nFillColor,nDrawMode,nTextColor; };

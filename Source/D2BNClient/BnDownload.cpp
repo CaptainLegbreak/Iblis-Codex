@@ -207,7 +207,7 @@ extern "C" int gnFlag_00882528; // 0x00882528
 
 int ganSlotArrayA[94]; // 0x00882128
 
-extern "C" int ganSlotArrayB[94]; // 0x008822A8
+extern "C" { int ganSlotArrayB[94]; } // 0x008822A8
 
 extern "C" int gnValue_0088CB0C;
 

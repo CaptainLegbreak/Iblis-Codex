@@ -48,7 +48,7 @@ struct D2SpellSelSlotsStrc
 
 extern D2DataTablesStrc* sgptDataTables;                                                                     // 0x00744304
 
-extern D2SpellSelSlotsStrc gtHotkeySlots_007C0300;                                                           // 0x007C0300
+D2SpellSelSlotsStrc gtHotkeySlots_007C0300;                                                           // 0x007C0300
 
 int gaSkillRowY[4];                                                                                 // 0x007C070C
 
@@ -89,7 +89,7 @@ void __cdecl GAME_ResetMouseState(); // 0x0044DA40
 
 
 
-extern int gbSkillSelectRight; // 0x007C07FC
+int gbSkillSelectRight; // 0x007C07FC
 
 static inline D2SkillsTxt* CLIENT_GetSkillsTxtRecord(int nSkillId)
 {
@@ -379,7 +379,7 @@ int gaHotkeyOwners[16]; // 0x007C0768
 
 int gaHotkeyLeft[16]; // 0x007C07B8
 
-extern int gaChargedSkillIds[60]; // 0x007C04E0
+int gaChargedSkillIds[60]; // 0x007C04E0
 
 // 0x004A9D70
 void __stdcall SPELLSEL_ClearChargedSkillHotkeys(D2SkillsTxt* pSkillsTxt, int nQuantity)

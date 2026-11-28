@@ -141,7 +141,7 @@ extern unsigned int gaFontCharValidBits[8]; // 0x006DC9B8
 
 unsigned char __stdcall PALETTE_FindPaletteIndex(unsigned char nRed, unsigned char nGreen, unsigned char nBlue); // 0x004FB180
 
-extern unsigned char gnTooltipColor; // 0x00841EC4
+unsigned char gnTooltipColor; // 0x00841EC4
 
 
 extern "C" const char gszFormatMonsterIndicators[];                                                // 0x006DCA10
