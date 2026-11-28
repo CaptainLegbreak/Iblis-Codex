@@ -22,6 +22,20 @@ Scope (COORDINATOR.md, LANES 2-5 RESTART): private struct definitions in D2Game 
 - Source/D2Game/Quests/*.cpp: the quest-data and callback views (D2QuestData0058EA50Strc and the like) of D2QuestDataStrc.
 - Source/D2Game/**/*.cpp private struct definitions: (1) the ones nothing uses and the private views that only served marked copies of other files' functions (lane5/struct-copies-1, verifying); (2) next, private copies of header structs (21 in 8 files), adapting the code to the shared fields, one folder per branch: GAME first.
 
+### Closing note (kept current; the day may end any time)
+- **Done today (merged through #515):** struct-copies-2, monster-views, syn-views, quest-views, quest-ex-views, skill-views, plrtrade-views, d2common-drlg, d2common-dungeon, d2common-env, unused-structs-2, d2common-datatbls-2, root-overseer-views, d2game-shared-types (four records several D2Game files defined alike, now once in D2Game.h as an exact 64-name block), root-views-2, items-views, unit-views, missiles-views, monsterchoose-views, ai-views, missdmg-views. Ready above and not yet merged: the lines under Ready.
+- **No unfinished code:** every branch is pushed and verified; there is no -wip branch. Private struct definitions now: D2Game 58 files / about 270, D2Common 48 / about 185 (from 67/342 and 49/213 this morning, other lanes' work included).
+- **Left, with the reason each stopped:**
+  - ITEMS/ItemMode.cpp's Unit/Game views: with the shared signatures its callers inline the file's own copy of D2GAME_GetFreeSpaceEx (0x555DA0), even with that definition moved after them; 0x555DA0/0x555D20 sit among the SUNIT functions, so lane 14 should say where they belong first.
+  - UNITS/Missile.cpp's MISSILE_CalculateDamageData views: it reads a short at D2MissilesTxt+0x194, inside Include/D2Txt.h's nQty[8]; lane 1's record fix first. Its callees are also defined earlier in the unit, so check inlining.
+  - UNIT/SUnitDmg.cpp's Context/Record pair: two implementations of 0x57BF10 there (one marked as a shim); whoever owns the shim should settle that first.
+  - DATATBLS/DataTbls.cpp: Include/D2LevelTxt.h's D2DifficultyLevelsTxt is 0x44, the game's record 0x58 (lane 1). LvlTbls.cpp's copies of D2DrlgEnvironmentStrc/D2EnvironmentCycleStrc: D2DrlgRooms.h flips DATATBLS_LoadAutomapTxt (0x61FCF0) after #510 (needs 35 more names ahead of it, or 29 fewer); lane 13 has the file.
+  - SKILLS/Skills.cpp's D2PetTypeSkillListStrc and D2Common DataTbls.cpp's D2PetTypeTxt: pettype records with a skill list at +0xBC that Include/D2LevelTxt.h's D2PetTypeTxt lacks (lane 1).
+  - Method-bearing copies (D2ClientStrc in PartyScreen*.cpp, D2BitBufferStrc in SCmd_0053E2C0.cpp, D2StormListArrayStrc in Game.cpp): the shared struct would need the method, one name more in every includer.
+  - D2QuestInfoStrc (objrgn.cpp, MonsterRegion.cpp, QUESTS.CPP, identical): embeds D2SeedStrc, so it can't go in D2Game.h (several includers have no D2Structs.h); D2GameStrc.h or D2QuestData.h would need a 64-name block of their own.
+  - Piece files with self-contained copies (Unknown_00573470.cpp, Unknown_0059F440.cpp, Unknown_005FD470.cpp, Unknown_00555C90.cpp, ItemTbls_0063*.cpp): left until they join their objects.
+  - Small offset views whose owning record I couldn't name (MonsterMode.cpp's D2Field14Strc/D2UnkFieldsStrc, Objects.cpp's D2WarpDelayStrc, ObjMode.cpp's D2ContextDataStrc, Debug.cpp's D2Game5347F0Strc, SUnit.cpp's D2W11RoomTile* pair, Unknown_005EFB80.cpp's D2Record5F6E20Strc).
+
 ### Status
 - 20:05 UTC: aiflags-views Ready (four lane-5 branches Ready: moneval-, anim-, plrsave-, aiflags-views).
 - 19:41 UTC: #515 took root-views-2, items-, unit-, missiles-, monsterchoose-, ai- and missdmg-views (lines dropped). Ready: moneval-views, anim-views, plrsave-views. aiflags-views (AIUTIL_Check/ToggleAiControlFlag on D2AiControlStrc) verifying on #515.
