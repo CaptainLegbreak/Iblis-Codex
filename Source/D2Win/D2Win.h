@@ -97,13 +97,7 @@ void* __stdcall sub_004FAC80(); // 0x004FAC80
 #define DRAWMODE_BURN 4
 #define DRAWMODE_TRANS50 1
 
-struct D2CropRectStrc
-{
-    int nX0;
-    int nX1;
-    int nY0;
-    int nY1;
-};
+#include "D2CropRect.h"
 
 #include "D2TileLibraryBlock.h"
 
