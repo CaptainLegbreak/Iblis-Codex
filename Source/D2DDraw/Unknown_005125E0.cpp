@@ -27,7 +27,7 @@ extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);
 extern D2DDrawSurfaceStrc* gpDDrawOffscreenSurface; // 0x00881280
 
 
-int gaDDrawDebugFontCharWidths[96]; // 0x00881428
+extern int gaDDrawDebugFontCharWidths[96]; // 0x00881428
 
 // 0x00512A50
 void __fastcall sub_00512A50_DrawLine(D2CoordPairStrc* pFrom, D2CoordPairStrc* pTo, unsigned char nColor)

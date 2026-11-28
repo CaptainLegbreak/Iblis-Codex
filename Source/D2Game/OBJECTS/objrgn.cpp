@@ -202,11 +202,11 @@ int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char*
 void __fastcall GAME_SendUnitRemovalToClient(D2ClientStrc* pClient, void* pUnit); // 0x0052DFB0
 
 
-D2CriticalSectionStrc gGameListLock; // 0x00882D18
+extern D2CriticalSectionStrc gGameListLock; // 0x00882D18
 
-D2GameStrc* gpGame; // 0x00882D34
+extern D2GameStrc* gpGame; // 0x00882D34
 
-int gnGamesGUIDs[1024];                                                                            // 0x00882D38
+extern int gnGamesGUIDs[1024]; // 0x00882D38
 
 
 
@@ -217,7 +217,7 @@ extern "C" __declspec(dllimport) int __stdcall IsBadCodePtr(FARPROC lpfn); // 0x
 
 int __fastcall CCMD_IsStringZeroTerminated(const char* pData, int nDataSize); // 0x0053EFC0
 
-D2ServerCallbackFunctions* gpD2EventCallbackTable;                                                 // 0x00883D50
+extern D2ServerCallbackFunctions* gpD2EventCallbackTable; // 0x00883D50
 
 
 extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, size_t nSize); // 0x006829C0
@@ -250,7 +250,7 @@ extern "C" const char gszD2NetSourceFile[];
 // build: symbol ?gnConnectionMode@* 0x00882D10
 extern int gnConnectionMode; // 0x00882D10
 
-int gbD2ServerCallbackFunctionsInitialized;                                                        // 0x00883D54
+extern int gbD2ServerCallbackFunctionsInitialized; // 0x00883D54
 
 
 typedef void(__fastcall* UnitDescriptionFunction)(char* szDescription, int nClassId);
@@ -363,7 +363,7 @@ extern "C" void _ReadWriteBarrier(void);
 void __fastcall CLIENTS_GetGuildEmblem(D2ClientStrc*, unsigned char*, unsigned char*, unsigned char*); // 0x00539190
 
 
-int gdwGlobal_00882D14; // 0x00882D14
+extern int gdwGlobal_00882D14; // 0x00882D14
 
 
 #define PATHTYPE_ASTAR 1
@@ -377,13 +377,13 @@ int gdwGlobal_00882D14; // 0x00882D14
 
 static int GAME_CountUnitsInLists(D2UnitStrc** pUnitLists);
 
-unsigned long gdwPlayerPos; // 0x00883D4C
+extern unsigned long gdwPlayerPos; // 0x00883D4C
 
-D2GameDataTableStrc* gpGameDataTbl; // 0x00883D38
+extern D2GameDataTableStrc* gpGameDataTbl; // 0x00883D38
 
-int gnLastGamesUpdateTimeMs; // 0x00883D58
+extern int gnLastGamesUpdateTimeMs; // 0x00883D58
 
-int gnTargetMsPerFrame; // 0x00883D60
+extern int gnTargetMsPerFrame; // 0x00883D60
 
 
 #define BUCKETS 128
@@ -404,12 +404,12 @@ static inline D2GameStrc* GAMELINK_Next(D2GameLinkStrc* pLink)
 extern "C" __declspec(dllimport) void* __stdcall CreateThread(void* lpThreadAttributes, unsigned long dwStackSize, unsigned long (__stdcall* lpStartAddress)(D2MessageThreadArgsStrc*), D2MessageThreadArgsStrc* lpParameter, unsigned long dwCreationFlags, unsigned long* lpThreadId); // 0x006CC250
 
 
-int gnGlobal_00883D3C;                                                                                         // 0x00883D3C
+extern int gnGlobal_00883D3C; // 0x00883D3C
 
-int gnGlobal_00883D40;                                                                                         // 0x00883D40
+extern int gnGlobal_00883D40; // 0x00883D40
 
 
-int gnAct;                                                                                         // 0x00883D44
+extern int gnAct; // 0x00883D44
 
 struct D2ClientInfoStrc;
 
@@ -432,7 +432,7 @@ void __fastcall GAME_ProcessAdminMessage(void* pData, int nSize);               
 
 #pragma pack(pop)
 
-long gnAdminConnectionCount;         // 0x00883D64
+extern long gnAdminConnectionCount; // 0x00883D64
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);  // 0x006CC208
 
@@ -566,7 +566,7 @@ typedef int (__fastcall* QUESTUNITITERATE)(D2GameStrc* pGame, D2UnitStrc* pUnit,
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);                       // 0x006CC258
 
-unsigned long gdwLastClientsUpdateTick;                                                                               // 0x00883D5C
+extern unsigned long gdwLastClientsUpdateTick; // 0x00883D5C
 
 
 D2PacketDataStrc* __fastcall CLIENTS_PacketDataList_GetHead(D2ClientStrc* pClient);                         // 0x005392E0
@@ -769,7 +769,7 @@ int __fastcall MONSTERUNIQUE_CheckMonTypeFlag(D2UnitStrc* pUnit, int nFlag); // 
 
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(char* szOut, const char* szFormat, ...); // 0x006CC468
 
-int gbQuestDebug; // 0x008846DC
+extern int gbQuestDebug; // 0x008846DC
 
 
 void __fastcall MONSTER_SetLevelId(D2UnitStrc* pUnit, int nLevelId); // 0x00573500

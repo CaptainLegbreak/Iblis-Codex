@@ -60,7 +60,7 @@ struct Obj00457460 {
     unsigned int dwFlagsC4;
 };
 
-int gbAutomapLeftSaved; // 0x007A51E8
+extern int gbAutomapLeftSaved; // 0x007A51E8
 
 int gaAutomapCellTable[0x800]; // 0x007A3150
 
