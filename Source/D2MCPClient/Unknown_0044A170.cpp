@@ -103,7 +103,7 @@ extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
 extern "C" unsigned int __cdecl strlen(const char* pString);
 
-extern unsigned short gwMcpRequestId; // 0x00798F8C
+unsigned short gwMcpRequestId; // 0x00798F8C
 
 
 
@@ -135,11 +135,11 @@ void __fastcall sub_00526F20_ToUnicode(Unicode* pDst, const char* szSrc, int nMa
 void __stdcall GAME_StripColorCodes(Unicode* pText); // 0x0044B230
 
 
-extern int gnMcpGameToken; // 0x00798FB0
+int gnMcpGameToken; // 0x00798FB0
 
-extern int gdwMcpGameHash; // 0x00798F88
+int gdwMcpGameHash; // 0x00798F88
 
-extern char gszMcpGameServerIP[]; // 0x007992CC
+char gszMcpGameServerIP[0x12]; // 0x007992CC
 
 extern D2McpInfoStrc gtMcpInfo; // 0x0079910C
 
@@ -195,7 +195,6 @@ struct D2McpCreateGameStrc;
 
 
 
-extern int gnGlobal_00798FB0; // 0x00798FB0
 
 
 int __fastcall WINMAIN_SendMcpCharCreate(const char* szText, int nValue, unsigned short wValue);
@@ -229,7 +228,7 @@ static int gnChunkPosition; // 0x0079930C
 
 static int gnChunkExpected; // 0x00799310
 
-extern unsigned char gabChunkBuffer[]; // 0x00799318
+unsigned char gabChunkBuffer[0x7000]; // 0x00799318
 
 struct D2ClientPacket11Strc;
 
@@ -703,7 +702,7 @@ int __fastcall WINMAIN_SendMcpCreateGame(D2McpCreateGameStrc* pRecord, unsigned 
     WINMAIN_AppendPacketString(pText, pRecord->szDescription, sizeof(tPacket.szText), &nSize);
     const unsigned int nTotal = nSize + 10;
     D2_ASSERT(nTotal < 0xFFFF, 0xC1);
-    gnGlobal_00798FB0 = 0;
+    gnMcpGameToken = 0;
     return D2QSSOCKET_SendPacket(gpMcpConnection, &tPacket.nPacketId, nTotal);
 }
 
