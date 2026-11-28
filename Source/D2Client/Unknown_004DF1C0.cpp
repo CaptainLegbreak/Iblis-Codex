@@ -163,7 +163,8 @@ D2UnitStrc* __fastcall MISSILE_CreateClientMissile(D2MissileStrc* pMissileParams
 void __stdcall sub_006488A0_SetDirection(D2DynamicPathStrc* pPath, int nDirection); // 0x006488A0
 
 
-static D2LightOffsetsStrc* __stdcall sub_004DEDB0_GetLightOffsets(D2TileLibraryEntryStrc* pTile, unsigned int* pCount, int bAlternate)
+// build: symbol ?WALL2_GetLightOffsets@* 0x004DEDB0
+static D2LightOffsetsStrc* __stdcall WALL2_GetLightOffsets(D2TileLibraryEntryStrc* pTile, unsigned int* pCount, int bAlternate)
 {
 // build: symbol ?gaLightSampleCounts@* 0x006DB9D8
     *pCount = gaLightSampleCounts[pTile->nLightDirection];
@@ -173,7 +174,7 @@ static D2LightOffsetsStrc* __stdcall sub_004DEDB0_GetLightOffsets(D2TileLibraryE
 }
 
 // 0x004DF1C0
-void __fastcall sub_004DF1C0_UpdateFadingTileLights(D2TileLightCtxStrc* pCtx)
+void __fastcall WALL2_UpdateFadingTileLights(D2TileLightCtxStrc* pCtx)
 {
     int nCount = pCtx->nSize * pCtx->nSize;
     D2TileLightEntryStrc* pEntry = pCtx->pEntries;
@@ -234,7 +235,7 @@ void __fastcall sub_004DF1C0_UpdateFadingTileLights(D2TileLightCtxStrc* pCtx)
                     continue;
 
                 unsigned int nLights;
-                D2LightOffsetsStrc* pOffsets = sub_004DEDB0_GetLightOffsets(pTileData->pTile, &nLights, pTileData->dwPopFlags & 1);
+                D2LightOffsetsStrc* pOffsets = WALL2_GetLightOffsets(pTileData->pTile, &nLights, pTileData->dwPopFlags & 1);
                 D2GfxLightStrc tLight;
                 for (unsigned int i = 0; i < nLights; ++i)
                 {
@@ -429,7 +430,7 @@ static int CLT_Abs(int nValue)
 }
 
 // 0x004E1120
-int __fastcall sub_004E1120_SkillCreateTargetMissile(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
+int __fastcall SKILLS_CltCreateTargetMissile(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
 {
     D2SkillsTxt* pSkillsTxt = SKILLS_GetSkillsTxtRecord_E1120(nSkillId);
     if (!pSkillsTxt)
@@ -537,7 +538,7 @@ static inline D2MissilesTxt* sub_004E1400_GetMissilesTxtRecordFromUnit(D2UnitStr
 }
 
 // 0x004E1400
-static int __stdcall sub_004E1400_UpdateInfernoAnimation(D2UnitStrc* pUnit, D2UnitStrc* pMissile, int nSkillId, int nSkillLevel)
+static int __stdcall SKILLS_UpdateInfernoAnimation(D2UnitStrc* pUnit, D2UnitStrc* pMissile, int nSkillId, int nSkillLevel)
 {
     D2SkillsTxt* pSkillsTxtRecord = SKILLS_GetSkillsTxtRecord(nSkillId);
     if (!pSkillsTxtRecord)
@@ -568,5 +569,5 @@ static int __stdcall sub_004E1400_UpdateInfernoAnimation(D2UnitStrc* pUnit, D2Un
 
 int __fastcall sub_004E1400_EmitCaller(D2UnitStrc* pUnit, D2UnitStrc* pMissile, int nSkillId, int nSkillLevel)
 {
-    return sub_004E1400_UpdateInfernoAnimation(pUnit, pMissile, nSkillId, nSkillLevel);
+    return SKILLS_UpdateInfernoAnimation(pUnit, pMissile, nSkillId, nSkillLevel);
 }

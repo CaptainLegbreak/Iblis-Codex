@@ -11137,7 +11137,7 @@
     {
      "va": "0x004C51D0",
      "length": 12,
-     "name": "?sub_004C51D0_GetStatesTxtRecordCount@@YAHXZ"
+     "name": "?SKILLS_GetStatesTxtRecordCount@@YAHXZ"
     },
     {
      "va": "0x004C5390",
@@ -11147,7 +11147,7 @@
     {
      "va": "0x004C53D0",
      "length": 73,
-     "name": "?sub_004C53D0_ScaleDownDirection@@YIXPAH0@Z"
+     "name": "?SKILLS_ScaleDownDirection@@YIXPAH0@Z"
     },
     {
      "va": "0x004C54F0",
@@ -11435,7 +11435,7 @@
     {
      "va": "0x004C9D50",
      "length": 17,
-     "name": "?sub_004C9D50_FindDestinationById@@YAPAUD2UnitStrc@@PAU1@H@Z"
+     "name": "?SKILLS_FindDestinationById@@YAPAUD2UnitStrc@@PAU1@H@Z"
     },
     {
      "va": "0x004C9D70",
@@ -17305,7 +17305,7 @@
     {
      "va": "0x0045FDE0",
      "length": 74,
-     "name": "?sub_0045FDE0_DrawLoadingScreen@@YAXXZ"
+     "name": "?UI_DrawLoadingScreen@@YAXXZ"
     },
     {
      "va": "0x0045FE30",
@@ -17436,7 +17436,7 @@
     {
      "va": "0x00463BC0",
      "length": 49,
-     "name": "?sub_00463BC0_PlaceUnitInRoom@@YGXPAUD2UnitStrc@@PAUD2ActiveRoomStrc@@HH@Z"
+     "name": "?SCMD_PlaceUnitInRoom@@YGXPAUD2UnitStrc@@PAUD2ActiveRoomStrc@@HH@Z"
     }
    ]
   },
@@ -18899,7 +18899,7 @@
     {
      "va": "0x0046BFD0",
      "length": 30,
-     "name": "?sub_0046BFD0_StartTimer@@YIXH@Z"
+     "name": "?VIEW_StartTimer@@YIXH@Z"
     },
     {
      "va": "0x0046BFF0",
@@ -20211,7 +20211,7 @@
     {
      "va": "0x00477980",
      "length": 600,
-     "name": "?sub_00477980_DrawFpsStats@@YIXXZ"
+     "name": "?VIEW_DrawFpsStats@@YIXXZ"
     },
     {
      "va": "0x00477BE0",
@@ -23782,7 +23782,7 @@
     {
      "va": "0x0049C510",
      "length": 73,
-     "name": "?sub_0049C510_GetWaypointRowAtPoint@@YAHHH@Z"
+     "name": "?TEXT_GetWaypointRowAtPoint@@YAHHH@Z"
     },
     {
      "va": "0x0049C560",
@@ -24235,7 +24235,7 @@
     {
      "va": "0x004A63B0",
      "length": 171,
-     "name": "sub_004A63B0_WheelMsgHandler"
+     "name": "TEXT_WheelMsgHandler"
     }
    ],
    "flags": [
@@ -26640,7 +26640,7 @@
     {
      "va": "0x004BBFB0",
      "length": 154,
-     "name": "?sub_004BBFB0_GetRepeatStep@SpinnerImplementation@@UAEHXZ"
+     "name": "?EDITBOX_GetRepeatStep@SpinnerImplementation@@UAEHXZ"
     },
     {
      "va": "0x004BC050",
@@ -29695,17 +29695,17 @@
     {
      "va": "0x004DEDB0",
      "length": 49,
-     "name": "?sub_004DEDB0_GetLightOffsets@@YGPAUD2LightOffsetsStrc@@PAUD2TileLibraryEntryStrc@@PAIH@Z"
+     "name": "?WALL2_GetLightOffsets@@YGPAUD2LightOffsetsStrc@@PAUD2TileLibraryEntryStrc@@PAIH@Z"
     },
     {
      "va": "0x004DEDF0",
      "length": 386,
-     "name": "?sub_004DEDF0_UpdateTileLights@@YGXPAUD2TileLightEntryStrc@@PAUD2TileLightCtxStrc@@@Z"
+     "name": "?WALL2_UpdateTileLights@@YGXPAUD2TileLightEntryStrc@@PAUD2TileLightCtxStrc@@@Z"
     },
     {
      "va": "0x004DF480",
      "length": 46,
-     "name": "?sub_004DF480_UpdateAllTileLights@@YIXPAUD2TileLightCtxStrc@@@Z"
+     "name": "?WALL2_UpdateAllTileLights@@YIXPAUD2TileLightCtxStrc@@@Z"
     }
    ]
   },
@@ -29796,17 +29796,17 @@
     {
      "va": "0x004E0A30",
      "length": 15,
-     "name": "?sub_004E0A30_CltDoClearSeqSpeed@@YIHPAUD2UnitStrc@@HH@Z"
+     "name": "?SKILLS_CltDoClearSeqSpeed@@YIHPAUD2UnitStrc@@HH@Z"
     },
     {
      "va": "0x004E14D0",
      "length": 327,
-     "name": "?sub_004E14D0_CreateSkillMissile@@YGPAUD2UnitStrc@@PBHHHHHPAU1@H@Z"
+     "name": "?SKILLS_CltCreateSkillMissile@@YGPAUD2UnitStrc@@PBHHHHHPAU1@H@Z"
     },
     {
      "va": "0x004E1620",
      "length": 248,
-     "name": "?sub_004E1620_SkillCltDoMissilePair@@YIHPAUD2UnitStrc@@HH@Z"
+     "name": "?SKILLS_CltDoMissilePair@@YIHPAUD2UnitStrc@@HH@Z"
     },
     {
      "va": "0x004E1770",
@@ -29815,17 +29815,17 @@
     {
      "va": "0x004E1970",
      "length": 170,
-     "name": "?sub_004E1970_SetInfernoFrames@@YIXPAUD2SkillsTxt@@PAUD2UnitStrc@@@Z"
+     "name": "?SKILLS_SetInfernoFrames@@YIXPAUD2SkillsTxt@@PAUD2UnitStrc@@@Z"
     },
     {
      "va": "0x004E1A20",
      "length": 238,
-     "name": "?sub_004E1A20_SkillCltDoChargedMissile@@YIHPAUD2UnitStrc@@HH@Z"
+     "name": "?SKILLS_CltDoChargedMissile@@YIHPAUD2UnitStrc@@HH@Z"
     },
     {
      "va": "0x004E3170",
      "length": 75,
-     "name": "?sub_004E3170_SetMissileFrames@@YIXPAUD2UnitStrc@@H@Z"
+     "name": "?SKILLS_SetMissileFrames@@YIXPAUD2UnitStrc@@H@Z"
     },
     {
      "va": "0x004E4020",
@@ -29846,22 +29846,22 @@
     {
      "va": "0x004E12D0",
      "length": 19,
-     "name": "?sub_004E12D0_SkillClearTargetFlags@@YIHPAUD2UnitStrc@@HH@Z"
+     "name": "?SKILLS_ClearTargetFlags@@YIHPAUD2UnitStrc@@HH@Z"
     },
     {
      "va": "0x004E1720",
      "length": 19,
-     "name": "?sub_004E1720_SkillSetTargetFlags@@YIHPAUD2UnitStrc@@HH@Z"
+     "name": "?SKILLS_SetTargetFlags@@YIHPAUD2UnitStrc@@HH@Z"
     },
     {
      "va": "0x004E1740",
      "length": 39,
-     "name": "?sub_004E1740_SkillNeedTarget@@YIHPAUD2UnitStrc@@HH@Z"
+     "name": "?SKILLS_NeedTarget@@YIHPAUD2UnitStrc@@HH@Z"
     },
     {
      "va": "0x004E1C80",
      "length": 170,
-     "name": "?sub_004E1C80_CltMissileInitDiabWall@@YIXPAUD2UnitStrc@@H@Z"
+     "name": "?MISSILE_CltInitDiabWall@@YIXPAUD2UnitStrc@@H@Z"
     }
    ]
   },
@@ -30073,7 +30073,7 @@
     {
      "va": "0x004E1320",
      "length": 220,
-     "name": "?sub_004E1320_CastMissileBurst@@YIHPAUD2UnitStrc@@HH@Z"
+     "name": "?SKILLS_CastMissileBurst@@YIHPAUD2UnitStrc@@HH@Z"
     }
    ]
   },
@@ -30250,7 +30250,7 @@
     {
      "va": "0x004F3EB0",
      "length": 148,
-     "name": "sub_004F3EB0_CheckTargetRoom"
+     "name": "SKILLSMON_CheckTargetRoom"
     },
     {
      "va": "0x004F3FB0",
@@ -31334,12 +31334,12 @@
     {
      "va": "0x004F03C0",
      "length": 112,
-     "name": "?sub_004F03C0_CltMissileRequest@@YIHPAUD2UnitStrc@@HH@Z"
+     "name": "?SKILLSEMON_CltMissileRequest@@YIHPAUD2UnitStrc@@HH@Z"
     },
     {
      "va": "0x004F0430",
      "length": 180,
-     "name": "?sub_004F0430_CreateTargetMissile@@YIHPAUD2UnitStrc@@HH@Z"
+     "name": "?SKILLSEMON_CreateTargetMissile@@YIHPAUD2UnitStrc@@HH@Z"
     },
     {
      "va": "0x004F04F0",
@@ -31358,7 +31358,7 @@
     {
      "va": "0x004F0EF0",
      "length": 32,
-     "name": "?sub_004F0EF0_UpdateRiderPath@@YIHPAUD2UnitStrc@@HH@Z"
+     "name": "?SKILLSEMON_UpdateRiderPath@@YIHPAUD2UnitStrc@@HH@Z"
     },
     {
      "va": "0x004F0F30",
@@ -31367,7 +31367,7 @@
     {
      "va": "0x004F26D0",
      "length": 67,
-     "name": "?sub_004F26D0_ApplyCltCalc@@YIHPAUD2UnitStrc@@HH@Z"
+     "name": "?SKILLSEMON_ApplyCltCalc@@YIHPAUD2UnitStrc@@HH@Z"
     }
    ],
    "flags": [
@@ -31502,12 +31502,12 @@
     {
      "va": "0x004F4140",
      "length": 14,
-     "name": "?sub_004F4140_CanThrowCheck@@YIHPAUD2UnitStrc@@HH@Z"
+     "name": "?SKILLS_CanThrowCheck@@YIHPAUD2UnitStrc@@HH@Z"
     },
     {
      "va": "0x004F4150",
      "length": 29,
-     "name": "?sub_004F4150_ClearSkillParam@@YIHPAUD2UnitStrc@@HH@Z"
+     "name": "?SKILLS_ClearSkillParam@@YIHPAUD2UnitStrc@@HH@Z"
     }
    ]
   },

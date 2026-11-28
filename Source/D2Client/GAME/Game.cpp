@@ -1687,7 +1687,7 @@ void __stdcall D2GFX_SetAmbientColor(int nRed, int nGreen, int nBlue); // 0x004F
 void __cdecl AUTOMAP_UpdateAutomapOrigin(); // 0x0045B440
 void __fastcall UI_DrawUIPanels(D2ViewStrc* pView); // 0x00456EE0
 void __fastcall sub_00468820_Nop(int nArg1, int nArg2); // 0x00468820
-void __fastcall sub_00477980_DrawFpsStats(); // 0x00477980
+void __fastcall VIEW_DrawFpsStats(); // 0x00477980
 #pragma pack(push, 1)
 #pragma pack(pop)
 extern unsigned short gawLoadingStrings[]; // 0x0070F384
@@ -2869,7 +2869,7 @@ void __fastcall GAME_DrawGameView(int bNoCursor)
     sub_00468820_Nop(10, 10);
     if (!bNoCursor)
         CURSOR_DrawCursor();
-    sub_00477980_DrawFpsStats();
+    VIEW_DrawFpsStats();
 // build: symbol ?gnClearScreenCount@* 0x0070F2C0
     if (gnClearScreenCount)
     {

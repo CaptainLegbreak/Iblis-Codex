@@ -249,7 +249,7 @@
    "bytes": 990,
    "definitions": 30,
    "externs": [
-    "extern \"C\" void __cdecl sub_0045FDE0_DrawLoadingScreen(); // 0x0045FDE0",
+    "extern \"C\" void __cdecl UI_DrawLoadingScreen(); // 0x0045FDE0",
     "extern \"C\" void __cdecl UI_DrawFrame(); // 0x00460190",
     "extern \"C\" void __cdecl sub_0044AB70_McpIncomingIgnore(); // 0x0044AB70",
     "extern \"C\" void __cdecl sub_0044ABA0_McpIncoming02(); // 0x0044ABA0",
@@ -354,13 +354,13 @@
     "extern \"C\" void __cdecl SKILLSBAR_SkillCltDoCollide(); // 0x004C9320",
     "extern \"C\" void __cdecl SKILLS_MissileAroundUnit(); // 0x004C9490",
     "extern \"C\" void __cdecl sub_004C97C0(); // 0x004C97C0",
-    "extern \"C\" void __cdecl sub_004E0A30_CltDoClearSeqSpeed(); // 0x004E0A30",
+    "extern \"C\" void __cdecl SKILLS_CltDoClearSeqSpeed(); // 0x004E0A30",
     "extern \"C\" void __cdecl GFXUTIL_CltDoSetAnimFrameFromCalc(); // 0x004E0F40",
     "extern \"C\" void __cdecl MISSILE_SkillDoClearTarget(); // 0x004E1090",
     "extern \"C\" void __cdecl sub_004E1120(); // 0x004E1120",
-    "extern \"C\" void __cdecl sub_004E1620_SkillCltDoMissilePair(); // 0x004E1620",
-    "extern \"C\" void __cdecl sub_004E1770_SpawnSkillMissileRing(); // 0x004E1770",
-    "extern \"C\" void __cdecl sub_004E1A20_SkillCltDoChargedMissile(); // 0x004E1A20",
+    "extern \"C\" void __cdecl SKILLS_CltDoMissilePair(); // 0x004E1620",
+    "extern \"C\" void __cdecl SKILLS_SpawnSkillMissileRing(); // 0x004E1770",
+    "extern \"C\" void __cdecl SKILLS_CltDoChargedMissile(); // 0x004E1A20",
     "extern \"C\" void __cdecl PLRSKILLS_FireAtTarget(); // 0x004E1B10",
     "extern \"C\" void __cdecl SKILLSMON_FireVolley(); // 0x004E1D30",
     "extern \"C\" void __cdecl SKILLSMON_ChargeFrames(); // 0x004E1E50",
@@ -383,14 +383,14 @@
     "extern \"C\" void __cdecl SKILLDESC_CltDoTurnedMissile(); // 0x004EFCF0",
     "extern \"C\" void __cdecl SKILLDESC_CltDoLobMissile(); // 0x004EFDF0",
     "extern \"C\" void __cdecl sub_004F0050(); // 0x004F0050",
-    "extern \"C\" void __cdecl sub_004F03C0_CltMissileRequest(); // 0x004F03C0",
-    "extern \"C\" void __cdecl sub_004F0430_CreateTargetMissile(); // 0x004F0430",
+    "extern \"C\" void __cdecl SKILLSEMON_CltMissileRequest(); // 0x004F03C0",
+    "extern \"C\" void __cdecl SKILLSEMON_CreateTargetMissile(); // 0x004F0430",
     "extern \"C\" void __cdecl SKILLSMON_SetParamTimes(); // 0x004F0710",
     "extern \"C\" void __cdecl sub_004F0830(); // 0x004F0830",
     "extern \"C\" void __cdecl SKILLSMON_TimedMissile(); // 0x004F0B50",
     "extern \"C\" void __cdecl SKILLSMON_RequestAtSkillPos(); // 0x004F0CD0",
     "extern \"C\" void __cdecl SKILLSMON_MoveToSkillPos(); // 0x004F0E30",
-    "extern \"C\" void __cdecl sub_004F0EF0_UpdateRiderPath(); // 0x004F0EF0",
+    "extern \"C\" void __cdecl SKILLSEMON_UpdateRiderPath(); // 0x004F0EF0",
     "extern \"C\" void __cdecl sub_004F0F30(); // 0x004F0F30",
     "extern \"C\" void __cdecl SKILLSMON_MissileFromTarget(); // 0x004F1120",
     "extern \"C\" void __cdecl SKILLDESC_CltDoMissileLine(); // 0x004F11D0",
@@ -419,7 +419,7 @@
     "extern \"C\" void __cdecl SKILLDESC_CltDoParamMissile(); // 0x004F38D0",
     "extern \"C\" void __cdecl SKILLSMON_UseSkillParamsA(); // 0x004F3C80",
     "extern \"C\" void __cdecl SKILLSMON_UseSkillParamsB(); // 0x004F3E50",
-    "extern \"C\" void __cdecl sub_004F4590_DoSkillSound(); // 0x004F4590",
+    "extern \"C\" void __cdecl SKILLS_DoSkillSound(); // 0x004F4590",
     "extern \"C\" void __cdecl SKILLSMON_MissileLine(); // 0x004F4610",
     "extern \"C\" void __cdecl SKILLDESC_CltDoTargetedMissile(); // 0x004F47B0",
     "extern \"C\" void __cdecl SKILLDESC_CltDoMirrorMissiles(); // 0x004F48F0",
@@ -429,9 +429,9 @@
     "extern \"C\" void __cdecl GFXUTIL_CltStartClearCollision(); // 0x004E0BD0",
     "extern \"C\" void __cdecl GFXUTIL_CltStartPathToTarget(); // 0x004E0EB0",
     "extern \"C\" void __cdecl PLRSKILLS_SkillStartMarkTarget(); // 0x004E0FD0",
-    "extern \"C\" void __cdecl sub_004E12D0_SkillClearTargetFlags(); // 0x004E12D0",
-    "extern \"C\" void __cdecl sub_004E1720_SkillSetTargetFlags(); // 0x004E1720",
-    "extern \"C\" void __cdecl sub_004E1740_SkillNeedTarget(); // 0x004E1740",
+    "extern \"C\" void __cdecl SKILLS_ClearTargetFlags(); // 0x004E12D0",
+    "extern \"C\" void __cdecl SKILLS_SetTargetFlags(); // 0x004E1720",
+    "extern \"C\" void __cdecl SKILLS_NeedTarget(); // 0x004E1740",
     "extern \"C\" void __cdecl MISSILE_SkillStartCltCalc(); // 0x004E18F0",
     "extern \"C\" void __cdecl sub_004E2320(); // 0x004E2320",
     "extern \"C\" void __cdecl GFXUTIL_CltDoMissileA(); // 0x004E24D0",
@@ -449,19 +449,19 @@
     "extern \"C\" void __cdecl SKILLS_AuraStateOverlay(); // 0x004F1640",
     "extern \"C\" void __cdecl GFXUTIL_CltDoSetParamFromCalc(); // 0x004F20C0",
     "extern \"C\" void __cdecl SKILLS_StartStateListEntry(); // 0x004F2590",
-    "extern \"C\" void __cdecl sub_004F26D0_ApplyCltCalc(); // 0x004F26D0",
+    "extern \"C\" void __cdecl SKILLSEMON_ApplyCltCalc(); // 0x004F26D0",
     "extern \"C\" void __cdecl GFXUTIL_CltDoMissileC(); // 0x004F34D0",
     "extern \"C\" void __cdecl SKILLDESC_CltStartMissileC(); // 0x004F3810",
     "extern \"C\" void __cdecl SKILLS_SetTargetPosParams(); // 0x004F3870",
     "extern \"C\" void __cdecl SKILLDESC_CltStartSetTargetParams(); // 0x004F39A0",
-    "extern \"C\" void __cdecl sub_004F3EB0_CheckTargetRoom(); // 0x004F3EB0",
+    "extern \"C\" void __cdecl SKILLSMON_CheckTargetRoom(); // 0x004F3EB0",
     "extern \"C\" void __cdecl SKILLSNEC_CheckNecromancerSkill(); // 0x004F3F50",
     "extern \"C\" void __cdecl PLRSKILLS_MissileByOverlay(); // 0x004F4000",
-    "extern \"C\" void __cdecl sub_004F4140_CanThrowCheck(); // 0x004F4140",
-    "extern \"C\" void __cdecl sub_004F4150_ClearSkillParam(); // 0x004F4150",
+    "extern \"C\" void __cdecl SKILLS_CanThrowCheck(); // 0x004F4140",
+    "extern \"C\" void __cdecl SKILLS_ClearSkillParam(); // 0x004F4150",
     "extern \"C\" void __cdecl sub_004F4170(); // 0x004F4170",
     "extern \"C\" void __cdecl sub_004F42E0(); // 0x004F42E0",
-    "extern \"C\" void __cdecl sub_004F4450_InitializeSkillTarget(); // 0x004F4450",
+    "extern \"C\" void __cdecl SKILLS_InitializeSkillTarget(); // 0x004F4450",
     "extern \"C\" void __cdecl SKILLSAMA_CltDoRepeatAttack(); // 0x004F4C20",
     "extern \"C\" void __cdecl SKILLSPAL_StartCharge(); // 0x004C9B40",
     "extern \"C\" void __cdecl SKILLSMON_CreateTargetMissile(); // 0x004E3720",
@@ -479,7 +479,7 @@
     "extern \"C\" void __cdecl SKILLDESC_MissileAtTargetUnit(); // 0x004E3C50",
     "extern \"C\" void __cdecl GFXUTIL_SkillStartPlace(); // 0x004E0A40",
     "extern \"C\" void __cdecl GFXUTIL_SetSkillTargetPos(); // 0x004E0C90",
-    "extern \"C\" void __cdecl sub_004E1320_CastMissileBurst(); // 0x004E1320"
+    "extern \"C\" void __cdecl SKILLS_CastMissileBurst(); // 0x004E1320"
    ],
    "fn_types": {},
    "include": "gen/data/Source/D2Client/SKILLS/Skills.inc",
@@ -819,7 +819,7 @@
     "extern \"C\" void __cdecl TEXT_RegisterPressMsgHandler(); // 0x004A6000",
     "extern \"C\" void __cdecl TEXT_WheelCaptureMsg(); // 0x004A6310",
     "extern \"C\" void __cdecl TEXT_ButtonCaptureMsg(); // 0x004A6350",
-    "extern \"C\" void __cdecl sub_004A63B0_WheelMsgHandler(); // 0x004A63B0"
+    "extern \"C\" void __cdecl TEXT_WheelMsgHandler(); // 0x004A63B0"
    ],
    "fn_types": {},
    "include": "gen/data/Source/D2Client/UI/text.inc",
@@ -3545,7 +3545,7 @@
     "extern \"C\" void __cdecl TEXT_KeyDownMsg(); // 0x004A18C0",
     "extern \"C\" void __cdecl TEXT_WheelCaptureMsg(); // 0x004A6310",
     "extern \"C\" void __cdecl TEXT_ButtonCaptureMsg(); // 0x004A6350",
-    "extern \"C\" void __cdecl sub_004A63B0_WheelMsgHandler(); // 0x004A63B0"
+    "extern \"C\" void __cdecl TEXT_WheelMsgHandler(); // 0x004A63B0"
    ],
    "fn_types": {},
    "include": "gen/data/Source/D2Client/Unknown_004A43E0.inc",
@@ -3583,7 +3583,7 @@
     "extern \"C\" void __cdecl TEXT_RegisterPressMsgHandler(); // 0x004A6000",
     "extern \"C\" void __cdecl TEXT_WheelCaptureMsg(); // 0x004A6310",
     "extern \"C\" void __cdecl TEXT_ButtonCaptureMsg(); // 0x004A6350",
-    "extern \"C\" void __cdecl sub_004A63B0_WheelMsgHandler(); // 0x004A63B0"
+    "extern \"C\" void __cdecl TEXT_WheelMsgHandler(); // 0x004A63B0"
    ],
    "fn_types": {},
    "include": "gen/data/Source/D2Client/Unknown_004A6460.inc",
@@ -15524,7 +15524,7 @@
      4,
      "0x0045FDE0",
      "names.json",
-     "sub_0045FDE0_DrawLoadingScreen",
+     "UI_DrawLoadingScreen",
      0,
      "func"
     ],
@@ -50288,7 +50288,7 @@
      8,
      "0x004A63B0",
      "names.json",
-     "sub_004A63B0_WheelMsgHandler",
+     "TEXT_WheelMsgHandler",
      0,
      "func"
     ]
@@ -55750,7 +55750,7 @@
      64,
      "0x004F4590",
      "source",
-     "sub_004F4590_DoSkillSound",
+     "SKILLS_DoSkillSound",
      0,
      "func"
     ],
@@ -55990,7 +55990,7 @@
      184,
      "0x004E0A30",
      "names.json",
-     "sub_004E0A30_CltDoClearSeqSpeed",
+     "SKILLS_CltDoClearSeqSpeed",
      0,
      "func"
     ],
@@ -56046,7 +56046,7 @@
      212,
      "0x004E1320",
      "names.json",
-     "sub_004E1320_CastMissileBurst",
+     "SKILLS_CastMissileBurst",
      0,
      "func"
     ],
@@ -56054,7 +56054,7 @@
      216,
      "0x004E1620",
      "names.json",
-     "sub_004E1620_SkillCltDoMissilePair",
+     "SKILLS_CltDoMissilePair",
      0,
      "func"
     ],
@@ -56062,7 +56062,7 @@
      220,
      "0x004E1770",
      "source",
-     "sub_004E1770_SpawnSkillMissileRing",
+     "SKILLS_SpawnSkillMissileRing",
      0,
      "func"
     ],
@@ -56070,7 +56070,7 @@
      224,
      "0x004E1A20",
      "names.json",
-     "sub_004E1A20_SkillCltDoChargedMissile",
+     "SKILLS_CltDoChargedMissile",
      0,
      "func"
     ],
@@ -56206,7 +56206,7 @@
      292,
      "0x004F03C0",
      "names.json",
-     "sub_004F03C0_CltMissileRequest",
+     "SKILLSEMON_CltMissileRequest",
      0,
      "func"
     ],
@@ -56214,7 +56214,7 @@
      296,
      "0x004F0430",
      "names.json",
-     "sub_004F0430_CreateTargetMissile",
+     "SKILLSEMON_CreateTargetMissile",
      0,
      "func"
     ],
@@ -56326,7 +56326,7 @@
      352,
      "0x004F0EF0",
      "names.json",
-     "sub_004F0EF0_UpdateRiderPath",
+     "SKILLSEMON_UpdateRiderPath",
      0,
      "func"
     ],
@@ -56657,7 +56657,7 @@
      36,
      "0x004F26D0",
      "names.json",
-     "sub_004F26D0_ApplyCltCalc",
+     "SKILLSEMON_ApplyCltCalc",
      0,
      "func"
     ],
@@ -56673,7 +56673,7 @@
      44,
      "0x004F4140",
      "names.json",
-     "sub_004F4140_CanThrowCheck",
+     "SKILLS_CanThrowCheck",
      0,
      "func"
     ],
@@ -56681,7 +56681,7 @@
      48,
      "0x004F4150",
      "names.json",
-     "sub_004F4150_ClearSkillParam",
+     "SKILLS_ClearSkillParam",
      0,
      "func"
     ],
@@ -56761,7 +56761,7 @@
      88,
      "0x004F3EB0",
      "names.json",
-     "sub_004F3EB0_CheckTargetRoom",
+     "SKILLSMON_CheckTargetRoom",
      0,
      "func"
     ],
@@ -56881,7 +56881,7 @@
      148,
      "0x004E12D0",
      "names.json",
-     "sub_004E12D0_SkillClearTargetFlags",
+     "SKILLS_ClearTargetFlags",
      0,
      "func"
     ],
@@ -56889,7 +56889,7 @@
      152,
      "0x004E1720",
      "names.json",
-     "sub_004E1720_SkillSetTargetFlags",
+     "SKILLS_SetTargetFlags",
      0,
      "func"
     ],
@@ -56897,7 +56897,7 @@
      156,
      "0x004E1740",
      "names.json",
-     "sub_004E1740_SkillNeedTarget",
+     "SKILLS_NeedTarget",
      0,
      "func"
     ],
@@ -57009,7 +57009,7 @@
      212,
      "0x004F4450",
      "source",
-     "sub_004F4450_InitializeSkillTarget",
+     "SKILLS_InitializeSkillTarget",
      0,
      "func"
     ]

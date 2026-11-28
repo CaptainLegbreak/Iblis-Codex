@@ -76,7 +76,8 @@ extern unsigned int gaLightSampleCounts[];                                      
 extern D2LightPairStrc gaLightOffsetsB[][6];                                                         // 0x0072A9E8
 extern D2LightPairStrc gaLightOffsetsA[][6];                                                         // 0x0072ABC8
 
-static D2LightPairStrc* __stdcall sub_004DEDB0_GetLightOffsets(D2TileGfxStrc* pTile, unsigned int* pCount, int bAlternate)
+// build: symbol ?WALL2_GetLightOffsets@* 0x004DEDB0
+static D2LightPairStrc* __stdcall WALL2_GetLightOffsets(D2TileGfxStrc* pTile, unsigned int* pCount, int bAlternate)
 {
     *pCount = gaLightSampleCounts[pTile->nOrientation];
     if (bAlternate)
@@ -137,7 +138,7 @@ void __stdcall DWALL_DrawCellTiles(D2GridCellStrc* pCell, int nPass, D2CellGridV
         if (!(ptTile->dwFlags & 0x408) && nPass != ((ptTile->dwFlags & 0x1C000) != 0))
         {
             unsigned int nCount;
-            const D2LightPairStrc* pPairs = sub_004DEDB0_GetLightOffsets(ptTile->pTile, &nCount, ptTile->dwFadeFlags & 1);
+            const D2LightPairStrc* pPairs = WALL2_GetLightOffsets(ptTile->pTile, &nCount, ptTile->dwFadeFlags & 1);
             unsigned int aLight[8];
             for (unsigned int i = 0; i < nCount; ++i)
             {

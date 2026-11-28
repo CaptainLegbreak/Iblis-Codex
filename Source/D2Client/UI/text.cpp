@@ -1240,7 +1240,8 @@ extern "C" void __cdecl TEXT_FreeWaypointCels(); // 0x0049C650
 
 
 
-static int sub_0049C510_GetWaypointRowAtPoint(int nX, int nY)
+// build: symbol ?TEXT_GetWaypointRowAtPoint@* 0x0049C510
+static int TEXT_GetWaypointRowAtPoint(int nX, int nY)
 {
     for (int i = 0; i < 9; ++i)
     {
@@ -1272,7 +1273,7 @@ void __stdcall TEXT_OnWaypointMouseUp(SMSGHANDLER_PARAMS* pMsg)
                 TEXT_SendWaypointClose();
             }
         }
-        else if (gnWaypointSelected != -1 && gnWaypointSelected == sub_0049C510_GetWaypointRowAtPoint(nX, nY))
+        else if (gnWaypointSelected != -1 && gnWaypointSelected == TEXT_GetWaypointRowAtPoint(nX, nY))
         {
             pMsg->bReturn = 1;
             pMsg->lResult = 0;

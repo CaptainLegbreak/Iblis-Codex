@@ -1158,7 +1158,8 @@ void __fastcall TEXT_HandleQuestEvent(int nArg, D2PacketRecord6Strc* pPacket)
                 if (pPacket->nId == 23)
                 {
                     short nDelay = pPacket->nParam;
-                    sub_0046BFD0_StartTimer(nDelay < 1 ? 1 : nDelay);
+// build: symbol ?VIEW_StartTimer@* 0x0046BFD0
+                    VIEW_StartTimer(nDelay < 1 ? 1 : nDelay);
                     return;
                 }
             }

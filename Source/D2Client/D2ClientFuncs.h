@@ -219,7 +219,7 @@ void __fastcall VIEW_ApplyDenOfEvilRoom(D2ActiveRoomStrc* pRoom); // 0x0046BE60
 void __cdecl VIEW_UpdateTimers(); // 0x0046BEB0
 void __fastcall VIEW_CheckThroneLevel(D2ActiveRoomStrc* pRoom); // 0x0046BF30
 void __cdecl VIEW_ResetLevelEffects(); // 0x0046BF90
-void __fastcall sub_0046BFD0_StartTimer(int nDelay); // 0x0046BFD0
+void __fastcall VIEW_StartTimer(int nDelay); // 0x0046BFD0
 void __cdecl CUNIT_DrawCountdown(); // 0x0046C060
 void __fastcall VIEW_PopulateRoom(D2ActiveRoomStrc* pRoom); // 0x0046C460
 void __fastcall GFX_RemoveAiTargetUnit(D2UnitStrc* pUnit); // 0x0046C700
@@ -525,7 +525,7 @@ int __fastcall ITEM_GetDropSound(D2UnitStrc* pItem); // 0x004C1D60
 void __fastcall ITEM_ClearUninterruptableState(D2UnitStrc* pItem); // 0x004C2180
 void __fastcall ITEM_GetAdjacentPosition(D2UnitStrc* pUnit, int* pX, int* pY); // 0x004C51E0
 int __fastcall ITEM_GetTargetPosition(D2UnitStrc* pUnit, int* pX, int* pY); // 0x004C52E0
-void __fastcall sub_004C53D0_ScaleDownDirection(int* pX, int* pY); // 0x004C53D0
+void __fastcall SKILLS_ScaleDownDirection(int* pX, int* pY); // 0x004C53D0
 int __fastcall SKILLS_CanThrow(D2UnitStrc* pUnit); // 0x004C54F0
 void __fastcall SKILLS_StartUnitEffect(D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nEffect, int nArg4, int nArg5, int nStatValue, int nVelocity); // 0x004C70D0
 void __fastcall SKILLS_RunStateActiveFuncs(D2UnitStrc* pUnit); // 0x004C72F0
@@ -820,7 +820,7 @@ void __fastcall WALL2_FreeViewCells(D2ViewStrc* pView); // 0x004DCF30
 void __fastcall DFLOOR_UpdateFloorView(D2ViewStrc* pView); // 0x004DEA70
 void __fastcall WALL2_UpdateView(void* pArg); // 0x004DED10
 void __cdecl WALL2_UpdateRoomColor(); // 0x004DED20
-void __fastcall sub_004DF480_UpdateAllTileLights(D2TileLightCtxStrc* pCtx); // 0x004DF480
+void __fastcall WALL2_UpdateAllTileLights(D2TileLightCtxStrc* pCtx); // 0x004DF480
 void __cdecl SOUNDINST_StopAllSlots(); // 0x004DF800
 void __cdecl SOUNDINST_ReleaseFinishedSlots(); // 0x004DF890
 int __cdecl SOUNDINST_IsPositionalSoundEnabled(); // 0x004DF940
@@ -833,8 +833,8 @@ int __cdecl SOUNDINST_ToggleSoundMode12(); // 0x004E0140
 int __fastcall SOUNDINST_PickNpcSound(D2UnitStrc* pUnit, int nType); // 0x004E0590
 void __fastcall SOUNDINST_SetNpcSpeechAudio(int nValue); // 0x004E0690
 int __fastcall PLRSKILLS_FireAtTarget(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel); // 0x004E1B10
-void __fastcall sub_004E1C80_CltMissileInitDiabWall(D2UnitStrc* pMissile, int nInitSeed); // 0x004E1C80
-void __fastcall sub_004E3170_SetMissileFrames(D2UnitStrc* pMissile, int nDivisor); // 0x004E3170
+void __fastcall MISSILE_CltInitDiabWall(D2UnitStrc* pMissile, int nInitSeed); // 0x004E1C80
+void __fastcall SKILLS_SetMissileFrames(D2UnitStrc* pMissile, int nDivisor); // 0x004E3170
 void __fastcall sub_004E4020_Nop(D2UnitStrc* pUnit); // 0x004E4020
 float __stdcall GFXUTIL_VectorLength(float fX, float fY); // 0x004E4130
 void __fastcall SKILLDESC_UpdateEnvironSounds(unsigned int dwTick); // 0x004E42E0
@@ -846,7 +846,7 @@ void __fastcall SKILLDESC_RefreshSkills(D2UnitStrc* pUnit); // 0x004EDA20
 int __fastcall SKILLDESC_CallSkillDescFunc(D2UnitStrc* pUnit, int bLeft); // 0x004EDA80
 void __fastcall SKILLDESC_ShowSkillPopup(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel, int nArg, int nX, int nY); // 0x004EEF00
 void __fastcall SKILLDESC_ShowSkillPopupB(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel, int nArg, int nX, int nY); // 0x004EF410
-int __fastcall sub_004F0650_CltSkillMissileFan(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel); // 0x004F0650
+int __fastcall SKILLSEMON_CltMissileFan(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel); // 0x004F0650
 int __fastcall SKILLDESC_IsVineBeastMissile(D2UnitStrc* unit, void* unused); // 0x004F0F10
 int __fastcall SKILLDESC_CreateMissileVolley(D2UnitStrc* pUnit, int nCount, int nArg0, int nArg3, int nArg4, int nMissileArg, int bFirst, int bClearPathFlag); // 0x004F16F0
 int __fastcall SKILLDESC_GetCltMissileId(D2UnitStrc* pUnit, int nSkillId); // 0x004F21B0

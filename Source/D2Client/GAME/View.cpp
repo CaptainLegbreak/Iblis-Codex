@@ -655,7 +655,8 @@ void __fastcall VIEW_PrepareSceneLighting(D2ViewStrc* pView)
 
     if (pView->dwDrawFlags & gdwBitMasks[0])
     {
-        sub_004DF480_UpdateAllTileLights((D2TileLightCtxStrc*)pView);
+// build: symbol ?WALL2_UpdateAllTileLights@* 0x004DF480
+        WALL2_UpdateAllTileLights((D2TileLightCtxStrc*)pView);
     }
 // build: symbol ?WALL2_UpdateView@* 0x004DED10
     WALL2_UpdateView(pView);

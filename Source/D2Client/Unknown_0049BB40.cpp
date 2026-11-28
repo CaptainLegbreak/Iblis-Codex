@@ -196,7 +196,7 @@ static int TEXT_GetActTabAtPoint(int nX, int nY)
 }
 
 // 0x0049C510
-static int sub_0049C510_GetWaypointRowAtPoint(int nX, int nY)
+static int TEXT_GetWaypointRowAtPoint(int nX, int nY)
 {
     for (int i = 0; i < 9; ++i)
     {
@@ -523,7 +523,7 @@ void __stdcall TEXT_OnWaypointMouseUp(SMSGHANDLER_PARAMS* pMsg)
                 TEXT_SendWaypointClose();
             }
         }
-        else if (gnWaypointSelected != -1 && gnWaypointSelected == sub_0049C510_GetWaypointRowAtPoint(nX, nY))
+        else if (gnWaypointSelected != -1 && gnWaypointSelected == TEXT_GetWaypointRowAtPoint(nX, nY))
         {
             pMsg->bReturn = 1;
             pMsg->lResult = 0;
@@ -595,7 +595,7 @@ void __stdcall TEXT_WaypointMouseDown(SMSGHANDLER_PARAMS* pMsg)
     }
     else
     {
-        gnWaypointSelected = sub_0049C510_GetWaypointRowAtPoint(nX, nY);
+        gnWaypointSelected = TEXT_GetWaypointRowAtPoint(nX, nY);
         if (gnWaypointSelected != -1)
             sub_004B9A00(4, 0, 0, 0, 0);
     }

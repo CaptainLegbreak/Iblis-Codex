@@ -41,7 +41,7 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(); // 0x00
 void __fastcall SCMD_ReadGridCell(int nX, int nY, unsigned char* pValue0, unsigned char* pValue1, unsigned char* pValue2, unsigned char* pValue3); // 0x00475AA0
 
 // 0x004DEDB0
-static D2LightOffsetsStrc* __stdcall sub_004DEDB0_GetLightOffsets(D2TileLibraryEntryStrc* pTile, unsigned int* pCount, int bAlternate)
+static D2LightOffsetsStrc* __stdcall WALL2_GetLightOffsets(D2TileLibraryEntryStrc* pTile, unsigned int* pCount, int bAlternate)
 {
 // build: symbol ?gaLightSampleCounts@* 0x006DB9D8
     *pCount = gaLightSampleCounts[pTile->nLightDirection];
@@ -51,7 +51,7 @@ static D2LightOffsetsStrc* __stdcall sub_004DEDB0_GetLightOffsets(D2TileLibraryE
 }
 
 // 0x004DEDF0
-static void __stdcall sub_004DEDF0_UpdateTileLights(D2TileLightEntryStrc* pEntry, D2TileLightCtxStrc* pCtx)
+static void __stdcall WALL2_UpdateTileLights(D2TileLightEntryStrc* pEntry, D2TileLightCtxStrc* pCtx)
 {
     if (!pEntry->pList)
         return;
@@ -76,7 +76,7 @@ static void __stdcall sub_004DEDF0_UpdateTileLights(D2TileLightEntryStrc* pEntry
             continue;
 
         unsigned int nCount;
-        D2LightOffsetsStrc* pOffsets = sub_004DEDB0_GetLightOffsets(pTileData->pTile, &nCount, pTileData->dwPopFlags & 1);
+        D2LightOffsetsStrc* pOffsets = WALL2_GetLightOffsets(pTileData->pTile, &nCount, pTileData->dwPopFlags & 1);
         D2GfxLightStrc tLight;
         for (unsigned int i = 0; i < nCount; ++i)
         {
@@ -115,13 +115,13 @@ static void __stdcall sub_004DEDF0_UpdateTileLights(D2TileLightEntryStrc* pEntry
 }
 
 // 0x004DF480
-void __fastcall sub_004DF480_UpdateAllTileLights(D2TileLightCtxStrc* pCtx)
+void __fastcall WALL2_UpdateAllTileLights(D2TileLightCtxStrc* pCtx)
 {
     int nCount = pCtx->nSize * pCtx->nSize;
     D2TileLightEntryStrc* pEntry = pCtx->pEntries;
     while (nCount--)
     {
-        sub_004DEDF0_UpdateTileLights(pEntry, pCtx);
+        WALL2_UpdateTileLights(pEntry, pCtx);
         ++pEntry;
     }
 }

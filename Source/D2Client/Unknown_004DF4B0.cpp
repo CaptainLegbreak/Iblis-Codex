@@ -95,7 +95,7 @@ D2UnitStrc* __fastcall MISSILE_CreateClientMissile(D2MissileStrc* pMissileParams
 
 int __fastcall ITEM_GetTargetPosition(D2UnitStrc* pUnit, int* pX, int* pY); // 0x004C52E0
 
-void __fastcall sub_004E1970_SetInfernoFrames(D2SkillsTxt* pSkillsTxtRecord, D2UnitStrc* pUnit); // 0x004E1970
+void __fastcall SKILLS_SetInfernoFrames(D2SkillsTxt* pSkillsTxtRecord, D2UnitStrc* pUnit); // 0x004E1970
 
 extern const int gaMissileVelocityPair[]; // 0x006DBAA0
 
@@ -189,7 +189,7 @@ static inline D2MissilesTxt* DATATBLS_GetMissilesTxtRecord_Inline(int nMissileId
 }
 
 // 0x004E3170
-void __fastcall sub_004E3170_SetMissileFrames(D2UnitStrc* pMissile, int nDivisor)
+void __fastcall SKILLS_SetMissileFrames(D2UnitStrc* pMissile, int nDivisor)
 {
     if (pMissile && pMissile->dwUnitType == UNIT_MISSILE && nDivisor)
     {
@@ -232,7 +232,7 @@ void __fastcall sub_004E06A0_FreeModules(D2ClientModuleListStrc* pList)
 }
 
 // 0x004E0A30
-int __fastcall sub_004E0A30_CltDoClearSeqSpeed(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
+int __fastcall SKILLS_CltDoClearSeqSpeed(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
 {
     pUnit->dwSeqSpeed = 0;
     return 1;
@@ -325,7 +325,7 @@ static int __stdcall sub_004E1400_SetMissileFrames(D2UnitStrc* pUnit, int nSkill
 }
 
 // 0x004E14D0
-static D2UnitStrc* __stdcall sub_004E14D0_CreateSkillMissile(const int* pVelocityTable, int nTargetX, int nTargetY, int nSkillId, int nSkillLevel, D2UnitStrc* pUnit, int nMissileId)
+static D2UnitStrc* __stdcall SKILLS_CltCreateSkillMissile(const int* pVelocityTable, int nTargetX, int nTargetY, int nSkillId, int nSkillLevel, D2UnitStrc* pUnit, int nMissileId)
 {
     D2MissileStrc tMissile;
     memset(&tMissile, 0, sizeof(tMissile));
@@ -362,7 +362,7 @@ static D2UnitStrc* __stdcall sub_004E14D0_CreateSkillMissile(const int* pVelocit
 }
 
 // 0x004E1620
-int __fastcall sub_004E1620_SkillCltDoMissilePair(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
+int __fastcall SKILLS_CltDoMissilePair(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
 {
     D2SkillsTxt* pSkillsTxt = SKILLS_GetSkillsTxtRecord(nSkillId);
     if (!pSkillsTxt)
@@ -393,14 +393,14 @@ int __fastcall sub_004E1620_SkillCltDoMissilePair(D2UnitStrc* pUnit, int nSkillI
             nMissile = nMissileB;
         }
 
-        sub_004E14D0_CreateSkillMissile(gaMissileVelocityPair, nX, nY, nSkillId, nSkillLevel, pUnit, nMissile);
+        SKILLS_CltCreateSkillMissile(gaMissileVelocityPair, nX, nY, nSkillId, nSkillLevel, pUnit, nMissile);
     }
 
     return 1;
 }
 
 // 0x004E1A20
-int __fastcall sub_004E1A20_SkillCltDoChargedMissile(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
+int __fastcall SKILLS_CltDoChargedMissile(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
 {
     D2SkillsTxt* pSkillsTxt = SKILLS_GetSkillsTxtRecord(nSkillId);
     if (!pSkillsTxt)
@@ -437,8 +437,8 @@ int __fastcall sub_004E1A20_SkillCltDoChargedMissile(D2UnitStrc* pUnit, int nSki
     }
 
     D2Common_10216(pUnit->pDynamicPath, nX, nY, 0);
-    sub_004E14D0_CreateSkillMissile(gaMissileVelocityCharged, nX, nY, nSkillId, nSkillLevel, pUnit, nMissile);
-    sub_004E1970_SetInfernoFrames(pSkillsTxt, pUnit);
+    SKILLS_CltCreateSkillMissile(gaMissileVelocityCharged, nX, nY, nSkillId, nSkillLevel, pUnit, nMissile);
+    SKILLS_SetInfernoFrames(pSkillsTxt, pUnit);
     return 1;
 }
 
@@ -469,7 +469,7 @@ static inline D2SkillsTxt* GetSkillsRecord(int nSkillId)
 }
 
 // 0x004E1770
-int __fastcall sub_004E1770_SpawnSkillMissileRing(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
+int __fastcall SKILLS_SpawnSkillMissileRing(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
 {
     D2MissileStrc missileParams;
     D2SkillsTxt* pSkillsTxt = GetSkillsRecord(nSkillId);
@@ -519,7 +519,7 @@ int __fastcall sub_004E1770_SpawnSkillMissileRing(D2UnitStrc* pUnit, int nSkillI
 }
 
 // 0x004E1970
-void __fastcall sub_004E1970_SetInfernoFrames(D2SkillsTxt* pSkillsTxtRecord, D2UnitStrc* pUnit)
+void __fastcall SKILLS_SetInfernoFrames(D2SkillsTxt* pSkillsTxtRecord, D2UnitStrc* pUnit)
 {
     const int nType = pUnit ? pUnit->dwUnitType : UNIT_INVALID;
     if (nType == UNIT_MONSTER)
