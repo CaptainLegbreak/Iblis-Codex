@@ -2485,11 +2485,6 @@
      "name": "?AUTOMAP_DrawAutomapUnits@@YAXXZ"
     },
     {
-     "va": "0x0045D3E0",
-     "length": 197,
-     "name": "AUTOMAP_RefreshItemStats"
-    },
-    {
      "va": "0x0045FA40",
      "length": 243,
      "name": "AUTOMAP_ProcessUnitPacketBuffer"
@@ -2508,16 +2503,6 @@
      "va": "0x00462EE0",
      "length": 118,
      "name": "AUTOMAP_GetItemComponent"
-    },
-    {
-     "va": "0x0046EFD0",
-     "length": 34,
-     "name": "?AUTOMAP_DrawFramedBox@@YIXHHHHHH@Z"
-    },
-    {
-     "va": "0x0046F0C0",
-     "length": 170,
-     "name": "?AUTOMAP_RemoveUnitOverlay@@YIXPAUD2UnitStrc@@HH@Z"
     },
     {
      "va": "0x004C5420",
@@ -15373,6 +15358,11 @@
      "length": 39
     },
     {
+     "va": "0x0045D3E0",
+     "length": 197,
+     "name": "AUTOMAP_RefreshItemStats"
+    },
+    {
      "va": "0x0045D4B0",
      "length": 129,
      "name": "?SCMD_HandleStatChange@@YGXHHPAUD2UnitStrc@@@Z"
@@ -15856,21 +15846,6 @@
      "va": "0x00462F60",
      "length": 375,
      "name": "SCMD_DropUnitItems"
-    },
-    {
-     "va": "0x004689D0",
-     "length": 95,
-     "name": "SCMD_ShowHelpOnce"
-    },
-    {
-     "va": "0x0046E150",
-     "length": 91,
-     "name": "SCMD_SetGfxNodeValue"
-    },
-    {
-     "va": "0x00474390",
-     "length": 57,
-     "name": "SCMD_SetLightColorBytes"
     }
    ]
   },
@@ -16548,6 +16523,11 @@
      "name": "?GFX_HasOverlay@@YIHPAUD2UnitStrc@@H@Z"
     },
     {
+     "va": "0x0046E150",
+     "length": 91,
+     "name": "SCMD_SetGfxNodeValue"
+    },
+    {
      "va": "0x0046E1B0",
      "length": 335,
      "name": "GFX_DrawProgressiveStateOverlays"
@@ -16618,6 +16598,11 @@
      "name": "?GFX_DrawItemCel@@YIHPAUD2UnitStrc@@HH@Z"
     },
     {
+     "va": "0x0046EFD0",
+     "length": 34,
+     "name": "?AUTOMAP_DrawFramedBox@@YIXHHHHHH@Z"
+    },
+    {
      "va": "0x0046F000",
      "length": 25,
      "name": "?GFX_ResetGfx@@YIXPAUD2UnitStrc@@@Z"
@@ -16641,6 +16626,11 @@
      "va": "0x0046F090",
      "length": 38,
      "name": "?GFX_IsNotMonsterOrNoFlag2@@YAHPAUD2UnitStrc@@@Z"
+    },
+    {
+     "va": "0x0046F0C0",
+     "length": 170,
+     "name": "?AUTOMAP_RemoveUnitOverlay@@YIXPAUD2UnitStrc@@HH@Z"
     },
     {
      "va": "0x0046F170",
@@ -17909,6 +17899,11 @@
      "va": "0x004689B0",
      "length": 22,
      "name": "?CMDTBL_SetUIVar5@@YAXXZ"
+    },
+    {
+     "va": "0x004689D0",
+     "length": 95,
+     "name": "SCMD_ShowHelpOnce"
     },
     {
      "va": "0x00468A30",
@@ -19437,6 +19432,11 @@
      "va": "0x00474380",
      "length": 6,
      "name": "sub_00474380_Return32"
+    },
+    {
+     "va": "0x00474390",
+     "length": 57,
+     "name": "SCMD_SetLightColorBytes"
     },
     {
      "va": "0x004743D0",

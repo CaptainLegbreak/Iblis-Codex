@@ -1893,6 +1893,22 @@ int __fastcall GFX_HasOverlay(D2UnitStrc* pUnit, int nOverlay)
     return 0;
 }
 
+// 0x0046E150
+void __fastcall SCMD_SetGfxNodeValue(D2UnitStrc* pUnit, int nId, int nValue)
+{
+    D2UnitGfxDataStrc* pGfxData = CUNIT_GetGfxData(pUnit);
+    D2_ASSERT(pGfxData, 510);
+
+    for (D2UnitOverlayStrc* pNode = pGfxData->pOverlays; pNode; pNode = pNode->pNext)
+    {
+        if (pNode->nOverlay == nId)
+        {
+            D2_ASSERT(pNode->nType == 1, 517);
+            pNode->nCurrent = nValue;
+        }
+    }
+}
+
 // 0x0046E1B0
 void __fastcall GFX_DrawProgressiveStateOverlays(D2UnitStrc* pUnit, int nOverlay, int nX, int nY)
 {
@@ -2310,6 +2326,12 @@ int __fastcall GFX_DrawItemCel(D2UnitStrc* pItem, int nX, int nY)
     return 1;
 }
 
+// 0x0046EFD0
+void __fastcall AUTOMAP_DrawFramedBox(int nX, int nY, int nWidth, int nHeight, int nArg5, int nArg6)
+{
+    D2GFX_DrawBox(nX, nY, nX + nWidth, nY + nHeight, nArg5, nArg6);
+}
+
 // 0x0046F000
 void __fastcall GFX_ResetGfx(D2UnitStrc* pUnit)
 {
@@ -2359,6 +2381,47 @@ static int GFX_IsNotMonsterOrNoFlag2(D2UnitStrc* pUnit)
 
     const int nClassId = pUnit->dwClassId;
     return !MONSTERREGION_CheckMonStats2Flag(nClassId, 2);
+}
+
+inline D2OverlayTxt* DATATBLS_GetOverlayTxtRecordInline(int nOverlay)
+{
+    if (nOverlay >= 0 && nOverlay < sgptDataTables->nOverlayTxtRecordCount)
+    {
+        return &sgptDataTables->pOverlayTxt[nOverlay];
+    }
+    return 0;
+}
+
+// 0x0046F0C0
+void __fastcall AUTOMAP_RemoveUnitOverlay(D2UnitStrc* pUnit, int nArg, int nValue)
+{
+    if (!pUnit)
+    {
+        return;
+    }
+    D2UnitGfxDataStrc* pGfxData = CUNIT_GetGfxData(pUnit);
+    if (!pGfxData)
+    {
+        return;
+    }
+    D2_ASSERT(DATATBLS_GetOverlayTxtRecordInline(nValue), 0xCA9);
+    D2UnitOverlayStrc* pOverlay = pGfxData->pOverlays;
+    while (pOverlay)
+    {
+        D2UnitOverlayStrc* pNext = pOverlay->pNext;
+        if (pOverlay->nOverlay == nValue)
+        {
+            GFX_RemoveStateOverlay(pUnit, pOverlay);
+            return;
+        }
+        const int nType = pOverlay->nType;
+        if ((nType == 4 || nType == 9) && (pOverlay->nCurrent == nValue || pOverlay->nNextOverlay == nValue))
+        {
+            GFX_RemoveStateOverlay(pUnit, pOverlay);
+            return;
+        }
+        pOverlay = pNext;
+    }
 }
 
 // 0x0046F170
