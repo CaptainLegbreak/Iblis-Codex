@@ -58241,7 +58241,7 @@
     {
      "va": "0x005D1D70",
      "length": 152,
-     "name": "?SKILLS_ApplyAuraStateToTarget@@YGXPAUUnit@@0HH@Z"
+     "name": "?SKILLS_ApplyAuraStateToTarget@@YGXPAUD2UnitStrc@@0HH@Z"
     },
     {
      "va": "0x005D1E10",

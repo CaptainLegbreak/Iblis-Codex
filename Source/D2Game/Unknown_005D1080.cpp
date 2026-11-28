@@ -195,7 +195,7 @@ int __fastcall SUNIT_TeleportUnit(D2GameStrc* pGame, D2UnitStrc* pUnit, D2Active
 
 
 
-int __fastcall SUNIT_TeleportUnit(Game*,D2UnitStrc*,D2ActiveRoomStrc*,int,int,int,int); // 0x00554EA0
+int __fastcall SUNIT_TeleportUnit(D2GameStrc*,D2UnitStrc*,D2ActiveRoomStrc*,int,int,int,int); // 0x00554EA0
 
 enum { UNIT_FLAGS = 0xE };
 
@@ -205,57 +205,11 @@ struct Monster;
 
 
 
-struct Game
-{
-    unsigned char pad[28];
-    void* pool;
-};
+unsigned int __fastcall SEED_RollLimitedRandomNumber(D2SeedStrc* pSeed, int nMax); // 0x0045C390
 
-struct Seed
-{
-    unsigned int low;
-    unsigned int high;
-};
+void __fastcall D2GAME_BOSSES_AssignUMod(D2GameStrc* pGame, D2UnitStrc* pUnit, int nUMod, int bUnique); // 0x005A4850
 
-struct Unit
-{
-    int type;
-    int classId;
-    unsigned int unknown08;
-    int id;
-    int mode;
-    Monster* monster;
-    unsigned int unknown18;
-    void* pool;
-    Seed seed;
-};
-
-struct AuraRequest
-{
-    Unit* owner;
-    Unit* target;
-    int skill;
-    int level;
-    int duration;
-    int stat;
-    int amount;
-    int state;
-    void* callback;
-};
-
-struct ModeRequest
-{
-    int mode;
-    Unit* target;
-    unsigned int field08;
-    unsigned int field0C;
-    unsigned int field10;
-    unsigned int f_14;
-    unsigned int f_18;
-    unsigned int field1C;
-};
-
-extern "C" int __stdcall sub_00646CA0_Evaluate(Unit*, unsigned int, int, int); // 0x00646CA0
+void __stdcall D2COMMON_10475_PostStatToStatList(D2UnitStrc* pUnit, D2StatListStrc* pStatList, int bResetFlag); // 0x00626E10
 
 struct D2PlayerDataStrc;
 
@@ -856,142 +810,136 @@ int __fastcall SKILLS_SrvDo130_VineAttack(D2GameStrc* pGame, D2UnitStrc* pUnit, 
     return 1;
 }
 
-static inline SkillRecord* GetSkillRecord(int skill)
+static inline D2SkillsTxt* GetSkillRecord(int nSkillId)
 {
-    if (skill < 0)
+    if (nSkillId < 0)
         return 0;
-    if (skill >= gVar_00744304->skillCount)
+    if (nSkillId >= sgptDataTables->nSkillsTxtRecordCount)
         return 0;
-    return &gVar_00744304->skills[skill];
+    return &sgptDataTables->pSkillsTxt[nSkillId];
 }
 
-static inline int GetUnitType(Unit* unit)
+static inline int GetUnitType(D2UnitStrc* pUnit)
 {
-    return unit ? unit->type : 6;
+    return pUnit ? pUnit->dwUnitType : 6;
 }
 
-static inline AiState* GetAiState(Unit* unit)
+static inline int SkillChanceSucceeds(D2UnitStrc* pOwner, D2SkillsTxt* pSkillsTxtRecord, int nSkillId, int nSkillLevel)
 {
-    if (GetUnitType(unit) == 1 && unit->monster)
-        return unit->monster->ai;
-    return 0;
-}
-
-static inline int SkillChanceSucceeds(Unit* owner, SkillRecord* record, int skill, int level)
-{
-    int chance = sub_00646CA0_Evaluate(owner, record->chance, skill, level);
-    return sub_0045C390_Roll(&owner->seed, 100) < chance;
+    const int nChance = SKILLS_EvaluateSkillFormula(pOwner, pSkillsTxtRecord->dwCalc[0], nSkillId, nSkillLevel);
+    const int nRoll = SEED_RollLimitedRandomNumber(&pOwner->pSeed, 100);
+    return nRoll < nChance;
 }
 
 // 0x005D1D70
-static void __stdcall SKILLS_ApplyAuraStateToTarget(Unit* owner, Unit* target, int level, int skill)
+static void __stdcall SKILLS_ApplyAuraStateToTarget(D2UnitStrc* pOwner, D2UnitStrc* pTarget, int nSkillLevel, int nSkillId)
 {
-    SkillRecord* record = GetSkillRecord(skill);
-    if (!record)
+    D2SkillsTxt* pSkillsTxtRecord = GetSkillRecord(nSkillId);
+    if (!pSkillsTxtRecord)
         return;
-    AuraRequest request;
-    memset(&request, 0, sizeof(request));
-    request.owner = owner;
-    request.target = target;
-    request.skill = skill;
-    request.level = level;
-    request.duration = sub_00646CA0_Evaluate(owner, record->calc, skill, level);
-    request.stat = -1;
-    request.state = record->state;
-    D2StatListStrc* list = SKILLS_ApplyStateEffect(&request);
-    if (list)
-        SKILLS_ApplyAuraStatsToStatList(owner, list, record, skill, level);
+    D2CurseStrc curse;
+    memset(&curse, 0, sizeof(curse));
+    curse.pUnit = pOwner;
+    curse.pTarget = pTarget;
+    curse.nSkill = nSkillId;
+    curse.nSkillLevel = nSkillLevel;
+    curse.nDuration = SKILLS_EvaluateSkillFormula(pOwner, pSkillsTxtRecord->dwAuraLenCalc, nSkillId, nSkillLevel);
+    curse.nStat = -1;
+    curse.nState = pSkillsTxtRecord->wAuraTargetState;
+    D2StatListStrc* pStatList = SKILLS_ApplyStateEffect(&curse);
+    if (pStatList)
+        SKILLS_ApplyAuraStatsToStatList(pOwner, pStatList, pSkillsTxtRecord, nSkillId, nSkillLevel);
 }
 
 // 0x005D1E10
-static void __stdcall SKILLS_ApplyShapeshift(Unit* owner, int level, int skill, Game* game, Unit* target)
+static void __stdcall SKILLS_ApplyShapeshift(D2UnitStrc* pOwner, int nSkillLevel, int nSkillId, D2GameStrc* pGame, D2UnitStrc* pTarget)
 {
-    SkillRecord* record = 0;
-    if (skill >= 0 && skill < gVar_00744304->skillCount)
-        record = &gVar_00744304->skills[skill];
-    if (!record)
+    D2SkillsTxt* pSkillsTxtRecord = 0;
+    if (nSkillId >= 0 && nSkillId < sgptDataTables->nSkillsTxtRecordCount)
+        pSkillsTxtRecord = &sgptDataTables->pSkillsTxt[nSkillId];
+    if (!pSkillsTxtRecord)
         return;
 
-    int selected = D2GAME_GetSummonIdFromSkill(owner, 0, skill, level, &level, 0, 0);
-    if (selected < 0)
+    int nSelected = D2GAME_GetSummonIdFromSkill(pOwner, 0, nSkillId, nSkillLevel, &nSkillLevel, 0, 0);
+    if (nSelected < 0)
         return;
-    if (GetUnitType(target) != 1)
+    if (GetUnitType(pTarget) != UNIT_MONSTER)
         return;
 
-    int variant;
-    DATATBLS_GetMonsterChainInfo(!target ? -1 : target->classId, 0, &variant);
+    int nChainId;
+    DATATBLS_GetMonsterChainInfo(!pTarget ? -1 : pTarget->dwClassId, 0, &nChainId);
 // build: symbol ?SKILLS_GetMonsterClassFromChain@* 0x0054DA60
-    int resolved = SKILLS_GetMonsterClassFromChain(selected, variant);
+    int nResolved = SKILLS_GetMonsterClassFromChain(nSelected, nChainId);
 // build: symbol ?MONSTER_Reinitialize@* 0x00574370
-    MONSTER_Reinitialize(game, target, resolved, level);
+    MONSTER_Reinitialize(pGame, pTarget, nResolved, nSkillLevel);
 
-    AiState* ai;
-    if (target->type == 1 && target->monster)
-        ai = target->monster->ai;
+    D2AiControlStrc* pAiControl;
+    if (pTarget->dwUnitType == UNIT_MONSTER && pTarget->pMonsterData)
+        pAiControl = pTarget->pMonsterData->pAiControl;
     else
-        ai = 0;
-    AITHINK_ExecuteAiFn(game, target, ai, 15);
+        pAiControl = 0;
+    AITHINK_ExecuteAiFn(pGame, pTarget, pAiControl, 15);
 
-    ModeRequest mode;
-    MONSTERMODE_GetModeChangeInfo(target, level, &mode);
-    D2GAME_ModeChange(game, &mode, 1);
-    STATES_ToggleState(target, 142, 1);
+    D2ModeChangeStrc modeChange;
+    MONSTERMODE_GetModeChangeInfo(pTarget, nSkillLevel, &modeChange);
+    D2GAME_ModeChange(pGame, &modeChange, 1);
+    STATES_ToggleState(pTarget, STATE_CHANGECLASS, 1);
 
-    int ownerType;
-    unsigned int ownerId;
-    if (owner == 0)
+    int nOwnerType;
+    unsigned int nOwnerId;
+    if (pOwner == 0)
     {
-        ownerId = -1;
-        ownerType = 6;
+        nOwnerId = -1;
+        nOwnerType = 6;
     }
     else
     {
-        ownerId = owner->id;
-        ownerType = owner->type;
+        nOwnerId = pOwner->dwUnitId;
+        nOwnerType = pOwner->dwUnitType;
     }
-    D2StatListStrc* list = sub_006251F0_Allocate(game->pool, 0, 0, ownerType, ownerId);
-    if (list)
+    D2StatListStrc* pStatList = STATLIST_AllocStatList(pGame->pMemoryPool, 0, 0, nOwnerType, nOwnerId);
+    if (pStatList)
     {
-        D2COMMON_10475_PostStatToStatList(target, list, 1);
-        sub_006252D0_State(list, 142);
-        sub_00627150_Stat(list, 355, resolved, 0);
+        D2COMMON_10475_PostStatToStatList(pTarget, pStatList, 1);
+        STATLIST_SetState(pStatList, STATE_CHANGECLASS);
+        STATLIST_SetStatIfListIsValid(pStatList, STAT_SHORTPARAM1, nResolved, 0);
     }
 
-    if (record->effect > 0 && record->effect < 43)
+    if (pSkillsTxtRecord->wSumUMod > 0 && pSkillsTxtRecord->wSumUMod < 43)
 // build: symbol ?D2GAME_BOSSES_AssignUMod@* 0x005A4850
-        D2GAME_BOSSES_AssignUMod(game, target, record->effect, 0);
+        D2GAME_BOSSES_AssignUMod(pGame, pTarget, pSkillsTxtRecord->wSumUMod, 0);
 }
 
 // 0x005D1F70
-extern "C" int __fastcall SKILLS_SrvDo131_OverseerWhip(Game* game, Unit* owner, int skill, int level)
+int __fastcall SKILLS_SrvDo131_OverseerWhip(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
 {
-    SkillRecord* record = GetSkillRecord(skill);
-    if (!record)
+    D2SkillsTxt* pSkillsTxtRecord = GetSkillRecord(nSkillId);
+    if (!pSkillsTxtRecord)
         return 0;
-    if (record->state < 0)
+    if (pSkillsTxtRecord->wAuraTargetState < 0)
         return 0;
-    if (record->state >= gVar_00744304->stateCount)
+    if (pSkillsTxtRecord->wAuraTargetState >= sgptDataTables->nStatesTxtRecordCount)
         return 0;
-    Unit* target = SUNIT_GetTargetUnit(game, owner);
-    if (target && !SUNIT_IsDead(target))
+    D2UnitStrc* pTarget = SUNIT_GetTargetUnit(pGame, pUnit);
+    if (pTarget && !SUNIT_IsDead(pTarget))
     {
-        const int type = GetUnitType(target);
+        const int nType = GetUnitType(pTarget);
         int bSkip = 1;
-        if (type == 1 && CUNIT_ValidateMonsterId(CUNIT_GetMonsterBaseId(target)) == 453)
+        if (nType == UNIT_MONSTER && CUNIT_ValidateMonsterId(CUNIT_GetMonsterBaseId(pTarget)) == MONSTER_MINION1)
         {
-            bSkip = SkillChanceSucceeds(owner, record, skill, level);
+            bSkip = SkillChanceSucceeds(pUnit, pSkillsTxtRecord, nSkillId, nSkillLevel);
         }
         if (bSkip)
         {
-            SKILLS_ApplyAuraStateToTarget(owner, target, level, skill);
+            SKILLS_ApplyAuraStateToTarget(pUnit, pTarget, nSkillLevel, nSkillId);
         }
-        else if (STATES_CheckState(target, record->state))
+        else if (STATES_CheckState(pTarget, pSkillsTxtRecord->wAuraTargetState))
         {
-            SKILLS_ApplyAuraStateToTarget(owner, target, level, skill);
+            SKILLS_ApplyAuraStateToTarget(pUnit, pTarget, nSkillLevel, nSkillId);
         }
         else
         {
-            SKILLS_ApplyShapeshift(owner, level, skill, game, target);
+            SKILLS_ApplyShapeshift(pUnit, nSkillLevel, nSkillId, pGame, pTarget);
         }
         return 1;
     }
