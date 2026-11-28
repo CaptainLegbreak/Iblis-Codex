@@ -28,6 +28,7 @@ Scope (COORDINATOR.md, LANES 2-5 RESTART): private struct definitions in D2Game 
   - Method-bearing copies (D2ClientStrc in PartyScreen*.cpp, D2BitBufferStrc in SCmd_0053E2C0.cpp, D2StormListArrayStrc in Game.cpp): the shared struct would need the method, one name more in every includer.
   - D2QuestInfoStrc (objrgn.cpp, MonsterRegion.cpp, QUESTS.CPP, identical): embeds D2SeedStrc, so it can't go in D2Game.h (several includers have no D2Structs.h); D2GameStrc.h or D2QuestData.h would need a 64-name block of their own.
   - Piece files with self-contained copies (Unknown_00573470.cpp, Unknown_0059F440.cpp, Unknown_005FD470.cpp, Unknown_00555C90.cpp, ItemTbls_0063*.cpp): left until they join their objects.
+  - MONSTER/Monster.cpp's MONSTER_CheckSummonerFlag / MONSTER_ToggleSummonerFlag (0x573540, 0x573570): exported with private Unit/Data views of a +0x5C field D2MonsterDataStrc doesn't have yet (lane 1's record; Monster.cpp is lane 6's for joins today). SUnit.cpp's sub_00554100 is SUNIT_GetInteractInfo over a private Obj00554100 view; left to lane 7's rename.
   - Small offset views whose owning record I couldn't name (MonsterMode.cpp's D2Field14Strc/D2UnkFieldsStrc, Objects.cpp's D2WarpDelayStrc, ObjMode.cpp's D2ContextDataStrc, Debug.cpp's D2Game5347F0Strc, SUnit.cpp's D2W11RoomTile* pair, Unknown_005EFB80.cpp's D2Record5F6E20Strc).
 
 ### Status
