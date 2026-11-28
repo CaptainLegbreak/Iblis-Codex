@@ -1262,13 +1262,13 @@ extern D2HotkeyCommandStrc gaHotkeyCommands[]; // 0x00712698
 
 extern D2HotkeyStrc gtHotkeys_007A6F90[NUM_HOTKEYS]; // 0x007A6F90
 
-extern HOTKEYCOMMANDFN gpfnBoundCommand_007A7404; // 0x007A7404
+extern HOTKEYCOMMANDFN gpfnWheelUp; // 0x007A7404
 
-extern HOTKEYCOMMANDFN gpfnBoundCommand_007A7408; // 0x007A7408
+extern HOTKEYCOMMANDFN gpfnWheelDown; // 0x007A7408
 
 extern HOTKEYCOMMANDFN gpfnMButtonDownCommand; // 0x007A6B10
 
-extern HOTKEYCOMMANDFN gpfnBoundCommand_007A740C; // 0x007A740C
+extern HOTKEYCOMMANDFN gpfnMButtonUpCommand; // 0x007A740C
 
 extern HOTKEYCOMMANDFN gpfnXButton1DownCommand; // 0x007A7414
 
@@ -2075,10 +2075,10 @@ int __cdecl SCMD_CompareSortEntries(const void* pA, const void* pB)
 // 0x004694A0
 void __cdecl CMDTBL_BindMouseHotkeys()
 {
-    gpfnBoundCommand_007A7404 = 0;
-    gpfnBoundCommand_007A7408 = 0;
+    gpfnWheelUp = 0;
+    gpfnWheelDown = 0;
     gpfnMButtonDownCommand = 0;
-    gpfnBoundCommand_007A740C = 0;
+    gpfnMButtonUpCommand = 0;
     gpfnXButton1DownCommand = 0;
     gpfnXButton1UpCommand = 0;
     gpfnXButton2DownCommand = 0;
@@ -2093,7 +2093,7 @@ void __cdecl CMDTBL_BindMouseHotkeys()
                 if (HOTKEY_CheckWheelKey(gtHotkeys_007A6F90[i].nCommand, gtHotkeys_007A6F90[i].nKey))
                 {
                     gpfnMButtonDownCommand = gaHotkeyCommands[gtHotkeys_007A6F90[i].nCommand].pfnCommand;
-                    gpfnBoundCommand_007A740C = gaHotkeyCommands[gtHotkeys_007A6F90[i].nCommand].pfnUnk0x04;
+                    gpfnMButtonUpCommand = gaHotkeyCommands[gtHotkeys_007A6F90[i].nCommand].pfnUnk0x04;
                     break;
                 }
                 gtHotkeys_007A6F90[i].nKey = 0xFFFF;
@@ -2119,7 +2119,7 @@ void __cdecl CMDTBL_BindMouseHotkeys()
             case KEY_WHEEL_UP:
                 if (HOTKEY_CheckWheelKey(gtHotkeys_007A6F90[i].nCommand, gtHotkeys_007A6F90[i].nKey))
                 {
-                    gpfnBoundCommand_007A7404 = gaHotkeyCommands[gtHotkeys_007A6F90[i].nCommand].pfnCommand;
+                    gpfnWheelUp = gaHotkeyCommands[gtHotkeys_007A6F90[i].nCommand].pfnCommand;
                     break;
                 }
                 gtHotkeys_007A6F90[i].nKey = 0xFFFF;
@@ -2127,7 +2127,7 @@ void __cdecl CMDTBL_BindMouseHotkeys()
             case KEY_WHEEL_DOWN:
                 if (HOTKEY_CheckWheelKey(gtHotkeys_007A6F90[i].nCommand, gtHotkeys_007A6F90[i].nKey))
                 {
-                    gpfnBoundCommand_007A7408 = gaHotkeyCommands[gtHotkeys_007A6F90[i].nCommand].pfnCommand;
+                    gpfnWheelDown = gaHotkeyCommands[gtHotkeys_007A6F90[i].nCommand].pfnCommand;
                     break;
                 }
                 gtHotkeys_007A6F90[i].nKey = 0xFFFF;
@@ -2261,7 +2261,7 @@ void __stdcall CMDTBL_LoadKeyConfig(int bInstallDir)
     }
     if (!bLoaded)
     {
-        sprintf(szPath, "%s\\CMD\\%s\\default.key", szDataLocal_006D41A8, szLang);
+        sprintf(szPath, "%s\\CMD\\%s\\default.key", gszDataLocal, szLang);
         pData = ARCHIVE_AllocateBufferAndReadFile(D2Win_GetArchive(), szPath, 0, ".\\UI\\CmdTbl.cpp", 0x51E);
     }
     if (!pData)

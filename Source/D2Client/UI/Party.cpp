@@ -383,7 +383,7 @@ void __cdecl PARTY_DrawPlayerName()
     D2UnitStrc* pPlayer = CUNIT_GetPlayerUnit();
     if (!pPlayer)
         return;
-    const char* szName = sub_0047A210(pPlayer);
+    const char* szName = ROSTER_GetUnitName(pPlayer);
     if (!szName)
         return;
     unsigned int nLen = sub_005262A0_Utf8CountChars(szName, strlen(szName)) + 1;

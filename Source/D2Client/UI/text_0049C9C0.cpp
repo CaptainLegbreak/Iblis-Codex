@@ -30,7 +30,7 @@ const Unicode* __fastcall D2LANG_GetStringFromTblIndex(unsigned short nIndex); /
 int __fastcall D2Win_10121_GetTextWidth(const Unicode*); // 0x00501820
 void __stdcall D2GFX_DrawBox(int nXStart, int nYStart, int nXEnd, int nYEnd, unsigned int dwColor, int eDrawMode); // 0x004F6300
 extern int gnScreenHeight; // 0x00711470
-extern int gnOffsetX_007A2858; // 0x007A2858
+extern int gnPanelOffsetX; // 0x007A2858
 extern int gnPanelOffsetY; // 0x007A285C
 extern D2WaypointEntryStrc gaWaypointEntries[]; // 0x007BF03C
 extern unsigned char gbWaypointClosePressed; // 0x007BF06C
@@ -67,16 +67,16 @@ void __cdecl TEXT_DrawWaypointPanel()
     tGfx.pCellFile=gpWaypointBackgroundCel;
     tGfx.nDirection=0;
     tGfx.nFrame=0;
-    TEXTURE_CelDraw(&tGfx,gnOffsetX_007A2858,GetWaypointPanelBottom()-224,-1,5,0);
+    TEXTURE_CelDraw(&tGfx,gnPanelOffsetX,GetWaypointPanelBottom()-224,-1,5,0);
     tGfx.nFrame=1;
-    TEXTURE_CelDraw(&tGfx,gnOffsetX_007A2858+256,GetWaypointPanelBottom()-224,-1,5,0);
+    TEXTURE_CelDraw(&tGfx,gnPanelOffsetX+256,GetWaypointPanelBottom()-224,-1,5,0);
     tGfx.nFrame=2;
-    TEXTURE_CelDraw(&tGfx,gnOffsetX_007A2858,(gnScreenHeight+gnPanelOffsetY)-48,-1,5,0);
+    TEXTURE_CelDraw(&tGfx,gnPanelOffsetX,(gnScreenHeight+gnPanelOffsetY)-48,-1,5,0);
     tGfx.nFrame=3;
-    TEXTURE_CelDraw(&tGfx,gnOffsetX_007A2858+256,(gnScreenHeight+gnPanelOffsetY)-48,-1,5,0);
+    TEXTURE_CelDraw(&tGfx,gnPanelOffsetX+256,(gnScreenHeight+gnPanelOffsetY)-48,-1,5,0);
     int nMouseX=sub_00468730();
     int nMouseY=sub_00468740();
-    nMouseX-=gnOffsetX_007A2858;
+    nMouseX-=gnPanelOffsetX;
     nMouseY+=gnPanelOffsetY;
     tGfx.pCellFile=gpWaypointActTabsCel;
     int nActCount=5;
@@ -125,11 +125,11 @@ void __cdecl TEXT_DrawWaypointPanel()
             if(!bAllowed)continue;
             tGfx.nFrame=nAct*2+1;
         }
-        TEXTURE_CelDraw(&tGfx,nActPositions[nAct]+gnOffsetX_007A2858,nYOffset-gnPanelOffsetY+33,-1,5,0);
+        TEXTURE_CelDraw(&tGfx,nActPositions[nAct]+gnPanelOffsetX,nYOffset-gnPanelOffsetY+33,-1,5,0);
     }
     tGfx.pCellFile=sub_00454600_GetCloseButtonCell();
     tGfx.nFrame=10+(gbWaypointClosePressed!=0);
-    TEXTURE_CelDraw(&tGfx,gnOffsetX_007A2858+273,417-gnPanelOffsetY,-1,5,0);
+    TEXTURE_CelDraw(&tGfx,gnPanelOffsetX+273,417-gnPanelOffsetY,-1,5,0);
     int nLevelId=DUNGEON_GetLevelIdFromRoom(UNITS_GetRoom(CUNIT_GetPlayerUnit()));
     tGfx.pCellFile=gpWaypointIconCel;
     for(int nRow=0;nRow<gnWaypointCount;++nRow)
@@ -141,7 +141,7 @@ void __cdecl TEXT_DrawWaypointPanel()
                 tGfx.nFrame=gnWaypointSelected==nRow;
             else
                 tGfx.nFrame=3+(gnWaypointSelected==nRow);
-            TEXTURE_CelDraw(&tGfx,gaLayouts[nRow].nCellX+gnOffsetX_007A2858,gaLayouts[nRow].nCellY-gnPanelOffsetY,-1,5,0);
+            TEXTURE_CelDraw(&tGfx,gaLayouts[nRow].nCellX+gnPanelOffsetX,gaLayouts[nRow].nCellY-gnPanelOffsetY,-1,5,0);
             nColor=0;
         }
         else nColor=5;
@@ -150,28 +150,28 @@ void __cdecl TEXT_DrawWaypointPanel()
         {
             nColor=3;
             tGfx.nFrame=0;
-            TEXTURE_CelDraw(&tGfx,gaLayouts[nRow].nCellX+gnOffsetX_007A2858,gaLayouts[nRow].nCellY-gnPanelOffsetY,-1,5,0);
+            TEXTURE_CelDraw(&tGfx,gaLayouts[nRow].nCellX+gnPanelOffsetX,gaLayouts[nRow].nCellY-gnPanelOffsetY,-1,5,0);
         }
-        D2Win_10117_DrawText(UI_GetLevelName(gaWaypointEntries[nRow].nLevelId),gaLayouts[nRow].nTextX+gnOffsetX_007A2858,gaLayouts[nRow].nTextY-gnPanelOffsetY,nColor,0);
+        D2Win_10117_DrawText(UI_GetLevelName(gaWaypointEntries[nRow].nLevelId),gaLayouts[nRow].nTextX+gnPanelOffsetX,gaLayouts[nRow].nTextY-gnPanelOffsetY,nColor,0);
     }
     if((unsigned int)(nMouseX-273)<=35 && (unsigned int)(nMouseY-387)<=33)
     {
         const Unicode* wszText=D2LANG_GetStringFromTblIndex(0x1022);
         int nWidth=D2Win_10121_GetTextWidth(wszText);
-        D2GFX_DrawBox(gnOffsetX_007A2858-nWidth/2+287,370-gnPanelOffsetY,nWidth/2+gnOffsetX_007A2858+294,387-gnPanelOffsetY,0,2);
-        D2Win_10117_DrawText(wszText,gnOffsetX_007A2858-nWidth/2+292,385-gnPanelOffsetY,0,0);
+        D2GFX_DrawBox(gnPanelOffsetX-nWidth/2+287,370-gnPanelOffsetY,nWidth/2+gnPanelOffsetX+294,387-gnPanelOffsetY,0,2);
+        D2Win_10117_DrawText(wszText,gnPanelOffsetX-nWidth/2+292,385-gnPanelOffsetY,0,0);
     }
     if(!gnWaypointEnabledCount)
     {
         const Unicode* wszText=D2LANG_GetStringFromTblIndex(0xF97);
         int nWidth=D2Win_10121_GetTextWidth(wszText);
-        D2Win_10117_DrawText(wszText,gnOffsetX_007A2858-nWidth/2+160,48-gnPanelOffsetY,0,0);
+        D2Win_10117_DrawText(wszText,gnPanelOffsetX-nWidth/2+160,48-gnPanelOffsetY,0,0);
     }
     else
     {
         const Unicode* wszText=D2LANG_GetStringFromTblIndex(0xF96);
         int nWidth=D2Win_10121_GetTextWidth(wszText);
-        D2Win_10117_DrawText(wszText,gnOffsetX_007A2858-nWidth/2+160,48-gnPanelOffsetY,0,0);
+        D2Win_10117_DrawText(wszText,gnPanelOffsetX-nWidth/2+160,48-gnPanelOffsetY,0,0);
     }
 }
 

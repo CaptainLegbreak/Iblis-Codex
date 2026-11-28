@@ -346,7 +346,7 @@ extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(char* szOut, const char* szFormat, ...); // 0x006CC468
 
-extern "C" const char gszFmtInt_006D6454[]; // 0x006D6454
+extern "C" const char gszFormatI[]; // 0x006D6454
 
 extern "C" const char gszUiCpp[]; // 0x006D6458
 
@@ -393,7 +393,7 @@ int __fastcall sub_00451F30_TestUnitFlag(D2UnitStrc* pUnit, int nFlag);         
 void __fastcall UI_DrawUnitHoverName(D2UnitStrc* pUnit);                                          // 0x00454AD0
 
 
-void __fastcall sub_00476070_GetViewRect(D2ViewStrc* pView, int* pLeft, int* pTop, int* pRight, int* pBottom); // 0x00476070
+void __fastcall VIEW_GetViewRect(D2ViewStrc* pView, int* pLeft, int* pTop, int* pRight, int* pBottom); // 0x00476070
 
 
 
@@ -980,7 +980,7 @@ void __fastcall UI_BuildItemHoverName(D2UnitStrc* pUnit, Unicode* pOut, int nMax
         char szGold[10];
         const int nGold = STATLIST_UnitGetStatValue(pUnit, STAT_GOLD, 0);
         Unicode wszGold[10];
-        wsprintfA(szGold, gszFmtInt_006D6454, nGold);
+        wsprintfA(szGold, gszFormatI, nGold);
         sub_00526F20(wszGold, szGold, 9);
         sub_005267E0(wszText, wszGold);
         sub_00526700(wszText, D2LANG_GetStringFromTblIndex(0xF9B));
@@ -1017,7 +1017,7 @@ void __fastcall UI_BuildItemHoverName(D2UnitStrc* pUnit, Unicode* pOut, int nMax
 // 0x00452AF0
 static void __stdcall UI_GetPlayerHoverName(D2UnitStrc* pUnit, Unicode* pDst, int nMaxLength, int* pValue, int* pFlag)
 {
-    const char* szName = sub_0047A210_GetPartyName(pUnit);
+    const char* szName = ROSTER_GetUnitName(pUnit);
     if (pUnit && pUnit->dwAnimMode == 0x11)
     {
         *pValue = 0;
@@ -1192,7 +1192,7 @@ void __cdecl UI_DrawDeathScreen()
         STRTABLE_GetLanguageInfoField(szLanguage, 0);
         if (!gpYouDiedHardcoreCel)
         {
-            sprintf(szPath, "%s\\UI\\%s\\youdiedhardcore", szDataLocal_006D41A8, szLanguage);
+            sprintf(szPath, "%s\\UI\\%s\\youdiedhardcore", gszDataLocal, szLanguage);
             gpYouDiedHardcoreCel = ARCHIVE_LoadClientCellFile(szPath, 0);
         }
         if (gpYouDiedHardcoreCel)
@@ -1202,7 +1202,7 @@ void __cdecl UI_DrawDeathScreen()
         gbDeathScreenShown = 1;
         if (!gpYouDiedInstCel)
         {
-            sprintf(szPath, "%s\\UI\\%s\\youdiedinst", szDataLocal_006D41A8, szLanguage);
+            sprintf(szPath, "%s\\UI\\%s\\youdiedinst", gszDataLocal, szLanguage);
             gpYouDiedInstCel = ARCHIVE_LoadClientCellFile(szPath, 0);
         }
         if (gpYouDiedInstCel)
@@ -1256,7 +1256,7 @@ void __fastcall UI_DrawPartyMemberText(D2UnitStrc* pUnit)
         return;
     }
     D2RectStrc tView;
-    sub_00476070_GetViewRect(gpClientView, &tView.nLeft, &tView.nTop, &tView.nRight, &tView.nBottom);
+    VIEW_GetViewRect(gpClientView, &tView.nLeft, &tView.nTop, &tView.nRight, &tView.nBottom);
     int nOffsetX;
     int nOffsetY;
     VIEW_GetViewOffset(gpClientView, &nOffsetX, &nOffsetY);
@@ -2046,7 +2046,7 @@ void __fastcall UI_FreeLoadingScreen()
     {
         ARCHIVE_FreeClientCellFile(gpLoadingScreen);
         gpLoadingScreen = 0;
-        sub_004FB480_SetActA(gnLoadingAct);
+        D2Win_10177(gnLoadingAct);
 // build: symbol ?D2CMPPalShiftSetAct@* 0x00600C00
         D2CMPPalShiftSetAct(gnLoadingAct);
         AUTOMAP_InitAutomapColors();
