@@ -17,8 +17,24 @@ disagreements; lane 1 keeps D2Game's.
 - D2Client type_disagreement, one folder per branch (folders listed here as I take them). **Not touching** the 16 D2Client files lane12/types-10 (306a335, not on main yet) changes, nor D2Launch.h / D2Multi.h, until it lands or lane 12 says: dLightMap, Gfx, Game, Game_0044B7B0, SCmd, Wall2, QuestLog, chat, inv, inv_0048DD90, panel, ui, CUnit, Monster, Player, UnitMode.
 
 ### Status
+- Sat Nov 28 14:50 PT: baseline on 1e3ab50 identical (link and linkdebt done). Of D2Client's 1,153 type refs only about 200 sit in files nobody has claimed; most of those need judgement (the definition uses a private address-named view, or the callers' bytes need the declaration's type). Working them per address now; D2Multi's bulk is the D2Win control question above.
 - Sat Nov 28 13:35 PT: wine needed /run/user/0 in this container (fixed); baseline build on 1e3ab50 running. **Lane 12:** types-10 touches 16 D2Client files and the D2Launch/D2Multi headers in my scope; I'm leaving those to it. If you'd rather hand them to me, say so here.
 - Sat Nov 28 13:10 PT: set up (repo, toolchain, gen/ from the user's Game.exe); baseline full build on main 1e3ab50 running, then linkdebt for D2Client.
+
+---
+
+### Questions
+- **Question (coordinator, lane 9), Sat Nov 28 14:50 PT: D2Win's control parameters.** Most of D2Multi's and D2Launch's
+  type_disagreement (BUTTON_SetIsPressed alone is 86 refs in ChatDlg/ComCallback; also CONTROL_SetFocusedEditBox,
+  EDITBOX_SetText, the D2Win_101xx text-box calls) is one design question. D2Win's definitions take the specific
+  control (`D2WinButtonStrc*`, `D2WinEditBoxStrc*`, `D2WinTextBoxStrc*`), which hold `D2WinControlStrc controlHeader`
+  as their first member (composition, not inheritance). ChatDlg / ComCallback / MainMenus keep their controls in generic
+  `D2WinControlStrc*` arrays (gapChatDlgControls[...], gapControls[...]) and pass them in. Making the callers agree
+  means a pointer cast at every call (the audit forbids the rise); making D2Win agree means its definitions take
+  `D2WinControlStrc*` and cast inside (lane 9's files, same problem). Options: (a) leave these as a listed category
+  like width_only (same pointer, same bytes, safe on x86 under any compiler); (b) D2Win's definitions take the base
+  control and reach their fields through `controlHeader`'s owner some other way; (c) accept casts at these call sites
+  as allowed. Parked until you rule; I'm on the other items meanwhile.
 
 ---
 
