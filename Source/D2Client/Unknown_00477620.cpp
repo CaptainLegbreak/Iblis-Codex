@@ -97,25 +97,25 @@ void __cdecl sub_004776E0_SetModeValuesOne()
 }
 
 // 0x004776F0
-extern "C" void __cdecl INV_SetRenderModeGlide()
+void __cdecl INV_SetRenderModeGlide()
 {
     gnLightmapRenderMode = 4;
 }
 
 // 0x00477700
-extern "C" void __cdecl INV_SetRenderModeOpenGL()
+void __cdecl INV_SetRenderModeOpenGL()
 {
     gnLightmapRenderMode = 5;
 }
 
 // 0x00477710
-extern "C" void __cdecl INV_SetRenderModeDirect3D()
+void __cdecl INV_SetRenderModeDirect3D()
 {
     gnLightmapRenderMode = 6;
 }
 
 // 0x00477720
-extern "C" void __cdecl INV_SetRenderModeRave()
+void __cdecl INV_SetRenderModeRave()
 {
     gnLightmapRenderMode = 7;
 }
