@@ -166,7 +166,10 @@ VOLATILE_ORIGINAL = {0x004027C0}
 # in the same unit), and its code keeps every value on the stack. One unoptimized function in an optimized object is
 # what the pragma makes; a per-file option would change the whole object, and no plain C form turns the optimizer off
 # for one function (accepted 2026-11-26).
-PRAGMA_ORIGINAL = {0x00477170}
+# 0x6009C0 D2CMP_LoadItemPalShift is the same case in D2CMP: it sits between 0x6008D0 and 0x600B80 of one object, both
+# built optimized, keeps every value on the stack, and is equal under the pragma with the module's own options
+# (proposed 2026-11-28; until then it was a one-function unit built /Od /Oi).
+PRAGMA_ORIGINAL = {0x00477170, 0x006009C0}
 
 
 def constructs(a):
