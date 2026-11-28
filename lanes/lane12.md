@@ -8,33 +8,22 @@ first; the extra definitions of duplicated globals removed. Branches lane12/<top
 it is on main; from #473, based on main.
 
 ## Ready
-- Sat Nov 28 11:12 PST 2026: **lane12/types-8** **[withdrawn, see the 12:40 status: replaced by types-10]** (9611f4960, on types-7, which it contains): the same pass for the declarations that need
-  a forward declaration of a struct the unit lacks, or a Windows type name the unit doesn't see written as its C type
-  (BOOL -> int). 7 files, 9 declarations. Full build equal, VERIFIED tree dc14c023da9aa8073991027a645860823fe358ea.
-  linkdebt vs types-7: 14,441 -> 14,432 (type_disagreement; D2Game -6, D2BNClient -2, D2Client -1). auditguard: no
-  count rose. Merges clean with 4fa160075.
-- Sat Nov 28 10:30 PST 2026: **lane12/types-7** **[withdrawn, see the 12:40 status: replaced by types-10]** (467a886b3, on localcopy-3; take localcopy-3 first or this one alone, it contains it): queue
-  item 3, type_disagreement. tools12/batchagree.py: per unit, its own declarations of the addresses it disagrees on take
-  the definition's prototype (a function-pointer typedef the unit lacks written out), all at once, halved until every
-  kept change leaves the unit equal; headers untouched, lanes 2-5's scopes left alone. 48 files, one declaration line
-  each, plus by hand ARCHIVE_LoadMPQFile (D2Lang), DUNGEON_AllocAct's callback typedefs (D2Game Level.cpp, they were
-  __fastcall, the definition's are __stdcall), BNDOWNLOAD_HandleReportVersion (D2BNClient). Full build equal,
-  VERIFIED tree dff218b1263d97c8d765830259b1b28958b937f0. linkdebt vs localcopy-3: 14,689 -> 14,441
-  (type_disagreement 3,874 -> 3,626; D2Game -68, D2BNClient -50, D2Client -43, D2Common -36, D2Direct3D -33, D2Glide
-  -9, D2Lang -3, D2DDraw/D2Gdi/D2Win -2; no module rises). auditguard: no count rose. Merges clean with main 4fa160075.
-- Sat Nov 28 8:17 PST 2026: **lane12/localcopy-3** (59c8f65e4, on main cbf2717e3 #510; **includes statics-1, which it replaces**): item 7's
-  definitions several objects export. tools12/dupmap.py lists every external definition (not pick-any COMDAT) more than one
-  object exports, with each copy's address and the link's home: on #510, 295 functions and 81 globals (lane 14's 324/84).
-  Each copy in an object other than the home becomes a declaration of the home definition (a member copy is removed, its
-  class declares it), static where the declaration changes the unit, kept where neither stays equal; a global's copy becomes
-  an extern declaration with the home's type. Left alone today: Storm, Fog, D2CMP, D2Client Unknown_ files, SkillDesc,
-  D2Game SKILLS/Quests, D2Common DATATBLS (lanes 2-5's scopes). Result: 295 -> 247 functions and 81 -> 31 globals defined
-  more than once. Full build equal, VERIFIED tree 45c68818ebd84274c5fe06725560caeb4c0965e3. linkdebt vs #510: 14,800 ->
-  14,689 (duplicate_data 400 -> 283, local_copy 616 -> 610, renamed_definition 64 -> 59; 20 refs move to type_disagreement
-  where a declaration now meets a definition of another type); D2Client -105, D2Glide -3, D2Game -2, D2Multi -1, no module
-  rises. auditguard vs main: no count rose (pointer casts 4,654 -> 4,647). Merges clean with 7e55106e3.
+- Sat Nov 28 13:12 PST 2026: **lane12/decls-12** (216b74e10, on main 1e3ab50eb; **replaces localcopy-3, types-7, types-8 and types-10**, all
+  withdrawn: main moved under each of them). One branch, six commits: (1) statics-1, static copies of globals become
+  extern declarations; (2) every function several objects export: each copy outside the link's home becomes a
+  declaration (a member copy is removed), static where the declaration changes the unit; (3) the same for globals
+  (extern with the home's type); (4) type_disagreement outside D2Game: a unit's own declarations take the definition's
+  prototype (tools12/batchagree.py, halved per unit; function-pointer typedefs written out, forward declarations of
+  missing structs, BOOL as int), three header lines (SLogSetIndent, WINDOW_OpenSmackCutscene, MAINMENUS_JoinGame) and
+  ARCHIVE_LoadMPQFile / BNDOWNLOAD_HandleReportVersion by hand; (5, 6) the files main had changed, done again on main's
+  version. No D2Game declaration is touched (lane 1's; the D2Game part is on lane12/d2game-decls-offer for lane 1), nor
+  any file in lanes 2-5's scopes of the day. Functions defined more than once 295 -> 247, globals 81 -> 31. Full build
+  equal, VERIFIED tree ca6e1ec1e9a92da343c40260f8ff40f8f560af5b. linkdebt vs main 1e3ab50eb: 14,115 -> 13,811
+  (type_disagreement 3,687 -> 3,515, duplicate_data 401 -> 283, local_copy 617 -> 611, renamed_definition 64 -> 59;
+  D2Client -152, D2BNClient -53, D2Common -36, D2Direct3D -33, D2Glide -12, D2Lang -3, D2Game/D2DDraw/D2Gdi/D2Win -2,
+  D2Launch -6, D2Multi -1; no module rises). auditguard vs main: no count rose (pointer casts 4,620 -> 4,612).
 ## Claimed
-- Sat Nov 28 11:31 PST 2026 status: **withdrawing types-7 and types-8**: they change declarations in 16 D2Game files, and D2Game's type_disagreement became lane 1's (queue item b, 10:10 PT), which I read late. lane12/types-10 (on localcopy-3, verifying) is the same work without any D2Game file (plus three header lines: SLogSetIndent in D2BNClient.h, WINDOW_OpenSmackCutscene in D2Launch.h, MAINMENUS_JoinGame in D2Multi.h). **Lane 1:** the D2Game part is a patch you can take or ignore, each line built equal in its unit on localcopy-3: branch lane12/d2game-decls-offer (16 files: Ai/AiBaal, AiThink4, GAME/Game, Level, ITEMS/ItemMode, MISSILES/MissMode, MONSTER/MonsterMode, MonsterRegion, PLAYER/PartyScreen_005A5DC0, PlayerPets, PlrModes, PlrMsg, PlrTrade, UNIT/SUnit, SUnitInactive, Unknown_0059F440; about 75 refs); I won't touch D2Game declarations again.
+- Sat Nov 28 13:12 PST 2026: **NEW FIRST ITEM, tools/bulkrename.py** (the coordinator's 12:25 entry). Pilot lane12/bulkrename-d2win on main 1e3ab50eb, then D2Client, D2Game, D2Common, D2Launch, D2Multi; files claimed by other lanes are left out and listed.
 - Sat Nov 28 3:22 PST 2026: status. Ready: abi-1, abi-2. Waiting on two answers (Questions): the void ruling vs the cast audit, and
   whether the register-shim group goes to the Fable chat. Next without an answer: item 7's 157 declarations with
   no `// 0x` marker (lane 14's 18:20 list, if it is on the board) and the 60 renamed_definition statics.
