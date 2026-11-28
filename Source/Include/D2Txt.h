@@ -326,7 +326,10 @@ struct D2MissilesTxt
     unsigned char nToHit; // 0x18B
     unsigned char nAlwaysExplode; // 0x18C
     unsigned char nTrans; // 0x18D
-    unsigned char nQty[0x8]; // 0x18E
+    unsigned char nQty; // 0x18E
+    unsigned char pad0x18F; // 0x18F
+    int nSpecialSetup; // 0x190
+    short nSkill; // 0x194
     unsigned char nHitShift; // 0x196
     unsigned char unused0x197[5]; // 0x197
     int nMissileStatValue; // 0x19C
@@ -704,7 +707,6 @@ D2_CHECK_OFFSET(D2ItemStatCostTxt, nStuff, 0x140);
 D2_CHECK_SIZE(D2ItemsTxt, 0x1A8);
 D2_CHECK_OFFSET(D2ItemsTxt, nField1A5, 0x1A5);
 D2_CHECK_SIZE(D2MissilesTxt, 0x1A4);
-D2_CHECK_OFFSET(D2MissilesTxt, bAltPalette, 0x1A2);
 D2_CHECK_SIZE(D2MonStatsTxt, 0x1A8);
 D2_CHECK_OFFSET(D2MonStatsTxt, nSplClientEnd, 0x1A7);
 D2_CHECK_SIZE(D2MonStats2Txt, 0x134);
