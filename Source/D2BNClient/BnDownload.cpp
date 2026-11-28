@@ -362,7 +362,7 @@ struct D2VersionReplyStrc
 
 void __cdecl BNDOWNLOAD_LogPrintf(const char* szFormat, ...); // 0x00518D40
 
-extern int gnUpdateState; // 0x008822C4
+int gnUpdateState; // 0x008822C4
 
 struct D2BnReplyStrc
 {

@@ -358,7 +358,7 @@ D2WinButtonStrc* gapClassButtons[8]; // 0x0077BC98
 
 static int gbExpansionClasses; // 0x0070CD70
 
-extern char gszChatBuffer[0x200]; // 0x0077AE40
+char gszChatBuffer[0x200]; // 0x0077AE40
 
 int gnLadderMaxEntries;                                                                                      // 0x0077AD70
 
@@ -753,11 +753,11 @@ extern D2WinControlStrc* gpHellRadio;                                           
 
 extern int gnDiffSelect;                                                                                  // 0x00798CD0
 
-extern char gszPendingEntryName[16];                                                                                  // 0x00798CD4
+char gszPendingEntryName[16]; // 0x00798CD4
 
-extern int gnPendingValueA;                                                                               // 0x00798CE4
+int gnPendingValueA; // 0x00798CE4
 
-extern int gnPendingValueB;                                                                               // 0x00798CE8
+int gnPendingValueB; // 0x00798CE8
 
 void __fastcall CHATDLG_SelectEntry(const char* szName, int nValueA, int nValueB);                    // 0x0043EC60
 
@@ -3702,7 +3702,7 @@ struct D2ListMessage00441320Strc
 
 extern int gnChannelListLastSelection; // 0x0070EB90
 
-extern unsigned long gdwChannelListLastClickTick; // 0x0077BDA8
+unsigned long gdwChannelListLastClickTick; // 0x0077BDA8
 
 static __forceinline int DoubleClick()
 {

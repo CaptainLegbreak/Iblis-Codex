@@ -347,17 +347,17 @@ extern const Guid gGammaGuid; // 0x006FF7C8
 
 extern const Guid gDeviceGuid; // 0x006FF518
 
-extern unsigned long gnTextureTotal; // 0x0096F4C4
+unsigned long gnTextureTotal; // 0x0096F4C4
 
-extern unsigned long gnTextureFree; // 0x0096F4C8
+unsigned long gnTextureFree; // 0x0096F4C8
 
-extern unsigned long gnLocalTotal; // 0x0096F4CC
+unsigned long gnLocalTotal; // 0x0096F4CC
 
-extern unsigned long gnLocalFree; // 0x0096F4D0
+unsigned long gnLocalFree; // 0x0096F4D0
 
-extern unsigned long gnAgpTotal; // 0x0096F4D4
+unsigned long gnAgpTotal; // 0x0096F4D4
 
-extern unsigned long gnAgpFree; // 0x0096F4D8
+unsigned long gnAgpFree; // 0x0096F4D8
 
 extern const char gCoopError[]; // 0x006DE0A8
 
@@ -620,7 +620,6 @@ struct D2Object006BB3E0Strc;
 
 struct D2Object006BADC0Strc;
 
-struct D2DDrawDeviceStrc;
 
 
 struct D2Cache006BA830Strc;
@@ -635,7 +634,6 @@ extern "C" __declspec(dllimport) long __stdcall RegCreateKeyExA(void* hKey, cons
 
 extern "C" __declspec(dllimport) long __stdcall RegCloseKey(void* hKey); // 0x006CC030
 
-extern D2DDrawDeviceStrc gaDDrawDevices[]; // 0x0096F4E0
 
 
 struct D2Cache006BA830Strc
@@ -891,13 +889,7 @@ extern char gszEnumerationClass[];                                              
 
 extern char gszEnumerationWindow[];                                                                // 0x0074C058
 
-extern HWND ghEnumWindow;                                                                          // 0x00970E84
-
-extern int gnD3DDeviceCount;                                                                       // 0x00970E88
-
-extern int gnDeviceStatus2;                                                                        // 0x0096F83C
-
-extern int gnDeviceStatus3;                                                                        // 0x0096F95C
+HWND ghEnumWindow; // 0x00970E84
 
 #pragma pack(push,1)
 
@@ -986,13 +978,13 @@ int __stdcall D3DCORE_EnumerateDisplayMode(DDSURFACEDESC2*,void*); // 0x006B3FD0
 int __stdcall D3D_EnumTextureFormatCallback(void*,void*); // 0x006B1B60
 extern IDirectDraw4* gpIDirectDraw4_00970E60; // 0x00970E60
 extern IDirect3D3* gpIDirect3D3_00970E64; // 0x00970E64
-extern void* ghEnumerationWindow; // 0x00970E84
-extern int gnDisplayCount; // 0x00970E88
-extern D2RendererInfoStrc gaDisplays[2]; // 0x009706C0
-extern D2RendererSelectionStrc gPrimarySelection; // 0x0096F720
-extern D2RendererSelectionStrc gSecondarySelection; // 0x0096F840
-extern int gnPrimaryRenderer; // 0x0096F3A4
-extern int gnSecondaryRenderer; // 0x0096F3A0
+int gnDisplayCount; // 0x00970E88
+D2RendererInfoStrc gaDisplays[2]; // 0x009706C0
+// One record per video device slot. The Direct3D enumeration fills slot 2 for the first display and slot 3 for the
+// second, and D3DCORE_SaveVideoConfig writes the chosen slot to the registry; no code touches slots 0, 1 and 4.
+D2RendererSelectionStrc gaRendererSelections[5]; // 0x0096F4E0
+int gnPrimaryRenderer; // 0x0096F3A4
+int gnSecondaryRenderer; // 0x0096F3A0
 extern const D2DDGuidStrc gIIDDirectDraw4; // 0x006FF8D8
 extern const D2DDGuidStrc gIIDDirect3D3; // 0x006FF558
 extern const D2DDGuidStrc gIIDHardwareDevice; // 0x006FF518
@@ -1748,7 +1740,6 @@ struct D2DisplayModeStrc { unsigned int flags,bits,width,height,refresh; };
 struct D2DisplayContextStrc { unsigned int reserved[0x13c/4]; D2DisplayModeStrc modes[32]; int count; };
 extern D2DrawStrc* gpDraw_00970E60; // 0x00970E60
 extern D2D3DStrc* gpD3D_00970E64; // 0x00970E64
-extern void* ghEnumWindow; // 0x00970E84
 extern unsigned int ganWidths[2]; // 0x0074C000
 extern unsigned int ganHeights[2]; // 0x0074C010
 extern const unsigned int gadwHalGuid[4]; // 0x006FF518
@@ -1917,7 +1908,7 @@ int __stdcall D3DCORE_EnumerateD3DDevices(D2DDGuidStrc* guid,char* description,c
   }
   hr=gpIDirectDraw4_00970E60->vtbl->QueryInterface(gpIDirectDraw4_00970E60,&gIIDDirect3D3,(void**)&gpIDirect3D3_00970E64);
   if(hr) { D3DCORE_LogDDrawError(gszGetD3DInterfaceFailed,hr); goto Cleanup; }
-  hr=gpIDirectDraw4_00970E60->vtbl->SetCooperativeLevel(gpIDirectDraw4_00970E60,ghEnumerationWindow,0x11);
+  hr=gpIDirectDraw4_00970E60->vtbl->SetCooperativeLevel(gpIDirectDraw4_00970E60,ghEnumWindow,0x11);
   if(hr) { D3DCORE_LogDDrawError(gszSetCooperativeLevelFailed,hr); goto Cleanup; }
   hr=gpIDirectDraw4_00970E60->vtbl->EnumDisplayModes(gpIDirectDraw4_00970E60,0,0,display,D3DCORE_EnumerateDisplayMode);
   if(hr) { D3DCORE_LogDDrawError(gszEnumDisplayModesCall,hr); goto Cleanup; }
@@ -1988,23 +1979,23 @@ int __stdcall D3DCORE_EnumerateD3DDevices(D2DDGuidStrc* guid,char* description,c
   if(display->flags&gdwBitMasks[9]) { LOGMANAGER_WriteLogLine(gszSupports1555Textures); textures=1; }
   if(!textures) { LOGMANAGER_WriteLogLine(gszNoTextureFormats); goto Cleanup; }
   if(gnDisplayCount==0) {
-   gPrimarySelection.flags=display->flags;gPrimarySelection.guid=display->guid;
-   gPrimarySelection.vendor=display->vendor;gPrimarySelection.device=display->device;
-   strcpy(gPrimarySelection.description,display->description);
-   gPrimarySelection.renderer=2;gnPrimaryRenderer=2;
+   gaRendererSelections[2].flags=display->flags;gaRendererSelections[2].guid=display->guid;
+   gaRendererSelections[2].vendor=display->vendor;gaRendererSelections[2].device=display->device;
+   strcpy(gaRendererSelections[2].description,display->description);
+   gaRendererSelections[2].renderer=2;gnPrimaryRenderer=2;
   } else if(gnDisplayCount==1) {
-   gSecondarySelection.flags=display->flags;gSecondarySelection.guid=display->guid;
-   gSecondarySelection.vendor=display->vendor;gSecondarySelection.device=display->device;
-   strcpy(gSecondarySelection.description,display->description);
-   gSecondarySelection.renderer=2;gnSecondaryRenderer=2;
+   gaRendererSelections[3].flags=display->flags;gaRendererSelections[3].guid=display->guid;
+   gaRendererSelections[3].vendor=display->vendor;gaRendererSelections[3].device=display->device;
+   strcpy(gaRendererSelections[3].description,display->description);
+   gaRendererSelections[3].renderer=2;gnSecondaryRenderer=2;
   }
   ++gnDisplayCount;LOGMANAGER_WriteLogLine(gszPassedRequirements);
 
   } else LOGMANAGER_WriteLogLine(gszNoTriangleSupport);
  } catch(...) {
   LOGMANAGER_WriteLogLine(gszEnumD3DCaughtFailure);
-  if(!gnDisplayCount) gPrimarySelection.renderer=0;
-  else if(gnDisplayCount==1) gSecondarySelection.renderer=0;
+  if(!gnDisplayCount) gaRendererSelections[2].renderer=0;
+  else if(gnDisplayCount==1) gaRendererSelections[3].renderer=0;
  }
 Cleanup:
  try {
@@ -2027,7 +2018,7 @@ static int __stdcall D3DCORE_DetectDirect3D(HINSTANCE hInstance)
         LOGMANAGER_WriteLogLine("Detecting boards which support Direct3D...");
 
         memset(&wc, 0, sizeof(wc));
-        gnD3DDeviceCount = 0;
+        gnDisplayCount = 0;
         wc.style = 0;
         wc.lpfnWndProc = DefWindowProcA;
         wc.cbClsExtra = 0;
@@ -2070,7 +2061,7 @@ static int __stdcall D3DCORE_DetectDirect3D(HINSTANCE hInstance)
             LOGMANAGER_WriteLogLine("Destroyed D3D window.");
         }
 
-        if (!gnD3DDeviceCount)
+        if (!gnDisplayCount)
         {
             LOGMANAGER_WriteLogLine("Found no valid Direct3D devices to use!");
             return 0;
@@ -2082,13 +2073,13 @@ static int __stdcall D3DCORE_DetectDirect3D(HINSTANCE hInstance)
 
     UnregisterClassA(gszEnumerationClass, hInstance);
 
-    if (gnDeviceStatus2 == 2)
+    if (gaRendererSelections[2].renderer == 2)
     {
         D3DCORE_SaveVideoConfig(1, 2);
         return 2;
     }
 
-    if (gnDeviceStatus3 == 2)
+    if (gaRendererSelections[3].renderer == 2)
     {
         D3DCORE_SaveVideoConfig(1, 3);
         return 2;
@@ -2583,7 +2574,6 @@ struct D2Object006BB3E0Strc;
 
 struct D2Object006BADC0Strc;
 
-struct D2DDrawDeviceStrc;
 
 
 struct D2Cache006BA830Strc;
@@ -2599,7 +2589,6 @@ extern "C" __declspec(dllimport) long __stdcall RegCreateKeyExA(void* hKey, cons
 
 extern "C" __declspec(dllimport) long __stdcall RegCloseKey(void* hKey); // 0x006CC030
 
-extern D2DDrawDeviceStrc gaDDrawDevices[]; // 0x0096F4E0
 
 
 
@@ -2666,9 +2655,9 @@ void __fastcall D3DCORE_SaveVideoConfig(int nRender, int nDevice)
     if (tKey.Create((void*)0x80000001, "SOFTWARE\\Blizzard Entertainment\\Diablo II\\VideoConfig") == 0)
     {
         tKey.SetDWORDValue("Render", nRender);
-        tKey.SetStringValue((const char*)aDeviceName, gaDDrawDevices[nDevice].szName);
-        tKey.SetDWORDValue((const char*)aFlags, gaDDrawDevices[nDevice].dwFlags);
-        tKey.SetBinaryValue((const char*)aGuid, gaDDrawDevices[nDevice].guid, 0x10);
+        tKey.SetStringValue((const char*)aDeviceName, gaRendererSelections[nDevice].description);
+        tKey.SetDWORDValue((const char*)aFlags, gaRendererSelections[nDevice].flags);
+        tKey.SetBinaryValue((const char*)aGuid, &gaRendererSelections[nDevice].guid, 0x10);
     }
 }
 
@@ -2677,12 +2666,10 @@ struct D2ComObjectStrc;
 struct BufferPool;
 struct BufferPool { unsigned int count; char unknown[24]; };
 extern unsigned int gRenderFlags; // 0x0096F3A8
-extern unsigned int gAvailableMemory; // 0x0096F4D0
-extern unsigned int gPreferredMemory; // 0x0096F4D8
-extern unsigned int gTileWidth; // 0x0096F4DC
-extern unsigned int gTileHeight; // 0x009702B8
+int gnFloorTextureWidth; // 0x0096F4DC
+int gnFloorTextureHeight; // 0x009702B8
 extern int gUsePreferredMemory; // 0x00970E4C
-extern unsigned int gBufferCopies; // 0x00970E80
+int gnBytesPerPixel; // 0x00970E80
 extern unsigned int gPrimaryBudget; // 0x007C90C8
 extern unsigned int gSecondaryBudget; // 0x007C90D4
 extern unsigned int gLargeBudget; // 0x007C90E0
@@ -2713,22 +2700,22 @@ char gabGammaRamp[1536]; // 0x0096FCB8
 void __cdecl D3DCORE_InitBufferPools()
 {
  unsigned int memory;
- gBufferCopies=2;
+ gnBytesPerPixel=2;
  gUsePreferredMemory=0;
- if((gRenderFlags&gdwBitMasks[1]) && gAvailableMemory<0xD00000) {
+ if((gRenderFlags&gdwBitMasks[1]) && gnLocalFree<0xD00000) {
   gUsePreferredMemory=1;
-  if(gPreferredMemory>=0x2000000)gPreferredMemory=0x2000000;
-  memory=gAvailableMemory;
-  if(memory<=gPreferredMemory)memory=gPreferredMemory;
+  if(gnAgpFree>=0x2000000)gnAgpFree=0x2000000;
+  memory=gnLocalFree;
+  if(memory<=gnAgpFree)memory=gnAgpFree;
  } else {
-  memory=gAvailableMemory;
+  memory=gnLocalFree;
   if(memory>=0x2000000)memory=0x2000000;
  }
  char* current = 0;char* start;unsigned int remaining;
  if(gnModeFlag) {
   unsigned int width,height;
   if(gRenderFlags&gdwBitMasks[6]){width=160;height=80;}else{width=256;height=128;}
-  gTileHeight=height;gTileWidth=width;
+  gnFloorTextureHeight=height;gnFloorTextureWidth=width;
   unsigned int tileSize=2*width*height;
   unsigned int primary=memory/2<0x600000?memory/2:0x600000;
   unsigned int secondary=memory/8<0x300000?memory/8:0x300000;
@@ -2741,19 +2728,19 @@ void __cdecl D3DCORE_InitBufferPools()
   current=D3DSUBTILECACHE_SubtileCacheInit(&gAuxiliaryPool,current,(char*)secondary,2048);
   start=current;remaining=memory-(unsigned int)current;
   current=sub_006BA420_Init(&gLargePool,current,current+remaining*20/100,256,256);
-  gLargeBudget=gLargePool.count*gBufferCopies*65536;
+  gLargeBudget=gLargePool.count*gnBytesPerPixel*65536;
   current=sub_006BA420_Init(&gMediumPool,current,start+remaining*75/100,128,128);
  } else {
   gPrimaryBudget=0;gSecondaryBudget=0;
   current=D3DSMACK_CreateSmackSurfaces(current);
   start=current;remaining=memory-(unsigned int)current;
   current=sub_006BA420_Init(&gLargePool,current,current+remaining*70/100,256,256);
-  gLargeBudget=gLargePool.count*gBufferCopies*65536;
+  gLargeBudget=gLargePool.count*gnBytesPerPixel*65536;
   current=sub_006BA420_Init(&gMediumPool,current,start+remaining*80/100,128,128);
  }
- gMediumBudget=gMediumPool.count*gBufferCopies*16384;
+ gMediumBudget=gMediumPool.count*gnBytesPerPixel*16384;
  sub_006BA420_Init(&gSmallPool,current,(char*)memory,32,32);
- gSmallBudget=gSmallPool.count*gBufferCopies*1024;
+ gSmallBudget=gSmallPool.count*gnBytesPerPixel*1024;
  D3DSPRITE_InitSprites();
  TileSetHardwareFreeCallback((void*)D3DFLOORCACHE_InvalidateTileCaches);
 }

@@ -111,7 +111,7 @@ SymGetSymFromAddrFn gpfnSymGetSymFromAddr; // 0x0075CFF4
 
 StackWalkFn gpfnStackWalk; // 0x0075D008
 
-extern unsigned int gnStackWalkDepth; // 0x0075D018
+unsigned int gnStackWalkDepth; // 0x0075D018
 
 struct D2CrashDumpRecordStrc
 {

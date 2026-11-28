@@ -480,7 +480,7 @@ extern int gnChannelUserCount; // 0x00798F40
 
 extern int gnChannelScroll; // 0x00798F44
 
-extern unsigned int gdwSelectionTick; // 0x00798F4C
+unsigned int gdwSelectionTick; // 0x00798F4C
 
 
 void __fastcall CHATDLG_ShowProfileDialog(const char* szText, int nA, int nB); // 0x00445A80

@@ -201,9 +201,9 @@ extern unsigned int gdwBitMasks[]; // 0x006CE268
 extern int gnNpcConfigCount; // 0x00731184
 extern D2NpcConfigStrc gaNpcConfig[]; // 0x00731188
 
-extern int gnCrossbowQuiverItemId; // 0x00883E9C
+int gnCrossbowQuiverItemId; // 0x00883E9C
 
-extern int gnArrowQuiverItemId; // 0x00883EA0
+int gnArrowQuiverItemId; // 0x00883EA0
 
 #define UNIT_MONSTER 1
 

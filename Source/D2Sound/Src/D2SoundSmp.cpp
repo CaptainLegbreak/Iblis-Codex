@@ -247,7 +247,7 @@ extern "C" const char gszD2SoundSmpFile[];                                      
 
 extern "C" __declspec(dllimport) int __stdcall IsIconic(void* hWnd); // 0x006CC50C
 
-extern int gbIconic; // 0x00881814
+int gbIconic; // 0x00881814
 
 extern "C" void* __cdecl sub_004F59A0_GetHwnd(); // 0x004F59A0
 

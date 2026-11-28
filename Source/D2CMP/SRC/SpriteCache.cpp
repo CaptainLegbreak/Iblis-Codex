@@ -328,7 +328,7 @@ extern HashTable gtHash; // 0x0088DB58
 
 extern SpriteCache gCache_0089DB60; // 0x0089DB60
 
-extern int gnWarn; // 0x008ADBB0
+int gnWarn; // 0x008ADBB0
 
 extern void* __stdcall CelGetHandle(D2CmpSpriteContextStrc*); // 0x00601840
 
@@ -342,7 +342,7 @@ extern HashTable gtFileHash; // 0x0088CB20
 
 extern SpriteCache gtFileCache; // 0x0088DB20
 
-extern unsigned int gaFileOffsets[]; // 0x0089DBB0
+unsigned int gaFileOffsets[0x4000]; // 0x0089DBB0
 
 HashNode* __fastcall CelDataHashFind(HashTable*, const char*); // 0x0060AF90
 

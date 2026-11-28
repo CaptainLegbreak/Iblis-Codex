@@ -305,7 +305,7 @@ int gdwServerToken; // 0x008818BC
 
 D2BnSizedReplyStrc* gpSizedReply;                                                                  // 0x008818D4
 
-extern int gbDnsPending; // 0x008818E0
+int gbDnsPending; // 0x008818E0
 
 struct D2Storm408ElemStrc
 {

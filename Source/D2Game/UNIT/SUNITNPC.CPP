@@ -202,9 +202,9 @@ void __fastcall SUNITPROXY_AllocNpcEvent(D2UnitStrc*, D2GameStrc*, D2UnitStrc*, 
 
 void __fastcall SUNITNPC_SetItemTradeFlags(D2UnitStrc*, D2UnitStrc*, D2GameStrc*, int, int); // 0x005762C0
 
-extern int gnSpecialItem1; // 0x00883E9C
+extern int gnCrossbowQuiverItemId; // 0x00883E9C
 
-extern int gnSpecialItem2; // 0x00883EA0
+extern int gnArrowQuiverItemId; // 0x00883EA0
 
 D2BitBufferStrc* __fastcall sub_00543520(D2GameStrc*,D2UnitStrc*); // 0x00543520
 
@@ -1688,9 +1688,9 @@ int __fastcall SUNITNPC_BuyItem(D2GameStrc* ptGame,D2UnitStrc* pPlayer,D2UnitStr
             unsigned char bAutoEquip=1;
             D2UnitStrc* pWeapon=INVENTORY_GetLeftHandWeapon(pInventory);
             int nPlayerClass=UNITS_GetWeaponClass(pPlayer);
-            if(nItemClass==gnSpecialItem1 && pWeapon && nPlayerClass!=7)bAutoEquip=0;
-            if(nItemClass==gnSpecialItem2 && pWeapon && nPlayerClass!=1)bAutoEquip=0;
-            if((pWeapon && ITEMSIsA(pItem,45)) || (!pWeapon && (nItemClass==gnSpecialItem1 || nItemClass==gnSpecialItem2)))goto inventory;
+            if(nItemClass==gnCrossbowQuiverItemId && pWeapon && nPlayerClass!=7)bAutoEquip=0;
+            if(nItemClass==gnArrowQuiverItemId && pWeapon && nPlayerClass!=1)bAutoEquip=0;
+            if((pWeapon && ITEMSIsA(pItem,45)) || (!pWeapon && (nItemClass==gnCrossbowQuiverItemId || nItemClass==gnArrowQuiverItemId)))goto inventory;
             if(bAutoEquip)
             {
                 bPlaced=ITEMMODE_EquipItemAtResolvedBodyLocation(ptGame,pPlayer,pItem,0);
