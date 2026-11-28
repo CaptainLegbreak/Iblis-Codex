@@ -326,8 +326,6 @@ static inline void SCMD_SendToClient(int nClientId, void* pPacket, int nSize)
 {
     SERVER_SendPacketToClient(0, nClientId, pPacket, nSize);
 }
-void __stdcall sub_M121_Emit_0053B1A0(int nClientId, void* pPacket, int nSize) { SCMD_SendToClient(nClientId, pPacket, nSize); }
-
 // 0x0053B1B0
 int __fastcall D2GAME_PACKETS_SendGameListEntry(int nClientId, short nGameId, short nClientCount, const char* szGameName)
 {
@@ -353,7 +351,7 @@ void __fastcall D2GAME_PACKETS_SendGameLeft(int nClientId)
 {
     D2GSPacketSrvB0 packetB0;
     packetB0.nHeader = 0xB0;
-    SERVER_SendPacketToClient(0, nClientId, &packetB0, sizeof(packetB0));
+    SCMD_SendToClient(nClientId, &packetB0, sizeof(packetB0));
 }
 
 // 0x0053B240

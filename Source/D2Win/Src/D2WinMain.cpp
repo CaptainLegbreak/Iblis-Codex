@@ -870,7 +870,8 @@ int __stdcall CONTROL_RemoveFromList(D2WinControlStrc* pControl)
         return 1;
     }
 
-    for (D2WinControlStrc* pCurrent = pPrevious->pNext; pCurrent; pCurrent = pCurrent->pNext)
+    D2WinControlStrc* pCurrent = pPrevious->pNext;
+    while (pCurrent)
     {
         if (pCurrent == pControl)
         {
@@ -880,6 +881,7 @@ int __stdcall CONTROL_RemoveFromList(D2WinControlStrc* pControl)
         }
 
         pPrevious = pCurrent;
+        pCurrent = pCurrent->pNext;
     }
 
     return 1;

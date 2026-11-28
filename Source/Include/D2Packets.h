@@ -670,7 +670,7 @@ struct D2GSPacketSrv5D
     unsigned char nQuestId; // 0x01
     unsigned char nFlags; // 0x02
     unsigned char nState; // 0x03
-    unsigned short field_4; // 0x04
+    short nParam; // 0x04
 };
 
 struct D2GSPacketSrv2C

@@ -18,7 +18,6 @@
 #include "D2ClientTypes.h"
 #include "D2MsgRecord.h"
 #include "D2MultiTypes.h"
-#include "D2UnitDropPacket.h"
 #include "D2Win32Message.h"
 #include "FogApi.h"
 #include "StormApi.h"
@@ -78,8 +77,6 @@ struct D2ItemStatCostTxt;
 struct D2ClientUnitUpdateStrc;
 
 struct D2GSPacketSrv27Strc;
-
-struct D2UnitDropItemsPacketStrc;
 
 struct D2GSPacketSrv62;
 
@@ -2133,18 +2130,18 @@ void __fastcall SCMD_FreePacketBuffer(D2UnitStrc* pUnit)
 
 
 // 0x00462F60
-void __fastcall SCMD_DropUnitItems(D2UnitDropItemsPacketStrc* pPacket)
+void __fastcall SCMD_DropUnitItems(D2GSPacketSrv74* pPacket)
 {
-    if (!pPacket->bActive)
+    if (!pPacket->bAssign)
         return;
-    D2UnitStrc* pUnit = CUNIT_FindClientUnit(*(int*)pPacket->nUnitId, 0);
+    D2UnitStrc* pUnit = CUNIT_FindClientUnit(pPacket->nPlayerGUID, 0);
     if (!pUnit)
         return;
     if (!CUNIT_IsDeadOrDying(pUnit))
         UNITMODE_SetUnitMode(pUnit, 0);
     if (pUnit == CUNIT_GetPlayerUnit())
     {
-        D2UnitStrc* pOther = CUNIT_FindClientUnit(*(int*)pPacket->nOtherUnitId, 0);
+        D2UnitStrc* pOther = CUNIT_FindClientUnit(pPacket->nCorpseGUID, 0);
         if (!pOther)
             return;
         D2DynamicPathStrc* pPath = pOther->pDynamicPath;
@@ -2517,9 +2514,9 @@ void __fastcall SCMD_HandlePlayerLeft(const D2GSPacketSrv5C* pPacket)
 }
 
 // 0x0045E540
-void __fastcall SCMD_HandleQuestEvent(const D2PacketRecord6Strc* pPacket)
+void __fastcall SCMD_HandleQuestEvent(const D2GSPacketSrv5D* pPacket)
 {
-    D2PacketRecord6Strc tPacket = *pPacket;
+    D2GSPacketSrv5D tPacket = *pPacket;
     TEXT_HandleQuestEvent(1, &tPacket);
 }
 
@@ -2630,9 +2627,9 @@ void __fastcall SCMD_HandleCreateMissile(const D2GSPacketSrv73* pPacket)
 }
 
 // 0x0045E7B0
-void __fastcall SCMD_HandlePlayerCorpse(const D2UnitDropItemsPacketStrc* pPacket)
+void __fastcall SCMD_HandlePlayerCorpse(const D2GSPacketSrv74* pPacket)
 {
-    D2UnitDropItemsPacketStrc tPacket = *pPacket;
+    D2GSPacketSrv74 tPacket = *pPacket;
     SCMD_DropUnitItems(&tPacket);
 }
 

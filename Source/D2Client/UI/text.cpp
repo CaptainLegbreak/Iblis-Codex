@@ -908,21 +908,10 @@ void __stdcall TEXT_QuestLButtonUpMsg(SMSGHANDLER_PARAMS* pMsg); // 0x004A42A0
 
 int __stdcall TEXT_GetChanceToHit(int nAttackRate); // 0x004A7340
 
-struct D2PacketRecord6Strc;
-
 struct D2QuestTableStrc;
 
 struct D2UiEntry10Strc;
 
-
-struct D2PacketRecord6Strc
-{
-    unsigned char nHeader;
-    unsigned char nId;
-    unsigned char nFlags;
-    unsigned char nValue;
-    short nParam;
-};
 
 
 
@@ -3776,9 +3765,9 @@ int TEXT_FindQuestIndex(int nKey)
 }
 
 // build: symbol ?SCMD_HandleQuestEvent@* 0x0045E540
-void __fastcall SCMD_HandleQuestEvent(const D2PacketRecord6Strc* pPacket)
+void __fastcall SCMD_HandleQuestEvent(const D2GSPacketSrv5D* pPacket)
 {
-    D2PacketRecord6Strc tPacket = *pPacket;
+    D2GSPacketSrv5D tPacket = *pPacket;
     TEXT_HandleQuestEvent(1, &tPacket);
 }
 

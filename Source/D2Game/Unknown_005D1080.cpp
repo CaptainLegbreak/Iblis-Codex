@@ -267,22 +267,7 @@ static inline int SKILLS_GetThornsPercent(D2UnitStrc* pDefender, D2UnitStrc* pAt
 // 0x005D10C0
 void __fastcall SKILLS_ApplyThornsDamage(D2GameStrc* pGame, D2UnitStrc* pAttacker, D2UnitStrc* pDefender, D2DamageStrc* pDamage)
 {
-    int nPercent;
-    const int nThornsPercent = STATLIST_UnitGetStatValue(pDefender, STAT_THORNS_PERCENT, 0);
-    if (nThornsPercent <= 0)
-    {
-        return;
-    }
-
-    if (pAttacker && pAttacker->dwUnitType == UNIT_PLAYER || MONSTERS_GetHirelingTypeId(pAttacker))
-    {
-        nPercent = (nThornsPercent + 4) / 8;
-    }
-    else
-    {
-        nPercent = nThornsPercent;
-    }
-
+    const int nPercent = SKILLS_GetThornsPercent(pDefender, pAttacker);
     if (nPercent <= 0)
     {
         return;
@@ -296,8 +281,6 @@ void __fastcall SKILLS_ApplyThornsDamage(D2GameStrc* pGame, D2UnitStrc* pAttacke
     SUNITDMG_ExecuteEvents(pGame, pDefender, pAttacker, 1, &damage);
     SUNITDMG_ExecuteMissileDamage(pGame, pDefender, pAttacker, &damage);
 }
-
-int __stdcall sub_M121_Emit_005D1080(D2UnitStrc* pDefender, D2UnitStrc* pAttacker) { return SKILLS_GetThornsPercent(pDefender, pAttacker); }
 
 // 0x005D1170
 int __fastcall SKILLS_SrvDo125_WakeOfDestruction(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)

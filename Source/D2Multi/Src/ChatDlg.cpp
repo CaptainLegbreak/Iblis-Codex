@@ -3521,12 +3521,6 @@ void __fastcall CHATDLG_SetPlayerName(int nPlayerId, int nDataLength, const char
     CHATDLG_UpdateNameListText();
 }
 
-void __stdcall sub_M113_Emit_0043F8A0(const char* szFirst, const char* szSecond)
-{
-    CHATDLG_SaveDefaultChannel(szFirst);
-    CHATDLG_SaveDefaultChannel(szSecond);
-}
-
 // 0x00440DB0
 int __stdcall CHATDLG_OnQuitMessage(int nArg)
 {
@@ -4481,7 +4475,7 @@ void __fastcall CHATDLG_RunCommand(char* szText)
     {
         char szChannel[0x20];
         CHATDLG_GetArgument(0x20, szText, szChannel);
-        SRegSaveString("Diablo II", "Default Channel", 0, szChannel);
+        CHATDLG_SaveDefaultChannel(szChannel);
         return;
     }
 

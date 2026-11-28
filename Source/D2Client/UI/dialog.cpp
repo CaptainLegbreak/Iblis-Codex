@@ -949,7 +949,12 @@ void __fastcall DIALOG_DrawDialog(D2ClientDialogStrc* pDialog)
         int nColor = pLine->nType;
         D2Win_10127_SetFont(pLine->nFont);
         int nLineY = pDialog->nY;
-        // volatile: the original adds dialog y and the offset first, then the line height
+        // volatile: what it changes is which of nLineY and nLineX gets ebx. Read through the cast,
+        // nOffsetY is not a register candidate, so this block references six candidates and not
+        // seven; a variable's priority here is its uses times that number, nLineY has more uses in
+        // this block and nLineX more after it, and with six nLineX comes out ahead by 4 and takes
+        // ebx with nLineY kept in its stack slot, as in the original (with seven it is the reverse).
+        // 18 plain forms of the two sums and their declarations leave the count at seven.
         nLineY += *(volatile int*)&nOffsetY;
         nLineY += pLine->nHeight;
         const int nLineX = pLine->nX + pDialog->nX;

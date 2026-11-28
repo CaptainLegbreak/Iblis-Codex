@@ -31665,20 +31665,6 @@
      "length": 324,
      "name": "D2Win_COMMANDS_MouseButton"
     }
-   ],
-   "flags": [
-    "/nologo",
-    "/c",
-    "/TP",
-    "/Zl",
-    "/Z7",
-    "/Gy",
-    "/MT",
-    "/O2",
-    "/Oy-",
-    "/Ob1",
-    "/Gd",
-    "/GS-"
    ]
   },
   {
@@ -45388,7 +45374,7 @@
     {
      "va": "0x0056A6F0",
      "length": 30,
-     "name": "?PLRSAVE2_SetSkillIfLevelSet@@YIXPAUGame@@PAUUnit@@HUSkillLevel@@@Z"
+     "name": "?PLRSAVE2_SetSkillIfLevelSet@@YIXPAUD2GameStrc@@PAUD2UnitStrc@@HUD2SaveSkillLevelStrc@@@Z"
     },
     {
      "va": "0x0056A710",
@@ -53244,7 +53230,7 @@
     {
      "va": "0x005A5470",
      "length": 22,
-     "name": "?MONSTERMODE_GetAttackResultFlags@@YIGPAUGame@@PAUUnit@@1UStatValue@@H@Z"
+     "name": "?MONSTERMODE_GetAttackResultFlags@@YIGPAUD2GameStrc@@PAUD2UnitStrc@@1HH@Z"
     },
     {
      "va": "0x005A5490",

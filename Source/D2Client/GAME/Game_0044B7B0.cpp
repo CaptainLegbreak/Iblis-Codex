@@ -179,7 +179,7 @@ extern int gbInitHandlersResult;                                                
 
 extern D2DataTablesStrc* sgptDataTables;                                                                    // 0x00744304
 
-extern char gaClientState_007A0480[0x80];                                                                   // 0x007A0480
+extern char gnClientState[0x80];                                                                   // 0x007A0480
 
 extern D2ClientCallbackFn gpfnClientCallback;                                                      // 0x007A0484
 
@@ -296,7 +296,7 @@ extern "C" void __stdcall TEXT_FreeTextHeader(Allocation* allocation); // 0x0066
 
 extern "C" Context* gContext; // 0x007A0634
 
-extern "C" unsigned char gDeferred; // 0x007A060E
+extern "C" unsigned char gbEnvironmentPending; // 0x007A060E
 
 extern "C" unsigned int gCleanupState;
 
@@ -392,7 +392,7 @@ void __cdecl GAME_InitGameState()
     gbEndScreenDismissed = 0;
     gbActUnloaded = 0;
     gbStandStillHeld = 0;
-    memset(gaClientState_007A0480, 0, sizeof(gaClientState_007A0480));
+    memset(gnClientState, 0, sizeof(gnClientState));
     FOG_CreateNewPoolSystem(&gpMemPool, "Client Pool System", 0x40000, 0x1000);
     CUNIT_SetPlayerUnit(0);
     GAME_ReadColorFlag();

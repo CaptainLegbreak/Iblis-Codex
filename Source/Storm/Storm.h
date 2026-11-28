@@ -96,11 +96,9 @@ extern char gszTypeNameUInt[]; // 0x00708874
 extern const char gszEmptyString[]; // 0x006CC837
 extern const char gszSBmpSource[]; // 0x006FCC58
 extern const char gszBREAKCMDTypeName[]; // 0x007088D8
-extern const char* const z_errmsg[10]; // 0x006D3848
 extern const int gaADPCMIndexTable_006CFCB8[]; // 0x006CFCB8
 extern const int gaADPCMStepTable_006CFD38[]; // 0x006CFD38
 extern const unsigned char gCharacterClass[]; // 0x0074C5C8
-extern const unsigned long crc_table[8][256]; // 0x006D17C8
 extern const unsigned short gawTranslateTable[]; // 0x006FCFC0
 extern const unsigned short gawDosTranslateTable[]; // 0x006FD1C0
 extern const unsigned short gawTranslateTable_006FCFC0[]; // 0x006FCFC0
@@ -136,30 +134,9 @@ void __stdcall SMemZero(void* pDest, unsigned int nSize); // 0x0041D300
 
 // Storm's assertion in a release build: the condition is not checked, the compiler is told it holds
 #define SASSERT(expr) __assume(expr)
-#define DOLIT4 c ^= *buf4++; \
-        c = crc_table[3][c & 0xff] ^ crc_table[2][(c >> 8) & 0xff] ^ \
-            crc_table[1][(c >> 16) & 0xff] ^ crc_table[0][c >> 24]
-#define DOLIT32 DOLIT4; DOLIT4; DOLIT4; DOLIT4; DOLIT4; DOLIT4; DOLIT4; DOLIT4
-#define Z_NEED_DICT     2
-#define ERR_MSG(err) z_errmsg[Z_NEED_DICT - (err)]
 #define INVALID_FILE_HANDLE ((void*)-1)
-#define MAX_WBITS       15
 #define OFFSET(T,F) ((unsigned int)&(((T*)0)->F))
 #include "SValidate.h"
-#define ZSWAP32(q) ((((q) >> 24) & 0xff) + (((q) >> 8) & 0xff00) + \
-                    (((q) & 0xff00) << 8) + (((q) & 0xff) << 24))
-#define Z_BLOCK         5
-#define Z_BUF_ERROR     (-5)
-#define Z_DATA_ERROR    (-3)
-#define Z_DEFAULT_COMPRESSION (-1)
-#define Z_DEFLATED      8
-#define Z_FINISH        4
-#define Z_FIXED         4
-#define Z_MEM_ERROR     (-4)
-#define Z_NULL          0
-#define Z_OK            0
-#define Z_STREAM_END    1
-#define Z_STREAM_ERROR  (-2)
 #define _INTSIZEOF(n) ((sizeof(n) + sizeof(int) - 1) & ~(sizeof(int) - 1))
 #define va_start(ap, v) (ap = (va_list)&v + _INTSIZEOF(v))
 
