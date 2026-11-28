@@ -85,7 +85,7 @@ void __stdcall PATH_SetUnitDeadCollision(D2UnitStrc* pUnit, int nArg); // 0x0064
 
 
 
-int __fastcall sub_004B9A00(int nSoundId, D2UnitStrc* pUnit, int nArg2, int nArg3, int nArg4); // 0x004B9A00
+int __fastcall SOUNDINST_PlaySound(int nSoundId, D2UnitStrc* pUnit, int nDelay, int nArg3, int nArg4); // 0x004B9A00
 
 
 D2UnitStrc* __fastcall sub_004C5EB0_FindDestination(D2UnitStrc* pUnit, int nX, int nY, int nRange, int nArg5, int nUnitId, int nArg7); // 0x004C5EB0
@@ -129,7 +129,7 @@ inline int UNITS_GetYInline(D2UnitStrc* pUnit)
     }
 }
 
-void __stdcall sub_006488A0_SetDirection(D2DynamicPathStrc* pPath, int nDirection); // 0x006488A0
+void __stdcall PATH_SetDirection(D2DynamicPathStrc* pDynamicPath, unsigned char nDirection); // 0x006488A0
 
 extern "C" int __cdecl PLAYER_GetScreenOffsetX(); // 0x0045AFC0
 
@@ -570,14 +570,14 @@ static int __stdcall SKILLSBAR_UpdateLeap(D2UnitStrc* pUnit, D2SkillStrc* pSkill
     if (bMonster)
     {
 // build: symbol ?UNITSND_GetFootstepSound@* 0x004CAEB0
-        sub_004B9A00(UNITSND_GetFootstepSound(pUnit, 1), pUnit, 0, 0, 0);
+        SOUNDINST_PlaySound(UNITSND_GetFootstepSound(pUnit, 1), pUnit, 0, 0, 0);
         if (nBaseId == MONSTER_SANDLEAPER1)
             SKILLSBAR_LeapBounceFromTarget(pUnit, pSkill, nX, nY);
         return 1;
     }
 
-    sub_004B9A00(UNITSND_GetFootstepSound(pUnit, 1), pUnit, 0, 0, 0);
-    sub_004B9A00(0x9D5, pUnit, 0, 0, 0);
+    SOUNDINST_PlaySound(UNITSND_GetFootstepSound(pUnit, 1), pUnit, 0, 0, 0);
+    SOUNDINST_PlaySound(0x9D5, pUnit, 0, 0, 0);
     return 1;
 }
 
@@ -719,7 +719,7 @@ int __fastcall SKILLSBAR_SkillCltDoLeapAttack(D2UnitStrc* pUnit, int nSkillId, i
             {
                 UNITS_SetTargetUnitForDynamicUnit(pUnit, pTarget);
                 CUNIT_SetPathTargetToTargetUnit(pUnit, 0);
-                sub_004B9A00(UNITSND_GetDirectionRate(pUnit, UNITS_GetHitClass(pUnit)), pUnit, 0, 0, 0);
+                SOUNDINST_PlaySound(UNITSND_GetDirectionRate(pUnit, UNITS_GetHitClass(pUnit)), pUnit, 0, 0, 0);
                 nResult = 1;
             }
             else
@@ -757,7 +757,7 @@ void __fastcall SKILLSBAR_RotateUnitDirection(D2UnitStrc* pUnit, int nArg, int b
     }
 
     const int nDirection = PATH_GetDirection(pPath);
-    sub_006488A0_SetDirection(pPath, (bForward ? nDirection + 0x15 : nDirection + 0x2A) % 64);
+    PATH_SetDirection(pPath, (bForward ? nDirection + 0x15 : nDirection + 0x2A) % 64);
 
     int nX;
     int nY;
@@ -775,7 +775,7 @@ void __fastcall SKILLSBAR_RotateUnitDirection(D2UnitStrc* pUnit, int nArg, int b
 
     const int nUnitType = pUnit ? pUnit->dwUnitType : UNIT_INVALID;
     GFX_DrawUnit(pUnit, nArg, nX, nY, nUnitType == 0, 0);
-    sub_006488A0_SetDirection(pPath, nDirection);
+    PATH_SetDirection(pPath, nDirection);
 }
 
 

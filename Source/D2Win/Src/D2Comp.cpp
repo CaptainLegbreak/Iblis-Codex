@@ -197,7 +197,6 @@ extern const char gszGuildSuffix[]; // 0x006DCE64
 
 Unicode* __fastcall sub_005267E0(Unicode*,const Unicode*); // 0x005267E0
 
-Unicode* __fastcall sub_00526700(Unicode*,const Unicode*); // 0x00526700
 
 int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
 
@@ -1920,7 +1919,7 @@ int __fastcall D2COMP_DrawCompositeLabel(D2CompositeUnitStrc* unit)
   Unicode::win2Unicode(titleText,title,255);
   memset(text,0,sizeof(text));
   sub_005267E0(text,titleText);
-  sub_00526700(text,(Unicode*)unit->wszCharName);
+  Unicode::strcat(text,(Unicode*)unit->wszCharName);
  }else{
   if(unit->dwProductCode=='D2DV' || unit->dwProductCode=='D2ST' || unit->dwProductCode=='D2XP')
    sub_005267E0(text,(Unicode*)unit->wszCharName);
@@ -1929,10 +1928,10 @@ int __fastcall D2COMP_DrawCompositeLabel(D2CompositeUnitStrc* unit)
  Unicode decoration[256];
  if(UNICODE_StrLen((Unicode*)unit->wszGuildTag)){
   sub_00526320_ToUnicode(decoration,gszGuildPrefix,256);
-  sub_00526700(text,decoration);
-  sub_00526700(text,(Unicode*)unit->wszGuildTag);
+  Unicode::strcat(text,decoration);
+  Unicode::strcat(text,(Unicode*)unit->wszGuildTag);
   sub_00526320_ToUnicode(decoration,gszGuildSuffix,256);
-  sub_00526700(text,decoration);
+  Unicode::strcat(text,decoration);
  }
  D2Win_10127_SetFont(12);
  D2COMP_TruncateTextToWidth(text,120);
@@ -1997,7 +1996,7 @@ ShowLevel:
                 }
 
                 sub_00526320_ToUnicode(wszText, "Realm: ", 256);
-                sub_00526700(wszText, (Unicode*)pCompositeUnit->wszRealmName);
+                Unicode::strcat(wszText, (Unicode*)pCompositeUnit->wszRealmName);
                 D2COMP_AddHoverTextLine(wszText, lines, &nCount, &nWidth, &nHeight);
             }
         }
@@ -2081,7 +2080,7 @@ ShowLevel:
     }
 
     sub_00526320_ToUnicode(wszText, "Account Name: ", 256);
-    sub_00526700(wszText, (Unicode*)pCompositeUnit->wszAccountName);
+    Unicode::strcat(wszText, (Unicode*)pCompositeUnit->wszAccountName);
     D2COMP_AddHoverTextLine(wszText, lines, &nCount, &nWidth, &nHeight);
 
     const int nBoxHeight = nHeight + 6;
