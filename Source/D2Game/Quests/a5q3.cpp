@@ -1414,7 +1414,7 @@ void __fastcall ACT5Q3_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2Q
         packet.nQuestId = 33;
         D2ItemsTxt* pItemsTxt = DATATBLS_GetItemsTxtRecord(nItemClassId);
         if (pItemsTxt && pItemsTxt->wDropSound > 0)
-            packet.field_4 = pItemsTxt->wDropSound;
+            packet.nParam = pItemsTxt->wDropSound;
         SCMD_SendPacket0x5D(UnitGetClient(pQuestArg->pPlayer, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q3.cpp", 0x375), &packet);
         QUESTRECORD_SetQuestState(pQuestFlags, 37, 9);
         if (QUESTRECORD_GetQuestState(pQuestFlags, 37, 8))
