@@ -54941,7 +54941,7 @@
     {
      "va": "0x005E2CD0",
      "length": 162,
-     "name": "?AITHINK_InitializeMountedImpSkills@@YIXPAXPAUUnit@@PAUTick@@@Z"
+     "name": "?AITHINK_InitializeMountedImpSkills@@YIXPAUD2GameStrc@@PAUD2UnitStrc@@PAUD2AiTickParamStrc@@@Z"
     },
     {
      "va": "0x005E2D80",

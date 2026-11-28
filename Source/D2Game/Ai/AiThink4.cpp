@@ -665,12 +665,6 @@ int __fastcall sub_00573520_GetLevelIdFromUnit(D2UnitStrc* pUnit); // 0x00573520
 
 #define GRISWOLD_WALK_FLAGS 7
 
-struct Control;
-
-struct MonStats;
-
-struct Tick;
-
 enum D2C_MegademonAIParams
 {
     MEGADEMON_AI_PARAM_INFERNO_RANGED_CHANCE_PCT = 0,
@@ -682,28 +676,9 @@ enum D2C_MegademonAIParams
 };
 
 
-struct Control
-{
-    char controlPad[0x18];
-    int params[2];
-};
-
-struct MonStats
-{
-    char statsPad[0x170];
-    short skills[8];
-};
-
-struct Tick
-{
-    Control* control;
-    char pad4[0x18];
-    MonStats* stats;
-};
-
 extern const int skill_choices[2][2]; // 0x006E34E0
 
-Skill* __fastcall sub_006439B0(D2UnitStrc*,int,int); // 0x006439B0
+D2SkillStrc* __fastcall SKILLS_GetSkillById(D2UnitStrc* pUnit, int nSkillId, int nOwnerGUID); // 0x006439B0
 
 #define PATHTYPE_TOWARD 2
 
@@ -2489,19 +2464,21 @@ void __fastcall AITHINK_Fn121_MinionSpawner(D2GameStrc* pGame, D2UnitStrc* pUnit
 }
 
 // 0x005E2CD0
-void __fastcall AITHINK_InitializeMountedImpSkills(void* game,D2UnitStrc* unit,Tick* tick)
+void __fastcall AITHINK_InitializeMountedImpSkills(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam)
 {
-    int choice=SEED_RollRandomNumber_005E0C80(&unit->pSeed)&1;
-    for (int i=0;i<2;++i) {
-        choice=(choice+1)%2;
-        if (sub_006439B0(unit,tick->stats->skills[skill_choices[choice][0]],-1)) {
-            tick->control->params[0]=skill_choices[choice][0];
-            tick->control->params[1]=skill_choices[choice][1];
+    int nChoice = SEED_RollRandomNumber_005E0C80(&pUnit->pSeed) & 1;
+    for (int i = 0; i < 2; ++i)
+    {
+        nChoice = (nChoice + 1) % 2;
+        if (SKILLS_GetSkillById(pUnit, pAiTickParam->pMonstatsTxt->nSkill[skill_choices[nChoice][0]], -1))
+        {
+            pAiTickParam->pAiControl->dwAiParam[1] = skill_choices[nChoice][0];
+            pAiTickParam->pAiControl->dwAiParam[2] = skill_choices[nChoice][1];
             return;
         }
     }
-    tick->control->params[0]=0;
-    tick->control->params[1]=0;
+    pAiTickParam->pAiControl->dwAiParam[1] = 0;
+    pAiTickParam->pAiControl->dwAiParam[2] = 0;
 }
 
 static inline D2AiControlStrc* AIGENERAL_GetAiControlFromUnit_005E0160(D2UnitStrc* pUnit)
