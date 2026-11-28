@@ -201,10 +201,6 @@ extern int gbStandStillHeld; // 0x007A0664
 
 extern int gbRunKeyHeld; // 0x007A065C
 
-extern int gbRightButtonDown; // 0x007A0654
-
-extern int gbRightClickConsumed; // 0x007A0670
-
 extern int gbClickHandled; // 0x007A0658
 
 extern void* ghAccelerators; // 0x007A0708

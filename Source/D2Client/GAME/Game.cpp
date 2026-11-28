@@ -297,9 +297,14 @@ int gbAlwaysRun; // 0x007A0660
 
 int gbStandStillHeld; // 0x007A0664
 
-int gbRightButtonDown; // 0x007A0654
+// The six mouse and end-screen flags (gbRightButtonDown, gbLeftButtonDown, gbRightClickConsumed, gbEndScreenDismissed,
+// gbLeftClickRepeating, gbEndScreenButtonPressed) are static: every reference to them in the image lies in this
+// file's functions (0x0044BF20-0x0044EFA0), and the two end-screen handlers (0x0044E460, 0x0044E4F0) schedule their
+// stores around the SMsgBreakHandlerChain call the way the image does only when the compiler knows no other file
+// can see them.
+static int gbRightButtonDown; // 0x007A0654
 
-int gbLeftButtonDown; // 0x007A0650
+static int gbLeftButtonDown; // 0x007A0650
 
 int gbCinematicExit; // 0x007A0674
 
@@ -428,7 +433,7 @@ void __cdecl SELECT_ResetHoverClassIds(); // 0x00467A00
 
 unsigned char gnBetaScreenIndex; // 0x007A060D
 
-int gbRightClickConsumed;                                                                                     // 0x007A0670
+static int gbRightClickConsumed;                                                                                     // 0x007A0670
 
 void* __cdecl WINDOW_GetWindow(); // 0x004F59A0
 
@@ -455,7 +460,7 @@ int gbClickHandled; // 0x007A0658
 
 int __stdcall SMsgBreakHandlerChain(void* pMsg); // 0x00420290
 
-int gbEndScreenDismissed; // 0x007A0608
+static int gbEndScreenDismissed; // 0x007A0608
 
 void __fastcall ROSTER_SetPrimaryClientFlag(int bClear); // 0x0047A9B0
 
@@ -1136,7 +1141,7 @@ extern D2McpCallbackFn gpfnMcpPacket08Callback; // 0x007992F8
 
 extern D2McpCallbackFn gpfnMcpPacket09Callback; // 0x007992FC
 
-int gbLeftClickRepeating; // 0x007A066C
+static int gbLeftClickRepeating; // 0x007A066C
 
 struct D2PoolSystemStrc;
 
@@ -1222,7 +1227,6 @@ extern int gdwUnloadCompleteTick;                                               
 
 int gdwGameStartTick; // 0x007A05F8
 
-extern int gbEndScreenDismissed;                                                                              // 0x007A0608
 
 int gbActUnloaded; // 0x007A0624
 
@@ -1550,7 +1554,7 @@ void __fastcall INV_PlayCinematic(int); // 0x00482EF0
 
 void __cdecl INV_ResetCinematicFlags(); // 0x00483310
 
-int gbEndScreenButtonPressed; // 0x007A0680
+static int gbEndScreenButtonPressed; // 0x007A0680
 
 D2CelFileStrc* gpLoadingCell; // 0x007A2794
 
@@ -2347,6 +2351,12 @@ static unsigned short __cdecl sub_0044BEC0_GetClickFlags_static()
     if (gbStandStillHeld)
         nFlags |= 4;
     return nFlags;
+}
+
+// 0x0044BFF0
+int __cdecl INV_IsRightClickConsumed()
+{
+    return gbRightClickConsumed != 0;
 }
 
 // 0x0044C000
@@ -4022,6 +4032,58 @@ void D2CommonStormHashTableAStrc::IGNORELIST_ClearStringTable()
     IGNORELIST_InternalClearStringTable(0);
 }
 
+typedef void (__stdcall* D2RecordHandlerFn)(int nArg1, int nArg2, int nArg3);
+D2RecordHandlerFn __fastcall sub_005173D3_SetRecordHandler(D2RecordHandlerFn pfnHandler); // 0x005173D3
+
+// 0x0044E200
+void __cdecl GAME_InitGameState()
+{
+    gtLoadingTimer.dwStart = 0;
+    gtLoadingTimer.dwLength = 0;
+    gnCinematicPlayed = 0;
+    gnPlayCinematic = 0;
+    gbEndScreenDismissed = 0;
+    gbActUnloaded = 0;
+    gbStandStillHeld = 0;
+    memset(gaClientState_007A0480, 0, sizeof(gaClientState_007A0480));
+    FOG_CreateNewPoolSystem(&gpMemPool, "Client Pool System", 0x40000, 0x1000);
+    CUNIT_SetPlayerUnit(0);
+    GAME_ReadColorFlag();
+    if (!gpClientView)
+        gpClientView = VIEW_CreateView();
+// build: symbol ?MINIPANEL_LoadResolution@* 0x0047F1D0
+    MINIPANEL_LoadResolution();
+    GAME_LoadLoadingScreen();
+// build: symbol ?UI_DrawLoadingScreen@* 0x004565E0
+    UI_DrawLoadingScreen(1);
+    if (gnGameType == 7 || gnGameType == 9 || gnGameType == 6 || gnGameType == 8)
+        MSG_UploadSaveFile(1);
+    sub_005173D3_SetRecordHandler(GAME_DestroyWindowAndGfx);
+    PALSHIFT_AllocPalShiftEntries();
+    D2CMP_LoadItemPalShifts();
+    SKILLS_InitGfxCaches(gpMemPool, 1);
+    gbLeavingGame = GAME_GetConnectFailed() != 0;
+    gdwUnloadCompleteTick = GetTickCount();
+    gdwGameStartTick = GetTickCount();
+    gpfnClientCallback = GAME_DrawGameView;
+    gnTickCounter = 0;
+    gnFrameCount = 0;
+    VIEW_SetViewPos(gpClientView, 0, 0);
+    PLAYER_SetPanelSlide(0);
+    gnSkillDelayUntil = 0;
+    CUNIT_ClearAiTargets();
+    sub_00473CE0_Nop();
+// build: symbol ?VIEW_ResetLevelEffects@* 0x0046BF90
+    VIEW_ResetLevelEffects();
+    gpAutomapRecord = (D2AutomapRecordStrc*)FOG_Alloc(8, ".\\GAME\\Game.cpp", 0x546, 0);
+    CUNIT_ClearUnitTables();
+    DLIGHTMAP_ClearLightGrid();
+    sub_00472320_InitWeather();
+    CHAT_ResetChatHistory();
+    gbCinematicExit = 0;
+    gbPositionalSound = 0;
+}
+
 // 0x0044E380
 void __fastcall GAME_ShowLoadingMessage(int nIndex)
 {
@@ -4071,6 +4133,61 @@ int __stdcall GAME_LoadingTimerCallback(void* pArg)
     return bResult;
 }
 
+
+// 0x0044E460
+void __stdcall GAME_HandleEndScreenButtonDown(SMSGHANDLER_PARAMS* pMsg)
+{
+    const int nBottom = gnScreenHeight - 0x50;
+    int nLeft = gnScreenWidth / 2 - 0x30;
+    const int nX = sub_00468730();
+    const int nY = sub_00468740();
+    if (nX >= nLeft && nX <= nLeft + 0x60 && nY >= nBottom - 0x20 && nY <= nBottom)
+    {
+        gbEndScreenButtonPressed = 1;
+        gbLeftButtonDown = 0;
+        gbRightButtonDown = 0;
+        gbLeftClickRepeating = 0;
+        gbRightClickConsumed = 0;
+        pMsg->bReturn = 1;
+        pMsg->lResult = 0;
+// build: symbol ?SMsgBreakHandlerChain@* 0x00420290
+        SMsgBreakHandlerChain(pMsg);
+        return;
+    }
+
+    gbLeftButtonDown = 0;
+    gbRightButtonDown = 0;
+    gbLeftClickRepeating = 0;
+    gbRightClickConsumed = 0;
+    pMsg->bReturn = 1;
+    pMsg->lResult = 0;
+    SMsgBreakHandlerChain(pMsg);
+}
+
+// 0x0044E4F0
+void __stdcall GAME_HandleEndScreenButtonUp(SMSGHANDLER_PARAMS* pMsg)
+{
+    gbEndScreenButtonPressed = 0;
+    const int nBottom = gnScreenHeight - 0x50;
+    int nLeft = gnScreenWidth / 2 - 0x30;
+    const int nX = sub_00468730();
+    const int nY = sub_00468740();
+    if (nX >= nLeft && nX <= nLeft + 0x60 && nY >= nBottom - 0x20 && nY <= nBottom)
+    {
+        gbEndScreenDismissed = 1;
+        pMsg->bReturn = 1;
+        pMsg->lResult = 0;
+        SMsgBreakHandlerChain(pMsg);
+        return;
+    }
+    gbLeftButtonDown = 0;
+    gbRightButtonDown = 0;
+    gbLeftClickRepeating = 0;
+    gbRightClickConsumed = 0;
+    pMsg->bReturn = 1;
+    pMsg->lResult = 0;
+    SMsgBreakHandlerChain(pMsg);
+}
 
 // 0x0044E5A0
 void __cdecl GAME_DrawEndGameCharInfo() {

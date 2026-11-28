@@ -273,22 +273,11 @@
     "extern \"C\" void __cdecl WINMAIN_HandleMcpCharListExpanded(); // 0x0044B180",
     "extern \"C\" void __cdecl WINMAIN_HandleMcpGameList(); // 0x0044B2D0",
     "extern \"C\" char gData_006F28F8[]; // 0x006F28F8",
-    "extern \"C\" void __cdecl GAME_HandleEndScreenButtonDown(); // 0x0044E460",
-    "extern \"C\" void __cdecl GAME_HandleEndScreenButtonUp(); // 0x0044E4F0",
     "extern \"C\" void __cdecl WINMAIN_StartSession(); // 0x0044BC30",
     "extern \"C\" void __cdecl WINMAIN_StopSession(); // 0x0044BD90"
    ],
    "fn_types": {},
    "include": "gen/data/Source/D2Client/GAME/Game.inc",
-   "lang": "cpp",
-   "state": "included"
-  },
-  "Source/D2Client/GAME/Game_0044D080.cpp": {
-   "bytes": 0,
-   "definitions": 0,
-   "externs": [],
-   "fn_types": {},
-   "include": "gen/data/Source/D2Client/GAME/Game_0044D080.inc",
    "lang": "cpp",
    "state": "included"
   },
@@ -31135,7 +31124,7 @@
     [
      8,
      "0x0044E460",
-     "names.json",
+     "owner",
      "GAME_HandleEndScreenButtonDown",
      0,
      "func"
@@ -31143,7 +31132,7 @@
     [
      20,
      "0x0044E460",
-     "names.json",
+     "owner",
      "GAME_HandleEndScreenButtonDown",
      0,
      "func"
@@ -31151,7 +31140,7 @@
     [
      32,
      "0x0044E4F0",
-     "names.json",
+     "owner",
      "GAME_HandleEndScreenButtonUp",
      0,
      "func"
@@ -31159,7 +31148,7 @@
     [
      44,
      "0x0044E4F0",
-     "names.json",
+     "owner",
      "GAME_HandleEndScreenButtonUp",
      0,
      "func"
