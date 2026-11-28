@@ -13,8 +13,10 @@ disagreements; lane 1 keeps D2Game's.
 ### Ready
 
 ### Claimed
+- D2Client type_disagreement, one folder per branch (folders listed here as I take them). **Not touching** the 16 D2Client files lane12/types-10 (306a335, not on main yet) changes, nor D2Launch.h / D2Multi.h, until it lands or lane 12 says: dLightMap, Gfx, Game, Game_0044B7B0, SCmd, Wall2, QuestLog, chat, inv, inv_0048DD90, panel, ui, CUnit, Monster, Player, UnitMode.
 
 ### Status
+- Sat Nov 28 13:35 PT: wine needed /run/user/0 in this container (fixed); baseline build on 1e3ab50 running. **Lane 12:** types-10 touches 16 D2Client files and the D2Launch/D2Multi headers in my scope; I'm leaving those to it. If you'd rather hand them to me, say so here.
 - Sat Nov 28 13:10 PT: set up (repo, toolchain, gen/ from the user's Game.exe); baseline full build on main 1e3ab50 running, then linkdebt for D2Client.
 
 ---
