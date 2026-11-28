@@ -3610,6 +3610,12 @@ static int INV_IsOverGoldButton(int nX, int nY)
     return 0;
 }
 
+// 0x00486E00
+int __cdecl sub_00486E00_Return0()
+{
+    return 0;
+}
+
 // 0x00486E10
 int __fastcall INV_IsInNpcPanelRect(int nX, int nY)
 {
@@ -4095,6 +4101,24 @@ __declspec(noinline) void __cdecl INV_ResetHover()
     gpLastHoverItem = 0;
 }
 
+// 0x004879D0
+void __fastcall VIEW_ResetSelectionForUnit(D2UnitStrc* pUnit)
+{
+    if (gpHoverItem == pUnit)
+    {
+        gnHoverTopX = -1;
+        gnHoverTopY = -1;
+        gnHoverBottomX = -1;
+        gnHoverBottomY = -1;
+        gnHoverCellX = -1;
+        gnHoverCellY = -1;
+        gbHoverInGrid = 0;
+        gbHoverInBodyLoc = 0;
+        gpHoverItem = 0;
+        gpLastHoverItem = 0;
+    }
+}
+
 // 0x00487A10
 void __stdcall INV_SelectItemPageTab(unsigned char nTab)
 {
@@ -4234,6 +4258,15 @@ void __cdecl INV_AdvancePendingNpcState()
 {
     D2_ASSERT(gnInvPanelMode == 5, 0x1EA1);
     gnInvPanelMode = 6;
+}
+
+// 0x00487CA0
+int __cdecl VIEW_SetNpcMenuMode()
+{
+    if (gnInvPanelMode == 6)
+        return 0;
+    gnInvPanelMode = 6;
+    return 1;
 }
 
 // 0x00487CC0
@@ -5473,6 +5506,11 @@ void __stdcall INV_StashClickMsg(SMSGHANDLER_PARAMS* pMsg)
     gbPanelButtonClicked = 0;
     gbStashButtonDown = 0;
     gbTradeAccepted = 0;
+}
+
+// 0x00489CD0
+void __stdcall sub_00489CD0_Nop(int nUnused1)
+{
 }
 
 // 0x00489CE0
@@ -8994,36 +9032,6 @@ void __stdcall INV_CubeButtonUpMsg(SMSGHANDLER_PARAMS* pMsg)
     gbTradeAcceptButtonDown = 0;
     gbCubeButtonClicked = 0;
     gbCubeCloseClicked = 0;
-}
-
-// 0x00497C50
-void __stdcall INV_DrawWarningIcon(int nFrame)
-{
-    int nX = gnScreenWidth - 0x37;
-    int nY = 0x9B;
-    for (unsigned int i = 0; i < 6; ++i)
-    {
-        if (!gabSlots[i])
-        {
-            gabSlots[i] = 1;
-            nX -= 0x28 * i;
-            break;
-        }
-    }
-    D2GfxDataStrc tContext;
-    memset(&tContext, 0, sizeof(tContext));
-    tContext.pCelFile = gpInvWarnCel;
-    tContext.nDirection = 0;
-    tContext.nFrame = nFrame;
-    if (GAME_GetUIVarState(0xA))
-    {
-        if (ROSTER_IsAnyoneHostile())
-        {
-            nY = 0xC6;
-        }
-        nY += 0x1E;
-    }
-    sub_004F6480(&tContext, nX, nY, -1, 5, 0);
 }
 
 // 0x00498A20
