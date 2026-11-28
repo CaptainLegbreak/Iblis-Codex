@@ -67,16 +67,16 @@ extern "C" char* __cdecl strcpy(char* szDest, const char* szSource);
 extern "C" const char* __fastcall ROSTER_GetEntryName(D2StoredUnitRecordStrc* pEntry); // 0x004795C0
 
 
-int __fastcall ROSTER_GetClassId(D2StoredUnitRecordStrc* pEntry); // 0x00479BA0
+extern "C" int __fastcall ROSTER_GetClassId(D2StoredUnitRecordStrc* pEntry); // 0x00479BA0
 
 
 
 
 
-int __fastcall ROSTER_GetPartyFlags(D2StoredUnitRecordStrc* pEntry); // 0x00479D20
+extern "C" int __fastcall ROSTER_GetPartyFlags(D2StoredUnitRecordStrc* pEntry); // 0x00479D20
 
 
-int __fastcall ROSTER_GetLevelId(D2StoredUnitRecordStrc* pEntry); // 0x0047A1E0
+extern "C" int __fastcall ROSTER_GetLevelId(D2StoredUnitRecordStrc* pEntry); // 0x0047A1E0
 
 
 D2PartyRowStrc* gpRosterUnits; // 0x007BF014
@@ -927,7 +927,7 @@ int __fastcall TEXT_GetCenteredStringX(unsigned short nStringIndex, int nCenterX
 
 
 
-int __fastcall ROSTER_IsMaleClass(D2StoredUnitRecordStrc* pEntry);                                                // 0x0047A670
+extern "C" int __fastcall ROSTER_IsMaleClass(D2StoredUnitRecordStrc* pEntry);                                                // 0x0047A670
 
 
 static void __stdcall PARTY_DrawButtonHint(unsigned short nString1, unsigned short nString2, int nCenterX, int nUnused, int nY2, int nY1, int nColor); // 0x0049AF60

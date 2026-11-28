@@ -1366,9 +1366,9 @@ const char* __stdcall UNITS_GetPlayerName(D2UnitStrc* pUnit); // 0x006221A0
 
 
 
-int __fastcall ROSTER_GetLevelId(D2StoredUnitRecordStrc* pEntry); // 0x0047A1E0
+extern "C" int __fastcall ROSTER_GetLevelId(D2StoredUnitRecordStrc* pEntry); // 0x0047A1E0
 
-void __fastcall ROSTER_GetPosition(D2StoredUnitRecordStrc* pEntry, int* pX, int* pY); // 0x0047A1B0
+extern "C" void __fastcall ROSTER_GetPosition(D2StoredUnitRecordStrc* pEntry, int* pX, int* pY); // 0x0047A1B0
 
 extern "C" const char* __fastcall ROSTER_GetEntryName(D2StoredUnitRecordStrc* pEntry); // 0x004795C0
 
@@ -1629,46 +1629,18 @@ void __fastcall sub_00457440_Nop(int nUnused)
 {
 }
 
-struct AUTOMAP_SetUnitFlag;
-
-struct Obj00457460;
-
-struct AUTOMAP_SetUnitFlag {
-    unsigned int dw00;
-    unsigned int dw04;
-    unsigned int dw08;
-    unsigned int f_C;
-    unsigned int dw10;
-    unsigned int dw14;
-    unsigned int dw18;
-    unsigned int dw1C;
-    unsigned int dw20;
-    unsigned int dw24;
-    unsigned int dw28;
-    unsigned int dw2C;
-    unsigned int dw30;
-    unsigned int dw34;
-    unsigned int dw38;
-    unsigned int dw3C;
-};
-
-struct Obj00457460 {
-    AUTOMAP_SetUnitFlag tPad000;
-    AUTOMAP_SetUnitFlag tPad040;
-    AUTOMAP_SetUnitFlag tPad080;
-    unsigned int dwUnknownC0;
-    unsigned int dwFlagsC4;
-};
-
-void __fastcall AUTOMAP_SetUnitFlag(D2UnitStrc* pUnit, int nArg, int nValue);                                      // 0x00457460
-
 // 0x00457460
-extern "C" __declspec(dllexport) void __fastcall AUTOMAP_SetUnitFlag(Obj00457460* pObj, unsigned int dwMask, int bSet) {
-    if (pObj) {
-        if (bSet) {
-            pObj->dwFlagsC4 |= dwMask;
-        } else {
-            pObj->dwFlagsC4 &= ~dwMask;
+extern "C" void __fastcall AUTOMAP_SetUnitFlag(D2UnitStrc* pUnit, unsigned int dwMask, int bSet)
+{
+    if (pUnit)
+    {
+        if (bSet)
+        {
+            pUnit->dwFlags |= dwMask;
+        }
+        else
+        {
+            pUnit->dwFlags &= ~dwMask;
         }
     }
 }
