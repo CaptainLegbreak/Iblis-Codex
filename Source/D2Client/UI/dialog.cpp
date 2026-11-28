@@ -196,12 +196,6 @@ int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
 Unicode* __fastcall sub_00526790(Unicode* pDest, const Unicode* pSource, int nCount); // 0x00526790
 
 
-struct ROSTER_SetCtrlState
-{
-    char unk0x00[0x5C];
-    int nState;
-};
-
 extern int gdwGlobal_007C0E5C; // 0x007C0E5C
 
 extern int gdwGlobal_007C0E54; // 0x007C0E54
@@ -991,10 +985,10 @@ void __fastcall DIALOG_SelectLine(D2ClientDialogStrc* pDialog, int nIndex)
 }
 
 // 0x004B8370
-extern "C" void __fastcall ROSTER_SetCtrlState(ROSTER_SetCtrlState* pCtrl, int nState)
+void __fastcall ROSTER_SetCtrlState(D2ClientDialogStrc* pCtrl, int nState)
 {
     D2_ASSERT(pCtrl, 1310);
-    pCtrl->nState = nState;
+    pCtrl->nMode = nState;
 }
 
 
