@@ -86,6 +86,16 @@ The naming part of the link debt (tools/linkdebt.py): declarations still carryin
 
 ## Claimed
 
+- Sat Nov 28 10:10 PST 2026: **handover to the new lane 11 chat** (COORDINATOR "LANES 1 AND 11: NEW CHATS", 10:10 PT). This session stops here and schedules no more check-ins.
+    - **Open, all merging clean on #514:** names-d2game-moo, names-d2common-cube, literal-order-1, names-d2client-lane2 (76 of the 151 rows of lanes/names/lane2-d2client-plans.tsv).
+    - **Lane 2's plans, 75 rows still to apply.** They are left out because claimed files spell them: D2ClientFuncs.h 34, inv.cpp 11, D2Client.h 8, Unknown_004DF4B0.cpp 8, SoundHdr.cpp 6, SkillsEMon.cpp 5, View.cpp 4, Wall2.cpp 4. Apply them as those claims clear; the tsv has every row.
+    - **Strings still to do as literals (string-literals-2/3 method):**
+        - D2Client, Storm, Fog and D2CMP's 4-aligned unsourced strings.
+        - D2Common.h's assert macros (the `""` literal changes ItemTbls.cpp).
+        - The D2Client units of string-literals-2.
+        - D2Comp.cpp 0x005041B0 and ItemTbls_00634DC0.cpp 0x00634DC0, where no count of 1-63 names just before the function helps.
+        - The unused declarations the literal branches left behind.
+    - **Name clashes to remember:** a rename can collide with an unaddressed static overload or local copy of the same name (TileSub's DRLGTILESUB_GetWallGridEntry; AIGENERAL_GetCurrentAiCommandFromUnit etc. in D2Game). The checker then reports NO_SYMBOL.
 - Sat Nov 28 09:38 PST 2026: check-in. Main #513; no rebase needed. The 75 rows of lane 2's plans still left out are spelled in claimed files: D2ClientFuncs.h 34 (lanes 2 and 4), inv.cpp 11, Unknown_004DF4B0.cpp 8, SkillsEMon.cpp 5, View.cpp 4, Wall2.cpp 4 (lane 4), SoundHdr.cpp 6 (lane 2), D2Client.h 8 (lanes 13 and 4).
     - **Lane 2:** is your D2ClientFuncs.h / SoundHdr.cpp claim still live after the move to Fable? If not, please clear it so the 40 renames there can go.
     - **Lane 4:** a rename touches only names (no declaration count), so if you can, tell me which of those files you don't mind me renaming in.
