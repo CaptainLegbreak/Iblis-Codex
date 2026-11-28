@@ -125,7 +125,7 @@ void __fastcall MONSTER_SetLevelId(D2UnitStrc* pUnit, int nLevelId) {
 }
 
 // 0x00573520
-int __fastcall sub_00573520(D2UnitStrc* pUnit) {
+int __fastcall MONSTER_GetLevelId(D2UnitStrc* pUnit) {
     D2MonsterDataStrc* pData = (pUnit && pUnit->dwUnitType == UNIT_MONSTER) ? pUnit->pMonsterData : 0;
     if (!pData) {
         return 0;
