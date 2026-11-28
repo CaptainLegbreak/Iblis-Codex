@@ -1,0 +1,32 @@
+D2COMMON_10170_PathSetTargetPos	PATH_SetTargetPos	renamed
+D2Win_10034_MixRGB	PALETTE_FindPaletteIndex	renamed
+gPacketState	gnTradeState	renamed
+gaSetPartialCounts_006DBD90	gaSetMaskToBonusMappingTable	left: a unit fails
+gbFlag_007BC9D4	gbCinematicStop	left: a unit fails
+gbFlag_007BC9D8	gbCinematicChain	left: a unit fails
+gdwMessageTick_007C02C8	gdwMessageTick	renamed
+gnGlobal_007C89E4	gtTimedHint	left: a unit fails
+gpDrlgAct_007A0634	gpAct	left: a unit fails
+gpGlobal_007A0634	gpAct	left: a unit fails
+gszDataGlobalPath	gszDataGlobal	left: a unit fails
+gszFormatInt_006D57BC	gszFormatD	left: a unit fails
+gtClientFlagsLow_00712EFC	gdwClientFlags	left: a unit fails
+gtClientFlags_00712EFC	gdwClientFlags	left: a unit fails
+gwGlobal_007C02C4	gnMessage	renamed
+sgptDataTable	sgptDataTables	left: a unit fails
+sub_00410A80_GetTime	SYSTEM_GetSyncTime	left: a unit fails
+sub_00420290_HandleMsg	SMsgBreakHandlerChain	left: a unit fails
+sub_00451E10_RegisterHandlerTable	AUTOMAP_UnregisterHandlerTable	renamed
+sub_00454600	GAME_GetBuySellButtonCells	left: a unit fails
+sub_00477EE0	INV_SendLeaveGame	left: a unit fails
+sub_00478600_SendPacket	MSG_SendShorts	left: a unit fails
+sub_0047CD80	ESCMENU_IsSoundEnabled	renamed
+sub_004B9A00	SOUNDINST_PlaySound	left: a unit fails
+sub_004BA790_ReleaseUnitSfx	SOUNDINST_UpdateUnitHint	renamed
+sub_004C5EB0_FindDestination	SKILLS_ScanFindUnit	renamed
+sub_004F51D0_IsPerspective	D2GFX_CheckPerspective	left: a unit fails
+sub_004F90A0	D2Win_10005	left: a unit fails
+sub_004FB480_SetActA	D2Win_10177	left: a unit fails
+sub_00514C90_GetSoundMode	D2SOUND_GetSoundMixerOption	renamed
+sub_006488A0_SetDirection	PATH_SetDirection	renamed
+szDataLocal_006D41A8	gszDataLocal	renamed
