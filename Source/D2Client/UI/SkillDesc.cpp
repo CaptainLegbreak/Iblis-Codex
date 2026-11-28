@@ -263,8 +263,6 @@ struct D2StaticPathStrc;
 
 struct D2MissileStrc;
 
-typedef void (__fastcall* MissileInitFunc)(D2UnitStrc*, int);
-
 unsigned int __fastcall SEED_RollLimitedRandomNumber(D2SeedStrc* pSeed, int nMax); // 0x0045C390
 
 
