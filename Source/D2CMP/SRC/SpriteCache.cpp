@@ -1101,30 +1101,7 @@ static D2SpriteCacheNodeStrc* __stdcall D2CMPSpriteCacheTakeNode(unsigned int nS
     EnterCriticalSection(&pCache->tLock);
     if (pCache->nCount != 0x1400 && pCache->nTotalSize + nSize <= pCache->nMaxSize)
     {
-        pNode = pCache->pFreeHead;
-        if (!pNode)
-        {
-            pNode = 0;
-        }
-        else if (pNode->dwFlags & 2)
-        {
-            pNode = 0;
-        }
-        else
-        {
-            D2SpriteCacheNodeStrc* pNext = pNode->pNext;
-            pCache->pFreeHead = pNext;
-            if (pNext)
-            {
-                pNext->pPrev = 0;
-            }
-            else
-            {
-                pCache->pFreeTail = 0;
-            }
-            pNode->pNext = 0;
-            pNode->pPrev = 0;
-        }
+        pNode = D2CMPSpriteCachePopFree(pCache);
         D2CMPSpriteCacheLinkTail(bLocked, pCache, pNode);
         D2_ASSERT(pNode, 0x993);
         pCache->nCount += 1;
