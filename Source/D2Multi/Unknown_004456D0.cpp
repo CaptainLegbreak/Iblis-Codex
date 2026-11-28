@@ -4,6 +4,7 @@
 #include "StormApi.h"
 #include "D2LangApi.h"
 #include "FogApi.h"
+#include "D2WinControls.h"
 
 struct D2LaunchResultStrc
 {
@@ -28,7 +29,7 @@ int __fastcall CHATDLG_SetupLogin(D2LaunchLoginStrc* pLogin, const char* szText0
 void __fastcall CHATDLG_ShowTimedMessage(const Unicode* pText, D2LaunchCallback pfnDone); // 0x004401C0
 int __stdcall CHATDLG_CheckStartAdvResult(int nUnused); // 0x00443840
 int __stdcall D2Win_RunMessageLoop(D2LaunchCallback pfnCallback); // 0x004FA590
-const Unicode* __fastcall D2Win_10077_EDITBOX_GetText(D2WinControlStrc* pControl); // 0x004FDD90
+const Unicode* __fastcall D2Win_10077_EDITBOX_GetText(D2WinEditBoxStrc* pEditBox); // 0x004FDD90
 extern "C" const char gszMaxPlayer[]; // 0x006D57C0
 extern "C" const char gszLvlRest[]; // 0x006D57CC
 extern "C" const char gszDiffLevel[]; // 0x006D57DC
@@ -56,23 +57,23 @@ int __stdcall sub_004456D0_SubmitCreateGame(int nArg)
     if (!sub_004F9710_TestFlag(gpCreateButton))
         return 0;
 
-    pName = D2Win_10077_EDITBOX_GetText(gpCreateName);
+    pName = D2Win_10077_EDITBOX_GetText(static_cast<D2WinEditBoxStrc*>(gpCreateName));
     if (pName)
     {
         UNICODE_ToAscii(szName, pName, 0xFF);
         if (strlen(szName) < 1)
             return 0;
 
-        pPassword = D2Win_10077_EDITBOX_GetText(gpCreatePassword);
-        pDesc = D2Win_10077_EDITBOX_GetText(gpCreateDesc);
+        pPassword = D2Win_10077_EDITBOX_GetText(static_cast<D2WinEditBoxStrc*>(gpCreatePassword));
+        pDesc = D2Win_10077_EDITBOX_GetText(static_cast<D2WinEditBoxStrc*>(gpCreateDesc));
 // build: symbol ?MCPCONNECT_QueryAddress@* 0x00449B30
         if (MCPCONNECT_QueryAddress())
         {
-            const Unicode* pMaxPlayers = D2Win_10077_EDITBOX_GetText(gpMaxPlayerControl);
+            const Unicode* pMaxPlayers = D2Win_10077_EDITBOX_GetText(static_cast<D2WinEditBoxStrc*>(gpMaxPlayerControl));
             tLogin.nValue0x44 = 1;
             if (sub_00500960_IsPressed(gpLevelDiffCheck))
             {
-                const Unicode* pLevel = D2Win_10077_EDITBOX_GetText(gpLevelDiffEdit);
+                const Unicode* pLevel = D2Win_10077_EDITBOX_GetText(static_cast<D2WinEditBoxStrc*>(gpLevelDiffEdit));
                 UNICODE_ToAscii(szNumber, pLevel, 3);
                 tLogin.nValue0x45 = atoi(szNumber);
             }
@@ -135,7 +136,7 @@ int __stdcall sub_004456D0_SubmitCreateGame(int nArg)
         else
         {
             char szValue[5];
-            const Unicode* pValue = D2Win_10077_EDITBOX_GetText(gpMaxPlayerControl);
+            const Unicode* pValue = D2Win_10077_EDITBOX_GetText(static_cast<D2WinEditBoxStrc*>(gpMaxPlayerControl));
             UNICODE_ToUtf8(szValue, pValue, 5);
             SRegSaveValue("Diablo II", "MAX_PLAYER", 0, atoi(szValue));
             SRegSaveValue("Diablo II", "DIFF_LEVEL", 0, gnDiffSelect);
@@ -145,7 +146,7 @@ int __stdcall sub_004456D0_SubmitCreateGame(int nArg)
             }
             else
             {
-                pValue = D2Win_10077_EDITBOX_GetText(gpLevelDiffEdit);
+                pValue = D2Win_10077_EDITBOX_GetText(static_cast<D2WinEditBoxStrc*>(gpLevelDiffEdit));
                 UNICODE_ToUtf8(szValue, pValue, 5);
                 SRegSaveValue("Diablo II", "LVL_REST", 0, atoi(szValue));
             }

@@ -4,11 +4,12 @@
 #include "D2StormTypes.h"
 #include "D2LangApi.h"
 #include "D2WinApi.h"
+#include "D2WinControls.h"
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount();                                    // 0x006CC260
 extern "C" unsigned int __cdecl strlen(const char* szString);
 const Unicode* __fastcall D2Win_10048(D2WinControlStrc* pControl);                                 // 0x004FBB30
-void __fastcall EDITBOX_SetText(D2WinControlStrc* pControl, const Unicode* pText);                 // 0x004FF5A0
+int __fastcall EDITBOX_SetText(D2WinEditBoxStrc* pEditBox, const Unicode* pText); // 0x004FF5A0
 
 extern D2LaunchGameRecStrc gaNewGames[];                                                           // 0x0077BDC8
 extern D2WinControlStrc* gpJoinName;                                                               // 0x00798BD4
@@ -27,7 +28,7 @@ static void CHATDLG_ShowGameInfo(int nIndex)
         sub_004FCF80_SetTextA(gpGameInfoText, &pGame->szName[0x10]);
         sub_004FCF80_SetTextA(gpGameInfoText, "");
     }
-    D2Win_10053(gpGameInfoText, 0);
+    D2Win_10053(static_cast<D2WinTextBoxStrc*>(gpGameInfoText), 0);
     if (pGame->szName)
     {
         sub_004FFE10_SetTextA(gpJoinName, pGame->szName);
@@ -74,7 +75,7 @@ int __stdcall sub_004450D0_OnGameListEvent(SMSGHANDLER_PARAMS* pMsg)
                 {
                 }
                 CHATDLG_SetPendingText(szText, gwRequestId);
-                EDITBOX_SetText(gpJoinName, pText);
+                EDITBOX_SetText(static_cast<D2WinEditBoxStrc*>(gpJoinName), pText);
                 CONTROL_SetFocusedEditBox(0);
             }
         }
