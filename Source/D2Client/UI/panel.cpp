@@ -787,7 +787,7 @@ void __cdecl PANEL_DrawStaminaBar()
 }
 
 // 0x00497780
-static int __cdecl sub_00497780_Bounds(int nX,int nY)
+static int __cdecl PANEL_IsInMiniPanelButton(int nX,int nY)
 {
     int nHalf=gnScreenWidth / 2;
     if (nX >= nHalf + -8 && nX <= nHalf + 5
@@ -914,7 +914,7 @@ void __stdcall PANEL_OnMouseClick(SMSGHANDLER_PARAMS* pMsg)
             gdwShowMpText=!gdwShowMpText;
             sub_004150E0_SaveValue("Diablo II","Show MP Text",0,gdwShowMpText);
         }
-        else if (sub_00497780_Bounds(nX,nY))
+        else if (PANEL_IsInMiniPanelButton(nX,nY))
         {
             gbMiniPanelButtonDown=1;
             gbControlPanelClicked=1;

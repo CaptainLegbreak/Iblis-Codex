@@ -126,7 +126,7 @@ int __cdecl INV_IsPopupDismissed()
 }
 
 // 0x0045FDE0
-void __cdecl sub_0045FDE0_DrawLoadingScreen()
+void __cdecl UI_DrawLoadingScreen2()
 {
     if (WINDOW_GetState())
         return;

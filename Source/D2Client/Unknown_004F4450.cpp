@@ -35,7 +35,7 @@ static inline int UNITS_GetYPosition(D2UnitStrc* unit)
 }
 
 // 0x004F4450
-int __fastcall sub_004F4450_InitializeSkillTarget(D2UnitStrc* unit, int skillId, int skillLevel)
+int __fastcall SKILLS_InitializeSkillTarget(D2UnitStrc* unit, int skillId, int skillLevel)
 {
     D2SkillsTxt* record = 0;
     if (skillId >= 0 && skillId < sgptDataTables->nSkillsTxtRecordCount)
