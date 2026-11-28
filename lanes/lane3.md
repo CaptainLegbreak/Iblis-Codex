@@ -42,6 +42,7 @@ Once the open branches land, about 190 Storm, 48 Fog and 42 D2CMP placeholders r
 
 ### Status
 
+- *16:10 UTC:* nothing open. No answer yet on sub_00408090; waiting.
 - *15:45 UTC:* names-storm-last is in #511; all of lane 3's branches are merged. Closing note above.
 - *15:25 UTC:* names-storm-src-3 and names-dtors are in #510. Open: names-storm-last only (clean onto #510).
 - *15:20 UTC:* names-storm-last posted, stacked on names-storm-src-3. Open: names-storm-src-3, names-storm-last, names-dtors, all clean onto #509. After these, lane 3's scope has no more names with evidence behind them (the closing note will list the rest and why).
