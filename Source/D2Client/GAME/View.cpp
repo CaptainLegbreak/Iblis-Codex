@@ -612,19 +612,19 @@ void __fastcall VIEW_PrepareSceneLighting(D2ViewStrc* pView)
         }
     }
 
-    if (pView->dwDrawFlags & gdwBitMasks[0])
+    if (pView->tGrid.dwFlags & gdwBitMasks[0])
     {
         sub_004DF480_UpdateAllTileLights(pView);
     }
 // build: symbol ?WALL2_UpdateView@* 0x004DED10
     WALL2_UpdateView(pView);
     sub_00473C00_DrawWeatherLayers();
-    if (pView->dwDrawFlags & gdwBitMasks[3])
+    if (pView->tGrid.dwFlags & gdwBitMasks[3])
     {
         ((D2CellGridViewStrc*)pView)->sub_004DF510_DrawCellNodes();
     }
     sub_004DF1C0(pView);
-    if (pView->dwDrawFlags & gdwBitMasks[1])
+    if (pView->tGrid.dwFlags & gdwBitMasks[1])
     {
         DFLOOR_UpdateFloorView(pView);
     }

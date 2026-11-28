@@ -21,6 +21,30 @@ struct D2ViewCellStrc
     D2TileLightNodeStrc* pList; // 0x20
 };
 
+struct D2ViewNodeStrc
+{
+    int nType; // 0x00
+    int nX; // 0x04
+    int nY; // 0x08
+    void* pObject; // 0x0C
+    D2ViewNodeStrc* pNext; // 0x10
+};
+
+// The part of the view the wall pass fills (WALL2_VisitRoom's callbacks take it): the node pool and the cell grid.
+struct D2ViewGridStrc
+{
+    unsigned int dwFlags; // 0x00
+    D2ViewNodeStrc aNodes[3000]; // 0x04
+    unsigned int nNodeCount; // 0xEA64
+    int nOriginX; // 0xEA68
+    int nOriginY; // 0xEA6C
+    D2ViewCellStrc* pCells; // 0xEA70
+    int nCellCount; // 0xEA74
+    int nSize; // 0xEA78
+    int nWidth; // 0xEA7C
+    int nHeight; // 0xEA80
+};
+
 struct D2ViewStrc
 {
     unsigned int dwFlags; // 0x00
@@ -31,17 +55,9 @@ struct D2ViewStrc
     void* pLerpRows; // 0x2C
     void* pLerpTable16; // 0x30
     void* pLerpTable32; // 0x34
-    unsigned int dwDrawFlags; // 0x38
-    char unk0x3C[0xEA9C - 0x3C]; // 0x3C
-    int nUnk0xEA9C; // 0xEA9C
-    int nOriginX; // 0xEAA0
-    int nOriginY; // 0xEAA4
-    D2ViewCellStrc* pCells; // 0xEAA8
-    int nCellCount; // 0xEAAC
-    unsigned int nSize; // 0xEAB0
-    int nWidth; // 0xEAB4
-    int nHeight; // 0xEAB8
+    D2ViewGridStrc tGrid; // 0x38
 };
 
 D2_CHECK_SIZE(D2ViewCellStrc, 0x24);
+D2_CHECK_SIZE(D2ViewGridStrc, 0xEA84);
 D2_CHECK_SIZE(D2ViewStrc, 0xEABC);
