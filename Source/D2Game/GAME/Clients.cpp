@@ -381,7 +381,7 @@ int __fastcall CLIENTS_GetPlayerGfxColors(D2GameStrc* pGame, D2UnitStrc* pUnit, 
 static inline void CLIENTS_MoveClientBetweenRooms(D2ActiveRoomStrc* pNewRoom, D2ActiveRoomStrc* pOldRoom)
 {
     DUNGEON_ChangeClientRoom(pOldRoom, pNewRoom);
-    D2Common_10077(pOldRoom, pNewRoom);
+    DUNGEON_UpdateLevelActivityOnRoomChange(pOldRoom, pNewRoom);
 }
 
 struct D2NpcRecordStrc;
@@ -2461,7 +2461,7 @@ void __fastcall ClientRemoveFromGame(D2GameStrc* ptGame,void* hClientId,int bTri
   if(pRoom) DUNGEON_AllocDrlgDelete(pRoom,!pPlayer ? 6 : pPlayer->dwUnitType,!pPlayer ? -1 : pPlayer->dwUnitId);
   SUNIT_RemoveUnit(pClient->pGame,pPlayer);
   DUNGEON_ChangeClientRoom(pRoom,0);
-  D2Common_10077(pRoom,0);
+  DUNGEON_UpdateLevelActivityOnRoomChange(pRoom,0);
   if(gpD2EventCallbackTable) {
    D2_ASSERT(!IsBadCodePtr((FARPROC)gpD2EventCallbackTable->pfLeaveGame),0x5A6);
    if(gpD2EventCallbackTable->pfLeaveGame) gpD2EventCallbackTable->pfLeaveGame(&pClient->pClientInfo,ptGame->nGameId,nClassId,nLevel,nExperience,pClient->nSaveFlags,pClient->szName,pClient->szPreview,pClient->bUnlockCharacter,0,0,pClient->szAccount,pClient->nCharSaveTransactionToken,0,0,0,0,0,&pClient->nSaveCreationTimestamp);

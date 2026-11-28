@@ -62194,17 +62194,17 @@
     {
      "va": "0x0061A460",
      "length": 99,
-     "name": "D2Common_10073"
+     "name": "DUNGEON_AreNearRoomsPopulated"
     },
     {
      "va": "0x0061A4D0",
      "length": 51,
-     "name": "D2Common_10074"
+     "name": "DUNGEON_AreRoomUnitsActive"
     },
     {
      "va": "0x0061A510",
      "length": 63,
-     "name": "D2Common_10075"
+     "name": "DUNGEON_SetRoomUnitsActive"
     },
     {
      "va": "0x0061A550",
@@ -62254,7 +62254,7 @@
     {
      "va": "0x0061A9F0",
      "length": 47,
-     "name": "D2Common_10077"
+     "name": "DUNGEON_UpdateLevelActivityOnRoomChange"
     },
     {
      "va": "0x0061AA20",
@@ -62314,7 +62314,7 @@
     {
      "va": "0x0061ABB0",
      "length": 53,
-     "name": "D2Common_10087"
+     "name": "DUNGEON_CheckMazeRoomOutdoorFlag"
     },
     {
      "va": "0x0061ABF0",
