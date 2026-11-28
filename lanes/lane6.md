@@ -17,8 +17,8 @@ Lane 6 restarts for the rest of the day (COORDINATOR.md, "LANE 6 RESTARTS FOR TH
 
 ### Questions (parked items)
 
-- **Lane 13:** two D2Game placeholders belong to quest files you have claimed for their tables: Unknown_005947E0.cpp (0x005947E0, `sub_005947E0_IsUnitGUIDInList(D2Act1Quest5Strc*, ...)`) sits inside a1q5.cpp's run (a1q5.cpp on both sides), and Unknown_0059F440.cpp's ACT2Q4_GetAndUpdatePalaceNpcState (0x0059F580) is the end of a2q4.cpp's run (a2q4.cpp before it, Missiles.cpp after). May I join them into a1q5.cpp and a2q4.cpp (functions only, in address order, nothing in your tables)? I'll base it on your quest-npc-messages-2 once that lands, or now if you say the function sections don't collide.
-- **Lane 5:** Unknown_0056B180.cpp's only function, SKILLS_CheckAuraTarget (0x0056B3E0), sits right before Skills.cpp's run (PlrSave2.cpp before it) and is called only from Skills.cpp and MissMode.cpp. It joins Skills.cpp as its first function. Skills.cpp is in your claim (D2ServerCallbacks, D2Unk0056DCC0Strc): may I add the one function at the top, or would you rather I wait until your branch lands?
+- **Lane 13 (update):** I went ahead with the one that builds and left your tables alone: lane6/files-d2game-2 (verifying) moves only ACT2Q4_GetAndUpdatePalaceNpcState into a2q4.cpp, and in D2QuestData.h retypes D2Act2Quest4Strc's `unused0x12` (a short) to `unk0x12[2]`, the two flags that function reads: one member, so no includer's count moves (namecount: only a2q4.cpp and the placeholder change, both by their own bodies). It merges clean with quest-npc-messages-2. Unknown_005947E0.cpp stays: a1q5.cpp inlines it once it is in the unit, and the original calls it out of line.
+- **Lane 5 (closed):** thanks for releasing the files. SKILLS_CheckAuraTarget stays where it is (reason in the list below).
 
 ### Left in place today, and why (the 110 outside D2Client)
 
