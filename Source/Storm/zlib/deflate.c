@@ -1,4 +1,5 @@
 // Altered from the original zlib source.
+#include "zlib/deflate.h"
 #define Z_NULL 0
 #define Z_OK 0
 #define Z_STREAM_END 1
@@ -54,129 +55,14 @@ typedef enum
     finish_done
 } block_state;
 
-typedef struct deflate_state deflate_state;
-typedef struct z_stream z_stream;
-typedef struct gz_header gz_header;
 typedef struct config config;
-typedef struct ct_data ct_data;
-typedef struct static_tree_desc static_tree_desc;
-typedef struct tree_desc tree_desc;
 typedef block_state (__fastcall* compress_func)(deflate_state* s, int flush);
-typedef void* (__fastcall* alloc_func)(void* opaque, unsigned int items, unsigned int size);
-typedef void (__fastcall* free_func)(void* opaque, void* address);
 
-struct gz_header
-{
-    int text;
-    unsigned long time;
-    int xflags;
-    int os;
-    unsigned char* extra;
-    unsigned int extra_len;
-    unsigned int extra_max;
-    unsigned char* name;
-    unsigned int name_max;
-    unsigned char* comment;
-    unsigned int comm_max;
-    int hcrc;
-    int done;
-};
 
-struct z_stream
-{
-    unsigned char* next_in;
-    unsigned int avail_in;
-    unsigned long total_in;
-    unsigned char* next_out;
-    unsigned int avail_out;
-    unsigned long total_out;
-    char* msg;
-    deflate_state* state;
-    alloc_func zalloc;
-    free_func zfree;
-    void* opaque;
-    int data_type;
-    unsigned long adler;
-    unsigned long reserved;
-};
 
-struct ct_data
-{
-    union { unsigned short freq; unsigned short code; } fc;
-    union { unsigned short dad; unsigned short len; } dl;
-};
 
-struct static_tree_desc;
 
-struct tree_desc
-{
-    ct_data* dyn_tree;
-    int max_code;
-    static_tree_desc* stat_desc;
-};
 
-struct deflate_state
-{
-    z_stream* strm;
-    int status;
-    unsigned char* pending_buf;
-    unsigned long pending_buf_size;
-    unsigned char* pending_out;
-    unsigned int pending;
-    int wrap;
-    gz_header* gzhead;
-    unsigned int gzindex;
-    unsigned char method;
-    int last_flush;
-    unsigned int w_size;
-    unsigned int w_bits;
-    unsigned int w_mask;
-    unsigned char* window;
-    unsigned long window_size;
-    unsigned short* prev;
-    unsigned short* head;
-    unsigned int ins_h;
-    unsigned int hash_size;
-    unsigned int hash_bits;
-    unsigned int hash_mask;
-    unsigned int hash_shift;
-    long block_start;
-    unsigned int match_length;
-    unsigned int prev_match;
-    int match_available;
-    unsigned int strstart;
-    unsigned int match_start;
-    unsigned int lookahead;
-    unsigned int prev_length;
-    unsigned int max_chain_length;
-    unsigned int max_lazy_match;
-    int level;
-    int strategy;
-    unsigned int good_match;
-    int nice_match;
-    ct_data dyn_ltree[573];
-    ct_data dyn_dtree[61];
-    ct_data bl_tree[39];
-    tree_desc l_desc;
-    tree_desc d_desc;
-    tree_desc bl_desc;
-    unsigned short bl_count[16];
-    int heap[573];
-    int heap_len;
-    int heap_max;
-    unsigned char depth[573];
-    unsigned char* l_buf;
-    unsigned int lit_bufsize;
-    unsigned int last_lit;
-    unsigned short* d_buf;
-    unsigned long opt_len;
-    unsigned long static_len;
-    unsigned int matches;
-    unsigned int insert;
-    unsigned short bi_buf;
-    int bi_valid;
-    unsigned long high_water;
-};
 
 struct config
 {

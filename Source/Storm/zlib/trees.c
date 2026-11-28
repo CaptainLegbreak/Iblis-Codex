@@ -1,4 +1,5 @@
 // Altered from the original zlib source.
+#include "zlib/deflate.h"
 #define Buf_size 16
 #define MAX_BITS 15
 #define L_CODES (LITERALS + 1 + 29)
@@ -19,19 +20,9 @@
 #define Z_UNKNOWN 2
 #define Z_FIXED 4
 
-typedef struct deflate_state deflate_state;
-typedef struct z_stream z_stream;
-typedef struct ct_data ct_data;
-typedef struct static_tree_desc static_tree_desc;
-typedef struct tree_desc tree_desc;
 
-struct ct_data
-{
-    union { unsigned short freq; unsigned short code; } fc;
-    union { unsigned short dad; unsigned short len; } dl;
-};
 
-struct static_tree_desc
+struct static_tree_desc_s
 {
     const ct_data* static_tree;
     const int* extra_bits;
@@ -40,95 +31,8 @@ struct static_tree_desc
     int max_length;
 };
 
-struct tree_desc
-{
-    ct_data* dyn_tree;
-    int max_code;
-    static_tree_desc* stat_desc;
-};
 
-struct z_stream
-{
-    unsigned char* next_in;
-    unsigned int avail_in;
-    unsigned long total_in;
-    unsigned char* next_out;
-    unsigned int avail_out;
-    unsigned long total_out;
-    char* msg;
-    deflate_state* state;
-    void* zalloc;
-    void* zfree;
-    void* opaque;
-    int data_type;
-    unsigned long adler;
-    unsigned long reserved;
-};
 
-struct deflate_state
-{
-    z_stream* strm;
-    int status;
-    unsigned char* pending_buf;
-    unsigned long pending_buf_size;
-    unsigned char* pending_out;
-    unsigned int pending;
-    int wrap;
-    void* gzhead;
-    unsigned int gzindex;
-    int method;
-    int last_flush;
-    unsigned int w_size;
-    unsigned int w_bits;
-    unsigned int w_mask;
-    unsigned char* window;
-    unsigned long window_size;
-    unsigned short* prev;
-    unsigned short* head;
-    unsigned int ins_h;
-    unsigned int hash_size;
-    unsigned int hash_bits;
-    unsigned int hash_mask;
-    unsigned int hash_shift;
-    long block_start;
-    unsigned int match_length;
-    unsigned int prev_match;
-    int match_available;
-    unsigned int strstart;
-    unsigned int match_start;
-    unsigned int lookahead;
-    unsigned int prev_length;
-    unsigned int max_chain_length;
-    unsigned int max_lazy_match;
-    int level;
-    int strategy;
-    unsigned int good_match;
-    int nice_match;
-    ct_data dyn_ltree[573];
-    ct_data dyn_dtree[61];
-    ct_data bl_tree[39];
-    tree_desc l_desc;
-    tree_desc d_desc;
-    tree_desc bl_desc;
-    unsigned short bl_count[16];
-    int heap[573];
-    int heap_len;
-    int heap_max;
-    unsigned char depth[573];
-    char pad1695[0x3];
-    unsigned char* l_buf;
-    unsigned int lit_bufsize;
-    unsigned int last_lit;
-    unsigned short* d_buf;
-    unsigned long opt_len;
-    unsigned long static_len;
-    unsigned int matches;
-    unsigned int insert;
-    unsigned short bi_buf;
-    char pad16BA[0x2];
-    int bi_valid;
-    unsigned long high_water;
-};
 
 extern const int extra_lbits[];                                                                   // 0x006D0D90
 extern const unsigned char bl_order[];                                                            // 0x006D0E04
