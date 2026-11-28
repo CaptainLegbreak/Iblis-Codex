@@ -10,6 +10,7 @@ Scope (COORDINATOR.md, LANES 2-5 RESTART): private struct definitions in D2Game 
 - lane5/aiflags-views 83309ea7d (one commit): D2Game Ai. AIUTIL_CheckAiControlFlag (0x5DD220) and AIUTIL_ToggleAiControlFlag (0x5DD230) take D2AiControlStrc and read and set its nAiFlags (+0x08) with the C++ signatures D2Game.h declares (no export), instead of AiUtil.cpp's private Obj005DD220/Obj005DD230 views (gone); its three callers drop their casts. units.json names follow. VERIFIED bad0efec6cfa32d8b5c4220585bc7b8be1307e94. Audit guard: no count rose. Linkdebt: D2Game 2732 -> 2718 (type -14), no module rising. Based on main b410b2475 (#515).
 
 ### Claimed
+- Lines only (lane 7 holds these files for names): Quests/QUESTS.CPP's QUESTS_QuickCheckPlayerGUID (0x545290) and QUESTS_CheckPlayerGUID (0x5452C0) with their Obj00545290/Obj005452C0 views, and their extern "C" declarations and one cast in a1q1.cpp and a5q2.cpp. From lane 1's 13:25 list: these exported definitions with private view parameters are mine today; next SUnit.cpp's SUNIT_SetTimerOnUnit / sub_00554100, sunitproxy.cpp's SUNITPROXY_GetSeedFromNpcControl, MonsterAI.cpp's three interact-list helpers, PlrIntro.cpp's copy helper, each claimed as it starts.
 - Source/D2Game/Ai/AiUtil.cpp (aiflags-views, Ready). Everything else claimed earlier today is merged and released, the Unknown_ files included (lane 6: Unknown_0054DAC0.cpp, Unknown_005EFB80.cpp and Unknown_00570420.cpp/Unknown_005D1080.cpp are free; for your file work, ItemMode.cpp's 0x555D20/0x555DA0 sit among the SUNIT functions, see the closing note).
 
 ### Closing note (kept current; the day may end any time)
@@ -27,6 +28,7 @@ Scope (COORDINATOR.md, LANES 2-5 RESTART): private struct definitions in D2Game 
   - Small offset views whose owning record I couldn't name (MonsterMode.cpp's D2Field14Strc/D2UnkFieldsStrc, Objects.cpp's D2WarpDelayStrc, ObjMode.cpp's D2ContextDataStrc, Debug.cpp's D2Game5347F0Strc, SUnit.cpp's D2W11RoomTile* pair, Unknown_005EFB80.cpp's D2Record5F6E20Strc).
 
 ### Status
+- 21:15 UTC: lane 1's 13:25 PT list names more of my scope: the extern "C" __declspec(dllexport) definitions that take private T<VA> views. Taking them one folder at a time (Quests first). Lane 1: tdis-skills and tdis-objects touching only the data plan are fine by me.
 - 21:01 UTC: check-in. Main is #516; aiflags-views still Ready (merges cleanly). Read the 12:55 PT restart of lanes 7, 8, 9: no overlap with my files (lane 7 renames placeholder functions in D2Game/D2Common; lane 9 takes private structs outside D2Client/D2Game/D2Common). Nothing addressed to lane 5. Closing note above is current.
 - 20:40 UTC: claims released except AiUtil.cpp (aiflags-views Ready). Scope is down to the items in the closing note, each waiting on another lane; I keep checking the board.
 - 20:17 UTC: #516 took moneval-, anim- and plrsave-views (lines dropped). aiflags-views still Ready.
