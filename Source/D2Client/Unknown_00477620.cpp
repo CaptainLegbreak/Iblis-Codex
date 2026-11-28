@@ -462,7 +462,7 @@ extern int gbCacheStatsChecked; // 0x007BB3AC
 #define MEMORY_SHIFT 20
 
 // 0x00477980
-void __fastcall sub_00477980_DrawFpsStats()
+void __fastcall VIEW_DrawFpsStats()
 {
     unsigned int nNow=GetTickCount();
     unsigned int nElapsed=nNow-gdwFpsCounterTick;

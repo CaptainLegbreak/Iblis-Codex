@@ -6,7 +6,7 @@
 void __stdcall UNITS_InitializeStaticPath(D2UnitStrc* pUnit, D2ActiveRoomStrc* pRoom, int nX, int nY);      // 0x00620AE0
 
 // 0x00463BC0
-static void __stdcall sub_00463BC0_PlaceUnitInRoom(D2UnitStrc* pUnit, D2ActiveRoomStrc* pRoom, int nX, int nY)
+static void __stdcall SCMD_PlaceUnitInRoom(D2UnitStrc* pUnit, D2ActiveRoomStrc* pRoom, int nX, int nY)
 {
     if (pUnit)
         pUnit->dwFlags |= 0x22;
@@ -17,5 +17,5 @@ static void __stdcall sub_00463BC0_PlaceUnitInRoom(D2UnitStrc* pUnit, D2ActiveRo
 
 void __stdcall sub_G05_Emit_00463BC0(D2UnitStrc* pUnit, D2ActiveRoomStrc* pRoom, int nX, int nY)
 {
-    sub_00463BC0_PlaceUnitInRoom(pUnit, pRoom, nX, nY);
+    SCMD_PlaceUnitInRoom(pUnit, pRoom, nX, nY);
 }
