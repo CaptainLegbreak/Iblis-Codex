@@ -55,10 +55,6 @@ struct D2CellNodeStrc;
 
 struct D2CellGridViewStrc;
 
-struct D2AddressInfoStrc;
-
-struct D2AddressQueryStrc;
-
 struct D2SlotObjectStrc;
 
 struct D2SlotStrc;
@@ -145,32 +141,6 @@ struct D2TimedHintStrc
     int nEndTickC;
 };
 
-struct D2AddressInfoStrc
-{
-    short nUnk0x00;
-    short f_2;
-    int nMagic;
-    int nUnk0x08;
-    short f_C;
-    short nVersion;
-    int f_10;
-};
-
-struct D2AddressQueryStrc
-{
-    char unk0x00[0x50];
-    char bFamilyMatch;
-    char unk0x51[0x1B];
-    int nSocket;
-    int nParam;
-    int nResult;
-    int nParamOut;
-    char unk0x7C[0x05];
-    char f_81;
-    char unk0x82[0x04];
-    char nState[4];
-};
-
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
 
 extern "C" const char gszGfxUtilSourceFile[]; // 0x006DB974
@@ -216,8 +186,6 @@ int __fastcall sub_004DBB50(D2PanelGfxStrc* pGfx, D2UnitStrc* pUnit, int nArg3, 
 void __fastcall sub_004DBEA0(D2UnitStrc* pUnit, int nArg2, int nArg3, unsigned int* pWidth, unsigned int* pHeight); // 0x004DBEA0
 
 int __fastcall sub_004DC110(void* pArg1, int nArg2, int nArg3, int nArg4, void* pfnCallback, int nArg6, int nArg7); // 0x004DC110
-
-int __fastcall D2SOUNDSMP_ReadWaveHeader(int nSocket, int* pParam, D2AddressInfoStrc* pInfo); // 0x00516760
 
 int __stdcall D2CMPSpriteValidate(D2PanelGfxStrc* pGfx, int nArg2, int nArg3); // 0x006001F0
 
@@ -3699,31 +3667,6 @@ int __fastcall ITEM_GetTargetPosition(D2UnitStrc* pUnit, int* pX, int* pY)
         ITEM_GetAdjacentPosition(pUnit, pX, pY);
     }
     return 1;
-}
-
-
-
-
-
-
-// 0x004DF630
-int __fastcall ITEM_QueryCacheAddress(D2AddressQueryStrc* pQuery)
-{
-    D2_ASSERT(*(int*)pQuery->nState == 2, 0x5D);
-
-    D2AddressInfoStrc tInfo;
-    int nParam = pQuery->nParam;
-    int nResult = D2SOUNDSMP_ReadWaveHeader(pQuery->nSocket, &nParam, &tInfo);
-    if (nResult && tInfo.nVersion == 0x10 && tInfo.nMagic == 0x5622)
-    {
-        pQuery->nResult = nResult;
-        pQuery->nParamOut = nParam;
-        pQuery->bFamilyMatch = tInfo.f_2 == 2;
-        return 1;
-    }
-
-    pQuery->f_81 = 1;
-    return 0;
 }
 
 #include "gen/data/Source/D2Client/UNIT/Item.inc"

@@ -5639,7 +5639,7 @@
   ["0x004DF480", 46, "verified", "?sub_004DF480_UpdateAllTileLights@@YIXPAUD2TileLightCtxStrc@@@Z"],
   ["0x004DF4B0", 85, "verified", "?sub_004DF4B0_DrawCellNode@@YAXPAUD2CellGridViewStrc@@PAUD2CellNodeStrc@@H@Z"],
   ["0x004DF510", 280, "verified", "sub_004DF510_DrawCellNodes"],
-  ["0x004DF630", 131, "verified", "ITEM_QueryCacheAddress"],
+  ["0x004DF630", 131, "verified", "SOUNDINST_ReadWaveFormat"],
   ["0x004DF6C0", 172, "verified", "GFXUTIL_ApplySoundEnviron"],
   ["0x004DF770", 18, "verified"],
   ["0x004DF790", 26, "verified", "?sub_004DF790_ReleaseSlotObject@@YIXPAUD2SlotStrc@@@Z"],
