@@ -39,6 +39,7 @@ Scope: D2Client's 61 `Unknown_<VA>.cpp` files (Blizzard file names from `__FILE_
 
 ### Ready
 
+- **lane4/view-struct-4** (0b6b695fa, on main #514 4fa160075; VERIFIED tree abe51e5cc9b327eecd17c33ba72cda58eebde740). New Include/D2ClientView.h: one D2ViewStrc, the 0xEABC-byte view VIEW_CreateView allocates, which was defined seven times in six files under five names, each with the few fields its code reads (GAME/View.cpp's D2ViewStrc, D2ClientViewStrc and Obj004DCF10; Unknown_0045AE90.cpp's D2ViewStrc; GAME/Wall2.cpp's D2ViewStrc and Obj004DCF10; DRAW/dFloor.cpp's D2ViewStrc; Unknown_004DEDB0/004DF1C0.cpp's D2TileLightCtxStrc, to which View.cpp cast the view). Its 0x24-byte cell (D2WallCellStrc, D2LightCellStrc, D2TileLightEntryStrc) is D2ViewCellStrc. D2Client.h is not touched (its now unused D2WallCtxStrc/D2WallCellStrc are left for lane 13, see Notes). The 105 affected units equal. Full build: Game.exe identical. Audit guard against #514: no count rose. linkdebt: 14,739 -> 14,729 (main #514; D2Client 5,582 -> 5,572 references, 1,113 -> 1,109 targets), no module rose.
 
 ### Claimed
 
