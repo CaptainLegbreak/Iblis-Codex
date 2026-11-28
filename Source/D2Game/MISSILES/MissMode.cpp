@@ -337,19 +337,8 @@ int __fastcall MISSMODE_SrvDo07_GuidedArrow_BoneSpirit(D2GameStrc* pGame, D2Unit
 
 static void MISSMODE_PlacePathAtOwner(D2GameStrc* pGame, D2UnitStrc* pMissile);
 
-struct D2DataTables;
-
 struct D2SummonArgs;
 
-struct D2DataTables
-{
-    char pad[0xb64];
-    D2MissilesTxt* missiles;
-    int unknown;
-    int count;
-};
-
-extern D2DataTables* gpDataTables; // 0x00744304
 
 int __fastcall sub_0045C3E0_RollLimited(D2SeedStrc*,int); // 0x0045C3E0
 
@@ -4542,7 +4531,7 @@ int __fastcall MISSMODE_SrvDo03_PoisonCloud_Blizzard_ThunderStorm_HandOfGod(D2Ga
 int __fastcall MISSMODE_SrvDo05_FireWall_ImmolationFire_MeteorFire_MoltenBoulderFirePath(D2GameStrc* game,D2UnitStrc* unit)
 {
  D2MissilesTxt* rec;
- if(unit && unit->dwClassId>=0 && unit->dwClassId<gpDataTables->count) rec=&gpDataTables->missiles[unit->dwClassId];
+ if(unit && unit->dwClassId>=0 && unit->dwClassId<sgptDataTables->nMissilesTxtRecordCount) rec=&sgptDataTables->pMissilesTxt[unit->dwClassId];
  else rec=0;
  if(!rec) return MISSMODE_HandleMissileCollision(game,unit);
  int frame=unit->nSeqCurrentFramePrecise>>8;
