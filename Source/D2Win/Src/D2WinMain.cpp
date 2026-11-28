@@ -65,7 +65,7 @@ void __stdcall D2GFX_DrawBoxAlpha(int nXStart, int nYStart, int nXEnd, int nYEnd
 
 void __stdcall D2GFX_ClearScreen(int bPartial); // 0x004F63B0
 
-int __stdcall sub_004F6480(D2GfxDataStrc* pContext, int nX, int nY, int nGamma, int nDrawMode, int nPalette); // 0x004F6480
+void __stdcall TEXTURE_CelDraw(D2GfxDataStrc* pData, int nXPos, int nYPos, unsigned int dwGamma, int eDrawMode, unsigned char* pPalette); // 0x004F6480
 
 int __fastcall CONTROL_AppendToDeadList(D2WinControlStrc* pControl); // 0x004F9250
 
@@ -1069,7 +1069,7 @@ void __cdecl CURSOR_Draw()
         tContext.nFrame = gnCursorFrame;
         tContext.pCelFile = gpCursorCellFile;
         tContext.nDirection = 0;
-        sub_004F6480(&tContext, nX <= 0 ? 0 : nX, (nY <= 0 ? 0 : nY) - 1, -1, 5, 0);
+        TEXTURE_CelDraw(&tContext, nX <= 0 ? 0 : nX, (nY <= 0 ? 0 : nY) - 1, -1, 5, 0);
     }
 }
 
@@ -1134,14 +1134,14 @@ void __stdcall D2Win_UpdateAndDraw()
             {
                 for (int x = 0; x < 1024; x += 256)
                 {
-                    sub_004F6480(&tContext, x, y, -1, 5, 0);
+                    TEXTURE_CelDraw(&tContext, x, y, -1, 5, 0);
                     ++tContext.nFrame;
                 }
             }
 
             for (int x = 0; x < 1024; x += 256)
             {
-                sub_004F6480(&tContext, x, nScreenHeight - 1, -1, 5, 0);
+                TEXTURE_CelDraw(&tContext, x, nScreenHeight - 1, -1, 5, 0);
                 ++tContext.nFrame;
             }
         }

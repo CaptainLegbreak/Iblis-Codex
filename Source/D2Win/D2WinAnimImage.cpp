@@ -45,7 +45,7 @@ int __fastcall ANIMIMAGE_ShouldMouseInputBeHandled(D2WinControlStrc* pControl); 
 
 D2CelStrc* __stdcall CelGetHandle(D2GfxDataStrc* pContext);                                        // 0x00601840
 
-int __stdcall sub_004F6480(D2GfxDataStrc* pContext, int nX, int nY, int nGamma, int nDrawMode, int nPalette); // 0x004F6480
+void __stdcall TEXTURE_CelDraw(D2GfxDataStrc* pData, int nXPos, int nYPos, unsigned int dwGamma, int eDrawMode, unsigned char* pPalette); // 0x004F6480
 
 static int ANIMIMAGE_UpdateState(D2WinAnimImageStrc* pAnimImage); // 0x00500480
 
@@ -278,14 +278,14 @@ int __fastcall ANIMIMAGE_Draw(D2WinControlStrc* pControl)
     {
         tContext.pCelFile = pCellFile1;
         tContext.nFrame = pAnimImage->nFrame;
-        sub_004F6480(&tContext, nX, nY, -1, nAnimDrawMode, 0);
+        TEXTURE_CelDraw(&tContext, nX, nY, -1, nAnimDrawMode, 0);
     }
 
     if (pCellFile2)
     {
         tContext.pCelFile = pCellFile2;
         tContext.nFrame = pAnimImage->nFrame;
-        sub_004F6480(&tContext, nX, nY, -1, nDrawMode, 0);
+        TEXTURE_CelDraw(&tContext, nX, nY, -1, nDrawMode, 0);
     }
 
     if (nAnimSpeed && nFrameCount > 1 && pAnimImage->bIsRunning)

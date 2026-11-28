@@ -291,7 +291,7 @@ void __fastcall MISSMODE_CreateImmolationArrowHitSubmissiles(D2GameStrc*, D2Unit
 
 void __stdcall D2COMMON_10170_PathSetTargetPos(D2DynamicPathStrc* pPath, int nX, int nY); // 0x00648AD0
 
-unsigned short __stdcall D2Common_10201(D2DynamicPathStrc* pDynamicPath); // 0x00648EB0
+unsigned short __stdcall PATH_GetCollidedWithMask(D2DynamicPathStrc* pDynamicPath); // 0x00648EB0
 
 int __fastcall SKILLDESC_GetSkillParamTwo(int); // 0x004EFC20
 
@@ -356,9 +356,9 @@ struct D2SummonArgs
 };
 
 
-int __stdcall sub_0064A280_GetSkill(D2UnitStrc*); // 0x0064A280
+int __stdcall MISSILE_GetSkill(D2UnitStrc* pMissile); // 0x0064A280
 
-int __stdcall sub_0064A210_GetSkillLevel(D2UnitStrc*); // 0x0064A210
+int __stdcall MISSILE_GetLevel(D2UnitStrc* pMissile); // 0x0064A210
 
 int __fastcall D2GAME_GetSummonIdFromSkill(D2UnitStrc*,int,int,int,int*,int,int); // 0x0056E620
 
@@ -660,7 +660,7 @@ int __fastcall MISSMODE_SrvHit10_GuidedArrow_BoneSpirit(D2GameStrc* pGame, D2Uni
     }
 
     D2DynamicPathStrc* pPath = pMissile->pDynamicPath;
-    const unsigned short nPathFlags = D2Common_10201(pPath);
+    const unsigned short nPathFlags = PATH_GetCollidedWithMask(pPath);
     if (!pUnit && nPathFlags & 4)
     {
         return 1;
@@ -4465,7 +4465,7 @@ int __fastcall MISSMODE_HandleMissileCollision(D2GameStrc* pGame, D2UnitStrc* pM
         D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pMissile);
         D2DynamicPathStrc* pPath = pMissile->pDynamicPath;
         if (!pRoom || !pPath) return 2;
-        unsigned short nCollision = D2Common_10201(pPath);
+        unsigned short nCollision = PATH_GetCollidedWithMask(pPath);
         if (nCollision & 5) return 2;
         if (nMode != 6 && MISSILE_GetCurrentFrame(pMissile) <= MISSILE_GetActivateFrame(pMissile) && nCollision)
         {
@@ -4834,8 +4834,8 @@ int __fastcall MISSMODE_SrvDo13_BoneWallMaker(D2GameStrc* game,D2UnitStrc* unit)
   int skillId,skillLevel;
   D2SkillsTxt* skill;
   if(!owner) return 2;
-  skillId=sub_0064A280_GetSkill(unit);
-  skillLevel=sub_0064A210_GetSkillLevel(unit);
+  skillId=MISSILE_GetSkill(unit);
+  skillLevel=MISSILE_GetLevel(unit);
   skill=SCMD_GetSkillsTxtRecord(skillId);
   if(!skill) return 2;
   int variant;
