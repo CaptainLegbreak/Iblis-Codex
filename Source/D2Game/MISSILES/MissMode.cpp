@@ -331,7 +331,7 @@ void __fastcall MISSMODE_CreatePlagueJavelin_PoisonJavelin_PoisonTrapHitSubmissi
 
 int __fastcall MISSMODE_SrvDo20_BladeCreeper(D2GameStrc* pGame, D2UnitStrc* pMissile); // 0x005AF540
 
-int __stdcall D2COMMON_10473(D2StatListStrc* pStatList); // 0x00626090
+int __stdcall STATLIST_GetListExpireFrame(D2StatListStrc* pStatList); // 0x00626090
 
 int __fastcall MISSMODE_SrvDo07_GuidedArrow_BoneSpirit(D2GameStrc* pGame, D2UnitStrc* pMissile); // 0x005AE780
 
@@ -340,7 +340,7 @@ static void MISSMODE_PlacePathAtOwner(D2GameStrc* pGame, D2UnitStrc* pMissile);
 struct D2SummonArgs;
 
 
-int __fastcall sub_0045C3E0_RollLimited(D2SeedStrc*,int); // 0x0045C3E0
+unsigned int __fastcall ITEMS_RollLimitedRandomNumber(D2SeedStrc* pSeed, int nMax); // 0x0045C3E0
 
 struct D2SummonArgs
 {
@@ -4537,7 +4537,7 @@ int __fastcall MISSMODE_SrvDo05_FireWall_ImmolationFire_MeteorFire_MoltenBoulder
  int frame=unit->nSeqCurrentFramePrecise>>8;
  COLLISION_SetMaskWithSize(UNITS_GetRoom(unit),GetX(unit),GetY(unit),UNITS_GetUnitSizeX(unit),0x40);
  if(frame==rec->nSubStart-1) {
-  unit->nSeqCurrentFramePrecise=(frame+sub_0045C3E0_RollLimited(&unit->pSeed,rec->nSubStop-rec->nSubStart))<<8;
+  unit->nSeqCurrentFramePrecise=(frame+ITEMS_RollLimitedRandomNumber(&unit->pSeed,rec->nSubStop-rec->nSubStart))<<8;
  }
  else if(MISSILE_GetCurrentFrame(unit)==rec->nSubStart) {
   unit->nSeqCurrentFramePrecise=(rec->nSubStart-3)<<8;
@@ -5442,7 +5442,7 @@ int __fastcall MISSMODE_SrvDo30_RabiesPlague(D2GameStrc* pGame, D2UnitStrc* pMis
             D2StatListStrc* pStatList = STATLIST_GetStatListFromUnitAndState(pOwner, pSkillsTxtRecord->wAuraTargetState);
             if (pSubMissile && pStatList)
             {
-                MISSILE_SetTargetX(pSubMissile, D2COMMON_10473(pStatList));
+                MISSILE_SetTargetX(pSubMissile, STATLIST_GetListExpireFrame(pStatList));
             }
         }
     }

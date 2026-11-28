@@ -630,7 +630,7 @@ void __fastcall CLIENTS_SetGuildName(D2ClientStrc*,char*); // 0x00539170
 
 void __fastcall CLIENTS_SetGuildEmblem(D2ClientStrc*,unsigned char,int,int); // 0x005391C0
 
-void __fastcall sub_00539230_SetFlag(D2ClientStrc*,unsigned char); // 0x00539230
+extern "C" __declspec(dllexport) void __fastcall CLIENTS_SetWeaponSwitch(D2ClientStrc* pClient, unsigned char bSwitchWeapon); // 0x00539230
 
 
 #define SYSERROR_CORPSES 6
@@ -1611,7 +1611,7 @@ int __fastcall PLRSAVE_ReadLegacyHeader(D2GameStrc* pGame,D2ClientStrc* pClient,
   sub_00538630(pClient,header.dwFlags);
   return 0;
  }
- sub_00539230_SetFlag(pClient,(header.dwFlags>>13)&1);
+ CLIENTS_SetWeaponSwitch(pClient,(header.dwFlags>>13)&1);
  const int nClass=header.nClass;
  *pNewPlayer=0;
  CLIENTS_SetClassId(pClient,nClass);
