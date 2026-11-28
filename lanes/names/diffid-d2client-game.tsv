@@ -1,0 +1,77 @@
+D2COMMON_10170_PathSetTargetPos	PATH_SetTargetPos	left: a unit fails
+D2COMMON_10190_PATH_SetDistance	PATH_SetDist	left: a unit fails
+D2COMMON_10476	STATLIST_SetListExpireFrame	renamed
+D2Win_10034_MixRGB	PALETTE_FindPaletteIndex	renamed
+PATH_GetDirection	PATH_GetNewDirection	left: a unit fails
+PATH_GetFootprintCollisionMask	PATH_GetFootprintCollisionMaskExported	left: a unit fails
+PATH_SetTargetUnit	PATH_SetPathTarget	left: a unit fails
+STATLIST_SetStat	STATLIST_SetStatIfListIsValid	renamed
+UNITS_GetDistanceToCoordinates	DRLG_GetDistanceToXY	left: a unit fails
+gContext	gpAct	left: a unit fails
+gDeferred	gbEnvironmentPending	renamed
+gFirstRecordBlock_007A0818	gtMsgRecordChunkFirst	left: a unit fails
+gaClientDo	gpfnClientSkillDoFuncs	renamed
+gaClientState_007A0480	gnClientState	renamed
+gdwGlobal_007A0488	gpMemPool	renamed
+gdwGlobal_007A05F4	gpComInterface	renamed
+gdwGlobal_007A6AE0	gnCursorAnimFrame	renamed
+gdwLastCheck_007A04A0	gdwLastPingTick	renamed
+gdwLightTick_007B9530	gdwLightTick	renamed
+gdwTickCount_007A048C	gdwTickCount	left: a unit fails
+gnClass	gnCharClass	renamed
+gnClientDoCount	gnClientSkillDoFuncs	renamed
+gnDifficulty	gnClientDifficulty	renamed
+gnGlobal_007B957C	gpPalShiftList	left: a unit fails
+gnTickCounter_007A0498	gnTickCounter	left: a unit fails
+gpBloodRemap_007BB384	gpBloodRemap	left: a unit fails
+gpCel_007B9554	gpSummitCel	renamed
+gpCel_007B9558	gpCloudCel	renamed
+gpDrlgAct_007A0634	gpAct	left: a unit fails
+gpGlobal_007A0634	gpAct	left: a unit fails
+gpNodeList_007BB5BC	gpRosterPets	left: a unit fails
+gppRampTable_007B954C	gppRampTable	renamed
+sub_0044CE60_GetPing	GAME_GetPing	renamed
+sub_0044DA90_GetTick	GAME_GetTickCounter	renamed
+sub_00451E10_RegisterHandlerTable	AUTOMAP_UnregisterHandlerTable	renamed
+sub_0045F190	SCMD_HandleAssignMonster	renamed
+sub_004646A0_GetAuxiliary	CUNIT_GetPlayerRoom	left: a unit fails
+sub_004648F0_GetPathValue	CUNIT_GetPathTargetUnit	renamed
+sub_0046C140_CheckMonStats2ModeFlag	MONSTERUNIQUE_TestMonModeFlag	renamed
+sub_0046E100	GFX_HasOverlay	renamed
+sub_0046E570_GetGfxEntry	GFX_GetNodeValue	renamed
+sub_0046E5A0_FindGfxNode	GFXUTIL_FindGfxListNode	renamed
+sub_0046F060	GFX_GetGfxMotion	renamed
+sub_0046F060_GetGfx	GFX_GetGfxMotion	renamed
+sub_00474290	DLIGHTMAP_SetLightSize	renamed
+sub_00476070_GetViewRect	VIEW_GetViewRect	renamed
+sub_00477EE0	INV_SendLeaveGame	renamed
+sub_00480340	WARDENCLIENT_ResetWarden	renamed
+sub_00480C10_UnitEvent	UNITMODE_DispatchUnitCommand	renamed
+sub_0049EB10	TEXT_HandleEventMessage	renamed
+sub_004AE110_GetAiTimer	MONSTER_GetMonInteractPtr	renamed
+sub_004B8CF0	MONSTER_HandleTradePacket	renamed
+sub_004B90D0	MONSTER_SetValue	renamed
+sub_004B9A00	SOUNDINST_PlaySound	left: a unit fails
+sub_004C52E0	ITEM_GetTargetPosition	renamed
+sub_004C5470_CreateMissileToTarget	AUTOMAP_RequestAtNearTarget	renamed
+sub_004C5EB0_FindDestination	SKILLS_ScanFindUnit	left: a unit fails
+sub_004C97C0	SKILLS_SpawnScatterMissiles	renamed
+sub_004DA0B0_GetUnitGfxOffsetX	PARTICLE_GetGfxOffsetX	renamed
+sub_004DB040_GetLayerHeader	GFXUTIL_identity	left: a unit fails
+sub_004DC110	CUNITEVENT_AddCltUnitEvent	renamed
+sub_004E1120	SKILLS_CltCreateTargetMissile	renamed
+sub_004E2320	SKILLSMON_StartSkillRollParam	renamed
+sub_004F0050	SKILLDESC_CltDoLaunchMissileAtTarget	renamed
+sub_004F0830	SKILLSMON_CreateTimedMissileLine	renamed
+sub_004F0F30	SKILLSEMON_CltSkillMonMissile	renamed
+sub_004F4170	SKILLS_StartMultiTarget	renamed
+sub_004F42E0	SKILLS_StartMeleeTarget	renamed
+sub_004F51D0_IsPerspective	D2GFX_CheckPerspective	left: a unit fails
+sub_004F59A0_GetWindow	WINDOW_GetWindow	renamed
+sub_004F6480	TEXTURE_CelDraw	renamed
+sub_004FB480_SetActA	D2Win_10177	renamed
+sub_00517079_LoadFile	ARCHIVE_AllocateBufferAndReadFile	renamed
+sub_00611560_GetSquelchList	IGNORELIST_GetOrCreateIgnoreList	left: a unit fails
+sub_006488A0_SetDirection	PATH_SetDirection	left: a unit fails
+sub_00649190_SetPathMode	PATH_SetUnitCollisionPattern	renamed
+sub_0064A300	MISSILE_GetTotalFrames	renamed
