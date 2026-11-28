@@ -27451,6 +27451,11 @@
      "name": "MISSILE_CltHitSubMissilesWithMotion"
     },
     {
+     "va": "0x004D1300",
+     "length": 410,
+     "name": "?MISSILE_SpawnScattered@@YGXHHPAUD2UnitStrc@@@Z"
+    },
+    {
      "va": "0x004D14A0",
      "length": 402,
      "name": "MISSILE_CltHitFollowUp"
@@ -27569,6 +27574,11 @@
      "va": "0x004D3540",
      "length": 233,
      "name": "?MISSILE_CltDoSubLoop@@YIXPAUD2UnitStrc@@@Z"
+    },
+    {
+     "va": "0x004D3630",
+     "length": 446,
+     "name": "?MISSILE_CltDoRandomTrail@@YIXPAUD2UnitStrc@@@Z"
     },
     {
      "va": "0x004D37F0",
@@ -27776,6 +27786,10 @@
      "name": "?MISSILE_CltDoObjectRing@@YIXPAUD2UnitStrc@@@Z"
     },
     {
+     "va": "0x004D66E0",
+     "length": 305
+    },
+    {
      "va": "0x004D6820",
      "length": 985
     },
@@ -27875,22 +27889,8 @@
    "rank": 0,
    "functions": [
     {
-     "va": "0x004D1300",
-     "length": 410,
-     "name": "?MISSILE_SpawnScattered@@YGXHHPAUD2UnitStrc@@@Z"
-    },
-    {
-     "va": "0x004D3630",
-     "length": 446,
-     "name": "?MISSILE_CltDoRandomTrail@@YIXPAUD2UnitStrc@@@Z"
-    },
-    {
      "va": "0x004D6130",
      "length": 379
-    },
-    {
-     "va": "0x004D66E0",
-     "length": 305
     }
    ]
   },
