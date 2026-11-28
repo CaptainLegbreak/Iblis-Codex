@@ -1,0 +1,66 @@
+gbSelectActive_0077BD00	gbSelectActive	renamed
+gdwGlobal_00798CC0	gfGameListControlsCreated	renamed
+gnChannelEntries_00798F3C	gnChannelEntries	renamed
+gnLoopValueIn_0077BC18	gpCursorLRotateCelFile	renamed
+gnRequestId_0070CD60	gwRequestId	renamed
+gpChatEditBox_0077BD94	gpChatEdit	renamed
+gpControl_00798BC4	gpGameInfoText	left: a unit fails
+gpEditBox_00798C3C	gpLevelDiffEdit	renamed
+gpWaitText_0077BD9C	gpWaitText	renamed
+gszDefaultSaveName_0070CCC8	gtCharSaveId	renamed
+gszFormatInt_006D57BC	gszFormatD	renamed
+sub_0043D990	CHATDLG_ActivateChatEdit	left: a unit fails
+sub_0043DBC0	CHATDLG_OnWaitTick	renamed
+sub_0043DBF0	CHATDLG_OnReceiveTick	renamed
+sub_0043E6C0_OnError	CHATDLG_OnCancel	left: a unit fails
+sub_0043EB00_OnErrorDone	CHATDLG_OnWait	renamed
+sub_0043F9B0_EditKey	CHATDLG_ChatEditKeyCallback	left: a unit fails
+sub_00441320	CHATDLG_ListClick	renamed
+sub_00449B70_Receive	WINMAIN_PollMcpConnection	left: a unit fails
+sub_004F9160_SetLoopValue	CURSOR_SetCellFile	left: a unit fails
+sub_004F95C0_ControlDestroy	CONTROL_Destroy	left: a unit fails
+sub_004F9710_TestFlag	CONTROL_IsEnabled	left: a unit fails
+sub_004F9740_ControlSetState	CONTROL_SetVisible	left: a unit fails
+sub_004F9740_SetControlState	CONTROL_SetVisible	left: a unit fails
+sub_004FA450_SetActive	CONTROL_SetEscapeButton	left: a unit fails
+sub_004FA590_RunLoop	D2Win_RunMessageLoop	renamed
+sub_004FA9B0_LoadCellFile	ARCHIVE_LoadCellFile	renamed
+sub_004FAC80	D2Win_GetArchive	renamed
+sub_004FB6A0_ClearText	D2Win_10047	left: a unit fails
+sub_004FB740	D2Win_10062	renamed
+sub_004FB870_InsertRow	D2Win_10197	renamed
+sub_004FB950_GetFirstVisible	D2Win_10054	left: a unit fails
+sub_004FB990_GetSelection	D2Win_10049	left: a unit fails
+sub_004FB9D0_Select	D2Win_10050_TEXTBOX_SetLine	left: a unit fails
+sub_004FBB30_GetText	D2Win_10048	renamed
+sub_004FBC20	D2Win_10056	left: a unit fails
+sub_004FBC80	D2Win_10059	left: a unit fails
+sub_004FBCD0	D2Win_10060	renamed
+sub_004FBD20_GetLastRow	D2Win_10061	renamed
+sub_004FC720	D2Win_10204	renamed
+sub_004FC9B0_SetText	D2Win_10051	renamed
+sub_004FCC40_AddLine	D2Win_10198	renamed
+sub_004FCD40_SetCell	D2Win_10057	left: a unit fails
+sub_004FCF80_SetTextA	D2Win_10045	left: a unit fails
+sub_004FCFF0_SetTextA	D2Win_10046	left: a unit fails
+sub_004FD830	TIMER_DisableSpaceKey	renamed
+sub_004FDA50	TIMER_SetRepeating	renamed
+sub_004FDAD0_SetKeyCallback	EDITBOX_SetKeyFilter	renamed
+sub_004FDB00_SetEnterCallback	EDITBOX_SetChangeCallback	renamed
+sub_004FDD50_SetMaxLength	EDITBOX_SetMaxLength	left: a unit fails
+sub_004FDD90_GetEditText	D2Win_10077_EDITBOX_GetText	renamed
+sub_004FDDD0_LinkTab	D2Win_10080_EDITBOX_SetNextEditBox	left: a unit fails
+sub_004FFE10_SetTextA	D2Win_10076	left: a unit fails
+sub_00500960_IsPressed	BUTTON_IsPressed	left: a unit fails
+sub_00500B20_SetValue	BUTTON_SetBaseFrame	left: a unit fails
+sub_005041B0_Destroy	D2Win_10142_CompUnitDestroy	renamed
+sub_00504270_SetCompositeText	D2Win_10154	renamed
+sub_00504D30	D2Win_10159	renamed
+sub_00504F80_UpdateComposite	D2Win_10145	left: a unit fails
+sub_005051A0	D2Win_10149	left: a unit fails
+sub_00505260	D2Win_10151	left: a unit fails
+sub_005052B0	D2Win_10152	renamed
+sub_005052F0	D2Win_10153	left: a unit fails
+sub_00505330_GetCompositeFlags	D2Win_10155	renamed
+sub_005066C0	D2COMP_CreateCompositeUnit	renamed
+sub_00611560_GetSquelchList	IGNORELIST_GetOrCreateIgnoreList	left: a unit fails
