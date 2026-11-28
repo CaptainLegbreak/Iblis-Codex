@@ -67124,13 +67124,7 @@
      "va": "0x00633730",
      "length": 1894,
      "name": "?DATATBLS_LoadMagicSuffix_Prefix_AutomagicTxt@@YIXPAX@Z"
-    }
-   ]
-  },
-  {
-   "file": "Source/D2Common/DATATBLS/ItemTbls_00634DC0.cpp",
-   "rank": 1,
-   "functions": [
+    },
     {
      "va": "0x00634DC0",
      "length": 6502
