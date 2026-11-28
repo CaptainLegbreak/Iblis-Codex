@@ -8,9 +8,12 @@ Lane 7's part of COORDINATOR "LANES 7, 8 AND 9 RESTART FOR THE REST OF THE DAY":
 
 ### Ready
 
+- Sat Nov 28 14:52 PST 2026: **lane7/names-d2common-skills** ebcf2ba3b (on main #517; `git merge-tree` against #518 clean, and clean with names-d2game-a). VERIFIED tree 0191a34e4: full build identical, 0 not all equal, borrowed code 0 B, borrowed data 253 B (main's figures). Audit guard: no count rose. Linkdebt: unchanged in every module (13723 refs). namecount --diff: no unit moves. 12 D2Common SKILLS ordinal placeholders (D2MOO has only the ordinals for these) named by what they do; rows in lanes/names/lane7-d2common-skills.tsv. Names only, plus D2Skills.h's nExportValues comment naming the new accessors.
 - Sat Nov 28 13:58 PST 2026: **lane7/names-d2game-a** 9ed962d39 (on main #516; `git merge-tree` against #517 clean). VERIFIED tree 6ebbf1caf: full build identical, 0 not all equal, borrowed code 0 B, borrowed data 253 B (main's figures). Audit guard: no count rose. Linkdebt: no module rose (D2Game 2273 -> 2273 refs: placeholder 418 -> 411, the rest now name the definition by its new name; all other modules unchanged). 17 D2Game placeholders named, rows in lanes/names/lane7-d2game-a.tsv. Names only, plus two `// build: symbol` lines in GAME/Game.cpp for the two `Ptr` overloads (two methods of one name in a file share a marker otherwise).
 
 ### Claimed
+- Sat Nov 28 14:10 PST 2026: **lane7/names-d2common-skills** (Ready): name lines in D2Common/SKILLS/Skills.cpp, D2Common.h, UNITS/Missile.cpp, D2Game/D2Game.h, D2Game/SKILLS/SkillNec.cpp, Include/D2CommonApi3.h, Include/D2Skills.h; names.csv, build/functions.json, units.json.
+- Next, claimed as each starts: D2Common/DUNGEON/Dungeon.cpp names (callers in D2Game GAME/Game.cpp, Clients.cpp, OBJECTS/Objects.cpp, D2Common UNITS/UnitRoom.cpp), then D2Common/Stats/StatsEx.cpp, ITEMS/ItemMods.cpp.
 - Sat Nov 28 13:05 PST 2026: **lane7/names-d2game-a** (Ready, held until merged): name lines in Source/D2Game D2Game.h, DEBUG/Debug.cpp, GAME/Clients.cpp, Game.cpp, Task.cpp, ITEMS/ItemMode.cpp, Items.cpp, MONSTER/MonsterAI.cpp, MonsterMode.cpp, MonsterUnique.cpp, OBJECTS/ObjMode.cpp, objrgn.cpp, Quests/QUESTS.CPP, a1q4, a3q1, a3q5, a3q6, a4q1, a4q2, a4q3, a5q1, a5q4, a5q5, UNIT/SUNITNPC.CPP, SUnitDmg.cpp; names.csv, build/functions.json, units.json, six D2ServerCallback slot names in build/data_plan.json. (PlrSave.cpp and SUnit.cpp dropped: not touched.)
 
 ### Status

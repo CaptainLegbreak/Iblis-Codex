@@ -1,0 +1,12 @@
+0x00643A30	SKILLS_GetSkillListLight	returns pUnit->pSkills->pLight (getter half of D2Common_10958's swap)
+0x00644380	SKILLS_GetFirstExportValue	returns ptSkill->nExportValues[0]
+0x006443B0	SKILLS_SetFirstExportValue	sets ptSkill->nExportValues[0]
+0x006443F0	SKILLS_GetSecondExportValue	returns ptSkill->nExportValues[1]
+0x00644420	SKILLS_SetSecondExportValue	sets ptSkill->nExportValues[1]
+0x00644460	SKILLS_ClearExportValues	zeroes both nExportValues
+0x00645390	SKILLS_AdvanceSkillSeed	keys the skill's seed on the target (unit id or path point), steps it by 7 on a repeat, seeds the unit
+0x00645A70	SKILLS_GetLevelDiminishFactor	20*(5L+5)/(L+8)
+0x00645B20	SKILLS_CalcDiminishingValue	min + (max-min)*(110L/(L+6))/100 capped at max: the dm formula, used by Missile.cpp's param calcs
+0x00645B70	SKILLS_EvaluateDm12	dm formula on skills.txt Param1/Param2 (skill desc calc 1)
+0x00645BC0	SKILLS_EvaluateDm34	dm formula on skills.txt Param3/Param4 (skill desc calc 3)
+0x00647E00	SKILLS_GetPassiveMasteryValue	evaluates the PassiveCalc for the skill's melee/throw mastery stat (342-347) of type 0/1/2
