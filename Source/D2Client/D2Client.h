@@ -146,9 +146,7 @@ extern "C" const char gszCmdUnsquelch[]; // 0x006D5680
 extern "C" const char gszCofPathFormat[]; // 0x006D6C94
 extern "C" const char gszDataLocal[]; // 0x006D41A8
 extern "C" const char gszEmptyAssertText_006CC837; // 0x006CC837
-extern "C" const char gszFormat2u[]; // 0x006DA0CC
 extern "C" const char gszGfxFile[]; // 0x006D6C1C
-extern "C" const char gszMissileSourceFile[]; // 0x006DAEF4
 extern "C" const char gszMonsterSourceFile[]; // 0x006DA5C8
 extern "C" const char gszMonstersDir[]; // 0x006D6CAC
 extern "C" const char gszNameAccountFormat[]; // 0x006D72C0
@@ -157,7 +155,6 @@ extern "C" const char gszSkillsBarSourceFile[]; // 0x006DAE58
 extern "C" const char gszSpace[]; // 0x006FFC44
 extern "C" const char gszTokenSeparator[]; // 0x00712FFC
 extern "C" const char gszStringFormat[]; // 0x006FFC58
-extern "C" const char gszUnitSndSourceFile[]; // 0x006DAEE0
 extern "C" const char gszDataGlobal[]; // 0x006D4118
 extern "C" const char szDataLocal_006D41A8[]; // 0x006D41A8
 extern "C" const char gszFmtDecRange[]; // 0x006DBEC8
@@ -167,7 +164,6 @@ extern "C" const char gszFormatLd[]; // 0x006D9BE8
 extern "C" const char gszFmtPlusD[]; // 0x006DBE90
 extern "C" const char gszFmtPlusDecimal[]; // 0x006DBE9C
 extern "C" const char gszFmtPlusRange[]; // 0x006DBEA4
-extern "C" const char gszGfxUtilCpp[]; // 0x006DB974
 extern "C" const char szIntFormat_006D57BC[]; // 0x006D57BC
 extern "C" const char gszFormatI[]; // 0x006D6454
 extern "C" const char gszPlus[]; // 0x006DBEC4
@@ -193,21 +189,11 @@ extern "C" int __stdcall ImmSetConversionStatus(HIMC__* hImc, unsigned long nCon
 extern "C" int __stdcall ImmSetOpenStatus(HIMC__* hImc, int bOpen); // 0x006B00F0
 extern "C" int __stdcall sub_00420290_QueueMessage(Message*); // 0x00420290
 extern "C" int gnSubsystemActive; // 0x007A0458
-extern D2BitBufferStrc* gpPlayerQuestFlags; // 0x007C0D43
-extern D2BitBufferStrc* gpGameQuestFlags; // 0x007C0D47
-extern D2ClientDialogStrc* gpTradeDialog; // 0x007C0D5F
-extern D2ClientDialogStrc* gpNpcMainMenuDialog; // 0x007C0D6B
-extern D2ClientDialogStrc* gpNpcMessageDialog; // 0x007C0D6F
-extern D2ClientDialogStrc* gpNpcConfirmDialog; // 0x007C0D73
-extern D2ClientDialogStrc* gpNpcHireDialog; // 0x007C0D77
-extern D2ClientDialogStrc* gpNpcGreetingDialog; // 0x007C0D7B
 extern D2ConfigStrc* gpClientConfig; // 0x007A0438
 extern D2ClientListEntryStrc* gpListEntries; // 0x00724264
 extern D2DataTablesStrc* sgptDataTable; // 0x00744304
 extern D2ConfigStrc* gpLaunchRecord; // 0x007795D4
 extern D2MsgRecordChunkStrc* gpMsgRecordChunk_0070F7A0; // 0x0070F7A0
-extern D2NpcEntryStrc* gpNpcEntry; // 0x007C0C7D
-extern D2NpcTradeObjStrc* gpNpcTradeObj; // 0x007C0D83
 extern D2UIVarRecordStrc* gapUIVarRecords[]; // 0x00711130
 extern D2UnitStrc* gpBeltItemB_007BEFAC; // 0x007BEFAC
 extern D2UnitStrc* gpEventUnit_007C0C5C; // 0x007C0C5C
@@ -227,18 +213,12 @@ extern D2WinControlStrc* gpOldPasswordEdit; // 0x007799C0
 extern D2WinControlStrc* gpNewPasswordConfirmEdit; // 0x007799C4
 extern D2WinControlStrc* gpNewPasswordEdit; // 0x007799C8
 D2UnitStrc* __stdcall DUNGEON_GetFirstUnitInRoom(D2ActiveRoomStrc* ptRoom); // 0x00619EA0
-extern char gbQuestSlotDown; // 0x007BF2B1
-extern char gbTradeClickPending; // 0x007C0DE0
 extern char gszBattleNetIP[]; // 0x0070F028
 extern char gszOldPassword[]; // 0x00779550
 extern const char gszCUnitFile[]; // 0x006D6A48
 extern const char gszDataGlobal_006D4118[]; // 0x006D4118
 extern const char gszEmptyString[]; // 0x006CC837
 extern const char gszFormatInt_006D57BC[]; // 0x006D57BC
-extern const char gszHoverTimeFormat[]; // 0x006D6AD4
-extern const char gszSkillSelFile[]; // 0x006D6AE0
-extern const char gszTypeExplicitList[]; // 0x0070F584
-extern const char gszTypeSGameData[]; // 0x0070F56C
 extern const char* gaszQuestCelNames[]; // 0x006DA2C8
 extern const int gaElemDamageColors[4]; // 0x006DBEE4
 extern const int gaHitRingX[18]; // 0x006DB540
@@ -265,7 +245,6 @@ extern int gaBeltKeys[4]; // 0x00722404
 extern int gaCofModes[]; // 0x00712AC4
 extern int gaPlayerModes[]; // 0x00712AA0
 extern int gaSetPropIds[]; // 0x006DBD70
-extern int gaQuestPageSelection[]; // 0x007BF2BD
 extern int ganRowValues_007799FC[]; // 0x007799FC
 extern int gbMiniPanelButtonDown; // 0x007BEFD0
 extern int gbSmallPanel; // 0x007BC978
@@ -296,12 +275,7 @@ extern int gdwGlobal_007A6AE0; // 0x007A6AE0
 extern int gnSceneScaleFactor; // 0x007B57E4
 extern int gnClientSoundsTxtRecordCount; // 0x007BC9A4
 extern int gnSoundEnvironTxtRecordCount; // 0x007BC9AC
-extern int gnTextNpcId; // 0x007BF202
-extern int gnTextObjectId; // 0x007BF206
-extern int gbTextFromObject; // 0x007BF20A
-extern int gnTextHoverUnitId; // 0x007BF23B
 extern int gdwGlobal_007BF250; // 0x007BF250
-extern int gnInteractNpcClassId; // 0x007C0D2D
 extern int gnBeltBox; // 0x0072235C
 extern int gnBeltRectX; // 0x00722360
 extern int gnBeltRectY; // 0x00722364
@@ -334,8 +308,6 @@ extern int gnQuestIconOffsetY; // 0x0072421C
 extern int gnQuestAnimOffsetY; // 0x00724220
 extern int gnKeyConfigColumn; // 0x007246D4
 extern int gbKeyConfigReady; // 0x00724728
-extern int gnGlobal_0072728B; // 0x0072728B
-extern int gnGlobal_007272D9; // 0x007272D9
 extern int gnHotspotCount; // 0x007278FC
 extern int gnWindAngleMax; // 0x007A8998
 extern int gnWindAngleMin; // 0x007A89D8
@@ -345,32 +317,10 @@ extern int gnCellOriginY; // 0x007B0A58
 extern int gnWaypointId; // 0x007BF07D
 extern int gbTextBoxPending; // 0x007BF1C4
 extern int gbTextPanelOpen; // 0x007BF1FA
-extern int gbTextCallbackAccepted; // 0x007BF23F
-extern int gnPage; // 0x007C0255
-extern int gnNpcMenuState; // 0x007C0C6B
-extern int gnNpcGoldSnapshot; // 0x007C0C73
-extern int gnNpcEntryIndex; // 0x007C0C81
-extern int gnInteractNpcId; // 0x007C0D25
-extern int gbNpcInteracting; // 0x007C0D29
-extern int gnNpcTradeMode; // 0x007C0D31
-extern int gnTradeClickX; // 0x007C0D4B
-extern int gnTradeClickY; // 0x007C0D4F
-extern int gdwNpcTransactionTick; // 0x007C0D57
-extern int gnNpcTransactionCost; // 0x007C0D7F
-extern int gnPendingNpcActionUnitId; // 0x007C0D8E
-extern int gbNpcActionPending; // 0x007C0D96
-extern int gnTradeItemClassId; // 0x007C0DE1
-extern int gnTradeItemUnitId; // 0x007C0DE5
-extern int gdwTradeRequestTick; // 0x007C0DE9
-extern int gnTradeRequestFailCount; // 0x007C0DED
-extern int gdwLastTradeSendTick; // 0x007C0DF1
 extern int gnGoldPanelMode; // 0x007A279C
 extern int gnHandlerCount; // 0x007253DC
-extern int ghHintSound; // 0x007BF24B
 extern int gnHoverX; // 0x0070F854
 extern int gnHoverY; // 0x0070F858
-extern int gnQuestPressedSlot; // 0x007BF2B5
-extern int gnQuestSelectedSlot; // 0x007BF2B9
 extern int gnClientLaunchState; // 0x0070EE4C
 extern int gnNpcEntryCount; // 0x0072554C
 extern int gnNpcIndexCount; // 0x00725A74
@@ -380,7 +330,6 @@ extern int gnScreenHeight; // 0x00711470
 extern int gnScreenWidth_0071146C; // 0x0071146C
 extern int gnSkillSelectProcs; // 0x00711F50
 extern int gaSlotState[]; // 0x007BC8F8
-extern int gnState_007BF298; // 0x007BF298
 extern int gaSkillTabX[][3]; // 0x00724CE4
 extern int gnTargetAngle; // 0x007A89F8
 extern int gnTimerUnitId; // 0x007129D4
@@ -393,7 +342,6 @@ extern int gnWaypointActCount; // 0x007224E4
 extern int gnWaypointAct; // 0x007BF086
 extern int gnWeatherAngle; // 0x007A89C4
 extern int gnWindCountdown; // 0x007A89E4
-extern short gwGlobal_00726F85; // 0x00726F85
 extern short gwGlobal_007BB5F8; // 0x007BB5F8
 extern short gwGlobal_007BC850; // 0x007BC850
 extern unsigned char gaKeyTable[0x474]; // 0x00712220
@@ -406,12 +354,9 @@ extern unsigned int gnFileIndexTextCount; // 0x0072D720
 extern unsigned int gnGoldPanelValue; // 0x007A2A68
 extern unsigned int gnPlayerModeCount; // 0x00712AC0
 extern unsigned int gnPresetUnitId; // 0x00711F30
-extern unsigned long gdwNpcRequestTimeout; // 0x007C0D53
 extern unsigned long gdwHelpMenu; // 0x00722310
 extern unsigned long gdwShowHpText_007BEFDC; // 0x007BEFDC
 extern unsigned long gdwShowMpText_007BEFE0; // 0x007BEFE0
-extern unsigned long gnTextDisplaySetting; // 0x007BF1F6
-extern unsigned long gdwQuestLogToggleTick; // 0x007C0259
 extern unsigned short gaCaseTable[0x100]; // 0x00730778
 extern unsigned short gawRosterHostileMale[2][2]; // 0x00722450
 extern unsigned short gawRosterHostileFemale[2][2]; // 0x00722458
@@ -420,17 +365,8 @@ extern unsigned short gawRosterLootFemale[2][2]; // 0x00722468
 extern unsigned short gwBlinkDelay; // 0x00713000
 extern unsigned short gnHirelingName; // 0x00725494
 extern unsigned short gwGlobal_007C02C4; // 0x007C02C4
-extern unsigned short gwNpcGreetingString; // 0x007C0C77
-extern unsigned short gwNpcMessageString; // 0x007C0C79
-extern unsigned short gwNpcLastString; // 0x007C0C7B
 extern void __stdcall sub_00619730_Coordinates(Room*,RoomCoordinates*); // 0x00619730
 extern void __stdcall sub_00619C40_Rectangle(Room*,Rectangle*); // 0x00619C40
-extern void* gpQuestSocketsCel; // 0x007BF2D1
-extern void* gpQuestBackgroundCel; // 0x007BF2D5
-extern void* gpQuestTabsCel; // 0x007BF2D9
-extern void* gpQuestDoneCel; // 0x007BF2DD
-extern void* gpQuestLastCel; // 0x007BF34D
-extern void* gpInvPsCel; // 0x007BF351
 extern void* gpGemSocketCel; // 0x007BEF14
 extern void* gpInvWarnCel; // 0x007BEF24
 extern void* gpHostilePicCel; // 0x007BEF28
