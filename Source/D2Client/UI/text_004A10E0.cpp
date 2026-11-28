@@ -27,7 +27,7 @@ void* __cdecl WINDOW_GetWindow(); // 0x004F59A0
 void __fastcall SCMD_RegisterMsgHandlers(void* hWnd, void* pHandlers, int nCount); // 0x00451DB0
 
 extern const char gszTextSourceFile[]; // 0x006DA13C
-extern unsigned char gaHandlers_00722600[]; // 0x00722600
+extern unsigned char gaTextMsgHandlers[]; // 0x00722600
 extern D2TextBlockStrc* gpTextBox; // 0x007BF0A4
 extern D2TextBlockStrc* gpMainTextBox; // 0x007BF1A8
 extern int gbTextBoxDone; // 0x007BF1BC
@@ -137,7 +137,7 @@ void __fastcall TEXT_ShowNpcMessage(D2UnitStrc* pUnit, unsigned short nMessage, 
         {
             gnHandlersSet_007BF27C = 1;
             gtTextState.nStartTick = GetTickCount();
-            SCMD_RegisterMsgHandlers(WINDOW_GetWindow(), gaHandlers_00722600, 7);
+            SCMD_RegisterMsgHandlers(WINDOW_GetWindow(), gaTextMsgHandlers, 7);
         }
     }
 }

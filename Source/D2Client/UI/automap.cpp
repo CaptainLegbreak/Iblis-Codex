@@ -1016,9 +1016,9 @@ extern int gSoundMaxId;
 
 extern int gSoundMinId;
 
-extern int gTextY; // 0x007A51BC
+extern int gnAutomapTextY; // 0x007A51BC
 
-extern int gTextRight; // 0x007A5220
+extern int gnAutomapWidth; // 0x007A5220
 
 
 void* __fastcall Allocate(unsigned int bytes, const char* file, int line, unsigned int flags);
@@ -1345,7 +1345,7 @@ static D2AutomapCellBlockStrc* gpAutomapCellBlocks; // 0x007A5158
 
 static int gnAutomapCellCount; // 0x007A515C
 
-extern D2AutomapCellBlockStrc* gpCellBlocks_007A5158; // 0x007A5158
+extern D2AutomapCellBlockStrc* gpAutomapCellBlocks; // 0x007A5158
 
 extern int gnAutomapCellCount; // 0x007A515C
 
@@ -2156,13 +2156,13 @@ int __fastcall AUTOMAP_InsertAutomapCell(D2AutomapCellStrc* pCell, D2AutomapCell
 // 0x00457C30
 D2AutomapCellStrc* __cdecl AUTOMAP_AllocAutomapCell()
 {
-    D2AutomapCellBlockStrc* current = gpCellBlocks_007A5158;
+    D2AutomapCellBlockStrc* current = gpAutomapCellBlocks;
     D2AutomapCellBlockStrc* previous = 0;
     int blockIndex = gnAutomapCellCount / 512;
     int cellIndex = gnAutomapCellCount % 512;
     int i = 0;
     ++gnAutomapCellCount;
-    if (gpCellBlocks_007A5158)
+    if (gpAutomapCellBlocks)
     {
         for (; current && i < blockIndex; ++i)
         {
@@ -2181,7 +2181,7 @@ D2AutomapCellStrc* __cdecl AUTOMAP_AllocAutomapCell()
         if (previous)
             previous->pNext = current;
         else
-            gpCellBlocks_007A5158 = current;
+            gpAutomapCellBlocks = current;
     }
     D2AutomapCellStrc* cell = &current->cells[cellIndex];
     memset(cell, 0, sizeof(D2AutomapCellStrc));
@@ -3532,8 +3532,8 @@ void __cdecl AUTOMAP_DrawLevelName()
     if (room)
     {
         const Unicode* text = UI_GetLevelName(DUNGEON_GetLevelIdFromRoom(room));
-        D2Win_10117_DrawText(text, gTextRight - D2Win_10121_GetTextWidth(text) - 16, gTextY, 4, 0);
-        gTextY += 16;
+        D2Win_10117_DrawText(text, gnAutomapWidth - D2Win_10121_GetTextWidth(text) - 16, gnAutomapTextY, 4, 0);
+        gnAutomapTextY += 16;
     }
 }
 
