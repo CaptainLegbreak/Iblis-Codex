@@ -3598,7 +3598,7 @@ int __fastcall GFX_DrawUnit(D2UnitStrc* pUnit, unsigned int dwColor, int nX, int
         }
 
         unsigned char* pPalette;
-        if (pMissilesTxtRecord->bAltPalette && GAME_GetColorFlag())
+        if (pMissilesTxtRecord->nLocalBlood && GAME_GetColorFlag())
         {
             pPalette = DLIGHTMAP_GetLocalBloodPalette();
         }

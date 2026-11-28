@@ -4067,7 +4067,7 @@ int __stdcall UNITS_SetAnimStartFrame(D2UnitStrc* ptUnit)
             return 0;
         }
 
-        ptUnit->wAnimSpeed = UNITS_ApplyRatio_Inline(256, pMissilesTxtRecord->nAnimLen_2, 1024);
+        ptUnit->wAnimSpeed = UNITS_ApplyRatio_Inline(256, pMissilesTxtRecord->nAnimRate, 1024);
         ptUnit->dwFrameCountPrecise = pMissilesTxtRecord->nAnimLen << 8;
         break;
     }

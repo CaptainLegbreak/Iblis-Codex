@@ -469,7 +469,7 @@ D2UnitStrc* __fastcall MISSILES_CreateMissileFromParams(D2GameStrc* pGame, D2Mis
     }
 
     MONSTERUNIQUE_OwnerMissileHook(pGame, pMissileParams->pOwner, pMissile);
-    STATLIST_SetUnitStat(pMissile, STAT_DAMAGE_FRAMERATE, pMissilesTxtRecord->nMissileStatValue, 0);
+    STATLIST_SetUnitStat(pMissile, STAT_DAMAGE_FRAMERATE, pMissilesTxtRecord->nDamageRate, 0);
     return pMissile;
 }
 
