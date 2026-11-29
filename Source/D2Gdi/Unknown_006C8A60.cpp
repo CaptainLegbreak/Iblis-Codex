@@ -24,8 +24,8 @@ void __fastcall sub_006C8A60_Draw(int nX1, int nY1, int nX2, int nY2, unsigned c
     int nMode;
     unsigned char* pTable = (unsigned char*)GDICORE_GetSetting(nLevel, &nMode);
 
-    nX1 = sub_006C8A60_Clip(nX1, gnStride_007C9138);
-    nX2 = sub_006C8A60_Clip(nX2, gnStride_007C9138);
+    nX1 = sub_006C8A60_Clip(nX1, gnRenderWidth);
+    nX2 = sub_006C8A60_Clip(nX2, gnRenderWidth);
     if (nX1 == nX2)
         return;
 
@@ -36,7 +36,7 @@ void __fastcall sub_006C8A60_Draw(int nX1, int nY1, int nX2, int nY2, unsigned c
 
     D2_ASSERT(nY2 > nY1, 0x32);
 
-    unsigned char* pDst = gpBuffer_007C9154 + nY1 * gnStride_007C9138 + nX1;
+    unsigned char* pDst = gpBuffer_007C9154 + nY1 * gnRenderWidth + nX1;
     int nRows = nY2 - nY1;
     switch (nMode)
     {
@@ -50,7 +50,7 @@ void __fastcall sub_006C8A60_Draw(int nX1, int nY1, int nX2, int nY2, unsigned c
                 *p = pTable[*p];
                 ++p;
             }
-            pDst += gnStride_007C9138;
+            pDst += gnRenderWidth;
         }
         break;
 
@@ -64,7 +64,7 @@ void __fastcall sub_006C8A60_Draw(int nX1, int nY1, int nX2, int nY2, unsigned c
                 *p = pTable[(*p << 8) + nColor];
                 ++p;
             }
-            pDst += gnStride_007C9138;
+            pDst += gnRenderWidth;
         }
         break;
 
@@ -72,7 +72,7 @@ void __fastcall sub_006C8A60_Draw(int nX1, int nY1, int nX2, int nY2, unsigned c
         while (nRows--)
         {
             memset(pDst, nColor, nX2 - nX1);
-            pDst += gnStride_007C9138;
+            pDst += gnRenderWidth;
         }
         break;
     }
@@ -277,11 +277,11 @@ void __stdcall sub_006C9220_ClearBuffer(int bPartial)
 {
     if (bPartial)
     {
-        memset(gpBuffer_007C9154, 0, gnStride_007C9138 * (gnRenderHeight - 47));
+        memset(gpBuffer_007C9154, 0, gnRenderWidth * (gnRenderHeight - 47));
     }
     else
     {
-        memset(gpBuffer_007C9154, 0, gnStride_007C9138 * gnRenderHeight);
+        memset(gpBuffer_007C9154, 0, gnRenderWidth * gnRenderHeight);
     }
 }
 

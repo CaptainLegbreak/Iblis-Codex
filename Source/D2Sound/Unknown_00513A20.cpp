@@ -48,17 +48,17 @@ int __cdecl D2SOUND_IsExpansion()
     return gfSoundExpansion;
 }
 
-extern D2KsPropertySetStrc* gpPropertySet_008816D8; // 0x008816D8
+extern D2KsPropertySetStrc* gpEaxListenerPropertySet; // 0x008816D8
 extern D2DSound3DBufferStrc* gp3DBuffer; // 0x00881740
 extern D2DSoundBufferStrc* gpEaxBuffer; // 0x00881744
 
 // 0x00513AF0
 void __cdecl D2SOUND_ReleaseSoundObjects()
 {
-    if (gpPropertySet_008816D8)
+    if (gpEaxListenerPropertySet)
     {
-        gpPropertySet_008816D8->Release();
-        gpPropertySet_008816D8 = 0;
+        gpEaxListenerPropertySet->Release();
+        gpEaxListenerPropertySet = 0;
     }
     if (gp3DBuffer)
     {

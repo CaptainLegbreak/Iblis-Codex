@@ -393,8 +393,8 @@ static inline int ClampCoordinate(int value, int extent)
 // 0x006B7980
 void __fastcall D3D_DrawBoxAlpha(int left, int top, int right, int bottom, unsigned char color, unsigned char alpha)
 {
-    left = ClampCoordinate(left, gnWidth_007C9138);
-    right = ClampCoordinate(right, gnWidth_007C9138);
+    left = ClampCoordinate(left, gnRenderWidth);
+    right = ClampCoordinate(right, gnRenderWidth);
     if (left == right)
         return;
     top = ClampCoordinate(top, gnRenderHeight);
@@ -516,8 +516,8 @@ void __fastcall D3D_UtilDiamond(D2RectStrc* pRect, int nColor)
 void __fastcall D3D_UtilRect(D2RectStrc* rect,int color) {
     ASSERT(rect->nLeft<=rect->nRight,235);
     ASSERT(rect->nTop<=rect->nBottom,236);
-    int left=MIN(MAX(rect->nLeft,0),gnWidth_007C9138-1);
-    int right=MIN(MAX(rect->nRight,0),gnWidth_007C9138-1);
+    int left=MIN(MAX(rect->nLeft,0),gnRenderWidth-1);
+    int right=MIN(MAX(rect->nRight,0),gnRenderWidth-1);
     if (left==right) return;
     int top=MIN(MAX(rect->nTop,0),gnRenderHeight-1);
     int bottom=MIN(MAX(rect->nBottom,0),gnRenderHeight-1);
@@ -560,7 +560,7 @@ void __fastcall D3D_ClearScreen(int){
     D2D3DRect006B7F70Strc tRect;
     tRect.x1 = 0;
     tRect.y1 = 0;
-    tRect.x2 = gnWidth_007C9138;
+    tRect.x2 = gnRenderWidth;
     tRect.y2 = gnRenderHeight;
     gpViewport->lpVtbl->Clear(gpViewport, 1, &tRect, 1, 0xFF000000, 0.0f, 0);
 }
