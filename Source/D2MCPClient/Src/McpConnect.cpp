@@ -74,11 +74,11 @@ int __fastcall WINMAIN_DispatchConnectPacket(const unsigned char* pData, unsigne
 
 void __stdcall D2QSSOCKET_SetPacketHandler(void* pConnection, D2LaunchPacketHandler pfnHandler, int nArg);      // 0x006BC010
 
-int __stdcall FOG_ConnectionSend(void* pConnection, const char* pData, int nSize);                           // 0x006BC0B0
+extern "C" int __stdcall FOG_ConnectionSend(D2ThreadRecord006BC5A0Strc* pConnection, const char* pData, unsigned short nSize);                           // 0x006BC0B0
 
-void __stdcall D2QSSOCKET_ConnectAndWait(void* pConnection);                                                       // 0x006BC5A0
+void __stdcall D2QSSOCKET_ConnectAndWait(D2ThreadRecord006BC5A0Strc* pConnection);                                                       // 0x006BC5A0
 
-void __stdcall D2QSSOCKET_Close(void* pConnection);                                                       // 0x006BC680
+void __stdcall D2QSSOCKET_Close(D2ThreadRecord006BC5A0Strc* pConnection);                                                       // 0x006BC680
 
 FSafeSock* __stdcall D2QSSOCKET_GetSafeSock(void* pConnection);                                          // 0x006BC810
 
@@ -438,7 +438,7 @@ int __cdecl MCPCONNECT_ConnectThread()
 // build: symbol ?FOG_inet_ntoa@* 0x0040E080
     const char* szAddress = FOG_inet_ntoa(gnServerAddress_00798FC8);
     gnConnectError = 0;
-    void* pConnection = D2QSSOCKET_CreateRecord(szAddress, gnServerPort_00798FCC, "clt->mcp");
+    D2ThreadRecord006BC5A0Strc* pConnection = D2QSSOCKET_CreateRecord(szAddress, gnServerPort_00798FCC, "clt->mcp");
     gpMcpConnection = pConnection;
     D2QSSOCKET_SetPacketHandler(pConnection, WINMAIN_DispatchConnectPacket, 0);
     D2QSSOCKET_ConnectAndWait(pConnection);
