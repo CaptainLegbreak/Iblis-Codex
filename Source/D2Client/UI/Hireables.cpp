@@ -237,7 +237,7 @@ void __cdecl HIREABLES_FreeHirelingIcons()
                 ARCHIVE_FreeClientCellFile(pCel);
             }
         }
-        sub_0040B480(0, gpHirelingRecords, ".\\UI\\Hireables.cpp", 0xB7, 0);
+        FOG_FreePool(0, gpHirelingRecords, ".\\UI\\Hireables.cpp", 0xB7, 0);
         gpHirelingRecords = 0;
     }
 }
