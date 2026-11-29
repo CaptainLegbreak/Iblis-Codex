@@ -44,13 +44,13 @@ extern "C" const char gszEmptyAssertText; // 0x006CC837
 
 
 // 0x004B9200
-void __cdecl sub_004B9200_ResetTable()
+void __cdecl QUEST_ClearIntroFlags()
 {
     gbQuestIntroFlagsReady = 0;
 }
 
 // 0x004B9210
-void __fastcall sub_004B9210_DispatchUiPacket(D2GSPacketSrv50* pPacket)
+void __fastcall QUEST_HandleSpecialPacket(D2GSPacketSrv50* pPacket)
 {
     switch (pPacket->nQuestId)
     {
@@ -86,20 +86,20 @@ void __fastcall sub_004B9210_DispatchUiPacket(D2GSPacketSrv50* pPacket)
 }
 
 // 0x004B92B0
-void __fastcall sub_004B92B0_StorePacketText(const D2GSPacketSrv5E* pPacket)
+void __fastcall QUEST_StoreIntroFlags(const D2GSPacketSrv5E* pPacket)
 {
     memcpy(gaQuestIntroFlags, pPacket->nQuestIntroFlags, sizeof(gaQuestIntroFlags));
     gbQuestIntroFlagsReady = 1;
 }
 
 // 0x004B92D0
-int __stdcall sub_004B92D0_IsTableReady(int nUnused)
+int __stdcall QUEST_AreIntroFlagsReady(int nUnused)
 {
     return gbQuestIntroFlagsReady;
 }
 
 // 0x004B9320
-void __fastcall sub_004B9320_PlayCinematicFromPacket(const D2CinematicPacketStrc* pPacket)
+void __fastcall QUEST_PlayCinematicFromPacket(const D2CinematicPacketStrc* pPacket)
 {
     INV_PlayCinematic(pPacket->nCinematic);
 }

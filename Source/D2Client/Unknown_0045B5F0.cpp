@@ -25,7 +25,7 @@ struct D2StaticPathStrc;
 extern "C" const char gszEmptyAssertText; // 0x006CC837
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
-void __stdcall sub_0045B5F0_DrawRoomTileDebug(D2ActiveRoomStrc* pRoom); // 0x0045B5F0
+void __stdcall DEBUG_DrawRoomTiles(D2ActiveRoomStrc* pRoom); // 0x0045B5F0
 
 extern "C" __declspec(dllimport) int __stdcall wvsprintfA(char* szDest, const char* szFormat, va_list args); // 0x006CC4AC
 
@@ -47,7 +47,7 @@ inline void* operator new(unsigned int nSize, void* pWhere) throw()
 }
 
 // 0x0045B5F0
-void __stdcall sub_0045B5F0_DrawRoomTileDebug(D2ActiveRoomStrc* pRoom)
+void __stdcall DEBUG_DrawRoomTiles(D2ActiveRoomStrc* pRoom)
 {
     int nTiles;
     D2DrlgTileDataStrc* pTiles = DUNGEON_GetWallTilesFromRoom(pRoom, &nTiles);
@@ -158,7 +158,7 @@ inline int UNITS_GetYPositionInline(D2UnitStrc* pUnit)
 }
 
 // 0x0045B8B0
-void __cdecl sub_0045B8B0_DrawLogicalRoom()
+void __cdecl DEBUG_DrawLogicalRooms()
 {
     if (D2GFX_GetDisplayType() == 3)
         return;
@@ -170,7 +170,7 @@ void __cdecl sub_0045B8B0_DrawLogicalRoom()
     D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pPlayer);
     D2GFX_OutputString(10, 0x37, "Logical Room->%d", DUNGEON_GetCoordListIndex(pRoom, nX, nY));
     AUTOMAP_DrawRoomCollision(pRoom);
-    sub_0045B5F0_DrawRoomTileDebug(pRoom);
+    DEBUG_DrawRoomTiles(pRoom);
 }
 
 // 0x0045B960
@@ -283,7 +283,7 @@ void D2AllocRecListResetStrc::sub_0045BB10_Initialize()
 
 
 // 0x0045BF00
-void __cdecl sub_0045BF00_DumpMemory()
+void __cdecl DEBUG_DumpMemory()
 {
     void* hFile = CreateFileA("D2Mem.txt", 0x40000000, 0, 0, 2, 0x80, 0);
     ARCHIVE_FilePrintf(hFile, "D2 MEMORY CHECK\n");
