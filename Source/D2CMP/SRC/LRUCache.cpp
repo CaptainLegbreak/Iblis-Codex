@@ -2,24 +2,6 @@
 #include "D2CmpCache.h"
 #include "FogApi.h"
 
-struct D2PoolSystemStrc;
-struct D2LRUCacheStrc
-{
-    D2PoolSystemStrc* pMemPool;
-    unsigned int nCostLimit;
-    unsigned int nCostInUse;
-    unsigned int nNodesInUse;
-    D2LRUNodeStrc* pNodes;
-    unsigned int nNodes;
-    D2LRUNodeStrc* pUsedFirst;
-    D2LRUNodeStrc* pUsedLast;
-    D2LRUNodeStrc* pFreeFirst;
-    D2LRUNodeStrc* pFreeLast;
-    void (__fastcall* pfnRelease)(D2LRUNodeStrc*);
-    unsigned int nHits;
-    unsigned int nMisses;
-};
-
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);                                // 0x00681EF0
 
 
@@ -48,8 +30,6 @@ static D2LRUNodeStrc* __fastcall LRUCacheUnlinkUsed(D2LRUCacheStrc* pCache, D2LR
 
 static D2LRUNodeStrc* __fastcall LRUCacheTakeFreeNode(D2LRUCacheStrc* pCache, unsigned int nSize);
 
-void __fastcall LRUCacheInit(D2LRUCacheStrc* pCache, D2PoolSystemStrc* pMemPool, unsigned int nMaxSize, void (__fastcall* pfnRelease)(D2LRUNodeStrc*), unsigned int nNodes);
-
 // 0x00609020
 void __fastcall LRUCacheInit(D2LRUCacheStrc* pCache, D2PoolSystemStrc* pMemPool, unsigned int nCostLimit, void (__fastcall* pfnRelease)(D2LRUNodeStrc*), unsigned int nNodes)
 {
@@ -76,7 +56,7 @@ void __fastcall LRUCacheInit(D2LRUCacheStrc* pCache, D2PoolSystemStrc* pMemPool,
         }
         pNode->pData = 0;
         pNode->nSize = 0;
-        pNode->nCost = 0;
+        pNode->pOwner = 0;
     }
 
     pCache->nNodesInUse = 0;
@@ -278,7 +258,7 @@ void __fastcall LRUCacheRelease(D2LRUCacheStrc* pCache, D2LRUNodeStrc* pNode)
     if (pNode)
     {
         pCache->nCostInUse -= pNode->nSize;
-        if (pNode->nCost)
+        if (pNode->pOwner)
         {
             pCache->pfnRelease(pNode);
         }
@@ -288,7 +268,7 @@ void __fastcall LRUCacheRelease(D2LRUCacheStrc* pCache, D2LRUNodeStrc* pNode)
             FOG_FreeServerMemory(pCache->pMemPool, pNode->pData, ".\\SRC\\LRUCache.cpp", 200, 0);
             pNode->pData = 0;
             pNode->nSize = 0;
-            pNode->nCost = 0;
+            pNode->pOwner = 0;
         }
 
         LRUCacheAppendFree(pCache, pNode);
@@ -313,7 +293,7 @@ void __fastcall LRUCacheDestroy(D2LRUCacheStrc* pCache)
 }
 
 // 0x00609420
-D2LRUNodeStrc* __fastcall LRUCacheAlloc(D2LRUCacheStrc* pCache, unsigned int nSize, int nFlags)
+D2LRUNodeStrc* __fastcall LRUCacheAlloc(D2LRUCacheStrc* pCache, unsigned int nSize, void* pOwner)
 {
     LRU_ASSERT(nSize < pCache->nCostLimit, 118);
 
@@ -330,7 +310,7 @@ D2LRUNodeStrc* __fastcall LRUCacheAlloc(D2LRUCacheStrc* pCache, unsigned int nSi
     pNode->pData = FOG_AllocPool(pCache->pMemPool, nSize, ".\\SRC\\LRUCache.cpp", 132, 0);
     LRU_ASSERT(pNode->pData, 133);
     pNode->nSize = nSize;
-    pNode->nCost = nFlags;
+    pNode->pOwner = pOwner;
     return pNode;
 }
 
