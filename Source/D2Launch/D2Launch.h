@@ -79,8 +79,8 @@ struct D2StatusStrc
 D2CelFileStrc* __fastcall ARCHIVE_LoadCellFile(const char* szFile, int nType); // 0x004FA9B0
 Unicode* __fastcall sub_005267E0(Unicode* pDst, const Unicode* pSrc); // 0x005267E0
 char* __fastcall UNICODE_ToAscii(char* szDest, const Unicode* pSource, int nCount); // 0x00526F70
-const Unicode* __fastcall sub_004FBB30_GetText(D2WinControlStrc* pControl); // 0x004FBB30
-const Unicode* __fastcall sub_004FDD90_GetEditText(D2WinControlStrc* pControl); // 0x004FDD90
+const Unicode* __fastcall sub_004FBB30_GetText(D2WinTextBoxStrc* pTextBox); // 0x004FBB30
+const Unicode* __fastcall sub_004FDD90_GetEditText(D2WinEditBoxStrc* pEditBox); // 0x004FDD90
 const char* __fastcall FOG_ResolveHostIPAddress(const char* szHostName); // 0x0040E0D0
 const char* __stdcall Realm(D2FuncRecordStrc* pRecord, int nIndex); // 0x005180E0
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(char* szOut, const char* szFormat, ...); // 0x006CC468

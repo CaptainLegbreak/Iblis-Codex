@@ -281,10 +281,10 @@ int __cdecl MAINMENUS_IsConnectCancelled()
 void __cdecl MAINMENUS_UpdateEmailOk()
 {
     char szText[0x100];
-    int bOk = UNICODE_StrLen(sub_004FDD90_GetEditText(gpEdit_007799DC)) > 0;
+    int bOk = UNICODE_StrLen(sub_004FDD90_GetEditText(static_cast<D2WinEditBoxStrc*>(gpEdit_007799DC))) > 0;
     if (bOk)
     {
-        const Unicode* pText = sub_004FDD90_GetEditText(gpEdit_007799E0);
+        const Unicode* pText = sub_004FDD90_GetEditText(static_cast<D2WinEditBoxStrc*>(gpEdit_007799E0));
         UNICODE_ToUtf8(szText, pText, 0x100);
         bOk = MAINMENUS_CheckAtAndDot(szText);
     }
@@ -391,23 +391,23 @@ void __cdecl MAINMENUS_UpdatePasswordOk()
     char szText1[0x100];
     char szText2[0x100];
 // build: symbol ?gpChangePwAccountEdit@* 0x007799BC
-    int bOk = UNICODE_StrLen(sub_004FDD90_GetEditText(gpChangePwAccountEdit)) > 2;
+    int bOk = UNICODE_StrLen(sub_004FDD90_GetEditText(static_cast<D2WinEditBoxStrc*>(gpChangePwAccountEdit))) > 2;
     if (bOk)
     {
 // build: symbol ?gpOldPasswordEdit@* 0x007799C0
-        const Unicode* pText1 = sub_004FDD90_GetEditText(gpOldPasswordEdit);
+        const Unicode* pText1 = sub_004FDD90_GetEditText(static_cast<D2WinEditBoxStrc*>(gpOldPasswordEdit));
             UNICODE_ToUtf8(szText1, pText1, 0x100);
         bOk = MAINMENUS_CheckAtAndDot(szText1);
         if (bOk)
         {
 // build: symbol ?gpNewPasswordEdit@* 0x007799C8
-            const Unicode* pText2 = sub_004FDD90_GetEditText(gpNewPasswordEdit);
+            const Unicode* pText2 = sub_004FDD90_GetEditText(static_cast<D2WinEditBoxStrc*>(gpNewPasswordEdit));
             UNICODE_ToUtf8(szText2, pText2, 0x100);
             bOk = MAINMENUS_CheckAtAndDot(szText2);
             if (bOk)
             {
 // build: symbol ?gpNewPasswordConfirmEdit@* 0x007799C4
-                const Unicode* pText3 = sub_004FDD90_GetEditText(gpNewPasswordConfirmEdit);
+                const Unicode* pText3 = sub_004FDD90_GetEditText(static_cast<D2WinEditBoxStrc*>(gpNewPasswordConfirmEdit));
             UNICODE_ToUtf8(szText3, pText3, 0x100);
                 bOk = MAINMENUS_CheckAtAndDot(szText3);
             }
@@ -537,8 +537,8 @@ int __fastcall sub_005264F0_Compare(const Unicode* pString1, const Unicode* pStr
 int __stdcall MAINMENUS_ConfirmText(int nArg)
 {
     char szText[0x100];
-    const Unicode* pText1 = sub_004FDD90_GetEditText(gpEdit_007799CC);
-    const Unicode* pText2 = sub_004FDD90_GetEditText(gpEdit_007799D0);
+    const Unicode* pText1 = sub_004FDD90_GetEditText(static_cast<D2WinEditBoxStrc*>(gpEdit_007799CC));
+    const Unicode* pText2 = sub_004FDD90_GetEditText(static_cast<D2WinEditBoxStrc*>(gpEdit_007799D0));
     if (!sub_005264F0_Compare(pText1, pText2))
     {
         UNICODE_ToUtf8(szText, pText1, 0x100);
@@ -591,13 +591,13 @@ int __stdcall MAINMENUS_ChangePassword(int bOk)
     if (!CONTROL_IsEnabled(gpPasswordOk))
         return 1;
 // build: symbol ?gpChangePwAccountEdit@* 0x007799BC
-    const Unicode* pName = sub_004FDD90_GetEditText(gpChangePwAccountEdit);
+    const Unicode* pName = sub_004FDD90_GetEditText(static_cast<D2WinEditBoxStrc*>(gpChangePwAccountEdit));
 // build: symbol ?gpOldPasswordEdit@* 0x007799C0
-    const Unicode* pOld = sub_004FDD90_GetEditText(gpOldPasswordEdit);
+    const Unicode* pOld = sub_004FDD90_GetEditText(static_cast<D2WinEditBoxStrc*>(gpOldPasswordEdit));
 // build: symbol ?gpNewPasswordEdit@* 0x007799C8
-    const Unicode* pNew = sub_004FDD90_GetEditText(gpNewPasswordEdit);
+    const Unicode* pNew = sub_004FDD90_GetEditText(static_cast<D2WinEditBoxStrc*>(gpNewPasswordEdit));
 // build: symbol ?gpNewPasswordConfirmEdit@* 0x007799C4
-    if (!sub_005264F0_Compare(pNew, sub_004FDD90_GetEditText(gpNewPasswordConfirmEdit)))
+    if (!sub_005264F0_Compare(pNew, sub_004FDD90_GetEditText(static_cast<D2WinEditBoxStrc*>(gpNewPasswordConfirmEdit))))
     {
         if (sub_005264F0_Compare(pOld, pNew))
         {
@@ -647,8 +647,8 @@ int __stdcall CHARSEL_SubmitPasswordReset(int nArg)
     if (!CONTROL_IsEnabled(gpButton))
         return 1;
 
-    const Unicode* pTextA = sub_004FDD90_GetEditText(gpEdit_007799DC);
-    const Unicode* pTextB = sub_004FDD90_GetEditText(gpEdit_007799E0);
+    const Unicode* pTextA = sub_004FDD90_GetEditText(static_cast<D2WinEditBoxStrc*>(gpEdit_007799DC));
+    const Unicode* pTextB = sub_004FDD90_GetEditText(static_cast<D2WinEditBoxStrc*>(gpEdit_007799E0));
     UNICODE_ToUtf8(szA, pTextA, 0x100);
     UNICODE_ToUtf8(szB, pTextB, 0x100);
 
