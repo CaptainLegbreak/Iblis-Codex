@@ -251,7 +251,6 @@ extern "C" void* __stdcall SMemAlloc(unsigned int nSize, const char* szFile, int
 #define ENV_HALF_CIRCLE_DEGREES 180
 #define EXTRA_OFFSET 0x5C
 #define FALSE 0
-#define FIELD(T, p, off) (*(T*)((u8*)(p) + (off)))
 #define IFLAG_BROKEN 0x00000100
 #define IFLAG_INIT 0x80000
 #define IFLAG_JUSTSAVED 0x800000
