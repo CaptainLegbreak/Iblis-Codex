@@ -46,7 +46,7 @@ struct D2SpellSelSlotsStrc
 
 #pragma pack(pop)
 
-D2SpellSelSlotsStrc gtHotkeySlots_007C0300;                                                           // 0x007C0300
+D2SpellSelSlotsStrc gtHotkeySlots; // 0x007C0300
 
 int gaSkillRowY[4];                                                                                 // 0x007C070C
 
@@ -64,8 +64,6 @@ void __fastcall SPELLSEL_UpdateSkillButtonHover(D2SkillsTxt* pSkillsTxt, int nSt
 void __fastcall SPELLSEL_DrawSkillQuantity(D2SkillsTxt* pSkillsTxt, int nState, int nQuantity, int nX, int nY); // 0x004AA1F0
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
-
-struct D2HotkeySlotTableStrc;
 
 extern "C" const char gszEmptyAssertText; // 0x006CC837
 
@@ -230,12 +228,12 @@ void __fastcall SPELLSEL_UpdateSkillButtonHover(short* pId, int nState, int nA, 
 // 0x004A9A00
 static int __stdcall SPELLSEL_AddSkillSlot(int nX, int bLeft, int nY, D2SkillStrc* pSkill, int nState)
 {
-    gtHotkeySlots_007C0300.nX[gtHotkeySlots_007C0300.nCount] = nX;
-    gtHotkeySlots_007C0300.nY[gtHotkeySlots_007C0300.nCount] = nY;
-    gtHotkeySlots_007C0300.nSkill[gtHotkeySlots_007C0300.nCount] = SKILLS_GetSkillIdFromSkill(pSkill, ".\\UI\\spellsel.cpp", 0x23D);
-    SKILLS_GetSkillInfo(pSkill, &gtHotkeySlots_007C0300.nOwnerGuid[gtHotkeySlots_007C0300.nCount], 0, 0, 0);
-    gtHotkeySlots_007C0300.nState = nState;
-    ++gtHotkeySlots_007C0300.nCount;
+    gtHotkeySlots.nX[gtHotkeySlots.nCount] = nX;
+    gtHotkeySlots.nY[gtHotkeySlots.nCount] = nY;
+    gtHotkeySlots.nSkill[gtHotkeySlots.nCount] = SKILLS_GetSkillIdFromSkill(pSkill, ".\\UI\\spellsel.cpp", 0x23D);
+    SKILLS_GetSkillInfo(pSkill, &gtHotkeySlots.nOwnerGuid[gtHotkeySlots.nCount], 0, 0, 0);
+    gtHotkeySlots.nState = nState;
+    ++gtHotkeySlots.nCount;
     if (!bLeft)
         nX -= 0x30;
     else
@@ -324,13 +322,13 @@ void __stdcall SPELLSEL_SkillSelectClickMsg(SMSGHANDLER_PARAMS* pMsg)
     int bHandled = 0;
     for (int i = 0; i < 60; ++i)
     {
-        const int nY = gtHotkeySlots_007C0300.nY[i];
-        const int nX = gtHotkeySlots_007C0300.nX[i];
+        const int nY = gtHotkeySlots.nY[i];
+        const int nX = gtHotkeySlots.nX[i];
         const int nMouseX = sub_00468730();
         const int nMouseY = sub_00468740();
         if (nMouseX >= nX && nMouseX <= nX + 48 && nMouseY >= nY - 48 && nMouseY <= nY)
         {
-            D2SkillStrc* pSkill = SKILLS_GetSkillById(CUNIT_GetPlayerUnit(), gtHotkeySlots_007C0300.nSkill[i], gtHotkeySlots_007C0300.nOwnerGuid[i]);
+            D2SkillStrc* pSkill = SKILLS_GetSkillById(CUNIT_GetPlayerUnit(), gtHotkeySlots.nSkill[i], gtHotkeySlots.nOwnerGuid[i]);
             if (pSkill)
             {
                 int nCharges;
@@ -348,7 +346,7 @@ void __stdcall SPELLSEL_SkillSelectClickMsg(SMSGHANDLER_PARAMS* pMsg)
                     return;
                 }
 
-                MSG_SendTwoDwords(0x3C, (gbSkillSelectRight ? 0x80000000 : 0) + gtHotkeySlots_007C0300.nSkill[i], gtHotkeySlots_007C0300.nOwnerGuid[i]);
+                MSG_SendTwoDwords(0x3C, (gbSkillSelectRight ? 0x80000000 : 0) + gtHotkeySlots.nSkill[i], gtHotkeySlots.nOwnerGuid[i]);
                 UI_SetUIVar(3, 1, 0);
                 gbSkillSelectRight = 0;
                 bHandled = 1;
@@ -373,15 +371,13 @@ int gaHotkeyOwners[16]; // 0x007C0768
 
 int gaHotkeyLeft[16]; // 0x007C07B8
 
-int gaChargedSkillIds[60]; // 0x007C04E0
-
 // 0x004A9D70
 void __stdcall SPELLSEL_ClearChargedSkillHotkeys(D2SkillsTxt* pSkillsTxt, int nQuantity)
 {
     int i = 0;
     while (i < 60)
     {
-        if (gaChargedSkillIds[i] != pSkillsTxt->nSkillId)
+        if (gtHotkeySlots.nSkill[i] != pSkillsTxt->nSkillId)
         {
             ++i;
             continue;
@@ -389,7 +385,7 @@ void __stdcall SPELLSEL_ClearChargedSkillHotkeys(D2SkillsTxt* pSkillsTxt, int nQ
 
         for (int nSlot = 0; nSlot < 16; ++nSlot)
         {
-            if (gaHotkeySkills[nSlot] == gaChargedSkillIds[i] && nQuantity <= 0)
+            if (gaHotkeySkills[nSlot] == gtHotkeySlots.nSkill[i] && nQuantity <= 0)
             {
                 gaHotkeySkills[nSlot] = -1;
                 gaHotkeyLeft[nSlot] = -1;
@@ -430,8 +426,8 @@ void __fastcall SPELLSEL_AssignHotkey(int nHotkey)
 {
     for (int i = 0; i < 60; ++i)
     {
-        const int nY = gtHotkeySlots_007C0300.nY[i];
-        const int nX = gtHotkeySlots_007C0300.nX[i];
+        const int nY = gtHotkeySlots.nY[i];
+        const int nX = gtHotkeySlots.nX[i];
         const int nMouseX = sub_00468730();
         const int nMouseY = sub_00468740();
         if (nMouseX >= nX && nMouseX <= nX + 48 && nMouseY >= nY - 48 && nMouseY <= nY)
@@ -441,7 +437,7 @@ void __fastcall SPELLSEL_AssignHotkey(int nHotkey)
                 MSG_SendTwoDwords(0x51, (nHotkey << 16) + 0xFFFF, -1);
             }
 
-            gaHotkeySkills[nHotkey] = gtHotkeySlots_007C0300.nSkill[i];
+            gaHotkeySkills[nHotkey] = gtHotkeySlots.nSkill[i];
             if (!gbSkillSelectRight)
             {
                 gaHotkeyLeft[nHotkey] = 0;
@@ -450,7 +446,7 @@ void __fastcall SPELLSEL_AssignHotkey(int nHotkey)
             {
                 gaHotkeyLeft[nHotkey] = 1;
             }
-            gaHotkeyOwners[nHotkey] = gtHotkeySlots_007C0300.nOwnerGuid[i];
+            gaHotkeyOwners[nHotkey] = gtHotkeySlots.nOwnerGuid[i];
             MSG_SendTwoDwords(0x51, (nHotkey << 16) + (gaHotkeyLeft[nHotkey] ? 0x8000 : 0) + gaHotkeySkills[nHotkey], gaHotkeyOwners[nHotkey]);
 
             for (int j = 0; j < 16; ++j)
@@ -541,12 +537,12 @@ static void SPELLSEL_AssignFreeHotkey(int nSlot, int nIndex)
     if (gaHotkeySkills[nSlot] != -1)
         return;
 
-    gaHotkeySkills[nSlot] = gtHotkeySlots_007C0300.nSkill[nIndex];
+    gaHotkeySkills[nSlot] = gtHotkeySlots.nSkill[nIndex];
     if (!gbSkillSelectRight)
         gaHotkeyLeft[nSlot] = 0;
     else
         gaHotkeyLeft[nSlot] = 1;
-    gaHotkeyOwners[nSlot] = gtHotkeySlots_007C0300.nOwnerGuid[nIndex];
+    gaHotkeyOwners[nSlot] = gtHotkeySlots.nOwnerGuid[nIndex];
     MSG_SendTwoDwords(0x51, (nSlot << 16) + (gaHotkeyLeft[nSlot] ? 0x8000 : 0) + gaHotkeySkills[nSlot], gaHotkeyOwners[nSlot]);
 }
 
@@ -559,7 +555,7 @@ void __cdecl SPELLSEL_FillHotkeys()
     int nSlot = 0;
     for (int i = 0; i < 60; ++i)
     {
-        D2SkillStrc* pSkill = SKILLS_GetHighestLevelSkillFromUnitAndId(pPlayer, gtHotkeySlots_007C0300.nSkill[i]);
+        D2SkillStrc* pSkill = SKILLS_GetHighestLevelSkillFromUnitAndId(pPlayer, gtHotkeySlots.nSkill[i]);
         if (!pSkill)
             continue;
         D2SkillsTxt* pSkillsTxt = SKILLS_GetSkillsTxtRecordFromSkill(pSkill);
@@ -709,16 +705,12 @@ void __fastcall SPELLSEL_BuildSkillRows(D2UnitStrc* pUnit, int nStartX, int bLef
     }
 }
 
-struct D2SkillIconStateStrc;
-
-extern D2SkillIconStateStrc gtHotkeySlots; // 0x007C0300
-
 // 0x004AA680
 void __cdecl SPELLSEL_BuildRightRows()
 {
     if (gbSkillSelectRight)
     {
-        gtHotkeySlots.bFlag = 0;
+        gtHotkeySlots.nCount = 0;
         SPELLSEL_BuildSkillRows(CUNIT_GetPlayerUnit(), 0x50, 1, 0, 0);
     }
 }
@@ -729,7 +721,7 @@ void __fastcall SPELLSEL_BuildLeftRows(int bNoDraw)
 {
     if (!gbSkillSelectRight)
     {
-        gtHotkeySlots.bFlag = 0;
+        gtHotkeySlots.nCount = 0;
         SPELLSEL_BuildSkillRows(CUNIT_GetPlayerUnit(), gnScreenWidth - 0x80, 0, 0, bNoDraw);
     }
 }
@@ -781,20 +773,20 @@ void __fastcall SPELLSEL_CycleHotkey(int nDelta)
 // 0x004AA7E0
 void __cdecl SPELLSEL_ResetSkillIcons()
 {
-    memset(&gtHotkeySlots, 0, 0x3C5);
+    memset(&gtHotkeySlots, 0, sizeof(gtHotkeySlots));
     for (int i = 0; i < 60; ++i)
     {
-        gtHotkeySlots.anValues[i] = -1;
+        gtHotkeySlots.nOwnerGuid[i] = -1;
     }
 
     if (gbSkillSelectRight)
     {
-        gtHotkeySlots.bFlag = 0;
+        gtHotkeySlots.nCount = 0;
         SPELLSEL_BuildSkillRows(CUNIT_GetPlayerUnit(), 0x50, 1, 0, 0);
     }
     if (!gbSkillSelectRight)
     {
-        gtHotkeySlots.bFlag = 0;
+        gtHotkeySlots.nCount = 0;
         SPELLSEL_BuildSkillRows(CUNIT_GetPlayerUnit(), gnScreenWidth - 0x80, 0, 0, 0);
     }
     if (gbSkillSelectRight)
@@ -857,10 +849,10 @@ void __cdecl SPELLSEL_InitSkillIcons()
         gaHotkeySkills[i] = -1;
     }
 
-    memset(&gtHotkeySlots, 0, 0x3C5);
+    memset(&gtHotkeySlots, 0, sizeof(gtHotkeySlots));
     for (i = 0; i < 60; ++i)
     {
-        gtHotkeySlots.anValues[i] = -1;
+        gtHotkeySlots.nOwnerGuid[i] = -1;
     }
     for (i = 0; i < 8; ++i)
     {

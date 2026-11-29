@@ -67,8 +67,6 @@ struct D2PlayerDataStrc;
 
 struct D2GfxNodeTargetStrc;
 
-struct D2GfxEntryStrc;
-
 struct D2HashedFileEntryStrc;
 
 struct D2HashedFileStrc;

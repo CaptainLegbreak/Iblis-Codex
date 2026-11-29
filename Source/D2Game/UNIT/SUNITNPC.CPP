@@ -277,7 +277,7 @@ int __fastcall SUNITNPC_RollStoreItemQuality(D2SeedStrc* pSeed, unsigned int dwC
 
 extern "C" char* __cdecl strcpy(char* szDst, const char* szSrc);
 
-D2MonsterInteractStrc* __fastcall sub_00535E80_GetMonInteract(D2UnitStrc* pUnit); // 0x00535E80
+extern "C" D2MonsterInteractStrc* __fastcall MONSTER_GetMonInteract(D2UnitStrc* pUnit); // 0x00535E80
 
 
 void __fastcall QUESTS_ActChange_HirelingChangeAct(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pVendor, unsigned int dwDestLvl, unsigned int nUnused); // 0x005467E0
@@ -1313,7 +1313,7 @@ void __fastcall SUNITNPC_HireMercenaryFromRoster(D2GameStrc* pGame, D2UnitStrc* 
 
     pMercData->bHired = 1;
     MONSTERAI_AssignHireling(pGame, pPlayer, pMerc, -1, pMercData, 0);
-    D2GAME_NPC_BuildHirelingList(pGame, UnitGetClient(pPlayer, ".\\UNIT\\SUNITNPC.CPP", 0x6C5), pNpc, MONSTERAI_GetInteractUnitCount(sub_00535E80_GetMonInteract(pNpc)) <= 1);
+    D2GAME_NPC_BuildHirelingList(pGame, UnitGetClient(pPlayer, ".\\UNIT\\SUNITNPC.CPP", 0x6C5), pNpc, MONSTERAI_GetInteractUnitCount(MONSTER_GetMonInteract(pNpc)) <= 1);
     D2GAME_SendPacket0x2A(UnitGetClient(pPlayer, ".\\UNIT\\SUNITNPC.CPP", 0x6C6), 0x2A, 5, STATLIST_UnitGetStatValue(pPlayer, STAT_GOLD, 0), !pMerc ? -1 : pMerc->dwUnitId, 0);
     SUNITNPC_RefreshHirelingRoster(pGame, nVendorId, pNpcRecord);
 }
@@ -2909,7 +2909,7 @@ int __fastcall NPC_HandleDialogMessage(D2GameStrc* pGame, D2UnitStrc* pPlayer, i
     if (nType == 3)
     {
         D2GAME_NPC_BuildHirelingList(pGame, UnitGetClient(pPlayer, ".\\UNIT\\SUNITNPC.CPP", 0xB50), pMonster,
-            MONSTERAI_GetInteractUnitCount(sub_00535E80_GetMonInteract(pMonster)) <= 1);
+            MONSTERAI_GetInteractUnitCount(MONSTER_GetMonInteract(pMonster)) <= 1);
         return 0;
     }
 

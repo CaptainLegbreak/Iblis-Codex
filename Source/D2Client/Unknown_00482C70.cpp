@@ -330,7 +330,7 @@ struct D2AuxLevelEntryStrc
     char unk0x0A[2];
 };
 
-int __cdecl MONSTER_GetQuestFlags(); // 0x004B32D0
+D2BitBufferStrc* __cdecl MONSTER_GetQuestFlags(); // 0x004B32D0
 
 void __fastcall sub_00526F20_ToUnicode(Unicode* pDst, const char* szSrc, int nMaxLength); // 0x00526F20
 
@@ -1580,8 +1580,6 @@ static void __stdcall sub_00486BD0_GetItemCell(unsigned int nX, unsigned int nY,
 
 
 
-
-extern D2SkillIconStateStrc gtHotkeySlots;                                                      // 0x007C0300
 
 
 

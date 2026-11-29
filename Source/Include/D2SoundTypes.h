@@ -67,6 +67,7 @@ struct D2SoundNodeStrc
     {
         int nKey; // 0x00
         D2SoundStrc* pSound; // 0x00
+        void* pData; // 0x00
     };
     D2SoundNodeStrc* pNext; // 0x04
 };

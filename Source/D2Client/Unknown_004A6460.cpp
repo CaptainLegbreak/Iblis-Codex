@@ -465,7 +465,7 @@ int __fastcall sub_004B9A00(int nSoundId, int nArg1, int nArg2, int nArg3, int n
 
 
 
-int __cdecl MONSTER_GetQuestFlags(); // 0x004B32D0
+D2BitBufferStrc* __cdecl MONSTER_GetQuestFlags(); // 0x004B32D0
 
 
 static int TEXT_FindQuestIndex(int nKey);
@@ -655,8 +655,6 @@ void __stdcall TEXT_QuestLButtonUpMsg(SMSGHANDLER_PARAMS* pMsg); // 0x004A42A0
 int __stdcall TEXT_GetChanceToHit(int nAttackRate);
 
 struct D2QuestTableStrc;
-
-struct D2UiEntry10Strc;
 
 
 

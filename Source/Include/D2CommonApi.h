@@ -313,7 +313,7 @@ int __stdcall DUNGEON_AreRoomUnitsActive(D2ActiveRoomStrc* pRoom); // 0x0061A4D0
 void __stdcall DUNGEON_SetRoomUnitsActive(D2ActiveRoomStrc* pRoom, int bSet); // 0x0061A510
 int __stdcall ENVIRONMENT_UpdateCycleIndex(D2DrlgActStrc* pAct, int nActNo); // 0x0061C040
 void __stdcall ITEMS_GetAllowedBodyLocations(D2UnitStrc* pItem, unsigned char* pBodyLoc1, unsigned char* pBodyLoc2); // 0x0062EA80
-void __stdcall sub_0062BCB0_AddSockets(D2UnitStrc* item, int sockets); // 0x0062BCB0
+void __stdcall ITEMS_AddSockets(D2UnitStrc* item, int sockets); // 0x0062BCB0
 D2BookDataTbl* __fastcall DATATBLS_GetBookDataTables(); // 0x006374A0
 int __stdcall STATLIST_SetStatValue(D2StatListStrc* pStatList, int nStatId, int nValue, unsigned short nLayer); // 0x006270B0
 void __stdcall TEXT_AddNodeToTextList(D2TextHeaderStrc* pTextHeader, short nStringId, int nMenu); // 0x006612F0
@@ -338,7 +338,7 @@ void __stdcall ENVIRONMENT_InitializeEnvironment(D2DrlgActStrc* pAct, D2ActiveRo
 void __stdcall UNITS_StoreOwnerTypeAndGUID(D2UnitStrc* pUnit, int nOwnerType, int nOwnerId); // 0x00621CC0
 void __stdcall DUNGEON_DecreaseAlliedCountOfRoom(D2ActiveRoomStrc* pRoom); // 0x00619F20
 int __stdcall ITEMS_IsMetalItem(int nItemId); // 0x00629CC0
-int __stdcall D2Common_11025(int nX1, int nY1, int nX2, int nY2, D2ActiveRoomStrc* pRoom, int nCollisionMask); // 0x00645910
+int __stdcall SKILLS_TestLine(int nX1, int nY1, int nX2, int nY2, D2ActiveRoomStrc* pRoom, int nCollisionMask); // 0x00645910
 int __stdcall SKILLS_CheckIfCanLeapTo(D2UnitStrc* pUnit1, D2UnitStrc* pUnit2, int* pX, int* pY); // 0x00645CA0
 void __stdcall DUNGEON_GameTileToClientCoords(int* pX, int* pY); // 0x00643310
 int __stdcall ITEMS_Is1Or2Handed(D2UnitStrc* hPlayer, D2UnitStrc* hItem); // 0x0062A1E0

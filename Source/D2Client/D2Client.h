@@ -122,7 +122,6 @@ char* __fastcall MAINMENUS_GetSlotName(int nIndex); // 0x00430B50
 char* __stdcall SStrUpper(char* szString); // 0x004141E0
 const char* __fastcall sub_0047A1F0(int nIndex); // 0x0047A1F0
 const char* __fastcall sub_0047A210(D2UnitStrc* pUnit); // 0x0047A210
-const char* __fastcall sub_0047A210_GetPartyName(D2UnitStrc* pUnit); // 0x0047A210
 const char* __fastcall sub_004BDFD0_GetObjectText(D2UnitStrc* pUnit); // 0x004BDFD0
 const char* __stdcall D2CMPGetGfxFileExtension(int bAllowCompressed); // 0x005FE1F0
 const char* __stdcall SStrChr(const char* szString, char nChar); // 0x00413490
@@ -156,8 +155,6 @@ extern "C" const char gszSpace[]; // 0x006FFC44
 extern "C" const char gszTokenSeparator[]; // 0x00712FFC
 extern "C" const char gszStringFormat[]; // 0x006FFC58
 extern "C" const char gszDataGlobal[]; // 0x006D4118
-extern "C" const char szDataLocal_006D41A8[]; // 0x006D41A8
-extern "C" const char gszFmtDecRange[]; // 0x006DBEC8
 extern "C" const char gszFmtDecimal[]; // 0x006DBE94
 extern "C" const char gszFormatI[]; // 0x006D6454
 extern "C" const char gszFormatLd[]; // 0x006D9BE8
@@ -407,7 +404,8 @@ int __cdecl D2GFX_IsHardwareRenderMode(); // 0x004F51C0
 int __cdecl sub_004F51D0_IsPerspective(); // 0x004F51D0
 int __cdecl SCALE_GetFactor(); // 0x004F65E0
 int __cdecl D2Win_10003(); // 0x004F9050
-int __cdecl D2SOUND_GetDirectSound(); // 0x00513B50
+struct D2DirectSoundStrc;
+D2DirectSoundStrc* __cdecl D2SOUND_GetDirectSound(); // 0x00513B50
 int __cdecl D2SOUND_IsPositionalSoundEnabled(); // 0x00513B60
 int __cdecl D2SOUND_GetSoundMixerOption(); // 0x00514C90
 int __cdecl D2SOUND_GetOptionsMusicOption(); // 0x00514D80
@@ -1053,15 +1051,6 @@ struct D2CellPosStrc
     int f_18;
 };
 
-struct D2CellNodeStrc
-{
-    unsigned int dwFlags;
-    int nA;
-    int nB;
-    D2CellPosStrc* pPos;
-    D2CellNodeStrc* pNext;
-};
-
 struct D2ChatSendStrc
 {
     char nType;
@@ -1520,12 +1509,6 @@ struct D2FileIndexTextStrc
     int nPos;
 };
 
-struct D2GfxEntryStrc
-{
-    unsigned char nValue;
-    unsigned char unk0x01;
-};
-
 struct D2GfxLightStrc
 {
     unsigned int aColor[8];
@@ -1566,14 +1549,6 @@ struct D2GridUnitStrc
 };
 
 #include "D2HirelingInit.h"
-
-struct D2HotkeySlotTableStrc
-{
-    int nX[60];
-    int nY[60];
-    int nSkill[60];
-    int nOwnerGuid[60];
-};
 
 struct D2HoverBoxStrc
 {
@@ -1683,12 +1658,6 @@ struct D2MonStatsInitStrc
     int nElMinD;
     int nElMaxD;
     int nElDur;
-};
-
-struct D2NpcMenuSlotStrc
-{
-    unsigned short wId;
-    char unk0x02[0x0E];
 };
 
 struct D2NpcQuestHandlerStrc
@@ -1804,16 +1773,6 @@ struct D2RectStrc
     int nBottom;
 };
 
-struct D2RosterButtonStrc
-{
-    int nX;
-    int nY;
-    int unk0x08[2];
-    int nType;
-    int nState;
-    int unk0x18[2];
-};
-
 struct D2RosterPetNodeStrc
 {
     int nValue;
@@ -1825,14 +1784,6 @@ struct D2RosterPetNodeStrc
     int nClear;
     int unk0x24[3];
     D2RosterPetNodeStrc* pNext;
-};
-
-struct D2SkillIconStateStrc
-{
-    char unk0x000[0x2D0];
-    int anValues[60];
-    unsigned char bFlag;
-    char unk0x3C1[0x4];
 };
 
 struct D2SkillRefStrc
@@ -1880,14 +1831,6 @@ struct D2TokRecord
     char nDirs[0x10];
 };
 
-struct D2UiEntry10Strc
-{
-    int nKey;
-    int nId;
-    int unk0x08;
-    int unk0x0C;
-};
-
 struct D2UnitSndObjectStrc
 {
     int nModeSound[8];
@@ -1905,37 +1848,6 @@ struct D2UnitSndPlayerStrc
     int nFootstep;
 };
 
-struct D2WallCellStrc
-{
-    char unk0x00[0x8];
-    int nX;
-    int nY;
-    char unk0x10[0x14];
-};
-
-struct D2WallCtxStrc
-{
-    char unk0x00[0x4];
-    int nLeft;
-    int nTop;
-    int nRight;
-    int nBottom;
-    char unk0x14[0x10];
-    int nX;
-    int nY;
-    char unk0x2C[0xC];
-    int nUnk0x38;
-    char unk0x3C[0xEA60];
-    int nUnk0xEA9C;
-    int nOriginX;
-    int nOriginY;
-    D2WallCellStrc* pCells;
-    int nCellCount;
-    unsigned int nSize;
-    int nWidth;
-    int nHeight;
-};
-
 #pragma pack(push, 1)
 struct D2WaypointMenuEntryStrc
 {
@@ -1943,13 +1855,6 @@ struct D2WaypointMenuEntryStrc
     char bEnabled;
 };
 #pragma pack(pop)
-
-struct D2WaypointRowRectStrc
-{
-    int nX;
-    int nY;
-    int nUnk0x08[4];
-};
 
 struct D2WeatherSplashStrc
 {
@@ -1975,13 +1880,6 @@ struct PlayerNode
     int playerId;
     U32 flags;
     PlayerNode* next;
-};
-
-typedef char NodeSize[(sizeof(PlayerNode) == 12) ? 1 : -1];
-
-struct PlayerListHead
-{
-    PlayerNode* first;
 };
 
 typedef int s32;
@@ -2016,10 +1914,6 @@ struct D2WeatherParticleStrc
     unsigned char nAlpha;
     short pad0x26;
 };
-
-typedef unsigned short U16;
-
-typedef unsigned char U8;
 
 typedef char pointer_width[sizeof(void*)==4?1:-1];
 

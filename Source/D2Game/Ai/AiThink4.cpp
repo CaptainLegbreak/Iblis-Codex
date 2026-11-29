@@ -138,7 +138,7 @@ int __fastcall CLIENTS_GetUnitX(D2UnitStrc* pUnit); // 0x0045ADF0
 int __fastcall CLIENTS_GetUnitY(D2UnitStrc* pUnit); // 0x0045AE20
 
 
-D2AiCmdStrc* __fastcall AIGENERAL_GetCurrentAiCommandFromUnit(D2UnitStrc* pUnit); // 0x0058EE80
+extern "C" D2AiCmdStrc* __fastcall AIGENERAL_GetCurrentAiCommandFromUnit(D2UnitStrc* pUnit); // 0x0058EE80
 
 
 void __fastcall AITACTICS_SetAiParam(D2UnitStrc* pUnit, int nParam, int nVel, unsigned char nArg); // 0x005DE190
@@ -232,7 +232,7 @@ D2SkillsTxt* __fastcall SCMD_GetSkillsTxtRecord(int nSkillId);                  
 
 D2MissilesTxt* __fastcall VIEW_GetMissilesTxtRecord(int nMissileId);                                    // 0x0046ACE0
 
-D2MonStatsTxt* __fastcall sub_0055B7E0_GetMonStatsTxtFromUnit(D2UnitStrc* pUnit);                           // 0x0055B7E0
+extern "C" D2MonStatsTxt* __fastcall MONSTER_GetMonStatsTxtFromUnit(D2UnitStrc* pUnit);                           // 0x0055B7E0
 
 
 D2UnitStrc* __fastcall AITHINK_TargetCallback_ShadowMaster(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, void* pCallbackArg); // 0x005EB6D0
@@ -426,7 +426,6 @@ enum D2C_M230FallenAi
 
 void __fastcall SUNIT_AttachSound(D2UnitStrc* pUnit, int nUpdateType, D2UnitStrc* pUpdateUnit); // 0x00553380
 
-extern "C" D2AiCmdStrc* __fastcall sub_0058EE80(D2UnitStrc* pUnit); // 0x0058EE80
 
 
 enum D2C_M197ZakarumPriestAi
@@ -1602,7 +1601,7 @@ void __fastcall AITHINK_Fn096_FetishBlowgun(D2GameStrc* pGame, D2UnitStrc* pUnit
     D2MonStatsTxt* pMonStatsTxt = pAiTickParam->pMonstatsTxt;
     D2SeedStrc* pSeed = &pUnit->pSeed;
 
-    D2AiCmdStrc* pCurrentAiCmd = (D2AiCmdStrc*)sub_0058EE80(pUnit);
+    D2AiCmdStrc* pCurrentAiCmd = (D2AiCmdStrc*)AIGENERAL_GetCurrentAiCommandFromUnit(pUnit);
     if (pCurrentAiCmd)
     {
         if (pCurrentAiCmd->nCmdParam[0] == 1)
@@ -7692,7 +7691,7 @@ void __fastcall AITHINK_Fn106_143_ShadowMaster(D2GameStrc* pGame, D2UnitStrc* pU
                 case 12:
                     if (GAME_GetUnitTypeOrInvalid(pTarget) == UNIT_MONSTER)
                     {
-                        D2MonStatsTxt* pTargetMonStatsTxt = sub_0055B7E0_GetMonStatsTxtFromUnit(pTarget);
+                        D2MonStatsTxt* pTargetMonStatsTxt = MONSTER_GetMonStatsTxtFromUnit(pTarget);
                         if (!pTargetMonStatsTxt || pTargetMonStatsTxt->nDrain[pGame->nDifficulty] < 25)
                         {
                             break;

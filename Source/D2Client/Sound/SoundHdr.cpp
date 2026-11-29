@@ -60,8 +60,6 @@ struct D2ClientCacheNodeStrc;
 
 struct PlayerNode;
 
-struct PlayerListHead;
-
 extern "C" char* __cdecl strcpy(char* szDest, const char* szSource);
 
 extern "C" char* __cdecl strcat(char* szDest, const char* szSource);

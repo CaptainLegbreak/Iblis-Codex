@@ -53,7 +53,7 @@ extern int gbChannelTableInit;                                                  
 
 void __cdecl sub_00419F30(); // 0x00419F30
 
-int __cdecl D2SOUND_GetDirectSound(); // 0x00513B50
+D2DirectSoundStrc* __cdecl D2SOUND_GetDirectSound(); // 0x00513B50
 
 
 extern int gnChannelTableSel; // 0x008817A4
@@ -135,55 +135,15 @@ int __fastcall D2SOUND_SetEaxRoomOff(int nEaxVersion)
     return 1;
 }
 
-struct D2DSGuid { unsigned long a; unsigned short b; unsigned short c; unsigned char d[8]; };
-
 struct D2DSBufferCaps { unsigned long dwSize; unsigned long dwFlags; unsigned long dwBufferBytes; unsigned long dwUnlockTransferRate; unsigned long dwPlayCpuOverhead; };
 
 struct D2DSCaps { unsigned long dwSize; unsigned long a[10]; unsigned long dwMaxHw3DAllBuffers; unsigned long b[12]; };
-
-struct D2DSUnknown
-{
-    virtual long __stdcall QueryInterface(const D2DSGuid& riid, void** ppvObject) = 0;
-    virtual unsigned long __stdcall AddRef() = 0;
-    virtual unsigned long __stdcall Release() = 0;
-};
-
-struct D2DSBuffer : D2DSUnknown
-{
-    virtual long __stdcall GetCaps(D2DSBufferCaps* pCaps) = 0;
-    virtual long __stdcall GetCurrentPosition(unsigned long* a, unsigned long* b) = 0;
-    virtual long __stdcall GetFormat(D2WaveFormatStrc* a, unsigned long b, unsigned long* c) = 0;
-    virtual long __stdcall GetVolume(long* a) = 0;
-    virtual long __stdcall GetPan(long* a) = 0;
-    virtual long __stdcall GetFrequency(unsigned long* a) = 0;
-    virtual long __stdcall GetStatus(unsigned long* a) = 0;
-    virtual long __stdcall Initialize(void* a, const D2DSBufferDescStrc* b) = 0;
-    virtual long __stdcall Lock(unsigned long a, unsigned long b, void** c, unsigned long* d, void** e, unsigned long* f, unsigned long g) = 0;
-    virtual long __stdcall Play(unsigned long dwReserved1, unsigned long dwPriority, unsigned long dwFlags) = 0;
-    virtual long __stdcall SetCurrentPosition(unsigned long a) = 0;
-    virtual long __stdcall SetFormat(const D2WaveFormatStrc* pFormat) = 0;
-};
-
-struct D2DSDirectSound : D2DSUnknown
-{
-    virtual long __stdcall CreateSoundBuffer(const D2DSBufferDescStrc* pDesc, D2DSBuffer** ppBuffer, D2DSUnknown* pOuter) = 0;
-    virtual long __stdcall GetCaps(D2DSCaps* pCaps) = 0;
-    virtual long __stdcall DuplicateSoundBuffer(D2DSBuffer* a, D2DSBuffer** b) = 0;
-    virtual long __stdcall SetCooperativeLevel(void* hWnd, unsigned long dwLevel) = 0;
-};
-
-struct D2DSPropertySet : D2DSUnknown
-{
-    virtual long __stdcall Get(const D2DSGuid& a, unsigned long b, void* c, unsigned long d, void* e, unsigned long f, unsigned long* g) = 0;
-    virtual long __stdcall Set(const D2DSGuid& a, unsigned long b, void* c, unsigned long d, void* e, unsigned long f) = 0;
-    virtual long __stdcall QuerySupport(const D2DSGuid& rguid, unsigned long nId, unsigned long* pSupport) = 0;
-};
 
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);
 
 extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(D2CriticalSectionStrc* pLock); // 0x006CC210
 
-extern "C" long __stdcall DirectSoundCreate(const D2DSGuid* pGuid, D2DSDirectSound** ppDS, D2DSUnknown* pOuter); // 0x006B1344
+extern "C" long __stdcall DirectSoundCreate(const D2GuidStrc* pGuid, D2DirectSoundStrc** ppDS, void* pOuter); // 0x006B1344
 
 void* __cdecl WINDOW_GetWindow(); // 0x004F59A0
 
@@ -194,13 +154,13 @@ void __cdecl D2SOUND_CloseSoundSystem(); // 0x00514060
 
 void __cdecl D2SOUND_LoadRegistrySettings(); // 0x00514B60
 
-int __fastcall D2SOUNDSMP_ClearSoundBuffer(D2DSBuffer* pBuffer, unsigned long nOffset, unsigned long nBytes); // 0x00515300
+int __fastcall D2SOUNDSMP_ClearSoundBuffer(D2DSoundBufferStrc* pBuffer, unsigned long nOffset, unsigned long nBytes); // 0x00515300
 
 
 void __cdecl D2SOUNDSMP_StartSoundThread(); // 0x00516510
 
 
-extern D2DSPropertySet* gpPropertySet_008816D8; // 0x008816D8
+extern D2KsPropertySetStrc* gpPropertySet_008816D8; // 0x008816D8
 
 D2DSCaps gtDSCaps; // 0x008816E0
 
@@ -208,23 +168,23 @@ extern int gbEaxEnabled; // 0x00881770
 
 extern int gbOldSoundDriver; // 0x00881784
 
-extern const D2DSGuid gtIidDirectSound3DBuffer; // 0x006DE3D0
+extern const D2GuidStrc gtIidDirectSound3DBuffer; // 0x006DE3D0
 
-extern const D2DSGuid gtIidKsPropertySet; // 0x006DE410
+extern const D2GuidStrc gtIidKsPropertySet; // 0x006DE410
 
-extern const D2DSGuid gDSPROPSETID_EAX20_ListenerProperties_006DE460; // 0x006DE460
+extern const D2GuidStrc gDSPROPSETID_EAX20_ListenerProperties_006DE460; // 0x006DE460
 
-extern const D2DSGuid gDSPROPSETID_EAX_ReverbProperties_006DE480; // 0x006DE480
+extern const D2GuidStrc gDSPROPSETID_EAX_ReverbProperties_006DE480; // 0x006DE480
 
 int gnChannelArg; // 0x008816DC
 
-D2DSUnknown* gp3DBuffer; // 0x00881740
+D2DSound3DBufferStrc* gp3DBuffer; // 0x00881740
 
-D2DSBuffer* gpEaxBuffer; // 0x00881744
+D2DSoundBufferStrc* gpEaxBuffer; // 0x00881744
 
-D2DSBuffer* gpSoundObject; // 0x00881748
+D2DSoundBufferStrc* gpSoundObject; // 0x00881748
 
-D2DSDirectSound* gpDirectSound; // 0x00881768
+D2DirectSoundStrc* gpDirectSound; // 0x00881768
 
 int gb3DSound; // 0x0088176C
 
@@ -232,7 +192,7 @@ int gnEaxVersion; // 0x00881774
 
 int gbSoundLockInit; // 0x0088177C
 
-extern "C" const D2DSGuid gData_006DE3D0 = { // 0x006DE3D0
+extern "C" const D2GuidStrc gData_006DE3D0 = { // 0x006DE3D0
     0x279AFA86,
     0x4981,
     0x11CE,
@@ -246,7 +206,7 @@ extern "C" const unsigned char gData_006DE3E0[48] = { // 0x006DE3E0
     0x83, 0x07, 0x21, 0xB0, 0xCD, 0x89, 0xD0, 0x11, 0xAF, 0x08, 0x00, 0xA0, 0xC9, 0x25, 0xCD, 0x16
 };
 
-extern "C" const D2DSGuid gData_006DE410 = { // 0x006DE410
+extern "C" const D2GuidStrc gData_006DE410 = { // 0x006DE410
     0x31EFAC30,
     0x515C,
     0x11D0,

@@ -2,6 +2,7 @@
 #include "D2CommonInternal.h"
 #include "D2Structs.h"
 #include "D2Path.h"
+#include "D2DrlgPresets.h"
 #include "FogApi.h"
 #include "D2LanguageNames.h"
 // build: symbol _gaszLanguageNames 0x00749A20
@@ -13,8 +14,6 @@ struct D2CoordStrc;
 struct D2UnkPathStrc;
 
 struct D2UnkPathStrc2;
-
-struct D2PathTestStrc;
 
 struct D2PathRayStrc;
 
@@ -37,16 +36,6 @@ extern const D2UnkPathStrc gaPathDirectionTriplets[25]; // 0x006F1518
 extern const D2UnkPathStrc2 gaPathDirectionTripletsAlt[25]; // 0x006F1648
 
 int __stdcall PATH_GetDirectionIndex(D2PathPointStrc pPoint1, D2PathPointStrc pPoint2); // 0x00678C10
-
-struct D2PathTestStrc
-{
-    char unk0x00[0x08];
-    D2ActiveRoomStrc* pRoom;
-    char unk0x0C[0x18];
-    int nUnitSize;
-    char unk0x28[0x04];
-    int nCollisionMask;
-};
 
 struct D2PathRayStrc
 {
@@ -364,7 +353,7 @@ void __fastcall PATH_NormalizeStep(int* pX, int* pY)
 }
 
 // 0x00678F70
-int __fastcall PATH_TestRay(D2PathTestStrc* pPath, D2PathRayStrc* pRay)
+int __fastcall PATH_TestRay(D2PathInfoStrc* pPath, D2PathRayStrc* pRay)
 {
     if (!pRay->bValid)
         return 0;
@@ -390,7 +379,7 @@ int __fastcall PATH_TestRay(D2PathTestStrc* pPath, D2PathRayStrc* pRay)
     else
         nStep = D2_ABS(nStepY);
 
-    D2ActiveRoomStrc* pRoom = pPath->pRoom;
+    D2ActiveRoomStrc* pRoom = pPath->pStartRoom;
     const int nUnitSize = pPath->nUnitSize;
     const int nCollisionMask = pPath->nCollisionMask;
     while (1)

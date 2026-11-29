@@ -238,7 +238,7 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(); // 0x00
 
 int __cdecl GAME_GetConnectionType(); // 0x0044DB30
 
-void* __fastcall GAME_LoadUiCelFile(const char* szFile); // 0x004520C0
+D2CelFileStrc* __fastcall GAME_LoadUiCelFile(const char* szFile); // 0x004520C0
 
 int __cdecl CURSOR_GetCursorState(); // 0x00468830
 
@@ -9094,8 +9094,6 @@ int __fastcall INV_CheckState(int nUnused, D2ClientStateStrc* pState, D2UnitStrc
     UNITSND_PlayPlayerSpeech(pUnit, 0x14);
     return 0;
 }
-
-extern D2SkillIconStateStrc gtHotkeySlots;                                                      // 0x007C0300
 
 extern int gbSkillSelectRight;                                                                               // 0x007C07FC
 

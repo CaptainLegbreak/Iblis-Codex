@@ -639,7 +639,7 @@ void __cdecl INV_ChainCinematic(); // 0x00483340
 
 
 
-int __cdecl MONSTER_GetQuestFlags(); // 0x004B32D0
+D2BitBufferStrc* __cdecl MONSTER_GetQuestFlags(); // 0x004B32D0
 
 
 static int TEXT_FindQuestIndex(int nKey);
@@ -749,7 +749,7 @@ void __fastcall CUNIT_ForEachObject(UNITFN pfnCallback); // 0x004649D0
 void __fastcall VIEW_GetViewRect(D2ViewStrc* pView, int* pValue04, int* pValue08, int* pValue0C, int* pValue10); // 0x00476070
 
 
-static int __cdecl sub_0049D5A0_UpdateTextBox(D2TextBoxStrc* pTextBox);
+static int TEXT_UpdateScrollText(D2TextBoxStrc* pRec); // 0x0049D5A0
 
 
 void __cdecl TEXT_DrawOverheadTextList(); // 0x0049DEE0
@@ -900,8 +900,6 @@ void __stdcall TEXT_QuestLButtonUpMsg(SMSGHANDLER_PARAMS* pMsg); // 0x004A42A0
 int __stdcall TEXT_GetChanceToHit(int nAttackRate); // 0x004A7340
 
 struct D2QuestTableStrc;
-
-struct D2UiEntry10Strc;
 
 
 
@@ -1283,8 +1281,8 @@ static inline void TEXT_SetWidthFromWord(D2TextWidthStrc* pRecord)
 static void TEXT_MeasureTextBox(D2TextBoxStrc* pBox)
 {
     int nMaxWidth = 0;
-    pBox->nTextTop = 0;
-    pBox->nTextBottom = pBox->f_14;
+    pBox->nPos = 0;
+    pBox->nSpeed = pBox->f_14;
     for (D2SplittedTextStrc* pLine = pBox->pFirst; pLine; pLine = pLine->pNextLine)
     {
         nMaxWidth = nMaxWidth > D2Win_10121_GetTextWidth(pLine->wszLine) ? nMaxWidth : D2Win_10121_GetTextWidth(pLine->wszLine);
@@ -1377,10 +1375,191 @@ void __fastcall TEXT_SaveTextDisplaySetting(unsigned long nValue)
     SRegSaveValue("Diablo II", "Text Display Beta", 0, nValue);
 }
 
+static inline unsigned int TEXT_CalcTextOffsetInline(unsigned int nValue)
+{
+    return 0x70 - (nValue >> 10);
+}
+
 // 0x0049D590
 unsigned int __fastcall TEXT_CalcTextOffset(unsigned int nValue)
 {
-    return 0x70 - (nValue >> 10);
+    return TEXT_CalcTextOffsetInline(nValue);
+}
+
+extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void); // 0x006CC544
+int gnGlobal_007BF264; // 0x007BF264
+
+static __forceinline void sub_0049D5A0_DrawClippedLine(D2SplittedTextStrc* pLine, int nY, int nColor, int nSkipLines, int nDrawLines)
+{
+    if (gtTextState.nTextDisplaySetting || gtTextState.bTextPanelOpen)
+    {
+        D2WINFONT_DrawClippedFontText(pLine->wszLine, gnTextLeft + 0x10, gnTextTop + nY, nColor, nSkipLines, nDrawLines);
+    }
+}
+
+// 0x0049D5A0
+static int TEXT_UpdateScrollText(D2TextBoxStrc* pRec)
+{
+    D2_ASSERT(pRec, 1805);
+
+    int nOldFont = D2Win_10127_SetFont(8);
+
+    unsigned int dwNow = timeGetTime();
+    if (!pRec->dwStartTime)
+    {
+        pRec->dwLastTime = dwNow;
+        pRec->dwStartTime = dwNow;
+    }
+    else
+    {
+        unsigned int nElapsed = (dwNow - pRec->dwStartTime) >> 2;
+        unsigned int nExtra = 0;
+        if (pRec->dwLastTime == dwNow)
+        {
+            if (!pRec->dwStep)
+            {
+                ++pRec->wFrames;
+            }
+            else
+            {
+                pRec->dwAccum += pRec->dwStep;
+                nExtra = pRec->dwAccum;
+            }
+        }
+        else
+        {
+            pRec->dwAccum = 0;
+            if (!pRec->dwStep && pRec->wFrames)
+            {
+                pRec->dwStep = (dwNow - pRec->dwLastTime) / pRec->wFrames;
+            }
+            pRec->dwLastTime = dwNow;
+        }
+        pRec->nPos = (nExtra + nElapsed) * pRec->nSpeed;
+    }
+
+    if (!gtTextState.bTextSide && (gtTextState.nTextDisplaySetting || gtTextState.bTextPanelOpen))
+    {
+        AUTOMAP_DrawFramedBox(gnTextLeft, gnTextTop - 5, 0x145, 0x7A, 0, 1);
+        D2RectStrc tRect;
+        tRect.nLeft = gnTextLeft - 1;
+        tRect.nTop = gnTextTop - 6;
+        tRect.nRight = gnTextLeft + 0x146;
+        tRect.nBottom = gnTextTop + 0x75;
+        UI_DrawRectangleBorder(&tRect);
+    }
+
+    D2SplittedTextStrc* pLine = pRec->pFirst;
+    D2SplittedTextStrc* pLast = 0;
+    unsigned int nFirstPos = 0;
+    unsigned int nLastPos = 0;
+    unsigned int nPos = pRec->nPos;
+    D2SplittedTextStrc* pFirst = 0;
+    if (nPos && pLine)
+    {
+        do
+        {
+            if (nPos < 0x17800)
+            {
+                int nY = TEXT_CalcTextOffsetInline(nPos);
+                if (gtTextState.nTextDisplaySetting || gtTextState.bTextPanelOpen)
+                {
+                    D2Win_10117_DrawText(pLine->wszLine, gnTextLeft + 0x10, gnTextTop + nY, 0, 0);
+                }
+
+                if (!pFirst)
+                {
+                    pFirst = pLine;
+                    nFirstPos = nPos;
+                }
+                nLastPos = nPos;
+                pLast = pLine;
+            }
+
+            if (nPos < 0x4800)
+            {
+                break;
+            }
+
+            pLine = pLine->pNextLine;
+            nPos -= 0x4800;
+        }
+        while (pLine);
+
+        if (pFirst)
+        {
+            D2SplittedTextStrc* pPrev = 0;
+            D2SplittedTextStrc* pNode = pRec->pFirst;
+            while (pNode != pFirst)
+            {
+                pPrev = pNode;
+                pNode = pNode->pNextLine;
+            }
+
+            if (pPrev)
+            {
+                int nY = TEXT_CalcTextOffsetInline(nFirstPos) - 0x12;
+                int nLines = nY < 0x12 ? nY : 0x12;
+
+                sub_0049D5A0_DrawClippedLine(pPrev, nY, 3, 0, nLines);
+            }
+        }
+
+        D2SplittedTextStrc* pNext;
+        if (pLast && (pNext = pLast->pNextLine) != 0)
+        {
+            int nY = TEXT_CalcTextOffsetInline(nLastPos + 0x400);
+            int nSkip = nY - 0x5E;
+            int nHeight = D2Win_10125();
+            if (nSkip < nHeight)
+            {
+
+                const int nOldSkip = nSkip;
+                nSkip = nHeight - nSkip;
+                sub_0049D5A0_DrawClippedLine(pNext, nY + 0x13, 0, nOldSkip, nSkip);
+            }
+        }
+    }
+
+    if (!pFirst && !pLast)
+    {
+        D2SplittedTextStrc* pTail = pRec->pFirst;
+        unsigned int nTailPos = pRec->nPos;
+        while (pTail->pNextLine)
+        {
+            pTail = pTail->pNextLine;
+            nTailPos -= 0x4800;
+        }
+
+        if (nTailPos < 0x1C000)
+        {
+            int nY = TEXT_CalcTextOffsetInline(nTailPos + 0x400);
+            int nLines = nY < 0x12 ? nY : 0x12;
+            if (nLines)
+            {
+                sub_0049D5A0_DrawClippedLine(pTail, nY, 3, 0, nLines);
+            }
+        }
+    }
+
+    D2Win_10127_SetFont(nOldFont);
+
+    int nRows = pRec->nLines - 1;
+    if (nRows <= 0)
+    {
+        nRows = 1;
+    }
+
+    if ((pRec->nPos >> 10) > (unsigned int)(nRows * 18 + 0x70))
+    {
+        if (gnGlobal_007BF264 == 1)
+        {
+            gnGlobal_007BF264 = 0;
+        }
+        return 1;
+    }
+
+    return 0;
 }
 
 // 0x0049D8E0
@@ -1414,9 +1593,9 @@ void __fastcall TEXT_DrawTextList(D2TextBoxStrc* pTextBox, int nX, int nY)
 // 0x0049D9A0
 static int TEXT_DrawTextBoxAt(D2TextBoxStrc* pTextBox, D2RectStrc* pRect)
 {
-    if (!pTextBox->nScroll)
-        pTextBox->nScroll = 1;
-    else if (pTextBox->nScroll == 3)
+    if (!pTextBox->nState)
+        pTextBox->nState = 1;
+    else if (pTextBox->nState == 3)
         return 1;
 
 // build: symbol ?UI_GetPanelSlideMode@* 0x0045AE90
@@ -3129,11 +3308,11 @@ inline D2TextBoxStrc* __fastcall TEXT_CreateTextBox(const Unicode* wszText, int 
     pTextBox->pFirst = TEXT_BuildTextLines(wszText, &pTextBox->nLines, &pTextBox->f_14);
     pTextBox->nWidth = 0x145;
     pTextBox->nHeight = 0x70;
-    pTextBox->nField1A = 0;
-    pTextBox->nField1E = 0;
-    pTextBox->nField22 = 0;
-    pTextBox->nField26 = 0;
-    pTextBox->nField2A = 0;
+    pTextBox->dwLastTime = 0;
+    pTextBox->dwStartTime = 0;
+    pTextBox->dwStep = 0;
+    pTextBox->dwAccum = 0;
+    pTextBox->wFrames = 0;
     D2Win_10127_SetFont(nOldFont);
     TEXT_MeasureTextBox(pTextBox);
     return pTextBox;
@@ -3181,7 +3360,7 @@ static int __stdcall TEXT_AdvanceTextBox(int bIgnore, D2TextBoxStrc* pTextBox)
 {
     if (bIgnore)
     {
-        pTextBox->nScroll = 2;
+        pTextBox->nState = 2;
         return 0;
     }
 
@@ -3190,7 +3369,7 @@ static int __stdcall TEXT_AdvanceTextBox(int bIgnore, D2TextBoxStrc* pTextBox)
     if (!gtTextState.hHintSound || SOUNDINST_IsHintPlaying(gtTextState.hHintSound) || !bBusy)
     {
         gtTextState.hHintSound = 0;
-        if (sub_0049D5A0_UpdateTextBox(pTextBox))
+        if (TEXT_UpdateScrollText(pTextBox))
         {
             gbTextBoxDone = 1;
             if (!gtTextState.bTextFromObject && gpTextBox)
@@ -3448,19 +3627,6 @@ void __fastcall TEXT_DrawObjectHoverText(D2UnitStrc* pUnit)
     TEXT_ShowHoverText(wszBuffer, pUnit, pHoverText, &tPos);
 }
 
-// calling-convention shim (not game code)
-static int __cdecl sub_0049D5A0_UpdateTextBox(D2TextBoxStrc* pTextBox)
-{
-    void* nA = WINDOW_GetWindow();
-    void* nB = WINDOW_GetWindow();
-    SELECT_SetSelectionRect(nA);
-    SELECT_SetSelectionRect(nB);
-    SELECT_SetSelectionRect(nA);
-    SELECT_SetSelectionRect(nB);
-    pTextBox->nScroll = 1;
-    return *(char*)pTextBox;
-}
-
 // 0x004A0E70
 void __fastcall TEXT_UpdateTexts(D2ViewStrc* pView)
 {
@@ -3491,7 +3657,7 @@ void __fastcall TEXT_UpdateTexts(D2ViewStrc* pView)
     CUNIT_ForEachMonster(TEXT_DrawObjectHoverText);
     CUNIT_ForEachObject(TEXT_DrawObjectHoverText);
 
-    if (gnTextActive == 1 && gpTextBox && (gpTextBox->nScroll == 1 || !gpTextBox->nScroll))
+    if (gnTextActive == 1 && gpTextBox && (gpTextBox->nState == 1 || !gpTextBox->nState))
     {
         nResult = TEXT_AdvanceTextBox(gbTextBoxDone, gpTextBox);
 
@@ -3573,7 +3739,7 @@ void __fastcall TEXT_ShowTextBox(unsigned short nStringId)
     D2Win_10127_SetFont(nOldFont);
     if (gpMainTextBox)
     {
-        gpMainTextBox->nScroll = 1;
+        gpMainTextBox->nState = 1;
         gdwTextEndTick = GetTickCount() + (UNICODE_StrLen(wszText) + 0x19) * 0xC8;
         gbTextBoxShown = 1;
 // build: symbol ?gbTextBoxPending@* 0x007BF1C4

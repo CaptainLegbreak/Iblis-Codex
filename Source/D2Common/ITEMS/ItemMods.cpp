@@ -1095,7 +1095,7 @@ int __fastcall ITEMMODS_AssignSockets(int nType, D2UnitStrc* pUnit, D2UnitStrc* 
     D2_ASSERT(ptProperty, 786);
 
     ITEMS_SetItemFlag(pItem, 0x800, 1);
-    ITEMS_AddSockets(pItem, ptProperty->nLayer);
+    ITEMS_SetSockets(pItem, ptProperty->nLayer);
 
     return 1;
 }

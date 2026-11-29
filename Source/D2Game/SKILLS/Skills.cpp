@@ -342,14 +342,6 @@ struct D2SummonArgStrc;
 
 struct D2ModeChangeStrc;
 
-struct D2PetTypeSkillListStrc
-{
-    char unk0x00[0xBC];
-    int nSkillCount;
-    short wSkillIds[15];
-    unsigned short unk0xDE;
-};
-
 typedef int (__fastcall* AURACALLBACK)(D2AuraCallbackStrc* pAuraCallback, D2UnitStrc* pUnit);
 
 typedef int (__fastcall* SkillDoFunc)(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel);
@@ -1103,7 +1095,7 @@ void __fastcall SKILLS_UpdatePetLimitForSkill(D2GameStrc* pGame, D2UnitStrc* pPl
         return;
     }
 
-    D2PetTypeSkillListStrc* pPetTypeTxtRecord = (D2PetTypeSkillListStrc*)ROSTERPETS_GetPetTypeTxtRecord((signed char)pSkillsTxtRecord->nPetType);
+    D2PetTypeTxt* pPetTypeTxtRecord = ROSTERPETS_GetPetTypeTxtRecord((signed char)pSkillsTxtRecord->nPetType);
     if (!pPetTypeTxtRecord)
     {
         return;

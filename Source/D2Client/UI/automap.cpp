@@ -56,8 +56,6 @@ struct D2AutomapCellBlockStrc;
 
 struct PlayerNode;
 
-struct PlayerListHead;
-
 struct D2UnitTargetStrc;
 
 struct D2SkillsTxt;

@@ -953,38 +953,19 @@ void __fastcall SUNIT_LinkPortalCoordinates(D2UnitStrc* ptFirst, D2UnitStrc* ptS
     }
 }
 
-struct D2W11RoomTileRecordStrc;
-
-struct D2W11RoomTileOwnerStrc;
-
-struct D2W11RoomTileRecordStrc
-{
-    char unk0x00[0x18];
-    int nTileX;
-    int nTileY;
-    int nArg1;
-    int nArg2;
-};
-
-struct D2W11RoomTileOwnerStrc
-{
-    char unk0x00[0x14];
-    D2W11RoomTileRecordStrc* pRecord;
-};
-
 
 #define DAMAGERESULTFLAG_WILLDIE 0x02
 
 
 // 0x005536E0
-void __fastcall SUNIT_StoreRoomTile(D2W11RoomTileOwnerStrc* pOwner, D2ActiveRoomStrc* pRoom, int nArg1, int nArg2)
+void __fastcall SUNIT_StoreRoomTile(D2UnitStrc* pPortal, D2ActiveRoomStrc* pRoom, int nX, int nY)
 {
-    pOwner->pRecord->nArg1 = nArg1;
-    pOwner->pRecord->nArg2 = nArg2;
+    pPortal->pObjectData->DestPortalCoords.nX = nX;
+    pPortal->pObjectData->DestPortalCoords.nY = nY;
     D2DrlgCoordsStrc tCoords;
     DUNGEON_GetRoomCoordinates(pRoom, &tCoords);
-    pOwner->pRecord->nTileX = tCoords.nTileXPos;
-    pOwner->pRecord->nTileY = tCoords.nTileYPos;
+    pPortal->pObjectData->DestRoomCooords.nX = tCoords.nTileXPos;
+    pPortal->pObjectData->DestRoomCooords.nY = tCoords.nTileYPos;
 }
 
 // 0x00553720
@@ -1536,7 +1517,7 @@ unsigned char __fastcall D2GAME_CheckIfSparklyChest(D2UnitStrc* pUnit)
 }
 
 // 0x00554100
-extern "C" __declspec(dllexport) int __stdcall sub_00554100(Obj00554100* pObj, int* pOut68, int* pOut64) {
+extern "C" __declspec(dllexport) int __stdcall SUNIT_GetInteractInfo(Obj00554100* pObj, int* pOut68, int* pOut64) {
     *pOut64 = pObj->nValue64;
     *pOut68 = pObj->nValue68;
     return pObj->nValue6C;
