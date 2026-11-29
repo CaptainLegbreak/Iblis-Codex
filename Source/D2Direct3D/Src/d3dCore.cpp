@@ -1062,7 +1062,7 @@ void __cdecl ATL::D3DCORE_ThrowAtlException(long error)
 }
 
 // 0x006B1A50
-ATL::CRegKey::CRegKey() throw() : m_hKey(0)
+inline ATL::CRegKey::CRegKey() throw() : m_hKey(0)
 {
 }
 
@@ -1085,13 +1085,13 @@ inline long ATL::CRegKey::Close() throw()
 }
 
 // 0x006B2F40
-ATL::CRegKey::~CRegKey() throw()
+inline ATL::CRegKey::~CRegKey() throw()
 {
     Close();
 }
 
 // 0x006B1A90
-long ATL::CRegKey::Create(void* hKeyParent, const char* lpszKeyName, char* lpszClass, unsigned long dwOptions, unsigned long samDesired, void* lpSecAttr, unsigned long* lpdwDisposition) throw()
+inline long ATL::CRegKey::Create(void* hKeyParent, const char* lpszKeyName, char* lpszClass, unsigned long dwOptions, unsigned long samDesired, void* lpSecAttr, unsigned long* lpdwDisposition) throw()
 {
     unsigned long dw;
     void* hKey = 0;
@@ -1107,13 +1107,13 @@ long ATL::CRegKey::Create(void* hKeyParent, const char* lpszKeyName, char* lpszC
 }
 
 // 0x006B1B00
-long ATL::CRegKey::SetDWORDValue(const char* pszValueName, unsigned long dwValue) throw()
+inline long ATL::CRegKey::SetDWORDValue(const char* pszValueName, unsigned long dwValue) throw()
 {
     return RegSetValueExA(m_hKey, pszValueName, 0, 4, (const unsigned char*)&dwValue, sizeof(unsigned long));
 }
 
 // 0x006B1B20
-long ATL::CRegKey::SetStringValue(const char* pszValueName, const char* pszValue, unsigned long dwType) throw()
+inline long ATL::CRegKey::SetStringValue(const char* pszValueName, const char* pszValue, unsigned long dwType) throw()
 {
     if (!pszValue)
         D3DCORE_ThrowAtlException(0x80004005);
