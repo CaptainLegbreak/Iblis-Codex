@@ -1,0 +1,57 @@
+va	old_name	new_name	refs	result
+0x004FDD90	sub_004FDD90_GetEditText	D2Win_10077_EDITBOX_GetText	22	renamed
+0x00611560	sub_00611560_GetSquelchList	IGNORELIST_GetOrCreateIgnoreList	15	left: changes the unit's bytes or needs a header
+0x004FA450	sub_004FA450_SetActive	CONTROL_SetEscapeButton	15	left: changes the unit's bytes or needs a header
+0x004FFE10	sub_004FFE10_SetTextA	EDITBOX_SetAnsiText	14	left: changes the unit's bytes or needs a header
+0x004FDD50	sub_004FDD50_SetMaxLength	EDITBOX_SetMaxLength	13	left: changes the unit's bytes or needs a header
+0x004FDDD0	sub_004FDDD0_LinkTab	D2Win_10080_EDITBOX_SetNextEditBox	13	left: changes the unit's bytes or needs a header
+0x004FDAD0	sub_004FDAD0_SetKeyCallback	EDITBOX_SetKeyFilter	10	renamed
+0x0043E6C0	sub_0043E6C0_OnError	CHATDLG_OnCancel	8	left: changes the unit's bytes or needs a header
+0x004FB6A0	sub_004FB6A0_ClearText	TEXTBOX_ClearLines	8	left: changes the unit's bytes or needs a header
+0x004FDB00	sub_004FDB00_SetEnterCallback	EDITBOX_SetChangeCallback	7	renamed
+0x00798C3C	gpEditBox_00798C3C	gpLevelDiffEdit	7	left: changes the unit's bytes or needs a header
+0x004FBC80	sub_004FBC80	D2Win_10059	6	left: changes the unit's bytes or needs a header
+0x004F9160	sub_004F9160_SetLoopValue	CURSOR_SetCellFile	6	left: changes the unit's bytes or needs a header
+0x0077BD94	gpChatEditBox_0077BD94	gpChatEdit	5	left: changes the unit's bytes or needs a header
+0x00500960	sub_00500960_IsPressed	BUTTON_IsPressed	5	left: changes the unit's bytes or needs a header
+0x00500B20	sub_00500B20_SetValue	BUTTON_SetBaseFrame	4	left: changes the unit's bytes or needs a header
+0x0043D990	sub_0043D990	CHATDLG_ActivateChatEdit	4	renamed
+0x004FA590	sub_004FA590_RunLoop	D2Win_RunMessageLoop	4	renamed
+0x0070CD60	gnRequestId_0070CD60	gwRequestId	4	left: changes the unit's bytes or needs a header
+0x004FCD40	sub_004FCD40_SetCell	D2Win_10057	4	left: changes the unit's bytes or needs a header
+0x006D57BC	gszFormatInt_006D57BC	gszFormatD	3	renamed
+0x005066C0	sub_005066C0	D2COMP_CreateCompositeUnit	3	renamed
+0x005041B0	sub_005041B0_Destroy	D2Win_10142_CompUnitDestroy	3	renamed
+0x004FBCD0	sub_004FBCD0	D2Win_10060	3	renamed
+0x005052F0	sub_005052F0	D2COMP_SetY	2	left: changes the unit's bytes or needs a header
+0x005051A0	sub_005051A0	D2COMP_SetDirection	2	left: changes the unit's bytes or needs a header
+0x00505260	sub_00505260	D2COMP_SetFrame	2	left: changes the unit's bytes or needs a header
+0x004FB9D0	sub_004FB9D0_Select	D2Win_10050_TEXTBOX_SetLine	2	left: changes the unit's bytes or needs a header
+0x00449B70	sub_00449B70_Receive	WINMAIN_PollMcpConnection	2	renamed
+0x0043F9B0	sub_0043F9B0_EditKey	CHATDLG_ChatEditKeyCallback	2	left: changes the unit's bytes or needs a header
+0x0043EB00	sub_0043EB00_OnErrorDone	CHATDLG_OnWait	2	left: changes the unit's bytes or needs a header
+0x004FB950	sub_004FB950_GetFirstVisible	TEXTBOX_GetCurrentLine	2	left: changes the unit's bytes or needs a header
+0x004FBC20	sub_004FBC20	D2Win_10056	2	left: changes the unit's bytes or needs a header
+0x004FBB30	sub_004FBB30_GetText	D2Win_10048	2	renamed
+0x00798BC4	gpControl_00798BC4	gpGameInfoText	2	renamed
+0x0077BD9C	gpWaitText_0077BD9C	gpWaitText	2	left: changes the unit's bytes or needs a header
+0x004FB990	sub_004FB990_GetSelection	D2Win_10049	2	left: changes the unit's bytes or needs a header
+0x00504270	sub_00504270_SetCompositeText	D2COMP_SetCharInfo	1	renamed
+0x00505330	sub_00505330_GetCompositeFlags	D2COMP_GetFlags	1	renamed
+0x00504F80	sub_00504F80_UpdateComposite	D2COMP_BuildGfxInfo	1	left: changes the unit's bytes or needs a header
+0x00798F3C	gnChannelEntries_00798F3C	gnChannelEntries	1	renamed
+0x00441320	sub_00441320	CHATDLG_ListClick	1	renamed
+0x00504D30	sub_00504D30	D2COMP_SetSquelchCelFiles	1	renamed
+0x005052B0	sub_005052B0	D2COMP_SetX	1	renamed
+0x0077BD00	gbSelectActive_0077BD00	gbSelectActive	1	left: changes the unit's bytes or needs a header
+0x004FCC40	sub_004FCC40_AddLine	D2Win_10198	1	renamed
+0x004FC720	sub_004FC720	D2Win_10204	1	renamed
+0x004FB740	sub_004FB740	TEXTBOX_SetLineGaps	1	renamed
+0x004FD830	sub_004FD830	TIMER_DisableSpaceKey	1	renamed
+0x004FDA50	sub_004FDA50	TIMER_SetRepeating	1	renamed
+0x0043DBC0	sub_0043DBC0	CHATDLG_OnWaitTick	1	renamed
+0x0043DBF0	sub_0043DBF0	CHATDLG_OnReceiveTick	1	renamed
+0x004FBD20	sub_004FBD20_GetLastRow	D2Win_10061	1	renamed
+0x00798CC0	gdwGlobal_00798CC0	gfGameListControlsCreated	1	renamed
+0x004FB870	sub_004FB870_InsertRow	D2Win_10197	1	renamed
+0x0077BC18	gnLoopValueIn_0077BC18	gpCursorLRotateCelFile	1	left: changes the unit's bytes or needs a header

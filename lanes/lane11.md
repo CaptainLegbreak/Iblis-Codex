@@ -7,6 +7,8 @@ Lane 11's part of COORDINATOR "LANES 1 AND 11: NEW CHATS": (a) different_identif
 
 ### Ready
 
+- **lane11/diffid-d2multi-4 072ca983c, on main #539** (queue item (c), D2Multi different_identifier). Private declarations and uses in ChatDlg.cpp and ComCallback.cpp take their definitions' names (28 names), in place, no header. Each rename was built alone and kept only where the unit stays equal; names another lane's open branch changes are left out. Clean against lane 7's d2mcpclient-2 and fog-names-2 (the open branches on these files). Rows: lanes/names/diffid-d2multi-4.tsv. Link debt (fresh compile, #539 -> branch): 9,226 -> 9,212; D2Multi different_identifier 268 -> 186, type_disagreement 45 -> 113 (the names now agree, the parameter types don't yet); rose: none. Audit guard: no count rose. Full build: VERIFIED tree 539b92828ad45c837dbfced08fec9def4cf2dcec, Game.exe identical, 14,927 / 14,927 placed, borrowed code 0, borrowed data 327 B (main's). Clean against #540.
+
 - **lane11/diffid-d2launch-4 fe34a45c3, on main #538** (queue item (c), D2Launch different_identifier). Private declarations and uses in MainMenus.cpp, CharSel_0042E600.cpp and Unknown_004370B0.cpp take their definitions' names (25 names), in place, no header. Each rename was built alone and kept only where the unit stays equal; names another lane's open branch changes are left out, and CharSel.cpp is left alone (lane 7's d2mcpclient-2 and lane 8's winctl-charsel conflict there). Clean against lane 7's d2launch-menus, fog-names-2, d2common-names and lane 8's winctl-rest. Rows: lanes/names/diffid-d2launch-4.tsv. Link debt (fresh compile, #538 -> branch): 9,251 -> 9,227; D2Launch different_identifier 335 -> 306, type_disagreement 123 -> 128; rose: none. Audit guard: no count rose. Full build: VERIFIED tree 5c87ed91ed193b38024d6a5b70cdcef22e125b44, Game.exe identical, 14,927 / 14,927 placed, borrowed code 0, borrowed data 327 B (main's). Clean against #539.
 
 - **lane11/diffid-d2common-2 d37cdf3be, on main #537** (replaces diffid-d2common-1, whose Units.cpp conflicted with #537; main already calls PATH_SetPathTarget there). D2Common different_identifier in ItemTbls.cpp, MonsterTbls.cpp, DrlgAnim.cpp, RoomTile.cpp, Inventory.cpp, Items.cpp, Units.cpp, Unknown_006647C0.cpp, in place, no header (rows: lanes/names/diffid-d2common-1.tsv). Link debt (fresh compile, #537 -> branch): 9,328 -> 9,315; D2Common different_identifier 160 -> 141, type_disagreement 198 -> 204; rose: none. Audit guard: no count rose. Full build: VERIFIED tree 67e8004a01cccffefcf9b53a7225f45f720205b5, Game.exe identical, 14,927 / 14,927 placed, borrowed code 0, borrowed data 327 B (main's). Clean against #538.
@@ -92,6 +94,8 @@ Lane 11's part of COORDINATOR "LANES 1 AND 11: NEW CHATS": (a) different_identif
 
 ### Claimed
 
+- Sun Nov 29 06:45 PST 2026: **lane11/diffid-d2multi-4** (ChatDlg.cpp ComCallback.cpp). Next step: D2Game different_identifier outside lane 5 folders and the rest of D2Common, per-name filter, on the newest main.
+
 - Sun Nov 29 06:08 PST 2026: **lane11/diffid-d2launch-4** (MainMenus.cpp CharSel_0042E600.cpp Unknown_004370B0.cpp). Next step: D2Multi different_identifier the same way (lane11/diffid-d2multi-4).
 
 - Sun Nov 29 05:34 PST 2026: **lane11/diffid-d2common-2** (same files as -1). Next step: recheck D2Launch/D2Multi; else D2Game/D2Common placeholder data names.
@@ -153,6 +157,8 @@ Lane 11's part of COORDINATOR "LANES 1 AND 11: NEW CHATS": (a) different_identif
 - Sat Nov 28 10:34 PST 2026: **lane11/diffid-d2client-ui**: 11 unclaimed files of Source/D2Client/UI/: CmdTbl.cpp, Hireables.cpp, Party.cpp, automap.cpp, dialog.cpp, inv_0048BC10.cpp, inv_0048DD90.cpp, inv_00491D20.cpp, text_0049C9C0.cpp, text_004A10E0.cpp, ui.cpp. Their own declarations and uses only; no header.
 
 ### Status
+
+- 06:45 PT: diffid-d2multi-4 Ready (D2Multi different_identifier 268 -> 186). Ready: d2launch-4, d2multi-4. Next: D2Game and D2Common remainder.
 
 - 06:08 PT: back on queue item (c): the names lane 7/8/9 have open are now filtered per name, not per file, so D2Launch moved: diffid-d2launch-4 Ready (-29 refs). Ready: small-4, d2common-2, d2launch-4. D2Multi next.
 
