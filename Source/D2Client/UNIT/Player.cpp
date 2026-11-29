@@ -27,7 +27,7 @@ struct D2UnitStrc;
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
-struct D2GfxLightStrc;
+struct D2R01LightStrc;
 
 struct D2GameStrc;
 
@@ -81,9 +81,9 @@ extern D2DrlgActStrc* gpAct; // 0x007A0634
 extern int gbPlayerCommandPending; // 0x007A5264
 
 
-D2GfxLightStrc* __stdcall SKILLS_SwapSkillListLight(D2UnitStrc* pUnit, void* pValue); // 0x00643A00
+D2R01LightStrc* __stdcall SKILLS_SwapSkillListLight(D2UnitStrc* pUnit, void* pValue); // 0x00643A00
 
-void __fastcall DLIGHTMAP_ReleaseLight(D2GfxLightStrc* pLight); // 0x004743D0
+void __fastcall DLIGHTMAP_ReleaseLight(D2R01LightStrc* pLight); // 0x004743D0
 
 extern int gbOkCancelAccepted; // 0x007A5258
 
@@ -98,9 +98,9 @@ void __fastcall PLAYER_HandleStatChanged(D2GameStrc* pGame, D2UnitStrc* pOwner, 
 void __cdecl PLAYER_RefreshAdjacentPlayers(); // 0x004608C0
 
 
-D2GfxLightStrc* __fastcall DLIGHTMAP_MakeLightEntry(D2UnitStrc* pUnit, int nArg1, int nArg2, int nArg3, int nArg4, int nArg5, int nArg6); // 0x00474160
+D2R01LightStrc* __fastcall DLIGHTMAP_MakeLightEntry(D2UnitStrc* pUnit, int nArg1, int nArg2, int nArg3, int nArg4, int nArg5, int nArg6); // 0x00474160
 
-int __fastcall DLIGHTMAP_GetLightSize(D2GfxLightStrc* pLight); // 0x00474350
+int __fastcall DLIGHTMAP_GetLightSize(D2R01LightStrc* pLight); // 0x00474350
 
 int __stdcall UNITS_ChangeAnimMode(D2UnitStrc* pUnit, int nMode); // 0x00624690
 
@@ -470,7 +470,7 @@ void __fastcall PLAYER_InitClientPlayer(D2UnitStrc* pUnit, D2ActiveRoomStrc* pRo
     D2UnitStrc* pPlayer = CUNIT_GetPlayerUnit();
     if (!DUNGEON_GetActNoFromRoom(pRoom))
     {
-        D2GfxLightStrc* pLight = DLIGHTMAP_MakeLightEntry(pUnit, pPlayer && pUnit != pPlayer, 0xD, 0xFF, 0xFF, 0xFF, 0xFF);
+        D2R01LightStrc* pLight = DLIGHTMAP_MakeLightEntry(pUnit, pPlayer && pUnit != pPlayer, 0xD, 0xFF, 0xFF, 0xFF, 0xFF);
         if (pLight)
         {
             pUnit->pLight = pLight;
@@ -704,7 +704,7 @@ static void PLAYER_PlaceOnFreeCoords(D2UnitStrc* pUnit)
 // 0x00460FF0
 static inline void PLAYER_ReleaseRoomLight(D2UnitStrc* pUnit)
 {
-    D2GfxLightStrc* pLight = SKILLS_SwapSkillListLight(pUnit, 0);
+    D2R01LightStrc* pLight = SKILLS_SwapSkillListLight(pUnit, 0);
     if (pLight)
         DLIGHTMAP_ReleaseLight(pLight);
 }
@@ -2251,7 +2251,7 @@ static void PLAYER_UpdateStoredUnit(D2UnitStrc* unit)
     }
     args[0] = D2COMMON_10175_PathGetFirstPointX(path);
     args[1] = D2COMMON_10176_PathGetFirstPointY(path);
-    D2GfxLightStrc* related = SKILLS_SwapSkillListLight(unit, 0);
+    D2R01LightStrc* related = SKILLS_SwapSkillListLight(unit, 0);
     if (related)
         DLIGHTMAP_ReleaseLight(related);
     int const tArg1 = unit == CUNIT_GetPlayerUnit();
@@ -2307,7 +2307,7 @@ static inline int PLAYER_GetPlayerMode(D2UnitStrc* pUnit)
 static inline int PLAYER_QueueMoveInline(int nCommand, D2UnitStrc* pUnit, D2UnitTargetStrc* pTarget, int bForce)
 {
     void* pResource = SKILLS_SwapSkillListLight(pUnit, 0);
-    if (pResource) DLIGHTMAP_ReleaseLight((D2GfxLightStrc*)pResource);
+    if (pResource) DLIGHTMAP_ReleaseLight((D2R01LightStrc*)pResource);
     D2UnitStrc* pPlayer = CUNIT_GetPlayerUnit();
     if (nCommand != 19)
     {

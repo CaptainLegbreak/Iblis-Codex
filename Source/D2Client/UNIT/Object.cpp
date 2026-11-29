@@ -33,7 +33,7 @@ static int gnAutomapOffsetY; // 0x007A519C
 
 static int gnAutomapScale; // 0x00711254
 
-struct D2GfxLightStrc;
+struct D2R01LightStrc;
 
 struct D2ShrineHandlerStrc
 {
@@ -66,9 +66,9 @@ extern int gnShrineHandlerCount;                                                
 
 
 
-D2GfxLightStrc* __fastcall DLIGHTMAP_MakeLightEntry(D2UnitStrc* pUnit, int nArg1, int nArg2, int nArg3, int nArg4, int nArg5, int nArg6); // 0x00474160
+D2R01LightStrc* __fastcall DLIGHTMAP_MakeLightEntry(D2UnitStrc* pUnit, int nArg1, int nArg2, int nArg3, int nArg4, int nArg5, int nArg6); // 0x00474160
 
-void __fastcall DLIGHTMAP_SetLightSize(D2GfxLightStrc* pLight, int nRadius);                           // 0x00474290
+void __fastcall DLIGHTMAP_SetLightSize(D2R01LightStrc* pLight, int nRadius);                           // 0x00474290
 
 int __fastcall SOUNDINST_PlaySound(int nSoundId, D2UnitStrc* pUnit, int nDelay, int nArg3, int nArg4); // 0x004B9A00
 
@@ -202,7 +202,7 @@ void __fastcall sub_M117_Emit_00457810(int* pX, int* pY, int nScale)
 // 0x004BC580
 static void __stdcall OBJECT_UpdateObjectLight(D2UnitStrc* pUnit, unsigned short nDiameter, int nRed, int nGreen, int nBlue)
 {
-    D2GfxLightStrc* pLight = pUnit->pLight;
+    D2R01LightStrc* pLight = pUnit->pLight;
     if (!nDiameter)
     {
         if (pLight)

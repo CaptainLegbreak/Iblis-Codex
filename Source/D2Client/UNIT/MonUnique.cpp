@@ -35,7 +35,7 @@
 
 #define MONTYPEFLAG_CHAMPION 4
 
-struct D2GfxLightStrc;
+struct D2R01LightStrc;
 
 union D2SeedStrc;
 
@@ -43,9 +43,9 @@ struct D2MonStats2Txt;
 
 
 
-D2GfxLightStrc* __fastcall DLIGHTMAP_MakeLightEntry(D2UnitStrc* pUnit, int nArg1, int nArg2, int nArg3, int nArg4, int nArg5, int nArg6); // 0x00474160
+D2R01LightStrc* __fastcall DLIGHTMAP_MakeLightEntry(D2UnitStrc* pUnit, int nArg1, int nArg2, int nArg3, int nArg4, int nArg5, int nArg6); // 0x00474160
 
-int __fastcall DLIGHTMAP_GetLightSize(D2GfxLightStrc* pLight); // 0x00474350
+int __fastcall DLIGHTMAP_GetLightSize(D2R01LightStrc* pLight); // 0x00474350
 
 
 
@@ -370,7 +370,7 @@ void __fastcall MONUNIQUE_InitUModLight(D2UnitStrc* pUnit, int nUnused, int bIni
 
     CUNIT_FreeLight(pUnit);
 
-    D2GfxLightStrc* pLight;
+    D2R01LightStrc* pLight;
     if (pUnit && pUnit->dwUnitType == UNIT_MONSTER && pUnit->pMonsterData && (pUnit->pMonsterData->nTypeFlag & MONTYPEFLAG_CHAMPION))
     {
         const unsigned __int64 lSeed = pUnit->pSeed.nHighSeed + 0x6AC690C5i64 * pUnit->pSeed.nLowSeed;

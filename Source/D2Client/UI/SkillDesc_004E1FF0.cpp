@@ -26,7 +26,7 @@
 
 struct D2StaticPathStrc;
 
-struct D2GfxLightStrc;
+struct D2R01LightStrc;
 
 struct D2SkillDescTxt;
 

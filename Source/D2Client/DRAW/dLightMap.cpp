@@ -1303,7 +1303,7 @@ void __cdecl DLIGHTMAP_InitLightTables()
     }
 }
 
-struct D2GfxLightStrc;
+struct D2R01LightStrc;
 
 
 // 0x00475C40

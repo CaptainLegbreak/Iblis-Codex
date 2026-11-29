@@ -77,7 +77,7 @@ typedef char check_scalar_width[sizeof(unsigned int)==4?1:-1];
 unsigned int __cdecl GAME_GetTickCounter(); // 0x0044DA90
 
 
-void __fastcall SCMD_SetLightColorBytes(D2GfxLightStrc* pLight, unsigned char nValue0, unsigned char nValue1, unsigned char nValue2); // 0x00474390
+void __fastcall SCMD_SetLightColorBytes(D2R01LightStrc* pLight, unsigned char nValue0, unsigned char nValue1, unsigned char nValue2); // 0x00474390
 
 
 int __fastcall UNITMODE_DispatchUnitCommand(int nEvent, D2UnitStrc* pUnit, D2UnitEventArgsStrc* pArgs, int nArg); // 0x00480C10

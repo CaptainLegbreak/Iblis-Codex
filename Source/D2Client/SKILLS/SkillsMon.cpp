@@ -25,7 +25,7 @@ struct D2UnitStrc;
 
 struct D2StaticPathStrc;
 
-struct D2GfxLightStrc;
+struct D2R01LightStrc;
 
 struct D2SkillDescTxt;
 
@@ -43,9 +43,9 @@ extern "C" unsigned int __cdecl sub_0044DA90_GetTick();                         
 
 
 
-D2GfxLightStrc* __fastcall DLIGHTMAP_MakeLightEntry(D2UnitStrc* pUnit, int nArg1, int nArg2, int nArg3, int nArg4, int nArg5, int nArg6); // 0x00474160
+D2R01LightStrc* __fastcall DLIGHTMAP_MakeLightEntry(D2UnitStrc* pUnit, int nArg1, int nArg2, int nArg3, int nArg4, int nArg5, int nArg6); // 0x00474160
 
-void __fastcall DLIGHTMAP_SetLightSize(D2GfxLightStrc* pLight, int nRadius);                           // 0x00474290
+void __fastcall DLIGHTMAP_SetLightSize(D2R01LightStrc* pLight, int nRadius);                           // 0x00474290
 
 
 int __fastcall SOUNDINST_PlaySound(int nSoundId, D2UnitStrc* pUnit, int nDelay, int nArg3, int nArg4); // 0x004B9A00
@@ -1425,7 +1425,7 @@ int __fastcall SKILLSMON_LightAtTarget(D2UnitStrc* pUnit, int nSkillId, int nSki
     }
 
     CUNIT_FreeLight(pMissile);
-    D2GfxLightStrc* pLight = DLIGHTMAP_MakeLightEntry(pMissile, 1, 1, 0xFF, 0xFF, 0, 0);
+    D2R01LightStrc* pLight = DLIGHTMAP_MakeLightEntry(pMissile, 1, 1, 0xFF, 0xFF, 0, 0);
     if (pLight)
     {
         DLIGHTMAP_SetLightSize(pLight, nRadius);

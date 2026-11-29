@@ -70,7 +70,7 @@ struct D2UiRecordStrc;
 
 
 
-struct D2GfxLightStrc;
+struct D2R01LightStrc;
 
 struct D2UnitStrc;
 
@@ -1124,9 +1124,9 @@ void __stdcall STATLIST_MergeStatLists(D2UnitStrc* pTarget, D2UnitStrc* pUnit, i
 int __fastcall SOUNDINST_PlaySound(int nSoundId, D2UnitStrc* pUnit, int nDelay, int nArg3, int nArg4); // 0x004B9A00
 
 
-void __fastcall DLIGHTMAP_ResetLightSize(D2GfxLightStrc* pLight, int nRadius); // 0x004742D0
+void __fastcall DLIGHTMAP_ResetLightSize(D2R01LightStrc* pLight, int nRadius); // 0x004742D0
 
-void __fastcall SCMD_SetLightColorBytes(D2GfxLightStrc* pLight, unsigned char nValue0, unsigned char nValue1, unsigned char nValue2); // 0x00474390
+void __fastcall SCMD_SetLightColorBytes(D2R01LightStrc* pLight, unsigned char nValue0, unsigned char nValue1, unsigned char nValue2); // 0x00474390
 
 unsigned char __stdcall ITEMS_GetBodyLocation(D2UnitStrc* pItem); // 0x00627D40
 
@@ -3857,7 +3857,7 @@ void __fastcall AUTOMAP_SetUnitLightRadius(D2UnitStrc* pUnit, int nDelta)
     {
         return;
     }
-    D2GfxLightStrc* pLight = pUnit->pLight;
+    D2R01LightStrc* pLight = pUnit->pLight;
     if (!pLight)
     {
         return;
@@ -3891,7 +3891,7 @@ void __fastcall AUTOMAP_SetUnitLightColor(D2UnitStrc* pUnit, int nColor)
     {
         return;
     }
-    D2GfxLightStrc* pLight = pUnit->pLight;
+    D2R01LightStrc* pLight = pUnit->pLight;
     if (!pLight)
     {
         return;

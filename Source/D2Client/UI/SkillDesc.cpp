@@ -460,7 +460,7 @@ void __stdcall sub_00403040_VectorConstructor(void* pArray, unsigned int nSize, 
 
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 
-struct D2GfxLightStrc;
+struct D2R01LightStrc;
 
 struct D2MonStats2Txt;
 
