@@ -16106,12 +16106,12 @@
     {
      "va": "0x0045B5F0",
      "length": 702,
-     "name": "?sub_0045B5F0_DrawRoomTileDebug@@YGXPAUD2ActiveRoomStrc@@@Z"
+     "name": "?DEBUG_DrawRoomTiles@@YGXPAUD2ActiveRoomStrc@@@Z"
     },
     {
      "va": "0x0045B8B0",
      "length": 162,
-     "name": "?sub_0045B8B0_DrawLogicalRoom@@YAXXZ"
+     "name": "?DEBUG_DrawLogicalRooms@@YAXXZ"
     },
     {
      "va": "0x0045B960",
@@ -24760,22 +24760,22 @@
     {
      "va": "0x004B9200",
      "length": 11,
-     "name": "?sub_004B9200_ResetTable@@YAXXZ"
+     "name": "?QUEST_ClearIntroFlags@@YAXXZ"
     },
     {
      "va": "0x004B9210",
      "length": 152,
-     "name": "?sub_004B9210_DispatchUiPacket@@YIXPAUD2UiPacketStrc_004B9210@@@Z"
+     "name": "?QUEST_HandleSpecialPacket@@YIXPAUD2UiPacketStrc_004B9210@@@Z"
     },
     {
      "va": "0x004B92B0",
      "length": 31,
-     "name": "?sub_004B92B0_StorePacketText@@YIXPBUD2GSPacketSrv5E@@@Z"
+     "name": "?QUEST_StoreIntroFlags@@YIXPBUD2GSPacketSrv5E@@@Z"
     },
     {
      "va": "0x004B92D0",
      "length": 8,
-     "name": "?sub_004B92D0_IsTableReady@@YGHH@Z"
+     "name": "?QUEST_AreIntroFlagsReady@@YGHH@Z"
     },
     {
      "va": "0x004B92E0",
@@ -24785,7 +24785,7 @@
     {
      "va": "0x004B9320",
      "length": 9,
-     "name": "?sub_004B9320_PlayCinematicFromPacket@@YIXPBUD2GSPacketSrv61@@@Z"
+     "name": "?QUEST_PlayCinematicFromPacket@@YIXPBUD2GSPacketSrv61@@@Z"
     },
     {
      "va": "0x004B9330",
