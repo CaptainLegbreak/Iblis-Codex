@@ -59,11 +59,14 @@ Fog's Unknown_004047D0.cpp and Unknown_004049A0.cpp).
 
 ## Open
 
-- **D2Client's handling model.** Eight units need `/EHsc` (24 functions: GAME/Game.cpp, UI/ui.cpp,
-  UI/text.cpp, UI/editbox.cpp, UI/npcmenu_004B5C60.cpp, Unknown_004BABF0.cpp, Unknown_004BBE10.cpp,
-  Unknown_004BC1B0.cpp). With `/EHsc` on every unit one function changes the other way:
-  sub_0045BF00_DumpMemory (Unknown_0045B5F0.cpp) has a list local with a destructor and no unwind
-  frame in the original. So the module is not uniform, or that function's list is not what the
-  original declared.
+- **D2Client's handling model: solved, the module is `/EHsc`.** Eight units carried `/EHsc` per file
+  (24 functions needing it: GAME/Game.cpp, UI/ui.cpp, UI/text.cpp, UI/editbox.cpp,
+  UI/npcmenu_004B5C60.cpp, Unknown_004BABF0.cpp, Unknown_004BBE10.cpp, Unknown_004BC1B0.cpp), and with
+  it on every unit one function changed the other way: sub_0045BF00_DumpMemory (Unknown_0045B5F0.cpp)
+  holds a TSList across calls and has no unwind frame. The compiler leaves the frame out when nothing
+  called in between can throw, and takes an `extern "C"` function as unable to. The three Storm
+  functions it calls there (SMemFindNextHeap, SMemFindNextBlock, SMemGetHeapByCaller) were declared
+  as C++ functions; declared `extern "C"`, like SMemAlloc and SMemFree beside them, the function
+  comes out as the original has it and all 123 units build with the one option.
 - **D2Game/GAME/Task.cpp** needs `/EHsc` in 2 of 28 functions; with it on every D2Game unit one
   function of GAME/Game.cpp and one of ITEMS/Items.cpp change the other way.

@@ -10,9 +10,9 @@ struct SMEMBLOCKDETAILS;
 struct SMEMHEAPDETAILS;
 
 void __fastcall UnlinkAndFreeHeap(D2SMemHeapStrc** ppLink); // 0x00411A80
-int __stdcall SMemFindNextBlock(unsigned int hHeap, void* pMemory, void** ppBlock, SMEMBLOCKDETAILS* pInfo); // 0x004122F0
-int __stdcall SMemFindNextHeap(unsigned int hPrev, unsigned int* phNext, SMEMHEAPDETAILS* pInfo); // 0x004124B0
-unsigned int __stdcall SMemGetHeapByCaller(const char* szFile, int nLine); // 0x00412710
+extern "C" int __stdcall SMemFindNextBlock(unsigned int hHeap, void* pMemory, void** ppBlock, SMEMBLOCKDETAILS* pInfo); // 0x004122F0
+extern "C" int __stdcall SMemFindNextHeap(unsigned int hPrev, unsigned int* phNext, SMEMHEAPDETAILS* pInfo); // 0x004124B0
+extern "C" unsigned int __stdcall SMemGetHeapByCaller(const char* szFile, int nLine); // 0x00412710
 int __stdcall SStrCmp(const char* szString1, const char* szString2, int nMaxChars); // 0x00413550
 char* __stdcall SStrUpper(char* szString); // 0x004141E0
 char* __stdcall SStrLower(char* szString); // 0x00414200
