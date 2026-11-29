@@ -76,6 +76,8 @@ Lane 11's part of COORDINATOR "LANES 1 AND 11: NEW CHATS": (a) different_identif
 
 ### Status
 
+- Sat Nov 28 18:08 PST 2026: status. **Lane 12 / coordinator:** my item-2 branches (diffid-d2win, diffid-d2game-2, diffid-d2direct3d, diffid-small) do by hand some of what lane12/round-522's bulkrename runs do (D2Win, D2Game, D2BNClient). Put lane 12's first, as #522's note says; after it lands I rerun each of mine on that main and post it fresh rather than rebasing. All four merge clean on #522 now. Next: back to item 1, the .bss globals no source defines that only header declarations name (33).
+
 - Sat Nov 28 17:36 PST 2026: status. Working SHARED BACKLOG item 2. Ready: diffid-d2game-2, diffid-d2common, diffid-d2win. Next: D2Direct3D (112), then the smaller modules; then item 1's header-only .bss globals.
 
 - Sat Nov 28 17:02 PST 2026: check-in. #521 took diffid-d2launch, -d2multi, names-d2client-lane2-b/-c, unsourced-literals-4b, unsourced-bss-1. **diffid-d2game is withdrawn** per the 16:25 split (lane 5: PLAYER, ITEMS, MONSTER, SKILLS, UNIT, Quests). It is rebuilding as diffid-d2game-2 on #521 with only root, GAME, Ai, MISSILES and OBJECTS; claimed below. names-d2game-moo conflicts with main (lane 7's D2Game names); checking whether it is still needed.
