@@ -194,13 +194,13 @@ int __fastcall BNMESSQUEUE_SetError(int nError); // 0x005204A0
 
 extern "C" const char gabSha1Pad00[]; // 0x006DEF80
 
-extern long volatile gnConnected; // 0x00881BF0
+extern long gnConnected; // 0x00881BF0
 
-extern long volatile gnReceiveThreads; // 0x00881BF4
+extern long gnReceiveThreads; // 0x00881BF4
 
 extern int gbReady; // 0x00881BF8
 
-extern long volatile gnDnsDone; // 0x00881BFC
+extern long gnDnsDone; // 0x00881BFC
 
 extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize); // 0x006829C0
 
@@ -600,7 +600,7 @@ char gszBnetHost[0x100]; // 0x008818E8
 
 char gszBnetAddress[0x100]; // 0x008819E8
 
-long volatile gnSendBusy; // 0x00881C00
+long gnSendBusy; // 0x00881C00
 
 #define FD_ZERO(set) (((D2FdSetStrc*)(set))->fd_count = 0)
 
@@ -1592,7 +1592,7 @@ int __fastcall BNSEND_GetChangePasswordResult(int* pResult)
     return 0;
 }
 
-extern long volatile gnConnected; // 0x00881BF0
+extern long gnConnected; // 0x00881BF0
 
 extern "C" const char gszNewline[]; // 0x006FFCB0
 
@@ -1703,9 +1703,9 @@ void __fastcall BNSEND_QueueTextLines(const char* szText)
     }
 }
 
-long volatile gnReceiveThreads; // 0x00881BF4
-long volatile gnDnsDone; // 0x00881BFC
-long volatile gnConnected; // 0x00881BF0
+long gnReceiveThreads; // 0x00881BF4
+long gnDnsDone; // 0x00881BFC
+long gnConnected; // 0x00881BF0
 int gbReady; // 0x00881BF8
 
 // 0x0051C760
