@@ -61,7 +61,7 @@ int __stdcall TileLibraryGetTiles(D2TileLibraryHeaderStrc** ppTiles, int nTileTy
 
 
 
-void __fastcall sub_0040B480(void*,void*,const char*,int,int); // 0x0040B480
+int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char* szFile, int nLine, int n0); // 0x0040B480
 
 void* __fastcall FOG_ReallocPool(D2PoolSystemStrc* pMemPool, void* pMemory, int nSize, const char* szFile, int nLine, int n0); // 0x0040B4B0
 
@@ -585,7 +585,7 @@ void __fastcall DRLGROOMTILE_ShrinkRoofTilesToShadowCount(D2DrlgRoomStrc* pDrlgR
     {
         if (pTileGrid->pTiles.pRoofTiles)
         {
-            sub_0040B480(pMemPool, pTileGrid->pTiles.pRoofTiles, ".\\DRLG\\RoomTile.cpp", 599, 0);
+            FOG_FreePool(pMemPool, pTileGrid->pTiles.pRoofTiles, ".\\DRLG\\RoomTile.cpp", 599, 0);
         }
         pTileGrid->pTiles.pRoofTiles = 0;
         return;
@@ -1283,17 +1283,17 @@ static void DRLGROOMTILE_FreeTileArrays(D2DrlgRoomStrc* pDrlgRoom, D2PoolSystemS
     {
         if (pRoomTiles->pWallTiles)
         {
-            sub_0040B480(pMemPool, pRoomTiles->pWallTiles, ".\\DRLG\\RoomTile.cpp", 1426, 0);
+            FOG_FreePool(pMemPool, pRoomTiles->pWallTiles, ".\\DRLG\\RoomTile.cpp", 1426, 0);
         }
 
         if (pRoomTiles->pFloorTiles)
         {
-            sub_0040B480(pMemPool, pRoomTiles->pFloorTiles, ".\\DRLG\\RoomTile.cpp", 1427, 0);
+            FOG_FreePool(pMemPool, pRoomTiles->pFloorTiles, ".\\DRLG\\RoomTile.cpp", 1427, 0);
         }
 
         if (pRoomTiles->pRoofTiles)
         {
-            sub_0040B480(pMemPool, pRoomTiles->pRoofTiles, ".\\DRLG\\RoomTile.cpp", 1428, 0);
+            FOG_FreePool(pMemPool, pRoomTiles->pRoofTiles, ".\\DRLG\\RoomTile.cpp", 1428, 0);
         }
     }
 }
@@ -1313,7 +1313,7 @@ void __fastcall DRLGROOMTILE_FreeTileGrid(D2DrlgRoomStrc* pDrlgRoom)
         {
             D2DrlgTileLinkStrc* pFree = pTileLink;
             pTileLink = pTileLink->pNext;
-            sub_0040B480(pMemPool, pFree, ".\\DRLG\\RoomTile.cpp", 1453, 0);
+            FOG_FreePool(pMemPool, pFree, ".\\DRLG\\RoomTile.cpp", 1453, 0);
         }
         pTileGrid->pMapLinks = 0;
 
@@ -1322,11 +1322,11 @@ void __fastcall DRLGROOMTILE_FreeTileGrid(D2DrlgRoomStrc* pDrlgRoom)
         {
             D2DrlgAnimTileGridStrc* pFree = pAnimTileGrid;
             pAnimTileGrid = pAnimTileGrid->pNext;
-            sub_0040B480(pMemPool, pFree->ppMapTileData, ".\\DRLG\\RoomTile.cpp", 1465, 0);
-            sub_0040B480(pMemPool, pFree, ".\\DRLG\\RoomTile.cpp", 1466, 0);
+            FOG_FreePool(pMemPool, pFree->ppMapTileData, ".\\DRLG\\RoomTile.cpp", 1465, 0);
+            FOG_FreePool(pMemPool, pFree, ".\\DRLG\\RoomTile.cpp", 1466, 0);
         }
 
-        sub_0040B480(pMemPool, pTileGrid, ".\\DRLG\\RoomTile.cpp", 1469, 0);
+        FOG_FreePool(pMemPool, pTileGrid, ".\\DRLG\\RoomTile.cpp", 1469, 0);
         pDrlgRoom->ptDrlgTiles = 0;
     }
 }
