@@ -59,7 +59,7 @@ struct D2UnitStrc;
 struct D2ViewStrc;
 struct D2WallRoomArgStrc;
 struct D2WaypointDataStrc;
-struct D2WeatherStrc;
+struct D2DataArrayStrc;
 struct D2WinControlStrc;
 struct Message;
 struct Rectangle;
@@ -773,8 +773,8 @@ void __fastcall D2SOUNDSMP_SetMasterVolume(int nVolume); // 0x00515CE0
 void __fastcall D2SOUNDSMP_StopSound(D2SoundStrc* pSound); // 0x00515EE0
 void __fastcall sub_005179A4_VirtualFree(void* pMemory); // 0x005179A4
 void __fastcall PLAYER_SetVirtualPlayerCount(int nPlayers); // 0x00535780
-void __fastcall DATAARRAYS_Reset(D2WeatherStrc* pArray); // 0x006BCAC0
-void __fastcall DATAARRAYS_FreeEntry(D2WeatherStrc* pArray, int nSlot); // 0x006BCCD0
+void __fastcall DATAARRAYS_Reset(D2DataArrayStrc* pArray); // 0x006BCAC0
+void __fastcall DATAARRAYS_FreeEntry(D2DataArrayStrc* pArray, int nSlot); // 0x006BCCD0
 void __stdcall CHAT_CopyHoverMsgToBuffer(D2HoverTextStrc* pHoverMsg, char* szMessage); // 0x006611E0
 void __stdcall CHAT_SetLangIdInHoverMsg(D2HoverTextStrc* pHoverMsg, unsigned char nLangId); // 0x00661230
 void __stdcall COLLISION_ResetMask(D2ActiveRoomStrc* pRoom, int nX, int nY, unsigned short nMask); // 0x0064CBE0
