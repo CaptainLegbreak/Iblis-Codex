@@ -8,6 +8,7 @@ Scope: D2Client's 61 `Unknown_<VA>.cpp` files (Blizzard file names from `__FILE_
 
 ### Status
 
+- Sun Nov 29 00:31:40 PST 2026: checked again: text_0049C9C0.cpp's one-line D2GfxDataStrc still flips 0x49C9C0 when D2CelContext.h's takes its place, even included where the copy was (UseItem.cpp's did not), so it stays with its file header's reason. Nothing open.
 - Sun Nov 29 00:30:28 PST 2026: check-in. #531 took unmarked-copies-3, useitem-copies-2, game-win32-records, warden-get-entry-2 and warden-sha1 (Ready lines and claims dropped). Lane 4 has nothing open; every branch of today's restart is on main.
 - Sat Nov 28 23:58:50 PST 2026: check-in, main #530 (none of mine in it). Ready, all clean on #530: unmarked-copies-3, useitem-copies-2, game-win32-records, warden-get-entry-2, warden-sha1. Nothing building.
 - Sat Nov 28 23:48:37 PST 2026: game-win32-records Ready. **Withdrawn: warden-get-entry** (its full build passed, but the audit guard counted one pointer cast more; ignore it and its second commit). Redone as **lane4/warden-get-entry-2** (a79c55e55, one commit on #529): same change, reading the image through one byte pointer so the cast count stays 4905; 5 units equal, full build running. Also building: **lane4/warden-sha1** (1ec3667e9: WARDENCLIENT_HashModule used a private copy of Storm's SHA-1 context, the same fields and methods at 0x425D90/0x425DD0/0x425F00, so its calls bound by address; it uses D2StormSha1.h's Sha1).
