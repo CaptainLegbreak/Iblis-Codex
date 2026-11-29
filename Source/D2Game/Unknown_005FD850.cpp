@@ -188,7 +188,7 @@ inline int CLIENTS_GetUnitYInline(D2UnitStrc* pUnit)
      (pSeed)->nLowSeed = (unsigned int)lSeed, \
      (unsigned int)lSeed)
 
-void __stdcall D2COMMON_10170_PathSetTargetPos(D2DynamicPathStrc* pPath, int nX, int nY); // 0x00648AD0
+void __stdcall PATH_SetTargetPos(D2DynamicPathStrc* pPath, int nX, int nY); // 0x00648AD0
 
 // 0x005FD850
 int __fastcall SKILLITEM_FindTargetPosition(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
@@ -216,7 +216,7 @@ int __fastcall SKILLITEM_FindTargetPosition(D2GameStrc* pGame, D2UnitStrc* pUnit
         const int nY = nUnitY + SKILLITEM_ROLL_SEED(pSeed, lSeed) % 40 - 20;
         if (!COLLISION_CheckMaskWithPattern(pRoom, nX, nY, nCollisionPattern, nMask))
         {
-            D2COMMON_10170_PathSetTargetPos(pUnit->pDynamicPath, nX, nY);
+            PATH_SetTargetPos(pUnit->pDynamicPath, nX, nY);
             return 1;
         }
     }
@@ -291,7 +291,7 @@ int __fastcall SKILLITEM_HandleItemEffectSkill(D2GameStrc* pGame, D2UnitStrc* pU
     int nOldY = D2COMMON_10176_PathGetFirstPointY(pUnit->pDynamicPath);
     int bOldFlag = (pUnit->dwFlags >> 6) & 1;
     if (pTargetUnit) UNITS_SetTargetUnitForDynamicUnit(pUnit, pTargetUnit);
-    else D2COMMON_10170_PathSetTargetPos(pUnit->pDynamicPath, nX, nY);
+    else PATH_SetTargetPos(pUnit->pDynamicPath, nX, nY);
     if (pUnitType) { *pUnitType = INVALID_UNIT; *pUnitGUID = -1; }
     if (pX) { *pX = 0; *pY = 0; }
     int nResult = 0;
@@ -316,7 +316,7 @@ int __fastcall SKILLITEM_HandleItemEffectSkill(D2GameStrc* pGame, D2UnitStrc* pU
     nResult = SKILLS_ExecuteSkill(pGame, pUnit, nSkillId, nSkillLevel, 0, 1, nItemEffectParam);
 restore:
     if (pOldTarget) UNITS_SetTargetUnitForDynamicUnit(pUnit, pOldTarget);
-    else D2COMMON_10170_PathSetTargetPos(pUnit->pDynamicPath, nOldX, nOldY);
+    else PATH_SetTargetPos(pUnit->pDynamicPath, nOldX, nOldY);
     if (bOldFlag) pUnit->dwFlags |= 0x40;
     else pUnit->dwFlags &= ~0x40;
     return nResult;
