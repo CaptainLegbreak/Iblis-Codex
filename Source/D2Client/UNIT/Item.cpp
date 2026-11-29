@@ -125,17 +125,7 @@ struct D2PanelGfxStrc
     int unk0x40[2];
 };
 
-struct D2TimedHintStrc
-{
-    int bActive;
-    void* pOwner;
-    int nEndTickA;
-    int bActive2;
-    int nArgE;
-    int nEndTickF;
-    int nArgG;
-    int nEndTickC;
-};
+#include "D2ClientTimedHint.h"
 
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
 
