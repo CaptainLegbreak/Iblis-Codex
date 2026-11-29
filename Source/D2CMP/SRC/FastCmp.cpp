@@ -192,7 +192,7 @@ void __stdcall FASTCMP_BuildDarkenTables(unsigned char* pData); // 0x00605DE0
 
 void __stdcall FASTCMP_BuildLightenTables(unsigned char* pData); // 0x00605E60
 
-void* __fastcall HELL_AllocExecutableMemory(unsigned int nSize);
+void* __fastcall sub_00517993_VirtualAlloc(unsigned int nSize);
 
 void __stdcall PaletteBuildAlphaTables(unsigned char* pTables); // 0x00605880
 
@@ -919,7 +919,7 @@ void* __stdcall CreateD2Palette(void* pSource)
     D2HslStrc tHsl[256];
 
     D2_ASSERT(pSource, 683);
-    unsigned char* pTables = (unsigned char*)HELL_AllocExecutableMemory(0x6C327);
+    unsigned char* pTables = (unsigned char*)sub_00517993_VirtualAlloc(0x6C327);
     memcpy(pTables, pSource, 0x400);
     sub_00604DF0_RgbToHsl(pTables, tHsl);
     PaletteBuildAlphaTables(pTables);

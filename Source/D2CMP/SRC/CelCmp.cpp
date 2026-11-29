@@ -1022,7 +1022,7 @@ extern const char gszCelCmp[]; // 0x006E5DD0
 
 struct D2CelStrc;
 
-extern "C" int __cdecl HELL_FindLowestSetBit(unsigned int nValue);
+extern "C" int __cdecl sub_00517ABB_BitScanForward1(unsigned int nValue);
 
 extern "C" const char gszEmptyAssertText;                                                                   // 0x006CC837
 
@@ -1943,7 +1943,7 @@ D2CelStrc* __stdcall CelGetHandle(D2CmpCelContextStrc* pCelContext)
     const unsigned int nDirection = pCelContext->nDirection;
     const unsigned int nDirections = pCelFile->nDirectionCount;
 // build: symbol ?gaDirectionIndex64@* 0x006E45A0
-    const int nIndex = gaDirectionIndex64[HELL_FindLowestSetBit(nDirections)][nDirection];
+    const int nIndex = gaDirectionIndex64[sub_00517ABB_BitScanForward1(nDirections)][nDirection];
     return pCelFile->pCels[nIndex * pCelFile->nFrames + pCelContext->nFrame];
 }
 
