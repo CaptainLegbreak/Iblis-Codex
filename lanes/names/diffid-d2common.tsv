@@ -1,0 +1,83 @@
+D2CMP_10079_GetTileFlags	TileGetFlags	left: a unit fails
+D2COMMON_10170_PathSetTargetPos	PATH_SetTargetPos	renamed
+D2LANG_GetTblIndex	STRTABLE_FindString	renamed
+DRLGOUTPLACE_InitOutdoorRoomGrids	DRLGOUTROOM_InitOutdoorRoomGrids	renamed
+DRLG_GetActNoFromLevelId	D2COMMON_10018_Return0	left: a unit fails
+DUNGEON_GameTileToSubtileCoords	SKILLS_GameTileToSubtileCoords	left: a unit fails
+FOG_FreeServerMemory	FOG_FreePool	left: a unit fails
+FOG_GetLinkIndex	FOG_GetLinkIndexByCode	renamed
+FOG_GetRowFromTxt	FOG_GetLinkIndex	left: a unit fails
+ITEMMODS_GetCalcParamValue_Return0	STATLIST_ReturnZero	renamed
+ITEMS_GetInvPage	ITEMS_GetInventoryPage	renamed
+MONSTERS_GetBaseIdFromMonsterId	CUNIT_ValidateMonsterId	left: a unit fails
+PATH_GetFootprintCollisionMask	PATH_GetFootprintCollisionMaskExported	renamed
+PATH_SetTargetUnit	PATH_SetPathTarget	renamed
+SEED_RollLimitedRandomNumber	ITEMS_RollLimitedRandomNumber	left: a unit fails
+SKILLS_GetSkill	SKILLS_GetSkillById	left: a unit fails
+STATLIST_SetStat	STATLIST_SetStatIfListIsValid	left: a unit fails
+UNITS_GetXPosition	CLIENTS_GetUnitX	left: a unit fails
+gRoomExSetStatus	gpfnRoomExSetStatus	left: a unit fails
+gTable_0096CC68	gaTxtComponentItemTypeMap	left: a unit fails
+gVar_00744304	sgptDataTables	renamed
+gbLoadFromBin	DATATBLS_LoadFromBin	renamed
+gnInventoryTxtRecordCount	gnTable96D4F4RecordCount	left: a unit fails
+gpDataTables_00744304	sgptDataTables	renamed
+gpInventoryTxt	gpTable96D4F4	left: a unit fails
+gszField_006D9060	gszTxtField_end	renamed
+gszInventorySource_006EA918	gszInventorySourceFile	left: a unit fails
+gwTreasureClassItemTypes	gnTreasureClassItemTypes	renamed
+sub_0040B430	FOG_AllocPool	renamed
+sub_0040B430_Allocate	FOG_AllocPool	renamed
+sub_0040B480	FOG_FreePool	left: a unit fails
+sub_0040B480_Free	FOG_FreePool	left: a unit fails
+sub_0040B480_FreePool	FOG_FreePool	left: a unit fails
+sub_0045ADF0_GetX	CLIENTS_GetUnitX	left: a unit fails
+sub_0045AE20_GetY	CLIENTS_GetUnitY	left: a unit fails
+sub_0045C3E0_RollLimited	ITEMS_RollLimitedRandomNumber	left: a unit fails
+sub_0045C4B0_GetSkillRecord	SCMD_GetSkillsTxtRecord	left: a unit fails
+sub_004A89D0	TEXT_GetSkillDescTxtRecord	left: a unit fails
+sub_00517079	ARCHIVE_AllocateBufferAndReadFile	renamed
+sub_00555C90_GetItemTypesTxtRecord	SUNIT_GetTableRow	left: a unit fails
+sub_0061F0B0	DATATBLS_GetLvlPrestTxtRecord	left: a unit fails
+sub_00620510	UNITS_GetUnitSizeX	renamed
+sub_00622830_GetWeapon	UNITS_GetEquippedWeaponFromMonster	left: a unit fails
+sub_00623990_GetWeaponSlot	D2Common_10434	left: a unit fails
+sub_00623C80_BeginWeapon	UNITS_MergeDualWieldWeaponStatLists	left: a unit fails
+sub_00627150	STATLIST_SetStatIfListIsValid	left: a unit fails
+sub_006289C0_IsWeapon	ITEMS_CheckWeaponIfTwoHanded	left: a unit fails
+sub_00629BB0_CheckItemType	ITEMSIsA	left: a unit fails
+sub_00629BB0_IsItemType	ITEMSIsA	left: a unit fails
+sub_0062BA80_UsesThrowDamage	ITEMS_CheckIfThrowable	left: a unit fails
+sub_0062C0B0_GetItemTypeClass	ITEMS_GetClassOfClassSpecificItem	left: a unit fails
+sub_006335F0_ItemRecord	DATATBLS_GetItemsTxtRecord	left: a unit fails
+sub_00633640_RecordByCode	DATATBLS_GetItemRecordFromItemCode	left: a unit fails
+sub_0063D340_GetWeaponMode	INVENTORY_GetWieldType	left: a unit fails
+sub_0063D710_InitCodes	INVENTORY_InitializeComponentArray	left: a unit fails
+sub_0063EE90_UsesDexterity	MONSTERS_GetHirelingTypeId	left: a unit fails
+sub_00644D50_GetSkillElementMin	SKILLS_GetMinElemDamage	left: a unit fails
+sub_00644E40_GetSkillElementMax	SKILLS_GetMaxElemDamage	left: a unit fails
+sub_00644F20_GetSkillElementLength	SKILLS_GetElementalLength	left: a unit fails
+sub_00645830_GetItemBonus	SKILLS_GetWeaponMasteryBonus	left: a unit fails
+sub_00645910_TestLine	D2Common_11025	left: a unit fails
+sub_00646C00	SKILLS_CalcOtherSkillParamCallback	renamed
+sub_00647BC0_GetSkillPhysicalMin	SKILLS_GetMinPhysDamage	left: a unit fails
+sub_00647D00_GetSkillPhysicalMax	SKILLS_GetMaxPhysDamage	left: a unit fails
+sub_0064AF20_GetMissilePhysicalMin	MISSILE_GetMinDamage	left: a unit fails
+sub_0064AFF0_GetMissilePhysicalMax	MISSILE_GetMaxDamage	left: a unit fails
+sub_0064B100_GetMissileElementMin	MISSILE_GetMinElemDamage	left: a unit fails
+sub_0064B1D0_GetMissileElementMax	MISSILE_GetMaxElemDamage	left: a unit fails
+sub_0065D220	ITEMMODS_AssignSockets	renamed
+sub_0065DBC0	ITEMMODS_AssignChargedSkill	renamed
+sub_0065F470	ITEMMODS_PropertyFunc11	renamed
+sub_0065F6A0	ITEMMODS_PropertyFunc19	renamed
+sub_00672460	DRLGMAZE_GetFreeLocationForRoomWest	renamed
+sub_006724A0	DRLGMAZE_GetFreeLocationForRoomNorth	renamed
+sub_00674200_IsValid	DRLGOUTDOORS_TestGridCellSpawnValid	left: a unit fails
+sub_006760F0	DRLGOUTPLACE_PlaceAtLevelDefOffset	renamed
+sub_00676AE0	DRLGOUTPLACE_TryNextCenteredSide	renamed
+sub_00679C80	PATH_Toward	renamed
+sub_00679E50	PATH_RestartToward	renamed
+sub_00679F70	PATH_Leap	renamed
+sub_0067A000	PATH_Knockback_Server	renamed
+sub_0067AD00	PATH_IdaStar	renamed
+sub_0067C2D0	PATH_ComputePathOrSlideAlongObstacles	renamed
