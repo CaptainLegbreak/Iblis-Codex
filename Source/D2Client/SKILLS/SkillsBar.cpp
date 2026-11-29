@@ -208,7 +208,7 @@ static int __stdcall SKILLS_AdjustTargetPosition(int nSkillId, D2UnitStrc* pUnit
         const int nAdjustedY = tCoord.nY;
         if (pRoom
             && !COLLISION_CheckAnyCollisionWithPattern(pRoom, nAdjustedX, nAdjustedY, PATH_GetUnitCollisionPattern(pUnit), 0x1C09)
-            && D2Common_11025(nUnitX, nUnitY, nAdjustedX, nAdjustedY, pRoom, 0x804)
+            && SKILLS_TestLine(nUnitX, nUnitY, nAdjustedX, nAdjustedY, pRoom, 0x804)
             && DRLG_GetDistanceToXY(pUnit, nAdjustedX, nAdjustedY) <= nRange)
         {
             *pX = nAdjustedX;

@@ -1569,7 +1569,7 @@ unsigned char __fastcall D2GAME_CheckIfSparklyChest(D2UnitStrc* pUnit)
 }
 
 // 0x00554100
-extern "C" __declspec(dllexport) int __stdcall sub_00554100(Obj00554100* pObj, int* pOut68, int* pOut64) {
+extern "C" __declspec(dllexport) int __stdcall SUNIT_GetInteractInfo(Obj00554100* pObj, int* pOut68, int* pOut64) {
     *pOut64 = pObj->nValue64;
     *pOut68 = pObj->nValue68;
     return pObj->nValue6C;
