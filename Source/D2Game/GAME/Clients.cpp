@@ -45,7 +45,7 @@
 
 #pragma intrinsic(strcpy)
 
-#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt(&gszEmptyAssertText, sub_00408090(), line); exit(-1); }
+#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
 #define CLIENTFLAGEX_PLAYER_UNIT_ALIVE 0x01
 #define UNIT_PLAYER 0
 #define UNIT_OBJECT 2
@@ -2155,14 +2155,14 @@ int __fastcall ClientAddPlayerToGame(D2ClientStrc* ptClient, D2GameStrc* ptGame,
     ptClient->dwFlags |= 1;
     if (!ptGame->bExpansion && ptClient->nClassId >= 5)
     {
-        LOGMANAGER_LogWritePrefixedLine(&gszEmptyAssertText, "[PLAYER CREATE]  ClientAddPlayerToGame()  Error Creating:%s  Error:%d=%s", CLIENTS_GetName(ptClient), 0x18, "nError");
+        LOGMANAGER_LogWritePrefixedLine("", "[PLAYER CREATE]  ClientAddPlayerToGame()  Error Creating:%s  Error:%d=%s", CLIENTS_GetName(ptClient), 0x18, "nError");
         ptClient->pPlayer = 0;
         return 0x18;
     }
     const int nError = D2GAME_SAVE_GetUnitDataFromFile(ptGame, ptClient, ptClient->szName, bLoadFromSave, &pPlayer, pRoom, nX, nY);
     if (nError)
     {
-        LOGMANAGER_LogWritePrefixedLine(&gszEmptyAssertText, "[PLAYER LOAD]  ClientAddPlayerToGame()  Error Loading:%s  Error:%d=%s", CLIENTS_GetName(ptClient), nError, "nError");
+        LOGMANAGER_LogWritePrefixedLine("", "[PLAYER LOAD]  ClientAddPlayerToGame()  Error Loading:%s  Error:%d=%s", CLIENTS_GetName(ptClient), nError, "nError");
         ptClient->pPlayer = 0;
         return nError;
     }
