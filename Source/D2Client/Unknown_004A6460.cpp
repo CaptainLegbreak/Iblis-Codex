@@ -518,7 +518,6 @@ struct D2SuperUniquesTxt;
 void __fastcall SKILLDESC_BuildPropText(D2UnitStrc* pItem, Unicode* wszText, int nArg, int bFlag, int nArg2); // 0x004E6410
 
 
-Unicode* __fastcall sub_00526700(Unicode* pDst, const Unicode* pSrc); // 0x00526700
 
 
 extern Unicode gwszTradePartnerName[]; // 0x007C0E84
@@ -530,7 +529,7 @@ extern "C" int __cdecl strcmp(const char* sz1, const char* sz2);
 void __fastcall TEXT_PrintPartyText(const Unicode* wszText, char nColor); // 0x0049E5C0
 
 
-extern D2DrlgActStrc* gpGlobal_007A0634; // 0x007A0634
+extern D2DrlgActStrc* gpAct; // 0x007A0634
 
 void __fastcall TEXT_PrintChatLine(const Unicode* wszText, char nColor); // 0x0049E3A0
 
@@ -1111,7 +1110,7 @@ bool __stdcall TEXT_IsStatButtonHidden(int nArg)
     return (bool)GAME_GetUIVarState(0xC);
 }
 
-int __stdcall sub_004F6480(D2GfxDataStrc* pContext, int nX, int nY, int nGamma, int nDrawMode, int nPalette); // 0x004F6480
+void __stdcall TEXTURE_CelDraw(D2GfxDataStrc* pData, int nXPos, int nYPos, unsigned int dwGamma, int eDrawMode, unsigned char* pPalette); // 0x004F6480
 
 // 0x004A6A70
 void __cdecl TEXT_DrawLeftPanelButton()
@@ -1131,7 +1130,7 @@ void __cdecl TEXT_DrawLeftPanelButton()
         D2Win_10129_DrawFramedText(D2LANG_GetStringFromTblIndex(0xF92), gnScreenWidth / 2 - 0xB3, gnScreenHeight - 0x32, 0, 1);
     }
 
-    sub_004F6480(&tContext, gnScreenWidth / 2 - 0xC2, gnScreenHeight - 8, -1, 5, 0);
+    TEXTURE_CelDraw(&tContext, gnScreenWidth / 2 - 0xC2, gnScreenHeight - 8, -1, 5, 0);
 }
 
 // 0x004A6B30
@@ -1225,7 +1224,7 @@ void __cdecl TEXT_DrawRightPanelButton()
         D2Win_10129_DrawFramedText(D2LANG_GetStringFromTblIndex(0xF93), gnScreenWidth / 2 + 0xB2, gnScreenHeight - 0x32, 0, 1);
     }
 
-    sub_004F6480(&tContext, gnScreenWidth / 2 + 0xA3, gnScreenHeight - 8, -1, 5, 0);
+    TEXTURE_CelDraw(&tContext, gnScreenWidth / 2 + 0xA3, gnScreenHeight - 8, -1, 5, 0);
 }
 
 // 0x004A6E60

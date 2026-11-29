@@ -148,7 +148,6 @@ void __stdcall sub_Z12_EmitUse(int nMin, int nMax, int bModified);
 
 void __stdcall sub_Z12_EmitUse1(int nValue);
 
-Unicode* __fastcall sub_00526700(Unicode* pDest, const Unicode* pSource); // 0x00526700
 
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(); // 0x006CC260
@@ -161,7 +160,7 @@ void __fastcall sub_00480930(int nType, int nUnitId); // 0x00480930
 
 void __cdecl sub_004B90B0(); // 0x004B90B0
 
-int __fastcall sub_004B9A00(int nSoundId, int nArg1, int nArg2, int nArg3, int nArg4); // 0x004B9A00
+int __fastcall SOUNDINST_PlaySound(int nSoundId, D2UnitStrc* pUnit, int nDelay, int nArg3, int nArg4); // 0x004B9A00
 
 
 extern int gnStashObjectId; // 0x00721E54
@@ -273,9 +272,9 @@ extern "C" int gnLightmapRenderMode; // 0x00712CCC
 
 extern "C" int gbSkillPointsHighlight; // 0x007C0C3C
 
-extern "C" unsigned char gbFlag_007BC9D4; // 0x007BC9D4
+extern char gbCinematicStop; // 0x007BC9D4
 
-extern "C" unsigned char gbFlag_007BC9D8; // 0x007BC9D8
+extern char gbCinematicChain; // 0x007BC9D8
 
 void __cdecl GAME_ResetMouseState(); // 0x0044DA40
 
@@ -392,7 +391,7 @@ void __stdcall INV_UpdateInventoryHover(SMSGHANDLER_PARAMS* pMsg);              
 
 int __fastcall sub_004DF9D0_CheckCacheEntry(int nId);                                                       // 0x004DF9D0
 
-int __stdcall sub_004F6480(D2GfxDataStrc* pContext, int nX, int nY, int nGamma, int nDrawMode, int nPalette); // 0x004F6480
+void __stdcall TEXTURE_CelDraw(D2GfxDataStrc* pData, int nXPos, int nYPos, unsigned int dwGamma, int eDrawMode, unsigned char* pPalette); // 0x004F6480
 
 
 
@@ -1288,7 +1287,7 @@ lMissing:
 // 0x00483300
 extern "C" void __cdecl INV_StopCinematic()
 {
-    gbFlag_007BC9D4 = 1;
+    gbCinematicStop = 1;
 }
 
 // 0x00483310
@@ -1303,7 +1302,7 @@ void __cdecl INV_ResetCinematicFlags()
 // 0x00483340
 extern "C" void __cdecl INV_ChainCinematic()
 {
-    gbFlag_007BC9D8 = 1;
+    gbCinematicChain = 1;
 }
 
 // 0x00483350

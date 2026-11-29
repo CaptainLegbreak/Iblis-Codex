@@ -62,7 +62,7 @@ extern "C" const char gszEmptyAssertText; // 0x006CC837
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 void __stdcall VIEW_CreateDenOfEvilLight(D2ActiveRoomStrc* pRoom); // 0x0046AF70
 void __cdecl VIEW_UpdateTimedBox(); // 0x0046AD10
-extern D2DrlgActStrc* gpGlobal_007A0634; // 0x007A0634
+extern D2DrlgActStrc* gpAct; // 0x007A0634
 extern D2ClientTimedBoxStrc gtTimedBox; // 0x007A742C
 
 
@@ -587,7 +587,7 @@ inline D2MissilesTxt* DATATBLS_GetMissilesTxtRecord(int nMissileId)
 // 0x0046B0D0
 void __cdecl VIEW_ApplyDenOfEvilRooms()
 {
-    for (D2ActiveRoomStrc* pRoom = DUNGEON_GetRoomFromAct(gpGlobal_007A0634); pRoom; pRoom = pRoom->pRoomNext)
+    for (D2ActiveRoomStrc* pRoom = DUNGEON_GetRoomFromAct(gpAct); pRoom; pRoom = pRoom->pRoomNext)
     {
         if (DUNGEON_GetLevelIdFromRoom(pRoom) == LEVEL_DENOFEVIL)
         {

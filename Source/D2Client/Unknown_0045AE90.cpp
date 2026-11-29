@@ -34,14 +34,14 @@ struct D2UnitStrc;
 
 
 
-extern void* gpGlobal_007A0634; // 0x007A0634
+extern D2DrlgActStrc* gpAct; // 0x007A0634
 
 struct D2ActiveRoomStrc;
 
 // 0x0045AD60
 void __cdecl PLAYER_DrawAutomap()
 {
-    if (!gpGlobal_007A0634)
+    if (!gpAct)
     {
         return;
     }
