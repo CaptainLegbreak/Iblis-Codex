@@ -901,7 +901,7 @@ void __fastcall WARDENCLIENT_OpenTextPanel(unsigned short nStringId, int bSide, 
     D2_ASSERT(gpTextBox, 0x1063);
     D2Win_10127_SetFont(nOldFont);
 
-    gpTextBox->nScroll = 0;
+    gpTextBox->nState = 0;
     gnTextActive = 1;
     gtTextState.bTextPanelOpen = 1;
     if (!gbTextHandlersRegistered)

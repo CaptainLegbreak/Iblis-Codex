@@ -1,6 +1,6 @@
 #pragma once
-// Client: a text box (gpTextBox, gpMainTextBox): its split lines and line count, the text's top and bottom, size
-// and scroll position.
+// Client: a text box (gpTextBox, gpMainTextBox): its split lines and line count, the scroll position and speed, size,
+// state and the timing of the scroll.
 
 #include "D2Check.h"
 
@@ -11,17 +11,17 @@ struct D2TextBoxStrc
 {
     D2SplittedTextStrc* pFirst; // 0x00
     int nLines; // 0x04
-    int nTextTop; // 0x08
-    int nTextBottom; // 0x0C
+    unsigned int nPos; // 0x08
+    int nSpeed; // 0x0C
     unsigned short nWidth; // 0x10
     unsigned short nHeight; // 0x12
     unsigned short f_14; // 0x14
-    int nScroll; // 0x16
-    int nField1A; // 0x1A
-    int nField1E; // 0x1E
-    int nField22; // 0x22
-    int nField26; // 0x26
-    unsigned short nField2A; // 0x2A
+    int nState; // 0x16
+    unsigned int dwLastTime; // 0x1A
+    unsigned int dwStartTime; // 0x1E
+    unsigned int dwStep; // 0x22
+    unsigned int dwAccum; // 0x26
+    unsigned short wFrames; // 0x2A
 };
 #pragma pack(pop)
 
