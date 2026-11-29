@@ -6816,7 +6816,7 @@
    "file": "Source/Fog/Src/ErrorManager.cpp",
    "form": "declared",
    "fwd": null,
-   "head": "extern long volatile gnReportBusy = ",
+   "head": "extern long gnReportBusy = ",
    "model": {
     "k": "prim",
     "kind": "s",
@@ -6841,7 +6841,7 @@
    "file": "Source/Fog/Src/ErrorManager.cpp",
    "form": "declared",
    "fwd": null,
-   "head": "extern long volatile gnCrashReportBusy = ",
+   "head": "extern long gnCrashReportBusy = ",
    "model": {
     "k": "prim",
     "kind": "s",
