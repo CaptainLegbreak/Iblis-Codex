@@ -8,6 +8,7 @@ Scope: D2Client's 61 `Unknown_<VA>.cpp` files (Blizzard file names from `__FILE_
 
 ### Status
 
+- Sat Nov 28 19:03:41 PST 2026: two more on #523, building: **lane4/player-unit-view** (3e516830b: Player.cpp's five interact-state functions read the unit through a private view of its type and player-data fields while every caller declares D2UnitStrc; they take D2UnitStrc now) and **lane4/selection-rect** (630d57d52: Select.cpp's D2SelectionRectStrc is D2Client.h's D2RectStrc word for word; SELECT_SetSelectionRect and two declarations take D2RectStrc). key-config-entry's first build was spoiled by two builds sharing a worktree; rebuilding.
 - Sat Nov 28 18:51:58 PST 2026: building two more on #523: **lane4/key-config-entry** (30dbdb44c: Unknown_004A6260.cpp kept a byte view of the key-config command list entry and read its id through an int cast; it and Unknown_004A43E0.cpp now share D2ClientKeyConfig.h's definition; 7 units equal) and **lane4/warden-module-dtor** (df2d651c9: Unknown_004DF4B0.cpp defined 0x4E06A0 as a free function over a three-field view of WardenModule, so WardenClient.cpp's and automap.cpp's ~WardenModule calls bound by address; it is now the destructor, reading the image's import table through WardenHeaderStrc/WardenImportStrc, moved from the loader into D2ClientWardenModule.h; 4 units equal). Claimed list cleaned up.
 - Sat Nov 28 18:42:47 PST 2026: **join-dedb0-dwall-2 Ready** (a1e49d266, clean on #523; full build identical, audit guard no count rose, linkdebt -2). It is lane 4's only open branch.
 - Sat Nov 28 18:26:04 PST 2026: check-in, main still #523. Open: join-dedb0-dwall-2 (a1e49d266, clean on #523); its full build is running after a #523 baseline, Ready line when it passes. Nothing else open; the closing note is current.
@@ -102,6 +103,8 @@ Scope: D2Client's 61 `Unknown_<VA>.cpp` files (Blizzard file names from `__FILE_
 - lane4/key-config-entry: Unknown_004A43E0.cpp, Unknown_004A6260.cpp, Include/D2ClientKeyConfig.h.
 - lane4/warden-module-dtor: Unknown_004DF4B0.cpp, Unknown_004DF1C0.cpp, Include/D2ClientWardenModule.h, UI/automap.cpp and WARDEN/WardenClient.cpp (one build: symbol line each), build/units.json's 0x4E06A0 entry.
 - lane4/join-dedb0-dwall-2: Unknown_004DEDB0.cpp, DRAW/dWall.cpp.
+- lane4/player-unit-view: UNIT/Player.cpp.
+- lane4/selection-rect: GAME/Select.cpp, UI/UseItem.cpp and UI/text_0049D5A0.cpp (one declaration each).
 
 (Everything claimed earlier today is on main.)
 
