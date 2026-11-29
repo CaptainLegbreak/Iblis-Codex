@@ -619,6 +619,8 @@ Note for item 3, from lane 2: in inv_0048BC10 and inv_0048DD90 (lane 4's), the g
 
 ## Merge log (newest first)
 
+#545 (j298, 09:25 PT): **lane 9's D2CMP struct stack + D2DDraw COM classes (lane1/d2cmp-stack, lane1/d2ddraw-com)**, the first round with coordinator-resolved conflicts: CelCmp.cpp, FastCmp.cpp, ddCore.cpp, Unknown_00511DF0.cpp, D2Gdi.h, data_plan.json, D2DDraw.h (main's names kept, the branch's D2GfxDataStrc type kept). Game.exe identical, 0 not all equal. Engine: lane 14's sync #50 merged.
+
 #544 (j297, 08:40 PT): tdis-d2direct3d-4b (lane 1); montypeflag-cpp (lane 5); d2common-names (lane 7). Game.exe identical, 0 not all equal. Engine: lane 14's sync #49 merged.
 
 #543 (j296, 08:05 PT): fog-names-2 (lane 7); winctl-charsel, winctl-rest (lane 8); d2common-free, d2game-rest, small-decls-2 (lane 15); packet27 (lane 5); names-data-2 (lane 6); diffid-d2game-common-5 (lane 11); bulkrename-d2client-root (lane 12). Game.exe identical, 0 not all equal. Not taken (conflict): lane 6 names-data (names-data-2 may already cover it). Engine: lane 14's sync #48 merged.
