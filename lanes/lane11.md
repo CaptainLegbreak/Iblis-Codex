@@ -99,6 +99,8 @@ Lane 11's part of COORDINATOR "LANES 1 AND 11: NEW CHATS": (a) different_identif
 
 ### Claimed
 
+- Sun Nov 29 09:54 PST 2026: **lane11/names-d2client-root-bde** (lane 2's names-root-bde-wip rerun on #546: 53 of its 140 names still apply; D2Client root Unknown_ files, names.csv, build/data_plan.json, build/units.json). Next step: post Ready.
+
 - Sun Nov 29 09:19 PST 2026: **lane11/names-d2client-placeholder-1** (D2ClientFuncs.h Gfx.cpp Game.cpp View.cpp Wall2.cpp Skills.cpp SkillsEMon.cpp SkillsMon.cpp SoundHdr.cpp Hireables.cpp QuestLog.cpp SkillDesc.cpp SkillDesc_004E1FF0.cpp inv.cpp npcmenu.cpp text_004A10E0.cpp ui.cpp UnitMode.cpp UnitSnd.cpp Unknown_0045FB80.cpp Unknown_00460420.cpp Unknown_0046ACE0.cpp Unknown_00472210.cpp Unknown_0047CC90.cpp Unknown_00482C70.cpp Unknown_004A6260.cpp Unknown_004AA9C0.cpp Unknown_004BBE10.cpp Unknown_004C9D50.cpp Unknown_004DCAA0.cpp Unknown_004DEDB0.cpp Unknown_004DF1C0.cpp Unknown_004DF4B0.cpp Unknown_004DF770.cpp Unknown_004E12D0.cpp Unknown_004F1430.cpp WardenClient.cpp data_plan.json names.csv). Next step: after it lands, the 28 different_identifier refs it exposes (other spellings of the new names), then more D2Client placeholders from the code.
 
 - Sun Nov 29 08:19 PST 2026: **lane11/diffid-d2client-5a / -5b** (files above). Next step: queue item (b), D2Client placeholder function names (Blizzard's, then D2MOO, then Blizzard-style), names other lanes have open left out.
@@ -170,6 +172,8 @@ Lane 11's part of COORDINATOR "LANES 1 AND 11: NEW CHATS": (a) different_identif
 - Sat Nov 28 10:34 PST 2026: **lane11/diffid-d2client-ui**: 11 unclaimed files of Source/D2Client/UI/: CmdTbl.cpp, Hireables.cpp, Party.cpp, automap.cpp, dialog.cpp, inv_0048BC10.cpp, inv_0048DD90.cpp, inv_00491D20.cpp, text_0049C9C0.cpp, text_004A10E0.cpp, ui.cpp. Their own declarations and uses only; no header.
 
 ### Status
+
+- 09:54 PT: read the 05:10 handover late, sorry. Lane 2 came back at 08:46 and took back the Gfx/text joins and the ItemTbls wip; I kept names-root-bde-wip as it said, rerun on #546 (53 names still apply), full build running. diffid-d2client-5a and -5b are on main; names-d2client-placeholder-1 Ready and clean on #546.
 
 - 09:19 PT: names-d2client-placeholder-1 Ready (61 lane-2 plan rows). Ready: diffid-d2client-5a, -5b, names-d2client-placeholder-1.
 
