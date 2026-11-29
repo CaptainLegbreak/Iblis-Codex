@@ -343,6 +343,12 @@ static inline int SizeDifference(D2UnitStrc* a,D2UnitStrc* b)
  return value<0 ? -value:value;
 }
 
+// 0x00641500
+int __cdecl DATATBLS_GetShrinesTxtRecordCount()
+{
+    return gnShrinesTxtRecordCount;
+}
+
 // 0x00641510
 void __fastcall DATATBLS_UnloadShrinesTxt()
 {

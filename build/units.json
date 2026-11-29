@@ -38679,11 +38679,6 @@
      "va": "0x00564CA0",
      "length": 6,
      "name": "?sub_00564CA0@@YAHXZ"
-    },
-    {
-     "va": "0x00604A30",
-     "length": 15,
-     "name": "TileSetHardwareFreeCallback"
     }
    ],
    "flags": [
@@ -59569,21 +59564,6 @@
      "name": "sub_0060E390_CopyLinkOffset"
     },
     {
-     "va": "0x00611610",
-     "length": 3,
-     "name": "sub_00611610"
-    },
-    {
-     "va": "0x00611640",
-     "length": 3,
-     "name": "sub_00611640"
-    },
-    {
-     "va": "0x00641500",
-     "length": 6,
-     "name": "DATATBLS_GetShrinesTxtRecordCount"
-    },
-    {
      "va": "0x0066A210",
      "length": 3,
      "name": "sub_0066A210"
@@ -60101,6 +60081,11 @@
    "file": "Source/D2CMP/SRC/TileLib.cpp",
    "rank": 0,
    "functions": [
+    {
+     "va": "0x00604A30",
+     "length": 15,
+     "name": "TileSetHardwareFreeCallback"
+    },
     {
      "va": "0x00604A40",
      "length": 94,
@@ -61394,9 +61379,19 @@
      "name": "?PROFCORE_CloseLog@@YAXXZ"
     },
     {
+     "va": "0x00611610",
+     "length": 3,
+     "name": "sub_00611610"
+    },
+    {
      "va": "0x00611620",
      "length": 29,
      "name": "PROFCORE_CallProfHook"
+    },
+    {
+     "va": "0x00611640",
+     "length": 3,
+     "name": "sub_00611640"
     },
     {
      "va": "0x00611650",
@@ -66752,6 +66747,11 @@
      "va": "0x006414B0",
      "length": 72,
      "name": "DATATBLS_GetShrinesTxtRecord"
+    },
+    {
+     "va": "0x00641500",
+     "length": 6,
+     "name": "DATATBLS_GetShrinesTxtRecordCount"
     },
     {
      "va": "0x00641510",

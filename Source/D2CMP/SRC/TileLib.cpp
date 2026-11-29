@@ -24,6 +24,8 @@ extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
 extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize); // 0x006829C0
 extern "C" char* __cdecl strcpy(char* szDst, const char* szSrc);
+void __fastcall D2CMPTileCacheSetFreeCallback(void* pfnCallback); // 0x005FE000
+
 int __fastcall FindTileGetTiles(D2CmpTileProjectStrc* pProject, D2CmpTileStrc** ppTiles, int nMaxTiles, int nOrientation, int nMainIndex, int nSubIndex); // 0x0060D040
 
 
@@ -40,6 +42,12 @@ struct D2CmpRGBImageStrc
 
 
 struct D2TileLibraryHeaderStrc;
+
+// 0x00604A30
+void __stdcall TileSetHardwareFreeCallback(void* pfnCallback)
+{
+    D2CMPTileCacheSetFreeCallback(pfnCallback);
+}
 
 // 0x00604A40
 void __stdcall TileLibraryAddProject(D2TileLibraryHeaderStrc** ptTileLibrary, const char* szFilePath)

@@ -499,6 +499,8 @@ void* gpObjgroupTxt; // 0x0096D478
 
 D2ShrinesTxt* gpShrinesTxt; // 0x0096D468
 
+int gnShrinesTxtRecordCount; // 0x0096D46C
+
 
 #define TC_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
