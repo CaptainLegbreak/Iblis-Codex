@@ -94,14 +94,14 @@ extern int gnSrpSize2; // 0x0073018C
 // 0x00521B50
 void __cdecl sub_00521B50_ReseedLogin()
 {
-    gtBigPair.sub_005285A0_Init(gnSrpSize1, gabSrpData1, gnSrpSize2, gabSrpData2);
-    gtBigPair.sub_00528620_InitRandom(GetTickCount());
+    gtBigPair.SetModulus(gnSrpSize1, gabSrpData1, gnSrpSize2, gabSrpData2);
+    gtBigPair.SeedPairRandom(GetTickCount());
 }
 
 // 0x00521B90
 void __cdecl sub_00521B90_ClearSrpState()
 {
-    gtBigPair.sub_00528630_Release();
+    gtBigPair.ReleaseState();
 }
 
 // 0x00521BA0
@@ -230,7 +230,7 @@ int __fastcall BNSEND_SendAccountLogon(const char* szName, const char* szPasswor
     SStrUpper(szNameUpper);
     SStrCopy(szPasswordUpper, szPassword, 0x100);
     SStrUpper(szPasswordUpper);
-    gtBigPair.sub_005286D0_InitLogin(&gtLoginRecord, szNameUpper, szPasswordUpper);
+    gtBigPair.InitLogin(&gtLoginRecord, szNameUpper, szPasswordUpper);
     SMemCopy(tPacket.abPublic, gtLoginRecord.abPublic, sizeof(tPacket.abPublic));
     unsigned int nLength = SStrCopy(tPacket.szName, szName, 0x100);
     BNSEND_SendPacket(0x53, &tPacket, nLength + 0x21);
@@ -251,7 +251,7 @@ int __cdecl BNDOWNLOAD_ResendAccountLogon()
 int __fastcall BNSEND_SendAccountLogonProof(const unsigned char* pSalt, const unsigned char* pServerPublic)
 {
     unsigned char abProof[0x14];
-    const int bResult = gtBigPair.sub_00528760_ComputeLoginProof(&gtLoginRecord, pSalt, pServerPublic);
+    const int bResult = gtBigPair.ComputeLoginProof(&gtLoginRecord, pSalt, pServerPublic);
     SMemZero(gtLoginRecord.szPassword, sizeof(gtLoginRecord.szPassword));
     if (bResult)
     {
@@ -295,7 +295,7 @@ int __fastcall BNSEND_SendAccountChange(const char* szAccountName, const char* s
     SStrCopy(szNewUpper, szNewPassword, 0x100);
     SStrUpper(szNewUpper);
     gtBigPair.MakeVerifier(szAccountUpper, szNewUpper, gabNewVerifier, &gabNewVerifier[0x20]);
-    gtBigPair.sub_005286D0_InitLogin(&gtLoginRecord, szAccountUpper, szOldUpper);
+    gtBigPair.InitLogin(&gtLoginRecord, szAccountUpper, szOldUpper);
     SMemCopy(tPacket.abPublic, gtLoginRecord.abPublic, sizeof(tPacket.abPublic));
     unsigned int nLength = SStrCopy(tPacket.szName, szAccountName, 0x100);
     BNSEND_SendPacket(0x55, &tPacket, nLength + 0x21);
@@ -306,7 +306,7 @@ int __fastcall BNSEND_SendAccountChange(const char* szAccountName, const char* s
 int __fastcall BNSEND_SendAccountChangeProof(const unsigned char* pSalt, const unsigned char* pServerPublic)
 {
     D2BnChangeProofStrc tPacket;
-    const int bResult = gtBigPair.sub_00528760_ComputeLoginProof(&gtLoginRecord, pSalt, pServerPublic);
+    const int bResult = gtBigPair.ComputeLoginProof(&gtLoginRecord, pSalt, pServerPublic);
     SMemZero(gtLoginRecord.szPassword, sizeof(gtLoginRecord.szPassword));
     if (bResult)
     {

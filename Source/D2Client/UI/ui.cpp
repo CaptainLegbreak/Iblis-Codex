@@ -345,7 +345,7 @@ const Unicode* __fastcall D2LANG_GetStringByReferenceString(const char* szKey); 
 Unicode* __fastcall UNICODE_ToUnicode(Unicode* pDest, const char* szSource, int nLength); // 0x00526320
 
 
-void __fastcall sub_005272B0_FormatText(Unicode* pDst, const Unicode* pText, const Unicode* pFormat, int nMaxLength, int nLanguage); // 0x005272B0
+void __fastcall UNICODE_FormatText(Unicode* pDst, const Unicode* pText, const Unicode* pFormat, int nMaxLength, int nLanguage); // 0x005272B0
 
 
 
@@ -824,7 +824,7 @@ static void __stdcall UI_GetPlayerHoverName(D2UnitStrc* pUnit, Unicode* pDst, in
         for (int i = 0; i < 0x80; i++)
             wszName[i] = 0;
         sub_00526F20_ToUnicode((Unicode*)wszName, szName, 0x80);
-        sub_005272B0_FormatText(pDst, (Unicode*)wszName, D2LANG_GetStringFromTblIndex(0x90B), nMaxLength, STRTABLE_GetLanguage());
+        UNICODE_FormatText(pDst, (Unicode*)wszName, D2LANG_GetStringFromTblIndex(0x90B), nMaxLength, STRTABLE_GetLanguage());
         *pFlag = 1;
         return;
     }

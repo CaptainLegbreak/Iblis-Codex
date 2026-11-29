@@ -5,7 +5,7 @@ extern "C" int __cdecl memcmp(const void* pBuffer1, const void* pBuffer2, unsign
 unsigned char* __fastcall SHA_Interleave(unsigned char* pDest, const unsigned char* pData, unsigned int nSize); // 0x0052A120
 
 // 0x00528760
-int D2BigPairStrc::sub_00528760_ComputeLoginProof(D2BigLoginRecordStrc* pRecord, const unsigned char* pSalt, const unsigned char* pServerPublic)
+int D2BigPairStrc::ComputeLoginProof(D2BigLoginRecordStrc* pRecord, const unsigned char* pSalt, const unsigned char* pServerPublic)
 {
     unsigned char abKey[0x20];
 // build: symbol ?BIGNUM_FromBinary@* 0x0052A270
@@ -18,12 +18,12 @@ int D2BigPairStrc::sub_00528760_ComputeLoginProof(D2BigLoginRecordStrc* pRecord,
         return 0;
     }
     void* hExp;
-    pState->sub_00527F40_ComputePrivateKey(pSalt, pRecord->szName, pRecord->szPassword, &hExp);
+    pState->ComputePrivateKey(pSalt, pRecord->szName, pRecord->szPassword, &hExp);
 // build: symbol ?BIGNUM_FromUnsigned@* 0x0052A240
     void* hKey = BIGNUM_FromUnsigned(0);
     void* hKeyRef = hKey;
     void* hSecret = BIGNUM_FromBinary(pRecord->abPrivate, 0x20);
-    const int nResult = pState->sub_005280C0_ComputeSessionKey(hSecret, hPublicRef, hExp, hKeyRef);
+    const int nResult = pState->ComputeSessionKey(hSecret, hPublicRef, hExp, hKeyRef);
     GAME_DeleteBigNum(hSecret);
     GAME_DeleteBigNum(hPublicRef);
     GAME_DeleteBigNum(hExp);
@@ -35,7 +35,7 @@ int D2BigPairStrc::sub_00528760_ComputeLoginProof(D2BigLoginRecordStrc* pRecord,
     const unsigned int nSize = BIGNUM_ToBinary(hKey, abKey, 0x20);
     SHA_Interleave(pRecord->abKey, abKey, nSize);
     GAME_DeleteBigNum(hKeyRef);
-    pState->sub_005282A0_ComputeProof(pRecord->szName, pSalt, pRecord->abPublic, pServerPublic, pRecord->abKey, pRecord->abProof);
+    pState->ComputeProof(pRecord->szName, pSalt, pRecord->abPublic, pServerPublic, pRecord->abKey, pRecord->abProof);
     return 1;
 }
 
@@ -43,7 +43,7 @@ int D2BigPairStrc::sub_00528760_ComputeLoginProof(D2BigLoginRecordStrc* pRecord,
 int D2BigPairStrc::BNSEND_CompareServerProof(const D2BigLoginRecordStrc* pRecord, const unsigned char* pServerProof)
 {
     unsigned char abProof[0x14];
-    pState->sub_00528480_HashThreeBlocks(pRecord->abPublic, pRecord->abProof, pRecord->abKey, abProof);
+    pState->HashThreeBlocks(pRecord->abPublic, pRecord->abProof, pRecord->abKey, abProof);
     return memcmp(abProof, pServerProof, sizeof(abProof)) == 0;
 }
 

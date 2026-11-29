@@ -872,7 +872,7 @@ void __stdcall GAME_StripColorCodes(Unicode* pString)
     D2_ASSERT(UNICODE_StrLen(pString) < 500, 0x342);
     const Unicode* pPattern = D2LANG_GetStringFromTblIndex(0xF9A);
     int nLength = UNICODE_StrLen(pPattern);
-    for (Unicode* pFound = sub_00526940_FindSubstring(pString, pPattern); pFound && pFound[nLength].wChar; pFound = sub_00526940_FindSubstring(pString, pPattern))
+    for (Unicode* pFound = UNICODE_FindSubstring(pString, pPattern); pFound && pFound[nLength].wChar; pFound = UNICODE_FindSubstring(pString, pPattern))
     {
         memmove(pFound, &pFound[nLength + 1], (UNICODE_StrLen(pFound) - nLength) * sizeof(Unicode));
     }

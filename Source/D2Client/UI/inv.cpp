@@ -2508,7 +2508,7 @@ static int INV_FormatEarName(D2UnitStrc* pItem, Unicode* pText)
         Unicode wszName[0x200];
         Unicode wszFormatted[0x200];
         Unicode::win2Unicode(wszName, ITEMS_GetEarName(pItem), 0x20);
-        sub_005272B0_FormatText(wszFormatted, wszName, pText, 0x200, STRTABLE_GetLanguage());
+        UNICODE_FormatText(wszFormatted, wszName, pText, 0x200, STRTABLE_GetLanguage());
         Unicode::strcpy(pText, wszFormatted);
         return 1;
     }
@@ -2523,7 +2523,7 @@ static int __stdcall INV_FormatEarNameTo(D2UnitStrc* pItem, Unicode* pOut, const
     {
         Unicode wszName[0x200];
         Unicode::win2Unicode(wszName, ITEMS_GetEarName(pItem), 0x20);
-        sub_005272B0_FormatText(pOut, wszName, pFormat, 0x200, STRTABLE_GetLanguage());
+        UNICODE_FormatText(pOut, wszName, pFormat, 0x200, STRTABLE_GetLanguage());
         return 1;
     }
 
@@ -7030,7 +7030,7 @@ void __fastcall INV_BuildItemName(D2UnitStrc* pItem, Unicode* pOut, int nMaxLen)
                         Unicode aText[100] = { 0 };
                         Unicode aFormat[0x200];
                         sub_005267E0(WSZ(aFormat), D2LANG_GetStringFromTblIndex(pItemsTxt->wNameStr));
-                        sub_005272B0_FormatText(WSZ(aText), WSZ(aEarName), WSZ(aFormat), 100, STRTABLE_GetLanguage());
+                        UNICODE_FormatText(WSZ(aText), WSZ(aEarName), WSZ(aFormat), 100, STRTABLE_GetLanguage());
                         sub_00526700(pOut, WSZ(aText));
                     }
                     else if (ITEMSIsA(pItem, 0x28))

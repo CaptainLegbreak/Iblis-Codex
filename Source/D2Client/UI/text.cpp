@@ -1967,7 +1967,7 @@ void __fastcall sub_0049E5C0_PrintWrappedLine(const Unicode* wszText, char nColo
         }
         if (nStart + nCount != nTotal)
         {
-            while (nCount > 0 && !sub_00526D30_IsLineBreak(&wszText[nStart], nCount + 1))
+            while (nCount > 0 && !UNICODE_IsLineBreak(&wszText[nStart], nCount + 1))
                 nCount--;
         }
         if (!nCount)
@@ -2276,7 +2276,7 @@ void __fastcall TEXT_PrintPartyText(const Unicode* wszText, char nColor)
 
         if (nStart + nCount != nTotal)
         {
-            while (nCount > 0 && !sub_00526D30_IsLineBreak(&wszText[nStart], nCount + 1))
+            while (nCount > 0 && !UNICODE_IsLineBreak(&wszText[nStart], nCount + 1))
                 nCount--;
         }
 

@@ -255,7 +255,7 @@ found:
 }
 
 // 0x00526940
-Unicode* __fastcall sub_00526940_FindSubstring(const Unicode* str, const Unicode* substr)
+Unicode* __fastcall UNICODE_FindSubstring(const Unicode* str, const Unicode* substr)
 {
     if (!str || !substr) return 0;
     for (;;) {
@@ -331,7 +331,7 @@ void __cdecl UNICODE_Sprintf(int nBufferSize, Unicode* pBuffer, const Unicode* p
     do
     {
         wSpec.wChar = 0;
-        const Unicode* pNext = sub_00526940_FindSubstring(pFormat, szPercent);
+        const Unicode* pNext = UNICODE_FindSubstring(pFormat, szPercent);
         if (pNext)
         {
             pFound = pNext;
@@ -441,7 +441,7 @@ int Unicode::isLeftToRight() const
 }
 
 // 0x00526D30
-int __fastcall sub_00526D30_IsLineBreak(const Unicode* pText, unsigned int nIndex)
+int __fastcall UNICODE_IsLineBreak(const Unicode* pText, unsigned int nIndex)
 {
     if (!nIndex)
     {

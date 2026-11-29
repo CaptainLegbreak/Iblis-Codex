@@ -4089,7 +4089,7 @@ int __cdecl MAINMENUS_ShowTerms()
             if (D2Win_10121_GetTextWidth((const Unicode*)wszLine) > 540)
             {
                 int nLength = UNICODE_StrLen((const Unicode*)wszLine);
-                while (nLength > 1 && !sub_00526D30_IsLineBreak(pChars + nStart, nLength)) --nLength;
+                while (nLength > 1 && !UNICODE_IsLineBreak(pChars + nStart, nLength)) --nLength;
                 i = nStart + nLength;
                 wszLine[nLength] = 0;
                 if (nLength && wszLine[nLength - 1] == ' ') wszLine[nLength - 1] = 0;

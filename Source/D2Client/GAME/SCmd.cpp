@@ -799,11 +799,11 @@ Unicode* __fastcall SCMD_StripColorCodes(Unicode* pString)
 
     const Unicode* pPattern = D2LANG_GetStringFromTblIndex(0xF9A);
     const int nLength = UNICODE_StrLen(pPattern);
-    Unicode* pFound = sub_00526940_FindSubstring(pString, pPattern);
+    Unicode* pFound = UNICODE_FindSubstring(pString, pPattern);
     while (pFound && pFound[nLength].wChar)
     {
         memmove(pFound, &pFound[nLength + 1], sizeof(Unicode) * (UNICODE_StrLen(pFound) - nLength));
-        pFound = sub_00526940_FindSubstring(pString, pPattern);
+        pFound = UNICODE_FindSubstring(pString, pPattern);
     }
 
     return pString;

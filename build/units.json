@@ -37668,7 +37668,7 @@
     {
      "va": "0x005262A0",
      "length": 79,
-     "name": "?sub_005262A0_Utf8CountChars@@YIHPBDH@Z"
+     "name": "?UNICODE_Utf8CountChars@@YIHPBDH@Z"
     },
     {
      "va": "0x00526320",
@@ -37781,7 +37781,7 @@
     {
      "va": "0x00528760",
      "length": 290,
-     "name": "sub_00528760_ComputeLoginProof"
+     "name": "ComputeLoginProof"
     },
     {
      "va": "0x00528890",
@@ -37807,32 +37807,32 @@
     {
      "va": "0x00527DD0",
      "length": 153,
-     "name": "?sub_00527DD0_InitRandom@D2BigPowModStrc@@QAEXI@Z"
+     "name": "?SeedRandom@D2BigPowModStrc@@QAEXI@Z"
     },
     {
      "va": "0x00527E70",
      "length": 206,
-     "name": "?sub_00527E70_RandomBytes@D2BigPairStrc@@QAEXPAEI@Z"
+     "name": "?RandomBytes@D2BigPairStrc@@QAEXPAEI@Z"
     },
     {
      "va": "0x00527F40",
      "length": 195,
-     "name": "?sub_00527F40_ComputePrivateKey@D2BigPowModStrc@@QAEXPBEPBD1PAPAX@Z"
+     "name": "?ComputePrivateKey@D2BigPowModStrc@@QAEXPBEPBD1PAPAX@Z"
     },
     {
      "va": "0x00528010",
      "length": 30,
-     "name": "sub_00528010_PowMod"
+     "name": "PowMod"
     },
     {
      "va": "0x00528030",
      "length": 130,
-     "name": "sub_00528030_HashToUInt"
+     "name": "HashToUInt"
     },
     {
      "va": "0x005280C0",
      "length": 267,
-     "name": "sub_005280C0_ComputeSessionKey"
+     "name": "ComputeSessionKey"
     },
     {
      "va": "0x005281D0",
@@ -37842,12 +37842,12 @@
     {
      "va": "0x005282A0",
      "length": 465,
-     "name": "?sub_005282A0_ComputeProof@D2BigPowModStrc@@QAEXPBDPBE111PAE@Z"
+     "name": "?ComputeProof@D2BigPowModStrc@@QAEXPBDPBE111PAE@Z"
     },
     {
      "va": "0x00528480",
      "length": 108,
-     "name": "sub_00528480_HashThreeBlocks"
+     "name": "HashThreeBlocks"
     },
     {
      "va": "0x005284F0",
@@ -37872,17 +37872,17 @@
     {
      "va": "0x005285A0",
      "length": 124,
-     "name": "?sub_005285A0_Init@D2BigPairStrc@@QAEHHPBEH0@Z"
+     "name": "?SetModulus@D2BigPairStrc@@QAEHHPBEH0@Z"
     },
     {
      "va": "0x00528620",
      "length": 11,
-     "name": "?sub_00528620_InitRandom@D2BigPairStrc@@QAEXI@Z"
+     "name": "?SeedPairRandom@D2BigPairStrc@@QAEXI@Z"
     },
     {
      "va": "0x00528630",
      "length": 48,
-     "name": "?sub_00528630_Release@D2BigPairStrc@@QAEXXZ"
+     "name": "?ReleaseState@D2BigPairStrc@@QAEXXZ"
     },
     {
      "va": "0x00528660",
@@ -37892,7 +37892,7 @@
     {
      "va": "0x005286D0",
      "length": 134,
-     "name": "?sub_005286D0_InitLogin@D2BigPairStrc@@QAEXPAUD2BigLoginRecordStrc@@PBD1@Z"
+     "name": "?InitLogin@D2BigPairStrc@@QAEXPAUD2BigLoginRecordStrc@@PBD1@Z"
     },
     {
      "va": "0x00528970",
