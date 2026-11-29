@@ -533,7 +533,7 @@ static inline int ProgressBarValue(int nPercent)
     return nPercent * IMAGE_GetFrameCount(gpProgressBar) / 100;
 }
 
-static __forceinline int FilterNoSeparator(D2WinControlStrc* pControl)
+static inline int FilterNoSeparator(D2WinControlStrc* pControl)
 {
     char szText[0x20];
     const Unicode* pText = D2Win_10077_EDITBOX_GetText(pControl);
