@@ -61,7 +61,6 @@ struct D2SpriteCacheLockStrc;
 
 
 
-struct D2SpriteLoadRequestStrc;
 
 struct D2FogSystemInfoStrc;
 
@@ -109,17 +108,6 @@ extern "C" void* __cdecl memset(void* pDst, int nValue, size_t nSize); // 0x0068
 
 extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize); // 0x006829C0
 
-
-struct D2SpriteLoadRequestStrc
-{
-    int unk0x00;
-    D2CmpSpriteFileStrc* pFile;
-    D2CmpDC6HeaderStrc* pEntry;
-    int nArg0C;
-    int nArg10;
-    int nResult;
-    int nSize;
-};
 
 int __fastcall CodecDecodeDccData(unsigned char* pData, D2PoolSystemStrc* pMemPool, int nSize, unsigned int dwFile, D2CmpDC6HeaderStrc* pTable, int nFirstDir, int nDirs, int* pnOutSize, const char* szFile); // 0x0060BFF0
 
@@ -229,7 +217,7 @@ D2SpriteCacheNodeStrc* __fastcall D2CMPSpriteCacheAlloc(D2SpriteCacheStrc* pCach
 
 AsyncData* __fastcall FOG_AsyncDataLoadFileEx(D2PoolSystemStrc* pMemPool, const char* szFileName, int bAllowAsync, long nFileOffset, int nFileSize, void* pBuffer, D2CmpLoadDescStrc* pAsyncOpDesc, int nPriority, const char* szFile, int nLine); // 0x0040A620
 
-int __stdcall D2CMPSpriteAsyncLoadCallback(unsigned char* hArg, int nArg, D2SpriteLoadRequestStrc* pRequest);    // 0x005FF6E0
+int __stdcall D2CMPSpriteAsyncLoadCallback(unsigned char* hArg, int nArg, D2CmpLoadDescStrc* pRequest);    // 0x005FF6E0
 
 int __stdcall CelGameDirToFileDir(int nDirection, unsigned int nDirections);                   // 0x00600C90
 
@@ -1312,19 +1300,19 @@ static int __stdcall D2CMPSpriteLoadDc6CacheEntry(D2CmpSpriteFileStrc* pFile, in
 }
 
 // 0x005FF6E0
-int __stdcall D2CMPSpriteAsyncLoadCallback(unsigned char* hArg, int nArg, D2SpriteLoadRequestStrc* pRequest)
+int __stdcall D2CMPSpriteAsyncLoadCallback(unsigned char* hArg, int nArg, D2CmpLoadDescStrc* pRequest)
 {
     D2CmpSpriteFileStrc* pFile = pRequest->pFile;
     D2CmpDC6HeaderStrc* pEntry = pRequest->pEntry;
     D2SpriteCacheNodeStrc* pNode = pEntry->pHolder;
     pNode->dwFlags |= 2;
-    pRequest->nResult = CodecDecodeDccData(hArg, gCmpTileCache.pMemPool, nArg, (unsigned int)pFile, pEntry, pRequest->nArg0C, pRequest->nArg10, &pRequest->nSize, pFile->szName);
+    pRequest->nResult = CodecDecodeDccData(hArg, gCmpTileCache.pMemPool, nArg, (unsigned int)pFile, pEntry, pRequest->nFirstFrame, pRequest->nFrames, &pRequest->nSize, pFile->szName);
     pNode->dwFlags &= ~2;
     pEntry->nFlags &= ~4;
     D2CMPSpriteCacheResize(&gCmpTileCache, pNode, pRequest->nSize, 0);
     if (!pRequest->nResult)
     {
-        *(unsigned char*)&pFile->dwFlags |= 1;
+        pFile->nFlags |= 1;
     }
     return 1;
 }
@@ -1410,7 +1398,7 @@ static int __stdcall D2CMPSpriteReadFrames(D2GfxDataStrc* pContext, int nDirecti
         memset(&tDesc, 0, sizeof(tDesc));
         tDesc.pfnCallback = (void*)D2CMPSpriteAsyncLoadCallback;
         tDesc.pFile = pFile;
-        tDesc.pFlags = &pEntry->tHeader.nFlags;
+        tDesc.pEntry = &pEntry->tHeader;
         tDesc.nFirstFrame = nDirection * nFrames;
         tDesc.nFrames = nFrames;
         pEntry->tHeader.nFlags |= 4;
@@ -1471,7 +1459,7 @@ static int __stdcall D2CMPSpriteReadFramesAsync(D2CmpSpriteFileStrc* pFile, int 
         memset(&tDesc, 0, sizeof(tDesc));
         tDesc.pfnCallback = (void*)D2CMPSpriteAsyncLoadCallback;
         tDesc.pFile = pFile;
-        tDesc.pFlags = &pEntry->tHeader.nFlags;
+        tDesc.pEntry = &pEntry->tHeader;
         tDesc.nFirstFrame = nDirection * nFrames;
         tDesc.nFrames = nFrames;
         pEntry->tHeader.nFlags |= 4;
@@ -1603,7 +1591,7 @@ static D2CmpSpriteFileStrc* __stdcall D2CMPSpriteLoadFile(D2GfxDataStrc* context
         if (context->dwFlags & 1)
         {
             if (!CodecLoadTileHeader(path, file))
-                *(unsigned char*)&file->dwFlags |= 1;
+                file->nFlags |= 1;
         }
         else
         {
@@ -1633,7 +1621,7 @@ static D2CmpSpriteFileStrc* __stdcall D2CMPSpriteLoadFile(D2GfxDataStrc* context
                 file->aOffsets[file->nDirections] = fileSize;
             }
             else
-                *(unsigned char*)&file->dwFlags |= 1;
+                file->nFlags |= 1;
         }
     }
     SPRITE_ASSERT(file, 0x45C);

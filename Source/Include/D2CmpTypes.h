@@ -94,10 +94,11 @@ struct D2CmpLoadDescStrc
 {
     void* pfnCallback; // 0x00
     D2CmpSpriteFileStrc* pFile; // 0x04
-    unsigned char* pFlags; // 0x08
+    D2CmpDC6HeaderStrc* pEntry; // 0x08
     int nFirstFrame; // 0x0C
     int nFrames; // 0x10
-    int unused0x14[2]; // 0x14
+    int nResult; // 0x14
+    int nSize; // 0x18
 };
 
 struct D2CmpTileStrc
