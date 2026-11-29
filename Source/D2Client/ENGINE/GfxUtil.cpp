@@ -924,7 +924,8 @@ void D2DrawBoundsStrc::ExtendBounds(D2DrawBoundsArgStrc* pArg, int nX, int nY)
 // 0x004E0700
 void* WardenModule::GetEntry(int nOrdinal)
 {
-    WardenHeaderStrc* pHeader = (WardenHeaderStrc*)this->pImage;
+    unsigned char* pBase = (unsigned char*)this->pImage;
+    WardenHeaderStrc* pHeader = (WardenHeaderStrc*)pBase;
     if (!pHeader)
     {
         return 0;
@@ -936,8 +937,8 @@ void* WardenModule::GetEntry(int nOrdinal)
         return 0;
     }
 
-    const unsigned int* pExports = (const unsigned int*)((unsigned char*)pHeader + pHeader->dwExportOffset);
-    return (unsigned char*)pHeader + pExports[nIndex];
+    const unsigned int* pExports = (const unsigned int*)(pBase + pHeader->dwExportOffset);
+    return pBase + pExports[nIndex];
 }
 
 struct D2CoordStrc;
