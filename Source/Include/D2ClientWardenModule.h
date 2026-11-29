@@ -1,9 +1,40 @@
 #pragma once
 // Client: a loaded Warden module (its image, size and import count, the object its entry point 1 creates) and that
-// object's interface. WardenModule's allocator carries WardenClient.cpp's file name and lines.
+// object's interface; the module image's header, section and import records. WardenModule's allocator carries WardenClient.cpp's file name and lines.
 
 #include "D2Check.h"
 #include "StormApi2.h"
+
+struct WardenSectionStrc
+{
+    unsigned int dwRva;
+    unsigned int dwSize;
+    unsigned int dwProtect;
+};
+
+struct WardenHeaderStrc
+{
+    unsigned int dwImageSize;
+    unsigned int unk0x04;
+    unsigned int dwRelocOffset;
+    unsigned int nRelocCount;
+    unsigned int unk0x10[3];
+    unsigned int dwImportOffset;
+    unsigned int nImportCount;
+    unsigned int nSections;
+};
+
+struct WardenRawModuleStrc
+{
+    WardenHeaderStrc tHeader;
+    WardenSectionStrc aSections[1];
+};
+
+struct WardenImportStrc
+{
+    unsigned int dwNameOffset;
+    unsigned int dwThunkOffset;
+};
 
 struct D2ClientSlotObjStrc
 {

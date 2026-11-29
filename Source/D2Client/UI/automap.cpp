@@ -3554,7 +3554,6 @@ void __cdecl AUTOMAP_ReloadAutomapCels()
     }
 }
 
-// build: symbol ??1WardenModule@@QAE@XZ 0x004E06A0
 // 0x0045A4C0
 void __cdecl AUTOMAP_InitAutomap()
 {
