@@ -102,7 +102,7 @@ extern int gnSongMin; // 0x007BC9B0
 
 extern int gnSongMax; // 0x007BC9B4
 
-extern int gdwGlobal_007BC99C; // 0x007BC99C
+extern int gpSongTable; // 0x007BC99C
 
 extern int gdwGlobal_007BF024; // 0x007BF024
 

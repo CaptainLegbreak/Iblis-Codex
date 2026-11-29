@@ -45,7 +45,7 @@ extern "C" unsigned int __cdecl sub_0044DA90_GetTick();                         
 
 D2GfxLightStrc* __fastcall DLIGHTMAP_MakeLightEntry(D2UnitStrc* pUnit, int nArg1, int nArg2, int nArg3, int nArg4, int nArg5, int nArg6); // 0x00474160
 
-void __fastcall sub_00474290(D2GfxLightStrc* pLight, int nRadius);                           // 0x00474290
+void __fastcall DLIGHTMAP_SetLightSize(D2GfxLightStrc* pLight, int nRadius);                           // 0x00474290
 
 
 int __fastcall SOUNDINST_PlaySound(int nSoundId, D2UnitStrc* pUnit, int nDelay, int nArg3, int nArg4); // 0x004B9A00
@@ -943,7 +943,7 @@ void __stdcall D2COMMON_10160_PathUpdateDirection(D2DynamicPathStrc* pDynamicPat
 
 void __stdcall MISSILE_SetTotalFrames(D2UnitStrc* pMissile, int nTotalFrames); // 0x0064A2B0
 
-extern "C" int __stdcall sub_0064A300(Unit0064A300* pUnit); // 0x0064A300
+extern "C" int __stdcall MISSILE_GetTotalFrames(Unit0064A300* pUnit); // 0x0064A300
 
 void __stdcall MISSILE_SetCurrentFrame(D2UnitStrc* pMissile, int nCurrentFrame); // 0x0064A330
 
@@ -986,7 +986,7 @@ int __fastcall SKILLSMON_CreateTimedMissileLine(D2UnitStrc* pUnit, int nSkillId,
         if (pMissile)
         {
             D2COMMON_10160_PathUpdateDirection(pMissile->pDynamicPath, UNITS_GetDirection(pUnit));
-            const int nFrames = sub_0064A300((Unit0064A300*)pMissile);
+            const int nFrames = MISSILE_GetTotalFrames((Unit0064A300*)pMissile);
             MISSILE_SetTotalFrames(pMissile, nFrames + nCount * nFrameStep);
             MISSILE_SetCurrentFrame(pMissile, nFrames + nCount * nFrameStep);
             MISSILE_SetActivateFrame(pMissile, nFrames - nCount * nFrameStep);
@@ -1006,7 +1006,7 @@ int __fastcall SKILLSMON_CreateTimedMissileLine(D2UnitStrc* pUnit, int nSkillId,
         if (nSpeed > 0)
             UNITS_SetAnimationSpeed(pMissile, nSpeed);
 
-        const int nFrames = sub_0064A300((Unit0064A300*)pMissile);
+        const int nFrames = MISSILE_GetTotalFrames((Unit0064A300*)pMissile);
         MISSILE_SetTotalFrames(pMissile, nFrames + nCount * nFrameStep);
         MISSILE_SetCurrentFrame(pMissile, nFrames + nCount * nFrameStep);
         MISSILE_SetActivateFrame(pMissile, nFrames - nCount * nFrameStep);
@@ -1428,7 +1428,7 @@ int __fastcall SKILLSMON_LightAtTarget(D2UnitStrc* pUnit, int nSkillId, int nSki
     D2GfxLightStrc* pLight = DLIGHTMAP_MakeLightEntry(pMissile, 1, 1, 0xFF, 0xFF, 0, 0);
     if (pLight)
     {
-        sub_00474290(pLight, nRadius);
+        DLIGHTMAP_SetLightSize(pLight, nRadius);
         pMissile->pLight = pLight;
     }
 

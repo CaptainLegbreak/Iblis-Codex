@@ -30,7 +30,7 @@ struct D2UnitStrc;
 
 
 int __fastcall SOUNDINST_PlaySound(int nSoundId, D2UnitStrc* pUnit, int nDelay, int nArg3, int nArg4); // 0x004B9A00
-D2UnitStrc* __fastcall sub_004C5EB0_FindDestination(D2UnitStrc* pUnit, int nX, int nY, int nRange, int nArg5, int nUnitId, int nArg7); // 0x004C5EB0
+D2UnitStrc* __fastcall SKILLS_ScanFindUnit(D2UnitStrc* pUnit, int nX, int nY, int nRange, int nArg5, int nUnitId, int nArg7); // 0x004C5EB0
 
 static inline D2SkillsTxt* SKILLS_GetSkillsTxtRecord(int nSkillId)
 {
@@ -89,7 +89,7 @@ int __fastcall SKILLSAMA_CltDoRepeatAttack(D2UnitStrc* pUnit, int nSkillId, int 
     const int nRange = SKILLS_GetExtendedMeleeRange(pUnit);
     if (!pTarget || !UNITS_IsInMeleeRange(pUnit, pTarget, 0))
     {
-        pTarget = sub_004C5EB0_FindDestination(pUnit, 0, 0, nRange, 0x20003, nTargetId, 0);
+        pTarget = SKILLS_ScanFindUnit(pUnit, 0, 0, nRange, 0x20003, nTargetId, 0);
         if (!pTarget)
         {
             return 0;
@@ -100,7 +100,7 @@ int __fastcall SKILLSAMA_CltDoRepeatAttack(D2UnitStrc* pUnit, int nSkillId, int 
     SKILLS_SetParam1(pSkill, nCount);
     if (nCount > 0)
     {
-        pTarget = sub_004C5EB0_FindDestination(pUnit, 0, 0, nRange, 0x20003, !pTarget ? -1 : pTarget->dwUnitId, 0);
+        pTarget = SKILLS_ScanFindUnit(pUnit, 0, 0, nRange, 0x20003, !pTarget ? -1 : pTarget->dwUnitId, 0);
         if (!pTarget)
         {
             return 0;
@@ -139,7 +139,7 @@ int __fastcall SKILLDESC_CreateMissileAtTarget(D2UnitStrc* pUnit, int nSkillId, 
     }
 
     const int nRange = SKILLS_EvaluateSkillFormula(pUnit, pSkillsTxtRecord->dwCalc[0], nSkillId, nSkillLevel);
-    D2UnitStrc* pDestination = sub_004C5EB0_FindDestination(pUnit, CLIENTS_GetUnitX(pTarget), CLIENTS_GetUnitY(pTarget), nRange, 3, !pTarget ? -1 : pTarget->dwUnitId, 0);
+    D2UnitStrc* pDestination = SKILLS_ScanFindUnit(pUnit, CLIENTS_GetUnitX(pTarget), CLIENTS_GetUnitY(pTarget), nRange, 3, !pTarget ? -1 : pTarget->dwUnitId, 0);
     if (!pDestination)
     {
         return 0;
