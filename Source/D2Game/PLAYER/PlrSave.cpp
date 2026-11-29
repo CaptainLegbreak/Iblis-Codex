@@ -283,7 +283,7 @@ D2SaveHeaderStrc* __fastcall CLIENTS_GetSaveHeader(D2ClientStrc* pClient); // 0x
 
 void __fastcall D2GAME_SetSaveLoadComplete(D2ClientStrc* pClient); // 0x00538F80
 
-extern "C" void __fastcall CLIENTS_GetCharSaveTransactionToken(D2ClientStrc* pClient, unsigned int* pOut); // 0x00539300
+void __fastcall CLIENTS_GetCharSaveTransactionToken(D2ClientStrc* pClient, int* pToken); // 0x00539300
 extern "C" void __fastcall CLIENTS_GetClientInfo(D2ClientStrc* pClient, unsigned int* pOut); // 0x00539310
 extern "C" const char gszSaveFormat_006D4230[]; // 0x006D4230
 
@@ -1430,7 +1430,7 @@ int __fastcall D2GAME_SAVE_WriteFile(D2GameStrc* pGame, D2UnitStrc* pPlayer, con
     D2ClientStrc* pClient = UnitGetClient(pPlayer, ".\\PLAYER\\PlrSave.cpp", 2919);
     char szAccountName[50];
     CLIENTS_CopyAccountNameToBuffer(pClient, szAccountName);
-    unsigned int nToken;
+    int nToken;
     CLIENTS_GetCharSaveTransactionToken(pClient, &nToken);
     unsigned int nClientInfo;
     CLIENTS_GetClientInfo(pClient, &nClientInfo);
