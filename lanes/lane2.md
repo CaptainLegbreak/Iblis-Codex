@@ -53,7 +53,7 @@ Lane 2, one day: placeholder function names in D2Client (`sub_<VA>_<Verb>`). Eac
 
 ### Claimed
 
-- Sun Nov 29 10:51 PST 2026: `lane2/join-skilldesc-4f30a0`: D2Client/UI/SkillDesc_004F30A0.cpp (deleted) and an inserted block in UI/SkillDesc.cpp ahead of 0x004F30A0. **Lane 11:** your diffid-d2client-6 also edits SkillDesc.cpp; mine only inserts a block and the three functions, so the overlap should be mechanical (the coordinator resolves those now). `lane2/forceinline-rolls`: D2Game/Unknown_005EFB80.cpp.
+- Sun Nov 29 12:09 PST 2026: `lane2/local-copies-d2client-2`: the copy bodies and their call sites only, in D2Client SKILLS/Skills.cpp, UNIT/Monster.cpp, UI/SkillDesc.cpp, GAME/Game.cpp, UI/QuestLog.cpp, UI/inv.cpp. **Lane 11:** your live diffid/placeholder branches touch some of these files; six of the copies I delete carry placeholder names (sub_004E7E70_AddValueTwoTexts, sub_004E7C30_AddValueTextAfter, sub_004E80F0_AddRangeText, sub_004E7430_FormatDecimal, sub_004E73E0_FormatValue, sub_004E6F60_GetElemDamageText, sub_004C5BD0_IsPointNearRoom, sub_0044CCA0, sub_004A2390_ResetQuestSelection, sub_00486BD0_GetItemCell): if you rename them, the deletion wins. `lane2/join-skilldesc-4f30a0`: UI/SkillDesc_004F30A0.cpp and the block it adds to SkillDesc.cpp.
 
 ### Closing note (kept current; Sat Nov 28 22:52 PST 2026)
 
@@ -67,6 +67,7 @@ Lane 2, one day: placeholder function names in D2Client (`sub_<VA>_<Verb>`). Eac
 
 ### Status
 
+- Sun Nov 29 12:09 PST 2026: D2Client local_copy: of the 83 items, 11 are second bodies of a function under another name in the same file (or the same module); all 11 go with the unit equal (local-copies-d2client-2, full build running). The cross-file same-name copies (ITEM_GetTargetPosition in automap.cpp and Skills.cpp, DATATBLS_GetMonStatsTxtRecord in Player.cpp, GFX_GetCompInventory, MONSTERUNIQUE_TestMonModeFlag, the inv_0048DD90 helpers, ...) are the expanded-helper kind: replaced by the real function the callers stop expanding it, so they stay until a shared inline helper exists for each; the Unicode constructor and vector-constructor copies (??_F/??_H, 30 of the 83) are compiler-generated and stay.
 - Sun Nov 29 11:55 PST 2026: **Taking D2Client local_copy** (backlog 331 refs, no lane on it; lane 5 did D2Game's and D2Common's): copies of a function kept under another name in the same or another file; each copy replaced by calls to the real one and deleted where the unit stays equal. One folder or file group per branch, files claimed as I build them; lane 11's diffid claims are respected (where a file is in a live lane 11 branch I keep the edit to the copy's lines).
 - Sun Nov 29 11:54 PST 2026: operand-order flip narrowed to one name's count (gaLayouts, 39-42 mod 64, after gaWaypointEntries) in the piece file, but that does not carry over to the joined text.cpp; written up, left. Ready: join-skilldesc-4f30a0.
 - Sun Nov 29 11:33 PST 2026: ItemTbls_00634DC0.cpp: with the old wip on #548 no pad count before 0x00634DC0 (0-63) gives it, so not a plain count shift; left. Spent the hour on the operand-order flip that keeps five pieces apart, measured in text_0049C9C0.cpp: findings under What I learned (it follows the counts of the names declared from gaLayouts on, periodic in 64). Not solved yet. Ready: forceinline-rolls, join-skilldesc-4f30a0.
