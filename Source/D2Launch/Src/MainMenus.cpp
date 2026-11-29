@@ -719,7 +719,6 @@ extern "C" const char gszMainMenusFile[]; // 0x006D41C0
 
 void __fastcall CHARSEL_SwapUnicodeBytes(Unicode* pText, int nLength); // 0x0042E5D0
 
-Unicode* __fastcall sub_00526F20_ToUnicode(Unicode* pDst, const char* szSrc, int nMaxLength); // 0x00526F20
 
 extern "C" int __cdecl isalpha(int c); // 0x00686DA5
 
@@ -2590,7 +2589,7 @@ Unicode* __stdcall MAINMENUS_LoadCreditsText(int* pnLength)
     {
         *pnLength = nSize;
         pText = (Unicode*)FOG_Alloc(sizeof(Unicode) * nSize + 1, gszMainMenusFile, 0x13C8, 0);
-        sub_00526F20_ToUnicode(pText, pBuffer, nSize);
+        Unicode::win2Unicode(pText, pBuffer, nSize);
     }
 
     FOG_Free(pBuffer, gszMainMenusFile, 0x13CC, 0);
@@ -2686,7 +2685,7 @@ int __fastcall MAINMENUS_ShowCredits(int nUnused)
             D2Win_10045(gpCreditsLeftList, &gszEmptyAssertText);
             D2Win_10045(gpCreditsRightList, &gszEmptyAssertText);
             ++pCursor;
-            if (sub_005267E0(wszLine, pCursor))
+            if (Unicode::strcpy(wszLine, pCursor))
                 sub_004FC9B0_SetText(gpCreditsList, wszLine, 1, 0, 0);
             else
                 nRemain = 0;
@@ -2704,9 +2703,9 @@ int __fastcall MAINMENUS_ShowCredits(int nUnused)
                 Unicode wszRight[256];
                 wszLeft[0].wChar = 0;
                 wszRight[0].wChar = 0;
-                if (pCursor->wChar < 0x80 && isalpha((char)pCursor->wChar) && sub_005267E0(wszLine, pCursor))
+                if (pCursor->wChar < 0x80 && isalpha((char)pCursor->wChar) && Unicode::strcpy(wszLine, pCursor))
                 {
-                    sub_005267E0(wszLeft, wszLine);
+                    Unicode::strcpy(wszLeft, wszLine);
                     int nSkip = UNICODE_StrLen(wszLine) + 2;
                     nRemain -= nSkip;
                     pCursor += nSkip;
@@ -2718,9 +2717,9 @@ int __fastcall MAINMENUS_ShowCredits(int nUnused)
 
                 if (nRemain && pCursor->wChar != 0x2A)
                 {
-                    if (sub_005267E0(wszLine, pCursor))
+                    if (Unicode::strcpy(wszLine, pCursor))
                     {
-                        sub_005267E0(wszRight, wszLine);
+                        Unicode::strcpy(wszRight, wszLine);
                         int nSkip = UNICODE_StrLen(wszLine) + 2;
                         nRemain -= nSkip;
                         pCursor += nSkip;
@@ -3103,7 +3102,7 @@ void __cdecl MAINMENUS_ShowCurrentGateway()
     Unicode wszFormat[0x100];
     for (int i = 0; i < 0x100; ++i)
         wszFormat[i].wChar = 0;
-    sub_005267E0(wszFormat, D2LANG_GetStringFromTblIndex(0x2B29));
+    Unicode::strcpy(wszFormat, D2LANG_GetStringFromTblIndex(0x2B29));
 
     Unicode wszOut[0x100];
     for (int i = 0; i < 0x100; ++i)
@@ -4077,7 +4076,7 @@ int __cdecl MAINMENUS_ShowTerms()
         else
         {
             pChars = (Unicode*)FOG_Alloc(2*nSize+1, gszMainMenusFile, 0xC6B, 0);
-            sub_00526F20_ToUnicode(pChars, (const char*)pBuffer, nSize);
+            Unicode::win2Unicode(pChars, (const char*)pBuffer, nSize);
             FOG_Free(pBuffer, gszMainMenusFile, 0xC6D, 0);
             pBuffer = pChars;
             nCount = nSize;
@@ -4818,7 +4817,7 @@ int __fastcall MAINMENUS_JoinGame(const char* szGameName, unsigned short wFlags,
             {
                 Unicode wszText[256];
                 Unicode wszName[256];
-                sub_00526F20_ToUnicode(wszName, gpLaunchRecord->szJoinGameName, 256);
+                Unicode::win2Unicode(wszName, gpLaunchRecord->szJoinGameName, 256);
                 D2MCPClientCloseMCP();
                 sub_005269D0_FormatText(256, wszText, D2LANG_GetStringFromTblIndex(0x2B89), wszName);
                 MAINMENUS_DestroyControls();
@@ -5485,9 +5484,9 @@ void __cdecl MAINMENUS_CreateRealmCharacter()
                     LOGMANAGER_WriteLogLine("Error from MCP trying to create '%s' (err=%d)", gpLaunchRecord->szCharName, GAME_GetConnectError());
                     D2MCPClientCloseMCP();
                     Unicode wszText[255];
-                    sub_005267E0(wszText, D2LANG_GetStringFromTblIndex(0x145E));
+                    Unicode::strcpy(wszText, D2LANG_GetStringFromTblIndex(0x145E));
                     Unicode wszTail[255];
-                    sub_005267E0(wszTail, D2LANG_GetStringFromTblIndex(0x145F));
+                    Unicode::strcpy(wszTail, D2LANG_GetStringFromTblIndex(0x145F));
                     char szName[80];
                     sprintf(szName, "%s", gpLaunchRecord->szCharName);
                     sub_00526320_ToUnicode(wszName, szName, 100);
@@ -5500,7 +5499,7 @@ void __cdecl MAINMENUS_CreateRealmCharacter()
                 D2MCPClientCloseMCP();
                 Unicode wszText[256];
                 Unicode wszName[256];
-                sub_00526F20_ToUnicode(wszName, gpLaunchRecord->szCharName, 256);
+                Unicode::win2Unicode(wszName, gpLaunchRecord->szCharName, 256);
                 sub_005269D0_FormatText(256, wszText, D2LANG_GetStringFromTblIndex(0x2B33), wszName);
                 MAINMENUS_ShowText(wszText, MAINMENUS_CreateCharCreateScreen);
                 return;

@@ -125,7 +125,6 @@ extern "C" unsigned int __cdecl strlen(const char* szString);
 
 int __fastcall D2Win_10122(const Unicode* wszText, int nTextLength); // 0x005017D0
 
-void __fastcall sub_00526F20_ToUnicode(Unicode* pDst, const char* szSrc, int nMaxLength); // 0x00526F20
 
 
 extern "C" const char gszExcelDirectory[]; // 0x006D8ED4
@@ -195,7 +194,6 @@ extern const char gszGuildPrefix[]; // 0x006DCE68
 
 extern const char gszGuildSuffix[]; // 0x006DCE64
 
-Unicode* __fastcall sub_005267E0(Unicode*,const Unicode*); // 0x005267E0
 
 
 int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
@@ -1027,7 +1025,7 @@ int __stdcall D2COMP_TruncateTextToWidth(Unicode* wszText, int nMaxWidth)
         strcat(szText, "...");
     }
 
-    sub_00526F20_ToUnicode(wszText, szText, 299);
+    Unicode::win2Unicode(wszText, szText, 299);
     return nCount;
 }
 
@@ -1056,7 +1054,7 @@ void __stdcall D2COMP_AddHoverTextLine(const Unicode* wszText, D2HoverLineStrc* 
     D2HoverLineStrc* pLine = &pLines[*pCount];
     D2_ASSERT(*pCount < 7, 0x738);
 
-    sub_005267E0(pLine->wszText, wszText);
+    Unicode::strcpy(pLine->wszText, wszText);
     D2Win_10131_GetTextDimensions(pLine->wszText, &pLine->nWidth, &pLine->nHeight);
     *pMaxWidth = *pMaxWidth > pLine->nWidth + 6 ? *pMaxWidth : pLine->nWidth + 6;
     *pTotalHeight += pLine->nHeight;
@@ -1170,10 +1168,10 @@ void __stdcall D2Win_10142_CompUnitDestroy(D2CompositeUnitStrc* pCompositeUnit, 
 void __stdcall D2Win_10154(D2CompositeUnitStrc* hCompositeUnit, const Unicode* pAccountName, const Unicode* pCharName, const Unicode* pGuildTag, const Unicode* pRealmName, int nCharLevel, int dwProductCode)
 {
     D2_ASSERT(hCompositeUnit, 0x8A8);
-    sub_005267E0((Unicode*)hCompositeUnit->wszAccountName, pAccountName);
-    sub_005267E0((Unicode*)hCompositeUnit->wszCharName, pCharName);
-    sub_005267E0((Unicode*)hCompositeUnit->wszGuildTag, pGuildTag);
-    sub_005267E0((Unicode*)hCompositeUnit->wszRealmName, pRealmName);
+    Unicode::strcpy((Unicode*)hCompositeUnit->wszAccountName, pAccountName);
+    Unicode::strcpy((Unicode*)hCompositeUnit->wszCharName, pCharName);
+    Unicode::strcpy((Unicode*)hCompositeUnit->wszGuildTag, pGuildTag);
+    Unicode::strcpy((Unicode*)hCompositeUnit->wszRealmName, pRealmName);
     hCompositeUnit->nCharLevel = nCharLevel;
     hCompositeUnit->dwProductCode = dwProductCode;
 }
@@ -1916,12 +1914,12 @@ int __fastcall D2COMP_DrawCompositeLabel(D2CompositeUnitStrc* unit)
   Unicode titleText[256];
   Unicode::win2Unicode(titleText,title,255);
   memset(text,0,sizeof(text));
-  sub_005267E0(text,titleText);
+  Unicode::strcpy(text,titleText);
   Unicode::strcat(text,(Unicode*)unit->wszCharName);
  }else{
   if(unit->dwProductCode=='D2DV' || unit->dwProductCode=='D2ST' || unit->dwProductCode=='D2XP')
-   sub_005267E0(text,(Unicode*)unit->wszCharName);
-  else sub_005267E0(text,(Unicode*)unit->wszAccountName);
+   Unicode::strcpy(text,(Unicode*)unit->wszCharName);
+  else Unicode::strcpy(text,(Unicode*)unit->wszAccountName);
  }
  Unicode decoration[256];
  if(UNICODE_StrLen((Unicode*)unit->wszGuildTag)){

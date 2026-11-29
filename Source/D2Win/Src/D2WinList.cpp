@@ -115,7 +115,6 @@ int __stdcall LIST_HandleCharInput(SMSGHANDLER_PARAMS* pMsg); // 0x005073B0
 int __stdcall LIST_HandleVirtualKeyInput(SMSGHANDLER_PARAMS* pMsg); // 0x00507420
 
 
-Unicode* __fastcall sub_005267E0(Unicode* pDst, const Unicode* pSrc); // 0x005267E0
 
 int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
 
@@ -124,7 +123,6 @@ extern int ganListFontHeight[]; // 0x006DD024
 int __stdcall CONTROL_RemoveFromList(D2WinControlStrc* pControl); // 0x004F9310
 
 
-void __fastcall sub_00526F20_ToUnicode(Unicode* pDst, const char* szSrc, int nMaxLength);                   // 0x00526F20
 
 extern D2CelFileStrc* sghPentagram; // 0x0087E96C
 
@@ -418,7 +416,7 @@ D2WinListStrc* __fastcall LIST_Create(int nX, int nY, int nWidth, int nHeight, D
         D2WinListDataStrc* pData = (D2WinListDataStrc*)FOG_Alloc(sizeof(D2WinListDataStrc), ".\\Src\\D2WinList.cpp", 0x56, 0);
         const Unicode* pText = D2LANG_GetStringFromTblIndex((unsigned short)pEntry->nStringId);
         D2_ASSERT(UNICODE_StrLen(pText) < 256, 0x58);
-        sub_005267E0(pData->wszText, pText);
+        Unicode::strcpy(pData->wszText, pText);
 
         int nTextWidth;
         int nTextHeight;
@@ -485,7 +483,7 @@ void __fastcall D2Win_10137(D2WinListStrc* ptListData, const Unicode* wszText, D
     D2WinListDataStrc* pNewData = (D2WinListDataStrc*)FOG_Alloc(sizeof(D2WinListDataStrc), ".\\Src\\D2WinList.cpp", 0xA5, 0);
     D2_ASSERT(UNICODE_StrLen(wszText) < 256, 0xA6);
 
-    sub_005267E0(pNewData->wszText, wszText);
+    Unicode::strcpy(pNewData->wszText, wszText);
 
     int nTextWidth;
     int nTextHeight;
@@ -546,7 +544,7 @@ void __fastcall D2Win_10138(D2WinListStrc* pList, const char* szText, D2WinMsgHa
     Unicode wszText[256];
     for (int i = 0; i < 256; i++)
         wszText[i].wChar = 0;
-    sub_00526F20_ToUnicode(wszText, szText, 256);
+    Unicode::win2Unicode(wszText, szText, 256);
     D2Win_10137(pList, wszText, pfnHandler, cHotkey, nVirtualKey, bPrepend, bSelect);
 }
 

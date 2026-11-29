@@ -258,7 +258,7 @@ Unicode* __fastcall UNISYS_CodePageToUnicode(Unicode* pDest, const char* szSrc, 
 {
     if (!gpCharMapIndex)
     {
-        return sub_00526F20_ToUnicode(pDest, szSrc, nCount);
+        return Unicode::win2Unicode(pDest, szSrc, nCount);
     }
     int i = 0;
     for (; i < nCount; ++i)

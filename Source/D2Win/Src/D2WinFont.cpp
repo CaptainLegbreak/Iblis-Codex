@@ -119,7 +119,6 @@ int gnFramedTextY;                                                              
 
 int __fastcall D2Win_10122(const Unicode* wszText, int nTextLength);                                        // 0x005017D0
 
-Unicode* __fastcall sub_005267E0(Unicode* pDst, const Unicode* pSrc);                                     // 0x005267E0
 
 typedef unsigned int size_t;
 
@@ -825,7 +824,7 @@ static void D2Win_10126_DrawTextFromCache(const Unicode* pText, int nX, int nY)
 void __fastcall D2Win_10129_DrawFramedText(const Unicode* wszText, int nX, int nY, int nTextColor, int nAlign)
 {
     if (wszText && UNICODE_StrLen(wszText) < 1024)
-        sub_005267E0(gwszFramedText, wszText);
+        Unicode::strcpy(gwszFramedText, wszText);
     else
         memset(gwszFramedText, 0, sizeof(gwszFramedText));
     gnFramedTextX = nX;
