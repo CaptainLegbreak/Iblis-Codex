@@ -2276,3 +2276,4 @@ void __cdecl sub_K04_EmitDrawModeCel(int nMode)
 }
 
 #include "gen/data/Source/D2Client/Unknown_0047CC90.inc"
+int gbSmallPanel; // 0x007BC978

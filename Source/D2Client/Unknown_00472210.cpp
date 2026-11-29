@@ -1509,3 +1509,9 @@ void __cdecl GFX_UpdateWeather()
 }
 
 #include "gen/data/Source/D2Client/Unknown_00472210.inc"
+int gnWeatherAngle; // 0x007A89C4
+int gnPhaseLevel; // 0x007A89E0
+int gnTargetAngle; // 0x007A89F8
+int gnWindAngleMin; // 0x007A89D8
+int gnWindAngleMax; // 0x007A8998
+int gnWindCountdown; // 0x007A89E4
