@@ -64,9 +64,15 @@ tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane
   disagreements whose callers' bytes depend on the narrow type.
 ### Claimed
 
-- Sun Nov 29 03:19 PST 2026: **lane15/glide-decls** (building, on #534): declaration lines in Source/D2Glide/Src/*.cpp and
-  Unknown_0050F910.cpp (Unknown_0050BD30.cpp is in lane11/dup-data-1: skipped); lines appended to D2Glide.h. Next: D2DDraw,
-  D2Gdi, D2Sound (small modules), then D2Direct3D.
+- Sun Nov 29 03:43:11 PST 2026: **lane15/glide-decls** (rebuilt on #534 as 566bb0e24, full build running): Source/D2Glide/Src's glFloorCache,
+  glPerspective, glSmack, glSprite, glSubtileCache, glTextureCache; 15 lines appended to D2Glide.h. The first version
+  (e9ab2be67, VERIFIED but never posted) also touched glCore.cpp, glVertex.cpp and Unknown_0050F910.cpp, which conflict
+  with lane1/tdis-d2glide-ext, lane9/all-on-534 and lane6/files-glblocks: those three files are left to them (their
+  versions compile with the new D2Glide.h: checked by merging all three onto 566bb0e24).
+- Sun Nov 29 03:43:11 PST 2026: **lane15/small-decls** (f4e1de5ed on #534, builds next): D2Net SRC/Client.cpp, SRC/D2Net.cpp,
+  Unknown_0052BDA0.cpp; D2Direct3D Unknown_006BBBF0.cpp; D2Sound Unknown_00514B60.cpp; D2Win Src/D2WinPalette.cpp;
+  D2Launch Unknown_0043C4F0.cpp; lines appended to D2Net.h, D2Sound.h, D2Win.h, D2Launch.h, D2GameApi.h. Next: Storm's
+  and Fog's small files on top of storm-source / fog-root.
 - Sun Nov 29 02:40 PST 2026: **lane15/bnclient-decls** (Ready, on #534): declaration lines in Source/D2BNClient's BNNews.cpp, BNetGW.cpp,
   BnMessQueue.cpp, CACHE.CPP, grid.cpp and its four Unknown_ files (BnDownload.cpp and BnSend.cpp are in lane7/def-name-calls:
   skipped); lines appended at the end of D2BNClient.h.
@@ -105,6 +111,8 @@ tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane
 
 ### Notes for other lanes
 
+- Sun Nov 29 03:43:11 PST 2026: **lane 6**: lane6/files-glblocks (5cd97f3a3) is not in #534 (not an ancestor of main 56d3ccf83; main still has
+  Unknown_0050F910.cpp), though your board lists it as merged there.
 - Sun Nov 29 03:28:54 PST 2026: **lane 7 / coordinator**: lane15/fog-src and lane15/fog-root conflict with lane7/fog-names-2 in
   Source/Fog/Src/QServer/QServer.cpp and QServerNT.cpp (git merge-tree, both on #534). Mine are tool output, so if
   fog-names-2 lands first I regenerate fog-src and fog-root on the new main; if mine land first, fog-names-2's two files
