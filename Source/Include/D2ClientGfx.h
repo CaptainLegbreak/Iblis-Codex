@@ -63,6 +63,11 @@ struct D2GfxLayerHeaderStrc
     unsigned char nLayers; // 0x00
     unsigned char unused0x01; // 0x01
     unsigned char nArg; // 0x02
+    char unk0x03[5]; // 0x03
+    int nLeft; // 0x08
+    int nRight; // 0x0C
+    int nTop; // 0x10
+    int nBottom; // 0x14
 };
 
 struct D2MonGfxCacheStrc
@@ -98,7 +103,7 @@ struct D2HashedFileEntryStrc
 D2_CHECK_SIZE(D2MotionVectorStrc, 0xC);
 D2_CHECK_SIZE(D2GfxMotionStrc, 0x4C);
 D2_CHECK_SIZE(D2GfxListNodeStrc, 0x14);
-D2_CHECK_SIZE(D2GfxLayerHeaderStrc, 0x3);
+D2_CHECK_SIZE(D2GfxLayerHeaderStrc, 0x18);
 D2_CHECK_SIZE(D2MonGfxCacheStrc, 0xA0);
 D2_CHECK_SIZE(D2HashedFileStrc, 0x80C);
 D2_CHECK_SIZE(D2HashedFileEntryStrc, 0x1C);
