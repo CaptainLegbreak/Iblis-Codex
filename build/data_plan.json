@@ -102253,15 +102253,15 @@
    "va": "0x006E1274"
   },
   {
-   "alias": true,
-   "cname": "gData_007322B0",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "?gpfnSkillSrvDoFunctions@@3PAP6IHPAUD2GameStrc@@PAUD2UnitStrc@@HH@ZA",
+   "decorated": null,
    "file": "Source/D2Game/SKILLS/Skills.cpp",
    "fill": 192,
    "form": "declared_owner",
-   "fwd": "extern \"C\" SkillDoFunc gData_007322B0[192]; // 0x007322B0",
-   "head": "extern \"C\" SkillDoFunc gData_007322B0[192] = ",
+   "fwd": null,
+   "head": "extern SkillDoFunc gpfnSkillSrvDoFunctions[192] = ",
    "model": {
     "elem": {
      "fn": true,
@@ -103496,7 +103496,7 @@
    "size": 768,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x007322B0\n#pragma comment(linker, \"/alternatename:?gpfnSkillSrvDoFunctions@@3PAP6IHPAUD2GameStrc@@PAUD2UnitStrc@@HH@ZA=_gData_007322B0\")",
+   "tail": "; // 0x007322B0",
    "type": "SkillDoFunc",
    "va": "0x007322B0"
   },
@@ -115604,14 +115604,14 @@
    "va": "0x006EB2F0"
   },
   {
-   "alias": true,
-   "cname": "gData_006EB180",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "?gnUnitDistanceTable@@3PAHA",
+   "decorated": null,
    "file": "Source/D2Common/DRLG/Drlg.cpp",
    "form": "declared",
-   "fwd": "extern \"C\" const int gData_006EB180[64]; // 0x006EB180",
-   "head": "extern \"C\" const int gData_006EB180[64] = ",
+   "fwd": null,
+   "head": "extern const int gnUnitDistanceTable[64] = ",
    "model": {
     "elem": {
      "k": "prim",
@@ -115629,7 +115629,7 @@
    "size": 256,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006EB180\n#pragma comment(linker, \"/alternatename:?gnUnitDistanceTable@@3PAHA=_gData_006EB180\")",
+   "tail": "; // 0x006EB180",
    "type": "int",
    "va": "0x006EB180"
   },
