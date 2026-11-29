@@ -17,6 +17,7 @@
 #include "D2NetApi.h"
 #include "D2MCPClientApi.h"
 #include "D2MCPClientApi2.h"
+#include "D2GameApi.h"
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
 
@@ -70,20 +71,12 @@ int __stdcall SCmdProcess(const char* szCmdLine, int bSkipProgName, int (__stdca
 
 
 
-int __stdcall WINMAIN_HandleExtraArgument(const char* szArgument); // 0x0044B5C0
 
-int __stdcall WINMAIN_HandleArgumentError(const char* szArgument); // 0x0044B5D0
-
-
-
-void __fastcall SCMD_ProcessPackets(unsigned char* pPacket, int nLength); // 0x0045F7B0
 
 
 extern const char* gaszLaunchModeNames[7]; // 0x0070EE70
 
 extern int (__cdecl* const gpfnLaunchInit[1])(); // 0x006D5BE0
-
-extern char gszClientCharName[]; // 0x007A05C4
 
 int gbConnectFailed;                                                                                     // 0x007A0460
 
@@ -100,19 +93,7 @@ extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
 extern "C" unsigned int __cdecl strlen(const char* pString);
 
-extern unsigned short gwMcpRequestId; // 0x00798F8C
-
-
-
-
-
 void __fastcall sub_00526F20_ToUnicode(Unicode* pDst, const char* szSrc, int nMaxLength); // 0x00526F20
-
-extern int gnMcpGameToken; // 0x00798FB0
-
-extern int gdwMcpGameHash; // 0x00798F88
-
-extern char gszMcpGameServerIP[]; // 0x007992CC
 
 extern int gdwGlobal_00799108; // 0x00799108
 
@@ -141,12 +122,6 @@ int __stdcall WINMAIN_LauncherRun(void* hInstance, D2ClientCharRecordStrc* pReco
 
 
 
-void __stdcall GAME_InitGameDataTable(D2GameDataTableStrc* pGameDataTbl, void* pGameList);                  // 0x0052C0A0
-
-
-
-int __cdecl WINMAIN_PopStateValue();                                                                        // 0x0044B480
-
 void (__fastcall* gpfnMcpMotdCallback)(void* pArg);                                                       // 0x00799308
 
 extern D2McpPacketHandler gpfnConnectPacketHandlers[];                                                       // 0x0070ED68
@@ -173,10 +148,6 @@ struct D2McpCreateGameStrc;
 extern int gnGlobal_00798FB0; // 0x00798FB0
 
 
-extern int gnRecordPos;                                                                              // 0x007A2784
-
-
-void __cdecl RECORD_LoadRecordFile();                                                                 // 0x00451710
 
 
 
@@ -186,17 +157,6 @@ void __cdecl RECORD_LoadRecordFile();                                           
 
 
 extern "C" void* __cdecl memcpy(void*,const void*,unsigned int);
-
-
-
-extern unsigned char gabChunkBuffer[]; // 0x00799318
-
-
-
-
-
-
-
 
 
 
@@ -213,8 +173,6 @@ extern "C" __declspec(dllimport) int __stdcall SetEvent(void* hEvent);          
 void __fastcall UI_ToggleListDialog(int nResolution); // 0x004549B0
 
 extern int gnSavedScreenWidth; // 0x00711474
-
-extern int gnBeltUiRecordRow; // 0x007A5218
 
 
 // 0x0044BA20
@@ -279,8 +237,6 @@ int __stdcall GAME_StartSubsystem()
     gnSubsystemActive = 1;
     return GAME_Initialize();
 }
-
-int __stdcall GAME_Shutdown(); // 0x0052C030
 
 // 0x0044BB80
 extern "C" int __cdecl GAME_ShutdownIfActive()

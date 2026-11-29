@@ -415,3 +415,6 @@ void __stdcall STATLIST_SetExpireFrame(D2StatListStrc* pStatList, int nExpireFra
 unsigned char __stdcall ITEMS_GetStorePage(D2UnitStrc* pItem); // 0x0062E880
 int __stdcall UNITS_TestCollisionByCoordinates(D2UnitStrc* pUnit, int nX, int nY, int nCollisionMask); // 0x006229F0
 int __stdcall ITEMS_GetStaffMods(D2UnitStrc* pItem); // 0x0062BBD0
+
+struct D2DataTablesStrc;
+extern D2DataTablesStrc* sgptDataTables; // 0x00744304

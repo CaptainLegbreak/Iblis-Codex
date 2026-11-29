@@ -2,14 +2,12 @@
 #include "D2Structs.h"
 #include "D2DataTbls.h"
 #include "D2Txt.h"
+#include "D2CommonApi.h"
 
 union D2SeedStrc;
 struct D2SkillsTxt;
 
 
-
-
-extern D2DataTablesStrc* sgptDataTables; // 0x00744304
 
 
 inline unsigned __int64 SEED_RollRandomNumberInline(D2SeedStrc* pSeed)

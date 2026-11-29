@@ -22,9 +22,6 @@ struct D2StatesTxt;
 
 extern unsigned int gdwBitMasks[]; // 0x006CE268
 
-extern D2DataTablesStrc* sgptDataTables; // 0x00744304
-
-
 typedef char check_pointer_width[sizeof(void*)==4?1:-1];
 
 typedef char check_scalar_width[sizeof(unsigned int)==4?1:-1];
