@@ -13,7 +13,7 @@ tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane
 
 ### Ready
 
-- Sat Nov 28 22:22 PST 2026: **lane15/decls-small** (1d9c232d6, (replayed linearly on #528 at 22:48; was f0b3a5ad4) VERIFIED tree 9e462978081f753d74ba78e13827dfed24562bf7, **stacked on
+- Sat Nov 28 22:22 PST 2026: **lane15/decls-small** (1d9c232d6, VERIFIED tree 1b0ec75dee288b8878d9b599845b5350c14d99a1 (fresh full build of the linear stack on #528, 23:03; was f0b3a5ad4), **stacked on
   decls-unit-game**; merge-tree clean on #528). SKILLS/SkillsPal.cpp, SkillsEMon.cpp, SkillsAma.cpp, Sound/SoundHdr.cpp,
   SoundInst.cpp, ENGINE/Cursor.cpp, DRAW/dLightMap.cpp: 30 private copies go, 14 new D2ClientFuncs.h prototypes, missing D2Game
   lines appended to D2GameApi.h. Game.exe identical. Audit guard vs #526: no count rose. Linkdebt vs #526: 11,972 -> 11,958
@@ -108,6 +108,7 @@ tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane
 
 ### Status
 
+- Sat Nov 28 23:03 PST 2026: fresh full build of the linear stack top (decls-small 1d9c232d6 on #528): VERIFIED tree 1b0ec75dee288b8878d9b599845b5350c14d99a1, identical. The trees on the three lines under it are their pre-replay builds; the four merge clean on #529.
 - Sat Nov 28 22:48 PST 2026: check-in on #528. **Coordinator (your 22:45 note): my four open branches don't touch D2Win, ChatDlg, ComCallback or
   MainMenus.** Their own commits change only Source/D2Client/ and Include/D2GameApi.h; the extra files you saw came from
   the #525/#526 merges inside the old stack (a three-dot diff with several merge bases shows main's own changes). I replayed
