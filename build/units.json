@@ -5335,6 +5335,10 @@
      "name": "NewItem"
     },
     {
+     "va": "0x0041EF20",
+     "length": 1070
+    },
+    {
      "va": "0x0041F350",
      "length": 270
     },
@@ -5378,6 +5382,16 @@
     {
      "va": "0x0041F950",
      "length": 37
+    },
+    {
+     "va": "0x0041F980",
+     "length": 89,
+     "name": "HuffmanCompress"
+    },
+    {
+     "va": "0x0041F9E0",
+     "length": 82,
+     "name": "HuffmanDecompress"
     },
     {
      "va": "0x006CA8C0",
@@ -6194,11 +6208,6 @@
      "name": "CrcBuffer"
     },
     {
-     "va": "0x0041F9E0",
-     "length": 82,
-     "name": "HuffmanDecompress"
-    },
-    {
      "va": "0x00420DB0",
      "length": 20,
      "name": "sub_00420DB0_InRange"
@@ -6736,24 +6745,9 @@
    ]
   },
   {
-   "file": "Source/Storm/Unknown_0041EBC0.cpp",
-   "rank": 1,
-   "functions": [
-    {
-     "va": "0x0041EF20",
-     "length": 1070
-    }
-   ]
-  },
-  {
    "file": "Source/Storm/Unknown_0041F6A0.cpp",
    "rank": 0,
    "functions": [
-    {
-     "va": "0x0041F980",
-     "length": 89,
-     "name": "HuffmanCompress"
-    },
     {
      "va": "0x00420E70",
      "length": 4,

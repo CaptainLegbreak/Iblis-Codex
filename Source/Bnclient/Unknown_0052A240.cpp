@@ -13,7 +13,7 @@ int __stdcall SBigMul(void* hResult, void* hLeft, void* hRight); // 0x00424F10
 int __stdcall SBigDiv(void* hResult, void* hLeft, void* hRight); // 0x00424E70
 int __stdcall SBigMod(void* hResult, void* hLeft, void* hRight); // 0x00424ED0
 void __stdcall SBigPowMod(void* hResult, void* hArg1, void* hArg2, void* hArg3); // 0x00425330
-void __stdcall SMemZero(void* pDest, unsigned int nSize); // 0x0041D300
+extern "C" void __stdcall SMemZero(void* pDest, unsigned int nSize); // 0x0041D300
 int __stdcall SBigIsPrime(D2StormBigStrc* pBig); // 0x004255C0
 
 // 0x0052A240

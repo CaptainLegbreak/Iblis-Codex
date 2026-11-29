@@ -26,7 +26,7 @@ extern "C" __declspec(dllimport) int __cdecl wsprintfA(char* szBuffer, const cha
 int __stdcall SErrDisplayError(unsigned int nErrorCode, const char* szFile, int nLine, const char* szDescription, int bRecoverable, unsigned int nExitCode); // 0x0041CAF0
 void __stdcall SErrSetLastError(unsigned int dwErrCode);                                          // 0x0041C340
 void __stdcall SMemFill(void* pLocation, unsigned int nLength, unsigned char nFillWith);                    // 0x0041D2C0
-void __stdcall SMemZero(void* pDest, unsigned int nSize);                                                   // 0x0041D300
+extern "C" void __stdcall SMemZero(void* pDest, unsigned int nSize);                                                   // 0x0041D300
 void __cdecl SMemInitialize();                                                                      // 0x00411CD0
 void __cdecl InitPageSize();                                                                   // 0x00411A20
 void __fastcall UnlinkAndFreeHeap(D2SMemHeapStrc** ppLink);                                         // 0x00411A80
@@ -1541,7 +1541,7 @@ void __stdcall SMemMove(void* pDest, const void* pSource, unsigned int nSize)
 }
 
 // 0x0041D300
-void __stdcall SMemZero(void* pLocation, unsigned int nLength)
+extern "C" void __stdcall SMemZero(void* pLocation, unsigned int nLength)
 {
     memset(pLocation, 0, nLength);
 }

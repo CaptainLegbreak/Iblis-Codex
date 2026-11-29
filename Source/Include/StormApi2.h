@@ -40,7 +40,7 @@ void __fastcall SetErrorReportCallback(void* pCallback); // 0x0041C0E0
 void __cdecl LockErrorState(); // 0x0041C1A0
 void __cdecl UnlockErrorState(); // 0x0041C1E0
 int __stdcall SErrDisplayError(unsigned int nErrorCode,const char* szFile,int nLine,const char* szDescription,int bRecoverable,unsigned int nExitCode); // 0x0041CAF0
-void __stdcall SMemZero(void* pLocation, unsigned int nLength); // 0x0041D300
+extern "C" void __stdcall SMemZero(void* pLocation, unsigned int nLength); // 0x0041D300
 int __stdcall SBigCompare(D2StormBigStrc* pA, D2StormBigStrc* pB); // 0x00421530
 void __stdcall SBigAdd(D2StormBigStrc* pResult, D2StormBigStrc* pA, D2StormBigStrc* pB); // 0x00423790
 void __stdcall SBigFromUnsigned(D2StormBigStrc* pBig, unsigned int nValue); // 0x004238B0

@@ -11,14 +11,6 @@ struct D2StormHashBufferStrc;
 
 namespace Crypt { struct RSA; }
 
-struct CBitInput;
-
-struct HUFFNODE;
-
-struct D2StormHuffLinkSlotStrc;
-
-struct CHuffman;
-
 
 
 struct BigBuffer;
@@ -115,32 +107,6 @@ struct RSA
 
 }
 
-struct HUFFNODE
-{
-    D2StormLinkStrc tLink;
-    unsigned int nValue;
-    unsigned int nWeight;
-    HUFFNODE* pParent;
-    HUFFNODE* pChild;
-};
-
-struct CHuffman
-{
-    int unk0x00[2];
-    HUFFNODE aItems[0x203];
-    D2StormNodeListStrc tFreeList;
-    D2StormNodeListStrc tItemList;
-    unsigned int nItemsUsed;
-    HUFFNODE* pItemsByValue[0x102];
-    D2StormHuffLinkSlotStrc aQuickLinks[0x80];
-
-    CHuffman();                                                                                  // 0x0041F950
-    ~CHuffman();                                                                                 // 0x0041F6A0
-    void IncWeights(HUFFNODE* pItem);                                               // 0x0041F350
-    unsigned int Decompress(void* pOutput, unsigned int nOutputSize, CBitInput* pInput); // 0x0041F740
-    void AddSymbol(unsigned int nValue);
-};
-
 #include "D2StormArrayA.h"
 
 struct BigBuffer
@@ -169,32 +135,6 @@ struct BigStack
 inline void* operator new(unsigned int, void* pPlace) throw();
 
 void __stdcall SMemMove(void* pDest, const void* pSource, unsigned int nSize);                             // 0x0041D2E0
-
-struct CBitInput
-{
-    unsigned char* pInput;
-    unsigned int nBitBuffer;
-    unsigned int nBitCount;
-
-    CBitInput(void* pInputBuffer);                                                                          // 0x0041D880
-    unsigned int Peek(unsigned int nBits, unsigned int nMask)
-    {
-        if (nBitCount <= nBits)
-        {
-            nBitBuffer |= *(unsigned short*)pInput << nBitCount;
-            nBitCount += 16;
-            pInput += 2;
-        }
-        return nBitBuffer & nMask;
-    }
-    void Skip(unsigned int nBits)
-    {
-        nBitBuffer >>= nBits;
-        nBitCount -= nBits;
-    }
-    unsigned int sub_0041D8D0_Peek(unsigned int nBits, unsigned int nMask);
-    void sub_0041D900_Skip(unsigned int nBits);
-};
 
 struct D2StormNodeListAStrc
 {
@@ -386,14 +326,6 @@ void __fastcall CrcBuffer(const unsigned char* pData, unsigned int nSize, unsign
 }
 
 // build: symbol ?LinkNode@D2StormNodeListAStrc@@QAEXPADI0@Z 0x0041ED90
-
-// 0x0041F9E0
-void __fastcall HuffmanDecompress(void* pOutput, unsigned int* pOutputSize, void* pInput, unsigned int nInputSize, int nUnused)
-{
-    CBitInput tInput(pInput);
-    CHuffman tTree;
-    *pOutputSize = tTree.Decompress(pOutput, *pOutputSize, &tInput);
-}
 
 // 0x00420DB0
 int BigBuffer::sub_00420DB0_InRange(unsigned int nIndex)
