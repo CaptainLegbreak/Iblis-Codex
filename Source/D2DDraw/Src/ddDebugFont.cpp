@@ -33,8 +33,6 @@ typedef int (__stdcall* D2FarProcFn)();
 
 extern "C" __declspec(dllimport) int __stdcall IsBadCodePtr(D2FarProcFn lpfn);                              // 0x006CC34C
 
-extern D2DataTablesStrc* sgptDataTables;                                                                    // 0x00744304
-
 extern D2WheelCallbackFn gpfnWheelUp;                                                              // 0x007A7404
 
 extern D2WheelCallbackFn gpfnWheelDown;                                                            // 0x007A7408
