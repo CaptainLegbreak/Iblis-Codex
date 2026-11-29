@@ -8,6 +8,7 @@
 #include "D2DataTbls.h"
 #include "D2Txt.h"
 #include "FogApi.h"
+#include "D2CommonApi.h"
 
 struct D2MonStatsTxt;
 
@@ -27,8 +28,6 @@ struct D2ShiftRowsStrc
     unsigned char aRows[8][256];
 };
 
-
-extern D2DataTablesStrc* sgptDataTables; // 0x00744304
 
 extern unsigned char* gpBloodRemap_007BB384; // 0x007BB384
 
@@ -56,11 +55,7 @@ extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 
 
 void __fastcall PALSHIFT_LoadPalShift(int nMonsterId); // 0x00477170
 
-extern D2PalShiftNodeStrc* gpPalShiftList; // 0x007B957C
-
 unsigned char gabGlobalPalShifts[0x1E][0x100]; // 0x007B9580
-
-extern D2PalShiftNodeStrc* gpPalShiftList; // 0x007B957C
 
 int gbGlobalPalShifts; // 0x007BB380
 
@@ -74,8 +69,6 @@ extern "C" char* __cdecl strcat(char* szDst, const char* szSrc);
 
 
 D2MonStatsTxt* __fastcall DATATBLS_GetMonStatsTxtRecord(int nMonsterId);                                    // 0x00451F80
-
-int __fastcall DATATBLS_GetMonStatsTxtRecordCount();                                                        // 0x0045C460
 
 D2PalShiftNodeStrc* __fastcall PALSHIFT_FindPalShiftNode(int nId);                                          // 0x00477030
 

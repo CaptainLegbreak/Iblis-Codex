@@ -1125,3 +1125,40 @@ extern int gdwGlobal_007BC974; // 0x007BC974
 extern void* gpSkillPointsCel; // 0x007BEF20
 extern D2PartyRowStrc* gpRosterUnits; // 0x007BF014
 extern int gnTradePartnerUnitId; // 0x007C0E60
+struct D2PalShiftNodeStrc;
+int __cdecl GAME_GetPathFrame(); // 0x0044DB10
+extern "C" void __fastcall AUTOMAP_SetUnitFlag(D2UnitStrc* pUnit, unsigned int dwMask, int bSet); // 0x00457460
+int __fastcall DATATBLS_GetMonStatsTxtRecordCount(); // 0x0045C460
+void __fastcall PLAYER_UpdatePlayerMode(D2UnitStrc* pUnit); // 0x00463390
+void __fastcall SCMD_HandleMonsterModeChange(D2UnitStrc* pUnit, unsigned char nOldMode, unsigned char nNewMode); // 0x00463C00
+int __fastcall CUNIT_IsUnitDead(D2UnitStrc* pUnit); // 0x00464860
+D2UnitGfxDataStrc* __cdecl GFX_AllocGfxData(); // 0x0046EBB0
+void __fastcall GFX_ResetGfx(D2UnitStrc* pUnit); // 0x0046F000
+void __fastcall GFX_UpdateStateOverlays(D2UnitStrc* pUnit); // 0x00470C30
+int __cdecl sub_00473770_IsMudLevel(); // 0x00473770
+void __cdecl sub_00473910_UpdateWeather(); // 0x00473910
+void __cdecl sub_00473C00_DrawWeatherLayers(); // 0x00473C00
+void __cdecl DLIGHTMAP_DebugDrawLights(); // 0x00475B20
+void __cdecl INV_DrawCacheStats(); // 0x00477760
+void __fastcall UNITMODE_DoUnitAction(int nAction, D2UnitStrc* pPlayer, int nArg1, int nArg2, int nArg3); // 0x00481030
+void __cdecl HIREABLES_DrawKeyHelp(); // 0x00495030
+void __cdecl INV_DrawKeyBindingPopup(); // 0x00497300
+extern "C" void __fastcall WALL2_ResetViewCells(D2ViewStrc* pObj); // 0x004DCF10
+void __fastcall WALL2_PrepareWallCells(D2ViewStrc* pCtx, int nValue); // 0x004DDB70
+void __fastcall sub_004DDDF0_Nop(void* rows, void* data); // 0x004DDDF0
+D2UnitStrc* __fastcall SKILLSMON_UpdateSpiderLay(D2UnitStrc* pUnit); // 0x004E2D40
+void __fastcall SKILLDESC_CreateBlazeMissile(D2UnitStrc* pUnit); // 0x004E3AB0
+extern int gnAutomapOffsetX; // 0x007A5198
+extern int gbAutomapLeft; // 0x007A51E0
+extern int gbAutomapLeftPrev; // 0x007A51E4
+extern int gnAutomapOriginY; // 0x007A5208
+extern int gnAutomapOriginX; // 0x007A520C
+extern D2ClientTimedBoxStrc gtTimedBox; // 0x007A742C
+extern int gbPulseDone; // 0x007A745C
+extern unsigned char gabRowTable[49][0x100]; // 0x007B5C10
+extern int gnViewEffectMagnitude; // 0x007B9534
+extern D2PalShiftNodeStrc* gpPalShiftList; // 0x007B957C
+extern void* gpSlotCells; // 0x007BC964
+extern void* gpHelpBorderCel; // 0x007BEEEC
+extern void* gpHelpWhiteBulletCel; // 0x007BEEF0
+extern void* gpHelpYellowBulletCel; // 0x007BEEF4

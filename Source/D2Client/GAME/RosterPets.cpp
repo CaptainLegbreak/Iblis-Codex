@@ -47,13 +47,6 @@ void __fastcall ROSTERPETS_RemoveHirelingEntries(int nUnused, int nKey);        
 void __fastcall TEXT_DrawCenteredText(int nLeft, int nY, int nRight, const Unicode* wszText, int nColor);  // 0x004A7080
 
 
-int __stdcall TEXTURE_CelDraw(D2GfxDataStrc* pContext, int nX, int nY, int nGamma, int nDrawMode, int nPalette); // 0x004F6480
-
-
-
-
-
-
 extern int gbPopupOkPressed;                                                                               // 0x007A524C
 
 extern int gnGlobal_007BB5DC;                                                                               // 0x007BB5DC
@@ -72,15 +65,11 @@ extern D2InvRectStrc gtPlayerInvRect;                                           
 
 int gbPanelButtonDown;                                                                                      // 0x007BCE90
 
-extern void* gpHelpYellowBulletCel;                                                                             // 0x007BEEF4
-
 
 static int gbPopupMouseDown;                                                                               // 0x007A5248
 
 static int gbPopupDismissed;                                                                               // 0x007A5254
 
-
-extern int gbPulseDone; // 0x007A745C
 
 static D2RosterPetStrc* gpRosterPets;                                                          // 0x007BB5BC
 
@@ -263,8 +252,6 @@ void __fastcall ROSTERPETS_DropPetEntry(int nKey)
 struct D2PetTypeTxt;
 
 
-
-extern D2DataTablesStrc* sgptDataTables; // 0x00744304
 
 extern unsigned int gdwBitMasks[]; // 0x006CE268
 
