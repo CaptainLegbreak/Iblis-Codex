@@ -1,6 +1,6 @@
-// A piece of text.cpp, kept as its own file because its declarations disagree with text.cpp's: SOUNDINST_ArmHint
-// and SOUNDINST_PlaySound take an int here where text.cpp's prototypes take D2SoundStrc* and D2UnitStrc*, and the image
-// expands TEXT_FreeTextBox (0x0049D410) here but calls it at text.cpp's other sites.
+// A piece of text.cpp, kept as its own file: joined into text.cpp, TEXT_ShowNpcMessage differs in where one add is
+// placed at its start (after the load of the screen width instead of two instructions later), at every declaration
+// count tried; in this file it does not depend on the count at all.
 #include "D2Client.h"
 #include "D2ClientFuncs.h"
 #include "D2ClientTextState.h"
@@ -42,12 +42,24 @@ static void TEXT_FreeTextLines(D2SplittedTextStrc* pLine)
 }
 
 // 0x0049D410
-__forceinline void __stdcall TEXT_FreeTextBox(D2TextBoxStrc* pBox)
+inline void __stdcall TEXT_FreeTextBox(D2TextBoxStrc* pBox)
 {
     if (pBox)
     {
         TEXT_FreeTextLines(pBox->pFirst);
         FOG_Free(pBox, ".\\UI\\text.cpp", 0x68E, 0);
+    }
+}
+
+// Frees a text box and clears the pointer to it. With the test and the reset here, the compiler expands
+// TEXT_FreeTextBox in TEXT_ShowNpcMessage as the image has it; written out in the caller, the call sits one
+// condition deeper and is not expanded.
+static inline void TEXT_ReleaseTextBox(D2TextBoxStrc*& pBox)
+{
+    if (pBox)
+    {
+        TEXT_FreeTextBox(pBox);
+        pBox = 0;
     }
 }
 
@@ -71,11 +83,7 @@ void __fastcall TEXT_ShowNpcMessage(D2UnitStrc* pUnit, unsigned short nMessage, 
     {
         if (gnPreviousTextActive_007BF1C4)
         {
-            if (gpMainTextBox)
-            {
-                TEXT_FreeTextBox(gpMainTextBox);
-                gpMainTextBox = 0;
-            }
+            TEXT_ReleaseTextBox(gpMainTextBox);
             gnPreviousTextActive_007BF1C4 = 0;
         }
         gtTextState.bTextFromObject = 0;
