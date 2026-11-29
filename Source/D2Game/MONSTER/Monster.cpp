@@ -745,7 +745,7 @@ static void __stdcall MONSTER_InitializeStats(D2GameStrc* pGame, D2ActiveRoomStr
     MONSTERS_ApplyClassicScaling(pMonster, pGame->bExpansion, pGame->nDifficulty);
 
     D2StatListStrc* pStatList = STATLIST_AllocStatList(pGame->pMemoryPool, 1, 0, UNIT_MONSTER, !pMonster ? -1 : pMonster->dwUnitId);
-    D2COMMON_10475_PostStatToStatList(pMonster, (D2StatListExStrc*)pStatList, 1);
+    D2COMMON_10475_PostStatToStatList(pMonster, pStatList, 1);
 
     if (pMonStatsTxt->nMonStatsFlags[3] & (unsigned char)gdwBitMasks[0])
     {
