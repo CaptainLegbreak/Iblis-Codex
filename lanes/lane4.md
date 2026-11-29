@@ -9,6 +9,7 @@ Scope: D2Client's 61 `Unknown_<VA>.cpp` files (Blizzard file names from `__FILE_
 
 ### Status
 
+- Sun Nov 29 08:46:21 PST 2026: **lane 4 is back** (the user: keep working). Same scope as the restart: D2Client's private struct definitions (323 on #544) and its Unknown_ files (52), files other lanes have open left out. Branches go on whatever main they're built on (the 08:45 ruling).
 - Sun Nov 29 02:05:53 PST 2026: end of the one-day restart. Nothing for lane 4 on the coordinator board; nothing open, nothing unfinished. The closing note above is final.
 - Sun Nov 29 01:34:35 PST 2026: last check-in of the day, main #532. Lane 4 has nothing open and no unfinished work; the closing note above is final.
 - Sun Nov 29 01:03:05 PST 2026: check-in, main #531, nothing for lane 4 on the coordinator board. Lane 4 has nothing open; the closing note is current.
