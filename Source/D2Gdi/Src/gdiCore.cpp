@@ -15,9 +15,9 @@
 
 extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(D2CriticalSectionStrc* pCriticalSection);
 
-extern void* gpArg1_007C9148; // 0x007C9148
+extern D2GfxSettingsStrc* gpGfxSettings; // 0x007C9148
 
-extern void* gpArg2_007C914C; // 0x007C914C
+extern D2TileDrawFunctionsStrc* gpTileDrawFunctions; // 0x007C914C
 
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(D2CriticalSectionStrc* pCriticalSection);
 
@@ -30,7 +30,7 @@ struct D2RgbQuad006C7FA0Strc;
 
 extern void* ghBufferBitmap; // 0x0098A164
 
-extern D2TileDrawFunctionsStrc* gpCallbacks_007C914C; // 0x007C914C
+extern D2TileDrawFunctionsStrc* gpTileDrawFunctions; // 0x007C914C
 
 
 
@@ -173,7 +173,7 @@ void* __cdecl GDICORE_GetBufferBitmap(); // 0x006C8020
 extern unsigned long gdwGdiDebugTextColor; // 0x0074C5C0
 extern void* ghGdiDebugFont; // 0x0098A170
 
-int __fastcall GDICORE_Init(void* pArg1, void* pArg2); // 0x006C7A70
+int __fastcall GDICORE_Init(D2GfxSettingsStrc* pSettings, D2TileDrawFunctionsStrc* pHelpers); // 0x006C7A70
 int __cdecl GDICORE_Close(); // 0x006C7AB0
 int __fastcall GDICORE_CreateSurface(int nValue, int nArg); // 0x006C7C10
 int __cdecl GDICORE_CloseSurface(); // 0x006C7CF0
@@ -194,7 +194,7 @@ void __fastcall GDICORE_GdiDebugPrintf(int nX, int nY, const char* szFormat, cha
 int __fastcall GDICORE_DrawAt(int nX, int nY); // 0x006C88B0
 void __cdecl GDICORE_ClearCaches(); // 0x006C7AF0
 
-extern int gpTileDrawFunctions; // 0x007C914C
+extern D2TileDrawFunctionsStrc* gpTileDrawFunctions; // 0x007C914C
 int __cdecl GDICORE_Detect(); // 0x006C7A60
 int __cdecl GDICORE_PlayCutscene(); // 0x006C7CC0
 void __stdcall GDICORE_OpenSmackCutscene(int nUnused1); // 0x006C7CD0
@@ -204,7 +204,7 @@ void __stdcall GDICORE_SetAmbientColor(int nUnused1); // 0x006C8060
 int __cdecl GDICORE_ActivateWindow(); // 0x006C80F0
 int __cdecl GDICORE_SetOption(); // 0x006C8100
 int __cdecl GDICORE_GetCacheResults(); // 0x006C8190
-int __cdecl GDICORE_GetTileDrawFunctions(); // 0x006C8240
+D2TileDrawFunctionsStrc* __cdecl GDICORE_GetTileDrawFunctions(); // 0x006C8240
 void __stdcall GDICORE_CelDrawHilight(int nUnused1, int nUnused2); // 0x006C88A0
 void __stdcall GDICORE_DebugDraw(int nUnused1, int nUnused2); // 0x006C8A40
 
@@ -272,7 +272,7 @@ extern "C" __declspec(dllimport) int __stdcall DeleteObject(void* hObject);
 
 void __cdecl GDICORE_DeleteGraphicObject(); // 0x006C8960
 extern void* ghBufferBitmap; // 0x0098A164
-extern D2TileDrawFunctionsStrc* gpCallbacks_007C914C; // 0x007C914C
+extern D2TileDrawFunctionsStrc* gpTileDrawFunctions; // 0x007C914C
 
 
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(D2CriticalSectionStrc* pCriticalSection);
@@ -378,10 +378,10 @@ int __cdecl GDICORE_Detect()
 }
 
 // 0x006C7A70
-int __fastcall GDICORE_Init(void* pArg1, void* pArg2)
+int __fastcall GDICORE_Init(D2GfxSettingsStrc* pSettings, D2TileDrawFunctionsStrc* pHelpers)
 {
-    gpArg1_007C9148 = pArg1;
-    gpArg2_007C914C = pArg2;
+    gpGfxSettings = pSettings;
+    gpTileDrawFunctions = pHelpers;
     gpRenderCriticalSection = (D2CriticalSectionStrc*)FOG_Alloc(sizeof(D2CriticalSectionStrc), ".\\Src\\gdiCore.cpp", 0x4B, 0);
     InitializeCriticalSection(gpRenderCriticalSection);
     return 1;
@@ -471,7 +471,7 @@ void __cdecl GDICORE_Release()
 {
     DeleteObject(ghBufferBitmap);
     gnValue_007C9154 = 0;
-    gpCallbacks_007C914C->pfFillYBufferTable(0, 0, 0, 0);
+    gpTileDrawFunctions->pfFillYBufferTable(0, 0, 0, 0);
 }
 
 // 0x006C7CC0
@@ -641,7 +641,7 @@ void __fastcall GDICORE_GetValues(int* pA, int* pB, int* pC)
 }
 
 // 0x006C8240
-int __cdecl GDICORE_GetTileDrawFunctions()
+D2TileDrawFunctionsStrc* __cdecl GDICORE_GetTileDrawFunctions()
 {
     return gpTileDrawFunctions;
 }

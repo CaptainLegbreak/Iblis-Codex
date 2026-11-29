@@ -494,9 +494,9 @@ int __fastcall GDI_ShadowTileDraw(D2TileLibraryEntryStrc* pTile, int nPosX, int 
             {
                 bDrawn = 1;
                 if (sub_006C8A50_GetBlendedShadows())
-                    gpTileDrawFunctions_007C914C->pfDrawShadowBlock(pTile->pBlocks[i].pData, nX, nY, 0xC0);
+                    gpTileDrawFunctions->pfDrawShadowBlock(pTile->pBlocks[i].pData, nX, nY, 0xC0);
                 else
-                    gpTileDrawFunctions_007C914C->pfDrawWallBlock(pTile->pBlocks[i].pData, nX, nY);
+                    gpTileDrawFunctions->pfDrawWallBlock(pTile->pBlocks[i].pData, nX, nY);
             }
         }
     }

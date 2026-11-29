@@ -127,7 +127,7 @@ int __fastcall GDI_TileDrawTrans(D2TileLibraryEntryStrc* pTile, int nX, int nY, 
                 tLight.nCorner[3] = pLight[4 * nIndex];
                 tLight.nCorner[1] = pLight[4 * nIndex + 4];
                 tLight.nCorner[2] = pLight[4 * nIndex + 4];
-                gpTileDrawFunctions_007C914C->pfDrawLitBlock(pBlock->pData, nPosX, nPosY, &tLight, nArg);
+                gpTileDrawFunctions->pfDrawLitBlock(pBlock->pData, nPosX, nPosY, &tLight, nArg);
             }
         }
     }
@@ -166,7 +166,7 @@ int __fastcall GDI_TileDrawLit(D2TileLibraryEntryStrc* pTile, int nX, int nY, un
                 tLight.nCorner[3] = tLight.nCorner[0] = pLight[4 * nIndex];
                 tLight.nCorner[2] = tLight.nCorner[1] = pLight[4 * nIndex + 4];
                 bResult = 1;
-                gpTileDrawFunctions_007C914C->pfDrawBlock(pBlock->pData, nPosX, nPosY, &tLight);
+                gpTileDrawFunctions->pfDrawBlock(pBlock->pData, nPosX, nPosY, &tLight);
             }
         }
     }
