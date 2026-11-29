@@ -40119,7 +40119,7 @@
     {
      "va": "0x00535E80",
      "length": 23,
-     "name": "@sub_00535E80@4"
+     "name": "@MONSTER_GetMonInteract@4"
     }
    ]
   },
@@ -44605,7 +44605,7 @@
     {
      "va": "0x0055B7E0",
      "length": 22,
-     "name": "@sub_0055B7E0@4"
+     "name": "@MONSTER_GetMonStatsTxtFromUnit@4"
     }
    ]
   },
@@ -49477,7 +49477,7 @@
     {
      "va": "0x0058EE80",
      "length": 30,
-     "name": "@sub_0058EE80@4"
+     "name": "@AIGENERAL_GetCurrentAiCommandFromUnit@4"
     },
     {
      "va": "0x0058EEA0",

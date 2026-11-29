@@ -170,7 +170,7 @@ extern unsigned int gdwBitMasks[]; // 0x006CE268
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(void); // 0x006CC260
 
-D2MonsterInteractStrc* __fastcall sub_00535E80_GetMonInteract(D2UnitStrc* pUnit); // 0x00535E80
+extern "C" D2MonsterInteractStrc* __fastcall MONSTER_GetMonInteract(D2UnitStrc* pUnit); // 0x00535E80
 
 
 void __fastcall QUESTS_UseClueItem(D2GameStrc* pGame, D2UnitStrc* pUnit, int nItemGUID); // 0x00544840
@@ -1261,7 +1261,7 @@ int __fastcall PLRMSG_InteractWithUnit(D2UnitStrc* pPlayer, int nUnitType, int n
         else if (!PLAYER_IsBusy(pPlayer))
         {
             PATH_ClearPathingFlagAndPoints(pPlayer->pDynamicPath);
-            MONSTERAI_StartNpcInteraction(pGame, pPlayer, pUnit, sub_00535E80_GetMonInteract(pUnit), 0);
+            MONSTERAI_StartNpcInteraction(pGame, pPlayer, pUnit, MONSTER_GetMonInteract(pUnit), 0);
         }
 
         return 0;

@@ -352,7 +352,7 @@ struct SwapEntry;
 D2SkillsTxt* __fastcall SCMD_GetSkillsTxtRecord(int); // 0x0045C4B0
 
 
-D2MonStatsTxt* __fastcall sub_0055B7E0_GetMonStatsTxtFromUnit(D2UnitStrc*); // 0x0055B7E0
+extern "C" D2MonStatsTxt* __fastcall MONSTER_GetMonStatsTxtFromUnit(D2UnitStrc*); // 0x0055B7E0
 
 void __fastcall SKILLS_UpdatePetLimitForSkill(D2GameStrc*, D2UnitStrc*, int); // 0x0056BD90
 
@@ -725,7 +725,7 @@ void __fastcall D2GAME_ITEMMODE_ServerStatlistCallback(D2GameStrc* pGame, D2Unit
                 int nValue = (int)fValue;
                 STATLIST_SetUnitStat(pUnit, STAT_HITPOINTS, D2_MIN(D2_MAX(nValue, 1), nNewValue), 0);
                 if (pUnit->dwUnitType == UNIT_MONSTER) {
-                    D2MonStatsTxt* pMonStats = sub_0055B7E0_GetMonStatsTxtFromUnit(pUnit);
+                    D2MonStatsTxt* pMonStats = MONSTER_GetMonStatsTxtFromUnit(pUnit);
                     if (pMonStats && pMonStats->nDamageRegen) STATLIST_SetUnitStat(pUnit, STAT_HPREGEN, ((nNewValue >> 8) * pMonStats->nDamageRegen) >> 4, 0);
                 }
             }

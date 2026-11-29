@@ -211,7 +211,7 @@ int __fastcall SKILLS_ExplodeCorpse(D2GameStrc* pGame, D2UnitStrc* pUnit, int nS
 
 D2UnitStrc* __fastcall SUNIT_GetServerUnit(D2GameStrc* ptGame, int nUnitType, int nUnitGUID); // 0x00552F60
 
-D2MonStatsTxt* __fastcall sub_0055B7E0_GetMonStatsTxtFromUnit(D2UnitStrc* pUnit); // 0x0055B7E0
+extern "C" D2MonStatsTxt* __fastcall MONSTER_GetMonStatsTxtFromUnit(D2UnitStrc* pUnit); // 0x0055B7E0
 
 
 D2UnitStrc* __fastcall AIGENERAL_GetMinionOwner(D2UnitStrc* pUnit); // 0x0058F0D0
@@ -2435,7 +2435,7 @@ Alive:
     unsigned char nDrain = 100;
     if (pUnit->dwUnitType == UNIT_MONSTER)
     {
-        D2MonStatsTxt* pMonStatsTxtRecord = sub_0055B7E0_GetMonStatsTxtFromUnit(pUnit);
+        D2MonStatsTxt* pMonStatsTxtRecord = MONSTER_GetMonStatsTxtFromUnit(pUnit);
         if (!pMonStatsTxtRecord)
         {
             return 1;
@@ -2694,7 +2694,7 @@ int __fastcall D2GAME_EventFunc23(D2GameStrc* pGame, int nEvent, D2UnitStrc* pAt
     unsigned char nDrain = 100;
     if (pUnit->dwUnitType == UNIT_MONSTER)
     {
-        D2MonStatsTxt* pMonStatsTxtRecord = sub_0055B7E0_GetMonStatsTxtFromUnit(pUnit);
+        D2MonStatsTxt* pMonStatsTxtRecord = MONSTER_GetMonStatsTxtFromUnit(pUnit);
         if (!pMonStatsTxtRecord)
         {
             return 0;

@@ -305,7 +305,7 @@ void __fastcall AIGENERAL_FreeAllAiCommands(D2GameStrc* pGame, D2UnitStrc* pUnit
 }
 
 // 0x0058EE80
-extern "C" __declspec(dllexport) unsigned int __fastcall sub_0058EE80(D2UnitStrc* pUnit) {
+extern "C" __declspec(dllexport) unsigned int __fastcall AIGENERAL_GetCurrentAiCommandFromUnit(D2UnitStrc* pUnit) {
     D2MonsterDataStrc* pData = (pUnit && pUnit->dwUnitType == UNIT_MONSTER) ? pUnit->pMonsterData : 0;
     D2AiControlStrc* pAiControl = pData ? pData->pAiControl : 0;
     if (!pAiControl) {
