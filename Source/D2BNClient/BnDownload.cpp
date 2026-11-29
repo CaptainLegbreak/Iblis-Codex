@@ -1,4 +1,5 @@
 #include "D2BNClient.h"
+#include "BNGatewayAccess.h"
 #include "CCritSect.h"
 
 #include "D2GfxTypes.h"
@@ -125,15 +126,6 @@ struct D2BnAdInfoStrc
     unsigned int nDataSize;
 };
 
-class BNGatewayAccess
-{
-public:
-    void __stdcall UpdateGatewaysFromIni(char* szText);                                                     // 0x00518850
-    void __stdcall Unload();                                                                         // 0x00517ED0
-
-private:
-    int unk0x00[9];
-};
 
 typedef int (__stdcall* D2CheckRevisionFn)(const char* szFile1, const char* szFile2, const char* szFile3, const char* szValue, int* pVersion, int* pChecksum, char* szExeInfo);
 
@@ -1706,13 +1698,6 @@ int __fastcall BNDOWNLOAD_HandleChatEvent(const void* pData, unsigned int nSize)
     return 1;
 }
 
-struct FindSignatureTag;
-
-struct FindSignatureTag
-{
-    unsigned int dwState[5];
-};
-
 void* gpBnStateArg; // 0x00882000
 
 D2CriticalSectionStrc gtMessageLock; // 0x00882004
@@ -1733,13 +1718,13 @@ int __fastcall sub_M119_Emit_00520A80(int nPos, int nCount, int nSize)
 }
 
 // 0x00520680
-void __fastcall BNDOWNLOAD_InitSha1Context(FindSignatureTag* pContext)
+void __fastcall BNDOWNLOAD_InitSha1Context(D2BnetHashContextStrc* pContext)
 {
-    pContext->dwState[0] = 0x67452301;
-    pContext->dwState[1] = 0xEFCDAB89;
-    pContext->dwState[2] = 0x98BADCFE;
-    pContext->dwState[3] = 0x10325476;
-    pContext->dwState[4] = 0xC3D2E1F0;
+    pContext->state[0] = 0x67452301;
+    pContext->state[1] = 0xEFCDAB89;
+    pContext->state[2] = 0x98BADCFE;
+    pContext->state[3] = 0x10325476;
+    pContext->state[4] = 0xC3D2E1F0;
 }
 
 // 0x005206B0

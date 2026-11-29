@@ -1,4 +1,5 @@
 #include "D2BNClient.h"
+#include "BNGatewayAccess.h"
 
 #include "D2Structs.h"
 
@@ -517,16 +518,6 @@ extern "C" unsigned short __stdcall ntohs(unsigned short nValue);               
 
 static void* gpReadUserDataReply;                                                                                    // 0x008818D8
 
-class BNGatewayAccess
-{
-public:
-    const char* __stdcall DNS(int nGateway);                                                                 // 0x00518040
-    void __stdcall Load();                                                                                   // 0x005186D0
-    int unk0x00;
-    int unk0x04;
-    int m_nNumGateways;
-    int m_nCurGateway;
-};
 
 struct D2BnAuthInfoPacketStrc
 {
