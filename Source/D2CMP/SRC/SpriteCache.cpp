@@ -1810,11 +1810,8 @@ int __stdcall D2CMPSpriteRequest(D2GfxDataStrc* context)
     return D2CMPSpriteLoadDc6CacheEntry(file, index, count, path, context);
 }
 
-int __stdcall CelGameDirToFileDir(int nDirection, unsigned int nDirections)
-{
-// build: symbol ?gaDirectionIndex64@* 0x006E45A0
-    return gaDirectionIndex64[HELL_FindLowestSetBit(nDirections)][nDirection];
-}
+int __stdcall CelGameDirToFileDir(int nDirection, unsigned int nDirections);
+
 
 // 0x00600D60
 int __stdcall CelGameDirToShadowGameDir(unsigned int nIndex, unsigned int nDirections)

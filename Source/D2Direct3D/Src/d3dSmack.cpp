@@ -58,7 +58,6 @@ extern "C" const char gszFailedToLockMemorySurface[]; // 0x006FC2A4
 
 void __fastcall D3DCORE_LogDDrawError(const char* szWhere, int hResult); // 0x006B20E0
 
-static void __stdcall sub_006B9EB0_CopyWithAlpha(const unsigned short* pSrc, unsigned char* pDst, int nPitch);
 
 extern "C" __declspec(dllimport) void* __stdcall SmackOpen(const char* szName, unsigned int nFlags, unsigned int nExtraBuf); // 0x006CC604
 
@@ -278,20 +277,6 @@ void __fastcall sub_006B9EB0_Shim(unsigned short* pSource, unsigned short* pDest
 
 unsigned char* gpFrameBuffer_009897D0; // 0x009897D0
 
-static void __stdcall sub_006B9EB0_CopyWithAlpha(const unsigned short* pSrc, unsigned char* pDst, int nPitch)
-{
-    for (int nRow = 64; nRow; --nRow)
-    {
-        unsigned short* pOut = (unsigned short*)pDst;
-        for (int i = 0; i < 256; ++i)
-        {
-            pOut[i] = pSrc[i] | 0x8000;
-        }
-        pDst += nPitch;
-        pSrc += 512;
-    }
-}
-
 // 0x006B9F00
 void __cdecl D3DSMACK_UploadSmackFrameBuffer()
 {
@@ -306,7 +291,7 @@ void __cdecl D3DSMACK_UploadSmackFrameBuffer()
     {
         D3DCORE_LogDDrawError("Failed to lock memory surface", hResult);
     }
-    sub_006B9EB0_CopyWithAlpha((const unsigned short*)gpFrameBuffer_009897D0, (unsigned char*)tDesc.lpSurface, tDesc.lPitch);
+    D3DSMACK_CopySmackBlock((unsigned short*)gpFrameBuffer_009897D0, (unsigned short*)tDesc.lpSurface, tDesc.lPitch);
     hResult = gapSmackSurfaces[0]->lpVtbl->Unlock(gapSmackSurfaces[0], 0);
     if (hResult)
     {
@@ -324,7 +309,7 @@ void __cdecl D3DSMACK_UploadSmackFrameBuffer()
     {
         D3DCORE_LogDDrawError("Failed to lock memory surface", hResult);
     }
-    sub_006B9EB0_CopyWithAlpha((const unsigned short*)(gpFrameBuffer_009897D0 + 0x200), (unsigned char*)tDesc.lpSurface, tDesc.lPitch);
+    D3DSMACK_CopySmackBlock((unsigned short*)(gpFrameBuffer_009897D0 + 0x200), (unsigned short*)tDesc.lpSurface, tDesc.lPitch);
     hResult = gapSmackSurfaces[1]->lpVtbl->Unlock(gapSmackSurfaces[1], 0);
     if (hResult)
     {
