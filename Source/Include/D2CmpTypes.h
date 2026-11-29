@@ -60,8 +60,8 @@ struct D2CelStrc
     unsigned char data[1]; // 0x20
 };
 
-// A sprite entry's view of its DC6 frames (at 0x20 of D2CmpSpriteEntryStrc): the frames it loaded, their offsets
-// in the file and the asynchronous read that holds them.
+// A sprite entry's frames (at 0x20 of D2CmpSpriteEntryStrc): the frames it loaded, their offsets in the file, the
+// asynchronous read that holds them and the cache node that owns the entry. The DCC loader's callback gets this part.
 struct D2CmpDC6HeaderStrc
 {
     unsigned char nFlags; // 0x00
@@ -74,6 +74,7 @@ struct D2CmpDC6HeaderStrc
     int bFramesInitialized; // 0x08
     int aOffsets[33]; // 0x0C
     AsyncData* pAsync; // 0x90
+    D2SpriteCacheNodeStrc* pHolder; // 0x94
 };
 
 struct D2CmpSpriteEntryStrc
@@ -87,7 +88,6 @@ struct D2CmpSpriteEntryStrc
     int nArg18; // 0x18
     int nArg1C; // 0x1C
     D2CmpDC6HeaderStrc tHeader; // 0x20
-    D2SpriteCacheNodeStrc* pHolder; // 0xB4
 };
 
 struct D2CmpSpriteFileStrc
@@ -232,7 +232,7 @@ D2_CHECK_SIZE(D2CmpGfxHashEntryStrc, 0x30);
 D2_CHECK_SIZE(D2CmpSpriteEntryStrc, 0xB8);
 D2_CHECK_SIZE(D2CmpSpriteFileStrc, 0x20);
 D2_CHECK_SIZE(D2CmpLoadDescStrc, 0x1C);
-D2_CHECK_SIZE(D2CmpDC6HeaderStrc, 0x94);
+D2_CHECK_SIZE(D2CmpDC6HeaderStrc, 0x98);
 D2_CHECK_SIZE(D2CmpTileStrc, 0x60);
 D2_CHECK_SIZE(D2CmpBitCursorStrc, 0x10);
 D2_CHECK_SIZE(D2CofNodeStrc, 0x20);

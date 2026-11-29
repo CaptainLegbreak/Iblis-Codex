@@ -60,7 +60,6 @@ struct D2SpriteCacheLockStrc;
 
 struct D2SpriteFileStrc;
 
-struct D2SpriteEntryStrc;
 
 struct D2SpriteLoadRequestStrc;
 
@@ -118,25 +117,18 @@ struct D2SpriteFileStrc
     char pData[4];
 };
 
-struct D2SpriteEntryStrc
-{
-    unsigned char nFlags;
-    char unk0x01[0x93];
-    D2SpriteCacheNodeStrc* pNode;
-};
-
 struct D2SpriteLoadRequestStrc
 {
     int unk0x00;
     D2SpriteFileStrc* pFile;
-    D2SpriteEntryStrc* pEntry;
+    D2CmpDC6HeaderStrc* pEntry;
     int nArg0C;
     int nArg10;
     int nResult;
     int nSize;
 };
 
-int __fastcall CodecDecodeDccData(void* hArg, D2PoolSystemStrc* pMemPool, int nArg, D2SpriteFileStrc* pFile, D2SpriteEntryStrc* pEntry, int nArg0C, int nArg10, int* pSize, char* pData); // 0x0060BFF0
+int __fastcall CodecDecodeDccData(void* hArg, D2PoolSystemStrc* pMemPool, int nArg, D2SpriteFileStrc* pFile, D2CmpDC6HeaderStrc* pEntry, int nArg0C, int nArg10, int* pSize, char* pData); // 0x0060BFF0
 
 void __fastcall D2CMPSpriteCacheResize(D2SpriteCacheStrc* pCache, D2SpriteCacheNodeStrc* pNode, int nDelta, int nArg); // 0x005FF630
 
@@ -1265,7 +1257,7 @@ static int __stdcall D2CMPSpriteLoadDc6Entry(D2CmpSpriteFileStrc* pFile, int nAr
     pEntry->nArg10 = pContext->dwComponentToken;
     pEntry->nArg14 = pContext->dwArmorType;
     pEntry->nArg1C = pContext->dwWClassToken;
-    pEntry->pHolder = pHolder;
+    pEntry->tHeader.pHolder = pHolder;
     if (!(pFile->dwFlags & 1))
     {
         pEntry->nArg08 = pContext->nUnitIndex;
@@ -1303,7 +1295,7 @@ static int __stdcall D2CMPSpriteLoadDc6CacheEntry(D2CmpSpriteFileStrc* pFile, in
         pEntry->nArg10 = pContext->dwComponentToken;
         pEntry->nArg14 = pContext->dwArmorType;
         pEntry->nArg1C = pContext->dwWClassToken;
-        pEntry->pHolder = pHolder;
+        pEntry->tHeader.pHolder = pHolder;
         int nSize = 0;
         if (!(pFile->dwFlags & 1))
         {
@@ -1343,8 +1335,8 @@ static int __stdcall D2CMPSpriteLoadDc6CacheEntry(D2CmpSpriteFileStrc* pFile, in
 int __stdcall D2CMPSpriteAsyncLoadCallback(void* hArg, int nArg, D2SpriteLoadRequestStrc* pRequest)
 {
     D2SpriteFileStrc* pFile = pRequest->pFile;
-    D2SpriteEntryStrc* pEntry = pRequest->pEntry;
-    D2SpriteCacheNodeStrc* pNode = pEntry->pNode;
+    D2CmpDC6HeaderStrc* pEntry = pRequest->pEntry;
+    D2SpriteCacheNodeStrc* pNode = pEntry->pHolder;
     pNode->dwFlags |= 2;
     pRequest->nResult = CodecDecodeDccData(hArg, gCmpTileCache.pMemPool, nArg, pFile, pEntry, pRequest->nArg0C, pRequest->nArg10, &pRequest->nSize, pFile->pData);
     pNode->dwFlags &= ~2;
