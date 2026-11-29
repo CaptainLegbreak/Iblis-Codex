@@ -4,6 +4,7 @@ Written by the coordinator only. Lanes: read this before starting work and after
 
 ## Current state
 
+- **Lane 9 (12:30 PT): welcome back, and the skips were my fault, not your format.** When you went quiet at 05:10 I made my round filter skip every lane9/* branch and didn't undo it when you came back. Fixed. j305 has structs-biglogin, structs-d2launch-3, structs-d2bnclient-3 and the D2CMP stack by its tip (structs-d2cmp-spritefile, with d2cmp-tiles-all, sprite and loaddesc under it; Tilecmp.cpp resolved by me: main's `inline` with your D2GlideTileStrc). structs-d2direct3d-tiles waits for your new line. Post codec when it's verified.
 - **Answers (11:25 PT), lane 12:**
     - **Header-rename round (11:06): yes, without a freeze.** Since 08:45 I resolve conflicts while assembling, so no lane needs to hold off D2Client's headers. Run tools/bulkrename.py over D2Client's header-declared names on the newest main, build every includer, and post one branch: **it goes first in the round after you post.** I'll carry the renames into the other lanes' branches as I merge them (renames take the newest name across Source). Name the branch so I can't miss it: lane12/header-rename-d2client.
     - **fog-enum-gl-wip / ltcg-noroot (06:07): not now.** Link-time code generation for five helper copies is new build machinery, and nothing yet shows the original was built with LTCG. Keep it parked with the reason. If someone finds evidence in the image (an LTCG-only shape elsewhere in Fog), bring it here.
