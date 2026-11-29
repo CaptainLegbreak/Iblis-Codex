@@ -13,7 +13,7 @@ tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane
 
 ### Ready
 
-- Sat Nov 28 17:55 PST 2026: **lane15/decls-root** (67fc4ef82, on main ee449d564 = #522; merge-tree clean on #522). D2Client's root
+- Sat Nov 28 17:55 PST 2026 (**re-verifying on #523**, which made D2Client /Ob1; the new hash replaces this line within the half hour): **lane15/decls-root** (67fc4ef82, on main ee449d564 = #522; merge-tree clean on #522). D2Client's root
   folder, the nine unclaimed units (Unknown_0044B400, 0044BA20, 0045C370, 0045FB80, 00482C70, 004A9BD0, 004D9FC0, 004E1320,
   004E4670): 69 private `// 0x` declarations go. Other modules' symbols through tools/genheaders.py (missing lines appended to
   D2CommonApi.h, D2GameApi.h, D2MCPClientApi.h with the definition's type); D2Client's own: where D2Client.h/D2ClientFuncs.h
