@@ -238,7 +238,7 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(); // 0x00
 
 int __cdecl GAME_GetConnectionType(); // 0x0044DB30
 
-void* __fastcall GAME_LoadUiCelFile(const char* szFile); // 0x004520C0
+D2CelFileStrc* __fastcall GAME_LoadUiCelFile(const char* szFile); // 0x004520C0
 
 int __cdecl CURSOR_GetCursorState(); // 0x00468830
 
