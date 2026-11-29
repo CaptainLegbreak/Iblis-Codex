@@ -958,7 +958,7 @@ fallbackLocation:
                             alternate.nX = x;
                             alternate.nY = y;
                             D2ActiveRoomStrc* otherRoom;
-                            D2Common_10136(pRoom,&alternate,1,0x3C01,&otherRoom);
+                            COLLISION_FindFreeSpotNear(pRoom,&alternate,1,0x3C01,&otherRoom);
                             if (otherRoom) unit = MONSTERSPAWN_SpawnWithUnitId(pGame,otherRoom,alternate.nX,alternate.nY,id,mode,node->nUnitId,-1,flags);
                         }
                     }

@@ -162,7 +162,7 @@ int __fastcall POPUP_Draw(D2WinControlStrc* pControl)
         return 0;
     }
 
-    const unsigned char nColor = D2Win_10034_MixRGB(0x3F, 0x3F, 0x3F);
+    const unsigned char nColor = PALETTE_FindPaletteIndex(0x3F, 0x3F, 0x3F);
 
     tagRECT tRect = { pPopUp->controlHeader.nImageX - 5, pPopUp->controlHeader.nImageY - pPopUp->controlHeader.nHeight - 5, pPopUp->controlHeader.nImageX + pPopUp->controlHeader.nWidth + 5, pPopUp->controlHeader.nImageY + 5 };
 

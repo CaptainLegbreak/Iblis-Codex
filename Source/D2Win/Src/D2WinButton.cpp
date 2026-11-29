@@ -79,7 +79,7 @@ extern "C" void __fastcall BUTTON_SetBaseFrame(D2WinButtonStrc* ptBtnData, int n
 }
 
 // 0x00500C20
-static int BUTTON_IsPointInside(D2WinButtonStrc* pButton, int nX, int nY)
+static inline int BUTTON_IsPointInside(D2WinButtonStrc* pButton, int nX, int nY)
 {
     const int nLeft = pButton->controlHeader.nImageX;
     const int nBottom = pButton->controlHeader.nImageY;

@@ -684,7 +684,7 @@ void __fastcall D2SOUNDSMP_SetMasterVolume(int nVolume)
 }
 
 // 0x00515D60
-int __cdecl D2SOUNDSMP_GetMasterVolume()
+inline int __cdecl D2SOUNDSMP_GetMasterVolume()
 {
     return D2SOUND_GetDirectSound() ? gnSoundMasterVolume : 0;
 }
@@ -1082,9 +1082,8 @@ static const unsigned char* __stdcall D2SOUNDSMP_FindRiffChunk(const unsigned ch
     return 0;
 }
 
-// Kept noinline: D2SOUNDSMP_CreateSoundBuffer (0x5153C0) calls this out of line in the image; without it the compiler inlines it there.
 // 0x00516720
-__declspec(noinline) void __fastcall D2SOUNDSMP_InitWaveFormat(D2WaveFormatStrc* pFormat, int nChannels)
+void __fastcall D2SOUNDSMP_InitWaveFormat(D2WaveFormatStrc* pFormat, int nChannels)
 {
     memset(pFormat, 0, sizeof(D2WaveFormatStrc));
     pFormat->wFormatTag = 1;
@@ -1138,27 +1137,27 @@ const unsigned char* __fastcall D2SOUNDSMP_ReadWaveHeader(const unsigned int* pR
     return 0;
 }
 
-static float SOUND_SqrtF(float fValue)
+static inline float SOUND_SqrtF(float fValue)
 {
     return (float)sqrt(fValue);
 }
 
-static float SOUND_LogF(float fValue)
+static inline float SOUND_LogF(float fValue)
 {
     return (float)log(fValue);
 }
 
-static float SOUND_Log2F(float fValue)
+static inline float SOUND_Log2F(float fValue)
 {
     return SOUND_LogF(fValue) / 0.6931472f;
 }
 
-static float SOUND_PowF(float fBase, float fExponent)
+static inline float SOUND_PowF(float fBase, float fExponent)
 {
     return (float)pow(fBase, fExponent);
 }
 
-static double SOUND_GetDistance(float fX, float fY, float fZ)
+static inline double SOUND_GetDistance(float fX, float fY, float fZ)
 {
     return SOUND_SqrtF(fX * fX + fY * fY + fZ * fZ);
 }

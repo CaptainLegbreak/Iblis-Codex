@@ -259,8 +259,7 @@ extern int gnItemsTotalCount; // 0x008426EC
 
 static void D2COMP_CopyTokenPadded(char* pDst, const char* pSrc);
 
-// Kept noinline: a static that takes its arguments in registers; D2COMP_GetCofNode (0x503340) calls it out of line in the image (the #368 case).
-static __declspec(noinline) D2CofDataStrc* __stdcall D2COMP_LoadCofFile(const char* szPath, unsigned int* pnSize);
+static D2CofDataStrc* __stdcall D2COMP_LoadCofFile(const char* szPath, unsigned int* pnSize);
 
 struct D2WinEditBoxStrc;
 
@@ -500,7 +499,7 @@ static D2CofDataStrc* D2COMP_AssertCofData(D2CofDataStrc* pCofData)
 // 0x00503250
 static D2CofDataStrc* __stdcall D2COMP_LoadCofFile(const char* szPath, unsigned int* pnSize)
 {
-    D2CofDataStrc* pCofData = (D2CofDataStrc*)sub_00517079_LoadFile(sub_004FAC80(), szPath, pnSize, ".\\Src\\D2Comp.cpp", 0x3EB);
+    D2CofDataStrc* pCofData = (D2CofDataStrc*)ARCHIVE_AllocateBufferAndReadFile(D2Win_GetArchive(), szPath, pnSize, ".\\Src\\D2Comp.cpp", 0x3EB);
     D2_ASSERT(pCofData, 0x3EC);
     D2_ASSERT(pCofData->nVersion == 20, 0x3F5);
     return pCofData;
@@ -755,9 +754,8 @@ void __fastcall D2COMP_InitGfxData(D2CompositeUnitStrc* pCompositeUnit, D2GfxDat
     }
 }
 
-// Kept noinline: a static that takes its arguments in registers; D2COMP_DrawCompositeShadow (0x503A50) calls it out of line in the image (the #368 case).
 // 0x005038A0
-static __declspec(noinline) void __stdcall D2COMP_SetupGfxData(D2CompositeUnitStrc* pCompositeUnit, unsigned char nComponent, int nFrame, int nDirection, D2GfxDataStrc* pGfxData, D2CelFileStrc* pCelFile)
+static void __stdcall D2COMP_SetupGfxData(D2CompositeUnitStrc* pCompositeUnit, unsigned char nComponent, int nFrame, int nDirection, D2GfxDataStrc* pGfxData, D2CelFileStrc* pCelFile)
 {
     pGfxData->pCelFile = pCelFile;
     pGfxData->nDirection = nDirection;
@@ -1180,7 +1178,7 @@ void __stdcall D2Win_10154(D2CompositeUnitStrc* hCompositeUnit, const Unicode* p
     hCompositeUnit->dwProductCode = dwProductCode;
 }
 
-static int sub_D2Win_10143_ApplyCof(D2CompositeUnitStrc* pCompositeUnit, D2CofNodeStrc* pCofNode, int nMode)
+static inline int sub_D2Win_10143_ApplyCof(D2CompositeUnitStrc* pCompositeUnit, D2CofNodeStrc* pCofNode, int nMode)
 {
     D2CofDataStrc* pCofData = pCofNode->pCofData;
     D2_ASSERT(pCofData, 0x3DD);
@@ -1231,7 +1229,7 @@ void* __stdcall D2COMP_LoadExcelFile(void* hArchive, const char* szName, const c
 {
     char szFilename[260];
     wsprintfA(szFilename, "%s\\%s%s", gszExcelDirectory, szName, szExtension);
-    return sub_00517079_LoadFile(hArchive, szFilename, pnFileSize, ".\\Src\\D2Comp.cpp", 0x958);
+    return ARCHIVE_AllocateBufferAndReadFile(hArchive, szFilename, pnFileSize, ".\\Src\\D2Comp.cpp", 0x958);
 }
 
 // 0x00504430
@@ -1243,7 +1241,7 @@ void* __stdcall D2COMP_CompileTxt(void* hArchive, const char* szName, D2BinField
     {
         char szFilename[260];
         wsprintfA(szFilename, "%s\\%s%s", gszExcelDirectory, szName, ".bin");
-        pFileData = sub_00517079_LoadFile(hArchive, szFilename, &nFileSize, ".\\Src\\D2Comp.cpp", 0x958);
+        pFileData = ARCHIVE_AllocateBufferAndReadFile(hArchive, szFilename, &nFileSize, ".\\Src\\D2Comp.cpp", 0x958);
     }
     else if (!_stricmp(szName, "leveldefs"))
     {
@@ -1821,9 +1819,9 @@ void __cdecl D2Win_10157()
 void __fastcall D2COMP_InitEmblemColorTables()
 {
     for (int i = 0; i < 10; ++i)
-        gabEmblemColor1[i] = D2Win_10034_MixRGB(gaEmblemColorRGB1[i].nRed, gaEmblemColorRGB1[i].nGreen, gaEmblemColorRGB1[i].nBlue);
+        gabEmblemColor1[i] = PALETTE_FindPaletteIndex(gaEmblemColorRGB1[i].nRed, gaEmblemColorRGB1[i].nGreen, gaEmblemColorRGB1[i].nBlue);
     for (int i = 0; i < 10; ++i)
-        gabEmblemColor2[i] = D2Win_10034_MixRGB(gaEmblemColorRGB2[i].nRed, gaEmblemColorRGB2[i].nGreen, gaEmblemColorRGB2[i].nBlue);
+        gabEmblemColor2[i] = PALETTE_FindPaletteIndex(gaEmblemColorRGB2[i].nRed, gaEmblemColorRGB2[i].nGreen, gaEmblemColorRGB2[i].nBlue);
 }
 
 static inline int sub_00505640_IsFemaleClass(int nClass)
@@ -2172,7 +2170,7 @@ void __stdcall D2COMP_InitCompItems()
     };
 
     gpCompItemTypesLinker = FOG_AllocLinker(".\\Src\\D2Comp.cpp", 0xACB);
-    gpCompItemTypesTxt = D2COMP_CompileTxt(sub_004FAC80(), "itemtypes", aItemTypesFields,
+    gpCompItemTypesTxt = D2COMP_CompileTxt(D2Win_GetArchive(), "itemtypes", aItemTypesFields,
         &gnCompItemTypesTxtRecordCount, 0xE4);
 
     D2BinFieldStrc aHitClassFields[] =
@@ -2182,9 +2180,9 @@ void __stdcall D2COMP_InitCompItems()
     };
 
     gpCompHitClassLinker = FOG_AllocLinker(".\\Src\\D2Comp.cpp", 0xAD7);
-    gpCompHitClassTxt = D2COMP_CompileTxt(sub_004FAC80(), "hitclass", aHitClassFields, 0, 4);
+    gpCompHitClassTxt = D2COMP_CompileTxt(D2Win_GetArchive(), "hitclass", aHitClassFields, 0, 4);
 
-    D2COMP_LoadItems(sub_004FAC80());
+    D2COMP_LoadItems(D2Win_GetArchive());
 
     gaItems[1].dwCode = ' til';
     gaItems[1].nItemType = ITEMTYPE_ARMOR;

@@ -91,8 +91,6 @@ void __stdcall sub_00420290_HandleMsg(SMSGHANDLER_PARAMS* pMsg); // 0x00420290
 
 
 
-D2UnitStrc* __cdecl SELECT_GetSelectedUnit(); // 0x00467A10
-
 
 
 
@@ -128,10 +126,6 @@ extern int gnHoverCellX; // 0x00721E4C
 
 extern int gnHoverCellY; // 0x00721E50
 
-extern int gbGameServerReady; // 0x007A0618
-
-
-extern int gbLeavingGame; // 0x007A0620
 
 
 
@@ -151,8 +145,6 @@ extern int gdwGlobal_007BF23F; // 0x007BF23F
 
 extern unsigned char gaTable_007C0EA4[]; // 0x007C0EA4
 
-extern int gbQuestIntroFlagsReady; // 0x007C0ECC
-
 
 extern D2DataTablesStrc* sgptDataTables; // 0x00744304
 
@@ -162,8 +154,6 @@ void __stdcall STATLIST_MergeStatLists(D2UnitStrc* pTarget, D2UnitStrc* pUnit, i
 
 
 int __stdcall ENVIRONMENT_GetPeriodOfDayFromAct(D2DrlgActStrc* pAct, int* pBaseTime); // 0x0061C100
-
-int __fastcall DATATBLS_ApplyRatio(int nValue, int nMultiplier, int nDivisor); // 0x00483360
 
 void __stdcall sub_Z12_EmitUse(int nMin, int nMax, int bModified);
 
@@ -177,8 +167,6 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(); // 0x00
 
 
 
-
-void __fastcall ARCHIVE_FreeClientCellFile(void* pCel); // 0x00478A00
 
 void __fastcall sub_00480930(int nType, int nUnitId); // 0x00480930
 
@@ -212,8 +200,6 @@ extern D2InventoryGridInfoStrc gtPlayerInvGrid; // 0x007BCB88
 void __fastcall sub_004786D0_SendPacket(char nHeader, int nArg1, int nArg2, int nArg3); // 0x004786D0
 
 
-void __fastcall TEXT_OpenTextData(D2UnitStrc* pUnit, D2ItemsTxt* pTxt); // 0x0049FF90
-
 
 int __stdcall UNITS_GetInventoryRecordId(D2UnitStrc* hUnit, int nInvPage, int bLoD); // 0x00621050
 
@@ -223,8 +209,6 @@ int __stdcall sub_0062A0A0(D2UnitStrc* pItem); // 0x0062A0A0
 
 
 
-
-int __fastcall NPCMENU_HandleTradeClick(D2UnitStrc* pPlayer, D2UnitStrc* pItem, int nMode, int nX, int nY, int nArg, int bCheckTick, int bRepairAll); // 0x004B3870
 
 void __cdecl sub_K04_EmitUse(int nValue);
 
@@ -346,8 +330,6 @@ struct D2AuxLevelEntryStrc
     char unk0x0A[2];
 };
 
-D2CelFileStrc* __fastcall ARCHIVE_LoadClientCellFile(const char* szFile, int nType); // 0x004788B0
-
 int __cdecl MONSTER_GetQuestFlags(); // 0x004B32D0
 
 void __fastcall sub_00526F20_ToUnicode(Unicode* pDst, const char* szSrc, int nMaxLength); // 0x00526F20
@@ -417,8 +399,6 @@ extern D2CelFileStrc* gpSuperTransmogrifierCel; // 0x007BCC30
 
 extern D2PanelLabelStrc gaPanelLabels[12]; // 0x006D9AE8
 
-extern void* gpBtnCel; // 0x007BEF7C
-
 extern void* gpCellFile_007BEF78; // 0x007BEF78
 
 extern void* gpCellFile_007BEF10; // 0x007BEF10
@@ -431,8 +411,6 @@ extern D2HirelingIconRecordStrc* gpHirelingRecords_007BEEAC; // 0x007BEEAC
 
 
 
-
-void __fastcall SOUNDHDR_ReleaseCacheEntry(int nId);                                                    // 0x004823E0
 
 void __stdcall INV_UpdateInventoryHover(SMSGHANDLER_PARAMS* pMsg);                                          // 0x004873A0
 
@@ -452,10 +430,6 @@ void __stdcall PATH_SetTargetUnit(D2DynamicPathStrc* pPath, D2UnitStrc* pTargetU
 
 extern int gnCacheEntries_007BC9A4;                                                                         // 0x007BC9A4
 
-extern D2ClientCacheNodeStrc* gpCacheList;                                                         // 0x007BC9B8
-
-
-extern unsigned int gdwCacheUsed;                                                                  // 0x007BC9D0
 
 #define gnGlobal_007BCAA0 (gtPlayerInvRect.nLeft)
 
@@ -562,8 +536,6 @@ void __fastcall sub_004B9070(int nArg); // 0x004B9070
 
 int __stdcall INVENTORY_GetWieldType(D2UnitStrc* pUnit, D2InventoryStrc* pInventory); // 0x0063D340
 
-void __stdcall INV_DrawItemSockets(D2UnitStrc* item, D2InventoryGridInfoStrc* grid, int x, int y); // 0x00483E40
-
 void __fastcall SKILLDESC_BuildSocketFillerText(D2UnitStrc* pItem, Unicode* pText, int nMaxLength); // 0x004E6850
 
 int __stdcall ITEMS_CanBeEquipped(D2UnitStrc* pItem); // 0x0062A4E0
@@ -576,8 +548,6 @@ extern "C" const char gszCmnItemsH[]; // 0x006D9B90
 extern "C" const char gszInvCpp[]; // 0x006D9BC0
 
 extern int gnDialogState; // 0x00721E34
-
-extern unsigned char gabInvHighlightColors[5]; // 0x007BCAD8
 
 extern D2InventoryGridInfoStrc gtNpcInvGrid; // 0x007BCB58
 
@@ -639,8 +609,6 @@ void __cdecl sub_004972B0_InitializePalette(); // 0x004972B0
 
 
 
-extern char gszClientCharName[];                                                                         // 0x007A05C4
-
 void INV_DrawSlotFrame(D2InvCompGridStrc* pCompGrid, int nColor); // 0x00483A70
 
 
@@ -678,8 +646,6 @@ int __cdecl sub_E05_Emit_00489FB0(int nX, int nY); // 0x00489FB0
 
 
 
-
-void __cdecl INV_SetupPanelButtons(); // 0x00487ED0
 
 
 
@@ -803,8 +769,6 @@ extern D2InventoryGridInfoStrc gtCubeGrid;        // 0x007BCB70
 
 void __cdecl sub_0048A730_SwapWeapons(); // 0x0048A730
 
-extern "C" void __cdecl sub_004B90B0_SendState(); // 0x004B90B0
-
 static void __stdcall INV_DrawGridCells(D2InventoryGridInfoStrc* pGrid, int nX, int nY, unsigned char nWidth, unsigned char nHeight, int nColor); // 0x004839D0
 
 
@@ -919,8 +883,6 @@ static void __stdcall INV_DrawCursorPlacement(D2InventoryStrc* pInventory, D2Inv
 
 static void INV_DrawBodyLocPlacement(D2InventoryStrc* pInventory);
 
-void __stdcall INV_DrawUnitInventory(D2UnitStrc* pUnit); // 0x00483FF0
-
 void __stdcall INV_TradeMouseMoveMsg(SMSGHANDLER_PARAMS* pMsg); // 0x004894D0
 
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* hObject); // 0x006CC134
@@ -931,8 +893,6 @@ extern "C" __declspec(dllimport) void* __stdcall CreateFileA(const char* szFileN
 
 
 
-
-void __cdecl sub_00477DD0(); // 0x00477DD0
 
 
 
@@ -980,8 +940,6 @@ extern int gaSpeedTable[][5]; // 0x00721F10
 
 extern int gaClassSpeedOffsets[][2]; // 0x00722078
 
-
-int __fastcall GAME_GetUnitClassId(D2UnitStrc* pUnit); // 0x00451F60
 
 
 
@@ -1043,8 +1001,6 @@ void __stdcall sub_0065C1F0_2(int nInventoryTxtId, int bHigherRes, D2InventoryGr
 
 void __stdcall sub_0065C270_2(int nInventoryTxtId, int bHigherRes, D2InvCompGridStrc* pInvCompGrid, int nComponent); // 0x0065C270
 
-
-void __stdcall INV_DrawRecipeScroll(); // 0x0048BC10
 
 static void __stdcall INV_AppendStackQuantity(D2UnitStrc* pItem, Unicode* pText);
 
@@ -1694,8 +1650,6 @@ static void __stdcall sub_00486BD0_GetItemCell(unsigned int nX, unsigned int nY,
 
 
 
-extern int gbHelpUiOpened;                                                                         // 0x007BEF00
-
 
 
 
@@ -1710,8 +1664,6 @@ extern int gbHelpUiOpened;                                                      
 
 
 extern D2SkillIconStateStrc gtHotkeySlots;                                                      // 0x007C0300
-
-extern int gbSkillSelectRight;                                                                               // 0x007C07FC
 
 
 

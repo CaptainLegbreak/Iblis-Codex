@@ -248,7 +248,7 @@ int __fastcall D2SOUNDUTIL_ReadVxdVersionResource(const char* szFileName, unsign
 }
 
 // 0x00516C40
-unsigned long __fastcall D2SOUNDUTIL_GetVxdVersionInfoSize(const char* szPath)
+inline unsigned long __fastcall D2SOUNDUTIL_GetVxdVersionInfoSize(const char* szPath)
 {
     unsigned long nSize = 0;
     if (!D2SOUNDUTIL_ReadVxdVersionResource(szPath, &nSize, 0) && GetLastError() == 0x7A)
@@ -260,7 +260,7 @@ unsigned long __fastcall D2SOUNDUTIL_GetVxdVersionInfoSize(const char* szPath)
 }
 
 // 0x00516C80
-int __fastcall D2SOUNDUTIL_GetVxdVersionInfo(const char* szPath, unsigned long nSize, void* pBuffer)
+inline int __fastcall D2SOUNDUTIL_GetVxdVersionInfo(const char* szPath, unsigned long nSize, void* pBuffer)
 {
     return D2SOUNDUTIL_ReadVxdVersionResource(szPath, &nSize, pBuffer);
 }

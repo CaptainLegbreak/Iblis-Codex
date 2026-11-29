@@ -913,3 +913,89 @@ extern unsigned int gnNeutralDelay; // 0x007C88C0
 extern unsigned int gnLastRequestTick; // 0x007C88C4
 extern int gnLastRequestSound; // 0x007C88C8
 extern unsigned int gdwFadeTick; // 0x007C89CC
+struct D2CharStatsTxt;
+struct D2InventoryGridInfoStrc;
+int __cdecl WINMAIN_PopStateValue(); // 0x0044B480
+int __stdcall WINMAIN_HandleExtraArgument(const char* szArgument); // 0x0044B5C0
+int __stdcall WINMAIN_HandleArgumentError(const char* szArgument); // 0x0044B5D0
+void __cdecl RECORD_LoadRecordFile(); // 0x00451710
+int __fastcall GAME_GetUnitClassId(D2UnitStrc* pUnit); // 0x00451F60
+D2SkillsTxt* __fastcall SCMD_GetSkillsTxtRecord(int nSkillId); // 0x0045C4B0
+void __fastcall SCMD_ProcessPackets(unsigned char* pData, int nSize); // 0x0045F7B0
+D2UnitStrc* __cdecl SELECT_GetSelectedUnit(); // 0x00467A10
+void __cdecl sub_00477DD0(); // 0x00477DD0
+D2CelFileStrc* __fastcall ARCHIVE_LoadClientCellFile(const char* szFile, int nType); // 0x004788B0
+void __fastcall ARCHIVE_FreeClientCellFile(void* pCel); // 0x00478A00
+int __fastcall DATATBLS_ApplyRatio(int nValue, int nMultiplier, int nDivisor); // 0x00483360
+extern "C" D2CharStatsTxt* __fastcall INV_GetCharStatsTxtRecord(int nClass); // 0x004833E0
+void __stdcall INV_DrawItemSockets(D2UnitStrc* item, D2InventoryGridInfoStrc* grid, int x, int y); // 0x00483E40
+void __stdcall INV_DrawUnitInventory(D2UnitStrc* pUnit); // 0x00483FF0
+void __cdecl INV_SetupPanelButtons(); // 0x00487ED0
+void __stdcall INV_DrawRecipeScroll(); // 0x0048BC10
+void __fastcall TEXT_OpenTextData(D2UnitStrc* pUnit, D2ClientTextDataStrc* pTextData); // 0x0049FF90
+int __fastcall NPCMENU_HandleTradeClick(D2UnitStrc* pPlayer, D2UnitStrc* pItem, int nMode, int nX, int nY, int nArg, int bCheckTick, int bRepairAll); // 0x004B3870
+extern "C" void __cdecl sub_004B90B0_SendState(); // 0x004B90B0
+extern char gszClientCharName[16]; // 0x007A05C4
+extern int gbGameServerReady; // 0x007A0618
+extern int gbLeavingGame; // 0x007A0620
+extern int gnRecordPos; // 0x007A2784
+extern int gnBeltUiRecordRow; // 0x007A5218
+extern D2ClientCacheNodeStrc* gpCacheList; // 0x007BC9B8
+extern unsigned int gdwCacheUsed; // 0x007BC9D0
+extern unsigned char gabInvHighlightColors[5]; // 0x007BCAD8
+extern int gbHelpUiOpened; // 0x007BEF00
+extern void* gpBtnCel; // 0x007BEF7C
+extern int gbSkillSelectRight; // 0x007C07FC
+extern int gbInSkillPanelDraw; // 0x007C0C44
+extern int gbSkillPanelDrawn; // 0x007C0C4C
+extern int gbQuestIntroFlagsReady; // 0x007C0ECC
+void __fastcall WINMAIN_SetExitApplication(int nValue); // 0x0044B880
+void __fastcall CUNIT_TurnTowardPlayer(D2UnitStrc* pUnit); // 0x00464420
+void __cdecl INV_ResetNpcButtonsFromPending(); // 0x00487C20
+void __cdecl INV_EnterNpcMenuState(); // 0x0048A630
+D2UnitStrc* __fastcall MISSILE_CreateClientMissile(D2MissileStrc* pMissileParams); // 0x004CD540
+extern "C" void __cdecl GAME_ConfigureEnvironmentOrDefer(); // 0x0044C820
+extern "C" void __cdecl GAME_UnregisterMouseHandlers(); // 0x0044DCE0
+extern "C" void __cdecl GAME_RegisterMouseHandlers(); // 0x0044DD20
+void __fastcall UI_DrawRectangleBorder(D2RectStrc* pRect); // 0x00452E50
+void __fastcall CUNIT_PlayerFaceUnit(D2UnitStrc* pUnit); // 0x004644E0
+void __fastcall VIEW_FireLevelEvent(int nIndex); // 0x0046B630
+void __fastcall VIEW_SpawnMissileAtObject173(D2UnitStrc* pUnit); // 0x0046B710
+void __fastcall VIEW_SpawnMissileNearObject(D2UnitStrc* unit); // 0x0046B850
+void __fastcall VIEW_SpawnAroundUnit(D2UnitStrc* pUnit, int nMonsterId, int nCount); // 0x0046C320
+void __fastcall INV_PlayCinematic(int nIndex); // 0x00482EF0
+extern "C" void __cdecl INV_StopCinematic(); // 0x00483300
+extern "C" void __cdecl INV_ChainCinematic(); // 0x00483340
+void __cdecl INV_SetRequest(); // 0x00487B70
+void __cdecl INV_AdvancePendingNpcState(); // 0x00487C60
+int __cdecl VIEW_SetNpcMenuMode(); // 0x00487CA0
+void __cdecl INV_SelectFirstButton(); // 0x00487CC0
+void __cdecl INV_SetNpcStateMenuReturn(); // 0x00487D30
+void __cdecl INV_ResetButtonsFromMenuReturn(); // 0x00487D40
+int __cdecl DLIGHTMAP_GetNpcButtonHandled(); // 0x00489870
+extern "C" void __cdecl TEXT_FreeWaypointCels(); // 0x0049C650
+void __cdecl TEXT_DrawOverheadTextList(); // 0x0049DEE0
+void __fastcall TEXT_SetTextCallback(D2TextCallback pfnCallback, void* pContext); // 0x0049E7E0
+void __stdcall TEXT_OpenTextPanel(int bDraw); // 0x0049FBA0
+extern "C" void __fastcall QUESTLOG_SetQuestPacketValue(unsigned int value); // 0x004A3100
+void __stdcall TEXT_QuestLButtonDownMsg(SMSGHANDLER_PARAMS* pMsg); // 0x004A3E40
+int __stdcall TEXT_GetChanceToHit(int nAttackRate); // 0x004A7340
+int __fastcall MONSTER_GetOwnerGUID(D2UnitStrc* pUnit); // 0x004AE130
+void __cdecl sub_004B17A0_ProcessNpcEntries(); // 0x004B17A0
+extern "C" void __fastcall NPCMENU_ClearNpcInventoryAndSound(int nUnitId); // 0x004B3830
+int __fastcall sub_004B8580(D2ClientDialogStrc* pDialog); // 0x004B8580
+int __fastcall SKILLDESC_RollPlayerSeed(int nRange); // 0x004E40A0
+extern D2ViewStrc* gpClientView; // 0x007A0640
+extern void* gpWaypointBackgroundCel; // 0x007BF071
+extern void* gpWaypointActTabsCel; // 0x007BF075
+extern void* gpWaypointIconCel; // 0x007BF079
+extern D2TextCallback gpfnTextCallback; // 0x007BF258
+extern int gnEnvironLevelId; // 0x007C8C7C
+extern int gnEnvironSoundHandle; // 0x007C8C80
+extern int gnWeatherSoundHandle; // 0x007C8C84
+extern "C" int __cdecl PLAYER_GetScreenOffsetX(); // 0x0045AFC0
+extern "C" int __cdecl PLAYER_GetScreenOffsetY(); // 0x0045AFD0
+D2UnitGfxDataStrc* __fastcall CUNIT_GetGfxData(D2UnitStrc* pUnit); // 0x00463E10
+int __fastcall GFX_GetNodeValue(D2UnitStrc* pUnit, int nMode); // 0x0046E570
+void __cdecl CHAT_RecallChatLine(); // 0x0047B9C0
+extern int gnCofMemoryUsed; // 0x007A8918

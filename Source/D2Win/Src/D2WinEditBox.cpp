@@ -211,7 +211,7 @@ extern "C" __declspec(dllimport) int __stdcall OpenClipboard(void* hWnd);       
 extern "C" __declspec(dllimport) void* __stdcall SetClipboardData(unsigned int uFormat, void* hMem);        // 0x006CC52C
 
 // 0x004FDC70
-static int EDITBOX_HasSelection(D2WinEditBoxStrc* pEditBox)
+static inline int EDITBOX_HasSelection(D2WinEditBoxStrc* pEditBox)
 {
     D2_ASSERT(pEditBox, 0x198);
     D2_ASSERT(pEditBox->controlHeader.eType == 1, 0x19A);
@@ -220,9 +220,8 @@ static int EDITBOX_HasSelection(D2WinEditBoxStrc* pEditBox)
     return 0;
 }
 
-// Kept noinline: a static that takes its arguments in registers; EDITBOX_HandleKeyDown (0x4FF050), EDITBOX_PlaceMultiLineCaret (0x4FE3B0), EDITBOX_DeleteSelection (0x4FE9F0) and others call it out of line in the image (the #368 case).
 // 0x004FDCC0
-__declspec(noinline) void __fastcall EDITBOX_ClearSelection(D2WinEditBoxStrc* ptEditData)
+void __fastcall EDITBOX_ClearSelection(D2WinEditBoxStrc* ptEditData)
 {
     D2_ASSERT(ptEditData, 0x1A4);
     D2_ASSERT(ptEditData->controlHeader.eType == D2WIN_EDITBOX, 0x1A6);
@@ -1448,7 +1447,7 @@ int __fastcall EDITBOX_DrawMultiLine(D2WinEditBoxStrc* pEditBox)
         const int nYStart = D2Win_10125() + pEditBox->controlHeader.nImageY - pEditBox->controlHeader.nHeight + pEditBox->nTextInsetY;
         sub_005267E0(wszText, (Unicode*)pEditBox->wszText);
         int nY = nYStart;
-        const unsigned char nShade = D2Win_10034_MixRGB(0x40, 0x40, 0x40);
+        const unsigned char nShade = PALETTE_FindPaletteIndex(0x40, 0x40, 0x40);
 
         char szCaret[] = "_";
         UnicodeChar wszCaret[2];
@@ -1644,7 +1643,7 @@ int __fastcall EDITBOX_DrawSingleLine(D2WinEditBoxStrc* pEditBox)
 
         if (EDITBOX_HasSelection(pEditBox))
         {
-            const unsigned char nShade = D2Win_10034_MixRGB(0x40, 0x40, 0x40);
+            const unsigned char nShade = PALETTE_FindPaletteIndex(0x40, 0x40, 0x40);
             UnicodeChar wszHead[256];
             UnicodeChar wszSelected[256];
             UnicodeChar wszTail[256];

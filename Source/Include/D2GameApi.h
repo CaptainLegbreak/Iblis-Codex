@@ -13,3 +13,7 @@ void __stdcall GAME_CloseAllGames(); // 0x0052E9C0
 int __stdcall GAME_UpdateClients(int bForceUpdate1, int bForceUpdate2); // 0x0052FD90
 int __stdcall GAME_Initialize(); // 0x00530690
 void __fastcall PLAYER_SetVirtualPlayerCount(int nPlayers); // 0x00535780
+
+struct D2GameDataTableStrc;
+int __stdcall GAME_Shutdown(); // 0x0052C030
+void __stdcall GAME_InitGameDataTable(D2GameDataTableStrc* pGameDataTbl, void* pGameList); // 0x0052C0A0

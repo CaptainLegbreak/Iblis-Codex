@@ -18,7 +18,7 @@ D2CelFileStrc* __fastcall ARCHIVE_LoadCellFile(const char* szFile, int nType)
     char szPath[260];
     strcpy(szPath, szFile);
     strcat(szPath, D2CMPGetGfxFileExtension(nType));
-    void* pFile = sub_00517079_LoadFile(0, szPath, 0, ".\\Src\\D2WinArchive.cpp", 0x41);
+    void* pFile = ARCHIVE_AllocateBufferAndReadFile(0, szPath, 0, ".\\Src\\D2WinArchive.cpp", 0x41);
     D2CelFileStrc* pCellFile;
     CelFileNormalize((D2CelFileStrc*)pFile, &pCellFile, ".\\Src\\D2WinArchive.cpp", 0x42, -1, 0);
     return pCellFile;
@@ -30,7 +30,7 @@ D2CelFileStrc* __fastcall ARCHIVE_LoadCellFileWithFileSize(const char* szFile, u
     char szPath[260];
     strcpy(szPath, szFile);
     strcat(szPath, D2CMPGetGfxFileExtension(nType));
-    void* pFile = sub_00517079_LoadFile(0, szPath, pFileSize, ".\\Src\\D2WinArchive.cpp", 0x52);
+    void* pFile = ARCHIVE_AllocateBufferAndReadFile(0, szPath, pFileSize, ".\\Src\\D2WinArchive.cpp", 0x52);
     D2CelFileStrc* pCellFile;
     CelFileNormalize((D2CelFileStrc*)pFile, &pCellFile, ".\\Src\\D2WinArchive.cpp", 0x53, -1, 0);
     return pCellFile;

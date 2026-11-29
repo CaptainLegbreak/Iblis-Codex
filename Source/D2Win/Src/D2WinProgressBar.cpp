@@ -60,7 +60,7 @@ int __fastcall PROGRESSBAR_Draw(D2WinControlStrc* pControl)
         return 0;
     }
 
-    const unsigned char nColor = D2Win_10034_MixRGB(0xFF, 0, 0);
+    const unsigned char nColor = PALETTE_FindPaletteIndex(0xFF, 0, 0);
     D2GFX_DrawBox(
         pProgressBar->controlHeader.nImageX,
         pProgressBar->controlHeader.nImageY,

@@ -59,7 +59,7 @@ struct D2UnitStrc;
 struct D2ViewStrc;
 struct D2WallRoomArgStrc;
 struct D2WaypointDataStrc;
-struct D2WeatherStrc;
+struct D2DataArrayStrc;
 struct D2WinControlStrc;
 struct Message;
 struct Rectangle;
@@ -236,8 +236,8 @@ extern const unsigned short gawPeriodOfDayStr[]; // 0x006DBD88
 extern float gfPhaseLevel; // 0x007A89A0
 extern int (__cdecl* gpfnGlobal_00726F91)(); // 0x00726F91
 extern int (__cdecl* gpfnGlobal_007272EB)(); // 0x007272EB
-extern int __cdecl CUNIT_IsPlayerDeadOrMissing(); // 0x00463DF0
-extern int __fastcall AUTOMAP_IsCursorOverMiniPanelButton(SMSGHANDLER_PARAMS*); // 0x00498DC0
+int __cdecl CUNIT_IsPlayerDeadOrMissing(); // 0x00463DF0
+int __fastcall AUTOMAP_IsCursorOverMiniPanelButton(SMSGHANDLER_PARAMS* pMsg); // 0x00498DC0
 extern int __fastcall sub_004B9A00_Sound(int,void*,int,int,int); // 0x004B9A00
 extern int __stdcall sub_004150E0_SaveValue(const char*,const char*,int,int); // 0x004150E0
 extern int gaBeltKeys[4]; // 0x00722404
@@ -412,7 +412,7 @@ int __cdecl D2SOUND_IsPositionalSoundEnabled(); // 0x00513B60
 int __cdecl D2SOUND_GetSoundMixerOption(); // 0x00514C90
 int __cdecl D2SOUND_GetOptionsMusicOption(); // 0x00514D80
 int __cdecl CLIENT_IsConnected(); // 0x0052A640
-int __fastcall ARCHIVE_LoadExpansionArchives(int (__cdecl* pfnPlayDisc)(), int (__cdecl* pfnExpansionDisc)(), int nUnused, D2ConfigStrc* pCfg); // 0x004FAEC0
+int __fastcall ARCHIVE_LoadExpansionArchives(int (__cdecl* pfnPlayDisc)(), int (__cdecl* pfnExpansionDisc)(), void* pFile, D2ConfigStrc* pCfg); // 0x004FAEC0
 int __fastcall ARCHIVE_OpenFile(void* hArchive, const char* szFilePath, void** phFile, int bFileNotFoundLogSkipped); // 0x00516E46
 int __fastcall D2GFX_SetOption(int nOption, int nValue); // 0x004F52B0
 int __fastcall MONSTERS_GetActFromHirelingTxt(int bExpansion, int nClassId, unsigned short nNameId); // 0x00663750
@@ -723,7 +723,7 @@ int __fastcall GFX_DrawUnitShadow(D2UnitStrc* pUnit); // 0x00471620
 void __fastcall sub_00472DA0(int nX, int nY, int nSubX, int nSubY); // 0x00472DA0
 void __fastcall sub_00472EC0(int nX, int nY, int nSubX, int nSubY); // 0x00472EC0
 void __fastcall VIEW_SetViewRects(D2ViewStrc* pView, int nLeft, int nTop, int nRight, int nBottom); // 0x00476000
-void __fastcall SCMD_StartTimedEffect(int nArg1, int nArg2, int nArg3, int nArg4); // 0x00476A80
+void __fastcall SCMD_StartTimedEffect(int nArg0, int nArg1, int nArg2, int nArg3); // 0x00476A80
 void __fastcall ROSTER_ToggleLoot(D2StoredUnitRecordStrc* pEntry); // 0x00479DA0
 void __fastcall ROSTER_ToggleMute(D2StoredUnitRecordStrc* pEntry); // 0x00479DE0
 void __fastcall ROSTER_ToggleSquelch(D2StoredUnitRecordStrc* pEntry); // 0x00479E20
@@ -773,8 +773,8 @@ void __fastcall D2SOUNDSMP_SetMasterVolume(int nVolume); // 0x00515CE0
 void __fastcall D2SOUNDSMP_StopSound(D2SoundStrc* pSound); // 0x00515EE0
 void __fastcall sub_005179A4_VirtualFree(void* pMemory); // 0x005179A4
 void __fastcall PLAYER_SetVirtualPlayerCount(int nPlayers); // 0x00535780
-void __fastcall DATAARRAYS_Reset(D2WeatherStrc* pArray); // 0x006BCAC0
-void __fastcall DATAARRAYS_FreeEntry(D2WeatherStrc* pArray, int nSlot); // 0x006BCCD0
+void __fastcall DATAARRAYS_Reset(D2DataArrayStrc* pArray); // 0x006BCAC0
+void __fastcall DATAARRAYS_FreeEntry(D2DataArrayStrc* pArray, int nSlot); // 0x006BCCD0
 void __stdcall CHAT_CopyHoverMsgToBuffer(D2HoverTextStrc* pHoverMsg, char* szMessage); // 0x006611E0
 void __stdcall CHAT_SetLangIdInHoverMsg(D2HoverTextStrc* pHoverMsg, unsigned char nLangId); // 0x00661230
 void __stdcall COLLISION_ResetMask(D2ActiveRoomStrc* pRoom, int nX, int nY, unsigned short nMask); // 0x0064CBE0

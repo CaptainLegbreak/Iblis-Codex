@@ -1612,9 +1612,8 @@ static int __stdcall CHATDLG_ReadRegValueHKLM(const char* szSubKey, const char* 
     return RegCloseKey(hKey) == 0;
 }
 
-// Kept noinline: COMCALLBACK_BuildCreateGamePanel (0x4453B0) calls this out of line in the image; without it the compiler inlines it there.
 // 0x0043DAD0
-__declspec(noinline) int __fastcall CHATDLG_SetMainControlState(int bSet)
+int __fastcall CHATDLG_SetMainControlState(int bSet)
 {
     sub_004F9740_SetControlState(gpControlMain, bSet);
     return 1;
@@ -1688,9 +1687,8 @@ int __stdcall CHATDLG_OnReceiveTick(SMSGHANDLER_PARAMS* pMsg)
     return 1;
 }
 
-// Kept noinline: CHATDLG_CreateJoinScreen (0x445DF0) calls this out of line in the image; without it the compiler inlines it there.
 // 0x0043DC30
-__declspec(noinline) int __cdecl CHATDLG_GetConnectStatus()
+int __cdecl CHATDLG_GetConnectStatus()
 {
 // build: symbol ?gpCharInfo@* 0x0077BBD8
     if (gpCharInfo->nByte22D && !MCPCONNECT_QueryAddress())
@@ -1987,7 +1985,7 @@ static void CHATDLG_PostChatMessage(const char* szText, int nColor, int bClear)
 }
 
 // 0x0043E370
-D2ChatMessageStrc* __cdecl CHATDLG_PopChatMessage()
+inline D2ChatMessageStrc* __cdecl CHATDLG_PopChatMessage()
 {
     D2ChatMessageStrc* pMessage = 0;
     EnterCriticalSection(&gtChatLock);
@@ -2680,9 +2678,8 @@ int __stdcall CHATDLG_GetUserDataReply(int nUnused)
     return 1;
 }
 
-// Kept noinline: CHARSEL_SubmitProfile (0x443F80) calls this out of line in the image; without it the compiler inlines it there.
 // 0x0043F5F0
-__declspec(noinline) int __fastcall CHATDLG_WriteUserData(int nA, int nB, int nC, int nD)
+int __fastcall CHATDLG_WriteUserData(int nA, int nB, int nC, int nD)
 {
     D2LaunchRecord3Strc tRecord;
     tRecord.nValue0 = nB;
@@ -2691,7 +2688,7 @@ __declspec(noinline) int __fastcall CHATDLG_WriteUserData(int nA, int nB, int nC
     return gpLaunchFuncs->pfnBattleWriteUserData(nA, 3, &gKey_0070CD54, &tRecord);
 }
 
-static void PrintTextBox(const Unicode* pText, int nColor)
+static inline void PrintTextBox(const Unicode* pText, int nColor)
 {
     if (gpChatTextBox)
         D2Win_10051((D2WinTextBoxStrc*)gpChatTextBox, pText, nColor, 0, 1);
@@ -2794,9 +2791,8 @@ int __cdecl sub_0043F840_AlwaysOne()
     return 1;
 }
 
-// Kept noinline: sub_004438C0_OnCancel (0x4438C0) calls this out of line in the image; without it the compiler inlines it there.
 // 0x0043F850
-__declspec(noinline) int __cdecl CHARSEL_CancelGameCreate()
+int __cdecl CHARSEL_CancelGameCreate()
 {
     VIEW_SendMcpCancelGameCreate();
     sub_00449E50_SetValue(0);
@@ -2848,7 +2844,7 @@ void __cdecl CHATDLG_ResetLaunchState()
 }
 
 // 0x0043F930
-int __stdcall CHATDLG_SetCallback(int nUnused, D2LaunchCallback pfnCallback)
+inline int __stdcall CHATDLG_SetCallback(int nUnused, D2LaunchCallback pfnCallback)
 {
     D2_ASSERT(pfnCallback, 0x559);
 // build: symbol ?CHATDLG_ResetLaunchState@* 0x0043F8C0
@@ -4729,9 +4725,8 @@ void __fastcall CHATDLG_SetPendingText(const char* szText, unsigned short wReque
     gnPendingId = wRequestId;
 }
 
-// Kept noinline: CHATDLG_OnTick (0x441500) calls this out of line in the image; without it the compiler inlines it there.
 // 0x00442E00
-__declspec(noinline) void __cdecl CHATDLG_SendPendingText()
+void __cdecl CHATDLG_SendPendingText()
 {
     if (gnPendingId != -1)
     {
@@ -5522,9 +5517,8 @@ int __stdcall CHATDLG_OnLadderSelect(int nArg)
     return 1;
 }
 
-// Kept noinline: CHATDLG_FillLadderList (0x4403F0) calls this out of line in the image; without it the compiler inlines it there.
 // 0x00443F50
-__declspec(noinline) void __fastcall CHATDLG_CopyName(char* szDest)
+void __fastcall CHATDLG_CopyName(char* szDest)
 {
     SStrCopy(szDest, gszPendingEntryName, 0x7FFFFFFF);
 }
@@ -5812,9 +5806,8 @@ int __cdecl sub_00444020_CreateControls()
     return 1;
 }
 
-// Kept noinline: CHATDLG_OnProfileClose (0x43F720), CHATDLG_ResetLaunchState (0x43F8C0) call this out of line in the image; without it the compiler inlines it there.
 // 0x00444E20
-__declspec(noinline) int __cdecl CHATDLG_DestroyGameListControls()
+int __cdecl CHATDLG_DestroyGameListControls()
 {
     sub_004F95C0_ControlDestroy(&gpHelpBckgImage);
     sub_004F95C0_ControlDestroy(&gpControl_00798CB0);

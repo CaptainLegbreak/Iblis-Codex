@@ -6,6 +6,7 @@
 #include "D2ClientFuncs.h"
 #include "D2Structs.h"
 #include "D2ClientGame.h"
+#include "FogDataArray.h"
 #include "D2CelContext.h"
 #include "FogApi.h"
 #include "D2CommonApi.h"
@@ -23,9 +24,9 @@ extern "C" double __cdecl fabs(double x);
 
 static int __stdcall GFX_RollAct5Weather(int bForce); // 0x004726F0
 
-D2WeatherStrc* __fastcall DATAARRAYS_Create(const char* szName, int nCount, int nRecordSize); // 0x006BCA10
+D2DataArrayStrc* __fastcall DATAARRAYS_Create(const char* szName, int nCount, int nRecordSize); // 0x006BCA10
 void __fastcall DATAARRAYS_Destroy(void* pBlock); // 0x006BCA90
-void __fastcall DATAARRAYS_Initialize(D2WeatherStrc* pArray); // 0x006BCCC0
+void __fastcall DATAARRAYS_Initialize(D2DataArrayStrc* pArray); // 0x006BCCC0
 int __stdcall GFX_RollAct5Weather(int nArg); // 0x004726F0
 extern "C" const char gszEmptyAssertText; // 0x006CC837
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
@@ -77,11 +78,11 @@ __forceinline unsigned int RNG_RollLimitedRef(D2SeedStrc* pSeed, const int& nMax
     return nRoll & (nMask - 1);
 }
 
-static D2WeatherStrc* gpWeatherParticles; // 0x007A8A04
+static D2DataArrayStrc* gpWeatherParticles; // 0x007A8A04
 
-static D2WeatherStrc* gpWeatherSplashes; // 0x007A89FC
+static D2DataArrayStrc* gpWeatherSplashes; // 0x007A89FC
 
-static D2WeatherStrc* gpWeatherBubbles; // 0x007A8A00
+static D2DataArrayStrc* gpWeatherBubbles; // 0x007A8A00
 
 int gnBaseWindAngleMin; // 0x007A89DC
 
@@ -149,7 +150,7 @@ struct D2ActiveRoomStrc;
 struct D2GfxLightStrc;
 
 
-int __fastcall DATAARRAYS_AllocateHandle(D2WeatherStrc* pArray);                                             // 0x006BCB40
+unsigned int __fastcall DATAARRAYS_AllocateHandle(D2DataArrayStrc* pArray);                                             // 0x006BCB40
 
 static inline unsigned __int64 sub_U01_RollSeedInline(D2SeedStrc* pSeed)
 {
@@ -192,7 +193,7 @@ extern "C" const char gszEmptyAssertText; // 0x006CC837
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode);
 
 int __fastcall SEED_RollInRange(D2SeedStrc* pSeed, int nOffset, int nRange); // 0x00472280
-int __fastcall DATAARRAYS_AllocateHandle(D2WeatherStrc* pArray); // 0x006BCB40
+unsigned int __fastcall DATAARRAYS_AllocateHandle(D2DataArrayStrc* pArray); // 0x006BCB40
 
 struct D2WeatherLineStrc
 {
@@ -202,7 +203,7 @@ struct D2WeatherLineStrc
     int nY2;
 };
 extern D2WeatherLineStrc gaWeatherLines[]; // 0x006D6E78
-void __fastcall GFX_DrawWeatherSplashes(D2WeatherStrc* pWeather, D2WeatherLayerStateStrc* pState); // 0x00473A70
+void __fastcall GFX_DrawWeatherSplashes(D2DataArrayStrc* pWeather, D2WeatherLayerStateStrc* pState); // 0x00473A70
 int __fastcall sub_004B9A00(int nSoundId, int nArg1, int nArg2, int nArg3, int nArg4);
 extern "C" void __cdecl GFX_DrawPanelShade(); // 0x004736C0
 void __cdecl GFX_DrawWeatherParticles(); // 0x00473470
@@ -234,7 +235,7 @@ extern "C" __declspec(noreturn) void __cdecl exit(int nCode);                   
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
 
 int __fastcall SEED_RollInRange(D2SeedStrc* pSeed, int nOffset, int nRange);                                 // 0x00472280
-int __fastcall DATAARRAYS_AllocateHandle(D2WeatherStrc* pArray);                                             // 0x006BCB40
+unsigned int __fastcall DATAARRAYS_AllocateHandle(D2DataArrayStrc* pArray);                                             // 0x006BCB40
 void __fastcall GFX_StepSplashes(int nUnused);                                                     // 0x00472C80
 void __fastcall GFX_StepBubbles(int nUnused);                                                      // 0x00472D10
 void __stdcall GFX_StepWeatherPhase(D2SeedStrc* pSeed);                                                   // 0x00473E50
@@ -248,7 +249,7 @@ static void GFX_InitParticle(D2SeedStrc* pSeed); // 0x00473090
 void __stdcall GFX_StepParticles(D2SeedStrc* pSeed);                                              // 0x004732C0
 
 int __fastcall SEED_RollInRange(D2SeedStrc* pSeed, int nOffset, int nRange);                                 // 0x00472280
-int __fastcall DATAARRAYS_AllocateHandle(D2WeatherStrc* pArray);                                             // 0x006BCB40
+unsigned int __fastcall DATAARRAYS_AllocateHandle(D2DataArrayStrc* pArray);                                             // 0x006BCB40
 void __fastcall GFX_StepSplashes(int nUnused);                                                     // 0x00472C80
 void __fastcall GFX_StepBubbles(int nUnused);                                                      // 0x00472D10
 void __stdcall GFX_StepWeatherPhase(D2SeedStrc* pSeed);                                                   // 0x00473E50
@@ -435,7 +436,7 @@ void __cdecl GFX_ResetWeather()
 {
 // build: symbol ?DATAARRAYS_Reset@* 0x006BCAC0
     DATAARRAYS_Reset(gpWeatherParticles);
-    D2_ASSERT(!gpWeatherParticles->nCount, 0x15B);
+    D2_ASSERT(!gpWeatherParticles->nUsed, 0x15B);
 }
 
 // 0x00472590
@@ -448,7 +449,7 @@ static inline void __stdcall GFX_SetSplash(int bForce, int bValue)
     if (bValue != gbWeatherSplash || bForce)
     {
         DATAARRAYS_Reset(gpWeatherParticles);
-        D2_ASSERT(!gpWeatherParticles->nCount, 0x15B);
+        D2_ASSERT(!gpWeatherParticles->nUsed, 0x15B);
     }
     gbWeatherSplash = bValue;
 }
@@ -658,8 +659,8 @@ void __fastcall sub_00472C50_StartLightning(int nArg)
 void __fastcall GFX_StepSplashes(int nUnused)
 {
     const int bPerspective = sub_004F51D0_IsPerspective();
-    D2WeatherSplashStrc* pSplash = gpWeatherSplashes->pRecords;
-    for (int i = 0; i <= gpWeatherSplashes->nLastParticle; i += 1, ++pSplash)
+    D2WeatherSplashStrc* pSplash = reinterpret_cast<D2WeatherSplashStrc*>(gpWeatherSplashes->pEntries);
+    for (int i = 0; i <= gpWeatherSplashes->nLastUsed; i += 1, ++pSplash)
     {
         if (!pSplash->bActive)
             continue;
@@ -686,8 +687,8 @@ void __fastcall GFX_StepSplashes(int nUnused)
 void __fastcall GFX_StepBubbles(int nUnused)
 {
     const int bPerspective = sub_004F51D0_IsPerspective();
-    D2WeatherSplashStrc* pSplash = gpWeatherBubbles->pRecords;
-    for (int i = 0; i <= gpWeatherBubbles->nLastParticle; i += 1, ++pSplash)
+    D2WeatherSplashStrc* pSplash = reinterpret_cast<D2WeatherSplashStrc*>(gpWeatherBubbles->pEntries);
+    for (int i = 0; i <= gpWeatherBubbles->nLastUsed; i += 1, ++pSplash)
     {
         if (!pSplash->bActive)
             continue;
@@ -720,7 +721,7 @@ void __fastcall sub_00472DA0_CreateSplash(int nX, int nY, int nFixX, int nFixY)
     if (nRecord == -1)
         return;
 
-    D2WeatherSplashStrc* pSplash = &gpWeatherSplashes->pRecords[(short)(nRecord >> 16)];
+    D2WeatherSplashStrc* pSplash = &reinterpret_cast<D2WeatherSplashStrc*>(gpWeatherSplashes->pEntries)[(short)(nRecord >> 16)];
     if (D2GFX_CheckPerspective())
     {
         pSplash->nX = (SEED_RollInRange(pSeed, 0, 5) << 16) + nFixX;
@@ -756,7 +757,7 @@ void __fastcall sub_00472EC0_CreateBubble(int nX, int nY, int nFixX, int nFixY)
     if (nRecord == -1)
         return;
 
-    D2WeatherSplashStrc* pBubble = &gpWeatherBubbles->pRecords[(short)(nRecord >> 16)];
+    D2WeatherSplashStrc* pBubble = &reinterpret_cast<D2WeatherSplashStrc*>(gpWeatherBubbles->pEntries)[(short)(nRecord >> 16)];
     int nNewY;
     if (D2GFX_CheckPerspective())
     {
@@ -835,7 +836,7 @@ static void GFX_InitParticle(D2SeedStrc* pSeed)
         return;
     }
 
-    D2WeatherParticleStrc* pParticle = &gpWeatherParticles->pParticles[(short)(nRecord >> 0x10)];
+    D2WeatherParticleStrc* pParticle = &reinterpret_cast<D2WeatherParticleStrc*>(gpWeatherParticles->pEntries)[(short)(nRecord >> 0x10)];
     pParticle->bDrop = 0;
     pParticle->nX = SEED_RollInRange(pSeed, 0, gnScreenWidth);
     pParticle->nYEnd = SEED_RollInRange(pSeed, 0x28, gnScreenHeight - 0x57);
@@ -904,8 +905,8 @@ void __stdcall GFX_StepParticles(D2SeedStrc* pSeed)
         fScale = (float)(gfPhaseLevel * (double)0.15f + (double)0.85f);
     }
 
-    D2WeatherParticleStrc* pParticle = gpWeatherParticles->pParticles;
-    for (int i = 0; i <= gpWeatherParticles->nLastParticle; ++i, ++pParticle)
+    D2WeatherParticleStrc* pParticle = reinterpret_cast<D2WeatherParticleStrc*>(gpWeatherParticles->pEntries);
+    for (int i = 0; i <= gpWeatherParticles->nLastUsed; ++i, ++pParticle)
     {
         if (!pParticle->bActive)
         {
@@ -929,7 +930,7 @@ void __stdcall GFX_StepParticles(D2SeedStrc* pSeed)
             {
                 DATAARRAYS_FreeEntry(gpWeatherParticles, i << 16);
 // build: symbol ?gnPhaseLevel@* 0x007A89E0
-                if (gpWeatherParticles->nCount < gnPhaseLevel)
+                if (gpWeatherParticles->nUsed < gnPhaseLevel)
                 {
                     GFX_InitParticle(pSeed);
                 }
@@ -987,8 +988,8 @@ void __cdecl GFX_DrawWeatherParticles()
         break;
     }
 
-    D2WeatherParticleStrc* pParticle = gpWeatherParticles->pParticles;
-    for (int i = 0; i <= gpWeatherParticles->nLastParticle; ++i, ++pParticle)
+    D2WeatherParticleStrc* pParticle = reinterpret_cast<D2WeatherParticleStrc*>(gpWeatherParticles->pEntries);
+    for (int i = 0; i <= gpWeatherParticles->nLastUsed; ++i, ++pParticle)
     {
         if (!pParticle->bActive)
             continue;
@@ -1081,7 +1082,7 @@ int __cdecl sub_00473770_IsMudLevel()
 static void GFX_StepWind(D2SeedStrc* pSeed)
 {
 // build: symbol ?gnPhaseLevel@* 0x007A89E0
-    while (gpWeatherParticles->nCount < gnPhaseLevel)
+    while (gpWeatherParticles->nUsed < gnPhaseLevel)
     {
         GFX_InitParticle(pSeed);
     }
@@ -1189,14 +1190,14 @@ void __cdecl sub_00473910_UpdateWeather()
         }
     }
 
-    if (bRain && gpWeatherParticles->nCount)
+    if (bRain && gpWeatherParticles->nUsed)
     {
         GFX_DrawWeatherParticles();
     }
 }
 
 // 0x00473A70
-void __fastcall GFX_DrawWeatherSplashes(D2WeatherStrc* pWeather, D2WeatherLayerStateStrc* pState)
+void __fastcall GFX_DrawWeatherSplashes(D2DataArrayStrc* pWeather, D2WeatherLayerStateStrc* pState)
 {
     const int bPerspective = D2GFX_CheckPerspective();
     int nOffset = 0;
@@ -1219,8 +1220,8 @@ void __fastcall GFX_DrawWeatherSplashes(D2WeatherStrc* pWeather, D2WeatherLayerS
     }
 
     D2GfxDataStrc tGfxData = {};
-    D2WeatherSplashStrc* pRecord = pWeather->pRecords;
-    for (int i = 0; i <= pWeather->nLastParticle; ++i, ++pRecord)
+    D2WeatherSplashStrc* pRecord = reinterpret_cast<D2WeatherSplashStrc*>(pWeather->pEntries);
+    for (int i = 0; i <= pWeather->nLastUsed; ++i, ++pRecord)
     {
         if (!pRecord->bActive)
         {
@@ -1264,11 +1265,11 @@ void __fastcall GFX_DrawWeatherSplashes(D2WeatherStrc* pWeather, D2WeatherLayerS
 // 0x00473C00
 void __cdecl sub_00473C00_DrawWeatherLayers()
 {
-    if (gpWeatherSplashes->nCount)
+    if (gpWeatherSplashes->nUsed)
     {
         GFX_DrawWeatherSplashes(gpWeatherSplashes, &gtSplashCels);
     }
-    if (gpWeatherBubbles->nCount)
+    if (gpWeatherBubbles->nUsed)
     {
         GFX_DrawWeatherSplashes(gpWeatherBubbles, &gtBubbleCels);
     }
@@ -1386,7 +1387,7 @@ void __cdecl GFX_ToggleWeather()
         D2_ASSERT(CUNIT_GetPlayerUnit(), 0x137);
         gnPhaseLevel = 0;
         DATAARRAYS_Reset(gpWeatherParticles);
-        D2_ASSERT(!gpWeatherParticles->nCount, 0x15B);
+        D2_ASSERT(!gpWeatherParticles->nUsed, 0x15B);
     }
     else
     {
@@ -1451,13 +1452,13 @@ void __cdecl GFX_UpdateWeather()
 
     if (!bRain && gbRainActive)
     {
-        if (gpWeatherParticles->nCount)
+        if (gpWeatherParticles->nUsed)
         {
 // build: symbol ?DATAARRAYS_Reset@* 0x006BCAC0
             DATAARRAYS_Reset(gpWeatherParticles);
         }
 
-        if (gpWeatherSplashes->nCount)
+        if (gpWeatherSplashes->nUsed)
         {
             DATAARRAYS_Reset(gpWeatherSplashes);
         }
@@ -1465,7 +1466,7 @@ void __cdecl GFX_UpdateWeather()
 
     if (!bMud && gbMudActive)
     {
-        if (gpWeatherBubbles->nCount)
+        if (gpWeatherBubbles->nUsed)
         {
             DATAARRAYS_Reset(gpWeatherBubbles);
         }
@@ -1488,7 +1489,7 @@ void __cdecl GFX_UpdateWeather()
     gnWeatherLastTick = nTick;
     if (bRain)
     {
-        if (gpWeatherParticles->nCount)
+        if (gpWeatherParticles->nUsed)
         {
             GFX_StepParticles(pSeed);
         }

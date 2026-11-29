@@ -46,3 +46,9 @@ void __cdecl VIEW_SendMcpMotdRequest(); // 0x0044AA50
 void __cdecl VIEW_SendMcpCancelGameCreate(); // 0x0044AA80
 int __fastcall WINMAIN_SendMcpCharRank(const char* szName, int nB, int nC); // 0x0044AAE0
 extern "C" void __fastcall sub_0044B210_StoreSlots(unsigned int first, unsigned int second); // 0x0044B210
+
+extern int gdwMcpGameHash; // 0x00798F88
+extern unsigned short gwMcpRequestId; // 0x00798F8C
+extern int gnMcpGameToken; // 0x00798FB0
+extern char gszMcpGameServerIP[0x12]; // 0x007992CC
+extern unsigned char gabChunkBuffer[0x7000]; // 0x00799318

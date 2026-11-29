@@ -11,7 +11,6 @@ struct D2StaticPathStrc;
 struct D2InventoryStrc;
 struct D2GfxLightStrc;
 struct D2MissilesTxt;
-extern D2DataTablesStrc* sgptDataTables;  // 0x00744304
 int __fastcall ITEM_GetTargetPosition(D2UnitStrc* pUnit, int* pX, int* pY);                         // 0x004C52E0
 void __fastcall MISSILE_CreateBurstAt(D2UnitStrc* pMissile, int nX, int nY, int nCount, int nMissile, int nSkill, int nLevel, int nPerStep, int nMult); // 0x004CED60
 static inline D2SkillsTxt* SKILLS_GetSkillsTxtRecordForceInline(int nSkillId)
