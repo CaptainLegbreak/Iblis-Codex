@@ -415,7 +415,7 @@ int D2BigPairStrc::SetModulus(int nSize1, const unsigned char* pData1, int nSize
 // 0x00528660
 void D2BigPairStrc::MakeVerifier(const char* szName, const char* szPassword, unsigned char* pSalt, unsigned char* pVerifier)
 {
-    sub_00527E70_RandomBytes(pSalt, 0x20);
+    RandomBytes(pSalt, 0x20);
     D2StormBigStrc* hExp;
     pState->ComputePrivateKey(pSalt, szName, szPassword, &hExp);
     D2StormBigStrc* hVerifier = BIGNUM_FromUnsigned(0);
@@ -464,7 +464,7 @@ void D2BigPairStrc::InitLogin(D2BigLoginRecordStrc* pRecord, const char* szName,
 {
     SStrCopy(pRecord->szName, szName, 0x7FFFFFFF);
     SStrCopy(pRecord->szPassword, szPassword, 0x7FFFFFFF);
-    sub_00527E70_RandomBytes(pRecord->abPrivate, 0x20);
+    RandomBytes(pRecord->abPrivate, 0x20);
     D2StormBigStrc* hPrivate = BIGNUM_FromBinary(pRecord->abPrivate, 0x20);
 // build: symbol ?BIGNUM_FromUnsigned@* 0x0052A240
     D2StormBigStrc* hPublic = BIGNUM_FromUnsigned(0);
@@ -491,7 +491,7 @@ int __stdcall SRP_FillRecord(D2BigRecordStrc* pRecord, const char* szName, const
 void D2BigPairStrc::ComputeServerPublic(D2BigServerRecordStrc* pRecord)
 {
     D2StormBigStrc* hVerifier = BIGNUM_FromBinary(pRecord->abVerifier, 0x20);
-    sub_00527E70_RandomBytes(pRecord->abPrivate, 0x20);
+    RandomBytes(pRecord->abPrivate, 0x20);
     D2StormBigStrc* hPrivate = BIGNUM_FromBinary(pRecord->abPrivate, 0x20);
     D2StormBigStrc* hPublic = BIGNUM_FromUnsigned(0);
     BIGNUM_PowMod(hPublic, pState->hBase, hPrivate, pState->hModulus);
