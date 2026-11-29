@@ -70,11 +70,11 @@ Scope: D2Client's 61 `Unknown_<VA>.cpp` files (Blizzard file names from `__FILE_
 - Sat Nov 28 02:39:06 PST 2026: join-skills-c51d0 builds equal, full build running. First results: Unknown_004DC7B0.cpp is not PlrSkills.cpp's (inlining evidence, below); Missile.cpp, SkillDesc.cpp and npcmenu.cpp joins need view work, in progress.
 - Sat Nov 28 02:23:20 PST 2026: restarted on main #503. Surveying the 61 files for name evidence (file-name strings, docs/names/, D2MOO, object boundaries).
 
-### Closing note (written 11:45 PST, last updated 17:25 PST)
+### Closing note (written 11:45 PST, last updated 19:30 PST)
 
 **Done today (on main):** joins Skills.cpp <- 004C51D0 (#505); Unknown_004DF4B0 <- 004E1770, MonUnique.cpp <- 004ADD90, SkillsEMon.cpp <- 004EDA80 (#507); squelch-class-3 (Include/D2SquelchList.h) and dead-structs (#509); packets-3, light-grid, text-structs, dead-structs-3 (#511); missile-params, server-records (#512); overlay-txt, rc4-header (Include/D2WardenRC4.h) (#513); server-records-2, skillsnec-unit (#514); dead-structs-4b, view-struct-4 (Include/D2ClientView.h), view-wall2 (#515); quest-event-2, game-warden-copies-2, dead-structs-5b, corpse-packet-2 (#516); view-nodes, small-copies (#517); overlay-record, packet-table, warp-record-2 (#518); dead-structs-6, warden-module, dead-structs-7, automap-room, light-offsets, textbox-piece-2, client-views (#519); client-copies, join-cunit-63720, join-cmdtbl-67df0 (#520); join-cunit-63bc0, place-cunit-63c00, run-islands, run-islands-2, warden-loader, unit-flag-views-3 (#521); dllexport-getters-3, run-islands-3c..7c (#522); join-wall2-dfloor (#523).
 
-**Still open:** join-dedb0-dwall-2 on #523 (join-wall2-dfloor is on main, #523). Everything else is on main. Nothing unfinished is left unpushed (the only WIP branch is lane4/join-skilldesc-edca0-wip, see below; lane 2 has since done that join).
+**Still open (all on #523, see Ready):** join-dedb0-dwall-2, warden-module-dtor, key-config-entry; building: player-unit-view, selection-rect. Everything else is on main. Nothing unfinished is left unpushed (the only WIP branch is lane4/join-skilldesc-edca0-wip, see below; lane 2 has since done that join).
 
 **Counts:** D2Client's .cpp files defined 646 structs, classes and unions this morning (#504, all lanes) and 388 with my stack (now on main); its Unknown_ files went from 61 to 54 (seven joined today), and the named DRAW/dFloor.cpp and DRAW/dWall.cpp, which have no file-name string in the image, join Wall2.cpp and Unknown_004DEDB0.cpp in the two open branches. 25 island functions moved to the file whose run they sit in (lanes/lane4-islands.tsv).
 
@@ -84,7 +84,7 @@ Scope: D2Client's 61 `Unknown_<VA>.cpp` files (Blizzard file names from `__FILE_
 - Game.cpp's Storm list views (D2StormLinkStrc with a constructor and destructor, D2StormListAStrc/BStrc, D2StormListArrayStrc) and D2Warden47F930Strc: per-object instances of Storm's list and array templates; they want stpl.h's TSLink/TSList, lane 3's ground.
 - The UIWidget / list box / spinner classes (seven files): views of the widget vtable that differ in inline operator new/delete and pure or defined destructors, which change code; one header needs that settled first (lane 2's kind of work).
 - Two records with several names, each needing a header change that moves includers' counts (notes for lanes 1 and 12 above): the client light entry (D2R01LightStrc vs D2GfxLightStrc) and the 0x1C unit command record (D2UnitTargetStrc, D2MonCommandStrc, D2ClientSkillArgsStrc, D2SkillRefStrc).
-- Server packets with no D2Packets.h record (0x27, 0x2A, 0x40, 0x65, 0x76, 0x7C, 0x8B, 0x91, 0x93; SCmd.cpp's views and text.cpp's, npcmenu.cpp's and Skills.cpp's partial ones): every record added to D2Packets.h moves its includers' counts; after lane 13's pins this is a small branch.
+- Server packets with no D2Packets.h record (0x27, 0x2A, 0x40, 0x65, 0x76, 0x7C, 0x8B, 0x91 (D2Game.h has it as D2GSPacketSrv91; npcmenu.cpp's D2NpcMonListPacketStrc is that record), 0x93; SCmd.cpp's views and text.cpp's, npcmenu.cpp's and Skills.cpp's partial ones): every record added to D2Packets.h moves its includers' counts; after lane 13's pins this is a small branch.
 - D2Client.h's D2MonStatsInitStrc and D2LaunchThreadRecordStrc (word for word Include/'s), D2WallCtxStrc/D2WallCellStrc (unused): for lane 13's balanced removals.
 - Count-sensitive units keep their copies until pinned: Item.cpp's unused D2PanelGfxStrc/D2TimedHintStrc (0x4C4740 flips), inv.cpp's D2ClientServiceStrc view (WardenClient.cpp's too), inv_0048BC10/0048DD90.cpp's D2BodyLocRectStrc, UseItem.cpp's D2GfxDataStrc/D2SplittedTextStrc. text_0049C9C0.cpp's D2GfxDataStrc view flips 0x49C9C0 when it takes D2CelContext.h's (not the count: same at the top and the bottom of the file).
 - Different types under one name (not copies): D2StringSoundStrc, D2ClientRecordStrc, D2SlotStrc (ui.cpp vs D2ClientUi.h), D2ClientStringListStrc (D2ClientNpcMenu.h), Game.cpp's 8-byte save-header prefix.
@@ -93,6 +93,8 @@ Scope: D2Client's 61 `Unknown_<VA>.cpp` files (Blizzard file names from `__FILE_
 - SCmd.cpp's multi-packet views (D2PlayerStatPacketStrc for 0x19-0x1F, D2UnitStatPacketStrc for 0x9E-0xA2).
 - Include/D2ClientApi.h still declares SCMD_DropUnitItems with D2UnitDropPacket.h's record (D2Launch's CharSel.cpp flips otherwise).
 - 99 cross-unit function copies with build: symbol lines (note to lane 14 above).
+- Missile.cpp's D2SpawnOffsetMissileView: a one-method view that calls Skills.cpp's __fastcall SKILLS_SpawnOffsetMissile (0x4D16C0) as __thiscall, because the original call at 0x4D660A loads only ecx (edx is left as MISSILE_GetTargetX's call left it). No plain spelling found; perhaps the original is a member function.
+- SoundInst.cpp's D2ClientSoundStrc and Unknown_004DF770.cpp's D2SlotObjectStrc are one record (SOUNDINST_CompareSounds takes both), but the two views disagree at 0x38 (an int vs a flag byte) and on packing; the header move needs that read first.
 
 ### Ready
 
