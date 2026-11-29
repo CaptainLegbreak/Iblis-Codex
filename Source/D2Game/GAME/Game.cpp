@@ -10,6 +10,13 @@
 #include "D2GameTypes.h"
 #include "D2Drlg.h"
 #include "D2GameServer.h"
+
+inline void* __cdecl operator new(unsigned int nSize, void* pWhere) throw()
+{
+    return pWhere;
+}
+
+#include "SGAMEDATA.h"
 #include "D2GameClient.h"
 #include "D2Unicode.h"
 #include "D2GameStrc.h"
@@ -329,7 +336,6 @@ struct D2StormHashTableStrc
 
     unsigned int MaskHash(unsigned int value); // 0x0052E0E0
     void sub_0044FA00_InternalClear(int bWarn);                                                             // 0x0044FA00
-    void GrowListArray(); // 0x0052FF20
 };
 
 extern unsigned short gwValue_0077905C; // 0x0077905C
@@ -416,7 +422,7 @@ struct D2GameDataTableStrc
     D2GameStrc* Ptr(unsigned int nHashValue);
     unsigned int GenerateHandle(); // 0x0052E6D0
     int MonitorFullness(unsigned int nSlot);                                                                   // 0x00530600
-    D2GameStrc* New(unsigned int nHashVal, HASHKEY_NONE* pKey, int nExtraBytes, int nFlags); // 0x00530820
+    D2GameStrc* New(unsigned int nHashVal, D2GameHashKeyStrc* pKey, int nExtraBytes, int nFlags); // 0x00530820
     D2GameStrc* NewHandle(unsigned int* pHandle); // 0x005308C0
     D2GameStrc* NewLock(unsigned int* pHandle, int* pLockedHandle); // 0x005308F0
     D2GameStrc* Lock(unsigned int nHashValue, int* pLockHandle, int bForWriting);
@@ -700,7 +706,7 @@ enum { MODE_MASK = 15 };
 struct D2GameStatisticsStrc;
 
 
-struct HASHKEY_NONE;
+struct D2GameHashKeyStrc;
 
 struct D2GameHashLinkStrc;
 
@@ -1962,7 +1968,7 @@ D2GameStrc* D2GameDataTableStrc::NewHandle(unsigned int* pHandle)
 {
     const unsigned int nHandle = GenerateHandle();
     *pHandle = nHandle;
-    return New(nHandle, (HASHKEY_NONE*)&f_44, 0, 0);
+    return New(nHandle, (D2GameHashKeyStrc*)&f_44, 0, 0);
 }
 
 // 0x005308F0
@@ -1972,7 +1978,7 @@ D2GameStrc* D2GameDataTableStrc::NewLock(unsigned int* pHandle, int* pLockedHand
     *pLockedHandle = 1;
     const unsigned int nHandle = GenerateHandle();
     *pHandle = nHandle;
-    return New(nHandle, (HASHKEY_NONE*)&f_44, 0, 0);
+    return New(nHandle, (D2GameHashKeyStrc*)&f_44, 0, 0);
 }
 
 // 0x0052F8B0
@@ -2654,7 +2660,7 @@ int __stdcall GAME_UpdateClients(int bForceUpdate1, int bForceUpdate2)
 
 
 // 0x00530820
-D2GameStrc* D2GameDataTableStrc::New(unsigned int nHashVal, HASHKEY_NONE* pKey, int nExtraBytes, int nFlags)
+D2GameStrc* D2GameDataTableStrc::New(unsigned int nHashVal, D2GameHashKeyStrc* pKey, int nExtraBytes, int nFlags)
 {
     unsigned int nSlot = nHashVal & m_hashmask;
     if (MonitorFullness(nSlot))
@@ -2708,30 +2714,9 @@ D2GameStrc* __fastcall GAME_GetGameByClientId(int nClientId)
     return 0;
 }
 
-// 0x0052FF20
-void D2StormHashTableStrc::GrowListArray()
-{
-    unsigned int nOldCount = m_slotmask + 1;
-    unsigned int nNewCount = 2 * nOldCount;
-    D2StormListAStrc tTempList;
-    tTempList.ChangeLinkOffset(4);
-
-    for (unsigned int i = 0; i < nOldCount; i++)
-    {
-        char* pNode;
-        while ((pNode = m_slotlistarray.m_data[i].Head()) != 0)
-            tTempList.LinkToTail(pNode);
-    }
-
-    m_slotlistarray.sub_00450110_SetCount(nNewCount);
-    for (unsigned int i = 0; i < nNewCount; i++)
-        m_slotlistarray.m_data[i].ChangeLinkOffset(4);
-    m_slotmask = nNewCount - 1;
-
-    char* pNode;
-    while ((pNode = tTempList.Head()) != 0)
-        m_slotlistarray.m_data[((D2StormHashNodeStrc*)pNode)->m_hashval & m_slotmask].LinkToTail(pNode);
-}
+// build: symbol ?SetCount@?$TSGrowableArray@V?$TSExplicitList@USGAMEDATA@@$0?CCCCCCCD@@@U?$TSCD@V?$TSExplicitList@USGAMEDATA@@$0?CCCCCCCD@@@@@@@QAEXI@Z 0x00450110
+// build: symbol ?GrowListArray@?$TSHashTable@USGAMEDATA@@VHASHKEY_NONE@@@@QAEXXZ 0x0052FF20
+template void TSHashTable<SGAMEDATA, HASHKEY_NONE>::GrowListArray();
 
 // 0x005300F0
 int __stdcall GAME_AbortClientById(int nClientId, int szFile, int nLine)
@@ -3434,7 +3419,7 @@ int __stdcall SrvCreateNewEmptyGame(char* szGameName, const char* szPassword, co
     D2GameDataTableStrc* pGameDataTbl = gpGameDataTbl;
     EnterCriticalSection(&pGameDataTbl->f_50);
     const unsigned int hGame = pGameDataTbl->GenerateHandle();
-    D2GameStrc* pGame = pGameDataTbl->New(hGame, (HASHKEY_NONE*)&pGameDataTbl->f_44, 0, 0);
+    D2GameStrc* pGame = pGameDataTbl->New(hGame, (D2GameHashKeyStrc*)&pGameDataTbl->f_44, 0, 0);
     LeaveCriticalSection(&gpGameDataTbl->f_50);
 
     D2_ASSERT(pGame, 793);
@@ -3527,7 +3512,7 @@ void __fastcall sSrvSendGameInit(int nClientId, char* szGameName, unsigned char 
     D2GameDataTableStrc* pGameDataTbl = gpGameDataTbl;
     EnterCriticalSection(&pGameDataTbl->f_50);
     const unsigned int hGame = pGameDataTbl->GenerateHandle();
-    D2GameStrc* pGame = pGameDataTbl->New(hGame, (HASHKEY_NONE*)&pGameDataTbl->f_44, 0, 0);
+    D2GameStrc* pGame = pGameDataTbl->New(hGame, (D2GameHashKeyStrc*)&pGameDataTbl->f_44, 0, 0);
     LeaveCriticalSection(&gpGameDataTbl->f_50);
 
     if (!pGame)

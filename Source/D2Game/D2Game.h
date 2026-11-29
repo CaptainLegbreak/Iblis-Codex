@@ -1084,7 +1084,7 @@ struct DataTables
     int skillCount;
 };
 
-struct HASHKEY_NONE
+struct D2GameHashKeyStrc
 {
     int nUnused;
 };
