@@ -13,24 +13,31 @@ own). tools/genheaders.py for the other modules' symbols; every touched unit bui
 tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane15/<topic>, newest main.
 
 ### Ready
+- Sun Nov 29 04:36:23 PST 2026: **lane15/storm-small** (34a2e2b2a, VERIFIED tree ff6bd84773131f23e912c7658847cfe84eacc818, one commit above
+  storm-source, which is in #536; merge-tree clean on #536 82a6703d3). Storm's Unknown_0041E9C0.cpp and Unknown_00425720.cpp
+  drop four copies; Storm.h gains SBigFromBinary (4 names). docs/declaration-order.md gets a row for SFILE.CPP's
+  SFileReadFileEx2 (0x41AAD0): it depends on something created when ARCHIVEREC (D2SFileTypes.h) is completed, most likely
+  its in-class operator delete's "delete" literal, and is equal from 17 names fewer to 6 more (this branch: +4). So Storm.h
+  can grow by 2 more names, or by a multiple of 64; SMSG.CPP's six SEvt copies (21 names) wait. Game.exe identical. Audit
+  guard: no count rose. Linkdebt vs #534: 10,568 -> 10,568.
 - Sun Nov 29 04:02:06 PST 2026: **lane15/small-decls** (88f2e2737, VERIFIED tree 1a8011d04f7d2400c1daaa79bdef022b31655d58, on main 56d3ccf83 = #534;
   merge-tree clean on #535 704ccfa78; independent). D2Net's SRC/Client.cpp, SRC/D2Net.cpp, Unknown_0052BDA0.cpp, D2Sound's
   Unknown_00514B60.cpp, D2Win's Src/D2WinPalette.cpp and D2Launch's Unknown_0043C4F0.cpp drop their private copies of
   symbols other units define; lines appended to D2Net.h (5), D2Sound.h (6), D2Win.h (4), D2Launch.h (2) and D2GameApi.h
   (four D2Game globals, one struct). No open branch of another lane conflicts with it (merge-tree against every branch
   pushed in the last 16 hours). Game.exe identical. Audit guard: no count rose. Linkdebt vs #534: 10,568 -> 10,568.
-- Sun Nov 29 03:49:46 PST 2026: **lane15/glide-decls** (566bb0e24, VERIFIED tree 7ae4ae1c619ed7990d667d04e5f351f4b74ae1ff, on main 56d3ccf83 = #534;
+- (merged in #536) Sun Nov 29 03:49:46 PST 2026: **lane15/glide-decls** (566bb0e24, VERIFIED tree 7ae4ae1c619ed7990d667d04e5f351f4b74ae1ff, on main 56d3ccf83 = #534;
   merge-tree clean on #534; independent). D2Glide's glFloorCache, glPerspective, glSmack, glSprite, glSubtileCache and
   glTextureCache drop 23 private copies of D2Glide's own symbols; 15 lines appended to D2Glide.h. glCore.cpp, glVertex.cpp,
   Unknown_0050F910.cpp and Unknown_0050BD30.cpp are left to lane1/tdis-d2glide-ext, lane9/all-on-534, lane6/files-glblocks
   and lane11/dup-data-1 (merging those three onto 566bb0e24 compiles all of D2Glide equal). Game.exe identical. Audit guard:
   no count rose. Linkdebt vs #534: 10,568 -> 10,568.
-- Sun Nov 29 03:26 PST 2026: **lane15/bnclient-decls** (72653dbaf, VERIFIED tree 6f7e9c62962a714a9774dc5f8f2024fb1bfb49db, on main 56d3ccf83 = #534;
+- (merged in #536) Sun Nov 29 03:26 PST 2026: **lane15/bnclient-decls** (72653dbaf, VERIFIED tree 6f7e9c62962a714a9774dc5f8f2024fb1bfb49db, on main 56d3ccf83 = #534;
   merge-tree clean on #534; independent). D2BNClient's BNetGW.cpp, BnMessQueue.cpp, CACHE.CPP, grid.cpp and its Unknown_
   files: private copies of D2BNClient's own symbols go, with 55 new D2BNClient.h prototypes, exactly 128 names, so no
   includer moves mod 64 (BNNews.cpp flips with all 73 lines, 157 names; 18 copies wait). BnDownload.cpp and BnSend.cpp are
   left for lane 7's open def-name-calls. Game.exe identical. Audit guard: no count rose. Linkdebt vs #534: 10,568 -> 10,568.
-- Sun Nov 29 03:19 PST 2026: **lane15/storm-source** (b2563dbb2, VERIFIED tree 0b018151b664154736c617ae744e4fc845ec7dc1, on main 56d3ccf83 = #534;
+- (merged in #536) Sun Nov 29 03:19 PST 2026: **lane15/storm-source** (b2563dbb2, VERIFIED tree 0b018151b664154736c617ae744e4fc845ec7dc1, on main 56d3ccf83 = #534;
   merge-tree clean on #534; independent). Storm's SOURCE files: their private copies of Storm's own symbols go where Storm.h
   has the address, with 21 new Storm.h prototypes, exactly 64 names, so no includer moves mod 64 (SFILE.CPP flips with all
   36 lines, 110 names; the other 15 copies wait). stpl.h's SMemReAlloc/SMemFree take their definitions' parameter names.
@@ -76,7 +83,7 @@ tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane
   disagreements whose callers' bytes depend on the narrow type.
 ### Claimed
 
-- Sun Nov 29 04:19:57 PST 2026: **lane15/storm-small** (34a2e2b2a, one commit above storm-source; full build running): Storm's
+- Sun Nov 29 04:19:57 PST 2026: **lane15/storm-small** (Ready, 34a2e2b2a): Storm's
   Unknown_0041E9C0.cpp and Unknown_00425720.cpp drop four copies; Storm.h gains SBigFromBinary (4 names). SMSG.CPP's six
   SEvt copies wait: they need 21 more Storm.h names and SFILE.CPP's SFileReadFileEx2 (0x41AAD0) is equal only from -17 to
   +6 names ahead of ARCHIVEREC's in-class bodies (D2SFileTypes.h; probed, row added to docs/declaration-order.md). Fog's
