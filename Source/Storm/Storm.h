@@ -117,7 +117,7 @@ extern unsigned int gdwBitMasks_006CE268[]; // 0x006CE268
 extern unsigned int gdwSStrScanWord; // 0x007788D8
 extern unsigned int gnReadRate_0077904C; // 0x0077904C
 extern unsigned int gnReadUnit_00708348; // 0x00708348
-extern unsigned int gnRenderFlags_0096F3A8; // 0x0096F3A8
+extern unsigned long gdwRenderFlags; // 0x0096F3A8
 extern unsigned short gwLocale_0077905C; // 0x0077905C
 extern void* ghDbgHelp; // 0x0098A680
 extern void* ghProcess; // 0x0074C6F0

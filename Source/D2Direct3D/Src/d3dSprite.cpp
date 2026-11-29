@@ -122,7 +122,7 @@ void __fastcall D3DTEXTURECACHE_MoveToTail(D2TexturePoolStrc* pPool, int nIndex)
 
 int __fastcall D3DTEXTURECACHE_AllocOrEvict(D2TexturePoolStrc* pPool); // 0x006BA920
 
-extern unsigned int gnRenderFlags_0096F3A8; // 0x0096F3A8
+extern unsigned long gdwRenderFlags; // 0x0096F3A8
 
 extern unsigned int gdwBitMasks[]; // 0x006CE268
 
@@ -448,7 +448,7 @@ static int __stdcall D3DSPRITE_UploadTexture(D2SpriteInfoStrc* ptInfo, int nMode
         D3DCORE_LogDDrawError("Failed to unlock memory surface", hResult);
     }
 
-    if (gnRenderFlags_0096F3A8 & gdwBitMasks[10])
+    if (gdwRenderFlags & gdwBitMasks[10])
     {
         D3DCORE_CopySurface(pEntry->pTarget, pSurface, ptInfo->nTexHeight);
     }

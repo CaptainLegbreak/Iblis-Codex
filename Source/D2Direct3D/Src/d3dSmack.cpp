@@ -134,7 +134,7 @@ void __cdecl D3DSMACK_UploadSmackTextures()
 {
     if (gapSmackSurfaces[0])
     {
-        if (gnRenderFlags_0096F3A8 & gdwBitMasks[10])
+        if (gdwRenderFlags & gdwBitMasks[10])
         {
             D3DCORE_CopySurface(gapSmackDeviceSurfaces[0], gapSmackSurfaces[0], 0x40);
             D3DCORE_CopySurface(gapSmackDeviceSurfaces[1], gapSmackSurfaces[1], 0x40);
