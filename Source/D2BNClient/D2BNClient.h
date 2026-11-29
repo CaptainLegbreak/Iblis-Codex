@@ -204,3 +204,42 @@ void __cdecl BNMESSQUEUE_InitMessageQueue(); // 0x005201E0
 void __cdecl BNMESSQUEUE_DeleteQueueLock(); // 0x00520200
 extern void* gpBnStateArg; // 0x00882000
 extern int gnBnState; // 0x0088201C
+int __cdecl CACHE_LoadCache(); // 0x005193E0
+void __cdecl BNCLIENT_DebugLog(const char* szFormat, ...); // 0x0051A480
+int __cdecl BNCLIENT_GetServerToken(); // 0x0051A550
+void __fastcall BNDOWNLOAD_ResolveHost(char* szResult, const char* szHost); // 0x0051C0E0
+void __cdecl BNNEWS_ReportNews(); // 0x0051D510
+int __cdecl BNNEWS_LoadNews(); // 0x0051DA30
+int __fastcall BNDOWNLOAD_SetDownloadText(const void* pSource, unsigned int nSize); // 0x0051E370
+void __fastcall BNDOWNLOAD_SetStatus(int nStatus); // 0x0051EA40
+int __fastcall BNDOWNLOAD_SetArchiveName(const char* szName); // 0x0051EA80
+int __fastcall BNDOWNLOAD_ApplyPatches(int* pResult); // 0x0051ED00
+int __fastcall BNDOWNLOAD_RequestNamedFile(const char* szText, int nLen); // 0x00520020
+int __fastcall BNMESSQUEUE_QueueText(int nId, const char* szText); // 0x005202F0
+unsigned int __fastcall BNMESSQUEUE_TakeMessage(int* pId, void* pBuffer); // 0x005203B0
+int __cdecl BNMESSQUEUE_FreeAllMessages(); // 0x00520440
+int __fastcall BNMESSQUEUE_SetError(int nError); // 0x005204A0
+int __fastcall BNMESSQUEUE_SetState(int nState); // 0x00520520
+int __fastcall BNMESSQUEUE_TakeState(D2BnStateStrc* pState); // 0x00520580
+int __fastcall BNMESSQUEUE_GetState(D2BnStateStrc* pState); // 0x005205F0
+void* __cdecl BNSEND_GetInfoText(); // 0x00520650
+int __cdecl BNDOWNLOAD_ResetReplies(); // 0x00520B30
+extern "C" int __fastcall BNDOWNLOAD_GetReplyValue(unsigned char nSlot); // 0x00520C20
+int __fastcall BNSEND_DispatchPacket(unsigned char nId, const void* pData, int nSize); // 0x00521B00
+int __stdcall BNSEND_SendAuthInfo(); // 0x00521BF0
+int __fastcall BNSEND_SendAccountLogon(const char* szName, const char* szPassword); // 0x00521F60
+void __cdecl GRID_LockCDKeys(); // 0x005234D0
+void __cdecl GRID_UnlockCDKeys(); // 0x005239C0
+int __cdecl GAME_GetExeHash(); // 0x00523A00
+extern int gdwServerToken; // 0x008818BC
+extern int gnLogonType; // 0x008818C0
+extern long gnConnected; // 0x00881BF0
+extern long gnReceiveThreads; // 0x00881BF4
+extern long gnDnsDone; // 0x00881BFC
+extern long gnSendBusy; // 0x00881C00
+extern int gbNewsActive; // 0x00881C24
+extern unsigned int gnNewsFirstIndex; // 0x00881C40
+extern int ganSlotArrayA[94]; // 0x00882128
+extern unsigned int gdwBnClientToken; // 0x00882530
+extern int gnLoginRetryCount; // 0x00882538
+extern char gszAccountName[0x100]; // 0x00882540

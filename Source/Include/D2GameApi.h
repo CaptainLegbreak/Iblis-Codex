@@ -38,3 +38,6 @@ int __stdcall OBJECTS_SpawnNothing(int nArg); // 0x00551FF0
 void __stdcall TileSetHardwareFreeCallback(void* pfnCallback); // 0x00604A30
 
 int __fastcall SKILLS_GetMonsterClassFromChain(int nMonsterId, int nNoInChain); // 0x0054DA60
+
+int __cdecl GAME_GetCreateAccountResult(); // 0x00520B10
+int __cdecl GAME_GetChangePasswordResult(); // 0x00520B20

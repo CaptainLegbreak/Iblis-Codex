@@ -38,6 +38,7 @@
 #include "D2NetApi2.h"
 #include "BnclientApi.h"
 #include "D2DDrawApi.h"
+#include "D2GameApi.h"
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
@@ -172,25 +173,11 @@ extern "C" long __cdecl _time32(long* pTime); // 0x006850E6
 
 int __fastcall BNSEND_SendReportVersion(unsigned int dwExeVersion, unsigned int dwExeHash, const char* szExeInfo); // 0x0051A8F0
 
-int __cdecl BNCLIENT_IsExpansion(); // 0x0051BEC0
-
 int __fastcall BNSEND_SendPacket(unsigned char nId, const void* pData, unsigned int nSize); // 0x0051C5C0
 
 int __fastcall BNSEND_SplitPackets(unsigned char* pBuffer, int nLength); // 0x0051C760
 
-int __fastcall BNSEND_DispatchPacket(unsigned char nId, const void* pData, int nSize);       // 0x00521B00
-
-int __fastcall BNDOWNLOAD_SetDownloadText(const void* pSource, unsigned int nSize); // 0x0051E370
-
-void __fastcall BNDOWNLOAD_SetStatus(int nStatus); // 0x0051EA40
-
-int __fastcall BNDOWNLOAD_SetArchiveName(const char* szName); // 0x0051EA80
-
-int __cdecl BNDOWNLOAD_HasArchiveName(); // 0x0051EAA0
-
 int __fastcall BNDOWNLOAD_RunCheckRevision(int* pArg1, int* pArg2, char* szText); // 0x0051E6D0
-
-int __fastcall BNMESSQUEUE_SetError(int nError); // 0x005204A0
 
 extern "C" const char gabSha1Pad00[]; // 0x006DEF80
 
@@ -230,8 +217,6 @@ struct D2CommonIgnoreListStrc : D2CommonChatIgnoreListStrc
 {
 };
 
-extern "C" int __fastcall BNDOWNLOAD_GetReplyValue(unsigned char nSlot); // 0x00520C20
-
 enum
 {
     NUM_HOTKEYS = 114,
@@ -245,8 +230,6 @@ typedef int (__stdcall* D2FarProcFn)();
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
 extern "C" __declspec(dllimport) int __stdcall IsBadCodePtr(D2FarProcFn lpfn); // 0x006CC34C
-
-extern D2DataTablesStrc* sgptDataTables; // 0x00744304
 
 extern D2WheelCallbackFn gpfnWheelUp; // 0x007A7404
 
@@ -331,40 +314,22 @@ extern "C" __declspec(dllimport) void* __stdcall CreateThread(void* pThreadAttri
 
 extern "C" int __cdecl memcmp(const void* pBuffer1, const void* pBuffer2, unsigned int nSize);
 
-void __cdecl BNDOWNLOAD_LogPrintf(const char* szFormat, ...); // 0x00518D40
-
-int __cdecl CACHE_LoadCache(); // 0x005193E0
-
-void __cdecl BNCLIENT_DebugLog(const char* szFormat, ...); // 0x0051A480
-
 int __fastcall BNSEND_SendChangePasswordLegacy(const char* szAccountName, const char* szOldPassword, const char* szNewPassword); // 0x0051A7D0
 
 int __cdecl sub_0051C470_CloseBNetConnection(); // 0x0051C470
 
 unsigned long __cdecl BattleConnectFastest(void* pParameter); // 0x0051D0A0
 
-void __cdecl BNNEWS_ReportNews(); // 0x0051D510
-
-int __cdecl BNNEWS_LoadNews(); // 0x0051DA30
-
-int __fastcall BNDOWNLOAD_ApplyPatches(int* pResult); // 0x0051ED00
-
-int __cdecl BNDOWNLOAD_ResetReplies(); // 0x00520B30
-
 int __fastcall BNSEND_SendAccountChange(const char* szAccountName, const char* szOldPassword, const char* szNewPassword); // 0x005221F0
 
 
 extern "C" const char gszNewsItemTypeName_0072FF8C[]; // 0x0072FF8C
-
-extern int gbNewsActive; // 0x00881C24
 
 extern int (__fastcall* gpfnNewsMessage)(unsigned int nStamp, const char* szText); // 0x00881C28
 
 extern int (__cdecl* gpfnNewsRefresh)(); // 0x00881C2C
 
 extern D2StormArray408Strc gtNewsItems; // 0x00881C30
-
-extern unsigned int gnNewsFirstIndex; // 0x00881C40
 
 extern unsigned int gnNewsNewest; // 0x00881C44
 
@@ -373,7 +338,6 @@ D2BigLoginRecordStrc gtLoginRecord;                                             
 
 int __fastcall BNDOWNLOAD_RunCheckRevision(int* pExeVersion, int* pExeHash, char* szText); // 0x0051E6D0
 unsigned int __fastcall BNDOWNLOAD_GetAlignedData(unsigned int nSize); // 0x00523020
-extern unsigned int gdwBnClientToken; // 0x00882530
 
 
 struct D2BnKeyValuePacketStrc
@@ -501,18 +465,10 @@ int __fastcall BNSEND_GetSockName(void* pAddress, int* pnLength); // 0x0051C9E0
 
 int __fastcall BNSEND_DecodeCDKey16(int* pProduct, int* pValue1, const char* szKey, int* pValue2);   // 0x0051DDD0
 
-void __cdecl GRID_LockCDKeys();                                                                     // 0x005234D0
-
-void __cdecl GRID_UnlockCDKeys();                                                                   // 0x005239C0
-
 
 extern "C" const char gszKernel32[];                                                               // 0x006CD6E4
 
 extern BNGatewayAccess gtBnGatewayAccess;                                                           // 0x00881838
-
-extern int gnLoginRetryCount;                                                                              // 0x00882538
-
-extern char gszAccountName[0x100];                                                                 // 0x00882540
 
 #define D2_MIN(a, b) ((a) < (b) ? (a) : (b))
 
@@ -534,19 +490,11 @@ extern "C" int __cdecl rand(); // 0x00687461
 
 extern "C" const char gszSemicolon[]; // 0x006CDA54
 
-int __fastcall BNMESSQUEUE_QueueText(int nId, const char* szText); // 0x005202F0
-
 int __fastcall BNSEND_SendLogonResponseEx(const char* szName, const char* szPassword); // 0x0051A660
 
 int __fastcall BNSEND_SendCreateAccountEx(const char* szName, const char* szPassword); // 0x0051A740
 
 int __cdecl BNSEND_SendLeaveChat(); // 0x0051AF20
-
-int __cdecl GAME_GetCreateAccountResult(); // 0x00520B10
-
-int __cdecl GAME_GetChangePasswordResult(); // 0x00520B20
-
-int __fastcall BNSEND_SendAccountLogon(const char* szName, const char* szPassword); // 0x00521F60
 
 int __fastcall BNSEND_SendAccountCreate(const char* szName, const char* szPassword); // 0x00522130
 
@@ -561,8 +509,6 @@ typedef int (__fastcall* D2BnPacketHandler)(const void* pData, int nSize);
 
 extern D2BnPacketHandler gapfnPacketHandlers[]; // 0x0072FFB0
 
-extern int ganSlotArrayA[94]; // 0x00882128
-
 extern "C" char* __cdecl strchr(const char* s, int c); // 0x00687740
 
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(D2CriticalSectionStrc* pLock); // 0x006CC214
@@ -571,16 +517,10 @@ extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(D2CriticalS
 
 extern D2CriticalSectionStrc gtMessageLock; // 0x00882004
 
-extern int gnBnState; // 0x0088201C
-
-
-void __fastcall BNDOWNLOAD_ResolveHost(char* szResult, const char* szHost); // 0x0051C0E0
 
 void __fastcall BNSEND_GetServerAddress(char* szText, int nSize); // 0x0051C190
 
 int __stdcall sFastestConnect(char* szServerList); // 0x0051CA90
-
-int __fastcall BNMESSQUEUE_SetState(int nState); // 0x00520520
 
 int gnClientToken; // 0x008818C4
 
@@ -621,10 +561,6 @@ extern "C" int __stdcall select(int nCount, D2FdSetStrc* pRead, D2FdSetStrc* pWr
 
 FSafeSock* __fastcall FOG_SOCKET_ConnectEx(char* szHostAddress, int nPortNumber, unsigned long (__stdcall* pThreadProc)(void* pParam), void* lpParameter, const char* szName, int bNonBlocking); // 0x0040D8E0
 
-int __fastcall BNMESSQUEUE_GetState(D2BnStateStrc* pState); // 0x005205F0
-
-int __stdcall BNSEND_SendAuthInfo(); // 0x00521BF0
-
 int __cdecl sub_00521DC0_SendAuthCheck();
 
 // build: symbol ?CUNIT_GetHotkeyBinding@* 0x00469AA0
@@ -652,8 +588,6 @@ void __fastcall sub_0051A540_SetValue(int nValue)
 {
     gdwServerToken = nValue;
 }
-
-extern int gnLogonType; // 0x008818C0
 
 // 0x0051A560
 void __fastcall sub_0051A560_SetValue(int nValue)
@@ -1603,10 +1537,6 @@ int __cdecl BNSEND_LeaveChat()
     return 1;
 }
 
-void __cdecl CACHE_FreeCache(); // 0x00519300
-void __cdecl BNDOWNLOAD_StopDownloads(); // 0x0051E5D0
-extern "C" int __cdecl BNDOWNLOAD_HasPendingDownloads(); // 0x0051E5E0
-int __cdecl BNMESSQUEUE_FreeAllMessages(); // 0x00520440
 extern "C" int __cdecl BNDOWNLOAD_SetDisconnected(); // 0x00520AD0
 // 0x0051C470
 int __cdecl sub_0051C470_CloseBNetConnection()
@@ -2124,10 +2054,6 @@ struct D2AuthCheck1Strc
     D2CDKeyInfoStrc aKeys[1];
     char szExeInfo[0x100];
 };
-
-int __cdecl BNCLIENT_GetServerToken(); // 0x0051A550
-
-int __cdecl GAME_GetExeHash(); // 0x00523A00
 
 const char* __cdecl GAME_GetExeInfo(); // 0x00523AA0
 
