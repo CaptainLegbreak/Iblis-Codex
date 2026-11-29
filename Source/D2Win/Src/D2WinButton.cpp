@@ -66,7 +66,7 @@ int __stdcall CONTROL_RemoveFromList(D2WinControlStrc* pControl); // 0x004F9310
 // 0x005009A0
 extern "C" void __fastcall BUTTON_SetIsPressed(D2WinButtonStrc* ptBtnData, int bIsPressed)
 {
-    D2_ASSERT(ptBtnData->controlHeader.eType == D2WIN_TYPE_6, 0x72);
+    D2_ASSERT(ptBtnData->eType == D2WIN_TYPE_6, 0x72);
     ptBtnData->bIsPressed = bIsPressed;
     ptBtnData->bIsCallbackPending = bIsPressed;
 }
@@ -74,16 +74,16 @@ extern "C" void __fastcall BUTTON_SetIsPressed(D2WinButtonStrc* ptBtnData, int b
 // 0x00500B20
 extern "C" void __fastcall BUTTON_SetBaseFrame(D2WinButtonStrc* ptBtnData, int nValue)
 {
-    D2_ASSERT(ptBtnData->controlHeader.eType == D2WIN_TYPE_6, 0xD6);
+    D2_ASSERT(ptBtnData->eType == D2WIN_TYPE_6, 0xD6);
     ptBtnData->nBaseFrame = nValue;
 }
 
 // 0x00500C20
 static inline int BUTTON_IsPointInside(D2WinButtonStrc* pButton, int nX, int nY)
 {
-    const int nLeft = pButton->controlHeader.nImageX;
-    const int nBottom = pButton->controlHeader.nImageY;
-    return nX >= nLeft && nY >= nBottom - pButton->controlHeader.nHeight && nX < nLeft + pButton->controlHeader.nWidth && nY < nBottom;
+    const int nLeft = pButton->nImageX;
+    const int nBottom = pButton->nImageY;
+    return nX >= nLeft && nY >= nBottom - pButton->nHeight && nX < nLeft + pButton->nWidth && nY < nBottom;
 }
 
 // 0x00500C50
@@ -91,14 +91,14 @@ static void __stdcall BUTTON_DrawText(int nOffsetY, D2WinButtonStrc* pButton)
 {
     D2Win_10127_SetFont(pButton->eFont);
     const int nTextHeight = D2Win_10125();
-    int nOffsetX = (pButton->controlHeader.nWidth - D2Win_10121_GetTextWidth((const Unicode*)pButton->wszText)) / 2;
+    int nOffsetX = (pButton->nWidth - D2Win_10121_GetTextWidth((const Unicode*)pButton->wszText)) / 2;
     if (nOffsetX < 0)
     {
         nOffsetX = 0;
     }
 
-    int nX = pButton->controlHeader.nImageX + nOffsetX;
-    int nY = pButton->controlHeader.nImageY - (pButton->controlHeader.nHeight - nTextHeight) / 2 + nOffsetY;
+    int nX = pButton->nImageX + nOffsetX;
+    int nY = pButton->nImageY - (pButton->nHeight - nTextHeight) / 2 + nOffsetY;
     if (pButton->bIsPressed && pButton->bIsCallbackPending || pButton->nActivationCounter)
     {
         nX -= 2;
@@ -107,23 +107,23 @@ static void __stdcall BUTTON_DrawText(int nOffsetY, D2WinButtonStrc* pButton)
 
     if (pButton->dwButtonFlags & BUTTONFLAG_SUBTITLE)
     {
-        nOffsetX = (pButton->controlHeader.nWidth - D2Win_10121_GetTextWidth((const Unicode*)pButton->wszText)) / 2;
+        nOffsetX = (pButton->nWidth - D2Win_10121_GetTextWidth((const Unicode*)pButton->wszText)) / 2;
         if (nOffsetX < 0)
         {
             nOffsetX = 0;
         }
 
-        nX = pButton->controlHeader.nImageX + nOffsetX;
-        nY = pButton->controlHeader.nImageY - 2 * ((pButton->controlHeader.nHeight - nTextHeight) / 3);
-        int nTextOffsetX = (pButton->controlHeader.nWidth - D2Win_10121_GetTextWidth(D2LANG_GetStringFromTblIndex((unsigned short)pButton->nStringId))) / 2;
+        nX = pButton->nImageX + nOffsetX;
+        nY = pButton->nImageY - 2 * ((pButton->nHeight - nTextHeight) / 3);
+        int nTextOffsetX = (pButton->nWidth - D2Win_10121_GetTextWidth(D2LANG_GetStringFromTblIndex((unsigned short)pButton->nStringId))) / 2;
         if (nTextOffsetX < 0)
         {
             nTextOffsetX = 0;
         }
 
-        int nTextX = pButton->controlHeader.nImageX + nTextOffsetX;
+        int nTextX = pButton->nImageX + nTextOffsetX;
         nY += nOffsetY;
-        int nTextY = pButton->controlHeader.nImageY - (pButton->controlHeader.nHeight - nTextHeight) / 3 + nOffsetY;
+        int nTextY = pButton->nImageY - (pButton->nHeight - nTextHeight) / 3 + nOffsetY;
         if (pButton->bIsPressed && pButton->bIsCallbackPending || pButton->nActivationCounter)
         {
             nTextX -= 2;
@@ -143,10 +143,10 @@ int __fastcall BUTTON_Draw(D2WinButtonStrc* pButton);
 // 0x00500DB0
 int __fastcall BUTTON_Draw(D2WinButtonStrc* pButton)
 {
-    D2_ASSERT(pButton->controlHeader.eType == D2WIN_BUTTON, 0x14D);
+    D2_ASSERT(pButton->eType == D2WIN_BUTTON, 0x14D);
 
     int nBaseFrame = pButton->nBaseFrame;
-    if (!(pButton->controlHeader.dwFlags & gdwBitMasks[2]) || !(pButton->controlHeader.dwFlags & gdwBitMasks[0]))
+    if (!(pButton->dwFlags & gdwBitMasks[2]) || !(pButton->dwFlags & gdwBitMasks[0]))
     {
         nBaseFrame += pButton->nDisabledFrameOffset;
     }
@@ -170,10 +170,10 @@ int __fastcall BUTTON_Draw(D2WinButtonStrc* pButton)
         }
     }
 
-    if (pButton->controlHeader.pCellFile && pButton->controlHeader.dwFlags & gdwBitMasks[2])
+    if (pButton->pCellFile && pButton->dwFlags & gdwBitMasks[2])
     {
         int nDrawMode;
-        if (pButton->controlHeader.dwFlags & gdwBitMasks[0] || pButton->dwButtonFlags & BUTTONFLAG_HAS_DISABLED_FRAMES)
+        if (pButton->dwFlags & gdwBitMasks[0] || pButton->dwButtonFlags & BUTTONFLAG_HAS_DISABLED_FRAMES)
         {
             nDrawMode = DRAWMODE_NORMAL;
         }
@@ -182,14 +182,14 @@ int __fastcall BUTTON_Draw(D2WinButtonStrc* pButton)
             nDrawMode = DRAWMODE_TRANS50;
         }
 
-        const int nImageX = pButton->controlHeader.nImageX;
-        const int nBaseY = pButton->controlHeader.nImageY - pButton->controlHeader.nHeight + 1;
-        const int nRows = ((pButton->controlHeader.nHeight + 0xFF) >> 8) - 1;
-        const int nColumns = (pButton->controlHeader.nWidth + 0xFF) >> 8;
+        const int nImageX = pButton->nImageX;
+        const int nBaseY = pButton->nImageY - pButton->nHeight + 1;
+        const int nRows = ((pButton->nHeight + 0xFF) >> 8) - 1;
+        const int nColumns = (pButton->nWidth + 0xFF) >> 8;
 
         D2GfxDataStrc tContext;
         memset(&tContext, 0, sizeof(tContext));
-        tContext.pCelFile = pButton->controlHeader.pCellFile;
+        tContext.pCelFile = pButton->pCellFile;
         tContext.nDirection = 0;
 
         for (int i = 0; i < nRows; ++i)
@@ -206,24 +206,24 @@ int __fastcall BUTTON_Draw(D2WinButtonStrc* pButton)
             for (int i = 0; i < nColumns; ++i)
             {
                 tContext.nFrame = nBaseFrame + i + 4 * nRows;
-                TEXTURE_CelDraw(&tContext, nImageX + 256 * i, pButton->controlHeader.nImageY, -1, nDrawMode, 0);
+                TEXTURE_CelDraw(&tContext, nImageX + 256 * i, pButton->nImageY, -1, nDrawMode, 0);
             }
         }
 
         pButton->eFont = D2FONT_FONTRIDICULOUS;
         int nOffsetY;
-        if (pButton->controlHeader.nHeight >= 35)
+        if (pButton->nHeight >= 35)
         {
             pButton->eFont = D2FONT_FONTEXOCET10;
             nOffsetY = 4;
         }
-        else if (pButton->controlHeader.nHeight == 32)
+        else if (pButton->nHeight == 32)
         {
             nOffsetY = 3;
         }
         else
         {
-            nOffsetY = (pButton->controlHeader.nHeight > 20) + 1;
+            nOffsetY = (pButton->nHeight > 20) + 1;
         }
 
         pButton->nTextColor = 0;
@@ -272,21 +272,21 @@ D2WinButtonStrc* __fastcall BUTTON_Create(int nX, int nY, int nWidth, int nHeigh
     D2WinButtonStrc* pButton = (D2WinButtonStrc*)FOG_Alloc(sizeof(D2WinButtonStrc), ".\\Src\\D2WinButton.cpp", 36, 0);
     memset(pButton, 0, sizeof(D2WinButtonStrc));
 
-    pButton->controlHeader.eType = D2WIN_BUTTON;
-    pButton->controlHeader.dwFlags |= gdwBitMasks[0];
-    pButton->controlHeader.dwFlags |= gdwBitMasks[2];
-    pButton->controlHeader.pCellFile = pCellFile;
-    pButton->controlHeader.nImageX = nX;
-    pButton->controlHeader.nImageY = nY;
-    pButton->controlHeader.nWidth = nWidth;
-    pButton->controlHeader.nHeight = nHeight;
-    pButton->controlHeader.pfDraw = (D2WinControlFn)BUTTON_Draw;
-    pButton->controlHeader.pfHandleMouseDown = BUTTON_HandleMouseDown;
-    pButton->controlHeader.pfHandleMouseUp = BUTTON_HandleMouseUp;
-    pButton->controlHeader.pfHandleCharInput = 0;
-    pButton->controlHeader.pfHandleVirtualKeyInput = nVirtualKey ? BUTTON_HandleVirtualKeyInput : 0;
-    pButton->controlHeader.field_34 = (D2WinMsgHandler)pCallback;
-    pButton->controlHeader.pNext = 0;
+    pButton->eType = D2WIN_BUTTON;
+    pButton->dwFlags |= gdwBitMasks[0];
+    pButton->dwFlags |= gdwBitMasks[2];
+    pButton->pCellFile = pCellFile;
+    pButton->nImageX = nX;
+    pButton->nImageY = nY;
+    pButton->nWidth = nWidth;
+    pButton->nHeight = nHeight;
+    pButton->pfDraw = (D2WinControlFn)BUTTON_Draw;
+    pButton->pfHandleMouseDown = BUTTON_HandleMouseDown;
+    pButton->pfHandleMouseUp = BUTTON_HandleMouseUp;
+    pButton->pfHandleCharInput = 0;
+    pButton->pfHandleVirtualKeyInput = nVirtualKey ? BUTTON_HandleVirtualKeyInput : 0;
+    pButton->field_34 = (D2WinMsgHandler)pCallback;
+    pButton->pNext = 0;
     pButton->dwButtonFlags = dwButtonFlags;
     pButton->bIsPressed = 0;
     pButton->bIsCallbackPending = 0;
@@ -314,9 +314,9 @@ D2WinButtonStrc* __fastcall BUTTON_Create(int nX, int nY, int nWidth, int nHeigh
 // 0x00500B50
 int __fastcall BUTTON_OnMouseWheelScrolled(D2WinButtonStrc* ptBtnData, int nMouseWheelIncrement)
 {
-    D2_ASSERT(ptBtnData->controlHeader.eType == 6, 0xE2);
+    D2_ASSERT(ptBtnData->eType == 6, 0xE2);
 
-    if (!(ptBtnData->controlHeader.dwFlags & gdwBitMasks[0]) || !(ptBtnData->controlHeader.dwFlags & gdwBitMasks[2]) || ptBtnData->bIsPressed || ptBtnData->bIsCallbackPending)
+    if (!(ptBtnData->dwFlags & gdwBitMasks[0]) || !(ptBtnData->dwFlags & gdwBitMasks[2]) || ptBtnData->bIsPressed || ptBtnData->bIsCallbackPending)
     {
         return 0;
     }
@@ -330,10 +330,10 @@ int __fastcall BUTTON_OnMouseWheelScrolled(D2WinButtonStrc* ptBtnData, int nMous
     memset(&msg.uMessage, 0, sizeof(msg) - sizeof(msg.hWnd));
     msg.hWnd = ptBtnData;
 
-    if (ptBtnData->controlHeader.field_34)
+    if (ptBtnData->field_34)
     {
         ++gnWinCallbackDepth;
-        ptBtnData->controlHeader.field_34(&msg);
+        ptBtnData->field_34(&msg);
         --gnWinCallbackDepth;
     }
 
@@ -343,7 +343,7 @@ int __fastcall BUTTON_OnMouseWheelScrolled(D2WinButtonStrc* ptBtnData, int nMous
 // 0x00500960
 int __fastcall BUTTON_IsPressed(D2WinButtonStrc* ptBtnData)
 {
-    D2_ASSERT(ptBtnData->controlHeader.eType == D2WIN_BUTTON, 0x65);
+    D2_ASSERT(ptBtnData->eType == D2WIN_BUTTON, 0x65);
     return ptBtnData->bIsPressed && ptBtnData->bIsCallbackPending ? 1 : 0;
 }
 
@@ -351,17 +351,17 @@ int __fastcall BUTTON_IsPressed(D2WinButtonStrc* ptBtnData)
 void __fastcall BUTTON_SimulateClick(SMSGHANDLER_PARAMS* pMsg)
 {
     D2WinButtonStrc* ptBtnData = (D2WinButtonStrc*)pMsg->hWnd;
-    D2_ASSERT(ptBtnData->controlHeader.eType == D2WIN_BUTTON, 0xBC);
-    if (ptBtnData->controlHeader.pfHandleMouseDown)
+    D2_ASSERT(ptBtnData->eType == D2WIN_BUTTON, 0xBC);
+    if (ptBtnData->pfHandleMouseDown)
     {
         ptBtnData->nActivationCounter = 1;
-        ptBtnData->controlHeader.pfHandleMouseDown(pMsg);
-        if (ptBtnData->controlHeader.pfHandleMouseUp)
+        ptBtnData->pfHandleMouseDown(pMsg);
+        if (ptBtnData->pfHandleMouseUp)
         {
             SMSGHANDLER_PARAMS tMsg;
             tMsg.hWnd = pMsg->hWnd;
             ++gnWinCallbackDepth;
-            ptBtnData->controlHeader.pfHandleMouseUp(&tMsg);
+            ptBtnData->pfHandleMouseUp(&tMsg);
             --gnWinCallbackDepth;
         }
     }
@@ -370,14 +370,14 @@ void __fastcall BUTTON_SimulateClick(SMSGHANDLER_PARAMS* pMsg)
 // 0x00500BF0
 void __fastcall BUTTON_SetStringId(D2WinButtonStrc* pButton, int nStringId)
 {
-    D2_ASSERT(pButton->controlHeader.eType == D2WIN_BUTTON, 0x100);
+    D2_ASSERT(pButton->eType == D2WIN_BUTTON, 0x100);
     pButton->nStringId = nStringId;
 }
 
 // 0x005009D0
 void __fastcall BUTTON_SetText(D2WinButtonStrc* pButton, int eFont, const Unicode* wszText, int nTextColor)
 {
-    D2_ASSERT(pButton->controlHeader.eType == 6, 0x84);
+    D2_ASSERT(pButton->eType == 6, 0x84);
     pButton->eFont = eFont;
     pButton->nTextColor = nTextColor;
     sub_005267E0((Unicode*)pButton->wszText, wszText);
@@ -386,7 +386,7 @@ void __fastcall BUTTON_SetText(D2WinButtonStrc* pButton, int eFont, const Unicod
 // 0x00500A20
 void __fastcall BUTTON_SetTextWithStringId(D2WinButtonStrc* ptBtnData, int eFont, unsigned short nStringId, int nTextColor)
 {
-    D2_ASSERT(ptBtnData->controlHeader.eType == 6, 0x96);
+    D2_ASSERT(ptBtnData->eType == 6, 0x96);
     ptBtnData->eFont = eFont;
     ptBtnData->nTextColor = nTextColor;
     sub_005267E0((Unicode*)ptBtnData->wszText, D2LANG_GetStringFromTblIndex(nStringId));
@@ -395,19 +395,19 @@ void __fastcall BUTTON_SetTextWithStringId(D2WinButtonStrc* ptBtnData, int eFont
 // 0x00500A70
 void __fastcall BUTTON_SetCoordinates(D2WinButtonStrc* ptBtnData, int nX, int nY, int nWidth, int nHeight)
 {
-    D2_ASSERT(ptBtnData->controlHeader.eType == 6, 0xAB);
-    ptBtnData->controlHeader.nImageX = nX;
-    ptBtnData->controlHeader.nImageY = nY;
-    ptBtnData->controlHeader.nWidth = nWidth;
-    ptBtnData->controlHeader.nHeight = nHeight;
+    D2_ASSERT(ptBtnData->eType == 6, 0xAB);
+    ptBtnData->nImageX = nX;
+    ptBtnData->nImageY = nY;
+    ptBtnData->nWidth = nWidth;
+    ptBtnData->nHeight = nHeight;
 }
 
 // 0x00501090
 int __stdcall BUTTON_HandleMouseDown(SMSGHANDLER_PARAMS* pMsg)
 {
     D2WinButtonStrc* pButton = (D2WinButtonStrc*)pMsg->hWnd;
-    D2_ASSERT(pButton->controlHeader.eType == 6, 0x1FD);
-    if (!(pButton->controlHeader.dwFlags & gdwBitMasks[2]) || !(pButton->controlHeader.dwFlags & gdwBitMasks[0]))
+    D2_ASSERT(pButton->eType == 6, 0x1FD);
+    if (!(pButton->dwFlags & gdwBitMasks[2]) || !(pButton->dwFlags & gdwBitMasks[0]))
         return 0;
     if (pButton->dwButtonFlags & 2)
     {
@@ -423,10 +423,10 @@ int __stdcall BUTTON_HandleMouseDown(SMSGHANDLER_PARAMS* pMsg)
     }
     if (!(pButton->dwButtonFlags & 4))
         D2SOUND_10039("data\\global\\sfx\\cursor\\button.wav");
-    if ((pButton->dwButtonFlags & 3) && pButton->controlHeader.field_34)
+    if ((pButton->dwButtonFlags & 3) && pButton->field_34)
     {
         D2_ASSERT(gnWinCallbackDepth > 0, 0x221);
-        pButton->controlHeader.field_34(pMsg);
+        pButton->field_34(pMsg);
     }
     return 1;
 }
@@ -435,25 +435,25 @@ int __stdcall BUTTON_HandleMouseDown(SMSGHANDLER_PARAMS* pMsg)
 int __stdcall BUTTON_HandleMouseUp(SMSGHANDLER_PARAMS* pMsg)
 {
     D2WinButtonStrc* pButton = (D2WinButtonStrc*)pMsg->hWnd;
-    D2_ASSERT(pButton->controlHeader.eType == 6, 0x232);
+    D2_ASSERT(pButton->eType == 6, 0x232);
     int nResult = 0;
-    pButton->controlHeader.dwFlags |= gdwBitMasks[1];
-    if (!(pButton->controlHeader.dwFlags & gdwBitMasks[2]) || !(pButton->controlHeader.dwFlags & gdwBitMasks[0]))
+    pButton->dwFlags |= gdwBitMasks[1];
+    if (!(pButton->dwFlags & gdwBitMasks[2]) || !(pButton->dwFlags & gdwBitMasks[0]))
     {
-        pButton->controlHeader.dwFlags &= gdwInvBitMasks[1];
+        pButton->dwFlags &= gdwInvBitMasks[1];
         return 0;
     }
     if (!(pButton->dwButtonFlags & 3))
     {
         pButton->bIsPressed = 0;
-        if (pButton->bIsCallbackPending && pButton->controlHeader.field_34)
+        if (pButton->bIsCallbackPending && pButton->field_34)
         {
             D2_ASSERT(gnWinCallbackDepth > 0, 0x243);
-            nResult = pButton->controlHeader.field_34(pMsg);
+            nResult = pButton->field_34(pMsg);
         }
         pButton->bIsCallbackPending = 0;
     }
-    pButton->controlHeader.dwFlags &= gdwInvBitMasks[1];
+    pButton->dwFlags &= gdwInvBitMasks[1];
     return nResult;
 }
 
@@ -461,19 +461,19 @@ int __stdcall BUTTON_HandleMouseUp(SMSGHANDLER_PARAMS* pMsg)
 int __stdcall BUTTON_HandleVirtualKeyInput(SMSGHANDLER_PARAMS* pMsg)
 {
     D2WinButtonStrc* pButton = (D2WinButtonStrc*)pMsg->hWnd;
-    D2_ASSERT(pButton->controlHeader.eType == 6, 0x259);
+    D2_ASSERT(pButton->eType == 6, 0x259);
     int nResult = 0;
-    if (pMsg->uMessage != 0x102 && pButton->nActivationVirtualKey == pMsg->wParam && pButton->controlHeader.pfHandleMouseDown)
+    if (pMsg->uMessage != 0x102 && pButton->nActivationVirtualKey == pMsg->wParam && pButton->pfHandleMouseDown)
     {
         pButton->nActivationCounter = 1;
         D2_ASSERT(gnWinCallbackDepth > 0, 0x263);
-        nResult = pButton->controlHeader.pfHandleMouseDown(pMsg);
-        if (pButton->controlHeader.pfHandleMouseUp)
+        nResult = pButton->pfHandleMouseDown(pMsg);
+        if (pButton->pfHandleMouseUp)
         {
             SMSGHANDLER_PARAMS msg;
             msg.hWnd = pMsg->hWnd;
             ++gnWinCallbackDepth;
-            pButton->controlHeader.pfHandleMouseUp(&msg);
+            pButton->pfHandleMouseUp(&msg);
             --gnWinCallbackDepth;
         }
     }
@@ -483,8 +483,8 @@ int __stdcall BUTTON_HandleVirtualKeyInput(SMSGHANDLER_PARAMS* pMsg)
 // 0x00500930
 int __fastcall BUTTON_Destroy(D2WinButtonStrc* ptBtnData)
 {
-    D2_ASSERT(ptBtnData->controlHeader.eType == D2WIN_BUTTON, 0x59);
-    return CONTROL_RemoveFromList(&ptBtnData->controlHeader);
+    D2_ASSERT(ptBtnData->eType == D2WIN_BUTTON, 0x59);
+    return CONTROL_RemoveFromList(ptBtnData);
 }
 
 extern "C" const char* gData_0072DFC0[15] = { // 0x0072DFC0

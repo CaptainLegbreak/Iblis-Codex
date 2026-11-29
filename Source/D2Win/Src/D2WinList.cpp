@@ -131,7 +131,7 @@ extern D2CelFileStrc* sghPentagram; // 0x0087E96C
 // 0x00507000
 int __fastcall LIST_GetSelectedDataIndex(D2WinListStrc* ptListData)
 {
-    D2_ASSERT(ptListData->controlHeader.eType == D2WIN_LIST, 0xD2);
+    D2_ASSERT(ptListData->eType == D2WIN_LIST, 0xD2);
     int nIndex = 0;
     D2WinListDataStrc* pData = ptListData->pDataList;
     while (pData)
@@ -153,7 +153,7 @@ int __fastcall LIST_GetSelectedDataIndex(D2WinListStrc* ptListData)
 // 0x00507050
 D2WinListDataStrc* __fastcall LIST_GetDataFromIndex(D2WinListStrc* ptListData, int nIndex)
 {
-    D2_ASSERT(ptListData->controlHeader.eType == D2WIN_LIST, 0xE5);
+    D2_ASSERT(ptListData->eType == D2WIN_LIST, 0xE5);
     int nCounter = 0;
     D2WinListDataStrc* pData = ptListData->pDataList;
     while (pData)
@@ -175,7 +175,7 @@ D2WinListDataStrc* __fastcall LIST_GetDataFromIndex(D2WinListStrc* ptListData, i
 // 0x005070A0
 int __fastcall D2Win_10141(D2WinListStrc* ptListData)
 {
-    D2_ASSERT(ptListData->controlHeader.eType == D2WIN_LIST, 0xF8);
+    D2_ASSERT(ptListData->eType == D2WIN_LIST, 0xF8);
     return ptListData->field_50;
 }
 
@@ -206,11 +206,11 @@ int __fastcall LIST_Draw(D2WinControlStrc* pControl)
 {
     D2WinListStrc* pList = (D2WinListStrc*)pControl;
 
-    D2_ASSERT(pList->controlHeader.eType == D2WIN_LIST, 0x119);
+    D2_ASSERT(pList->eType == D2WIN_LIST, 0x119);
 
     D2Win_10127_SetFont(pList->eFont);
 
-    int nTextY = pList->controlHeader.nImageY - pList->controlHeader.nHeight + pList->field_48 + pList->field_44;
+    int nTextY = pList->nImageY - pList->nHeight + pList->field_48 + pList->field_44;
 
     D2WinListDataStrc* pData = pList->pDataList;
     for (int i = 0; i < pList->field_4C; ++i)
@@ -229,12 +229,12 @@ int __fastcall LIST_Draw(D2WinControlStrc* pControl)
 
     while (pData)
     {
-        if (nTextY >= pList->controlHeader.nImageY)
+        if (nTextY >= pList->nImageY)
         {
             break;
         }
 
-        const int nTextX = pList->controlHeader.nImageX + ((pList->controlHeader.nWidth - pData->field_200) >> 1);
+        const int nTextX = pList->nImageX + ((pList->nWidth - pData->field_200) >> 1);
 
         if (pData == pList->pSelectedDataEntry)
         {
@@ -244,17 +244,17 @@ int __fastcall LIST_Draw(D2WinControlStrc* pControl)
                 nImageY += 6;
             }
 
-            const int nOffsetX = (pList->controlHeader.nWidth - pList->nWidestEntry) >> 2;
-            const int nImageX1 = pList->controlHeader.nImageX + nOffsetX - 25;
-            const int nImageX2 = pList->controlHeader.nImageX - nOffsetX + pList->controlHeader.nWidth - 25;
+            const int nOffsetX = (pList->nWidth - pList->nWidestEntry) >> 2;
+            const int nImageX1 = pList->nImageX + nOffsetX - 25;
+            const int nImageX2 = pList->nImageX - nOffsetX + pList->nWidth - 25;
             TEXTURE_CelDraw(&tContext, nImageX1, nImageY, -1, 5, 0);
             TEXTURE_CelDraw(&tContext, nImageX2, nImageY, -1, 5, 0);
         }
 
         D2Win_10117_DrawText(pData->wszText, nTextX, nTextY, 0, 0);
 
-        pData->field_208 = pList->controlHeader.nImageX;
-        pData->field_20C = pData->field_208 + pList->controlHeader.nWidth;
+        pData->field_208 = pList->nImageX;
+        pData->field_20C = pData->field_208 + pList->nWidth;
         pData->field_210 = nTextY - pList->field_44 - pList->field_48;
         pData->field_214 = nTextY + pList->field_48;
 
@@ -278,7 +278,7 @@ int __fastcall LIST_Draw(D2WinControlStrc* pControl)
 int __stdcall LIST_HandleMouseDown(SMSGHANDLER_PARAMS* pMsg)
 {
     D2WinListStrc* pList = (D2WinListStrc*)pMsg->hWnd;
-    D2_ASSERT(pList->controlHeader.eType == D2WIN_LIST, 0x154);
+    D2_ASSERT(pList->eType == D2WIN_LIST, 0x154);
     const int nX = gtMousePosition.x;
     const int nY = gtMousePosition.y;
     const unsigned long dwTickCount = GetTickCount();
@@ -293,8 +293,8 @@ int __stdcall LIST_HandleMouseDown(SMSGHANDLER_PARAMS* pMsg)
         }
     }
     gdwListLastClickTick = dwTickCount;
-    if (pList->controlHeader.field_34)
-        return pList->controlHeader.field_34(pMsg);
+    if (pList->field_34)
+        return pList->field_34(pMsg);
     return 0;
 }
 
@@ -302,7 +302,7 @@ int __stdcall LIST_HandleMouseDown(SMSGHANDLER_PARAMS* pMsg)
 int __stdcall LIST_HandleCharInput(SMSGHANDLER_PARAMS* pMsg)
 {
     D2WinListStrc* pList = (D2WinListStrc*)pMsg->hWnd;
-    D2_ASSERT(pList->controlHeader.eType == D2WIN_LIST, 0x179);
+    D2_ASSERT(pList->eType == D2WIN_LIST, 0x179);
     for (D2WinListDataStrc* pData = pList->pDataList; pData; pData = pData->pNext)
     {
         if (pData->field_218 == (char)pMsg->wParam && pData->field_204)
@@ -317,7 +317,7 @@ D2CelFileStrc* sghPentagram; // 0x0087E96C
 int __stdcall LIST_HandleVirtualKeyInput(SMSGHANDLER_PARAMS* pMsg)
 {
     D2WinListStrc* pList = (D2WinListStrc*)pMsg->hWnd;
-    D2_ASSERT(pList->controlHeader.eType == D2WIN_LIST, 0x18F);
+    D2_ASSERT(pList->eType == D2WIN_LIST, 0x18F);
     if (pMsg->uMessage == 0x102)
         return 0;
     switch (pMsg->wParam)
@@ -385,21 +385,21 @@ D2WinListStrc* __fastcall LIST_Create(int nX, int nY, int nWidth, int nHeight, D
 {
     D2WinListStrc* pList = (D2WinListStrc*)FOG_Alloc(sizeof(D2WinListStrc), ".\\Src\\D2WinList.cpp", 0x2E, 0);
     memset(pList, 0, sizeof(D2WinListStrc));
-    pList->controlHeader.eType = D2WIN_LIST;
-    pList->controlHeader.dwFlags |= gdwBitMasks_006CE268[0];
-    pList->controlHeader.dwFlags |= gdwBitMasks_006CE268[2];
-    pList->controlHeader.nImageX = nX;
-    pList->controlHeader.nImageY = nY;
-    pList->controlHeader.nWidth = nWidth;
-    pList->controlHeader.nHeight = nHeight;
-    pList->controlHeader.pCellFile = 0;
-    pList->controlHeader.pfDraw = LIST_Draw;
-    pList->controlHeader.pfHandleMouseDown = LIST_HandleMouseDown;
-    pList->controlHeader.pfHandleMouseUp = 0;
-    pList->controlHeader.pfHandleCharInput = LIST_HandleCharInput;
-    pList->controlHeader.pfHandleVirtualKeyInput = LIST_HandleVirtualKeyInput;
-    pList->controlHeader.field_34 = 0;
-    pList->controlHeader.pNext = 0;
+    pList->eType = D2WIN_LIST;
+    pList->dwFlags |= gdwBitMasks_006CE268[0];
+    pList->dwFlags |= gdwBitMasks_006CE268[2];
+    pList->nImageX = nX;
+    pList->nImageY = nY;
+    pList->nWidth = nWidth;
+    pList->nHeight = nHeight;
+    pList->pCellFile = 0;
+    pList->pfDraw = LIST_Draw;
+    pList->pfHandleMouseDown = LIST_HandleMouseDown;
+    pList->pfHandleMouseUp = 0;
+    pList->pfHandleCharInput = LIST_HandleCharInput;
+    pList->pfHandleVirtualKeyInput = LIST_HandleVirtualKeyInput;
+    pList->field_34 = 0;
+    pList->pNext = 0;
     pList->field_5C = 0;
     pList->pDataList = 0;
     pList->eFont = *pFont;
@@ -458,27 +458,27 @@ D2WinListStrc* __fastcall LIST_Create(int nX, int nY, int nWidth, int nHeight, D
 
     D2Win_10127_SetFont(D2FONT_FONT16);
     pList->pSelectedDataEntry = pList->pDataList;
-    CONTROL_AppendToList(&pList->controlHeader);
+    CONTROL_AppendToList(pList);
     return pList;
 }
 
 // 0x00506E60
 int __fastcall LIST_Destroy(D2WinListStrc* pList)
 {
-    D2_ASSERT(pList->controlHeader.eType == D2WIN_LIST, 0x80);
+    D2_ASSERT(pList->eType == D2WIN_LIST, 0x80);
     D2WinListDataStrc* pNext = 0;
     for (D2WinListDataStrc* pData = pList->pDataList; pData; pData = pNext)
     {
         pNext = pData->pNext;
         FOG_Free(pData, ".\\Src\\D2WinList.cpp", 0x85, 0);
     }
-    return CONTROL_RemoveFromList(&pList->controlHeader);
+    return CONTROL_RemoveFromList(pList);
 }
 
 // 0x00506EC0
 void __fastcall D2Win_10137(D2WinListStrc* ptListData, const Unicode* wszText, D2WinMsgHandler pfnHandler, char cHotkey, int nVirtualKey, int bPrepend, int bSelect)
 {
-    D2_ASSERT(ptListData->controlHeader.eType == D2WIN_LIST, 0xA1);
+    D2_ASSERT(ptListData->eType == D2WIN_LIST, 0xA1);
 
     D2Win_10127_SetFont(ptListData->eFont);
 
