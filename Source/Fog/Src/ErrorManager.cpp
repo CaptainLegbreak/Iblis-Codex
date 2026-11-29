@@ -191,15 +191,9 @@ extern int gnOsKind; // 0x0074D890
 
 extern float gfOsVersion; // 0x0074D894
 
-void __cdecl LOGMANAGER_LogWritePrefixedNoNewline(const char* szPrefix, const char* szFormat, ...); // 0x004106B0
-
-void __cdecl LOGMANAGER_LogWritePrefixed(const char* szPrefix, const char* szFormat, ...); // 0x00410740
-
 extern "C" const char gszStringFormat[]; // 0x006FFC58
 
 const char* __fastcall ERRORMANAGER_StripSourcePath(const char* szFile); // 0x00408000
-
-void __cdecl LOGMANAGER_LogWritePrefixedLine(const char* szPrefix, const char* szFormat, ...); // 0x00410660
 
 int gbWritingCrashReport; // 0x0074F0C8
 
@@ -377,8 +371,6 @@ extern "C" int __stdcall Process32FirstW(void* hSnapshot, D2ProcessEntryWStrc* p
 extern "C" int __stdcall Process32NextW(void* hSnapshot, D2ProcessEntryWStrc* pEntry); // 0x006B1530
 
 extern "C" __declspec(dllimport) int __stdcall CreateProcessW(const wchar_t* wszApplicationName, wchar_t* wszCommandLine, void* pProcessAttributes, void* pThreadAttributes, int bInheritHandles, unsigned long dwCreationFlags, void* pEnvironment, const wchar_t* wszCurrentDirectory, D2StartupInfoWStrc* pStartupInfo, D2ProcessInformationStrc* pProcessInformation); // 0x006CC2C4
-
-void __cdecl LOGMANAGER_CloseLogFiles(); // 0x0040F960
 
 int __fastcall ERRORMANAGER_ReportNestedError(const char* szFile, int nLine, const char* szMessage); // 0x004088C0
 
@@ -1299,8 +1291,6 @@ inline void D2StormArray408Strc::ReserveInline(unsigned int nCount, int bRound)
 }
 
 // build: symbol ?BNNEWS_CopyNewsItem@* 0x0051D350
-void __fastcall BNNEWS_CopyNewsItem(D2Storm408ElemStrc* pDst, const D2Storm408ElemStrc* pSrc); // 0x0051D350
-
 // 0x00407A80
 bool crashy::Report::WriteInspectorHeader()
 {
@@ -2085,8 +2075,6 @@ int __fastcall ERRORMANAGER_CrashHandler(D2CrashInputStrc* pInput); // 0x004082E
 int __cdecl EXCEPTIONS_LoadImageHlp(); // 0x0040D5B0
 
 void __cdecl LOGMANAGER_InitLogSystem(); // 0x00410540
-
-int __cdecl SYSTEM_IsPlatformNT(); // 0x00410960
 
 void __cdecl SYSTEM_InitTimeBase(); // 0x004109D0
 
