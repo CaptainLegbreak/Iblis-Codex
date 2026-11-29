@@ -99,7 +99,7 @@ void __stdcall D2COMMON_10170_PathSetTargetPos(D2DynamicPathStrc* pPath, int nX,
 
 
 
-void __stdcall D2Common_10216(D2DynamicPathStrc* pPath, int nX, int nY, int bSetBothDirections);                            // 0x00649EF0
+void __stdcall PATH_SetDirectionToPoint(D2DynamicPathStrc* pPath, int nX, int nY, int bSetBothDirections);                            // 0x00649EF0
 
 void __stdcall MISSILE_SetStreamMissile(D2UnitStrc* pMissile, int nStreamMissile);                          // 0x0064A4E0
 
@@ -280,7 +280,7 @@ int __fastcall SKILLSMON_ChargeFrames(D2UnitStrc* pUnit, int nSkillId, int nSkil
         const int nRate = STATLIST_UnitGetStatValue(pUnit, STAT_VELOCITYPERCENT, 0);
         PATH_SetVelocity(pPath, DATATBLS_ApplyRatio(nVelocity, nRate, 100), ".\\SKILLS\\SkillsMon.cpp", 0x466);
         PATH_SetType(pPath, 1);
-        D2Common_10142(pPath, pUnit, 0);
+        PATH_CalculatePath(pPath, pUnit, 0);
         SKILLS_SetFlags(pSkill, 1);
         return 1;
     }

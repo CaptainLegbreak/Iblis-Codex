@@ -203,7 +203,7 @@ int __stdcall D2COMMON_10176_PathGetFirstPointY(D2DynamicPathStrc* pDynamicPath)
 
 void __stdcall PATH_SetTargetUnit(D2DynamicPathStrc* pPath, D2UnitStrc* pTargetUnit); // 0x00648B90
 
-void __stdcall D2Common_10216(D2DynamicPathStrc* pPath, int nX, int nY, int bSetBothDirections); // 0x00649EF0
+void __stdcall PATH_SetDirectionToPoint(D2DynamicPathStrc* pPath, int nX, int nY, int bSetBothDirections); // 0x00649EF0
 
 typedef char I07_check_unit_a[(I07_OFFSET(D2UnitStrc, pSeed) == 0x20 && I07_OFFSET(D2UnitStrc, pDynamicPath) == 0x2C) ? 1 : -1];
 
@@ -406,7 +406,7 @@ void __stdcall PATH_SetType(D2DynamicPathStrc* pPath, int nType);               
 
 void __stdcall PATH_SetNewDistance(D2DynamicPathStrc* pDynamicPath, unsigned char nNewDistance);            // 0x00648E70
 
-int __stdcall D2Common_10142(D2DynamicPathStrc* pPath, D2UnitStrc* pUnit, int bAllowInTown); // 0x00649970
+int __stdcall PATH_CalculatePath(D2DynamicPathStrc* pPath, D2UnitStrc* pUnit, int bAllowInTown); // 0x00649970
 
 void __stdcall PATH_SetUnitDeadCollision(D2UnitStrc* pUnit, int bForGameLogic);                             // 0x00649F70
 
@@ -2171,7 +2171,7 @@ void __fastcall MONSTER_HandleMonsterCommand(int nCommand, D2UnitStrc* pUnit, D2
         PATH_SetType(pPath, 0xB);
         D2COMMON_10190_PATH_SetDistance(pPath, (unsigned char)pCommand->nZero);
         PATH_SetTargetPos(pPath, (unsigned short)pCommand->nX, (unsigned short)pCommand->nY);
-        D2Common_10142(pPath, pUnit, 0);
+        PATH_CalculatePath(pPath, pUnit, 0);
         UNITMODE_SetUnitMode(pUnit, 0xD);
         break;
 
@@ -2933,7 +2933,7 @@ void __fastcall MONSTER_UpdateMonsterClient(D2UnitStrc* pUnit)
                 D2DynamicPathStrc* pPath = pUnit->pDynamicPath;
                 if (pPath)
                 {
-                    D2Common_10216(pPath, CLIENTS_GetUnitX(pPlayer), CLIENTS_GetUnitY(pPlayer), 0);
+                    PATH_SetDirectionToPoint(pPath, CLIENTS_GetUnitX(pPlayer), CLIENTS_GetUnitY(pPlayer), 0);
                 }
             }
         }

@@ -1718,7 +1718,7 @@ static void __stdcall SUNIT_UpdateAlignmentRegion(D2UnitStrc* pUnit, int nAlignm
     }
     if (!MONSTERS_IsDead(pUnit))
     {
-        D2Common_10214(pUnit);
+        PATH_RefreshCollisionPattern(pUnit);
     }
 }
 

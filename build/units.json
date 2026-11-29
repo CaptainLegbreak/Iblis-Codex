@@ -68362,12 +68362,12 @@
     {
      "va": "0x00649970",
      "length": 802,
-     "name": "?D2Common_10142@@YGHPAUD2DynamicPathStrc@@PAUD2UnitStrc@@H@Z"
+     "name": "?PATH_CalculatePath@@YGHPAUD2DynamicPathStrc@@PAUD2UnitStrc@@H@Z"
     },
     {
      "va": "0x00649CA0",
      "length": 83,
-     "name": "D2Common_10214"
+     "name": "PATH_RefreshCollisionPattern"
     },
     {
      "va": "0x00649D00",

@@ -1174,11 +1174,11 @@ int __fastcall GFXUTIL_CltStartPathToTarget(D2UnitStrc* pUnit, int nSkillId, int
 
     PATH_SetNewDistance(pPath, 5);
     PATH_SetType(pPath, 2);
-    D2Common_10142(pPath, pUnit, 0);
+    PATH_CalculatePath(pPath, pUnit, 0);
     if (PATH_GetNumberOfPathPoints(pPath) <= 0)
     {
         PATH_SetType(pPath, 1);
-        D2Common_10142(pPath, pUnit, 0);
+        PATH_CalculatePath(pPath, pUnit, 0);
         if (PATH_GetNumberOfPathPoints(pPath) <= 0)
         {
             return 0;

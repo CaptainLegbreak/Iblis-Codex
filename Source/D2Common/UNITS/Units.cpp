@@ -396,7 +396,7 @@ int __stdcall PATH_IsCurrentRoomInvalid(D2DynamicPathStrc* pPath); // 0x00648B30
 
 extern "C" void __stdcall PATH_SetCurrentRoomInvalid(D2DynamicPathStrc* pDynamicPath, int bInvalid); // 0x00648B40
 
-void __stdcall D2Common_10216(D2DynamicPathStrc* pPath, int nX, int nY, int bSetBothDirections); // 0x00649EF0
+void __stdcall PATH_SetDirectionToPoint(D2DynamicPathStrc* pPath, int nX, int nY, int bSetBothDirections); // 0x00649EF0
 
 enum
 {
@@ -1989,7 +1989,7 @@ void __stdcall UNITS_UpdateDirectionAndSpeed(D2UnitStrc* pUnit, int nX, int nY)
 {
     if (pUnit->pDynamicPath)
     {
-        D2Common_10216(pUnit->pDynamicPath, nX, nY, 0);
+        PATH_SetDirectionToPoint(pUnit->pDynamicPath, nX, nY, 0);
     }
 }
 

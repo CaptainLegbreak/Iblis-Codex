@@ -145,7 +145,7 @@ extern "C" void __stdcall PATH_SetNewDistance(D2DynamicPathStrc* pDynamicPath, u
 void __stdcall PATH_SetStepNum(D2DynamicPathStrc* pDynamicPath, unsigned char nSteps); // 0x00649070
 void __stdcall D2COMMON_10212_PATH_SetMoveFlags(D2UnitStrc* pUnit, int bSet); // 0x006491B0
 void __stdcall D2Common_10213(D2UnitStrc* pUnit); // 0x00649210
-void __stdcall D2Common_10214(D2UnitStrc* pUnit); // 0x00649CA0
+void __stdcall PATH_RefreshCollisionPattern(D2UnitStrc* pUnit); // 0x00649CA0
 void __stdcall PATH_SetUnitAliveCollision(D2UnitStrc* pUnit, int bSkip); // 0x00649FF0
 unsigned int __stdcall MISSILE_GetFlags(D2UnitStrc* pMissile); // 0x0064A190
 void __stdcall MISSILE_SetFlags(D2UnitStrc* pMissile, unsigned int dwFlags); // 0x0064A1C0

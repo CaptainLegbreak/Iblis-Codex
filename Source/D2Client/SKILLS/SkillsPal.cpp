@@ -176,7 +176,7 @@ int __fastcall SKILLSPAL_StartCharge(D2UnitStrc* pUnit,int nSkillId,int nSkillLe
  int bonus=STATLIST_UnitGetStatValue(pUnit,STAT_VELOCITYPERCENT,0);
  if(bonus<=50)bonus=50;
  PATH_SetVelocity(pPath,DATATBLS_ApplyRatio(nVelocity,SKILLS_GetFirstSkillParam(nSkillId)+bonus,100),".\\SKILLS\\SkillsPal.cpp",0x1ca);
- D2Common_10142(pPath,pUnit,0);
+ PATH_CalculatePath(pPath,pUnit,0);
  if(pTarget)CUNIT_SetPathTargetToTargetUnit(pUnit,1);
  SKILLS_SetFlags(pSkill,0x1001);
  SKILLS_SetParam3(pSkill,0);

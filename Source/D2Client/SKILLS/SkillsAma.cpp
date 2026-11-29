@@ -106,7 +106,7 @@ int __fastcall SKILLSAMA_CltDoRepeatAttack(D2UnitStrc* pUnit, int nSkillId, int 
             return 0;
         }
 
-        D2Common_10216(pUnit->pDynamicPath, CLIENTS_GetUnitX(pTarget), CLIENTS_GetUnitY(pTarget), 0);
+        PATH_SetDirectionToPoint(pUnit->pDynamicPath, CLIENTS_GetUnitX(pTarget), CLIENTS_GetUnitY(pTarget), 0);
         SKILLS_SetParam2(pSkill, !pTarget ? 6 : pTarget->dwUnitType);
         SKILLS_SetParam3(pSkill, !pTarget ? -1 : pTarget->dwUnitId);
         SKILLS_ScaleFramePrecise(pUnit, SKILLDESC_GetSkillParamTwo(SKILLS_GetSkillIdFromSkill(pSkill, ".\\SKILLS\\SkillsAma.cpp", 592)));

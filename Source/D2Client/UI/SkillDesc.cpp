@@ -4473,7 +4473,7 @@ void __fastcall SKILLDESC_MissileInit(D2UnitStrc* pMissile, int nSeed)
     SEED_InitLowSeed(&pMissile->pSeed, nSeed);
     PATH_SetType(pDynamicPath, 10);
     PATH_SetNewDistance(pDynamicPath, nFrames);
-    D2Common_10142(pDynamicPath, pMissile, 0);
+    PATH_CalculatePath(pDynamicPath, pMissile, 0);
 }
 
 
@@ -4654,7 +4654,7 @@ int __fastcall SKILLDESC_CltDoChargedMissile(D2UnitStrc* pUnit, int nSkillId, in
             return 0;
         }
 
-        D2Common_10216(pUnit->pDynamicPath, CLIENTS_GetUnitX(pNext), CLIENTS_GetUnitY(pNext), 0);
+        PATH_SetDirectionToPoint(pUnit->pDynamicPath, CLIENTS_GetUnitX(pNext), CLIENTS_GetUnitY(pNext), 0);
         int nUnitType = -1;
         if (pNext)
         {

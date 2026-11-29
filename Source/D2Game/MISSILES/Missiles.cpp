@@ -416,7 +416,7 @@ D2UnitStrc* __fastcall MISSILES_CreateMissileFromParams(D2GameStrc* pGame, D2Mis
     if (nVelocity)
     {
         PATH_SetVelocity(pPath, nVelocity, gszMissilesSourceFile, 0x1AA);
-        D2Common_10142(pPath, pMissile, 0);
+        PATH_CalculatePath(pPath, pMissile, 0);
     }
 
     MISSILE_SetOwner(pMissile, pMissileParams->pOwner);

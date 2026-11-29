@@ -1027,7 +1027,7 @@ static unsigned char PATH_AdvanceToDoor(D2PathInfoStrc* pPathInfo)
 }
 
 // 0x00649970
-int __stdcall D2Common_10142(D2DynamicPathStrc* pPath, D2UnitStrc* pUnit, int bAllowInTown)
+int __stdcall PATH_CalculatePath(D2DynamicPathStrc* pPath, D2UnitStrc* pUnit, int bAllowInTown)
 {
     if (!pPath)
     {
@@ -1163,7 +1163,7 @@ int __stdcall D2Common_10142(D2DynamicPathStrc* pPath, D2UnitStrc* pUnit, int bA
 }
 
 // 0x00649CA0
-void __stdcall D2Common_10214(D2UnitStrc* pUnit)
+void __stdcall PATH_RefreshCollisionPattern(D2UnitStrc* pUnit)
 {
     D2DynamicPathStrc* pDynamicPath = pUnit->pDynamicPath;
     if (pDynamicPath)
@@ -1872,7 +1872,7 @@ void __stdcall PATH_AllocDynamicPath(D2PoolSystemStrc* pMemPool, D2ActiveRoomStr
 }
 
 // 0x00649EF0
-void __stdcall D2Common_10216(D2DynamicPathStrc* pDynamicPath, int nX, int nY, int bSetBothDirections)
+void __stdcall PATH_SetDirectionToPoint(D2DynamicPathStrc* pDynamicPath, int nX, int nY, int bSetBothDirections)
 {
     if (pDynamicPath)
     {
