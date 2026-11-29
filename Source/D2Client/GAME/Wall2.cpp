@@ -129,7 +129,7 @@ struct D2GridCellStrc
     int nY;
 };
 
-extern D2DrlgActStrc* gpAct; // 0x007A0634
+extern void* gpGlobal_007A0634; // 0x007A0634
 
 unsigned char __stdcall ENVIRONMENT_GetIntensityFromAct(void* pAct); // 0x0061C0E0
 
@@ -641,9 +641,9 @@ static void __stdcall WALL2_BuildLargeGrid(int nX, int nY, int bFlat, D2GridCell
 {
     if (bFlat)
     {
-        const unsigned char nB0 = ENVIRONMENT_GetIntensityFromAct(gpAct);
+        const unsigned char nB0 = ENVIRONMENT_GetIntensityFromAct(gpGlobal_007A0634);
         unsigned char nB1, nB2, nB3;
-        ENVIRONMENT_GetLightColorFromAct(gpAct, &nB1, &nB2, &nB3);
+        ENVIRONMENT_GetLightColorFromAct(gpGlobal_007A0634, &nB1, &nB2, &nB3);
         for (int j = 0; j < 8; ++j)
         {
             for (int i = 0; i < 8; ++i)
@@ -789,7 +789,7 @@ static void __stdcall WALL2_BuildSmallFlatGrid(D2GridCoordStrc tX, int nY, int b
 // 0x004DE070
 void __stdcall WALL2_FillGridLight(D2GridCellStrc* pCells, int nX, int nY, int nSubX, int nSubY, int bFlat, int nMode, int bCorners)
 {
-    const unsigned char nB0 = ENVIRONMENT_GetIntensityFromAct(gpAct);
+    const unsigned char nB0 = ENVIRONMENT_GetIntensityFromAct(gpGlobal_007A0634);
     D2GridCellStrc* pCell = pCells;
     switch (nMode)
     {
@@ -802,7 +802,7 @@ void __stdcall WALL2_FillGridLight(D2GridCellStrc* pCells, int nX, int nY, int n
     }
 
     unsigned char nB1, nB2, nB3;
-    ENVIRONMENT_GetLightColorFromAct(gpAct, &nB1, &nB2, &nB3);
+    ENVIRONMENT_GetLightColorFromAct(gpGlobal_007A0634, &nB1, &nB2, &nB3);
 
     for (int j = 0; j < 6; ++j)
     {
@@ -888,7 +888,7 @@ static inline int CLIENTS_GetUnitY_FloorView(D2UnitStrc* pUnit)
 // 0x004DE260
 void __stdcall WALL2_FillCellLights(D2GridCellStrc* pCells, int nSubX, int nSubY, int nZ, int nMode, int bCorners)
 {
-    const unsigned char nB0 = ENVIRONMENT_GetIntensityFromAct(gpAct);
+    const unsigned char nB0 = ENVIRONMENT_GetIntensityFromAct(gpGlobal_007A0634);
     D2GridCellStrc* pCell = pCells;
 
     int nOffset = 0;
@@ -904,7 +904,7 @@ void __stdcall WALL2_FillCellLights(D2GridCellStrc* pCells, int nSubX, int nSubY
     }
 
     unsigned char nB1, nB2, nB3;
-    ENVIRONMENT_GetLightColorFromAct(gpAct, &nB1, &nB2, &nB3);
+    ENVIRONMENT_GetLightColorFromAct(gpGlobal_007A0634, &nB1, &nB2, &nB3);
 
     int i;
     int j;
@@ -1042,10 +1042,10 @@ void __thiscall D2FloorTileViewStrc::DrawTileAt(int nX, int nY)
     int nScreenY = nY + 5;
     DUNGEON_GameSubtileToClientCoords(&nScreenX, &nScreenY);
     nScreenY += 0x28;
-    D2_ASSERT(gpAct, 0xDF);
+    D2_ASSERT(gpGlobal_007A0634, 0xDF);
     nScreenX += nOffsetX;
     nScreenY += nOffsetY;
-    D2TileStrc* pTile = DUNGEON_GetTileDataFromAct(gpAct);
+    D2TileStrc* pTile = DUNGEON_GetTileDataFromAct(gpGlobal_007A0634);
     if (pTile)
     {
         sub_004DE410_DrawFloorTile(pTile, 1, nScreenX, nScreenY, nX, nY);
@@ -1286,8 +1286,8 @@ void __fastcall WALL2_UpdateView(void* pArg)
 // 0x004DED20
 void __cdecl WALL2_UpdateRoomColor()
 {
-    ENVIRONMENT_GetLightColorFromAct(gpAct, &gnRoomColorRed, &gnRoomColorGreen, &gnRoomColorBlue);
-    gnRoomColorIntensity = ENVIRONMENT_GetIntensityFromAct(gpAct);
+    ENVIRONMENT_GetLightColorFromAct(gpGlobal_007A0634, &gnRoomColorRed, &gnRoomColorGreen, &gnRoomColorBlue);
+    gnRoomColorIntensity = ENVIRONMENT_GetIntensityFromAct(gpGlobal_007A0634);
 
     D2UnitStrc* pPlayer = CUNIT_GetPlayerUnit();
     if (!pPlayer)
