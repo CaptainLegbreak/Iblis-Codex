@@ -1,4 +1,5 @@
 #include "D2ItemTypes.h"
+#include "D2TokRecord.h"
 
 #include "D2CmpTileRecord.h"
 
@@ -55,8 +56,6 @@
 
 struct D2PoolSystemStrc;
 struct D2InventoryStrc;
-
-struct AppearanceRecord;
 
 struct D2ItemExtraDataStrc;
 
@@ -176,7 +175,7 @@ s32 __stdcall COMPOSIT_IsArmorComponent(s32); // 0x0064F420
 
 s32 __stdcall COMPOSIT_GetArmorTypeFromComponent(s32, AppearanceSix*); // 0x0064F500
 
-AppearanceRecord* __stdcall DATATBLS_GetArmTypeTxtRecord(s32); // 0x0065B620
+D2TokRecord* __stdcall DATATBLS_GetArmTypeTxtRecord(int nId); // 0x0065B620
 
 #include "D2ItemDataTbl.h"
 
@@ -4181,10 +4180,10 @@ void __stdcall INVENTORY_GetItemSaveGfxInfo(D2UnitStrc* unit, u8* firstOutput, u
                         {
                             if (COMPOSIT_IsArmorComponent(slot))
                             {
-                                AppearanceRecord* appearanceRecord = DATATBLS_GetArmTypeTxtRecord(COMPOSIT_GetArmorTypeFromComponent(slot, &appearance));
+                                D2TokRecord* appearanceRecord = DATATBLS_GetArmTypeTxtRecord(COMPOSIT_GetArmorTypeFromComponent(slot, &appearance));
                                 if (GAME_GetUnitClassId(item) > 0)
                                 {
-                                    const u32 appearanceCode = FIELD(u32, appearanceRecord, 0x20);
+                                    const u32 appearanceCode = appearanceRecord->dwToken;
                                     const s32 code = INVENTORY_FindComponentArrayIndex(appearanceCode, appearanceCode);
                                     if (code)
                                     {
