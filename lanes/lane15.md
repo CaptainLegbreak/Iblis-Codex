@@ -33,7 +33,36 @@ tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane
   Unknown_004D9FC0.cpp, Unknown_004E1320.cpp, Unknown_004E4670.cpp (declaration lines only; lane 4: no function moved);
   lines appended at the end of D2Client/D2ClientFuncs.h, Include/D2CommonApi.h, D2GameApi.h, D2LangApi.h, D2MCPClientApi.h.
 
+### Notes for other lanes
+
+- Sat Nov 28 18:00 PST 2026, **for lane 12 (tools/genheaders.py; I don't edit it).** What D2Client needed beyond the tool, which I
+  do with my own scripts around it (lanes/lane15/: apply_folder.sh runs genheaders per defining module for one folder,
+  ownheaders.py does D2Client's own symbols, precheck.py and analyze.py turn clashes and build errors into --exclude lines).
+  Proposals, in order of how often they bit:
+  1. **A module's own header outside Source/Include** (D2ClientFuncs.h, D2Client.h; D2Game has D2GameFuncs.h): with --inside
+     the tool skips those headers' lines (line 366), so it would append a second declaration of ~860 addresses
+     D2ClientFuncs.h already has to D2ClientApi.h. Let --header name a module header and count its lines as existing.
+  2. **An appended line clashes with an includer's own declaration** of the same name with another type (C++ then overloads
+     or refuses), or with the generated data's `extern "C" void __cdecl X();` placeholder in gen/data/<unit>.inc. Every one
+     of my first build's 19 compile errors was this. A check over the target header's includers (and their gen .inc) before
+     writing would leave those addresses out with "clashes with <unit>".
+  3. **The include it adds can clash with the unit:** a unit that typedefs `Unicode` as wchar_t, or defines a static copy of
+     a function the new header declares (Unknown_00482C70.cpp's UNITS_GetWeaponClass, npcmenu.cpp's
+     SEED_RollLimitedRandomNumber via D2ClientApi.h). The header's other lines come with the include.
+  4. **Header lines are corrected in every header that has the address,** another module's private one included
+     (D2Game.h's MONSTERS_GetHirelingTypeId when I ran D2Common for D2Client units). A --fix-only Source/Include,<module> option
+     would keep a folder's branch inside its folder.
+  5. **A header line at the address under another name** (D2Client.h's `sub_00477EE0` where the definition is
+     INV_SendLeaveGame) is rewritten to the definition's name; that is a rename (lane 11's), and breaks callers of the old
+     name. Skip with "header names it X".
+  6. Lane 13's request (its 17:25 entry): leave everything above a unit's first #include alone (the pins).
+
 ### Status
+
+- Sat Nov 28 18:00 PST 2026: decls-root Ready. Building lane15/decls-ui (UI/SkillDesc_004E1FF0, SkillDesc_004F30A0, UseItem,
+  npcmenu). Lane 4's closing note released its D2Client claims except Wall2/dFloor/dWall/Unknown_004DEDB0, so more folders
+  open up; UNIT, GAME/SCmd, SKILLS/Skills, DRAW/dLightMap, UI/text and UI/QuestLog wait for lane12/decls-13 (it edits the
+  same declaration lines), and editbox/npcmenu_004B5C60/PalShift/SkillsAma/SkillsPal for lane 12's bulkrename branches.
 
 - Sat Nov 28 17:20 PST 2026: set up (toolchain, Wine, baseline full build running). Read COORDINATOR.md, docs/declaration-order.md,
   genheaders.py and lane 12's notes. There is no AGENTS.md or CONTRIBUTING.md on main or coord; README's Building section is
