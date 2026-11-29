@@ -25,7 +25,7 @@ int __stdcall CopyFileRecName(void* hFile, char* szBuffer, unsigned int nSize); 
 int __stdcall SFileGetFileSize(void* hFile, unsigned int* pdwFileSizeHigh); // 0x00416370
 void __stdcall SFileSetAsyncBudget(int nValue); // 0x004164A0
 void __stdcall SFileSetDataChunkSize(int nChunkSize); // 0x00416570
-int __stdcall SFileSetIoErrorMode(int nValueA, int nValueB); // 0x004166B0
+int __stdcall SFileSetIoErrorMode(int nValueA, int (__stdcall* pfnCallback)(const char* szName, unsigned long dwError, int nRetry)); // 0x004166B0
 int __stdcall SFileCloseFile(void* hFile); // 0x004198D0
 int __stdcall SFileOpenFile(const char* szFileName, void** phFile); // 0x00419980
 void __stdcall SFileCancelRequest(void* pBuffer); // 0x0041A930
