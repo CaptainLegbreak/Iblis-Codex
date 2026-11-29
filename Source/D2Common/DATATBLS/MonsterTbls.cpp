@@ -1364,6 +1364,60 @@ const Unicode* __fastcall DATATBLS_RollRandomUniqueTitleString(D2UnitStrc* pUnit
     return &gwszDataTablesDefault;
 }
 
+// 0x00653ED0
+const Unicode* __fastcall DATATBLS_RollRandomUniquePrefixString(D2UnitStrc* pUnit)
+{
+    if (pUnit && gUniqueNameTables.nCounts[1] > 0)
+    {
+        const int nRand = ITEMS_RollLimitedRandomNumber(&pUnit->pSeed, gUniqueNameTables.nCounts[1]);
+        if (gUniqueNameTables.pTables[1][nRand].wStringId)
+        {
+            const Unicode* pString = D2LANG_GetStringFromTblIndex(gUniqueNameTables.pTables[1][nRand].wStringId);
+            if (pString)
+            {
+                return pString;
+            }
+        }
+    }
+    return &gwszDataTablesDefault;
+}
+
+// 0x00653F10
+const Unicode* __fastcall DATATBLS_RollRandomUniqueSuffixString(D2UnitStrc* pUnit)
+{
+    if (pUnit && gUniqueNameTables.nCounts[2] > 0)
+    {
+        const int nRand = ITEMS_RollLimitedRandomNumber(&pUnit->pSeed, gUniqueNameTables.nCounts[2]);
+        if (gUniqueNameTables.pTables[2][nRand].wStringId)
+        {
+            const Unicode* pString = D2LANG_GetStringFromTblIndex(gUniqueNameTables.pTables[2][nRand].wStringId);
+            if (pString)
+            {
+                return pString;
+            }
+        }
+    }
+    return &gwszDataTablesDefault;
+}
+
+// 0x00653F50
+const Unicode* __fastcall DATATBLS_RollRandomUniqueAppellationString(D2UnitStrc* pUnit)
+{
+    if (pUnit && gUniqueNameTables.nCounts[3] > 0)
+    {
+        const int nRand = ITEMS_RollLimitedRandomNumber(&pUnit->pSeed, gUniqueNameTables.nCounts[3]);
+        if (gUniqueNameTables.pTables[3][nRand].wStringId)
+        {
+            const Unicode* pString = D2LANG_GetStringFromTblIndex(gUniqueNameTables.pTables[3][nRand].wStringId);
+            if (pString)
+            {
+                return pString;
+            }
+        }
+    }
+    return &gwszDataTablesDefault;
+}
+
 // 0x00653F90
 D2TCExShortStrc* __fastcall DATATBLS_NewTreasureClassEx(const char* szTreasureClass)
 {

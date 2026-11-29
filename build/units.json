@@ -62179,21 +62179,6 @@
      "va": "0x0061B130",
      "length": 49,
      "name": "D2Common_10095"
-    },
-    {
-     "va": "0x00653ED0",
-     "length": 52,
-     "name": "?DATATBLS_RollRandomUniquePrefixString@@YIPBUUnicode@@PAUD2UnitStrc@@@Z"
-    },
-    {
-     "va": "0x00653F10",
-     "length": 52,
-     "name": "?DATATBLS_RollRandomUniqueSuffixString@@YIPBUUnicode@@PAUD2UnitStrc@@@Z"
-    },
-    {
-     "va": "0x00653F50",
-     "length": 52,
-     "name": "?DATATBLS_RollRandomUniqueAppellationString@@YIPBUUnicode@@PAUD2UnitStrc@@@Z"
     }
    ]
   },
@@ -66187,7 +66172,13 @@
      "va": "0x0063E6B0",
      "length": 205,
      "name": "?D2Common_11050@@YGHPAUD2UnitStrc@@H@Z"
-    },
+    }
+   ]
+  },
+  {
+   "file": "Source/D2Common/INVENTORY/Unknown_0063E780.cpp",
+   "rank": 0,
+   "functions": [
     {
      "va": "0x0063E780",
      "length": 17,
@@ -66409,6 +66400,21 @@
      "va": "0x00653E90",
      "length": 52,
      "name": "?DATATBLS_RollRandomUniqueTitleString@@YIPBUUnicode@@PAUD2UnitStrc@@@Z"
+    },
+    {
+     "va": "0x00653ED0",
+     "length": 52,
+     "name": "?DATATBLS_RollRandomUniquePrefixString@@YIPBUUnicode@@PAUD2UnitStrc@@@Z"
+    },
+    {
+     "va": "0x00653F10",
+     "length": 52,
+     "name": "?DATATBLS_RollRandomUniqueSuffixString@@YIPBUUnicode@@PAUD2UnitStrc@@@Z"
+    },
+    {
+     "va": "0x00653F50",
+     "length": 52,
+     "name": "?DATATBLS_RollRandomUniqueAppellationString@@YIPBUUnicode@@PAUD2UnitStrc@@@Z"
     },
     {
      "va": "0x00653F90",
@@ -67027,6 +67033,11 @@
      "name": "DUNGEON_GameTileToClientCoords"
     },
     {
+     "va": "0x00643340",
+     "length": 116,
+     "name": "DUNGEON_ClientTileDrawPositionToGameCoords"
+    },
+    {
      "va": "0x006433C0",
      "length": 52,
      "name": "DUNGEON_GameToClientTileDrawPositionCoords"
@@ -67047,11 +67058,6 @@
    "file": "Source/D2Common/SKILLS/Skills.cpp",
    "rank": 0,
    "functions": [
-    {
-     "va": "0x00643340",
-     "length": 116,
-     "name": "DUNGEON_ClientTileDrawPositionToGameCoords"
-    },
     {
      "va": "0x00643400",
      "length": 97,
