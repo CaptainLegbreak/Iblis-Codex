@@ -1130,7 +1130,7 @@ inline unsigned short __fastcall MONSTERUNIQUE_GetNameSeed(D2UnitStrc* pUnit)
 }
 
 // 0x005A0160
-extern "C" __declspec(dllexport) void __fastcall MONSTERUNIQUE_SetNameSeed(D2UnitStrc* pUnit, unsigned short wValue) {
+void __fastcall MONSTERUNIQUE_SetNameSeed(D2UnitStrc* pUnit, unsigned short wValue) {
     if (pUnit && pUnit->dwUnitType == UNIT_MONSTER && pUnit->pMonsterData) {
         pUnit->pMonsterData->wNameSeed = wValue;
     }
@@ -1181,7 +1181,7 @@ inline short __fastcall MONSTERUNIQUE_GetBossHcIdx(D2UnitStrc* pUnit)
 }
 
 // 0x005A0200
-extern "C" __declspec(dllexport) void __fastcall MONSTERUNIQUE_SetBossHcIdx(D2UnitStrc* pUnit, unsigned short wValue) {
+void __fastcall MONSTERUNIQUE_SetBossHcIdx(D2UnitStrc* pUnit, unsigned short wValue) {
     if (pUnit && pUnit->dwUnitType == UNIT_MONSTER && pUnit->pMonsterData) {
         pUnit->pMonsterData->wBossHcIdx = wValue;
     }
