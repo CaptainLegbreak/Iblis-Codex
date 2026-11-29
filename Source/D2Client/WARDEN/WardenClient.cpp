@@ -251,24 +251,13 @@ struct WardenClient : NWardenClient::Library
     bool WARDENCLIENT_TakeWardenBuffer(void* pDst, unsigned int* pSize);                             // 0x00480150
 };
 
-struct D2StormHashCtxStrc;
-
 struct D2WardenFindArgStrc;
 
 
 
 extern "C" int __cdecl sprintf(char* szDest, const char* szFormat, ...); // 0x006823FD
 
-struct D2StormHashCtxStrc
-{
-    unsigned __int64 nBitCount;
-    unsigned int nState[5];
-    unsigned char pBlock[64];
-
-    void Initialize();                                               // 0x00425D90
-    void Append(const unsigned char* pData, unsigned int nLen); // 0x00425DD0
-    void Final(unsigned char* pDigest);                        // 0x00425F00
-};
+#include "D2StormSha1.h"
 
 struct D2WardenFindArgStrc
 {
@@ -456,7 +445,7 @@ int __cdecl sub_K04_EmitCheckBlockSignature(const char* pBegin, const char* pEnd
 // 0x0047F990
 static void __stdcall WARDENCLIENT_HashModule(const char* szName, unsigned char* pDigest, const unsigned char* pData, unsigned int nSkip, unsigned int nSize)
 {
-    D2StormHashCtxStrc tCtx;
+    Sha1 tCtx;
     char szBuffer[0x400];
     tCtx.Initialize();
     if (nSkip)
