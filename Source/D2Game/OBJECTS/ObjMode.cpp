@@ -2209,7 +2209,7 @@ static void OBJMODE_SpawnTrapMonster(D2GameStrc* pGame, D2UnitStrc* pUnit, int n
     if (!MONSTERSPAWN_SpawnAtCoordinates(pGame, UNITS_GetRoom(pUnit), tCoord.nX, tCoord.nY, nMonsterId, 1, 136))
     {
         D2ActiveRoomStrc* pRoom;
-        D2Common_10136(UNITS_GetRoom(pUnit), &tCoord, 0, COLLIDE_MASK_PLACEMENT, &pRoom);
+        COLLISION_FindFreeSpotNear(UNITS_GetRoom(pUnit), &tCoord, 0, COLLIDE_MASK_PLACEMENT, &pRoom);
         if (pRoom)
         {
             D2GAME_SpawnMonster(pGame, pRoom, tCoord.nX, tCoord.nY, nMonsterId, 1, 3, 8);
