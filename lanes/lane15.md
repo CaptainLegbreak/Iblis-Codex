@@ -13,6 +13,10 @@ own). tools/genheaders.py for the other modules' symbols; every touched unit bui
 tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane15/<topic>, newest main.
 
 ### Ready
+- Sun Nov 29 05:50:08 PST 2026: **lane15/client-rest** (b083f868e, VERIFIED tree 3941ffa11a8a756d47a7e7da83df615422e57ee1, **one commit above
+  decls-stack-536**, on #537; merge-tree clean on #538 fd244161f). Unknown_0049BB40.cpp's six private copies go;
+  MONSTER_GetQuestFlags joins D2ClientFuncs.h. Game.exe identical. Audit guard vs #537: no count rose. Linkdebt vs a #537
+  build: 9,328 -> 9,326, the same as decls-stack-536 alone (none rising).
 - Sun Nov 29 05:23:33 PST 2026: **lane15/decls-stack-536** (6b653ea0b, VERIFIED tree df6bbd302f635cc81570a2832b2aa676e11aefa8, on main ebe019113 =
   #537; merge-tree clean on #537). **Replaces stack-531, decls-ui-rest and decls-recover** (held from j288 for UI/inv.cpp):
   their five commits, cherry-picked onto #536 with no conflict and rebased onto #537 (one conflict, D2GameApi.h's last
@@ -20,7 +24,7 @@ tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane
   lane7/d2common-stats-2 and lane2/joins-531b merged on top of it (built on #537); tools/namecount.py --diff does not list
   inv.cpp (its count moves by a multiple of 64). Game.exe identical, 516 units equal. Audit guard vs #537: no count rose.
   Linkdebt vs a #537 build: 9,328 -> 9,326 (D2Client 4,287 -> 4,285), none rising.
-- Sun Nov 29 04:36:23 PST 2026: **lane15/storm-small** (34a2e2b2a, VERIFIED tree ff6bd84773131f23e912c7658847cfe84eacc818, one commit above
+- (merged in #538) Sun Nov 29 04:36:23 PST 2026: **lane15/storm-small** (34a2e2b2a, VERIFIED tree ff6bd84773131f23e912c7658847cfe84eacc818, one commit above
   storm-source, which is in #536; merge-tree clean on #536 82a6703d3). Storm's Unknown_0041E9C0.cpp and Unknown_00425720.cpp
   drop four copies; Storm.h gains SBigFromBinary (4 names). docs/declaration-order.md gets a row for SFILE.CPP's
   SFileReadFileEx2 (0x41AAD0): it depends on something created when ARCHIVEREC (D2SFileTypes.h) is completed, most likely
@@ -95,7 +99,7 @@ tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane
   branch touches: first **lane15/d2game-quests**: Source/D2Game/Quests a1q0, a1q6, a2q0, a2q7, a2q8, a3q0, a3q7, a4q2, a5q0,
   a5q6 (.cpp); lines appended to D2GameFuncs.h, with tools/namecount.py --known for SUnitMsg.cpp 0x571F90 and AiThink4.cpp
   0x5E0490. Then D2Common DRLG, PATH, COLLISN, ENVIRONMENT, Logging.
-- Sun Nov 29 05:32:31 PST 2026: **lane15/client-rest** (one commit above decls-stack-536; full build running): Source/D2Client/Unknown_0049BB40.cpp
+- Sun Nov 29 05:32:31 PST 2026: **lane15/client-rest** (Ready, b083f868e): Source/D2Client/Unknown_0049BB40.cpp
   (six copies) and one D2ClientFuncs.h line. That is what is left in the D2Client files no open branch touches: the others'
   copies disagree with their header lines or move their unit (list in Notes, for lane 12). Next: storm-small and
   decls-stack-536 follow-ups; then the backlog's next declarations cell.
