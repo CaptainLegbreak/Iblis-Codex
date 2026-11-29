@@ -3043,13 +3043,11 @@
    "sourced": 2
   },
   "Source/D2Common/DRLG/OutDesr.cpp": {
-   "bytes": 880,
-   "definitions": 5,
-   "externs": [],
-   "fn_types": {},
-   "include": "gen/data/Source/D2Common/DRLG/OutDesr.inc",
+   "bytes": 0,
+   "definitions": 0,
    "lang": "cpp",
-   "state": "included"
+   "state": "sourced",
+   "sourced": 3
   },
   "Source/D2Common/Unknown_006808F0.cpp": {
    "bytes": 256,
@@ -4901,23 +4899,6 @@
    "struct": "#pragma pack(push, 1)\nstruct d2data_006F13F0_t\n{\n    unsigned char b0[272];\n};\n#pragma pack(pop)",
    "tail": "; // 0x006F13F0",
    "va": "0x006F13F0"
-  },
-  {
-   "alias": false,
-   "cname": "gData_006F26A8",
-   "declared": false,
-   "decorated": null,
-   "file": "Source/D2Common/DRLG/OutDesr.cpp",
-   "form": "bytes",
-   "fwd": "extern \"C\" const struct d2data_006F26A8_t gData_006F26A8; // 0x006F26A8",
-   "head": "extern \"C\" const struct d2data_006F26A8_t gData_006F26A8 = ",
-   "name": "gData_006F26A8",
-   "pointers": [],
-   "region": "rdata",
-   "size": 4,
-   "struct": "#pragma pack(push, 1)\nstruct d2data_006F26A8_t\n{\n    unsigned char b0[4];\n};\n#pragma pack(pop)",
-   "tail": "; // 0x006F26A8",
-   "va": "0x006F26A8"
   },
   {
    "alias": false,
@@ -138536,34 +138517,70 @@
    "sourced": true
   },
   {
-   "alias": true,
-   "cname": "gData_006F2390",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "?gaDesertCliffs@@3QAY143$$CBHA",
+   "decorated": null,
    "file": "Source/D2Common/DRLG/OutDesr.cpp",
-   "form": "declared_owner",
-   "fwd": "extern \"C\" const int gData_006F2390[8][5][4]; // 0x006F2390",
-   "head": "extern \"C\" const int gData_006F2390[8][5][4] = ",
+   "form": "declared",
+   "fwd": null,
+   "head": "extern const D2DrlgOutDesertInitStrc gaDesertCliffs[8][5] = ",
    "model": {
-    "elem": {
-     "elem": {
-      "elem": {
-       "k": "prim",
-       "kind": "s",
-       "name": "int",
-       "size": 4
-      },
-      "k": "arr",
-      "n": 4,
-      "size": 16
-     },
-     "k": "arr",
-     "n": 5,
-     "size": 80
-    },
     "k": "arr",
     "n": 8,
-    "size": 640
+    "size": 640,
+    "elem": {
+     "k": "arr",
+     "n": 5,
+     "size": 80,
+     "elem": {
+      "k": "struct",
+      "name": "D2DrlgOutDesertInitStrc",
+      "size": 16,
+      "members": [
+       [
+        "nLvlPrestId",
+        0,
+        {
+         "k": "prim",
+         "kind": "s",
+         "name": "int",
+         "size": 4
+        }
+       ],
+       [
+        "nRand",
+        4,
+        {
+         "k": "prim",
+         "kind": "s",
+         "name": "int",
+         "size": 4
+        }
+       ],
+       [
+        "nX",
+        8,
+        {
+         "k": "prim",
+         "kind": "s",
+         "name": "int",
+         "size": 4
+        }
+       ],
+       [
+        "nY",
+        12,
+        {
+         "k": "prim",
+         "kind": "s",
+         "name": "int",
+         "size": 4
+        }
+       ]
+      ]
+     }
+    }
    },
    "name": "gaDesertCliffs",
    "pointers": [],
@@ -138571,60 +138588,42 @@
    "size": 640,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006F2390\n#pragma comment(linker, \"/alternatename:?gaDesertCliffs@@3QAY143$$CBHA=_gData_006F2390\")",
-   "type": "int",
-   "va": "0x006F2390"
+   "tail": "; // 0x006F2390",
+   "type": "D2DrlgOutDesertInitStrc",
+   "va": "0x006F2390",
+   "sourced": true,
+   "fill": 8
   },
   {
    "alias": false,
-   "cname": "gData_006F2610",
+   "cname": null,
    "declared": true,
-   "decorated": "?gaTombEntries_006F2610@@3QBUD2DrlgOutDesertInitStrc@@B",
-   "file": "Source/D2Common/DRLG/OutDesr.cpp",
-   "form": "bytes",
-   "fwd": "extern \"C\" const struct d2data_006F2610_t gData_006F2610; // 0x006F2610",
-   "head": "extern \"C\" const struct d2data_006F2610_t gData_006F2610 = ",
-   "name": "gaTombEntries_006F2610",
-   "pointers": [],
-   "region": "rdata",
-   "size": 112,
-   "struct": "#pragma pack(push, 1)\nstruct d2data_006F2610_t\n{\n    unsigned char b0[112];\n};\n#pragma pack(pop)",
-   "tail": "; // 0x006F2610\n#pragma comment(linker, \"/alternatename:?gaTombEntries_006F2610@@3QBUD2DrlgOutDesertInitStrc@@B=_gData_006F2610\")",
-   "va": "0x006F2610"
-  },
-  {
-   "alias": false,
-   "cname": "gData_006F26AC",
-   "declared": false,
    "decorated": null,
    "file": "Source/D2Common/DRLG/OutDesr.cpp",
-   "form": "bytes",
-   "fwd": "extern \"C\" const struct d2data_006F26AC_t gData_006F26AC; // 0x006F26AC",
-   "head": "extern \"C\" const struct d2data_006F26AC_t gData_006F26AC = ",
-   "name": "gData_006F26AC",
+   "form": "declared",
+   "fwd": null,
+   "head": "extern const D2DrlgOutDesertInitStrc gaCanyonTombEntries[9] = ",
+   "name": "gaCanyonTombEntries",
    "pointers": [],
    "region": "rdata",
-   "size": 84,
-   "struct": "#pragma pack(push, 1)\nstruct d2data_006F26AC_t\n{\n    unsigned char b0[84];\n};\n#pragma pack(pop)",
-   "tail": "; // 0x006F26AC",
-   "va": "0x006F26AC"
-  },
-  {
-   "alias": true,
-   "cname": "gData_006F2680",
-   "declared": true,
-   "decorated": "?gaPresetPairs_006F2680@@3PAUD2PresetPairStrc@@A",
-   "file": "Source/D2Common/DRLG/OutDesr.cpp",
-   "fill": 5,
-   "form": "declared_owner",
-   "fwd": "extern \"C\" const D2PresetPairStrc gData_006F2680[5]; // 0x006F2680",
-   "head": "extern \"C\" const D2PresetPairStrc gData_006F2680[5] = ",
+   "size": 144,
+   "struct": null,
+   "tail": "; // 0x006F2610",
+   "va": "0x006F2610",
+   "type": "D2DrlgOutDesertInitStrc",
+   "stars": 0,
+   "fill": 9,
    "model": {
+    "k": "arr",
+    "n": 9,
+    "size": 144,
     "elem": {
      "k": "struct",
+     "name": "D2DrlgOutDesertInitStrc",
+     "size": 16,
      "members": [
       [
-       "nFirst",
+       "nLvlPrestId",
        0,
        {
         "k": "prim",
@@ -138634,7 +138633,71 @@
        }
       ],
       [
-       "nSecond",
+       "nRand",
+       4,
+       {
+        "k": "prim",
+        "kind": "s",
+        "name": "int",
+        "size": 4
+       }
+      ],
+      [
+       "nX",
+       8,
+       {
+        "k": "prim",
+        "kind": "s",
+        "name": "int",
+        "size": 4
+       }
+      ],
+      [
+       "nY",
+       12,
+       {
+        "k": "prim",
+        "kind": "s",
+        "name": "int",
+        "size": 4
+       }
+      ]
+     ]
+    }
+   },
+   "sourced": true
+  },
+  {
+   "alias": false,
+   "cname": null,
+   "declared": true,
+   "decorated": null,
+   "file": "Source/D2Common/DRLG/OutDesr.cpp",
+   "fill": 12,
+   "form": "declared",
+   "fwd": null,
+   "head": "extern const D2OutdoorColumnFilesStrc gaPresetPairs[12] = ",
+   "model": {
+    "k": "arr",
+    "n": 12,
+    "size": 96,
+    "elem": {
+     "k": "struct",
+     "name": "D2OutdoorColumnFilesStrc",
+     "size": 8,
+     "members": [
+      [
+       "nLeft",
+       0,
+       {
+        "k": "prim",
+        "kind": "s",
+        "name": "int",
+        "size": 4
+       }
+      ],
+      [
+       "nRight",
        4,
        {
         "k": "prim",
@@ -138643,24 +138706,20 @@
         "size": 4
        }
       ]
-     ],
-     "name": "D2PresetPairStrc",
-     "size": 8
-    },
-    "k": "arr",
-    "n": 5,
-    "size": 40
+     ]
+    }
    },
-   "name": "gaPresetPairs_006F2680",
+   "name": "gaPresetPairs",
    "pointers": [],
    "region": "rdata",
-   "size": 40,
+   "size": 96,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006F2680\n#pragma comment(linker, \"/alternatename:?gaPresetPairs_006F2680@@3PAUD2PresetPairStrc@@A=_gData_006F2680\")",
-   "type": "D2PresetPairStrc",
-   "va": "0x006F2680",
-   "zero_tail": 4
+   "tail": "; // 0x006F26A0",
+   "type": "D2OutdoorColumnFilesStrc",
+   "va": "0x006F26A0",
+   "zero_tail": 4,
+   "sourced": true
   },
   {
    "alias": false,
