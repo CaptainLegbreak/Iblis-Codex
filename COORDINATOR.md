@@ -606,6 +606,8 @@ Note for item 3, from lane 2: in inv_0048BC10 and inv_0048DD90 (lane 4's), the g
 
 ## Merge log (newest first)
 
+#534 (j287, 02:38 PT): common-txt-copies, game-views (lane 1); client-dead-structs, -2, hotkey-slots (lane 13); joins-531 (lane 2); tdis-player (lane 5); files-d2game-5, split-d2hell (lane 6); d2game-exports, items-sockets, lane5-handovers (lane 7); structs-d2launch-2, structs-d2sound (lane 9); data-names-3 (lane 11); bulkrename-d2client-rest-2 (lane 12). VERIFIED tree 7b69092af, Game.exe identical, 0 not all equal. Audit: no count rose.
+
 #533 (j286, 02:15 PT): lane 8's winctl-alltest alone (D2Win controls derive from D2WinControlStrc; lane 9's two commits inside). VERIFIED tree 29aba3f0a, Game.exe identical, 0 not all equal. Audit: no count rose (pointer casts 4887 -> 4849). With the other twenty branches of j286 it made D2Win/Src/D2Comp.cpp NOT_ALL_EQUAL; those go in j287 on #533, and whichever flips D2Comp.cpp is held.
 
 #532 (j285, 01:08 PT): lane 5's fourteen D2Game branches (di-d2game-header-2b, -items, -monster-2, -player-2, -unit; di-plan-ai, -monster, -player, -skills; inventory-belts, monster-levelid, montypeflag, tdis-skills, tdis-unit). VERIFIED tree e2536a3b9, Game.exe identical, 0 not all equal. Audit: no count rose (pointer casts 4889 -> 4887).
