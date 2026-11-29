@@ -14,6 +14,14 @@ struct D2DDSurfaceStrc;
 struct D2DDrawObjectVtblStrc;
 struct D2DDrawObjectStrc;
 
+struct D2DDSCaps2Strc
+{
+    unsigned int dwCaps; // 0x00
+    unsigned int dwCaps2; // 0x04
+    unsigned int dwCaps3; // 0x08
+    unsigned int dwCaps4; // 0x0C
+};
+
 struct D2DDColorKeyStrc
 {
     unsigned int dwColorSpaceLowValue; // 0x00
