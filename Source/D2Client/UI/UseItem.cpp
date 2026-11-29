@@ -104,11 +104,8 @@ struct D2CelFileStrc;
 
 static void USEITEM_ToggleUseMode(D2UnitStrc* pItem);
 
-struct Unicode { unsigned short value; };
-
-struct D2SplittedTextStrc { Unicode* text; D2SplittedTextStrc* next; };
-
-struct D2GfxDataStrc { int frame; int unk04[12]; void* cellFile; int unk38[2]; int direction; int unk44; };
+#include "D2WinSplitText.h"
+#include "D2CelContext.h"
 
 extern const char gszUseItemCpp[]; // 0x006DAB50
 
@@ -317,16 +314,16 @@ void __cdecl USEITEM_DrawUseItemPanel()
  if(mode==1 || mode==0){
   D2GfxDataStrc context;
   memset(&context,0,sizeof(context));
-  context.direction=0;
-  if(mode==0)context.cellFile=gpHoradricBackCel;
-  else context.cellFile=gpUpgradeCel;
-  context.frame=0;
+  context.nDirection=0;
+  if(mode==0)context.pCelFile=gpHoradricBackCel;
+  else context.pCelFile=gpUpgradeCel;
+  context.nFrame=0;
   sub_004F6480(&context,105,270,-1,5,0);
-  context.cellFile=GAME_GetBuySellButtonCells();
+  context.pCelFile=GAME_GetBuySellButtonCells();
   for(int i=0;i<gnHotspotCount;++i){
    const int drawY=gaUseItemHotspots[i].y;
    const int drawX=gaUseItemHotspots[i].x;
-   context.frame=gaUseItemHotspots[i].frame+(gaUseItemHotspots[i].hovered!=0);
+   context.nFrame=gaUseItemHotspots[i].frame+(gaUseItemHotspots[i].hovered!=0);
    sub_004F6480(&context,drawX,drawY,-1,5,0);
   }
   int mouseX=sub_00468730_GetMouseX();
@@ -358,10 +355,10 @@ void __cdecl USEITEM_DrawUseItemPanel()
    if(line){
     int y=30;
     do {
-    int lineWidth=D2Win_10121_GetTextWidth(line->text);
-    D2Win_10117_DrawText(line->text,160-lineWidth/2,y,4,0);
-    D2SplittedTextStrc* next=line->next;
-    FOG_Free(line->text,gszUseItemCpp,707,0);
+    int lineWidth=D2Win_10121_GetTextWidth(line->wszLine);
+    D2Win_10117_DrawText(line->wszLine,160-lineWidth/2,y,4,0);
+    D2SplittedTextStrc* next=line->pNextLine;
+    FOG_Free(line->wszLine,gszUseItemCpp,707,0);
     FOG_Free(line,gszUseItemCpp,708,0);
     y+=20;line=next;
     } while(line);
