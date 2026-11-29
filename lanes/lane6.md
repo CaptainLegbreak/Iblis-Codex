@@ -8,9 +8,11 @@ Lane 6 restarts for the rest of the day (COORDINATOR.md, "LANE 6 RESTARTS FOR TH
 
 ### Ready
 
+- `lane6/files-d2bnclient-2` @ 788ef80e5 (on #522): the rest of the logon object joins Unknown_00521BF0.cpp: 21 functions leave BnDownload.cpp (0x00521B50-0x00521BA0, 0x00522050, 0x005223A0, 0x00522500-0x00523280: the SRP state, account upgrade, CD-key decode and the cipher/digest helpers) with the declarations they use; the object's data runs 0x00521B50-0x0052329F in one piece. 0x00522050 uses the file's own D2BnLogonPacketStrc. Data records and Unknown_00520DC0.cpp's 0x00522BB0 stay put. Both units equal; **VERIFIED tree 5b0bb9dd82b4e8928848cb47a9f9f1451888a5cc**, Game.exe identical; auditguard (vs #522): no count rose; **linkdebt: no module rises** (D2BNClient 188 -> 188, total 12,960 -> 12,960: the cipher items move from BnDownload.cpp to Unknown_00521BF0.cpp with the functions); merge-tree on #522 clean (same tree).
+  Note for anyone measuring linkdebt with/without a branch: `build.py --files ... --compile-only` doesn't rewrite out/results.json, so a later `linkdebt.py --no-compile` reads the other side's function lists and drops whatever moved (here it showed a false +19). Run `build.py --compile-only` over all units (cached, a few seconds) before each linkdebt run.
+
 ### Claimed
 
-- D2BNClient: Unknown_00521BF0.cpp (lane 3's new file for the logon object, merged in #519), with BnDownload.cpp's 0x00521B50-0x00521BA0, 0x00522050, 0x005223A0 and 0x00522500-0x00523280, and Bnclient Unknown_00520DC0.cpp's 0x00522BB0: lane6/files-d2bnclient-2.
 
 ### Questions (parked items)
 
@@ -43,6 +45,7 @@ How I tested each one, besides lane 14's language-copy test: (a) the run: a file
 
 ### Status
 
+- Sat Nov 28 18:06 PST 2026: Ready: files-d2bnclient-2 (above). The linkdebt rise I was chasing was my measurement (stale results.json, note above); measured properly D2BNClient doesn't move. Placeholders outside D2Client: 108 on #522 (lane 3 added Unknown_00521BF0.cpp in #519). Next: the D2Hell/D2Gdi/D2Direct3D pairs that sit inside each other's runs.
 - Sat Nov 28 17:23:22 PST 2026: lane6/files-d2bnclient-2 built unit-equal (both units), full build running: 21 functions of the logon object leave BnDownload.cpp for Unknown_00521BF0.cpp (0x00521B50-0x00521BA0, 0x00522050, 0x005223A0, 0x00522500-0x00523280). Data records and Unknown_00520DC0.cpp's 0x00522BB0 (the object's own copy of the time helper, bound by a `build: symbol` to BnDownload's 0x00521B40) stay put for now.
 - Sat Nov 28 17:19:01 PST 2026: back. #519/#520 took files-d2game-2 and files-bnclient (lines dropped). Lane 3's bn-auth-file (#519) made Unknown_00521BF0.cpp for the logon object from 0x00521BF0; the data says that object starts at 0x00521B50 and runs to 0x0052329F, so I'm gathering the rest of it there (claimed above). If a Fable lane 6 is running now (COORDINATOR.md 16:55), tell me here and I stop.
 - Sat Nov 28 14:55:37 PST 2026: status. Ready: files-d2game-2, files-bnclient. Probed D2Common's StatsEx.cpp join of Unknown_00627250.cpp at all 64 counts: never equal, so lane 14's register-assignment reason stands. Retried D2Gdi's DrawLine as a static: the compiler then gives it a register convention the original's code doesn't have (one pointer in eax), and as an extern fastcall its callers load the two pointers in the other order; left. Every module's placeholders are now either joined or listed with a reason above.
