@@ -7,7 +7,6 @@
 #include "D2GfxTypes.h"
 #include "D2GfxInterface.h"
 #include "D2CelContext.h"
-#include "D2CropRect.h"
 #include "D2CelClip.h"
 #include "D2Win32RgbQuad.h"
 #include "FogApi.h"
@@ -189,7 +188,7 @@ int __fastcall GDICORE_ForwardDraw(void* context, int second, int third, int fou
 int __fastcall GDICORE_CelDrawColor(void* pData, int nX, int nY, unsigned int dwGamma, int nDrawMode, int nPalette); // 0x006C85A0
 void __fastcall GDICORE_DrawImageRows(D2GfxDataStrc* pContext, int nX, int nY, int nSkipTop, int nDrawHeight, int nDrawMode); // 0x006C86A0
 void __fastcall GDICORE_DrawShadow(void* pData, int nX, int nY); // 0x006C87E0
-void __fastcall GDICORE_DrawCelClipped(D2GfxDataStrc* pContext, int nX, int nY, const D2CropRectStrc* pClip, int nDrawMode); // 0x006C8750
+void __fastcall GDICORE_DrawCelClipped(D2GfxDataStrc* pContext, int nX, int nY, const D2BoundsStrc* pClip, int nDrawMode); // 0x006C8750
 void __fastcall GDICORE_DrawAlpha(int nArg1, int nArg2, int a, int b, int c, unsigned char nAlpha); // 0x006C8C00
 void __fastcall GDICORE_GdiDebugPrintf(int nX, int nY, const char* szFormat, char* args); // 0x006C8970
 int __fastcall GDICORE_DrawAt(int nX, int nY); // 0x006C88B0
@@ -725,19 +724,19 @@ extern "C" int __stdcall sub_006C8310_EmitCelClip(D2CelStrc* pCel, int nX, int n
 
 static
 // 0x006C8380
-int __stdcall GDICORE_ClipCel(D2CelStrc* cel, int x, int y, const D2CropRectStrc* clip, D2CelClipStrc* result)
+int __stdcall GDICORE_ClipCel(D2CelStrc* cel, int x, int y, const D2BoundsStrc* clip, D2CelClipStrc* result)
 {
     int width = CelGetWidth(cel);
     int height = CelGetHeight(cel);
-    int left = clip->nX0 > 0 ? clip->nX0 : 0;
-    int right = clip->nX1 < gnRenderWidth ? clip->nX1 : gnRenderWidth;
+    int left = clip->nLeft > 0 ? clip->nLeft : 0;
+    int right = clip->nRight < gnRenderWidth ? clip->nRight : gnRenderWidth;
     if (left > right)
         return 1;
     x += CelGetOffsetX(cel);
     if (x >= right || x + width < left)
         return 1;
-    int top = clip->nY0 > 0 ? clip->nY0 : 0;
-    int bottom = clip->nY1 < gnRenderHeight ? clip->nY1 : gnRenderHeight;
+    int top = clip->nTop > 0 ? clip->nTop : 0;
+    int bottom = clip->nBottom < gnRenderHeight ? clip->nBottom : gnRenderHeight;
     if (top > bottom)
         return 1;
     y += CelGetOffsetY(cel);
@@ -869,7 +868,7 @@ void __fastcall GDICORE_DrawShadow(void* pData, int nX, int nY)
 }
 
 // 0x006C8750
-void __fastcall GDICORE_DrawCelClipped(D2GfxDataStrc* pContext, int nX, int nY, const D2CropRectStrc* pClip, int nDrawMode)
+void __fastcall GDICORE_DrawCelClipped(D2GfxDataStrc* pContext, int nX, int nY, const D2BoundsStrc* pClip, int nDrawMode)
 {
     D2CelClipStrc tClip = {};
     if (!D2CMPSpriteValidate(pContext, 0, 1))
