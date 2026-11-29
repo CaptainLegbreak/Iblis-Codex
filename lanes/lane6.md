@@ -12,7 +12,7 @@ Lane 6 restarts for the rest of the day (COORDINATOR.md, "LANE 6 RESTARTS FOR TH
 
 ### Claimed
 
-- D2Glide: glBlocks.cpp, Unknown_0050F910.cpp (becomes Unknown_0050FD10.cpp with the video pair), and one function each out of glVertex.cpp (0x0050F980), glTextureCache.cpp (0x0050FAD0), glFloorCache.cpp (0x0050FCB0): lane6/files-d2glide, full build running.
+- D2Glide: Unknown_0050F910.cpp, and one function each out of glVertex.cpp (0x0050F980), glTextureCache.cpp (0x0050FAD0), glFloorCache.cpp (0x0050FCB0): lane6/files-d2glide, full build running.
 
 ### Questions (parked items)
 
