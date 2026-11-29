@@ -56,7 +56,7 @@ static bool ERRORMANAGER_EnumModulesToolhelp(void* pContext)
 }
 
 // 0x00404F20
-static bool ERRORMANAGER_EnumModules(D2CrashModuleListStrc* pList)
+static inline bool ERRORMANAGER_EnumModules(D2CrashModuleListStrc* pList)
 {
     bool bResult = ERRORMANAGER_EnumModulesPsapi(pList);
     if (!bResult)
