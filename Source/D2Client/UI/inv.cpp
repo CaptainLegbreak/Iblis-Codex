@@ -9122,8 +9122,6 @@ int __fastcall INV_CheckState(int nUnused, D2ClientStateStrc* pState, D2UnitStrc
     return 0;
 }
 
-extern D2SkillIconStateStrc gtHotkeySlots;                                                      // 0x007C0300
-
 extern int gbSkillSelectRight;                                                                               // 0x007C07FC
 
 void __fastcall SPELLSEL_BuildSkillRows(D2UnitStrc* pUnit, int nStartX, int bLeft, int bNoSlots, int bNoDraw); // 0x004AA3A0

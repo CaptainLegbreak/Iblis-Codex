@@ -15,9 +15,7 @@
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
 #define BITARRAY_CHECK(pBytes, nBit) ((pBytes)[(nBit) >> 3] & gdwBitMasks[(nBit) & 7])
 struct Unicode;
-struct D2HotkeySlotTableStrc;
 struct D2SkillsTxt;
-struct D2SkillIconStateStrc;
 struct D2UiCelFileStrc;
 struct D2MonsterDataStrc;
 
@@ -25,11 +23,7 @@ extern "C" const char gszEmptyAssertText; // 0x006CC837
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 void __cdecl GAME_ResetMouseState(); // 0x0044DA40
 
-extern D2HotkeySlotTableStrc gtHotkeySlots_007C0300; // 0x007C0300
-
 extern unsigned int gdwBitMasks[]; // 0x006CE268
-
-extern D2SkillIconStateStrc gtHotkeySlots; // 0x007C0300
 
 extern D2UiCelFileStrc gaPanelCels[7]; // 0x00724BF0
 extern D2NpcEntryStrc gaNpcEntries[]; // 0x00726850

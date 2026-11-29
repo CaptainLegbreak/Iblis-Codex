@@ -1581,8 +1581,6 @@ static void __stdcall sub_00486BD0_GetItemCell(unsigned int nX, unsigned int nY,
 
 
 
-extern D2SkillIconStateStrc gtHotkeySlots;                                                      // 0x007C0300
-
 
 
 

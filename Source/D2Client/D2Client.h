@@ -1827,14 +1827,6 @@ struct D2RosterPetNodeStrc
     D2RosterPetNodeStrc* pNext;
 };
 
-struct D2SkillIconStateStrc
-{
-    char unk0x000[0x2D0];
-    int anValues[60];
-    unsigned char bFlag;
-    char unk0x3C1[0x4];
-};
-
 struct D2SkillRefStrc
 {
     int nSkillId;
