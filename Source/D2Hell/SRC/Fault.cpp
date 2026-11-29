@@ -8,6 +8,7 @@
 #include "D2Win32Base.h"
 #include "D2Win32Guid.h"
 #include "StormApi2.h"
+#include "stpl.h"
 #include "D2ClientApi.h"
 
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);                                // 0x00681EF0
@@ -142,23 +143,6 @@ extern "C" __declspec(dllimport) int __stdcall TerminateProcess(void* process, u
 void __cdecl HELL_TerminateCurrentProcess()
 {
     TerminateProcess(GetCurrentProcess(), (unsigned int)-1);
-}
-
-// 0x005174AA
-int D2StormLinkStrc::sub_005174AA_Next()
-{
-    int nNext = (int)m_next;
-    if (nNext <= 0)
-    {
-        nNext = 0;
-    }
-    return nNext;
-}
-
-// 0x005174B4
-int D2StormLinkStrc::sub_005174B4_RawNext()
-{
-    return (int)m_next;
 }
 
 extern "C" __declspec(dllimport) int __stdcall MessageBoxA(void*,const char*,const char*,unsigned int); // 0x006CC464
@@ -610,310 +594,74 @@ bool __fastcall FAULT_GetSignerOrganization(const char* szFilePath, char* szName
     return bResult;
 }
 
-// 0x005174C0
-D2StormLinkStrc* __thiscall D2StormLinkStrc::sub_005174C0(int nLinkOffset)
+// The fault handler list: Storm's explicit-link list of message sources. Its members are explicitly
+// instantiated, in the order the object has them (0x005174AA-0x00517757).
+inline void* operator new(unsigned int, void* pPlace) throw()
 {
-    int nNextLink = (int)m_next;
-    if (nNextLink < 0)
-    {
-        return (D2StormLinkStrc*)~nNextLink;
-    }
-
-    if (nLinkOffset < 0)
-    {
-        nLinkOffset = (int)this - (int)m_prevlink->m_next;
-    }
-
-    return (D2StormLinkStrc*)(nNextLink + nLinkOffset);
+    return pPlace;
 }
 
-struct TSLink
+struct TMESSAGESOURCE
 {
-    TSLink* m_prevlink;
-    void* m_next;
-
-    TSLink* NextLink(int nLinkOffset);  // 0x005174C0
-    void Unlink();
-    TSLink* sub_005176B4_DeletingDtor(unsigned int nFlags);
+    TSLink<TMESSAGESOURCE> m_link;                          // 0x00
+    int (__stdcall* pfnLoadString)(unsigned int nId, char* szDest, unsigned int nSize); // 0x08
 };
 
-// 0x005174E2
-void TSLink::Unlink()
-{
-    TSLink* pPrev = m_prevlink;
-    if (pPrev)
-    {
-        NextLink(-1)->m_prevlink = pPrev;
-        m_prevlink->m_next = m_next;
-        m_prevlink = 0;
-        m_next = 0;
-    }
-}
+typedef TSList<TMESSAGESOURCE, TSGetExplicitLink<TMESSAGESOURCE> > TMESSAGESOURCELIST;
 
-struct D2StormListStrc;
-struct D2PositiveCountStrc;
+// build: symbol ?Next@?$TSLink@UTMESSAGESOURCE@@@@QAEPAUTMESSAGESOURCE@@XZ 0x005174AA
+// build: symbol ?RawNext@?$TSLink@UTMESSAGESOURCE@@@@QAEPAUTMESSAGESOURCE@@XZ 0x005174B4
+template TMESSAGESOURCE* TSLink<TMESSAGESOURCE>::Next();
+template TMESSAGESOURCE* TSLink<TMESSAGESOURCE>::RawNext();
+// build: symbol ?NextLink@?$TSLink@UTMESSAGESOURCE@@@@QAEPAU1@H@Z 0x005174C0
+// build: symbol ?Unlink@?$TSLink@UTMESSAGESOURCE@@@@QAEXXZ 0x005174E2
+// build: symbol ?InitializeTerminator@?$TSList@UTMESSAGESOURCE@@U?$TSGetExplicitLink@UTMESSAGESOURCE@@@@@@QAEXXZ 0x00517507
+// build: symbol ?Link@?$TSGetExplicitLink@UTMESSAGESOURCE@@@@SIPAU?$TSLink@UTMESSAGESOURCE@@@@PBUTMESSAGESOURCE@@H@Z 0x00517512
+// build: symbol ?Head@?$TSList@UTMESSAGESOURCE@@U?$TSGetExplicitLink@UTMESSAGESOURCE@@@@@@QAEPAUTMESSAGESOURCE@@XZ 0x00517516
+// build: symbol ??0TMESSAGESOURCE@@QAE@XZ 0x00517520
+// build: symbol ??1?$TSLink@UTMESSAGESOURCE@@@@QAE@XZ 0x0051752A
+// build: symbol ?Link@?$TSList@UTMESSAGESOURCE@@U?$TSGetExplicitLink@UTMESSAGESOURCE@@@@@@QAEPAU?$TSLink@UTMESSAGESOURCE@@@@PBUTMESSAGESOURCE@@@Z 0x0051752F
+// build: symbol ?SetLinkOffset@?$TSList@UTMESSAGESOURCE@@U?$TSGetExplicitLink@UTMESSAGESOURCE@@@@@@QAEXH@Z 0x00517546
+// build: symbol ?LinkNode@?$TSList@UTMESSAGESOURCE@@U?$TSGetExplicitLink@UTMESSAGESOURCE@@@@@@QAEXPAUTMESSAGESOURCE@@I0@Z 0x0051755C
+// build: symbol ?Next@?$TSList@UTMESSAGESOURCE@@U?$TSGetExplicitLink@UTMESSAGESOURCE@@@@@@QAEPAUTMESSAGESOURCE@@PBU2@@Z 0x005175CB
+// build: symbol ??0?$TSList@UTMESSAGESOURCE@@U?$TSGetExplicitLink@UTMESSAGESOURCE@@@@@@QAE@XZ 0x005175E3
+// build: symbol ?UnlinkNode@?$TSList@UTMESSAGESOURCE@@U?$TSGetExplicitLink@UTMESSAGESOURCE@@@@@@QAEXPAUTMESSAGESOURCE@@@Z 0x005175F1
+// build: symbol ?RawNext@?$TSList@UTMESSAGESOURCE@@U?$TSGetExplicitLink@UTMESSAGESOURCE@@@@@@QAEPAUTMESSAGESOURCE@@PBU2@@Z 0x00517607
+// build: symbol ??0?$TSLink@UTMESSAGESOURCE@@@@QAE@XZ 0x00517619
+// build: symbol ?UnlinkAll@?$TSList@UTMESSAGESOURCE@@U?$TSGetExplicitLink@UTMESSAGESOURCE@@@@@@QAEXXZ 0x0051763C
+// build: symbol ?NewNode@?$TSList@UTMESSAGESOURCE@@U?$TSGetExplicitLink@UTMESSAGESOURCE@@@@@@QAEPAUTMESSAGESOURCE@@III@Z 0x00517669
+// build: symbol ??_GTMESSAGESOURCE@@QAEPAXI@Z 0x005176B4
+// build: symbol ?Clear@?$TSList@UTMESSAGESOURCE@@U?$TSGetExplicitLink@UTMESSAGESOURCE@@@@@@QAEXXZ 0x005176F8
+// build: symbol ?DeleteNode@?$TSList@UTMESSAGESOURCE@@U?$TSGetExplicitLink@UTMESSAGESOURCE@@@@@@QAEPAUTMESSAGESOURCE@@PAU2@@Z 0x0051772A
+// build: symbol ??_R0?AUTMESSAGESOURCE@@@8 0x0072F9F4
+template TSLink<TMESSAGESOURCE>* TSLink<TMESSAGESOURCE>::NextLink(int);
+template void TSLink<TMESSAGESOURCE>::Unlink();
+template void TMESSAGESOURCELIST::InitializeTerminator();
+template TSLink<TMESSAGESOURCE>* __fastcall TSGetExplicitLink<TMESSAGESOURCE>::Link(const TMESSAGESOURCE*, int);
+template TMESSAGESOURCE* TMESSAGESOURCELIST::Head();
+template TSLink<TMESSAGESOURCE>::~TSLink();
+template TSLink<TMESSAGESOURCE>* TMESSAGESOURCELIST::Link(const TMESSAGESOURCE*);
+template void TMESSAGESOURCELIST::SetLinkOffset(int);
+template void TMESSAGESOURCELIST::LinkNode(TMESSAGESOURCE*, unsigned int, TMESSAGESOURCE*);
+template TMESSAGESOURCE* TMESSAGESOURCELIST::Next(const TMESSAGESOURCE*);
+template TMESSAGESOURCELIST::TSList();
+template void TMESSAGESOURCELIST::UnlinkNode(TMESSAGESOURCE*);
+template TMESSAGESOURCE* TMESSAGESOURCELIST::RawNext(const TMESSAGESOURCE*);
+template TSLink<TMESSAGESOURCE>::TSLink();
+template void TMESSAGESOURCELIST::UnlinkAll();
+template TMESSAGESOURCE* TMESSAGESOURCELIST::NewNode(unsigned int, unsigned int, unsigned int);
+template void TMESSAGESOURCELIST::Clear();
+template TMESSAGESOURCE* TMESSAGESOURCELIST::DeleteNode(TMESSAGESOURCE*);
 
-struct D2StormListStrc {
- int m_linkoffset;
- D2StormLinkStrc m_terminator;
- D2StormLinkStrc* sub_0051752F_GetLink(char* node);
- void sub_00517546_Initialize(int offset);
- void sub_0051755C_LinkNode(char* node,unsigned int linkType,char* existing);
- char* sub_005175CB_Next(char* node);
- char* sub_00517607_RawNext(char* node);
- char* sub_00517669_NewNode(unsigned int linkType,unsigned int extraBytes,unsigned int flags);
- char* sub_0051772A_DeleteNode(char* node);
-};
+// build: symbol ??__EgFaultHandlerList@@YAXXZ 0x006CAE5F
+// build: symbol ??__FgFaultHandlerList@@YAXXZ 0x006CB401
+TMESSAGESOURCELIST gFaultHandlerList; // 0x0072FA14
 
-struct D2PositiveCountStrc {
-    int unknown00;
-    int unknown04;
-    int count;
-};
-
-// 0x00517507
-void __fastcall sub_00517507_InitList(D2StormListStrc* pList)
-{
-    D2StormLinkStrc* pTerminator = &pList->m_terminator;
-    pTerminator->m_prevlink = pTerminator;
-    pList->m_terminator.m_next = (char*)~(unsigned int)pTerminator;
-}
-
-// 0x00517512
-unsigned int __fastcall sub_00517512_Add(unsigned int first, unsigned int second)
-{
-    return first + second;
-}
-
-// 0x00517516
-int __fastcall sub_00517516_GetPositiveCount(D2PositiveCountStrc* data)
-{
-    int value = data->count;
-    if (value <= 0) value = 0;
-    return value;
-}
-
-void* __stdcall SMemAlloc(unsigned int,const char*,int,unsigned int); // 0x00413020
-int __stdcall SMemFree(void*,const char*,int,unsigned int); // 0x00412650
-// build: symbol ?gszRecordType@* 0x0072F9FC
-extern const char gszRecordType[];
-struct D2StormRecordStrc {
- D2StormLinkStrc tLink;
- int unk0x08;
-// 0x00517520
- D2StormRecordStrc() {tLink.m_prevlink=0;tLink.m_next=0;}
- void sub_005176B4_Release(unsigned int flags);
-};
-inline void* operator new(unsigned int,void* p) throw() {return p;}
-
-// 0x0051752A
-void D2StormLinkStrc::sub_0051752A_ForwardUnlink()
-{
-    sub_005174E2_Unlink();
-}
-
-// 0x0051752F
-D2StormLinkStrc* D2StormListStrc::sub_0051752F_GetLink(char* node) {
- if(node) return (D2StormLinkStrc*)(node+m_linkoffset);
- return &m_terminator;
-}
-
-// 0x00517546
-void D2StormListStrc::sub_00517546_Initialize(int offset) {
- m_linkoffset=offset;
- m_terminator.m_prevlink=&m_terminator;
- m_terminator.m_next=(char*)~(unsigned int)&m_terminator;
-}
-
-struct D2Node0051755CStrc;
-
-struct D2Link0051755CStrc
-{
-    D2Link0051755CStrc* m_prevlink;
-    D2Node0051755CStrc* m_next;
-
-    D2Link0051755CStrc* sub_005174C0_NextLink(int nLinkOffset); // 0x005174C0
-    void sub_005174E2_Unlink(); // 0x005174E2
-};
-
-struct D2List0051755CStrc
-{
-    int m_linkoffset;
-    D2Link0051755CStrc m_terminator;
-
-    D2Link0051755CStrc* sub_0051752F_Link(D2Node0051755CStrc* pNode); // 0x0051752F
-    void sub_0051755C_LinkNode(D2Node0051755CStrc* pNode, int nLinkType, D2Node0051755CStrc* pExisting);
-};
-
-// 0x0051755C
-void D2List0051755CStrc::sub_0051755C_LinkNode(D2Node0051755CStrc* pNode, int nLinkType, D2Node0051755CStrc* pExisting)
-{
-    D2Link0051755CStrc* pLink = sub_0051752F_Link(pNode);
-    if (pLink->m_prevlink)
-    {
-        pLink->sub_005174E2_Unlink();
-    }
-
-    D2Link0051755CStrc* pExistingLink = pExisting ? sub_0051752F_Link(pExisting) : &m_terminator;
-
-    switch (nLinkType)
-    {
-    case 1:
-        pLink->m_prevlink = pExistingLink;
-        pLink->m_next = pExistingLink->m_next;
-        pExistingLink->sub_005174C0_NextLink(m_linkoffset)->m_prevlink = pLink;
-        pExistingLink->m_next = pNode;
-        break;
-    default:
-    {
-        D2Link0051755CStrc* pPrevLink = pExistingLink->m_prevlink;
-        pLink->m_prevlink = pPrevLink;
-        pLink->m_next = pPrevLink->m_next;
-        pPrevLink->m_next = pNode;
-        pExistingLink->m_prevlink = pLink;
-    }
-        break;
-    }
-}
-
-// 0x005175CB
-char* D2StormListStrc::sub_005175CB_Next(char* node) {
- char* next=sub_0051752F_GetLink(node)->m_next;
- return (int)next<=0?0:next;
-}
-
-// 0x00517607
-char* D2StormListStrc::sub_00517607_RawNext(char* node) {
- return sub_0051752F_GetLink(node)->m_next;
-}
-
-struct D2HellStormListStrc;
-struct S;
-
-struct D2HellStormListStrc
-{
-    int m_linkoffset;
-    D2StormLinkStrc m_terminator;
-
-    void sub_005175E3_Initialize();
-};
-
-struct S { int a; int b; S(); };
-
-// 0x005175E3
-void D2HellStormListStrc::sub_005175E3_Initialize()
-{
-    m_linkoffset = 0;
-    m_terminator.m_prevlink = &m_terminator;
-    m_terminator.m_next = (char*)~(unsigned int)&m_terminator;
-}
-
-// 0x00517619
-S::S() { a = 0; b = 0; }
-
-struct D2StormFaultLinkStrc;
-
-struct D2StormLinkFieldStrc
-{
-    void __thiscall sub_005174E2_Unlink(); // 0x005174E2
-};
-
-struct D2StormListHeadStrc
-{
-    D2StormLinkFieldStrc* __thiscall sub_0051752F_GetLink(D2StormFaultLinkStrc* pNode); // 0x0051752F
-    void __thiscall sub_005175F1_UnlinkNode(D2StormFaultLinkStrc* pNode);
-};
-
-// 0x005175F1
-void D2StormListHeadStrc::sub_005175F1_UnlinkNode(D2StormFaultLinkStrc* pNode)
-{
-    sub_0051752F_GetLink(pNode)->sub_005174E2_Unlink();
-}
-
-struct D2ListStrc {
-    int nLinkOffset;
-    TSLink tTerminator;
-    void __thiscall sub_005175F1_UnlinkEntry(int offset); // 0x005175F1
-    void __thiscall sub_0051763C_UnlinkAll();
-    D2ListStrc()
-    {
-        nLinkOffset = 0;
-        tTerminator.m_prevlink = &tTerminator;
-        tTerminator.m_next = (void*)~(unsigned int)&tTerminator;
-    }
-    ~D2ListStrc()
-    {
-        sub_0051763C_UnlinkAll();
-        tTerminator.Unlink();
-    }
-};
-// 0x0051763C
-void __thiscall D2ListStrc::sub_0051763C_UnlinkAll()
-{
-    for (;;) {
-        int first = (int)tTerminator.m_next > 0 ? (int)tTerminator.m_next : 0;
-        if (!first) return;
-        sub_005175F1_UnlinkEntry(first);
-    }
-}
-
-extern const char gszRecordType[];  // 0x0072F9FC
-// 0x00517669
-char* D2StormListStrc::sub_00517669_NewNode(unsigned int linkType,unsigned int extraBytes,unsigned int flags) {
- const unsigned int mask=8;
- void* memory=SMemAlloc(sizeof(D2StormRecordStrc)+extraBytes,gszRecordType,-2,flags|mask);
- D2StormRecordStrc* record=memory?new(memory) D2StormRecordStrc:0;
- if(linkType) sub_0051755C_LinkNode((char*)record,linkType,0);
- return (char*)record;
-}
-
-void __cdecl operator delete(void* pMemory);
-// build: symbol ??3@YAXPAX@Z 0x004053F0
-
-// 0x005176B4
-TSLink* TSLink::sub_005176B4_DeletingDtor(unsigned int nFlags)
-{
-    Unlink();
-    if (nFlags & 1)
-        operator delete(this);
-    return this;
-}
-
-struct TMESSAGESOURCE {
-    int unk0;
-    int unk4;
-    int nHead;
-    void __thiscall sub_005176B4_Destroy(int bFree); // 0x005176B4
-    void __thiscall Clear();
-};
-
-extern const char gszTMESSAGESOURCE[]; // 0x0072F9FC
-
-// 0x005176F8
-void __thiscall TMESSAGESOURCE::Clear()
-{
-    for (;;) {
-        TMESSAGESOURCE* pNode = nHead > 0 ? (TMESSAGESOURCE*)nHead : 0;
-        if (!pNode) return;
-        pNode->sub_005176B4_Destroy(0);
-        SMemFree(pNode, gszTMESSAGESOURCE, -2, 0);
-    }
-}
-
-// 0x0051772A
-char* D2StormListStrc::sub_0051772A_DeleteNode(char* node) {
- char* next=sub_005175CB_Next(node);
- ((D2StormRecordStrc*)node)->sub_005176B4_Release(0);
- SMemFree(node,gszRecordType,-2,0);
- return next;
-}
 
 struct D2CriticalSectionStrc;
-struct TMESSAGESOURCE;
 
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(D2CriticalSectionStrc* pLock); // 0x006CC1FC
 
-extern TMESSAGESOURCE gFaultHandlerList_0072FA14; // 0x0072FA14
 // The fault handler list's lock, and whether it has been initialised.
 struct D2FaultHandlerLockStrc
 {
@@ -930,7 +678,7 @@ void FAULT_FreeHandlerList(); // 0x0051775A
 void FAULT_FreeHandlerList()
 {
     EnterCriticalSection(&gtFaultHandlerLock.tLock);
-    gFaultHandlerList_0072FA14.Clear();
+    gFaultHandlerList.Clear();
     LeaveCriticalSection(&gtFaultHandlerLock.tLock);
     DeleteCriticalSection(&gtFaultHandlerLock.tLock);
     gtFaultHandlerLock.bInitialized = 0;
@@ -952,41 +700,24 @@ void FAULT_InitHandlerList()
     InitFaultHandlerListInline();
 }
 
-extern D2StormListStrc gtFaultHandlerRecords_0072FA14; // 0x0072FA14
 
 // 0x005177B2
 void __fastcall FAULT_SetLoadStringFn(void* pfnLoadString)
 {
     InitFaultHandlerListInline();
     EnterCriticalSection(&gtFaultHandlerLock.tLock);
-    char* pNode = gtFaultHandlerRecords_0072FA14.sub_00517669_NewNode(1, 0, 0);
-    *(void**)(pNode + 8) = pfnLoadString;
+    TMESSAGESOURCE* pSource = gFaultHandlerList.NewNode(1, 0, 0);
+    pSource->pfnLoadString = (int (__stdcall*)(unsigned int, char*, unsigned int))pfnLoadString;
     LeaveCriticalSection(&gtFaultHandlerLock.tLock);
 }
 
-struct D2MessageNode;
-struct D2MessageLink {
- D2MessageLink* m_prevlink; D2MessageNode* m_next;
- D2MessageNode* Next() {return (int)m_next>0?m_next:0;}
-};
-struct D2MessageNode {
- D2MessageLink link;
- int (__stdcall* callback)(unsigned int,char*,unsigned int);
-};
-struct D2MessageList {
- int m_linkoffset;
- D2MessageLink m_terminator;
- D2MessageLink* Link(char* node) {return node?(D2MessageLink*)(node+m_linkoffset):&m_terminator;}
- D2MessageNode* Head(){return m_terminator.Next();}
-};
-extern D2MessageList gtMessages;  // 0x0072FA14
 // 0x00517804
 void __fastcall FAULT_GetMessage(unsigned int id,char* dest,unsigned int size) {
  if(gtFaultHandlerLock.bInitialized) {
   EnterCriticalSection(&gtFaultHandlerLock.tLock);
-  D2MessageNode* p=gtMessages.Head();
-  for(; (int)p>0; p=gtMessages.Link((char*)p)->m_next) {
-   if(p->callback(id,dest,size)) {
+  TMESSAGESOURCE* p=gFaultHandlerList.Head();
+  for(; (int)p>0; p=gFaultHandlerList.Link(p)->m_next) {
+   if(p->pfnLoadString(id,dest,size)) {
     LeaveCriticalSection(&gtFaultHandlerLock.tLock);
     return;
    }
@@ -1040,11 +771,6 @@ void __fastcall HELL_FreeVirtualMemory(void* address)
     VirtualFree(address, 0, 0x8000);
 }
 
-// The fault-handler list: its constructor's constant stores are static data, the
-// terminator mark is set by the initializer 0x006CAE5F, and 0x006CB401 is its atexit destructor.
-// build: symbol ??__EgFaultHandlerList@@YAXXZ 0x006CAE5F
-// build: symbol ??__FgFaultHandlerList@@YAXXZ 0x006CB401
-D2ListStrc gFaultHandlerList; // 0x0072FA14
 
 #pragma pack(push, 1)
 struct d2data_006DEBE8_t
@@ -1075,10 +801,6 @@ extern "C" const struct d2data_006DEBE8_t gData_006DEBE8 = { // 0x006DEBE8
 
 extern const char* gpReference = "Blizzard Entertainment, Inc."; // 0x0072F9F0
 
-extern "C" const char* gData_0072F9F4[2] = { "~Nh", 0 }; // 0x0072F9F4
-
-extern "C" const char gData_0072F9FC[24] = ".?AUTMESSAGESOURCE@@"; // 0x0072F9FC
-#pragma comment(linker, "/alternatename:?gszRecordType@@3QBDB=_gData_0072F9FC")
 
 extern "C" const char* gData_0072FA20[32] = { // 0x0072FA20
     "English",
