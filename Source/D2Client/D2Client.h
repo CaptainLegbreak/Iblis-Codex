@@ -1520,12 +1520,6 @@ struct D2FileIndexTextStrc
     int nPos;
 };
 
-struct D2GfxEntryStrc
-{
-    unsigned char nValue;
-    unsigned char unk0x01;
-};
-
 struct D2GfxLightStrc
 {
     unsigned int aColor[8];
@@ -1827,14 +1821,6 @@ struct D2RosterPetNodeStrc
     D2RosterPetNodeStrc* pNext;
 };
 
-struct D2SkillIconStateStrc
-{
-    char unk0x000[0x2D0];
-    int anValues[60];
-    unsigned char bFlag;
-    char unk0x3C1[0x4];
-};
-
 struct D2SkillRefStrc
 {
     int nSkillId;
@@ -1905,37 +1891,6 @@ struct D2UnitSndPlayerStrc
     int nFootstep;
 };
 
-struct D2WallCellStrc
-{
-    char unk0x00[0x8];
-    int nX;
-    int nY;
-    char unk0x10[0x14];
-};
-
-struct D2WallCtxStrc
-{
-    char unk0x00[0x4];
-    int nLeft;
-    int nTop;
-    int nRight;
-    int nBottom;
-    char unk0x14[0x10];
-    int nX;
-    int nY;
-    char unk0x2C[0xC];
-    int nUnk0x38;
-    char unk0x3C[0xEA60];
-    int nUnk0xEA9C;
-    int nOriginX;
-    int nOriginY;
-    D2WallCellStrc* pCells;
-    int nCellCount;
-    unsigned int nSize;
-    int nWidth;
-    int nHeight;
-};
-
 #pragma pack(push, 1)
 struct D2WaypointMenuEntryStrc
 {
@@ -1943,13 +1898,6 @@ struct D2WaypointMenuEntryStrc
     char bEnabled;
 };
 #pragma pack(pop)
-
-struct D2WaypointRowRectStrc
-{
-    int nX;
-    int nY;
-    int nUnk0x08[4];
-};
 
 struct D2WeatherSplashStrc
 {
@@ -1978,11 +1926,6 @@ struct PlayerNode
 };
 
 typedef char NodeSize[(sizeof(PlayerNode) == 12) ? 1 : -1];
-
-struct PlayerListHead
-{
-    PlayerNode* first;
-};
 
 typedef int s32;
 

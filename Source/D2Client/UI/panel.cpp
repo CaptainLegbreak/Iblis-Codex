@@ -32,8 +32,6 @@ struct D2OrbSmoothStrc;
 
 struct Unicode;
 
-struct D2HotkeySlotTableStrc;
-
 struct D2TextPanelLineStrc;
 
 struct D2TextPanelStrc;
@@ -109,8 +107,6 @@ extern int gnSkillPage; // 0x00724BEC
 
 
 void* gpPanelQuadCel; // 0x007BF018
-
-extern D2HotkeySlotTableStrc gtHotkeySlots_007C0300; // 0x007C0300
 
 
 
