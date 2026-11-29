@@ -65,7 +65,7 @@ void __fastcall zcfree(void* opaque, void* ptr)
     free(ptr);
 }
 
-extern const char* const gData_006D3848[10] = { // 0x006D3848
+extern const char* const z_errmsg[10] = { // 0x006D3848
     "need dictionary",
     "stream end",
     "",
@@ -77,4 +77,3 @@ extern const char* const gData_006D3848[10] = { // 0x006D3848
     "incompatible version",
     ""
 };
-#pragma comment(linker, "/alternatename:_z_errmsg=_gData_006D3848")

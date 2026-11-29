@@ -9395,14 +9395,14 @@
    "va": "0x006CFF78"
   },
   {
-   "alias": true,
-   "cname": "gData_006D0280",
+   "alias": false,
+   "cname": "configuration_table",
    "declared": true,
    "decorated": "_configuration_table",
    "file": "Source/Storm/zlib/deflate.c",
    "form": "declared",
-   "fwd": "extern const config gData_006D0280[10]; // 0x006D0280",
-   "head": "extern const config gData_006D0280[10] = ",
+   "fwd": "extern const config configuration_table[10]; // 0x006D0280",
+   "head": "extern const config configuration_table[10] = ",
    "model": {
     "elem": {
      "k": "struct",
@@ -9552,7 +9552,7 @@
    "size": 120,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006D0280\n#pragma comment(linker, \"/alternatename:_configuration_table=_gData_006D0280\")",
+   "tail": "; // 0x006D0280",
    "type": "config",
    "va": "0x006D0280",
    "sourced": true
@@ -9576,14 +9576,14 @@
    "sourced": true
   },
   {
-   "alias": true,
-   "cname": "gData_006D17C8",
+   "alias": false,
+   "cname": "crc_table",
    "declared": true,
    "decorated": "_crc_table",
    "file": "Source/Storm/zlib/crc32.c",
    "form": "declared_owner",
-   "fwd": "extern const unsigned long gData_006D17C8[8][256]; // 0x006D17C8",
-   "head": "extern const unsigned long gData_006D17C8[8][256] = ",
+   "fwd": "extern const unsigned long crc_table[8][256]; // 0x006D17C8",
+   "head": "extern const unsigned long crc_table[8][256] = ",
    "model": {
     "elem": {
      "elem": {
@@ -9606,7 +9606,7 @@
    "size": 8192,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006D17C8\n#pragma comment(linker, \"/alternatename:_crc_table=_gData_006D17C8\")",
+   "tail": "; // 0x006D17C8",
    "type": "unsigned long",
    "va": "0x006D17C8",
    "sourced": true
@@ -9642,14 +9642,14 @@
    "sourced": true
   },
   {
-   "alias": true,
-   "cname": "gData_006D0300",
+   "alias": false,
+   "cname": "lenfix",
    "declared": true,
-   "decorated": "?lenfix_006D0300@@3QBUcode@@B",
+   "decorated": "_lenfix",
    "file": "Source/Storm/zlib/inflate.c",
    "form": "declared",
-   "fwd": "extern \"C\" const code gData_006D0300[512]; // 0x006D0300",
-   "head": "extern \"C\" const code gData_006D0300[512] = ",
+   "fwd": "const code lenfix[512]; // 0x006D0300",
+   "head": "const code lenfix[512] = ",
    "model": {
     "elem": {
      "k": "struct",
@@ -9692,26 +9692,26 @@
     "n": 512,
     "size": 2048
    },
-   "name": "lenfix_006D0300",
+   "name": "lenfix",
    "pointers": [],
    "region": "rdata",
    "size": 2048,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006D0300\n#pragma comment(linker, \"/alternatename:?lenfix_006D0300@@3QBUcode@@B=_gData_006D0300\")",
+   "tail": "; // 0x006D0300",
    "type": "code",
    "va": "0x006D0300",
    "sourced": true
   },
   {
-   "alias": true,
-   "cname": "gData_006D0B00",
+   "alias": false,
+   "cname": "distfix",
    "declared": true,
-   "decorated": "?distfix_006D0B00@@3QBUcode@@B",
+   "decorated": "_distfix",
    "file": "Source/Storm/zlib/inflate.c",
    "form": "declared",
-   "fwd": "extern \"C\" const code gData_006D0B00[32]; // 0x006D0B00",
-   "head": "extern \"C\" const code gData_006D0B00[32] = ",
+   "fwd": "const code distfix[32]; // 0x006D0B00",
+   "head": "const code distfix[32] = ",
    "model": {
     "elem": {
      "k": "struct",
@@ -9754,26 +9754,26 @@
     "n": 32,
     "size": 128
    },
-   "name": "distfix_006D0B00",
+   "name": "distfix",
    "pointers": [],
    "region": "rdata",
    "size": 128,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006D0B00\n#pragma comment(linker, \"/alternatename:?distfix_006D0B00@@3QBUcode@@B=_gData_006D0B00\")",
+   "tail": "; // 0x006D0B00",
    "type": "code",
    "va": "0x006D0B00",
    "sourced": true
   },
   {
-   "alias": true,
-   "cname": "gData_006D3848",
+   "alias": false,
+   "cname": "z_errmsg",
    "declared": true,
    "decorated": "_z_errmsg",
    "file": "Source/Storm/zlib/zutil.c",
    "form": "declared",
-   "fwd": "extern const char* const gData_006D3848[10]; // 0x006D3848",
-   "head": "extern const char* const gData_006D3848[10] = ",
+   "fwd": "extern const char* const z_errmsg[10]; // 0x006D3848",
+   "head": "extern const char* const z_errmsg[10] = ",
    "model": {
     "elem": {
      "fn": false,
@@ -9872,20 +9872,20 @@
    "size": 40,
    "stars": 1,
    "struct": null,
-   "tail": "; // 0x006D3848\n#pragma comment(linker, \"/alternatename:_z_errmsg=_gData_006D3848\")",
+   "tail": "; // 0x006D3848",
    "type": "char",
    "va": "0x006D3848",
    "sourced": true
   },
   {
-   "alias": true,
-   "cname": "gData_006D0B80",
+   "alias": false,
+   "cname": "order",
    "declared": true,
-   "decorated": "?order_006D0B80@@3QBGB",
+   "decorated": "_order",
    "file": "Source/Storm/zlib/inflate.c",
    "form": "declared",
-   "fwd": "extern \"C\" const unsigned short gData_006D0B80[19]; // 0x006D0B80",
-   "head": "extern \"C\" const unsigned short gData_006D0B80[19] = ",
+   "fwd": "const unsigned short order[19]; // 0x006D0B80",
+   "head": "const unsigned short order[19] = ",
    "model": {
     "elem": {
      "k": "prim",
@@ -9897,28 +9897,28 @@
     "n": 19,
     "size": 38
    },
-   "name": "order_006D0B80",
+   "name": "order",
    "pointers": [],
    "region": "rdata",
    "size": 38,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006D0B80\n#pragma comment(linker, \"/alternatename:?order_006D0B80@@3QBGB=_gData_006D0B80\")",
+   "tail": "; // 0x006D0B80",
    "type": "unsigned short",
    "va": "0x006D0B80",
    "zero_tail": 2,
    "sourced": true
   },
   {
-   "alias": true,
-   "cname": "gData_006D0D90",
+   "alias": false,
+   "cname": "extra_lbits",
    "declared": true,
    "decorated": "_extra_lbits",
    "file": "Source/Storm/zlib/trees.c",
    "fill": 29,
    "form": "declared",
-   "fwd": "extern const int gData_006D0D90[29]; // 0x006D0D90",
-   "head": "extern const int gData_006D0D90[29] = ",
+   "fwd": "extern const int extra_lbits[29]; // 0x006D0D90",
+   "head": "extern const int extra_lbits[29] = ",
    "model": {
     "elem": {
      "k": "prim",
@@ -9936,21 +9936,21 @@
    "size": 116,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006D0D90\n#pragma comment(linker, \"/alternatename:_extra_lbits=_gData_006D0D90\")",
+   "tail": "; // 0x006D0D90",
    "type": "int",
    "va": "0x006D0D90",
    "sourced": true
   },
   {
-   "alias": true,
-   "cname": "gData_006D0E04",
+   "alias": false,
+   "cname": "bl_order",
    "declared": true,
    "decorated": "_bl_order",
    "file": "Source/Storm/zlib/trees.c",
    "fill": 20,
    "form": "declared",
-   "fwd": "extern const unsigned char gData_006D0E04[20]; // 0x006D0E04",
-   "head": "extern const unsigned char gData_006D0E04[20] = ",
+   "fwd": "extern const unsigned char bl_order[20]; // 0x006D0E04",
+   "head": "extern const unsigned char bl_order[20] = ",
    "model": {
     "elem": {
      "k": "prim",
@@ -9968,21 +9968,21 @@
    "size": 20,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006D0E04\n#pragma comment(linker, \"/alternatename:_bl_order=_gData_006D0E04\")",
+   "tail": "; // 0x006D0E04",
    "type": "unsigned char",
    "va": "0x006D0E04",
    "sourced": true
   },
   {
-   "alias": true,
-   "cname": "gData_006D0E18",
+   "alias": false,
+   "cname": "extra_dbits",
    "declared": true,
    "decorated": "_extra_dbits",
    "file": "Source/Storm/zlib/trees.c",
    "fill": 30,
    "form": "declared",
-   "fwd": "extern const int gData_006D0E18[30]; // 0x006D0E18",
-   "head": "extern const int gData_006D0E18[30] = ",
+   "fwd": "extern const int extra_dbits[30]; // 0x006D0E18",
+   "head": "extern const int extra_dbits[30] = ",
    "model": {
     "elem": {
      "k": "prim",
@@ -10000,7 +10000,7 @@
    "size": 120,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006D0E18\n#pragma comment(linker, \"/alternatename:_extra_dbits=_gData_006D0E18\")",
+   "tail": "; // 0x006D0E18",
    "type": "int",
    "va": "0x006D0E18",
    "sourced": true
@@ -10024,15 +10024,15 @@
    "sourced": true
   },
   {
-   "alias": true,
-   "cname": "gData_006D1360",
+   "alias": false,
+   "cname": "static_dtree",
    "declared": true,
    "decorated": "_static_dtree",
    "file": "Source/Storm/zlib/trees.c",
    "fill": 30,
    "form": "declared",
-   "fwd": "extern const ct_data gData_006D1360[30]; // 0x006D1360",
-   "head": "extern const ct_data gData_006D1360[30] = ",
+   "fwd": "extern const ct_data static_dtree[30]; // 0x006D1360",
+   "head": "extern const ct_data static_dtree[30] = ",
    "model": {
     "elem": {
      "k": "struct",
@@ -10113,21 +10113,21 @@
    "size": 120,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006D1360\n#pragma comment(linker, \"/alternatename:_static_dtree=_gData_006D1360\")",
+   "tail": "; // 0x006D1360",
    "type": "ct_data",
    "va": "0x006D1360",
    "sourced": true
   },
   {
-   "alias": true,
-   "cname": "gData_006D16D8",
+   "alias": false,
+   "cname": "base_length",
    "declared": true,
    "decorated": "_base_length",
    "file": "Source/Storm/zlib/trees.c",
    "fill": 30,
    "form": "declared",
-   "fwd": "extern const int gData_006D16D8[30]; // 0x006D16D8",
-   "head": "extern const int gData_006D16D8[30] = ",
+   "fwd": "extern const int base_length[30]; // 0x006D16D8",
+   "head": "extern const int base_length[30] = ",
    "model": {
     "elem": {
      "k": "prim",
@@ -10145,21 +10145,21 @@
    "size": 120,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006D16D8\n#pragma comment(linker, \"/alternatename:_base_length=_gData_006D16D8\")",
+   "tail": "; // 0x006D16D8",
    "type": "int",
    "va": "0x006D16D8",
    "sourced": true
   },
   {
-   "alias": true,
-   "cname": "gData_006D1750",
+   "alias": false,
+   "cname": "base_dist",
    "declared": true,
    "decorated": "_base_dist",
    "file": "Source/Storm/zlib/trees.c",
    "fill": 30,
    "form": "declared",
-   "fwd": "extern const int gData_006D1750[30]; // 0x006D1750",
-   "head": "extern const int gData_006D1750[30] = ",
+   "fwd": "extern const int base_dist[30]; // 0x006D1750",
+   "head": "extern const int base_dist[30] = ",
    "model": {
     "elem": {
      "k": "prim",
@@ -10177,7 +10177,7 @@
    "size": 120,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006D1750\n#pragma comment(linker, \"/alternatename:_base_dist=_gData_006D1750\")",
+   "tail": "; // 0x006D1750",
    "type": "int",
    "va": "0x006D1750",
    "sourced": true
@@ -10457,14 +10457,14 @@
    "sourced": true
   },
   {
-   "alias": true,
-   "cname": "gData_006D38A8",
+   "alias": false,
+   "cname": "lbase",
    "declared": true,
-   "decorated": "?lbase@@3QBGB",
+   "decorated": "_lbase",
    "file": "Source/Storm/zlib/inftrees.c",
    "form": "declared",
-   "fwd": "extern \"C\" const unsigned short gData_006D38A8[31]; // 0x006D38A8",
-   "head": "extern \"C\" const unsigned short gData_006D38A8[31] = ",
+   "fwd": "const unsigned short lbase[31]; // 0x006D38A8",
+   "head": "const unsigned short lbase[31] = ",
    "model": {
     "elem": {
      "k": "prim",
@@ -10482,21 +10482,21 @@
    "size": 62,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006D38A8\n#pragma comment(linker, \"/alternatename:?lbase@@3QBGB=_gData_006D38A8\")",
+   "tail": "; // 0x006D38A8",
    "type": "unsigned short",
    "va": "0x006D38A8",
    "zero_tail": 2,
    "sourced": true
   },
   {
-   "alias": true,
-   "cname": "gData_006D38E8",
+   "alias": false,
+   "cname": "lext",
    "declared": true,
-   "decorated": "?lext@@3QBGB",
+   "decorated": "_lext",
    "file": "Source/Storm/zlib/inftrees.c",
    "form": "declared",
-   "fwd": "extern \"C\" const unsigned short gData_006D38E8[31]; // 0x006D38E8",
-   "head": "extern \"C\" const unsigned short gData_006D38E8[31] = ",
+   "fwd": "const unsigned short lext[31]; // 0x006D38E8",
+   "head": "const unsigned short lext[31] = ",
    "model": {
     "elem": {
      "k": "prim",
@@ -10514,21 +10514,21 @@
    "size": 62,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006D38E8\n#pragma comment(linker, \"/alternatename:?lext@@3QBGB=_gData_006D38E8\")",
+   "tail": "; // 0x006D38E8",
    "type": "unsigned short",
    "va": "0x006D38E8",
    "zero_tail": 2,
    "sourced": true
   },
   {
-   "alias": true,
-   "cname": "gData_006D3928",
+   "alias": false,
+   "cname": "dbase",
    "declared": true,
-   "decorated": "?dbase@@3QBGB",
+   "decorated": "_dbase",
    "file": "Source/Storm/zlib/inftrees.c",
    "form": "declared",
-   "fwd": "extern \"C\" const unsigned short gData_006D3928[32]; // 0x006D3928",
-   "head": "extern \"C\" const unsigned short gData_006D3928[32] = ",
+   "fwd": "const unsigned short dbase[32]; // 0x006D3928",
+   "head": "const unsigned short dbase[32] = ",
    "model": {
     "elem": {
      "k": "prim",
@@ -10546,20 +10546,20 @@
    "size": 64,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006D3928\n#pragma comment(linker, \"/alternatename:?dbase@@3QBGB=_gData_006D3928\")",
+   "tail": "; // 0x006D3928",
    "type": "unsigned short",
    "va": "0x006D3928",
    "sourced": true
   },
   {
-   "alias": true,
-   "cname": "gData_006D3968",
+   "alias": false,
+   "cname": "dext",
    "declared": true,
-   "decorated": "?dext@@3QBGB",
+   "decorated": "_dext",
    "file": "Source/Storm/zlib/inftrees.c",
    "form": "declared",
-   "fwd": "extern \"C\" const unsigned short gData_006D3968[32]; // 0x006D3968",
-   "head": "extern \"C\" const unsigned short gData_006D3968[32] = ",
+   "fwd": "const unsigned short dext[32]; // 0x006D3968",
+   "head": "const unsigned short dext[32] = ",
    "model": {
     "elem": {
      "k": "prim",
@@ -10577,7 +10577,7 @@
    "size": 64,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006D3968\n#pragma comment(linker, \"/alternatename:?dext@@3QBGB=_gData_006D3968\")",
+   "tail": "; // 0x006D3968",
    "type": "unsigned short",
    "va": "0x006D3968",
    "sourced": true

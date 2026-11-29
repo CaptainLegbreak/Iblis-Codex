@@ -1059,7 +1059,7 @@ long __fastcall inflateMark(z_stream* strm)
             (state->mode == MATCH ? state->was - state->length : 0));
 }
 
-const code gData_006D0300[512] = { // 0x006D0300
+const code lenfix[512] = { // 0x006D0300
     { 96, 0x7, 0 },
     { 0, 0x8, 80 },
     { 0, 0x8, 16 },
@@ -1573,9 +1573,8 @@ const code gData_006D0300[512] = { // 0x006D0300
     { 0, 0x8, 79 },
     { 0, 0x9, 255 }
 };
-#pragma comment(linker, "/alternatename:?lenfix_006D0300@@3QBUcode@@B=_gData_006D0300")
 
-const code gData_006D0B00[32] = { // 0x006D0B00
+const code distfix[32] = { // 0x006D0B00
     { 16, 0x5, 1 },
     { 23, 0x5, 257 },
     { 19, 0x5, 17 },
@@ -1609,7 +1608,5 @@ const code gData_006D0B00[32] = { // 0x006D0B00
     { 22, 0x5, 193 },
     { 64, 0x5, 0 }
 };
-#pragma comment(linker, "/alternatename:?distfix_006D0B00@@3QBUcode@@B=_gData_006D0B00")
 
-const unsigned short gData_006D0B80[19] = { 16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15 }; // 0x006D0B80
-#pragma comment(linker, "/alternatename:?order_006D0B80@@3QBGB=_gData_006D0B80")
+const unsigned short order[19] = { 16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15 }; // 0x006D0B80
