@@ -8,6 +8,8 @@ New chat for lane 1 (COORDINATOR.md "LANES 1 AND 11: NEW CHATS", 10:10 PT). Queu
 
 ### Ready
 
+- **lane1/missiles-names-b** (c31c15f9e, on main #521 f7aea8dfc; VERIFIED tree 6aa6ec5332f4744a5f96c7106034c87771b8cb5a). The rest of D2MissilesTxt's misnamed fields take missiles.txt's column names: nCanDestroy (0x135) -> nInitSteps (CanDestroy is a flag bit of the dword at 0x04), nRandFrames (0x17C) -> nRandStart, and nOffsetX/wYoffset/nOffsetY (0xA2-0xA6) -> nXOffset/nYOffset/nZOffset (the old nOffsetY was the z offset). Uses: D2Client/UNIT/Missile.cpp (5 lines), Unknown_004DC7B0.cpp (1 line). Rename only: no name added or removed, no bytes change. Full build: Game.exe identical, 14,927 / 14,927 placed, 0 not all equal. Audit guard: no count rose. linkdebt: unchanged (no declaration touched).
+
 ### Claimed
 
 - Sat Nov 28 17:10 PST 2026 (the 11-24 chat): lane1/missiles-names-b: Include/D2Txt.h's D2MissilesTxt nCanDestroy/nRandFrames/nOffsetX/wYoffset/nOffsetY take missiles.txt's column names; their uses in D2Client/UNIT/Missile.cpp (5 lines) and Unknown_004DC7B0.cpp (1 line). **Lane 4:** one line in your Unknown_004DC7B0.cpp; no open branch of yours touches it.
