@@ -76,7 +76,7 @@ typedef void (__stdcall* PFNGLIDEALPHAFUNCTION)(int nFunction);
 
 extern void (__stdcall* gpfnGrDrawVertexArrayContiguous)(int nMode, int nCount, void* pVertices, int nStride); // 0x0087EAC4
 
-extern void (__stdcall* gpfnGrGlideState)(int nState);                                             // 0x0087EAB4
+extern void (__stdcall* gpfnGrDitherMode)(int nState);                                             // 0x0087EAB4
 
 
 static int GLSPRITE_InitTexInfo(D2GfxDataStrc* pData, D2GlideTexInfoStrc* pInfo); // 0x0050A260
@@ -709,7 +709,7 @@ int __fastcall GLSPRITE_CelFlatSpriteDraw(D2GfxDataStrc* pData, int nX, int nY, 
 		gatGlideSpriteVertices[2].dwColor = gatGlideSpriteVertices[0].dwColor;
 		gatGlideSpriteVertices[3].dwColor = gatGlideSpriteVertices[0].dwColor;
 		gpfnGrDrawVertexArrayContiguous(5, 4, gatGlideSpriteVertices, sizeof(D2GlideSpriteVertexStrc));
-		gpfnGrGlideState(2);
+		gpfnGrDitherMode(2);
 		return 1;
 	}
 
