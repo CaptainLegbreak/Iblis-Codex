@@ -1,6 +1,7 @@
 #include "D2CMP.h"
 
 #include "D2CmpTypes.h"
+#include "D2CmpCelFile.h"
 
 #include "D2CmpTiles.h"
 
@@ -19,7 +20,6 @@
 
 #define D2_MIN(a, b) ((a) < (b) ? (a) : (b))
 
-struct D2GfxCellStrc;
 
 struct D2CmpTileInfoStrc;
 
@@ -37,13 +37,14 @@ struct D2CmpStringStrc;
 
 struct D2CelStrc;
 
-struct D2CellFileStrc;
 
 struct D2CmpColorStrc;
 
 struct D2CmpCellNodeStrc;
 
 struct D2CmpCellListStrc;
+
+
 
 extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize); // 0x006829C0
 
@@ -998,10 +999,10 @@ static void __stdcall CelEncodeRle(const unsigned char* pSrc, unsigned int nWidt
 }
 
 // 0x00606B00
-void __fastcall CelRemapRlePixels(D2GfxCellStrc* pCell, const unsigned char* pRemap)
+void __fastcall CelRemapRlePixels(D2CelStrc* pCell, const unsigned char* pRemap)
 {
-    int nRows = pCell->dwHeight;
-    unsigned char* pData = pCell->pPixels;
+    int nRows = pCell->nHeight;
+    unsigned char* pData = pCell->data;
     for (;;)
     {
         const char nCode = *pData++;
@@ -1029,14 +1030,14 @@ void __fastcall CelRemapRlePixels(D2GfxCellStrc* pCell, const unsigned char* pRe
 #pragma function(memcpy)
 
 // 0x00606B50
-void __fastcall CelFileConvertRle24To8(D2CellFileStrc* pSrcFile, D2CellFileStrc* pDstFile, D2CmpMapColorFn pfnMapColor, D2CmpColorStrc tTransparent)
+void __fastcall CelFileConvertRle24To8(D2CelFileStrc* pSrcFile, D2CelFileStrc* pDstFile, D2CmpMapColorFn pfnMapColor, D2CmpColorStrc tTransparent)
 {
     D2_ASSERT(pSrcFile->dwFlags & 4, 206);
-    for (unsigned int i = 0; i < pSrcFile->nDirections * pSrcFile->nFrames; ++i)
+    for (unsigned int i = 0; i < pSrcFile->nDirectionCount * pSrcFile->nFrames; ++i)
     {
-        const unsigned int nPixels = pSrcFile->pGfxCells[i]->dwHeight * pSrcFile->pGfxCells[i]->dwWidth;
+        const unsigned int nPixels = pSrcFile->pCels[i]->nHeight * pSrcFile->pCels[i]->nWidth;
         unsigned char* pIndexed = (unsigned char*)FOG_Alloc(nPixels, ".\\SRC\\FastCmp.cpp", 212, 0);
-        const unsigned char* pRgb = pSrcFile->pGfxCells[i]->pPixels;
+        const unsigned char* pRgb = pSrcFile->pCels[i]->data;
         unsigned char* pWrite = pIndexed;
         for (unsigned int j = 0; j < nPixels; ++j)
         {
@@ -1056,21 +1057,21 @@ void __fastcall CelFileConvertRle24To8(D2CellFileStrc* pSrcFile, D2CellFileStrc*
 
         unsigned char* pRle;
         unsigned int nRleSize;
-        CelEncodeRle(pIndexed, pSrcFile->pGfxCells[i]->dwWidth, pSrcFile->pGfxCells[i]->dwHeight, pSrcFile->pGfxCells[i]->dwFlags, &pRle, &nRleSize);
+        CelEncodeRle(pIndexed, pSrcFile->pCels[i]->nWidth, pSrcFile->pCels[i]->nHeight, pSrcFile->pCels[i]->bFlip, &pRle, &nRleSize);
         FOG_Free(pIndexed, ".\\SRC\\FastCmp.cpp", 240, 0);
 
-        D2GfxCellStrc* pNew = (D2GfxCellStrc*)FOG_Alloc(nRleSize + sizeof(D2GfxCellStrc) - 1, ".\\SRC\\FastCmp.cpp", 242, 0);
-        pNew->dwFlags = pSrcFile->pGfxCells[i]->dwFlags;
-        pNew->dwWidth = pSrcFile->pGfxCells[i]->dwWidth;
-        pNew->dwHeight = pSrcFile->pGfxCells[i]->dwHeight;
-        pNew->nXOffset = pSrcFile->pGfxCells[i]->nXOffset;
-        pNew->nYOffset = pSrcFile->pGfxCells[i]->nYOffset;
-        pNew->unk0x14 = 0;
-        pNew->dwParent = 0;
-        pNew->dwLength = nRleSize;
-        memcpy(pNew->pPixels, pRle, nRleSize);
+        D2CelStrc* pNew = (D2CelStrc*)FOG_Alloc(nRleSize + sizeof(D2CelStrc) - 1, ".\\SRC\\FastCmp.cpp", 242, 0);
+        pNew->bFlip = pSrcFile->pCels[i]->bFlip;
+        pNew->nWidth = pSrcFile->pCels[i]->nWidth;
+        pNew->nHeight = pSrcFile->pCels[i]->nHeight;
+        pNew->nXOffset = pSrcFile->pCels[i]->nXOffset;
+        pNew->nYOffset = pSrcFile->pCels[i]->nYOffset;
+        pNew->nDataSize = 0;
+        pNew->pBlockPixelData = 0;
+        pNew->nLength = nRleSize;
+        memcpy(pNew->data, pRle, nRleSize);
         FOG_Free(pRle, ".\\SRC\\FastCmp.cpp", 253, 0);
-        pDstFile->pGfxCells[i] = pNew;
+        pDstFile->pCels[i] = pNew;
     }
 }
 
@@ -2344,7 +2345,7 @@ void __fastcall CelDrawRleShadow(const D2CelStrc* cel,unsigned char* dst,int x,i
 }
 
 // 0x00608EE0
-void __fastcall CelCompressEncodeRleCels(D2CmpCellListStrc* pList, D2CellFileStrc* pDstFile)
+void __fastcall CelCompressEncodeRleCels(D2CmpCellListStrc* pList, D2CelFileStrc* pDstFile)
 {
     D2_ASSERT(!(pList->dwFlags & 4), 0x72);
     const unsigned int nFrames = pList->nCells / pList->nDirections;
@@ -2355,21 +2356,21 @@ void __fastcall CelCompressEncodeRleCels(D2CmpCellListStrc* pList, D2CellFileStr
         unsigned int nRleSize;
         CelEncodeRle(pNode->pPixels, pNode->dwWidth, pNode->dwHeight, pNode->dwFlags, &pRle, &nRleSize);
 
-        D2GfxCellStrc* pNew = (D2GfxCellStrc*)FOG_Alloc(nRleSize + sizeof(D2GfxCellStrc) - 1, ".\\SRC\\FastCmp.cpp", 0x82, 0);
-        pNew->dwFlags = pNode->dwFlags;
-        pNew->dwWidth = pNode->dwWidth;
-        pNew->dwHeight = pNode->dwHeight;
+        D2CelStrc* pNew = (D2CelStrc*)FOG_Alloc(nRleSize + sizeof(D2CelStrc) - 1, ".\\SRC\\FastCmp.cpp", 0x82, 0);
+        pNew->bFlip = pNode->dwFlags;
+        pNew->nWidth = pNode->dwWidth;
+        pNew->nHeight = pNode->dwHeight;
         pNew->nXOffset = pNode->nXOffset;
         pNew->nYOffset = pNode->nYOffset;
-        pNew->unk0x14 = 0;
-        pNew->dwParent = 0;
-        pNew->dwLength = nRleSize;
-        memcpy(pNew->pPixels, pRle, nRleSize);
+        pNew->nDataSize = 0;
+        pNew->pBlockPixelData = 0;
+        pNew->nLength = nRleSize;
+        memcpy(pNew->data, pRle, nRleSize);
         FOG_Free(pRle, ".\\SRC\\FastCmp.cpp", 0x8D, 0);
 
         const unsigned int nDirections = pList->nDirections;
         const int nDirection = nDirections > 1 ? ((i / nFrames) << 6) / nDirections : 1;
-        pDstFile->pGfxCells[CelGameDirToFileDir(nDirection, nDirections) * nFrames + i % nFrames] = pNew;
+        pDstFile->pCels[CelGameDirToFileDir(nDirection, nDirections) * nFrames + i % nFrames] = pNew;
         ++i;
     }
 }
