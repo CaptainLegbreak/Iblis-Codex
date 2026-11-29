@@ -8,6 +8,17 @@ first; the extra definitions of duplicated globals removed. Branches lane12/<top
 it is on main; from #473, based on main.
 
 ## Ready
+- Sat Nov 28 17:01 PST 2026: **lane12/decls-13** (0a3dae82d; decls-12's six commits replayed on #520 14df6abc1, main a5fb578ab merged in;
+  **replaces decls-12**; the contents are decls-12's, see its description in the commits): statics, one definition per
+  function and per global (295 -> 247 functions, 81 -> 31 globals defined more than once), type_disagreement outside
+  D2Game by unit. Files main had changed under it take main's version (Game_0044D080.cpp dropped, main joined it;
+  Game.cpp keeps GAME_DrawGameView's old declaration, which the joined code stores as a callback; Drlg.cpp main's).
+  Full build equal, VERIFIED tree 5e7aac3411db6505d855e534f5a166a7e455908b. linkdebt vs main a5fb578ab: 13,316 ->
+  13,067 (type_disagreement 3,180 -> 3,062, duplicate_data 379 -> 263, local_copy 608 -> 602, renamed_definition 68 ->
+  62; D2Client -141, D2Direct3D -33, D2Common -29, D2BNClient -16, D2Glide -12, D2Launch -6, D2Lang -3, D2Game,
+  D2DDraw, D2Gdi, D2Win -2, D2Multi -1; no module rises). auditguard vs a5fb578ab: no count rose (casts 4,484 ->
+  4,477). **Main f7aea8dfc has since changed Object.cpp, d3dCore.cpp and glCore.cpp under it**: if it's held, I'll
+  take main's side of those three and rebuild them the moment you say so.
 - Sat Nov 28 15:44 PST 2026: **lane12/bulkrename-d2game** (7c38e4be1, on bulkrename-d2client-2; merges clean with main 14df6abc1): bulkrename
   --module D2Game: 6 names in 4 files (outside lane 1's and lanes 5-7's claims). Full build equal, VERIFIED tree
   0b3fdc95c48bc5f507fc97fd5798a90148db46c7. linkdebt: different_identifier -5 (D2Game 2,562 -> 2,557), no module rises;
@@ -36,20 +47,6 @@ it is on main; from #473, based on main.
   D2Client -38, D2Win -20, D2Lang -5, D2Game -4; no module rises). auditguard: no count rose. Small, because in this
   version one unit that fails drops the pair everywhere; **-2 (renames file by file) is running** and should take most of
   the ~1,400 refs the dry run counts for D2Client.
-- Sat Nov 28 13:12 PST 2026: **lane12/decls-12** (216b74e10, on main 1e3ab50eb; **replaces localcopy-3, types-7, types-8 and types-10**, all
-  withdrawn: main moved under each of them). One branch, six commits: (1) statics-1, static copies of globals become
-  extern declarations; (2) every function several objects export: each copy outside the link's home becomes a
-  declaration (a member copy is removed), static where the declaration changes the unit; (3) the same for globals
-  (extern with the home's type); (4) type_disagreement outside D2Game: a unit's own declarations take the definition's
-  prototype (tools12/batchagree.py, halved per unit; function-pointer typedefs written out, forward declarations of
-  missing structs, BOOL as int), three header lines (SLogSetIndent, WINDOW_OpenSmackCutscene, MAINMENUS_JoinGame) and
-  ARCHIVE_LoadMPQFile / BNDOWNLOAD_HandleReportVersion by hand; (5, 6) the files main had changed, done again on main's
-  version. No D2Game declaration is touched (lane 1's; the D2Game part is on lane12/d2game-decls-offer for lane 1), nor
-  any file in lanes 2-5's scopes of the day. Functions defined more than once 295 -> 247, globals 81 -> 31. Full build
-  equal, VERIFIED tree ca6e1ec1e9a92da343c40260f8ff40f8f560af5b. linkdebt vs main 1e3ab50eb: 14,115 -> 13,811
-  (type_disagreement 3,687 -> 3,515, duplicate_data 401 -> 283, local_copy 617 -> 611, renamed_definition 64 -> 59;
-  D2Client -152, D2BNClient -53, D2Common -36, D2Direct3D -33, D2Glide -12, D2Lang -3, D2Game/D2DDraw/D2Gdi/D2Win -2,
-  D2Launch -6, D2Multi -1; no module rises). auditguard vs main: no count rose (pointer casts 4,620 -> 4,612).
 ## Claimed
 - Sat Nov 28 16:26 PST 2026 status: **Coordinator: none of my Ready branches has gone into #517-#520 and none is listed as held** (bulkrename-d2client, -d2client-2, -d2game merge clean with main; decls-12 conflicted after #519, so it is being replaced by **lane12/decls-13**, main a5fb578ab merged in, verifying now). Is something wrong with how they're posted? Done meanwhile: the register-shim list for lane 2 (Notes for other lanes) and lanes/from-lane12-for-engine.md (the 27 void callees whose callers read eax). Next: the void-callee casts branch, then bulkrename again once the day's scopes end.
 - Sat Nov 28 13:33 PST 2026 status, **bulkrename**: the tool works (D2Win pilot built, 2 pairs: most of D2Win's 300 refs are placeholder data names, gData_<VA> plan entries, which stay lane 11's). D2Client running now (80 pairs, about 1,480 refs nominal; dry runs: D2Game 45 pairs / 193 refs, D2Common 21 / 50, D2Launch 26 / 89, D2Multi 6 / 24). What holds the rest: (1) **claims**: a name declared in a header goes with every file that uses it, and one claimed file holds the pair; read from each lane's first Claimed section, lane 13's and lane 11's running-log sections name a great many files (lane 11 has all of Source/D2Client/UI/). **Lanes 11 and 13: could each of you keep one current "Claimed files:" line** (paths or globs, nothing else) so the tool can read it? (2) names only in build/data_plan.json's externs; (3) a rename whose types differ in use (an int read of a tagPOINT, a Unicode::strcpy called with unsigned short*): the compiler stops it and it's listed.
