@@ -46084,12 +46084,12 @@
     {
      "va": "0x00573540",
      "length": 34,
-     "name": "@MONSTER_CheckSummonerFlag@8"
+     "name": "?MONSTER_CheckSummonerFlag@@YIHPAUD2UnitStrc@@H@Z"
     },
     {
      "va": "0x00573570",
      "length": 43,
-     "name": "@MONSTER_ToggleSummonerFlag@12"
+     "name": "?MONSTER_ToggleSummonerFlag@@YIXPAUD2UnitStrc@@HH@Z"
     },
     {
      "va": "0x005735A0",
