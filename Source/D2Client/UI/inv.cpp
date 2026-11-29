@@ -4,7 +4,6 @@ struct D2CelFileStrc;
 struct Unicode;
 struct D2MonsterDataStrc;
 struct D2ClientNotifyStrc;
-struct D2ClientRecordStrc;
 struct D2ItemStatCostTxt;
 struct D2StaticPathStrc;
 struct D2InventoryGridInfoStrc;
@@ -101,26 +100,6 @@ struct D2ClientServiceStrc
     int (__fastcall* pfnCall)(int nArg1, int nArg2, int nArg3, _FILETIME* pTime, int nArg5, int nArg6);
 };
 
-struct D2ClientRecordStrc
-{
-    unsigned char nId;
-    unsigned char nType;
-    unsigned char nFlag;
-    unsigned char nValue0;
-    unsigned char nValue1;
-    unsigned char f_5;
-    unsigned char nValue3;
-    unsigned char nUnk0x07;
-    int nUnk0x08;
-    int f_C;
-    int f_10;
-    int nUnk0x14;
-    int nUnk0x18;
-    int nUnk0x1C;
-    int nUnk0x20;
-    int nUnk0x24;
-};
-
 extern "C" const char gszEmptyAssertText; // 0x006CC837
 
 
@@ -161,7 +140,7 @@ void __cdecl INV_ResetEquipSounds(); // 0x0048A730
 
 void __cdecl HIREABLES_CloseHelpUi(); // 0x00494FC0
 
-void __fastcall TEXT_HandleEventMessage(D2ClientRecordStrc* pRecord); // 0x0049EB10
+void __fastcall TEXT_HandleEventMessage(D2GSPacketSrv5A* pPacket); // 0x0049EB10
 
 void __stdcall TEXT_KeyUpMsg(SMSGHANDLER_PARAMS* pMsg); // 0x004A1770
 
@@ -5937,12 +5916,12 @@ void __cdecl INV_EnterNpcMenuState()
     gnInvPanelMode = 1;
     D2InventoryStrc* pInventory = CUNIT_GetPlayerUnit()->pInventory;
     CURSOR_SetCursorItemState(INVENTORY_GetCursorItem(pInventory));
-    D2ClientRecordStrc tRecord;
-    tRecord.nId = 0x5A;
-    tRecord.nFlag = 1;
-    *(int*)&tRecord.nValue0 = 0;
-    tRecord.nType = 0x0E;
-    TEXT_HandleEventMessage(&tRecord);
+    D2GSPacketSrv5A tPacket;
+    tPacket.nHeader = 0x5A;
+    tPacket.nColor = 1;
+    tPacket.dwParam = 0;
+    tPacket.nType = 0x0E;
+    TEXT_HandleEventMessage(&tPacket);
 }
 
 // 0x0048A680
