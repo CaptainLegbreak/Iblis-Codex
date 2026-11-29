@@ -52,7 +52,7 @@ void __fastcall UNITSND_RemoveUnitHint(D2UnitStrc* pUnit, int nHandle); // 0x004
 
 void __fastcall SOUNDINST_UpdateSoundSlot(void* pStream); // 0x004DFC20
 
-void* __fastcall SOUNDINST_PlaySlotSound(D2ClientSoundStrc* pSound); // 0x004E01B0
+D2SlotStrc* __fastcall SOUNDINST_PlaySlotSound(D2ClientSoundStrc* pSound); // 0x004E01B0
 
 
 void __fastcall D2SOUNDUTIL_ListAddHead(void* ppList, void* pData); // 0x00516950
