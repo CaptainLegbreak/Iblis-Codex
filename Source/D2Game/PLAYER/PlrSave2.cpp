@@ -637,7 +637,7 @@ inline D2ItemStatCostTxt* SKILLS_GetItemStatCostTxtRecord(int nStatId)
 }
 
 // 0x00569540
-int __fastcall PLRSAVE2_WritePlayerStats(D2GameStrc* pGame, D2UnitStrc* pPlayer, unsigned char** ppSection, unsigned char* pEnd)
+int __fastcall PLRSAVE2_WritePlayerStats(D2GameStrc* pGame, D2UnitStrc* pPlayer, unsigned char** ppSection, const unsigned char* pEnd)
 {
     D2StatStrc aStatBuffer[512];
     D2BitBufferStrc bitBuffer;
@@ -695,7 +695,7 @@ int __fastcall PLRSAVE2_WritePlayerStats(D2GameStrc* pGame, D2UnitStrc* pPlayer,
 }
 
 // 0x005696F0
-int __fastcall PLRSAVE2_WriteSkillSection(D2GameStrc* pGame, D2UnitStrc* pUnit, unsigned char** ppSection, unsigned char* pEnd)
+int __fastcall PLRSAVE2_WriteSkillSection(D2GameStrc* pGame, D2UnitStrc* pUnit, unsigned char** ppSection, const unsigned char* pEnd)
 {
     unsigned char* pData = *ppSection;
     if (pData + sgptDataTables->nHighestClassSkillCount + 2 > pEnd)
