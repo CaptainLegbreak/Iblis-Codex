@@ -8794,11 +8794,6 @@
      "name": "?CHARSEL_SetFlagBit2@@YIXH@Z"
     },
     {
-     "va": "0x00446890",
-     "length": 88,
-     "name": "?CHARSEL_SendChatLine@@YGHH@Z"
-    },
-    {
      "va": "0x006CA940",
      "length": 17
     }
@@ -10579,6 +10574,11 @@
      "name": "?SKILLS_Return0@@YGHH@Z"
     },
     {
+     "va": "0x00446890",
+     "length": 88,
+     "name": "?CHARSEL_SendChatLine@@YGHH@Z"
+    },
+    {
      "va": "0x004468F0",
      "length": 91,
      "name": "?COMCALLBACK_SendChatLine@@YGHH@Z"
@@ -10884,6 +10884,11 @@
      "va": "0x004497D0",
      "length": 27,
      "name": "?COMCALLBACK_HexToNibble@@YIHD@Z"
+    },
+    {
+     "va": "0x004497F0",
+     "length": 65,
+     "name": "CHATDLG_MixChar"
     },
     {
      "va": "0x00449840",
@@ -12403,11 +12408,6 @@
      "va": "0x00445DF0",
      "length": 502,
      "name": "?CHATDLG_CreateJoinScreen@@YAXXZ"
-    },
-    {
-     "va": "0x004497F0",
-     "length": 65,
-     "name": "CHATDLG_MixChar"
     }
    ]
   },

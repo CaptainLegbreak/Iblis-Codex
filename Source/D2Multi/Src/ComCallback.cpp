@@ -937,6 +937,20 @@ int __stdcall SKILLS_Return0(int nUnused)
     return 0;
 }
 
+// 0x00446890
+int __stdcall CHARSEL_SendChatLine(int nArg)
+{
+    char szText[0x100];
+
+    const Unicode* pText = sub_004FDD90_GetEditText(gpChatEdit);
+    if (pText && UNICODE_StrLen(pText))
+    {
+        UNICODE_ToAscii(szText, pText, 0x100);
+        return CHATDLG_SendChatText(szText, 0);
+    }
+    return 1;
+}
+
 // 0x004468F0
 int __stdcall COMCALLBACK_SendChatLine(int nUnused)
 {
@@ -2711,6 +2725,21 @@ int __fastcall COMCALLBACK_HexToNibble(char cChar)
     if (cLower >= 'a')
         return cLower - 0x57;
     return cLower - 0x30;
+}
+
+// 0x004497F0
+void __fastcall CHATDLG_MixChar(char* pChar, int nBits, unsigned int* pPool)
+{
+    *pChar = (char)toupper(*pChar);
+    if (*pChar <= '7')
+    {
+        *pChar ^= *pPool & 7;
+        *pPool >>= 3;
+    }
+    else if (*pChar < 'A')
+    {
+        *pChar ^= nBits & 1;
+    }
 }
 
 // 0x00449840

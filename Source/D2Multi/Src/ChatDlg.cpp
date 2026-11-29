@@ -6248,21 +6248,6 @@ void __cdecl CHATDLG_CreateJoinScreen()
     CHATDLG_UpdateJoinButtonState();
 }
 
-// 0x004497F0
-void __fastcall CHATDLG_MixChar(char* pChar, int nBits, unsigned int* pPool)
-{
-    *pChar = (char)toupper(*pChar);
-    if (*pChar <= '7')
-    {
-        *pChar ^= *pPool & 7;
-        *pPool >>= 3;
-    }
-    else if (*pChar < 'A')
-    {
-        *pChar ^= nBits & 1;
-    }
-}
-
 int __stdcall CHATDLG_RequestCharLogon(int nA); // 0x00449E10
 
 int __stdcall COMCALLBACK_SendChatLine(int nUnused); // 0x004468F0
