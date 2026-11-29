@@ -295,13 +295,6 @@ int __fastcall inflate(z_stream* strm, int flush); // 0x00429BB0
 
 int __fastcall inflateEnd(z_stream* strm); // 0x0042B170
 
-struct SCompBufferState
-{
-    void* pMemory;
-};
-
-extern SCompBufferState gSCompBuffer_0077920C; // 0x0077920C
-
 
 // 0x0041DEC0
 unsigned int __cdecl PkwareBufferRead(char* pBuffer, unsigned int* pSize, D2StormMemSourceStrc* pSource)
@@ -1117,10 +1110,10 @@ int __stdcall SCompDecompress(void* pDest, unsigned int* pdwDestSize, unsigned c
 // 0x0041E8C0
 extern "C" int __cdecl SCompDestroy()
 {
-    if (gSCompBuffer_0077920C.pMemory)
+    if (gpWorkBuffer_0077920C)
     {
-        SMemFree(gSCompBuffer_0077920C.pMemory, ".\\SOURCE\\SCOMP.CPP", 0x733, 0);
-        gSCompBuffer_0077920C.pMemory = 0;
+        SMemFree(gpWorkBuffer_0077920C, ".\\SOURCE\\SCOMP.CPP", 0x733, 0);
+        gpWorkBuffer_0077920C = 0;
     }
     return 1;
 }

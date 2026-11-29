@@ -107,8 +107,8 @@ int __stdcall Compare(const BigBuffer* pLeft, const BigBuffer* pRight);         
 int __stdcall Mul(BigBuffer* pResult, BigBuffer* pA, BigBuffer* pB, BigStack* pStack); // 0x004242C0
 
 unsigned int __stdcall FindLowestSetBit(BigBuffer* pQueue);                            // 0x00421470
-extern const unsigned int gaSBigFermatBases[1];                                                         // 0x006CFF70
-extern const unsigned int gaSBigSmallPrimes[171];                                                        // 0x006CFF78
+extern "C" const unsigned int gaSBigFermatBases[1];                                                         // 0x006CFF70
+extern "C" const unsigned int gaSBigSmallPrimes[171];                                                        // 0x006CFF78
 static void __stdcall ToBinaryAppend(D2StormArrayBStrc* pOut, const BigBuffer* pIn);                         // 0x00421CB0
 static void __stdcall Rand(BigBuffer* pResult, BigBuffer* pModulus, BigBuffer* pSeed, BigStack* pStack); // 0x00424700
 int __stdcall sub_00424B00_Square(BigBuffer* pResult, BigBuffer* pA, BigStack* pStack); // 0x00424B00
@@ -135,7 +135,7 @@ inline unsigned int ExtractLowPartSx(unsigned __int64& nValue)
 }
 
 extern const unsigned char gabSBigRandMul[8] = { 0x50, 0x46, 0x00, 0x00, 0x69, 0x90, 0x00, 0x00 }; // 0x006CFF60
-extern const unsigned char gabSBigRandSeed[8]; // 0x006CFF68
+extern "C" const unsigned char gabSBigRandSeed[8]; // 0x006CFF68
 
 // The instances of Storm's array templates that SBig's object holds (0x420FD0-0x421F60).
 template TSBaseArray<unsigned int>::TSBaseArray();

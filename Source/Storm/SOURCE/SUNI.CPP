@@ -1,10 +1,6 @@
 #include "Storm.h"
 
 extern const unsigned int gadwUtf8FirstByteMarks[]; // 0x006FCDA0
-extern unsigned char gaTrailingBytesForUtf8[]; // 0x006FCCA0
-extern unsigned int gaOffsetsFromUtf8[]; // 0x006FCC88
-extern const unsigned char gaTrailingBytesForUtf8_006FCCA0[256]; // 0x006FCCA0
-extern const unsigned int gaOffsetsFromUtf8_006FCC88[6]; // 0x006FCC88
 extern const unsigned short gawWinTranslateTable[]; // 0x006FCDC0
 
 
@@ -214,10 +210,9 @@ int __stdcall SUniConvertUTF16to8(char* pDest, unsigned int nDestSize, const uns
     return nResult;
 }
 
-extern "C" const unsigned int gData_006FCC88[6] = { 0, 12416, 925824, 0x3C82080, 0xFA082080, 0x82082080 }; // 0x006FCC88
-#pragma comment(linker, "/alternatename:?gnUtf8Offsets_006FCC88@@3PAIA=_gData_006FCC88")
+extern "C" const unsigned int gaOffsetsFromUtf8[6] = { 0, 12416, 925824, 0x3C82080, 0xFA082080, 0x82082080 }; // 0x006FCC88
 
-extern "C" const unsigned char gData_006FCCA0[256] = { // 0x006FCCA0
+extern "C" const unsigned char gaTrailingBytesForUtf8[256] = { // 0x006FCCA0
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
@@ -235,7 +230,6 @@ extern "C" const unsigned char gData_006FCCA0[256] = { // 0x006FCCA0
     2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2,
     3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5
 };
-#pragma comment(linker, "/alternatename:?gnUtf8Trailing_006FCCA0@@3PAEA=_gData_006FCCA0")
 
 extern "C" const unsigned int gadwUtf8FirstByteMarks[8] = { 0, 0, 192, 224, 240, 248, 252, 0 }; // 0x006FCDA0
 
@@ -343,7 +337,7 @@ int __stdcall SUniConvertUTF8to16(unsigned short* pDst, unsigned int nDstMax, co
     int nResult = 0;
     while (pSrc < pSrcEnd)
     {
-        unsigned int nExtra = gaTrailingBytesForUtf8_006FCCA0[*pSrc];
+        unsigned int nExtra = gaTrailingBytesForUtf8[*pSrc];
         if (pSrc + nExtra >= pSrcEnd)
         {
             nResult = -1 - (int)nExtra;
@@ -360,7 +354,7 @@ int __stdcall SUniConvertUTF8to16(unsigned short* pDst, unsigned int nDstMax, co
         case 1: ch += pSrc[i++]; ch <<= 6;
         case 0: ch += pSrc[i++];
         }
-        ch -= gaOffsetsFromUtf8_006FCC88[nExtra];
+        ch -= gaOffsetsFromUtf8[nExtra];
         if (pDst >= pDstEnd)
         {
             nResult = 1;

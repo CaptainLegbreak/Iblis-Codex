@@ -8722,14 +8722,14 @@
    "sourced": true
   },
   {
-   "alias": true,
-   "cname": "gData_006CEF78",
+   "alias": false,
+   "cname": "gabSignatureModulus_006CEF78",
    "declared": true,
    "decorated": "_gabSignatureModulus_006CEF78",
    "file": "Source/Storm/SOURCE/SFILE.CPP",
    "form": "declared",
-   "fwd": "extern \"C\" const unsigned char gData_006CEF78[0x100]; // 0x006CEF78",
-   "head": "extern \"C\" const unsigned char gData_006CEF78[0x100] = ",
+   "fwd": "extern \"C\" const unsigned char gabSignatureModulus_006CEF78[0x100]; // 0x006CEF78",
+   "head": "extern \"C\" const unsigned char gabSignatureModulus_006CEF78[0x100] = ",
    "model": {
     "elem": {
      "k": "prim",
@@ -8747,19 +8747,19 @@
    "size": 256,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006CEF78\n#pragma comment(linker, \"/alternatename:_gabSignatureModulus_006CEF78=_gData_006CEF78\")",
+   "tail": "; // 0x006CEF78",
    "type": "unsigned char",
    "va": "0x006CEF78"
   },
   {
-   "alias": true,
-   "cname": "gData_006CF078",
+   "alias": false,
+   "cname": "gabSignatureExponent_006CF078",
    "declared": true,
    "decorated": "_gabSignatureExponent_006CF078",
    "file": "Source/Storm/SOURCE/SFILE.CPP",
    "form": "declared",
-   "fwd": "extern \"C\" const unsigned char gData_006CF078[4]; // 0x006CF078",
-   "head": "extern \"C\" const unsigned char gData_006CF078[4] = ",
+   "fwd": "extern \"C\" const unsigned char gabSignatureExponent_006CF078[4]; // 0x006CF078",
+   "head": "extern \"C\" const unsigned char gabSignatureExponent_006CF078[4] = ",
    "model": {
     "elem": {
      "k": "prim",
@@ -8777,20 +8777,20 @@
    "size": 4,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006CF078\n#pragma comment(linker, \"/alternatename:_gabSignatureExponent_006CF078=_gData_006CF078\")",
+   "tail": "; // 0x006CF078",
    "type": "unsigned char",
    "va": "0x006CF078"
   },
   {
-   "alias": true,
-   "cname": "gData_006CF07C",
+   "alias": false,
+   "cname": "gaSignatureKeys_006CF07C",
    "declared": true,
-   "decorated": "?gaSignatureKeys_006CF07C@@3QBUD2StormSignatureKeyStrc@@B",
+   "decorated": "_gaSignatureKeys_006CF07C",
    "file": "Source/Storm/SOURCE/SFILE.CPP",
    "fill": 1,
    "form": "declared",
-   "fwd": "extern \"C\" const D2StormSignatureKeyStrc gData_006CF07C[1]; // 0x006CF07C",
-   "head": "extern \"C\" const D2StormSignatureKeyStrc gData_006CF07C[1] = ",
+   "fwd": "extern \"C\" const D2StormSignatureKeyStrc gaSignatureKeys_006CF07C[1]; // 0x006CF07C",
+   "head": "extern \"C\" const D2StormSignatureKeyStrc gaSignatureKeys_006CF07C[1] = ",
    "model": {
     "elem": {
      "k": "struct",
@@ -8838,7 +8838,7 @@
    "size": 8,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006CF07C\n#pragma comment(linker, \"/alternatename:?gaSignatureKeys_006CF07C@@3QBUD2StormSignatureKeyStrc@@B=_gData_006CF07C\")",
+   "tail": "; // 0x006CF07C",
    "type": "D2StormSignatureKeyStrc",
    "va": "0x006CF07C"
   },
@@ -9003,15 +9003,15 @@
    "va": "0x006CC82C"
   },
   {
-   "alias": true,
-   "cname": "gData_006D0224",
+   "alias": false,
+   "cname": "gszSEvtCpp",
    "declared": true,
    "decorated": "_gszSEvtCpp",
    "file": "Source/Storm/SOURCE/SSignature.cpp",
    "fill": 20,
    "form": "declared",
-   "fwd": "extern \"C\" const char gData_006D0224[20]; // 0x006D0224",
-   "head": "extern \"C\" const char gData_006D0224[20] = ",
+   "fwd": "extern \"C\" const char gszSEvtCpp[20]; // 0x006D0224",
+   "head": "extern \"C\" const char gszSEvtCpp[20] = ",
    "model": {
     "elem": {
      "k": "prim",
@@ -9029,7 +9029,7 @@
    "size": 20,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006D0224\n#pragma comment(linker, \"/alternatename:_gszSEvtCpp=_gData_006D0224\")",
+   "tail": "; // 0x006D0224",
    "type": "char",
    "va": "0x006D0224"
   },
@@ -9308,14 +9308,14 @@
    "sourced": true
   },
   {
-   "alias": true,
-   "cname": "gData_006CFF68",
+   "alias": false,
+   "cname": "gabSBigRandSeed",
    "declared": true,
-   "decorated": "?gabSBigRandSeed_006CFF68@@3QBEB",
+   "decorated": "_gabSBigRandSeed",
    "file": "Source/Storm/SOURCE/SBig.cpp",
    "form": "declared",
-   "fwd": "extern \"C\" const unsigned char gData_006CFF68[8]; // 0x006CFF68",
-   "head": "extern \"C\" const unsigned char gData_006CFF68[8] = ",
+   "fwd": "extern \"C\" const unsigned char gabSBigRandSeed[8]; // 0x006CFF68",
+   "head": "extern \"C\" const unsigned char gabSBigRandSeed[8] = ",
    "model": {
     "elem": {
      "k": "prim",
@@ -9327,25 +9327,25 @@
     "n": 8,
     "size": 8
    },
-   "name": "gabSBigRandSeed_006CFF68",
+   "name": "gabSBigRandSeed",
    "pointers": [],
    "region": "rdata",
    "size": 8,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006CFF68\n#pragma comment(linker, \"/alternatename:?gabSBigRandSeed_006CFF68@@3QBEB=_gData_006CFF68\")",
+   "tail": "; // 0x006CFF68",
    "type": "unsigned char",
    "va": "0x006CFF68"
   },
   {
-   "alias": true,
-   "cname": "gData_006CFF70",
+   "alias": false,
+   "cname": "gaSBigFermatBases",
    "declared": true,
-   "decorated": "?gaSBigFermatBases@@3QBIB",
+   "decorated": "_gaSBigFermatBases",
    "file": "Source/Storm/SOURCE/SBig.cpp",
    "form": "declared",
-   "fwd": "extern \"C\" const unsigned int gData_006CFF70[1]; // 0x006CFF70",
-   "head": "extern \"C\" const unsigned int gData_006CFF70[1] = ",
+   "fwd": "extern \"C\" const unsigned int gaSBigFermatBases[1]; // 0x006CFF70",
+   "head": "extern \"C\" const unsigned int gaSBigFermatBases[1] = ",
    "model": {
     "elem": {
      "k": "prim",
@@ -9363,20 +9363,20 @@
    "size": 4,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006CFF70\n#pragma comment(linker, \"/alternatename:?gaSBigFermatBases@@3QBIB=_gData_006CFF70\")",
+   "tail": "; // 0x006CFF70",
    "type": "unsigned int",
    "va": "0x006CFF70",
    "zero_tail": 4
   },
   {
-   "alias": true,
-   "cname": "gData_006CFF78",
+   "alias": false,
+   "cname": "gaSBigSmallPrimes",
    "declared": true,
-   "decorated": "?gaSBigSmallPrimes@@3QBIB",
+   "decorated": "_gaSBigSmallPrimes",
    "file": "Source/Storm/SOURCE/SBig.cpp",
    "form": "declared",
-   "fwd": "extern \"C\" const unsigned int gData_006CFF78[171]; // 0x006CFF78",
-   "head": "extern \"C\" const unsigned int gData_006CFF78[171] = ",
+   "fwd": "extern \"C\" const unsigned int gaSBigSmallPrimes[171]; // 0x006CFF78",
+   "head": "extern \"C\" const unsigned int gaSBigSmallPrimes[171] = ",
    "model": {
     "elem": {
      "k": "prim",
@@ -9394,7 +9394,7 @@
    "size": 684,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006CFF78\n#pragma comment(linker, \"/alternatename:?gaSBigSmallPrimes@@3QBIB=_gData_006CFF78\")",
+   "tail": "; // 0x006CFF78",
    "type": "unsigned int",
    "va": "0x006CFF78"
   },
@@ -148065,15 +148065,15 @@
    "sourced": true
   },
   {
-   "alias": true,
-   "cname": "gData_006FCC88",
+   "alias": false,
+   "cname": "gaOffsetsFromUtf8",
    "declared": true,
-   "decorated": "?gnUtf8Offsets_006FCC88@@3PAIA",
+   "decorated": "_gaOffsetsFromUtf8",
    "file": "Source/Storm/SOURCE/SUNI.CPP",
    "fill": 6,
    "form": "declared_owner",
-   "fwd": "extern \"C\" const unsigned int gData_006FCC88[6]; // 0x006FCC88",
-   "head": "extern \"C\" const unsigned int gData_006FCC88[6] = ",
+   "fwd": "extern \"C\" const unsigned int gaOffsetsFromUtf8[6]; // 0x006FCC88",
+   "head": "extern \"C\" const unsigned int gaOffsetsFromUtf8[6] = ",
    "model": {
     "elem": {
      "k": "prim",
@@ -148085,27 +148085,27 @@
     "n": 6,
     "size": 24
    },
-   "name": "gnUtf8Offsets_006FCC88",
+   "name": "gaOffsetsFromUtf8",
    "pointers": [],
    "region": "rdata",
    "size": 24,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006FCC88\n#pragma comment(linker, \"/alternatename:?gnUtf8Offsets_006FCC88@@3PAIA=_gData_006FCC88\")",
+   "tail": "; // 0x006FCC88",
    "type": "unsigned int",
    "va": "0x006FCC88",
    "sourced": true
   },
   {
-   "alias": true,
-   "cname": "gData_006FCCA0",
+   "alias": false,
+   "cname": "gaTrailingBytesForUtf8",
    "declared": true,
-   "decorated": "?gnUtf8Trailing_006FCCA0@@3PAEA",
+   "decorated": "_gaTrailingBytesForUtf8",
    "file": "Source/Storm/SOURCE/SUNI.CPP",
    "fill": 256,
    "form": "declared_owner",
-   "fwd": "extern \"C\" const unsigned char gData_006FCCA0[256]; // 0x006FCCA0",
-   "head": "extern \"C\" const unsigned char gData_006FCCA0[256] = ",
+   "fwd": "extern \"C\" const unsigned char gaTrailingBytesForUtf8[256]; // 0x006FCCA0",
+   "head": "extern \"C\" const unsigned char gaTrailingBytesForUtf8[256] = ",
    "model": {
     "elem": {
      "k": "prim",
@@ -148117,13 +148117,13 @@
     "n": 256,
     "size": 256
    },
-   "name": "gnUtf8Trailing_006FCCA0",
+   "name": "gaTrailingBytesForUtf8",
    "pointers": [],
    "region": "rdata",
    "size": 256,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006FCCA0\n#pragma comment(linker, \"/alternatename:?gnUtf8Trailing_006FCCA0@@3PAEA=_gData_006FCCA0\")",
+   "tail": "; // 0x006FCCA0",
    "type": "unsigned char",
    "va": "0x006FCCA0",
    "sourced": true
