@@ -4,6 +4,8 @@
 #include "D2DrlgMaps.h"
 #include "D2DrlgRooms.h"
 #include "FogApi.h"
+#include "D2LanguageNames.h"
+// build: symbol _gaszLanguageNames 0x00749CF0
 
 typedef int BOOL;
 
@@ -387,4 +389,3 @@ void __fastcall DRLGOUTWILD_InitAct1OutdoorLevel(D2DrlgLevelStrc* pLevel)
     DRLGOUTWILD_SpawnSpecialPresets(pLevel);
 }
 
-#include "gen/data/Source/D2Common/DRLG/OutWild.inc"

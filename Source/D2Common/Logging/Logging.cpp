@@ -16,6 +16,8 @@
 
 #include "D2LevelTxt.h"
 #include "StormApi.h"
+#include "D2LanguageNames.h"
+// build: symbol _gaszLanguageNames 0x00744588
 
 extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(D2CriticalSectionStrc* pLock);    // 0x006CC210
 
@@ -278,4 +280,3 @@ static int __stdcall STATLIST_GetTotalStat(D2StatListStrc* pStatList, int nLayer
     return nValue;
 }
 
-#include "gen/data/Source/D2Common/Logging/Logging.inc"

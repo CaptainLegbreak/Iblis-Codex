@@ -313,7 +313,7 @@ int __fastcall SKILLS_AuraCallback_SetAttractTarget(D2UnitStrc* pUnit, void* pAr
 
 void __fastcall SKILLS_CurseStateCallback_EndAttract(D2UnitStrc* pUnit, int nState, D2StatListStrc* pStatList); // 0x005C3B00
 
-extern const D2NecroSkeletonComponentStrc gaNecroSkeletonComponents[]; // 0x00741940
+extern D2NecroSkeletonComponentStrc gaNecroSkeletonComponents[11]; // 0x00741940
 
 void __fastcall AITHINK_SetAiControlParams(D2AiControlStrc* pAiControl, int nParam0, int nParam1, int nParam2); // 0x005B0D70
 
@@ -2905,5 +2905,19 @@ int __fastcall SKILLS_SharePotionLifeWithBloodGolem(D2GameStrc* pGame, D2UnitStr
 
     return nLife;
 }
+
+D2NecroSkeletonComponentStrc gaNecroSkeletonComponents[11] = { // 0x00741940
+    { 0, 0, 0, 0, 0, 0, 0, 0, 0 },
+    { 0, 0, 0, 0, 0, 0, 0, 0, 0 },
+    { 0, 1, 0, 0, 0, 0, 0, 0, 1 },
+    { 0, 1, 0, 0, 0, 0, 0, 1, 1 },
+    { 1, 1, 0, 0, 0, 0, 1, 1, 2 },
+    { 1, 1, 0, 0, 0, 0, 1, 1, 2 },
+    { 1, 1, 1, 0, 0, 1, 1, 1, 3 },
+    { 2, 2, 1, 0, 0, 1, 1, 1, 3 },
+    { 2, 2, 1, 0, 0, 1, 1, 2, 4 },
+    { 2, 3, 1, 0, 0, 1, 2, 2, 4 },
+    { 2, 3, 1, 0, 0, 1, 2, 2, 4 }
+};
 
 #include "gen/data/Source/D2Game/SKILLS/SkillNec.inc"

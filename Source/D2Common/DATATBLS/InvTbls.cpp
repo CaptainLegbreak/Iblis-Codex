@@ -2,6 +2,8 @@
 #include "D2CommonInternal.h"
 #include "D2Records.h"
 #include "FogApi.h"
+#include "D2LanguageNames.h"
+// build: symbol _gaszLanguageNames 0x00745AA0
 
 extern void* gpInventoryTxt;                                                                                // 0x0096D4F4
 
@@ -194,4 +196,3 @@ int __fastcall sub_M117_Emit_0065C300(D2Record16Strc* pBase, int nIndex)
     return (int)DATATBLS_GetRecord16(pBase, nIndex + 1);
 }
 
-#include "gen/data/Source/D2Common/DATATBLS/InvTbls.inc"

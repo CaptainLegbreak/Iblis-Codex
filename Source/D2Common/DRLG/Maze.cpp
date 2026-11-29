@@ -10,6 +10,8 @@
 #include "D2LevelTxt.h"
 #include "FogApi.h"
 #include "D2ClientApi.h"
+#include "D2LanguageNames.h"
+// build: symbol _gaszLanguageNames 0x00749930
 
 struct D2PoolSystemStrc;
 extern "C" const char gszEmptyAssertText;                                                     // 0x006CC837
@@ -197,7 +199,7 @@ extern const D2MazeLevelIdStrc gnAct3KurastNextIds[4];                          
 
 extern const D2MazeLevelIdStrc gnAct3KurastChestIds[4];                                     // 0x006F02B8
 
-extern const D2MazeLevelIdStrc gnAct5TemplePrevIds[4];                                      // 0x006F02F8
+extern const D2MazeLevelIdStrc gnAct5TemplePrevIds[3];                                      // 0x006F02F8
 
 extern const D2MazeLevelIdStrc gnAct5TempleNextIds[4];                                      // 0x006F0328
 
@@ -1960,4 +1962,420 @@ void __fastcall DRLGMAZE_ResetMazeRecord(D2DrlgLevelStrc* pLevel, int bKeepMazeR
     }
 }
 
-#include "gen/data/Source/D2Common/DRLG/Maze.inc"
+extern const int gnMazeExpansionPresetRemap[16][2] = { // 0x006EF6D8
+    { 0 },
+    { 0, 1056 },
+    { 0, 1055 },
+    { 0, 1057 },
+    { 0, 1054 },
+    { 1045, 0 },
+    { 1044, 0 },
+    { 0 },
+    { 0, 1053 },
+    { 1043, 0 },
+    { 1042, 0 },
+    { 0 },
+    { 0, 1058 },
+    { 0 },
+    { 0 },
+    { 0 }
+};
+
+extern const int gnMazePresetRemap[16][3] = { // 0x006EF758
+    { 0 },
+    { 0 },
+    { 0 },
+    { 0 },
+    { 0 },
+    { 356, 360, 659 },
+    { 355, 359, 660 },
+    { 0 },
+    { 0 },
+    { 357, 361, 661 },
+    { 354, 358, 662 },
+    { 0 },
+    { 0 },
+    { 0 },
+    { 0 },
+    { 0 }
+};
+
+extern const D2MazeLavaSetStrc gnMazeAct5LavaSets[8] = { // 0x006EF828
+    { 1054, 1, 0 },
+    { 1053, 3, 1 },
+    { 1054, 1, 1 },
+    { 1053, 3, 0 },
+    { 1055, 0, 1 },
+    { 1056, 2, 0 },
+    { 1055, 0, 0 },
+    { 1056, 2, 1 }
+};
+
+extern const int gnMazeTombBaalPrevPresets[4][2] = { { 447, 1075 }, { 444, 1077 }, { 446, 1076 }, { 445, 1074 } }; // 0x006EF888
+
+extern const D2MazeLevelIdStrc gnAct1CavePrevIds[4] = { // 0x006EF8A8
+    { 60, 86, -1, 3 },
+    { 54, 84, -1, 0 },
+    { 56, 85, -1, 1 },
+    { 53, 83, -1, 2 }
+};
+
+extern const D2MazeLevelIdStrc gnAct1CaveDOEIds[4] = { // 0x006EF8E8
+    { 60, 98, -1, 3 },
+    { 54, 96, -1, 0 },
+    { 56, 97, -1, 1 },
+    { 53, 95, -1, 2 }
+};
+
+extern const D2MazeLevelIdStrc gnAct1CaveDownIds[4] = { // 0x006EF928
+    { 60, 94, -1, 3 },
+    { 54, 92, -1, 0 },
+    { 56, 93, -1, 1 },
+    { 53, 91, -1, 2 }
+};
+
+extern const D2MazeLevelIdStrc gnAct1CaveColdcrowIds[4] = { // 0x006EF968
+    { 60, 102, -1, 3 },
+    { 54, 100, -1, 0 },
+    { 56, 101, -1, 1 },
+    { 53, 99, -1, 2 }
+};
+
+extern const D2MazeLevelIdStrc gnAct1CaveNextIds[4] = { // 0x006EF9A8
+    { 60, 90, -1, 3 },
+    { 54, 88, -1, 0 },
+    { 56, 89, -1, 1 },
+    { 53, 87, -1, 2 }
+};
+
+extern const D2MazeLevelIdStrc gnAct1CryptPrevIds[4] = { // 0x006EF9E8
+    { 116, 142, -1, 3 },
+    { 110, 140, -1, 0 },
+    { 112, 141, -1, 1 },
+    { 109, 139, -1, 2 }
+};
+
+extern const D2MazeLevelIdStrc gnAct1CryptSpecialIds[4] = { // 0x006EFA28
+    { 116, 150, -1, 3 },
+    { 110, 148, -1, 0 },
+    { 112, 149, -1, 1 },
+    { 109, 147, -1, 2 }
+};
+
+extern const D2MazeLevelIdStrc gData_006EFA68[4] = { // 0x006EFA68
+    { 116, 158, -1, 3 },
+    { 110, 156, -1, 0 },
+    { 112, 157, -1, 1 },
+    { 109, 155, -1, 2 }
+};
+
+extern const D2MazeLevelIdStrc gnAct1CryptChestIds[4] = { // 0x006EFAA8
+    { 116, 154, -1, 3 },
+    { 110, 152, -1, 0 },
+    { 112, 153, -1, 1 },
+    { 109, 151, -1, 2 }
+};
+
+extern const D2MazeLevelIdStrc gnAct1CryptNextIds[4] = { // 0x006EFAE8
+    { 116, 146, -1, 3 },
+    { 110, 144, -1, 0 },
+    { 112, 145, -1, 1 },
+    { 109, 143, -1, 2 }
+};
+
+extern const D2MazeLevelIdStrc gnAct1JailPrevIds[4] = { // 0x006EFB28
+    { 213, 239, -1, 3 },
+    { 207, 237, -1, 0 },
+    { 209, 238, -1, 1 },
+    { 206, 236, -1, 2 }
+};
+
+extern const D2MazeLevelIdStrc gnAct1JailCathIds[4] = { // 0x006EFB68
+    { 213, 247, -1, 3 },
+    { 207, 245, -1, 0 },
+    { 209, 246, -1, 1 },
+    { 206, 244, -1, 2 }
+};
+
+extern const D2MazeLevelIdStrc gnAct1JailNextIds[4] = { // 0x006EFBA8
+    { 213, 243, -1, 3 },
+    { 207, 241, -1, 0 },
+    { 209, 242, -1, 1 },
+    { 206, 240, -1, 2 }
+};
+
+extern const D2MazeLevelIdStrc gnAct1JailWaypointIds[4] = { // 0x006EFBE8
+    { 213, 251, -1, 3 },
+    { 207, 249, -1, 0 },
+    { 209, 250, -1, 1 },
+    { 206, 248, -1, 2 }
+};
+
+extern const D2MazeLevelIdStrc gnAct1JailPitspawnIds[4] = { // 0x006EFC28
+    { 213, 255, -1, 3 },
+    { 207, 253, -1, 0 },
+    { 209, 254, -1, 1 },
+    { 206, 252, -1, 2 }
+};
+
+extern const D2MazeLevelIdStrc gnAct1CatacombsNextIds[4] = { // 0x006EFC68
+    { 265, 294, -1, 3 },
+    { 259, 292, -1, 0 },
+    { 261, 293, -1, 1 },
+    { 258, 291, -1, 2 }
+};
+
+extern const D2MazeLevelIdStrc gnAct1CatacombsWaypointIds[4] = { // 0x006EFCA8
+    { 265, 298, -1, 3 },
+    { 259, 296, -1, 0 },
+    { 261, 297, -1, 1 },
+    { 258, 295, -1, 2 }
+};
+
+extern const D2MazeLevelIdStrc gnAct2SewerPrevIds[4] = { // 0x006EFCE8
+    { 309, 335, -1, 3 },
+    { 303, 333, -1, 0 },
+    { 305, 334, -1, 1 },
+    { 302, 332, -1, 2 }
+};
+
+extern const D2MazeLevelIdStrc gnAct2SewerNextIds[4] = { // 0x006EFD28
+    { 309, 340, -1, 3 },
+    { 303, 338, -1, 0 },
+    { 305, 339, -1, 1 },
+    { 302, 337, -1, 2 }
+};
+
+extern const D2MazeLevelIdStrc gnAct2SewerWaypointIds[4] = { // 0x006EFD68
+    { 309, 348, -1, 3 },
+    { 303, 346, -1, 0 },
+    { 305, 347, -1, 1 },
+    { 302, 345, -1, 2 }
+};
+
+extern const D2MazeLevelIdStrc gnAct2SewerRadamentIds[4] = { // 0x006EFDA8
+    { 309, 344, -1, 3 },
+    { 303, 342, -1, 0 },
+    { 305, 343, -1, 1 },
+    { 302, 341, -1, 2 }
+};
+
+extern const D2MazeLevelIdStrc gnAct2SewerChestIds[4] = { // 0x006EFDE8
+    { 309, 352, -1, 3 },
+    { 303, 350, -1, 0 },
+    { 305, 351, -1, 1 },
+    { 302, 349, -1, 2 }
+};
+
+extern const D2MazeLevelIdStrc gnAct2TombPrevIds[4] = { // 0x006EFE28
+    { 421, 451, -1, 3 },
+    { 415, 449, -1, 0 },
+    { 417, 450, -1, 1 },
+    { 414, 448, -1, 2 }
+};
+
+extern const D2MazeLevelIdStrc gnAct2TombNextIds[4] = { // 0x006EFE68
+    { 421, 479, -1, 3 },
+    { 415, 477, -1, 0 },
+    { 417, 478, -1, 1 },
+    { 414, 476, -1, 2 }
+};
+
+extern const D2MazeLevelIdStrc gnAct2TombTreasureIds[4] = { // 0x006EFEA8
+    { 421, 475, -1, 3 },
+    { 415, 473, -1, 0 },
+    { 417, 474, -1, 1 },
+    { 414, 472, -1, 2 }
+};
+
+extern const D2MazeLevelIdStrc gnAct2TombTalRashaIds[4] = { // 0x006EFEE8
+    { 421, 467, -1, 3 },
+    { 415, 465, -1, 0 },
+    { 417, 466, -1, 1 },
+    { 414, 464, -1, 2 }
+};
+
+extern const D2MazeLevelIdStrc gnAct2TombNext2Ids[4] = { // 0x006EFF28
+    { 421, 459, -1, 3 },
+    { 415, 457, -1, 0 },
+    { 417, 458, -1, 1 },
+    { 414, 456, -1, 2 }
+};
+
+extern const D2MazeLevelIdStrc gnAct2TombChest2Ids[4] = { // 0x006EFF68
+    { 421, 455, -1, 3 },
+    { 415, 453, -1, 0 },
+    { 417, 454, -1, 1 },
+    { 414, 452, -1, 2 }
+};
+
+extern const D2MazeLevelIdStrc gnAct2TombOrificeIds[4] = { // 0x006EFFA8
+    { 421, 463, -1, 3 },
+    { 415, 461, -1, 0 },
+    { 417, 462, -1, 1 },
+    { 414, 460, -1, 2 }
+};
+
+extern const D2MazeLevelIdStrc gnAct2TombBossIds[4] = { // 0x006EFFE8
+    { 421, 471, -1, 3 },
+    { 415, 469, -1, 0 },
+    { 417, 470, -1, 1 },
+    { 414, 468, -1, 2 }
+};
+
+extern const D2MazeLevelIdStrc gnAct2LairPrevIds[4] = { // 0x006F0028
+    { 489, 500, -1, 3 },
+    { 483, 498, -1, 0 },
+    { 485, 499, -1, 1 },
+    { 482, 497, -1, 2 }
+};
+
+extern const D2MazeLevelIdStrc gnAct2LairSpecialIds[9] = { // 0x006F0068
+    { 489, 504, -1, 3 },
+    { 483, 502, -1, 0 },
+    { 485, 503, -1, 1 },
+    { 482, 501, -1, 2 },
+    { 489, 508, -1, 3 },
+    { 483, 506, -1, 0 },
+    { 485, 507, -1, 1 },
+    { 482, 505, -1, 2 },
+    { 485, 509, -1, 1 }
+};
+
+extern const D2MazeLevelIdStrc gnAct2ArcaneSummonerIds[4] = { // 0x006F00F8
+    { 517, 528, -1, 3 },
+    { 511, 526, -1, 0 },
+    { 513, 527, -1, 1 },
+    { 510, 525, -1, 2 }
+};
+
+extern const D2MazeLevelIdStrc gnAct3DungeonPrevIds[4] = { // 0x006F0138
+    { 672, 698, -1, 3 },
+    { 666, 696, -1, 0 },
+    { 668, 697, -1, 1 },
+    { 665, 695, -1, 2 }
+};
+
+extern const D2MazeLevelIdStrc gnAct3DungeonNextIds[4] = { // 0x006F0178
+    { 672, 702, -1, 3 },
+    { 666, 700, -1, 0 },
+    { 668, 701, -1, 1 },
+    { 665, 699, -1, 2 }
+};
+
+extern const D2MazeLevelIdStrc gnAct3SewerPrevIds[4] = { // 0x006F01B8
+    { 712, 742, -1, 3 },
+    { 706, 740, -1, 0 },
+    { 708, 741, -1, 1 },
+    { 705, 739, -1, 2 }
+};
+
+extern const D2MazeLevelIdStrc gnAct3SewerNextIds[4] = { // 0x006F01F8
+    { 712, 746, -1, 3 },
+    { 706, 744, -1, 0 },
+    { 708, 745, -1, 1 },
+    { 705, 743, -1, 2 }
+};
+
+extern const D2MazeLevelIdStrc gnAct3KurastPrevIds[4] = { // 0x006F0238
+    { 761, 787, -1, 3 },
+    { 755, 785, -1, 0 },
+    { 757, 786, -1, 1 },
+    { 754, 784, -1, 2 }
+};
+
+extern const D2MazeLevelIdStrc gnAct3KurastNextIds[4] = { // 0x006F0278
+    { 761, 795, -1, 3 },
+    { 755, 793, -1, 0 },
+    { 757, 794, -1, 1 },
+    { 754, 792, -1, 2 }
+};
+
+extern const D2MazeLevelIdStrc gnAct3KurastChestIds[4] = { // 0x006F02B8
+    { 761, 791, -1, 3 },
+    { 755, 789, -1, 0 },
+    { 757, 790, -1, 1 },
+    { 754, 788, -1, 2 }
+};
+
+extern const D2MazeLevelIdStrc gnAct5TemplePrevIds[3] = { // 0x006F02F8
+    { 1042, 1046, -1, 1 },
+    { 1043, 1047, -1, 0 },
+    { 1045, 1048, -1, 3 }
+};
+
+extern const D2MazeLevelIdStrc gnAct5TempleNextIds[4] = { // 0x006F0328
+    { 1042, 1049, -1, 1 },
+    { 1043, 1050, -1, 0 },
+    { 1045, 1052, -1, 3 },
+    { 1044, 1051, -1, 2 }
+};
+
+extern const D2MazeLevelIdStrc gnAct5BaalPrevIds[4] = { // 0x006F0368
+    { 1066, 1078, -1, 3 },
+    { 1060, 1080, -1, 0 },
+    { 1062, 1079, -1, 1 },
+    { 1059, 1081, -1, 2 }
+};
+
+extern const D2MazeLevelIdStrc gnAct5BaalNextIds[4] = { // 0x006F03A8
+    { 1066, 1082, -1, 3 },
+    { 1060, 1084, -1, 0 },
+    { 1062, 1083, -1, 1 },
+    { 1059, 1085, -1, 2 }
+};
+
+extern const D2MazeLevelIdStrc gnAct1BarracksNextIds[4] = { // 0x006F03E8
+    { 175, 201, -1, 3 },
+    { 169, 199, -1, 0 },
+    { 171, 200, -1, 1 },
+    { 168, 198, -1, 2 }
+};
+
+extern const D2MazeLevelIdStrc gnAct1BarracksForgeIds[4] = { // 0x006F0428
+    { 175, 205, -1, 3 },
+    { 169, 203, -1, 0 },
+    { 171, 204, -1, 1 },
+    { 168, 202, -1, 2 }
+};
+
+extern D2MazeRoomFn const gpfnMazeGetBarracksEntryRoom[3] = { // 0x006F0468
+    &DRLGMAZE_GetFreeLocationForRoomWest, &DRLGMAZE_GetFreeLocationForRoomNorth, &DRLGMAZE_GetFreeLocationForRoomEast
+};
+
+extern const D2MazeLevelIdStrc gnAct4LavaForgeIds[2] = { { 837, 853, -1, 2 }, { 838, 854, -1, 0 } }; // 0x006F0474
+
+extern const D2MazeLevelIdStrc gnAct5IcePrevIds[4] = { // 0x006F0498
+    { 1010, 1021, -1, 3 },
+    { 1004, 1019, -1, 0 },
+    { 1006, 1020, -1, 1 },
+    { 1003, 1018, -1, 2 }
+};
+
+extern const D2MazeLevelIdStrc gnAct5IceNextIds[4] = { // 0x006F04D8
+    { 1010, 1025, -1, 3 },
+    { 1004, 1023, -1, 0 },
+    { 1006, 1024, -1, 1 },
+    { 1003, 1022, -1, 2 }
+};
+
+extern const D2MazeLevelIdStrc gnAct5IceShrineIds[4] = { // 0x006F0518
+    { 1010, 1029, -1, 3 },
+    { 1004, 1027, -1, 0 },
+    { 1006, 1028, -1, 1 },
+    { 1003, 1026, -1, 2 }
+};
+
+extern const D2MazeLevelIdStrc gnAct5IceSpecialIds[4] = { // 0x006F0558
+    { 1010, 1033, -1, 3 },
+    { 1004, 1031, -1, 0 },
+    { 1006, 1032, -1, 1 },
+    { 1003, 1030, -1, 2 }
+};
+
+extern const D2MazeLevelIdStrc gnAct5IceWaypointIds[4] = { // 0x006F0598
+    { 1010, 1034, -1, 3 },
+    { 1004, 1036, -1, 0 },
+    { 1006, 1035, -1, 1 },
+    { 1003, 1037, -1, 2 }
+};

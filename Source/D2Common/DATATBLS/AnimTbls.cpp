@@ -3,6 +3,8 @@
 #include "FogApi.h"
 #include "D2CommonApi.h"
 #include "D2HellApi.h"
+#include "D2LanguageNames.h"
+// build: symbol _gaszLanguageNames 0x007497C8
 struct D2PoolSystemStrc;
 struct D2InventoryStrc;
 struct D2UnitStrc;
@@ -154,4 +156,3 @@ int __stdcall DATATBLS_GetAnimDataInfo(char* szPath, int* pOutLength, int* pOutA
     return 0;
 }
 
-#include "gen/data/Source/D2Common/DATATBLS/AnimTbls.inc"

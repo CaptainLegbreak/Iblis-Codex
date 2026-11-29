@@ -6,6 +6,8 @@
 #include "D2DrlgMaps.h"
 
 #include "D2DrlgRooms.h"
+#include "D2LanguageNames.h"
+// build: symbol _gaszLanguageNames 0x00749DA4
 
 struct D2PoolSystemStrc;
 static D2DrlgPathNodeStrc* __stdcall DRLGOUTDOORS_SearchRoad(D2DrlgPathSearchStrc* pSearch, int nMaxCost, D2DrlgLevelStrc* pLevel, D2DrlgVertexStrc* pGoal); // 0x00681630
@@ -348,4 +350,8 @@ int __fastcall DRLGOUTDOORS_BuildRoad(D2DrlgLevelStrc* pLevel, int nRoad)
     return 0;
 }
 
-#include "gen/data/Source/D2Common/Unknown_00681490.inc"
+extern const unsigned char gPathTurns[4][4] = { { 0, 1, 2, 3 }, { 0, 1, 1, 1 }, { 3, 2, 1, 2 }, { 0, 3, 2, 1 } }; // 0x006F2840
+
+extern const char gPathStepY[4] = { 0, 1, 0, -1 }; // 0x006F2850
+
+extern const char gPathStepX[4] = { 1, 0, -1, 0 }; // 0x006F2854

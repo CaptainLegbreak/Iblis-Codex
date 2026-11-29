@@ -47,6 +47,8 @@
 #include "D2SetsTxt.h"
 #include "FogApi.h"
 #include "D2CommonApi.h"
+#include "D2LanguageNames.h"
+// build: symbol _gaszLanguageNames 0x00745B18
 
 #pragma intrinsic(_ReadWriteBarrier)
 

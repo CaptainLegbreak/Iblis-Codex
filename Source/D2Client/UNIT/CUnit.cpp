@@ -36,6 +36,8 @@
 #include "D2ClientHireling.h"
 #include "D2TxtTables.h"
 #include "D2ClientUnitSpawn.h"
+#include "D2LanguageNames.h"
+// build: symbol _gaszLanguageNames 0x00711EF4
 
 struct D2PoolSystemStrc;
 extern "C" const char gszEmptyAssertText;                                                                   // 0x006CC837

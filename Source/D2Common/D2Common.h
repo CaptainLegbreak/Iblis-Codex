@@ -109,7 +109,7 @@ extern D2TxtLinkStrc* gpUniqueItemsLinker; // 0x0096C850
 extern const int gnIdaStarNeighborSequences[8][8]; // 0x006F17D8
 extern const int gnIdaStarNeighborRandOffsets[32]; // 0x006F18D8
 extern const int gaCollisionPatternsFromSize[4]; // 0x006EB3DC
-extern const int gaPathDeltaTable[]; // 0x006F1E28
+extern const int gaPathHeuristicTable[]; // 0x006F1698
 extern const int gnCellOffsetsToDirections[9]; // 0x006F1E18
 extern const int gnMazeTombBaalPrevPresets[4][2]; // 0x006EF888
 extern const int gnNextDirection1[16]; // 0x006F1EC0

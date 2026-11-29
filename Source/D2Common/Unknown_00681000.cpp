@@ -5,6 +5,8 @@
 #include "D2Structs.h"
 #include "D2Path.h"
 #include "D2DrlgRooms.h"
+#include "D2LanguageNames.h"
+// build: symbol _gaszLanguageNames 0x00749D68
 
 struct D2PoolSystemStrc;
 struct D2DrlgVertexStrc;

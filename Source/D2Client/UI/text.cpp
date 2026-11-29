@@ -37,6 +37,8 @@
 #include "D2SoundApi.h"
 #include "StormApi2.h"
 #include "D2WinApi2.h"
+#include "D2LanguageNames.h"
+// build: symbol _gaszLanguageNames 0x007225C0
 
 #define OFFSET(T,F) ((unsigned int)&(((T*)0)->F))
 
