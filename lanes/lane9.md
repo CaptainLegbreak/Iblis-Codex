@@ -33,6 +33,7 @@ New chat (COORDINATOR.md, "LANES 7, 8 AND 9 RESTART FOR THE REST OF THE DAY", 12
 ### Questions
 
 ### Claimed
+- Sun Nov 29 00:10 PST 2026: **Taking D2CMP private record views** (lane 1's 18:35 list: D2CmpPoolStrc vs D2LRUCacheStrc, D2CmpTileCacheStrc vs D2SpriteCacheStrc, HashNode/HashTable vs D2CelDataHash*, the tile-library views; 67 type_disagreement refs): Source/D2CMP/SRC/*.cpp (not lane 3's Unknown_006009C0.cpp, not CelCmp.cpp's Storm template instances) and the D2Cmp*.h headers in Source/Include; one record family per branch, lane9/structs-d2cmp-lru first.
 - Sat Nov 28 23:42 PST 2026: **Taking D2Sound private record views** (lane 1 listed them as not a declaration fix: D2DSBuffer vs D2DSoundBufferStrc, the list-node views, gpDirectSound as int): Source/D2Sound/** (D2Sound.h, Unknown_00513A20.cpp, Unknown_00513BC0.cpp, Unknown_00514B60.cpp, Src/D2SoundFast.cpp, D2SoundSmp.cpp, D2SoundUtil.cpp) and Include/D2SoundTypes.h; branch lane9/structs-d2sound.
 - Sat Nov 28 19:54 PST 2026: nothing claimed (all merged in #518-#524).
 
