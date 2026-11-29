@@ -138791,7 +138791,7 @@
    "file": "Source/D2Direct3D/Src/d3dCore.cpp",
    "form": "declared_owner",
    "fwd": null,
-   "head": "extern D2PixelFormat006B1B60Strc gtWantedFormat_0074C024 = ",
+   "head": "extern D2DDPixelFormatStrc gtWantedFormat_0074C024 = ",
    "model": {
     "k": "struct",
     "members": [

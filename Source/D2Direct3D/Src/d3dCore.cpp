@@ -111,19 +111,7 @@ public:
 // variant type ATL maps (each VARTYPE is stored in a 4-byte slot). They are template statics, so they are defined in the
 // data include under their addresses.
 
-struct D2PixelFormat006B1B60Strc
-{
-    unsigned long dwSize;
-    unsigned long dwFlags;
-    unsigned long dwFourCC;
-    unsigned long dwRGBBitCount;
-    unsigned long dwRBitMask;
-    unsigned long dwGBitMask;
-    unsigned long dwBBitMask;
-    unsigned long dwRGBAlphaBitMask;
-};
-
-extern D2PixelFormat006B1B60Strc gtWantedFormat; // 0x0074C024
+extern D2DDPixelFormatStrc gtWantedFormat; // 0x0074C024
 extern unsigned int gdwBitMasks[]; // 0x006CE268
 
 #define DD_CHECK(expr,message) { error=(expr); if(error) { D3DCORE_LogDDrawError(message,error); goto Fail; } }
@@ -413,7 +401,7 @@ struct D2DDSurfaceDesc006B58A0Strc
     unsigned int dwHeight;
     unsigned int dwWidth;
     unsigned int aUnk0x10[14];
-    D2PixelFormat006B1B60Strc tPixelFormat;
+    D2DDPixelFormatStrc tPixelFormat;
     unsigned int dwCaps;
     unsigned int aCaps2[3];
     unsigned int dwTextureStage;
@@ -722,8 +710,6 @@ struct D2GammaRampStrc;
 
 struct D2GammaControlVTableStrc;
 
-struct D2DDPixelFormat006B3730Strc;
-
 struct D2DDSurfaceDesc006B3730Strc;
 
 struct D2ComObjectVtbl006B3730Strc;
@@ -758,11 +744,6 @@ extern int gnRenderHeight; // 0x007C913C
 
 extern D2DDSurfaceStrc* gpSurface_00970E6C; // 0x00970E6C
 
-struct D2DDPixelFormat006B3730Strc
-{
-    unsigned int aData[8];
-};
-
 struct D2DDSurfaceDesc006B3730Strc
 {
     unsigned int dwSize;
@@ -770,7 +751,7 @@ struct D2DDSurfaceDesc006B3730Strc
     unsigned int dwHeight;
     unsigned int dwWidth;
     unsigned int aUnk0x10[14];
-    D2DDPixelFormat006B3730Strc tPixelFormat;
+    D2DDPixelFormatStrc tPixelFormat;
     unsigned int dwCaps;
     unsigned int aCaps2[3];
     unsigned int dwTextureStage;
@@ -794,7 +775,7 @@ struct D2ComObject006B3730Strc
 
 extern D2ComObject006B3730Strc* gpDDraw4_00970E60; // 0x00970E60
 
-extern D2DDPixelFormat006B3730Strc gtWantedDDFormat_0074C024; // 0x0074C024
+extern D2DDPixelFormatStrc gtWantedDDFormat_0074C024; // 0x0074C024
 
 extern const unsigned char gabIidTexture[16]; // 0x006FF478
 
@@ -910,7 +891,7 @@ int __fastcall D3DCORE_LoadVideoConfiguration(void* window); // 0x006B4E80
 typedef unsigned int DWORD;
 struct DDCAPS { DWORD size,caps,caps2; DWORD rest0C[12]; DWORD videoTotal,videoFree; DWORD rest44[78]; };
 struct DDSCAPS2 { DWORD caps,caps2,caps3,caps4; };
-struct DDSURFACEDESC2 { DWORD size,flags,height,width,pitch,backCount,mipCount,alphaDepth,reserved; void* surface; DWORD colorKeys[8]; DWORD pixelFormat[8]; DDSCAPS2 caps; DWORD textureStage; };
+struct DDSURFACEDESC2 { DWORD size,flags,height,width,pitch,backCount,mipCount,alphaDepth,reserved; void* surface; DWORD colorKeys[8]; D2DDPixelFormatStrc pixelFormat; DDSCAPS2 caps; DWORD textureStage; };
 struct D3DDEVICEDESC { DWORD size,flags,colorModel,devCaps; DWORD rest10[29]; DWORD textureCaps,textureFilterCaps; DWORD rest8C[28]; };
 struct DDDEVICEIDENTIFIER { char driver[512]; char description[512]; unsigned __int64 driverVersion; DWORD vendor,device,subsys,revision; D2GuidStrc identifier; };
 struct D2DisplayMode006B42F0Strc { int flags,bpp,width,height,refresh; };
@@ -1118,7 +1099,7 @@ inline long ATL::CRegKey::SetStringValue(const char* pszValueName, const char* p
 }
 
 // 0x006B1B60
-int __stdcall D3D_EnumTextureFormatCallback(D2PixelFormat006B1B60Strc* pFormat, unsigned long* pFlags)
+int __stdcall D3D_EnumTextureFormatCallback(D2DDPixelFormatStrc* pFormat, unsigned long* pFlags)
 {
     if (!pFlags)
     {
@@ -3344,7 +3325,7 @@ extern "C" unsigned char gData_0074C018[8] = { 0x58, 0x02, 0x00, 0x00, 0x00, 0x0
 
 int gnGammaScale = 100; // 0x0074C020
 
-D2PixelFormat006B1B60Strc gtWantedFormat = { 32, 0x41, 0, 0x10, 0x7C00, 0x3E0, 0x1F, 0x8000 }; // 0x0074C024
+D2DDPixelFormatStrc gtWantedFormat = { 32, 0x41, 0, 0x10, 0x7C00, 0x3E0, 0x1F, 0x8000 }; // 0x0074C024
 
 char gszEnumerationClass[20] = "Enumeration Class"; // 0x0074C044
 
