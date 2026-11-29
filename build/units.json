@@ -21447,6 +21447,10 @@
      "name": "?TEXT_CalcTextOffset@@YIII@Z"
     },
     {
+     "va": "0x0049D5A0",
+     "length": 825
+    },
+    {
      "va": "0x0049D8E0",
      "length": 185,
      "name": "TEXT_DrawTextList"
@@ -23047,16 +23051,6 @@
     {
      "va": "0x0049C9C0",
      "length": 1276
-    }
-   ]
-  },
-  {
-   "file": "Source/D2Client/UI/text_0049D5A0.cpp",
-   "rank": 1,
-   "functions": [
-    {
-     "va": "0x0049D5A0",
-     "length": 825
     }
    ]
   },
@@ -44688,6 +44682,10 @@
      "length": 381
     },
     {
+     "va": "0x005645E0",
+     "length": 651
+    },
+    {
      "va": "0x00564870",
      "length": 17,
      "name": "?TASK_TASK_InitializeClock@@YGXXZ"
@@ -44759,29 +44757,6 @@
     "/Ob1",
     "/Gd",
     "/EHsc"
-   ]
-  },
-  {
-   "rank": 0,
-   "file": "Source/D2Game/GAME/Task_005645E0.cpp",
-   "functions": [
-    {
-     "va": "0x005645E0",
-     "length": 651
-    }
-   ],
-   "flags": [
-    "/nologo",
-    "/c",
-    "/TP",
-    "/Zl",
-    "/Z7",
-    "/Gy",
-    "/MT",
-    "/O2",
-    "/Oy-",
-    "/Ob2",
-    "/Gd"
    ]
   },
   {
@@ -68726,6 +68701,10 @@
      "name": "?COMPOSIT_GetWeaponClassIdFromCode@@YGHH@Z"
     },
     {
+     "va": "0x0064F060",
+     "length": 792
+    },
+    {
      "va": "0x0064F380",
      "length": 146,
      "name": "COMPOSIT_GetWeaponClassId"
@@ -69044,16 +69023,6 @@
      "va": "0x0064EFA0",
      "length": 53,
      "name": "?COLLISION_SetUnitCollisionMask@@YIXPAUD2ActiveRoomStrc@@HH0HHHG@Z"
-    }
-   ]
-  },
-  {
-   "file": "Source/D2Common/COMPOSIT/Composit_0064F060.cpp",
-   "rank": 1,
-   "functions": [
-    {
-     "va": "0x0064F060",
-     "length": 792
     }
    ]
   },

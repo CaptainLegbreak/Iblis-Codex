@@ -1710,9 +1710,9 @@ void __cdecl NPCMENU_ResetSlots()
 }
 
 // 0x004B32D0
-int __cdecl MONSTER_GetQuestFlags()
+D2BitBufferStrc* __cdecl MONSTER_GetQuestFlags()
 {
-    return (int)gtNpcMenu.pPlayerQuestFlags;
+    return gtNpcMenu.pPlayerQuestFlags;
 }
 
 // 0x004B32E0

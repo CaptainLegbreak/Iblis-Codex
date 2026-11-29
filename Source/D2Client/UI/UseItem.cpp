@@ -39,7 +39,7 @@ struct D2HotspotStrc
 
 #pragma pack(pop)
 
-void* __fastcall GAME_LoadUiCelFile(const char* szFile); // 0x004520C0
+D2CelFileStrc* __fastcall GAME_LoadUiCelFile(const char* szFile); // 0x004520C0
 
 void __fastcall ARCHIVE_FreeClientCellFile(void* pCel); // 0x00478A00
 
