@@ -139,7 +139,7 @@ int __fastcall ACCOUNTLIST_Draw(D2WinControlStrc* pControl)
     int nCounter = 0;
     const int nBaseX = pAccountList->controlHeader.nImageX;
     D2WinAccountListDataStrc* pData = pAccountList->pDataList;
-    const int nBaseY = pAccountList->controlHeader.nImageY - pAccountList->controlHeader.nHeight + D2Win_10125();
+    const int nBaseY = pAccountList->controlHeader.nImageY - pAccountList->controlHeader.nHeight + FONT_GetFontHeight();
 
     for (; pData; pData = pData->pNext)
     {

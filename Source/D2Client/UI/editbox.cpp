@@ -455,7 +455,7 @@ int EditBoxImplementation::OnKeyDown(SMSGHANDLER_PARAMS* pMsg)
     }
     else
     {
-        bAccepted = D2Win_10128(nChar);
+        bAccepted = FONT_IsCharValid(nChar);
         if (nChar == '\r' || nChar == 0x1B)
         {
             ((EDITBOX_CALLBACK)unk0x42)();

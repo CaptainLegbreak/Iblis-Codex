@@ -2227,11 +2227,11 @@ void __cdecl UI_DrawHoverText()
     {
         return;
     }
-    int nY = D2Win_10125() + 0x27;
+    int nY = FONT_GetFontHeight() + 0x27;
     UI_DrawHoverCenteredText(gwszHoverLine, 6, nY, gnHoverTextColor);
     if (gwszHoverLine[0].wChar || gwszHoverName[0].wChar)
     {
-        nY += D2Win_10125();
+        nY += FONT_GetFontHeight();
     }
     UI_DrawHoverCenteredText(gwszHoverText, 6, nY, gnHoverTextState);
 }
@@ -2444,7 +2444,7 @@ void __cdecl UI_DrawHoverName()
     {
         nColor = 3;
     }
-    const int nY = D2Win_10125() + 0x27;
+    const int nY = FONT_GetFontHeight() + 0x27;
     UI_DrawHoverCenteredText(gwszHoverName, 6, nY, nColor);
 }
 
@@ -3224,7 +3224,7 @@ void __cdecl UI_ShutdownUI()
         SPELLSEL_FreeSkillIcons();
         sub_004AA980_FreePanelCel();
     }
-    D2Win_10116();
+    FONT_UnloadFonts();
     TEXT_FreeTextResources();
     MINIPANEL_SaveMiniPanel();
     HIREABLES_FreeHelpCels();
@@ -3443,7 +3443,7 @@ done:
         USEITEM_DrawPanelUnit();
     WARDENCLIENT_DrawHostileIcon();
     TEXT_UpdateTexts(pView);
-    D2Win_10124();
+    FONT_DrawQueuedFramedText();
     UI_DrawHoverText();
     GAME_DrawPopUpText();
     UI_DrawHoverName();

@@ -340,7 +340,7 @@ void __cdecl USEITEM_DrawUseItemPanel()
      }
      const Unicode* text=D2LANG_GetStringFromTblIndex(textIndex);
      int width=D2Win_10121_GetTextWidth(text);
-     AUTOMAP_DrawFramedBox(spot->tooltipX-(width/2)+10,spot->tooltipY-D2Win_10125()-42,width+12,D2Win_10125()+6,0,2);
+     AUTOMAP_DrawFramedBox(spot->tooltipX-(width/2)+10,spot->tooltipY-FONT_GetFontHeight()-42,width+12,FONT_GetFontHeight()+6,0,2);
      D2Win_10117_DrawText(text,spot->tooltipX-(width/2)+16,spot->tooltipY-38,0,0);
     }
    }

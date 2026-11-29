@@ -3515,7 +3515,7 @@ fail:
     return nResult;
 }
 
-int __stdcall D2Win_10125();                                                                                // 0x00501A40
+int __stdcall FONT_GetFontHeight();                                                                                // 0x00501A40
 
 int __fastcall D2Win_10127_SetFont(int nArg);                                                                      // 0x00502EF0
 
@@ -3540,7 +3540,7 @@ void __cdecl MAINMENUS_CreateScreen()
     sub_004FC9B0_SetText(pControl, D2LANG_GetStringFromTblIndex(0x146B), 0, 0, 0);
     D2WinControlStrc* pList = MAINMENUS_CreateFromTemplate(0x60);
     int nOld = D2Win_10127_SetFont(5);
-    int nValue = D2Win_10125();
+    int nValue = FONT_GetFontHeight();
     D2Win_10127_SetFont(nOld);
     sub_004FC9B0_SetText(pList, D2LANG_GetStringFromTblIndex(0x146C), 0, 0, 0);
     sub_004FB740(pList, nValue / -10, 0);
