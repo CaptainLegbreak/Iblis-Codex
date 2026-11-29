@@ -33,10 +33,10 @@ struct D2StormArrayAStrc
             {
                 unsigned int nChunk = m_chunk;
                 if (!nChunk)
-                    nChunk = sub_004210A0_CalcChunkSize(nCount);
+                    nChunk = CalcChunkSize(nCount);
                 nCount = RoundUp(nCount, nChunk);
             }
-            sub_004216E0_ReallocData(nCount);
+            ReallocData(nCount);
         }
     }
     void SetCount(unsigned int nCount)
@@ -54,8 +54,8 @@ struct D2StormArrayAStrc
             SMemZero(&m_data[m_count.n], (nIndex - m_count.n + 1) * sizeof(unsigned int));
         m_count.n = nIndex + 1;
     }
-    unsigned int sub_004210A0_CalcChunkSize(unsigned int nCount);                                           // 0x004210A0
-    void sub_004216E0_ReallocData(unsigned int nAlloc);                                                     // 0x004216E0
+    unsigned int CalcChunkSize(unsigned int nCount);                                           // 0x004210A0
+    void ReallocData(unsigned int nAlloc);                                                     // 0x004216E0
 };
 
 struct BigBuffer

@@ -30,9 +30,9 @@ struct D2StormArrayAStrc
             nValue += nAlign - nRemainder;
         return nValue;
     }
-    unsigned int sub_004210A0_CalcChunkSize(unsigned int nCount);                                            // 0x004210A0
-    void sub_004215C0_Set(unsigned int nCount, const unsigned int* pData);                                   // 0x004215C0
-    void sub_004216E0_ReallocData(unsigned int nAlloc);                                                      // 0x004216E0
+    unsigned int CalcChunkSize(unsigned int nCount);                                            // 0x004210A0
+    void Set(unsigned int nCount, const unsigned int* pData);                                   // 0x004215C0
+    void ReallocData(unsigned int nAlloc);                                                      // 0x004216E0
 };
 
 struct BigBuffer
@@ -57,8 +57,8 @@ struct BigBuffer
         {
             unsigned int nChunk = m_array.m_chunk;
             if (!nChunk)
-                nChunk = m_array.sub_004210A0_CalcChunkSize(nCount);
-            m_array.sub_004216E0_ReallocData(D2StormArrayAStrc::RoundUp(nCount, nChunk));
+                nChunk = m_array.CalcChunkSize(nCount);
+            m_array.ReallocData(D2StormArrayAStrc::RoundUp(nCount, nChunk));
         }
         m_array.m_count.n = nCount;
     }
@@ -82,7 +82,7 @@ struct BigBuffer
         if (nNewCount > m_array.m_alloc)
         {
             const unsigned int nChunk = m_array.m_chunk ? m_array.m_chunk : ChunkSizeInline(nNewCount);
-            m_array.sub_004216E0_ReallocData(D2StormArrayAStrc::RoundUp(nNewCount, nChunk));
+            m_array.ReallocData(D2StormArrayAStrc::RoundUp(nNewCount, nChunk));
         }
         SMemZero(&m_array.m_data[m_array.m_count.n], (nPosition - m_array.m_count.n + 1) * sizeof(unsigned int));
         m_array.m_count.n = nPosition + 1;
@@ -145,7 +145,7 @@ void __stdcall Square(BigBuffer* pResult, BigBuffer* pA, BigStack* pStack)
 
     if (pResult != pWork)
     {
-        pResult->m_array.sub_004215C0_Set(pWork->m_array.m_count.n, pWork->m_array.m_data);
+        pResult->m_array.Set(pWork->m_array.m_count.n, pWork->m_array.m_data);
         pResult->m_array.m_chunk = pWork->m_array.m_chunk;
         pResult->m_start = pWork->m_start;
         SASSERT(1 <= pStack->nUsed);
