@@ -473,17 +473,22 @@ D2UnitStrc* __fastcall MISSILES_CreateMissileFromParams(D2GameStrc* pGame, D2Mis
     return pMissile;
 }
 
-__forceinline D2MissilesTxt* GetMissilesTxtRecord(int nId)
+inline D2MissilesTxt* GetMissilesTxtRecord(int nId)
 {
     if (nId >= 0 && nId < sgptDataTables->nMissilesTxtRecordCount)
         return &sgptDataTables->pMissilesTxt[nId];
     return 0;
 }
 
+static inline int UNITS_IsMissileUnit(D2UnitStrc* pUnit)
+{
+    return pUnit && pUnit->dwUnitType == UNIT_MISSILE;
+}
+
 // 0x0059FEE0
 void __fastcall MISSILES_SyncToClient(D2ClientStrc* pClient, D2GameStrc* pGame, D2UnitStrc* pMissile, int bSendPath)
 {
-    if (!pMissile || pMissile->dwUnitType != UNIT_MISSILE)
+    if (!UNITS_IsMissileUnit(pMissile))
         return;
     D2UnitStrc* pOwner = SUNIT_GetOwner(pGame, pMissile);
     if (!pOwner)

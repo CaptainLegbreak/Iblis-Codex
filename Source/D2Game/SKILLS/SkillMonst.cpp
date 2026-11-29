@@ -302,7 +302,7 @@ struct D2PlayerDataStrc;
 
 
 
-__forceinline int UNITS_GetUnitXPositionInline(D2UnitStrc* pUnit)
+inline int UNITS_GetUnitXPositionInline(D2UnitStrc* pUnit)
 {
     switch (pUnit->dwUnitType)
     {
@@ -315,7 +315,7 @@ __forceinline int UNITS_GetUnitXPositionInline(D2UnitStrc* pUnit)
     return pUnit->pDynamicPath ? PATH_GetXPosition(pUnit->pDynamicPath) : 0;
 }
 
-__forceinline int UNITS_GetUnitYPositionInline(D2UnitStrc* pUnit)
+inline int UNITS_GetUnitYPositionInline(D2UnitStrc* pUnit)
 {
     switch (pUnit->dwUnitType)
     {
@@ -1563,6 +1563,11 @@ int __fastcall SKILLS_SrvDo096_ZakarumHeal_Bestow(D2GameStrc* pGame, D2UnitStrc*
     return 1;
 }
 
+static inline int UNITS_IsMonsterUnit(D2UnitStrc* pUnit)
+{
+    return pUnit && pUnit->dwUnitType == UNIT_MONSTER;
+}
+
 // 0x005CC960
 int __fastcall SKILLS_ResurrectUnit(D2GameStrc* pGame, D2UnitStrc* pUnit)
 {
@@ -1580,7 +1585,7 @@ int __fastcall SKILLS_ResurrectUnit(D2GameStrc* pGame, D2UnitStrc* pUnit)
         pUnit->dwFlags |= 0xE;
     }
 
-    if (pUnit && pUnit->dwUnitType == UNIT_MONSTER)
+    if (UNITS_IsMonsterUnit(pUnit))
     {
         pUnit->dwFlags |= UNITFLAG_NOXP | UNITFLAG_NOTC;
         MONSTER_UpdateAiCallbackEvent(pGame, pUnit);

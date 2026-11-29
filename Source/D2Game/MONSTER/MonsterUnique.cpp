@@ -1302,7 +1302,7 @@ struct D2CurseStrc;
 
 
 
-static __forceinline int sub_A17E0_GetUModConstant(int nUMod)
+static inline int sub_A17E0_GetUModConstant(int nUMod)
 {
     if (nUMod >= sgptDataTables->nMonUModTxtRecordCount)
     {
@@ -1317,10 +1317,15 @@ static __forceinline int sub_A17E0_GetUModConstant(int nUMod)
     return pMonUModTxtRecord->dwConstants;
 }
 
+static inline int UNITS_IsMonsterUnit(D2UnitStrc* pUnit)
+{
+    return pUnit && pUnit->dwUnitType == UNIT_MONSTER;
+}
+
 // 0x005A17E0
 void __fastcall MONSTERUNIQUE_UMod5_Strong(D2UnitStrc* pUnit, int nUMod, int bUnique)
 {
-    if (!pUnit || pUnit->dwUnitType != UNIT_MONSTER)
+    if (!UNITS_IsMonsterUnit(pUnit))
     {
         return;
     }
