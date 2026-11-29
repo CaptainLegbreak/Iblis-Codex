@@ -292,7 +292,7 @@ static void __stdcall COLLISION_ApplyAdjacentRoomTileCollision(D2RoomCollisionGr
     {
         int nX = pTiles[i].nPosX + pAdjacentCollisionGrid->pRoomCoords.nTileXPos;
         int nY = pTiles[i].nPosY + pAdjacentCollisionGrid->pRoomCoords.nTileYPos;
-        DUNGEON_GameTileToSubtileCoords(&nX, &nY);
+        SKILLS_GameTileToSubtileCoords(&nX, &nY);
         if (DUNGEON_AreSubtileCoordinatesInsideRoom(&pCollisionGrid->pRoomCoords, nX, nY))
         {
             const int nRelX = nX - pCollisionGrid->pRoomCoords.nSubtileX;
@@ -325,7 +325,7 @@ void __fastcall COLLISION_ReplaceTileCollision(D2ActiveRoomStrc* pRoom, D2DrlgTi
         return;
     int nX = pTileData->nPosX + pCollisionGrid->pRoomCoords.nTileXPos;
     int nY = pTileData->nPosY + pCollisionGrid->pRoomCoords.nTileYPos;
-    DUNGEON_GameTileToSubtileCoords(&nX, &nY);
+    SKILLS_GameTileToSubtileCoords(&nX, &nY);
     pRoom = COLLISION_GetRoomBySubTileCoordinates(pRoom, nX, nY);
     if (!pRoom)
         return;

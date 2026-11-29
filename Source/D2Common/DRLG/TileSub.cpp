@@ -415,9 +415,9 @@ static void __stdcall DRLGTILESUB_AddPresetUnits(int nX, int nY, D2DrlgSubstGrou
     int nSizeX = pSubstGroup->tBox.nWidth;
     int nSizeY = pSubstGroup->tBox.nHeight;
 
-    DUNGEON_GameTileToSubtileCoords(&nSubX, &nSubY);
-    DUNGEON_GameTileToSubtileCoords(&nMinX, &nMinY);
-    DUNGEON_GameTileToSubtileCoords(&nSizeX, &nSizeY);
+    SKILLS_GameTileToSubtileCoords(&nSubX, &nSubY);
+    SKILLS_GameTileToSubtileCoords(&nMinX, &nMinY);
+    SKILLS_GameTileToSubtileCoords(&nSizeX, &nSizeY);
 
     for (D2PresetUnitStrc* pPresetUnit = pLvlSubTxtRecord->pDrlgFile->pPresetUnit; pPresetUnit; pPresetUnit = pPresetUnit->pNext)
     {

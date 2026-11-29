@@ -150,7 +150,7 @@ int __stdcall UNITS_GetUnitSizeY(D2UnitStrc* pUnit); // 0x006205A0
 D2ActiveRoomStrc* __fastcall D2GAME_GetFreeSpaceEx(D2ActiveRoomStrc* pRoom, D2CoordStrc* pCoords, D2CoordStrc* pReturnCoords, int nUnitSize, unsigned char bAllowNeighborRooms); // 0x00555DA0
 
 
-int __fastcall sub_00581F60_HandleState(D2ObjOperateFnStrc* pOp, int nOperate); // 0x00581F60
+int __fastcall OBJECTS_OperateFunction47_Stair(D2ObjOperateFnStrc* pOp, int nOperate); // 0x00581F60
 
 int __stdcall MONSTERS_IsDead(D2UnitStrc* pMonster); // 0x0063EA40
 
@@ -183,7 +183,7 @@ extern "C" char* __cdecl _strrev(char* szString); // 0x00687860
 extern D2DataTablesStrc* sgptDataTables; // 0x00744304
 
 
-unsigned char __stdcall ITEMS_GetInvPage(D2UnitStrc* pItem); // 0x00628250
+unsigned char __stdcall ITEMS_GetInventoryPage(D2UnitStrc* pItem); // 0x00628250
 
 // D2Game passes the cell as a byte (no zero-extension at the call), so not D2Common's int-taking declaration.
 void __stdcall ITEMS_SetItemCell(D2UnitStrc* pItem, unsigned char nCell); // 0x00628320
@@ -1664,7 +1664,7 @@ static int __stdcall OBJMODE_DropShrineGem(D2UnitStrc* pItem, int nItemId, D2Gam
         {
             int nFlags = 0;
             ITEMS_SetOrRemoveFlag(&nFlags, 0x20, 1);
-            ITEMS_SetItemCell(pItem, ITEMS_GetInvPage(pItem));
+            ITEMS_SetItemCell(pItem, ITEMS_GetInventoryPage(pItem));
             D2GAME_UpdateClientItem(UnitGetClient(pPlayer, ".\\OBJECTS\\ObjMode.cpp", 0x80F), pPlayer, pItem, (unsigned int)nFlags);
             D2GAME_RemoveItem(pGame, pPlayer, pItem, 0);
         }
@@ -1795,7 +1795,7 @@ int __fastcall OBJECTS_OperateFunction50_Stair(D2ObjOperateFnStrc* pOp, int nOpe
     {
         unsigned int nMode = pOp->hObject->dwAnimMode;
         if ((short)nMode && (short)nMode == 2)
-            return sub_00581F60_HandleState(pOp, nOperate);
+            return OBJECTS_OperateFunction47_Stair(pOp, nOperate);
     }
     return 0;
 }

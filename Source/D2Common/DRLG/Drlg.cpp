@@ -831,8 +831,8 @@ void __fastcall DRLG_CreateRoomForRoomEx(D2DrlgStrc* pDrlg, D2DrlgRoomStrc* pDrl
     tDrlgCoords.nSubtileWidth = pDrlgRoom->pDrlgCoord.nWidth;
     tDrlgCoords.nSubtileHeight = pDrlgRoom->pDrlgCoord.nHeight;
 
-    DUNGEON_GameTileToSubtileCoords(&tDrlgCoords.nSubtileX, &tDrlgCoords.nSubtileY);
-    DUNGEON_GameTileToSubtileCoords(&tDrlgCoords.nSubtileWidth, &tDrlgCoords.nSubtileHeight);
+    SKILLS_GameTileToSubtileCoords(&tDrlgCoords.nSubtileX, &tDrlgCoords.nSubtileY);
+    SKILLS_GameTileToSubtileCoords(&tDrlgCoords.nSubtileWidth, &tDrlgCoords.nSubtileHeight);
 
     D2DrlgRoomTilesStrc* pTiles = &pDrlgRoom->ptDrlgTiles->pTiles;
     if (pTiles->nWalls || pTiles->nFloors)
