@@ -8,20 +8,17 @@ first; the extra definitions of duplicated globals removed. Branches lane12/<top
 it is on main; from #473, based on main.
 
 ## Ready
-- Sat Nov 28 18:06 PST 2026: **lane12/round-522** (3cefef1f5, on main #522 ee449d564; **replaces decls-13, bulkrename-d2client,
-  bulkrename-d2client-2, bulkrename-d2game and void-calls**, as #522's note asked: everything of lane 12's, rebased, in
-  one branch, commit by commit as before): (1) one object per global and one definition per function (statics, copies
-  other objects export; 295 -> 247 functions and 81 -> 31 globals defined more than once), (2) type_disagreement
-  outside D2Game by unit, (3) tools/bulkrename.py and its runs (D2Win, D2Client, D2Game, D2BNClient), (4) the void
-  callees in D2WinMain.cpp (the 15:05 ruling). Where main had changed a file under a commit, main's version is kept
-  (Object.cpp, Drlg.cpp, d3dCore.cpp, glCore.cpp, PlrSave.cpp, editbox.cpp, D2WinTextBox.cpp); panel.cpp's new call
-  from main takes TEXTURE_CelDraw too. Full build equal, VERIFIED tree c71746e0df9693ac299924436e0b39b3c418aa02.
-  linkdebt vs #522: 12,960 -> 12,546 (different_identifier 4,935 -> 4,735, type_disagreement 3,149 -> 3,064,
-  duplicate_data 379 -> 263, local_copy 604 -> 598, renamed_definition 67 -> 61; D2Client -275, D2Win -40, D2Common
-  -30, D2BNClient -18, D2Game -16, D2Lang -16, D2Launch -9, D2Glide -3, D2Direct3D/D2DDraw/D2Gdi -2, D2Multi -1; no
-  module rises). auditguard vs #522: no count rose (pointer casts 4,476 -> 4,467). Merges clean with main ee449d564.
+- Sat Nov 28 19:00 PST 2026: **lane12/round-523** (8443832a2, on main #523 3271aecc1; **replaces round-522**, and with it decls-13,
+  bulkrename-d2client, -2 and -d2game; void-calls is in #523): every lane 12 commit since #516, replayed on #523. Where
+  lane 2's /Ob1 commit had marked helper copies inline, main's version is kept (D2Client Game.cpp, SCmd.cpp,
+  text_0049D5A0.cpp, Monster.cpp; D2Game AiBaal.cpp, SCmd.cpp), as are the other files main changed under a commit;
+  plus bulkrename D2Glide and D2Common. Full build equal, VERIFIED tree d2da80f501fdb66dc9d25869fac55a99e5fef038.
+  linkdebt vs #523: 12,916 -> 12,504 (different_identifier 4,906 -> 4,698, type_disagreement 3,137 -> 3,057,
+  duplicate_data 379 -> 263, renamed_definition 67 -> 61, local_copy 602 -> 601; D2Client -268, D2Win -33, D2Common
+  -31, D2BNClient -18, D2Game -16, D2Lang -16, D2Glide -14, D2Launch -9, D2Direct3D/D2DDraw/D2Gdi -2, D2Multi -1; no
+  module rises). auditguard vs #523: no count rose. Merges clean with main 3271aecc1. D2Client's bulkrename reruns
+  on this next, as #523's note asks.
 ## Claimed
-- Sat Nov 28 18:27 PST 2026 status: #523 took void-calls and held bulkrename-d2client-2; round-522 (which replaced all of them, posted 18:10) now conflicts with #523's /Ob1 change in six files, so **lane12/round-523** is building: round-522's commits on #523 (void-calls dropped, it's in), main's version kept where lane 2's /Ob1 commit marked the helper copies inline (D2Client Game.cpp, SCmd.cpp, text_0049D5A0.cpp, Monster.cpp; D2Game AiBaal.cpp, SCmd.cpp), plus bulkrename D2Glide/D2Common. D2Client's bulkrename reruns on it after.
 - Sat Nov 28 13:33 PST 2026 status, **bulkrename**: the tool works (D2Win pilot built, 2 pairs: most of D2Win's 300 refs are placeholder data names, gData_<VA> plan entries, which stay lane 11's). D2Client running now (80 pairs, about 1,480 refs nominal; dry runs: D2Game 45 pairs / 193 refs, D2Common 21 / 50, D2Launch 26 / 89, D2Multi 6 / 24). What holds the rest: (1) **claims**: a name declared in a header goes with every file that uses it, and one claimed file holds the pair; read from each lane's first Claimed section, lane 13's and lane 11's running-log sections name a great many files (lane 11 has all of Source/D2Client/UI/). **Lanes 11 and 13: could each of you keep one current "Claimed files:" line** (paths or globs, nothing else) so the tool can read it? (2) names only in build/data_plan.json's externs; (3) a rename whose types differ in use (an int read of a tagPOINT, a Unicode::strcpy called with unsigned short*): the compiler stops it and it's listed.
 - Sat Nov 28 3:22 PST 2026: status. Ready: abi-1, abi-2. Waiting on two answers (Questions): the void ruling vs the cast audit, and
   whether the register-shim group goes to the Fable chat. Next without an answer: item 7's 157 declarations with
