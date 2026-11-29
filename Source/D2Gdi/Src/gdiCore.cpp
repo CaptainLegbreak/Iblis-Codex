@@ -124,7 +124,7 @@ struct D2CelStrc;
 
 int __stdcall CelGetWidth(D2CelStrc* pCel); // 0x006018C0
 
-int __stdcall CelGetHeight(D2CelStrc* pCel); // 0x006018F0
+unsigned int __stdcall CelGetHeight(D2CelStrc* pCel); // 0x006018F0
 
 int __stdcall CelGetOffsetX(D2CelStrc* pCel);                                                               // 0x00601920
 
@@ -143,7 +143,7 @@ extern const char gszAssertExpr_006CC837[]; // 0x006CC837
 struct D2CelStrc;
 extern int gnWideWidth_0098A16C; // 0x0098A16C
 int __stdcall CelGetWidth(D2CelStrc* pCel); // 0x006018C0
-int __stdcall CelGetHeight(D2CelStrc* pCel); // 0x006018F0
+unsigned int __stdcall CelGetHeight(D2CelStrc* pCel); // 0x006018F0
 int __stdcall CelGetOffsetX(D2CelStrc* pCel); // 0x00601920
 int __stdcall CelGetOffsetY(D2CelStrc* pCel); // 0x00601950
 extern int gnRenderHeight; // 0x007C913C

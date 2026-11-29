@@ -419,7 +419,7 @@ extern void* gpScroin2Cel; // 0x007BF270
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(char* szDest, const char* szFormat, ...); // 0x006CC468
 
 
-int __cdecl sub_00525150();
+int __cdecl STRTABLE_GetLanguage();
 
 #define UNIT_PLAYER 0
 
@@ -3082,7 +3082,7 @@ void __fastcall TEXT_SetSpeechHoverText(D2UnitStrc* pUnit, int nStringId)
     if (!pUnit)
         return;
 
-    const int nLangId = sub_00525150();
+    const int nLangId = STRTABLE_GetLanguage();
     if (nLangId < 6)
         return;
     if (nLangId > 7 && nLangId != 9)
@@ -3100,7 +3100,7 @@ void __fastcall TEXT_SetSpeechHoverText(D2UnitStrc* pUnit, int nStringId)
             if (pTable[i].wStringId == nStringId)
             {
                 sprintf(szText, gszFormatSound, -1, -1, pTable[i].wSoundId);
-                TEXT_SetHoverText(sub_00525150(), szText, pUnit);
+                TEXT_SetHoverText(STRTABLE_GetLanguage(), szText, pUnit);
                 return;
             }
         }
@@ -3112,7 +3112,7 @@ void __fastcall TEXT_SetSpeechHoverText(D2UnitStrc* pUnit, int nStringId)
             if (gaMonStringSounds[i].wStringId == nStringId)
             {
                 sprintf(szText, gszFormatD, gaMonStringSounds[i].wSoundId);
-                TEXT_SetHoverText(sub_00525150(), szText, pUnit);
+                TEXT_SetHoverText(STRTABLE_GetLanguage(), szText, pUnit);
                 return;
             }
         }

@@ -141,7 +141,7 @@ typedef char check_DirectionRecord_angle[OFFSET(DirectionRecord,angle)==8?1:-1];
 typedef char check_DirectionRecord_size[sizeof(DirectionRecord)==12?1:-1];
 
 // build: symbol ?gaTanToDirectionTable@* 0x006EB7E0
-extern DirectionRecord gaTanToDirectionTable[128];
+extern const DirectionRecord gaTanToDirectionTable[128];
 
 void __stdcall PATH_SetFootprintCollisionMask(D2DynamicPathStrc* pDynamicPath, int nCollisionMask); // 0x00648C30
 
@@ -179,9 +179,9 @@ int __stdcall D2Common_11281_CollisionPatternFromSize(D2UnitStrc* pUnit, int nSi
 
 int __stdcall PATH_IsAtTarget(D2UnitStrc* pUnit); // 0x00650540
 
-extern int gaOffsetForPathType[]; // 0x006EB648
+extern const int gaOffsetForPathType[]; // 0x006EB648
 
-extern int gaPathTypeFlags[]; // 0x006EB690
+extern const int gaPathTypeFlags[]; // 0x006EB690
 
 void __stdcall DUNGEON_ClientToGameCoords(int* pX, int* pY); // 0x00643540
 

@@ -5,7 +5,7 @@ struct D2ActiveRoomStrc;
 struct D2AutomapLayerStrc;
 struct D2ByteRecordStrc;
 struct D2CharStatsTxt;
-struct D2CmdParamsStrc;
+struct D2SCmdParamsStrc;
 struct D2ConfigStrc;
 struct D2ItemStatCostTxt;
 struct D2MissileStrc;
@@ -33,10 +33,10 @@ int __cdecl GAME_IsLaunchExpansion(); // 0x0043DB10
 void __fastcall GAME_CalcCdKeyChecksum(char* szKey, unsigned int* pChecksum); // 0x00449890
 int __fastcall WINMAIN_DecodeCdKey(const char* szCdKey, unsigned int* pProduct, unsigned int* pValue); // 0x00449920
 int __cdecl WINMAIN_PopStateValue(); // 0x0044B480
-int __stdcall WINMAIN_ShowCommandLineHelp(const D2CmdParamsStrc* pParams, int nUnused); // 0x0044B4E0
+int __stdcall WINMAIN_ShowCommandLineHelp(const D2SCmdParamsStrc* pParams, int nUnused); // 0x0044B4E0
 int __stdcall WINMAIN_HandleExtraArgument(const char* szArgument); // 0x0044B5C0
 int __stdcall WINMAIN_HandleArgumentError(const char* szArgument); // 0x0044B5D0
-int __stdcall WINMAIN_SetLaunchMode(const D2CmdParamsStrc* pParams, int nUnused); // 0x0044B600
+int __stdcall WINMAIN_SetLaunchMode(const D2SCmdParamsStrc* pParams, int nUnused); // 0x0044B600
 int __stdcall WINMAIN_LauncherRun(void* hInstance, D2ConfigStrc* pRecord); // 0x0044B8A0
 int __stdcall WINMAIN_PollSystemPackets(int nUnused); // 0x0044BAD0
 extern "C" int __cdecl GAME_ShutdownIfActive(); // 0x0044BB80

@@ -281,28 +281,17 @@ static void USEITEM_ToggleUseMode(D2UnitStrc* pItem)
     }
 }
 
-struct D2PanelGfxStrc;
-
 extern "C" const char gszEmptyAssertText; // 0x006CC837
 
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
 D2UnitStrc* __fastcall CUNIT_FindClientUnit(unsigned int nUnitId, int nUnitType); // 0x00463990
 
-struct D2PanelGfxStrc
-{
-    int unk0x00[15];
-    int f_3C;
-    int unk0x40[2];
-};
-
 int __fastcall GFX_DrawItemCel(D2UnitStrc* pItem, int nX, int nY); // 0x0046EE80
-
-int __fastcall GFXUTIL_InitUnitCelContext(D2PanelGfxStrc* pGfx, D2UnitStrc* pUnit, int nArg3, int nArg4, int nArg5, int* pOut, int nArg7, int nArg8); // 0x004DBB50
 
 void __fastcall GFXUTIL_GetUnitCelSize(D2UnitStrc* pUnit, int nArg2, int nArg3, unsigned int* pWidth, unsigned int* pHeight); // 0x004DBEA0
 
-int __stdcall D2CMPSpriteValidate(D2PanelGfxStrc* pGfx, int nArg2, int nArg3); // 0x006001F0
+int __stdcall D2CMPSpriteValidate(D2GfxDataStrc* pContext, int nArg2, int nArg3); // 0x006001F0
 
 // 0x004BFDD0
 void __cdecl USEITEM_DrawUseItemPanel()
@@ -384,10 +373,10 @@ void __cdecl USEITEM_DrawPanelUnit()
             D2UnitStrc* pUnit = CUNIT_FindClientUnit(gnAnvilItemId, 4);
             if (pUnit)
             {
-                D2PanelGfxStrc tGfx;
+                D2GfxDataStrc tGfx;
                 int nOut;
                 memset(&tGfx, 0, sizeof(tGfx));
-                if (GFXUTIL_InitUnitCelContext(&tGfx, pUnit, 0, 0, 0, &nOut, 1, -1) && D2CMPSpriteValidate(&tGfx, 0, 1) && tGfx.f_3C)
+                if (GFXUTIL_InitUnitCelContext(&tGfx, pUnit, 0, 0, 0, &nOut, 1, -1) && D2CMPSpriteValidate(&tGfx, 0, 1) && tGfx.pCel)
                 {
                     unsigned int nWidth;
                     unsigned int nHeight;

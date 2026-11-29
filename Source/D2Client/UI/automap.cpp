@@ -949,7 +949,7 @@ extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 
 extern "C" long __cdecl _time32(long* pTime); // 0x006850E6
 
 
-void __stdcall FOG_Encode14BitsToString(unsigned char* pStream, unsigned short nValue); // 0x006BBF40
+void __stdcall FOG_Encode14BitsToString(unsigned char* pBuffer, unsigned short nValue); // 0x006BBF40
 
 extern _iobuf* gapLogFiles[20]; // 0x0075E790
 
@@ -1302,7 +1302,7 @@ void __stdcall D2COMMON_11013_ConvertMode(D2UnitStrc* pUnit, int* pType, int* pC
 int __stdcall STATES_CheckStateMaskOnUnit(D2UnitStrc* pUnit, int nStateMask); // 0x0063A7B0
 
 
-short __fastcall CUNIT_GetPlayerPartyId(D2UnitStrc* pUnit); // 0x00465400
+unsigned short __fastcall CUNIT_GetPlayerPartyId(D2UnitStrc* pUnit); // 0x00465400
 
 int __fastcall sub_00451F30_TestUnitFlag(D2UnitStrc* pUnit, int nFlag); // 0x00451F30
 
@@ -1535,7 +1535,7 @@ inline int UNITS_GetYPositionInline(D2UnitStrc* pUnit)
 
 
 // 0x00452580
-int __fastcall AUTOMAP_GetHoverMonsterName(D2UnitStrc* pUnit, int nArg)
+int __fastcall AUTOMAP_GetHoverMonsterName(D2UnitStrc* pUnit, unsigned short nArg)
 {
     int nTick;
 // build: symbol ?UI_GetPanelSlideMode@* 0x0045AE90

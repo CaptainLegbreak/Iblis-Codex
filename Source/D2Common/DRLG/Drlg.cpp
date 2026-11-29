@@ -207,7 +207,7 @@ int __stdcall MISSILE_GetTargetX(D2UnitStrc* pMissile); // 0x0064A730
 
 unsigned int __stdcall sub_00620510(D2UnitStrc*); // 0x00620510
 
-extern int gnUnitDistanceTable[64]; // 0x006EB180
+extern const int gnUnitDistanceTable[64]; // 0x006EB180
 
 
 void __fastcall PLAYER_SetPlayerMode(int nMode, D2UnitStrc* pUnit, int nArg1, int nArg2); // 0x00460780

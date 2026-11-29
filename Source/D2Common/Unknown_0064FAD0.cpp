@@ -33,7 +33,7 @@ struct D2AnimDataRecordStrc;
 
 struct D2MonStatsTxt;
 
-extern int gaTanToDirectionTable[128 * 3]; // 0x006EB7E0
+extern const int gaTanToDirectionTable[128 * 3]; // 0x006EB7E0
 
 typedef int BOOL;
 

@@ -276,7 +276,7 @@ extern D2CelFileStrc* gpScroin2_007BF270; // 0x007BF270
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(char* szDest, const char* szFormat, ...); // 0x006CC468
 
 
-int __cdecl sub_00525150();
+int __cdecl STRTABLE_GetLanguage();
 
 #define UNIT_PLAYER 0
 
@@ -293,7 +293,6 @@ struct D2AiControlStrc;
 
 struct D2AiTickParamStrc;
 
-struct D2HotkeyActionStrc;
 
 struct D2CharStatsTxt;
 
@@ -374,16 +373,6 @@ int __stdcall sub_B05_Sink(int nA, int nB);
 
 extern "C" void __cdecl HELL_FindLowestSetBit(void* pMemory); // 0x00517ABB
 
-struct D2HotkeyActionStrc
-{
-    char unk0x00[0x0A];
-    short nValue0A;
-    char unk0x0C[0x0C];
-    int nState18;
-    int nState1C;
-};
-
-extern "C" int __stdcall SMsgBreakHandlerChain(void* pMessage); // 0x00420290
 
 extern D2MsgHandlerEntryStrc gaKeyCaptureMButtonHandlers[]; // 0x0072472C
 
@@ -1543,23 +1532,23 @@ void __cdecl TEXT_DrawKeyConfigPanel()
 
 
 // 0x004A59D0
-int __stdcall TEXT_KeyConfigWheelMsg(D2HotkeyActionStrc* pAction)
+int __stdcall TEXT_KeyConfigWheelMsg(SMSGHANDLER_PARAMS* pMsg)
 {
     if (GAME_IsExitPending())
     {
-        pAction->nState18 = 0;
-        return (int)pAction;
+        pMsg->bReturn = 0;
+        return (int)pMsg;
     }
 
-    int nDuration = pAction->nValue0A / 120;
+    int nDuration = (short)pMsg->wParamHigh / 120;
     if (nDuration)
     {
         TEXT_ScrollKeyConfigList(-nDuration * 2);
         SOUNDINST_PlaySound(1, 0, 0, 0, 0);
     }
-    pAction->nState18 = 1;
-    pAction->nState1C = 0;
-    return SMsgBreakHandlerChain(pAction);
+    pMsg->bReturn = 1;
+    pMsg->lResult = 0;
+    return SMsgBreakHandlerChain(pMsg);
 }
 
 // 0x004A5A40

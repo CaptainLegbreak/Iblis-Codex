@@ -1608,7 +1608,7 @@ int __stdcall CelGetWidth(D2CelStrc* pCel)
 }
 
 // 0x006018F0
-int __stdcall CelGetHeight(D2CelStrc* pCel)
+unsigned int __stdcall CelGetHeight(D2CelStrc* pCel)
 {
     D2_ASSERT(pCel, 0x589);
 

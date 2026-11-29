@@ -594,7 +594,7 @@ int __fastcall D3DFLOORCACHE_BindFloorTileTexture(D2TileLibraryEntryStrc* pTile)
                 hResult = ((D2DDSurfaceStrc*)gpMemorySurface)->lpVtbl->Unlock((D2DDSurfaceStrc*)gpMemorySurface, 0);
                 if (hResult) D3DCORE_LogDDrawError("Failed to unlock memory surface", hResult);
             }
-            if (gnRenderFlags_0096F3A8 & gdwBitMasks[10])
+            if (gdwRenderFlags & gdwBitMasks[10])
                 D3DCORE_CopySurface(pNode->pSurface, (D2DDSurfaceStrc*)gpMemorySurface, gnFloorTextureHeight);
             else
                 pNode->pTexture->lpVtbl->Load(pNode->pTexture, (D2D3DTextureStrc*)gpMemoryTexture);
@@ -644,7 +644,7 @@ void __fastcall D3DFLOORCACHE_BindTileTexture(D2CacheBindingStrc* pTile)
             D3DCORE_LogDDrawError("Failed to unlock memory surface", hResult);
         }
 
-        if (gnRenderFlags_0096F3A8 & gdwBitMasks[10])
+        if (gdwRenderFlags & gdwBitMasks[10])
         {
             D3DCORE_CopySurface(pNode->pSurface, gpMemorySurface32, 0x20);
         }

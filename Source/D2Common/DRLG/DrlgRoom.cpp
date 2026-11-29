@@ -65,6 +65,7 @@ void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char
 
 
 #include "D2DrlgWarp.h"
+#include "FogApi2.h"
 
 extern "C" const char gszEmptyAssertText; // 0x006CC837
 
@@ -106,14 +107,6 @@ static int DRLGROOM_CompareOrths(D2DrlgOrthStrc* pDrlgOrth1, D2DrlgOrthStrc* pDr
 static void __stdcall DRLGROOM_InsertOrthSorted(D2DrlgOrthStrc** ppDrlgOrth, D2DrlgOrthStrc* pNew);
 
 struct D2LvlWarpTxt;
-
-void* __fastcall FOG_ReallocPool(D2PoolSystemStrc* pMemPool, void* pMemory, int nSize, const char* szFile, int nLine, int n0);   // 0x0040B4B0
-
-
-
-
-
-
 
 inline unsigned __int64 SEED_RollRandomNumber(D2SeedStrc* pSeed)
 {

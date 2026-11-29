@@ -133,12 +133,12 @@ struct OptionContextStrc
     int nMinLength;
 };
 
-struct D2CmdArg006C4E50Strc
+struct D2SCmdArgStrc
 {
     unsigned int dwFlags;
     unsigned int dwId;
     const char* szName;
-    void* pParam;
+    void* pfnHandler;
 };
 
 extern "C" __declspec(dllimport) void* __stdcall CreateFileA(const char*, unsigned int, unsigned int, void*, unsigned int, unsigned int, void*);
@@ -774,14 +774,14 @@ int __stdcall SCmdGetString(int nId, char* szBuffer, unsigned int nBufferSize)
 }
 
 // 0x006C4E50
-int __stdcall SCmdRegisterArgList(D2CmdArg006C4E50Strc* pArgs, unsigned int nCount)
+int __stdcall SCmdRegisterArgList(const D2SCmdArgStrc* pArgs, unsigned int nCount)
 {
     VALIDATEBEGIN;
     VALIDATE(pArgs);
     VALIDATEEND;
     for (unsigned int i = 0; i < nCount; ++i, ++pArgs)
     {
-        if (!SCmdRegisterArgument(pArgs->dwFlags, pArgs->dwId, pArgs->szName, 0, 0, 1, -1, (OptionCallback)pArgs->pParam))
+        if (!SCmdRegisterArgument(pArgs->dwFlags, pArgs->dwId, pArgs->szName, 0, 0, 1, -1, (OptionCallback)pArgs->pfnHandler))
         {
             return 0;
         }

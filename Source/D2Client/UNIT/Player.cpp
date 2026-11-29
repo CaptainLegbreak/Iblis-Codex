@@ -2062,10 +2062,10 @@ static int PLAYER_UpdatePetCommandNoWalk(D2PlayerCmdStrc* pCmd)
     return 0;
 }
 
-int __fastcall PLAYER_PlayerCommand(int nCommand, int nX, int nY, unsigned char nKeyFlags); // 0x00462D00
+int __fastcall PLAYER_PlayerCommand(int nCommand, int nX, int nY, int nKeyFlags); // 0x00462D00
 
 // 0x00462D00
-int __fastcall PLAYER_PlayerCommand(int nCommand, int nX, int nY, unsigned char nKeyFlags)
+int __fastcall PLAYER_PlayerCommand(int nCommand, int nX, int nY, int nKeyFlags)
 {
     if (GAME_GetUIVarState(9))
         return 0;

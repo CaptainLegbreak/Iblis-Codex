@@ -424,7 +424,7 @@
     "extern \"C\" void __cdecl SKILLDESC_CltDoSoundMissile(); // 0x004F0160",
     "extern \"C\" void __cdecl SKILLDESC_CltDoDirectionMissile(); // 0x004F01F0",
     "extern \"C\" void __cdecl SKILLSMON_RequestMissile(); // 0x004F0350",
-    "extern \"C\" void __cdecl sub_004F0650_CreateClientMissiles(); // 0x004F0650",
+    "extern \"C\" void __cdecl SKILLSEMON_CltMissileFan(); // 0x004F0650",
     "extern \"C\" void __cdecl SKILLSMON_StartTimedState(); // 0x004F0AB0",
     "extern \"C\" void __cdecl SKILLSMON_StoreTargetPos(); // 0x004F0C20",
     "extern \"C\" void __cdecl SKILLSMON_StoreTargetInfo(); // 0x004F0DD0",
@@ -27906,7 +27906,7 @@
    "file": "Source/D2Client/CORE/WINMAIN.CPP",
    "form": "declared",
    "fwd": null,
-   "head": "extern const D2CmdArgStrc gaCommandLineArgs[8] = ",
+   "head": "extern const D2SCmdArgStrc gaCommandLineArgs[8] = ",
    "model": {
     "elem": {
      "k": "struct",
@@ -27951,7 +27951,7 @@
        }
       ]
      ],
-     "name": "D2CmdArgStrc",
+     "name": "D2SCmdArgStrc",
      "size": 16
     },
     "k": "arr",
@@ -28094,7 +28094,7 @@
    "stars": 0,
    "struct": null,
    "tail": "; // 0x006D5BE8",
-   "type": "D2CmdArgStrc",
+   "type": "D2SCmdArgStrc",
    "va": "0x006D5BE8"
   },
   {
@@ -55235,7 +55235,7 @@
      196,
      "0x004F0650",
      "source",
-     "sub_004F0650_CreateClientMissiles",
+     "SKILLSEMON_CltMissileFan",
      0,
      "func"
     ],
@@ -81899,14 +81899,14 @@
    "sourced": true
   },
   {
-   "alias": true,
-   "cname": "gData_006E117C",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "?gpfnItemEventFunctions@@3PAP6IXPAUD2GameStrc@@PAUD2UnitStrc@@@ZA",
+   "decorated": null,
    "file": "Source/D2Game/ITEMS/ItemMode.cpp",
    "form": "declared",
-   "fwd": "extern \"C\" const EventCallbackFunction gData_006E117C[15]; // 0x006E117C",
-   "head": "extern \"C\" const EventCallbackFunction gData_006E117C[15] = ",
+   "fwd": null,
+   "head": "extern const EventCallbackFunction gpfnItemEventFunctions[15] = ",
    "model": {
     "elem": {
      "fn": true,
@@ -81949,7 +81949,7 @@
    "size": 60,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006E117C\n#pragma comment(linker, \"/alternatename:?gpfnItemEventFunctions@@3PAP6IXPAUD2GameStrc@@PAUD2UnitStrc@@@ZA=_gData_006E117C\")",
+   "tail": "; // 0x006E117C",
    "type": "EventCallbackFunction",
    "va": "0x006E117C"
   },
@@ -82990,15 +82990,15 @@
    "zero_tail": 4
   },
   {
-   "alias": true,
-   "cname": "gData_006E0D18",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "?sgcptIncomingMessageChart@@3PAUD2PacketTableStrc@@A",
+   "decorated": null,
    "file": "Source/D2Game/PLAYER/PlrMsg.cpp",
    "fill": 103,
    "form": "declared",
-   "fwd": "extern \"C\" const D2PacketTableStrc gData_006E0D18[103]; // 0x006E0D18",
-   "head": "extern \"C\" const D2PacketTableStrc gData_006E0D18[103] = ",
+   "fwd": null,
+   "head": "extern const D2PacketTableStrc sgcptIncomingMessageChart[103] = ",
    "model": {
     "elem": {
      "k": "struct",
@@ -83766,7 +83766,7 @@
    "size": 824,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006E0D18\n#pragma comment(linker, \"/alternatename:?sgcptIncomingMessageChart@@3PAUD2PacketTableStrc@@A=_gData_006E0D18\")",
+   "tail": "; // 0x006E0D18",
    "type": "D2PacketTableStrc",
    "va": "0x006E0D18"
   },
@@ -87649,15 +87649,15 @@
    "zero_tail": 4
   },
   {
-   "alias": true,
-   "cname": "gData_006E1740",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "?gaPlayerModeChart@@3PAUD2PlayerModeChartStrc@@A",
+   "decorated": null,
    "file": "Source/D2Game/PLAYER/PlrModes.cpp",
    "fill": 20,
    "form": "declared",
-   "fwd": "extern \"C\" const D2PlayerModeChartStrc gData_006E1740[20]; // 0x006E1740",
-   "head": "extern \"C\" const D2PlayerModeChartStrc gData_006E1740[20] = ",
+   "fwd": null,
+   "head": "extern const D2PlayerModeChartStrc gaPlayerModeChart[20] = ",
    "model": {
     "elem": {
      "k": "struct",
@@ -87969,7 +87969,7 @@
    "size": 160,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006E1740\n#pragma comment(linker, \"/alternatename:?gaPlayerModeChart@@3PAUD2PlayerModeChartStrc@@A=_gData_006E1740\")",
+   "tail": "; // 0x006E1740",
    "type": "D2PlayerModeChartStrc",
    "va": "0x006E1740"
   },
@@ -92895,15 +92895,15 @@
    "va": "0x00738CC4"
   },
   {
-   "alias": true,
-   "cname": "gData_006E1D90",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "?gMonsterModeInfo@@3PAUD2MonsterModeInfo@@A",
+   "decorated": null,
    "file": "Source/D2Game/MONSTER/MonsterMsg.cpp",
    "fill": 16,
    "form": "declared",
-   "fwd": "extern \"C\" const D2MonsterModeInfo gData_006E1D90[16]; // 0x006E1D90",
-   "head": "extern \"C\" const D2MonsterModeInfo gData_006E1D90[16] = ",
+   "fwd": null,
+   "head": "extern const D2MonsterModeInfo gMonsterModeInfo[16] = ",
    "model": {
     "elem": {
      "k": "struct",
@@ -92982,7 +92982,7 @@
    "size": 384,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006E1D90\n#pragma comment(linker, \"/alternatename:?gMonsterModeInfo@@3PAUD2MonsterModeInfo@@A=_gData_006E1D90\")",
+   "tail": "; // 0x006E1D90",
    "type": "D2MonsterModeInfo",
    "va": "0x006E1D90"
   },
@@ -94376,14 +94376,14 @@
    "va": "0x006E21A8"
   },
   {
-   "alias": true,
-   "cname": "gData_006E2218",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "?gpfnPartyCommands@@3PAP6IXPAUD2GameStrc@@PAUD2UnitStrc@@1HPAH@ZA",
+   "decorated": null,
    "file": "Source/D2Game/PLAYER/PartyScreen.cpp",
    "form": "declared",
-   "fwd": "extern \"C\" const PartyCommandFunc gData_006E2218[10]; // 0x006E2218",
-   "head": "extern \"C\" const PartyCommandFunc gData_006E2218[10] = ",
+   "fwd": null,
+   "head": "extern const PartyCommandFunc gpfnPartyCommands[10] = ",
    "model": {
     "elem": {
      "fn": true,
@@ -94466,7 +94466,7 @@
    "size": 40,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006E2218\n#pragma comment(linker, \"/alternatename:?gpfnPartyCommands@@3PAP6IXPAUD2GameStrc@@PAUD2UnitStrc@@1HPAH@ZA=_gData_006E2218\")",
+   "tail": "; // 0x006E2218",
    "type": "PartyCommandFunc",
    "va": "0x006E2218"
   },
@@ -96285,15 +96285,15 @@
    "va": "0x006E23A0"
   },
   {
-   "alias": true,
-   "cname": "gData_006E23D0",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "?gtMonsterModeEventPolicies@@3PAUD2MonModeInfoTableStrc@@A",
+   "decorated": null,
    "file": "Source/D2Game/MONSTER/MonsterMode.cpp",
    "fill": 16,
    "form": "declared",
-   "fwd": "extern \"C\" const D2MonModeInfoTableStrc gData_006E23D0[16]; // 0x006E23D0",
-   "head": "extern \"C\" const D2MonModeInfoTableStrc gData_006E23D0[16] = ",
+   "fwd": null,
+   "head": "extern const D2MonModeInfoTableStrc gtMonsterModeEventPolicies[16] = ",
    "model": {
     "elem": {
      "k": "struct",
@@ -96342,7 +96342,7 @@
    "size": 192,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006E23D0\n#pragma comment(linker, \"/alternatename:?gtMonsterModeEventPolicies@@3PAUD2MonModeInfoTableStrc@@A=_gData_006E23D0\")",
+   "tail": "; // 0x006E23D0",
    "type": "D2MonModeInfoTableStrc",
    "va": "0x006E23D0"
   },
@@ -102099,15 +102099,15 @@
    "va": "0x006E31A8"
   },
   {
-   "alias": true,
-   "cname": "gData_006E328C",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "?gnCurvingPathOffsetY@@3QBHB",
+   "decorated": null,
    "file": "Source/D2Game/SKILLS/SkillAss.cpp",
    "fill": 8,
    "form": "declared",
-   "fwd": "extern \"C\" const int gData_006E328C[8]; // 0x006E328C",
-   "head": "extern \"C\" const int gData_006E328C[8] = ",
+   "fwd": null,
+   "head": "extern const int gnCurvingPathOffsetY[8] = ",
    "model": {
     "elem": {
      "k": "prim",
@@ -102125,20 +102125,20 @@
    "size": 32,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006E328C\n#pragma comment(linker, \"/alternatename:?gnCurvingPathOffsetY@@3QBHB=_gData_006E328C\")",
+   "tail": "; // 0x006E328C",
    "type": "int",
    "va": "0x006E328C"
   },
   {
-   "alias": true,
-   "cname": "gData_006E32AC",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "?gnCurvingPathOffsetX@@3QBHB",
+   "decorated": null,
    "file": "Source/D2Game/SKILLS/SkillAss.cpp",
    "fill": 8,
    "form": "declared",
-   "fwd": "extern \"C\" const int gData_006E32AC[8]; // 0x006E32AC",
-   "head": "extern \"C\" const int gData_006E32AC[8] = ",
+   "fwd": null,
+   "head": "extern const int gnCurvingPathOffsetX[8] = ",
    "model": {
     "elem": {
      "k": "prim",
@@ -102156,7 +102156,7 @@
    "size": 32,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006E32AC\n#pragma comment(linker, \"/alternatename:?gnCurvingPathOffsetX@@3QBHB=_gData_006E32AC\")",
+   "tail": "; // 0x006E32AC",
    "type": "int",
    "va": "0x006E32AC"
   },
@@ -102253,15 +102253,15 @@
    "va": "0x006E1274"
   },
   {
-   "alias": true,
-   "cname": "gData_007322B0",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "?gpfnSkillSrvDoFunctions@@3PAP6IHPAUD2GameStrc@@PAUD2UnitStrc@@HH@ZA",
+   "decorated": null,
    "file": "Source/D2Game/SKILLS/Skills.cpp",
    "fill": 192,
    "form": "declared_owner",
-   "fwd": "extern \"C\" SkillDoFunc gData_007322B0[192]; // 0x007322B0",
-   "head": "extern \"C\" SkillDoFunc gData_007322B0[192] = ",
+   "fwd": null,
+   "head": "extern SkillDoFunc gpfnSkillSrvDoFunctions[192] = ",
    "model": {
     "elem": {
      "fn": true,
@@ -103496,7 +103496,7 @@
    "size": 768,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x007322B0\n#pragma comment(linker, \"/alternatename:?gpfnSkillSrvDoFunctions@@3PAP6IHPAUD2GameStrc@@PAUD2UnitStrc@@HH@ZA=_gData_007322B0\")",
+   "tail": "; // 0x007322B0",
    "type": "SkillDoFunc",
    "va": "0x007322B0"
   },
@@ -108330,15 +108330,15 @@
    "va": "0x00744584"
   },
   {
-   "alias": true,
-   "cname": "gData_006E8E24",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "?gaAnimModeStatBasePercentage@@3PAUD2AnimModeStatBasePercentageStrc@@A",
+   "decorated": null,
    "file": "Source/D2Common/UNITS/Units.cpp",
    "fill": 5,
    "form": "declared",
-   "fwd": "extern \"C\" const D2AnimModeStatBasePercentageStrc gData_006E8E24[5]; // 0x006E8E24",
-   "head": "extern \"C\" const D2AnimModeStatBasePercentageStrc gData_006E8E24[5] = ",
+   "fwd": null,
+   "head": "extern const D2AnimModeStatBasePercentageStrc gaAnimModeStatBasePercentage[5] = ",
    "model": {
     "elem": {
      "k": "struct",
@@ -108387,7 +108387,7 @@
    "size": 60,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006E8E24\n#pragma comment(linker, \"/alternatename:?gaAnimModeStatBasePercentage@@3PAUD2AnimModeStatBasePercentageStrc@@A=_gData_006E8E24\")",
+   "tail": "; // 0x006E8E24",
    "type": "D2AnimModeStatBasePercentageStrc",
    "va": "0x006E8E24"
   },
@@ -108474,15 +108474,15 @@
    "va": "0x006E8A00"
   },
   {
-   "alias": true,
-   "cname": "gData_006E8E60",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "?gaClassesWeaponFrameBonus@@3PAY06HA",
+   "decorated": null,
    "file": "Source/D2Common/UNITS/Units.cpp",
    "fill": 14,
    "form": "declared",
-   "fwd": "extern \"C\" const int gData_006E8E60[14][7]; // 0x006E8E60",
-   "head": "extern \"C\" const int gData_006E8E60[14][7] = ",
+   "fwd": null,
+   "head": "extern const int gaClassesWeaponFrameBonus[14][7] = ",
    "model": {
     "elem": {
      "elem": {
@@ -108505,7 +108505,7 @@
    "size": 392,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006E8E60\n#pragma comment(linker, \"/alternatename:?gaClassesWeaponFrameBonus@@3PAY06HA=_gData_006E8E60\")",
+   "tail": "; // 0x006E8E60",
    "type": "int",
    "va": "0x006E8E60"
   },
@@ -108713,14 +108713,14 @@
    "sourced": true
   },
   {
-   "alias": true,
-   "cname": "gData_006E90B8",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "?gnItemSetStatesBySetIndex@@3PAHA",
+   "decorated": null,
    "file": "Source/D2Common/ITEMS/Items.cpp",
    "form": "declared",
-   "fwd": "extern \"C\" const int gData_006E90B8[5]; // 0x006E90B8",
-   "head": "extern \"C\" const int gData_006E90B8[5] = ",
+   "fwd": null,
+   "head": "extern const int gnItemSetStatesBySetIndex[5] = ",
    "model": {
     "elem": {
      "k": "prim",
@@ -108738,7 +108738,7 @@
    "size": 20,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006E90B8\n#pragma comment(linker, \"/alternatename:?gnItemSetStatesBySetIndex@@3PAHA=_gData_006E90B8\")",
+   "tail": "; // 0x006E90B8",
    "type": "int",
    "va": "0x006E90B8"
   },
@@ -115604,14 +115604,14 @@
    "va": "0x006EB2F0"
   },
   {
-   "alias": true,
-   "cname": "gData_006EB180",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "?gnUnitDistanceTable@@3PAHA",
+   "decorated": null,
    "file": "Source/D2Common/DRLG/Drlg.cpp",
    "form": "declared",
-   "fwd": "extern \"C\" const int gData_006EB180[64]; // 0x006EB180",
-   "head": "extern \"C\" const int gData_006EB180[64] = ",
+   "fwd": null,
+   "head": "extern const int gnUnitDistanceTable[64] = ",
    "model": {
     "elem": {
      "k": "prim",
@@ -115629,7 +115629,7 @@
    "size": 256,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006EB180\n#pragma comment(linker, \"/alternatename:?gnUnitDistanceTable@@3PAHA=_gData_006EB180\")",
+   "tail": "; // 0x006EB180",
    "type": "int",
    "va": "0x006EB180"
   },
@@ -115665,15 +115665,15 @@
    "va": "0x006EEF20"
   },
   {
-   "alias": true,
-   "cname": "gData_006F0630",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "?gaBorderLevelPrestIds@@3PAY03HA",
+   "decorated": null,
    "file": "Source/D2Common/SKILLS/Skills.cpp",
    "fill": 12,
    "form": "declared",
-   "fwd": "extern \"C\" const int gData_006F0630[12][4]; // 0x006F0630",
-   "head": "extern \"C\" const int gData_006F0630[12][4] = ",
+   "fwd": null,
+   "head": "extern const int gaBorderLevelPrestIds[12][4] = ",
    "model": {
     "elem": {
      "elem": {
@@ -115696,20 +115696,20 @@
    "size": 192,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006F0630\n#pragma comment(linker, \"/alternatename:?gaBorderLevelPrestIds@@3PAY03HA=_gData_006F0630\")",
+   "tail": "; // 0x006F0630",
    "type": "int",
    "va": "0x006F0630"
   },
   {
-   "alias": true,
-   "cname": "gData_006F0FD0",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "?gaBorderIndices@@3PAHA",
+   "decorated": null,
    "file": "Source/D2Common/SKILLS/Skills.cpp",
    "fill": 46,
    "form": "declared",
-   "fwd": "extern \"C\" const int gData_006F0FD0[46]; // 0x006F0FD0",
-   "head": "extern \"C\" const int gData_006F0FD0[46] = ",
+   "fwd": null,
+   "head": "extern const int gaBorderIndices[46] = ",
    "model": {
     "elem": {
      "k": "prim",
@@ -115727,7 +115727,7 @@
    "size": 184,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006F0FD0\n#pragma comment(linker, \"/alternatename:?gaBorderIndices@@3PAHA=_gData_006F0FD0\")",
+   "tail": "; // 0x006F0FD0",
    "type": "int",
    "va": "0x006F0FD0"
   },
@@ -116135,15 +116135,15 @@
    "zero_tail": 4
   },
   {
-   "alias": true,
-   "cname": "gData_006EB548",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "?gnDirectionDiffTable@@3PAHA",
+   "decorated": null,
    "file": "Source/D2Common/PATH/Path.cpp",
    "fill": 64,
    "form": "declared",
-   "fwd": "extern \"C\" const int gData_006EB548[64]; // 0x006EB548",
-   "head": "extern \"C\" const int gData_006EB548[64] = ",
+   "fwd": null,
+   "head": "extern const int gnDirectionDiffTable[64] = ",
    "model": {
     "elem": {
      "k": "prim",
@@ -116161,20 +116161,20 @@
    "size": 256,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006EB548\n#pragma comment(linker, \"/alternatename:?gnDirectionDiffTable@@3PAHA=_gData_006EB548\")",
+   "tail": "; // 0x006EB548",
    "type": "int",
    "va": "0x006EB548"
   },
   {
-   "alias": true,
-   "cname": "gData_006EB648",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "?gaOffsetForPathType@@3PAHA",
+   "decorated": null,
    "file": "Source/D2Common/PATH/Path.cpp",
    "fill": 18,
    "form": "declared",
-   "fwd": "extern \"C\" const int gData_006EB648[18]; // 0x006EB648",
-   "head": "extern \"C\" const int gData_006EB648[18] = ",
+   "fwd": null,
+   "head": "extern const int gaOffsetForPathType[18] = ",
    "model": {
     "elem": {
      "k": "prim",
@@ -116192,20 +116192,20 @@
    "size": 72,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006EB648\n#pragma comment(linker, \"/alternatename:?gaOffsetForPathType@@3PAHA=_gData_006EB648\")",
+   "tail": "; // 0x006EB648",
    "type": "int",
    "va": "0x006EB648"
   },
   {
-   "alias": true,
-   "cname": "gData_006EB690",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "?gaPathTypeFlags@@3PAHA",
+   "decorated": null,
    "file": "Source/D2Common/PATH/Path.cpp",
    "fill": 18,
    "form": "declared",
-   "fwd": "extern \"C\" const int gData_006EB690[18]; // 0x006EB690",
-   "head": "extern \"C\" const int gData_006EB690[18] = ",
+   "fwd": null,
+   "head": "extern const int gaPathTypeFlags[18] = ",
    "model": {
     "elem": {
      "k": "prim",
@@ -116223,7 +116223,7 @@
    "size": 72,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006EB690\n#pragma comment(linker, \"/alternatename:?gaPathTypeFlags@@3PAHA=_gData_006EB690\")",
+   "tail": "; // 0x006EB690",
    "type": "int",
    "va": "0x006EB690"
   },
@@ -116813,14 +116813,14 @@
    "tail": "; // 0x006EB7DC"
   },
   {
-   "alias": true,
-   "cname": "gData_006EB7E0",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "?gaTanToDirectionTable@@3PAHA",
+   "decorated": null,
    "file": "Source/D2Common/Unknown_0064FAD0.cpp",
    "form": "declared",
-   "fwd": "extern \"C\" const int gData_006EB7E0[128 * 3]; // 0x006EB7E0",
-   "head": "extern \"C\" const int gData_006EB7E0[128 * 3] = ",
+   "fwd": null,
+   "head": "extern const int gaTanToDirectionTable[128 * 3] = ",
    "model": {
     "elem": {
      "k": "prim",
@@ -116838,7 +116838,7 @@
    "size": 1536,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006EB7E0\n#pragma comment(linker, \"/alternatename:?gaTanToDirectionTable@@3PAHA=_gData_006EB7E0\")",
+   "tail": "; // 0x006EB7E0",
    "type": "int",
    "va": "0x006EB7E0"
   },
@@ -131847,14 +131847,14 @@
    "va": "0x006EE88C"
   },
   {
-   "alias": true,
-   "cname": "gData_00749780",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "?gnFieldXOffsets@@3QBHB",
+   "decorated": null,
    "file": "Source/D2Common/DATATBLS/FieldTbls.cpp",
    "form": "declared",
-   "fwd": "extern \"C\" const int gData_00749780[9]; // 0x00749780",
-   "head": "extern \"C\" const int gData_00749780[9] = ",
+   "fwd": null,
+   "head": "extern int gnFieldXOffsets[9] = ",
    "model": {
     "elem": {
      "k": "prim",
@@ -131872,19 +131872,19 @@
    "size": 36,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x00749780\n#pragma comment(linker, \"/alternatename:?gnFieldXOffsets@@3QBHB=_gData_00749780\")",
+   "tail": "; // 0x00749780",
    "type": "int",
    "va": "0x00749780"
   },
   {
-   "alias": true,
-   "cname": "gData_007497A4",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "?gnFieldYOffsets@@3QBHB",
+   "decorated": null,
    "file": "Source/D2Common/DATATBLS/FieldTbls.cpp",
    "form": "declared",
-   "fwd": "extern \"C\" const int gData_007497A4[9]; // 0x007497A4",
-   "head": "extern \"C\" const int gData_007497A4[9] = ",
+   "fwd": null,
+   "head": "extern int gnFieldYOffsets[9] = ",
    "model": {
     "elem": {
      "k": "prim",
@@ -131902,7 +131902,7 @@
    "size": 36,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x007497A4\n#pragma comment(linker, \"/alternatename:?gnFieldYOffsets@@3QBHB=_gData_007497A4\")",
+   "tail": "; // 0x007497A4",
    "type": "int",
    "va": "0x007497A4"
   },
@@ -131924,15 +131924,15 @@
    "tail": "; // 0x00749B10"
   },
   {
-   "alias": true,
-   "cname": "gData_006EED88",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "?gaTileGroups@@3PAUD2TileGroupStrc@@A",
+   "decorated": null,
    "file": "Source/D2Common/DRLG/DrlgWarp.cpp",
    "fill": 14,
    "form": "declared",
-   "fwd": "extern \"C\" const D2TileGroupStrc gData_006EED88[14]; // 0x006EED88",
-   "head": "extern \"C\" const D2TileGroupStrc gData_006EED88[14] = ",
+   "fwd": null,
+   "head": "extern const D2TileGroupStrc gaTileGroups[14] = ",
    "model": {
     "elem": {
      "k": "struct",
@@ -131971,7 +131971,7 @@
    "size": 112,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006EED88\n#pragma comment(linker, \"/alternatename:?gaTileGroups@@3PAUD2TileGroupStrc@@A=_gData_006EED88\")",
+   "tail": "; // 0x006EED88",
    "type": "D2TileGroupStrc",
    "va": "0x006EED88"
   },
@@ -136412,15 +136412,15 @@
    "sourced": true
   },
   {
-   "alias": true,
-   "cname": "gData_006F05D8",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "?gaOutLinkVisOffsets@@3PAUD2OutdoorOffsetStrc@@A",
+   "decorated": null,
    "file": "Source/D2Common/Unknown_00674040.cpp",
    "fill": 4,
    "form": "declared",
-   "fwd": "extern \"C\" const D2OutdoorOffsetStrc gData_006F05D8[4]; // 0x006F05D8",
-   "head": "extern \"C\" const D2OutdoorOffsetStrc gData_006F05D8[4] = ",
+   "fwd": null,
+   "head": "extern const D2OutdoorOffsetStrc gaOutLinkVisOffsets[4] = ",
    "model": {
     "elem": {
      "k": "struct",
@@ -136459,7 +136459,7 @@
    "size": 32,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006F05D8\n#pragma comment(linker, \"/alternatename:?gaOutLinkVisOffsets@@3PAUD2OutdoorOffsetStrc@@A=_gData_006F05D8\")",
+   "tail": "; // 0x006F05D8",
    "type": "D2OutdoorOffsetStrc",
    "va": "0x006F05D8"
   },
@@ -136733,15 +136733,15 @@
    "va": "0x006F062C"
   },
   {
-   "alias": true,
-   "cname": "gData_006F06F0",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "?gaBarricadeCliffBorderIds@@3PAY01HA",
+   "decorated": null,
    "file": "Source/D2Common/DRLG/OutPlace.cpp",
    "fill": 12,
    "form": "declared",
-   "fwd": "extern \"C\" const int gData_006F06F0[12][2]; // 0x006F06F0",
-   "head": "extern \"C\" const int gData_006F06F0[12][2] = ",
+   "fwd": null,
+   "head": "extern const int gaBarricadeCliffBorderIds[12][2] = ",
    "model": {
     "elem": {
      "elem": {
@@ -136764,20 +136764,20 @@
    "size": 96,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006F06F0\n#pragma comment(linker, \"/alternatename:?gaBarricadeCliffBorderIds@@3PAY01HA=_gData_006F06F0\")",
+   "tail": "; // 0x006F06F0",
    "type": "int",
    "va": "0x006F06F0"
   },
   {
-   "alias": true,
-   "cname": "gData_006F1088",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "?gaBorderIndicesByDelta@@3PAHA",
+   "decorated": null,
    "file": "Source/D2Common/DRLG/OutPlace.cpp",
    "fill": 41,
    "form": "declared",
-   "fwd": "extern \"C\" const int gData_006F1088[41]; // 0x006F1088",
-   "head": "extern \"C\" const int gData_006F1088[41] = ",
+   "fwd": null,
+   "head": "extern const int gaBorderIndicesByDelta[41] = ",
    "model": {
     "elem": {
      "k": "prim",
@@ -136795,7 +136795,7 @@
    "size": 164,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006F1088\n#pragma comment(linker, \"/alternatename:?gaBorderIndicesByDelta@@3PAHA=_gData_006F1088\")",
+   "tail": "; // 0x006F1088",
    "type": "int",
    "va": "0x006F1088"
   },

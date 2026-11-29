@@ -456,7 +456,7 @@ typedef void (__fastcall* EventCallbackFunction)(D2GameStrc* pGame, D2UnitStrc* 
 typedef void (__fastcall* MonEventFunc)(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel);
 
 
-extern EventCallbackFunction gpfnItemEventFunctions[15]; // 0x006E117C
+extern const EventCallbackFunction gpfnItemEventFunctions[15]; // 0x006E117C
 
 extern EventCallbackFunction gpfnObjectEventFunctions[15]; // 0x006E19B0
 

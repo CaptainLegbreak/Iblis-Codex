@@ -400,7 +400,7 @@ static inline D2SkillsTxt* sub_004F21B0_GetSkillsTxtRecord(int nSkillId)
 
 
 
-extern "C" const char szFmtD_006D57BC[]; // 0x006D57BC
+extern "C" const char gszFormatD[]; // 0x006D57BC
 
 
 
@@ -2502,7 +2502,7 @@ static void __stdcall SKILLDESC_DrawNumberCentered(int nColor, int nLeft, int nY
 {
     Unicode wszText[32];
     char szText[32];
-    wsprintfA(szText, szFmtD_006D57BC, nValue);
+    wsprintfA(szText, gszFormatD, nValue);
     UNICODE_ToUnicode(wszText, szText, 32);
     if (nValue < 1000)
     {
@@ -4942,7 +4942,7 @@ void __fastcall SKILLDESC_DrawThrowAndElemDamage(D2UnitStrc* pUnit, D2SkillStrc*
     char szText[32];
     if (nMin == nMax)
     {
-        wsprintfA(szText, szFmtD_006D57BC, nMin);
+        wsprintfA(szText, gszFormatD, nMin);
     }
     else if (nMin < 10000 && nMax < 10000)
     {
@@ -4961,7 +4961,7 @@ void __fastcall SKILLDESC_DrawThrowAndElemDamage(D2UnitStrc* pUnit, D2SkillStrc*
     Unicode wszText2[32];
     if (nElemMin == nElemMax)
     {
-        wsprintfA(szText, szFmtD_006D57BC, nElemMin);
+        wsprintfA(szText, gszFormatD, nElemMin);
     }
     else if (nElemMin < 10000 && nElemMax < 10000)
     {
@@ -5037,7 +5037,7 @@ static int __stdcall SKILLDESC_AddPhysDamage(D2UnitStrc* pUnit, Unicode* wszText
     }
     else
     {
-        wsprintfA(szNumber, szFmtD_006D57BC, nMin);
+        wsprintfA(szNumber, gszFormatD, nMin);
     }
     UNICODE_ToUnicode(wszNumber, szNumber, 32);
     sub_00526700(wszText, D2LANG_GetStringFromTblIndex(0x10A0));
@@ -5072,7 +5072,7 @@ static int __stdcall SKILLDESC_AddElemRatePerSecond(unsigned short nString, Unic
 
     if (nMin == nMax)
     {
-        wsprintfA(szNumber, szFmtD_006D57BC, nMin);
+        wsprintfA(szNumber, gszFormatD, nMin);
     }
     else
     {
@@ -5104,7 +5104,7 @@ static int __stdcall SKILLDESC_AddValueLine(Unicode* wszText, unsigned short nSt
     }
     else
     {
-        wsprintfA(szNumber, szFmtD_006D57BC, nValue);
+        wsprintfA(szNumber, gszFormatD, nValue);
     }
     UNICODE_ToUnicode(wszNumber, szNumber, 32);
     if (nStringBefore != 0x1506)
@@ -5168,7 +5168,7 @@ static int __stdcall SKILLDESC_AddValueOverTime(Unicode* wszText, unsigned short
     sub_004E73E0_FormatValue(wszNumber, bPlus, nValue);
     sub_00526700(wszText, wszNumber);
     sub_00526700(wszText, D2LANG_GetStringFromTblIndex(0xFA0));
-    wsprintfA(szNumber, szFmtD_006D57BC, nCount);
+    wsprintfA(szNumber, gszFormatD, nCount);
     UNICODE_ToUnicode(wszNumber, szNumber, 32);
     sub_00526700(wszText, wszNumber);
     sub_00526700(wszText, D2LANG_GetStringFromTblIndex(0xF9B));

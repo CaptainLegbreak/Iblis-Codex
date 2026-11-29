@@ -30,7 +30,7 @@ void __stdcall CelDrawEx(D2GfxDataStrc* pContext, int nX, int nY, int nArg4, int
 void __stdcall CelDrawShadow(D2GfxDataStrc* pContext, int nX, int nY, int nClipLeft, int nClipRight, unsigned char* pBuffer, int nHeightLimit, int nPitch, int nTable, int nColor); // 0x00601730
 D2CelStrc* __stdcall CelGetHandle(D2GfxDataStrc* pCelContext); // 0x00601840
 int __stdcall CelGetWidth(D2CelStrc* pCel); // 0x006018C0
-int __stdcall CelGetHeight(D2CelStrc* pCel); // 0x006018F0
+unsigned int __stdcall CelGetHeight(D2CelStrc* pCel); // 0x006018F0
 int __stdcall CelGetOffsetX(D2CelStrc* pCel); // 0x00601920
 int __stdcall CelGetOffsetY(D2CelStrc* pCel); // 0x00601950
 int __stdcall CelFileGetCelsPerDirection(D2CelFileStrc* pFile); // 0x006019F0

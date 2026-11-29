@@ -97,7 +97,7 @@ struct D2PlayerModeChartStrc
     PLRMODESTARTID pfnStartID;
 };
 
-extern D2PlayerModeChartStrc gaPlayerModeChart[]; // 0x006E1740
+extern const D2PlayerModeChartStrc gaPlayerModeChart[]; // 0x006E1740
 
 
 extern D2DataTablesStrc* sgptDataTables; // 0x00744304

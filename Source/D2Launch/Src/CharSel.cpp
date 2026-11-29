@@ -94,7 +94,7 @@ D2CharSelCacheStrc* gpCharSelCache; // 0x00779DE8
 
 static int gbFlag_00779C6C;             // 0x00779C6C
 
-extern char gszBaseName_00779B68[]; // 0x00779B68
+extern char gszCharName[]; // 0x00779B68
 
 
 #include "D2UnitDropPacket.h"
@@ -429,7 +429,7 @@ void __cdecl CHARSEL_ShowMessage(); // 0x0043A5D0
 
 void __cdecl sub_00438F70();
 
-extern D2ComInterfaceStrc* gpFuncTable_0077ABF0; // 0x0077ABF0
+extern D2ComInterfaceStrc* gpFuncTable; // 0x0077ABF0
 
 int gdwGlobal_00779DB8; // 0x00779DB8
 
@@ -645,7 +645,7 @@ void __stdcall sub_00505360_SetAnimFlags(void*,unsigned int); // 0x00505360
 
 
 
-extern int gnGlobal_007795EC;                                                                               // 0x007795EC
+extern int gnLaunchMode;                                                                               // 0x007795EC
 
 extern int gnGlobal_0070CC04;                                                                               // 0x0070CC04
 
@@ -918,7 +918,7 @@ static int CHARSEL_IsTestRealm(const Unicode* pName)
 // 0x00437F30
 void __fastcall CHARSEL_CopyBaseName(const char* szName)
 {
-    char* pDest = gszBaseName_00779B68;
+    char* pDest = gszCharName;
     while (*szName && *szName != '.')
         *pDest++ = *szName++;
     *pDest = 0;
@@ -2156,7 +2156,7 @@ int __cdecl CHARSEL_InitRealmScreen()
 
                 if (!SRegLoadString("Diablo II", "Preferred Realm", 0, gszPreferredRealm, 0x100) || !CHARSEL_FindSlotByName(gszPreferredRealm))
                 {
-                    D2FuncRecordStrc* pRecord = gpFuncTable_0077ABF0->pfnGetBnGatewayAccess();
+                    D2FuncRecordStrc* pRecord = gpFuncTable->pfnGetBnGatewayAccess();
                     const int nIndex = pRecord->nIndex;
                     SStrCopy(gszPreferredRealm, Realm(pRecord, nIndex), 0x7FFFFFFF);
                     SRegSaveString("Diablo II", "Preferred Realm", 0, gszPreferredRealm);
@@ -2431,7 +2431,7 @@ void __stdcall CHARSEL_HandleCharList(const char* szName, unsigned char* pPacket
     {
         const Unicode* wszTitle = D2LANG_GetStringFromTblIndex(0x1419);
         unsigned short nText = 0x141B;
-        if (gnGlobal_007795EC != 1)
+        if (gnLaunchMode != 1)
             nText = 0x141A;
         const Unicode* wszText = D2LANG_GetStringFromTblIndex(nText);
         gnGlobal_0070CC04 = gnGlobal_00779DC4;
@@ -2559,7 +2559,7 @@ static void CHARSEL_RequestCharList(char* szName)
     void* pData = CharSelCache_FindData(dwHash, nTick);
     if (!pData)
     {
-        if (!gpFuncTable_0077ABF0->pfnIsSocketConnected())
+        if (!gpFuncTable->pfnIsSocketConnected())
         {
             MAINMENUS_ShowText(D2LANG_GetStringFromTblIndex(0x14E3), MAINMENUS_ShowMainMenu);
             return;
