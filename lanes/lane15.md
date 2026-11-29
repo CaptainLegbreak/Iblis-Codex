@@ -13,6 +13,11 @@ own). tools/genheaders.py for the other modules' symbols; every touched unit bui
 tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane15/<topic>, newest main.
 
 ### Ready
+- Sun Nov 29 13:11:03 PST 2026: **lane15/d2game-movers** (c199cdbee, VERIFIED tree 7db248c1081809ccde91e7c7b3250132e21a75b8, on main 3a330f80f;
+  merge-tree clean on b645aebc3; independent). Ai/AiThink4.cpp and PLAYER/PlrSave.cpp, which move when all their copies go:
+  each copy was tried in file order on its own unit (a new script, scripts/greedy.py in my notes) and kept out only while
+  every function stayed equal. AiThink4.cpp drops 17 of 24 groups, PlrSave.cpp all 8. No header changes. Game.exe
+  identical. Audit guard: no count rose. Linkdebt: none rising.
 - Sun Nov 29 12:48:57 PST 2026: **lane15/d2game-six** (e3089dea2, VERIFIED tree 392c97349ccab978bd0c576793908d0abd3097f1, on main 3a330f80f;
   merge-tree clean; independent). The six D2Game files d2game-free left to main (UNIT/SUnit.cpp, sunitproxy.cpp,
   MONSTER/Monster.cpp, MonsterAI.cpp, MonsterChoose.cpp, Unknown_005EFB80.cpp) drop 174 private copies now declared in
