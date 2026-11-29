@@ -68350,7 +68350,7 @@
     {
      "va": "0x00649F50",
      "length": 24,
-     "name": "D2Common_10228"
+     "name": "PATH_RemoveCollisionFootprint"
     },
     {
      "va": "0x00649F70",
@@ -69151,7 +69151,7 @@
     {
      "va": "0x00650AA0",
      "length": 316,
-     "name": "?D2Common_10231_Impl@@YGHPAUD2ActiveRoomStrc@@UD2PathPointStrc@@PAUD2DynamicPathStrc@@@Z"
+     "name": "?PATH_ForceTeleportPath@@YGHPAUD2ActiveRoomStrc@@UD2PathPointStrc@@PAUD2DynamicPathStrc@@@Z"
     },
     {
      "va": "0x00650BE0",
@@ -69161,7 +69161,7 @@
     {
      "va": "0x00650C20",
      "length": 55,
-     "name": "?D2Common_10231@@YGHPAUD2DynamicPathStrc@@PAUD2UnitStrc@@PAUD2ActiveRoomStrc@@GG@Z"
+     "name": "?PATH_ForceTeleportUnit@@YGHPAUD2DynamicPathStrc@@PAUD2UnitStrc@@PAUD2ActiveRoomStrc@@GG@Z"
     },
     {
      "va": "0x00650C60",

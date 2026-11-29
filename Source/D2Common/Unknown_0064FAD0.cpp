@@ -863,7 +863,7 @@ void PATH_ResetMovement(D2DynamicPathStrc* pPath); // 0x006507B0
 
 BOOL __stdcall PATH_UpdateCollisionMask(D2ActiveRoomStrc* pDestRoom, D2PathPointStrc tDest, D2DynamicPathStrc* pPath); // 0x00650910
 
-BOOL __stdcall D2Common_10231_Impl(D2ActiveRoomStrc* pRoomDest, D2PathPointStrc tDest, D2DynamicPathStrc* pPath); // 0x00650AA0
+BOOL __stdcall PATH_ForceTeleportPath(D2ActiveRoomStrc* pRoomDest, D2PathPointStrc tDest, D2DynamicPathStrc* pPath); // 0x00650AA0
 
 // 0x006507B0
 static void PATH_ResetMovement(D2DynamicPathStrc* pPath)
@@ -1000,7 +1000,7 @@ static BOOL __stdcall PATH_UpdateCollisionMask(D2ActiveRoomStrc* pDestRoom, D2Pa
 }
 
 // 0x00650AA0
-static BOOL __stdcall D2Common_10231_Impl(D2ActiveRoomStrc* pRoomDest, D2PathPointStrc tDest, D2DynamicPathStrc* pPath)
+static BOOL __stdcall PATH_ForceTeleportPath(D2ActiveRoomStrc* pRoomDest, D2PathPointStrc tDest, D2DynamicPathStrc* pPath)
 {
     D2PathPointStrc tCurrentPos;
     tCurrentPos.X = pPath->tGameCoords.wPosX;
@@ -1056,12 +1056,12 @@ BOOL __stdcall PATH_PlaceUnitAtDestination(D2DynamicPathStrc* pDynamicPath, D2Un
 }
 
 // 0x00650C20
-int __stdcall D2Common_10231(D2DynamicPathStrc* pDynamicPath, D2UnitStrc* pUnit_unused, D2ActiveRoomStrc* pRooms, unsigned short nX, unsigned short nY)
+int __stdcall PATH_ForceTeleportUnit(D2DynamicPathStrc* pDynamicPath, D2UnitStrc* pUnit_unused, D2ActiveRoomStrc* pRooms, unsigned short nX, unsigned short nY)
 {
     D2PathPointStrc tDest;
     tDest.X = nX;
     tDest.Y = nY;
-    D2Common_10231_Impl(pRooms, tDest, pDynamicPath);
+    PATH_ForceTeleportPath(pRooms, tDest, pDynamicPath);
     pDynamicPath->dwPathPoints = 0;
     return 1;
 }

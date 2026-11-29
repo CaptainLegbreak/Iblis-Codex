@@ -2117,16 +2117,16 @@ void __fastcall SUNIT_DetachUnit(D2UnitStrc* pUnit, D2GameStrc* pGame, int bKeep
     {
     case UNIT_PLAYER:
         SUNIT_ClearPlayerInteraction(pGame, pUnit);
-        D2Common_10228(pUnit);
+        PATH_RemoveCollisionFootprint(pUnit);
         break;
     case UNIT_MONSTER:
-        D2Common_10228(pUnit);
+        PATH_RemoveCollisionFootprint(pUnit);
         break;
     case UNIT_OBJECT:
-        D2Common_10228(pUnit);
+        PATH_RemoveCollisionFootprint(pUnit);
         break;
     case UNIT_MISSILE:
-        D2Common_10228(pUnit);
+        PATH_RemoveCollisionFootprint(pUnit);
         break;
     }
 

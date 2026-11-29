@@ -596,7 +596,7 @@ void __fastcall PLAYER_FreeClientPlayer(D2UnitStrc* pUnit)
     GFX_FreeGfxData(pUnit);
     if (gpDrlgAct_007A0634)
     {
-        D2Common_10228(pUnit);
+        PATH_RemoveCollisionFootprint(pUnit);
         UNITROOM_RemoveUnitFromRoom(pUnit);
     }
     PATH_FreeDynamicPath(0, pUnit->pDynamicPath);

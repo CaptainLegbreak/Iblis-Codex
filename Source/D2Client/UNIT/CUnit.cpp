@@ -1915,7 +1915,7 @@ void __fastcall CUNIT_SyncFromServerUnit(D2UnitStrc* pUnit)
         if (!COLLISION_GetRoomBySubTileCoordinates(pRoom, nX, nY))
             return;
 
-        D2Common_10231(pDst, pUnit, pRoom, nX, nY);
+        PATH_ForceTeleportUnit(pDst, pUnit, pRoom, nX, nY);
     }
 
     pDst->dwPrecisionX = pSrc->dwPrecisionX;
@@ -2186,7 +2186,7 @@ void __fastcall CUNIT_SetUnitPosition(D2UnitStrc* pUnit, int nX, int nY, int bFl
         tCoord.nY = nY;
         const int nUnitSize = UNITS_GetUnitSizeX(pUnit);
         COLLISION_GetFreeCoordinates(pRoom, &tCoord, nUnitSize, 0x1C09, 1);
-        D2_ASSERT(D2Common_10231(pDynamicPath, pUnit, pRoom, tCoord.nX, tCoord.nY), 0x1A9);
+        D2_ASSERT(PATH_ForceTeleportUnit(pDynamicPath, pUnit, pRoom, tCoord.nX, tCoord.nY), 0x1A9);
     }
     AUTOMAP_SkipAutomapReveal();
     if (pUnit == pPlayer)
