@@ -972,18 +972,9 @@
    "lang": "cpp",
    "state": "included"
   },
-  "Source/D2Client/Unknown_004DF1C0.cpp": {
-   "bytes": 68,
-   "definitions": 2,
-   "externs": [],
-   "fn_types": {},
-   "include": "gen/data/Source/D2Client/Unknown_004DF1C0.inc",
-   "lang": "cpp",
-   "state": "included"
-  },
   "Source/D2Client/Unknown_004DF4B0.cpp": {
-   "bytes": 172,
-   "definitions": 4,
+   "bytes": 240,
+   "definitions": 6,
    "externs": [],
    "fn_types": {},
    "include": "gen/data/Source/D2Client/Unknown_004DF4B0.inc",
@@ -63932,7 +63923,7 @@
    "cname": null,
    "declared": true,
    "decorated": null,
-   "file": "Source/D2Client/Unknown_004DF1C0.cpp",
+   "file": "Source/D2Client/Unknown_004DF4B0.cpp",
    "form": "declared",
    "fwd": null,
    "head": "extern const unsigned char gaDirection4[4] = ",
@@ -63963,7 +63954,7 @@
    "cname": null,
    "declared": true,
    "decorated": null,
-   "file": "Source/D2Client/Unknown_004DF1C0.cpp",
+   "file": "Source/D2Client/Unknown_004DF4B0.cpp",
    "form": "declared",
    "fwd": null,
    "head": "extern const unsigned char gaDirection64To4[64] = ",
