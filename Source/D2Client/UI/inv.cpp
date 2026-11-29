@@ -8,7 +8,6 @@ struct D2ClientRecordStrc;
 struct D2ItemStatCostTxt;
 struct D2StaticPathStrc;
 struct D2InventoryGridInfoStrc;
-struct RangeNode;
 struct LookupNode;
 
 // Pinned above the includes (docs/declaration-order.md): the function at 0x00488100 is equal unless
@@ -313,14 +312,6 @@ int __cdecl NPCMENU_IsGambleShop(); // 0x004B3500
 
 unsigned char gnMaxTab;                                                                            // 0x007BCC05
 
-struct RangeNode
-{
-    char gap00[0x204];
-    unsigned int start;
-    unsigned int size;
-    RangeNode* next;
-};
-
 struct LookupNode
 {
     char gap00[0x8];
@@ -330,12 +321,6 @@ struct LookupNode
     char gapAfterValue[0x10];
     LookupNode* next;
 };
-
-typedef char RangeNode_start[OFFSET(RangeNode,start)==0x204?1:-1];
-
-typedef char RangeNode_size[OFFSET(RangeNode,size)==0x208?1:-1];
-
-typedef char RangeNode_next[OFFSET(RangeNode,next)==0x20C?1:-1];
 
 typedef char LookupNode_key[OFFSET(LookupNode,key)==0x8?1:-1];
 
