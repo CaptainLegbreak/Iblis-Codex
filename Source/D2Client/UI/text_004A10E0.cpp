@@ -126,7 +126,7 @@ void __fastcall TEXT_ShowNpcMessage(D2UnitStrc* pUnit, unsigned short nMessage, 
             gtTextState.hHintSound = SOUNDINST_PlaySound(nSound, CUNIT_GetPlayerUnit(), 5, 0, 0);
             gnHintId = nSound;
         }
-        gpTextBox->nScroll = 0;
+        gpTextBox->nState = 0;
         gnTextActive = 1;
         if (!gnHandlersSet_007BF27C)
         {
