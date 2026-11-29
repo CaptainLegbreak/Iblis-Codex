@@ -1349,7 +1349,7 @@ D2UnitStrc* __cdecl CUNIT_GetPlayerUnit();
 #define _INTSIZEOF(n) ((sizeof(n) + sizeof(int) - 1) & ~(sizeof(int) - 1))
 #define va_arg(ap, t) (*(t*)((ap += _INTSIZEOF(t)) - _INTSIZEOF(t)))
 struct D2DynamicPathStrc;
-extern int gnAutomapHeight_007A521C; // 0x007A521C
+extern int gnAutomapHeight; // 0x007A521C
 
 extern int gnButtonRow; // 0x0072215C
 

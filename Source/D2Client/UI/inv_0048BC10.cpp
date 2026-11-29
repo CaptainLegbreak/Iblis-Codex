@@ -165,7 +165,7 @@ extern int gnHoverCellY; // 0x00721E50
 
 extern int gnButtonCount; // 0x00722160
 
-extern int gnAutomapHeight_007A521C; // 0x007A521C
+extern int gnAutomapHeight; // 0x007A521C
 
 extern int gnAutomapWidth; // 0x007A5220
 
@@ -485,7 +485,7 @@ static void __stdcall INV_DrawGridCells(D2InventoryGridInfoStrc* pGrid, int nX, 
             const int nPixelX = nBoxWidth * x + pGrid->nGridLeft;
             const int nBoxHeight = pGrid->nGridBoxHeight;
             const int nPixelY = nBoxHeight * y + pGrid->nGridTop;
-            if (nPixelX >= 0 && nPixelX < gnAutomapWidth && nPixelY >= 0 && nPixelY < gnAutomapHeight_007A521C)
+            if (nPixelX >= 0 && nPixelX < gnAutomapWidth && nPixelY >= 0 && nPixelY < gnAutomapHeight)
             {
                 AUTOMAP_DrawFramedBox(nPixelX, nPixelY, nBoxWidth, nBoxHeight, gabInvHighlightColors[nColor], 0);
             }
@@ -501,7 +501,7 @@ static void INV_DrawSlotFrame(D2InvCompGridStrc* pCompGrid, int nColor)
     }
     const int nLeft = pCompGrid->rect.nLeft;
     const int nTop = pCompGrid->rect.nTop;
-    if (nLeft >= 0 && nLeft < gnAutomapWidth && nTop >= 0 && nTop < gnAutomapHeight_007A521C)
+    if (nLeft >= 0 && nLeft < gnAutomapWidth && nTop >= 0 && nTop < gnAutomapHeight)
     {
         AUTOMAP_DrawFramedBox(nLeft, nTop, pCompGrid->nWidth, pCompGrid->nHeight, gabInvHighlightColors[nColor], 0);
     }

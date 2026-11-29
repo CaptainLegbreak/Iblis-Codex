@@ -49041,14 +49041,14 @@
    "file": "Source/D2Client/Unknown_0045B5F0.cpp",
    "form": "declared_owner",
    "fwd": null,
-   "head": "extern int gnScreenWidth_0071146C = ",
+   "head": "extern int gnScreenWidth = ",
    "model": {
     "k": "prim",
     "kind": "s",
     "name": "int",
     "size": 4
    },
-   "name": "gnScreenWidth_0071146C",
+   "name": "gnScreenWidth",
    "pointers": [],
    "region": "data",
    "size": 4,

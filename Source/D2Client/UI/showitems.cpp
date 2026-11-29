@@ -170,8 +170,8 @@ void __cdecl SHOWITEMS_DrawUnitNames()
 // build: symbol ?UI_GetPanelSlideMode@* 0x0045AE90
                 switch(UI_GetPanelSlideMode())
                 {
-                case 1:nProjectedX+=-(gnScreenWidth_0071146C/4);break;
-                case 2:nProjectedX+=gnScreenWidth_0071146C/4;break;
+                case 1:nProjectedX+=-(gnScreenWidth/4);break;
+                case 2:nProjectedX+=gnScreenWidth/4;break;
                 }
                 nX=nProjectedX;
                 nY=nProjectedY;
@@ -184,11 +184,11 @@ void __cdecl SHOWITEMS_DrawUnitNames()
                 nBottom=nY;
             }
             int nMinX=0;
-            int nMaxX=gnScreenWidth_0071146C;
+            int nMaxX=gnScreenWidth;
             switch(UI_GetPanelSlideMode())
             {
-            case 1:nMaxX=gnScreenWidth_0071146C/2-32;break;
-            case 2:nMinX=gnScreenWidth_0071146C/2;break;
+            case 1:nMaxX=gnScreenWidth/2-32;break;
+            case 2:nMinX=gnScreenWidth/2;break;
             }
             if(nX<nMinX || nX>nMaxX || nY<-8 || nY>gnScreenHeight-16)continue;
             pLabel->wszText[0].wChar=0;
