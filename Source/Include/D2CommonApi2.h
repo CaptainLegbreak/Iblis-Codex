@@ -63,7 +63,6 @@ struct D2UnitFindDataStrc;
 struct D2UnitStrc;
 struct Obj00619720;
 struct Obj00619EE0;
-struct Obj0061AFA0;
 struct Obj00625250;
 struct Obj006252B0;
 struct Obj006252D0;
@@ -128,7 +127,7 @@ int* __stdcall DUNGEON_GetWarpCoordinatesFromRoom(D2ActiveRoomStrc* ptRoom); // 
 int __stdcall DUNGEON_GetPortalFlagFromLevelId(int nPortalLevelId); // 0x0061AE30
 int __stdcall DUNGEON_GetTownLevelIdFromAct(D2DrlgActStrc* pAct); // 0x0061AE80
 void __stdcall DUNGEON_ToggleHasPortalFlag(D2ActiveRoomStrc* pRoom, int bReset); // 0x0061AED0
-extern "C" void __stdcall DUNGEON_SaveKilledUnitGUID(Obj0061AFA0* pObj, unsigned int dwValue); // 0x0061AFA0
+void __stdcall DUNGEON_SaveKilledUnitGUID(D2ActiveRoomStrc* pRoom, int nUnitGUID); // 0x0061AFA0
 int __stdcall ENVIRONMENT_GetPeriodOfDayFromAct(D2DrlgActStrc* pAct, int* pBaseTime); // 0x0061C100
 D2LevelsTxt* __stdcall DATATBLS_GetLevelsTxtRecord(int nLevelId); // 0x0061DB70
 unsigned char __stdcall DATATBLS_GetNoPerFromLevelsTxt(int nLevelId); // 0x0061DBE0

@@ -86,7 +86,7 @@ static unsigned int __stdcall CCMD_CanClientJoinGame(int nGameId, int nVersion, 
     }
     else
     {
-        for (D2ClientStrc* pClient = sub_00539070_GetClientList(pGame); pClient; pClient = CLIENTS_GetNext(pClient))
+        for (D2ClientStrc* pClient = CLIENTS_GetFirstClient(pGame); pClient; pClient = CLIENTS_GetNext(pClient))
         {
             const char* szName = CLIENTS_GetName(pClient);
             if (szName && !SStrCmpI(szName, szClientName, 16))

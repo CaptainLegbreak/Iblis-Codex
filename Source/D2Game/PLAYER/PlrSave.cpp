@@ -202,9 +202,7 @@ extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
 
 
-extern "C" int __stdcall SUNIT_GetInteractInfo(D2UnitStrc* pUnit, int* pUnitType, int* pUnitGUID); // 0x00554100
-
-
+int __stdcall SUNIT_GetInteractInfo(D2UnitStrc* pUnit, int* pUnitType, int* pUnitGUID); // 0x00554100
 int __fastcall sub_00564CA0_Return1(D2UnitStrc* pItem); // 0x00564CA0
 
 
@@ -290,12 +288,8 @@ D2SaveHeaderStrc* __fastcall CLIENTS_GetSaveHeader(D2ClientStrc* pClient); // 0x
 
 void __fastcall D2GAME_SetSaveLoadComplete(D2ClientStrc* pClient); // 0x00538F80
 
-
 extern "C" void __fastcall CLIENTS_GetCharSaveTransactionToken(D2ClientStrc* pClient, unsigned int* pOut); // 0x00539300
-
 extern "C" void __fastcall CLIENTS_GetClientInfo(D2ClientStrc* pClient, unsigned int* pOut); // 0x00539310
-
-
 extern "C" const char gszSaveFormat_006D4230[]; // 0x006D4230
 
 extern "C" const char gszFileModeWb[]; // 0x006D69E0
@@ -621,17 +615,11 @@ extern "C" int __cdecl _stricmp(const char*,const char*); // 0x006841E9
 void __fastcall CLIENTS_SetFlags(D2ClientStrc*,unsigned short); // 0x00538630
 
 
-void __fastcall CLIENTS_SetGuildFlags(D2ClientStrc*,int); // 0x00539120
-
+void __fastcall CLIENTS_SetGuildFlags(D2ClientStrc* pClient, unsigned short nGuildFlags); // 0x00539120
 void __fastcall CLIENTS_SetGuildTag(D2ClientStrc*,char*); // 0x00539140
-
-void __fastcall CLIENTS_SetGuildName(D2ClientStrc*,char*); // 0x00539170
-
-void __fastcall CLIENTS_SetGuildEmblem(D2ClientStrc*,unsigned char,int,int); // 0x005391C0
-
-extern "C" void __fastcall CLIENTS_SetWeaponSwitch(D2ClientStrc* pClient, unsigned char bSwitchWeapon); // 0x00539230
-
-
+void __fastcall CLIENTS_SetGuildName(D2ClientStrc* pClient, const char* szGuildName); // 0x00539170
+void __fastcall CLIENTS_SetGuildEmblem(D2ClientStrc* pClient, unsigned char nBgColor, unsigned char nFgColor, unsigned char nEmblem); // 0x005391C0
+void __fastcall CLIENTS_SetWeaponSwitch(D2ClientStrc* pClient, unsigned char bSwitchWeapon); // 0x00539230
 #define SYSERROR_CORPSES 6
 
 struct _iobuf;
@@ -687,9 +675,7 @@ int __fastcall PLRSAVE_ReadCorpseSection(D2GameStrc* pGame, D2UnitStrc* pPlayer,
 int __stdcall PLRSAVE_ReadHotkeySection(D2UnitStrc* pPlayer, const unsigned char* pSection, unsigned int nSize, int* pSize); // 0x00533F70
 
 
-unsigned char __fastcall CLIENTS_GetWeaponSwitch(D2ClientStrc*); // 0x00539220
-
-
+unsigned char __fastcall CLIENTS_GetWeaponSwitch(D2ClientStrc* pClient); // 0x00539220
 static int __stdcall PLRSAVE_ReadLegacyMerc(D2GameStrc* pGame, D2UnitStrc* pPlayer, unsigned char* pSection, unsigned int nVersion, unsigned int nSize, int* pSize);
 
 static void __stdcall PLRSAVE_SaveToClient(int bInteractsWithPlayer, D2GameStrc* pGame, D2UnitStrc* pPlayer, D2ClientStrc* pClient);
@@ -707,7 +693,7 @@ struct D2NpcControlStrc
 };
 
 
-extern "C" D2MonsterInteractStrc* __fastcall MONSTER_GetMonInteract(D2UnitStrc* pUnit);                           // 0x00535E80
+D2MonsterInteractStrc* __fastcall MONSTER_GetMonInteract(D2UnitStrc* pUnit);                           // 0x00535E80
 
 struct D2NpcVendorStateStrc
 {

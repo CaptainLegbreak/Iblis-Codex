@@ -2594,7 +2594,7 @@ void __fastcall SKILLS_SetMonsterComponent(D2UnitStrc* pUnit, unsigned char nCom
 }
 
 // 0x00538650
-extern "C" __declspec(dllexport) void __fastcall CLIENTS_ToggleFlag(D2ClientStrc* pClient, unsigned short wMask, int bSet)
+void __fastcall CLIENTS_ToggleFlag(D2ClientStrc* pClient, unsigned short wMask, int bSet)
 {
     if (bSet)
     {
@@ -2737,13 +2737,13 @@ int __fastcall CLIENTS_GetCanonicalName(const char* szName, char* szGameName)
 }
 
 // 0x00539070
-extern "C" __declspec(dllexport) D2ClientStrc* __fastcall CLIENTS_GetFirstClient(D2GameStrc* pGame)
+D2ClientStrc* __fastcall CLIENTS_GetFirstClient(D2GameStrc* pGame)
 {
     return pGame->pClientList;
 }
 
 // 0x00539080
-extern "C" __declspec(dllexport) D2ClientStrc* __fastcall CLIENTS_GetNext(D2ClientStrc* pClient)
+D2ClientStrc* __fastcall CLIENTS_GetNext(D2ClientStrc* pClient)
 {
     return pClient->pNext;
 }
@@ -2755,43 +2755,43 @@ int __fastcall CLIENTS_GetClientState(D2ClientStrc* pClient)
 }
 
 // 0x00539110
-extern "C" __declspec(dllexport) unsigned short __fastcall CLIENTS_GetGuildFlags(D2ClientStrc* pClient)
+unsigned short __fastcall CLIENTS_GetGuildFlags(D2ClientStrc* pClient)
 {
     return pClient->nGuildFlags;
 }
 
 // 0x00539120
-extern "C" __declspec(dllexport) void __fastcall CLIENTS_SetGuildFlags(D2ClientStrc* pClient, unsigned short nGuildFlags)
+void __fastcall CLIENTS_SetGuildFlags(D2ClientStrc* pClient, unsigned short nGuildFlags)
 {
     pClient->nGuildFlags = nGuildFlags;
 }
 
 // 0x00539130
-extern "C" __declspec(dllexport) void __fastcall CLIENTS_GetGuildTag(D2ClientStrc* pClient, unsigned int* pGuildTag)
+void __fastcall CLIENTS_GetGuildTag(D2ClientStrc* pClient, unsigned int* pGuildTag)
 {
     *pGuildTag = pClient->dwGuildTag;
 }
 
 // 0x00539140
-extern "C" __declspec(dllexport) void __fastcall CLIENTS_SetGuildTag(D2ClientStrc* pClient, const unsigned int* pGuildTag)
+void __fastcall CLIENTS_SetGuildTag(D2ClientStrc* pClient, const unsigned int* pGuildTag)
 {
     pClient->dwGuildTag = *pGuildTag;
 }
 
 // 0x00539150
-extern "C" __declspec(dllexport) void __fastcall CLIENTS_GetGuildName(D2ClientStrc* pClient, char* szGuildName)
+void __fastcall CLIENTS_GetGuildName(D2ClientStrc* pClient, char* szGuildName)
 {
     strcpy(szGuildName, pClient->szGuildName);
 }
 
 // 0x00539170
-extern "C" __declspec(dllexport) void __fastcall CLIENTS_SetGuildName(D2ClientStrc* pClient, const char* szGuildName)
+void __fastcall CLIENTS_SetGuildName(D2ClientStrc* pClient, const char* szGuildName)
 {
     strcpy(pClient->szGuildName, szGuildName);
 }
 
 // 0x00539190
-extern "C" __declspec(dllexport) void __fastcall CLIENTS_GetGuildEmblem(D2ClientStrc* pClient, unsigned char* pBgColor, unsigned char* pFgColor, unsigned char* pEmblem)
+void __fastcall CLIENTS_GetGuildEmblem(D2ClientStrc* pClient, unsigned char* pBgColor, unsigned char* pFgColor, unsigned char* pEmblem)
 {
     *pBgColor = pClient->nGuildBgColor;
     *pFgColor = pClient->nGuildFgColor;
@@ -2799,7 +2799,7 @@ extern "C" __declspec(dllexport) void __fastcall CLIENTS_GetGuildEmblem(D2Client
 }
 
 // 0x005391C0
-extern "C" __declspec(dllexport) void __fastcall CLIENTS_SetGuildEmblem(D2ClientStrc* pClient, unsigned char nBgColor, unsigned char nFgColor, unsigned char nEmblem)
+void __fastcall CLIENTS_SetGuildEmblem(D2ClientStrc* pClient, unsigned char nBgColor, unsigned char nFgColor, unsigned char nEmblem)
 {
     pClient->nGuildBgColor = nBgColor;
     pClient->nGuildFgColor = nFgColor;
@@ -2807,13 +2807,13 @@ extern "C" __declspec(dllexport) void __fastcall CLIENTS_SetGuildEmblem(D2Client
 }
 
 // 0x00539210
-extern "C" __declspec(dllexport) int __fastcall CLIENTS_GetExperienceLoss(D2ClientStrc* pClient)
+int __fastcall CLIENTS_GetExperienceLoss(D2ClientStrc* pClient)
 {
     return pClient->nExpLoss;
 }
 
 // 0x00539220
-extern "C" __declspec(dllexport) unsigned char __fastcall CLIENTS_GetWeaponSwitch(D2ClientStrc* pClient)
+unsigned char __fastcall CLIENTS_GetWeaponSwitch(D2ClientStrc* pClient)
 {
     return pClient->bSwitchWeapon;
 }
@@ -2826,7 +2826,7 @@ inline void W11_InlineFixRoomUnits(D2ActiveRoomStrc* pRoom, D2ClientStrc* pClien
 }
 
 // 0x00539230
-extern "C" __declspec(dllexport) void __fastcall CLIENTS_SetWeaponSwitch(D2ClientStrc* pClient, unsigned char bSwitchWeapon)
+void __fastcall CLIENTS_SetWeaponSwitch(D2ClientStrc* pClient, unsigned char bSwitchWeapon)
 {
     pClient->bSwitchWeapon = bSwitchWeapon;
 }
@@ -2866,13 +2866,13 @@ void __fastcall CLIENTS_PacketDataList_Reset(D2ClientStrc* pClient, D2PacketData
 }
 
 // 0x005392D0
-extern "C" __declspec(dllexport) D2PacketDataStrc* __fastcall CLIENTS_PacketDataList_GetTail(D2ClientStrc* pClient)
+D2PacketDataStrc* __fastcall CLIENTS_PacketDataList_GetTail(D2ClientStrc* pClient)
 {
     return pClient->pPacketDataTail;
 }
 
 // 0x005392E0
-extern "C" __declspec(dllexport) D2PacketDataStrc* __fastcall CLIENTS_PacketDataList_GetHead(D2ClientStrc* pClient)
+D2PacketDataStrc* __fastcall CLIENTS_PacketDataList_GetHead(D2ClientStrc* pClient)
 {
     return pClient->pPacketDataHead;
 }

@@ -40113,7 +40113,7 @@
     {
      "va": "0x00535E80",
      "length": 23,
-     "name": "@MONSTER_GetMonInteract@4"
+     "name": "?MONSTER_GetMonInteract@@YIPAUD2MonsterInteractStrc@@PAUD2UnitStrc@@@Z"
     }
    ]
   },
@@ -40404,7 +40404,7 @@
     {
      "va": "0x00538410",
      "length": 194,
-     "name": "?CLIENTS_SendUnitIfOutsideAdjacentRooms@@YIXPAUClient@@PAUUnit@@@Z"
+     "name": "?CLIENTS_SendUnitIfOutsideAdjacentRooms@@YIXPAUD2ClientStrc@@PAUD2UnitStrc@@@Z"
     },
     {
      "va": "0x005384E0",
@@ -40454,7 +40454,7 @@
     {
      "va": "0x00538650",
      "length": 27,
-     "name": "@CLIENTS_ToggleFlag@12"
+     "name": "?CLIENTS_ToggleFlag@@YIXPAUD2ClientStrc@@GH@Z"
     },
     {
      "va": "0x00538670",
@@ -40592,12 +40592,12 @@
     {
      "va": "0x00539070",
      "length": 7,
-     "name": "@CLIENTS_GetFirstClient@4"
+     "name": "?CLIENTS_GetFirstClient@@YIPAUD2ClientStrc@@PAUD2GameStrc@@@Z"
     },
     {
      "va": "0x00539080",
      "length": 7,
-     "name": "@CLIENTS_GetNext@4"
+     "name": "?CLIENTS_GetNext@@YIPAUD2ClientStrc@@PAU1@@Z"
     },
     {
      "va": "0x00539090",
@@ -40617,42 +40617,42 @@
     {
      "va": "0x00539110",
      "length": 8,
-     "name": "@CLIENTS_GetGuildFlags@4"
+     "name": "?CLIENTS_GetGuildFlags@@YIGPAUD2ClientStrc@@@Z"
     },
     {
      "va": "0x00539120",
      "length": 8,
-     "name": "@CLIENTS_SetGuildFlags@8"
+     "name": "?CLIENTS_SetGuildFlags@@YIXPAUD2ClientStrc@@G@Z"
     },
     {
      "va": "0x00539130",
      "length": 9,
-     "name": "@CLIENTS_GetGuildTag@8"
+     "name": "?CLIENTS_GetGuildTag@@YIXPAUD2ClientStrc@@PAI@Z"
     },
     {
      "va": "0x00539140",
      "length": 9,
-     "name": "@CLIENTS_SetGuildTag@8"
+     "name": "?CLIENTS_SetGuildTag@@YIXPAUD2ClientStrc@@PBI@Z"
     },
     {
      "va": "0x00539150",
      "length": 21,
-     "name": "@CLIENTS_GetGuildName@8"
+     "name": "?CLIENTS_GetGuildName@@YIXPAUD2ClientStrc@@PAD@Z"
     },
     {
      "va": "0x00539170",
      "length": 30,
-     "name": "@CLIENTS_SetGuildName@8"
+     "name": "?CLIENTS_SetGuildName@@YIXPAUD2ClientStrc@@PBD@Z"
     },
     {
      "va": "0x00539190",
      "length": 37,
-     "name": "@CLIENTS_GetGuildEmblem@16"
+     "name": "?CLIENTS_GetGuildEmblem@@YIXPAUD2ClientStrc@@PAE11@Z"
     },
     {
      "va": "0x005391C0",
      "length": 31,
-     "name": "@CLIENTS_SetGuildEmblem@16"
+     "name": "?CLIENTS_SetGuildEmblem@@YIXPAUD2ClientStrc@@EEE@Z"
     },
     {
      "va": "0x005391E0",
@@ -40662,17 +40662,17 @@
     {
      "va": "0x00539210",
      "length": 7,
-     "name": "@CLIENTS_GetExperienceLoss@4"
+     "name": "?CLIENTS_GetExperienceLoss@@YIHPAUD2ClientStrc@@@Z"
     },
     {
      "va": "0x00539220",
      "length": 7,
-     "name": "@CLIENTS_GetWeaponSwitch@4"
+     "name": "?CLIENTS_GetWeaponSwitch@@YIEPAUD2ClientStrc@@@Z"
     },
     {
      "va": "0x00539230",
      "length": 7,
-     "name": "@CLIENTS_SetWeaponSwitch@8"
+     "name": "?CLIENTS_SetWeaponSwitch@@YIXPAUD2ClientStrc@@E@Z"
     },
     {
      "va": "0x00539240",
@@ -40692,12 +40692,12 @@
     {
      "va": "0x005392D0",
      "length": 7,
-     "name": "@CLIENTS_PacketDataList_GetTail@4"
+     "name": "?CLIENTS_PacketDataList_GetTail@@YIPAUD2PacketDataStrc@@PAUD2ClientStrc@@@Z"
     },
     {
      "va": "0x005392E0",
      "length": 7,
-     "name": "@CLIENTS_PacketDataList_GetHead@4"
+     "name": "?CLIENTS_PacketDataList_GetHead@@YIPAUD2PacketDataStrc@@PAUD2ClientStrc@@@Z"
     },
     {
      "va": "0x005392F0",
@@ -42173,7 +42173,7 @@
     {
      "va": "0x00541860",
      "length": 23,
-     "name": "@AIGENERAL_GetAiControlFromUnit@4"
+     "name": "?AIGENERAL_GetAiControlFromUnit@@YIPAUD2AiControlStrc@@PAUD2UnitStrc@@@Z"
     }
    ]
   },
@@ -42771,12 +42771,12 @@
     {
      "va": "0x00546FA0",
      "length": 7,
-     "name": "@OBJRGN_GetObjectControlFromGame@4"
+     "name": "?OBJRGN_GetObjectControlFromGame@@YIPAUD2ObjectControlStrc@@PAUD2GameStrc@@PAUD2ActiveRoomStrc@@@Z"
     },
     {
      "va": "0x00546FB0",
      "length": 10,
-     "name": "@OBJRGN_GetShrineDataFromGame@4"
+     "name": "?OBJRGN_GetShrineDataFromGame@@YIPAUD2ShrineDataStrc@@PAUD2GameStrc@@@Z"
     },
     {
      "va": "0x00546FC0",
@@ -42826,7 +42826,7 @@
     {
      "va": "0x00547390",
      "length": 15,
-     "name": "@OBJRGN_IncreaseHealingShrineCount@8"
+     "name": "?OBJRGN_IncreaseHealingShrineCount@@YIXPAUD2GameStrc@@H@Z"
     },
     {
      "va": "0x005473A0",
@@ -43997,7 +43997,7 @@
     {
      "va": "0x00554100",
      "length": 30,
-     "name": "_SUNIT_GetInteractInfo@12"
+     "name": "?SUNIT_GetInteractInfo@@YGHPAUD2UnitStrc@@PAH1@Z"
     },
     {
      "va": "0x00554120",
@@ -44007,7 +44007,7 @@
     {
      "va": "0x00554190",
      "length": 28,
-     "name": "_SUNIT_ResetInteractInfo@4"
+     "name": "?SUNIT_ResetInteractInfo@@YGXPAUD2UnitStrc@@@Z"
     },
     {
      "va": "0x005541B0",
@@ -44599,7 +44599,7 @@
     {
      "va": "0x0055B7E0",
      "length": 22,
-     "name": "@MONSTER_GetMonStatsTxtFromUnit@4"
+     "name": "?MONSTER_GetMonStatsTxtFromUnit@@YIPAUD2MonStatsTxt@@PAUD2UnitStrc@@@Z"
     }
    ]
   },
@@ -49452,7 +49452,7 @@
     {
      "va": "0x0058EE80",
      "length": 30,
-     "name": "@AIGENERAL_GetCurrentAiCommandFromUnit@4"
+     "name": "?AIGENERAL_GetCurrentAiCommandFromUnit@@YIPAUD2AiCmdStrc@@PAUD2UnitStrc@@@Z"
     },
     {
      "va": "0x0058EEA0",
@@ -49476,7 +49476,7 @@
     {
      "va": "0x0058F000",
      "length": 43,
-     "name": "_AIGENERAL_GetMapAiFromUnit@4"
+     "name": "?AIGENERAL_GetMapAiFromUnit@@YGPAPAUD2MapAIStrc@@PAUD2UnitStrc@@@Z"
     },
     {
      "va": "0x0058F030",
@@ -52956,7 +52956,7 @@
     {
      "va": "0x005A4EE0",
      "length": 15,
-     "name": "@MONSTERMODE_IsMonster@4"
+     "name": "?MONSTERMODE_IsMonster@@YIHPAUD2UnitStrc@@@Z"
     },
     {
      "va": "0x005A4EF0",
@@ -62157,7 +62157,7 @@
     {
      "va": "0x0061AFA0",
      "length": 37,
-     "name": "_DUNGEON_SaveKilledUnitGUID@8"
+     "name": "?DUNGEON_SaveKilledUnitGUID@@YGXPAUD2ActiveRoomStrc@@H@Z"
     },
     {
      "va": "0x0061AFD0",
@@ -68304,7 +68304,7 @@
     {
      "va": "0x006492A0",
      "length": 29,
-     "name": "_sub_006492A0@16"
+     "name": "?PATH_ComputeSquaredDistance@@YGHHHHH@Z"
     },
     {
      "va": "0x006492C0",

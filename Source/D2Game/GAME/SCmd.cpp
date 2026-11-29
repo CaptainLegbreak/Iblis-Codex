@@ -186,9 +186,7 @@ unsigned short __fastcall PLAYERLIST_GetFlags(D2UnitStrc* pPlayer1, D2UnitStrc* 
 
 int __fastcall SCMD_SendSocketedItems(D2ClientStrc* pClient, D2UnitStrc* pItem, int nFlags); // 0x0053EA50
 
-D2PacketDataStrc* __fastcall CLIENTS_PacketDataList_GetHead(D2ClientStrc*); // 0x005392E0
-
-
+D2PacketDataStrc* __fastcall CLIENTS_PacketDataList_GetHead(D2ClientStrc* pClient); // 0x005392E0
 static int __stdcall SCMD_ShouldSendMinionLifeUpdate(D2UnitStrc*, D2UnitStrc*, int);
 
 static int __stdcall SCMD_ShouldSendPartyLifeUpdate(D2UnitStrc* pUnit, int nLifePercentage, int nLevelId, D2UnitStrc* pPlayer); // 0x0053CC90
@@ -212,12 +210,9 @@ extern "C" const char gszSCmdSourceFile[];                                      
 #define offsetof(s, m) ((unsigned int)&(((s*)0)->m))
 
 
-extern "C" unsigned short __fastcall CLIENTS_GetGuildFlags(D2ClientStrc* pClient);                                 // 0x00539110
-
-extern "C" void __fastcall CLIENTS_GetGuildTag(D2ClientStrc* pClient, unsigned int* pOut);                       // 0x00539130
-
-extern "C" void __fastcall CLIENTS_GetGuildName(D2ClientStrc* pClient, char* pDst);                               // 0x00539150
-
+unsigned short __fastcall CLIENTS_GetGuildFlags(D2ClientStrc* pClient);                                 // 0x00539110
+void __fastcall CLIENTS_GetGuildTag(D2ClientStrc* pClient, unsigned int* pGuildTag);                       // 0x00539130
+void __fastcall CLIENTS_GetGuildName(D2ClientStrc* pClient, char* szGuildName);                               // 0x00539150
 void __fastcall PLAYERPETS_SendPetsToClient(D2ClientStrc* pClient, D2UnitStrc* pPlayer);               // 0x00574F80
 
 enum { HEADER = 0x40 };

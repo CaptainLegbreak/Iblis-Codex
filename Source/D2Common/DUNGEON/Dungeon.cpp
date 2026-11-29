@@ -71,8 +71,6 @@ struct Unicode;
 
 struct Room;
 
-struct Obj0061AFA0;
-
 struct D2ActiveRoomStrc;
 
 struct D2UnitStrc;
@@ -186,8 +184,6 @@ D2SeedStrc* __stdcall ITEMS_GetItemSeed(D2UnitStrc* pItem); // 0x00627D90
 void __fastcall DRLGPRESET_GetTombStoneTileCoords(D2DrlgRoomStrc* pDrlgRoom, D2CoordStrc** ppTombStoneTiles, int* pnTombStoneTiles); // 0x00666A80
 
 enum { ROOM_SLOT = 0 };
-
-struct Obj0061AFA0 { unsigned char bUnknown00[0x14]; unsigned char bIndex14; unsigned char bUnknown15[0x23]; unsigned int dwRing38[4]; };
 
 struct D2CoordStrc;
 
@@ -1408,10 +1404,12 @@ void __stdcall DUNGEON_SetActCallbackFunc(D2DrlgActStrc* pAct, ACTCALLBACKFN pAc
 }
 
 // 0x0061AFA0
-extern "C" __declspec(dllexport) void __stdcall DUNGEON_SaveKilledUnitGUID(Obj0061AFA0* pObj, unsigned int dwValue) {
-    if (pObj) {
-        pObj->dwRing38[pObj->bIndex14] = dwValue;
-        pObj->bIndex14 = (pObj->bIndex14 + 1) & 3;
+void __stdcall DUNGEON_SaveKilledUnitGUID(D2ActiveRoomStrc* pRoom, int nUnitGUID)
+{
+    if (pRoom)
+    {
+        pRoom->nLastDeadGUIDs[pRoom->nCurrentDeathIndex] = nUnitGUID;
+        pRoom->nCurrentDeathIndex = (pRoom->nCurrentDeathIndex + 1) & 3;
     }
 }
 
