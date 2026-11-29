@@ -2415,7 +2415,7 @@ void __fastcall SKILLDESC_DescAttackRatingOffhand(D2UnitStrc* pUnit, D2SkillStrc
 int __fastcall SKILLDESC_WeaponDamageCallback(D2UnitStrc* pUnit, int* pMinDamage, int* pMaxDamage, int* pColor, int nBonus, int nAdd, D2SkillStrc* pSkill, int nSrcDam, D2UnitStrc* pItem)
 {
     SKILLDESC_GetWeaponDamage(pMinDamage, pMaxDamage, pColor, nAdd, pSkill, nSrcDam, pItem, 0, pUnit, nBonus);
-    return sub_004E89A0_GetElementalDamage(pUnit, pMinDamage, pMaxDamage, pColor, pSkill);
+    return SKILLDESC_GetElementalDamage(pUnit, pMinDamage, pMaxDamage, pColor, pSkill);
 }
 
 // 0x004E9660
@@ -2427,7 +2427,7 @@ static void __stdcall SKILLDESC_AddScaledWeaponDamage(D2UnitStrc* pUnit, int* pM
     int nMin = 0;
     int nMax = 0;
     SKILLDESC_GetWeaponDamage(&nMin, &nMax, pColor, 0, pSkill, 128, pItem, 0, pUnit, 0);
-    sub_004E89A0_GetElementalDamage(pUnit, &nMin, &nMax, pColor, pSkill);
+    SKILLDESC_GetElementalDamage(pUnit, &nMin, &nMax, pColor, pSkill);
     *pMinDamage += nMin * nRatio / 128;
     *pMaxDamage += nMax * nRatio / 128;
 }
@@ -2868,7 +2868,7 @@ static inline int ApplyRatio_Inline(int nValue, int nMultiplier, int nDivisor)
 }
 
 // 0x004E89A0
-int __stdcall sub_004E89A0_GetElementalDamage(D2UnitStrc* pUnit, int* pMinDamage, int* pMaxDamage, int* pColor, D2SkillStrc* pSkill)
+int __stdcall SKILLDESC_GetElementalDamage(D2UnitStrc* pUnit, int* pMinDamage, int* pMaxDamage, int* pColor, D2SkillStrc* pSkill)
 {
     for (int i = 0; i < 4; ++i)
     {
@@ -3108,7 +3108,7 @@ void __fastcall SKILLDESC_DrawWeaponAndElemDamage(D2UnitStrc* pUnit, D2SkillStrc
     int nWeaponMaxOutput = 0;
     int nWeaponColor = 0;
     SKILLDESC_GetWeaponDamage(&nWeaponMinOutput, &nWeaponMaxOutput, &nWeaponColor, 0, pSkill, 0x80, 0, 0, pUnit, 0);
-    sub_004E89A0_GetElementalDamage(pUnit, &nWeaponMinOutput, &nWeaponMaxOutput, &nWeaponColor, pSkill);
+    SKILLDESC_GetElementalDamage(pUnit, &nWeaponMinOutput, &nWeaponMaxOutput, &nWeaponColor, pSkill);
 
     int nMin = 0;
     int nMax = 0;
@@ -3447,7 +3447,7 @@ void __fastcall SKILLDESC_DrawWeaponDamageWithParam(D2UnitStrc* pUnit, D2SkillSt
     const int nParam = !pRecord ? 0 : pRecord->dwParam[4];
     nMin += nParam * nMin / 100;
     nMax += nParam * nMax / 100;
-    sub_004E89A0_GetElementalDamage(pUnit, &nMin, &nMax, &nColor, pSkill);
+    SKILLDESC_GetElementalDamage(pUnit, &nMin, &nMax, &nColor, pSkill);
     SKILLDESC_DrawDamageRange(nMin, nMax, nColor, nY, nLeft, nRight);
 }
 
@@ -3541,7 +3541,7 @@ void __fastcall SKILLDESC_DrawKickDamagePercent(D2UnitStrc* pUnit, D2SkillStrc* 
             STATLIST_MergeStatLists(pUnit, pOther, 0);
         }
 
-        sub_004E89A0_GetElementalDamage(pUnit, &nMin, &nMax, &nColor, pSkill);
+        SKILLDESC_GetElementalDamage(pUnit, &nMin, &nMax, &nColor, pSkill);
         if (pWeapon)
         {
             STATLIST_MergeStatLists(pUnit, pWeapon, 1);
@@ -3572,7 +3572,7 @@ void __fastcall SKILLDESC_DrawDescWeaponAndElemDamage(D2UnitStrc* pUnit, D2Skill
     const int nBonus = SKILLS_EvaluateSkillDescFormula(pUnit, pSkillDescTxt->dwDamCalc[0], nSkillId, nSkillLevel);
     const int nAdd = SKILLS_EvaluateSkillDescFormula(pUnit, pSkillDescTxt->dwDamCalc[1], nSkillId, nSkillLevel);
     SKILLDESC_GetWeaponDamage(&nMin, &nMax, &nColor, nAdd, pSkill, 0x80, 0, 0, pUnit, nBonus);
-    sub_004E89A0_GetElementalDamage(pUnit, &nMin, &nMax, &nColor, pSkill);
+    SKILLDESC_GetElementalDamage(pUnit, &nMin, &nMax, &nColor, pSkill);
 
     int nElemMin = 0;
     int nElemMax = 0;
@@ -4558,7 +4558,7 @@ static inline int SkillParam_0D0(int nSkillId, int nLevel)
 }
 
 // 0x004EDCA0
-static int __stdcall sub_004EDCA0_AddElemDamageOverTime(D2UnitStrc* pUnit, Unicode* wszText, D2SkillsTxt* pSkillsTxt, int nSkillId, int nSkillLevel)
+static int __stdcall SKILLDESC_AddElemDamageOverTime(D2UnitStrc* pUnit, Unicode* wszText, D2SkillsTxt* pSkillsTxt, int nSkillId, int nSkillLevel)
 {
     const int nLength = SKILLS_GetElementalLength(pUnit, nSkillId, nSkillLevel, 0);
     int nMin = SKILLS_GetMinElemDamage(pUnit, nSkillId, nSkillLevel, 1);
@@ -5129,7 +5129,7 @@ void __fastcall SKILLDESC_DrawSkillWeaponLine(D2UnitStrc* pUnit, D2SkillStrc* pS
     nBonus = SKILLS_EvaluateSkillDescFormula(pUnit, pSkillDescTxt->dwDamCalc[0], SKILLS_GetSkillIdFromSkill(pSkill, gszSkillDescFile, 0x98C), nLevel);
     const int nAdd = SKILLS_EvaluateSkillDescFormula(pUnit, pSkillDescTxt->dwDamCalc[1], SKILLS_GetSkillIdFromSkill(pSkill, gszSkillDescFile, 0x98D), nLevel);
     SKILLDESC_GetWeaponDamage(&nMin, &nMax, &nColor, nAdd, pSkill, 0x80, 0, 0, pUnit, nBonus);
-    sub_004E89A0_GetElementalDamage(pUnit, &nMin, &nMax, &nColor, pSkill);
+    SKILLDESC_GetElementalDamage(pUnit, &nMin, &nMax, &nColor, pSkill);
     D2SkillsTxt* const pTxt = pSkillsTxt;
     if (pTxt->nSrcDam != 0x80)
     {
@@ -6249,7 +6249,7 @@ int __fastcall SKILLDESC_AddSkillLine(D2UnitStrc* pUnit, Unicode* wszText, D2Ski
     case 14:
         AppendString(wszText, nStringA);
         AppendString(wszText, nStringB);
-        sub_004EDCA0_AddElemDamageOverTime(pUnit, wszText, pSkillsTxt, nSkillId, nSkillLevel);
+        SKILLDESC_AddElemDamageOverTime(pUnit, wszText, pSkillsTxt, nSkillId, nSkillLevel);
         break;
 
     case 15:

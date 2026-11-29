@@ -1746,7 +1746,7 @@ void __fastcall UI_OpenGoldPanel(int nMode)
 
     if (nMode == 2)
     {
-        sub_004B90B0_SendState();
+        MONSTER_SendState();
         return;
     }
     if (nMode == 3 || nMode == 7 || nMode == 6)

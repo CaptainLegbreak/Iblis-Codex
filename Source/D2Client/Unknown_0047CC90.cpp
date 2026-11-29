@@ -1920,7 +1920,7 @@ void __cdecl MINIPANEL_LoadResolution()
 }
 
 // 0x0047F210
-int __cdecl sub_0047F210_IsMouseInSlots()
+int __cdecl ESCMENU_IsMouseInSlots()
 {
     const int nX = sub_00468730();
     const int nY = sub_00468740();

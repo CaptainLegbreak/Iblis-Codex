@@ -318,7 +318,7 @@ void __fastcall WARDENCLIENT_ToggleEscMenuUIState(int bSaveState, int nMenu); //
 int __cdecl MINIPANEL_IsAnyPanelOpen(); // 0x0047EA60
 int __cdecl MINIPANEL_IsAnyLeftPanelOpen(); // 0x0047EB50
 void __cdecl MINIPANEL_LoadResolution(); // 0x0047F1D0
-int __cdecl sub_0047F210_IsMouseInSlots(); // 0x0047F210
+int __cdecl ESCMENU_IsMouseInSlots(); // 0x0047F210
 void __fastcall MINIPANEL_ShowPage2(D2OptionEntryStrc* pEntry, SMSGHANDLER_PARAMS* pMsg); // 0x0047F310
 void __fastcall MINIPANEL_ShowPage3(D2OptionEntryStrc* pEntry, SMSGHANDLER_PARAMS* pMsg); // 0x0047F340
 void __fastcall MINIPANEL_ShowPage4(D2OptionEntryStrc* pEntry, SMSGHANDLER_PARAMS* pMsg); // 0x0047F3A0
@@ -701,7 +701,7 @@ void __cdecl MONSTER_DrawDialogHover(); // 0x004B8730
 void __cdecl MONSTER_ClearTradeGold(); // 0x004B8920
 void __fastcall MONSTER_CloseWait(int bReopen); // 0x004B8940
 int __cdecl CUNIT_IsTrading(); // 0x004B8A10
-void __cdecl sub_004B8CB0_BeginTradeWait(); // 0x004B8CB0
+void __cdecl MONSTER_BeginTradeWait(); // 0x004B8CB0
 void __fastcall MONSTER_SendGoldRequest(unsigned long nGold); // 0x004B9110
 void __cdecl sub_004B91F0_CloseWait(); // 0x004B91F0
 void __fastcall sub_004B92B0_StorePacketText(const D2GSPacketSrv5E* pPacket); // 0x004B92B0
@@ -841,7 +841,7 @@ void __fastcall sub_004E4020_Nop(D2UnitStrc* pUnit); // 0x004E4020
 float __stdcall GFXUTIL_VectorLength(float fX, float fY); // 0x004E4130
 void __fastcall SKILLDESC_UpdateEnvironSounds(unsigned int dwTick); // 0x004E42E0
 int __stdcall SKILLDESC_IsStatGroupUniform(D2UnitStrc* pUnit, D2StatListStrc* pStatList, int nStatId, int nValue, D2ItemStatCostTxt* pRecord, int* pIsSame); // 0x004E4CE0
-int __stdcall sub_004E89A0_GetElementalDamage(D2UnitStrc* pUnit, int* pMinDamage, int* pMaxDamage, int* pColor, D2SkillStrc* pSkill); // 0x004E89A0
+int __stdcall SKILLDESC_GetElementalDamage(D2UnitStrc* pUnit, int* pMinDamage, int* pMaxDamage, int* pColor, D2SkillStrc* pSkill); // 0x004E89A0
 void __fastcall SKILLDESC_DrawWeaponPhysElemDamage(D2UnitStrc* pUnit, D2SkillStrc* pSkill, D2SkillsTxt* pSkillsTxt, int nSkillLevel, int nLeft, int nY, int nRight); // 0x004EAD60
 void __fastcall SKILLDESC_DrawSkillPanel(D2UnitStrc* pUnit, D2SkillStrc* pSkill, int nSlot); // 0x004ED570
 void __fastcall SKILLDESC_RefreshSkills(D2UnitStrc* pUnit); // 0x004EDA20
@@ -934,7 +934,7 @@ void __cdecl INV_SetupPanelButtons(); // 0x00487ED0
 void __stdcall INV_DrawRecipeScroll(); // 0x0048BC10
 void __fastcall TEXT_OpenTextData(D2UnitStrc* pUnit, D2ClientTextDataStrc* pTextData); // 0x0049FF90
 int __fastcall NPCMENU_HandleTradeClick(D2UnitStrc* pPlayer, D2UnitStrc* pItem, int nMode, int nX, int nY, int nArg, int bCheckTick, int bRepairAll); // 0x004B3870
-extern "C" void __cdecl sub_004B90B0_SendState(); // 0x004B90B0
+extern "C" void __cdecl MONSTER_SendState(); // 0x004B90B0
 extern char gszClientCharName[16]; // 0x007A05C4
 extern int gbGameServerReady; // 0x007A0618
 extern int gbLeavingGame; // 0x007A0620
@@ -1362,7 +1362,7 @@ void __cdecl sub_00473CA0_Empty(); // 0x00473CA0
 void __fastcall VIEW_SetViewDirty(D2ViewStrc* pView); // 0x00475FF0
 void __fastcall PALSHIFT_LoadPalShift(int nMonsterId); // 0x00477170
 int __fastcall INV_RollUnitValue(D2UnitStrc* pUnit, unsigned short nOffset); // 0x00477620
-void __cdecl sub_00477DA0_SendPacket6B(); // 0x00477DA0
+void __cdecl INV_SendPacket6B(); // 0x00477DA0
 void __fastcall MSG_SendPvpCommand(int nCommand, int nUnitId, int bSet); // 0x00478740
 void __fastcall MSG_SendPartyCommand(int nCommand, int nUnitId); // 0x00478780
 D2CelFileStrc* __fastcall ARCHIVE_LoadCellFileWithFileSize(const char* szFile, unsigned int* pFileSize, int nType); // 0x00478950

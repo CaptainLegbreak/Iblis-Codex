@@ -953,7 +953,7 @@ static void __stdcall SKILLDESC_AddScaledWeaponDamage(D2UnitStrc* pUnit, int* pM
     int nMin = 0;
     int nMax = 0;
     SKILLDESC_GetWeaponDamage(&nMin, &nMax, pColor, 0, pSkill, 128, pItem, 0, pUnit, 0);
-    sub_004E89A0_GetElementalDamage(pUnit, &nMin, &nMax, pColor, pSkill);
+    SKILLDESC_GetElementalDamage(pUnit, &nMin, &nMax, pColor, pSkill);
     *pMinDamage += nMin * nRatio / 128;
     *pMaxDamage += nMax * nRatio / 128;
 }

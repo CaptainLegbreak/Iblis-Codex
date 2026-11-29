@@ -76,7 +76,7 @@ extern const int gaMissileVelocityPair[]; // 0x006DBAA0
 extern const int gaMissileVelocityCharged[]; // 0x006DBB38
 
 // 0x004DF4B0
-static inline void sub_004DF4B0_DrawCellNode(D2ViewStrc* pView, D2ViewNodeStrc* pNode, int nArg)
+static inline void SKILLS_DrawCellNode(D2ViewStrc* pView, D2ViewNodeStrc* pNode, int nArg)
 {
     const int bMode = sub_004F51D0_IsPerspective();
     if (pNode->nType & 1)
@@ -99,7 +99,7 @@ static inline void sub_004DF4B0_DrawCellNode(D2ViewStrc* pView, D2ViewNodeStrc* 
 }
 
 // 0x004DF510
-void __thiscall D2ViewStrc::sub_004DF510_DrawCellNodes()
+void __thiscall D2ViewStrc::SKILLS_DrawCellNodes()
 {
     const int nCells = tGrid.nSize;
     int nCount = nCells * nCells;
@@ -120,7 +120,7 @@ void __thiscall D2ViewStrc::sub_004DF510_DrawCellNodes()
             }
             else
             {
-                sub_004DF4B0_DrawCellNode(this, pNode, nArg);
+                SKILLS_DrawCellNode(this, pNode, nArg);
             }
         }
 

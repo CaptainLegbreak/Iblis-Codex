@@ -501,7 +501,7 @@ void __fastcall VIEW_PrepareSceneLighting(D2ViewStrc* pView)
     GFX_DrawWeatherLayers();
     if (pView->tGrid.dwFlags & gdwBitMasks[3])
     {
-        pView->sub_004DF510_DrawCellNodes();
+        pView->SKILLS_DrawCellNodes();
     }
     WALL2_UpdateFadingTileLights(pView);
     if (pView->tGrid.dwFlags & gdwBitMasks[1])
