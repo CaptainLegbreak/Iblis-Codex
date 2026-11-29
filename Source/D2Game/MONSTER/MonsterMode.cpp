@@ -2315,4 +2315,6 @@ int __fastcall MISSMODE_UnitFindCallback_CanCollideWithPlayerOrMonster(D2UnitStr
     return MONSTERMODE_CanCollideWithUnit(pArg->pGame, pArg->pMissile, pUnit, pArg->pOwner, pArg->pMissilesTxtRecord) != 0;
 }
 
+unsigned char gbModeReset[16] = { 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1 }; // 0x0073C6D0
+
 #include "gen/data/Source/D2Game/MONSTER/MonsterMode.inc"
