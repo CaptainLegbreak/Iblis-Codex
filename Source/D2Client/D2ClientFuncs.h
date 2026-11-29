@@ -993,3 +993,9 @@ extern D2TextCallback gpfnTextCallback; // 0x007BF258
 extern int gnEnvironLevelId; // 0x007C8C7C
 extern int gnEnvironSoundHandle; // 0x007C8C80
 extern int gnWeatherSoundHandle; // 0x007C8C84
+extern "C" int __cdecl PLAYER_GetScreenOffsetX(); // 0x0045AFC0
+extern "C" int __cdecl PLAYER_GetScreenOffsetY(); // 0x0045AFD0
+D2UnitGfxDataStrc* __fastcall CUNIT_GetGfxData(D2UnitStrc* pUnit); // 0x00463E10
+int __fastcall GFX_GetNodeValue(D2UnitStrc* pUnit, int nMode); // 0x0046E570
+void __cdecl CHAT_RecallChatLine(); // 0x0047B9C0
+extern int gnCofMemoryUsed; // 0x007A8918

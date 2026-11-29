@@ -91,10 +91,6 @@ int __stdcall sub_004F6480(D2GfxDataStrc* pContext, int nX, int nY, int nGamma, 
 void __cdecl GAME_ResetMouseState(); // 0x0044DA40
 
 
-extern "C" int __cdecl PLAYER_GetScreenOffsetX(); // 0x0045AFC0
-
-extern "C" int __cdecl PLAYER_GetScreenOffsetY(); // 0x0045AFD0
-
 
 
 void __fastcall SCMD_RegisterMsgHandlers(void* hWnd, D2MsgHandlerEntryStrc* pTable, unsigned int nCount); // 0x00451DB0
@@ -151,12 +147,8 @@ void __fastcall SPELLSEL_DrawSkillInfoBase(int nValue, D2SkillsTxt* pSkillsTxt, 
 
 
 
-void __cdecl CHAT_RecallChatLine(); // 0x0047B9C0
-
 
 extern const int gdwBitMasks[]; // 0x006CE268
-
-extern D2DataTablesStrc* sgptDataTables; // 0x00744304
 
 extern int gaSetPartialCounts_006DBD90[]; // 0x006DBD90
 

@@ -723,7 +723,7 @@ int __fastcall GFX_DrawUnitShadow(D2UnitStrc* pUnit); // 0x00471620
 void __fastcall sub_00472DA0(int nX, int nY, int nSubX, int nSubY); // 0x00472DA0
 void __fastcall sub_00472EC0(int nX, int nY, int nSubX, int nSubY); // 0x00472EC0
 void __fastcall VIEW_SetViewRects(D2ViewStrc* pView, int nLeft, int nTop, int nRight, int nBottom); // 0x00476000
-void __fastcall SCMD_StartTimedEffect(int nArg1, int nArg2, int nArg3, int nArg4); // 0x00476A80
+void __fastcall SCMD_StartTimedEffect(int nArg0, int nArg1, int nArg2, int nArg3); // 0x00476A80
 void __fastcall ROSTER_ToggleLoot(D2StoredUnitRecordStrc* pEntry); // 0x00479DA0
 void __fastcall ROSTER_ToggleMute(D2StoredUnitRecordStrc* pEntry); // 0x00479DE0
 void __fastcall ROSTER_ToggleSquelch(D2StoredUnitRecordStrc* pEntry); // 0x00479E20
