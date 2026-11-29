@@ -564,7 +564,7 @@ void __fastcall UNITS_SetTileUnitCoords(D2UnitStrc* pUnit, int nX, int nY, int n
 }
 
 // 0x006203B0
-int __stdcall UNITS_GetPrecisionX(D2UnitStrc* ptUnit)
+unsigned int __stdcall UNITS_GetPrecisionX(D2UnitStrc* ptUnit)
 {
     D2_ASSERT(ptUnit, 1732);
 

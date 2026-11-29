@@ -38,7 +38,7 @@ extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize
 #pragma intrinsic(memcpy)
 
 
-void __stdcall FOG_Encode14BitsToString(unsigned char* pStream, unsigned short nValue); // 0x006BBF40
+void __stdcall FOG_Encode14BitsToString(unsigned char* pBuffer, unsigned short nValue); // 0x006BBF40
 
 extern const char gtCharSaveId[]; // 0x0070CCC8
 

@@ -71,7 +71,7 @@ int __stdcall FOG_Decode14BitsFromString(const unsigned char* pBuffer)
 }
 
 // 0x006BBF40
-void __stdcall FOG_Encode14BitsToString(unsigned char* pBuffer, unsigned int nValue)
+void __stdcall FOG_Encode14BitsToString(unsigned char* pBuffer, unsigned short nValue)
 {
     pBuffer[0] = (unsigned char)(nValue | 0x80);
     pBuffer[1] = (unsigned char)((nValue >> 7) | 0x80);

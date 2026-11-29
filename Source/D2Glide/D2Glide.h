@@ -56,7 +56,7 @@ int __fastcall FOG_Free(void* pFree, const char* szFile, int nLine, int n0); // 
 extern "C" int __stdcall SMemFree(void* pMemory, const char* szFile, int nLine, unsigned int dwFlags); // 0x00412650
 int __stdcall D2CMPTileValidate(D2TileLibraryEntryStrc* pEntry, int nUnused1, int nUnused2); // 0x005FDEA0
 int __stdcall CelGetWidth(D2CelStrc* pCel); // 0x006018C0
-int __stdcall CelGetHeight(D2CelStrc* pCel); // 0x006018F0
+unsigned int __stdcall CelGetHeight(D2CelStrc* pCel); // 0x006018F0
 int __stdcall CelGetOffsetX(D2CelStrc* pCel); // 0x00601920
 int __stdcall CelGetOffsetY(D2CelStrc* pCel); // 0x00601950
 void __cdecl sub_00509AA0_GlideSuspend(); // 0x00509AA0
