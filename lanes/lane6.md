@@ -8,11 +8,10 @@ Lane 6 restarts for the rest of the day (COORDINATOR.md, "LANE 6 RESTARTS FOR TH
 
 ### Ready
 
-(none: split-d2direct3d-3 and files-d2glide went in with #528)
+- `lane6/raw-offsets` @ e9eeae414 (on #530): two of lane 6's raw-offset lines read as members: D2Comp.cpp's layer loop walks D2CofDataStrc::pLayers (nComponent, szWeaponClass) instead of 9-byte steps from +0x1C; ChatDlg.cpp takes the launch interface from D2ConfigStrc::pComInterface instead of +0x225. **VERIFIED tree e4345431b277880a3c9bee9cfac0b6a717722446**, Game.exe identical; auditguard: no count rose (pointer casts 4896 -> 4893); linkdebt: no module moves (11,348 both); merge-tree on #530 clean (same tree). The rest of the 23 lines from #473 are gone on main, or walk variable-length data (ladder entries after a name, the .bin count word) where a member doesn't fit.
 
 ### Claimed
 
-- Raw offsets (lanes/raw-offsets.md, lane 6's 23 lines on #473): most are gone on #529; D2Comp.cpp's COF layer walk and ChatDlg.cpp's launch interface read as members: lane6/raw-offsets, full build running.
 
 ### Questions (parked items)
 
@@ -21,7 +20,7 @@ Lane 6 restarts for the rest of the day (COORDINATOR.md, "LANE 6 RESTARTS FOR TH
 
 ### Closing note (kept current; the day may end any time)
 
-- Sat Nov 28 22:55 PST 2026. **Merged today:** files-d2game (#517), files-d2launch (#518), files-d2game-2 and files-bnclient (#519/#520), files-d2bnclient-2 (#524), files-d2game-3 (#525), split-d2direct3d-3 and files-d2glide (#528). Nothing Ready or in flight. Placeholders outside D2Client: 108 on #529 (the split made two files three). Every attempt that didn't build equal was reverted and is in the list below with its reason.
+- Sun Nov 29 00:30 PST 2026. **Merged:** files-d2game (#517), files-d2launch (#518), files-d2game-2 and files-bnclient (#519/#520), files-d2bnclient-2 (#524), files-d2game-3 (#525), split-d2direct3d-3 and files-d2glide (#528). **Ready, not merged:** raw-offsets. Nothing in flight. Placeholders outside D2Client: 108. Every attempt that didn't build equal was reverted and is in the list below.
 - **No unfinished code:** every attempt that didn't build equal was reverted; there is no -wip branch. Each one is in the list below with what differed.
 - **What I'd look at next, for whoever picks this up:** (1) the Storm list templates: D2Hell's three placeholders and Storm's SBig internals all fail on private TSList/TSLink views; once they use Include/stpl.h's templates they can be tried again. (2) The ERRORMANAGER_* functions at 0x00401000-0x0040524F belong with Fog's crash objects, not ErrorManager.cpp.
 
