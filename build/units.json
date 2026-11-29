@@ -14199,6 +14199,10 @@
      "length": 577
     },
     {
+     "va": "0x00491D20",
+     "length": 1403
+    },
+    {
      "va": "0x00492510",
      "length": 603,
      "name": "?INV_StashButtonDownMsg@@YGXPAUSMSGHANDLER_PARAMS@@@Z"
@@ -14222,20 +14226,6 @@
      "va": "0x006CABF0",
      "length": 17
     }
-   ],
-   "flags": [
-    "/nologo",
-    "/c",
-    "/TP",
-    "/Zl",
-    "/Z7",
-    "/Gy",
-    "/MT",
-    "/O2",
-    "/Oy-",
-    "/Ob2",
-    "/Gd",
-    "/GS-"
    ]
   },
   {
@@ -22293,16 +22283,6 @@
    ]
   },
   {
-   "file": "Source/D2Client/UI/inv_00491D20.cpp",
-   "rank": 1,
-   "functions": [
-    {
-     "va": "0x00491D20",
-     "length": 1403
-    }
-   ]
-  },
-  {
    "file": "Source/D2Client/UI/Hireables.cpp",
    "rank": 0,
    "functions": [
@@ -24672,20 +24652,6 @@
      "length": 103,
      "name": "?NPCMENU_InitBlock@@YAXXZ"
     }
-   ],
-   "flags": [
-    "/nologo",
-    "/c",
-    "/TP",
-    "/Zl",
-    "/Z7",
-    "/Gy",
-    "/MT",
-    "/O2",
-    "/Oy-",
-    "/Ob2",
-    "/Gd",
-    "/GS-"
    ]
   },
   {

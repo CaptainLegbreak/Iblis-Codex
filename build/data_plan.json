@@ -3451,15 +3451,6 @@
    "state": "sourced",
    "sourced": 1
   },
-  "Source/D2Client/UI/inv_00491D20.cpp": {
-   "bytes": 0,
-   "definitions": 0,
-   "externs": [],
-   "fn_types": {},
-   "include": "gen/data/Source/D2Client/UI/inv_00491D20.inc",
-   "lang": "cpp",
-   "state": "included"
-  },
   "Source/D2Common/DATATBLS/AnimTbls.cpp": {
    "bytes": 60,
    "definitions": 1,
