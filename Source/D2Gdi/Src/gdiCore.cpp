@@ -521,7 +521,7 @@ int __fastcall GDICORE_LockAndSend(void* pObject, char nKey, int a, int b)
     EnterCriticalSection(gpRenderCriticalSection);
     if (pObject)
     {
-        sub_006C9280_Apply(1, nKey, a, b);
+        GDI_ApplyClearBuffer(1, nKey, a, b);
     }
     return 1;
 }
@@ -858,7 +858,7 @@ void __fastcall GDICORE_DrawShadow(void* pData, int nX, int nY)
         return;
 
     unsigned char* pShadowTable = 0;
-    if (sub_006C8A50_GetBlendedShadows())
+    if (GDI_GetBlendedShadows())
         pShadowTable = gpGfxPaletteView->pTransPalettes[0];
 
     CelDrawShadow(pContext, nX, nY, gnGdiOriginX, gnModeWidth,

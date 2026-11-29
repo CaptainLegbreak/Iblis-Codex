@@ -22,7 +22,7 @@ extern int gnDDrawClipRight; // 0x008812A0
 int gnDDrawClipRight; // 0x008812A0
 
 // 0x00511DF0
-void __fastcall sub_00511DF0_DDrawSetMode(int nResolutionMode)
+void __fastcall DDRAW_SetResolutionMode(int nResolutionMode)
 {
     if (nResolutionMode == 0)
     {
@@ -62,7 +62,7 @@ static inline int __stdcall sub_00511E10_IsCelOffScreen(D2CelStrc* pCel, int nX,
 }
 
 // 0x00511E80
-static int __fastcall sub_00511E80_ClipCel(D2CelStrc* pCel, int nY, int nX, D2CelClipStrc* pOut, const D2BoundsStrc* pClip)
+static int __fastcall DDRAW_ClipCel(D2CelStrc* pCel, int nY, int nX, D2CelClipStrc* pOut, const D2BoundsStrc* pClip)
 {
     int nWidth = CelGetWidth(pCel);
     int nHeight = CelGetHeight(pCel);
@@ -112,7 +112,7 @@ void __fastcall DDRAW_CelDrawClipped(D2GfxDataStrc* pContext, int nX, int nY, co
     tOut.nRows = 0;
     if (!D2CMPSpriteValidate(pContext, 0, 1))
         return;
-    if (sub_00511E80_ClipCel(pContext->pCel, nY, nX, &tOut, pClip))
+    if (DDRAW_ClipCel(pContext->pCel, nY, nX, &tOut, pClip))
         return;
     CelDrawEx(pContext, nX, nY, tOut.nLeft, tOut.nRight, gpSurfaceBits,
         gnRenderHeight, gnRenderWidth, 0, DDCORE_GetDrawModePalette(nDrawMode, (int*)&pClip), tOut.nFirstRow, tOut.nRows, 0); // 0x00511D70

@@ -180,7 +180,7 @@ unsigned long gdwFontTextColor = 0xFFFFFF; // 0x0074C0CC
 D2DDSurfaceStrc* gaSurfaces_00971150[96]; // 0x00971150
 
 // 0x006B74F0
-void __fastcall sub_006B74F0_SetPalette(void* pPalette)
+void __fastcall D3D_SetPalette(void* pPalette)
 {
  if (!pPalette) return;
  D2DDSurfaceStrc** p = gaSurfaces_00971150;

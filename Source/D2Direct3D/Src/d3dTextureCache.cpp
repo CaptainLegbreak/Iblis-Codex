@@ -68,7 +68,7 @@ static D2TexPoolEntryStrc* D3DTEXTURECACHE_PopSpare(D2TexPoolStrc* pPool); // 0x
 
 static int D3DTEXTURECACHE_Alloc(D2TexPoolStrc* pPool); // 0x006BA6D0
 
-void __fastcall sub_006BA830_Destroy(D2TexPoolStrc* pPool, int bReleaseAll);
+void __fastcall TEXPOOL_Destroy(D2TexPoolStrc* pPool, int bReleaseAll);
 
 int __fastcall D3DTEXTURECACHE_AllocOrEvict(D2TexPoolStrc* pPool); // 0x006BA920
 
@@ -341,7 +341,7 @@ inline void __fastcall sub_006BA7C0_ReleaseOldest(D2TexPoolStrc* pPool)
 }
 
 // 0x006BA830
-void __fastcall sub_006BA830_Destroy(D2TexPoolStrc* pPool, int bReleaseAll)
+void __fastcall TEXPOOL_Destroy(D2TexPoolStrc* pPool, int bReleaseAll)
 {
 	D2_ASSERT(pPool, 113);
 
