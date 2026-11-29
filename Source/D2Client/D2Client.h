@@ -412,7 +412,7 @@ int __cdecl D2SOUND_IsPositionalSoundEnabled(); // 0x00513B60
 int __cdecl D2SOUND_GetSoundMixerOption(); // 0x00514C90
 int __cdecl D2SOUND_GetOptionsMusicOption(); // 0x00514D80
 int __cdecl CLIENT_IsConnected(); // 0x0052A640
-int __fastcall ARCHIVE_LoadExpansionArchives(int (__cdecl* pfnPlayDisc)(), int (__cdecl* pfnExpansionDisc)(), int nUnused, D2ConfigStrc* pCfg); // 0x004FAEC0
+int __fastcall ARCHIVE_LoadExpansionArchives(int (__cdecl* pfnPlayDisc)(), int (__cdecl* pfnExpansionDisc)(), void* pFile, D2ConfigStrc* pCfg); // 0x004FAEC0
 int __fastcall ARCHIVE_OpenFile(void* hArchive, const char* szFilePath, void** phFile, int bFileNotFoundLogSkipped); // 0x00516E46
 int __fastcall D2GFX_SetOption(int nOption, int nValue); // 0x004F52B0
 int __fastcall MONSTERS_GetActFromHirelingTxt(int bExpansion, int nClassId, unsigned short nNameId); // 0x00663750
