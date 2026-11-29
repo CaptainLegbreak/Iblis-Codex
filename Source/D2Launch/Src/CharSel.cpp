@@ -2521,7 +2521,7 @@ int __stdcall CHARSEL_PollConnect(int nUnused)
     case 3:
     {
         CHARSEL_UpdateStatus();
-        sub_00449B70_Receive();
+        WINMAIN_PollMcpConnection();
         int pPacket = GAME_GetMcpPacket();
         if (pPacket)
         {

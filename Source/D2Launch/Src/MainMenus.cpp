@@ -3445,7 +3445,7 @@ int __stdcall MAINMENUS_OnWait(int nArg)
 {
     if (gfMenusDone)
         gnWaitDone = 1;
-    if (sub_00432400_GetStatus() != 3)
+    if (MAINMENUS_PollStatus() != 3)
         D2Win_StopMessageLoop();
     return 1;
 }
@@ -3498,7 +3498,7 @@ fail:
     if (!bFlag)
     {
         sub_004FA590_RunLoop(MAINMENUS_OnWait);
-        nResult = sub_00432400_GetStatus();
+        nResult = MAINMENUS_PollStatus();
         MAINMENUS_DestroyControls();
     }
     return nResult;
