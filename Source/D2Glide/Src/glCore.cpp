@@ -284,11 +284,11 @@ typedef void (__stdcall* D2GlideFinishFn)();
 
 typedef int (__stdcall* D2GlideIdleFn)(int nHandle);
 
-extern D2GlideTexCacheStrc gTexCacheA_0087EB68; // 0x0087EB68
+extern D2GlideFloorCacheStrc gtGlideFloorCache; // 0x0087EB68
 
-extern D2GlideTexCacheStrc gTexCacheB_0087EB48; // 0x0087EB48
+extern D2GlideTileCacheStrc gtGlideTileCache; // 0x0087EB48
 
-extern int gnGlideState_007C9140; // 0x007C9140
+extern void* ghRenderWindow; // 0x007C9140
 
 extern void (__stdcall* gpfnGrTexDownloadMipMap)(int nTmu, int nStartAddress, int nEvenOdd, D2GrTexInfoStrc* pInfo); // 0x0087EAB8
 extern void (__stdcall* gpfnGrTexSource)(int nTmu, int nStartAddress, int nEvenOdd, D2GrTexInfoStrc* pInfo); // 0x0087EB98
@@ -304,8 +304,8 @@ extern void (__stdcall* gpfnGrVertexLayout)(int nParam, int nOffset, int nMode);
 extern void (__stdcall* gpfnGrDrawVertexArrayContiguous)(int nMode, int nCount, void* pVertices, int nStride); // 0x0087EAC4
 extern void (__stdcall* gpfnGrBufferClear)(unsigned int dwColor, unsigned int nAlpha, unsigned int nDepth); // 0x0087EB88
 extern void (__stdcall* gpfnGrBufferSwap)(int nSwapInterval); // 0x0087EB90
-extern void* gpfGlideFinish_0087EB14; // 0x0087EB14
-extern void* gpfGlideSstWinClose_0087EFA4; // 0x0087EFA4
+extern D2GlideFinishFn gpfnGrFinish; // 0x0087EB14
+extern D2GlideIdleFn gpfnGrSstWinClose; // 0x0087EFA4
 extern void (__stdcall* gpfnGrSstSelect)(int nSst); // 0x0087EB3C
 extern void (__stdcall* gpfnGrAlphaBlendFunction)(int nRgbSrcFactor, int nRgbDstFactor, int nAlphaSrcFactor, int nAlphaDstFactor); // 0x0087EACC
 extern void (__stdcall* gpfnGrAlphaCombine)(int nFunction, int nFactor, int nLocal, int nOther, int bInvert); // 0x0087EAF0
@@ -407,9 +407,9 @@ int __cdecl GLCORE_GlideLoadLibrary()
     GLIDE_GETPROC(gpfnGrDrawVertexArrayContiguous, "_grDrawVertexArrayContiguous@16", 0xA6);
     GLIDE_GETPROC(gpfnGrBufferClear, "_grBufferClear@12", 0xA8);
     GLIDE_GETPROC(gpfnGrBufferSwap, "_grBufferSwap@4", 0xA9);
-    GLIDE_GETPROC(gpfGlideFinish_0087EB14, "_grFinish@0", 0xAA);
+    GLIDE_GETPROC(gpfnGrFinish, "_grFinish@0", 0xAA);
     GLIDE_GETPROC(gpfnGrSstWinOpen, "_grSstWinOpen@28", 0xAB);
-    GLIDE_GETPROC(gpfGlideSstWinClose_0087EFA4, "_grSstWinClose@4", 0xAC);
+    GLIDE_GETPROC(gpfnGrSstWinClose, "_grSstWinClose@4", 0xAC);
     GLIDE_GETPROC(gpfnGrSstSelect, "_grSstSelect@4", 0xAD);
     GLIDE_GETPROC(gpfnGrAlphaBlendFunction, "_grAlphaBlendFunction@16", 0xAE);
     GLIDE_GETPROC(gpfnGrAlphaCombine, "_grAlphaCombine@20", 0xAF);
@@ -934,8 +934,8 @@ int __cdecl GLCORE_CloseSurface()
         gpfnGrFinish();
         if (gbFloorTiles)
         {
-            GLFLOORCACHE_FloorCacheDestroy(&gTexCacheA_0087EB68, 1);
-            GLSUBTILECACHE_TileCacheDestroy(&gTexCacheB_0087EB48, 1);
+            GLFLOORCACHE_FloorCacheDestroy(&gtGlideFloorCache, 1);
+            GLSUBTILECACHE_TileCacheDestroy(&gtGlideTileCache, 1);
         }
         else
         {
@@ -954,7 +954,7 @@ int __cdecl GLCORE_CloseSurface()
             }
         }
         GLDEBUGFONT_FreeDebugFont();
-        gnGlideState_007C9140 = 0;
+        ghRenderWindow = 0;
     }
     return 1;
 }
@@ -1088,7 +1088,7 @@ int __cdecl GLCORE_Close()
     if (gbGlideInit)
     {
         GLSMACK_SmackFree();
-        sub_00509AA0_GlideSuspend();
+        GLCORE_CloseSurface();
         gpfnGrGlideShutdown();
         GLBLOCKS_FreeBlockBuffers();
         GLPERSPECTIVE_FreePerspectiveTable();
@@ -1143,7 +1143,7 @@ void __fastcall GLCORE_PauseSurface(void* hWnd, int nResolutionMode, int nWindow
     EnterCriticalSection(gpRenderCriticalSection);
     if (nWindowState)
     {
-        sub_00509AA0_GlideSuspend();
+        GLCORE_CloseSurface();
         gbRenderPaused = 1;
     }
     else
@@ -1157,7 +1157,7 @@ void __fastcall GLCORE_PauseSurface(void* hWnd, int nResolutionMode, int nWindow
 // 0x00509F70
 int __fastcall GLCORE_ChangeRes(void* hWnd, int nResolution)
 {
-    sub_00509AA0_GlideSuspend();
+    GLCORE_CloseSurface();
     gpfnGrGlideShutdown();
     gpfnGrGlideInit();
     gpfnGrSstSelect(0);
