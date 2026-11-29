@@ -57,12 +57,7 @@ void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char
 
 extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize); // 0x006829C0
 
-struct D2NpcVendorChainStrc
-{
-    int dwGUID;
-    int unk0x04;
-    D2NpcVendorChainStrc* pNext;
-};
+#include "D2NpcVendorChain.h"
 
 
 struct D2NpcTradeStrc
