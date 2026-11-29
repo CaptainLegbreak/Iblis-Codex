@@ -74,7 +74,7 @@ unsigned int __fastcall OBJRGN_AllocObjectControl(D2GameStrc* ptGame)
 {
     if (!ptGame)
     {
-        FOG_DisplayHalt(&gszEmptyAssertText, sub_00408090(), 41);
+        FOG_DisplayHalt("", sub_00408090(), 41);
         exit(-1);
     }
     D2ObjectControlStrc* pControl = (D2ObjectControlStrc*)FOG_AllocPool(ptGame->pMemoryPool, sizeof(D2ObjectControlStrc), ".\\OBJECTS\\objrgn.cpp", 42, 0);
@@ -127,7 +127,7 @@ unsigned int __fastcall OBJRGN_AllocObjectControl(D2GameStrc* ptGame)
 
 #pragma intrinsic(_ReadWriteBarrier)
 
-#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt(&gszEmptyAssertText, sub_00408090(), line); exit(-1); }
+#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
 
 #define MAX_MSG_SIZE 516
 
