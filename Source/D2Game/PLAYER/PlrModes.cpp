@@ -637,7 +637,7 @@ static void __stdcall PLRMODE_StartMovement(D2GameStrc* ptGame, D2UnitStrc* pPla
         break;
     }
 
-    D2Common_10142(pPath, pPlayer, 0);
+    PATH_CalculatePath(pPath, pPlayer, 0);
     UNITS_SetUsedSkill(pPlayer, 0);
 
     if (!PATH_GetNumberOfPathPoints(pPath))

@@ -4437,7 +4437,7 @@ static int __stdcall PLRMSG_TestPathToCoords(D2GameStrc* pGame, D2UnitStrc* pUni
     PATH_SetNewDistance(pPath, 77);
     PATH_SetTargetPos(pPath, nX, nY);
 
-    int bResult = D2Common_10142(pPath, pUnit, 0);
+    int bResult = PATH_CalculatePath(pPath, pUnit, 0);
     if (bResult)
     {
         if (nX == PATH_GetLastPointX(pPath) && nY == PATH_GetLastPointY(pPath))

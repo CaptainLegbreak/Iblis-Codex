@@ -2507,7 +2507,7 @@ int __fastcall SKILLS_LeapToTarget(D2UnitStrc* pUnit, int nSkillId, int nSkillLe
         D2UnitStrc* pTarget = CUNIT_GetPathTargetUnit(pUnit);
         if (pTarget && pUnit->pDynamicPath)
         {
-            D2Common_10216(pUnit->pDynamicPath, CLIENTS_GetUnitX(pTarget), CLIENTS_GetUnitY(pTarget), 0);
+            PATH_SetDirectionToPoint(pUnit->pDynamicPath, CLIENTS_GetUnitX(pTarget), CLIENTS_GetUnitY(pTarget), 0);
         }
         return 1;
     }
@@ -2521,7 +2521,7 @@ int __fastcall SKILLS_LeapToTarget(D2UnitStrc* pUnit, int nSkillId, int nSkillLe
     D2UnitStrc* pDest = sub_004C5EB0_FindDestination(pUnit, 0, 0, 3, 0, nUnitId, 0);
     if (pDest && pUnit->pDynamicPath)
     {
-        D2Common_10216(pUnit->pDynamicPath, CLIENTS_GetUnitX(pDest), CLIENTS_GetUnitY(pDest), 0);
+        PATH_SetDirectionToPoint(pUnit->pDynamicPath, CLIENTS_GetUnitX(pDest), CLIENTS_GetUnitY(pDest), 0);
     }
     return 1;
 }

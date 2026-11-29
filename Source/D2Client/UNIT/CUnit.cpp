@@ -264,7 +264,7 @@ struct D2PresetUnitStrc;
 
 
 
-void __stdcall D2Common_10216(D2DynamicPathStrc* pPath, int nX, int nY, int bSetBothDirections); // 0x00649EF0
+void __stdcall PATH_SetDirectionToPoint(D2DynamicPathStrc* pPath, int nX, int nY, int bSetBothDirections); // 0x00649EF0
 
 
 int __stdcall ENVIRONMENT_GetPeriodOfDayFromAct(D2DrlgActStrc* pAct, int* pBaseTime); // 0x0061C100
@@ -824,7 +824,7 @@ void __fastcall SCMD_HandleMonsterModeChange(D2UnitStrc* pUnit, unsigned char nO
             {
                 DUNGEON_DecreaseAlliedCountOfRoom(pRoom);
             }
-            D2Common_10214(pUnit);
+            PATH_RefreshCollisionPattern(pUnit);
         }
     }
 }
@@ -1270,7 +1270,7 @@ void __fastcall CUNIT_TurnTowardPlayer(D2UnitStrc* pUnit)
     D2UnitStrc* pPlayer = gpPlayerUnit;
     D2_ASSERT(pPath, 0x7F3);
     UNITS_ChangeAnimMode(pUnit, 1);
-    D2Common_10216(pPath, UNITS_GetXPositionInline(pPlayer), UNITS_GetYPositionInline(pPlayer), 0);
+    PATH_SetDirectionToPoint(pPath, UNITS_GetXPositionInline(pPlayer), UNITS_GetYPositionInline(pPlayer), 0);
 }
 
 // 0x004644E0
@@ -1281,7 +1281,7 @@ void __fastcall CUNIT_PlayerFaceUnit(D2UnitStrc* pUnit)
     {
         D2DynamicPathStrc* pPath = pPlayer->pDynamicPath;
         D2_ASSERT(pPath, 0x802);
-        D2Common_10216(pPath, UNITS_GetXPositionInline(pUnit), UNITS_GetYPositionInline(pUnit), 0);
+        PATH_SetDirectionToPoint(pPath, UNITS_GetXPositionInline(pUnit), UNITS_GetYPositionInline(pUnit), 0);
     }
 }
 
@@ -2417,7 +2417,7 @@ void __fastcall CUNIT_SetPathTargetToTargetUnit(D2UnitStrc* pUnit, int nArg)
     {
         D2DynamicPathStrc* pPath = pUnit->pDynamicPath;
         D2_ASSERT(pPath, 0x7E2);
-        D2Common_10216(pPath, CLIENTS_GetUnitX(pTarget), CLIENTS_GetUnitY(pTarget), nArg);
+        PATH_SetDirectionToPoint(pPath, CLIENTS_GetUnitX(pTarget), CLIENTS_GetUnitY(pTarget), nArg);
     }
 }
 

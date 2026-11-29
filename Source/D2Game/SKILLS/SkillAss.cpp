@@ -1802,7 +1802,7 @@ void __fastcall SKILLS_MissileInit_SeededChargedBolt(D2UnitStrc* pMissile, int n
     SEED_InitLowSeed(&pMissile->pSeed, nLowSeed);
     PATH_SetType(pPath, PATHTYPE_CHARGEDBOLT);
     PATH_SetNewDistance(pPath, nTotalFrames);
-    D2Common_10142(pPath, pMissile, 0);
+    PATH_CalculatePath(pPath, pMissile, 0);
 }
 
 // 0x005D4150

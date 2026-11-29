@@ -370,7 +370,7 @@ static D2UnitStrc* __stdcall AIBAAL_GetUberTarget(D2GameStrc* pGame, int* pMax, 
             D2DynamicPathStrc* pPath = pUnit->pDynamicPath;
             PATH_SetPathTarget(pPath, pTarget);
             PATH_SetType(pPath, PATHTYPE_TOWARD);
-            D2Common_10142(pPath, pUnit, 0);
+            PATH_CalculatePath(pPath, pUnit, 0);
 
             if (!PATH_GetNumberOfPathPoints(pPath))
             {

@@ -299,7 +299,7 @@ void __fastcall PLRSKILLS_ApplyStateMonster(D2UnitStrc* pUnit, int nState)
     if (nValue == 0x21F)
     {
         D2DynamicPathStrc* pPath = pUnit->pDynamicPath;
-        D2Common_10216(pPath, CLIENTS_GetUnitX(pUnit), CLIENTS_GetUnitY(pUnit) + 10, 1);
+        PATH_SetDirectionToPoint(pPath, CLIENTS_GetUnitX(pUnit), CLIENTS_GetUnitY(pUnit) + 10, 1);
     }
 }
 
@@ -750,7 +750,7 @@ void __fastcall PLRSKILLS_StateSetMode(D2UnitStrc* pUnit, int nState)
     {
         pUnit->dwFlags |= 0x80000000;
     }
-    D2Common_10214(pUnit);
+    PATH_RefreshCollisionPattern(pUnit);
 }
 
 inline D2SkillsTxt* SKILLS_GetSkillsTxtRecord(int nSkillId)
@@ -1504,7 +1504,7 @@ int __fastcall PLRSKILLS_FireAtTarget(D2UnitStrc* pUnit, int nSkillId, int nSkil
     D2UnitStrc* pTarget = CUNIT_GetPathTargetUnit(pUnit);
     if (pTarget)
     {
-        D2Common_10216(pUnit->pDynamicPath, CLIENTS_GetUnitX(pTarget), CLIENTS_GetUnitY(pTarget), 0);
+        PATH_SetDirectionToPoint(pUnit->pDynamicPath, CLIENTS_GetUnitX(pTarget), CLIENTS_GetUnitY(pTarget), 0);
         tMissileParams.nTargetX = CLIENTS_GetUnitX(pTarget) - CLIENTS_GetUnitX(pUnit);
         tMissileParams.nTargetY = CLIENTS_GetUnitY(pTarget) - CLIENTS_GetUnitY(pUnit);
     }

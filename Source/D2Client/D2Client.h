@@ -785,7 +785,7 @@ void __stdcall D2COMMON_10203_PATH_SetRotateFlag(D2DynamicPathStrc* pDynamicPath
 void __stdcall D2COMMON_10212_PATH_SetMoveFlags(D2UnitStrc* pUnit, int bSet); // 0x006491B0
 void __stdcall D2COMMON_10476(D2StatListStrc* pStatList, int nExpireFrame); // 0x006260B0
 void __stdcall D2Common_10213(D2UnitStrc* pUnit); // 0x00649210
-void __stdcall D2Common_10214(D2UnitStrc* pUnit); // 0x00649CA0
+void __stdcall PATH_RefreshCollisionPattern(D2UnitStrc* pUnit); // 0x00649CA0
 void __stdcall D2Common_10235_PATH_UpdateRiderPath(D2UnitStrc* pRiderUnit, D2UnitStrc* pMountUnit); // 0x006505E0
 void __stdcall D2GFX_ClearScreen(int bPartial); // 0x004F63B0
 void __stdcall D2GFX_DrawBoxAlpha(int nXStart, int nYStart, int nXEnd, int nYEnd, unsigned int dwColor, unsigned char nAlpha); // 0x004F6340

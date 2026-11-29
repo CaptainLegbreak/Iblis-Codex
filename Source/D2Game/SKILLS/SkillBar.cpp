@@ -1040,7 +1040,7 @@ int __fastcall SKILLS_SrvSt38_Whirlwind(D2GameStrc* pGame, D2UnitStrc* pUnit, in
         PATH_SetMoveTestCollisionMask(pPath, 0xC01);
         PATH_SetType(pPath, 7);
 
-        if (!D2Common_10142(pPath, pUnit, 0))
+        if (!PATH_CalculatePath(pPath, pUnit, 0))
         {
             SUNITMSG_QueueSkillStop(pUnit, nSkillId);
             PATH_SetMoveTestCollisionMask(pPath, nMask);
@@ -1746,7 +1746,7 @@ static int __stdcall SKILLS_SetVelocityForLeap(D2GameStrc* pGame, D2UnitStrc* pU
     }
 
     PATH_SetVelocity(pPath, nVelocity, ".\\SKILLS\\SkillBar.cpp", 0x6C2);
-    D2Common_10142(pPath, pUnit, 0);
+    PATH_CalculatePath(pPath, pUnit, 0);
     return 1;
 }
 
@@ -1813,7 +1813,7 @@ static int __stdcall SKILLS_ApplySandLeaperKnockback(D2GameStrc* pGame, int nX, 
     PATH_SetTargetPos(pPath, nX, nY);
     PATH_SetType(pPath, 8);
     PATH_SetDist(pPath, 5);
-    D2Common_10142(pPath, pUnit, 0);
+    PATH_CalculatePath(pPath, pUnit, 0);
     return 1;
 }
 

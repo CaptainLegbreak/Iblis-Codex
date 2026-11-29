@@ -2111,7 +2111,7 @@ static void __stdcall MISSMODE_SetGuidedMissileTarget(D2UnitStrc* pTarget, D2Uni
 
     if (nDistance < 25)
     {
-        D2Common_10142(pPath, pMissile, 0);
+        PATH_CalculatePath(pPath, pMissile, 0);
     }
 }
 
@@ -2731,7 +2731,7 @@ void __fastcall MISSMODE_CatapultChargedBall_LightningTrailingJavelin_Submissile
     SEED_InitLowSeed(&pMissile->pSeed, D2COMMON_10175_PathGetFirstPointX(pPath));
     PATH_SetType(pPath, PATHTYPE_CHARGEDBOLT);
     PATH_SetNewDistance(pPath, nRange);
-    D2Common_10142(pPath, pMissile, 0);
+    PATH_CalculatePath(pPath, pMissile, 0);
 }
 
 // 0x005AC0A0
@@ -4621,7 +4621,7 @@ int __fastcall MISSMODE_SrvDo07_GuidedArrow_BoneSpirit(D2GameStrc* pGame, D2Unit
             const int nDistance = DRLG_UnitEdgeDistance(pMissile, pTarget);
             if (nDistance > 3 && nDistance < 25)
             {
-                D2Common_10142(pPath, pMissile, 0);
+                PATH_CalculatePath(pPath, pMissile, 0);
             }
         }
     }
@@ -4783,7 +4783,7 @@ int __fastcall MISSMODE_SrvDo11_FingerMageSpider(D2GameStrc* pGame, D2UnitStrc* 
             }
 
             PATH_SetTargetPos(pMissile->pDynamicPath, nX + CLIENTS_GetUnitX(pMissile), nY + CLIENTS_GetUnitY(pMissile));
-            D2Common_10142(pMissile->pDynamicPath, pMissile, 0);
+            PATH_CalculatePath(pMissile->pDynamicPath, pMissile, 0);
         }
     }
 
@@ -4948,7 +4948,7 @@ int __fastcall MISSMODE_SrvDo16_FrozenOrbNova(D2GameStrc* pGame, D2UnitStrc* pMi
         nNewX = (nNegY + nNewX) / 2;
         nNewY = (nOldX + nNewY) / 2;
         PATH_SetTargetPos(pMissile->pDynamicPath, CLIENTS_GetUnitX(pMissile) + nNewX, CLIENTS_GetUnitY(pMissile) + nNewY);
-        D2Common_10142(pMissile->pDynamicPath, pMissile, 0);
+        PATH_CalculatePath(pMissile->pDynamicPath, pMissile, 0);
         MISSILE_SetTargetX(pMissile, nNewX);
         MISSILE_SetTargetY(pMissile, nNewY);
     }
@@ -5569,7 +5569,7 @@ int __fastcall MISSMODE_SrvDo35_RoyalStrikeChaosIce(D2GameStrc* pGame, D2UnitStr
     }
 
     PATH_SetTargetPos(pMissile->pDynamicPath, nNextOffsetX + CLIENTS_GetUnitX(pMissile), nNextOffsetY + CLIENTS_GetUnitY(pMissile));
-    D2Common_10142(pMissile->pDynamicPath, pMissile, 0);
+    PATH_CalculatePath(pMissile->pDynamicPath, pMissile, 0);
 
     MISSILE_SetTargetX(pMissile, SEED_GetLowSeed(pSeed));
     const unsigned short nPackedOffsetX = (unsigned short)nNextOffsetX;

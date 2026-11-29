@@ -628,7 +628,7 @@ int __stdcall D2Common_10236(D2UnitStrc* pUnit, int a2)
         break;
 
     default:
-        return D2Common_10142(pDynamicPath, pUnit, 0);
+        return PATH_CalculatePath(pDynamicPath, pUnit, 0);
     }
 
     if (a2)
@@ -641,11 +641,11 @@ int __stdcall D2Common_10236(D2UnitStrc* pUnit, int a2)
         pDynamicPath->tTargetCoord = pDynamicPath->tFinalTargetCoord;
     }
 
-    nResult = D2Common_10142(pDynamicPath, pUnit, 0);
+    nResult = PATH_CalculatePath(pDynamicPath, pUnit, 0);
     if (!nResult)
     {
         pDynamicPath->eType = 15;
-        nResult = D2Common_10142(pDynamicPath, pUnit, 0);
+        nResult = PATH_CalculatePath(pDynamicPath, pUnit, 0);
     }
 
     return nResult;

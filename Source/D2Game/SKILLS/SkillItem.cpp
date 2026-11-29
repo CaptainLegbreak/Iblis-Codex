@@ -1733,7 +1733,7 @@ int __fastcall SKILLITEM_TimerCallback_ReanimateMonster(D2GameStrc* pGame, int n
     D2GAME_BOSSES_AssignUMod(pGame, pPet, 21, 0);
     EVENT_SetEvent(pGame, pPet, 7, pGame->dwGameFrame + 1500, 0, 0);
     D2GAME_UpdateSummonAI(pGame, pPet, 0, pOwner->dwNodeIndex);
-    D2Common_10214(pPet);
+    PATH_RefreshCollisionPattern(pPet);
     if (pMonStats2->nResurrectMode == 14)
     {
         D2ModeChangeStrc modeChange;

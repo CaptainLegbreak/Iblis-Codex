@@ -57,7 +57,7 @@ int __fastcall SKILLS_InitializeSkillTarget(D2UnitStrc* unit, int skillId, int s
     }
     SKILLS_SetParam1(skill, SKILLS_EvaluateSkillFormula(unit, record->dwCalc[0], skillId, skillLevel));
     int posY = UNITS_GetYPosition(target);
-    D2Common_10216(unit->pDynamicPath, UNITS_GetXPosition(target), posY, 0);
+    PATH_SetDirectionToPoint(unit->pDynamicPath, UNITS_GetXPosition(target), posY, 0);
     SKILLS_SetParam2(skill, !target ? 6 : target->dwUnitType);
     SKILLS_SetParam3(skill, !target ? -1 : target->dwUnitId);
     return 1;

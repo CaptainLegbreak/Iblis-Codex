@@ -87,7 +87,7 @@ void __stdcall MISSTREAM_ExecuteHit(D2UnitStrc* pUnit, int nCollisionMask, int n
     D2PathPointStrc* pPathPoints;
     D2DynamicPathStrc* pPath = pUnit->pDynamicPath;
     PATH_SetType(pPath, 16);
-    D2Common_10142(pPath, pUnit, 0);
+    PATH_CalculatePath(pPath, pUnit, 0);
     int nPathPoints = PATH_GetPathPoints(pPath, &pPathPoints);
     D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pUnit);
 
@@ -113,7 +113,7 @@ void __stdcall MISSTREAM_Update(D2UnitStrc* pUnit, D2UnitStrc* pMissile, int nAm
     D2PathPointStrc* pPathPoints;
     D2DynamicPathStrc* pPath = pMissile->pDynamicPath;
     PATH_SetType(pPath, 16);
-    D2Common_10142(pPath, pMissile, 0);
+    PATH_CalculatePath(pPath, pMissile, 0);
     int nPathPoints = PATH_GetPathPoints(pPath, &pPathPoints);
     if (nPathPoints != 0 && nPathPoints != 1) {
         D2MissileStreamStrc* ptStream = MISSILE_GetStream(pMissile);

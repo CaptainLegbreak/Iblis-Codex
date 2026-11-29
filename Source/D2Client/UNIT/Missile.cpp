@@ -850,7 +850,7 @@ static void __stdcall MISSILE_SteerMissile(D2UnitStrc* pTarget, D2UnitStrc* pUni
         nDistance = UNITS_GetDistanceToCoordinates(pUnit, nX, nY);
     }
     if (nDistance < 0x19)
-        D2Common_10142(pPath, pUnit, 0);
+        PATH_CalculatePath(pPath, pUnit, 0);
 }
 
 // 0x004CCB50
@@ -1858,7 +1858,7 @@ int __fastcall MISSILE_CltDoEightWaySpawn(D2UnitStrc* pMissile)
         D2UnitStrc* pChild = MISSILE_SubmitOwnerRequest(pMissile, 0x59, 0, 0, sub_0064A280(pMissile), sub_0064A210(pMissile));
         if (pChild)
         {
-            D2Common_10216(pChild->pDynamicPath, nPosX, nPosY, 0);
+            PATH_SetDirectionToPoint(pChild->pDynamicPath, nPosX, nPosY, 0);
         }
 
         D2UnitStrc* pNew = MISSILE_SubmitOwnerRequest(pMissile, 0x1A1, nPosX, nPosY, sub_0064A280(pMissile), sub_0064A210(pMissile));
@@ -2399,7 +2399,7 @@ void __fastcall MISSILE_CltDoWeave(D2UnitStrc* pMissile)
             if (nOffsetX || nOffsetY)
             {
                 D2COMMON_10170_PathSetTargetPos(pMissile->pDynamicPath, CLIENTS_GetUnitX(pMissile) + nOffsetX, CLIENTS_GetUnitY(pMissile) + nOffsetY);
-                D2Common_10142(pMissile->pDynamicPath, pMissile, 0);
+                PATH_CalculatePath(pMissile->pDynamicPath, pMissile, 0);
             }
             MISSILE_SetTargetX(pMissile, nOffsetX);
             MISSILE_SetTargetY(pMissile, nOffsetY);
@@ -2463,7 +2463,7 @@ void __fastcall MISSILE_CltDoTurn(D2UnitStrc* pMissile)
                 break;
             }
             D2COMMON_10170_PathSetTargetPos(pMissile->pDynamicPath, CLIENTS_GetUnitX(pMissile) + nOffsetX, CLIENTS_GetUnitY(pMissile) + nOffsetY);
-            D2Common_10142(pMissile->pDynamicPath, pMissile, 0);
+            PATH_CalculatePath(pMissile->pDynamicPath, pMissile, 0);
             MISSILE_SetTargetX(pMissile, nOffsetX);
             MISSILE_SetTargetY(pMissile, nOffsetY);
         }
@@ -2746,7 +2746,7 @@ void __fastcall MISSILE_CltDoSeekTarget(D2UnitStrc* pMissile)
             const int nDistance = DRLG_UnitEdgeDistance(pMissile, pTarget);
             if (nDistance >= 4 && nDistance <= 0x18)
             {
-                D2Common_10142(pMissile->pDynamicPath, pMissile, 0);
+                PATH_CalculatePath(pMissile->pDynamicPath, pMissile, 0);
             }
         }
     }
@@ -2951,7 +2951,7 @@ void __fastcall MISSILE_CltDoHoming(D2UnitStrc* pMissile)
         }
 
         D2COMMON_10170_PathSetTargetPos(pMissile->pDynamicPath, CLIENTS_GetUnitX(pMissile) + nOffsetX, CLIENTS_GetUnitY(pMissile) + nOffsetY);
-        D2Common_10142(pMissile->pDynamicPath, pMissile, 0);
+        PATH_CalculatePath(pMissile->pDynamicPath, pMissile, 0);
     }
 
     MISSILE_CltDoCommon(pMissile);
@@ -3059,7 +3059,7 @@ void __fastcall MISSILE_CltDoHomingSubMissile(D2UnitStrc* pMissile)
         }
 
         D2COMMON_10170_PathSetTargetPos(pMissile->pDynamicPath, CLIENTS_GetUnitX(pMissile) + nDeltaX, CLIENTS_GetUnitY(pMissile) + nDeltaY);
-        D2Common_10142(pMissile->pDynamicPath, pMissile, 0);
+        PATH_CalculatePath(pMissile->pDynamicPath, pMissile, 0);
     }
 
     if (pMissilesTxtRecord->wCltSubMissile[0] > 0)
@@ -3720,7 +3720,7 @@ int __fastcall MISSILE_CltHitPatternSubMissiles(D2UnitStrc* pMissile, D2UnitStrc
         D2UnitStrc* pSubMissile = MISSILE_SubmitOwnerRequest(pMissile, pMissilesTxtRecord->wCltHitSubMissile[1], 0, 0, sub_0064A280(pMissile), sub_0064A210(pMissile));
         if (pSubMissile)
         {
-            D2Common_10216(pSubMissile->pDynamicPath, gaCltHitOffsetX[nIndex] + nX, gaCltHitOffsetY[nIndex] + nY, 0);
+            PATH_SetDirectionToPoint(pSubMissile->pDynamicPath, gaCltHitOffsetX[nIndex] + nX, gaCltHitOffsetY[nIndex] + nY, 0);
         }
     }
 
@@ -4120,7 +4120,7 @@ void __fastcall MISSILE_CltDoLinked(D2UnitStrc* pMissile)
                 GFXUTIL_SetMotionVectorB(pMissile, 0, 0, 20, 1);
                 GFXUTIL_SetMotionVectorC(pMissile, 0, 0, 400, 0);
                 GFXUTIL_SetMotionFlagMask(pMissile, 1);
-                D2Common_10142(pPath, pMissile, 0);
+                PATH_CalculatePath(pPath, pMissile, 0);
                 MISSILE_CltDoCommon(pMissile);
                 return;
 
@@ -4129,7 +4129,7 @@ void __fastcall MISSILE_CltDoLinked(D2UnitStrc* pMissile)
                 GFXUTIL_SetMotionVectorB(pMissile, 0, 0, -6, 1);
                 GFXUTIL_SetMotionVectorC(pMissile, 0, 0, SEED_RollLimitedRandomNumber(pSeed, 40), 0);
                 GFXUTIL_SetMotionFlagMask(pMissile, 0);
-                D2Common_10142(pPath, pMissile, 0);
+                PATH_CalculatePath(pPath, pMissile, 0);
                 MISSILE_CltDoCommon(pMissile);
                 return;
 
@@ -4141,7 +4141,7 @@ void __fastcall MISSILE_CltDoLinked(D2UnitStrc* pMissile)
                 GFXUTIL_SetMotionFlagMask(pMissile, 1);
                 D2COMMON_10170_PathSetTargetPos(pPath, CLIENTS_GetUnitX(pLinked), CLIENTS_GetUnitY(pLinked));
                 PATH_SetVelocity(pPath, 0x300, ".\\UNIT\\Missile.cpp", 6012);
-                D2Common_10142(pPath, pMissile, 0);
+                PATH_CalculatePath(pPath, pMissile, 0);
                 MISSILE_CltDoCommon(pMissile);
                 return;
             }
@@ -4162,14 +4162,14 @@ void __fastcall MISSILE_CltDoLinked(D2UnitStrc* pMissile)
             {
                 D2COMMON_10170_PathSetTargetPos(pPath, CLIENTS_GetUnitX(pMissile) - nDiffY, CLIENTS_GetUnitY(pMissile) + nDiffX);
                 PATH_SetVelocity(pPath, 0xA00, ".\\UNIT\\Missile.cpp", 6046);
-                D2Common_10142(pPath, pMissile, 0);
+                PATH_CalculatePath(pPath, pMissile, 0);
             }
         }
         else if (nPrevState == 3)
         {
             D2COMMON_10170_PathSetTargetPos(pPath, CLIENTS_GetUnitX(pLinked), CLIENTS_GetUnitY(pLinked));
             PATH_SetVelocity(pPath, 0x200, ".\\UNIT\\Missile.cpp", 6055);
-            D2Common_10142(pPath, pMissile, 0);
+            PATH_CalculatePath(pPath, pMissile, 0);
         }
     }
 
@@ -4383,7 +4383,7 @@ void __fastcall MISSILE_CltDoStateTarget(D2UnitStrc* pMissile)
             case 2:
                 PATH_SetVelocity(pPath, 0xF00, ".\\UNIT\\Missile.cpp", 0x19DB);
                 D2COMMON_10170_PathSetTargetPos(pPath, 0x3B1F, 0x170C);
-                D2Common_10142(pPath, pMissile, 0);
+                PATH_CalculatePath(pPath, pMissile, 0);
                 break;
             }
         }
@@ -4414,7 +4414,7 @@ void __fastcall MISSILE_CltDoStateTarget(D2UnitStrc* pMissile)
             if (nDX || nDY)
             {
                 D2COMMON_10170_PathSetTargetPos(pPath, CLIENTS_GetUnitX(pMissile) - nDY, CLIENTS_GetUnitY(pMissile) + nDX);
-                D2Common_10142(pPath, pMissile, 0);
+                PATH_CalculatePath(pPath, pMissile, 0);
             }
         }
     }
@@ -4739,7 +4739,7 @@ void __fastcall MISSILE_CltDoOwnerTarget(D2UnitStrc* pMissile)
         if (pSubMissile)
         {
             PATH_SetType(pSubMissile->pDynamicPath, 0xE);
-            D2Common_10142(pSubMissile->pDynamicPath, pSubMissile, 0);
+            PATH_CalculatePath(pSubMissile->pDynamicPath, pSubMissile, 0);
         }
 
         MISSILE_SetTargetY(pMissile, 0);
@@ -5775,7 +5775,7 @@ void __fastcall MISSILE_CltDoPeriodicRetarget(D2UnitStrc* pMissile)
         nOffsetY = MISSILE_GetTargetY(pMissile);
         RotateOffsets(&nOffsetX,&nOffsetY);
         D2COMMON_10170_PathSetTargetPos(pMissile->pDynamicPath, CLIENTS_GetUnitX(pMissile) + nOffsetX, CLIENTS_GetUnitY(pMissile) + nOffsetY);
-        D2Common_10142(pMissile->pDynamicPath, pMissile, 0);
+        PATH_CalculatePath(pMissile->pDynamicPath, pMissile, 0);
         MISSILE_SetTargetX(pMissile, nOffsetX);
         MISSILE_SetTargetY(pMissile, nOffsetY);
     }
@@ -6378,7 +6378,7 @@ D2UnitStrc* __fastcall MISSILE_CreateClientMissile(D2MissileStrc* pMissileParams
     if (nVelocity)
     {
         PATH_SetVelocity(pPath, nVelocity, ".\\UNIT\\Missile.cpp", 7935);
-        D2Common_10142(pPath, pMissile, 0);
+        PATH_CalculatePath(pPath, pMissile, 0);
     }
 
     if (pMissilesTxtRecord->nInitSteps)
@@ -7220,7 +7220,7 @@ void __fastcall MISSILE_CltDoZigZag(D2UnitStrc* pMissile)
     }
 
     PATH_SetTargetPos(pMissile->pDynamicPath, nNextOffsetX + CLIENTS_GetUnitX(pMissile), nNextOffsetY + CLIENTS_GetUnitY(pMissile));
-    D2Common_10142(pMissile->pDynamicPath, pMissile, 0);
+    PATH_CalculatePath(pMissile->pDynamicPath, pMissile, 0);
 
     MISSILE_SetTargetX(pMissile, SEED_GetLowSeed(pSeed));
     const unsigned short nPackedOffsetX = (unsigned short)nNextOffsetX;
@@ -7376,7 +7376,7 @@ void __fastcall MISSILE_CltDoRotateTarget(D2UnitStrc* pUnit)
     const int nDiffX = nX - MISSILE_GetTargetX(pUnit);
     nDiffY = nY - MISSILE_GetTargetY(pUnit);
     D2COMMON_10170_PathSetTargetPos(pPath, nX + nDiffY, nY - nDiffX);
-    D2Common_10142(pPath, pUnit, 0);
+    PATH_CalculatePath(pPath, pUnit, 0);
     MISSILE_CltDoCommon(pUnit);
 }
 
@@ -7504,7 +7504,7 @@ void __fastcall MISSILE_CltDoRotateTargetPoint(D2UnitStrc* pMissile)
         int nDX = nX - MISSILE_GetTargetX(pMissile);
         int nDY = nY - MISSILE_GetTargetY(pMissile);
         PATH_SetTargetPos(pPath, nX + nDY, nY - nDX);
-        D2Common_10142(pPath, pMissile, 0);
+        PATH_CalculatePath(pPath, pMissile, 0);
     }
     MISSILE_CltDoCommon(pMissile);
 }
@@ -7580,7 +7580,7 @@ void __fastcall MISSMODE_CatapultChargedBall_LightningTrailingJavelin_Submissile
     SEED_InitLowSeed(&pMissile->pSeed, D2COMMON_10175_PathGetFirstPointX(pPath));
     PATH_SetType(pPath, PATHTYPE_CHARGEDBOLT);
     PATH_SetNewDistance(pPath, nRange);
-    D2Common_10142(pPath, pMissile, 0);
+    PATH_CalculatePath(pPath, pMissile, 0);
 }
 
 // 0x004CCF00

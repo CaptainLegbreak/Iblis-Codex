@@ -1350,7 +1350,7 @@ void __fastcall SCMD_HandleReassignUnit(const D2GSPacketSrv15* pPacket)
         {
             if (pUnit->dwUnitType == UNIT_PLAYER)
             {
-                D2Common_10214(pUnit);
+                PATH_RefreshCollisionPattern(pUnit);
                 PATH_SetMoveTestCollisionMask(pUnit->pDynamicPath, 0x1C09);
             }
             else if (pUnit->dwUnitType == UNIT_MONSTER && !MONSTERS_IsDead(pUnit))

@@ -73,7 +73,7 @@ void __fastcall sub_004E1C80_CltMissileInitDiabWall(D2UnitStrc* pMissile, int nI
         {
             PATH_SetType(pPath, 10);
             PATH_SetNewDistance(pPath, nFrames);
-            D2Common_10142(pPath, pMissile, 0);
+            PATH_CalculatePath(pPath, pMissile, 0);
         }
     }
 }

@@ -2102,7 +2102,7 @@ int __fastcall SKILLS_SrvDo058_Revive(D2GameStrc* pGame, D2UnitStrc* pUnit, int 
     SKILLS_InitializeRevivedMonster(pGame, pUnit, pTarget, nSkillId, nSkillLevel);
     PLAYERPETS_AddSummonedPet(pGame, pUnit, pTarget, nPetType, SKILLS_EvaluateSkillFormula(pUnit, pSkillsTxtRecord->dwPetMax, nSkillId, nSkillLevel));
     D2GAME_UpdateSummonAI(pGame, pTarget, 0, pUnit->dwNodeIndex);
-    D2Common_10214(pTarget);
+    PATH_RefreshCollisionPattern(pTarget);
     return 1;
 }
 

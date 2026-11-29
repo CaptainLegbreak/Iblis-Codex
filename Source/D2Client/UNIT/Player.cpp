@@ -904,7 +904,7 @@ int __fastcall PLAYER_ApplyUnitCommand(int nCommand, D2UnitStrc* pUnit, D2UnitTa
         PATH_SetType(pPath, 11);
         PATH_SetDist(pPath, 5);
         D2COMMON_10170_PathSetTargetPos(pPath, pTarget->nParam1, pTarget->nParam2);
-        D2Common_10142(pPath, pUnit, 0);
+        PATH_CalculatePath(pPath, pUnit, 0);
         UNITMODE_SetUnitMode(pUnit, 19);
         return 1;
     case 18:
@@ -1074,7 +1074,7 @@ static int __stdcall PLAYER_WalkTo(int nMode, D2UnitStrc* pUnit, int nX, int nY)
 {
     D2DynamicPathStrc* pPath = pUnit->pDynamicPath;
     D2COMMON_10170_PathSetTargetPos(pPath, nX, nY);
-    if (!D2Common_10142(pPath, pUnit, 0))
+    if (!PATH_CalculatePath(pPath, pUnit, 0))
         return 0;
 
     const int nTargetX = PATH_GetLastPointX(pPath);
@@ -2399,7 +2399,7 @@ static inline int PLAYER_QueueMoveInline(int nCommand, D2UnitStrc* pUnit, D2Unit
         PATH_SetType(pPath, 11);
         PATH_SetDist(pPath, 5);
         D2COMMON_10170_PathSetTargetPos(pPath, pTarget->nParam1, pTarget->nParam2);
-        D2Common_10142(pPath, pUnit, 0);
+        PATH_CalculatePath(pPath, pUnit, 0);
         UNITMODE_SetUnitMode(pUnit, 19);
         return 1;
     case 18:
