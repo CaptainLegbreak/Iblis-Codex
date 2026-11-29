@@ -61,8 +61,6 @@ union D2SeedStrc;
 
 struct D2MonEquipTxt;
 
-struct D2MonsterItemCodeStrc;
-
 typedef void (__fastcall* StatListRemoveCallback)(D2UnitStrc* pUnit, int nState, D2StatListStrc* pStatList);
 
 struct D2SrvDo51Strc
@@ -168,13 +166,6 @@ static void __stdcall SKILLS_CreateChargedBoltMissileRing(D2GameStrc* pGame, D2U
 
 #include "D2MonEquipTxt.h"
 
-struct D2MonsterItemCodeStrc
-{
-    unsigned int nItemCode;
-    unsigned char nBodyLoc;
-    unsigned char unk0x05;
-};
-
 typedef char D2MonEquipTxt_size_check[sizeof(D2MonEquipTxt) == 0x1C ? 1 : -1];
 
 typedef char D2UnitStrc_inventory_check[(int)&((D2UnitStrc*)0)->pInventory == 0x60 ? 1 : -1];
@@ -183,7 +174,7 @@ D2MonEquipTxt* __fastcall SKILLITEM_GetMonEquipTxtRecord(int nMonsterId); // 0x0
 
 unsigned int __stdcall ITEMS_GetBaseCode(D2UnitStrc* pItem); // 0x00628590
 
-void __fastcall MONSTERAI_CreateAndEquipItem(D2GameStrc* pGame, D2UnitStrc* pUnit, D2MonsterItemCodeStrc* pItemCode, int nItemLevel, int nMod); // 0x00573B20
+void __fastcall MONSTERAI_CreateAndEquipItem(D2GameStrc* pGame, D2UnitStrc* pMonster, D2MonsterEquipmentStrc* pItemCode, int dwILvl, int dwQuality); // 0x00573B20
 
 
 int __stdcall MONSTERS_GetHirelingTypeId(D2UnitStrc* pUnit); // 0x0063EE90
@@ -3235,10 +3226,10 @@ void __fastcall SKILLS_EquipMonsterFromTable(D2GameStrc* pGame, D2UnitStrc* pUni
             nItemCode = ITEMS_GetBaseCode(pItem);
         }
 
-        D2MonsterItemCodeStrc tItemCode;
+        D2MonsterEquipmentStrc tItemCode;
         tItemCode.nItemCode = nItemCode;
         tItemCode.nBodyLoc = nBodyLoc;
-        tItemCode.unk0x05 = 1;
+        tItemCode.bOwnerItem = 1;
         MONSTERAI_CreateAndEquipItem(pGame, pPet, &tItemCode, nItemLevel, nMod);
     }
 }

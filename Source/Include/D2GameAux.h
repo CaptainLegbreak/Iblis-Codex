@@ -195,7 +195,7 @@ struct D2MonsterEquipmentStrc
 {
 	int nItemCode; // 0x00
 	unsigned char nBodyLoc; // 0x04
-	unsigned char pad0x05; // 0x05
+	unsigned char bOwnerItem; // 0x05 set where a shadow copies its owner's item (SkillAss.cpp); MONSTERAI_CreateAndEquipItem does not read it
 	unsigned char pad0x06; // 0x06
 	unsigned char pad0x07; // 0x07
 };
