@@ -5,6 +5,7 @@
 #include "D2MonModes.h"
 #include "D2Game.h"
 #include "D2Drlg.h"
+#include "D2DrlgMaps.h"
 #include "D2UnitData.h"
 #include "D2Constants.h"
 #include "D2Structs.h"
@@ -282,7 +283,7 @@ static int __stdcall AIUTIL_ShouldUseAlternativeTarget(D2UnitStrc** ppTarget, in
 D2UnitStrc* __fastcall AIUTIL_SelectAiTargetWithCollisionCheck(D2GameStrc* pGame, D2UnitStrc* pUnit, int* pDistance, int* pInMeleeRange);
 
 // 0x005DC360
-int __fastcall AIUTIL_GetMonsterVision(D2UnitStrc* pUnit)
+D2RoomCoordListStrc* __fastcall AIUTIL_GetMonsterVision(D2UnitStrc* pUnit)
 {
     if (pUnit && pUnit->dwUnitType == UNIT_MONSTER && pUnit->pMonsterData)
     {
@@ -1680,7 +1681,7 @@ static int __stdcall AIUTIL_ResolveTargetOverride(int bCheckCollision, int bUseE
     return 0;
 }
 
-static inline int AIUTIL_GetMonsterVisionInline(D2UnitStrc* pUnit)
+static inline D2RoomCoordListStrc* AIUTIL_GetMonsterVisionInline(D2UnitStrc* pUnit)
 {
     if (pUnit && pUnit->dwUnitType == UNIT_MONSTER)
     {
@@ -1699,7 +1700,7 @@ D2UnitStrc* __fastcall AIUTIL_FindAiTarget(D2GameStrc* pGame, D2UnitStrc* pUnit,
     D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pUnit);
     if (!pRoom)
         return 0;
-    int* pVision = 0;
+    D2RoomCoordListStrc* pVision = 0;
     int nOldVisionToggle = 0;
     int bCheckCollision;
     int bHadFlag = AIUTIL_CheckAiControlFlag(pAiControl, 0x40);
@@ -1715,10 +1716,10 @@ D2UnitStrc* __fastcall AIUTIL_FindAiTarget(D2GameStrc* pGame, D2UnitStrc* pUnit,
         const int nType = pUnit ? pUnit->dwUnitType : UNIT_INVALID;
         if (nType == UNIT_MONSTER)
         {
-            pVision = (int*)AIUTIL_GetMonsterVisionInline(pUnit);
+            pVision = AIUTIL_GetMonsterVisionInline(pUnit);
             if (bCheckCollision && pVision)
             {
-                nOldVisionToggle = pVision[9];
+                nOldVisionToggle = pVision->bRoomActive;
                 bCheckCollision = nOldVisionToggle == 0;
             }
         }
@@ -1853,7 +1854,7 @@ D2UnitStrc* __fastcall AIUTIL_FindAiTarget(D2GameStrc* pGame, D2UnitStrc* pUnit,
     {
         pAiControl->nAiFlags |= 8;
         if (pVision)
-            pVision[9] = nOldVisionToggle == 0;
+            pVision->bRoomActive = nOldVisionToggle == 0;
     }
     *pCombat = UNITS_IsInMeleeRange(pUnit, pTarget, 0);
     *pDistance = nDistance;

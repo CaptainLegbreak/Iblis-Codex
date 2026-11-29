@@ -20,6 +20,7 @@ struct D2LifeSyncStrc;
 struct D2AiControlStrc;
 struct D2AiParamStrc;
 struct D2MonsterInteractStrc;
+struct D2RoomCoordListStrc;
 struct D2QuestDataStrc;
 struct D2QuestArgStrc;
 
@@ -109,7 +110,7 @@ struct D2MonsterDataStrc
         };
     };
     unsigned char unused0x4C[4]; // 0x4C
-    int pVision; // 0x50
+    D2RoomCoordListStrc* pVision; // 0x50 (the room coordinate list the monster sees from)
     unsigned int dwAiState; // 0x54
     int nLevelId; // 0x58
     unsigned short nSummonerFlags; // 0x5C
