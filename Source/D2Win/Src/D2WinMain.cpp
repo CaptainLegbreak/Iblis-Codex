@@ -274,7 +274,7 @@ void __stdcall D2Win_10168_WINMAIN_CreateScreenshot(); // 0x004FA7A0
 
 
 
-int __fastcall D2Win_10074(D2WinEditBoxStrc* pEditBox, char nChar); // 0x004FEAE0
+int __fastcall EDITBOX_HandleChar(D2WinEditBoxStrc* pEditBox, char nChar); // 0x004FEAE0
 
 int __fastcall EDITBOX_HandleKeyDown(D2WinEditBoxStrc* pEditBox, char nKey); // 0x004FF050
 
@@ -320,7 +320,7 @@ struct D2CompositeUnitStrc;
 
 
 
-int __fastcall D2Win_10177(unsigned char nAct);                                                             // 0x004FB480
+int __fastcall PALETTE_LoadActPalette(unsigned char nAct);                                                             // 0x004FB480
 
 int __fastcall D2Win_10043_TEXTBOX_Destroy(D2WinControlStrc* pControl);                                     // 0x004FC960
 
@@ -446,7 +446,7 @@ void __fastcall sub_004FDDD0_LinkTab(D2WinControlStrc* pControl, D2WinControlStr
 
 void __fastcall MAINMENUS_ShowText(const Unicode* pText, D2LaunchDoneFn pfnDone); // 0x00433450
 
-int __stdcall D2Win_10033(D2WinControlStrc* pControl, int nArg); // 0x004FA470
+int __stdcall CONTROL_SetActiveList(D2WinControlStrc* pControl, int nArg); // 0x004FA470
 
 void __stdcall D2Win_10030_CONTROL_ToggleFourthFlag(D2WinControlStrc* pControl, int bSet); // 0x004FA420
 
@@ -592,7 +592,7 @@ int __stdcall D2Win_10014_SetWndProc(WNDPROC wndProc)
 }
 
 // 0x004F8FE0
-int __fastcall D2Win_10015()
+int __fastcall D2WIN_Init()
 {
     D2Win_10115_FONT();
     D2Win_10127_SetFont(1);
@@ -600,7 +600,7 @@ int __fastcall D2Win_10015()
     D2Win_10157();
     gpfnWndProc = 0;
     WREGISTER_RegisterCommands(WINDOW_GetWindow(), gatCommandRegister, 0x21);
-    D2Win_10177(0);
+    PALETTE_LoadActPalette(0);
     gpfnQuitCallback = 0;
     return 1;
 }
@@ -616,14 +616,14 @@ int __stdcall D2Win_CloseSpriteCache()
 }
 
 // 0x004F9050
-int __cdecl D2Win_10003()
+int __cdecl D2WIN_PlayCutscene()
 {
     gnResolution = 0x0;
     return ((D2WinVoidResultFn)&WINDOW_PlayCutscene)();
 }
 
 // 0x004F9060
-void __stdcall D2Win_10004(int nResolution)
+void __stdcall D2WIN_EndCutscene(int nResolution)
 {
     gnResolution = nResolution;
 
@@ -641,7 +641,7 @@ void __stdcall D2Win_10004(int nResolution)
 }
 
 // 0x004F90A0
-int __stdcall D2Win_10005(int nResolution)
+int __stdcall D2WIN_SetResolution(int nResolution)
 {
     if (!gnResolution && !gtSavedWindowRect.right)
     {
@@ -1249,7 +1249,7 @@ void __stdcall D2Win_COMMANDS_Char(SMSGHANDLER_PARAMS* pMsg)
         }
 
 check_edit_box:
-        if (D2Win_10074(gpFocusedEditBox, nChar))
+        if (EDITBOX_HandleChar(gpFocusedEditBox, nChar))
         {
             goto done;
         }
@@ -1699,7 +1699,7 @@ done:
 }
 
 // 0x004FA410
-void __stdcall D2Win_10029(int bDrawCursor)
+void __stdcall D2WIN_SetDrawCursor(int bDrawCursor)
 {
     gbDrawCursor = bDrawCursor;
 }
@@ -1731,7 +1731,7 @@ int __cdecl D2Win_IsMouseButtonPressed()
 }
 
 // 0x004FA470
-int __stdcall D2Win_10033(D2WinControlStrc* pControlList, int bDimBehind)
+int __stdcall CONTROL_SetActiveList(D2WinControlStrc* pControlList, int bDimBehind)
 {
     gpActiveControlList = pControlList;
     gbDimBehindActiveList = bDimBehind;
@@ -1790,7 +1790,7 @@ int __stdcall D2Win_CreateWindow(void* hInstance, int nRenderMode, int bWindowed
 }
 
 // 0x004FA550
-int __fastcall D2Win_10016()
+int __fastcall D2WIN_Shutdown()
 {
     gnWinCallbackDepth = 0;
     CONTROL_FreeDeadList();

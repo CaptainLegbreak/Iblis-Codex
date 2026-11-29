@@ -42,7 +42,7 @@ extern int ganRowValues_007799FC[]; // 0x007799FC
 extern int gfMenusDone; // 0x00779974
 int __cdecl STRTABLE_GetLanguage(); // 0x00525150
 int __cdecl MAINMENUS_HasSaveFiles(); // 0x00430BC0
-int __cdecl D2Win_10003(); // 0x004F9050
+int __cdecl D2WIN_PlayCutscene(); // 0x004F9050
 int __fastcall ARCHIVE_LoadExpansionArchives(int (__cdecl* pfnPlayDisc)(), int (__cdecl* pfnExpansionDisc)(), void* pFile, D2ConfigStrc* pCfg); // 0x004FAEC0
 int __fastcall STRTABLE_LoadStringTables(void* pArg, int nArg); // 0x005259C0
 int __stdcall SStrCmp(const char* szString1, const char* szString2, int nMaxChars); // 0x00413550
@@ -64,8 +64,8 @@ void __fastcall CHARSEL_SetFlagBit2(int bSet); // 0x0043C6A0
 void __fastcall sub_004F9740_SetControlState(D2WinControlStrc* pControl, int bSet); // 0x004F9740
 void __fastcall sub_004FCF80_SetTextA(D2WinControlStrc* pControl, const char* szText); // 0x004FCF80
 void __fastcall D2SOUND_10034(int nValue); // 0x005148F0
-void __stdcall D2Win_10004(int nResolution); // 0x004F9060
-void __stdcall D2Win_10029(int bDrawCursor); // 0x004FA410
+void __stdcall D2WIN_EndCutscene(int nResolution); // 0x004F9060
+void __stdcall D2WIN_SetDrawCursor(int bDrawCursor); // 0x004FA410
 void __stdcall WINDOW_OpenSmackCutscene(const char* szFile, int nResolution, void* pfFrame); // 0x004F5D90
 void __stdcall sub_004F90A0(int nResolution); // 0x004F90A0
 struct D2StatusStrc
@@ -153,7 +153,7 @@ int __fastcall sub_004F9710_TestFlag(D2WinControlStrc* pControl); // 0x004F9710
 int __fastcall sub_004F9710_TestFlags(D2WinControlStrc* pControl); // 0x004F9710
 int __fastcall sub_004FB950_GetFirstVisible(D2WinControlStrc* pControl); // 0x004FB950
 int __fastcall sub_004FC620_GetValue(D2WinControlStrc* pControl); // 0x004FC620
-int __stdcall D2Win_10033(D2WinControlStrc* pControl, int nArg); // 0x004FA470
+int __stdcall CONTROL_SetActiveList(D2WinControlStrc* pControl, int nArg); // 0x004FA470
 int __stdcall SFileOpenFileEx(void* hMpq, const char* szFileName, unsigned int dwFlags, void** phFile); // 0x004192F0
 int __stdcall SRegLoadString(const char* szKeyName, const char* szValueName, unsigned int nFlags, char* szBuffer, unsigned long nBufferSize); // 0x00414E50
 int __stdcall SStrCmpI(const char* szString1, const char* szString2, unsigned int nMaxChars); // 0x00413590

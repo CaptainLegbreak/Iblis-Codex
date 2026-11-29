@@ -31145,7 +31145,7 @@
     {
      "va": "0x004F8FE0",
      "length": 77,
-     "name": "?D2Win_10015@@YIHXZ"
+     "name": "?D2WIN_Init@@YIHXZ"
     },
     {
      "va": "0x004F9030",
@@ -31155,17 +31155,17 @@
     {
      "va": "0x004F9050",
      "length": 15,
-     "name": "?D2Win_10003@@YAHXZ"
+     "name": "?D2WIN_PlayCutscene@@YAHXZ"
     },
     {
      "va": "0x004F9060",
      "length": 59,
-     "name": "D2Win_10004"
+     "name": "D2WIN_EndCutscene"
     },
     {
      "va": "0x004F90A0",
      "length": 140,
-     "name": "D2Win_10005"
+     "name": "D2WIN_SetResolution"
     },
     {
      "va": "0x004F9130",
@@ -31354,7 +31354,7 @@
     {
      "va": "0x004FA410",
      "length": 15,
-     "name": "D2Win_10029"
+     "name": "D2WIN_SetDrawCursor"
     },
     {
      "va": "0x004FA420",
@@ -31374,7 +31374,7 @@
     {
      "va": "0x004FA470",
      "length": 29,
-     "name": "D2Win_10033"
+     "name": "CONTROL_SetActiveList"
     },
     {
      "va": "0x004FA490",
@@ -31404,7 +31404,7 @@
     {
      "va": "0x004FA550",
      "length": 50,
-     "name": "?D2Win_10016@@YIHXZ"
+     "name": "?D2WIN_Shutdown@@YIHXZ"
     },
     {
      "va": "0x004FA590",
@@ -31560,12 +31560,12 @@
     {
      "va": "0x004FB480",
      "length": 128,
-     "name": "?D2Win_10177@@YIHE@Z"
+     "name": "?PALETTE_LoadActPalette@@YIHE@Z"
     },
     {
      "va": "0x004FB500",
      "length": 136,
-     "name": "?D2Win_10028@@YGHPBD0@Z"
+     "name": "?PALETTE_LoadPalettes@@YGHPBD0@Z"
     },
     {
      "va": "0x004FB590",
@@ -31958,7 +31958,7 @@
     {
      "va": "0x004FDD00",
      "length": 70,
-     "name": "?D2Win_10082@@YIHPAUD2WinEditBoxStrc@@@Z"
+     "name": "?EDITBOX_SelectAll@@YIHPAUD2WinEditBoxStrc@@@Z"
     },
     {
      "va": "0x004FDD50",
@@ -32022,7 +32022,7 @@
     {
      "va": "0x004FEAE0",
      "length": 1392,
-     "name": "?D2Win_10074@@YIHPAUD2WinEditBoxStrc@@D@Z"
+     "name": "?EDITBOX_HandleChar@@YIHPAUD2WinEditBoxStrc@@D@Z"
     },
     {
      "va": "0x004FF050",
@@ -32066,12 +32066,12 @@
     {
      "va": "0x00500310",
      "length": 37,
-     "name": "@D2Win_10106@4"
+     "name": "@IMAGE_GetAnimType@4"
     },
     {
      "va": "0x00500340",
      "length": 95,
-     "name": "?D2Win_10104@@YIHPAUD2WinAnimImageStrc@@@Z"
+     "name": "?IMAGE_StartAnim@@YIHPAUD2WinAnimImageStrc@@@Z"
     },
     {
      "va": "0x005003A0",

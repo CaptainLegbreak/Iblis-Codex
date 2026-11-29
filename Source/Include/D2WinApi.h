@@ -19,9 +19,9 @@ struct tagRECT;
 
 extern "C" void __cdecl sub_004F8DC0_InitLookupTable(); // 0x004F8DC0
 int __stdcall D2Win_InitializeSpriteCache(int bWindowed, int nResolution); // 0x004F8F10
-int __fastcall D2Win_10015(); // 0x004F8FE0
+int __fastcall D2WIN_Init(); // 0x004F8FE0
 int __stdcall D2Win_CloseSpriteCache(); // 0x004F9030
-int __stdcall D2Win_10005(int nResolution); // 0x004F90A0
+int __stdcall D2WIN_SetResolution(int nResolution); // 0x004F90A0
 void __stdcall D2Win_10006_ClearDrawCaches(); // 0x004F9130
 int __stdcall BACKGROUND_SetCellFile(D2CelFileStrc* pCellFile); // 0x004F9140
 int __stdcall CURSOR_SetCellFile(D2CelFileStrc* pCellFile); // 0x004F9160
@@ -35,10 +35,10 @@ void __fastcall CONTROL_SetVisible(D2WinControlStrc* pControl, int bSet); // 0x0
 int __stdcall CONTROL_MouseInsideRect(const tagRECT* pRect); // 0x004F97B0
 void __stdcall D2Win_UpdateAndDraw(); // 0x004F98E0
 void __stdcall CONTROL_SetEscapeButton(void* pButton); // 0x004FA450
-int __stdcall D2Win_10033(D2WinControlStrc* pControlList, int bDimBehind); // 0x004FA470
+int __stdcall CONTROL_SetActiveList(D2WinControlStrc* pControlList, int bDimBehind); // 0x004FA470
 extern "C" unsigned int __stdcall CONTROL_GetType(Obj004FA490* pObj); // 0x004FA490
 int __stdcall D2Win_CreateWindow(void* hInstance, int nRenderMode, int bWindowed, int bCompress); // 0x004FA520
-int __fastcall D2Win_10016(); // 0x004FA550
+int __fastcall D2WIN_Shutdown(); // 0x004FA550
 D2CelFileStrc* __fastcall ARCHIVE_LoadCellFile(const char* szFile, int nType); // 0x004FA9B0
 void __fastcall ARCHIVE_FreeCellFile(D2CelFileStrc* pCellFile); // 0x004FAAE0
 int __cdecl ARCHIVE_ShowInsertExpansionDiscMessage(); // 0x004FAB00
@@ -50,8 +50,8 @@ int __fastcall ARCHIVE_LoadVideoArchives(void* pfShowMessage, void* hFile, int b
 void __cdecl ARCHIVE_FreeArchives(); // 0x004FAE00
 unsigned char* __fastcall D2Win_10175_GetPL2Shift(int nIndex); // 0x004FB0C0
 unsigned char __stdcall PALETTE_FindPaletteIndex(unsigned char nRed, unsigned char nGreen, unsigned char nBlue); // 0x004FB180
-int __fastcall D2Win_10177(unsigned char nAct); // 0x004FB480
-int __stdcall D2Win_10028(const char* pszPalDatFilename, const char* pszPalPL2Filename); // 0x004FB500
+int __fastcall PALETTE_LoadActPalette(unsigned char nAct); // 0x004FB480
+int __stdcall PALETTE_LoadPalettes(const char* pszPalDatFilename, const char* pszPalPL2Filename); // 0x004FB500
 void __fastcall TEXTBOX_SetSmallGap(int nValue); // 0x004FB590
 int __fastcall D2Win_10047(D2WinTextBoxStrc* ptTextData); // 0x004FB6A0
 int __fastcall D2Win_10062(D2WinTextBoxStrc* ptTextData, int nWrappedLineGap, int nLineGap); // 0x004FB740
@@ -81,8 +81,8 @@ void __fastcall EDITBOX_SetKeyFilter(D2WinEditBoxStrc* ptEditData, void* pfKeyFi
 void __fastcall EDITBOX_SetChangeCallback(D2WinEditBoxStrc* ptEditData, void* pfOnChange); // 0x004FDB00
 int __stdcall D2Win_10078_IsNumber(void* unused1,void* unused2,const Character* text); // 0x004FE770
 int __fastcall D2Win_10076(D2WinControlStrc* pControl, const char* szText); // 0x004FFE10
-extern "C" int __fastcall D2Win_10106(D2WinAnimImageStrc* ptAnim); // 0x00500310
-int __fastcall D2Win_10104(D2WinAnimImageStrc* ptAnim); // 0x00500340
+extern "C" int __fastcall IMAGE_GetAnimType(D2WinAnimImageStrc* ptAnim); // 0x00500310
+int __fastcall IMAGE_StartAnim(D2WinAnimImageStrc* ptAnim); // 0x00500340
 int __stdcall ANIMIMAGE_SetIsRunning(D2WinAnimImageStrc* ptAnim, int bIsRunning); // 0x00500810
 int __fastcall BUTTON_IsPressed(D2WinButtonStrc* ptBtnData); // 0x00500960
 extern "C" void __fastcall BUTTON_SetIsPressed(D2WinButtonStrc* ptBtnData, int bIsPressed); // 0x005009A0

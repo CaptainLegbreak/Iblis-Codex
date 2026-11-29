@@ -2034,7 +2034,7 @@ void __fastcall UI_FreeLoadingScreen()
     {
         ARCHIVE_FreeClientCellFile(gpLoadingScreen);
         gpLoadingScreen = 0;
-        D2Win_10177(gnLoadingAct);
+        PALETTE_LoadActPalette(gnLoadingAct);
 // build: symbol ?D2CMPPalShiftSetAct@* 0x00600C00
         D2CMPPalShiftSetAct(gnLoadingAct);
         AUTOMAP_InitAutomapColors();
