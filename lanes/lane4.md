@@ -8,6 +8,7 @@ Scope: D2Client's 61 `Unknown_<VA>.cpp` files (Blizzard file names from `__FILE_
 
 ### Status
 
+- Sat Nov 28 23:48:37 PST 2026: game-win32-records Ready. **Withdrawn: warden-get-entry** (its full build passed, but the audit guard counted one pointer cast more; ignore it and its second commit). Redone as **lane4/warden-get-entry-2** (a79c55e55, one commit on #529): same change, reading the image through one byte pointer so the cast count stays 4905; 5 units equal, full build running. Also building: **lane4/warden-sha1** (1ec3667e9: WARDENCLIENT_HashModule used a private copy of Storm's SHA-1 context, the same fields and methods at 0x425D90/0x425DD0/0x425F00, so its calls bound by address; it uses D2StormSha1.h's Sha1).
 - Sat Nov 28 23:28:49 PST 2026: new, building: **lane4/warden-get-entry** (d2ac37b6d, on #529): GfxUtil.cpp defined 0x4E0700 as a member of a private one-pointer view over a view of the Warden image header, so WardenClient.cpp's WardenModule::GetEntry bound by address; it is WardenModule::GetEntry now, the header's words at 0x10 are the export table's offset, count and base ordinal, and the entry is read from the table instead of through a byte-offset cast (one raw-offset line fewer). 5 units equal.
 - Sat Nov 28 23:25:30 PST 2026: check-in, main still #529. Ready, clean on #529: unmarked-copies-3, useitem-copies-2. Building: **lane4/game-win32-records** (337d34ef2: Game.cpp's one-line D2MessageStrc and D2VersionInfoStrc are D2Win32Types.h's tagMSG and D2Win32OsVersion.h's D2OsVersionInfoStrc, included where the copies were; unit equal).
 - Sat Nov 28 22:55:23 PST 2026: check-in, main #529: it took dead-copies-b, npcmenu-dead-views-2, gfx-dead-copies-2, game-mcp-info and body-loc-rects (Ready lines dropped). Its bulk renames conflict with unmarked-copies-2 (inv.cpp) and useitem-copies (UseItem.cpp): **withdrawn, ignore them**; redone on #529 as **lane4/unmarked-copies-3** (db13d52e9) and **lane4/useitem-copies-2** (e127f5131), same changes, units equal, full builds running. Nothing else open.
@@ -89,7 +90,7 @@ Scope: D2Client's 61 `Unknown_<VA>.cpp` files (Blizzard file names from `__FILE_
 
 **Done today (on main):** joins Skills.cpp <- 004C51D0 (#505); Unknown_004DF4B0 <- 004E1770, MonUnique.cpp <- 004ADD90, SkillsEMon.cpp <- 004EDA80 (#507); squelch-class-3 (Include/D2SquelchList.h) and dead-structs (#509); packets-3, light-grid, text-structs, dead-structs-3 (#511); missile-params, server-records (#512); overlay-txt, rc4-header (Include/D2WardenRC4.h) (#513); server-records-2, skillsnec-unit (#514); dead-structs-4b, view-struct-4 (Include/D2ClientView.h), view-wall2 (#515); quest-event-2, game-warden-copies-2, dead-structs-5b, corpse-packet-2 (#516); view-nodes, small-copies (#517); overlay-record, packet-table, warp-record-2 (#518); dead-structs-6, warden-module, dead-structs-7, automap-room, light-offsets, textbox-piece-2, client-views (#519); client-copies, join-cunit-63720, join-cmdtbl-67df0 (#520); join-cunit-63bc0, place-cunit-63c00, run-islands, run-islands-2, warden-loader, unit-flag-views-3 (#521); dllexport-getters-3, run-islands-3c..7c (#522); join-wall2-dfloor (#523); join-dedb0-dwall-2, warden-module-dtor (0x4E06A0 is ~WardenModule), key-config-entry, player-unit-view, selection-rect, unit-room-views (#525); particle-views, particle-copies (#527); item-dead-copies, showitems-copy, roster-sound-copies-2 (#528); dead-copies-b, npcmenu-dead-views-2, gfx-dead-copies-2, game-mcp-info, body-loc-rects (#529).
 
-**Still open:** unmarked-copies-3, useitem-copies-2 (Ready); building game-win32-records, warden-get-entry. Everything else is on main. Nothing unfinished is left unpushed (the only WIP branch is lane4/join-skilldesc-edca0-wip; lane 2 has since done that join).
+**Still open:** unmarked-copies-3, useitem-copies-2 (Ready); building warden-get-entry-2, warden-sha1 (game-win32-records Ready). Everything else is on main. Nothing unfinished is left unpushed (the only WIP branch is lane4/join-skilldesc-edca0-wip; lane 2 has since done that join).
 
 **Counts:** D2Client's .cpp files defined 646 structs, classes and unions this morning (#504, all lanes) and 388 with my stack (now on main); its Unknown_ files went from 61 to 54 (seven joined today), and the named DRAW/dFloor.cpp and DRAW/dWall.cpp, which have no file-name string in the image, join Wall2.cpp and Unknown_004DEDB0.cpp in the two open branches. 25 island functions moved to the file whose run they sit in (lanes/lane4-islands.tsv).
 
@@ -123,7 +124,8 @@ Scope: D2Client's 61 `Unknown_<VA>.cpp` files (Blizzard file names from `__FILE_
 - lane4/unmarked-copies-3: UI/inv.cpp, UI/text.cpp, UNIT/Player.cpp, GAME/SCmd.cpp (dead copies only).
 - lane4/useitem-copies-2: UI/UseItem.cpp.
 - lane4/game-win32-records: GAME/Game.cpp.
-- lane4/warden-get-entry: ENGINE/GfxUtil.cpp, Include/D2ClientWardenModule.h.
+- lane4/warden-get-entry-2: ENGINE/GfxUtil.cpp, Include/D2ClientWardenModule.h.
+- lane4/warden-sha1: WARDEN/WardenClient.cpp.
 
 (Everything claimed earlier today is on main.)
 
