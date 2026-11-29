@@ -657,9 +657,8 @@ void __fastcall D2SOUND_InitSound(int nArg1, int nArg2)
     }
 }
 
-// Kept noinline: a static that takes its arguments in registers; D2SOUND_PickRandomChannel (0x514990) calls it out of line in the image (the #368 case).
 // 0x00514710
-__declspec(noinline) static D2SoundChannelEntryStrc* D2SOUND_GetChannelEntry(int nIndex)
+static D2SoundChannelEntryStrc* D2SOUND_GetChannelEntry(int nIndex)
 {
     if (!gbChannelTableInit)
     {
@@ -675,7 +674,7 @@ __declspec(noinline) static D2SoundChannelEntryStrc* D2SOUND_GetChannelEntry(int
 }
 
 // 0x00514860 inlines 0x00514710 and the other callers call it, so the body is here twice: this copy for the inlined use.
-static D2SoundChannelEntryStrc* sub_N19_GetChannelEntry(int nIndex)
+static inline D2SoundChannelEntryStrc* sub_N19_GetChannelEntry(int nIndex)
 {
     if (!gbChannelTableInit)
     {
@@ -698,9 +697,8 @@ extern "C" void __fastcall D2SOUND_CreateStreamChannel(int nArg)
     gpSoundChannel = D2SOUNDSMP_CreateSound(1, gnStreamChannelArg);
 }
 
-// Kept noinline: D2SOUND_CloseSoundSystem (0x514060) calls this out of line in the image; without it the compiler inlines it there.
 // 0x005147B0
-__declspec(noinline) void __cdecl D2SOUND_DestroyStreamChannel()
+void __cdecl D2SOUND_DestroyStreamChannel()
 {
     if (gpSoundChannel)
     {
@@ -719,7 +717,7 @@ extern int gbChannelFlag; // 0x0088179C
 extern int gnChannelValue; // 0x00881798
 
 // 0x005147D0
-int __fastcall D2SOUND_PlayStreamChannel(const char* szFile, int bLoop)
+inline int __fastcall D2SOUND_PlayStreamChannel(const char* szFile, int bLoop)
 {
     if (gpSoundChannel && D2SOUNDSMP_GetMasterVolume() && !D2SOUNDSMP_IsSoundStreaming(gpSoundChannel) && szFile)
     {
@@ -734,7 +732,7 @@ int __fastcall D2SOUND_PlayStreamChannel(const char* szFile, int bLoop)
 }
 
 // 0x00514840
-int __cdecl D2SOUND_IsStreamChannelPlaying()
+inline int __cdecl D2SOUND_IsStreamChannelPlaying()
 {
     if (gpSoundChannel && D2SOUNDSMP_IsSoundStreaming(gpSoundChannel))
         return 1;
