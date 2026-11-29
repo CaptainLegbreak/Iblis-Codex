@@ -73,21 +73,21 @@ extern D2WinPopUpStrc* gpPopUp; // 0x0087E974
 // 0x00507EF0
 extern "C" int __fastcall SCROLLBAR_GetScrollBarField48(D2WinScrollBarStrc* ptScrollbarData)
 {
-    D2_ASSERT(ptScrollbarData->controlHeader.eType == D2WIN_SCROLLBAR, 0x4B);
+    D2_ASSERT(ptScrollbarData->eType == D2WIN_SCROLLBAR, 0x4B);
     return ptScrollbarData->nMaxSteps;
 }
 
 // 0x00507FA0
 extern "C" int __fastcall SCROLLBAR_GetScrollBarField4C(D2WinScrollBarStrc* ptScrollbarData)
 {
-    D2_ASSERT(ptScrollbarData->controlHeader.eType == D2WIN_SCROLLBAR, 0x74);
+    D2_ASSERT(ptScrollbarData->eType == D2WIN_SCROLLBAR, 0x74);
     return ptScrollbarData->nCurrentStep;
 }
 
 // 0x00508000
 extern "C" int __fastcall SCROLLBAR_SetScrollCallback(D2WinScrollBarStrc* pScrollBar, D2WinMsgHandler pfHandler)
 {
-    D2_ASSERT(pScrollBar->controlHeader.eType == D2WIN_SCROLLBAR, 0x8B);
+    D2_ASSERT(pScrollBar->eType == D2WIN_SCROLLBAR, 0x8B);
     pScrollBar->field_5C = pfHandler;
     return 1;
 }
@@ -97,7 +97,7 @@ int __fastcall SCROLLBAR_HandleMouseWheel(SMSGHANDLER_PARAMS* pMsg, D2WinScrollB
 // 0x00508030
 int __fastcall SCROLLBAR_HandleMouseWheel(SMSGHANDLER_PARAMS* pMsg, D2WinScrollBarStrc* ptScrollbarData, int nWheelDelta)
 {
-    D2_ASSERT(ptScrollbarData->controlHeader.eType == D2WIN_SCROLLBAR, 0x99);
+    D2_ASSERT(ptScrollbarData->eType == D2WIN_SCROLLBAR, 0x99);
 
     if (!ptScrollbarData->bIsStepIndicatorDragged)
     {
@@ -138,14 +138,14 @@ int __fastcall SCROLLBAR_HandleMouseWheel(SMSGHANDLER_PARAMS* pMsg, D2WinScrollB
 // 0x005080C0
 extern "C" void __fastcall D2Win_10202(D2WinScrollBarStrc* ptScrollbarData, int nValue)
 {
-    D2_ASSERT(ptScrollbarData->controlHeader.eType == D2WIN_SCROLLBAR, 0xCA);
+    D2_ASSERT(ptScrollbarData->eType == D2WIN_SCROLLBAR, 0xCA);
     ptScrollbarData->nPageStep = nValue;
 }
 
 // 0x005080F0
 extern "C" int __fastcall D2Win_10201(D2WinScrollBarStrc* pScrollBar)
 {
-    D2_ASSERT(pScrollBar->controlHeader.eType == D2WIN_SCROLLBAR, 0xD2);
+    D2_ASSERT(pScrollBar->eType == D2WIN_SCROLLBAR, 0xD2);
     return pScrollBar->nPageStep;
 }
 
@@ -154,14 +154,14 @@ int __fastcall SCROLLBAR_Draw(D2WinControlStrc* pControl)
 {
     D2WinScrollBarStrc* pScrollBar = (D2WinScrollBarStrc*)pControl;
     D2_ASSERT(pScrollBar, 0xE7);
-    D2_ASSERT(pScrollBar->controlHeader.eType == 5, 0xE8);
-    if (!(pScrollBar->controlHeader.dwFlags & gdwBitMasks[2]) ||
-        !(pScrollBar->controlHeader.dwFlags & gdwBitMasks[0]))
+    D2_ASSERT(pScrollBar->eType == 5, 0xE8);
+    if (!(pScrollBar->dwFlags & gdwBitMasks[2]) ||
+        !(pScrollBar->dwFlags & gdwBitMasks[0]))
         return 0;
 
-    D2CelFileStrc* pCellFile = pScrollBar->controlHeader.pCellFile;
-    int nX = pScrollBar->controlHeader.nImageX;
-    int nY = pScrollBar->controlHeader.nImageY - 1;
+    D2CelFileStrc* pCellFile = pScrollBar->pCellFile;
+    int nX = pScrollBar->nImageX;
+    int nY = pScrollBar->nImageY - 1;
     if (pScrollBar->nMaxSteps)
     {
 // build: symbol ?D2Win_IsMouseButtonPressed@* 0x004FA460
@@ -182,7 +182,7 @@ int __fastcall SCROLLBAR_Draw(D2WinControlStrc* pControl)
         context.nFrame = pScrollBar->bIsLowerArrowPressed ? 3 : 1;
         TEXTURE_CelDraw(&context, nX, nY, -1, 5, 0);
         context.nFrame = 5;
-        if (pScrollBar->controlHeader.nHeight - 10 > 10)
+        if (pScrollBar->nHeight - 10 > 10)
         {
             int nOffset = 10;
             do
@@ -190,16 +190,16 @@ int __fastcall SCROLLBAR_Draw(D2WinControlStrc* pControl)
                 nOffset += 10;
                 nY -= 10;
                 TEXTURE_CelDraw(&context, nX, nY, -1, 5, 0);
-            } while (nOffset < pScrollBar->controlHeader.nHeight - 10);
+            } while (nOffset < pScrollBar->nHeight - 10);
         }
         context.nFrame = pScrollBar->bIsUpperArrowPressed != 0 ? 2 : 0;
         TEXTURE_CelDraw(&context, nX,
-            pScrollBar->controlHeader.nImageY - pScrollBar->controlHeader.nHeight + 9,
+            pScrollBar->nImageY - pScrollBar->nHeight + 9,
             -1, 5, 0);
         context.nFrame = 4;
         TEXTURE_CelDraw(&context, nX,
-            (pScrollBar->controlHeader.nHeight - 30) * pScrollBar->nCurrentStep / pScrollBar->nMaxSteps
-                - pScrollBar->controlHeader.nHeight + pScrollBar->controlHeader.nImageY + 19,
+            (pScrollBar->nHeight - 30) * pScrollBar->nCurrentStep / pScrollBar->nMaxSteps
+                - pScrollBar->nHeight + pScrollBar->nImageY + 19,
             -1, 5, 0);
     }
     return 1;
@@ -209,14 +209,14 @@ int __fastcall SCROLLBAR_Draw(D2WinControlStrc* pControl)
 int __stdcall SCROLLBAR_HandleMouseDown(SMSGHANDLER_PARAMS* pMsg)
 {
     D2WinScrollBarStrc* ptScrollbarData = (D2WinScrollBarStrc*)pMsg->hWnd;
-    D2_ASSERT(ptScrollbarData->controlHeader.eType == D2WIN_SCROLLBAR, 0x12F);
+    D2_ASSERT(ptScrollbarData->eType == D2WIN_SCROLLBAR, 0x12F);
 
     if (pMsg->uMessage != WM_LBUTTONDOWN)
     {
         return 1;
     }
 
-    if (!(ptScrollbarData->controlHeader.dwFlags & gdwBitMasks[2]) || !(ptScrollbarData->controlHeader.dwFlags & gdwBitMasks[0]))
+    if (!(ptScrollbarData->dwFlags & gdwBitMasks[2]) || !(ptScrollbarData->dwFlags & gdwBitMasks[0]))
     {
         return 1;
     }
@@ -227,15 +227,15 @@ int __stdcall SCROLLBAR_HandleMouseDown(SMSGHANDLER_PARAMS* pMsg)
         return 1;
     }
 
-    const int nX = gtMousePosition.x - ptScrollbarData->controlHeader.nImageX;
-    const int nY = ptScrollbarData->controlHeader.nHeight - ptScrollbarData->controlHeader.nImageY + gtMousePosition.y;
-    if (nX < 0 || nX > ptScrollbarData->controlHeader.nWidth)
+    const int nX = gtMousePosition.x - ptScrollbarData->nImageX;
+    const int nY = ptScrollbarData->nHeight - ptScrollbarData->nImageY + gtMousePosition.y;
+    if (nX < 0 || nX > ptScrollbarData->nWidth)
     {
         return 0;
     }
 
-    int nValue = ptScrollbarData->controlHeader.nHeight - 10;
-    const int nRange = ptScrollbarData->controlHeader.nHeight - 30;
+    int nValue = ptScrollbarData->nHeight - 10;
+    const int nRange = ptScrollbarData->nHeight - 30;
 
     const int nCurrentStep = ptScrollbarData->nCurrentStep;
     const int nIndicatorY = nCurrentStep * nRange / nMaxSteps + 10;
@@ -309,9 +309,9 @@ int __stdcall SCROLLBAR_HandleMouseDown(SMSGHANDLER_PARAMS* pMsg)
         ptScrollbarData->field_5C(pMsg);
     }
 
-    if (ptScrollbarData->controlHeader.field_34)
+    if (ptScrollbarData->field_34)
     {
-        return ptScrollbarData->controlHeader.field_34(pMsg);
+        return ptScrollbarData->field_34(pMsg);
     }
 
     return 0;
@@ -320,7 +320,7 @@ int __stdcall SCROLLBAR_HandleMouseDown(SMSGHANDLER_PARAMS* pMsg)
 // 0x00507F20
 int __fastcall SCROLLBAR_SetMaxSteps(D2WinScrollBarStrc* ptScrollbarData, int nMaxSteps)
 {
-    D2_ASSERT(ptScrollbarData->controlHeader.eType == D2WIN_SCROLLBAR, 0x56);
+    D2_ASSERT(ptScrollbarData->eType == D2WIN_SCROLLBAR, 0x56);
     ptScrollbarData->nMaxSteps = nMaxSteps > 0 ? nMaxSteps : 0;
     return 1;
 }
@@ -328,7 +328,7 @@ int __fastcall SCROLLBAR_SetMaxSteps(D2WinScrollBarStrc* ptScrollbarData, int nM
 // 0x00507F60
 int __fastcall SCROLLBAR_SetCurrentStep(D2WinScrollBarStrc* ptScrollbarData, int nCurrentStep)
 {
-    D2_ASSERT(ptScrollbarData->controlHeader.eType == D2WIN_SCROLLBAR, 0x65);
+    D2_ASSERT(ptScrollbarData->eType == D2WIN_SCROLLBAR, 0x65);
     if (nCurrentStep > ptScrollbarData->nMaxSteps)
         nCurrentStep = ptScrollbarData->nMaxSteps;
     ptScrollbarData->nCurrentStep = nCurrentStep;
@@ -338,7 +338,7 @@ int __fastcall SCROLLBAR_SetCurrentStep(D2WinScrollBarStrc* ptScrollbarData, int
 // 0x00507FD0
 int __fastcall SCROLLBAR_SetTextBox(D2WinScrollBarStrc* pScrollBar, D2WinTextBoxStrc* pTextBox)
 {
-    D2_ASSERT(pScrollBar->controlHeader.eType == D2WIN_SCROLLBAR, 0x7F);
+    D2_ASSERT(pScrollBar->eType == D2WIN_SCROLLBAR, 0x7F);
     pScrollBar->pTextBox = pTextBox;
     return 1;
 }
@@ -347,7 +347,7 @@ int __fastcall SCROLLBAR_SetTextBox(D2WinScrollBarStrc* pScrollBar, D2WinTextBox
 int __stdcall SCROLLBAR_HandleMouseUp(SMSGHANDLER_PARAMS* pMsg)
 {
     D2WinScrollBarStrc* pScrollBar = (D2WinScrollBarStrc*)pMsg->hWnd;
-    D2_ASSERT(pScrollBar->controlHeader.eType == D2WIN_SCROLLBAR, 0x1B0);
+    D2_ASSERT(pScrollBar->eType == D2WIN_SCROLLBAR, 0x1B0);
     if (pScrollBar->bIsUpperArrowPressed || pScrollBar->bIsLowerArrowPressed || pScrollBar->bIsStepIndicatorDragged)
     {
         pScrollBar->bIsUpperArrowPressed = 0;
@@ -363,21 +363,21 @@ D2WinScrollBarStrc* __fastcall SCROLLBAR_Create(int nX, int nY, int nWidth, int 
 {
     D2WinScrollBarStrc* pScrollBar = (D2WinScrollBarStrc*)FOG_Alloc(sizeof(D2WinScrollBarStrc), ".\\Src\\D2WinScrollbar.cpp", 0x1C, 0);
     memset(pScrollBar, 0, sizeof(D2WinScrollBarStrc));
-    pScrollBar->controlHeader.eType = D2WIN_SCROLLBAR;
-    pScrollBar->controlHeader.dwFlags |= gdwBitMasks[0];
-    pScrollBar->controlHeader.dwFlags |= gdwBitMasks[2];
-    pScrollBar->controlHeader.pCellFile = pCellFile;
-    pScrollBar->controlHeader.nImageX = nX;
-    pScrollBar->controlHeader.nImageY = nY;
-    pScrollBar->controlHeader.nWidth = nWidth;
-    pScrollBar->controlHeader.nHeight = nHeight;
-    pScrollBar->controlHeader.pfDraw = SCROLLBAR_Draw;
-    pScrollBar->controlHeader.pNext = 0;
-    pScrollBar->controlHeader.pfHandleMouseDown = SCROLLBAR_HandleMouseDown;
-    pScrollBar->controlHeader.pfHandleMouseUp = SCROLLBAR_HandleMouseUp;
-    pScrollBar->controlHeader.pfHandleCharInput = 0;
-    pScrollBar->controlHeader.pfHandleVirtualKeyInput = 0;
-    pScrollBar->controlHeader.field_34 = pfnHandler;
+    pScrollBar->eType = D2WIN_SCROLLBAR;
+    pScrollBar->dwFlags |= gdwBitMasks[0];
+    pScrollBar->dwFlags |= gdwBitMasks[2];
+    pScrollBar->pCellFile = pCellFile;
+    pScrollBar->nImageX = nX;
+    pScrollBar->nImageY = nY;
+    pScrollBar->nWidth = nWidth;
+    pScrollBar->nHeight = nHeight;
+    pScrollBar->pfDraw = SCROLLBAR_Draw;
+    pScrollBar->pNext = 0;
+    pScrollBar->pfHandleMouseDown = SCROLLBAR_HandleMouseDown;
+    pScrollBar->pfHandleMouseUp = SCROLLBAR_HandleMouseUp;
+    pScrollBar->pfHandleCharInput = 0;
+    pScrollBar->pfHandleVirtualKeyInput = 0;
+    pScrollBar->field_34 = pfnHandler;
     pScrollBar->bIsUpperArrowPressed = 0;
     pScrollBar->bIsLowerArrowPressed = 0;
     pScrollBar->nMaxSteps = 0;
@@ -385,7 +385,7 @@ D2WinScrollBarStrc* __fastcall SCROLLBAR_Create(int nX, int nY, int nWidth, int 
     pScrollBar->pTextBox = 0;
     pScrollBar->field_5C = 0;
     pScrollBar->nPageStep = 0;
-    CONTROL_AppendToList(&pScrollBar->controlHeader);
+    CONTROL_AppendToList(pScrollBar);
     return pScrollBar;
 }
 

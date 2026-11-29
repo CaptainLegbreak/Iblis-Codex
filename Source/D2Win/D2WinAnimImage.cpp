@@ -66,14 +66,14 @@ void __fastcall ANIMIMAGE_Destroy(void* pArg)
 // 0x00500310
 extern "C" int __fastcall D2Win_10106(D2WinAnimImageStrc* ptAnim)
 {
-    D2_ASSERT(ptAnim->controlHeader.eType == D2WIN_IMAGE, 0x50);
+    D2_ASSERT(ptAnim->eType == D2WIN_IMAGE, 0x50);
     return ptAnim->nAnimType;
 }
 
 // 0x00500340
 int __fastcall D2Win_10104(D2WinAnimImageStrc* ptAnim)
 {
-    D2_ASSERT(ptAnim->controlHeader.eType == 2, 92);
+    D2_ASSERT(ptAnim->eType == 2, 92);
 
     if (ptAnim->nAnimType == 3)
     {
@@ -92,7 +92,7 @@ int __fastcall D2Win_10104(D2WinAnimImageStrc* ptAnim)
 // 0x00500480
 static int ANIMIMAGE_UpdateState(D2WinAnimImageStrc* pAnimImage)
 {
-    D2_ASSERT(pAnimImage->controlHeader.eType == 2, 0x9A);
+    D2_ASSERT(pAnimImage->eType == 2, 0x9A);
 
     if (!pAnimImage->pAnimatedImageDescriptor)
         return 0;
@@ -101,7 +101,7 @@ static int ANIMIMAGE_UpdateState(D2WinAnimImageStrc* pAnimImage)
     const int nOldAnimType = nAnimType;
     if (nAnimType == 0 || nAnimType == 1)
     {
-        nAnimType = ANIMIMAGE_ShouldMouseInputBeHandled(&pAnimImage->controlHeader) != 0;
+        nAnimType = ANIMIMAGE_ShouldMouseInputBeHandled(pAnimImage) != 0;
         pAnimImage->nAnimType = nAnimType;
         if (nOldAnimType != nAnimType)
         {
@@ -161,10 +161,10 @@ int __fastcall ANIMIMAGE_Draw(D2WinControlStrc* pControl);
 int __stdcall ANIMIMAGE_HandleMouseDown(SMSGHANDLER_PARAMS* pMsg)
 {
     D2WinAnimImageStrc* pAnimImage = (D2WinAnimImageStrc*)pMsg->hWnd;
-    D2_ASSERT(pAnimImage->controlHeader.eType == 2, 0x15A);
+    D2_ASSERT(pAnimImage->eType == 2, 0x15A);
     int nResult;
-    if (pAnimImage->controlHeader.field_34)
-        nResult = pAnimImage->controlHeader.field_34(pMsg);
+    if (pAnimImage->field_34)
+        nResult = pAnimImage->field_34(pMsg);
     else
         nResult = 0;
     if (nResult)
@@ -190,35 +190,35 @@ D2WinAnimImageStrc* __fastcall ANIMIMAGE_Create(int nX, int nY, int nWidth, int 
 {
     D2WinAnimImageStrc* pAnimImage = (D2WinAnimImageStrc*)FOG_Alloc(sizeof(D2WinAnimImageStrc), ".\\D2WinAnimImage.cpp", 0x1C, 0);
     memset(pAnimImage, 0, sizeof(D2WinAnimImageStrc));
-    pAnimImage->controlHeader.eType = 2;
-    pAnimImage->controlHeader.dwFlags |= gdwBitMasks[0];
-    pAnimImage->controlHeader.dwFlags |= gdwBitMasks[2];
-    pAnimImage->controlHeader.pCellFile = pCellFile;
-    pAnimImage->controlHeader.nImageX = nX;
-    pAnimImage->controlHeader.nImageY = nY;
-    pAnimImage->controlHeader.nWidth = nWidth;
-    pAnimImage->controlHeader.nHeight = nHeight;
-    pAnimImage->controlHeader.pfDraw = ANIMIMAGE_Draw;
-    pAnimImage->controlHeader.pNext = 0;
-    pAnimImage->controlHeader.pfHandleMouseDown = ANIMIMAGE_HandleMouseDown;
-    pAnimImage->controlHeader.pfHandleMouseUp = 0;
-    pAnimImage->controlHeader.pfHandleCharInput = 0;
-    pAnimImage->controlHeader.pfHandleVirtualKeyInput = 0;
-    pAnimImage->controlHeader.field_34 = pfnOnClick;
+    pAnimImage->eType = 2;
+    pAnimImage->dwFlags |= gdwBitMasks[0];
+    pAnimImage->dwFlags |= gdwBitMasks[2];
+    pAnimImage->pCellFile = pCellFile;
+    pAnimImage->nImageX = nX;
+    pAnimImage->nImageY = nY;
+    pAnimImage->nWidth = nWidth;
+    pAnimImage->nHeight = nHeight;
+    pAnimImage->pfDraw = ANIMIMAGE_Draw;
+    pAnimImage->pNext = 0;
+    pAnimImage->pfHandleMouseDown = ANIMIMAGE_HandleMouseDown;
+    pAnimImage->pfHandleMouseUp = 0;
+    pAnimImage->pfHandleCharInput = 0;
+    pAnimImage->pfHandleVirtualKeyInput = 0;
+    pAnimImage->field_34 = pfnOnClick;
     pAnimImage->pAnimatedImageDescriptor = pDescriptor;
     pAnimImage->nAnimSpeed = nAnimSpeed;
     pAnimImage->nFrame = 0;
     pAnimImage->dwStartTickCount = GetTickCount();
     pAnimImage->nAnimType = 0;
     if (pDescriptor)
-        pAnimImage->controlHeader.pfShouldMouseInputBeHandled = ANIMIMAGE_ShouldMouseInputBeHandled;
+        pAnimImage->pfShouldMouseInputBeHandled = ANIMIMAGE_ShouldMouseInputBeHandled;
     if (!eDrawMode)
         pAnimImage->eDrawMode = 5;
     else
         pAnimImage->eDrawMode = eDrawMode;
     pAnimImage->field_58 = pfnField58;
     pAnimImage->bIsRunning = 1;
-    CONTROL_AppendToList(&pAnimImage->controlHeader);
+    CONTROL_AppendToList(pAnimImage);
     return pAnimImage;
 }
 
@@ -226,17 +226,17 @@ D2WinAnimImageStrc* __fastcall ANIMIMAGE_Create(int nX, int nY, int nWidth, int 
 int __fastcall ANIMIMAGE_Draw(D2WinControlStrc* pControl)
 {
     D2WinAnimImageStrc* pAnimImage = (D2WinAnimImageStrc*)pControl;
-    D2_ASSERT(pAnimImage->controlHeader.eType == 2, 0xF9);
+    D2_ASSERT(pAnimImage->eType == 2, 0xF9);
 
     D2GfxDataStrc tContext;
     memset(&tContext, 0, sizeof(tContext));
     tContext.nDirection = 0;
 
-    if (!pAnimImage->controlHeader.pCellFile && !pAnimImage->pAnimatedImageDescriptor)
+    if (!pAnimImage->pCellFile && !pAnimImage->pAnimatedImageDescriptor)
         return 1;
 
-    int nX = pAnimImage->controlHeader.nImageX;
-    int nY = pAnimImage->controlHeader.nImageY;
+    int nX = pAnimImage->nImageX;
+    int nY = pAnimImage->nImageY;
     ANIMIMAGE_UpdateState(pAnimImage);
 
     D2CelFileStrc* pCellFile1 = 0;
@@ -260,7 +260,7 @@ int __fastcall ANIMIMAGE_Draw(D2WinControlStrc* pControl)
     }
     else
     {
-        pCellFile1 = pAnimImage->controlHeader.pCellFile;
+        pCellFile1 = pAnimImage->pCellFile;
         pCellFile2 = 0;
         nAnimDrawMode = pAnimImage->eDrawMode;
         nDrawMode = nAnimDrawMode;
@@ -311,7 +311,7 @@ int __fastcall ANIMIMAGE_Draw(D2WinControlStrc* pControl)
 int __fastcall ANIMIMAGE_ShouldMouseInputBeHandled(D2WinControlStrc* pControl)
 {
     D2WinAnimImageStrc* pAnimImage = (D2WinAnimImageStrc*)pControl;
-    D2_ASSERT(pAnimImage->controlHeader.eType == 2, 0x73);
+    D2_ASSERT(pAnimImage->eType == 2, 0x73);
 
     int nY = gtMousePosition.y;
     int nX = gtMousePosition.x;
@@ -330,8 +330,8 @@ int __fastcall ANIMIMAGE_ShouldMouseInputBeHandled(D2WinControlStrc* pControl)
     tContext.nFrame = 0;
 
     D2CelStrc* pCel = CelGetHandle(&tContext);
-    const int nImageX = pAnimImage->controlHeader.nImageX;
-    const int nImageY = pAnimImage->controlHeader.nImageY;
+    const int nImageX = pAnimImage->nImageX;
+    const int nImageY = pAnimImage->nImageY;
     const int nWidth = CelGetWidth(pCel);
     const int nHeight = CelGetHeight(pCel);
     nX -= CelGetOffsetX(pCel);
@@ -342,7 +342,7 @@ int __fastcall ANIMIMAGE_ShouldMouseInputBeHandled(D2WinControlStrc* pControl)
 // 0x00500810
 int __stdcall ANIMIMAGE_SetIsRunning(D2WinAnimImageStrc* ptAnim, int bIsRunning)
 {
-    D2_ASSERT(ptAnim->controlHeader.eType == 2, 0x183);
+    D2_ASSERT(ptAnim->eType == 2, 0x183);
     ptAnim->bIsRunning = bIsRunning;
     return 1;
 }

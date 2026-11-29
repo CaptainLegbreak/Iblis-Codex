@@ -56,9 +56,9 @@ int __fastcall SMACK_Draw(D2WinControlStrc* pControl)
 {
     D2WinSmackStrc* pSmack = (D2WinSmackStrc*)pControl;
 
-    D2_ASSERT(pSmack->controlHeader.eType == D2WIN_SMACK, 0xA4);
+    D2_ASSERT(pSmack->eType == D2WIN_SMACK, 0xA4);
 
-    if (!(pSmack->controlHeader.dwFlags & gdwBitMasks[2]) || !(pSmack->controlHeader.dwFlags & gdwBitMasks[0]))
+    if (!(pSmack->dwFlags & gdwBitMasks[2]) || !(pSmack->dwFlags & gdwBitMasks[0]))
     {
         return 0;
     }
@@ -81,10 +81,10 @@ int __fastcall SMACK_Draw(D2WinControlStrc* pControl)
 int __stdcall SMACK_HandleMouseDown(SMSGHANDLER_PARAMS* pMsg)
 {
     D2WinSmackStrc* pSmack = (D2WinSmackStrc*)pMsg->hWnd;
-    D2_ASSERT(pSmack->controlHeader.eType == D2WIN_SMACK, 0xC0);
-    if (!(pSmack->controlHeader.dwFlags & gdwBitMasks[2]) || !(pSmack->controlHeader.dwFlags & gdwBitMasks[0]) || !pSmack->controlHeader.field_34)
+    D2_ASSERT(pSmack->eType == D2WIN_SMACK, 0xC0);
+    if (!(pSmack->dwFlags & gdwBitMasks[2]) || !(pSmack->dwFlags & gdwBitMasks[0]) || !pSmack->field_34)
         return 0;
-    return pSmack->controlHeader.field_34(pMsg);
+    return pSmack->field_34(pMsg);
 }
 
 // 0x00506B70
@@ -92,32 +92,32 @@ D2WinSmackStrc* __fastcall SMACK_Create(int nX, int nY, int nWidth, int nHeight,
 {
     D2WinSmackStrc* pSmack = (D2WinSmackStrc*)FOG_Alloc(sizeof(D2WinSmackStrc), ".\\Src\\D2WinSmack.cpp", 0x23, 0);
     memset(pSmack, 0, sizeof(D2WinSmackStrc));
-    pSmack->controlHeader.eType = 9;
-    pSmack->controlHeader.dwFlags |= gdwBitMasks_006CE268[0];
-    pSmack->controlHeader.dwFlags |= gdwBitMasks_006CE268[2];
-    pSmack->controlHeader.nWidth = nWidth;
-    pSmack->controlHeader.pNext = 0;
-    memset(&pSmack->controlHeader.pfHandleMouseUp, 0, 3 * sizeof(D2WinMsgHandler));
-    pSmack->controlHeader.nImageX = nX;
-    pSmack->controlHeader.nImageY = nY;
-    pSmack->controlHeader.nHeight = nHeight;
-    pSmack->controlHeader.field_34 = pfHandler;
-    pSmack->controlHeader.pfDraw = SMACK_Draw;
-    pSmack->controlHeader.pfHandleMouseDown = SMACK_HandleMouseDown;
+    pSmack->eType = 9;
+    pSmack->dwFlags |= gdwBitMasks_006CE268[0];
+    pSmack->dwFlags |= gdwBitMasks_006CE268[2];
+    pSmack->nWidth = nWidth;
+    pSmack->pNext = 0;
+    memset(&pSmack->pfHandleMouseUp, 0, 3 * sizeof(D2WinMsgHandler));
+    pSmack->nImageX = nX;
+    pSmack->nImageY = nY;
+    pSmack->nHeight = nHeight;
+    pSmack->field_34 = pfHandler;
+    pSmack->pfDraw = SMACK_Draw;
+    pSmack->pfHandleMouseDown = SMACK_HandleMouseDown;
     pSmack->szFileName[0] = 0;
     memset(&pSmack->field_140, 0, 2 * sizeof(int));
     pSmack->nMovieX = (nWidth - 468) / 2 + nX;
     pSmack->nMovieY = (nHeight - 60) / 2 + nY;
-    CONTROL_AppendToList(&pSmack->controlHeader);
+    CONTROL_AppendToList(pSmack);
     return pSmack;
 }
 
 // 0x00506A40
 int __fastcall SMACK_Destroy(D2WinSmackStrc* pSmack)
 {
-    D2_ASSERT(pSmack->controlHeader.eType == D2WIN_SMACK, 0x8C);
+    D2_ASSERT(pSmack->eType == D2WIN_SMACK, 0x8C);
     SMACK_DeleteFile(pSmack);
-    return CONTROL_RemoveFromList(&pSmack->controlHeader);
+    return CONTROL_RemoveFromList(pSmack);
 }
 
 extern "C" const char* gData_0072EFD4[15] = { // 0x0072EFD4
