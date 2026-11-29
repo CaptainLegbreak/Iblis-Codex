@@ -2690,18 +2690,6 @@ static D2UnitStrc* CUNIT_InsertUnit(D2UnitStrc* pUnit)
     return pUnit;
 }
 
-// build: symbol ?VIEW_SpawnRoomPresets@* 0x00466820
-void __fastcall VIEW_SpawnRoomPresets(D2ActiveRoomStrc* pRoom)
-{
-    for (D2PresetUnitStrc* pPresetUnit = DUNGEON_GetPresetUnitsFromRoom(pRoom); pPresetUnit; pPresetUnit = pPresetUnit->pNext)
-    {
-        if (pPresetUnit->bSpawned & 1)
-        {
-            CUNIT_SpawnPresetUnitInRoom(pRoom, pPresetUnit);
-        }
-    }
-}
-
 // 0x00465FD0
 static D2UnitStrc* __stdcall CUNIT_InitUnit(unsigned int nUnitId, int nClassId, int nY, int nUnitType, int nArg5, int nArg6, D2UnitStrc* pUnit, int nX)
 {
@@ -3135,6 +3123,18 @@ static void CUNIT_SpawnPresetUnitInRoom(D2ActiveRoomStrc* pRoom, D2PresetUnitStr
     CUNIT_SpawnPresetUnit(pPresetUnit->nIndex, pPresetUnit->nXpos + tCoords.nSubtileX, pPresetUnit->nYpos + tCoords.nSubtileY, pPresetUnit->nUnitType, pPresetUnit->nMode);
 }
 
+// 0x00466820
+void __fastcall VIEW_SpawnRoomPresets(D2ActiveRoomStrc* pRoom)
+{
+    for (D2PresetUnitStrc* pPresetUnit = DUNGEON_GetPresetUnitsFromRoom(pRoom); pPresetUnit; pPresetUnit = pPresetUnit->pNext)
+    {
+        if (pPresetUnit->bSpawned & 1)
+        {
+            CUNIT_SpawnPresetUnitInRoom(pRoom, pPresetUnit);
+        }
+    }
+}
+
 // 0x00466870
 int __fastcall CUNIT_IsUnitSelectable(D2UnitStrc* pUnit, int nX, int nY, int bHitTest)
 {
@@ -3282,16 +3282,6 @@ void __fastcall CUNIT_RemoveInventoryUnits(D2UnitStrc* pUnit, int bCheckOwner)
 
 
 
-
-
-// 0x0046D750
-void __cdecl CUNIT_ClearAiTargets()
-{
-    for (int i = 0; i < 8; ++i)
-    {
-        gapAiTargets[i] = 0;
-    }
-}
 
 
 void __fastcall sub_M109_Emit_00463C60(D2UnitStrc* pUnit)

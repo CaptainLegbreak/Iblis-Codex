@@ -266,6 +266,38 @@ static inline void ROSTER_FreeCorpses(D2StoredUnitRecordStrc* pRosterUnit)
     pRosterUnit->pCorpse = 0;
 }
 
+// 0x004795F0
+D2StoredUnitRecordStrc* __stdcall GFX_SortRosterByName(D2StoredUnitRecordStrc* pList)
+{
+    D2StoredUnitRecordStrc* pSorted = 0;
+    D2StoredUnitRecordStrc* pCurrent = pList;
+    while (pCurrent)
+    {
+        pList = pCurrent->pNext;
+        D2StoredUnitRecordStrc* pPrevious = 0;
+        for (D2StoredUnitRecordStrc* pRoster = pSorted; pRoster; pRoster = pRoster->pNext)
+        {
+            if (strcmp(pCurrent->szName, pRoster->szName) < 0)
+            {
+                break;
+            }
+            pPrevious = pRoster;
+        }
+        if (pPrevious)
+        {
+            pCurrent->pNext = pPrevious->pNext;
+            pPrevious->pNext = pCurrent;
+        }
+        else
+        {
+            pCurrent->pNext = pSorted;
+            pSorted = pCurrent;
+        }
+        pCurrent = pList;
+    }
+    return pSorted;
+}
+
 // 0x0047AA40
 int Unicode::isWhitespace() const
 {

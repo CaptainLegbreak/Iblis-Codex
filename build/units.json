@@ -13172,11 +13172,6 @@
    "rank": 0,
    "functions": [
     {
-     "va": "0x00466820",
-     "length": 79,
-     "name": "?VIEW_SpawnRoomPresets@@YIXPAUD2ActiveRoomStrc@@@Z"
-    },
-    {
      "va": "0x00467410",
      "length": 29,
      "name": "VIEW_SetPetEntryValue"
@@ -13292,11 +13287,6 @@
     {
      "va": "0x00476D40",
      "length": 235
-    },
-    {
-     "va": "0x0047E860",
-     "length": 66,
-     "name": "VIEW_DrawCelFrame"
     },
     {
      "va": "0x00480400",
@@ -16459,6 +16449,11 @@
      "name": "?sub_0046D660_AiFlagged@@YAXPAUD2UnitStrc@@0@Z"
     },
     {
+     "va": "0x0046D750",
+     "length": 43,
+     "name": "?CUNIT_ClearAiTargets@@YAXXZ"
+    },
+    {
      "va": "0x0046D780",
      "length": 563
     },
@@ -16758,11 +16753,6 @@
      "va": "0x00475B80",
      "length": 161,
      "name": "GFX_BuildLerpTable"
-    },
-    {
-     "va": "0x004795F0",
-     "length": 187,
-     "name": "GFX_SortRosterByName"
     },
     {
      "va": "0x00480420",
@@ -17537,6 +17527,11 @@
      "name": "?CUNIT_SpawnPresetUnitInRoom@@YAXPAUD2ActiveRoomStrc@@PAUD2PresetUnitStrc@@@Z"
     },
     {
+     "va": "0x00466820",
+     "length": 79,
+     "name": "?VIEW_SpawnRoomPresets@@YIXPAUD2ActiveRoomStrc@@@Z"
+    },
+    {
      "va": "0x00466870",
      "length": 1080
     },
@@ -17544,11 +17539,6 @@
      "va": "0x00466CB0",
      "length": 272,
      "name": "?CUNIT_RemoveInventoryUnits@@YIXPAUD2UnitStrc@@H@Z"
-    },
-    {
-     "va": "0x0046D750",
-     "length": 43,
-     "name": "?CUNIT_ClearAiTargets@@YAXXZ"
     },
     {
      "va": "0x00483410",
@@ -19555,11 +19545,6 @@
      "name": "?sub_00475DE0_FreeIfSet@@YIXPAX@Z"
     },
     {
-     "va": "0x00478150",
-     "length": 6,
-     "name": "DLIGHTMAP_GetProgress"
-    },
-    {
      "va": "0x00486E00",
      "length": 3,
      "name": "sub_00486E00_Return0"
@@ -19578,16 +19563,6 @@
      "va": "0x0048BDF0",
      "length": 3,
      "name": "sub_0048BDF0_Nop"
-    },
-    {
-     "va": "0x0049E8A0",
-     "length": 6,
-     "name": "sub_0049E8A0"
-    },
-    {
-     "va": "0x0049F900",
-     "length": 6,
-     "name": "DLIGHTMAP_GetTextHeader"
     },
     {
      "va": "0x004A8A20",
@@ -19770,6 +19745,11 @@
      "name": "?MSG_SetProgress@@YIXHH@Z"
     },
     {
+     "va": "0x00478150",
+     "length": 6,
+     "name": "DLIGHTMAP_GetProgress"
+    },
+    {
      "va": "0x00478160",
      "length": 101,
      "name": "MSG_ShowProgressSteps"
@@ -19920,6 +19900,11 @@
      "va": "0x004795C0",
      "length": 39,
      "name": "@ROSTER_GetEntryName@4"
+    },
+    {
+     "va": "0x004795F0",
+     "length": 187,
+     "name": "GFX_SortRosterByName"
     },
     {
      "va": "0x004796B0",
@@ -21029,6 +21014,11 @@
      "name": "?MINIPANEL_DrawModeCel@@YAXH@Z"
     },
     {
+     "va": "0x0047E860",
+     "length": 66,
+     "name": "VIEW_DrawCelFrame"
+    },
+    {
      "va": "0x0047E8B0",
      "length": 229,
      "name": "?MINIPANEL_LayoutSlots@@YAXH@Z"
@@ -21662,6 +21652,11 @@
      "name": "?TEXT_ClearHint@@YAXXZ"
     },
     {
+     "va": "0x0049E8A0",
+     "length": 6,
+     "name": "sub_0049E8A0"
+    },
+    {
      "va": "0x0049E8B0",
      "length": 53,
      "name": "?TEXT_GetTextUnit@@YAPAUD2UnitStrc@@XZ"
@@ -21694,6 +21689,11 @@
      "va": "0x0049F8C0",
      "length": 49,
      "name": "?TEXT_ClearHoverText@@YIXPAUD2HoverClearPacketStrc@@@Z"
+    },
+    {
+     "va": "0x0049F900",
+     "length": 6,
+     "name": "DLIGHTMAP_GetTextHeader"
     },
     {
      "va": "0x0049F910",
