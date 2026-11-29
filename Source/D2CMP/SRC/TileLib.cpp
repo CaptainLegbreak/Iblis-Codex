@@ -38,7 +38,7 @@ struct D2CmpRGBImageStrc
 struct D2TileLibraryHeaderStrc;
 
 // 0x00604A40
-void __stdcall TileLibraryAddProject(D2TileLibraryHeaderStrc** ptTileLibrary, const char* szFilePath)
+void __stdcall TileLibraryAddProject(D2TileLibraryHashStrc** ptTileLibrary, const char* szFilePath)
 {
     D2_ASSERT(ptTileLibrary, 0x1C);
     D2_ASSERT(szFilePath, 0x1D);

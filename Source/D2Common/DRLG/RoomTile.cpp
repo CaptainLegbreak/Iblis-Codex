@@ -57,7 +57,7 @@ extern "C" const char gszEmptyAssertText; // 0x006CC837
 
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
-int __stdcall TileLibraryGetTiles(D2TileLibraryHeaderStrc** ppTiles, int nTileType, int nStyle, int nSequence, D2TileLibraryEntryStrc** ppTileEntries, int nMaxEntries); // 0x00604AE0
+int __stdcall TileLibraryGetTiles(D2TileLibraryHashStrc** ppTiles, int nTileType, int nStyle, int nSequence, D2TileLibraryEntryStrc** ppTileEntries, int nMaxEntries); // 0x00604AE0
 
 
 
@@ -193,10 +193,10 @@ D2TileLibraryEntryStrc* __fastcall DRLGROOMTILE_GetTileCache(D2DrlgRoomStrc* pDr
     const unsigned char nStyle = nPackedTileInformation ? (unsigned char)(nPackedTileInformation >> 20) & 0x3F : 0;
     const unsigned char nSequence = nPackedTileInformation ? (unsigned char)(nPackedTileInformation >> 8) : 0;
 
-    const unsigned int nTiles = TileLibraryGetTiles(&pDrlgRoom->pTiles, nType, nStyle, nSequence, ppTileEntries, 40);
+    const unsigned int nTiles = TileLibraryGetTiles(pDrlgRoom->pTiles, nType, nStyle, nSequence, ppTileEntries, 40);
     if (!nTiles)
     {
-        D2_ASSERT(TileLibraryGetTiles(&pDrlgRoom->pTiles, 10, 0, 0, ppTileEntries, 40), 0x73);
+        D2_ASSERT(TileLibraryGetTiles(pDrlgRoom->pTiles, 10, 0, 0, ppTileEntries, 40), 0x73);
         return ppTileEntries[0];
     }
 
@@ -1392,7 +1392,7 @@ void __fastcall DRLGROOMTILE_LoadDT1FilesForRoom(D2DrlgRoomStrc* pDrlgRoom)
     {
         if (dwDT1Mask & 1)
         {
-            TileLibraryAddProject(&pDrlgRoom->pTiles, pLvlTypesTxtRecord->szFile[nFileIndex]);
+            TileLibraryAddProject(pDrlgRoom->pTiles, pLvlTypesTxtRecord->szFile[nFileIndex]);
         }
     }
 
@@ -1400,13 +1400,13 @@ void __fastcall DRLGROOMTILE_LoadDT1FilesForRoom(D2DrlgRoomStrc* pDrlgRoom)
 
 // build: symbol ?gszDataGlobal@* 0x006D4118
     wsprintfA(szPath, "%s\\Tiles\\Act1\\Outdoors\\Blank.dt1", gszDataGlobal);
-    TileLibraryAddProject(&pDrlgRoom->pTiles, szPath);
+    TileLibraryAddProject(pDrlgRoom->pTiles, szPath);
 
     wsprintfA(szPath, "%s\\Tiles\\Act1\\Barracks\\InvisWal.dt1", gszDataGlobal);
-    TileLibraryAddProject(&pDrlgRoom->pTiles, szPath);
+    TileLibraryAddProject(pDrlgRoom->pTiles, szPath);
 
     wsprintfA(szPath, "%s\\Tiles\\Act1\\Barracks\\Warp.dt1", gszDataGlobal);
-    TileLibraryAddProject(&pDrlgRoom->pTiles, szPath);
+    TileLibraryAddProject(pDrlgRoom->pTiles, szPath);
 
     pDrlgRoom->dwFlags |= 0x1000000;
 }

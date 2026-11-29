@@ -216,7 +216,7 @@ static D2LvlTypesTxt* gpLvlTypesTxt; // 0x0096C9F0
 
 static int gnLvlTypesTxtRecordCount; // 0x0096C9FC
 
-static D2TileLibraryHeaderStrc** gppTileLibraryHash; // 0x0096CA1C
+static D2TileLibraryHashStrc** gppTileLibraryHash; // 0x0096CA1C
 
 int gnAutomapRecordCount; // 0x0096CA2C
 
@@ -915,11 +915,11 @@ D2LvlSubTxt* __fastcall DATATBLS_GetLvlSubTxtRecord(int nSubType)
 void __fastcall DATATBLS_AllocGlobalTileLibraryHash(void* hArchive){
     D2_ASSERT(gpLvlTypesTxt, 1040);
 
-    const int nSize = sizeof(D2TileLibraryHeaderStrc*[1024]) * gnLvlTypesTxtRecordCount;
-    gppTileLibraryHash = (D2TileLibraryHeaderStrc**)FOG_AllocPool(0, nSize, ".\\DATATBLS\\LvlTbls.cpp", 1043, 0);
+    const int nSize = sizeof(D2TileLibraryHashStrc*[1024]) * gnLvlTypesTxtRecordCount;
+    gppTileLibraryHash = (D2TileLibraryHashStrc**)FOG_AllocPool(0, nSize, ".\\DATATBLS\\LvlTbls.cpp", 1043, 0);
     memset(gppTileLibraryHash, 0, nSize);
 
-    D2TileLibraryHeaderStrc** ppTileLibraryHash = gppTileLibraryHash;
+    D2TileLibraryHashStrc** ppTileLibraryHash = gppTileLibraryHash;
     const int bExpansion = FOG_IsExpansion();
     for (int i = 0; i < gnLvlTypesTxtRecordCount; ++i)
     {

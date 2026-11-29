@@ -20,7 +20,7 @@ struct D2GameStrc;
 struct D2PresetUnitStrc;
 struct D2RoomStrc;
 struct D2RoomTileStrc;
-struct D2TileLibraryHeaderStrc;
+struct D2TileLibraryHashStrc;
 struct D2UnitStrc;
 struct D2DrlgOutdoorRoomStrc;
 struct D2DrlgPresetRoomStrc;
@@ -124,7 +124,8 @@ struct D2DrlgRoomStrc
     D2ActiveRoomStrc* pRoom; // 0x30
     D2DrlgCoordStrc pDrlgCoord; // 0x34
     unsigned char fRoomStatus; // 0x44
-    unsigned char pad0x45[3]; // 0x45
+    unsigned char pad0x45; // 0x45
+    unsigned short pad0x46; // 0x46
     int nType; // 0x48
     D2RoomTileStrc* pRoomTiles; // 0x4C
     unsigned int dwDT1Mask; // 0x50
@@ -133,8 +134,7 @@ struct D2DrlgRoomStrc
     D2PresetUnitStrc* pPresetUnits; // 0x5C
     unsigned int dwOtherFlags; // 0x60
     D2DrlgLogicalRoomInfoStrc* pLogicalRoomInfo; // 0x64
-    D2TileLibraryHeaderStrc* pTiles; // 0x68
-    int unused0x6C[31]; // 0x6C
+    D2TileLibraryHashStrc* pTiles[32]; // 0x68
     D2DrlgRoomStrc* pStatusPrev; // 0xE8
 };
 
@@ -186,7 +186,7 @@ struct D2DrlgStrc
 {
     D2SeedStrc pSeed; // 0x00
     int nAllocatedRooms; // 0x08
-    D2TileLibraryHeaderStrc* pTiles[32]; // 0x0C
+    D2TileLibraryHashStrc* pTiles[32]; // 0x0C
     unsigned int dwFlags; // 0x8C
     D2DrlgWarpStrc* pWarp; // 0x90
     int nStaffTombLevel; // 0x94

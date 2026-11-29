@@ -159,11 +159,11 @@ void __fastcall DRLG_LoadTownTiles(D2DrlgStrc* pDrlg); // 0x00641F60
 
 void __fastcall DRLGOUTPLACE_CreateLevelConnections(D2DrlgStrc* pDrlg, unsigned char nAct); // 0x00678AD0
 
-struct D2CmpTileStrc;
+struct D2TileLibraryEntryStrc;
 
-int __stdcall TileLibraryGetTiles(D2TileLibraryHeaderStrc** ppProjects, int nOrientation, int nMainIndex, int nSubIndex, D2CmpTileStrc** ppTiles, int nMaxTiles); // 0x00604AE0
+int __stdcall TileLibraryGetTiles(D2TileLibraryHashStrc** ppProjects, int nOrientation, int nMainIndex, int nSubIndex, D2TileLibraryEntryStrc** ppTiles, int nMaxTiles); // 0x00604AE0
 
-void __fastcall DRLGROOMTILE_InitTileData(D2DrlgRoomStrc* pDrlgRoom, D2DrlgTileDataStrc* pTileData, int nX, int nY, unsigned int nPackedTileInformation, D2CmpTileStrc* pTileLibraryEntry); // 0x0066DDE0
+void __fastcall DRLGROOMTILE_InitTileData(D2DrlgRoomStrc* pDrlgRoom, D2DrlgTileDataStrc* pTileData, int nX, int nY, unsigned int nPackedTileInformation, D2TileLibraryEntryStrc* pTileLibraryEntry); // 0x0066DDE0
 
 int __fastcall DRLG_GetLevelIdFromCoordinates(D2DrlgStrc* pDrlg, int nX, int nY);                   // 0x006427A0
 
@@ -1213,7 +1213,7 @@ int __fastcall DRLG_IsOnClient(D2DrlgStrc* pDrlg)
 // 0x00642A30
 void __fastcall DRLGANIM_InitCache(D2DrlgStrc* pDrlg, D2DrlgTileDataStrc* pTileData)
 {
-    D2CmpTileStrc* ppTileLibraryEntry[40];
+    D2TileLibraryEntryStrc* ppTileLibraryEntry[40];
 
     D2_ASSERT(pDrlg, 1079);
     D2_ASSERT(pTileData, 1080);

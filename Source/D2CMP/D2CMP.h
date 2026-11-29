@@ -447,7 +447,7 @@ struct D2TileLibraryHeaderStrc;
 
 void __fastcall D2CMPTileCacheFreeProject(D2TileLibraryHeaderStrc* pLibrary); // 0x005FE080
 D2TileLibraryHashStrc* __stdcall D2CMPGetFindTile(const char* szName); // 0x00600760
-void __stdcall D2CMPLoadProjectRecord(D2TileLibraryHeaderStrc** ppLibrary, const char* szFilePath); // 0x00600790
+D2TileLibraryHeaderStrc* __stdcall D2CMPLoadProjectRecord(D2TileLibraryHashStrc** ppHashBlock, const char* szName); // 0x00600790
 unsigned char __stdcall GetClosestColor(const unsigned char* pPalette, unsigned int nCount, int nC0, int nC1, int nC2); // 0x00605210
 void* __stdcall CreateD2Palette(void* pSource); // 0x00606930
 void __fastcall CelDrawRleShadow(D2CelStrc* pCel, unsigned char* pDst, int nX, int nClipLeft, int nClipRight, int nPitch, int nSkip, int nLines, int nTable, int nColor); // 0x00608D60

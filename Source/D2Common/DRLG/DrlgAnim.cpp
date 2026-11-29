@@ -21,7 +21,7 @@ struct D2DrlgRoomTilesStrc;
 struct D2DrlgTileDataStrc;
 
 
-int __stdcall TileLibraryGetTiles(D2TileLibraryHeaderStrc** ppTiles, int nTileType, int nStyle, int nSequence, D2TileLibraryEntryStrc** ppTileEntries, int nMaxEntries); // 0x00604AE0
+int __stdcall TileLibraryGetTiles(D2TileLibraryHashStrc** ppTiles, int nTileType, int nStyle, int nSequence, D2TileLibraryEntryStrc** ppTileEntries, int nMaxEntries); // 0x00604AE0
 
 
 extern "C" const char gszEmptyAssertText;                                                                   // 0x006CC837
@@ -105,7 +105,7 @@ void __fastcall DRLGANIM_TestLoadAnimatedRoomTiles(D2DrlgRoomStrc* pDrlgRoom, D2
                     nSequence = 0;
                 }
 
-                const int nTiles = TileLibraryGetTiles(&pDrlgRoom->pTiles, nType, nStyle, nSequence, ppTileEntries, 40);
+                const int nTiles = TileLibraryGetTiles(pDrlgRoom->pTiles, nType, nStyle, nSequence, ppTileEntries, 40);
                 if (nTiles && TileGetFlags(ppTileEntries[0]) & 0x100)
                 {
                     if (nTileInfo & 2)
@@ -197,7 +197,7 @@ static void __fastcall DRLGANIM_AllocAnimationTileGrid(D2DrlgRoomStrc* pDrlgRoom
                 nSeq = 0;
             }
 
-            unsigned int nFrames = TileLibraryGetTiles(&pDrlgRoom->pTiles, pCurrentTileData.nTileType, nStyle, nSeq, pTileLibraryEntries, 40);
+            unsigned int nFrames = TileLibraryGetTiles(pDrlgRoom->pTiles, pCurrentTileData.nTileType, nStyle, nSeq, pTileLibraryEntries, 40);
 
             D2DrlgAnimTileGridStrc* pDrlgAnimTileGrid = (D2DrlgAnimTileGridStrc*)FOG_AllocPool(pMemPool, sizeof(D2DrlgAnimTileGridStrc), gszDrlgAnimSourceFile, 155, 0);
             memset(pDrlgAnimTileGrid, 0x00, sizeof(D2DrlgAnimTileGridStrc));
