@@ -151,7 +151,7 @@ const Unicode* __fastcall CMDTBL_GetKeyName(int nA, int nB);                    
 
 int __fastcall DATATBLS_ApplyRatio(int nValue, int nMultiplier, int nDivisor);                              // 0x00483360
 
-int __stdcall INV_BuildItemDamageText(D2UnitStrc* pItem, Unicode* pText);                                // 0x00485410
+void __stdcall INV_BuildItemDamageText(D2UnitStrc* pItem, Unicode* pBuffer); // 0x00485410
 
 void __stdcall INV_AppendDefense(D2UnitStrc* pUnit, D2UnitStrc* pItem, Unicode* pText);            // 0x00485EE0
 
@@ -558,7 +558,7 @@ extern D2InvCompGridStrc gaBodyLocRects[11]; // 0x007BCD38
 int __fastcall ROSTERPETS_FindPetIdByOwner(D2UnitStrc* pOwner, int nPetType, int nIndex); // 0x00478F20
 
 
-extern D2CelFileStrc* gpCelNpcInv; // 0x007BCE88
+extern void* gpCelNpcInv; // 0x007BCE88
 
 extern int gbBuySellPressed; // 0x007BCEA0
 
