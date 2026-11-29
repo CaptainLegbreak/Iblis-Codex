@@ -74116,6 +74116,14 @@
      "length": 63
     },
     {
+     "va": "0x006B7530",
+     "length": 249
+    },
+    {
+     "va": "0x006B7630",
+     "length": 129
+    },
+    {
      "va": "0x006B76D0",
      "length": 195
     },
@@ -74158,16 +74166,72 @@
      "va": "0x006B7F70",
      "length": 90,
      "name": "?D3D_ClearScreen@@YAXXZ"
+    }
+   ]
+  },
+  {
+   "file": "Source/D2Direct3D/Unknown_006B7FD0.cpp",
+   "rank": 0,
+   "functions": [
+    {
+     "va": "0x006B7FD0",
+     "length": 197
     },
     {
      "va": "0x006B80A0",
      "length": 369
     },
     {
+     "va": "0x006B8220",
+     "length": 371
+    },
+    {
+     "va": "0x006B83A0",
+     "length": 841
+    },
+    {
+     "va": "0x006B86F0",
+     "length": 173
+    },
+    {
+     "va": "0x006B87A0",
+     "length": 428
+    },
+    {
+     "va": "0x006B8950",
+     "length": 1182
+    },
+    {
+     "va": "0x006B8DF0",
+     "length": 108
+    },
+    {
+     "va": "0x006B8E60",
+     "length": 35
+    },
+    {
+     "va": "0x006B8E90",
+     "length": 122
+    },
+    {
+     "va": "0x006B8F10",
+     "length": 576
+    },
+    {
      "va": "0x006B9150",
      "length": 28,
      "name": "?D3D_ReleaseGridBuffer@@YAXXZ"
     },
+    {
+     "va": "0x006B9170",
+     "length": 1349
+    }
+   ]
+  },
+  {
+   "file": "Source/D2Direct3D/Unknown_006B96C0.cpp",
+   "rank": 0,
+   "functions": [
     {
      "va": "0x006B96C0",
      "length": 76,
@@ -74207,71 +74271,13 @@
      "length": 174
     },
     {
+     "va": "0x006B9910",
+     "length": 232
+    },
+    {
      "va": "0x006B9A00",
      "length": 11,
      "name": "?D3D_PerspectiveClearScale@@YAXXZ"
-    }
-   ]
-  },
-  {
-   "file": "Source/D2Direct3D/Unknown_006B7530.cpp",
-   "rank": 1,
-   "functions": [
-    {
-     "va": "0x006B7530",
-     "length": 249
-    },
-    {
-     "va": "0x006B7630",
-     "length": 129
-    },
-    {
-     "va": "0x006B7FD0",
-     "length": 197
-    },
-    {
-     "va": "0x006B8220",
-     "length": 371
-    },
-    {
-     "va": "0x006B83A0",
-     "length": 841
-    },
-    {
-     "va": "0x006B86F0",
-     "length": 173
-    },
-    {
-     "va": "0x006B87A0",
-     "length": 428
-    },
-    {
-     "va": "0x006B8950",
-     "length": 1182
-    },
-    {
-     "va": "0x006B8DF0",
-     "length": 108
-    },
-    {
-     "va": "0x006B8E60",
-     "length": 35
-    },
-    {
-     "va": "0x006B8E90",
-     "length": 122
-    },
-    {
-     "va": "0x006B8F10",
-     "length": 576
-    },
-    {
-     "va": "0x006B9170",
-     "length": 1349
-    },
-    {
-     "va": "0x006B9910",
-     "length": 232
     }
    ]
   },
