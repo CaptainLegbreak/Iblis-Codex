@@ -1,0 +1,3 @@
+0x006419F0	DRLG_FindAdjacentUnit	first live unit in the near rooms whose footprint touches the source's (by both unit sizes) and passes the callback
+0x006769A0	DRLGOUTPLACE_RollLinkDirection	rolls a level link's direction (OutPlace.cpp)
+0x00677880	DRLG_GenerateJungles	names.csv only: the source already defines it under this name
