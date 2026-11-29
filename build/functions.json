@@ -11,7 +11,7 @@
   ["0x004011F0", 30, "verified", "?Close@Report@crashy@@QAE_NXZ"],
   ["0x00401210", 9, "verified", "?IsOpen@Report@crashy@@QAE_NXZ"],
   ["0x00401220", 341, "verified"],
-  ["0x00401380", 28, "verified", "sub_00401380"],
+  ["0x00401380", 28, "verified", "Printf"],
   ["0x004013A0", 17, "verified", "?ERRORMANAGER_IsDebuggerAttached@@YAHXZ"],
   ["0x004013C0", 15, "verified", "?ERRORMANAGER_TerminateCurrentProcess@@YIXI@Z"],
   ["0x004013D0", 174, "verified", "ERRORMANAGER_GetProcessThreadCount"],

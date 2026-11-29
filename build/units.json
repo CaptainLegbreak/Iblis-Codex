@@ -1005,7 +1005,7 @@
     {
      "va": "0x00401380",
      "length": 28,
-     "name": "sub_00401380"
+     "name": "Printf"
     },
     {
      "va": "0x00407270",
@@ -74436,12 +74436,12 @@
     {
      "va": "0x006BE2F0",
      "length": 1,
-     "name": "?sub_006BE2F0_Nop@@YAXPBD0H@Z"
+     "name": "?FOG_TraceErrorLog@@YAXPBD0H@Z"
     },
     {
      "va": "0x006BE300",
      "length": 1,
-     "name": "?sub_006BE300_Nop@@YAXPBD0H@Z"
+     "name": "?FOG_TraceLog@@YAXPBD0H@Z"
     }
    ]
   },

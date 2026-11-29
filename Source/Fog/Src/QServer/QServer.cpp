@@ -319,7 +319,7 @@ static void QSERVER_DestroyClient(D2QClientStrc* pClient)
 {
     if (pClient->pNext)
     {
-        sub_006BE300_Nop("QSRV", "  ptClient->ptNextClient =  %08X", pClient->pNext);
+        FOG_TraceLog("QSRV", "  ptClient->ptNextClient =  %08X", pClient->pNext);
     }
     D2QWriteNodeStrc* pNode = pClient->pWriteQueue;
     while (pNode)
@@ -1120,7 +1120,7 @@ D2QueueServerStrc* __stdcall QSInit(int nState, int nSlots, int nPort, int bDisa
     pServer->nRecordBuckets = gnQServerBucketCount;
     pServer->ppRecords = (D2QServerNodeStrc**)FOG_Alloc(gnQServerBucketCount * sizeof(D2QServerNodeStrc*), ".\\Src\\QServer\\QServer.cpp", 180, 0);
     memset(pServer->ppRecords, 0, gnQServerBucketCount * sizeof(D2QServerNodeStrc*));
-    sub_006BE300_Nop("QSRV", gszQServerAllocated, pServer);
+    FOG_TraceLog("QSRV", gszQServerAllocated, pServer);
     pServer->nClients = 0;
     pServer->pHead = 0;
     pServer->pTail = 0;
@@ -1262,7 +1262,7 @@ D2QClientStrc* __fastcall QSrvAddClient(D2QueueServerStrc* server,unsigned int s
  InterlockedIncrement(&client->nRefCount);
  ++server->nClients;
  LeaveCriticalSection(&server->tLock);
- sub_006BE300_Nop("QSRV","[QSrvAddClient]  Added client %d %s on socket %d",client->nId,sub_006B013E_InetNtoa(client->nAddress),client->nSocket);
+ FOG_TraceLog("QSRV","[QSrvAddClient]  Added client %d %s on socket %d",client->nId,sub_006B013E_InetNtoa(client->nAddress),client->nSocket);
  return client;
 }
 
@@ -1286,8 +1286,8 @@ static void __stdcall sRemoveClient(D2QueueServerStrc* pServer, unsigned int nCl
 
     if (!pClient)
     {
-        sub_006BE2F0_Nop("", "[sRemoveClient]  Couldn't remove TCLIENT id = %d", nClientId);
-        sub_006BE300_Nop("QSRV", "[sRemoveClient]  Couldn't remove TCLIENT id = %d", nClientId);
+        FOG_TraceErrorLog("", "[sRemoveClient]  Couldn't remove TCLIENT id = %d", nClientId);
+        FOG_TraceLog("QSRV", "[sRemoveClient]  Couldn't remove TCLIENT id = %d", nClientId);
         LeaveCriticalSection((D2CriticalSectionStrc*)&pServer->pClientLocks[nBucket]);
         return;
     }
@@ -1310,7 +1310,7 @@ static void __stdcall sRemoveClient(D2QueueServerStrc* pServer, unsigned int nCl
     D2_ASSERT(nClientId == pClient->nId, 0x3E0);
 
     unsigned int* pAddress = &pClient->nAddress;
-    sub_006BE300_Nop("QSRV", "[sRemoveClient]  Remove client %d %s refcount=%d life=%d", nClientId,
+    FOG_TraceLog("QSRV", "[sRemoveClient]  Remove client %d %s refcount=%d life=%d", nClientId,
         sub_006B013E_FormatAddress(*pAddress), pClient->nRefCount, SYSTEM_GetSyncTime() - pClient->nCreateTime);
 
     D2CriticalSectionStrc* pLock = (D2CriticalSectionStrc*)&pServer->tAddressLock;
@@ -1332,7 +1332,7 @@ static void __stdcall sRemoveClient(D2QueueServerStrc* pServer, unsigned int nCl
 
     if (!pFound)
     {
-        sub_006BE2F0_Nop("", "[sRemoveClient]  Couldn't remove TCLIENT %d %s from IP-hash",
+        FOG_TraceErrorLog("", "[sRemoveClient]  Couldn't remove TCLIENT %d %s from IP-hash",
             nClientId, sub_006B013E_FormatAddress(*pAddress));
     }
     else

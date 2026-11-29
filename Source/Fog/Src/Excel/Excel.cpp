@@ -685,12 +685,12 @@ void __fastcall EXCEL_BuildGammaTable(int gamma,void* table,double scale,int ent
 }
 
 // 0x006BE2F0
-void __cdecl sub_006BE2F0_Nop(const char* szTag, const char* szFormat, ...)
+void __cdecl FOG_TraceErrorLog(const char* szTag, const char* szFormat, ...)
 {
 }
 
 // 0x006BE300
-void __cdecl sub_006BE300_Nop(const char* szTag, const char* szFormat, ...)
+void __cdecl FOG_TraceLog(const char* szTag, const char* szFormat, ...)
 {
 }
 
