@@ -29,12 +29,6 @@ extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);
 
 extern "C" long __cdecl _time32(long* pTime); // 0x006850E6
 
-int __cdecl sub_0051BEC0_IsExpansion(); // 0x0051BEC0
-
-int __fastcall BNSEND_SendPacket(unsigned char nId, const void* pData, unsigned int nSize); // 0x0051C5C0
-
-int __cdecl BNDOWNLOAD_HasArchiveName(); // 0x0051EAA0
-
 int __fastcall BNMESSQUEUE_SetError(int nError); // 0x005204A0
 
 struct D2Storm408ElemStrc
@@ -58,8 +52,6 @@ D2BigPairStrc gtBigPair;                                                        
 
 extern "C" __declspec(dllimport) unsigned short __stdcall GetSystemDefaultLangID(void);                    // 0x006CC354
 
-int __fastcall BNSEND_GetSockName(void* pAddress, int* pnLength); // 0x0051C9E0
-
 void __cdecl GRID_LockCDKeys();                                                                     // 0x005234D0
 
 void __cdecl GRID_UnlockCDKeys();                                                                   // 0x005239C0
@@ -72,7 +64,6 @@ extern char gszAccountName[0x100];                                              
 
 typedef int (__fastcall* D2BnPacketHandler)(const void* pData, int nSize);
 
-int __fastcall BNSEND_BuildCDKeyInfoForSlot(D2CDKeyInfoStrc* pInfo, unsigned int dwClientToken, int nSlot); // 0x0051E340
 const char* __cdecl GAME_GetExeInfo(); // 0x00523AA0
 
 static inline unsigned int GetUILanguageId()

@@ -23,8 +23,6 @@ extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize
 extern "C" unsigned int __cdecl strlen(const char* szString);
 
 
-void __cdecl BNDOWNLOAD_LogPrintf(const char* szFormat, ...); // 0x00518D40
-
 char* __stdcall BNETGW_LoadGatewayFile(unsigned int* pSize); // 0x00518300
 
 
