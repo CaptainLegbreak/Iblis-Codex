@@ -213,7 +213,7 @@ extern "C" __declspec(dllimport) int __stdcall OpenClipboard(void* hWnd);       
 extern "C" __declspec(dllimport) void* __stdcall SetClipboardData(unsigned int uFormat, void* hMem);        // 0x006CC52C
 
 // 0x004FDC70
-static int EDITBOX_HasSelection(D2WinEditBoxStrc* pEditBox)
+static inline int EDITBOX_HasSelection(D2WinEditBoxStrc* pEditBox)
 {
     D2_ASSERT(pEditBox, 0x198);
     D2_ASSERT(pEditBox->controlHeader.eType == 1, 0x19A);
@@ -222,9 +222,8 @@ static int EDITBOX_HasSelection(D2WinEditBoxStrc* pEditBox)
     return 0;
 }
 
-// Kept noinline: a static that takes its arguments in registers; EDITBOX_HandleKeyDown (0x4FF050), EDITBOX_PlaceMultiLineCaret (0x4FE3B0), EDITBOX_DeleteSelection (0x4FE9F0) and others call it out of line in the image (the #368 case).
 // 0x004FDCC0
-__declspec(noinline) void __fastcall EDITBOX_ClearSelection(D2WinEditBoxStrc* ptEditData)
+void __fastcall EDITBOX_ClearSelection(D2WinEditBoxStrc* ptEditData)
 {
     D2_ASSERT(ptEditData, 0x1A4);
     D2_ASSERT(ptEditData->controlHeader.eType == D2WIN_EDITBOX, 0x1A6);

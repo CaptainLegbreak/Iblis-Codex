@@ -434,7 +434,7 @@ int __stdcall D2Win_10125()
 }
 
 // 0x00501A60
-static void __stdcall FONT_DrawBox(int nX, int nY, int nWidth, int nHeight, unsigned int dwColor, int nDrawMode)
+static inline void __stdcall FONT_DrawBox(int nX, int nY, int nWidth, int nHeight, unsigned int dwColor, int nDrawMode)
 {
     D2GFX_DrawBox(nX, nY - nHeight, nWidth + nX, nY, dwColor, nDrawMode);
 }
@@ -1069,9 +1069,8 @@ void __fastcall D2Win_10200(D2SplittedTextStrc* pLines)
     }
 }
 
-// Kept noinline: D2WINFONT_SplitText (0x502970) calls this out of line in the image; without it the compiler inlines it there.
 // 0x005028E0
-__declspec(noinline) D2SplittedTextStrc* __stdcall D2Win_AllocateSplitText(const Unicode* wszText, int nLength, int bSkipSpace)
+D2SplittedTextStrc* __stdcall D2Win_AllocateSplitText(const Unicode* wszText, int nLength, int bSkipSpace)
 {
     const Unicode* pText = wszText;
     D2SplittedTextStrc* pSplitText = (D2SplittedTextStrc*)FOG_Alloc(sizeof(D2SplittedTextStrc), ".\\Src\\D2WinFont.cpp", 0x588, 0);
