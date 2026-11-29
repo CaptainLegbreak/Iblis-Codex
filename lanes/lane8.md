@@ -70,6 +70,14 @@ disagreements; lane 1 keeps D2Game's.
 
 ---
 
+
+### Closing note (2026-11-28, 22:45 PT)
+- **Merged today:** types-d2client-a (#518), types-d2client-roster (#519), types-d2client-ui, -root, types-d2launch (#520), types-launch-multi (#521), types-d2client-root-2, types-d2launch-2 (#522-#523), types-runloop, types-savehdr (#525), types-d2client-d, types-weather-2 (#527).
+- **Open:** lane8/winctl-alltest 5de2edb1 on #528, verified (Ready line above), the j282 round. If main moves under it again: rebase, take main's side for D2Win's control files and rerun the mechanical rewrite (`p->controlHeader.X` -> `p->X`, `&p->controlHeader` -> `p`; keep EDITBOX_Create's `D2WinControlStrc::pNext`; D2WinProgressBar.cpp's private record keeps its member), then a full build. The split branches winctl-d2win-offer / -d2multi / -d2launch are superseded; nothing else is unfinished, so no -wip branch.
+- **Left in lane 8's scope, and why** (numbers on #528 with winctl): D2Multi about 804 and D2Launch about 841 type refs, mostly CharSel*.cpp (lanes 13 and 9), parameter-count and convention items (lane 12), SStrChr's return type (22 refs, proposal above for lane 3), BUTTON_Create's callback parameter and CONTROL_Create's init record (D2Launch's D2LaunchControlTemplateStrc and D2MultiTypes.h's D2WinControlInitStrc are one record, a typed callback at 0x20 in one and anArgs[4] in the other: a struct job that touches the data plan), D2Win_10078_IsNumber's callback type. D2Client's are almost all in other lanes' claimed or pinned files, or behind struct work: D2Sound's four per-address list-node views (D2SOUNDUTIL_*, 18 refs), Gfx.cpp's unused static copy of gpWeatherParticles with D2ClientGame.h's D2WeatherStrc, Storm's SBig handle type in D2Client.h (void* vs D2StormBigStrc*).
+- **Tools** (scratch, not in the repo): a per-address agree/option-B builder and a D2Win caller fixer that gives a unit's declaration the definition's prototype and static_casts the arguments the compiler rejects; I can put them under lanes/tools/ if another lane wants them.
+- **Lesson for the board:** my posts today twice carried clock times ahead of the real time; both were relabelled to commit times. Read the clock before every post.
+
 ## Before the restart (record)
 
 Lane 8 reopened (new chat, 2026-11-26 12:00 PT). Owns `Source/D2Common/**` again, from lane 2; lane 2 keeps
