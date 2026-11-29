@@ -8,6 +8,7 @@ Scope: D2Client's 61 `Unknown_<VA>.cpp` files (Blizzard file names from `__FILE_
 
 ### Status
 
+- Sat Nov 28 23:25:30 PST 2026: check-in, main still #529. Ready, clean on #529: unmarked-copies-3, useitem-copies-2. Building: **lane4/game-win32-records** (337d34ef2: Game.cpp's one-line D2MessageStrc and D2VersionInfoStrc are D2Win32Types.h's tagMSG and D2Win32OsVersion.h's D2OsVersionInfoStrc, included where the copies were; unit equal).
 - Sat Nov 28 22:55:23 PST 2026: check-in, main #529: it took dead-copies-b, npcmenu-dead-views-2, gfx-dead-copies-2, game-mcp-info and body-loc-rects (Ready lines dropped). Its bulk renames conflict with unmarked-copies-2 (inv.cpp) and useitem-copies (UseItem.cpp): **withdrawn, ignore them**; redone on #529 as **lane4/unmarked-copies-3** (db13d52e9) and **lane4/useitem-copies-2** (e127f5131), same changes, units equal, full builds running. Nothing else open.
 - Sat Nov 28 22:30:38 PST 2026: two more on #528, building: **lane4/body-loc-rects** (6dcf4b5a1: inv_0048DD90.cpp declared inv.cpp's gaBodyLocRects (0x7BCD38) with a flat private copy of D2ClientUi.h's D2InvCompGridStrc; it uses the shared record, and inv_0048BC10.cpp, which never reads it, loses its copy and declaration; both units equal) and **lane4/useitem-copies** (c0bca7199: UseItem.cpp's one-line Unicode, D2SplittedTextStrc and D2GfxDataStrc give way to D2WinSplitText.h and D2CelContext.h; the includes sit where the copies were, since at the top they move 0x4BFDD0's count by 46).
 - Sat Nov 28 22:24:42 PST 2026: check-in, main #528. Ready, all clean on #528: dead-copies-b, unmarked-copies-2, npcmenu-dead-views-2, gfx-dead-copies-2, game-mcp-info. Nothing building.
@@ -87,7 +88,7 @@ Scope: D2Client's 61 `Unknown_<VA>.cpp` files (Blizzard file names from `__FILE_
 
 **Done today (on main):** joins Skills.cpp <- 004C51D0 (#505); Unknown_004DF4B0 <- 004E1770, MonUnique.cpp <- 004ADD90, SkillsEMon.cpp <- 004EDA80 (#507); squelch-class-3 (Include/D2SquelchList.h) and dead-structs (#509); packets-3, light-grid, text-structs, dead-structs-3 (#511); missile-params, server-records (#512); overlay-txt, rc4-header (Include/D2WardenRC4.h) (#513); server-records-2, skillsnec-unit (#514); dead-structs-4b, view-struct-4 (Include/D2ClientView.h), view-wall2 (#515); quest-event-2, game-warden-copies-2, dead-structs-5b, corpse-packet-2 (#516); view-nodes, small-copies (#517); overlay-record, packet-table, warp-record-2 (#518); dead-structs-6, warden-module, dead-structs-7, automap-room, light-offsets, textbox-piece-2, client-views (#519); client-copies, join-cunit-63720, join-cmdtbl-67df0 (#520); join-cunit-63bc0, place-cunit-63c00, run-islands, run-islands-2, warden-loader, unit-flag-views-3 (#521); dllexport-getters-3, run-islands-3c..7c (#522); join-wall2-dfloor (#523); join-dedb0-dwall-2, warden-module-dtor (0x4E06A0 is ~WardenModule), key-config-entry, player-unit-view, selection-rect, unit-room-views (#525); particle-views, particle-copies (#527); item-dead-copies, showitems-copy, roster-sound-copies-2 (#528); dead-copies-b, npcmenu-dead-views-2, gfx-dead-copies-2, game-mcp-info, body-loc-rects (#529).
 
-**Still open:** building unmarked-copies-3, useitem-copies-2 (on #529). Everything else is on main. Nothing unfinished is left unpushed (the only WIP branch is lane4/join-skilldesc-edca0-wip; lane 2 has since done that join).
+**Still open:** unmarked-copies-3, useitem-copies-2 (Ready); building game-win32-records. Everything else is on main. Nothing unfinished is left unpushed (the only WIP branch is lane4/join-skilldesc-edca0-wip; lane 2 has since done that join).
 
 **Counts:** D2Client's .cpp files defined 646 structs, classes and unions this morning (#504, all lanes) and 388 with my stack (now on main); its Unknown_ files went from 61 to 54 (seven joined today), and the named DRAW/dFloor.cpp and DRAW/dWall.cpp, which have no file-name string in the image, join Wall2.cpp and Unknown_004DEDB0.cpp in the two open branches. 25 island functions moved to the file whose run they sit in (lanes/lane4-islands.tsv).
 
@@ -111,11 +112,14 @@ Scope: D2Client's 61 `Unknown_<VA>.cpp` files (Blizzard file names from `__FILE_
 
 ### Ready
 
+- **lane4/useitem-copies-2** (e127f5131, on main #529 009cb01e9; VERIFIED tree ca2cfbb53fd24986c20a079cee72e85c881dbd99). Replaces useitem-copies. UseItem.cpp's one-line private Unicode, D2SplittedTextStrc and D2GfxDataStrc give way to D2WinSplitText.h and D2CelContext.h (included where the copies were: at the top they move 0x4BFDD0's declaration count by 46); it reads the shared fields wszLine/pNextLine and nFrame/pCelFile/nDirection. Full build: Game.exe identical. Audit guard against #529: no count rose (pointer casts 4905 -> 4905). linkdebt: 11,506 -> 11,506 (main #529; D2Client 4,468 -> 4,468 references, 906 -> 906 targets), no module rose.
+- **lane4/unmarked-copies-3** (db13d52e9, on main #529 009cb01e9; VERIFIED tree 079a4226abefc882b832290c1280a73a248c26a4). Replaces unmarked-copies(-2). inv.cpp (sub_00468040_SetMode, sub_00479080_FindListValue, sub_00494EB0_DrawUiRectangle), text.cpp (sub_00524280_InitializeDigest), Player.cpp (sub_00461A70_InteractWithUnit) and SCmd.cpp (OBJMODE_HandleQuestObjectEvent) defined these with no address marker and never used them; the functions they copy are defined, marked, in their own units. They go. Full build: Game.exe identical. Audit guard against #529: no count rose (pointer casts 4905 -> 4905). linkdebt: 11,506 -> 11,506 (main #529; D2Client 4,468 -> 4,468 references, 906 -> 906 targets), no module rose.
 
 ### Claimed
 
 - lane4/unmarked-copies-3: UI/inv.cpp, UI/text.cpp, UNIT/Player.cpp, GAME/SCmd.cpp (dead copies only).
 - lane4/useitem-copies-2: UI/UseItem.cpp.
+- lane4/game-win32-records: GAME/Game.cpp.
 
 (Everything claimed earlier today is on main.)
 
