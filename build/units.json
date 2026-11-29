@@ -63427,7 +63427,7 @@
     {
      "va": "0x00623990",
      "length": 380,
-     "name": "D2Common_10434"
+     "name": "UNITS_GetWeaponForSkill"
     },
     {
      "va": "0x00623B10",

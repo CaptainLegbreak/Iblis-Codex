@@ -12374,7 +12374,7 @@ address,name,source,alias
 0x00623660,UNITS_IsObjectInInteractRange,d2moo,
 0x00623830,UNITS_FreeCollisionPath,d2moo,
 0x006238C0,UNITS_GetNewDirection,d2moo,
-0x00623990,D2Common_10434,placeholder,
+0x00623990,UNITS_GetWeaponForSkill,inferred,
 0x00623B10,UNITS_GetFrameBonus,d2moo,
 0x00623C20,UNITS_GetHitClass,d2moo,
 0x00623C60,UNITS_GetWeaponClass,d2moo,

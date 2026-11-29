@@ -3318,7 +3318,7 @@ void __fastcall SKILLDESC_DrawMasteryWeaponDamage(D2UnitStrc* pUnit, D2SkillStrc
     nColor = SKILLDESC_GetETypeColor(pSkillsTxt->nEType);
     SKILLDESC_AddScaledWeaponDamage(pUnit, &nMin, &nMax, &nColor, pSkillsTxt->nSrcDam, pSkill, 0);
 
-    if (D2Common_10434(pUnit, 1))
+    if (UNITS_GetWeaponForSkill(pUnit, 1))
     {
         if (INVENTORY_GetWieldType(pUnit, pUnit->pInventory) == 2)
         {

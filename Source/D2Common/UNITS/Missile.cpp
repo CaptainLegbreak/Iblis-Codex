@@ -1230,7 +1230,7 @@ void __stdcall MISSILE_CalculateDamageData(D2MissileDamageDataStrc* pMissileDama
     {
         pMissileDamageData->nFlags |= 1;
         if (pOwner->dwUnitType == 0)
-            item = D2Common_10434(pOwner, 1);
+            item = UNITS_GetWeaponForSkill(pOwner, 1);
         else if (pOwner->dwUnitType == 1 && pOwner->pInventory)
             item = UNITS_GetEquippedWeaponFromMonster(pOwner);
         if (MISSILE_CheckCritical(pOwner, item)) pMissileDamageData->nFlags |= 2;

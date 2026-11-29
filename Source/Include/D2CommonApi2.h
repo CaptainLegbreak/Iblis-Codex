@@ -190,7 +190,7 @@ D2TimerArgStrc* __fastcall UNITS_GetTimerArg(D2UnitStrc* pUnit); // 0x006234F0
 void __stdcall UNITS_AllocStaticPath(D2UnitStrc* pUnit); // 0x00623520
 void __stdcall UNITS_FreeStaticPath(D2UnitStrc* pUnit); // 0x00623570
 void __stdcall UNITS_FreeCollisionPath(D2UnitStrc* pUnit); // 0x00623830
-D2UnitStrc* __stdcall D2Common_10434(D2UnitStrc* pUnit, int nArg2); // 0x00623990
+D2UnitStrc* __stdcall UNITS_GetWeaponForSkill(D2UnitStrc* pUnit, int nArg2); // 0x00623990
 int __fastcall UNITS_GetWeaponClass(D2UnitStrc* pUnit); // 0x00623C60
 int __stdcall UNITS_ChangeAnimMode(D2UnitStrc* pUnit, int nMode); // 0x00624690
 void __cdecl LOG_11100(int nThreadId, int nLogLevel, int nComponent, int nSubsystem, const char* szContext, int nSequence, const char* szFormat, ...); // 0x006248E0

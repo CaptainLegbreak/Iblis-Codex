@@ -3630,7 +3630,7 @@ int __stdcall SKILLS_GetMinPhysDamage(D2UnitStrc* pUnit, int nSkillId, int nSkil
     int nDamage = 0;
     if (pSkillsTxtRecord->nSrcDam && bAddWeaponDamage)
     {
-        D2UnitStrc* pItem = D2Common_10434(pUnit, 0);
+        D2UnitStrc* pItem = UNITS_GetWeaponForSkill(pUnit, 0);
         int nWeaponDamage;
         if (pItem)
         {
@@ -3681,7 +3681,7 @@ int __stdcall SKILLS_GetMaxPhysDamage(D2UnitStrc* pUnit, int nSkillId, int nSkil
             D2UnitStrc* const pSource = pUnit;
             if (pSkillsTxtRecord->nSrcDam && bAddWeaponDamage)
             {
-                D2UnitStrc* pItem = D2Common_10434(pSource, 0);
+                D2UnitStrc* pItem = UNITS_GetWeaponForSkill(pSource, 0);
                 int nWeaponDamage = 0;
                 if (pItem)
                 {
@@ -4458,7 +4458,7 @@ unsigned int __stdcall D2Common_11043(D2UnitStrc* pUnit)
     }
 
     nAttackSpeed = 19;
-    pItem = D2Common_10434(pUnit, 0);
+    pItem = UNITS_GetWeaponForSkill(pUnit, 0);
     if (pItem)
     {
         nAttackSpeed = ITEMS_GetWeaponAttackSpeed(pUnit, pItem);
