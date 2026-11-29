@@ -96,7 +96,7 @@ void __fastcall FOG_AsyncDataHandlePriorityChanges(int bPostpone)
     }
 }
 
-static int sgfAsyncDataEnabled; // 0x0075AF94
+extern int sgfAsyncDataEnabled; // 0x0075AF94
 
 static unsigned int gnAsyncEventSlots; // 0x0075AF98
 

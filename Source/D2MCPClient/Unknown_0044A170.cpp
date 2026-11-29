@@ -153,7 +153,7 @@ int __fastcall SCMD_RunMessageLoop(int (__stdcall* pfnIdle)(int));              
 
 void __stdcall GAME_InitGameDataTable(D2GameDataTableStrc* pGameDataTbl, void* pGameList);                  // 0x0052C0A0
 
-void (__fastcall* gpfnMcpMotdCallback)(void* pArg);                                                       // 0x00799308
+extern void (__fastcall* gpfnMcpMotdCallback)(void* pArg);                                                       // 0x00799308
 
 extern D2McpPacketHandler gpfnConnectPacketHandlers[];                                                       // 0x0070ED68
 
