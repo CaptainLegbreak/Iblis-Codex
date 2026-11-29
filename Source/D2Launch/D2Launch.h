@@ -61,8 +61,8 @@ void __cdecl ARCHIVE_UnloadExpansionArchives(); // 0x004FAD70
 void __cdecl STRTABLE_UnloadStringTables(); // 0x00524E40
 void __fastcall TEXTBOX_AddAnsiText(D2WinControlStrc* pControl, const char* szText); // 0x004FCF80
 void __fastcall CHARSEL_SetFlagBit2(int bSet); // 0x0043C6A0
-void __fastcall sub_004F9740_SetControlState(D2WinControlStrc* pControl, int bSet); // 0x004F9740
-void __fastcall sub_004FCF80_SetTextA(D2WinControlStrc* pControl, const char* szText); // 0x004FCF80
+void __fastcall CONTROL_SetVisible(D2WinControlStrc* pControl, int bSet); // 0x004F9740
+void __fastcall TEXTBOX_AddAnsiText(D2WinControlStrc* pControl, const char* szText); // 0x004FCF80
 void __fastcall D2SOUND_SetStreamChannelValue(int nValue); // 0x005148F0
 void __stdcall D2WIN_EndCutscene(int nResolution); // 0x004F9060
 void __stdcall D2WIN_SetDrawCursor(int bDrawCursor); // 0x004FA410
@@ -74,7 +74,7 @@ struct D2StatusStrc
     int nArg;
 };
 
-D2CelFileStrc* __fastcall sub_004FA9B0_LoadCellFile(const char* szFile, int nType); // 0x004FA9B0
+D2CelFileStrc* __fastcall ARCHIVE_LoadCellFile(const char* szFile, int nType); // 0x004FA9B0
 Unicode* __fastcall sub_005267E0(Unicode* pDst, const Unicode* pSrc); // 0x005267E0
 char* __fastcall UNICODE_ToAscii(char* szDest, const Unicode* pSource, int nCount); // 0x00526F70
 const Unicode* __fastcall sub_004FBB30_GetText(D2WinControlStrc* pControl); // 0x004FBB30
@@ -149,8 +149,8 @@ int __cdecl D2SOUND_GetOptionsMusicOption(); // 0x00514D80
 int __fastcall ARCHIVE_LoadVideoArchives(void* pfShowMessage, void* hFile, int bExpansion); // 0x004FAD10
 int __fastcall D2Win_10188(D2WinControlStrc* pTextBox, int nLineNum, int nColor); // 0x004FBDE0
 int __fastcall MAINMENUS_ConnectToRealm(const char* szName, int bFlag); // 0x00432480
-int __fastcall sub_004F9710_TestFlag(D2WinControlStrc* pControl); // 0x004F9710
-int __fastcall sub_004F9710_TestFlags(D2WinControlStrc* pControl); // 0x004F9710
+int __fastcall CONTROL_IsEnabled(D2WinControlStrc* pControl); // 0x004F9710
+int __fastcall CONTROL_IsEnabled(D2WinControlStrc* pControl); // 0x004F9710
 int __fastcall sub_004FB950_GetFirstVisible(D2WinControlStrc* pControl); // 0x004FB950
 int __fastcall sub_004FC620_GetValue(D2WinControlStrc* pControl); // 0x004FC620
 int __stdcall CONTROL_SetActiveList(D2WinControlStrc* pControl, int nArg); // 0x004FA470
@@ -165,7 +165,7 @@ int __stdcall MAINMENUS_PollSystemPacket(int nArg); // 0x00431C90
 int __stdcall MAINMENUS_StopLoop(int nArg); // 0x00431D10
 int __stdcall MAINMENUS_PollConnection(int nArg); // 0x00431E30
 int __stdcall CHARSEL_HandleCharList(const char* szName, int pPacket, int bFlag); // 0x0043AAB0
-int __stdcall sub_004F95C0_ControlDestroy(D2WinControlStrc** ppControl); // 0x004F95C0
+int __stdcall CONTROL_Destroy(D2WinControlStrc** ppControl); // 0x004F95C0
 int __stdcall sub_004FB500(const char* szPath1, const char* szPath2); // 0x004FB500
 void __cdecl D2MCPClientCloseMCP(); // 0x00449AD0
 void __cdecl MAINMENUS_ShowMainMenu(); // 0x004336C0
@@ -187,11 +187,11 @@ void __fastcall MAINMENUS_ShowTextBox(const Unicode* pText, void (__cdecl* pfnDo
 void __fastcall AUTOMAP_InitCharSaveHeader(const char* szName, unsigned char nClass, unsigned char* pStream, unsigned short wFlags); // 0x0043C540
 int __fastcall CHATDLG_WriteSaveHeader(const char* szName); // 0x0043C6B0
 void __fastcall CONTROL_SetEnabled(D2WinControlStrc* pControl, int nFlags); // 0x004F96F0
-void __fastcall sub_004F9740_ControlSetState(D2WinControlStrc* pControl, int nFlags); // 0x004F9740
+void __fastcall CONTROL_SetVisible(D2WinControlStrc* pControl, int nFlags); // 0x004F9740
 void __fastcall sub_004FB6A0_ClearText(D2WinControlStrc* pControl); // 0x004FB6A0
 void __fastcall sub_004FC9B0_SetText(D2WinControlStrc* pControl, const Unicode* pText, int nA, int nB, int nC); // 0x004FC9B0
-void __fastcall sub_004FCFF0_SetTextA(D2WinControlStrc* pControl, const char* szText, int nArg); // 0x004FCFF0
-void __fastcall sub_004FD060_SetText(D2WinControlStrc* pControl, const Unicode* pText); // 0x004FD060
+void __fastcall TEXTBOX_AddUtf8TextColored(D2WinControlStrc* pControl, const char* szText, int nArg); // 0x004FCFF0
+void __fastcall TEXTBOX_AddText(D2WinControlStrc* pControl, const Unicode* pText); // 0x004FD060
 void __fastcall sub_004FD830(D2WinControlStrc* pControl); // 0x004FD830
 void __fastcall sub_004FDA50(D2WinControlStrc* pControl); // 0x004FDA50
 void __fastcall sub_004FDAD0_SetKeyCallback(D2WinControlStrc* pControl, int (__stdcall* pfnCallback)(D2WinControlStrc*, int, const char*)); // 0x004FDAD0

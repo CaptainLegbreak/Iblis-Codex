@@ -248,12 +248,12 @@ void __cdecl CHARSEL_CreateConnectScreen()
     sub_004FC9B0_SetText(pControl, D2LANG_GetStringFromTblIndex(0x2B56), 0, 0, 0);
     MAINMENUS_CreateControl(0x120);
     pControl = MAINMENUS_CreateControl(0x124);
-    sub_004FD060_SetText(pControl, D2LANG_GetStringFromTblIndex(0x2B57));
+    TEXTBOX_AddText(pControl, D2LANG_GetStringFromTblIndex(0x2B57));
     gpEdit_007799CC = MAINMENUS_CreateControl(0x126);
     sub_004FDB00_SetEnterCallback(gpEdit_007799CC, MAINMENUS_OnTwoEditChange);
     MAINMENUS_CreateControl(0x121);
     pControl = MAINMENUS_CreateControl(0x125);
-    sub_004FD060_SetText(pControl, D2LANG_GetStringFromTblIndex(0x2B58));
+    TEXTBOX_AddText(pControl, D2LANG_GetStringFromTblIndex(0x2B58));
     gpEdit_007799D0 = MAINMENUS_CreateControl(0x127);
     sub_004FDB00_SetEnterCallback(gpEdit_007799D0, MAINMENUS_OnTwoEditChange);
     gpControl_007799D4 = MAINMENUS_CreateControl(0x128);
@@ -314,14 +314,14 @@ void __cdecl MAINMENUS_CreateEmailScreen()
     TEXTBOX_AddLine(static_cast<D2WinTextBoxStrc*>(pControl), D2LANG_GetStringFromTblIndex(0x2B5F), 0x0, 0x0, 0x0);
     MAINMENUS_CreateControl(0x12F);
     pControl = MAINMENUS_CreateControl(0x130);
-    sub_004FD060_SetText(pControl, D2LANG_GetStringFromTblIndex(0x1468));
+    TEXTBOX_AddText(pControl, D2LANG_GetStringFromTblIndex(0x1468));
     gpEdit_007799DC = MAINMENUS_CreateControl(0x131);
     sub_004FDD50_SetMaxLength(gpEdit_007799DC, 0x10);
     sub_004FDAD0_SetKeyCallback(gpEdit_007799DC, MAINMENUS_FilterRestrictedChar);
     sub_004FDB00_SetEnterCallback(gpEdit_007799DC, MAINMENUS_OnEditChange);
     MAINMENUS_CreateControl(0x132);
     pControl = MAINMENUS_CreateControl(0x133);
-    sub_004FD060_SetText(pControl, D2LANG_GetStringFromTblIndex(0x2B57));
+    TEXTBOX_AddText(pControl, D2LANG_GetStringFromTblIndex(0x2B57));
     gpEdit_007799E0 = MAINMENUS_CreateControl(0x134);
     sub_004FDB00_SetEnterCallback(gpEdit_007799E0, MAINMENUS_OnEditChange);
     sub_004FFE10_SetTextA(gpEdit_007799DC, gpLaunchRecord->szAccount);
@@ -438,7 +438,7 @@ void __cdecl MAINMENUS_CreatePasswordScreen()
     TEXTBOX_AddLine(static_cast<D2WinTextBoxStrc*>(pControl), D2LANG_GetStringFromTblIndex(0x2B70), 0x0, 0x0, 0x0);
     MAINMENUS_CreateControl(0x13F);
     pControl = MAINMENUS_CreateControl(0x140);
-    sub_004FD060_SetText(pControl, D2LANG_GetStringFromTblIndex(0x1468));
+    TEXTBOX_AddText(pControl, D2LANG_GetStringFromTblIndex(0x1468));
     gpChangePwAccountEdit = MAINMENUS_CreateControl(0x141);
     sub_004FFE10_SetTextA(gpChangePwAccountEdit, gpLaunchRecord->szAccount);
     sub_004FDD50_SetMaxLength(gpChangePwAccountEdit, 0x10);
@@ -446,17 +446,17 @@ void __cdecl MAINMENUS_CreatePasswordScreen()
     sub_004FDB00_SetEnterCallback(gpChangePwAccountEdit, sub_004372A0_OnEnter);
     MAINMENUS_CreateControl(0x142);
     pControl = MAINMENUS_CreateControl(0x143);
-    sub_004FD060_SetText(pControl, D2LANG_GetStringFromTblIndex(0x2B6D));
+    TEXTBOX_AddText(pControl, D2LANG_GetStringFromTblIndex(0x2B6D));
     gpOldPasswordEdit = MAINMENUS_CreateControl(0x144);
     sub_004FDB00_SetEnterCallback(gpOldPasswordEdit, sub_004372A0_OnEnter);
     MAINMENUS_CreateControl(0x145);
     pControl = MAINMENUS_CreateControl(0x146);
-    sub_004FD060_SetText(pControl, D2LANG_GetStringFromTblIndex(0x2B6E));
+    TEXTBOX_AddText(pControl, D2LANG_GetStringFromTblIndex(0x2B6E));
     gpNewPasswordEdit = MAINMENUS_CreateControl(0x147);
     sub_004FDB00_SetEnterCallback(gpNewPasswordEdit, sub_004372A0_OnEnter);
     MAINMENUS_CreateControl(0x148);
     pControl = MAINMENUS_CreateControl(0x149);
-    sub_004FD060_SetText(pControl, D2LANG_GetStringFromTblIndex(0x2B6F));
+    TEXTBOX_AddText(pControl, D2LANG_GetStringFromTblIndex(0x2B6F));
     gpNewPasswordConfirmEdit = MAINMENUS_CreateControl(0x14A);
     sub_004FDB00_SetEnterCallback(gpNewPasswordConfirmEdit, sub_004372A0_OnEnter);
     gpPasswordOk = MAINMENUS_CreateControl(0x14B);
@@ -588,7 +588,7 @@ int __stdcall MAINMENUS_ChangePassword(int bOk)
         MAINMENUS_CreateInfoScreen();
         return 1;
     }
-    if (!sub_004F9710_TestFlag(gpPasswordOk))
+    if (!CONTROL_IsEnabled(gpPasswordOk))
         return 1;
 // build: symbol ?gpChangePwAccountEdit@* 0x007799BC
     const Unicode* pName = sub_004FDD90_GetEditText(gpChangePwAccountEdit);
@@ -644,7 +644,7 @@ int __stdcall CHARSEL_SubmitPasswordReset(int nArg)
         return 1;
     }
 
-    if (!sub_004F9710_TestFlag(gpButton))
+    if (!CONTROL_IsEnabled(gpButton))
         return 1;
 
     const Unicode* pTextA = sub_004FDD90_GetEditText(gpEdit_007799DC);

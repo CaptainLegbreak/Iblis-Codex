@@ -1272,127 +1272,127 @@ void __cdecl MAINMENUS_LoadFrontEndCells()
     char szPath[0x104];
 // build: symbol ?gszDataGlobal@* 0x006D4118
     wsprintfA(szPath, "%s\\UI\\FrontEnd\\blizno", gszDataGlobal);
-    gpBlizNoCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpBlizNoCelFile = ARCHIVE_LoadCellFile(szPath, 0);
 // build: symbol ?FOG_IsExpansion@* 0x00408F20
     if (FOG_IsExpansion())
         wsprintfA(szPath, "%s\\UI\\FrontEnd\\trademarkscreenEXP", gszDataGlobal);
     else
         wsprintfA(szPath, "%s\\UI\\FrontEnd\\trademark", gszDataGlobal);
-    gpTrademarkCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpTrademarkCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\UI\\CURSOR\\ohand", gszDataGlobal);
-    gpCursorOHandCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpCursorOHandCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\FrontEnd\\Diablo2", gszDataGlobal);
-    gpDiablo2LogoCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpDiablo2LogoCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\FrontEnd\\D2logoBlackLeft", gszDataGlobal);
-    gpD2LogoBlackLeftCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpD2LogoBlackLeftCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\FrontEnd\\D2logoFireLeft", gszDataGlobal);
-    gpD2LogoFireLeftCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpD2LogoFireLeftCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\FrontEnd\\D2logoBlackRight", gszDataGlobal);
-    gpD2LogoBlackRightCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpD2LogoBlackRightCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\FrontEnd\\D2logoFireRight", gszDataGlobal);
-    gpD2LogoFireRightCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpD2LogoFireRightCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     if (FOG_IsExpansion())
         wsprintfA(szPath, "%s\\ui\\FrontEnd\\gameselectscreenEXP", gszDataGlobal);
     else
         wsprintfA(szPath, "%s\\ui\\FrontEnd\\TitleScreen", gszDataGlobal);
-    gpTitleScreenCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpTitleScreenCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     if (FOG_IsExpansion())
         wsprintfA(szPath, "%s\\ui\\CharSelect\\creditsbckgexpand", gszDataGlobal);
     else
         wsprintfA(szPath, "%s\\ui\\CharSelect\\creditsbckg", gszDataGlobal);
-    gpCreditsBckgCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpCreditsBckgCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\FrontEnd\\WideButtonBlank", gszDataGlobal);
-    gpWideButtonBlankCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpWideButtonBlankCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\FrontEnd\\WideButtonBlank02", gszDataGlobal);
-    gpWideButtonBlank02CelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpWideButtonBlank02CelFile = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\FrontEnd\\NarrowButtonBlank", gszDataGlobal);
-    gpNarrowButtonBlankCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpNarrowButtonBlankCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\FrontEnd\\GWListBox", gszDataGlobal);
-    gpGWListBoxCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpGWListBoxCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     if (FOG_IsExpansion())
     {
         wsprintfA(szPath, "%s\\ui\\CharSelect\\Realmselectbutton", gszDataGlobal);
-        gpRealmSelectButtonCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+        gpRealmSelectButtonCelFile = ARCHIVE_LoadCellFile(szPath, 0);
         wsprintfA(szPath, "%s\\ui\\CharSelect\\TallButtonBlank", gszDataGlobal);
-        gpTallButtonBlankCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+        gpTallButtonBlankCelFile = ARCHIVE_LoadCellFile(szPath, 0);
         wsprintfA(szPath, "%s\\ui\\CharSelect\\characterselectscreenEXP", gszDataGlobal);
-        gpCharacterSelectScreenExpCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+        gpCharacterSelectScreenExpCelFile = ARCHIVE_LoadCellFile(szPath, 0);
         wsprintfA(szPath, "%s\\ui\\FrontEnd\\CinematicsSelectionEXP", gszDataGlobal);
-        gpCinematicsSelectionExpCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+        gpCinematicsSelectionExpCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     }
     wsprintfA(szPath, "%s\\ui\\FrontEnd\\MediumButtonBlank", gszDataGlobal);
-    gpMediumButtonBlankCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpMediumButtonBlankCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\CharSelect\\ShortButtonBlank", gszDataGlobal);
-    gpShortButtonBlankCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpShortButtonBlankCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\FrontEnd\\textbox2", gszDataGlobal);
-    gpTextBox2CelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpTextBox2CelFile = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\FrontEnd\\3WideButtonBlank", gszDataGlobal);
-    gp3WideButtonBlankCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gp3WideButtonBlankCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\FrontEnd\\TermsofUseBckg", gszDataGlobal);
-    gpTermsOfUseBckgCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpTermsOfUseBckgCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\CharSelect\\charselectbckg", gszDataGlobal);
-    gpCharSelectBckgCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpCharSelectBckgCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\CharSelect\\DifficultyLevels", gszDataGlobal);
-    gpDifficultyLevelsCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpDifficultyLevelsCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\FrontEnd\\CinematicsSelection", gszDataGlobal);
-    gpCinematicsSelectionCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpCinematicsSelectionCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\CharSelect\\charselectbox", gszDataGlobal);
-    gpCharSelectBoxCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpCharSelectBoxCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\CharSelect\\charselectboxgrey", gszDataGlobal);
-    gpCharSelectBoxGreyCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpCharSelectBoxGreyCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\CharSelect\\CreateNewCharImage", gszDataGlobal);
-    gpCreateNewCharImageCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpCreateNewCharImageCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\FrontEnd\\PopUpOK", gszDataGlobal);
-    gpPopUpOkCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpPopUpOkCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\FrontEnd\\PopUp_340x224", gszDataGlobal);
-    gpPopUp340x224CelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpPopUp340x224CelFile = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\FrontEnd\\PopUpWide", gszDataGlobal);
-    gpPopUpWideCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpPopUpWideCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\FrontEnd\\PopUpLargest", gszDataGlobal);
-    gpPopUpLargestCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpPopUpLargestCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\FrontEnd\\TileableDialog", gszDataGlobal);
-    gpTileableDialogCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpTileableDialogCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\FrontEnd\\PopUpOK2", gszDataGlobal);
-    gpPopUpOk2CelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpPopUpOk2CelFile = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\FrontEnd\\PopUpOKCancel", gszDataGlobal);
-    gpPopUpOkCancelCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpPopUpOkCancelCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\FrontEnd\\PopUpOKCancel2", gszDataGlobal);
-    gpPopUpOkCancel2CelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpPopUpOkCancel2CelFile = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\FrontEnd\\OkCancelButtonBlank", gszDataGlobal);
-    gpOkCancelButtonBlankCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpOkCancelButtonBlankCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\FrontEnd\\CancelButtonBlank", gszDataGlobal);
-    gpCancelButtonBlankCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpCancelButtonBlankCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\CharSelect\\selectchararrows", gszDataGlobal);
-    gpSelectCharArrowsCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpSelectCharArrowsCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     if (FOG_IsExpansion())
         wsprintfA(szPath, "%s\\ui\\CharSelect\\Realmselect", gszDataGlobal);
     else
         wsprintfA(szPath, "%s\\ui\\FrontEnd\\CurRealm", gszDataGlobal);
-    gpRealmSelectCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpRealmSelectCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     if (FOG_IsExpansion())
         wsprintfA(szPath, "%s\\ui\\CharSelect\\RealmSelectbuttonthin", gszDataGlobal);
     else
         wsprintfA(szPath, "%s\\ui\\FrontEnd\\NarrowButtonBlank02", gszDataGlobal);
-    gpRealmSelectButtonThinCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpRealmSelectButtonThinCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\CharSelect\\password", gszDataGlobal);
-    gpPasswordCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpPasswordCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\UI\\FrontEnd\\realmbckg", gszDataGlobal);
-    gpRealmBckgCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpRealmBckgCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     sprintf(szPath, "%s\\UI\\FRONTEND\\joingamescrollbars", gszDataGlobal);
-    gpJoinGameScrollBarsCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpJoinGameScrollBarsCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     if (FOG_IsExpansion())
         wsprintfA(szPath, "%s\\UI\\FrontEnd\\tcpipscreen", gszDataGlobal);
     else
         wsprintfA(szPath, "%s\\UI\\FrontEnd\\tcpipbckg", gszDataGlobal);
-    gpTcpIpBckgCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpTcpIpBckgCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\UI\\FrontEnd\\IPAddressBox", gszDataGlobal);
-    gpIPAddressBoxCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpIPAddressBoxCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\UI\\FrontEnd\\downloadpatchbckg", gszDataGlobal);
-    gpDownloadPatchBckgCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpDownloadPatchBckgCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\UI\\FrontEnd\\downloadpatchball2", gszDataGlobal);
-    gpDownloadPatchBall2CelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpDownloadPatchBall2CelFile = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\UI\\FrontEnd\\EditTextBoxWide", gszDataGlobal);
-    gpEditTextBoxWideCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpEditTextBoxWideCelFile = ARCHIVE_LoadCellFile(szPath, 0);
 }
 
 // 0x0042EF50
@@ -1524,7 +1524,7 @@ inline D2WinControlStrc* __fastcall MAINMENUS_CreateFromTemplate(int nTemplateId
 inline void __cdecl MAINMENUS_DestroyControls()
 {
     for (int i = 0; i < gnControlCountA; ++i)
-        sub_004F95C0_ControlDestroy(&gapControlsA[i]);
+        CONTROL_Destroy(&gapControlsA[i]);
     gnControlCountA = 0;
 }
 
@@ -1541,12 +1541,12 @@ D2WinControlStrc* __fastcall MAINMENUS_CreateControl(int nId)
 void __cdecl MAINMENUS_Reset()
 {
     for (int i = 0; i < gnControlCountB; ++i)
-        sub_004F95C0_ControlDestroy(&gapControlsB[i]);
+        CONTROL_Destroy(&gapControlsB[i]);
     gnValue_0077994C = 0;
     gnValue_00779950 = 0;
     gnControlCountB = 0;
     for (int i = 0; i < gnControlCountA; ++i)
-        sub_004F95C0_ControlDestroy(&gapControlsA[i]);
+        CONTROL_Destroy(&gapControlsA[i]);
     gnControlCountA = 0;
     BACKGROUND_SetCellFile(0);
     if (gbPaletteBusy)
@@ -1606,11 +1606,11 @@ void __fastcall MAINMENUS_ShowMessageBox(const Unicode* pTitle, const Unicode* p
     {
         D2WinControlStrc* pControl = MAINMENUS_CreateFromTemplate(0x11D);
         D2Win_10030_CONTROL_ToggleFourthFlag(pControl, 1);
-        sub_004FD060_SetText(pControl, pTitle);
+        TEXTBOX_AddText(pControl, pTitle);
     }
     D2WinControlStrc* pControl = MAINMENUS_CreateFromTemplate(pTitle ? 0x11E : 0x11F);
     D2Win_10030_CONTROL_ToggleFourthFlag(pControl, 1);
-    sub_004FD060_SetText(pControl, pMessage);
+    TEXTBOX_AddText(pControl, pMessage);
 }
 
 // 0x0042F6C0
@@ -1645,7 +1645,7 @@ void __cdecl MAINMENUS_ShowConnectingPopup()
     D2Win_10030_CONTROL_ToggleFourthFlag(pControlA, 1);
     D2Win_10030_CONTROL_ToggleFourthFlag(pControlB, 1);
     D2Win_10030_CONTROL_ToggleFourthFlag(pControlC, 1);
-    sub_004FD060_SetText(pControlC, D2LANG_GetStringFromTblIndex(0x147B));
+    TEXTBOX_AddText(pControlC, D2LANG_GetStringFromTblIndex(0x147B));
     gpfnGatewayDone = MAINMENUS_SetDone;
 }
 
@@ -1661,7 +1661,7 @@ int __stdcall MAINMENUS_ShowCantConnect(SMSGHANDLER_PARAMS* pMsg)
     D2Win_10030_CONTROL_ToggleFourthFlag(pControlB, 1);
     pControl = MAINMENUS_CreateFromTemplate(0xFE);
     D2Win_10030_CONTROL_ToggleFourthFlag(pControl, 1);
-    sub_004FCF80_SetTextA(pControl, "Can't connect to Battle.Net. Try again later.");
+    TEXTBOX_AddAnsiText(pControl, "Can't connect to Battle.Net. Try again later.");
     return 1;
 }
 
@@ -1680,7 +1680,7 @@ void __cdecl sub_0042F800_CreateControls()
     D2WinControlStrc* pControlC = MAINMENUS_CreateFromTemplate(0xE0);
     D2Win_10030_CONTROL_ToggleFourthFlag(pControlC, 1);
     MAINMENUS_CreateFromTemplate(0xFB);
-    sub_004FD060_SetText(pControlC, D2LANG_GetStringFromTblIndex(0x147B));
+    TEXTBOX_AddText(pControlC, D2LANG_GetStringFromTblIndex(0x147B));
 }
 
 // 0x0042F880
@@ -1725,7 +1725,7 @@ void __cdecl MAINMENUS_ShowProgressScreen()
     MAINMENUS_CreateControl(0x118);
     IMAGE_SetFrame(gpProgressBar, ProgressBarValue(nPercent));
     sprintf(szText, "%d%%", nPercent);
-    sub_004FCFF0_SetTextA(gpProgressText, szText, 0);
+    TEXTBOX_AddUtf8TextColored(gpProgressText, szText, 0);
 }
 
 // 0x0042F990
@@ -1739,7 +1739,7 @@ void __cdecl MAINMENUS_UpdateProgress()
     IMAGE_SetFrame(gpProgressBar, ProgressBarValue(nPercent));
     sprintf(szText, "%d%%", nPercent);
     if (gpProgressText)
-        sub_004FCFF0_SetTextA(gpProgressText, szText, 0);
+        TEXTBOX_AddUtf8TextColored(gpProgressText, szText, 0);
 }
 
 // build: symbol ?MAINMENUS_CreateFromTemplate@* 0x0042F3A0
@@ -1943,7 +1943,7 @@ void __cdecl MAINMENUS_ShowLocalAddress()
     sub_004FB6A0_ClearText(gpControl_00779588);
     if (!strcmp(szAddress, "127.0.0.1"))
     {
-        sub_004FD060_SetText(gpControl_00779588, D2LANG_GetStringFromTblIndex(0x1404));
+        TEXTBOX_AddText(gpControl_00779588, D2LANG_GetStringFromTblIndex(0x1404));
 // build: symbol ?CONTROL_SetEnabled@* 0x004F96F0
         CONTROL_SetEnabled(gpControl_007795A4, 0);
         CONTROL_SetEnabled(gpControl_007795A0, 0);
@@ -1980,17 +1980,17 @@ void __cdecl CHARSEL_CreateTcpIpScreen()
     MAINMENUS_ReadPaletteFiles("palette\\sky\\pal.dat", "palette\\sky\\pal.pl2");
     MAINMENUS_CreateControl(0x102);
     D2WinControlStrc* pControl = MAINMENUS_CreateControl(0x103);
-    sub_004FD060_SetText(pControl, D2LANG_GetStringFromTblIndex(0x13FD));
+    TEXTBOX_AddText(pControl, D2LANG_GetStringFromTblIndex(0x13FD));
     gpControl_00779338 = MAINMENUS_CreateControl(0x104);
-    sub_004FD060_SetText(gpControl_00779338, D2LANG_GetStringFromTblIndex(0x1401));
+    TEXTBOX_AddText(gpControl_00779338, D2LANG_GetStringFromTblIndex(0x1401));
     gpControl_007795A4 = MAINMENUS_CreateControl(0x106);
     gpControl_007795A0 = MAINMENUS_CreateControl(0x107);
     gpControl_007795E0 = MAINMENUS_CreateControl(0x108);
-    sub_004FD060_SetText(gpControl_007795E0, D2LANG_GetStringFromTblIndex(0x1402));
+    TEXTBOX_AddText(gpControl_007795E0, D2LANG_GetStringFromTblIndex(0x1402));
     gpControl_007795E4 = MAINMENUS_CreateControl(0x109);
-    sub_004FD060_SetText(gpControl_007795E4, D2LANG_GetStringFromTblIndex(0x1403));
-    sub_004F9740_ControlSetState(gpControl_007795E0, 0);
-    sub_004F9740_ControlSetState(gpControl_007795E4, 0);
+    TEXTBOX_AddText(gpControl_007795E4, D2LANG_GetStringFromTblIndex(0x1403));
+    CONTROL_SetVisible(gpControl_007795E0, 0);
+    CONTROL_SetVisible(gpControl_007795E4, 0);
     sub_004FA450_SetActive(MAINMENUS_CreateControl(0x10A));
     gpControl_00779344 = MAINMENUS_CreateControl(0x10B);
     sub_004FD830(gpControl_00779344);
@@ -2029,11 +2029,11 @@ void __cdecl MAINMENUS_CreateMultiplayerScreen()
     MAINMENUS_CreateControl(0x16);
     MAINMENUS_CreateControl(0x17);
     D2WinControlStrc* pControl = MAINMENUS_CreateControl(0x1A);
-    sub_004FD060_SetText(pControl, D2LANG_GetStringFromTblIndex(0x1468));
+    TEXTBOX_AddText(pControl, D2LANG_GetStringFromTblIndex(0x1468));
     pControl = MAINMENUS_CreateControl(0x1B);
-    sub_004FD060_SetText(pControl, D2LANG_GetStringFromTblIndex(0x1469));
+    TEXTBOX_AddText(pControl, D2LANG_GetStringFromTblIndex(0x1469));
     pControl = MAINMENUS_CreateControl(0x1C);
-    sub_004FD060_SetText(pControl, D2LANG_GetStringFromTblIndex(0x2A52));
+    TEXTBOX_AddText(pControl, D2LANG_GetStringFromTblIndex(0x2A52));
     if (!FOG_IsExpansion())
     {
         pControl = MAINMENUS_CreateControl(0x1F);
@@ -2722,12 +2722,12 @@ int __fastcall MAINMENUS_ShowCredits(int nUnused)
 
                 if (wszLeft[0].wChar && wszRight[0].wChar)
                 {
-                    sub_004FD060_SetText(gpCreditsLeftList, wszLeft);
-                    sub_004FD060_SetText(gpCreditsRightList, wszRight);
+                    TEXTBOX_AddText(gpCreditsLeftList, wszLeft);
+                    TEXTBOX_AddText(gpCreditsRightList, wszRight);
                 }
                 else
                 {
-                    sub_004FD060_SetText(gpCreditsList, wszLeft);
+                    TEXTBOX_AddText(gpCreditsList, wszLeft);
                 }
                 TEXTBOX_AddAnsiText(gpCreditsList, &gszEmptyAssertText);
             } while (pCursor->wChar != 0x2A);
@@ -2796,7 +2796,7 @@ void __stdcall MAINMENUS_CreateLevelScreen(int nLevel)
     MAINMENUS_CreateControl(8);
     MAINMENUS_CreateControl(0x3D);
     D2WinControlStrc* pTitle = MAINMENUS_CreateControl(0x3E);
-    sub_004FD060_SetText(pTitle, D2LANG_GetStringFromTblIndex(0x13FA));
+    TEXTBOX_AddText(pTitle, D2LANG_GetStringFromTblIndex(0x13FA));
     MAINMENUS_CreateControl(0x3F);
     D2WinControlStrc* pField1 = MAINMENUS_CreateControl(0x40);
     D2WinControlStrc* pField2 = MAINMENUS_CreateControl(0x41);
@@ -2900,7 +2900,7 @@ int __stdcall MAINMENUS_ShowLevelScreen(int nUnused)
     }
     MAINMENUS_CreateControl(0x32);
     D2WinControlStrc* pTitle = MAINMENUS_CreateControl(0x33);
-    sub_004FD060_SetText(pTitle, D2LANG_GetStringFromTblIndex(0x13FA));
+    TEXTBOX_AddText(pTitle, D2LANG_GetStringFromTblIndex(0x13FA));
     MAINMENUS_CreateControl(0x34);
     D2WinControlStrc* pField1 = MAINMENUS_CreateControl(0x35);
     D2WinControlStrc* pField2 = MAINMENUS_CreateControl(0x36);
@@ -3173,12 +3173,12 @@ int __stdcall MAINMENUS_StopLoop(int nArg)
 int __stdcall MAINMENUS_CreateTcpIpScreen(int nArg)
 {
     MAINMENUS_ReadPaletteFiles("palette\\sky\\pal.dat", "palette\\sky\\pal.pl2");
-    sub_004F95C0_ControlDestroy(&gpControl_00779344);
+    CONTROL_Destroy(&gpControl_00779344);
     D2WinControlStrc* pControl = MAINMENUS_CreateFromTemplate(0x10F);
     CONTROL_SetActiveList(pControl, 0);
     MAINMENUS_CreateFromTemplate(0x10E);
     pControl = MAINMENUS_CreateFromTemplate(0x10C);
-    sub_004FD060_SetText(pControl, D2LANG_GetStringFromTblIndex(0x2B1F));
+    TEXTBOX_AddText(pControl, D2LANG_GetStringFromTblIndex(0x2B1F));
     gpAddressEdit = MAINMENUS_CreateFromTemplate(0x10D);
     if (!gszLastTcpIpAddress[0])
         SRegLoadString("Diablo II", "LastTcpIp", 0, gszLastTcpIpAddress, 0x100);
@@ -3343,13 +3343,13 @@ void __cdecl MAINMENUS_CreateLoginScreen()
     MAINMENUS_CreateControl(0x18);
     MAINMENUS_CreateControl(0x19);
     D2WinControlStrc* pControl = MAINMENUS_CreateControl(0x1A);
-    sub_004FD060_SetText(pControl, D2LANG_GetStringFromTblIndex(0x1468));
+    TEXTBOX_AddText(pControl, D2LANG_GetStringFromTblIndex(0x1468));
     pControl = MAINMENUS_CreateControl(0x1B);
-    sub_004FD060_SetText(pControl, D2LANG_GetStringFromTblIndex(0x2B2C));
+    TEXTBOX_AddText(pControl, D2LANG_GetStringFromTblIndex(0x2B2C));
     pControl = MAINMENUS_CreateControl(0x1D);
-    sub_004FD060_SetText(pControl, D2LANG_GetStringFromTblIndex(0x2B2D));
+    TEXTBOX_AddText(pControl, D2LANG_GetStringFromTblIndex(0x2B2D));
     pControl = MAINMENUS_CreateControl(0x1E);
-    sub_004FD060_SetText(pControl, D2LANG_GetStringFromTblIndex(0x2B2E));
+    TEXTBOX_AddText(pControl, D2LANG_GetStringFromTblIndex(0x2B2E));
     if (FOG_IsExpansion())
         pControl = MAINMENUS_CreateControl(0x21);
     else
@@ -3547,109 +3547,109 @@ void __cdecl MAINMENUS_LoadCharCreateCells()
     if (gpCharacterCreateCelFile)
         return;
     wsprintfA(szPath, "%s\\ui\\FrontEnd\\MediumSelButtonBlank", gszDataGlobal);
-    gpMediumSelButtonBlankCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpMediumSelButtonBlankCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     if (FOG_IsExpansion())
         wsprintfA(szPath, "%s\\ui\\FrontEnd\\charactercreationscreenEXP", gszDataGlobal);
     else
         wsprintfA(szPath, "%s\\ui\\FrontEnd\\CharacterCreate", gszDataGlobal);
-    gpCharacterCreateCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpCharacterCreateCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\FrontEnd\\fire", gszDataGlobal);
-    gpFireCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpFireCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\FrontEnd\\textbox", gszDataGlobal);
-    gpTextBoxCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpTextBoxCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\FrontEnd\\clickbox", gszDataGlobal);
-    gpClickBoxCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpClickBoxCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     if (FOG_IsExpansion())
     {
         wsprintfA(szPath, "%s\\ui\\FrontEnd\\joingameclickboxgrey", gszDataGlobal);
-        gpJoinGameClickBoxGreyCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+        gpJoinGameClickBoxGreyCelFile = ARCHIVE_LoadCellFile(szPath, 0);
         wsprintfA(szPath, "%s\\ui\\FrontEnd\\assassin\\asnu1", gszDataGlobal);
-        gapAssassinCelFiles = sub_004FA9B0_LoadCellFile(szPath, 0);
+        gapAssassinCelFiles = ARCHIVE_LoadCellFile(szPath, 0);
         wsprintfA(szPath, "%s\\ui\\FrontEnd\\assassin\\asnu2", gszDataGlobal);
-        gpAsNu2CelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+        gpAsNu2CelFile = ARCHIVE_LoadCellFile(szPath, 0);
         wsprintfA(szPath, "%s\\ui\\FrontEnd\\assassin\\asfw", gszDataGlobal);
-        gpAsFwCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+        gpAsFwCelFile = ARCHIVE_LoadCellFile(szPath, 0);
         wsprintfA(szPath, "%s\\ui\\FrontEnd\\assassin\\asnu3", gszDataGlobal);
-        gpAsNu3CelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+        gpAsNu3CelFile = ARCHIVE_LoadCellFile(szPath, 0);
         wsprintfA(szPath, "%s\\ui\\FrontEnd\\assassin\\asbw", gszDataGlobal);
-        gpAsBwCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+        gpAsBwCelFile = ARCHIVE_LoadCellFile(szPath, 0);
         wsprintfA(szPath, "%s\\ui\\FrontEnd\\druid\\dznu1", gszDataGlobal);
-        gapDruidCelFiles = sub_004FA9B0_LoadCellFile(szPath, 0);
+        gapDruidCelFiles = ARCHIVE_LoadCellFile(szPath, 0);
         wsprintfA(szPath, "%s\\ui\\FrontEnd\\druid\\dznu2", gszDataGlobal);
-        gpDzNu2CelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+        gpDzNu2CelFile = ARCHIVE_LoadCellFile(szPath, 0);
         wsprintfA(szPath, "%s\\ui\\FrontEnd\\druid\\dzfw", gszDataGlobal);
-        gpDzFwCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+        gpDzFwCelFile = ARCHIVE_LoadCellFile(szPath, 0);
         wsprintfA(szPath, "%s\\ui\\FrontEnd\\druid\\dznu3", gszDataGlobal);
-        gpDzNu3CelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+        gpDzNu3CelFile = ARCHIVE_LoadCellFile(szPath, 0);
         wsprintfA(szPath, "%s\\ui\\FrontEnd\\druid\\dzbw", gszDataGlobal);
-        gpDzBwCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+        gpDzBwCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     }
     wsprintfA(szPath, "%s\\ui\\FrontEnd\\amazon\\amnu1", gszDataGlobal);
-    gapAmazonCelFiles = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gapAmazonCelFiles = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\FrontEnd\\amazon\\amnu2", gszDataGlobal);
-    gpAmNu2CelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpAmNu2CelFile = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\FrontEnd\\amazon\\amfw", gszDataGlobal);
-    gpAmFwCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpAmFwCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\FrontEnd\\amazon\\amnu3", gszDataGlobal);
-    gpAmNu3CelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpAmNu3CelFile = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\FrontEnd\\amazon\\ambw", gszDataGlobal);
-    gpAmBwCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpAmBwCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\FrontEnd\\necromancer\\nenu1", gszDataGlobal);
-    gapNecromancerCelFiles = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gapNecromancerCelFiles = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\FrontEnd\\necromancer\\nenu2", gszDataGlobal);
-    gpNeNu2CelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpNeNu2CelFile = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\FrontEnd\\necromancer\\nefw", gszDataGlobal);
-    gpNeFwCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpNeFwCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\FrontEnd\\necromancer\\nenu3", gszDataGlobal);
-    gpNeNu3CelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpNeNu3CelFile = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\FrontEnd\\necromancer\\nebw", gszDataGlobal);
-    gpNeBwCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpNeBwCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\FrontEnd\\barbarian\\banu1", gszDataGlobal);
-    gapBarbarianCelFiles = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gapBarbarianCelFiles = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\FrontEnd\\barbarian\\banu2", gszDataGlobal);
-    gpBaNu2CelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpBaNu2CelFile = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\FrontEnd\\barbarian\\bafw", gszDataGlobal);
-    gpBaFwCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpBaFwCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\FrontEnd\\barbarian\\banu3", gszDataGlobal);
-    gpBaNu3CelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpBaNu3CelFile = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\FrontEnd\\barbarian\\babw", gszDataGlobal);
-    gpBaBwCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpBaBwCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\FrontEnd\\sorceress\\sonu1", gszDataGlobal);
-    gapSorceressCelFiles = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gapSorceressCelFiles = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\FrontEnd\\sorceress\\sonu2", gszDataGlobal);
-    gpSoNu2CelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpSoNu2CelFile = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\FrontEnd\\sorceress\\sofw", gszDataGlobal);
-    gpSoFwCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpSoFwCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\FrontEnd\\sorceress\\sonu3", gszDataGlobal);
-    gpSoNu3CelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpSoNu3CelFile = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\FrontEnd\\sorceress\\sobw", gszDataGlobal);
-    gpSoBwCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpSoBwCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\FrontEnd\\paladin\\panu1", gszDataGlobal);
-    gapPaladinCelFiles = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gapPaladinCelFiles = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\FrontEnd\\paladin\\panu2", gszDataGlobal);
-    gpPaNu2CelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpPaNu2CelFile = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\FrontEnd\\paladin\\pafw", gszDataGlobal);
-    gpPaFwCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpPaFwCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\FrontEnd\\paladin\\panu3", gszDataGlobal);
-    gpPaNu3CelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpPaNu3CelFile = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\FrontEnd\\paladin\\pabw", gszDataGlobal);
-    gpPaBwCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpPaBwCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\FrontEnd\\sorceress\\sofws", gszDataGlobal);
-    gapSorceressSCelFiles = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gapSorceressSCelFiles = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\FrontEnd\\sorceress\\sonu3s", gszDataGlobal);
-    gpSoNu3SCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpSoNu3SCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\FrontEnd\\sorceress\\sobws", gszDataGlobal);
-    gpSoBwSCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpSoBwSCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\FrontEnd\\necromancer\\nefws", gszDataGlobal);
-    gapNecromancerSCelFiles = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gapNecromancerSCelFiles = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\FrontEnd\\necromancer\\nenu3s", gszDataGlobal);
-    gpNeNu3SCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpNeNu3SCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\FrontEnd\\necromancer\\nebws", gszDataGlobal);
-    gpNeBwSCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpNeBwSCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\FrontEnd\\barbarian\\bafws", gszDataGlobal);
-    gpBaFwSCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpBaFwSCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\FrontEnd\\paladin\\pafws", gszDataGlobal);
-    gpPaFwSCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpPaFwSCelFile = ARCHIVE_LoadCellFile(szPath, 0);
 }
 
 // 0x00432EE0
@@ -4004,7 +4004,7 @@ void __cdecl MAINMENUS_ShowMainMenu()
     const int nLen = SStrPrintf(szVersion, 0x40, "v %d.%d%c", 1, 0x0E, 0x64);
     if (gpLaunchRecord->bFlag223)
         SStrPrintf(&szVersion[nLen], 0x40 - nLen, " %d", 0x47);
-    sub_004FCFF0_SetTextA(pText, szVersion, 0);
+    TEXTBOX_AddUtf8TextColored(pText, szVersion, 0);
 // build: symbol ?D2SOUND_GetOptionsMusicOption@* 0x00514D80
     if (D2SOUND_GetOptionsMusicOption())
         D2SOUND_SetStreamChannelValue(1);
@@ -4490,7 +4490,7 @@ int __stdcall MAINMENUS_CreateGatewayScreen(int nUnused)
     int nCur = pGateways->m_nCurGateway;
     for (int i = 1; i <= pGateways->m_nNumGateways; ++i)
     {
-        sub_004FCF80_SetTextA(gpGatewayList, pGateways->Name(i));
+        TEXTBOX_AddAnsiText(gpGatewayList, pGateways->Name(i));
     }
     int nFirst = sub_004FB950_GetFirstVisible(gpGatewayList);
     int nVisible = TEXTBOX_GetVisibleLineCount(static_cast<D2WinTextBoxStrc*>(gpGatewayList));
@@ -5094,11 +5094,11 @@ void __cdecl MAINMENUS_CreateCharCreateScreen()
     {
         gpControl_00779568 = MAINMENUS_CreateControl(0xD3);
         sub_004FC9B0_SetText(gpControl_00779568, D2LANG_GetStringFromTblIndex(0x58CB), 4, 0, 0);
-        sub_004F9740_SetControlState(gpControl_00779568, 0);
+        CONTROL_SetVisible(gpControl_00779568, 0);
         gpControl_007795C8 = MAINMENUS_CreateControl(0xD4);
-        sub_004F9740_SetControlState(gpControl_007795C8, 0);
+        CONTROL_SetVisible(gpControl_007795C8, 0);
         gpControl_007795B4 = MAINMENUS_CreateControl(0xD5);
-        sub_004F9740_SetControlState(gpControl_007795B4, 0);
+        CONTROL_SetVisible(gpControl_007795B4, 0);
         gpControl_007795B0 = MAINMENUS_CreateControl(0xBD);
         sub_004FC9B0_SetText(gpControl_007795B0, D2LANG_GetStringFromTblIndex(0x1406), 4, 0, 0);
         gpControl_007795C4 = MAINMENUS_CreateControl(0xBE);
@@ -5148,16 +5148,16 @@ void __cdecl MAINMENUS_CreateCharCreateScreen()
         CONTROL_SetEnabled(gpControl_007795B0, 0);
     }
 
-    sub_004F9740_SetControlState(gpControl_00779598, 0);
-    sub_004F9740_SetControlState(gpControl_007795CC, 0);
-    sub_004F9740_SetControlState(gpControl_007795B0, 0);
-    sub_004F9740_SetControlState(gpControl_007795C4, 0);
-    sub_004F9740_SetControlState(gpNameEdit, 0);
-    sub_004F9740_SetControlState(gpOkButton, 0);
+    CONTROL_SetVisible(gpControl_00779598, 0);
+    CONTROL_SetVisible(gpControl_007795CC, 0);
+    CONTROL_SetVisible(gpControl_007795B0, 0);
+    CONTROL_SetVisible(gpControl_007795C4, 0);
+    CONTROL_SetVisible(gpNameEdit, 0);
+    CONTROL_SetVisible(gpOkButton, 0);
     if (gnLaunchMode == 1)
     {
-        sub_004F9740_SetControlState(gpControl_007795B8, 0);
-        sub_004F9740_SetControlState(gpControl_00779348, 0);
+        CONTROL_SetVisible(gpControl_007795B8, 0);
+        CONTROL_SetVisible(gpControl_00779348, 0);
     }
 
     gapClassImages[0] = MAINMENUS_CreateControl(0xB6);
@@ -5479,7 +5479,7 @@ int __stdcall MAINMENUS_LoginOk(int nArg)
         MAINMENUS_ShowMainMenu();
         return 1;
     }
-    if (!sub_004F9710_TestFlag(gpControl_00779594))
+    if (!CONTROL_IsEnabled(gpControl_00779594))
         return 0;
     MAINMENUS_StoreAccountTexts(gpAccountEdit, gpPasswordEdit);
     if (CHARSEL_Connect(gpLaunchRecord, 0, 0))
@@ -5758,7 +5758,7 @@ int __stdcall MAINMENUS_CreateAccountOk(int nArg)
 int __stdcall MAINMENUS_OnCharCreateOk(int nUnused)
 {
     char szPath[0x400];
-    if (sub_004F9710_TestFlags(gpOkButton))
+    if (CONTROL_IsEnabled(gpOkButton))
     {
         FOG_GetSavePath(szPath, 0x400);
         for (unsigned int i = 0; i < 0x400; i += 1)

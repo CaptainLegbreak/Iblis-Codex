@@ -1529,7 +1529,7 @@ int __cdecl CHARSEL_UpdateSelection()
     {
         bShow = 0;
     }
-    sub_004F9740_ControlSetState(gpControl_00779D94, bShow);
+    CONTROL_SetVisible(gpControl_00779D94, bShow);
     for (; pEntry && gnSelected != n; n++)
         pEntry = pEntry->pNext;
     CONTROL_SetEnabled(gpControl_007799F4, 1);
@@ -1539,7 +1539,7 @@ int __cdecl CHARSEL_UpdateSelection()
         CONTROL_SetEnabled(gpControl_00779C80, 0);
         CONTROL_SetEnabled(gpControl_007799F4, 0);
         CONTROL_SetEnabled(gpControl_00779C68, 0);
-        sub_004F9740_ControlSetState(gpControl_00779D94, 0);
+        CONTROL_SetVisible(gpControl_00779D94, 0);
         return 1;
     }
     CONTROL_SetEnabled(gpControl_00779C80, 1);
@@ -1550,7 +1550,7 @@ int __cdecl CHARSEL_UpdateSelection()
     if (gnLaunchMode == 1 && gbFlag_00779DD8)
         CONTROL_SetEnabled(gpControl_00779D90, 0);
     sub_004FB6A0_ClearText(gpCharNameText);
-    sub_004FCFF0_SetTextA(gpCharNameText, pEntry->szName, 0);
+    TEXTBOX_AddUtf8TextColored(gpCharNameText, pEntry->szName, 0);
     return 1;
 }
 
@@ -2280,7 +2280,7 @@ void __cdecl CHARSEL_RefreshCharEntry()
     CONTROL_SetEnabled(gpControl_007799F8, 0);
     CONTROL_SetEnabled(gpScrollUpButton, 0);
     CONTROL_SetEnabled(gpScrollDownButton, 0);
-    sub_004F9740_ControlSetState(gpControl_00779D94, 0);
+    CONTROL_SetVisible(gpControl_00779D94, 0);
     if (FOG_IsExpansion())
     {
         CONTROL_SetEnabled(gpControl_00779C80, 0);
@@ -2288,7 +2288,7 @@ void __cdecl CHARSEL_RefreshCharEntry()
     }
     else
     {
-        sub_004F9740_ControlSetState(gpControl_00779C78, 0);
+        CONTROL_SetVisible(gpControl_00779C78, 0);
     }
 }
 

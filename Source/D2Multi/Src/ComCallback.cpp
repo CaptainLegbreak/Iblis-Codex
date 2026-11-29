@@ -776,10 +776,10 @@ void __cdecl COMCALLBACK_BuildCreateScreen()
         gpLevelDiffGreyArrows = CONTROL_Create(&gtLevelDiffGreyArrowsInit);
         sub_00500B20_SetValue(gpMaxPlayersDownButton, 2);
         sub_00500B20_SetValue(gpLevelDiffDownButton, 2);
-        sub_004F9740_SetControlState(gpLevelDiffGreyArrows, 1);
+        CONTROL_SetVisible(gpLevelDiffGreyArrows, 1);
         CONTROL_SetEnabled(gpLevelDiffGreyArrows, 0);
-        sub_004F9740_SetControlState(gpLevelDiffUpButton, 0);
-        sub_004F9740_SetControlState(gpLevelDiffDownButton, 0);
+        CONTROL_SetVisible(gpLevelDiffUpButton, 0);
+        CONTROL_SetVisible(gpLevelDiffDownButton, 0);
         CONTROL_SetEnabled(gpLevelDiffUpButton, 0);
         CONTROL_SetEnabled(gpLevelDiffDownButton, 0);
         sub_004FDDD0_LinkTab(gpCreateName, gpCreatePassword);
@@ -802,14 +802,14 @@ void __cdecl COMCALLBACK_BuildCreateScreen()
         gpControl_00798C08 = CONTROL_Create(&gtControlInit_0070DBA0);
         sub_004FC9B0_SetText(gpControl_00798C08, D2LANG_GetStringFromTblIndex(0x148C), 5, 0, 0);
         gpLevelDiffBoxImage = CONTROL_Create(&gtLevelDiffBoxImageInit);
-        sub_004F9740_SetControlState(gpLevelDiffBoxImage, 1);
+        CONTROL_SetVisible(gpLevelDiffBoxImage, 1);
         gpLevelDiffGreyArrows = CONTROL_Create(&gtLevelDiffGreyArrowsInit);
-        sub_004F9740_SetControlState(gpLevelDiffGreyArrows, 1);
+        CONTROL_SetVisible(gpLevelDiffGreyArrows, 1);
         CONTROL_SetEnabled(gpLevelDiffGreyArrows, 0);
         gpMaxPlayersBoxImage = CONTROL_Create(&gtMaxPlayersBoxImageInit);
-        sub_004F9740_SetControlState(gpMaxPlayersBoxImage, 1);
+        CONTROL_SetVisible(gpMaxPlayersBoxImage, 1);
         gpControl_00798C10 = CONTROL_Create(&gtControlInit_0070DF90);
-        sub_004F9740_SetControlState(gpControl_00798C10, 1);
+        CONTROL_SetVisible(gpControl_00798C10, 1);
         CONTROL_SetEnabled(gpControl_00798C10, 0);
     }
     int bSelected = 0;
@@ -2690,7 +2690,7 @@ int __fastcall COMCALLBACK_OnJoinChannel(int nA, int nB, int nC, const char* szC
 // build: symbol ?CONTROL_SetEnabled@* 0x004F96F0
         CONTROL_SetEnabled(gapChatButtons[i], 1);
     }
-    sub_004F9740_SetControlState(gpChatControl_0077BC44, 0);
+    CONTROL_SetVisible(gpChatControl_0077BC44, 0);
     COMCALLBACK_ClearChannel();
     return 1;
 }

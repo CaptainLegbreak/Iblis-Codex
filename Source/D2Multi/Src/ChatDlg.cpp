@@ -71,7 +71,7 @@ struct SMSGHANDLER_PARAMS;
 
 
 
-D2CelFileStrc* __fastcall sub_004FA9B0_LoadCellFile(const char* szFile, int nType); // 0x004FA9B0
+D2CelFileStrc* __fastcall ARCHIVE_LoadCellFile(const char* szFile, int nType); // 0x004FA9B0
 
 void __stdcall sub_00504D30(D2CelFileStrc* pCellFileA, D2CelFileStrc* pCellFileB); // 0x00504D30
 
@@ -991,111 +991,111 @@ void __cdecl CHATDLG_LoadFrontEndCels()
     char szPath[0x104];
 
     sprintf(szPath, "%s\\UI\\FrontEnd\\PopUpLargest2", gszDataGlobal);
-    gpPopUpLargest2CelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpPopUpLargest2CelFile = ARCHIVE_LoadCellFile(szPath, 0);
     sprintf(szPath, "%s\\UI\\FrontEnd\\MediumButtonBlank2", gszDataGlobal);
-    gpMediumButtonBlank2CelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpMediumButtonBlank2CelFile = ARCHIVE_LoadCellFile(szPath, 0);
     sprintf(szPath, "%s\\UI\\BIGMENU\\bnet", gszDataGlobal);
-    gpChatBackground = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpChatBackground = ARCHIVE_LoadCellFile(szPath, 0);
     sprintf(szPath, "%s\\UI\\BIGMENU\\waitingroombkgd", gszDataGlobal);
-    gpWaitingRoomBkgdCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpWaitingRoomBkgdCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     sprintf(szPath, "%s\\UI\\CURSOR\\ohand", gszDataGlobal);
-    gpBnetCursorOHandCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpBnetCursorOHandCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     sprintf(szPath, "%s\\UI\\CURSOR\\lrotate", gszDataGlobal);
-    gpCursorLRotateCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpCursorLRotateCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     sprintf(szPath, "%s\\UI\\BIGMENU\\scrollbar", gszDataGlobal);
-    gpScrollBarCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpScrollBarCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     sprintf(szPath, "%s\\UI\\FRONTEND\\joingamescrollbars", gszDataGlobal);
-    gpBnetJoinGameScrollBarsCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpBnetJoinGameScrollBarsCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     sprintf(szPath, "%s\\UI\\BIGMENU\\chatleftbuttons", gszDataGlobal);
-    gpChatLeftButtonsCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpChatLeftButtonsCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     sprintf(szPath, "%s\\UI\\BIGMENU\\chatleftbuttons1", gszDataGlobal);
-    gpChatLeftButtons1CelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpChatLeftButtons1CelFile = ARCHIVE_LoadCellFile(szPath, 0);
     sprintf(szPath, "%s\\UI\\BIGMENU\\chatleftbuttons2", gszDataGlobal);
-    gpChatLeftButtons2CelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpChatLeftButtons2CelFile = ARCHIVE_LoadCellFile(szPath, 0);
     sprintf(szPath, "%s\\UI\\BIGMENU\\chatrightbuttons", gszDataGlobal);
-    gpChatRightButtonsCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpChatRightButtonsCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     sprintf(szPath, "%s\\UI\\BIGMENU\\chatrighttopbuttons", gszDataGlobal);
-    gpChatRightTopButtonsCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpChatRightTopButtonsCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     sprintf(szPath, "%s\\UI\\BIGMENU\\chatarrows", gszDataGlobal);
-    gpChatArrowsCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpChatArrowsCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     sprintf(szPath, "%s\\UI\\BIGMENU\\joingamebckg", gszDataGlobal);
-    gpJoinGameBckgCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpJoinGameBckgCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     sprintf(szPath, "%s\\UI\\BIGMENU\\GameButtonBlank", gszDataGlobal);
-    gpGameButtonBlankCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpGameButtonBlankCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     sprintf(szPath, "%s\\UI\\BIGMENU\\joingameclickbox", gszDataGlobal);
-    gpJoinGameClickBoxCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpJoinGameClickBoxCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     sprintf(szPath, "%s\\UI\\BIGMENU\\numberarrows", gszDataGlobal);
-    gpNumberArrowsCelFileA = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpNumberArrowsCelFileA = ARCHIVE_LoadCellFile(szPath, 0);
     sprintf(szPath, "%s\\UI\\BIGMENU\\numberarrows", gszDataGlobal);
-    gpNumberArrowsCelFileB = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpNumberArrowsCelFileB = ARCHIVE_LoadCellFile(szPath, 0);
     sprintf(szPath, "%s\\UI\\BIGMENU\\numberarrows", gszDataGlobal);
-    gpNumberArrowsCelFileC = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpNumberArrowsCelFileC = ARCHIVE_LoadCellFile(szPath, 0);
     sprintf(szPath, "%s\\UI\\BIGMENU\\numberarrows", gszDataGlobal);
-    gpNumberArrowsCelFileD = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpNumberArrowsCelFileD = ARCHIVE_LoadCellFile(szPath, 0);
     sprintf(szPath, "%s\\UI\\BIGMENU\\numbergreyarrows", gszDataGlobal);
-    gpNumberGreyArrowsCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpNumberGreyArrowsCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     sprintf(szPath, "%s\\UI\\BIGMENU\\GreyLevelBox", gszDataGlobal);
-    gpGreyLevelBoxCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpGreyLevelBoxCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     sprintf(szPath, "%s\\UI\\BIGMENU\\createjoinbckg", gszDataGlobal);
-    gpCreateJoinBckgCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpCreateJoinBckgCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     sprintf(szPath, "%s\\UI\\BIGMENU\\okaybutton", gszDataGlobal);
-    gpOkayButtonCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpOkayButtonCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     sprintf(szPath, "%s\\UI\\BIGMENU\\creategamebckg", gszDataGlobal);
-    gpCreateGameBckgCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpCreateGameBckgCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     sprintf(szPath, "%s\\UI\\BIGMENU\\creategamebutton", gszDataGlobal);
-    gpCreateGameButtonCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpCreateGameButtonCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     sprintf(szPath, "%s\\UI\\BIGMENU\\widebuttonblank", gszDataGlobal);
-    gpBnetWideButtonBlankCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpBnetWideButtonBlankCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     sprintf(szPath, "%s\\UI\\BIGMENU\\CancelButtonBlank", gszDataGlobal);
-    gpBnetCancelButtonBlankCelFileB = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpBnetCancelButtonBlankCelFileB = ARCHIVE_LoadCellFile(szPath, 0);
     sprintf(szPath, "%s\\UI\\BIGMENU\\yesnobuttonblank", gszDataGlobal);
-    gpYesNoButtonBlankCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpYesNoButtonBlankCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\BIGMENU\\D2logoBlackBnet", gszDataGlobal);
-    gpD2LogoBlackBnetCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpD2LogoBlackBnetCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\BIGMENU\\D2logoBnet", gszDataGlobal);
-    gpD2LogoBnetCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpD2LogoBnetCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     sprintf(szPath, "%s\\UI\\BIGMENU\\blankbckg2", gszDataGlobal);
-    gpBlankBckg2CelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpBlankBckg2CelFile = ARCHIVE_LoadCellFile(szPath, 0);
     sprintf(szPath, "%s\\UI\\BIGMENU\\gembutton", gszDataGlobal);
-    gpGemButtonCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpGemButtonCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     sprintf(szPath, "%s\\UI\\BIGMENU\\LadderChoiceEXP", gszDataGlobal);
-    gpLadderChoiceExpCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpLadderChoiceExpCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     sprintf(szPath, "%s\\UI\\BIGMENU\\HardcoreLadderBckg", gszDataGlobal);
-    gpHardcoreLadderBckgCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpHardcoreLadderBckgCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     sprintf(szPath, "%s\\UI\\BIGMENU\\PlayerProfileBckg", gszDataGlobal);
-    gpPlayerProfileBckgCelFileB = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpPlayerProfileBckgCelFileB = ARCHIVE_LoadCellFile(szPath, 0);
     sprintf(szPath, "%s\\UI\\BIGMENU\\PlayerProfileBckg", gszDataGlobal);
-    gpPlayerProfileBckgCelFileA = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpPlayerProfileBckgCelFileA = ARCHIVE_LoadCellFile(szPath, 0);
     sprintf(szPath, "%s\\UI\\BIGMENU\\HelpBckg", gszDataGlobal);
-    gpHelpBckgCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpHelpBckgCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     sprintf(szPath, "%s\\UI\\BIGMENU\\radiobutton", gszDataGlobal);
-    gpRadioButtonCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpRadioButtonCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     sprintf(szPath, "%s\\UI\\BIGMENU\\radiobuttonGrey", gszDataGlobal);
-    gpRadioButtonGreyCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpRadioButtonGreyCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\BIGMENU\\PopUpOK", gszDataGlobal);
-    gpBnetPopUpOkCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpBnetPopUpOkCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\BIGMENU\\CancelButtonBlank", gszDataGlobal);
-    gpBnetCancelButtonBlankCelFileA = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpBnetCancelButtonBlankCelFileA = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\BIGMENU\\overalltab", gszDataGlobal);
-    gpOverallTabCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpOverallTabCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\BIGMENU\\amazontab", gszDataGlobal);
-    gpAmazonTabCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpAmazonTabCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\BIGMENU\\sorceresstab", gszDataGlobal);
-    gpSorceressTabCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpSorceressTabCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\BIGMENU\\necromancertab", gszDataGlobal);
-    gpNecromancerTabCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpNecromancerTabCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\BIGMENU\\paladintab", gszDataGlobal);
-    gpPaladinTabCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpPaladinTabCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\BIGMENU\\barbariantab", gszDataGlobal);
-    gpBarbarianTabCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpBarbarianTabCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\BIGMENU\\druidtab", gszDataGlobal);
-    gpDruidTabCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpDruidTabCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\BIGMENU\\assassintab", gszDataGlobal);
-    gpAssassinTabCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpAssassinTabCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\UncompOverlays\\SquelchAura", gszDataGlobal);
-    gpSquelchAuraCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpSquelchAuraCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\UncompOverlays\\SelectAura", gszDataGlobal);
-    gpSelectAuraCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpSelectAuraCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     sub_00504D30(gpSquelchAuraCelFile, gpSelectAuraCelFile);
 }
 
@@ -1613,14 +1613,14 @@ static int __stdcall CHATDLG_ReadRegValueHKLM(const char* szSubKey, const char* 
 // 0x0043DAD0
 int __fastcall CHATDLG_SetMainControlState(int bSet)
 {
-    sub_004F9740_SetControlState(gpControlMain, bSet);
+    CONTROL_SetVisible(gpControlMain, bSet);
     return 1;
 }
 
 // 0x0043DAF0
 int __stdcall sub_0043DAF0_OnConnect(int nArg)
 {
-    sub_004F9740_SetControlState(gpControlMain, 1);
+    CONTROL_SetVisible(gpControlMain, 1);
     return 1;
 }
 
@@ -1637,14 +1637,14 @@ extern D2WinControlStrc* gpControl_0077BCF0; // 0x0077BCF0
 // 0x0043DB20
 void __cdecl CHATDLG_DestroyDialogControls()
 {
-    sub_004F95C0_ControlDestroy(&gpCreateJoinBckgImage);
-    sub_004F95C0_ControlDestroy(&gpChannelScreenTitle);
-    sub_004F95C0_ControlDestroy(&gpControl_0077BCE4);
-    sub_004F95C0_ControlDestroy(&gpControl_0077BCE8);
-    sub_004F95C0_ControlDestroy(&gpChannelOkButton);
-    sub_004F95C0_ControlDestroy(&gpControl_0077BCF0);
-    sub_004F95C0_ControlDestroy(&gpChannelNameEdit);
-    sub_004F95C0_ControlDestroy(&gpChannelListBox);
+    CONTROL_Destroy(&gpCreateJoinBckgImage);
+    CONTROL_Destroy(&gpChannelScreenTitle);
+    CONTROL_Destroy(&gpControl_0077BCE4);
+    CONTROL_Destroy(&gpControl_0077BCE8);
+    CONTROL_Destroy(&gpChannelOkButton);
+    CONTROL_Destroy(&gpControl_0077BCF0);
+    CONTROL_Destroy(&gpChannelNameEdit);
+    CONTROL_Destroy(&gpChannelListBox);
     sub_004FA450_SetActive(gapChatDlgControls[CHATINIT_QUITBUTTON]);
     if (gpChatEdit)
         CONTROL_SetFocusedEditBox(static_cast<D2WinEditBoxStrc*>(gpChatEdit));
@@ -1851,13 +1851,13 @@ void __cdecl CHATDLG_ResetChatControls()
     {
         if (gapControls_0077B050[i])
         {
-            sub_004F95C0_ControlDestroy(&gapControls_0077B050[i]);
+            CONTROL_Destroy(&gapControls_0077B050[i]);
             gapControls_0077B050[i] = 0;
         }
     }
     if (gpControl_0077BC40)
     {
-        sub_004F95C0_ControlDestroy(&gpControl_0077BC40);
+        CONTROL_Destroy(&gpControl_0077BC40);
         gpControl_0077BC40 = 0;
     }
 }
@@ -1891,10 +1891,10 @@ static void __stdcall CHATDLG_AddTextLines(D2WinControlStrc* pControl, int bBlan
                 *pText = 0;
                 pText++;
             }
-            sub_004FCFF0_SetTextA(pControl, pLine, nColor);
+            TEXTBOX_AddUtf8TextColored(pControl, pLine, nColor);
             if (bBlankLine)
             {
-                sub_004FCFF0_SetTextA(pControl, &gszEmptyAssertText, nColor);
+                TEXTBOX_AddUtf8TextColored(pControl, &gszEmptyAssertText, nColor);
             }
             if (pBreak)
             {
@@ -1904,7 +1904,7 @@ static void __stdcall CHATDLG_AddTextLines(D2WinControlStrc* pControl, int bBlan
     }
     else
     {
-        sub_004FCFF0_SetTextA(pControl, &gszEmptyAssertText, nColor);
+        TEXTBOX_AddUtf8TextColored(pControl, &gszEmptyAssertText, nColor);
     }
 }
 
@@ -2260,7 +2260,7 @@ static D2WinControlStrc* CHATDLG_CreateControl(int nIndex)
 void __cdecl CHATDLG_DestroyPopupControls()
 {
     for (int i = 0; i < gnControlCount; i++)
-        sub_004F95C0_ControlDestroy(&gapControls[i]);
+        CONTROL_Destroy(&gapControls[i]);
     gnControlCount = 0;
     sub_004FA450_SetActive(gapChatDlgControls[CHATINIT_QUITBUTTON]);
     gdwConnectTime = 0;
@@ -2761,9 +2761,9 @@ void __cdecl CHATDLG_UpdateNameListText()
     }
 
     if (!szText[0])
-        sub_004F9740_SetControlState(gpNamesButton, 1);
+        CONTROL_SetVisible(gpNamesButton, 1);
     else
-        sub_004F9740_SetControlState(gpNamesButton, 0);
+        CONTROL_SetVisible(gpNamesButton, 0);
 
     UNICODE_Utf8ToUnicode(wszText, szText, 0x200);
     sub_004FC9B0_SetText(gpControlMain, wszText, 1, 0, 0);
@@ -2829,15 +2829,15 @@ void __cdecl CHATDLG_ResetLaunchState()
 // build: symbol ?CHATDLG_DestroyProfileControls@* 0x00443E10
     CHATDLG_DestroyProfileControls();
     gbSelectActive = 0;
-    sub_004F95C0_ControlDestroy(&gpWaitText_0077BD9C);
-    sub_004F95C0_ControlDestroy(&gpControl_0077BD90);
+    CONTROL_Destroy(&gpWaitText_0077BD9C);
+    CONTROL_Destroy(&gpControl_0077BD90);
     if (gdwGlobal_00798CC0 == 1)
         CHATDLG_DestroyGameListControls();
 // build: symbol ?gnChatLaunchMode@* 0x0077BBE4
     if (gnChatLaunchMode == 3)
         gnChatLaunchMode = 0;
     if (gpControlMain)
-        sub_004F9740_ControlSetState(gpControlMain, 1);
+        CONTROL_SetVisible(gpControlMain, 1);
 }
 
 // 0x0043F930
@@ -2920,7 +2920,7 @@ int __fastcall CHATDLG_ShowWait(const Unicode* pText, D2LaunchCallback pfnDone)
 {
     CHATDLG_ResetLaunchState();
     if (gpControlMain)
-        sub_004F9740_ControlSetState(gpControlMain, 0);
+        CONTROL_SetVisible(gpControlMain, 0);
     BUTTON_SetIsPressed(static_cast<D2WinButtonStrc*>(gapChatDlgControls[CHATINIT_CONTROL_7]), 0);
     BUTTON_SetIsPressed(static_cast<D2WinButtonStrc*>(gapChatDlgControls[CHATINIT_CREATESCREENBUTTON]), 0);
     BUTTON_SetIsPressed(static_cast<D2WinButtonStrc*>(gapChatDlgControls[CHATINIT_JOINSCREENBUTTON]), 0);
@@ -2990,7 +2990,7 @@ void __cdecl CHATDLG_CreateChatScreen()
     }
 
     gpChatControl_0077BC44 = CONTROL_Create(&gtControlInit_0070D210);
-    sub_004F9740_SetControlState(gpChatControl_0077BC44, 0);
+    CONTROL_SetVisible(gpChatControl_0077BC44, 0);
     gpGemButton = CONTROL_Create(&gtGemButtonInit);
     if (gbGemToggle)
         sub_00500B20_SetValue(gpGemButton, 2);
@@ -3057,7 +3057,7 @@ int __fastcall CHATDLG_SetupCharacter(unsigned short wValue, const char* szText0
 // build: symbol ?WINMAIN_SendMcpJoinGame@* 0x0044A4E0
             WINMAIN_SendMcpJoinGame(szText0x1F, szText0x245, gwRequestId);
             gwSavedRequestId = gwRequestId;
-            sub_004F9740_ControlSetState(gpControlMain, 1);
+            CONTROL_SetVisible(gpControlMain, 1);
             return 1;
         }
         gnChatLaunchMode = 0;
@@ -3711,7 +3711,7 @@ int __stdcall CHATDLG_UseEditText(int nArg)
 {
     char szText[0x100];
 
-    if (!sub_004F9710_TestFlag(gpChannelOkButton))
+    if (!CONTROL_IsEnabled(gpChannelOkButton))
         return 0;
 
     const Unicode* pText = sub_004FDD90_GetEditText(gpChannelNameEdit);
@@ -3797,7 +3797,7 @@ void __stdcall CHATDLG_EnableConnection(int bEnable)
         gnChatLaunchMode = 0;
         CHATDLG_ShowWait(D2LANG_GetStringFromTblIndex(0x2B0C), sub_0043DAF0_OnConnect);
         if (gpControlMain)
-            sub_004F9740_ControlSetState(gpControlMain, 0);
+            CONTROL_SetVisible(gpControlMain, 0);
         return;
     }
     if (!gnChatLaunchMode && gpWaitText)
@@ -3810,7 +3810,7 @@ void __stdcall CHATDLG_EnableConnection(int bEnable)
     }
     CONTROL_SetEnabled(gapChatDlgControls[CHATINIT_CONTROL_C], gbCheck == 0);
     if (gpControlMain)
-        sub_004F9740_ControlSetState(gpControlMain, 1);
+        CONTROL_SetVisible(gpControlMain, 1);
 }
 
 // 0x004414C0
@@ -4163,7 +4163,7 @@ int __fastcall CHATDLG_RunChat(D2ConfigStrc* pInfo)
         for (int nX = 40; nX < 700; nX += 60, ppButton++)
             *ppButton = BUTTON_Create(nX, 591, 60, 100, 0, (int)COMCALLBACK_ButtonCallback, 0, 0, 4, 0, 0);
         gpChatControl_0077BC44 = CONTROL_Create(&gtControlInit_0070D210);
-        sub_004F9740_SetControlState(gpChatControl_0077BC44, 0);
+        CONTROL_SetVisible(gpChatControl_0077BC44, 0);
         gpGemButton = CONTROL_Create(&gtGemButtonInit);
         if (gbGemToggle)
             sub_00500B20_SetValue(gpGemButton, 2);
@@ -4244,28 +4244,28 @@ int __fastcall CHATDLG_RunChat(D2ConfigStrc* pInfo)
     D2COMP_FreeAllCompositeUnits();
     CHATDLG_ResetLaunchState();
     CHATDLG_FreeNameList();
-    sub_004F95C0_ControlDestroy(&gpChatTextBox);
+    CONTROL_Destroy(&gpChatTextBox);
     if (gpControl_0077BD98)
-        sub_004F95C0_ControlDestroy(&gpControl_0077BD98);
-    sub_004F95C0_ControlDestroy(&pControl8);
-    sub_004F95C0_ControlDestroy(&pControl4);
-    sub_004F95C0_ControlDestroy(&gpNamesButton);
-    sub_004F95C0_ControlDestroy(&gpControlMain);
+        CONTROL_Destroy(&gpControl_0077BD98);
+    CONTROL_Destroy(&pControl8);
+    CONTROL_Destroy(&pControl4);
+    CONTROL_Destroy(&gpNamesButton);
+    CONTROL_Destroy(&gpControlMain);
     if (gpGemButton)
-        sub_004F95C0_ControlDestroy(&gpGemButton);
+        CONTROL_Destroy(&gpGemButton);
     if (gpChatEdit)
-        sub_004F95C0_ControlDestroy(&gpChatEdit);
+        CONTROL_Destroy(&gpChatEdit);
     for (int j = 0; j < 11; j++)
     {
         if (gapChatButtons[j])
-            sub_004F95C0_ControlDestroy(&gapChatButtons[j]);
+            CONTROL_Destroy(&gapChatButtons[j]);
         gapChatButtons[j] = 0;
     }
-    sub_004F95C0_ControlDestroy(&gpChatControl_0077BC44);
+    CONTROL_Destroy(&gpChatControl_0077BC44);
     for (int k = 0; k < 17; k++)
     {
         if (gapChatDlgControls[k])
-            sub_004F95C0_ControlDestroy(&gapChatDlgControls[k]);
+            CONTROL_Destroy(&gapChatDlgControls[k]);
         gapChatDlgControls[k] = 0;
     }
     if (!gpCharInfo->szRealm0x361[0])
@@ -4274,13 +4274,13 @@ int __fastcall CHATDLG_RunChat(D2ConfigStrc* pInfo)
         {
             if (gapControls_0077B050[m])
             {
-                sub_004F95C0_ControlDestroy(&gapControls_0077B050[m]);
+                CONTROL_Destroy(&gapControls_0077B050[m]);
                 gapControls_0077B050[m] = 0;
             }
         }
         if (gpControl_0077BC40)
         {
-            sub_004F95C0_ControlDestroy(&gpControl_0077BC40);
+            CONTROL_Destroy(&gpControl_0077BC40);
             gpControl_0077BC40 = 0;
         }
     }
@@ -4743,8 +4743,8 @@ static void CHATDLG_ShowGameInfo(int nIndex)
     sub_004FB6A0_ClearText(gpGameInfoText);
     if (strlen(&pGame->szName[0x10]))
     {
-        sub_004FCF80_SetTextA(gpGameInfoText, &pGame->szName[0x10]);
-        sub_004FCF80_SetTextA(gpGameInfoText, &gszEmptyAssertText);
+        TEXTBOX_AddAnsiText(gpGameInfoText, &pGame->szName[0x10]);
+        TEXTBOX_AddAnsiText(gpGameInfoText, &gszEmptyAssertText);
     }
     TEXTBOX_SetCurrentLine(static_cast<D2WinTextBoxStrc*>(gpGameInfoText), 0);
     if (pGame->szName)
@@ -4809,8 +4809,8 @@ void __fastcall CHATDLG_ShowGameDetails(D2GameDetailsStrc* pDetails)
     sub_004FB6A0_ClearText(gpGameInfoText);
     if (strlen(pDetails->szDescription))
     {
-        sub_004FCF80_SetTextA(gpGameInfoText, pDetails->szDescription);
-        sub_004FCF80_SetTextA(gpGameInfoText, gszEmptyString_006CC837);
+        TEXTBOX_AddAnsiText(gpGameInfoText, pDetails->szDescription);
+        TEXTBOX_AddAnsiText(gpGameInfoText, gszEmptyString_006CC837);
     }
 
     unsigned int nSecondsPerHour = 3600;
@@ -4819,7 +4819,7 @@ void __fastcall CHATDLG_ShowGameDetails(D2GameDetailsStrc* pDetails)
     unsigned int nHours = dwElapsed / nSecondsPerHour;
     unsigned int nRest = dwElapsed % nSecondsPerHour;
     sprintf(szLine, "Elapsed Time: %d:%02d:%02d", nHours, nRest / 60, dwElapsed % nSecondsPerMinute);
-    sub_004FCF80_SetTextA(gpGameInfoText, szLine);
+    TEXTBOX_AddAnsiText(gpGameInfoText, szLine);
 
     unsigned char nLevelDiff = pDetails->nLevelDiff;
     if (nLevelDiff < 100)
@@ -4840,22 +4840,22 @@ void __fastcall CHATDLG_ShowGameDetails(D2GameDetailsStrc* pDetails)
         {
             sprintf(szLine, "Level %d", pDetails->nLevel);
         }
-        sub_004FCF80_SetTextA(gpGameInfoText, szLine);
+        TEXTBOX_AddAnsiText(gpGameInfoText, szLine);
     }
 
     if (pDetails->nMaxPlayers > 0 && pDetails->nMaxPlayers < 8)
     {
         sprintf(szLine, "Up to %d Players", pDetails->nMaxPlayers);
-        sub_004FCF80_SetTextA(gpGameInfoText, szLine);
+        TEXTBOX_AddAnsiText(gpGameInfoText, szLine);
     }
 
-    sub_004FCF80_SetTextA(gpGameInfoText, gszEmptyString_006CC837);
+    TEXTBOX_AddAnsiText(gpGameInfoText, gszEmptyString_006CC837);
 
     for (int i = 0; i < pDetails->nPlayers; ++i)
     {
         if (pDetails->szNames[i][0])
         {
-            sub_004FCF80_SetTextA(gpGameInfoText, pDetails->szNames[i]);
+            TEXTBOX_AddAnsiText(gpGameInfoText, pDetails->szNames[i]);
             switch (pDetails->wClass[i])
             {
             case 0:
@@ -4900,17 +4900,17 @@ void __fastcall CHATDLG_ShowGameDetails(D2GameDetailsStrc* pDetails)
 // 0x00443130
 void __cdecl CHATDLG_DestroyJoinControls()
 {
-    sub_004F95C0_ControlDestroy(&gpJoinGameBckgImage);
-    sub_004F95C0_ControlDestroy(&gpJoinName);
-    sub_004F95C0_ControlDestroy(&gpJoinPassword);
-    sub_004F95C0_ControlDestroy(&gpGameList);
-    sub_004F95C0_ControlDestroy(&gpControl_00798BC4);
-    sub_004F95C0_ControlDestroy(&gpJoinButton);
-    sub_004F95C0_ControlDestroy(&gpControl_00798BD0);
-    sub_004F95C0_ControlDestroy(&gpJoinGameTitle);
-    sub_004F95C0_ControlDestroy(&gpJoinNameLabel);
-    sub_004F95C0_ControlDestroy(&gpJoinPasswordLabel);
-    sub_004F95C0_ControlDestroy(&gpControl_00798BE8);
+    CONTROL_Destroy(&gpJoinGameBckgImage);
+    CONTROL_Destroy(&gpJoinName);
+    CONTROL_Destroy(&gpJoinPassword);
+    CONTROL_Destroy(&gpGameList);
+    CONTROL_Destroy(&gpControl_00798BC4);
+    CONTROL_Destroy(&gpJoinButton);
+    CONTROL_Destroy(&gpControl_00798BD0);
+    CONTROL_Destroy(&gpJoinGameTitle);
+    CONTROL_Destroy(&gpJoinNameLabel);
+    CONTROL_Destroy(&gpJoinPasswordLabel);
+    CONTROL_Destroy(&gpControl_00798BE8);
     sub_004FA450_SetActive(gapChatDlgControls[CHATINIT_QUITBUTTON]);
 }
 
@@ -4934,36 +4934,36 @@ void __cdecl MAINMENUS_LoadMaxPlayers()
 // 0x00443220
 void __cdecl CHATDLG_DestroyCreateControls()
 {
-    sub_004F95C0_ControlDestroy(&gpPanelBackground);
-    sub_004F95C0_ControlDestroy(&gpPanelTitle);
-    sub_004F95C0_ControlDestroy(&gpPanelText);
-    sub_004F95C0_ControlDestroy(&gpCreatePasswordLabel);
-    sub_004F95C0_ControlDestroy(&gpCreateDescLabel);
-    sub_004F95C0_ControlDestroy(&gpMaxPlayersLabel);
-    sub_004F95C0_ControlDestroy(&gpLevelDiffLabel);
-    sub_004F95C0_ControlDestroy(&gpControl_00798C08);
-    sub_004F95C0_ControlDestroy(&gpCreateName);
-    sub_004F95C0_ControlDestroy(&gpCreatePassword);
-    sub_004F95C0_ControlDestroy(&gpCreateDesc);
-    sub_004F95C0_ControlDestroy(&gpMaxPlayerControl);
-    sub_004F95C0_ControlDestroy(&gpLevelDiffEdit);
-    sub_004F95C0_ControlDestroy(&gpCreateButton);
-    sub_004F95C0_ControlDestroy(&gpPanelCancelButton);
-    sub_004F95C0_ControlDestroy(&gpLevelDiffCheck);
-    sub_004F95C0_ControlDestroy(&gpNormalRadio);
-    sub_004F95C0_ControlDestroy(&gpNightmareRadio);
-    sub_004F95C0_ControlDestroy(&gpHellRadio);
-    sub_004F95C0_ControlDestroy(&gpNormalLabel);
-    sub_004F95C0_ControlDestroy(&gpNightmareLabel);
-    sub_004F95C0_ControlDestroy(&gpHellLabel);
-    sub_004F95C0_ControlDestroy(&gpLevelDiffBoxImage);
-    sub_004F95C0_ControlDestroy(&gpMaxPlayersUpButton);
-    sub_004F95C0_ControlDestroy(&gpMaxPlayersDownButton);
-    sub_004F95C0_ControlDestroy(&gpLevelDiffUpButton);
-    sub_004F95C0_ControlDestroy(&gpLevelDiffDownButton);
-    sub_004F95C0_ControlDestroy(&gpLevelDiffGreyArrows);
-    sub_004F95C0_ControlDestroy(&gpMaxPlayersBoxImage);
-    sub_004F95C0_ControlDestroy(&gpControl_00798C10);
+    CONTROL_Destroy(&gpPanelBackground);
+    CONTROL_Destroy(&gpPanelTitle);
+    CONTROL_Destroy(&gpPanelText);
+    CONTROL_Destroy(&gpCreatePasswordLabel);
+    CONTROL_Destroy(&gpCreateDescLabel);
+    CONTROL_Destroy(&gpMaxPlayersLabel);
+    CONTROL_Destroy(&gpLevelDiffLabel);
+    CONTROL_Destroy(&gpControl_00798C08);
+    CONTROL_Destroy(&gpCreateName);
+    CONTROL_Destroy(&gpCreatePassword);
+    CONTROL_Destroy(&gpCreateDesc);
+    CONTROL_Destroy(&gpMaxPlayerControl);
+    CONTROL_Destroy(&gpLevelDiffEdit);
+    CONTROL_Destroy(&gpCreateButton);
+    CONTROL_Destroy(&gpPanelCancelButton);
+    CONTROL_Destroy(&gpLevelDiffCheck);
+    CONTROL_Destroy(&gpNormalRadio);
+    CONTROL_Destroy(&gpNightmareRadio);
+    CONTROL_Destroy(&gpHellRadio);
+    CONTROL_Destroy(&gpNormalLabel);
+    CONTROL_Destroy(&gpNightmareLabel);
+    CONTROL_Destroy(&gpHellLabel);
+    CONTROL_Destroy(&gpLevelDiffBoxImage);
+    CONTROL_Destroy(&gpMaxPlayersUpButton);
+    CONTROL_Destroy(&gpMaxPlayersDownButton);
+    CONTROL_Destroy(&gpLevelDiffUpButton);
+    CONTROL_Destroy(&gpLevelDiffDownButton);
+    CONTROL_Destroy(&gpLevelDiffGreyArrows);
+    CONTROL_Destroy(&gpMaxPlayersBoxImage);
+    CONTROL_Destroy(&gpControl_00798C10);
     sub_004FA450_SetActive(gapChatDlgControls[CHATINIT_QUITBUTTON]);
     sub_0043D990();
 }
@@ -5290,7 +5290,7 @@ int __stdcall CHATDLG_JoinByName(int nArg)
     char szName[0x100];
     D2LaunchGameRecStrc tRecord;
 
-    if (!sub_004F9710_TestFlag(gpJoinButton))
+    if (!CONTROL_IsEnabled(gpJoinButton))
         return 0;
 
     const Unicode* pName = sub_004FDD90_GetEditText(gpJoinName);
@@ -5464,29 +5464,29 @@ void __cdecl CHATDLG_DestroyProfileControls()
     {
         if (gnSubmitMode == 1)
         {
-            sub_004F95C0_ControlDestroy(&gpProfileViewBckg);
-            sub_004F95C0_ControlDestroy(&gpControl_00798C68);
-            sub_004F95C0_ControlDestroy(&gpControl_00798C6C);
-            sub_004F95C0_ControlDestroy(&gpControl_00798C70);
-            sub_004F95C0_ControlDestroy(&gpControl_00798C74);
+            CONTROL_Destroy(&gpProfileViewBckg);
+            CONTROL_Destroy(&gpControl_00798C68);
+            CONTROL_Destroy(&gpControl_00798C6C);
+            CONTROL_Destroy(&gpControl_00798C70);
+            CONTROL_Destroy(&gpControl_00798C74);
         }
         else
         {
-            sub_004F95C0_ControlDestroy(&gpProfileEditBckg);
-            sub_004F95C0_ControlDestroy(&gpControl_00798C7C);
-            sub_004F95C0_ControlDestroy(&gpSubmitEditA);
-            sub_004F95C0_ControlDestroy(&gpSubmitEditB);
-            sub_004F95C0_ControlDestroy(&gpSubmitEditC);
-            sub_004F95C0_ControlDestroy(&gpRefreshButton);
+            CONTROL_Destroy(&gpProfileEditBckg);
+            CONTROL_Destroy(&gpControl_00798C7C);
+            CONTROL_Destroy(&gpSubmitEditA);
+            CONTROL_Destroy(&gpSubmitEditB);
+            CONTROL_Destroy(&gpSubmitEditC);
+            CONTROL_Destroy(&gpRefreshButton);
         }
         gnSubmitMode = 0;
-        sub_004F95C0_ControlDestroy(&gpControl_00798C90);
-        sub_004F95C0_ControlDestroy(&gpControl_00798C94);
-        sub_004F95C0_ControlDestroy(&gpControl_00798C98);
-        sub_004F95C0_ControlDestroy(&gpControl_00798C9C);
-        sub_004F95C0_ControlDestroy(&gpSubmitButton);
-        sub_004F95C0_ControlDestroy(&gpSelectButton);
-        sub_004F95C0_ControlDestroy(&gpControl_00798CA8);
+        CONTROL_Destroy(&gpControl_00798C90);
+        CONTROL_Destroy(&gpControl_00798C94);
+        CONTROL_Destroy(&gpControl_00798C98);
+        CONTROL_Destroy(&gpControl_00798C9C);
+        CONTROL_Destroy(&gpSubmitButton);
+        CONTROL_Destroy(&gpSelectButton);
+        CONTROL_Destroy(&gpControl_00798CA8);
     }
     sub_004FA450_SetActive(gapChatDlgControls[CHATINIT_QUITBUTTON]);
     sub_0043D990();
@@ -5806,10 +5806,10 @@ int __cdecl sub_00444020_CreateControls()
 // 0x00444E20
 int __cdecl CHATDLG_DestroyGameListControls()
 {
-    sub_004F95C0_ControlDestroy(&gpHelpBckgImage);
-    sub_004F95C0_ControlDestroy(&gpControl_00798CB0);
-    sub_004F95C0_ControlDestroy(&gpControl_00798CB4);
-    sub_004F95C0_ControlDestroy(&gpControl_00798CB8);
+    CONTROL_Destroy(&gpHelpBckgImage);
+    CONTROL_Destroy(&gpControl_00798CB0);
+    CONTROL_Destroy(&gpControl_00798CB4);
+    CONTROL_Destroy(&gpControl_00798CB8);
     gfGameListControlsCreated = 0;
     sub_004FA450_SetActive(gapChatDlgControls[CHATINIT_QUITBUTTON]);
     return 1;
@@ -5853,7 +5853,7 @@ void __cdecl CHATDLG_FillGameList()
             strcpy(gtGameList_0077BDC9[i].szName, p);
 // build: symbol ?gpGameList@* 0x00798BC0
             if (gpGameList)
-                sub_004FCF80_SetTextA(gpGameList, p);
+                TEXTBOX_AddAnsiText(gpGameList, p);
             p = sub_00444E70_NextString(p);
             p = sub_00444E70_NextString(p);
             if (CHATDLG_IsCharOverLimit((const unsigned char*)p))
@@ -5893,10 +5893,10 @@ void __cdecl CHATDLG_UpdateLevelControls()
 {
     if (sub_00500960_IsPressed(gpLevelDiffCheck))
     {
-        sub_004F9740_SetControlState(gpLevelDiffBoxImage, 0);
-        sub_004F9740_SetControlState(gpLevelDiffGreyArrows, 0);
-        sub_004F9740_SetControlState(gpLevelDiffUpButton, 1);
-        sub_004F9740_SetControlState(gpLevelDiffDownButton, 1);
+        CONTROL_SetVisible(gpLevelDiffBoxImage, 0);
+        CONTROL_SetVisible(gpLevelDiffGreyArrows, 0);
+        CONTROL_SetVisible(gpLevelDiffUpButton, 1);
+        CONTROL_SetVisible(gpLevelDiffDownButton, 1);
 // build: symbol ?CONTROL_SetEnabled@* 0x004F96F0
         CONTROL_SetEnabled(gpLevelDiffEdit, 1);
         CONTROL_SetEnabled(gpLevelDiffUpButton, 1);
@@ -5906,10 +5906,10 @@ void __cdecl CHATDLG_UpdateLevelControls()
     }
     else
     {
-        sub_004F9740_SetControlState(gpLevelDiffBoxImage, 1);
-        sub_004F9740_SetControlState(gpLevelDiffGreyArrows, 1);
-        sub_004F9740_SetControlState(gpLevelDiffUpButton, 0);
-        sub_004F9740_SetControlState(gpLevelDiffDownButton, 0);
+        CONTROL_SetVisible(gpLevelDiffBoxImage, 1);
+        CONTROL_SetVisible(gpLevelDiffGreyArrows, 1);
+        CONTROL_SetVisible(gpLevelDiffUpButton, 0);
+        CONTROL_SetVisible(gpLevelDiffDownButton, 0);
         CONTROL_SetEnabled(gpLevelDiffEdit, 0);
         CONTROL_SetEnabled(gpLevelDiffUpButton, 0);
         CONTROL_SetEnabled(gpLevelDiffDownButton, 0);
@@ -5972,7 +5972,7 @@ void __cdecl COMCALLBACK_BuildCreateGamePanel()
     gpPanelText = CONTROL_Create(&gtPanelTextInit);
     TEXTBOX_AddText(gpPanelText, D2LANG_GetStringFromTblIndex(0x2B0F));
 // build: symbol ?gszSpace@* 0x006FFC44
-    sub_004FCFF0_SetTextA(gpPanelText, gszSpace, 0);
+    TEXTBOX_AddUtf8TextColored(gpPanelText, gszSpace, 0);
 
     Unicode wszText[0xC8];
     Unicode wszLevel[0x64];
@@ -6008,10 +6008,10 @@ int __stdcall CHATDLG_OnLevelRestrictToggle(int nArg)
 {
     if (sub_00500960_IsPressed(gpLevelDiffCheck))
     {
-        sub_004F9740_SetControlState(gpLevelDiffBoxImage, 0);
-        sub_004F9740_SetControlState(gpLevelDiffGreyArrows, 0);
-        sub_004F9740_SetControlState(gpLevelDiffUpButton, 1);
-        sub_004F9740_SetControlState(gpLevelDiffDownButton, 1);
+        CONTROL_SetVisible(gpLevelDiffBoxImage, 0);
+        CONTROL_SetVisible(gpLevelDiffGreyArrows, 0);
+        CONTROL_SetVisible(gpLevelDiffUpButton, 1);
+        CONTROL_SetVisible(gpLevelDiffDownButton, 1);
 // build: symbol ?CONTROL_SetEnabled@* 0x004F96F0
         CONTROL_SetEnabled(gpLevelDiffEdit, 1);
         CONTROL_SetEnabled(gpLevelDiffUpButton, 1);
@@ -6021,10 +6021,10 @@ int __stdcall CHATDLG_OnLevelRestrictToggle(int nArg)
     }
     else
     {
-        sub_004F9740_SetControlState(gpLevelDiffBoxImage, 1);
-        sub_004F9740_SetControlState(gpLevelDiffGreyArrows, 1);
-        sub_004F9740_SetControlState(gpLevelDiffUpButton, 0);
-        sub_004F9740_SetControlState(gpLevelDiffDownButton, 0);
+        CONTROL_SetVisible(gpLevelDiffBoxImage, 1);
+        CONTROL_SetVisible(gpLevelDiffGreyArrows, 1);
+        CONTROL_SetVisible(gpLevelDiffUpButton, 0);
+        CONTROL_SetVisible(gpLevelDiffDownButton, 0);
         CONTROL_SetEnabled(gpLevelDiffEdit, 0);
         CONTROL_SetEnabled(gpLevelDiffUpButton, 0);
         CONTROL_SetEnabled(gpLevelDiffDownButton, 0);
@@ -6078,7 +6078,7 @@ void __fastcall CHATDLG_ShowProfileDialog(const char* szText, int nA, int nB)
     gnSubmitMode = 2;
     gpProfileEditBckg = CONTROL_Create(&gtProfileEditBckgInit);
     gpControl_00798C7C = CONTROL_Create(&gtControlInit_0070E6B0);
-    sub_004FCF80_SetTextA(gpControl_00798C7C, szName);
+    TEXTBOX_AddAnsiText(gpControl_00798C7C, szName);
     gpSubmitEditA = CONTROL_Create(&gtSubmitEditAInit);
     sub_004FFE10_SetTextA(gpSubmitEditA, szA);
     sub_004FDD50_SetMaxLength(gpSubmitEditA, 8);
@@ -6132,17 +6132,17 @@ void __fastcall CHATDLG_ShowUserInfoDialog(const char* szUser, const char* szTex
     gnSubmitMode = 1;
     gpProfileViewBckg = CONTROL_Create(&gtProfileViewBckgInit);
     gpControl_00798C68 = CONTROL_Create(&gtControlInit_0070E7A0);
-    sub_004FCF80_SetTextA(gpControl_00798C68, szName);
+    TEXTBOX_AddAnsiText(gpControl_00798C68, szName);
     gpControl_00798C6C = CONTROL_Create(&gtControlInit_0070E7D0);
-    sub_004FCF80_SetTextA(gpControl_00798C6C, szA);
+    TEXTBOX_AddAnsiText(gpControl_00798C6C, szA);
     gpControl_00798C70 = CONTROL_Create(&gtControlInit_0070E800);
-    sub_004FCF80_SetTextA(gpControl_00798C70, szB);
+    TEXTBOX_AddAnsiText(gpControl_00798C70, szB);
     gpControl_00798C74 = CONTROL_Create(&gtControlInit_0070E830);
     char szDelim[] = "\r\n";
     char* szLine = strtok(szC, szDelim);
     while (szLine)
     {
-        sub_004FCF80_SetTextA(gpControl_00798C74, szLine);
+        TEXTBOX_AddAnsiText(gpControl_00798C74, szLine);
         szLine = strtok(0, szDelim);
     }
     gpSubmitButton = CONTROL_Create(&gtSubmitButtonInit);

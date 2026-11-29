@@ -96,7 +96,7 @@ int __fastcall TEXTBOX_SetCurrentLine(D2WinTextBoxStrc* pTextBox, int nLine); //
 int __fastcall TEXTBOX_GetVisibleLineCount(D2WinTextBoxStrc* pTextBox); // 0x004FBAB0
 int __fastcall EDITBOX_SelectAll(D2WinEditBoxStrc* pEditBox); // 0x004FDD00
 int __fastcall WINMAIN_SendMcpJoinGame(const char* szName, const char* szRealm, unsigned short wRequestId); // 0x0044A4E0
-int __fastcall sub_004F9710_TestFlag(D2WinControlStrc* pControl); // 0x004F9710
+int __fastcall CONTROL_IsEnabled(D2WinControlStrc* pControl); // 0x004F9710
 int __fastcall sub_004FB950_GetFirstVisible(D2WinControlStrc* pControl); // 0x004FB950
 int __fastcall sub_004FB990_GetSelection(D2WinControlStrc* pControl); // 0x004FB990
 int __fastcall sub_00500960_IsPressed(D2WinControlStrc* pButton); // 0x00500960
@@ -112,7 +112,7 @@ int __stdcall sub_0043DAF0_OnConnect(int nArg); // 0x0043DAF0
 int __stdcall CHATDLG_OnChatEditEnter(int nArg); // 0x0043DB90
 int __stdcall sub_0043E6C0_OnError(int nArg); // 0x0043E6C0
 int __stdcall sub_0043F9B0_EditKey(D2WinControlStrc* pControl, int nPos, const char* pKey); // 0x0043F9B0
-int __stdcall sub_004F95C0_ControlDestroy(D2WinControlStrc** ppControl); // 0x004F95C0
+int __stdcall CONTROL_Destroy(D2WinControlStrc** ppControl); // 0x004F95C0
 unsigned int __stdcall SStrLen(const char* szString); // 0x00413750
 int __stdcall FOG_Decode14BitsFromString(const unsigned char* pBuffer); // 0x006BBF20
 void __cdecl MAINMENUS_DestroyControls(); // 0x0042F3F0
@@ -130,15 +130,15 @@ void __fastcall TEXTBOX_AddUtf8TextColored(D2WinControlStrc* pTextBox, const cha
 int __fastcall MAINMENUS_JoinGame(const char* szGameName, unsigned short wFlags, char nMode, const char* szPassword); // 0x00434A00
 void __fastcall sub_0044B210_SetHandlers(void (__fastcall* pfnA)(int, int), void (__cdecl* pfnB)()); // 0x0044B210
 void __fastcall CONTROL_SetEnabled(D2WinControlStrc* pControl, int nFlags); // 0x004F96F0
-void __fastcall sub_004F9740_ControlSetState(D2WinControlStrc* pControl, int nFlags); // 0x004F9740
-void __fastcall sub_004F9740_SetControlState(D2WinControlStrc* pControl, int bSet); // 0x004F9740
+void __fastcall CONTROL_SetVisible(D2WinControlStrc* pControl, int nFlags); // 0x004F9740
+void __fastcall CONTROL_SetVisible(D2WinControlStrc* pControl, int bSet); // 0x004F9740
 void __fastcall sub_004FB6A0_ClearText(D2WinControlStrc* pControl); // 0x004FB6A0
 void __fastcall sub_004FB9D0_Select(D2WinControlStrc* pControl, int nLine); // 0x004FB9D0
 void __fastcall sub_004FBC20(D2WinControlStrc* pList, int nValue); // 0x004FBC20
 void __fastcall sub_004FBC80(D2WinControlStrc* pList, int nColumn, int nWidth); // 0x004FBC80
 void __fastcall sub_004FCD40_SetCell(D2WinControlStrc* pControl, const char* szText, int nRow, int nColumn); // 0x004FCD40
-void __fastcall sub_004FCF80_SetTextA(D2WinControlStrc* pControl, const char* szText); // 0x004FCF80
-void __fastcall sub_004FCFF0_SetTextA(D2WinControlStrc* pControl, const char* szText, int nArg); // 0x004FCFF0
+void __fastcall TEXTBOX_AddAnsiText(D2WinControlStrc* pControl, const char* szText); // 0x004FCF80
+void __fastcall TEXTBOX_AddUtf8TextColored(D2WinControlStrc* pControl, const char* szText, int nArg); // 0x004FCFF0
 void __fastcall sub_004FDD50_SetMaxLength(D2WinControlStrc* pControl, int nLength); // 0x004FDD50
 void __fastcall sub_004FDDD0_LinkTab(D2WinControlStrc* pControl, D2WinControlStrc* pNext); // 0x004FDDD0
 void __fastcall sub_004FFE10_SetTextA(D2WinControlStrc* pControl, const char* szText); // 0x004FFE10
