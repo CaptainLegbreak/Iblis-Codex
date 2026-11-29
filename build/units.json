@@ -28712,6 +28712,10 @@
      "name": "?UpdateView@D2FloorTileViewStrc@@QAEXPAX@Z"
     },
     {
+     "va": "0x004DEA70",
+     "length": 668
+    },
+    {
      "va": "0x004DED10",
      "length": 12,
      "name": "?WALL2_UpdateView@@YIXPAX@Z"
@@ -28720,16 +28724,6 @@
      "va": "0x004DED20",
      "length": 141,
      "name": "?WALL2_UpdateRoomColor@@YAXXZ"
-    }
-   ]
-  },
-  {
-   "file": "Source/D2Client/DRAW/dFloor.cpp",
-   "rank": 1,
-   "functions": [
-    {
-     "va": "0x004DEA70",
-     "length": 668
     }
    ]
   },
