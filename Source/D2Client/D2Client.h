@@ -698,7 +698,7 @@ void __fastcall D2Win_10045(D2WinControlStrc* pControl, const char* szText); // 
 void __fastcall FOG_GetInstallPath(char* szPath, int nBufferSize); // 0x00406BA0
 int __fastcall FOG_FCloseFile(void* pArg); // 0x004068F0
 void __fastcall FOG_AsyncDataFree(AsyncData* ptAsyncData); // 0x0040AB00
-void __fastcall sub_0040B480(D2PoolSystemStrc* pMemPool, void* pMemory, const char* szFile, int nLine, int n0); // 0x0040B480
+int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char* szFile, int nLine, int n0); // 0x0040B480
 void __fastcall CHARSEL_SetFlagBit2(int bSet); // 0x0043C6A0
 void __fastcall UI_BuildItemHoverName(D2UnitStrc* pUnit, int nA, int nB); // 0x004527D0
 void __fastcall UI_TogglePanelHandlers(int bSet); // 0x004545C0

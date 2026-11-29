@@ -39,7 +39,6 @@ extern "C" __declspec(dllimport) int __stdcall IsBadCodePtr(void* pfn); // 0x006
 
 void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
 
-void __fastcall sub_0040B480(D2PoolSystemStrc* pMemPool, void* pMemory, const char* szFile, int nLine, int n0); // 0x0040B480
 
 extern "C" const char gszEmptyAssertText; // 0x006CC837
 

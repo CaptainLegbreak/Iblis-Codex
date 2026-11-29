@@ -149,7 +149,7 @@ extern void __stdcall STATLIST_FreeStatListEx(D2UnitStrc*); // 0x00626D10
 
 extern void __stdcall SKILLS_FreeSkillList(D2UnitStrc*); // 0x00643A60
 
-extern void __fastcall sub_0040B480_FreePool(void*,void*,const char*,int,int);
+int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char* szFile, int nLine, int n0); // 0x0040B480
 
 struct D2ValueRecordStrc
 {
@@ -542,11 +542,11 @@ void __stdcall UNITS_FreeUnit(D2UnitStrc* unit)
         SKILLS_FreeSkillList(unit);
         unsigned typeDelta=(unsigned)unit->dwUnitType-1u;
         if (!typeDelta) {
-            sub_0040B480_FreePool((unit == 0 ? 0 : unit->pMemoryPool),unit->pMonsterData,".\\UNITS\\Units.cpp",0x69a,(int)typeDelta);
+            FOG_FreePool((unit == 0 ? 0 : unit->pMemoryPool),unit->pMonsterData,".\\UNITS\\Units.cpp",0x69a,(int)typeDelta);
         }
         unit->dwUnitType=6;
         unit->dwUnitId=-1;
-        sub_0040B480_FreePool((unit == 0 ? 0 : unit->pMemoryPool),unit,".\\UNITS\\Units.cpp",0x6a4,0);
+        FOG_FreePool((unit == 0 ? 0 : unit->pMemoryPool),unit,".\\UNITS\\Units.cpp",0x6a4,0);
     }
 }
 

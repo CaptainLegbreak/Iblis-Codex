@@ -140,7 +140,6 @@ extern "C" char* __cdecl strcpy(char* szDest, const char* szSource);
 
 extern "C" char* __cdecl strcat(char* szDest, const char* szSource);
 
-void __fastcall sub_0040B480(D2PoolSystemStrc* pMemPool, void* pMemory, const char* szFile, int nLine, int n0); // 0x0040B480
 
 void __stdcall DATATBLS_WriteBinFile(char* szFileName, void* pWriteBuffer, unsigned int nBufferSize, int nRecordCount); // 0x006121F0
 
@@ -955,7 +954,7 @@ void* __stdcall DATATBLS_CompileTxt(void* hArchive, const char* szName, D2BinFie
         strcpy(szPath, szName);
         strcat(szPath, ".bin");
         DATATBLS_WriteBinFile(szPath, pTxt, nRecordSize * nRecordCount, nRecordCount);
-        sub_0040B480(0, pTxt, ".\\DATATBLS\\DataTbls.cpp", 2262, 0);
+        FOG_FreePool(0, pTxt, ".\\DATATBLS\\DataTbls.cpp", 2262, 0);
     }
 
     if (DATATBLS_LoadFromBin)

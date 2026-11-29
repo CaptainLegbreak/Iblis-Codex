@@ -102,7 +102,7 @@ void __stdcall DRLGLOGIC_SetCoordListForTiles(D2DrlgRoomStrc* pDrlgRoom); // 0x0
 void __stdcall DRLGLOGIC_AssignCoordListsForGrids(D2DrlgRoomStrc* pDrlgRoom, D2DrlgLogicalRoomInfoStrc* pDrlgCoordList); // 0x0066CA50
 
 
-void __fastcall sub_0040B480(D2PoolSystemStrc* pMemPool, void* pMemory, const char* szFile, int nLine, int n0); // 0x0040B480
+int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char* szFile, int nLine, int n0); // 0x0040B480
 
 
 D2RoomCoordListStrc* __fastcall DRLGLOGIC_GetRoomCoordListAtSubtile(D2DrlgRoomStrc* pDrlgRoom, int nX, int nY);
@@ -282,11 +282,11 @@ void __fastcall DRLGLOGIC_FreeDrlgCoordList(D2DrlgRoomStrc* pDrlgRoom)
         while (pRoomCoordList)
         {
             D2RoomCoordListStrc* pNext = pRoomCoordList->pNext;
-            sub_0040B480(pMemPool, pRoomCoordList, ".\\DRLG\\DrlgLogic.cpp", 257, 0);
+            FOG_FreePool(pMemPool, pRoomCoordList, ".\\DRLG\\DrlgLogic.cpp", 257, 0);
             pRoomCoordList = pNext;
         }
 
-        sub_0040B480(pMemPool, pLogicalRoomInfo, ".\\DRLG\\DrlgLogic.cpp", 262, 0);
+        FOG_FreePool(pMemPool, pLogicalRoomInfo, ".\\DRLG\\DrlgLogic.cpp", 262, 0);
         pDrlgRoom->pLogicalRoomInfo = 0;
     }
 }

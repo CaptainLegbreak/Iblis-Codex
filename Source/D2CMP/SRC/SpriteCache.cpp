@@ -1592,7 +1592,7 @@ void __fastcall D2CMPSpriteCacheFreeAll(D2SpriteCacheStrc* pCache)
 
     if (pCache->pNodes)
     {
-        sub_0040B480(pCache->pMemPool, pCache->pNodes, ".\\SRC\\SpriteCache.cpp", 0x921, 0);
+        FOG_FreePool(pCache->pMemPool, pCache->pNodes, ".\\SRC\\SpriteCache.cpp", 0x921, 0);
         pCache->pNodes = 0;
     }
 

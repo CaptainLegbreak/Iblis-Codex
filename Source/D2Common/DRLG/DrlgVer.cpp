@@ -15,7 +15,7 @@ extern "C" const char gszEmptyAssertText; // 0x006CC837
 
 void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
 
-void __fastcall sub_0040B480(D2PoolSystemStrc* pMemPool, void* pMemory, const char* szFile, int nLine, int n0); // 0x0040B480
+int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char* szFile, int nLine, int n0); // 0x0040B480
 
 
 
@@ -255,18 +255,18 @@ void __fastcall DRLGVER_FreeVertices(D2PoolSystemStrc* pMemPool, D2DrlgVertexStr
         {
             D2DrlgVertexStrc* pFree = pVertex;
             pVertex = pVertex->pNext;
-            sub_0040B480(pMemPool, pFree, ".\\DRLG\\DrlgVer.cpp", 276, 0);
+            FOG_FreePool(pMemPool, pFree, ".\\DRLG\\DrlgVer.cpp", 276, 0);
 
             if (pVertex == *ppVertex)
             {
-                sub_0040B480(pMemPool, pVertex, ".\\DRLG\\DrlgVer.cpp", 279, 0);
+                FOG_FreePool(pMemPool, pVertex, ".\\DRLG\\DrlgVer.cpp", 279, 0);
                 break;
             }
         }
 
         if (!pVertex)
         {
-            sub_0040B480(pMemPool, *ppVertex, ".\\DRLG\\DrlgVer.cpp", 287, 0);
+            FOG_FreePool(pMemPool, *ppVertex, ".\\DRLG\\DrlgVer.cpp", 287, 0);
         }
 
         *ppVertex = 0;

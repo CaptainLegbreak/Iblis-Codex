@@ -591,7 +591,7 @@ void __fastcall DATATBLS_LoadMissilesTxt(void* hArchive)
     DATATBLS_GetBinFileHandle(hArchive, gszMissCodeName, &sgtDataTables.pMissCode, &sgtDataTables.nMissCodeSize, &sgtDataTables.nMissCodeSizeEx);
 }
 
-void __fastcall sub_0040B480(void* pMemPool, void* pMemory, const char* szFile, int nLine, int n0);             // 0x0040B480
+int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char* szFile, int nLine, int n0); // 0x0040B480
 void __stdcall DATATBLS_UnloadBin(void* pBinFile);                                                               // 0x006125C0
 #include "FogApi2.h"
 // 0x00663210
@@ -599,7 +599,7 @@ void __fastcall DATATBLS_UnloadMissilesTxt()
 {
     if (sgtDataTables.pMissCode)
     {
-        sub_0040B480(0, sgtDataTables.pMissCode, ".\\DATATBLS\\MissileTbls.cpp", 414, 0);
+        FOG_FreePool(0, sgtDataTables.pMissCode, ".\\DATATBLS\\MissileTbls.cpp", 414, 0);
         sgtDataTables.pMissCode = 0;
     }
     sgtDataTables.nMissCodeSize = 0;

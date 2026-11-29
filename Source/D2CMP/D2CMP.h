@@ -31,7 +31,6 @@ int __fastcall FOG_AsyncDataTestLoaded(AsyncData* ptAsyncData); // 0x0040A7F0
 unsigned int __stdcall SStrHash(const char* szString, unsigned int nFlags, unsigned int nSeed); // 0x00413CE0
 void __fastcall ARCHIVE_CloseFile(void* hArchive, void* hFile); // 0x00516E84
 void __fastcall ARCHIVE_ReadFileToBuffer(void* hArchive, void* hFile, void* pBuffer, unsigned int dwBytesToRead); // 0x00516F85
-void __fastcall sub_0040B480(D2PoolSystemStrc* pMemPool, void* pMemory, const char* szFile, int nLine, int n0); // 0x0040B480
 void __fastcall LRUCacheInit(D2CmpPoolStrc* pPool, D2PoolSystemStrc* pMemPool, int nArg, void (__fastcall* pfnFree)(void*), int nBlocks); // 0x00609020
 void __fastcall LRUCacheRelease(D2CmpPoolStrc* pPool, void* pMemory); // 0x006092D0
 void __fastcall LRUCacheDestroy(D2CmpPoolStrc* pPool); // 0x006093E0

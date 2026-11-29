@@ -182,7 +182,6 @@ struct D2SkillCalcStrc
 
 void* __fastcall sub_0040B430(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
 
-void __fastcall sub_0040B480(D2PoolSystemStrc* pMemPool, void* pMemory, const char* szFile, int nLine, int n0); // 0x0040B480
 
 D2PoolSystemStrc* __fastcall GFXUTIL_GetNextRosterInfo(D2UnitStrc* pUnit); // 0x004DC0B0
 
@@ -851,11 +850,11 @@ void __stdcall SKILLS_FreeSkillList(D2UnitStrc* pUnit)
             while (pSkill)
             {
                 D2SkillStrc* pNextSkill = pSkill->pNextSkill;
-                sub_0040B480(GFXUTIL_GetNextRosterInfo(pUnit), pSkill, ".\\SKILLS\\Skills.cpp", 1285, 0);
+                FOG_FreePool(GFXUTIL_GetNextRosterInfo(pUnit), pSkill, ".\\SKILLS\\Skills.cpp", 1285, 0);
                 pSkill = pNextSkill;
             }
 
-            sub_0040B480(pUnit->pMemoryPool, pSkillList, ".\\SKILLS\\Skills.cpp", 1288, 0);
+            FOG_FreePool(pUnit->pMemoryPool, pSkillList, ".\\SKILLS\\Skills.cpp", 1288, 0);
             pUnit->pSkills = 0;
         }
     }
