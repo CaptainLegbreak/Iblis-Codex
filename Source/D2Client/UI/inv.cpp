@@ -5310,19 +5310,6 @@ int __cdecl INV_IsSellMode()
     return gnInvPanelMode == 4;
 }
 
-// build: symbol @EXCEPTIONS_FindModuleByAddress@* 0x0040BCB0
-extern "C" RangeNode* __fastcall EXCEPTIONS_FindModuleByAddress(unsigned int address, RangeNode* node)
-{
-    while (node)
-    {
-        unsigned int start = node->start;
-        if (address >= start && address < start + node->size)
-            return node;
-        node = node->next;
-    }
-    return 0;
-}
-
 extern "C" void __fastcall sub_00468040_SetMode(unsigned int value, unsigned int alternate)
 {
     unsigned int result = alternate != 0;
@@ -5342,16 +5329,6 @@ extern "C" unsigned int __fastcall sub_00479080_FindListValue(unsigned int key)
         node = node->next;
     }
     return 0;
-}
-
-// build: symbol _CHAT_ResetChatHistory 0x0047BD30
-extern "C" void __cdecl CHAT_ResetChatHistory()
-{
-    gValue_00712F44 = 0x7;
-    gValue_00712F48 = 0x7;
-    gValue_007BB5D8 = 0;
-    gValue_007BB5E4 = 0;
-    gValue_007BB5E8 = 0;
 }
 
 // 0x00489880

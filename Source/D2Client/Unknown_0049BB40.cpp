@@ -497,57 +497,6 @@ void __fastcall TEXT_OpenWaypointPanel(D2GSPacketSrv63* pPacket)
     }
 }
 
-// build: symbol ?TEXT_OnWaypointMouseUp@* 0x0049D010
-void __stdcall TEXT_OnWaypointMouseUp(SMSGHANDLER_PARAMS* pMsg)
-{
-    int nX = (unsigned short)pMsg->lParam;
-    int nY = (unsigned short)((unsigned int)pMsg->lParam >> 16);
-    if (sub_0047F210_IsMouseInSlots())
-        return;
-
-    if (nX <= gnScreenWidth && nY <= gnScreenHeight - 0x31)
-    {
-        nX -= gnPanelOffsetX;
-        nY += gnPanelOffsetY;
-        if (gbWaypointClosePressed)
-        {
-            if (nX >= 0x111 && nX <= 0x111 + 0x23 && nY >= 0x183 && nY <= 0x183 + 0x21)
-            {
-                UI_SetUIVar(0x14, 1, 0);
-                TEXT_SendWaypointClose();
-            }
-        }
-        else if (gnWaypointSelected != -1 && gnWaypointSelected == sub_0049C510_GetWaypointRowAtPoint(nX, nY))
-        {
-            pMsg->bReturn = 1;
-            pMsg->lResult = 0;
-            SMsgBreakHandlerChain(pMsg);
-            MSG_SendTwoDwords(0x49, gnWaypointId, gaWaypointEntries[gnWaypointSelected].nLevelId);
-            gbSent = 1;
-            TEXT_SendWaypointClose();
-            gbWaypointClosePressed = false;
-            gnWaypointSelected = -1;
-            UI_SetUIVar(0x14, 1, 0);
-            sub_004B9A00(0x8B7, 0, 0, 0, 0);
-            pMsg->bReturn = 1;
-            pMsg->lResult = 0;
-            SMsgBreakHandlerChain(pMsg);
-            return;
-        }
-
-        gbWaypointClosePressed = false;
-        gnWaypointSelected = -1;
-        pMsg->bReturn = 1;
-        pMsg->lResult = 0;
-        SMsgBreakHandlerChain(pMsg);
-    }
-    else
-    {
-        gbWaypointClosePressed = false;
-        gnWaypointSelected = -1;
-    }
-}
-
 // 0x0049D160
 void __stdcall TEXT_WaypointMouseDown(SMSGHANDLER_PARAMS* pMsg)
 {

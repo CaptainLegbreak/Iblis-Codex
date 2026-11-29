@@ -1451,30 +1451,6 @@ void __cdecl PANEL_DrawBorderFrameRight()
     TEXTURE_CelDraw(&tContext, 400, 553, -1, 5, 0);
 }
 
-// build: symbol @SCMD_WriteVariableValue@* 0x0053B0E0
-extern "C" void __fastcall SCMD_WriteVariableValue(BitStreamContext* stream, unsigned int value)
-{
-    if (value < 256u)
-    {
-        BITMANIP_Write(stream, 0, 1);
-        BITMANIP_Write(stream, value, 8);
-    }
-    else
-    {
-        BITMANIP_Write(stream, 1, 1);
-        if (value < 65536u)
-        {
-            BITMANIP_Write(stream, 0, 1);
-            BITMANIP_Write(stream, value, 16);
-        }
-        else
-        {
-            BITMANIP_Write(stream, 1, 1);
-            BITMANIP_Write(stream, value, 32);
-        }
-    }
-}
-
 // 0x004987E0
 static int __stdcall PANEL_GetBeltBoxAt(int nY, int nX)
 {
