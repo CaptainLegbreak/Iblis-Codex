@@ -85,16 +85,7 @@ int __stdcall SLogSetIndent(void* hLog, int nDelta); // 0x00420120
     dwCrc = ~dwCrc
 #include "SValidate.h"
 
-struct D2BigLoginRecordStrc
-{
-    char szName[0x20];
-    char szPassword[0x20];
-    unsigned char abPrivate[0x20];
-    unsigned char abPublic[0x20];
-    unsigned char abKey[0x28];
-    unsigned char abProof[0x14];
-};
-
+#include "D2BigLogin.h"
 struct D2BnDnsArgsStrc
 {
     char* szResult;

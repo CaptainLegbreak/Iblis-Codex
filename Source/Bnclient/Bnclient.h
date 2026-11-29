@@ -31,16 +31,6 @@ void __fastcall SHA_Final(unsigned char* pDigest, D2SrpSha1ContextStrc* pContext
 // build: symbol ?FOG_DisplayHalt@* 0x00408A60
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
-struct D2BigLoginRecordStrc
-{
-    char szName[0x20];
-    char szPassword[0x20];
-    unsigned char abPrivate[0x20];
-    unsigned char abPublic[0x20];
-    unsigned char abKey[0x28];
-    unsigned char abProof[0x14];
-};
-
 struct D2LangCharMapEntryStrc
 {
     unsigned short wValue;
