@@ -1,0 +1,44 @@
+module	va	old_name	new_name	refs	result
+D2Gdi	0x007C913C	gnHeight_007C913C	gnRenderHeight	5	renamed
+D2Gdi	0x007C914C	gpTileDrawFunctions_007C914C	gpTileDrawFunctions	4	left: changes the unit's bytes
+D2Gdi	0x007C914C	gpBufferFuncs_007C914C	gpTileDrawFunctions	3	left: changes the unit's bytes
+D2Gdi	0x007C913C	gnBufferHeight_007C913C	gnRenderHeight	2	renamed
+D2Gdi	0x006C82D0	sub_006C82D0_Apply	GDICORE_SetResolution	2	left: changes the unit's bytes
+D2Gdi	0x007C914C	gpArg2_007C914C	gpTileDrawFunctions	1	left: changes the unit's bytes
+D2Gdi	0x007C9140	gnValue_007C9140	ghRenderWindow	1	left: changes the unit's bytes
+D2Gdi	0x006C8930	sub_006C8930_Init	GDICORE_CreateGraphicFont	1	left: changes the unit's bytes
+D2Gdi	0x007C914C	gpCallbacks_007C914C	gpTileDrawFunctions	1	left: changes the unit's bytes
+D2Gdi	0x007C913C	gnValue_007C913C	gnRenderHeight	1	renamed
+D2Gdi	0x007C914C	gpDrawTable_007C914C	gpTileDrawFunctions	1	renamed
+D2Gdi	0x007C9140	gbSurfaceActive_007C9140	ghRenderWindow	1	renamed
+D2BNClient	0x00882020	gpMessQueueHead_00882020	gpMessageHead	2	left: changes the unit's bytes
+D2BNClient	0x00881C50	gdwGlobal_00881C50	gnPercent	1	left: changes the unit's bytes
+D2BNClient	0x005202F0	sub_005202F0_PostText	BNMESSQUEUE_QueueText	1	left: changes the unit's bytes
+D2BNClient	0x00520210	sub_00520210_PostData	BNMESSQUEUE_QueueMessage	1	left: changes the unit's bytes
+D2BNClient	0x00519DB0	sub_00519DB0_HandOnDownload	CACHE_WriteCachedFile	1	renamed
+D2BNClient	0x00882750	gdwGlobal_00882750	gpClhFileData	1	left: changes the unit's bytes
+D2CMP	0x0060CDB0	sub_0060CDB0_AllocTileHash	FindTileCreateTable	2	left: changes the unit's bytes
+D2CMP	0x00608540	sub_00608540	CelDrawRle	1	renamed
+Fog	0x0098A6F0	gtSymbolLockB_0098A6F0	gtSymbolLock	1	left: changes the unit's bytes
+Fog	0x0098A684	gpfnSymGetModuleInfo64B_0098A684	gpfnSymGetModuleInfo64	1	left: changes the unit's bytes
+Fog	0x00992B1C	gdwMainThreadId_00992B1C	gdwMainThreadId	1	renamed
+D2Glide	0x0087F0CC	gpGlideSpriteBufferB_0087F0CC	gpGlideSpriteBufferB	3	left: changes the unit's bytes
+D2Glide	0x007C90C8	gnFloorCacheSize_007C90C8	gnFloorCacheSize	2	left: changes the unit's bytes
+D2Glide	0x007C9140	ghDDrawWindow_007C9140	ghRenderWindow	2	renamed
+D2Glide	0x007C9140	gbSurfaceActive_007C9140	ghRenderWindow	2	left: changes the unit's bytes
+D2Glide	0x0087EB24	gpfnGrTexMinAddress_0087EB24	gpfnGrTexMinAddress	1	left: changes the unit's bytes
+D2Glide	0x0087EB44	gpfnGrTexMaxAddress_0087EB44	gpfnGrTexMaxAddress	1	left: changes the unit's bytes
+D2Hell	0x0072FA14	gtMessages	gFaultHandlerList	2	left: changes the unit's bytes
+D2Hell	0x00881834	sgpfnAssertHandler	gpfnRecordHandler	1	left: changes the unit's bytes
+D2Hell	0x0072FA14	gFaultHandlerList_0072FA14	gFaultHandlerList	1	left: changes the unit's bytes
+D2Hell	0x0072FA14	gtFaultHandlerRecords_0072FA14	gFaultHandlerList	1	left: changes the unit's bytes
+D2DDraw	0x007C9140	ghDDrawWindow_007C9140	ghRenderWindow	4	left: changes the unit's bytes
+D2DDraw	0x007C9140	gbSurfaceActive_007C9140	ghRenderWindow	3	left: changes the unit's bytes
+D2DDraw	0x007C9150	gpShadowTable_007C9150	gpGfxPaletteView	1	left: changes the unit's bytes
+D2DDraw	0x008816B0	gpRemapSource_008816B0	gpDDrawSmackBuffer	1	left: changes the unit's bytes
+D2Sound	0x005165F0	sub_005165F0_ToDecibels	D2SOUNDSMP_ScaleToDecibels	5	left: changes the unit's bytes
+D2Sound	0x00881800	gpSoundWaveList_00881800	gpWaveList	2	left: changes the unit's bytes
+D2Sound	0x00419F30	sub_00419F30	SFileDdaDestroy	1	left: changes the unit's bytes
+D2MCPClient	0x00799300	gpfnChunkCallback	gSlotFirst	3	left: changes the unit's bytes
+D2MCPClient	0x00799304	gpfnChunkComplete	gSlotSecond	1	left: changes the unit's bytes
+D2MCPClient	0x00799108	gdwGlobal_00799108	gabMcpReply	1	left: changes the unit's bytes
