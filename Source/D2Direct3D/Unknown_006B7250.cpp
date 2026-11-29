@@ -113,7 +113,7 @@ struct D2FixedPointStrc { int x,y,unknown08; };
 
 struct D2FixedShapeStrc { D2FixedPointStrc points[6]; };
 
-extern int gaFixedShapes[10][6][3]; // 0x0074C100
+extern int gaGeometry[10][6][3]; // 0x0074C100
 
 struct D2ResourceInterface {
     virtual long __stdcall QueryInterface(const void* id, void** output) = 0;
@@ -468,7 +468,7 @@ void __cdecl sub_006B80A0_InitializeDrawingGeometry()
  }
  for(int index=0;index<10;++index) {
   for(int point=0;point<6;++point) {
-   int* pPoint=gaFixedShapes[index][point];
+   int* pPoint=gaGeometry[index][point];
    pPoint[0]<<=16;
    pPoint[1]<<=16;
   }
