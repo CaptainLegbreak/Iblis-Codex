@@ -42,7 +42,7 @@ struct RSA
 }
 
 extern "C" unsigned int __cdecl _rotl(unsigned int nValue, int nShift);
-extern "C" const unsigned char gaSha1Padding[]; // 0x00708890
+extern "C" unsigned char gaSha1Padding[]; // 0x00708890
 
 // 0x00425720
 unsigned int __fastcall Rotl(unsigned int nValue, int nShift)
@@ -292,5 +292,4 @@ void Crypt::RSA::Process(void* pBuffer, unsigned int nSize)
     tOutput.ToBinary(pBuffer, nSize);
 }
 
-extern "C" unsigned char gData_00708890[64] = { 0x80 }; // 0x00708890
-#pragma comment(linker, "/alternatename:_gaSha1Padding_00708890=_gData_00708890")
+extern "C" unsigned char gaSha1Padding[64] = { 0x80 }; // 0x00708890
