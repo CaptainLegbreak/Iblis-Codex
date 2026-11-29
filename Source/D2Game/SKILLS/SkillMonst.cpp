@@ -58,31 +58,20 @@ enum D2C_M54SkillMonstConstants
     PATHTYPE_TOWARD = 2,
 };
 
-D2UnitStrc* __stdcall SUNIT_GetTargetUnit(D2GameStrc* pGame, D2UnitStrc* pUnit); // 0x00553540
-
 
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
 
-extern D2DataTablesStrc* sgptDataTables; // 0x00744304
-
-
 #include "D2GameFuncs.h"
 #include "D2GfxApi.h"
+#include "D2ClientApi.h"
 
-
-D2MissilesTxt* __fastcall VIEW_GetMissilesTxtRecord(int nMissileId); // 0x0046ACE0
 
 int __fastcall CLIENTS_GetUnitX(D2UnitStrc* pUnit); // 0x0045ADF0
 
 int __fastcall CLIENTS_GetUnitY(D2UnitStrc* pUnit); // 0x0045AE20
 
 
-void __stdcall PATH_SetTargetPos(D2DynamicPathStrc* pDynamicPath, unsigned short nX, unsigned short nY); // 0x00648AD0
-
-
 D2UnitStrc* __fastcall SUNIT_GetServerUnit(D2GameStrc* ptGame, int nUnitType, int nUnitGUID); // 0x00552F60
-
-int __fastcall D2GAME_RollElementalDamage(D2UnitStrc* pUnit, D2DamageStrc* pDamage, int nSkillId, int nSkillLevel); // 0x0056E0C0
 
 
 void __stdcall PATH_SetVelocity(D2DynamicPathStrc* pDynamicPath, int nVelocity, const char* szFile, int nLine); // 0x00648690
@@ -101,10 +90,6 @@ inline D2MissilesTxt* SKILLS_GetMissilesTxtRecord(int nMissileId);
 union D2SeedStrc;
 
 struct D2ModeChangeStrc;
-
-unsigned int __fastcall ITEMS_RollLimitedRandomNumber(D2SeedStrc* pSeed, int nMax); // 0x0045C3E0
-
-
 
 typedef void (__fastcall* MissileInitFunc)(D2UnitStrc*, int);
 
@@ -149,30 +134,12 @@ extern const unsigned int gdwBitMasks[]; // 0x006CE268
 
 
 
-D2ActiveRoomStrc* __fastcall COLLISION_GetRoomBySubTileCoordinates(D2ActiveRoomStrc* pRoom, int nX, int nY); // 0x00463740
-
-
-
-int __fastcall SUNIT_TeleportUnit(D2GameStrc* pGame, D2UnitStrc* pUnit, D2ActiveRoomStrc* pRoom, int nX, int nY, int bSkipCollisionSearch, int bSyncOtherPlayersOnly); // 0x00554EA0
 
 
 
 
 
-D2UnitStrc* __fastcall SKILLS_CreateMissileFromOrigin(D2GameStrc* pGame, int nMissileId, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel, int nX, int nY, int nTargetX, int nTargetY, int bSkipCheck); // 0x0056EE90
 
-D2UnitStrc* __fastcall SKILLS_CreateMissileAtOffset(D2GameStrc* pGame, int nMissileId, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel, int nX, int nY, int nTargetX, int nTargetY, int bCheckItemQuantity); // 0x0056ECB0
-
-
-int __fastcall D2GAME_GetSummonIdFromSkill(D2UnitStrc* pUnit, int bFromMonster, int nSkillId, int nSkillLevel, int* pSpawnMode, int* pX, int* pY); // 0x0056E620
-
-
-void __fastcall SUNITDMG_DrainItemDurability(D2GameStrc* pGame, D2UnitStrc* pAttacker, D2UnitStrc* pDefender, int nUnused); // 0x0057D4F0
-
-void __fastcall SUNITDMG_AllocCombat(D2GameStrc* pGame, D2UnitStrc* pAttacker, D2UnitStrc* pDefender, D2DamageStrc* pDamage, unsigned char nSrcDam); // 0x0057DBF0
-
-
-D2UnitStrc* __fastcall D2GAME_SpawnMonster(D2GameStrc* pGame, D2ActiveRoomStrc* pRoom, int nX, int nY, int nMonsterId, int nAnimMode, int nMaxSearchRings, short nFlags); // 0x005B2F20
 
 
 void __fastcall SKILLS_MissileInit_DiabWall(D2UnitStrc* pMissile, int nInitSeed);                           // 0x005CD110
@@ -246,8 +213,6 @@ enum D2C_Z09SkillConstants
 };
 
 
-void __fastcall SUNITDMG_FreeAttackerDefenderCombatList(D2GameStrc* pGame, D2UnitStrc* pAttacker, D2UnitStrc* pDefender); // 0x0057C9F0
-
 
 
 
@@ -278,8 +243,6 @@ int __fastcall SKILLS_AuraCallback_ApplyCurse(D2UnitStrc* pUnit, D2UnkNecSkillSt
 
 
 
-
-int __fastcall SUNIT_TeleportUnit(D2GameStrc*,D2UnitStrc*,D2ActiveRoomStrc*,int,int,int,int); // 0x00554EA0
 
 enum { UNIT_FLAGS = 0xE };
 
@@ -2239,23 +2202,13 @@ struct MissileRecord;
 struct MonsterData;
 
 
-D2UnitStrc* __stdcall SUNIT_GetTargetUnit(D2GameStrc*, D2UnitStrc*); // 0x00553540
-
-void __fastcall SUNITDMG_FreeAttackerDefenderCombatList(D2GameStrc*, D2UnitStrc*, D2UnitStrc*); // 0x0057C9F0
-
 int __fastcall SKILLS_GetMonFrenzySequenceFrame(D2UnitStrc*); // 0x005CDD30
-
-int __fastcall SKILLS_StartSkill(D2GameStrc*, D2UnitStrc*, int, int, int); // 0x0056F640
 
 int __fastcall SKILLS_RollMonFrenzyDamage(D2GameStrc*, D2UnitStrc*, D2UnitStrc*, int, int); // 0x005CDDD0
 
 enum { UNIT_FLAG = 0x40 };
 
 extern unsigned bitMasks[]; // 0x006CE268
-
-D2UnitStrc* __fastcall SKILLS_CreateMissileFromOrigin(D2GameStrc*,int,D2UnitStrc*,int,int,int,int,int,int,int); // 0x0056EE90
-
-D2UnitStrc* __fastcall SKILLS_CreateMissileAtOffset(D2GameStrc*,int,D2UnitStrc*,int,int,int,int,int,int,int); // 0x0056ECB0
 
 typedef char D2SkillsTxtSizeCheck[sizeof(D2SkillsTxt) == 0x23C ? 1 : -1];
 
