@@ -268,7 +268,7 @@ inline D2BitBufferStrc* QUESTS_GetPlayerQuestFlags_Inline(D2GameStrc* pGame, D2U
     return UNITS_GetPlayerData(pPlayer)->pQuestData[pGame->nDifficulty];
 }
 
-__forceinline int ACT1Q5_ContainsGUID_Inline(const int* pGUIDs, int nCount, int nUnitId)
+inline int ACT1Q5_ContainsGUID_Inline(const int* pGUIDs, int nCount, int nUnitId)
 {
     for (int i = 0; i < nCount; ++i)
     {

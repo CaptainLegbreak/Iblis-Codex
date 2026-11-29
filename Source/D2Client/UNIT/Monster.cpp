@@ -467,7 +467,7 @@ static inline int sub_n5b_Distance(int nDelta);
 static inline int sub_n5b_IsTypeFlag1(D2UnitStrc* pUnit);
 static inline D2MonStatsTxt* sub_n5b_GetMonStatsTxtRecord(int nMonsterId);
 static inline D2MonStats2Txt* sub_n5b_GetMonStats2TxtRecord(int nMonsterId);
-static __forceinline void sub_b1_WalkTo(D2UnitStrc* pUnit, D2MonCommandStrc* pCommand, int nMode);
+static inline void sub_b1_WalkTo(D2UnitStrc* pUnit, D2MonCommandStrc* pCommand, int nMode);
 
 
 void __fastcall MONSTER_GetMonsterName(D2UnitStrc* pUnit, Unicode* wszName, int nLength, unsigned short nNameId); // 0x004ADEA0
