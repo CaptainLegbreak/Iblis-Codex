@@ -361,7 +361,6 @@ void ButtonWrapper::sub_004BAF10_SetUnk24(int nValue)
 }
 
 
-extern "C" D2CelStrc* __stdcall CelGetHandle(D2GfxDataStrc* pContext);                                        // 0x00601840
 
 // build: symbol ??1UIWidget@@UAE@XZ 0x004BE080
 // 0x004BAF20
