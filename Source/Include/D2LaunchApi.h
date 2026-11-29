@@ -82,3 +82,5 @@ extern int gbOverlaysEnabled; // 0x007A289C
 extern int gnOverlayStep; // 0x007A3138
 extern int gnCellOriginX; // 0x007B0A54
 extern int gnCellOriginY; // 0x007B0A58
+
+int __stdcall sub_00436E90_AlwaysOne(int nArg); // 0x00436E90

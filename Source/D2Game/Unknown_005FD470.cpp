@@ -14,7 +14,6 @@ struct D2SkillsTxt;
 struct D2SkillsTxt { char unk_00[8]; unsigned char nFlags[4]; char unk_0C[0x22]; unsigned short wSrvDoFunc; char unk_30[0x20C]; };
 
 
-extern D2DataTablesStrc* sgptDataTables; // 0x00744304
 extern const unsigned int gdwBitMasks[32]; // 0x006CE268
 #include "D2GameFuncs.h"
 #include "D2CommonApi2.h"
