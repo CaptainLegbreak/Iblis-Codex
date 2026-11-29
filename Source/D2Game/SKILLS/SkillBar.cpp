@@ -164,7 +164,7 @@ void __stdcall UNITS_SetOverlay(D2UnitStrc* pUnit, int nOverlay, int nUnused); /
 
 void __stdcall PATH_SetVelocity(D2DynamicPathStrc* pDynamicPath, int nVelocity, const char* szFile, int nLine); // 0x00648690
 
-void __stdcall D2COMMON_10170_PathSetTargetPos(D2DynamicPathStrc* pPath, int nX, int nY); // 0x00648AD0
+void __stdcall PATH_SetTargetPos(D2DynamicPathStrc* pDynamicPath, unsigned short nX, unsigned short nY); // 0x00648AD0
 
 static int __stdcall SKILLS_Leap(D2GameStrc* pGame, D2SkillStrc* pSkill, D2UnitStrc* pUnit);
 
@@ -413,7 +413,7 @@ int __fastcall SKILLS_SrvDo069_FindPotion(D2GameStrc* pGame, D2UnitStrc* pUnit, 
     return 1;
 }
 
-void __stdcall D2COMMON_10476(D2StatListStrc* pStatList, int nExpireFrame); // 0x006260B0
+void __stdcall STATLIST_SetListExpireFrame(D2StatListStrc* pStatList, int nExpireFrame); // 0x006260B0
 
 // 0x005D8290
 int __fastcall SKILLS_ApplyWarcryStats(D2GameStrc* pGame, D2UnitStrc* pTarget, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
@@ -448,7 +448,7 @@ int __fastcall SKILLS_ApplyWarcryStats(D2GameStrc* pGame, D2UnitStrc* pTarget, D
     }
 
     STATES_ToggleGfxStateFlag(pTarget, pSkillsTxtRecord->nAuraState, 1);
-    D2COMMON_10476(pStatList, nExpireFrame);
+    STATLIST_SetListExpireFrame(pStatList, nExpireFrame);
     EVENT_SetEvent(pGame, pTarget, 12, nExpireFrame, 0, 0);
     SKILLS_ApplyAuraStatsToStatList(pUnit, pStatList, pSkillsTxtRecord, nSkillId, nSkillLevel);
     SKILLS_RefreshPassivesAndPetLimits(pTarget);
@@ -1730,7 +1730,7 @@ static int __stdcall SKILLS_SetVelocityForLeap(D2GameStrc* pGame, D2UnitStrc* pU
         return 0;
     }
 
-    D2COMMON_10170_PathSetTargetPos(pPath, nX, nY);
+    PATH_SetTargetPos(pPath, nX, nY);
     PATH_SetType(pPath, 9);
 
     int nVelocity;
@@ -1814,7 +1814,7 @@ static int __stdcall SKILLS_ApplySandLeaperKnockback(D2GameStrc* pGame, int nX, 
         return 0;
     }
 
-    D2COMMON_10170_PathSetTargetPos(pPath, nX, nY);
+    PATH_SetTargetPos(pPath, nX, nY);
     PATH_SetType(pPath, 8);
     D2COMMON_10190_PATH_SetDistance(pPath, 5);
     D2Common_10142(pPath, pUnit, 0);
