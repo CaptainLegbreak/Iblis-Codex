@@ -324,7 +324,7 @@ void __cdecl MAINMENUS_CreateEmailScreen()
     TEXTBOX_AddText(pControl, D2LANG_GetStringFromTblIndex(0x2B57));
     gpEdit_007799E0 = MAINMENUS_CreateControl(0x134);
     sub_004FDB00_SetEnterCallback(gpEdit_007799E0, MAINMENUS_OnEditChange);
-    sub_004FFE10_SetTextA(gpEdit_007799DC, gpLaunchRecord->szAccount);
+    EDITBOX_SetAnsiText(gpEdit_007799DC, gpLaunchRecord->szAccount);
     CONTROL_SetFocusedEditBox(static_cast<D2WinEditBoxStrc*>(gpEdit_007799DC));
     sub_004FDDD0_LinkTab(gpEdit_007799DC, gpEdit_007799E0);
     sub_004FDDD0_LinkTab(gpEdit_007799E0, gpEdit_007799DC);
@@ -440,7 +440,7 @@ void __cdecl MAINMENUS_CreatePasswordScreen()
     pControl = MAINMENUS_CreateControl(0x140);
     TEXTBOX_AddText(pControl, D2LANG_GetStringFromTblIndex(0x1468));
     gpChangePwAccountEdit = MAINMENUS_CreateControl(0x141);
-    sub_004FFE10_SetTextA(gpChangePwAccountEdit, gpLaunchRecord->szAccount);
+    EDITBOX_SetAnsiText(gpChangePwAccountEdit, gpLaunchRecord->szAccount);
     sub_004FDD50_SetMaxLength(gpChangePwAccountEdit, 0x10);
     sub_004FDAD0_SetKeyCallback(gpChangePwAccountEdit, MAINMENUS_FilterRestrictedChar);
     sub_004FDB00_SetEnterCallback(gpChangePwAccountEdit, sub_004372A0_OnEnter);
