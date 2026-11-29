@@ -6,17 +6,7 @@
 #include "D2MultiTypes.h"
 #include "D2SoundApi.h"
 
-struct D2TimedHintStrc
-{
-    int bActive;
-    void* pOwner;
-    unsigned int nEndTickA;
-    int bActive2;
-    int nArgE;
-    unsigned int nEndTickF;
-    int nArgG;
-    unsigned int nEndTickC;
-};
+#include "D2ClientTimedHint.h"
 
 unsigned int gdwLevelEnterTick;                                                                             // 0x007C89D0
 unsigned int gdwSongStartTick;                                                                             // 0x007C89D4
