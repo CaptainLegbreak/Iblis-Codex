@@ -6,6 +6,8 @@ Lane 11's part of COORDINATOR "LANES 1 AND 11: NEW CHATS": (a) different_identif
 
 ### Ready
 
+- **lane11/diffid-small-3 ca306ea68, on main #527** (SHARED BACKLOG item 2; replaces diffid-small, rerun after lane 12's round-525). The placeholder spellings in D2BNClient's, D2Gdi's, D2DDraw's and D2Lang's own declarations and uses (D2DDraw.h and D2Lang.h among them) take their definitions' names. tools/namecount.py --diff origin/main: no unit moves. Storm had nothing left after round-525; D2Hell's and D2MCPClient's rows fail to compile and are left out. Rows: lanes/names/diffid-small-3.tsv. Link debt (fresh compile, main #527 -> branch): 11,921 -> 11,916, different_identifier -39, type_disagreement +34 (mostly D2DDraw.h's real names, whose declarations still give other types). No module rose. Audit guard: no count rose. Full build: VERIFIED tree bd2938d5cc21c6c5a5827b612fab924856c5cba7, Game.exe identical, 14,927 / 14,927 placed, borrowed code 0, borrowed data 324 B (main's), 0 not all equal.
+
 - **lane11/data-names-2 771a37182, on main #525** (SHARED BACKLOG item 3: D2Launch, D2Multi, D2Client, D2Win, D2CMP, D2BNClient, D2Gfx, D2Hell). In build/data_plan.json, 28 generated gData_<VA> definitions whose declarations already give the real name are defined under it; the alternatename alias goes. Left out, listed in lanes/names/data-names-2-left.txt:
     - 39 that make a unit unequal;
     - three that raise borrowed data: gCrc32Table, gCharacterClass, gszTypeNewsTableItem (their declarations give a smaller extent than the plan's, so the rest is copied from Game.exe);
@@ -55,6 +57,8 @@ Lane 11's part of COORDINATOR "LANES 1 AND 11: NEW CHATS": (a) different_identif
 - **lane11/diffid-d2client-ui e0a7248c7, on main #514** (queue (a), D2Client UI). 100 placeholder spellings in the folder's own declarations and uses take their definitions' names: sub_004F6480 -> TEXTURE_CelDraw, sub_004B9A00 -> SOUNDINST_PlaySound, gtHotkeys_007A6F90 -> gaHotkeys, and the rest in lanes/names/diffid-d2client-ui.tsv. They are renamed in place with no declaration dropped, so no declaration count changes (11 .cpp files, no header). 43 are left, each listed in the tsv with its reason. Most fail because a header already declares the definition's name with another type or linkage (D2Win_10034_MixRGB -> PALETTE_FindPaletteIndex, gdwGlobal_* -> cel pointers); those are type_disagreement work. The claimed UI files (inv.cpp, SkillDesc*.cpp, npcmenu.cpp, text.cpp, QuestLog.cpp, UseItem.cpp) and their uses wait. Link debt (fresh compile, main #514 -> branch): 14,739 -> 14,689. D2Client different_identifier 2,473 -> 2,411; 11 refs now spell the right name with another type and so count as type_disagreement. No module rose. Audit guard: no count rose. Full build: VERIFIED tree 230ad211217b340eb945e152ac142f4cff2c02e8, Game.exe identical, 14,927 / 14,927 placed, borrowed code 0, borrowed data 253 B, 0 not all equal.
 
 ### Claimed
+
+- Sat Nov 28 22:28 PST 2026: **lane11/diffid-small-3**: BnDownload.cpp D2DDraw.h ddCore.cpp ddDebugFont.cpp ddSmack.cpp Unknown_00511DF0.cpp Unknown_005125E0.cpp gdiSmack.cpp Unknown_006C8A60.cpp D2Lang.h strtable.cpp Unknown_00526490.cpp.
 
 - Sat Nov 28 19:08 PST 2026: **lane11/diffid-small-2**: SpriteCache.cpp D2Glide.h glCore.cpp glSprite.cpp Unknown_00513A20.cpp Unknown_00513BC0.cpp ErrorManager.cpp Exceptions.cpp.
 
