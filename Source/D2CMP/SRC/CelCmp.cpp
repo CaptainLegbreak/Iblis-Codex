@@ -17,7 +17,6 @@
 #include "D2LRUNode.h"
 #include "D2StormListArray.h"
 #include "D2FindTileEntry.h"
-#include "D2CmpDC6CacheEntry.h"
 #include "D2WinTypes.h"
 #include "D2SpriteCache.h"
 #include "FogApi.h"
@@ -1225,7 +1224,6 @@ struct Config;
 
 struct D2CmpDC6HeaderStrc;
 
-struct D2CmpDC6CacheEntryStrc;
 
 
 typedef char* va_list;
@@ -1239,7 +1237,7 @@ extern "C" char* __cdecl strcat(char*,const char*);
 
 static void* __stdcall SPRITECACHE_FindDC6Frame(void* pData, D2GfxDataStrc* pContext, D2CmpDC6HeaderStrc* pHeader); // 0x005FEB80
 
-static void* SPRITECACHE_GetCachedDC6Frame(D2GfxDataStrc* pContext, D2CmpDC6CacheEntryStrc* pEntry); // 0x005FEC50
+static void* SPRITECACHE_GetCachedDC6Frame(D2GfxDataStrc* pContext, D2CmpSpriteEntryStrc* pEntry); // 0x005FEC50
 
 // 0x005FE210
 void __stdcall D2CMPBuildFileName(char* output,int allowCompressed,const char* format,va_list args)
@@ -2457,18 +2455,18 @@ unsigned int __stdcall CelCompressCreate(int nType, unsigned int nDirections, in
 
 
 // 0x0060D040
-int __fastcall FindTileGetTiles(D2FindTileEntryStrc** ppTable, void** ppResults, unsigned int nMax, int nKey1, int nKey2, int nKey3)
+int __fastcall FindTileGetTiles(D2TileLibraryHashStrc* pHash, D2TileLibraryEntryStrc** ppResults, unsigned int nMax, int nKey1, int nKey2, int nKey3)
 {
     int bFound = 0;
     int nCount = 0;
-    D2_ASSERT(ppTable, 0xCF);
+    D2_ASSERT(pHash, 0xCF);
     D2_ASSERT(ppResults, 0xD0);
     if (!nMax)
     {
         return 0;
     }
 
-    D2FindTileEntryStrc* pEntry = ppTable[FindTileHash(nKey3, nKey2, nKey1)];
+    D2FindTileEntryStrc* pEntry = pHash->pNodes[FindTileHash(nKey3, nKey2, nKey1)];
     while (pEntry && !bFound)
     {
         if (pEntry->nKey3 == nKey3 && pEntry->nKey2 == nKey2 && pEntry->nKey1 == nKey1)

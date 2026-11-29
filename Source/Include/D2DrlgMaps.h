@@ -5,6 +5,7 @@
 #include "D2Structs.h"
 #include "D2Drlg.h"
 #include "D2Win32Base.h"
+#include "D2CmpTileColor.h"
 
 struct D2DrlgSubstGroupStrc;
 struct D2GlideTileStrc;
@@ -112,11 +113,17 @@ struct D2TileLibraryEntryStrc
     int nIndex; // 0x18
     int nSubIndex; // 0x1C
     int nRarity; // 0x20
-    int transparentColorRGB24; // 0x24
-    unsigned char aSubtileFlags[25]; // 0x28
+    union
+    {
+        int transparentColorRGB24; // 0x24
+        D2CmpColorStrc tColor; // 0x24
+    };
+    D2CmpTileInfoStrc tInfo; // 0x28
     unsigned char pad0x41; // 0x41
     short nCacheIndex; // 0x42
-    int unused0x44; // 0x44
+    unsigned short unused0x44; // 0x44
+    unsigned char nTileFlags; // 0x46: the tile compiler's flags (8: 24-bit sub-tiles, 0x10: a sub-tile was packed)
+    unsigned char pad0x47; // 0x47
     int nFileOffset; // 0x48
     unsigned int nSize; // 0x4C
     int nBlocks; // 0x50
