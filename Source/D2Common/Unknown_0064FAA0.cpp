@@ -3,6 +3,8 @@
 #include "D2Structs.h"
 
 #include "D2Path.h"
+#include "D2LanguageNames.h"
+// build: symbol _gaszLanguageNames 0x00745920
 
 
 
@@ -31,4 +33,3 @@ void __stdcall sub_M130_Emit_0064FAA0(D2DynamicPathStrc* pPath, D2ActiveRoomStrc
     PATHMISC_SetRoom(pPath, pRoom);
 }
 
-#include "gen/data/Source/D2Common/Unknown_0064FAA0.inc"

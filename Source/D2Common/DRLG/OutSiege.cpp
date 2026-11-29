@@ -9,6 +9,8 @@
 #include "D2DrlgMaps.h"
 #include "FogApi.h"
 #include "D2ClientApi.h"
+#include "D2LanguageNames.h"
+// build: symbol _gaszLanguageNames 0x00749C3C
 
 struct D2CoordStrc;
 

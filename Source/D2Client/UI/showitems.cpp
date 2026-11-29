@@ -10,6 +10,8 @@
 #include "D2CommonApi2.h"
 #include "D2GfxApi.h"
 #include "D2WinApi2.h"
+#include "D2LanguageNames.h"
+// build: symbol _gaszLanguageNames 0x007279B0
 
 extern "C" const char gszEmptyAssertText;                                                                   // 0x006CC837
 

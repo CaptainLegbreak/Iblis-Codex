@@ -328,4 +328,7 @@ D2TokRecord* __stdcall DATATBLS_GetArmTypeTxtRecord(int nId)
     return &gpArmTypeTxt[nId];
 }
 
-#include "gen/data/Source/D2Common/DATATBLS/TokTbls.inc"
+// Included here and not with the other headers: its names ahead of the unit's code change 0x0065B1B0
+// (docs/declaration-order.md).
+#include "D2LanguageNames.h"
+// build: symbol _gaszLanguageNames 0x00745A64

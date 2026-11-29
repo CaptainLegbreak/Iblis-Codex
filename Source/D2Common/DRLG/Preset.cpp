@@ -20,6 +20,8 @@
 #include "FogApi.h"
 #include "D2CMPApi.h"
 #include "D2HellApi.h"
+#include "D2LanguageNames.h"
+// build: symbol _gaszLanguageNames 0x00748A98
 
 struct D2PoolSystemStrc;
 struct D2MonPresetTxt

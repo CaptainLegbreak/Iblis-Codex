@@ -640,4 +640,8 @@ int __stdcall DATATBLS_GetMissileVelocityFromMissilesTxt(int nMissileId, int nLe
     return 0;
 }
 
+// Included here and not with the other headers: its names ahead of the unit's code change 0x00661B20
+// (docs/declaration-order.md).
+#include "D2LanguageNames.h"
+// build: symbol _gaszLanguageNames 0x00746660
 #include "gen/data/Source/D2Common/DATATBLS/MissileTbls.inc"

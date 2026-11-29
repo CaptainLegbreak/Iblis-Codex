@@ -14,6 +14,8 @@
 #include "D2AnimData.h"
 #include "FogApi.h"
 #include "D2ClientApi.h"
+#include "D2LanguageNames.h"
+// build: symbol _gaszLanguageNames 0x0074595C
 
 #define D2_ABS(x) ((x) >= 0 ? (x) : -(x))
 
