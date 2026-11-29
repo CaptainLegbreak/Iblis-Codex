@@ -661,7 +661,7 @@ extern D2Cache006BA830Strc gtTextureCache2; // 0x00970EE4
 
 extern D2Cache006BA830Strc gtTextureCache3; // 0x00970F00
 
-extern void* ghDDrawWindow_007C9140; // 0x007C9140
+extern void* ghRenderWindow; // 0x007C9140
 
 struct D2DDCaps006B3420Strc
 {
@@ -1443,7 +1443,7 @@ void __cdecl D3DCORE_ReleaseResources()
 int __cdecl D3DCORE_ReleaseWindow()
 {
     D3DCORE_ReleaseResources();
-    ghDDrawWindow_007C9140 = 0;
+    ghRenderWindow = 0;
     return 1;
 }
 
@@ -2614,7 +2614,7 @@ extern D2Cache006BA830Strc gtTextureCache3; // 0x00970F00
 
 void __cdecl D3DCORE_ReleaseResources(); // 0x006B3320
 
-extern void* ghDDrawWindow_007C9140; // 0x007C9140
+extern void* ghRenderWindow; // 0x007C9140
 
 
 
