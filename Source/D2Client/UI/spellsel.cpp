@@ -401,7 +401,7 @@ void __stdcall SPELLSEL_ClearChargedSkillHotkeys(D2SkillsTxt* pSkillsTxt, int nQ
 
 #define BITARRAY_CHECK(pBytes, nBit) ((pBytes)[(nBit) >> 3] & gdwBitMasks[(nBit) & 7])
 
-extern unsigned int gdwBitMasks[]; // 0x006CE268
+extern const unsigned int gdwBitMasks[]; // 0x006CE268
 
 // 0x004A9DF0
 void __cdecl SPELLSEL_UpdateSkillIcons()

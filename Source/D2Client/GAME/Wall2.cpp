@@ -55,7 +55,7 @@ extern "C" __declspec(dllimport) unsigned int __stdcall GetTickCount(); // 0x006
 
 extern int gVar_0072A968_Mode; // 0x0072A968
 
-extern unsigned int gdwBitMasks[]; // 0x006CE268
+extern const unsigned int gdwBitMasks[]; // 0x006CE268
 
 
 

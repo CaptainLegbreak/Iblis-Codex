@@ -43,7 +43,7 @@ enum D2C_SkillsTxtFlagIndices
     SKILLSFLAGINDEX_PROGRESSIVE = 2,
 };
 
-extern unsigned int gdwBitMasks[]; // 0x006CE268
+extern const unsigned int gdwBitMasks[]; // 0x006CE268
 extern int gaMissileRingX[]; // 0x006DBFE8
 extern int gaMissileRingY[]; // 0x006DC0E8
 extern int gaMissileRing2X[]; // 0x006DC228

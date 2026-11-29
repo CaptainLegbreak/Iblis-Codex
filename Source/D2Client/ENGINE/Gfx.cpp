@@ -175,7 +175,7 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(); // 0x00
 
 extern D2MonGfxCacheStrc gaPlayerGfxCache[7]; // 0x007A7490
 
-extern unsigned int gdwBitMasks[]; // 0x006CE268
+extern const unsigned int gdwBitMasks[]; // 0x006CE268
 
 int gbCharArchiveLoaded; // 0x007A8928
 
@@ -1504,7 +1504,7 @@ int __stdcall D2CMPSpriteValidate(D2GfxDataStrc* pContext, int nArg2, int nArg3)
 
 
 
-extern unsigned int gdwBitMasks[]; // 0x006CE268
+extern const unsigned int gdwBitMasks[]; // 0x006CE268
 
 extern D2CofModeEntryStrc gaCofModeCodes[]; // 0x00712B04
 
@@ -1628,7 +1628,7 @@ extern "C" char* __cdecl _strlwr(char* szString); // 0x006864E1
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(char* szOut, const char* szFormat, ...); // 0x006CC468
 int __fastcall GFXUTIL_InitMonsterCelContext(D2GfxDataStrc* pContext, int nA, int nB, unsigned char nLayer, int nMode, unsigned int dwCode, D2HashedFileEntryStrc* pEntry, D2MonCofInfoStrc* pInfo, D2MonStatsTxt* pMonStats, int nIndex); // 0x004DBCF0
 int __stdcall D2CMPSpriteValidate(D2GfxDataStrc* pContext, int nArg2, int nArg3); // 0x006001F0
-extern unsigned int gdwBitMasks[]; // 0x006CE268
+extern const unsigned int gdwBitMasks[]; // 0x006CE268
 extern D2CofModeEntryStrc gaCofModeCodes[]; // 0x00712B04
 extern D2HashedFileStrc gtGlobalHashedFile; // 0x007A78F0
 extern D2HashedFileStrc gtUnitGfxHashedFile; // 0x007A8100

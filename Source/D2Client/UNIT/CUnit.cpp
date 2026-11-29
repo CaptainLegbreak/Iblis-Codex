@@ -405,7 +405,7 @@ void __fastcall CUNIT_FreeUnitModStats(D2UnitStrc* pUnit); // 0x00463D80
 void __fastcall CUNIT_SyncFromServerUnit(D2UnitStrc* pUnit); // 0x00465070
 
 
-extern unsigned int gdwBitMasks[]; // 0x006CE268
+extern const unsigned int gdwBitMasks[]; // 0x006CE268
 
 
 

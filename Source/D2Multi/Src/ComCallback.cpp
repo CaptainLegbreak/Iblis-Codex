@@ -120,7 +120,7 @@ int __stdcall CONTROL_SetFocusedEditBox(D2WinEditBoxStrc* pEditBox); // 0x004F91
 
 
 
-extern unsigned int gdwInvBitMasks[]; // 0x006CE2E8
+extern const unsigned int gdwInvBitMasks[]; // 0x006CE2E8
 
 extern D2WinControlInitStrc gtProfileEditBckgInit; // 0x0070E680
 

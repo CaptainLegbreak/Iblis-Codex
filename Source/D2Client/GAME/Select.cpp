@@ -34,7 +34,7 @@ extern "C" __declspec(dllimport) void __stdcall OutputDebugStringA(const char* s
 extern "C" int __cdecl sprintf(char* szDest, const char* szFormat, ...);                                    // 0x006823FD
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);                                // 0x00681EF0
 
-extern unsigned int gdwBitMasks[];                                                                          // 0x006CE268
+extern const unsigned int gdwBitMasks[];                                                                          // 0x006CE268
 static int gbHoverLocked;                                                                              // 0x007A6A98
 static int gbHasSelectedUnit;                                                                              // 0x007A6A94
 static int gnSelectedUnitType;                                                                     // 0x007A6A8C

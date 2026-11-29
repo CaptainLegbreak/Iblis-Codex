@@ -20,7 +20,7 @@ struct D2StatesTxt;
 
 
 
-extern unsigned int gdwBitMasks[]; // 0x006CE268
+extern const unsigned int gdwBitMasks[]; // 0x006CE268
 
 typedef char check_pointer_width[sizeof(void*)==4?1:-1];
 

@@ -253,7 +253,7 @@ struct D2PetTypeTxt;
 
 
 
-extern unsigned int gdwBitMasks[]; // 0x006CE268
+extern const unsigned int gdwBitMasks[]; // 0x006CE268
 
 inline D2PetTypeTxt* PETTXT_GetRecordInl(int nPetType)
 {
