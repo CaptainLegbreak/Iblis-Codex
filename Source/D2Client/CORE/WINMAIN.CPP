@@ -19,11 +19,11 @@
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
-struct D2CmdParamsStrc;
+struct D2SCmdParamsStrc;
 
 union D2CdKeyWordStrc;
 
-struct D2CmdArgStrc;
+struct D2SCmdArgStrc;
 
 struct D2McpPacket02Strc;
 
@@ -55,11 +55,7 @@ struct D2McpPacket10Strc;
 
 struct Unicode;
 
-struct D2CmdParamsStrc
-{
-    char unk0x00[0x18];
-    const char* szValue;
-};
+#include "D2SCmdArgs.h"
 
 union D2CdKeyWordStrc
 {
@@ -67,13 +63,6 @@ union D2CdKeyWordStrc
     char szText[4];
 };
 
-struct D2CmdArgStrc
-{
-    unsigned int dwFlags;
-    unsigned int dwId;
-    const char* szName;
-    void* pfnHandler;
-};
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(); // 0x006CC260
 
@@ -1492,7 +1481,7 @@ extern "C" unsigned long __cdecl strtoul(const char* szString, char** ppEnd, int
 extern "C" char* __cdecl strcpy(char* szDst, const char* szSrc);
 
 
-int __stdcall SCmdRegisterArgList(const D2CmdArgStrc* pArgList, unsigned int nCount); // 0x006C4E50
+int __stdcall SCmdRegisterArgList(const D2SCmdArgStrc* pArgList, unsigned int nCount); // 0x006C4E50
 
 int __stdcall SCmdProcess(const char* szCmdLine, int bSkipProgName, int (__stdcall* pfnExtra)(const char*), int (__stdcall* pfnError)(const char*)); // 0x006C4FB0
 
@@ -1502,7 +1491,7 @@ int __stdcall WINMAIN_HandleArgumentError(const char* szArgument); // 0x0044B5D0
 
 extern const char* gaszLaunchModeNames[7]; // 0x0070EE70
 
-extern const D2CmdArgStrc gaCommandLineArgs[8]; // 0x006D5BE8
+extern const D2SCmdArgStrc gaCommandLineArgs[8]; // 0x006D5BE8
 
 extern int (__cdecl* const gpfnLaunchInit[1])(); // 0x006D5BE0
 
@@ -1524,9 +1513,9 @@ extern D2McpInfoStrc gtMcpInfo; // 0x0079910C
 
 extern int gdwGlobal_00799108; // 0x00799108
 
-int __stdcall WINMAIN_ShowCommandLineHelp(const D2CmdParamsStrc* pParams, int nUnused); // 0x0044B4E0
+int __stdcall WINMAIN_ShowCommandLineHelp(const D2SCmdParamsStrc* pParams, int nUnused); // 0x0044B4E0
 
-int __stdcall WINMAIN_SetLaunchMode(const D2CmdParamsStrc* pParams, int nUnused); // 0x0044B600
+int __stdcall WINMAIN_SetLaunchMode(const D2SCmdParamsStrc* pParams, int nUnused); // 0x0044B600
 
 extern const char* gpszDefaultCaption_0070EE50; // 0x0070EE50
 
@@ -1823,7 +1812,7 @@ extern int gnLaunchResult; // 0x007A0440
 
 
 // 0x0044B4E0
-inline int __stdcall WINMAIN_ShowCommandLineHelp(const D2CmdParamsStrc* pParams, int nUnused)
+inline int __stdcall WINMAIN_ShowCommandLineHelp(const D2SCmdParamsStrc* pParams, int nUnused)
 {
     if (!s_bHelpChecked)
     {
@@ -1840,7 +1829,7 @@ inline int __stdcall WINMAIN_ShowCommandLineHelp(const D2CmdParamsStrc* pParams,
 }
 
 // 0x0044B550
-int __stdcall WINMAIN_RunMemoryTest(const D2CmdParamsStrc* pParams, int nUnused)
+int __stdcall WINMAIN_RunMemoryTest(const D2SCmdParamsStrc* pParams, int nUnused)
 {
     char* pMemory = (char*)FOG_Alloc(0x6000000, ".\\CORE\\WINMAIN.CPP", 0x121, 0);
     for (char* p = pMemory; p < pMemory + 0x6000000; p += 0x1000)
@@ -1850,14 +1839,14 @@ int __stdcall WINMAIN_RunMemoryTest(const D2CmdParamsStrc* pParams, int nUnused)
 }
 
 // 0x0044B5A0
-int __stdcall WINMAIN_HandleToggleFlagsOption(const D2CmdParamsStrc* pParams, int nUnused)
+int __stdcall WINMAIN_HandleToggleFlagsOption(const D2SCmdParamsStrc* pParams, int nUnused)
 {
     RECORD_ToggleRecordPlayback();
     return 1;
 }
 
 // 0x0044B5B0
-int __stdcall WINMAIN_HandlePlaybackOption(const D2CmdParamsStrc* pParams, int nUnused)
+int __stdcall WINMAIN_HandlePlaybackOption(const D2SCmdParamsStrc* pParams, int nUnused)
 {
     RECORD_StartPlayback();
     return 1;
@@ -1877,7 +1866,7 @@ int __stdcall WINMAIN_HandleArgumentError(const char* szArgument)
 }
 
 // 0x0044B600
-int __stdcall WINMAIN_SetLaunchMode(const D2CmdParamsStrc* pParams, int nUnused)
+int __stdcall WINMAIN_SetLaunchMode(const D2SCmdParamsStrc* pParams, int nUnused)
 {
     for (unsigned int i = 0; i < 7; ++i)
     {

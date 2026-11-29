@@ -12722,22 +12722,22 @@
     {
      "va": "0x0044B4E0",
      "length": 98,
-     "name": "?WINMAIN_ShowCommandLineHelp@@YGHPBUD2CmdParamsStrc@@H@Z"
+     "name": "?WINMAIN_ShowCommandLineHelp@@YGHPBUD2SCmdParamsStrc@@H@Z"
     },
     {
      "va": "0x0044B550",
      "length": 74,
-     "name": "?WINMAIN_RunMemoryTest@@YGHPBUD2CmdParamsStrc@@H@Z"
+     "name": "?WINMAIN_RunMemoryTest@@YGHPBUD2SCmdParamsStrc@@H@Z"
     },
     {
      "va": "0x0044B5A0",
      "length": 13,
-     "name": "?WINMAIN_HandleToggleFlagsOption@@YGHPBUD2CmdParamsStrc@@H@Z"
+     "name": "?WINMAIN_HandleToggleFlagsOption@@YGHPBUD2SCmdParamsStrc@@H@Z"
     },
     {
      "va": "0x0044B5B0",
      "length": 13,
-     "name": "?WINMAIN_HandlePlaybackOption@@YGHPBUD2CmdParamsStrc@@H@Z"
+     "name": "?WINMAIN_HandlePlaybackOption@@YGHPBUD2SCmdParamsStrc@@H@Z"
     },
     {
      "va": "0x0044B5C0",
@@ -12757,7 +12757,7 @@
     {
      "va": "0x0044B600",
      "length": 166,
-     "name": "?WINMAIN_SetLaunchMode@@YGHPBUD2CmdParamsStrc@@H@Z"
+     "name": "?WINMAIN_SetLaunchMode@@YGHPBUD2SCmdParamsStrc@@H@Z"
     },
     {
      "va": "0x0044B6B0",
@@ -75178,7 +75178,7 @@
     {
      "va": "0x006C4E50",
      "length": 111,
-     "name": "?SCmdRegisterArgList@@YGHPAUD2CmdArg006C4E50Strc@@I@Z"
+     "name": "?SCmdRegisterArgList@@YGHPBUD2SCmdArgStrc@@I@Z"
     },
     {
      "va": "0x006C4EC0",

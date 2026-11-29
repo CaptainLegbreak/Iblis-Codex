@@ -27906,7 +27906,7 @@
    "file": "Source/D2Client/CORE/WINMAIN.CPP",
    "form": "declared",
    "fwd": null,
-   "head": "extern const D2CmdArgStrc gaCommandLineArgs[8] = ",
+   "head": "extern const D2SCmdArgStrc gaCommandLineArgs[8] = ",
    "model": {
     "elem": {
      "k": "struct",
@@ -27951,7 +27951,7 @@
        }
       ]
      ],
-     "name": "D2CmdArgStrc",
+     "name": "D2SCmdArgStrc",
      "size": 16
     },
     "k": "arr",
@@ -28094,7 +28094,7 @@
    "stars": 0,
    "struct": null,
    "tail": "; // 0x006D5BE8",
-   "type": "D2CmdArgStrc",
+   "type": "D2SCmdArgStrc",
    "va": "0x006D5BE8"
   },
   {

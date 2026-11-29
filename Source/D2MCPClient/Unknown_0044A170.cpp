@@ -20,9 +20,9 @@ typedef int (__fastcall* D2McpPacketHandler)(const unsigned char* pPacket, unsig
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
-struct D2CmdParamsStrc;
+struct D2SCmdParamsStrc;
 
-struct D2CmdArgStrc;
+struct D2SCmdArgStrc;
 
 struct D2McpPacket02Strc;
 
@@ -54,19 +54,8 @@ struct D2McpPacket10Strc;
 
 struct Unicode;
 
-struct D2CmdParamsStrc
-{
-    char unk0x00[0x18];
-    const char* szValue;
-};
+#include "D2SCmdArgs.h"
 
-struct D2CmdArgStrc
-{
-    unsigned int dwFlags;
-    unsigned int dwId;
-    const char* szName;
-    void* pfnHandler;
-};
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(); // 0x006CC260
 
@@ -90,7 +79,7 @@ int __stdcall SCmdProcess(const char* szCmdLine, int bSkipProgName, int (__stdca
 
 extern const char* gaszLaunchModeNames[7]; // 0x0070EE70
 
-extern const D2CmdArgStrc gaCommandLineArgs[8]; // 0x006D5BE8
+extern const D2SCmdArgStrc gaCommandLineArgs[8]; // 0x006D5BE8
 
 extern int (__cdecl* const gpfnLaunchInit[1])(); // 0x006D5BE0
 
