@@ -264,9 +264,9 @@ extern "C" D2AiCmdStrc* __fastcall AIGENERAL_GetCurrentAiCommandFromUnit(D2UnitS
 D2UnitStrc* __fastcall AIUTIL_SelectAiTargetWithCollisionCheck(D2GameStrc*, D2UnitStrc*, unsigned int*, int*); // 0x005DDC30
 
 
-int __stdcall PATH_GetFinalTargetX(D2DynamicPathStrc*); // 0x00648A20
+unsigned int __stdcall PATH_GetFinalTargetX(D2DynamicPathStrc* pDynamicPath); // 0x00648A20
 
-int __stdcall PATH_GetFinalTargetY(D2DynamicPathStrc*); // 0x00648A30
+unsigned int __stdcall PATH_GetFinalTargetY(D2DynamicPathStrc* pDynamicPath); // 0x00648A30
 
 __forceinline D2SkillsTxt* SKILLS_GetSkillsTxtRecord(int nSkillId)
 {
