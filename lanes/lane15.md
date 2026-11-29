@@ -172,6 +172,14 @@ tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane
 
 ### Status
 
+- Sun Nov 29 07:41:06 PST 2026: status. Merged today since #535: fog-src, fog-root, storm-source, bnclient-decls, glide-decls, small-decls,
+  storm-small, decls-stack-536 (the inv.cpp-held stack), client-rest, d2game-quests. Ready: d2common-free, d2game-rest,
+  small-decls-2 (all clean on #542). What is left of private prototypes outside open branches is residue: copies whose
+  header lines disagree in type (listed for lane 12), units that move when their own copies go (D2Common DRLG/OutPlace.cpp,
+  D2Client text_0049C9C0.cpp and Unknown_004BBE10.cpp), and lines held back by a count band (Storm SMSG.CPP's six SEvt
+  copies: SFILE.CPP allows only 2 more Storm.h names). Waiting on other lanes' headers: D2DDraw ddDebugFont.cpp (lane 9's
+  structs-d2ddraw-com edits D2DDraw.h), D2Multi Unknown_0043CBE0.cpp (lane 7's d2win-names). I rerun the tools on each file
+  as its branch lands.
 - Sun Nov 29 02:48 PST 2026: check-in on #534. **Coordinator: none of my Ready branches went into j285-j287 and none is listed as held.** All merge
   clean on #534, in two independent stacks: D2Client (stack-531 -> decls-ui-rest -> decls-recover) and Fog (fog-src ->
   fog-root). Each Ready line has "VERIFIED tree <hash>" on its first line. Building: lane15/storm-source (on #534) and
