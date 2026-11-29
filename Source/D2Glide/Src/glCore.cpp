@@ -40,7 +40,6 @@ extern int gnScaleFactor; // 0x0072DB44
 
 
 
-void __stdcall CONTROL_RemoveFromList(void* pArg); // 0x004F9310
 
 
 extern int gbGlidePlayingVideo; // 0x0087EFD0
@@ -351,13 +350,6 @@ void (__stdcall* gpfnGrTexDownloadTable)(int nType, void* pData); // 0x0087EB40
 
 void* gpfnGrTexMipMapMode; // 0x0087EAD4
 
-
-
-// 0x00507EE0
-void __fastcall SCROLLBAR_Destroy(void* pArg)
-{
-    CONTROL_RemoveFromList(pArg);
-}
 
 
 extern D2GlideTileCacheStrc gtGlideTileCache;                                                       // 0x0087EB48

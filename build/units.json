@@ -30258,11 +30258,6 @@
    "rank": 0,
    "functions": [
     {
-     "va": "0x00507EE0",
-     "length": 7,
-     "name": "SCROLLBAR_Destroy"
-    },
-    {
      "va": "0x00508970",
      "length": 1511,
      "name": "?GLCORE_GlideLoadLibrary@@YAHXZ"
@@ -32851,6 +32846,11 @@
    "file": "Source/D2Win/Src/D2WinScrollbar.cpp",
    "rank": 0,
    "functions": [
+    {
+     "va": "0x00507EE0",
+     "length": 7,
+     "name": "SCROLLBAR_Destroy"
+    },
     {
      "va": "0x00507EF0",
      "length": 37,
