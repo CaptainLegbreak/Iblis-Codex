@@ -27,8 +27,7 @@ step as the last statement of the body.
 | Fog: the five link-time units (Unknown_00401DF0, 00402280, 00402380, 00402530, 004025F0) | `/GL`, `/EHsc` | The crash-report library, built with link-time code generation (ruled original). 13 of its 17 functions differ under `/EHa`, so its handling model is its own. |
 | D2Client: 83 units | `/GS-` | The module's option, recorded per file: the other 45 D2Client units give the same bytes with `/GS-` added. D2Win, D2Gfx, D2Sound and the other client-side modules carry `/GS-` as their default already. (done: `module_flags` for D2Client.) |
 | D2CMP/SRC/CelCmp.cpp, D2Common/Chat/Ignorelist.cpp, D2Direct3D/Src/d3dCore.cpp | `/EHsc` | The module's option in each case, recorded for the one file where it shows: every other unit of D2CMP (17), D2Common (81) and D2Direct3D (9) gives the same bytes with `/EHsc` added. (done.) |
-| Storm: SFILE.CPP, HUFFMAN.CPP, SBig.cpp, SSignature_0041D4D0.cpp, Unknown_00425720.cpp | `/EHsc` | Files with objects to unwind. Not Storm's option: with `/EHsc` added SSignature.cpp changes in 2 functions and SCOMP.CPP in 2. |
-| Storm/SOURCE/HUFFMAN.CPP against SCOMP.CPP | `/EHsc` on the class file only | The Huffman coder and its bit streams (38 functions, 0x41D880 to 0x41F950) are a file of their own because one file cannot give both halves: CHuffman's constructor and destructor (0x41F4A0, 0x41F6A0) build and destroy the node array with the `eh vector` iterators, which the compiler only calls with exception handling on, while HuffmanCompress and HuffmanDecompress (0x41F980, 0x41F9E0) hold a CHuffman on the stack across calls and have no unwind frame, which it only leaves out with exception handling off. So the two wrappers are in SCOMP.CPP, built with the module's options like its other 37 functions, and the classes are in HUFFMAN.CPP with `/EHsc`. Only the two functions that touch the array differ without it. |
+| Storm: SFILE.CPP, SCOMP.CPP, SBig.cpp, SSignature_0041D4D0.cpp, Unknown_00425720.cpp | `/EHsc` | Files with objects to unwind. Not Storm's option: with `/EHsc` added SSignature.cpp changes in 2 functions (0x41D590, 0x41D6D0: each holds a Crypt::RSA across calls into another file and has no unwind frame). SCOMP.CPP is one file with `/EHsc`: its two wrappers HuffmanCompress and HuffmanDecompress hold a CHuffman across calls and have no frame because everything they call is in the file or `extern "C"`, which the compiler takes as unable to throw. |
 | Fog/Unknown_00408090.cpp | `/Oy` in an `/Oy-` module | The return-address helper every assert passes: `mov eax,[esp]; ret`. A function that reads its return address and has no frame is what `/Oy` on one file gives; with the module's `/Oy-` the `_ReturnAddress()` form gets a frame. It lies inside ErrorManager.cpp's addresses, but in that file the same form is also taken inline into 8 callers, so it is a file of its own (ruled a genuine per-file setting, 2026-11-28). |
 
 Buffer checks are real outside D2Client. With `/GS-` added, functions change in 19 of Fog's 25
@@ -55,7 +54,7 @@ Fifteen recorded options had no effect on any function and are gone: `/GS-` on n
 units (DrlgLogic.cpp, the four PATH files, four Unknown_ files), D2CMP/SRC/SubTile.cpp,
 D2Net/Unknown_0052B920.cpp and Bnclient/Unknown_00523AF0.cpp, and `/EHsc` on three D2Client
 units (Unknown_004A6460.cpp, Unknown_004A43E0.cpp, Unknown_004BC1B0_004BE770.cpp). Seven more
-units listed exactly their module's options (Storm's Unknown_0041EBC0.cpp and four SBig_ pieces,
+units listed exactly their module's options (Storm's Unknown_0041EBC0.cpp, since joined to SCOMP.CPP, and four SBig_ pieces,
 Fog's Unknown_004047D0.cpp and Unknown_004049A0.cpp).
 
 ## Open

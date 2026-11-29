@@ -11,7 +11,7 @@ inline void* operator new(unsigned int, void* pWhere) throw()
     return pWhere;
 }
 
-void __stdcall SMemZero(void* pDest, unsigned int nSize);                                                   // 0x0041D300
+extern "C" void __stdcall SMemZero(void* pDest, unsigned int nSize);                                                   // 0x0041D300
 
 #include "D2StormArrayA.h"
 // build: symbol ?Set@?$TSFixedArray@IU?$TSCD@I@@@@QAEXIPBI@Z 0x004215C0
