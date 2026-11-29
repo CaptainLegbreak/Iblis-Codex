@@ -2712,6 +2712,21 @@ int __fastcall COMCALLBACK_HexToNibble(char cChar)
     return cLower - 0x30;
 }
 
+// 0x004497F0
+void __fastcall CHATDLG_MixChar(char* pChar, int nBits, unsigned int* pPool)
+{
+    *pChar = (char)toupper(*pChar);
+    if (*pChar <= '7')
+    {
+        *pChar ^= *pPool & 7;
+        *pPool >>= 3;
+    }
+    else if (*pChar < 'A')
+    {
+        *pChar ^= nBits & 1;
+    }
+}
+
 // 0x00449840
 unsigned int __fastcall COMCALLBACK_NibbleToHex(unsigned int nValue)
 {
