@@ -48,7 +48,6 @@ struct D2MissilesTxt;
 
 struct D2GfxLightStrc;
 
-struct R0052E0F0;
 
 struct R00601DC0;
 
@@ -82,13 +81,6 @@ struct D2DrlgCoordsStrc;
 struct D2AreaScanStrc;
 
 struct D2StatesTxt;
-
-struct R0052E0F0
-{
-    void* pUnk0x00;
-    void* m_pFile;
-    bool sub_0052E0F0_IsOpen();
-};
 
 struct R00601DC0
 {

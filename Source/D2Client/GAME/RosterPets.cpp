@@ -490,32 +490,20 @@ int __fastcall ROSTER_GetPetLife(int nUnitId)
     return 0;
 }
 
-struct D2ClientNodeStrc;
-
-struct D2ClientNodeStrc
-{
-    char unk0x00[0x08];
-    int nId;
-    char unk0x0C[0x08];
-    int nValueA;
-    int nValueB;
-    char unk0x1C[0x14];
-    D2ClientNodeStrc* pNext;
-};
 
 
-extern D2ClientNodeStrc* gpNodeList_007BB5BC; // 0x007BB5BC
+
 
 
 // 0x004790B0
 void __fastcall INV_FindNodeValues(int nId, int* pValueA, int* pValueB)
 {
-    for (D2ClientNodeStrc* pNode = gpNodeList_007BB5BC; pNode; pNode = pNode->pNext)
+    for (D2RosterPetStrc* pPet = gpRosterPets; pPet; pPet = pPet->pNext)
     {
-        if (pNode->nId == nId)
+        if (pPet->dwUnitId == nId)
         {
-            *pValueA = pNode->nValueA;
-            *pValueB = pNode->nValueB;
+            *pValueA = pPet->anValues[0];
+            *pValueB = pPet->anValues[1];
             return;
         }
     }

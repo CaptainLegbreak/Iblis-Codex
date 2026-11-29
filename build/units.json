@@ -13472,7 +13472,7 @@
     {
      "va": "0x00486370",
      "length": 601,
-     "name": "?INV_AppendItemFormulaText@@YGXPAUD2UnitStrc@@PAUD2ItemFormulaRecordStrc@@PAUUnicode@@@Z"
+     "name": "?INV_AppendItemFormulaText@@YGXPAUD2UnitStrc@@PAUD2ItemsTxt@@PAUUnicode@@@Z"
     },
     {
      "va": "0x004865D0",
@@ -14565,7 +14565,7 @@
     {
      "va": "0x004535F0",
      "length": 69,
-     "name": "?UI_SetSlotClass@@YGXPAUD2SlotOwnerStrc@@GHHH@Z"
+     "name": "?UI_SetSlotClass@@YGXPBUD2PanelHotkeysStrc@@GHHH@Z"
     },
     {
      "va": "0x00453640",
@@ -18894,7 +18894,7 @@
     {
      "va": "0x004DBE20",
      "length": 122,
-     "name": "?GFXUTIL_GetOverlayFrameCount@@YIHPAUD2UnitStrc@@PAUD2OverlaySourceStrc@@@Z"
+     "name": "?GFXUTIL_GetOverlayFrameCount@@YIHPAUD2UnitStrc@@PAUD2UnitOverlayStrc@@@Z"
     },
     {
      "va": "0x004DBEA0",
