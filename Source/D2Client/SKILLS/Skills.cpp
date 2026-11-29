@@ -583,12 +583,12 @@ static int SKILLS_GetAttackMode(D2UnitStrc* pUnit)
     if (pTarget && pTarget->dwUnitType == UNIT_MONSTER)
     {
         D2MonStats2Txt* pMonStats2TxtRecord = UNITS_GetMonStats2TxtRecordFromMonsterId(pTarget->dwClassId);
-        if (pMonStats2TxtRecord->nType == 2)
+        if (pMonStats2TxtRecord->nHeight == 2)
         {
             nMode = 8;
             bRandom = 0;
         }
-        if (pMonStats2TxtRecord->nType == 1)
+        if (pMonStats2TxtRecord->nHeight == 1)
         {
             bRandom = 0;
         }
