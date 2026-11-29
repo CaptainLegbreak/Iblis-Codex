@@ -23,39 +23,6 @@ tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane
   merge-tree clean on 3a330f80f; independent). D2Client's WINMAIN.CPP, dLightMap.cpp, Particle.cpp, SkillsBar.cpp, UNIT's
   Missile, MonUnique, Object, PlrSkills, UnitMode, WardenClient.cpp and three Unknown_ files drop 72 copies that their
   headers already declare; no header changes. Game.exe identical. Audit guard: no count rose. Linkdebt: 8,033 -> 8,033.
-- Sun Nov 29 11:24:15 PST 2026: **lane15/d2game-free** (48b94be41, VERIFIED tree ec0effb4ef442f24e4f29c78941bd0bf4a812b04, on main 547010a1d;
-  merge-tree clean on 23ffdf83f). **Seven commits, one per D2Game folder** (PLAYER, Quests, UNIT, SKILLS, MONSTER, the rest,
-  Ai): the D2Game files #544 freed drop about 600 private copies (2,000 lines). Each folder's D2GameFuncs.h lines are an exact
-  multiple of 64 names with no new forward declaration, so no includer moves mod 64; names defined at two addresses
-  (PLAYER_CloseInteraction, OBJMODE_DropItemWithCodeAndQuality) stay out, so do lines for the widely included export
-  headers. Left: units that move when their own copies go (Player.cpp, PlrMsg.cpp, PlrSave.cpp, PlrSave2.cpp,
-  Ai/AiThink4.cpp), and six files where main changed under the branch (SUnit.cpp, sunitproxy.cpp, Monster.cpp,
-  MonsterAI.cpp, MonsterChoose.cpp, Unknown_005EFB80.cpp: kept as main has them; I rerun them next). Game.exe identical.
-  Audit guard vs 547010a1d: no count rose. Linkdebt vs a #544 build: 8,815 -> 8,213 (with #545's own changes), none rising.
-- Sun Nov 29 10:49:22 PST 2026: **lane15/d2common-free-2** (5fa81c4e4, VERIFIED tree 610e1bfc2fcd8778eaac9807b6d8b8b955634e9e, on main 52966f738 =
-  #544; merge-tree clean on 547010a1d; independent). The D2Common files #544 freed: Chat/Ignorelist.cpp, DUNGEON/Dungeon.cpp,
-  ITEMS/Items.cpp, Monsters/MONSTERS.CPP, UNITS/MisStream.cpp, Missile.cpp, UnitFinds.cpp, DRLG's DrlgRoom, OutDesr,
-  OutSiege, RoomTile, TileSub, DATATBLS/MonsterTbls.cpp, Unknown_006634F0/006647C0.cpp drop their private copies; 27 lines
-  appended to D2CommonInternal.h, exactly 64 names with no new forward declaration; three lines in D2BNClientApi.h, two in
-  D2GameApi.h. Game.exe identical. Audit guard vs #544: no count rose. Linkdebt vs a #544 build: 8,815 -> 8,744, none rising.
-- Sun Nov 29 07:36:59 PST 2026: **lane15/small-decls-2** (5d9e3823f, VERIFIED tree a94e9cefdd37b326f4e02426b5cc037df98e9915, on main e2d5a694f =
-  #541; merge-tree clean on #542 a75d7c111; independent). D2Lang StrTable/strtable.cpp, D2Sound Src/D2SoundFast.cpp and
-  Unknown_00513A20.cpp, D2Glide Src/glCore.cpp and glVertex.cpp drop 42 private copies; lines appended to D2Lang.h (3),
-  D2Sound.h (15), D2Glide.h (14), D2DDrawApi.h (1), D2GameApi.h (1). Game.exe identical. Audit guard vs #541: no count
-  rose. Linkdebt vs a #541 build: 9,171 -> 9,171.
-- Sun Nov 29 07:36:59 PST 2026: **lane15/d2game-rest** (53844afb4, VERIFIED tree a358ebc7151881780fe75d14a500fc20cea3159a, on main e2d5a694f = #541;
-  merge-tree clean on #542; independent). D2Game PLAYER/PartyScreen.cpp, SKILLS/SkillAma.cpp and Unknown_00570420,
-  00596BB0, 0059F440, 005D1080, 005FD850 drop 25 private copies; 11 lines appended to D2GameFuncs.h, exactly 42 names with
-  no new forward declaration (with d2game-quests' 22 in #541, D2GameFuncs.h has grown by 64 since #540); three D2Game.h
-  lines take their definitions' prototypes (SUNIT_GetTargetUnit, D2GAME_GetSummonIdFromSkill, D2GAME_BOSSES_AssignUMod).
-  Game.exe identical. Audit guard vs #541: no count rose. Linkdebt vs a #541 build: 9,171 -> 9,168 (D2Game 1,072 -> 1,069).
-- Sun Nov 29 07:16:00 PST 2026: **lane15/d2common-free** (bf270c5ef, VERIFIED tree b8145eb57041ddd012ef5fc8a44854fe8d2fca86, on main cc9673091 =
-  #540; merge-tree clean on #541 e2d5a694f; independent). D2Common's COLLISN/Collisn.cpp, DATATBLS/HoradricCube.cpp,
-  DRLG/OutJung.cpp, ENVIRONMENT/Env.cpp, UNITS/UnitRoom.cpp, Unknown_0063F690.cpp and Unknown_00681000.cpp drop their private
-  copies of D2Common's own symbols; 19 lines appended to D2CommonInternal.h, exactly 64 names with no new forward
-  declaration, so no includer moves mod 64 (tools/namecount.py --diff lists no unit ahead of its first declaration).
-  DRLG/OutPlace.cpp is left (it moves when any of its own copies goes). Game.exe identical. Audit guard vs #540: no count
-  rose. Linkdebt vs a #540 build: 9,212 -> 9,212.
 ### Claimed
 
 - Sun Nov 29 11:25:13 PST 2026: building on 23ffdf83f, each one commit per folder or module, only files no open branch touches:
