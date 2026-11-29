@@ -10417,6 +10417,11 @@
      "name": "?GAME_LoadUiCelFile@@YIPAXPBD@Z"
     },
     {
+     "va": "0x00452130",
+     "length": 40,
+     "name": "?GAME_InitColors@@YAXXZ"
+    },
+    {
      "va": "0x00452160",
      "length": 1,
      "name": "?sub_00452160_Nop@@YAXXZ"
@@ -10494,7 +10499,7 @@
    ]
   },
   {
-   "file": "Source/D2Client/GAME/Game_0044B7B0.cpp",
+   "file": "Source/D2Client/GAME/Lng.cpp",
    "rank": 0,
    "functions": [
     {
@@ -10515,11 +10520,6 @@
      "va": "0x00451330",
      "length": 202,
      "name": "?GAME_LoadLngModule@@YAHXZ"
-    },
-    {
-     "va": "0x00452130",
-     "length": 40,
-     "name": "?GAME_InitColors@@YAXXZ"
     }
    ]
   },

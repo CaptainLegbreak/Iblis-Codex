@@ -4251,12 +4251,12 @@
    "lang": "cpp",
    "state": "included"
   },
-  "Source/D2Client/GAME/Game_0044B7B0.cpp": {
+  "Source/D2Client/GAME/Lng.cpp": {
    "bytes": 0,
    "definitions": 0,
    "externs": [],
    "fn_types": {},
-   "include": "gen/data/Source/D2Client/GAME/Game_0044B7B0.inc",
+   "include": "gen/data/Source/D2Client/GAME/Lng.inc",
    "lang": "cpp",
    "state": "included"
   },
