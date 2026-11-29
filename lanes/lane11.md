@@ -141,6 +141,8 @@ Lane 11's part of COORDINATOR "LANES 1 AND 11: NEW CHATS": (a) different_identif
 
 ### Status
 
+- 04:42 PT: d2client-game-3 and d2game-1 are on main (#536). d2common-1 and d2direct3d-4 Ready, clean on #536. Building diffid-small-4 (D2Gdi, D2BNClient, D2CMP, Fog, D2Glide, nine renames, each built alone) on #536. Still on backlog item 2; item 1 leftovers all sit in files with open branches.
+
 - 04:27 PT: backlog item 1 leftovers are all in files with open branches (457 files under live branches: every remaining rdata string and bss target), so parked; continuing backlog item 2: diffid-d2direct3d-4 Ready; D2Win next. Ready and clean on #535: d2client-game-3, d2game-1, d2common-1, d2direct3d-4.
 
 - 04:00 PT: three Ready (d2client-game-3, d2game-1, d2common-1), all clean on #535. D2Launch/D2Multi still blocked by lane 7/8/9 branches. Next: unsourced_data leftovers.
