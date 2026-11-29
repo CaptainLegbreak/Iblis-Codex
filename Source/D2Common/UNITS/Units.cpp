@@ -2742,7 +2742,7 @@ int __stdcall UNITS_GetMeleeRange(D2UnitStrc* hUnit)
     case UNIT_MONSTER: {
         D2MonStats2Txt* record = UNITS_GetMonStats2TxtRecordFromMonsterId(hUnit->dwClassId);
         if (!record) goto fail;
-        range = record->nSteps;
+        range = record->nMeleeRng;
         if (range == 255) {
             int weaponClass;
             COMPOSIT_GetWeaponClassId(hUnit, hUnit->pInventory, &weaponClass, -1, 1);

@@ -1408,7 +1408,7 @@ void __stdcall NPCMENU_SendTradeRequest(int bAlternate, int nFlags)
         if (nFlags & 4)
         {
             D2ItemsTxt* pItemsTxtRecord = DATATBLS_GetItemsTxtRecord(UNITS_GetClassIdInl(pUnit));
-            if (pItemsTxtRecord && pItemsTxtRecord->nField1A5)
+            if (pItemsTxtRecord && pItemsTxtRecord->nMultiBuy)
             {
                 nMode |= 0x80000000;
             }

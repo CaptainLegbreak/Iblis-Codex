@@ -1585,7 +1585,7 @@ int __stdcall ITEMS_CheckIfUseable(D2UnitStrc* pItem)
         pItemsTxtRecord = DATATBLS_GetItemsTxtRecord(pItem->dwClassId);
         D2_ASSERT(pItemsTxtRecord, 2500);
 
-        return pItemsTxtRecord->bFlag0x11D;
+        return pItemsTxtRecord->nUseable;
     }
 
     return 0;
