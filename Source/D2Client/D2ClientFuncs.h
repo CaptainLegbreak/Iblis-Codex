@@ -1321,3 +1321,6 @@ void __cdecl VIEW_DrawHelpButtons(); // 0x00495180
 void __cdecl INV_DrawHelpScreen(); // 0x004966C0
 void __cdecl INV_LoadPanelCels(); // 0x004967F0
 void __cdecl HIREABLES_FreePanelCels(); // 0x00496990
+void __fastcall TEXT_SetSpeechHoverText(D2UnitStrc* pUnit, int nStringId); // 0x004A0200
+void __fastcall sub_004DCE10_UpdateTimedHint(int nDelay, int nArg); // 0x004DCE10
+int __fastcall SKILLDESC_GetCyclicDistance(int nFrame, int nOffset, int nStepLength); // 0x004E4180

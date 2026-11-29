@@ -37,6 +37,7 @@
 #include "D2WinApi.h"
 #include "FogApi2.h"
 #include "D2WinApi2.h"
+#include "D2CommonApi2.h"
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
 
@@ -111,9 +112,6 @@ Unicode* __fastcall sub_005267E0(Unicode* pDest, const Unicode* pSource); // 0x0
 
 
 
-void __stdcall SKILLS_AssignSkill(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel, int bRemove, const char* szFile, int nLine); // 0x00647280
-
-
 extern int gnHoverTopX; // 0x00721E3C
 
 extern int gnHoverTopY; // 0x00721E40
@@ -145,15 +143,6 @@ extern int gdwGlobal_007BF23F; // 0x007BF23F
 
 extern unsigned char gaTable_007C0EA4[]; // 0x007C0EA4
 
-
-extern D2DataTablesStrc* sgptDataTables; // 0x00744304
-
-D2UnitStrc* __stdcall STATLIST_GetOwner(D2UnitStrc* pUnit, int* pStatNotDynamic); // 0x00625820
-
-void __stdcall STATLIST_MergeStatLists(D2UnitStrc* pTarget, D2UnitStrc* pUnit, int bType); // 0x00627910
-
-
-int __stdcall ENVIRONMENT_GetPeriodOfDayFromAct(D2DrlgActStrc* pAct, int* pBaseTime); // 0x0061C100
 
 void __stdcall sub_Z12_EmitUse(int nMin, int nMax, int bModified);
 
@@ -200,10 +189,6 @@ extern D2InventoryGridInfoStrc gtPlayerInvGrid; // 0x007BCB88
 void __fastcall sub_004786D0_SendPacket(char nHeader, int nArg1, int nArg2, int nArg3); // 0x004786D0
 
 
-
-int __stdcall UNITS_GetInventoryRecordId(D2UnitStrc* hUnit, int nInvPage, int bLoD); // 0x00621050
-
-unsigned int __stdcall ITEMS_GetBaseCode(D2UnitStrc* hItem); // 0x00628590
 
 int __stdcall sub_0062A0A0(D2UnitStrc* pItem); // 0x0062A0A0
 
@@ -299,10 +284,6 @@ void __fastcall sub_0046EE80_DrawCursorItem(D2UnitStrc* pItem, int nX, int nY); 
 void __stdcall sub_00483E40(D2UnitStrc* pItem, D2InventoryGridInfoStrc* pGrid, int nX, int nY); // 0x00483E40
 
 
-int __stdcall ITEMS_CheckIfSocketable(D2UnitStrc* pItem); // 0x00629900
-
-unsigned char __stdcall ITEMS_GetMaxSockets(D2UnitStrc* pItem); // 0x0062BC20
-
 extern unsigned int gSelectionState; // 0x007BCC50
 
 extern unsigned char gPaletteA;
@@ -349,14 +330,6 @@ static void __stdcall INV_GetItemDamageRange(D2UnitStrc* pItem, D2UnitStrc* pUni
 Unicode* __fastcall sub_00526F20(Unicode* pDst, const char* szSrc, int nMaxLength); // 0x00526F20
 
 void __fastcall sub_004521C0_SetTextColor(Unicode* pText, int nColor); // 0x004521C0
-
-
-
-
-int __stdcall ITEMS_CheckIfThrowable(D2UnitStrc* pItem); // 0x0062BA80
-
-
-
 
 
 
@@ -534,11 +507,7 @@ void __fastcall sub_004B9070(int nArg); // 0x004B9070
 
 
 
-int __stdcall INVENTORY_GetWieldType(D2UnitStrc* pUnit, D2InventoryStrc* pInventory); // 0x0063D340
-
 void __fastcall SKILLDESC_BuildSocketFillerText(D2UnitStrc* pItem, Unicode* pText, int nMaxLength); // 0x004E6850
-
-int __stdcall ITEMS_CanBeEquipped(D2UnitStrc* pItem); // 0x0062A4E0
 
 int __stdcall sub_0063B9D0(D2InventoryStrc* pInventory, D2UnitStrc* pItem, int nX, int nY, int nRecord, int* pOutX, int* pOutY, unsigned char nPage); // 0x0063B9D0
 
@@ -692,24 +661,10 @@ void __cdecl INV_FormatArgs(Unicode* pDest, const Unicode* pFormat, ...); // 0x0
 
 
 
-int __stdcall ITEMS_GetItemQuality(D2UnitStrc* pItem);                                                      // 0x00627E70
-
-
-unsigned short __stdcall ITEMS_GetSuffixId(D2UnitStrc* pItem, int nSuffix);                                 // 0x00627F80
-
 unsigned short __stdcall ITEMS_GetRarePrefixId(D2UnitStrc* pItem);                                          // 0x00627FE0
 
 unsigned short __stdcall ITEMS_GetRareSuffixId(D2UnitStrc* pItem);                                          // 0x00628040
 
-
-unsigned char __stdcall ITEMS_GetEarLevel(D2UnitStrc* pItem);                                               // 0x006283A0
-
-int __stdcall ITEMS_GetFileIndex(D2UnitStrc* pItem);                                                        // 0x00629DA0
-
-
-
-
-int __stdcall INVENTORY_GetItemCount(D2InventoryStrc* pInventory); // 0x0063CD60
 
 void __fastcall INV_BuildItemName(D2UnitStrc* pItem, Unicode* pText, int nMaxLength); // 0x0048C060
 
@@ -731,13 +686,6 @@ extern "C" __declspec(dllimport) short __stdcall GetAsyncKeyState(int vKey);
 void __fastcall sub_004DBEA0(D2UnitStrc* pUnit, int nArg2, int nArg3, unsigned int* pWidth, unsigned int* pHeight); // 0x004DBEA0
 
 unsigned char __stdcall ITEMS_GetInvPage(D2UnitStrc* pItem); // 0x00628250
-
-int __stdcall ITEMS_GetSockets(D2UnitStrc* hItem); // 0x006299B0
-
-
-
-
-
 
 int __stdcall INVENTORY_GetFreePosition(D2InventoryStrc* pInventory, D2UnitStrc* pItem, int nInventoryRecordId, int* pFreeX, int* pFreeY, unsigned char nPage); // 0x0063B850
 
@@ -950,8 +898,6 @@ extern int gaClassSpeedOffsets[][2]; // 0x00722078
 
 
 
-int __stdcall SKILLS_GetWeaponMasteryBonus(D2UnitStrc* pUnit, D2UnitStrc* pItem, D2SkillStrc* pSkill, int nType); // 0x00645830
-
 extern D2MercStatLineStrc gaMercStatLines[12]; // 0x007221A8
 
 static void INV_DrawMercStats(D2UnitStrc* pUnit); // 0x0048A990
@@ -972,8 +918,6 @@ void __fastcall MISSILE_AddSetStatePropText(D2UnitStrc* pUnit, D2UnitStrc* pItem
 
 
 
-
-int __stdcall MONSTERS_GetHirelingTypeId(D2UnitStrc* pUnit); // 0x0063EE90
 
 #define gnGlobal_007BCB5C (gtNpcInvGrid.nGridLeft)
 

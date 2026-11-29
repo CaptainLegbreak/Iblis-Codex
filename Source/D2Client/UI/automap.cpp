@@ -951,9 +951,6 @@ extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 
 extern "C" long __cdecl _time32(long* pTime); // 0x006850E6
 
 
-void __fastcall UnlinkAndFreeHeap(D2SMemHeapStrc** ppLink); // 0x00411A80
-
-
 void __stdcall FOG_Encode14BitsToString(unsigned char* pStream, unsigned short nValue); // 0x006BBF40
 
 extern _iobuf* gapLogFiles[20]; // 0x0075E790
@@ -1024,8 +1021,6 @@ struct D2AutomapPairStrc
 };
 
 
-extern D2DataTablesStrc* sgptDataTables; // 0x00744304
-
 extern "C" const char gszEmptyAssertText; // 0x006CC837
 
 
@@ -1044,8 +1039,6 @@ void __fastcall MONSTER_HandleMonsterCommand(int nCommand, D2UnitStrc* pUnit, D2
 
 
 
-
-int __stdcall STATLIST_UnitGetItemStatOrSkillStatValue(D2UnitStrc* pUnit, int nStatId, int nLayer); // 0x00625500
 
 unsigned int __stdcall ITEMS_CheckIfStackable(D2UnitStrc* pItem); // 0x006289F0
 

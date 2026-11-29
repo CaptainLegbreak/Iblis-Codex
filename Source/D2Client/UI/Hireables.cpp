@@ -38,9 +38,6 @@ int __stdcall D2GFX_GetResolutionMode(); // 0x004F5160
 
 
 
-extern D2DataTablesStrc* sgptDataTables; // 0x00744304
-
-
 static int gnPetIconPopupState;                                                                               // 0x007BEECC
 
 
