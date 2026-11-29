@@ -10,7 +10,7 @@ extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 extern "C" char* __cdecl strcpy(char* szDst, const char* szSrc);
 
 // 0x0060AEB0
-void __fastcall CelDataHashFreeEntry(D2CelDataHashStrc* pHash, D2CelDataHashEntryStrc* pEntry, D2PoolSystemStrc* pMemPool)
+inline void __fastcall CelDataHashFreeEntry(D2CelDataHashStrc* pHash, D2CelDataHashEntryStrc* pEntry, D2PoolSystemStrc* pMemPool)
 {
     if (pHash->pBuckets[pEntry->nKey] == pEntry)
         pHash->pBuckets[pEntry->nKey] = pEntry->pNext;

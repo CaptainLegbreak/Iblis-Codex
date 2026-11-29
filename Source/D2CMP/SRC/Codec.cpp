@@ -116,7 +116,7 @@ static inline int DccGetBitPos(D2CmpBitCursorStrc* pCursor)
 }
 
 // 0x0060B200
-static unsigned int __stdcall CodecReadBits(int nNumBits, D2CmpBitCursorStrc* pBitState)
+static inline unsigned int __stdcall CodecReadBits(int nNumBits, D2CmpBitCursorStrc* pBitState)
 {
     if (!nNumBits)
         return 0;
@@ -309,7 +309,7 @@ struct D2CmpByteMapArgStrc
 };
 
 // 0x0060B5F0
-static void __stdcall CodecBuildColorMaps(D2CmpByteMapArgStrc tInverse, const unsigned char* pFlags, D2CmpByteMapStrc* pForward)
+static inline void __stdcall CodecBuildColorMaps(D2CmpByteMapArgStrc tInverse, const unsigned char* pFlags, D2CmpByteMapStrc* pForward)
 {
     int i;
     int n;
