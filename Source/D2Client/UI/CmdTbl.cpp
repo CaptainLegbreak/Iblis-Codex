@@ -1260,10 +1260,6 @@ extern D2HotkeyCommandStrc gaHotkeyCommands[]; // 0x00712698
 
 extern D2HotkeyStrc gtHotkeys_007A6F90[NUM_HOTKEYS]; // 0x007A6F90
 
-extern HOTKEYCOMMANDFN gpfnWheelUp; // 0x007A7404
-
-extern HOTKEYCOMMANDFN gpfnWheelDown; // 0x007A7408
-
 extern HOTKEYCOMMANDFN gpfnMButtonDownCommand; // 0x007A6B10
 
 extern HOTKEYCOMMANDFN gpfnMButtonUpCommand; // 0x007A740C
@@ -1283,10 +1279,6 @@ void __cdecl CMDTBL_SaveHotkeyFile(); // 0x00469780
 void __cdecl CMDTBL_BindMouseHotkeys(); // 0x004694A0
 
 extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize);
-
-void __cdecl GAME_CloseAllPanels(); // 0x0044C6B0
-
-void __cdecl TEXT_ClearListFlags(); // 0x004A01E0
 
 
 void __stdcall CMDTBL_LoadKeyConfig(int bInstallDir); // 0x004698D0
@@ -1343,19 +1335,6 @@ enum D2C_CmdTblConstants
 
 
 
-int __cdecl AUTOMAP_GetAutomapLeft(); // 0x00457770
-
-int __fastcall AUTOMAP_SaveAutomapLeft(int nValue); // 0x00457780
-
-
-
-
-
-
-
-
-
-void __fastcall GAME_SetRunKeyHeld(int nValue); // 0x0044BE60
 
 
 
@@ -1367,7 +1346,12 @@ void __fastcall GAME_SetRunKeyHeld(int nValue); // 0x0044BE60
 
 
 
-void __cdecl INV_ResetEquipSounds(); // 0x0048A730
+
+
+
+
+
+
 
 
 
@@ -1925,10 +1909,6 @@ static inline int HOTKEY_CheckWheelKey(int nCommand, int nKey)
     return 1;
 }
 
-extern D2WheelCallbackFn gpfnWheelUp; // 0x007A7404
-
-extern D2WheelCallbackFn gpfnWheelDown; // 0x007A7408
-
 typedef int (__stdcall* D2FarProcFn)();
 
 
@@ -2102,10 +2082,6 @@ struct D2KeyConfigHeaderStrc
 
 
 
-
-extern char gszRealm[];                                                                    // 0x007A0500
-
-extern char gszClientCharName[];                                                                         // 0x007A05C4
 
 // 0x00469650
 static void* CMDTBL_OpenKeyFile(unsigned long dwDesiredAccess, unsigned long dwCreationDisposition)

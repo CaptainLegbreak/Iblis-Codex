@@ -983,8 +983,6 @@ void __stdcall AUTOMAP_BalanceLeftHeavy(D2AutomapCellStrc** ppRoot); // 0x004579
 
 void __stdcall AUTOMAP_BalanceRightHeavy(D2AutomapCellStrc** ppRoot); // 0x004579E0
 
-extern int gaAutomapCellTable[0x800]; // 0x007A3150
-
 typedef char NodeFlags[(OFFSET(PlayerNode, flags) == 4) ? 1 : -1];
 
 typedef char NodeNext[(OFFSET(PlayerNode, next) == 8) ? 1 : -1];
@@ -1014,12 +1012,8 @@ void* __fastcall Allocate(unsigned int bytes, const char* file, int line, unsign
 
 int __fastcall Release(void* allocation, const char* file, int line, unsigned int flags);
 
-void __fastcall SOUNDHDR_ReleaseCacheEntry(int index); // 0x004823E0
-
 
 const Unicode* __fastcall UI_GetLevelName(int nLevelId); // 0x00453E70
-
-void __fastcall ARCHIVE_FreeClientCellFile(void* pCel); // 0x00478A00
 
 
 
@@ -1041,10 +1035,6 @@ extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
 void __cdecl AUTOMAP_ReloadAutomapCels(); // 0x0045A2B0
 
-int __fastcall PLAYER_ApplyUnitCommand(int nCommand, D2UnitStrc* pUnit, D2UnitTargetStrc* pTarget, int nArg); // 0x00461250
-
-
-D2UnitGfxDataStrc* __fastcall CUNIT_GetGfxData(D2UnitStrc* pUnit); // 0x00463E10
 
 void __stdcall GFX_RemoveStateOverlay(D2UnitStrc* pUnit, D2UnitOverlayStrc* pOverlay); // 0x0046E040
 
@@ -1085,8 +1075,6 @@ int gbAutomapLeft;                                                              
 int gbAutomapLeftPrev;                                                                                     // 0x007A51E4
 
 extern int gbAutomapLeftSaved; // 0x007A51E8
-
-extern int gnBeltUiRecordRow; // 0x007A5218
 
 extern int gbUiRecordMode; // 0x007BEF98
 
@@ -1140,8 +1128,6 @@ void __stdcall STATLIST_MergeStatLists(D2UnitStrc* pTarget, D2UnitStrc* pUnit, i
 
 
 
-D2PacketListStrc* __fastcall CUNIT_GetPacketList(D2UnitStrc* pUnit); // 0x00464770
-
 
 
 int __fastcall sub_004B9A00(int nSoundId, int nArg1, int nArg2, int nArg3, int nArg4); // 0x004B9A00
@@ -1160,12 +1146,6 @@ D2UnitStrc* __stdcall INVENTORY_GetLeftHandWeapon(D2InventoryStrc* pInventory); 
 
 
 extern Unicode gwszHoverName[]; // 0x007A2F38
-
-extern int gnPanelSlideMode; // 0x007A5210
-
-extern int gnPanelSlideOffsetX; // 0x007A5214
-
-extern int gnPacketRecordSize; // 0x007A5230
 
 
 
@@ -1189,10 +1169,6 @@ struct D2AutomapSaveStrc;
 
 struct D2AutomapRecordStrc;
 
-
-void __cdecl GFX_FreeHashedFiles(); // 0x00470290
-
-int __cdecl VIEW_IsPetIconVisible(); // 0x00492C10
 
 int gnAutomapMode;                                                                                     // 0x007A5150
 
@@ -1226,8 +1202,6 @@ void* __cdecl AUTOMAP_OpenAutomapFile(); // 0x00457F40
 void __fastcall AUTOMAP_CountCells(D2AutomapCellStrc* pCells, unsigned int* pCount); // 0x00458440
 
 void __fastcall AUTOMAP_StoreCells(D2AutomapCellStrc* pCells); // 0x00458470
-
-extern D2AutomapRecordStrc* gpAutomapRecord; // 0x007A0638
 
 static void* gpAutomapSaveBuffer; // 0x007A5154
 
@@ -1304,8 +1278,6 @@ extern "C" int __cdecl sprintf(char* szDest, const char* szFormat, ...);
 
 
 
-extern char gszClientCharName[]; // 0x007A05C4
-
 extern "C" const char gszAutomapFile[]; // 0x006D66F0
 
 
@@ -1318,19 +1290,11 @@ int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
 
 
 
-const char* __cdecl WINMAIN_GetGameName(); // 0x0044B7C0
-
-const char* __cdecl WINMAIN_GetGamePassword(); // 0x0044B820
-
-const char* __cdecl WINMAIN_GetGameDescription(); // 0x0044B7F0
-
 
 // build: symbol ??__EgnAutomapWidth@@YAXXZ 0x006CAA90
 int gnAutomapWidth = gnScreenWidth; // 0x007A5220
 
 extern "C" __declspec(dllimport) int __stdcall wvsprintfA(char* szDest, const char* szFormat, va_list args); // 0x006CC4AC
-
-D2CelFileStrc* __fastcall ARCHIVE_LoadClientCellFile(const char* szFile, int nType); // 0x004788B0
 
 extern "C" size_t __cdecl strlen(const char* szString);
 
@@ -1350,8 +1314,6 @@ int __stdcall STATES_CheckStateMaskOnUnit(D2UnitStrc* pUnit, int nStateMask); //
 
 short __fastcall CUNIT_GetPlayerPartyId(D2UnitStrc* pUnit); // 0x00465400
 
-int __fastcall ROSTERPETS_GetPetRelation(int nUnitId); // 0x00478D90
-
 int __fastcall sub_00451F30_TestUnitFlag(D2UnitStrc* pUnit, int nFlag); // 0x00451F30
 
 
@@ -1366,12 +1328,6 @@ const char* __stdcall UNITS_GetPlayerName(D2UnitStrc* pUnit); // 0x006221A0
 
 
 
-int __fastcall ROSTER_GetLevelId(D2StoredUnitRecordStrc* pEntry); // 0x0047A1E0
-
-void __fastcall ROSTER_GetPosition(D2StoredUnitRecordStrc* pEntry, int* pX, int* pY); // 0x0047A1B0
-
-extern "C" const char* __fastcall ROSTER_GetEntryName(D2StoredUnitRecordStrc* pEntry); // 0x004795C0
-
 char gszRealm[32]; // 0x007A0500
 
 
@@ -1381,8 +1337,6 @@ char gszRealm[32]; // 0x007A0500
 int __fastcall MISSILE_SubmitMissileRequest(D2UnitStrc* pUnit, int nArg, int nX, int nY, int nArg3, int nArg4); // 0x004CDB40
 
 int gnAutomapTextY; // 0x007A51BC
-
-void __cdecl ARCHIVE_FilePrintf(void* hFile, const char* szFormat, ...); // 0x0045B960
 
 struct D2AutomapDrawStrc
 {
@@ -1394,10 +1348,6 @@ struct D2AutomapDrawStrc
     int nXOffset;
     int nYOffset;
 };
-
-int __cdecl UI_GetAutomapOffsetX();                                                                                 // 0x0045AFA0
-
-int __cdecl UI_GetAutomapOffsetY();                                                                                 // 0x0045AFB0
 
 void __fastcall AUTOMAP_DrawAutomapCells(D2AutomapCellStrc* pCell, D2AutomapDrawStrc* pInfo);                  // 0x00459440
 
@@ -3867,8 +3817,6 @@ static void AUTOMAP_DrawAutomapPartyMember(D2StoredUnitRecordStrc* pEntry)
 
 
 
-void __stdcall AUTOMAP_DrawUnitTileRect(D2UnitStrc* pUnit); // 0x0045B1E0
-
 
 
 
@@ -3907,12 +3855,6 @@ void __fastcall AUTOMAP_ProcessUnitPacketBuffer(D2UnitStrc* pUnit)
 }
 
 
-
-void __cdecl UI_DrawCenteredStrings();                                                            // 0x0045FFC0
-
-void __stdcall VIEW_DrawPanelCels(int nFrame1, int nFrame2);                                        // 0x00460060
-
-void __cdecl UI_DrawCenteredStringPair();                                                         // 0x004600F0
 
 
 

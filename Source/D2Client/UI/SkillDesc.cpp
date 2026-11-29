@@ -25,6 +25,7 @@ extern const int gaElemDamageColors[4]; // 0x006DBEE4
 #include "D2LevelTxt.h"
 #include "D2CommonApi2.h"
 #include "D2WinApi2.h"
+#include "D2CommonApi.h"
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
 
@@ -61,10 +62,6 @@ void __fastcall SOUNDINST_ArmHint(int nKey, int nGroup, int nOffset, unsigned in
 
 void __fastcall SOUNDINST_StopSound(int nHandle); // 0x004BA840
 
-int __fastcall SKILLDESC_RollPlayerSeed(int nRange); // 0x004E40A0
-
-extern "C" int __fastcall SKILLDESC_RandomInRange(int nMin, int nMax); // 0x004E4100
-
 static void SKILLDESC_AddEnvironSoundRefs(int nIndex); // 0x004E4240
 
 
@@ -76,12 +73,8 @@ extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
 
-D2SkillsTxt* __fastcall SCMD_GetSkillsTxtRecord(int nSkillId); // 0x0045C4B0
-
 D2MonStatsTxt* __fastcall DATATBLS_GetMonStatsTxtRecord(int nMonsterId); // 0x00451F80
 
-
-extern "C" D2CharStatsTxt* __fastcall INV_GetCharStatsTxtRecord(int nClass); // 0x004833E0
 
 
 void __fastcall TEXT_AppendUndeadDamageBonus(D2UnitStrc* pUnused, Unicode* wszOut, int nUnused); // 0x004E48B0
@@ -104,13 +97,9 @@ Unicode* __fastcall sub_005267E0(Unicode* pDst, const Unicode* pSrc); // 0x00526
 
 extern int gnTextOffset1; // 0x0072D8D4
 extern int gnTextOffset2; // 0x0072D8D0
-extern char gbTextOffsetInit; // 0x007C8C9C
-extern char gbSkillRefreshInit; // 0x007C8CA4
 extern D2CombinedStatIdStrc gaCombinedStatIds[]; // 0x0072CDD0
 
 extern D2FileIndexTextStrc gaFileIndexText[]; // 0x0072D6C0
-
-extern D2DataTablesStrc* sgptDataTables; // 0x00744304
 
 static int __stdcall SKILLDESC_GetStatDisplayValue(int nValue, D2ItemStatCostTxt* pRecord, D2UnitStrc* pUnit, int nStatId); // 0x004E4C50
 
@@ -163,8 +152,6 @@ typedef int (__fastcall* SKILLWEAPONFN)(D2UnitStrc* pUnit, int* pValue1, int* pV
 
 
 
-int __fastcall DATATBLS_ApplyRatio(int nValue, int nMultiplier, int nDivisor);                              // 0x00483360
-
 
 
 
@@ -189,8 +176,6 @@ int __stdcall SKILLDESC_AddProgressiveDamage(D2UnitStrc* pUnit, int* pMinDamage,
 
 
 static void __fastcall SKILLDESC_DrawDamageRange(int nMin, int nMax, int nColor, int nY, int nLeft, int nRight); // 0x004E96E0
-
-int __fastcall GAME_GetUnitClassId(D2UnitStrc*); // 0x00451F60
 
 
 
@@ -255,8 +240,6 @@ void __fastcall GAME_StrToUpper(Unicode*); // 0x00452180
 
 int __fastcall TEXT_SplitAtNewline(Unicode*, Unicode**); // 0x004A7660
 
-extern "C" int __fastcall PLRSKILLS_GetSkillUseState(D2UnitStrc*, D2SkillStrc*); // 0x004D9FC0
-
 static void __stdcall SKILLDESC_DrawNumberCentered(int nColor, int nLeft, int nY, int nRight, int nValue); // 0x004E9940
 
 #define TP gaSkillTextPositions
@@ -274,8 +257,6 @@ unsigned int __fastcall SEED_RollLimitedRandomNumber(D2SeedStrc* pSeed, int nMax
 
 
 
-D2UnitStrc* __fastcall MISSILE_CreateClientMissile(D2MissileStrc* pMissileParams); // 0x004CD540
-
 
 
 
@@ -284,8 +265,6 @@ void __fastcall sub_004BA790_ReleaseUnitSfx(void* pUnitSfx, D2UnitStrc* pUnit, i
 
 int __fastcall sub_004B9A00(int nSoundId, D2UnitStrc* pUnit, int nArg2, int nArg3, int nArg4); // 0x004B9A00
 
-
-D2ActiveRoomStrc* __fastcall COLLISION_GetRoomBySubTileCoordinates(D2ActiveRoomStrc* pRoom, int nSubtileX, int nSubtileY); // 0x00463740
 
 extern int gnChargedBoltTurnEvery; // 0x0072D98C
 
@@ -381,27 +360,6 @@ int __fastcall GAME_GetLadderFlag(); // 0x0044DCA0
 static int __stdcall SKILLDESC_AddSummonDamage(D2UnitStrc* pUnit, Unicode* wszText, int nSkillId, int nSkillLevel, D2SkillsTxt* pSkillsTxt); // 0x004ECCF0
 
 static int __stdcall SKILLDESC_AddMissileElemRate(D2UnitStrc* pUnit, Unicode* wszText, D2SkillsTxt* pSkillsTxt, int nMissileId, int nSkillLevel);
-
-
-short __stdcall ITEMS_GetStrengthBonus(D2UnitStrc* pItem); // 0x00629860
-
-short __stdcall ITEMS_GetDexBonus(D2UnitStrc* pItem); // 0x006298A0
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 static inline float GetEnvironVolume_Inline()

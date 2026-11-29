@@ -46,8 +46,6 @@ struct D2SpellSelSlotsStrc
 
 #pragma pack(pop)
 
-extern D2DataTablesStrc* sgptDataTables;                                                                     // 0x00744304
-
 D2SpellSelSlotsStrc gtHotkeySlots_007C0300;                                                           // 0x007C0300
 
 int gaSkillRowY[4];                                                                                 // 0x007C070C
@@ -57,8 +55,6 @@ extern unsigned int gdwBitMasks_006CE268[];                                     
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);                               // 0x00681EF0
 
 
-
-extern "C" int __fastcall PLRSKILLS_GetSkillUseState(D2UnitStrc* unit,D2SkillStrc* skill); // 0x004D9FC0
 
 
 void __fastcall SPELLSEL_DrawSkillSlot(D2SkillsTxt* pSkillsTxt, int nOwner, int nCharges, int nState, int nX, int nY, int bLeft); // 0x004A9870
@@ -118,8 +114,6 @@ struct D2UiCelFileStrc;
 
 
 extern D2UiCelFileStrc gaSkillIconCels[7]; // 0x00724AC0
-
-void __fastcall ARCHIVE_FreeClientCellFile(void* pCel); // 0x00478A00
 
 unsigned char gnCharClass; // 0x007A0522
 

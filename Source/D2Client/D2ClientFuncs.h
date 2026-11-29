@@ -1024,3 +1024,69 @@ extern int gnWeatherSoundId; // 0x007C8C8C
 extern int gnEnvironAmbientId; // 0x007C8C90
 extern unsigned int gnAmbientDelay; // 0x007C8C94
 extern unsigned int gnAmbientTick; // 0x007C8C98
+const char* __cdecl WINMAIN_GetGameName(); // 0x0044B7C0
+const char* __cdecl WINMAIN_GetGameDescription(); // 0x0044B7F0
+const char* __cdecl WINMAIN_GetGamePassword(); // 0x0044B820
+int __cdecl WINMAIN_IsHardcore(); // 0x0044B850
+void __fastcall GAME_SetRunKeyHeld(int nValue); // 0x0044BE60
+void __cdecl GAME_CloseAllPanels(); // 0x0044C6B0
+int __cdecl AUTOMAP_GetAutomapLeft(); // 0x00457770
+int __fastcall AUTOMAP_SaveAutomapLeft(int nValue); // 0x00457780
+int __cdecl UI_GetAutomapOffsetX(); // 0x0045AFA0
+int __cdecl UI_GetAutomapOffsetY(); // 0x0045AFB0
+void __stdcall AUTOMAP_DrawUnitTileRect(D2UnitStrc* pUnit); // 0x0045B1E0
+void __cdecl ARCHIVE_FilePrintf(void* hFile, const char* szFormat, ...); // 0x0045B960
+void __cdecl UI_DrawCenteredStrings(); // 0x0045FFC0
+void __stdcall VIEW_DrawPanelCels(int nFrame1, int nFrame2); // 0x00460060
+void __cdecl UI_DrawCenteredStringPair(); // 0x004600F0
+int __fastcall PLAYER_ApplyUnitCommand(int nCommand, D2UnitStrc* pUnit, D2UnitTargetStrc* pTarget, int bForce); // 0x00461250
+D2PacketListStrc* __fastcall CUNIT_GetPacketList(D2UnitStrc* pUnit); // 0x00464770
+void __cdecl GFX_FreeHashedFiles(); // 0x00470290
+int __fastcall ROSTERPETS_GetPetRelation(int nUnitId); // 0x00478D90
+int __fastcall ROSTERPETS_HasPets(D2UnitStrc* pOwner); // 0x00478F70
+extern "C" const char* __fastcall ROSTER_GetEntryName(D2StoredUnitRecordStrc* pEntry); // 0x004795C0
+int __fastcall ROSTER_GetClassId(D2StoredUnitRecordStrc* pEntry); // 0x00479BA0
+int __fastcall ROSTER_GetPartyFlags(D2StoredUnitRecordStrc* pEntry); // 0x00479D20
+void __fastcall ROSTER_GetPosition(D2StoredUnitRecordStrc* pEntry, int* pX, int* pY); // 0x0047A1B0
+int __fastcall ROSTER_GetLevelId(D2StoredUnitRecordStrc* pEntry); // 0x0047A1E0
+int __fastcall ROSTER_HasPartyMate(D2UnitStrc* pUnit); // 0x0047A2C0
+int __fastcall ROSTER_IsMaleClass(D2StoredUnitRecordStrc* pEntry); // 0x0047A670
+int __fastcall MINIPANEL_IsInMiniPanelRect(int nX, int nY); // 0x0047F190
+void __cdecl INV_ResetEquipSounds(); // 0x0048A730
+int __cdecl VIEW_IsPetIconVisible(); // 0x00492C10
+void __cdecl TEXT_ClearListFlags(); // 0x004A01E0
+extern "C" int __fastcall PLRSKILLS_GetSkillUseState(D2UnitStrc* unit,D2SkillStrc* skill); // 0x004D9FC0
+extern "C" int __fastcall SKILLDESC_RandomInRange(int nMin, int nMax); // 0x004E4100
+extern char gszRealm[32]; // 0x007A0500
+extern D2AutomapRecordStrc* gpAutomapRecord; // 0x007A0638
+extern int gaAutomapCellTable[0x800]; // 0x007A3150
+extern int gnPanelSlideMode; // 0x007A5210
+extern int gnPanelSlideOffsetX; // 0x007A5214
+extern int gnPacketRecordSize; // 0x007A5230
+extern D2WheelCallbackFn gpfnWheelUp; // 0x007A7404
+extern D2WheelCallbackFn gpfnWheelDown; // 0x007A7408
+extern unsigned char gnLifeColorHigh; // 0x007BEED0
+extern unsigned char gnLifeColorMid; // 0x007BEED1
+extern unsigned char gnLifeColorLow; // 0x007BEED2
+extern unsigned char gbLifeColorsInit; // 0x007BEED3
+extern int gnGlobal_007BEED4; // 0x007BEED4
+extern unsigned char gbOpenMercInvPending; // 0x007BEEE4
+extern unsigned char gnHelpShadeColor; // 0x007BEEF8
+extern int gdwGlobal_007BEEFC; // 0x007BEEFC
+extern int gnGlobal_007BEF04; // 0x007BEF04
+extern int gbHelpButtonVisible; // 0x007BEF08
+extern void* gpBorderFrameCel; // 0x007BEF18
+extern void* gpCtrlPnl7Cel; // 0x007BEF1C
+extern void* gp800CtrlPnl7Cel; // 0x007BEF74
+extern int gbBeltRowsShown; // 0x007BEFA0
+extern unsigned char gnTextColorA; // 0x007BEFBB
+extern unsigned char gnTextColorB; // 0x007BEFE4
+extern void* gpPanelQuadCel; // 0x007BF018
+extern void* gpPartyButtonsCel; // 0x007BF01C
+extern void* gpInvGoldBtnCel; // 0x007BF024
+extern void* gpPartyBarCel; // 0x007BF028
+extern int gbRosterMode; // 0x007BF038
+extern D2TextBoxStrc* gpMainTextBox; // 0x007BF1A8
+extern int gdwGlobal_007C0E5C; // 0x007C0E5C
+extern char gbTextOffsetInit; // 0x007C8C9C
+extern char gbSkillRefreshInit; // 0x007C8CA4

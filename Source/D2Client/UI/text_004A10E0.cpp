@@ -10,25 +10,22 @@
 #include "D2LangApi.h"
 #include "D2ClientTextBox.h"
 #include "D2WinSplitText.h"
+#include "D2GfxApi.h"
 
 
 void __fastcall GAME_ResetMouseState(); // 0x0044DA40
 D2SoundStrc* __fastcall SOUNDINST_FindSoundHandle(int nSound); // 0x004B9610
 void __fastcall SOUNDINST_ArmHint(D2SoundStrc* pSound, int nZero, int nZero2, int nMode); // 0x004B9EF0
-extern "C" void __fastcall NPCMENU_ClearNpcInventoryAndSound(int nUnitId); // 0x004B3830
 void __fastcall SELECT_SetSelectionRect(D2RectStrc* pRect); // 0x00467430
 D2TextBoxStrc* __fastcall TEXT_CreateTextBox(const Unicode* pText, int nMode); // 0x004A05E0
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 int __fastcall sub_004B9A00(int nSound, D2UnitStrc* pUnit, int nMode, int nZero, int nZero2); // 0x004B9A00
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(); // 0x006CC260
-void* __cdecl WINDOW_GetWindow(); // 0x004F59A0
 void __fastcall SCMD_RegisterMsgHandlers(void* hWnd, void* pHandlers, int nCount); // 0x00451DB0
 
 extern const char gszTextSourceFile[]; // 0x006DA13C
 extern unsigned char gaTextMsgHandlers[]; // 0x00722600
 extern D2TextBoxStrc* gpTextBox; // 0x007BF0A4
-extern D2TextBoxStrc* gpMainTextBox; // 0x007BF1A8
-extern int gbTextBoxDone; // 0x007BF1BC
 extern int gnPreviousTextActive_007BF1C4; // 0x007BF1C4
 static int gnHandlersSet_007BF27C; // 0x007BF27C
 

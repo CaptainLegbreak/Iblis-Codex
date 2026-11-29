@@ -57,8 +57,6 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(); // 0x00
 
 
 
-int __fastcall MINIPANEL_IsInMiniPanelRect(int nX, int nY); // 0x0047F190
-
 
 int __fastcall SOUNDINST_PlaySound(int nSoundId, D2UnitStrc* pUnit, int nDelay, int nArg3, int nArg4); // 0x004B9A00
 
@@ -136,8 +134,6 @@ void __fastcall AUTOMAP_UnregisterHandlerTable(void* hWnd, D2MsgHandlerEntryStrc
 
 void __fastcall SELECT_SetSelectionRect(D2RectStrc* pRect); // 0x00467430
 
-void __fastcall ARCHIVE_FreeClientCellFile(void* pCel); // 0x00478A00
-
 extern int gnGlobal_007273F4; // 0x007273F4
 
 extern int gnGlobal_00727400; // 0x00727400
@@ -165,8 +161,6 @@ static int gnDialogCount; // 0x007C0E5C
 
 extern const char* gaszDialogCels[]; // 0x007274AC
 
-D2CelFileStrc* __fastcall ARCHIVE_LoadClientCellFile(const char* szFile, int nType); // 0x004788B0
-
 extern "C" int __cdecl sprintf(char* szDest, const char* szFormat, ...); // 0x006823FD
 
 D2CelStrc* __stdcall CelGetHandle(D2GfxDataStrc* pContext); // 0x00601840
@@ -180,11 +174,7 @@ void __stdcall DIALOG_LButtonUpMsg(SMSGHANDLER_PARAMS* pMsg);
 
 void __stdcall DIALOG_LButtonDownMsg(SMSGHANDLER_PARAMS* pMsg);
 
-void __stdcall TEXTURE_CelDraw(D2GfxDataStrc* pData, int nXPos, int nYPos, unsigned int dwGamma, int eDrawMode, unsigned char* pPalette); // 0x004F6480
-
 void __fastcall AUTOMAP_DrawFramedBox(int nX, int nY, int nWidth, int nHeight, int nArg5, int nArg6); // 0x0046EFD0
-
-void __fastcall UI_DrawRectangleBorder(D2RectStrc* pRect); // 0x00452E50
 
 
 void* __cdecl UI_GetFocusCel(); // 0x00453AB0
@@ -194,8 +184,6 @@ int gnSelectionFrame; // 0x007C0E50
 int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
 
 
-
-extern int gdwGlobal_007C0E5C; // 0x007C0E5C
 
 extern int gdwGlobal_007C0E54; // 0x007C0E54
 
