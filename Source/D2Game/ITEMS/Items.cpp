@@ -1895,8 +1895,12 @@ D2UnitStrc* __fastcall ITEMS_FindQuestItem(D2GameStrc* pGame, D2UnitStrc* pUnit,
     return 0;
 }
 
+// __forceinline: the image has this function out of line here and expanded in D2GAME_CreateItemUnit (0x00559CE0).
+// As a plain `inline` the compiler calls it there: it is over the size it expands on its own, and the allowance
+// a constant argument earns (the call passes 0) is lost because nLevelId is assigned. With nLevelId copied to a
+// local it is expanded, but this copy then tests edx where the image tests edi (+0x3C).
 // 0x00558200
-int __fastcall ITEMS_GetItemLevelForNewItem(D2UnitStrc* pUnit, int nLevelId)
+__forceinline int __fastcall ITEMS_GetItemLevelForNewItem(D2UnitStrc* pUnit, int nLevelId)
 {
     if (pUnit)
     {
@@ -3420,6 +3424,52 @@ D2UnitStrc* __fastcall D2GAME_DropItemAtUnit(D2GameStrc* ptGame, D2UnitStrc* pUn
 inline unsigned __int64 Roll(D2UnitStrc* pUnit) {
  unsigned __int64 seed=pUnit->pSeed.nHighSeed+0x6AC690C5i64*pUnit->pSeed.nLowSeed;
  pUnit->pSeed.nHighSeed=(unsigned)(seed>>32);pUnit->pSeed.nLowSeed=(unsigned)seed;return seed;
+}
+
+// 0x00559CE0
+D2UnitStrc* __fastcall D2GAME_CreateItemUnit(D2UnitStrc* pPlayer, int nItemId, D2GameStrc* pGame, int nSpawnTarget, int nQuality, int bNoSockets, int bNoEthereal, int nItemLevel, int bUseSeed, int dwSeed, int dwItemSeed)
+{
+    if (nItemLevel <= 0)
+    {
+        nItemLevel = 1;
+    }
+
+    D2ItemDropStrc itemDrop = {};
+    itemDrop.wItemFormat = pGame->wItemFormat;
+    itemDrop.pSeed = 0;
+    itemDrop.nSpawnType = nSpawnTarget;
+    itemDrop.nX = 0;
+    itemDrop.nY = 0;
+    itemDrop.pRoom = 0;
+    itemDrop.nQuality = nQuality;
+    itemDrop.dwFlags2 |= (bNoEthereal ? ITEMDROPFLAG_NEVERETH : 0) | (bNoSockets ? ITEMDROPFLAG_NOSOCKETS : 0);
+    itemDrop.nId = nItemId;
+    itemDrop.pUnit = pPlayer;
+    itemDrop.pGame = pGame;
+    itemDrop.wUnitInitFlags = 1;
+    itemDrop.dwSeed = dwSeed;
+    itemDrop.dwItemSeed = dwItemSeed;
+
+    if (nItemLevel == -1)
+    {
+        itemDrop.nItemLvl = ITEMS_GetItemLevelForNewItem(pPlayer, 0);
+    }
+    else
+    {
+        itemDrop.nItemLvl = nItemLevel;
+    }
+
+    if (itemDrop.nItemLvl <= 0)
+    {
+        itemDrop.nItemLvl = 1;
+    }
+
+    D2UnitStrc* pItem = D2GAME_CreateItemEx(pGame, &itemDrop, bUseSeed);
+    if (pItem)
+    {
+        ITEMS_SetItemFlag(pItem, 0x10, 1);
+    }
+    return pItem;
 }
 
 // 0x00559E30
