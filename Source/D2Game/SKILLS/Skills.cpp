@@ -238,7 +238,7 @@ int __fastcall SKILLS_SchedulePeriodicSkill(D2GameStrc* pGame, D2UnitStrc* pUnit
 
 typedef int (__fastcall *SkillCallback)(D2GameStrc*, D2UnitStrc*, int, int);
 
-extern const SkillCallback gpSkillCallbacks_007322B0[]; // 0x007322B0
+extern SkillCallback gpfnSkillSrvDoFunctions[]; // 0x007322B0
 
 extern "C" D2StatesTxt* __fastcall GAME_GetStatesTxtRecord(int nStateId); // 0x00452040
 
@@ -2072,7 +2072,7 @@ static inline SkillCallback GetSkillCallback(short nIndex)
         return 0;
     if (nIndex >= 191)
         return 0;
-    return gpSkillCallbacks_007322B0[nIndex];
+    return gpfnSkillSrvDoFunctions[nIndex];
 }
 
 // 0x0056CC20
