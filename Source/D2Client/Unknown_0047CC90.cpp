@@ -729,7 +729,7 @@ inline void __fastcall ESCMENU_PerspectiveChanged(D2OptionEntryStrc* pEntry, SMS
     SRegSaveValue("Diablo II", "Perspective", 0, pEntry->nValue);
     D2GFX_SetPerspective(pEntry->nValue);
 // build: symbol ?VIEW_SetViewRects@* 0x00476000
-    VIEW_SetViewRects(gpClientView, 0, 0, gnAutomapWidth, gnAutomapHeight_007A521C);
+    VIEW_SetViewRects(gpClientView, 0, 0, gnAutomapWidth, gnAutomapHeight);
 }
 
 // 0x0047D180
@@ -1307,20 +1307,20 @@ void __stdcall ESCMENU_DrawOptionSlider(D2OptionEntryStrc* pEntry, int nY, int n
 {
     const int* pbEnabled = &pEntry->bEnabled;
     int nScreenY = gpOptionHeader->nY + nY;
-    nY = bSmall ? (gnScreenWidth_0071146C / 2) - 145 : (gnScreenWidth_0071146C / 2) - 60;
+    nY = bSmall ? (gnScreenWidth / 2) - 145 : (gnScreenWidth / 2) - 60;
     int nKnobX = nY - (int)(-265.0 / (float)(pEntry->nValues - 1) * (float)pEntry->nValue);
     int nKnobY = nScreenY - !*pbEnabled - 1;
     int nWidth = nKnobX - nY + 12;
     const int nBoxY = nScreenY - 30;
-    int nBoxX = bSmall ? (gnScreenWidth_0071146C / 2) - 144 : (gnScreenWidth_0071146C / 2) - 59;
+    int nBoxX = bSmall ? (gnScreenWidth / 2) - 144 : (gnScreenWidth / 2) - 59;
     AUTOMAP_DrawFramedBox(nBoxX, nBoxY, nWidth, 30, 0, *pbEnabled ? 1 : 2);
     AUTOMAP_DrawFramedBox(nBoxX + nWidth, nBoxY, 289 - nWidth, 30, 0, *pbEnabled != 0);
 
-    int nCellX = gnScreenWidth_0071146C / 2 + 230;
+    int nCellX = gnScreenWidth / 2 + 230;
     int nFrame = 2;
     if (bSmall)
     {
-        nCellX = gnScreenWidth_0071146C / 2;
+        nCellX = gnScreenWidth / 2;
         nFrame = 1;
     }
 

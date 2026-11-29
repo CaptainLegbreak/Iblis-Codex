@@ -564,7 +564,7 @@ inline void* operator new(unsigned int, void* pWhere) { return pWhere; }
 
 #define gbDownPressed_007C0290 (gaPressed[2])
 
-#define KEYCFG_X ((gnScreenWidth_0071146C - 620) / 2)
+#define KEYCFG_X ((gnScreenWidth - 620) / 2)
 
 #define KEYCFG_Y ((gnAutomapHeight - 420) / 2)
 

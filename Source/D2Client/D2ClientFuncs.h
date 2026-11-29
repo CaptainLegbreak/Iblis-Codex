@@ -866,7 +866,7 @@ extern int gbPositionalSound; // 0x007A061C
 extern D2DrlgActStrc* gpAct; // 0x007A0634
 extern int gnPanelOffsetX; // 0x007A2858
 extern int gnPanelOffsetY; // 0x007A285C
-extern int gnAutomapHeight_007A521C; // 0x007A521C
+extern int gnAutomapHeight; // 0x007A521C
 extern int gnAutomapWidth; // 0x007A5220
 extern int gnGlobal_007BCAF0; // 0x007BCAF0
 extern int gnInvPanelMode; // 0x007BCBF0

@@ -68,7 +68,7 @@ void __fastcall TEXT_ShowNpcMessage(D2UnitStrc* pUnit, unsigned short nMessage, 
 {
     gtTextState.bTextSide = 0;
     gnTextTop = 12;
-    gnTextLeft = (gnScreenWidth_0071146C - 325) / 2;
+    gnTextLeft = (gnScreenWidth - 325) / 2;
     gtTextState.bTextSound = 0;
     GAME_ResetMouseState();
     if (gnHintId)

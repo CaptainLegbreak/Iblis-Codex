@@ -105,7 +105,7 @@ int __cdecl NPCMENU_ShowMainMenu()
         return 0;
     }
 
-    gtNpcMenu.pHireDialog = DIALOG_CreateDialog((gnScreenWidth - 0x1EA) / 2, gnAutomapHeight_007A521C / 2 - 0xC3,
+    gtNpcMenu.pHireDialog = DIALOG_CreateDialog((gnScreenWidth - 0x1EA) / 2, gnAutomapHeight / 2 - 0xC3,
         (int)NPCMENU_CloseHireDialog, 0, 0, 0, 0, 0x1EA, 0x15E, 0, 1);
     ROSTER_SetCtrlState(gtNpcMenu.pHireDialog, 1);
 
@@ -115,7 +115,7 @@ int __cdecl NPCMENU_ShowMainMenu()
     DIALOG_AddTextLine(gtNpcMenu.pHireDialog, wszGold, 0x15, 0, 4, 1, 0, 0);
     DIALOG_AddTextLine(gtNpcMenu.pHireDialog, D2LANG_GetStringFromTblIndex(0xD48), 0x13B, 0, 0, 1, NPCMENU_CloseHireDialog, 1);
 
-    gtNpcMenu.pListBox = new ListBoxWrapper((gnScreenWidth - 0x1EA) / 2, gnAutomapHeight_007A521C / 2 - 0xA0, 0x1EA,
+    gtNpcMenu.pListBox = new ListBoxWrapper((gnScreenWidth - 0x1EA) / 2, gnAutomapHeight / 2 - 0xA0, 0x1EA,
         0x118, 6, 0, 1, (int)NPCMENU_HireMercHandler, 0);
     if (!gtNpcMenu.pListBox)
     {
