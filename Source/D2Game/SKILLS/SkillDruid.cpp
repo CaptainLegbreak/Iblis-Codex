@@ -1920,8 +1920,8 @@ void __fastcall AITHINK_Fn061_Hireable(D2GameStrc* pGame, D2UnitStrc* pUnit, D2A
         AITACTICS_WalkCloseToUnit(pGame, pUnit, 5);
         return;
     }
-    int nRegion = D2Common_10095(UNITS_GetRoom(pOwner), CLIENTS_GetUnitX(pOwner), CLIENTS_GetUnitY(pOwner));
-    if (D2Common_10095(UNITS_GetRoom(pUnit), CLIENTS_GetUnitX(pUnit), CLIENTS_GetUnitY(pUnit)) != nRegion)
+    int nRegion = DUNGEON_GetCoordListIndex(UNITS_GetRoom(pOwner), CLIENTS_GetUnitX(pOwner), CLIENTS_GetUnitY(pOwner));
+    if (DUNGEON_GetCoordListIndex(UNITS_GetRoom(pUnit), CLIENTS_GetUnitX(pUnit), CLIENTS_GetUnitY(pUnit)) != nRegion)
     {
         AITHINK_PetMove(pGame, pOwner, pUnit, 0, 1, 60, 0);
         return;

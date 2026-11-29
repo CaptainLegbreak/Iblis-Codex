@@ -173,7 +173,7 @@ void __fastcall WALL2_PrepareWallCells(D2ViewStrc* pCtx, int nValue)
     tArg.pRoom = CUNIT_GetPlayerRoom();
     s_nPlayerX = GetUnitXPosition_Inline(pPlayer) / 5;
     s_nPlayerY = GetUnitYPosition_Inline(pPlayer) / 5;
-    s_nCollision = D2Common_10095(UNITS_GetRoom(pPlayer), GetUnitXPosition_Inline(pPlayer), GetUnitYPosition_Inline(pPlayer));
+    s_nCollision = DUNGEON_GetCoordListIndex(UNITS_GetRoom(pPlayer), GetUnitXPosition_Inline(pPlayer), GetUnitYPosition_Inline(pPlayer));
 // build: symbol ?DUNGEON_CallRoomCallback@* 0x00619BD0
     DUNGEON_CallRoomCallback(tArg.pRoom, WALL2_VisitRoom, &tArg);
 }

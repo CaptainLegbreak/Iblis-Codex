@@ -3034,14 +3034,14 @@ int __fastcall D2GAME_AI_PetMove(D2GameStrc* pGame, D2UnitStrc* pOwner, D2UnitSt
         {
             unsigned char nDirection = UNITS_GetDirectionToCoords(pOwner, nLastX, nLastY);
             nDirection = INVENTORY_GetEightWayDirection(nDirection);
-            int nCollision = D2Common_10095(UNITS_GetRoom(pOwner), CLIENTS_GetUnitX(pOwner), CLIENTS_GetUnitY(pOwner));
+            int nCollision = DUNGEON_GetCoordListIndex(UNITS_GetRoom(pOwner), CLIENTS_GetUnitX(pOwner), CLIENTS_GetUnitY(pOwner));
             for (int i = 0; i < 8; ++i) {
                 int nOffsetX;
                 int nOffsetY;
                 INVENTORY_GetDirectionDelta(gnPetDirections[nDirection], &nOffsetX, &nOffsetY);
                 nTargetX = nLastX + 8 * nOffsetX;
                 nTargetY = nLastY + 8 * nOffsetY;
-                if (D2Common_10095(UNITS_GetRoom(pOwner), nTargetX, nTargetY) == nCollision) {
+                if (DUNGEON_GetCoordListIndex(UNITS_GetRoom(pOwner), nTargetX, nTargetY) == nCollision) {
                     AITACTICS_SetAiParam(pUnit, 0, nVelocity, 40);
                     if (bRun) {
                         if (AITACTICS_RunToTargetCoordinatesDeleteAiEvent(pGame, pUnit, nTargetX, nTargetY)) return 1;
@@ -3183,8 +3183,8 @@ int __fastcall AITHINK_TryPetFollowOwner(D2GameStrc* pGame, D2UnitStrc* pUnit, D
             return D2GAME_AI_PetMove(pGame, pOwner, pUnit, 3, 0, 0, nRange);
         goto ReturnZero;
     }
-    nOwnerCollision = D2Common_10095(UNITS_GetRoom(pOwner), GetUnitX(pOwner), GetUnitY(pOwner));
-    nUnitCollision = D2Common_10095(UNITS_GetRoom(pUnit), GetUnitX(pUnit), GetUnitY(pUnit));
+    nOwnerCollision = DUNGEON_GetCoordListIndex(UNITS_GetRoom(pOwner), GetUnitX(pOwner), GetUnitY(pOwner));
+    nUnitCollision = DUNGEON_GetCoordListIndex(UNITS_GetRoom(pUnit), GetUnitX(pUnit), GetUnitY(pUnit));
     nFirstX = D2COMMON_10175_PathGetFirstPointX(pPath);
     nFirstY = D2COMMON_10176_PathGetFirstPointY(pPath);
     nLastX = PATH_GetFinalTargetX(pPath);
@@ -3919,14 +3919,14 @@ void __fastcall AITHINK_SpecialState13_Countess(D2GameStrc* pGame, D2UnitStrc* p
         pCmd->nCmdParam[1] = GetX(pUnit);
         pCmd->nCmdParam[2] = GetY(pUnit);
     }
-    int nRegion = D2Common_10095(pRoom, pCmd->nCmdParam[1], pCmd->nCmdParam[2]);
-    if (nRegion != D2Common_10095(pRoom, GetX(pUnit), GetY(pUnit)))
+    int nRegion = DUNGEON_GetCoordListIndex(pRoom, pCmd->nCmdParam[1], pCmd->nCmdParam[2]);
+    if (nRegion != DUNGEON_GetCoordListIndex(pRoom, GetX(pUnit), GetY(pUnit)))
     {
         MONSTERMODE_SetVelocityParams(GetAiParam(pUnit), 1, 0, 0);
         if (AITACTICS_RunToTargetCoordinates(pGame, pUnit, pCmd->nCmdParam[1], pCmd->nCmdParam[2])) return;
         D2GAME_EVENTS_Delete(pGame, pUnit, 2, 0);
     }
-    if (nRegion != D2Common_10095(pRoom, GetX(pTarget), GetY(pTarget)))
+    if (nRegion != DUNGEON_GetCoordListIndex(pRoom, GetX(pTarget), GetY(pTarget)))
     {
         if (CLIENTS_GetUnitX(pUnit) == pCmd->nCmdParam[1] && CLIENTS_GetUnitY(pUnit) == pCmd->nCmdParam[2])
         {

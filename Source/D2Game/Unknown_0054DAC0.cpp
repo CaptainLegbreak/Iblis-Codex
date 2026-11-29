@@ -212,7 +212,7 @@ int __fastcall MONSTERREGION_FindSpawnLocation(D2GameStrc* pGame, D2ActiveRoomSt
         D2UnitStrc* pMonster;
         if (bHasArea)
         {
-            if (D2Common_10095(pRoom, nPosX, nPosY) != nAreaIndex)
+            if (DUNGEON_GetCoordListIndex(pRoom, nPosX, nPosY) != nAreaIndex)
             {
                 continue;
             }
@@ -272,7 +272,7 @@ int __stdcall MONSTERREGION_FindFormationSpawnLocation(D2GameStrc* pGame, D2Acti
             D2UnitStrc* pMonster;
             if (bHasArea)
             {
-                if (D2Common_10095(pRoom, pOffset->nX + nPosX, pOffset->nY) != nAreaIndex)
+                if (DUNGEON_GetCoordListIndex(pRoom, pOffset->nX + nPosX, pOffset->nY) != nAreaIndex)
                 {
                     bPlaced = 0;
                     break;
