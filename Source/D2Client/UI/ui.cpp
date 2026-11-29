@@ -803,7 +803,7 @@ void __fastcall CUNIT_DisableGoldButton(int nMode);                             
 
 D2ClientDialogStrc* __fastcall DIALOG_CreateDialogFromFile(int nX, int nY, int (__cdecl* pfnCallback)(), int nArg4, int nArg5, int nArg6); // 0x004B7CD0
 
-void __fastcall ROSTER_SetCtrlState(void* pPanel, int nValue);                                                     // 0x004B8370
+void __fastcall ROSTER_SetCtrlState(D2ClientDialogStrc* pDialog, int nValue);                                                     // 0x004B8370
 
 void __fastcall DIALOG_AddTextLine(D2ClientDialogStrc* pDialog, const Unicode* wszText, int nHeight, int nArg4, int nType, int nFont, int (__cdecl* pfnCallback)(), int bEnabled); // 0x004B85F0
 
