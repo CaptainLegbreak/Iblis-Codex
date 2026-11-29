@@ -32,6 +32,7 @@
 #include "D2HellApi.h"
 #include "D2MCPClientApi.h"
 #include "D2WinApi2.h"
+#include "D2GameApi.h"
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
 
@@ -73,27 +74,17 @@ int gnStateStackCount; // 0x007A044C
 
 
 
-extern int gbClickHandled; // 0x007A0658
-
-extern int gbCinematicExit; // 0x007A0674
-
 extern int gnBeltUiRecordRow; // 0x007A5218
 
 
 
 
 
-extern D2McpCallbackFn gpfnMcpPacket08Callback; // 0x007992F8
-
-extern D2McpCallbackFn gpfnMcpPacket09Callback; // 0x007992FC
-
 D2ConfigStrc* gpClientConfig; // 0x007A0438
 
 int gbRunKeyHeld; // 0x007A065C
 
 int gbAlwaysRun; // 0x007A0660
-
-extern int gbStandStillHeld; // 0x007A0664
 
 struct D2AutomapRecordStrc;
 
@@ -140,21 +131,9 @@ void __fastcall CUNIT_SetPlayerUnit(D2UnitStrc* pUnit); // 0x00463D90
 
 
 
-void __cdecl DLIGHTMAP_ClearLightGrid();                                                                                // 0x00474790
 
 
 
-void __fastcall VIEW_SetViewPos(D2ViewStrc* pView, int nX, int nY);                                 // 0x004760A0
-
-D2ViewStrc* __cdecl VIEW_CreateView();                                                                         // 0x00476B10
-
-
-
-void __cdecl sub_00477DD0();                                                                                // 0x00477DD0
-
-void __fastcall MSG_UploadSaveFile(int bAnimate);                                                    // 0x004781D0
-
-void __cdecl CHAT_ResetChatHistory();                                                                                // 0x0047BD30
 
 
 
@@ -170,53 +149,11 @@ extern "C" const char gszLngFileName[];                                         
 extern int gbInitHandlersResult;                                                                              // 0x0070F414
 
 
-extern D2DataTablesStrc* sgptDataTables;                                                                    // 0x00744304
-
-extern char gnClientState[0x80];                                                                   // 0x007A0480
-
-extern D2ClientCallbackFn gpfnClientCallback;                                                      // 0x007A0484
-
-extern D2PoolSystemStrc* gpMemPool; // 0x007A0488
-
-extern int gdwTickCount;                                                                              // 0x007A048C
-
-extern int gnTickCounter;                                                                              // 0x007A0498
-
-extern unsigned long gdwNextKeepAliveTick;                                                                  // 0x007A049C
-
-extern unsigned long gdwLastPingTick;                                                                  // 0x007A04A0
-
-extern int gnFramesPerSecond;                                                                              // 0x007A04A8
-
 int gdwFpsWindowStart;                                                                                     // 0x007A04B8
-
-extern unsigned long gdwDelayEnd;                                                                  // 0x007A04BC
-
-extern int gnInteractDeadline;                                                                              // 0x007A04C8
-
-extern int gbExpansion;                                                                              // 0x007A04F4
 
 int gbLadder;                                                                                     // 0x007A04F8
 
-extern int gnSkillDelayUntil; // 0x007A04FC
-
-extern int gdwUnloadCompleteTick;                                                                              // 0x007A0524
-
-extern int gdwGameStartTick;                                                                              // 0x007A05F8
-
 unsigned char gnClientDifficulty;                                                                        // 0x007A060C
-
-extern int gbLeavingGame;                                                                              // 0x007A0620
-
-extern int gbActUnloaded;                                                                                // 0x007A0624
-
-extern int gnPlayCinematic; // 0x007A0628
-
-extern int gnCinematicPlayed; // 0x007A062C
-
-extern D2AutomapRecordStrc* gpAutomapRecord;                                                       // 0x007A0638
-
-extern D2ViewStrc* gpClientView;                                                                         // 0x007A0640
 
 extern D2LoadingTimerStrc gtLoadingTimer;                                                                                     // 0x007A0684
 
@@ -228,21 +165,9 @@ char gszLngPath[0x104];                                                         
 
 extern D2RecordHandlerFn gpfnPrevHandler;                                                          // 0x007A2764
 
-extern int gbRecordHandlerInstalled;                                                                              // 0x007A2780
-
-extern int gbRecordPlaying;                                                                              // 0x007A2788
-
-extern int gaUIVarStates[];                                                                        // 0x007A27C0
-
 extern Unicode gwszPopUpText[80]; // 0x007A2C80
 
-extern int gnPopUpTextX;                                                                              // 0x007A2D20
-
-extern int gnPopUpTextY;                                                                              // 0x007A2D24
-
 extern Unicode gwszHoverLine[];                                                                    // 0x007A2D30
-
-extern int gnHoverTextColor;                                                                       // 0x007A2F30
 
 
 
@@ -284,8 +209,6 @@ extern "C" void __stdcall TEXT_FreeTextHeader(Allocation* allocation); // 0x0066
 
 extern "C" Context* gContext; // 0x007A0634
 
-extern "C" unsigned char gbEnvironmentPending; // 0x007A060E
-
 extern "C" unsigned int gCleanupState;
 
 extern "C" Allocation* gAllocation;
@@ -293,9 +216,6 @@ extern "C" Allocation* gAllocation;
 extern "C" int gCoordinateBase;
 
 extern "C" int gCoordinateOffset;
-
-int __stdcall GAME_Shutdown(); // 0x0052C030
-
 
 void __fastcall GAME_SetMcpCallbackA(D2McpCallbackFn pfnCallback); // 0x0044B1F0
 
@@ -306,32 +226,6 @@ extern "C" { unsigned int gSlotFirst; } // 0x00799300
 extern "C" { unsigned int gSlotSecond; } // 0x00799304
 
 
-void __fastcall WINMAIN_PushStateValue(int nValue); // 0x0044B440
-
-int __cdecl WINMAIN_PopStateValue(); // 0x0044B480
-
-void __cdecl WINMAIN_RaiseGameWindow(); // 0x0044B780
-
-const char* __cdecl WINMAIN_GetGameName(); // 0x0044B7C0
-
-const char* __cdecl WINMAIN_GetGameDescription(); // 0x0044B7F0
-
-const char* __cdecl WINMAIN_GetGamePassword(); // 0x0044B820
-
-int __cdecl WINMAIN_IsHardcore(); // 0x0044B850
-
-void __cdecl WINMAIN_SetCharDiedFlag(); // 0x0044B860
-
-void __cdecl WINMAIN_SetLaunchStateOne(); // 0x0044B870
-
-
-int __stdcall GAME_StartSubsystem(); // 0x0044BB70
-
-extern "C" int __cdecl GAME_ShutdownIfActive(); // 0x0044BB80
-
-int __fastcall GAME_RunClient(int nArg, const char* szAddress); // 0x0044BC10
-
-int __fastcall GAME_GetRangeEnd(D2RangeStrc* pRange); // 0x0044BE10
 
 
 
@@ -354,10 +248,6 @@ struct Unicode;
 
 
 
-void __stdcall GAME_HandleLeftButtonUp(SMSGHANDLER_PARAMS* pMsg); // 0x0044C0F0
-
-extern "C" void __cdecl GAME_ConfigureEnvironmentOrDefer(); // 0x0044C820
-
 
 
 
@@ -375,8 +265,6 @@ int __cdecl GAME_GetLadderFlag(); // 0x0044DCA0
 
 
 
-
-int __fastcall GAME_GetUnitClassId(D2UnitStrc* pUnit); // 0x00451F60
 
 D2MonStatsTxt* __fastcall DATATBLS_GetMonStatsTxtRecord(int nMonsterId); // 0x00451F80
 
@@ -480,8 +368,6 @@ void __cdecl GAME_FreeLngModule(); // 0x00451290
 void __cdecl GAME_ResetMouseState(); // 0x0044DA40
 
 
-
-void __stdcall GAME_HandleRightButtonDown(SMSGHANDLER_PARAMS* pMsg); // 0x0044C180
 
 
 

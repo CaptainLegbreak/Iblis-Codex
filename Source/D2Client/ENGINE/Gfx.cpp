@@ -81,11 +81,6 @@ extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
 
-extern D2DataTablesStrc* sgptDataTables; // 0x00744304
-
-
-D2UnitGfxDataStrc* __fastcall CUNIT_GetGfxData(D2UnitStrc* pUnit); // 0x00463E10
-
 
 D2GfxLightStrc* __fastcall DLIGHTMAP_MakeLightEntry(D2UnitStrc* pUnit, int nArg1, int nArg2, int nArg3, int nArg4, int nArg5, int nArg6); // 0x00474160
 
@@ -103,12 +98,6 @@ extern unsigned int gdwBitMasks_006CE268[]; // 0x006CE268
 
 
 
-extern "C" int __cdecl PLAYER_GetScreenOffsetX(); // 0x0045AFC0
-
-extern "C" int __cdecl PLAYER_GetScreenOffsetY(); // 0x0045AFD0
-
-
-int __fastcall GFX_IsUnitOnScreen(D2UnitStrc* pUnit, int nX, int nY, int nArg1, int nArg2); // 0x004709A0
 
 
 
@@ -130,15 +119,9 @@ int __stdcall sub_004F6480(D2GfxDataStrc* pContext, int nX, int nY, int nGamma, 
 
 
 
-int __fastcall PLAYER_ApplyUnitCommand(int nCommand, D2UnitStrc* pUnit, D2UnitTargetStrc* pTarget, int bForce); // 0x00461250
-
-extern D2UnitStrc* gapAiTargets[]; // 0x007A7470
-
 int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char* szFile, int nLine, int n0); // 0x0040B480
 
 
-
-void __stdcall TEXTURE_CelDrawShadow(D2GfxDataStrc* pContext, int nX, int nY); // 0x004F6540
 
 #define GFX_MODE_KEEP 0x11
 
@@ -158,10 +141,6 @@ static void __stdcall GFX_RemoveStateOverlay(D2UnitStrc* pUnit, D2UnitOverlayStr
 
 
 
-extern int gdwLastPreloadTick; // 0x007A8910
-
-extern int gnCofMemoryLimit; // 0x007A891C
-
 extern "C" int __cdecl strcmp(const char* szA, const char* szB);
 
 extern "C" HIMC__* __stdcall ImmGetContext(int hWnd); // 0x006B00C6
@@ -172,22 +151,10 @@ extern "C" int __stdcall ImmGetConversionStatus(HIMC__* hImc, unsigned long* pCo
 
 int __fastcall SEED_RollInRange(D2SeedStrc* pSeed, int nOffset, int nRange); // 0x00472280
 
-void __cdecl sub_00472400_ResetPhaseState(); // 0x00472400
-
-
-int __fastcall ROSTERPETS_IsPetFriendly(D2UnitStrc* pPlayer, D2UnitStrc* pUnit); // 0x00478E70
 
 void __fastcall sub_00451E10_RegisterHandlerTable(int hWnd, D2MsgHandlerEntryStrc* pTable, int nCount); // 0x00451E10
 
 void __stdcall PATH_SetTargetUnit(D2DynamicPathStrc* pPath, D2UnitStrc* pTargetUnit); // 0x00648B90
-
-extern int gbPhaseActive; // 0x007A8A1C
-
-extern int gbPhaseBusy; // 0x007A8A20
-
-extern int gaWeatherPhaseRange[]; // 0x007A8958
-
-extern int gaWeatherPhaseOffset[]; // 0x007A8970
 
 extern D2RosterPetStrc* gpRosterPets; // 0x007BB5BC
 
@@ -195,27 +162,11 @@ extern D2MsgHandlerEntryStrc gaChatHandlers[]; // 0x00712F4C
 
 extern D2MsgHandlerEntryStrc gaChatInputHandlers[]; // 0x00712FA8
 
-extern unsigned char gbChatInputOpen; // 0x007BB5E1
-
-extern int gnLanguageId; // 0x007BB5DC
-
 extern unsigned short gwszImeResult; // 0x007BB5F8
 
 extern unsigned short gwszImeComposition; // 0x007BC850
 
 extern unsigned short gwChatCount_007BB5E4; // 0x007BB5E4
-
-extern int gaSlotFrame[]; // 0x007BC918
-
-extern int gaSlotX[]; // 0x007BC898
-
-extern int gaSlotY[]; // 0x007BC8B8
-
-extern void* gpSlotCells; // 0x007BC964
-
-extern void* gpWardenBuffer; // 0x007BC988
-
-extern unsigned int gnWardenBufferSize; // 0x007BC98C
 
 extern "C" int __cdecl sprintf(char* szDest, const char* szFormat, ...); // 0x006823FD
 
@@ -226,8 +177,6 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(); // 0x00
 extern D2MonGfxCacheStrc gaPlayerGfxCache[7]; // 0x007A7490
 
 extern unsigned int gdwBitMasks[]; // 0x006CE268
-
-extern int gbPreloadForce; // 0x007A8920
 
 int gbCharArchiveLoaded; // 0x007A8928
 
@@ -247,8 +196,6 @@ extern "C" void* __fastcall GFXUTIL_identity(void* pointer); // 0x004DB040
 int gbHealthBarColorsInit; // 0x007A8924
 
 unsigned char gabHealthBarColors[4]; // 0x007A890C
-
-void __stdcall MINIPANEL_DrawSlots(int bDraw); // 0x0047E9A0
 
 D2HashedFileStrc gtUnitGfxHashedFile; // 0x007A8100
 
@@ -286,34 +233,18 @@ struct D2InventoryStrc;
 extern const char gszGfxFile[];                                                                    // 0x006D6C1C
 extern int gnScreenWidth;                                                                               // 0x0071146C
 int __cdecl GAME_GetColorFlag();                                                                                 // 0x0044DC60
-int __cdecl UI_GetPanelSlideMode();                                                                         // 0x0045AE90
 D2UnitStrc* __cdecl CUNIT_GetPlayerUnit(); // 0x00463DD0
-int __fastcall CUNIT_TickDrawDelay(D2UnitStrc* pUnit);                                          // 0x00464C40
-D2UnitStrc* __cdecl SELECT_GetSelectedUnit();                                                             // 0x00467A10
-D2MissilesTxt* __fastcall VIEW_GetMissilesTxtRecord(int nMissileId);                                    // 0x0046ACE0
 void __stdcall GFX_DrawUnitOverlays(D2UnitStrc* pUnit, unsigned int dwColor, int bFront, int nX, int nY, int bLift); // 0x0046E300
 unsigned char* __cdecl DLIGHTMAP_GetLocalBloodPalette();                                                                      // 0x00477680
 extern "C" int __stdcall PARTICLE_GetGfxOffsetX(D2UnitStrc* pUnit);                                     // 0x004DA0B0
-int __stdcall PARTICLE_GetGfxClientY(D2UnitStrc* pUnit);                                          // 0x004DA0D0
-int __stdcall PARTICLE_GetGfxClientZ(D2UnitStrc* pUnit);                                          // 0x004DA0F0
-int __fastcall GFXUTIL_IsPlayerMonsterOrObject(D2UnitStrc* pUnit);                                               // 0x004DB180
 int __fastcall GFXUTIL_InitUnitCelContext(D2GfxDataStrc* pToken, D2UnitStrc* pUnit, int nArg34, int nArg40, int nArg0, int* pItemId, unsigned char nComponent, int nMode); // 0x004DBB50
 static int __stdcall GFX_DrawGfxUnit(unsigned int dwColor, int nArg, int bOverlay, D2UnitStrc* pUnit, int nX, int nY); // 0x00470EC0
 #define D2_MIN(a,b) ((a) < (b) ? (a) : (b))
 #define D2_MAX(a,b) ((a) > (b) ? (a) : (b))
-int __fastcall GAME_GetUnitClassId(D2UnitStrc*); // 0x00451F60
-D2MonStats2Txt* __fastcall UNITS_GetMonStats2TxtRecordFromMonsterId(int); // 0x00451FE0
-D2UnitStrc* __fastcall CUNIT_GetOwnerUnit(D2UnitStrc*); // 0x004639D0
-int __fastcall CUNIT_IsSelectedUnit(D2UnitStrc*); // 0x00464370
-D2GfxListNodeStrc* __fastcall GFXUTIL_FindGfxListNode(D2UnitStrc* pUnit, int nId, int nMode); // 0x0046E5A0
-void* __fastcall GFX_LoadUnitGfxNode(D2UnitStrc*, int, int); // 0x0046FA80
-unsigned char* __fastcall PALSHIFT_GetPalShift(D2UnitStrc*); // 0x00477530
-int __cdecl VIEW_IsAcceleratedRenderMode(); // 0x00477750
 int __fastcall GFXUTIL_GetCofLayerOverrideTransLvl(void*, int); // 0x004DB050
 struct D2CellBlockStrc;
 unsigned char* __fastcall GFXUTIL_GetLayerOrder(D2CellBlockStrc* pBlock, int nX, int nY); // 0x004DB110
 int __fastcall GFXUTIL_GetCofLayerNewTransLvl(void*, int); // 0x004DB140
-int __fastcall GFXUTIL_GetCompTransparency(D2UnitStrc*, int, int*, int); // 0x004DB360
 unsigned char* __fastcall GFXUTIL_GetBodyLocItemShift(D2UnitStrc*, int, unsigned char*); // 0x004DB570
 void __fastcall sub_004DC7B0_DrawUnitByType(D2UnitStrc* pUnit, int nColor, int bForce); // 0x004DC7B0
 
@@ -380,8 +311,6 @@ inline int STATES_IsUnitShapeShiftedInline(D2UnitStrc* pUnit)
         bResult = (pUnit->dwFlagEx >> 3) & 1;
     return bResult;
 }
-
-int* __fastcall MONSTER_GetAiValuePtr(D2UnitStrc* pUnit); // 0x004AE170
 
 void __fastcall MONSTER_HandleMonsterCommand(int nCommand, D2UnitStrc* pUnit, D2MonCommandStrc* pTarget); // 0x004AFF60
 
@@ -791,17 +720,11 @@ struct D2WeatherSplashStrc;
 
 
 
-extern int gnBaseWindAngleMax; // 0x007A899C
-
-extern int gnBaseWindAngleMin; // 0x007A89DC
-
 extern int gbWeatherSplash; // 0x007A8A14
 
 
 
 static int gbLightningEnabled; // 0x007A8A08
-
-void __cdecl sub_00472400_ResetPhaseState(); // 0x00472400
 
 static inline void GFX_SetPhaseActive(int bValue); // 0x00472530
 
@@ -816,25 +739,8 @@ extern D2DrlgActStrc* gpDrlgAct_007A0634;                                       
 
 extern const D2PeriodLightStrc gaPeriodLights[];                                                    // 0x006D6E40
 
-extern unsigned char gabOutdoorLightColors[];                                                             // 0x007A89EC
-
-extern unsigned char gabPeriodLightColors[];                                                              // 0x007A898C
-
-extern unsigned char gabParticleColorsTwilight[];                                                            // 0x007A894C
-
-extern unsigned char gabParticleColorsDay[];                                                            // 0x007A8980
-
-extern unsigned char gabParticleColorsNight[];                                                            // 0x007A89A4
-
 static int gbSnowWeather;                                                                               // 0x007A8A18
 
-extern int gnViewDeltaX;                                                                           // 0x007A0678
-
-extern int gnViewDeltaY;                                                                           // 0x007A067C
-
-extern unsigned int gnWeatherTick;                                                                 // 0x007A8A34
-
-int* __fastcall MONSTER_GetAiValuePtr(D2UnitStrc* pUnit);                                                 // 0x004AE170
 void __fastcall MONSTER_HandleMonsterCommand(int nCommand, D2UnitStrc* pUnit, D2MonCommandStrc* pTarget);    // 0x004AFF60
 D2UnitStrc* __fastcall MISSILE_SubmitMissileRequest(D2UnitStrc* pUnit, int nRequest, int nX, int nY, int nA, int nB); // 0x004CDB40
 unsigned int __fastcall SEED_RollLimitedRandomNumber(D2SeedStrc* pSeed, int nMax); // 0x0045C390
