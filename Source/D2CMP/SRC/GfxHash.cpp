@@ -8,19 +8,12 @@
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
 
 struct D2PoolSystemStrc;
-struct D2AsyncLoadStrc;
 
 struct D2CmpGfxFrameStrc;
-
-struct D2CmpGfxInfoStrc;
 
 struct D2CmpGfxHashEntryStrc;
 
 struct D2CmpGfxHashStrc;
-
-struct D2CmpGfxKeyStrc;
-
-struct D2CmpGfxCelStrc;
 
 
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
@@ -29,9 +22,9 @@ extern "C" const char szGfxHashFile[]; // 0x006E5F44
 
 typedef void(__fastcall* PixelDataFreeCallback)(void* pData);
 
-void* __fastcall FOG_AsyncDataGetBuffer(D2AsyncLoadStrc* pAsync); // 0x0040A9E0
+void* __fastcall FOG_AsyncDataGetBuffer(AsyncData* pAsync); // 0x0040A9E0
 
-void __fastcall FOG_AsyncDataFree(D2AsyncLoadStrc* pAsync); // 0x0040AB00
+void __fastcall FOG_AsyncDataFree(AsyncData* pAsync); // 0x0040AB00
 
 void __fastcall FOG_FreeServerMemory(D2PoolSystemStrc* pMemPool, void* pMemory, const char* szFile, int nLine, int n0); // 0x0040B480
 
@@ -45,49 +38,9 @@ struct D2CmpGfxFrameStrc
     int nSizeB;
 };
 
-struct D2CmpGfxInfoStrc
-{
-    char unk0x00[0x21];
-    unsigned char nCountB;
-    char unk0x22[0x02];
-    unsigned char nCountA;
-    char unk0x25[0x03];
-    int bHardware;
-    char unk0x2C[0xB0 - 0x2C];
-    D2AsyncLoadStrc* pAsync;
-};
-
-struct D2CmpGfxKeyStrc
-{
-    int unk0x00;
-    unsigned int dwFlags;
-    int nType;
-    int nSubA;
-    int nMode;
-    int nSubB;
-    int nKey1;
-    int nKey2;
-    int nKey3;
-    int nKey4;
-    int nKey5;
-    const char* szName;
-    int unk0x30[4];
-    int nDirection;
-    unsigned int dwFlags44;
-};
-
-struct D2CmpGfxCelStrc
-{
-    unsigned int dwFlags;
-    int unk0x04[4];
-    unsigned int nDirections;
-};
-
 int __stdcall CelGameDirToFileDir(int nDirection, unsigned int nDirections); // 0x00600C90
 
 struct D2FindTileEntryStrc;
-
-struct D2CmpBlockTableBStrc;
 
 struct D2CelDataHashEntryStrc;
 
@@ -109,7 +62,7 @@ long gnTileLockRefCount; // 0x008F03E4
 D2CriticalSectionStrc gtCodecLock; // 0x008F03CC
 
 // 0x0060AB80
-unsigned int __fastcall GfxHashGetDirectionKey(D2CmpGfxKeyStrc* pKey, unsigned int* pDivisor, D2CmpGfxCelStrc* pCel)
+unsigned int __fastcall GfxHashGetDirectionKey(D2CmpSpriteContextStrc* pKey, unsigned int* pDivisor, D2CmpSpriteFileStrc* pCel)
 {
     unsigned int nValue = 0;
     *pDivisor = 0;
@@ -117,7 +70,7 @@ unsigned int __fastcall GfxHashGetDirectionKey(D2CmpGfxKeyStrc* pKey, unsigned i
     {
     case 0:
         *pDivisor = 8;
-        if (pKey->nMode == 0 || pKey->nMode == 0x11 || (pKey->dwFlags44 & 2))
+        if (pKey->nMode == 0 || pKey->nMode == 0x11 || (pKey->dwGfxFlags & 2))
         {
             *pDivisor = 1;
         }
@@ -164,19 +117,19 @@ unsigned int __fastcall GfxHashGetDirectionKey(D2CmpGfxKeyStrc* pKey, unsigned i
 }
 
 // 0x0060AC60
-static unsigned int GfxHashGetIndex(D2CmpGfxKeyStrc* pKey, int* pAux, void* pCel, unsigned int* pValue)
+static unsigned int GfxHashGetIndex(D2CmpSpriteContextStrc* pKey, int* pAux, void* pCel, unsigned int* pValue)
 {
-    const unsigned int nValue = GfxHashGetDirectionKey(pKey, (unsigned int*)pAux, (D2CmpGfxCelStrc*)pCel);
+    const unsigned int nValue = GfxHashGetDirectionKey(pKey, (unsigned int*)pAux, (D2CmpSpriteFileStrc*)pCel);
     *pValue = nValue;
     unsigned int nHash;
     if ((pKey->nType == 6 && (pKey->dwFlags & 2)) || pKey->nType == 3 || pKey->nType == 4)
     {
-        D2_ASSERT(pKey->szName, 0x2C);
-        nHash = SStrHash(pKey->szName, 1, 0) + *pValue;
+        D2_ASSERT(pKey->pName, 0x2C);
+        nHash = SStrHash(pKey->pName, 1, 0) + *pValue;
     }
     else
     {
-        nHash = pKey->nKey5 + pKey->nKey4 + pKey->nKey3 + pKey->nKey2 + pKey->nKey1 + nValue;
+        nHash = pKey->dwName[4] + pKey->dwName[3] + pKey->dwName[2] + pKey->dwName[1] + pKey->dwName[0] + nValue;
     }
     const unsigned int nShift = nHash >> 8;
     return ((nShift ^ nHash) >> 16 ^ nShift ^ nHash) & 0x1FFF;
@@ -187,33 +140,33 @@ void __stdcall sub_0054FB30_Nop()
 }
 
 // 0x0060ACE0
-D2CmpGfxHashEntryStrc* __fastcall GfxHashFind(D2CmpGfxHashStrc* pHash, D2CmpGfxKeyStrc* pKey, unsigned int* pValue, int* pAux, void* pCel)
+D2CmpGfxHashEntryStrc* __fastcall GfxHashFind(D2CmpGfxHashStrc* pHash, D2CmpSpriteContextStrc* pKey, unsigned int* pValue, int* pAux, void* pCel)
 {
     const unsigned int nIndex = GfxHashGetIndex(pKey, pAux, pCel, pValue);
-    const int nKey1 = pKey->nKey1;
-    const int nKey2 = pKey->nKey2;
-    const int nKey3 = pKey->nKey3;
+    const int nKey1 = pKey->dwName[0];
+    const int nKey2 = pKey->dwName[1];
+    const int nKey3 = pKey->dwName[2];
     for (D2CmpGfxHashEntryStrc* pEntry = pHash->pBuckets[nIndex]; pEntry; pEntry = pEntry->pNext)
     {
         if (pKey->nType == 6 && (pKey->dwFlags & 2))
         {
-            if (nKey1 == pEntry->nKey1 && nKey2 == pEntry->nKey2 && nKey3 == pEntry->nKey3 && pKey->nKey4 == pEntry->nKey4 && pKey->nKey5 == pEntry->nKey5
-                && pKey->nSubB == pEntry->nSub && *pValue == pEntry->nValue)
+            if (nKey1 == pEntry->nKey1 && nKey2 == pEntry->nKey2 && nKey3 == pEntry->nKey3 && pKey->dwName[3] == pEntry->nKey4 && pKey->dwName[4] == pEntry->nKey5
+                && pKey->nOverlay == pEntry->nSub && *pValue == pEntry->nValue)
             {
                 return pEntry;
             }
         }
         else if (pKey->nType == 4 || pKey->nType == 3)
         {
-            if (nKey1 == pEntry->nKey1 && nKey2 == pEntry->nKey2 && nKey3 == pEntry->nKey3 && pKey->nKey4 == pEntry->nKey4 && pKey->nKey5 == pEntry->nKey5
-                && pKey->nSubA == pEntry->nSub && *pValue == pEntry->nValue)
+            if (nKey1 == pEntry->nKey1 && nKey2 == pEntry->nKey2 && nKey3 == pEntry->nKey3 && pKey->dwName[3] == pEntry->nKey4 && pKey->dwName[4] == pEntry->nKey5
+                && pKey->nIndex == pEntry->nSub && *pValue == pEntry->nValue)
             {
                 return pEntry;
             }
         }
         else
         {
-            if (nKey1 == pEntry->nKey1 && nKey2 == pEntry->nKey2 && nKey3 == pEntry->nKey3 && pKey->nKey4 == pEntry->nKey4 && pKey->nKey5 == pEntry->nKey5
+            if (nKey1 == pEntry->nKey1 && nKey2 == pEntry->nKey2 && nKey3 == pEntry->nKey3 && pKey->dwName[3] == pEntry->nKey4 && pKey->dwName[4] == pEntry->nKey5
                 && *pValue == pEntry->nValue)
             {
                 return pEntry;
@@ -224,24 +177,24 @@ D2CmpGfxHashEntryStrc* __fastcall GfxHashFind(D2CmpGfxHashStrc* pHash, D2CmpGfxK
 }
 
 // 0x0060ADC0
-D2CmpGfxHashEntryStrc* __fastcall GfxHashAdd(D2PoolSystemStrc* pMemPool, D2CmpGfxHashStrc* pHash, int nArg, D2CmpGfxKeyStrc* pKey, void* pCel)
+D2CmpGfxHashEntryStrc* __fastcall GfxHashAdd(D2PoolSystemStrc* pMemPool, D2CmpGfxHashStrc* pHash, int nArg, D2CmpSpriteContextStrc* pKey, void* pCel)
 {
     D2CmpGfxHashEntryStrc* pEntry = (D2CmpGfxHashEntryStrc*)FOG_AllocPool(pMemPool, sizeof(D2CmpGfxHashEntryStrc), ".\\SRC\\GfxHash.cpp", 0xEF, 0);
     pEntry->nArg = nArg;
     nArg = 0;
     const unsigned int nIndex = GfxHashGetIndex(pKey, &nArg, pCel, &pEntry->nValue);
-    pEntry->nKey1 = pKey->nKey1;
-    pEntry->nKey2 = pKey->nKey2;
-    pEntry->nKey3 = pKey->nKey3;
-    pEntry->nKey4 = pKey->nKey4;
-    pEntry->nKey5 = pKey->nKey5;
+    pEntry->nKey1 = pKey->dwName[0];
+    pEntry->nKey2 = pKey->dwName[1];
+    pEntry->nKey3 = pKey->dwName[2];
+    pEntry->nKey4 = pKey->dwName[3];
+    pEntry->nKey5 = pKey->dwName[4];
     if (pKey->nType == 6 && (pKey->dwFlags & 2))
     {
-        pEntry->nSub = pKey->nSubB;
+        pEntry->nSub = pKey->nOverlay;
     }
     else if (pKey->nType == 4 || pKey->nType == 3)
     {
-        pEntry->nSub = pKey->nSubA;
+        pEntry->nSub = pKey->nIndex;
     }
     pEntry->pPrev = 0;
     pEntry->pNext = pHash->pBuckets[nIndex];
@@ -279,18 +232,18 @@ void __fastcall GfxHashFreeEntry(D2CmpGfxHashStrc* pHash, int nUnused, D2PoolSys
         *ppBucket = pEntry->pNext;
     }
 
-    D2CmpGfxInfoStrc* pInfo = pEntry->pInfo;
-    D2AsyncLoadStrc* pAsync = pInfo->pAsync;
+    D2CmpSpriteEntryStrc* pInfo = pEntry->pInfo;
+    AsyncData* pAsync = pInfo->pAsync;
     if (pAsync)
     {
-        if (pInfo->bHardware)
+        if (pInfo->bFramesInitialized)
         {
             PixelDataFreeCallback pfnFree = CelGetHardwareFreeCallback(pHash);
             char* pData = (char*)FOG_AsyncDataGetBuffer(pAsync);
             D2_ASSERT(pData, 0x5F);
             unsigned int nOffset = 0;
             pBlocks = ((D2CmpGfxFrameStrc*)pData)->pPixelData;
-            for (unsigned int i = 0; i < pInfo->nCountA * (int)pInfo->nCountB;)
+            for (unsigned int i = 0; i < pInfo->nFramesPerDirection * (int)pInfo->nFrames;)
             {
                 D2CmpGfxFrameStrc* pFrame = (D2CmpGfxFrameStrc*)(nOffset + pData);
                 void* const tPPixelData = pFrame->pPixelData;
@@ -320,9 +273,9 @@ void __fastcall GfxHashFreeEntry(D2CmpGfxHashStrc* pHash, int nUnused, D2PoolSys
 }
 
 // 0x0060AAF0
-void __fastcall GfxHashInit(D2CmpBlockTableBStrc* pTable)
+void __fastcall GfxHashInit(D2CmpGfxHashStrc* pHash)
 {
-    memset(pTable, 0, sizeof(D2CmpBlockTableBStrc));
+    memset(pHash, 0, sizeof(D2CmpGfxHashStrc));
 }
 
 // 0x0060AB70
