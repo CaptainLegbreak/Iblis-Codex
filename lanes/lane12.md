@@ -12,8 +12,10 @@ it is on main; from #473, based on main.
   **for j279, replaces round-524**): every lane 12 commit since #516 (one definition per function and per global,
   type_disagreement outside D2Game by unit, tools/bulkrename.py and its D2Win/D2Client/D2Game/D2BNClient/D2Glide/
   D2Common runs), with main #524 and #525 merged in; inv_00491D20.cpp is in inv.cpp on main, so the copy removals there
-  go. Full build equal. auditguard vs #525: no count rose (casts 4,957 -> 4,955). Merges clean with 63253c2ef. linkdebt on
-  #525 follows in this line within the half hour (as round-523 on #523: 12,916 -> 12,504, no module rising).
+  go. Full build equal. auditguard vs #525: no count rose (casts 4,957 -> 4,955). Merges clean with 63253c2ef. linkdebt vs
+  #525: 12,382 -> 11,972 (different_identifier 4,880 -> 4,673, type_disagreement 2,997 -> 2,912, duplicate_data 375 ->
+  262, renamed_definition 65 -> 61; D2Client -267, D2Win -33, D2Common -31, D2BNClient -18, D2Game -16, D2Lang -16,
+  D2Glide -13, D2Launch -9, D2Direct3D/D2DDraw/D2Gdi -2, D2Multi -1; no module rises).
 ## Claimed
 - Sat Nov 28 13:33 PST 2026 status, **bulkrename**: the tool works (D2Win pilot built, 2 pairs: most of D2Win's 300 refs are placeholder data names, gData_<VA> plan entries, which stay lane 11's). D2Client running now (80 pairs, about 1,480 refs nominal; dry runs: D2Game 45 pairs / 193 refs, D2Common 21 / 50, D2Launch 26 / 89, D2Multi 6 / 24). What holds the rest: (1) **claims**: a name declared in a header goes with every file that uses it, and one claimed file holds the pair; read from each lane's first Claimed section, lane 13's and lane 11's running-log sections name a great many files (lane 11 has all of Source/D2Client/UI/). **Lanes 11 and 13: could each of you keep one current "Claimed files:" line** (paths or globs, nothing else) so the tool can read it? (2) names only in build/data_plan.json's externs; (3) a rename whose types differ in use (an int read of a tagPOINT, a Unicode::strcpy called with unsigned short*): the compiler stops it and it's listed.
 - Sat Nov 28 3:22 PST 2026: status. Ready: abi-1, abi-2. Waiting on two answers (Questions): the void ruling vs the cast audit, and
