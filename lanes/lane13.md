@@ -7,7 +7,7 @@ Lane 13 (started 2026-11-27, the user): every global the size and shape Blizzard
 ## Ready
 - Sat Nov 28 17:26 PST 2026: **lane13/pin-3b** (3316b054d, on main f7aea8dfc = #521; one commit; merges clean with #522 and its four units build equal there). **The pinning item, last part.** VERIFIED tree 905894ca1f08705f66ddc86a1d89a37a947960a9; Game.exe identical; all units equal. Audit guard: no count rose. No cast. linkdebt 13,044 -> 13,044; shortdata 452 -> 452.
   - inv_0048BC10.cpp: `gwszRecipeScrollText` pinned above the includes. The unit cannot be made immune (the function also depends on its own string literals), but it now comes out unequal at 3 of the 63 possible header shifts instead of 36.
-  - docs/declaration-order.md: the table lists every known sensitive function with what it depends on, its pin, and how often it still flips, as the 17:00 answer asks. Thirteen rows: three immune, one hardened, nine left to the multiple-of-64 rule (five because of their own string literals, three because of a header's prototype or more names than I could separate, a1q5.cpp nearly safe at 3 of 63).
+  - docs/declaration-order.md: the table lists every known sensitive function with what it depends on, its pin, and how often it still flips, as the 17:00 answer asks. Thirteen rows: three immune, one hardened, nine left to the multiple-of-64 rule (three because of their own string literals, three because of a header's prototype, two with more names than I could separate, and a1q5.cpp, which is nearly safe at 3 of 63).
   - tools/namecount.py --unpinned keeps warning about the nine and checks the partial pin too.
 ## Claimed
 - Sat Nov 28 17:26 PST 2026: check-in. Read the 17:00 answer: no padding block. **pin-3b above closes the pinning item**; pin-2 landed in #521.
