@@ -88,9 +88,9 @@ extern unsigned int gdwLightMap_007A8A50[]; // 0x007A8A50
 
 extern unsigned int gdwLightGrid_007B0E68[]; // 0x007B0E68
 
-extern D2DrlgActStrc* gpGlobal_007A0634; // 0x007A0634
+extern D2DrlgActStrc* gpAct; // 0x007A0634
 
-extern unsigned char** gppRampTable_007B954C; // 0x007B954C
+extern void* gppRampTable; // 0x007B954C
 
 extern int gpBloodRemap; // 0x007BB384
 
@@ -104,7 +104,7 @@ extern int gnSongMax; // 0x007BC9B4
 
 extern int gpSongTable; // 0x007BC99C
 
-extern int gdwGlobal_007BF024; // 0x007BF024
+extern void* gpInvGoldBtnCel; // 0x007BF024
 
 
 unsigned int gadwReciprocals[0x100]; // 0x007B0A68
@@ -472,7 +472,7 @@ struct D2ClientTimedBoxStrc;
 
 
 
-extern D2DrlgActStrc* gpDrlgAct_007A0634; // 0x007A0634
+extern D2DrlgActStrc* gpAct; // 0x007A0634
 
 
 // 0x00474550
@@ -498,8 +498,8 @@ void __fastcall SCMD_GetRoomLight(D2ActiveRoomStrc* pRoom, int* pIntensity, unsi
     nIntensity = nRoomIntensity;
     if (!nRed && !nGreen && !nBlue)
     {
-        ENVIRONMENT_GetLightColorFromAct(gpDrlgAct_007A0634, &nRed, &nGreen, &nBlue);
-        nIntensity = ENVIRONMENT_GetIntensityFromAct(gpDrlgAct_007A0634);
+        ENVIRONMENT_GetLightColorFromAct(gpAct, &nRed, &nGreen, &nBlue);
+        nIntensity = ENVIRONMENT_GetIntensityFromAct(gpAct);
     }
 
 out:
@@ -1295,7 +1295,7 @@ void __fastcall DLIGHTMAP_ActRoomCallback(D2ActiveRoomStrc* pRoom)
 // 0x00475B40
 void __cdecl DLIGHTMAP_InitLightTables()
 {
-    DUNGEON_SetActCallbackFunc(gpGlobal_007A0634, DLIGHTMAP_ActRoomCallback);
+    DUNGEON_SetActCallbackFunc(gpAct, DLIGHTMAP_ActRoomCallback);
     gadwReciprocals[0] = 0;
     for (int i = 1; i < 0x100; ++i)
     {

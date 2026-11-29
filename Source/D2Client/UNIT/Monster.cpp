@@ -156,7 +156,7 @@ void __stdcall SKILLS_SetFlags(D2SkillStrc* pSkill, int nValue); // 0x00644660
 
 void __stdcall PATH_SetPathingFlag(D2DynamicPathStrc* pPath, int nArg); // 0x00648750
 
-void __stdcall PATH_SetTargetUnit(D2DynamicPathStrc* pPath, D2UnitStrc* pTargetUnit); // 0x00648B90
+extern "C" void __stdcall PATH_SetPathTarget(D2DynamicPathStrc* pDynamicPath, D2UnitStrc* pUnit); // 0x00648B90
 
 void __stdcall D2Common_10216(D2DynamicPathStrc* pPath, int nX, int nY, int bSetBothDirections); // 0x00649EF0
 
@@ -2817,7 +2817,7 @@ void __fastcall MONSTER_UpdateMonsterClient(D2UnitStrc* pUnit)
             int nUnitGUID;
             PATH_GetTargetTypeAndGUID(pPath, &nUnitType, &nUnitGUID);
             D2UnitStrc* pTarget = CUNIT_FindClientUnit(nUnitGUID, nUnitType);
-            PATH_SetTargetUnit(pPath, pTarget);
+            PATH_SetPathTarget(pPath, pTarget);
             if (pTarget)
             {
                 D2Common_10213(pUnit);

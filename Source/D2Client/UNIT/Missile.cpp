@@ -225,9 +225,9 @@ extern const D2CltRateStrc gaCltRateJitter[4]; // 0x006DB890
 
 D2GfxLightStrc* __fastcall DLIGHTMAP_MakeLightEntry(D2UnitStrc* pUnit, int nArg1, int nArg2, int nArg3, int nArg4, int nArg5, int nArg6); // 0x00474160
 
-extern "C" int __stdcall sub_0064A210(D2UnitStrc* pUnit); // 0x0064A210
+int __stdcall MISSILE_GetLevel(D2UnitStrc* pMissile); // 0x0064A210
 
-extern "C" int __stdcall sub_0064A280(D2UnitStrc* pUnit); // 0x0064A280
+int __stdcall MISSILE_GetSkill(D2UnitStrc* pMissile); // 0x0064A280
 
 
 
@@ -269,7 +269,7 @@ typedef char cc_M338_D2MissilesTxt_size[sizeof(D2MissilesTxt) == 0x1A4 ? 1 : -1]
 
 void __fastcall MISSILE_SpawnFollowUp(D2UnitStrc* pUnit, int nArg1, int nArg2, int nArg3);             // 0x004CE050
 
-void __stdcall PATH_SetTargetUnit(D2DynamicPathStrc* pPath, D2UnitStrc* pTargetUnit); // 0x00648B90
+extern "C" void __stdcall PATH_SetPathTarget(D2DynamicPathStrc* pDynamicPath, D2UnitStrc* pUnit); // 0x00648B90
 
 int __fastcall SKILLS_ScanFindUnit(D2UnitStrc* pUnit, int nX, int nY, int nRange, int nFlags, int nArg, int* pOut); // 0x004C5EB0
 
@@ -834,7 +834,7 @@ static void __stdcall MISSILE_SteerMissile(D2UnitStrc* pTarget, D2UnitStrc* pUni
     int nDistance;
     if (pTarget)
     {
-        PATH_SetTargetUnit(pPath, pTarget);
+        PATH_SetPathTarget(pPath, pTarget);
         MISSILE_SetTargetX(pUnit, 5);
         nDistance = DRLG_UnitEdgeDistance(pUnit, pTarget);
     }
@@ -1497,7 +1497,7 @@ int __fastcall MISSILE_CltHitScatter(D2UnitStrc* pMissile, D2UnitStrc* pUnit)
             tMissileParams.nMissile = pMissilesTxtRecord->wCltHitSubMissile[0];
             tMissileParams.pOwner = pOwner;
             tMissileParams.pOrigin = pMissile;
-            tMissileParams.nSkill = sub_0064A280(pMissile);
+            tMissileParams.nSkill = MISSILE_GetSkill(pMissile);
 
             const int nSpread = pMissilesTxtRecord->dwCltHitPar[0] < 3 ? 3 : pMissilesTxtRecord->dwCltHitPar[0];
             const int nCount = MISSILE_GetTargetX(pMissile);
@@ -1533,7 +1533,7 @@ int __fastcall MISSILE_CltHitSubMissileOwner(D2UnitStrc* pMissile, D2UnitStrc* p
     D2MissilesTxt* pMissilesTxtRecord = DATATBLS_GetMissilesTxtRecord(pMissile ? pMissile->dwClassId : -1);
     if (pMissilesTxtRecord && pMissilesTxtRecord->wCltHitSubMissile[0] >= 0)
     {
-        D2UnitStrc* pSubMissile = MISSILE_SubmitOwnerRequest(pMissile, pMissilesTxtRecord->wCltHitSubMissile[0], 0, 0, sub_0064A280(pMissile), sub_0064A210(pMissile));
+        D2UnitStrc* pSubMissile = MISSILE_SubmitOwnerRequest(pMissile, pMissilesTxtRecord->wCltHitSubMissile[0], 0, 0, MISSILE_GetSkill(pMissile), MISSILE_GetLevel(pMissile));
         if (pSubMissile)
         {
             D2DynamicPathStrc* pPath = pSubMissile->pDynamicPath;
@@ -1849,19 +1849,19 @@ int __fastcall MISSILE_CltDoEightWaySpawn(D2UnitStrc* pMissile)
 
     const int nX = UNITS_GetUnitXPosition(pMissile);
     const int nY = UNITS_GetUnitYPosition(pMissile);
-    MISSILE_SubmitOwnerRequest(pMissile, 0x58, 0, 0, sub_0064A280(pMissile), sub_0064A210(pMissile));
+    MISSILE_SubmitOwnerRequest(pMissile, 0x58, 0, 0, MISSILE_GetSkill(pMissile), MISSILE_GetLevel(pMissile));
 
     for (int i = 0; i < 8; ++i)
     {
         const int nPosX = nXOffsets[i] + nX;
         const int nPosY = nYOffsets[i] + nY;
-        D2UnitStrc* pChild = MISSILE_SubmitOwnerRequest(pMissile, 0x59, 0, 0, sub_0064A280(pMissile), sub_0064A210(pMissile));
+        D2UnitStrc* pChild = MISSILE_SubmitOwnerRequest(pMissile, 0x59, 0, 0, MISSILE_GetSkill(pMissile), MISSILE_GetLevel(pMissile));
         if (pChild)
         {
             D2Common_10216(pChild->pDynamicPath, nPosX, nPosY, 0);
         }
 
-        D2UnitStrc* pNew = MISSILE_SubmitOwnerRequest(pMissile, 0x1A1, nPosX, nPosY, sub_0064A280(pMissile), sub_0064A210(pMissile));
+        D2UnitStrc* pNew = MISSILE_SubmitOwnerRequest(pMissile, 0x1A1, nPosX, nPosY, MISSILE_GetSkill(pMissile), MISSILE_GetLevel(pMissile));
         if (pNew)
         {
             int nFrames = MISSILE_GetTotalFrames(pNew);
@@ -2142,7 +2142,7 @@ void __fastcall MISSILE_CltDoFollowUp(D2UnitStrc* pMissile)
         D2MissilesTxt* pMissilesTxtRecord = SKILLS_GetMissilesTxtRecord(nMissileId);
         if (pMissilesTxtRecord && pMissilesTxtRecord->wCltSubMissile[0] >= 0)
         {
-            MISSILE_SpawnFollowUp(pMissile, pMissilesTxtRecord->wCltSubMissile[0], 0, MISSILE_EvaluateMissileFormula(pMissile, CUNIT_GetOwnerUnit(pMissile), pMissilesTxtRecord->dwCltCalc, nMissileId, sub_0064A210(pMissile)));
+            MISSILE_SpawnFollowUp(pMissile, pMissilesTxtRecord->wCltSubMissile[0], 0, MISSILE_EvaluateMissileFormula(pMissile, CUNIT_GetOwnerUnit(pMissile), pMissilesTxtRecord->dwCltCalc, nMissileId, MISSILE_GetLevel(pMissile)));
         }
     }
 
@@ -3645,8 +3645,8 @@ int __fastcall MISSILE_CltHitSpawnSubMissiles(D2UnitStrc* pMissile, D2UnitStrc* 
         return 1;
     }
 
-    const int nSkillId = sub_0064A280(pMissile);
-    const int nLevel = sub_0064A210(pMissile);
+    const int nSkillId = MISSILE_GetSkill(pMissile);
+    const int nLevel = MISSILE_GetLevel(pMissile);
     D2SkillsTxt* pSkillsTxtRecord = SKILLS_GetSkillsTxtRecord(nSkillId);
     if (!pSkillsTxtRecord)
     {
@@ -3704,7 +3704,7 @@ int __fastcall MISSILE_CltHitPatternSubMissiles(D2UnitStrc* pMissile, D2UnitStrc
     const int nY = UNITS_GetUnitYPosition(pMissile);
     if (pMissilesTxtRecord->wCltHitSubMissile[0] >= 0)
     {
-        MISSILE_SubmitOwnerRequest(pMissile, pMissilesTxtRecord->wCltHitSubMissile[0], 0, 0, sub_0064A280(pMissile), sub_0064A210(pMissile));
+        MISSILE_SubmitOwnerRequest(pMissile, pMissilesTxtRecord->wCltHitSubMissile[0], 0, 0, MISSILE_GetSkill(pMissile), MISSILE_GetLevel(pMissile));
     }
 
     if (pMissilesTxtRecord->wCltHitSubMissile[1] < 0)
@@ -3717,7 +3717,7 @@ int __fastcall MISSILE_CltHitPatternSubMissiles(D2UnitStrc* pMissile, D2UnitStrc
     for (int i = 0; i < gaCltHitPatterns[nPattern].nCount; ++i)
     {
         const int nIndex = (gaCltHitPatterns[nPattern].aIndex[i] + nOffset) & 7;
-        D2UnitStrc* pSubMissile = MISSILE_SubmitOwnerRequest(pMissile, pMissilesTxtRecord->wCltHitSubMissile[1], 0, 0, sub_0064A280(pMissile), sub_0064A210(pMissile));
+        D2UnitStrc* pSubMissile = MISSILE_SubmitOwnerRequest(pMissile, pMissilesTxtRecord->wCltHitSubMissile[1], 0, 0, MISSILE_GetSkill(pMissile), MISSILE_GetLevel(pMissile));
         if (pSubMissile)
         {
             D2Common_10216(pSubMissile->pDynamicPath, gaCltHitOffsetX[nIndex] + nX, gaCltHitOffsetY[nIndex] + nY, 0);
@@ -3742,8 +3742,8 @@ int __fastcall MISSILE_CltHitScanArea(D2UnitStrc* pMissile, D2UnitStrc* pUnit)
         return 1;
     }
 
-    const int nSkillId = sub_0064A280(pMissile);
-    const int nSkillLevel = sub_0064A210(pMissile);
+    const int nSkillId = MISSILE_GetSkill(pMissile);
+    const int nSkillLevel = MISSILE_GetLevel(pMissile);
     D2SkillsTxt* pSkillsTxtRecord = SKILLS_GetSkillsTxtRecord(nSkillId);
     if (!pSkillsTxtRecord)
     {
@@ -4503,8 +4503,8 @@ static D2UnitStrc* __stdcall MISSILE_SpawnSubMissile(D2UnitStrc* pOwner, int nMi
     tMissile.nMissile = nMissile;
     tMissile.pOwner = pOwner;
     tMissile.pOrigin = pMissile;
-    tMissile.nSkill = sub_0064A280(pMissile);
-    tMissile.nSkillLevel = sub_0064A210(pMissile);
+    tMissile.nSkill = MISSILE_GetSkill(pMissile);
+    tMissile.nSkillLevel = MISSILE_GetLevel(pMissile);
 
     tMissile.nTargetX = SEED_RollLimitedRandomNumberInline(&pMissile->pSeed, 2 * nSpread + 1) - nSpread;
     const int nY = SEED_RollLimitedRandomNumberInline(&pMissile->pSeed, 2 * nSpread + 1) - nSpread;
@@ -4910,8 +4910,8 @@ static void __stdcall MISSILE_SpawnFragmentRing(int nTargetUnitId, D2UnitStrc* p
     tParams.nMissile = MISSILE_HFFRAGMENT1;
     tParams.pOwner = pOwner;
     tParams.pOrigin = pMissile;
-    tParams.nSkill = sub_0064A280(pMissile);
-    tParams.nSkillLevel = sub_0064A210(pMissile);
+    tParams.nSkill = MISSILE_GetSkill(pMissile);
+    tParams.nSkillLevel = MISSILE_GetLevel(pMissile);
     for (int i = 0; i < 14; ++i)
     {
         const int nX = aOffsetX[i];
@@ -5023,9 +5023,9 @@ void __fastcall MISSILE_CltDoRateJitterSpawn(D2UnitStrc* pMissile)
         missileParams.dwFlags = 1;
         missileParams.pOwner = CUNIT_GetOwnerUnit(pMissile);
         missileParams.nMissile = MISSILE_TAINTEDSUNFLASH;
-        sub_0064A280(pMissile);
-        missileParams.nSkill = sub_0064A280(pMissile);
-        missileParams.nSkillLevel = sub_0064A210(pMissile);
+        MISSILE_GetSkill(pMissile);
+        missileParams.nSkill = MISSILE_GetSkill(pMissile);
+        missileParams.nSkillLevel = MISSILE_GetLevel(pMissile);
 
         for (int j = 0; j < gaCltRateJitter[i].nValue; ++j)
         {
@@ -5621,8 +5621,8 @@ void __fastcall MISSILE_SpawnMissilesInRange(D2UnitStrc* pUnit, const int* pMiss
         tParams.dwFlags = 0x8001;
     }
     tParams.pOwner = CUNIT_GetOwnerUnit(pUnit);
-    tParams.nSkill = sub_0064A280(pUnit);
-    tParams.nSkillLevel = sub_0064A210(pUnit);
+    tParams.nSkill = MISSILE_GetSkill(pUnit);
+    tParams.nSkillLevel = MISSILE_GetLevel(pUnit);
 
     const int nX = UNITS_GetUnitXPosition(pUnit);
     const int nY = UNITS_GetUnitYPosition(pUnit);
@@ -5696,8 +5696,8 @@ int __fastcall MISSILE_CltHitChain(D2UnitStrc* pMissile, D2UnitStrc* pUnit)
     int nRange = pMissilesTxtRecord->dwCltHitPar[0];
     if (nRange <= 0)
     {
-        const int nSkillId = sub_0064A280(pMissile);
-        const int nLevel = sub_0064A210(pMissile);
+        const int nSkillId = MISSILE_GetSkill(pMissile);
+        const int nLevel = MISSILE_GetLevel(pMissile);
         D2SkillsTxt* pSkillsTxtRecord = SCMD_GetSkillsTxtRecord(nSkillId);
         if (!pSkillsTxtRecord)
         {
@@ -5732,8 +5732,8 @@ int __fastcall MISSILE_CltHitChain(D2UnitStrc* pMissile, D2UnitStrc* pUnit)
     tMissileParams.nY = nY;
     tMissileParams.nTargetX = CLIENTS_GetUnitX(pUnit);
     tMissileParams.nTargetY = CLIENTS_GetUnitY(pUnit);
-    tMissileParams.nSkill = sub_0064A280(pMissile);
-    tMissileParams.nSkillLevel = sub_0064A210(pMissile);
+    tMissileParams.nSkill = MISSILE_GetSkill(pMissile);
+    tMissileParams.nSkillLevel = MISSILE_GetLevel(pMissile);
 
     D2UnitStrc* pChain = MISSILE_CreateClientMissile(&tMissileParams);
     if (pChain)
@@ -6368,7 +6368,7 @@ D2UnitStrc* __fastcall MISSILE_CreateClientMissile(D2MissileStrc* pMissileParams
 
     if (pTarget)
     {
-        PATH_SetTargetUnit(pPath, pTarget);
+        PATH_SetPathTarget(pPath, pTarget);
     }
     else
     {
@@ -6518,8 +6518,8 @@ void __fastcall MISSILE_SpawnRingAround(D2UnitStrc* pMissile, int nChance, int n
     tParams.dwFlags = 0x20;
     tParams.pOwner = CUNIT_GetOwnerUnit(pMissile);
     tParams.pOrigin = pMissile;
-    tParams.nSkill = sub_0064A280(pMissile);
-    tParams.nSkillLevel = sub_0064A210(pMissile);
+    tParams.nSkill = MISSILE_GetSkill(pMissile);
+    tParams.nSkillLevel = MISSILE_GetLevel(pMissile);
     tParams.nMissile = nMissile;
 
     int nOffsetX = 0;
@@ -6570,8 +6570,8 @@ D2UnitStrc* __fastcall MISSILE_SpawnAtRandomUnitInRange(D2UnitStrc* pMissile, in
     memset(&tMissileParams, 0, sizeof(tMissileParams));
     tMissileParams.dwFlags = 0x2003;
     tMissileParams.pOwner = pOwner;
-    tMissileParams.nSkill = sub_0064A280(pMissile);
-    tMissileParams.nSkillLevel = sub_0064A210(pMissile);
+    tMissileParams.nSkill = MISSILE_GetSkill(pMissile);
+    tMissileParams.nSkillLevel = MISSILE_GetLevel(pMissile);
     tMissileParams.nMissile = nMissileId;
 
     --nRange;
@@ -6689,8 +6689,8 @@ void __fastcall MISSILE_SpawnPeriodicMissile(D2UnitStrc* pOwner, D2UnitStrc* pUn
     memset(&missile, 0, sizeof(missile));
     missile.dwFlags = 1;
     missile.pOwner = pOwner;
-    missile.nSkill = sub_0064A280(pUnit);
-    missile.nSkillLevel = sub_0064A210(pUnit);
+    missile.nSkill = MISSILE_GetSkill(pUnit);
+    missile.nSkillLevel = MISSILE_GetLevel(pUnit);
     missile.nMissile = nMissileId;
     missile.nX = UNITS_GetXPosition(pUnit) + nOffsetX;
     missile.nY = UNITS_GetYPosition(pUnit) + nOffsetY;
@@ -6885,8 +6885,8 @@ int __fastcall MISSILE_ScanAreaCreateMissiles(D2UnitStrc* pMissile)
         return 1;
     }
 
-    const int nSkillId = sub_0064A280(pMissile);
-    const int nSkillLevel = sub_0064A210(pMissile);
+    const int nSkillId = MISSILE_GetSkill(pMissile);
+    const int nSkillLevel = MISSILE_GetLevel(pMissile);
     D2SkillsTxt* pSkillsTxtRecord = SKILLS_GetSkillsTxtRecord(nSkillId);
     if (!pSkillsTxtRecord)
     {
@@ -7389,8 +7389,8 @@ int __fastcall MISSILE_CltHitRingSubMissiles(D2UnitStrc* pMissile, D2UnitStrc* p
         return 1;
     }
 
-    const int nSkill = sub_0064A280(pMissile);
-    const int nLevel = sub_0064A210(pMissile);
+    const int nSkill = MISSILE_GetSkill(pMissile);
+    const int nLevel = MISSILE_GetLevel(pMissile);
     if (!DATATBLS_GetSkillsTxtRecordLow(nSkill))
     {
         return 1;

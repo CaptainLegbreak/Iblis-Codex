@@ -73,7 +73,7 @@ extern unsigned int gdwBitMasks[]; // 0x006CE268
 
 D2ActiveRoomStrc* __stdcall UNITS_GetRoom(D2UnitStrc* pUnit); // 0x00620BB0
 
-extern void* gpGlobal_007A0634; // 0x007A0634
+extern D2DrlgActStrc* gpAct; // 0x007A0634
 
 
 
@@ -134,7 +134,7 @@ D2UnitStrc* __fastcall SELECT_GetSkillTarget(D2SkillStrc* pSkill, D2UnitStrc* pT
 
 int gnFilterMsgState; // 0x007A526C
 
-extern void* gpDrlgAct_007A0634;                                                                            // 0x007A0634
+extern D2DrlgActStrc* gpAct; // 0x007A0634
 
 unsigned int gdwLastClampTick; // 0x007A5268
 
@@ -213,7 +213,7 @@ int __stdcall UNITS_GetPlayerPortalFlags(D2UnitStrc* pUnit);                    
 
 void __stdcall PATH_ClearPathingFlagAndPoints(D2DynamicPathStrc* pDynamicPath);                                             // 0x00648730
 
-void __stdcall PATH_SetTargetUnit(D2DynamicPathStrc* pPath, D2UnitStrc* pTargetUnit);                       // 0x00648B90
+extern "C" void __stdcall PATH_SetPathTarget(D2DynamicPathStrc* pDynamicPath, D2UnitStrc* pUnit); // 0x00648B90
 
 void __stdcall SKILLS_SetFlags(D2SkillStrc* pSkill, int nValue);                                            // 0x00644660
 
@@ -594,7 +594,7 @@ void __fastcall PLAYER_FreeClientPlayer(D2UnitStrc* pUnit)
 {
     GFX_RemoveAiTargetUnit(pUnit);
     GFX_FreeGfxData(pUnit);
-    if (gpDrlgAct_007A0634)
+    if (gpAct)
     {
         D2Common_10228(pUnit);
         UNITROOM_RemoveUnitFromRoom(pUnit);
@@ -634,7 +634,7 @@ static void PLAYER_UpdateRoomState(D2UnitStrc* pUnit)
     int nPortalFlags = UNITS_GetPlayerPortalFlags(pUnit);
     nPortalFlags |= DUNGEON_GetPortalFlagFromLevelId(nLevelId);
     UNITS_SetPlayerPortalFlags(pUnit, nPortalFlags);
-    DUNGEON_InitRoomTileAnimation(gpDrlgAct_007A0634, PATH_GetNextRoom(pUnit->pDynamicPath), UNITS_GetRoom(pUnit));
+    DUNGEON_InitRoomTileAnimation(gpAct, PATH_GetNextRoom(pUnit->pDynamicPath), UNITS_GetRoom(pUnit));
     const int bInTown = DUNGEON_IsRoomInTown(pRoom) != 0;
     if (gnInTown != bInTown && !bInTown)
         NPCMENU_RefreshNpcEntries(pUnit);
@@ -1970,7 +1970,7 @@ static int PLAYER_CmdLeftSkillMove(D2PlayerCmdStrc* pCmd)
         D2UnitStrc* pCurrent = CUNIT_GetPathTargetUnit(pCmd->pPlayer);
         if (pCmd->pTarget != pCurrent || bChanged)
         {
-            PATH_SetTargetUnit(pPath, pCmd->pTarget);
+            PATH_SetPathTarget(pPath, pCmd->pTarget);
             pCmd->dwFlags |= 0x80;
             PLAYER_ExecuteCommand(pCmd);
             return 1;

@@ -83,7 +83,7 @@ extern const unsigned int gdwBitMasks[32]; // 0x006CE268
 
 
 
-int __fastcall sub_004B9A00(int nSoundId, D2UnitStrc* pUnit, int nArg2, int nArg3, int nArg4); // 0x004B9A00
+int __fastcall SOUNDINST_PlaySound(int nSoundId, D2UnitStrc* pUnit, int nDelay, int nArg3, int nArg4); // 0x004B9A00
 
 
 
@@ -1195,7 +1195,7 @@ int __fastcall SKILLDESC_CltDoTargetPrgOverlay(D2UnitStrc* pUnit, int nSkillId, 
     }
 
     GFX_AddUnitOverlay(pTarget, nOverlay, 2, 0, 0, 0, 0, 0);
-    sub_004B9A00(nSound, pUnit, 0, 0, 0);
+    SOUNDINST_PlaySound(nSound, pUnit, 0, 0, 0);
     return 1;
 }
 
@@ -1228,7 +1228,7 @@ int __fastcall SKILLDESC_CltDoPrgOverlay(D2UnitStrc* pUnit, int nSkillId, int nS
     }
 
     GFX_AddUnitOverlay(pUnit, nOverlay, 2, 0, 0, 0, 0, 0);
-    sub_004B9A00(nSound, pUnit, 0, 0, 0);
+    SOUNDINST_PlaySound(nSound, pUnit, 0, 0, 0);
     return 1;
 }
 
@@ -1331,7 +1331,7 @@ int __fastcall SKILLDESC_CreateCorpseExplosionMissiles(D2UnitStrc* pUnit, int nS
         const short nSound = pSkillsTxtRecord->wTgtSound;
         if (nSound > 0)
         {
-            sub_004B9A00(nSound, pMissile, 0, 0, 0);
+            SOUNDINST_PlaySound(nSound, pMissile, 0, 0, 0);
         }
     }
 
