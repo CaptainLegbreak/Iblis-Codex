@@ -435,7 +435,7 @@ void __cdecl TEXT_ResetTextBox(); // 0x0049F960
 void __fastcall GAME_SetInteractDeadline(int nValue); // 0x0044DAD0
 void __fastcall GFX_FillGfxEntries(D2UnitStrc* pUnit, unsigned char nValue); // 0x0046F020
 int __cdecl GAME_GetCurrentTime(); // 0x0044DAA0
-int __cdecl CURSOR_GetCursorItem(); // 0x004680A0
+D2UnitStrc* __cdecl CURSOR_GetCursorItem(); // 0x004680A0
 int __cdecl AUTOMAP_GetAutomapFade(); // 0x004576C0
 D2RosterInfoStrc** __fastcall ROSTER_GetRosterInfoList(int nUnitId); // 0x0047A310
 void __cdecl GAME_SetClickHandled(); // 0x0044BEF0

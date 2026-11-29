@@ -503,9 +503,9 @@ void __cdecl CURSOR_PaintCursorItem()
 }
 
 // 0x004680A0
-int __cdecl CURSOR_GetCursorItem()
+D2UnitStrc* __cdecl CURSOR_GetCursorItem()
 {
-    return (int)gpCursorItem;
+    return gpCursorItem;
 }
 
 extern int gnCursorY; // 0x007A6AAC

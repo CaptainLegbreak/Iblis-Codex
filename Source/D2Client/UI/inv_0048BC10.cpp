@@ -79,7 +79,7 @@ void __fastcall CURSOR_ResetCursorState(int nArg, int nArg2); // 0x00468040
 
 void __fastcall CURSOR_SetCursorItemState(D2UnitStrc* pItem); // 0x00468070
 
-int __cdecl CURSOR_GetCursorItem(); // 0x004680A0
+D2UnitStrc* __cdecl CURSOR_GetCursorItem(); // 0x004680A0
 
 int __cdecl sub_00468730(); // 0x00468730
 
