@@ -609,7 +609,7 @@ static inline D2BitBufferStrc* sub_00578460_GetQuestRecord(D2GameStrc* pGame, D2
 }
 
 // 0x005762C0
-void __fastcall SUNITNPC_SetItemTradeFlags(D2UnitStrc* pPlayer, D2UnitStrc* pItem, D2UnitStrc* pUnused, int bAdd, int nUnused)
+void __fastcall SUNITNPC_SetItemTradeFlags(D2UnitStrc* pPlayer, D2UnitStrc* pItem, D2GameStrc* pGame, int bAdd, int nUnused)
 {
     ITEMS_SetItemFlag(pItem, IFLAG_IDENTIFIED, 1);
     if (bAdd)

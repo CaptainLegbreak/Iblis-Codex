@@ -78,8 +78,6 @@ struct D2DrlgCoordsStrc;
 
 struct Obj00554100;
 
-struct Obj00554190;
-
 struct D2SkillsTxt;
 
 struct D2MonsterDataStrc;
@@ -125,37 +123,6 @@ void __fastcall SUNIT_AddToUnitList(D2UnitStrc* pUnit, D2GameStrc* pGame); // 0x
 unsigned short __fastcall PARTY_GetPartyIdForUnitOwner(D2GameStrc* ptGame, D2UnitStrc* pUnit); // 0x00540710
 
 struct Obj00554100 {
-    unsigned int dwUnknown00;
-    unsigned int dwUnknown04;
-    unsigned int dwUnknown08;
-    unsigned int dwUnknown0C;
-    unsigned int f_10;
-    unsigned int dwUnknown14;
-    unsigned int dwUnknown18;
-    unsigned int dwUnknown1C;
-    unsigned int dwUnknown20;
-    unsigned int dwUnknown24;
-    unsigned int dwUnknown28;
-    unsigned int dwUnknown2C;
-    unsigned int dwUnknown30;
-    unsigned int dwUnknown34;
-    unsigned int dwUnknown38;
-    unsigned int dwUnknown3C;
-    unsigned int dwUnknown40;
-    unsigned int dwUnknown44;
-    unsigned int dwUnknown48;
-    unsigned int dwUnknown4C;
-    unsigned int dwUnknown50;
-    unsigned int dwUnknown54;
-    unsigned int dwUnknown58;
-    unsigned int dwUnknown5C;
-    unsigned int dwUnknown60;
-    int nValue64;
-    int nValue68;
-    unsigned char nValue6C;
-};
-
-struct Obj00554190 {
     unsigned int dwUnknown00;
     unsigned int dwUnknown04;
     unsigned int dwUnknown08;
@@ -1599,10 +1566,10 @@ void __stdcall SUNIT_SetInteractInfo(D2UnitStrc* pUnit, int nInteractUnitType, i
 }
 
 // 0x00554190
-__declspec(dllexport) void __stdcall SUNIT_ResetInteractInfo(Obj00554190* pObj) {
-    pObj->nValue64 = -1;
-    pObj->nValue68 = 6;
-    pObj->nValue6C = 0;
+__declspec(dllexport) void __stdcall SUNIT_ResetInteractInfo(D2UnitStrc* pUnit) {
+    pUnit->dwInteractGUID = -1;
+    pUnit->dwInteractType = 6;
+    pUnit->nInteract = 0;
 }
 
 // 0x005541B0
