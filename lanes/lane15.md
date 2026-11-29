@@ -33,6 +33,10 @@ tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane
   rose. Linkdebt vs a #540 build: 9,212 -> 9,212.
 ### Claimed
 
+- Sun Nov 29 09:34:36 PST 2026: **lane15/d2game-free** (on #544; pushed unverified, one commit per folder): #544 freed 94 D2Game files with
+  private copies (744 copies). Done: PLAYER (23 copies; Player.cpp, PlrMsg.cpp, PlrSave.cpp, PlrSave2.cpp left: they move when
+  their own copies go), Quests (106 copies). Each folder's D2GameFuncs.h lines are an exact multiple of 64 names with no new
+  forward declaration; names defined at two addresses stay out. Next: UNIT, SKILLS, Ai, MONSTER, the rest; then a full build.
 - Sun Nov 29 07:21:16 PST 2026: **lane15/small-decls-2** (Ready, 5d9e3823f): D2Lang StrTable/strtable.cpp, D2Sound
   Src/D2SoundFast.cpp and Unknown_00513A20.cpp, D2Glide Src/glCore.cpp and glVertex.cpp (freed since glide-decls); lines
   appended to D2Lang.h, D2Sound.h, D2Glide.h, D2DDrawApi.h, D2GameApi.h. Next: post it and d2game-rest; then D2DDraw once
