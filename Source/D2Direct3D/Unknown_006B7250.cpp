@@ -21,7 +21,6 @@ struct D2Direct3DDeviceVtbl006B7F70Strc;
 struct D2GridVertexStrc;
 struct D2FixedPointStrc;
 struct D2FixedShapeStrc;
-struct D2ResourceInterface;
 
 struct D2Unknown006B7250VtblStrc
 {
@@ -107,12 +106,6 @@ struct D2FixedPointStrc { int x,y,unknown08; };
 struct D2FixedShapeStrc { D2FixedPointStrc points[6]; };
 
 extern int gaFixedShapes[10][6][3]; // 0x0074C100
-
-struct D2ResourceInterface {
-    virtual long __stdcall QueryInterface(const void* id, void** output) = 0;
-    virtual unsigned long __stdcall AddRef() = 0;
-    virtual unsigned long __stdcall Release() = 0;
-};
 
 extern unsigned char gbD3DColorRed; // 0x0097173A
 extern unsigned char gbD3DColorGreen; // 0x00971738
@@ -462,13 +455,13 @@ void __cdecl D3D_InitDrawingGeometry()
  }
 }
 
-D2ResourceInterface* gpGridBuffer; // 0x00971734
+D2VertexBufferStrc* gpGridBuffer; // 0x00971734
 
 // 0x006B9150
 void __cdecl D3D_ReleaseGridBuffer()
 {
     if (gpGridBuffer) {
-        gpGridBuffer->Release();
+        gpGridBuffer->lpVtbl->Release(gpGridBuffer);
         gpGridBuffer = 0;
     }
 }
