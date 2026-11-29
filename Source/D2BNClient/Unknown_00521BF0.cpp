@@ -552,6 +552,18 @@ void __fastcall BNDOWNLOAD_DecodeCDKey(const char* szKey, unsigned int* pProduct
     *(unsigned int*)(pPrivate + 6) = aKey[3];
 }
 
+// 0x00522BB0
+// build: symbol ?BNDOWNLOAD_GetTime@* 0x00521B40
+static long BNDOWNLOAD_GetTime(long* pTime)
+{
+    return _time32(pTime);
+}
+
+long __stdcall sub_M106_Emit_0051DC70(long* pTime)
+{
+    return BNDOWNLOAD_GetTime(pTime);
+}
+
 // 0x00522BC0
 void __fastcall BNDOWNLOAD_FillRandomBytes(char* szBuffer, int nSize)
 {
@@ -749,14 +761,6 @@ static unsigned int BNDOWNLOAD_CountTerminatedBytes(unsigned int maxLength, unsi
             return count;
     } while (length);
     return 0;
-}
-
-// 0x00528890
-int D2BigPairStrc::BNSEND_CompareServerProof(const D2BigLoginRecordStrc* pRecord, const unsigned char* pServerProof)
-{
-    unsigned char abProof[0x14];
-    pState->sub_00528480_HashThreeBlocks(pRecord->abPublic, pRecord->abProof, pRecord->abKey, abProof);
-    return memcmp(abProof, pServerProof, sizeof(abProof)) == 0;
 }
 
 int __fastcall BNDOWNLOAD_HandleChatEvent(const void*, unsigned int); // 0x00520660

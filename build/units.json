@@ -36139,6 +36139,11 @@
      "length": 202
     },
     {
+     "va": "0x00522BB0",
+     "length": 10,
+     "name": "?BNDOWNLOAD_GetTime@@YAJPAJ@Z"
+    },
+    {
      "va": "0x00522BC0",
      "length": 86,
      "name": "?BNDOWNLOAD_FillRandomBytes@@YIXPADH@Z"
@@ -36168,11 +36173,6 @@
     {
      "va": "0x00523280",
      "length": 43
-    },
-    {
-     "va": "0x00528890",
-     "length": 210,
-     "name": "BNSEND_CompareServerProof"
     },
     {
      "va": "0x006CAEF0",
@@ -37233,14 +37233,9 @@
    ]
   },
   {
-   "file": "Source/Bnclient/Unknown_00520DC0.cpp",
+   "file": "Source/Bnclient/Unknown_005241A0.cpp",
    "rank": 0,
    "functions": [
-    {
-     "va": "0x00522BB0",
-     "length": 10,
-     "name": "?BNDOWNLOAD_GetTime@@YAJPAJ@Z"
-    },
     {
      "va": "0x005241A0",
      "length": 21,
@@ -37772,7 +37767,23 @@
    ]
   },
   {
-   "file": "Source/Bnclient/Unknown_00527BE0.cpp",
+   "file": "Source/Bnclient/Unknown_00528760.cpp",
+   "rank": 0,
+   "functions": [
+    {
+     "va": "0x00528760",
+     "length": 290,
+     "name": "sub_00528760_ComputeLoginProof"
+    },
+    {
+     "va": "0x00528890",
+     "length": 210,
+     "name": "BNSEND_CompareServerProof"
+    }
+   ]
+  },
+  {
+   "file": "Source/SRP/SRP.cpp",
    "rank": 0,
    "functions": [
     {
@@ -37801,9 +37812,24 @@
      "name": "?sub_00527F40_ComputePrivateKey@D2BigPowModStrc@@QAEXPBEPBD1PAPAX@Z"
     },
     {
+     "va": "0x00528010",
+     "length": 30,
+     "name": "sub_00528010_PowMod"
+    },
+    {
+     "va": "0x00528030",
+     "length": 130,
+     "name": "sub_00528030_HashToUInt"
+    },
+    {
      "va": "0x005280C0",
      "length": 267,
      "name": "sub_005280C0_ComputeSessionKey"
+    },
+    {
+     "va": "0x005281D0",
+     "length": 200,
+     "name": "?ComputeServerKey@D2BigPowModStrc@@QAEHABQAX0000@Z"
     },
     {
      "va": "0x005282A0",
@@ -37811,46 +37837,9 @@
      "name": "?sub_005282A0_ComputeProof@D2BigPowModStrc@@QAEXPBDPBE111PAE@Z"
     },
     {
-     "va": "0x005286D0",
-     "length": 134,
-     "name": "?sub_005286D0_InitLogin@D2BigPairStrc@@QAEXPAUD2BigLoginRecordStrc@@PBD1@Z"
-    }
-   ]
-  },
-  {
-   "file": "Source/Bnclient/Unknown_00528030.cpp",
-   "rank": 0,
-   "functions": [
-    {
-     "va": "0x00528030",
-     "length": 130,
-     "name": "sub_00528030_HashToUInt"
-    },
-    {
      "va": "0x00528480",
      "length": 108,
      "name": "sub_00528480_HashThreeBlocks"
-    },
-    {
-     "va": "0x00528760",
-     "length": 290,
-     "name": "sub_00528760_ComputeLoginProof"
-    }
-   ]
-  },
-  {
-   "file": "Source/SRP/SRP.cpp",
-   "rank": 0,
-   "functions": [
-    {
-     "va": "0x00528010",
-     "length": 30,
-     "name": "sub_00528010_PowMod"
-    },
-    {
-     "va": "0x005281D0",
-     "length": 200,
-     "name": "?ComputeServerKey@D2BigPowModStrc@@QAEHABQAX0000@Z"
     },
     {
      "va": "0x005284F0",
@@ -37891,6 +37880,11 @@
      "va": "0x00528660",
      "length": 98,
      "name": "?MakeVerifier@D2BigPairStrc@@QAEXPBD0PAE1@Z"
+    },
+    {
+     "va": "0x005286D0",
+     "length": 134,
+     "name": "?sub_005286D0_InitLogin@D2BigPairStrc@@QAEXPAUD2BigLoginRecordStrc@@PBD1@Z"
     },
     {
      "va": "0x00528970",
