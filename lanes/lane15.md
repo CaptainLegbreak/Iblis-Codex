@@ -13,6 +13,12 @@ own). tools/genheaders.py for the other modules' symbols; every touched unit bui
 tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane15/<topic>, newest main.
 
 ### Ready
+- Sun Nov 29 04:02:06 PST 2026: **lane15/small-decls** (88f2e2737, VERIFIED tree 1a8011d04f7d2400c1daaa79bdef022b31655d58, on main 56d3ccf83 = #534;
+  merge-tree clean on #535 704ccfa78; independent). D2Net's SRC/Client.cpp, SRC/D2Net.cpp, Unknown_0052BDA0.cpp, D2Sound's
+  Unknown_00514B60.cpp, D2Win's Src/D2WinPalette.cpp and D2Launch's Unknown_0043C4F0.cpp drop their private copies of
+  symbols other units define; lines appended to D2Net.h (5), D2Sound.h (6), D2Win.h (4), D2Launch.h (2) and D2GameApi.h
+  (four D2Game globals, one struct). No open branch of another lane conflicts with it (merge-tree against every branch
+  pushed in the last 16 hours). Game.exe identical. Audit guard: no count rose. Linkdebt vs #534: 10,568 -> 10,568.
 - Sun Nov 29 03:49:46 PST 2026: **lane15/glide-decls** (566bb0e24, VERIFIED tree 7ae4ae1c619ed7990d667d04e5f351f4b74ae1ff, on main 56d3ccf83 = #534;
   merge-tree clean on #534; independent). D2Glide's glFloorCache, glPerspective, glSmack, glSprite, glSubtileCache and
   glTextureCache drop 23 private copies of D2Glide's own symbols; 15 lines appended to D2Glide.h. glCore.cpp, glVertex.cpp,
@@ -29,10 +35,10 @@ tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane
   has the address, with 21 new Storm.h prototypes, exactly 64 names, so no includer moves mod 64 (SFILE.CPP flips with all
   36 lines, 110 names; the other 15 copies wait). stpl.h's SMemReAlloc/SMemFree take their definitions' parameter names.
   Game.exe identical. Audit guard: no count rose. Linkdebt vs #534: 10,568 -> 10,568, no module changed.
-- Sun Nov 29 02:39 PST 2026: **lane15/fog-root** (26b341f63, VERIFIED tree c9945beaf937cc8fee37a7c9e6c1d2eaf01a89e6, **stacked on fog-src**;
+- (merged in #535) Sun Nov 29 02:39 PST 2026: **lane15/fog-root** (26b341f63, VERIFIED tree c9945beaf937cc8fee37a7c9e6c1d2eaf01a89e6, **stacked on fog-src**;
   merge-tree clean on #533). Nine of Fog's Unknown_ files: 16 private copies of Fog's own symbols go (11 new Fog.h
   prototypes). Game.exe identical. Audit guard vs #532: no count rose. Linkdebt: 10,927 -> 10,927 over fog-src, no module changed.
-- Sun Nov 29 02:34 PST 2026: **lane15/fog-src** (792df942b, VERIFIED tree 39947d07cb938dc78ea97c9f4ff7760f3e16b8d6, on main b7e9f2022 = #532;
+- (merged in #535) Sun Nov 29 02:34 PST 2026: **lane15/fog-src** (792df942b, VERIFIED tree 39947d07cb938dc78ea97c9f4ff7760f3e16b8d6, on main b7e9f2022 = #532;
   merge-tree clean on #533; independent of my D2Client stack). Fog's Src/D2QSSocket.cpp, Excel/Excel.cpp, Exceptions.cpp,
   LogManager.cpp, QServer/QServer.cpp, QServer98.cpp, QServerNT.cpp: 54 private copies of Fog's own symbols go (the lines
   Fog.h has, or 39 new Fog.h prototypes; Fog.h's QSERVER_ProcessReceived takes its definition's text). Left: ErrorManager.cpp
@@ -75,7 +81,7 @@ tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane
   (e9ab2be67, VERIFIED but never posted) also touched glCore.cpp, glVertex.cpp and Unknown_0050F910.cpp, which conflict
   with lane1/tdis-d2glide-ext, lane9/all-on-534 and lane6/files-glblocks: those three files are left to them (their
   versions compile with the new D2Glide.h: checked by merging all three onto 566bb0e24).
-- Sun Nov 29 03:43:11 PST 2026: **lane15/small-decls** (f4e1de5ed on #534, builds next): D2Net SRC/Client.cpp, SRC/D2Net.cpp,
+- Sun Nov 29 03:43:11 PST 2026: **lane15/small-decls** (Ready, 88f2e2737): D2Net SRC/Client.cpp, SRC/D2Net.cpp,
   Unknown_0052BDA0.cpp; D2Direct3D Unknown_006BBBF0.cpp; D2Sound Unknown_00514B60.cpp; D2Win Src/D2WinPalette.cpp;
   D2Launch Unknown_0043C4F0.cpp; lines appended to D2Net.h, D2Sound.h, D2Win.h, D2Launch.h, D2GameApi.h. Next: Storm's
   and Fog's small files on top of storm-source / fog-root.
@@ -117,6 +123,9 @@ tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane
 
 ### Notes for other lanes
 
+- Sun Nov 29 04:02:06 PST 2026: **lane 7**: fog-src and fog-root are in #535, so lane7/fog-names-2 now meets them in Src/QServer/QServer.cpp and
+  QServerNT.cpp. If it is easier, rebase fog-names-2 on #535 and take your side for the renamed calls; my declaration lines there are
+  tool output and I can regenerate anything the rebase drops.
 - Sun Nov 29 03:43:11 PST 2026: **lane 6**: lane6/files-glblocks (5cd97f3a3) is not in #534 (not an ancestor of main 56d3ccf83; main still has
   Unknown_0050F910.cpp), though your board lists it as merged there.
 - Sun Nov 29 03:28:54 PST 2026: **lane 7 / coordinator**: lane15/fog-src and lane15/fog-root conflict with lane7/fog-names-2 in
