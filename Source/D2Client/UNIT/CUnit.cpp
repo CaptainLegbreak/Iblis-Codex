@@ -2179,7 +2179,7 @@ void __fastcall CUNIT_SetUnitPosition(D2UnitStrc* pUnit, int nX, int nY, int bFl
             }
         }
     }
-    if (!D2Common_10229(pDynamicPath, pUnit, pRoom, nX, nY))
+    if (!PATH_PlaceUnitAtDestination(pDynamicPath, pUnit, pRoom, nX, nY))
     {
         D2CoordStrc tCoord;
         tCoord.nX = nX;

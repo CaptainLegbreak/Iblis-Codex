@@ -596,7 +596,7 @@ static void PATH_UpdateVelocity(int nBaseVelocity, D2DynamicPathStrc* pPath)
 }
 
 // 0x00650350
-int __stdcall D2Common_10236(D2UnitStrc* pUnit, int a2)
+int __stdcall PATH_RestartPathToTarget(D2UnitStrc* pUnit, int a2)
 {
     int nResult = 0;
 
@@ -677,7 +677,7 @@ static BOOL PATH_CheckPathDone(D2DynamicPathStrc* pDynamicPath)
             tCoord.Y = pDynamicPath->tGameCoords.wPosY;
             if (tCoord.X != pDynamicPath->tFinalTargetCoord.X || tCoord.Y != pDynamicPath->tFinalTargetCoord.Y)
             {
-                return D2Common_10236(pUnit, FALSE);
+                return PATH_RestartPathToTarget(pUnit, FALSE);
             }
         }
         return TRUE;
@@ -703,7 +703,7 @@ static BOOL PATH_CheckPathDone(D2DynamicPathStrc* pDynamicPath)
         const int nDiffY = pDynamicPath->tPrevTargetCoord.Y - tTargetPoint.Y;
         if (D2_ABS(nDiffX) > 5 || D2_ABS(nDiffY) > 5)
         {
-            return D2Common_10236(pUnit, TRUE);
+            return PATH_RestartPathToTarget(pUnit, TRUE);
         }
     }
 
@@ -712,7 +712,7 @@ static BOOL PATH_CheckPathDone(D2DynamicPathStrc* pDynamicPath)
     {
         return TRUE;
     }
-    return D2Common_10236(pUnit, TRUE);
+    return PATH_RestartPathToTarget(pUnit, TRUE);
 }
 
 // 0x006504F0
@@ -742,7 +742,7 @@ int __fastcall PATH_TestPathFlag10(D2UnitStrc* pUnit, D2DynamicPathStrc* pPath)
 }
 
 // 0x00650540
-int __stdcall D2Common_10227(D2UnitStrc* pUnit)
+int __stdcall PATH_IsAtTarget(D2UnitStrc* pUnit)
 {
     D2DynamicPathStrc* pDynamicPath = pUnit->pDynamicPath;
     if (!pDynamicPath)
@@ -841,7 +841,7 @@ static BOOL __stdcall PATH_AdvanceOnPath(D2FP32_16* pOutCoord, int* pSteps, D2Dy
         {
             if (bRepath)
             {
-                return !D2Common_10236(pUnit, pPath->hTarget != 0);
+                return !PATH_RestartPathToTarget(pUnit, pPath->hTarget != 0);
             }
 
             pPath->dwCurrentPointIdx = pPath->dwPathPoints;
@@ -1040,7 +1040,7 @@ static BOOL __stdcall D2Common_10231_Impl(D2ActiveRoomStrc* pRoomDest, D2PathPoi
 }
 
 // 0x00650BE0
-BOOL __stdcall D2Common_10229(D2DynamicPathStrc* pDynamicPath, D2UnitStrc* pUnit, D2ActiveRoomStrc* pDestRoom, unsigned int nDestX, unsigned int nDestY)
+BOOL __stdcall PATH_PlaceUnitAtDestination(D2DynamicPathStrc* pDynamicPath, D2UnitStrc* pUnit, D2ActiveRoomStrc* pDestRoom, unsigned int nDestX, unsigned int nDestY)
 {
     D2PathPointStrc tCoords;
     tCoords.X = (unsigned short)nDestX;
@@ -1083,7 +1083,7 @@ BOOL __stdcall D2Common_10230(D2DynamicPathStrc* pDynamicPath, int nUnused, D2Ac
 }
 
 // 0x00650CA0
-BOOL __stdcall D2Common_10232(D2DynamicPathStrc* pPath, D2UnitStrc* pUnit, D2ActiveRoomStrc* pDestRoom, int nTargetX, int nTargetY)
+BOOL __stdcall PATH_TeleportUnit(D2DynamicPathStrc* pPath, D2UnitStrc* pUnit, D2ActiveRoomStrc* pDestRoom, int nTargetX, int nTargetY)
 {
     const int nUnitType = pUnit ? pUnit->dwUnitType : UNIT_INVALID;
     D2_ASSERT(nUnitType == 0 || nUnitType == 1, 0x50D);

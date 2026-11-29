@@ -421,7 +421,7 @@ int __stdcall D2COMMON_10175_PathGetFirstPointX(D2DynamicPathStrc* pDynamicPath)
 int __stdcall D2COMMON_10176_PathGetFirstPointY(D2DynamicPathStrc* pDynamicPath); // 0x00648A10
 void __stdcall D2COMMON_11013_ConvertMode(D2UnitStrc* pUnit, int* pType, int* pClass, int* pMode, const char* szFile, int nLine); // 0x00645270
 unsigned int* __stdcall D2COMMON_STATES_GetStatFlags(D2UnitStrc* pUnit); // 0x00625BB0
-int __stdcall D2Common_10236(D2UnitStrc* pUnit, int a2); // 0x00650350
+int __stdcall PATH_RestartPathToTarget(D2UnitStrc* pUnit, int a2); // 0x00650350
 D2UnitStrc* __stdcall D2Common_10434(D2UnitStrc* pUnit, int a2); // 0x00623990
 void __stdcall STATLIST_ExpireUnitStatList(D2UnitStrc* pUnused, D2StatListStrc* pStatList); // 0x006277E0
 int __stdcall SKILLS_CalcDiminishingValue(int nLevel, int nParam, int nMax); // 0x00645B20
