@@ -66,6 +66,10 @@ tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane
 
 ### Claimed
 
+- Sat Nov 28 21:01 PST 2026: **lane15/decls-ui-2** (building, on decls-deferred): the private declarations in Source/D2Client/UI/automap.cpp,
+  Hireables.cpp, SkillDesc.cpp, Party.cpp, CmdTbl.cpp, dialog.cpp, QuestLog.cpp, text_0049D5A0.cpp, text_004A10E0.cpp,
+  spellsel.cpp, editbox.cpp, npcmenu_004B5C60.cpp (none is in an open branch of another lane from the last three hours);
+  lines appended at the end of D2ClientFuncs.h and the export headers.
 - Sat Nov 28 19:06 PST 2026: **lane15/decls-root-2** (Ready, stacked on decls-ui): the private declarations in
   Source/D2Client/Unknown_004A43E0.cpp, Unknown_004B9200.cpp, Unknown_004BC1B0.cpp, Unknown_004BC1B0_004BE770.cpp and the rest
   of UI/SkillDesc_004E1FF0.cpp's and UI/npcmenu.cpp's; lines appended at the end of D2ClientFuncs.h.
