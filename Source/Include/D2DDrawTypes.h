@@ -173,7 +173,7 @@ struct D2DDSurfaceVtbl
     void* DeleteAttachedSurface; // 0x20
     void* EnumAttachedSurfaces; // 0x24
     void* EnumOverlayZOrders; // 0x28
-    void* Flip; // 0x2C
+    long (__stdcall* Flip)(D2DDSurfaceStrc* pThis, D2DDSurfaceStrc* pTarget, unsigned long dwFlags); // 0x2C
     void* GetAttachedSurface; // 0x30
     void* GetBltStatus; // 0x34
     void* GetCaps; // 0x38

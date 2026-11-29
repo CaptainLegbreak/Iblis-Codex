@@ -98,7 +98,7 @@ int __cdecl CHARSEL_InitRealmScreen();                                          
 void __fastcall CHARSEL_UseName(char* szName);                                                         // 0x0043ADB0
 int __fastcall TEXTBOX_SetScrollCallback(D2WinTextBoxStrc* pTextBox, void(__stdcall* pfScrollCallback)(SMSGHANDLER_PARAMS*)); // 0x004FC6E0
 extern D2WinControlStrc* gpControl_007799F8;                                                                       // 0x007799F8
-extern void* gapRowControls[];                                                                     // 0x00779A20
+extern D2WinControlStrc* gapRowControls[8];                                                                     // 0x00779A20
 extern void* gapRowControlsX[8];                                                                          // 0x00779B40
 static int gnSelected;         // 0x0070CC00
 extern D2WinControlStrc* gpCharSelectText; // 0x00779DD4
@@ -111,11 +111,6 @@ extern int gbOverlaysEnabled; // 0x007A289C
 extern int gnOverlayStep; // 0x007A3138
 extern int gnCellOriginX; // 0x007B0A54
 extern int gnCellOriginY; // 0x007B0A58
-struct D2ListMsgStrc
-{
-    void* hWnd;
-    unsigned int uMessage;
-};
 int __stdcall CHARSEL_OnCharSelectOk(int nArg); // 0x00439840
 char* __cdecl CHARSEL_StrStr(char* szString, const char* szSubString); // 0x0042E5B0
 // This piece stays apart from CharSel.cpp. It supplies the out-of-line Unicode::Unicode(unsigned short)
@@ -180,6 +175,6 @@ static int CHARSEL_FindSlotByName(const char* szName)
     return 0;
 }
 extern unsigned long gdwLastClick; // 0x00779DEC
-int __stdcall CHARSEL_OnListClick(D2ListMsgStrc* pMsg); // 0x0043A9D0
+int __stdcall CHARSEL_OnListClick(SMSGHANDLER_PARAMS* pMsg); // 0x0043A9D0
 void __cdecl CHARSEL_InitCharList(); // 0x0043AE30
 void __cdecl CHARSEL_ShowString(); // 0x0043A610

@@ -208,8 +208,7 @@ int __stdcall PALETTE_LoadPaletteFiles(const char* szDatFileName, const char* sz
     return 1;
 }
 
-extern "C" const char gData_006DC828[24] = ".\\Src\\D2WinPalette.cpp"; // 0x006DC828
-#pragma comment(linker, "/alternatename:?gszD2WinPaletteSourceFile@@3QBDB=_gData_006DC828")
+extern const char gszD2WinPaletteSourceFile[24] = ".\\Src\\D2WinPalette.cpp"; // 0x006DC828
 
 extern "C" const char* gData_0072DE14[15] = { // 0x0072DE14
     "English",

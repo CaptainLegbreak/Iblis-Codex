@@ -10,7 +10,7 @@
 #include "D2HellApi.h"
 #include "D2WinApi2.h"
 
-#include "D2TileLibraryBlock.h"
+#include "D2GlideTypes.h"
 #include "D2Palette256.h"
 #include "D2LargeInteger.h"
 
@@ -237,8 +237,6 @@ const char* gszWindowClass = gszDefaultWindow; // 0x007C9344
 
 // build: symbol ??__EgszWindowTitle@@YAXXZ 0x006CAE10
 const char* gszWindowTitle = gszDefaultWindow; // 0x007C9348
-
-struct D2TileLibraryBlockStrc;
 
 extern unsigned char* gpScreenBuffer; // 0x007D5448
 
@@ -2372,7 +2370,7 @@ void __fastcall CMNSUBTILE_DrawLitBlendVisTile(unsigned char* pSrc, int nX, int 
 }
 
 // 0x004F8810
-void __fastcall CMNSUBTILE_DrawBlock(D2TileLibraryBlockStrc* pBlock, unsigned char* pDst, unsigned char nLight)
+void __fastcall CMNSUBTILE_DrawBlock(D2GlideTileStrc* pBlock, unsigned char* pDst, unsigned char nLight)
 {
     unsigned char* pPalette = gatLightPalettes[nLight >> 3].data;
     if (pBlock->nFormat & 4)
@@ -2382,7 +2380,7 @@ void __fastcall CMNSUBTILE_DrawBlock(D2TileLibraryBlockStrc* pBlock, unsigned ch
 }
 
 // 0x004F8850
-void __fastcall CMNSUBTILE_DrawLitBlock(D2TileLibraryBlockStrc* pBlock, unsigned char* pDst, int* pLight)
+void __fastcall CMNSUBTILE_DrawLitBlock(D2GlideTileStrc* pBlock, unsigned char* pDst, int* pLight)
 {
     const int nLightX = pLight[0] << 4;
     const int nLightXStep = pLight[3] - pLight[0];
@@ -2395,7 +2393,7 @@ void __fastcall CMNSUBTILE_DrawLitBlock(D2TileLibraryBlockStrc* pBlock, unsigned
 }
 
 // 0x004F88B0
-void __fastcall CMNSUBTILE_DrawBlockClipped(D2TileLibraryBlockStrc* pBlock, int nX, int nY, unsigned char* pDst, unsigned char nLight)
+void __fastcall CMNSUBTILE_DrawBlockClipped(D2GlideTileStrc* pBlock, int nX, int nY, unsigned char* pDst, unsigned char nLight)
 {
     unsigned char* pPalette = gatLightPalettes[nLight >> 3].data;
     if (pBlock->nFormat & 4)
@@ -2445,7 +2443,7 @@ static inline int ClipRowSpan(int* pnSkip, int nWidth, int nRight, int nLeft)
 }
 
 // 0x004F89F0
-void __fastcall CMNSUBTILE_DrawLitBlockClipped(D2TileLibraryBlockStrc* pBlock, int nX, int nY, unsigned char* pDst, int* pLight)
+void __fastcall CMNSUBTILE_DrawLitBlockClipped(D2GlideTileStrc* pBlock, int nX, int nY, unsigned char* pDst, int* pLight)
 {
     int nLightX = pLight[0] << 4;
     const int nLightXStep = pLight[3] - pLight[0];
@@ -2500,7 +2498,7 @@ void __fastcall CMNSUBTILE_DrawFloorTile(D2TileLibraryEntryStrc* pTile, int nX, 
     unsigned char* pScreen = gnScreenPitch * nY + gpScreenBuffer + nX;
     for (int i = 0; i < pTile->nBlocks; ++i)
     {
-        D2TileLibraryBlockStrc* pBlock = &((D2TileLibraryBlockStrc*)pTile->pBlocks)[i];
+        D2GlideTileStrc* pBlock = &pTile->pBlocks[i];
         const int nPosX = pBlock->nPosX;
         unsigned char* pDst = pBlock->nPosY * gnScreenPitch + nPosX + pScreen;
         if (!(pBlock->nFormat & 1))

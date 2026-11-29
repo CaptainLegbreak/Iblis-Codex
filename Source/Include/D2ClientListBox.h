@@ -33,10 +33,10 @@ public:
     virtual int OnKeyRight(SMSGHANDLER_PARAMS* pMsg);
     virtual int OnKeyLeft(SMSGHANDLER_PARAMS* pMsg);
     virtual int GetValue();
-    virtual void sub_004BE110_UpdateScrollBar();
-    virtual int sub_004BE0A0_GetLineCount();
-    virtual void sub_004BE0B0_Clear();
-    virtual void sub_004BE500_AddLine(const Unicode* wszText0, const Unicode* wszText1, const Unicode* wszText2,
+    virtual void UpdateScrollBar();
+    virtual int GetLineCount();
+    virtual void Clear();
+    virtual void AddLine(const Unicode* wszText0, const Unicode* wszText1, const Unicode* wszText2,
         const Unicode* wszText3, const Unicode* wszText4, const Unicode* wszText5, int nEntryData, int nColor,
         int bUseDefault, int nFont);
 
@@ -44,24 +44,24 @@ public:
     int HitTestScrollDown(SMSGHANDLER_PARAMS* pMsg); // 0x004BE770
     int HitTestScrollTrack(SMSGHANDLER_PARAMS* pMsg); // 0x004BE7C0
     int HitTestScrollUp(SMSGHANDLER_PARAMS* pMsg);
-    int sub_004BE810_HitTestRect(SMSGHANDLER_PARAMS* pMsg);
-    void sub_004BE8D0_ClampTopToSelection();
+    int HitTestRect(SMSGHANDLER_PARAMS* pMsg);
+    void ClampTopToSelection();
     int ClickScrollTrack(SMSGHANDLER_PARAMS* pMsg); // 0x004BF2F0
-    int sub_004BEA50_HitTestEntry(SMSGHANDLER_PARAMS* pMsg);
+    int HitTestEntry(SMSGHANDLER_PARAMS* pMsg);
     int GetListEntryData(int nIndex);
 
     D2ListBoxLineStrc aLines[0x80];
-    int f_180708;
-    int f_18070C;
+    int nRectX;
+    int nRectY;
     int nRectWidth;
     int nRectHeight;
     int nLineHeight;
-    int f_18071C;
+    int bMouseDown;
     int bTopPressed;
     int bBottomPressed;
     int bRowsPressed;
     int nPressY;
-    int f_180730;
+    int nTopIndex;
     int nCallbackRow;
     int nSelectedIndex;
     int nTextCount;
@@ -69,9 +69,9 @@ public:
     int nArg18;
     unsigned short nEntryCount;
     void (__cdecl* pfnCallback)();
-    int f_18074E;
-    int unk0x180752;
-    int unk0x180756;
+    int nVisibleRows;
+    int nThumbStart;
+    int nThumbEnd;
     D2ListScrollStrc tBar;
     int nScrollStep;
     int nArg10;

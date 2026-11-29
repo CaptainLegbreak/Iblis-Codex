@@ -26,7 +26,7 @@ typedef void (__fastcall* StatListUnitCallback)(D2UnitStrc* pUnit1, int nStatId,
 
 
 extern D2DataTablesStrc* sgptDataTables; // 0x00744304
-extern unsigned int gdwBitMasks[]; // 0x006CE268
+extern const unsigned int gdwBitMasks[]; // 0x006CE268
 int __stdcall STATLIST_GetMaxManaFromUnit(D2UnitStrc* pUnit); // 0x00625D60
 int __stdcall STATLIST_GetMaxStaminaFromUnit(D2UnitStrc* pUnit); // 0x00625DB0
 

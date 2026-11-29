@@ -1242,8 +1242,7 @@ void __fastcall GLIDE_UtilFilledRect(tagRECT*, int); // 0x0050C5E0
 int __fastcall GLIDE_TileDrawTrans(D2TileLibraryEntryStrc*, int, int, D2GfxLightStrc*, int, unsigned char); // 0x0050D490
 extern "C" void __cdecl GLIDE_FloorTileDraw(); // 0x0050D6A0
 
-extern "C" const char gData_006DD480[76] = "\t\tDoesn't have enough video memory (3.5 MB) to adequately run Diablo II!\n"; // 0x006DD480
-#pragma comment(linker, "/alternatename:?gszInsufficientTextureMemory@@3QBDB=_gData_006DD480")
+extern const char gszInsufficientTextureMemory[76] = "\t\tDoesn't have enough video memory (3.5 MB) to adequately run Diablo II!\n"; // 0x006DD480
 
 extern "C" const char* gData_0072F13C[15] = { // 0x0072F13C
     "English",

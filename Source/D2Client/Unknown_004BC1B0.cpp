@@ -47,39 +47,6 @@ extern void* gpListBoxSliderCel; // 0x007C546C
 
 #include "D2ClientUiWidget.h"
 
-struct ListBoxView
-{
-    void* pVtable;
-    int unk0x04;
-    char aLines[0x180700];
-    int nRectX;
-    int nRectY;
-    int nRectWidth;
-    int nRectHeight;
-    int nLineHeight;
-    int bMouseDown;
-    int bTopPressed;
-    int bBottomPressed;
-    int bRowsPressed;
-    int nPressY;
-    int nTopIndex;
-    int nCallbackRow;
-    int nSelectedIndex;
-    int nTextCount;
-    int nArg14;
-    int nArg18;
-    unsigned short nEntryCount;
-    int pfnCallback;
-    int nVisibleRows;
-    int nThumbStart;
-    int nThumbEnd;
-    int nX;
-    int nY;
-
-    void sub_004BE8D0_Refresh();                                                                            // 0x004BE8D0
-    int ClickScrollTrack(SMSGHANDLER_PARAMS* pMsg);
-};
-
 #define D2_MAX(a, b) (((a) > (b)) ? (a) : (b))
 
 // build: symbol ??_7UIWidget@@6B@ 0x006DA6C0
@@ -117,12 +84,12 @@ public:
     virtual int OnKeyRight(SMSGHANDLER_PARAMS* pMsg);
     virtual int OnKeyLeft(SMSGHANDLER_PARAMS* pMsg);
     virtual int GetValue();
-    virtual void sub_004BEDE0_ForwardSlot3C(const Unicode* wszText0, const Unicode* wszText1,
+    virtual void AddLine(const Unicode* wszText0, const Unicode* wszText1,
         const Unicode* wszText2, const Unicode* wszText3, const Unicode* wszText4, const Unicode* wszText5,
         int nEntryData, int nColor, int bUseDefault, int nFont);
-    virtual int sub_004BEDF0_ForwardGetEntryData(int nIndex);
-    virtual int sub_004BEE00_Slot14();
-    virtual void sub_004BEE10_Slot15();
+    virtual int GetListEntryData(int nIndex);
+    virtual int GetLineCount();
+    virtual void Clear();
 
     ListBoxImplementation* pImpl;
 };
@@ -142,7 +109,7 @@ void __cdecl TEXT_LoadTextSliderCel()
 }
 
 // 0x004BE060
-void __cdecl sub_004BE060_FreeSliderCel()
+void __cdecl LISTBOX_FreeSliderCel()
 {
     if (gpListBoxSliderCel)
     {
@@ -157,14 +124,16 @@ inline ListBoxImplementation::~ListBoxImplementation()
 {
 }
 
+// build: symbol ?GetLineCount@ListBoxImplementation@@UAEHXZ 0x004BE0A0
 // 0x004BE0A0
-int ListBoxImplementation::sub_004BE0A0_GetLineCount()
+int ListBoxImplementation::GetLineCount()
 {
     return nEntryCount;
 }
 
+// build: symbol ?Clear@ListBoxImplementation@@UAEXXZ 0x004BE0B0
 // 0x004BE0B0
-void ListBoxImplementation::sub_004BE0B0_Clear()
+void ListBoxImplementation::Clear()
 {
     for (int i = 0; i < nEntryCount; ++i)
     {
@@ -179,14 +148,14 @@ void ListBoxImplementation::sub_004BE0B0_Clear()
 }
 
 // 0x004BE110
-void ListBoxImplementation::sub_004BE110_UpdateScrollBar()
+void ListBoxImplementation::UpdateScrollBar()
 {
     const int nEntries = nEntryCount;
     int nHeight = 0;
-    unk0x180752 = 0;
-    unk0x180756 = 0;
-    f_18074E = 0;
-    for (int i = f_180730; i < nEntryCount; ++i)
+    nThumbStart = 0;
+    nThumbEnd = 0;
+    nVisibleRows = 0;
+    for (int i = nTopIndex; i < nEntryCount; ++i)
     {
         if (aLines[i].wszText0[0].wChar)
         {
@@ -215,24 +184,24 @@ void ListBoxImplementation::sub_004BE110_UpdateScrollBar()
         nHeight += nArg10;
         if (nHeight < nRectHeight - 20)
         {
-            ++f_18074E;
+            ++nVisibleRows;
         }
     }
 
-    if (nEntries <= f_18074E)
+    if (nEntries <= nVisibleRows)
     {
         return;
     }
 
-    const int nRatio = (f_18074E << 7) / nEntries;
+    const int nRatio = (nVisibleRows << 7) / nEntries;
     int nStart;
     int nEnd;
-    if (!f_180730)
+    if (!nTopIndex)
     {
         nStart = 0;
         nEnd = (unsigned int)(nLineHeight * nRatio) >> 7;
     }
-    else if (f_180730 >= nEntries - f_18074E)
+    else if (nTopIndex >= nEntries - nVisibleRows)
     {
         nStart = nLineHeight - ((unsigned int)(nLineHeight * nRatio) >> 7);
         nStart = nLineHeight < nStart ? nLineHeight : nStart;
@@ -241,7 +210,7 @@ void ListBoxImplementation::sub_004BE110_UpdateScrollBar()
     else
     {
         const int nThumb = (unsigned int)(nLineHeight * nRatio) >> 7;
-        nStart = nLineHeight * f_180730 / nEntries;
+        nStart = nLineHeight * nTopIndex / nEntries;
         nStart = nStart < 0 ? 0 : nStart;
         nEnd = nLineHeight < nThumb + nStart ? nLineHeight : nThumb + nStart;
     }
@@ -262,8 +231,8 @@ void ListBoxImplementation::sub_004BE110_UpdateScrollBar()
     }
     tContext.nFrame = 15;
     TEXTURE_CelDraw(&tContext, nLeft, nTop + 12 * (nRow + 1), -1, 5, 0);
-    unk0x180752 = nStart;
-    unk0x180756 = nEnd;
+    nThumbStart = nStart;
+    nThumbEnd = nEnd;
 }
 
 // 0x004BE340
@@ -318,8 +287,9 @@ void ListBoxImplementation::DrawClippedText(const Unicode* wszSource, int nX, in
     D2Win_10117_DrawText(wszText, nX, nY, nColor, 0);
 }
 
+// build: symbol ?AddLine@ListBoxImplementation@@UAEXPBUUnicode@@00000HHHH@Z 0x004BE500
 // 0x004BE500
-void ListBoxImplementation::sub_004BE500_AddLine(const Unicode* wszText0, const Unicode* wszText1, const Unicode* wszText2,
+void ListBoxImplementation::AddLine(const Unicode* wszText0, const Unicode* wszText1, const Unicode* wszText2,
     const Unicode* wszText3, const Unicode* wszText4, const Unicode* wszText5, int nEntryData, int nColor, int bUseDefault,
     int nFont)
 {
@@ -394,11 +364,11 @@ inline int ListBoxImplementation::HitTestScrollUp(SMSGHANDLER_PARAMS* pMsg)
 }
 
 // 0x004BE810
-inline int ListBoxImplementation::sub_004BE810_HitTestRect(SMSGHANDLER_PARAMS* pMsg)
+inline int ListBoxImplementation::HitTestRect(SMSGHANDLER_PARAMS* pMsg)
 {
     const int nMouseX = pMsg->nXpos;
     const int nMouseY = pMsg->nYpos;
-    if (nMouseX > f_180708 && nMouseX < f_180708 + nRectWidth && nMouseY > f_18070C && nMouseY < f_18070C + nRectHeight)
+    if (nMouseX > nRectX && nMouseX < nRectX + nRectWidth && nMouseY > nRectY && nMouseY < nRectY + nRectHeight)
     {
         return 1;
     }
@@ -411,12 +381,12 @@ int ListBoxImplementation::OnMouseWheel(SMSGHANDLER_PARAMS* pMsg)
 {
     if ((short)pMsg->wParamHigh > 0)
     {
-        nSelectedIndex = f_180730;
+        nSelectedIndex = nTopIndex;
         MsgSlot07(pMsg);
     }
     else if ((short)pMsg->wParamHigh < 0)
     {
-        nSelectedIndex = f_180730 + f_18074E - 1;
+        nSelectedIndex = nTopIndex + nVisibleRows - 1;
         MsgSlot08(pMsg);
     }
     pMsg->bReturn = 1;
@@ -427,15 +397,15 @@ int ListBoxImplementation::OnMouseWheel(SMSGHANDLER_PARAMS* pMsg)
 }
 
 // 0x004BE8D0
-void ListBoxImplementation::sub_004BE8D0_ClampTopToSelection()
+void ListBoxImplementation::ClampTopToSelection()
 {
-    if (nSelectedIndex < f_180730)
+    if (nSelectedIndex < nTopIndex)
     {
-        f_180730 = nSelectedIndex;
+        nTopIndex = nSelectedIndex;
     }
-    if (nSelectedIndex >= f_180730 + f_18074E)
+    if (nSelectedIndex >= nTopIndex + nVisibleRows)
     {
-        f_180730 = f_180730 + 1;
+        nTopIndex = nTopIndex + 1;
     }
 }
 
@@ -444,15 +414,15 @@ void ListBoxImplementation::sub_004BE8D0_ClampTopToSelection()
 int ListBoxImplementation::MsgSlot07(SMSGHANDLER_PARAMS* pMsg)
 {
     if (!pfnCallback)
-        nSelectedIndex = f_180730;
+        nSelectedIndex = nTopIndex;
     if (nSelectedIndex > 0)
     {
         --nSelectedIndex;
         SOUNDINST_PlaySound(1, 0, 0, 0, 0);
-        if (nSelectedIndex < f_180730)
-            f_180730 = nSelectedIndex;
-        if (nSelectedIndex >= f_180730 + f_18074E)
-            ++f_180730;
+        if (nSelectedIndex < nTopIndex)
+            nTopIndex = nSelectedIndex;
+        if (nSelectedIndex >= nTopIndex + nVisibleRows)
+            ++nTopIndex;
     }
     return 1;
 }
@@ -463,7 +433,7 @@ int ListBoxImplementation::MsgSlot08(SMSGHANDLER_PARAMS* pMsg)
 {
     if (!pfnCallback)
     {
-        nSelectedIndex = f_180730 + f_18074E - 1;
+        nSelectedIndex = nTopIndex + nVisibleRows - 1;
         if (nSelectedIndex >= nEntryCount)
             nSelectedIndex = nEntryCount - 1;
     }
@@ -471,10 +441,10 @@ int ListBoxImplementation::MsgSlot08(SMSGHANDLER_PARAMS* pMsg)
     {
         ++nSelectedIndex;
         SOUNDINST_PlaySound(1, 0, 0, 0, 0);
-        if (nSelectedIndex < f_180730)
-            f_180730 = nSelectedIndex;
-        if (nSelectedIndex >= f_180730 + f_18074E)
-            ++f_180730;
+        if (nSelectedIndex < nTopIndex)
+            nTopIndex = nSelectedIndex;
+        if (nSelectedIndex >= nTopIndex + nVisibleRows)
+            ++nTopIndex;
     }
     return 1;
 }
@@ -494,13 +464,13 @@ int ListBoxImplementation::OnKeyRight(SMSGHANDLER_PARAMS* pMsg)
 }
 
 // 0x004BEA50
-int ListBoxImplementation::sub_004BEA50_HitTestEntry(SMSGHANDLER_PARAMS* pMsg)
+int ListBoxImplementation::HitTestEntry(SMSGHANDLER_PARAMS* pMsg)
 {
     if (pMsg->nXpos <= tBar.nX - 0xF && pfnCallback)
     {
         const int nMouseY = pMsg->nYpos;
         int nOffset = 0;
-        for (int i = f_180730; i < nEntryCount; i++)
+        for (int i = nTopIndex; i < nEntryCount; i++)
         {
             const int nStart = nOffset;
             if (aLines[i].wszText0[0].wChar)
@@ -527,7 +497,7 @@ int ListBoxImplementation::sub_004BEA50_HitTestEntry(SMSGHANDLER_PARAMS* pMsg)
             {
                 nOffset += nScrollStep;
             }
-            if (nMouseY > f_18070C + nStart + 0xC && nMouseY < f_18070C + nOffset + 0xC)
+            if (nMouseY > nRectY + nStart + 0xC && nMouseY < nRectY + nOffset + 0xC)
             {
                 nSelectedIndex = i;
                 return i;
@@ -544,9 +514,9 @@ int ListBoxImplementation::sub_004BEA50_HitTestEntry(SMSGHANDLER_PARAMS* pMsg)
 // 0x004BEB70
 int ListBoxImplementation::MsgSlot05(SMSGHANDLER_PARAMS* pMsg)
 {
-    if (sub_004BE810_HitTestRect(pMsg))
+    if (HitTestRect(pMsg))
     {
-        sub_004BEA50_HitTestEntry(pMsg);
+        HitTestEntry(pMsg);
     }
     return 0;
 }
@@ -582,6 +552,7 @@ int ListBoxImplementation::GetValue()
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
+// build: symbol ?GetListEntryData@ListBoxImplementation@@QAEHH@Z 0x004BEC40
 // 0x004BEC40
 int ListBoxImplementation::GetListEntryData(int nIndex)
 {
@@ -671,17 +642,19 @@ void ListBoxWrapper::Draw()
     pImpl->Draw();
 }
 
+// build: symbol ?AddLine@ListBoxWrapper@@UAEXPBUUnicode@@00000HHHH@Z 0x004BEDE0
 // 0x004BEDE0
-void ListBoxWrapper::sub_004BEDE0_ForwardSlot3C(const Unicode* wszText0, const Unicode* wszText1,
+void ListBoxWrapper::AddLine(const Unicode* wszText0, const Unicode* wszText1,
     const Unicode* wszText2, const Unicode* wszText3, const Unicode* wszText4, const Unicode* wszText5,
     int nEntryData, int nColor, int bUseDefault, int nFont)
 {
-    pImpl->sub_004BE500_AddLine(wszText0, wszText1, wszText2, wszText3, wszText4, wszText5, nEntryData, nColor,
+    pImpl->AddLine(wszText0, wszText1, wszText2, wszText3, wszText4, wszText5, nEntryData, nColor,
         bUseDefault, nFont);
 }
 
+// build: symbol ?GetListEntryData@ListBoxWrapper@@UAEHH@Z 0x004BEDF0
 // 0x004BEDF0
-int ListBoxWrapper::sub_004BEDF0_ForwardGetEntryData(int nIndex)
+int ListBoxWrapper::GetListEntryData(int nIndex)
 {
     return pImpl->GetListEntryData(nIndex);
 }
@@ -697,16 +670,18 @@ __forceinline int D2ListScrollStrc::DrawRows(D2GfxDataStrc* pContext)
     return i;
 }
 
+// build: symbol ?GetLineCount@ListBoxWrapper@@UAEHXZ 0x004BEE00
 // 0x004BEE00
-int ListBoxWrapper::sub_004BEE00_Slot14()
+int ListBoxWrapper::GetLineCount()
 {
-    return pImpl->sub_004BE0A0_GetLineCount();
+    return pImpl->GetLineCount();
 }
 
+// build: symbol ?Clear@ListBoxWrapper@@UAEXXZ 0x004BEE10
 // 0x004BEE10
-void ListBoxWrapper::sub_004BEE10_Slot15()
+void ListBoxWrapper::Clear()
 {
-    pImpl->sub_004BE0B0_Clear();
+    pImpl->Clear();
 }
 
 // build: symbol ?OnMouseWheel@ListBoxWrapper@@UAEHPAUSMSGHANDLER_PARAMS@@@Z 0x004BEE20
@@ -721,10 +696,10 @@ int ListBoxWrapper::OnMouseWheel(SMSGHANDLER_PARAMS* pMsg)
 void ListBoxImplementation::Draw()
 {
     D2RectStrc tRect;
-    tRect.nTop = f_18070C;
-    tRect.nLeft = f_180708;
-    tRect.nRight = f_180708 + nRectWidth - 1;
-    tRect.nBottom = f_18070C + nRectHeight - 1;
+    tRect.nTop = nRectY;
+    tRect.nLeft = nRectX;
+    tRect.nRight = nRectX + nRectWidth - 1;
+    tRect.nBottom = nRectY + nRectHeight - 1;
     UI_DrawRectangleBorder(&tRect);
 
     const int nOldFont = D2Win_10127_SetFont(nArg18);
@@ -744,7 +719,7 @@ void ListBoxImplementation::Draw()
     int nDrawn = 0;
     const int nLines = PANEL_CountLinesInView(this);
     int nRow = 0;
-    for (int nLine = f_180730; nLine < f_180730 + nLines && nLine < 0x80; ++nLine)
+    for (int nLine = nTopIndex; nLine < nTopIndex + nLines && nLine < 0x80; ++nLine)
     {
         int nColor;
         if (nSelectedIndex == nLine && pfnCallback)
@@ -760,38 +735,38 @@ void ListBoxImplementation::Draw()
 
         if (aLines[nLine].wszText0[0].wChar)
         {
-            DrawClippedText(aLines[nLine].wszText0, f_180708 + 0x20, f_18070C + 0x19 + nArg10 * nRow + nScrollStep * nDrawn, nColor);
+            DrawClippedText(aLines[nLine].wszText0, nRectX + 0x20, nRectY + 0x19 + nArg10 * nRow + nScrollStep * nDrawn, nColor);
             ++nDrawn;
         }
         if (aLines[nLine].wszText1[0].wChar)
         {
-            DrawClippedText(aLines[nLine].wszText1, f_180708 + 0x20, f_18070C + 0x19 + nArg10 * nRow + nScrollStep * nDrawn, nColor);
+            DrawClippedText(aLines[nLine].wszText1, nRectX + 0x20, nRectY + 0x19 + nArg10 * nRow + nScrollStep * nDrawn, nColor);
             ++nDrawn;
         }
         if (aLines[nLine].wszText2[0].wChar)
         {
-            DrawClippedText(aLines[nLine].wszText2, f_180708 + 0x20, f_18070C + 0x19 + nArg10 * nRow + nScrollStep * nDrawn, nColor);
+            DrawClippedText(aLines[nLine].wszText2, nRectX + 0x20, nRectY + 0x19 + nArg10 * nRow + nScrollStep * nDrawn, nColor);
             ++nDrawn;
         }
         if (aLines[nLine].wszText3[0].wChar)
         {
-            DrawClippedText(aLines[nLine].wszText3, f_180708 + 0x20, f_18070C + 0x19 + nArg10 * nRow + nScrollStep * nDrawn, nColor);
+            DrawClippedText(aLines[nLine].wszText3, nRectX + 0x20, nRectY + 0x19 + nArg10 * nRow + nScrollStep * nDrawn, nColor);
             ++nDrawn;
         }
         if (aLines[nLine].wszText4[0].wChar)
         {
-            DrawClippedText(aLines[nLine].wszText4, f_180708 + 0x20, f_18070C + 0x19 + nArg10 * nRow + nScrollStep * nDrawn, nColor);
+            DrawClippedText(aLines[nLine].wszText4, nRectX + 0x20, nRectY + 0x19 + nArg10 * nRow + nScrollStep * nDrawn, nColor);
             ++nDrawn;
         }
         if (aLines[nLine].wszText5[0].wChar)
         {
-            DrawClippedText(aLines[nLine].wszText5, f_180708 + 0x20, f_18070C + 0x19 + nArg10 * nRow + nScrollStep * nDrawn, nColor);
+            DrawClippedText(aLines[nLine].wszText5, nRectX + 0x20, nRectY + 0x19 + nArg10 * nRow + nScrollStep * nDrawn, nColor);
             ++nDrawn;
         }
         ++nRow;
     }
 
-    sub_004BE110_UpdateScrollBar();
+    UpdateScrollBar();
     ++nState;
 
     SMSGHANDLER_PARAMS tMsg;
@@ -819,11 +794,11 @@ void ListBoxImplementation::Draw()
 }
 
 // 0x004BF2F0
-int ListBoxView::ClickScrollTrack(SMSGHANDLER_PARAMS* pMsg)
+int ListBoxImplementation::ClickScrollTrack(SMSGHANDLER_PARAMS* pMsg)
 {
     const int nMouseY = pMsg->nYpos;
     const unsigned short nCount = nEntryCount;
-    const int nTop = nY;
+    const int nTop = tBar.nY;
 
     if (nCount && nVisibleRows <= nCount && nMouseY - nTop > 0)
     {
@@ -838,7 +813,7 @@ int ListBoxView::ClickScrollTrack(SMSGHANDLER_PARAMS* pMsg)
             }
             else
             {
-                if (nMouseY <= nY + 12 * nThumbEnd + 13)
+                if (nMouseY <= tBar.nY + 12 * nThumbEnd + 13)
                 {
                     return 0;
                 }
@@ -867,7 +842,7 @@ int ListBoxView::ClickScrollTrack(SMSGHANDLER_PARAMS* pMsg)
 
             nTopIndex = nSelectedIndex;
             SOUNDINST_PlaySound(1, 0, 0, 0, 0);
-            sub_004BE8D0_Refresh();
+            ClampTopToSelection();
             return 1;
         }
 
@@ -882,12 +857,12 @@ int ListBoxView::ClickScrollTrack(SMSGHANDLER_PARAMS* pMsg)
 // 0x004BF430
 int ListBoxImplementation::OnLButtonDown(SMSGHANDLER_PARAMS* pMsg)
 {
-    if (!sub_004BE810_HitTestRect(pMsg))
+    if (!HitTestRect(pMsg))
     {
         return 0;
     }
 
-    f_18071C = 1;
+    bMouseDown = 1;
     if (HitTestScrollUp(pMsg) == 1)
     {
         bTopPressed = 1;
@@ -911,7 +886,7 @@ int ListBoxImplementation::OnLButtonDown(SMSGHANDLER_PARAMS* pMsg)
 
     if (pfnCallback)
     {
-        nCallbackRow = sub_004BEA50_HitTestEntry(pMsg);
+        nCallbackRow = HitTestEntry(pMsg);
     }
     return 1;
 }
@@ -920,12 +895,12 @@ int ListBoxImplementation::OnLButtonDown(SMSGHANDLER_PARAMS* pMsg)
 // 0x004BF530
 int ListBoxImplementation::OnLButtonUp(SMSGHANDLER_PARAMS* pMsg)
 {
-    if (!f_18071C)
+    if (!bMouseDown)
     {
         nCallbackRow = -1;
         return 1;
     }
-    f_18071C = 0;
+    bMouseDown = 0;
     if (bTopPressed == 1)
     {
         bTopPressed = 0;
@@ -952,7 +927,7 @@ int ListBoxImplementation::OnLButtonUp(SMSGHANDLER_PARAMS* pMsg)
     }
     if (pfnCallback)
     {
-        const int nHit = sub_004BEA50_HitTestEntry(pMsg);
+        const int nHit = HitTestEntry(pMsg);
         if (nCallbackRow == nHit && nCallbackRow != -1)
         {
             nCallbackRow = -1;
@@ -967,20 +942,20 @@ int ListBoxImplementation::OnLButtonUp(SMSGHANDLER_PARAMS* pMsg)
 ListBoxImplementation::ListBoxImplementation(int nX, int nY, int nWidth, int nHeight, int nArg10, int nArg14,
     int nArg18, int nCallback, bool bLargeFont)
 {
-    f_180708 = nX;
-    f_18070C = nY;
+    nRectX = nX;
+    nRectY = nY;
     nRectWidth = nWidth;
     nRectHeight = nHeight;
     nCallbackRow = -1;
     nSelectedIndex = -1;
     this->nArg14 = nArg14;
     this->nArg18 = nArg18;
-    f_18071C = 0;
+    bMouseDown = 0;
     bRowsPressed = 0;
     bTopPressed = 0;
     bBottomPressed = 0;
     nState = 0;
-    f_180730 = 0;
+    nTopIndex = 0;
     nEntryCount = 0;
     for (int n = 0; n < 0x80; n++)
     {
@@ -997,8 +972,8 @@ ListBoxImplementation::ListBoxImplementation(int nX, int nY, int nWidth, int nHe
     }
     pfnCallback = (void (__cdecl*)())nCallback;
     this->nArg10 = nArg10;
-    tBar.nX = f_180708 + nRectWidth - 0x12;
-    tBar.nY = f_18070C + 0x10;
+    tBar.nX = nRectX + nRectWidth - 0x12;
+    tBar.nY = nRectY + 0x10;
     nScrollStep = 0xE;
     if (nRectHeight < 0x20)
     {
@@ -1008,7 +983,7 @@ ListBoxImplementation::ListBoxImplementation(int nX, int nY, int nWidth, int nHe
     {
         tBar.nRows = (nRectHeight - 0x10) / 12 - 1;
     }
-    f_18074E = 1;
+    nVisibleRows = 1;
     if (D2GFX_GetResolutionMode() == 2)
     {
         nLineHeight = bLargeFont ? 0x1C : 0x12;

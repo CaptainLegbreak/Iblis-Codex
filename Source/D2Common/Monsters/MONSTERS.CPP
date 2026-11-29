@@ -141,7 +141,7 @@ int __fastcall MONSTERS_CanBeInTown(D2UnitStrc* pMonster)
     return bFlag != 0;
 }
 
-__forceinline D2MonStatsTxt* DATATBLS_GetMonStatsTxtRecordInline(int nMonsterId)
+inline D2MonStatsTxt* DATATBLS_GetMonStatsTxtRecordInline(int nMonsterId)
 {
     if (nMonsterId >= 0 && nMonsterId < sgptDataTables->nMonStatsTxtRecordCount)
     {
@@ -222,10 +222,15 @@ int __stdcall MONSTERS_IsUndead(D2UnitStrc* pMonster)
         || pMonStatsTxtRecord->nMonStatsFlags[MONSTATSFLAGINDEX_HUNDEAD >> 3] & gdwBitMasks[MONSTATSFLAGINDEX_HUNDEAD & 7];
 }
 
+static inline int MONSTERS_IsMonsterUnit(D2UnitStrc* pUnit)
+{
+    return pUnit && pUnit->dwUnitType == UNIT_MONSTER;
+}
+
 // 0x0063E9F0
 int __stdcall MONSTERS_IsBoss(D2MonStatsTxt* pMonStatsTxtRecord, D2UnitStrc* pMonster)
 {
-    if (pMonster && pMonster->dwUnitType == UNIT_MONSTER)
+    if (MONSTERS_IsMonsterUnit(pMonster))
     {
         if (!pMonStatsTxtRecord)
         {
@@ -256,7 +261,7 @@ int __stdcall MONSTERS_IsDead(D2UnitStrc* pMonster)
 // 0x0063EA70
 int __stdcall MONSTERS_GetSpawnMode_XY(D2UnitStrc* pMonster, int bFromMonster, int nSkillId, int nSkillLevel, int* pSpawnMode, int* pX, int* pY)
 {
-    if (bFromMonster && pMonster && pMonster->dwUnitType == UNIT_MONSTER)
+    if (bFromMonster && MONSTERS_IsMonsterUnit(pMonster))
     {
         if (D2MonStatsTxt* pMonStatsTxtRecord = DATATBLS_GetMonStatsTxtRecordInline(pMonster->dwClassId))
         {

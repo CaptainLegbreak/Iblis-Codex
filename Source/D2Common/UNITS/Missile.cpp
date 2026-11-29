@@ -30,7 +30,7 @@ void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char
 
 int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char* szFile, int nLine, int n0); // 0x0040B480
 
-extern unsigned int gdwBitMasks[]; // 0x006CE268
+extern const unsigned int gdwBitMasks[]; // 0x006CE268
 
 #define D2_MAX(a, b) (((a) > (b)) ? (a) : (b))
 
@@ -495,25 +495,39 @@ void __stdcall MISSILE_SetHomeType(D2UnitStrc* pMissile, D2UnitStrc* pTarget)
     }
 }
 
-static __forceinline unsigned int RollPercent(D2UnitStrc* unit)
+static inline unsigned int SEED_RollRandomNumber(D2SeedStrc* pSeed)
 {
-    unsigned __int64 next = (unsigned __int64)unit->pSeed.nHighSeed
-        + (unsigned __int64)unit->pSeed.nLowSeed * 1791398085u;
-    unit->pSeed.nHighSeed = (unsigned int)(next >> 32);
-    unit->pSeed.nLowSeed = (unsigned int)next;
-    return (unsigned int)next % 100u;
+    unsigned __int64 lSeed = (unsigned __int64)pSeed->nHighSeed + (unsigned __int64)pSeed->nLowSeed * 1791398085u;
+    pSeed->nHighSeed = (unsigned int)(lSeed >> 32);
+    pSeed->nLowSeed = (unsigned int)lSeed;
+    return (unsigned int)lSeed;
+}
+
+static inline unsigned int SEED_RollLimitedRandomNumber_Inline(D2SeedStrc* pSeed, int nMax)
+{
+    if (nMax <= 0)
+    {
+        return 0;
+    }
+
+    if ((nMax - 1) & nMax)
+    {
+        return SEED_RollRandomNumber(pSeed) % nMax;
+    }
+
+    return SEED_RollRandomNumber(pSeed) & (nMax - 1);
 }
 
 // 0x0064A850
 static int __stdcall MISSILE_CheckCritical(D2UnitStrc* unit, D2UnitStrc* item)
 {
     int chance = STATLIST_UnitGetStatValue(unit, 337, 0);
-    if ((int)RollPercent(unit) < chance)
+    if ((int)SEED_RollLimitedRandomNumber_Inline(&unit->pSeed, 100) < chance)
         return 1;
     chance = STATLIST_UnitGetItemStatOrSkillStatValue(unit, 141, 0);
     if (chance)
     {
-        if ((int)RollPercent(unit) < chance)
+        if ((int)SEED_RollLimitedRandomNumber_Inline(&unit->pSeed, 100) < chance)
             return 1;
     }
     if (item)
@@ -521,7 +535,7 @@ static int __stdcall MISSILE_CheckCritical(D2UnitStrc* unit, D2UnitStrc* item)
         chance = SKILLS_GetWeaponMasteryBonus(unit, item, 0, 2);
         if (chance)
         {
-            if ((int)RollPercent(unit) < chance)
+            if ((int)SEED_RollLimitedRandomNumber_Inline(&unit->pSeed, 100) < chance)
                 return 1;
         }
     }

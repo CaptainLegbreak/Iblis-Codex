@@ -29,7 +29,7 @@ extern "C" char* __cdecl strcpy(char* szDest, const char* szSource);
 
 int __fastcall WINMAIN_SendMcpCharCreate(int nA, int nB, int nC); // 0x0044A2E0
 
-int __fastcall WINMAIN_SendMcpCharLogon(int nA); // 0x0044A380
+int __fastcall WINMAIN_SendMcpCharLogon(const char* szText); // 0x0044A380
 
 void* ghThread;                                                                                    // 0x007992A4
 
@@ -330,9 +330,9 @@ int __stdcall CHATDLG_RequestCharCreate(int nA, int nB, int nC)
 }
 
 // 0x00449E10
-int __stdcall CHATDLG_RequestCharLogon(int nA)
+int __stdcall CHATDLG_RequestCharLogon(const char* szName)
 {
-    return WINMAIN_SendMcpCharLogon(nA);
+    return WINMAIN_SendMcpCharLogon(szName);
 }
 
 // 0x00449E20

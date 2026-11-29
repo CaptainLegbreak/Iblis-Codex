@@ -717,7 +717,7 @@ void __fastcall OBJECT_UpdateObjectOverlay(D2UnitStrc* pUnit); // 0x004BC8D0
 void __fastcall OBJECT_ReleaseObjectUnit(D2UnitStrc* pUnit); // 0x004BCA50
 void __fastcall OBJECT_SetObjectOwnerName(D2UnitStrc* pUnit, const char* szName); // 0x004BDFE0
 void __cdecl TEXT_LoadTextSliderCel(); // 0x004BE020
-void __cdecl sub_004BE060_FreeSliderCel(); // 0x004BE060
+void __cdecl LISTBOX_FreeSliderCel(); // 0x004BE060
 void __cdecl USEITEM_InitUseItemPanel(); // 0x004BF9D0
 void __cdecl USEITEM_FreeUseItemPanel(); // 0x004C0100
 void __cdecl USEITEM_DrawPanelUnit(); // 0x004C01E0
