@@ -26,11 +26,11 @@ extern const char gszSubTileFile[]; // 0x006E61F8
 extern int gaDirectionIndex64[][64]; // 0x006E45A0
 extern int gbCmpCompressedDataMode; // 0x00741EFC
 extern unsigned int gdwBitMasks_006CE268[]; // 0x006CE268
-int __fastcall ARCHIVE_OpenFile(void* hArchive, const char* szFilePath, void** phFile, int bFileNotFoundLogSkipped); // 0x00516E46
+int __fastcall ARCHIVE_OpenFile(void* pUnused, const char* szFileName, void** phFile, int bAllowMissing); // 0x00516E46
 int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char* szFile, int nLine, int n0); // 0x0040B480
 int __fastcall FOG_AsyncDataTestLoaded(AsyncData* ptAsyncData); // 0x0040A7F0
 unsigned int __stdcall SStrHash(const char* szString, unsigned int nFlags, unsigned int nSeed); // 0x00413CE0
-void __fastcall ARCHIVE_CloseFile(void* hArchive, void* hFile); // 0x00516E84
+void __fastcall ARCHIVE_CloseFile(void* pUnused, void* hFile); // 0x00516E84
 void __fastcall ARCHIVE_ReadFileToBuffer(void* hArchive, void* hFile, void* pBuffer, unsigned int dwBytesToRead); // 0x00516F85
 void __fastcall LRUCacheInit(D2LRUCacheStrc* pCache, D2PoolSystemStrc* pMemPool, unsigned int nCostLimit, void (__fastcall* pfnRelease)(D2LRUNodeStrc*), unsigned int nNodes); // 0x00609020
 void __fastcall LRUCacheRelease(D2LRUCacheStrc* pCache, D2LRUNodeStrc* pNode); // 0x006092D0
