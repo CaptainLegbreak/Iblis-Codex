@@ -1,6 +1,7 @@
 #include "D2CMP.h"
 #include "D2CmpTypes.h"
 #include "D2CelDataHash.h"
+#include "D2DrlgMaps.h"
 #include "FogApi.h"
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
@@ -43,23 +44,6 @@ struct D2CmpRGBImageStrc
     D2CmpRGBStrc aPixels[1];
 };
 
-struct D2TileLibraryEntryStrc
-{
-    int nDirection;
-    short nRoofHeight;
-    unsigned short wFlags16;
-    int nHeight;
-    int nWidth;
-    int nHeightToBottom;
-    int nOrientation;
-    int nIndex;
-    int nSubIndex;
-    int nRarity;
-    int transparentColorRGB24;
-    unsigned char aSubtileFlags[25];
-    char unk0x41[0x17];
-    int szFilePath;
-};
 
 struct D2TileLibraryHeaderStrc;
 
@@ -162,7 +146,7 @@ void* __stdcall CreateD2PaletteByteStream(void* pSource, int* pSize)
 int __stdcall TileGetStyle(D2TileLibraryEntryStrc* pTile) { D2_ASSERT(pTile, 122); return pTile->nIndex; }
 
 // 0x00604BC0
-int __stdcall TileGetFlags(D2TileLibraryEntryStrc* hTile) { D2_ASSERT(hTile, 123); return hTile->wFlags16; }
+int __stdcall TileGetFlags(D2TileLibraryEntryStrc* hTile) { D2_ASSERT(hTile, 123); return hTile->nFlags; }
 
 // 0x00604BF0
 int __stdcall TileGetWidth(D2TileLibraryEntryStrc* hTile) { D2_ASSERT(hTile, 124); return hTile->nWidth; }
@@ -174,7 +158,7 @@ int __stdcall TileGetRarity(D2TileLibraryEntryStrc* hTile) { D2_ASSERT(hTile, 12
 int __stdcall TileGetSequence(D2TileLibraryEntryStrc* hTile) { D2_ASSERT(hTile, 126); return hTile->nSubIndex; }
 
 // 0x00604C80
-int __stdcall TileGetTileLight(D2TileLibraryEntryStrc* hTile) { D2_ASSERT(hTile, 127); return hTile->nDirection; }
+int __stdcall TileGetTileLight(D2TileLibraryEntryStrc* hTile) { D2_ASSERT(hTile, 127); return hTile->nLightDirection; }
 
 // 0x00604CB0
 int __stdcall TileGetTotalHeight(D2TileLibraryEntryStrc* hTile) { D2_ASSERT(hTile, 128); return hTile->nHeight; }
@@ -189,4 +173,4 @@ int __stdcall TileGetHeightToBottom(D2TileLibraryEntryStrc* hTile) { D2_ASSERT(h
 short __stdcall TileGetRoofHeight(D2TileLibraryEntryStrc* hTile) { D2_ASSERT(hTile, 131); return hTile->nRoofHeight; }
 
 // 0x00604D80
-int __stdcall TileGetFilename(D2TileLibraryEntryStrc* hTile) { D2_ASSERT(hTile, 132); return hTile->szFilePath; }
+const char* __stdcall TileGetFilename(D2TileLibraryEntryStrc* hTile) { D2_ASSERT(hTile, 132); return hTile->szFilePath; }
