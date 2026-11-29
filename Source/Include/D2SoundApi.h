@@ -3,10 +3,8 @@
 
 struct D2EaxEnvironmentStrc;
 struct D2SoundNodeStrc;
-struct D2SoundObjStrc_00515A30;
 struct D2SoundStrc;
 struct D2WaveFormatStrc;
-struct Node005169D0;
 
 void __fastcall D2SOUND_SetEaxEnvironment(D2EaxEnvironmentStrc* pEnvironment); // 0x00513C50
 void __cdecl D2SOUND_CloseSoundSystem(); // 0x00514060
@@ -41,8 +39,8 @@ int __fastcall D2SOUNDSMP_IsSoundBufferPlaying(D2SoundStrc* pSound); // 0x005157
 void __fastcall D2SOUNDSMP_SetSoundVolume(D2SoundStrc* pSound, int nVolume); // 0x005157B0
 void __fastcall D2SOUNDSMP_SetSoundPan(D2SoundStrc* pSound, int nPan); // 0x00515890
 void __fastcall D2SOUNDSMP_SetSoundPosition(D2SoundStrc* pSound, float x, float y, float z); // 0x00515950
-extern "C" void __fastcall D2SOUND_SetSoundNoLoop(D2SoundObjStrc_00515A30* pSound, int nValue); // 0x00515A30
-extern "C" void __fastcall D2SOUND_SetSoundLoopStart(D2SoundObjStrc_00515A30* pSound, int nValue); // 0x00515A60
+extern "C" void __fastcall D2SOUND_SetSoundNoLoop(D2SoundStrc* pSound, int nValue); // 0x00515A30
+extern "C" void __fastcall D2SOUND_SetSoundLoopStart(D2SoundStrc* pSound, int nValue); // 0x00515A60
 void __fastcall D2SOUNDSMP_SetSoundAttenuation(D2SoundStrc* pSound, float fAttenuation); // 0x00515A90
 void __fastcall D2SOUNDSMP_SetSoundReverbMix(D2SoundStrc* pSound, float fReverbMix); // 0x00515B40
 int __fastcall D2SOUNDSMP_IsSoundStreaming(D2SoundStrc* pSound); // 0x00515C30
@@ -55,6 +53,6 @@ void __fastcall D2SOUNDSMP_DestroySound(D2SoundStrc* pSound); // 0x005160D0
 void __fastcall D2SOUNDSMP_ResetSound(D2SoundStrc* pSound); // 0x00516140
 const unsigned char* __fastcall D2SOUNDSMP_ReadWaveHeader(const unsigned int* pRiff, unsigned int* pnSize, D2WaveFormatStrc* pFormat); // 0x00516760
 void __fastcall D2SOUNDSMP_GetPositionalVolumePan(int* pVolume, int* pPan, float fX, float fY, float fZ); // 0x00516830
-extern "C" int __fastcall D2SOUNDUTIL_ListContains(Node005169D0* pNode, int nId); // 0x005169D0
+extern "C" int __fastcall D2SOUNDUTIL_ListContains(D2SoundNodeStrc* pNode, int nId); // 0x005169D0
 void __fastcall D2SOUNDUTIL_ListFree(D2SoundNodeStrc** ppList); // 0x00516A10
 void __fastcall D2SOUNDUTIL_ListAddTail(D2SoundNodeStrc** ppList, int nKey); // 0x00516A70

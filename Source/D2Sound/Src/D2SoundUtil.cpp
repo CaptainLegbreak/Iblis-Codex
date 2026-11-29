@@ -1,10 +1,6 @@
 #include "D2Sound.h"
 #include "D2SoundTypes.h"
 
-struct D2SoundListNodeStrc;
-struct D2SoundNode00516980Strc;
-struct Node005169D0;
-struct D2SoundNodeStrc;
 struct D2FixedFileInfoStrc;
 struct D2VxdResourceStrc;
 struct D2VxdHeaderStrc;
@@ -12,20 +8,6 @@ struct D2DosHeaderStrc;
 
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
 extern "C" const char gszD2SoundUtilFile[]; // 0x006DEB68
-
-struct D2SoundListNodeStrc
-{
-    void* pData;
-    D2SoundListNodeStrc* pNext;
-};
-
-struct D2SoundNode00516980Strc
-{
-    int nId;
-    D2SoundNode00516980Strc* pNext;
-};
-
-struct Node005169D0 { int nId; Node005169D0* pNext; };
 
 struct D2FixedFileInfoStrc
 {
@@ -67,23 +49,23 @@ struct D2DosHeaderStrc
 };
 
 // 0x00516950
-void __fastcall D2SOUNDUTIL_ListAddHead(D2SoundListNodeStrc** ppList, void* pData)
+void __fastcall D2SOUNDUTIL_ListAddHead(D2SoundNodeStrc** ppList, void* pData)
 {
-    D2SoundListNodeStrc* pNode = (D2SoundListNodeStrc*)FOG_Alloc(sizeof(D2SoundListNodeStrc), ".\\Src\\D2SoundUtil.cpp", 0xD5, 0);
-    memset(pNode, 0, sizeof(D2SoundListNodeStrc));
-    D2SoundListNodeStrc* pHead = *ppList;
+    D2SoundNodeStrc* pNode = (D2SoundNodeStrc*)FOG_Alloc(sizeof(D2SoundNodeStrc), ".\\Src\\D2SoundUtil.cpp", 0xD5, 0);
+    memset(pNode, 0, sizeof(D2SoundNodeStrc));
+    D2SoundNodeStrc* pHead = *ppList;
     pNode->pData = pData;
     pNode->pNext = pHead;
     *ppList = pNode;
 }
 
 // 0x00516980
-void __fastcall D2SOUNDUTIL_ListRemove(D2SoundNode00516980Strc** ppList, int nId)
+void __fastcall D2SOUNDUTIL_ListRemove(D2SoundNodeStrc** ppList, void* pData)
 {
-    D2SoundNode00516980Strc* pPrev = 0;
-    for (D2SoundNode00516980Strc* pNode = *ppList; pNode; pNode = pNode->pNext)
+    D2SoundNodeStrc* pPrev = 0;
+    for (D2SoundNodeStrc* pNode = *ppList; pNode; pNode = pNode->pNext)
     {
-        if (pNode && pNode->nId == nId)
+        if (pNode && pNode->pData == pData)
         {
             if (*ppList == pNode)
             {
@@ -101,9 +83,9 @@ void __fastcall D2SOUNDUTIL_ListRemove(D2SoundNode00516980Strc** ppList, int nId
 }
 
 // 0x005169D0
-extern "C" __declspec(dllexport) int __fastcall D2SOUNDUTIL_ListContains(Node005169D0* pNode, int nId) {
+extern "C" __declspec(dllexport) int __fastcall D2SOUNDUTIL_ListContains(D2SoundNodeStrc* pNode, int nId) {
     for (; pNode; pNode = pNode->pNext) {
-        if (pNode->nId == nId) {
+        if (pNode->nKey == nId) {
             return 1;
         }
     }
@@ -111,7 +93,7 @@ extern "C" __declspec(dllexport) int __fastcall D2SOUNDUTIL_ListContains(Node005
 }
 
 // 0x005169F0
-int __fastcall D2SOUNDUTIL_ListCount(D2SoundListNodeStrc* pNode)
+int __fastcall D2SOUNDUTIL_ListCount(D2SoundNodeStrc* pNode)
 {
     int nCount = 0;
     while (pNode)

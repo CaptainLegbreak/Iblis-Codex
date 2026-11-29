@@ -76104,7 +76104,7 @@
    "file": "Source/D2Sound/Unknown_00513BC0.cpp",
    "form": "declared_owner",
    "fwd": null,
-   "head": "extern const D2DSGuid gtIidDirectSound3DBuffer = ",
+   "head": "extern const D2GuidStrc gtIidDirectSound3DBuffer = ",
    "model": {
     "k": "struct",
     "members": [
@@ -76154,7 +76154,7 @@
       }
      ]
     ],
-    "name": "D2DSGuid",
+    "name": "D2GuidStrc",
     "size": 16
    },
    "name": "gtIidDirectSound3DBuffer",
@@ -76164,7 +76164,7 @@
    "stars": 0,
    "struct": null,
    "tail": "; // 0x006DE3D0",
-   "type": "D2DSGuid",
+   "type": "D2GuidStrc",
    "va": "0x006DE3D0",
    "sourced": true
   },
@@ -76194,7 +76194,7 @@
    "file": "Source/D2Sound/Unknown_00513BC0.cpp",
    "form": "declared_owner",
    "fwd": null,
-   "head": "extern const D2DSGuid gtIidKsPropertySet = ",
+   "head": "extern const D2GuidStrc gtIidKsPropertySet = ",
    "model": {
     "k": "struct",
     "members": [
@@ -76244,7 +76244,7 @@
       }
      ]
     ],
-    "name": "D2DSGuid",
+    "name": "D2GuidStrc",
     "size": 16
    },
    "name": "gtIidKsPropertySet",
@@ -76254,7 +76254,7 @@
    "stars": 0,
    "struct": null,
    "tail": "; // 0x006DE410",
-   "type": "D2DSGuid",
+   "type": "D2GuidStrc",
    "va": "0x006DE410",
    "sourced": true
   },

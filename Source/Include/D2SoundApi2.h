@@ -1,15 +1,15 @@
 #pragma once
 // D2Sound's exports that the other modules call; included only by the units that use it.
 
-struct D2DSDirectSound;
+struct D2DirectSoundStrc;
 struct D2SoundStrc;
 
-int __cdecl D2SOUND_GetDirectSound(); // 0x00513B50
+D2DirectSoundStrc* __cdecl D2SOUND_GetDirectSound(); // 0x00513B50
 int __cdecl D2SOUND_IsPositionalSoundEnabled(); // 0x00513B60
 int __cdecl D2SOUND_GetSoundMixerOption(); // 0x00514C90
 void __cdecl D2SOUNDFAST_FadeOutWaves(); // 0x00515020
 void __fastcall D2SOUNDSMP_StopSound(D2SoundStrc* pSound); // 0x00515EE0
-extern D2DSDirectSound* gpDirectSound; // 0x00881768
+extern D2DirectSoundStrc* gpDirectSound; // 0x00881768
 extern int gbEaxEnabled; // 0x00881770
 extern int gnEaxVersion; // 0x00881774
 extern int gbEaxRoomOff; // 0x00881778
