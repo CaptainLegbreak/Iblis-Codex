@@ -289,7 +289,7 @@ struct D2LaunchRecord3Strc;
 
 
 
-void __fastcall BUTTON_SetText(D2WinControlStrc* pControl, int nMode, unsigned short* pText, int nArg); // 0x005009D0
+void __fastcall BUTTON_SetText(D2WinButtonStrc* pButton, int eFont, const Unicode* wszText, int nTextColor); // 0x005009D0
 
 int __stdcall MAINMENUS_IsRestrictedChar(D2WinControlStrc* pControl, int nUnused, const char* pChar); // 0x0042FDE0
 
@@ -2817,28 +2817,28 @@ void __stdcall MAINMENUS_CreateLevelScreen(int nLevel)
     D2WinControlStrc* pField5 = MAINMENUS_CreateControl(0x44);
     D2WinControlStrc* pField6 = MAINMENUS_CreateControl(0x45);
     MAINMENUS_CreateControl(0x46);
-    unsigned short wszEmpty[1] = { 0 };
+    Unicode wszEmpty[1];
     switch (nLevel)
     {
     default:
 // build: symbol ?CONTROL_SetEnabled@* 0x004F96F0
         CONTROL_SetEnabled(pField1, 0);
-        BUTTON_SetText(pField1, 10, wszEmpty, 0);
+        BUTTON_SetText(static_cast<D2WinButtonStrc*>(pField1), 10, wszEmpty, 0);
     case 2:
         CONTROL_SetEnabled(pField2, 0);
-        BUTTON_SetText(pField2, 10, wszEmpty, 0);
+        BUTTON_SetText(static_cast<D2WinButtonStrc*>(pField2), 10, wszEmpty, 0);
     case 3:
         CONTROL_SetEnabled(pField3, 0);
-        BUTTON_SetText(pField3, 10, wszEmpty, 0);
+        BUTTON_SetText(static_cast<D2WinButtonStrc*>(pField3), 10, wszEmpty, 0);
     case 4:
         CONTROL_SetEnabled(pField4, 0);
-        BUTTON_SetText(pField4, 10, wszEmpty, 0);
+        BUTTON_SetText(static_cast<D2WinButtonStrc*>(pField4), 10, wszEmpty, 0);
     case 5:
         CONTROL_SetEnabled(pField5, 0);
-        BUTTON_SetText(pField5, 10, wszEmpty, 0);
+        BUTTON_SetText(static_cast<D2WinButtonStrc*>(pField5), 10, wszEmpty, 0);
     case 6:
         CONTROL_SetEnabled(pField6, 0);
-        BUTTON_SetText(pField6, 10, wszEmpty, 0);
+        BUTTON_SetText(static_cast<D2WinButtonStrc*>(pField6), 10, wszEmpty, 0);
     case 7:
         break;
     }
@@ -3119,7 +3119,7 @@ void __cdecl MAINMENUS_ShowCurrentGateway()
         wszOut[i].wChar = wChar < 0x100 ? gawToUpperTable[wChar] : wChar;
     }
 
-    BUTTON_SetText(gpControl_007795AC, 10, (unsigned short*)wszOut, 0);
+    BUTTON_SetText(static_cast<D2WinButtonStrc*>(gpControl_007795AC), 10, wszOut, 0);
 }
 
 // 0x00431C30
