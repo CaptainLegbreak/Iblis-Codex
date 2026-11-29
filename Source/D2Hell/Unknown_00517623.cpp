@@ -26,8 +26,13 @@ struct D2ListStrc {
 };
 
 
-void __fastcall sub_0051763C_Destroy(void* pObject); // 0x0051763C
-void __fastcall sub_005174E2_DestroyMember(void* pMember); // 0x005174E2
+struct D2StormListStrc
+{
+    int nLinkOffset;
+    D2StormLinkStrc tTerminator;
+    void __thiscall sub_0051763C_UnlinkAll(); // 0x0051763C
+    void __thiscall sub_00517658_Destroy();
+};
 
 // 0x00517623
 void D2StormLinkStrc::sub_00517623_ForwardUnlink()
@@ -42,8 +47,8 @@ D2ListStrc::D2ListStrc() {
 }
 
 // 0x00517658
-void __fastcall sub_00517658_Destroy(char* pObject)
+void __thiscall D2StormListStrc::sub_00517658_Destroy()
 {
-    sub_0051763C_Destroy(pObject);
-    sub_005174E2_DestroyMember(pObject + 4);
+    sub_0051763C_UnlinkAll();
+    tTerminator.sub_005174E2_Unlink();
 }
