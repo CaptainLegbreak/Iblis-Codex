@@ -39,7 +39,7 @@ extern D2WinControlStrc* gpCreateName; // 0x00798C2C
 extern D2WinControlStrc* gpCreatePassword; // 0x00798C30
 extern D2WinControlStrc* gpCreateDesc; // 0x00798C34
 extern D2WinControlStrc* gpLevelDiffEdit; // 0x00798C3C
-extern D2WinControlStrc* gpLevelDiffCheck; // 0x00798C40
+extern D2WinButtonStrc* gpLevelDiffCheck; // 0x00798C40
 extern int gfCreateGameCancelled; // 0x00798CC4
 extern int gnDiffSelect; // 0x00798CD0
 
