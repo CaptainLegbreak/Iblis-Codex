@@ -9,7 +9,7 @@ struct D2SystemTimeStrc;
 struct D2TimeZoneInformationStrc;
 struct FSafeSock;
 
-bool __fastcall sub_00516DE1_CanRunSurvey(const char* szExePath); // 0x00516DE1
+bool __fastcall FAULT_CanRunSurvey(const char* szExePath); // 0x00516DE1
 const char* __fastcall GRID_GetCDKey(int nSlot); // 0x00523AB0
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* hObject); // 0x006CC134
 extern "C" __declspec(dllimport) int __stdcall FreeLibrary(void* hModule); // 0x006CC14C

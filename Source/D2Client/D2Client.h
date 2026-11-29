@@ -769,7 +769,7 @@ void __fastcall D2Win_10200(D2SplittedTextStrc* pLines); // 0x005028A0
 void __fastcall D2SOUND_10034(int nValue); // 0x005148F0
 void __fastcall D2SOUNDSMP_SetMasterVolume(int nVolume); // 0x00515CE0
 void __fastcall D2SOUNDSMP_StopSound(D2SoundStrc* pSound); // 0x00515EE0
-void __fastcall sub_005179A4_VirtualFree(void* pMemory); // 0x005179A4
+void __fastcall HELL_FreeVirtualMemory(void* pMemory); // 0x005179A4
 void __fastcall PLAYER_SetVirtualPlayerCount(int nPlayers); // 0x00535780
 void __fastcall DATAARRAYS_Reset(D2DataArrayStrc* pArray); // 0x006BCAC0
 void __fastcall DATAARRAYS_FreeEntry(D2DataArrayStrc* pArray, int nSlot); // 0x006BCCD0
@@ -898,7 +898,7 @@ void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char
 void* __fastcall FOG_AsyncDataGetBuffer(AsyncData* pAsyncData); // 0x0040A9E0
 void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
 D2PoolSystemStrc* __fastcall GFXUTIL_GetNextRosterInfo(D2UnitStrc* pUnit); // 0x004DC0B0
-void* __fastcall sub_00517993_VirtualAlloc(unsigned int nSize); // 0x00517993
+void* __fastcall HELL_AllocExecutableMemory(unsigned int nSize); // 0x00517993
 void* __stdcall D2Win_GetArchive(); // 0x004FAC80
 extern "C" void* __stdcall SMemReAlloc(void* pMemory, unsigned int nSize, const char* szFile, int nLine, unsigned int dwFlags); // 0x004133D0
 #define CREATE_ALWAYS 2

@@ -4020,7 +4020,7 @@ void D2CommonStormHashTableAStrc::IGNORELIST_ClearStringTable()
 }
 
 typedef void (__stdcall* D2RecordHandlerFn)(int nArg1, int nArg2, int nArg3);
-D2RecordHandlerFn __fastcall sub_005173D3_SetRecordHandler(D2RecordHandlerFn pfnHandler); // 0x005173D3
+D2RecordHandlerFn __fastcall FAULT_ExchangeRecordHandler(D2RecordHandlerFn pfnHandler); // 0x005173D3
 
 // 0x0044E200
 void __cdecl GAME_InitGameState()
@@ -4045,7 +4045,7 @@ void __cdecl GAME_InitGameState()
     UI_DrawLoadingScreen(1);
     if (gnGameType == 7 || gnGameType == 9 || gnGameType == 6 || gnGameType == 8)
         MSG_UploadSaveFile(1);
-    sub_005173D3_SetRecordHandler(GAME_DestroyWindowAndGfx);
+    FAULT_ExchangeRecordHandler(GAME_DestroyWindowAndGfx);
     PALSHIFT_AllocPalShiftEntries();
     D2CMP_LoadItemPalShifts();
     SKILLS_InitGfxCaches(gpMemPool, 1);

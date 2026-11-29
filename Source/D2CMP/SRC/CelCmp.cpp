@@ -1022,7 +1022,7 @@ extern const char gszCelCmp[]; // 0x006E5DD0
 
 struct D2CelStrc;
 
-extern "C" int __cdecl sub_00517ABB_BitScanForward1(unsigned int nValue);
+extern "C" int __cdecl HELL_FindLowestSetBit(unsigned int nValue);
 
 extern "C" const char gszEmptyAssertText;                                                                   // 0x006CC837
 
@@ -1494,7 +1494,7 @@ void __stdcall D2CMPBuildFileName(char* output,int allowCompressed,const char* f
 __declspec(noinline) int __stdcall CelGameDirToFileDir(int nDirection, unsigned int nDirections)
 {
 // build: symbol ?gaDirectionIndex64@* 0x006E45A0
-    return gaDirectionIndex64[sub_00517ABB_FindLowestSetBit(nDirections)][nDirection];
+    return gaDirectionIndex64[HELL_FindLowestSetBit(nDirections)][nDirection];
 }
 
 // 0x00600D30
@@ -1713,7 +1713,7 @@ int __stdcall CelGetRawData(CellTable* p, int nDirection, int nIndex, void* pDst
 // 0x00600C60
 int __fastcall DATATBLS_CallFree(void* pMemory)
 {
-    return sub_00517ABB_FindLowestSetBit((unsigned int)pMemory);
+    return HELL_FindLowestSetBit((unsigned int)pMemory);
 }
 
 
@@ -1943,7 +1943,7 @@ D2CelStrc* __stdcall CelGetHandle(D2CmpCelContextStrc* pCelContext)
     const unsigned int nDirection = pCelContext->nDirection;
     const unsigned int nDirections = pCelFile->nDirectionCount;
 // build: symbol ?gaDirectionIndex64@* 0x006E45A0
-    const int nIndex = gaDirectionIndex64[sub_00517ABB_BitScanForward1(nDirections)][nDirection];
+    const int nIndex = gaDirectionIndex64[HELL_FindLowestSetBit(nDirections)][nDirection];
     return pCelFile->pCels[nIndex * pCelFile->nFrames + pCelContext->nFrame];
 }
 
@@ -2696,7 +2696,7 @@ void D2StormArray408Strc::sub_0051D670_FreeData()
         SMemFree(m_data, gszTypeNewsTableItem, -2, 0);
 }
 
-void __fastcall sub_005179B3_ConvertCelPixels(void* pDst, void* pSrc, int nRows, unsigned int nSrcSize, unsigned int nWidth, int nRows2); // 0x005179B3
+void __fastcall HELL_CopyRect(void* pDst, void* pSrc, int nRows, unsigned int nSrcSize, unsigned int nWidth, int nRows2); // 0x005179B3
 
 
 // 0x00603860
@@ -2716,7 +2716,7 @@ void __stdcall CelCompressAddImage(unsigned int hCelList, void* pSrc, unsigned i
     pEntry->nArg8 = nArg8;
     const int nRows = pList->dwFlags & 4 ? 3 * dwPixelHeight : dwPixelHeight;
     pEntry->pData = FOG_Alloc(nRows * dwPixelWidth, ".\\SRC\\CelCmp.cpp", 0x239, 0);
-    sub_005179B3_ConvertCelPixels(pEntry->pData, pSrc, nRows, nSrcSize, dwPixelWidth, nRows);
+    HELL_CopyRect(pEntry->pData, pSrc, nRows, nSrcSize, dwPixelWidth, nRows);
     gCelListTable.SyncLeaveLock(hLock);
 }
 
@@ -3038,7 +3038,7 @@ unsigned char* __stdcall D2CMPPalShiftGetTransform(int nSet, int nIndex)
 // 0x00600C70
 int __stdcall CelNormalDirToFileDir(int nDirection, unsigned int nDirections)
 {
-    return gaDirectionIndex32[sub_00517ABB_FindLowestSetBit(nDirections)][nDirection];
+    return gaDirectionIndex32[HELL_FindLowestSetBit(nDirections)][nDirection];
 }
 
 // 0x00600EE0

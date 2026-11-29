@@ -372,7 +372,7 @@ int __stdcall sub_B05_Sink(int nA, int nB);
 
 
 
-extern "C" void __cdecl sub_00517ABB(void* pMemory); // 0x00517ABB
+extern "C" void __cdecl HELL_FindLowestSetBit(void* pMemory); // 0x00517ABB
 
 struct D2HotkeyActionStrc
 {

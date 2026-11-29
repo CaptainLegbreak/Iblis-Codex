@@ -258,13 +258,13 @@ void __stdcall RECORD_RecordHandler(int nArg1, int nArg2, int nArg3)
         gpfnPrevHandler(nArg1, nArg2, nArg3);
 }
 
-D2RecordHandlerFn __fastcall sub_005173D3_SetRecordHandler(D2RecordHandlerFn pfnHandler);                  // 0x005173D3
+D2RecordHandlerFn __fastcall FAULT_ExchangeRecordHandler(D2RecordHandlerFn pfnHandler);                  // 0x005173D3
 
 // 0x00451940
 void __cdecl RECORD_InstallRecordHandler()
 {
     gbRecordHandlerInstalled = 1;
-    gpfnPrevHandler = sub_005173D3_SetRecordHandler(RECORD_RecordHandler);
+    gpfnPrevHandler = FAULT_ExchangeRecordHandler(RECORD_RecordHandler);
 }
 
 // 0x00451960

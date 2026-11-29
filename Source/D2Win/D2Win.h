@@ -28,7 +28,7 @@ extern "C" const char gszEmptyAssertText; // 0x006CC837
 extern "C" const char gszMonstersDir[]; // 0x006D6CAC
 extern "C" const char gszDataGlobal[]; // 0x006D4118
 extern "C" int __cdecl sprintf(char* szDest, const char* szFormat, ...); // 0x006823FD
-extern "C" int __cdecl sub_00517ABB_BitScanForward1(unsigned int nValue); // 0x00517ABB
+extern "C" int __cdecl HELL_FindLowestSetBit(unsigned int nValue); // 0x00517ABB
 extern "C" unsigned int __security_cookie; // 0x00749DE0
 extern "C" void __fastcall __security_check_cookie(unsigned int nCookie); // 0x00681A48
 extern D2ArchiveHandleStrc* gpD2XVideoMPQ; // 0x007D562C

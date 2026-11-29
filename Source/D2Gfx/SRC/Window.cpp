@@ -549,7 +549,7 @@ int __stdcall D2GFX_Initialize(void* hInstance, WNDPROC pfWndProc, int nRenderMo
     windowClass.lpszClassName = gszWindowClassName;
     if (!RegisterClassA(&windowClass))
     {
-        sub_0051793E_FormatAndRaise(GetLastError());
+        FAULT_FormatAndRaise(GetLastError());
         return 0;
     }
     sub_004F8DC0_InitLookupTable();
@@ -736,7 +736,7 @@ int __stdcall WINDOW_Create(int bWindowed, int nResolution)
     ghWnd = CreateWindowExA(0x40008, gszWindowClass, gszWindowTitle, dwStyle, nX, nY, nWidth, nHeight, 0, 0, ghInstance, 0);
     if (!ghWnd)
     {
-        sub_0051793E_FormatAndRaise(GetLastError());
+        FAULT_FormatAndRaise(GetLastError());
         return 0;
     }
 

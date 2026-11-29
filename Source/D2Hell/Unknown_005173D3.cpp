@@ -119,7 +119,7 @@ extern "C" void __cdecl NPCMENU_ResetHandlers()
 }
 
 // 0x005173D3
-extern "C" B27RecordHandler __fastcall sub_005173D3_ExchangeRecordHandler(B27RecordHandler handler)
+extern "C" B27RecordHandler __fastcall FAULT_ExchangeRecordHandler(B27RecordHandler handler)
 {
     B27RecordHandler previous = gpfnRecordHandler;
     gpfnRecordHandler = handler;
@@ -137,7 +137,7 @@ extern "C" __declspec(dllimport) void* __stdcall GetCurrentProcess(); // 0x006CC
 extern "C" __declspec(dllimport) int __stdcall TerminateProcess(void* process, unsigned int exitCode); // 0x006CC274
 
 // 0x005173DF
-void __cdecl sub_005173DF_TerminateCurrentProcess()
+void __cdecl HELL_TerminateCurrentProcess()
 {
     TerminateProcess(GetCurrentProcess(), (unsigned int)-1);
 }
@@ -171,7 +171,7 @@ typedef void (__stdcall* FaultAssertHandler)(const char*, unsigned int, const ch
 extern FaultAssertHandler sgpfnAssertHandler; // 0x00881834
 extern const char* const gpszModuleName; // 0x006CC848
 extern const char sgszAssertFormatString[]; // 0x006DEBE8
-void __cdecl sub_005173DF_TerminateCurrentProcess(); // 0x005173DF
+void __cdecl HELL_TerminateCurrentProcess(); // 0x005173DF
 
 struct CERT_CONTEXT;
 
@@ -295,14 +295,14 @@ extern "C" __declspec(dllimport) int __stdcall CertCloseStore(HCERTSTORE hCertSt
 extern "C" __declspec(dllimport) int __stdcall CryptMsgClose(HCRYPTMSG hCryptMsg); // 0x006CC06C
 
 // 0x005173EF
-int __fastcall sub_005173EF_FatalBox(const char* text) {
+int __fastcall FAULT_FatalBox(const char* text) {
  MessageBoxA(0,text,gpszModuleName,0x2010);
- sub_005173DF_TerminateCurrentProcess();
+ HELL_TerminateCurrentProcess();
  return 0;
 }
 
 // 0x0051740B
-int __fastcall sub_0051740B_ErrorBox(const char* text) {
+int __fastcall FAULT_ErrorBox(const char* text) {
  MessageBoxA(0,text,gpszModuleName,0x2010);
  return 1;
 }
@@ -316,7 +316,7 @@ int __fastcall FaultDoAssert(const char* szFile, unsigned int nLine, const char*
     wsprintfA(Text, sgszAssertFormatString, szFile, nLine, szExpression);
     const int buttonID = MessageBoxA(0, Text, gpszModuleName, 0x52212);
     if (buttonID == 3) {
-        sub_005173DF_TerminateCurrentProcess();
+        HELL_TerminateCurrentProcess();
         return 1;
     }
     return buttonID == 4;
@@ -330,7 +330,7 @@ void D2StormLinkStrc::sub_005174B8_Clear()
 }
 
 // 0x00517874
-int __cdecl sub_00517874_ShowError(unsigned int message, ...)
+int __cdecl FAULT_ShowError(unsigned int message, ...)
 {
  char format[512];
  char text[512];
@@ -338,12 +338,12 @@ int __cdecl sub_00517874_ShowError(unsigned int message, ...)
  wvsprintfA(text, format, (char*)(&message+1));
  int result;
  if(MessageBoxA(0,text,gpszModuleName,0x2215)==4) result=1;
- else {sub_005173DF_TerminateCurrentProcess();result=0;}
+ else {HELL_TerminateCurrentProcess();result=0;}
  return result;
 }
 
 // 0x005179B3
-void __fastcall sub_005179B3_CopyRect(unsigned char* pDest, const unsigned char* pSource, int nDestPitch, int nSourcePitch, int nRows, int nWidth)
+void __fastcall HELL_CopyRect(unsigned char* pDest, const unsigned char* pSource, int nDestPitch, int nSourcePitch, int nRows, int nWidth)
 {
     int nSourceSkip = nSourcePitch - nWidth;
     int nDestSkip = nDestPitch - nWidth;
@@ -394,7 +394,7 @@ void __fastcall sub_005179B3_CopyRect(unsigned char* pDest, const unsigned char*
 }
 
 // 0x00517A36
-int __fastcall sub_00517A36_CompareMemory(const void* pFirst, const void* pSecond, unsigned int nSize)
+int __fastcall HELL_CompareMemory(const void* pFirst, const void* pSecond, unsigned int nSize)
 {
     __asm
     {
@@ -453,7 +453,7 @@ different:
 }
 
 // 0x00517ABB
-int __cdecl sub_00517ABB_FindLowestSetBit(unsigned int dwMask)
+int __cdecl HELL_FindLowestSetBit(unsigned int dwMask)
 {
     int nIndex;
     if (!dwMask)
@@ -468,7 +468,7 @@ int __cdecl sub_00517ABB_FindLowestSetBit(unsigned int dwMask)
 }
 
 // 0x00517AD6
-int __fastcall sub_00517AD6_VerifyFileTrust(const char* szPath)
+int __fastcall FAULT_VerifyFileTrust(const char* szPath)
 {
     if (!szPath || !*szPath)
         return 4;
@@ -527,7 +527,7 @@ int __fastcall sub_00517AD6_VerifyFileTrust(const char* szPath)
 // build: symbol __SEH_prolog4 0x00687FB0
 // build: symbol __SEH_epilog4 0x00687FF5
 // 0x00517C30
-bool __fastcall sub_00517C30_GetSignerOrganization(const char* szFilePath, char* szName, int nNameSize)
+bool __fastcall FAULT_GetSignerOrganization(const char* szFilePath, char* szName, int nNameSize)
 {
     bool bResult;
     int nLen;
@@ -922,10 +922,10 @@ struct D2FaultHandlerLockStrc
 D2FaultHandlerLockStrc gtFaultHandlerLock; // 0x00881818
 extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(D2CriticalSectionStrc* pLock); // 0x006CC210
 extern "C" int __cdecl atexit(void (__cdecl* callback)()); // 0x00683824
-void sub_0051775A_FreeFaultHandlerList(); // 0x0051775A
+void FAULT_FreeHandlerList(); // 0x0051775A
 
 // 0x0051775A
-void sub_0051775A_FreeFaultHandlerList()
+void FAULT_FreeHandlerList()
 {
     EnterCriticalSection(&gtFaultHandlerLock.tLock);
     gFaultHandlerList_0072FA14.Clear();
@@ -939,13 +939,13 @@ static __forceinline void InitFaultHandlerListInline()
 {
     if (!gtFaultHandlerLock.bInitialized) {
         InitializeCriticalSection(&gtFaultHandlerLock.tLock);
-        atexit(sub_0051775A_FreeFaultHandlerList);
+        atexit(FAULT_FreeHandlerList);
         gtFaultHandlerLock.bInitialized = 1;
     }
 }
 
 // 0x00517788
-void sub_00517788_InitFaultHandlerList()
+void FAULT_InitHandlerList()
 {
     InitFaultHandlerListInline();
 }
@@ -953,7 +953,7 @@ void sub_00517788_InitFaultHandlerList()
 extern D2StormListStrc gtFaultHandlerRecords_0072FA14; // 0x0072FA14
 
 // 0x005177B2
-void __fastcall sub_005177B2_SetLoadStringFn(void* pfnLoadString)
+void __fastcall FAULT_SetLoadStringFn(void* pfnLoadString)
 {
     InitFaultHandlerListInline();
     EnterCriticalSection(&gtFaultHandlerLock.tLock);
@@ -979,7 +979,7 @@ struct D2MessageList {
 };
 extern D2MessageList gtMessages;  // 0x0072FA14
 // 0x00517804
-void __fastcall sub_00517804_GetMessage(unsigned int id,char* dest,unsigned int size) {
+void __fastcall FAULT_GetMessage(unsigned int id,char* dest,unsigned int size) {
  if(gtFaultHandlerLock.bInitialized) {
   EnterCriticalSection(&gtFaultHandlerLock.tLock);
   D2MessageNode* p=gtMessages.Head();
@@ -995,45 +995,45 @@ void __fastcall sub_00517804_GetMessage(unsigned int id,char* dest,unsigned int 
 }
 
 extern "C" __declspec(dllimport) int __stdcall wvsprintfA(char*,const char*,char*);  // 0x006CC4AC
-void __fastcall sub_00517804_GetMessage(unsigned int,char*,unsigned int);
+void __fastcall FAULT_GetMessage(unsigned int,char*,unsigned int);
 void __fastcall sub_005173EF_Display(const char*);
 #define BUFFER_SIZE 512
 // 0x005178E9
-void __cdecl sub_005178E9_Format(unsigned int id,...) {
+void __cdecl FAULT_FatalFormat(unsigned int id,...) {
  char formatted[BUFFER_SIZE];
  char format[BUFFER_SIZE];
- sub_00517804_GetMessage(id,format,BUFFER_SIZE);
+ FAULT_GetMessage(id,format,BUFFER_SIZE);
  wvsprintfA(formatted,format,(char*)(&id+1));
  sub_005173EF_Display(formatted);
 }
 
 extern "C" __declspec(dllimport) int __stdcall wvsprintfA(char* szDest, const char* szFormat, char* pArgs);
-void __fastcall sub_00517804_GetMessage(unsigned int id,char* dest,unsigned int size); // 0x00517804
-int __fastcall sub_0051740B_ErrorBox(const char* szText); // 0x0051740B
+void __fastcall FAULT_GetMessage(unsigned int id,char* dest,unsigned int size); // 0x00517804
+int __fastcall FAULT_ErrorBox(const char* szText); // 0x0051740B
 
 // 0x0051793E
-void __cdecl sub_0051793E_FormatAndRaise(unsigned long dwError, ...)
+void __cdecl FAULT_FormatAndRaise(unsigned long dwError, ...)
 {
     char szText[512];
     char szFormat[512];
 
-    sub_00517804_GetMessage(dwError, szFormat, sizeof(szFormat));
+    FAULT_GetMessage(dwError, szFormat, sizeof(szFormat));
     char* pArgs = (char*)&dwError + sizeof(dwError);
     wvsprintfA(szText, szFormat, pArgs);
-    sub_0051740B_ErrorBox(szText);
+    FAULT_ErrorBox(szText);
 }
 
 extern "C" D2_IMPORT void* __stdcall VirtualAlloc(void* address, unsigned int size, unsigned int allocationType, unsigned int protection); // 0x006CC21C
 extern "C" __declspec(dllimport) int __stdcall VirtualFree(void* address, unsigned int size, unsigned int freeType); // 0x006CC220
 
 // 0x00517993
-void* __fastcall sub_00517993_AllocateVirtualMemory(unsigned int size)
+void* __fastcall HELL_AllocExecutableMemory(unsigned int size)
 {
     return VirtualAlloc(0, size, 0x3000, 0x40);
 }
 
 // 0x005179A4
-void __fastcall sub_005179A4_FreeVirtualMemory(void* address)
+void __fastcall HELL_FreeVirtualMemory(void* address)
 {
     VirtualFree(address, 0, 0x8000);
 }

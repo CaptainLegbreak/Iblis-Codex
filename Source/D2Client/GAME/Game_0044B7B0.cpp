@@ -138,7 +138,7 @@ void __fastcall CUNIT_SetPlayerUnit(D2UnitStrc* pUnit); // 0x00463D90
 
 
 
-D2RecordHandlerFn __fastcall sub_005173D3_SetRecordHandler(D2RecordHandlerFn pfnHandler);                  // 0x005173D3
+D2RecordHandlerFn __fastcall FAULT_ExchangeRecordHandler(D2RecordHandlerFn pfnHandler);                  // 0x005173D3
 
 Unicode* __fastcall sub_005267E0(Unicode* pDest, const Unicode* pSource);                                 // 0x005267E0
 
@@ -314,14 +314,14 @@ int __cdecl GAME_LoadLngModule()
             ghLngModule = LoadLibraryExA(gszLngFileName, 0, 2);
             if (!ghLngModule)
             {
-                sub_0051740B_ErrorBox("Unable to start LNG manager.");
+                FAULT_ErrorBox("Unable to start LNG manager.");
                 return 0;
             }
         }
     }
     ghAccelerators = LoadAcceleratorsA(ghLngModule, (const char*)0x64);
     SErrRegisterMessageSource(0xFFF, ghLngModule, 0);
-    sub_005177B2_SetLoadStringFn(COMCALLBACK_LoadLngString);
+    FAULT_SetLoadStringFn(COMCALLBACK_LoadLngString);
     return 1;
 }
 

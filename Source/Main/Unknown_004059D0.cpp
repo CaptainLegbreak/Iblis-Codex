@@ -100,8 +100,8 @@ void __stdcall sub_00405A70_WriteSurveyLocale()
     }
     ERRORMANAGER_GetModuleDirectory(szExe, 0x400);
     SStrPack(szExe, "SystemSurvey.exe", 0x400);
-    if (sub_00516DE1_Verify(szExe))
-        sub_00516D8B_RunSurvey(szExe);
+    if (FAULT_CanRunSurvey(szExe))
+        FAULT_RunSurvey(szExe);
 }
 
 
