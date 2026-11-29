@@ -76,6 +76,12 @@ tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane
   disagreements whose callers' bytes depend on the narrow type.
 ### Claimed
 
+- Sun Nov 29 04:19:57 PST 2026: **lane15/storm-small** (34a2e2b2a, one commit above storm-source; full build running): Storm's
+  Unknown_0041E9C0.cpp and Unknown_00425720.cpp drop four copies; Storm.h gains SBigFromBinary (4 names). SMSG.CPP's six
+  SEvt copies wait: they need 21 more Storm.h names and SFILE.CPP's SFileReadFileEx2 (0x41AAD0) is equal only from -17 to
+  +6 names ahead of ARCHIVEREC's in-class bodies (D2SFileTypes.h; probed, row added to docs/declaration-order.md). Fog's
+  three small Unknown_ files have nothing left (imports and their own forward declarations). Next: D2DDraw ddDebugFont.cpp
+  and D2Multi Unknown_0043CBE0.cpp once lane 7's and lane 9's header branches land; then a fresh busy list.
 - Sun Nov 29 03:43:11 PST 2026: **lane15/glide-decls** (Ready, 566bb0e24): Source/D2Glide/Src's glFloorCache,
   glPerspective, glSmack, glSprite, glSubtileCache, glTextureCache; 15 lines appended to D2Glide.h. The first version
   (e9ab2be67, VERIFIED but never posted) also touched glCore.cpp, glVertex.cpp and Unknown_0050F910.cpp, which conflict
