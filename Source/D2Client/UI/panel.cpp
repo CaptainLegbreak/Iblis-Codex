@@ -1535,9 +1535,9 @@ static void __stdcall PANEL_UseBeltSlot(int nSlot, D2UnitStrc* pPlayer, D2Invent
         return;
     }
 
-    D2Block1 tBlock1;
+    D2InventoryGridInfoStrc tInventoryGridInfo;
     const int nClass = UNITS_GetInventoryRecordId(pPlayer, 0, GAME_IsExpansion());
-    DATATBLS_GetInventoryGridInfo(nClass, gnBeltUiRecordRow, &tBlock1);
+    DATATBLS_GetInventoryGridInfo(nClass, gnBeltUiRecordRow, &tInventoryGridInfo);
     D2UnitStrc* pItem = INVENTORY_GetItemFromBeltSlot(pInventory, nSlot);
     if (!pItem)
     {

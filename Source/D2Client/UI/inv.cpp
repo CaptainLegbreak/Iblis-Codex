@@ -1314,11 +1314,11 @@ int gnBeltUiRecordRow; // 0x007A5218
 
 int gnLoadedUiRecordRow; // 0x007BEEA8
 
-void __stdcall sub_0065C180_2(int nInventoryTxtId, int bHigherRes, D2InvRectStrc* pInvRect); // 0x0065C180
+void __stdcall DATATBLS_GetInventoryRect(int nInventoryRecordId, int nGroup, D2InvRectStrc* pInvRect); // 0x0065C180
 
 void __stdcall sub_0065C1F0_2(int nInventoryTxtId, int bHigherRes, D2InventoryGridInfoStrc* pInventoryGridInfo); // 0x0065C1F0
 
-void __stdcall sub_0065C270_2(int nInventoryTxtId, int bHigherRes, D2InvCompGridStrc* pInvCompGrid, int nComponent); // 0x0065C270
+void __stdcall DATATBLS_GetInventoryComponentGrid(int nInventoryRecordId, int nGroup, D2InvCompGridStrc* pCompGrid, int nComponent); // 0x0065C270
 
 void __stdcall INV_DrawRecipeScroll(); // 0x0048BC10
 
@@ -1734,43 +1734,43 @@ void __cdecl INV_LoadUiRecords()
     if (!gbUiRecordsLoaded)
     {
         const int nClass = sub_00621050(CUNIT_GetPlayerUnit(), 0, GAME_IsExpansion());
-        sub_0065C180_2(nClass, gnBeltUiRecordRow, &gtPlayerInvRect);
+        DATATBLS_GetInventoryRect(nClass, gnBeltUiRecordRow, &gtPlayerInvRect);
         sub_0065C1F0_2(nClass, gnBeltUiRecordRow, &gtPlayerInvGrid);
-        sub_0065C270_2(nClass, gnBeltUiRecordRow, &gaCompGrids[4], 0);
-        sub_0065C270_2(nClass, gnBeltUiRecordRow, &gaCompGrids[3], 1);
-        sub_0065C270_2(nClass, gnBeltUiRecordRow, &gaCompGrids[5], 2);
-        sub_0065C270_2(nClass, gnBeltUiRecordRow, &gaCompGrids[1], 3);
-        sub_0065C270_2(nClass, gnBeltUiRecordRow, &gaCompGrids[2], 4);
-        sub_0065C270_2(nClass, gnBeltUiRecordRow, &gaCompGrids[6], 5);
-        sub_0065C270_2(nClass, gnBeltUiRecordRow, &gaCompGrids[7], 6);
-        sub_0065C270_2(nClass, gnBeltUiRecordRow, &gaCompGrids[8], 7);
-        sub_0065C270_2(nClass, gnBeltUiRecordRow, &gaCompGrids[9], 8);
-        sub_0065C270_2(nClass, gnBeltUiRecordRow, &gaCompGrids[10], 9);
-        sub_0065C180_2(13, gnBeltUiRecordRow, &gtHirelingInvRect);
+        DATATBLS_GetInventoryComponentGrid(nClass, gnBeltUiRecordRow, &gaCompGrids[4], 0);
+        DATATBLS_GetInventoryComponentGrid(nClass, gnBeltUiRecordRow, &gaCompGrids[3], 1);
+        DATATBLS_GetInventoryComponentGrid(nClass, gnBeltUiRecordRow, &gaCompGrids[5], 2);
+        DATATBLS_GetInventoryComponentGrid(nClass, gnBeltUiRecordRow, &gaCompGrids[1], 3);
+        DATATBLS_GetInventoryComponentGrid(nClass, gnBeltUiRecordRow, &gaCompGrids[2], 4);
+        DATATBLS_GetInventoryComponentGrid(nClass, gnBeltUiRecordRow, &gaCompGrids[6], 5);
+        DATATBLS_GetInventoryComponentGrid(nClass, gnBeltUiRecordRow, &gaCompGrids[7], 6);
+        DATATBLS_GetInventoryComponentGrid(nClass, gnBeltUiRecordRow, &gaCompGrids[8], 7);
+        DATATBLS_GetInventoryComponentGrid(nClass, gnBeltUiRecordRow, &gaCompGrids[9], 8);
+        DATATBLS_GetInventoryComponentGrid(nClass, gnBeltUiRecordRow, &gaCompGrids[10], 9);
+        DATATBLS_GetInventoryRect(13, gnBeltUiRecordRow, &gtHirelingInvRect);
         sub_0065C1F0_2(13, gnBeltUiRecordRow, &gtHirelingInvGrid);
-        sub_0065C270_2(13, gnBeltUiRecordRow, &gaBodyLocRects[4], 0);
-        sub_0065C270_2(13, gnBeltUiRecordRow, &gaBodyLocRects[3], 1);
-        sub_0065C270_2(13, gnBeltUiRecordRow, &gaBodyLocRects[5], 2);
-        sub_0065C270_2(13, gnBeltUiRecordRow, &gaBodyLocRects[1], 3);
-        sub_0065C270_2(13, gnBeltUiRecordRow, &gaBodyLocRects[2], 4);
-        sub_0065C270_2(13, gnBeltUiRecordRow, &gaBodyLocRects[6], 5);
-        sub_0065C270_2(13, gnBeltUiRecordRow, &gaBodyLocRects[7], 6);
-        sub_0065C270_2(13, gnBeltUiRecordRow, &gaBodyLocRects[8], 7);
-        sub_0065C270_2(13, gnBeltUiRecordRow, &gaBodyLocRects[9], 8);
-        sub_0065C270_2(13, gnBeltUiRecordRow, &gaBodyLocRects[10], 9);
-        sub_0065C180_2(6, gnBeltUiRecordRow, &gtTradePage1Rect);
+        DATATBLS_GetInventoryComponentGrid(13, gnBeltUiRecordRow, &gaBodyLocRects[4], 0);
+        DATATBLS_GetInventoryComponentGrid(13, gnBeltUiRecordRow, &gaBodyLocRects[3], 1);
+        DATATBLS_GetInventoryComponentGrid(13, gnBeltUiRecordRow, &gaBodyLocRects[5], 2);
+        DATATBLS_GetInventoryComponentGrid(13, gnBeltUiRecordRow, &gaBodyLocRects[1], 3);
+        DATATBLS_GetInventoryComponentGrid(13, gnBeltUiRecordRow, &gaBodyLocRects[2], 4);
+        DATATBLS_GetInventoryComponentGrid(13, gnBeltUiRecordRow, &gaBodyLocRects[6], 5);
+        DATATBLS_GetInventoryComponentGrid(13, gnBeltUiRecordRow, &gaBodyLocRects[7], 6);
+        DATATBLS_GetInventoryComponentGrid(13, gnBeltUiRecordRow, &gaBodyLocRects[8], 7);
+        DATATBLS_GetInventoryComponentGrid(13, gnBeltUiRecordRow, &gaBodyLocRects[9], 8);
+        DATATBLS_GetInventoryComponentGrid(13, gnBeltUiRecordRow, &gaBodyLocRects[10], 9);
+        DATATBLS_GetInventoryRect(6, gnBeltUiRecordRow, &gtTradePage1Rect);
         sub_0065C1F0_2(6, gnBeltUiRecordRow, &gtTradePage1Grid);
-        sub_0065C180_2(7, gnBeltUiRecordRow, &gtTradePage2Rect);
+        DATATBLS_GetInventoryRect(7, gnBeltUiRecordRow, &gtTradePage2Rect);
         sub_0065C1F0_2(7, gnBeltUiRecordRow, &gtTradePage2Grid);
-        sub_0065C180_2(8, gnBeltUiRecordRow, &gtBankRect);
+        DATATBLS_GetInventoryRect(8, gnBeltUiRecordRow, &gtBankRect);
         sub_0065C1F0_2(8, gnBeltUiRecordRow, &gtBankGrid);
-        sub_0065C180_2(12, gnBeltUiRecordRow, &gtBigBankRect);
+        DATATBLS_GetInventoryRect(12, gnBeltUiRecordRow, &gtBigBankRect);
         sub_0065C1F0_2(12, gnBeltUiRecordRow, &gtBigBankGrid);
-        sub_0065C180_2(9, gnBeltUiRecordRow, &gtCubeRect);
+        DATATBLS_GetInventoryRect(9, gnBeltUiRecordRow, &gtCubeRect);
         sub_0065C1F0_2(9, gnBeltUiRecordRow, &gtCubeGrid);
-        sub_0065C180_2(10, gnBeltUiRecordRow, &gtGuildVaultRect);
+        DATATBLS_GetInventoryRect(10, gnBeltUiRecordRow, &gtGuildVaultRect);
         sub_0065C1F0_2(10, gnBeltUiRecordRow, &gtGuildVaultGrid);
-        sub_0065C180_2(11, gnBeltUiRecordRow, &gtTrophyCaseRect);
+        DATATBLS_GetInventoryRect(11, gnBeltUiRecordRow, &gtTrophyCaseRect);
         sub_0065C1F0_2(11, gnBeltUiRecordRow, &gtTrophyCaseGrid);
         gbUiRecordsLoaded = 1;
     }
@@ -1782,7 +1782,7 @@ void __cdecl INV_LoadUiRecords()
         if (pUnit)
         {
             const int nClass = sub_00621050(pUnit, 0, GAME_IsExpansion());
-            sub_0065C180_2(nClass, gnBeltUiRecordRow, &gtNpcInvRect);
+            DATATBLS_GetInventoryRect(nClass, gnBeltUiRecordRow, &gtNpcInvRect);
             sub_0065C1F0_2(nClass, gnBeltUiRecordRow, &gtNpcInvGrid);
             gbNpcUiRecordsLoaded = 1;
         }

@@ -938,11 +938,11 @@ void __stdcall INV_GridClickMsg(SMSGHANDLER_PARAMS* pMsg); // 0x004917C0
 
 
 
-void __stdcall sub_0065C180_2(int nInventoryTxtId, int bHigherRes, D2InvRectStrc* pInvRect); // 0x0065C180
+void __stdcall DATATBLS_GetInventoryRect(int nInventoryRecordId, int nGroup, D2InvRectStrc* pInvRect); // 0x0065C180
 
 void __stdcall sub_0065C1F0_2(int nInventoryTxtId, int bHigherRes, D2InventoryGridInfoStrc* pInventoryGridInfo); // 0x0065C1F0
 
-void __stdcall sub_0065C270_2(int nInventoryTxtId, int bHigherRes, D2InvCompGridStrc* pInvCompGrid, int nComponent); // 0x0065C270
+void __stdcall DATATBLS_GetInventoryComponentGrid(int nInventoryRecordId, int nGroup, D2InvCompGridStrc* pCompGrid, int nComponent); // 0x0065C270
 
 
 static void __stdcall INV_AppendStackQuantity(D2UnitStrc* pItem, Unicode* pText);

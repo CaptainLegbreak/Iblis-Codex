@@ -17,40 +17,21 @@ extern "C" __declspec(noreturn) void __cdecl exit(int nCode);                   
 
 #define T4_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
-struct D2Block0;
-
-struct D2Block1;
-
-struct D2Block2;
-
-struct D2Table96D4F4Record;
-
 struct D2Record16Strc;
 
-struct D2Block0 { int n[4]; };
-
-struct D2Block1 { int n[6]; };
-
-struct D2Block2 { int n[5]; };
-
-struct D2Table96D4F4Record
-{
-    D2Block0 tBlock0;
-    D2Block1 tBlock1;
-    D2Block2 tBlock2[10];
-};
+#include "D2InventoryTxt.h"
 
 
 unsigned int gnTable96D4F4RecordCount; // 0x0096D4F0
 
-D2Table96D4F4Record* gpTable96D4F4; // 0x0096D4F4
+D2InventoryTxt* gpTable96D4F4; // 0x0096D4F4
 
 struct D2Record16Strc
 {
     int a[4];
 };
 
-static D2Table96D4F4Record* DATATBLS_GetInventoryRecord(unsigned int nIndex); // 0x0065C140
+static D2InventoryTxt* DATATBLS_GetInventoryRecord(unsigned int nIndex); // 0x0065C140
 
 // 0x0065B660
 void __fastcall DATATBLS_LoadInventoryTxt(void* hArchive)
@@ -143,7 +124,7 @@ void __fastcall DATATBLS_UnloadInventoryTxt()
 }
 
 // 0x0065C140
-static inline D2Table96D4F4Record* DATATBLS_GetInventoryRecord(unsigned int nIndex)
+static inline D2InventoryTxt* DATATBLS_GetInventoryRecord(unsigned int nIndex)
 {
     T4_ASSERT(gpTable96D4F4, 127);
 
@@ -156,33 +137,33 @@ static inline D2Table96D4F4Record* DATATBLS_GetInventoryRecord(unsigned int nInd
 }
 
 // 0x0065C180
-void __stdcall DATATBLS_GetInventoryRect(int nId, int nGroup, D2Block0* pBlock)
+void __stdcall DATATBLS_GetInventoryRect(int nInventoryRecordId, int nGroup, D2InvRectStrc* pInvRect)
 {
-    D2Table96D4F4Record* pRecord = DATATBLS_GetInventoryRecord(nId + 16 * nGroup);
+    D2InventoryTxt* pRecord = DATATBLS_GetInventoryRecord(nInventoryRecordId + 16 * nGroup);
     T4_ASSERT(pRecord, 140);
 
-    *pBlock = pRecord->tBlock0;
+    *pInvRect = pRecord->tRect;
 }
 
 // 0x0065C1F0
-void __stdcall DATATBLS_GetInventoryGridInfo(int nId, int nGroup, D2Block1* pBlock)
+void __stdcall DATATBLS_GetInventoryGridInfo(int nInventoryRecordId, int nGroup, D2InventoryGridInfoStrc* pInventoryGridInfo)
 {
-    D2Table96D4F4Record* pRecord = DATATBLS_GetInventoryRecord(nId + 16 * nGroup);
+    D2InventoryTxt* pRecord = DATATBLS_GetInventoryRecord(nInventoryRecordId + 16 * nGroup);
     T4_ASSERT(pRecord, 151);
 
-    *pBlock = pRecord->tBlock1;
+    *pInventoryGridInfo = pRecord->tGridInfo;
 }
 
 // 0x0065C270
-void __stdcall DATATBLS_GetInventoryComponentGrid(int nId, int nGroup, D2Block2* pBlock, int nEntry)
+void __stdcall DATATBLS_GetInventoryComponentGrid(int nInventoryRecordId, int nGroup, D2InvCompGridStrc* pCompGrid, int nComponent)
 {
-    D2Table96D4F4Record* pRecord = DATATBLS_GetInventoryRecord(nId + 16 * nGroup);
+    D2InventoryTxt* pRecord = DATATBLS_GetInventoryRecord(nInventoryRecordId + 16 * nGroup);
     T4_ASSERT(pRecord, 163);
 
-    D2Block2* pEntry = &pRecord->tBlock2[nEntry];
+    D2InvCompGridStrc* pEntry = &pRecord->aComponents[nComponent];
     T4_ASSERT(pEntry, 165);
 
-    *pBlock = *pEntry;
+    *pCompGrid = *pEntry;
 }
 
 // 0x0065C300
