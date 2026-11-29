@@ -1,0 +1,38 @@
+D2CMP_10079_GetTileFlags	TileGetFlags	renamed
+D2LANG_GetTblIndex	STRTABLE_FindString	renamed
+DRLG_GetActNoFromLevelId	D2COMMON_10018_Return0	left: a unit fails
+DUNGEON_GameTileToSubtileCoords	SKILLS_GameTileToSubtileCoords	left: a unit fails
+FOG_GetLinkIndex	FOG_GetLinkIndexByCode	left: a unit fails
+MONSTERS_GetBaseIdFromMonsterId	CUNIT_ValidateMonsterId	renamed
+PATH_GetFootprintCollisionMask	PATH_GetFootprintCollisionMaskExported	left: a unit fails
+PATH_SetTargetUnit	PATH_SetPathTarget	renamed
+SKILLS_GetSkill	SKILLS_GetSkillById	left: a unit fails
+STATLIST_SetStat	STATLIST_SetStatIfListIsValid	left: a unit fails
+gRoomExSetStatus	gpfnRoomExSetStatus	left: a unit fails
+gTable_0096CC68	gaTxtComponentItemTypeMap	left: a unit fails
+gbLoadFromBin	DATATBLS_LoadFromBin	renamed
+gnInventoryTxtRecordCount	gnTable96D4F4RecordCount	left: a unit fails
+gpInventoryTxt	gpTable96D4F4	left: a unit fails
+gszField_006D9060	gszTxtField_end	renamed
+gszInventorySource_006EA918	gszInventorySourceFile	left: a unit fails
+gwTreasureClassItemTypes	gnTreasureClassItemTypes	left: a unit fails
+sub_004A89D0	TEXT_GetSkillDescTxtRecord	left: a unit fails
+sub_00555C90_GetItemTypesTxtRecord	SUNIT_GetTableRow	left: a unit fails
+sub_00627150	STATLIST_SetStatIfListIsValid	left: a unit fails
+sub_0062C0B0_GetItemTypeClass	ITEMS_GetClassOfClassSpecificItem	renamed
+sub_0063D710_InitCodes	INVENTORY_InitializeComponentArray	renamed
+sub_00646C00	SKILLS_CalcOtherSkillParamCallback	renamed
+sub_0065D220	ITEMMODS_AssignSockets	renamed
+sub_0065DBC0	ITEMMODS_AssignChargedSkill	renamed
+sub_0065F470	ITEMMODS_PropertyFunc11	renamed
+sub_0065F6A0	ITEMMODS_PropertyFunc19	renamed
+sub_00674200_IsValid	DRLGOUTDOORS_TestGridCellSpawnValid	left: a unit fails
+sub_006760F0	DRLGOUTPLACE_PlaceAtLevelDefOffset	renamed
+sub_00676AE0	DRLGOUTPLACE_TryNextCenteredSide	renamed
+sub_00679C80	PATH_Toward	renamed
+sub_00679E50	PATH_RestartToward	renamed
+sub_00679F70	PATH_Leap	renamed
+sub_0067A000	PATH_Knockback_Server	renamed
+sub_0067AD00	PATH_IdaStar	renamed
+sub_0067C2D0	PATH_ComputePathOrSlideAlongObstacles	renamed
+sub_006C9A38	STRING_GetLength	left: a unit fails
