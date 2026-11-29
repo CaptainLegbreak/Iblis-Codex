@@ -14,23 +14,12 @@
 #define ARRAY_SIZE(a) (sizeof(a) / sizeof(a[0]))
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
 struct D2ConfigStrc;
-struct D2IniEntryStrc;
 struct Character;
 struct D2CmdArgStrc;
 
 extern "C" const char gszNew[]; // 0x006CC82C
 
-struct D2IniEntryStrc
-{
-    char szSection[0x1B];
-    char szKey[0x36];
-    unsigned char nType;
-    char pad0x52[2];
-    int nOffset;
-    int nDefault;
-};
 
-extern D2IniEntryStrc gaIniEntries_00705040[58]; // 0x00705040
 extern "C" const char gszEmptyAssertText; // 0x006CC837
 extern "C" __declspec(dllimport) unsigned int __stdcall GetPrivateProfileIntA(const char* szAppName, const char* szKeyName, int nDefault, const char* szFileName); // 0x006CC150
 extern "C" __declspec(dllimport) unsigned long __stdcall GetPrivateProfileStringA(const char* szAppName, const char* szKeyName, const char* szDefault, char* szReturned, unsigned long nSize, const char* szFileName); // 0x006CC420
@@ -80,83 +69,83 @@ void __stdcall sub_00405450_LoadIniSettings(char* pSettings)
 {
     char szIni[0x104];
     sub_00405430_GetIniPath(szIni);
-    for (int i = 0; i < sizeof(gaIniEntries_00705040) / sizeof(gaIniEntries_00705040[0]); i++)
+    for (int i = 0; i < sizeof(gaCmdArguments) / sizeof(gaCmdArguments[0]); i++)
     {
-        char* pDest = pSettings + gaIniEntries_00705040[i].nOffset;
-        switch (gaIniEntries_00705040[i].nType)
+        char* pDest = pSettings + gaCmdArguments[i].nIndex;
+        switch (gaCmdArguments[i].nType)
         {
         case 0:
-            *pDest = GetPrivateProfileIntA(gaIniEntries_00705040[i].szSection, gaIniEntries_00705040[i].szKey, gaIniEntries_00705040[i].nDefault, szIni) != 0;
+            *pDest = GetPrivateProfileIntA(gaCmdArguments[i].szSection, gaCmdArguments[i].szKey, gaCmdArguments[i].nDefault, szIni) != 0;
             break;
         case 1:
-            *(int*)pDest = GetPrivateProfileIntA(gaIniEntries_00705040[i].szSection, gaIniEntries_00705040[i].szKey, gaIniEntries_00705040[i].nDefault, szIni);
+            *(int*)pDest = GetPrivateProfileIntA(gaCmdArguments[i].szSection, gaCmdArguments[i].szKey, gaCmdArguments[i].nDefault, szIni);
             break;
         case 2:
-            GetPrivateProfileStringA(gaIniEntries_00705040[i].szSection, gaIniEntries_00705040[i].szKey, "", pDest, 0x1B, szIni);
+            GetPrivateProfileStringA(gaCmdArguments[i].szSection, gaCmdArguments[i].szKey, "", pDest, 0x1B, szIni);
             break;
         }
     }
 }
 
-D2IniEntryStrc gaIniEntries_00705040[58] = { // 0x00705040
-    { "DEBUG", "CRASHAPP\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0crash", 0, "", 4, 0 },
-    { "VIDEO", "WINDOW\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0w", 0, "", 8, 0 },
-    { "VIDEO", "WINDOW\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0window", 0, "", 8, 0 },
-    { "VIDEO", "WINDOW\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0windowed", 0, "", 8, 0 },
-    { "VIDEO", "ASPECT\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0nofixaspect", 0, "", 9, 0 },
-    { "VIDEO", "3DFX\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0" "3dfx", 0, "", 10, 0 },
-    { "VIDEO", "OPENGL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0opengl", 0, "", 11, 0 },
-    { "VIDEO", "D3D\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0d3d", 0, "", 13, 0 },
-    { "VIDEO", "RAVE\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0rave", 0, "", 12, 0 },
-    { "VIDEO", "PERSPECTIVE\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0per", 0, "", 14, 0 },
-    { "VIDEO", "QUALITY\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0lq", 0, "", 15, 0 },
-    { "VIDEO", "GAMMA\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0gamma", 1, "", 16, 0 },
-    { "VIDEO", "VSYNC\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0vsync", 0, "", 20, 0 },
-    { "VIDEO", "FRAMERATE\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0fr", 1, "", 21, 0 },
-    { "NETWORK", "SERVERIP\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0s", 2, "", 55, 0 },
-    { "NETWORK", "GAMETYPE\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0gametype", 1, "", 25, 0 },
-    { "NETWORK", "ARENA\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0arena", 1, "", 519, 0 },
-    { "NETWORK", "JOINID\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0joinid", 1, "", 29, 0 },
-    { "NETWORK", "GAMENAME\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0gamename", 2, "", 31, 0 },
-    { "NETWORK", "BATTLENETIP\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0bn", 2, "", 79, 0 },
-    { "NETWORK", "MCPIP\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0mcpip", 2, "", 103, 0 },
-    { "CHARACTER", "AMAZON\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0ama", 0, "", 133, 1 },
-    { "CHARACTER", "PALADIN\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0pal", 0, "", 134, 0 },
-    { "CHARACTER", "SORCERESS\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0sor", 0, "", 135, 0 },
-    { "CHARACTER", "NECROMANCER\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0nec", 0, "", 136, 0 },
-    { "CHARACTER", "BARBARIAN\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0bar", 0, "", 137, 0 },
-    { "CHARACTER", "INVINCIBLE\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0i", 0, "", 140, 0 },
-    { "CHARACTER", "NAME\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0name", 2, "", 189, 0 },
-    { "CHARACTER", "REALM\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0realm", 2, "", 213, 0 },
-    { "CHARACTER", "CTEMP\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0ctemp", 1, "", 493, 0 },
-    { "MONSTER", "NOMONSTERS\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0nm", 0, "", 497, 0 },
-    { "MONSTER", "MONSTERCLASS\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0m", 1, "", 498, 0 },
-    { "MONSTER", "MONSTERINFO\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0minfo", 0, "", 502, 0 },
-    { "MONSTER", "MONSTERDEBUG\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0md", 1, "", 503, 0 },
-    { "ITEM", "RARE\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0rare", 0, "", 507, 0 },
-    { "ITEM", "UNIQUE\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0unique", 0, "", 508, 0 },
-    { "INTERFACE", "ACT\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0act", 1, "", 511, 1 },
-    { "DEBUG", "LOG\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0log", 0, "", 534, 0 },
-    { "DEBUG", "MSGLOG\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0msglog", 0, "", 535, 0 },
-    { "DEBUG", "SAFEMODE\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0safe", 0, "", 536, 0 },
-    { "DEBUG", "NOSAVE\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0nosave", 0, "", 537, 0 },
-    { "DEBUG", "SEED\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0seed", 1, "", 538, 0 },
-    { "NETWORK", "NOPK\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0nopk", 0, "", 131, 0 },
-    { "DEBUG", "CHEATS\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0cheats", 0, "", 542, 0 },
-    { "DEBUG", "TEEN\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0teen", 0, "", 543, 0 },
-    { "DEBUG", "NOSOUND\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0ns", 0, "", 544, 0 },
-    { "FILEIO", "NOPREDLOAD\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0npl", 0, "", 515, 0 },
-    { "FILEIO", "DIRECT\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0direct", 0, "", 516, 0 },
-    { "FILEIO", "LOWEND\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0lem", 0, "", 517, 0 },
-    { "DEBUG", "QuEsTs\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0questall", 0, "", 545, 0 },
-    { "NETWORK", "COMINT\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0comint", 1, "", 549, 0 },
-    { "NETWORK", "SKIPTOBNET\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0skiptobnet", 0, "", 861, 0 },
-    { "NETWORK", "OPENC\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0openc", 0, "", 132, 0 },
-    { "FILEIO", "NOCOMPRESS\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0nocompress", 0, "", 518, 0 },
-    { "TXT", "TXT\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0txt", 0, "", 533, 0 },
-    { "BUILD", "BUILD\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0build", 0, "", 547, 0 },
-    { "DEBUG", "NOSOUND\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0nosound", 0, "", 544, 0 },
-    { "DEBUG", "SOUNDBKG\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0sndbkg", 0, "", 548, 0 }
+D2CmdArgStrc gaCmdArguments[58] = { // 0x00705040
+    { "DEBUG", "CRASHAPP", "crash", 0, 4, 0 },
+    { "VIDEO", "WINDOW", "w", 0, 8, 0 },
+    { "VIDEO", "WINDOW", "window", 0, 8, 0 },
+    { "VIDEO", "WINDOW", "windowed", 0, 8, 0 },
+    { "VIDEO", "ASPECT", "nofixaspect", 0, 9, 0 },
+    { "VIDEO", "3DFX", "3dfx", 0, 10, 0 },
+    { "VIDEO", "OPENGL", "opengl", 0, 11, 0 },
+    { "VIDEO", "D3D", "d3d", 0, 13, 0 },
+    { "VIDEO", "RAVE", "rave", 0, 12, 0 },
+    { "VIDEO", "PERSPECTIVE", "per", 0, 14, 0 },
+    { "VIDEO", "QUALITY", "lq", 0, 15, 0 },
+    { "VIDEO", "GAMMA", "gamma", 1, 16, 0 },
+    { "VIDEO", "VSYNC", "vsync", 0, 20, 0 },
+    { "VIDEO", "FRAMERATE", "fr", 1, 21, 0 },
+    { "NETWORK", "SERVERIP", "s", 2, 55, 0 },
+    { "NETWORK", "GAMETYPE", "gametype", 1, 25, 0 },
+    { "NETWORK", "ARENA", "arena", 1, 519, 0 },
+    { "NETWORK", "JOINID", "joinid", 1, 29, 0 },
+    { "NETWORK", "GAMENAME", "gamename", 2, 31, 0 },
+    { "NETWORK", "BATTLENETIP", "bn", 2, 79, 0 },
+    { "NETWORK", "MCPIP", "mcpip", 2, 103, 0 },
+    { "CHARACTER", "AMAZON", "ama", 0, 133, 1 },
+    { "CHARACTER", "PALADIN", "pal", 0, 134, 0 },
+    { "CHARACTER", "SORCERESS", "sor", 0, 135, 0 },
+    { "CHARACTER", "NECROMANCER", "nec", 0, 136, 0 },
+    { "CHARACTER", "BARBARIAN", "bar", 0, 137, 0 },
+    { "CHARACTER", "INVINCIBLE", "i", 0, 140, 0 },
+    { "CHARACTER", "NAME", "name", 2, 189, 0 },
+    { "CHARACTER", "REALM", "realm", 2, 213, 0 },
+    { "CHARACTER", "CTEMP", "ctemp", 1, 493, 0 },
+    { "MONSTER", "NOMONSTERS", "nm", 0, 497, 0 },
+    { "MONSTER", "MONSTERCLASS", "m", 1, 498, 0 },
+    { "MONSTER", "MONSTERINFO", "minfo", 0, 502, 0 },
+    { "MONSTER", "MONSTERDEBUG", "md", 1, 503, 0 },
+    { "ITEM", "RARE", "rare", 0, 507, 0 },
+    { "ITEM", "UNIQUE", "unique", 0, 508, 0 },
+    { "INTERFACE", "ACT", "act", 1, 511, 1 },
+    { "DEBUG", "LOG", "log", 0, 534, 0 },
+    { "DEBUG", "MSGLOG", "msglog", 0, 535, 0 },
+    { "DEBUG", "SAFEMODE", "safe", 0, 536, 0 },
+    { "DEBUG", "NOSAVE", "nosave", 0, 537, 0 },
+    { "DEBUG", "SEED", "seed", 1, 538, 0 },
+    { "NETWORK", "NOPK", "nopk", 0, 131, 0 },
+    { "DEBUG", "CHEATS", "cheats", 0, 542, 0 },
+    { "DEBUG", "TEEN", "teen", 0, 543, 0 },
+    { "DEBUG", "NOSOUND", "ns", 0, 544, 0 },
+    { "FILEIO", "NOPREDLOAD", "npl", 0, 515, 0 },
+    { "FILEIO", "DIRECT", "direct", 0, 516, 0 },
+    { "FILEIO", "LOWEND", "lem", 0, 517, 0 },
+    { "DEBUG", "QuEsTs", "questall", 0, 545, 0 },
+    { "NETWORK", "COMINT", "comint", 1, 549, 0 },
+    { "NETWORK", "SKIPTOBNET", "skiptobnet", 0, 861, 0 },
+    { "NETWORK", "OPENC", "openc", 0, 132, 0 },
+    { "FILEIO", "NOCOMPRESS", "nocompress", 0, 518, 0 },
+    { "TXT", "TXT", "txt", 0, 533, 0 },
+    { "BUILD", "BUILD", "build", 0, 547, 0 },
+    { "DEBUG", "NOSOUND", "nosound", 0, 544, 0 },
+    { "DEBUG", "SOUNDBKG", "sndbkg", 0, 548, 0 }
 };
 
 // 0x00405550
