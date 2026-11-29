@@ -158,7 +158,7 @@ void __fastcall BNDOWNLOAD_SetStatus(int nStatus); // 0x0051EA40
 
 int __fastcall BNSEND_SendPacket(unsigned char nId, const void* pData, unsigned int nSize); // 0x0051C5C0
 
-void __fastcall sub_0051B060_SetAdText(const char* szText1, const char* szText2); // 0x0051B060
+void __fastcall BNSEND_SendDisplayAd(const char* szText1, const char* szText2); // 0x0051B060
 
 void __fastcall sub_005202F0_PostText(int nType, const char* szText); // 0x005202F0
 
@@ -241,7 +241,7 @@ extern "C" int __stdcall send(unsigned int nSocket, const char* pBuffer, int nLe
 
 
 
-void __fastcall sub_00519DB0_HandOnDownload(const char* szFile, const void* pData, unsigned int nSize, const D2FileTimeStrc* pFileTime, int nArg5, int nArg6); // 0x00519DB0
+void __fastcall CACHE_WriteCachedFile(const char* szFile, const void* pData, unsigned int nSize, const D2FileTimeStrc* pFileTime, int nArg5, int nArg6); // 0x00519DB0
 
 void __fastcall BNDOWNLOAD_ResolveHost(char* szResult, const char* szHost); // 0x0051C0E0
 
@@ -289,7 +289,7 @@ extern "C" const char gszAdListRegValue[];                                      
 
 
 
-void* __stdcall sub_00413020_Alloc(unsigned int, const char*, int, unsigned int); // 0x00413020
+void* __stdcall SMemAlloc(unsigned int, const char*, int, unsigned int); // 0x00413020
 
 static void __fastcall BNDOWNLOAD_ExtractFile(const char* member, void* archive, const char* destination); // 0x0051E920
 
@@ -447,7 +447,7 @@ int __fastcall BNSEND_SendAccountUpgradeProof(unsigned int nServerToken); // 0x0
 
 int __cdecl GAME_GetLoginRetryCount(); // 0x005224E0
 
-int __fastcall sub_005223A0(int bFlag); // 0x005223A0
+int __fastcall BNDOWNLOAD_SendAccountUpgrade(int bFlag); // 0x005223A0
 
 int __fastcall BNSEND_SendAccountChangeProof(const unsigned char* pSalt, const unsigned char* pServerKey); // 0x00522310
 
@@ -521,7 +521,7 @@ unsigned int __fastcall BNDOWNLOAD_GetKeyBit(const unsigned int* pKey, unsigned 
 
 void __fastcall BNDOWNLOAD_SetKeyBit(unsigned int* pKey, unsigned int nIndex, unsigned char nValue); // 0x005225A0
 
-extern unsigned int* gpCacheTable_00881888; // 0x00881888
+extern unsigned int* gpCacheCryptTable; // 0x00881888
 unsigned int __stdcall sub_00518FA0_HashString(unsigned int nHashType, const char* szString); // 0x00518FA0
 
 
@@ -575,7 +575,7 @@ void __cdecl BNDOWNLOAD_LogPrintf(const char* szFormat, ...)
 // 0x00519000
 void __cdecl sub_00519000_InitCryptTable()
 {
-    unsigned int* pTable = gpCacheTable_00881888;
+    unsigned int* pTable = gpCacheCryptTable;
     if (!pTable)
     {
         return;
@@ -885,7 +885,7 @@ static void __fastcall BNDOWNLOAD_ExtractFile(const char* member, void* archive,
     void* source;
     if (!SFileOpenFileEx(archive, member, 0, &source)) return;
     unsigned int size = SFileGetFileSize(source, 0);
-    void* data = sub_00413020_Alloc(size, gszBnDownloadFile, 0x583, 0);
+    void* data = SMemAlloc(size, gszBnDownloadFile, 0x583, 0);
     if (SFileReadFile(source, data, size, 0, 0)) {
         output = FOG_CreateFileA(destination, 0x40000000, 3, 0, 2, 0x80, 0);
         if (output != (void*)-1) {
@@ -1498,7 +1498,7 @@ void __fastcall BNDOWNLOAD_HandleDownloadEvent(int nType, int nSubType, unsigned
         }
         info.pData = pCopy;
         info.nDataSize = nDataSize;
-        sub_0051B060_SetAdText(szText1, szText2);
+        BNSEND_SendDisplayAd(szText1, szText2);
         char szMessage[0x200];
         sprintf(szMessage, "<Received Ad: %s, %s>\n", info.szText1, info.szText2);
         sub_005202F0_PostText(1, szMessage);
@@ -2397,7 +2397,7 @@ int __fastcall BNDOWNLOAD_HandleAuthAccountLogon(const void* pData, unsigned int
         return 1;
     case 5:
         sub_0051A480_DebugLog("Logon requires upgrade");
-        if (!sub_005223A0(1))
+        if (!BNDOWNLOAD_SendAccountUpgrade(1))
         {
             BNMESSQUEUE_SetError(0x12);
             return 0;
@@ -2461,7 +2461,7 @@ int __fastcall BNDOWNLOAD_HandleAuthAccountChange(const void* pData, unsigned in
         return 1;
     case 5:
         sub_0051A480_DebugLog("Change requires upgrade");
-        return sub_005223A0(0);
+        return BNDOWNLOAD_SendAccountUpgrade(0);
     default:
         sub_0051A480_DebugLog("Change failed: Unknown result");
         BNMESSQUEUE_SetError(0x12);
