@@ -424,7 +424,7 @@
     "extern \"C\" void __cdecl SKILLDESC_CltDoSoundMissile(); // 0x004F0160",
     "extern \"C\" void __cdecl SKILLDESC_CltDoDirectionMissile(); // 0x004F01F0",
     "extern \"C\" void __cdecl SKILLSMON_RequestMissile(); // 0x004F0350",
-    "extern \"C\" void __cdecl sub_004F0650_CreateClientMissiles(); // 0x004F0650",
+    "extern \"C\" void __cdecl SKILLSEMON_CltMissileFan(); // 0x004F0650",
     "extern \"C\" void __cdecl SKILLSMON_StartTimedState(); // 0x004F0AB0",
     "extern \"C\" void __cdecl SKILLSMON_StoreTargetPos(); // 0x004F0C20",
     "extern \"C\" void __cdecl SKILLSMON_StoreTargetInfo(); // 0x004F0DD0",
@@ -55235,7 +55235,7 @@
      196,
      "0x004F0650",
      "source",
-     "sub_004F0650_CreateClientMissiles",
+     "SKILLSEMON_CltMissileFan",
      0,
      "func"
     ],

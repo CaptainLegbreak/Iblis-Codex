@@ -5780,7 +5780,7 @@ address,name,source,alias
 0x004F0430,SKILLSEMON_CreateTargetMissile,inferred,
 0x004F04F0,SKILLSEMON_CreateMissileFan,inferred,
 0x004F0590,SKILLSEMON_CreateMissileRequest,inferred,
-0x004F0650,sub_004F0650_CreateClientMissiles,placeholder,
+0x004F0650,SKILLSEMON_CltMissileFan,inferred,
 0x004F0710,SKILLSMON_SetParamTimes,inferred,
 0x004F0830,SKILLSMON_CreateTimedMissileLine,inferred,
 0x004F0AB0,SKILLSMON_StartTimedState,inferred,
