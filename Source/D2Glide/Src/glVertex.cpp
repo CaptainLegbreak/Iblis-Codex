@@ -36,8 +36,6 @@ unsigned char gbGlideAmbientRed; // 0x00880B5A
 
 extern int gnGlideSpriteScale; // 0x00880B64
 
-void __fastcall GLPERSPECTIVE_SetProjectOrigin(int nX, int nY); // 0x0050DD50
-
 void __cdecl GLVERTEX_PerspectiveClearScale(); // 0x0050DF00
 
 

@@ -166,3 +166,19 @@ extern int gnGlideSmackTmu; // 0x00880BF4
 extern int gnGlideTileTmu; // 0x00880BF8
 extern unsigned char* gpGlideTileDecodeBuffer; // 0x00880BFC
 extern unsigned char* gpGlideFloorDecodeBuffer; // 0x00880C00
+struct D2BinkStrc;
+struct D2GlideTileCacheStrc;
+void __fastcall GLSPRITE_CelDrawShadow(D2GfxDataStrc* pContext, int nX, int nY); // 0x0050B690
+void __cdecl GLSPRITE_DebugFillBackBuffer(); // 0x0050B7A0
+void __fastcall GLDEBUGFONT_DebugPrintf(int nX, int nY, const char* szFormat, char* args); // 0x0050BC90
+void __cdecl GLIDE_ClearScreen(); // 0x0050C680
+int __fastcall GLIDE_ShadowTileDraw(D2TileLibraryEntryStrc* pTile, int nPosX, int nPosY, int eDrawMode, int nScreenPanels); // 0x0050CD40
+int __fastcall GLIDE_TileDrawLit(D2TileLibraryEntryStrc* pTile, int nPosX, int nPosY, D2GfxLightStrc* pLight, int nScreenPanels); // 0x0050D4C0
+void __fastcall GLPERSPECTIVE_SetProjectOrigin(int nX, int nY); // 0x0050DD50
+void __fastcall GLPERSPECTIVE_ProjectToScreenScaled(int nX, int nY, int nZ, int* pScreenX, int* pScreenY, int bLarge); // 0x0050DE10
+void __cdecl GLVERTEX_PerspectiveClearScale(); // 0x0050DF00
+void __fastcall GLSUBTILECACHE_TileCacheDestroy(D2GlideTileCacheStrc* pCache, int bFlush); // 0x0050F210
+void __fastcall GLFLOORCACHE_FloorCacheDestroy(D2GlideFloorCacheStrc* pCache, int bFlush); // 0x0050F7C0
+extern unsigned int gnGlideBinkX; // 0x00880C08
+extern D2BinkStrc* gpGlideBink; // 0x00880C0C
+extern int gbGlideBinkDone; // 0x00880C18

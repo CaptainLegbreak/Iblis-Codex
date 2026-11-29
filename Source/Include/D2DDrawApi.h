@@ -35,3 +35,5 @@ extern unsigned int gnDDrawBinkX; // 0x008816BC
 extern D2BinkStrc* gpDDrawBink; // 0x008816C0
 extern unsigned int gnDDrawBinkFlags; // 0x008816C8
 extern int gbDDrawBinkDone; // 0x008816CC
+
+extern int gaDDrawDebugFontCharWidths[96]; // 0x00881428

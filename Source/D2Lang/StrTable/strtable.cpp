@@ -63,8 +63,6 @@ struct Unicode
 };
 
 
-int __fastcall UNISYS_GetCodePageCharCount(const char* szSource, int nLength); // 0x00527D50
-
 extern const unsigned short gawCrc16Table[256]; // 0x007301D8
 
 extern "C" const char gszNotTranslated[]; // 0x00730520
@@ -88,8 +86,6 @@ void* ghD2DataMpq; // 0x008829DC
 unsigned int __stdcall STRTABLE_HashKey(const char* szKey, unsigned int nTableSize); // 0x005249E0
 
 wchar_t* __fastcall STRTABLE_GetUntranslatedString(const char* szKey); // 0x00524AC0
-
-void __cdecl UNISYS_FreeCodePageTables(); // 0x00527720
 
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);
 
@@ -121,8 +117,6 @@ extern unsigned short gwCrc16Table_007301D8[0x100];                             
 extern "C" char* __cdecl strncpy(char* szDest, const char* szSource, unsigned int nCount);                  // 0x00687330
 
 void __cdecl STRTABLE_InitUnitSuffixes();                                                               // 0x00525770
-
-int __fastcall UNISYS_LoadSysMap(void* hArchive, const char* szPath);                            // 0x00527790
 
 static D2TblHeaderStrc* sghStringTable;                                                             // 0x008829B4
 

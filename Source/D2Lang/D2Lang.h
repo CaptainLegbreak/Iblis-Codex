@@ -39,3 +39,6 @@ Unicode* __fastcall UNICODE_ToUnicode(Unicode* pDest, const char* szSource, int 
 Unicode* __fastcall sub_005267E0(Unicode* pDest, const Unicode* pSource); // 0x005267E0
 int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
 char* __fastcall UNICODE_ToAscii(char* szDest, const Unicode* pSource, int nCount); // 0x00526F70
+void __cdecl UNISYS_FreeCodePageTables(); // 0x00527720
+int __fastcall UNISYS_LoadSysMap(void* hArchive, const char* szPath); // 0x00527790
+int __fastcall UNISYS_GetCodePageCharCount(const char* szSrc, int nCount); // 0x00527D50
