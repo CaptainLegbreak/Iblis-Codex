@@ -13,6 +13,11 @@ own). tools/genheaders.py for the other modules' symbols; every touched unit bui
 tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane15/<topic>, newest main.
 
 ### Ready
+- Sun Nov 29 12:48:57 PST 2026: **lane15/d2game-six** (e3089dea2, VERIFIED tree 392c97349ccab978bd0c576793908d0abd3097f1, on main 3a330f80f;
+  merge-tree clean; independent). The six D2Game files d2game-free left to main (UNIT/SUnit.cpp, sunitproxy.cpp,
+  MONSTER/Monster.cpp, MonsterAI.cpp, MonsterChoose.cpp, Unknown_005EFB80.cpp) drop 174 private copies now declared in
+  D2GameFuncs.h and the export headers; no header changes. Game.exe identical. Audit guard vs 3a330f80f: no count rose.
+  Linkdebt vs a 23ffdf83f build (so with main's own changes since): none rising (D2Game 943 -> 756).
 - Sun Nov 29 12:29:01 PST 2026: **lane15/modules-free** (fcaae2829, VERIFIED tree 181e3fd123e70bb19ab7a56989ca2f0a34a69dd6, on main 23ffdf83f;
   merge-tree clean on 3a330f80f; independent). **Eleven commits, one per module**: Storm, D2Win, D2Glide, D2BNClient, D2CMP,
   D2Gdi, D2Launch, D2Multi, D2DDraw, D2Direct3D, Fog drop their private copies in the files main has freed (about 400 lines);
