@@ -1577,10 +1577,7 @@ typedef int (__stdcall* D2LaunchCallback)(int nArg);
 
 typedef void (__cdecl* D2LaunchDoneFn)();
 
-struct D2LaunchThreadRecordStrc
-{
-    int nData[0x52];
-};
+#include "D2LaunchThreadRecord.h"
 
 struct D2LightOffsetStrc
 {
@@ -1642,23 +1639,7 @@ struct D2MonModeTxt
 
 struct D2MonStats2SelectStrc { char pad0[4]; unsigned char nFlags[4]; char pad8[0xE4]; unsigned char nComponents; char padED[0x21]; short nTop,nLeft,nWidth,nHeight; };
 
-struct D2MonStatsInitStrc
-{
-    int nMinHP;
-    int nMaxHP;
-    int nAC;
-    int nTH;
-    int nExp;
-    int nA1MinD;
-    int nA1MaxD;
-    int nA2MinD;
-    int nA2MaxD;
-    int nS1MinD;
-    int nS1MaxD;
-    int nElMinD;
-    int nElMaxD;
-    int nElDur;
-};
+#include "D2MonStatsInit.h"
 
 struct D2NpcQuestHandlerStrc
 {
@@ -1915,8 +1896,6 @@ struct D2WeatherParticleStrc
     short pad0x26;
 };
 
-typedef char pointer_width[sizeof(void*)==4?1:-1];
-
 typedef unsigned int size_t;
 
 typedef unsigned short u16;
@@ -1925,4 +1904,3 @@ typedef unsigned int u32;
 
 typedef unsigned char u8;
 
-typedef char word_width[sizeof(unsigned int)==4?1:-1];
