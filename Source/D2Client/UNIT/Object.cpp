@@ -128,8 +128,6 @@ extern "C" char* __cdecl _strrev(char* szString); // 0x00687860
 
 
 
-D2BitBufferStrc* __cdecl MONSTER_GetQuestFlags(); // 0x004B32D0
-
 
 
 

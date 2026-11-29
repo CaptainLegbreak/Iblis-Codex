@@ -112,8 +112,6 @@ extern const int gaEffectRingOffsetY[16]; // 0x006DAF08
 extern const int gaEffectRingOffsetX[16]; // 0x006DAF48
 
 
-extern D2DrlgActStrc* gpAct; // 0x007A0634
-
 
 
 
@@ -206,9 +204,6 @@ extern D2CltMissileModeStrc gaCltMissileModes[]; // 0x0072A350
 
 void __stdcall D2Common_10226(D2UnitStrc* pUnit, int nValue); // 0x00650840
 
-unsigned short __stdcall PATH_GetCollidedWithMask(D2DynamicPathStrc* pDynamicPath); // 0x00648EB0
-
-
 D2UnitStrc* __stdcall DRLG_FindUnitAtPoint(D2ActiveRoomStrc* pRoom, int nX, int nY, D2UnitFindCallback pCallback, void* pArg, int nSize); // 0x00641CB0
 
 
@@ -224,12 +219,6 @@ extern const D2CltRateStrc gaCltRateJitter[4]; // 0x006DB890
 
 
 D2GfxLightStrc* __fastcall DLIGHTMAP_MakeLightEntry(D2UnitStrc* pUnit, int nArg1, int nArg2, int nArg3, int nArg4, int nArg5, int nArg6); // 0x00474160
-
-int __stdcall MISSILE_GetLevel(D2UnitStrc* pMissile); // 0x0064A210
-
-int __stdcall MISSILE_GetSkill(D2UnitStrc* pMissile); // 0x0064A280
-
-
 
 struct D2ScatterRateStrc
 {
@@ -268,8 +257,6 @@ typedef char cc_M439_D2MissilesTxt_size[sizeof(D2MissilesTxt) == 0x1A4 ? 1 : -1]
 typedef char cc_M338_D2MissilesTxt_size[sizeof(D2MissilesTxt) == 0x1A4 ? 1 : -1];
 
 void __fastcall MISSILE_SpawnFollowUp(D2UnitStrc* pUnit, int nArg1, int nArg2, int nArg3);             // 0x004CE050
-
-extern "C" void __stdcall PATH_SetPathTarget(D2DynamicPathStrc* pDynamicPath, D2UnitStrc* pUnit); // 0x00648B90
 
 int __fastcall SKILLS_ScanFindUnit(D2UnitStrc* pUnit, int nX, int nY, int nRange, int nFlags, int nArg, int* pOut); // 0x004C5EB0
 
@@ -531,8 +518,6 @@ int __fastcall CUNITEVENT_RunCltUnitEvents(int nType, D2UnitStrc* pUnit, D2UnitS
 
 void __stdcall STATLIST_SetStatRemoveCallback(D2StatListStrc* pStatList, StatListRemoveCallback pfStatRemove); // 0x00625CE0
 
-void __stdcall D2COMMON_10475_PostStatToStatList(D2UnitStrc* pUnit, D2StatListStrc* pStatList, int bResetFlag); // 0x00626E10
-
 static inline int UNITS_TestFlagBit(D2UnitStrc* pUnit, int nBit)
 {
     if (pUnit)
@@ -553,8 +538,6 @@ static int MISSILE_UseCharge(D2UnitStrc* pUnit); // 0x004CD310
 
 void __fastcall SOUNDINST_StopSound(void* pUnitSfx);                                                                 // 0x004BA840
 
-
-D2ActiveRoomStrc* __stdcall DUNGEON_FindRoomBySubtileCoordinates(void* pAct, int nX, int nY);                             // 0x00619DA0
 
 static void __stdcall MISSILE_RollPierce(D2UnitStrc* pOwner, D2UnitStrc* pMissile); // 0x004CD420
 
@@ -594,10 +577,6 @@ struct D2CltSpreadStrc
 };
 
 extern const D2CltSpreadStrc gaCltSpread[7];                                                       // 0x006DB7F0
-
-int __stdcall MISSILE_GetLevel(D2UnitStrc* pMissile); // 0x0064A210
-
-int __stdcall MISSILE_GetSkill(D2UnitStrc* pMissile); // 0x0064A280
 
 inline D2SkillsTxt* DATATBLS_GetSkillsTxtRecordLow(int nSkillId)
 {
@@ -1103,8 +1082,6 @@ void __fastcall MISSILE_StatRemoveToggleStateOff(D2UnitStrc* pUnit, int nState, 
 
 #define D2_MIN(a, b) (((a) < (b)) ? (a) : (b))
 
-
-int __stdcall MISSILE_GetTotalFrames(D2UnitStrc* pMissile); // 0x0064A300
 
 void __fastcall DLIGHTMAP_ResetLightSize(D2GfxLightStrc* pLight, int nSize); // 0x004742D0
 
