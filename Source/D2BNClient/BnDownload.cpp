@@ -160,9 +160,9 @@ int __fastcall BNSEND_SendPacket(unsigned char nId, const void* pData, unsigned 
 
 void __fastcall BNSEND_SendDisplayAd(const char* szText1, const char* szText2); // 0x0051B060
 
-void __fastcall sub_005202F0_PostText(int nType, const char* szText); // 0x005202F0
+int __fastcall BNMESSQUEUE_QueueText(int nId, const char* szText); // 0x005202F0
 
-void __fastcall sub_00520210_PostData(int nType, const void* pData, unsigned int nSize); // 0x00520210
+int __fastcall BNMESSQUEUE_QueueMessage(int nId, const void* pData, unsigned int nLength); // 0x00520210
 
 extern "C" const char gszBnDownloadFile[]; // 0x006DF338
 
@@ -309,7 +309,7 @@ struct D2BnPacket33HeaderStrc
 
 int __cdecl BNSEND_SendCrashDump(); // 0x0051BCF0
 
-int __fastcall sub_0051E370_SetText(const char* szText, int nLength); // 0x0051E370
+int __fastcall BNDOWNLOAD_SetDownloadText(const void* pSource, unsigned int nSize); // 0x0051E370
 
 int __fastcall BNMESSQUEUE_SetStateArg(void* pArg); // 0x00520550
 
@@ -931,12 +931,12 @@ void __fastcall BNDOWNLOAD_SetStatus(int nStatus)
     gtDownloadLock.Leave();
 }
 
-extern int gdwGlobal_00881C50; // 0x00881C50
+extern unsigned int gnPercent; // 0x00881C50
 
 // 0x0051EA70
 int __cdecl BNCLIENT_GetDownloadPercent()
 {
-    return gdwGlobal_00881C50;
+    return gnPercent;
 }
 
 // 0x0051EA80
@@ -1501,8 +1501,8 @@ void __fastcall BNDOWNLOAD_HandleDownloadEvent(int nType, int nSubType, unsigned
         BNSEND_SendDisplayAd(szText1, szText2);
         char szMessage[0x200];
         sprintf(szMessage, "<Received Ad: %s, %s>\n", info.szText1, info.szText2);
-        sub_005202F0_PostText(1, szMessage);
-        sub_00520210_PostData(3, &info, sizeof(info));
+        BNMESSQUEUE_QueueText(1, szMessage);
+        BNMESSQUEUE_QueueMessage(3, &info, sizeof(info));
         break;
     }
     case 0x80000002:
@@ -2009,7 +2009,7 @@ int __fastcall BNDOWNLOAD_HandleReportVersion(D2VersionReplyStrc* pReply, int nS
     {
         const char* szText = pReply->szText;
         const int nLength = nSize - 4;
-        sub_0051E370_SetText(szText, nLength);
+        BNDOWNLOAD_SetDownloadText(szText, nLength);
         SRegSaveData("Patch", "Patches", 0x82, szText, nLength);
         D2FileTimeStrc tFileTime = { 0 };
         BNDOWNLOAD_RequestDownload(0x80000002, 2, 0, 0, &tFileTime, szText, 0);
@@ -2270,7 +2270,7 @@ int __fastcall BNDOWNLOAD_HandleAuthCheck(const unsigned char* pData, unsigned i
         unsigned int nLength = SStrCopy(szPatches, szInfo, 0xFE) + 1;
         szPatches[nLength] = 0;
         ++nLength;
-        sub_0051E370_SetText(szPatches, nLength);
+        BNDOWNLOAD_SetDownloadText(szPatches, nLength);
         SRegSaveData("Patch", "Patches", 0x82, szPatches, nLength);
         D2FileTimeStrc tFileTime;
         tFileTime.dwLowDateTime = 0;
