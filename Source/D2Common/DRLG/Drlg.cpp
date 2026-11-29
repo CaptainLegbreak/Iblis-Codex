@@ -219,7 +219,7 @@ void __fastcall PLAYER_SetPlayerMode(int nMode, D2UnitStrc* pUnit, int nArg1, in
 
 static int DRLG_IsUnitAlive(D2UnitStrc* pUnit);
 
-D2UnitStrc* __stdcall D2Common_10406(D2UnitStrc* pSource,D2UnitFindCallback pCallback,void* pArg);
+D2UnitStrc* __stdcall DRLG_FindAdjacentUnit(D2UnitStrc* pSource,D2UnitFindCallback pCallback,void* pArg); // 0x006419F0
 
 void __fastcall UNITS_SetInteractData(D2UnitStrc* pUnit, int nMode, int nArg1, int nArg2);
 
@@ -532,7 +532,7 @@ static int DRLG_IsUnitAlive(D2UnitStrc* pUnit) {
 }
 
 // 0x006419F0
-D2UnitStrc* __stdcall D2Common_10406(D2UnitStrc* pSource,D2UnitFindCallback pCallback,void* pArg) {
+D2UnitStrc* __stdcall DRLG_FindAdjacentUnit(D2UnitStrc* pSource,D2UnitFindCallback pCallback,void* pArg) {
  int nSize=UNITS_GetUnitSizeX(pSource);
  if(nSize<1 || nSize>3) return 0;
  int nSizeIndex=3*(nSize-1);

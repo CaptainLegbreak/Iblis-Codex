@@ -767,7 +767,7 @@ static inline void DRLGOUTPLACE_PlaceLinkedCoordFar(D2DrlgCoordStrc* pDrlgCoord1
 }
 
 // 0x006769A0
-int __fastcall sub_006769A0_RollLinkDirection(D2DrlgLevelLinkDataStrc* pLevelLinkData)
+int __fastcall DRLGOUTPLACE_RollLinkDirection(D2DrlgLevelLinkDataStrc* pLevelLinkData)
 {
     int nRand = 0;
 
