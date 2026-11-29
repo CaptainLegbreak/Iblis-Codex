@@ -69131,7 +69131,7 @@
     {
      "va": "0x00650350",
      "length": 152,
-     "name": "D2Common_10236"
+     "name": "PATH_RestartPathToTarget"
     },
     {
      "va": "0x006503F0",
@@ -69144,7 +69144,7 @@
     {
      "va": "0x00650540",
      "length": 76,
-     "name": "D2Common_10227"
+     "name": "PATH_IsAtTarget"
     },
     {
      "va": "0x00650590",
@@ -69193,7 +69193,7 @@
     {
      "va": "0x00650BE0",
      "length": 64,
-     "name": "?D2Common_10229@@YGHPAUD2DynamicPathStrc@@PAUD2UnitStrc@@PAUD2ActiveRoomStrc@@II@Z"
+     "name": "?PATH_PlaceUnitAtDestination@@YGHPAUD2DynamicPathStrc@@PAUD2UnitStrc@@PAUD2ActiveRoomStrc@@II@Z"
     },
     {
      "va": "0x00650C20",
@@ -69208,7 +69208,7 @@
     {
      "va": "0x00650CA0",
      "length": 195,
-     "name": "?D2Common_10232@@YGHPAUD2DynamicPathStrc@@PAUD2UnitStrc@@PAUD2ActiveRoomStrc@@HH@Z"
+     "name": "?PATH_TeleportUnit@@YGHPAUD2DynamicPathStrc@@PAUD2UnitStrc@@PAUD2ActiveRoomStrc@@HH@Z"
     }
    ]
   },
