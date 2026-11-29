@@ -1127,8 +1127,6 @@ int __stdcall MAINMENUS_JoinTcpIp(int nUnused); // 0x00434790
 
 int __stdcall MAINMENUS_OnCharCreateOk(int nUnused); // 0x004369F0
 
-class BNGatewayAccess;
-
 
 void __cdecl MAINMENUS_PlayIntroVideo(); // 0x00433640
 
@@ -1136,16 +1134,7 @@ int __stdcall MAINMENUS_LoopCallback(int nArg); // 0x00431950
 
 void __fastcall MAINMENUS_CreateExpansionDiscPopup(int bFlag); // 0x00431570
 
-class BNGatewayAccess
-{
-public:
-    const char* __stdcall Name(int nGateway);
-
-    char m_szEmpty[4];
-    int m_bModified;
-    int m_nNumGateways;
-    int m_nCurGateway;
-};
+#include "BNGatewayAccess.h"
 
 int __fastcall D2Win_10055(D2WinControlStrc* pTextBox); // 0x004FBAB0
 
@@ -4613,68 +4602,7 @@ int __stdcall MAINMENUS_JoinTcpIp(int nUnused)
     return 1;
 }
 
-struct D2LaunchCharEntryStrc
-{
-    char szName[0x100];                                     // 0x000
-    Unicode wszName[0x100];                                 // 0x100
-    unsigned char aFlags[16];                               // 0x300
-    unsigned char aColors[16];                              // 0x310
-    unsigned char nType;                                    // 0x320
-    unsigned char unk0x321;                                 // 0x321
-    union
-    {
-        unsigned short nLevel;                              // 0x322
-        short nWord322;
-        char cLevel;
-    };
-    union
-    {
-        struct
-        {
-            union
-            {
-                unsigned short wFlags;                      // 0x324
-                short nWord324;
-            };
-            short nWord326;                                 // 0x326
-        };
-        int nFlags;                                         // 0x324
-    };
-    short nWord328;                                         // 0x328
-    char szCode32A[4];                                      // 0x32A
-    union
-    {
-        unsigned char nByte32E;                             // 0x32E
-        char cByte32E;
-    };
-    union
-    {
-        unsigned char nByte32F;                             // 0x32F
-        char cByte32F;
-    };
-    union
-    {
-        unsigned char nByte330;                             // 0x330
-        char cByte330;
-    };
-    char unk0x331[3];                                       // 0x331
-    int nState;                                             // 0x334
-    union
-    {
-        D2CompositeUnitStrc* pCompositeUnit;                // 0x338
-        D2CelFileStrc* pCellFile;
-        void* pAnim;
-    };
-    int unk0x33C;                                           // 0x33C
-    unsigned int nKeyLow;                                   // 0x340
-    unsigned int nKeyHigh;                                  // 0x344
-    union
-    {
-        unsigned int nExpireTime;                           // 0x348
-        int nFlag348;
-    };
-    D2LaunchCharEntryStrc* pNext;                           // 0x34C
-};
+#include "D2LaunchCharEntry.h"
 
 int __fastcall MAINMENUS_DeleteCharacter(D2LaunchCharEntryStrc* pEntry, const char* szName); // 0x00434960
 

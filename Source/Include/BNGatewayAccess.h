@@ -13,6 +13,8 @@ public:
     const char* __stdcall DNS(int nGateway);                                                                // 0x00518040
     void __stdcall SetCurGateway(int nGateway);
     void __stdcall Load();                                                                                  // 0x005186D0
+    int __stdcall NumGateways();                                                                           // 0x0042E680
+    int __stdcall CurGateway();                                                                            // 0x0042E690
     void __stdcall UpdateGatewaysFromIni(char* szText);                                                     // 0x00518850
 
 private:

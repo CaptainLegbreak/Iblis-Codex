@@ -5,8 +5,6 @@ struct D2CelFileStrc;
 
 struct Value;
 
-class BNGatewayAccess;
-
 struct Value { unsigned short value; };
 
 struct Unicode
@@ -20,18 +18,7 @@ struct Unicode
     int isAlpha() const;
 };
 
-class BNGatewayAccess
-{
-public:
-    int __stdcall NumGateways();
-    int __stdcall CurGateway();
-
-private:
-    int unk0x00;
-    int unk0x04;
-    int m_nNumGateways;
-    int m_nCurGateway;
-};
+#include "BNGatewayAccess.h"
 
 extern int gpfnGatewayDone; // 0x007795BC
 

@@ -87,16 +87,7 @@ static int gnTopRow; // 0x00779DC8
 void __fastcall MAINMENUS_ShowText(const Unicode* pText, D2LaunchDoneFn pfnDone); // 0x00433450
 extern int gnBusy; // 0x00779DAC
 extern "C" unsigned int __cdecl strlen(const char* sz);
-struct D2LaunchCharEntryStrc
-{
-    char szName[0x324];
-    int nFlags;
-    char unk0x328[0x0C];
-    int bShared;
-    D2CelFileStrc* pCellFile;
-    char unk0x33C[0x10];
-    D2LaunchCharEntryStrc* pNext;
-};
+#include "D2LaunchCharEntry.h"
 int __stdcall sub_005041B0_Destroy(D2CelFileStrc* pCellFile, int nFlag); // 0x005041B0
 extern D2LaunchCharEntryStrc* gpCharEntry_00779DC0; // 0x00779DC0
 struct D2WinTextBoxStrc;
