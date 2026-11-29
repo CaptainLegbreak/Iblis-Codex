@@ -1391,9 +1391,7 @@ struct D2TileLibraryHeaderStrc;
 struct D2QuestScreenStrc;
 struct D2LoadingTimerStrc;
 struct D2MsgHandlerEntryStrc;
-struct D2MessageStrc;
 struct D2CriticalSectionStrc;
-struct D2VersionInfoStrc;
 D2CelFileStrc* __fastcall ARCHIVE_LoadClientCellFile(const char* szFile, int nType); // 0x004788B0
 struct D2ComInterfaceStrc;
 struct D2QuestScreenStrc
@@ -1452,16 +1450,16 @@ extern int gbLoadingScreenActive; // 0x007A2868
 
 extern int gbLoadingAfterUnload; // 0x007A27B8
 
-struct D2MessageStrc { void* hWnd; unsigned int uMessage,wParam,lParam,time; int x,y; };
-struct D2VersionInfoStrc { unsigned long dwSize; char unknown04[144]; };
+#include "D2Win32Types.h"
+#include "D2Win32OsVersion.h"
 typedef unsigned long (__stdcall* D2ThreadProc)(void*);
-extern "C" __declspec(dllimport) int __stdcall GetVersionExA(D2VersionInfoStrc*); // 0x006CC1F8
+extern "C" __declspec(dllimport) int __stdcall GetVersionExA(D2OsVersionInfoStrc*); // 0x006CC1F8
 
 extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(D2CriticalSectionStrc*); // 0x006CC210
 
 extern "C" __declspec(dllimport) void* __stdcall CreateThread(void*,unsigned long,D2ThreadProc,void*,unsigned long,unsigned long*); // 0x006CC250
 
-extern "C" __declspec(dllimport) int __stdcall PeekMessageA(D2MessageStrc*,void*,unsigned int,unsigned int,unsigned int); // 0x006CC480
+extern "C" __declspec(dllimport) int __stdcall PeekMessageA(tagMSG*,void*,unsigned int,unsigned int,unsigned int); // 0x006CC480
 
 extern D2MsgHandlerEntryStrc gaGameWheelHandlers[1]; // 0x0070F2C4
 
@@ -1477,7 +1475,7 @@ extern D2MsgHandlerEntryStrc gaEndScreenHandlers[9]; // 0x0070F418
 
 unsigned short gwJoinId; // 0x007A0520
 
-extern D2VersionInfoStrc gtVersionInfo; // 0x007A0528
+extern D2OsVersionInfoStrc gtVersionInfo; // 0x007A0528
 
 void* ghQServerThread; // 0x007A05BC
 
@@ -5037,7 +5035,7 @@ int __cdecl GAME_RunGameSession()
 {
     if(TimerExpired(&gtLoadingTimer))WINMAIN_SetExitApplication(1);
     GetTickCount();
-    gtVersionInfo.dwSize=sizeof(gtVersionInfo);
+    gtVersionInfo.dwOSVersionInfoSize=sizeof(gtVersionInfo);
     if(GetVersionExA(&gtVersionInfo))gnVersionValid=1;
     DLIGHTMAP_BuildLerpTables();
     INV_ResetCinematicFlags();
@@ -5067,7 +5065,7 @@ int __cdecl GAME_RunGameSession()
     GAME_InitGameState();
     if(RECORD_IsRecordingEnabled() || RECORD_IsPlaybackEnabled())
     {
-        D2MessageStrc tMessage;
+        tagMSG tMessage;
         while(PeekMessageA(&tMessage,0,0,0,1)){}
         if(RECORD_IsPlaybackEnabled())RECORD_SetRecordPlaying();
         else if(RECORD_IsRecordingEnabled())RECORD_InstallRecordHandler();
