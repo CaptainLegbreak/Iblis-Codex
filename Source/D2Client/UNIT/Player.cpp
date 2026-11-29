@@ -1137,15 +1137,6 @@ static inline int __fastcall UNITS_GetYPosition(D2UnitStrc* pUnit)
     }
 }
 
-void __fastcall sub_00461A70_InteractWithUnit(D2UnitStrc* pUnit)
-{
-    D2PlayerCmdStrc tCmd;
-    tCmd.pTarget = pUnit;
-    tCmd.pPlayer = CUNIT_GetPlayerUnit();
-    tCmd.nMode = 2;
-    PLAYER_InteractWithTarget(&tCmd, !pUnit ? -1 : pUnit->dwUnitId);
-}
-
 // 0x00461840
 static int __stdcall PLAYER_WalkTo(int nMode, D2UnitStrc* pUnit, int nX, int nY)
 {
