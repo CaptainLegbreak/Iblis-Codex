@@ -249,7 +249,7 @@ int __fastcall WAYPOINTS_ValidateWaypointHeader(D2WaypointDataStrc* pData)
 }
 
 // 0x00660FD0
-void __stdcall WAYPOINTS_FreeWaypointData(void* pMemPool, D2WaypointDataStrc* pData)
+void __stdcall WAYPOINTS_FreeWaypointData(D2PoolSystemStrc* pMemPool, D2WaypointDataStrc* pData)
 {
     WAYPOINTS_ValidateWaypointData(pData);
     sub_0040B480(pMemPool, pData, ".\\WayPoint\\Waypoint.cpp", 289, 0);
