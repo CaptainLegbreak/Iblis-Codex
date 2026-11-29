@@ -26491,7 +26491,7 @@
     {
      "va": "0x004C2020",
      "length": 36,
-     "name": "?ITEM_SetItemFlagFromPacket@@YIXPAUD2PacketRecord13Strc@@@Z"
+     "name": "?ITEM_SetItemFlagFromPacket@@YIXPAUD2GSPacketSrv40@@@Z"
     },
     {
      "va": "0x004C2050",
