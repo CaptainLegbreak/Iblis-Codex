@@ -243,7 +243,7 @@ extern "C" void* __stdcall SMemAlloc(unsigned int nSize, const char* szFile, int
 #define COMPOSIT_LEFTHAND 6
 #define D2UnitInvalidGUID -1
 // build: symbol ?FOG_DisplayHalt@* 0x00408A60
-#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt(&gszEmptyAssertText, sub_00408090(), line); exit(-1); }
+#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
 #define ENVCYCLE_NOON 2
 #define ENVCYCLE_SUNRISE 0
 #define ENVPERIOD_NIGHT 2
@@ -319,7 +319,7 @@ extern "C" void* __stdcall SMemAlloc(unsigned int nSize, const char* szFile, int
             nValue = nMin + ITEMS_RollLimitedRandomNumber(ITEMS_GetItemSeed(pItem), nPossibleRolls); \
         }
 #define ITEMSTATCOST_HASFLAG(pRecord, nFlag) ((pRecord)->nItemStatFlags[(nFlag) >> 3] & gdwBitMasks[(nFlag) & 7])
-#define ITEM_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt(&gszEmptyAssertText, sub_00408090(), line); exit(-1); }
+#define ITEM_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
 #define LINE_DOOR 0x215
 #define LINE_GETDIMENSIONS 2855
 #define LINE_GRID_ALLOC1 721
@@ -374,7 +374,7 @@ extern "C" void* __stdcall SMemAlloc(unsigned int nSize, const char* szFile, int
 #define PCLASS_PALADIN 3
 #define PCLASS_SORCERESS 1
 #define SIZE_LINE 0x199
-#define SKILLS_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt(&gszEmptyAssertText, sub_00408090(), line); exit(-1); }
+#define SKILLS_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
 #define SKILLS_HasFlag(pSkillsTxt, nFlag) ((pSkillsTxt)->nFlags[(nFlag) >> 3] & gdwBitMasks[(nFlag) & 7])
 #define STATEMASK_AURA 1
 #define STATEMASK_DISGUISE 16
@@ -399,7 +399,7 @@ extern "C" void* __stdcall SMemAlloc(unsigned int nSize, const char* szFile, int
 #define STAT_NONE 0xFFFF
 #define STAT_QUESTITEMDIFFICULTY 356
 #define STAT_STRENGTH 0
-#define TBL_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt(&gszEmptyAssertText, sub_00408090(), line); exit(-1); }
+#define TBL_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
 #define TRUE 1
 #define UNITFLAGEX_ISSHAPESHIFTED 8
 #define UNITFLAGEX_SERVERUNIT 0x4000000
