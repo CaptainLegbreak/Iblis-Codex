@@ -12133,7 +12133,7 @@ address,name,source,alias
 0x0061AFA0,DUNGEON_SaveKilledUnitGUID,d2moo,
 0x0061AFD0,DUNGEON_FreeAct,d2moo,
 0x0061B060,DUNGEON_FindActSpawnLocationEx,d2moo,
-0x0061B130,D2Common_10095,placeholder,
+0x0061B130,DUNGEON_GetCoordListIndex,inferred,
 0x0061B170,DRLGACTIVATE_InitRoomsInitTimeout,d2moo,
 0x0061B190,DRLGACTIVATE_RoomEx_EnsureHasRoom,d2moo,
 0x0061B1D0,DRLGACTIVATE_RoomExStatusUnlink,d2moo,

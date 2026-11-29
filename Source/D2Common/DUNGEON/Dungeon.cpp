@@ -657,7 +657,7 @@ D2ActiveRoomStrc* __stdcall DUNGEON_FindActSpawnLocationEx(D2DrlgActStrc* ptAct,
 }
 
 // 0x0061B130
-int __stdcall D2Common_10095(D2ActiveRoomStrc* pRoom, int nX, int nY)
+int __stdcall DUNGEON_GetCoordListIndex(D2ActiveRoomStrc* pRoom, int nX, int nY)
 {
     D2ActiveRoomStrc* pFoundRoom = COLLISION_GetRoomBySubTileCoordinates(pRoom, nX, nY);
     if (!pFoundRoom)

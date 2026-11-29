@@ -754,7 +754,7 @@ D2UnitStrc* __fastcall AIUTIL_TargetCallback_SelectHostileTarget(D2GameStrc* pGa
         if (pTarget->dwUnitType == UNIT_MONSTER && (!pUnit || pUnit->dwUnitType != UNIT_PLAYER) && !STATLIST_GetUnitAlignment(pUnit) && pArg->bCheckTargetCollision && !MONSTERS_IsDead(pTarget))
         {
             D2AiControlStrc* pAiControl = (D2AiControlStrc*)AIGENERAL_GetAiControlFromUnit(pTarget);
-            if ((pAiControl->nAiFlags & 8) && pArg->nAreaTile == D2Common_10095(UNITS_GetRoom(pTarget), CLIENTS_GetUnitX(pTarget), CLIENTS_GetUnitY(pTarget)))
+            if ((pAiControl->nAiFlags & 8) && pArg->nAreaTile == DUNGEON_GetCoordListIndex(UNITS_GetRoom(pTarget), CLIENTS_GetUnitX(pTarget), CLIENTS_GetUnitY(pTarget)))
             {
                 pAiControl->nAiFlags |= 8;
                 pArg->bCheckTargetCollision = 0;
@@ -1685,7 +1685,7 @@ static int __stdcall AIUTIL_ResolveTargetOverride(int bCheckCollision, int bUseE
         {
             arg.pTarget = 0;
             arg.nDistance = 0x7FFFFFFF;
-            const int nAreaTile = D2Common_10095(UNITS_GetRoom(pUnit), CLIENTS_GetUnitX(pUnit), CLIENTS_GetUnitY(pUnit));
+            const int nAreaTile = DUNGEON_GetCoordListIndex(UNITS_GetRoom(pUnit), CLIENTS_GetUnitX(pUnit), CLIENTS_GetUnitY(pUnit));
             arg.tSearch.bCheckTargetCollision = bCheckCollision;
             arg.tSearch.nMaxDistance = 35;
             arg.tSearch.nAreaTile = nAreaTile;
@@ -1865,7 +1865,7 @@ D2UnitStrc* __fastcall AIUTIL_FindAiTarget(D2GameStrc* pGame, D2UnitStrc* pUnit,
         }
         else
         {
-            const int nCollision = D2Common_10095(pRoom, CLIENTS_GetUnitX(pUnit), CLIENTS_GetUnitY(pUnit));
+            const int nCollision = DUNGEON_GetCoordListIndex(pRoom, CLIENTS_GetUnitX(pUnit), CLIENTS_GetUnitY(pUnit));
             D2AiTargetArgsStrc arg;
             arg.pTarget = 0;
             arg.nDistance = 0x7FFFFFFF;

@@ -12433,7 +12433,7 @@
   ["0x0061AFA0", 37, "verified", "_DUNGEON_SaveKilledUnitGUID@8"],
   ["0x0061AFD0", 130, "verified", "DUNGEON_FreeAct"],
   ["0x0061B060", 196, "verified", "DUNGEON_FindActSpawnLocationEx"],
-  ["0x0061B130", 49, "verified", "D2Common_10095"],
+  ["0x0061B130", 49, "verified", "DUNGEON_GetCoordListIndex"],
   ["0x0061B170", 23, "verified", "?DRLGACTIVATE_InitRoomsInitTimeout@@YAXPAUD2DrlgStrc@@@Z"],
   ["0x0061B190", 62, "verified", "?DRLGACTIVATE_RoomEx_EnsureHasRoom@@YAHPAXPAUD2DrlgRoomStrc@@@Z"],
   ["0x0061B1D0", 53, "verified", "?DRLGACTIVATE_RoomExStatusUnlink@@YAXPAUD2DrlgRoomStrc@@@Z"],

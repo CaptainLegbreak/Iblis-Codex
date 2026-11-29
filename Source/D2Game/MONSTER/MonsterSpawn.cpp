@@ -966,7 +966,7 @@ D2UnitStrc* __fastcall D2GAME_SpawnNormalMonster(D2UnkMonCreateStrc* pCreate)
                 }
                 nX+=nStepX;nY+=nStepY;
                 tagPOINT point;point.x=nX;point.y=nY;
-                if(PtInRect(&area,point) && (!bCheckTile || D2Common_10095(pRoom,nX,nY)==nAreaTile)
+                if(PtInRect(&area,point) && (!bCheckTile || DUNGEON_GetCoordListIndex(pRoom,nX,nY)==nAreaTile)
                     && MONSTERSPAWN_CanSpawnAtSpawnerExit(pCreate->nMonsterId,pRoom,nX,nY,1)
                     && (!COLLISION_CheckMaskWithSize(pRoom,nX,nY,pRecord2->nSizeX,nCollisionMask) || (pCreate->nFlags&0x80)))
                 {
