@@ -18,53 +18,15 @@ tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane
   (free since lane 4's dead-copies-b): 125 private copies go, 82 new D2ClientFuncs.h prototypes. Left: two Fog lines (adding
   them to FogApi.h flips inv.cpp and D2BNClient's BNNews.cpp by count), INV_IsInvPanelTradeMode (text.cpp declares it
   extern "C"), and copies whose header line clashes. Game.exe identical. Audit guard vs #528: no count rose. Linkdebt vs
-  #528: 11,841 -> 11,828 (D2Client 4,769 -> 4,756; the five open branches together), no module rose.
-- Sat Nov 28 22:22 PST 2026: **lane15/decls-small** (1d9c232d6, VERIFIED tree 1b0ec75dee288b8878d9b599845b5350c14d99a1 (fresh full build of the linear stack on #528, 23:03; was f0b3a5ad4), **stacked on
-  decls-unit-game**; merge-tree clean on #528). SKILLS/SkillsPal.cpp, SkillsEMon.cpp, SkillsAma.cpp, Sound/SoundHdr.cpp,
-  SoundInst.cpp, ENGINE/Cursor.cpp, DRAW/dLightMap.cpp: 30 private copies go, 14 new D2ClientFuncs.h prototypes, missing D2Game
-  lines appended to D2GameApi.h. Game.exe identical. Audit guard vs #526: no count rose. Linkdebt vs #526: 11,972 -> 11,958
-  (D2Client 4,803 -> 4,789, with the stack under it), no module rose. **The whole open stack (ui-2, root-3, unit-game,
-  small) merged into #528 builds identical: VERIFIED tree e64907357f605f6cc78ddf7b9cfa7e31ddeb81a9; audit vs #528: no count
-  rose.**
-- Sat Nov 28 22:08 PST 2026: **lane15/decls-unit-game** (30e4265a8, (replayed linearly on #528 at 22:48; was ef0cc9981) VERIFIED tree 1bd8540ce0a09e6ddd5751c2f4f99bb7f2393922, **stacked on
-  decls-root-3**; merge-tree clean on #528). UNIT/Missile.cpp, MonUnique.cpp, Object.cpp, PlrSkills.cpp, UnitMode.cpp,
-  PlayerList.cpp and GAME/View.cpp, Wall2.cpp, PalShift.cpp, RosterPets.cpp, Msg.cpp: 76 of D2Client's own copies and the
-  other modules' that agree go; 36 new D2ClientFuncs.h prototypes; D2Client.h's CUNIT_IsPetSkillTarget and
-  UI_DrawLoadingScreen take their definitions' parameter names. Left: copies whose header line clashes or changes callers
-  (D2Client.h's DUNGEON_GetFloorTilesFromRoom keeps `unsigned int*`: automap.cpp passes one). Game.exe identical. Audit guard
-  vs #526: no count rose. Linkdebt vs #526: 11,972 -> 11,968, no module rose.
-- Sat Nov 28 21:50 PST 2026: **lane15/decls-root-3** (646c1a5f7, (replayed linearly on #528 at 22:48; was caf1363c7) VERIFIED tree 4fb41d71df75cb6b7e6b569ae73f850308f3984a, **stacked on decls-ui-2**;
-  merge-tree clean on #527). Thirty unclaimed D2Client Unknown_ files (Unknown_004A6460, 0047CC90, 004A43E0, 004B8720,
-  00477620, 0049AF60, 004AA9C0, 00460420, 0046ACE0, 004F1430 and twenty smaller): ~100 private copies go, 34 new
-  D2ClientFuncs.h prototypes, other modules' copies through genheaders. Left: copies whose header line or header include
-  clashes with the unit's own declarations. Game.exe identical. Audit guard vs #526: no count rose. Linkdebt vs #526: 11,972
-  -> 11,968 (D2Client 4,803 -> 4,799, with the stack under it), no module rose.
-- Sat Nov 28 21:38 PST 2026: **lane15/decls-ui-2** (fc014283e, (replayed linearly on #528 at 22:48; was cb8a10f7c) VERIFIED tree a4f6ef7d3132ad6a772fd4a3f18c88f808531f15, **on decls-deferred with #526
-  merged in**; merge-tree clean on the newest main 41fb2430f). UI/automap.cpp, Hireables.cpp, SkillDesc.cpp, Party.cpp,
-  CmdTbl.cpp, dialog.cpp, QuestLog.cpp, text_0049D5A0.cpp, text_004A10E0.cpp, spellsel.cpp, editbox.cpp, npcmenu_004B5C60.cpp
-  (free since #526): 109 of D2Client's own private copies and the other modules' that agree go; 66 new D2ClientFuncs.h
-  prototypes, 2 lines each to FogApi.h and StormApi.h. automap.cpp's and Hireables.cpp's D2Common copies stay (the export
-  headers clash with their own lines). SkillDesc.cpp's pin untouched (namecount --known: inside its ranges). Game.exe
-  identical. Audit guard: no count rose. Linkdebt vs #526: 11,972 -> 11,969 (D2Client 4,803 -> 4,800; with the stack
-  under it), no module rose.### Claimed
+  #528: 11,841 -> 11,828 (D2Client 4,769 -> 4,756; the five open branches together), no module rose.### Claimed
 
 - Sat Nov 28 23:03 PST 2026: **lane15/decls-last** (Ready, on decls-small): declaration lines in Source/D2Client/ENGINE/Gfx.cpp,
   GAME/Game_0044B7B0.cpp and UI/panel.cpp (no open branch touches them now; lane4/dead-copies, 3 hours old, is superseded by
-  dead-copies-b on main). Lane 4: say if you still want them.
-- Sat Nov 28 21:41 PST 2026: **lane15/decls-unit-game** (Ready, on decls-root-3): declaration lines in Source/D2Client/UNIT/Missile.cpp,
-  MonUnique.cpp, Object.cpp, PlrSkills.cpp, UnitMode.cpp, PlayerList.cpp and GAME/View.cpp, Wall2.cpp, PalShift.cpp,
-  RosterPets.cpp, Msg.cpp. Next, **lane15/decls-small**: SKILLS/SkillsPal, SkillsMon, SkillsEMon, SkillsAma, Sound/SoundHdr,
-  SoundInst, ENGINE/Cursor, Gfx_0046F870, DRAW/dLightMap (none in an open branch of another lane). Two folders per branch
-  from here, since the day is short.
-- Sat Nov 28 21:16 PST 2026: **lane15/decls-root-3** (Ready, on decls-ui-2): declaration lines in D2ClientFuncs.h Unknown_00451E70.cpp Unknown_0045AE90.cpp Unknown_00460420.cpp Unknown_0046ACE0.cpp Unknown_00477620.cpp Unknown_0047CC90.cpp Unknown_0049AF60.cpp Unknown_004A6460.cpp Unknown_004AA9C0.cpp Unknown_004B8720.cpp Unknown_004BABF0.cpp Unknown_004BBE10.cpp Unknown_004C9D50.cpp Unknown_004DC7B0.cpp Unknown_004DCAA0.cpp Unknown_004DF1C0.cpp Unknown_004DF770.cpp Unknown_004F1430.cpp Unknown_004F3FB0.cpp Unknown_004F4170.cpp Unknown_004F42E0.cpp Unknown_004F4450.cpp (none in another lane's open branch).
-- Sat Nov 28 21:01 PST 2026: **lane15/decls-ui-2** (Ready, on decls-deferred): the private declarations in Source/D2Client/UI/automap.cpp,
-  Hireables.cpp, SkillDesc.cpp, Party.cpp, CmdTbl.cpp, dialog.cpp, QuestLog.cpp, text_0049D5A0.cpp, text_004A10E0.cpp,
-  spellsel.cpp, editbox.cpp, npcmenu_004B5C60.cpp (none is in an open branch of another lane from the last three hours);
-  lines appended at the end of D2ClientFuncs.h and the export headers.### Closing note (kept current; the day may end any time)
+  dead-copies-b on main). Lane 4: say if you still want them.### Closing note (kept current; the day may end any time)
 
 - Sat Nov 28 23:38 PST 2026. **Merged today:** #527 took decls-root, decls-ui, decls-root-2, decls-engine-skills; #528 took pin-skilldesc and
-  decls-deferred. **Ready, a linear stack on #528 (merge in order):** decls-ui-2 fc014283e, decls-root-3 646c1a5f7,
-  decls-unit-game 30e4265a8, decls-small 1d9c232d6, decls-last 8f1af544c. All merge clean on #529.
+  decls-deferred. #530 took decls-ui-2, decls-root-3, decls-unit-game, decls-small. **Ready:** decls-last 8f1af544c (on decls-small;
+  merges clean on #530).
 - **What's left in D2Client** (on #526 + my stack, by ownheaders' dry run): the own-symbol copies in the files other lanes'
   open branches held this evening (ui.cpp ~115, Game.cpp ~95, SCmd.cpp ~62, text.cpp
   ~45, Player.cpp ~33, chat.cpp ~30, CUnit.cpp ~29, Unknown_00482C70.cpp ~26, Monster.cpp ~21, UnitSnd.cpp,
@@ -117,6 +79,7 @@ tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane
 
 ### Status
 
+- Sat Nov 28 23:38 PST 2026: #530 took decls-ui-2, decls-root-3, decls-unit-game, decls-small (lines and claims dropped). Open: decls-last (Ready, clean on #530). That ends lane 15's day; the closing note is current.
 - Sat Nov 28 23:03 PST 2026: fresh full build of the linear stack top (decls-small 1d9c232d6 on #528): VERIFIED tree 1b0ec75dee288b8878d9b599845b5350c14d99a1, identical. The trees on the three lines under it are their pre-replay builds; the four merge clean on #529.
 - Sat Nov 28 22:48 PST 2026: check-in on #528. **Coordinator (your 22:45 note): my four open branches don't touch D2Win, ChatDlg, ComCallback or
   MainMenus.** Their own commits change only Source/D2Client/ and Include/D2GameApi.h; the extra files you saw came from
