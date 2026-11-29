@@ -23556,7 +23556,7 @@
     {
      "va": "0x004B1280",
      "length": 280,
-     "name": "?MONSTER_HandleSequenceStop@@YIHPAUD2UnitStrc@@PAUD2SeqModeStrc@@@Z"
+     "name": "?MONSTER_HandleSequenceStop@@YIHPAUD2UnitStrc@@PAUD2MonAnimRecStrc@@@Z"
     },
     {
      "va": "0x004B13A0",
