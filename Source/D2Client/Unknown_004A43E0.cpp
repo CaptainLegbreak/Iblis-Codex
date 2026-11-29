@@ -281,7 +281,6 @@ int __cdecl STRTABLE_GetLanguage();
 
 #define STAT_LEVEL 12
 
-struct D2SliderButtonStrc;
 
 
 
@@ -304,26 +303,11 @@ struct D2MonStatsTxt;
 
 
 
-#pragma pack(push, 2)
-
-struct D2SliderButtonStrc
-{
-    unsigned short nStringId;
-    void (__cdecl* pfnClick)();
-    int unk0x06;
-    int nLeft;
-    int nRight;
-    int nTop;
-    int nBottom;
-};
-
-
-#pragma pack(pop)
 
 
 
 
-extern D2SliderButtonStrc gaKeyConfigButtons[3]; // 0x007246D8
+extern D2KeyConfigButtonStrc gaKeyConfigButtons[3]; // 0x007246D8
 
 
 
@@ -585,7 +569,6 @@ inline void* operator new(unsigned int, void* pWhere) { return pWhere; }
 
 const Unicode* __fastcall CMDTBL_GetKeyText(int nKey, int nArg2); // 0x00469DE0
 
-extern D2KeyConfigButtonStrc gaButtons_007246D8[3]; // 0x007246D8
 
 extern unsigned long gdwMessageTick; // 0x007C02C8
 
@@ -1511,10 +1494,10 @@ void __cdecl TEXT_DrawKeyConfigPanel()
     {
         int nColor;
         if (m == gnKeyConfigPressedButton)
-            nColor = gaButtons_007246D8[m].nColor;
+            nColor = gaKeyConfigButtons[m].nColor;
         else
             nColor = 4;
-        D2Win_10117_DrawText(D2LANG_GetStringFromTblIndex(gaButtons_007246D8[m].nString), gaButtons_007246D8[m].nX + 10, KEYCFG_Y + ((KEYCFG_Y + 0x171) - KEYCFG_Y) - 0x12, nColor, 0);
+        D2Win_10117_DrawText(D2LANG_GetStringFromTblIndex(gaKeyConfigButtons[m].nStringId), gaKeyConfigButtons[m].nLeft + 10, KEYCFG_Y + ((KEYCFG_Y + 0x171) - KEYCFG_Y) - 0x12, nColor, 0);
     }
 
     if (GetTickCount() < gdwMessageTick + 2000)

@@ -12,7 +12,6 @@
 
 struct D2SaveFilePacketStrc;
 
-struct D2RosterPetNodeStrc;
 
 #pragma pack(push, 1)
 
@@ -57,7 +56,6 @@ extern int gnSentPackets; // 0x007A6B00
 
 int gnProgress; // 0x007BB3B4
 
-extern D2RosterPetNodeStrc* gpRosterPets; // 0x007BB5BC
 
 struct D2PacketDwords9Strc;
 
