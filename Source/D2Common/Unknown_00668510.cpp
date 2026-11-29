@@ -28,7 +28,7 @@ extern "C" int __cdecl strcmp(const char* sz1, const char* sz2);
 
 extern "C" unsigned int __cdecl strlen(const char* szString);
 
-int __stdcall FOG_GetLinkIndex(D2TxtLinkStrc* pLinker, unsigned int dwCode, int bLogError); // 0x006BD130
+int __stdcall FOG_GetLinkIndexByCode(D2TxtLinkStrc* pLinker, unsigned int dwCode, int bLogError); // 0x006BD130
 
 extern "C" const char gszComma[]; // 0x006EE82C
 
@@ -163,7 +163,7 @@ static inline int DATATBLS_StringToCode(const char* szText)
 static __forceinline int sub_00668A90_LookupItem(D2CubeOutputItem* pInput, char* szText)
 {
     int nLinkId;
-    if (strlen(szText) <= 4 && (nLinkId = FOG_GetLinkIndex(sgtDataTables.pItemTypesLinker, DATATBLS_StringToCode(szText), 0)) >= 0)
+    if (strlen(szText) <= 4 && (nLinkId = FOG_GetLinkIndexByCode(sgtDataTables.pItemTypesLinker, DATATBLS_StringToCode(szText), 0)) >= 0)
     {
         pInput->nType = 0xFD;
         pInput->wBaseItemId = nLinkId;
@@ -349,7 +349,7 @@ static int __stdcall sub_00668600_CubeMainInputParser(D2CubeInputItem* pCubeInpu
 
             if (strlen(szInput) <= 4)
             {
-                nLinkId = FOG_GetLinkIndex(sgtDataTables.pItemTypesLinker, DATATBLS_StringToCode(szInput), 0);
+                nLinkId = FOG_GetLinkIndexByCode(sgtDataTables.pItemTypesLinker, DATATBLS_StringToCode(szInput), 0);
             }
 
             if (nLinkId >= 0)

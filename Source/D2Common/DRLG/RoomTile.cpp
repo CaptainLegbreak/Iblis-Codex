@@ -1185,7 +1185,7 @@ void __fastcall DRLGROOMTILE_InitRoomGrids(D2DrlgRoomStrc* pDrlgRoom)
     switch (pDrlgRoom->nType)
     {
     case 1:
-        DRLGOUTPLACE_InitOutdoorRoomGrids(pDrlgRoom);
+        DRLGOUTROOM_InitOutdoorRoomGrids(pDrlgRoom);
         break;
 
     case 2:

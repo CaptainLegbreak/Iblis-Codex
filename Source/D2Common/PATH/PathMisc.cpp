@@ -604,7 +604,7 @@ int __fastcall PATH_Knockback_Server(D2PathInfoStrc* pPathInfo)
 
     pDynamicPath->PathPoints[0] = tFinalCoords;
     PATH_RayTrace(pPathInfo->tStartCoord, &tFinalCoords, pDynamicPath);
-    D2COMMON_10170_PathSetTargetPos(pDynamicPath, tFinalCoords.X, tFinalCoords.Y);
+    PATH_SetTargetPos(pDynamicPath, tFinalCoords.X, tFinalCoords.Y);
     if (tFinalCoords.X == pPathInfo->tStartCoord.X && tFinalCoords.Y == pPathInfo->tStartCoord.Y)
     {
         return 0;
