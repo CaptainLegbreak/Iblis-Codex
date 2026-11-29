@@ -4114,16 +4114,16 @@
    "definitions": 1,
    "externs": [
     "void __fastcall GDISMACK_PlaySmacker(D2SmackRecordStrc* pRecord); // 0x006C9900",
-    "void __fastcall sub_006C8C80_GdiDrawLine(int, int, int, int, unsigned char, int); // 0x006C8C80",
-    "void __fastcall sub_006C8F70_RectDiamond(tagRECT*, int); // 0x006C8F70",
-    "void __fastcall sub_006C9030_DrawRect(tagRECT*, int); // 0x006C9030",
-    "void __fastcall sub_006C90E0_FillRect(tagRECT*, int); // 0x006C90E0",
-    "extern \"C\" void __cdecl sub_006C91D0_GdiUtilPoint(); // 0x006C91D0",
-    "extern \"C\" void __cdecl sub_006C9270_Apply(); // 0x006C9270",
-    "int __fastcall sub_006C9290_DrawWallTile(D2TileLibraryEntryStrc*, int, int, void*, int); // 0x006C9290",
-    "int __fastcall sub_006C93A0_DrawLitTile(D2TileLibraryEntryStrc*, int, int, unsigned char*, int, int); // 0x006C93A0",
-    "int __fastcall sub_006C94B0_DrawTile(D2TileLibraryEntryStrc*, int, int, unsigned char*, int); // 0x006C94B0",
-    "void __fastcall sub_006C95D0_DrawShifted(void*, void*, int, int, int, int, int, int, int); // 0x006C95D0",
+    "void __fastcall GDI_DrawLine(int, int, int, int, unsigned char, int); // 0x006C8C80",
+    "void __fastcall GDI_UtilDiamond(tagRECT*, int); // 0x006C8F70",
+    "void __fastcall GDI_UtilRect(tagRECT*, int); // 0x006C9030",
+    "void __fastcall GDI_UtilFilledRect(tagRECT*, int); // 0x006C90E0",
+    "extern \"C\" void __cdecl GDI_UtilPoint(); // 0x006C91D0",
+    "extern \"C\" void __cdecl GDI_ClearScreen(); // 0x006C9270",
+    "int __fastcall GDI_ShadowTileDraw(D2TileLibraryEntryStrc*, int, int, void*, int); // 0x006C9290",
+    "int __fastcall GDI_TileDrawTrans(D2TileLibraryEntryStrc*, int, int, unsigned char*, int, int); // 0x006C93A0",
+    "int __fastcall GDI_TileDrawLit(D2TileLibraryEntryStrc*, int, int, unsigned char*, int); // 0x006C94B0",
+    "void __fastcall GDI_FloorTileDraw(void*, void*, int, int, int, int, int, int, int); // 0x006C95D0",
     "void __fastcall GDISMACK_GdiCloseSmacker(D2SmackRecordStrc* pRecord); // 0x006C9640",
     "void __fastcall GDISMACK_GdiDecodeSmacker(const char*, D2SmackRecordStrc*, unsigned char); // 0x006C9710"
    ],
@@ -70982,7 +70982,7 @@
      124,
      "0x006C95D0",
      "names.json",
-     "sub_006C95D0_DrawShifted",
+     "GDI_FloorTileDraw",
      0,
      "func"
     ],
@@ -71046,7 +71046,7 @@
      156,
      "0x006C94B0",
      "queue_function",
-     "sub_006C94B0_DrawTile",
+     "GDI_TileDrawLit",
      0,
      "func"
     ],
@@ -71054,7 +71054,7 @@
      160,
      "0x006C93A0",
      "queue_function",
-     "sub_006C93A0_DrawLitTile",
+     "GDI_TileDrawTrans",
      0,
      "func"
     ],
@@ -71062,7 +71062,7 @@
      164,
      "0x006C9290",
      "queue_function",
-     "sub_006C9290_DrawWallTile",
+     "GDI_ShadowTileDraw",
      0,
      "func"
     ],
@@ -71070,7 +71070,7 @@
      168,
      "0x006C8F70",
      "queue_function",
-     "sub_006C8F70_RectDiamond",
+     "GDI_UtilDiamond",
      0,
      "func"
     ],
@@ -71078,7 +71078,7 @@
      172,
      "0x006C9030",
      "source",
-     "sub_006C9030_DrawRect",
+     "GDI_UtilRect",
      0,
      "func"
     ],
@@ -71086,7 +71086,7 @@
      176,
      "0x006C90E0",
      "source",
-     "sub_006C90E0_FillRect",
+     "GDI_UtilFilledRect",
      0,
      "func"
     ],
@@ -71094,7 +71094,7 @@
      180,
      "0x006C91D0",
      "source",
-     "sub_006C91D0_GdiUtilPoint",
+     "GDI_UtilPoint",
      0,
      "func"
     ],
@@ -71102,7 +71102,7 @@
      184,
      "0x006C8A60",
      "source",
-     "sub_006C8A60_Draw",
+     "GDI_DrawBox",
      0,
      "func"
     ],
@@ -71118,7 +71118,7 @@
      192,
      "0x006C8C80",
      "source",
-     "sub_006C8C80_GdiDrawLine",
+     "GDI_DrawLine",
      0,
      "func"
     ],
@@ -71126,7 +71126,7 @@
      196,
      "0x006C9270",
      "names.json",
-     "sub_006C9270_Apply",
+     "GDI_ClearScreen",
      0,
      "func"
     ],

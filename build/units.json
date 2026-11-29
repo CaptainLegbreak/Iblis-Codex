@@ -75532,7 +75532,7 @@
     {
      "va": "0x006C9270",
      "length": 7,
-     "name": "?sub_006C9270_Apply@@YIXH@Z"
+     "name": "?GDI_ClearScreen@@YIXH@Z"
     },
     {
      "va": "0x006C9280",
@@ -75550,7 +75550,7 @@
     {
      "va": "0x006C95D0",
      "length": 101,
-     "name": "?sub_006C95D0_DrawShifted@@YIXPAX0HHHHHHH@Z"
+     "name": "?GDI_FloorTileDraw@@YIXPAX0HHHHHHH@Z"
     }
    ]
   },
