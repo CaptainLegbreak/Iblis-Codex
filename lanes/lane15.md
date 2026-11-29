@@ -13,9 +13,28 @@ own). tools/genheaders.py for the other modules' symbols; every touched unit bui
 tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane15/<topic>, newest main.
 
 ### Ready
-### Claimed
+#- Sun Nov 29 01:26 PST 2026: **lane15/stack-531** (d6c03f1ae, VERIFIED tree 9ab9c2ae3aa7f2aec2556fe4b54f14cf0f3b9a2c, on main df08f7b76 = #531;
+  merge-tree clean on the newest main b7e9f2022). Three commits, one branch; replaces decls-uicpp and decls-unit-2 (never
+  merged):
+  1. **UI/ui.cpp**: 78 of its own copies (54 new D2ClientFuncs.h prototypes) and its D2Gfx/D2Common ones. Kept:
+     AUTOMAP_GetHoverMonsterName (`unsigned short` here, int in the definition: the definition's type changes 0x00454AD0;
+     found by halving the dropped copies), the D2Lang copies (D2LangApi.h's types clash), and 24 own copies held back for
+     **GAME/Wall2.cpp's 0x004DD7C0**, which depends on the count ahead of a string literal inside WALL2_PrepareWallCells
+     (found by moving 32 unused names through the file): no pin can protect it, so the header's growth is kept in its band.
+  2. **Second pass:** UnitSnd.cpp below its pin, Monster.cpp's and Hireables.cpp's D2Common copies, automap.cpp's
+     D2CommonApi.h ones, Unknown_00482C70.cpp's D2Common ones (lane 4's dead-copies-b removed its static
+     UNITS_GetWeaponClass). Hireables.cpp's D2GFX_DrawBox copy (`unsigned char`) stays for the same reason as above.
+  3. **The files freed tonight:** GAME/SCmd.cpp, Select.cpp, Roster.cpp, UNIT/Player.cpp, CUnit.cpp, Item.cpp, UI/chat.cpp,
+     showitems.cpp, SKILLS/Skills.cpp, ENGINE/Gfx_0046DB90.cpp, Unknown_00472210/0045B5F0/004C9420.cpp: 86 new
+     D2ClientFuncs.h prototypes. Kept: SCmd.cpp's CUNIT_AddClientMonster and Player.cpp's SELECT_GetSkillTarget (types
+     change their code), the D2CommonApi2.h copies of Player/CUnit (D2Common_10958 clashes), and anything that would add
+     lines to D2CommonApi.h, FogApi.h, StormApi.h or D2Client.h's count (those flip UI/inv.cpp and D2Game's ObjMode.cpp).
+  Game.exe identical. Audit guard vs #531: no count rose. Linkdebt vs #531: 11,317 -> 11,315 (D2Client 4,398 -> 4,396), no
+  module rose. **For lane 12 (width ruling):** the three copies above that keep a narrower parameter are width-only
+  disagreements whose callers' bytes depend on the narrow type.
+## Claimed
 
-- Sun Nov 29 00:53 PST 2026: **lane15/decls-free-531** (building, on stack-531): declaration lines in Source/D2Client/GAME/SCmd.cpp, Select.cpp,
+- Sun Nov 29 00:53 PST 2026: **lane15/stack-531** (Ready; decls-free-531 is its third commit): declaration lines in Source/D2Client/GAME/SCmd.cpp, Select.cpp,
   Roster.cpp, UNIT/Player.cpp, CUnit.cpp, Item.cpp, UI/chat.cpp, showitems.cpp, SKILLS/Skills.cpp, ENGINE/Gfx_0046DB90.cpp,
   Unknown_00472210.cpp, Unknown_0045B5F0.cpp, Unknown_004C9420.cpp (no open branch from the last three hours touches them).
 - Sun Nov 29 00:08 PST 2026: **lane15/decls-uicpp** (verifying, on decls-monster): declaration lines in Source/D2Client/UI/ui.cpp (free; the
