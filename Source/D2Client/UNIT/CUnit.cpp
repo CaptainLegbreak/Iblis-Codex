@@ -910,7 +910,7 @@ void __cdecl sub_00463D70_Empty()
 }
 
 // 0x00463D80
-void __fastcall CUNIT_FreeUnitModStats(void* pArg)
+void __fastcall CUNIT_FreeUnitModStats(D2UnitStrc* pArg)
 {
     STATLIST_FreeModStats(pArg);
 }
