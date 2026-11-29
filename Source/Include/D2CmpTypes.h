@@ -7,6 +7,7 @@
 
 struct D2CelFileStrc;
 struct D2CelStrc;
+struct D2GlideTileStrc;
 struct D2CelBlockStrc;
 struct D2CmpTileNodeStrc;
 struct D2CofDataStrc;
@@ -20,7 +21,6 @@ struct D2CmpLoadDescStrc;
 struct D2CmpDC6HeaderStrc;
 struct D2CmpTileLibraryStrc;
 struct D2CmpTileStrc;
-struct D2CmpSubTileRecordStrc;
 struct D2CmpBitCursorStrc;
 struct D2CofNodeStrc;
 struct D2CofInfoStrc;
@@ -37,15 +37,6 @@ struct D2CmpColorStrc
 struct D2CmpTileInfoStrc
 {
     char data[25]; // 0x00
-};
-
-struct D2CmpSubTileHeaderStrc
-{
-    int unused0x00; // 0x00
-    int unused0x04; // 0x04
-    unsigned short nFlags; // 0x08
-    unsigned short nLength; // 0x0A
-    int unused0x0C; // 0x0C
 };
 
 struct D2CmpGfxHashEntryStrc
@@ -96,7 +87,7 @@ struct D2CmpTileBlockStrc
     int nSubsOffset; // 0x48
     int nSubBytes; // 0x4C
     int nSubs; // 0x50
-    D2CmpSubTileRecordStrc* pSubs; // 0x54
+    D2GlideTileStrc* pSubs; // 0x54
     char* pName; // 0x58
     void* pExtra; // 0x5C
 };
@@ -218,26 +209,6 @@ struct D2CmpTileStrc
     D2CmpTileStrc* pNext; // 0x5C
 };
 
-struct D2CmpSubTileRecordStrc
-{
-    union
-    {
-        struct
-        {
-            unsigned short nX; // 0x00
-            unsigned short nY; // 0x02
-            short unused0x04; // 0x04
-            unsigned char nGridX; // 0x06
-            unsigned char nGridY; // 0x07
-            unsigned short nFlags; // 0x08
-            unsigned short nLength; // 0x0A
-            int unused0x0C; // 0x0C
-        };
-        D2CmpSubTileHeaderStrc tHeader; // 0x00
-    };
-    unsigned char* ptData; // 0x10
-};
-
 struct D2CmpBitCursorStrc
 {
     unsigned int* pStart; // 0x00
@@ -335,7 +306,6 @@ struct D2CmpFindTilesNodeStrc
 
 D2_CHECK_SIZE(D2CmpColorStrc, 0x4);
 D2_CHECK_SIZE(D2CmpTileInfoStrc, 0x19);
-D2_CHECK_SIZE(D2CmpSubTileHeaderStrc, 0x10);
 D2_CHECK_SIZE(D2CmpGfxHashEntryStrc, 0x30);
 D2_CHECK_SIZE(D2CmpTileBlockStrc, 0x60);
 D2_CHECK_SIZE(D2CmpSpriteEntryStrc, 0xB8);
@@ -344,7 +314,6 @@ D2_CHECK_SIZE(D2CmpLoadDescStrc, 0x1C);
 D2_CHECK_SIZE(D2CmpDC6HeaderStrc, 0x94);
 D2_CHECK_SIZE(D2CmpTileLibraryStrc, 0x114);
 D2_CHECK_SIZE(D2CmpTileStrc, 0x60);
-D2_CHECK_SIZE(D2CmpSubTileRecordStrc, 0x14);
 D2_CHECK_SIZE(D2CmpBitCursorStrc, 0x10);
 D2_CHECK_SIZE(D2CofNodeStrc, 0x20);
 D2_CHECK_SIZE(D2CofInfoStrc, 0x8);

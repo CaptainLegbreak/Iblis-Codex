@@ -1,6 +1,7 @@
 #include "D2CMP.h"
 #include "D2GfxTypes.h"
 #include "D2CmpTypes.h"
+#include "D2GlideTypes.h"
 #include "FogApi.h"
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
@@ -10,10 +11,6 @@
 #define GetGValue(rgb) ((unsigned char)(((unsigned short)(rgb)) >> 8))
 
 #define GetBValue(rgb) ((unsigned char)((rgb) >> 16))
-
-struct D2CmpSubTileHeaderStrc;
-
-struct D2CmpSubTileRecordStrc;
 
 struct D2CmpColorStrc;
 
@@ -41,13 +38,13 @@ extern "C" void* __cdecl memcpy(void*, const void*, unsigned int); // 0x006829C0
 
 unsigned char* __stdcall SubTileConvertPixels24To8(const unsigned char*, int, D2CmpColorStrc, D2CmpMapColorFn); // 0x0060D6F0
 
-void __stdcall SubTilePackFloor(D2CmpSubTileRecordStrc*, const unsigned char*); // 0x0060D9C0
+void __stdcall SubTilePackFloor(D2GlideTileStrc*, const unsigned char*); // 0x0060D9C0
 
-static void __stdcall SubTileCompressFloor(D2CmpSubTileRecordStrc* pDst, const unsigned char* pSrc);
+static void __stdcall SubTileCompressFloor(D2GlideTileStrc* pDst, const unsigned char* pSrc);
 
 static int SubTileHasTransparentPixel(const unsigned char* pData);
 
-static void __stdcall SubTileConvertFloor24To8(D2CmpColorStrc tColor, D2CmpMapColorFn pfnMap, D2CmpSubTileRecordStrc* pDst, const D2CmpSubTileRecordStrc* pSrc);
+static void __stdcall SubTileConvertFloor24To8(D2CmpColorStrc tColor, D2CmpMapColorFn pfnMap, D2GlideTileStrc* pDst, const D2GlideTileStrc* pSrc);
 
 struct D2RgbKeyStrc { unsigned char bytes[4]; };
 
@@ -63,9 +60,9 @@ struct D2CmpPaletteStrc
     D2CmpRGBStrc* pColors;
 };
 
-void __stdcall sub_M92_EmitSinkA(D2CmpSubTileRecordStrc* pRecord);
+void __stdcall sub_M92_EmitSinkA(D2GlideTileStrc* pRecord);
 
-void __stdcall sub_M92_EmitSinkB(unsigned char* pData, D2CmpSubTileRecordStrc* pRecord);
+void __stdcall sub_M92_EmitSinkB(unsigned char* pData, D2GlideTileStrc* pRecord);
 
 struct D2CmpSubTileBlockStrc
 {
@@ -145,7 +142,7 @@ unsigned char* __fastcall SubTileCompress(const unsigned char* pData, unsigned i
 }
 
 // 0x0060D510
-D2CmpSubTileRecordStrc* __fastcall SubTileCreateRecord(const void* pSrc, int bRaw)
+D2GlideTileStrc* __fastcall SubTileCreateRecord(const void* pSrc, int bRaw)
 {
     void* pData;
     int nSize;
@@ -161,34 +158,34 @@ D2CmpSubTileRecordStrc* __fastcall SubTileCreateRecord(const void* pSrc, int bRa
         pData = SubTileCompress(pSrc, &nLength);
         nSize = nLength;
     }
-    D2CmpSubTileRecordStrc* pRecord = (D2CmpSubTileRecordStrc*)FOG_Alloc(sizeof(D2CmpSubTileRecordStrc), szSubTileFile, 0x6E, 0);
-    memset(pRecord, 0, sizeof(D2CmpSubTileRecordStrc));
+    D2GlideTileStrc* pRecord = (D2GlideTileStrc*)FOG_Alloc(sizeof(D2GlideTileStrc), szSubTileFile, 0x6E, 0);
+    memset(pRecord, 0, sizeof(D2GlideTileStrc));
     D2_ASSERT(nSize > 0xFFFF, 0x70);
-    pRecord->ptData = (unsigned char*)pData;
+    pRecord->pData = (unsigned char*)pData;
     pRecord->nLength = (unsigned short)nSize;
     return pRecord;
 }
 
 // 0x0060D5B0
-void __fastcall SubTileConvert24To8(D2CmpSubTileRecordStrc* pDst, const D2CmpSubTileRecordStrc* pSrc, D2CmpColorStrc bColor, D2CmpMapColorFn pfnMapColor)
+void __fastcall SubTileConvert24To8(D2GlideTileStrc* pDst, const D2GlideTileStrc* pSrc, D2CmpColorStrc bColor, D2CmpMapColorFn pfnMapColor)
 {
     D2_ASSERT(pDst, 0x82);
     D2_ASSERT(pSrc, 0x83);
-    D2_ASSERT(pSrc->ptData, 0x84);
-    pDst->tHeader = pSrc->tHeader;
-    pDst->tHeader.nFlags &= 0xFFFE;
-    pDst->ptData = 0;
-    pDst->tHeader.nLength = 0;
-    int nCount = pSrc->tHeader.nLength / 3;
+    D2_ASSERT(pSrc->pData, 0x84);
+    memcpy(pDst, pSrc, sizeof(D2GlideTileStrc) - sizeof(pSrc->pData));
+    pDst->nFormat &= 0xFFFE;
+    pDst->pData = 0;
+    pDst->nLength = 0;
+    int nCount = pSrc->nLength / 3;
     D2_ASSERT(nCount, 0x8E);
     D2_ASSERT(nCount < 0x10000, 0x8F);
-    pDst->ptData = (unsigned char*)FOG_Alloc(nCount, szSubTileFile, 0x90, 0);
-    D2_ASSERT(pDst->ptData, 0x91);
-    memset(pDst->ptData, 0, nCount);
-    pDst->tHeader.nFlags |= 1;
-    pDst->tHeader.nLength = (unsigned short)nCount;
-    const unsigned char* pIn = pSrc->ptData;
-    unsigned char* pOut = pDst->ptData;
+    pDst->pData = (unsigned char*)FOG_Alloc(nCount, szSubTileFile, 0x90, 0);
+    D2_ASSERT(pDst->pData, 0x91);
+    memset(pDst->pData, 0, nCount);
+    pDst->nFormat |= 1;
+    pDst->nLength = (unsigned short)nCount;
+    const unsigned char* pIn = pSrc->pData;
+    unsigned char* pOut = pDst->pData;
     for (int i = 0; i < nCount; i++)
     {
         unsigned char nIndex = 0;
@@ -283,7 +280,7 @@ static int SubTileHasTransparentPixel(const unsigned char* pData)
 }
 
 // 0x0060D840
-static void __stdcall SubTileCompressFloor(D2CmpSubTileRecordStrc* pDst, const unsigned char* pSrc)
+static void __stdcall SubTileCompressFloor(D2GlideTileStrc* pDst, const unsigned char* pSrc)
 {
     int nSize;
     unsigned char* ptDestBuffer;
@@ -352,9 +349,9 @@ static void __stdcall SubTileCompressFloor(D2CmpSubTileRecordStrc* pDst, const u
     D2_ASSERT(ptNewData, 0x16A);
     memset(ptNewData, 0, nSize);
     memcpy(ptNewData, ptDestBuffer, nSize);
-    pDst->ptData = ptNewData;
-    pDst->tHeader.nLength = (unsigned short)nSize;
-    pDst->tHeader.nFlags |= 5;
+    pDst->pData = ptNewData;
+    pDst->nLength = (unsigned short)nSize;
+    pDst->nFormat |= 5;
     FOG_Free(ptDestBuffer, szTileCodecFile, 0x176, 0);
 }
 
@@ -405,15 +402,15 @@ static inline int SUBTILE_IsBlank(const unsigned char* pPixels)
 }
 
 // 0x0060DA80
-static void __stdcall SubTileConvertFloor24To8(D2CmpColorStrc tColor, D2CmpMapColorFn pfnMap, D2CmpSubTileRecordStrc* pDst, const D2CmpSubTileRecordStrc* pSrc)
+static void __stdcall SubTileConvertFloor24To8(D2CmpColorStrc tColor, D2CmpMapColorFn pfnMap, D2GlideTileStrc* pDst, const D2GlideTileStrc* pSrc)
 {
-    unsigned char* pPixels = SubTileConvertPixels24To8(pSrc->ptData, pSrc->tHeader.nLength, tColor, pfnMap);
+    unsigned char* pPixels = SubTileConvertPixels24To8(pSrc->pData, pSrc->nLength, tColor, pfnMap);
 
     if (SUBTILE_IsBlank(pPixels))
     {
-        pDst->tHeader.nFlags = 0;
-        pDst->tHeader.nLength = 0;
-        pDst->ptData = 0;
+        pDst->nFormat = 0;
+        pDst->nLength = 0;
+        pDst->pData = 0;
         FOG_Free(pPixels, szTileCodecFile, 0x1B8, 0);
         return;
     }
@@ -432,9 +429,9 @@ static void __stdcall SubTileConvertFloor24To8(D2CmpColorStrc tColor, D2CmpMapCo
 
 // @ref 0x0060D7E0
 // 0x0060DB20
-void __fastcall SubTileEncodeFloor(D2CmpSubTileRecordStrc* pRecord)
+void __fastcall SubTileEncodeFloor(D2GlideTileStrc* pRecord)
 {
-    unsigned char* pData = pRecord->ptData;
+    unsigned char* pData = pRecord->pData;
     if (SubTileHasTransparentPixel(pData))
         SubTileCompressFloor(pRecord, pData);
     else
@@ -452,15 +449,15 @@ void __fastcall SubTileMapBlock(D2CmpTileBlockStrc* ptTile24, D2CmpTileBlockStrc
 
     for (int i = 0; i < ptTile24->nSubs; ++i)
     {
-        D2CmpSubTileRecordStrc* pDst = &ptTile8->pSubs[i];
-        const D2CmpSubTileRecordStrc* pSrc = &ptTile24->pSubs[i];
+        D2GlideTileStrc* pDst = &ptTile8->pSubs[i];
+        const D2GlideTileStrc* pSrc = &ptTile24->pSubs[i];
 
         *pDst = *pSrc;
-        pDst->ptData = 0;
-        if (pSrc->ptData)
+        pDst->pData = 0;
+        if (pSrc->pData)
         {
             SubTileConvertFloor24To8(tColor, pfnQuantize, pDst, pSrc);
-            if (pDst->tHeader.nFlags & 4)
+            if (pDst->nFormat & 4)
             {
                 ptTile8->nFlags |= 0x10;
             }

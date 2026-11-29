@@ -1,5 +1,6 @@
 #include "D2CMP.h"
 #include "D2CmpTypes.h"
+#include "D2GlideTypes.h"
 #include "D2CelDataHash.h"
 #include "D2CmpTiles.h"
 #include "D2DrlgMaps.h"
@@ -18,7 +19,6 @@ struct D2CmpFindTilesSubStrc;
 struct D2CmpFindTilesNodeStrc;
 struct D2CmpRGBStrc;
 struct D2CmpRGBImageStrc;
-struct D2CmpSubTileRecordStrc;
 struct D2TileLibraryEntryStrc;
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
