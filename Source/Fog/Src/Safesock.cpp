@@ -64,15 +64,15 @@ extern "C" size_t __cdecl strlen(const char* szString);
 
 void __fastcall ERRORMANAGER_DumpThread(unsigned long dwThreadId, D2ThreadContextStrc* pThreadContext, D2CrashPrintFn pfnPrint, void* pContext, bool bSymbols, bool bHeader, int nArg7); // 0x00403070
 
-D2InspectorInfoStrc gtInspectorInfo; // 0x0074D868
+extern D2InspectorInfoStrc gtInspectorInfo; // 0x0074D868
 
-char gszTextBuffer[0x400]; // 0x0098A280
+extern char gszTextBuffer[0x400]; // 0x0098A280
 
-void* gpCrashContext; // 0x00992B14
+extern void* gpCrashContext; // 0x00992B14
 
-D2ExceptionFilterFn gpfnPreviousFilter; // 0x00992B18
+extern D2ExceptionFilterFn gpfnPreviousFilter; // 0x00992B18
 
-int gnSourcePrefixLength; // 0x0074F0D4
+extern int gnSourcePrefixLength; // 0x0074F0D4
 
 typedef unsigned int size_t;
 
@@ -107,11 +107,11 @@ extern "C" int __stdcall ioctlsocket(unsigned int nSocket, long nCommand, unsign
 
 void __fastcall ERRORMANAGER_DumpThread(unsigned long dwThreadId, int nArg2, D2CrashPrintFn pfnPrint, void* pContext, int nArg5, int nArg6, int nArg7); // 0x00403070
 
-void* ghD2ServerServiceStatus;                                                                              // 0x0074C714
+extern void* ghD2ServerServiceStatus; // 0x0074C714
 
-unsigned char gabHuffmanCode[256];                                                                 // 0x0075B6A0
+extern unsigned char gabHuffmanCode[256]; // 0x0075B6A0
 
-const unsigned char* gapHuffmanDecode[256];                                                        // 0x0075AFA0
+extern const unsigned char* gapHuffmanDecode[256]; // 0x0075AFA0
 
 extern "C" int __stdcall WSACleanup();                                                                      // 0x006B0138
 
@@ -296,7 +296,7 @@ const char* __fastcall FOG_GetHostIPAddress()
 }
 
 
-int gbWritingCrashReport; // 0x0074F0C8
+extern int gbWritingCrashReport; // 0x0074F0C8
 
 // 0x0040D890
 int __fastcall FOG_SOCKET_WSAStartup()
@@ -398,13 +398,13 @@ int __fastcall FOG_SOCKET_SetBlocking(FSafeSock* pSafeSock)
     return ioctlsocket(pSafeSock->nSocket, 0x8004667E, &nArgument);
 }
 
-char gszVersion[4096]; // 0x0074C848
+extern char gszVersion[4096]; // 0x0074C848
 
-char gszInspectorVersion[4096]; // 0x0074D8C8
+extern char gszInspectorVersion[4096]; // 0x0074D8C8
 
-int gbIsPlatformNT; // 0x0074F0CC
+extern int gbIsPlatformNT; // 0x0074F0CC
 
-unsigned long gdwRegValue; // 0x0074F0E0
+extern unsigned long gdwRegValue; // 0x0074F0E0
 
 static int gbExpansionChecked; // 0x0074F0DC
 
