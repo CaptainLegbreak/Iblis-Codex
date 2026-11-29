@@ -41623,6 +41623,11 @@
      "name": "?D2GAME_PACKETS_SendPacket0xA9_StateOff@@YIXPAUD2ClientStrc@@EKE@Z"
     },
     {
+     "va": "0x0053E2C0",
+     "length": 24,
+     "name": "?SCMD_WriteBitBufferBool@D2BitBufferStrc@@QAEXH@Z"
+    },
+    {
      "va": "0x0053E2E0",
      "length": 1364
     },
@@ -41730,17 +41735,6 @@
      "va": "0x00570690",
      "length": 3,
      "name": "sub_00570690_Nop"
-    }
-   ]
-  },
-  {
-   "file": "Source/D2Game/GAME/SCmd_0053E2C0.cpp",
-   "rank": 0,
-   "functions": [
-    {
-     "va": "0x0053E2C0",
-     "length": 24,
-     "name": "?SCMD_WriteBitBufferBool@D2BitBufferStrc@@QAEXH@Z"
     }
    ]
   },
