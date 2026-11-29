@@ -409,9 +409,9 @@ int __stdcall INVENTORY_PlaceItemInBodyLoc(D2InventoryStrc* pInventory, D2UnitSt
 int __stdcall MONSTERS_GetHirelingTypeId(D2UnitStrc*); // 0x0063EE90
 int __stdcall SKILLS_CanUnitCorpseBeSelected(D2UnitStrc* pUnit); // 0x006456D0
 int __stdcall SKILLS_TestLine(int nX1, int nY1, int nX2, int nY2, D2ActiveRoomStrc* pRoom, int nMask); // 0x00645910
-int __stdcall PATH_GetXPosition(D2PathRecordStrc* pPath); // 0x006488C0
+int __stdcall PATH_GetXPosition(D2DynamicPathStrc* hPath); // 0x006488C0
 int __stdcall PATH_GetXPosition(Path*); // 0x006488C0
-int __stdcall PATH_GetYPosition(D2PathRecordStrc* pPath); // 0x00648900
+int __stdcall PATH_GetYPosition(D2DynamicPathStrc* hPath); // 0x00648900
 int __stdcall PATH_GetYPosition(D2DynamicPathStrc* hPath); // 0x00648900
 int __stdcall PATH_GetType(D2DynamicPathStrc* pDynamicPath); // 0x00648E30
 long __cdecl SYSTEM_GetSyncTime(); // 0x00410A80

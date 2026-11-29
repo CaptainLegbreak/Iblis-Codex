@@ -142,14 +142,14 @@ static inline int CLIENTS_GetUnitXInline(D2UnitStrc* pUnit);
 
 static inline int CLIENTS_GetUnitYInline(D2UnitStrc* pUnit);
 
-struct D2MonStatsTxtRun;
+struct D2MonStatsTxt;
 
-struct D2CharStatsTxtRun;
+struct D2CharStatsTxt;
 
-D2MonStatsTxtRun* __fastcall DATATBLS_GetMonStatsTxtRecord(int nMonsterId); // 0x00451F80
+D2MonStatsTxt* __fastcall DATATBLS_GetMonStatsTxtRecord(int nMonsterId); // 0x00451F80
 
 
-D2CharStatsTxtRun* __fastcall INV_GetCharStatsTxtRecord(int nClassId); // 0x004833E0
+D2CharStatsTxt* __fastcall INV_GetCharStatsTxtRecord(int nClassId); // 0x004833E0
 
 
 D2UnitStrc* __fastcall SUNIT_GetServerUnit(D2GameStrc* ptGame, int nUnitType, int nUnitGUID); // 0x00552F60
@@ -1732,7 +1732,7 @@ static int __stdcall SKILLS_SetVelocityForLeap(D2GameStrc* pGame, D2UnitStrc* pU
     int nVelocity;
     if ((!pUnit ? 6 : pUnit->dwUnitType) == 1)
     {
-        D2MonStatsTxtRun* pMonStatsTxtRecord = DATATBLS_GetMonStatsTxtRecord(!pUnit ? -1 : pUnit->dwClassId);
+        D2MonStatsTxt* pMonStatsTxtRecord = DATATBLS_GetMonStatsTxtRecord(!pUnit ? -1 : pUnit->dwClassId);
         if (!pMonStatsTxtRecord)
         {
             return 0;
