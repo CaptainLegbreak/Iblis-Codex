@@ -67239,7 +67239,7 @@
     {
      "va": "0x00643A00",
      "length": 39,
-     "name": "D2Common_10958"
+     "name": "SKILLS_SwapSkillListLight"
     },
     {
      "va": "0x00643A30",
@@ -67555,7 +67555,7 @@
     {
      "va": "0x00645590",
      "length": 71,
-     "name": "?D2COMMON_11018@@YGHPAUD2UnitStrc@@@Z"
+     "name": "?SKILLS_IsSelectableSoftCorpse@@YGHPAUD2UnitStrc@@@Z"
     },
     {
      "va": "0x006455E0",

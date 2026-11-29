@@ -125,7 +125,7 @@ void __fastcall DLIGHTMAP_ReleaseLight(D2GfxLightStrc* pLight); // 0x004743D0
 
 void __stdcall INVENTORY_FreeInventory(D2InventoryStrc* pInventory); // 0x0063AC40
 
-D2GfxLightStrc* __stdcall D2Common_10958(D2UnitStrc* pUnit, void* pValue); // 0x00643A00
+D2GfxLightStrc* __stdcall SKILLS_SwapSkillListLight(D2UnitStrc* pUnit, void* pValue); // 0x00643A00
 
 void __stdcall PATH_FreeDynamicPath(D2PoolSystemStrc* pMemPool, D2DynamicPathStrc* pDynamicPath); // 0x00648460
 
@@ -1014,7 +1014,7 @@ void __fastcall MONSTER_FreeClientUnit(D2UnitStrc* pUnit)
     PATH_FreeDynamicPath(0, pUnit->pDynamicPath);
     pUnit->pDynamicPath = 0;
 
-    D2GfxLightStrc* pResource = D2Common_10958(pUnit, 0);
+    D2GfxLightStrc* pResource = SKILLS_SwapSkillListLight(pUnit, 0);
     if (pResource)
     {
         DLIGHTMAP_ReleaseLight(pResource);
@@ -1051,7 +1051,7 @@ void __fastcall MONSTER_ChangeMonsterClass(D2UnitStrc* pUnit, int nClassId)
     INVENTORY_FreeInventory(pUnit->pInventory);
     pUnit->pInventory = 0;
     CUNIT_FreeLight(pUnit);
-    D2GfxLightStrc* pLight = D2Common_10958(pUnit, 0);
+    D2GfxLightStrc* pLight = SKILLS_SwapSkillListLight(pUnit, 0);
     if (pLight)
     {
         DLIGHTMAP_ReleaseLight(pLight);

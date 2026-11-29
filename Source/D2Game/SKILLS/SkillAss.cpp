@@ -706,7 +706,7 @@ int __fastcall SKILLS_SrvDo137_FenrisRage(D2GameStrc* pGame, D2UnitStrc* pUnit, 
         return 0;
     }
 
-    if (!D2COMMON_11018(pTarget))
+    if (!SKILLS_IsSelectableSoftCorpse(pTarget))
     {
         return 0;
     }

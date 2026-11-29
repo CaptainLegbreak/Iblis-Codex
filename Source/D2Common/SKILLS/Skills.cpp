@@ -805,7 +805,7 @@ D2SkillStrc* __fastcall SKILLS_GetHighestLevelSkillFromUnitAndId(D2UnitStrc* pUn
 }
 
 // 0x00643A00
-void* __stdcall D2Common_10958(D2UnitStrc* pUnit, void* pValue)
+void* __stdcall SKILLS_SwapSkillListLight(D2UnitStrc* pUnit, void* pValue)
 {
     if (!pUnit)
     {
@@ -2328,7 +2328,7 @@ static inline int CORPSE_CanUnitCorpseBeSelected(D2UnitStrc* pUnit)
 }
 
 // 0x00645590
-int __stdcall D2COMMON_11018(D2UnitStrc* pUnit)
+int __stdcall SKILLS_IsSelectableSoftCorpse(D2UnitStrc* pUnit)
 {
     if (!CORPSE_CanUnitCorpseBeSelected(pUnit))
         return 0;
