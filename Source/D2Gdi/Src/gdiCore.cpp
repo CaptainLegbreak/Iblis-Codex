@@ -349,19 +349,19 @@ extern D2GraphicsInterfaceStrc gtGdiGraphicsInterface; // 0x0074C4A8
 // Screen width and height for each resolution mode.
 extern int gaGdiResolutionSizes[2][4]; // 0x0074C580
 
-extern "C" void __cdecl GDISMACK_PlaySmacker(); // 0x006C9900
-extern "C" void __cdecl sub_006C8C80_GdiDrawLine(); // 0x006C8C80
-extern "C" void __cdecl sub_006C8F70_RectDiamond(); // 0x006C8F70
-extern "C" void __cdecl sub_006C9030_DrawRect(); // 0x006C9030
-extern "C" void __cdecl sub_006C90E0_FillRect(); // 0x006C90E0
+void __fastcall GDISMACK_PlaySmacker(D2SmackRecordStrc* pRecord); // 0x006C9900
+void __fastcall sub_006C8C80_GdiDrawLine(int, int, int, int, unsigned char, int); // 0x006C8C80
+void __fastcall sub_006C8F70_RectDiamond(tagRECT*, int); // 0x006C8F70
+void __fastcall sub_006C9030_DrawRect(tagRECT*, int); // 0x006C9030
+void __fastcall sub_006C90E0_FillRect(tagRECT*, int); // 0x006C90E0
 void __fastcall sub_006C91D0_GdiUtilPoint(tagPOINT* pPoint, unsigned char nSize, unsigned char nPaletteIndex); // 0x006C91D0
 void __fastcall sub_006C9270_Apply(int enabled); // 0x006C9270
-extern "C" void __cdecl sub_006C9290_DrawWallTile(); // 0x006C9290
-extern "C" void __cdecl sub_006C93A0_DrawLitTile(); // 0x006C93A0
-extern "C" void __cdecl sub_006C94B0_DrawTile(); // 0x006C94B0
-extern "C" void __cdecl sub_006C95D0_DrawShifted(); // 0x006C95D0
-extern "C" void __cdecl GDISMACK_GdiCloseSmacker(); // 0x006C9640
-extern "C" void __cdecl GDISMACK_GdiDecodeSmacker(); // 0x006C9710
+int __fastcall sub_006C9290_DrawWallTile(D2TileLibraryEntryStrc*, int, int, void*, int); // 0x006C9290
+int __fastcall sub_006C93A0_DrawLitTile(D2TileLibraryEntryStrc*, int, int, unsigned char*, int, int); // 0x006C93A0
+int __fastcall sub_006C94B0_DrawTile(D2TileLibraryEntryStrc*, int, int, unsigned char*, int); // 0x006C94B0
+void __fastcall sub_006C95D0_DrawShifted(void*, void*, int, int, int, int, int, int, int); // 0x006C95D0
+void __fastcall GDISMACK_GdiCloseSmacker(D2SmackRecordStrc* pRecord); // 0x006C9640
+void __fastcall GDISMACK_GdiDecodeSmacker(const char*, D2SmackRecordStrc*, unsigned char); // 0x006C9710
 
 int gaGdiResolutionSizes[2][4] = { { 640, 800, 0, 0 }, { 480, 600, 0, 0 } }; // 0x0074C580
 
