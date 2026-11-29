@@ -13,6 +13,10 @@ tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane
 
 ### Ready
 
+- Sat Nov 28 23:53 PST 2026: **lane15/decls-monster** (cae9ed7b5, VERIFIED tree 813d2be22d8a10d4ad06d88d1b669fa81b55ecde, **stacked on
+  decls-last**; merge-tree clean on #530). UNIT/Monster.cpp: 11 of its own private copies go, 6 new D2ClientFuncs.h
+  prototypes; its other modules' copies stay (the export headers clash with its own lines). Game.exe identical. Audit guard
+  vs #528: no count rose. Linkdebt: 11,828 -> 11,828 over decls-last, no module changed.
 - Sat Nov 28 23:38 PST 2026: **lane15/decls-last** (8f1af544c, VERIFIED tree 636a4bd7119150493a761e3df3e9e08be0be3887, **stacked on decls-small**
   1d9c232d6, on main 21de89811 = #528; merge-tree clean on #529). ENGINE/Gfx.cpp, GAME/Game_0044B7B0.cpp, UI/panel.cpp
   (free since lane 4's dead-copies-b): 125 private copies go, 82 new D2ClientFuncs.h prototypes. Left: two Fog lines (adding
@@ -20,7 +24,7 @@ tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane
   extern "C"), and copies whose header line clashes. Game.exe identical. Audit guard vs #528: no count rose. Linkdebt vs
   #528: 11,841 -> 11,828 (D2Client 4,769 -> 4,756; the five open branches together), no module rose.### Claimed
 
-- Sat Nov 28 23:40 PST 2026: **lane15/decls-monster** (verifying, on decls-last): declaration lines in Source/D2Client/UNIT/Monster.cpp.
+- Sat Nov 28 23:40 PST 2026: **lane15/decls-monster** (Ready, on decls-last): declaration lines in Source/D2Client/UNIT/Monster.cpp.
   ui.cpp and npcmenu.cpp released: tried, nothing could go (ui.cpp's 0x00454AD0 flips when its own copies drop: a
   count-sensitive unit, not measured; npcmenu.cpp's are all excluded for clashes).
 - Sat Nov 28 23:03 PST 2026: **lane15/decls-last** (Ready, on decls-small): declaration lines in Source/D2Client/ENGINE/Gfx.cpp,
@@ -29,11 +33,10 @@ tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane
 
 ### Closing note (kept current; the day may end any time)
 
-- Sat Nov 28 23:38 PST 2026. **Merged today:** #527 took decls-root, decls-ui, decls-root-2, decls-engine-skills; #528 took pin-skilldesc and
-  decls-deferred. #530 took decls-ui-2, decls-root-3, decls-unit-game, decls-small. **Ready:** decls-last 8f1af544c (on decls-small;
-  merges clean on #530).
+- Sat Nov 28 23:53 PST 2026. **Merged today:** #527 took decls-root, decls-ui, decls-root-2, decls-engine-skills; #528 took pin-skilldesc and
+  decls-deferred. #530 took decls-ui-2, decls-root-3, decls-unit-game, decls-small. **Ready:** decls-last 8f1af544c, then decls-monster cae9ed7b5 on it (both merge clean on #530).
 - **What's left in D2Client** (on #526 + my stack, by ownheaders' dry run): the own-symbol copies in the files other lanes'
-  open branches held this evening (ui.cpp ~115, Game.cpp ~95, SCmd.cpp ~62, text.cpp
+  open branches held this evening (ui.cpp ~115: its 0x00454AD0 flips when its own copies drop, a count-sensitive unit to measure first; Game.cpp ~95, SCmd.cpp ~62, text.cpp
   ~45, Player.cpp ~33, chat.cpp ~30, CUnit.cpp ~29, Unknown_00482C70.cpp ~26, Monster.cpp ~21, UnitSnd.cpp,
   Skills.cpp, npcmenu.cpp, WardenClient.cpp's rest, inv*.cpp); the copies every run left with a reason (another name: lane
   11's; static/duplicate definitions; a header line that clashes with a unit's own declaration or the generated data's
