@@ -1,0 +1,6 @@
+0x0065C7D0	ITEMMODS_DecodeChargedSkill	unpacks skill id, level, charges and max charges from a charged-skill stat value
+0x0065CB00	ITEMMODS_EncodeSkillAndLevel	packs skill id and level (id + level << 9)
+0x0065CB10	ITEMMODS_DecodeChanceSkill	unpacks skill id, level and chance from an on-attack/on-hit stat value
+0x0065CB40	ITEMMODS_EncodeChanceSkill	packs skill id, level and chance
+0x0065CB60	ITEMMODS_DecodeSkillTab	unpacks class, tab and level from a skill-tab stat value
+0x0065CBD0	ITEMMODS_EncodeSkillTab	packs class, tab and level

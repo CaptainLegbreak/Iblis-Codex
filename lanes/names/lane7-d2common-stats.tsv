@@ -1,0 +1,8 @@
+0x00625870	STATLIST_ReportUnmodifiedStat	calls the callback with a stat's value unless the stat is pending in ModStats (PlrModes reports attributes to another player)
+0x006258D0	STATLIST_ReportModifiedStats	calls the callback for every stat in ModStats with its current value
+0x00627540	STATLIST_RemoveStatListsOnDeath	frees the unit's stat lists that do not stay through death (player and monster death)
+0x006276C0	STATLIST_UpdateOpStatsFromUnit	refreshes unit 1's op stats for unit 2's op 6/7 stats
+0x00627860	STATLIST_ApplyDamageRelatedStats	clears STATLIST_DYNAMIC and adds the list's DAMAGERELATED stats to the target
+0x006279A0	STATLIST_SetStateListSetFlag	sets or clears STATLIST_SET on the unit's state stat list and reposts it
+0x00627A40	STATLIST_RemoveDamageRelatedStats	sets STATLIST_DYNAMIC and subtracts the list's DAMAGERELATED stats from the target
+0x00624B90	STATLIST_FindStatIndex	binary search of a stats array for a layer/stat id
