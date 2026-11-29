@@ -3177,35 +3177,6 @@ int __cdecl NPCMENU_CloseSubMenuToMain()
     return 1;
 }
 
-struct Handler;
-
-
-struct SelectionEntry;
-
-struct Message
-{
-    char pad00[10];
-    short wheel;
-    char padWheel[24-10-2];
-    int handled;
-    int result;
-};
-
-struct Handler
-{
-    virtual int unused0(Message*);
-    virtual int unused1(Message*);
-    virtual int wheel(Message*);
-    virtual int unused3(Message*);
-    virtual int unused4(Message*);
-    virtual int unused5(Message*);
-    virtual int unused6(Message*);
-    virtual int previous2(Message*);
-    virtual int next2(Message*);
-    virtual int previous1(Message*);
-    virtual int next1(Message*);
-};
-
 // 0x004B5850
 int __cdecl NPCMENU_CloseConfirmAndRebuild()
 {
