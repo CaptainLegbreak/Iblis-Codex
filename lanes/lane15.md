@@ -28,6 +28,9 @@ tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane
 
 ### Claimed
 
+- Sat Nov 28 18:02 PST 2026: **lane15/decls-ui** (building): the private declarations in Source/D2Client/UI/SkillDesc_004E1FF0.cpp,
+  SkillDesc_004F30A0.cpp, UseItem.cpp, npcmenu.cpp; lines appended at the end of D2ClientFuncs.h and D2CommonApi.h; two
+  lines of D2Client.h (CUNIT_IsPlayerDeadOrMissing, AUTOMAP_IsCursorOverMiniPanelButton take their definitions' text).
 - Sat Nov 28 17:25 PST 2026: **lane15/decls-root** (Ready): the private declarations in Source/D2Client/Unknown_0044B400.cpp,
   Unknown_0044BA20.cpp, Unknown_0045C370.cpp, Unknown_0045FB80.cpp, Unknown_00482C70.cpp, Unknown_004A9BD0.cpp,
   Unknown_004D9FC0.cpp, Unknown_004E1320.cpp, Unknown_004E4670.cpp (declaration lines only; lane 4: no function moved);
