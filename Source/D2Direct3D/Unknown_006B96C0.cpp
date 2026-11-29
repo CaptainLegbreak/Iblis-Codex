@@ -26,12 +26,12 @@ void __fastcall D3D_PerspectiveTransform(int nX,int nY,int nZ,int* pOutX,int* pO
 
 extern unsigned char gabMultiplyTable[256][256]; // 0x00971740
 
-void __fastcall sub_006B9780_SetColor(D2TLVertexStrc*,unsigned int,unsigned char); // 0x006B9780
+void __fastcall D3D_SetColorPacked(D2TLVertexStrc*,unsigned int,unsigned char); // 0x006B9780
 
 unsigned char gabMultiplyTable[256][256]; // 0x00971740
 
 // 0x006B96C0
-void __cdecl sub_006B96C0_BuildScaleTable()
+void __cdecl D3D_BuildScaleTable()
 {
     for (int i = 0; i < 256; ++i)
     {
@@ -57,21 +57,21 @@ void __fastcall D3D_SetAmbientColor(unsigned char first, unsigned char second, u
 }
 
 // 0x006B9730
-void __fastcall sub_006B9730_SetColor(D2Object006B9730Strc* pObject, unsigned char nIndex, unsigned char nAlpha)
+void __fastcall D3D_SetColorIndexed(D2Object006B9730Strc* pObject, unsigned char nIndex, unsigned char nAlpha)
 {
     const unsigned char* pRow = gabMultiplyTable[nIndex];
     pObject->dwColor10 = ((((unsigned int)nAlpha << 8 | pRow[gbD3DColorRed]) << 8 | pRow[gbD3DColorGreen]) << 8) | pRow[gbD3DColorBlue];
 }
 
 // 0x006B9780
-void __fastcall sub_006B9780_SetColor(D2Object006B9730Strc* pObject, unsigned int nPacked, unsigned char nAlpha)
+void __fastcall D3D_SetColorPacked(D2Object006B9730Strc* pObject, unsigned int nPacked, unsigned char nAlpha)
 {
     const unsigned char* pRow = gabMultiplyTable[(unsigned char)nPacked];
     pObject->dwColor10 = ((((unsigned int)nAlpha << 8 | pRow[(unsigned char)(nPacked >> 8)]) << 8 | pRow[(unsigned char)(nPacked >> 16)]) << 8) | pRow[nPacked >> 24];
 }
 
 // 0x006B97D0
-void __cdecl sub_006B97D0_BuildScaleTable()
+void __cdecl D3D_BuildWideScaleTable()
 {
     for (int j = 0; j < 0x2000; ++j)
     {

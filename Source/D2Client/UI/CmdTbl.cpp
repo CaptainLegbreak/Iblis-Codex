@@ -1490,10 +1490,7 @@ static inline void sub_00468B20_HandleHotkey(int nHotkey)
         SPELLSEL_SelectHotkey(nHotkey);
 }
 
-void __fastcall sub_M115_Emit_00468B20(int nHotkey)
-{
-    sub_00468B20_HandleHotkey(nHotkey);
-}
+
 
 // 0x00468B90
 void __cdecl CMDTBL_Hotkey0()

@@ -43,7 +43,7 @@ struct D2SmackRecordStrc;
 int __cdecl DDCORE_GetBlendedShadows(); // 0x00512700
 void __fastcall DDSMACK_CloseSmacker(D2SmackRecordStrc* pRecord); // 0x00513330
 int __fastcall DDCORE_GetDrawModePalette(int nIndex, int* pType); // 0x00511D70
-void __fastcall sub_00511DF0_DDrawSetMode(int nResolutionMode); // 0x00511DF0
+void __fastcall DDRAW_SetResolutionMode(int nResolutionMode); // 0x00511DF0
 void __cdecl DDDEBUGFONT_CreateDebugFont(); // 0x00512430
 void __cdecl DDDEBUGFONT_FreeDebugFont(); // 0x005125B0
 void __fastcall DDRAW_DrawBox(int nXStart, int nYStart, int nXEnd, int nYEnd, unsigned int dwColor, int nDrawMode); // 0x00512710

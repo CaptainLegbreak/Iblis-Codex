@@ -17,7 +17,7 @@ struct tagRECT;
 extern "C" __declspec(dllimport) int __stdcall SetRect(tagRECT* lprc, int xLeft, int yTop, int xRight, int yBottom); // 0x006CC498
 extern "C" __declspec(dllimport) void* __stdcall CreateDIBSection(void* hDC, const D2BitmapInfoStrc* pbmi, unsigned int usage, void** ppvBits, void* hSection, unsigned int offset); // 0x006CC0CC
 extern D2GfxBufferFuncsStrc* gpBufferFuncs_007C914C; // 0x007C914C
-extern D2TileDrawFunctionsStrc* gpTileDrawFunctions_007C914C; // 0x007C914C
+extern D2TileDrawFunctionsStrc* gpTileDrawFunctions; // 0x007C914C
 extern int gaSelectorValues[]; // 0x0074C5A0
 extern int gbRenderPaused; // 0x007C9144
 extern void* ghRenderWindow; // 0x007C9140
@@ -68,6 +68,6 @@ struct D2LogPalette006C7C10Strc
 };
 
 int __fastcall GDICORE_GetSetting(unsigned int nSelector, int* pValue); // 0x006C8250
-int __cdecl sub_006C8A50_GetBlendedShadows(); // 0x006C8A50
+int __cdecl GDI_GetBlendedShadows(); // 0x006C8A50
 void __fastcall GDI_DrawBox(int nX1, int nY1, int nX2, int nY2, unsigned char nColor, int nLevel); // 0x006C8A60
-void __fastcall sub_006C9280_Apply(int enabled, unsigned char unusedRegister, int unusedA, int unusedB); // 0x006C9280
+void __fastcall GDI_ApplyClearBuffer(int enabled, unsigned char unusedRegister, int unusedA, int unusedB); // 0x006C9280

@@ -60,7 +60,11 @@ struct D2DDSurfaceDesc2Strc
     unsigned int dwWidth; // 0x0C
     int lPitch; // 0x10
     unsigned int dwBackBufferCount; // 0x14
-    unsigned int dwMipMapCount; // 0x18
+    union // 0x18
+    {
+        unsigned int dwMipMapCount;
+        unsigned int dwRefreshRate;
+    };
     unsigned int dwAlphaBitDepth; // 0x1C
     unsigned int dwReserved; // 0x20
     void* lpSurface; // 0x24

@@ -441,6 +441,7 @@ extern D2ServerCallbacks* gpServerCallbacks; // 0x00883D50
 
 extern const unsigned int gdwInvBitMasks[]; // 0x006CE2E8
 
+#include "D2LanguageNames.h"
 // build: symbol _gaszLanguageNames 0x007320C0
 
 #define STAT_HITPOINTS 6

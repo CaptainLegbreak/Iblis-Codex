@@ -273,7 +273,7 @@ static int DDCORE_OpenSurfaces(int nResolutionMode)
         gnRenderWidth = 800;
         gnRenderHeight = 600;
     }
-    sub_00511DF0_DDrawSetMode(nResolutionMode);
+    DDRAW_SetResolutionMode(nResolutionMode);
     gnScreenWidth2 = gaDDrawModeWidth[nResolutionMode];
     gnScreenHeight2 = gaDDrawModeHeight[nResolutionMode];
 
