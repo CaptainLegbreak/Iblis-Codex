@@ -15,8 +15,7 @@ tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane
 ### Ready
 #- Sun Nov 29 02:39 PST 2026: **lane15/fog-root** (26b341f63, VERIFIED tree c9945beaf937cc8fee37a7c9e6c1d2eaf01a89e6, **stacked on fog-src**;
   merge-tree clean on #533). Nine of Fog's Unknown_ files: 16 private copies of Fog's own symbols go (11 new Fog.h
-  prototypes). Game.exe identical. Audit guard vs #532: no count rose. Linkdebt: no module rose (see the comparison over
-  fog-src in my notes: unchanged).
+  prototypes). Game.exe identical. Audit guard vs #532: no count rose. Linkdebt: 10,927 -> 10,927 over fog-src, no module changed.
 - Sun Nov 29 02:34 PST 2026: **lane15/fog-src** (792df942b, VERIFIED tree 39947d07cb938dc78ea97c9f4ff7760f3e16b8d6, on main b7e9f2022 = #532;
   merge-tree clean on #533; independent of my D2Client stack). Fog's Src/D2QSSocket.cpp, Excel/Excel.cpp, Exceptions.cpp,
   LogManager.cpp, QServer/QServer.cpp, QServer98.cpp, QServerNT.cpp: 54 private copies of Fog's own symbols go (the lines
@@ -55,6 +54,9 @@ tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane
   disagreements whose callers' bytes depend on the narrow type.
 ### Claimed
 
+- Sun Nov 29 02:40 PST 2026: **lane15/bnclient-decls** (building, on #533): declaration lines in Source/D2BNClient's BNNews.cpp, BNetGW.cpp,
+  BnMessQueue.cpp, CACHE.CPP, grid.cpp and its four Unknown_ files (BnDownload.cpp and BnSend.cpp are in lane7/def-name-calls:
+  skipped); lines appended at the end of D2BNClient.h.
 - Sun Nov 29 02:35 PST 2026: **lane15/storm-source** (building, on #533): declaration lines in Source/Storm/SOURCE/*.CPP (no open branch
   touches them); lines appended at the end of Storm.h. Next step after it: D2BNClient, then D2Glide.
 - Sun Nov 29 02:03 PST 2026: **Taking Fog private prototypes** (no lane owns private prototypes outside D2Client, D2Game and D2Common; Fog has
