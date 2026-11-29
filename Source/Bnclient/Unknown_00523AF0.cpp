@@ -3,7 +3,7 @@
 #define HASH_ROL(x, n) (((x) << (n)) | ((x) >> (32 - (n))))
 
 // 0x00523AF0
-void __stdcall sub_00523AF0_HashTransform(D2BnHashCtxStrc* pCtx)
+void __stdcall BSHA_Transform(D2BnHashCtxStrc* pCtx)
 {
     int W[80];
     int i;

@@ -2,12 +2,12 @@
 
 extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize);
 extern D2BnHashCtxStrc gatBnHashCtx[];                                                              // 0x00882760
-void __stdcall sub_00523AF0_HashTransform(D2BnHashCtxStrc* pCtx);                                           // 0x00523AF0
+void __stdcall BSHA_Transform(D2BnHashCtxStrc* pCtx);                                           // 0x00523AF0
 
-static void __stdcall sub_00524140_UpdateHash(D2BnHashCtxStrc* pCtx, const void* pData, int nLength);
+static void __stdcall BSHA_Update(D2BnHashCtxStrc* pCtx, const void* pData, int nLength);
 
 // 0x00524140
-static void __stdcall sub_00524140_UpdateHash(D2BnHashCtxStrc* pCtx, const void* pData, int nLength)
+static void __stdcall BSHA_Update(D2BnHashCtxStrc* pCtx, const void* pData, int nLength)
 {
     const int nOld = pCtx->nBitCountLo;
     const int nNew = nOld + nLength * 8;
@@ -21,16 +21,16 @@ static void __stdcall sub_00524140_UpdateHash(D2BnHashCtxStrc* pCtx, const void*
         do
         {
             memcpy(pCtx->aBlock, pData, sizeof(pCtx->aBlock));
-            sub_00523AF0_HashTransform(pCtx);
+            BSHA_Transform(pCtx);
             pData = (const char*)pData + 64;
         } while (--nBlocks);
     }
 }
 
-void __fastcall sub_00524200_HashBlock(int nIndex, const void* pBlock, unsigned int* pDigest)
+void __fastcall BSHA_HashBlock(int nIndex, const void* pBlock, unsigned int* pDigest)
 {
     D2BnHashCtxStrc* pCtx = &gatBnHashCtx[(nIndex)];
-    sub_00524140_UpdateHash(pCtx, pBlock, 64);
+    BSHA_Update(pCtx, pBlock, 64);
     if (pDigest)
     {
         for (int i = 0; i < 5; ++i)
