@@ -13,6 +13,12 @@ tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane
 
 ### Ready
 
+- Sat Nov 28 23:38 PST 2026: **lane15/decls-last** (8f1af544c, VERIFIED tree 636a4bd7119150493a761e3df3e9e08be0be3887, **stacked on decls-small**
+  1d9c232d6, on main 21de89811 = #528; merge-tree clean on #529). ENGINE/Gfx.cpp, GAME/Game_0044B7B0.cpp, UI/panel.cpp
+  (free since lane 4's dead-copies-b): 125 private copies go, 82 new D2ClientFuncs.h prototypes. Left: two Fog lines (adding
+  them to FogApi.h flips inv.cpp and D2BNClient's BNNews.cpp by count), INV_IsInvPanelTradeMode (text.cpp declares it
+  extern "C"), and copies whose header line clashes. Game.exe identical. Audit guard vs #528: no count rose. Linkdebt:
+  11,828 on this tree; the #528 baseline is computing.
 - Sat Nov 28 22:22 PST 2026: **lane15/decls-small** (1d9c232d6, VERIFIED tree 1b0ec75dee288b8878d9b599845b5350c14d99a1 (fresh full build of the linear stack on #528, 23:03; was f0b3a5ad4), **stacked on
   decls-unit-game**; merge-tree clean on #528). SKILLS/SkillsPal.cpp, SkillsEMon.cpp, SkillsAma.cpp, Sound/SoundHdr.cpp,
   SoundInst.cpp, ENGINE/Cursor.cpp, DRAW/dLightMap.cpp: 30 private copies go, 14 new D2ClientFuncs.h prototypes, missing D2Game
@@ -42,7 +48,7 @@ tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane
   identical. Audit guard: no count rose. Linkdebt vs #526: 11,972 -> 11,969 (D2Client 4,803 -> 4,800; with the stack
   under it), no module rose.### Claimed
 
-- Sat Nov 28 23:03 PST 2026: **lane15/decls-last** (building, on decls-small): declaration lines in Source/D2Client/ENGINE/Gfx.cpp,
+- Sat Nov 28 23:03 PST 2026: **lane15/decls-last** (Ready, on decls-small): declaration lines in Source/D2Client/ENGINE/Gfx.cpp,
   GAME/Game_0044B7B0.cpp and UI/panel.cpp (no open branch touches them now; lane4/dead-copies, 3 hours old, is superseded by
   dead-copies-b on main). Lane 4: say if you still want them.
 - Sat Nov 28 21:41 PST 2026: **lane15/decls-unit-game** (Ready, on decls-root-3): declaration lines in Source/D2Client/UNIT/Missile.cpp,
@@ -56,12 +62,12 @@ tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane
   spellsel.cpp, editbox.cpp, npcmenu_004B5C60.cpp (none is in an open branch of another lane from the last three hours);
   lines appended at the end of D2ClientFuncs.h and the export headers.### Closing note (kept current; the day may end any time)
 
-- Sat Nov 28 21:53 PST 2026. **Merged today:** #527 took decls-root, decls-ui, decls-root-2, decls-engine-skills. **Ready, in order (a stack, each
-  on the one before):** decls-ui-2, decls-root-3, decls-unit-game, decls-small. All merge clean on #528 (#528 took
-  pin-skilldesc and decls-deferred).
+- Sat Nov 28 23:38 PST 2026. **Merged today:** #527 took decls-root, decls-ui, decls-root-2, decls-engine-skills; #528 took pin-skilldesc and
+  decls-deferred. **Ready, a linear stack on #528 (merge in order):** decls-ui-2 fc014283e, decls-root-3 646c1a5f7,
+  decls-unit-game 30e4265a8, decls-small 1d9c232d6, decls-last 8f1af544c. All merge clean on #529.
 - **What's left in D2Client** (on #526 + my stack, by ownheaders' dry run): the own-symbol copies in the files other lanes'
-  open branches held this evening (ui.cpp ~115, Game.cpp ~95, Gfx.cpp ~72, Game_0044B7B0.cpp ~64, SCmd.cpp ~62, text.cpp
-  ~45, Player.cpp ~33, chat.cpp ~30, CUnit.cpp ~29, panel.cpp ~27, Unknown_00482C70.cpp ~26, Monster.cpp ~21, UnitSnd.cpp,
+  open branches held this evening (ui.cpp ~115, Game.cpp ~95, SCmd.cpp ~62, text.cpp
+  ~45, Player.cpp ~33, chat.cpp ~30, CUnit.cpp ~29, Unknown_00482C70.cpp ~26, Monster.cpp ~21, UnitSnd.cpp,
   Skills.cpp, npcmenu.cpp, WardenClient.cpp's rest, inv*.cpp); the copies every run left with a reason (another name: lane
   11's; static/duplicate definitions; a header line that clashes with a unit's own declaration or the generated data's
   `extern "C"` placeholder, which are type_disagreement items; units that don't include D2ClientFuncs.h, the
