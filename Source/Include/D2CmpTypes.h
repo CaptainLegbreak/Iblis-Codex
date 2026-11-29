@@ -90,15 +90,6 @@ struct D2CmpSpriteEntryStrc
     D2CmpDC6HeaderStrc tHeader; // 0x20
 };
 
-struct D2CmpSpriteFileStrc
-{
-    unsigned int dwFlags; // 0x00
-    int unused0x04[4]; // 0x04
-    int nDirections; // 0x14
-    int nFramesPerDirection; // 0x18
-    unsigned int aOffsets[1]; // 0x1C
-};
-
 struct D2CmpLoadDescStrc
 {
     void* pfnCallback; // 0x00
@@ -230,7 +221,6 @@ D2_CHECK_SIZE(D2CmpColorStrc, 0x4);
 D2_CHECK_SIZE(D2CmpTileInfoStrc, 0x19);
 D2_CHECK_SIZE(D2CmpGfxHashEntryStrc, 0x30);
 D2_CHECK_SIZE(D2CmpSpriteEntryStrc, 0xB8);
-D2_CHECK_SIZE(D2CmpSpriteFileStrc, 0x20);
 D2_CHECK_SIZE(D2CmpLoadDescStrc, 0x1C);
 D2_CHECK_SIZE(D2CmpDC6HeaderStrc, 0x98);
 D2_CHECK_SIZE(D2CmpTileStrc, 0x60);

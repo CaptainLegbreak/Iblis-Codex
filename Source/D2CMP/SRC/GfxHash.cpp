@@ -1,6 +1,7 @@
 #include "D2CMP.h"
 #include "D2SysTypes.h"
 #include "D2CmpTypes.h"
+#include "D2CmpSpriteFile.h"
 #include "D2CmpTiles.h"
 #include "D2CelDataHash.h"
 #include "FogApi.h"
