@@ -19,11 +19,11 @@ tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane
   to D2GameFuncs.h. The additions are held to 22 names: with 30 or more, PLAYER/PlrModes.cpp moves, and with all 52
   Ai/AiThink4.cpp's 0x5E0490 too. Game.exe identical. Audit guard vs #538: no count rose. Linkdebt vs a #537 build (so with
   #538's own changes): 9,328 -> 9,251, none rising.
-- Sun Nov 29 05:50:08 PST 2026: **lane15/client-rest** (b083f868e, VERIFIED tree 3941ffa11a8a756d47a7e7da83df615422e57ee1, **one commit above
+- (merged by #540) Sun Nov 29 05:50:08 PST 2026: **lane15/client-rest** (b083f868e, VERIFIED tree 3941ffa11a8a756d47a7e7da83df615422e57ee1, **one commit above
   decls-stack-536**, on #537; merge-tree clean on #538 fd244161f). Unknown_0049BB40.cpp's six private copies go;
   MONSTER_GetQuestFlags joins D2ClientFuncs.h. Game.exe identical. Audit guard vs #537: no count rose. Linkdebt vs a #537
   build: 9,328 -> 9,326, the same as decls-stack-536 alone (none rising).
-- Sun Nov 29 05:23:33 PST 2026: **lane15/decls-stack-536** (6b653ea0b, VERIFIED tree df6bbd302f635cc81570a2832b2aa676e11aefa8, on main ebe019113 =
+- (merged by #540) Sun Nov 29 05:23:33 PST 2026: **lane15/decls-stack-536** (6b653ea0b, VERIFIED tree df6bbd302f635cc81570a2832b2aa676e11aefa8, on main ebe019113 =
   #537; merge-tree clean on #537). **Replaces stack-531, decls-ui-rest and decls-recover** (held from j288 for UI/inv.cpp):
   their five commits, cherry-picked onto #536 with no conflict and rebased onto #537 (one conflict, D2GameApi.h's last
   lines, where small-decls also appended: both kept). UI/inv.cpp is equal with this branch alone and with lane1/txt-shared-2,
