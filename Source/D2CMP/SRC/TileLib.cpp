@@ -11,7 +11,6 @@
 struct D2PoolSystemStrc;
 struct D2CmpTileStrc;
 struct D2CmpTileProjectStrc;
-struct D2CmpTileLibraryStrc;
 struct D2CelDataHashEntryStrc;
 struct D2CelDataHashStrc;
 struct D2CmpFindTilesSubStrc;

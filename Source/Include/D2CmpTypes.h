@@ -20,7 +20,6 @@ struct D2CmpSpriteEntryStrc;
 struct D2CmpSpriteFileStrc;
 struct D2CmpLoadDescStrc;
 struct D2CmpDC6HeaderStrc;
-struct D2CmpTileLibraryStrc;
 struct D2CmpTileStrc;
 struct D2CmpBitCursorStrc;
 struct D2CofNodeStrc;
@@ -118,15 +117,6 @@ struct D2CmpDC6HeaderStrc
     D2CelStrc* pFrames[1]; // 0x18
     int unused0x1C[29]; // 0x1C
     AsyncData* pAsync; // 0x90
-};
-
-struct D2CmpTileLibraryStrc
-{
-    int dwVersion; // 0x00
-    unsigned int dwFlags; // 0x04
-    char szName[260]; // 0x08
-    int nBlocks; // 0x10C
-    D2TileLibraryEntryStrc* pBlocks; // 0x110
 };
 
 struct D2CmpTileStrc
@@ -266,7 +256,6 @@ D2_CHECK_SIZE(D2CmpSpriteEntryStrc, 0xB8);
 D2_CHECK_SIZE(D2CmpSpriteFileStrc, 0x20);
 D2_CHECK_SIZE(D2CmpLoadDescStrc, 0x1C);
 D2_CHECK_SIZE(D2CmpDC6HeaderStrc, 0x94);
-D2_CHECK_SIZE(D2CmpTileLibraryStrc, 0x114);
 D2_CHECK_SIZE(D2CmpTileStrc, 0x60);
 D2_CHECK_SIZE(D2CmpBitCursorStrc, 0x10);
 D2_CHECK_SIZE(D2CofNodeStrc, 0x20);

@@ -10,6 +10,7 @@
 
 #include "D2CmpTypes.h"
 #include "D2DrlgMaps.h"
+#include "D2CmpTileLib.h"
 
 #include "D2CmpCache.h"
 
@@ -39,7 +40,6 @@ struct D2PoolSystemStrc;
 
 struct D2SpriteCacheNodeStrc;
 
-struct D2TileLibraryHeaderStrc;
 
 struct D2CriticalSectionStrc;
 
@@ -53,7 +53,6 @@ struct D2TileListHeaderStrc;
 
 struct D2CmpTileStrc;
 
-struct D2CmpTileLibraryStrc;
 
 struct D2CmpValueObjStrc;
 
@@ -1909,15 +1908,15 @@ D2CmpTileStrc* __cdecl TileAlloc()
     return pTile;
 }
 
-D2TileLibraryHashStrc* __fastcall TileProjectBuildFindTable(D2CmpTileLibraryStrc* pLibrary)
+D2TileLibraryHashStrc* __fastcall TileProjectBuildFindTable(D2TileLibraryHeaderStrc* pLibrary)
 {
     D2TileLibraryHashStrc* pHash = sub_0060CDB0_AllocTileHash();
     D2_ASSERT(pHash, 0x3B9);
     D2_ASSERT(pLibrary, 0x3BA);
 
-    for (int i = 0; i < pLibrary->nBlocks; ++i)
+    for (int i = 0; i < pLibrary->nTiles; ++i)
     {
-        FindTileAddTile(pHash, &pLibrary->pBlocks[i]);
+        FindTileAddTile(pHash, &pLibrary->pFirst[i]);
     }
 
     return pHash;
