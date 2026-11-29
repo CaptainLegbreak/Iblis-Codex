@@ -13,7 +13,13 @@ own). tools/genheaders.py for the other modules' symbols; every touched unit bui
 tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane15/<topic>, newest main.
 
 ### Ready
-#- Sun Nov 29 03:26 PST 2026: **lane15/bnclient-decls** (72653dbaf, VERIFIED tree 6f7e9c62962a714a9774dc5f8f2024fb1bfb49db, on main 56d3ccf83 = #534;
+- Sun Nov 29 03:49:46 PST 2026: **lane15/glide-decls** (566bb0e24, VERIFIED tree 7ae4ae1c619ed7990d667d04e5f351f4b74ae1ff, on main 56d3ccf83 = #534;
+  merge-tree clean on #534; independent). D2Glide's glFloorCache, glPerspective, glSmack, glSprite, glSubtileCache and
+  glTextureCache drop 23 private copies of D2Glide's own symbols; 15 lines appended to D2Glide.h. glCore.cpp, glVertex.cpp,
+  Unknown_0050F910.cpp and Unknown_0050BD30.cpp are left to lane1/tdis-d2glide-ext, lane9/all-on-534, lane6/files-glblocks
+  and lane11/dup-data-1 (merging those three onto 566bb0e24 compiles all of D2Glide equal). Game.exe identical. Audit guard:
+  no count rose. Linkdebt vs #534: 10,568 -> 10,568.
+- Sun Nov 29 03:26 PST 2026: **lane15/bnclient-decls** (72653dbaf, VERIFIED tree 6f7e9c62962a714a9774dc5f8f2024fb1bfb49db, on main 56d3ccf83 = #534;
   merge-tree clean on #534; independent). D2BNClient's BNetGW.cpp, BnMessQueue.cpp, CACHE.CPP, grid.cpp and its Unknown_
   files: private copies of D2BNClient's own symbols go, with 55 new D2BNClient.h prototypes, exactly 128 names, so no
   includer moves mod 64 (BNNews.cpp flips with all 73 lines, 157 names; 18 copies wait). BnDownload.cpp and BnSend.cpp are
@@ -64,7 +70,7 @@ tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane
   disagreements whose callers' bytes depend on the narrow type.
 ### Claimed
 
-- Sun Nov 29 03:43:11 PST 2026: **lane15/glide-decls** (rebuilt on #534 as 566bb0e24, full build running): Source/D2Glide/Src's glFloorCache,
+- Sun Nov 29 03:43:11 PST 2026: **lane15/glide-decls** (Ready, 566bb0e24): Source/D2Glide/Src's glFloorCache,
   glPerspective, glSmack, glSprite, glSubtileCache, glTextureCache; 15 lines appended to D2Glide.h. The first version
   (e9ab2be67, VERIFIED but never posted) also touched glCore.cpp, glVertex.cpp and Unknown_0050F910.cpp, which conflict
   with lane1/tdis-d2glide-ext, lane9/all-on-534 and lane6/files-glblocks: those three files are left to them (their
