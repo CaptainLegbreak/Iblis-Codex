@@ -21,9 +21,9 @@ Lane 6 restarts for the rest of the day (COORDINATOR.md, "LANE 6 RESTARTS FOR TH
 
 ### Closing note (kept current; the day may end any time)
 
-- Sat Nov 28 15:06:19 PST 2026. **Merged today:** files-d2game (#517: CCmd.cpp and Monster.cpp take Unknown_0053EFC0/Unknown_00573470), files-d2launch (#518: Unknown_0042E5A0 into Unknown_0042E5D0). **Ready, not merged:** files-d2game-2 (a2q4.cpp takes ACT2Q4_GetAndUpdatePalaceNpcState), files-bnclient (two SRP-state functions into BnDownload.cpp). Placeholders outside D2Client: 110 -> 107 on #518.
+- Sat Nov 28 18:08 PST 2026. **Merged today:** files-d2game (#517: CCmd.cpp and Monster.cpp take Unknown_0053EFC0/Unknown_00573470), files-d2launch (#518: Unknown_0042E5A0 into Unknown_0042E5D0), files-d2game-2 and files-bnclient (#519/#520: a2q4.cpp takes ACT2Q4_GetAndUpdatePalaceNpcState; BnDownload.cpp takes 0x00521B50/0x00521B90). **Ready, not merged:** files-d2bnclient-2 (the rest of the logon object into Unknown_00521BF0.cpp). Placeholders outside D2Client: 108 on #522.
 - **No unfinished code:** every attempt that didn't build equal was reverted; there is no -wip branch. Each one is in the list below with what differed.
-- **What I'd look at next, for whoever picks this up:** (1) the Storm list templates: D2Hell's three placeholders and Storm's SBig internals all fail on private TSList/TSLink views; once they use Include/stpl.h's templates they can be tried again. (2) The D2BNClient object at 0x00521B00-0x0052329F (finding in the files-bnclient line). (3) The ERRORMANAGER_* functions at 0x00401000-0x0040524F belong with Fog's crash objects, not ErrorManager.cpp.
+- **What I'd look at next, for whoever picks this up:** (1) the Storm list templates: D2Hell's three placeholders and Storm's SBig internals all fail on private TSList/TSLink views; once they use Include/stpl.h's templates they can be tried again. (2) The ERRORMANAGER_* functions at 0x00401000-0x0040524F belong with Fog's crash objects, not ErrorManager.cpp.
 
 ### Left in place today, and why (the 110 outside D2Client)
 
