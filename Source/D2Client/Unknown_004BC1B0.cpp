@@ -842,7 +842,7 @@ int ListBoxImplementation::ClickScrollTrack(SMSGHANDLER_PARAMS* pMsg)
 
             nTopIndex = nSelectedIndex;
             SOUNDINST_PlaySound(1, 0, 0, 0, 0);
-            sub_004BE8D0_ClampTopToSelection();
+            ClampTopToSelection();
             return 1;
         }
 
