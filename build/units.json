@@ -13472,7 +13472,7 @@
     {
      "va": "0x00486370",
      "length": 601,
-     "name": "?INV_AppendItemFormulaText@@YGXPAUD2UnitStrc@@PAUD2ItemFormulaRecordStrc@@PAUUnicode@@@Z"
+     "name": "?INV_AppendItemFormulaText@@YGXPAUD2UnitStrc@@PAUD2ItemsTxt@@PAUUnicode@@@Z"
     },
     {
      "va": "0x004865D0",

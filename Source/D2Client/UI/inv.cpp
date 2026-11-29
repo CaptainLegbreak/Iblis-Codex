@@ -689,7 +689,6 @@ struct D2SetItemsTxt;
 
 struct D2InvCompGridStrc;
 
-struct D2ItemFormulaRecordStrc;
 
 extern const D2CoordStrc gSocketLayouts[][6]; // 0x006D91E8
 
@@ -734,17 +733,6 @@ D2InventoryGridInfoStrc gtNpcInvGrid; // 0x007BCB58
 
 D2InvRectStrc gtNpcInvRect; // 0x007BCBB0
 
-struct D2ItemFormulaRecordStrc
-{
-    char unk0x00[0x9E];
-    short nStat;
-    char unk0xA0[0x04];
-    unsigned int nCalc;
-    char unk0xA8[0x0C];
-    unsigned char nDescType;
-    char unk0xB5;
-    unsigned short wStringId;
-};
 
 
 
@@ -3121,7 +3109,7 @@ static void __stdcall INV_AppendAttackSpeed(Unicode* pText, D2UnitStrc* pItem)
 
 // build: symbol ??_H@YGXPAXIHP6EPAX0@Z@Z 0x00403040
 // 0x00486370
-static void __stdcall INV_AppendItemFormulaText(D2UnitStrc* pItem, D2ItemFormulaRecordStrc* pRecord, Unicode* pBuffer)
+static void __stdcall INV_AppendItemFormulaText(D2UnitStrc* pItem, D2ItemsTxt* pRecord, Unicode* pBuffer)
 {
     if (!pItem || !pRecord || !pRecord->nDescType)
     {
@@ -3147,8 +3135,8 @@ static void __stdcall INV_AppendItemFormulaText(D2UnitStrc* pItem, D2ItemFormula
     {
         char szValue[10];
         Unicode wszValue[10];
-        int nValue = ITEMMODS_EvaluateItemFormula(pPlayer, pItem, pRecord->nCalc);
-        switch (pRecord->nStat)
+        int nValue = ITEMMODS_EvaluateItemFormula(pPlayer, pItem, pRecord->dwCalc[0]);
+        switch (pRecord->wStat[0])
         {
         case 6:
         case 74:
@@ -3173,7 +3161,7 @@ static void __stdcall INV_AppendItemFormulaText(D2UnitStrc* pItem, D2ItemFormula
     {
         char szValue[10];
         Unicode wszValue[10];
-        int nValue = ITEMMODS_EvaluateItemFormula(pPlayer, pItem, pRecord->nCalc);
+        int nValue = ITEMMODS_EvaluateItemFormula(pPlayer, pItem, pRecord->dwCalc[0]);
         sub_005267E0(pBuffer, D2LANG_GetStringFromTblIndex(pRecord->wStringId));
         SStrPrintf(szValue, 10, gszFormatLd, nValue);
         sub_00526F20_ToUnicode(wszValue, szValue, 9);
@@ -3185,7 +3173,7 @@ static void __stdcall INV_AppendItemFormulaText(D2UnitStrc* pItem, D2ItemFormula
 
     case 4:
     {
-        int nValue = ITEMMODS_EvaluateItemFormula(pPlayer, pItem, pRecord->nCalc);
+        int nValue = ITEMMODS_EvaluateItemFormula(pPlayer, pItem, pRecord->dwCalc[0]);
         Unicode wszText[0x200];
         UNICODE_Sprintf(0x200, wszText, D2LANG_GetStringFromTblIndex(pRecord->wStringId), nValue);
         sub_00526700(pBuffer, wszText);
@@ -3504,7 +3492,7 @@ int __cdecl INV_IsNpcStateB()
     return 0;
 }
 
-void __stdcall sub_Q05_Emit_00486370(D2ItemFormulaRecordStrc* pRecord, Unicode* pOut)
+void __stdcall sub_Q05_Emit_00486370(D2ItemsTxt* pRecord, Unicode* pOut)
 {
     Unicode wszBuffer[0x400];
     INV_AppendItemFormulaText(gpHoverItem, pRecord, wszBuffer);
