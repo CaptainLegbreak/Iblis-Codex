@@ -428,7 +428,7 @@ void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char
 
 #define UNITFLAG_DOUPDATE 1
 
-struct D2ServerCallbacks;
+struct D2ServerCallbackFunctions;
 
 
 int __fastcall MONSTERUNIQUE_CheckMonTypeFlag(D2UnitStrc* pUnit, int nFlag); // 0x005A0180
@@ -437,7 +437,7 @@ typedef void (__fastcall* SUNIT_IterateFn)(D2GameStrc* pGame, D2UnitStrc* pUnit,
 
 
 
-extern D2ServerCallbacks* gpServerCallbacks; // 0x00883D50
+extern D2ServerCallbackFunctions* gpD2EventCallbackTable; // 0x00883D50
 
 extern const unsigned int gdwInvBitMasks[]; // 0x006CE2E8
 
