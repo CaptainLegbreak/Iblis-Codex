@@ -67535,7 +67535,7 @@
        "fn": true,
        "k": "ptr",
        "size": 4,
-       "spell": "void (__fastcall*)(D2GfxDataStrc* pData, int nPosX, int nPosY, void* pCropRect, int eDrawMode)"
+       "spell": "void (__fastcall*)(D2GfxDataStrc* pData, int nPosX, int nPosY, const D2BoundsStrc* pCropRect, int eDrawMode)"
       }
      ],
      [
@@ -68565,7 +68565,7 @@
        "fn": true,
        "k": "ptr",
        "size": 4,
-       "spell": "void (__fastcall*)(D2GfxDataStrc* pData, int nPosX, int nPosY, void* pCropRect, int eDrawMode)"
+       "spell": "void (__fastcall*)(D2GfxDataStrc* pData, int nPosX, int nPosY, const D2BoundsStrc* pCropRect, int eDrawMode)"
       }
      ],
      [
@@ -69564,7 +69564,7 @@
        "fn": true,
        "k": "ptr",
        "size": 4,
-       "spell": "void (__fastcall*)(D2GfxDataStrc* pData, int nPosX, int nPosY, void* pCropRect, int eDrawMode)"
+       "spell": "void (__fastcall*)(D2GfxDataStrc* pData, int nPosX, int nPosY, const D2BoundsStrc* pCropRect, int eDrawMode)"
       }
      ],
      [
@@ -70563,7 +70563,7 @@
        "fn": true,
        "k": "ptr",
        "size": 4,
-       "spell": "void (__fastcall*)(D2GfxDataStrc* pData, int nPosX, int nPosY, void* pCropRect, int eDrawMode)"
+       "spell": "void (__fastcall*)(D2GfxDataStrc* pData, int nPosX, int nPosY, const D2BoundsStrc* pCropRect, int eDrawMode)"
       }
      ],
      [

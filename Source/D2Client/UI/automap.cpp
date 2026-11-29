@@ -10,6 +10,7 @@
 #include "D2TxtTables.h"
 #include "D2Unicode.h"
 #include "D2Win32Types.h"
+#include "D2GfxTypes.h"
 #include "D2StormTypes.h"
 #include "D2ClientTypes.h"
 #include "D2ClientUi.h"
@@ -1389,14 +1390,6 @@ static inline int AUTOMAP_UnitHasFlag(D2UnitStrc* pUnit, unsigned int nFlag);
 
 
 
-
-struct D2CropRectStrc
-{
-    int nLeft;
-    int nRight;
-    int nTop;
-    int nBottom;
-};
 
 
 
@@ -2961,7 +2954,7 @@ void __fastcall AUTOMAP_DrawAutomapCells(D2AutomapCellStrc* pCell, D2AutomapDraw
             break;
         }
 
-        D2CropRectStrc tRect;
+        D2BoundsStrc tRect;
         switch (gnAutomapMode)
         {
         case 1:

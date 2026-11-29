@@ -227,7 +227,7 @@ static void __stdcall IMAGE_DrawTiled(const D2BoundsStrc* pDst, const D2BoundsSt
     const int nDstHeight = pDst->nBottom - pDst->nTop;
     if (nSrcWidth == nDstWidth && nSrcHeight == nDstHeight)
     {
-        TEXTURE_CelDrawClipped(pGfxData, pDst->nLeft - pSrc->nLeft, pDst->nBottom - pSrc->nBottom + 256, (void*)pDst, DRAWMODE_NORMAL);
+        TEXTURE_CelDrawClipped(pGfxData, pDst->nLeft - pSrc->nLeft, pDst->nBottom - pSrc->nBottom + 256, pDst, DRAWMODE_NORMAL);
         return;
     }
 
