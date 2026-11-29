@@ -462,9 +462,9 @@ void __cdecl D3DCORE_CloseAtExit(); // 0x006B5990
 
 void __cdecl D3D_InitDrawingGeometry(); // 0x006B80A0
 
-void __cdecl sub_006B96C0_BuildScaleTable(); // 0x006B96C0
+void __cdecl D3D_BuildScaleTable(); // 0x006B96C0
 
-void __cdecl sub_006B97D0_BuildScaleTable(); // 0x006B97D0
+void __cdecl D3D_BuildWideScaleTable(); // 0x006B97D0
 
 
 
@@ -2417,8 +2417,8 @@ int __fastcall D3DCORE_Init(int nArg1, int nArg2)
 
     atexit(D3DCORE_CloseAtExit);
     gbD3DInitialized = 1;
-    sub_006B96C0_BuildScaleTable();
-    sub_006B97D0_BuildScaleTable();
+    D3D_BuildScaleTable();
+    D3D_BuildWideScaleTable();
     D3D_InitDrawingGeometry();
     D3DSMACK_SmackInit();
     gpRenderCriticalSection = (D2CriticalSectionStrc*)FOG_Alloc(0x18, gszD3DCoreFile, 0x6EA, 0);
@@ -2565,7 +2565,7 @@ int __cdecl D3DCORE_GetModeFlag()
 }
 
 // 0x006B2F30
-void __fastcall sub_006B2F30_SetGlobal(int nValue)
+void __fastcall D3D_SetModeFlag(int nValue)
 {
     gnModeFlag = nValue;
 }

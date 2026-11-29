@@ -100,7 +100,7 @@ void __fastcall GDICORE_DrawAlpha(int nArg1, int nArg2, int a, int b, int c, uns
 }
 
 // 0x006C8C50
-void __fastcall sub_006C8C50_SetPixel(int nX, int nY, unsigned char nValue)
+void __fastcall GDI_SetPixel(int nX, int nY, unsigned char nValue)
 {
     if (nX >= 0 && nX < gnRenderWidth && nY >= 0 && nY < gnRenderHeight)
         gpBuffer_007C9154[gnRenderWidth * nY + nX] = nValue;
@@ -113,7 +113,7 @@ extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 
 extern int gnRenderHeight; // 0x007C913C
 
 void __fastcall GDI_UtilFilledRect(tagRECT* pRect, unsigned char nColor); // 0x006C90E0
-void __stdcall sub_006C9220_ClearBuffer(int bPartial); // 0x006C9220
+void __stdcall GDI_ClearBuffer(int bPartial); // 0x006C9220
 
 int gnRenderHeight; // 0x007C913C
 
@@ -273,7 +273,7 @@ void __fastcall GDI_UtilPoint(tagPOINT* pPoint, unsigned char nSize, unsigned ch
 }
 
 // 0x006C9220
-void __stdcall sub_006C9220_ClearBuffer(int bPartial)
+void __stdcall GDI_ClearBuffer(int bPartial)
 {
     if (bPartial)
     {
@@ -288,13 +288,13 @@ void __stdcall sub_006C9220_ClearBuffer(int bPartial)
 // 0x006C9270
 void __fastcall GDI_ClearScreen(int enabled)
 {
-    sub_006C9220_ClearBuffer(enabled);
+    GDI_ClearBuffer(enabled);
 }
 
 // 0x006C9280
-void __fastcall sub_006C9280_Apply(int enabled, unsigned char unusedRegister, int unusedA, int unusedB)
+void __fastcall GDI_ApplyClearBuffer(int enabled, unsigned char unusedRegister, int unusedA, int unusedB)
 {
-    sub_006C9220_ClearBuffer(enabled);
+    GDI_ClearBuffer(enabled);
 }
 
 extern "C" const char gszEmptyAssertText; // 0x006CC837
@@ -493,7 +493,7 @@ int __fastcall GDI_ShadowTileDraw(D2TileLibraryEntryStrc* pTile, int nPosX, int 
             if (nX >= nMinX && nX < nMaxX && nY >= -32 && nY < nMaxY)
             {
                 bDrawn = 1;
-                if (sub_006C8A50_GetBlendedShadows())
+                if (GDI_GetBlendedShadows())
                     gpTileDrawFunctions_007C914C->pfDrawShadowBlock(pTile->pBlocks[i].pData, nX, nY, 0xC0);
                 else
                     gpTileDrawFunctions_007C914C->pfDrawWallBlock(pTile->pBlocks[i].pData, nX, nY);

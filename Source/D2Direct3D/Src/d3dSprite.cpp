@@ -155,7 +155,7 @@ int* __stdcall sub_00601B10_GetCelTextureSlots(D2CelStrc* cel); // 0x00601B10
 
 
 
-void __fastcall sub_006B9780_SetColor(D2TLVertexStrc* pVertex, unsigned int nPacked, unsigned char nAlpha); // 0x006B9780
+void __fastcall D3D_SetColorPacked(D2TLVertexStrc* pVertex, unsigned int nPacked, unsigned char nAlpha); // 0x006B9780
 
 
 static int __stdcall D3DSPRITE_UploadTexture(D2SpriteInfoStrc* pInfo, int nMode, int nArg3, unsigned char nColor); // 0x006B5D40
@@ -583,7 +583,7 @@ static int __stdcall D3DSPRITE_DrawSpriteQuad(D2SpriteInfoStrc* pSprite, int nX,
     pVertices += gnVertexBufferPos;
     if (!nPaletteIndex && !bPalette)
     {
-        sub_006B9780_SetColor(pVertices, nColor, nAlpha);
+        D3D_SetColorPacked(pVertices, nColor, nAlpha);
     }
     else
     {
@@ -764,7 +764,7 @@ int __fastcall D3DSPRITE_DrawFlatSprite(D2GfxDataStrc* pData, int nX, int nY, un
 
 		D3DCORE_SetColorCombineMode(1);
 		D3DCORE_SetTextureFilterMode(1);
-		sub_006B9780_SetColor(pVertices, dwGamma, nAlpha);
+		D3D_SetColorPacked(pVertices, dwGamma, nAlpha);
 		pVertices[1].dwColor = pVertices[0].dwColor;
 		pVertices[2].dwColor = pVertices[0].dwColor;
 		pVertices[3].dwColor = pVertices[0].dwColor;

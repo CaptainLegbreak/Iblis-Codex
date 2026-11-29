@@ -33836,7 +33836,7 @@
     {
      "va": "0x00511DF0",
      "length": 32,
-     "name": "?sub_00511DF0_DDrawSetMode@@YIXH@Z"
+     "name": "?DDRAW_SetResolutionMode@@YIXH@Z"
     },
     {
      "va": "0x00511E10",
@@ -33846,7 +33846,7 @@
     {
      "va": "0x00511E80",
      "length": 301,
-     "name": "?sub_00511E80_ClipCel@@YIHPAUD2CelStrc@@HHPAUD2DDrawCelClipStrc@@PBUD2DDrawClipRectStrc@@@Z"
+     "name": "?DDRAW_ClipCel@@YIHPAUD2CelStrc@@HHPAUD2DDrawCelClipStrc@@PBUD2DDrawClipRectStrc@@@Z"
     },
     {
      "va": "0x00511FB0",
@@ -74011,7 +74011,7 @@
     {
      "va": "0x006B96C0",
      "length": 76,
-     "name": "?sub_006B96C0_BuildScaleTable@@YAXXZ"
+     "name": "?D3D_BuildScaleTable@@YAXXZ"
     },
     {
      "va": "0x006B9710",
@@ -74021,12 +74021,12 @@
     {
      "va": "0x006B9730",
      "length": 69,
-     "name": "?sub_006B9730_SetColor@@YIXPAUD2Object006B9730Strc@@EE@Z"
+     "name": "?D3D_SetColorIndexed@@YIXPAUD2Object006B9730Strc@@EE@Z"
     },
     {
      "va": "0x006B9780",
      "length": 72,
-     "name": "?sub_006B9780_SetColor@@YIXPAUD2Object006B9730Strc@@IE@Z"
+     "name": "?D3D_SetColorPacked@@YIXPAUD2Object006B9730Strc@@IE@Z"
     },
     {
      "va": "0x006B97D0",
@@ -75485,7 +75485,7 @@
     {
      "va": "0x006C8A50",
      "length": 9,
-     "name": "?sub_006C8A50_GetBlendedShadows@@YAHXZ"
+     "name": "?GDI_GetBlendedShadows@@YAHXZ"
     }
    ],
    "rank": 0
@@ -75539,7 +75539,7 @@
     {
      "va": "0x006C9280",
      "length": 9,
-     "name": "?sub_006C9280_Apply@@YIXHEHH@Z"
+     "name": "?GDI_ApplyClearBuffer@@YIXHEHH@Z"
     },
     {
      "va": "0x006C9290",
