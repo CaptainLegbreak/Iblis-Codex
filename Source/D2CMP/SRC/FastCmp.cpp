@@ -433,7 +433,7 @@ static void FASTCMP_HslToRgb(const D2HslStrc* pHsl, D2PalRgbaStrc* pRgb)
 void __stdcall DestroyD2Palette(void* pMemory)
 {
     if (pMemory)
-        sub_005179A4_FreeVirtualMemory(pMemory);
+        HELL_FreeVirtualMemory(pMemory);
 }
 
 // 0x00605210

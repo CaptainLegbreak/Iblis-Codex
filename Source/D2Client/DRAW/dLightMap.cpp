@@ -1309,7 +1309,7 @@ struct D2GfxLightStrc;
 // 0x00475C40
 unsigned char** __stdcall GFX_BuildLerpRowTable(unsigned int nCount, int nSteps)
 {
-    unsigned char** pTable = (unsigned char**)sub_00517993_VirtualAlloc((nSteps + 1) * nCount * nCount * sizeof(unsigned char*));
+    unsigned char** pTable = (unsigned char**)HELL_AllocExecutableMemory((nSteps + 1) * nCount * nCount * sizeof(unsigned char*));
     unsigned char** pOut = pTable;
     unsigned char nIndex;
     for (int i = 0; i < nCount; ++i)
@@ -1335,7 +1335,7 @@ void __fastcall DLIGHTMAP_FreeIfSet(void* pMemory)
 {
     if (pMemory)
     {
-        sub_005179A4_VirtualFree(pMemory);
+        HELL_FreeVirtualMemory(pMemory);
     }
 }
 
@@ -1344,7 +1344,7 @@ void __fastcall DLIGHTMAP_FreeIfSet(void* pMemory)
 // 0x00475D30
 unsigned char** __stdcall SCMD_BuildRampTable(unsigned int nSize, int nSteps)
 {
-    unsigned char** ppTable = (unsigned char**)sub_00517993_VirtualAlloc(nSize * nSize * nSteps * sizeof(unsigned char*));
+    unsigned char** ppTable = (unsigned char**)HELL_AllocExecutableMemory(nSize * nSize * nSteps * sizeof(unsigned char*));
     unsigned char** ppEntry = ppTable;
     for (int i = 0; i < nSize; ++i)
     {
@@ -1368,7 +1368,7 @@ void __fastcall sub_00475DE0_FreeIfSet(void* pMemory)
 {
     if (pMemory)
     {
-        sub_005179A4_VirtualFree(pMemory);
+        HELL_FreeVirtualMemory(pMemory);
     }
 }
 

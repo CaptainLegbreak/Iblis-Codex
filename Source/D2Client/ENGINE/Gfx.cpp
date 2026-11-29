@@ -3576,7 +3576,7 @@ static inline void GFX_SetPhaseActive(int bValue)
 // 0x00475B80
 unsigned char* __stdcall GFX_BuildLerpTable(unsigned int nCount, int nSteps)
 {
-    unsigned char* pTable = (unsigned char*)sub_00517993_VirtualAlloc(nCount * nCount * nSteps + 3);
+    unsigned char* pTable = (unsigned char*)HELL_AllocExecutableMemory(nCount * nCount * nSteps + 3);
     unsigned char* pOut = pTable;
     for (int i = 0; i < nCount; ++i)
     {

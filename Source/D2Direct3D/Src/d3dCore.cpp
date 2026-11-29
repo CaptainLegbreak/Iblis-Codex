@@ -2030,7 +2030,7 @@ static int __stdcall D3DCORE_DetectDirect3D(HINSTANCE hInstance)
         wc.lpszClassName = gszEnumerationClass;
         if (!RegisterClassA(&wc))
         {
-            sub_0051793E_FormatAndRaise(GetLastError());
+            FAULT_FormatAndRaise(GetLastError());
             return 0;
         }
 

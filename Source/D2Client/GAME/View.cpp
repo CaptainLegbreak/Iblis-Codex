@@ -325,7 +325,7 @@ void __fastcall VIEW_FreeIfSet(void* pMemory)
 {
     if (pMemory)
     {
-        sub_005179A4_VirtualFree(pMemory);
+        HELL_FreeVirtualMemory(pMemory);
     }
 }
 
@@ -370,15 +370,15 @@ void __cdecl VIEW_FreeLerpTables()
     D2_ASSERT(gpLerpTable32, 0xFC);
     D2_ASSERT(gppRampTable, 0xFD);
     D2_ASSERT(gpLerpTable40, 0xFE);
-    sub_005179A4_VirtualFree(gppLerpRows);
+    HELL_FreeVirtualMemory(gppLerpRows);
     if (gpLerpTable16)
-        sub_005179A4_VirtualFree(gpLerpTable16);
+        HELL_FreeVirtualMemory(gpLerpTable16);
     if (gpLerpTable32)
-        sub_005179A4_VirtualFree(gpLerpTable32);
+        HELL_FreeVirtualMemory(gpLerpTable32);
     if (gppRampTable)
-        sub_005179A4_VirtualFree(gppRampTable);
+        HELL_FreeVirtualMemory(gppRampTable);
     if (gpLerpTable40)
-        sub_005179A4_VirtualFree(gpLerpTable40);
+        HELL_FreeVirtualMemory(gpLerpTable40);
     gppLerpRows = 0;
     gpLerpTable16 = 0;
     gpLerpTable32 = 0;
