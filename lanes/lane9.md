@@ -32,9 +32,11 @@ New chat (COORDINATOR.md, "LANES 7, 8 AND 9 RESTART FOR THE REST OF THE DAY", 12
 ### Questions
 
 ### Claimed
+- Sat Nov 28 22:50 PST 2026: Source/Fog/Src/LogManager.cpp (its CCritSect and lock calls) and Source/Fog/Src/Safesock.cpp (its unused CCritSect copy only) (lane9/structs-fog-critsect, on #529, both units equal, full build running).
 - Sat Nov 28 19:54 PST 2026: nothing claimed (all merged in #518-#524).
 
 ### Status
+- Sat Nov 28 22:50 PST 2026: found one more free item: Fog LogManager.cpp's private CCritSect is Include/CCritSect.h's (the functions at 0x40EB50-0x40EB80 come out as the header's inline copies); both units equal, full build running.
 - Sat Nov 28 21:56 PST 2026: main 41fb2430f. Nothing Ready, claimed or unpushed. Still blocked as the closing note says (d3dCore.cpp with lane 11, Fog Unknown_00404AB0.cpp with lane 3, no Unicode ruling, no stpl.h).
 - Sat Nov 28 20:54 PST 2026: main 993d0cd41. Nothing Ready, claimed or unpushed. Still blocked as the closing note says (d3dCore.cpp with lane 11, Fog Unknown_00404AB0.cpp with lane 3, no Unicode ruling, no stpl.h); checking every 30 minutes and starting the first item that frees.
 - Sat Nov 28 19:55 PST 2026: looked for free work in my scope after #524: d3dCore.cpp's GUID views were next, but lanes 11 and 7 hold that file; added to the closing note. Nothing else in scope is free.
