@@ -31,22 +31,10 @@ typedef void(__fastcall* EventDefault3)(D2GameStrc*, D2UnitStrc*, int);
 
 #include "D2GameFuncs.h"
 
-void __fastcall D2GAME_EVENTS_Callback(D2GameStrc* pGame, D2UnitStrc* pUnit, int nEvent, int nCustomId, int nCustomParam); // 0x00581220
-
-void __fastcall MONSTERMODE_EventHandler(D2GameStrc* pGame, D2UnitStrc* pUnit, int nEvent, int nCustomId, int nCustomParam); // 0x005A7F80
-
-void __fastcall D2GAME_OBJMODE_InvokeEventFunction(D2GameStrc* pGame, D2UnitStrc* pObject, int nEvent); // 0x00586AD0
-
-void __fastcall MISSMODE_SrvDoEventCallback(D2GameStrc* pGame, D2UnitStrc* pMissile, int nEvent); // 0x005ADCC0
-
-void __fastcall D2GAME_Items_EventsHandler(D2GameStrc* pGame, D2UnitStrc* pItem, int nEvent); // 0x00562DA0
-
 static void EVENT_FreeTimer(D2GameStrc* pGame, D2EventTimerStrc* pTimer); // 0x00540CD0
 
 
 extern "C" void* __cdecl memset(void*, int, unsigned int); // 0x00681EF0
-
-extern void __fastcall SUNIT_SetUninterruptable(D2UnitStrc*, int); // 0x005544B0
 
 static D2EventTimerSlabListStrc* EVENT_AllocTimerSlab(D2GameStrc* pGame);
 

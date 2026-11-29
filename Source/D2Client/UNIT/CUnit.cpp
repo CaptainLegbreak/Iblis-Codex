@@ -334,7 +334,7 @@ extern "C" void* gpGidFileData; // 0x00882744
 
 extern "C" void* gpClhFileData; // 0x00882750
 
-const Unicode* __fastcall sub_00463810_GetMonsterName(D2UnitStrc* pUnit); // 0x00463810
+const Unicode* __fastcall CUNIT_GetMonsterName(D2UnitStrc* pUnit); // 0x00463810
 
 int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
 
@@ -545,7 +545,7 @@ unsigned char* __fastcall CUNIT_GetMonsterComponents(D2UnitStrc* pUnit)
 }
 
 // 0x00463810
-const Unicode* __fastcall sub_00463810_GetMonsterName(D2UnitStrc* pUnit)
+const Unicode* __fastcall CUNIT_GetMonsterName(D2UnitStrc* pUnit)
 {
     if (pUnit && pUnit->dwUnitType == UNIT_MONSTER && pUnit->pMonsterData)
         return pUnit->pMonsterData->wszMonName;
@@ -1649,7 +1649,7 @@ const Unicode* __fastcall CUNIT_GetUnitName(D2UnitStrc* pUnit)
     }
     case UNIT_MONSTER:
     {
-        pName = sub_00463810_GetMonsterName(pUnit);
+        pName = CUNIT_GetMonsterName(pUnit);
         if (!UNICODE_StrLen(pName))
         {
             return D2LANG_GetStringFromTblIndex(DATATBLS_GetMonStatsTxtRecord(pUnit->dwClassId)->wNameStr);

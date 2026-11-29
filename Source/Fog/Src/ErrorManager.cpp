@@ -500,7 +500,7 @@ void __cdecl ERRORMANAGER_LogSystemInfo(); // 0x004076B0
 
 void __cdecl ERRORMANAGER_ExitHandler(); // 0x00407F20
 
-extern unsigned int gdwInvBitMasks[]; // 0x006CE2E8
+extern const unsigned int gdwInvBitMasks[]; // 0x006CE2E8
 
 extern "C" const char gszExpansionMpq[]; // 0x006CD3A0
 

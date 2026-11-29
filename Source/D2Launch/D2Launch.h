@@ -12,6 +12,7 @@ struct D2ComInterfaceStrc;
 struct D2ConfigStrc;
 struct D2LaunchFuncsStrc;
 struct D2WinTextBoxStrc;
+struct D2WinEditBoxStrc;
 struct D2WinControlStrc;
 struct Unicode;
 struct D2ConfigStrc;
@@ -78,8 +79,8 @@ struct D2StatusStrc
 D2CelFileStrc* __fastcall ARCHIVE_LoadCellFile(const char* szFile, int nType); // 0x004FA9B0
 Unicode* __fastcall sub_005267E0(Unicode* pDst, const Unicode* pSrc); // 0x005267E0
 char* __fastcall UNICODE_ToAscii(char* szDest, const Unicode* pSource, int nCount); // 0x00526F70
-const Unicode* __fastcall sub_004FBB30_GetText(D2WinControlStrc* pControl); // 0x004FBB30
-const Unicode* __fastcall sub_004FDD90_GetEditText(D2WinControlStrc* pControl); // 0x004FDD90
+const Unicode* __fastcall sub_004FBB30_GetText(D2WinTextBoxStrc* pTextBox); // 0x004FBB30
+const Unicode* __fastcall sub_004FDD90_GetEditText(D2WinEditBoxStrc* pEditBox); // 0x004FDD90
 const char* __fastcall FOG_ResolveHostIPAddress(const char* szHostName); // 0x0040E0D0
 const char* __stdcall Realm(D2FuncRecordStrc* pRecord, int nIndex); // 0x005180E0
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(char* szOut, const char* szFormat, ...); // 0x006CC468
@@ -195,8 +196,8 @@ void __fastcall TEXTBOX_AddUtf8TextColored(D2WinControlStrc* pControl, const cha
 void __fastcall TEXTBOX_AddText(D2WinControlStrc* pControl, const Unicode* pText); // 0x004FD060
 void __fastcall sub_004FD830(D2WinControlStrc* pControl); // 0x004FD830
 void __fastcall sub_004FDA50(D2WinControlStrc* pControl); // 0x004FDA50
-void __fastcall sub_004FDAD0_SetKeyCallback(D2WinControlStrc* pControl, int (__stdcall* pfnCallback)(D2WinControlStrc*, int, const char*)); // 0x004FDAD0
-void __fastcall sub_004FDB00_SetEnterCallback(D2WinControlStrc* pControl, int (__stdcall* pfnCallback)(int)); // 0x004FDB00
+void __fastcall sub_004FDAD0_SetKeyCallback(D2WinEditBoxStrc* pEditBox, int (__stdcall* pfnCallback)(D2WinControlStrc*, int, const char*)); // 0x004FDAD0
+void __fastcall sub_004FDB00_SetEnterCallback(D2WinEditBoxStrc* pEditBox, int (__stdcall* pfnCallback)(int)); // 0x004FDB00
 void __fastcall sub_004FDD50_SetMaxLength(D2WinControlStrc* pControl, int nLength); // 0x004FDD50
 void __fastcall sub_004FDDD0_LinkTab(D2WinControlStrc* pControl, D2WinControlStrc* pNext); // 0x004FDDD0
 void __fastcall sub_004FFE10_SetTextA(D2WinControlStrc* pControl, const char* szText); // 0x004FFE10

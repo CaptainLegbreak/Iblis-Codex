@@ -63,7 +63,7 @@ struct D2ViewStrc
     void* pLerpTable32; // 0x34
     D2ViewGridStrc tGrid; // 0x38
 
-    void __thiscall sub_004DF510_DrawCellNodes(); // 0x004DF510
+    void __thiscall SKILLS_DrawCellNodes(); // 0x004DF510
 };
 
 D2_CHECK_SIZE(D2ViewCellStrc, 0x24);

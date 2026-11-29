@@ -24715,7 +24715,7 @@
      0,
      "0x007A0818",
      "source",
-     "gFirstRecordBlock_007A0818",
+     "gtMsgRecordChunkFirst",
      0,
      "data"
     ]
@@ -80560,6 +80560,32 @@
    "tail": "; // 0x006EA918",
    "type": "char",
    "va": "0x006EA918"
+  },
+  {
+   "alias": false,
+   "cname": null,
+   "declared": true,
+   "decorated": null,
+   "file": "Source/D2Common/INVENTORY/Unknown_0063E780.cpp",
+   "form": "declared",
+   "fwd": null,
+   "head": "extern int gData_00745580 = ",
+   "name": "gData_00745580",
+   "pointers": [],
+   "region": "data",
+   "size": 4,
+   "stars": 0,
+   "struct": null,
+   "tail": "; // 0x00745580",
+   "type": "int",
+   "va": "0x00745580",
+   "model": {
+    "k": "prim",
+    "kind": "s",
+    "name": "int",
+    "size": 4
+   },
+   "sourced": true
   },
   {
    "alias": false,

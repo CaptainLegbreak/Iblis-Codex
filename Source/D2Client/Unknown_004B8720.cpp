@@ -211,7 +211,7 @@ int __cdecl MONSTER_OpenWait()
 }
 
 // 0x004B8CB0
-void __cdecl sub_004B8CB0_BeginTradeWait()
+void __cdecl MONSTER_BeginTradeWait()
 {
     MSG_SendShorts(0x4F, 2, 0, 0);
     if (gnTradeState != 7)
@@ -223,7 +223,7 @@ void __cdecl sub_004B8CB0_BeginTradeWait()
 }
 
 // 0x004B9070
-void __cdecl sub_004B9070_SendPosition()
+void __cdecl MONSTER_SendPosition()
 {
     gnTradeState = 7;
     MSG_SendShorts(0x4F, 4, (unsigned short)(gdwPrimaryTradeGold >> 16), (unsigned short)gdwPrimaryTradeGold);
@@ -330,7 +330,7 @@ void __fastcall MONSTER_HandleTradePacket(const unsigned char* pPacket)
             {
                 if (!UI_SetUIVar(0x17, 0, 0))
                 {
-                    sub_004B8CB0_BeginTradeWait();
+                    MONSTER_BeginTradeWait();
                     return;
                 }
 
@@ -344,7 +344,7 @@ void __fastcall MONSTER_HandleTradePacket(const unsigned char* pPacket)
             return;
         }
 
-        sub_004B8CB0_BeginTradeWait();
+        MONSTER_BeginTradeWait();
         return;
 
     case 9:
@@ -382,7 +382,7 @@ void __fastcall MONSTER_HandleTradePacket(const unsigned char* pPacket)
             {
                 if (!UI_SetUIVar(0x17, 0, 0))
                 {
-                    sub_004B8CB0_BeginTradeWait();
+                    MONSTER_BeginTradeWait();
                     return;
                 }
 
@@ -394,7 +394,7 @@ void __fastcall MONSTER_HandleTradePacket(const unsigned char* pPacket)
             return;
         }
 
-        sub_004B8CB0_BeginTradeWait();
+        MONSTER_BeginTradeWait();
         return;
 
     case 2:
@@ -428,7 +428,7 @@ void __fastcall MONSTER_HandleTradePacket(const unsigned char* pPacket)
             return;
 
         default:
-            sub_004B8CB0_BeginTradeWait();
+            MONSTER_BeginTradeWait();
             return;
         }
 
@@ -468,7 +468,7 @@ void __fastcall MONSTER_HandleTradePacket(const unsigned char* pPacket)
             return;
 
         default:
-            sub_004B8CB0_BeginTradeWait();
+            MONSTER_BeginTradeWait();
             return;
         }
 
@@ -502,7 +502,7 @@ int __cdecl MONSTER_GetPrimaryTradeGold()
 
 
 // 0x004B90B0
-extern "C" void __cdecl sub_004B90B0_SendState()
+extern "C" void __cdecl MONSTER_SendState()
 {
     sub_00478600_SendPacket(0x4F, 7, 0, 0);
     gnTradeState = 3;
@@ -545,7 +545,7 @@ void __fastcall MONSTER_SendGoldRequest(unsigned long nGold)
 }
 
 // 0x004B9180
-int __cdecl sub_004B9180_PollWait()
+int __cdecl MONSTER_PollWait()
 {
     if (gnTradeState == 7)
     {

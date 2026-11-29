@@ -43,9 +43,7 @@ struct D2UiControlCStrc;
 
 struct D2RectStrc;
 
-struct D2SlotStrc;
 
-struct D2SlotOwnerStrc;
 
 struct D2MsgHandlerEntryStrc;
 
@@ -79,19 +77,6 @@ extern int gbAutomapPartyNames; // 0x007113E8
 D2CelFileStrc* gpBoxPiecesCel; // 0x007A2798
 
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
-
-struct D2SlotStrc
-{
-    int unk0x00;
-    int nClass;
-    int unk0x08;
-};
-
-struct D2SlotOwnerStrc
-{
-    char unk0x00[0x20];
-    D2SlotStrc* pSlots;
-};
 
 
 void __fastcall CUNIT_ForEachPlayer(void (__fastcall* pfnCallback)(D2UnitStrc*)); // 0x00464950
@@ -1158,7 +1143,7 @@ void __cdecl UI_DrawPartyTexts()
 }
 
 // 0x004535F0
-static inline void __stdcall UI_SetSlotClass(D2SlotOwnerStrc* pOwner, unsigned short wDefault, int nIndex, int nA, int nB)
+static inline void __stdcall UI_SetSlotClass(const D2PanelHotkeysStrc* pOwner, unsigned short wDefault, int nIndex, int nA, int nB)
 {
     if (nIndex == -1)
     {
@@ -1176,7 +1161,7 @@ static inline void __stdcall UI_SetSlotClass(D2SlotOwnerStrc* pOwner, unsigned s
         nValue = wDefault;
     }
 
-    pOwner->pSlots[nIndex].nClass = nValue;
+    pOwner->f_20[nIndex].nId = nValue;
 }
 
 static inline void SetHotkey(const D2PanelHotkeysStrc* pDesc, int nIndex, int nKeyFunc, int bSecondary, int nDefault)
@@ -1213,7 +1198,7 @@ static void UI_SetPanelHotkeys(const D2PanelHotkeysStrc* pDesc)
         SetHotkey(pDesc, pDesc->nIndex2C, 0x2C, 0x0, 0x57);
 }
 
-void __fastcall sub_M117_Emit_004535F0(D2SlotOwnerStrc* pOwner, int nIndex, int nA, int nB)
+void __fastcall sub_M117_Emit_004535F0(const D2PanelHotkeysStrc* pOwner, int nIndex, int nA, int nB)
 {
     UI_SetSlotClass(pOwner, 0x1234, nIndex, nA, nB);
 }
@@ -1746,7 +1731,7 @@ void __fastcall UI_OpenGoldPanel(int nMode)
 
     if (nMode == 2)
     {
-        sub_004B90B0_SendState();
+        MONSTER_SendState();
         return;
     }
     if (nMode == 3 || nMode == 7 || nMode == 6)

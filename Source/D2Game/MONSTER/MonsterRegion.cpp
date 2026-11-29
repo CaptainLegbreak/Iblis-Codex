@@ -39,8 +39,6 @@ struct D2MonStatsTxt;
 
 struct D2DataTablesStrc;
 
-extern D2DataTablesStrc* sgptDataTables; // 0x00744304
-
 extern const char gszMonsterRegion[]; // 0x006E0CF8
 
 extern "C" const char gszEmptyAssertText; // 0x006CC837
@@ -159,6 +157,7 @@ struct D2ObjOperateFnStrc;
 #include "D2QuestInfo.h"
 
 #include "D2GameFuncs.h"
+#include "D2CommonApi3.h"
 
 
 
@@ -167,8 +166,6 @@ typedef int (__stdcall* FARPROC)();
 
 
 
-
-int __fastcall MONSTERUNIQUE_CheckMonTypeFlag(D2UnitStrc* pUnit, int nFlag); // 0x005A0180
 
 
 #pragma pack(push, 1)
@@ -189,8 +186,6 @@ extern const D2UnkPlrMsgStrc gaUnitModeMessages[]; // 0x007319E8
 
 
 
-
-void __fastcall MONSTER_SetLevelId(D2UnitStrc* pUnit, int nLevelId); // 0x00573500
 
 
 extern const unsigned int gdwBitMasks[]; // 0x006CE268
@@ -286,9 +281,6 @@ typedef char QUESTINIT_check_info[sizeof(D2QuestInfoStrc) == 0x24 ? 1 : -1];
 extern D2QuestIntroTableStrc sgQuestIntro[];                                                  // 0x0073188C
 
 
-void __fastcall SEED_InitSeed(D2SeedStrc* pSeed);                                                           // 0x00650E30
-
-
 #define QUESTS_SEED_STEP_HIGH_FIRST(pSeed, nOut) { const unsigned __int64 lSeed_ = (unsigned __int64)(pSeed)->nHighSeed + (unsigned __int64)(pSeed)->nLowSeed * 0x6AC690C5; (pSeed)->nHighSeed = (unsigned int)(lSeed_ >> 32); (pSeed)->nLowSeed = (unsigned int)lSeed_; nOut = (unsigned int)lSeed_; }
 
 
@@ -309,8 +301,6 @@ struct D2CoordStrc;
 #define SUMMONER_FLAG 2
 
 
-
-void __fastcall MONSTER_ToggleSummonerFlag(D2UnitStrc* pUnit, int nFlag, int bSet); // 0x00573570
 
 
 extern const unsigned char gnSpawnMask; // 0x006CE268

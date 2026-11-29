@@ -30,7 +30,7 @@ struct D2RosterPetStrc
     int dwUnitId; // 0x08
     int dwOwnerId; // 0x0C
     int nArg10; // 0x10
-    int unused0x14[2]; // 0x14
+    int anValues[2]; // 0x14: INV_FindNodeValues reads them
     int nLifePercent; // 0x1C
     int bDead; // 0x20
     D2ClientEntryStrc tEntry; // 0x24

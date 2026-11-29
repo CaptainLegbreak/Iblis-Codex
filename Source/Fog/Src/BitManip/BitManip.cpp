@@ -19,7 +19,7 @@ extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(void); // 0x006CC260
 
-extern unsigned int gdwInvBitMasks[]; // 0x006CE2E8
+extern const unsigned int gdwInvBitMasks[]; // 0x006CE2E8
 
 extern int ganByteTable[256]; // 0x006CE398
 
@@ -635,21 +635,21 @@ char* __fastcall Int64ToString(char* szBuffer, unsigned int nBufferSize, __int64
     return szBuffer;
 }
 
-extern "C" const unsigned int gData_006CE268[32] = { // 0x006CE268
+extern const unsigned int gdwBitMasks[32] = { // 0x006CE268
     0x00000001, 0x00000002, 0x00000004, 0x00000008, 0x00000010, 0x00000020, 0x00000040, 0x00000080,
     0x00000100, 0x00000200, 0x00000400, 0x00000800, 0x00001000, 0x00002000, 0x00004000, 0x00008000,
     0x00010000, 0x00020000, 0x00040000, 0x00080000, 0x00100000, 0x00200000, 0x00400000, 0x00800000,
     0x01000000, 0x02000000, 0x04000000, 0x08000000, 0x10000000, 0x20000000, 0x40000000, 0x80000000
 };
-#pragma comment(linker, "/alternatename:?gdwBitMasks@@3PAIA=_gData_006CE268")
+#pragma comment(linker, "/alternatename:?gdwBitMasks@@3PAIA=?gdwBitMasks@@3QBIB")
 
-extern "C" const unsigned int gData_006CE2E8[32] = { // 0x006CE2E8
+extern const unsigned int gdwInvBitMasks[32] = { // 0x006CE2E8
     0xFFFFFFFE, 0xFFFFFFFD, 0xFFFFFFFB, 0xFFFFFFF7, 0xFFFFFFEF, 0xFFFFFFDF, 0xFFFFFFBF, 0xFFFFFF7F,
     0xFFFFFEFF, 0xFFFFFDFF, 0xFFFFFBFF, 0xFFFFF7FF, 0xFFFFEFFF, 0xFFFFDFFF, 0xFFFFBFFF, 0xFFFF7FFF,
     0xFFFEFFFF, 0xFFFDFFFF, 0xFFFBFFFF, 0xFFF7FFFF, 0xFFEFFFFF, 0xFFDFFFFF, 0xFFBFFFFF, 0xFF7FFFFF,
     0xFEFFFFFF, 0xFDFFFFFF, 0xFBFFFFFF, 0xF7FFFFFF, 0xEFFFFFFF, 0xDFFFFFFF, 0xBFFFFFFF, 0x7FFFFFFF
 };
-#pragma comment(linker, "/alternatename:?gdwInvBitMasks@@3PAIA=_gData_006CE2E8")
+#pragma comment(linker, "/alternatename:?gdwInvBitMasks@@3PAIA=?gdwInvBitMasks@@3QBIB")
 
 extern "C" const unsigned int gData_006CE368[9] = { // 0x006CE368
     0x00000000, 0x00000001, 0x00000003, 0x00000007, 0x0000000F, 0x0000001F, 0x0000003F, 0x0000007F,

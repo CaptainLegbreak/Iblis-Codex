@@ -1052,7 +1052,7 @@ void __fastcall SCMD_IgnorePacket(void* pPacket)
 // 0x0045C910
 void __fastcall SCMD_HandleLoadSuccessful(void* pPacket)
 {
-    sub_00477DA0_SendPacket6B();
+    INV_SendPacket6B();
 }
 
 // 0x0045CB90

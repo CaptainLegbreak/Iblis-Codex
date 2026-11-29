@@ -80,8 +80,6 @@ extern const unsigned int gdwBitMasks[32]; // 0x006CE268
 
 struct D2StaticPathStrc;
 
-D2UnitStrc* __fastcall SKILLS_CreateMissileAtOffset(D2GameStrc* pGame, int nMissileId, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel, int nX, int nY, int nTargetX, int nTargetY, int bCheckItemQuantity); // 0x0056ECB0
-
 
 
 enum D2C_Z09SkillConstants
@@ -102,13 +100,6 @@ enum D2C_Z09SkillConstants
 
 D2AiControlStrc* __fastcall AIGENERAL_GetAiControlFromUnit(D2UnitStrc* pUnit);                              // 0x00541860
 
-
-
-
-
-
-
-void __stdcall PATH_SetTargetPos(D2DynamicPathStrc* pPath, int nX, int nY);                   // 0x00648AD0
 
 
 

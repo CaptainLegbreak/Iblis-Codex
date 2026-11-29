@@ -20,8 +20,8 @@ struct D2UiCelFileStrc
 #pragma pack(push, 2)
 struct D2NpcButtonStrc
 {
-    int nId;
-    int bActive;
+    int bEnabled; // 1 while the button can be used
+    int bPressed; // the pressed state the panel reset clears
     unsigned short nTextId;
     int nMode;
     unsigned short nKey;

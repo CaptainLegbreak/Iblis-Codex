@@ -475,7 +475,7 @@ int __fastcall INV_IsInNpcPanelRect(int nX, int nY); // 0x00486E10
 
 void __stdcall INV_HandlePanelClick(SMSGHANDLER_PARAMS* pMsg); // 0x004912A0
 
-extern "C" void __cdecl sub_004B90B0_SendState(); // 0x004B90B0
+extern "C" void __cdecl MONSTER_SendState(); // 0x004B90B0
 
 int __fastcall SOUNDINST_PlaySound(int nSoundId, D2UnitStrc* pUnit, int nDelay, int nArg3, int nArg4); // 0x004B9A00
 
@@ -2054,7 +2054,7 @@ void __stdcall INV_OnStashButtonUp(SMSGHANDLER_PARAMS* pMsg)
         gbTradeAccepted = 0;
         gbPanelButtonClicked = 0;
         gbTradeCancelClicked = 0;
-        sub_004B90B0_SendState();
+        MONSTER_SendState();
         pMsg->bReturn = 1;
         pMsg->lResult = 0;
         SMsgBreakHandlerChain(pMsg);
@@ -2066,7 +2066,7 @@ void __stdcall INV_OnStashButtonUp(SMSGHANDLER_PARAMS* pMsg)
         if (gbTradeAccepted == 1)
         {
             gbTradeAccepted = 0;
-            sub_004B90B0_SendState();
+            MONSTER_SendState();
         }
         else
         {

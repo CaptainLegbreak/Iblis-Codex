@@ -1144,7 +1144,7 @@ void __stdcall TEXT_OnWaypointMouseUp(SMSGHANDLER_PARAMS* pMsg)
 {
     int nX = (unsigned short)pMsg->lParam;
     int nY = (unsigned short)((unsigned int)pMsg->lParam >> 16);
-    if (sub_0047F210_IsMouseInSlots())
+    if (ESCMENU_IsMouseInSlots())
         return;
 
     if (nX <= gnScreenWidth && nY <= gnScreenHeight - 0x31)

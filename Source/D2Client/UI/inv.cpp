@@ -7,7 +7,6 @@ struct D2ClientNotifyStrc;
 struct D2ItemStatCostTxt;
 struct D2StaticPathStrc;
 struct D2InventoryGridInfoStrc;
-struct RangeNode;
 struct LookupNode;
 
 // Pinned above the includes (docs/declaration-order.md): the function at 0x00488100 is equal unless
@@ -94,12 +93,6 @@ extern int gbPopupDismissed; // 0x007A5254
 
 static D2UnitStrc* gpHoverItem; // 0x007BCBF4
 
-struct D2ClientServiceStrc
-{
-    char unk0x00[0xD0];
-    int (__fastcall* pfnCall)(int nArg1, int nArg2, int nArg3, _FILETIME* pTime, int nArg5, int nArg6);
-};
-
 extern "C" const char gszEmptyAssertText; // 0x006CC837
 
 
@@ -144,7 +137,7 @@ void __fastcall TEXT_HandleEventMessage(D2GSPacketSrv5A* pPacket); // 0x0049EB10
 
 void __stdcall TEXT_KeyUpMsg(SMSGHANDLER_PARAMS* pMsg); // 0x004A1770
 
-void __cdecl sub_004B8CB0_BeginTradeWait(); // 0x004B8CB0
+void __cdecl MONSTER_BeginTradeWait(); // 0x004B8CB0
 
 void __fastcall sub_004DC2B0(void* pResource); // 0x004DC2B0
 
@@ -298,14 +291,6 @@ int __cdecl NPCMENU_IsGambleShop(); // 0x004B3500
 
 unsigned char gnMaxTab;                                                                            // 0x007BCC05
 
-struct RangeNode
-{
-    char gap00[0x204];
-    unsigned int start;
-    unsigned int size;
-    RangeNode* next;
-};
-
 struct LookupNode
 {
     char gap00[0x8];
@@ -315,12 +300,6 @@ struct LookupNode
     char gapAfterValue[0x10];
     LookupNode* next;
 };
-
-typedef char RangeNode_start[OFFSET(RangeNode,start)==0x204?1:-1];
-
-typedef char RangeNode_size[OFFSET(RangeNode,size)==0x208?1:-1];
-
-typedef char RangeNode_next[OFFSET(RangeNode,next)==0x20C?1:-1];
 
 typedef char LookupNode_key[OFFSET(LookupNode,key)==0x8?1:-1];
 
@@ -668,7 +647,6 @@ struct D2SetItemsTxt;
 
 struct D2InvCompGridStrc;
 
-struct D2ItemFormulaRecordStrc;
 
 extern const D2CoordStrc gSocketLayouts[][6]; // 0x006D91E8
 
@@ -713,17 +691,6 @@ D2InventoryGridInfoStrc gtNpcInvGrid; // 0x007BCB58
 
 D2InvRectStrc gtNpcInvRect; // 0x007BCBB0
 
-struct D2ItemFormulaRecordStrc
-{
-    char unk0x00[0x9E];
-    short nStat;
-    char unk0xA0[0x04];
-    unsigned int nCalc;
-    char unk0xA8[0x0C];
-    unsigned char nDescType;
-    char unk0xB5;
-    unsigned short wStringId;
-};
 
 
 
@@ -1028,7 +995,7 @@ int __fastcall AUTOMAP_IsCursorOverMiniPanelButton(SMSGHANDLER_PARAMS*); // 0x00
 
 void __cdecl INV_ResetEquipSounds(); // 0x0048A730
 
-extern "C" void __cdecl sub_004B90B0_SendState(); // 0x004B90B0
+extern "C" void __cdecl MONSTER_SendState(); // 0x004B90B0
 
 typedef int (__fastcall *D2BodyClickFn)(D2UnitStrc*,D2InventoryStrc*,int);
 
@@ -1476,7 +1443,7 @@ Unicode* __fastcall INV_PrefixColorCode(Unicode* pText, int nDigit)
 extern "C" { int gnFlag_007C02EC; } // 0x007C02EC
 
 // 0x00477CA0
-void __fastcall sub_00477CA0_SendPacket67(const char* szName)
+void __fastcall INV_SendPacket67(const char* szName)
 {
     D2ClientPacket67Strc tPacket;
     tPacket.nHeader = 0x67;
@@ -1520,7 +1487,7 @@ void __fastcall sub_00477CA0_SendPacket67(const char* szName)
 }
 
 // 0x00477DA0
-void __cdecl sub_00477DA0_SendPacket6B()
+void __cdecl INV_SendPacket6B()
 {
     D2SendPacket6BStrc tPacket;
     tPacket.nHeader = 0x6B;
@@ -1642,7 +1609,7 @@ void __fastcall INV_SendGameLogon(unsigned short wJoinId, int nServerHash)
 }
 
 // 0x00478010
-void __cdecl sub_00478010_SendPacket6A()
+void __cdecl INV_SendPacket6A()
 {
     unsigned char nHeader = 0x6A;
     CLIENT_Send(1, 0, &nHeader);
@@ -1850,7 +1817,7 @@ static int INV_IsInStashRect(int nX, int nY)
 }
 
 // 0x00483BA0
-static int sub_00483BA0_IsInRect(int nX, int nY)
+static int INV_IsInRect(int nX, int nY)
 {
     if (GAME_IsExpansion())
     {
@@ -3097,7 +3064,7 @@ static void __stdcall INV_AppendAttackSpeed(Unicode* pText, D2UnitStrc* pItem)
 
 // build: symbol ??_H@YGXPAXIHP6EPAX0@Z@Z 0x00403040
 // 0x00486370
-static void __stdcall INV_AppendItemFormulaText(D2UnitStrc* pItem, D2ItemFormulaRecordStrc* pRecord, Unicode* pBuffer)
+static void __stdcall INV_AppendItemFormulaText(D2UnitStrc* pItem, D2ItemsTxt* pRecord, Unicode* pBuffer)
 {
     if (!pItem || !pRecord || !pRecord->nDescType)
     {
@@ -3123,8 +3090,8 @@ static void __stdcall INV_AppendItemFormulaText(D2UnitStrc* pItem, D2ItemFormula
     {
         char szValue[10];
         Unicode wszValue[10];
-        int nValue = ITEMMODS_EvaluateItemFormula(pPlayer, pItem, pRecord->nCalc);
-        switch (pRecord->nStat)
+        int nValue = ITEMMODS_EvaluateItemFormula(pPlayer, pItem, pRecord->dwCalc[0]);
+        switch (pRecord->wStat[0])
         {
         case 6:
         case 74:
@@ -3149,7 +3116,7 @@ static void __stdcall INV_AppendItemFormulaText(D2UnitStrc* pItem, D2ItemFormula
     {
         char szValue[10];
         Unicode wszValue[10];
-        int nValue = ITEMMODS_EvaluateItemFormula(pPlayer, pItem, pRecord->nCalc);
+        int nValue = ITEMMODS_EvaluateItemFormula(pPlayer, pItem, pRecord->dwCalc[0]);
         sub_005267E0(pBuffer, D2LANG_GetStringFromTblIndex(pRecord->wStringId));
         SStrPrintf(szValue, 10, gszFormatLd, nValue);
         sub_00526F20_ToUnicode(wszValue, szValue, 9);
@@ -3161,7 +3128,7 @@ static void __stdcall INV_AppendItemFormulaText(D2UnitStrc* pItem, D2ItemFormula
 
     case 4:
     {
-        int nValue = ITEMMODS_EvaluateItemFormula(pPlayer, pItem, pRecord->nCalc);
+        int nValue = ITEMMODS_EvaluateItemFormula(pPlayer, pItem, pRecord->dwCalc[0]);
         Unicode wszText[0x200];
         UNICODE_Sprintf(0x200, wszText, D2LANG_GetStringFromTblIndex(pRecord->wStringId), nValue);
         sub_00526700(pBuffer, wszText);
@@ -3480,7 +3447,7 @@ int __cdecl INV_IsNpcStateB()
     return 0;
 }
 
-void __stdcall sub_Q05_Emit_00486370(D2ItemFormulaRecordStrc* pRecord, Unicode* pOut)
+void __stdcall sub_Q05_Emit_00486370(D2ItemsTxt* pRecord, Unicode* pOut)
 {
     Unicode wszBuffer[0x400];
     INV_AppendItemFormulaText(gpHoverItem, pRecord, wszBuffer);
@@ -4212,10 +4179,10 @@ static inline void __stdcall INV_ForwardTradeClick(int nArg1, int nArg2, int nAr
 // 0x00487BE0
 inline int __cdecl INV_ResetNpcButtons()
 {
-    gaNpcButtons[0].bActive = 0;
-    gaNpcButtons[1].bActive = 0;
-    gaNpcButtons[2].bActive = 0;
-    gaNpcButtons[3].bActive = 0;
+    gaNpcButtons[0].bPressed = 0;
+    gaNpcButtons[1].bPressed = 0;
+    gaNpcButtons[2].bPressed = 0;
+    gaNpcButtons[3].bPressed = 0;
     gnInvPanelMode = 1;
     D2InventoryStrc* pInventory = CUNIT_GetPlayerUnit()->pInventory;
     CURSOR_SetCursorItemState(INVENTORY_GetCursorItem(pInventory));
@@ -4227,10 +4194,10 @@ void __cdecl INV_ResetNpcButtonsFromPending()
 {
     if (gnInvPanelMode == 5)
     {
-        gaNpcButtons[0].bActive = 0;
-        gaNpcButtons[1].bActive = 0;
-        gaNpcButtons[2].bActive = 0;
-        gaNpcButtons[3].bActive = 0;
+        gaNpcButtons[0].bPressed = 0;
+        gaNpcButtons[1].bPressed = 0;
+        gaNpcButtons[2].bPressed = 0;
+        gaNpcButtons[3].bPressed = 0;
         gnInvPanelMode = 1;
         D2InventoryStrc* pInventory = CUNIT_GetPlayerUnit()->pInventory;
     CURSOR_SetCursorItemState(INVENTORY_GetCursorItem(pInventory));
@@ -4259,16 +4226,16 @@ void __cdecl INV_SelectFirstButton()
     gnSelectedShopButton = -1;
     for (int i = 0; i < gnButtonCount; ++i)
     {
-        if (gaNpcButtons[i].bActive)
+        if (gaNpcButtons[i].bPressed)
         {
             gnSelectedShopButton = i;
             break;
         }
     }
-    gaNpcButtons[0].bActive = 0;
-    gaNpcButtons[1].bActive = 0;
-    gaNpcButtons[2].bActive = 0;
-    gaNpcButtons[3].bActive = 0;
+    gaNpcButtons[0].bPressed = 0;
+    gaNpcButtons[1].bPressed = 0;
+    gaNpcButtons[2].bPressed = 0;
+    gaNpcButtons[3].bPressed = 0;
     gnInvPanelMode = 1;
     D2InventoryStrc* pInventory = CUNIT_GetPlayerUnit()->pInventory;
     CURSOR_SetCursorItemState(INVENTORY_GetCursorItem(pInventory));
@@ -4284,10 +4251,10 @@ void __cdecl INV_SetNpcStateMenuReturn()
 void __cdecl INV_ResetButtonsFromMenuReturn()
 {
     D2_ASSERT(gnInvPanelMode == 7, 0x1ED3);
-    gaNpcButtons[0].bActive = 0;
-    gaNpcButtons[1].bActive = 0;
-    gaNpcButtons[2].bActive = 0;
-    gaNpcButtons[3].bActive = 0;
+    gaNpcButtons[0].bPressed = 0;
+    gaNpcButtons[1].bPressed = 0;
+    gaNpcButtons[2].bPressed = 0;
+    gaNpcButtons[3].bPressed = 0;
     gnInvPanelMode = 1;
     D2InventoryStrc* pInventory = CUNIT_GetPlayerUnit()->pInventory;
     CURSOR_SetCursorItemState(INVENTORY_GetCursorItem(pInventory));
@@ -4301,7 +4268,7 @@ static void INV_SetRepairAllButton(int nButton)
     gaNpcButtons[nButton].nMode = 1;
     gaNpcButtons[nButton].nArg = 8;
     gaNpcButtons[nButton].nKey = 0x12;
-    gaNpcButtons[nButton].nId = 1;
+    gaNpcButtons[nButton].bEnabled = 1;
 }
 
 // 0x00487DE0
@@ -4311,7 +4278,7 @@ static void INV_SetRepairButton(int nButton)
     gaNpcButtons[nButton].nMode = 4;
     gaNpcButtons[nButton].nArg = 1;
     gaNpcButtons[nButton].nKey = 6;
-    gaNpcButtons[nButton].nId = 1;
+    gaNpcButtons[nButton].bEnabled = 1;
 }
 
 void __cdecl sub_M214_Emit_00487ED0()
@@ -4327,7 +4294,7 @@ static void INV_SetBuyButton(int nButton)
     gaNpcButtons[nButton].nMode = 2;
     gaNpcButtons[nButton].nArg = 3;
     gaNpcButtons[nButton].nKey = 2;
-    gaNpcButtons[nButton].nId = 1;
+    gaNpcButtons[nButton].bEnabled = 1;
 }
 
 // 0x00487E60
@@ -4337,7 +4304,7 @@ static void INV_SetSellButton(int nButton)
     gaNpcButtons[nButton].nMode = 3;
     gaNpcButtons[nButton].nArg = 4;
     gaNpcButtons[nButton].nKey = 4;
-    gaNpcButtons[nButton].nId = 1;
+    gaNpcButtons[nButton].bEnabled = 1;
 }
 
 // 0x00487EA0
@@ -4347,7 +4314,7 @@ static void INV_ClearButton(int nButton)
     gaNpcButtons[nButton].nMode = 1;
     gaNpcButtons[nButton].nArg = 1;
     gaNpcButtons[nButton].nKey = 0;
-    gaNpcButtons[nButton].nId = 0;
+    gaNpcButtons[nButton].bEnabled = 0;
 }
 
 void __stdcall sub_00486BD0_Emit(D2UnitStrc* pItem, D2InventoryGridInfoStrc* pGrid, unsigned int nX, unsigned int nY, int* pCellX, int* pCellY)
@@ -4387,7 +4354,7 @@ void __cdecl INV_SetupPanelButtons()
         gaNpcButtons[2].nMode = 1;
         gaNpcButtons[2].nArg = 1;
         gaNpcButtons[2].nKey = 0;
-        gaNpcButtons[2].nId = 0;
+        gaNpcButtons[2].bEnabled = 0;
     }
     else
     {
@@ -4422,7 +4389,7 @@ void __cdecl INV_SetupPanelButtons()
             gaNpcButtons[2].nMode = 4;
             gaNpcButtons[2].nArg = 1;
             gaNpcButtons[2].nKey = 6;
-            gaNpcButtons[2].nId = 1;
+            gaNpcButtons[2].bEnabled = 1;
             gaNpcButtons[3].nTextId = 0x276F;
             gaNpcButtons[3].nMode = 1;
             gaNpcButtons[3].nArg = 8;
@@ -4445,13 +4412,13 @@ void __cdecl INV_SetupPanelButtons()
         gnButtonCount = 4;
     }
 
-    gaNpcButtons[3].nId = 1;
+    gaNpcButtons[3].bEnabled = 1;
 // build: symbol ?gnButtonRow@* 0x0072215C
     gnButtonRow = 3;
-    gaNpcButtons[0].bActive = 0;
-    gaNpcButtons[1].bActive = 0;
-    gaNpcButtons[2].bActive = 0;
-    gaNpcButtons[3].bActive = 0;
+    gaNpcButtons[0].bPressed = 0;
+    gaNpcButtons[1].bPressed = 0;
+    gaNpcButtons[2].bPressed = 0;
+    gaNpcButtons[3].bPressed = 0;
 }
 
 // 0x004880F0
@@ -4816,7 +4783,7 @@ void __stdcall INV_NpcPanelButtonUpMsg(SMSGHANDLER_PARAMS* pMsg)
             for (int i = 0; i < gnButtonCount; ++i)
             {
                 D2NpcButtonStrc* pButton = &gaNpcButtons[i];
-                if (pButton->nId != 1)
+                if (pButton->bEnabled != 1)
                 {
                     continue;
                 }
@@ -4825,7 +4792,7 @@ void __stdcall INV_NpcPanelButtonUpMsg(SMSGHANDLER_PARAMS* pMsg)
                     && gnInvMouseX < gnPanelOffsetX + gaNpcButtonX[gnButtonRow][i] + 0x2D
                     && gnInvMouseY > sub_00488B00_PanelTop()
                     && gnInvMouseY < sub_00488B00_PanelTop() + 0x2C
-                    && pButton->bActive == 1)
+                    && pButton->bPressed == 1)
                 {
                     if (pButton->nMode == 9)
                     {
@@ -4887,9 +4854,9 @@ void __stdcall INV_NpcPanelButtonUpMsg(SMSGHANDLER_PARAMS* pMsg)
 
             for (int i = 0; i < gnButtonCount; ++i)
             {
-                if (gaNpcButtons[i].bActive == 1)
+                if (gaNpcButtons[i].bPressed == 1)
                 {
-                    gaNpcButtons[i].bActive = 0;
+                    gaNpcButtons[i].bPressed = 0;
                 }
             }
         }
@@ -4920,10 +4887,10 @@ void __stdcall INV_ConsumeMsg(SMSGHANDLER_PARAMS* pMsg)
 // 0x00488E10
 static void INV_SelectButtonByKey(int nKey)
 {
-    gaNpcButtons[0].bActive = gaNpcButtons[0].nKey == nKey;
-    gaNpcButtons[1].bActive = gaNpcButtons[1].nKey == nKey;
-    gaNpcButtons[2].bActive = gaNpcButtons[2].nKey == nKey;
-    gaNpcButtons[3].bActive = gaNpcButtons[3].nKey == nKey;
+    gaNpcButtons[0].bPressed = gaNpcButtons[0].nKey == nKey;
+    gaNpcButtons[1].bPressed = gaNpcButtons[1].nKey == nKey;
+    gaNpcButtons[2].bPressed = gaNpcButtons[2].nKey == nKey;
+    gaNpcButtons[3].bPressed = gaNpcButtons[3].nKey == nKey;
 }
 
 // 0x00488E70
@@ -5160,7 +5127,7 @@ void __stdcall INV_TradePanelMsg(SMSGHANDLER_PARAMS* pMsg)
     D2InventoryStrc* pInventory = CUNIT_GetPlayerUnit()->pInventory;
     if (!AUTOMAP_IsCursorOverMiniPanelButton(pMsg) && !INVENTORY_GetCursorItem(pInventory) && INV_IsInNpcPanelRect(nX, nY))
     {
-        sub_004B8CB0_BeginTradeWait();
+        MONSTER_BeginTradeWait();
         return;
     }
     if (!INV_IsInTradeGrid(nX, nY))
@@ -5182,7 +5149,7 @@ void __stdcall INV_TradePanelMsg(SMSGHANDLER_PARAMS* pMsg)
         {
             if (gbTradeCancelClicked && gbTradeCancelButtonDown)
             {
-                sub_004B8CB0_BeginTradeWait();
+                MONSTER_BeginTradeWait();
                 gbTradeCancelClicked = 0;
             }
             gbTradeCancelButtonDown = 0;
@@ -5213,7 +5180,7 @@ void __stdcall INV_TradePanelMsg(SMSGHANDLER_PARAMS* pMsg)
                 if (gbTradeAccepted == 1)
                 {
                     gbTradeAccepted = 0;
-                    sub_004B90B0_SendState();
+                    MONSTER_SendState();
                 }
             }
             else if (gbTradeCancelButtonDown && gbTradeCancelClicked)
@@ -5233,7 +5200,7 @@ void __stdcall INV_TradePanelMsg(SMSGHANDLER_PARAMS* pMsg)
     SMsgBreakHandlerChain(pMsg);
     if (gbTradeAccepted)
     {
-        sub_004B90B0_SendState();
+        MONSTER_SendState();
     }
     gbPanelButtonClicked = 0;
     gbTradeCancelClicked = 0;
@@ -5260,7 +5227,7 @@ void __stdcall INV_TradeCancelMsg(SMSGHANDLER_PARAMS* pMsg)
         pMsg->lResult = 0;
         SMsgBreakHandlerChain(pMsg);
         if (!UI_GetUIVarUnchecked(5))
-            sub_004B8CB0_BeginTradeWait();
+            MONSTER_BeginTradeWait();
     }
 }
 
@@ -8466,7 +8433,7 @@ AFTER_BODY:
             pMsg->bReturn=1;
             gbHoverInGrid=0;gbHoverInBodyLoc=0;gpHoverItem=0;gpLastHoverItem=0;
             SMsgBreakHandlerChain(pMsg);
-            if(result) sub_004B90B0_SendState();
+            if(result) MONSTER_SendState();
             return;
         }
         break;
@@ -8742,23 +8709,23 @@ void __stdcall INV_HandleNpcClick(SMSGHANDLER_PARAMS* msg)
         if(y>=top && y<=gtNpcInvRect.nBottom) {
             int hasSelected=0;int selected=0;int clicked=-1;
             for(int i=0;i<gnButtonCount;++i) {
-                if(gaNpcButtons[i].bActive==1) {selected=i;hasSelected=1;}
+                if(gaNpcButtons[i].bPressed==1) {selected=i;hasSelected=1;}
                 if(gnInvMouseX>gaNpcButtonX[gnButtonRow][i]+gnPanelOffsetX && gnInvMouseX<gaNpcButtonX[gnButtonRow][i]+gnPanelOffsetX+45 && gnInvMouseY>top && gnInvMouseY<gnPanelOffsetY+gnScreenHeight-0x41) clicked=i;
             }
             if(clicked!=-1) {
-                if(gaNpcButtons[clicked].nId==1) {
+                if(gaNpcButtons[clicked].bEnabled==1) {
                     SOUNDINST_PlaySound(1,0,0,0,0);
                     if(hasSelected==1) {
                         if(clicked==selected) {
-                            gaNpcButtons[clicked].bActive=0;gnInvPanelMode=1;
+                            gaNpcButtons[clicked].bPressed=0;gnInvPanelMode=1;
                             if(CUNIT_GetPlayerUnit()) {
                                 D2InventoryStrc* inventory=CUNIT_GetPlayerUnit()->pInventory;
                                 if(inventory && !INVENTORY_GetCursorItem(inventory)) CURSOR_SetCursorItemState(0);
                             }
                         } else {
-                            gaNpcButtons[clicked].bActive=1;gaNpcButtons[selected].bActive=0;
+                            gaNpcButtons[clicked].bPressed=1;gaNpcButtons[selected].bPressed=0;
                         }
-                    } else gaNpcButtons[clicked].bActive=1;
+                    } else gaNpcButtons[clicked].bPressed=1;
                     gbPanelButtonClicked=1;
                 } else {INV_ResetNpcButtons();gbPanelButtonClicked=0;}
             }
@@ -8880,7 +8847,7 @@ void __stdcall INV_StashButtonDownMsg(SMSGHANDLER_PARAMS* pMsg)
         gbStashButtonClicked = 0;
         return;
     }
-    if (sub_00483BA0_IsInRect(nX, nY))
+    if (INV_IsInRect(nX, nY))
     {
         gbStashGoldButtonDown = 0;
         gbTradeAcceptButtonDown = 0;
