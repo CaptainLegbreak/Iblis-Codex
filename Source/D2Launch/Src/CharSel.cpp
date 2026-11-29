@@ -288,6 +288,7 @@ int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
 #include "gen/data/Source/D2Launch/Src/CharSel/gnSelectionA.inc"
 #include "D2WinApi2.h"
 #include "D2BNClientApi.h"
+#include "D2WinControls.h"
 
 extern D2WinControlStrc* gpGatewayList;                                                                // 0x00779590
 
@@ -438,7 +439,7 @@ int gdwGlobal_00779DB8; // 0x00779DB8
 
 void __cdecl CHARSEL_InitCharList(); // 0x0043AE30
 
-int __fastcall TEXTBOX_AddLine(D2WinControlStrc* pTextBox, const Unicode* wszText, int nColor, char bIsWrapped, int nIndent); // 0x004FC9B0
+int __fastcall TEXTBOX_AddLine(D2WinTextBoxStrc* pTextBox, const Unicode* wszText, int nColor, char bIsWrapped, int nIndent); // 0x004FC9B0
 
 extern D2CelFileStrc* gpCharSelectBckgCelFile; // 0x00779768
 
@@ -1053,7 +1054,7 @@ void __cdecl CHARSEL_UpdateCharList()
 
             if (pEntry->nState == 2)
             {
-                TEXTBOX_AddLine(gapRowControls[nRow], D2LANG_GetStringFromTblIndex(0x2B3B), 1, 0, 0);
+                TEXTBOX_AddLine(static_cast<D2WinTextBoxStrc*>(gapRowControls[nRow]), D2LANG_GetStringFromTblIndex(0x2B3B), 1, 0, 0);
             }
             else if (!pEntry->nState)
             {
@@ -1111,15 +1112,15 @@ void __cdecl CHARSEL_UpdateCharList()
                 Unicode::strcpy(wszText, D2LANG_GetStringFromTblIndex(0xFD9));
                 Unicode::strcat(wszText, wszLevel);
                 Unicode::strcat(wszText, wszClass);
-                TEXTBOX_AddLine(gapRowControls[nRow], wszText, 0, 0, 0);
+                TEXTBOX_AddLine(static_cast<D2WinTextBoxStrc*>(gapRowControls[nRow]), wszText, 0, 0, 0);
 
                 if (pEntry->wFlags & 0x20)
                 {
-                    TEXTBOX_AddLine(gapRowControls[nRow], D2LANG_GetStringFromTblIndex(0x58CB), 2, 0, 0);
+                    TEXTBOX_AddLine(static_cast<D2WinTextBoxStrc*>(gapRowControls[nRow]), D2LANG_GetStringFromTblIndex(0x58CB), 2, 0, 0);
                 }
                 if (pEntry->nByte32E)
                 {
-                    TEXTBOX_AddLine(gapRowControls[nRow], D2LANG_GetStringFromTblIndex(0x2AAF), 4, 0, 0);
+                    TEXTBOX_AddLine(static_cast<D2WinTextBoxStrc*>(gapRowControls[nRow]), D2LANG_GetStringFromTblIndex(0x2AAF), 4, 0, 0);
                 }
 
                 const unsigned int nExpireTime = pEntry->nExpireTime;
@@ -1147,7 +1148,7 @@ void __cdecl CHARSEL_UpdateCharList()
                         }
                     }
                     UNICODE_Sprintf(100, wszText, D2LANG_GetStringFromTblIndex(nString), nDays);
-                    TEXTBOX_AddLine(gapRowControls[nRow], wszText, nColor, 0, 0);
+                    TEXTBOX_AddLine(static_cast<D2WinTextBoxStrc*>(gapRowControls[nRow]), wszText, nColor, 0, 0);
                 }
             }
 
