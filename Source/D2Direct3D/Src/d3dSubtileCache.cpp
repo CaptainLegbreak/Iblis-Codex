@@ -46,7 +46,6 @@ static void D3DSUBTILECACHE_SubtileCacheAppendUsed(D2SubtilePoolStrc* pList, D2S
 
 D2SubtilePoolEntryStrc* __fastcall D3DSUBTILECACHE_SubtileCacheUnlink(D2SubtilePoolStrc* pList, int nIndex);
 
-D2SubtilePoolEntryStrc* __fastcall D3DSUBTILECACHE_SubtileCacheUnlink(D2SubtilePoolStrc* pList); // 0x006BABD0
 
 struct D2CacheBindingStrc { int unk_00; short value; };
 
@@ -309,11 +308,11 @@ void __fastcall D3DSUBTILECACHE_SubtileCacheEvict(D2SubtilePoolStrc* pList)
 }
 
 // 0x006BAD70
-void __fastcall D3DSUBTILECACHE_SubtileCacheRelease(D2SubtilePoolStrc* pList)
+void __fastcall D3DSUBTILECACHE_SubtileCacheRelease(D2SubtilePoolStrc* pList, int nIndex)
 {
     if (pList->nInUse)
     {
-        D2SubtilePoolEntryStrc* pNode = D3DSUBTILECACHE_SubtileCacheUnlink(pList);
+        D2SubtilePoolEntryStrc* pNode = D3DSUBTILECACHE_SubtileCacheUnlink(pList, nIndex);
         if (pNode)
         {
             if (pNode->pOwner)
