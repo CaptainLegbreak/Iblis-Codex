@@ -196,8 +196,6 @@ static inline int ACT2Q2_CycleStatusIfDone(D2GameStrc* pGame, D2UnitStrc* pPlaye
     return 0;
 }
 
-int __fastcall QUESTS_CheckPlayerGUID(D2QuestDataStrc* pQuest, int dwGUID); // 0x005452C0
-
 
 // 0x00599590
 static bool __stdcall ACT2Q2_CheckItemsAndState(D2QuestDataStrc* pQuestData, D2UnitStrc* pUnit, unsigned char* pData)
