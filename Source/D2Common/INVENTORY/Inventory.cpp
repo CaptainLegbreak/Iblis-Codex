@@ -69,13 +69,9 @@ struct D2InventoryNodeStrc;
 
 struct D2CorpseStrc;
 
-
-
 struct D2SkillsTxt;
 
 struct D2SkillListStrc;
-
-
 
 struct AppearanceSix;
 
@@ -105,8 +101,6 @@ struct D2BeltsTxt;
 
 extern D2DataTablesStrc* sgptDataTables; // 0x00744304
 
-
-
 extern "C" int __fastcall sub_0045ADF0_GetX(D2UnitStrc* pItem); // 0x0045ADF0
 
 extern "C" int __fastcall sub_0045AE20_GetY(D2UnitStrc* pItem); // 0x0045AE20
@@ -123,12 +117,7 @@ void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char
 
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);
 
-
 int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char* szFile, int nLine, int n0); // 0x0040B480
-
-
-
-
 
 typedef unsigned short u16;
 
@@ -154,8 +143,6 @@ struct CodeEntry
 
 extern "C" const char gszEmptyAssertText; // 0x006CC837
 
-
-
 extern "C" __declspec(noreturn) void __cdecl exit(int); // 0x00681E09
 
 extern CodeEntry gTable_0096CC68[]; // 0x0096CC68
@@ -163,7 +150,6 @@ extern CodeEntry gTable_0096CC68[]; // 0x0096CC68
 u8 __stdcall ITEMS_GetBodyLocation(D2UnitStrc*); // 0x00627D40
 
 u8 __stdcall ITEMS_GetComponent(D2UnitStrc*); // 0x00628660
-
 
 unsigned char* __stdcall ITEMS_GetColor(D2UnitStrc* pPlayer, D2UnitStrc* pItem, unsigned char* pColor, int nTransType); // 0x0062C100
 
@@ -185,11 +171,7 @@ D2ItemDataTbl* __stdcall DATATBLS_GetItemDataTables(); // 0x00633590
 
 extern D2InventoryComponentItemTypeStrc gaComponentItemTypeMap[283]; // 0x00744CA8
 
-
-
-
 int __stdcall ITEMS_Is1Or2Handed(D2UnitStrc* pPlayer, D2UnitStrc* pItem); // 0x0062A1E0
-
 
 typedef int BOOL;
 
@@ -202,10 +184,6 @@ void __stdcall ITEMS_GetDimensions(D2UnitStrc* pItem, unsigned char* pWidth, uns
 BOOL __stdcall INVENTORY_GetFreePosition(D2InventoryStrc* pInventory, D2UnitStrc* pItem, int nInventoryRecordId, int* pFreeX, int* pFreeY, unsigned char nPage); // 0x0063B850
 
 void __stdcall DATATBLS_GetInventoryGridInfo(int nInventoryRecordId, int nUnused, D2InventoryGridInfoStrc* pInventoryGridInfo); // 0x0065C1F0
-
-extern unsigned char gabDirection64To16[64]; // 0x007455C0
-extern unsigned char gabDirection64To8[64]; // 0x00745600
-extern unsigned char gabDirection8To64[8]; // 0x00745640
 
 extern const signed char gaDirectionDeltaX[32]; // 0x006EA998
 
@@ -225,20 +203,15 @@ int __stdcall UNITS_GetBeltType(D2UnitStrc* pUnit); // 0x00621ED0
 
 int __stdcall STATLIST_UnitGetStatValue(D2UnitStrc* pUnit, int nStatId, unsigned short nLayer); // 0x00625480
 
-
 unsigned char __stdcall ITEMS_GetComponent(D2UnitStrc* pUnit); // 0x00628660
 
 int __stdcall ITEMS_ComparePotionTypes(D2UnitStrc* pItem1, D2UnitStrc* pItem2); // 0x00628A40
-
-
-
 
 unsigned int __stdcall ITEMS_CheckIfBeltable(D2UnitStrc* pItem); // 0x0062BAD0
 
 D2ItemsTxt* __stdcall DATATBLS_GetItemsTxtRecord(int nItemId); // 0x006335F0
 
 D2ItemsTxt* __stdcall DATATBLS_GetItemRecordFromItemCode(unsigned int dwCode, int* pItemId); // 0x00633640
-
 
 void __stdcall DATATBLS_GetBeltsTxtRecord(int nIndex, int bHigherRes, D2BeltsTxt* pRecord); // 0x00660CB0
 
@@ -268,7 +241,6 @@ void __stdcall UNITS_SetXForStaticUnit(D2UnitStrc* pUnit, int nX); // 0x00620470
 
 void __stdcall UNITS_SetYForStaticUnit(D2UnitStrc* pUnit, int nY); // 0x006204C0
 
-
 void __stdcall UNITS_FreeCollisionPath(D2UnitStrc* pUnit); // 0x00623830
 
 void __stdcall ITEMS_SetInvPage(D2UnitStrc* pItem, unsigned char nPage); // 0x00628280
@@ -276,7 +248,6 @@ void __stdcall ITEMS_SetInvPage(D2UnitStrc* pItem, unsigned char nPage); // 0x00
 void __stdcall ITEMS_SetOwnerId(D2UnitStrc* pItem, int nOwnerGUID); // 0x00629ED0
 
 int __stdcall INVENTORY_GetFreeBeltSlot(D2InventoryStrc* pInventory, D2UnitStrc* pItem, int* pFreeSlotId); // 0x0063C600
-
 
 void __stdcall DATATBLS_GetInventoryGridInfo(int nInventoryRecordId, int nUnused, D2InventoryGridInfoStrc* pInventoryGridInfo); // 0x0065C1F0
 
@@ -300,8 +271,6 @@ int __stdcall INVENTORY_GetWieldType(D2UnitStrc* pUnit, D2InventoryStrc* pInvent
 
 D2UnitStrc* __stdcall INVENTORY_GetFirstItem(D2InventoryStrc* pInventory);
 
-
-
 void* __fastcall FOG_ReallocPool(D2PoolSystemStrc* pMemPool, void* pMemory, int nSize, const char* szFile, int nLine, int n0); // 0x0040B4B0
 
 #define BODYLOC_LAST (13 - 1)
@@ -316,8 +285,6 @@ D2UnitStrc* __stdcall INVENTORY_GetEquippedItemByType(D2InventoryStrc* pInventor
 
 struct D2DynamicPathStrc;
 
-
-
 D2UnitStrc* __stdcall INVENTORY_GetItemFromInventoryPage(D2InventoryStrc* pInventory, int nGridX, int nGridY, int* pX, int* pY, int nInventoryRecordId, unsigned char nPage);
 
 static BOOL __stdcall INVENTORY_FindFreePositionBottomRightToTopLeftWithWeight(D2InventoryGridStrc* pInventoryGrid, int* pFreeX, int* pFreeY, unsigned char nItemWidth, unsigned char nItemHeight); // 0x0063B490
@@ -327,7 +294,6 @@ static BOOL __stdcall INVENTORY_FindFreePositionTopLeftToBottomRightWithWeight(D
 static void __stdcall INVENTORY_FillItemComponentGfxInfo(D2UnitStrc* unit, u8* firstOutput, u8* secondOutput, D2UnitStrc* item);
 
 int __stdcall ITEMS_CheckBodyLocation(D2UnitStrc* pItem, int nBodyLoc);                                     // 0x0062ED50
-
 
 int __stdcall INVENTORY_IsItemBodyLocFree(D2InventoryStrc* pInventory, D2UnitStrc* pItem, int nBodyLoc, int nInventoryRecordId); // 0x0063CB00
 
@@ -3816,31 +3782,6 @@ int __stdcall D2Common_11050(D2UnitStrc* pUnit, int a2)
     return *(short*)((char*)MONSTERS_GetMonStatsTxtRecordFromUnit(pUnit) + nOffset);
 }
 
-// 0x0063E780
-unsigned char __stdcall D2Common_11052(unsigned char nIndex)
-{
-    return gabDirection64To16[nIndex];
-}
-
-// 0x0063E7A0
-unsigned char __stdcall INVENTORY_GetEightWayDirection(unsigned char nIndex)
-{
-    return gabDirection64To8[nIndex];
-}
-
-// 0x0063E7C0
-unsigned char __stdcall D2Common_11054(unsigned char nIndex)
-{
-    return gabDirection8To64[nIndex];
-}
-
-// 0x0063E7E0
-void __stdcall INVENTORY_GetDirectionDelta(unsigned char nDirection, int* pX, int* pY)
-{
-    *pX = gaDirectionDeltaX[nDirection];
-    *pY = gaDirectionDeltaY[nDirection];
-}
-
 // 0x0063DFD0
 inline D2UnitStrc* __stdcall INVENTORY_UnitIsItem(D2UnitStrc* pItem)
 {
@@ -4266,21 +4207,5 @@ BOOL __stdcall INVENTORY_CanItemsBeTraded(D2PoolSystemStrc* pMemPool, D2UnitStrc
     INVENTORY_FreeInventory(pTradeInventory2);
     return bResult;
 }
-
-unsigned char gabDirection64To16[64] = { // 0x007455C0
-    0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4,
-    4, 4, 5, 5, 5, 5, 6, 6, 6, 6, 7, 7, 7, 7, 8, 8,
-    8, 8, 9, 9, 9, 9, 10, 10, 10, 10, 11, 11, 11, 11, 12, 12,
-    12, 12, 13, 13, 13, 13, 14, 14, 14, 14, 15, 15, 15, 15, 0, 0
-};
-
-unsigned char gabDirection64To8[64] = { // 0x00745600
-    0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2,
-    2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4,
-    4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 6, 6, 6, 6,
-    6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7, 7, 0, 0, 0, 0
-};
-
-unsigned char gabDirection8To64[8] = { 4, 12, 20, 28, 36, 44, 52, 60 }; // 0x00745640
 
 #include "gen/data/Source/D2Common/INVENTORY/Inventory.inc"
