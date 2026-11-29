@@ -471,7 +471,7 @@ struct D2GSPacketSrv5F
 
 
 
-void __fastcall sub_004B90D0(int nGold, unsigned char nOwner); // 0x004B90D0
+void __fastcall MONSTER_SetValue(int nGold, unsigned char nOwner); // 0x004B90D0
 
 
 
@@ -489,7 +489,7 @@ void __fastcall sub_004B90D0(int nGold, unsigned char nOwner); // 0x004B90D0
 
 
 
-void __fastcall sub_004B8CF0(const D2GSPacketSrv77* pPacket); // 0x004B8CF0
+void __fastcall MONSTER_HandleTradePacket(const D2GSPacketSrv77* pPacket); // 0x004B8CF0
 
 void __fastcall sub_004B9330_UniqueEvent(const D2GSPacketSrv89* pPacket); // 0x004B9330
 
@@ -604,7 +604,7 @@ extern "C" __declspec(dllimport) int __stdcall IsBadCodePtr(FARPROC lpfn); // 0x
 
 extern "C" __declspec(dllimport) short __stdcall GetKeyState(int nVirtKey); // 0x006CC45C
 
-void __fastcall sub_0049EB10(D2GSPacketSrv5A* pPacket); // 0x0049EB10
+void __fastcall TEXT_HandleEventMessage(D2GSPacketSrv5A* pPacket); // 0x0049EB10
 
 
 
@@ -2262,7 +2262,7 @@ void __fastcall SCMD_HandleAssignPlayer(const D2GSPacketSrv59* pPacket)
 void __fastcall SCMD_HandleEventMessage(const D2GSPacketSrv5A* pPacket)
 {
     D2GSPacketSrv5A tPacket = *pPacket;
-    sub_0049EB10(&tPacket);
+    TEXT_HandleEventMessage(&tPacket);
 }
 
 // 0x0045E4E0
@@ -2408,7 +2408,7 @@ void __fastcall SCMD_HandleRosterUpdate(const D2GSPacketSrv75* pPacket)
 // 0x0045E800
 void __fastcall SCMD_HandleTradeAction(const D2GSPacketSrv77* pPacket)
 {
-    sub_004B8CF0(pPacket);
+    MONSTER_HandleTradePacket(pPacket);
 }
 
 // 0x0045E810
@@ -2421,7 +2421,7 @@ void __fastcall SCMD_HandleTradePartnerName(const D2GSPacketSrv78* pPacket)
 // 0x0045E850
 void __fastcall SCMD_HandleGoldInTrade(const D2GSPacketSrv79* pPacket)
 {
-    sub_004B90D0(pPacket->dwGold, pPacket->bOwnGold);
+    MONSTER_SetValue(pPacket->dwGold, pPacket->bOwnGold);
 }
 
 // 0x0045E050

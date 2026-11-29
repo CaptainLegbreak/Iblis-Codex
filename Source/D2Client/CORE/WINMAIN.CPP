@@ -1807,7 +1807,7 @@ int __stdcall D2Win_10014_SetWndProc(WNDPROC wndProc); // 0x004F8FC0
 
 int __stdcall SCMD_WindowProc(void* hWnd, unsigned int uMessage, unsigned int wParam, int lParam); // 0x00451B30
 
-void* __stdcall sub_004FAC80(int nArg); // 0x004FAC80
+void* __stdcall D2Win_GetArchive(int nArg); // 0x004FAC80
 
 void __stdcall DATATBLS_LoadAllTxts(void* pArg, int bArg); // 0x00619300
 
@@ -1943,12 +1943,12 @@ int __stdcall WINMAIN_LauncherRun(void* hInstance, D2ConfigStrc* pRecord)
     D2WIN_Init();
     D2Win_10014_SetWndProc((WNDPROC)SCMD_WindowProc);
 // build: symbol ?FOG_IsExpansion@* 0x00408F20
-    if (!STRTABLE_LoadStringTables(sub_004FAC80(FOG_IsExpansion()), 0))
+    if (!STRTABLE_LoadStringTables(D2Win_GetArchive(FOG_IsExpansion()), 0))
         return 0;
     int nLanguage;
 // build: symbol ?STRTABLE_GetLanguageInfoField@* 0x00525260
     STRTABLE_GetLanguageInfoField(&nLanguage, 0);
-    DATATBLS_LoadAllTxts(sub_004FAC80(0), pRecord->dwGameType == 6);
+    DATATBLS_LoadAllTxts(D2Win_GetArchive(0), pRecord->dwGameType == 6);
 // build: symbol ?gnClientLaunchState@* 0x0070EE4C
     gnClientLaunchState = 3;
 // build: symbol ?gbExitApplication@* 0x0070EE8C
@@ -1959,7 +1959,7 @@ int __stdcall WINMAIN_LauncherRun(void* hInstance, D2ConfigStrc* pRecord)
         D2_ASSERT(gnClientLaunchState < 7, 0x28E);
         D2_ASSERT(gnClientLaunchState > 0, 0x28F);
     }
-    sub_004FA550();
+    D2WIN_Shutdown();
     DATATBLS_UnloadAllBins();
 // build: symbol ?STRTABLE_UnloadStringTables@* 0x00524E40
     STRTABLE_UnloadStringTables();

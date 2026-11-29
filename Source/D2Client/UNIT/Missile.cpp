@@ -129,7 +129,7 @@ int __fastcall SOUNDINST_PlaySound(int nSoundId, D2UnitStrc* pUnit, int nDelay, 
 
 int __fastcall SOUNDINST_GetSoundIdByHandle(void* pKey); // 0x004B9CA0
 
-void __fastcall sub_004BA790_ReleaseUnitSfx(void* pUnitSfx, D2UnitStrc* pUnit, int bForce); // 0x004BA790
+void __fastcall SOUNDINST_UpdateUnitHint(void* pUnitSfx, D2UnitStrc* pUnit, int bForce); // 0x004BA790
 
 
 
@@ -204,7 +204,7 @@ extern D2CltMissileModeStrc gaCltMissileModes[]; // 0x0072A350
 
 
 
-void __stdcall sub_00650840(D2UnitStrc* pUnit, int nValue); // 0x00650840
+void __stdcall D2Common_10226(D2UnitStrc* pUnit, int nValue); // 0x00650840
 
 unsigned short __stdcall PATH_GetCollidedWithMask(D2DynamicPathStrc* pDynamicPath); // 0x00648EB0
 
@@ -269,7 +269,7 @@ typedef char cc_M338_D2MissilesTxt_size[sizeof(D2MissilesTxt) == 0x1A4 ? 1 : -1]
 
 void __fastcall MISSILE_SpawnFollowUp(D2UnitStrc* pUnit, int nArg1, int nArg2, int nArg3);             // 0x004CE050
 
-void __stdcall PATH_SetTargetUnit(D2DynamicPathStrc* pPath, D2UnitStrc* pTargetUnit); // 0x00648B90
+void __stdcall PATH_SetPathTarget(D2DynamicPathStrc* pPath, D2UnitStrc* pTargetUnit); // 0x00648B90
 
 int __fastcall SKILLS_ScanFindUnit(D2UnitStrc* pUnit, int nX, int nY, int nRange, int nFlags, int nArg, int* pOut); // 0x004C5EB0
 
@@ -834,7 +834,7 @@ static void __stdcall MISSILE_SteerMissile(D2UnitStrc* pTarget, D2UnitStrc* pUni
     int nDistance;
     if (pTarget)
     {
-        PATH_SetTargetUnit(pPath, pTarget);
+        PATH_SetPathTarget(pPath, pTarget);
         MISSILE_SetTargetX(pUnit, 5);
         nDistance = DRLG_UnitEdgeDistance(pUnit, pTarget);
     }
@@ -847,7 +847,7 @@ static void __stdcall MISSILE_SteerMissile(D2UnitStrc* pTarget, D2UnitStrc* pUni
         const int nY = nOffsetY + GetUnitYPosition_Inline(pUnit);
         D2COMMON_10170_PathSetTargetPos(pPath, nX, nY);
         MISSILE_SetTargetX(pUnit, 6);
-        nDistance = UNITS_GetDistanceToCoordinates(pUnit, nX, nY);
+        nDistance = DRLG_GetDistanceToXY(pUnit, nX, nY);
     }
     if (nDistance < 0x19)
         D2Common_10142(pPath, pUnit, 0);
@@ -1574,7 +1574,7 @@ static void __stdcall MISSILE_SpawnHitBurst(int nCount, int nVelocity, int nGate
         {
             const int nTargetX = SEED_RollLimitedRandomNumberInline(&pMissile->pSeed, 2 * nSpread + 1) - nSpread + nX;
             const int nTargetY = SEED_RollLimitedRandomNumberInline(&pMissile->pSeed, 2 * nSpread + 1) - nSpread + nY;
-            if (UNITS_GetDistanceToCoordinates(pMissile, nTargetX, nTargetY) > 3)
+            if (DRLG_GetDistanceToXY(pMissile, nTargetX, nTargetY) > 3)
             {
                 tParams.nTargetX = nTargetX;
                 tParams.nTargetY = nTargetY;
@@ -2212,7 +2212,7 @@ void __fastcall MISSILE_CltDoDefault(D2UnitStrc* pMissile)
         void* pUnitSfx = UNITSND_FindUnitSfxInRange(pMissile, (short)pMissilesTxtRecord->wTravelSound);
         if (pUnitSfx)
         {
-            sub_004BA790_ReleaseUnitSfx(pUnitSfx, pMissile, 0);
+            SOUNDINST_UpdateUnitHint(pUnitSfx, pMissile, 0);
         }
     }
 
@@ -2337,7 +2337,7 @@ void __fastcall MISSILE_CltDoLightGrow(D2UnitStrc* pMissile)
     {
         void* pHint = UNITSND_GetLinkFirst(pMissile);
         if (pHint)
-            sub_004BA790_ReleaseUnitSfx(pHint, pMissile, 1);
+            SOUNDINST_UpdateUnitHint(pHint, pMissile, 1);
 
         if (pMissilesTxtRecord->wProgSound > 0)
             SOUNDINST_PlaySound(pMissilesTxtRecord->wProgSound, pMissile, 0, 0, 0);
@@ -5488,7 +5488,7 @@ void __fastcall MISSILE_CltDoCommon(D2UnitStrc* pMissile)
         }
         D2DynamicPathStrc* pDynamicPath = pMissile->pDynamicPath;
         if (PATH_GetVelocity(pDynamicPath))
-            sub_00650840(pMissile, GAME_GetPathFrame());
+            D2Common_10226(pMissile, GAME_GetPathFrame());
         MISSILE_SetCurrentFrame(pMissile, MISSILE_GetCurrentFrame(pMissile) - 1);
         if (MISSILE_GetCurrentFrame(pMissile) <= 0)
         {
@@ -6057,7 +6057,7 @@ D2UnitStrc* __fastcall MISSILE_CltMissileHit(D2UnitStrc* pMissile, D2UnitStrc* p
         {
             void* pUnitSfx = UNITSND_FindUnitSfxInRange(pMissile, nProgSfx);
             if (pUnitSfx)
-                sub_004BA790_ReleaseUnitSfx(pUnitSfx, pMissile, 0);
+                SOUNDINST_UpdateUnitHint(pUnitSfx, pMissile, 0);
         }
 
         D2GfxLightStrc* pLight = UNITS_ResetLightMap(pMissile);
@@ -6368,7 +6368,7 @@ D2UnitStrc* __fastcall MISSILE_CreateClientMissile(D2MissileStrc* pMissileParams
 
     if (pTarget)
     {
-        PATH_SetTargetUnit(pPath, pTarget);
+        PATH_SetPathTarget(pPath, pTarget);
     }
     else
     {
@@ -6400,7 +6400,7 @@ D2UnitStrc* __fastcall MISSILE_CreateClientMissile(D2MissileStrc* pMissileParams
 
     if (pMissileParams->dwFlags & 0x400)
     {
-        unsigned int nDistance = UNITS_GetDistanceToCoordinates(pMissile, nTargetX, nTargetY);
+        unsigned int nDistance = DRLG_GetDistanceToXY(pMissile, nTargetX, nTargetY);
         if (!nDistance)
         {
             nDistance = 1;

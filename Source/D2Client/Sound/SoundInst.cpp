@@ -23,7 +23,7 @@ extern "C" __declspec(noreturn) void __cdecl exit(int nCode);                   
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
 
-int __fastcall sub_004DF900_GetSoundPosition(void* pSound);                                                 // 0x004DF900
+int __fastcall SOUNDINST_GetSlotSampleCount(void* pSound);                                                 // 0x004DF900
 
 void __fastcall SOUNDINST_ArmHint(int nKey, int nGroup, int nOffset, unsigned int nCount);               // 0x004B9EF0
 
@@ -77,9 +77,9 @@ D2ClientSoundStrc* __stdcall SOUNDINST_FindOldestEntry(int nGroup, D2UnitStrc* p
 
 void __fastcall UNITSND_RemoveUnitHint(D2UnitStrc* pUnit, int nHandle); // 0x004CA8D0
 
-void __fastcall sub_004DFC20(void* pStream); // 0x004DFC20
+void __fastcall SOUNDINST_UpdateSoundSlot(void* pStream); // 0x004DFC20
 
-void* __fastcall sub_004E01B0(D2ClientSoundStrc* pSound); // 0x004E01B0
+void* __fastcall SOUNDINST_PlaySlotSound(D2ClientSoundStrc* pSound); // 0x004E01B0
 
 
 void __fastcall D2SOUNDUTIL_ListAddHead(void* ppList, void* pData); // 0x00516950
@@ -122,7 +122,7 @@ struct D2TimedHintEntryStrc
 
 extern D2TimedHintNodeStrc* gpClientSoundList; // 0x007C5458
 
-int __fastcall sub_004DFA40_IsSoundPlaying(void* pSound);                                                   // 0x004DFA40
+int __fastcall SOUNDINST_IsSlotPlaying(void* pSound);                                                   // 0x004DFA40
 
 // 0x004B93F0
 D2ClientSoundStrc* __cdecl SOUNDINST_AllocSoundEntry()
@@ -217,7 +217,7 @@ int __fastcall SOUNDINST_IsHintPlaying(int nKey)
             if (pEntry->nKey == nKey)
             {
                 void* pSound = pEntry->pSound;
-                if (pSound && SOUNDINST_IsTypeOneSound(nKey) && sub_004DFA40_IsSoundPlaying(pSound))
+                if (pSound && SOUNDINST_IsTypeOneSound(nKey) && SOUNDINST_IsSlotPlaying(pSound))
                 {
                     return 1;
                 }
@@ -632,7 +632,7 @@ int __fastcall SOUNDINST_GetPosition(int nKey)
             if (pEntry->nHandle == nKey)
             {
                 D2_ASSERT(pEntry->pStream, 0x45A);
-                return sub_004DF900_GetSoundPosition(pEntry->pStream);
+                return SOUNDINST_GetSlotSampleCount(pEntry->pStream);
             }
         }
     }
@@ -1065,7 +1065,7 @@ void __fastcall SOUNDINST_UpdateSounds(unsigned int nTick)
                     pSound->nVolume = 0;
                 }
 
-                pSound->pStream = sub_004E01B0(pSound);
+                pSound->pStream = SOUNDINST_PlaySlotSound(pSound);
                 if (pSound->pStream)
                 {
                     pSound->nType = 1;
@@ -1091,7 +1091,7 @@ void __fastcall SOUNDINST_UpdateSounds(unsigned int nTick)
             D2_ASSERT(pSound->pStream, 0x3F3);
             if ((!pTxt->nDuration || nTick - pSound->dwStartTick <= pTxt->nDuration) && bAudible && !(pSound->fDistance > fRangeSq))
             {
-                sub_004DFC20(pSound->pStream);
+                SOUNDINST_UpdateSoundSlot(pSound->pStream);
                 if (pTxt->nState == 2)
                     SOUNDHDR_TouchCacheEntry(pSound->nSoundId);
             }

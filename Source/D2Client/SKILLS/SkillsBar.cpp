@@ -77,7 +77,7 @@ extern "C" D2CharStatsTxt* __fastcall INV_GetCharStatsTxtRecord(int nClass); // 
 
 
 
-void __stdcall PATH_SetTargetUnit(D2DynamicPathStrc* pPath, D2UnitStrc* pTargetUnit); // 0x00648B90
+void __stdcall PATH_SetPathTarget(D2DynamicPathStrc* pPath, D2UnitStrc* pTargetUnit); // 0x00648B90
 
 D2ActiveRoomStrc* __fastcall COLLISION_GetRoomBySubTileCoordinates(D2ActiveRoomStrc* pRoom, int nSubtileX, int nSubtileY); // 0x00463740
 
@@ -90,7 +90,7 @@ void __stdcall PATH_SetUnitDeadCollision(D2UnitStrc* pUnit, int nArg); // 0x0064
 int __fastcall SOUNDINST_PlaySound(int nSoundId, D2UnitStrc* pUnit, int nDelay, int nArg3, int nArg4); // 0x004B9A00
 
 
-D2UnitStrc* __fastcall sub_004C5EB0_FindDestination(D2UnitStrc* pUnit, int nX, int nY, int nRange, int nArg5, int nUnitId, int nArg7); // 0x004C5EB0
+D2UnitStrc* __fastcall SKILLS_ScanFindUnit(D2UnitStrc* pUnit, int nX, int nY, int nRange, int nArg5, int nUnitId, int nArg7); // 0x004C5EB0
 
 
 
@@ -376,7 +376,7 @@ void __fastcall SKILLSBAR_SetLobVelocity(D2UnitStrc* pUnit, D2SkillStrc* pSkill)
         return;
     }
 
-    int nDistance = UNITS_GetDistanceToCoordinates(pUnit, nX, nY);
+    int nDistance = DRLG_GetDistanceToXY(pUnit, nX, nY);
     if (nDistance < 1)
     {
         nDistance = 1;
@@ -451,7 +451,7 @@ static void __stdcall SKILLSBAR_LeapBounceFromTarget(D2UnitStrc* pUnit, D2SkillS
     PATH_RecacheRoomIfNeeded(pPath);
     PATH_SetNewDistance(pPath, 5);
     PATH_SetStepNum(pPath, 1);
-    PATH_SetTargetUnit(pPath, 0);
+    PATH_SetPathTarget(pPath, 0);
 
     nX = 3 * nX - 2 * CLIENTS_GetUnitXInline(pTarget);
     nY = 3 * nY - 2 * CLIENTS_GetUnitYInline(pTarget);
@@ -552,7 +552,7 @@ static int __stdcall SKILLSBAR_UpdateLeap(D2UnitStrc* pUnit, D2SkillStrc* pSkill
             if (nBaseId == MONSTER_SANDLEAPER1)
                 nFrame = 8;
             else if (nBaseId == MONSTER_ANCIENTBARB1)
-                nFrame = (unsigned int)UNITS_GetDistanceToCoordinates(pUnit, nX, nY) < 2 ? 12 : 10;
+                nFrame = (unsigned int)DRLG_GetDistanceToXY(pUnit, nX, nY) < 2 ? 12 : 10;
 
             UNITS_SetAnimationFrame(pUnit, nFrame);
             pUnit->dwFrameCountPrecise = (pUnit->dwFrameCountPrecise & 0xFFFFFF00) + 0x100;
@@ -587,7 +587,7 @@ static int __stdcall SKILLSBAR_UpdateLeap(D2UnitStrc* pUnit, D2SkillStrc* pSkill
 void __fastcall SKILLSBAR_ResetLeapCollision(D2UnitStrc* pUnit)
 {
     D2DynamicPathStrc* const pPath = pUnit->pDynamicPath;
-    const int nFootprint = PATH_GetFootprintCollisionMask(pPath);
+    const int nFootprint = PATH_GetFootprintCollisionMaskExported(pPath);
     const int nUnitType = pUnit ? pUnit->dwUnitType : UNIT_INVALID;
     const int nMask = nUnitType == UNIT_MONSTER ? 0x100 : 0x80;
     if (nFootprint == nMask)
@@ -715,7 +715,7 @@ int __fastcall SKILLSBAR_SkillCltDoLeapAttack(D2UnitStrc* pUnit, int nSkillId, i
             if (nTargetType != UNIT_INVALID)
                 pTarget = CUNIT_FindClientUnit(nTargetId, nTargetType);
             if (!pTarget)
-                pTarget = sub_004C5EB0_FindDestination(pUnit, 0, 0, 3, 0, -1, 0);
+                pTarget = SKILLS_ScanFindUnit(pUnit, 0, 0, 3, 0, -1, 0);
 
             if (pTarget)
             {

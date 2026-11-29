@@ -60,7 +60,7 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount();
 int __fastcall SKILLS_StartSkillOnUnit(D2UnitStrc* pUnit, D2ClientSkillArgsStrc* pArgs); // 0x004C6EB0
 
 
-void __stdcall PATH_SetTargetUnit(D2DynamicPathStrc* pPath, D2UnitStrc* pTargetUnit); // 0x00648B90
+void __stdcall PATH_SetPathTarget(D2DynamicPathStrc* pPath, D2UnitStrc* pTargetUnit); // 0x00648B90
 
 extern unsigned int gdwBitMasks[]; // 0x006CE268
 
@@ -315,7 +315,7 @@ int __fastcall UNITMODE_SetPathTargetUnit(D2UnitStrc* pUnit, int nUnitType, int 
 {
     D2DynamicPathStrc* pPath = pUnit->pDynamicPath;
     D2UnitStrc* pTarget = CUNIT_FindClientUnit(nUnitId, nUnitType);
-    PATH_SetTargetUnit(pPath, pTarget);
+    PATH_SetPathTarget(pPath, pTarget);
     if (!pTarget)
     {
         return 0;
@@ -425,7 +425,7 @@ void __fastcall UNITMODE_InteractWithUnit(unsigned short nType, int nUnitId)
     {
     case 2:
     {
-        PATH_SetTargetUnit(pPlayer->pDynamicPath, 0);
+        PATH_SetPathTarget(pPlayer->pDynamicPath, 0);
         int bSelectable = 0;
         if (pUnit)
         {

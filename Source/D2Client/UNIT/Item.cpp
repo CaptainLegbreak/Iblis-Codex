@@ -106,7 +106,7 @@ D2GfxMotionStrc* __fastcall GFX_GetGfxMotion(D2UnitStrc* pUnit); // 0x0046F060
 
 void __fastcall CURSOR_SetCursorItemState(D2UnitStrc* pItem); // 0x00468070
 
-int __fastcall sub_00480C10_DispatchUnitEvent(int nEvent, D2UnitStrc* pUnit, D2UnitEventArgsStrc* pArgs, int nArg); // 0x00480C10
+int __fastcall UNITMODE_DispatchUnitCommand(int nEvent, D2UnitStrc* pUnit, D2UnitEventArgsStrc* pArgs, int nArg); // 0x00480C10
 
 void __fastcall ITEM_ClearUninterruptableState(D2UnitStrc* pItem); // 0x004C2180
 
@@ -177,9 +177,9 @@ void __cdecl USEITEM_DrawUseItemPanel(); // 0x004BFDD0
 
 int __fastcall sub_004DBB50(D2PanelGfxStrc* pGfx, D2UnitStrc* pUnit, int nArg3, int nArg4, int nArg5, int* pOut, int nArg7, int nArg8); // 0x004DBB50
 
-void __fastcall sub_004DBEA0(D2UnitStrc* pUnit, int nArg2, int nArg3, unsigned int* pWidth, unsigned int* pHeight); // 0x004DBEA0
+void __fastcall GFXUTIL_GetUnitCelSize(D2UnitStrc* pUnit, int nArg2, int nArg3, unsigned int* pWidth, unsigned int* pHeight); // 0x004DBEA0
 
-int __fastcall sub_004DC110(void* pArg1, int nArg2, int nArg3, int nArg4, void* pfnCallback, int nArg6, int nArg7); // 0x004DC110
+int __fastcall CUNITEVENT_AddCltUnitEvent(void* pArg1, int nArg2, int nArg3, int nArg4, void* pfnCallback, int nArg6, int nArg7); // 0x004DC110
 
 int __stdcall D2CMPSpriteValidate(D2PanelGfxStrc* pGfx, int nArg2, int nArg3); // 0x006001F0
 
@@ -239,7 +239,7 @@ int __fastcall UI_GetUIVarUnchecked(int nUIVar); // 0x00453A90
 
 int __fastcall UI_SetUIVar(unsigned int nUIVar, unsigned int nState, int nArg); // 0x00455F20
 
-void __fastcall sub_00468010(D2UnitStrc* pItem, int nCursor); // 0x00468010
+void __fastcall CURSOR_SetState(D2UnitStrc* pItem, int nCursor); // 0x00468010
 
 extern "C" int gnTable_00727A28[5]; // 0x00727A28
 
@@ -2945,7 +2945,7 @@ void __fastcall ITEM_HandleUseStackableItem(D2GSPacketSrv3F* pPacket)
         }
         D2UnitStrc* pItem = CUNIT_FindClientUnit(pPacket->dwItemId, 4);
         if (pItem)
-            sub_00468010(pItem, pPacket->nCursor);
+            CURSOR_SetState(pItem, pPacket->nCursor);
         return;
     }
 
@@ -2970,7 +2970,7 @@ void __fastcall ITEM_HandleUseStackableItem(D2GSPacketSrv3F* pPacket)
     if (pItem)
     {
         ITEMS_SetItemFlag(pItem, 4, 1);
-        sub_00468010(pItem, pPacket->nCursor);
+        CURSOR_SetState(pItem, pPacket->nCursor);
     }
 }
 
