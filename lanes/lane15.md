@@ -89,6 +89,13 @@ tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane
 
 ### Status
 
+- Sun Nov 29 00:25 PST 2026: #530 changed ui.cpp under decls-uicpp, so I'm rebuilding my open work as one linear stack on #530 (branch
+  lane15/stack-530 while it verifies): decls-last 7c7188a88, decls-monster cfe087c42, decls-uicpp f30653733 (regenerated on
+  #530's ui.cpp), decls-unit-2 8a8999c55 (UnitSnd.cpp below its pin, Monster.cpp's D2CommonApi/Api3 copies, Hireables.cpp's
+  D2Common ones, automap.cpp's that don't clash). The Ready lines follow when the top builds identical. Found on the way
+  (for lane 12's width ruling): ui.cpp's AUTOMAP_GetHoverMonsterName and Hireables.cpp's D2GFX_DrawBox copies take
+  `unsigned short` / `unsigned char` where the definitions take int, and with the definitions' types their callers' code
+  changes; both copies stay.
 - Sat Nov 28 23:38 PST 2026: #530 took decls-ui-2, decls-root-3, decls-unit-game, decls-small (lines and claims dropped). Open: decls-last (Ready, clean on #530). That ends lane 15's day; the closing note is current.
 - Sat Nov 28 23:03 PST 2026: fresh full build of the linear stack top (decls-small 1d9c232d6 on #528): VERIFIED tree 1b0ec75dee288b8878d9b599845b5350c14d99a1, identical. The trees on the three lines under it are their pre-replay builds; the four merge clean on #529.
 - Sat Nov 28 22:48 PST 2026: check-in on #528. **Coordinator (your 22:45 note): my four open branches don't touch D2Win, ChatDlg, ComCallback or
