@@ -2683,7 +2683,7 @@ BufferPool gSmallPool; // 0x00970F00
 char* __fastcall D3D_InitVertices(char*); // 0x006B76D0
 char* __fastcall D3DFLOORCACHE_FloorCacheInit(BufferPool*,char*,char*,unsigned int); // 0x006BAFC0
 char* __fastcall D3DSUBTILECACHE_SubtileCacheInit(BufferPool*,char*,char*,unsigned int); // 0x006BA9A0
-char* __fastcall sub_006BA420_Init(BufferPool*,char*,char*,unsigned int,unsigned int); // 0x006BA420
+char* __fastcall D3DTEXTURECACHE_InitPool(BufferPool*,char*,char*,unsigned int,unsigned int); // 0x006BA420
 void __stdcall TileSetHardwareFreeCallback(void*); // 0x00604A30
 extern D2ComObjectStrc* gpInterface_00970E78; // 0x00970E78
 void __cdecl D3D_ReleaseGridBuffer(); // 0x006B9150
@@ -2727,19 +2727,19 @@ void __cdecl D3DCORE_InitBufferPools()
   secondary+=(unsigned int)current;
   current=D3DSUBTILECACHE_SubtileCacheInit(&gAuxiliaryPool,current,(char*)secondary,2048);
   start=current;remaining=memory-(unsigned int)current;
-  current=sub_006BA420_Init(&gLargePool,current,current+remaining*20/100,256,256);
+  current=D3DTEXTURECACHE_InitPool(&gLargePool,current,current+remaining*20/100,256,256);
   gLargeBudget=gLargePool.count*gnBytesPerPixel*65536;
-  current=sub_006BA420_Init(&gMediumPool,current,start+remaining*75/100,128,128);
+  current=D3DTEXTURECACHE_InitPool(&gMediumPool,current,start+remaining*75/100,128,128);
  } else {
   gPrimaryBudget=0;gSecondaryBudget=0;
   current=D3DSMACK_CreateSmackSurfaces(current);
   start=current;remaining=memory-(unsigned int)current;
-  current=sub_006BA420_Init(&gLargePool,current,current+remaining*70/100,256,256);
+  current=D3DTEXTURECACHE_InitPool(&gLargePool,current,current+remaining*70/100,256,256);
   gLargeBudget=gLargePool.count*gnBytesPerPixel*65536;
-  current=sub_006BA420_Init(&gMediumPool,current,start+remaining*80/100,128,128);
+  current=D3DTEXTURECACHE_InitPool(&gMediumPool,current,start+remaining*80/100,128,128);
  }
  gMediumBudget=gMediumPool.count*gnBytesPerPixel*16384;
- sub_006BA420_Init(&gSmallPool,current,(char*)memory,32,32);
+ D3DTEXTURECACHE_InitPool(&gSmallPool,current,(char*)memory,32,32);
  gSmallBudget=gSmallPool.count*gnBytesPerPixel*1024;
  D3DSPRITE_InitSprites();
  TileSetHardwareFreeCallback((void*)D3DFLOORCACHE_InvalidateTileCaches);

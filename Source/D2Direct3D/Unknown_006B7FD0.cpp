@@ -683,7 +683,8 @@ static __forceinline unsigned int PackGridColor(const D2GridPointStrc& point,uns
 // 0x006B9170
 void __fastcall D3D_FloorTileDraw(D2TileLibraryEntryStrc* pTexture,D2GridPointStrc* pPoints,int nArg1,int nArg2,int nArg3,int nArg4,unsigned char nAlphaInput,int nArg6,int nFilter)
 {
-    if(!sub_006BB870_BindTileTexture(pTexture)) return;
+// build: symbol ?D3DFLOORCACHE_BindFloorTileTexture@* 0x006BB870
+    if(!D3DFLOORCACHE_BindFloorTileTexture(pTexture)) return;
     {
     D3DCORE_SetColorCombineMode(1);
     int nBlend=1;
