@@ -1,7 +1,9 @@
 // These two functions belong to PartyScreen.cpp (their assert strings name it) but stay in a file of
-// their own: in one file with the definition of PARTYSCREEN_PlayerLeftParty (0x005A5D20, which never
-// reads pFailure), PARTYSCREEN_ToggleHostile's nPartyId, whose address it passes there, stays in ebx
-// instead of its stack slot and 0x005A5E50 stops building equal, wherever in the file they go.
+// their own. PARTYSCREEN_ToggleHostile keeps the party id in its nParam argument and passes that
+// argument's address to PARTYSCREEN_PlayerLeftParty (0x005A5D20) as pFailure. In one file with that
+// function's definition the compiler sees that it never reads pFailure, keeps the id in ebx and drops
+// the store to the argument's slot, which the original has (3 bytes); that holds wherever in the file
+// the two go, and with the unused arguments named in a statement of the callee.
 #include "D2StatIds.h"
 #include "D2Game.h"
 #include "D2Structs.h"
@@ -83,10 +85,10 @@ void __fastcall PARTYSCREEN_ToggleHostile(D2GameStrc* pGame, D2UnitStrc* pPlayer
         PARTYSCREEN_OpenHostilityWithPlayerOrParty(pGame, pPlayer1, pPlayer2);
         PLAYER_RemoveTownPortal(pGame, pPlayer1);
 
-        short nPartyId = SUNIT_GetPartyId(pPlayer1);
-        if (nPartyId != -1 && nPartyId == SUNIT_GetPartyId(pPlayer2))
+        nParam = (unsigned short)SUNIT_GetPartyId(pPlayer1);
+        if ((unsigned short)nParam != 0xFFFF && (short)nParam == SUNIT_GetPartyId(pPlayer2))
         {
-            PARTYSCREEN_PlayerLeftParty(pGame, pPlayer1, 0, 0, (int*)&nPartyId);
+            PARTYSCREEN_PlayerLeftParty(pGame, pPlayer1, 0, 0, &nParam);
         }
         return;
     }
