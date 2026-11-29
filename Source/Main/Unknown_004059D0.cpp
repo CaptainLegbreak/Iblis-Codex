@@ -105,12 +105,12 @@ void __stdcall sub_00405A70_WriteSurveyLocale()
 }
 
 
-extern "C" void __cdecl sub_0042E590_SetOwner(); // 0x0042E590
-extern "C" void __cdecl sub_0042E5A0_Nop(); // 0x0042E5A0
+void* __fastcall sub_0042E590_SetOwner(void* pOwner); // 0x0042E590
+void __cdecl sub_0042E5A0_Nop(void); // 0x0042E5A0
 extern "C" void __cdecl CHATDLG_GetModuleInterface(); // 0x0043CBE0
-extern "C" void __cdecl sub_0043CBF0_Nop(); // 0x0043CBF0
+void __cdecl sub_0043CBF0_Nop(void); // 0x0043CBF0
 extern "C" void __cdecl WINMAIN_InitInterface(); // 0x0044B400
-extern "C" void __cdecl WINMAIN_ShutdownInterface(); // 0x0044B420
+void __cdecl WINMAIN_ShutdownInterface(void); // 0x0044B420
 
 extern "C" const char* gData_00706518[15] = { // 0x00706518
     "English",
