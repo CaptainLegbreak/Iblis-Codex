@@ -8,6 +8,12 @@ first; the extra definitions of duplicated globals removed. Branches lane12/<top
 it is on main; from #473, based on main.
 
 ## Ready
+- Sun Nov 29 2:19 PST 2026: **lane12/void-calls-2** a13035fb4 VERIFIED tree 45a5f194a7b4ba593b38dd1852d8687acac5defb (on main b7e9f2022, merges
+  clean with be89d587e; independent): the 15:05 ruling's next caller file now free: WardenClient.cpp's
+  WARDENCLIENT_SendWardenPacket tail-calls void MSG_SendWardenPacket through `D2WardenSendResultFn`; its declaration
+  takes the definition's void prototype. Full build equal. linkdebt: the one type_disagreement ref at 0x00478830 goes,
+  nothing else moves. auditguard: no count rose. Still waiting on other lanes' files: gdiCore.cpp (CmpDoLensEffect),
+  Unknown_006B7250.cpp, Storm SBig.cpp / Unknown_00425720.cpp, Bnclient Unknown_0052A240.cpp, D2Client Game.cpp.
 - Sun Nov 29 2:04 PST 2026: **lane12/bulkrename-modules-2** d88f26ca4 VERIFIED tree 3d8d9f9f3d9bcf782bf2e1ce41f26bd376cfde2b (on main df08f7b76,
   merges clean with b7e9f2022): bulkrename D2Game, D2Common, D2Direct3D on the newest main, a commit each (D2Multi, D2Win,
   D2Launch had nothing that built equal). Full build equal. linkdebt vs main: 11,317 -> 11,294 (different_identifier
