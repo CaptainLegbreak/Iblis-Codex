@@ -17,8 +17,8 @@ tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane
   1d9c232d6, on main 21de89811 = #528; merge-tree clean on #529). ENGINE/Gfx.cpp, GAME/Game_0044B7B0.cpp, UI/panel.cpp
   (free since lane 4's dead-copies-b): 125 private copies go, 82 new D2ClientFuncs.h prototypes. Left: two Fog lines (adding
   them to FogApi.h flips inv.cpp and D2BNClient's BNNews.cpp by count), INV_IsInvPanelTradeMode (text.cpp declares it
-  extern "C"), and copies whose header line clashes. Game.exe identical. Audit guard vs #528: no count rose. Linkdebt:
-  11,828 on this tree; the #528 baseline is computing.
+  extern "C"), and copies whose header line clashes. Game.exe identical. Audit guard vs #528: no count rose. Linkdebt vs
+  #528: 11,841 -> 11,828 (D2Client 4,769 -> 4,756; the five open branches together), no module rose.
 - Sat Nov 28 22:22 PST 2026: **lane15/decls-small** (1d9c232d6, VERIFIED tree 1b0ec75dee288b8878d9b599845b5350c14d99a1 (fresh full build of the linear stack on #528, 23:03; was f0b3a5ad4), **stacked on
   decls-unit-game**; merge-tree clean on #528). SKILLS/SkillsPal.cpp, SkillsEMon.cpp, SkillsAma.cpp, Sound/SoundHdr.cpp,
   SoundInst.cpp, ENGINE/Cursor.cpp, DRAW/dLightMap.cpp: 30 private copies go, 14 new D2ClientFuncs.h prototypes, missing D2Game
