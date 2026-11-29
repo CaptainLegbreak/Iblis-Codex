@@ -1318,7 +1318,6 @@ typedef unsigned int size_t;
 #include "D2PanelTab.h"
 D2CelFileStrc* __cdecl GAME_GetBuySellButtonCells(); // 0x00454600
 
-extern D2PanelButtonStrc gaPanelButtons_007BC9E0[];                                                         // 0x007BC9E0
 
 #include "D2ClientNpcMenu.h"
 
@@ -4545,10 +4544,10 @@ void __cdecl INV_DrawNpcShopPanel()
 {
     if (gbNpcTradeClicked == 1)
     {
-        gaPanelButtons_007BC9E0[0].nValue = 0;
-        gaPanelButtons_007BC9E0[1].nValue = 0;
-        gaPanelButtons_007BC9E0[2].nValue = 0;
-        gaPanelButtons_007BC9E0[3].nValue = 0;
+        gaNpcButtons[0].bPressed = 0;
+        gaNpcButtons[1].bPressed = 0;
+        gaNpcButtons[2].bPressed = 0;
+        gaNpcButtons[3].bPressed = 0;
         gnInvPanelMode = 1;
         D2InventoryStrc* pInventory = CUNIT_GetPlayerUnit()->pInventory;
         CURSOR_SetCursorItemState(INVENTORY_GetCursorItem(pInventory));
@@ -4581,7 +4580,7 @@ void __cdecl INV_DrawNpcShopPanel()
     tContext.pCelFile = GAME_GetBuySellButtonCells();
     for (int i = 0; i < gnButtonCount; ++i)
     {
-        tContext.nFrame = gaPanelButtons_007BC9E0[i].nValue + gaPanelButtons_007BC9E0[i].nFrame;
+        tContext.nFrame = gaNpcButtons[i].bPressed + gaNpcButtons[i].nKey;
         TEXTURE_CelDraw(&tContext, gaNpcButtonX[gnButtonRow][i] + gnPanelOffsetX - 1,
             gnScreenHeight + gnPanelOffsetY - 0x3F, -1, 5, 0);
     }
@@ -4633,13 +4632,13 @@ void __cdecl INV_DrawButtonHoverText()
     }
     for (int i = 0; i < gnButtonCount; ++i)
     {
-        if (gaPanelButtons_007BC9E0[i].bActive == 1
+        if (gaNpcButtons[i].bEnabled == 1
             && gnInvMouseX > gaNpcButtonX[gnButtonRow][i] + gnPanelOffsetX
             && gnInvMouseX < gaNpcButtonX[gnButtonRow][i] + gnPanelOffsetX + 0x2D
             && gnInvMouseY > gnScreenHeight + gnPanelOffsetY - 0x6D
             && gnInvMouseY < gnScreenHeight + gnPanelOffsetY - 0x41)
         {
-            if (gaPanelButtons_007BC9E0[i].nString == 0x276F)
+            if (gaNpcButtons[i].nTextId == 0x276F)
             {
                 Unicode wszText[0x100];
                 D2UnitStrc* pPlayer = CUNIT_GetPlayerUnit();
@@ -4655,7 +4654,7 @@ void __cdecl INV_DrawButtonHoverText()
             }
             else
             {
-                D2Win_10129_DrawFramedText(D2LANG_GetStringFromTblIndex(gaPanelButtons_007BC9E0[i].nString),
+                D2Win_10129_DrawFramedText(D2LANG_GetStringFromTblIndex(gaNpcButtons[i].nTextId),
                     gaNpcButtonX[gnButtonRow][i] + gnPanelOffsetX, gnScreenHeight + gnPanelOffsetY - 0x64, 0, 0);
             }
             return;
