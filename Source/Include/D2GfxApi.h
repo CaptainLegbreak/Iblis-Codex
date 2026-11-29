@@ -1,6 +1,7 @@
 #pragma once
 // D2Gfx's exports that the other modules call: the window, the renderer and the drawing calls.
 
+struct D2BoundsStrc;
 struct D2GfxDataStrc;
 struct D2GfxLightStrc;
 struct D2TileLibraryEntryStrc;
@@ -57,7 +58,7 @@ void __stdcall D2GFX_SetAmbientColor(int nRed, int nGreen, int nBlue); // 0x004F
 void __stdcall TEXTURE_CelFlatSpriteDraw(D2GfxDataStrc* pData, int nXPos, int nYPos, unsigned int dwGamma, int eDrawMode, int nScreenMode, unsigned char* pPalette); // 0x004F6450
 void __stdcall TEXTURE_CelDraw(D2GfxDataStrc* pData, int nXPos, int nYPos, unsigned int dwGamma, int eDrawMode, unsigned char* pPalette); // 0x004F6480
 void __stdcall TEXTURE_CelDrawColor(D2GfxDataStrc* pData, int nXPos, int nYPos, unsigned int dwGamma, int eDrawMode, int nGlobalPaletteShift); // 0x004F64B0
-void __stdcall TEXTURE_CelDrawClipped(D2GfxDataStrc* pData, int nXPos, int nYPos, void* pCropRect, int eDrawMode); // 0x004F6510
+void __stdcall TEXTURE_CelDrawClipped(D2GfxDataStrc* pData, int nXPos, int nYPos, const D2BoundsStrc* pCropRect, int eDrawMode); // 0x004F6510
 void __stdcall TEXTURE_CelDrawShadow(D2GfxDataStrc* pData, int nXPos, int nYPos); // 0x004F6540
 void __stdcall TEXTURE_CelDrawHilight(D2GfxDataStrc* pData, int nXPos, int nYPos, unsigned char nPaletteIndex); // 0x004F6570
 void __stdcall D2GFX_DebugDraw(unsigned int* pLight, unsigned int* pPlayerLight, int nXPos, int nYPos); // 0x004F68B0
