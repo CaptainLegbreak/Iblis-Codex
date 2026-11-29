@@ -24,7 +24,7 @@ extern D2DDSurfaceStrc* gpPrimarySurface; // 0x00970E68
 extern unsigned int gnBinkX; // 0x00989C0C
 extern D2BinkStrc* gpBink; // 0x00989C10
 extern int gbBinkDone; // 0x00989C1C
-extern int ghRenderWindow; // 0x007C9140
+extern void* ghRenderWindow; // 0x007C9140
 
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* hObject); // 0x006CC134
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds); // 0x006CC258

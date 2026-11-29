@@ -20,7 +20,7 @@ extern int gnRenderWidth; // 0x007C9138
 extern unsigned char* gpSurfaceBits; // 0x007C9154
 extern unsigned int gdwBitMasks[]; // 0x006CE268
 extern unsigned long gdwVideoFlags; // 0x00881140
-extern void* ghDDrawWindow_007C9140; // 0x007C9140
+extern void* ghRenderWindow; // 0x007C9140
 int __fastcall FOG_Free(void* pFree, const char* szFile, int nLine, int n0); // 0x0040B3C0
 unsigned char __stdcall GetClosestColor(const unsigned char* pPalette, unsigned int nCount, int nC0, int nC1, int nC2); // 0x00605210
 void __fastcall DDCORE_DDrawLogError(const char* szWhere, int hResult); // 0x005103B0

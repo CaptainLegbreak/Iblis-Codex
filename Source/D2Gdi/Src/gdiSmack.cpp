@@ -15,7 +15,7 @@ extern unsigned char* gpScreenBuffer_007C9154; // 0x007C9154
 extern unsigned char gabGdiSmackPaletteMap[256]; // 0x0098A178
 int gbRemapValid; // 0x0098A27C
 extern tagPALETTEENTRY gatGamePalette[256]; // 0x007C8CC8
-extern int ghRenderWindow; // 0x007C9140
+extern void* ghRenderWindow; // 0x007C9140
 static void __stdcall GDISMACK_RemapRows(int nWidth, D2SmackRecordStrc* pRect, unsigned int nRows); // 0x006C9690
 
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
