@@ -1,0 +1,45 @@
+va	old_name	new_name	refs
+0x007C9140	ghWindow	ghRenderWindow	8	renamed
+0x007C913C	gnHeight_007C913C	gnRenderHeight	3	renamed
+0x00970E68	gpSurface_00970E68	gpPrimarySurface	3	renamed
+0x006B58A0	sub_006B58A0_CreateGlyphTexture	D3DCORE_CreateDeviceTexture	1	renamed
+0x0096FC80	gBlockCache_0096FC80	gtSubtileCache	1	renamed
+0x007C9140	gbSurfaceActive_007C9140	ghRenderWindow	1	renamed
+0x00970E68	gpPrimary	gpPrimarySurface	6	left: changes the bytes
+0x0096F3A8	gnRenderFlags_0096F3A8	gdwRenderFlags	6	left: changes the bytes
+0x007C913C	gnHeight	gnRenderHeight	5	left: changes the bytes
+0x00970E7C	gpView	gpViewport	4	left: changes the bytes
+0x00970F34	gpBuffer_00970F34	gpSpriteBuffer	3	left: changes the bytes
+0x00971734	gGridBuffer	gpGridBuffer	3	left: changes the bytes
+0x006B58A0	sub_006B58A0_CreateTexture	D3DCORE_CreateDeviceTexture	3	left: changes the bytes
+0x00989C00	gpSurface_00989C00	gpMemorySurface32	3	left: changes the bytes
+0x0096F3A8	gnDeviceFlags_0096F3A8	gdwRenderFlags	2	left: changes the bytes
+0x0096F3A8	gnCapabilities_0096F3A8	gdwRenderFlags	2	left: changes the bytes
+0x00970E6C	gpSurface_00970E6C	gpRenderSurface	2	left: changes the bytes
+0x007C90C8	gPrimaryBudget	gnFloorCacheSize	2	left: changes the bytes
+0x007C9140	ghDDrawWindow_007C9140	ghRenderWindow	2	left: changes the bytes
+0x00970E6C	gpBack	gpRenderSurface	2	left: changes the bytes
+0x0096F3A8	gnFlags	gdwRenderFlags	2	left: changes the bytes
+0x00970E74	gpGamma	gpGammaControl	2	left: changes the bytes
+0x00970E68	gpDevice_00970E68	gpPrimarySurface	2	left: changes the bytes
+0x007C9140	gn_007C9140	ghRenderWindow	2	left: changes the bytes
+0x00970F3C	gpSpriteObject_00970F3C	gpVertexBuffer	2	left: changes the bytes
+0x0096FC80	gSubtileCache_0096FC80	gtSubtileCache	1	left: changes the bytes
+0x00970EC8	gTextureCache_00970EC8	gLargePool	1	left: changes the bytes
+0x00970EE4	gTextureCache_00970EE4	gMediumPool	1	left: changes the bytes
+0x00970F00	gTextureCache_00970F00	gSmallPool	1	left: changes the bytes
+0x0096F3A8	gRenderFlags	gdwRenderFlags	1	left: changes the bytes
+0x0096FC80	gAuxiliaryPool	gtSubtileCache	1	left: changes the bytes
+0x00970EC8	gtTextureCache1	gLargePool	1	left: changes the bytes
+0x00970EE4	gtTextureCache2	gMediumPool	1	left: changes the bytes
+0x00970F00	gtTextureCache3	gSmallPool	1	left: changes the bytes
+0x00970E6C	gpRenderSurface_00970E6C	gpRenderSurface	1	left: changes the bytes
+0x00970E68	gpPrimarySurface_00970E68	gpPrimarySurface	1	left: changes the bytes
+0x0096FCB8	gGammaRamp	gabGammaRamp	1	left: changes the bytes
+0x0096F3AC	gDeviceGuid_0096F3AC	gtDeviceGuid	1	left: changes the bytes
+0x00601B10	sub_00601B10_GetCelTextureSlots	CelGetHardwareData	1	left: changes the bytes
+0x00970F24	gapSurfaces_00970F24	gpSpriteTexture32	1	left: changes the bytes
+0x00970F38	gpBuffer_00970F38	gpSpriteOutlineBuffer	1	left: changes the bytes
+0x009712D0	gapFontGlyphB_009712D0	gapGlyphTextures	1	left: changes the bytes
+0x009716B0	gaGridIndices	gIndexStrips	1	left: changes the bytes
+0x00989C04	gpMemoryTexture_00989C04	gpMemoryTexture32	1	left: changes the bytes

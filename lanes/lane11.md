@@ -6,6 +6,8 @@ Lane 11's part of COORDINATOR "LANES 1 AND 11: NEW CHATS": (a) different_identif
 
 ### Ready
 
+- **lane11/diffid-d2direct3d-4 9ed615a61, on main #535** (backlog item 2, D2Direct3D different_identifier). Six private declarations in d3dCore.cpp, d3dFloorCache.cpp, Unknown_006B7250.cpp, Unknown_006BBBF0.cpp take their definitions' names (ghWindow -> ghRenderWindow and five more), in place, no header. Each rename was built alone: the other 41 change their units' bytes (one not all equal each), so they're left with the reason (rows: lanes/names/diffid-d2direct3d-4.tsv). Link debt (fresh compile, #535 -> branch): 10,275 -> 10,263; D2Direct3D different_identifier 103 -> 86, type_disagreement 110 -> 115; rose: none. Audit guard: no count rose. Full build: VERIFIED tree f9df4283798e7517b59832eb89d954d41ddb3d0e, Game.exe identical, 14,927 / 14,927 placed, borrowed code 0, borrowed data 327 B (main's). Clean against #535.
+
 - **lane11/diffid-d2common-1 50ce4cabe, on main #534** (backlog item 2, D2Common different_identifier). Private declarations and uses in ItemTbls.cpp, MonsterTbls.cpp, DrlgAnim.cpp, RoomTile.cpp, Inventory.cpp, Items.cpp, Units.cpp, Unknown_006647C0.cpp take their definitions' names (21 names), in place, no header, no declaration dropped. Names any open lane branch is changing are left out, and chains (FOG_GetRowFromTxt -> FOG_GetLinkIndex while FOG_GetLinkIndex -> FOG_GetLinkIndexByCode); 17 fail to compile under the new name and are left (rows: lanes/names/diffid-d2common-1.tsv). Link debt (fresh compile, #534 -> branch): 10,568 -> 10,555; D2Common different_identifier 278 -> 257, type_disagreement 198 -> 206; rose: none. Audit guard: no count rose. Full build: VERIFIED tree 06e4f8523320fc554965666ff3794595758abb05, Game.exe identical, 14,927 / 14,927 placed, borrowed code 0, borrowed data 327 B (main's). Clean against #535 (so are diffid-d2client-game-3 and diffid-d2game-1).
 
 - **lane11/diffid-d2game-1 9317d2fb9, on main #534** (backlog item 2, D2Game different_identifier in lane 11's folders: root, GAME, Ai, MISSILES, OBJECTS). Private declarations and uses in AiThink.cpp, AiThink4.cpp, Game.cpp, MissMode.cpp, Objects.cpp, Unknown_00570420.cpp, Unknown_005EFB80.cpp take their definitions' names (36 names), in place, no header, no declaration dropped. Names any open lane branch is changing (lane 7's fog-freepool, d2common-names and others) are left out; 22 more fail to compile under the new name and are left (rows: lanes/names/diffid-d2game-1.tsv). Link debt (fresh compile, #534 -> branch): 10,568 -> 10,559; D2Game different_identifier 227 -> 211, type_disagreement 669 -> 676; rose: none. Audit guard: no count rose. Full build: VERIFIED tree e789c3a1dfbe43ed7dc76eba9df92bc8395a44a9, Game.exe identical, 14,927 / 14,927 placed, borrowed code 0, borrowed data 327 B (main's). Clean against #534. Note: Game.cpp's sub_0052B330 -> SERVER_SendPacketToClient lines sit next to lane 7's main-net-names hunks (D2NET_10016 -> SERVER_CloseClientConnection), so whichever lands second needs a one-file rebase.
@@ -83,6 +85,8 @@ Lane 11's part of COORDINATOR "LANES 1 AND 11: NEW CHATS": (a) different_identif
 
 ### Claimed
 
+- Sun Nov 29 04:27 PST 2026: **lane11/diffid-d2direct3d-4** (d3dCore.cpp d3dFloorCache.cpp Unknown_006B7250.cpp Unknown_006BBBF0.cpp). Next step: D2Win, D2Gdi, D2BNClient, Storm different_identifier, one module per branch.
+
 - Sun Nov 29 04:00 PST 2026: **lane11/diffid-d2common-1** (ItemTbls.cpp MonsterTbls.cpp DrlgAnim.cpp RoomTile.cpp Inventory.cpp Items.cpp Units.cpp Unknown_006647C0.cpp). Next step: backlog item 1 leftovers (unsourced_data) module by module on #535.
 
 - Sun Nov 29 03:45 PST 2026: **lane11/diffid-d2game-1** (AiThink.cpp AiThink4.cpp Game.cpp MissMode.cpp Objects.cpp Unknown_00570420.cpp Unknown_005EFB80.cpp). Next step: D2Common different_identifier (lane11/diffid-d2common-1), names other lanes have open left out.
@@ -136,6 +140,8 @@ Lane 11's part of COORDINATOR "LANES 1 AND 11: NEW CHATS": (a) different_identif
 - Sat Nov 28 10:34 PST 2026: **lane11/diffid-d2client-ui**: 11 unclaimed files of Source/D2Client/UI/: CmdTbl.cpp, Hireables.cpp, Party.cpp, automap.cpp, dialog.cpp, inv_0048BC10.cpp, inv_0048DD90.cpp, inv_00491D20.cpp, text_0049C9C0.cpp, text_004A10E0.cpp, ui.cpp. Their own declarations and uses only; no header.
 
 ### Status
+
+- 04:27 PT: backlog item 1 leftovers are all in files with open branches (457 files under live branches: every remaining rdata string and bss target), so parked; continuing backlog item 2: diffid-d2direct3d-4 Ready; D2Win next. Ready and clean on #535: d2client-game-3, d2game-1, d2common-1, d2direct3d-4.
 
 - 04:00 PT: three Ready (d2client-game-3, d2game-1, d2common-1), all clean on #535. D2Launch/D2Multi still blocked by lane 7/8/9 branches. Next: unsourced_data leftovers.
 
