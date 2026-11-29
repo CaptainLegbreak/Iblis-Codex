@@ -206,11 +206,11 @@
    "definitions": 28,
    "externs": [
     "extern \"C\" void __cdecl MAINMENUS_OnConnectCancel(); // 0x00436CD0",
-    "extern \"C\" void __cdecl sub_004371B0_OnLoginScreen(); // 0x004371B0",
+    "extern \"C\" void __cdecl MAINMENUS_OpenLoginScreen(); // 0x004371B0",
     "extern \"C\" void __cdecl MAINMENUS_OnEmailScreen(); // 0x004371C0",
     "extern \"C\" void __cdecl sub_004371D0_OnShowLogin(); // 0x004371D0",
     "extern \"C\" void __cdecl MAINMENUS_OnInfoScreen(); // 0x004374E0",
-    "extern \"C\" void __cdecl sub_00437710_OnInfoScreen(); // 0x00437710",
+    "extern \"C\" void __cdecl MAINMENUS_ShowInfoScreen(); // 0x00437710",
     "extern \"C\" void __cdecl MAINMENUS_OnPasswordScreen(); // 0x00437720",
     "extern \"C\" void __cdecl MAINMENUS_ChangePassword(); // 0x00437730",
     "extern \"C\" void __cdecl CHARSEL_SubmitPasswordReset(); // 0x004378D0",
@@ -10543,7 +10543,7 @@
      128,
      "0x00434DC0",
      "names.json",
-     "sub_00434DC0_Leave",
+     "MAINMENUS_LeaveTrademarkScreen",
      0,
      "func"
     ],
@@ -10551,7 +10551,7 @@
      136,
      "0x00434DC0",
      "names.json",
-     "sub_00434DC0_Leave",
+     "MAINMENUS_LeaveTrademarkScreen",
      0,
      "func"
     ],
@@ -10559,7 +10559,7 @@
      176,
      "0x00434DC0",
      "names.json",
-     "sub_00434DC0_Leave",
+     "MAINMENUS_LeaveTrademarkScreen",
      0,
      "func"
     ],
@@ -13871,7 +13871,7 @@
      12368,
      "0x00434DF0",
      "names.json",
-     "sub_00434DF0_Leave",
+     "MAINMENUS_LeaveTcpIpScreen",
      0,
      "func"
     ],
@@ -14335,7 +14335,7 @@
      14480,
      "0x00437710",
      "names.json",
-     "sub_00437710_OnInfoScreen",
+     "MAINMENUS_ShowInfoScreen",
      0,
      "func"
     ],
@@ -14455,7 +14455,7 @@
      15056,
      "0x004371B0",
      "names.json",
-     "sub_004371B0_OnLoginScreen",
+     "MAINMENUS_OpenLoginScreen",
      0,
      "func"
     ],
