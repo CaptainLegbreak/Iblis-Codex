@@ -8794,11 +8794,6 @@
      "name": "?CHARSEL_SetFlagBit2@@YIXH@Z"
     },
     {
-     "va": "0x00446890",
-     "length": 88,
-     "name": "?CHARSEL_SendChatLine@@YGHH@Z"
-    },
-    {
      "va": "0x006CA940",
      "length": 17
     }
@@ -10577,6 +10572,11 @@
      "va": "0x00446880",
      "length": 5,
      "name": "?SKILLS_Return0@@YGHH@Z"
+    },
+    {
+     "va": "0x00446890",
+     "length": 88,
+     "name": "?CHARSEL_SendChatLine@@YGHH@Z"
     },
     {
      "va": "0x004468F0",

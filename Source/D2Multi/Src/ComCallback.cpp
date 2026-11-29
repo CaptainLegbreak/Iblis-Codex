@@ -936,6 +936,20 @@ int __stdcall SKILLS_Return0(int nUnused)
     return 0;
 }
 
+// 0x00446890
+int __stdcall CHARSEL_SendChatLine(int nArg)
+{
+    char szText[0x100];
+
+    const Unicode* pText = sub_004FDD90_GetEditText(gpChatEdit);
+    if (pText && UNICODE_StrLen(pText))
+    {
+        UNICODE_ToAscii(szText, pText, 0x100);
+        return CHATDLG_SendChatText(szText, 0);
+    }
+    return 1;
+}
+
 // 0x004468F0
 int __stdcall COMCALLBACK_SendChatLine(int nUnused)
 {
