@@ -202,7 +202,7 @@ int __fastcall sub_00451F30_TestUnitFlag(D2UnitStrc* pUnit, int nFlag); // 0x004
 void __stdcall D2COMMON_10475_PostStatToStatList(D2UnitStrc* pUnit, D2StatListStrc* pStatList, int bResetFlag); // 0x00626E10
 
 
-void __stdcall STATLIST_SetStat(D2StatListStrc* pStatList, int nStatId, int nValue, int nLayer); // 0x00627150
+void __stdcall STATLIST_SetStatIfListIsValid(D2StatListStrc* pStatList, int nStatId, int nValue, int nLayer); // 0x00627150
 
 typedef int (__fastcall* EventTimerCallback)(D2GameStrc* pGame, D2UnitStrc* pUnit, int nEventType, int a4, int a5);
 
@@ -248,7 +248,7 @@ void __fastcall D2GAME_ITEMS_UpdateTransferredProperties(D2GameStrc* pGame, D2Un
 
 int __stdcall UNITS_GetInventoryRecordId(D2UnitStrc* pUnit, unsigned char nInvPage, int bLoD); // 0x00621050
 
-unsigned char __stdcall ITEMS_GetInvPage(D2UnitStrc* pItem); // 0x00628250
+char __stdcall ITEMS_GetInventoryPage(D2UnitStrc* pItem); // 0x00628250
 
 
 void __stdcall sub_0063BE30(D2InventoryStrc* pInventory, int nBodyLoc); // 0x0063BE30
@@ -2745,7 +2745,7 @@ void __fastcall SUNIT_SetAlignment(D2UnitStrc* pUnit, unsigned char nAlignNew, i
     {
         nAlignment = STATLIST_GetStatValue(hList, STAT_ALIGNMENT, 0);
     }
-    STATLIST_SetStat(hList, STAT_ALIGNMENT, eAlignNew, 0);
+    STATLIST_SetStatIfListIsValid(hList, STAT_ALIGNMENT, eAlignNew, 0);
     STATES_ToggleGfxStateFlag(pUnit, STATE_ALIGNMENT, 1);
     SUNIT_UpdateAlignmentRegion(pUnit, nAlignment, eAlignNew, bUpdate);
 }
@@ -2851,7 +2851,7 @@ void __fastcall SUNIT_RemoveAllItemsFromInventory(D2GameStrc* pGame, D2UnitStrc*
             }
             else if (ITEMS_IsCharmUsable(hItem, pUnit))
             {
-                const unsigned char nPage = ITEMS_GetInvPage(hItem);
+                const unsigned char nPage = ITEMS_GetInventoryPage(hItem);
                 const int nInventoryRecordId = UNITS_GetInventoryRecordId(pUnit, nPage, pGame->bExpansion);
                 INVENTORY_Return(".\\UNIT\\SUnit.cpp", 0xA03, pInventory, UNITS_GetUnitXPosition(hItem), UNITS_GetUnitYPosition(hItem), nInventoryRecordId, 0, nPage);
             }

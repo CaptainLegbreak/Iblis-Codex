@@ -322,7 +322,7 @@ int __stdcall WAYPOINTS_GetWaypointNoFromLevelId(int nLevelId, int* pWaypointNo)
 
 struct D2DifficultyLevelsTxt;
 
-void __fastcall FOG_FreeServerMemory(void*, void*, const char*, int, int); // 0x0040B480
+int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char* szFile, int nLine, int n0); // 0x0040B480
 
 
 
@@ -1207,7 +1207,7 @@ void __fastcall SUNITNPC_RefreshHirelingRoster(D2GameStrc* pGame, int nVendorId,
     }
     if (!nAvailable)
     {
-        FOG_FreeServerMemory(pGame->pMemoryPool, pNpcRecord->pMercData, ".\\UNIT\\SUNITNPC.CPP", 0x63D, 0);
+        FOG_FreePool(pGame->pMemoryPool, pNpcRecord->pMercData, ".\\UNIT\\SUNITNPC.CPP", 0x63D, 0);
         pNpcRecord->pMercData = 0;
         pNpcRecord->bInitialized = 0;
         SUNITNPC_InitializeHirelingRoster(pGame, nVendorId, pNpcRecord);
