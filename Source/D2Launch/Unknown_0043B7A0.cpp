@@ -48,7 +48,7 @@ void __fastcall MAINMENUS_SetValue(int nValue); // 0x0042FF10
 
 D2ComInterfaceStrc* gpFuncTable; // 0x0077ABF0
 
-int gfCharSelCancelled; // 0x0077AC04
+extern int gfCharSelCancelled; // 0x0077AC04
 
 static int gbBattleNetConnected; // 0x0077AC08
 

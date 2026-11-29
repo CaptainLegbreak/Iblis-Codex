@@ -5882,7 +5882,7 @@ int __fastcall EDITBOX_SetAnsiText(D2WinControlStrc* pControl, const char* szTex
 
 extern const char gszFormatD[]; // 0x006D57BC
 
-D2WinControlStrc* gpLevelDiffCheck; // 0x00798C40
+extern D2WinControlStrc* gpLevelDiffCheck; // 0x00798C40
 
 // 0x00445300
 void __cdecl CHATDLG_LoadLevelRestriction()

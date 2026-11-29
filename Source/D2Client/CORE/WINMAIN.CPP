@@ -1545,7 +1545,7 @@ int __fastcall SCMD_RunMessageLoop(int (__stdcall* pfnIdle)(int));              
 
 int __cdecl WINMAIN_PopStateValue();                                                                        // 0x0044B480
 
-void (__fastcall* gpfnMcpMotdCallback)(void* pArg);                                                       // 0x00799308
+extern void (__fastcall* gpfnMcpMotdCallback)(void* pArg);                                                       // 0x00799308
 
 extern D2McpPacketHandler gpfnConnectPacketHandlers[];                                                       // 0x0070ED68
 
