@@ -1,6 +1,13 @@
 // The direction lookups that follow Inventory.cpp in the image: a file of their own, with its own copy of the
 // language-names table at 0x00745584 ahead of these tables in .data.
 
+// The object's first datum, ahead of the language names: the entry count of Inventory.cpp's
+// gaComponentItemTypeMap (283 records of 8 bytes end here). Nothing reads it.
+int gData_00745580 = 283; // 0x00745580
+
+#include "D2LanguageNames.h"
+// build: symbol _gaszLanguageNames 0x00745584
+
 extern const signed char gaDirectionDeltaX[32]; // 0x006EA998
 
 extern const signed char gaDirectionDeltaY[32]; // 0x006EA978
