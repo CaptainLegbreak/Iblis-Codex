@@ -37,6 +37,7 @@ Scope (COORDINATOR.md, LANES 2-5 RESTART): private struct definitions in D2Game 
   - Small offset views whose owning record I couldn't name (MonsterMode.cpp's D2Field14Strc/D2UnkFieldsStrc, Objects.cpp's D2WarpDelayStrc, ObjMode.cpp's D2ContextDataStrc, Debug.cpp's D2Game5347F0Strc, SUnit.cpp's D2W11RoomTile* pair, Unknown_005EFB80.cpp's D2Record5F6E20Strc).
 
 ### Status
+- 17:40 UTC: **Taking gdwBitMasks declarations in my folders**: 23 D2Game files declare Fog's 0x6CE268 table non-const (?gdwBitMasks@@3PAIA), the definition is const (QBIB), so linkdebt counts their uses as placeholder. lane5/bitmasks-const 28f4de19b, all 23 units equal, full build running. Claimed: those 23 declaration lines only. Ready still: dllexport-mine-2, dllexport-rest (both merge cleanly into #545).
 - 17:20 UTC: dllexport-rest Ready. Ready: dllexport-mine-2, dllexport-rest. D2Game has one dllexport left (SUNIT_SetMonsterVision: D2MonsterDataStrc's pVision is an int where the callers pass a D2RoomCoordListStrc*, a record question for lane 1).
 - 16:53 UTC: #544 took montypeflag-cpp. dllexport-mine-2 Ready. Next: the last five dllexport definitions in D2Game (two are in lane 11's GAME folder; only those lines).
 - 16:20 UTC: #543 took packet27. dllexport-mine verified alone (4e5b9019d, VERIFIED 366b4a0339e48c13666b67925b61ae1f989c71ee) but its MonsterUnique.cpp and functions.json lines sit next to montypeflag-cpp's, so it goes as dllexport-mine-2 with montypeflag-cpp merged in; verifying.
