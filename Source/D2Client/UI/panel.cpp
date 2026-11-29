@@ -1672,7 +1672,7 @@ static int __stdcall INV_CheckState(D2UnitStrc* pPlayer, D2UnitStrc* pItem, D2It
         sub_0049FF90_Close(pItem, pState);
         return 0;
     }
-    if (pState->bFlag0x11D == 1)
+    if (pState->nUseable == 1)
     {
         return 1;
     }

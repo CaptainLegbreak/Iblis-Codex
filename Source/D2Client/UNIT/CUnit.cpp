@@ -3021,13 +3021,13 @@ D2UnitStrc* __fastcall CUNIT_AddClientMonster(D2UnitSpawnStrc* pSpawn, void* pAr
     }
 
     MONSTER_InitMonster(pUnit, pRoom, nX, nY, nClassId, pSpawn->nMode);
-    PATH_SetStepNum(pUnit->pDynamicPath, pMonStats2TxtRecord->nSteps);
+    PATH_SetStepNum(pUnit->pDynamicPath, pMonStats2TxtRecord->nMeleeRng);
     PLAYERLIST_InitGfxData(pUnit);
     CUNIT_ApplyClassEffects(pUnit, nClassId);
     int nMode = 2;
-    if (pMonStatsTxtRecord->nMode4D < 8)
+    if (pMonStatsTxtRecord->nTransLvl < 8)
     {
-        nMode = pMonStatsTxtRecord->nMode4D + 2;
+        nMode = pMonStatsTxtRecord->nTransLvl + 2;
     }
 
     if (MONSTER_IsUniqueMonster(pUnit) && !MONSTERREGION_CheckMonStats2Flag(nClassId, 15))

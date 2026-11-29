@@ -1169,9 +1169,9 @@ void __fastcall MONSTER_ChangeMonsterClass(D2UnitStrc* pUnit, int nClassId)
 
     PLAYERLIST_InitGfxData(pUnit);
     int nMode = 2;
-    if (pMonStatsTxtRecord->nMode4D < 8)
+    if (pMonStatsTxtRecord->nTransLvl < 8)
     {
-        nMode = pMonStatsTxtRecord->nMode4D + 2;
+        nMode = pMonStatsTxtRecord->nTransLvl + 2;
     }
 
     const int nId = (pUnit->dwClassId >= 0 && pUnit->dwClassId < sgptDataTables->nMonStatsTxtRecordCount) ? pUnit->dwClassId : -1;
@@ -1870,7 +1870,7 @@ static void MONSTER_CreateDeathMissiles(D2UnitStrc* pUnit)
         return;
     }
 
-    const int nMissile = (unsigned char)UNITS_GetMonStats2TxtRecordFromMonsterId(pUnit->dwClassId)->nType + 0x10F;
+    const int nMissile = (unsigned char)UNITS_GetMonStats2TxtRecordFromMonsterId(pUnit->dwClassId)->nHeight + 0x10F;
     memset(&tMissile, 0, sizeof(tMissile));
     tMissile.dwFlags = 0x2020;
     tMissile.pOwner = pUnit;
