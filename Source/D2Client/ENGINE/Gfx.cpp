@@ -686,46 +686,6 @@ static int __stdcall GFX_LoadUnitLayers(int bAsync, int nMode, D2UnitStrc* pUnit
     return nResult;
 }
 
-// build: symbol ?GFX_PreloadMonsterMode@* 0x0046FDA0
-static void __stdcall GFX_PreloadMonsterMode(int bAsync, D2UnitStrc* pUnit, int nMode)
-{
-    int nAnimMode;
-    int nType;
-    int nClass;
-
-    int nTypeValue = 6;
-    if (pUnit)
-    {
-        nTypeValue = pUnit->dwUnitType;
-    }
-
-    nType = nTypeValue;
-    const int nClassValue = !pUnit ? -1 : pUnit->dwClassId;
-    nClass = nClassValue;
-    nAnimMode = UNITS_GetAnimOrSeqMode(pUnit);
-    D2COMMON_11013_ConvertMode(pUnit, &nType, &nClass, &nAnimMode, ".\\ENGINE\\Gfx.cpp", 0x70A);
-    if (nClass >= sgptDataTables->nMonStatsTxtRecordCount || gpPoolBlock[nClass].nModeFlags[nMode])
-    {
-        return;
-    }
-    if (!gpPoolBlock[nClass].aPending[nMode])
-    {
-        if (GFX_LoadUnitLayers(bAsync, nMode, pUnit) != 1)
-        {
-            gpPoolBlock[nClass].aPending[nMode] = 0;
-            gpPoolBlock[nClass].nModeFlags[nMode] = 0;
-        }
-        else
-        {
-            gpPoolBlock[nClass].aPending[nMode] = 1;
-        }
-    }
-    else if (!D2CMPSpriteFindAsynchSiblings(nType, nMode, nClass))
-    {
-        gpPoolBlock[nClass].nModeFlags[nMode] = 1;
-    }
-}
-
 // build: symbol ?GFX_PreloadPlayerMode@* 0x0046FF50
 static void __stdcall GFX_PreloadPlayerMode(int bAsync, D2UnitStrc* pUnit, int nMode)
 {
