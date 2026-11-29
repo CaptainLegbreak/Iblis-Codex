@@ -445,7 +445,6 @@ int __fastcall ITEMS_SetItemBonusStates(D2UnitStrc* pItem, unsigned int nSetItem
     return 0;
 }
 
-extern D2DataTablesStrc* sgptDataTables;                                                                    // 0x00744304
 D2SetItemsTxt* __fastcall DATATBLS_GetSetItemsTxtRecord(int nIndex);                                    // 0x00483440
 
 // 0x00663B40

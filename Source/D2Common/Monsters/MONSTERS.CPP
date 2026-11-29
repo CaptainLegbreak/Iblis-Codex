@@ -28,6 +28,7 @@
 #include "D2CommonApi.h"
 #include "D2ClientApi.h"
 #include "D2LanguageNames.h"
+#include "D2GameApi.h"
 // build: symbol _gaszLanguageNames 0x00745648
 
 #define CHECK(p,line) if (!(p)) { FOG_DisplayHalt("",FOG_GetReturnAddress(),line); sub_00681E09(-1); }
@@ -44,8 +45,6 @@ struct Coord;
 
 
 int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
-
-extern D2DataTablesStrc* sgptDataTables; // 0x00744304
 
 extern const unsigned int gdwBitMasks[]; // 0x006CE268
 
@@ -91,8 +90,6 @@ extern const D2DifficultyStatStrc gaClassicStatAdjustments[3]; // 0x006EA9F0
 extern "C" const char gszEmptyAssertText; // 0x006CC837
 
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
-
-int __fastcall SKILLS_GetMonsterClassFromChain(int nMonsterId, int nNoInChain); // 0x0054DA60
 
 // 0x0063E810
 void __fastcall MONSTERS_SetMonsterNameInMonsterData(D2UnitStrc* pMonster, const Unicode* wszName)

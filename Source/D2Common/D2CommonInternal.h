@@ -128,3 +128,30 @@ int __fastcall DRLGOUTDOORS_SpawnOutdoorLevelPreset(D2DrlgLevelStrc* pLevel, int
 void __stdcall DRLGOUTDOORS_CollectRoadStarts(D2DrlgLevelStrc* pLevel); // 0x00680D70
 int __fastcall DRLGOUTDOORS_BuildRoad(D2DrlgLevelStrc* pLevel, int nRoad); // 0x006817D0
 extern D2ObjectsTxt* gpObjectsTxt; // 0x0096D470
+D2ActiveRoomStrc* __fastcall DRLGACTIVATE_StreamRoomAtCoords(D2DrlgStrc* pDrlg, int nX, int nY); // 0x0061B7B0
+D2ActiveRoomStrc* __fastcall DRLGACTIVATE_GetARoomInClientSight(D2DrlgStrc* pDrlg); // 0x0061B840
+D2ActiveRoomStrc* __fastcall DRLGACTIVATE_GetARoomInSightButWithoutClient(D2DrlgStrc* pDrlg, D2DrlgRoomStrc* pDrlgRoom); // 0x0061B870
+int __fastcall DRLGACTIVATE_TestRoomCanUnTile(D2DrlgRoomStrc* ptRoom); // 0x0061BA30
+void __fastcall DRLGACTIVATE_ToggleHasPortalFlag(D2DrlgRoomStrc* pDrlgRoom, int bReset); // 0x0061BAC0
+unsigned char __fastcall DRLGACTIVATE_GetRoomStatusFlags(D2DrlgRoomStrc* pDrlgRoom); // 0x0061BAE0
+D2DrlgEnvironmentStrc* __fastcall ENVIRONMENT_AllocDrlgEnvironment(D2PoolSystemStrc* pMemPool); // 0x0061BE40
+void __fastcall ENVIRONMENT_FreeDrlgEnvironment(D2PoolSystemStrc* pMemPool, D2DrlgEnvironmentStrc* pEnvironment); // 0x0061BEC0
+D2SeedStrc* __stdcall ITEMS_GetItemSeed(D2UnitStrc* pItem); // 0x00627D90
+short __stdcall ITEMS_GetStrengthBonus(D2UnitStrc* pItem); // 0x00629860
+short __stdcall ITEMS_GetDexBonus(D2UnitStrc* pItem); // 0x006298A0
+int __stdcall MONSTERS_IsUndead(D2UnitStrc* pMonster); // 0x0063E990
+void __fastcall DRLG_FreeDrlg(D2DrlgStrc* pDrlg); // 0x00642190
+int* __fastcall DRLG_GetRoomCenterX_RoomWarpXFromRoom(D2DrlgRoomStrc* pDrlgRoom); // 0x00642380
+int __fastcall DRLG_GetNumberOfPopulatedRoomsInLevel(D2DrlgStrc* pDrlg, int nLevelId); // 0x00642BE0
+void __fastcall DRLG_UpdateLevelActivityOnRoomChange(D2DrlgRoomStrc* pDrlgRoom1, D2DrlgRoomStrc* pDrlgRoom2); // 0x00643020
+void __fastcall DRLG_UpdateAndFreeInactiveRooms(D2DrlgStrc* pDrlg); // 0x00643200
+void __stdcall UNITROOM_SortUnitListByTargetY(D2ActiveRoomStrc* pRoom); // 0x0064C0C0
+void __fastcall DRLGWARP_ToggleRoomTilesEnableFlag(D2DrlgRoomStrc* pDrlgRoom, int bEnabled); // 0x0066AB70
+void __fastcall DRLGWARP_UpdateWarpRoomSelect(D2DrlgRoomStrc* pDrlgRoom, int nLevelId); // 0x0066AB90
+void __fastcall DRLGWARP_UpdateWarpRoomDeselect(D2DrlgRoomStrc* pDrlgRoom, int nLevelId); // 0x0066ABE0
+int __fastcall DRLGROOM_CheckLOSDraw(D2DrlgRoomStrc* pDrlgRoom); // 0x0066BA70
+unsigned int __fastcall DRLGROOM_CheckMazeRoomOutdoorFlag(D2DrlgRoomStrc* pDrlgRoom); // 0x0066BA90
+int __fastcall DRLGROOM_GetLevelId(D2DrlgRoomStrc* pDrlgRoom); // 0x0066BAB0
+int __fastcall DRLGROOM_GetLevelIdFromPopulatedRoom(D2DrlgRoomStrc* pDrlgRoom); // 0x0066BB20
+int __fastcall DRLGROOM_HasWaypoint(D2DrlgRoomStrc* ptRoom); // 0x0066BB60
+const char* __fastcall DRLGROOM_GetPickedLevelPrestFilePathFromRoomEx(D2DrlgRoomStrc* pDrlgRoom); // 0x0066BBA0
