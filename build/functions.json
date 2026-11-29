@@ -10172,7 +10172,7 @@
   ["0x005A0120", 23, "verified", "@MONSTERUNIQUE_GetUMods@4"],
   ["0x005A0140", 26, "verified", "?MONSTERUNIQUE_GetNameSeed@@YIGPAUD2UnitStrc@@@Z"],
   ["0x005A0160", 21, "verified", "@MONSTERUNIQUE_SetNameSeed@8"],
-  ["0x005A0180", 34, "verified", "@sub_005A0180@8"],
+  ["0x005A0180", 34, "verified", "@MONSTERUNIQUE_CheckMonTypeFlag@8"],
   ["0x005A01B0", 43, "verified", "MONSTERUNIQUE_ToggleMonTypeFlag"],
   ["0x005A01E0", 26, "verified", "@MONSTERUNIQUE_GetBossHcIdx@4"],
   ["0x005A0200", 21, "verified", "@MONSTERUNIQUE_SetBossHcIdx@8"],

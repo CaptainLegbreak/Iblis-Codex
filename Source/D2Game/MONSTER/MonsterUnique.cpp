@@ -130,7 +130,7 @@ struct D2MissilesTxt;
 
 extern const unsigned int gdwBitMasks[]; // 0x006CE268
 
-int __fastcall sub_005A0180_CheckMonsterFlag(D2UnitStrc* pUnit, int nFlag); // 0x005A0180
+extern "C" __declspec(dllexport) int __fastcall MONSTERUNIQUE_CheckMonTypeFlag(D2UnitStrc* pUnit, unsigned short wMask); // 0x005A0180
 
 
 #define D2_MAX(a, b) ((a) > (b) ? (a) : (b))
@@ -1137,7 +1137,7 @@ extern "C" __declspec(dllexport) void __fastcall MONSTERUNIQUE_SetNameSeed(D2Uni
 }
 
 // 0x005A0180
-extern "C" __declspec(dllexport) int __fastcall sub_005A0180(D2UnitStrc* pUnit, unsigned short wMask) {
+extern "C" __declspec(dllexport) int __fastcall MONSTERUNIQUE_CheckMonTypeFlag(D2UnitStrc* pUnit, unsigned short wMask) {
     D2MonsterDataStrc* pData = (pUnit && pUnit->dwUnitType == UNIT_MONSTER) ? pUnit->pMonsterData : 0;
     if (!pData) {
         return 0;
@@ -2315,9 +2315,9 @@ typedef void(__fastcall* MONUMODFUNC)(D2GameStrc* pGame, D2UnitStrc* pUnit, int 
 
 extern MONUMODFUNC gpfnSrvUModCallbacks[][6]; // 0x0073C0B8
 
-int __fastcall MONSTERUNIQUE_CheckMonTypeFlag(D2UnitStrc* pUnit, unsigned short nFlag); // 0x005A0180
+int __fastcall MONSTERUNIQUE_CheckMonTypeFlagInline(D2UnitStrc* pUnit, unsigned short nFlag); // inline copy of MONSTERUNIQUE_CheckMonTypeFlag
 
-inline int __fastcall MONSTERUNIQUE_CheckMonTypeFlag(D2UnitStrc* pUnit, unsigned short nFlag)
+inline int __fastcall MONSTERUNIQUE_CheckMonTypeFlagInline(D2UnitStrc* pUnit, unsigned short nFlag)
 {
     D2MonsterDataStrc* pMonsterData = (pUnit && pUnit->dwUnitType == UNIT_MONSTER) ? pUnit->pMonsterData : 0;
     if (!pMonsterData)
@@ -2330,7 +2330,7 @@ inline int __fastcall MONSTERUNIQUE_CheckMonTypeFlag(D2UnitStrc* pUnit, unsigned
 // 0x005A4270
 static void __stdcall MONSTERUNIQUE_ExecuteUModCallbacks(D2GameStrc* pGame, D2UnitStrc* pMissile, int nCallbackIndex, D2UnitStrc* pUnit)
 {
-    const int bUnique = MONSTERUNIQUE_CheckMonTypeFlag(pUnit, 0x08);
+    const int bUnique = MONSTERUNIQUE_CheckMonTypeFlagInline(pUnit, 0x08);
 
     unsigned char* pUMods = MONSTERUNIQUE_GetUMods(pUnit);
     if (!pUMods || *pUMods == 0)
@@ -2590,7 +2590,7 @@ void __fastcall MONSTERUNIQUE_CreateMultishotMissiles(D2GameStrc* pGame, D2UnitS
         return;
     }
 
-    if (sub_005A0180_CheckMonsterFlag(pOwner, 0x80))
+    if (MONSTERUNIQUE_CheckMonTypeFlag(pOwner, 0x80))
     {
         return;
     }
@@ -3075,7 +3075,7 @@ void __fastcall MONSTERUNIQUE_UMod2_HealthBonus(D2UnitStrc* pUnit, int nUMod, in
     else
     {
         int nIndex;
-        if (sub_005A0180(pUnit, 4))
+        if (MONSTERUNIQUE_CheckMonTypeFlag(pUnit, 4))
         {
             nIndex = nDifficulty + 4;
         }
