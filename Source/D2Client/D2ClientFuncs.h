@@ -429,7 +429,7 @@ D2UnitStrc* __fastcall CUNIT_FindClientUnit(unsigned int nUnitId, int nUnitType)
 int __fastcall GAME_GetUIVarState(unsigned int nUIVar); // 0x004538D0
 int __cdecl GAME_IsExpansion(); // 0x0044DCC0
 void __fastcall MSG_SendTwoDwords(unsigned char nHeader, unsigned int d1, unsigned int d5); // 0x004786A0
-void* __fastcall GAME_LoadUiCelFile(const char* szFile); // 0x004520C0
+D2CelFileStrc* __fastcall GAME_LoadUiCelFile(const char* szFile); // 0x004520C0
 int __fastcall SCMD_RunMessageLoop(int (__stdcall* pfnIdle)(int)); // 0x00451BB0
 void __cdecl TEXT_ResetTextBox(); // 0x0049F960
 void __fastcall GAME_SetInteractDeadline(int nValue); // 0x0044DAD0
