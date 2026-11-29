@@ -354,17 +354,6 @@ extern int gnAutomapHeight; // 0x007A521C
 // build: symbol ??__EgnKeyConfigThumbY@@YAXXZ 0x006CACE0
 int gnKeyConfigThumbY = (gnAutomapHeight - 420) / 2 + 47; // 0x007C02CC
 
-#pragma pack(push, 2)
-
-struct D2ClientListEntryStrc
-{
-    int nId;
-    unsigned short nString;
-    unsigned char unk0x06[4];
-};
-
-#pragma pack(pop)
-
 
 
 

@@ -9,7 +9,7 @@ struct CBitOutput
     unsigned int nBitBuffer;
     unsigned int nBitCount;
 
-    CBitOutput(void* pOutputBuffer, unsigned int nOutputSize);
+    CBitOutput(void* pOutputBuffer, unsigned int nOutputSize);                                 // 0x0041D920
     unsigned int GetSize();                                                                    // 0x0041D940
     void PutBits(unsigned int nValue, unsigned int nBits);                                     // 0x0041D950
     void Flush();                                                                              // 0x0041D9A0

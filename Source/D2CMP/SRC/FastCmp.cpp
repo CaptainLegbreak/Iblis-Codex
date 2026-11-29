@@ -7,6 +7,7 @@
 #include "D2CelDataHash.h"
 
 #include "D2ColorBlock.h"
+#include "D2GfxTypes.h"
 #include "FogApi.h"
 #include "StormApi.h"
 #include "StormApi.h"
@@ -220,17 +221,10 @@ void __stdcall FASTCMP_BuildBlendTables(unsigned char* pData); // 0x00605B70
 
 extern "C" __declspec(dllimport) unsigned long __stdcall SetFilePointer(void* hFile, long nDistance, long* pnDistanceHigh, unsigned long dwMoveMethod); // 0x006CC1AC
 
-struct D2PcxRgbStrc
-{
-    unsigned char nR;
-    unsigned char nG;
-    unsigned char nB;
-};
-
 struct D2PcxPaletteStrc
 {
     unsigned char nMarker;
-    D2PcxRgbStrc aColors[256];
+    D2RgbColorStrc aColors[256];
 };
 
 unsigned int gnPaletteStart; // 0x008E9930
@@ -535,9 +529,9 @@ int __fastcall FASTCMP_LoadPcxPalette(const char* szFileName)
 
     for (unsigned int i = 0; i < 256; ++i)
     {
-        gaPcxPalette[i * 4 + 0] = palette.aColors[i].nR;
-        gaPcxPalette[i * 4 + 1] = palette.aColors[i].nG;
-        gaPcxPalette[i * 4 + 2] = palette.aColors[i].nB;
+        gaPcxPalette[i * 4 + 0] = palette.aColors[i].nRed;
+        gaPcxPalette[i * 4 + 1] = palette.aColors[i].nGreen;
+        gaPcxPalette[i * 4 + 2] = palette.aColors[i].nBlue;
     }
 
     CloseHandle(hFile);

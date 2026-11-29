@@ -5040,42 +5040,6 @@
    "rank": 0,
    "functions": [
     {
-     "va": "0x0041D880",
-     "length": 31
-    },
-    {
-     "va": "0x0041D8A0",
-     "length": 41
-    },
-    {
-     "va": "0x0041D8D0",
-     "length": 46
-    },
-    {
-     "va": "0x0041D900",
-     "length": 18
-    },
-    {
-     "va": "0x0041D920",
-     "length": 31
-    },
-    {
-     "va": "0x0041D940",
-     "length": 6
-    },
-    {
-     "va": "0x0041D950",
-     "length": 75
-    },
-    {
-     "va": "0x0041D9A0",
-     "length": 57
-    },
-    {
-     "va": "0x0041D9E0",
-     "length": 75
-    },
-    {
      "va": "0x0041DA30",
      "length": 44
     },
@@ -5231,14 +5195,84 @@
      "name": "?sub_0041E9D0_SwapDwords@@YIXPAH0@Z"
     },
     {
-     "va": "0x0041E9E0",
-     "length": 62,
-     "name": "?Get@D2SCompBitInputStrc@@QAEIII@Z"
-    },
-    {
      "va": "0x0041EA20",
      "length": 30,
      "name": "?sub_0041EA20_Forward@@YGHPAXPAIPBXI@Z"
+    },
+    {
+     "va": "0x0041EAC0",
+     "length": 21,
+     "name": "?sub_0041EAC0_Tail@D2SCompListTailStrc@@QAEPADXZ"
+    },
+    {
+     "va": "0x0041EB20",
+     "length": 17,
+     "name": "?sub_0041EB20_Init@D2SCompListInitStrc@@QAEXXZ"
+    },
+    {
+     "va": "0x0041F980",
+     "length": 89,
+     "name": "HuffmanCompress"
+    },
+    {
+     "va": "0x0041F9E0",
+     "length": 82,
+     "name": "HuffmanDecompress"
+    },
+    {
+     "va": "0x006CA8C0",
+     "length": 23
+    },
+    {
+     "va": "0x006CB300",
+     "length": 12
+    }
+   ]
+  },
+  {
+   "file": "Source/Storm/SOURCE/HUFFMAN.CPP",
+   "rank": 0,
+   "functions": [
+    {
+     "va": "0x0041D880",
+     "length": 31
+    },
+    {
+     "va": "0x0041D8A0",
+     "length": 41
+    },
+    {
+     "va": "0x0041D8D0",
+     "length": 46
+    },
+    {
+     "va": "0x0041D900",
+     "length": 18
+    },
+    {
+     "va": "0x0041D920",
+     "length": 31
+    },
+    {
+     "va": "0x0041D940",
+     "length": 6
+    },
+    {
+     "va": "0x0041D950",
+     "length": 75
+    },
+    {
+     "va": "0x0041D9A0",
+     "length": 57
+    },
+    {
+     "va": "0x0041D9E0",
+     "length": 75
+    },
+    {
+     "va": "0x0041E9E0",
+     "length": 62,
+     "name": "?Get@D2SCompBitInputStrc@@QAEIII@Z"
     },
     {
      "va": "0x0041EA40",
@@ -5266,19 +5300,9 @@
      "name": "?Head@?$TSList@UHUFFNODE@@U?$TSGetLink@UHUFFNODE@@@@@@QAEPAUHUFFNODE@@XZ"
     },
     {
-     "va": "0x0041EAC0",
-     "length": 21,
-     "name": "?sub_0041EAC0_Tail@D2SCompListTailStrc@@QAEPADXZ"
-    },
-    {
      "va": "0x0041EAE0",
      "length": 50,
      "name": "??1?$TSLink@UHUFFNODE@@@@QAE@XZ"
-    },
-    {
-     "va": "0x0041EB20",
-     "length": 17,
-     "name": "?sub_0041EB20_Init@D2SCompListInitStrc@@QAEXXZ"
     },
     {
      "va": "0x0041EB40",
@@ -5378,14 +5402,6 @@
     {
      "va": "0x0041F950",
      "length": 37
-    },
-    {
-     "va": "0x006CA8C0",
-     "length": 23
-    },
-    {
-     "va": "0x006CB300",
-     "length": 12
     }
    ],
    "flags": [
@@ -6194,11 +6210,6 @@
      "name": "CrcBuffer"
     },
     {
-     "va": "0x0041F9E0",
-     "length": 82,
-     "name": "HuffmanDecompress"
-    },
-    {
      "va": "0x00420DB0",
      "length": 20,
      "name": "sub_00420DB0_InRange"
@@ -6749,11 +6760,6 @@
    "file": "Source/Storm/Unknown_0041F6A0.cpp",
    "rank": 0,
    "functions": [
-    {
-     "va": "0x0041F980",
-     "length": 89,
-     "name": "HuffmanCompress"
-    },
     {
      "va": "0x00420E70",
      "length": 4,
@@ -13024,27 +13030,27 @@
     {
      "va": "0x0044AB80",
      "length": 28,
-     "name": "?sub_0044AB80_McpIncoming1B@@YIHPAUD2McpPacketValueStrc@@H@Z"
+     "name": "?WINMAIN_HandleMcpConnectResult@@YIHPAUD2McpPacketValueStrc@@H@Z"
     },
     {
      "va": "0x0044ABA0",
      "length": 22,
-     "name": "?sub_0044ABA0_McpIncoming02@@YIHPAUD2McpPacketValueStrc@@H@Z"
+     "name": "?WINMAIN_HandleMcpCharCreate@@YIHPAUD2McpPacketValueStrc@@H@Z"
     },
     {
      "va": "0x0044ABC0",
      "length": 22,
-     "name": "?sub_0044ABC0_McpIncoming07@@YIHPAUD2McpPacketValueStrc@@H@Z"
+     "name": "?WINMAIN_HandleMcpCharLogon@@YIHPAUD2McpPacketValueStrc@@H@Z"
     },
     {
      "va": "0x0044ABE0",
      "length": 53,
-     "name": "?sub_0044ABE0_McpIncoming03@@YIHPAUD2McpIncoming03Strc@@H@Z"
+     "name": "?WINMAIN_HandleMcpCreateGame@@YIHPAUD2McpIncoming03Strc@@H@Z"
     },
     {
      "va": "0x0044AC20",
      "length": 115,
-     "name": "?sub_0044AC20_McpIncoming04@@YIHPAUD2McpIncoming04Strc@@H@Z"
+     "name": "?WINMAIN_HandleMcpJoinGame@@YIHPAUD2McpIncoming04Strc@@H@Z"
     },
     {
      "va": "0x0044ACA0",
@@ -13064,12 +13070,12 @@
     {
      "va": "0x0044AE30",
      "length": 35,
-     "name": "?sub_0044AE30_McpIncoming0A@@YIHPAUD2McpIncoming0AStrc@@H@Z"
+     "name": "?WINMAIN_HandleMcpCharDelete@@YIHPAUD2McpIncoming0AStrc@@H@Z"
     },
     {
      "va": "0x0044AE60",
      "length": 22,
-     "name": "?sub_0044AE60_McpIncoming18@@YIHPAUD2McpPacketValueStrc@@H@Z"
+     "name": "?WINMAIN_HandleMcpCharUpgrade@@YIHPAUD2McpPacketValueStrc@@H@Z"
     },
     {
      "va": "0x0044AE80",
@@ -14193,6 +14199,10 @@
      "length": 577
     },
     {
+     "va": "0x00491D20",
+     "length": 1403
+    },
+    {
      "va": "0x00492510",
      "length": 603,
      "name": "?INV_StashButtonDownMsg@@YGXPAUSMSGHANDLER_PARAMS@@@Z"
@@ -14216,20 +14226,6 @@
      "va": "0x006CABF0",
      "length": 17
     }
-   ],
-   "flags": [
-    "/nologo",
-    "/c",
-    "/TP",
-    "/Zl",
-    "/Z7",
-    "/Gy",
-    "/MT",
-    "/O2",
-    "/Oy-",
-    "/Ob2",
-    "/Gd",
-    "/GS-"
    ]
   },
   {
@@ -22287,16 +22283,6 @@
    ]
   },
   {
-   "file": "Source/D2Client/UI/inv_00491D20.cpp",
-   "rank": 1,
-   "functions": [
-    {
-     "va": "0x00491D20",
-     "length": 1403
-    }
-   ]
-  },
-  {
    "file": "Source/D2Client/UI/Hireables.cpp",
    "rank": 0,
    "functions": [
@@ -24666,20 +24652,6 @@
      "length": 103,
      "name": "?NPCMENU_InitBlock@@YAXXZ"
     }
-   ],
-   "flags": [
-    "/nologo",
-    "/c",
-    "/TP",
-    "/Zl",
-    "/Z7",
-    "/Gy",
-    "/MT",
-    "/O2",
-    "/Oy-",
-    "/Ob2",
-    "/Gd",
-    "/GS-"
    ]
   },
   {
@@ -28742,19 +28714,13 @@
      "name": "?WALL2_UpdateTileLights@@YGXPAUD2TileLightEntryStrc@@PAUD2TileLightCtxStrc@@@Z"
     },
     {
+     "va": "0x004DEF80",
+     "length": 569
+    },
+    {
      "va": "0x004DF480",
      "length": 46,
      "name": "?sub_004DF480_UpdateAllTileLights@@YIXPAUD2TileLightCtxStrc@@@Z"
-    }
-   ]
-  },
-  {
-   "file": "Source/D2Client/DRAW/dWall.cpp",
-   "rank": 1,
-   "functions": [
-    {
-     "va": "0x004DEF80",
-     "length": 569
     }
    ]
   },
@@ -28802,7 +28768,7 @@
     {
      "va": "0x004E06A0",
      "length": 93,
-     "name": "?sub_004E06A0_FreeModules@@YIXPAUD2ClientModuleListStrc@@@Z"
+     "name": "??1WardenModule@@QAE@XZ"
     },
     {
      "va": "0x004E0A30",
@@ -35625,104 +35591,6 @@
      "name": "?BNDOWNLOAD_GetTime@@YAJPAJ@Z"
     },
     {
-     "va": "0x00521B50",
-     "length": 51,
-     "name": "?sub_00521B50_ReseedLogin@@YAXXZ"
-    },
-    {
-     "va": "0x00521B90",
-     "length": 10,
-     "name": "?sub_00521B90_ClearSrpState@@YAXXZ"
-    },
-    {
-     "va": "0x00521BA0",
-     "length": 71
-    },
-    {
-     "va": "0x00522050",
-     "length": 96,
-     "name": "?BNDOWNLOAD_ResendAccountLogon@@YAHXZ"
-    },
-    {
-     "va": "0x005223A0",
-     "length": 72,
-     "name": "?BNDOWNLOAD_SendAccountUpgrade@@YIHH@Z"
-    },
-    {
-     "va": "0x00522500",
-     "length": 38,
-     "name": "?BNDOWNLOAD_GetKeyNibble@@YIIPBII@Z"
-    },
-    {
-     "va": "0x00522530",
-     "length": 58,
-     "name": "BNDOWNLOAD_SetKeyNibble"
-    },
-    {
-     "va": "0x00522570",
-     "length": 34,
-     "name": "?BNDOWNLOAD_GetKeyBit@@YIIPBII@Z"
-    },
-    {
-     "va": "0x005225A0",
-     "length": 54,
-     "name": "BNDOWNLOAD_SetKeyBit"
-    },
-    {
-     "va": "0x005225E0",
-     "length": 98,
-     "name": "BNDOWNLOAD_MulAddWords"
-    },
-    {
-     "va": "0x00522650",
-     "length": 113,
-     "name": "BNDOWNLOAD_DecodeKeyDigits"
-    },
-    {
-     "va": "0x005226D0",
-     "length": 678
-    },
-    {
-     "va": "0x00522980",
-     "length": 349,
-     "name": "BNDOWNLOAD_SubstituteKeyNibbles"
-    },
-    {
-     "va": "0x00522AE0",
-     "length": 202
-    },
-    {
-     "va": "0x00522BC0",
-     "length": 86,
-     "name": "?BNDOWNLOAD_FillRandomBytes@@YIXPADH@Z"
-    },
-    {
-     "va": "0x00522C20",
-     "length": 10,
-     "name": "?BNDOWNLOAD_ClearCryptState@@YAXXZ"
-    },
-    {
-     "va": "0x00522C30",
-     "length": 478
-    },
-    {
-     "va": "0x00522E10",
-     "length": 520
-    },
-    {
-     "va": "0x00523020",
-     "length": 55,
-     "name": "?BNDOWNLOAD_GetAlignedData@@YIPADPAD@Z"
-    },
-    {
-     "va": "0x00523060",
-     "length": 537
-    },
-    {
-     "va": "0x00523280",
-     "length": 43
-    },
-    {
      "va": "0x006CAE80",
      "length": 23
     },
@@ -36325,6 +36193,20 @@
    "rank": 0,
    "functions": [
     {
+     "va": "0x00521B50",
+     "length": 51,
+     "name": "?sub_00521B50_ReseedLogin@@YAXXZ"
+    },
+    {
+     "va": "0x00521B90",
+     "length": 10,
+     "name": "?sub_00521B90_ClearSrpState@@YAXXZ"
+    },
+    {
+     "va": "0x00521BA0",
+     "length": 71
+    },
+    {
      "va": "0x00521BF0",
      "length": 449,
      "name": "?NET_SID_CLIENT_Send_0x50_AuthInfo@@YGHXZ"
@@ -36337,6 +36219,11 @@
      "va": "0x00521F60",
      "length": 230,
      "name": "?BNSEND_SendAccountLogon@@YIHPBD0@Z"
+    },
+    {
+     "va": "0x00522050",
+     "length": 96,
+     "name": "?BNDOWNLOAD_ResendAccountLogon@@YAHXZ"
     },
     {
      "va": "0x005220B0",
@@ -36359,6 +36246,11 @@
      "name": "BNSEND_SendAccountChangeProof"
     },
     {
+     "va": "0x005223A0",
+     "length": 72,
+     "name": "?BNDOWNLOAD_SendAccountUpgrade@@YIHH@Z"
+    },
+    {
      "va": "0x005223F0",
      "length": 200,
      "name": "?BNSEND_SendAccountUpgradeProof@@YIHI@Z"
@@ -36377,6 +36269,80 @@
      "va": "0x005224F0",
      "length": 13,
      "name": "?BNSEND_ClearPassword@@YAXXZ"
+    },
+    {
+     "va": "0x00522500",
+     "length": 38,
+     "name": "?BNDOWNLOAD_GetKeyNibble@@YIIPBII@Z"
+    },
+    {
+     "va": "0x00522530",
+     "length": 58,
+     "name": "BNDOWNLOAD_SetKeyNibble"
+    },
+    {
+     "va": "0x00522570",
+     "length": 34,
+     "name": "?BNDOWNLOAD_GetKeyBit@@YIIPBII@Z"
+    },
+    {
+     "va": "0x005225A0",
+     "length": 54,
+     "name": "BNDOWNLOAD_SetKeyBit"
+    },
+    {
+     "va": "0x005225E0",
+     "length": 98,
+     "name": "BNDOWNLOAD_MulAddWords"
+    },
+    {
+     "va": "0x00522650",
+     "length": 113,
+     "name": "BNDOWNLOAD_DecodeKeyDigits"
+    },
+    {
+     "va": "0x005226D0",
+     "length": 678
+    },
+    {
+     "va": "0x00522980",
+     "length": 349,
+     "name": "BNDOWNLOAD_SubstituteKeyNibbles"
+    },
+    {
+     "va": "0x00522AE0",
+     "length": 202
+    },
+    {
+     "va": "0x00522BC0",
+     "length": 86,
+     "name": "?BNDOWNLOAD_FillRandomBytes@@YIXPADH@Z"
+    },
+    {
+     "va": "0x00522C20",
+     "length": 10,
+     "name": "?BNDOWNLOAD_ClearCryptState@@YAXXZ"
+    },
+    {
+     "va": "0x00522C30",
+     "length": 478
+    },
+    {
+     "va": "0x00522E10",
+     "length": 520
+    },
+    {
+     "va": "0x00523020",
+     "length": 55,
+     "name": "?BNDOWNLOAD_GetAlignedData@@YIPADPAD@Z"
+    },
+    {
+     "va": "0x00523060",
+     "length": 537
+    },
+    {
+     "va": "0x00523280",
+     "length": 43
     },
     {
      "va": "0x00528890",
@@ -37618,7 +37584,7 @@
     {
      "va": "0x005271A0",
      "length": 259,
-     "name": "?sub_005271A0_EndsWithCharOf@@YA_NPBDPBUUnicode@@@Z"
+     "name": "?UNICODE_EndsWithCharOf@@YA_NPBDPBUUnicode@@@Z"
     },
     {
      "va": "0x005272B0",
@@ -37826,7 +37792,7 @@
     {
      "va": "0x00526820",
      "length": 275,
-     "name": "?sub_00526820_StrStrI@@YIPAUUnicode@@PBU1@0@Z"
+     "name": "?UNICODE_StrStrI@@YIPAUUnicode@@PBU1@0@Z"
     },
     {
      "va": "0x00526940",
@@ -37873,17 +37839,17 @@
     {
      "va": "0x00526100",
      "length": 139,
-     "name": "?sub_00526100_Utf8ToUnicodeChar@@YGHPAUUnicode@@HPBD@Z"
+     "name": "?UNICODE_Utf8ToUnicodeChar@@YGHPAUUnicode@@HPBD@Z"
     },
     {
      "va": "0x00526190",
      "length": 108,
-     "name": "?sub_00526190_UnicodeCharToUtf8@@YGHUUnicode@@PAD@Z"
+     "name": "?UNICODE_UnicodeCharToUtf8@@YGHUUnicode@@PAD@Z"
     },
     {
      "va": "0x00526200",
      "length": 146,
-     "name": "?sub_00526200_Utf8CharLength@@YGHHPBD@Z"
+     "name": "?UNICODE_Utf8CharLength@@YGHHPBD@Z"
     },
     {
      "va": "0x005262A0",
@@ -37902,7 +37868,7 @@
     {
      "va": "0x00526430",
      "length": 88,
-     "name": "?sub_00526430_UnicodeUtf8Length@@YIHPBUUnicode@@H@Z"
+     "name": "?UNICODE_GetUtf8Length@@YIHPBUUnicode@@H@Z"
     }
    ]
   },
@@ -38073,7 +38039,7 @@
     {
      "va": "0x005281D0",
      "length": 200,
-     "name": "?sub_005281D0_ComputeServerKey@D2BigPowModStrc@@QAEHABQAX0000@Z"
+     "name": "?ComputeServerKey@D2BigPowModStrc@@QAEHABQAX0000@Z"
     },
     {
      "va": "0x005284F0",
@@ -38093,7 +38059,7 @@
     {
      "va": "0x00528550",
      "length": 68,
-     "name": "sub_00528550_ReadBoth"
+     "name": "ReadBoth"
     },
     {
      "va": "0x005285A0",
@@ -38118,12 +38084,12 @@
     {
      "va": "0x00528970",
      "length": 114,
-     "name": "sub_00528970_FillRecord"
+     "name": "SRP_FillRecord"
     },
     {
      "va": "0x005289F0",
      "length": 195,
-     "name": "?sub_005289F0_ComputeServerPublic@D2BigPairStrc@@QAEXPAUD2BigServerRecordStrc@@@Z"
+     "name": "?ComputeServerPublic@D2BigPairStrc@@QAEXPAUD2BigServerRecordStrc@@@Z"
     },
     {
      "va": "0x00528AC0",
@@ -38132,7 +38098,7 @@
     {
      "va": "0x00528C60",
      "length": 42,
-     "name": "?sub_00528C60_ComputeServerProof@D2BigPairStrc@@QAEXPAUD2BigServerRecordStrc@@@Z"
+     "name": "?ComputeServerProof@D2BigPairStrc@@QAEXPAUD2BigServerRecordStrc@@@Z"
     }
    ]
   },
@@ -38152,12 +38118,12 @@
     {
      "va": "0x00529F80",
      "length": 182,
-     "name": "?sub_00529F80_SHA1Update@@YIXPAUD2Sha1ContextStrc@@PAEI@Z"
+     "name": "?SHA_Update@@YIXPAUD2Sha1ContextStrc@@PAEI@Z"
     },
     {
      "va": "0x0052A040",
      "length": 216,
-     "name": "sub_0052A040_Sha1Final"
+     "name": "SHA_Final"
     },
     {
      "va": "0x0052A120",
@@ -38173,92 +38139,92 @@
     {
      "va": "0x0052A240",
      "length": 34,
-     "name": "sub_0052A240_BigFromUnsigned"
+     "name": "BIGNUM_FromUnsigned"
     },
     {
      "va": "0x0052A270",
      "length": 39,
-     "name": "sub_0052A270_BigFromBinary"
+     "name": "BIGNUM_FromBinary"
     },
     {
      "va": "0x0052A2A0",
      "length": 49,
-     "name": "sub_0052A2A0_BigToBinary"
+     "name": "BIGNUM_ToBinary"
     },
     {
      "va": "0x0052A2E0",
      "length": 8,
-     "name": "?sub_0052A2E0_BigCompare@@YIHPAX0@Z"
+     "name": "?BIGNUM_Compare@@YIHPAX0@Z"
     },
     {
      "va": "0x0052A2F0",
      "length": 58,
-     "name": "sub_0052A2F0_BigCompareUnsigned"
+     "name": "BIGNUM_CompareUnsigned"
     },
     {
      "va": "0x0052A330",
      "length": 18,
-     "name": "sub_0052A330_BigOp_423A80"
+     "name": "BIGNUM_Shl"
     },
     {
      "va": "0x0052A350",
      "length": 18,
-     "name": "sub_0052A350_BigOp_423790"
+     "name": "BIGNUM_Add"
     },
     {
      "va": "0x0052A370",
      "length": 60,
-     "name": "sub_0052A370_BigOpUnsigned_423790"
+     "name": "BIGNUM_AddUnsigned"
     },
     {
      "va": "0x0052A3B0",
      "length": 18,
-     "name": "sub_0052A3B0_BigOp_423AC0"
+     "name": "BIGNUM_Sub"
     },
     {
      "va": "0x0052A3D0",
      "length": 60,
-     "name": "sub_0052A3D0_BigOpUnsigned_423AC0"
+     "name": "BIGNUM_SubUnsigned"
     },
     {
      "va": "0x0052A410",
      "length": 18,
-     "name": "sub_0052A410_BigOp_424F10"
+     "name": "BIGNUM_Mul"
     },
     {
      "va": "0x0052A430",
      "length": 60,
-     "name": "sub_0052A430_BigOpUnsigned_424F10"
+     "name": "BIGNUM_MulUnsigned"
     },
     {
      "va": "0x0052A470",
      "length": 60,
-     "name": "sub_0052A470_BigOpUnsigned_424E70"
+     "name": "BIGNUM_DivUnsigned"
     },
     {
      "va": "0x0052A4B0",
      "length": 18,
-     "name": "sub_0052A4B0_BigOp_424ED0"
+     "name": "BIGNUM_Mod"
     },
     {
      "va": "0x0052A4D0",
      "length": 139,
-     "name": "sub_0052A4D0_BigOpUnsignedToUInt_424ED0"
+     "name": "BIGNUM_ModUnsigned"
     },
     {
      "va": "0x0052A560",
      "length": 33,
-     "name": "sub_0052A560_BigOpPair_424F10_424ED0"
+     "name": "BIGNUM_MulMod"
     },
     {
      "va": "0x0052A590",
      "length": 22,
-     "name": "sub_0052A590_BigOp_425330"
+     "name": "BIGNUM_PowMod"
     },
     {
      "va": "0x0052A5B0",
      "length": 64,
-     "name": "sub_0052A5B0_BigOpUnsigned_425330"
+     "name": "BIGNUM_PowModUnsigned"
     },
     {
      "va": "0x0052A5F0",
@@ -45433,20 +45399,14 @@
    ]
   },
   {
-   "file": "Source/D2Game/Unknown_0056B180.cpp",
+   "file": "Source/D2Game/SKILLS/Skills.cpp",
    "rank": 0,
    "functions": [
     {
      "va": "0x0056B3E0",
      "length": 736,
      "name": "?SKILLS_CheckAuraTarget@@YIHPAUD2UnitStrc@@0I@Z"
-    }
-   ]
-  },
-  {
-   "file": "Source/D2Game/SKILLS/Skills.cpp",
-   "rank": 0,
-   "functions": [
+    },
     {
      "va": "0x0056B6C0",
      "length": 122,
@@ -63780,7 +63740,7 @@
     {
      "va": "0x00624B90",
      "length": 53,
-     "name": "?sub_00624B90_FindStatIndex@@YAHPAUD2StatsArrayStrc@@H@Z"
+     "name": "?STATLIST_FindStatIndex@@YAHPAUD2StatsArrayStrc@@H@Z"
     }
    ]
   },
@@ -63996,12 +63956,12 @@
     {
      "va": "0x00625870",
      "length": 96,
-     "name": "?D2Common_10512@@YGXPAUD2UnitStrc@@0HP6IX0HH0@Z@Z"
+     "name": "?STATLIST_ReportUnmodifiedStat@@YGXPAUD2UnitStrc@@0HP6IX0HH0@Z@Z"
     },
     {
      "va": "0x006258D0",
      "length": 132,
-     "name": "?D2Common_10513@@YGXPAUD2UnitStrc@@0P6IX0HH0@Z@Z"
+     "name": "?STATLIST_ReportModifiedStats@@YGXPAUD2UnitStrc@@0P6IX0HH0@Z@Z"
     },
     {
      "va": "0x00625960",
@@ -64281,12 +64241,12 @@
     {
      "va": "0x00627540",
      "length": 105,
-     "name": "D2Common_10469"
+     "name": "STATLIST_RemoveStatListsOnDeath"
     },
     {
      "va": "0x006276C0",
      "length": 283,
-     "name": "?D2Common_10525@@YGXPAUD2UnitStrc@@0@Z"
+     "name": "?STATLIST_UpdateOpStatsFromUnit@@YGXPAUD2UnitStrc@@0@Z"
     },
     {
      "va": "0x006277E0",
@@ -64311,7 +64271,7 @@
     {
      "va": "0x00627860",
      "length": 174,
-     "name": "?D2Common_11274@@YGHPAUD2UnitStrc@@0@Z"
+     "name": "?STATLIST_ApplyDamageRelatedStats@@YGHPAUD2UnitStrc@@0@Z"
     },
     {
      "va": "0x00627910",
@@ -64321,12 +64281,12 @@
     {
      "va": "0x006279A0",
      "length": 148,
-     "name": "D2Common_10574"
+     "name": "STATLIST_SetStateListSetFlag"
     },
     {
      "va": "0x00627A40",
      "length": 176,
-     "name": "?D2Common_11275@@YGHPAUD2UnitStrc@@0@Z"
+     "name": "?STATLIST_RemoveDamageRelatedStats@@YGHPAUD2UnitStrc@@0@Z"
     },
     {
      "va": "0x00627AF0",
@@ -69775,7 +69735,7 @@
     {
      "va": "0x0065C7D0",
      "length": 65,
-     "name": "?D2Common_10846@@YGXHPAH000@Z"
+     "name": "?ITEMMODS_DecodeChargedSkill@@YGXHPAH000@Z"
     },
     {
      "va": "0x0065C820",
@@ -69795,27 +69755,27 @@
     {
      "va": "0x0065CB00",
      "length": 16,
-     "name": "?D2Common_10849@@YGHHH@Z"
+     "name": "?ITEMMODS_EncodeSkillAndLevel@@YGHHH@Z"
     },
     {
      "va": "0x0065CB10",
      "length": 47,
-     "name": "?D2Common_10845@@YGXHPAH00@Z"
+     "name": "?ITEMMODS_DecodeChanceSkill@@YGXHPAH00@Z"
     },
     {
      "va": "0x0065CB40",
      "length": 22,
-     "name": "?D2Common_10850@@YGHHHH@Z"
+     "name": "?ITEMMODS_EncodeChanceSkill@@YGHHHH@Z"
     },
     {
      "va": "0x0065CB60",
      "length": 107,
-     "name": "?D2Common_10848@@YGXHPAH00@Z"
+     "name": "?ITEMMODS_DecodeSkillTab@@YGXHPAH00@Z"
     },
     {
      "va": "0x0065CBD0",
      "length": 27,
-     "name": "?D2Common_10851@@YGHHHH@Z"
+     "name": "?ITEMMODS_EncodeSkillTab@@YGHHHH@Z"
     },
     {
      "va": "0x0065CBF0",
@@ -71171,7 +71131,7 @@
     {
      "va": "0x0066A580",
      "length": 69,
-     "name": "D2Common_11097"
+     "name": "DATATBLS_GetFieldCellValue"
     },
     {
      "va": "0x0066A5D0",
@@ -71180,7 +71140,7 @@
     {
      "va": "0x0066A670",
      "length": 139,
-     "name": "D2Common_11099"
+     "name": "DATATBLS_IsFieldPathBlocked"
     },
     {
      "va": "0x0066A700",
@@ -74145,7 +74105,7 @@
     {
      "va": "0x006B7250",
      "length": 68,
-     "name": "?sub_006B7250_ReleaseAll@@YAXXZ"
+     "name": "?D3D_ReleaseFontTextures@@YAXXZ"
     },
     {
      "va": "0x006B72A0",
@@ -74162,7 +74122,7 @@
     {
      "va": "0x006B77A0",
      "length": 9,
-     "name": "?sub_006B77A0_GetBlendedShadows@@YAHXZ"
+     "name": "?D3D_GetBlendedShadows@@YAHXZ"
     },
     {
      "va": "0x006B77B0",
@@ -74187,17 +74147,17 @@
     {
      "va": "0x006B7ED0",
      "length": 76,
-     "name": "?sub_006B7ED0_CallRect@@YIHPAUD2RectStrc@@H@Z"
+     "name": "?D3D_UtilFilledRect@@YIHPAUD2RectStrc@@H@Z"
     },
     {
      "va": "0x006B7F20",
      "length": 80,
-     "name": "?sub_006B7F20_CallSquare@@YIXPAUD2Point006B7F20Strc@@EH@Z"
+     "name": "?D3D_UtilPoint@@YIXPAUD2Point006B7F20Strc@@EH@Z"
     },
     {
      "va": "0x006B7F70",
      "length": 90,
-     "name": "?sub_006B7F70_ClearTarget@@YAXXZ"
+     "name": "?D3D_ClearScreen@@YAXXZ"
     },
     {
      "va": "0x006B80A0",
@@ -74206,7 +74166,7 @@
     {
      "va": "0x006B9150",
      "length": 28,
-     "name": "?sub_006B9150_ReleaseResource@@YAXXZ"
+     "name": "?D3D_ReleaseGridBuffer@@YAXXZ"
     },
     {
      "va": "0x006B96C0",
@@ -74216,7 +74176,7 @@
     {
      "va": "0x006B9710",
      "length": 27,
-     "name": "?sub_006B9710_SetColorComponents@@YIXEEE@Z"
+     "name": "?D3D_SetAmbientColor@@YIXEEE@Z"
     },
     {
      "va": "0x006B9730",
@@ -74235,12 +74195,12 @@
     {
      "va": "0x006B9830",
      "length": 17,
-     "name": "?sub_006B9830_GetPerspective@@YAHXZ"
+     "name": "?D3D_IsPerspectiveEnabled@@YAHXZ"
     },
     {
      "va": "0x006B9850",
      "length": 13,
-     "name": "?sub_006B9850_SetOrigin@@YIXHH@Z"
+     "name": "?D3D_UpdatePerspective@@YIXHH@Z"
     },
     {
      "va": "0x006B9860",
@@ -74249,7 +74209,7 @@
     {
      "va": "0x006B9A00",
      "length": 11,
-     "name": "?sub_006B9A00_ResetScale@@YAXXZ"
+     "name": "?D3D_PerspectiveClearScale@@YAXXZ"
     }
    ]
   },
@@ -74322,7 +74282,7 @@
     {
      "va": "0x006B76C0",
      "length": 3,
-     "name": "sub_006B76C0_Nop"
+     "name": "D3D_DebugDraw"
     }
    ]
   },

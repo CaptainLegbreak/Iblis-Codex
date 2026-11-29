@@ -195,7 +195,7 @@ void __cdecl LOGMANAGER_LogWritePrefixedNoNewline(const char* szPrefix, const ch
 
 void __cdecl LOGMANAGER_LogWritePrefixed(const char* szPrefix, const char* szFormat, ...); // 0x00410740
 
-extern "C" const char gszPercentS_006FFC58[]; // 0x006FFC58
+extern "C" const char gszStringFormat[]; // 0x006FFC58
 
 const char* __fastcall ERRORMANAGER_StripSourcePath(const char* szFile); // 0x00408000
 
@@ -271,7 +271,7 @@ unsigned long __fastcall ERRORMANAGER_FindParentProcessId(unsigned long dwProces
 
 unsigned int __fastcall LOGMANAGER_GetLogFilePaths(char** apszFiles, unsigned int nCount);                     // 0x0040EB90
 
-int __stdcall sub_00525150();                                                                       // 0x00525150
+int __stdcall STRTABLE_GetLanguage();                                                                       // 0x00525150
 
 int __stdcall STRTABLE_GetSystemLanguage(); // 0x005251C0
 
@@ -1270,11 +1270,11 @@ static void __stdcall ERRORMANAGER_LogPrefixedText(const char* szPrefix, const c
 {
     if (bFlag)
     {
-        LOGMANAGER_LogWritePrefixedNoNewline(szPrefix, gszPercentS_006FFC58, szText);
+        LOGMANAGER_LogWritePrefixedNoNewline(szPrefix, gszStringFormat, szText);
     }
     else
     {
-        LOGMANAGER_LogWritePrefixed(szPrefix, gszPercentS_006FFC58, szText);
+        LOGMANAGER_LogWritePrefixed(szPrefix, gszStringFormat, szText);
     }
 }
 
@@ -1358,7 +1358,7 @@ bool crashy::Report::WriteInspectorHeader()
     szName = szSlash ? szSlash + 1 : 0;
     sub_00401380("<Process.GrandParentProcessName> %s\n", (szName && bFound) ? szName : gszUnknownTitle);
 
-    sub_00401380("<Locale.Game> %s\n", gaszLanguageNames[sub_00525150()]);
+    sub_00401380("<Locale.Game> %s\n", gaszLanguageNames[STRTABLE_GetLanguage()]);
     sub_00401380("<Locale.System> %s\n", gaszLanguageNames[STRTABLE_GetSystemLanguage()]);
     sub_00401380("<Game.Type> %s\n", "Client");
     sub_00401380("<Game.Build> %s\n", "79b7ae8fe1e97d05d57ebdc4b65bf012d38c797e");
@@ -1945,7 +1945,7 @@ static int sub_00406BA0_GetModuleDirectoryAndSave(char* szPath, unsigned int nSi
     const unsigned long nLength = GetModuleFileNameA(0, szPath, nSize);
     if (nLength && nLength != nSize)
     {
-        char* pSlash = (char*)SStrChrR(szPath, '\\');
+        char* pSlash = SStrChrR(szPath, '\\');
         if (pSlash)
         {
             pSlash[1] = 0;
@@ -1980,7 +1980,7 @@ static __declspec(noinline) void __stdcall ERRORMANAGER_DebugPrintV(unsigned int
     if (nFlags & 1)
     {
 // build: symbol ?LOGMANAGER_LogWritePrefixed@* 0x00410740
-        LOGMANAGER_LogWritePrefixed("LOG", gszPercentS_006FFC58, szBuffer);
+        LOGMANAGER_LogWritePrefixed("LOG", gszStringFormat, szBuffer);
     }
     if (nFlags & 0x18)
     {
@@ -2855,7 +2855,7 @@ __declspec(noinline) int __fastcall ERRORMANAGER_GetModuleDirectory(char* szPath
     const unsigned long nLength = GetModuleFileNameA(0, szPath, nSize);
     if (nLength && nLength != nSize)
     {
-        char* pSlash = (char*)SStrChrR(szPath, '\\');
+        char* pSlash = SStrChrR(szPath, '\\');
         if (pSlash)
         {
             pSlash[1] = 0;
@@ -3358,7 +3358,7 @@ void __cdecl ERRORMANAGER_LogPoolError(const char* szFormat, ...)
     vsprintf(szText, szFormat, args);
     LOGMANAGER_LogWritePrefixedLine("", "--------------------------------------------------------");
     LOGMANAGER_LogWritePrefixedLine("", "ERROR: Out of memory!");
-    LOGMANAGER_LogWritePrefixedLine("", gszPercentS_006FFC58, szText);
+    LOGMANAGER_LogWritePrefixedLine("", gszStringFormat, szText);
     D2MemoryStatusStrc tStatus;
     GlobalMemoryStatus(&tStatus);
     char szNumber[0x20];

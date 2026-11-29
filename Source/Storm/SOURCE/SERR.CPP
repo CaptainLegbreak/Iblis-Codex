@@ -64,8 +64,8 @@ static const char* GetMessageText(int nIndex); // 0x0041C170
 static int __stdcall FormatTypeName(const char* szName, char* szOut, unsigned int nSize); // 0x0041C1F0
 
 extern "C" const char gszCloseParen_006CF324[]; // 0x006CF324
-extern "C" const char gszFormatName[]; // 0x006FFC58
-extern const char* gpszMessageFallback_006CF2F4[]; // 0x006CF2F4
+extern "C" const char gszStringFormat[]; // 0x006FFC58
+extern "C" const char* const gpszMessageFallback_006CF2F4[12]; // 0x006CF2F4
 extern const char gszEmptyAssertText; // 0x006CC837
 extern const char gszDiagnosticFormat_006CF330[]; // 0x006CF330
 extern const char gszErrorFormat_006CF33C[]; // 0x006CF33C
@@ -523,7 +523,7 @@ void __stdcall SErrReportNamedResourceLeak(const char* szName, const char* szDet
     if (szDetail && *szDetail)
         SStrPrintf(szText, 0x100, "%s (%s)", szName, szDetail);
     else
-        SStrPrintf(szText, 0x100, gszFormatName, szName);
+        SStrPrintf(szText, 0x100, gszStringFormat, szName);
     if (!gnErrorOutputMode_0077909C)
     {
         SErrDisplayError(0x8510007F, szText, -3, 0, 1, 1);
@@ -579,7 +579,7 @@ void __stdcall SErrReportResourceLeak(const char* szName)
     SErrReportNamedResourceLeak(szName, 0);
 }
 
-extern "C" const char* const gData_006CF2F4[12] = { // 0x006CF2F4
+extern "C" const char* const gpszMessageFallback_006CF2F4[12] = { // 0x006CF2F4
     "ERROR #%u (0x%08x)",
     "This application has encountered a critical error:\n\n%s\n",
     "Program:\t%s\n",
@@ -593,13 +593,9 @@ extern "C" const char* const gData_006CF2F4[12] = { // 0x006CF2F4
     "Do you wish to terminate the application?",
     "File:\t%s\n"
 };
-#pragma comment(linker, "/alternatename:?gpszMessageFallback_006CF2F4@@3PAPBDA=_gData_006CF2F4")
 
-extern "C" const char gData_006CF330[12] = "%s %s:%i"; // 0x006CF330
-#pragma comment(linker, "/alternatename:?gszDiagnosticFormat_006CF330@@3QBDB=_gData_006CF330")
+extern "C" const char gszDiagnosticFormat_006CF330[12] = "%s %s:%i"; // 0x006CF330
 
-extern "C" const char gData_006CF33C[16] = " : error %u: "; // 0x006CF33C
-#pragma comment(linker, "/alternatename:?gszErrorFormat_006CF33C@@3QBDB=_gData_006CF33C")
+extern "C" const char gszErrorFormat_006CF33C[16] = " : error %u: "; // 0x006CF33C
 
-extern "C" const char gData_006CF34C[8] = "(%u)"; // 0x006CF34C
-#pragma comment(linker, "/alternatename:?gszLineFormat_006CF34C@@3QBDB=_gData_006CF34C")
+extern "C" const char gszLineFormat_006CF34C[8] = "(%u)"; // 0x006CF34C

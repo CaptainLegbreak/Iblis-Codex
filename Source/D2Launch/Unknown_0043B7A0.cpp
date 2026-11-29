@@ -36,7 +36,7 @@ int __stdcall CHARSEL_OnChangePasswordTick(SMSGHANDLER_PARAMS* pMsg); // 0x0043B
 extern "C" __declspec(dllimport) void __stdcall OutputDebugStringA(const char* szText);                     // 0x006CC200
 
 
-void __stdcall D2Win_RunMessageLoop(D2LaunchCallback pfnCallback);                                          // 0x004FA590
+int __stdcall D2Win_RunMessageLoop(D2LaunchCallback pfnCallback);                                          // 0x004FA590
 
 D2ComInterfaceStrc* __cdecl sub_00518C00();                                                           // 0x00518C00
 

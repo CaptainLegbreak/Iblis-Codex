@@ -2,7 +2,6 @@
 #include "D2QServer.h"
 
 struct D2CriticalSectionStrc;
-struct D2SocketSetStrc;
 struct D2TimevalStrc;
 struct D2SocketAddressStrc;
 
@@ -15,7 +14,6 @@ static void __stdcall QSERVER98_AddClient(D2QueueServerStrc* pServer, unsigned i
 #include "FogApi.h"
 
 
-struct D2SocketSetStrc { unsigned int count; int sockets[64]; };
 
 
 
@@ -31,14 +29,14 @@ extern "C" __declspec(dllimport) void* __stdcall CreateEventA(void* pAttributes,
 extern "C" __declspec(dllimport) void* __stdcall CreateThread(void* pAttributes, unsigned long nStackSize, unsigned long (__stdcall* pfStart)(void*), void* pParameter, unsigned long nFlags, unsigned long* pThreadId);
 void __fastcall QSERVER_AddReference(D2QueueServerStrc*,D2QClientStrc*); // 0x006BE640
 D2QClientStrc* __fastcall QSERVER_FindNodeInAnyBucket(D2QueueServerStrc*,int); // 0x006BE5B0
-int __fastcall QSERVER_CheckRecordThreshold(D2QueueServerStrc*,unsigned int*); // 0x006BE9F0
+int __fastcall QSERVER_CheckRecordThreshold(D2QueueServerStrc*, const unsigned int*); // 0x006BE9F0
 int __fastcall QSERVER_BanAddress(D2QueueServerStrc*,unsigned int*,const char*,int); // 0x006C0800
 void __fastcall QSERVER_HackListAddress(D2QueueServerStrc*,const char*,unsigned int,int); // 0x006BFEA0
 D2QClientStrc* __fastcall QSrvAddClient(D2QueueServerStrc*,int,unsigned int); // 0x006BFB70
 void __fastcall QSERVER_ProcessReceived(D2QueueServerStrc*,D2QClientStrc*); // 0x006C08A0
 void __fastcall ERRORMANAGER_UnregisterThread(unsigned int nId); // 0x00407F90
-int __stdcall sub_006B0186_Select(int,D2SocketSetStrc*,void*,D2SocketSetStrc*,D2TimevalStrc*); // 0x006B0186
-int __stdcall sub_006B0180_IsSocketSet(int,D2SocketSetStrc*); // 0x006B0180
+int __stdcall sub_006B0186_Select(int,D2FdSetStrc*,void*,D2FdSetStrc*,D2TimevalStrc*); // 0x006B0186
+int __stdcall sub_006B0180_IsSocketSet(int,D2FdSetStrc*); // 0x006B0180
 int __stdcall sub_006B0174_Receive(int,char*,int,int); // 0x006B0174
 int __stdcall sub_006B0168_GetLastSocketError(); // 0x006B0168
 int __stdcall sub_006B017A_Send(int nSocket, const void* pBuffer, int nLength, int nFlags); // 0x006B017A
@@ -101,7 +99,7 @@ void __fastcall sub_Emit_006C3440(D2QueueServerStrc* pServer, unsigned int s, un
 void __cdecl QSERVER98_ServerThread(D2QueueServerStrc* server)
 {
     D2QClientStrc* nodes[64];
-    D2SocketSetStrc readSet, errorSet;
+    D2FdSetStrc readSet, errorSet;
     D2TimevalStrc timeout;
     int addressLength;
     int bucket = 0, skip = 0;
@@ -111,7 +109,7 @@ void __cdecl QSERVER98_ServerThread(D2QueueServerStrc* server)
         int count = 0;
         server->ExpireEntries();
         EnterCriticalSection(&server->tLock);
-        readSet.count = 0; errorSet.count = 0;
+        readSet.fd_count = 0; errorSet.fd_count = 0;
         D2QClientStrc* node = server->ppClients[bucket];
         while (node && skip--) node = node->pNext;
         for (int i=0; i<64; ++i)
@@ -131,8 +129,8 @@ void __cdecl QSERVER98_ServerThread(D2QueueServerStrc* server)
             {
                 QSERVER_AddReference(server,node);
                 nodes[count++]=node;
-                if(readSet.count<64) readSet.sockets[readSet.count++]=node->iSocket;
-                if(errorSet.count<64) errorSet.sockets[errorSet.count++]=node->iSocket;
+                if(readSet.fd_count<64) readSet.fd_array[readSet.fd_count++]=node->iSocket;
+                if(errorSet.fd_count<64) errorSet.fd_array[errorSet.fd_count++]=node->iSocket;
                 ++skip;
             }
             node=node->pNext;
@@ -147,23 +145,23 @@ void __cdecl QSERVER98_ServerThread(D2QueueServerStrc* server)
             if(node->iSocket==-1)
             {
                 unsigned int k;
-                for(k=0;k<readSet.count;++k) {
-                    if(readSet.sockets[k]==node->iSocket) {
-                        for(;k<readSet.count-1;++k) readSet.sockets[k]=readSet.sockets[k+1];
-                        --readSet.count; break;
+                for(k=0;k<readSet.fd_count;++k) {
+                    if(readSet.fd_array[k]==node->iSocket) {
+                        for(;k<readSet.fd_count-1;++k) readSet.fd_array[k]=readSet.fd_array[k+1];
+                        --readSet.fd_count; break;
                     }
                 }
-                for(k=0;k<errorSet.count;++k) {
-                    if(errorSet.sockets[k]==node->iSocket) {
-                        for(;k<errorSet.count-1;++k) errorSet.sockets[k]=errorSet.sockets[k+1];
-                        --errorSet.count; break;
+                for(k=0;k<errorSet.fd_count;++k) {
+                    if(errorSet.fd_array[k]==node->iSocket) {
+                        for(;k<errorSet.fd_count-1;++k) errorSet.fd_array[k]=errorSet.fd_array[k+1];
+                        --errorSet.fd_count; break;
                     }
                 }
             }
         }
         if(server->nListener!=-1) {
-            if(readSet.count<64) readSet.sockets[readSet.count++]=server->nListener;
-            if(errorSet.count<64) errorSet.sockets[errorSet.count++]=server->nListener;
+            if(readSet.fd_count<64) readSet.fd_array[readSet.fd_count++]=server->nListener;
+            if(errorSet.fd_count<64) errorSet.fd_array[errorSet.fd_count++]=server->nListener;
         }
         int selected=sub_006B0186_Select(64,&readSet,0,&errorSet,&timeout);
         for(int j=0;j<count;++j) {

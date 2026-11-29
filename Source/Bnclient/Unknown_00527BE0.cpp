@@ -20,12 +20,12 @@ struct D2SrpSeedRecordStrc
 extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize);
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);
 
-void __fastcall sub_0052A590_BigOp_425330(void* hResult, void* hArg1, void* hArg2, void* hArg3); // 0x0052A590
+void __fastcall BIGNUM_PowMod(void* hResult, void* hArg1, void* hArg2, void* hArg3); // 0x0052A590
 extern const char* gpszSrpSeparator; // 0x00730ADC
-int __fastcall sub_0052A2E0_BigCompare(void* hLeft, void* hRight); // 0x0052A2E0
-int __fastcall sub_0052A350_BigOp_423790(void* hResult, void* hLeft, void* hRight); // 0x0052A350
-int __fastcall sub_0052A3B0_BigOp_423AC0(void* hResult, void* hLeft, void* hRight); // 0x0052A3B0
-void __fastcall sub_0052A430_BigOpUnsigned_424F10(void* hResult, void* hLeft, unsigned int nValue); // 0x0052A430
+int __fastcall BIGNUM_Compare(void* hLeft, void* hRight); // 0x0052A2E0
+int __fastcall BIGNUM_Add(void* hResult, void* hLeft, void* hRight); // 0x0052A350
+int __fastcall BIGNUM_Sub(void* hResult, void* hLeft, void* hRight); // 0x0052A3B0
+void __fastcall BIGNUM_MulUnsigned(void* hResult, void* hLeft, unsigned int nValue); // 0x0052A430
 
 // 0x00527DB0
 // build: symbol ?BNDOWNLOAD_GetTime@* 0x00521B40
@@ -77,9 +77,12 @@ void D2BigPowModStrc::sub_00527DD0_InitRandom(unsigned int nSeed)
     tRecord.nSeed = nSeed;
     srand(nSeed);
     tRecord.nRandom = rand();
-    sub_00529F50_Sha1Init(&tContext);
-    sub_00529F80_Sha1Update(&tContext, (const unsigned char*)&tRecord, sizeof(tRecord));
-    sub_0052A040_Sha1Final(tDigest.ab, &tContext);
+// build: symbol ?SHA_Init@* 0x00529F50
+    SHA_Init(&tContext);
+// build: symbol ?SHA_Update@* 0x00529F80
+    SHA_Update(&tContext, (const unsigned char*)&tRecord, sizeof(tRecord));
+// build: symbol ?SHA_Final@* 0x0052A040
+    SHA_Final(tDigest.ab, &tContext);
     memcpy(&tSavedDigest, &tDigest, sizeof(tSavedDigest));
     memset(aClear, 0, sizeof(aClear));
 }
@@ -98,11 +101,11 @@ void D2BigPairStrc::sub_00527E70_RandomBytes(unsigned char* pBuffer, unsigned in
         memcpy(pBuffer, &pState->abOutput[sizeof(pState->abOutput) - nAvail], nAvail);
         pBuffer += pState->nRandomBytesLeft;
         nSize -= pState->nRandomBytesLeft;
-        sub_00529F50_Sha1Init(&tContext);
-        sub_00529F80_Sha1Update(&tContext, pState->tDigest.ab, 0x14);
-        sub_00529F80_Sha1Update(&tContext, pState->abOutput, 0x14);
-        sub_00529F80_Sha1Update(&tContext, pState->tSavedDigest.ab, 0x14);
-        sub_0052A040_Sha1Final(pState->abOutput, &tContext);
+        SHA_Init(&tContext);
+        SHA_Update(&tContext, pState->tDigest.ab, 0x14);
+        SHA_Update(&tContext, pState->abOutput, 0x14);
+        SHA_Update(&tContext, pState->tSavedDigest.ab, 0x14);
+        SHA_Final(pState->abOutput, &tContext);
         pState->nRandomBytesLeft = 0x14;
         nAvail = pState->nRandomBytesLeft;
     }
@@ -119,16 +122,17 @@ void D2BigPowModStrc::sub_00527F40_ComputePrivateKey(const unsigned char* pSalt,
 {
     D2SrpSha1ContextStrc tContext;
     unsigned char abDigest[0x14];
-    sub_00529F50_Sha1Init(&tContext);
-    sub_00529F80_Sha1Update(&tContext, (const unsigned char*)szName, SStrLen(szName));
-    sub_00529F80_Sha1Update(&tContext, (const unsigned char*)gpszSrpSeparator, SStrLen(gpszSrpSeparator));
-    sub_00529F80_Sha1Update(&tContext, (const unsigned char*)szPassword, SStrLen(szPassword));
-    sub_0052A040_Sha1Final(abDigest, &tContext);
-    sub_00529F50_Sha1Init(&tContext);
-    sub_00529F80_Sha1Update(&tContext, pSalt, 0x20);
-    sub_00529F80_Sha1Update(&tContext, abDigest, 0x14);
-    sub_0052A040_Sha1Final(abDigest, &tContext);
-    *phResult = sub_0052A270_BigFromBinary(abDigest, 0x14);
+    SHA_Init(&tContext);
+    SHA_Update(&tContext, (const unsigned char*)szName, SStrLen(szName));
+    SHA_Update(&tContext, (const unsigned char*)gpszSrpSeparator, SStrLen(gpszSrpSeparator));
+    SHA_Update(&tContext, (const unsigned char*)szPassword, SStrLen(szPassword));
+    SHA_Final(abDigest, &tContext);
+    SHA_Init(&tContext);
+    SHA_Update(&tContext, pSalt, 0x20);
+    SHA_Update(&tContext, abDigest, 0x14);
+    SHA_Final(abDigest, &tContext);
+// build: symbol ?BIGNUM_FromBinary@* 0x0052A270
+    *phResult = BIGNUM_FromBinary(abDigest, 0x14);
 }
 
 // 0x005282A0
@@ -139,31 +143,32 @@ void D2BigPowModStrc::sub_005282A0_ComputeProof(const char* szName, const unsign
     unsigned char abBuffer[0x20];
     unsigned char abHash[0x14];
 
-    unsigned int nLength = sub_0052A2A0_BigToBinary(hModulus, abBuffer, 0x20);
-    sub_00529F50_Sha1Init(&tContext);
-    sub_00529F80_Sha1Update(&tContext, abBuffer, nLength);
-    sub_0052A040_Sha1Final(abHash, &tContext);
+// build: symbol ?BIGNUM_ToBinary@* 0x0052A2A0
+    unsigned int nLength = BIGNUM_ToBinary(hModulus, abBuffer, 0x20);
+    SHA_Init(&tContext);
+    SHA_Update(&tContext, abBuffer, nLength);
+    SHA_Final(abHash, &tContext);
 
-    nLength = sub_0052A2A0_BigToBinary(hBase, abBuffer, 0x20);
-    sub_00529F50_Sha1Init(&tContext);
-    sub_00529F80_Sha1Update(&tContext, abBuffer, nLength);
-    sub_0052A040_Sha1Final(abHashBase, &tContext);
+    nLength = BIGNUM_ToBinary(hBase, abBuffer, 0x20);
+    SHA_Init(&tContext);
+    SHA_Update(&tContext, abBuffer, nLength);
+    SHA_Final(abHashBase, &tContext);
 
     for (int i = 0; i < 0x14; ++i)
         abBuffer[i] = abHashBase[i] ^ abHash[i];
 
-    sub_00529F50_Sha1Init(&tContext);
-    sub_00529F80_Sha1Update(&tContext, (const unsigned char*)szName, SStrLen(szName));
-    sub_0052A040_Sha1Final(abHash, &tContext);
+    SHA_Init(&tContext);
+    SHA_Update(&tContext, (const unsigned char*)szName, SStrLen(szName));
+    SHA_Final(abHash, &tContext);
 
-    sub_00529F50_Sha1Init(&tContext);
-    sub_00529F80_Sha1Update(&tContext, abBuffer, 0x14);
-    sub_00529F80_Sha1Update(&tContext, abHash, 0x14);
-    sub_00529F80_Sha1Update(&tContext, pSalt, 0x20);
-    sub_00529F80_Sha1Update(&tContext, pClientPublic, 0x20);
-    sub_00529F80_Sha1Update(&tContext, pServerPublic, 0x20);
-    sub_00529F80_Sha1Update(&tContext, pKey, 0x28);
-    sub_0052A040_Sha1Final(pProof, &tContext);
+    SHA_Init(&tContext);
+    SHA_Update(&tContext, abBuffer, 0x14);
+    SHA_Update(&tContext, abHash, 0x14);
+    SHA_Update(&tContext, pSalt, 0x20);
+    SHA_Update(&tContext, pClientPublic, 0x20);
+    SHA_Update(&tContext, pServerPublic, 0x20);
+    SHA_Update(&tContext, pKey, 0x28);
+    SHA_Final(pProof, &tContext);
 }
 
 // 0x005286D0
@@ -172,11 +177,12 @@ void D2BigPairStrc::sub_005286D0_InitLogin(D2BigLoginRecordStrc* pRecord, const 
     SStrCopy(pRecord->szName, szName, 0x7FFFFFFF);
     SStrCopy(pRecord->szPassword, szPassword, 0x7FFFFFFF);
     sub_00527E70_RandomBytes(pRecord->abPrivate, 0x20);
-    void* hPrivate = sub_0052A270_BigFromBinary(pRecord->abPrivate, 0x20);
-    void* hPublic = sub_0052A240_BigFromUnsigned(0);
-    sub_0052A590_BigOp_425330(hPublic, pState->hBase, hPrivate, pState->hModulus);
+    void* hPrivate = BIGNUM_FromBinary(pRecord->abPrivate, 0x20);
+// build: symbol ?BIGNUM_FromUnsigned@* 0x0052A240
+    void* hPublic = BIGNUM_FromUnsigned(0);
+    BIGNUM_PowMod(hPublic, pState->hBase, hPrivate, pState->hModulus);
     GAME_DeleteBigNum(hPrivate);
-    sub_0052A2A0_BigToBinary(hPublic, pRecord->abPublic, 0x20);
+    BIGNUM_ToBinary(hPublic, pRecord->abPublic, 0x20);
     GAME_DeleteBigNum(hPublic);
 }
 
@@ -185,31 +191,32 @@ void D2BigPairStrc::sub_005286D0_InitLogin(D2BigLoginRecordStrc* pRecord, const 
 // 0x005280C0
 int D2BigPowModStrc::sub_005280C0_ComputeSessionKey(void* const& hSecret, void* const& hPublic, void* const& hExp, void* const& hKey)
 {
-    if (sub_0052A2E0_BigCompare(hPublic, hModulus) < 0)
+    if (BIGNUM_Compare(hPublic, hModulus) < 0)
     {
-        if (sub_0052A2F0_BigCompareUnsigned(hPublic, 0))
+// build: symbol ?BIGNUM_CompareUnsigned@* 0x0052A2F0
+        if (BIGNUM_CompareUnsigned(hPublic, 0))
         {
             unsigned int nScrambler;
             sub_00528030_HashToUInt(hPublic, &nScrambler);
             if (nScrambler)
             {
-                void* hPower = sub_0052A240_BigFromUnsigned(0);
+                void* hPower = BIGNUM_FromUnsigned(0);
                 void* hResult = hPower;
                 sub_00528010_PowMod(hExp, hResult);
-                void* hBase = sub_0052A240_BigFromUnsigned(0);
-                void* hTemp = sub_0052A240_BigFromUnsigned(0);
-                if (sub_0052A2E0_BigCompare(hPublic, hPower) < 0)
+                void* hBase = BIGNUM_FromUnsigned(0);
+                void* hTemp = BIGNUM_FromUnsigned(0);
+                if (BIGNUM_Compare(hPublic, hPower) < 0)
                 {
-                    sub_0052A350_BigOp_423790(hTemp, hPublic, hModulus);
-                    sub_0052A3B0_BigOp_423AC0(hBase, hTemp, hPower);
+                    BIGNUM_Add(hTemp, hPublic, hModulus);
+                    BIGNUM_Sub(hBase, hTemp, hPower);
                 }
                 else
                 {
-                    sub_0052A3B0_BigOp_423AC0(hBase, hPublic, hPower);
+                    BIGNUM_Sub(hBase, hPublic, hPower);
                 }
-                sub_0052A430_BigOpUnsigned_424F10(hTemp, hExp, nScrambler);
-                sub_0052A350_BigOp_423790(hTemp, hTemp, hSecret);
-                sub_0052A590_BigOp_425330(hKey, hBase, hTemp, hModulus);
+                BIGNUM_MulUnsigned(hTemp, hExp, nScrambler);
+                BIGNUM_Add(hTemp, hTemp, hSecret);
+                BIGNUM_PowMod(hKey, hBase, hTemp, hModulus);
                 GAME_DeleteBigNum(hTemp);
                 GAME_DeleteBigNum(hBase);
                 GAME_DeleteBigNum(hPower);

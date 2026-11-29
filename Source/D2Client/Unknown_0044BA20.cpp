@@ -372,3 +372,4 @@ int __cdecl WINMAIN_StopSession()
 
 
 
+extern "C" { int gnSubsystemActive; } // 0x007A0458

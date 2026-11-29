@@ -301,7 +301,7 @@ int __cdecl VIEW_SendMcpCharListRequest()
 }
 
 // 0x0044AB70
-int __fastcall sub_0044AB70_McpIncomingIgnore(void* pPacket, int nSize)
+int __fastcall WINMAIN_IgnoreMcpPacket(void* pPacket, int nSize)
 {
     return 1;
 }
@@ -338,7 +338,7 @@ extern D2McpCallbackFn gpfnMcpPacket08Callback; // 0x007992F8
 extern D2McpCallbackFn gpfnMcpPacket09Callback; // 0x007992FC
 
 // 0x0044AB80
-int __fastcall sub_0044AB80_McpIncoming1B(D2McpPacketValueStrc* pPacket, int nSize)
+int __fastcall WINMAIN_HandleMcpConnectResult(D2McpPacketValueStrc* pPacket, int nSize)
 {
 // build: symbol ?CHATDLG_SetMcpResult@* 0x00449BF0
     CHATDLG_SetMcpResult(pPacket->nValue);
@@ -347,7 +347,7 @@ int __fastcall sub_0044AB80_McpIncoming1B(D2McpPacketValueStrc* pPacket, int nSi
 }
 
 // 0x0044ABA0
-int __fastcall sub_0044ABA0_McpIncoming02(D2McpPacketValueStrc* pPacket, int nSize)
+int __fastcall WINMAIN_HandleMcpCharCreate(D2McpPacketValueStrc* pPacket, int nSize)
 {
     CHATDLG_SetMcpResult(pPacket->nValue);
 // build: symbol ?CHATDLG_SetCharCreateReceived@* 0x00449C20
@@ -356,7 +356,7 @@ int __fastcall sub_0044ABA0_McpIncoming02(D2McpPacketValueStrc* pPacket, int nSi
 }
 
 // 0x0044ABC0
-int __fastcall sub_0044ABC0_McpIncoming07(D2McpPacketValueStrc* pPacket, int nSize)
+int __fastcall WINMAIN_HandleMcpCharLogon(D2McpPacketValueStrc* pPacket, int nSize)
 {
     CHATDLG_SetMcpResult(pPacket->nValue);
     CHATDLG_SetCharLogonReceived(1);
@@ -364,7 +364,7 @@ int __fastcall sub_0044ABC0_McpIncoming07(D2McpPacketValueStrc* pPacket, int nSi
 }
 
 // 0x0044ABE0
-int __fastcall sub_0044ABE0_McpIncoming03(D2McpIncoming03Strc* pPacket, int nSize)
+int __fastcall WINMAIN_HandleMcpCreateGame(D2McpIncoming03Strc* pPacket, int nSize)
 {
     const int nValueB0 = pPacket->nValueB0;
     if (pPacket->wRequestId == gwMcpRequestId)
@@ -377,7 +377,7 @@ int __fastcall sub_0044ABE0_McpIncoming03(D2McpIncoming03Strc* pPacket, int nSiz
 }
 
 // 0x0044AC20
-int __fastcall sub_0044AC20_McpIncoming04(D2McpIncoming04Strc* pPacket, int nSize)
+int __fastcall WINMAIN_HandleMcpJoinGame(D2McpIncoming04Strc* pPacket, int nSize)
 {
     const int nValueB0 = pPacket->nValueB0;
     const int nAddress = pPacket->nAddress;
@@ -488,7 +488,7 @@ int __fastcall sub_0044AE10_McpIncoming09(D2McpIncoming09Strc* pPacket, int nSiz
 }
 
 // 0x0044AE30
-int __fastcall sub_0044AE30_McpIncoming0A(D2McpIncoming0AStrc* pPacket, int nSize)
+int __fastcall WINMAIN_HandleMcpCharDelete(D2McpIncoming0AStrc* pPacket, int nSize)
 {
     if (pPacket->wRequestId == gwMcpRequestId)
     {
@@ -499,7 +499,7 @@ int __fastcall sub_0044AE30_McpIncoming0A(D2McpIncoming0AStrc* pPacket, int nSiz
 }
 
 // 0x0044AE60
-int __fastcall sub_0044AE60_McpIncoming18(D2McpPacketValueStrc* pPacket, int nSize)
+int __fastcall WINMAIN_HandleMcpCharUpgrade(D2McpPacketValueStrc* pPacket, int nSize)
 {
     CHATDLG_SetMcpResult(pPacket->nValue);
     CHATDLG_SetCharUpgradeReceived(1);
@@ -1026,17 +1026,17 @@ extern "C" const char* gData_0070ECC0[15] = { // 0x0070ECC0
 };
 
 D2McpPacketHandler gpfnMcpPacketHandlers[26] = { // 0x0070ED00
-    (D2McpPacketHandler)&sub_0044AB70_McpIncomingIgnore,
+    (D2McpPacketHandler)&WINMAIN_IgnoreMcpPacket,
     0,
-    (D2McpPacketHandler)&sub_0044ABA0_McpIncoming02,
-    (D2McpPacketHandler)&sub_0044ABE0_McpIncoming03,
-    (D2McpPacketHandler)&sub_0044AC20_McpIncoming04,
+    (D2McpPacketHandler)&WINMAIN_HandleMcpCharCreate,
+    (D2McpPacketHandler)&WINMAIN_HandleMcpCreateGame,
+    (D2McpPacketHandler)&WINMAIN_HandleMcpJoinGame,
     (D2McpPacketHandler)&WINMAIN_HandleMcpGameList,
     (D2McpPacketHandler)&GAME_HandleMcpGameInfo,
-    (D2McpPacketHandler)&sub_0044ABC0_McpIncoming07,
+    (D2McpPacketHandler)&WINMAIN_HandleMcpCharLogon,
     (D2McpPacketHandler)&sub_0044ADF0_McpIncoming08,
     (D2McpPacketHandler)&sub_0044AE10_McpIncoming09,
-    (D2McpPacketHandler)&sub_0044AE30_McpIncoming0A,
+    (D2McpPacketHandler)&WINMAIN_HandleMcpCharDelete,
     (D2McpPacketHandler)&sub_0044AE80_McpIncoming0B,
     (D2McpPacketHandler)&sub_0044AEA0_McpIncoming0C,
     (D2McpPacketHandler)&sub_0044AEF0_McpIncoming0D,
@@ -1050,8 +1050,8 @@ D2McpPacketHandler gpfnMcpPacketHandlers[26] = { // 0x0070ED00
     0,
     0,
     (D2McpPacketHandler)&WINMAIN_HandleMcpCharList,
-    (D2McpPacketHandler)&sub_0044AE60_McpIncoming18,
+    (D2McpPacketHandler)&WINMAIN_HandleMcpCharUpgrade,
     (D2McpPacketHandler)&WINMAIN_HandleMcpCharListExpanded
 };
 
-D2McpPacketHandler gpfnConnectPacketHandlers[26] = { 0, (D2McpPacketHandler)&sub_0044AB80_McpIncoming1B }; // 0x0070ED68
+D2McpPacketHandler gpfnConnectPacketHandlers[26] = { 0, (D2McpPacketHandler)&WINMAIN_HandleMcpConnectResult }; // 0x0070ED68

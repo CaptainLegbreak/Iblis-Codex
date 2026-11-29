@@ -123,7 +123,7 @@ CCritSect gBasePathLock_00779068; // 0x00779068
 
 char gszBasePath_00778F28[260]; // 0x00778F28
 
-unsigned short gwValue_0077905C; // 0x0077905C
+unsigned short gwLocale_0077905C; // 0x0077905C
 
 void __cdecl InitBasePath(); // 0x004158E0
 
@@ -188,7 +188,7 @@ void __fastcall CrcBuffer(const unsigned char* pData, unsigned int nSize, unsign
 
 int __cdecl GetDefaultOpenFlags(); // 0x00418B50
 
-void* __cdecl StormGetInstance(); // 0x0041BEF0
+void* __fastcall StormGetInstance(); // 0x0041BEF0
 
 void __cdecl StartCdThread(); // 0x0041A880
 
@@ -206,7 +206,7 @@ int __stdcall SFileAuthenticateArchiveEx(void* hArchive, unsigned int* pnResult,
 
 int __stdcall DecompressLzw(char* pDest, const char* pSource, unsigned int nSourceSize); // 0x00415240
 
-int __stdcall SCompDecompress(void* pDest, unsigned int* pdwDestSize, const void* pSource, unsigned int nSourceSize, const char* szName); // 0x0041E720
+int __stdcall SCompDecompress(void* pDest, unsigned int* pdwDestSize, unsigned char* pSrc, unsigned int dwSrcSize, int nExtra); // 0x0041E720
 
 unsigned int __stdcall InternalReadAligned(FILEREC* pFile, unsigned int nOffset, unsigned char* pBuffer, unsigned int nSize); // 0x00416AD0
 
@@ -214,9 +214,9 @@ void __stdcall CheckRequests(ARCHIVEREC* pLastArchive, unsigned int nLastOffset,
 
 unsigned int* gpCryptTable_00779048; // 0x00779048
 
-extern int (__stdcall* gpfnReadErrorCallback_00779030)(const char* szName, unsigned long dwError, int nRetry); // 0x00779030
+int (__stdcall* gpfnReadErrorCallback_00779030)(const char* szName, unsigned long dwError, int nRetry); // 0x00779030
 
-extern const D2StormSignatureKeyStrc gaSignatureKeys_006CF07C[]; // 0x006CF07C
+extern "C" const D2StormSignatureKeyStrc gaSignatureKeys_006CF07C[]; // 0x006CF07C
 
 extern TSList<ARCHIVEREC> gArchiveList_00708354; // 0x00708354
 
@@ -443,13 +443,7 @@ static int GetFileRec(void* hFile, FILEREC** ppRec); // 0x00415950
 
 D2SystemTimeStrc gLogStartTime_0075D288; // 0x0075D288
 
-int gnValueA_00779060; // 0x00779060
-
-int gnValueB_00779064; // 0x00779064
-
-int gnValue_0077904C; // 0x0077904C
-
-int gnValueB_00779030; // 0x00779030
+unsigned int gnReadRate_0077904C; // 0x0077904C
 
 template <class T>
 inline T StormPowInt(T x, int nExp)
@@ -513,11 +507,11 @@ char* gpStormExplodeWork;                                                       
 // build: symbol ??__FgStormExplodeLock@@YAXXZ 0x006CB0B0
 CCritSect gStormExplodeLock;                                                                    // 0x00779080
 
-unsigned int __cdecl DecompressLzw_BufferRead(char* pBuffer, unsigned int* pnSize, void* pParam);          // 0x004151D0
+unsigned int __cdecl DecompressLzw_BufferRead(char* pBuffer, unsigned int* pnSize, D2StormBufferInfoStrc* pInfo);         // 0x004151D0
 
-void __cdecl DecompressLzw_BufferWrite(char* pBuffer, unsigned int* pnSize, void* pParam);                 // 0x00415210
+void __cdecl DecompressLzw_BufferWrite(char* pBuffer, unsigned int* pnSize, D2StormBufferInfoStrc* pInfo);                // 0x00415210
 
-extern "C" unsigned int __cdecl sub_006B01B0_Explode(unsigned int (__cdecl* pRead)(char*, unsigned int*, void*), void (__cdecl* pWrite)(char*, unsigned int*, void*), char* pWork, void* pParam); // 0x006B01B0
+extern "C" unsigned int __cdecl sub_006B01B0_Explode(unsigned int (__cdecl* pRead)(char*, unsigned int*, D2StormBufferInfoStrc*), void (__cdecl* pWrite)(char*, unsigned int*, D2StormBufferInfoStrc*), char* pWork, void* pParam); // 0x006B01B0
 
 int __stdcall SFileLoadFileEx2(void* hMpq, const char* szFileName, void** ppBuffer, unsigned int* pSize, unsigned int nExtraSize, int nFlags, void* pOverlapped, int nArg8); // 0x0041AF60
 
@@ -551,9 +545,9 @@ typedef void (__stdcall* SFILEOPENCALLBACK)(const char* szFileName, void* pParam
 
 extern "C" const char gszSFileSourceFile_006CF084[]; // 0x006CF084
 
-extern SFILEOPENCALLBACK gpfnOpenFileCallback_00779060; // 0x00779060
+SFILEOPENCALLBACK gpfnOpenFileCallback_00779060; // 0x00779060
 
-extern void* gpOpenFileCallbackParam_00779064; // 0x00779064
+void* gpOpenFileCallbackParam_00779064; // 0x00779064
 
 unsigned int gnFileCrc_007790B0; // 0x007790B0
 
@@ -596,10 +590,10 @@ void __cdecl DecompressLzw_BufferWrite(char* pBuffer, unsigned int* pnSize, D2St
 }
 
 // 0x00415EC0
-void __stdcall SetOpenFileCallback(int nValueA, int nValueB)
+void __stdcall SetOpenFileCallback(SFILEOPENCALLBACK pfnCallback, void* pParam)
 {
-    gnValueA_00779060 = nValueA;
-    gnValueB_00779064 = nValueB;
+    gpfnOpenFileCallback_00779060 = pfnCallback;
+    gpOpenFileCallbackParam_00779064 = pParam;
 }
 
 // 0x00415F90
@@ -622,21 +616,21 @@ int __stdcall SFileGetBasePath(char* szBuffer, unsigned int nBufferSize)
 // 0x004164A0
 void __stdcall SFileSetAsyncBudget(int nValue)
 {
-    gnValue_0077904C = nValue;
+    gnReadRate_0077904C = nValue;
 }
 
 // 0x004166B0
-int __stdcall SFileSetIoErrorMode(int nValueA, int nValueB)
+int __stdcall SFileSetIoErrorMode(int nValueA, int (__stdcall* pfnCallback)(const char* szName, unsigned long dwError, int nRetry))
 {
     gnValueA_0070834C = nValueA;
-    gnValueB_00779030 = nValueB;
+    gpfnReadErrorCallback_00779030 = pfnCallback;
     return 1;
 }
 
 // 0x004166D0
 void __stdcall SFileSetLocale(unsigned short nValue)
 {
-    gwValue_0077905C = nValue;
+    gwLocale_0077905C = nValue;
 }
 
 // 0x00415160
@@ -1732,7 +1726,7 @@ unsigned long __stdcall SFileSetFilePointer(void* hFile, long nDistance, long* p
 // 0x004166F0
 unsigned short __stdcall SFileGetLocale()
 {
-    return gwValue_0077905C;
+    return gwLocale_0077905C;
 }
 
 // 0x00416750
@@ -2607,7 +2601,7 @@ int __stdcall SFileLoadFileEx2(void* hMpq, const char* szFileName, void** ppBuff
     return *ppBuffer != 0;
 }
 
-unsigned char gnStormByteFlag_0077905E;                                                                     // 0x0077905E
+unsigned char gnPlatform_0077905E;                                                                     // 0x0077905E
 
 int (__stdcall* gpfnStormNotify_007790B8)(int nArg);                                                        // 0x007790B8
 
@@ -2620,7 +2614,7 @@ void __cdecl SLogFlushAll();                                                    
 // 0x00416700
 void __stdcall SFileSetPlatform(unsigned char nValue)
 {
-    gnStormByteFlag_0077905E = nValue;
+    gnPlatform_0077905E = nValue;
 }
 
 // 0x00418B80
@@ -3012,7 +3006,7 @@ unsigned int __stdcall InternalReadAligned(FILEREC* file, unsigned int offset, u
                     {
                         unsigned int outputSize = destSize;
                         if (file->bCrc && file->nCrcState != 1 && (packed[sourceOffset] & 0xC0)) file->nCrcState = 1;
-                        if (!SCompDecompress(buffer + destOffset, &outputSize, packed + sourceOffset, sourceSize, file->archive->szName))
+                        if (!SCompDecompress(buffer + destOffset, &outputSize, packed + sourceOffset, sourceSize, (int)file->archive->szName))
                             SErrDisplayError(0x85100083, file->archive->szName, -4, 0, 0, 1);
                     }
                     break;
@@ -3438,7 +3432,7 @@ void __cdecl PumpStreams()
 void __cdecl InitBasePath()
 {
     GetModuleFileNameA(GetModuleHandleA(0), gszBasePath_00778F28, 0x104);
-    char* pSeparator = (char*)SStrChrR(gszBasePath_00778F28, '\\');
+    char* pSeparator = SStrChrR(gszBasePath_00778F28, '\\');
     if (pSeparator)
         *pSeparator = 0;
     SStrPack(gszBasePath_00778F28, "\\", 0x104);

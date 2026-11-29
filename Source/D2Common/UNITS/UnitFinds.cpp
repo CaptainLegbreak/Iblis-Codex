@@ -385,7 +385,7 @@ int __stdcall UNITFINDS_TestUnit(D2UnitStrc* unit,D2UnitFindArgStrc* args)
  if(args->nFlags&512) {
   D2ActiveRoomStrc* room=UNITS_GetRoom(unit);
   if(room) {
-   while(D2Common_11098(args->pField,&x,&y)) {
+   while(DATATBLS_StepFieldPath(args->pField,&x,&y)) {
     if(COLLISION_CheckMask(room,x,y,4)==4)return 0;
    }
   }

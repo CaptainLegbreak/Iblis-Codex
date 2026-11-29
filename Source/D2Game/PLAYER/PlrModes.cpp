@@ -203,7 +203,7 @@ void __fastcall PLRMSG_SendKnockbackStatus(D2UnitStrc* pUnit, D2ClientStrc* pCli
 void __fastcall D2GAME_UpdateAttribute(D2UnitStrc* pUnit, int nValue, int nStatId, D2UnitStrc* pOther); // 0x00548520
 
 
-void __stdcall D2Common_10512(D2UnitStrc* pUnit1, D2UnitStrc* pUnit2, int nStatId, STATLIST_UpdateFn pfCallback); // 0x00625870
+void __stdcall STATLIST_ReportUnmodifiedStat(D2UnitStrc* pUnit1, D2UnitStrc* pUnit2, int nStatId, STATLIST_UpdateFn pfCallback); // 0x00625870
 
 
 int __stdcall STATLIST_GetMaxManaFromUnit(D2UnitStrc* pUnit); // 0x00625D60
@@ -669,7 +669,7 @@ void __fastcall PLRMODE_StartXY_WalkRunKnockback(D2GameStrc* ptGame, D2UnitStrc*
 static void PLRMODE_FinalizeDeath(D2GameStrc* pGame, D2UnitStrc* pPlayer)
 {
     STATLIST_SetUnitStat(pPlayer, STAT_HITPOINTS, 0, 0);
-    D2Common_10469(pPlayer);
+    STATLIST_RemoveStatListsOnDeath(pPlayer);
     STATES_UpdateStayDeathFlags(pPlayer, 0);
     D2ClientStrc* pClient = UnitGetClient(pPlayer, ".\\PLAYER\\PlrModes.cpp", 0x234);
     D2GAME_SetClientDead(pClient, 0);
@@ -1953,11 +1953,11 @@ void __fastcall PLRMODE_SendPlayerUpdates(D2GameStrc* pGame, D2UnitStrc* pPlayer
         SUNITMSG_SendOverlay(pPlayer, pClient);
     }
 
-    D2Common_10512(pPlayer, pOtherPlayer, STAT_VELOCITYPERCENT, D2GAME_UpdateAttribute);
-    D2Common_10512(pPlayer, pOtherPlayer, STAT_ATTACKRATE, D2GAME_UpdateAttribute);
-    D2Common_10512(pPlayer, pOtherPlayer, STAT_LEVEL, D2GAME_UpdateAttribute);
-    D2Common_10512(pPlayer, pOtherPlayer, STAT_STRENGTH, D2GAME_UpdateAttribute);
-    D2Common_10512(pPlayer, pOtherPlayer, STAT_DEXTERITY, D2GAME_UpdateAttribute);
+    STATLIST_ReportUnmodifiedStat(pPlayer, pOtherPlayer, STAT_VELOCITYPERCENT, D2GAME_UpdateAttribute);
+    STATLIST_ReportUnmodifiedStat(pPlayer, pOtherPlayer, STAT_ATTACKRATE, D2GAME_UpdateAttribute);
+    STATLIST_ReportUnmodifiedStat(pPlayer, pOtherPlayer, STAT_LEVEL, D2GAME_UpdateAttribute);
+    STATLIST_ReportUnmodifiedStat(pPlayer, pOtherPlayer, STAT_STRENGTH, D2GAME_UpdateAttribute);
+    STATLIST_ReportUnmodifiedStat(pPlayer, pOtherPlayer, STAT_DEXTERITY, D2GAME_UpdateAttribute);
 }
 
 // 0x005809D0

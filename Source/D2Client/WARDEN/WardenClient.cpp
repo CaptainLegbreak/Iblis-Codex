@@ -586,7 +586,6 @@ inline NWardenClient::Library::Library()
 {
 }
 
-// build: symbol ??1WardenModule@@QAE@XZ 0x004E06A0
 // build: symbol ??_GWardenModule@@QAEPAXI@Z 0x0047FC40
 // 0x0047FC40
 

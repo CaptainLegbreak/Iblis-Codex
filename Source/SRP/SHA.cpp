@@ -21,12 +21,12 @@ extern "C" unsigned int __cdecl _rotl(unsigned int nValue, int nShift);
 
 #include "D2Sha1Context.h"
 
-void __fastcall sub_00529F80_SHA1Update(D2SrpSha1ContextStrc* context, unsigned char* data, unsigned int len); // 0x00529F80
+void __fastcall SHA_Update(D2SrpSha1ContextStrc* context, unsigned char* data, unsigned int len); // 0x00529F80
 
-void __fastcall sub_0052A040_Sha1Final(unsigned char* pDigest, D2SrpSha1ContextStrc* pContext);            // 0x0052A040
+void __fastcall SHA_Final(unsigned char* pDigest, D2SrpSha1ContextStrc* pContext);            // 0x0052A040
 
 // 0x00528C90
-static void sub_00528C90_SHA1Transform(unsigned int state[5], unsigned char buffer[64])
+static void SHA_Transform(unsigned int state[5], unsigned char buffer[64])
 {
     unsigned long a, b, c, d, e;
     typedef union {
@@ -69,7 +69,7 @@ static void sub_00528C90_SHA1Transform(unsigned int state[5], unsigned char buff
 }
 
 // 0x00529F80
-void __fastcall sub_00529F80_SHA1Update(D2SrpSha1ContextStrc* context, unsigned char* data, unsigned int len)
+void __fastcall SHA_Update(D2SrpSha1ContextStrc* context, unsigned char* data, unsigned int len)
 {
     unsigned int i, j;
     j = (context->aCount[0] >> 3) & 63;
@@ -77,9 +77,9 @@ void __fastcall sub_00529F80_SHA1Update(D2SrpSha1ContextStrc* context, unsigned 
     context->aCount[1] += (len >> 29);
     if ((j + len) > 63) {
         memcpy(&context->aBuffer[j], data, (i = 64 - j));
-        sub_00528C90_SHA1Transform(context->aState, context->aBuffer);
+        SHA_Transform(context->aState, context->aBuffer);
         for ( ; i + 63 < len; i += 64) {
-            sub_00528C90_SHA1Transform(context->aState, &data[i]);
+            SHA_Transform(context->aState, &data[i]);
         }
         j = 0;
     }
@@ -88,7 +88,7 @@ void __fastcall sub_00529F80_SHA1Update(D2SrpSha1ContextStrc* context, unsigned 
 }
 
 // 0x00529F50
-void __fastcall sub_00529F50_Sha1Init(D2SrpSha1ContextStrc* context)
+void __fastcall SHA_Init(D2SrpSha1ContextStrc* context)
 {
     context->aState[0] = 0x67452301;
     context->aState[1] = 0xEFCDAB89;
@@ -127,17 +127,17 @@ unsigned char* __fastcall SHA_Interleave(unsigned char* key, const unsigned char
 
     for (i = 0; i < klen; ++i)
         hbuf[i] = sk[i * 2];
-    sub_00529F50_Sha1Init(&ctxt);
-    sub_00529F80_SHA1Update(&ctxt, hbuf, klen);
-    sub_0052A040_Sha1Final(hout, &ctxt);
+    SHA_Init(&ctxt);
+    SHA_Update(&ctxt, hbuf, klen);
+    SHA_Final(hout, &ctxt);
     for (i = 0; i < sizeof(hout); ++i)
         key[i * 2] = hout[i];
 
     for (i = 0; i < klen; ++i)
         hbuf[i] = sk[i * 2 + 1];
-    sub_00529F50_Sha1Init(&ctxt);
-    sub_00529F80_SHA1Update(&ctxt, hbuf, klen);
-    sub_0052A040_Sha1Final(hout, &ctxt);
+    SHA_Init(&ctxt);
+    SHA_Update(&ctxt, hbuf, klen);
+    SHA_Final(hout, &ctxt);
     for (i = 0; i < sizeof(hout); ++i)
         key[i * 2 + 1] = hout[i];
 
@@ -149,7 +149,7 @@ extern "C" const unsigned char gabSha1Pad80[]; // 0x006E03F0
 extern "C" const unsigned char gabSha1Pad00[]; // 0x006DEF80
 
 // 0x0052A040
-void __fastcall sub_0052A040_Sha1Final(unsigned char* pDigest, D2SrpSha1ContextStrc* pContext)
+void __fastcall SHA_Final(unsigned char* pDigest, D2SrpSha1ContextStrc* pContext)
 {
     unsigned int i;
     unsigned char abFinalCount[8];
@@ -158,12 +158,12 @@ void __fastcall sub_0052A040_Sha1Final(unsigned char* pDigest, D2SrpSha1ContextS
     {
         abFinalCount[i] = (unsigned char)((pContext->aCount[(i >= 4 ? 0 : 1)] >> ((3 - (i & 3)) * 8)) & 255);
     }
-    sub_00529F80_SHA1Update(pContext, (unsigned char*)gabSha1Pad80, 1);
+    SHA_Update(pContext, (unsigned char*)gabSha1Pad80, 1);
     while ((pContext->aCount[0] & 504) != 448)
     {
-        sub_00529F80_SHA1Update(pContext, (unsigned char*)gabSha1Pad00, 1);
+        SHA_Update(pContext, (unsigned char*)gabSha1Pad00, 1);
     }
-    sub_00529F80_SHA1Update(pContext, abFinalCount, 8);
+    SHA_Update(pContext, abFinalCount, 8);
     for (i = 0; i < 20; i++)
     {
         pDigest[i] = (unsigned char)((pContext->aState[i >> 2] >> ((3 - (i & 3)) * 8)) & 255);

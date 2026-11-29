@@ -9,7 +9,7 @@ public:
     void __stdcall Unload();                                                                         // 0x00517ED0
     int __stdcall GMT(int nGateway);                                                                        // 0x00518060
     const char* __stdcall Name(int nGateway);
-    const char* __stdcall Realm(int nGateway);
+    const char* __stdcall Realm(int nGateway);                                                              // 0x005180E0
     const char* __stdcall DNS(int nGateway);                                                                // 0x00518040
     void __stdcall SetCurGateway(int nGateway);
     void __stdcall Load();                                                                                  // 0x005186D0

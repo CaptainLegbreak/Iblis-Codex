@@ -164,7 +164,7 @@ struct CHuffman
 #include "D2StormBitOutput.h"
 
 
-extern unsigned char gaHuffDistribution[][0x102]; // 0x006CF3A0
+extern "C" const unsigned char gaHuffDistribution[9][0x102]; // 0x006CF3A0
 void __stdcall SMemZero(void*, unsigned int); // 0x0041D300
 
 typedef unsigned int size_t;
@@ -230,7 +230,7 @@ void CHuffman::BuildTree(unsigned char nCmpType)
     nMinValidValue = 1;
 }
 
-extern "C" const unsigned char gData_006CF3A0[9][0x102] = { // 0x006CF3A0
+extern "C" const unsigned char gaHuffDistribution[9][0x102] = { // 0x006CF3A0
     {
         10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
@@ -339,4 +339,3 @@ extern "C" const unsigned char gData_006CF3A0[9][0x102] = { // 0x006CF3A0
         95, 158
     }
 };
-#pragma comment(linker, "/alternatename:?gaHuffDistribution_006CF3A0@@3PAY0BAC@EA=_gData_006CF3A0")

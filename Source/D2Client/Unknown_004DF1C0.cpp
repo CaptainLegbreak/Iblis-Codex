@@ -65,37 +65,6 @@ extern "C" __declspec(dllimport) int __stdcall FlushInstructionCache(void* hProc
 
 extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, size_t nSize); // 0x006829C0
 
-struct WardenSectionStrc
-{
-    unsigned int dwRva;
-    unsigned int dwSize;
-    unsigned int dwProtect;
-};
-
-struct WardenHeaderStrc
-{
-    unsigned int dwImageSize;
-    unsigned int unk0x04;
-    unsigned int dwRelocOffset;
-    unsigned int nRelocCount;
-    unsigned int unk0x10[3];
-    unsigned int dwImportOffset;
-    unsigned int nImportCount;
-    unsigned int nSections;
-};
-
-struct WardenRawModuleStrc
-{
-    WardenHeaderStrc tHeader;
-    WardenSectionStrc aSections[1];
-};
-
-struct WardenImportStrc
-{
-    unsigned int dwNameOffset;
-    unsigned int dwThunkOffset;
-};
-
 extern D2DataTablesStrc* sgptDataTables; // 0x00744304
 
 extern const unsigned char gaDirection64To4[64]; // 0x006DBA60

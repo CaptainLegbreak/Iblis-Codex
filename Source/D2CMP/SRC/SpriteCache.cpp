@@ -216,7 +216,7 @@ extern "C" char* __cdecl strcpy(char* szDst, const char* szSrc);
 
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(char* szOut, const char* szFormat, ...); // 0x006CC468
 
-int __stdcall SStrCmpI(const char* szString1, const char* szString2, int nMaxChars); // 0x00413590
+int __stdcall SStrCmpI(const char* szString1, const char* szString2, unsigned int nMaxChars); // 0x00413590
 
 
 // build: symbol _gszFmtDcc4 0x006E3618
@@ -301,7 +301,7 @@ int __stdcall D2CMPSpriteCanConvertDirections(int nDirections, int nNewDirection
 
 void* __fastcall GfxHashFind(D2CmpBlockTableBStrc* pHash, D2CmpSpriteContextStrc* pContext, int* pDirection, unsigned int* pFrames, D2CmpSpriteFileStrc* pFile); // 0x0060ACE0
 
-extern int gbCmpDisableConvert;                                                                    // 0x0089DB58
+extern int gbCmpSmallCelCache;                                                                    // 0x0089DB58
 
 static int __stdcall D2CMPSpriteReadFramesAsync(D2CmpSpriteFileStrc* pFile, int nDirection, const char* szName, int nFrames, D2CmpSpriteEntryStrc* pEntry, D2CmpSpriteContextStrc* pContext);
 
@@ -1651,7 +1651,7 @@ static __forceinline int SpriteCache_ShouldConvert(D2CmpSpriteContextStrc* pCont
     if (!(pContext->nType == 6 && (pContext->dwFlags & 2)))
     {
         if (!pContext->nType
-            && (!(pContext->dwFlags & 8) || !pContext->nMode || pContext->nMode == 0x11 || gbCmpDisableConvert))
+            && (!(pContext->dwFlags & 8) || !pContext->nMode || pContext->nMode == 0x11 || gbCmpSmallCelCache))
         {
             bConvert = 0;
         }
@@ -1983,7 +1983,7 @@ D2TileLibraryHashStrc* __fastcall TileProjectBuildFindTable(D2CmpTileLibraryStrc
     return pHash;
 }
 
-extern "C" void __cdecl CelRemapRlePixels(); // 0x00606B00
+void __fastcall CelRemapRlePixels(D2GfxCellStrc*, const unsigned char*); // 0x00606B00
 
 extern "C" const CELFILECELLOPFN gData_006E3698[226] = { // 0x006E3698
     (CELFILECELLOPFN)&CelRemapRlePixels, 0, 0, 0,

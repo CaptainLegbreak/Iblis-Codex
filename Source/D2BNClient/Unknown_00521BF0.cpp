@@ -3,6 +3,8 @@
 #include "D2BnCryptTypes.h"
 
 #include "D2BnMessages.h"
+#include "D2BnPackets.h"
+#include "BNGatewayAccess.h"
 #include "FogApi.h"
 #include "StormApi.h"
 #include "D2CommonApi.h"
@@ -40,37 +42,12 @@ struct D2Storm408ElemStrc
     char unk0x00[0x408];
 };
 
-struct D2BnChangeProofStrc
-{
-    unsigned char abProof[0x14];
-    unsigned char abVerifier[0x40];
-};
-
 extern "C" int __cdecl memcmp(const void* pBuffer1, const void* pBuffer2, unsigned int nSize);
 
 unsigned char gabNewVerifier[0x40];                                                                // 0x00882640
 
 D2BigLoginRecordStrc gtLoginRecord;                                                                // 0x00882680
 
-struct D2CDKeyInfoStrc
-{
-    unsigned int nKeyLength;
-    int nProduct;
-    int nValue1;
-    int f_C;
-    unsigned char abDigest[20];
-};
-struct D2AuthCheckPacketStrc;
-struct D2AuthCheckPacketStrc
-{
-    unsigned int dwClientToken;
-    unsigned int nVersion;
-    unsigned int nChecksum;
-    unsigned int nKeys;
-    unsigned int bSpawn;
-    D2CDKeyInfoStrc pKeys[2];
-    char szData[0x200];
-};
 int __fastcall BNDOWNLOAD_RunCheckRevision(unsigned int* pExeVersion, unsigned int* pExeHash, char* szText); // 0x0051E6D0
 unsigned int __fastcall BNDOWNLOAD_GetAlignedData(unsigned int nSize); // 0x00523020
 extern unsigned int gdwBnClientToken; // 0x00882530
@@ -78,59 +55,6 @@ extern unsigned int gdwBnClientToken; // 0x00882530
 // build: symbol ??__EgtBigPair@@YAXXZ 0x006CAEF0
 // build: symbol ??__FgtBigPair@@YAXXZ 0x006CB480
 D2BigPairStrc gtBigPair;                                                                           // 0x0088273C
-
-class BNGatewayAccess
-{
-public:
-    const char* __stdcall DNS(int nGateway);                                                                 // 0x00518040
-    void __stdcall Load();                                                                                   // 0x005186D0
-    int unk0x00;
-    int unk0x04;
-    int m_nNumGateways;
-    int m_nCurGateway;
-};
-
-struct D2BnAuthInfoPacketStrc
-{
-    unsigned int nProtocol;
-    unsigned int nPlatform;
-    unsigned int nProduct;
-    unsigned int nVersion;
-    unsigned int nLanguage;
-    unsigned int nLocalIp;
-    int nTimeZoneBias;
-    unsigned int nLcid;
-    unsigned int nLangId;
-    unsigned int nCountryAbbrev;
-    char szCountry[0x100];
-};
-
-struct D2BnLogonPacketStrc
-{
-    unsigned char abPublic[0x20];
-    char szName[0x100];
-};
-
-struct D2BnAuthAccountCreatePacketStrc
-{
-    unsigned char abSalt[0x20];
-    unsigned char abVerifier[0x20];
-    char szName[0x100];
-};
-
-struct D2BnUpgradeInputStrc
-{
-    unsigned int nTick;
-    unsigned int nServerToken;
-    unsigned char abDigest[0x14];
-};
-
-struct D2BnUpgradePacketStrc
-{
-    unsigned int nTick;
-    unsigned char abProof[0x14];
-    unsigned char abVerifier[0x40];
-};
 
 extern "C" __declspec(dllimport) unsigned short __stdcall GetSystemDefaultLangID(void);                    // 0x006CC354
 
@@ -152,6 +76,45 @@ int __fastcall BNSEND_BuildCDKeyInfoForSlot(D2CDKeyInfoStrc* pInfo, unsigned int
 const char* __cdecl GAME_GetExeInfo(); // 0x00523AA0
 
 static unsigned int GetUILanguageId()
+{
+    void* hKernel = LoadLibraryA(gszKernel32);
+    if (hKernel)
+    {
+        unsigned short (__stdcall* pfnGetUILanguage)() = (unsigned short (__stdcall*)())GetProcAddress(hKernel, "GetSystemDefaultUILanguage");
+        if (pfnGetUILanguage)
+        {
+            unsigned short nLangId = pfnGetUILanguage();
+            FreeLibrary(hKernel);
+            return nLangId;
+        }
+        FreeLibrary(hKernel);
+    }
+    return GetSystemDefaultLangID();
+}
+
+extern const unsigned char gabSrpData1[]; // 0x00730164
+
+extern int gnSrpSize1; // 0x00730168
+
+extern const unsigned char gabSrpData2[]; // 0x0073016C
+
+extern int gnSrpSize2; // 0x0073018C
+
+// 0x00521B50
+void __cdecl sub_00521B50_ReseedLogin()
+{
+    gtBigPair.sub_005285A0_Init(gnSrpSize1, gabSrpData1, gnSrpSize2, gabSrpData2);
+    gtBigPair.sub_00528620_InitRandom(GetTickCount());
+}
+
+// 0x00521B90
+void __cdecl sub_00521B90_ClearSrpState()
+{
+    gtBigPair.sub_00528630_Release();
+}
+
+// 0x00521BA0
+unsigned int __cdecl BNDOWNLOAD_GetUILanguageId()
 {
     void* hKernel = LoadLibraryA(gszKernel32);
     if (hKernel)
@@ -283,6 +246,16 @@ int __fastcall BNSEND_SendAccountLogon(const char* szName, const char* szPasswor
     return 1;
 }
 
+// 0x00522050
+int __cdecl BNDOWNLOAD_ResendAccountLogon()
+{
+    D2BnLogonPacketStrc tPacket;
+    SMemCopy(tPacket.abPublic, gtLoginRecord.abPublic, sizeof(tPacket.abPublic));
+    const unsigned int nLength = SStrCopy(tPacket.szName, gszAccountName, sizeof(tPacket.szName));
+    BNSEND_SendPacket(0x53, &tPacket, sizeof(tPacket.abPublic) + nLength + 1);
+    return 1;
+}
+
 // 0x005220B0
 int __fastcall BNSEND_SendAccountLogonProof(const unsigned char* pSalt, const unsigned char* pServerPublic)
 {
@@ -355,6 +328,18 @@ int __fastcall BNSEND_SendAccountChangeProof(const unsigned char* pSalt, const u
     return 0;
 }
 
+// 0x005223A0
+int __fastcall BNDOWNLOAD_SendAccountUpgrade(int bRetry)
+{
+    if (bRetry && (unsigned int)++gnLoginRetryCount > 1)
+        return 0;
+
+// build: symbol ?MakeVerifier@* 0x00528660
+    gtBigPair.MakeVerifier(gtLoginRecord.szName, gtLoginRecord.szPassword, gabNewVerifier, gabNewVerifier + 0x20);
+    BNSEND_SendPacket(0x57, 0, 0);
+    return 1;
+}
+
 // 0x005223F0
 int __fastcall BNSEND_SendAccountUpgradeProof(unsigned int nServerToken)
 {
@@ -391,6 +376,381 @@ void __cdecl BNSEND_ClearPassword()
     SMemZero(gtLoginRecord.szPassword, sizeof(gtLoginRecord.szPassword));
 }
 
+extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
+
+#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
+#define CHECK(p,line) if(!(p)){FOG_DisplayHalt("",sub_00408090(),line);exit(-1);}
+
+extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize); // 0x006829C0
+
+extern "C" void __cdecl srand(unsigned int nSeed); // 0x00687454
+
+extern "C" int __cdecl rand(); // 0x00687461
+
+extern unsigned char gaSubstitutionBox[30][16]; // 0x006DFF20
+
+extern unsigned char gaCdKeyCharMap[256]; // 0x006E0100
+
+unsigned int __fastcall BNDOWNLOAD_MulAddWords(unsigned int nWords, unsigned int nMultiplier, const unsigned int* pSource, unsigned int* pDest, unsigned int nCarry); // 0x005225E0
+
+void __fastcall BNDOWNLOAD_DecodeKeyDigits(const char* szKey, unsigned char* pOut); // 0x00522650
+
+void __stdcall BNDOWNLOAD_SubstituteKeyNibbles(unsigned int* pKey); // 0x00522980
+
+struct D2CipherKeyView {
+ void Init(int); // 0x00522C30
+};
+
+void __fastcall sub_005241C0_GetDigest(int,void*); // 0x005241C0
+
+static unsigned int BNDOWNLOAD_CountTerminatedBytes(unsigned int maxLength, unsigned int length, const unsigned char* data); // 0x00523280
+
+inline unsigned int GetNibble(const unsigned int* pKey, unsigned int nIndex)
+{
+    const int nShift = (nIndex & 7) * 4;
+    const unsigned int nWord = 3 - (nIndex >> 3);
+    return (pKey[nWord] & (0xF << nShift)) >> nShift;
+}
+
+inline void SetNibble(unsigned int* pKey, unsigned int nIndex, unsigned char nValue)
+{
+    const int nShift = (nIndex & 7) * 4;
+    const unsigned int nWord = 3 - (nIndex >> 3);
+    pKey[nWord] = (pKey[nWord] & ~(0xF << nShift)) | ((nValue & 0xF) << nShift);
+}
+
+struct D2CipherKeyStringView
+{
+    void __thiscall BNDOWNLOAD_InitCipherKeys(int bEncrypt); // 0x00522C30
+};
+
+unsigned int __fastcall BNDOWNLOAD_GetAlignedData(unsigned int nSize); // 0x00523020
+
+// 0x00522500
+unsigned int __fastcall BNDOWNLOAD_GetKeyNibble(const unsigned int* pKey, unsigned int nIndex)
+{
+    const int nShift = (nIndex & 7) * 4;
+    return (pKey[3 - (nIndex >> 3)] & (0xF << nShift)) >> nShift;
+}
+
+// 0x00522530
+void __fastcall BNDOWNLOAD_SetKeyNibble(unsigned int* pKey, unsigned int nIndex, unsigned char nValue)
+{
+    const int nShift = (nIndex & 7) * 4;
+    const unsigned int nWord = 3 - (nIndex >> 3);
+    pKey[nWord] = (pKey[nWord] & ~(0xF << nShift)) | ((nValue & 0xF) << nShift);
+}
+
+// 0x00522570
+unsigned int __fastcall BNDOWNLOAD_GetKeyBit(const unsigned int* pKey, unsigned int nIndex)
+{
+    const int nShift = nIndex & 0x1F;
+    return (pKey[3 - (nIndex >> 5)] & (1 << nShift)) >> nShift;
+}
+
+// 0x005225A0
+void __fastcall BNDOWNLOAD_SetKeyBit(unsigned int* pKey, unsigned int nIndex, unsigned char nValue)
+{
+    const unsigned int nShift = nIndex & 0x1F;
+    const unsigned int nWord = 3 - (nIndex >> 5);
+    pKey[nWord] = (pKey[nWord] & ~(1 << nShift)) | ((nValue & 1) << nShift);
+}
+
+// 0x005225E0
+unsigned int __fastcall BNDOWNLOAD_MulAddWords(unsigned int nWords, unsigned int nMultiplier, const unsigned int* pSource, unsigned int* pDest, unsigned int nCarry)
+{
+    pSource += nWords;
+    pDest += nWords;
+    while (nWords > 0)
+    {
+        --nWords;
+        const unsigned __int64 nResult = (unsigned __int64)*--pSource * nMultiplier + nCarry;
+        *--pDest = (unsigned int)nResult;
+        nCarry = (unsigned int)(nResult >> 32);
+    }
+    return nCarry;
+}
+
+// 0x00522650
+void __fastcall BNDOWNLOAD_DecodeKeyDigits(const char* szKey, unsigned char* pOut)
+{
+    int nBase = 5;
+    unsigned int nPosition = 0x21;
+    for (unsigned int i = 0; i < 26; ++i)
+    {
+        const unsigned int nFirst = (nPosition + 0x7B5) % 0x34;
+        nPosition = (nFirst + 0x7B5) % 0x34;
+        const int nValue = gaCdKeyCharMap[(unsigned char)szKey[i]];
+        pOut[nFirst] = nValue / nBase;
+        pOut[nPosition] = nValue % nBase;
+    }
+}
+
+// 0x005226D0
+static void __fastcall BNDOWNLOAD_PermuteKeyBits(int nUnused, unsigned int* pKey)
+{
+    unsigned int aCopy[4];
+    aCopy[0] = pKey[0];
+    aCopy[1] = pKey[1];
+    aCopy[2] = pKey[2];
+    aCopy[3] = pKey[3];
+
+    unsigned int nPos = 0;
+    for (unsigned int i = 0; i < 120; ++i)
+    {
+        BNDOWNLOAD_SetKeyBit(pKey, i, (unsigned char)BNDOWNLOAD_GetKeyBit(aCopy, nPos));
+        nPos += 11;
+        if (nPos >= 120)
+        {
+            nPos -= 120;
+            if ((int)nPos < 0)
+            {
+                nPos += 11;
+            }
+        }
+    }
+}
+
+// 0x00522980
+void __stdcall BNDOWNLOAD_SubstituteKeyNibbles(unsigned int* pKey)
+{
+    for (int i = 29; i >= 0; --i)
+    {
+        unsigned char nValue = (unsigned char)GetNibble(pKey, i);
+        for (int j = 29; j > i; --j)
+            nValue = gaSubstitutionBox[i][(unsigned char)GetNibble(pKey, j) ^ gaSubstitutionBox[i][nValue]];
+        for (int j = i - 1; j >= 0; --j)
+            nValue = gaSubstitutionBox[i][(unsigned char)GetNibble(pKey, j) ^ gaSubstitutionBox[i][nValue]];
+        SetNibble(pKey, i, gaSubstitutionBox[i][nValue]);
+    }
+}
+
+// 0x00522AE0
+void __fastcall BNDOWNLOAD_DecodeCDKey(const char* szKey, unsigned int* pProduct, unsigned int* pPublic, unsigned char* pPrivate)
+{
+    if (!szKey || !pPrivate)
+    {
+        return;
+    }
+
+    unsigned char aDigits[52];
+    BNDOWNLOAD_DecodeKeyDigits(szKey, aDigits);
+
+    unsigned int aKey[4] = { 0 };
+    for (int i = 52; i > 0; --i)
+    {
+        BNDOWNLOAD_MulAddWords(4, 5, aKey, aKey, aDigits[i - 1]);
+    }
+
+    BNDOWNLOAD_SubstituteKeyNibbles(aKey);
+    BNDOWNLOAD_PermuteKeyBits(0, aKey);
+
+    *pProduct = aKey[0] >> 10;
+    *pPublic = ((aKey[0] & 0x3FF) << 16) | (aKey[1] >> 16);
+    *(unsigned short*)pPrivate = (unsigned short)aKey[1];
+    *(unsigned int*)(pPrivate + 2) = aKey[2];
+    *(unsigned int*)(pPrivate + 6) = aKey[3];
+}
+
+// 0x00522BC0
+void __fastcall BNDOWNLOAD_FillRandomBytes(char* szBuffer, int nSize)
+{
+    srand(0x150B);
+    for (int i = 0; i < nSize - 1; )
+    {
+        const char c = (char)rand();
+        if (c)
+        {
+            szBuffer[i] = c;
+            i += 1;
+        }
+    }
+    srand(_time32(0));
+    szBuffer[nSize - 1] = 0;
+}
+
+// 0x00522C20
+void __cdecl BNDOWNLOAD_ClearCryptState()
+{
+    sub_00524740_ClearKeySchedules();
+    sub_005241A0_ClearHashContexts();
+}
+
+// 0x00522C30
+void __fastcall BNDOWNLOAD_InitCipherKeys(const char* szKey, int nUnused, volatile int bEncrypt)
+{
+    unsigned char abRandom[0x70];
+    unsigned char abBlock[0x40];
+    unsigned char abDigest[20];
+
+    D2_ASSERT(szKey, 0x4E);
+
+    srand(0x4FA7);
+    unsigned char* pRandom = abRandom;
+    int nCount = 0x70;
+    while (nCount--)
+    {
+        *pRandom++ = (unsigned char)rand();
+    }
+    srand(_time32(0));
+
+    int j = 0;
+    for (int i = 0; i < 0x40; ++i)
+    {
+        if (!szKey[j])
+        {
+            j = 0;
+        }
+        abBlock[i] = szKey[j];
+        ++j;
+    }
+
+    sub_00524280_InitHashContext(0);
+    sub_00524200_HashBlock(0, abBlock, (unsigned int*)abDigest);
+    sub_005241A0_ClearHashContexts();
+
+    for (unsigned int i = 0; i < 0x70; ++i)
+    {
+        abRandom[i] ^= abDigest[i % 20];
+    }
+
+    for (int i = 0; i < 3; ++i)
+    {
+        sub_00524780_SetKey(i, bEncrypt, (const D2IdeaUserKeyStrc*)&abRandom[i * 16]);
+        sub_00524280_InitHashContext(i);
+        sub_00524200_HashBlock(i, &abRandom[0x30], 0);
+    }
+}
+
+// 0x00522E10
+unsigned int __fastcall BNDOWNLOAD_DecryptData(unsigned char* data,unsigned int size,unsigned int key)
+{
+ struct { unsigned char input[64],output[64]; } buffers;
+ unsigned char digest[20];
+ CHECK(data,0x91);
+ const unsigned int& keyValue=key;
+ const char* checkedKey=(const char*)keyValue;
+ CHECK(checkedKey,0x92);
+ ((D2CipherKeyView*)checkedKey)->Init(0);
+ if(size<=8)return 0;
+ size-=8;
+ if(size&63)return 0;
+ unsigned int remaining=size;
+ int blockIndex=0;
+ while(remaining){
+  memcpy(buffers.input,data,64);
+  sub_005241C0_GetDigest(0,digest);
+  if(!(blockIndex&7)){
+   for(int i=0;i<64;i+=8)sub_00524760_CipherBlock(0,(const unsigned short*)&buffers.input[i],(unsigned short*)&buffers.output[i]);
+  }else memcpy(buffers.output,buffers.input,64);
+  for(int i=0;i<64;++i)buffers.input[i]=buffers.output[i]-digest[(63-i)%20];
+  if(!(blockIndex&15))sub_00524200_HashBlock(0,buffers.input,0);
+  ++blockIndex;
+  memcpy(data,buffers.input,64);
+  remaining-=64;
+  data+=64;
+ }
+ if(data[4]>0){
+  sub_00524740_ClearKeySchedules();sub_005241A0_ClearHashContexts();return 0;
+ }
+ sub_005241C0_GetDigest(0,digest);
+ if(*(unsigned int*)data!=*(unsigned int*)digest){
+  sub_00524740_ClearKeySchedules();sub_005241A0_ClearHashContexts();return 0;
+ }
+ size+=data[5];
+ size-=64;
+ sub_00524740_ClearKeySchedules();sub_005241A0_ClearHashContexts();return size;
+}
+
+// 0x00523020
+char* __fastcall BNDOWNLOAD_GetAlignedData(char* pBuffer)
+{
+    D2_ASSERT(pBuffer, 0xF2);
+    const unsigned int nMisalign = (unsigned int)pBuffer & 0x3F;
+    if (nMisalign)
+        pBuffer += 0x40 - nMisalign;
+    return pBuffer + 8;
+}
+
+// 0x00523060
+void __fastcall BNDOWNLOAD_EncodeData(unsigned char* pData, unsigned int nSize, unsigned int nBufferSize, unsigned int nKey)
+{
+    unsigned char abDigest[20];
+    unsigned char aaBlocks[2][64];
+    unsigned char abFinalDigest[20];
+
+    D2_ASSERT(pData, 0x105);
+    const unsigned int& nKeyValue = nKey;
+    const char* szKey = (const char*)nKeyValue;
+    D2_ASSERT(szKey, 0x106);
+    D2_ASSERT(nBufferSize == BNDOWNLOAD_GetAlignedData(nSize), 0x108);
+
+    ((D2CipherKeyStringView*)szKey)->BNDOWNLOAD_InitCipherKeys(1);
+
+    unsigned int nBlock = 0;
+    unsigned int nChunk = 0;
+    while (nSize)
+    {
+        nChunk = nSize;
+        if (nChunk >= 0x40)
+            nChunk = 0x40;
+
+        memcpy(aaBlocks[0], pData, nChunk);
+        if (nChunk < 0x40)
+            memset(&aaBlocks[0][nChunk], 0, 0x40 - nChunk);
+
+        sub_005241C0_GetDigest(0, (unsigned int*)abDigest);
+        if (!(nBlock & 0xF))
+            sub_00524200_HashBlock(0, aaBlocks[0], 0);
+
+        for (int i = 0; i < 0x40; ++i)
+            aaBlocks[1][i] = abDigest[(unsigned int)(0x3F - i) % 20] + aaBlocks[0][i];
+
+        if (!(nBlock & 7))
+        {
+            for (int i = 0; i < 0x40; i += 8)
+                sub_00524760_CipherBlock(0, (unsigned short*)&aaBlocks[1][i], (unsigned short*)&aaBlocks[0][i]);
+        }
+        else
+        {
+            memcpy(aaBlocks[0], aaBlocks[1], 0x40);
+        }
+
+        memcpy(pData, aaBlocks[0], 0x40);
+        nSize -= nChunk;
+        pData += 0x40;
+        ++nBlock;
+    }
+
+    sub_005241C0_GetDigest(0, (unsigned int*)abFinalDigest);
+    D2EncodedTrailerStrc* pTrailer = (D2EncodedTrailerStrc*)pData;
+    pTrailer->nDigest = *(unsigned int*)abFinalDigest;
+    pTrailer->nReserved = 0;
+    pTrailer->nLastBlockSize = (unsigned char)nChunk;
+    pTrailer->wReserved = 0;
+
+    sub_00524740_ClearKeySchedules();
+    sub_005241A0_ClearHashContexts();
+}
+
+// 0x00523280
+static unsigned int BNDOWNLOAD_CountTerminatedBytes(unsigned int maxLength, unsigned int length, const unsigned char* data)
+{
+    unsigned int count = 0;
+    if (length >= maxLength)
+        length = maxLength;
+    if (!length)
+        return 0;
+    do
+    {
+        --length;
+        ++count;
+        if (!(*data++))
+            return count;
+    } while (length);
+    return 0;
+}
+
 // 0x00528890
 int D2BigPairStrc::BNSEND_CompareServerProof(const D2BigLoginRecordStrc* pRecord, const unsigned char* pServerProof)
 {
@@ -399,45 +759,45 @@ int D2BigPairStrc::BNSEND_CompareServerProof(const D2BigLoginRecordStrc* pRecord
     return memcmp(abProof, pServerProof, sizeof(abProof)) == 0;
 }
 
-extern "C" void __cdecl BNDOWNLOAD_HandleChatEvent(); // 0x00520660
-extern "C" void __cdecl BNDOWNLOAD_HandleCreateAccount(); // 0x00520C50
-extern "C" void __cdecl BNDOWNLOAD_HandleCreateAccountEx(); // 0x00520C60
-extern "C" void __cdecl BNDOWNLOAD_HandleChangePassword(); // 0x00520C80
-extern "C" void __cdecl BNDOWNLOAD_HandleClientId(); // 0x00520CB0
-extern "C" void __cdecl BNDOWNLOAD_HandleLogonChallenge(); // 0x00520D50
-extern "C" void __cdecl BNDOWNLOAD_HandleStartAdvex(); // 0x00520D60
-extern "C" void __cdecl BNDOWNLOAD_HandleLogonChallengeEx(); // 0x00520D70
-extern "C" void __cdecl BNDOWNLOAD_HandleLogonResponse(); // 0x00520DA0
+int __fastcall BNDOWNLOAD_HandleChatEvent(const void*, unsigned int); // 0x00520660
+int __fastcall BNDOWNLOAD_HandleCreateAccount(const int*, unsigned int); // 0x00520C50
+int __fastcall BNDOWNLOAD_HandleCreateAccountEx(const int*, unsigned int); // 0x00520C60
+int __fastcall BNDOWNLOAD_HandleChangePassword(const int*, unsigned int); // 0x00520C80
+int __fastcall BNDOWNLOAD_HandleClientId(const D2BnClientIdReplyStrc*, unsigned int); // 0x00520CB0
+int __fastcall BNDOWNLOAD_HandleLogonChallenge(const int*, unsigned int); // 0x00520D50
+int __fastcall BNDOWNLOAD_HandleStartAdvex(const int*, unsigned int); // 0x00520D60
+int __fastcall BNDOWNLOAD_HandleLogonChallengeEx(const int*, unsigned int); // 0x00520D70
+int __fastcall BNDOWNLOAD_HandleLogonResponse(const int*, unsigned int); // 0x00520DA0
 extern "C" void __cdecl BNDOWNLOAD_HandleStatus(); // 0x00520DC0
 extern "C" void __cdecl BNDOWNLOAD_HandleReportVersion(); // 0x00520E50
-extern "C" void __cdecl BNDOWNLOAD_HandleStartVersioning(); // 0x00520F60
-extern "C" void __cdecl BNDOWNLOAD_HandlePing(); // 0x00520FC0
+int __fastcall BNDOWNLOAD_HandleStartVersioning(const D2BnStartVersioningStrc*, unsigned int); // 0x00520F60
+int __fastcall BNDOWNLOAD_HandlePing(const void*, unsigned int); // 0x00520FC0
 extern "C" void __cdecl BNDOWNLOAD_HandleCdKeyReply(); // 0x00520FE0
-extern "C" void __cdecl BNDOWNLOAD_HandleServerList(); // 0x005210A0
-extern "C" void __cdecl BNDOWNLOAD_HandleGetChannelList(); // 0x005210C0
-extern "C" void __cdecl BNDOWNLOAD_HandleGetAdvListEx(); // 0x005210D0
-extern "C" void __cdecl BNDOWNLOAD_HandleEnterChat(); // 0x005210F0
-extern "C" void __cdecl BNDOWNLOAD_HandleGetFileTime(); // 0x00521110
-extern "C" void __cdecl BNDOWNLOAD_HandleCheckAd(); // 0x00521150
-extern "C" void __cdecl BNDOWNLOAD_HandleQueryRealms(); // 0x005211D0
-extern "C" void __cdecl BNDOWNLOAD_HandleQueryAdUrl(); // 0x005211E0
-extern "C" void __cdecl BNDOWNLOAD_HandleLogonRealmEx(); // 0x005211F0
-extern "C" void __cdecl BNDOWNLOAD_HandleReadUserData(); // 0x00521200
-extern "C" void __cdecl BNDOWNLOAD_HandleNewsInfo(); // 0x00521210
-extern "C" void __cdecl BNDOWNLOAD_HandleAuthInfo(); // 0x00521220
-extern "C" void __cdecl BNDOWNLOAD_HandleAuthCheck(); // 0x005212D0
-extern "C" void __cdecl BNDOWNLOAD_HandleAuthAccountCreate(); // 0x005215B0
-extern "C" void __cdecl BNDOWNLOAD_HandleAuthAccountLogon(); // 0x005216B0
-extern "C" void __cdecl BNDOWNLOAD_HandleAuthAccountLogonProof(); // 0x00521760
-extern "C" void __cdecl BNDOWNLOAD_HandleAuthAccountChange(); // 0x00521800
-extern "C" void __cdecl BNDOWNLOAD_HandleAuthAccountChangeProof(); // 0x005218A0
-extern "C" void __cdecl BNDOWNLOAD_HandleAuthAccountUpgrade(); // 0x00521950
-extern "C" void __cdecl BNDOWNLOAD_HandleAuthAccountUpgradeProof(); // 0x005219B0
-extern "C" void __cdecl BNDOWNLOAD_HandleSetEmail(); // 0x00521AB0
-extern "C" void __cdecl BNDOWNLOAD_HandleOptionalWork(); // 0x00521AC0
-extern "C" void __cdecl BNDOWNLOAD_HandleRequiredWork(); // 0x00521AE0
-extern "C" void __cdecl sub_00520C40_AlwaysOne(); // 0x00520C40
-extern "C" void __cdecl sub_005210E0_AlwaysOne(); // 0x005210E0
+int __fastcall BNDOWNLOAD_HandleServerList(const void*, unsigned int); // 0x005210A0
+int __fastcall BNDOWNLOAD_HandleGetChannelList(const void*, unsigned int); // 0x005210C0
+int __fastcall BNDOWNLOAD_HandleGetAdvListEx(const void*, unsigned int); // 0x005210D0
+int __fastcall BNDOWNLOAD_HandleEnterChat(const void*, unsigned int); // 0x005210F0
+int __fastcall BNDOWNLOAD_HandleGetFileTime(const void*, unsigned int); // 0x00521110
+int __fastcall BNDOWNLOAD_HandleCheckAd(const D2BnCheckAdReplyStrc*, unsigned int); // 0x00521150
+int __fastcall BNDOWNLOAD_HandleQueryRealms(const void*, unsigned int); // 0x005211D0
+int __fastcall BNDOWNLOAD_HandleQueryAdUrl(const void*, unsigned int); // 0x005211E0
+int __fastcall BNDOWNLOAD_HandleLogonRealmEx(const void*, unsigned int); // 0x005211F0
+int __fastcall BNDOWNLOAD_HandleReadUserData(const void*, unsigned int); // 0x00521200
+int __fastcall BNDOWNLOAD_HandleNewsInfo(const void*, unsigned int); // 0x00521210
+int __fastcall BNDOWNLOAD_HandleAuthInfo(const unsigned char*, unsigned int); // 0x00521220
+int __fastcall BNDOWNLOAD_HandleAuthCheck(const unsigned char*, unsigned int); // 0x005212D0
+int __fastcall BNDOWNLOAD_HandleAuthAccountCreate(const void*, unsigned int); // 0x005215B0
+int __fastcall BNDOWNLOAD_HandleAuthAccountLogon(const void*, unsigned int); // 0x005216B0
+int __fastcall BNDOWNLOAD_HandleAuthAccountLogonProof(const void*, unsigned int); // 0x00521760
+int __fastcall BNDOWNLOAD_HandleAuthAccountChange(const void*, unsigned int); // 0x00521800
+int __fastcall BNDOWNLOAD_HandleAuthAccountChangeProof(const void*, unsigned int); // 0x005218A0
+int __fastcall BNDOWNLOAD_HandleAuthAccountUpgrade(const void*, unsigned int); // 0x00521950
+int __fastcall BNDOWNLOAD_HandleAuthAccountUpgradeProof(const void*, unsigned int); // 0x005219B0
+int __fastcall BNDOWNLOAD_HandleSetEmail(const void*, unsigned int); // 0x00521AB0
+int __fastcall BNDOWNLOAD_HandleOptionalWork(const void*, unsigned int); // 0x00521AC0
+int __fastcall BNDOWNLOAD_HandleRequiredWork(const void*, unsigned int); // 0x00521AE0
+int __cdecl sub_00520C40_AlwaysOne(void); // 0x00520C40
+int __cdecl sub_005210E0_AlwaysOne(void); // 0x005210E0
 
 extern "C" const char gData_006DEF80[4] = ""; // 0x006DEF80
 #pragma comment(linker, "/alternatename:_szEmpty_006DEF80=_gData_006DEF80")
@@ -557,3 +917,8 @@ extern "C" const char* gData_00730128[15] = { // 0x00730128
     "Unknown",
     "14"
 };
+
+unsigned int __fastcall CountTerminatedBytesContext(unsigned int length, const unsigned char* data, unsigned int maxLength)
+{
+    return BNDOWNLOAD_CountTerminatedBytes(maxLength, length, data);
+}

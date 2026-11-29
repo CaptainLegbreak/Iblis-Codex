@@ -82,7 +82,7 @@ void __fastcall _tr_flush_bits(deflate_state* s);                               
 void __fastcall _tr_align(deflate_state* s);                                                                // 0x0042D160
 void __fastcall _tr_flush_block(deflate_state* s, char* buf, unsigned long stored_len, int last);          // 0x0042D250
 extern const char* const z_errmsg[10];                                                                      // 0x006D3848
-extern config configuration_table[10];                                                                      // 0x006D0280
+extern const config configuration_table[10];                                                                      // 0x006D0280
 extern const unsigned char _dist_code[];                                                              // 0x006D13D8
 extern const unsigned char _length_code[];                                                            // 0x006D15D8
 void __fastcall _tr_init(deflate_state* s);                                                                 // 0x0042CCD0
@@ -1284,7 +1284,7 @@ static block_state __stdcall deflate_huff(deflate_state* s, int flush)
     return block_done;
 }
 
-extern const config gData_006D0280[10] = { // 0x006D0280
+extern const config configuration_table[10] = { // 0x006D0280
     { 0, 0, 0, 0, &deflate_stored },
     { 4, 4, 8, 4, &deflate_fast },
     { 4, 5, 16, 8, &deflate_fast },
@@ -1296,6 +1296,5 @@ extern const config gData_006D0280[10] = { // 0x006D0280
     { 32, 128, 258, 1024, &deflate_slow },
     { 32, 258, 258, 4096, &deflate_slow }
 };
-#pragma comment(linker, "/alternatename:_configuration_table=_gData_006D0280")
 
 extern const char gData_006D02F8[8] = "1.2.8"; // 0x006D02F8

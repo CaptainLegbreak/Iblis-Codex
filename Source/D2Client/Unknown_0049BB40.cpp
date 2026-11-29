@@ -603,3 +603,4 @@ void __stdcall TEXT_WaypointMouseDown(SMSGHANDLER_PARAMS* pMsg)
 }
 
 #include "gen/data/Source/D2Client/Unknown_0049BB40.inc"
+D2WaypointDataStrc* gpWaypointData; // 0x007BF081
