@@ -659,7 +659,7 @@ int __fastcall AITACTICS_RunToTargetCoordinates(D2GameStrc* pGame, D2UnitStrc* p
 
 int __fastcall AITHINK_UseSkillAtMapAiPosition(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pTick); // 0x005E5B70
 
-int __fastcall sub_00573520_GetLevelIdFromUnit(D2UnitStrc* pUnit); // 0x00573520
+int __fastcall MONSTER_GetLevelId(D2UnitStrc* pUnit); // 0x00573520
 
 
 #define GRISWOLD_WALK_FLAGS 7
@@ -4014,7 +4014,7 @@ bool __fastcall AITHINK_SelectGenericSpawnClass(D2GameStrc* pGame, D2UnitStrc* p
 {
     *pClassId = 453 >= sgptDataTables->nMonStatsTxtRecordCount ? -1 : 453;
 
-    int const nLevelId = sub_00573520_GetLevelIdFromUnit(pUnit);
+    int const nLevelId = MONSTER_GetLevelId(pUnit);
     D2MonsterRegionStrc* pMonRegion = MONSTERREGION_GetMonsterRegionFromLevelId(pGame->pMonReg, nLevelId);
     const int nMonsterId = pMonRegion->pMonData[SEED_RollLimitedRandomNumberInline(&pUnit->pSeed, pMonRegion->nMonCount)].nMonHcIdx;
     if (TestMonStatsFlag_005E5870(nMonsterId, 21))

@@ -42,7 +42,7 @@ typedef void (__fastcall* SUNIT_IterateFn)(D2GameStrc* pGame, D2UnitStrc* pUnit,
 
 void __fastcall SUNIT_IterateLivingPlayers(D2GameStrc* pGame, SUNIT_IterateFn pfIterate, void* pArg); // 0x005538D0
 
-extern D2ServerCallbacks* gpServerCallbacks; // 0x00883D50
+extern D2ServerCallbacks* gpD2EventCallbackTable; // 0x00883D50
 void __fastcall SUNITPROXY_InitializeNpcEventChain(D2GameStrc*,D2UnitStrc*,int); // 0x00536850
 void __fastcall SUNIT_AttachSound(D2UnitStrc*,int,D2UnitStrc*); // 0x00553380
 int __stdcall UNITS_GetPlayerName(D2UnitStrc*,int,int); // 0x00622150
@@ -203,7 +203,7 @@ void __fastcall PLAYERSTATS_LevelUp(D2GameStrc* game,D2UnitStrc* unit)
    PLAYERSTATS_ForwardToLivingPlayers(game,unit);
   D2GAME_UpdatePlayerVitals(game,unit);
   D2GAME_UpdatePlayerItems(game,unit,1);
-  if(gpServerCallbacks && gpServerCallbacks->levelUp) gpServerCallbacks->levelUp(game->nGameId,UNITS_GetPlayerName(unit,classId,level));
+  if(gpD2EventCallbackTable && gpD2EventCallbackTable->levelUp) gpD2EventCallbackTable->levelUp(game->nGameId,UNITS_GetPlayerName(unit,classId,level));
  }
 }
 
