@@ -71171,7 +71171,7 @@
     {
      "va": "0x0066A580",
      "length": 69,
-     "name": "D2Common_11097"
+     "name": "DATATBLS_GetFieldCellValue"
     },
     {
      "va": "0x0066A5D0",
@@ -71180,7 +71180,7 @@
     {
      "va": "0x0066A670",
      "length": 139,
-     "name": "D2Common_11099"
+     "name": "DATATBLS_IsFieldPathBlocked"
     },
     {
      "va": "0x0066A700",
