@@ -352,7 +352,7 @@ struct SwapEntry;
 D2SkillsTxt* __fastcall SCMD_GetSkillsTxtRecord(int); // 0x0045C4B0
 
 
-D2MonStatsTxt* __fastcall sub_0055B7E0_GetMonStatsTxtFromUnit(D2UnitStrc*); // 0x0055B7E0
+D2MonStatsTxt* __fastcall sub_0055B7E0_GetMonStatsTxtFromUnit(D2UnitStrc* pUnit); // 0x0055B7E0
 
 void __fastcall SKILLS_UpdatePetLimitForSkill(D2GameStrc*, D2UnitStrc*, int); // 0x0056BD90
 

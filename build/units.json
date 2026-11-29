@@ -40119,7 +40119,7 @@
     {
      "va": "0x00535E80",
      "length": 23,
-     "name": "@sub_00535E80@4"
+     "name": "?sub_00535E80_GetMonInteract@@YIPAUD2MonsterInteractStrc@@PAUD2UnitStrc@@@Z"
     }
    ]
   },
@@ -42777,12 +42777,12 @@
     {
      "va": "0x00546FA0",
      "length": 7,
-     "name": "@OBJRGN_GetObjectControlFromGame@4"
+     "name": "?OBJRGN_GetObjectControlFromGame@@YIPAUD2ObjectControlStrc@@PAUD2GameStrc@@PAUD2ActiveRoomStrc@@@Z"
     },
     {
      "va": "0x00546FB0",
      "length": 10,
-     "name": "@OBJRGN_GetShrineDataFromGame@4"
+     "name": "?OBJRGN_GetShrineDataFromGame@@YIPAUD2ShrineDataStrc@@PAUD2GameStrc@@@Z"
     },
     {
      "va": "0x00546FC0",
@@ -42832,7 +42832,7 @@
     {
      "va": "0x00547390",
      "length": 15,
-     "name": "@OBJRGN_IncreaseHealingShrineCount@8"
+     "name": "?OBJRGN_IncreaseHealingShrineCount@@YIXPAUD2GameStrc@@H@Z"
     },
     {
      "va": "0x005473A0",
@@ -44605,7 +44605,7 @@
     {
      "va": "0x0055B7E0",
      "length": 22,
-     "name": "@sub_0055B7E0@4"
+     "name": "?sub_0055B7E0_GetMonStatsTxtFromUnit@@YIPAUD2MonStatsTxt@@PAUD2UnitStrc@@@Z"
     }
    ]
   },
@@ -62182,7 +62182,7 @@
     {
      "va": "0x0061AFA0",
      "length": 37,
-     "name": "_DUNGEON_SaveKilledUnitGUID@8"
+     "name": "?DUNGEON_SaveKilledUnitGUID@@YGXPAUD2ActiveRoomStrc@@H@Z"
     },
     {
      "va": "0x0061AFD0",
