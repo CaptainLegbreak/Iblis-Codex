@@ -120,7 +120,7 @@ void __cdecl D2MCPClientCloseMCP()
 }
 
 // 0x00449B30
-int __cdecl MCPCONNECT_QueryAddress()
+inline int __cdecl MCPCONNECT_QueryAddress()
 {
     FSafeSock* pSafeSock = D2QSSOCKET_GetSafeSock(gpMcpConnection);
     if (!pSafeSock)
