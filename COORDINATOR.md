@@ -617,6 +617,8 @@ Note for item 3, from lane 2: in inv_0048BC10 and inv_0048DD90 (lane 4's), the g
 
 ## Merge log (newest first)
 
+#542 (j295, 07:40 PT): **ob1-stack-2 (lane 12, lane 3's /Ob1 stack: every module now builds /Ob1)**; types-inv (lane 8); save-sections (lane 5); names-d2hell, names-small (lane 6); d2bnclient-names-2, main-net-names, renderer-names (lane 7); diffid-d2multi-4 (lane 11). Game.exe identical, 0 not all equal.
+
 #541 (j294, 07:20 PT): tdis-main, tdis-d2game-ext (lane 1); d2game-quests (lane 15); local-copies-d2common (lane 5); srp-member (lane 6); diffid-d2launch-4 (lane 11). Game.exe identical, 0 not all equal. Engine: lane 14's sync #47 merged.
 
 #540 (j293, 06:50 PT): bnclient-crypto-2, d2launch-menus, storm-array-names (lane 7); client-rest (lane 15); local-copies (lane 5); files-d2client-lng (lane 6); bulkrename-6 (lane 12). Game.exe identical, 0 not all equal. Engine: lane 14's sync #46 merged.
