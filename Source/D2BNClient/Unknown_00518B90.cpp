@@ -24,7 +24,7 @@ D2BnLogStrc::D2BnLogStrc(const char* szFileName)
 }
 
 // 0x00518B80
-D2BnLogStrc::~D2BnLogStrc()
+inline D2BnLogStrc::~D2BnLogStrc()
 {
     SLogClose(hLog);
 }
