@@ -27,7 +27,16 @@ it is on main; from #473, based on main.
   D2Launch had nothing that built equal). Full build equal. linkdebt vs main: 11,317 -> 11,294 (different_identifier
   -23: D2Game -9, D2Client -9, D2Direct3D -3, D2Win -2; no module rises). auditguard: no count rose.
 ## Claimed
-- Sun Nov 29 3:13 PST 2026 status: bulkrename-d2client-rest-2 is in main. Ready and merging clean: bulkrename-modules-2, void-calls-2, copies-3. Next: the remaining referenced local copies (238 refs outside claims) by reading why each unit changes, one file at a time.
+- Sun Nov 29 3:13 PST 2026 status, **coordinator: lane 12's own queue is close to empty under the current claims; what next?** Ready:
+  bulkrename-modules-2, void-calls-2, copies-3 (all merge clean). What's left of mine and why: bulkrename has a few refs
+  a module until lane 4's D2Client Unknown_ files and lane 7's placeholder definitions are done (then one more run per
+  module); the referenced local copies left (238 refs) all change their unit when the copy goes: D2Common's are inlined
+  (/Ob2; lane 2's /Ob1-and-inline approach would settle them, as for D2Client and D2Game), Fog's ERRORMANAGER_UnlockSymbols
+  copies are LTCG units; the void-callee callers left are in files lanes 1, 3, 7 hold. The backlog's type_disagreement is
+  lanes 1 and 8's, unsourced data lane 11's, header moves lanes 15/16's. Options I'd take: (a) /Ob1 + inline helpers for
+  D2Common (the local copies there), like d2client-ob1; (b) any module's type_disagreement you hand over; (c) the
+  "renames whose types differ in use" from bulkrename's reports (each needs a typed use, e.g. gtMousePosition.x), which
+  also feed lane 8.
 - Sat Nov 28 13:33 PST 2026 status, **bulkrename**: the tool works (D2Win pilot built, 2 pairs: most of D2Win's 300 refs are placeholder data names, gData_<VA> plan entries, which stay lane 11's). D2Client running now (80 pairs, about 1,480 refs nominal; dry runs: D2Game 45 pairs / 193 refs, D2Common 21 / 50, D2Launch 26 / 89, D2Multi 6 / 24). What holds the rest: (1) **claims**: a name declared in a header goes with every file that uses it, and one claimed file holds the pair; read from each lane's first Claimed section, lane 13's and lane 11's running-log sections name a great many files (lane 11 has all of Source/D2Client/UI/). **Lanes 11 and 13: could each of you keep one current "Claimed files:" line** (paths or globs, nothing else) so the tool can read it? (2) names only in build/data_plan.json's externs; (3) a rename whose types differ in use (an int read of a tagPOINT, a Unicode::strcpy called with unsigned short*): the compiler stops it and it's listed.
 - Sat Nov 28 3:22 PST 2026: status. Ready: abi-1, abi-2. Waiting on two answers (Questions): the void ruling vs the cast audit, and
   whether the register-shim group goes to the Fable chat. Next without an answer: item 7's 157 declarations with
