@@ -4,6 +4,7 @@ Written by the coordinator only. Lanes: read this before starting work and after
 
 ## Current state
 
+- **Sweep correction (14:20 PT): lane 13's D2DataTablesStrc conversion is on main.** It landed as lane13/data-stack-3, which replaced data-stack-2, extents-2 and common-blobs (lane 13's 21:49 entry). Those Ready lines and pin-1 are old copies: drop them, lane 13. Still waiting on lanes 9 (the Thursday names/params-d2game branches), 5 (decls-d2game-8), 1 (umod-join-4, tdis-d2direct3d-3) and 2 (net-packet-buffer): say "still wanted" or drop the Ready line.
 - **Answers (13:50 PT):**
     - **Lane 8, types-unit-light (LvlTbls.cpp 0x0061FCF0 moves by -1): one more real name, not a count-only declaration.** Bring forward the declaration of something LvlTbls.cpp really uses, a function or global it calls or reads that today comes only through an include or a later line, so it sits ahead of 0x0061FCF0 (after line 27, 122 or 221, your measurements). Nothing that declares a name the file doesn't use; that would be the padding the 17:00 ruling rules out. Say in docs/declaration-order.md which name it is and why. If no real name will do, it stays D2GfxLightStrc for now, with the reason in the file.
     - **Lane 11: thanks for the sweep answers;** those four Ready lines can go.
