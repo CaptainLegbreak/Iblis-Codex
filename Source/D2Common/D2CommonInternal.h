@@ -34,7 +34,7 @@ union D2SeedStrc;
 void* __stdcall DATATBLS_CompileTxt(void* hArchive, const char* szName, D2BinFieldStrc* pTbl, int* pRecordCount, int nRecordSize);// 0x006122F0
 void __stdcall DUNGEON_GetRoomCoordinates(D2ActiveRoomStrc* pRoom, D2DrlgCoordsStrc* pCoords); // 0x00619730
 void __stdcall DUNGEON_RemoveRoomFromAct(D2DrlgActStrc* pAct, D2ActiveRoomStrc* pRoom); // 0x0061A910
-D2DrlgEnvironmentStrc* __fastcall DUNGEON_GetEnvironmentFromAct(D2DrlgActStrc* pAct);                       // 0x0061AA60
+D2DrlgEnvironmentStrc* __fastcall DUNGEON_GetEnvironmentFromAct(D2DrlgActStrc* pAct); // 0x0061AA60
 D2LevelDefBin* __fastcall DATATBLS_GetLevelDefRecord(int nLevelId);                                          // 0x0061E470
 D2LvlPrestTxt* __stdcall DATATBLS_GetLvlPrestTxtRecord(int nLvlPrestId); // 0x0061F0B0
 D2LvlSubTxt* __fastcall DATATBLS_GetLvlSubTxtRecord(int nId);                                                 // 0x0061FA90
@@ -109,3 +109,22 @@ void __fastcall DRLGOUTROOM_InitOutdoorRoomGrids(D2DrlgRoomStrc* pDrlgRoom); // 
 void __stdcall DRLGOUTDESR_PlaceColumns(D2DrlgLevelStrc* pLevel, int nColumn); // 0x0067FE90
 void __stdcall DRLGOUTDESR_SpawnRiverAndCliffCaves(D2DrlgLevelStrc* pLevel); // 0x00680200
 void __fastcall DRLGOUTDOORS_SpawnAct1DirtPaths(D2DrlgLevelStrc* pLevel);                                   // 0x00681420
+D2DrlgTileDataStrc* __stdcall DUNGEON_GetRoofTilesFromRoom(D2ActiveRoomStrc* pRoom, int* pRoofCount); // 0x006196E0
+int __fastcall DUNGEON_AreSubtileCoordinatesInsideRoom(D2DrlgCoordsStrc* ptCoords, int nX, int nY); // 0x00619DF0
+void __stdcall DUNGEON_IncreaseAlliedCountOfRoom(D2ActiveRoomStrc* pRoom); // 0x00619EE0
+D2UnitStrc** __fastcall DUNGEON_GetUnitListFromRoom(D2ActiveRoomStrc* pRoom); // 0x00619F60
+D2UnitStrc** __fastcall DUNGEON_GetUnitUpdateListFromRoom(D2ActiveRoomStrc* pRoom, int bUpdate); // 0x00619F90
+int __stdcall D2Common_10084(D2ActiveRoomStrc* pRoom); // 0x0061AB60
+int __stdcall UNITS_GetClientCoordY(D2UnitStrc* ptUnit); // 0x006206B0
+void __stdcall UNITS_ResetRoom(D2UnitStrc* hUnit); // 0x00620B50
+void __stdcall PATH_ResetDynamicPathRoom(D2DynamicPathStrc* pDynamicPath); // 0x0064FC20
+void __fastcall DATATBLS_CubeMainInputLinker(char* pSrc, void* pRecord, int nOffset, int nPosition, int nTxtRow, int nTxtColumn); // 0x00669080
+void __fastcall DATATBLS_CubeMainOutputLinker(char* pSrc, void* pRecord, int nOffset, int nPosition, int nTxtRow, int nTxtColumn); // 0x006690B0
+void __fastcall DATATBLS_CubeMainParamLinker(char* pSrc, void* pRecord, int nOffset, int nPosition, int nTxtRow, int nTxtColumn); // 0x006690E0
+D2FieldStrc* __stdcall DATATBLS_AllocField(); // 0x0066A4B0
+void __stdcall DATATBLS_FreeField(D2FieldStrc* pField); // 0x0066A500
+int __stdcall DATATBLS_IsFieldPathBlocked(D2FieldStrc* pField, D2ActiveRoomStrc* pRoom, int nX, int nY, unsigned short fMask); // 0x0066A670
+int __fastcall DRLGOUTDOORS_SpawnOutdoorLevelPreset(D2DrlgLevelStrc* pLevel, int nLevelPrestId, int nRand, int nOffset, char nFlags); // 0x00674730
+void __stdcall DRLGOUTDOORS_CollectRoadStarts(D2DrlgLevelStrc* pLevel); // 0x00680D70
+int __fastcall DRLGOUTDOORS_BuildRoad(D2DrlgLevelStrc* pLevel, int nRoad); // 0x006817D0
+extern D2ObjectsTxt* gpObjectsTxt; // 0x0096D470

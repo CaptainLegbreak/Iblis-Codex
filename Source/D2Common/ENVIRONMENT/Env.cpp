@@ -483,7 +483,6 @@ void __stdcall ENVIRONMENT_GetStatistics(D2DrlgActStrc* pAct, float* pCos, float
 }
 
 struct Act;
-D2DrlgEnvironmentStrc* __fastcall DUNGEON_GetEnvironmentFromAct(D2DrlgActStrc* pAct); // 0x0061AA60
 
 enum { TIME_RATE_FIELD = 0 };
 
@@ -536,8 +535,6 @@ void __stdcall ENVIRONMENT_TaintedSunEnd(D2DrlgActStrc* pAct)
     pEnvironment->nTimeRate = gnTimeRates[0];
     ENVIRONMENT_InitializeEnvironment(pAct, 0, ENVCYCLE_NOON, 0, 0);
 }
-
-extern D2DataTablesStrc* sgptDataTables; // 0x00744304
 
 // 0x0061C530
 int __cdecl ENVIRONMENT_GetLvlPrestTxtRecordCount()

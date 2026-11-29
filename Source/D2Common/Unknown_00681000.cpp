@@ -25,11 +25,7 @@ extern const int gnOutdoorScanYOffsets[4]; // 0x006F2800
 
 struct D2DrlgGridStrc;
 
-void __stdcall DRLGOUTDOORS_CollectRoadStarts(D2DrlgLevelStrc* pLevel); // 0x00680D70
-
 void __stdcall DRLGOUTDOORS_SetRoadEnds(D2DrlgLevelStrc* pLevel); // 0x00681000
-
-int __fastcall DRLGOUTDOORS_BuildRoad(D2DrlgLevelStrc* pLevel, int nRoad); // 0x006817D0
 
 extern const int gnAct1PathOffsetX[4]; // 0x006F2820
 
