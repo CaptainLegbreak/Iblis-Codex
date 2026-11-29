@@ -75,7 +75,7 @@ extern "C" __declspec(dllimport) int __stdcall MultiByteToWideChar(unsigned int 
 
 extern "C" long __stdcall ImmGetCompositionStringA(HIMC__* hImc, unsigned long dwIndex, void* pBuf, unsigned long dwBufLen); // 0x006B00C0
 
-int __fastcall sub_004B9A00(int nSoundId, int nArg1, int nArg2, int nArg3, int nArg4);                   // 0x004B9A00
+int __fastcall SOUNDINST_PlaySound(int nSoundId, int nArg1, int nArg2, int nArg3, int nArg4);                   // 0x004B9A00
 
 Unicode* __fastcall sub_00526700(Unicode* pDest, const Unicode* pSource);                                 // 0x00526700
 
@@ -137,7 +137,7 @@ void __fastcall VIEW_SetGamma(void* pArg); // 0x004776C0
 
 
 
-int __fastcall sub_004B9A00(int nSoundId, int nArg1, int nArg2, int nArg3, int nArg4); // 0x004B9A00
+int __fastcall SOUNDINST_PlaySound(int nSoundId, int nArg1, int nArg2, int nArg3, int nArg4); // 0x004B9A00
 
 
 
@@ -188,11 +188,11 @@ static inline int ESCMENU_IsOptionEnabled(D2OptionEntryStrc* pEntry); // 0x0047D
 
 extern D2ChatCommandStrc gaChatCommands[3]; // 0x00712F7C
 
-extern D2CelFileStrc* gpSliderDisabledCell_007BC950; // 0x007BC950
+extern D2CelFileStrc* gpSliderDisabledCel; // 0x007BC950
 
-extern D2CelFileStrc* gpSliderEnabledCell_007BC954; // 0x007BC954
+extern D2CelFileStrc* gpSliderEnabledCel; // 0x007BC954
 
-extern D2CelFileStrc* gpSliderKnob_007BC958; // 0x007BC958
+extern D2CelFileStrc* gpSliderKnobCel; // 0x007BC958
 
 void __fastcall AUTOMAP_DrawFramedBox(int nX, int nY, int nWidth, int nHeight, int nArg5, int nArg6); // 0x0046EFD0
 
@@ -493,7 +493,7 @@ static void ESCMENU_UpdateOptionSlider(int nX, int nY)
         {
             gpOptionEntries[gnOptionSelected].pfnChanged(&gpOptionEntries[gnOptionSelected], 0);
         }
-        sub_004B9A00(1, 0, 0, 0, 0);
+        SOUNDINST_PlaySound(1, 0, 0, 0, 0);
     }
 }
 
@@ -911,14 +911,14 @@ static void ESCMENU_ActivateOption(SMSGHANDLER_PARAMS* pMsg)
         {
             gpOptionEntries[gnOptionSelected].pfnChanged(&gpOptionEntries[gnOptionSelected], pMsg);
         }
-        sub_004B9A00(1, 0, 0, 0, 0);
+        SOUNDINST_PlaySound(1, 0, 0, 0, 0);
         break;
 
     case 0:
         if (gpOptionEntries[gnOptionSelected].pfnChanged)
         {
             gpOptionEntries[gnOptionSelected].pfnChanged(&gpOptionEntries[gnOptionSelected], pMsg);
-            sub_004B9A00(2, 0, 0, 0, 0);
+            SOUNDINST_PlaySound(2, 0, 0, 0, 0);
         }
         break;
     }
@@ -970,7 +970,7 @@ void __stdcall ESCMENU_SelectNextOption(SMSGHANDLER_PARAMS* pMsg)
     }
     while (gpOptionEntries[gnOptionSelected].nKind == -1
         || gpOptionEntries[gnOptionSelected].pfnEnabled && !gpOptionEntries[gnOptionSelected].pfnEnabled());
-    sub_004B9A00(1, 0, 0, 0, 0);
+    SOUNDINST_PlaySound(1, 0, 0, 0, 0);
     pMsg->bReturn = 1;
     pMsg->lResult = 0;
     SMsgBreakHandlerChain(pMsg);
@@ -989,7 +989,7 @@ void __stdcall ESCMENU_SelectPreviousOption(SMSGHANDLER_PARAMS* pMsg)
     }
     while (gpOptionEntries[gnOptionSelected].nKind == -1
         || gpOptionEntries[gnOptionSelected].pfnEnabled && !gpOptionEntries[gnOptionSelected].pfnEnabled());
-    sub_004B9A00(1, 0, 0, 0, 0);
+    SOUNDINST_PlaySound(1, 0, 0, 0, 0);
     pMsg->bReturn = 1;
     pMsg->lResult = 0;
     SMsgBreakHandlerChain(pMsg);
@@ -1026,7 +1026,7 @@ void __stdcall ESCMENU_OptionKeyLeft(SMSGHANDLER_PARAMS* pMsg)
         {
             gpOptionEntries[gnOptionSelected].pfnChanged(&gpOptionEntries[gnOptionSelected], 0);
         }
-        sub_004B9A00(1, 0, 0, 0, 0);
+        SOUNDINST_PlaySound(1, 0, 0, 0, 0);
     }
     pMsg->bReturn = 1;
     pMsg->lResult = 0;
@@ -1064,7 +1064,7 @@ void __stdcall ESCMENU_OptionKeyRight(SMSGHANDLER_PARAMS* pMsg)
         {
             gpOptionEntries[gnOptionSelected].pfnChanged(&gpOptionEntries[gnOptionSelected], 0);
         }
-        sub_004B9A00(1, 0, 0, 0, 0);
+        SOUNDINST_PlaySound(1, 0, 0, 0, 0);
     }
     pMsg->bReturn = 1;
     pMsg->lResult = 0;
@@ -1327,11 +1327,11 @@ void __stdcall ESCMENU_DrawOptionSlider(D2OptionEntryStrc* pEntry, int nY, int n
         nFrame = 1;
     }
 
-    D2Win_10134_DrawCellFile(*pbEnabled ? gpSliderEnabledCell_007BC954 : gpSliderDisabledCell_007BC950, nCellX, nScreenY, nFrame, nColor, -1);
+    D2Win_10134_DrawCellFile(*pbEnabled ? gpSliderEnabledCel : gpSliderDisabledCel, nCellX, nScreenY, nFrame, nColor, -1);
 
     D2GfxDataStrc tContext;
     memset(&tContext, 0, sizeof(tContext));
-    tContext.pCelFile = gpSliderKnob_007BC958;
+    tContext.pCelFile = gpSliderKnobCel;
     TEXTURE_CelDraw(&tContext, nKnobX, nKnobY, -1, nColor, 0);
 }
 
@@ -1846,7 +1846,7 @@ void __stdcall MINIPANEL_SlotsClick(SMSGHANDLER_PARAMS* pMsg)
                     }
                 }
             }
-            sub_004B9A00(4, 0, 0, 0, 0);
+            SOUNDINST_PlaySound(4, 0, 0, 0, 0);
             gbSlotClicked = 1;
             pMsg->bReturn = 1;
             pMsg->lResult = 0;
