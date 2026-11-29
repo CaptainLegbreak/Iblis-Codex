@@ -111,7 +111,6 @@ unsigned short gwMcpRequestId; // 0x00798F8C
 void __stdcall sub_00449DD0_SetValue(int nValue); // 0x00449DD0
 
 
-void __fastcall sub_00526F20_ToUnicode(Unicode* pDst, const char* szSrc, int nMaxLength); // 0x00526F20
 
 void __stdcall GAME_StripColorCodes(Unicode* pText); // 0x0044B230
 
@@ -906,7 +905,7 @@ int __fastcall WINMAIN_HandleMcpGameList(D2McpPacket05Strc* pPacket, int nSize)
     const char* szSecond = pString;
     const unsigned int nSecondLength = strlen(pString);
     Unicode wszText[0x240];
-    sub_00526F20_ToUnicode(wszText, szFirst, 0x240);
+    Unicode::win2Unicode(wszText, szFirst, 0x240);
     GAME_StripColorCodes(wszText);
     char szText[0x400];
     UNICODE_ToAscii(szText, wszText, 0x400);

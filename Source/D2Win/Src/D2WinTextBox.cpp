@@ -152,7 +152,6 @@ enum DrawMode
 int __fastcall D2Win_10058_0(D2WinControlStrc* pControl, const Unicode* pText, int nLineNum, int nColumn); // 0x004FB790
 
 
-Unicode* __fastcall sub_005267E0(Unicode* pDst, const Unicode* pSrc); // 0x005267E0
 
 int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
 
@@ -166,7 +165,6 @@ int __stdcall PALETTE_LoadPaletteFiles(const char* szDatFileName, const char* sz
 
 
 
-Unicode* __fastcall sub_00526700(Unicode* pDest, const Unicode* pSource); // 0x00526700
 
 
 
@@ -186,7 +184,6 @@ int __fastcall TEXTBOX_AddLine(D2WinTextBoxStrc* pTextBox, const Unicode* wszTex
 
 int __fastcall EDITBOX_SetText(D2WinControlStrc* pControl, const Unicode* pText); // 0x004FF5A0
 
-void __fastcall sub_00526F20_ToUnicode(Unicode* pDst, const char* szSrc, int nMaxLength); // 0x00526F20
 
 struct D2WinScrollBarStrc;
 
@@ -425,7 +422,7 @@ int __fastcall D2Win_10058_0(D2WinTextBoxStrc* pTextBox, const Unicode* pText, i
     D2_ASSERT(pTextBox->nNumColumns > nColumn, 0x1FB);
 
     Unicode wszText[1024];
-    sub_005267E0(wszText, pText);
+    Unicode::strcpy(wszText, pText);
 
     D2WinTextBoxLineStrc* ptLine = pTextBox->pFirstLine;
     for (int i = 0; i < nLineNum; ++i)
@@ -440,7 +437,7 @@ int __fastcall D2Win_10058_0(D2WinTextBoxStrc* pTextBox, const Unicode* pText, i
     {
         D2_ASSERT(ptLine->pColumns[nColumn] == 0, 0x20F);
         ptLine->pColumns[nColumn] = (Unicode*)FOG_Alloc(sizeof(Unicode) * (UNICODE_StrLen(wszText) + 1), ".\\Src\\D2WinTextBox.cpp", 0x210, 0);
-        sub_005267E0(ptLine->pColumns[nColumn], wszText);
+        Unicode::strcpy(ptLine->pColumns[nColumn], wszText);
     }
 
     return 1;
@@ -900,7 +897,7 @@ int __fastcall TEXTBOX_Draw(D2WinTextBoxStrc* pTextBox)
                 {
                     wszText[j].wChar = 0;
                 }
-                sub_005267E0(wszText, pLine->pColumns[i]);
+                Unicode::strcpy(wszText, pLine->pColumns[i]);
                 TEXTBOX_TruncateTextToWidth(nColumnWidth, wszText);
 
                 if (pTextBox->nCurrentLine == nCounter + pTextBox->nLine && (pTextBox->dwTextBoxFlags & 1))
@@ -1175,7 +1172,7 @@ static inline int sub_B03_AddLineRecord(D2WinTextBoxStrc* pTextBox, const Unicod
         pLine->pColumns[0] = (Unicode*)FOG_Alloc(sizeof(Unicode) * (UNICODE_StrLen(pText) + 1), ".\\Src\\D2WinTextBox.cpp", 0x167, 0);
         pDest = pLine->pColumns[0];
     }
-    sub_005267E0(pDest, pText);
+    Unicode::strcpy(pDest, pText);
 
     pLine->pColumns[1] = 0;
     pLine->pColumns[2] = 0;
@@ -1333,7 +1330,7 @@ int __fastcall TEXTBOX_AddLine(D2WinTextBoxStrc* ptTextData, const Unicode* wszT
     D2_ASSERT(ptTextData->eType == 4, 0x133);
 
     Unicode wszBuffer[0x400];
-    sub_005267E0(wszBuffer, wszText);
+    Unicode::strcpy(wszBuffer, wszText);
 
     const Unicode* pText = wszBuffer;
     while (pText->wChar)
@@ -1370,12 +1367,12 @@ int __fastcall TEXTBOX_AddLine(D2WinTextBoxStrc* ptTextData, const Unicode* wszT
         pLine->pColumns[0][2].wChar = pLine->pColumns[0][3].wChar;
         pLine->pColumns[0][1].wChar = pLine->pColumns[0][2].wChar;
         pLine->pColumns[0][0].wChar = pLine->pColumns[0][1].wChar;
-        sub_005267E0(pLine->pColumns[0] + 5, pText);
+        Unicode::strcpy(pLine->pColumns[0] + 5, pText);
     }
     else
     {
         pLine->pColumns[0] = (Unicode*)FOG_Alloc(sizeof(Unicode) * (UNICODE_StrLen(pText) + 1), ".\\Src\\D2WinTextBox.cpp", 0x167, 0);
-        sub_005267E0(pLine->pColumns[0], pText);
+        Unicode::strcpy(pLine->pColumns[0], pText);
     }
 
     pLine->pColumns[1] = 0;
@@ -1437,7 +1434,7 @@ int __fastcall D2Win_10198(D2WinTextBoxStrc* ptTextData, const Unicode* pText, i
     {
         D2WinTextBoxLineStrc* pLine = (D2WinTextBoxLineStrc*)FOG_Alloc(sizeof(D2WinTextBoxLineStrc), ".\\Src\\D2WinTextBox.cpp", 0x1AF, 0);
         pLine->pColumns[0] = (Unicode*)FOG_Alloc(nSize, ".\\Src\\D2WinTextBox.cpp", 0x1B0, 0);
-        sub_005267E0(pLine->pColumns[0], pText);
+        Unicode::strcpy(pLine->pColumns[0], pText);
         for (int j = 1; j < 5; ++j)
         {
             pLine->pColumns[j] = 0;
@@ -1473,7 +1470,7 @@ int __fastcall D2Win_10198(D2WinTextBoxStrc* ptTextData, const Unicode* pText, i
 int __fastcall D2Win_10057(D2WinControlStrc* pControl, const char* szText, int nLineNum, int nColumn)
 {
     Unicode wszText[1024];
-    sub_00526F20_ToUnicode(wszText, szText, 1024);
+    Unicode::win2Unicode(wszText, szText, 1024);
     return D2Win_10058_0(pControl, wszText, nLineNum, nColumn);
 }
 
@@ -1500,7 +1497,7 @@ int __fastcall TEXTBOX_AddWrappedText(D2WinTextBoxStrc* pTextBox, const Unicode*
 
     Unicode* pBuffer = (Unicode*)SMemAlloc(0x800, ".\\Src\\D2WinTextBox.cpp", 0x497, 0);
     Unicode* pText = pBuffer;
-    sub_005267E0(pText, wszText);
+    Unicode::strcpy(pText, wszText);
 
     int nSplit = 0;
     const int nLength = UNICODE_StrLen(pText);
@@ -1547,7 +1544,7 @@ void __fastcall TEXTBOX_AddAnsiText(D2WinControlStrc* pControl, const char* szTe
 {
     D2_ASSERT(pControl, 0x109);
     Unicode wszText[1024];
-    sub_00526F20_ToUnicode(wszText, szText, 1024);
+    Unicode::win2Unicode(wszText, szText, 1024);
     TEXTBOX_AddLine(static_cast<D2WinTextBoxStrc*>(pControl), wszText, 4, 0, 0);
 }
 
@@ -1575,7 +1572,7 @@ void __fastcall TEXTBOX_AddText(D2WinControlStrc* pControl, const Unicode* pText
 int __fastcall EDITBOX_SetAnsiText(D2WinControlStrc* pControl, const char* szText)
 {
     Unicode wszText[256];
-    sub_00526F20_ToUnicode(wszText, szText, 256);
+    Unicode::win2Unicode(wszText, szText, 256);
     return EDITBOX_SetText(pControl, wszText);
 }
 

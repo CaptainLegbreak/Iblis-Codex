@@ -284,9 +284,7 @@ const Unicode* __fastcall D2LANG_GetStringByReferenceString(const char* szKey); 
 
 Unicode* __fastcall UNICODE_ToUnicode(Unicode* pDest, const char* szSource, int nLength); // 0x00526320
 
-Unicode* __fastcall sub_005267E0(Unicode* pDst, const Unicode* pSrc); // 0x005267E0
 
-Unicode* __fastcall sub_00526700(Unicode* pDest, const Unicode* pSource); // 0x00526700
 
 Unicode* __fastcall sub_00526790(Unicode* pDest, const Unicode* pSource, int nCount); // 0x00526790
 
@@ -1013,10 +1011,10 @@ void __fastcall DATATBLS_InitUnicodeClassNamesInCharStatsTxt(void* pTable, int n
         const Unicode* pString = D2LANG_GetStringByReferenceString(pRecord + nNameOffset);
         if (!pString)
         {
-            sub_005267E0(wszClass, wszOpen);
+            Unicode::strcpy(wszClass, wszOpen);
             UNICODE_ToUnicode(wszName, pRecord + nNameOffset, nNameLength - 1);
-            sub_00526700(wszClass, wszName);
-            sub_00526700(wszClass, wszClose);
+            Unicode::strcat(wszClass, wszName);
+            Unicode::strcat(wszClass, wszClose);
             sub_00526790((Unicode*)(pRecord + nUnicodeNameOffset), wszClass, nNameLength);
         }
         else

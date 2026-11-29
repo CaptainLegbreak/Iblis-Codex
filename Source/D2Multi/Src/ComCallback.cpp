@@ -84,14 +84,11 @@ const Unicode* __fastcall sub_004FDD90_GetEditText(D2WinControlStrc* pControl); 
 
 
 
-Unicode* __fastcall sub_00526700(Unicode* pDest, const Unicode* pSource); // 0x00526700
 
-Unicode* __fastcall sub_005267E0(Unicode* pDst, const Unicode* pSrc); // 0x005267E0
 
 int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
 
 
-void __fastcall sub_00526F20_ToUnicode(Unicode* pDst, const char* szSrc, int nMaxLength); // 0x00526F20
 
 
 extern D2WinControlInitStrc gtBlankBckgImageInit; // 0x0070D300
@@ -1637,19 +1634,19 @@ void __fastcall COMCALLBACK_AppendNumberText(Unicode* pText, int nValue)
 
     Unicode wszBuffer[0x200];
     Unicode wszNumber[3];
-    sub_005267E0(wszBuffer, D2LANG_GetStringFromTblIndex(0xF9A));
+    Unicode::strcpy(wszBuffer, D2LANG_GetStringFromTblIndex(0xF9A));
     wsprintfA(szNumber, gszFormatD, nValue);
     UNICODE_ToUnicode(wszNumber, szNumber, 2);
-    sub_00526700(wszBuffer, wszNumber);
+    Unicode::strcat(wszBuffer, wszNumber);
 
     if (!pText[0].wChar)
     {
-        sub_005267E0(pText, wszBuffer);
+        Unicode::strcpy(pText, wszBuffer);
     }
     else
     {
         D2_ASSERT(UNICODE_StrLen(pText) < 500, 0xB7D);
-        sub_00526700(pText, wszBuffer);
+        Unicode::strcat(pText, wszBuffer);
     }
 }
 
@@ -1660,20 +1657,20 @@ void __fastcall COMCALLBACK_PrependNumberText(Unicode* pText, int nValue)
 
     Unicode wszBuffer[0x200];
     Unicode wszNumber[3];
-    sub_005267E0(wszBuffer, D2LANG_GetStringFromTblIndex(0xF9A));
+    Unicode::strcpy(wszBuffer, D2LANG_GetStringFromTblIndex(0xF9A));
     wsprintfA(szNumber, gszFormatD, nValue);
     UNICODE_ToUnicode(wszNumber, szNumber, 2);
-    sub_00526700(wszBuffer, wszNumber);
+    Unicode::strcat(wszBuffer, wszNumber);
 
     if (!pText[0].wChar)
     {
-        sub_005267E0(pText, wszBuffer);
+        Unicode::strcpy(pText, wszBuffer);
     }
     else
     {
         D2_ASSERT(UNICODE_StrLen(pText) < 500, 0xB9B);
-        sub_00526700(wszBuffer, pText);
-        sub_005267E0(pText, wszBuffer);
+        Unicode::strcat(wszBuffer, pText);
+        Unicode::strcpy(pText, wszBuffer);
     }
 }
 
@@ -1729,7 +1726,7 @@ static void __stdcall COMCALLBACK_PrintChannelLine(const char* szText, int nPref
     COMCALLBACK_RemoveTableString(wszText);
     COMCALLBACK_PrependNumberText(wszName, nPrefix);
     COMCALLBACK_AppendNumberText(wszName, nColor);
-    sub_00526700(wszName, wszText);
+    Unicode::strcat(wszName, wszText);
     CHATDLG_PrintText(wszName, nColor);
 }
 
@@ -2626,7 +2623,7 @@ void __stdcall COMCALLBACK_RemoveChannelUser(const char* szName)
     char szCount[0x100];
     sprintf(szCount, "%s (%d)", gszChannelName, gnChannelUserCount);
     Unicode wszCount[0x240];
-    sub_00526F20_ToUnicode(wszCount, szCount, 0x240);
+    Unicode::win2Unicode(wszCount, szCount, 0x240);
     CHATDLG_ShowChannelText(wszCount);
     CHATDLG_UpdateScroll(0);
     COMCALLBACK_RefreshChannelList();
@@ -2660,7 +2657,7 @@ void __cdecl COMCALLBACK_ClearChannel()
     gnChannelUserCount = 0;
     sprintf(szText, "%s (%d)", gszChannelName, 0);
     Unicode wszText[0x240];
-    sub_00526F20_ToUnicode(wszText, szText, 0x240);
+    Unicode::win2Unicode(wszText, szText, 0x240);
     CHATDLG_ShowChannelText(wszText);
     gnChannelScroll = 0;
     CHATDLG_UpdateScroll(0);

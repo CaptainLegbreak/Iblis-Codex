@@ -264,7 +264,6 @@ void __fastcall CHATDLG_ShowError(const Unicode* pText, D2LaunchCallback pfnDone
 int __fastcall CHATDLG_PrintMessage(const Unicode* pText, int nColor); // 0x0043E5F0
 
 
-Unicode* __fastcall sub_00526700(Unicode* pDest, const Unicode* pSource); // 0x00526700
 
 char gaszHistory[10][0x100]; // 0x0077B1D8
 
@@ -368,7 +367,6 @@ extern unsigned char gnSelectModeB; // 0x0070CD63
 
 extern unsigned char gnSelectModeA; // 0x0070CD62
 
-void __fastcall sub_00526F20_ToUnicode(Unicode* pDst, const char* szSrc, int nMaxLength); // 0x00526F20
 
 void __fastcall sub_004FCC40_AddLine(D2WinControlStrc* pControl, const Unicode* pText, int nColor, int nA, int nB); // 0x004FCC40
 
@@ -460,7 +458,6 @@ extern "C" char* __cdecl strncpy(char* szDest, const char* szSource, unsigned in
 
 const Unicode* __fastcall sub_004FDD90_GetEditText(D2WinControlStrc* pControl);                             // 0x004FDD90
 
-Unicode* __fastcall sub_00526F20(Unicode* pDst, const char* szSrc, int nMaxLength);                  // 0x00526F20
 
 void __cdecl CHATDLG_CreateClassScreen();                                                              // 0x004406F0
 
@@ -1729,7 +1726,6 @@ void __cdecl CHATDLG_FreeChatCellFile()
     gpChatCellFile = 0;
 }
 
-Unicode* __fastcall sub_005267E0(Unicode* pDst, const Unicode* pSrc);                                     // 0x005267E0
 
 
 
@@ -1756,28 +1752,28 @@ static void __cdecl CHATDLG_GetClassName(int nClass, Unicode* pDest)
     switch (nClass)
     {
     case 0:
-        sub_005267E0(pDest, D2LANG_GetStringFromTblIndex(0xFAB));
+        Unicode::strcpy(pDest, D2LANG_GetStringFromTblIndex(0xFAB));
         break;
     case 1:
-        sub_005267E0(pDest, D2LANG_GetStringFromTblIndex(0xFAA));
+        Unicode::strcpy(pDest, D2LANG_GetStringFromTblIndex(0xFAA));
         break;
     case 2:
-        sub_005267E0(pDest, D2LANG_GetStringFromTblIndex(0xFA9));
+        Unicode::strcpy(pDest, D2LANG_GetStringFromTblIndex(0xFA9));
         break;
     case 3:
-        sub_005267E0(pDest, D2LANG_GetStringFromTblIndex(0xFA8));
+        Unicode::strcpy(pDest, D2LANG_GetStringFromTblIndex(0xFA8));
         break;
     case 4:
-        sub_005267E0(pDest, D2LANG_GetStringFromTblIndex(0xFA7));
+        Unicode::strcpy(pDest, D2LANG_GetStringFromTblIndex(0xFA7));
         break;
     case 5:
-        sub_005267E0(pDest, D2LANG_GetStringFromTblIndex(0x2771));
+        Unicode::strcpy(pDest, D2LANG_GetStringFromTblIndex(0x2771));
         break;
     case 6:
-        sub_005267E0(pDest, D2LANG_GetStringFromTblIndex(0x2772));
+        Unicode::strcpy(pDest, D2LANG_GetStringFromTblIndex(0x2772));
         break;
     default:
-        sub_005267E0(pDest, D2LANG_GetStringFromTblIndex(0x1507));
+        Unicode::strcpy(pDest, D2LANG_GetStringFromTblIndex(0x1507));
         break;
     }
 }
@@ -1820,10 +1816,10 @@ void __cdecl CHATDLG_CreateCharControls()
     Unicode wszLine[100];
     Unicode wszLevel[10];
     sprintf(szText, gszLevelFormat, gpCharInfo->nLevel ? gpCharInfo->nLevel : 1);
-    sub_00526F20_ToUnicode(wszLevel, szText, 9);
-    sub_005267E0(wszLine, D2LANG_GetStringFromTblIndex(0xFD9));
-    sub_00526700(wszLine, wszLevel);
-    sub_00526700(wszLine, wszClass);
+    Unicode::win2Unicode(wszLevel, szText, 9);
+    Unicode::strcpy(wszLine, D2LANG_GetStringFromTblIndex(0xFD9));
+    Unicode::strcat(wszLine, wszLevel);
+    Unicode::strcat(wszLine, wszClass);
     sub_004FC9B0_SetText(gpControl_0077BC40, wszLine, 0, 0, 0);
     sub_004FC9B0_SetText(gpControl_0077BC40, D2LANG_GetStringFromTblIndex(0x2B74), 0, 0, 0);
 
@@ -2408,13 +2404,13 @@ void __cdecl CHATDLG_CreateClassButtons()
     Unicode szText4[0x10];
     Unicode szText5[0x10];
     Unicode szText6[0x10];
-    sub_00526F20_ToUnicode(szText0, "AMA", 0x10);
-    sub_00526F20_ToUnicode(szText1, "SOR", 0x10);
-    sub_00526F20_ToUnicode(szText2, "NEC", 0x10);
-    sub_00526F20_ToUnicode(szText3, "PAL", 0x10);
-    sub_00526F20_ToUnicode(szText4, "BAR", 0x10);
-    sub_00526F20_ToUnicode(szText5, "DRU", 0x10);
-    sub_00526F20_ToUnicode(szText6, "ASN", 0x10);
+    Unicode::win2Unicode(szText0, "AMA", 0x10);
+    Unicode::win2Unicode(szText1, "SOR", 0x10);
+    Unicode::win2Unicode(szText2, "NEC", 0x10);
+    Unicode::win2Unicode(szText3, "PAL", 0x10);
+    Unicode::win2Unicode(szText4, "BAR", 0x10);
+    Unicode::win2Unicode(szText5, "DRU", 0x10);
+    Unicode::win2Unicode(szText6, "ASN", 0x10);
     gapClassButtons[0] = (D2WinButtonStrc*)CHATDLG_CreateControl(0x6E);
     BUTTON_SetIsPressed(gapClassButtons[0], 1);
     pControl = CHATDLG_CreateControl(0x76);
@@ -2468,7 +2464,7 @@ void __cdecl CHATDLG_ClearLadderList()
     char szText[2];
     Unicode wszText[2] = { Unicode(0), Unicode(0) };
     sprintf(szText, gszDash);
-    sub_00526F20_ToUnicode(wszText, szText, 2);
+    Unicode::win2Unicode(wszText, szText, 2);
     sub_004FCC40_AddLine(gbSelectActive, wszText, gnColor, 4, 0);
     TEXTBOX_SetCurrentLine(static_cast<D2WinTextBoxStrc*>(gbSelectActive), 0);
     gnSelection = -2;
@@ -2895,7 +2891,7 @@ int __stdcall CHATDLG_ChatEditKeyCallback(void* pArg, int nCursor, const char* p
             strncpy(szRight, &szText[nCursor], nTextLength - nCursor);
             szRight[nTextLength - nCursor] = 0;
             sprintf(szText, "%s%s%s", szLeft, szName, szRight);
-            sub_00526F20(wszText, szText, 0x100);
+            Unicode::win2Unicode(wszText, szText, 0x100);
             EDITBOX_SetText(static_cast<D2WinEditBoxStrc*>(gpChatEdit), wszText);
         }
         return 0;
@@ -3220,8 +3216,8 @@ void __fastcall CHATDLG_FillLadderList(int nStart, int nCount, int nNameLength, 
             Unicode wszName[256];
             char szName[256];
             CHATDLG_CopyName(szName);
-            sub_00526F20_ToUnicode(wszFormat, "Player '%s' is not on the ladder.", 0x100);
-            sub_00526F20_ToUnicode(wszName, szName, 0x100);
+            Unicode::win2Unicode(wszFormat, "Player '%s' is not on the ladder.", 0x100);
+            Unicode::win2Unicode(wszName, szName, 0x100);
             UNICODE_Sprintf(0x100, wszText, wszFormat, wszName);
         }
 
@@ -4420,7 +4416,7 @@ void __fastcall CHATDLG_RunCommand(char* szText)
             UNICODE_Sprintf(0x208, wszFormat, D2LANG_GetStringFromTblIndex(0x2BA3), wszName);
         else
             UNICODE_Sprintf(0x208, wszFormat, D2LANG_GetStringFromTblIndex(0x2BA4), wszName);
-        sub_00526700(wszMessage, wszFormat);
+        Unicode::strcat(wszMessage, wszFormat);
         CHATDLG_PrintMessage(wszMessage, 3);
         return;
     }
@@ -4438,7 +4434,7 @@ void __fastcall CHATDLG_RunCommand(char* szText)
             UNICODE_Sprintf(0x208, wszFormat, D2LANG_GetStringFromTblIndex(0x2BA5), wszName);
         else
             UNICODE_Sprintf(0x208, wszFormat, D2LANG_GetStringFromTblIndex(0x2BA6), wszName);
-        sub_00526700(wszMessage, wszFormat);
+        Unicode::strcat(wszMessage, wszFormat);
         CHATDLG_PrintMessage(wszMessage, 3);
         return;
     }
@@ -5983,14 +5979,14 @@ void __cdecl COMCALLBACK_BuildCreateGamePanel()
 
     sprintf(szLevel, "%d ", GAME_GetMcpCharLevel());
     UNICODE_ToUnicode(wszLevel, szLevel, 0x32);
-    sub_005267E0(wszText, D2LANG_GetStringFromTblIndex(0x2B12));
-    sub_00526700(wszText, D2LANG_GetStringFromTblIndex(0xF9A));
+    Unicode::strcpy(wszText, D2LANG_GetStringFromTblIndex(0x2B12));
+    Unicode::strcat(wszText, D2LANG_GetStringFromTblIndex(0xF9A));
     Unicode wszNumber[3];
 // build: symbol ?gszFormatD@* 0x006D57BC
     wsprintfA(szNumber, gszFormatD, 0);
-    sub_00526F20_ToUnicode(wszNumber, szNumber, 2);
-    sub_00526700(wszText, wszNumber);
-    sub_00526700(wszText, wszLevel);
+    Unicode::win2Unicode(wszNumber, szNumber, 2);
+    Unicode::strcat(wszText, wszNumber);
+    Unicode::strcat(wszText, wszLevel);
     TEXTBOX_AddText(gpPanelText, wszText);
 
     gpPanelCancelButton = CONTROL_Create(&gtPanelCancelButtonInit);

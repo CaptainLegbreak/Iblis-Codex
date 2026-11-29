@@ -485,7 +485,6 @@ extern "C" char* __cdecl strtok(char* szText, const char* szDelim); // 0x0068264
 
 extern "C" char* __cdecl strcpy(char* szDest, const char* szSource);
 
-void __fastcall sub_00526F20_ToUnicode(Unicode* pDst, const char* szSrc, int nMaxLength); // 0x00526F20
 
 int __fastcall sub_004FBD20_GetLastRow(D2WinControlStrc* pControl); // 0x004FBD20
 
@@ -571,7 +570,6 @@ void __stdcall D2COMP_SetFlags(D2CompositeUnitStrc* pCompositeUnit, int nFlags);
 const char* __stdcall D2COMP_GetCharTitle(int nA, int nB, int nC, int nD);                                         // 0x005068A0
 
 
-Unicode* __fastcall sub_00526700(Unicode* pDest, const Unicode* pSource);                                 // 0x00526700
 
 extern const int gnFlagSet0_006CE278;                                                                       // 0x006CE278
 
@@ -933,22 +931,22 @@ static Unicode* CHARSEL_GetClassName(Unicode* pBuffer, int nClass)
     switch (nClass)
     {
     case 0:
-        return sub_005267E0(pBuffer, D2LANG_GetStringFromTblIndex(0xFAB));
+        return Unicode::strcpy(pBuffer, D2LANG_GetStringFromTblIndex(0xFAB));
     case 1:
-        return sub_005267E0(pBuffer, D2LANG_GetStringFromTblIndex(0xFAA));
+        return Unicode::strcpy(pBuffer, D2LANG_GetStringFromTblIndex(0xFAA));
     case 2:
-        return sub_005267E0(pBuffer, D2LANG_GetStringFromTblIndex(0xFA9));
+        return Unicode::strcpy(pBuffer, D2LANG_GetStringFromTblIndex(0xFA9));
     case 3:
-        return sub_005267E0(pBuffer, D2LANG_GetStringFromTblIndex(0xFA8));
+        return Unicode::strcpy(pBuffer, D2LANG_GetStringFromTblIndex(0xFA8));
     case 4:
-        return sub_005267E0(pBuffer, D2LANG_GetStringFromTblIndex(0xFA7));
+        return Unicode::strcpy(pBuffer, D2LANG_GetStringFromTblIndex(0xFA7));
     case 5:
-        return sub_005267E0(pBuffer, D2LANG_GetStringFromTblIndex(0x2771));
+        return Unicode::strcpy(pBuffer, D2LANG_GetStringFromTblIndex(0x2771));
     case 6:
-        return sub_005267E0(pBuffer, D2LANG_GetStringFromTblIndex(0x2772));
+        return Unicode::strcpy(pBuffer, D2LANG_GetStringFromTblIndex(0x2772));
     }
 
-    return sub_005267E0(pBuffer, D2LANG_GetStringFromTblIndex(0x1507));
+    return Unicode::strcpy(pBuffer, D2LANG_GetStringFromTblIndex(0x1507));
 }
 
 // 0x00438030
@@ -1109,10 +1107,10 @@ void __cdecl CHARSEL_UpdateCharList()
                 wszLevel[8].wChar = 0;
                 wszLevel[9].wChar = 0;
                 sprintf(szName, " %d ", pEntry->nLevel);
-                sub_00526F20_ToUnicode(wszLevel, szName, 9);
-                sub_005267E0(wszText, D2LANG_GetStringFromTblIndex(0xFD9));
-                sub_00526700(wszText, wszLevel);
-                sub_00526700(wszText, wszClass);
+                Unicode::win2Unicode(wszLevel, szName, 9);
+                Unicode::strcpy(wszText, D2LANG_GetStringFromTblIndex(0xFD9));
+                Unicode::strcat(wszText, wszLevel);
+                Unicode::strcat(wszText, wszClass);
                 TEXTBOX_AddLine(gapRowControls[nRow], wszText, 0, 0, 0);
 
                 if (pEntry->wFlags & 0x20)
@@ -1254,10 +1252,10 @@ void __cdecl CHARSEL_RefreshCharList()
             Unicode description[100];
             Unicode level[10];
             sprintf(text,gszLevelFormat,entry->nLevel);
-            sub_00526F20_ToUnicode(level,text,9);
-            sub_005267E0(description,D2LANG_GetStringFromTblIndex(0xFD9));
-            sub_00526700(description,level);
-            sub_00526700(description,className);
+            Unicode::win2Unicode(level,text,9);
+            Unicode::strcpy(description,D2LANG_GetStringFromTblIndex(0xFD9));
+            Unicode::strcat(description,level);
+            Unicode::strcat(description,className);
             sub_004FC9B0_SetText(gapRowControls[row],description,0,0,0);
             if(entry->wFlags&32) sub_004FC9B0_SetText(gapRowControls[row],D2LANG_GetStringFromTblIndex(0x2B45),2,0,0);
             if(entry->nByte32E) sub_004FC9B0_SetText(gapRowControls[row],D2LANG_GetStringFromTblIndex(0x2AAF),4,0,0);
@@ -1648,10 +1646,10 @@ BUILD_MODEL:
     Unicode description[100];
     Unicode level[10];
     sprintf(text,gszLevelFormat,entry->nLevel);
-    sub_00526F20_ToUnicode(level,text,9);
-    sub_005267E0(description,D2LANG_GetStringFromTblIndex(0xFD9));
-    sub_00526700(description,level);
-    sub_00526700(description,className);
+    Unicode::win2Unicode(level,text,9);
+    Unicode::strcpy(description,D2LANG_GetStringFromTblIndex(0xFD9));
+    Unicode::strcat(description,level);
+    Unicode::strcat(description,className);
     sub_004FC9B0_SetText(gpCharDescriptionText,description,0,0,0);
     sub_004FB6A0_ClearText(gpControl_00779C70);
     if(gpCurrentCharEntry->wszName[0].wChar) sub_004FC9B0_SetText(gpControl_00779C70,gpCurrentCharEntry->wszName,0,0,0);
@@ -2197,7 +2195,7 @@ extern "C" int __stdcall CHARSEL_CreateNotice(const Unicode* pTitle, const Unico
 {
     D2LaunchCharEntryStrc* pEntry = (D2LaunchCharEntryStrc*)FOG_Alloc(sizeof(D2LaunchCharEntryStrc), ".\\Src\\CharSel.cpp", 0xBAF, 0);
     UNICODE_ToUtf8(pEntry->szName, pTitle, 0x100);
-    sub_005267E0(pEntry->wszName, pText);
+    Unicode::strcpy(pEntry->wszName, pText);
     memset(pEntry->aFlags, 0, sizeof(pEntry->aFlags));
     memset(pEntry->aColors, 0, sizeof(pEntry->aColors));
     pEntry->nType = nSel;
@@ -2749,7 +2747,7 @@ int __stdcall CHARSEL_OnCharSelect(int nArg)
                     {
                         Unicode wszText[0x100];
                         Unicode wszArg[0x100];
-                        sub_00526F20_ToUnicode(wszArg, pEntry->szName, 0x100);
+                        Unicode::win2Unicode(wszArg, pEntry->szName, 0x100);
                         UNICODE_Sprintf(0x100, wszText, D2LANG_GetStringFromTblIndex(0x2B89), wszArg);
                         MAINMENUS_ShowText(wszText, CHARSEL_InitCharSelectScreen);
                     }
