@@ -150,10 +150,11 @@ struct Viewport { unsigned long size, x, y, width, height; float clipX, clipY, c
 
 struct Gamma
 {
-    virtual void __stdcall Unused00() = 0;
-    virtual void __stdcall Unused04() = 0;
-    virtual void __stdcall Unused08() = 0;
+    virtual long __stdcall QueryInterface(const D2GuidStrc* riid, void** ppOut) = 0;
+    virtual unsigned long __stdcall AddRef() = 0;
+    virtual unsigned long __stdcall Release() = 0;
     virtual long __stdcall GetGammaRamp(unsigned long nFlags, void* pRamp) = 0;
+    virtual long __stdcall SetGammaRamp(unsigned long nFlags, void* pRamp) = 0;
 };
 
 struct Surface
@@ -311,7 +312,6 @@ extern Surface* gpPrimary; // 0x00970E68
 
 extern Surface* gpBack; // 0x00970E6C
 
-extern Gamma* gpGamma; // 0x00970E74
 
 extern Device* gpDevice; // 0x00970E78
 
@@ -538,13 +538,12 @@ extern D2ComObjectStrc* gpRenderSurface; // 0x00970E6C
 
 extern D2ComObjectStrc* gpInterface; // 0x00970E70
 
-extern D2ComObjectStrc* gpGammaControl; // 0x00970E74
+extern Gamma* gpGammaControl; // 0x00970E74
 
 extern D2ComObjectStrc* gpViewport; // 0x00970E7C
 
 extern char gabGammaRamp[1536]; // 0x0096FCB8
 
-typedef long (__stdcall* D2DDSetGammaRampFn)(D2ComObjectStrc* pThis, unsigned long dwFlags, void* pRamp);
 
 extern unsigned long gdwRenderFlags; // 0x0096F3A8
 
@@ -656,15 +655,11 @@ extern int gnRenderHeight; // 0x007C913C
 
 void __fastcall D3DCORE_SaveVideoConfig(int nRender, int nDevice); // 0x006B2F60
 
-struct D2GammaControlStrc;
-
 struct D2ComObject006B3730Strc;
 
 struct D2Surface006B3570Strc;
 
 struct D2GammaRampStrc;
-
-struct D2GammaControlVTableStrc;
 
 struct D2ComObjectVtbl006B3730Strc;
 
@@ -672,20 +667,11 @@ struct D2Surface006B3570VtableStrc;
 
 struct D2VideoKeyStrc;
 
-struct D2GammaControlVTableStrc
-{
-    void* unk_00[4];
-    int (__stdcall *SetGammaRamp)(D2GammaControlStrc*, int, D2GammaRampStrc*);
-};
-
-struct D2GammaControlStrc { D2GammaControlVTableStrc* pVTable; };
-
 
 extern unsigned long gdwRenderFlags; // 0x0096F3A8
 
 extern int gnGammaScale; // 0x0074C020
 
-extern D2GammaControlStrc* gpGammaControl_00970E74; // 0x00970E74
 
 
 void __fastcall D3DCORE_LogDDrawError(const char* szMessage, int nResult); // 0x006B20E0
@@ -1324,12 +1310,12 @@ void __cdecl D3DCORE_ReleaseResources()
 
     if (gpGammaControl)
     {
-        const long hResult = ((D2DDSetGammaRampFn)gpGammaControl->lpVtbl[4])(gpGammaControl, 0, gabGammaRamp);
+        const long hResult = gpGammaControl->SetGammaRamp(0, gabGammaRamp);
         if (hResult && hResult != (long)0x887601C2)
         {
             D3DCORE_LogDDrawError("Failed to restore original gamma ramp", hResult);
         }
-        ((D2ComReleaseFn)gpGammaControl->lpVtbl[2])(gpGammaControl);
+        gpGammaControl->Release();
         gpGammaControl = 0;
     }
 
@@ -1447,7 +1433,7 @@ void __fastcall D3DCORE_SetGamma(int nGamma)
         memcpy(ramp.blue, ramp.red, sizeof(ramp.red));
         if (gpGammaControl)
         {
-            int nResult = ((D2DDSetGammaRampFn)gpGammaControl->lpVtbl[4])(gpGammaControl, 0, &ramp);
+            int nResult = gpGammaControl->SetGammaRamp(0, &ramp);
             if (nResult)
                 D3DCORE_LogDDrawError("Failed to set gamma ramp", nResult);
         }
@@ -2058,8 +2044,8 @@ static int D3DCORE_InitFullscreen(void* window,int mode)
     DD_CHECK(gpPrimary->GetAttachedSurface(&caps,&gpBack),gAttachedError);
     if(gdwRenderFlags & gdwBitMasks[4])
     {
-        DD_CHECK(gpPrimary->QueryInterface(&gGammaGuid,&gpGamma),gGammaInterfaceError);
-        DD_CHECK(gpGamma->GetGammaRamp(0,gabGammaRamp),gGammaError);
+        DD_CHECK(gpPrimary->QueryInterface(&gGammaGuid,&gpGammaControl),gGammaInterfaceError);
+        DD_CHECK(gpGammaControl->GetGammaRamp(0,gabGammaRamp),gGammaError);
     }
     D3D_CHECK(gpD3D->CreateDevice(&gDeviceGuid,gpBack,&gpDevice,0),gDeviceError);
     D3D_CHECK(gpD3D->CreateViewport(&gpView,0),gCreateViewError);
@@ -2602,7 +2588,7 @@ int gnVideoState; // 0x00970E44
 D2ComObjectStrc* gpPrimarySurface; // 0x00970E68
 D2ComObjectStrc* gpRenderSurface; // 0x00970E6C
 D2ComObjectStrc* gpInterface; // 0x00970E70
-D2ComObjectStrc* gpGammaControl; // 0x00970E74
+Gamma* gpGammaControl; // 0x00970E74
 D2ComObjectStrc* gpViewport; // 0x00970E7C
 char gabGammaRamp[1536]; // 0x0096FCB8
 
