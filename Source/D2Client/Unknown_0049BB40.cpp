@@ -13,8 +13,6 @@
 
 struct D2PartyRowStrc;
 struct D2WaypointMenuEntryStrc;
-struct D2WaypointRowRectStrc;
-
 
 
 extern D2PartyRowStrc* gpRosterUnits; // 0x007BF014

@@ -42,8 +42,6 @@
 
 struct D2MonsterDataStrc;
 
-struct D2GfxEntryStrc;
-
 struct D2GfxListNodeStrc;
 
 struct D2CellBlockStrc;

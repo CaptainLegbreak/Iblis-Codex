@@ -1111,8 +1111,6 @@ void __fastcall DLIGHTMAP_ResetLightSize(D2GfxLightStrc* pLight, int nSize); // 
 
 #define UNIT_INVALID 6
 
-struct D2GfxEntryStrc;
-
 
 
 void __fastcall MISSILE_CreateBurstAt(D2UnitStrc* pMissile, int nX, int nY, int nCount, int nMissile, int nSkill, int nLevel, int nPerStep, int nMult); // 0x004CED60
