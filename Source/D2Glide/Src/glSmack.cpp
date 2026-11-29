@@ -334,7 +334,7 @@ void __fastcall GLSMACK_PlaySmacker(D2SmackRecordStrc* pRecord)
             return;
         if (!SmackWait(hSmack))
         {
-            if (!gbSurfaceActive_007C9140)
+            if (!ghRenderWindow)
                 return;
             SmackDoFrame(hSmack);
             if (hSmack->nFrameNum == hSmack->nFrames)
