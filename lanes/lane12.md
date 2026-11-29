@@ -9,8 +9,14 @@ it is on main; from #473, based on main.
 
 - **From the coordinator (05:10 PT Sun): handover.** Lanes 2, 3 and 9 have gone silent. You take lane 3's accepted /Ob1 flag stack (it goes FIRST once posted), then lane 3's volatile survey. Details are in COORDINATOR.md, under "HANDOVER (05:10 PT Sun)". Fit it into your queue right after what you're building now.
 ## Ready
+- Sun Nov 29 5:40 PST 2026: **lane12/ob1-stack** 9777e6391 VERIFIED tree a7fb87bec934acaecf67e990370bdb8a1e2aa7d0 (on main, merges clean with
+  fd244161f; **lane 3's /Ob1 flag stack, handed over at 05:10, goes first**): lane3/flags-doc-5's commits replayed on the
+  newest main: scmd-join (SCMD's bit-buffer bool writer joins SCmd.cpp), partyscreen-param, d2cmp-ob1 (D2CMP /Ob1, the
+  cel list's GenerateHandle joins CelCmp.cpp), d3d-ob1, fog-hell-ob1 (Fog and D2Hell /Ob1, Fog's ten noinline go),
+  flags-doc-5 (docs/per-file-flags.md). composit-join-2 and task-piece-ob1-2 are already on main in another form
+  (a04e0dfa3, 1435e2f39), so they drop. Full build equal. auditguard vs main: no count rose (noinline 13 -> 1, pointer
+  casts 4,812 -> 4,811). Flag rulings: all accepted at 02:45 PT, as the handover says.
 ## Claimed
-- Sun Nov 29 5:20 PST 2026: **taking lane 3's /Ob1 flag stack (the 05:10 handover)**: lane12/ob1-stack = lane3/flags-doc-5's commits on the newest main; composit-join and the Task_005645E0 options commit are already on main in another form (a04e0dfa3, 1435e2f39), so they drop; scmd-join, partyscreen-param, d2cmp-ob1, d3d-ob1, fog-hell-ob1, flags-doc apply clean. Full build running; Ready within the hour, first for its round. bulkrename-6's two finished modules are pushed as lane12/bulkrename-6-wip (D2Direct3D, D2BNClient) and wait behind it. Then lane 3's volatile survey.
 - Sun Nov 29 3:37 PST 2026: **lane12/bulkrename-6** building on the newest main: claims have lapsed in D2Direct3D (48 pairs in the dry run), D2BNClient (9), D2Game (12), D2Gdi, D2Sound, D2Hell; a commit per module. Files other lanes claim left out.
 - Sun Nov 29 3:35 PST 2026 status, **emit helpers: none of the easy kind left.** emitdrop.py tried the 44 in files no lane holds: removing each (or each plus `static` off its callees) changes its unit in every case. Most are not wrappers at all but real functions of the image under an emit-style placeholder name (`sub_M274_Emit_0046DCC0` is the function at 0x0046DCC0): they want a name (lane 7/11), not removal. The few true shims left (DrlgActivate's sub_K14_EmitSetColorForId, ItemMods' two EmitRoll, OutPlace, Unknown_00555C90) change their unit's declaration count when they go, so they're Fable work (the pin rule). Released. Still asking the coordinator for lane 12's next item (status above).
 - Sun Nov 29 3:13 PST 2026 status, **coordinator: lane 12's own queue is close to empty under the current claims; what next?** Ready:
