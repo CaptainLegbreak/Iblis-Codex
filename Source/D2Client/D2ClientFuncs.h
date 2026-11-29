@@ -999,3 +999,28 @@ D2UnitGfxDataStrc* __fastcall CUNIT_GetGfxData(D2UnitStrc* pUnit); // 0x00463E10
 int __fastcall GFX_GetNodeValue(D2UnitStrc* pUnit, int nMode); // 0x0046E570
 void __cdecl CHAT_RecallChatLine(); // 0x0047B9C0
 extern int gnCofMemoryUsed; // 0x007A8918
+struct D2AreaScanStrc;
+struct D2MonGfxCacheStrc;
+struct WardenModule;
+D2MonGfxCacheStrc* __fastcall GFX_GetMonGfxCache(int nMonsterId); // 0x0046F9D0
+int __fastcall GFX_IsUnitOnScreen(D2UnitStrc* unit,int x,int y,int unused,int centered); // 0x004709A0
+void __stdcall MINIPANEL_DrawSlots(int bDraw); // 0x0047E9A0
+int __stdcall HIREABLES_CanEquipHirelingItem(int playSound); // 0x004934D0
+int __fastcall SKILLS_ScanFindCallback(D2AreaScanStrc* pScan, D2UnitStrc* pUnit); // 0x004C5E70
+int __fastcall GFXUTIL_GetCofLayerValue(const unsigned char* pData, int nCode); // 0x004DB0D0
+extern int gbCharArchiveLoaded; // 0x007A8928
+extern int gnLanguageId; // 0x007BB5DC
+extern unsigned char gbChatInputOpen; // 0x007BB5E1
+extern unsigned short gwChatHistoryCount; // 0x007BB5E4
+extern int gnChatDrawCount; // 0x007BB5EC
+extern void* gpMiniPanelCel; // 0x007BC960
+extern WardenModule* gpSlotHolder; // 0x007BC990
+extern WardenModule* gpPendingWarden; // 0x007BC994
+extern D2ClientServiceStrc* gpService; // 0x007BC998
+extern int gnWaypointCount; // 0x007BF08A
+extern int gnWaypointEnabledCount; // 0x007BF08E
+extern int gnEnvironSoundId; // 0x007C8C88
+extern int gnWeatherSoundId; // 0x007C8C8C
+extern int gnEnvironAmbientId; // 0x007C8C90
+extern unsigned int gnAmbientDelay; // 0x007C8C94
+extern unsigned int gnAmbientTick; // 0x007C8C98

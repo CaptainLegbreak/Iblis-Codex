@@ -120,16 +120,6 @@ typedef char check_int_width[sizeof(int)==4?1:-1];
 
 typedef char check_uint_width[sizeof(unsigned int)==4?1:-1];
 
-extern int gnEnvironSoundId; // 0x007C8C88
-
-extern int gnWeatherSoundId; // 0x007C8C8C
-
-extern int gnEnvironAmbientId; // 0x007C8C90
-
-extern unsigned int gnAmbientDelay; // 0x007C8C94
-
-extern unsigned int gnAmbientTick; // 0x007C8C98
-
 
 
 

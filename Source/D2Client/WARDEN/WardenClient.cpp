@@ -104,11 +104,7 @@ void* __fastcall sub_0046E570_GetGfxEntry(D2UnitStrc* pUnit, int nMode); // 0x00
 void* __fastcall sub_0046E5A0_FindGfxNode(D2UnitStrc* pUnit, int nWeaponClassId, int nArg); // 0x0046E5A0
 
 
-int __fastcall GFX_IsUnitOnScreen(D2UnitStrc* pUnit, int nX, int nY, int nArg1, int nArg2); // 0x004709A0
 
-
-
-int __fastcall GFXUTIL_GetCofLayerValue(void* pEntry, int nArg); // 0x004DB0D0
 
 int __fastcall SKILLDESC_AddSetPropText(D2UnitStrc* pItem, int nArg1, int nArg2, int nArg3, int nProp, int nArg5, int nArg6, int nArg7); // 0x004E60A0
 
@@ -120,8 +116,6 @@ void __fastcall sub_00467430(D2RectStrc* pRect); // 0x00467430
 
 D2TextBoxStrc* __fastcall TEXT_CreateTextBox(const Unicode* wszText, int nMode); // 0x004A05E0
 
-int __fastcall SKILLS_ScanFindCallback(void* pArg, D2UnitStrc* pUnit); // 0x004C5E70
-
 int __fastcall sub_004B9A00(int nSoundId, D2UnitStrc* pUnit, int nArg2, int nArg3, int nArg4); // 0x004B9A00
 
 void __fastcall SOUNDINST_ArmHint(int nKey, int nGroup, int nOffset, unsigned int nCount); // 0x004B9EF0
@@ -131,8 +125,6 @@ void __fastcall SOUNDINST_ArmHint(int nKey, int nGroup, int nOffset, unsigned in
 
 
 void __stdcall INV_HandlePanelClick(SMSGHANDLER_PARAMS* pMsg); // 0x004912A0
-
-int __stdcall HIREABLES_CanEquipHirelingItem(int nArg); // 0x004934D0
 
 int __fastcall SPELLSEL_GetSkillIconCel(D2SkillsTxt* pSkillsTxt); // 0x004A8C80
 
@@ -196,10 +188,6 @@ extern D2InvRectStrc gtPlayerInvRect; // 0x007BCAA0
 
 
 
-
-extern int gnWaypointCount; // 0x007BF08A
-
-extern int gnWaypointEnabledCount; // 0x007BF08E
 
 extern D2TextBoxStrc* gpTextBox; // 0x007BF0A4
 
@@ -296,10 +284,6 @@ struct D2ClientServiceStrc
     int (__fastcall* pfnCall)(const char* szName, int nArg2, int nArg3, _FILETIME* pTime, int nArg5, int nArg6);
 };
 
-extern WardenModule* gpPendingWarden; // 0x007BC994
-
-extern D2ClientServiceStrc* gpService; // 0x007BC998
-
 static void __stdcall WARDENCLIENT_HashModule(const char* szName, unsigned char* pDigest, const unsigned char* pData, unsigned int nSkip, unsigned int nSize); // 0x0047F990
 
 static int __stdcall WARDENCLIENT_LoadModuleByKey(const unsigned char* pRc4Key, const unsigned char* pModuleKey); // 0x0047FEE0
@@ -308,8 +292,6 @@ static void __stdcall WARDENCLIENT_HashModule(const char* szName, unsigned char*
 
 static int __stdcall WARDENCLIENT_VerifyModuleSignature(const char* szName, unsigned char* pData, const unsigned char* pModulus, const unsigned char* pExponent, unsigned int nExponentSize, unsigned int nSkip, unsigned int nSize, unsigned int nSignatureSize); // 0x0047FA20
 
-
-extern WardenModule* gpSlotHolder; // 0x007BC990
 
 
 
@@ -367,15 +349,7 @@ int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
 void __fastcall TEXT_PrintChatLine(const Unicode* pText, char nColor);                              // 0x0049E3A0
 
 
-extern int gnLanguageId;                                                                           // 0x007BB5DC
 
-extern unsigned char gbChatInputOpen;                                                              // 0x007BB5E1
-
-
-extern int gnChatDrawCount;                                                                              // 0x007BB5EC
-
-
-extern unsigned short gwChatHistoryCount;                                                          // 0x007BB5E4
 
 extern Unicode gawszChatHistory_007BB840[8][257];                                                           // 0x007BB840
 
@@ -389,11 +363,7 @@ const Unicode* __fastcall CMDTBL_GetKeyText(int nKey, int nArg2); // 0x00469DE0
 
 
 
-void __stdcall MINIPANEL_DrawSlots(int bDraw); // 0x0047E9A0
 
-
-
-extern void* gpMiniPanelCel; // 0x007BC960
 
 extern int gbSlotBarBlocked; // 0x007BC970
 
