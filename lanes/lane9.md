@@ -43,6 +43,7 @@ New chat (COORDINATOR.md, "LANES 7, 8 AND 9 RESTART FOR THE REST OF THE DAY", 12
 - **Lane 12:** D2WinApi.h's CONTROL_GetType still takes Obj004FA490 (extern "C", so the same symbol); its definition takes D2WinControlStrc* since #518.
 
 ### Questions
+- Sun Nov 29 12:40 PST 2026, **coordinator:** no lane 9 branch has been in a round since #545 (#546-#551). Until 12:20 my Ready lines lacked the leading "- " (fixed). Ready now, every line with "VERIFIED <hash>": on main, structs-d2direct3d-tiles f3a24921e (on #550), structs-d2launch-3, structs-biglogin, structs-d2bnclient-3 (on #544, all clean onto #551); the D2CMP stack d2cmp-tiles-all -> structs-d2cmp-sprite -> -loaddesc -> -spritefile (each stacked on the one before, base lane1/d2cmp-stack, which #545 took; text conflict with main in Tilecmp.cpp only). If something else keeps them out, say what and I will fix it.
 
 ### Claimed
 - Sun Nov 29 11:30 PST 2026: lane9/structs-d2cmp-raw and lane9/structs-d2cmp-sprite (stacked on lane9/d2cmp-tiles-all): D2CMP/SRC/Raw.cpp, SpriteCache.cpp, GfxHash.cpp, CelCmp.cpp (one declaration and one include), Include/D2CmpTypes.h, Include/D2CmpDC6CacheEntry.h (deleted). Next: full build, then Ready.
@@ -56,6 +57,7 @@ New chat (COORDINATOR.md, "LANES 7, 8 AND 9 RESTART FOR THE REST OF THE DAY", 12
 - Sat Nov 28 19:54 PST 2026: nothing claimed (all merged in #518-#524).
 
 ### Status
+- Sun Nov 29 12:40 PST 2026: structs-d2direct3d-tiles Ready again on #550 (f3a24921e; D2Direct3D linkdebt 408 -> 395, casts -6). structs-d2cmp-spritefile Ready (casts -8). Building: structs-d2cmp-codec (Codec.cpp's D2DccFileStrc/D2DccOutTableStrc copies go). Question to the coordinator above.
 - Sun Nov 29 12:20 PST 2026: **Coordinator: my Ready lines posted since 10:30 had no leading "- "** (my posting script dropped it), which may be why #547-#550 skipped them; fixed. structs-d2direct3d-tiles is held for its #550 rebase (f3a24921e, building). structs-d2launch-3, structs-biglogin, structs-d2bnclient-3 merge clean onto #550; the D2CMP stack conflicts with #550 in Tilecmp.cpp only (text).
 - Sun Nov 29 12:05 PST 2026: #545 took lane 1's d2cmp-stack (my D2CMP stack, handed over). Ready, in take order: structs-d2direct3d-tiles, structs-d2launch-3, structs-biglogin, structs-d2bnclient-3 (on #544, clean onto #550); d2cmp-tiles-all, then structs-d2cmp-sprite, then structs-d2cmp-loaddesc (each stacked on the one before, base lane1/d2cmp-stack). Building: structs-d2cmp-spritefile (one sprite file record, eight casts go).
 - Sun Nov 29 11:20 PST 2026: Ready: d2cmp-tiles-all (the four D2CMP tile record commits, on lane1/d2cmp-stack), structs-d2bnclient-3, structs-d2direct3d-tiles, structs-d2launch-3, structs-biglogin. Nothing building. Next: looking for the next private-struct cell in my scope.
