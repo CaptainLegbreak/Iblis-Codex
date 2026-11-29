@@ -1965,9 +1965,7 @@ void __fastcall CelDrawRleBlendClipped(const unsigned char* pSrc, unsigned char*
     }
 }
 
-void __cdecl sub_00413740_Nop()
-{
-}
+void __cdecl sub_00413740_Nop(); // 0x00413740
 
 // 0x00608520
 int __cdecl D2CMPToggleCelDrawMode()

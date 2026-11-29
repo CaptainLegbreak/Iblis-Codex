@@ -238,10 +238,7 @@ char gszImageHlpSymSearchPath[4096]; // 0x0075BFB8
 int gbSymQuiet; // 0x0075CFB8
 
 // build: symbol ?strrchr@@YAPADPADH@Z 0x00401A30
-char* __cdecl strrchr(char* szString, int nChar)
-{
-    return strrchr((const char*)szString, nChar);
-}
+char* __cdecl strrchr(char* szString, int nChar); // 0x00401A30
 
 static int sub_00406BA0_GetModuleDirectoryAndSave(char* szPath, unsigned int nSize)
 {

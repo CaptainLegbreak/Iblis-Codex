@@ -2095,46 +2095,22 @@ void D2ChatStormLinkStrc::sub_0060E760_Unlink()
     Unlink();
 }
 
-D2ChatStormLinkAStrc::D2ChatStormLinkAStrc()
-{
-    m_prevlink = 0;
-    m_next = 0;
-}
 
-D2ChatStormLinkBStrc::D2ChatStormLinkBStrc()
-{
-    m_prevlink = 0;
-    m_next = 0;
-}
+
+
 
 char* D2ChatStormNodeStrc::IGNORELIST_GetStringEntryKey()
 {
     return m_key;
 }
 
-D2ChatStormBaseArrayAStrc::D2ChatStormBaseArrayAStrc()
-{
-    m_alloc = 0;
-    m_count = 0;
-    m_data = 0;
-}
 
-unsigned int D2ChatStormBaseArrayAStrc::IGNORELIST_GetStringSlotArrayCount()
-{
-    return m_count;
-}
 
-D2ChatStormBaseArrayBStrc::D2ChatStormBaseArrayBStrc()
-{
-    m_alloc = 0;
-    m_count = 0;
-    m_data = 0;
-}
 
-unsigned int D2ChatStormBaseArrayBStrc::IGNORELIST_GetMappingSlotArrayCount()
-{
-    return m_count;
-}
+
+
+
+
 
 void D2ChatStormListAStrc::IGNORELIST_InitStringListTerminator()
 {
@@ -2152,16 +2128,9 @@ void D2ChatStormListBStrc::IGNORELIST_InitMappingListTerminator()
     InitializeTerminator();
 }
 
-char* D2ChatStormListBStrc::IGNORELIST_GetMappingListHead()
-{
-    return m_terminator.MaskNext();
-}
 
-void D2ChatStormListBStrc::IGNORELIST_ResetMappingList()
-{
-    m_linkoffset = 0;
-    InitializeTerminator();
-}
+
+
 
 char* __fastcall sub_0060E280_AddLinkOffset(char* pNode, int nLinkOffset)
 {
@@ -2178,19 +2147,9 @@ char* D2ChatStormHashTableStrc::IGNORELIST_GetStringTableHead()
     return m_fulllist.m_terminator.MaskNext();
 }
 
-D2ChatStormListDStrc::D2ChatStormListDStrc()
-{
-    m_linkoffset = 0;
-    m_terminator.m_prevlink = &m_terminator;
-    m_terminator.m_next = (char*)~(unsigned int)&m_terminator;
-}
 
-D2ChatStormListEStrc::D2ChatStormListEStrc()
-{
-    m_linkoffset = 0xDDDDDDDD;
-    m_terminator.m_prevlink = &m_terminator;
-    m_terminator.m_next = (char*)~(unsigned int)&m_terminator;
-}
+
+
 
 D2CommonStormSlotListAStrc::~D2CommonStormSlotListAStrc()
 {
@@ -2208,10 +2167,7 @@ D2CommonMappingEntryNodeStrc::~D2CommonMappingEntryNodeStrc()
         SMemFree(pMapped, gszIgnoreListSourceFile_006E6290, 0x11, 0);
 }
 
-void D2CommonStringEntryNodeStrc::IGNORELIST_DestroyStringEntryNode()
-{
-    this->~D2CommonStringEntryNodeStrc();
-}
+
 
 void D2CommonStormHashTableAStrc::IGNORELIST_ClearStringTable()
 {

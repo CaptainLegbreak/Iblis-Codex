@@ -182,9 +182,7 @@ static unsigned int GfxHashGetIndex(D2CmpGfxKeyStrc* pKey, int* pAux, void* pCel
     return ((nShift ^ nHash) >> 16 ^ nShift ^ nHash) & 0x1FFF;
 }
 
-void __stdcall sub_0054FB30_Nop()
-{
-}
+void __stdcall sub_0054FB30_Nop(); // 0x0054FB30
 
 // 0x0060ACE0
 D2CmpGfxHashEntryStrc* __fastcall GfxHashFind(D2CmpGfxHashStrc* pHash, D2CmpGfxKeyStrc* pKey, unsigned int* pValue, int* pAux, void* pCel)
