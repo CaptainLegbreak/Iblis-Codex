@@ -61,7 +61,7 @@ def strip_comments(t): return re.sub(r'//[^\n]*', '', t)
 def count_tree(files):
     tot = collections.Counter(); per = collections.defaultdict(collections.Counter)
     for f, t in files:
-        if not f.startswith('Source/') or not f.endswith(('.cpp', '.c', '.h')): continue
+        if not f.startswith('Source/') or not f.lower().endswith(('.cpp', '.c', '.h')): continue
         c = strip_comments(t)
         for k, p in CATS.items():
             n = len(re.findall(p, c))
@@ -71,7 +71,7 @@ def count_tree(files):
     return tot, per
 def base_files():
     ls = subprocess.run(['git', 'ls-tree', '-r', '--name-only', BASE, '--', 'Source'], capture_output=True, text=True).stdout.split()
-    ls = [f for f in ls if f.endswith(('.cpp', '.c', '.h'))]
+    ls = [f for f in ls if f.lower().endswith(('.cpp', '.c', '.h'))]
     p = subprocess.Popen(['git', 'cat-file', '--batch'], stdin=subprocess.PIPE, stdout=subprocess.PIPE)
     out = []
     for f in ls:
@@ -82,7 +82,7 @@ def work_files():
     out = []
     for d, _, fs in os.walk('Source'):
         for f in fs:
-            if f.endswith(('.cpp', '.c', '.h')):
+            if f.lower().endswith(('.cpp', '.c', '.h')):
                 p = os.path.join(d, f); out.append((p, open(p, encoding='latin-1').read()))
     return out
 allow = set(x.strip() for x in os.environ.get('AUDIT_ALLOW', '').split(',') if x.strip())
