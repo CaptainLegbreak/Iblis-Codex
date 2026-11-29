@@ -9,6 +9,7 @@ Scope: D2Client's 61 `Unknown_<VA>.cpp` files (Blizzard file names from `__FILE_
 
 ### Status
 
+- Sun Nov 29 12:43:03 PST 2026: new, stacked on sound-slot-record, queued: **lane4/sound-hint-views** (dc09cb1c0: SOUNDINST_IsHintPlaying and VIEW_CountHintsForOwner walked SoundInst.cpp's sound list through a second name and a third view of the instance record; one name and D2ClientSoundStrc now; View.cpp's and Unknown_004B8720.cpp's unused declarations of the second name go; three units equal). For a later D2Client.h pass: D2OverlaySourceStrc and SelectionEntry are unused on main, and D2ClientTextDataStrc, D2SoundVecStrc and D2RosterPetNodeStrc will be once text-data-items-txt, sound-slot-record and keyconfig-buttons land (left in place: removing them moves every D2Client unit).
 - Sun Nov 29 12:41:33 PST 2026: status, main still #551. Ready: item-gfx-context, npc-gossip-packet, listbox-view, text-data-items-txt. Building: record-views-3, sound-slot-record (#550). Queued: keyconfig-buttons (#551, now b33ae9a37: also Msg.cpp's unused gpRosterPets declaration over D2Client.h's D2RosterPetNodeStrc goes).
 - Sun Nov 29 12:35:21 PST 2026: new on #551, queued: **lane4/keyconfig-buttons** (now c6684e628, also inv.cpp's second declaration of the NPC panel buttons, gaPanelButtons_007BC9E0, gives way to gaNpcButtons; first commit 33a9c7bfa: the key configuration buttons at 0x7246D8 were declared twice in Unknown_004A43E0.cpp over two partial records; one D2KeyConfigButtonStrc in D2ClientKeyConfig.h holds the whole record and every file names gaKeyConfigButtons; the seven includers compile equal).
 - Sun Nov 29 12:33:07 PST 2026: check-in, main #551: it took shared-record-views (Ready line and claim dropped). Ready: item-gfx-context, npc-gossip-packet, listbox-view, text-data-items-txt. Building (#550): record-views-3, sound-slot-record.
@@ -150,6 +151,7 @@ Scope: D2Client's 61 `Unknown_<VA>.cpp` files (Blizzard file names from `__FILE_
 
 ### Claimed
 
+- lane4/sound-hint-views (on sound-slot-record): Sound/SoundInst.cpp's D2TimedHintEntryStrc and gpClientSoundList, GAME/View.cpp's and Unknown_004B8720.cpp's gpClientSoundList declarations.
 - lane4/keyconfig-buttons: Include/D2ClientKeyConfig.h's D2KeyConfigButtonStrc, Unknown_004A43E0.cpp (D2SliderButtonStrc, gaButtons_007246D8), the gaButtons_007246D8 externs in UI/text.cpp and Unknown_004A6460.cpp, build/data_plan.json's 0x7246D8 alias; UI/inv.cpp's gaPanelButtons_007BC9E0 declaration and the button drawer.
 - lane4/sound-slot-record: Sound/SoundInst.cpp's D2ClientSoundStrc and two declarations, Unknown_004DF770.cpp's D2SlotObjectStrc, Include/D2ClientSoundInst.h, Include/D2ClientUi.h's and UNIT/Item.cpp's forward declarations, build/units.json's three SOUNDINST entries.
 - lane4/record-views-3: UI/Party.cpp (PARTY_DrawPanelIcons and its views), UI/automap.cpp's crop rectangle, Unknown_004B9200.cpp's D2CinematicPacketStrc, GAME/SCmd.cpp's 0x61 handler, D2ClientFuncs.h's sub_004B9320 lines, build/units.json's 0x4B9320 entry.
