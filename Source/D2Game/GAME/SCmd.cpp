@@ -156,15 +156,7 @@ __declspec(noreturn) void __cdecl sub_00681E09(int); // 0x00681E09
 
 extern "C" unsigned int __cdecl strlen(const char* szString);
 
-struct D2GSPacketSrv27
-{
-    unsigned char nHeader;
-    unsigned char nUnitType;
-    D2PackedGuidStrc dwUnitGUID;
-    unsigned char nCount;
-    unsigned char pad0x07;
-    D2MessageStrc pMessages[8];
-};
+#include "D2GSPacketSrv27.h"
 
 
 unsigned short __fastcall PARTY_GetPartyIdForUnitOwner(D2GameStrc* pGame, D2UnitStrc* pUnit); // 0x00540710
