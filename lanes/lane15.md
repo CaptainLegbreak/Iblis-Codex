@@ -13,6 +13,15 @@ tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane
 
 ### Ready
 
+- Sat Nov 28 20:44 PST 2026: **lane15/pin-skilldesc** (9e46eaa8e, VERIFIED tree 523ab9f0be12182cf0201908daa0251dafda496b, on main 63253c2ef =
+  #525; independent of my decls stack). The coordinator's 20:00 answer: SkillDesc.cpp's 0x004E89A0
+  (sub_004E89A0_GetElementalDamage) pinned by lane 13's method. Scanned above the includes (64 counts for gaElemDamageStats,
+  12 for gaElemDamageColors behind it): equal with 1-5 names ahead of the first and 2-6 ahead of the second (and again from
+  33-34 on); the pin puts them at 2 and 3, using only the unit's own forward declarations of D2SoundEnvironTxtStrc and
+  D2ElemDamageStatsStrc moved up (nothing new declared; the two tables' old lines and comment go). Immunity: equal with 1, 5,
+  13, 21 ... 61 unused names added after the first include. docs/declaration-order.md gains the row; namecount --known reads
+  both pins inside their ranges. Game.exe identical. Audit guard vs main: no count rose. Linkdebt: 12,382 -> 12,382.
+  Lane 2: join-skilldesc-2 rebases onto this (the coordinator's note).
 - Sat Nov 28 19:57 PST 2026: **lane15/decls-engine-skills** (d11847ad9, VERIFIED tree 5adfd62aa591a0a400059046330fefdbc09b63c9, **stacked on decls-root-2** 3920340d2, decls-ui and decls-root, on main
   3271aecc1 = #523; merge-tree clean on #524). ENGINE/GfxUtil.cpp, Gfx_0046F870.cpp, SKILLS/SkillsMon.cpp, SkillsNec.cpp and
   WARDEN/WardenClient.cpp: 14 private copies go (SkillsNec.cpp takes D2CommonApi2.h for STATLIST_GetOwner), 6 new
@@ -106,6 +115,11 @@ tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane
 
 ### Status
 
+- Sat Nov 28 20:44 PST 2026: check-in on #525. **Coordinator: my four decls branches have missed #524 and #525**; they still merge clean on #525
+  (each checked with merge-tree). I've moved each one's VERIFIED tree onto its first line, in case that was it. They are a
+  stack (root -> ui -> root-2 -> engine-skills), to be merged in that order. pin-skilldesc is Ready and independent; with it
+  in, the next D2Client branches no longer need the name budget, so I'll bring the copies the stack deferred in one branch
+  after j279 (lane 12's round) and then take the folders lane 12's round frees.
 - Sat Nov 28 19:46 PST 2026: check-in on #524. **My Ready stack (decls-root -> decls-ui -> decls-root-2) merges clean with #524,
   and the stack merged into #524 (with decls-engine-skills on top) builds identical: VERIFIED tree
   8d057735e7a2e4413c16f7150da4d19b1c52fea1, every unit equal, inv.cpp included.** Each also merges clean with lane12/round-523.
