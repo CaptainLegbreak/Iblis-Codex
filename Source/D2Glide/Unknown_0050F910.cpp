@@ -7,9 +7,7 @@
 #include "StormApi2.h"
 #include "D2DDrawApi.h"
 #include "D2DrlgMaps.h"
-
-extern int gbRenderPaused; // 0x007C9144
-extern int gnRenderWidth; // 0x007C9138
+#include "D2GdiApi.h"
 
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* hObject); // 0x006CC134
 extern "C" __declspec(dllimport) long __stdcall DispatchMessageA(const tagMSG* pMsg); // 0x006CC478
@@ -42,9 +40,6 @@ extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(D2CriticalS
 extern "C" __declspec(dllimport) void __stdcall BinkNextFrame(D2BinkStrc* pBink); // 0x006CC5BC
 extern "C" __declspec(dllimport) int __stdcall BinkCopyToBuffer(D2BinkStrc* pBink, void* pDest, int nDestPitch, unsigned int nDestHeight, unsigned int nDestX, unsigned int nDestY, unsigned int nFlags); // 0x006CC5C0
 extern "C" __declspec(dllimport) int __stdcall BinkDoFrame(D2BinkStrc* pBink); // 0x006CC5C4
-extern D2CriticalSectionStrc* gpRenderCriticalSection; // 0x007C9134
-extern void* ghRenderWindow; // 0x007C9140
-
 extern int gnRenderHeight; // 0x007C913C
 
 // Kept noinline: a static whose callers here pass its arguments in registers (the #368 case).
