@@ -1304,7 +1304,7 @@ static int __stdcall D2GAME_SAVE_WriteFileOnRealm(D2GameStrc* pGame, D2UnitStrc*
         nTotalSize = nSize + 2;
         }
     *(unsigned short*)pData = (unsigned short)nTotalSize;
-    D2ClientStrc* pClient = UnitGetClient(pPlayer, gszPlrSaveSourceFile, 0xA3B);
+    D2ClientStrc* pClient = UnitGetClient(pPlayer, ".\\PLAYER\\PlrSave.cpp", 0xA3B);
     unsigned int nOldChecksum = D2GAME_GetSaveChecksumFromClient(pClient);
     unsigned int nChecksum = D2GAME_SAVE_CalculateChecksum((D2SaveHeaderStrc*)(pData + 2), nTotalSize - 2);
     int bMatching = nChecksum == nOldChecksum;
@@ -1409,7 +1409,7 @@ static void __stdcall PLRSAVE_SaveToLocalFile(int bInteractsWithPlayer, unsigned
     unsigned int nSize;
 
     FOG_GetSavePath(szPath, sizeof(szPath));
-    sprintf(szFile, gszSaveFormat_006D4230, szPath, szName);
+    sprintf(szFile, "%s%s.d2s", szPath, szName);
     nSize = 0;
     PLRSAVE2_CreateSaveFile(pGame, pPlayer, pData, &nSize, sizeof(pData), bInteractsWithPlayer, dwArg);
     if ((int)nSize <= 0)
@@ -1417,7 +1417,7 @@ static void __stdcall PLRSAVE_SaveToLocalFile(int bInteractsWithPlayer, unsigned
         return;
     }
 
-    _iobuf* pFile = fopen(szFile, gszFileModeWb);
+    _iobuf* pFile = fopen(szFile, "wb");
     if (pFile)
     {
         fwrite(pData, nSize, 1, pFile);
@@ -1467,7 +1467,7 @@ int __fastcall D2GAME_SAVE_WriteFile(D2GameStrc* pGame, D2UnitStrc* pPlayer, con
         bInteractsWithPlayer = 1;
     }
 
-    D2ClientStrc* pClient = UnitGetClient(pPlayer, gszPlrSaveSourceFile, 2919);
+    D2ClientStrc* pClient = UnitGetClient(pPlayer, ".\\PLAYER\\PlrSave.cpp", 2919);
     char szAccountName[50];
     CLIENTS_CopyAccountNameToBuffer(pClient, szAccountName);
     unsigned int nToken;
@@ -2170,7 +2170,7 @@ static int __stdcall PLRSAVE_ReadCorpse(D2UnitStrc* pUnit, D2GameStrc* pGame, un
 
     pUnit->dwFlags &= ~4;
     {
-        D2ClientStrc* pClient = UnitGetClient(pPlayer, gszPlrSaveSourceFile, 0x1511);
+        D2ClientStrc* pClient = UnitGetClient(pPlayer, ".\\PLAYER\\PlrSave.cpp", 0x1511);
         SUNIT_InitClientInPlayerData(pUnit, pClient);
         char* const szName = CLIENTS_GetName(pClient);
         UNITS_SetNameInPlayerData(pUnit, szName);
@@ -2587,9 +2587,9 @@ static int __stdcall D2GAME_SAVE_ReadFile(D2GameStrc* pGame, D2ClientStrc* pClie
 
     *ppPlayer = 0;
     FOG_GetSavePath(szPath, sizeof(szPath));
-    sprintf(szFileName, gszSaveFormat_006D4230, szPath, szName);
+    sprintf(szFileName, "%s%s.d2s", szPath, szName);
 
-    _iobuf* pSaveFile = fopen(szFileName, gszFileModeRb);
+    _iobuf* pSaveFile = fopen(szFileName, "rb");
     if (pSaveFile)
     {
         const unsigned int nFileSize = fread(saveFile, 1, sizeof(saveFile), pSaveFile);

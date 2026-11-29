@@ -2473,15 +2473,15 @@ void __fastcall ClientRemoveFromGame(D2GameStrc* ptGame,void* hClientId,int bTri
  }
  if(pClient->hRoom) LEVEL_RemoveClientFromAdjacentRooms(pClient->hRoom,pClient);
  if(pClient->pSaveHeader) {
-  FOG_FreePool(pClient->pGame->pMemoryPool,pClient->pSaveHeader,szClientsCppFile,0x5F5,0);
+  FOG_FreePool(pClient->pGame->pMemoryPool,pClient->pSaveHeader,".\\GAME\\Clients.cpp",0x5F5,0);
   pClient->pSaveHeader=0;
  }
  while(pClient->pPacketDataPool) {
   D2PacketDataStrc* pPacket=pClient->pPacketDataPool;
   pClient->pPacketDataPool=pPacket->pNext;
-  FOG_FreePool(0,pPacket,szClientsCppFile,0x605,0);
+  FOG_FreePool(0,pPacket,".\\GAME\\Clients.cpp",0x605,0);
  }
- FOG_FreePool(pClient->pGame->pMemoryPool,pClient,szClientsCppFile,0x608,0);
+ FOG_FreePool(pClient->pGame->pMemoryPool,pClient,".\\GAME\\Clients.cpp",0x608,0);
  --ptGame->nClients;
 }
 
