@@ -13,5 +13,5 @@ struct D2LaunchAddressStrc
 #include "D2LaunchThreadRecord.h"
 
 void __stdcall CHATDLG_SetCharLogonReceived(int nValue); // 0x00449C40
-void __stdcall sub_00449E50_SetValue(int nValue); // 0x00449E50
+void __stdcall CHATDLG_SetMcpCreateQueued(int nValue); // 0x00449E50
 int __fastcall GAME_DispatchMcpPacket(const char* pPacket, unsigned int nSize); // 0x0044B190

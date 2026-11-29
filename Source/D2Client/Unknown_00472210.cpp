@@ -255,7 +255,7 @@ void __cdecl GFX_ToggleWeather(); // 0x00473DC0
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(char* szBuffer, const char* szFormat, ...);          // 0x006CC468
 void __cdecl sub_00472610_InitWindAngle();                                                                  // 0x00472610
 
-extern "C" const char gszDataGlobalPath[];                                                                  // 0x006D4118
+extern "C" const char gszDataGlobal[];                                                                  // 0x006D4118
 
 void __fastcall GFX_InitLevelWeather(int nLevelId); // 0x00472890
 
@@ -265,7 +265,7 @@ extern "C" __declspec(dllimport) int __cdecl wsprintfA(char* szBuffer, const cha
 int __stdcall GFX_RollAct5Weather(int nArg);                                                                       // 0x004726F0
 void __cdecl sub_00472610_InitWindAngle();                                                                  // 0x00472610
 
-extern "C" const char gszDataGlobalPath[];                                                                  // 0x006D4118
+extern "C" const char gszDataGlobal[];                                                                  // 0x006D4118
 int gbWeatherResetDone;                                                                            // 0x007A8A30
 int gaWeatherPhaseOffset[4];                                                                              // 0x007A8970
 int gaWeatherPhaseRange[4];                                                                               // 0x007A8958
@@ -566,24 +566,24 @@ void __fastcall GFX_InitLevelWeather(int nLevelId)
 
     char szPath[0x104];
     unsigned int nFileSize;
-    wsprintfA(szPath, "%s\\UncompOverlays\\Rain1", gszDataGlobalPath);
+    wsprintfA(szPath, "%s\\UncompOverlays\\Rain1", gszDataGlobal);
     gtSplashCels.apCelFiles[0] = ARCHIVE_LoadCellFileWithFileSize(szPath, &nFileSize, 0);
-    wsprintfA(szPath, "%s\\UncompOverlays\\Rain2", gszDataGlobalPath);
+    wsprintfA(szPath, "%s\\UncompOverlays\\Rain2", gszDataGlobal);
     gtSplashCels.apCelFiles[1] = ARCHIVE_LoadCellFileWithFileSize(szPath, &nFileSize, 0);
-    wsprintfA(szPath, "%s\\UncompOverlays\\Rain3", gszDataGlobalPath);
+    wsprintfA(szPath, "%s\\UncompOverlays\\Rain3", gszDataGlobal);
     gtSplashCels.apCelFiles[2] = ARCHIVE_LoadCellFileWithFileSize(szPath, &nFileSize, 0);
-    wsprintfA(szPath, "%s\\UncompOverlays\\Rain4", gszDataGlobalPath);
+    wsprintfA(szPath, "%s\\UncompOverlays\\Rain4", gszDataGlobal);
     gtSplashCels.apCelFiles[3] = ARCHIVE_LoadCellFileWithFileSize(szPath, &nFileSize, 0);
     for (int i = 0; i < 4; ++i)
         gaSplashFrames[i] = CelFileGetCelsPerDirection(gtSplashCels.apCelFiles[i]);
 
-    wsprintfA(szPath, "%s\\UncompOverlays\\bubble1", gszDataGlobalPath);
+    wsprintfA(szPath, "%s\\UncompOverlays\\bubble1", gszDataGlobal);
     gtBubbleCels.apCelFiles[0] = ARCHIVE_LoadCellFileWithFileSize(szPath, &nFileSize, 0);
-    wsprintfA(szPath, "%s\\UncompOverlays\\bubble2", gszDataGlobalPath);
+    wsprintfA(szPath, "%s\\UncompOverlays\\bubble2", gszDataGlobal);
     gtBubbleCels.apCelFiles[1] = ARCHIVE_LoadCellFileWithFileSize(szPath, &nFileSize, 0);
-    wsprintfA(szPath, "%s\\UncompOverlays\\bubble3", gszDataGlobalPath);
+    wsprintfA(szPath, "%s\\UncompOverlays\\bubble3", gszDataGlobal);
     gtBubbleCels.apCelFiles[2] = ARCHIVE_LoadCellFileWithFileSize(szPath, &nFileSize, 0);
-    wsprintfA(szPath, "%s\\UncompOverlays\\bubble4", gszDataGlobalPath);
+    wsprintfA(szPath, "%s\\UncompOverlays\\bubble4", gszDataGlobal);
     gtBubbleCels.apCelFiles[3] = ARCHIVE_LoadCellFileWithFileSize(szPath, &nFileSize, 0);
     for (int i = 0; i < 4; ++i)
         gaBubbleFrames[i] = CelFileGetCelsPerDirection(gtBubbleCels.apCelFiles[i]);

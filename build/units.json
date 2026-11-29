@@ -12561,22 +12561,22 @@
     {
      "va": "0x00449C90",
      "length": 15,
-     "name": "sub_00449C90_SetValue"
+     "name": "CHATDLG_SetMcpPacket0BReceived"
     },
     {
      "va": "0x00449CA0",
      "length": 6,
-     "name": "sub_00449CA0_IsPacket0BReceived"
+     "name": "GAME_IsMcpPacket0BReceived"
     },
     {
      "va": "0x00449CB0",
      "length": 6,
-     "name": "sub_00449CB0_IsPacket0CReceived"
+     "name": "GAME_IsMcpPacket0CReceived"
     },
     {
      "va": "0x00449CC0",
      "length": 15,
-     "name": "sub_00449CC0_SetValue"
+     "name": "CHATDLG_SetMcpPacket0CReceived"
     },
     {
      "va": "0x00449CD0",
@@ -12601,22 +12601,22 @@
     {
      "va": "0x00449D80",
      "length": 6,
-     "name": "sub_00449D80_IsPacket0DReceived"
+     "name": "GAME_IsMcpPacket0DReceived"
     },
     {
      "va": "0x00449D90",
      "length": 15,
-     "name": "sub_00449D90_SetValue"
+     "name": "CHATDLG_SetMcpPacket0DReceived"
     },
     {
      "va": "0x00449DA0",
      "length": 6,
-     "name": "sub_00449DA0_IsPacket0FReceived"
+     "name": "GAME_IsMcpPacket0FReceived"
     },
     {
      "va": "0x00449DB0",
      "length": 15,
-     "name": "sub_00449DB0_SetValue"
+     "name": "CHATDLG_SetMcpPacket0FReceived"
     },
     {
      "va": "0x00449DC0",
@@ -12626,7 +12626,7 @@
     {
      "va": "0x00449DD0",
      "length": 15,
-     "name": "sub_00449DD0_SetValue"
+     "name": "CHATDLG_SetMcpServerAddressReceived"
     },
     {
      "va": "0x00449DE0",
@@ -12651,7 +12651,7 @@
     {
      "va": "0x00449E30",
      "length": 15,
-     "name": "sub_00449E30_SetValue"
+     "name": "CHATDLG_SetMcpCharLevel"
     },
     {
      "va": "0x00449E40",
@@ -12661,12 +12661,12 @@
     {
      "va": "0x00449E50",
      "length": 15,
-     "name": "sub_00449E50_SetValue"
+     "name": "CHATDLG_SetMcpCreateQueued"
     },
     {
      "va": "0x00449E60",
      "length": 6,
-     "name": "sub_00449E60_GetPacket"
+     "name": "GAME_GetMcpPacket"
     },
     {
      "va": "0x00449E70",
@@ -12900,12 +12900,12 @@
     {
      "va": "0x0044A680",
      "length": 142,
-     "name": "?sub_0044A680_SendPacket08@@YIHPBDG@Z"
+     "name": "?WINMAIN_SendMcpPacket08@@YIHPBDG@Z"
     },
     {
      "va": "0x0044A710",
      "length": 142,
-     "name": "?sub_0044A710_SendPacket09@@YIHPBDG@Z"
+     "name": "?WINMAIN_SendMcpPacket09@@YIHPBDG@Z"
     },
     {
      "va": "0x0044A7A0",
@@ -12920,27 +12920,27 @@
     {
      "va": "0x0044A870",
      "length": 144,
-     "name": "?sub_0044A870_SendPacket0B@@YIHPBD0@Z"
+     "name": "?WINMAIN_SendMcpPacket0B@@YIHPBD0@Z"
     },
     {
      "va": "0x0044A900",
      "length": 125,
-     "name": "?sub_0044A900_SendPacket0C@@YIHPBD@Z"
+     "name": "?WINMAIN_SendMcpPacket0C@@YIHPBD@Z"
     },
     {
      "va": "0x0044A980",
      "length": 37,
-     "name": "sub_0044A980_SendPacket0D"
+     "name": "WINMAIN_SendMcpPacket0D"
     },
     {
      "va": "0x0044A9B0",
      "length": 37,
-     "name": "sub_0044A9B0_SendPacket0F"
+     "name": "WINMAIN_SendMcpPacket0F"
     },
     {
      "va": "0x0044A9E0",
      "length": 37,
-     "name": "sub_0044A9E0_SendPacket10"
+     "name": "WINMAIN_SendMcpPacket10"
     },
     {
      "va": "0x0044AA10",
@@ -13004,12 +13004,12 @@
     {
      "va": "0x0044ADF0",
      "length": 24,
-     "name": "?sub_0044ADF0_McpIncoming08@@YIHPAUD2McpIncoming08Strc@@H@Z"
+     "name": "?WINMAIN_HandleMcpPacket08@@YIHPAUD2McpIncoming08Strc@@H@Z"
     },
     {
      "va": "0x0044AE10",
      "length": 24,
-     "name": "?sub_0044AE10_McpIncoming09@@YIHPAUD2McpIncoming09Strc@@H@Z"
+     "name": "?WINMAIN_HandleMcpPacket09@@YIHPAUD2McpIncoming09Strc@@H@Z"
     },
     {
      "va": "0x0044AE30",
@@ -13024,27 +13024,27 @@
     {
      "va": "0x0044AE80",
      "length": 22,
-     "name": "?sub_0044AE80_McpIncoming0B@@YIHPAUD2McpPacketValueStrc@@H@Z"
+     "name": "?WINMAIN_HandleMcpPacket0B@@YIHPAUD2McpPacketValueStrc@@H@Z"
     },
     {
      "va": "0x0044AEA0",
      "length": 22,
-     "name": "?sub_0044AEA0_McpIncoming0C@@YIHPAUD2McpPacketValueStrc@@H@Z"
+     "name": "?WINMAIN_HandleMcpPacket0C@@YIHPAUD2McpPacketValueStrc@@H@Z"
     },
     {
      "va": "0x0044AEC0",
      "length": 47,
-     "name": "?sub_0044AEC0_McpIncoming0E@@YIHPAUD2McpIncoming0EStrc@@H@Z"
+     "name": "?WINMAIN_HandleMcpPacket0E@@YIHPAUD2McpIncoming0EStrc@@H@Z"
     },
     {
      "va": "0x0044AEF0",
      "length": 22,
-     "name": "?sub_0044AEF0_McpIncoming0D@@YIHPAUD2McpPacketValueStrc@@H@Z"
+     "name": "?WINMAIN_HandleMcpPacket0D@@YIHPAUD2McpPacketValueStrc@@H@Z"
     },
     {
      "va": "0x0044AF10",
      "length": 22,
-     "name": "?sub_0044AF10_McpIncoming0F@@YIHPAUD2McpPacketValueStrc@@H@Z"
+     "name": "?WINMAIN_HandleMcpPacket0F@@YIHPAUD2McpPacketValueStrc@@H@Z"
     },
     {
      "va": "0x0044AF30",
@@ -16421,9 +16421,29 @@
      "length": 89
     },
     {
+     "va": "0x0046DB90",
+     "length": 83,
+     "name": "?GFX_HashName@@YAIPBD@Z"
+    },
+    {
+     "va": "0x0046DBF0",
+     "length": 69,
+     "name": "?GFX_GetBaseName@@YIXPBDPAD@Z"
+    },
+    {
+     "va": "0x0046DC40",
+     "length": 121,
+     "name": "?GFX_FindHashedEntry@@YGPAUD2HashedFileEntryStrc@@PAUD2HashedFileStrc@@PBD@Z"
+    },
+    {
      "va": "0x0046DCC0",
      "length": 303,
      "name": "?GFX_LoadHashedEntry@@YGPAUD2HashedFileEntryStrc@@PAUD2HashedFileStrc@@PBD@Z"
+    },
+    {
+     "va": "0x0046DDF0",
+     "length": 252,
+     "name": "?GFX_LoadHashedFile@@YGXPAUD2HashedFileStrc@@PBD@Z"
     },
     {
      "va": "0x0046DEF0",
@@ -16463,6 +16483,35 @@
      "va": "0x0046E570",
      "length": 42,
      "name": "?GFX_GetNodeValue@@YIHPAUD2UnitStrc@@H@Z"
+    },
+    {
+     "va": "0x0046E610",
+     "length": 122,
+     "name": "?GFX_RemoveGfxNode@@YAHPAUD2UnitStrc@@PAUD2HashedFileEntryStrc@@@Z"
+    },
+    {
+     "va": "0x0046E690",
+     "length": 162,
+     "name": "?GFX_FindGfxNode@@YGHHPAPAUD2GfxListNodeStrc@@PAHPAUD2UnitStrc@@H@Z"
+    },
+    {
+     "va": "0x0046E740",
+     "length": 388
+    },
+    {
+     "va": "0x0046E8D0",
+     "length": 173,
+     "name": "?GFX_LoadMonsterGfx@@YAHPAUD2UnitStrc@@H@Z"
+    },
+    {
+     "va": "0x0046E980",
+     "length": 195,
+     "name": "?GFX_LoadObjectGfx@@YAHPAUD2UnitStrc@@H@Z"
+    },
+    {
+     "va": "0x0046EA50",
+     "length": 44,
+     "name": "?GFX_LoadGfxNodeSetByte@@YAHPAUD2UnitStrc@@H@Z"
     },
     {
      "va": "0x0046EA80",
@@ -16585,6 +16634,11 @@
      "name": "?GFX_ClearGfxBytes@@YIXPAUD2UnitStrc@@H@Z"
     },
     {
+     "va": "0x0046F310",
+     "length": 69,
+     "name": "?GFX_LoadGlobalHashedFile@@YIXE@Z"
+    },
+    {
      "va": "0x0046F360",
      "length": 1,
      "name": "?sub_0046F360_Empty@@YAXXZ"
@@ -16603,6 +16657,19 @@
      "va": "0x0046F440",
      "length": 69,
      "name": "?GFX_FreeActHashedFile@@YAXXZ"
+    },
+    {
+     "va": "0x0046F490",
+     "length": 433
+    },
+    {
+     "va": "0x0046F650",
+     "length": 529,
+     "name": "?GFX_LoadMonsterCof@@YGXPAUD2MonStatsTxt@@HHPAUD2MonCofInfoStrc@@@Z"
+    },
+    {
+     "va": "0x0046F870",
+     "length": 211
     },
     {
      "va": "0x0046F950",
@@ -16625,8 +16692,40 @@
      "name": "?GFX_GetMonGfxCache@@YIPAUD2MonGfxCacheStrc@@H@Z"
     },
     {
+     "va": "0x0046F9E0",
+     "length": 155,
+     "name": "?GFX_LoadMonsterModeGfx@@YAXPAUD2UnitStrc@@H@Z"
+    },
+    {
+     "va": "0x0046FA80",
+     "length": 218,
+     "name": "?GFX_LoadUnitGfxNode@@YIPAXPAUD2UnitStrc@@HH@Z"
+    },
+    {
+     "va": "0x0046FB60",
+     "length": 575
+    },
+    {
+     "va": "0x0046FDA0",
+     "length": 257
+    },
+    {
+     "va": "0x0046FEB0",
+     "length": 156,
+     "name": "?GFX_PreloadMonsterModes@@YGXHPAUD2UnitStrc@@@Z"
+    },
+    {
+     "va": "0x0046FF50",
+     "length": 228,
+     "name": "?GFX_PreloadPlayerMode@@YGXHPAUD2UnitStrc@@H@Z"
+    },
+    {
      "va": "0x00470040",
      "length": 43
+    },
+    {
+     "va": "0x00470070",
+     "length": 386
     },
     {
      "va": "0x00470200",
@@ -16639,9 +16738,19 @@
      "name": "?GFX_FreeHashedFiles@@YAXXZ"
     },
     {
+     "va": "0x00470350",
+     "length": 54,
+     "name": "?GFX_PreloadTick@@YIXH@Z"
+    },
+    {
      "va": "0x00470390",
      "length": 628,
      "name": "?GFX_AddUnitOverlay@@YIXPAUD2UnitStrc@@HHHHHHH@Z"
+    },
+    {
+     "va": "0x00470610",
+     "length": 193,
+     "name": "?GFX_RefreshUnitGfx@@YIXPAUD2UnitStrc@@H@Z"
     },
     {
      "va": "0x004706E0",
@@ -16652,6 +16761,19 @@
      "va": "0x00470860",
      "length": 315,
      "name": "?GFX_HitTestUnitGfx@@YIHPAUD2UnitStrc@@HHHH@Z"
+    },
+    {
+     "va": "0x004709A0",
+     "length": 357
+    },
+    {
+     "va": "0x00470B10",
+     "length": 87,
+     "name": "?GFX_PreloadForce@@YAXXZ"
+    },
+    {
+     "va": "0x00470B70",
+     "length": 192
     },
     {
      "va": "0x00470C30",
@@ -18913,140 +19035,6 @@
      "va": "0x004F34D0",
      "length": 86,
      "name": "GFXUTIL_CltDoMissileC"
-    }
-   ]
-  },
-  {
-   "file": "Source/D2Client/ENGINE/Gfx_0046DB90.cpp",
-   "rank": 0,
-   "functions": [
-    {
-     "va": "0x0046DB90",
-     "length": 83,
-     "name": "?GFX_HashName@@YAIPBD@Z"
-    },
-    {
-     "va": "0x0046DBF0",
-     "length": 69,
-     "name": "?GFX_GetBaseName@@YIXPADPBD@Z"
-    },
-    {
-     "va": "0x0046DC40",
-     "length": 121,
-     "name": "?GFX_FindHashedEntry@@YGPAUD2HashedFileEntryStrc@@PAUD2HashedFileStrc@@PBD@Z"
-    },
-    {
-     "va": "0x0046DDF0",
-     "length": 252,
-     "name": "?GFX_LoadHashedFile@@YGXPAUD2HashedFileStrc@@PBD@Z"
-    },
-    {
-     "va": "0x0046E610",
-     "length": 122,
-     "name": "?GFX_RemoveGfxNode@@YAHPAUD2UnitStrc@@PAUD2HashedFileEntryStrc@@@Z"
-    },
-    {
-     "va": "0x0046E690",
-     "length": 162,
-     "name": "?GFX_FindGfxNode@@YGHHPAPAUD2GfxListNodeStrc@@PAHPAUD2UnitStrc@@H@Z"
-    },
-    {
-     "va": "0x0046E740",
-     "length": 388
-    },
-    {
-     "va": "0x0046E8D0",
-     "length": 173,
-     "name": "?GFX_LoadMonsterGfx@@YAHPAUD2UnitStrc@@H@Z"
-    },
-    {
-     "va": "0x0046E980",
-     "length": 195,
-     "name": "?GFX_LoadObjectGfx@@YAHPAUD2UnitStrc@@H@Z"
-    },
-    {
-     "va": "0x0046EA50",
-     "length": 44,
-     "name": "?GFX_LoadGfxNodeSetByte@@YAHPAUD2UnitStrc@@H@Z"
-    },
-    {
-     "va": "0x0046F310",
-     "length": 69,
-     "name": "?GFX_LoadGlobalHashedFile@@YIXE@Z"
-    },
-    {
-     "va": "0x0046F490",
-     "length": 433
-    },
-    {
-     "va": "0x0046F650",
-     "length": 529,
-     "name": "?GFX_LoadMonsterCof@@YGXPAUD2MonStatsTxt@@HHPAUD2MonCofInfoStrc@@@Z"
-    },
-    {
-     "va": "0x0046F9E0",
-     "length": 155,
-     "name": "?GFX_LoadMonsterModeGfx@@YAXPAUD2UnitStrc@@H@Z"
-    },
-    {
-     "va": "0x0046FA80",
-     "length": 218,
-     "name": "?GFX_LoadUnitGfxNode@@YIPAXPAUD2UnitStrc@@HH@Z"
-    },
-    {
-     "va": "0x0046FB60",
-     "length": 575
-    },
-    {
-     "va": "0x0046FDA0",
-     "length": 257
-    },
-    {
-     "va": "0x0046FEB0",
-     "length": 156,
-     "name": "?GFX_PreloadMonsterModes@@YGXHPAUD2UnitStrc@@@Z"
-    },
-    {
-     "va": "0x0046FF50",
-     "length": 228,
-     "name": "?GFX_PreloadPlayerMode@@YGXHPAUD2UnitStrc@@H@Z"
-    },
-    {
-     "va": "0x00470070",
-     "length": 386
-    },
-    {
-     "va": "0x00470350",
-     "length": 54,
-     "name": "?GFX_PreloadTick@@YIXH@Z"
-    },
-    {
-     "va": "0x00470610",
-     "length": 193,
-     "name": "?GFX_RefreshUnitGfx@@YIXPAUD2UnitStrc@@H@Z"
-    },
-    {
-     "va": "0x00470B10",
-     "length": 87,
-     "name": "?GFX_PreloadForce@@YAXXZ"
-    },
-    {
-     "va": "0x00470B70",
-     "length": 192
-    }
-   ]
-  },
-  {
-   "file": "Source/D2Client/ENGINE/Gfx_0046F870.cpp",
-   "rank": 1,
-   "functions": [
-    {
-     "va": "0x0046F870",
-     "length": 211
-    },
-    {
-     "va": "0x004709A0",
-     "length": 357
     }
    ]
   },
@@ -38696,7 +38684,7 @@
     {
      "va": "0x00564CA0",
      "length": 6,
-     "name": "_sub_00564CA0"
+     "name": "?sub_00564CA0@@YAHXZ"
     },
     {
      "va": "0x00604A30",
@@ -47027,7 +47015,7 @@
     {
      "va": "0x005C3400",
      "length": 20,
-     "name": "@SKILLS_IsDimVisionOrTerrorState@4"
+     "name": "?SKILLS_IsDimVisionOrTerrorState@@YIHH@Z"
     },
     {
      "va": "0x005C3420",
@@ -52162,7 +52150,7 @@
     {
      "va": "0x005A0160",
      "length": 21,
-     "name": "@MONSTERUNIQUE_SetNameSeed@8"
+     "name": "?MONSTERUNIQUE_SetNameSeed@@YIXPAUD2UnitStrc@@G@Z"
     },
     {
      "va": "0x005A0180",
@@ -52182,7 +52170,7 @@
     {
      "va": "0x005A0200",
      "length": 21,
-     "name": "@MONSTERUNIQUE_SetBossHcIdx@8"
+     "name": "?MONSTERUNIQUE_SetBossHcIdx@@YIXPAUD2UnitStrc@@G@Z"
     },
     {
      "va": "0x005A0220",
@@ -52656,7 +52644,7 @@
     {
      "va": "0x005A6190",
      "length": 23,
-     "name": "@MONSTERMODE_GetAiParamFromUnit@4"
+     "name": "?MONSTERMODE_GetAiParamFromUnit@@YIIPAUD2UnitStrc@@@Z"
     },
     {
      "va": "0x005A61B0",
@@ -69394,17 +69382,17 @@
     {
      "va": "0x0065C180",
      "length": 104,
-     "name": "?DATATBLS_GetInventoryRect@@YGXHHPAUD2Block0@@@Z"
+     "name": "?DATATBLS_GetInventoryRect@@YGXHHPAUD2InvRectStrc@@@Z"
     },
     {
      "va": "0x0065C1F0",
      "length": 117,
-     "name": "?DATATBLS_GetInventoryGridInfo@@YGXHHPAUD2Block1@@@Z"
+     "name": "?DATATBLS_GetInventoryGridInfo@@YGXHHPAUD2InventoryGridInfoStrc@@@Z"
     },
     {
      "va": "0x0065C270",
      "length": 131,
-     "name": "?DATATBLS_GetInventoryComponentGrid@@YGXHHPAUD2Block2@@H@Z"
+     "name": "?DATATBLS_GetInventoryComponentGrid@@YGXHHPAUD2InvCompGridStrc@@H@Z"
     },
     {
      "va": "0x0065C300",

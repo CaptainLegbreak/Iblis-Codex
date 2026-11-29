@@ -488,18 +488,12 @@ int __fastcall MONSTER_HasComponents(D2UnitStrc* pUnit)
 
 struct D2ItemsTxt;
 
-struct D2MonsterItemCodeStrc;
-
-struct D2MonsterItemCodeStrc
-{
-    unsigned int nItemCode;
-    unsigned char nBodyLoc;
-};
+#include "D2GameAux.h"
 
 
 
 // 0x00573B20
-void __fastcall MONSTERAI_CreateAndEquipItem(D2GameStrc* pGame, D2UnitStrc* pMonster, D2MonsterItemCodeStrc* pItemCode, int dwILvl, int dwQuality)
+void __fastcall MONSTERAI_CreateAndEquipItem(D2GameStrc* pGame, D2UnitStrc* pMonster, D2MonsterEquipmentStrc* pItemCode, int dwILvl, int dwQuality)
 {
     const int nType = pMonster ? pMonster->dwUnitType : UNIT_INVALID;
     if (nType != 1)

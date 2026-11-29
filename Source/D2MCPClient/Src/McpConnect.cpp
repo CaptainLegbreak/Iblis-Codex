@@ -230,25 +230,25 @@ void __stdcall CHATDLG_SetCharUpgradeReceived(int nValue)
 }
 
 // 0x00449C90
-void __stdcall sub_00449C90_SetValue(int nValue)
+void __stdcall CHATDLG_SetMcpPacket0BReceived(int nValue)
 {
     gbMcpPacket0BReceived = nValue;
 }
 
 // 0x00449CA0
-int __cdecl sub_00449CA0_IsPacket0BReceived()
+int __cdecl GAME_IsMcpPacket0BReceived()
 {
     return gbMcpPacket0BReceived;
 }
 
 // 0x00449CB0
-int __cdecl sub_00449CB0_IsPacket0CReceived()
+int __cdecl GAME_IsMcpPacket0CReceived()
 {
     return gbMcpPacket0CReceived;
 }
 
 // 0x00449CC0
-void __stdcall sub_00449CC0_SetValue(int nValue)
+void __stdcall CHATDLG_SetMcpPacket0CReceived(int nValue)
 {
     gbMcpPacket0CReceived = nValue;
 }
@@ -282,25 +282,25 @@ void __cdecl CHATDLG_ClearReply()
 }
 
 // 0x00449D80
-int __cdecl sub_00449D80_IsPacket0DReceived()
+int __cdecl GAME_IsMcpPacket0DReceived()
 {
     return gbMcpPacket0DReceived;
 }
 
 // 0x00449D90
-void __stdcall sub_00449D90_SetValue(int nValue)
+void __stdcall CHATDLG_SetMcpPacket0DReceived(int nValue)
 {
     gbMcpPacket0DReceived = nValue;
 }
 
 // 0x00449DA0
-int __cdecl sub_00449DA0_IsPacket0FReceived()
+int __cdecl GAME_IsMcpPacket0FReceived()
 {
     return gbMcpPacket0FReceived;
 }
 
 // 0x00449DB0
-void __stdcall sub_00449DB0_SetValue(int nValue)
+void __stdcall CHATDLG_SetMcpPacket0FReceived(int nValue)
 {
     gbMcpPacket0FReceived = nValue;
 }
@@ -312,7 +312,7 @@ int __cdecl GAME_IsMcpServerAddressReceived()
 }
 
 // 0x00449DD0
-void __stdcall sub_00449DD0_SetValue(int nValue)
+void __stdcall CHATDLG_SetMcpServerAddressReceived(int nValue)
 {
     gbMcpServerAddressReceived = nValue;
 }
@@ -342,7 +342,7 @@ int __cdecl GAME_GetMcpCharLevel()
 }
 
 // 0x00449E30
-void __stdcall sub_00449E30_SetValue(int nValue)
+void __stdcall CHATDLG_SetMcpCharLevel(int nValue)
 {
     gnMcpCreateQueuePosition = nValue;
 }
@@ -354,13 +354,13 @@ int __cdecl GAME_IsMcpCreateQueued()
 }
 
 // 0x00449E50
-void __stdcall sub_00449E50_SetValue(int nValue)
+void __stdcall CHATDLG_SetMcpCreateQueued(int nValue)
 {
     gbMcpCreateQueued = nValue;
 }
 
 // 0x00449E60
-int __cdecl sub_00449E60_GetPacket()
+int __cdecl GAME_GetMcpPacket()
 {
     return (int)gpMcpPacket;
 }

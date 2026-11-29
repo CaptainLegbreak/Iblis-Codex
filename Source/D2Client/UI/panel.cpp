@@ -126,7 +126,7 @@ extern "C" int __cdecl sub_00468740_MouseY();
 
 extern "C" const unsigned short* __fastcall sub_00524A30_LocalizedText(unsigned short index);
 
-extern "C" void __fastcall sub_00502280_SetTooltip(const unsigned short* text, int x, int y, int color, int mode);
+extern "C" void __fastcall D2Win_10129_DrawFramedText(const unsigned short* text, int x, int y, int color, int mode);
 
 extern "C" void __stdcall BITMANIP_Write(BitStreamContext* stream, unsigned int value, int bitCount); // 0x00410EB0
 
@@ -155,7 +155,7 @@ int __fastcall SOUNDINST_PlaySound(int nSoundId, D2UnitStrc* pUnit, int nDelay, 
 
 
 
-void __fastcall sub_0049FF90_Close(D2UnitStrc* pItem, D2ItemsTxt* pState); // 0x0049FF90
+void __fastcall TEXT_OpenTextData(D2UnitStrc* pItem, D2ItemsTxt* pState); // 0x0049FF90
 
 
 
@@ -588,7 +588,7 @@ static inline int ButtonHitTest_00497480(int nX, int nY)
 // 0x00497250
 void __cdecl VIEW_InitTextColorRed()
 {
-    gnTextColorRed = D2Win_10034_MixRGB(0xFF, 0, 0);
+    gnTextColorRed = PALETTE_FindPaletteIndex(0xFF, 0, 0);
 }
 
 
@@ -597,13 +597,13 @@ void __cdecl VIEW_InitTextColorRed()
 // 0x00497270
 void __cdecl HIREABLES_InitTextColorA()
 {
-    gnTextColorA = D2Win_10034_MixRGB(0xF4, 0xC0, 0x4C);
+    gnTextColorA = PALETTE_FindPaletteIndex(0xF4, 0xC0, 0x4C);
 }
 
 // 0x00497290
 void __cdecl HIREABLES_InitTextColorB()
 {
-    gnTextColorB = D2Win_10034_MixRGB(0, 0, 0xFF);
+    gnTextColorB = PALETTE_FindPaletteIndex(0, 0, 0xFF);
 }
 
 
@@ -696,9 +696,9 @@ void __cdecl PANEL_DrawStaminaBar()
     int nMaxStamina = STATLIST_GetMaxStaminaFromUnit(pPlayer);
     if (!gnTextColorRed)
     {
-        gnTextColorRed = D2Win_10034_MixRGB(0xFF, 0, 0);
-        gnTextColorA = D2Win_10034_MixRGB(0xF4, 0xC0, 0x4C);
-        gnTextColorB = D2Win_10034_MixRGB(0, 0, 0xFF);
+        gnTextColorRed = PALETTE_FindPaletteIndex(0xFF, 0, 0);
+        gnTextColorA = PALETTE_FindPaletteIndex(0xF4, 0xC0, 0x4C);
+        gnTextColorB = PALETTE_FindPaletteIndex(0, 0, 0xFF);
     }
 
     int nColor = gnTextColorA;
@@ -889,24 +889,24 @@ void __stdcall PANEL_OnMouseClick(SMSGHANDLER_PARAMS* pMsg)
         else if ((unsigned int)(nX + -30)<=80 && nY>=nHeight + -75 && nY<=nHeight + -15)
         {
             gdwShowHpText=!gdwShowHpText;
-            sub_004150E0_SaveValue("Diablo II","Show HP Text",0,gdwShowHpText);
+            SRegSaveValue("Diablo II","Show HP Text",0,gdwShowHpText);
         }
         else if (nX>=nWidth + -111 && nX<=nWidth + -31 && nY>=nHeight + -75 && nY<=nHeight + -15)
         {
             gdwShowMpText=!gdwShowMpText;
-            sub_004150E0_SaveValue("Diablo II","Show MP Text",0,gdwShowMpText);
+            SRegSaveValue("Diablo II","Show MP Text",0,gdwShowMpText);
         }
         else if (PANEL_IsInMiniPanelButton(nX,nY))
         {
             gbMiniPanelButtonDown=1;
             gbControlPanelClicked=1;
-            sub_004B9A00_Sound(4,0,0,0,0);
+            SOUNDINST_PlaySound(4,0,0,0,0);
         }
         else if (PANEL_Bounds(nX,nY))
         {
             gbRunButtonDown=1;
             gbControlPanelClicked=1;
-            sub_004B9A00_Sound(4,0,0,0,0);
+            SOUNDINST_PlaySound(4,0,0,0,0);
         }
 // build: symbol ?gbControlPanelMouseDown@* 0x00722358
         gbControlPanelMouseDown=1;
@@ -1290,9 +1290,9 @@ extern "C" void __cdecl PANEL_UpdateMiniPanelTooltip()
         && mouseY >= gnScreenHeight - 39 && mouseY <= gnScreenHeight - 13)
     {
         if (GAME_GetUIVarState(21))
-            sub_00502280_SetTooltip(sub_00524A30_LocalizedText(4168), gnScreenWidth / 2 - 1, gnScreenHeight - 39, 0, 1);
+            D2Win_10129_DrawFramedText(sub_00524A30_LocalizedText(4168), gnScreenWidth / 2 - 1, gnScreenHeight - 39, 0, 1);
         else
-            sub_00502280_SetTooltip(sub_00524A30_LocalizedText(4167), gnScreenWidth / 2 - 1, gnScreenHeight - 39, 0, 1);
+            D2Win_10129_DrawFramedText(sub_00524A30_LocalizedText(4167), gnScreenWidth / 2 - 1, gnScreenHeight - 39, 0, 1);
     }
 }
 
@@ -1535,9 +1535,9 @@ static void __stdcall PANEL_UseBeltSlot(int nSlot, D2UnitStrc* pPlayer, D2Invent
         return;
     }
 
-    D2Block1 tBlock1;
+    D2InventoryGridInfoStrc tInventoryGridInfo;
     const int nClass = UNITS_GetInventoryRecordId(pPlayer, 0, GAME_IsExpansion());
-    DATATBLS_GetInventoryGridInfo(nClass, gnBeltUiRecordRow, &tBlock1);
+    DATATBLS_GetInventoryGridInfo(nClass, gnBeltUiRecordRow, &tInventoryGridInfo);
     D2UnitStrc* pItem = INVENTORY_GetItemFromBeltSlot(pInventory, nSlot);
     if (!pItem)
     {
@@ -1597,7 +1597,7 @@ static int __stdcall INV_CheckState(D2UnitStrc* pPlayer, D2UnitStrc* pItem, D2It
     D2_ASSERT(pState, 0xA3D);
     if (pState->nUnique == 1 || pState->nQuest == 1)
     {
-        sub_0049FF90_Close(pItem, pState);
+        TEXT_OpenTextData(pItem, pState);
         return 0;
     }
     if (pState->nUseable == 1)
@@ -1741,10 +1741,10 @@ void __cdecl PANEL_DrawExperienceBar()
 // 0x004972B0
 inline void __cdecl VIEW_InitBeltColors()
 {
-    gabBeltColors[0] = D2Win_10034_MixRGB(0x80, 0, 0);
-    gabBeltColors[1] = D2Win_10034_MixRGB(0, 0x80, 0);
-    gabBeltColors[2] = D2Win_10034_MixRGB(0, 0, 0x80);
-    gabBeltColors[3] = D2Win_10034_MixRGB(0x80, 0x80, 0);
+    gabBeltColors[0] = PALETTE_FindPaletteIndex(0x80, 0, 0);
+    gabBeltColors[1] = PALETTE_FindPaletteIndex(0, 0x80, 0);
+    gabBeltColors[2] = PALETTE_FindPaletteIndex(0, 0, 0x80);
+    gabBeltColors[3] = PALETTE_FindPaletteIndex(0x80, 0x80, 0);
 }
 
 // 0x00499040

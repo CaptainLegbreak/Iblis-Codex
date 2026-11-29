@@ -18,20 +18,20 @@ int __cdecl GAME_IsMcpCharDeleteReceived(); // 0x00449C50
 void __stdcall CHATDLG_SetCharDeleteReceived(int nValue); // 0x00449C60
 int __cdecl GAME_IsMcpCharUpgradeReceived(); // 0x00449C70
 void __stdcall CHATDLG_SetCharUpgradeReceived(int nValue); // 0x00449C80
-void __stdcall sub_00449C90_SetValue(int nValue); // 0x00449C90
-void __stdcall sub_00449CC0_SetValue(int nValue); // 0x00449CC0
+void __stdcall CHATDLG_SetMcpPacket0BReceived(int nValue); // 0x00449C90
+void __stdcall CHATDLG_SetMcpPacket0CReceived(int nValue); // 0x00449CC0
 void __stdcall CHATDLG_SetMcpTexts(int nResult, const char* szText1, const char* szText2); // 0x00449D10
 void* __cdecl GAME_GetMcpReply(); // 0x00449D50
 void __cdecl CHATDLG_ClearReply(); // 0x00449D60
-void __stdcall sub_00449D90_SetValue(int nValue); // 0x00449D90
-void __stdcall sub_00449DB0_SetValue(int nValue); // 0x00449DB0
-void __stdcall sub_00449DD0_SetValue(int nValue); // 0x00449DD0
+void __stdcall CHATDLG_SetMcpPacket0DReceived(int nValue); // 0x00449D90
+void __stdcall CHATDLG_SetMcpPacket0FReceived(int nValue); // 0x00449DB0
+void __stdcall CHATDLG_SetMcpServerAddressReceived(int nValue); // 0x00449DD0
 int __cdecl GAME_GetMcpGameHash(); // 0x00449DE0
 int __stdcall CHATDLG_RequestCharCreate(int nA, int nB, int nC); // 0x00449DF0
 int __stdcall CHATDLG_RequestCharLogon(int nA); // 0x00449E10
 int __cdecl GAME_GetMcpCharLevel(); // 0x00449E20
-void __stdcall sub_00449E30_SetValue(int nValue); // 0x00449E30
-void __stdcall sub_00449E50_SetValue(int nValue); // 0x00449E50
+void __stdcall CHATDLG_SetMcpCharLevel(int nValue); // 0x00449E30
+void __stdcall CHATDLG_SetMcpCreateQueued(int nValue); // 0x00449E50
 void __stdcall MCPCONNECT_SetPacket(const char* pData, int nSize); // 0x00449E70
 void __stdcall CHATDLG_StartThread(D2LaunchThreadRecordStrc* pRecord); // 0x0044A130
 int __fastcall WINMAIN_SendMcpCharCreate(const char* szText, int nValue, unsigned short wValue); // 0x0044A2E0

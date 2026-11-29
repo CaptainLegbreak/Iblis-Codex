@@ -261,7 +261,7 @@ unsigned int __fastcall SEED_RollLimitedRandomNumber(D2SeedStrc* pSeed, int nMax
 
 
 
-void __fastcall sub_004BA790_ReleaseUnitSfx(void* pUnitSfx, D2UnitStrc* pUnit, int bForce); // 0x004BA790
+void __fastcall SOUNDINST_UpdateUnitHint(void* pUnitSfx, D2UnitStrc* pUnit, int bForce); // 0x004BA790
 
 int __fastcall sub_004B9A00(int nSoundId, D2UnitStrc* pUnit, int nArg2, int nArg3, int nArg4); // 0x004B9A00
 
@@ -4574,7 +4574,7 @@ static int __stdcall sub_004EDCA0_AddElemDamageOverTime(D2UnitStrc* pUnit, Unico
 
 
 
-D2UnitStrc* __fastcall sub_004C5EB0_FindDestination(D2UnitStrc* pUnit, int nX, int nY, int nRange, int nArg5, int nUnitId, int nArg7); // 0x004C5EB0
+D2UnitStrc* __fastcall SKILLS_ScanFindUnit(D2UnitStrc* pUnit, int nX, int nY, int nRange, int nArg5, int nUnitId, int nArg7); // 0x004C5EB0
 
 
 
@@ -4605,7 +4605,7 @@ int __fastcall SKILLDESC_CltDoChargedMissile(D2UnitStrc* pUnit, int nSkillId, in
     D2UnitStrc* pTarget = CUNIT_FindClientUnit(nUnitGUID, SKILLS_GetParam2(pSkill));
     if (!pTarget)
     {
-        pTarget = sub_004C5EB0_FindDestination(pUnit, 0, 0, nRange, 3, nUnitGUID, 0);
+        pTarget = SKILLS_ScanFindUnit(pUnit, 0, 0, nRange, 3, nUnitGUID, 0);
     }
 
     if (pTarget)
@@ -4648,7 +4648,7 @@ int __fastcall SKILLDESC_CltDoChargedMissile(D2UnitStrc* pUnit, int nSkillId, in
     SKILLS_SetParam1(pSkill, nCharges);
     if (nCharges > 0)
     {
-        D2UnitStrc* pNext = sub_004C5EB0_FindDestination(pUnit, 0, 0, nRange, 3, pTarget ? pTarget->dwUnitId : -1, 0);
+        D2UnitStrc* pNext = SKILLS_ScanFindUnit(pUnit, 0, 0, nRange, 3, pTarget ? pTarget->dwUnitId : -1, 0);
         if (!pNext)
         {
             return 0;

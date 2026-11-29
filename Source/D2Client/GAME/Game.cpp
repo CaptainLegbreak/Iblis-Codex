@@ -1282,7 +1282,7 @@ extern "C" void __stdcall TEXT_FreeTextHeader(Allocation* allocation); // 0x0066
 
 extern "C" Context* gContext; // 0x007A0634
 
-extern "C" unsigned char gDeferred; // 0x007A060E
+extern "C" unsigned char gbEnvironmentPending; // 0x007A060E
 
 extern "C" unsigned int gCleanupState;
 
@@ -1341,7 +1341,7 @@ int __stdcall WINMAIN_ProcessCommandLine(void* pArg); // 0x0044B6B0
 
 int __stdcall SCMD_WindowProc(void* hWnd, unsigned int uMessage, unsigned int wParam, int lParam); // 0x00451B30
 
-void* __stdcall sub_004FAC80(int nArg); // 0x004FAC80
+void* __stdcall D2Win_GetArchive(int nArg); // 0x004FAC80
 
 extern "C" int __cdecl GAME_ShutdownIfActive(); // 0x0044BB80
 
@@ -1382,9 +1382,9 @@ struct D2CharInfo { char pad[0xbd]; char name[0x132]; unsigned short flags; };
 #pragma pack(pop)
 D2CharInfo* __cdecl WINMAIN_GetClientInfo(); // 0x0044B7A0
 
-extern unsigned char gnClass; // 0x007A0522
+extern unsigned char gnCharClass; // 0x007A0522
 
-extern unsigned char gnDifficulty; // 0x007A060C
+extern unsigned char gnClientDifficulty; // 0x007A060C
 
 extern "C" char* __cdecl strcat(char*,const char*);
 struct D2TileLibraryHeaderStrc;
@@ -1609,7 +1609,7 @@ extern int gnLastViewY; // 0x0070F558
 extern int gnViewDeltaX; // 0x007A0678
 extern int gnViewDeltaY; // 0x007A067C
 extern void* gpGlobal_007A0634; // 0x007A0634
-void __fastcall sub_00476070_GetViewRect(D2ViewStrc* pView, int* pLeft, int* pTop, int* pRight, int* pBottom); // 0x00476070
+void __fastcall VIEW_GetViewRect(D2ViewStrc* pView, int* pLeft, int* pTop, int* pRight, int* pBottom); // 0x00476070
 void __fastcall VIEW_AdjustViewPos(int* pX, int* pY); // 0x00476D40
 void __fastcall VIEW_PrepareView(D2ViewStrc* pView, int nArg); // 0x00476140
 void __cdecl GFX_UpdateWeather(); // 0x00473F50
@@ -2697,7 +2697,7 @@ extern "C" void __cdecl GAME_ConfigureEnvironmentOrDefer()
     if(gContext != (Context*)0)
         ENVIRONMENT_InitializeEnvironment(gContext,sub_004646A0_GetAuxiliary(),5,0,1);
     else
-        gDeferred=1;
+        gbEnvironmentPending=1;
 }
 
 // 0x0044C850
@@ -2778,7 +2778,7 @@ void __fastcall GAME_DrawGameView(int bNoCursor)
 
     D2UnitStrc* pPlayer = CUNIT_GetPlayerUnit();
     D2RectStrc tRect;
-    sub_00476070_GetViewRect(gpClientView, &tRect.nLeft, &tRect.nTop, &tRect.nRight, &tRect.nBottom);
+    VIEW_GetViewRect(gpClientView, &tRect.nLeft, &tRect.nTop, &tRect.nRight, &tRect.nBottom);
     int nY;
     int nX;
     nX = UNITS_GetClientCoordX(pPlayer) - (tRect.nRight - tRect.nLeft) / 2;
@@ -3561,7 +3561,7 @@ void __cdecl GAME_ResetMouseButtons()
 }
 
 // 0x0044DA90
-int __cdecl GAME_GetTickCounter()
+unsigned int __cdecl GAME_GetTickCounter()
 {
     return gnTickCounter;
 }
@@ -4187,11 +4187,11 @@ void __cdecl GAME_DrawEndGameCharInfo() {
  D2Win_10117_DrawText(nameText,gnScreenWidth/2-halfNameWidth,187,4,0);
  int hardcore=info->flags&4;
  int expansion=info->flags&0x20;
- unsigned char classId=gnClass;
+ unsigned char classId=gnCharClass;
  Unicode titleText[100];
  char title[100];
  const char* text;
- int difficulty=gnDifficulty;
+ int difficulty=gnClientDifficulty;
  if(difficulty==0) {
   int level=expansion?5:4;
   if(hardcore)text=D2COMP_GetCharTitle(classId,level,hardcore,expansion);

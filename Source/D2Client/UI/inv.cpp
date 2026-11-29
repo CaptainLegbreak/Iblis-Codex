@@ -161,7 +161,7 @@ void __cdecl INV_ResetEquipSounds(); // 0x0048A730
 
 void __cdecl HIREABLES_CloseHelpUi(); // 0x00494FC0
 
-void __fastcall sub_0049EB10_PostRecord(D2ClientRecordStrc* pRecord); // 0x0049EB10
+void __fastcall TEXT_HandleEventMessage(D2ClientRecordStrc* pRecord); // 0x0049EB10
 
 void __stdcall TEXT_KeyUpMsg(SMSGHANDLER_PARAMS* pMsg); // 0x004A1770
 
@@ -571,7 +571,7 @@ void __stdcall INV_UpdateInventoryHover(SMSGHANDLER_PARAMS* pMsg);              
 
 void __cdecl INV_ResetHover();                                                                     // 0x00487990
 
-void __fastcall sub_0049FF90_Close(int nArg, D2ClientStateStrc* pState);                                    // 0x0049FF90
+void __fastcall TEXT_OpenTextData(int nArg, D2ClientStateStrc* pState);                                    // 0x0049FF90
 
 int __cdecl NPCMENU_IsAnyDialogOpen();                                                                                 // 0x004B34A0
 
@@ -584,7 +584,7 @@ void __stdcall TEXTURE_CelDraw(D2GfxDataStrc* pData, int nXPos, int nYPos, unsig
 
 
 
-void __stdcall PATH_SetTargetUnit(D2DynamicPathStrc* pPath, D2UnitStrc* pTargetUnit);                       // 0x00648B90
+void __stdcall PATH_SetPathTarget(D2DynamicPathStrc* pPath, D2UnitStrc* pTargetUnit);                       // 0x00648B90
 
 
 extern D2ClientTabStrc gaNpcTabStates[];                                                                   // 0x0072211A
@@ -719,7 +719,7 @@ void __fastcall SKILLDESC_BuildSocketFillerText(D2UnitStrc* pItem, Unicode* pTex
 
 int __stdcall ITEMS_CanBeEquipped(D2UnitStrc* pItem); // 0x0062A4E0
 
-int __stdcall sub_0063B9D0(D2InventoryStrc* pInventory, D2UnitStrc* pItem, int nX, int nY, int nRecord, int* pOutX, int* pOutY, unsigned char nPage); // 0x0063B9D0
+int __stdcall INVENTORY_CanItemBePlaced(D2InventoryStrc* pInventory, D2UnitStrc* pItem, int nX, int nY, int nRecord, int* pOutX, int* pOutY, unsigned char nPage); // 0x0063B9D0
 
 
 extern "C" const char gszCmnItemsH[]; // 0x006D9B90
@@ -807,7 +807,7 @@ D2ClientServiceStrc* gpService; // 0x007BC998
 
 int gdwGlobal_007BEEFC; // 0x007BEEFC
 
-D2ClientInterfaceStrc* __cdecl sub_0044D540_GetClientInterface();                                           // 0x0044D540
+D2ClientInterfaceStrc* __cdecl GAME_GetComInterface();                                           // 0x0044D540
 
 int __cdecl CHAT_HasClassOverride();                                                                // 0x0047AA30
 
@@ -1000,7 +1000,7 @@ void __fastcall ITEM_SetUninterruptableState(D2UnitStrc* pItem); // 0x004C21F0
 
 void __fastcall UNITSND_PlayPlayerSpeech(D2UnitStrc* pUnit, unsigned short nStringId); // 0x004CB9C0
 
-void __fastcall sub_004DBEA0(D2UnitStrc* pUnit, int nArg2, int nArg3, unsigned int* pWidth, unsigned int* pHeight); // 0x004DBEA0
+void __fastcall GFXUTIL_GetUnitCelSize(D2UnitStrc* pUnit, int nArg2, int nArg3, unsigned int* pWidth, unsigned int* pHeight); // 0x004DBEA0
 
 unsigned char __stdcall ITEMS_GetInvPage(D2UnitStrc* pItem); // 0x00628250
 
@@ -1067,7 +1067,7 @@ static int INV_IsOverGoldButton(int nX, int nY); // 0x00486DA0
 static void __stdcall INV_ClickOutsidePanel(int nY, SMSGHANDLER_PARAMS* pMsg, int nX); // 0x00486E60
 
 
-int __stdcall sub_0062C0B0_GetItemTypeClass(D2UnitStrc* pItem);
+int __stdcall ITEMS_GetClassOfClassSpecificItem(D2UnitStrc* pItem);
 
 const Unicode* __fastcall CMDTBL_GetKeyText(int nKey, int nArg2);                                     // 0x00469DE0
 
@@ -1314,11 +1314,11 @@ int gnBeltUiRecordRow; // 0x007A5218
 
 int gnLoadedUiRecordRow; // 0x007BEEA8
 
-void __stdcall sub_0065C180_2(int nInventoryTxtId, int bHigherRes, D2InvRectStrc* pInvRect); // 0x0065C180
+void __stdcall DATATBLS_GetInventoryRect(int nInventoryTxtId, int bHigherRes, D2InvRectStrc* pInvRect); // 0x0065C180
 
-void __stdcall sub_0065C1F0_2(int nInventoryTxtId, int bHigherRes, D2InventoryGridInfoStrc* pInventoryGridInfo); // 0x0065C1F0
+void __stdcall DATATBLS_GetInventoryGridInfo(int nInventoryTxtId, int bHigherRes, D2InventoryGridInfoStrc* pInventoryGridInfo); // 0x0065C1F0
 
-void __stdcall sub_0065C270_2(int nInventoryTxtId, int bHigherRes, D2InvCompGridStrc* pInvCompGrid, int nComponent); // 0x0065C270
+void __stdcall DATATBLS_GetInventoryComponentGrid(int nInventoryTxtId, int bHigherRes, D2InvCompGridStrc* pInvCompGrid, int nComponent); // 0x0065C270
 
 void __stdcall INV_DrawRecipeScroll(); // 0x0048BC10
 
@@ -1649,7 +1649,7 @@ void __fastcall INV_SendGameLogon(unsigned short wJoinId, int nServerHash)
     tPacket.nHeader = 0x68;
     *(int*)tPacket.nServerHash = nServerHash;
     *(unsigned short*)tPacket.nServerToken = wJoinId;
-    *(int*)tPacket.nVersion = sub_0044D540_GetClientInterface()->pfnGetVersion();
+    *(int*)tPacket.nVersion = GAME_GetComInterface()->pfnGetVersion();
 // build: symbol ?FOG_IsExpansion@* 0x00408F20
     *(unsigned int*)tPacket.nKey1 = FOG_IsExpansion() ? 0xED5DCC50 : 0x2185EDD6;
     *(unsigned int*)tPacket.nKey2 = 0x91A519B6;
@@ -1733,45 +1733,45 @@ void __cdecl INV_LoadUiRecords()
 
     if (!gbUiRecordsLoaded)
     {
-        const int nClass = sub_00621050(CUNIT_GetPlayerUnit(), 0, GAME_IsExpansion());
-        sub_0065C180_2(nClass, gnBeltUiRecordRow, &gtPlayerInvRect);
-        sub_0065C1F0_2(nClass, gnBeltUiRecordRow, &gtPlayerInvGrid);
-        sub_0065C270_2(nClass, gnBeltUiRecordRow, &gaCompGrids[4], 0);
-        sub_0065C270_2(nClass, gnBeltUiRecordRow, &gaCompGrids[3], 1);
-        sub_0065C270_2(nClass, gnBeltUiRecordRow, &gaCompGrids[5], 2);
-        sub_0065C270_2(nClass, gnBeltUiRecordRow, &gaCompGrids[1], 3);
-        sub_0065C270_2(nClass, gnBeltUiRecordRow, &gaCompGrids[2], 4);
-        sub_0065C270_2(nClass, gnBeltUiRecordRow, &gaCompGrids[6], 5);
-        sub_0065C270_2(nClass, gnBeltUiRecordRow, &gaCompGrids[7], 6);
-        sub_0065C270_2(nClass, gnBeltUiRecordRow, &gaCompGrids[8], 7);
-        sub_0065C270_2(nClass, gnBeltUiRecordRow, &gaCompGrids[9], 8);
-        sub_0065C270_2(nClass, gnBeltUiRecordRow, &gaCompGrids[10], 9);
-        sub_0065C180_2(13, gnBeltUiRecordRow, &gtHirelingInvRect);
-        sub_0065C1F0_2(13, gnBeltUiRecordRow, &gtHirelingInvGrid);
-        sub_0065C270_2(13, gnBeltUiRecordRow, &gaBodyLocRects[4], 0);
-        sub_0065C270_2(13, gnBeltUiRecordRow, &gaBodyLocRects[3], 1);
-        sub_0065C270_2(13, gnBeltUiRecordRow, &gaBodyLocRects[5], 2);
-        sub_0065C270_2(13, gnBeltUiRecordRow, &gaBodyLocRects[1], 3);
-        sub_0065C270_2(13, gnBeltUiRecordRow, &gaBodyLocRects[2], 4);
-        sub_0065C270_2(13, gnBeltUiRecordRow, &gaBodyLocRects[6], 5);
-        sub_0065C270_2(13, gnBeltUiRecordRow, &gaBodyLocRects[7], 6);
-        sub_0065C270_2(13, gnBeltUiRecordRow, &gaBodyLocRects[8], 7);
-        sub_0065C270_2(13, gnBeltUiRecordRow, &gaBodyLocRects[9], 8);
-        sub_0065C270_2(13, gnBeltUiRecordRow, &gaBodyLocRects[10], 9);
-        sub_0065C180_2(6, gnBeltUiRecordRow, &gtTradePage1Rect);
-        sub_0065C1F0_2(6, gnBeltUiRecordRow, &gtTradePage1Grid);
-        sub_0065C180_2(7, gnBeltUiRecordRow, &gtTradePage2Rect);
-        sub_0065C1F0_2(7, gnBeltUiRecordRow, &gtTradePage2Grid);
-        sub_0065C180_2(8, gnBeltUiRecordRow, &gtBankRect);
-        sub_0065C1F0_2(8, gnBeltUiRecordRow, &gtBankGrid);
-        sub_0065C180_2(12, gnBeltUiRecordRow, &gtBigBankRect);
-        sub_0065C1F0_2(12, gnBeltUiRecordRow, &gtBigBankGrid);
-        sub_0065C180_2(9, gnBeltUiRecordRow, &gtCubeRect);
-        sub_0065C1F0_2(9, gnBeltUiRecordRow, &gtCubeGrid);
-        sub_0065C180_2(10, gnBeltUiRecordRow, &gtGuildVaultRect);
-        sub_0065C1F0_2(10, gnBeltUiRecordRow, &gtGuildVaultGrid);
-        sub_0065C180_2(11, gnBeltUiRecordRow, &gtTrophyCaseRect);
-        sub_0065C1F0_2(11, gnBeltUiRecordRow, &gtTrophyCaseGrid);
+        const int nClass = UNITS_GetInventoryRecordId(CUNIT_GetPlayerUnit(), 0, GAME_IsExpansion());
+        DATATBLS_GetInventoryRect(nClass, gnBeltUiRecordRow, &gtPlayerInvRect);
+        DATATBLS_GetInventoryGridInfo(nClass, gnBeltUiRecordRow, &gtPlayerInvGrid);
+        DATATBLS_GetInventoryComponentGrid(nClass, gnBeltUiRecordRow, &gaCompGrids[4], 0);
+        DATATBLS_GetInventoryComponentGrid(nClass, gnBeltUiRecordRow, &gaCompGrids[3], 1);
+        DATATBLS_GetInventoryComponentGrid(nClass, gnBeltUiRecordRow, &gaCompGrids[5], 2);
+        DATATBLS_GetInventoryComponentGrid(nClass, gnBeltUiRecordRow, &gaCompGrids[1], 3);
+        DATATBLS_GetInventoryComponentGrid(nClass, gnBeltUiRecordRow, &gaCompGrids[2], 4);
+        DATATBLS_GetInventoryComponentGrid(nClass, gnBeltUiRecordRow, &gaCompGrids[6], 5);
+        DATATBLS_GetInventoryComponentGrid(nClass, gnBeltUiRecordRow, &gaCompGrids[7], 6);
+        DATATBLS_GetInventoryComponentGrid(nClass, gnBeltUiRecordRow, &gaCompGrids[8], 7);
+        DATATBLS_GetInventoryComponentGrid(nClass, gnBeltUiRecordRow, &gaCompGrids[9], 8);
+        DATATBLS_GetInventoryComponentGrid(nClass, gnBeltUiRecordRow, &gaCompGrids[10], 9);
+        DATATBLS_GetInventoryRect(13, gnBeltUiRecordRow, &gtHirelingInvRect);
+        DATATBLS_GetInventoryGridInfo(13, gnBeltUiRecordRow, &gtHirelingInvGrid);
+        DATATBLS_GetInventoryComponentGrid(13, gnBeltUiRecordRow, &gaBodyLocRects[4], 0);
+        DATATBLS_GetInventoryComponentGrid(13, gnBeltUiRecordRow, &gaBodyLocRects[3], 1);
+        DATATBLS_GetInventoryComponentGrid(13, gnBeltUiRecordRow, &gaBodyLocRects[5], 2);
+        DATATBLS_GetInventoryComponentGrid(13, gnBeltUiRecordRow, &gaBodyLocRects[1], 3);
+        DATATBLS_GetInventoryComponentGrid(13, gnBeltUiRecordRow, &gaBodyLocRects[2], 4);
+        DATATBLS_GetInventoryComponentGrid(13, gnBeltUiRecordRow, &gaBodyLocRects[6], 5);
+        DATATBLS_GetInventoryComponentGrid(13, gnBeltUiRecordRow, &gaBodyLocRects[7], 6);
+        DATATBLS_GetInventoryComponentGrid(13, gnBeltUiRecordRow, &gaBodyLocRects[8], 7);
+        DATATBLS_GetInventoryComponentGrid(13, gnBeltUiRecordRow, &gaBodyLocRects[9], 8);
+        DATATBLS_GetInventoryComponentGrid(13, gnBeltUiRecordRow, &gaBodyLocRects[10], 9);
+        DATATBLS_GetInventoryRect(6, gnBeltUiRecordRow, &gtTradePage1Rect);
+        DATATBLS_GetInventoryGridInfo(6, gnBeltUiRecordRow, &gtTradePage1Grid);
+        DATATBLS_GetInventoryRect(7, gnBeltUiRecordRow, &gtTradePage2Rect);
+        DATATBLS_GetInventoryGridInfo(7, gnBeltUiRecordRow, &gtTradePage2Grid);
+        DATATBLS_GetInventoryRect(8, gnBeltUiRecordRow, &gtBankRect);
+        DATATBLS_GetInventoryGridInfo(8, gnBeltUiRecordRow, &gtBankGrid);
+        DATATBLS_GetInventoryRect(12, gnBeltUiRecordRow, &gtBigBankRect);
+        DATATBLS_GetInventoryGridInfo(12, gnBeltUiRecordRow, &gtBigBankGrid);
+        DATATBLS_GetInventoryRect(9, gnBeltUiRecordRow, &gtCubeRect);
+        DATATBLS_GetInventoryGridInfo(9, gnBeltUiRecordRow, &gtCubeGrid);
+        DATATBLS_GetInventoryRect(10, gnBeltUiRecordRow, &gtGuildVaultRect);
+        DATATBLS_GetInventoryGridInfo(10, gnBeltUiRecordRow, &gtGuildVaultGrid);
+        DATATBLS_GetInventoryRect(11, gnBeltUiRecordRow, &gtTrophyCaseRect);
+        DATATBLS_GetInventoryGridInfo(11, gnBeltUiRecordRow, &gtTrophyCaseGrid);
         gbUiRecordsLoaded = 1;
     }
 
@@ -1781,9 +1781,9 @@ void __cdecl INV_LoadUiRecords()
         D2UnitStrc* pUnit = CUNIT_FindClientUnit(nUnitId, 1);
         if (pUnit)
         {
-            const int nClass = sub_00621050(pUnit, 0, GAME_IsExpansion());
-            sub_0065C180_2(nClass, gnBeltUiRecordRow, &gtNpcInvRect);
-            sub_0065C1F0_2(nClass, gnBeltUiRecordRow, &gtNpcInvGrid);
+            const int nClass = UNITS_GetInventoryRecordId(pUnit, 0, GAME_IsExpansion());
+            DATATBLS_GetInventoryRect(nClass, gnBeltUiRecordRow, &gtNpcInvRect);
+            DATATBLS_GetInventoryGridInfo(nClass, gnBeltUiRecordRow, &gtNpcInvGrid);
             gbNpcUiRecordsLoaded = 1;
         }
     }
@@ -1792,11 +1792,11 @@ void __cdecl INV_LoadUiRecords()
 // 0x00483960
 void __cdecl INV_InitColorTable()
 {
-    gabInvHighlightColors[0] = D2Win_10034_MixRGB(0x80, 0, 0);
-    gabInvHighlightColors[1] = D2Win_10034_MixRGB(0, 0x80, 0);
-    gabInvHighlightColors[2] = D2Win_10034_MixRGB(0, 0, 0x80);
-    gabInvHighlightColors[3] = D2Win_10034_MixRGB(0x80, 0x80, 0);
-    gabInvHighlightColors[4] = D2Win_10034_MixRGB(0x80, 0x40, 0x40);
+    gabInvHighlightColors[0] = PALETTE_FindPaletteIndex(0x80, 0, 0);
+    gabInvHighlightColors[1] = PALETTE_FindPaletteIndex(0, 0x80, 0);
+    gabInvHighlightColors[2] = PALETTE_FindPaletteIndex(0, 0, 0x80);
+    gabInvHighlightColors[3] = PALETTE_FindPaletteIndex(0x80, 0x80, 0);
+    gabInvHighlightColors[4] = PALETTE_FindPaletteIndex(0x80, 0x40, 0x40);
 }
 
 // 0x004839D0
@@ -1957,7 +1957,7 @@ static void __stdcall INV_DrawCursorPlacement(D2InventoryStrc* pInventory, D2Inv
     }
     int nOutX;
     int nOutY;
-    if (sub_0063B9D0(pInventory, pCursorItem, gnHoverCellX, gnHoverCellY, nRecord, &nOutX, &nOutY, nPage))
+    if (INVENTORY_CanItemBePlaced(pInventory, pCursorItem, gnHoverCellX, gnHoverCellY, nRecord, &nOutX, &nOutY, nPage))
     {
         INV_DrawGridCells(pGrid, gnHoverCellX, gnHoverCellY, nWidth, nHeight, 1);
         return;
@@ -2649,7 +2649,7 @@ static void __stdcall INV_GetItemDamageRange(D2UnitStrc* pItem, D2UnitStrc* pUni
     if (!pUnit || !pItem)
         return;
     int nStatNotDynamic = 0;
-    D2UnitStrc* pOwner = STATLIST_GetOwner(gpOwnerSource_007BCBF4, &nStatNotDynamic);
+    D2UnitStrc* pOwner = STATLIST_GetOwner(gpHoverItem, &nStatNotDynamic);
     const int bOwner = pOwner != 0;
     if (pOwner && pOwner != pUnit)
         pUnit = pOwner;
@@ -3525,7 +3525,7 @@ static void __stdcall INV_GetPlacementCell(D2UnitStrc* pItem, D2InventoryGridInf
 
     unsigned int nCelWidth;
     unsigned int nCelHeight;
-    sub_004DBEA0(pItem, 0, 0, &nCelWidth, &nCelHeight);
+    GFXUTIL_GetUnitCelSize(pItem, 0, 0, &nCelWidth, &nCelHeight);
 
     if (!(nWidth % 2))
     {
@@ -3725,7 +3725,7 @@ static void __stdcall INV_UpdateGridHover(D2UnitStrc* pPlayer, D2InventoryStrc* 
         unsigned int nPixelWidth;
         unsigned int nPixelHeight;
         ITEMS_GetDimensions(pCursorItem, &nWidth, &nHeight, "d:\\diablo2\\Diablo2\\Source\\D2Common/CmnItems.h", 0x6DC);
-        sub_004DBEA0(pCursorItem, 0, 0, &nPixelWidth, &nPixelHeight);
+        GFXUTIL_GetUnitCelSize(pCursorItem, 0, 0, &nPixelWidth, &nPixelHeight);
         if (nWidth % 2 == 0)
         {
             nCellX = ((nPixelWidth >> 2) - pGrid->nGridLeft + nX) / pGrid->nGridBoxWidth;
@@ -5942,7 +5942,7 @@ void __cdecl INV_EnterNpcMenuState()
     tRecord.nFlag = 1;
     *(int*)&tRecord.nValue0 = 0;
     tRecord.nType = 0x0E;
-    sub_0049EB10_PostRecord(&tRecord);
+    TEXT_HandleEventMessage(&tRecord);
 }
 
 // 0x0048A680
@@ -7746,7 +7746,7 @@ static void __stdcall sub_00486BD0_GetItemCell(unsigned int nX, unsigned int nY,
     unsigned int nPixelWidth;
     unsigned int nPixelHeight;
     ITEMS_GetDimensions(pItem, &nWidth, &nHeight, "d:\\diablo2\\Diablo2\\Source\\D2Common/CmnItems.h", 0x6DC);
-    sub_004DBEA0(pItem, 0, 0, &nPixelWidth, &nPixelHeight);
+    GFXUTIL_GetUnitCelSize(pItem, 0, 0, &nPixelWidth, &nPixelHeight);
     if (nWidth % 2 == 0)
     {
         nCellX = ((nPixelWidth >> 2) - pGrid->nGridLeft + nX) / pGrid->nGridBoxWidth;
@@ -8055,7 +8055,7 @@ int __fastcall sub_00490780_ClickRightArm(D2UnitStrc* pPlayer, D2InventoryStrc* 
         {
             if (INVENTORY_CanEquipItemAtBodyLoc(pPlayer, nBodyLoc, pItem, 1))
             {
-                const int nClass = sub_0062C0B0_GetItemTypeClass(pItem);
+                const int nClass = ITEMS_GetClassOfClassSpecificItem(pItem);
                 if (nClass == MV(7) || nClass == (!pPlayer ? -1 : pPlayer->dwClassId))
                 {
                     UNITSND_PlayPlayerSpeech(pPlayer, MV(0x14));
@@ -8179,7 +8179,7 @@ int __fastcall sub_00490BA0_ClickLeftArm(D2UnitStrc* pPlayer, D2InventoryStrc* p
         {
             if (INVENTORY_CanEquipItemAtBodyLoc(pPlayer, nBodyLoc, pItem, 1))
             {
-                const int nClass = sub_0062C0B0_GetItemTypeClass(pItem);
+                const int nClass = ITEMS_GetClassOfClassSpecificItem(pItem);
                 if (nClass == MV(7) || nClass == (!pPlayer ? -1 : pPlayer->dwClassId))
                 {
                     UNITSND_PlayPlayerSpeech(pPlayer, MV(0x14));
@@ -8305,7 +8305,7 @@ int __fastcall sub_00490FC0_ClickBodyLoc(D2UnitStrc* pPlayer, D2InventoryStrc* p
             {
                 if (INVENTORY_CanEquipItemAtBodyLoc(pPlayer, nBodyLoc, pItem, 1))
                 {
-                    const int nClass = sub_0062C0B0_GetItemTypeClass(pItem);
+                    const int nClass = ITEMS_GetClassOfClassSpecificItem(pItem);
                     if (nClass == MV(7) || nClass == (!pPlayer ? -1 : pPlayer->dwClassId))
                     {
                         UNITSND_PlayPlayerSpeech(pPlayer, MV(0x14));
@@ -9090,7 +9090,7 @@ int __fastcall INV_CheckState(int nUnused, D2ClientStateStrc* pState, D2UnitStrc
     D2_ASSERT(pState, 2621);
     if (pState->bFlag0x129 == 1 || pState->bFlag0x12A == 1)
     {
-        sub_0049FF90_Close(nArg2, pState);
+        TEXT_OpenTextData(nArg2, pState);
         return 0;
     }
     if (pState->bFlag0x11D == 1)

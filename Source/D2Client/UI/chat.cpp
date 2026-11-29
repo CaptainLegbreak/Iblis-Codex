@@ -741,10 +741,10 @@ void __cdecl CHAT_CloseChatInput()
         }
         gwszImeResult[0].wChar = 0;
         gwszImeComposition[0].wChar = 0;
-        if (gpChatBuffer_007BB5F4)
+        if (gpImeCandidateList)
         {
-            FOG_Free(gpChatBuffer_007BB5F4, ".\\UI\\chat.cpp", 0x29D, 0);
-            gpChatBuffer_007BB5F4 = 0;
+            FOG_Free(gpImeCandidateList, ".\\UI\\chat.cpp", 0x29D, 0);
+            gpImeCandidateList = 0;
         }
     }
 }
@@ -875,9 +875,9 @@ extern "C" int __cdecl sprintf(char* szDest, const char* szFormat, ...);        
 // 0x0047B5C0
 void __cdecl CHAT_DrawImeCandidates()
 {
-    if (gpChatBuffer_007BB5F4)
+    if (gpImeCandidateList)
     {
-        D2CandidateListStrc* const pList = (D2CandidateListStrc*)gpChatBuffer_007BB5F4;
+        D2CandidateListStrc* const pList = (D2CandidateListStrc*)gpImeCandidateList;
         int nFirst;
         int nLast;
         if (pList->dwPageSize)

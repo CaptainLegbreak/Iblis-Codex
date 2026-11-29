@@ -150,7 +150,6 @@ struct Caps;
 
 struct Viewport;
 
-struct Guid;
 
 struct WindowOptions;
 
@@ -170,7 +169,6 @@ struct Caps { unsigned long flags, flags2, flags3, flags4; };
 
 struct Viewport { unsigned long size, x, y, width, height; float clipX, clipY, clipWidth, clipHeight, minZ, maxZ; };
 
-struct Guid { unsigned long a; unsigned short b,c; unsigned char d[8]; };
 
 struct Gamma
 {
@@ -182,7 +180,7 @@ struct Gamma
 
 struct Surface
 {
-    virtual long __stdcall QueryInterface(const Guid* riid, Gamma** ppGamma) = 0;
+    virtual long __stdcall QueryInterface(const D2GuidStrc* riid, Gamma** ppGamma) = 0;
     virtual void __stdcall Unused04() = 0;
     virtual void __stdcall Unused08() = 0;
     virtual void __stdcall Unused0C() = 0;
@@ -257,7 +255,7 @@ struct D3D
     virtual void __stdcall Unused14() = 0;
     virtual long __stdcall CreateViewport(View** ppView, void* pOuter) = 0;
     virtual void __stdcall Unused1C() = 0;
-    virtual long __stdcall CreateDevice(const Guid* rclsid, Surface* pSurface, Device** ppDevice, void* pOuter) = 0;
+    virtual long __stdcall CreateDevice(const D2GuidStrc* rclsid, Surface* pSurface, Device** ppDevice, void* pOuter) = 0;
 };
 
 struct Device
@@ -343,9 +341,9 @@ extern View* gpView; // 0x00970E7C
 
 extern char gabGammaRamp[1536]; // 0x0096FCB8
 
-extern const Guid gGammaGuid; // 0x006FF7C8
+extern const D2GuidStrc gGammaGuid; // 0x006FF7C8
 
-extern const Guid gDeviceGuid; // 0x006FF518
+extern const D2GuidStrc gDeviceGuid; // 0x006FF518
 
 unsigned long gnTextureTotal; // 0x0096F4C4
 
@@ -600,7 +598,7 @@ int gbD3DBusy; // 0x00970E50
 
 int gnDeviceTextureFlag; // 0x00970E4C
 
-int gpTileDrawFunctions; // 0x007C914C
+D2TileDrawFunctionsStrc* gpTileDrawFunctions; // 0x007C914C
 
 int gbD3DInitialized; // 0x00970E48
 
@@ -910,24 +908,23 @@ unsigned int gtDeviceGuid[4]; // 0x0096F3AC
 int __fastcall D3DCORE_LoadVideoConfiguration(void* window); // 0x006B4E80
 
 typedef unsigned int DWORD;
-struct D2DDGuidStrc { DWORD a,b,c,d; };
 struct DDCAPS { DWORD size,caps,caps2; DWORD rest0C[12]; DWORD videoTotal,videoFree; DWORD rest44[78]; };
 struct DDSCAPS2 { DWORD caps,caps2,caps3,caps4; };
 struct DDSURFACEDESC2 { DWORD size,flags,height,width,pitch,backCount,mipCount,alphaDepth,reserved; void* surface; DWORD colorKeys[8]; DWORD pixelFormat[8]; DDSCAPS2 caps; DWORD textureStage; };
 struct D3DDEVICEDESC { DWORD size,flags,colorModel,devCaps; DWORD rest10[29]; DWORD textureCaps,textureFilterCaps; DWORD rest8C[28]; };
-struct DDDEVICEIDENTIFIER { char driver[512]; char description[512]; unsigned __int64 driverVersion; DWORD vendor,device,subsys,revision; D2DDGuidStrc identifier; };
+struct DDDEVICEIDENTIFIER { char driver[512]; char description[512]; unsigned __int64 driverVersion; DWORD vendor,device,subsys,revision; D2GuidStrc identifier; };
 struct D2DisplayMode006B42F0Strc { int flags,bpp,width,height,refresh; };
-struct D2RendererInfoStrc { DWORD flags; D2DDGuidStrc guid; DWORD vendor,device; char description[256]; DWORD videoTotal,videoFree,textureTotal,textureFree,localTotal,localFree,agpTotal,agpFree; D2DisplayMode006B42F0Strc modes[32]; int modeCount; };
-struct D2RendererSelectionStrc { DWORD flags; D2DDGuidStrc guid; DWORD vendor,device; char description[256]; int renderer; };
+struct D2RendererInfoStrc { DWORD flags; D2GuidStrc guid; DWORD vendor,device; char description[256]; DWORD videoTotal,videoFree,textureTotal,textureFree,localTotal,localFree,agpTotal,agpFree; D2DisplayMode006B42F0Strc modes[32]; int modeCount; };
+struct D2RendererSelectionStrc { DWORD flags; D2GuidStrc guid; DWORD vendor,device; char description[256]; int renderer; };
 struct IDirectDraw; struct IDirectDraw4; struct IDirectDrawSurface4; struct IDirect3D3; struct IDirect3DDevice3;
 struct IUnknownVtbl {
- HRESULT (__stdcall* QueryInterface)(IDirectDraw*,const D2DDGuidStrc*,void**);
+ HRESULT (__stdcall* QueryInterface)(IDirectDraw*,const D2GuidStrc*,void**);
  DWORD (__stdcall* AddRef)(IDirectDraw*);
  DWORD (__stdcall* Release)(IDirectDraw*);
 };
 struct IDirectDraw { IUnknownVtbl* vtbl; };
 struct IDirectDraw4Vtbl {
- HRESULT (__stdcall* QueryInterface)(IDirectDraw4*,const D2DDGuidStrc*,void**);
+ HRESULT (__stdcall* QueryInterface)(IDirectDraw4*,const D2GuidStrc*,void**);
  DWORD (__stdcall* AddRef)(IDirectDraw4*);
  DWORD (__stdcall* Release)(IDirectDraw4*);
  void* methods03[3];
@@ -956,7 +953,7 @@ struct IDirect3D3Vtbl {
  void* methods00[2];
  DWORD (__stdcall* Release)(IDirect3D3*);
  void* methods03[5];
- HRESULT (__stdcall* CreateDevice)(IDirect3D3*,const D2DDGuidStrc*,IDirectDrawSurface4*,IDirect3DDevice3**,void*);
+ HRESULT (__stdcall* CreateDevice)(IDirect3D3*,const D2GuidStrc*,IDirectDrawSurface4*,IDirect3DDevice3**,void*);
 };
 struct IDirect3D3 { IDirect3D3Vtbl* vtbl; };
 struct IDirect3DDevice3Vtbl {
@@ -985,9 +982,9 @@ D2RendererInfoStrc gaDisplays[2]; // 0x009706C0
 D2RendererSelectionStrc gaRendererSelections[5]; // 0x0096F4E0
 int gnPrimaryRenderer; // 0x0096F3A4
 int gnSecondaryRenderer; // 0x0096F3A0
-extern const D2DDGuidStrc gIIDDirectDraw4; // 0x006FF8D8
-extern const D2DDGuidStrc gIIDDirect3D3; // 0x006FF558
-extern const D2DDGuidStrc gIIDHardwareDevice; // 0x006FF518
+extern const D2GuidStrc gIIDDirectDraw4; // 0x006FF8D8
+extern const D2GuidStrc gIIDDirect3D3; // 0x006FF558
+extern const D2GuidStrc gIIDHardwareDevice; // 0x006FF518
 extern const DWORD gdwInvBitMasks; // 0x006CE2E8
 extern const char gszEnumD3DCleanupFailed[]; // 0x006FB8A4
 extern const char gszEnumD3DCaughtFailure[]; // 0x006FB8D4
@@ -1874,7 +1871,7 @@ done:
 }
 
 // 0x006B42F0
-int __stdcall D3DCORE_EnumerateD3DDevices(D2DDGuidStrc* guid,char* description,char* name,void* context)
+int __stdcall D3DCORE_EnumerateD3DDevices(D2GuidStrc* guid,char* description,char* name,void* context)
 {
  IDirectDraw* dd=0;
  DDCAPS caps={sizeof(caps)};
@@ -2366,15 +2363,15 @@ void __cdecl D3DCORE_CloseAtExit()
 }
 
 // 0x006B59A0
-int __fastcall D3DCORE_Init(int nArg1, int nArg2)
+int __fastcall D3DCORE_Init(D2GfxSettingsStrc* pSettings, D2TileDrawFunctionsStrc* pHelpers)
 {
     D2ComObjectStrc* pDirectDraw = 0;
     char tIdentifier[0x850];
 
     D2_ASSERT(!gbD3DInitialized, 0x687);
 
-    gnD3DArg1_007C9148 = nArg1;
-    gpTileDrawFunctions = nArg2;
+    gpGfxSettings = pSettings;
+    gpTileDrawFunctions = pHelpers;
 
     int hResult;
     if (gdwRenderFlags & gdwBitMasks[0])
@@ -3303,8 +3300,8 @@ extern "C" const unsigned char gData_006FF568[608] = { // 0x006FF568
     0xC0, 0x0C, 0xD6, 0xEF, 0xE7, 0x49, 0xD0, 0x11, 0x88, 0x9D, 0x00, 0xAA, 0x00, 0xBB, 0xB7, 0x6A
 };
 
-extern "C" const Guid gData_006FF7C8 = { 0x69C11C3E, 0xB46B, 0x11D1, { 0xAD, 0x7A, 0x00, 0xC0, 0x4F, 0xC2, 0x9B, 0x4E } }; // 0x006FF7C8
-#pragma comment(linker, "/alternatename:?gGammaGuid@@3UGuid@@B=_gData_006FF7C8")
+extern "C" const D2GuidStrc gData_006FF7C8 = { 0x69C11C3E, 0xB46B, 0x11D1, { 0xAD, 0x7A, 0x00, 0xC0, 0x4F, 0xC2, 0x9B, 0x4E } }; // 0x006FF7C8
+#pragma comment(linker, "/alternatename:?gGammaGuid@@3UD2GuidStrc@@B=_gData_006FF7C8")
 
 extern "C" const unsigned char gData_006FF7D8[256] = { // 0x006FF7D8
     0xE0, 0x0E, 0x9F, 0x4B, 0x7E, 0x0D, 0xD0, 0x11, 0x9B, 0x06, 0x00, 0xA0, 0xC9, 0x03, 0xA3, 0xB8,

@@ -39,7 +39,7 @@ extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(char* szDest, const char* szFormat, ...);
 
 
-void* __fastcall sub_00517079(void* hArchive, const char* szPath, int* pSize, const char* szFile, int nLine); // 0x00517079
+void* __fastcall ARCHIVE_AllocateBufferAndReadFile(void* hArchive, const char* szPath, int* pSize, const char* szFile, int nLine); // 0x00517079
 
 D2BinFileStrc* __stdcall FOG_CreateBinFile(void* pDataBuffer, int nBufferSize); // 0x006BD640
 
@@ -160,7 +160,7 @@ int __cdecl sub_00481810()
 }
 
 // 0x00481820
-int __cdecl DLIGHTMAP_GetSoundTick()
+unsigned int __cdecl DLIGHTMAP_GetSoundTick()
 {
     return gdwSoundTick;
 }
@@ -273,7 +273,7 @@ void __cdecl SOUNDHDR_LoadSoundTables()
     char szPath[260];
     int nSize;
     wsprintfA(szPath, "%s\\sounds.txt", "DATA\\GLOBAL\\EXCEL");
-    void* pData = sub_00517079(D2Win_GetArchive(), szPath, &nSize, ".\\Sound\\SoundHdr.cpp", 0x101);
+    void* pData = ARCHIVE_AllocateBufferAndReadFile(D2Win_GetArchive(), szPath, &nSize, ".\\Sound\\SoundHdr.cpp", 0x101);
     D2BinFileStrc* pBinFile = FOG_CreateBinFile(pData, nSize);
     gnClientSoundsTxtRecordCount = FOG_GetRecordCountFromBinFile(pBinFile);
     D2SoundsTxt* pSounds = (D2SoundsTxt*)FOG_Alloc(gnClientSoundsTxtRecordCount * sizeof(D2SoundsTxt), ".\\Sound\\SoundHdr.cpp", 0x106, 0);
@@ -283,7 +283,7 @@ void __cdecl SOUNDHDR_LoadSoundTables()
     FOG_FreeBinFile(pBinFile);
 
     wsprintfA(szPath, "%s\\soundenviron.txt", "DATA\\GLOBAL\\EXCEL");
-    pData = sub_00517079(D2Win_GetArchive(), szPath, &nSize, ".\\Sound\\SoundHdr.cpp", 0x10D);
+    pData = ARCHIVE_AllocateBufferAndReadFile(D2Win_GetArchive(), szPath, &nSize, ".\\Sound\\SoundHdr.cpp", 0x10D);
     pBinFile = FOG_CreateBinFile(pData, nSize);
     gnSoundEnvironTxtRecordCount = FOG_GetRecordCountFromBinFile(pBinFile);
     D2SoundEnvironTxtStrc* pSoundEnviron = (D2SoundEnvironTxtStrc*)FOG_Alloc(gnSoundEnvironTxtRecordCount * sizeof(D2SoundEnvironTxtStrc), ".\\Sound\\SoundHdr.cpp", 0x112, 0);

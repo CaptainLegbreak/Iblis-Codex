@@ -2768,7 +2768,7 @@ int __cdecl sub_0043F840_AlwaysOne()
 int __cdecl CHARSEL_CancelGameCreate()
 {
     VIEW_SendMcpCancelGameCreate();
-    sub_00449E50_SetValue(0);
+    CHATDLG_SetMcpCreateQueued(0);
     return 1;
 }
 
@@ -2997,7 +2997,7 @@ int __fastcall CHATDLG_SetupLogin(D2LaunchLoginStrc* pLogin, const char* szText0
             while (++*(unsigned short*)&gnRequestId_0070CD60 == 0)
             {
             }
-            sub_00449E50_SetValue(0);
+            CHATDLG_SetMcpCreateQueued(0);
             WINMAIN_SendMcpCreateGame(pLogin, gnRequestId_0070CD60);
             gwSavedRequestId = gnRequestId_0070CD60;
             return 1;
@@ -4192,7 +4192,7 @@ int __fastcall CHATDLG_RunChat(D2ConfigStrc* pInfo)
     }
     if (gpLaunchFuncs->pfnIsSocketConnected())
     {
-        sub_00449E50_SetValue(0);
+        CHATDLG_SetMcpCreateQueued(0);
         InitializeCriticalSection(&gtChatLock);
         if (!gpCharInfo->szRealm0x361[0])
 // build: symbol ?CHATDLG_PostClearMessage@* 0x0043E570
@@ -4202,7 +4202,7 @@ int __fastcall CHATDLG_RunChat(D2ConfigStrc* pInfo)
         if (GAME_IsMcpCreateQueued())
         {
             VIEW_SendMcpCancelGameCreate();
-            sub_00449E50_SetValue(0);
+            CHATDLG_SetMcpCreateQueued(0);
         }
         if (!gpCharInfo->szRealm0x361[0])
             gpLaunchFuncs->pfnFreeBNetNews();

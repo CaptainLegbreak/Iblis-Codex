@@ -139,7 +139,7 @@ extern void* gpDrlgAct_007A0634;                                                
 unsigned int gdwLastClampTick; // 0x007A5268
 
 
-int __cdecl GAME_GetTickCounter(); // 0x0044DA90
+unsigned int __cdecl GAME_GetTickCounter(); // 0x0044DA90
 
 
 unsigned int __cdecl GAME_GetInteractDeadline(); // 0x0044DAC0
@@ -151,7 +151,7 @@ D2MonStatsTxt* __fastcall DATATBLS_GetMonStatsTxtRecord(int nMonsterId);        
 
 int __stdcall PLAYER_IsPendingMode(int nArg1, int nArg2);                                             // 0x00461D60
 
-int __fastcall CUNIT_CanUseSkill(D2UnitStrc* pUnit, int nArg); // 0x00464600
+int __fastcall CUNIT_CanUseSkill(D2UnitStrc* pUnit, D2SkillStrc* pSkill); // 0x00464600
 
 
 
@@ -213,7 +213,7 @@ int __stdcall UNITS_GetPlayerPortalFlags(D2UnitStrc* pUnit);                    
 
 void __stdcall PATH_ClearPathingFlagAndPoints(D2DynamicPathStrc* pDynamicPath);                                             // 0x00648730
 
-void __stdcall PATH_SetTargetUnit(D2DynamicPathStrc* pPath, D2UnitStrc* pTargetUnit);                       // 0x00648B90
+void __stdcall PATH_SetPathTarget(D2DynamicPathStrc* pPath, D2UnitStrc* pTargetUnit);                       // 0x00648B90
 
 void __stdcall SKILLS_SetFlags(D2SkillStrc* pSkill, int nValue);                                            // 0x00644660
 
@@ -260,7 +260,7 @@ struct D2ClientEntryStrc;
 
 struct D2UnitTargetStrc;
 
-int __fastcall CUNIT_CanUseSkill(D2UnitStrc* pUnit, int nArg); // 0x00464600
+int __fastcall CUNIT_CanUseSkill(D2UnitStrc* pUnit, D2SkillStrc* pSkill); // 0x00464600
 
 void __stdcall DUNGEON_InitRoomTileAnimation(D2DrlgActStrc* pAct, D2ActiveRoomStrc* pRoom1, D2ActiveRoomStrc* pRoom2); // 0x0061AF10
 
@@ -1970,7 +1970,7 @@ static int PLAYER_CmdLeftSkillMove(D2PlayerCmdStrc* pCmd)
         D2UnitStrc* pCurrent = CUNIT_GetPathTargetUnit(pCmd->pPlayer);
         if (pCmd->pTarget != pCurrent || bChanged)
         {
-            PATH_SetTargetUnit(pPath, pCmd->pTarget);
+            PATH_SetPathTarget(pPath, pCmd->pTarget);
             pCmd->dwFlags |= 0x80;
             PLAYER_ExecuteCommand(pCmd);
             return 1;
@@ -2145,7 +2145,6 @@ struct D2DynamicPathStrc;
 struct D2RoomStrc;
 void __stdcall D2Common_10230(D2DynamicPathStrc* pPath, D2UnitStrc* pUnit, int nArg1, int nArg2, int nArg3); // 0x00650C60
 void __stdcall INVENTORY_GetItemSaveGfxInfo(D2UnitStrc* pUnit, unsigned char* pTableA, unsigned char* pTableB); // 0x0063E510
-D2UnitStrc* __stdcall SKILLS_SwapSkillListLight(D2UnitStrc*, int); // 0x00643A00
 struct D2InventoryStrc;
 extern D2PlayerModeInfoStrc gaPlayerModeInfo[];                                                    // 0x00711E00
 extern "C" int __fastcall UNITMODE_UpdateUnitPath(D2UnitStrc* unit); // 0x004807C0
@@ -2252,9 +2251,9 @@ static void PLAYER_UpdateStoredUnit(D2UnitStrc* unit)
     }
     args[0] = D2COMMON_10175_PathGetFirstPointX(path);
     args[1] = D2COMMON_10176_PathGetFirstPointY(path);
-    D2UnitStrc* related = SKILLS_SwapSkillListLight(unit, 0);
+    D2GfxLightStrc* related = SKILLS_SwapSkillListLight(unit, 0);
     if (related)
-        DLIGHTMAP_ReleaseLight((D2GfxLightStrc*)related);
+        DLIGHTMAP_ReleaseLight(related);
     int const tArg1 = unit == CUNIT_GetPlayerUnit();
     PLAYER_ReleaseUsedSkill(tArg1, unit);
     UNITS_SetUsedSkill(unit, 0);

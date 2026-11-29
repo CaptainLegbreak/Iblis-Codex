@@ -358,7 +358,7 @@ static inline int UNITS_GetYPosition_Static(D2UnitStrc* pUnit)
 
 
 // 0x005A6190
-extern "C" __declspec(dllexport) unsigned int __fastcall MONSTERMODE_GetAiParamFromUnit(D2UnitStrc* pUnit) {
+unsigned int __fastcall MONSTERMODE_GetAiParamFromUnit(D2UnitStrc* pUnit) {
     if (pUnit && pUnit->dwUnitType == UNIT_MONSTER && pUnit->pMonsterData) {
         return (unsigned int)pUnit->pMonsterData->pAiParam;
     }

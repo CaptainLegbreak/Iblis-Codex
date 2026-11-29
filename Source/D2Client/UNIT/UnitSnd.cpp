@@ -84,7 +84,7 @@ extern D2DirRateStrc gaDirRate[]; // 0x00727ED8
 
 
 
-void __fastcall sub_004BA790_ReleaseUnitSfx(void* pUnitSfx, D2UnitStrc* pUnit, int bForce); // 0x004BA790
+void __fastcall SOUNDINST_UpdateUnitHint(void* pUnitSfx, D2UnitStrc* pUnit, int bForce); // 0x004BA790
 
 int __fastcall UNITSND_GetModeSound(D2UnitStrc* pUnit, int nMode); // 0x004CA810
 
@@ -155,7 +155,7 @@ extern struct D2TimedHintNodeStrc;
 
 void __fastcall D2SOUNDUTIL_ListAddHead(D2TimedHintNodeStrc** ppList, D2TimedHintEntryStrc* pEntry); // 0x00516950
 
-void __fastcall ITEM_ShowTimedHint(int nStringId, int nDelayA, int nDelayC, unsigned int nIndex, int nArgE, int nDelayF, int nArgG); // 0x004DCD40
+void __fastcall ITEM_ShowTimedHint(int nSoundId, int nDelayA, int nDelayC, unsigned int nIndex, int nArgE, int nDelayF, int nArgG); // 0x004DCD40
 
 unsigned int gnLastRequestTick;        // 0x007C88C4
 
@@ -478,7 +478,7 @@ void __fastcall UNITSND_ReleaseUnitHints(D2UnitStrc* pUnit, int bForce)
     while (pNode)
     {
         D2TimedHintNodeStrc* pNext = pNode->pNext;
-        sub_004BA790_ReleaseUnitSfx(pNode->pEntry, pUnit, bForce);
+        SOUNDINST_UpdateUnitHint(pNode->pEntry, pUnit, bForce);
         pNode = pNext;
     }
 }
@@ -493,7 +493,7 @@ void __fastcall UNITSND_PurgeUnitHints(D2UnitStrc* pUnit)
         D2TimedHintEntryStrc* pEntry = pNode->pEntry;
         D2TimedHintNodeStrc* pNext = pNode->pNext;
         if (SOUNDHDR_GetLoopFlag(SOUNDINST_GetSoundIdByHandle((int)pEntry)))
-            sub_004BA790_ReleaseUnitSfx(pEntry, pUnit, 0);
+            SOUNDINST_UpdateUnitHint(pEntry, pUnit, 0);
         pNode = pNext;
     }
 }
@@ -869,7 +869,7 @@ void __fastcall UNITSND_ReleaseSkillSfx(D2UnitStrc* pUnit)
         const int nGroup = SOUNDHDR_GetGroupStart(SOUNDINST_GetSoundIdByHandle((int)pEntry));
         if (nGroup == pMonSoundsTxtRecord->dwSkill[0] || nGroup == pMonSoundsTxtRecord->dwSkill[1]
             || nGroup == pMonSoundsTxtRecord->dwSkill[2] || nGroup == pMonSoundsTxtRecord->dwSkill[3])
-            sub_004BA790_ReleaseUnitSfx(pEntry, pUnit, 1);
+            SOUNDINST_UpdateUnitHint(pEntry, pUnit, 1);
         pNode = pNext;
     }
 }
@@ -890,7 +890,7 @@ void __stdcall UNITSND_ReleaseNeutralSfx(D2UnitStrc* pUnit, int bArm)
             if (bArm && !SOUNDINST_HasActiveHint(pEntry))
                 SOUNDINST_ArmHint(pEntry, 0, 0, 6);
             else
-                sub_004BA790_ReleaseUnitSfx(pEntry, pUnit, 1);
+                SOUNDINST_UpdateUnitHint(pEntry, pUnit, 1);
         }
         pNode = pNext;
     }
@@ -1152,7 +1152,7 @@ void __stdcall UNITSND_ReleaseMonsterSfx(D2UnitStrc* pUnit)
             || nGroup == pMonSoundsTxtRecord->dwSkill[2] || nGroup == pMonSoundsTxtRecord->dwSkill[3]
             || nGroup == pMonSoundsTxtRecord->dwInit || nGroup == pMonSoundsTxtRecord->dwTaunt
             || nGroup == pMonSoundsTxtRecord->dwFlee)
-            sub_004BA790_ReleaseUnitSfx(pEntry, pUnit, 1);
+            SOUNDINST_UpdateUnitHint(pEntry, pUnit, 1);
         pNode = pNext;
     }
 }

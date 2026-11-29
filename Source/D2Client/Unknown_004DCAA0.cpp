@@ -9,7 +9,7 @@
 struct D2TimedHintStrc
 {
     int bActive;
-    void* pOwner;
+    int nSoundId;
     unsigned int nEndTickA;
     int bActive2;
     int nArgE;
@@ -31,7 +31,7 @@ void* __fastcall SOUNDINST_FindSoundHandle(int nId);                            
 int __fastcall sub_004B9A00(int nSoundId, D2UnitStrc* pUnit, int nArg2, int nArg3, int nArg4);           // 0x004B9A00
 int __fastcall SOUNDINST_GetPosition(void* pEntry);                                                      // 0x004B9D50
 
-int __cdecl DLIGHTMAP_GetSoundTick(); // 0x00481820
+unsigned int __cdecl DLIGHTMAP_GetSoundTick(); // 0x00481820
 
 extern "C" void* __cdecl sub_00481810_GetTokenData(); // 0x00481810
 
@@ -106,7 +106,7 @@ void __fastcall sub_004DCAA0_UpdateLevelSong(unsigned int dwTick)
 // build: symbol ?GAME_GetTickCounter2@* 0x0044DB00
         if (gtTimedHint.bActive2 && GAME_GetTickCounter2() >= gtTimedHint.nEndTickA)
         {
-            sub_004B9A00((int)gtTimedHint.pOwner, 0, 0, 0, 0);
+            sub_004B9A00(gtTimedHint.nSoundId, 0, 0, 0, 0);
             gtTimedHint.bActive2 = 0;
         }
 
@@ -130,7 +130,7 @@ void __fastcall sub_004DCAA0_UpdateLevelSong(unsigned int dwTick)
         gtTimedHint.bActive = 0;
         if (bEnabled)
         {
-            SOUNDINST_LockSoundsById((int)gtTimedHint.pOwner);
+            SOUNDINST_LockSoundsById(gtTimedHint.nSoundId);
         }
     }
 
@@ -185,7 +185,7 @@ void __fastcall sub_004DCAA0_UpdateLevelSong(unsigned int dwTick)
 }
 
 // 0x004DCD40
-void __fastcall ITEM_ShowTimedHint(void* pOwner, int nDelayA, int nDelayC, unsigned int nIndex, int nArgE, int nDelayF, int nArgG)
+void __fastcall ITEM_ShowTimedHint(int nSoundId, int nDelayA, int nDelayC, unsigned int nIndex, int nArgE, int nDelayF, int nArgG)
 {
     if (gnCurrentSongId)
     {
@@ -202,7 +202,7 @@ void __fastcall ITEM_ShowTimedHint(void* pOwner, int nDelayA, int nDelayC, unsig
 
     SOUNDINST_StopSongs();
     gtTimedHint.bActive = 1;
-    gtTimedHint.pOwner = pOwner;
+    gtTimedHint.nSoundId = nSoundId;
     gtTimedHint.nEndTickA = GAME_GetTickCounter2() + nDelayA;
     gtTimedHint.bActive2 = 1;
     gtTimedHint.nArgE = nArgE;

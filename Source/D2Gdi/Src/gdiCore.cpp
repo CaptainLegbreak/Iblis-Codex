@@ -87,7 +87,7 @@ extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(D2CriticalS
 
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(D2CriticalSectionStrc* pCriticalSection);
 
-extern int gnValue_007C9144;                                                                                        // 0x007C9144
+extern int gbRenderPaused;                                                                                        // 0x007C9144
 
 extern "C" __declspec(dllimport) unsigned int __stdcall SetPaletteEntries(void* hPalette, unsigned int nStart, unsigned int nEntries, const tagPALETTEENTRY* pEntries);
 
@@ -118,7 +118,7 @@ void __cdecl GDICORE_PerspectiveClearScale(); // 0x006C80A0
 
 extern int gnRenderHeight; // 0x007C913C
 
-extern int gnValue_007C9138; // 0x007C9138
+extern int gnRenderWidth; // 0x007C9138
 
 struct D2CelStrc;
 
@@ -209,7 +209,7 @@ void __stdcall GDICORE_CelDrawHilight(int nUnused1, int nUnused2); // 0x006C88A0
 void __stdcall GDICORE_DebugDraw(int nUnused1, int nUnused2); // 0x006C8A40
 
 
-extern int gnWidth_007C9138; // 0x007C9138
+extern int gnRenderWidth; // 0x007C9138
 extern unsigned char* gpPixels_007C9154; // 0x007C9154
 
 
@@ -220,7 +220,7 @@ int __fastcall GDICORE_ConvertPalette(unsigned char* buffer)
     for (int y = 0; y < gnRenderHeight; ++y) {
         unsigned char* source = row;
         unsigned char* destination = buffer;
-        for (int x = 0; x < gnWidth_007C9138; ++x) {
+        for (int x = 0; x < gnRenderWidth; ++x) {
             D2RgbQuad006C7FA0Strc* color = &gatGdiColors[*source];
             *destination++ = color->rgbRed;
             *destination++ = color->rgbGreen;
@@ -228,8 +228,8 @@ int __fastcall GDICORE_ConvertPalette(unsigned char* buffer)
             ++source;
             ++destination;
         }
-        row += gnWidth_007C9138;
-        buffer += 3 * gnWidth_007C9138;
+        row += gnRenderWidth;
+        buffer += 3 * gnRenderWidth;
     }
     return 1;
 }
@@ -279,7 +279,7 @@ extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(D2CriticalS
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(D2CriticalSectionStrc* pCriticalSection);
 extern "C" const char gszEmptyAssertText; // 0x006CC837
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
-extern int gnValue_007C9144; // 0x007C9144
+extern int gbRenderPaused; // 0x007C9144
 
 
 extern "C" __declspec(dllimport) void* __stdcall GetDC(void* hWnd);
@@ -359,7 +359,7 @@ void __fastcall GDI_ClearScreen(int enabled); // 0x006C9270
 int __fastcall GDI_ShadowTileDraw(D2TileLibraryEntryStrc*, int, int, void*, int); // 0x006C9290
 int __fastcall GDI_TileDrawTrans(D2TileLibraryEntryStrc*, int, int, unsigned char*, int, int); // 0x006C93A0
 int __fastcall GDI_TileDrawLit(D2TileLibraryEntryStrc*, int, int, unsigned char*, int); // 0x006C94B0
-void __fastcall GDI_FloorTileDraw(void*, void*, int, int, int, int, int, int, int); // 0x006C95D0
+void __fastcall GDI_FloorTileDraw(D2TileLibraryEntryStrc*, D2GfxLightExStrc*, int, int, int, int, int, int, int); // 0x006C95D0
 void __fastcall GDISMACK_GdiCloseSmacker(D2SmackRecordStrc* pRecord); // 0x006C9640
 void __fastcall GDISMACK_GdiDecodeSmacker(const char*, D2SmackRecordStrc*, unsigned char); // 0x006C9710
 
@@ -506,14 +506,14 @@ void __stdcall GDICORE_PauseSurface(int nValue)
 {
     D2_ASSERT(gpRenderCriticalSection, 0xF9);
     EnterCriticalSection(gpRenderCriticalSection);
-    gnValue_007C9144 = nValue;
+    gbRenderPaused = nValue;
     LeaveCriticalSection(gpRenderCriticalSection);
 }
 
 // 0x006C7D80
 int __fastcall GDICORE_LockAndSend(void* pObject, char nKey, int a, int b)
 {
-    if (gnValue_007C9144)
+    if (gbRenderPaused)
     {
         return 0;
     }
@@ -637,7 +637,7 @@ void __fastcall GDICORE_GetValues(int* pA, int* pB, int* pC)
     D2_ASSERT(pC, 0x232);
     *pA = gnValue_007C9154;
     *pB = gnRenderHeight;
-    *pC = gnValue_007C9138;
+    *pC = gnRenderWidth;
 }
 
 // 0x006C8240

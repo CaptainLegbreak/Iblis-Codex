@@ -538,7 +538,7 @@ static D2UnitStrc* __stdcall SELECT_FindSkillTarget(D2SkillStrc* pSkill, D2UnitS
     for (int i = 0; i < tFindData.nIndex; ++i)
     {
         D2UnitStrc* pCandidate = tFindData.pUnitsArray[i];
-        const int nDistance = UNITS_GetDistanceToCoordinates(pCandidate, *pnX, *pnY);
+        const int nDistance = DRLG_GetDistanceToXY(pCandidate, *pnX, *pnY);
         if (CUNIT_IsUnitSelectable(pCandidate, 0, 0, 0) && nDistance < nBestDistance)
         {
             pUnit = pCandidate;
