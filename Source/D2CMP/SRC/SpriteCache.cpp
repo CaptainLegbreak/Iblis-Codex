@@ -1857,25 +1857,25 @@ int __stdcall D2CMPSpriteRequest(D2CmpSpriteContextStrc* context)
 int __stdcall CelGameDirToFileDir(int nDirection, unsigned int nDirections)
 {
 // build: symbol ?gaDirectionIndex64@* 0x006E45A0
-    return gaDirectionIndex64[sub_00517ABB_FindLowestSetBit(nDirections)][nDirection];
+    return gaDirectionIndex64[HELL_FindLowestSetBit(nDirections)][nDirection];
 }
 
 // 0x00600D60
 int __stdcall CelGameDirToShadowGameDir(unsigned int nIndex, unsigned int nDirections)
 {
     D2_ASSERT(nIndex < 64, 0x1DD);
-    D2_ASSERT(sub_00517ABB_FindLowestSetBit(nDirections) < 8u, 0x1DE);
+    D2_ASSERT(HELL_FindLowestSetBit(nDirections) < 8u, 0x1DE);
     D2_ASSERT(D2CMP_BITCOUNT(nDirections) == 1, 0x1DF);
-    return gaDirectionIndex64A[sub_00517ABB_FindLowestSetBit(nDirections)][nIndex];
+    return gaDirectionIndex64A[HELL_FindLowestSetBit(nDirections)][nIndex];
 }
 
 // 0x00600E20
 int __stdcall CelGameDirToNormalDir(unsigned int nIndex, unsigned int nDirections)
 {
     D2_ASSERT(nIndex < 64, 0x1EC);
-    D2_ASSERT(sub_00517ABB_FindLowestSetBit(nDirections) < 8u, 0x1ED);
+    D2_ASSERT(HELL_FindLowestSetBit(nDirections) < 8u, 0x1ED);
     D2_ASSERT(D2CMP_BITCOUNT(nDirections) == 1, 0x1EE);
-    return gaDirectionIndex64B[sub_00517ABB_FindLowestSetBit(nDirections)][nIndex];
+    return gaDirectionIndex64B[HELL_FindLowestSetBit(nDirections)][nIndex];
 }
 
 

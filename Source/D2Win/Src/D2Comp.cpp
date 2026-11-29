@@ -797,7 +797,7 @@ static unsigned char __stdcall D2COMP_GetDirectionIndex(unsigned int nDirections
 {
     D2_ASSERT(nDirection < 64, 0x576);
 // build: symbol ?gaDirectionIndex@* 0x006DCA60
-    const unsigned char nIndex = gaDirectionIndex[sub_00517ABB_BitScanForward1(nDirections)][nDirection];
+    const unsigned char nIndex = gaDirectionIndex[HELL_FindLowestSetBit(nDirections)][nDirection];
     D2_ASSERT(nIndex <= 64, 0x578);
     return nIndex;
 }

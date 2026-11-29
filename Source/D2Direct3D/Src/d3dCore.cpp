@@ -2030,7 +2030,7 @@ static int __stdcall D3DCORE_DetectDirect3D(HINSTANCE hInstance)
         wc.lpszClassName = gszEnumerationClass;
         if (!RegisterClassA(&wc))
         {
-            sub_0051793E_FormatAndRaise(GetLastError());
+            FAULT_FormatAndRaise(GetLastError());
             return 0;
         }
 
@@ -2769,34 +2769,34 @@ void __cdecl D3DCORE_ReleaseRenderer()
 // The entry points of the Direct3D renderer, which D2Gfx selects by video mode (gapGraphicsInterfaces).
 extern D2GraphicsInterfaceStrc gtD3DGraphicsInterface; // 0x0074BF28
 
-extern "C" void __cdecl D3DSMACK_CloseSmacker(); // 0x006B9BB0
-extern "C" void __cdecl D3DSMACK_DecodeSmacker(); // 0x006BA010
-extern "C" void __cdecl D3DSMACK_PlaySmacker(); // 0x006BA390
-extern "C" void __cdecl D3DSPRITE_CelDrawHilight(); // 0x006B7090
-extern "C" void __cdecl D3DSPRITE_DebugFillBackBuffer(); // 0x006B7100
-extern "C" void __cdecl D3DSPRITE_DrawFlatSprite(); // 0x006B6730
-extern "C" void __cdecl D3DSPRITE_DrawSpriteClipped(); // 0x006B6EE0
-extern "C" void __cdecl D3DSPRITE_DrawSpriteRows(); // 0x006B6C90
+void __fastcall D3DSMACK_CloseSmacker(D2SmackRecordStrc* pRecord); // 0x006B9BB0
+void __fastcall D3DSMACK_DecodeSmacker(const char*, D2SmackRecordStrc*, unsigned char); // 0x006BA010
+void __fastcall D3DSMACK_PlaySmacker(D2SmackRecordStrc* pRecord); // 0x006BA390
+int __fastcall D3DSPRITE_CelDrawHilight(D2GfxDataStrc*, int, int, int); // 0x006B7090
+void __cdecl D3DSPRITE_DebugFillBackBuffer(void); // 0x006B7100
+int __fastcall D3DSPRITE_DrawFlatSprite(D2GfxDataStrc*, int, int, unsigned int, int, int, unsigned char*); // 0x006B6730
+void __fastcall D3DSPRITE_DrawSpriteClipped(D2GfxDataStrc*, int, int, const D2BoundsStrc*, int); // 0x006B6EE0
+void __fastcall D3DSPRITE_DrawSpriteRows(D2GfxDataStrc*, int, int, unsigned int, unsigned int, int); // 0x006B6C90
 void __fastcall D3DSPRITE_DrawSpriteShadow(D2GfxDataStrc*, int, int); // 0x006B7000
 void __fastcall D3D_OutputString(int, int, const char*, char*); // 0x006B7630
-extern "C" void __cdecl D3D_DebugDraw(); // 0x006B76C0
-extern "C" void __cdecl D3D_DrawBox(); // 0x006B77B0
-extern "C" void __cdecl D3D_DrawBoxAlpha(); // 0x006B7980
-extern "C" void __cdecl D3D_DrawLine(); // 0x006B7B30
-extern "C" void __cdecl D3D_UtilDiamond(); // 0x006B7C90
-extern "C" void __cdecl D3D_UtilRect(); // 0x006B7D80
-extern "C" void __cdecl D3D_UtilFilledRect(); // 0x006B7ED0
+void __stdcall D3D_DebugDraw(int, int); // 0x006B76C0
+void __fastcall D3D_DrawBox(int, int, int, int, unsigned char, int); // 0x006B77B0
+void __fastcall D3D_DrawBoxAlpha(int, int, int, int, unsigned char, unsigned char); // 0x006B7980
+void __fastcall D3D_DrawLine(int, int, int, int, unsigned char, unsigned char); // 0x006B7B30
+void __fastcall D3D_UtilDiamond(D2RectStrc*, int); // 0x006B7C90
+void __fastcall D3D_UtilRect(D2RectStrc*, int); // 0x006B7D80
+int __fastcall D3D_UtilFilledRect(D2RectStrc*, int); // 0x006B7ED0
 extern "C" void __cdecl D3D_UtilPoint(); // 0x006B7F20
-extern "C" void __cdecl D3D_ShadowTileDraw(); // 0x006B86F0
+int __fastcall D3D_ShadowTileDraw(void*, int, int, int, int); // 0x006B86F0
 extern "C" void __cdecl D3D_TileDrawTrans(); // 0x006B8E60
 extern "C" void __cdecl D3D_TileDrawLit(); // 0x006B8E90
 extern "C" void __cdecl D3D_FloorTileDraw(); // 0x006B9170
 void __fastcall D3D_UpdatePerspective(int, int); // 0x006B9850
 void __fastcall D3D_PerspectiveTransform(int, int, int, int*, int*); // 0x006B9860
 void __fastcall D3D_PerspectiveTransformScale(int, int, int, int*, int*, int); // 0x006B9910
-extern "C" void __cdecl D3D_PerspectiveClearScale(); // 0x006B9A00
-extern "C" void __cdecl D3DSPRITE_CelDraw(); // 0x006B6B40
-extern "C" void __cdecl D3DSPRITE_CelDrawColor(); // 0x006B6BF0
+void __cdecl D3D_PerspectiveClearScale(void); // 0x006B9A00
+int __fastcall D3DSPRITE_CelDraw(D2GfxDataStrc*, int, int, unsigned int, int, int); // 0x006B6B40
+int __fastcall D3DSPRITE_CelDrawColor(D2GfxDataStrc*, int, int, unsigned int, int, int); // 0x006B6BF0
 
 extern "C" const unsigned char gData_006FADC2[2] = { 0 }; // 0x006FADC2
 

@@ -245,3 +245,7 @@ void __fastcall GLFLOORCACHE_ReleaseTileCache(D2TileLibraryEntryStrc* pTile)
         }
     }
 }
+
+D2GrTexInfoStrc gtGlideTileTexInfo = { 5, 5, 0, 5 }; // 0x0072F6A8
+
+D2GrTexInfoStrc gtGlideFloorTexInfo = { 8, 8, 1, 5 }; // 0x0072F6BC

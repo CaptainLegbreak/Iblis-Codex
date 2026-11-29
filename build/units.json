@@ -34529,7 +34529,7 @@
     {
      "va": "0x00516D8B",
      "length": 86,
-     "name": "?sub_00516D8B_RunSurvey@@YI_NPBD@Z"
+     "name": "?FAULT_RunSurvey@@YI_NPBD@Z"
     },
     {
      "va": "0x00516DE1",
@@ -34600,22 +34600,22 @@
     {
      "va": "0x005173D3",
      "length": 12,
-     "name": "@sub_005173D3_ExchangeRecordHandler@4"
+     "name": "@FAULT_ExchangeRecordHandler@4"
     },
     {
      "va": "0x005173DF",
      "length": 16,
-     "name": "?sub_005173DF_TerminateCurrentProcess@@YAXXZ"
+     "name": "?HELL_TerminateCurrentProcess@@YAXXZ"
     },
     {
      "va": "0x005173EF",
      "length": 28,
-     "name": "?sub_005173EF_FatalBox@@YIHPBD@Z"
+     "name": "?FAULT_FatalBox@@YIHPBD@Z"
     },
     {
      "va": "0x0051740B",
      "length": 24,
-     "name": "?sub_0051740B_ErrorBox@@YIHPBD@Z"
+     "name": "?FAULT_ErrorBox@@YIHPBD@Z"
     },
     {
      "va": "0x00517423",
@@ -34735,7 +34735,7 @@
     {
      "va": "0x00517804",
      "length": 112,
-     "name": "?sub_00517804_GetMessage@@YIXIPADI@Z"
+     "name": "?FAULT_GetMessage@@YIXIPADI@Z"
     },
     {
      "va": "0x00517874",
@@ -34744,7 +34744,7 @@
     {
      "va": "0x005178E9",
      "length": 85,
-     "name": "?sub_005178E9_Format@@YAXIZZ"
+     "name": "?FAULT_FatalFormat@@YAXIZZ"
     },
     {
      "va": "0x0051793E",
@@ -34753,12 +34753,12 @@
     {
      "va": "0x00517993",
      "length": 17,
-     "name": "?sub_00517993_AllocateVirtualMemory@@YIPAXI@Z"
+     "name": "?HELL_AllocExecutableMemory@@YIPAXI@Z"
     },
     {
      "va": "0x005179A4",
      "length": 15,
-     "name": "?sub_005179A4_FreeVirtualMemory@@YIXPAX@Z"
+     "name": "?HELL_FreeVirtualMemory@@YIXPAX@Z"
     },
     {
      "va": "0x005179B3",

@@ -661,7 +661,7 @@ int __fastcall BNDOWNLOAD_EnterChat(const char* szArg1, const char* szArg2, int 
 {
     const int bAlternate = nFlags & 1;
     BNNEWS_SelectNewsFile(bAlternate);
-    sub_00520C00_ClearReply(10);
+    BNDOWNLOAD_ClearReply(10);
     BNSEND_SendEnterChat(szArg1, szArg2, nArg3);
     if (nFlags & 2)
         BNSEND_JoinChannel(szText, 1, bAlternate);
@@ -845,7 +845,7 @@ int __fastcall BNDOWNLOAD_RunCheckRevision(int* pVersion, int* pChecksum, char* 
     SFileAuthenticateArchive(hArchive, &nAuth);
     if (!nAuth || nAuth >= 5)
     {
-        if (BNDOWNLOAD_ExtractArchiveDll(hArchive, szDll, gszDownloadArchive) && sub_00516DE1_CanRunSurvey(szDll))
+        if (BNDOWNLOAD_ExtractArchiveDll(hArchive, szDll, gszDownloadArchive) && FAULT_CanRunSurvey(szDll))
         {
             void* hDll = LoadLibraryA(szDll);
             if (hDll)
@@ -903,7 +903,7 @@ static int BNDOWNLOAD_RunProgramList(const char* szList, const char* szDirectory
 {
     while (*szList)
     {
-        if (!sub_00516DE1_CanRunSurvey(szList))
+        if (!FAULT_CanRunSurvey(szList))
             return 0;
 
         if ((int)ShellExecuteA(0, 0, szList, 0, szDirectory, 1) <= 0x20)

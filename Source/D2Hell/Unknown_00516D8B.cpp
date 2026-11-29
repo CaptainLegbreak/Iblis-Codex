@@ -11,7 +11,7 @@
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);                                // 0x00681EF0
 extern "C" __declspec(dllimport) int __stdcall CreateProcessA(const char* szApplicationName, char* szCommandLine, void* pProcessAttributes, void* pThreadAttributes, int bInheritHandles, unsigned long dwCreationFlags, void* pEnvironment, const char* szCurrentDirectory, D2StartupInfoAStrc* pStartupInfo, D2ProcessInformationStrc* pProcessInformation); // 0x006CC33C
 // 0x00516D8B
-bool __fastcall sub_00516D8B_RunSurvey(const char* szExePath) {
+bool __fastcall FAULT_RunSurvey(const char* szExePath) {
  D2ProcessInformationStrc process;
  D2StartupInfoAStrc startup;
  startup.cb=sizeof(startup);
@@ -28,7 +28,7 @@ int __cdecl sub_00686040_Compare(const void* pA, const void* pB, unsigned int nS
 extern const char* gpReference; // 0x0072F9F0
 
 // 0x00516DE1
-bool __fastcall sub_00516DE1_Verify(void* pContext)
+bool __fastcall FAULT_CanRunSurvey(void* pContext)
 {
     char szBuffer[0x200];
     if (sub_00517AD6_Check(pContext))
