@@ -43,7 +43,6 @@
 #include "FogApi.h"
 // build: symbol _gaszLanguageNames 0x007312E0
 
-#pragma intrinsic(strcpy)
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 #define CLIENTFLAGEX_PLAYER_UNIT_ALIVE 0x01

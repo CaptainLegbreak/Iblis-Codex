@@ -368,7 +368,6 @@ struct D2ChatChannelMemberStrc
 
 #define CHAN_SETBIT(x, n, cond) if (cond) x |= gdwBitMasks[n]; else x &= gdwInvBitMasks[n]
 
-#pragma intrinsic(strcmp)
 
 #define D2_STACKARG(x) (x)
 
@@ -446,7 +445,6 @@ void __cdecl COMCALLBACK_BuildCreateScreen();                                   
 extern int gnChatLaunchMode;                                                                           // 0x0077BBE4
 
 
-#pragma intrinsic(strcmp)
 
 struct D2NamedValueStrc;
 

@@ -10,7 +10,6 @@
 #include "D2LanguageNames.h"
 // build: symbol _gaszLanguageNames 0x0074987C
 
-#pragma function(memset)
 
 struct D2PoolSystemStrc;
 struct D2DrlgCoordStrc;

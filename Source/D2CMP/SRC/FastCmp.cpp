@@ -1027,7 +1027,6 @@ void __fastcall CelRemapRlePixels(D2CelStrc* pCell, const unsigned char* pRemap)
     }
 }
 
-#pragma function(memcpy)
 
 // 0x00606B50
 void __fastcall CelFileConvertRle24To8(D2CelFileStrc* pSrcFile, D2CelFileStrc* pDstFile, D2CmpMapColorFn pfnMapColor, D2CmpColorStrc tTransparent)
@@ -1075,7 +1074,6 @@ void __fastcall CelFileConvertRle24To8(D2CelFileStrc* pSrcFile, D2CelFileStrc* p
     }
 }
 
-#pragma intrinsic(memcpy)
 
 // 0x00606D10
 const char* __fastcall CelSkipRleLines(const char* pData, int nLines)

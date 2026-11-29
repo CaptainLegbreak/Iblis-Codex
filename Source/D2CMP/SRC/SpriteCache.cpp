@@ -25,7 +25,6 @@
 #include "D2HellApi.h"
 #include "D2BNClientApi.h"
 
-#pragma intrinsic(strcpy)
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 

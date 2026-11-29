@@ -183,7 +183,6 @@ int __fastcall AIUTIL_GetDistanceToCoordinates_HalfUnitSize(D2UnitStrc* pUnit, i
 
 extern "C" void* __cdecl memcpy(void*,const void*,unsigned int);
 
-#pragma intrinsic(memcpy)
 
 struct D2SkillStrc;
 

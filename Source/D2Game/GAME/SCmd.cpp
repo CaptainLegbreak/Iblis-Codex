@@ -248,7 +248,6 @@ void __fastcall D2GAME_PACKETS_SendPacket0x22(D2ClientStrc* pClient, unsigned ch
 
 extern "C" char* __cdecl strcpy(char* pDst, const char* pSrc);
 
-#pragma intrinsic(strcpy)
 
 #define ITEMACTION_DROPTOGROUND 2
 

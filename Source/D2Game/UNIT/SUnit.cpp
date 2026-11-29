@@ -190,7 +190,6 @@ enum D2C_M192SUnitAlloc
     UNITFLAGEX_SERVERUNIT = 0x04000000,
 };
 
-#pragma function(memset)
 
 void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
 

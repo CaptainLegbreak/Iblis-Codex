@@ -88,7 +88,6 @@ static int __stdcall TileHasNonKeyPixel(D2CmpColorStrc tColor, const unsigned ch
 
 
 
-#pragma function(memcpy)
 
 typedef unsigned char (__stdcall* D2CmpMapColorFn)(unsigned char nRed, unsigned char nGreen, unsigned char nBlue);
 
