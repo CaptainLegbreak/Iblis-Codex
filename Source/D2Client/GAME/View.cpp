@@ -54,7 +54,6 @@ struct D2MissileStrc;
 
 struct D2RosterPetStrc;
 
-struct D2TimedHintNodeStrc;
 
 struct D2PalShiftNodeStrc;
 
@@ -116,7 +115,6 @@ enum D2C_W10Constants
 
 extern "C" __declspec(dllimport) int __stdcall SetRect(tagRECT* lprc, int xLeft, int yTop, int xRight, int yBottom); // 0x006CC498
 
-extern D2TimedHintNodeStrc* gpClientSoundList; // 0x007C5458
 
 
 
