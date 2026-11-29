@@ -117,7 +117,6 @@ D2UniqueItemsTxt* __fastcall DATATBLS_GetUniqueItemsTxtRecord(int nIndex); // 0x
 D2UnitEventStrc* __fastcall SUNITEVENT_GetEvent(D2GameStrc*, D2UnitStrc*, int, int, int); // 0x005C0BE0
 D2UnitStrc* __fastcall ITEMS_DropRandomItemAtCoordinates(D2GameStrc* pGame, D2ActiveRoomStrc* pRoom, D2CoordStrc* pCoords, D2ItemDropStrc* pItemDrop); // 0x00559130
 D2UnitStrc* __fastcall MONSTERSPAWN_SpawnAtUnit(D2GameStrc* pGame, D2UnitStrc* pUnit, int nMonsterId, int nAnimMode, int nMaxSearchRings, short nFlags); // 0x005B23C0
-D2UnitStrc* __fastcall MONSTERSPAWN_SpawnLinkedMinionsAtOwner(D2GameStrc* pGame, D2UnitStrc* pOwner, int nMonsterId, int nAnimMode, int nMin, int nMax, short nFlags); // 0x005B24E0
 D2UnitStrc* __fastcall MONSTERSPAWN_SpawnWithUnitId(D2GameStrc* pGame, D2ActiveRoomStrc* pRoom, int nX, int nY, int nMonsterId, int nAnimMode, int nUnitGUID, int nMaxSearchRings, short nFlags); // 0x005B30E0
 D2UnitStrc* __fastcall PLRSAVE2_ReadMercData(D2GameStrc* pGame, D2UnitStrc* pPlayer, void* pData, unsigned int dwVersion); // 0x0056AA50
 D2UnitStrc* __fastcall CUNIT_GetPathTargetUnit(D2UnitStrc* pUnit); // 0x004648F0
@@ -134,7 +133,6 @@ const char* __stdcall SStrChr(const char* szString, char nChar); // 0x00413490
 extern "C" DataTables* gVar_00744304; // 0x00744304
 extern "C" ItemRecord* __stdcall sub_006335F0_Record(int); // 0x006335F0
 extern "C" D2StatListStrc* __fastcall SKILLS_ApplyStateEffect(AuraRequest*); // 0x0056E970
-extern "C" D2StatListStrc* __stdcall sub_006251F0_Allocate(void*, int, int, int, int); // 0x006251F0
 D2UnitStrc* __stdcall SUNIT_GetTargetUnit(D2GameStrc* pGame, D2UnitStrc* pUnit); // 0x00553540
 extern "C" Unit* __stdcall INVENTORY_RemoveItemFromInventory(void*, Unit*); // 0x0063AD90
 extern "C" Unit* __stdcall INVENTORY_GetFirstItem(void*); // 0x0063B2C0
@@ -188,7 +186,6 @@ extern "C" void __stdcall UNITS_RefreshInventory(Unit*, int); // 0x00621000
 extern "C" void __stdcall UNITS_ChangeAnimMode(Unit*, int); // 0x00624690
 extern "C" void __stdcall sub_006252D0_State(D2StatListStrc*, int); // 0x006252D0
 extern "C" void __stdcall D2COMMON_10475_PostStatToStatList(Unit*, D2StatListStrc*, int); // 0x00626E10
-extern "C" void __stdcall sub_00627150_Stat(D2StatListStrc*, int, int, int); // 0x00627150
 extern "C" void __stdcall STATES_ToggleState(Unit*, int, int); // 0x00639DB0
 extern "C" void __stdcall INVENTORY_SetCursorItem(void*, Unit*); // 0x0063C180
 extern "C" void __stdcall INVENTORY_AddItemToTradeInventory(void*, Unit*); // 0x0063CC70
@@ -726,12 +723,6 @@ struct D2ArenaUnitStrc
     int bUpdateScore;
 };
 
-struct D2CharStatsTxtRun
-{
-    char unk0x00[0x41];
-    unsigned char nRunSpeed;
-};
-
 struct D2DamageHitClassMappingStrc
 {
     int nDamageStrcOffset;
@@ -818,18 +809,6 @@ struct D2ItemTradeStrc
     D2ItemTradeStrc* pNext;
 };
 
-struct D2ItemsTxtSpeed
-{
-    char unk0x00[0xD8];
-    int dwSpeed;
-};
-
-struct D2LargeIntegerPartsStrc
-{
-    unsigned int LowPart;
-    int HighPart;
-};
-
 struct D2LargeIntegerStrc
 {
     __int64 QuadPart;
@@ -892,12 +871,6 @@ struct D2MonStatsCountStrc
 {
     char unk0x000[0xA80];
     int nMonStatsTxtRecordCount;
-};
-
-struct D2MonStatsTxtRun
-{
-    char unk0x00[0x34];
-    short nRun;
 };
 
 struct D2NecroSkeletonComponentStrc
@@ -1098,12 +1071,6 @@ struct Monster
 {
     unsigned char pad[40];
     AiState* ai;
-};
-
-struct ObjectData
-{
-    unsigned int unused;
-    unsigned char interact;
 };
 
 struct ObjectRecord
