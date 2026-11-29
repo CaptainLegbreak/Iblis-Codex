@@ -103,7 +103,7 @@ extern "C" const char gszFailedToUnlockMemorySurface[]; // 0x006FC284
 
 extern "C" const char gszFailedToLockMemorySurface[]; // 0x006FC2A4
 
-extern unsigned int gdwBitMasks[]; // 0x006CE268
+extern const unsigned int gdwBitMasks[]; // 0x006CE268
 
 extern D2D3DDeviceStrc* gpD3DDevice_00970E78; // 0x00970E78
 

@@ -75,7 +75,7 @@ int gbSpriteCacheInitialized; // 0x007D55DC
 
 int (__cdecl* gpfnQuitCallback)(); // 0x007D55EC
 
-extern unsigned int gdwBitMasks[]; // 0x006CE268
+extern const unsigned int gdwBitMasks[]; // 0x006CE268
 
 
 D2CelFileStrc* gpCursorCellFile; // 0x007D5594

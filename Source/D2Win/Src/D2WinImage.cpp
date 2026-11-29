@@ -134,7 +134,7 @@ int __stdcall CONTROL_AppendToList(D2WinControlStrc* pControl); // 0x004F9210
 
 int __stdcall IMAGE2_HandleMouseDown(SMSGHANDLER_PARAMS* pMsg);                                             // 0x004FD5D0
 
-extern unsigned int gdwBitMasks[];                                                                          // 0x006CE268
+extern const unsigned int gdwBitMasks[];                                                                          // 0x006CE268
 
 void __stdcall CONTROL_RemoveFromList(void* pArg); // 0x004F9310
 

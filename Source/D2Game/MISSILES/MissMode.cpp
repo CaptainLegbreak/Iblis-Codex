@@ -170,7 +170,7 @@ enum
 
 typedef int(__fastcall* MISSMODE_SRVDO)(D2GameStrc* pGame, D2UnitStrc* pMissile);
 
-extern unsigned int gdwBitMasks[]; // 0x006CE268
+extern const unsigned int gdwBitMasks[]; // 0x006CE268
 
 extern MISSMODE_SRVDO gpfnMissileSrvDoFunctions[]; // 0x0073C768
 

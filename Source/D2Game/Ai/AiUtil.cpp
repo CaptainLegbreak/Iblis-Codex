@@ -148,7 +148,7 @@ enum D2C_J07AiConstants
     TRAPMISSILE_AI_PARAM_DELAY = 2,
 };
 
-extern unsigned int gdwBitMasks[]; // 0x006CE268
+extern const unsigned int gdwBitMasks[]; // 0x006CE268
 
 
 unsigned int __fastcall AIUTIL_GetDistanceToCoordinates(D2UnitStrc* pUnit, int nX, int nY); // 0x005DC5C0

@@ -112,7 +112,7 @@ public:
 // data include under their addresses.
 
 extern D2DDPixelFormatStrc gtWantedFormat; // 0x0074C024
-extern unsigned int gdwBitMasks[]; // 0x006CE268
+extern const unsigned int gdwBitMasks[]; // 0x006CE268
 
 #define DD_CHECK(expr,message) { error=(expr); if(error) { D3DCORE_LogDDrawError(message,error); goto Fail; } }
 
