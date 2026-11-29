@@ -2976,13 +2976,11 @@
    "state": "included"
   },
   "Source/D2Common/DRLG/RoomTile.cpp": {
-   "bytes": 1684,
-   "definitions": 6,
-   "externs": [],
-   "fn_types": {},
-   "include": "gen/data/Source/D2Common/DRLG/RoomTile.inc",
+   "bytes": 0,
+   "definitions": 0,
    "lang": "cpp",
-   "state": "included"
+   "state": "sourced",
+   "sourced": 5
   },
   "Source/D2Common/DRLG/Maze.cpp": {
    "bytes": 0,
@@ -132325,20 +132323,66 @@
   },
   {
    "alias": false,
-   "cname": "gData_006EEFC8",
+   "cname": null,
    "declared": true,
-   "decorated": "?gaDrlgRoomTileLevelRanges@@3QBUD2UnkDrlgRoomTileStrc@@B",
+   "decorated": null,
    "file": "Source/D2Common/DRLG/RoomTile.cpp",
-   "form": "bytes",
-   "fwd": "extern \"C\" const struct d2data_006EEFC8_t gData_006EEFC8; // 0x006EEFC8",
-   "head": "extern \"C\" const struct d2data_006EEFC8_t gData_006EEFC8 = ",
+   "form": "declared",
+   "fwd": null,
+   "head": "extern const D2UnkDrlgRoomTileStrc gaDrlgRoomTileLevelRanges[37] = ",
    "name": "gaDrlgRoomTileLevelRanges",
    "pointers": [],
    "region": "rdata",
-   "size": 448,
-   "struct": "#pragma pack(push, 1)\nstruct d2data_006EEFC8_t\n{\n    unsigned char b0[448];\n};\n#pragma pack(pop)",
-   "tail": "; // 0x006EEFC8\n#pragma comment(linker, \"/alternatename:?gaDrlgRoomTileLevelRanges@@3QBUD2UnkDrlgRoomTileStrc@@B=_gData_006EEFC8\")",
-   "va": "0x006EEFC8"
+   "size": 444,
+   "struct": null,
+   "tail": "; // 0x006EEFC8",
+   "va": "0x006EEFC8",
+   "type": "D2UnkDrlgRoomTileStrc",
+   "stars": 0,
+   "fill": 37,
+   "model": {
+    "k": "arr",
+    "n": 37,
+    "size": 444,
+    "elem": {
+     "k": "struct",
+     "name": "D2UnkDrlgRoomTileStrc",
+     "size": 12,
+     "members": [
+      [
+       "nLevelId",
+       0,
+       {
+        "k": "prim",
+        "kind": "s",
+        "name": "int",
+        "size": 4
+       }
+      ],
+      [
+       "nArrayStartId",
+       4,
+       {
+        "k": "prim",
+        "kind": "s",
+        "name": "int",
+        "size": 4
+       }
+      ],
+      [
+       "nArrayEndId",
+       8,
+       {
+        "k": "prim",
+        "kind": "s",
+        "name": "int",
+        "size": 4
+       }
+      ]
+     ]
+    }
+   },
+   "sourced": true
   },
   {
    "alias": false,
@@ -132439,7 +132483,8 @@
    "struct": null,
    "tail": "; // 0x006EF188",
    "type": "D2UnkDrlgRoomTileStrc2",
-   "va": "0x006EF188"
+   "va": "0x006EF188",
+   "sourced": true
   },
   {
    "alias": false,
@@ -132490,24 +132535,8 @@
    "struct": null,
    "tail": "; // 0x006EF554",
    "type": "D2CoordStrc",
-   "va": "0x006EF554"
-  },
-  {
-   "alias": false,
-   "cname": "gData_006EF574",
-   "declared": false,
-   "decorated": null,
-   "file": "Source/D2Common/DRLG/RoomTile.cpp",
-   "form": "bytes",
-   "name": "gData_006EF574",
-   "pointers": [],
-   "region": "rdata",
-   "size": 4,
-   "va": "0x006EF574",
-   "fwd": "extern \"C\" const struct d2data_006EF574_t gData_006EF574; // 0x006EF574",
-   "struct": "#pragma pack(push, 1)\nstruct d2data_006EF574_t\n{\n    unsigned char b0[4];\n};\n#pragma pack(pop)",
-   "head": "extern \"C\" const struct d2data_006EF574_t gData_006EF574 = ",
-   "tail": "; // 0x006EF574"
+   "va": "0x006EF554",
+   "sourced": true
   },
   {
    "alias": false,
@@ -132543,7 +132572,8 @@
    "struct": null,
    "tail": "; // 0x006EF578",
    "type": "int",
-   "va": "0x006EF578"
+   "va": "0x006EF578",
+   "sourced": true
   },
   {
    "alias": false,
@@ -132574,7 +132604,8 @@
    "struct": null,
    "tail": "; // 0x006EF620",
    "type": "int",
-   "va": "0x006EF620"
+   "va": "0x006EF620",
+   "sourced": true
   },
   {
    "alias": false,
