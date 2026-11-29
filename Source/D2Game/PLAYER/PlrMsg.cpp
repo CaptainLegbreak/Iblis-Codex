@@ -276,9 +276,7 @@ struct D2GSPacketSrv26Args
 };
 
 
-extern "C" int __stdcall SUNIT_GetInteractInfo(D2UnitStrc* pUnit, int* pInteractUnitType, int* pInteractUnitGUID); // 0x00554100
-
-
+int __stdcall SUNIT_GetInteractInfo(D2UnitStrc* pUnit, int* pInteractUnitType, int* pInteractUnitGUID); // 0x00554100
 typedef void (__fastcall *ClientCallback)(D2ClientStrc*, void*);
 
 extern "C" void* __cdecl memcpy(void*, const void*, unsigned int);
