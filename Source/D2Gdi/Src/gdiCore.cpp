@@ -431,7 +431,7 @@ static void GDICORE_CreateBackBuffer(int nResolution)
         break;
     }
 
-    gnBufferWidth_007C9138 = nWidth;
+    gnRenderWidth = nWidth;
     gnRenderHeight = nHeight;
 
     D2BitmapInfoStrc tBitmapInfo;
@@ -447,7 +447,7 @@ static void GDICORE_CreateBackBuffer(int nResolution)
     ghBufferBitmap = CreateDIBSection(hDC, &tBitmapInfo, 0, &gpSurfaceBits, 0, 0);
     ReleaseDC(0, hDC);
 
-    gpBufferFuncs_007C914C->pfnSetBuffer(gpSurfaceBits, gnBufferWidth_007C9138, gnRenderHeight, 0);
+    gpBufferFuncs_007C914C->pfnSetBuffer(gpSurfaceBits, gnRenderWidth, gnRenderHeight, 0);
 }
 
 // 0x006C7C10
@@ -886,9 +886,9 @@ void __stdcall GDICORE_CelDrawHilight(int nUnused1, int nUnused2)
 // 0x006C88B0
 int __fastcall GDICORE_DrawAt(int nX, int nY)
 {
-    D2_ASSERT(nX > 0 && nX < gnStride_007C9138 - 80, 0x1AB);
+    D2_ASSERT(nX > 0 && nX < gnRenderWidth - 80, 0x1AB);
     D2_ASSERT(nY > 0 && nY < gnRenderHeight - 80, 0x1AC);
-    return CmpDoLensEffect(gpBuffer_007C9154 + nY * gnStride_007C9138 + nX, gnStride_007C9138);
+    return CmpDoLensEffect(gpBuffer_007C9154 + nY * gnRenderWidth + nX, gnRenderWidth);
 }
 
 // 0x006C8910
