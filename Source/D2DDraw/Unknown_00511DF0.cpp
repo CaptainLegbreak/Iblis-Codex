@@ -114,7 +114,7 @@ void __fastcall sub_00512250_DrawCel(D2GfxDataStrc* pContext, int nX, int nY, co
         return;
     if (sub_00511E80_ClipCel(pContext->pCel, nY, nX, &tOut, pClip))
         return;
-    CelDrawEx((D2CmpCelContextStrc*)pContext, nX, nY, tOut.nLeft, tOut.nRight, gpSurfaceBits,
+    CelDrawEx(pContext, nX, nY, tOut.nLeft, tOut.nRight, gpSurfaceBits,
         gnRenderHeight, gnRenderWidth, 0, DDCORE_GetDrawModePalette(nDrawMode, (int*)&pClip), tOut.nFirstRow, tOut.nRows, 0); // 0x00511D70
 }
 
@@ -136,7 +136,7 @@ int __fastcall sub_00511FB0_DrawImage(void* pData, int nX, int nY, unsigned int 
     if (nDrawMode == 7)
         pGammaTable = gpGfxPaletteView->pRemap;
 
-    CelDraw((D2CmpCelContextStrc*)pContext, nX, nY, gnDDrawClipLeft, gnDDrawClipRight,
+    CelDraw(pContext, nX, nY, gnDDrawClipLeft, gnDDrawClipRight,
         gpSurfaceBits, gnRenderHeight, gnRenderWidth, (int)pGammaTable, nCaps, (int)pPalette);
     return 1;
 }
@@ -156,7 +156,7 @@ void __fastcall sub_005123B0_DDrawDebugFillBackBuffer(int nX, int nY)
 
 struct D2CelStrc;
 
-int __stdcall D2CMPSpriteValidate(D2CmpSpriteContextStrc* context, int async, int flags); // 0x006001F0
+int __stdcall D2CMPSpriteValidate(D2GfxDataStrc* context, int async, int flags); // 0x006001F0
 int gnDDrawClipLeft;                                                                                // 0x0088129C
 
 // 0x005120A0
@@ -182,19 +182,19 @@ int __fastcall sub_005120A0_DrawImagePalette(void* pData, int nX, int nY, unsign
         if (nPalette)
             pPaletteTable = gpGfxPaletteView->pStandardShiftPalettes[nPalette];
 
-        CelDraw((D2CmpCelContextStrc*)pContext, nX, nY, gnDDrawClipLeft, gnDDrawClipRight,
+        CelDraw(pContext, nX, nY, gnDDrawClipLeft, gnDDrawClipRight,
             gpSurfaceBits, gnRenderHeight, gnRenderWidth, (int)pGammaTable, nCaps, (int)pPaletteTable);
     }
     return 1;
 }
 
 struct D2CelStrc;
-int __stdcall D2CMPSpriteValidate(D2CmpCelContextStrc*, int, int); // 0x006001F0
+int __stdcall D2CMPSpriteValidate(D2GfxDataStrc*, int, int); // 0x006001F0
 extern int gnRenderHeight; // 0x007C913C
 extern unsigned char* gpSurfaceBits; // 0x007C9154
 
 // 0x005121A0
-void __fastcall sub_005121A0_DrawClipped(D2CmpCelContextStrc* context, int x, int y, int top, int rows, int index)
+void __fastcall sub_005121A0_DrawClipped(D2GfxDataStrc* context, int x, int y, int top, int rows, int index)
 {
     if (!D2CMPSpriteValidate(context, 0, 1)) return;
     if (sub_00511E10_IsCelOffScreen(context->pCel, x, y, 0)) return;
@@ -203,11 +203,11 @@ void __fastcall sub_005121A0_DrawClipped(D2CmpCelContextStrc* context, int x, in
 }
 
 struct D2CelStrc;
-int __stdcall D2CMPSpriteValidate(D2CmpSpriteContextStrc* context, int async, int flags); // 0x006001F0
+int __stdcall D2CMPSpriteValidate(D2GfxDataStrc* context, int async, int flags); // 0x006001F0
 extern int* gpShadowTable_007C9150; // 0x007C9150
 
 // 0x005122E0
-void __fastcall sub_005122E0_DrawShadow(D2CmpCelContextStrc* pContext, int nX, int nY)
+void __fastcall sub_005122E0_DrawShadow(D2GfxDataStrc* pContext, int nX, int nY)
 {
     if (!D2CMPSpriteValidate(pContext, 0, 1))
         return;

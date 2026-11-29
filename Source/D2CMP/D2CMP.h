@@ -1,7 +1,8 @@
 #pragma once
 struct D2PoolSystemStrc;
 
-struct D2CmpPoolStrc;
+struct D2LRUCacheStrc;
+struct D2LRUNodeStrc;
 struct D2TileLibraryHashStrc;
 struct AsyncData;
 struct D2CriticalSectionStrc;
@@ -32,9 +33,11 @@ unsigned int __stdcall SStrHash(const char* szString, unsigned int nFlags, unsig
 void __fastcall ARCHIVE_CloseFile(void* hArchive, void* hFile); // 0x00516E84
 void __fastcall ARCHIVE_ReadFileToBuffer(void* hArchive, void* hFile, void* pBuffer, unsigned int dwBytesToRead); // 0x00516F85
 void __fastcall sub_0040B480(D2PoolSystemStrc* pMemPool, void* pMemory, const char* szFile, int nLine, int n0); // 0x0040B480
-void __fastcall LRUCacheInit(D2CmpPoolStrc* pPool, D2PoolSystemStrc* pMemPool, int nArg, void (__fastcall* pfnFree)(void*), int nBlocks); // 0x00609020
-void __fastcall LRUCacheRelease(D2CmpPoolStrc* pPool, void* pMemory); // 0x006092D0
-void __fastcall LRUCacheDestroy(D2CmpPoolStrc* pPool); // 0x006093E0
+void __fastcall LRUCacheInit(D2LRUCacheStrc* pCache, D2PoolSystemStrc* pMemPool, unsigned int nCostLimit, void (__fastcall* pfnRelease)(D2LRUNodeStrc*), unsigned int nNodes); // 0x00609020
+void __fastcall LRUCacheRelease(D2LRUCacheStrc* pCache, D2LRUNodeStrc* pNode); // 0x006092D0
+void __fastcall LRUCacheTouch(D2LRUCacheStrc* pCache, D2LRUNodeStrc* pNode); // 0x00609380
+void __fastcall LRUCacheDestroy(D2LRUCacheStrc* pCache); // 0x006093E0
+D2LRUNodeStrc* __fastcall LRUCacheAlloc(D2LRUCacheStrc* pCache, unsigned int nSize, void* pOwner); // 0x00609420
 void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
 void* __fastcall SubTileCompress(const void* pSrc, int* pLength); // 0x0060D430
 
@@ -263,18 +266,22 @@ struct D2CmpCacheListEntryStrc
 
 typedef void (__stdcall* D2CmpColorCallback)(unsigned int nColor);
 
-struct D2CmpPoolStrc
+// The LRU cache of LRUCache.cpp: a byte budget, its nodes, and the used and free lists.
+struct D2LRUCacheStrc
 {
-    union
-    {
-        unsigned char unk0x00[0x34];
-        struct
-        {
-            D2PoolSystemStrc* pMemPool;                                         // 0x00
-            unsigned int nTotal;                                    // 0x04
-            unsigned int nHits;                                     // 0x08
-        };
-    };
+    D2PoolSystemStrc* pMemPool;
+    unsigned int nCostLimit;
+    unsigned int nCostInUse;
+    unsigned int nNodesInUse;
+    D2LRUNodeStrc* pNodes;
+    unsigned int nNodes;
+    D2LRUNodeStrc* pUsedFirst;
+    D2LRUNodeStrc* pUsedLast;
+    D2LRUNodeStrc* pFreeFirst;
+    D2LRUNodeStrc* pFreeLast;
+    void (__fastcall* pfnRelease)(D2LRUNodeStrc*);
+    unsigned int nHits;
+    unsigned int nMisses;
 };
 
 struct D2CmpRGBStrc
