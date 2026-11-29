@@ -5658,3 +5658,6 @@ void __cdecl sub_006CB400_Nop()
 {
 }
 
+D2OsVersionInfoStrc gtVersionInfo; // 0x007A0528
+unsigned long gnThreadId; // 0x007A05F0
+int gnVersionValid; // 0x007A0644

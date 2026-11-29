@@ -83,18 +83,6 @@ D2ClientSoundStrc gaHintEntries[200];                                           
 
 int gbRandomSoundTest; // 0x007C5468
 
-struct D2TimedHintEntryStrc
-{
-    int unk0x00;
-    int nHintId;
-    int nKey;
-    char unk0x0C[0x20];
-    void* pSound;
-    int nState;
-};
-
-extern D2TimedHintNodeStrc* gpClientSoundList; // 0x007C5458
-
 int __fastcall SOUNDINST_IsSlotPlaying(void* pSound);                                                   // 0x004DFA40
 
 // 0x004B93F0
@@ -183,13 +171,13 @@ int __fastcall SOUNDINST_IsHintPlaying(int nKey)
 {
     if (nKey)
     {
-        D2TimedHintNodeStrc* pNode = gpClientSoundList;
+        D2SoundNodeStrc* pNode = gpSoundList_007C5458;
         while (pNode)
         {
-            D2TimedHintEntryStrc* pEntry = pNode->pEntry;
-            if (pEntry->nKey == nKey)
+            D2ClientSoundStrc* pEntry = pNode->pSound;
+            if (pEntry->nHandle == nKey)
             {
-                void* pSound = pEntry->pSound;
+                void* pSound = pEntry->pStream;
                 if (pSound && SOUNDINST_IsTypeOneSound(nKey) && SOUNDINST_IsSlotPlaying(pSound))
                 {
                     return 1;
@@ -223,10 +211,10 @@ void* __fastcall SOUNDINST_FindSoundHandle(int nHintId)
 int __fastcall VIEW_CountHintsForOwner(int nOwnerId)
 {
     int nCount = 0;
-    for (D2TimedHintNodeStrc* pNode = gpClientSoundList; pNode; pNode = pNode->pNext)
+    for (D2SoundNodeStrc* pNode = gpSoundList_007C5458; pNode; pNode = pNode->pNext)
     {
-        D2TimedHintEntryStrc* pEntry = pNode->pEntry;
-        if (SOUNDHDR_GetSoundRecord(pEntry->nHintId)->nGroupStart == nOwnerId && pEntry->nState == 1)
+        D2ClientSoundStrc* pEntry = pNode->pSound;
+        if (SOUNDHDR_GetSoundRecord(pEntry->nSoundId)->nGroupStart == nOwnerId && pEntry->nType == 1)
             nCount += 1;
     }
     return nCount;

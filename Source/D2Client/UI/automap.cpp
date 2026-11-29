@@ -10,6 +10,7 @@
 #include "D2TxtTables.h"
 #include "D2Unicode.h"
 #include "D2Win32Types.h"
+#include "D2GfxTypes.h"
 #include "D2StormTypes.h"
 #include "D2ClientTypes.h"
 #include "D2ClientUi.h"
@@ -2953,7 +2954,7 @@ void __fastcall AUTOMAP_DrawAutomapCells(D2AutomapCellStrc* pCell, D2AutomapDraw
             break;
         }
 
-        D2UiRectStrc tRect;
+        D2BoundsStrc tRect;
         switch (gnAutomapMode)
         {
         case 1:
@@ -4103,3 +4104,6 @@ int __fastcall AUTOMAP_RequestAtNearTarget(D2UnitStrc* pUnit, int nArg, int nArg
 }
 
 #include "gen/data/Source/D2Client/UI/automap.inc"
+
+int gnAutomapBaseX; // 0x007A5188
+int gnAutomapBaseY; // 0x007A518C

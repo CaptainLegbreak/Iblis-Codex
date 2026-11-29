@@ -4,7 +4,6 @@
 #include "D2LangApi.h"
 #include "D2HellApi.h"
 
-#pragma intrinsic(strcmp)
 
 struct D2PoolSystemStrc;
 struct D2ArchiveHandleStrc;

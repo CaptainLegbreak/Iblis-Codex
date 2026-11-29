@@ -917,8 +917,8 @@ int __stdcall MISSILE_GetMaxElemDamage(D2UnitStrc* pMissile, D2UnitStrc* pOwner,
 
 static inline D2MissilesTxt* GetMissileRecord(int nMissileId)
 {
-    if (nMissileId >= 0 && nMissileId < gpDataTables_00744304->nMissilesTxtRecordCount)
-        return &gpDataTables_00744304->pMissilesTxt[nMissileId];
+    if (nMissileId >= 0 && nMissileId < sgptDataTables->nMissilesTxtRecordCount)
+        return &sgptDataTables->pMissilesTxt[nMissileId];
     return 0;
 }
 

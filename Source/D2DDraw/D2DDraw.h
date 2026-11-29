@@ -18,7 +18,7 @@ extern void* ghRenderWindow; // 0x007C9140
 extern int gnRenderHeight; // 0x007C913C
 extern int gnRenderWidth; // 0x007C9138
 extern unsigned char* gpSurfaceBits; // 0x007C9154
-extern unsigned int gdwBitMasks[]; // 0x006CE268
+extern const unsigned int gdwBitMasks[]; // 0x006CE268
 extern unsigned long gdwVideoFlags; // 0x00881140
 extern void* ghRenderWindow; // 0x007C9140
 int __fastcall FOG_Free(void* pFree, const char* szFile, int nLine, int n0); // 0x0040B3C0

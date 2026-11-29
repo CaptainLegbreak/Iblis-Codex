@@ -13,7 +13,6 @@
 #include "D2LangApi.h"
 #include "D2CMPApi.h"
 
-#pragma function(memset)
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
@@ -99,7 +98,7 @@ struct D2WinControlStrc;
 
 extern "C" void* __cdecl memmove(void* pDst, const void* pSrc, unsigned int nSize);                         // 0x00683840
 
-extern unsigned int gdwBitMasks[];                                                                          // 0x006CE268
+extern const unsigned int gdwBitMasks[];                                                                          // 0x006CE268
 
 
 

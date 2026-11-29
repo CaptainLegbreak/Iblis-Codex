@@ -2255,7 +2255,6 @@ void __fastcall QUESTS_MapPresetSpawn(D2GameStrc* pGame, D2UnitStrc* pUnit, D2Ma
     }
 }
 
-#pragma function(memset)
 
 // 0x00545D40
 static inline void __stdcall QUESTS_InitQuestData(D2QuestDataStrc* pQuestData, D2GameStrc* pGame, int nChainNo, unsigned char nAct)
@@ -2329,7 +2328,6 @@ void __fastcall QUESTS_QuestInit(D2GameStrc* pGame)
     pGame->pQuestControl = pQuestInfo;
 }
 
-#pragma intrinsic(memset)
 
 // 0x00545FA0
 void __fastcall QUESTS_RemoveTimer(D2QuestDataStrc* pQuest, QUESTUPDATE pfUpdate)

@@ -3822,3 +3822,4 @@ void __fastcall NPCMENU_NpcInteractPacket(unsigned char nUnitType, int nUnitId, 
     gtNpcMenu.bGambleShop = 0;
 }
 
+unsigned long gdwTradeThrottleTick; // 0x007C0E48

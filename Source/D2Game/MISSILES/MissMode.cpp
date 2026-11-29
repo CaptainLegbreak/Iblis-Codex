@@ -170,7 +170,7 @@ enum
 
 typedef int(__fastcall* MISSMODE_SRVDO)(D2GameStrc* pGame, D2UnitStrc* pMissile);
 
-extern unsigned int gdwBitMasks[]; // 0x006CE268
+extern const unsigned int gdwBitMasks[]; // 0x006CE268
 
 extern MISSMODE_SRVDO gpfnMissileSrvDoFunctions[]; // 0x0073C768
 
@@ -4083,7 +4083,7 @@ static int MISSMODE_GetPierceFlags(D2UnitStrc* pMissile)
 }
 
 // 0x005ADAF0
-void __fastcall SKILLDESC_ToggleStateOffCallback(D2UnitStrc* pUnit, int nState, D2StatListStrc* pStatList)
+void __fastcall MISSMODE_ToggleStateOff(D2UnitStrc* pUnit, int nState, D2StatListStrc* pStatList)
 {
     STATES_ToggleState(pUnit, nState, 0);
 }
@@ -4103,7 +4103,7 @@ static void __fastcall MISSMODE_SetJustHitState(D2UnitStrc* pMissile, D2UnitStrc
 
     EVENT_SetEvent(pGame, pUnit, 0xC, nDelay, 0, 0);
     STATLIST_SetState(pStatList, STATE_JUSTHIT);
-    STATLIST_SetStatRemoveCallback(pStatList, SKILLDESC_ToggleStateOffCallback);
+    STATLIST_SetStatRemoveCallback(pStatList, MISSMODE_ToggleStateOff);
     D2COMMON_10475_PostStatToStatList(pUnit, pStatList, 1);
     STATES_ToggleState(pUnit, 0x56, 1);
 }

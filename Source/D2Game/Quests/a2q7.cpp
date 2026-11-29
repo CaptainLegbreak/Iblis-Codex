@@ -6,7 +6,6 @@
 #include "D2QuestData.h"
 #include "D2CommonApi.h"
 #include "D2ClientApi.h"
-#pragma function(memset)
 struct D2PoolSystemStrc;
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);                                // 0x00681EF0
 

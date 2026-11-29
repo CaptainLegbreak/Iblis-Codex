@@ -17,7 +17,6 @@
 #include "StormApi2.h"
 #include "D2ClientApi.h"
 #include "D2MultiApi.h"
-#pragma intrinsic(strlen)
 struct D2UnitStrc;
 struct D2ActiveRoomStrc;
 struct D2InventoryStrc;

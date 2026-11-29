@@ -6,7 +6,11 @@
 // each direction's data and the file's name.
 struct D2CmpSpriteFileStrc
 {
-    unsigned int dwFlags; // 0x00
+    union
+    {
+        unsigned int dwFlags; // 0x00
+        unsigned char nFlags; // 0x00: 1 the header was read, 2 a tile header
+    };
     unsigned int dwVersion; // 0x04
     unsigned int dwCompression; // 0x08
     unsigned int dwFormat; // 0x0C

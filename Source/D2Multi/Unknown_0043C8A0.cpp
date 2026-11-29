@@ -36,7 +36,6 @@ extern "C" int __cdecl fclose(FILE* pFile); // 0x00681FDC
 
 extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize);
 
-#pragma intrinsic(memcpy)
 
 
 extern const char gtCharSaveId[]; // 0x0070CCC8

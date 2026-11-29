@@ -1918,7 +1918,7 @@
     "void __fastcall SKILLS_EventCallback_ActiveState(D2GameStrc*, D2UnitStrc*, int, int); // 0x0056D790",
     "void __fastcall SKILLS_EventCallback_PeriodicSkillAura(D2GameStrc*, D2UnitStrc*, int, int); // 0x0056FCB0",
     "void __fastcall SKILLS_EventCallback_ItemAura(D2GameStrc*, D2UnitStrc*, int, int); // 0x0056FE40",
-    "void __fastcall MONSTERMODE_EventUpdateStatListExpirations(D2GameStrc* pGame, D2UnitStrc* pUnit, int nEventCustomId, int nEventCustomParam); // 0x00580800",
+    "void __fastcall PLRMODE_EventUpdateStatListsExpiration(D2GameStrc* pGame, D2UnitStrc* pUnit, int nEventCustomId, int nEventCustomParam); // 0x00580800",
     "void __fastcall D2GAME_EVENTS_StatRegen(D2GameStrc* pGame, D2UnitStrc* pUnit, int nEventCustomId, int nEventCustomParam); // 0x00580810",
     "void __fastcall PLRMODE_EventFreeHoverText(D2GameStrc* pGame, D2UnitStrc* pUnit, int nEventCustomId, int nEventCustomParam); // 0x00580B70",
     "void __fastcall PLRMODE_EventSynchronizePartyAndPets(D2GameStrc* pGame, D2UnitStrc* pUnit, int nEventCustomId, int nEventCustomParam); // 0x00580BE0",
@@ -2790,7 +2790,7 @@
    "bytes": 1864,
    "definitions": 10,
    "externs": [
-    "extern \"C\" void __cdecl sub_00646C00(); // 0x00646C00"
+    "int __fastcall SKILLS_CalcOtherSkillParamCallback(int nSkillId, int nParamId, int nUnused, void* pUserData); // 0x00646C00"
    ],
    "fn_types": {},
    "include": "gen/data/Source/D2Common/SKILLS/Skills.inc",
@@ -2805,12 +2805,12 @@
     "int __fastcall PATH_BackupTurn_Compute(D2PathInfoStrc*); // 0x00679E60",
     "int __fastcall PATH_Knockback_Client(D2PathInfoStrc*); // 0x00679FD0",
     "int __fastcall PATH_Straight_Compute(D2PathInfoStrc*); // 0x00679ED0",
-    "extern \"C\" void __cdecl sub_00679C80(); // 0x00679C80",
-    "extern \"C\" void __cdecl sub_00679E50(); // 0x00679E50",
-    "extern \"C\" void __cdecl sub_00679F70(); // 0x00679F70",
-    "extern \"C\" void __cdecl sub_0067A000(); // 0x0067A000",
-    "extern \"C\" void __cdecl sub_0067AD00(); // 0x0067AD00",
-    "extern \"C\" void __cdecl sub_0067C2D0(); // 0x0067C2D0"
+    "int __fastcall PATH_Toward(D2PathInfoStrc* pPathInfo); // 0x00679C80",
+    "int __fastcall PATH_RestartToward(D2PathInfoStrc* pPathInfo); // 0x00679E50",
+    "int __fastcall PATH_Leap(D2PathInfoStrc* pPathInfo); // 0x00679F70",
+    "int __fastcall PATH_Knockback_Server(D2PathInfoStrc* pPathInfo); // 0x0067A000",
+    "int __fastcall PATH_IdaStar(D2PathInfoStrc* pPathInfo); // 0x0067AD00",
+    "int __fastcall PATH_ComputePathOrSlideAlongObstacles(D2PathInfoStrc* pPathInfo); // 0x0067C2D0"
    ],
    "fn_types": {},
    "include": "gen/data/Source/D2Common/PATH/Path.inc",
@@ -2848,10 +2848,10 @@
    "bytes": 2444,
    "definitions": 8,
    "externs": [
-    "extern \"C\" void __cdecl sub_0065F470(); // 0x0065F470",
-    "extern \"C\" void __cdecl sub_0065F6A0(); // 0x0065F6A0",
-    "extern \"C\" void __cdecl sub_0065D220(); // 0x0065D220",
-    "extern \"C\" void __cdecl sub_0065DBC0(); // 0x0065DBC0"
+    "int __fastcall ITEMMODS_PropertyFunc11(int nType, D2UnitStrc* pUnit, D2UnitStrc* pItem, const D2PropertyStrc* pProperty, int nSet, short nStatId, int nLayer, int nValue, int nState, int fStatList, D2UnitStrc* pTargetUnit); // 0x0065F470",
+    "int __fastcall ITEMMODS_PropertyFunc19(int nType, D2UnitStrc* pUnit, D2UnitStrc* pItem, const D2PropertyStrc* pProperty, int nSet, short nStatId, int nLayer, int nValue, int nState, int fStatList, D2UnitStrc* pTargetUnit); // 0x0065F6A0",
+    "int __fastcall ITEMMODS_AssignSockets(int nType, D2UnitStrc* pUnit, D2UnitStrc* pItem, const D2PropertyStrc* ptProperty, int nStatId, int nApplyType, int nState, int fStatList, D2UnitStrc* pTargetUnit); // 0x0065D220",
+    "int __fastcall ITEMMODS_AssignChargedSkill(int nType, D2UnitStrc* pUnit, D2UnitStrc* pItem, const D2PropertyStrc* pProperty, int nStatId, int nApplyType, int nState, int fStatList, D2UnitStrc* pTargetUnit); // 0x0065DBC0"
    ],
    "fn_types": {},
    "include": "gen/data/Source/D2Common/ITEMS/ItemMods.inc",
@@ -3629,11 +3629,11 @@
    "bytes": 3440,
    "definitions": 19,
    "externs": [
-    "extern \"C\" void __cdecl sub_006760F0(); // 0x006760F0",
+    "int __fastcall DRLGOUTPLACE_PlaceAtLevelDefOffset(D2DrlgLevelLinkDataStrc* pLevelLinkData); // 0x006760F0",
     "int __fastcall DRLGOUTROOM_LinkLevelsByLevelCoords(D2DrlgLevelLinkDataStrc*); // 0x0067D830",
     "int __fastcall DRLGOUTROOM_LinkLevelsByLevelDef(D2DrlgLevelLinkDataStrc*); // 0x0067D8E0",
     "int __fastcall DRLGOUTROOM_LinkLevelsByOffsetCoords(D2DrlgLevelLinkDataStrc*); // 0x0067D980",
-    "extern \"C\" void __cdecl sub_00676AE0(); // 0x00676AE0"
+    "int __fastcall DRLGOUTPLACE_TryNextCenteredSide(D2DrlgLevelLinkDataStrc* pLevelLinkData); // 0x00676AE0"
    ],
    "fn_types": {},
    "include": "gen/data/Source/D2Common/DRLG/OutPlace.inc",
@@ -8225,7 +8225,7 @@
    "file": "Source/Storm/SOURCE/SSignature.cpp",
    "form": "declared",
    "fwd": null,
-   "head": "extern unsigned int gaCrc32Table_00708448[256] = ",
+   "head": "extern unsigned int gaCrc32Table[256] = ",
    "model": {
     "elem": {
      "k": "prim",
@@ -8237,7 +8237,7 @@
     "n": 256,
     "size": 1024
    },
-   "name": "gaCrc32Table_00708448",
+   "name": "gaCrc32Table",
    "pointers": [],
    "region": "data",
    "size": 1024,
@@ -48992,7 +48992,7 @@
    "alias": true,
    "cname": "gData_007246D8",
    "declared": true,
-   "decorated": "?gaKeyConfigButtons@@3PAUD2SliderButtonStrc@@A",
+   "decorated": "?gaKeyConfigButtons@@3PAUD2KeyConfigButtonStrc@@A",
    "file": "Source/D2Client/Unknown_004A43E0.cpp",
    "form": "bytes",
    "fwd": "extern \"C\" struct d2data_007246D8_t gData_007246D8; // 0x007246D8",
@@ -49028,8 +49028,8 @@
    "size": 78,
    "stars": 0,
    "struct": "#pragma pack(push, 1)\nstruct d2data_007246D8_t\n{\n    unsigned char b0[2];\n    const void* p1;\n    unsigned char b2[22];\n    const void* p3;\n    unsigned char b4[22];\n    const void* p5;\n    unsigned char b6[20];\n};\n#pragma pack(pop)",
-   "tail": "; // 0x007246D8\n#pragma comment(linker, \"/alternatename:?gaKeyConfigButtons@@3PAUD2SliderButtonStrc@@A=_gData_007246D8\")",
-   "type": "D2SliderButtonStrc",
+   "tail": "; // 0x007246D8\n#pragma comment(linker, \"/alternatename:?gaKeyConfigButtons@@3PAUD2KeyConfigButtonStrc@@A=_gData_007246D8\")",
+   "type": "D2KeyConfigButtonStrc",
    "va": "0x007246D8",
    "zero_tail": 2
   },
@@ -60339,7 +60339,7 @@
    "file": "Source/D2Client/UNIT/Missile.cpp",
    "form": "declared",
    "fwd": null,
-   "head": "extern const int gaRingOffsetY_006DB340[64] = ",
+   "head": "extern const int gaRingOffsetY[64] = ",
    "model": {
     "elem": {
      "k": "prim",
@@ -60351,7 +60351,7 @@
     "n": 64,
     "size": 256
    },
-   "name": "gaRingOffsetY_006DB340",
+   "name": "gaRingOffsetY",
    "pointers": [],
    "region": "rdata",
    "size": 256,
@@ -60369,7 +60369,7 @@
    "file": "Source/D2Client/UNIT/Missile.cpp",
    "form": "declared",
    "fwd": null,
-   "head": "extern const int gaRingOffsetX_006DB440[64] = ",
+   "head": "extern const int gaRingOffsetX[64] = ",
    "model": {
     "elem": {
      "k": "prim",
@@ -60381,7 +60381,7 @@
     "n": 64,
     "size": 256
    },
-   "name": "gaRingOffsetX_006DB440",
+   "name": "gaRingOffsetX",
    "pointers": [],
    "region": "rdata",
    "size": 256,
@@ -67524,7 +67524,7 @@
        "fn": true,
        "k": "ptr",
        "size": 4,
-       "spell": "void (__fastcall*)(D2GfxDataStrc* pData, int nPosX, int nPosY, void* pCropRect, int eDrawMode)"
+       "spell": "void (__fastcall*)(D2GfxDataStrc* pData, int nPosX, int nPosY, const D2BoundsStrc* pCropRect, int eDrawMode)"
       }
      ],
      [
@@ -68554,7 +68554,7 @@
        "fn": true,
        "k": "ptr",
        "size": 4,
-       "spell": "void (__fastcall*)(D2GfxDataStrc* pData, int nPosX, int nPosY, void* pCropRect, int eDrawMode)"
+       "spell": "void (__fastcall*)(D2GfxDataStrc* pData, int nPosX, int nPosY, const D2BoundsStrc* pCropRect, int eDrawMode)"
       }
      ],
      [
@@ -69553,7 +69553,7 @@
        "fn": true,
        "k": "ptr",
        "size": 4,
-       "spell": "void (__fastcall*)(D2GfxDataStrc* pData, int nPosX, int nPosY, void* pCropRect, int eDrawMode)"
+       "spell": "void (__fastcall*)(D2GfxDataStrc* pData, int nPosX, int nPosY, const D2BoundsStrc* pCropRect, int eDrawMode)"
       }
      ],
      [
@@ -70552,7 +70552,7 @@
        "fn": true,
        "k": "ptr",
        "size": 4,
-       "spell": "void (__fastcall*)(D2GfxDataStrc* pData, int nPosX, int nPosY, void* pCropRect, int eDrawMode)"
+       "spell": "void (__fastcall*)(D2GfxDataStrc* pData, int nPosX, int nPosY, const D2BoundsStrc* pCropRect, int eDrawMode)"
       }
      ],
      [
@@ -87641,7 +87641,7 @@
      48,
      "0x00580800",
      "queue_function",
-     "MONSTERMODE_EventUpdateStatListExpirations",
+     "PLRMODE_EventUpdateStatListsExpiration",
      0,
      "func"
     ],
@@ -113333,7 +113333,7 @@
      24,
      "0x00646C00",
      "queue_function",
-     "sub_00646C00",
+     "SKILLS_CalcOtherSkillParamCallback",
      0,
      "func"
     ],
@@ -113603,7 +113603,7 @@
      0,
      "0x0067AD00",
      "queue_function",
-     "sub_0067AD00",
+     "PATH_IdaStar",
      0,
      "func"
     ],
@@ -113619,7 +113619,7 @@
      8,
      "0x00679C80",
      "queue_function",
-     "sub_00679C80",
+     "PATH_Toward",
      0,
      "func"
     ],
@@ -113627,7 +113627,7 @@
      12,
      "0x00679E50",
      "queue_function",
-     "sub_00679E50",
+     "PATH_RestartToward",
      0,
      "func"
     ],
@@ -113635,7 +113635,7 @@
      20,
      "0x00679C80",
      "queue_function",
-     "sub_00679C80",
+     "PATH_Toward",
      0,
      "func"
     ],
@@ -113643,7 +113643,7 @@
      24,
      "0x00679C80",
      "queue_function",
-     "sub_00679C80",
+     "PATH_Toward",
      0,
      "func"
     ],
@@ -113659,7 +113659,7 @@
      32,
      "0x0067A000",
      "queue_function",
-     "sub_0067A000",
+     "PATH_Knockback_Server",
      0,
      "func"
     ],
@@ -113667,7 +113667,7 @@
      36,
      "0x00679F70",
      "queue_function",
-     "sub_00679F70",
+     "PATH_Leap",
      0,
      "func"
     ],
@@ -113691,7 +113691,7 @@
      52,
      "0x00679C80",
      "queue_function",
-     "sub_00679C80",
+     "PATH_Toward",
      0,
      "func"
     ],
@@ -113699,7 +113699,7 @@
      60,
      "0x0067C2D0",
      "queue_function",
-     "sub_0067C2D0",
+     "PATH_ComputePathOrSlideAlongObstacles",
      0,
      "func"
     ],
@@ -113707,7 +113707,7 @@
      64,
      "0x0067AD00",
      "queue_function",
-     "sub_0067AD00",
+     "PATH_IdaStar",
      0,
      "func"
     ]
@@ -114743,7 +114743,7 @@
      44,
      "0x0065F470",
      "queue_function",
-     "sub_0065F470",
+     "ITEMMODS_PropertyFunc11",
      0,
      "func"
     ],
@@ -114807,7 +114807,7 @@
      76,
      "0x0065F6A0",
      "queue_function",
-     "sub_0065F6A0",
+     "ITEMMODS_PropertyFunc19",
      0,
      "func"
     ],
@@ -116042,7 +116042,7 @@
      1064,
      "0x0065D220",
      "queue_function",
-     "sub_0065D220",
+     "ITEMMODS_AssignSockets",
      0,
      "func"
     ],
@@ -116074,7 +116074,7 @@
      1096,
      "0x0065E070",
      "source",
-     "sub_0065E070_AddStatTriple",
+     "ITEMMODS_AssignStatTriple",
      0,
      "func"
     ],
@@ -116082,7 +116082,7 @@
      1104,
      "0x0065E070",
      "source",
-     "sub_0065E070_AddStatTriple",
+     "ITEMMODS_AssignStatTriple",
      0,
      "func"
     ],
@@ -116922,7 +116922,7 @@
      1944,
      "0x0065DBC0",
      "queue_function",
-     "sub_0065DBC0",
+     "ITEMMODS_AssignChargedSkill",
      0,
      "func"
     ]
@@ -134251,7 +134251,7 @@
      0,
      "0x006760F0",
      "queue_function",
-     "sub_006760F0",
+     "DRLGOUTPLACE_PlaceAtLevelDefOffset",
      0,
      "func"
     ],
@@ -134394,7 +134394,7 @@
      0,
      "0x006760F0",
      "queue_function",
-     "sub_006760F0",
+     "DRLGOUTPLACE_PlaceAtLevelDefOffset",
      0,
      "func"
     ],
@@ -134402,7 +134402,7 @@
      16,
      "0x006760F0",
      "queue_function",
-     "sub_006760F0",
+     "DRLGOUTPLACE_PlaceAtLevelDefOffset",
      0,
      "func"
     ],
@@ -134506,7 +134506,7 @@
      0,
      "0x006760F0",
      "queue_function",
-     "sub_006760F0",
+     "DRLGOUTPLACE_PlaceAtLevelDefOffset",
      0,
      "func"
     ],
@@ -134546,7 +134546,7 @@
      80,
      "0x00676AE0",
      "queue_function",
-     "sub_00676AE0",
+     "DRLGOUTPLACE_TryNextCenteredSide",
      0,
      "func"
     ]
@@ -134626,7 +134626,7 @@
      0,
      "0x006760F0",
      "queue_function",
-     "sub_006760F0",
+     "DRLGOUTPLACE_PlaceAtLevelDefOffset",
      0,
      "func"
     ]
@@ -134706,7 +134706,7 @@
      0,
      "0x006760F0",
      "queue_function",
-     "sub_006760F0",
+     "DRLGOUTPLACE_PlaceAtLevelDefOffset",
      0,
      "func"
     ],
@@ -134714,7 +134714,7 @@
      16,
      "0x006760F0",
      "queue_function",
-     "sub_006760F0",
+     "DRLGOUTPLACE_PlaceAtLevelDefOffset",
      0,
      "func"
     ]
@@ -134794,7 +134794,7 @@
      0,
      "0x006760F0",
      "queue_function",
-     "sub_006760F0",
+     "DRLGOUTPLACE_PlaceAtLevelDefOffset",
      0,
      "func"
     ],
@@ -134898,7 +134898,7 @@
      0,
      "0x006760F0",
      "queue_function",
-     "sub_006760F0",
+     "DRLGOUTPLACE_PlaceAtLevelDefOffset",
      0,
      "func"
     ]
@@ -134978,7 +134978,7 @@
      0,
      "0x006760F0",
      "queue_function",
-     "sub_006760F0",
+     "DRLGOUTPLACE_PlaceAtLevelDefOffset",
      0,
      "func"
     ],
@@ -134986,7 +134986,7 @@
      16,
      "0x006760F0",
      "queue_function",
-     "sub_006760F0",
+     "DRLGOUTPLACE_PlaceAtLevelDefOffset",
      0,
      "func"
     ],

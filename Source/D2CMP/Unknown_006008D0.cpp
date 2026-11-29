@@ -28,7 +28,6 @@ extern "C" __declspec(noreturn) void __cdecl exit(int nCode);                   
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);
 extern "C" char* __cdecl strcpy(char* szDest, const char* szSource);
 extern "C" char* __cdecl strcat(char* szDest, const char* szSource);
-#pragma intrinsic(strcpy, strcat)
 unsigned char gaItemShiftMaps[9][105][256];                                                                 // 0x008ADBB8
 
 static D2TileRecordStrc* gpTileRecords; // 0x008ADBB4

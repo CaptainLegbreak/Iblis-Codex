@@ -317,7 +317,6 @@ int __fastcall CACHE_FreeCachedFile(void* pData, unsigned int nSize)
     return 1;
 }
 
-#pragma function(memset)
 
 // 0x005193E0
 int __cdecl CACHE_LoadCache()
@@ -512,7 +511,6 @@ loaded:
     return 1;
 }
 
-#pragma intrinsic(memset)
 
 // 0x005198C0
 void __cdecl CACHE_ResetCache()

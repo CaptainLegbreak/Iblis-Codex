@@ -75,7 +75,7 @@ int gbSpriteCacheInitialized; // 0x007D55DC
 
 int (__cdecl* gpfnQuitCallback)(); // 0x007D55EC
 
-extern unsigned int gdwBitMasks[]; // 0x006CE268
+extern const unsigned int gdwBitMasks[]; // 0x006CE268
 
 
 D2CelFileStrc* gpCursorCellFile; // 0x007D5594
@@ -290,6 +290,10 @@ void __fastcall WREGISTER_UnregisterCommands(void* hWnd, D2WinCommandRegisterStr
 int __fastcall LIST_Destroy(D2WinControlStrc* pControl);                                                    // 0x00506E60
 
 int __fastcall ACCOUNTLIST_Destroy(D2WinControlStrc* pControl);                                             // 0x00507AF0
+
+void __fastcall PROGRESSBAR_Destroy(void* pArg);                                                                    // 0x00507DB0
+
+void __fastcall SCROLLBAR_Destroy(D2WinScrollBarStrc* pScrollBar);                                                     // 0x00507EE0
 
 extern D2WinCommandRegisterStrc gatCommandRegister[0x21];                                          // 0x0072DC48
 

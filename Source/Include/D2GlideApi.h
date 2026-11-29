@@ -7,7 +7,6 @@ struct D2GfxSettingsStrc;
 struct D2GlideTileCacheStrc;
 struct tagPALETTEENTRY;
 
-void __fastcall SCROLLBAR_Destroy(void* pArg); // 0x00507EE0
 void __fastcall GLCORE_SetPalette(const tagPALETTEENTRY* pPalette); // 0x00509300
 unsigned int __fastcall GLCORE_GetPaletteColor(int nPaletteIndex); // 0x005093F0
 void __fastcall GLCORE_SetTextureCombineMode(int nTmu); // 0x00509460

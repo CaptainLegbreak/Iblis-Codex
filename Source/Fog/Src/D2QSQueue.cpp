@@ -1,27 +1,8 @@
 #include "Fog.h"
-#include "D2SysTypes.h"
+#include "D2QSQueue.h"
 #include "FogApi.h"
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
-
-struct D2QSMessageStrc;
-struct D2QSQueueStrc;
-
-struct D2QSMessageStrc
-{
-    unsigned short nLength;
-    unsigned char unk_02[2];
-    D2QSMessageStrc* pNext;
-    unsigned char pData[1];
-};
-
-struct D2QSQueueStrc
-{
-    int bOverflow;
-    D2CriticalSectionStrc tLock;
-    D2QSMessageStrc* pHead;
-    D2QSMessageStrc* pTail;
-};
 
 extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(D2CriticalSectionStrc* pCriticalSection);
 
