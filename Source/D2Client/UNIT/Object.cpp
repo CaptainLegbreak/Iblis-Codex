@@ -94,8 +94,6 @@ typedef char (__fastcall* D2ObjectClientFn)(D2UnitStrc* pUnit);
 
 
 
-extern D2DrlgActStrc* gpAct; // 0x007A0634
-
 extern D2ObjectClientFn gapfnObjectClientFn[];                                                     // 0x007277F0
 
 #define SEED_STEP_HIFIRST(pSeed, nOut) { const unsigned __int64 lSeed_ = (unsigned __int64)(pSeed)->nHighSeed + (unsigned __int64)(pSeed)->nLowSeed * 0x6AC690C5; (pSeed)->nHighSeed = (unsigned int)(lSeed_ >> 32); (pSeed)->nLowSeed = (unsigned int)lSeed_; nOut = (unsigned int)lSeed_; }
@@ -131,12 +129,6 @@ extern "C" char* __cdecl _strrev(char* szString); // 0x00687860
 
 
 D2BitBufferStrc* __cdecl MONSTER_GetQuestFlags(); // 0x004B32D0
-
-
-
-
-
-void __stdcall PATH_ClearPathingFlagAndPoints(D2DynamicPathStrc* pDynamicPath); // 0x00648730
 
 
 
