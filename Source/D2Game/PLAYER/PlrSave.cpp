@@ -290,8 +290,6 @@ D2SaveHeaderStrc* __fastcall CLIENTS_GetSaveHeader(D2ClientStrc* pClient); // 0x
 
 void __fastcall D2GAME_SetSaveLoadComplete(D2ClientStrc* pClient); // 0x00538F80
 
-extern "C" int __stdcall sub_00554100(D2UnitStrc* pUnit, int* pUnitType, int* pUnitGUID); // 0x00554100
-
 extern "C" void __fastcall CLIENTS_GetCharSaveTransactionToken(D2ClientStrc* pClient, unsigned int* pOut); // 0x00539300
 
 extern "C" void __fastcall CLIENTS_GetClientInfo(D2ClientStrc* pClient, unsigned int* pOut); // 0x00539310
@@ -1462,7 +1460,7 @@ int __fastcall D2GAME_SAVE_WriteFile(D2GameStrc* pGame, D2UnitStrc* pPlayer, con
     int bInteractsWithPlayer = 0;
     int nUnitType = 6;
     int nUnitGUID;
-    if (sub_00554100(pPlayer, &nUnitType, &nUnitGUID) && nUnitType == 0)
+    if (SUNIT_GetInteractInfo(pPlayer, &nUnitType, &nUnitGUID) && nUnitType == 0)
     {
         bInteractsWithPlayer = 1;
     }

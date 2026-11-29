@@ -8370,7 +8370,7 @@ address,name,source,alias
 0x00554070,SUNIT_GetTrackedSummonGUID,d2moo,
 0x005540A0,D2GAME_SetSparkChest,d2moo,
 0x005540D0,D2GAME_CheckIfSparklyChest,d2moo,
-0x00554100,sub_00554100,placeholder,
+0x00554100,SUNIT_GetInteractInfo,d2moo,
 0x00554120,SUNIT_SetInteractInfo,d2moo,
 0x00554190,SUNIT_ResetInteractInfo,d2moo,
 0x005541B0,SUNIT_IsDead,d2moo,
