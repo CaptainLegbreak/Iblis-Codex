@@ -617,6 +617,8 @@ Note for item 3, from lane 2: in inv_0048BC10 and inv_0048DD90 (lane 4's), the g
 
 ## Merge log (newest first)
 
+#543 (j296, 08:05 PT): fog-names-2 (lane 7); winctl-charsel, winctl-rest (lane 8); d2common-free, d2game-rest, small-decls-2 (lane 15); packet27 (lane 5); names-data-2 (lane 6); diffid-d2game-common-5 (lane 11); bulkrename-d2client-root (lane 12). Game.exe identical, 0 not all equal. Not taken (conflict): lane 6 names-data (names-data-2 may already cover it). Engine: lane 14's sync #48 merged.
+
 #542 (j295, 07:40 PT): **ob1-stack-2 (lane 12, lane 3's /Ob1 stack: every module now builds /Ob1)**; types-inv (lane 8); save-sections (lane 5); names-d2hell, names-small (lane 6); d2bnclient-names-2, main-net-names, renderer-names (lane 7); diffid-d2multi-4 (lane 11). Game.exe identical, 0 not all equal.
 
 #541 (j294, 07:20 PT): tdis-main, tdis-d2game-ext (lane 1); d2game-quests (lane 15); local-copies-d2common (lane 5); srp-member (lane 6); diffid-d2launch-4 (lane 11). Game.exe identical, 0 not all equal. Engine: lane 14's sync #47 merged.
