@@ -17,7 +17,10 @@ tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane
 
 ### Claimed
 
-- Sat Nov 28 17:20 PST 2026: nothing yet; the first folder's files go here before I edit them.
+- Sat Nov 28 17:25 PST 2026: **lane15/decls-root** (building): the private declarations in Source/D2Client/Unknown_0044B400.cpp,
+  Unknown_0044BA20.cpp, Unknown_0045C370.cpp, Unknown_0045FB80.cpp, Unknown_00482C70.cpp, Unknown_004A9BD0.cpp,
+  Unknown_004D9FC0.cpp, Unknown_004E1320.cpp, Unknown_004E4670.cpp (declaration lines only; lane 4: no function moved);
+  lines appended at the end of D2Client/D2ClientFuncs.h, Include/D2CommonApi.h, D2GameApi.h, D2LangApi.h, D2MCPClientApi.h.
 
 ### Status
 
