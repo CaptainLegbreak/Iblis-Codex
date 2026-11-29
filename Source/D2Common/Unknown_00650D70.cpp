@@ -56,7 +56,7 @@ int __stdcall STATLIST_AreUnitsAligned(D2UnitStrc* pUnit1, D2UnitStrc* pUnit2)
 }
 // 0x00650DD0
 // build: symbol ?BNDOWNLOAD_GetTime@* 0x00521B40
-static long BNDOWNLOAD_GetTime(long* pTime)
+static inline long BNDOWNLOAD_GetTime(long* pTime)
 {
     return _time32(pTime);
 }

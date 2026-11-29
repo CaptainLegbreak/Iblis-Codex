@@ -101,7 +101,7 @@ static inline unsigned int SEED_RollRandomNumber_Inline(D2SeedStrc* pSeed)
 }
 
 // 0x0067A630
-static void PATH_IDAStar_GetNextNeighborIndex(D2PathIDAStarNodeStrc* pNode, D2PathIDAStarContextStrc* pContext)
+static inline void PATH_IDAStar_GetNextNeighborIndex(D2PathIDAStarNodeStrc* pNode, D2PathIDAStarContextStrc* pContext)
 {
     if (pContext->bRandomDirection)
     {

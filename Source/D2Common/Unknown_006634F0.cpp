@@ -344,7 +344,7 @@ int __fastcall MONSTERS_HirelingInit(int bExpansion, D2UnitStrc* pMonster, int n
 }
 
 // 0x00663A10
-static int ITEMS_GetSetBonusCount(unsigned int nSetItemMask)
+static inline int ITEMS_GetSetBonusCount(unsigned int nSetItemMask)
 {
     if (nSetItemMask >= sizeof(gnSetMaskToBonusMappingTable) / sizeof(gnSetMaskToBonusMappingTable[0]))
         return 0;

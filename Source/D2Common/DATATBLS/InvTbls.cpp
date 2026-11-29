@@ -141,7 +141,7 @@ void __fastcall DATATBLS_UnloadInventoryTxt()
 }
 
 // 0x0065C140
-static D2Table96D4F4Record* DATATBLS_GetInventoryRecord(unsigned int nIndex)
+static inline D2Table96D4F4Record* DATATBLS_GetInventoryRecord(unsigned int nIndex)
 {
     T4_ASSERT(gpTable96D4F4, 127);
 

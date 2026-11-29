@@ -174,7 +174,7 @@ extern "C" const char gszMissileTblsSourceFile[];                               
 void* __stdcall DATATBLS_CompileTxt(void* hArchive, const char* szName, D2BinFieldStrc* pTbl, int* pRecordCount, int nRecordSize);// 0x006122F0
 void __fastcall DATATBLS_GetBinFileHandle(void* hArchive, const char* szFile, char** ppFileHandle, int* pSize, int* pSizeEx);// 0x00613E90
 
-static D2MissilesTxt* DATATBLS_GetMissilesTxtRecord(int nMissileId)
+static inline D2MissilesTxt* DATATBLS_GetMissilesTxtRecord(int nMissileId)
 {
     if (nMissileId >= 0 && nMissileId < sgptDataTables->nMissilesTxtRecordCount)
     {
@@ -190,7 +190,7 @@ static D2MissilesTxt* DATATBLS_GetMissilesTxtRecord(int nMissileId)
 
 
 // 0x006617B0
-static void DATATBLS_TextToLinkCode(const char* szText, char* szCode)
+static inline void DATATBLS_TextToLinkCode(const char* szText, char* szCode)
 {
     if (!szText[0])
     {
@@ -618,7 +618,7 @@ void __fastcall DATATBLS_UnloadMissilesTxt()
 }
 
 // This one reads the tables record itself; DATATBLS_GetMissilesTxtRecord above goes through sgptDataTables.
-static D2MissilesTxt* DATATBLS_GetMissilesTxtRecordFromTables(int nMissileId)
+static inline D2MissilesTxt* DATATBLS_GetMissilesTxtRecordFromTables(int nMissileId)
 {
     if (nMissileId >= 0 && nMissileId < sgtDataTables.nMissilesTxtRecordCount)
     {

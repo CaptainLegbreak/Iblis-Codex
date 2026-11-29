@@ -211,7 +211,7 @@ D2DrlgRoomStrc* __fastcall DRLGOUTPLACE_CreateOutdoorRoomEx(D2DrlgLevelStrc* pLe
 }
 
 // 0x0067D5D0
-static void DRLGOUTROOM_FreeOutdoorRoomGrids(D2PoolSystemStrc* pMemPool, D2DrlgOutdoorRoomStrc* pOutdoor)
+static inline void DRLGOUTROOM_FreeOutdoorRoomGrids(D2PoolSystemStrc* pMemPool, D2DrlgOutdoorRoomStrc* pOutdoor)
 {
     DRLGGRID_FreeGrid(pMemPool, &pOutdoor->pTileTypeGrid);
     DRLGGRID_FreeGrid(pMemPool, &pOutdoor->tGrid14);

@@ -44,8 +44,7 @@ D2MonPresetTxt* __stdcall DATATBLS_GetMonPresetTxtActSection(int nAct, int* pnRe
 
 int __fastcall DATATBLS_GetSuperUniquesTxtRecordCount(); // 0x00655710
 
-// Kept noinline: DRLGPRESET_ParseDS1File (0x00665950) calls it twice out of line in the image, and inlining it here changes that caller.
-__declspec(noinline) int __fastcall SKILLDESC_ValidateMonsterId(int nMonsterId); // 0x004E6C50
+int __fastcall SKILLDESC_ValidateMonsterId(int nMonsterId); // 0x004E6C50
 
 int __fastcall DRLGPRESET_MapTileType(int nId);                                                             // 0x0066D7F0
 
@@ -312,7 +311,7 @@ static inline int sub_IsSubstMethod(int nSubstMethod)
 }
 
 // 0x00665810
-static void DRLGPRESET_CopyCodePadded(D2PresetCodeStrc* pDst, const char* pSrc)
+static inline void DRLGPRESET_CopyCodePadded(D2PresetCodeStrc* pDst, const char* pSrc)
 {
     if (!pSrc[0])
     {
@@ -377,7 +376,7 @@ void __fastcall sub_M107_Emit_00665900(int* pTileTypes, int nCount, int bMap)
 }
 
 // 0x006658E0
-int __stdcall DRLGPRESET_GetObjectIndexFromObjPreset(unsigned char nAct, int nUnitId)
+inline int __stdcall DRLGPRESET_GetObjectIndexFromObjPreset(unsigned char nAct, int nUnitId)
 {
     return gnPresetObjectIndices[nAct][nUnitId];
 }
@@ -720,7 +719,7 @@ int __fastcall SKILLDESC_ValidateMonsterId(int nMonsterId)
     return nMonsterId / sgptDataTables->nMonStatsTxtRecordCount;
 }
 
-static int DRLGPRESET_IsTileInsideCoord(D2DrlgCoordStrc* pDrlgCoord, D2DrlgRoomStrc* pDrlgRoom, D2DrlgTileDataStrc* pTileData)
+static inline int DRLGPRESET_IsTileInsideCoord(D2DrlgCoordStrc* pDrlgCoord, D2DrlgRoomStrc* pDrlgRoom, D2DrlgTileDataStrc* pTileData)
 {
     const int nX = pDrlgRoom->pDrlgCoord.nPosX + pTileData->nPosX;
     const int nY = pDrlgRoom->pDrlgCoord.nPosY + pTileData->nPosY;
@@ -800,14 +799,14 @@ D2MapAIStrc* __fastcall DRLGPRESET_ChangeMapAI(D2MapAIStrc** ppMapAI1, D2MapAISt
 }
 
 // 0x00666130
-void __fastcall DRLGPRESET_FreeMapAI(D2PoolSystemStrc* pMemPool, D2MapAIStrc* pMapAI)
+inline void __fastcall DRLGPRESET_FreeMapAI(D2PoolSystemStrc* pMemPool, D2MapAIStrc* pMapAI)
 {
     sub_0040B480(pMemPool, pMapAI->pPosition, ".\\DRLG\\Preset.cpp", 1431, 0);
     sub_0040B480(pMemPool, pMapAI, ".\\DRLG\\Preset.cpp", 1432, 0);
 }
 
 // 0x00666170
-static void __stdcall DRLGPRESET_AddSpawnedObjectPresetUnit(D2DrlgMapStrc* pDrlgMap, D2PoolSystemStrc* pMemPool, int nIndex, int nX, int nY)
+static inline void __stdcall DRLGPRESET_AddSpawnedObjectPresetUnit(D2DrlgMapStrc* pDrlgMap, D2PoolSystemStrc* pMemPool, int nIndex, int nX, int nY)
 {
     D2PresetUnitStrc* pPresetUnit = DRLGROOM_AllocPresetUnit(0, pMemPool, 2, nIndex, 0, nX, nY);
     pPresetUnit->bSpawned |= 1;
@@ -1621,7 +1620,7 @@ D2PresetUnitStrc* __fastcall DRLGPRESET_CopyPresetUnit(D2PoolSystemStrc* pMemPoo
 }
 
 // 0x006675D0
-void __fastcall DRLGPRESET_FreePresetUnit(D2PoolSystemStrc* pMemPool, D2PresetUnitStrc* pPresetUnit)
+inline void __fastcall DRLGPRESET_FreePresetUnit(D2PoolSystemStrc* pMemPool, D2PresetUnitStrc* pPresetUnit)
 {
     if (pPresetUnit->pMapAI)
     {

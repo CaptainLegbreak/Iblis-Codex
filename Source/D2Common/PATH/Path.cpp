@@ -262,7 +262,7 @@ void __fastcall PATH_CheckPathInRoom(D2DynamicPathStrc* pDynamicPath)
 }
 
 // 0x00648020
-static void __stdcall PATH_GetTablePair(int b, int a, int* pOut1, int* pOut2)
+static inline void __stdcall PATH_GetTablePair(int b, int a, int* pOut1, int* pOut2)
 {
     *pOut1 = gaOffsetsForSnappingToCardinalDirection[a + PATH_SNAP_CENTER][b + PATH_SNAP_CENTER];
     *pOut2 = gaOffsetsForSnappingToCardinalDirection[b + PATH_SNAP_CENTER][a + PATH_SNAP_CENTER];
@@ -732,7 +732,7 @@ void __stdcall PATH_SetVelocity(D2DynamicPathStrc* pDynamicPath, int nVelocity, 
 }
 
 // 0x00649F50
-void __stdcall D2Common_10228(D2UnitStrc* pUnit)
+inline void __stdcall D2Common_10228(D2UnitStrc* pUnit)
 {
     if (pUnit->pDynamicPath)
     {
@@ -1915,7 +1915,7 @@ void __stdcall PATH_SetType(D2DynamicPathStrc* ptPath, int eType)
     D2_ASSERT((eType != 4) || (ptPath->bDistMax < 78), 0x873);
 }
 
-int __stdcall PATH_GetFootprintCollisionMask(D2DynamicPathStrc* pDynamicPath)
+inline int __stdcall PATH_GetFootprintCollisionMask(D2DynamicPathStrc* pDynamicPath)
 {
     if (!pDynamicPath)
     {

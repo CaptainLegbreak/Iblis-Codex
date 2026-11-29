@@ -522,7 +522,7 @@ unsigned int __fastcall DRLGROOM_CheckMazeRoomOutdoorFlag(D2DrlgRoomStrc* pDrlgR
 }
 
 // 0x0066BAA0
-unsigned int __fastcall DRLGROOM_CheckWaypointFlags(D2DrlgRoomStrc* pDrlgRoom)
+inline unsigned int __fastcall DRLGROOM_CheckWaypointFlags(D2DrlgRoomStrc* pDrlgRoom)
 {
     return pDrlgRoom->dwFlags & 0x30000;
 }

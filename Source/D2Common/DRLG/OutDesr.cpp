@@ -278,7 +278,7 @@ static void DRLGOUTDESR_PlaceDryHillsVariants(D2DrlgLevelStrc* pLevel)
 }
 
 // 0x0067F7A0
-static void DRLGOUTDESR_PlaceFarOasisVariants(D2DrlgLevelStrc* pLevel)
+static inline void DRLGOUTDESR_PlaceFarOasisVariants(D2DrlgLevelStrc* pLevel)
 {
     const int nLevelPrestIds[] = { 0x18C, 0x18D };
     DRLGOUTDESR_PlacePresetVariants(nLevelPrestIds, 2, 0, pLevel);

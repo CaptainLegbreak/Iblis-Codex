@@ -437,7 +437,7 @@ unsigned short __fastcall DATATBLS_GetStringIdFromReferenceString(char* szRefere
     return nIndex;
 }
 
-static int DATATBLS_GetMaxLevelFromTable(D2ExperienceDataTbl* pExperienceTxt, int nClass)
+static inline int DATATBLS_GetMaxLevelFromTable(D2ExperienceDataTbl* pExperienceTxt, int nClass)
 {
     if (nClass < 0 || nClass >= 7)
     {
@@ -550,7 +550,7 @@ int __fastcall DATATBLS_GetSkillsCalcParamCount(int nValue)
 }
 
 // 0x00611760
-static void DATATBLS_MakeCalcCode(const char* szText, char* szCode)
+static inline void DATATBLS_MakeCalcCode(const char* szText, char* szCode)
 {
     if (!szText[0])
     {
@@ -849,9 +849,8 @@ static void DATATBLS_GetItemDebugName(char* buffer, int length, int id)
     }
 }
 
-// Kept noinline: a static whose callers here pass its arguments in registers (the #368 case).
 // 0x00612030
-static __declspec(noinline) void DATATBLS_GetMissileDebugName(char* buffer, int length, int id)
+static void DATATBLS_GetMissileDebugName(char* buffer, int length, int id)
 {
     if (length > 0)
     {
@@ -1190,7 +1189,7 @@ static void DATATBLS_LoadSomeTxts(void* hArchive)
     }
 }
 
-static void DATATBLS_UnloadBinInline(void* pBinFile)
+static inline void DATATBLS_UnloadBinInline(void* pBinFile)
 {
     if (pBinFile)
     {
