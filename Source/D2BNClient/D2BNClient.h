@@ -151,7 +151,7 @@ typedef unsigned int size_t;
 struct D2CDKeyInfoStrc;
 void __fastcall sub_00518BC0_Field00(void* pArg); // 0x00518BC0
 void __cdecl BNDOWNLOAD_LogPrintf(const char* szFormat, ...); // 0x00518D40
-void __cdecl sub_00519000_InitCryptTable(); // 0x00519000
+void __cdecl CACHE_InitCryptTable(); // 0x00519000
 void __cdecl CACHE_FreeCache(); // 0x00519300
 int __fastcall CACHE_FreeCachedFile(void* pData, unsigned int nSize); // 0x005193C0
 int __fastcall CACHE_LoadCachedFile(const char* szName,D2FileTimeStrc* time,void** data,unsigned int* size); // 0x00519920
@@ -177,7 +177,7 @@ int __fastcall BNSEND_GetReadUserDataReply(unsigned int nKeys, unsigned int nCoo
 int __fastcall BNSEND_SetEmail(const char* szEmail); // 0x0051BA00
 int __fastcall BNSEND_ResetPassword(const char* szAccountName, const char* szEmail); // 0x0051BAA0
 int __fastcall BNSEND_ChangeEmail(const char* first,const char* second,const char* third); // 0x0051BB90
-int __cdecl sub_0051BEC0_IsExpansion(); // 0x0051BEC0
+int __cdecl BNCLIENT_IsExpansion(); // 0x0051BEC0
 void __fastcall BNSEND_GetDnsPending(int* pState); // 0x0051C210
 int __fastcall BNSEND_Logon(const char* szName, const char* szPassword); // 0x0051C240
 int __cdecl BNSEND_GetLogonResult(); // 0x0051C290
