@@ -62132,7 +62132,7 @@
     {
      "va": "0x0061AD30",
      "length": 25,
-     "name": "D2Common_10096"
+     "name": "DUNGEON_GetRoomCoordListAtSubtile"
     },
     {
      "va": "0x0061AD50",
@@ -66205,7 +66205,7 @@
     {
      "va": "0x0063E6B0",
      "length": 205,
-     "name": "?D2Common_11050@@YGHPAUD2UnitStrc@@H@Z"
+     "name": "?MONSTERS_GetModeMissile@@YGHPAUD2UnitStrc@@H@Z"
     },
     {
      "va": "0x0063E780",
@@ -66310,7 +66310,7 @@
     {
      "va": "0x0063EC70",
      "length": 328,
-     "name": "?D2Common_11063@@YGHPAUD2ActiveRoomStrc@@H@Z"
+     "name": "?MONSTERS_GetMonsterIdForLevel@@YGHPAUD2ActiveRoomStrc@@H@Z"
     },
     {
      "va": "0x0063EDC0",
@@ -66802,7 +66802,7 @@
     {
      "va": "0x00641530",
      "length": 416,
-     "name": "?D2Common_10399@@YGHPAUD2UnitStrc@@0@Z"
+     "name": "?UNITS_GetDistanceToOtherUnit@@YGHPAUD2UnitStrc@@0@Z"
     },
     {
      "va": "0x006416D0",

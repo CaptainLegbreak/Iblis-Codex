@@ -1078,7 +1078,7 @@ void __fastcall AITHINK_Fn082_InvisoSpawner(D2GameStrc* pGame, D2UnitStrc* pUnit
         if (pAiControl->dwAiParam[0] <= pGame->dwGameFrame)
         {
             D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pUnit);
-            int nMonsterId = D2Common_11063(pRoom, ValidateMonsterId(96));
+            int nMonsterId = MONSTERS_GetMonsterIdForLevel(pRoom, ValidateMonsterId(96));
             int nX;
             int nY;
             if (MONSTERREGION_FindSpawnLocation(pGame, pRoom, 0, nMonsterId, &nX, &nY, 0))
@@ -3122,7 +3122,7 @@ int __fastcall D2GAME_AI_PetMove(D2GameStrc* pGame, D2UnitStrc* pOwner, D2UnitSt
     case 3:
         {
             D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pOwner);
-            D2RoomCoordListStrc* pCoords = D2Common_10096(pRoom, CLIENTS_GetUnitX(pOwner), CLIENTS_GetUnitY(pOwner));
+            D2RoomCoordListStrc* pCoords = DUNGEON_GetRoomCoordListAtSubtile(pRoom, CLIENTS_GetUnitX(pOwner), CLIENTS_GetUnitY(pOwner));
             int nSpawnX;
             int nSpawnY;
             if (!MONSTERREGION_FindSpawnLocation(pGame, pRoom, pCoords, GetMonsterId(363), &nSpawnX, &nSpawnY, 0)) break;
@@ -8927,7 +8927,7 @@ void __fastcall AITHINK_Fn128_Nihlathak(D2GameStrc* pGame, D2UnitStrc* pUnit, D2
             const int nMonsterId = MONSTERS_ValidateMonsterId(MONSTER_EVILHUT);
             if (MONSTERSPAWN_CanSpawnAtSpawnerExit(nMonsterId, UNITS_GetRoom(pUnit), CLIENTS_GetUnitX(pUnit), CLIENTS_GetUnitY(pUnit), 0))
             {
-                pAiTickParam->pAiControl->nMinionSpawnClassId = D2Common_11063(UNITS_GetRoom(pUnit), MONSTERS_ValidateMonsterId(MONSTER_MINION1));
+                pAiTickParam->pAiControl->nMinionSpawnClassId = MONSTERS_GetMonsterIdForLevel(UNITS_GetRoom(pUnit), MONSTERS_ValidateMonsterId(MONSTER_MINION1));
                 AITACTICS_UseSkill(pGame, pUnit, pMonStatsTxt->nSkillMode[4], pMonStatsTxt->nSkill[4], pTarget, 0, 0);
                 return;
             }

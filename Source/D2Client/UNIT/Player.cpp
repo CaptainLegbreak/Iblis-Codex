@@ -1181,7 +1181,7 @@ static void __stdcall PLAYER_OperateObject(int nObjectIdArg, D2PlayerCmdStrc* pC
 // 0x004619E0
 static void PLAYER_InteractWithTarget(D2PlayerCmdStrc* pCmd, int nTargetId)
 {
-    switch (D2Common_10399(pCmd->pTarget, pCmd->pPlayer))
+    switch (UNITS_GetDistanceToOtherUnit(pCmd->pTarget, pCmd->pPlayer))
     {
     case 0:
     case 1:
@@ -1419,7 +1419,7 @@ static void __stdcall PLAYER_InteractWithUnit(int nUnitType, int nUnitId, D2Play
         {
             if (pCmd->dwFlags & 8)
                 return;
-            if (D2Common_10399(pTarget, pCmd->pPlayer) > 4 || UNITS_TestCollisionBetweenInteractingUnits(pCmd->pPlayer, pCmd->pTarget, 0x804))
+            if (UNITS_GetDistanceToOtherUnit(pTarget, pCmd->pPlayer) > 4 || UNITS_TestCollisionBetweenInteractingUnits(pCmd->pPlayer, pCmd->pTarget, 0x804))
             {
                 if (PLAYER_IsPendingMode(nUnitType, nUnitId))
                     return;
@@ -1434,7 +1434,7 @@ static void __stdcall PLAYER_InteractWithUnit(int nUnitType, int nUnitId, D2Play
         }
         case UNIT_PLAYER:
         {
-            if (D2Common_10399(pTarget, pCmd->pPlayer) <= 4 && !UNITS_TestCollisionBetweenInteractingUnits(pCmd->pPlayer, pCmd->pTarget, 0x804))
+            if (UNITS_GetDistanceToOtherUnit(pTarget, pCmd->pPlayer) <= 4 && !UNITS_TestCollisionBetweenInteractingUnits(pCmd->pPlayer, pCmd->pTarget, 0x804))
             {
                 UNITMODE_DoUnitAction(0x13, pCmd->pPlayer, nUnitType, nUnitId, 0);
                 return;
@@ -1447,7 +1447,7 @@ static void __stdcall PLAYER_InteractWithUnit(int nUnitType, int nUnitId, D2Play
         {
             if (GAME_GetCurrentTime() < GAME_GetInteractDeadline())
                 return;
-            if (D2Common_10399(pCmd->pTarget, pCmd->pPlayer) > 4)
+            if (UNITS_GetDistanceToOtherUnit(pCmd->pTarget, pCmd->pPlayer) > 4)
             {
                 UNITMODE_DoUnitAction(pCmd->nMode, pCmd->pPlayer, nUnitType, nUnitId, 0);
                 PLAYER_SetPlayerMode(0x13, pCmd->pPlayer, nUnitType, nUnitId);
@@ -1496,7 +1496,7 @@ check_range:
         }
     }
 
-    if (D2Common_10399(pCmd->pTarget, pCmd->pPlayer) > nRange)
+    if (UNITS_GetDistanceToOtherUnit(pCmd->pTarget, pCmd->pPlayer) > nRange)
     {
         UNITMODE_DoUnitAction(pCmd->nMode, pCmd->pPlayer, nUnitType, nUnitId, 0);
         D2UnitStrc* pPlayer = pCmd->pPlayer;

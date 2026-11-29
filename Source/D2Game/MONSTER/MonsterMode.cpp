@@ -780,7 +780,7 @@ int __fastcall MONSTERMODE_CreateMonsterMissile(D2GameStrc* pGame, D2UnitStrc* p
         return 0;
     }
 
-    const int nMissileId = D2Common_11050(pUnit, nParam);
+    const int nMissileId = MONSTERS_GetModeMissile(pUnit, nParam);
     if (nMissileId < 0)
     {
         return 0;

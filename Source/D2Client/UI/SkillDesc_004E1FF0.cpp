@@ -437,7 +437,7 @@ int __fastcall SKILLDESC_CltDoPrgState(D2UnitStrc* pUnit, int nSkillId, int nSki
     }
     UNITS_SetAnimationFrame(pUnit, 8);
     pUnit->dwFrameCountPrecise = 0x500;
-    D2COMMON_10476(pStatList, 7);
+    STATLIST_SetListExpireFrame(pStatList, 7);
     return 1;
 }
 

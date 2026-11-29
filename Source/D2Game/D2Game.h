@@ -107,7 +107,7 @@ D2ObjectsTxt* __stdcall UNITS_GetObjectTxtRecordFromObject(D2UnitStrc* pUnit); /
 D2QualityItemDataTbl* __fastcall DATATBLS_GetQualityItemDataTables(); // 0x00636B10
 D2QualityItemsTxt* __stdcall DATATBLS_GetQualityItemsTxtRecord(int nIndex); // 0x00636B20
 D2RareAffixDataTbl* __fastcall DATATBLS_GetRareAffixDataTables(); // 0x00634250
-D2RoomCoordListStrc* __stdcall D2Common_10096(D2ActiveRoomStrc* pRoom, int nX, int nY); // 0x0061AD30
+D2RoomCoordListStrc* __stdcall DUNGEON_GetRoomCoordListAtSubtile(D2ActiveRoomStrc* pRoom, int nX, int nY); // 0x0061AD30
 D2ShrinesTxt* __stdcall UNITS_GetShrineTxtRecordFromObject(D2UnitStrc* pUnit); // 0x00621B70
 D2SkillStrc* __fastcall SKILLS_GetSkillById(D2UnitStrc* pUnit, int nSkillId, int nOwnerGUID); // 0x006439B0
 D2StatListStrc* __stdcall STATLIST_GetStatListFromUnitStateOrFlag(D2UnitStrc* pUnit, int nState, int nFlag); // 0x00625790
@@ -321,7 +321,7 @@ int __stdcall D2COMMON_11039_CheckWeaponIsMissileBased(D2UnitStrc* pUnit, int* p
 int __stdcall D2COMMON_11068_GetCompInfo(D2UnitStrc* pMonster, int nComponent); // 0x006647C0
 int __stdcall DUNGEON_CheckMazeRoomOutdoorFlag(D2ActiveRoomStrc* ptRoom); // 0x0061ABB0
 int __stdcall SKILLS_EvaluateDm12(int nLevel, int nSkillId); // 0x00645B70
-int __stdcall D2Common_11050(D2UnitStrc* pUnit, int a2); // 0x0063E6B0
+int __stdcall MONSTERS_GetModeMissile(D2UnitStrc* pUnit, int a2); // 0x0063E6B0
 unsigned int __stdcall DATATBLS_GetExpRatio(int nLevel); // 0x00613E60
 int __stdcall DATATBLS_GetItemIdFromItemCode(unsigned int dwCode); // 0x00633680
 int __stdcall DATATBLS_GetMonsterLevelInArea(int nLevelId, unsigned char nDifficulty, int bExpansion); // 0x0061DCA0

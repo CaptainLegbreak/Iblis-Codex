@@ -359,7 +359,7 @@ inline int MONSTERS_GetBaseIdFromMonsterIdInline(int nMonsterId)
 }
 
 // 0x0063EC70
-int __stdcall D2Common_11063(D2ActiveRoomStrc* pRoom, int nMonsterId)
+int __stdcall MONSTERS_GetMonsterIdForLevel(D2ActiveRoomStrc* pRoom, int nMonsterId)
 {
     int nMonstersInChain;
 
@@ -569,7 +569,7 @@ void __stdcall MONSTERS_GetMinionSpawnInfo(D2UnitStrc* pMonster, int* pMonsterId
         return;
 
     case 228:
-        *pMonsterId = D2Common_11063(UNITS_GetRoom(pMonster), MONSTERS_ValidateMonsterIdInline(MONSTER_MUMMY1));
+        *pMonsterId = MONSTERS_GetMonsterIdForLevel(UNITS_GetRoom(pMonster), MONSTERS_ValidateMonsterIdInline(MONSTER_MUMMY1));
         *pX = CLIENTS_GetUnitX(pMonster);
         *pY = CLIENTS_GetUnitY(pMonster) + 2;
         *pSpawnMode = 1;

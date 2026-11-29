@@ -2976,7 +2976,7 @@ int __stdcall UNITS_IsInMeleeRange(D2UnitStrc* pUnit1, D2UnitStrc* pUnit2, int n
             case MONSTER_TENTACLE1:
             case MONSTER_TENTACLEHEAD1:
             {
-                const int nDistance = D2Common_10399(pUnit1, pUnit2);
+                const int nDistance = UNITS_GetDistanceToOtherUnit(pUnit1, pUnit2);
                 if (UNITS_GetMeleeRange(pUnit1) + 8 > nDistance)
                 {
                     return 1;
@@ -2987,7 +2987,7 @@ int __stdcall UNITS_IsInMeleeRange(D2UnitStrc* pUnit1, D2UnitStrc* pUnit2, int n
         }
 
         const int nRange = UNITS_GetMeleeRange(pUnit1) + nRangeBonus + 1;
-        const int nDistance = D2Common_10399(pUnit1, pUnit2);
+        const int nDistance = UNITS_GetDistanceToOtherUnit(pUnit1, pUnit2);
         if (nDistance > 0 && nRange < nDistance)
         {
             return 0;
@@ -4088,7 +4088,7 @@ int __stdcall UNITS_IsObjectInInteractRange(D2UnitStrc* pUnit, D2UnitStrc* pObje
         return 0;
     }
 
-    if ((unsigned int)D2Common_10399(pUnit, pObject) <= 0)
+    if ((unsigned int)UNITS_GetDistanceToOtherUnit(pUnit, pObject) <= 0)
     {
         return 1;
     }

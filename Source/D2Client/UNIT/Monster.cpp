@@ -183,7 +183,7 @@ D2UnitStrc* __fastcall MISSILE_SubmitMissileRequest(D2UnitStrc* pUnit, int nRequ
 
 D2SkillStrc* __stdcall UNITS_GetUsedSkill(D2UnitStrc* pUnit); // 0x00620250
 
-int __stdcall D2Common_10399(D2UnitStrc* pUnit1, D2UnitStrc* pUnit2); // 0x00641530
+int __stdcall UNITS_GetDistanceToOtherUnit(D2UnitStrc* pUnit1, D2UnitStrc* pUnit2); // 0x00641530
 
 int __stdcall SKILLS_GetSkillIdFromSkill(D2SkillStrc* pSkill, const char* szFile, int nLine); // 0x00643CE0
 
@@ -1278,7 +1278,7 @@ static void MONSTER_HandleSkillEvent(D2UnitStrc* pUnit)
         return;
     }
 
-    const int nMissile = D2Common_11050(pUnit, 1);
+    const int nMissile = MONSTERS_GetModeMissile(pUnit, 1);
     if (nMissile == -1)
     {
         return;
@@ -2925,7 +2925,7 @@ void __fastcall MONSTER_UpdateMonsterClient(D2UnitStrc* pUnit)
         && nClassId != 0x219 && nClassId != 0x21A && nClassId != 0x21B)
     {
         D2UnitStrc* pPlayer = CUNIT_GetPlayerUnit();
-        if (pPlayer && (unsigned int)D2Common_10399(pUnit, pPlayer) < 7)
+        if (pPlayer && (unsigned int)UNITS_GetDistanceToOtherUnit(pUnit, pPlayer) < 7)
         {
             D2SeedStrc* pSeed = &pUnit->pSeed;
             if (pSeed && (int)SEED_RollLimitedRandomNumber(pSeed, 0x64) < 0xA)

@@ -112,7 +112,7 @@ int __stdcall STATES_CheckStateMaskExpOnUnit(D2UnitStrc* pUnit); // 0x0063A690
 int __stdcall STATES_CheckStateMaskExpByStateId(int nState); // 0x0063A6B0
 void __stdcall INVENTORY_CreateCorpseForPlayer(D2InventoryStrc* pInventory, int nUnitId, int nArg3, int bCounted); // 0x0063D470
 int __stdcall INVENTORY_GetItemGUID(D2UnitStrc* pItem); // 0x0063E000
-int __stdcall D2Common_11050(D2UnitStrc* pUnit, int nArg2); // 0x0063E6B0
+int __stdcall MONSTERS_GetModeMissile(D2UnitStrc* pUnit, int nArg2); // 0x0063E6B0
 void __fastcall MONSTERS_SetMonsterNameInMonsterData(D2UnitStrc* pMonster, const Unicode* wszName); // 0x0063E810
 int __stdcall MONSTERS_IsUndead(D2UnitStrc* pMonster); // 0x0063E990
 unsigned char __stdcall MONSTERS_GetMaximalLightRadius(D2UnitStrc* pMonster); // 0x0063EBD0
