@@ -342,31 +342,6 @@ static int __stdcall SKILLS_GetKickDamage(D2UnitStrc* pUnit, int bMin);
 // build: symbol ?SKILLS_ScaleUpDirection@* 0x004C5390
 void __fastcall SKILLS_ScaleUpDirection(int* pX, int* pY); // 0x004C5390
 
-// 0x00643340
-void __stdcall DUNGEON_ClientTileDrawPositionToGameCoords(int nX, int nY, int* pX, int* pY)
-{
-    *pX = 2 * nY + nX;
-    *pY = 2 * nY - nX;
-
-    if (*pX < 0)
-    {
-        *pX = *pX / 160 - 1;
-    }
-    else
-    {
-        *pX /= 160;
-    }
-
-    if (*pY < 0)
-    {
-        *pY = *pY / 160 - 1;
-    }
-    else
-    {
-        *pY /= 160;
-    }
-}
-
 // 0x00643400
 void __stdcall DUNGEON_ClientSubileDrawPositionToGameCoords(int nX, int nY, int* pX, int* pY)
 {

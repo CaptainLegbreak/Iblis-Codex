@@ -1590,6 +1590,31 @@ void __stdcall DUNGEON_GameTileToClientCoords(int* pX, int* pY)
     *pY = (80 * (nX + nY)) >> 1;
 }
 
+// 0x00643340
+void __stdcall DUNGEON_ClientTileDrawPositionToGameCoords(int nX, int nY, int* pX, int* pY)
+{
+    *pX = 2 * nY + nX;
+    *pY = 2 * nY - nX;
+
+    if (*pX < 0)
+    {
+        *pX = *pX / 160 - 1;
+    }
+    else
+    {
+        *pX /= 160;
+    }
+
+    if (*pY < 0)
+    {
+        *pY = *pY / 160 - 1;
+    }
+    else
+    {
+        *pY /= 160;
+    }
+}
+
 // 0x006433C0
 void __stdcall DUNGEON_GameToClientTileDrawPositionCoords(int nX, int nY, int* pX, int* pY)
 {
