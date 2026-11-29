@@ -95,7 +95,7 @@ D2CelFileStrc* gpBoxPiecesCel; // 0x007A2798
 
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
 
-int __stdcall sub_004F6480(D2GfxDataStrc* pContext, int nX, int nY, int nGamma, int nDrawMode, int nPalette); // 0x004F6480
+void __stdcall TEXTURE_CelDraw(D2GfxDataStrc* pData, int nXPos, int nYPos, unsigned int dwGamma, int eDrawMode, unsigned char* pPalette); // 0x004F6480
 
 struct D2SlotStrc
 {
@@ -135,7 +135,7 @@ void* __cdecl WINDOW_GetWindow(); // 0x004F59A0
 
 void __fastcall SCMD_RegisterMsgHandlers(void* hWnd, D2MsgHandlerEntryStrc* pTable, unsigned int nCount); // 0x00451DB0
 
-void __fastcall sub_00451E10_RegisterHandlerTable(void* hWnd, D2MsgHandlerEntryStrc* pTable, int nCount); // 0x00451E10
+void __fastcall AUTOMAP_UnregisterHandlerTable(void* hWnd, D2MsgHandlerEntryStrc* pTable, unsigned int nCount); // 0x00451E10
 
 void __cdecl CHAT_InitChatIme(); // 0x0047B090
 
@@ -258,7 +258,7 @@ void __cdecl UI_CloseGoldDialog(); // 0x00453EE0
 
 
 
-int __fastcall sub_004B9A00(int nSoundId, D2UnitStrc* pUnit, int nArg2, int nArg3, int nArg4); // 0x004B9A00
+int __fastcall SOUNDINST_PlaySound(int nSoundId, D2UnitStrc* pUnit, int nDelay, int nArg3, int nArg4); // 0x004B9A00
 
 void __fastcall DIALOG_DrawDialog(D2ClientDialogStrc* pDialog); // 0x004B8100
 
@@ -287,7 +287,6 @@ struct D2ImmunityTextStrc
 
 extern "C" char* __cdecl strcpy(char* szDest, const char* szSource);
 
-Unicode* __fastcall sub_00526700(Unicode* pDest, const Unicode* pSource); // 0x00526700
 
 Unicode* __fastcall sub_005267E0(Unicode* pDst, const Unicode* pSrc); // 0x005267E0
 
@@ -355,7 +354,6 @@ void __fastcall INV_BuildItemName(D2UnitStrc* pItem, Unicode* pText, int nMaxLen
 
 int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
 
-Unicode* __fastcall sub_00526F20(Unicode* pDst, const char* szSrc, int nMaxLength); // 0x00526F20
 
 int __stdcall ITEMS_CheckItemFlag(D2UnitStrc* pItem, unsigned int dwFlag, int nLine, const char* szFile); // 0x006280A0
 
@@ -399,7 +397,6 @@ const Unicode* __fastcall D2LANG_GetStringByReferenceString(const char* szKey); 
 
 Unicode* __fastcall sub_00526320_ToUnicode(Unicode* pDest, const char* szSource, int nLength); // 0x00526320
 
-Unicode* __fastcall sub_00526790(Unicode* pDest, const Unicode* pSource, int nCount);                    // 0x00526790
 
 void __fastcall sub_005272B0_FormatText(Unicode* pDst, const Unicode* pText, const Unicode* pFormat, int nMaxLength, int nLanguage); // 0x005272B0
 
@@ -489,7 +486,7 @@ void __cdecl GAME_ResetMouseState(); // 0x0044DA40
 
 int __stdcall D2GFX_GetResolutionMode(); // 0x004F5160
 
-void __fastcall sub_00502280_SetPopUpText(const unsigned short* wszText, int nX, int nY, int nArg4, int nArg5); // 0x00502280
+void __fastcall D2Win_10129_DrawFramedText(const Unicode* wszText, int nX, int nY, int nTextColor, int nAlign); // 0x00502280
 
 D2UnitStrc* __cdecl SELECT_GetSelectedUnit(); // 0x00467A10
 
@@ -904,12 +901,12 @@ static void UI_BuildImmunityText(D2UnitStrc* pUnit)
                 wszItem[i] = 0;
             if (wszText[0])
             {
-                sub_00526700((Unicode*)wszText, pComma);
-                sub_00526700((Unicode*)wszText, pNewLine);
+                Unicode::strcat((Unicode*)wszText, pComma);
+                Unicode::strcat((Unicode*)wszText, pNewLine);
             }
             sub_005267E0((Unicode*)wszItem, D2LANG_GetStringFromTblIndex(gaImmunityTexts[n].wString));
             INV_PrefixColorCode((Unicode*)wszItem, gaImmunityTexts[n].nColor);
-            sub_00526700((Unicode*)wszText, (Unicode*)wszItem);
+            Unicode::strcat((Unicode*)wszText, (Unicode*)wszItem);
         }
     }
     sub_005267E0(gwszHoverText, (Unicode*)wszText);
@@ -972,10 +969,10 @@ void __fastcall UI_BuildItemHoverName(D2UnitStrc* pUnit, Unicode* pOut, int nMax
         const int nGold = STATLIST_UnitGetStatValue(pUnit, STAT_GOLD, 0);
         Unicode wszGold[10];
         wsprintfA(szGold, gszFormatI, nGold);
-        sub_00526F20(wszGold, szGold, 9);
+        Unicode::win2Unicode(wszGold, szGold, 9);
         sub_005267E0(wszText, wszGold);
-        sub_00526700(wszText, D2LANG_GetStringFromTblIndex(0xF9B));
-        sub_00526700(wszText, pName);
+        Unicode::strcat(wszText, D2LANG_GetStringFromTblIndex(0xF9B));
+        Unicode::strcat(wszText, pName);
         if (!pOut)
         {
 // build: symbol ?gnHoverX@* 0x0070F854
@@ -1139,32 +1136,32 @@ void __fastcall UI_DrawRectangleBorder(D2RectStrc* pRect)
     for (int nX = nHorizontalStart; nX < nRightCorner - 1; nX += 12)
     {
         context.nFrame = ++nPiece % 6 + 2;
-        sub_004F6480(&context, nX, nTop + 12, -1, 5, 0);
+        TEXTURE_CelDraw(&context, nX, nTop + 12, -1, 5, 0);
     }
     for (int nX = nHorizontalStart + 1; nX < nRightCorner - 1; nX += 12)
     {
         context.nFrame = ++nPiece % 6 + 16;
-        sub_004F6480(&context, nX, nBottom + 10, -1, 5, 0);
+        TEXTURE_CelDraw(&context, nX, nBottom + 10, -1, 5, 0);
     }
     const int nVerticalStart = nTop + 12;
     for (int nY = nVerticalStart + 10; nY < nBottom - 1; nY += 12)
     {
         context.nFrame = ++nPiece % 3 + 10;
-        sub_004F6480(&context, nLeft - 4, nY, -1, 5, 0);
+        TEXTURE_CelDraw(&context, nLeft - 4, nY, -1, 5, 0);
     }
     for (int nY = nVerticalStart + 12; nY < nBottom - 1; nY += 12)
     {
         context.nFrame = ++nPiece % 3 + 13;
-        sub_004F6480(&context, nRight - 7, nY, -1, 5, 0);
+        TEXTURE_CelDraw(&context, nRight - 7, nY, -1, 5, 0);
     }
     context.nFrame = 0;
-    sub_004F6480(&context, nLeft, nVerticalStart, -1, 5, 0);
+    TEXTURE_CelDraw(&context, nLeft, nVerticalStart, -1, 5, 0);
     context.nFrame = 1;
-    sub_004F6480(&context, nRightCorner, nVerticalStart, -1, 5, 0);
+    TEXTURE_CelDraw(&context, nRightCorner, nVerticalStart, -1, 5, 0);
     context.nFrame = 8;
-    sub_004F6480(&context, nLeft, nBottom + 1, -1, 5, 0);
+    TEXTURE_CelDraw(&context, nLeft, nBottom + 1, -1, 5, 0);
     context.nFrame = 9;
-    sub_004F6480(&context, nRightCorner, nBottom + 1, -1, 5, 0);
+    TEXTURE_CelDraw(&context, nRightCorner, nBottom + 1, -1, 5, 0);
 }
 
 // 0x00453100
@@ -1301,12 +1298,12 @@ extern int gnProgressiveStatesRight; // 0x007111D0
 
 extern int gnProgressiveStatesBottom; // 0x007111D4
 
-extern void* gpGlobal_007A0634; // 0x007A0634
+extern D2DrlgActStrc* gpAct; // 0x007A0634
 
 // 0x00453470
 void __cdecl UI_DrawProgressiveStates()
 {
-    if (!gpGlobal_007A0634)
+    if (!gpAct)
         return;
 // build: symbol ?CUNIT_GetPlayerUnit2@* 0x00463DE0
     if (!CUNIT_GetPlayerUnit2())
@@ -1828,7 +1825,7 @@ int __cdecl UI_ConfirmGoldDialog()
     default:
         return 1;
     }
-    sub_004B9A00(0xDD, 0, 0, 0, 0);
+    SOUNDINST_PlaySound(0xDD, 0, 0, 0, 0);
     return 1;
 }
 
@@ -1992,7 +1989,7 @@ void __fastcall UI_TogglePanelHandlers(int bRegister)
     {
         if (gaUIVarStates[UIVAR_PANEL])
         {
-            sub_00451E10_RegisterHandlerTable(WINDOW_GetWindow(), gaAutomapHandlers, 5);
+            AUTOMAP_UnregisterHandlerTable(WINDOW_GetWindow(), gaAutomapHandlers, 5);
         }
     }
 }
@@ -2351,13 +2348,13 @@ void __fastcall UI_DrawUnitHover(D2UnitStrc* pUnit)
                 {
                     sprintf(szOwner, " (%s) ", szName);
                     sub_00526F20_ToUnicode(wszOwner, szOwner, 0x80);
-                    sub_00526700(wszText, wszOwner);
+                    Unicode::strcat(wszText, wszOwner);
                 }
                 else if (strlen(sub_004BDFD0_GetObjectText(pUnit)))
                 {
                     sprintf(szOwner, " (%s) ", sub_004BDFD0_GetObjectText(pUnit));
                     sub_00526F20_ToUnicode(wszOwner, szOwner, 0x80);
-                    sub_00526700(wszText, wszOwner);
+                    Unicode::strcat(wszText, wszOwner);
                 }
             }
             D2Win_10129_DrawFramedText(wszText, gnHoverX, gnHoverY + nOffset, 0, 1);
@@ -2377,9 +2374,9 @@ void __fastcall UI_DrawUnitHover(D2UnitStrc* pUnit)
             }
             D2LevelsTxt* pLevelsTxt = DATATBLS_GetLevelsTxtRecord(DUNGEON_GetLevelIdFromRoom(pRoom));
             sub_005267E0(wszLine, pObjectName);
-            sub_00526700(wszLine, D2LANG_GetStringFromTblIndex(0xF9B));
-            sub_00526700(wszLine, D2LANG_GetStringFromTblIndex(0xF9E));
-            sub_00526700(wszLine, D2LANG_GetStringByReferenceString(pLevelsTxt->szLevelName));
+            Unicode::strcat(wszLine, D2LANG_GetStringFromTblIndex(0xF9B));
+            Unicode::strcat(wszLine, D2LANG_GetStringFromTblIndex(0xF9E));
+            Unicode::strcat(wszLine, D2LANG_GetStringByReferenceString(pLevelsTxt->szLevelName));
             D2Win_10129_DrawFramedText(wszLine, gnHoverX, gnHoverY + nOffset, 0, 1);
             return;
         }
@@ -2418,7 +2415,7 @@ void __fastcall UI_DrawUnitHover(D2UnitStrc* pUnit)
                 pText = D2LANG_GetStringFromTblIndex(0x13DD);
             }
         }
-        sub_00526790(wszText, pText, 0xC7);
+        Unicode::strncpy(wszText, pText, 0xC7);
         D2Win_10129_DrawFramedText(wszText, nX, nY, 0, 1);
         return;
     }
@@ -2481,7 +2478,7 @@ void __fastcall UI_SetPanelHandlers(int nPanel)
         CHAT_InitChatIme();
         CMDTBL_SetHotkeyHandlers(0, 0x1);
         if (gaUIVarStates[UIVAR_PANEL])
-            sub_00451E10_RegisterHandlerTable(WINDOW_GetWindow(), gaAutomapHandlers, 0x5);
+            AUTOMAP_UnregisterHandlerTable(WINDOW_GetWindow(), gaAutomapHandlers, 0x5);
         sub_0047B4D0_Nop();
         return;
     case 0x6:
@@ -2578,29 +2575,29 @@ void __fastcall UI_ClearPanelHandlers(int nPanel)
     switch (nPanel)
     {
     case 0xA:
-        sub_00451E10_RegisterHandlerTable(WINDOW_GetWindow(), gaAutomapHandlers, 0x5);
+        AUTOMAP_UnregisterHandlerTable(WINDOW_GetWindow(), gaAutomapHandlers, 0x5);
         gnPanelFlag = 0x0;
         return;
     case 0x0:
-        sub_00451E10_RegisterHandlerTable(WINDOW_GetWindow(), gaGameUIHandlers, 0x4);
+        AUTOMAP_UnregisterHandlerTable(WINDOW_GetWindow(), gaGameUIHandlers, 0x4);
         return;
     case 0x3:
-        sub_00451E10_RegisterHandlerTable(WINDOW_GetWindow(), gaMiniSkillHandlers, 0x1);
+        AUTOMAP_UnregisterHandlerTable(WINDOW_GetWindow(), gaMiniSkillHandlers, 0x1);
         return;
     case 0x4:
-        sub_00451E10_RegisterHandlerTable(WINDOW_GetWindow(), gaSkillTreeHandlers, 0x2);
+        AUTOMAP_UnregisterHandlerTable(WINDOW_GetWindow(), gaSkillTreeHandlers, 0x2);
         UI_StartUIVarDelay();
         sub_004ABF10_ClearSkillStates();
         return;
     case 0x2:
         UI_CloseGoldDialog();
-        sub_00451E10_RegisterHandlerTable(WINDOW_GetWindow(), gaStatScreenHandlers, 0x2);
+        AUTOMAP_UnregisterHandlerTable(WINDOW_GetWindow(), gaStatScreenHandlers, 0x2);
     case 0x12:
         UI_StartUIVarDelay();
         return;
     case 0x1:
         UI_CloseGoldDialog();
-        sub_00451E10_RegisterHandlerTable(WINDOW_GetWindow(), gaInventoryHandlers, 0x4);
+        AUTOMAP_UnregisterHandlerTable(WINDOW_GetWindow(), gaInventoryHandlers, 0x4);
         UI_StartUIVarDelay();
         return;
     case 0x5:
@@ -2614,13 +2611,13 @@ void __fastcall UI_ClearPanelHandlers(int nPanel)
             SCMD_RegisterMsgHandlers(WINDOW_GetWindow(), gaAutomapHandlers, 0x5);
         return;
     case 0x6:
-        sub_00451E10_RegisterHandlerTable(WINDOW_GetWindow(), gaNewStatsHandlers, 0x2);
+        AUTOMAP_UnregisterHandlerTable(WINDOW_GetWindow(), gaNewStatsHandlers, 0x2);
         return;
     case 0x13:
-        sub_00451E10_RegisterHandlerTable(WINDOW_GetWindow(), gaPetIconHandlers, 0x1);
+        AUTOMAP_UnregisterHandlerTable(WINDOW_GetWindow(), gaPetIconHandlers, 0x1);
         return;
     case 0x7:
-        sub_00451E10_RegisterHandlerTable(WINDOW_GetWindow(), gaNewSkillsHandlers, 0x2);
+        AUTOMAP_UnregisterHandlerTable(WINDOW_GetWindow(), gaNewSkillsHandlers, 0x2);
         return;
     case 0x8:
     case 0xE:
@@ -2628,43 +2625,43 @@ void __fastcall UI_ClearPanelHandlers(int nPanel)
         NPCMENU_CloseByState();
         return;
     case 0x9:
-        sub_00451E10_RegisterHandlerTable(WINDOW_GetWindow(), gaEscMenuHandlers, 0x7);
+        AUTOMAP_UnregisterHandlerTable(WINDOW_GetWindow(), gaEscMenuHandlers, 0x7);
         SELECT_ClearSelection();
         return;
     case 0xB:
-        sub_00451E10_RegisterHandlerTable(WINDOW_GetWindow(), gaKeyConfigWheelHandlers, 0x1);
-        sub_00451E10_RegisterHandlerTable(WINDOW_GetWindow(), gaKeyConfigHandlers, 0xD);
+        AUTOMAP_UnregisterHandlerTable(WINDOW_GetWindow(), gaKeyConfigWheelHandlers, 0x1);
+        AUTOMAP_UnregisterHandlerTable(WINDOW_GetWindow(), gaKeyConfigHandlers, 0xD);
         TEXT_ToggleKeyConfigPanel(0);
         return;
     case 0xC:
-        sub_00451E10_RegisterHandlerTable(WINDOW_GetWindow(), gaNpcShopHandlers, 0x8);
+        AUTOMAP_UnregisterHandlerTable(WINDOW_GetWindow(), gaNpcShopHandlers, 0x8);
         NPCMENU_CloseByState();
         CMDTBL_SetHotkeyHandlers(0x1, 0x1);
         return;
     case 0xF:
-        sub_00451E10_RegisterHandlerTable(WINDOW_GetWindow(), gaQuestScreenHandlers, 0x7);
+        AUTOMAP_UnregisterHandlerTable(WINDOW_GetWindow(), gaQuestScreenHandlers, 0x7);
         QUESTLOG_ResetQuestButton();
         UI_StartUIVarDelay();
         return;
     case 0x11:
-        sub_00451E10_RegisterHandlerTable(WINDOW_GetWindow(), gaQuestLogHandlers, 0x4);
+        AUTOMAP_UnregisterHandlerTable(WINDOW_GetWindow(), gaQuestLogHandlers, 0x4);
         QUESTLOG_ResetQuestButtonState();
         return;
     case 0x10:
-        sub_00451E10_RegisterHandlerTable(WINDOW_GetWindow(), gaIniScrollHandlers, 0x2);
+        AUTOMAP_UnregisterHandlerTable(WINDOW_GetWindow(), gaIniScrollHandlers, 0x2);
         sub_0049FF00_Nop();
         UI_StartUIVarDelay();
         return;
     case 0x14:
-        sub_00451E10_RegisterHandlerTable(WINDOW_GetWindow(), gaWaypointHandlers, 0x5);
+        AUTOMAP_UnregisterHandlerTable(WINDOW_GetWindow(), gaWaypointHandlers, 0x5);
         sub_0049CF50_SendWaypointClose();
         UI_StartUIVarDelay();
         return;
     case 0x15:
-        sub_00451E10_RegisterHandlerTable(WINDOW_GetWindow(), gaMiniPanelHandlers, 0x2);
+        AUTOMAP_UnregisterHandlerTable(WINDOW_GetWindow(), gaMiniPanelHandlers, 0x2);
         return;
     case 0x16:
-        sub_00451E10_RegisterHandlerTable(WINDOW_GetWindow(), gaPartyScreenHandlers, 0x2);
+        AUTOMAP_UnregisterHandlerTable(WINDOW_GetWindow(), gaPartyScreenHandlers, 0x2);
         PARTY_FreeRosterUnits();
         UI_StartUIVarDelay();
         return;
@@ -2673,7 +2670,7 @@ void __fastcall UI_ClearPanelHandlers(int nPanel)
             return;
         PLAYER_SetPanelSlide(0);
         UI_CloseGoldDialog();
-        sub_00451E10_RegisterHandlerTable(WINDOW_GetWindow(), gaMpTradeHandlers, 0xD);
+        AUTOMAP_UnregisterHandlerTable(WINDOW_GetWindow(), gaMpTradeHandlers, 0xD);
         UI_StartUIVarDelay();
 // build: symbol ?MONSTER_CloseWait@* 0x004B8940
         MONSTER_CloseWait(0);
@@ -2683,14 +2680,14 @@ void __fastcall UI_ClearPanelHandlers(int nPanel)
         UI_CloseGoldDialog();
         PLAYER_SetPanelSlide(0);
         INV_CloseStashPanel();
-        sub_00451E10_RegisterHandlerTable(WINDOW_GetWindow(), gaStashHandlers, 0x8);
+        AUTOMAP_UnregisterHandlerTable(WINDOW_GetWindow(), gaStashHandlers, 0x8);
         UI_StartUIVarDelay();
         CMDTBL_SetHotkeyHandlers(0x1, 0x1);
         return;
     case 0x1A:
         PLAYER_SetPanelSlide(0);
         INV_ShutdownCubePanel();
-        sub_00451E10_RegisterHandlerTable(WINDOW_GetWindow(), gaCubeHandlers, 0x7);
+        AUTOMAP_UnregisterHandlerTable(WINDOW_GetWindow(), gaCubeHandlers, 0x7);
         UI_StartUIVarDelay();
         CMDTBL_SetHotkeyHandlers(0x1, 0x1);
         return;
@@ -2698,24 +2695,24 @@ void __fastcall UI_ClearPanelHandlers(int nPanel)
         TEXT_CloseMessageLogDialog();
         return;
     case 0x1F:
-        sub_00451E10_RegisterHandlerTable(WINDOW_GetWindow(), gaBeltRowsHandlers, 0x2);
+        AUTOMAP_UnregisterHandlerTable(WINDOW_GetWindow(), gaBeltRowsHandlers, 0x2);
         return;
     case 0x21:
         HIREABLES_CloseHelpUi();
-        sub_00451E10_RegisterHandlerTable(WINDOW_GetWindow(), gaHelpScreenHandlers, 0x5);
+        AUTOMAP_UnregisterHandlerTable(WINDOW_GetWindow(), gaHelpScreenHandlers, 0x5);
         return;
     case 0x22:
-        sub_00451E10_RegisterHandlerTable(WINDOW_GetWindow(), gaHelpButtonHandlers, 0x2);
+        AUTOMAP_UnregisterHandlerTable(WINDOW_GetWindow(), gaHelpButtonHandlers, 0x2);
         return;
     case 0x23:
-        sub_00451E10_RegisterHandlerTable(WINDOW_GetWindow(), gaHireIconHandlers, 0x3);
+        AUTOMAP_UnregisterHandlerTable(WINDOW_GetWindow(), gaHireIconHandlers, 0x3);
         return;
     case 0x24:
-        sub_00451E10_RegisterHandlerTable(WINDOW_GetWindow(), gaMercInvHandlers, 0x3);
+        AUTOMAP_UnregisterHandlerTable(WINDOW_GetWindow(), gaMercInvHandlers, 0x3);
         INV_ResetHover();
         return;
     case 0x25:
-        sub_00451E10_RegisterHandlerTable(WINDOW_GetWindow(), gaRecipeScrollHandlers, 0x2);
+        AUTOMAP_UnregisterHandlerTable(WINDOW_GetWindow(), gaRecipeScrollHandlers, 0x2);
         return;
     }
 }
@@ -2981,7 +2978,7 @@ void __fastcall UI_DrawLoadingScreen(int bAdvanceFrame)
     tContext.pCelFile = gpLoadingScreen;
     tContext.nFrame = gnLoadingFrame;
     tContext.nDirection = 0;
-    sub_004F6480(&tContext, gnScreenWidth / 2 - 0x80, gnScreenHeight / 2 + 0x80, -1, 5, 0);
+    TEXTURE_CelDraw(&tContext, gnScreenWidth / 2 - 0x80, gnScreenHeight / 2 + 0x80, -1, 5, 0);
     D2GFX_EndScene();
     GAME_ResetMouseState();
     GAME_ResetMouseButtons();
@@ -3048,7 +3045,7 @@ void __cdecl UI_ToggleMiniPanel()
     else
     {
         if (!gaUIVarStates[UIVAR_MINIPANEL])
-            sub_00451E10_RegisterHandlerTable(WINDOW_GetWindow(), gaMiniPanelHandlers, 2);
+            AUTOMAP_UnregisterHandlerTable(WINDOW_GetWindow(), gaMiniPanelHandlers, 2);
     }
     sub_00468730();
     sub_00468740();
@@ -3124,7 +3121,7 @@ void __cdecl UI_InitUI()
         else
         {
             if (!gaUIVarStates[0])
-                sub_00451E10_RegisterHandlerTable(WINDOW_GetWindow(), gaGameUIHandlers, 4);
+                AUTOMAP_UnregisterHandlerTable(WINDOW_GetWindow(), gaGameUIHandlers, 4);
         }
         sub_00468730();
         sub_00468740();
@@ -3180,7 +3177,7 @@ mini_panel:
         else
         {
             if (!gaUIVarStates[0x22])
-                sub_00451E10_RegisterHandlerTable(WINDOW_GetWindow(), gaHelpButtonHandlers, 2);
+                AUTOMAP_UnregisterHandlerTable(WINDOW_GetWindow(), gaHelpButtonHandlers, 2);
         }
         sub_00468730();
         sub_00468740();
@@ -3289,7 +3286,7 @@ void __fastcall UI_DrawUIPanels(D2ViewStrc* pView)
         gnPanelOffsetX = 0;
         gnPanelOffsetY = 0;
     }
-    sub_00502280_SetPopUpText(0, 0, 0, 0, 0);
+    D2Win_10129_DrawFramedText(0, 0, 0, 0, 0);
     gwszHoverLine[0].wChar = 0;
     gwszHoverText[0] = 0;
     if (gaUIVarStates[9])
@@ -3425,7 +3422,7 @@ void __fastcall UI_DrawUIPanels(D2ViewStrc* pView)
                 if (!gaUIVarStates[33])
                 {
                     HIREABLES_CloseHelpUi();
-                    sub_00451E10_RegisterHandlerTable(WINDOW_GetWindow(), gaHelpScreenHandlers, 5);
+                    AUTOMAP_UnregisterHandlerTable(WINDOW_GetWindow(), gaHelpScreenHandlers, 5);
                 }
             }
             sub_00468730();
@@ -3515,9 +3512,9 @@ void __fastcall UI_DrawUnitHoverName(D2UnitStrc* pUnit)
             gnHoverY -= pMonStats2Txt->nPixHeight;
         }
         sub_005267E0((Unicode*)wszText, D2LANG_GetStringFromTblIndex(0xF9B));
-        sub_00526700((Unicode*)wszText, D2LANG_GetStringFromTblIndex(0xF9B));
-        sub_00526700((Unicode*)wszText, CUNIT_GetUnitName(pUnit));
-        sub_00526700((Unicode*)wszText, D2LANG_GetStringFromTblIndex(0xF9B));
+        Unicode::strcat((Unicode*)wszText, D2LANG_GetStringFromTblIndex(0xF9B));
+        Unicode::strcat((Unicode*)wszText, CUNIT_GetUnitName(pUnit));
+        Unicode::strcat((Unicode*)wszText, D2LANG_GetStringFromTblIndex(0xF9B));
         if (pUnit && pUnit->dwAnimMode == 12)
         {
             if (DUNGEON_IsRoomInTown(UNITS_GetRoom(pUnit)))
@@ -3527,22 +3524,22 @@ void __fastcall UI_DrawUnitHoverName(D2UnitStrc* pUnit)
             bDead = 1;
             if (!STRTABLE_GetLanguage())
             {
-                sub_00526700((Unicode*)wszText, D2LANG_GetStringFromTblIndex(0x90B));
+                Unicode::strcat((Unicode*)wszText, D2LANG_GetStringFromTblIndex(0x90B));
             }
             else
             {
                 Unicode wszParen[2];
                 char szParen[] = "(";
                 sub_00526F20_ToUnicode(wszParen, szParen, 2);
-                sub_00526700((Unicode*)wszText, wszParen);
-                sub_00526700((Unicode*)wszText, D2LANG_GetStringFromTblIndex(0x90B));
+                Unicode::strcat((Unicode*)wszText, wszParen);
+                Unicode::strcat((Unicode*)wszText, D2LANG_GetStringFromTblIndex(0x90B));
                 strcpy(szParen, ")");
                 sub_00526F20_ToUnicode(wszParen, szParen, 2);
-                sub_00526700((Unicode*)wszText, wszParen);
+                Unicode::strcat((Unicode*)wszText, wszParen);
             }
-            sub_00526700((Unicode*)wszText, D2LANG_GetStringFromTblIndex(0xF9B));
+            Unicode::strcat((Unicode*)wszText, D2LANG_GetStringFromTblIndex(0xF9B));
         }
-        sub_00526700((Unicode*)wszText, D2LANG_GetStringFromTblIndex(0xF9B));
+        Unicode::strcat((Unicode*)wszText, D2LANG_GetStringFromTblIndex(0xF9B));
         const int nY = UI_GetMonsterLifeFraction(pUnit);
         int nColor = 0;
         if (MONSTER_IsUniqueMonster(pUnit))
@@ -3586,10 +3583,10 @@ void __fastcall UI_DrawUnitHoverName(D2UnitStrc* pUnit)
                     {
                         Unicode wszLine[0x200];
                         sub_005267E0(wszLine, D2LANG_GetStringFromTblIndex(nTypeString));
-                        sub_00526700(wszLine, D2LANG_GetStringFromTblIndex(0xF9B));
+                        Unicode::strcat(wszLine, D2LANG_GetStringFromTblIndex(0xF9B));
                         if (pRecord->wDescStr != 0x1506)
                         {
-                            sub_00526700(wszLine, D2LANG_GetStringFromTblIndex(pRecord->wDescStr));
+                            Unicode::strcat(wszLine, D2LANG_GetStringFromTblIndex(pRecord->wDescStr));
                         }
                         GAME_SetHoverLine(wszLine, nColor);
                     }

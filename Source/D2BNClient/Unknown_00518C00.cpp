@@ -37,13 +37,13 @@ extern BnClientInterface gtBnClientInterface; // 0x0072FAA0
 
 extern int gdwServerToken; // 0x008818BC
 
-extern long volatile gnConnected; // 0x00881BF0
+extern long gnConnected; // 0x00881BF0
 
-extern long volatile gnReceiveThreads; // 0x00881BF4
+extern long gnReceiveThreads; // 0x00881BF4
 
-extern long volatile gnDnsDone; // 0x00881BFC
+extern long gnDnsDone; // 0x00881BFC
 
-extern long volatile gnSendBusy; // 0x00881C00
+extern long gnSendBusy; // 0x00881C00
 
 
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09

@@ -17,7 +17,7 @@ extern D2DataTablesStrc sgtDataTables; // 0x0096BC30
 extern D2DataTablesStrc* sgptDataTables; // 0x00744304
 
 
-static D2OverlayTxt* DATATBLS_GetOverlayTxtRecord(int nOverlay)
+static inline D2OverlayTxt* DATATBLS_GetOverlayTxtRecord(int nOverlay)
 {
     if (nOverlay >= 0 && nOverlay < sgptDataTables->nOverlayTxtRecordCount)
     {

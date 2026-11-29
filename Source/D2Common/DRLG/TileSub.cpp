@@ -185,7 +185,7 @@ static inline unsigned int SEED_RollRandomNumberHighFirst(D2SeedStrc* pSeed)
 }
 
 // 0x0066F350
-static int __stdcall DRLGTILESUB_GetFloorGridEntry(D2LvlSubTxt* pLvlSubTxtRecord, int nX, int nY)
+static inline int __stdcall DRLGTILESUB_GetFloorGridEntry(D2LvlSubTxt* pLvlSubTxtRecord, int nX, int nY)
 {
     if (pLvlSubTxtRecord->pDrlgFile->nFloorLayers)
     {
@@ -196,7 +196,7 @@ static int __stdcall DRLGTILESUB_GetFloorGridEntry(D2LvlSubTxt* pLvlSubTxtRecord
 }
 
 // 0x0066F380
-static int __stdcall DRLGTILESUB_GetFirstWallGridEntry(D2LvlSubTxt* pLvlSubTxtRecord, int nX, int nY)
+static inline int __stdcall DRLGTILESUB_GetFirstWallGridEntry(D2LvlSubTxt* pLvlSubTxtRecord, int nX, int nY)
 {
     if (pLvlSubTxtRecord->pDrlgFile->nWallLayers)
     {
@@ -428,12 +428,12 @@ static void __stdcall DRLGTILESUB_AddPresetUnits(int nX, int nY, D2DrlgSubstGrou
     }
 }
 
-static int __stdcall DRLGTILESUB_GetWallGridEntry(D2LvlSubTxt* pLvlSubTxtRecord, int nLayer, int nX, int nY)
+static inline int __stdcall DRLGTILESUB_GetWallGridEntry(D2LvlSubTxt* pLvlSubTxtRecord, int nLayer, int nX, int nY)
 {
     return DRLGGRID_GetGridEntry(&pLvlSubTxtRecord->pWallGrid[nLayer], nX, nY);
 }
 
-static int __stdcall DRLGTILESUB_GetTileTypeEntry(D2LvlSubTxt* pLvlSubTxtRecord, int nLayer, int nX, int nY)
+static inline int __stdcall DRLGTILESUB_GetTileTypeEntry(D2LvlSubTxt* pLvlSubTxtRecord, int nLayer, int nX, int nY)
 {
     return DRLGGRID_GetGridEntry(&pLvlSubTxtRecord->pTileTypeGrid[nLayer], nX, nY);
 }

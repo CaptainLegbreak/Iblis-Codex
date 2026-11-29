@@ -725,7 +725,7 @@ int __fastcall INVENTORY_RemoveItem(D2UnitStrc* pItem)
 }
 
 // 0x0063ABD0
-D2InventoryStrc* __stdcall INVENTORY_AllocInventory(D2PoolSystemStrc* pMemPool, D2UnitStrc* pOwner)
+inline D2InventoryStrc* __stdcall INVENTORY_AllocInventory(D2PoolSystemStrc* pMemPool, D2UnitStrc* pOwner)
 {
     if (!pMemPool && pOwner)
     {
@@ -806,9 +806,8 @@ void __stdcall INVENTORY_FreeInventory(D2InventoryStrc* pInventory)
     }
 }
 
-// Kept noinline: INVENTORY_RemoveItemFromInventory (0x0063AD90) calls it once out of line in the image, and inlining it here changes that caller.
 // 0x0063AD50
-__declspec(noinline) int __stdcall INVENTORY_CompareWithItemsParentInventory(D2InventoryStrc* pInventory, D2UnitStrc* pItem)
+int __stdcall INVENTORY_CompareWithItemsParentInventory(D2InventoryStrc* pInventory, D2UnitStrc* pItem)
 {
     if (!pInventory)
     {
@@ -1209,7 +1208,7 @@ BOOL __stdcall INVENTORY_PlaceItemInSocket(D2InventoryStrc* pInventory, D2UnitSt
 }
 
 // 0x0063B2C0
-D2UnitStrc* __stdcall INVENTORY_GetFirstItem(D2InventoryStrc* pInventory)
+inline D2UnitStrc* __stdcall INVENTORY_GetFirstItem(D2InventoryStrc* pInventory)
 {
     if (!pInventory)
     {
@@ -1241,7 +1240,7 @@ D2UnitStrc* __stdcall INVENTORY_GetLastItem(D2InventoryStrc* pInventory)
 }
 
 // 0x0063B300
-static BOOL __stdcall INVENTORY_CanItemBePlacedAtPos(D2InventoryGridStrc* pInventoryGrid, int nX, int nY, unsigned char nItemWidth, unsigned char nItemHeight)
+static inline BOOL __stdcall INVENTORY_CanItemBePlacedAtPos(D2InventoryGridStrc* pInventoryGrid, int nX, int nY, unsigned char nItemWidth, unsigned char nItemHeight)
 {
     if (nItemWidth + nX > pInventoryGrid->nGridWidth || nItemHeight + nY > pInventoryGrid->nGridHeight)
     {
@@ -1764,9 +1763,8 @@ static inline unsigned int INVENTORY_GetUnitXInline(D2UnitStrc* pUnit)
     }
 }
 
-// Kept noinline: INVENTORY_UpdateWeaponGUIDOnRemoval (0x0063D2B0) calls it once out of line in the image, and inlining it here changes that caller.
 // 0x0063BDE0
-__declspec(noinline) D2UnitStrc* __stdcall INVENTORY_GetItemFromBodyLoc(D2InventoryStrc* pInventory, int nBodyLoc)
+D2UnitStrc* __stdcall INVENTORY_GetItemFromBodyLoc(D2InventoryStrc* pInventory, int nBodyLoc)
 {
     if (!pInventory)
     {
@@ -2214,9 +2212,8 @@ int __stdcall sub_0063C4B0_AlwaysZero(int nUnused)
     return 0;
 }
 
-// Kept noinline: a static whose callers here pass its arguments in registers (the #368 case).
 // 0x0063C4C0
-static __declspec(noinline) BOOL INVENTORY_PlaceItemInBeltGrid(D2InventoryStrc* pInventory, D2UnitStrc* pItem, int nSlot)
+static BOOL INVENTORY_PlaceItemInBeltGrid(D2InventoryStrc* pInventory, D2UnitStrc* pItem, int nSlot)
 {
     if (pInventory && INVENTORY_UnitIsItemInline(pItem) && nSlot >= 0 && nSlot < BELT_SLOTS)
     {
@@ -3855,7 +3852,7 @@ void __stdcall INVENTORY_GetDirectionDelta(unsigned char nDirection, int* pX, in
 }
 
 // 0x0063DFD0
-D2UnitStrc* __stdcall INVENTORY_UnitIsItem(D2UnitStrc* pItem)
+inline D2UnitStrc* __stdcall INVENTORY_UnitIsItem(D2UnitStrc* pItem)
 {
     if (!pItem)
     {
@@ -3883,7 +3880,7 @@ int __stdcall INVENTORY_GetItemGUID(D2UnitStrc* pItem)
 }
 
 // 0x0063DFA0
-D2UnitStrc* __stdcall INVENTORY_GetNextItem(D2UnitStrc* pItem)
+inline D2UnitStrc* __stdcall INVENTORY_GetNextItem(D2UnitStrc* pItem)
 {
     if (!pItem)
     {

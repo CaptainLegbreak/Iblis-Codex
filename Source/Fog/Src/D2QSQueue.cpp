@@ -21,8 +21,6 @@ struct D2QSQueueStrc
     D2CriticalSectionStrc tLock;
     D2QSMessageStrc* pHead;
     D2QSMessageStrc* pTail;
-
-    void Destroy();
 };
 
 extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(D2CriticalSectionStrc* pCriticalSection);
@@ -49,18 +47,18 @@ void __fastcall D2QSQUEUE_InitQueue(D2QSQueueStrc* pQueue)
 }
 
 // 0x006C1F80
-void D2QSQueueStrc::Destroy()
+void __fastcall D2QSQUEUE_Destroy(D2QSQueueStrc* pQueue)
 {
-    D2QSMessageStrc* pMessage = pHead;
-    while (pHead)
+    D2QSMessageStrc* pMessage = pQueue->pHead;
+    while (pQueue->pHead)
     {
         pMessage = pMessage->pNext;
-        FOG_Free(pHead, ".\\Src\\D2QSQueue.cpp", 0x27, 0);
-        pHead = pMessage;
+        FOG_Free(pQueue->pHead, ".\\Src\\D2QSQueue.cpp", 0x27, 0);
+        pQueue->pHead = pMessage;
     }
-    pTail = 0;
-    pHead = 0;
-    DeleteCriticalSection(&tLock);
+    pQueue->pTail = 0;
+    pQueue->pHead = 0;
+    DeleteCriticalSection(&pQueue->tLock);
 }
 
 // 0x006C1FD0

@@ -33,6 +33,19 @@
   "/Gd"
  ],
  "module_flags": {
+  "D2BNClient": [
+   "/nologo",
+   "/c",
+   "/TP",
+   "/Zl",
+   "/Z7",
+   "/Gy",
+   "/MT",
+   "/O2",
+   "/Oy-",
+   "/Ob1",
+   "/Gd"
+  ],
   "D2Game": [
    "/nologo",
    "/c",
@@ -281,7 +294,7 @@
    "/MT",
    "/O2",
    "/Oy-",
-   "/Ob2",
+   "/Ob1",
    "/Gd",
    "/EHsc"
   ]

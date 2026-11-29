@@ -31,8 +31,6 @@ extern "C" __declspec(noreturn) void __cdecl exit(int nCode);                   
 extern "C" int __cdecl sprintf(char* szDest, const char* szFormat, ...);                                    // 0x006823FD
 D2CelFileStrc* __fastcall ARCHIVE_LoadClientCellFile(const char* szFile, int nType); // 0x004788B0
 D2BitBufferStrc* __cdecl MONSTER_GetQuestFlags();                                                           // 0x004B32D0
-Unicode* __fastcall sub_00526700(Unicode* pDst, const Unicode* pSrc);                   // 0x00526700
-Unicode* __fastcall sub_00526790(Unicode* pDest, const Unicode* pSource, int nCount); // 0x00526790
 Unicode* __fastcall sub_005267E0(Unicode* pDest, const Unicode* pSource);            // 0x005267E0
 int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
 
@@ -52,9 +50,9 @@ static void TEXT_BuildQuestText(D2QuestTextMsgStrc* pMsg);                      
 
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);                                // 0x00681EF0
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount();
-int __fastcall sub_004B9A00(int nSoundId, int nArg1, int nArg2, int nArg3, int nArg4);                   // 0x004B9A00
-int __stdcall sub_004F6480(D2GfxDataStrc* pContext, int nX, int nY, int nGamma, int nDrawMode, int nPalette); // 0x004F6480
-void __fastcall sub_00502280_SetPopUpText(const Unicode* wszText, int nX, int nY, int nArg4, int nArg5); // 0x00502280
+int __fastcall SOUNDINST_PlaySound(int nSoundId, D2UnitStrc* pUnit, int nDelay, int nArg3, int nArg4); // 0x004B9A00
+void __stdcall TEXTURE_CelDraw(D2GfxDataStrc* pData, int nXPos, int nYPos, unsigned int dwGamma, int eDrawMode, unsigned char* pPalette); // 0x004F6480
+void __fastcall D2Win_10129_DrawFramedText(const Unicode* wszText, int nX, int nY, int nTextColor, int nAlign); // 0x00502280
 extern D2QuestPosStrc gaQuestPos[];                                                                // 0x00723EA8
 
 
@@ -201,7 +199,7 @@ static void TEXT_BuildQuestText(D2QuestTextMsgStrc* pMsg)
         && (QUESTRECORD_GetQuestState(pQuestInfo, 0xC, 0) || QUESTRECORD_GetQuestState(pQuestInfo, 0xC, 0xD)) && nStep == 1)
     {
         pMsg->wTitle = pTexts->awIds[0];
-        sub_00526790(pMsg->wszText, D2LANG_GetStringFromTblIndex(pTexts->awIds[7 * 2 + 1]), 300);
+        Unicode::strncpy(pMsg->wszText, D2LANG_GetStringFromTblIndex(pTexts->awIds[7 * 2 + 1]), 300);
         pMsg->wszText[300 - 1] = 0;
         nStep = 7;
         gtQuestLog.abQuestStepsB[nIndex] = nStep;
@@ -214,7 +212,7 @@ static void TEXT_BuildQuestText(D2QuestTextMsgStrc* pMsg)
     else if (pTexts == &gtQuestTextsSevenTombs && !bState0 && !bState13 && QUESTRECORD_GetQuestState(pQuestInfo, 0xE, 3) == 1)
     {
         pMsg->wTitle = pTexts->awIds[0];
-        sub_00526790(pMsg->wszText, D2LANG_GetStringFromTblIndex(pTexts->awIds[5 * 2 + 1]), 300);
+        Unicode::strncpy(pMsg->wszText, D2LANG_GetStringFromTblIndex(pTexts->awIds[5 * 2 + 1]), 300);
         pMsg->wszText[300 - 1] = 0;
         nStep = 5;
         gtQuestLog.abQuestStepsB[nIndex] = nStep;
@@ -227,7 +225,7 @@ static void TEXT_BuildQuestText(D2QuestTextMsgStrc* pMsg)
     else if (pTexts == &gtQuestTextsSevenTombs && !bState0 && !bState13 && QUESTRECORD_GetQuestState(pQuestInfo, 0xE, 4) == 1)
     {
         pMsg->wTitle = pTexts->awIds[0];
-        sub_00526790(pMsg->wszText, D2LANG_GetStringFromTblIndex(pTexts->awIds[6 * 2 + 1]), 300);
+        Unicode::strncpy(pMsg->wszText, D2LANG_GetStringFromTblIndex(pTexts->awIds[6 * 2 + 1]), 300);
         pMsg->wszText[300 - 1] = 0;
         nStep = 6;
         gtQuestLog.abQuestStepsB[nIndex] = nStep;
@@ -242,7 +240,7 @@ static void TEXT_BuildQuestText(D2QuestTextMsgStrc* pMsg)
         nStep = (unsigned char)pTexts->awIds[2] + 1;
         pMsg->wTitle = pTexts->awIds[0];
         const unsigned short* pIds = &pTexts->awIds[nStep * 2];
-        sub_00526790(pMsg->wszText, D2LANG_GetStringFromTblIndex(pIds[1]), 300);
+        Unicode::strncpy(pMsg->wszText, D2LANG_GetStringFromTblIndex(pIds[1]), 300);
         pMsg->wszText[300 - 1] = 0;
         pMsg->bStepChanged = nStep != gtQuestLog.abQuestStepsB[nIndex];
         const unsigned short wDesc = pIds[2];
@@ -275,7 +273,7 @@ static void TEXT_BuildQuestText(D2QuestTextMsgStrc* pMsg)
         }
 
         pMsg->wTitle = pTexts->awIds[0];
-        sub_00526790(pMsg->wszText, D2LANG_GetStringFromTblIndex(nString), 300);
+        Unicode::strncpy(pMsg->wszText, D2LANG_GetStringFromTblIndex(nString), 300);
         pMsg->wszText[300 - 1] = 0;
         pMsg->wDesc = pTexts->awIds[1];
         gtQuestLog.abQuestStepsB[nIndex] = nStep;
@@ -318,7 +316,7 @@ static void TEXT_BuildQuestText(D2QuestTextMsgStrc* pMsg)
         }
 
         pMsg->wTitle = pTexts->awIds[0];
-        sub_00526790(pMsg->wszText, D2LANG_GetStringFromTblIndex(pIds[1]), 300);
+        Unicode::strncpy(pMsg->wszText, D2LANG_GetStringFromTblIndex(pIds[1]), 300);
         pMsg->wszText[300 - 1] = 0;
         pMsg->wDesc = pIds[2];
         gtQuestLog.abQuestStepsB[nIndex] = nNewStep;
@@ -341,7 +339,7 @@ static void TEXT_BuildQuestText(D2QuestTextMsgStrc* pMsg)
             const Unicode* pString = D2LANG_GetStringFromTblIndex(pTexts->awIds[nStepIndex * 2 + 1]);
             if (nStepIndex - 1 != 2 && nStepIndex - 1 != 3)
             {
-                sub_00526790(pMsg->wszText, pString, 300);
+                Unicode::strncpy(pMsg->wszText, pString, 300);
                 pMsg->wszText[300 - 1] = 0;
             }
             else if (pTexts->awIds[0] == 0xE82 && gtQuestLog.nQuestAct > 1)
@@ -352,12 +350,12 @@ static void TEXT_BuildQuestText(D2QuestTextMsgStrc* pMsg)
                 sub_00526320_ToUnicode(wszNumber, szNumber, 9);
                 sub_005267E0(pMsg->wszText, pString);
                 D2_ASSERT(UNICODE_StrLen(pString) < 0x118, 0x4FA);
-                sub_00526700(pMsg->wszText, wszNumber);
+                Unicode::strcat(pMsg->wszText, wszNumber);
             }
             else
             {
                 pString = D2LANG_GetStringFromTblIndex(0xE9B);
-                sub_00526790(pMsg->wszText, pString, 300);
+                Unicode::strncpy(pMsg->wszText, pString, 300);
                 pMsg->wszText[300 - 1] = 0;
             }
 
@@ -396,12 +394,12 @@ static void TEXT_BuildQuestText(D2QuestTextMsgStrc* pMsg)
             }
         }
 
-        sub_00526790(pMsg->wszText, D2LANG_GetStringFromTblIndex(nString), 300);
+        Unicode::strncpy(pMsg->wszText, D2LANG_GetStringFromTblIndex(nString), 300);
         if (pTexts->awIds[0] == 0x585E && (unsigned short)nString == 0x5860)
         {
             if (!gtQuestLog.nQuestParam)
             {
-                sub_00526790(pMsg->wszText, D2LANG_GetStringFromTblIndex(0xE91), 300);
+                Unicode::strncpy(pMsg->wszText, D2LANG_GetStringFromTblIndex(0xE91), 300);
             }
             else
             {
@@ -443,7 +441,7 @@ static void TEXT_BuildQuestText(D2QuestTextMsgStrc* pMsg)
             {
                 nNoneString = 0xE91;
             }
-            sub_00526790(pMsg->wszText, D2LANG_GetStringFromTblIndex(nNoneString), 300);
+            Unicode::strncpy(pMsg->wszText, D2LANG_GetStringFromTblIndex(nNoneString), 300);
             pMsg->wszText[300 - 1] = 0;
             pMsg->wDesc = 0xE8D;
             pMsg->bValid = 1;
@@ -460,7 +458,7 @@ static void TEXT_BuildQuestText(D2QuestTextMsgStrc* pMsg)
             nString = 0xE91;
         }
 lPrint:
-        sub_00526790(pMsg->wszText, D2LANG_GetStringFromTblIndex(nString), 300);
+        Unicode::strncpy(pMsg->wszText, D2LANG_GetStringFromTblIndex(nString), 300);
         pMsg->wszText[300 - 1] = 0;
         pMsg->wDesc = 0xE8D;
         pMsg->bValid = 1;
@@ -932,7 +930,7 @@ void __stdcall TEXT_QuestButtonDownMsg(SMSGHANDLER_PARAMS* pMsg)
     if ((unsigned char)QUESTLOG_IsMouseOnQuestButton(nX, nY))
     {
         gtQuestLog.bQuestButtonDown = 1;
-        sub_004B9A00(SOUND_ID, 0, 0, 0, 0);
+        SOUNDINST_PlaySound(SOUND_ID, 0, 0, 0, 0);
         pMsg->bReturn = 1;
         pMsg->lResult = 0;
         SMsgBreakHandlerChain(pMsg);
@@ -987,11 +985,11 @@ void __cdecl QUESTLOG_DrawQuestButton()
     const int nCelY = gaButtonLayouts[nIndex].nBottom + gnScreenHeight - 0x1E0;
     if (UI_GetPanelSlideMode() == 2)
         nCelX += (gnScreenWidth - 0x280) / 2;
-    sub_004F6480(&tCel, nCelX, nCelY, -1, 5, 0);
+    TEXTURE_CelDraw(&tCel, nCelX, nCelY, -1, 5, 0);
 
     tCel.pCelFile = gpLevelCel;
     tCel.nFrame = gtQuestLog.bQuestButtonDown && (unsigned char)QUESTLOG_IsMouseOnQuestButton(sub_00468730(), sub_00468740());
-    sub_004F6480(&tCel, nCelX + 3, nCelY - 4, -1, 5, 0);
+    TEXTURE_CelDraw(&tCel, nCelX + 3, nCelY - 4, -1, 5, 0);
 }
 
 // 0x004A2C30
@@ -1053,7 +1051,7 @@ void __fastcall TEXT_HandleQuestEvent(int nArg, D2GSPacketSrv5D* pPacket)
                 GAME_ConfigureEnvironmentOrDefer();
                 return;
             case 33:
-                sub_004B9A00(237, 0, 0, 0, 0);
+                SOUNDINST_PlaySound(237, 0, 0, 0, 0);
                 return;
             }
             return;
@@ -1073,20 +1071,20 @@ void __fastcall TEXT_HandleQuestEvent(int nArg, D2GSPacketSrv5D* pPacket)
                 INV_StopCinematic();
                 return;
             case 4:
-                sub_004B9A00(241, 0, 0, 0, 0);
+                SOUNDINST_PlaySound(241, 0, 0, 0, 0);
                 return;
             case 32:
-                sub_004B9A00(217, 0, 0, 0, 0);
+                SOUNDINST_PlaySound(217, 0, 0, 0, 0);
                 return;
             case 33:
-                sub_004B9A00(243, 0, 0, 0, 0);
+                SOUNDINST_PlaySound(243, 0, 0, 0, 0);
                 return;
             case 8:
             case 15:
             case 18:
             case 22:
             case 35:
-                sub_004B9A00(7, 0, 0, 0, 0);
+                SOUNDINST_PlaySound(7, 0, 0, 0, 0);
                 return;
             case 36:
                 GAME_SetPlayCinematic(1);
@@ -1100,12 +1098,12 @@ void __fastcall TEXT_HandleQuestEvent(int nArg, D2GSPacketSrv5D* pPacket)
             unsigned char nId = pPacket->nQuestId;
             if (nId == 10)
             {
-                sub_004B9A00(2456, 0, 0, 0, 0);
-                sub_004B9A00(2474, 0, 0, 0, 0);
+                SOUNDINST_PlaySound(2456, 0, 0, 0, 0);
+                SOUNDINST_PlaySound(2474, 0, 0, 0, 0);
             }
             else if (nId == 33)
             {
-                sub_004B9A00(pPacket->nParam, 0, 0, 0, 0);
+                SOUNDINST_PlaySound(pPacket->nParam, 0, 0, 0, 0);
             }
             return;
         }
@@ -1526,13 +1524,13 @@ void __cdecl QUESTLOG_DrawQuestPage()
     {
         tDraw.pCelFile = gtQuestLog.pBackgroundCel;
         tDraw.nFrame = 0;
-        sub_004F6480(&tDraw, gnPanelOffsetX, gnScreenHeight + gnPanelOffsetY - 0xE0, -1, 5, 0);
+        TEXTURE_CelDraw(&tDraw, gnPanelOffsetX, gnScreenHeight + gnPanelOffsetY - 0xE0, -1, 5, 0);
         tDraw.nFrame = 1;
-        sub_004F6480(&tDraw, gnPanelOffsetX + 0x100, gnScreenHeight + gnPanelOffsetY - 0xE0, -1, 5, 0);
+        TEXTURE_CelDraw(&tDraw, gnPanelOffsetX + 0x100, gnScreenHeight + gnPanelOffsetY - 0xE0, -1, 5, 0);
         tDraw.nFrame = 2;
-        sub_004F6480(&tDraw, gnPanelOffsetX, gnScreenHeight + gnPanelOffsetY - 0x30, -1, 5, 0);
+        TEXTURE_CelDraw(&tDraw, gnPanelOffsetX, gnScreenHeight + gnPanelOffsetY - 0x30, -1, 5, 0);
         tDraw.nFrame = 3;
-        sub_004F6480(&tDraw, gnPanelOffsetX + 0x100, gnScreenHeight + gnPanelOffsetY - 0x30, -1, 5, 0);
+        TEXTURE_CelDraw(&tDraw, gnPanelOffsetX + 0x100, gnScreenHeight + gnPanelOffsetY - 0x30, -1, 5, 0);
     }
 
     if (gtQuestLog.pTabsCel)
@@ -1564,7 +1562,7 @@ void __cdecl QUESTLOG_DrawQuestPage()
             if (i == gtQuestLog.nPage)
             {
                 tDraw.nFrame = 2 * i;
-                sub_004F6480(&tDraw, aX[i] + gnPanelOffsetX, gnScreenHeight + gnPanelOffsetY + bExpansion - 0x1C0, -1, 5, 0);
+                TEXTURE_CelDraw(&tDraw, aX[i] + gnPanelOffsetX, gnScreenHeight + gnPanelOffsetY + bExpansion - 0x1C0, -1, 5, 0);
                 continue;
             }
 
@@ -1592,7 +1590,7 @@ void __cdecl QUESTLOG_DrawQuestPage()
             }
 
             tDraw.nFrame = 2 * i + 1;
-            sub_004F6480(&tDraw, aX[i] + gnPanelOffsetX, gnScreenHeight + gnPanelOffsetY + bExpansion - 0x1C0, -1, 5, 0);
+            TEXTURE_CelDraw(&tDraw, aX[i] + gnPanelOffsetX, gnScreenHeight + gnPanelOffsetY + bExpansion - 0x1C0, -1, 5, 0);
         }
     }
 
@@ -1628,7 +1626,7 @@ void __cdecl QUESTLOG_DrawQuestPage()
                     }
                     tDraw.pCelFile = gtQuestLog.apIconCels[pEntry->nCelId];
                     tDraw.nFrame = nFrame;
-                    sub_004F6480(&tDraw, gaQuestPos[pEntry->nCelId2].nX + gnPanelOffsetX, gaQuestPos[pEntry->nCelId2].nY - gnPanelOffsetY, -1, 5, 0);
+                    TEXTURE_CelDraw(&tDraw, gaQuestPos[pEntry->nCelId2].nX + gnPanelOffsetX, gaQuestPos[pEntry->nCelId2].nY - gnPanelOffsetY, -1, 5, 0);
                     {
                         const unsigned int dwTick = GetTickCount();
                         if (!gtQuestLog.anTick[gtQuestLog.nMsgCount])
@@ -1638,7 +1636,7 @@ void __cdecl QUESTLOG_DrawQuestPage()
                             gtQuestLog.anTick[gtQuestLog.nMsgCount] = dwTick;
                             gtQuestLog.anAnim[gtQuestLog.nMsgCount] += 1;
                             if (gtQuestLog.anAnim[gtQuestLog.nMsgCount] == 1 && FOG_IsExpansion())
-                                sub_004B9A00(0xE, 0, 0, 0, 0);
+                                SOUNDINST_PlaySound(0xE, 0, 0, 0, 0);
                         }
                     }
                     nSlot = pEntry->nCelId2;
@@ -1651,13 +1649,13 @@ void __cdecl QUESTLOG_DrawQuestPage()
                         tDraw.pCelFile = gtQuestLog.pDoneCel;
                         tDraw.nFrame = pEntry->nCelId;
 // build: symbol ?gnQuestAnimOffsetY@* 0x00724220
-                        sub_004F6480(&tDraw, gaQuestPos[pEntry->nCelId2].nX + gtQuestLog.n270 + gnPanelOffsetX, gaQuestPos[pEntry->nCelId2].nY - gnPanelOffsetY + gnQuestAnimOffsetY, -1, 5, 0);
+                        TEXTURE_CelDraw(&tDraw, gaQuestPos[pEntry->nCelId2].nX + gtQuestLog.n270 + gnPanelOffsetX, gaQuestPos[pEntry->nCelId2].nY - gnPanelOffsetY + gnQuestAnimOffsetY, -1, 5, 0);
                     }
                     else
                     {
                         tDraw.nFrame = 0x18;
                         tDraw.pCelFile = gtQuestLog.apIconCels[pEntry->nCelId];
-                        sub_004F6480(&tDraw, gaQuestPos[pEntry->nCelId2].nX + gnPanelOffsetX, gaQuestPos[pEntry->nCelId2].nY - gnPanelOffsetY, -1, 5, 0);
+                        TEXTURE_CelDraw(&tDraw, gaQuestPos[pEntry->nCelId2].nX + gnPanelOffsetX, gaQuestPos[pEntry->nCelId2].nY - gnPanelOffsetY, -1, 5, 0);
                     }
                     nSlot = pEntry->nCelId2;
                     gtQuestLog.nMsgCount += 1;
@@ -1666,7 +1664,7 @@ void __cdecl QUESTLOG_DrawQuestPage()
                     gtQuestLog.aMsgs[gtQuestLog.nMsgCount].bShown = 1;
                     tDraw.nFrame = 0x1A;
                     tDraw.pCelFile = gtQuestLog.apIconCels[pEntry->nCelId];
-                    sub_004F6480(&tDraw, gaQuestPos[pEntry->nCelId2].nX + gnPanelOffsetX, gaQuestPos[pEntry->nCelId2].nY - gnPanelOffsetY, -1, 5, 0);
+                    TEXTURE_CelDraw(&tDraw, gaQuestPos[pEntry->nCelId2].nX + gnPanelOffsetX, gaQuestPos[pEntry->nCelId2].nY - gnPanelOffsetY, -1, 5, 0);
                     nSlot = pEntry->nCelId2;
                     gtQuestLog.nMsgCount += 1;
                     break;
@@ -1676,7 +1674,7 @@ void __cdecl QUESTLOG_DrawQuestPage()
                     gtQuestLog.aMsgs[gtQuestLog.nMsgCount].bShown = 1;
                     tDraw.pCelFile = gtQuestLog.apIconCels[pEntry->nCelId];
                     tDraw.nFrame = (gtQuestLog.nPressedSlot == pEntry->nCelId2) ? 0x19 : 0;
-                    sub_004F6480(&tDraw, gaQuestPos[pEntry->nCelId2].nX + gnPanelOffsetX, gaQuestPos[pEntry->nCelId2].nY - gnPanelOffsetY, -1, 5, 0);
+                    TEXTURE_CelDraw(&tDraw, gaQuestPos[pEntry->nCelId2].nX + gnPanelOffsetX, gaQuestPos[pEntry->nCelId2].nY - gnPanelOffsetY, -1, 5, 0);
                     nSlot = pEntry->nCelId2;
                     gtQuestLog.nMsgCount += 1;
                     break;
@@ -1687,12 +1685,12 @@ void __cdecl QUESTLOG_DrawQuestPage()
                 {
                     tDraw.nFrame = 1;
 // build: symbol ?gnQuestIconOffsetY@* 0x0072421C
-                    sub_004F6480(&tDraw, gaQuestPos[pEntry->nCelId2].nX + gnPanelOffsetX - 4, gaQuestPos[pEntry->nCelId2].nY - gnPanelOffsetY + gnQuestIconOffsetY + 5, -1, 5, 0);
+                    TEXTURE_CelDraw(&tDraw, gaQuestPos[pEntry->nCelId2].nX + gnPanelOffsetX - 4, gaQuestPos[pEntry->nCelId2].nY - gnPanelOffsetY + gnQuestIconOffsetY + 5, -1, 5, 0);
                 }
                 else
                 {
                     tDraw.nFrame = 0;
-                    sub_004F6480(&tDraw, gaQuestPos[pEntry->nCelId2].nX + gnPanelOffsetX - 4, gaQuestPos[pEntry->nCelId2].nY - gnPanelOffsetY + gtQuestLog.n26C + 5, -1, 5, 0);
+                    TEXTURE_CelDraw(&tDraw, gaQuestPos[pEntry->nCelId2].nX + gnPanelOffsetX - 4, gaQuestPos[pEntry->nCelId2].nY - gnPanelOffsetY + gtQuestLog.n26C + 5, -1, 5, 0);
                 }
             }
 
@@ -1709,7 +1707,7 @@ void __cdecl QUESTLOG_DrawQuestPage()
             tDraw.nFrame = gtQuestLog.nA8;
             if (tDraw.nFrame < 0 || tDraw.nFrame > 6)
                 tDraw.nFrame = 0;
-            sub_004F6480(&tDraw, gnPanelOffsetX + 0x6E, gnScreenHeight + gnPanelOffsetY - 0x6E, -1, 3, 0);
+            TEXTURE_CelDraw(&tDraw, gnPanelOffsetX + 0x6E, gnScreenHeight + gnPanelOffsetY - 0x6E, -1, 3, 0);
         }
     }
 
@@ -1762,7 +1760,7 @@ void __cdecl QUESTLOG_DrawQuestPage()
 
     tDraw.pCelFile = sub_00454600();
     tDraw.nFrame = (gtQuestLog.bCloseButtonDown != 0) + 0xA;
-    sub_004F6480(&tDraw, gnPanelOffsetX + 0x116, gnScreenHeight + gnPanelOffsetY - 0x3A, -1, 5, 0);
+    TEXTURE_CelDraw(&tDraw, gnPanelOffsetX + 0x116, gnScreenHeight + gnPanelOffsetY - 0x3A, -1, 5, 0);
 
     int nMouseX = sub_00468730();
     int nMouseY = sub_00468740();
@@ -1772,17 +1770,17 @@ void __cdecl QUESTLOG_DrawQuestPage()
     {
         D2Win_10127_SetFont(9);
         const Unicode* pHelp = D2LANG_GetStringFromTblIndex(0x1030);
-        sub_00502280_SetPopUpText(pHelp, gnPanelOffsetX + 0x128, gnScreenHeight + gnPanelOffsetY - 0x5F, 0, 1);
+        D2Win_10129_DrawFramedText(pHelp, gnPanelOffsetX + 0x128, gnScreenHeight + gnPanelOffsetY - 0x5F, 0, 1);
     }
 
     tDraw.pCelFile = gtQuestLog.pLastCel;
     tDraw.nFrame = gtQuestLog.bDescButtonDown != 0;
-    sub_004F6480(&tDraw, gnPanelOffsetX + 0xE2, gnPanelOffsetY + gnScreenHeight - 0x3A, -1, 5, 0);
+    TEXTURE_CelDraw(&tDraw, gnPanelOffsetX + 0xE2, gnPanelOffsetY + gnScreenHeight - 0x3A, -1, 5, 0);
     if (nMouseX >= 0xE6 && nMouseX <= 0x103 && nMouseY >= 0x187 && nMouseY <= 0x1A7)
     {
         const Unicode* pText = D2LANG_GetStringFromTblIndex(0xE88);
         D2Win_10127_SetFont(9);
-        sub_00502280_SetPopUpText(pText, gnPanelOffsetX + 0xF1, gnScreenHeight + gnPanelOffsetY - 0x5F, 0, 1);
+        D2Win_10129_DrawFramedText(pText, gnPanelOffsetX + 0xF1, gnScreenHeight + gnPanelOffsetY - 0x5F, 0, 1);
     }
 }
 
@@ -1807,7 +1805,7 @@ static __forceinline void sub_004A3E40_ClickSlot_Inline(int nIndex)
         {
             gtQuestLog.bQuestSlotDown = 1;
             gtQuestLog.nPressedSlot = nIndex;
-            sub_004B9A00(4, 0, 0, 0, 0);
+            SOUNDINST_PlaySound(4, 0, 0, 0, 0);
         }
     }
 }
@@ -1865,12 +1863,12 @@ void __stdcall TEXT_QuestLButtonDownMsg(SMSGHANDLER_PARAMS* pMsg)
                 if (TEXT_HitTestQuestCloseButton(nX, nY))
                 {
                     gtQuestLog.bCloseButtonDown = 1;
-                    sub_004B9A00(4, 0, 0, 0, 0);
+                    SOUNDINST_PlaySound(4, 0, 0, 0, 0);
                 }
                 else if (TEXT_HitTestButtonA(nX, nY))
                 {
                     gtQuestLog.bDescButtonDown = 1;
-                    sub_004B9A00(4, 0, 0, 0, 0);
+                    SOUNDINST_PlaySound(4, 0, 0, 0, 0);
                 }
             }
         }

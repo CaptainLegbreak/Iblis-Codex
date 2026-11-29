@@ -12,12 +12,12 @@ extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 extern "C" const char gszEmptyAssertText; // 0x006CC837
 extern "C" const char gszDDSmackFile[]; // 0x006DE20C
 extern D2GfxSettingsStrc* gpGfxSettings; // 0x007C9148
-extern D2TileDrawFunctionsStrc* gpTileDrawFunctions_007C914C; // 0x007C914C
+extern D2TileDrawFunctionsStrc* gpTileDrawFunctions; // 0x007C914C
 extern int gbRenderPaused; // 0x007C9144
 extern int gbSurfaceActive_007C9140; // 0x007C9140
 extern int gnRenderHeight; // 0x007C913C
 extern int gnRenderWidth; // 0x007C9138
-extern unsigned char* gpScreenBuffer_007C9154; // 0x007C9154
+extern unsigned char* gpSurfaceBits; // 0x007C9154
 extern unsigned int gdwBitMasks[]; // 0x006CE268
 extern unsigned long gdwVideoFlags; // 0x00881140
 extern void* ghDDrawWindow_007C9140; // 0x007C9140

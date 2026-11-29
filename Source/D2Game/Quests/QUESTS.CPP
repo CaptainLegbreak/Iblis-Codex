@@ -1155,7 +1155,7 @@ int __stdcall QUESTS_CheckNotIntroQuest(D2GameStrc* ptGame, int nQuestId)
 }
 
 // 0x00544520
-__declspec(noinline) void __fastcall QUESTS_SendCurrentFlags(D2GameStrc* pGame, D2ClientStrc* pClient)
+void __fastcall QUESTS_SendCurrentFlags(D2GameStrc* pGame, D2ClientStrc* pClient)
 {
     D2QuestInfoStrc* pQuestHead = pGame->pQuestControl;
     D2_ASSERT(pQuestHead->bPickedSet, 2013);

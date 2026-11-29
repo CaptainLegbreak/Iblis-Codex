@@ -467,8 +467,6 @@ struct D2MercStatLineStrc;
 
 struct D2ElemDamageStrc;
 
-struct D2BodyLocRectStrc;
-
 struct D2InventoryGridInfoStrc;
 
 int __fastcall AUTOMAP_IsCursorOverMiniPanelButton(SMSGHANDLER_PARAMS* pMsg); // 0x00498DC0
@@ -479,7 +477,7 @@ void __stdcall INV_HandlePanelClick(SMSGHANDLER_PARAMS* pMsg); // 0x004912A0
 
 extern "C" void __cdecl sub_004B90B0_SendState(); // 0x004B90B0
 
-int __fastcall sub_004B9A00(int nSoundId, int nArg1, int nArg2, int nArg3, int nArg4); // 0x004B9A00
+int __fastcall SOUNDINST_PlaySound(int nSoundId, D2UnitStrc* pUnit, int nDelay, int nArg3, int nArg4); // 0x004B9A00
 
 static int INV_IsInTradeGrid(int nX, int nY); // 0x00483B10
 
@@ -546,17 +544,6 @@ extern D2MercStatLineStrc gaMercStatLines[12]; // 0x007221A8
 
 static void INV_DrawMercStats(D2UnitStrc* pUnit); // 0x0048A990
 
-struct D2BodyLocRectStrc
-{
-    int nLeft;
-    int nRight;
-    int nTop;
-    int nBottom;
-    unsigned char nWidth;
-    unsigned char nHeight;
-    unsigned char unk0x12[2];
-};
-
 int __fastcall GFX_DrawItemCel(D2UnitStrc* pItem, int nX, int nY); // 0x0046EE80
 
 void __stdcall INV_DrawItemSockets(D2UnitStrc* pItem, D2InventoryGridInfoStrc* pGrid, int nX, int nY); // 0x00483E40
@@ -566,7 +553,7 @@ void __fastcall INV_DrawMercEquipHighlights(D2UnitStrc* pUnit); // 0x0048B3F0
 
 unsigned char __stdcall ITEMS_GetMaxSockets(D2UnitStrc* pItem); // 0x0062BC20
 
-extern D2BodyLocRectStrc gaBodyLocRects[11]; // 0x007BCD38
+extern D2InvCompGridStrc gaBodyLocRects[11]; // 0x007BCD38
 
 int __fastcall ROSTERPETS_FindPetIdByOwner(D2UnitStrc* pOwner, int nPetType, int nIndex); // 0x00478F20
 
@@ -2048,7 +2035,7 @@ void __stdcall INV_OnStashButtonUp(SMSGHANDLER_PARAMS* pMsg)
         gbPanelButtonDown = 1;
         pMsg->bReturn = 1;
         pMsg->lResult = 0;
-        sub_004B9A00(4, 0, 0, 0, 0);
+        SOUNDINST_PlaySound(4, 0, 0, 0, 0);
         SMsgBreakHandlerChain(pMsg);
         return;
     }
@@ -2085,7 +2072,7 @@ void __stdcall INV_OnStashButtonUp(SMSGHANDLER_PARAMS* pMsg)
         {
             gbTradeAccepted = 1;
             gbPanelButtonClicked = 1;
-            sub_004B9A00(4, 0, 0, 0, 0);
+            SOUNDINST_PlaySound(4, 0, 0, 0, 0);
         }
         pMsg->bReturn = 1;
         pMsg->lResult = 0;
@@ -2099,7 +2086,7 @@ void __stdcall INV_OnStashButtonUp(SMSGHANDLER_PARAMS* pMsg)
         gbPanelButtonClicked = 1;
         pMsg->bReturn = 1;
         pMsg->lResult = 0;
-        sub_004B9A00(4, 0, 0, 0, 0);
+        SOUNDINST_PlaySound(4, 0, 0, 0, 0);
         SMsgBreakHandlerChain(pMsg);
         return;
     }
@@ -2110,7 +2097,7 @@ void __stdcall INV_OnStashButtonUp(SMSGHANDLER_PARAMS* pMsg)
         gbTradeAccepted = 0;
         gbPanelButtonClicked = 0;
         gbTradeCancelClicked = 0;
-        sub_004B9A00(4, 0, 0, 0, 0);
+        SOUNDINST_PlaySound(4, 0, 0, 0, 0);
     }
     else if (AUTOMAP_IsCursorOverMiniPanelButton(pMsg) == 1)
     {
@@ -2428,9 +2415,9 @@ static void INV_DrawUnitEquippedItems(D2UnitStrc* pUnit)
             unsigned char nWidth;
             unsigned char nHeight;
             ITEMS_GetDimensions(pItem, &nWidth, &nHeight, "d:\\diablo2\\Diablo2\\Source\\D2Common/CmnItems.h", 0x6DC);
-            const int nX = gaBodyLocRects[i].nLeft
+            const int nX = gaBodyLocRects[i].rect.nLeft
                 + (gaBodyLocRects[i].nWidth - nWidth * gtHirelingInvGrid.nGridBoxWidth) / 2;
-            const int nY = gaBodyLocRects[i].nTop
+            const int nY = gaBodyLocRects[i].rect.nTop
                 + (gaBodyLocRects[i].nHeight - nHeight * gtHirelingInvGrid.nGridBoxWidth) / 2;
             GFX_DrawItemCel(pItem, nX, nY);
             if (gpHoverItem == pItem && ITEMS_CheckIfSocketable(pItem) && ITEMS_GetMaxSockets(pItem) > 0

@@ -327,7 +327,7 @@ static inline unsigned int SEED_RollRandomNumber(D2SeedStrc* pSeed)
     return (unsigned int)lSeed;
 }
 
-static void __fastcall DRLGOUTPLACE_PlaceLinkedCoordCentered(D2DrlgCoordStrc* pDrlgCoord1, D2DrlgCoordStrc* pDrlgCoord2, int nDirection, int nOffsetMode)
+static inline void __fastcall DRLGOUTPLACE_PlaceLinkedCoordCentered(D2DrlgCoordStrc* pDrlgCoord1, D2DrlgCoordStrc* pDrlgCoord2, int nDirection, int nOffsetMode)
 {
     switch (nDirection)
     {
@@ -1458,7 +1458,7 @@ static void DRLGOUTPLACE_CreateAct2LevelConnections(D2DrlgStrc* pDrlg)
 }
 
 // 0x006777D0
-static void __stdcall DRLGOUTPLACE_OffsetByDirection(const D2PosStrc* pBase, int nDir, int nA, int nB, D2OffsetPosStrc* pOut)
+static inline void __stdcall DRLGOUTPLACE_OffsetByDirection(const D2PosStrc* pBase, int nDir, int nA, int nB, D2OffsetPosStrc* pOut)
 {
     int nDx = 0;
     int nDy = 0;

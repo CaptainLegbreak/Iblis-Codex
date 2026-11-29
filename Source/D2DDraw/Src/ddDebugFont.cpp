@@ -171,7 +171,7 @@ static int __stdcall DDDEBUGFONT_DebugDrawChar(int nY, int nX, char ch)
     {
         const unsigned char* pBits = gpDDrawDebugFontGlyphs + gaDDrawDebugFontGlyphOffsets[(char)n];
 // build: symbol ?gnRenderWidth@* 0x007C9138
-        unsigned char* pDst = gpScreenBuffer_007C9154 + gnRenderWidth * nY + nX;
+        unsigned char* pDst = gpSurfaceBits + gnRenderWidth * nY + nX;
         for (int nRow = 16; nRow; --nRow)
         {
             for (int nCol = 8; nCol; --nCol)

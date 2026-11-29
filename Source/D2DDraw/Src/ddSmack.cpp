@@ -53,7 +53,7 @@ static void __stdcall DDSMACK_RemapRows(int nWidth, D2SmackRecordStrc* pRect, un
         return;
     unsigned char* pSrc = gpRemapSource_008816B0;
 // build: symbol ?gnRenderWidth@* 0x007C9138
-    unsigned char* pDst = (pRect->nY - nRows) * gnRenderWidth + pRect->nX + gpScreenBuffer_007C9154;
+    unsigned char* pDst = (pRect->nY - nRows) * gnRenderWidth + pRect->nX + gpSurfaceBits;
     unsigned int nLeft = nRows;
     while (nLeft)
     {

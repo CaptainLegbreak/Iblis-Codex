@@ -466,7 +466,7 @@ static const D2PropertyStrc* ITEMMODS_GetAffixProperty(const D2MagicAffixTxt* pM
 }
 
 // 0x0065C6A0
-static const D2PropertyStrc* ITEMMODS_GetGradeProperty(const D2GradeModsStrc* pMods, int nMod)
+static inline const D2PropertyStrc* ITEMMODS_GetGradeProperty(const D2GradeModsStrc* pMods, int nMod)
 {
     if ((unsigned int)nMod < 12)
     {
@@ -937,9 +937,8 @@ skip_base:
     return 1;
 }
 
-// Kept noinline: a static whose callers here pass its arguments in registers (the #368 case).
 // 0x0065D070
-static __declspec(noinline) int __stdcall ITEMMODS_AddValueStatEx(int nType, D2UnitStrc* pUnit, D2UnitStrc* pItem, int nValue, int nStatId, int nApplyType, int bForceBase, int nState, int fStatList)
+static int __stdcall ITEMMODS_AddValueStatEx(int nType, D2UnitStrc* pUnit, D2UnitStrc* pItem, int nValue, int nStatId, int nApplyType, int bForceBase, int nState, int fStatList)
 {
     if (bForceBase || nType == 1)
     {
@@ -991,7 +990,7 @@ int __fastcall ITEMMODS_AssignRolledStat(int nType, D2UnitStrc* pUnit, D2UnitStr
 }
 
 // 0x0065D1F0
-static int __stdcall ITEMMODS_AddValueStat(int nType, D2UnitStrc* pUnit, D2UnitStrc* pItem, int nValue, int nStatId, int nApplyType, int nState, int fStatList)
+static inline int __stdcall ITEMMODS_AddValueStat(int nType, D2UnitStrc* pUnit, D2UnitStrc* pItem, int nValue, int nStatId, int nApplyType, int nState, int fStatList)
 {
     return ITEMMODS_AddValueStatEx(nType, pUnit, pItem, nValue, nStatId, nApplyType, 0, nState, fStatList);
 }
@@ -1122,7 +1121,7 @@ int __fastcall ITEMMODS_AssignRolledStatForceBase(int nType, D2UnitStrc* pUnit, 
 }
 
 // 0x0065D2E0
-static int __stdcall ITEMMODS_AddValueStatForceBase(int nType, D2UnitStrc* pUnit, D2UnitStrc* pItem, int nValue, int nStatId, int nApplyType, int nState, int fStatList)
+static inline int __stdcall ITEMMODS_AddValueStatForceBase(int nType, D2UnitStrc* pUnit, D2UnitStrc* pItem, int nValue, int nStatId, int nApplyType, int nState, int fStatList)
 {
     return ITEMMODS_AddValueStatEx(nType, pUnit, pItem, nValue, nStatId, nApplyType, 1, nState, fStatList);
 }
@@ -1825,7 +1824,7 @@ void __stdcall ITEMMODS_SetRandomElixirFileIndex(D2UnitStrc* pItem)
 }
 
 // 0x0065E9B0
-D2ItemsTxt* __fastcall ITEMMODS_GetItemsTxtRecordFromUnitOrItem(D2UnitStrc* pUnit, D2UnitStrc* pItem)
+inline D2ItemsTxt* __fastcall ITEMMODS_GetItemsTxtRecordFromUnitOrItem(D2UnitStrc* pUnit, D2UnitStrc* pItem)
 {
     if (pUnit && pUnit->dwUnitType == UNIT_ITEM)
     {

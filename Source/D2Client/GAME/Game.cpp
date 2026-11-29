@@ -36,6 +36,7 @@
 #include "D2WinApi2.h"
 #include "D2LaunchApi.h"
 #include "D2MultiApi.h"
+#include "D2McpInfo.h"
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
 
@@ -45,8 +46,6 @@ struct PairStrc_0044BE20;
 struct PairStrc_0044DE50;
 
 struct PairStrc_0044DEE0;
-
-struct D2McpInfoStrc;
 
 struct D2ClientNotifyStrc;
 
@@ -353,25 +352,6 @@ extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(D2CriticalS
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds); // 0x006CC258
 
 extern "C" __declspec(dllimport) void __stdcall OutputDebugStringA(const char* lpOutputString); // 0x006CC200
-
-struct D2McpInfoStrc
-{
-    unsigned short f_0;
-    unsigned short unk0x02;
-    int unk0x04;
-    int nValue;
-    unsigned char nByte0C;
-    unsigned char nByte0D;
-    unsigned char nByte0E;
-    unsigned char unk0x0F;
-    int nCount;
-    int nToken;
-    char unk0x18[0x10];
-    char szName[0x20];
-    unsigned short aFirst[16];
-    unsigned short aSecond[16];
-    char aNames[16][0x10];
-};
 
 int __stdcall GAME_GetPlayerUnitsCount(unsigned short nGameId); // 0x0052EFF0
 
@@ -5451,26 +5431,6 @@ int __fastcall GAME_GetUIVarState(unsigned int nUIVar)
 {
     D2_ASSERT(nUIVar < 0x26, 0xC34);
     return gaUIVarStates[nUIVar];
-}
-
-// build: symbol _CUNIT_ClearTextPanel 0x004A1730
-extern "C" void __cdecl TEXT_ClearTextPanel()
-{
-    TEXT_ResetTextBox();
-    Allocation* allocation=gAllocation;
-    gCleanupState=0;
-    if(allocation) {
-        TEXT_FreeTextHeader(allocation);
-        gAllocation=(Allocation*)0;
-    }
-}
-
-// build: symbol _INV_GetPanelY 0x00486B00
-extern "C" int __cdecl INV_GetPanelY()
-{
-    if(!GAME_IsExpansion())
-        return gCoordinateOffset+gCoordinateBase-65;
-    return gCoordinateOffset+gCoordinateBase-64;
 }
 
 #include "gen/data/Source/D2Client/GAME/Game.inc"

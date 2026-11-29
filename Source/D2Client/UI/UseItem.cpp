@@ -63,7 +63,7 @@ void __fastcall CURSOR_SetCursorItemState(D2UnitStrc* pItem); // 0x00468070
 
 int __fastcall ITEM_GetDropSound(D2UnitStrc* pItem); // 0x004C1D60
 
-int __fastcall sub_004B9A00(int nSoundId, int nArg1, int nArg2, int nArg3, int nArg4); // 0x004B9A00
+int __fastcall SOUNDINST_PlaySound(int nSoundId, D2UnitStrc* pUnit, int nDelay, int nArg3, int nArg4); // 0x004B9A00
 
 int __stdcall WARDENCLIENT_HandlePanelAreaClick(SMSGHANDLER_PARAMS* pMsg); // 0x004922A0
 
@@ -96,9 +96,9 @@ void __fastcall MSG_SendFourDwords(char nCommand, int nUnitId, int nArg1, int nA
 
 void __cdecl NPCMENU_CloseNpcMenu(); // 0x004B3FE0
 
-void __fastcall sub_00451E10_RegisterHandlerTable(void* hWnd, D2MsgHandlerEntryStrc* pTable, int nCount);     // 0x00451E10
+void __fastcall AUTOMAP_UnregisterHandlerTable(void* hWnd, D2MsgHandlerEntryStrc* pTable, unsigned int nCount); // 0x00451E10
 
-void __fastcall sub_00467430(void* pRect);                                                                  // 0x00467430
+void __fastcall SELECT_SetSelectionRect(D2RectStrc* pRect); // 0x00467430
 
 struct D2CelFileStrc;
 
@@ -120,7 +120,7 @@ void __fastcall AUTOMAP_DrawFramedBox(int nX, int nY, int nWidth, int nHeight, i
 
 void __fastcall DIALOG_DrawDialog(D2ClientDialogStrc* pDialog); // 0x004B8100
 
-int __stdcall sub_004F6480(D2GfxDataStrc*,int,int,int,int,int); // 0x004F6480
+void __stdcall TEXTURE_CelDraw(D2GfxDataStrc* pData, int nXPos, int nYPos, unsigned int dwGamma, int eDrawMode, unsigned char* pPalette); // 0x004F6480
 
 void* gpUpgradeCel; // 0x007C5494
 
@@ -179,7 +179,7 @@ int __cdecl USEITEM_ShowConfirmation()
 {
     if (gnUseItemDialogState == 2)
     {
-    sub_004B9A00(2, 0, 0, 0, 0);
+    SOUNDINST_PlaySound(2, 0, 0, 0, 0);
     gpUseItemConfirmDialog = DIALOG_CreateDialog(0x96, 0x82, sub_004BF9B0_Return0, 0, 1, 0, 1, 0, 0, 0, 1);
     ROSTER_SetCtrlState(gpUseItemConfirmDialog, 0);
     DIALOG_AddTextLine(gpUseItemConfirmDialog, D2LANG_GetStringFromTblIndex(0xD19), 15, 0, 0, 1, 0, 0);
@@ -213,7 +213,7 @@ void __fastcall USEITEM_HitTestHotspots(int nX, int nY)
     {
         if (nX >= gaUseItemHotspots[i].left && nX <= gaUseItemHotspots[i].right && nY >= gaUseItemHotspots[i].top && nY <= gaUseItemHotspots[i].bottom)
         {
-            sub_004B9A00(1, 0, 0, 0, 0);
+            SOUNDINST_PlaySound(1, 0, 0, 0, 0);
             gaUseItemHotspots[i].pressed = 1;
             gaUseItemHotspots[i].hovered = 1;
         }
@@ -271,7 +271,7 @@ static void USEITEM_ToggleUseMode(D2UnitStrc* pItem)
         if (!pItem)
             return;
         gnAnvilItemId = pItem->dwUnitId;
-        sub_004B9A00(ITEM_GetDropSound(pItem), 0, 0, 0, 0);
+        SOUNDINST_PlaySound(ITEM_GetDropSound(pItem), 0, 0, 0, 0);
         return;
     }
     if (gnUseItemDialogState == 2)
@@ -280,7 +280,7 @@ static void USEITEM_ToggleUseMode(D2UnitStrc* pItem)
         gnAnvilItemId = 0;
         if (pItem)
             CURSOR_SetCursorItemState(pItem);
-        sub_004B9A00(1, 0, 0, 0, 0);
+        SOUNDINST_PlaySound(1, 0, 0, 0, 0);
     }
 }
 
@@ -303,7 +303,7 @@ struct D2PanelGfxStrc
 
 int __fastcall GFX_DrawItemCel(D2UnitStrc* pItem, int nX, int nY); // 0x0046EE80
 
-int __fastcall sub_004DBB50(D2PanelGfxStrc* pGfx, D2UnitStrc* pUnit, int nArg3, int nArg4, int nArg5, int* pOut, int nArg7, int nArg8); // 0x004DBB50
+int __fastcall GFXUTIL_InitUnitCelContext(D2PanelGfxStrc* pGfx, D2UnitStrc* pUnit, int nArg3, int nArg4, int nArg5, int* pOut, int nArg7, int nArg8); // 0x004DBB50
 
 void __fastcall sub_004DBEA0(D2UnitStrc* pUnit, int nArg2, int nArg3, unsigned int* pWidth, unsigned int* pHeight); // 0x004DBEA0
 
@@ -321,13 +321,13 @@ void __cdecl USEITEM_DrawUseItemPanel()
   if(mode==0)context.cellFile=gpHoradricBackCel;
   else context.cellFile=gpUpgradeCel;
   context.frame=0;
-  sub_004F6480(&context,105,270,-1,5,0);
+  TEXTURE_CelDraw(&context,105,270,-1,5,0);
   context.cellFile=GAME_GetBuySellButtonCells();
   for(int i=0;i<gnHotspotCount;++i){
    const int drawY=gaUseItemHotspots[i].y;
    const int drawX=gaUseItemHotspots[i].x;
    context.frame=gaUseItemHotspots[i].frame+(gaUseItemHotspots[i].hovered!=0);
-   sub_004F6480(&context,drawX,drawY,-1,5,0);
+   TEXTURE_CelDraw(&context,drawX,drawY,-1,5,0);
   }
   int mouseX=sub_00468730_GetMouseX();
   int mouseY=sub_00468740_GetMouseY();
@@ -392,7 +392,7 @@ void __cdecl USEITEM_DrawPanelUnit()
                 D2PanelGfxStrc tGfx;
                 int nOut;
                 memset(&tGfx, 0, sizeof(tGfx));
-                if (sub_004DBB50(&tGfx, pUnit, 0, 0, 0, &nOut, 1, -1) && D2CMPSpriteValidate(&tGfx, 0, 1) && tGfx.f_3C)
+                if (GFXUTIL_InitUnitCelContext(&tGfx, pUnit, 0, 0, 0, &nOut, 1, -1) && D2CMPSpriteValidate(&tGfx, 0, 1) && tGfx.f_3C)
                 {
                     unsigned int nWidth;
                     unsigned int nHeight;
@@ -426,7 +426,7 @@ int __cdecl USEITEM_ClosePanel()
         D2InventoryStrc* inventory = player ? player->pInventory : 0;
         CURSOR_SetCursorItemState(player ? INVENTORY_GetCursorItem(inventory) : 0);
     }
-    sub_004B9A00(1, 0, 0, 0, 0);
+    SOUNDINST_PlaySound(1, 0, 0, 0, 0);
     if (!gnUseItemPanelMode) {
         D2UnitStrc* player = CUNIT_GetPlayerUnit();
         int id = !player ? -1 : player->dwUnitId;
@@ -497,7 +497,7 @@ check_item:
             goto use_item;
         }
     }
-    sub_004B9A00(3, 0, 0, 0, 0);
+    SOUNDINST_PlaySound(3, 0, 0, 0, 0);
     return;
 use_item:
     USEITEM_ToggleUseMode(pItem);
@@ -522,14 +522,14 @@ void __cdecl USEITEM_CloseUseItemPanel()
     gnUseItemDialogState = 0;
     D2UnitStrc* pPlayer = CUNIT_GetPlayerUnit();
     USEITEM_ToggleUseMode(pPlayer ? INVENTORY_GetCursorItem(pPlayer->pInventory) : 0);
-    sub_00451E10_RegisterHandlerTable(WINDOW_GetWindow(), gaUseItemHandlers, 8);
+    AUTOMAP_UnregisterHandlerTable(WINDOW_GetWindow(), gaUseItemHandlers, 8);
     if (gpUseItemConfirmDialog)
     {
         DIALOG_DestroyDialog(gpUseItemConfirmDialog);
         gpUseItemConfirmDialog = 0;
     }
     UI_SetUIVar(0xE, 1, 0);
-    sub_00467430(0);
+    SELECT_SetSelectionRect(0);
 }
 
 // 0x004C0150
@@ -596,7 +596,7 @@ void __cdecl USEITEM_OpenPanel()
     tRect.nLeft = 0x6B;
     tRect.nBottom = 0x116;
     tRect.nRight = 0xDE;
-    sub_00467430(&tRect);
+    SELECT_SetSelectionRect(&tRect);
 }
 
 int __stdcall ROSTERPETS_HandleRectClick(SMSGHANDLER_PARAMS* pMsg); // 0x004890B0
@@ -618,7 +618,7 @@ static int USEITEM_ClickHotspots(int nX, int nY)
     {
         if (gaUseItemHotspots[i].pressed && nX >= gaUseItemHotspots[i].left && nX <= gaUseItemHotspots[i].right && nY >= gaUseItemHotspots[i].top && nY <= gaUseItemHotspots[i].bottom)
         {
-            sub_004B9A00(1, 0, 0, 0, 0);
+            SOUNDINST_PlaySound(1, 0, 0, 0, 0);
             if (i == 0)
             {
                 USEITEM_ShowConfirmation();
@@ -693,11 +693,11 @@ void __fastcall USEITEM_HandleUseItemPacket(D2GSPacketSrv58* pPacket)
     }
         if (pPacket->nResult)
         {
-            sub_004B9A00(5, 0, 0, 0, 0);
+            SOUNDINST_PlaySound(5, 0, 0, 0, 0);
         }
         else
         {
-            sub_004B9A00(3, 0, 0, 0, 0);
+            SOUNDINST_PlaySound(3, 0, 0, 0, 0);
         }
         USEITEM_CloseUseItemPanel();
         return;

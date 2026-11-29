@@ -75,7 +75,7 @@ typedef int (__fastcall* D2BnPacketHandler)(const void* pData, int nSize);
 int __fastcall BNSEND_BuildCDKeyInfoForSlot(D2CDKeyInfoStrc* pInfo, unsigned int dwClientToken, int nSlot); // 0x0051E340
 const char* __cdecl GAME_GetExeInfo(); // 0x00523AA0
 
-static unsigned int GetUILanguageId()
+static inline unsigned int GetUILanguageId()
 {
     void* hKernel = LoadLibraryA(gszKernel32);
     if (hKernel)
@@ -442,14 +442,14 @@ void __fastcall BNDOWNLOAD_SetKeyNibble(unsigned int* pKey, unsigned int nIndex,
 }
 
 // 0x00522570
-unsigned int __fastcall BNDOWNLOAD_GetKeyBit(const unsigned int* pKey, unsigned int nIndex)
+inline unsigned int __fastcall BNDOWNLOAD_GetKeyBit(const unsigned int* pKey, unsigned int nIndex)
 {
     const int nShift = nIndex & 0x1F;
     return (pKey[3 - (nIndex >> 5)] & (1 << nShift)) >> nShift;
 }
 
 // 0x005225A0
-void __fastcall BNDOWNLOAD_SetKeyBit(unsigned int* pKey, unsigned int nIndex, unsigned char nValue)
+inline void __fastcall BNDOWNLOAD_SetKeyBit(unsigned int* pKey, unsigned int nIndex, unsigned char nValue)
 {
     const unsigned int nShift = nIndex & 0x1F;
     const unsigned int nWord = 3 - (nIndex >> 5);

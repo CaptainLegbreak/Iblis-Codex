@@ -26,7 +26,7 @@ extern const int gnMonStatsMissileOffsets[];                                    
 extern const unsigned int* gpSkeletonComponentCodes[16];                                           // 0x007489A8
 extern const unsigned int* gpArcherComponentCodes[16];                                             // 0x00748A18
 
-static D2MonStats2Txt* MONSTERS_GetMonStats2TxtRecordInline(int nMonsterId)
+static inline D2MonStats2Txt* MONSTERS_GetMonStats2TxtRecordInline(int nMonsterId)
 {
     if (nMonsterId >= 0 && nMonsterId < sgptDataTables->nMonStatsTxtRecordCount)
     {
