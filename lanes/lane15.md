@@ -13,7 +13,12 @@ own). tools/genheaders.py for the other modules' symbols; every touched unit bui
 tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane15/<topic>, newest main.
 
 ### Ready
-#- Sun Nov 29 03:19 PST 2026: **lane15/storm-source** (b2563dbb2, VERIFIED tree 0b018151b664154736c617ae744e4fc845ec7dc1, on main 56d3ccf83 = #534;
+#- Sun Nov 29 03:26 PST 2026: **lane15/bnclient-decls** (72653dbaf, VERIFIED tree 6f7e9c62962a714a9774dc5f8f2024fb1bfb49db, on main 56d3ccf83 = #534;
+  merge-tree clean on #534; independent). D2BNClient's BNetGW.cpp, BnMessQueue.cpp, CACHE.CPP, grid.cpp and its Unknown_
+  files: private copies of D2BNClient's own symbols go, with 55 new D2BNClient.h prototypes, exactly 128 names, so no
+  includer moves mod 64 (BNNews.cpp flips with all 73 lines, 157 names; 18 copies wait). BnDownload.cpp and BnSend.cpp are
+  left for lane 7's open def-name-calls. Game.exe identical. Audit guard: no count rose. Linkdebt vs #534: 10,568 -> 10,568.
+- Sun Nov 29 03:19 PST 2026: **lane15/storm-source** (b2563dbb2, VERIFIED tree 0b018151b664154736c617ae744e4fc845ec7dc1, on main 56d3ccf83 = #534;
   merge-tree clean on #534; independent). Storm's SOURCE files: their private copies of Storm's own symbols go where Storm.h
   has the address, with 21 new Storm.h prototypes, exactly 64 names, so no includer moves mod 64 (SFILE.CPP flips with all
   36 lines, 110 names; the other 15 copies wait). stpl.h's SMemReAlloc/SMemFree take their definitions' parameter names.
@@ -62,7 +67,7 @@ tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane
 - Sun Nov 29 03:19 PST 2026: **lane15/glide-decls** (building, on #534): declaration lines in Source/D2Glide/Src/*.cpp and
   Unknown_0050F910.cpp (Unknown_0050BD30.cpp is in lane11/dup-data-1: skipped); lines appended to D2Glide.h. Next: D2DDraw,
   D2Gdi, D2Sound (small modules), then D2Direct3D.
-- Sun Nov 29 02:40 PST 2026: **lane15/bnclient-decls** (building, on #533): declaration lines in Source/D2BNClient's BNNews.cpp, BNetGW.cpp,
+- Sun Nov 29 02:40 PST 2026: **lane15/bnclient-decls** (Ready, on #534): declaration lines in Source/D2BNClient's BNNews.cpp, BNetGW.cpp,
   BnMessQueue.cpp, CACHE.CPP, grid.cpp and its four Unknown_ files (BnDownload.cpp and BnSend.cpp are in lane7/def-name-calls:
   skipped); lines appended at the end of D2BNClient.h.
 - Sun Nov 29 02:35 PST 2026: **lane15/storm-source** (Ready, on #534): declaration lines in Source/Storm/SOURCE/*.CPP (no open branch
