@@ -13267,12 +13267,12 @@
     {
      "va": "0x00477CA0",
      "length": 255,
-     "name": "?sub_00477CA0_SendPacket67@@YIXPBD@Z"
+     "name": "?INV_SendPacket67@@YIXPBD@Z"
     },
     {
      "va": "0x00477DA0",
      "length": 39,
-     "name": "sub_00477DA0_SendPacket6B"
+     "name": "INV_SendPacket6B"
     },
     {
      "va": "0x00477DD0",
@@ -13291,7 +13291,7 @@
     {
      "va": "0x00478010",
      "length": 39,
-     "name": "sub_00478010_SendPacket6A"
+     "name": "INV_SendPacket6A"
     },
     {
      "va": "0x004834A0",
@@ -13343,7 +13343,7 @@
     {
      "va": "0x00483BA0",
      "length": 74,
-     "name": "?sub_00483BA0_IsInRect@@YAHHH@Z"
+     "name": "?INV_IsInRect@@YAHHH@Z"
     },
     {
      "va": "0x00483BF0",
@@ -17125,7 +17125,7 @@
     {
      "va": "0x00463810",
      "length": 23,
-     "name": "?sub_00463810_GetMonsterName@@YIPBUUnicode@@PAUD2UnitStrc@@@Z"
+     "name": "?CUNIT_GetMonsterName@@YIPBUUnicode@@PAUD2UnitStrc@@@Z"
     },
     {
      "va": "0x00463830",
@@ -19060,12 +19060,12 @@
     {
      "va": "0x004722F0",
      "length": 18,
-     "name": "?sub_004722F0_AbsFloatStd@@YGMM@Z"
+     "name": "?GFX_AbsFloatStd@@YGMM@Z"
     },
     {
      "va": "0x00472310",
      "length": 16,
-     "name": "?sub_00472310_AbsFloat@@YAMM@Z"
+     "name": "?GFX_AbsFloat@@YAMM@Z"
     },
     {
      "va": "0x00472320",
@@ -20560,7 +20560,7 @@
     {
      "va": "0x0047AA00",
      "length": 11,
-     "name": "?sub_0047AA00_GetClientFlag200@@YAHXZ"
+     "name": "?CHAT_GetClientFlag200@@YAHXZ"
     },
     {
      "va": "0x0047AA10",
@@ -20997,7 +20997,7 @@
     {
      "va": "0x0047F210",
      "length": 135,
-     "name": "?sub_0047F210_IsMouseInSlots@@YAHXZ"
+     "name": "?ESCMENU_IsMouseInSlots@@YAHXZ"
     },
     {
      "va": "0x0047F2A0",
@@ -24872,7 +24872,7 @@
     {
      "va": "0x004B8CB0",
      "length": 54,
-     "name": "?sub_004B8CB0_BeginTradeWait@@YAXXZ"
+     "name": "?MONSTER_BeginTradeWait@@YAXXZ"
     },
     {
      "va": "0x004B8CF0",
@@ -24891,7 +24891,7 @@
     {
      "va": "0x004B9070",
      "length": 49,
-     "name": "?sub_004B9070_SendPosition@@YAXXZ"
+     "name": "?MONSTER_SendPosition@@YAXXZ"
     },
     {
      "va": "0x004B90B0",
@@ -24921,7 +24921,7 @@
     {
      "va": "0x004B9180",
      "length": 98,
-     "name": "?sub_004B9180_PollWait@@YAHXZ"
+     "name": "?MONSTER_PollWait@@YAHXZ"
     },
     {
      "va": "0x004B91F0",
@@ -28579,12 +28579,12 @@
     {
      "va": "0x004DF4B0",
      "length": 85,
-     "name": "?sub_004DF4B0_DrawCellNode@@YAXPAUD2CellGridViewStrc@@PAUD2CellNodeStrc@@H@Z"
+     "name": "?SKILLS_DrawCellNode@@YAXPAUD2CellGridViewStrc@@PAUD2CellNodeStrc@@H@Z"
     },
     {
      "va": "0x004DF510",
      "length": 280,
-     "name": "sub_004DF510_DrawCellNodes"
+     "name": "SKILLS_DrawCellNodes"
     },
     {
      "va": "0x004E06A0",

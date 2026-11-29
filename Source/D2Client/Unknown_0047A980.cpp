@@ -78,7 +78,7 @@ int __cdecl CHAT_GetClientFlag80()
 }
 
 // 0x0047AA00
-int __cdecl sub_0047AA00_GetClientFlag200()
+int __cdecl CHAT_GetClientFlag200()
 {
     return gdwClientFlags & 0x200;
 }

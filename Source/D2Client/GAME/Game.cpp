@@ -1515,7 +1515,7 @@ int __fastcall CURSOR_InitCursor(int); // 0x004680B0
 
 void __cdecl DLIGHTMAP_BuildLerpTables(); // 0x00475DF0
 
-void __fastcall sub_00477CA0_SendPacket67(const char*,int); // 0x00477CA0
+void __fastcall INV_SendPacket67(const char*,int); // 0x00477CA0
 
 void __fastcall INV_SendGameLogon(unsigned short wJoinId, int nServerHash); // 0x00477F70
 
@@ -5047,7 +5047,7 @@ int __cdecl GAME_RunGameSession()
     SCMD_RegisterMsgHandlers(WINDOW_GetWindow(),gaXButtonHandlers,2);
     if(gnGameType!=3 && gnGameType!=7 && gnGameType!=9)
     {
-        sub_00477CA0_SendPacket67(gszGameName,DLIGHTMAP_GetClientFlags());
+        INV_SendPacket67(gszGameName,DLIGHTMAP_GetClientFlags());
         if(gnGameType==6 || gnGameType==8)
         {
             gbQServerStop=0;

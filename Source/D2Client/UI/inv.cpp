@@ -165,7 +165,7 @@ void __fastcall TEXT_HandleEventMessage(D2ClientRecordStrc* pRecord); // 0x0049E
 
 void __stdcall TEXT_KeyUpMsg(SMSGHANDLER_PARAMS* pMsg); // 0x004A1770
 
-void __cdecl sub_004B8CB0_BeginTradeWait(); // 0x004B8CB0
+void __cdecl MONSTER_BeginTradeWait(); // 0x004B8CB0
 
 void __fastcall sub_004DC2B0(void* pResource); // 0x004DC2B0
 
@@ -1049,7 +1049,7 @@ int __fastcall AUTOMAP_IsCursorOverMiniPanelButton(SMSGHANDLER_PARAMS*); // 0x00
 
 void __cdecl INV_ResetEquipSounds(); // 0x0048A730
 
-extern "C" void __cdecl sub_004B90B0_SendState(); // 0x004B90B0
+extern "C" void __cdecl MONSTER_SendState(); // 0x004B90B0
 
 typedef int (__fastcall *D2BodyClickFn)(D2UnitStrc*,D2InventoryStrc*,int);
 
@@ -1497,7 +1497,7 @@ Unicode* __fastcall INV_PrefixColorCode(Unicode* pText, int nDigit)
 extern "C" { int gnFlag_007C02EC; } // 0x007C02EC
 
 // 0x00477CA0
-void __fastcall sub_00477CA0_SendPacket67(const char* szName)
+void __fastcall INV_SendPacket67(const char* szName)
 {
     D2ClientPacket67Strc tPacket;
     tPacket.nHeader = 0x67;
@@ -1541,7 +1541,7 @@ void __fastcall sub_00477CA0_SendPacket67(const char* szName)
 }
 
 // 0x00477DA0
-void __cdecl sub_00477DA0_SendPacket6B()
+void __cdecl INV_SendPacket6B()
 {
     D2SendPacket6BStrc tPacket;
     tPacket.nHeader = 0x6B;
@@ -1663,7 +1663,7 @@ void __fastcall INV_SendGameLogon(unsigned short wJoinId, int nServerHash)
 }
 
 // 0x00478010
-void __cdecl sub_00478010_SendPacket6A()
+void __cdecl INV_SendPacket6A()
 {
     unsigned char nHeader = 0x6A;
     CLIENT_Send(1, 0, &nHeader);
@@ -1871,7 +1871,7 @@ static int INV_IsInStashRect(int nX, int nY)
 }
 
 // 0x00483BA0
-static int sub_00483BA0_IsInRect(int nX, int nY)
+static int INV_IsInRect(int nX, int nY)
 {
     if (GAME_IsExpansion())
     {
@@ -5181,7 +5181,7 @@ void __stdcall INV_TradePanelMsg(SMSGHANDLER_PARAMS* pMsg)
     D2InventoryStrc* pInventory = CUNIT_GetPlayerUnit()->pInventory;
     if (!AUTOMAP_IsCursorOverMiniPanelButton(pMsg) && !INVENTORY_GetCursorItem(pInventory) && INV_IsInNpcPanelRect(nX, nY))
     {
-        sub_004B8CB0_BeginTradeWait();
+        MONSTER_BeginTradeWait();
         return;
     }
     if (!INV_IsInTradeGrid(nX, nY))
@@ -5203,7 +5203,7 @@ void __stdcall INV_TradePanelMsg(SMSGHANDLER_PARAMS* pMsg)
         {
             if (gbTradeCancelClicked && gbTradeCancelButtonDown)
             {
-                sub_004B8CB0_BeginTradeWait();
+                MONSTER_BeginTradeWait();
                 gbTradeCancelClicked = 0;
             }
             gbTradeCancelButtonDown = 0;
@@ -5234,7 +5234,7 @@ void __stdcall INV_TradePanelMsg(SMSGHANDLER_PARAMS* pMsg)
                 if (gbTradeAccepted == 1)
                 {
                     gbTradeAccepted = 0;
-                    sub_004B90B0_SendState();
+                    MONSTER_SendState();
                 }
             }
             else if (gbTradeCancelButtonDown && gbTradeCancelClicked)
@@ -5254,7 +5254,7 @@ void __stdcall INV_TradePanelMsg(SMSGHANDLER_PARAMS* pMsg)
     SMsgBreakHandlerChain(pMsg);
     if (gbTradeAccepted)
     {
-        sub_004B90B0_SendState();
+        MONSTER_SendState();
     }
     gbPanelButtonClicked = 0;
     gbTradeCancelClicked = 0;
@@ -5281,7 +5281,7 @@ void __stdcall INV_TradeCancelMsg(SMSGHANDLER_PARAMS* pMsg)
         pMsg->lResult = 0;
         SMsgBreakHandlerChain(pMsg);
         if (!UI_GetUIVarUnchecked(5))
-            sub_004B8CB0_BeginTradeWait();
+            MONSTER_BeginTradeWait();
     }
 }
 
@@ -8487,7 +8487,7 @@ AFTER_BODY:
             pMsg->bReturn=1;
             gbHoverInGrid=0;gbHoverInBodyLoc=0;gpHoverItem=0;gpLastHoverItem=0;
             SMsgBreakHandlerChain(pMsg);
-            if(result) sub_004B90B0_SendState();
+            if(result) MONSTER_SendState();
             return;
         }
         break;
@@ -8901,7 +8901,7 @@ void __stdcall INV_StashButtonDownMsg(SMSGHANDLER_PARAMS* pMsg)
         gbStashButtonClicked = 0;
         return;
     }
-    if (sub_00483BA0_IsInRect(nX, nY))
+    if (INV_IsInRect(nX, nY))
     {
         gbStashGoldButtonDown = 0;
         gbTradeAcceptButtonDown = 0;

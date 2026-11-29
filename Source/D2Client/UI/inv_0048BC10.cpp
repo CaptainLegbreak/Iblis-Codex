@@ -103,11 +103,11 @@ void __fastcall TEXT_OpenTextData(D2UnitStrc* pUnit, D2ClientTextDataStrc* pText
 
 int __fastcall NPCMENU_GetInteractNpcId(int* pUnitId); // 0x004B3230
 
-void __cdecl sub_004B8CB0_BeginTradeWait(); // 0x004B8CB0
+void __cdecl MONSTER_BeginTradeWait(); // 0x004B8CB0
 
 void __fastcall sub_004B9070(int nArg); // 0x004B9070
 
-extern "C" void __cdecl sub_004B90B0_SendState(); // 0x004B90B0
+extern "C" void __cdecl MONSTER_SendState(); // 0x004B90B0
 
 int __fastcall SOUNDINST_PlaySound(int nSoundId, D2UnitStrc* pUnit, int nDelay, int nArg3, int nArg4); // 0x004B9A00
 
