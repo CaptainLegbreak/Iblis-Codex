@@ -1386,7 +1386,7 @@ int __fastcall ITEMMODE_AssignItemQualityAndProperties(D2GameStrc* pGame, D2Unit
             const int nAutoPrefix = pItemsTxtRecord->wAutoPrefix;
             if (nAutoPrefix)
             {
-                const unsigned short nAutoAffix = sub_005C1940_RollAutoAffix(*ppItem, 0, 1, 0, 1, 0, nAutoPrefix);
+                const unsigned short nAutoAffix = ITEMS_RollMagicAffixesWithGroup(*ppItem, 0, 1, 0, 1, 0, nAutoPrefix);
                 if (nAutoAffix > 0)
                 {
                     ITEMS_SetAutoAffix(*ppItem, nAutoAffix);

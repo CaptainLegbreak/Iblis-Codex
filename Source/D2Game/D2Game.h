@@ -426,7 +426,7 @@ unsigned int __stdcall ITEMS_GetItemTypeFromItemId(unsigned int dwItemId); // 0x
 unsigned int __stdcall MISSILE_GetFlags(D2UnitStrc* pMissile); // 0x0064A190
 unsigned short __fastcall ITEMS_RollMagicAffixes(D2UnitStrc* pItem, int bRequireSpawnableAffix, int bForce, int bAssignProperties, int bPrefix, int nAffix); // 0x005C18E0
 unsigned short __fastcall SUNITDMG_GetResultFlags(Game*,Unit*,Unit*,int,int); // 0x0057EC10
-unsigned short __fastcall sub_005C1940_RollAutoAffix(D2UnitStrc* pItem, int bRequireSpawnableAffix, int bForceAffixRoll, int bAssignProperties, int bPrefixes, int nPreferredAffixIndex, int nGroup); // 0x005C1940
+short __fastcall ITEMS_RollMagicAffixesWithGroup(D2UnitStrc* pItem, int bRequireSpawnableAffix, int bForceAffixRoll, int bAssignProperties, int bPrefixes, int nPreferredAffixIndex, int nGroup); // 0x005C1940
 unsigned short __stdcall COLLISION_CheckMaskWithPattern(D2ActiveRoomStrc* pRoom, int nX, int nY, int nCollisionPattern, unsigned short nMask); // 0x0064D870
 unsigned short __stdcall ITEMS_GetAutoAffix(D2UnitStrc* pItem); // 0x00627F20
 void __cdecl LOGMANAGER_LogWritePrefixedLine(const char* szPrefix, const char* szFormat, ...); // 0x00410660

@@ -53729,7 +53729,7 @@
     {
      "va": "0x005E7F50",
      "length": 35,
-     "name": "?AITHINK_Fn001_100_Idle_Buffy@@YIXPAUD2GameStrc@@PAUD2UnitStrc@@PAUD2AiTickParamStrc@@@Z"
+     "name": "?AITHINK_Fn100_Idle_Buffy@@YIXPAUD2GameStrc@@PAUD2UnitStrc@@PAUD2AiTickParamStrc@@@Z"
     },
     {
      "va": "0x005E7F80",
@@ -56417,7 +56417,7 @@
     {
      "va": "0x005C1940",
      "length": 83,
-     "name": "ITEMS_RollMagicAffixes"
+     "name": "ITEMS_RollMagicAffixesWithGroup"
     },
     {
      "va": "0x005C19A0",
@@ -57944,7 +57944,7 @@
     {
      "va": "0x005DA8B0",
      "length": 52,
-     "name": "?SKILLS_SrvSt65_Throw_LeftHandThrow@@YIHPAUD2GameStrc@@PAUD2UnitStrc@@HH@Z"
+     "name": "?SKILLS_SrvSt04_Throw_LeftHandThrow@@YIHPAUD2GameStrc@@PAUD2UnitStrc@@HH@Z"
     }
    ]
   },
