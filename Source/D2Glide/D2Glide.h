@@ -151,3 +151,18 @@ void __cdecl GLBLOCKS_FreeBlockBuffers(); // 0x0050F8C0
 int __fastcall GLTEXTURECACHE_BindFloorTexture(void* pTile); // 0x0050FAD0
 void __fastcall GLFLOORCACHE_ReleaseTileCache(D2TileLibraryEntryStrc* pTile); // 0x0050FCB0
 void __fastcall GLIDE_PlayVideoFile(const char* szFile, int nResolutionMode, void* pfFrame); // 0x0050FDF0
+void __fastcall GLPERSPECTIVE_PerspectiveTransform(int nX, int nY, int nZ, int* pScreenX, int* pScreenY); // 0x0050DD60
+extern int gbRenderPaused; // 0x007C9144
+extern int gnGlideTmuCount; // 0x0087EFB4
+extern int gdwGlobal_0087EFB8; // 0x0087EFB8
+extern int gnProjectOriginX; // 0x00880B60
+extern int gnGlideSpriteScale; // 0x00880B64
+extern int gnProjectOriginY; // 0x00880B68
+extern unsigned char* gpGlideSmackBufferB; // 0x00880B70
+extern unsigned char* gpGlideSmackBufferC; // 0x00880B74
+extern int gnGlideSmackTexAddrA; // 0x00880BE8
+extern int gnGlideSmackTexAddrB; // 0x00880BEC
+extern int gnGlideSmackTmu; // 0x00880BF4
+extern int gnGlideTileTmu; // 0x00880BF8
+extern unsigned char* gpGlideTileDecodeBuffer; // 0x00880BFC
+extern unsigned char* gpGlideFloorDecodeBuffer; // 0x00880C00
