@@ -423,7 +423,7 @@ int __fastcall sub_00451F70_GetUnitMode(D2UnitStrc* pUnit); // 0x00451F70
 int __fastcall UI_GetMonsterLifeFraction(D2UnitStrc* pUnit); // 0x004525F0
 int __fastcall AUTOMAP_SaveAutomapParty(int nValue); // 0x004577C0
 int __fastcall AUTOMAP_SaveAutomapPartyNames(int nValue); // 0x004577F0
-int __fastcall PLAYER_PlayerCommand(int nMode, int nX, int nY, int nFlags); // 0x00462D00
+int __fastcall PLAYER_PlayerCommand(int nCommand, int nX, int nY, int nKeyFlags); // 0x00462D00
 int __fastcall CUNIT_GetMonsterBaseId(D2UnitStrc* pUnit); // 0x00463860
 int __fastcall CUNIT_IsPetSkillTarget(D2UnitStrc* unit, D2UnitStrc* target); // 0x00464EC0
 int __fastcall CUNIT_IsTargetBlocked(D2UnitStrc*,D2UnitStrc*); // 0x00464F70
@@ -485,7 +485,7 @@ int __stdcall D2GFX_SetGamma(int nGamma); // 0x004F5230
 int __stdcall D2GFX_StartDraw(int bClear, unsigned char nRed, unsigned char nGreen, unsigned char nBlue); // 0x004F60F0
 int __stdcall FONT_GetFontHeight(); // 0x00501A40
 int __stdcall DATATBLS_CalculateMonsterStatsByLevel(int nMonsterId, int nGameType, int nDifficulty, int nLevel, short nFlags, D2MonStatsInitStrc* pMonStatsInit); // 0x006538A0
-int __stdcall DATATBLS_GetLevelThreshold(int nClass, int nLevel); // 0x00611800
+unsigned int __stdcall DATATBLS_GetLevelThreshold(int nClass, unsigned int dwLevel); // 0x00611800
 int __stdcall DATATBLS_GetMaxLevel(int nClass); // 0x00611830
 int __stdcall DATATBLS_GetMissileVelocityFromMissilesTxt(int nMissileId, int nLevel); // 0x00663270
 int __stdcall DATATBLS_GetSeqFrameCount(D2UnitStrc* pUnit); // 0x006633F0

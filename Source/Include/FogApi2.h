@@ -47,7 +47,7 @@ int __fastcall FOG_SOCKET_SetBlockingMode(FSafeSock* pSafeSock, int bNonBlocking
 void __cdecl LOGMANAGER_LogWritePrefixedLine(const char* szPrefix, const char* szFormat, ...); // 0x00410660
 int __stdcall BITMANIP_SumByteTable(unsigned char* pData, int nSize); // 0x00411170
 char* __fastcall Int64ToString(char* szBuffer, unsigned int nBufferSize, __int64 nValue); // 0x00411540
-void __stdcall FOG_Encode14BitsToString(unsigned char* pBuffer, unsigned int nValue); // 0x006BBF40
+void __stdcall FOG_Encode14BitsToString(unsigned char* pBuffer, unsigned short nValue); // 0x006BBF40
 extern "C" int __stdcall FOG_ConnectionSend(D2ThreadRecord006BC5A0Strc* pRecord, const char* pData, unsigned short nLength); // 0x006BC0B0
 extern "C" unsigned int __stdcall FOG_ConnectionReceive(D2ThreadRecord006BC5A0Strc* pRecord, char* pBuffer, int nCapacity); // 0x006BC120
 void __stdcall D2QSSOCKET_ConnectAndWait(D2ThreadRecord006BC5A0Strc* pRecord); // 0x006BC5A0

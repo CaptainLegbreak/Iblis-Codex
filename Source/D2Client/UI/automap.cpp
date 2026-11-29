@@ -949,7 +949,7 @@ extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 
 extern "C" long __cdecl _time32(long* pTime); // 0x006850E6
 
 
-void __stdcall FOG_Encode14BitsToString(unsigned char* pStream, unsigned short nValue); // 0x006BBF40
+void __stdcall FOG_Encode14BitsToString(unsigned char* pBuffer, unsigned short nValue); // 0x006BBF40
 
 extern _iobuf* gapLogFiles[20]; // 0x0075E790
 
@@ -1535,7 +1535,7 @@ inline int UNITS_GetYPositionInline(D2UnitStrc* pUnit)
 
 
 // 0x00452580
-int __fastcall AUTOMAP_GetHoverMonsterName(D2UnitStrc* pUnit, int nArg)
+int __fastcall AUTOMAP_GetHoverMonsterName(D2UnitStrc* pUnit, unsigned short nArg)
 {
     int nTick;
 // build: symbol ?UI_GetPanelSlideMode@* 0x0045AE90
