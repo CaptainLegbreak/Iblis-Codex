@@ -320,7 +320,7 @@ void __fastcall D2GAME_PACKETS_SendPacket0x7B(D2ClientStrc* pClient, unsigned ch
 
 void __fastcall D2GAME_UpdateAttribute(D2UnitStrc* pUnit, unsigned short nStat, unsigned int nNewValue, D2UnitStrc* pPlayer); // 0x00548520
 
-void __stdcall D2Common_10513(D2UnitStrc* pUnit1, D2UnitStrc* pUnit2, void(__fastcall* pfCallback)(D2UnitStrc*, unsigned short, unsigned int, D2UnitStrc*)); // 0x006258D0
+void __stdcall STATLIST_ReportModifiedStats(D2UnitStrc* pUnit1, D2UnitStrc* pUnit2, void(__fastcall* pfCallback)(D2UnitStrc*, unsigned short, unsigned int, D2UnitStrc*)); // 0x006258D0
 
 // 0x00463720
 inline int __fastcall ITEMS_CheckUnitFlagEx(D2UnitStrc* pUnit, unsigned int dwMask)
@@ -840,7 +840,7 @@ void __fastcall CLIENTS_SynchronizePlayer(D2GameStrc* pGame, D2ClientStrc* pClie
     D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pPlayer);
     LEVEL_RemoveUnitsExceptClientPlayer(pClientRoom, pClient);
     LEVEL_UpdateUnitsInAdjacentRooms(pGame, pClientRoom, pClient);
-    D2Common_10513(pPlayer, pPlayer, D2GAME_UpdateAttribute);
+    STATLIST_ReportModifiedStats(pPlayer, pPlayer, D2GAME_UpdateAttribute);
     if (UNITS_HasFlagEx(pPlayer, 0x200000))
     {
         D2GAME_ITEMS_UpdateInventoryItems(pGame, pPlayer, 1, 1);
@@ -2199,7 +2199,7 @@ int __fastcall ClientAddPlayerToGame(D2ClientStrc* ptClient, D2GameStrc* ptGame,
     }
     CLIENTS_SendPlayerAssign(ptClient, pPlayer);
     D2GAME_SendPacketSize05(ptClient, 0x5F, UNITS_GetPlayerPortalFlags(pPlayer));
-    D2Common_10513(pPlayer, pPlayer, D2GAME_UpdateAttribute);
+    STATLIST_ReportModifiedStats(pPlayer, pPlayer, D2GAME_UpdateAttribute);
     if (ITEMS_CheckUnitFlagEx(pPlayer, 1))
     {
         D2GAME_INVMODE_First(ptGame, pPlayer, ptClient, 0);
@@ -2221,7 +2221,7 @@ int __fastcall ClientAddPlayerToGame(D2ClientStrc* ptClient, D2GameStrc* ptGame,
         D2GAME_PACKETS_SendPacket0x23(ptClient, !pPlayer ? UNIT_INVALID : pPlayer->dwUnitType, !pPlayer ? -1 : pPlayer->dwUnitId, 1, (unsigned short)pPlayerData->nLeftSkillId, pPlayerData->nLeftSkillFlags);
         D2GAME_PACKETS_SendPacket0x23(ptClient, !pPlayer ? UNIT_INVALID : pPlayer->dwUnitType, !pPlayer ? 0xFFFFFFFFu : (unsigned int)pPlayer->dwUnitId, 0, (unsigned short)pPlayerData->nRightSkillId, pPlayerData->nRightSkillFlags);
     }
-    D2Common_10513(pPlayer, pPlayer, D2GAME_UpdateAttribute);
+    STATLIST_ReportModifiedStats(pPlayer, pPlayer, D2GAME_UpdateAttribute);
     PLRMSG_SendPlayerStatUpdates(pPlayer, pPlayer, 1);
     D2GAME_INVMODE_Last(ptGame, pPlayer);
     if (ptGame->bExpansion)

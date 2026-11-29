@@ -109,8 +109,8 @@ int __stdcall Compare(const BigBuffer* pLeft, const BigBuffer* pRight); // 0x004
 void __stdcall Mul(BigBuffer* pResult, const BigBuffer* pB, const BigBuffer* pC, BigStack* pStack); // 0x004242C0
 void __stdcall Square(BigBuffer* pResult, BigBuffer* pA, BigStack* pStack); // 0x00424B00
 unsigned int __stdcall FindLowestSetBit(BigBuffer* pQueue);                            // 0x00421470
-extern const unsigned int gaSBigFermatBases[1];                                                         // 0x006CFF70
-extern const unsigned int gaSBigSmallPrimes[171];                                                        // 0x006CFF78
+extern "C" const unsigned int gaSBigFermatBases[1];                                                         // 0x006CFF70
+extern "C" const unsigned int gaSBigSmallPrimes[171];                                                        // 0x006CFF78
 
 inline unsigned __int64 MakeLarge(const unsigned int& nLow, const unsigned int& nHigh)
 {

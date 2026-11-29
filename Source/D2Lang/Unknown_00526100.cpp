@@ -11,7 +11,7 @@ extern D2UtfConvertSpecStrc gaUtf8ConvertTable[7]; // 0x007309B8
 
 
 // 0x00526100
-static int __stdcall sub_00526100_Utf8ToUnicodeChar(Unicode* pDest, int nCount, const char* pSrc)
+static int __stdcall UNICODE_Utf8ToUnicodeChar(Unicode* pDest, int nCount, const char* pSrc)
 {
     int n = 0;
     if (nCount <= 0)
@@ -44,7 +44,7 @@ static int __stdcall sub_00526100_Utf8ToUnicodeChar(Unicode* pDest, int nCount, 
 }
 
 // 0x00526190
-static int __stdcall sub_00526190_UnicodeCharToUtf8(char* pDest, Unicode ch)
+static int __stdcall UNICODE_UnicodeCharToUtf8(char* pDest, Unicode ch)
 {
     const int nCode = ch.wChar;
     int n = 0;
@@ -67,7 +67,7 @@ static int __stdcall sub_00526190_UnicodeCharToUtf8(char* pDest, Unicode ch)
 }
 
 // 0x00526200
-static int __stdcall sub_00526200_Utf8CharLength(int nCount, const char* pSrc)
+static int __stdcall UNICODE_Utf8CharLength(int nCount, const char* pSrc)
 {
     int n = 0;
     if (nCount <= 0)
@@ -104,7 +104,7 @@ int __fastcall sub_005262A0_Utf8CountChars(const char* pSrc, int nCount)
     {
         if (!*pSrc)
             break;
-        const int nUnits = sub_00526200_Utf8CharLength(nCount, pSrc);
+        const int nUnits = UNICODE_Utf8CharLength(nCount, pSrc);
         if (nUnits != -1)
         {
             for (int j = 0; j < nUnits; ++j)
@@ -124,7 +124,12 @@ int __fastcall sub_005262A0_Utf8CountChars(const char* pSrc, int nCount)
     return n;
 }
 
-int __fastcall sub_005262F0_UnicodeCharUtf8Length(const Unicode* pChar); // 0x005262F0
+// build: symbol ?UNICODE_UnicodeCharUtf8Length@* 0x005262F0
+int __fastcall UNICODE_UnicodeCharUtf8Length(const Unicode* pChar)
+{
+    char szBuffer[8];
+    return UNICODE_UnicodeCharToUtf8(szBuffer, *pChar);
+}
 
 
 // 0x00526320
@@ -137,7 +142,7 @@ Unicode* __fastcall sub_00526320_ToUnicode(Unicode* pDest, const char* szSource,
     {
         if (!(szSource[nSrc] && nDest < nLength - 1))
             break;
-        const int nUnits = sub_00526100_Utf8ToUnicodeChar(&pDest[nDest], nSourceLength - nSrc, &szSource[nSrc]);
+        const int nUnits = UNICODE_Utf8ToUnicodeChar(&pDest[nDest], nSourceLength - nSrc, &szSource[nSrc]);
         ++nDest;
         if (nUnits == -1)
             break;
@@ -155,7 +160,7 @@ char* __fastcall UNICODE_ToUtf8(char* szDest, const Unicode* pSource, int nMaxLe
     {
         if (nLength >= nMaxLength - 1)
             break;
-        const int nUnits = sub_00526190_UnicodeCharToUtf8(&szDest[nLength], pSource[i]);
+        const int nUnits = UNICODE_UnicodeCharToUtf8(&szDest[nLength], pSource[i]);
         if (nUnits == -1)
             break;
         nLength += nUnits;
@@ -165,7 +170,7 @@ char* __fastcall UNICODE_ToUtf8(char* szDest, const Unicode* pSource, int nMaxLe
 }
 
 // 0x00526430
-int __fastcall sub_00526430_UnicodeUtf8Length(const Unicode* pSource, int nCount)
+int __fastcall UNICODE_GetUtf8Length(const Unicode* pSource, int nCount)
 {
     char szBuffer[12];
     int nLength = 0;
@@ -173,7 +178,7 @@ int __fastcall sub_00526430_UnicodeUtf8Length(const Unicode* pSource, int nCount
     {
         if (i >= nCount)
             break;
-        const int nUnits = sub_00526190_UnicodeCharToUtf8(szBuffer, pSource[i]);
+        const int nUnits = UNICODE_UnicodeCharToUtf8(szBuffer, pSource[i]);
         if (nUnits == -1)
             break;
         nLength += nUnits;

@@ -10,7 +10,7 @@ struct Unicode
 extern D2UtfConvertSpecStrc gaUtf8ConvertTable[7]; // 0x007309B8
 
 // 0x00526190
-static int __stdcall sub_00526190_UnicodeCharToUtf8(char* pDest, Unicode ch)
+static int __stdcall UNICODE_UnicodeCharToUtf8(char* pDest, Unicode ch)
 {
     const int nCode = ch.wChar;
     int n = 0;
@@ -33,8 +33,8 @@ static int __stdcall sub_00526190_UnicodeCharToUtf8(char* pDest, Unicode ch)
 }
 
 // 0x005262F0
-int __fastcall sub_005262F0_UnicodeCharUtf8Length(const Unicode* pChar)
+int __fastcall UNICODE_UnicodeCharUtf8Length(const Unicode* pChar)
 {
     char szBuffer[8];
-    return sub_00526190_UnicodeCharToUtf8(szBuffer, *pChar);
+    return UNICODE_UnicodeCharToUtf8(szBuffer, *pChar);
 }

@@ -3625,3 +3625,4 @@ void __fastcall UI_DrawUnitHoverName(D2UnitStrc* pUnit)
 }
 
 #include "gen/data/Source/D2Client/UI/ui.inc"
+unsigned int gnGoldPanelValue; // 0x007A2A68

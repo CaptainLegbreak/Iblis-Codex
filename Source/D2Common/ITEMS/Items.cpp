@@ -463,11 +463,11 @@ static void __stdcall ITEMS_ReadStatFromItemBitstream(D2BitBufferStrc* pBuffer, 
 
 void __stdcall D2Common_10844_ITEMMODS_First(int nValue, int* pSkillId, int* pSkillValue);                  // 0x0065C7A0
 
-void __stdcall D2Common_10846(int nValue, int* p1, int* p2, int* p3, int* p4);                              // 0x0065C7D0
+void __stdcall ITEMMODS_DecodeChargedSkill(int nValue, int* p1, int* p2, int* p3, int* p4);                              // 0x0065C7D0
 
-void __stdcall D2Common_10845(int nValue, int* pSkillId, int* pSkillLevel, int* pChance);                   // 0x0065CB10
+void __stdcall ITEMMODS_DecodeChanceSkill(int nValue, int* pSkillId, int* pSkillLevel, int* pChance);                   // 0x0065CB10
 
-void __stdcall D2Common_10848(int nValue, int* pClass, int* pTab, int* pLevel);             // 0x0065CB60
+void __stdcall ITEMMODS_DecodeSkillTab(int nValue, int* pClass, int* pTab, int* pLevel);             // 0x0065CB60
 
 static int __stdcall ITEMS_GetGambleCost(D2UnitStrc* pItem, int nLevel);                             // 0x00629370
 
@@ -5260,7 +5260,7 @@ static int __stdcall ITEMS_DecodeItemBitstreamComplete(D2UnitStrc* pItem, D2BitB
                 if (dwVersion <= 92)
                 {
                     nValue = BITMANIP_ReadInl(pBuffer, 10);
-                    D2Common_10848(nValue, &nTabClass, &nTab, &nTabLevel);
+                    ITEMMODS_DecodeSkillTab(nValue, &nTabClass, &nTab, &nTabLevel);
                     if (nTabLevel > 7)
                     {
                         nTabLevel = 7;
@@ -5327,7 +5327,7 @@ static int __stdcall ITEMS_DecodeItemBitstreamComplete(D2UnitStrc* pItem, D2BitB
                 if (dwVersion <= 92)
                 {
                     nValue = BITMANIP_ReadInl(pBuffer, 21);
-                    D2Common_10845(nValue, &nOnAttackSkill, &nOnAttackLevel, &nOnAttackChance);
+                    ITEMMODS_DecodeChanceSkill(nValue, &nOnAttackSkill, &nOnAttackLevel, &nOnAttackChance);
                     STATLIST_SetStatValue(pStatList, 195, nOnAttackChance, (nOnAttackLevel & 0x3F) + ((unsigned short)nOnAttackSkill << 6));
                 }
                 else
@@ -5342,7 +5342,7 @@ static int __stdcall ITEMS_DecodeItemBitstreamComplete(D2UnitStrc* pItem, D2BitB
                 if (dwVersion <= 92)
                 {
                     nValue = BITMANIP_ReadInl(pBuffer, 21);
-                    D2Common_10845(nValue, &nOnHitSkill, &nOnHitLevel, &nOnHitChance);
+                    ITEMMODS_DecodeChanceSkill(nValue, &nOnHitSkill, &nOnHitLevel, &nOnHitChance);
                     STATLIST_SetStatValue(pStatList, 198, nOnHitChance, (nOnHitLevel & 0x3F) + ((unsigned short)nOnHitSkill << 6));
                 }
                 else
@@ -5357,7 +5357,7 @@ static int __stdcall ITEMS_DecodeItemBitstreamComplete(D2UnitStrc* pItem, D2BitB
                 if (dwVersion <= 92)
                 {
                     nValue = BITMANIP_ReadInl(pBuffer, 21);
-                    D2Common_10845(nValue, &nOnGetHitSkill, &nOnGetHitLevel, &nOnGetHitChance);
+                    ITEMMODS_DecodeChanceSkill(nValue, &nOnGetHitSkill, &nOnGetHitLevel, &nOnGetHitChance);
                     STATLIST_SetStatValue(pStatList, 201, nOnGetHitChance, (nOnGetHitLevel & 0x3F) + ((unsigned short)nOnGetHitSkill << 6));
                 }
                 else
@@ -5386,7 +5386,7 @@ static int __stdcall ITEMS_DecodeItemBitstreamComplete(D2UnitStrc* pItem, D2BitB
                     {
                         nValue = BITMANIP_ReadInl(pBuffer, 30);
                     }
-                    D2Common_10846(nValue, &nChargedSkill, &nChargedLevel, &nCharges, &nMaxCharges);
+                    ITEMMODS_DecodeChargedSkill(nValue, &nChargedSkill, &nChargedLevel, &nCharges, &nMaxCharges);
                     STATLIST_SetStatValue(pStatList, 204, (nCharges & 0xFF) + (nMaxCharges << 8), (nChargedLevel & (unsigned short)sgptDataTables->nShiftedStuff) + ((unsigned short)nChargedSkill << sgptDataTables->nStuff));
                 }
                 else

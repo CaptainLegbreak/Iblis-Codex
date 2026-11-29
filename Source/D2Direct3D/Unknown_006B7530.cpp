@@ -20,9 +20,9 @@ struct D2GridPointStrc;
 struct D2RendererSettingsStrc;
 
 extern D2TLVertexStrc gaVertices[4]; // 0x00970F48
-static int __stdcall sub_006B7530_DrawGlyph(int nX, int nY, char nChar);
+static int __stdcall D3D_DrawGlyph(int nX, int nY, char nChar); // 0x006B7530
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
-static void __stdcall sub_006B7FD0_GetPanelRect(int nSide, D2RectStrc* pRect, int* pOffset, int bFlag);
+static void __stdcall D3D_GetPanelRect(int nSide, D2RectStrc* pRect, int* pOffset, int bFlag); // 0x006B7FD0
 
 struct D2TilePartStrc { short x,y; char unknown004[16]; };
 
@@ -42,11 +42,11 @@ struct D2PerspectiveSpriteStrc { char unknown00[0x50]; int nTiles; D2Perspective
 
 extern D2TLVertexStrc gaPerspectiveVertices[15]; // 0x00971450
 extern unsigned short gaPerspectiveIndices[22]; // 0x0074C0D0
-void __fastcall sub_006B9860_Project(int nX,int nY,int nZ,int* pOutX,int* pOutY); // 0x006B9860
+void __fastcall D3D_PerspectiveTransform(int nX,int nY,int nZ,int* pOutX,int* pOutY); // 0x006B9860
 void __fastcall D3DFLOORCACHE_BindTileTexture(D2PerspectiveTileStrc* pTile); // 0x006BBA00
 int __stdcall D2CMPTileValidate(D2TileLibraryEntryStrc* pEntry, int nUnused1, int nUnused2); // 0x005FDEA0
 static int __stdcall sub_006B8950_Lit(int, D2TileStrc*, int, int, unsigned int*, unsigned char); // 0x006B8950
-static int __stdcall sub_006B87A0_DrawNoPerspective(D2TileStrc*, int, int, const unsigned int*, int, unsigned char); // 0x006B87A0
+static int __stdcall D3D_TileDrawNoPerspective(D2TileStrc*, int, int, const unsigned int*, int, unsigned char); // 0x006B87A0
 
 struct BufferDescription { unsigned int size,caps,format,count; };
 
@@ -106,13 +106,13 @@ void __fastcall sub_006B9780_SetColor(D2TLVertexStrc*,unsigned int,unsigned char
 void __fastcall D3DFLOORCACHE_BindTileTexture(D2TileBlockStrc*); // 0x006BBA00
 #define D3D_VERTEX_IN_RECT(v, r) ((v).fX >= (r).nLeft && (v).fX < (r).nRight && (v).fY >= (r).nTop && (v).fY < (r).nBottom)
 #define D2ASSERT(c,l) if(!(c)) { FOG_DisplayHalt("",sub_00408090(),l); sub_00681E09_Exit(-1); }
-static int __stdcall sub_006B8DF0_DrawTransparentWallTile(D2TileStrc* pTile, unsigned char nAlpha, int nPosX, int nPosY, unsigned int* pLight, int nScreenPanels);
+static int __stdcall D3D_DrawTransparentWallTile(D2TileStrc* pTile, unsigned char nAlpha, int nPosX, int nPosY, unsigned int* pLight, int nScreenPanels); // 0x006B8DF0
 int __stdcall D2CMPTileValidate(D2TileStrc*,int,int); // 0x005FDEA0
 
 static inline unsigned int PackGridColor(const D2GridPointStrc& point,unsigned char nAlpha);
 
 // 0x006B7530
-static int __stdcall sub_006B7530_DrawGlyph(int nX, int nY, char nChar)
+static int __stdcall D3D_DrawGlyph(int nX, int nY, char nChar)
 {
     if (nX > 640)
     {
@@ -152,7 +152,7 @@ extern "C" __declspec(dllimport) int __stdcall wvsprintfA(char* szOut, const cha
 
 
 // 0x006B7630
-void __fastcall sub_006B7630_DrawTextV(int nX, int nY, const char* szFormat, va_list args)
+void __fastcall D3D_OutputString(int nX, int nY, const char* szFormat, va_list args)
 {
     char szBuffer[0x200];
     const int nLength = wvsprintfA(szBuffer, szFormat, args);
@@ -163,7 +163,7 @@ void __fastcall sub_006B7630_DrawTextV(int nX, int nY, const char* szFormat, va_
     D3DCORE_SetTextureFilterMode(1);
     for (int i = 0; i < nLength; ++i)
     {
-        nX += sub_006B7530_DrawGlyph(nX, nY, szBuffer[i]);
+        nX += D3D_DrawGlyph(nX, nY, szBuffer[i]);
         if (szBuffer[i] == '\n')
         {
             nX = nStartX;
@@ -173,7 +173,7 @@ void __fastcall sub_006B7630_DrawTextV(int nX, int nY, const char* szFormat, va_
 }
 
 // 0x006B7FD0
-static void __stdcall sub_006B7FD0_GetPanelRect(int nSide, D2RectStrc* pRect, int* pOffset, int bFlag)
+static void __stdcall D3D_GetPanelRect(int nSide, D2RectStrc* pRect, int* pOffset, int bFlag)
 {
     D2_ASSERT(pRect, 0x53);
 
@@ -276,14 +276,14 @@ static inline int IsVisible(const D2RectStrc& rect, const D2TLVertexStrc& v)
 }
 
 // 0x006B83A0
-int __fastcall sub_006B83A0_DrawPerspective(D2PerspectiveSpriteStrc* pSprite,int nX,int nY,int nColor,unsigned char nAlpha,int nSide)
+int __fastcall D3D_TileDrawPerspective(D2PerspectiveSpriteStrc* pSprite,int nX,int nY,int nColor,unsigned char nAlpha,int nSide)
 {
     int nResult=0;
     int nOffset=0;
 
     int nOne=1;
     D2RectStrc rect;
-    sub_006B7FD0_GetPanelRect(nSide,&rect,&nOffset,1);
+    D3D_GetPanelRect(nSide,&rect,&nOffset,1);
     nX <<= 13;
     nY <<= 13;
     for(int i=0;i<pSprite->nTiles;++i)
@@ -295,16 +295,16 @@ int __fastcall sub_006B83A0_DrawPerspective(D2PerspectiveSpriteStrc* pSprite,int
         int nDrawY=nOffsetY+nY;
         int nDrawX=nOffsetX+nX;
         int nOutX;
-        sub_006B9860_Project(nDrawX,nDrawY,0,&nOutX,&nSide);
+        D3D_PerspectiveTransform(nDrawX,nDrawY,0,&nOutX,&nSide);
         gaPerspectiveVertices[0].fX=(float)nOutX;
         gaPerspectiveVertices[0].fY=(float)nSide;
-        sub_006B9860_Project(nX+nOffsetX+0x20000,nY+nOffsetY+0x20000,0,&nOutX,&nSide);
+        D3D_PerspectiveTransform(nX+nOffsetX+0x20000,nY+nOffsetY+0x20000,0,&nOutX,&nSide);
         gaPerspectiveVertices[12].fX=(float)nOutX;
         gaPerspectiveVertices[12].fY=(float)nSide;
-        sub_006B9860_Project(nX+nOffsetX+0x30000,nY+nOffsetY+0x10000,0,&nOutX,&nSide);
+        D3D_PerspectiveTransform(nX+nOffsetX+0x30000,nY+nOffsetY+0x10000,0,&nOutX,&nSide);
         gaPerspectiveVertices[14].fX=(float)nOutX;
         gaPerspectiveVertices[14].fY=(float)nSide;
-        sub_006B9860_Project(nX+nOffsetX+0x10000,nY+nOffsetY-0x10000,0,&nOutX,&nSide);
+        D3D_PerspectiveTransform(nX+nOffsetX+0x10000,nY+nOffsetY-0x10000,0,&nOutX,&nSide);
         gaPerspectiveVertices[2].fX=(float)nOutX;
         gaPerspectiveVertices[2].fY=(float)nSide;
         if(IsVisible(rect,gaPerspectiveVertices[0]))
@@ -322,7 +322,7 @@ Draw:
                 nDrawY=nStartY;
                 for(int j=0;j<3;++j)
                 {
-                    sub_006B9860_Project(nDrawX,nDrawY,0,&nOutX,&nSide);
+                    D3D_PerspectiveTransform(nDrawX,nDrawY,0,&nOutX,&nSide);
                     pVertex->fY=(float)nSide;
                     pVertex->fX=(float)nOutX+fOffset;
                     sub_006B9730_SetColor(pVertex,nColor,nAlpha);
@@ -367,7 +367,7 @@ int gaGeometry[10][6][3] = { // 0x0074C100
 unsigned short gaFlatIndices[4] = { 0, 5, 35, 30 }; // 0x0074C3D0
 
 // 0x006B87A0
-static int __stdcall sub_006B87A0_DrawNoPerspective(D2TileStrc* pTile, int nX, int nY, const unsigned int* pLight, int nPanels, unsigned char nAlpha)
+static int __stdcall D3D_TileDrawNoPerspective(D2TileStrc* pTile, int nX, int nY, const unsigned int* pLight, int nPanels, unsigned char nAlpha)
 {
     int nDrawn = 0;
     int n = gnRenderWidth;
@@ -428,7 +428,7 @@ static int __stdcall sub_006B8950_Lit(int nScreenPanels, D2TileStrc* pTile, int 
     int nResult = 0;
     int nOffset = 0;
     D2RectStrc tRect;
-    sub_006B7FD0_GetPanelRect(nScreenPanels, &tRect, &nOffset, 1);
+    D3D_GetPanelRect(nScreenPanels, &tRect, &nOffset, 1);
 
     nPosY <<= 13;
     nPosX <<= 13;
@@ -450,16 +450,16 @@ static int __stdcall sub_006B8950_Lit(int nScreenPanels, D2TileStrc* pTile, int 
         int nScreenX;
         int nScreenY;
 
-        sub_006B9860_Project(nX0, nY0, nZ0, &nScreenX, &nScreenY);
+        D3D_PerspectiveTransform(nX0, nY0, nZ0, &nScreenX, &nScreenY);
         gaPerspectiveVertices[0].fX = (float)nScreenX;
         gaPerspectiveVertices[0].fY = (float)nScreenY;
-        sub_006B9860_Project(nX0, nY0, nZ0 - 0x20, &nScreenX, &nScreenY);
+        D3D_PerspectiveTransform(nX0, nY0, nZ0 - 0x20, &nScreenX, &nScreenY);
         gaPerspectiveVertices[12].fX = (float)nScreenX;
         gaPerspectiveVertices[12].fY = (float)nScreenY;
-        sub_006B9860_Project(nX1, nY1, nZ1 - 0x20, &nScreenX, &nScreenY);
+        D3D_PerspectiveTransform(nX1, nY1, nZ1 - 0x20, &nScreenX, &nScreenY);
         gaPerspectiveVertices[14].fX = (float)nScreenX;
         gaPerspectiveVertices[14].fY = (float)nScreenY;
-        sub_006B9860_Project(nX1, nY1, nZ1, &nScreenX, &nScreenY);
+        D3D_PerspectiveTransform(nX1, nY1, nZ1, &nScreenX, &nScreenY);
         gaPerspectiveVertices[2].fX = (float)nScreenX;
         gaPerspectiveVertices[2].fY = (float)nScreenY;
 
@@ -486,15 +486,15 @@ static int __stdcall sub_006B8950_Lit(int nScreenPanels, D2TileStrc* pTile, int 
                 const int nDepth = nGridRow << 3;
                 if (nGridRow != 0 && nGridRow != 4)
                 {
-                    sub_006B9860_Project(nX0, nY0, nZ0 - nDepth, &nScreenX, &nScreenY);
+                    D3D_PerspectiveTransform(nX0, nY0, nZ0 - nDepth, &nScreenX, &nScreenY);
                     gaPerspectiveVertices[nGridRow * 3].fX = (float)nScreenX;
                     gaPerspectiveVertices[nGridRow * 3].fY = (float)nScreenY;
-                    sub_006B9860_Project(nX1, nY1, nZ1 - nDepth, &nScreenX, &nScreenY);
+                    D3D_PerspectiveTransform(nX1, nY1, nZ1 - nDepth, &nScreenX, &nScreenY);
                     gaPerspectiveVertices[nGridRow * 3 + 2].fX = (float)nScreenX;
                     gaPerspectiveVertices[nGridRow * 3 + 2].fY = (float)nScreenY;
                 }
 
-                sub_006B9860_Project(nMidX, nMidY, nMidZ - nDepth, &nScreenX, &nScreenY);
+                D3D_PerspectiveTransform(nMidX, nMidY, nMidZ - nDepth, &nScreenX, &nScreenY);
                 gaPerspectiveVertices[nGridRow * 3 + 1].fX = (float)nScreenX;
                 gaPerspectiveVertices[nGridRow * 3 + 1].fY = (float)nScreenY;
                 for (int nGridCol = 0; nGridCol < 3; ++nGridCol)
@@ -515,7 +515,7 @@ static int __stdcall sub_006B8950_Lit(int nScreenPanels, D2TileStrc* pTile, int 
 
 
 // 0x006B8DF0
-static int __stdcall sub_006B8DF0_DrawTransparentWallTile(D2TileStrc* pTile, unsigned char nAlpha, int nPosX, int nPosY, unsigned int* pLight, int nScreenPanels)
+static int __stdcall D3D_DrawTransparentWallTile(D2TileStrc* pTile, unsigned char nAlpha, int nPosX, int nPosY, unsigned int* pLight, int nScreenPanels)
 {
     if (D2CMPTileValidate(pTile, 1, 0))
     {
@@ -527,24 +527,25 @@ static int __stdcall sub_006B8DF0_DrawTransparentWallTile(D2TileStrc* pTile, uns
         }
         D3DCORE_SetAlphaBlendMode(nBlendMode);
         D3DCORE_SetTextureFilterMode(1);
-        if (sub_006B9830_GetPerspective())
+// build: symbol ?D3D_IsPerspectiveEnabled@* 0x006B9830
+        if (D3D_IsPerspectiveEnabled())
         {
             return sub_006B8950_Lit(nScreenPanels, pTile, nPosX, nPosY, pLight, nAlpha);
         }
-        return sub_006B87A0_DrawNoPerspective(pTile, nPosX, nPosY, pLight, nScreenPanels, nAlpha);
+        return D3D_TileDrawNoPerspective(pTile, nPosX, nPosY, pLight, nScreenPanels, nAlpha);
     }
     return 0;
 }
 
 // 0x006B8E60
-int __fastcall sub_006B8E60_DrawRelay(D2TileStrc* pTile, int nPosX, int nPosY, unsigned int* pLight, int nScreenPanels, unsigned char nAlpha)
+int __fastcall D3D_TileDrawTrans(D2TileStrc* pTile, int nPosX, int nPosY, unsigned int* pLight, int nScreenPanels, unsigned char nAlpha)
 {
-    return sub_006B8DF0_DrawTransparentWallTile(pTile, nAlpha, nPosX, nPosY, pLight, nScreenPanels);
+    return D3D_DrawTransparentWallTile(pTile, nAlpha, nPosX, nPosY, pLight, nScreenPanels);
 }
 
 
 // 0x006B8E90
-int __fastcall sub_006B8E90_DrawWallTile(D2TileStrc* pTile, int nPosX, int nPosY, unsigned int* pLight, int nScreenPanels)
+int __fastcall D3D_TileDrawLit(D2TileStrc* pTile, int nPosX, int nPosY, unsigned int* pLight, int nScreenPanels)
 {
     int nResult = 0;
     if (D2CMPTileValidate(pTile, 1, 0))
@@ -552,16 +553,16 @@ int __fastcall sub_006B8E90_DrawWallTile(D2TileStrc* pTile, int nPosX, int nPosY
         D3DCORE_SetColorCombineMode(1);
         D3DCORE_SetAlphaBlendMode(1);
         D3DCORE_SetTextureFilterMode(1);
-        if (sub_006B9830_GetPerspective())
+        if (D3D_IsPerspectiveEnabled())
             nResult = sub_006B8950_Lit(nScreenPanels, pTile, nPosX, nPosY, pLight, 0xFF);
         else
-            nResult = sub_006B87A0_DrawNoPerspective(pTile, nPosX, nPosY, pLight, nScreenPanels, 0xFF);
+            nResult = D3D_TileDrawNoPerspective(pTile, nPosX, nPosY, pLight, nScreenPanels, 0xFF);
     }
     return nResult;
 }
 
 // 0x006B8F10
-void __cdecl sub_006B8F10_CreateGridVertexBuffer()
+void __cdecl D3D_CreateGridVertexBuffer()
 {
     float xStep = (float)(160.0 / gnFloorTextureWidth);
     xStep = (float)(xStep / 10.0);
@@ -666,7 +667,7 @@ static __forceinline unsigned int PackGridColor(const D2GridPointStrc& point,uns
 }
 
 // 0x006B9170
-void __fastcall sub_006B9170_DrawGrid(D2TileLibraryEntryStrc* pTexture,D2GridPointStrc* pPoints,int nArg1,int nArg2,int nArg3,int nArg4,unsigned char nAlphaInput,int nArg6,int nFilter)
+void __fastcall D3D_FloorTileDraw(D2TileLibraryEntryStrc* pTexture,D2GridPointStrc* pPoints,int nArg1,int nArg2,int nArg3,int nArg4,unsigned char nAlphaInput,int nArg6,int nFilter)
 {
     if(!sub_006BB870_BindTileTexture(pTexture)) return;
     {
@@ -715,7 +716,7 @@ void __fastcall sub_006B9170_DrawGrid(D2TileLibraryEntryStrc* pTexture,D2GridPoi
 int ganPerspectiveTable[0x2000]; // 0x00981748
 
 // 0x006B9910
-void __fastcall sub_006B9910_ProjectPoint(int nX, int nY, int nUnused, int* pScreenX, int* pScreenY, int bAlternate)
+void __fastcall D3D_PerspectiveTransformScale(int nX, int nY, int nUnused, int* pScreenX, int* pScreenY, int bAlternate)
 {
     int nA = ((nX - gnD3DOriginX) * 24) >> 16;
     int nB = ((nY - gnOriginY) * 24) >> 16;
@@ -742,18 +743,19 @@ void __fastcall sub_006B9910_ProjectPoint(int nX, int nY, int nUnused, int* pScr
 }
 
 int __stdcall D2CMPTileValidate(void*, int, int); // 0x005FDEA0
-int __fastcall sub_006B83A0_DrawPerspective(void*, int, int, int, unsigned char, int); // 0x006B83A0
+int __fastcall D3D_TileDrawPerspective(void*, int, int, int, unsigned char, int); // 0x006B83A0
 int __fastcall sub_006B8220_DrawFlat(void*, int, int, int, unsigned char, int); // 0x006B8220
 
 // 0x006B86F0
-int __fastcall sub_006B86F0_DrawShadow(void* sprite, int x, int y, int mode, int extra)
+int __fastcall D3D_ShadowTileDraw(void* sprite, int x, int y, int mode, int extra)
 {
     int nResult = 0;
     if (D2CMPTileValidate(sprite, 1, 0))
     {
         unsigned char alpha = 255;
         D3DCORE_SetColorCombineMode(1);
-        if (sub_006B77A0_GetBlendedShadows())
+// build: symbol ?D3D_GetBlendedShadows@* 0x006B77A0
+        if (D3D_GetBlendedShadows())
         {
             D3DCORE_SetAlphaBlendMode(4);
             alpha = 192;
@@ -763,9 +765,9 @@ int __fastcall sub_006B86F0_DrawShadow(void* sprite, int x, int y, int mode, int
             D3DCORE_SetAlphaBlendMode(1);
         }
         D3DCORE_SetTextureFilterMode(1);
-        if (sub_006B9830_GetPerspective())
+        if (D3D_IsPerspectiveEnabled())
         {
-            nResult = sub_006B83A0_DrawPerspective(sprite, x, y, mode, alpha, extra);
+            nResult = D3D_TileDrawPerspective(sprite, x, y, mode, alpha, extra);
         }
         else
         {

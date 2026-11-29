@@ -189,7 +189,7 @@ int __fastcall UNICODE_StrLen(const Unicode* pString) {
 }
 
 // 0x00526820
-Unicode* __fastcall sub_00526820_StrStrI(const Unicode* str, const Unicode* substr)
+Unicode* __fastcall UNICODE_StrStrI(const Unicode* str, const Unicode* substr)
 {
     if (!str || !substr)
     {

@@ -41,7 +41,7 @@ struct UnicodeChar
 
 extern "C" char* __cdecl strcpy(char* szDest, const char* szSource);
 extern "C" unsigned int __cdecl strlen(const char* szString);
-static bool sub_005271A0_EndsWithCharOf(const char* szChars, const Unicode* pText); // 0x005271A0
+static bool UNICODE_EndsWithCharOf(const char* szChars, const Unicode* pText); // 0x005271A0
 
 // 0x00527090
 bool D2LangCharSetStrc::ContainsChar(const Unicode* pChar) const
@@ -72,7 +72,7 @@ bool D2LangCharSetStrc::ContainsChar(const Unicode* pChar) const
 }
 
 // 0x005271A0
-static bool sub_005271A0_EndsWithCharOf(const char* szChars, const Unicode* pText)
+static bool UNICODE_EndsWithCharOf(const char* szChars, const Unicode* pText)
 {
     Unicode wszChars[20] = {};
     int i;
@@ -137,7 +137,7 @@ void __fastcall sub_005272B0_FormatText(Unicode* pDst, const Unicode* pOwner, co
     case 0:
     case 12:
         sub_005267E0(pDst, pOwner);
-        if (sub_005271A0_EndsWithCharOf("s", pOwner))
+        if (UNICODE_EndsWithCharOf("s", pOwner))
             strcpy(szSuffix, "' ");
         else
             strcpy(szSuffix, "'s ");
@@ -156,7 +156,7 @@ void __fastcall sub_005272B0_FormatText(Unicode* pDst, const Unicode* pOwner, co
 
     case 2:
         sub_005267E0(pDst, pOwner);
-        if (sub_005271A0_EndsWithCharOf("sz", pOwner))
+        if (UNICODE_EndsWithCharOf("sz", pOwner))
             strcpy(szSuffix, "' ");
         else
             strcpy(szSuffix, "s ");

@@ -2557,7 +2557,7 @@ D2CommonIgnoreListStrc::IgnoreList()
     char szPath[0x104];
     ERRORMANAGER_GetModuleDirectory(szPath, 0x104);
     SMemZero(szFileName, 0x104);
-    char* pSep = (char*)SStrChrR(szPath, 0x5C);
+    char* pSep = SStrChrR(szPath, 0x5C);
     if (pSep)
         pSep[1] = 0;
     SStrPack(szPath, "ignorelist", 0x104);

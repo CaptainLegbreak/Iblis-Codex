@@ -169,9 +169,9 @@ int __stdcall STATES_CheckStateMaskStayDeathOnUnitByStateId(D2UnitStrc* pUnit, i
 
 unsigned char __stdcall ITEMS_GetBodyLocation(D2UnitStrc* pItem); // 0x00627D40
 
-int __stdcall D2Common_11274(D2UnitStrc* pTarget, D2UnitStrc* pUnit); // 0x00627860
+int __stdcall STATLIST_ApplyDamageRelatedStats(D2UnitStrc* pTarget, D2UnitStrc* pUnit); // 0x00627860
 
-int __stdcall D2Common_11275(D2UnitStrc* pTarget, D2UnitStrc* pUnit); // 0x00627A40
+int __stdcall STATLIST_RemoveDamageRelatedStats(D2UnitStrc* pTarget, D2UnitStrc* pUnit); // 0x00627A40
 
 void __stdcall D2COMMON_10475_PostStatToStatList(D2UnitStrc* pUnit, D2StatListStrc* pStatList, int bResetFlag); // 0x00626E10
 
@@ -197,15 +197,15 @@ static int __stdcall STATLIST_AddFullStatValue(D2StatListExStrc* pStatListEx, in
 
 static void __stdcall STATLIST_UpdateUnitStat(D2StatListExStrc* pStatListEx, int nLayer_StatId, int nNewValue, D2ItemStatCostTxt* pItemStatCostTxtRecord, D2UnitStrc* pUnit);
 
-void __stdcall D2Common_10512(D2UnitStrc* pUnit1, D2UnitStrc* pUnit2, int nStatId, StatListUnitCallback pfCallback);
+void __stdcall STATLIST_ReportUnmodifiedStat(D2UnitStrc* pUnit1, D2UnitStrc* pUnit2, int nStatId, StatListUnitCallback pfCallback); // 0x00625870
 
-void __stdcall D2Common_10513(D2UnitStrc* pUnit1, D2UnitStrc* pUnit2, StatListUnitCallback pfCallback);
+void __stdcall STATLIST_ReportModifiedStats(D2UnitStrc* pUnit1, D2UnitStrc* pUnit2, StatListUnitCallback pfCallback); // 0x006258D0
 
 int __stdcall D2COMMON_11269_CopyStats(D2StatListStrc* pStatList, int nStatId, D2StatStrc* pBuffer, int nBufferSize);
 
 int __stdcall STATLIST_CopyStats(D2UnitStrc* pUnit, int nStatId, D2StatStrc* pBuffer, int nBufferSize);
 
-void __stdcall D2Common_10525(D2UnitStrc* pUnit1, D2UnitStrc* pUnit2);
+void __stdcall STATLIST_UpdateOpStatsFromUnit(D2UnitStrc* pUnit1, D2UnitStrc* pUnit2); // 0x006276C0
 
 static inline D2ItemStatCostTxt* ITEMS_GetItemStatCostTxtRecord(int nStatId)
 {
@@ -216,7 +216,8 @@ static inline D2ItemStatCostTxt* ITEMS_GetItemStatCostTxtRecord(int nStatId)
     return 0;
 }
 
-static int sub_00624B90_FindStatIndex(D2StatsArrayStrc* pStatsArray, int nLayer_StatId)
+// build: symbol ?STATLIST_FindStatIndex@* 0x00624B90
+static int STATLIST_FindStatIndex(D2StatsArrayStrc* pStatsArray, int nLayer_StatId)
 {
     D2StatStrc* pStat = pStatsArray->pStat;
     int nMin = 0;
@@ -300,7 +301,7 @@ static int __stdcall STATLIST_FindFirstStatIndex(D2StatsArrayStrc* pStatsArray, 
 // 0x00624C60
 static D2StatStrc* STATLIST_FindStat(D2StatsArrayStrc* pStatsArray, int nLayer_StatId)
 {
-    const int nIndex = sub_00624B90_FindStatIndex(pStatsArray, nLayer_StatId);
+    const int nIndex = STATLIST_FindStatIndex(pStatsArray, nLayer_StatId);
     if (nIndex < 0)
     {
         return 0;
@@ -1028,7 +1029,7 @@ D2UnitStrc* __stdcall STATLIST_GetOwner(D2UnitStrc* pUnit, int* pStatNotDynamic)
 }
 
 // 0x00625870
-void __stdcall D2Common_10512(D2UnitStrc* pUnit1, D2UnitStrc* pUnit2, int nStatId, StatListUnitCallback pfCallback)
+void __stdcall STATLIST_ReportUnmodifiedStat(D2UnitStrc* pUnit1, D2UnitStrc* pUnit2, int nStatId, StatListUnitCallback pfCallback)
 {
     if (!pUnit1)
     {
@@ -1055,7 +1056,7 @@ void __stdcall D2Common_10512(D2UnitStrc* pUnit1, D2UnitStrc* pUnit2, int nStatI
 }
 
 // 0x006258D0
-void __stdcall D2Common_10513(D2UnitStrc* pUnit1, D2UnitStrc* pUnit2, StatListUnitCallback pfCallback)
+void __stdcall STATLIST_ReportModifiedStats(D2UnitStrc* pUnit1, D2UnitStrc* pUnit2, StatListUnitCallback pfCallback)
 {
     if (!pUnit1 || (!pUnit2 && pfCallback))
     {
@@ -1869,7 +1870,7 @@ int __fastcall STATLIST_GetStatFromLayer(D2StatListStrc* pStatList, int nLayer_S
 // build: symbol ?INV_GetCharStatsTxtRecord@* 0x004833E0
                 if (D2CharStatsTxt* pCharStatsTxtRecord = INV_GetCharStatsTxtRecord(pStatListEx->pOwner->dwClassId))
                 {
-                    const int nIndex = sub_00624B90_FindStatIndex(&pStatListEx->Stats, pOpStatData->nStat << STAT_SHIFT);
+                    const int nIndex = STATLIST_FindStatIndex(&pStatListEx->Stats, pOpStatData->nStat << STAT_SHIFT);
                     D2StatStrc* pStat = nIndex < 0 ? 0 : &pStatListEx->Stats.pStat[nIndex];
                     const int nTemp = !pStat ? 0 : pStat->nValue;
 
@@ -1887,7 +1888,7 @@ int __fastcall STATLIST_GetStatFromLayer(D2StatListStrc* pStatList, int nLayer_S
             {
                 if (D2CharStatsTxt* pCharStatsTxtRecord = INV_GetCharStatsTxtRecord(pStatListEx->pOwner->dwClassId))
                 {
-                    const int nIndex = sub_00624B90_FindStatIndex(&pStatListEx->Stats, pOpStatData->nStat << STAT_SHIFT);
+                    const int nIndex = STATLIST_FindStatIndex(&pStatListEx->Stats, pOpStatData->nStat << STAT_SHIFT);
                     D2StatStrc* pStat = nIndex < 0 ? 0 : &pStatListEx->Stats.pStat[nIndex];
                     const int nBaseStatValue = !pStat ? 0 : pStat->nValue;
 
@@ -2686,7 +2687,7 @@ void __stdcall STATLIST_MergeBaseStats(D2StatListStrc* pTargetStatList, D2StatLi
 }
 
 // 0x00627540
-void __stdcall D2Common_10469(D2UnitStrc* pUnit)
+void __stdcall STATLIST_RemoveStatListsOnDeath(D2UnitStrc* pUnit)
 {
     if (!pUnit)
     {
@@ -2720,7 +2721,7 @@ void __stdcall D2Common_10469(D2UnitStrc* pUnit)
 }
 
 // 0x006276C0
-void __stdcall D2Common_10525(D2UnitStrc* pUnit1, D2UnitStrc* pUnit2)
+void __stdcall STATLIST_UpdateOpStatsFromUnit(D2UnitStrc* pUnit1, D2UnitStrc* pUnit2)
 {
     if (!pUnit1 || !pUnit2 || !(pUnit1->dwUnitType == UNIT_PLAYER || pUnit1->dwUnitType == UNIT_MONSTER))
     {
@@ -2793,7 +2794,7 @@ int __stdcall STATLIST_GetStatAccumulated(D2UnitStrc* pUnit, int nStatId)
 }
 
 // 0x00627860
-int __stdcall D2Common_11274(D2UnitStrc* pTarget, D2UnitStrc* pUnit)
+int __stdcall STATLIST_ApplyDamageRelatedStats(D2UnitStrc* pTarget, D2UnitStrc* pUnit)
 {
     if (!pTarget || !pUnit)
         return 0;
@@ -2856,12 +2857,12 @@ void __stdcall STATLIST_MergeStatLists(D2UnitStrc* pTarget, D2UnitStrc* pUnit, i
         {
             if (pStatListEx->dwFlags & 0x40000000)
             {
-                D2Common_11274(pTarget, pUnit);
+                STATLIST_ApplyDamageRelatedStats(pTarget, pUnit);
             }
         }
         else if (!(pStatListEx->dwFlags & 0x40000000))
         {
-            D2Common_11275(pTarget, pUnit);
+            STATLIST_RemoveDamageRelatedStats(pTarget, pUnit);
         }
     }
     else
@@ -2872,7 +2873,7 @@ void __stdcall STATLIST_MergeStatLists(D2UnitStrc* pTarget, D2UnitStrc* pUnit, i
 }
 
 // 0x006279A0
-int __stdcall D2Common_10574(D2UnitStrc* pUnit, int nStateId, int bSet)
+int __stdcall STATLIST_SetStateListSetFlag(D2UnitStrc* pUnit, int nStateId, int bSet)
 {
     if (!nStateId)
     {
@@ -2906,7 +2907,7 @@ int __stdcall D2Common_10574(D2UnitStrc* pUnit, int nStateId, int bSet)
 }
 
 // 0x00627A40
-int __stdcall D2Common_11275(D2UnitStrc* pTarget, D2UnitStrc* pUnit)
+int __stdcall STATLIST_RemoveDamageRelatedStats(D2UnitStrc* pTarget, D2UnitStrc* pUnit)
 {
     if (!pTarget || !pUnit)
         return 0;

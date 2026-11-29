@@ -1,10 +1,6 @@
 #include "Storm.h"
 
 extern const unsigned int gadwUtf8FirstByteMarks[]; // 0x006FCDA0
-extern unsigned char gaTrailingBytesForUtf8[]; // 0x006FCCA0
-extern unsigned int gaOffsetsFromUtf8[]; // 0x006FCC88
-extern const unsigned char gaTrailingBytesForUtf8_006FCCA0[256]; // 0x006FCCA0
-extern const unsigned int gaOffsetsFromUtf8_006FCC88[6]; // 0x006FCC88
 extern const unsigned short gawWinTranslateTable[]; // 0x006FCDC0
 
 
@@ -214,10 +210,9 @@ int __stdcall SUniConvertUTF16to8(char* pDest, unsigned int nDestSize, const uns
     return nResult;
 }
 
-extern "C" const unsigned int gData_006FCC88[6] = { 0, 12416, 925824, 0x3C82080, 0xFA082080, 0x82082080 }; // 0x006FCC88
-#pragma comment(linker, "/alternatename:?gnUtf8Offsets_006FCC88@@3PAIA=_gData_006FCC88")
+extern "C" const unsigned int gaOffsetsFromUtf8[6] = { 0, 12416, 925824, 0x3C82080, 0xFA082080, 0x82082080 }; // 0x006FCC88
 
-extern "C" const unsigned char gData_006FCCA0[256] = { // 0x006FCCA0
+extern "C" const unsigned char gaTrailingBytesForUtf8[256] = { // 0x006FCCA0
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
@@ -235,12 +230,10 @@ extern "C" const unsigned char gData_006FCCA0[256] = { // 0x006FCCA0
     2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2,
     3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5
 };
-#pragma comment(linker, "/alternatename:?gnUtf8Trailing_006FCCA0@@3PAEA=_gData_006FCCA0")
 
-extern "C" const unsigned int gData_006FCDA0[8] = { 0, 0, 192, 224, 240, 248, 252, 0 }; // 0x006FCDA0
-#pragma comment(linker, "/alternatename:?gdwUtf8FirstByteMark_006FCDA0@@3QBIB=_gData_006FCDA0")
+extern "C" const unsigned int gadwUtf8FirstByteMarks[8] = { 0, 0, 192, 224, 240, 248, 252, 0 }; // 0x006FCDA0
 
-extern "C" const unsigned short gData_006FCDC0[256] = { // 0x006FCDC0
+extern "C" const unsigned short gawWinTranslateTable[256] = { // 0x006FCDC0
     0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15,
     16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31,
     32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47,
@@ -258,9 +251,8 @@ extern "C" const unsigned short gData_006FCDC0[256] = { // 0x006FCDC0
     224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239,
     240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255
 };
-#pragma comment(linker, "/alternatename:?gWideTable_006FCDC0@@3QBGB=_gData_006FCDC0")
 
-extern "C" const unsigned short gData_006FCFC0[256] = { // 0x006FCFC0
+extern "C" const unsigned short gawTranslateTable[256] = { // 0x006FCFC0
     0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15,
     16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31,
     32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47,
@@ -278,9 +270,8 @@ extern "C" const unsigned short gData_006FCFC0[256] = { // 0x006FCFC0
     8225, 183, 8218, 8222, 8240, 194, 202, 193, 203, 200, 205, 206, 207, 204, 211, 212,
     65535, 210, 218, 219, 217, 305, 710, 732, 175, 728, 729, 730, 184, 733, 731, 711
 };
-#pragma comment(linker, "/alternatename:?gWideTable_006FCFC0@@3QBGB=_gData_006FCFC0")
 
-extern "C" const unsigned short gData_006FD1C0[256] = { // 0x006FD1C0
+extern "C" const unsigned short gawDosTranslateTable[256] = { // 0x006FD1C0
     0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15,
     16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31,
     32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47,
@@ -298,7 +289,6 @@ extern "C" const unsigned short gData_006FD1C0[256] = { // 0x006FD1C0
     945, 223, 915, 960, 931, 963, 181, 964, 934, 920, 937, 948, 8734, 966, 949, 8745,
     8801, 177, 8805, 8804, 8992, 8993, 247, 8776, 176, 8729, 183, 8730, 8319, 178, 9632, 160
 };
-#pragma comment(linker, "/alternatename:?gWideTable_006FD1C0@@3QBGB=_gData_006FD1C0")
 
 // 0x006C72F0
 int __stdcall SUniConvertUTF8to16Len(const char* source, int maxLength, int* consumed)
@@ -347,7 +337,7 @@ int __stdcall SUniConvertUTF8to16(unsigned short* pDst, unsigned int nDstMax, co
     int nResult = 0;
     while (pSrc < pSrcEnd)
     {
-        unsigned int nExtra = gaTrailingBytesForUtf8_006FCCA0[*pSrc];
+        unsigned int nExtra = gaTrailingBytesForUtf8[*pSrc];
         if (pSrc + nExtra >= pSrcEnd)
         {
             nResult = -1 - (int)nExtra;
@@ -364,7 +354,7 @@ int __stdcall SUniConvertUTF8to16(unsigned short* pDst, unsigned int nDstMax, co
         case 1: ch += pSrc[i++]; ch <<= 6;
         case 0: ch += pSrc[i++];
         }
-        ch -= gaOffsetsFromUtf8_006FCC88[nExtra];
+        ch -= gaOffsetsFromUtf8[nExtra];
         if (pDst >= pDstEnd)
         {
             nResult = 1;
