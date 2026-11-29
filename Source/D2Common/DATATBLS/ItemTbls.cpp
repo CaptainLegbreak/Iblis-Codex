@@ -97,11 +97,6 @@ struct D2QualityItemsTxt
     unsigned short wEffect2TblId;
 };
 
-struct D2LowQualityItemsTxt
-{
-    char szName[32];
-    unsigned short wTblId;
-};
 
 struct D2ItemStatCostDescStrc
 {

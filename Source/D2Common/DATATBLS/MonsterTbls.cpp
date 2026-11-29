@@ -559,12 +559,7 @@ extern "C" const char gszTxtField_Place[]; // 0x006ED4F8
 
 extern "C" const char gszMonPresetTxtName[]; // 0x006ED500
 
-struct D2MonTypeTxt
-{
-    short nType;
-    short nEquiv[3];
-    char unk0x08[4];
-};
+#include "D2MonTypeTxt.h"
 
 
 extern "C" const char gszTxtField_equiv1[];                                                                 // 0x006DCD14
