@@ -1041,7 +1041,7 @@ D2UnitStrc* __stdcall AIUTIL_FindPlayerTargetInAdjacentRooms(D2GameStrc* pGame, 
 }
 
 // 0x005DCF70
-static D2UnitStrc* __stdcall sub_005DCF70_FindTargetInAdjacentActiveRooms(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pCallbackArg, AIUTIL_TargetCallback pfCallback)
+static D2UnitStrc* __stdcall AIUTIL_FindTargetInAdjacentActiveRooms(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pCallbackArg, AIUTIL_TargetCallback pfCallback)
 {
     if (!pUnit || pUnit->dwUnitType < 0 || pUnit->dwUnitType > 1)
     {
@@ -1072,50 +1072,6 @@ static D2UnitStrc* __stdcall sub_005DCF70_FindTargetInAdjacentActiveRooms(D2Game
                 if (pResult)
                 {
                     return pResult;
-                }
-            }
-        }
-    }
-
-    return 0;
-}
-
-static D2UnitStrc* __stdcall AIUTIL_FindTargetInAdjacentActiveRooms(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pCallbackArg, AIUTIL_TargetCallback pfCallback)
-{
-    if (!pUnit || pUnit->dwUnitType < 0 || pUnit->dwUnitType > 1)
-    {
-        return 0;
-    }
-
-    if (SUNIT_IsDead(pUnit))
-    {
-        return 0;
-    }
-
-    D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pUnit);
-    if (!pRoom)
-    {
-        return 0;
-    }
-
-    unsigned int nNumRooms;
-    D2ActiveRoomStrc** ppRoomList;
-    unsigned int i;
-    DUNGEON_GetAdjacentRoomsListFromRoom(pRoom, &ppRoomList, &nNumRooms);
-    for (i = 0; i < nNumRooms; ++i)
-    {
-        if (!DUNGEON_IsRoomInTown(ppRoomList[i]))
-        {
-            D2ActiveRoomStrc* pAdjacentRoom = ppRoomList[i];
-            if (pAdjacentRoom->nNumClients)
-            {
-                for (D2UnitStrc* pTarget = pAdjacentRoom->pUnitFirst; pTarget; pTarget = pTarget->ptRoomNext)
-                {
-                    D2UnitStrc* pResult = pfCallback(pGame, pUnit, pTarget, pCallbackArg);
-                    if (pResult)
-                    {
-                        return pResult;
-                    }
                 }
             }
         }
@@ -1185,7 +1141,7 @@ D2UnitStrc* __fastcall AIUTIL_FindTargetWithCallback(D2GameStrc* pGame, D2UnitSt
     case 1:
         return AIUTIL_FindPlayerTargetInAdjacentRooms(pGame, pUnit, pCallbackArg, pfCallback);
     case 2:
-        return sub_005DCF70_FindTargetInAdjacentActiveRooms(pGame, pUnit, pCallbackArg, pfCallback);
+        return AIUTIL_FindTargetInAdjacentActiveRooms(pGame, pUnit, pCallbackArg, pfCallback);
     case 3:
         return AIUTIL_FindTargetAmongMinions(pGame, pCallbackArg, pfCallback, pUnit);
     default:
