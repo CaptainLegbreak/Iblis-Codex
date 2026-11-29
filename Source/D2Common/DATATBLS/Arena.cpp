@@ -1,6 +1,8 @@
 #include "D2DataTbls.h"
 #include "D2Records.h"
 #include "FogApi.h"
+#include "D2LanguageNames.h"
+// build: symbol _gaszLanguageNames 0x00748A58
 #pragma function(memset)
 
 #define ARENA_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }

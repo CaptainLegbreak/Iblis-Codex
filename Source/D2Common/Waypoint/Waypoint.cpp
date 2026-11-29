@@ -1,6 +1,8 @@
 #include "D2LevelTxt.h"
 #include "D2DataTbls.h"
 #include "FogApi.h"
+#include "D2LanguageNames.h"
+// build: symbol _gaszLanguageNames 0x007463E8
 #pragma intrinsic(memset)
 
 #define WP_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }

@@ -8,6 +8,8 @@
 #include "D2Drlg.h"
 
 #include "D2DrlgMaps.h"
+#include "D2LanguageNames.h"
+// build: symbol _gaszLanguageNames 0x00749B70
 
 struct D2PoolSystemStrc;
 struct D2CoordStrc;
@@ -543,4 +545,3 @@ void __fastcall DRLGGRID_ResetGrid(D2DrlgGridStrc* pGrid)
     pGrid->pCellsRowOffsets = 0;
 }
 
-#include "gen/data/Source/D2Common/DRLG/DrlgGrid.inc"

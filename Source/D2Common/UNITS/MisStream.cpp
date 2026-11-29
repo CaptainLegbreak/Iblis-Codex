@@ -4,6 +4,8 @@
 #include "D2Structs.h"
 #include "FogApi.h"
 #include "D2CommonApi.h"
+#include "D2LanguageNames.h"
+// build: symbol _gaszLanguageNames 0x0074880C
 struct D2PoolSystemStrc;
 struct D2ActiveRoomStrc;
 
@@ -171,4 +173,3 @@ void __stdcall MISSTREAM_Update(D2UnitStrc* pUnit, D2UnitStrc* pMissile, int nAm
     }
 }
 
-#include "gen/data/Source/D2Common/UNITS/MisStream.inc"

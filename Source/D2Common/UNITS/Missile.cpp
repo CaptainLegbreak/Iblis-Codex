@@ -18,6 +18,8 @@
 #include "D2Skills.h"
 #include "D2MissileData.h"
 #include "D2ClientApi.h"
+#include "D2LanguageNames.h"
+// build: symbol _gaszLanguageNames 0x007457EC
 
 struct D2PoolSystemStrc;
 extern D2DataTablesStrc* sgptDataTables;                                                                    // 0x00744304

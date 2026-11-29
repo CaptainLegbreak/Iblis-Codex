@@ -2,6 +2,8 @@
 #include "D2Drlg.h"
 #include "D2DrlgMaps.h"
 #include "D2DrlgRooms.h"
+#include "D2LanguageNames.h"
+// build: symbol _gaszLanguageNames 0x00749D2C
 
 struct D2DrlgCoordStrc;
 struct D2DrlgVertexStrc;

@@ -9,6 +9,8 @@
 #include "D2CommonApi.h"
 #include "D2CommonApi2.h"
 #include "D2CommonApi3.h"
+#include "D2LanguageNames.h"
+// build: symbol _gaszLanguageNames 0x00727DBC
 
 struct D2UnitStrc;
 

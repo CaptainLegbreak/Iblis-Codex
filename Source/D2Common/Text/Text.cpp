@@ -1,5 +1,7 @@
 #include "FogApi.h"
 #include "D2TextMessage.h"
+#include "D2LanguageNames.h"
+// build: symbol _gaszLanguageNames 0x00746624
 #pragma intrinsic(memset)
 
 #define TEXT_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
@@ -319,4 +321,3 @@ void __stdcall TEXT_SortTextNodeListByStringId(D2TextHeaderStrc* pTextHead)
     sub_0040B480(pTextHead->pMemPool, pNodeList, ".\\Text\\Text.cpp", 382, 0);
 }
 
-#include "gen/data/Source/D2Common/Text/Text.inc"

@@ -25,6 +25,8 @@
 #include "D2CommonApi.h"
 #include "D2GfxApi.h"
 #include "D2ClientApi.h"
+#include "D2LanguageNames.h"
+// build: symbol _gaszLanguageNames 0x007456FC
 
 struct D2PoolSystemStrc;
 unsigned __int64 SEED_RollRandomNumber(D2SeedStrc* pSeed);

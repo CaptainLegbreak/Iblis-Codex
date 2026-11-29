@@ -6,6 +6,8 @@
 #include "D2Drlg.h"
 #include "FogApi.h"
 #include "D2CommonApi.h"
+#include "D2LanguageNames.h"
+// build: symbol _gaszLanguageNames 0x0074584C
 struct D2CoordStrc;
 struct D2StaticPathStrc;
 struct D2DrlgCoordsStrc;
@@ -350,4 +352,3 @@ int __stdcall UNITROOM_IsUnitInRoom(D2ActiveRoomStrc* pRoom, D2UnitStrc* hUnit)
     return 1;
 }
 
-#include "gen/data/Source/D2Common/UNITS/UnitRoom.inc"

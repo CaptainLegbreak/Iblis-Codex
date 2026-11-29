@@ -8,6 +8,8 @@
 
 #include "D2DrlgPresets.h"
 #include "D2PathFoWallContext.h"
+#include "D2LanguageNames.h"
+// build: symbol _gaszLanguageNames 0x00749AD4
 
 int __stdcall COLLISION_CheckAnyCollisionWithPattern(D2ActiveRoomStrc* pRoom, int nX, int nY, int nCollisionPattern, unsigned short nMask); // 0x0064D910
 

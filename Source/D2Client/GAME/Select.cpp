@@ -16,6 +16,8 @@
 #include "FogApi.h"
 #include "D2CommonApi.h"
 #include "D2CommonApi2.h"
+#include "D2LanguageNames.h"
+// build: symbol _gaszLanguageNames 0x00711F54
 struct D2PoolSystemStrc;
 struct D2ActiveRoomStrc;
 struct D2SkillStrc;

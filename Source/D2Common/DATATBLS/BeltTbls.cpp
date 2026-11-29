@@ -4,6 +4,8 @@
 #include "D2ClientTypes.h"
 #include "D2TxtItems.h"
 #include "FogApi.h"
+#include "D2LanguageNames.h"
+// build: symbol _gaszLanguageNames 0x007463A8
 
 D2BeltsTxt* sgptBeltInitStats;                                                                                       // 0x0096D4F8
 
