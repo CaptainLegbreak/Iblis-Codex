@@ -23,7 +23,7 @@ struct WNDREC : TSLinkedNode<WNDREC>
     static void operator delete(void* pMemory)
     {
         if (pMemory)
-            SMemFree(pMemory, gszDelete_006CC824, -1, 0);
+            SMemFree(pMemory, "delete", -1, 0);
     }
 };
 

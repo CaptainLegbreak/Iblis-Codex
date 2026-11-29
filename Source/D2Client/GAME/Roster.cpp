@@ -580,7 +580,7 @@ void __cdecl ROSTER_BuildRosterGroups()
         }
         if (!pGroup)
         {
-            pGroup = (D2RosterGroupStrc*)FOG_Alloc(sizeof(D2RosterGroupStrc), szRosterCpp_006D7268, 0x1FC, 0);
+            pGroup = (D2RosterGroupStrc*)FOG_Alloc(sizeof(D2RosterGroupStrc), ".\\GAME\\Roster.cpp", 0x1FC, 0);
             memset(pGroup, 0, 8);
             pGroup->wPartyId = wPartyId;
             pGroup->pNext = gpRosterGroups;
@@ -949,7 +949,7 @@ void __fastcall ROSTER_AddRosterUnit(int nUnitId, int nClassId, const char* szNa
     }
     else
     {
-        pRec = (D2StoredUnitRecordStrc*)FOG_Alloc(sizeof(D2StoredUnitRecordStrc), szRosterCpp_006D7268, 0xD8, 0);
+        pRec = (D2StoredUnitRecordStrc*)FOG_Alloc(sizeof(D2StoredUnitRecordStrc), ".\\GAME\\Roster.cpp", 0xD8, 0);
         memset(pRec, 0, sizeof(D2StoredUnitRecordStrc));
     }
     pRec->pRosterInfo = PLAYERLIST_AllocRosterInfoList();

@@ -944,7 +944,7 @@ void* __stdcall CreateD2Palette(void* pSource)
 // 0x00606A10
 static void __stdcall CelEncodeRle(const unsigned char* pSrc, unsigned int nWidth, unsigned int nHeight, unsigned int dwFlags, unsigned char** ppOut, unsigned int* pnSize)
 {
-    unsigned char* pBuffer = (unsigned char*)FOG_Alloc((2 * nWidth + 1) * nHeight, szFastCmpFile, 37, 0);
+    unsigned char* pBuffer = (unsigned char*)FOG_Alloc((2 * nWidth + 1) * nHeight, ".\\SRC\\FastCmp.cpp", 37, 0);
     int nStride;
     unsigned char* pOut = pBuffer;
     int nRestReachedEnd;

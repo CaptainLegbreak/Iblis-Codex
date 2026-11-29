@@ -285,7 +285,7 @@ void __fastcall LRUCacheRelease(D2LRUCacheStrc* pCache, D2LRUNodeStrc* pNode)
 
         if (pNode->pData)
         {
-            FOG_FreeServerMemory(pCache->pMemPool, pNode->pData, gszLRUCacheSourceFile, 200, 0);
+            FOG_FreeServerMemory(pCache->pMemPool, pNode->pData, ".\\SRC\\LRUCache.cpp", 200, 0);
             pNode->pData = 0;
             pNode->nSize = 0;
             pNode->nCost = 0;
@@ -307,7 +307,7 @@ void __fastcall LRUCacheDestroy(D2LRUCacheStrc* pCache)
 
     if (pCache->pNodes)
     {
-        FOG_FreeServerMemory(pCache->pMemPool, pCache->pNodes, gszLRUCacheSourceFile, 99, 0);
+        FOG_FreeServerMemory(pCache->pMemPool, pCache->pNodes, ".\\SRC\\LRUCache.cpp", 99, 0);
         pCache->pNodes = 0;
     }
 }
@@ -327,7 +327,7 @@ D2LRUNodeStrc* __fastcall LRUCacheAlloc(D2LRUCacheStrc* pCache, unsigned int nSi
         pNode = LRUCacheTakeFreeNode(pCache, nSize);
     }
 
-    pNode->pData = FOG_AllocPool(pCache->pMemPool, nSize, gszLRUCacheSourceFile, 132, 0);
+    pNode->pData = FOG_AllocPool(pCache->pMemPool, nSize, ".\\SRC\\LRUCache.cpp", 132, 0);
     LRU_ASSERT(pNode->pData, 133);
     pNode->nSize = nSize;
     pNode->nCost = nFlags;
