@@ -6830,11 +6830,7 @@ void __fastcall INV_CutBracketToken(Unicode* pString, const Unicode* pToken)
 
 struct D2InventoryStrc;
 
-struct D2LowQualityItemsTxt
-{
-    char szName[0x20];
-    unsigned short wTblId;
-};
+#include "D2LowQualityItemDataTbl.h"
 
 struct D2RareAffixTxt
 {
