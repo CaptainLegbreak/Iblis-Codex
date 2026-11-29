@@ -73,7 +73,7 @@ union D2SeedStrc;
 
 
 
-int __fastcall sub_004B9A00(int nSoundId, D2UnitStrc* pUnit, int nArg2, int nArg3, int nArg4); // 0x004B9A00
+int __fastcall SOUNDINST_PlaySound(int nSoundId, D2UnitStrc* pUnit, int nDelay, int nArg3, int nArg4); // 0x004B9A00
 
 
 D2UnitStrc* __fastcall MISSILE_SubmitMissileRequest(D2UnitStrc* pUnit, int nRequest, int nX, int nY, int nA, int nB); // 0x004CDB40
@@ -176,7 +176,7 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(); // 0x00
 
 extern "C" __declspec(dllimport) int __stdcall SetRect(tagRECT* lprc, int xLeft, int yTop, int xRight, int yBottom); // 0x006CC498
 
-D2UnitStrc* __cdecl sub_00463DD0(); // 0x00463DD0
+D2UnitStrc* __cdecl CUNIT_GetPlayerUnit(); // 0x00463DD0
 
 
 void __fastcall sub_00476070_GetViewRect(D2ViewStrc* pView, long* pLeft, long* pTop, long* pRight, long* pBottom); // 0x00476070
@@ -416,7 +416,7 @@ int __cdecl NPCMENU_InitHireHandler();                                          
 
 
 
-void __stdcall D2Common_10153(D2DynamicPathStrc* pDynamicPath);                                             // 0x00648730
+void __stdcall PATH_ClearPathingFlagAndPoints(D2DynamicPathStrc* pDynamicPath); // 0x00648730
 
 
 
@@ -478,7 +478,6 @@ Unicode* __fastcall INV_PrefixColorCode(Unicode* pText, int nDigit); // 0x004521
 
 int __stdcall ITEMS_GetAllRepairCosts(D2GameStrc* pGame, D2UnitStrc* pUnit, int nNpcId, int nDifficulty, D2BitBufferStrc* pQuestFlags, void (__fastcall* pfCallback)(D2GameStrc*, D2UnitStrc*, D2UnitStrc*)); // 0x0062FE60
 
-Unicode* __fastcall sub_00526700(Unicode* pDest, const Unicode* pSource); // 0x00526700
 
 
 #pragma pack(push, 1)
@@ -1345,7 +1344,7 @@ void __stdcall NPCMENU_SendTradeRequest(int bAlternate, int nFlags)
         break;
     case 3:
         nCommand = 0x35;
-        sub_004B9A00(0x0F, 0, 0, 0, 0);
+        SOUNDINST_PlaySound(0x0F, 0, 0, 0, 0);
         break;
     default:
         gtNpcMenu.nMenuState = 3;
@@ -1574,7 +1573,7 @@ int __fastcall NPCMENU_GetTradeCostText(D2UnitStrc* pItem, int bService, int* pC
             {
                 if (!ITEMS_CheckItemFlag(pItem, 0x10, 0x147B, ".\\UI\\npcmenu.cpp"))
                 {
-                    sub_00526700(pText, D2LANG_GetStringFromTblIndex(0xFB6));
+                    Unicode::strcat(pText, D2LANG_GetStringFromTblIndex(0xFB6));
                     INV_PrefixColorCode(pText, 1);
                     return 1;
                 }
@@ -1631,7 +1630,7 @@ int __fastcall NPCMENU_GetTradeCostText(D2UnitStrc* pItem, int bService, int* pC
     char szCost[20];
     wsprintfA(szCost, gszFormatD, *pCost);
     sub_00526F20_ToUnicode(wszCost, szCost, 19);
-    sub_00526700(pText, wszCost);
+    Unicode::strcat(pText, wszCost);
     return 1;
 }
 
@@ -1896,11 +1895,11 @@ void __fastcall NPCMENU_OnNpcWantsInteract(D2GSPacketSrv8A* pPacket)
     {
         if (MONSTER_GetOwnerGUID(pUnit) != -1)
         {
-            sub_004B9A00(0x11FB, pUnit, 0, 0, 0);
+            SOUNDINST_PlaySound(0x11FB, pUnit, 0, 0, 0);
         }
         else
         {
-            sub_004B9A00(0x11FF, pUnit, 0, 0, 0);
+            SOUNDINST_PlaySound(0x11FF, pUnit, 0, 0, 0);
         }
         return;
     }
@@ -1925,7 +1924,7 @@ void __fastcall NPCMENU_OnNpcWantsInteract(D2GSPacketSrv8A* pPacket)
     CUNIT_ForEachObject(NPCMENU_CheckObjectFound);
     if (!gtNpcMenu.bObjectFound)
     {
-        sub_004B9A00(0xF8F, pUnit, 0, 0, 0);
+        SOUNDINST_PlaySound(0xF8F, pUnit, 0, 0, 0);
     }
 }
 
@@ -2025,7 +2024,7 @@ extern "C" int __fastcall MONSTER_GetOwnerGUID(UnitView* unit)
 // 0x004B3660
 int __cdecl NPCMENU_HireMercHandler()
 {
-    sub_004B9A00(2, 0, 0, 0, 0);
+    SOUNDINST_PlaySound(2, 0, 0, 0, 0);
     const int nCount = gtNpcMenu.pTradeObj->GetCount();
     gnHireMercIndex = nCount;
     gnHireMercNpcId = gtNpcMenu.nInteractNpcId;
@@ -2227,7 +2226,7 @@ int __fastcall NPCMENU_HandleTradeClick(D2UnitStrc* pPlayer, D2UnitStrc* pItem, 
         SELECT_RefreshHoverUnit(0);
         if (!((gtNpcMenu.nTradeMode == 2 && bCheckTick) || (gtNpcMenu.nTradeMode == 1 && bCheckTick)))
         {
-            sub_004B9A00(1, 0, 0, 0, 0);
+            SOUNDINST_PlaySound(1, 0, 0, 0, 0);
             gtNpcMenu.nMenuState = 4;
             NPCMENU_ShowTradeDialog();
             return 1;
@@ -2643,7 +2642,7 @@ void __cdecl NPCMENU_UpdateNpcInteract()
             if (gtNpcMenu.dwWaitSoundTick > GetTickCount())
             {
                 gtNpcMenu.bWaitSoundPlayed = 1;
-                sub_004B9A00(0x11D0, 0, 0, 0, 0);
+                SOUNDINST_PlaySound(0x11D0, 0, 0, 0, 0);
             }
         }
 
@@ -2849,7 +2848,7 @@ void __cdecl NPCMENU_BuildNpcMenu()
             char szNumber[12];
             wsprintfA(szNumber,gszFormatD,nCost);
             sub_00526F20_ToUnicode(wszNumber,szNumber,9);
-            sub_00526700(wszLine,wszNumber);
+            Unicode::strcat(wszLine,wszNumber);
             if(!nCost)bEnabled=0;
         }
         else if(nStringId==0xFB4)
@@ -2868,7 +2867,7 @@ void __cdecl NPCMENU_BuildNpcMenu()
                 nCount*=100;
                 wsprintfA(szNumber,gszFormatD,nCount);
                 sub_00526F20_ToUnicode(wszNumber,szNumber,9);
-                sub_00526700(wszLine,wszNumber);
+                Unicode::strcat(wszLine,wszNumber);
             }
             else sub_005267E0(wszLine,D2LANG_GetStringFromTblIndex(0xFB4));
             }
@@ -2893,7 +2892,7 @@ void __cdecl NPCMENU_BuildNpcMenu()
 int __cdecl NPCMENU_NpcMenuReturn()
 {
     SELECT_ClearSelection();
-    sub_004B9A00(1, 0, 0, 0, 0);
+    SOUNDINST_PlaySound(1, 0, 0, 0, 0);
     DIALOG_DestroyDialog(gtNpcMenu.pSubMenuDialog);
     gtNpcMenu.pSubMenuDialog = 0;
     if (gtNpcMenu.nMenuState == 0xC)
@@ -2970,7 +2969,7 @@ void __cdecl NPCMENU_OpenGreetingDialog()
     aStrings[nStrings++] = 0xD3C;
     aStrings[nStrings++] = 0xD3D;
     aStrings[nStrings++] = 0xD3E;
-    D2UnitStrc* pPlayer = sub_00463DD0();
+    D2UnitStrc* pPlayer = CUNIT_GetPlayerUnit();
     const unsigned int nRoll = NPCDLG_RollSeed_Inline(&pPlayer->pSeed) % nStrings;
     DIALOG_AddTextLine(gtNpcMenu.pGreetingDialog, D2LANG_GetStringFromTblIndex(aStrings[nRoll]), 0xF, 0, 0, 1, NPCMENU_NpcMenuTalk, 1);
     DIALOG_AddTextLine(gtNpcMenu.pGreetingDialog, D2LANG_GetStringFromTblIndex(0x102E), 0xF, 0, 0, 1, NPCMENU_NpcMenuCancelText, 1);
@@ -3023,7 +3022,7 @@ void __stdcall NPCMENU_OpenNpcWindow(D2UnitStrc* pUnit)
         if (nSound)
         {
             UNITSND_ReleaseSkillSfx(pUnit);
-            sub_004B9A00(nSound, CUNIT_GetPlayerUnit(), 0, 1, 0);
+            SOUNDINST_PlaySound(nSound, CUNIT_GetPlayerUnit(), 0, 1, 0);
         }
         gaNpcEntries[nIndex].bRefreshed = 0;
     }
@@ -3165,11 +3164,11 @@ void __cdecl NPCMENU_OnTransactionResult()
  if(gtNpcMenu.tPacket2A.nResult<=6) {
   switch(gtNpcMenu.tPacket2A.nResult) {
    case 0:
-    sub_004B9A00(gtNpcMenu.nTradeItemDropSound,0,0,0,0); gtNpcMenu.nTradeItemDropSound=0;
+    SOUNDINST_PlaySound(gtNpcMenu.nTradeItemDropSound,0,0,0,0); gtNpcMenu.nTradeItemDropSound=0;
     if(!CUNIT_FindClientUnit(gtNpcMenu.tPacket2A.nUnitGUID,4)) { gtNpcMenu.bActionPending=1; return; }
     break;
    case 1:
-    sub_004B9A00(0xdd,0,0,0,0);
+    SOUNDINST_PlaySound(0xdd,0,0,0,0);
     if(CUNIT_FindClientUnit(gtNpcMenu.tPacket2A.nUnitGUID,4)) { gtNpcMenu.bActionPending=1; return; }
     break;
    case 5: TEXT_LoadPopupHireling(); break;
@@ -3301,7 +3300,7 @@ int __cdecl NPCMENU_CloseSubMenuToMain()
     if (gtNpcMenu.pMessageDialog)
     {
         DIALOG_DestroyDialog(gtNpcMenu.pMessageDialog);
-        sub_004B9A00(1, 0, 0, 0, 0);
+        SOUNDINST_PlaySound(1, 0, 0, 0, 0);
         gtNpcMenu.pMessageDialog = 0;
         NPCMENU_BuildNpcMenu();
     }
@@ -3349,7 +3348,7 @@ int __cdecl NPCMENU_CloseConfirmAndRebuild()
     if (gtNpcMenu.pConfirmDialog)
     {
         DIALOG_DestroyDialog(gtNpcMenu.pConfirmDialog);
-        sub_004B9A00(1, 0, 0, 0, 0);
+        SOUNDINST_PlaySound(1, 0, 0, 0, 0);
         gtNpcMenu.pConfirmDialog = 0;
         NPCMENU_BuildNpcMenu();
     }
@@ -3400,7 +3399,7 @@ void __stdcall NPCMENU_OpenNpcPanel(int nStringIndex, int nEntryIndex)
 
     if (gtNpcMenu.nInteractNpcClassId == 0x109 || gtNpcMenu.nInteractNpcClassId == 0xF4 || gtNpcMenu.nInteractNpcClassId == 0xF5 || gtNpcMenu.nInteractNpcClassId == 0x208 || gtNpcMenu.nInteractNpcClassId == 0xF6)
     {
-        D2UnitStrc* pPlayer = sub_00463DD0();
+        D2UnitStrc* pPlayer = CUNIT_GetPlayerUnit();
         if (pPlayer && pPlayer->pInventory)
         {
             for (D2UnitStrc* pItem = INVENTORY_GetFirstItem(pPlayer->pInventory); pItem; pItem = INVENTORY_GetNextItem(pItem))
@@ -3475,7 +3474,7 @@ void __fastcall NPCMENU_HandleNpcTransaction(D2PacketSrv2AStrc* pPacket)
         return;
     }
     if (pPacket->nResult == 1)
-        sub_004B9A00(0xDD, 0, 0, 0, 0);
+        SOUNDINST_PlaySound(0xDD, 0, 0, 0, 0);
 }
 
 // 0x004B6410
@@ -3714,7 +3713,7 @@ static void __stdcall NPCMENU_OpenNpcInteract(D2UnitStrc* pUnit, int bReopen)
     }
 
     UNITSND_ReleaseSkillSfx(pUnit);
-    gtNpcMenu.nSoundHandle = sub_004B9A00(nSound, CUNIT_GetPlayerUnit(), 0, 1, 0);
+    gtNpcMenu.nSoundHandle = SOUNDINST_PlaySound(nSound, CUNIT_GetPlayerUnit(), 0, 1, 0);
     if (nType == 2)
     {
         MSG_SendWord(0x4D, nNpcId);
@@ -3763,11 +3762,11 @@ int __fastcall NPCMENU_NpcTextCallback(void* pContext, int nArg, int nValue)
     gtNpcMenu.wMessageString = NPCMENU_GetFreeStringId(gtNpcMenu.wGreetingString);
     if (gtNpcMenu.wGreetingString == 0x251)
     {
-        sub_004B9A00(0xF1, 0, 0, 0, 0);
+        SOUNDINST_PlaySound(0xF1, 0, 0, 0, 0);
     }
     if (gtNpcMenu.wGreetingString == 0x21A)
     {
-        sub_004B9A00(0xED, 0, 0, 0, 0);
+        SOUNDINST_PlaySound(0xED, 0, 0, 0, 0);
     }
 
     if (gtNpcMenu.bMessageShown == 1)
@@ -3960,7 +3959,7 @@ void __fastcall NPCMENU_NpcInteractPacket(unsigned char nUnitType, int nUnitId, 
         }
         if (pUnit->pDynamicPath)
         {
-            D2Common_10153(pUnit->pDynamicPath);
+            PATH_ClearPathingFlagAndPoints(pUnit->pDynamicPath);
         }
 
         if (wString2 != 0xFFFF)

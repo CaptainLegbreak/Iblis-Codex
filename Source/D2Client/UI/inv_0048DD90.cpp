@@ -479,7 +479,7 @@ void __stdcall INV_HandlePanelClick(SMSGHANDLER_PARAMS* pMsg); // 0x004912A0
 
 extern "C" void __cdecl sub_004B90B0_SendState(); // 0x004B90B0
 
-int __fastcall sub_004B9A00(int nSoundId, int nArg1, int nArg2, int nArg3, int nArg4); // 0x004B9A00
+int __fastcall SOUNDINST_PlaySound(int nSoundId, D2UnitStrc* pUnit, int nDelay, int nArg3, int nArg4); // 0x004B9A00
 
 static int INV_IsInTradeGrid(int nX, int nY); // 0x00483B10
 
@@ -2048,7 +2048,7 @@ void __stdcall INV_OnStashButtonUp(SMSGHANDLER_PARAMS* pMsg)
         gbPanelButtonDown = 1;
         pMsg->bReturn = 1;
         pMsg->lResult = 0;
-        sub_004B9A00(4, 0, 0, 0, 0);
+        SOUNDINST_PlaySound(4, 0, 0, 0, 0);
         SMsgBreakHandlerChain(pMsg);
         return;
     }
@@ -2085,7 +2085,7 @@ void __stdcall INV_OnStashButtonUp(SMSGHANDLER_PARAMS* pMsg)
         {
             gbTradeAccepted = 1;
             gbPanelButtonClicked = 1;
-            sub_004B9A00(4, 0, 0, 0, 0);
+            SOUNDINST_PlaySound(4, 0, 0, 0, 0);
         }
         pMsg->bReturn = 1;
         pMsg->lResult = 0;
@@ -2099,7 +2099,7 @@ void __stdcall INV_OnStashButtonUp(SMSGHANDLER_PARAMS* pMsg)
         gbPanelButtonClicked = 1;
         pMsg->bReturn = 1;
         pMsg->lResult = 0;
-        sub_004B9A00(4, 0, 0, 0, 0);
+        SOUNDINST_PlaySound(4, 0, 0, 0, 0);
         SMsgBreakHandlerChain(pMsg);
         return;
     }
@@ -2110,7 +2110,7 @@ void __stdcall INV_OnStashButtonUp(SMSGHANDLER_PARAMS* pMsg)
         gbTradeAccepted = 0;
         gbPanelButtonClicked = 0;
         gbTradeCancelClicked = 0;
-        sub_004B9A00(4, 0, 0, 0, 0);
+        SOUNDINST_PlaySound(4, 0, 0, 0, 0);
     }
     else if (AUTOMAP_IsCursorOverMiniPanelButton(pMsg) == 1)
     {

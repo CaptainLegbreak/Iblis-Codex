@@ -1,5 +1,5 @@
 // A piece of text.cpp, kept as its own file because its declarations disagree with text.cpp's: SOUNDINST_ArmHint
-// and sub_004B9A00 take an int here where text.cpp's prototypes take D2SoundStrc* and D2UnitStrc*, and the image
+// and SOUNDINST_PlaySound take an int here where text.cpp's prototypes take D2SoundStrc* and D2UnitStrc*, and the image
 // expands TEXT_FreeTextBox (0x0049D410) here but calls it at text.cpp's other sites.
 #include "D2Client.h"
 #include "D2ClientFuncs.h"
@@ -19,7 +19,7 @@ extern "C" void __fastcall NPCMENU_ClearNpcInventoryAndSound(int nUnitId); // 0x
 void __fastcall SELECT_SetSelectionRect(D2RectStrc* pRect); // 0x00467430
 D2TextBoxStrc* __fastcall TEXT_CreateTextBox(const Unicode* pText, int nMode); // 0x004A05E0
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
-int __fastcall sub_004B9A00(int nSound, D2UnitStrc* pUnit, int nMode, int nZero, int nZero2); // 0x004B9A00
+int __fastcall SOUNDINST_PlaySound(int nSoundId, D2UnitStrc* pUnit, int nDelay, int nArg3, int nArg4); // 0x004B9A00
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(); // 0x006CC260
 void* __cdecl WINDOW_GetWindow(); // 0x004F59A0
 void __fastcall SCMD_RegisterMsgHandlers(void* hWnd, void* pHandlers, int nCount); // 0x00451DB0
@@ -126,7 +126,7 @@ void __fastcall TEXT_ShowNpcMessage(D2UnitStrc* pUnit, unsigned short nMessage, 
         {
             UNITSND_ReleaseSkillSfx(pUnit);
 // build: symbol ?CUNIT_GetPlayerUnit@* 0x00463DD0
-            gtTextState.hHintSound = sub_004B9A00(nSound, CUNIT_GetPlayerUnit(), 5, 0, 0);
+            gtTextState.hHintSound = SOUNDINST_PlaySound(nSound, CUNIT_GetPlayerUnit(), 5, 0, 0);
             gnHintId = nSound;
         }
         gpTextBox->nScroll = 0;

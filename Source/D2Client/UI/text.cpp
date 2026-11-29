@@ -283,7 +283,7 @@ typedef char HashState_size[sizeof(HashState)==0x5C?1:-1];
 
 extern "C" int gRecordCount_007BC9A4;
 
-extern "C" unsigned int gValue_007BF254; // 0x007BF254
+extern int gbTextDataOpen; // 0x007BF254
 
 
 
@@ -360,7 +360,6 @@ struct D2TextNodeStrc
 
 
 
-Unicode* __fastcall sub_00526790(Unicode* pDest, const Unicode* pSource, int nCount); // 0x00526790
 
 
 D2TextNodeStrc* __fastcall TEXT_CloneStringList(D2TextNodeStrc* pSource); // 0x0049DB10
@@ -411,9 +410,9 @@ extern "C" { unsigned short gawScrollSlots[6]; } // 0x007BF098
 
 
 
-extern D2CelFileStrc* gpScroin3_007BF26C; // 0x007BF26C
+extern void* gpScroin3Cel; // 0x007BF26C
 
-extern D2CelFileStrc* gpScroin2_007BF270; // 0x007BF270
+extern void* gpScroin2Cel; // 0x007BF270
 
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(char* szDest, const char* szFormat, ...); // 0x006CC468
 
@@ -507,7 +506,7 @@ int __stdcall sub_B05_Sink(int nA, int nB);
 extern "C" void __cdecl sub_00517ABB(void* pMemory); // 0x00517ABB
 
 
-extern "C" int __stdcall sub_00420290_HandleMsg(void* pMessage); // 0x00420290
+int __stdcall SMsgBreakHandlerChain(SMSGHANDLER_PARAMS* pMsg); // 0x00420290
 
 extern D2MsgHandlerEntryStrc gaKeyCaptureMButtonHandlers[]; // 0x0072472C
 
@@ -614,7 +613,7 @@ char gbSent; // 0x007BF085
 
 
 
-int __fastcall sub_004B9A00(int nSoundId, int nArg1, int nArg2, int nArg3, int nArg4); // 0x004B9A00
+int __fastcall SOUNDINST_PlaySound(int nSoundId, D2UnitStrc* pUnit, int nDelay, int nArg3, int nArg4); // 0x004B9A00
 
 typedef void (__fastcall* UNITFN)(D2UnitStrc* pUnit);
 
@@ -718,7 +717,6 @@ struct D2SuperUniquesTxt;
 void __fastcall SKILLDESC_BuildPropText(D2UnitStrc* pItem, Unicode* wszText, int nArg, int bFlag, int nArg2); // 0x004E6410
 
 
-Unicode* __fastcall sub_00526700(Unicode* pDst, const Unicode* pSrc); // 0x00526700
 
 
 void __stdcall ITEMMODS_AssignProperty(int nPass, int nArg1, D2UnitStrc* pItem, int nArg, int nArg2, int nArg5); // 0x0065FEC0
@@ -732,7 +730,7 @@ void __fastcall TEXT_PrintPartyText(const Unicode* wszText, char nColor); // 0x0
 
 D2SuperUniquesTxt* __stdcall DATATBLS_GetSuperUniquesTxtRecord(int nSuperUniqueId); // 0x006556E0
 
-extern D2DrlgActStrc* gpGlobal_007A0634; // 0x007A0634
+extern D2DrlgActStrc* gpAct; // 0x007A0634
 
 static int TEXT_FormatPartyEvent(Unicode* pOut, D2GSPacketSrv5A* pPacket); // 0x0049E8F0
 
@@ -746,7 +744,7 @@ void __fastcall CUNIT_ForEachPlayer(UNITFN pfnCallback); // 0x00464950
 
 void __fastcall CUNIT_ForEachObject(UNITFN pfnCallback); // 0x004649D0
 
-void __fastcall sub_00476070_GetViewRect(D2ViewStrc* pView, int* pLeft, int* pTop, int* pRight, int* pBottom); // 0x00476070
+void __fastcall VIEW_GetViewRect(D2ViewStrc* pView, int* pValue04, int* pValue08, int* pValue0C, int* pValue10); // 0x00476070
 
 
 static int __cdecl sub_0049D5A0_UpdateTextBox(D2TextBoxStrc* pTextBox);
@@ -932,7 +930,7 @@ struct D2HoverClearPacketStrc
     int dwUnitId;
 };
 #pragma pack(pop)
-void __fastcall sub_00451E10_RegisterHandlerTable(void* hWnd, D2MsgHandlerEntryStrc* pTable, int nCount); // 0x00451E10
+void __fastcall AUTOMAP_UnregisterHandlerTable(void* hWnd, D2MsgHandlerEntryStrc* pTable, unsigned int nCount); // 0x00451E10
 
 int gbTextBoxShown; // 0x007BF1C8
 
@@ -942,9 +940,9 @@ int gbTextDataOpen; // 0x007BF254
 void* gpTextCallbackContext; // 0x007BF25C
 
 
-bool __stdcall sub_004A2970(int nX, int nY); // 0x004A2970
+int __stdcall QUESTLOG_IsMouseOnQuestButton(int nX, int nY); // 0x004A2970
 
-int __stdcall sub_004F6480(D2GfxDataStrc* pContext, int nX, int nY, int nGamma, int nDrawMode, int nPalette); // 0x004F6480
+void __stdcall TEXTURE_CelDraw(D2GfxDataStrc* pData, int nXPos, int nYPos, unsigned int dwGamma, int eDrawMode, unsigned char* pPalette); // 0x004F6480
 
 
 
@@ -1067,7 +1065,7 @@ extern "C" unsigned int gnVirtualPlayerCount;
 static inline int TEXT_FindEntryIndex(int nId);
 D2UnitStrc* __cdecl SELECT_GetSelectedUnit(); // 0x00467A10
 
-void __stdcall sub_004A1770(SMSGHANDLER_PARAMS* pMsg); // 0x004A1770
+void __stdcall TEXT_KeyUpMsg(SMSGHANDLER_PARAMS* pMsg); // 0x004A1770
 
 
 
@@ -1260,7 +1258,7 @@ void __stdcall TEXT_OnWaypointMouseUp(SMSGHANDLER_PARAMS* pMsg)
             gbWaypointClosePressed = false;
             gnWaypointSelected = -1;
             UI_SetUIVar(0x14, 1, 0);
-            sub_004B9A00(0x8B7, 0, 0, 0, 0);
+            SOUNDINST_PlaySound(0x8B7, 0, 0, 0, 0);
             pMsg->bReturn = 1;
             pMsg->lResult = 0;
             SMsgBreakHandlerChain(pMsg);
@@ -1880,7 +1878,7 @@ void __fastcall sub_0049E5C0_PrintWrappedLine(const Unicode* wszText, char nColo
         const int nSize = nCount * 2 + 2;
         pNode->pLines[pNode->nLines] = (Unicode*)FOG_Alloc(nSize, ".\\UI\\text.cpp", 0xDD7, 0);
         memset(pNode->pLines[pNode->nLines], 0, nSize);
-        sub_00526790(pNode->pLines[pNode->nLines], pSource, nCount);
+        Unicode::strncpy(pNode->pLines[pNode->nLines], pSource, nCount);
         pNode->nLines++;
         nStart = nCount;
         nCount = nTotal - nCount;
@@ -1921,7 +1919,7 @@ void __fastcall sub_0049E5C0_PrintWrappedLine(const Unicode* wszText, char nColo
         TEXT_FillListBox();
     }
     D2Win_10127_SetFont(nOldFont);
-    sub_004B9A00(6, 0, 0, 0, 0);
+    SOUNDINST_PlaySound(6, 0, 0, 0, 0);
 }
 
 static __forceinline int sub_J06_IntersectsAnyHoverRect(const D2RectStrc* pRect, int nCount)
@@ -2145,7 +2143,7 @@ void __fastcall TEXT_PrintChatLine(const Unicode* wszText, char nColor)
         TEXT_FreeTextNode(pOld);
     }
 
-    sub_004B9A00(6, 0, 0, 0, 0);
+    SOUNDINST_PlaySound(6, 0, 0, 0, 0);
     if (GAME_GetUIVarState(0x18) && gpListBox)
     {
         gpListBox->sub_004BEE10_Slot15();
@@ -2235,7 +2233,7 @@ void __fastcall TEXT_PrintPartyText(const Unicode* wszText, char nColor)
         TEXT_FillListBox();
     }
     D2Win_10127_SetFont(nOldFont);
-    sub_004B9A00(6, 0, 0, 0, 0);
+    SOUNDINST_PlaySound(6, 0, 0, 0, 0);
 }
 
 // 0x0049E7E0
@@ -2321,32 +2319,32 @@ static int TEXT_FormatPartyEvent(Unicode* pOut, D2GSPacketSrv5A* pPacket)
         break;
     case 3:
         sub_005267E0(pOut, wszName);
-        sub_00526700(pOut, D2LANG_GetStringFromTblIndex(0xFBA));
-        sub_004B9A00(16, 0, 0, 0, 0);
+        Unicode::strcat(pOut, D2LANG_GetStringFromTblIndex(0xFBA));
+        SOUNDINST_PlaySound(16, 0, 0, 0, 0);
         return 1;
     case 4:
         sub_005267E0(pOut, wszName);
-        sub_00526700(pOut, D2LANG_GetStringFromTblIndex(0xFBB));
+        Unicode::strcat(pOut, D2LANG_GetStringFromTblIndex(0xFBB));
         return 1;
     case 5:
         sub_005267E0(pOut, wszName);
-        sub_00526700(pOut, D2LANG_GetStringFromTblIndex(0xFBC));
+        Unicode::strcat(pOut, D2LANG_GetStringFromTblIndex(0xFBC));
         break;
     case 6:
         sub_005267E0(pOut, wszName);
-        sub_00526700(pOut, D2LANG_GetStringFromTblIndex(0xFBD));
+        Unicode::strcat(pOut, D2LANG_GetStringFromTblIndex(0xFBD));
         break;
     case 7:
         sub_005267E0(pOut, wszName);
-        sub_00526700(pOut, D2LANG_GetStringFromTblIndex(0xFBE));
+        Unicode::strcat(pOut, D2LANG_GetStringFromTblIndex(0xFBE));
         break;
     case 8:
         sub_005267E0(pOut, D2LANG_GetStringFromTblIndex(0xFBF));
-        sub_00526700(pOut, wszName);
+        Unicode::strcat(pOut, wszName);
         break;
     case 9:
         sub_005267E0(pOut, wszName);
-        sub_00526700(pOut, D2LANG_GetStringFromTblIndex(0xFC0));
+        Unicode::strcat(pOut, D2LANG_GetStringFromTblIndex(0xFC0));
         break;
     case 10:
         sub_005269D0_FormatText(0x132, pOut, D2LANG_GetStringFromTblIndex(0x277C), wszName);
@@ -2381,7 +2379,7 @@ void __fastcall TEXT_HandleEventMessage(D2GSPacketSrv5A* pPacket)
         {
             sub_00526F20_ToUnicode(wszName, pPacket->szText, 16);
             sub_005267E0(wszBuffer, wszName);
-            sub_00526700(wszBuffer, D2LANG_GetStringFromTblIndex(0x1026));
+            Unicode::strcat(wszBuffer, D2LANG_GetStringFromTblIndex(0x1026));
             break;
         }
         sub_005267E0(wszBuffer, D2LANG_GetStringFromTblIndex(0x1027));
@@ -2395,19 +2393,19 @@ void __fastcall TEXT_HandleEventMessage(D2GSPacketSrv5A* pPacket)
     case 8:
         sub_00526F20_ToUnicode(wszName, pPacket->szText, 16);
         sub_005267E0(wszBuffer, wszName);
-        sub_00526700(wszBuffer, D2LANG_GetStringFromTblIndex(0xFCC));
+        Unicode::strcat(wszBuffer, D2LANG_GetStringFromTblIndex(0xFCC));
         break;
     case 0:
         D2_ASSERT(UNICODE_StrLen(D2LANG_GetStringFromTblIndex(0xE37)) < 0x104, 0x114C);
         sub_00526F20_ToUnicode(wszName, pPacket->szText, 16);
         sub_005267E0(wszBuffer, wszName);
-        sub_00526700(wszBuffer, D2LANG_GetStringFromTblIndex(0xE37));
+        Unicode::strcat(wszBuffer, D2LANG_GetStringFromTblIndex(0xE37));
         break;
     case 1:
         D2_ASSERT(UNICODE_StrLen(D2LANG_GetStringFromTblIndex(0xE38)) < 0x104, 0x1152);
         sub_00526F20_ToUnicode(wszName, pPacket->szText, 16);
         sub_005267E0(wszBuffer, wszName);
-        sub_00526700(wszBuffer, D2LANG_GetStringFromTblIndex(0xE38));
+        Unicode::strcat(wszBuffer, D2LANG_GetStringFromTblIndex(0xE38));
         break;
     case 2:
         if (CUNIT_GetPlayerUnit() && !strcmp(pPacket->szText, sub_0047A210(CUNIT_GetPlayerUnit())))
@@ -2439,19 +2437,19 @@ void __fastcall TEXT_HandleEventMessage(D2GSPacketSrv5A* pPacket)
         D2_ASSERT(UNICODE_StrLen(D2LANG_GetStringFromTblIndex(0xE3D)) < 0x104, 0x1178);
         sub_00526F20_ToUnicode(wszName, pPacket->szText, 16);
         sub_005267E0(wszBuffer, wszName);
-        sub_00526700(wszBuffer, D2LANG_GetStringFromTblIndex(0xE3D));
+        Unicode::strcat(wszBuffer, D2LANG_GetStringFromTblIndex(0xE3D));
         break;
     case 13:
         D2_ASSERT(UNICODE_StrLen(D2LANG_GetStringFromTblIndex(0xE44)) < 0x104, 0x117E);
         sub_00526F20_ToUnicode(wszName, pPacket->szText, 16);
         sub_005267E0(wszBuffer, wszName);
-        sub_00526700(wszBuffer, D2LANG_GetStringFromTblIndex(0xE44));
+        Unicode::strcat(wszBuffer, D2LANG_GetStringFromTblIndex(0xE44));
         break;
     case 5:
         D2_ASSERT(UNICODE_StrLen(D2LANG_GetStringFromTblIndex(0xE3E)) < 0x104, 0x1184);
         sub_00526F20_ToUnicode(wszName, pPacket->szText, 16);
         sub_005267E0(wszBuffer, wszName);
-        sub_00526700(wszBuffer, D2LANG_GetStringFromTblIndex(0xE3E));
+        Unicode::strcat(wszBuffer, D2LANG_GetStringFromTblIndex(0xE3E));
         break;
     case 6:
     {
@@ -2511,14 +2509,14 @@ void __fastcall TEXT_HandleEventMessage(D2GSPacketSrv5A* pPacket)
         if (!bFound)
         {
             sub_005267E0(wszBuffer, wszName);
-            sub_00526700(wszBuffer, D2LANG_GetStringFromTblIndex(0xE41));
+            Unicode::strcat(wszBuffer, D2LANG_GetStringFromTblIndex(0xE41));
             break;
         }
         if (UNICODE_StrLen(D2LANG_GetStringFromTblIndex(nStringId)) + UNICODE_StrLen(pKiller) + 16 >= 0x132)
             return;
         sub_005267E0(wszBuffer, wszName);
-        sub_00526700(wszBuffer, D2LANG_GetStringFromTblIndex(nStringId));
-        sub_00526700(wszBuffer, pKiller);
+        Unicode::strcat(wszBuffer, D2LANG_GetStringFromTblIndex(nStringId));
+        Unicode::strcat(wszBuffer, pKiller);
         break;
     }
     case 7:
@@ -2537,10 +2535,10 @@ void __fastcall TEXT_HandleEventMessage(D2GSPacketSrv5A* pPacket)
         break;
     case 18:
         sub_005269D0_FormatText(0x132, wszBuffer, D2LANG_GetStringFromTblIndex(0x2AFD));
-        if (gpGlobal_007A0634)
-            ENVIRONMENT_InitializeEnvironment(gpGlobal_007A0634, CUNIT_GetPlayerRoom(), 5, 0, 1);
+        if (gpAct)
+            ENVIRONMENT_InitializeEnvironment(gpAct, CUNIT_GetPlayerRoom(), 5, 0, 1);
         SCMD_StartTimedEffect(6, 0xFA0, 0x2710, 0xFA0);
-        sub_004B9A00(0x1220, 0, 0, 0, 0);
+        SOUNDINST_PlaySound(0x1220, 0, 0, 0, 0);
         break;
     default:
         return;
@@ -2803,18 +2801,18 @@ void __stdcall TEXT_OpenTextPanel(int bDraw)
     memset(&tPiece, 0, sizeof(tPiece));
     TEXT_DrawPanelFrame();
 
-    if (!gpScroin2_007BF270)
+    if (!gpScroin2Cel)
     {
         char szPath[0x104] = { 0 };
         sprintf(szPath, "%s\\%s", "DATA\\GLOBAL", "UI\\menu\\scroin2");
-        gpScroin2_007BF270 = ARCHIVE_LoadClientCellFile(szPath, 0);
+        gpScroin2Cel = ARCHIVE_LoadClientCellFile(szPath, 0);
     }
 
-    if (!gpScroin3_007BF26C)
+    if (!gpScroin3Cel)
     {
         char szPath[0x104] = { 0 };
         sprintf(szPath, "%s\\%s", "DATA\\GLOBAL", "UI\\menu\\scroin3");
-        gpScroin3_007BF26C = ARCHIVE_LoadClientCellFile(szPath, 0);
+        gpScroin3Cel = ARCHIVE_LoadClientCellFile(szPath, 0);
     }
 
     if (!bDraw)
@@ -2823,7 +2821,7 @@ void __stdcall TEXT_OpenTextPanel(int bDraw)
     }
 
     const int nOldMode = D2Win_10127_SetFont(5);
-    tPiece.pCelFile = gpScroin2_007BF270;
+    tPiece.pCelFile = gpScroin2Cel;
     if (!gtTextState.dwScrollTick)
     {
         gtTextState.dwScrollTick = GetTickCount();
@@ -2844,7 +2842,7 @@ void __stdcall TEXT_OpenTextPanel(int bDraw)
             int nDrawMode = 5;
             if (nTicks == 1)
             {
-                sub_004B9A00(0xA6F, 0, 0, 0, 0);
+                SOUNDINST_PlaySound(0xA6F, 0, 0, 0, 0);
             }
             if (nTicks < 5)
             {
@@ -2867,7 +2865,7 @@ void __stdcall TEXT_OpenTextPanel(int bDraw)
 
                 D2GfxDataStrc tFade;
                 memset(&tFade, 0, sizeof(tFade));
-                tFade.pCelFile = gpScroin3_007BF26C;
+                tFade.pCelFile = gpScroin3Cel;
                 tFade.nFrame = nTicks >= 21 ? 0 : nTicks;
                 TEXTURE_CelDraw(&tFade, gaScrollFadePos[nSlot].nX + gnPanelOffsetX, gaScrollFadePos[nSlot].nY - gnPanelOffsetY, -1, 3, 0);
             }
@@ -2974,7 +2972,7 @@ extern "C" void __fastcall TEXT_AcceptWordPacket(const PacketWords* packet)
     if (packet->kind == 4)
     {
         memcpy(gawScrollSlots, packet->wSlots, sizeof(gawScrollSlots));
-        gValue_007BF254 = 0;
+        gbTextDataOpen = 0;
     }
 }
 
@@ -3382,7 +3380,7 @@ int __cdecl TEXT_CloseText()
         if (gbTextHandlersRegistered == 1)
         {
             gbTextHandlersRegistered = 0;
-            sub_00451E10_RegisterHandlerTable(WINDOW_GetWindow(), gaTextMsgHandlers, 7);
+            AUTOMAP_UnregisterHandlerTable(WINDOW_GetWindow(), gaTextMsgHandlers, 7);
         }
         bResult = 1;
     }
@@ -3473,7 +3471,7 @@ void __fastcall TEXT_DrawUnitHoverText(D2UnitStrc* pUnit)
                 int nLength = UNICODE_StrLen(wszString);
                 if (nLength >= 0xC8)
                     nLength = 0xC7;
-                sub_00526790(wszBuffer, wszString, nLength);
+                Unicode::strncpy(wszBuffer, wszString, nLength);
                 TEXT_ShowHoverText(wszBuffer, pUnit, pHoverText, &tPos);
                 return;
             }
@@ -3533,7 +3531,7 @@ void __fastcall TEXT_DrawObjectHoverText(D2UnitStrc* pUnit)
     int nLength = UNICODE_StrLen(wszString);
     if (nLength >= 0xC8)
         nLength = 0xC7;
-    sub_00526790(wszBuffer, wszString, nLength);
+    Unicode::strncpy(wszBuffer, wszString, nLength);
     TEXT_ShowHoverText(wszBuffer, pUnit, pHoverText, &tPos);
 }
 
@@ -3558,7 +3556,7 @@ void __fastcall TEXT_UpdateTexts(D2ViewStrc* pView)
 
     ++gtTextState.nGameFrame;
     int nResult = 0;
-    sub_00476070_GetViewRect(pView, &tViewRect.nLeft, &tViewRect.nTop, &tViewRect.nRight, &tViewRect.nBottom);
+    VIEW_GetViewRect(pView, &tViewRect.nLeft, &tViewRect.nTop, &tViewRect.nRight, &tViewRect.nBottom);
     VIEW_GetViewOffset(pView, &tViewPos.nX, &tViewPos.nY);
     SetRect(&gtTextState.tHoverOffset, tViewPos.nX, tViewPos.nY, tViewPos.nX + tViewRect.nRight - tViewRect.nLeft, tViewPos.nY + tViewRect.nBottom - tViewRect.nTop);
 
@@ -3896,11 +3894,11 @@ void __stdcall sub_004A17D0_FilterNpcClick(SMSGHANDLER_PARAMS* pMsg)
         {
             pMsg->bReturn = 1;
             pMsg->lResult = 0;
-            sub_00420290_HandleMsg(pMsg);
+            SMsgBreakHandlerChain(pMsg);
         }
         return;
     }
-    sub_004A1770(pMsg);
+    TEXT_KeyUpMsg(pMsg);
 }
 
 // 0x004A1870

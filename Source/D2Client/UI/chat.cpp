@@ -1092,7 +1092,7 @@ void __cdecl CHAT_DrawChatPanel()
 
 struct D2GfxLightStrc;
 
-extern unsigned short gwChatCount_007BB5E4; // 0x007BB5E4
+extern unsigned short gwChatHistoryCount; // 0x007BB5E4
 
 // 0x0047BA80
 void __stdcall CHAT_StepChatIndex(int nDelta)
@@ -1107,7 +1107,7 @@ void __stdcall CHAT_StepChatIndex(int nDelta)
     {
         gnChatHistoryCursor = 7;
     }
-    if (gwChatCount_007BB5E4 < 7 && 8 - gnChatHistoryCursor > gwChatCount_007BB5E4)
+    if (gwChatHistoryCount < 7 && 8 - gnChatHistoryCursor > gwChatHistoryCount)
     {
         gnChatHistoryCursor = nOld;
     }
