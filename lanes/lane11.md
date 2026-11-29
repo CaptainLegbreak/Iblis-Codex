@@ -195,6 +195,8 @@ Lane 11's part of COORDINATOR "LANES 1 AND 11: NEW CHATS": (a) different_identif
 
 ### Status
 
+- 15:45 PT: tried the 38 D2Client data plan entries generated as gData_<VA> with an alternatename to a declared name: every one breaks its referencing units when the definition takes the declared name (15 units not equal, 3 compile errors: the declarations give a typed array, the plan a byte blob), so none is kept; those are data typing work (lane 13's), not names. The gData_ "bytes" tables (gaQuestPos, gaButtons_007246D8, the handler tables) are the same. Ready: names-d2client-data-1. Next: D2Launch/D2Multi placeholders (D2Multi 139, D2Launch 25 refs).
+
 - 15:06 PT: names-d2client-data-1 Ready: -384 refs (D2Client placeholder 617 -> 232) from two names. placeholder-3 is on main. Next: the gData_ tables.
 
 - 14:12 PT: names-d2client-placeholder-3 rerun on #553 (f12cc237f, force-pushed); editbox-1 is on main. Ready: names-d2client-placeholder-3. Next: more D2Client placeholders from the code.
