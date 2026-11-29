@@ -39,10 +39,6 @@ struct D2WinControlStrc;
 
 struct D2WinTextBoxStrc;
 
-struct D2WinListEntry004FBB30Strc;
-
-struct D2WinControl004FBB30Strc;
-
 
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
@@ -70,23 +66,6 @@ int __fastcall TEXTBOX_Draw(D2WinTextBoxStrc* pTextBox); // 0x004FBF30
 int __stdcall TEXTBOX_HandleVirtualKeyInput(SMSGHANDLER_PARAMS* pMsg); // 0x004FC3F0
 
 int __stdcall TEXTBOX_HandleMouseDown(SMSGHANDLER_PARAMS* pMsg);
-
-struct D2WinListEntry004FBB30Strc
-{
-    void* pData;
-    unsigned char f_4[0x18];
-    D2WinListEntry004FBB30Strc* pNext1C;
-};
-
-struct D2WinControl004FBB30Strc
-{
-    int eType;
-    unsigned char f_4[0x44];
-    D2WinListEntry004FBB30Strc* pFirstEntry48;
-    unsigned char unk_4C[0x10];
-    unsigned int dwFlags5C;
-    int nSelected60;
-};
 
 int gbTextBoxSmallGap; // 0x00841B70
 
@@ -559,19 +538,19 @@ int __fastcall D2Win_10055(D2WinTextBoxStrc* ptTextData)
 }
 
 // 0x004FBB30
-void* __fastcall D2Win_10048(D2WinControl004FBB30Strc* pControl)
+void* __fastcall D2Win_10048(D2WinTextBoxStrc* pTextBox)
 {
-    D2_ASSERT(pControl, 0x2A6);
-    D2_ASSERT(pControl->eType == 4, 0x2A7);
-    if (pControl->nSelected60 != -1 && (pControl->dwFlags5C & 1))
+    D2_ASSERT(pTextBox, 0x2A6);
+    D2_ASSERT(pTextBox->eType == 4, 0x2A7);
+    if (pTextBox->nCurrentLine != -1 && (pTextBox->dwTextBoxFlags & 1))
     {
-        D2WinListEntry004FBB30Strc* pEntry;
+        D2WinTextBoxLineStrc* pEntry;
         int nIndex;
-        for (pEntry = pControl->pFirstEntry48, nIndex = 0; pEntry; pEntry = pEntry->pNext1C, ++nIndex)
+        for (pEntry = pTextBox->pFirstLine, nIndex = 0; pEntry; pEntry = pEntry->pNext, ++nIndex)
         {
-            if (pControl->nSelected60 == nIndex)
+            if (pTextBox->nCurrentLine == nIndex)
             {
-                return pEntry->pData;
+                return pEntry->pColumns[0];
             }
         }
     }
