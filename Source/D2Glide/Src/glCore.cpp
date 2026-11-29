@@ -1249,32 +1249,32 @@ int __cdecl BNCLIENT_IsSetEmailRequested()
 extern D2GraphicsInterfaceStrc gtGlideGraphicsInterface; // 0x0072F178
 
 void __fastcall GLDEBUGFONT_DebugPrintf(int, int, const char*, char*); // 0x0050BC90
-extern "C" void __cdecl GLIDE_DebugDraw(); // 0x0050BEF0
-extern "C" void __cdecl GLIDE_UtilDiamond(); // 0x0050C3A0
-extern "C" void __cdecl GLIDE_UtilPoint(); // 0x0050C630
-extern "C" void __cdecl GLIDE_UtilRect(); // 0x0050C490
+void __fastcall GLIDE_DebugDraw(const unsigned int*, const unsigned int*, int, int); // 0x0050BEF0
+void __fastcall GLIDE_UtilDiamond(tagRECT*, int); // 0x0050C3A0
+void __fastcall GLIDE_UtilPoint(tagPOINT*, unsigned char, int); // 0x0050C630
+void __fastcall GLIDE_UtilRect(tagRECT*, int); // 0x0050C490
 void __fastcall GLPERSPECTIVE_PerspectiveTransform(int, int, int, int*, int*); // 0x0050DD60
 void __fastcall GLPERSPECTIVE_ProjectToScreenScaled(int, int, int, int*, int*, int); // 0x0050DE10
 void __fastcall GLPERSPECTIVE_SetProjectOrigin(int, int); // 0x0050DD50
-extern "C" void __cdecl GLSMACK_CloseSmacker(); // 0x0050E040
-extern "C" void __cdecl GLSMACK_DecodeSmacker(); // 0x0050E5D0
-extern "C" void __cdecl GLSMACK_PlaySmacker(); // 0x0050E7F0
-extern "C" void __cdecl GLSPRITE_CelDraw(); // 0x0050B0D0
-extern "C" void __cdecl GLSPRITE_CelDrawClipped(); // 0x0050B500
-extern "C" void __cdecl GLSPRITE_CelDrawColor(); // 0x0050B190
-extern "C" void __cdecl GLSPRITE_CelDrawEx(); // 0x0050B230
-extern "C" void __cdecl GLSPRITE_CelDrawHilight(); // 0x0050B720
+void __fastcall GLSMACK_CloseSmacker(D2SmackRecordStrc* pRecord); // 0x0050E040
+void __fastcall GLSMACK_DecodeSmacker(const char*, D2SmackRecordStrc*, unsigned char); // 0x0050E5D0
+void __fastcall GLSMACK_PlaySmacker(D2SmackRecordStrc* pRecord); // 0x0050E7F0
+int __fastcall GLSPRITE_CelDraw(D2GfxDataStrc*, int, int, unsigned int, int, int); // 0x0050B0D0
+void __fastcall GLSPRITE_CelDrawClipped(D2GfxDataStrc*, int, int, const D2BoundsStrc*, int); // 0x0050B500
+int __fastcall GLSPRITE_CelDrawColor(D2GfxDataStrc*, int, int, unsigned int, int, int); // 0x0050B190
+void __fastcall GLSPRITE_CelDrawEx(D2GfxDataStrc*, int, int, unsigned int, unsigned int, int); // 0x0050B230
+void __fastcall GLSPRITE_CelDrawHilight(D2GfxDataStrc*, int, int, int); // 0x0050B720
 void __fastcall GLSPRITE_CelDrawShadow(D2GfxDataStrc*, int, int); // 0x0050B690
-extern "C" void __cdecl GLSPRITE_CelFlatSpriteDraw(); // 0x0050ACC0
-extern "C" void __cdecl GLSPRITE_DebugFillBackBuffer(); // 0x0050B7A0
+int __fastcall GLSPRITE_CelFlatSpriteDraw(D2GfxDataStrc*, int, int, unsigned int, int, int, unsigned char*); // 0x0050ACC0
+void __cdecl GLSPRITE_DebugFillBackBuffer(void); // 0x0050B7A0
 void __fastcall GLIDE_DrawBoxAlpha(int, int, int, int, unsigned int, unsigned char); // 0x0050C0F0
-extern "C" void __cdecl GLIDE_UtilFilledRect(); // 0x0050C5E0
-extern "C" void __cdecl GLIDE_ClearScreen(); // 0x0050C680
+void __fastcall GLIDE_UtilFilledRect(tagRECT*, int); // 0x0050C5E0
+void __cdecl GLIDE_ClearScreen(void); // 0x0050C680
 int __fastcall GLIDE_ShadowTileDraw(D2TileLibraryEntryStrc*, int, int, int, int); // 0x0050CD40
 int __fastcall GLIDE_TileDrawTrans(D2TileLibraryEntryStrc*, int, int, D2GfxLightStrc*, int, unsigned char); // 0x0050D490
 int __fastcall GLIDE_TileDrawLit(D2TileLibraryEntryStrc*, int, int, D2GfxLightStrc*, int); // 0x0050D4C0
 extern "C" void __cdecl GLIDE_FloorTileDraw(); // 0x0050D6A0
-extern "C" void __cdecl GLVERTEX_PerspectiveClearScale(); // 0x0050DF00
+void __cdecl GLVERTEX_PerspectiveClearScale(void); // 0x0050DF00
 
 extern "C" const char gData_006DD480[76] = "\t\tDoesn't have enough video memory (3.5 MB) to adequately run Diablo II!\n"; // 0x006DD480
 #pragma comment(linker, "/alternatename:?gszInsufficientTextureMemory@@3QBDB=_gData_006DD480")
