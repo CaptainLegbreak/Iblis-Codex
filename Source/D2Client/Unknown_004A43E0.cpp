@@ -994,7 +994,7 @@ void __cdecl TEXT_InitKeyConfigEntries()
 }
 
 // 0x004A44C0
-int __cdecl TEXT_GetMaxFirstEntry()
+inline int __cdecl TEXT_GetMaxFirstEntry()
 {
     int nCount = gnKeyConfigEntryCount;
     for (int i = 0; i < sub_F08_VisibleLines(); ++i)
@@ -1006,7 +1006,7 @@ int __cdecl TEXT_GetMaxFirstEntry()
 }
 
 // 0x004A4500
-void __fastcall TEXT_ScrollKeyConfigList(int nStep)
+inline void __fastcall TEXT_ScrollKeyConfigList(int nStep)
 {
     if (nStep < -1)
     {
@@ -1151,7 +1151,7 @@ static int TEXT_GetKeyConfigButtonAt(int nX, int nY)
     return i;
 }
 
-static int __stdcall sub_E10_IsAbovePanelLineCopy(int nY)
+static inline int __stdcall sub_E10_IsAbovePanelLineCopy(int nY)
 {
     int nHalf = (gnScreenWidth - 620) / 2;
     return nY < nHalf + (gnScreenWidth - nHalf * 2 - 49) / 3 * 2 + 18;

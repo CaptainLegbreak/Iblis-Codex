@@ -1140,7 +1140,7 @@ void __fastcall PLRSKILLS_SendPositionEvent(D2UnitStrc* pUnit)
 
 #include "gen/data/Source/D2Client/UNIT/PlrSkills.inc"
 
-static D2StatesTxt* STATES_GetStatesTxtRecord_J03(int nState)
+static inline D2StatesTxt* STATES_GetStatesTxtRecord_J03(int nState)
 {
     if (nState >= 0 && nState < sgptDataTables->nStatesTxtRecordCount)
     {

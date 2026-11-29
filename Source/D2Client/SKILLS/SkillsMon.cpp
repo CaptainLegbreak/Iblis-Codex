@@ -700,7 +700,7 @@ int __fastcall SKILLSMON_StreamAtTarget(D2UnitStrc* pUnit, int nSkillId, int nSk
     return 1;
 }
 
-static int UNITS_GetUnitXPosition(D2UnitStrc* pUnit)
+static inline int UNITS_GetUnitXPosition(D2UnitStrc* pUnit)
 {
     switch (pUnit->dwUnitType)
     {
@@ -713,7 +713,7 @@ static int UNITS_GetUnitXPosition(D2UnitStrc* pUnit)
     return pUnit->pDynamicPath ? PATH_GetXPosition(pUnit->pDynamicPath) : 0;
 }
 
-static int UNITS_GetUnitYPosition(D2UnitStrc* pUnit)
+static inline int UNITS_GetUnitYPosition(D2UnitStrc* pUnit)
 {
     switch (pUnit->dwUnitType)
     {
@@ -1466,7 +1466,7 @@ struct D2MonStatsTxt;
 
 
 
-static D2MonStatsTxt* MONSTATS_GetTxtRecord(int nMonsterId)
+static inline D2MonStatsTxt* MONSTATS_GetTxtRecord(int nMonsterId)
 {
     if (nMonsterId >= 0 && nMonsterId < sgptDataTables->nMonStatsTxtRecordCount)
     {

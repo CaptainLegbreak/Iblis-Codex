@@ -1192,7 +1192,7 @@ void __fastcall INV_UpdateAuxBattleNetAddress(int nIndex)
 }
 
 // 0x00482E00
-static int INV_ArchiveFilePresent(const char* szFile)
+static inline int INV_ArchiveFilePresent(const char* szFile)
 {
     void* hFile;
     if (!SFileOpenFileEx(0, szFile, 0, &hFile))

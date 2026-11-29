@@ -1067,7 +1067,7 @@ int __fastcall SUNITDMG_ApplyDamageBonuses(D2UnitStrc* pUnit, int bGetStats, D2U
 }
 
 // 0x0057B630
-static void __stdcall SUNITDMG_AddDemonDamagePercent(D2UnitStrc* pAttacker, D2UnitStrc* pTarget, D2DamageStrc* pDamage)
+static inline void __stdcall SUNITDMG_AddDemonDamagePercent(D2UnitStrc* pAttacker, D2UnitStrc* pTarget, D2DamageStrc* pDamage)
 {
     if (MONSTERS_IsDemon(pTarget))
     {
@@ -1282,7 +1282,7 @@ elemental:
 }
 
 // 0x0057BDD0
-static int SUNITDMG_ApplyPierce(Context* c, Record* r, int nResistance)
+static inline int SUNITDMG_ApplyPierce(Context* c, Record* r, int nResistance)
 {
     const int nPierceStat = r->pierceStat;
     if (nPierceStat == -1)
@@ -2237,7 +2237,7 @@ static inline void SUNITDMG_ApplyHitClass(D2DamageStrc* pDamage, D2UnitStrc* pAt
 }
 
 // 0x0057CEC0
-static void SUNITDMG_SetHitClassIfUnset(D2DamageStrc* pDamage)
+static inline void SUNITDMG_SetHitClassIfUnset(D2DamageStrc* pDamage)
 {
     if (!pDamage->nHitClassActiveSet && !(pDamage->dwHitClass & 0xF0))
     {

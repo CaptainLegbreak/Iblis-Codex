@@ -459,7 +459,7 @@ int __fastcall SKILLS_StartStateListEntry(D2UnitStrc* pUnit, int nSkillId, int n
     return SKILLSMON_StartStateList(pUnit, nSkillId, nArg);
 }
 
-static D2SkillsTxt* SKILLS_GetSkillsTxtRecordInline(int nSkillId)
+static inline D2SkillsTxt* SKILLS_GetSkillsTxtRecordInline(int nSkillId)
 {
     if (nSkillId >= 0 && nSkillId < sgptDataTables->nSkillsTxtRecordCount)
     {
@@ -468,7 +468,7 @@ static D2SkillsTxt* SKILLS_GetSkillsTxtRecordInline(int nSkillId)
     return 0;
 }
 
-static unsigned int SEED_RollRandomNumberInline(D2SeedStrc* pSeed)
+static inline unsigned int SEED_RollRandomNumberInline(D2SeedStrc* pSeed)
 {
     unsigned __int64 lSeed = pSeed->nHighSeed + 0x6AC690C5i64 * pSeed->nLowSeed;
     pSeed->nHighSeed = (unsigned int)(lSeed >> 32);

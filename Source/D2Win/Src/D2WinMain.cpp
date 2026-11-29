@@ -324,15 +324,18 @@ int __fastcall D2Win_10177(unsigned char nAct);                                 
 
 int __fastcall D2Win_10043_TEXTBOX_Destroy(D2WinControlStrc* pControl);                                     // 0x004FC960
 
-int __fastcall IMAGE_Destroy(void* pArg);                                                                    // 0x004FD0F0
+// The *_Destroy functions below are void, but the control-destroy switch reads the eax each leaves as its
+// result, as the original did.
+typedef int (__fastcall* D2WinDestroyResultFn)(void* pArg);
+void __fastcall IMAGE_Destroy(void* pArg);                                                                    // 0x004FD0F0
 
-int __fastcall IMAGE2_Destroy(void* pArg);                                                                    // 0x004FD100
+void __fastcall IMAGE2_Destroy(void* pArg);                                                                    // 0x004FD100
 
-int __fastcall TIMER_Destroy(void* pArg);                                                                    // 0x004FD820
+void __fastcall TIMER_Destroy(void* pArg);                                                                    // 0x004FD820
 
 int __fastcall D2Win_10071_EDITBOX_Destroy(D2WinControlStrc* pControl);                                     // 0x004FDAA0
 
-int __fastcall ANIMIMAGE_Destroy(void* pArg);                                                                    // 0x00500300
+void __fastcall ANIMIMAGE_Destroy(void* pArg);                                                                    // 0x00500300
 
 int __fastcall BUTTON_Destroy(D2WinControlStrc* pControl);                                                  // 0x00500930
 
@@ -368,9 +371,9 @@ void __stdcall LIST_UnloadPentspinCellfile();                                   
 
 int __fastcall ACCOUNTLIST_Destroy(D2WinControlStrc* pControl);                                             // 0x00507AF0
 
-int __fastcall PROGRESSBAR_Destroy(void* pArg);                                                                    // 0x00507DB0
+void __fastcall PROGRESSBAR_Destroy(void* pArg);                                                                    // 0x00507DB0
 
-int __fastcall SCROLLBAR_Destroy(void* pArg);                                                                    // 0x00507EE0
+void __fastcall SCROLLBAR_Destroy(void* pArg);                                                                    // 0x00507EE0
 
 extern D2WinCommandRegisterStrc gatCommandRegister[0x21];                                          // 0x0072DC48
 
@@ -451,7 +454,9 @@ void __fastcall sub_0042E6B0(int nValue); // 0x0042E6B0
 
 void __fastcall sub_0042E6A0(void (__cdecl* pfnCallback)()); // 0x0042E6A0
 
-int __cdecl WINDOW_PlayCutscene(); // 0x004F5D60
+void __stdcall WINDOW_PlayCutscene(); // 0x004F5D60
+// WINDOW_PlayCutscene is void, but the original D2Win export returns the eax it leaves (a tail call).
+typedef int (__stdcall* D2WinVoidResultFn)();
 
 extern D2WinControlStrc* gpButton; // 0x007799E4
 
@@ -614,7 +619,7 @@ int __stdcall D2Win_CloseSpriteCache()
 int __cdecl D2Win_10003()
 {
     gnResolution = 0x0;
-    return WINDOW_PlayCutscene();
+    return ((D2WinVoidResultFn)&WINDOW_PlayCutscene)();
 }
 
 // 0x004F9060
@@ -928,22 +933,22 @@ int __stdcall CONTROL_Destroy(D2WinControlStrc** ppControl)
         break;
 
     case D2WIN_IMAGE:
-        nResult = IMAGE_Destroy(pControl);
+        nResult = ((D2WinDestroyResultFn)&IMAGE_Destroy)(pControl);
         *ppControl = 0;
         break;
 
     case D2WIN_IMAGE2:
-        nResult = IMAGE2_Destroy(pControl);
+        nResult = ((D2WinDestroyResultFn)&IMAGE2_Destroy)(pControl);
         *ppControl = 0;
         break;
 
     case D2WIN_ANIMIMAGE:
-        nResult = ANIMIMAGE_Destroy(pControl);
+        nResult = ((D2WinDestroyResultFn)&ANIMIMAGE_Destroy)(pControl);
         *ppControl = 0;
         break;
 
     case D2WIN_SCROLLBAR:
-        nResult = SCROLLBAR_Destroy(pControl);
+        nResult = ((D2WinDestroyResultFn)&SCROLLBAR_Destroy)(pControl);
         *ppControl = 0;
         break;
 
@@ -958,7 +963,7 @@ int __stdcall CONTROL_Destroy(D2WinControlStrc** ppControl)
         break;
 
     case D2WIN_TIMER:
-        nResult = TIMER_Destroy(pControl);
+        nResult = ((D2WinDestroyResultFn)&TIMER_Destroy)(pControl);
         *ppControl = 0;
         break;
 
@@ -968,7 +973,7 @@ int __stdcall CONTROL_Destroy(D2WinControlStrc** ppControl)
         break;
 
     case D2WIN_PROGRESSBAR:
-        nResult = PROGRESSBAR_Destroy(pControl);
+        nResult = ((D2WinDestroyResultFn)&PROGRESSBAR_Destroy)(pControl);
         *ppControl = 0;
         break;
 

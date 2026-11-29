@@ -1131,9 +1131,8 @@ void __fastcall GAME_ClientEnterAct(D2GameStrc* pGame, D2ClientStrc* pClient)
 }
 
 // Out of line as in the original: it takes an argument in esi, a convention the compiler gives only a static whose callers are all in this object.
-// Kept noinline: SrvJoinGame (0x0052FA50) calls it out of line in the image; without it the compiler inlines it there.
 // 0x0052C260
-static __declspec(noinline) void GAME_SendGameInit(D2GameStrc* pGame, D2ClientStrc* pClient)
+static void GAME_SendGameInit(D2GameStrc* pGame, D2ClientStrc* pClient)
 {
     D2GAME_PACKETS_SendPacket0x01(pClient, 1, pGame);
     D2GAME_PACKETS_SendHeaderOnlyPacket(pClient, 0);
@@ -2833,7 +2832,7 @@ void __stdcall GAME_RemoveClientById(int nClientId)
 }
 
 // 0x0052E260
-static void GAME_SendRemainingSaveParts(D2GameStrc* pGame, D2ClientStrc* pClient)
+static inline void GAME_SendRemainingSaveParts(D2GameStrc* pGame, D2ClientStrc* pClient)
 {
     if (pGame->nGameType == 1 || pGame->nGameType == 2)
     {
@@ -3202,7 +3201,7 @@ void __fastcall GAME_UpdateEnvironment(D2GameStrc* pGame)
 }
 
 // 0x0052DA90
-void __fastcall GAME_LeaveGamesCriticalSection(D2GameStrc* pGame)
+inline void __fastcall GAME_LeaveGamesCriticalSection(D2GameStrc* pGame)
 {
     D2_ASSERT(pGame, 0x1063);
     D2_ASSERT(pGame->lpCriticalSection, 0x1064);

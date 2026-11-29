@@ -101,7 +101,7 @@ D2StatListStrc* __fastcall SKILLS_ApplyTimedState(D2GameStrc* pGame, D2UnitStrc*
 }
 
 // 0x005706A0
-static void __stdcall PLAYERSTATS_UseActEntry(D2GameStrc* pGame, D2UnitStrc* pUnit, unsigned char nAct)
+static inline void __stdcall PLAYERSTATS_UseActEntry(D2GameStrc* pGame, D2UnitStrc* pUnit, unsigned char nAct)
 {
     if (nAct >= 5)
     {
@@ -214,7 +214,7 @@ int __cdecl PLAYERSTATS_GetStateMaskCount()
 }
 
 // 0x00570A50
-static void PLAYERSTATS_SpendStatPointsOnStrength(D2UnitStrc* pUnit, int nValue)
+static inline void PLAYERSTATS_SpendStatPointsOnStrength(D2UnitStrc* pUnit, int nValue)
 {
     if (nValue)
     {
@@ -331,7 +331,7 @@ int __fastcall PLAYERSTATS_SpendStatPoint(D2UnitStrc* pUnit, int nStatId)
 }
 
 // 0x00570B30
-static void PLAYERSTATS_SpendStatPointsOnDexterity(D2UnitStrc* pUnit, int nValue)
+static inline void PLAYERSTATS_SpendStatPointsOnDexterity(D2UnitStrc* pUnit, int nValue)
 {
     if (nValue)
     {

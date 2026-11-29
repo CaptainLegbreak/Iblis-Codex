@@ -42,7 +42,7 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount();
 int __fastcall D2GAME_PACKET_Handler(D2GameStrc* pGame,D2UnitStrc* pUnit,unsigned char* pPacket,int nSize); // 0x0054D750
 
 // 0x0053EFC0
-int __fastcall CCMD_IsStringZeroTerminated(const char* pData, int nDataSize)
+inline int __fastcall CCMD_IsStringZeroTerminated(const char* pData, int nDataSize)
 {
     for (int i = 0; i < nDataSize; ++i)
     {

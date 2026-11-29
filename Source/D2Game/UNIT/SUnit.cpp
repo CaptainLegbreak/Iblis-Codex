@@ -486,7 +486,7 @@ int __fastcall SUNIT_GetUnitListIndex(int nUnitGUID)
 }
 
 // 0x00552F30
-static D2UnitStrc** __stdcall SUNIT_GetUnitList(D2GameStrc* pGame, int nUnitType, int nUnitGUID)
+static inline D2UnitStrc** __stdcall SUNIT_GetUnitList(D2GameStrc* pGame, int nUnitType, int nUnitGUID)
 {
     if (nUnitType >= 0 && nUnitType <= 4)
     {
@@ -758,7 +758,7 @@ void __fastcall SUNIT_AttachSound(D2UnitStrc* pUnit, int nUpdateType, D2UnitStrc
     pUnit->dwFlags |= UNITFLAG_HASEVENTSOUND;
 }
 
-static int SUNIT_GetUnitX_Inlined(D2UnitStrc* pUnit)
+static inline int SUNIT_GetUnitX_Inlined(D2UnitStrc* pUnit)
 {
     switch (pUnit->dwUnitType)
     {
@@ -775,7 +775,7 @@ static int SUNIT_GetUnitX_Inlined(D2UnitStrc* pUnit)
     }
 }
 
-static int SUNIT_GetUnitY_Inlined(D2UnitStrc* pUnit)
+static inline int SUNIT_GetUnitY_Inlined(D2UnitStrc* pUnit)
 {
     switch (pUnit->dwUnitType)
     {

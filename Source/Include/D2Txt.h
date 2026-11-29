@@ -268,9 +268,9 @@ struct D2MissilesTxt
     unsigned char pad0x9D; // 0x9D
     short wAccel; // 0x9E
     short nAnimRate; // 0xA0
-    short nOffsetX; // 0xA2
-    short wYoffset; // 0xA4
-    short nOffsetY; // 0xA6
+    short nXOffset; // 0xA2
+    short nYOffset; // 0xA4
+    short nZOffset; // 0xA6
     unsigned int dwHitFlags; // 0xA8
     unsigned short wResultFlags; // 0xAC
     unsigned char nKnockBack; // 0xAE
@@ -305,13 +305,13 @@ struct D2MissilesTxt
         };
         unsigned char nRGB[3]; // 0x132
     };
-    unsigned char nCanDestroy; // 0x135
+    unsigned char nInitSteps; // 0x135
     unsigned char nActivate; // 0x136
     unsigned char nLoopAnim; // 0x137
     char szCelFile[64]; // 0x138
     unsigned char nAnimLen; // 0x178
     unsigned char pad0x179[3]; // 0x179
-    int nRandFrames; // 0x17C
+    int nRandStart; // 0x17C
     unsigned char nSubLoop; // 0x180
     unsigned char nSubStart; // 0x181
     unsigned char nSubStop; // 0x182

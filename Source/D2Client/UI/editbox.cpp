@@ -612,7 +612,7 @@ int EditBoxImplementation::MsgSlot08(SMSGHANDLER_PARAMS* pMsg)
 }
 
 // 0x004BB980
-void EditBoxImplementation::sub_004BB980_SetUnk04(int nValue)
+inline void EditBoxImplementation::sub_004BB980_SetUnk04(int nValue)
 {
     unk0x04 = nValue;
 }

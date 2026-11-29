@@ -687,7 +687,7 @@ static inline D2UnitStrc** CUNIT_GetServerHashTable(int nUnitType)
 }
 
 // 0x00463940
-static D2UnitStrc* __stdcall CUNIT_FindUnitInTable(D2UnitStrc** ppTable, unsigned int nUnitId, int nHash, int nUnitType)
+static inline D2UnitStrc* __stdcall CUNIT_FindUnitInTable(D2UnitStrc** ppTable, unsigned int nUnitId, int nHash, int nUnitType)
 {
     for (D2UnitStrc* pUnit = ppTable[nHash]; pUnit; pUnit = pUnit->pListNext)
     {
@@ -701,13 +701,13 @@ static D2UnitStrc* __stdcall CUNIT_FindUnitInTable(D2UnitStrc** ppTable, unsigne
 }
 
 // 0x00463990
-D2UnitStrc* __fastcall CUNIT_FindClientUnit(unsigned int nUnitId, int nUnitType)
+inline D2UnitStrc* __fastcall CUNIT_FindClientUnit(unsigned int nUnitId, int nUnitType)
 {
     return CUNIT_FindUnitInTable(CUNIT_GetClientHashTable(nUnitType), nUnitId, nUnitId & 0x7F, nUnitType);
 }
 
 // 0x004639B0
-D2UnitStrc* __fastcall CUNIT_FindServerSideUnit(unsigned int nUnitId, int nUnitType)
+inline D2UnitStrc* __fastcall CUNIT_FindServerSideUnit(unsigned int nUnitId, int nUnitType)
 {
     return CUNIT_FindUnitInTable(CUNIT_GetServerHashTable(nUnitType), nUnitId, nUnitId & 0x7F, nUnitType);
 }
@@ -995,7 +995,7 @@ static inline int UNITS_GetYPositionInline(D2UnitStrc* pUnit)
 }
 
 // 0x00463D90
-void __fastcall CUNIT_SetPlayerUnit(D2UnitStrc* pUnit)
+inline void __fastcall CUNIT_SetPlayerUnit(D2UnitStrc* pUnit)
 {
     if (gpPlayerUnit)
     {
@@ -1556,7 +1556,7 @@ int __fastcall CUNIT_IsUnitDead(D2UnitStrc* pUnit)
 }
 
 // 0x004648F0
-D2UnitStrc* __fastcall CUNIT_GetPathTargetUnit(D2UnitStrc* pUnit)
+inline D2UnitStrc* __fastcall CUNIT_GetPathTargetUnit(D2UnitStrc* pUnit)
 {
     GFX_RefreshPathTarget(pUnit);
     D2_ASSERT(pUnit->pDynamicPath, 0x946);
@@ -2648,13 +2648,13 @@ static void CUNIT_RemoveUnitFromTable(unsigned int nUnitId, int nUnitType, D2Uni
 }
 
 // 0x00465EE0
-void __fastcall CUNIT_RemoveClientSideUnit(unsigned int nUnitId, int nUnitType)
+inline void __fastcall CUNIT_RemoveClientSideUnit(unsigned int nUnitId, int nUnitType)
 {
     CUNIT_RemoveUnitFromTable(nUnitId, nUnitType, &gapClientUnitTable[nUnitType * 0x80], nUnitId & 0x7F);
 }
 
 // 0x00465F00
-void __fastcall CUNIT_RemoveServerSideUnit(unsigned int nUnitId, int nUnitType)
+inline void __fastcall CUNIT_RemoveServerSideUnit(unsigned int nUnitId, int nUnitType)
 {
     CUNIT_RemoveUnitFromTable(nUnitId, nUnitType, &gapServerUnitTable[nUnitType * 0x80], nUnitId & 0x7F);
 }
@@ -3116,7 +3116,7 @@ D2UnitStrc* __fastcall CUNIT_SpawnPresetUnit(int nClassId, int nX, int nY, int n
 
 
 // 0x004667F0
-static void CUNIT_SpawnPresetUnitInRoom(D2ActiveRoomStrc* pRoom, D2PresetUnitStrc* pPresetUnit)
+static inline void CUNIT_SpawnPresetUnitInRoom(D2ActiveRoomStrc* pRoom, D2PresetUnitStrc* pPresetUnit)
 {
     D2DrlgCoordsStrc tCoords;
     DUNGEON_GetRoomCoordinates(pRoom, &tCoords);

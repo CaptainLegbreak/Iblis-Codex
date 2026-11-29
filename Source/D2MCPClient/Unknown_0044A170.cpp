@@ -10,6 +10,7 @@
 #include "StormApi2.h"
 #include "D2NetApi.h"
 #include "D2ClientApi.h"
+#include "D2McpInfo.h"
 
 typedef void (__fastcall* D2McpCallbackFn)(unsigned short wRequestId, unsigned char* pData);
 
@@ -50,8 +51,6 @@ struct D2McpPacket0AStrc;
 struct D2McpPacket18Strc;
 
 struct D2McpPacket10Strc;
-
-struct D2McpInfoStrc;
 
 struct Unicode;
 
@@ -108,24 +107,6 @@ unsigned short gwMcpRequestId; // 0x00798F8C
 
 
 
-struct D2McpInfoStrc
-{
-    unsigned short f_0;
-    unsigned short unk0x02;
-    int unk0x04;
-    int nValue;
-    unsigned char nByte0C;
-    unsigned char nByte0D;
-    unsigned char nByte0E;
-    unsigned char unk0x0F;
-    int nCount;
-    int nToken;
-    char unk0x18[0x10];
-    char szName[0x20];
-    unsigned short aFirst[16];
-    unsigned short aSecond[16];
-    char aNames[16][0x10];
-};
 
 void __stdcall sub_00449DD0_SetValue(int nValue); // 0x00449DD0
 

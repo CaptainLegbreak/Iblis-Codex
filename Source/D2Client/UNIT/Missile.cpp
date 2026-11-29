@@ -504,7 +504,7 @@ inline int UNITS_CanBeAttackedInline(D2UnitStrc* pUnit)
 void __stdcall PATH_AllocDynamicPath(int nArg1, int nArg2, int nArg3, int nArg4, D2UnitStrc* pUnit, int nArg6); // 0x00649D00
 
 // 0x004CC800
-static int __stdcall MISSILE_CheckDistanceAndLineOfSight(int nMaxDistanceSq, int nX, int nY, D2ActiveRoomStrc* pRoom, int nOffsetX, int nOffsetY)
+static inline int __stdcall MISSILE_CheckDistanceAndLineOfSight(int nMaxDistanceSq, int nX, int nY, D2ActiveRoomStrc* pRoom, int nOffsetX, int nOffsetY)
 {
     if (!pRoom)
     {
@@ -730,7 +730,7 @@ inline int UNITS_IsAsyncInline(D2UnitStrc* pUnit)
     return (pUnit->dwFlags >> 21) & 1;
 }
 
-static int UNITS_GetUnitXPosition(D2UnitStrc* pUnit)
+static inline int UNITS_GetUnitXPosition(D2UnitStrc* pUnit)
 {
     switch (pUnit->dwUnitType)
     {
@@ -743,7 +743,7 @@ static int UNITS_GetUnitXPosition(D2UnitStrc* pUnit)
     return pUnit->pDynamicPath ? PATH_GetXPosition(pUnit->pDynamicPath) : 0;
 }
 
-static int UNITS_GetUnitYPosition(D2UnitStrc* pUnit)
+static inline int UNITS_GetUnitYPosition(D2UnitStrc* pUnit)
 {
     switch (pUnit->dwUnitType)
     {
@@ -825,28 +825,28 @@ static int MISSILE_GetSubMissileCount(D2MissilesTxt* pMissilesTxt, int nFrame)
     return 1;
 }
 
-static D2MissilesTxt* GetMissilesTxtRecord_Inline(int nId)
+static inline D2MissilesTxt* GetMissilesTxtRecord_Inline(int nId)
 {
     if (nId >= 0 && nId < sgptDataTables->nMissilesTxtRecordCount)
         return &sgptDataTables->pMissilesTxt[nId];
     return 0;
 }
 
-static D2MissilesTxt* GetUnitMissilesTxt_Inline(D2UnitStrc* pUnit)
+static inline D2MissilesTxt* GetUnitMissilesTxt_Inline(D2UnitStrc* pUnit)
 {
     if (!pUnit)
         return 0;
     return GetMissilesTxtRecord_Inline(pUnit->dwClassId);
 }
 
-static int GetUnitXPosition_Inline(D2UnitStrc* pUnit)
+static inline int GetUnitXPosition_Inline(D2UnitStrc* pUnit)
 {
     if (pUnit->dwUnitType == UNIT_OBJECT || (pUnit->dwUnitType > 3 && pUnit->dwUnitType <= 5))
         return pUnit->pStaticPath->nXPos;
     return pUnit->pDynamicPath ? PATH_GetXPosition(pUnit->pDynamicPath) : 0;
 }
 
-static int GetUnitYPosition_Inline(D2UnitStrc* pUnit)
+static inline int GetUnitYPosition_Inline(D2UnitStrc* pUnit)
 {
     if (pUnit->dwUnitType == UNIT_OBJECT || (pUnit->dwUnitType > 3 && pUnit->dwUnitType <= 5))
         return pUnit->pStaticPath->nYPos;
@@ -2808,7 +2808,7 @@ void __fastcall MISSILE_CltDoTimedSubMissile(D2UnitStrc* pMissile)
         return;
     }
 
-    if (MISSILE_GetRemainingFrames(pMissile) >= pMissilesTxtRecord->nCanDestroy && PATH_HasEnteredNewSubtile(pMissile->pDynamicPath))
+    if (MISSILE_GetRemainingFrames(pMissile) >= pMissilesTxtRecord->nInitSteps && PATH_HasEnteredNewSubtile(pMissile->pDynamicPath))
     {
         D2MissileStrc missileParams;
         memset(&missileParams, 0, sizeof(missileParams));
@@ -3201,7 +3201,7 @@ void __fastcall MISSILE_CltDoBurst(D2UnitStrc* pMissile)
 void __fastcall MISSILE_CltDoCopySubMissile(D2UnitStrc* pMissile)
 {
     D2MissilesTxt* pMissilesTxtRecord = SKILLS_GetMissilesTxtRecord(pMissile ? pMissile->dwClassId : -1);
-    if (pMissilesTxtRecord && pMissilesTxtRecord->wCltSubMissile[0] >= 0 && MISSILE_GetRemainingFrames(pMissile) >= pMissilesTxtRecord->nCanDestroy && PATH_HasEnteredNewSubtile(pMissile->pDynamicPath))
+    if (pMissilesTxtRecord && pMissilesTxtRecord->wCltSubMissile[0] >= 0 && MISSILE_GetRemainingFrames(pMissile) >= pMissilesTxtRecord->nInitSteps && PATH_HasEnteredNewSubtile(pMissile->pDynamicPath))
     {
         int nX = CLIENTS_GetUnitX(pMissile);
         int nY = CLIENTS_GetUnitY(pMissile);
@@ -5494,7 +5494,7 @@ void __fastcall MISSILE_CltDoCommon(D2UnitStrc* pMissile)
     for (;;)
     {
         const int bActive = MISSILE_GetCurrentFrame(pMissile) <= MISSILE_GetActivateFrame(pMissile);
-        if (bActive && MISSILE_GetRemainingFrames(pMissile) > pMissilesTxtRecord->nCanDestroy)
+        if (bActive && MISSILE_GetRemainingFrames(pMissile) > pMissilesTxtRecord->nInitSteps)
             pMissile->dwFlagEx &= ~0x40000;
         if (!GFXUTIL_TestMotionFlags(pMissile))
         {
@@ -6419,7 +6419,7 @@ D2UnitStrc* __fastcall MISSILE_CreateClientMissile(D2MissileStrc* pMissileParams
         D2Common_10142(pPath, pMissile, 0);
     }
 
-    if (pMissilesTxtRecord->nCanDestroy)
+    if (pMissilesTxtRecord->nInitSteps)
     {
         pMissile->dwFlagEx |= 0x40000;
     }
@@ -6762,7 +6762,7 @@ void __fastcall MISSILE_CreateBurstAt(D2UnitStrc* pUnit, int nX, int nY, int nCo
     D2MissileStrc tParams = {};
     tParams.dwFlags = 0x01;
     tParams.dwFlags |= 0x200;
-    if (pMissilesTxtRecord->nRandFrames)
+    if (pMissilesTxtRecord->nRandStart)
     {
         tParams.dwFlags |= 0x200;
     }
@@ -6782,9 +6782,9 @@ void __fastcall MISSILE_CreateBurstAt(D2UnitStrc* pUnit, int nX, int nY, int nCo
             {
                 tParams.nX = nOffsetX + nX;
                 tParams.nY = nOffsetY + nY;
-                if (pMissilesTxtRecord->nRandFrames)
+                if (pMissilesTxtRecord->nRandStart)
                 {
-                    tParams.nFrame = SEED_RollLimitedRandomNumberInline(&pUnit->pSeed, pMissilesTxtRecord->nRandFrames);
+                    tParams.nFrame = SEED_RollLimitedRandomNumberInline(&pUnit->pSeed, pMissilesTxtRecord->nRandStart);
                 }
 
                 D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pUnit);

@@ -241,7 +241,7 @@ int __cdecl CLIENTS_GetExpansionClientCount()
     return nCount;
 }
 
-static D2ClientStrc* __fastcall CLIENTS_GetClientFromClientListWithId(D2ClientStrc* pClientList, int nClientId)
+static inline D2ClientStrc* __fastcall CLIENTS_GetClientFromClientListWithId(D2ClientStrc* pClientList, int nClientId)
 {
     for (D2ClientStrc* pClient = pClientList; pClient != 0; pClient = pClient->pNext)
     {
@@ -741,7 +741,7 @@ static void __stdcall CLIENTS_InsertPlayerUnitUpdate(D2UnitStrc* pRoomUnit, int 
     }
 }
 
-static int CLIENTS_GetUnitX_Inlined(D2UnitStrc* pUnit)
+static inline int CLIENTS_GetUnitX_Inlined(D2UnitStrc* pUnit)
 {
     switch (pUnit->dwUnitType)
     {
@@ -754,7 +754,7 @@ static int CLIENTS_GetUnitX_Inlined(D2UnitStrc* pUnit)
     }
 }
 
-static int CLIENTS_GetUnitY_Inlined(D2UnitStrc* pUnit)
+static inline int CLIENTS_GetUnitY_Inlined(D2UnitStrc* pUnit)
 {
     switch (pUnit->dwUnitType)
     {
@@ -1067,7 +1067,7 @@ void __cdecl sub_005385E0_Nop()
 {
 }
 
-static void sub_M08_RemoveUnitFromRoom(D2GameStrc* pGame, D2UnitStrc* pUnit)
+static inline void sub_M08_RemoveUnitFromRoom(D2GameStrc* pGame, D2UnitStrc* pUnit)
 {
     const int nUnitGUID = pUnit->dwUnitId;
     const int nUnitType = pUnit->dwUnitType;
@@ -1876,7 +1876,7 @@ void __fastcall CLIENTS_CopySaveDataToClient(D2ClientStrc* ptClient, const void*
 
 #define NUM_WARP_ATTEMPT_SLOTS 5
 
-static int CLIENTS_IsPlayerUnit_Inlined(D2UnitStrc* pUnit)
+static inline int CLIENTS_IsPlayerUnit_Inlined(D2UnitStrc* pUnit)
 {
     return pUnit && pUnit->dwUnitType == UNIT_PLAYER;
 }

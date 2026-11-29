@@ -163,7 +163,7 @@ D2LinkStrc* __fastcall TASK_GetLastTaskFromListHead(D2LinkStrc* pList)
 }
 
 // 0x00564210
-void __fastcall TASK_LinkList_Insert(D2LinkStrc* pPrev, D2LinkStrc* pLink)
+inline void __fastcall TASK_LinkList_Insert(D2LinkStrc* pPrev, D2LinkStrc* pLink)
 {
     D2_ASSERT(pPrev, 0x6C);
     D2_ASSERT(pLink, 0x6D);
@@ -196,7 +196,7 @@ void __fastcall TASK_LinkList_PushBack(D2LinkStrc* pList, D2LinkStrc* pLink)
 }
 
 // 0x005642E0
-D2LinkStrc* __fastcall TASK_LinkList_Remove(D2LinkStrc* pLink)
+inline D2LinkStrc* __fastcall TASK_LinkList_Remove(D2LinkStrc* pLink)
 {
     D2_ASSERT(pLink, 0x87);
 
@@ -247,12 +247,12 @@ static inline void TASK_UnlockTaskSlot(D2TaskStrc* pTask)
     }
 }
 
-static D2TaskStrc* TASK_GetTaskFromTaskQueueLink(D2LinkStrc* pLink)
+static inline D2TaskStrc* TASK_GetTaskFromTaskQueueLink(D2LinkStrc* pLink)
 {
     return (D2TaskStrc*)((char*)pLink - 0x10);
 }
 
-static D2TaskStrc* TASK_GetTaskFromTaskType(int* pTaskType)
+static inline D2TaskStrc* TASK_GetTaskFromTaskType(int* pTaskType)
 {
     return (D2TaskStrc*)((char*)pTaskType - 4);
 }

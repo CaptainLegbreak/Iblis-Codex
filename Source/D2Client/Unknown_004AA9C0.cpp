@@ -138,7 +138,7 @@ static int SKILLTREE_GetSkillRowY(unsigned char nRow)
 }
 
 // 0x004AAA50
-static int SKILLTREE_GetSkillColumnX(unsigned char nColumn)
+static inline int SKILLTREE_GetSkillColumnX(unsigned char nColumn)
 {
     if (nColumn == 1)
         return gnScreenWidth - gnPanelOffsetX - 0x131;
@@ -180,7 +180,7 @@ void __stdcall sub_004AAAE0_DrawPagedPanel(void* pCellFile, int nPage)
 
 
 // 0x004AAAA0
-static void __stdcall SKILLTREE_DrawText(const Unicode* wszText, int nY)
+static inline void __stdcall SKILLTREE_DrawText(const Unicode* wszText, int nY)
 {
     const int nTextY = gnScreenHeight + gnPanelOffsetY + nY - 0x1E0;
     TEXT_DrawCenteredText(gnAutomapWidth - gnPanelOffsetX - 0x5A, nTextY, gnAutomapWidth - gnPanelOffsetX, wszText, 0);
@@ -384,7 +384,7 @@ void __cdecl sub_004AB530_DrawTabCel()
 }
 
 // 0x004AB5F0
-static int __stdcall SKILLTREE_IsMouseInRect(int nX, int nY, int nWidth, int nHeight)
+static inline int __stdcall SKILLTREE_IsMouseInRect(int nX, int nY, int nWidth, int nHeight)
 {
     const int nMouseX = sub_00468730();
     const int nMouseY = sub_00468740();

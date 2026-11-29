@@ -243,7 +243,7 @@ inline D2BitBufferStrc* QUESTS_GetPlayerQuestFlags_Inline(D2GameStrc* pGame, D2U
 }
 
 // 0x00594700
-static void __stdcall ACT1Q5_AddUnitGUID(D2Act1Quest5Strc* pQuestDataEx, int nUnitId, int bSecondList)
+static inline void __stdcall ACT1Q5_AddUnitGUID(D2Act1Quest5Strc* pQuestDataEx, int nUnitId, int bSecondList)
 {
     if (bSecondList)
     {
@@ -264,9 +264,8 @@ static void __stdcall ACT1Q5_AddUnitGUID(D2Act1Quest5Strc* pQuestDataEx, int nUn
 }
 
 // Out of line as in the original: it takes an argument in eax, a convention the compiler gives only a static whose callers are all in this object.
-// Kept noinline: ACT1Q5_Callback03_ChangedLevel (0x00595010) calls it out of line in the image; without it the compiler inlines it there.
 // 0x00594740
-static __declspec(noinline) int __stdcall ACT1Q5_UpdateUnitGUIDLists(D2Act1Quest5Strc* pQuestDataEx, int nUnitGUID, int bRemovePendingDialogue)
+static int __stdcall ACT1Q5_UpdateUnitGUIDLists(D2Act1Quest5Strc* pQuestDataEx, int nUnitGUID, int bRemovePendingDialogue)
 {
     if (bRemovePendingDialogue)
     {
@@ -317,7 +316,7 @@ int __fastcall ACT1Q5_UnitIterate_StatusCyclerEx(D2GameStrc* pGame, D2UnitStrc* 
     return 0;
 }
 
-static int ACT1Q5_RemovePendingGUID_Inl(D2Act1Quest5Strc* pQuestDataEx, int nUnitGUID)
+static inline int ACT1Q5_RemovePendingGUID_Inl(D2Act1Quest5Strc* pQuestDataEx, int nUnitGUID)
 {
     for (int i = 0; i < pQuestDataEx->nUnitCount2; ++i)
     {

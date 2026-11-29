@@ -10556,7 +10556,7 @@
     "/MT",
     "/O2",
     "/Oy-",
-    "/Ob2",
+    "/Ob1",
     "/Gd",
     "/EHsc",
     "/GS-"
@@ -14216,6 +14216,20 @@
      "va": "0x006CABF0",
      "length": 17
     }
+   ],
+   "flags": [
+    "/nologo",
+    "/c",
+    "/TP",
+    "/Zl",
+    "/Z7",
+    "/Gy",
+    "/MT",
+    "/O2",
+    "/Oy-",
+    "/Ob2",
+    "/Gd",
+    "/GS-"
    ]
   },
   {
@@ -14911,7 +14925,7 @@
     "/MT",
     "/O2",
     "/Oy-",
-    "/Ob2",
+    "/Ob1",
     "/Gd",
     "/GS-",
     "/EHsc"
@@ -21876,7 +21890,7 @@
     "/MT",
     "/O2",
     "/Oy-",
-    "/Ob2",
+    "/Ob1",
     "/Gd",
     "/EHsc",
     "/GS-"
@@ -24652,6 +24666,20 @@
      "length": 103,
      "name": "?NPCMENU_InitBlock@@YAXXZ"
     }
+   ],
+   "flags": [
+    "/nologo",
+    "/c",
+    "/TP",
+    "/Zl",
+    "/Z7",
+    "/Gy",
+    "/MT",
+    "/O2",
+    "/Oy-",
+    "/Ob2",
+    "/Gd",
+    "/GS-"
    ]
   },
   {
@@ -24684,7 +24712,7 @@
     "/MT",
     "/O2",
     "/Oy-",
-    "/Ob2",
+    "/Ob1",
     "/Gd",
     "/EHsc",
     "/GS-"
@@ -25306,7 +25334,7 @@
     "/MT",
     "/O2",
     "/Oy-",
-    "/Ob2",
+    "/Ob1",
     "/Gd",
     "/EHsc",
     "/GS-"
@@ -25708,7 +25736,7 @@
     "/MT",
     "/O2",
     "/Oy-",
-    "/Ob2",
+    "/Ob1",
     "/Gd",
     "/EHsc",
     "/GS-"
@@ -25727,7 +25755,7 @@
     "/MT",
     "/O2",
     "/Oy-",
-    "/Ob2",
+    "/Ob1",
     "/Gd",
     "/EHsc",
     "/GS-"
@@ -26158,7 +26186,7 @@
     "/MT",
     "/O2",
     "/Oy-",
-    "/Ob2",
+    "/Ob1",
     "/Gd",
     "/EHsc",
     "/GS-"
@@ -28684,6 +28712,10 @@
      "name": "?UpdateView@D2FloorTileViewStrc@@QAEXPAX@Z"
     },
     {
+     "va": "0x004DEA70",
+     "length": 668
+    },
+    {
      "va": "0x004DED10",
      "length": 12,
      "name": "?WALL2_UpdateView@@YIXPAX@Z"
@@ -28692,16 +28724,6 @@
      "va": "0x004DED20",
      "length": 141,
      "name": "?WALL2_UpdateRoomColor@@YAXXZ"
-    }
-   ]
-  },
-  {
-   "file": "Source/D2Client/DRAW/dFloor.cpp",
-   "rank": 1,
-   "functions": [
-    {
-     "va": "0x004DEA70",
-     "length": 668
     }
    ]
   },
@@ -38902,6 +38924,19 @@
      "length": 15,
      "name": "TileSetHardwareFreeCallback"
     }
+   ],
+   "flags": [
+    "/nologo",
+    "/c",
+    "/TP",
+    "/Zl",
+    "/Z7",
+    "/Gy",
+    "/MT",
+    "/O2",
+    "/Oy-",
+    "/Ob2",
+    "/Gd"
    ]
   },
   {
@@ -44950,7 +44985,7 @@
     "/MT",
     "/O2",
     "/Oy-",
-    "/Ob2",
+    "/Ob1",
     "/Gd",
     "/EHsc"
    ]
@@ -44963,6 +44998,19 @@
      "va": "0x005645E0",
      "length": 651
     }
+   ],
+   "flags": [
+    "/nologo",
+    "/c",
+    "/TP",
+    "/Zl",
+    "/Z7",
+    "/Gy",
+    "/MT",
+    "/O2",
+    "/Oy-",
+    "/Ob2",
+    "/Gd"
    ]
   },
   {

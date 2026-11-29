@@ -560,7 +560,7 @@ static int GFX_LoadObjectGfx(D2UnitStrc* pUnit, int nIndex)
 }
 
 // 0x0046EA50
-static int GFX_LoadGfxNodeSetByte(D2UnitStrc* pUnit, int nIndex)
+static inline int GFX_LoadGfxNodeSetByte(D2UnitStrc* pUnit, int nIndex)
 {
     int nValue;
     if (!GFX_LoadGfxNode(&nValue, nIndex, pUnit))
@@ -1095,7 +1095,7 @@ static void GFX_PreloadPlayerModes(int bAsync, D2UnitStrc* pUnit)
 }
 
 // 0x00470350
-void __fastcall GFX_PreloadTick(int bAsync)
+inline void __fastcall GFX_PreloadTick(int bAsync)
 {
     if (gbPreloadForce || GetTickCount() >= gdwLastPreloadTick + 0x258)
     {

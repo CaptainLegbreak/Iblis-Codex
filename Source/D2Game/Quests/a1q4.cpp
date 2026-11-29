@@ -773,7 +773,7 @@ inline D2MonsterInteractStrc* MONSTERS_GetMonInteractInline(D2UnitStrc* pUnit)
 }
 
 // 0x00592860
-static void ACT1Q4_DebugStartedQuest(D2QuestDataStrc* pQuestData)
+static inline void ACT1Q4_DebugStartedQuest(D2QuestDataStrc* pQuestData)
 {
     QUESTS_DebugOutput(pQuestData->pGame, "Started quest", "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a1q4.cpp", 599);
 }

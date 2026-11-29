@@ -22,7 +22,7 @@ extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize
 int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char* szFile, int nLine, int n0); // 0x0040B480
 
 // 0x00572330
-int __fastcall PLRINTRO_GetNpcIndex(int nNpcId)
+inline int __fastcall PLRINTRO_GetNpcIndex(int nNpcId)
 {
     for (int i = 0; i < gnPlrIntroNpcIndexMapCount; ++i)
     {

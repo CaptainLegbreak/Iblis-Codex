@@ -79,7 +79,7 @@ extern D2DataTablesStrc* sgptDataTables; // 0x00744304
 void __fastcall AITACTICS_SetAiParam(D2UnitStrc* pUnit, int nParam, int nValue, unsigned char nArg); // 0x005DE190
 
 
-void __fastcall sub_005F6630_InitAiParamsFrame(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005F6630
+void __fastcall AITHINK_InitializeSpawnTimerAndCount(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005F6630
 
 
 bool __fastcall AITHINK_InitHomeCommand(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pAiTickParam); // 0x005E6800
@@ -95,7 +95,7 @@ int __fastcall AITHINK_AssasinSentryHasLostTarget(D2GameStrc* pGame, D2UnitStrc*
 
 unsigned int __fastcall SEED_RollLimitedRandomNumber(D2SeedStrc* pSeed, int nMax); // 0x0045C390
 
-int __fastcall sub_005EABF0(D2GameStrc* pGame, D2UnitStrc* pTarget, D2UnitStrc* pUnit, int nSkillId, D2Unk005EAD50ArgStrc* pArg); // 0x005EABF0
+int __fastcall AITHINK_ShadowMasterCanUseSkill(D2GameStrc* pGame, D2UnitStrc* pTarget, D2UnitStrc* pUnit, int nSkillId, D2Unk005EAD50ArgStrc* pArg); // 0x005EABF0
 
 #define AI_GetParam(pGame, pMonStatsTxt, nParamId) ((pMonStatsTxt)->wAiParam[nParamId][(pGame)->nDifficulty])
 
@@ -141,7 +141,7 @@ int __fastcall CLIENTS_GetUnitY(D2UnitStrc* pUnit); // 0x0045AE20
 D2AiCmdStrc* __fastcall AIGENERAL_GetCurrentAiCommandFromUnit(D2UnitStrc* pUnit); // 0x0058EE80
 
 
-void __fastcall AITACTICS_SetVelocity(D2UnitStrc* pUnit, int nParam, int nVel, unsigned char nArg); // 0x005DE190
+void __fastcall AITACTICS_SetAiParam(D2UnitStrc* pUnit, int nParam, int nVel, unsigned char nArg); // 0x005DE190
 
 int __fastcall AITACTICS_WalkToTargetCoordinatesDeleteAiEvent(D2GameStrc* pGame, D2UnitStrc* pUnit, unsigned int nX, unsigned int nY); // 0x005DEE50
 
@@ -177,7 +177,7 @@ void __fastcall AITHINK_MinionCallback_CheckDead(D2UnitStrc* pUnit, void* pDeadM
 int __fastcall SUNIT_TeleportUnit(D2GameStrc* pGame, D2UnitStrc* pUnit, D2ActiveRoomStrc* pRoom, int nX, int nY, int bSkipCollisionSearch, int bSyncOtherPlayersOnly); // 0x00554EA0
 
 
-void __stdcall D2Common_10153(D2DynamicPathStrc* pDynamicPath);                                             // 0x00648730
+void __stdcall PATH_ClearPathingFlagAndPoints(D2DynamicPathStrc* pDynamicPath);                                             // 0x00648730
 
 
 int __fastcall AITACTICS_RunToTargetUnitWithFlags(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, unsigned char nFlags); // 0x005DED00
@@ -220,7 +220,7 @@ unsigned int __fastcall AIUTIL_GetDistanceToCoordinates_FullUnitSize(D2UnitStrc*
 
 unsigned int __stdcall sub_006417F0_GetDistance(D2UnitStrc*,int,int); // 0x006417F0
 
-int __stdcall PATH_GetY(D2DynamicPathStrc*); // 0x00648900
+int __stdcall PATH_GetYPosition(D2DynamicPathStrc*); // 0x00648900
 
 struct D2SkillListStrc;
 
@@ -893,7 +893,7 @@ enum D2C_M84QuillMotherAi
 
 struct D2CoordListStrc;
 
-extern D2DataTablesStrc* gpDataTables; // 0x00744304
+extern D2DataTablesStrc* sgptDataTables; // 0x00744304
 
 extern const unsigned char gnPetMoveDirections[]; // 0x006E34F0
 
@@ -901,7 +901,7 @@ int __fastcall sub_0054DC40_FindSpawnCoordinates(D2GameStrc*, D2ActiveRoomStrc*,
 
 D2AiControlStrc* __fastcall sub_005A6190_GetAiControl(D2UnitStrc*); // 0x005A6190
 
-void __fastcall sub_005A6260_SetAiControl(D2AiControlStrc*, int, int, int); // 0x005A6260
+void __fastcall MONSTERMODE_SetVelocityParams(D2AiControlStrc*, int, int, int); // 0x005A6260
 
 D2CoordListStrc* __stdcall sub_0061AD30_GetCoordList(D2ActiveRoomStrc*,int,int); // 0x0061AD30
 
@@ -991,7 +991,7 @@ enum D2C_M422FingerMageAi
 
 extern D2CoordStrc gaHighPriestSkillOffsets[]; // 0x006E337C
 
-static D2AiControlStrc* AIGENERAL_GetAiControlFromUnitInline(D2UnitStrc* pUnit)
+static inline D2AiControlStrc* AIGENERAL_GetAiControlFromUnitInline(D2UnitStrc* pUnit)
 {
     if (pUnit && pUnit->dwUnitType == UNIT_MONSTER && pUnit->pMonsterData)
     {
@@ -1017,7 +1017,7 @@ inline short AI_GetParamValue_005E17E0(D2GameStrc* pGame, D2MonStatsTxt* pMonSta
 }
 
 
-static D2SkillsTxt* AITHINK_GetSkillsTxtRecordInline(int nSkillId)
+static inline D2SkillsTxt* AITHINK_GetSkillsTxtRecordInline(int nSkillId)
 {
     if (nSkillId >= 0 && nSkillId < sgptDataTables->nSkillsTxtRecordCount)
     {
@@ -1026,7 +1026,7 @@ static D2SkillsTxt* AITHINK_GetSkillsTxtRecordInline(int nSkillId)
     return 0;
 }
 
-static D2MonStatsTxt* AITHINK_GetMonStatsTxtRecordInline(int nMonsterId)
+static inline D2MonStatsTxt* AITHINK_GetMonStatsTxtRecordInline(int nMonsterId)
 {
     if (nMonsterId >= 0 && nMonsterId < sgptDataTables->nMonStatsTxtRecordCount)
     {
@@ -1055,7 +1055,7 @@ inline int UNIT_HasFlag(D2UnitStrc* pUnit, unsigned int nFlag)
 
 inline int ValidateMonsterId(int nId)
 {
-    if (nId < 0 || nId >= gpDataTables->nMonStatsTxtRecordCount)
+    if (nId < 0 || nId >= sgptDataTables->nMonStatsTxtRecordCount)
         return -1;
     return nId;
 }
@@ -1279,7 +1279,7 @@ void __fastcall AITHINK_Fn085_HighPriest(D2GameStrc* pGame, D2UnitStrc* pUnit, D
     AITACTICS_WalkCloseToUnit(pGame, pUnit, 12);
 }
 
-static short AITHINK_GetParam_Desert(D2GameStrc* pGame, D2MonStatsTxt* pMonStatsTxt, int nParamId)
+static inline short AITHINK_GetParam_Desert(D2GameStrc* pGame, D2MonStatsTxt* pMonStatsTxt, int nParamId)
 {
     return pMonStatsTxt->wAiParam[nParamId][pGame->nDifficulty];
 }
@@ -2204,12 +2204,12 @@ void __fastcall AITHINK_Fn119_SuccubusWitch(D2GameStrc* pGame, D2UnitStrc* pUnit
     }
 }
 
-static int AI_RollPercentage(D2UnitStrc* pUnit)
+static inline int AI_RollPercentage(D2UnitStrc* pUnit)
 {
     return (unsigned int)SEED_RollRandomNumber(&pUnit->pSeed) % 100;
 }
 
-static int AI_RollPercentage_005EFE20(D2UnitStrc* pUnit)
+static inline int AI_RollPercentage_005EFE20(D2UnitStrc* pUnit)
 {
     const unsigned __int64 lSeed = pUnit->pSeed.nHighSeed + 0x6AC690C5i64 * pUnit->pSeed.nLowSeed;
     pUnit->pSeed.nHighSeed = (unsigned int)(lSeed >> 32);
@@ -2225,7 +2225,7 @@ static __forceinline int AI_RollPercentage_005F0CD0(D2SeedStrc* pSeed)
     return (unsigned int)lSeed % 100;
 }
 
-static int AI_RollPercentage_005E2610(D2UnitStrc* pUnit)
+static inline int AI_RollPercentage_005E2610(D2UnitStrc* pUnit)
 {
     const unsigned __int64 lSeed = pUnit->pSeed.nHighSeed + 0x6AC690C5i64 * pUnit->pSeed.nLowSeed;
     pUnit->pSeed.nHighSeed = (unsigned int)(lSeed >> 32);
@@ -2649,7 +2649,7 @@ void __fastcall AITHINK_Fn122_Imp(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTick
     AITACTICS_IdleInNeutralMode(pGame, pUnit, 10);
 }
 
-static int AI_RollPercentage_005E0C80(D2UnitStrc* pUnit)
+static inline int AI_RollPercentage_005E0C80(D2UnitStrc* pUnit)
 {
     return SEED_RollRandomNumber_005E0C80(&pUnit->pSeed) % 100;
 }
@@ -2912,7 +2912,7 @@ int __fastcall AITHINK_PetMove(D2GameStrc* pGame, D2UnitStrc* pPlayer, D2UnitStr
                 if (!bChanged)
                 {
                     bChanged=1;
-                    sub_005A6260_SetAiControl(pAi,1,nVel,100);
+                    MONSTERMODE_SetVelocityParams(pAi,1,nVel,100);
                     if (bRun)
                     {
                         if (AITACTICS_RunToTargetCoordinates(pGame,pPet,nX,nY)) return 1;
@@ -2951,7 +2951,7 @@ int __fastcall AITHINK_PetMove(D2GameStrc* pGame, D2UnitStrc* pPlayer, D2UnitStr
         D2CoordListStrc* pCoords=sub_0061AD30_GetCoordList(pRoom,CLIENTS_GetUnitX(pPlayer),CLIENTS_GetUnitY(pPlayer));
         int nX;
         int nY;
-        int nClass=363>=gpDataTables->nMonStatsTxtRecordCount ? -1 : 363;
+        int nClass=363>=sgptDataTables->nMonStatsTxtRecordCount ? -1 : 363;
         if (!sub_0054DC40_FindSpawnCoordinates(pGame,pRoom,pCoords,nClass,&nX,&nY,0)) return 0;
         D2ActiveRoomStrc* pNewRoom=COLLISION_GetRoomBySubTileCoordinates(pRoom,nX,nY);
         if (!pNewRoom || !SUNIT_TeleportUnit(pGame,pPet,pNewRoom,nX,nY,0,0)) return 0;
@@ -3161,9 +3161,8 @@ int __fastcall D2GAME_AI_PetMove(D2GameStrc* pGame, D2UnitStrc* pOwner, D2UnitSt
     return 0;
 }
 
-// noinline: AITHINK_Fn110_Vines (0x005EC6C0) and AITHINK_Fn108_Fenris (0x005ED2A0) call AITHINK_TryPetFollowOwner (0x005E45D0); the image calls it out of line there.
 // 0x005E45D0
-__declspec(noinline) int __fastcall AITHINK_TryPetFollowOwner(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, D2UnitStrc* pOwner, int bCombat, D2AiTickParamStrc* pAiTickParam, int bSkipIdle, int nRange)
+int __fastcall AITHINK_TryPetFollowOwner(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, D2UnitStrc* pOwner, int bCombat, D2AiTickParamStrc* pAiTickParam, int bSkipIdle, int nRange)
 {
     D2DynamicPathStrc* pPath = pOwner->pDynamicPath;
     int nDistance = AIUTIL_GetDistanceToCoordinates_FullUnitSize(pUnit, pOwner);
@@ -4042,7 +4041,7 @@ bool __fastcall AITHINK_SelectGenericSpawnClass(D2GameStrc* pGame, D2UnitStrc* p
 // 0x005E6190
 void __fastcall AITHINK_InitializeGenericSpawner(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam)
 {
-    sub_005F6630_InitAiParamsFrame(pGame, pUnit, pAiTickParam);
+    AITHINK_InitializeSpawnTimerAndCount(pGame, pUnit, pAiTickParam);
     pAiTickParam->pAiControl->nMinionSpawnClassId = -1;
 }
 
@@ -5069,7 +5068,7 @@ static inline int sub_0045AE20(D2UnitStrc* pUnit)
 {
     switch(pUnit->dwUnitType)
     {case UNIT_OBJECT:case UNIT_ITEM:case UNIT_TILE:return pUnit->pStaticPath->nYPos;}
-    return pUnit->pDynamicPath ? PATH_GetY(pUnit->pDynamicPath):0;
+    return pUnit->pDynamicPath ? PATH_GetYPosition(pUnit->pDynamicPath):0;
 }
 
 inline unsigned __int64 SEED_RollRandomNumber(D2SeedStrc* pSeed)
@@ -6529,7 +6528,7 @@ void __fastcall AITHINK_Fn102_BladeCreeper(D2GameStrc* pGame, D2UnitStrc* pUnit,
         return;
     }
 
-    AITACTICS_SetVelocity(pUnit, 15, 0, 20);
+    AITACTICS_SetAiParam(pUnit, 15, 0, 20);
 
     if (pAiControl->dwAiParam[1])
     {
@@ -6748,7 +6747,7 @@ int __fastcall AITHINK_ShadowWarriorCheckUseSkill(D2GameStrc* pGame, D2UnitStrc*
                 return 0;
             }
 
-            if (!sub_005EABF0(pGame, pTarget, pUnit, nSkillId, pArg))
+            if (!AITHINK_ShadowMasterCanUseSkill(pGame, pTarget, pUnit, nSkillId, pArg))
             {
                 return 0;
             }
@@ -7983,7 +7982,7 @@ void __fastcall AITHINK_InitializeRaven(D2GameStrc* pGame, D2UnitStrc* pUnit, D2
 // 0x005ECBC0
 int __fastcall AITHINK_RavenWalkToUnit(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, unsigned char nArg, int nParam)
 {
-    AITACTICS_SetVelocity(pUnit, nParam, 0, nArg);
+    AITACTICS_SetAiParam(pUnit, nParam, 0, nArg);
     D2ModeChangeStrc modeChange;
     MONSTERMODE_GetModeChangeInfo(pUnit, MONMODE_WALK, &modeChange);
     PATH_SetStepNum(pUnit->pDynamicPath, 1);
@@ -8645,7 +8644,7 @@ void __fastcall AITHINK_Fn127_NpcBarb(D2GameStrc* pGame, D2UnitStrc* pUnit, D2Ai
 
         if (nDistance < AI_GetParamValue(pGame, pMonStatsTxt, 2) && (int)((unsigned int)SEED_RollRandomNumber(&pUnit->pSeed) % 100) < AI_GetParamValue(pGame, pMonStatsTxt, 1))
         {
-            AITACTICS_SetVelocity(pUnit, 0, 100, 0);
+            AITACTICS_SetAiParam(pUnit, 0, 100, 0);
             AITACTICS_RunToTargetUnit(pGame, pUnit, pTarget);
             return;
         }
@@ -9493,7 +9492,7 @@ int __fastcall AITHINK_BaalThroneCheckAiParamFlag(D2AiTickParamStrc* pAiTickPara
 }
 
 // 0x005EF1F0
-void __fastcall AITHINK_BaalThroneSetAiParamFlag(D2AiTickParamStrc* pAiTickParam, int nFlag, int bSet)
+inline void __fastcall AITHINK_BaalThroneSetAiParamFlag(D2AiTickParamStrc* pAiTickParam, int nFlag, int bSet)
 {
     if (bSet)
     {
@@ -9572,7 +9571,7 @@ struct D2SuperUniquesTxt;
 
 extern const int gnBaalThroneSuperUniqueIds[]; // 0x006E3528
 
-void __fastcall sub_00553380_SetUnitFlag(D2UnitStrc* pUnit, int nFlag, int bSet); // 0x00553380
+void __fastcall SUNIT_AttachSound(D2UnitStrc* pUnit, int nFlag, int bSet); // 0x00553380
 
 void __fastcall SUNITMSG_QueueMonsterPrecache(D2UnitStrc* pUnit, int nClass); // 0x00571C00
 
@@ -9583,7 +9582,7 @@ D2UnitStrc* __fastcall sub_005DD0B0_FindTarget(D2GameStrc* pGame, D2UnitStrc* pU
 
 void __stdcall D2COMMON_10475_PostStatToStatList(D2UnitStrc* pUnit, D2StatListStrc* pList, int bReset); // 0x00626E10
 
-void __stdcall STATLIST_SetStat(D2StatListStrc* pList, int nStat, int nValue, int nLayer); // 0x00627150
+void __stdcall STATLIST_SetStatIfListIsValid(D2StatListStrc* pList, int nStat, int nValue, int nLayer); // 0x00627150
 
 static inline int BAALTHRONE_GetSuperUniqueClass(int nSuperUnique)
 {
@@ -9635,7 +9634,7 @@ void __fastcall AITHINK_Fn134_BaalThrone(D2GameStrc* pGame, D2UnitStrc* pUnit, D
             AITACTICS_UseSkill(pGame, pUnit, 10, SKILL_BAALCORPSEEXPLODE, pUnit, 0, 0);
             pTick->pAiControl->dwAiParam[1] |= 1;
             pTick->pAiControl->dwAiParam[2] = pGame->dwGameFrame + 250;
-            sub_00553380_SetUnitFlag(pUnit, 16, 0);
+            SUNIT_AttachSound(pUnit, 16, 0);
             return;
         }
         if (nWave >= 5)
@@ -9649,7 +9648,7 @@ void __fastcall AITHINK_Fn134_BaalThrone(D2GameStrc* pGame, D2UnitStrc* pUnit, D
             {
                 D2COMMON_10475_PostStatToStatList(pUnit, pList, 1);
                 STATLIST_SetState(pList, STATE_CHANGECLASS);
-                STATLIST_SetStat(pList, STAT_SHORTPARAM1, 559, 0);
+                STATLIST_SetStatIfListIsValid(pList, STAT_SHORTPARAM1, 559, 0);
             }
             AITACTICS_IdleInNeutralMode(pGame, pUnit, 5);
             return;
@@ -9711,7 +9710,7 @@ void __fastcall AITHINK_Fn138_BaalToStairs(D2GameStrc* pGame, D2UnitStrc* pUnit,
         {
             ACT5Q6_OpenWorldStoneChamber(pGame);
             STATES_ToggleState(pUnit, STATE_BAALTOSTAIRS_INVIS, 1);
-            D2Common_10153(pUnit->pDynamicPath);
+            PATH_ClearPathingFlagAndPoints(pUnit->pDynamicPath);
             D2GAME_EVENTS_Delete(pGame, pUnit, EVENTTYPE_AITHINK, 0);
             DUNGEON_AllocDrlgDelete(UNITS_GetRoom(pUnit), pUnit->dwUnitType, pUnit->dwUnitId);
             UNITS_FreeCollisionPath(pUnit);

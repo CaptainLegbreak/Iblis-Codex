@@ -1,3 +1,22 @@
+struct D2StaticPathStrc;
+struct Unicode;
+struct D2SetItemsTxt;
+struct D2InvRectStrc;
+struct D2InventoryGridInfoStrc;
+struct D2InvCompGridStrc;
+extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
+int __cdecl GAME_IsExitPending(); // 0x0044DA30
+void __cdecl GAME_ResetMouseButtons(); // 0x0044DA70
+int __cdecl GAME_IsExpansion(); // 0x0044DCC0
+int __fastcall GAME_GetUIVarState(unsigned int nUIVar); // 0x004538D0
+void __cdecl UI_CancelCursorItemUse(); // 0x00453EC0
+void __fastcall UI_OpenGoldPanel(int nMode); // 0x00454150
+
+// Pinned above the includes (docs/declaration-order.md): with 16 names declared ahead of this one (0 to 33 work), the
+// function at 0x0048BC10 flips at 3 of the 63 possible header shifts instead of 36. It cannot be made immune: it also
+// depends on the count ahead of its own string literals. Add or remove nothing above it.
+extern unsigned short gwszRecipeScrollText[]; // 0x007BCEA8
+
 #include "D2Client.h"
 #include "D2Primitives.h"
 #include "D2Structs.h"
@@ -21,17 +40,11 @@
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt(&gszEmptyAssertText, sub_00408090(), line); exit(-1); }
 
-struct D2StaticPathStrc;
 
-struct Unicode;
 
-struct D2SetItemsTxt;
 
-struct D2InvRectStrc;
 
-struct D2InventoryGridInfoStrc;
 
-struct D2InvCompGridStrc;
 
 
 
@@ -39,21 +52,14 @@ extern "C" const char gszEmptyAssertText; // 0x006CC837
 
 
 
-extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
 int __stdcall SMsgBreakHandlerChain(SMSGHANDLER_PARAMS* pMsg); // 0x00420290
 
-int __cdecl GAME_IsExitPending(); // 0x0044DA30
 
-void __cdecl GAME_ResetMouseButtons(); // 0x0044DA70
 
-int __cdecl GAME_IsExpansion(); // 0x0044DCC0
 
-int __fastcall GAME_GetUIVarState(unsigned int nUIVar); // 0x004538D0
 
-void __cdecl UI_CancelCursorItemUse(); // 0x00453EC0
 
-void __fastcall UI_OpenGoldPanel(int nMode); // 0x00454150
 
 int __fastcall UI_SetUIVar(unsigned int nUIVar, unsigned int nState, int nArg); // 0x00455F20
 

@@ -2019,7 +2019,7 @@ void __fastcall D2GAME_SendP0x9D_ItemAction_Unknown0x16(D2ClientStrc* pClient, D
 }
 
 // 0x0053D4D0
-void __fastcall SCMD_SendUnitActionAtPosition(D2ClientStrc* pClient, unsigned char nSourceUnitType, int nSourceUnitGUID, unsigned short nX, unsigned short nY, int nActionId, unsigned short nSkillParam, unsigned char nActionParam, int bQueued)
+inline void __fastcall SCMD_SendUnitActionAtPosition(D2ClientStrc* pClient, unsigned char nSourceUnitType, int nSourceUnitGUID, unsigned short nX, unsigned short nY, int nActionId, unsigned short nSkillParam, unsigned char nActionParam, int bQueued)
 {
     D2GSPacketSrv4D packet;
 
@@ -2282,7 +2282,7 @@ void __fastcall sub_0053D960_SendPacket0x78(D2ClientStrc* pClient, D2GSPacketSrv
 }
 
 // build: symbol ?ERRORMANAGER_GetBitWidth@* 0x00409000
-int __fastcall ERRORMANAGER_GetBitWidth(unsigned int nValue)
+inline int __fastcall ERRORMANAGER_GetBitWidth(unsigned int nValue)
 {
     if (!nValue)
     {

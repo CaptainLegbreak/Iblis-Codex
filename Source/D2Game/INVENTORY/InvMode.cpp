@@ -380,7 +380,7 @@ int __fastcall INVMODE_IsTradeBusy(D2GameStrc* game, D2UnitStrc* unit)
 }
 
 // 0x00597AA0
-static void INVMODE_ResetSwitchBodyLoc(D2UnitStrc* pItem)
+static inline void INVMODE_ResetSwitchBodyLoc(D2UnitStrc* pItem)
 {
     if (ITEMS_CheckItemCMDFlag(pItem, 0x10) || ITEMS_CheckItemCMDFlag(pItem, 0x4000))
     {

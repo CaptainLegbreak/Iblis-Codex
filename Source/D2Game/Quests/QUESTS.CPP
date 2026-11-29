@@ -415,7 +415,7 @@ static int __stdcall QUESTS_AddQuestToUnitEventList(D2GameStrc* pGame, D2UnitStr
 }
 
 // 0x00543640
-D2QuestDataStrc* __fastcall QUESTS_GetQuestData(D2GameStrc* pGame, int nId)
+inline D2QuestDataStrc* __fastcall QUESTS_GetQuestData(D2GameStrc* pGame, int nId)
 {
     D2QuestInfoStrc* pQuestControl = pGame->pQuestControl;
     D2_ASSERT(nId >= 0, 119);
@@ -838,7 +838,7 @@ void __fastcall QUESTS_ItemPickedUp(D2GameStrc* pGame, D2UnitStrc* pPlayer, D2Un
     QUESTS_StatusCycler(0, &pArgs);
 }
 
-static D2QuestDataStrc* QUESTS_GetQuestData_Inlined(D2GameStrc* pGame, int nId)
+static inline D2QuestDataStrc* QUESTS_GetQuestData_Inlined(D2GameStrc* pGame, int nId)
 {
     D2QuestInfoStrc* pQuestControl = pGame->pQuestControl;
     D2_ASSERT(nId >= 0, 119);
@@ -866,7 +866,7 @@ inline D2MonStatsTxt* MONSTERMODE_GetMonStatsTxtRecord(int nMonsterId)
     return 0;
 }
 
-static int QUESTS_QuickCheckPlayerGUID_Inlined(D2QuestGUIDStrc* pGUIDs, int dwGUID)
+static inline int QUESTS_QuickCheckPlayerGUID_Inlined(D2QuestGUIDStrc* pGUIDs, int dwGUID)
 {
     for (int i = 0; i < pGUIDs->nPlayerCount; ++i)
     {
@@ -1154,7 +1154,6 @@ int __stdcall QUESTS_CheckNotIntroQuest(D2GameStrc* ptGame, int nQuestId)
     return 1;
 }
 
-// noinline: QUESTS_NPCActivateSpeeches (0x00545780) and QUESTS_SequenceCycler (0x00546270) call QUESTS_SendCurrentFlags (0x00544520); the image calls it out of line there.
 // 0x00544520
 __declspec(noinline) void __fastcall QUESTS_SendCurrentFlags(D2GameStrc* pGame, D2ClientStrc* pClient)
 {
@@ -1606,7 +1605,7 @@ void __fastcall QUESTS_SetGoldenBirdSpawn(D2GameStrc* pGame, D2UnitStrc* pUnit)
 }
 
 // 0x00544F60
-static void __stdcall QUESTS_SetIntroFlags(D2GameStrc* pGame, D2UnitStrc* pPlayer, const int* pNPCs, int nNPCs)
+static inline void __stdcall QUESTS_SetIntroFlags(D2GameStrc* pGame, D2UnitStrc* pPlayer, const int* pNPCs, int nNPCs)
 {
     D2PlrIntroStrc* pPlayerIntro = UNITS_GetPlayerData(pPlayer)->pPlayerIntro[pGame->nDifficulty];
     for (int i = 0; i < nNPCs; ++i)
@@ -1915,7 +1914,7 @@ void __fastcall QUESTS_RemovePlayerGUID(D2QuestDataStrc* pQuest, D2QuestArgStrc*
 }
 
 // 0x005455B0
-void __fastcall QUESTS_UpdatePlayerFlags(D2GameStrc* pGame, D2UnitStrc* pUnit)
+inline void __fastcall QUESTS_UpdatePlayerFlags(D2GameStrc* pGame, D2UnitStrc* pUnit)
 {
     D2BitBufferStrc* pQuestFlags = UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty];
     D2GAME_SendPacket0x28(UnitGetClient(pUnit, gszQuestsSourceFile, 3239), QUEST_FLAGS_PACKET, QUEST_FLAGS_KIND, 0, pQuestFlags, 0);
@@ -2291,7 +2290,7 @@ void __fastcall QUESTS_MapPresetSpawn(D2GameStrc* pGame, D2UnitStrc* pUnit, D2Ma
 #pragma function(memset)
 
 // 0x00545D40
-static void __stdcall QUESTS_InitQuestData(D2QuestDataStrc* pQuestData, D2GameStrc* pGame, int nChainNo, unsigned char nAct)
+static inline void __stdcall QUESTS_InitQuestData(D2QuestDataStrc* pQuestData, D2GameStrc* pGame, int nChainNo, unsigned char nAct)
 {
     memset(pQuestData, 0, sizeof(D2QuestDataStrc));
     pQuestData->nQuestNo = nChainNo;
