@@ -39,6 +39,7 @@ New chat (COORDINATOR.md, "LANES 7, 8 AND 9 RESTART FOR THE REST OF THE DAY", 12
 - Sat Nov 28 19:54 PST 2026: nothing claimed (all merged in #518-#524).
 
 ### Status
+- Sun Nov 29 00:24 PST 2026: Ready: structs-d2sound (#530), structs-d2cmp-lru (#530). Building: structs-d2cmp-hash (stacked on -lru; SpriteCache.cpp's CelDataHash views, all D2CMP units equal). Next D2CMP families: GfxHash (D2CmpBlockTableBStrc / HashNode), the sprite cache views (D2CmpTileCacheStrc / D2CmpCacheStrc vs D2SpriteCacheStrc), the tile-library views.
 - Sun Nov 29 00:09 PST 2026: #530 took structs-fog-critsect (line dropped). structs-d2sound Ready (verified on #530; linkdebt -22). Left in D2Sound: D2SOUNDSMP_ReadWaveHeader's two declarations in D2SoundSmp.cpp/D2SoundFast.cpp (the callers pass void*, so the defined type needs a cast: lane 1's kind), SFileDdaBeginEx (Storm defines it on its own D2StormSoundBufferStrc), and D2SoundSmp.cpp's folded D2Client copies (ROSTER_SetCtrlState and the others: lane 8's list). Looking for the next free item.
 - Sat Nov 28 23:42 PST 2026: the user: keep working past the day's end. structs-fog-critsect Ready (on #529). Taking D2Sound's private record views (17 type_disagreement refs, 2 struct copies).
 - Sat Nov 28 22:50 PST 2026: found one more free item: Fog LogManager.cpp's private CCritSect is Include/CCritSect.h's (the functions at 0x40EB50-0x40EB80 come out as the header's inline copies); both units equal, full build running.
