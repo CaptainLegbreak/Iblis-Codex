@@ -8,6 +8,7 @@ Scope: D2Client's 61 `Unknown_<VA>.cpp` files (Blizzard file names from `__FILE_
 
 ### Status
 
+- Sat Nov 28 18:26:04 PST 2026: check-in, main still #523. Open: join-dedb0-dwall-2 (a1e49d266, clean on #523); its full build is running after a #523 baseline, Ready line when it passes. Nothing else open; the closing note is current.
 - Sat Nov 28 18:19:48 PST 2026: #523 took join-wall2-dfloor (Ready line dropped). **Withdrawn: join-dedb0-dwall** — lane 3's /Ob1 change in #523 also edited dWall.cpp (its WALL2_GetLightOffsets copy is now `static inline`), which the branch deletes. Redone on #523 as **lane4/join-dedb0-dwall-2** (same join; Unknown_004DEDB0.cpp equal under /Ob1); full build running after a #523 baseline.
 - Sat Nov 28 17:49:18 PST 2026: check-in, main still #522. Ready: join-wall2-dfloor, join-dedb0-dwall (in that order; both clean on #522). Nothing else open; the closing note is current.
 - Sat Nov 28 17:17:00 PST 2026: check-in. #522 took dllexport-getters-3 and run-islands-3c..7c (Ready lines dropped): the whole stack is on main. Open: join-wall2-dfloor and join-dedb0-dwall on it (both clean on #522), full builds running on #521.
