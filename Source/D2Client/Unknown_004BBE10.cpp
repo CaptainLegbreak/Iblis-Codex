@@ -160,13 +160,6 @@ int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
 
 void __fastcall sub_00526F20_ToUnicode(Unicode* pDst, const char* szSrc, int nMaxLength); // 0x00526F20
 
-struct D2MouseMessageStrc
-{
-    char unk_00[0xC];
-    unsigned short nX;
-    unsigned short nY;
-};
-
 struct D2ButtonPairStrc
 {
     char unk_00[0x10];
@@ -402,24 +395,24 @@ int SpinnerImplementation::OnMouseWheel(SMSGHANDLER_PARAMS* pMsg)
     SMsgBreakHandlerChain(pMsg);
     return 1;
 }
-static inline int sub_004BC0A0_IsInFirst(D2ButtonPairStrc* pButtons, D2MouseMessageStrc* pMessage)
+static inline int sub_004BC0A0_IsInFirst(D2ButtonPairStrc* pButtons, SMSGHANDLER_PARAMS* pMessage)
 {
-    const int nX = pMessage->nX;
-    const int nY = pMessage->nY;
+    const int nX = pMessage->nXpos;
+    const int nY = pMessage->nYpos;
     return nX > pButtons->nFirstX && nX < pButtons->nFirstX + pButtons->nWidth
         && nY > pButtons->nFirstY - pButtons->nHeight && nY <= pButtons->nFirstY;
 }
 
-static inline int sub_004BC0A0_IsInSecond(D2ButtonPairStrc* pButtons, D2MouseMessageStrc* pMessage)
+static inline int sub_004BC0A0_IsInSecond(D2ButtonPairStrc* pButtons, SMSGHANDLER_PARAMS* pMessage)
 {
-    const int nX = pMessage->nX;
-    const int nY = pMessage->nY;
+    const int nX = pMessage->nXpos;
+    const int nY = pMessage->nYpos;
     return nX > pButtons->nSecondX && nX < pButtons->nSecondX + pButtons->nWidth
         && nY > pButtons->nSecondY - pButtons->nHeight && nY < pButtons->nSecondY;
 }
 
 // 0x004BC0A0
-int __fastcall EDITBOX_HandleSpinnerPress(D2ButtonPairStrc* pButtons, int nUnused, D2MouseMessageStrc* pMessage)
+int __fastcall EDITBOX_HandleSpinnerPress(D2ButtonPairStrc* pButtons, int nUnused, SMSGHANDLER_PARAMS* pMessage)
 {
     pButtons->f_30 = 1;
     if (sub_004BC0A0_IsInFirst(pButtons, pMessage))
