@@ -598,7 +598,7 @@ static int INV_IsOverCubeButton(int nX, int nY); // 0x0048A000
 void __stdcall INV_CubeClickMsg(SMSGHANDLER_PARAMS* pMsg); // 0x0048A190
 
 
-static __forceinline int IsCursorInRectInline(int nLeft, int nTop, int nRight, int nBottom)
+static inline int IsCursorInRectInline(int nLeft, int nTop, int nRight, int nBottom)
 {
     int nX = sub_00468730();
     int nY = sub_00468740();

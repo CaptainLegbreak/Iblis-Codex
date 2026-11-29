@@ -2259,8 +2259,7 @@ int __cdecl GAME_IsStandStillHeld()
     return gbStandStillHeld;
 }
 
-// 0x0044BEC0
-unsigned short __cdecl GAME_GetClickFlags()
+static inline int GAME_GetClickFlagsInline()
 {
     int nFlags = 0;
     if (gbRunKeyHeld)
@@ -2270,6 +2269,12 @@ unsigned short __cdecl GAME_GetClickFlags()
     if (gbStandStillHeld)
         nFlags |= 4;
     return nFlags;
+}
+
+// 0x0044BEC0
+unsigned short __cdecl GAME_GetClickFlags()
+{
+    return GAME_GetClickFlagsInline();
 }
 
 // 0x0044BEF0
@@ -2339,18 +2344,6 @@ int __cdecl GAME_IsLeftClickRepeating()
     return gbLeftClickRepeating != 0;
 }
 
-static unsigned short __cdecl sub_0044BEC0_GetClickFlags_static()
-{
-    int nFlags = 0;
-    if (gbRunKeyHeld)
-        nFlags = 8;
-    if (gbAlwaysRun)
-        nFlags |= 8;
-    if (gbStandStillHeld)
-        nFlags |= 4;
-    return nFlags;
-}
-
 // 0x0044BFF0
 int __cdecl INV_IsRightClickConsumed()
 {
@@ -2366,24 +2359,12 @@ void __cdecl GAME_StartClick()
     {
         gbLeftClickRepeating = 1;
         D2UnitStrc* pPlayer = CUNIT_GetPlayerUnit();
-        const int nFlags = sub_0044BEC0_GetClickFlags_static();
+        const int nFlags = GAME_GetClickFlags();
         if (pPlayer && pPlayer->dwUnitType == UNIT_PLAYER)
         {
             PLAYER_PlayerCommand(1, sub_00468730(), sub_00468740(), nFlags);
         }
     }
-}
-
-static __forceinline int CLIENT_GetClickFlags_inl()
-{
-    int nFlags = 0;
-    if (gbRunKeyHeld)
-        nFlags = 8;
-    if (gbAlwaysRun)
-        nFlags |= 8;
-    if (gbStandStillHeld)
-        nFlags |= 4;
-    return nFlags;
 }
 
 // 0x0044C060
@@ -2398,7 +2379,18 @@ void __cdecl GAME_ResetLeftClick()
     {
         D2UnitStrc* pPlayer = CUNIT_GetPlayerUnit();
         if (pPlayer && pPlayer->dwUnitType == UNIT_PLAYER)
-            PLAYER_PlayerCommand(2, sub_00468730(), sub_00468740(), CLIENT_GetClickFlags_inl());
+        {
+            // Written out: the image computes the flags here, behind both tests of the player, where the compiler
+            // calls GAME_GetClickFlagsInline instead of expanding it.
+            int nFlags = 0;
+            if (gbRunKeyHeld)
+                nFlags = 8;
+            if (gbAlwaysRun)
+                nFlags |= 8;
+            if (gbStandStillHeld)
+                nFlags |= 4;
+            PLAYER_PlayerCommand(2, sub_00468730(), sub_00468740(), nFlags);
+        }
     }
 }
 
@@ -2462,7 +2454,7 @@ void __stdcall GAME_HandleRightButtonDown(SMSGHANDLER_PARAMS* pMsg)
     }
     gbRightButtonDown = 1;
     D2UnitStrc* pPlayer = CUNIT_GetPlayerUnit();
-    const int nFlags = sub_0044BEC0_GetClickFlags_static();
+    const int nFlags = GAME_GetClickFlags();
     if (pPlayer && pPlayer->dwUnitType == UNIT_PLAYER)
     {
         gbRightButtonDown = PLAYER_PlayerCommand(3, pMsg->nXpos, pMsg->nYpos, nFlags);
@@ -2480,7 +2472,7 @@ void __cdecl GAME_StartRightClick()
     {
         gbRightClickConsumed = 1;
         D2UnitStrc* pPlayer = CUNIT_GetPlayerUnit();
-        const int nFlags = CLIENT_GetClickFlags_inl();
+        const int nFlags = GAME_GetClickFlagsInline();
         if (pPlayer && pPlayer->dwUnitType == UNIT_PLAYER)
             PLAYER_PlayerCommand(4, sub_00468730(), sub_00468740(), nFlags);
     }

@@ -2217,7 +2217,7 @@ static inline int AI_RollPercentage_005EFE20(D2UnitStrc* pUnit)
     return (unsigned int)lSeed % 100;
 }
 
-static __forceinline int AI_RollPercentage_005F0CD0(D2SeedStrc* pSeed)
+static inline int AI_RollPercentage_005F0CD0(D2SeedStrc* pSeed)
 {
     const unsigned __int64 lSeed = pSeed->nHighSeed + 0x6AC690C5i64 * pSeed->nLowSeed;
     pSeed->nHighSeed = (unsigned int)(lSeed >> 32);

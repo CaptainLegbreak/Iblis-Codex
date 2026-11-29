@@ -91,7 +91,7 @@ int __fastcall sub_004B9A00(int nSoundId, D2UnitStrc* pUnit, int nArg2, int nArg
 unsigned int __fastcall SEED_RollLimitedRandomNumber(D2SeedStrc* pSeed, int nMax); // 0x0045C390
 
 
-static __forceinline int ApplyPercent(int nValue, int nPercent)
+static inline int ApplyPercent(int nValue, int nPercent)
 {
     if (nValue > 0x100000)
     {

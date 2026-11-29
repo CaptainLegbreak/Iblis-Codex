@@ -225,7 +225,7 @@ struct D2MonStatsTxt;
 
 
 
-__forceinline D2SkillsTxt* SKILLS_GetSkillsTxtRecord(int nSkillId)
+inline D2SkillsTxt* SKILLS_GetSkillsTxtRecord(int nSkillId)
 {
     if (nSkillId >= 0 && nSkillId < sgptDataTables->nSkillsTxtRecordCount)
     {

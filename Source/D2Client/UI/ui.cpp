@@ -608,7 +608,7 @@ static void __stdcall UI_ShowUnitHoverName(D2UnitStrc* pUnit, int bSet);
 
 static int __stdcall UI_GetRosterHoverName(D2UnitStrc* pUnit, Unicode* pDst, int* pValue, int* pFlag);
 
-static __forceinline int SetHoverPositionFromUnit(D2UnitStrc* pUnit);
+static inline int SetHoverPositionFromUnit(D2UnitStrc* pUnit);
 
 
 
