@@ -23,16 +23,12 @@ extern "C" const char gszEmptyAssertText; // 0x006CC837
 
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
-int __fastcall SOUNDINST_ReadWaveFormat(D2SoundsTxt* pEntry); // 0x004DF630
-
 
 int __stdcall INV_FreeCacheEntries(unsigned int nFree, int bTwoPasses, int bCheckAge); // 0x004824A0
 
 
 
 
-
-extern int gdwSoundTick; // 0x007BC9BC
 
 unsigned int gnCacheMax; // 0x007BC9CC
 
@@ -74,17 +70,11 @@ extern "C" unsigned int __cdecl strlen(const char* szString);
 
 
 
-extern "C" void __cdecl SOUNDINST_ResetSoundState(); // 0x004B9D00
-
-
-D2SlotStrc* __fastcall SoundChannelFind(int nOwner); // 0x004DF9D0
 
 void __fastcall D2SOUNDUTIL_ListRemove(D2ClientCacheNodeStrc** ppList, int nId); // 0x00516980
 
 void __fastcall D2SOUNDUTIL_ListAddTail(D2ClientCacheNodeStrc** ppList, int nId); // 0x00516A70
 
-
-int __fastcall SKILLDESC_RollPlayerSeed(int nRange); // 0x004E40A0
 
 typedef char NodeFlags[(OFFSET(PlayerNode, flags) == 4) ? 1 : -1];
 

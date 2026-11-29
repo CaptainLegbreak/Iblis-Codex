@@ -1162,3 +1162,18 @@ extern void* gpSlotCells; // 0x007BC964
 extern void* gpHelpBorderCel; // 0x007BEEEC
 extern void* gpHelpWhiteBulletCel; // 0x007BEEF0
 extern void* gpHelpYellowBulletCel; // 0x007BEEF4
+struct D2SlotStrc;
+int __cdecl GAME_GetFramesPerSecond(); // 0x0044DAE0
+int __fastcall SCMD_GetLevelLight(D2ActiveRoomStrc* pRoom, unsigned char* pRed, unsigned char* pGreen, unsigned char* pBlue); // 0x0046BDD0
+extern "C" void __cdecl SOUNDINST_ResetSoundState(); // 0x004B9D00
+int __fastcall SOUNDINST_ReadWaveFormat(D2SoundsTxt* pEntry); // 0x004DF630
+D2SlotStrc* __fastcall SoundChannelFind(int nOwner); // 0x004DF9D0
+extern "C" void __cdecl SKILLDESC_ResetEnvironSounds(); // 0x004E4280
+extern int gbChaosLightEvent; // 0x007A7460
+extern unsigned char** gppLerpRows; // 0x007B953C
+extern void* gpLerpTable16; // 0x007B9540
+extern void* gpLerpTable32; // 0x007B9544
+extern void* gpLerpTable40; // 0x007B9550
+extern int gdwGlobal_007BB38C; // 0x007BB38C
+extern int gnProgress; // 0x007BB3B4
+extern unsigned int gdwSoundTick; // 0x007BC9BC

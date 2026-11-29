@@ -75,8 +75,6 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(); // 0x00
 
 
 
-int __cdecl GAME_GetFramesPerSecond(); // 0x0044DAE0
-
 void __stdcall DUNGEON_SetActCallbackFunc(D2DrlgActStrc* pAct, ACTCALLBACKFN pActCallbackFunction); // 0x0061AF60
 
 void __fastcall DLIGHTMAP_ActRoomCallback(D2ActiveRoomStrc* pRoom); // 0x00475930
@@ -92,25 +90,11 @@ extern unsigned int gdwLightGrid_007B0E68[]; // 0x007B0E68
 
 extern D2DrlgActStrc* gpGlobal_007A0634; // 0x007A0634
 
-extern unsigned char gabRowTable[][0x100]; // 0x007B5C10
-
-extern unsigned char** gppLerpRows; // 0x007B953C
-
-extern unsigned char* gpLerpTable16; // 0x007B9540
-
-extern unsigned char* gpLerpTable32; // 0x007B9544
-
 extern unsigned char** gppRampTable_007B954C; // 0x007B954C
-
-extern unsigned char* gpLerpTable40; // 0x007B9550
 
 extern int gpBloodRemap; // 0x007BB384
 
 extern int gnLightmapRenderMode; // 0x00712CCC
-
-extern int gdwGlobal_007BB38C; // 0x007BB38C
-
-extern int gnProgress; // 0x007BB3B4
 
 extern int gdwGlobal_00712F04; // 0x00712F04
 
@@ -119,8 +103,6 @@ extern int gnSongMin; // 0x007BC9B0
 extern int gnSongMax; // 0x007BC9B4
 
 extern int gdwGlobal_007BC99C; // 0x007BC99C
-
-extern int gdwSoundTick; // 0x007BC9BC
 
 extern int gdwGlobal_007BF024; // 0x007BF024
 
@@ -490,14 +472,8 @@ struct D2ClientTimedBoxStrc;
 
 
 
-extern int gbChaosLightEvent; // 0x007A7460
-
-extern D2ClientTimedBoxStrc gtTimedBox; // 0x007A742C
-
 extern D2DrlgActStrc* gpDrlgAct_007A0634; // 0x007A0634
 
-
-int __fastcall SCMD_GetLevelLight(D2ActiveRoomStrc* pRoom, unsigned char* pRed, unsigned char* pGreen, unsigned char* pBlue); // 0x0046BDD0
 
 // 0x00474550
 void __fastcall SCMD_GetRoomLight(D2ActiveRoomStrc* pRoom, int* pIntensity, unsigned char* pRed, unsigned char* pGreen, unsigned char* pBlue, int bLevelLight)
@@ -1180,8 +1156,6 @@ static void __stdcall DLIGHTMAP_UpdateLight(int nLevel, D2R01LightStrc* pLight)
     DLIGHTMAP_AddAreaLight(pLight, nLevel);
 }
 
-D2ActiveRoomStrc* __fastcall COLLISION_GetRoomBySubTileCoordinates(D2ActiveRoomStrc* pRoom, int nSubtileX, int nSubtileY); // 0x00463740
-
 
 // 0x004756D0
 void __cdecl DLIGHTMAP_ScanGridCollision()
@@ -1408,8 +1382,6 @@ void __fastcall sub_00475DE0_FreeIfSet(void* pMemory)
 
 
 
-
-extern int gbCacheStats;                                                                           // 0x007BB3A4
 
 int gbCacheStatsChecked;                                                                                      // 0x007BB3AC
 
