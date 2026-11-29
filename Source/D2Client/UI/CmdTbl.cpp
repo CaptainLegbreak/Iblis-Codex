@@ -1969,11 +1969,8 @@ extern "C" __declspec(dllimport) short __stdcall GetKeyState(int nVirtKey); // 0
 
 
 // 0x00469420
-// Kept out of line: 0x00469C20 calls it with its arguments in eax/edx/ecx, a convention only a static of this unit
-// gets, so it is this unit's function; with /Ob2 it would otherwise be inlined there.
-// noinline: the original calls this; without it the compiler expands it into 0x00469C20.
 // build: symbol ?CMDTBL_CheckWheelKey@* 0x00469420
-static __declspec(noinline) int CMDTBL_CheckWheelKey(int nId, unsigned short nKey, unsigned short* pKey)
+static int CMDTBL_CheckWheelKey(int nId, unsigned short nKey, unsigned short* pKey)
 {
     switch (nKey)
     {
@@ -2492,7 +2489,7 @@ void __cdecl CMDTBL_EnableHotkeyHandlers()
 }
 
 // 0x00469AA0
-unsigned short __fastcall CUNIT_GetHotkeyBinding(int nA, int nB)
+inline unsigned short __fastcall CUNIT_GetHotkeyBinding(int nA, int nB)
 {
     for (int i = 0; i < NUM_HOTKEYS; ++i)
     {

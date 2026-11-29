@@ -394,7 +394,7 @@ static void PANEL_HoverBeltBox(int nX, D2InventoryStrc* pInventory, int nY); // 
 
 void __stdcall PANEL_BeltMouseMove(SMSGHANDLER_PARAMS* pMsg); // 0x00499BB0
 
-static int ORB_AbsValue(int nValue)
+static inline int ORB_AbsValue(int nValue)
 {
     return nValue < 0 ? -nValue : nValue;
 }
@@ -626,7 +626,7 @@ void __cdecl INV_DrawKeyBindingPopup(); // 0x00497300
 
 
 
-static int ButtonHitTest_00497480(int nX, int nY)
+static inline int ButtonHitTest_00497480(int nX, int nY)
 {
     int nHeight = gnScreenHeight;
     int nWidth = gnScreenWidth;
@@ -937,7 +937,7 @@ void __stdcall PANEL_OnMouseClick(SMSGHANDLER_PARAMS* pMsg)
 }
 
 
-static int sub_004977C0_IsInButtonRect(int nX, int nY)
+static inline int sub_004977C0_IsInButtonRect(int nX, int nY)
 {
     return nX >= gnScreenWidth / 2 - 8 && nX <= gnScreenWidth / 2 + 5 && nY >= gnScreenHeight - 39 && nY <= gnScreenHeight - 13;
 }
@@ -975,7 +975,7 @@ void __cdecl PANEL_DrawMiniPanelButton()
 }
 
 // 0x004978D0
-static void __stdcall PANEL_DrawBeltBoxFrame(int nBox, int nColor)
+static inline void __stdcall PANEL_DrawBeltBoxFrame(int nBox, int nColor)
 {
     VIEW_InitBeltColors();
     if (nColor == 2)
@@ -1651,7 +1651,7 @@ static int __stdcall INV_CheckState(D2UnitStrc* pPlayer, D2UnitStrc* pItem, D2It
 }
 
 // 0x00498C10
-static void PANEL_BeltHotkey(int nSlot)
+static inline void PANEL_BeltHotkey(int nSlot)
 {
     if (GAME_IsExitPending() || CUNIT_IsPlayerDeadOrMissing())
     {
@@ -1781,7 +1781,7 @@ void __cdecl PANEL_DrawExperienceBar()
 }
 
 // 0x004972B0
-void __cdecl VIEW_InitBeltColors()
+inline void __cdecl VIEW_InitBeltColors()
 {
     gabBeltColors[0] = D2Win_10034_MixRGB(0x80, 0, 0);
     gabBeltColors[1] = D2Win_10034_MixRGB(0, 0x80, 0);

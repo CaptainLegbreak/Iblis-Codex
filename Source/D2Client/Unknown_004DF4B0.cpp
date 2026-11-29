@@ -423,7 +423,7 @@ int __fastcall SKILLS_CltDoChargedMissile(D2UnitStrc* pUnit, int nSkillId, int n
     return 1;
 }
 
-static D2MonStats2Txt* UNITS_GetMonStats2TxtRecordFromMonsterId_J03(int nMonsterId)
+static inline D2MonStats2Txt* UNITS_GetMonStats2TxtRecordFromMonsterId_J03(int nMonsterId)
 {
     if (nMonsterId >= 0 && nMonsterId < sgptDataTables->nMonStatsTxtRecordCount)
     {

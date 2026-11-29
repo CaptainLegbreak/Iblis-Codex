@@ -889,7 +889,7 @@ void __cdecl HIREABLES_CloseHelpUi()
 
 
 // 0x00494FF0
-static int __stdcall HIREABLES_IsMouseInBox(int nLeft, int nBottom, int nWidth, int nHeight)
+static inline int __stdcall HIREABLES_IsMouseInBox(int nLeft, int nBottom, int nWidth, int nHeight)
 {
     const int nMouseX = sub_00468730();
     const int nMouseY = sub_00468740();
@@ -1010,7 +1010,7 @@ extern int gdwGlobal_007BEEFC; // 0x007BEEFC
 
 const Unicode* __fastcall CMDTBL_GetKeyText(int nKey, int nArg2);                                     // 0x00469DE0
 
-static int __fastcall GetCenteredXInline(unsigned short nString, int nX)
+static inline int __fastcall GetCenteredXInline(unsigned short nString, int nX)
 {
     unsigned short wszTextBuf[100];
     Unicode* wszText = (Unicode*)wszTextBuf;
@@ -1024,7 +1024,7 @@ static int __fastcall GetCenteredXInline(unsigned short nString, int nX)
     return nX - nWidth;
 }
 
-static int __fastcall GetCenteredX_Inl(unsigned short nString, int nX)
+static inline int __fastcall GetCenteredX_Inl(unsigned short nString, int nX)
 {
     unsigned short wszTextBuf[100];
     Unicode* wszText = (Unicode*)wszTextBuf;

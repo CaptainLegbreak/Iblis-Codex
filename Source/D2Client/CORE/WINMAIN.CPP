@@ -1923,7 +1923,7 @@ void __cdecl WINMAIN_DrainPacketQueues()
 }
 
 // 0x0044B4E0
-int __stdcall WINMAIN_ShowCommandLineHelp(const D2CmdParamsStrc* pParams, int nUnused)
+inline int __stdcall WINMAIN_ShowCommandLineHelp(const D2CmdParamsStrc* pParams, int nUnused)
 {
     if (!s_bHelpChecked)
     {

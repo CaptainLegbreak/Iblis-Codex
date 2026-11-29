@@ -2715,7 +2715,7 @@ void __fastcall UI_ClearPanelHandlers(int nPanel)
 }
 
 // 0x00455F20
-int __fastcall UI_SetUIVar(unsigned int nUIVar, unsigned int nState, int nArg)
+inline int __fastcall UI_SetUIVar(unsigned int nUIVar, unsigned int nState, int nArg)
 {
     D2_ASSERT(nUIVar < 0x26, 0x13FB);
     D2_ASSERT(nState <= 2, 0x13FC);

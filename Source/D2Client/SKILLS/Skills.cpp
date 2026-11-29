@@ -2014,7 +2014,7 @@ static inline unsigned int SEED_RollRandomNumber(D2SeedStrc* pSeed)
 }
 
 // 0x004C7000
-static void __stdcall SKILLS_SpawnRing(D2MissileStrc* pAltParams, D2MissileStrc* pParams)
+static inline void __stdcall SKILLS_SpawnRing(D2MissileStrc* pAltParams, D2MissileStrc* pParams)
 {
     if (pAltParams)
     {

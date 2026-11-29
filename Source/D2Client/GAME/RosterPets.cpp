@@ -561,7 +561,7 @@ int __fastcall ROSTERPETS_GetHirelingClassId(int nUnitId)
 }
 
 // 0x00479150
-int __fastcall ROSTERPETS_FindRosterIndex(int nUnitId)
+inline int __fastcall ROSTERPETS_FindRosterIndex(int nUnitId)
 {
     for (D2RosterPetStrc* pPet = gpRosterPets; pPet; pPet = pPet->pNext)
     {

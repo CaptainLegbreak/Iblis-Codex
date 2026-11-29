@@ -504,7 +504,7 @@ inline int UNITS_CanBeAttackedInline(D2UnitStrc* pUnit)
 void __stdcall PATH_AllocDynamicPath(int nArg1, int nArg2, int nArg3, int nArg4, D2UnitStrc* pUnit, int nArg6); // 0x00649D00
 
 // 0x004CC800
-static int __stdcall MISSILE_CheckDistanceAndLineOfSight(int nMaxDistanceSq, int nX, int nY, D2ActiveRoomStrc* pRoom, int nOffsetX, int nOffsetY)
+static inline int __stdcall MISSILE_CheckDistanceAndLineOfSight(int nMaxDistanceSq, int nX, int nY, D2ActiveRoomStrc* pRoom, int nOffsetX, int nOffsetY)
 {
     if (!pRoom)
     {
@@ -730,7 +730,7 @@ inline int UNITS_IsAsyncInline(D2UnitStrc* pUnit)
     return (pUnit->dwFlags >> 21) & 1;
 }
 
-static int UNITS_GetUnitXPosition(D2UnitStrc* pUnit)
+static inline int UNITS_GetUnitXPosition(D2UnitStrc* pUnit)
 {
     switch (pUnit->dwUnitType)
     {
@@ -743,7 +743,7 @@ static int UNITS_GetUnitXPosition(D2UnitStrc* pUnit)
     return pUnit->pDynamicPath ? PATH_GetXPosition(pUnit->pDynamicPath) : 0;
 }
 
-static int UNITS_GetUnitYPosition(D2UnitStrc* pUnit)
+static inline int UNITS_GetUnitYPosition(D2UnitStrc* pUnit)
 {
     switch (pUnit->dwUnitType)
     {
@@ -825,28 +825,28 @@ static int MISSILE_GetSubMissileCount(D2MissilesTxt* pMissilesTxt, int nFrame)
     return 1;
 }
 
-static D2MissilesTxt* GetMissilesTxtRecord_Inline(int nId)
+static inline D2MissilesTxt* GetMissilesTxtRecord_Inline(int nId)
 {
     if (nId >= 0 && nId < sgptDataTables->nMissilesTxtRecordCount)
         return &sgptDataTables->pMissilesTxt[nId];
     return 0;
 }
 
-static D2MissilesTxt* GetUnitMissilesTxt_Inline(D2UnitStrc* pUnit)
+static inline D2MissilesTxt* GetUnitMissilesTxt_Inline(D2UnitStrc* pUnit)
 {
     if (!pUnit)
         return 0;
     return GetMissilesTxtRecord_Inline(pUnit->dwClassId);
 }
 
-static int GetUnitXPosition_Inline(D2UnitStrc* pUnit)
+static inline int GetUnitXPosition_Inline(D2UnitStrc* pUnit)
 {
     if (pUnit->dwUnitType == UNIT_OBJECT || (pUnit->dwUnitType > 3 && pUnit->dwUnitType <= 5))
         return pUnit->pStaticPath->nXPos;
     return pUnit->pDynamicPath ? PATH_GetXPosition(pUnit->pDynamicPath) : 0;
 }
 
-static int GetUnitYPosition_Inline(D2UnitStrc* pUnit)
+static inline int GetUnitYPosition_Inline(D2UnitStrc* pUnit)
 {
     if (pUnit->dwUnitType == UNIT_OBJECT || (pUnit->dwUnitType > 3 && pUnit->dwUnitType <= 5))
         return pUnit->pStaticPath->nYPos;

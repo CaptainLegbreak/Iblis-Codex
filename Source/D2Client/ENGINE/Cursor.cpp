@@ -298,7 +298,7 @@ extern "C" __declspec(dllimport) int __stdcall SetCursorPos(int nX, int nY);    
     (pSeed)->nLowSeed = (unsigned int)lSeed; \
     (pSeed)->nHighSeed = (unsigned int)(lSeed >> 32);
 
-static void __fastcall sub_00468750_SetMousePos(int nX, int nY)
+static inline void __fastcall sub_00468750_SetMousePos(int nX, int nY)
 {
     SetCursorPos(nX, nY);
     gnCursorX = nX;

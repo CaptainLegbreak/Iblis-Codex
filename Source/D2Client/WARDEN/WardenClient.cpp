@@ -563,7 +563,7 @@ fail:
 }
 
 // 0x0047FBC0
-WardenModule::WardenModule()
+inline WardenModule::WardenModule()
 {
     pImage = 0;
     dwImageSize = 0;
@@ -590,7 +590,7 @@ void __fastcall WARDENCLIENT_FreeLoaderMemory(void* pMemory)
 }
 
 // 0x0047FC30
-NWardenClient::Library::Library()
+inline NWardenClient::Library::Library()
 {
 }
 

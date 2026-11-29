@@ -112,7 +112,7 @@ void __cdecl INV_FormatArgs(Unicode* pDest, const Unicode* pFormat, ...);       
 Unicode* __fastcall sub_00526320_ToUnicode(Unicode* pDest, const char* szSource, int nLength); // 0x00526320
 
 
-static D2MonsterDataStrc* CLIENT_GetMonsterData(D2UnitStrc* pUnit)
+static inline D2MonsterDataStrc* CLIENT_GetMonsterData(D2UnitStrc* pUnit)
 {
     if (pUnit && pUnit->dwUnitType == UNIT_MONSTER)
     {
@@ -121,7 +121,7 @@ static D2MonsterDataStrc* CLIENT_GetMonsterData(D2UnitStrc* pUnit)
     return 0;
 }
 
-static int sub_0044BE50(D2UnitStrc* pUnit)
+static inline int sub_0044BE50(D2UnitStrc* pUnit)
 {
     int nType = 6;
     if (pUnit)
@@ -129,7 +129,7 @@ static int sub_0044BE50(D2UnitStrc* pUnit)
     return nType;
 }
 
-static int MONSTERS_CheckMonTypeFlag(D2UnitStrc* pUnit, unsigned short nFlag)
+static inline int MONSTERS_CheckMonTypeFlag(D2UnitStrc* pUnit, unsigned short nFlag)
 {
     D2MonsterDataStrc* pMonsterData = sub_0044BE50(pUnit) == 1 ? pUnit->pMonsterData : 0;
     if (!pMonsterData)
@@ -149,7 +149,7 @@ static inline D2MonStatsTxt* DATATBLS_GetMonStatsTxtRecord(int nMonsterId)
 }
 
 // 0x004AC730
-D2MonsterDataStrc* __fastcall MONUNIQUE_MonsterDataOf(D2UnitStrc* pUnit)
+inline D2MonsterDataStrc* __fastcall MONUNIQUE_MonsterDataOf(D2UnitStrc* pUnit)
 {
     if (sub_0044BE50(pUnit) == 1)
         return pUnit->pMonsterData;
@@ -168,7 +168,7 @@ unsigned char* __fastcall MONUNIQUE_GetMonUmods(D2UnitStrc* pUnit)
 }
 
 // 0x004AC760
-unsigned short __fastcall MONUNIQUE_GetMonsterDataWord14(D2UnitStrc* pUnit)
+inline unsigned short __fastcall MONUNIQUE_GetMonsterDataWord14(D2UnitStrc* pUnit)
 {
     D2MonsterDataStrc* pMonsterData = MONUNIQUE_MonsterDataOf(pUnit);
     if (!pMonsterData)
@@ -191,7 +191,7 @@ void __fastcall MONUNIQUE_SetBossHcIdx(D2UnitStrc* pUnit, unsigned short wSuperU
 }
 
 // 0x004AC7C0
-short __fastcall MONUNIQUE_GetBossHcIdx(D2UnitStrc* pUnit)
+inline short __fastcall MONUNIQUE_GetBossHcIdx(D2UnitStrc* pUnit)
 {
     D2MonsterDataStrc* pMonsterData = MONUNIQUE_MonsterDataOf(pUnit);
     if (!pMonsterData)
@@ -564,7 +564,7 @@ struct D2UModCallbacksStrc
 
 extern D2UModCallbacksStrc gaUModCallbacks[]; // 0x00724E28
 
-static unsigned char* MONSTERUNIQUE_GetUMods(D2UnitStrc* pUnit)
+static inline unsigned char* MONSTERUNIQUE_GetUMods(D2UnitStrc* pUnit)
 {
     D2MonsterDataStrc* pMonsterData = sub_0044BE50(pUnit) == 1 ? pUnit->pMonsterData : 0;
     if (pMonsterData)
@@ -613,7 +613,7 @@ void __fastcall VIEW_SpawnAroundUnit(D2UnitStrc* pUnit, int nMonsterId, int nCou
 
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
 
-static int GetUnitPathX(D2UnitStrc* pUnit)
+static inline int GetUnitPathX(D2UnitStrc* pUnit)
 {
     switch (pUnit->dwUnitType)
     {
@@ -626,7 +626,7 @@ static int GetUnitPathX(D2UnitStrc* pUnit)
     }
 }
 
-static int GetUnitPathY(D2UnitStrc* pUnit)
+static inline int GetUnitPathY(D2UnitStrc* pUnit)
 {
     switch (pUnit->dwUnitType)
     {
@@ -661,7 +661,7 @@ extern "C" int __stdcall sub_0064A280(D2UnitStrc* pMissile); // 0x0064A280
 
 extern "C" int __stdcall sub_0064A210(D2UnitStrc* pMissile); // 0x0064A210
 
-static D2MonStatsTxt* GetMonStatsTxtRecord(int nMonsterId)
+static inline D2MonStatsTxt* GetMonStatsTxtRecord(int nMonsterId)
 {
     if (nMonsterId >= 0 && nMonsterId < sgptDataTables->nMonStatsTxtRecordCount)
     {

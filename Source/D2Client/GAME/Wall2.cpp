@@ -101,14 +101,14 @@ static void WALL2_ResizeWallCells(D2ViewStrc* pCtx)
     pCtx->tGrid.nHeight = nHeight;
 }
 
-static unsigned int GetUnitXPosition_Inline(D2UnitStrc* pUnit)
+static inline unsigned int GetUnitXPosition_Inline(D2UnitStrc* pUnit)
 {
     if (pUnit->dwUnitType == UNIT_OBJECT || (pUnit->dwUnitType > 3 && pUnit->dwUnitType <= 5))
         return pUnit->pStaticPath->nXPos;
     return pUnit->pDynamicPath ? PATH_GetXPosition(pUnit->pDynamicPath) : 0;
 }
 
-static unsigned int GetUnitYPosition_Inline(D2UnitStrc* pUnit)
+static inline unsigned int GetUnitYPosition_Inline(D2UnitStrc* pUnit)
 {
     if (pUnit->dwUnitType == UNIT_OBJECT || (pUnit->dwUnitType > 3 && pUnit->dwUnitType <= 5))
         return pUnit->pStaticPath->nYPos;
@@ -534,7 +534,7 @@ static void __stdcall WALL2_AddOverlay(D2ViewCellStrc* cell,D2ViewGridStrc* cont
 }
 
 // 0x004DD7C0
-int __stdcall WALL2_VisitRoom(D2ActiveRoomStrc* room,D2WallRoomArgStrc* pArg)
+inline int __stdcall WALL2_VisitRoom(D2ActiveRoomStrc* room,D2WallRoomArgStrc* pArg)
 {
     D2ViewGridStrc* context=&pArg->pCtx->tGrid;
     Rectangle rectangle;
