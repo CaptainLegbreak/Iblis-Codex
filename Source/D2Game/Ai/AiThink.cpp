@@ -82,8 +82,6 @@ struct D2AiTableStrc
     AiFn alternate;
 };
 
-extern D2DataTablesStrc* sgptDataTables; // 0x00744304
-
 extern const char gszEmptyString[]; // 0x006CC837
 
 
@@ -106,8 +104,6 @@ void __fastcall AITHINK_Fn132_AncientStatue(D2GameStrc* pGame, D2UnitStrc* pUnit
 void __fastcall AITHINK_Fn134_BaalThrone(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005EF320
 
 D2UnitStrc* __fastcall SUNIT_GetServerUnit(D2GameStrc* ptGame, int nUnitType, int nUnitGUID); // 0x00552F60
-
-void __fastcall AITACTICS_SetAiParam(D2UnitStrc* pUnit, int nParam, int nValue, unsigned char nArg); // 0x005DE190
 
 
 extern "C" const char gszEmptyAssertText; // 0x006CC837
@@ -214,8 +210,6 @@ void __fastcall AITHINK_SetAiControlParams(D2AiControlStrc* pAiControl, int nPar
     }
 }
 
-int __fastcall MONSTERUNIQUE_CheckMonTypeFlag(D2UnitStrc* pUnit, int nFlag); // 0x005A0180
-
 // 0x005B0DA0
 int __fastcall AITHINK_CanUnitSwitchAi(D2UnitStrc* pUnit, D2MonStatsTxt* pMonStatsTxtRecord, int nAiSpecialState, int bCheckIfSuperUnique)
 {
@@ -308,8 +302,6 @@ void __fastcall AITHINK_ExecuteAiFn(D2GameStrc* pGame, D2UnitStrc* hUnit, D2AiCo
 
 struct D2DoorObjectAiCallbackArgStrc;
 
-
-unsigned short __stdcall PATH_GetCollidedWithMask(D2DynamicPathStrc* pDynamicPath); // 0x00648EB0
 
 #define MONSTATSFLAGINDEX_OPENDOORS 3
 
@@ -443,8 +435,6 @@ int __fastcall AITHINK_TryBossTauntOnSight(D2GameStrc* pGame, D2UnitStrc* pUnit,
     return 0;
 }
 
-
-int __fastcall MONSTERREGION_FindSpawnLocation(D2GameStrc* pGame, D2ActiveRoomStrc* pRoom, D2RoomCoordListStrc* pCoordList, int nMonsterId, int* pX, int* pY, int bAvoidWarps); // 0x0054DC40
 
 
 static inline unsigned int SEED_RollRandomNumberInline(D2SeedStrc* pSeed)

@@ -19,25 +19,18 @@
 #include "D2CommonApi.h"
 #include "FogApi.h"
 #include "D2CommonApi2.h"
+#include "FogApi2.h"
 // build: symbol _gaszLanguageNames 0x007326B8
 
 struct D2PoolSystemStrc;
-extern D2DataTablesStrc* sgptDataTables; // 0x00744304
-
 extern const unsigned int gdwBitMasks[32]; // 0x006CE268
 
 extern const unsigned int gdwInvBitMasks[32]; // 0x006CE2E8
 
 extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize); // 0x006829C0
 
-extern "C" int __stdcall BITMANIP_GetSize(D2BitBufferStrc* pBuffer); // 0x00410E90
-
 #include "D2GameFuncs.h"
 #include "D2ClientApi.h"
-
-void __fastcall D2GAME_PACKETS_SendPacket0xA7_StateOn(D2ClientStrc* pClient, unsigned char nUnitType, unsigned long dwUnitId, unsigned char nState); // 0x0053E260
-
-void __fastcall D2GAME_PACKETS_SendPacket0xA9_StateOff(D2ClientStrc* pClient, unsigned char nUnitType, unsigned long dwUnitId, unsigned char nState); // 0x0053E290
 
 #define D2_MIN(a,b) (((a)<(b))?(a):(b))
 
@@ -134,8 +127,6 @@ int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char*
 D2PoolSystemStrc* __fastcall GFXUTIL_GetNextRosterInfo(D2UnitStrc* pUnit); // 0x004DC0B0
 
 
-void __fastcall D2GAME_PACKETS_SendPacket0x11(D2ClientStrc* pClient, int nUnitType, int nUnitGUID, int nOverlay); // 0x0053D850
-
 extern "C" const char gszEmptyAssertText; // 0x006CC837
 
 
@@ -166,33 +157,11 @@ struct D2UnitPacketSkillEventStrc
 
 int __fastcall sub_00451F30_TestUnitFlag(D2UnitStrc*, int); // 0x00451F30
 
-void __fastcall PLAYER_SynchronizeItemsToClient(D2UnitStrc*, D2ClientStrc*); // 0x00534F80
 
 
-void __fastcall D2GAME_PACKETS_SendPacket0x09(D2ClientStrc*, unsigned char, unsigned char, unsigned int, unsigned char, unsigned short, unsigned short); // 0x0053BCD0
-
-void __fastcall D2GAME_PACKETS_SendPacket0x51(D2ClientStrc*, unsigned char, unsigned char, int, unsigned short, unsigned short, unsigned short, unsigned char, unsigned char); // 0x0053BD10
-
-
-void __fastcall D2GAME_PACKETS_SendPacket0x74(D2ClientStrc*, D2UnitStrc*, D2UnitStrc*, unsigned char); // 0x0053DA40
-
-void __fastcall D2GAME_PACKETS_SendPacket0x82(D2GameStrc*, D2ClientStrc*, int, int); // 0x0053DB90
-
-void __fastcall D2GAME_PACKETS_SendPacket0x98(D2ClientStrc*, unsigned int, unsigned short); // 0x0053E0A0
-
-void __fastcall SCMD_SendMonsterAssign(D2ClientStrc*, D2UnitStrc*); // 0x0053E2E0
-
-void __fastcall SCMD_SendPlayerSpawnAndPartyRoster(D2ClientStrc*, int, unsigned char, const char*, short, short); // 0x0053E8F0
-
-void __fastcall D2GAME_SendP0x9C_ItemAction_AddToGround(D2ClientStrc*, D2UnitStrc*, unsigned int); // 0x0053EC00
-
-
-void __fastcall PLRMSG_SendUnitBaseStats(D2UnitStrc*, D2ClientStrc*); // 0x005489F0
 
 D2UnitStrc* __fastcall SUNIT_GetServerUnit(D2GameStrc* ptGame, int nUnitType, int nUnitGUID); // 0x00552F60
 
-
-void __fastcall MISSILES_SyncToClient(D2ClientStrc*, D2GameStrc*, D2UnitStrc*, int); // 0x0059FEE0
 
 
 
@@ -284,12 +253,6 @@ struct D2UnitPacketListStrc
 
 int __fastcall GAME_GetUnitTypeOrInvalid(D2UnitStrc* pUnit);                                        // 0x0044BE50
 
-void __fastcall D2GAME_PACKETS_SendPacket0x9E_9F_A0(D2ClientStrc* pClient, D2UnitStrc* pUnit, unsigned short nStatId, unsigned int nValue); // 0x0053BEE0
-
-
-void __fastcall SCMD_SendSkillUseOnUnit(D2ClientStrc* pClient, unsigned char nSourceUnitType, int nSourceUnitGUID, unsigned char nUnitType, int nUnitGUID, unsigned short nSkillId, unsigned short nSkillParam, unsigned char nSkillLevel, int bQueued); // 0x0053D530
-
-void __fastcall D2GAME_PACKETS_SendPacket0xA4(D2ClientStrc* pClient, short nMonStatsId);                    // 0x0053E1A0
 
 
 void __fastcall D2GAME_PACKETS_SendPacketSize06(D2ClientStrc* pClient, unsigned char nHeader, int dwUnitType, int dwUnitId); // 0x0053B3D0

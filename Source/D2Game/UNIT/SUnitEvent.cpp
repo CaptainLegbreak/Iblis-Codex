@@ -108,19 +108,6 @@ void __fastcall D2GAME_PACKETS_SendPacketSize06(D2ClientStrc* pClient, unsigned 
 typedef void(__fastcall* StatListRemoveCallback)(D2UnitStrc*, int, D2StatListStrc*);
 
 
-extern D2DataTablesStrc* sgptDataTables; // 0x00744304
-
-
-
-
-
-
-
-
-
-
-
-
 extern "C" void* __cdecl memset(void* pDst, int nValue, size_t nSize); // 0x00681EF0
 
 

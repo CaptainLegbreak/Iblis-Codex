@@ -16,8 +16,6 @@
 
 typedef void(__fastcall* MISSILEINITFUNC)(D2UnitStrc* pMissile, int nInitArg);
 
-extern D2DataTablesStrc* sgptDataTables;                                                                           // 0x00744304
-
 extern unsigned int gdwBitMasks[];                                                                          // 0x006CE268
 
 extern D2MissileUnitFindTableStrc gtMissileCollisionModes[];                                                // 0x0073C720
@@ -32,10 +30,6 @@ D2UnitStrc* __fastcall SUNIT_AllocUnitData(int nUnitType, int nClassId, int nX, 
 
 
 void __stdcall PATH_SetVelocity(D2DynamicPathStrc* pDynamicPath, int nVelocity, const char* szFile, int nLine); // 0x00648690
-
-void __stdcall PATH_SetTargetPos(D2DynamicPathStrc* pPath, int nX, int nY);                   // 0x00648AD0
-
-
 
 #define UNIT_MONSTER 1
 

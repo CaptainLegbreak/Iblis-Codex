@@ -173,10 +173,6 @@ struct D2ArenaTxt
 
 #include "D2GameFuncs.h"
 
-unsigned int __fastcall CLIENTS_HasArenaFlag(D2ClientStrc* pClient); // 0x005388C0
-
-void __fastcall D2GAME_PACKETS_SendPacket0x65(D2ClientStrc* pClient, unsigned int dwPlayerId, unsigned short nCount); // 0x0053D9C0
-
 // 0x0053F5D0
 int __fastcall ARENA_GetAlternateStartTown(D2GameStrc* pGame)
 {

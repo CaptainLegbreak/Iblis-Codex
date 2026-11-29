@@ -470,7 +470,6 @@ struct D2StormHashTable0052E650Strc
 };
 
 
-void __fastcall CLIENTS_GetGuildEmblem(D2ClientStrc* pClient, unsigned char* pBgColor, unsigned char* pFgColor, unsigned char* pEmblem); // 0x00539190
 struct D2StormSlotLink00530600Strc
 {
     D2StormSlotLink00530600Strc* m_prevlink;
@@ -687,8 +686,6 @@ struct Reply {
 
 #pragma pack(pop)
 
-extern long gnAdminConnectionCount; // 0x00883D64
-
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);  // 0x006CC208
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);  // 0x006CC204
@@ -807,8 +804,6 @@ extern D2UnkPlrMsgStrc gaUnitModeMessages[20]; // 0x007319E8
 
 typedef void (__fastcall* SUNIT_IterateFn)(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pArg);
 
-extern int gnVirtualPlayerCount; // 0x00883D70
-
 void __fastcall D2GAME_SetSkills(int pUnit, int nSkillId, int nSkillLevel, int bRemove); // 0x0056DEB0
 
 
@@ -839,8 +834,6 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMillisecon
 unsigned long gdwLastClientsUpdateTick;                                                                               // 0x00883D5C
 
 
-D2PacketDataStrc* __fastcall CLIENTS_PacketDataList_GetHead(D2ClientStrc* pClient);                         // 0x005392E0
-
 
 
 
@@ -851,8 +844,6 @@ int __cdecl FOG_CreateNewPoolSystem(D2PoolSystemStrc** ppPoolSystem, const char*
 
 unsigned short __cdecl sub_0052C170_AllocGameId();
 
-
-int __fastcall OBJRGN_AllocObjectControl(D2GameStrc* pGame); // 0x00546C60
 
 
 void __fastcall TASK_QueueGame(void* pTask, int nArg, unsigned int hGame); // 0x00564A00
@@ -1009,10 +1000,6 @@ const void* __cdecl sub_0052BFA0_GetData6E0568()
     return gData_006E0568;
 }
 
-
-void __fastcall CLIENTS_Release();                                                                          // 0x00537730
-
-void __fastcall SUNITPROXY_ClearGlobalItemCache();                                                          // 0x00537120
 
 extern unsigned short gwGameId;                                                                    // 0x00731000
 
