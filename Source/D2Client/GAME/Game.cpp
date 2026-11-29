@@ -3128,7 +3128,7 @@ int __stdcall GAME_ShowBetaScreens(int nArg)
                 wsprintfA(szPath, "%s\\ui\\betascreens\\%s", gszDataGlobal, gaBetaScreens[gnBetaScreenIndex].szName);
                 gaBetaScreens[gnBetaScreenIndex].pCelFile = ARCHIVE_LoadClientCellFile(szPath, 0);
                 gaBetaScreens[gnBetaScreenIndex].dwTick = GetTickCount();
-                D2Win_10177(gaBetaScreens[gnBetaScreenIndex].nAct);
+                PALETTE_LoadActPalette(gaBetaScreens[gnBetaScreenIndex].nAct);
             }
             memset(&tData, 0, sizeof(tData));
             tData.pCelFile = gaBetaScreens[gnBetaScreenIndex].pCelFile;
@@ -4241,7 +4241,7 @@ int __stdcall GAME_DrawEndGameScreen(int nUnused)
                 s_pEndGameCell = ARCHIVE_LoadClientCellFile(szPath, 0);
                 sprintf(szPalette, "%s\\Palette\\%s\\pal.dat", gszDataGlobal, szName);
                 sprintf(szPl2, "%s\\Palette\\%s\\pal.pl2", gszDataGlobal, szName);
-                D2Win_10028(szPalette, szPl2);
+                PALETTE_LoadPalettes(szPalette, szPl2);
             }
 
             if (!s_pEndGameOkCell)
@@ -5496,7 +5496,7 @@ void __cdecl GAME_LoadLoadingPalette()
     char szPalette[0x104];
     sprintf(szPalette, "%s\\Palette\\Loading\\pal.dat", gszDataGlobal);
     sprintf(szPl2, "%s\\Palette\\Loading\\pal.pl2", gszDataGlobal);
-    D2Win_10028(szPalette, szPl2);
+    PALETTE_LoadPalettes(szPalette, szPl2);
 }
 
 // 0x00455510

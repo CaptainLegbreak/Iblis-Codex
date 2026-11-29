@@ -415,7 +415,7 @@ struct D2WinTextBoxStrc;
 
 struct UnicodeChar;
 
-int __stdcall D2Win_10033(D2WinControlStrc* pControl, int nArg); // 0x004FA470
+int __stdcall CONTROL_SetActiveList(D2WinControlStrc* pControl, int nArg); // 0x004FA470
 
 void __fastcall sub_004FC720(D2WinControlStrc* pList, int nValue); // 0x004FC720
 
@@ -631,13 +631,13 @@ int __cdecl CHATDLG_DestroyGameListControls(); // 0x00444E20
 
 void __cdecl CHATDLG_CreateGatewayControls(); // 0x00440FC0
 
-int __fastcall D2Win_10015(); // 0x004F8FE0
+int __fastcall D2WIN_Init(); // 0x004F8FE0
 
-int __stdcall D2Win_10005(int nResolution); // 0x004F90A0
+int __stdcall D2WIN_SetResolution(int nResolution); // 0x004F90A0
 
 int __fastcall CHATDLG_RunChat(D2ConfigStrc* pInfo); // 0x00441B70
 
-int __fastcall D2Win_10016(); // 0x004FA550
+int __fastcall D2WIN_Shutdown(); // 0x004FA550
 
 extern D2WinControlInitStrc gtWaitInit; // 0x0070D3C0
 
@@ -2276,7 +2276,7 @@ void __fastcall CHATDLG_ShowMessage(const Unicode* pTitle, const Unicode* pText)
 // build: symbol ?CHATDLG_DestroyPopupControls@* 0x0043EA20
     CHATDLG_DestroyPopupControls();
     D2WinControlStrc* pControl = CHATDLG_CreateControl(0x25);
-    D2Win_10033(pControl, 0);
+    CONTROL_SetActiveList(pControl, 0);
     D2Win_10030_CONTROL_ToggleFourthFlag(pControl, 1);
     pControl = CHATDLG_CreateControl(0x27);
     D2Win_10030_CONTROL_ToggleFourthFlag(pControl, 1);
@@ -3097,7 +3097,7 @@ void __fastcall CHATDLG_ShowError(const Unicode* pText, D2LaunchCallback pfnDone
 {
     CHATDLG_DestroyPopupControls();
     D2WinControlStrc* pControl = CHATDLG_CreateControl(0x21);
-    D2Win_10033(pControl, 0);
+    CONTROL_SetActiveList(pControl, 0);
     D2Win_10030_CONTROL_ToggleFourthFlag(pControl, 1);
     pControl = CHATDLG_CreateControl(0x22);
     D2Win_10030_CONTROL_ToggleFourthFlag(pControl, 1);
@@ -3112,7 +3112,7 @@ void __fastcall CHATDLG_ShowTimedMessage(const Unicode* pText, D2LaunchCallback 
 {
     CHATDLG_DestroyPopupControls();
     D2WinControlStrc* pControl = CHATDLG_CreateControl(0x21);
-    D2Win_10033(pControl, 0);
+    CONTROL_SetActiveList(pControl, 0);
     D2Win_10030_CONTROL_ToggleFourthFlag(pControl, 1);
     pControl = CHATDLG_CreateControl(0x23);
     D2Win_10030_CONTROL_ToggleFourthFlag(pControl, 1);
@@ -3667,7 +3667,7 @@ void __cdecl CHATDLG_CreateGatewayControls()
 
     sub_004FFE10_SetTextA(gpChannelNameEdit, (const char*)GAME_GetChannelName());
     CONTROL_SetFocusedEditBox(static_cast<D2WinEditBoxStrc*>(gpChannelNameEdit));
-    D2Win_10082(static_cast<D2WinEditBoxStrc*>(gpChannelNameEdit));
+    EDITBOX_SelectAll(static_cast<D2WinEditBoxStrc*>(gpChannelNameEdit));
     D2Win_10053(static_cast<D2WinTextBoxStrc*>(gpChannelListBox), 0);
 // build: symbol ?CHATDLG_UpdateOkEnabled@* 0x0043E660
     CHATDLG_UpdateOkEnabled();
@@ -4300,10 +4300,10 @@ int __fastcall CHATDLG_RunChat(D2ConfigStrc* pInfo)
 int __fastcall CHATDLG_StartChat(D2ConfigStrc* pInfo)
 {
     gpCharInfo = pInfo;
-    D2Win_10015();
-    D2Win_10005(1);
+    D2WIN_Init();
+    D2WIN_SetResolution(1);
     CHATDLG_RunChat(pInfo);
-    D2Win_10016();
+    D2WIN_Shutdown();
     return gbDone;
 }
 
@@ -6110,7 +6110,7 @@ void __fastcall CHATDLG_ShowProfileDialog(const char* szText, int nA, int nB)
     else
     {
         CONTROL_SetFocusedEditBox(static_cast<D2WinEditBoxStrc*>(gpSubmitEditC));
-        D2Win_10082(static_cast<D2WinEditBoxStrc*>(gpSubmitEditC));
+        EDITBOX_SelectAll(static_cast<D2WinEditBoxStrc*>(gpSubmitEditC));
     }
     CHATDLG_SetPendingName(nA, nB, szText);
 }

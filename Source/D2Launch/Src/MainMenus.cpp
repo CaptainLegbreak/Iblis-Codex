@@ -196,7 +196,7 @@ void __cdecl MAINMENUS_DestroyControls(); // 0x0042F3F0
 
 int __stdcall CONTROL_SetFocusedEditBox(D2WinEditBoxStrc* pEditBox); // 0x004F91C0
 
-int __fastcall D2Win_10082(D2WinEditBoxStrc* pEditBox); // 0x004FDD00
+int __fastcall EDITBOX_SelectAll(D2WinEditBoxStrc* pEditBox); // 0x004FDD00
 
 int __fastcall D2Win_StopMessageLoop(); // 0x004F9190
 
@@ -1188,7 +1188,7 @@ void __cdecl MAINMENUS_PlayIntroVideos();                                       
 
 int __fastcall CHARSEL_InitFuncTable(D2ConfigStrc* pRecord);                                     // 0x0043B7A0
 
-int __fastcall D2Win_10015();                                                                               // 0x004F8FE0
+int __fastcall D2WIN_Init();                                                                               // 0x004F8FE0
 
 int __stdcall CURSOR_SetCellFile(D2CelFileStrc* pCellFile);                                                 // 0x004F9160
 
@@ -1224,8 +1224,8 @@ extern D2WinControlStrc* gpControl_007795B0; // 0x007795B0
 extern D2WinControlStrc* gpControl_007795B8; // 0x007795B8
 extern D2WinControlStrc* gpControl_007795C4; // 0x007795C4
 extern D2WinControlStrc* gpControl_007795CC; // 0x007795CC
-extern "C" int __fastcall D2Win_10106(D2WinControlStrc*); // 0x00500310
-int __fastcall D2Win_10104(D2WinAnimImageStrc* ptAnim); // 0x00500340
+extern "C" int __fastcall IMAGE_GetAnimType(D2WinControlStrc*); // 0x00500310
+int __fastcall IMAGE_StartAnim(D2WinAnimImageStrc* ptAnim); // 0x00500340
 extern "C" void __fastcall BUTTON_SetIsPressed(D2WinControlStrc*, int); // 0x005009A0
 const char* __stdcall Name(D2FuncRecordStrc* pRecord, int nIndex); // 0x005180A0
 extern "C" __declspec(dllimport) int __stdcall FindNextFileA(void* hFindFile, D2FindDataStrc* pFindData); // 0x006CC1C8
@@ -1557,7 +1557,7 @@ void __cdecl MAINMENUS_Reset()
     }
     CHARSEL_FreeCharList();
     CHARSEL_FreeCache();
-    D2Win_10029(1);
+    D2WIN_SetDrawCursor(1);
 }
 
 // 0x0042F540
@@ -1573,7 +1573,7 @@ void __fastcall MAINMENUS_ShowMessageBox(const Unicode* pTitle, const Unicode* p
     case 1:
     {
         D2WinControlStrc* pControl = MAINMENUS_CreateFromTemplate(0xE7);
-        D2Win_10033(pControl, 1);
+        CONTROL_SetActiveList(pControl, 1);
         D2Win_10030_CONTROL_ToggleFourthFlag(pControl, 1);
         gatControlTemplates[0x11A].nStringId = nButton1StringId;
         if (bFlag2)
@@ -1588,7 +1588,7 @@ void __fastcall MAINMENUS_ShowMessageBox(const Unicode* pTitle, const Unicode* p
     case 2:
     {
         D2WinControlStrc* pControl = MAINMENUS_CreateFromTemplate(0x119);
-        D2Win_10033(pControl, 1);
+        CONTROL_SetActiveList(pControl, 1);
         D2Win_10030_CONTROL_ToggleFourthFlag(pControl, 1);
         gatControlTemplates[0x11B].nStringId = nButton1StringId;
         gatControlTemplates[0x11B].nFlags = bFlag1 ? 0xD : 0;
@@ -1632,14 +1632,14 @@ void __cdecl MAINMENUS_ShowConnectingPopup()
     if (gbFeCharPalette)
     {
         pControlA = MAINMENUS_CreateFromTemplate(0xF7);
-        D2Win_10033(pControlA, 0);
+        CONTROL_SetActiveList(pControlA, 0);
         pControlB = MAINMENUS_CreateFromTemplate(0xFA);
         pControlC = MAINMENUS_CreateFromTemplate(0xF9);
     }
     else
     {
         pControlA = MAINMENUS_CreateFromTemplate(0xDE);
-        D2Win_10033(pControlA, 0);
+        CONTROL_SetActiveList(pControlA, 0);
         pControlB = MAINMENUS_CreateFromTemplate(0xDF);
         pControlC = MAINMENUS_CreateFromTemplate(0xE0);
     }
@@ -1656,7 +1656,7 @@ int __stdcall MAINMENUS_ShowCantConnect(SMSGHANDLER_PARAMS* pMsg)
     gpfnGatewayDone = MAINMENUS_SetDone;
     MAINMENUS_DestroyControls();
     D2WinControlStrc* pControl = MAINMENUS_CreateFromTemplate(0xDE);
-    D2Win_10033(pControl, 1);
+    CONTROL_SetActiveList(pControl, 1);
     D2Win_10030_CONTROL_ToggleFourthFlag(pControl, 1);
     D2WinControlStrc* pControlB = MAINMENUS_CreateFromTemplate(0xFD);
     D2Win_10030_CONTROL_ToggleFourthFlag(pControlB, 1);
@@ -1674,7 +1674,7 @@ void __cdecl sub_0042F800_CreateControls()
     gfMenusDone = 0;
 // build: symbol ?MAINMENUS_CreateFromTemplate@* 0x0042F3A0
     D2WinControlStrc* pControlA = MAINMENUS_CreateFromTemplate(0xDE);
-    D2Win_10033(pControlA, 0);
+    CONTROL_SetActiveList(pControlA, 0);
     D2Win_10030_CONTROL_ToggleFourthFlag(pControlA, 1);
     D2WinControlStrc* pControlB = MAINMENUS_CreateFromTemplate(0xFC);
     D2Win_10030_CONTROL_ToggleFourthFlag(pControlB, 1);
@@ -1822,7 +1822,7 @@ void __cdecl MAINMENUS_CreateVideoScreen()
     sub_00526320_ToUnicode((Unicode*)wszText, szText, 0x200);
     sub_004FC9B0_SetText(pControl, (Unicode*)wszText, 4, 0, 0);
     sub_004FC9B0_SetText(pControl, D2LANG_GetStringFromTblIndex(0x13F1), 4, 0, 0);
-    D2Win_10029(0);
+    D2WIN_SetDrawCursor(0);
 // build: symbol ?D2SOUND_GetOptionsMusicOption@* 0x00514D80
     if (D2SOUND_GetOptionsMusicOption())
         D2SOUND_10034(1);
@@ -2154,7 +2154,7 @@ int __stdcall MAINMENUS_ScrollDown(int nArg)
 void __cdecl sub_00430520_CreateControls()
 {
     D2WinControlStrc* pControl = MAINMENUS_CreateFromTemplate(0xCD);
-    D2Win_10033(pControl, 1);
+    CONTROL_SetActiveList(pControl, 1);
     D2Win_10030_CONTROL_ToggleFourthFlag(pControl, 1);
     D2WinControlStrc* pControl2 = MAINMENUS_CreateFromTemplate(0xCE);
     D2Win_10030_CONTROL_ToggleFourthFlag(pControl2, 1);
@@ -2842,7 +2842,7 @@ void __fastcall MAINMENUS_CreateExpansionDiscPopup(int bFlag)
 {
     MAINMENUS_DestroyControls();
     D2WinControlStrc* pControl = MAINMENUS_CreateFromTemplate(0xDE);
-    D2Win_10033(pControl, 1);
+    CONTROL_SetActiveList(pControl, 1);
     D2Win_10030_CONTROL_ToggleFourthFlag(pControl, 1);
     D2WinControlStrc* pControl2 = MAINMENUS_CreateFromTemplate(0x3C);
     D2Win_10030_CONTROL_ToggleFourthFlag(pControl2, 1);
@@ -2968,7 +2968,7 @@ static void __stdcall MAINMENUS_PlayVideo(int nArg, const char* szFormat)
     MAINMENUS_Reset();
     MAINMENUS_DestroyControls();
     MAINMENUS_FlushInput();
-    if (D2Win_10003())
+    if (D2WIN_PlayCutscene())
     {
         int nMode = 0;
         if (!sub_0040EB10())
@@ -2983,7 +2983,7 @@ static void __stdcall MAINMENUS_PlayVideo(int nArg, const char* szFormat)
         MAINMENUS_BuildLocalizedVideoPath(szPath, szFormat, szSize);
 // build: symbol ?WINDOW_OpenSmackCutscene@* 0x004F5D90
         WINDOW_OpenSmackCutscene(szPath, nMode, 0);
-        D2Win_10004(1);
+        D2WIN_EndCutscene(1);
     }
     MAINMENUS_FlushInput();
     MAINMENUS_ShowLevelScreen(nArg);
@@ -3024,7 +3024,7 @@ void __cdecl MAINMENUS_CreateArchivePopup()
 {
     MAINMENUS_DestroyControls();
     D2WinControlStrc* pControl = MAINMENUS_CreateFromTemplate(0xD6);
-    D2Win_10033(pControl, 1);
+    CONTROL_SetActiveList(pControl, 1);
     D2Win_10030_CONTROL_ToggleFourthFlag(pControl, 1);
     pControl = MAINMENUS_CreateFromTemplate(0x3A);
     D2Win_10030_CONTROL_ToggleFourthFlag(pControl, 1);
@@ -3176,7 +3176,7 @@ int __stdcall MAINMENUS_CreateTcpIpScreen(int nArg)
     MAINMENUS_ReadPaletteFiles("palette\\sky\\pal.dat", "palette\\sky\\pal.pl2");
     sub_004F95C0_ControlDestroy(&gpControl_00779344);
     D2WinControlStrc* pControl = MAINMENUS_CreateFromTemplate(0x10F);
-    D2Win_10033(pControl, 0);
+    CONTROL_SetActiveList(pControl, 0);
     MAINMENUS_CreateFromTemplate(0x10E);
     pControl = MAINMENUS_CreateFromTemplate(0x10C);
     sub_004FD060_SetText(pControl, D2LANG_GetStringFromTblIndex(0x2B1F));
@@ -3185,7 +3185,7 @@ int __stdcall MAINMENUS_CreateTcpIpScreen(int nArg)
         SRegLoadString("Diablo II", "LastTcpIp", 0, gszLastTcpIpAddress, 0x100);
     sub_004FFE10_SetTextA(gpAddressEdit, gszLastTcpIpAddress);
     CONTROL_SetFocusedEditBox(static_cast<D2WinEditBoxStrc*>(gpAddressEdit));
-    D2Win_10082(static_cast<D2WinEditBoxStrc*>(gpAddressEdit));
+    EDITBOX_SelectAll(static_cast<D2WinEditBoxStrc*>(gpAddressEdit));
     sub_004FA450_SetActive(MAINMENUS_CreateFromTemplate(0x110));
     MAINMENUS_CreateFromTemplate(0x111);
     return 1;
@@ -3780,7 +3780,7 @@ void __fastcall MAINMENUS_ShowTwoTexts(const Unicode* pText1, const Unicode* pTe
 {
     MAINMENUS_DestroyControls();
     D2WinControlStrc* pControl = MAINMENUS_CreateFromTemplate(0xE7);
-    D2Win_10033(pControl, 1);
+    CONTROL_SetActiveList(pControl, 1);
     D2Win_10030_CONTROL_ToggleFourthFlag(pControl, 1);
     D2WinControlStrc* pOther = MAINMENUS_CreateFromTemplate(0xE8);
     D2Win_10030_CONTROL_ToggleFourthFlag(pOther, 1);
@@ -3798,7 +3798,7 @@ void __fastcall MAINMENUS_ShowThreeTexts(const Unicode* pText1, const Unicode* p
 {
     MAINMENUS_DestroyControls();
     D2WinControlStrc* pControl = MAINMENUS_CreateFromTemplate(0xEB);
-    D2Win_10033(pControl, 1);
+    CONTROL_SetActiveList(pControl, 1);
     D2Win_10030_CONTROL_ToggleFourthFlag(pControl, 1);
     D2WinControlStrc* pOther = MAINMENUS_CreateFromTemplate(0xEC);
     D2Win_10030_CONTROL_ToggleFourthFlag(pOther, 1);
@@ -3827,7 +3827,7 @@ void __fastcall MAINMENUS_ShowFourTexts(const Unicode* pText1, const Unicode* pT
 {
     MAINMENUS_DestroyControls();
     D2WinControlStrc* pControl = MAINMENUS_CreateFromTemplate(0xF1);
-    D2Win_10033(pControl, 1);
+    CONTROL_SetActiveList(pControl, 1);
     D2Win_10030_CONTROL_ToggleFourthFlag(pControl, 1);
     D2WinControlStrc* pOther = MAINMENUS_CreateFromTemplate(0xF2);
     D2Win_10030_CONTROL_ToggleFourthFlag(pOther, 1);
@@ -3856,14 +3856,14 @@ inline void __fastcall MAINMENUS_ShowMessage(const Unicode* pText, D2LaunchDoneF
     if (gbFeCharPalette)
     {
         pFrame = MAINMENUS_CreateFromTemplate(0xF7);
-        D2Win_10033(pFrame, 1);
+        CONTROL_SetActiveList(pFrame, 1);
         pButton = MAINMENUS_CreateFromTemplate(nArg ? 0xF8 : 0xFA);
         pTextBox = MAINMENUS_CreateFromTemplate(0xF9);
     }
     else
     {
         pFrame = MAINMENUS_CreateFromTemplate(0xDE);
-        D2Win_10033(pFrame, 1);
+        CONTROL_SetActiveList(pFrame, 1);
         pButton = MAINMENUS_CreateFromTemplate(nArg ? 0xE1 : 0xDF);
         pTextBox = MAINMENUS_CreateFromTemplate(0xE0);
     }
@@ -3891,7 +3891,7 @@ void __fastcall MAINMENUS_ShowTextBox(const Unicode* pText, D2LaunchDoneFn pfnDo
 {
     MAINMENUS_DestroyControls();
     D2WinControlStrc* pControl = MAINMENUS_CreateFromTemplate(0xF7);
-    D2Win_10033(pControl, 1);
+    CONTROL_SetActiveList(pControl, 1);
     D2Win_10030_CONTROL_ToggleFourthFlag(pControl, 1);
     D2WinControlStrc* pOther = MAINMENUS_CreateFromTemplate(0xFA);
     D2Win_10030_CONTROL_ToggleFourthFlag(pOther, 1);
@@ -4136,17 +4136,17 @@ int __stdcall MAINMENUS_OnLoginChanged(int nArg)
 // 0x00433BF0
 int __stdcall MAINMENUS_SelectCharacterClass(D2MenuCallbackArgStrc* pArg)
 {
-    int nImageState = D2Win_10106(pArg->pControl);
+    int nImageState = IMAGE_GetAnimType(pArg->pControl);
 // build: symbol ?FOG_IsExpansion@* 0x00408F20
     if (FOG_IsExpansion())
     {
         for (int i = 0; i < 7; ++i)
-            if (!D2Win_10104(static_cast<D2WinAnimImageStrc*>(gapClassImages[i]))) return 0;
+            if (!IMAGE_StartAnim(static_cast<D2WinAnimImageStrc*>(gapClassImages[i]))) return 0;
     }
     else
     {
         for (int i = 0; i < 5; ++i)
-            if (!D2Win_10104(static_cast<D2WinAnimImageStrc*>(gapClassImages[i]))) return 0;
+            if (!IMAGE_StartAnim(static_cast<D2WinAnimImageStrc*>(gapClassImages[i]))) return 0;
     }
 // build: symbol ?gnTextSentinel@* 0x0070CB80
     int nPreviousClass = gnTextSentinel;
@@ -4342,7 +4342,7 @@ int __cdecl MAINMENUS_PromptPlayDisc()
     MAINMENUS_DestroyControls();
 // build: symbol ?MAINMENUS_CreateFromTemplate@* 0x0042F3A0
     D2WinControlStrc* pControl = MAINMENUS_CreateFromTemplate(0xDE);
-    D2Win_10033(pControl, 1);
+    CONTROL_SetActiveList(pControl, 1);
     D2Win_10030_CONTROL_ToggleFourthFlag(pControl, 1);
     D2WinControlStrc* pControl2 = MAINMENUS_CreateFromTemplate(0x3C);
     D2Win_10030_CONTROL_ToggleFourthFlag(pControl2, 1);
@@ -4798,10 +4798,10 @@ int __fastcall MAINMENUS_JoinGame(const char* szGameName, unsigned short wFlags,
 // 0x00434D90
 int __stdcall MAINMENUS_PlayIntroAndLeave(int nArg)
 {
-// build: symbol ?D2Win_10003@* 0x004F9050
-    if (D2Win_10003())
+// build: symbol ?D2WIN_PlayCutscene@* 0x004F9050
+    if (D2WIN_PlayCutscene())
         MAINMENUS_PlayIntroVideo();
-    D2Win_10004(1);
+    D2WIN_EndCutscene(1);
     MAINMENUS_CreateVideoScreen();
     return 1;
 }
@@ -4932,7 +4932,7 @@ void __fastcall MAINMENUS_ShowExpansionMessage(const Unicode* pText, D2LaunchDon
 {
     MAINMENUS_DestroyControls();
     D2WinControlStrc* pFrame = MAINMENUS_CreateFromTemplate(0xDE);
-    D2Win_10033(pFrame, 1);
+    CONTROL_SetActiveList(pFrame, 1);
     D2WinControlStrc* pButton = MAINMENUS_CreateFromTemplate(nArg ? 0xE1 : 0xDF);
     D2WinControlStrc* pTextBox = MAINMENUS_CreateFromTemplate(0xE0);
     D2Win_10030_CONTROL_ToggleFourthFlag(pFrame, 1);
@@ -4956,10 +4956,10 @@ void __cdecl MAINMENUS_PlayIntroVideos()
 {
 // build: symbol ?gpLaunchRecord@* 0x007795D4
     D2_ASSERT(!gpLaunchRecord->bIntroPlayed, 0x8D4);
-    D2Win_10029(0);
+    D2WIN_SetDrawCursor(0);
     MAINMENUS_Reset();
     MAINMENUS_FlushInput();
-    if (D2Win_10003())
+    if (D2WIN_PlayCutscene())
     {
         if (!sub_0040EB10())
         {
@@ -4988,7 +4988,7 @@ void __cdecl MAINMENUS_PlayIntroVideos()
                 MAINMENUS_PlayIntro();
         }
     }
-    D2Win_10004(1);
+    D2WIN_EndCutscene(1);
     MAINMENUS_CreateVideoScreen();
 }
 
@@ -5189,7 +5189,7 @@ int __fastcall MAINMENUS_RunFrontEnd(D2ConfigStrc* pRecord)
 {
 // build: symbol ?gpLaunchRecord@* 0x007795D4
     gpLaunchRecord = pRecord;
-    D2Win_10015();
+    D2WIN_Init();
 // build: symbol ?FOG_IsExpansion@* 0x00408F20
     D2_ASSERT(STRTABLE_LoadStringTables(sub_004FAC80(FOG_IsExpansion()), 0), 0x125A);
     MAINMENUS_LoadFrontEndCells();

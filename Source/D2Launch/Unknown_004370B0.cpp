@@ -514,7 +514,7 @@ void __cdecl MAINMENUS_CreateStatusScreen()
     MAINMENUS_DestroyControls();
     MAINMENUS_SetGatewayFlag(0x1);
     D2WinControlStrc* pFrame = MAINMENUS_CreateFromTemplate(0xE2);
-    D2Win_10033(pFrame, 0x0);
+    CONTROL_SetActiveList(pFrame, 0x0);
     D2Win_10030_CONTROL_ToggleFourthFlag(pFrame, 0x1);
     D2WinControlStrc* pOther = MAINMENUS_CreateFromTemplate(0xE3);
     D2Win_10030_CONTROL_ToggleFourthFlag(pOther, 0x1);

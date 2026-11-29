@@ -2000,7 +2000,7 @@ int __stdcall WINMAIN_LauncherRun(void* hInstance, D2ConfigStrc* pRecord)
         return 0;
     if (!GAME_LoadLngModule())
         return 0;
-    D2Win_10015();
+    D2WIN_Init();
     D2Win_10014_SetWndProc((WNDPROC)SCMD_WindowProc);
 // build: symbol ?FOG_IsExpansion@* 0x00408F20
     if (!STRTABLE_LoadStringTables(sub_004FAC80(FOG_IsExpansion()), 0))
