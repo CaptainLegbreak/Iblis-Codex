@@ -4104,3 +4104,6 @@ int __fastcall AUTOMAP_RequestAtNearTarget(D2UnitStrc* pUnit, int nArg, int nArg
 }
 
 #include "gen/data/Source/D2Client/UI/automap.inc"
+
+int gnAutomapBaseX; // 0x007A5188
+int gnAutomapBaseY; // 0x007A518C
