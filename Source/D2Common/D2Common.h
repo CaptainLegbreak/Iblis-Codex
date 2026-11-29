@@ -126,13 +126,13 @@ extern const int gnWallTileTypeRemap[6][7]; // 0x006EF578
 extern int DATATBLS_LoadFromBin; // 0x00744308
 extern int __fastcall sub_00674200_IsValid(D2DrlgLevelStrc* pLevel, int nX, int nY); // 0x00674200
 extern int __fastcall DRLGGRID_GetGridEntry(D2DrlgGridStrc* pGrid, int nX, int nY); // 0x0067C570
-extern int gaBarricadeCliffBorderIds[][2]; // 0x006F06F0
-extern int gaBorderIndices[]; // 0x006F0FD0
-extern int gaBorderIndicesByDelta[]; // 0x006F1088
-extern int gaBorderLevelPrestIds[][4]; // 0x006F0630
-extern int gnDirectionDiffTable[]; // 0x006EB548
+extern const int gaBarricadeCliffBorderIds[][2]; // 0x006F06F0
+extern const int gaBorderIndices[]; // 0x006F0FD0
+extern const int gaBorderIndicesByDelta[]; // 0x006F1088
+extern const int gaBorderLevelPrestIds[][4]; // 0x006F0630
+extern const int gnDirectionDiffTable[]; // 0x006EB548
 extern int gnHirelingTxtRecordCount; // 0x0096BDD4
-extern int gnItemSetStatesBySetIndex[5]; // 0x006E90B8
+extern const int gnItemSetStatesBySetIndex[5]; // 0x006E90B8
 extern int gnObjectsTxtRecordCount; // 0x0096D474
 extern int gnShrinesTxtRecordCount; // 0x0096D46C
 extern int gnSkillsCalcFunctions; // 0x007457AC

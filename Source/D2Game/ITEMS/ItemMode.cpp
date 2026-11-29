@@ -3614,7 +3614,7 @@ typedef int (__stdcall* FARPROC)();
 
 typedef void (__fastcall* EventCallbackFunction)(D2GameStrc* pGame, D2UnitStrc* pUnit);
 
-extern EventCallbackFunction gpfnItemEventFunctions[15]; // 0x006E117C
+extern const EventCallbackFunction gpfnItemEventFunctions[15]; // 0x006E117C
 
 extern "C" __declspec(dllimport) int __stdcall IsBadCodePtr(FARPROC lpfn); // 0x006CC34C
 

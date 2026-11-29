@@ -116,7 +116,7 @@ typedef int(__stdcall* FARPROC)();
 
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
 
-extern PartyCommandFunc gpfnPartyCommands[10]; // 0x006E2218
+extern const PartyCommandFunc gpfnPartyCommands[10]; // 0x006E2218
 
 
 

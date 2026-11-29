@@ -18,7 +18,7 @@ struct D2LvlPrestTxt;
 
 struct D2OutdoorOffsetStrc { int nX; int nY; };
 
-extern D2OutdoorOffsetStrc gaOutLinkVisOffsets[]; // 0x006F05D8
+extern const D2OutdoorOffsetStrc gaOutLinkVisOffsets[]; // 0x006F05D8
 
 int __fastcall DRLGROOM_AreXYInsideCoordinates(D2DrlgCoordStrc* pDrlgCoord, int nX, int nY); // 0x0066B980
 

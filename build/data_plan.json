@@ -81915,7 +81915,7 @@
    "file": "Source/D2Game/ITEMS/ItemMode.cpp",
    "form": "declared",
    "fwd": null,
-   "head": "extern EventCallbackFunction gpfnItemEventFunctions[15] = ",
+   "head": "extern const EventCallbackFunction gpfnItemEventFunctions[15] = ",
    "model": {
     "elem": {
      "fn": true,
@@ -83007,7 +83007,7 @@
    "fill": 103,
    "form": "declared",
    "fwd": null,
-   "head": "extern D2PacketTableStrc sgcptIncomingMessageChart[103] = ",
+   "head": "extern const D2PacketTableStrc sgcptIncomingMessageChart[103] = ",
    "model": {
     "elem": {
      "k": "struct",
@@ -87666,7 +87666,7 @@
    "fill": 20,
    "form": "declared",
    "fwd": null,
-   "head": "extern D2PlayerModeChartStrc gaPlayerModeChart[20] = ",
+   "head": "extern const D2PlayerModeChartStrc gaPlayerModeChart[20] = ",
    "model": {
     "elem": {
      "k": "struct",
@@ -92912,7 +92912,7 @@
    "fill": 16,
    "form": "declared",
    "fwd": null,
-   "head": "extern D2MonsterModeInfo gMonsterModeInfo[16] = ",
+   "head": "extern const D2MonsterModeInfo gMonsterModeInfo[16] = ",
    "model": {
     "elem": {
      "k": "struct",
@@ -94392,7 +94392,7 @@
    "file": "Source/D2Game/PLAYER/PartyScreen.cpp",
    "form": "declared",
    "fwd": null,
-   "head": "extern PartyCommandFunc gpfnPartyCommands[10] = ",
+   "head": "extern const PartyCommandFunc gpfnPartyCommands[10] = ",
    "model": {
     "elem": {
      "fn": true,
@@ -96302,7 +96302,7 @@
    "fill": 16,
    "form": "declared",
    "fwd": null,
-   "head": "extern D2MonModeInfoTableStrc gtMonsterModeEventPolicies[16] = ",
+   "head": "extern const D2MonModeInfoTableStrc gtMonsterModeEventPolicies[16] = ",
    "model": {
     "elem": {
      "k": "struct",
@@ -108347,7 +108347,7 @@
    "fill": 5,
    "form": "declared",
    "fwd": null,
-   "head": "extern D2AnimModeStatBasePercentageStrc gaAnimModeStatBasePercentage[5] = ",
+   "head": "extern const D2AnimModeStatBasePercentageStrc gaAnimModeStatBasePercentage[5] = ",
    "model": {
     "elem": {
      "k": "struct",
@@ -108491,7 +108491,7 @@
    "fill": 14,
    "form": "declared",
    "fwd": null,
-   "head": "extern int gaClassesWeaponFrameBonus[14][7] = ",
+   "head": "extern const int gaClassesWeaponFrameBonus[14][7] = ",
    "model": {
     "elem": {
      "elem": {
@@ -108729,7 +108729,7 @@
    "file": "Source/D2Common/ITEMS/Items.cpp",
    "form": "declared",
    "fwd": null,
-   "head": "extern int gnItemSetStatesBySetIndex[5] = ",
+   "head": "extern const int gnItemSetStatesBySetIndex[5] = ",
    "model": {
     "elem": {
      "k": "prim",
@@ -115682,7 +115682,7 @@
    "fill": 12,
    "form": "declared",
    "fwd": null,
-   "head": "extern int gaBorderLevelPrestIds[12][4] = ",
+   "head": "extern const int gaBorderLevelPrestIds[12][4] = ",
    "model": {
     "elem": {
      "elem": {
@@ -115718,7 +115718,7 @@
    "fill": 46,
    "form": "declared",
    "fwd": null,
-   "head": "extern int gaBorderIndices[46] = ",
+   "head": "extern const int gaBorderIndices[46] = ",
    "model": {
     "elem": {
      "k": "prim",
@@ -116152,7 +116152,7 @@
    "fill": 64,
    "form": "declared",
    "fwd": null,
-   "head": "extern int gnDirectionDiffTable[64] = ",
+   "head": "extern const int gnDirectionDiffTable[64] = ",
    "model": {
     "elem": {
      "k": "prim",
@@ -116183,7 +116183,7 @@
    "fill": 18,
    "form": "declared",
    "fwd": null,
-   "head": "extern int gaOffsetForPathType[18] = ",
+   "head": "extern const int gaOffsetForPathType[18] = ",
    "model": {
     "elem": {
      "k": "prim",
@@ -116214,7 +116214,7 @@
    "fill": 18,
    "form": "declared",
    "fwd": null,
-   "head": "extern int gaPathTypeFlags[18] = ",
+   "head": "extern const int gaPathTypeFlags[18] = ",
    "model": {
     "elem": {
      "k": "prim",
@@ -116829,7 +116829,7 @@
    "file": "Source/D2Common/Unknown_0064FAD0.cpp",
    "form": "declared",
    "fwd": null,
-   "head": "extern int gaTanToDirectionTable[128 * 3] = ",
+   "head": "extern const int gaTanToDirectionTable[128 * 3] = ",
    "model": {
     "elem": {
      "k": "prim",
@@ -131941,7 +131941,7 @@
    "fill": 14,
    "form": "declared",
    "fwd": null,
-   "head": "extern D2TileGroupStrc gaTileGroups[14] = ",
+   "head": "extern const D2TileGroupStrc gaTileGroups[14] = ",
    "model": {
     "elem": {
      "k": "struct",
@@ -136429,7 +136429,7 @@
    "fill": 4,
    "form": "declared",
    "fwd": null,
-   "head": "extern D2OutdoorOffsetStrc gaOutLinkVisOffsets[4] = ",
+   "head": "extern const D2OutdoorOffsetStrc gaOutLinkVisOffsets[4] = ",
    "model": {
     "elem": {
      "k": "struct",
@@ -136750,7 +136750,7 @@
    "fill": 12,
    "form": "declared",
    "fwd": null,
-   "head": "extern int gaBarricadeCliffBorderIds[12][2] = ",
+   "head": "extern const int gaBarricadeCliffBorderIds[12][2] = ",
    "model": {
     "elem": {
      "elem": {
@@ -136786,7 +136786,7 @@
    "fill": 41,
    "form": "declared",
    "fwd": null,
-   "head": "extern int gaBorderIndicesByDelta[41] = ",
+   "head": "extern const int gaBorderIndicesByDelta[41] = ",
    "model": {
     "elem": {
      "k": "prim",
