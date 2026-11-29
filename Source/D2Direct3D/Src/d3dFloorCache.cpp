@@ -23,9 +23,6 @@ struct D2FloorSetStrc { int count; char unknown[20]; D2FloorEntryStrc* entries; 
 
 void __fastcall D3DCORE_LogDDrawError(const char* szWhere, int hResult); // 0x006B20E0
 
-D2FloorPoolEntryStrc* __fastcall D3DFLOORCACHE_FloorCacheUnlink(D2FloorPoolStrc* pList); // 0x006BB1F0
-
-
 D2FloorPoolEntryStrc* __fastcall D3DFLOORCACHE_FloorCacheUnlink(D2FloorPoolStrc* pList, int nIndex); // 0x006BB1F0
 
 #define FLOORCACHE_RELEASE(p) if (p) { p->lpVtbl->Release((D2ComObject006BB640Strc*)p); p = 0; }
@@ -391,11 +388,11 @@ void __fastcall D3DFLOORCACHE_FloorCacheEvict(D2FloorPoolStrc* pPool)
 }
 
 // 0x006BB390
-void __fastcall D3DFLOORCACHE_FloorCacheRelease(D2FloorPoolStrc* pList)
+void __fastcall D3DFLOORCACHE_FloorCacheRelease(D2FloorPoolStrc* pList, int nIndex)
 {
     if (pList->nInUse)
     {
-        D2FloorPoolEntryStrc* pNode = D3DFLOORCACHE_FloorCacheUnlink(pList);
+        D2FloorPoolEntryStrc* pNode = D3DFLOORCACHE_FloorCacheUnlink(pList, nIndex);
         if (pNode)
         {
             if (pNode->pOwner)
