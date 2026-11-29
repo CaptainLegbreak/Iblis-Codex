@@ -1277,7 +1277,7 @@ D2UnitStrc* __fastcall AIUTIL_TargetCallback_Ubers(D2GameStrc* pGame, D2UnitStrc
 }
 
 // 0x005DD220
-int __fastcall AIUTIL_CheckAiControlFlag(D2AiControlStrc* pAiControl, unsigned short nFlag)
+inline int __fastcall AIUTIL_CheckAiControlFlag(D2AiControlStrc* pAiControl, unsigned short nFlag)
 {
     if (pAiControl->nAiFlags & nFlag)
     {
@@ -1287,7 +1287,7 @@ int __fastcall AIUTIL_CheckAiControlFlag(D2AiControlStrc* pAiControl, unsigned s
 }
 
 // 0x005DD230
-void __fastcall AIUTIL_ToggleAiControlFlag(D2AiControlStrc* pAiControl, unsigned short nFlag, int bSet)
+inline void __fastcall AIUTIL_ToggleAiControlFlag(D2AiControlStrc* pAiControl, unsigned short nFlag, int bSet)
 {
     if (bSet)
     {

@@ -799,7 +799,7 @@ static int __stdcall MONSTERUNIQUE_RollNonChampionUMod(D2GameStrc* pGame, D2Unit
 }
 
 // 0x005A0120
-unsigned char* __fastcall MONSTERUNIQUE_GetUMods(D2UnitStrc* pUnit)
+inline unsigned char* __fastcall MONSTERUNIQUE_GetUMods(D2UnitStrc* pUnit)
 {
     D2MonsterDataStrc* pMonsterData = (pUnit && pUnit->dwUnitType == UNIT_MONSTER) ? pUnit->pMonsterData : 0;
     if (!pMonsterData)
@@ -810,8 +810,7 @@ unsigned char* __fastcall MONSTERUNIQUE_GetUMods(D2UnitStrc* pUnit)
 }
 
 // 0x005A0260
-// noinline: MONSTERUNIQUE_PromoteToChampion (0x005A48C0) and D2GAME_SpawnSuperUnique (0x005A49B0) call it; the image calls it out of line there
-__declspec(noinline) int __fastcall MONSTERUNIQUE_GetUModCount(unsigned char* pUMods)
+int __fastcall MONSTERUNIQUE_GetUModCount(unsigned char* pUMods)
 {
     int nCount;
     for (nCount = 0; nCount < 9; nCount++, pUMods++)
@@ -1120,7 +1119,7 @@ int __fastcall MONSTERUNIQUE_UMod8_Resistant(D2UnitStrc* pUnit, int nUMod, int b
 }
 
 // 0x005A0140
-unsigned short __fastcall MONSTERUNIQUE_GetNameSeed(D2UnitStrc* pUnit)
+inline unsigned short __fastcall MONSTERUNIQUE_GetNameSeed(D2UnitStrc* pUnit)
 {
     D2MonsterDataStrc* pMonsterData = (pUnit && pUnit->dwUnitType == UNIT_MONSTER) ? pUnit->pMonsterData : 0;
     if (!pMonsterData)
@@ -1171,7 +1170,7 @@ void __fastcall MONSTERUNIQUE_ToggleMonTypeFlag(D2UnitStrc* pUnit, unsigned shor
 }
 
 // 0x005A01E0
-short __fastcall MONSTERUNIQUE_GetBossHcIdx(D2UnitStrc* pUnit)
+inline short __fastcall MONSTERUNIQUE_GetBossHcIdx(D2UnitStrc* pUnit)
 {
     D2MonsterDataStrc* pMonsterData = (pUnit && pUnit->dwUnitType == UNIT_MONSTER) ? pUnit->pMonsterData : 0;
     if (!pMonsterData)
@@ -1945,7 +1944,7 @@ static D2MissilesTxt* SKILLS_GetMissilesTxtRecordFromUnit(D2UnitStrc* pMissile)
     return 0;
 }
 
-static int UNITS_GetXPositionInline(D2UnitStrc* pUnit)
+static inline int UNITS_GetXPositionInline(D2UnitStrc* pUnit)
 {
     switch (pUnit->dwUnitType)
     {
@@ -1958,7 +1957,7 @@ static int UNITS_GetXPositionInline(D2UnitStrc* pUnit)
     return pUnit->pDynamicPath ? PATH_GetXPosition(pUnit->pDynamicPath) : 0;
 }
 
-static int UNITS_GetYPositionInline(D2UnitStrc* pUnit)
+static inline int UNITS_GetYPositionInline(D2UnitStrc* pUnit)
 {
     switch (pUnit->dwUnitType)
     {
@@ -1971,7 +1970,7 @@ static int UNITS_GetYPositionInline(D2UnitStrc* pUnit)
     return pUnit->pDynamicPath ? PATH_GetYPosition(pUnit->pDynamicPath) : 0;
 }
 
-static D2MonsterDataStrc* MONSTERUNIQUE_GetMonsterDataInline(D2UnitStrc* pUnit)
+static inline D2MonsterDataStrc* MONSTERUNIQUE_GetMonsterDataInline(D2UnitStrc* pUnit)
 {
     if (pUnit && pUnit->dwUnitType == UNIT_MONSTER)
     {
@@ -2222,7 +2221,7 @@ void __fastcall MONSTERUNIQUE_ApplyMissileElementalDamage(D2GameStrc* pGame, D2U
     }
 }
 
-static D2MonStatsTxt* MONSTERMODE_GetMonStatsTxtRecordFromUnit(D2UnitStrc* pUnit)
+static inline D2MonStatsTxt* MONSTERMODE_GetMonStatsTxtRecordFromUnit(D2UnitStrc* pUnit)
 {
     if (pUnit && pUnit->dwClassId >= 0 && pUnit->dwClassId < sgptDataTables->nMonStatsTxtRecordCount)
     {
@@ -2318,7 +2317,7 @@ extern MONUMODFUNC gpfnSrvUModCallbacks[][6]; // 0x0073C0B8
 
 int __fastcall MONSTERUNIQUE_CheckMonTypeFlag(D2UnitStrc* pUnit, unsigned short nFlag); // 0x005A0180
 
-int __fastcall MONSTERUNIQUE_CheckMonTypeFlag(D2UnitStrc* pUnit, unsigned short nFlag)
+inline int __fastcall MONSTERUNIQUE_CheckMonTypeFlag(D2UnitStrc* pUnit, unsigned short nFlag)
 {
     D2MonsterDataStrc* pMonsterData = (pUnit && pUnit->dwUnitType == UNIT_MONSTER) ? pUnit->pMonsterData : 0;
     if (!pMonsterData)
@@ -2525,7 +2524,7 @@ static inline D2MissilesTxt* DATATBLS_GetMissilesTxtRecord(int nMissileId)
     return 0;
 }
 
-static int sub_005A3610_IsWideMissile(int nMissileId)
+static inline int sub_005A3610_IsWideMissile(int nMissileId)
 {
     if (nMissileId < 0x3F)
     {
@@ -3465,8 +3464,7 @@ D2UnitStrc* __fastcall MONSTERUNIQUE_RestoreMinion(D2GameStrc* pGame, D2ActiveRo
 }
 
 // 0x005A4850
-// noinline: D2GAME_SpawnSuperUnique (0x005A49B0) calls it; the image calls it out of line there
-__declspec(noinline) void __fastcall D2GAME_BOSSES_AssignUMod(D2GameStrc* pGame, D2UnitStrc* pUnit, int nUMod, int bUnique)
+void __fastcall D2GAME_BOSSES_AssignUMod(D2GameStrc* pGame, D2UnitStrc* pUnit, int nUMod, int bUnique)
 {
     const int nUnitType = pUnit ? pUnit->dwUnitType : UNIT_INVALID;
     if (nUnitType != 1)

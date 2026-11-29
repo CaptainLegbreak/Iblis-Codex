@@ -312,7 +312,7 @@ int __fastcall PLRMODE_IsEndAnimDue(D2GameStrc* pGame, D2UnitStrc* pUnit)
     return pGame->dwGameFrame <= EVENT_GetEventFrame(pGame, pUnit, EVENTTYPE_ENDANIM) + 5;
 }
 
-static D2SkillsTxt* SKILLS_GetSkillsTxtRecordInline(int nSkillId)
+static inline D2SkillsTxt* SKILLS_GetSkillsTxtRecordInline(int nSkillId)
 {
     if (nSkillId >= 0 && nSkillId < sgptDataTables->nSkillsTxtRecordCount)
     {
@@ -836,7 +836,7 @@ static void __stdcall PLRMODE_RemoveEquippedItemForCorpse(D2GameStrc* pGame, int
 }
 
 // 0x0057F4F0
-static void PLRMODE_RemoveCursorItemForCorpse(D2GameStrc* pGame, D2UnitStrc* pItem, D2UnitStrc* pPlayer)
+static inline void PLRMODE_RemoveCursorItemForCorpse(D2GameStrc* pGame, D2UnitStrc* pItem, D2UnitStrc* pPlayer)
 {
     D2InventoryStrc* pInventory = pPlayer->pInventory;
     D2ClientStrc* pClient = UnitGetClient(pPlayer, ".\\PLAYER\\PlrModes.cpp", 0x27D);
@@ -1326,7 +1326,7 @@ static void PLRMODE_SaveActiveSkills(D2UnitStrc* pUnit, D2UnkPlrModeStrc2* pSkil
 }
 
 // 0x00580260
-static int PLRMODE_IsSkillUsable(D2UnitStrc* pUnit, D2SkillStrc* pSkill)
+static inline int PLRMODE_IsSkillUsable(D2UnitStrc* pUnit, D2SkillStrc* pSkill)
 {
     switch (SKILLS_GetUseState(pUnit, pSkill))
     {

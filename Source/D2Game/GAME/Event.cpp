@@ -76,7 +76,7 @@ static inline D2EventTimerQueueStrc* EVENT_GetTimerQueue(D2GameStrc* pGame)
 }
 
 // 0x00540B30
-static D2EventTimerStrc** __fastcall EVENT_GetQueuedTimerListHead(D2GameStrc* pGame, int nExpireFrame, int nUnitType)
+static inline D2EventTimerStrc** __fastcall EVENT_GetQueuedTimerListHead(D2GameStrc* pGame, int nExpireFrame, int nUnitType)
 {
 // build: symbol ?gaSlotRows@* 0x006E0B9C
     const int nRow = gaSlotRows[nUnitType];
@@ -87,7 +87,7 @@ static D2EventTimerStrc** __fastcall EVENT_GetQueuedTimerListHead(D2GameStrc* pG
 }
 
 // 0x00540B70
-static D2EventTimerStrc** __stdcall EVENT_GetTimerListTail(D2GameStrc* pGame, int nUnitType, int nExpireFrame)
+static inline D2EventTimerStrc** __stdcall EVENT_GetTimerListTail(D2GameStrc* pGame, int nUnitType, int nExpireFrame)
 {
     if (nExpireFrame == -1)
     {

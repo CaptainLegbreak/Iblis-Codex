@@ -678,7 +678,7 @@ int __fastcall SKILLS_SrvDo065_BasicAura(D2GameStrc* pGame, D2UnitStrc* pUnit, i
 }
 
 // 0x005CF280
-static int SKILLS_IsUnitOutsideTown(D2UnitStrc* pUnit)
+static inline int SKILLS_IsUnitOutsideTown(D2UnitStrc* pUnit)
 {
     return !DUNGEON_IsRoomInTown(UNITS_GetRoom(pUnit));
 }

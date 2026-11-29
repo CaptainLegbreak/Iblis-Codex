@@ -186,7 +186,7 @@ static int __stdcall ACT2Q2_ShouldUpdateQuestStatus(D2GameStrc* pGame, D2UnitStr
 }
 
 // 0x00599570
-static int ACT2Q2_CycleStatusIfDone(D2GameStrc* pGame, D2UnitStrc* pPlayer)
+static inline int ACT2Q2_CycleStatusIfDone(D2GameStrc* pGame, D2UnitStrc* pPlayer)
 {
     if (ACT2Q2_ShouldUpdateQuestStatus(pGame, pPlayer))
     {

@@ -211,7 +211,7 @@ void __fastcall SUNITINACTIVE_SetItemActionStamp(D2UnitStrc* pItem, int nStamp)
 }
 
 // 0x00541890
-static void SUNITINACTIVE_FreeInactiveMonsterNode(D2GameStrc* pGame, D2InactiveMonsterNodeStrc* pInactiveMonsterNode)
+static inline void SUNITINACTIVE_FreeInactiveMonsterNode(D2GameStrc* pGame, D2InactiveMonsterNodeStrc* pInactiveMonsterNode)
 {
     if (pInactiveMonsterNode->pMapAI)
     {
@@ -491,7 +491,7 @@ static D2InactiveUnitListStrc* __stdcall SUNITINACTIVE_GetListNodeFromActAndCoor
 }
 
 // 0x00541DE0
-static D2InactiveUnitListStrc* __stdcall SUNITINACTIVE_GetListNodeFromRoom(D2GameStrc* pGame, D2ActiveRoomStrc* pRoom, int bAllocNewNode)
+static inline D2InactiveUnitListStrc* __stdcall SUNITINACTIVE_GetListNodeFromRoom(D2GameStrc* pGame, D2ActiveRoomStrc* pRoom, int bAllocNewNode)
 {
     D2DrlgCoordsStrc tCoords;
     DUNGEON_GetRoomCoordinates(pRoom, &tCoords);

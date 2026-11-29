@@ -854,7 +854,7 @@ static unsigned char sub_005485B0_GetPotionLifePercent(D2UnitStrc* pUnit)
     return 0;
 }
 
-static D2CharStatsTxt* sub_00548640_GetCharStatsTxtRecord(int nClass)
+static inline D2CharStatsTxt* sub_00548640_GetCharStatsTxtRecord(int nClass)
 {
     if (nClass >= 0 && nClass < sgptDataTables->nCharStatsTxtRecordCount)
     {
@@ -1574,7 +1574,7 @@ static int __stdcall PLRMSG_CheckItemInReach(int nItemGUID, D2GameStrc* pGame, D
 }
 
 // 0x00549410
-static int __stdcall PLRMSG_GetInteractNpc(int bCheckRange, D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc** ppNpc, int nNpcGUID)
+static inline int __stdcall PLRMSG_GetInteractNpc(int bCheckRange, D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc** ppNpc, int nNpcGUID)
 {
     *ppNpc = SUNIT_GetServerUnit(pGame, 1, nNpcGUID);
     if (!*ppNpc)

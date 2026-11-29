@@ -297,7 +297,7 @@ static void PLAYERPETS_KillPet(D2GameStrc* pGame, int nPetGUID)
 }
 
 // 0x00574540
-static D2PetListStrc* __stdcall PLAYERPETS_GetPetListByType(D2PlayerPetStrc* pPlayerPets, int nPetType)
+static inline D2PetListStrc* __stdcall PLAYERPETS_GetPetListByType(D2PlayerPetStrc* pPlayerPets, int nPetType)
 {
     if (nPetType >= 0 && nPetType < sgptDataTables->nPetTypeTxtRecordCount)
     {

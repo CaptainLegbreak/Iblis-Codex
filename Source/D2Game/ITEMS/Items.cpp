@@ -651,7 +651,7 @@ static void ITEMS_SetWeaponDamage(D2UnitStrc* pItem)
 }
 
 // 0x005564A0
-static unsigned int ITEMS_HasUniqueBeenDroppedAlready(D2GameStrc* pGame, int nUniqueItemId)
+static inline unsigned int ITEMS_HasUniqueBeenDroppedAlready(D2GameStrc* pGame, int nUniqueItemId)
 {
     if (!pGame)
     {
@@ -1158,7 +1158,7 @@ static void D2GAME_ITEMS_AssignSpecial(D2UnitStrc* pItem, D2ItemDropStrc* pItemD
 }
 
 // 0x00556F30
-static void __stdcall ITEMS_AssignSpecialPropertiesForFormat(D2GameStrc* pGame, D2UnitStrc* pItem, D2ItemDropStrc* pItemDrop)
+static inline void __stdcall ITEMS_AssignSpecialPropertiesForFormat(D2GameStrc* pGame, D2UnitStrc* pItem, D2ItemDropStrc* pItemDrop)
 {
     if (!ITEMS_GetItemFormat(pItem))
     {
@@ -1539,7 +1539,7 @@ struct D2CoordStrc;
 struct D2MagicAffixTxt;
 
 // 0x00557A70
-static void ITEMS_RollVarInvGfx(D2UnitStrc* pItem)
+static inline void ITEMS_RollVarInvGfx(D2UnitStrc* pItem)
 {
     if (ITEMS_GetVarInvGfxCount(pItem))
     {
@@ -2888,7 +2888,7 @@ D2UnitStrc* __fastcall D2GAME_DropWeapon(D2GameStrc* pGame, D2ActiveRoomStrc* pR
     return 0;
 }
 
-static int ITEMS_GetItemsTxtRecordCount()
+static inline int ITEMS_GetItemsTxtRecordCount()
 {
     D2ItemDataTbl* pItemDataTbl = DATATBLS_GetItemDataTables();
     if (!pItemDataTbl)

@@ -39,7 +39,7 @@ int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char*
 void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
 
 // 0x0053F470
-static int __stdcall ARENA_HasFlag(D2GameStrc* pGame, unsigned int nFlag)
+static inline int __stdcall ARENA_HasFlag(D2GameStrc* pGame, unsigned int nFlag)
 {
     D2ArenaStrc* pArena = pGame->pArenaCtrl;
     D2_ASSERT(pArena, 39);
@@ -71,7 +71,7 @@ void __fastcall ARENA_FreeArena(D2GameStrc* pGame)
     }
 }
 
-static int ARENA_IsPlayerUnit_Inlined(D2UnitStrc* pUnit)
+static inline int ARENA_IsPlayerUnit_Inlined(D2UnitStrc* pUnit)
 {
     return pUnit && pUnit->dwUnitType == UNIT_PLAYER;
 }
@@ -187,7 +187,7 @@ int __fastcall ARENA_GetAlternateStartTown(D2GameStrc* pGame)
 }
 
 // 0x0053F600
-static int ARENA_GetArenaType(D2GameStrc* pGame)
+static inline int ARENA_GetArenaType(D2GameStrc* pGame)
 {
     D2ArenaStrc* pArena = pGame->pArenaCtrl;
     D2_ASSERT(pArena, 0x6C);
@@ -195,7 +195,7 @@ static int ARENA_GetArenaType(D2GameStrc* pGame)
 }
 
 // 0x0053F630
-static void __stdcall ARENA_UpdateScore(D2GameStrc* pGame, D2UnitStrc* pAttacker, D2UnitStrc* pDefender, int eScore)
+static inline void __stdcall ARENA_UpdateScore(D2GameStrc* pGame, D2UnitStrc* pAttacker, D2UnitStrc* pDefender, int eScore)
 {
     const int bAttackerIsPlayer = pAttacker && pAttacker->dwUnitType == UNIT_PLAYER;
     D2_ASSERT(bAttackerIsPlayer, 0x73);
@@ -237,7 +237,7 @@ static inline void ARENA_MarkUpdated(D2GameStrc* pGame)
     pArena->fFlags |= GAMEFLAG_ARENA_UPDATE;
 }
 
-static int UnitType(D2UnitStrc* pUnit) { return !pUnit ? 6 : pUnit->dwUnitType; }
+static inline int UnitType(D2UnitStrc* pUnit) { return !pUnit ? 6 : pUnit->dwUnitType; }
 
 // 0x0053F720
 void __fastcall ARENA_ProcessKillEvent(D2GameStrc* pGame,D2UnitStrc* pAttacker,D2UnitStrc* pDefender)
@@ -274,7 +274,7 @@ void __fastcall ARENA_ProcessKillEvent(D2GameStrc* pGame,D2UnitStrc* pAttacker,D
 }
 
 // 0x0053FB00
-static int ARENA_GetUnitUpdateScore(D2UnitStrc* pPlayer)
+static inline int ARENA_GetUnitUpdateScore(D2UnitStrc* pPlayer)
 {
     D2ArenaUnitStrc* pArenaUnit = UNITS_GetPlayerData(pPlayer)->pArenaUnit;
     D2_ASSERT(pArenaUnit, 219);

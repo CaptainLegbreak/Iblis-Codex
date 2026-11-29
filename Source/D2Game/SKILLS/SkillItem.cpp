@@ -1595,7 +1595,7 @@ static void SKILLITEM_ClearTargetingItems(D2UnitStrc* pUnit)
     }
 }
 
-static D2SkillsTxt* SKILLS_GetSkillsTxtRecord(int nSkillId)
+static inline D2SkillsTxt* SKILLS_GetSkillsTxtRecord(int nSkillId)
 {
     if (nSkillId >= 0 && nSkillId < sgptDataTables->nSkillsTxtRecordCount)
     {
