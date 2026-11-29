@@ -603,9 +603,9 @@ extern D2DataTablesStrc sgtDataTables; // 0x0096BC30
 
 D2MonItemPercentDataTbl gMonItemPercentDataTables; // 0x0096D480
 
-void __fastcall sub_0040B480(D2PoolSystemStrc* pMemPool, void* pMemory, const char* szFile, int nLine, int n0); // 0x0040B480
+int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char* szFile, int nLine, int n0); // 0x0040B480
 
-int __stdcall FOG_GetLinkIndex(D2TxtLinkStrc* pLinker, unsigned int dwCode, int bLogError);                 // 0x006BD130
+extern "C" int __stdcall FOG_GetLinkIndexByCode(D2TxtLinkStrc* pLink, unsigned int nCode, int bLogError); // 0x006BD130
 
 
 struct D2MonEquipTxt;
@@ -817,7 +817,7 @@ void __fastcall DATATBLS_MonStatsSkillModeLinker(char* pSrc, void* pRecord, int 
         unsigned int dwCode;
         strcpy((char*)&nText, pSrc);
         DATATBLS_MakeCode((const char*)&nText, (char*)&dwCode);
-        const char nMode = (char)FOG_GetLinkIndex(sgtDataTables.pMonModeLinker, dwCode, 1);
+        const char nMode = (char)FOG_GetLinkIndexByCode(sgtDataTables.pMonModeLinker, dwCode, 1);
         pMonStatsTxtRecord->nSkillMode[nOffset] = nMode;
         if (nMode >= 0 && nMode != 14)
         {
@@ -1840,11 +1840,11 @@ void __fastcall DATATBLS_FreeTreasureClassEx()
     {
         if (sgtDataTables.pTreasureClassEx[i].pInfo)
         {
-            sub_0040B480(0, sgtDataTables.pTreasureClassEx[i].pInfo, ".\\DATATBLS\\MonsterTbls.cpp", 1603, 0);
+            FOG_FreePool(0, sgtDataTables.pTreasureClassEx[i].pInfo, ".\\DATATBLS\\MonsterTbls.cpp", 1603, 0);
         }
     }
 
-    sub_0040B480(0, sgtDataTables.pTreasureClassEx, ".\\DATATBLS\\MonsterTbls.cpp", 1607, 0);
+    FOG_FreePool(0, sgtDataTables.pTreasureClassEx, ".\\DATATBLS\\MonsterTbls.cpp", 1607, 0);
     sgtDataTables.pTreasureClassEx = 0;
     sgtDataTables.nTreasureClassEx = 0;
 }
@@ -2590,7 +2590,7 @@ void __fastcall DATATBLS_MonStats2CompositLinker(char* pSrc, void* pRecord, int 
         }
 
         DATATBLS_MakeCompCode(szToken, szCode);
-        pMonStats2TxtRecord->pComponents[nOffset].nComposit[nCounter] = (unsigned char)FOG_GetLinkIndex(sgtDataTables.pCompCodeLinker, *(unsigned int*)szCode, 1);
+        pMonStats2TxtRecord->pComponents[nOffset].nComposit[nCounter] = (unsigned char)FOG_GetLinkIndexByCode(sgtDataTables.pCompCodeLinker, *(unsigned int*)szCode, 1);
         ++nCounter;
     }
     while (pNext && nCounter < 12);
@@ -2891,7 +2891,7 @@ void __fastcall DATATBLS_FreeMonTypeTxt()
     {
         DATATBLS_UnloadBin(sgtDataTables.pMonTypeTxt);
         FOG_FreeLinker(sgtDataTables.pMonTypeLinker);
-        sub_0040B480(0, sgtDataTables.pMonTypeNest, ".\\DATATBLS\\MonsterTbls.cpp", 2838, 0);
+        FOG_FreePool(0, sgtDataTables.pMonTypeNest, ".\\DATATBLS\\MonsterTbls.cpp", 2838, 0);
         sgtDataTables.pMonTypeTxt = 0;
         sgtDataTables.pMonTypeLinker = 0;
     }
@@ -3257,7 +3257,7 @@ void __fastcall DATATBLS_UnloadMonSeqTxt()
 
     if (sgtDataTables.pMonSeqTable)
     {
-        sub_0040B480(0, sgtDataTables.pMonSeqTable, ".\\DATATBLS\\MonsterTbls.cpp", 3306, 0);
+        FOG_FreePool(0, sgtDataTables.pMonSeqTable, ".\\DATATBLS\\MonsterTbls.cpp", 3306, 0);
         sgtDataTables.nMonSeqTableRecordCount = 0;
     }
 }
@@ -3307,7 +3307,7 @@ void __fastcall DATATBLS_LoadMonEquipTxt(void* archive)
     {
         *location=0;
     }
-    else if (*item!=0x20202020 && FOG_GetLinkIndex(sgptDataTables->pItemsLinker,*item,1)<0)
+    else if (*item!=0x20202020 && FOG_GetLinkIndexByCode(sgptDataTables->pItemsLinker,*item,1)<0)
     {
         *location=0;
     }

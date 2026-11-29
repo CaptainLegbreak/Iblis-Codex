@@ -148,9 +148,9 @@ extern "C" const char gszEmptyAssertText; // 0x006CC837
 #undef TBL_ASSERT
 #define TBL_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt(&gszEmptyAssertText, sub_00408090(), line); exit(-1); }
 
-int __stdcall FOG_GetLinkIndex(D2TxtLinkStrc* pLinker, unsigned int dwCode, int bLogError); // 0x006BD130
+extern "C" int __stdcall FOG_GetLinkIndexByCode(D2TxtLinkStrc* pLink, unsigned int nCode, int bLogError); // 0x006BD130
 
-void __fastcall sub_0040B480(D2PoolSystemStrc* pMemPool, void* pMemory, const char* szFile, int nLine, int n0); // 0x0040B480
+int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char* szFile, int nLine, int n0); // 0x0040B480
 
 extern "C" const char* __cdecl sub_00408090(); // 0x00408090
 
@@ -626,12 +626,12 @@ void __fastcall DATATBLS_UnloadItemsTxt()
 
     if (gItemDataTables.pItemsTxt)
     {
-        sub_0040B480(0, gItemDataTables.pItemsTxt, ".\\DATATBLS\\ItemTbls.cpp", 456, 0);
+        FOG_FreePool(0, gItemDataTables.pItemsTxt, ".\\DATATBLS\\ItemTbls.cpp", 456, 0);
     }
 
     if (gpIndexOldToCurrent)
     {
-        sub_0040B480(0, gpIndexOldToCurrent, ".\\DATATBLS\\ItemTbls.cpp", 459, 0);
+        FOG_FreePool(0, gpIndexOldToCurrent, ".\\DATATBLS\\ItemTbls.cpp", 459, 0);
     }
 
     gItemDataTables.pItemsTxt = 0;
@@ -673,7 +673,7 @@ D2ItemsTxt* __stdcall DATATBLS_GetItemsTxtRecord(int nItemId)
 // 0x00633640
 D2ItemsTxt* __stdcall DATATBLS_GetItemRecordFromItemCode(unsigned int dwCode, int* pItemId)
 {
-    int nItemId = FOG_GetLinkIndex(sgtDataTables.pItemsLinker, dwCode, 0);
+    int nItemId = FOG_GetLinkIndexByCode(sgtDataTables.pItemsLinker, dwCode, 0);
     if (nItemId < 0)
     {
         *pItemId = 0;
@@ -687,7 +687,7 @@ D2ItemsTxt* __stdcall DATATBLS_GetItemRecordFromItemCode(unsigned int dwCode, in
 // 0x00633680
 int __stdcall DATATBLS_GetItemIdFromItemCode(unsigned int dwCode)
 {
-    return FOG_GetLinkIndex(sgtDataTables.pItemsLinker, dwCode, 0);
+    return FOG_GetLinkIndexByCode(sgtDataTables.pItemsLinker, dwCode, 0);
 }
 
 // 0x006336A0
@@ -824,7 +824,7 @@ void __fastcall DATATBLS_UnloadMagicSuffix_Prefix_AutomagicTxt()
 {
     if (sgtMagicItemModsDataTblDesc.pMagicAffixTxt)
     {
-        sub_0040B480(0, sgtMagicItemModsDataTblDesc.pMagicAffixTxt, ".\\DATATBLS\\ItemTbls.cpp", 695, 0);
+        FOG_FreePool(0, sgtMagicItemModsDataTblDesc.pMagicAffixTxt, ".\\DATATBLS\\ItemTbls.cpp", 695, 0);
     }
     sgtMagicItemModsDataTblDesc.pMagicAffixTxt = 0;
 }
@@ -896,7 +896,7 @@ void __fastcall DATATBLS_UnloadRareSuffix_PrefixTxt()
 {
     if (sgtRareItemModsDataTblDesc.pRareAffixTxt)
     {
-        sub_0040B480(0, sgtRareItemModsDataTblDesc.pRareAffixTxt, ".\\DATATBLS\\ItemTbls.cpp", 779, 0);
+        FOG_FreePool(0, sgtRareItemModsDataTblDesc.pRareAffixTxt, ".\\DATATBLS\\ItemTbls.cpp", 779, 0);
     }
     sgtRareItemModsDataTblDesc.pRareAffixTxt = 0;
 }
@@ -1600,7 +1600,7 @@ void __fastcall DATATBLS_UnloadItemStatCostTxt()
 
     if (sgtDataTables.pStatsWithDescFunc)
     {
-        sub_0040B480(0, sgtDataTables.pStatsWithDescFunc, ".\\DATATBLS\\ItemTbls.cpp", 1891, 0);
+        FOG_FreePool(0, sgtDataTables.pStatsWithDescFunc, ".\\DATATBLS\\ItemTbls.cpp", 1891, 0);
     }
     sgtDataTables.nStatsWithDescFunc = 0;
 }
@@ -1689,7 +1689,7 @@ void __fastcall DATATBLS_LoadGambleTxt(void* hArchive)
         for (int i = 0; i < gGambleDataTables.nGambleTxtRecordCount; ++i)
         {
             const unsigned int dwItemCode = pGambleTxt[i].dwItemCode;
-            const int nItemId = FOG_GetLinkIndex(sgtDataTables.pItemsLinker, dwItemCode, 0);
+            const int nItemId = FOG_GetLinkIndexByCode(sgtDataTables.pItemsLinker, dwItemCode, 0);
             D2ItemsTxt* pItemsTxtRecord;
             D2_ASSERT(nItemId >= 0 && (pItemsTxtRecord = &gItemDataTables.pItemsTxt[nItemId]) != 0, 0x7E0);
             pGambleTxt[i].nLevel = pItemsTxtRecord->nLevel;
@@ -1731,7 +1731,7 @@ void __fastcall DATATBLS_UnloadGambleTxt()
 {
     if (gGambleDataTables.pGambleSelection)
     {
-        sub_0040B480(0, gGambleDataTables.pGambleSelection, ".\\DATATBLS\\ItemTbls.cpp", 2061, 0);
+        FOG_FreePool(0, gGambleDataTables.pGambleSelection, ".\\DATATBLS\\ItemTbls.cpp", 2061, 0);
         gGambleDataTables.pGambleSelection = 0;
         gGambleDataTables.nGambleTxtRecordCount = 0;
     }
@@ -1855,7 +1855,7 @@ void __fastcall DATATBLS_LoadItemTypesTxt(void* hArchive)
 // 0x006393E0
 void __fastcall DATATBLS_UnloadItemTypesTxt()
 {
-    sub_0040B480(0, sgtDataTables.pItemTypesEquivalenceLUTs, ".\\DATATBLS\\ItemTbls.cpp", 2215, 0);
+    FOG_FreePool(0, sgtDataTables.pItemTypesEquivalenceLUTs, ".\\DATATBLS\\ItemTbls.cpp", 2215, 0);
     DATATBLS_UnloadBin(sgtDataTables.pItemTypesTxt);
     FOG_FreeLinker(sgtDataTables.pItemTypesLinker);
 }
