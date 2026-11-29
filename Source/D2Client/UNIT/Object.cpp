@@ -23,17 +23,11 @@
 struct D2AutomapCellStrc;
 
 
-extern int gbAutomapLeftPrev; // 0x007A51E4
-
-extern int gbAutomapLeft; // 0x007A51E0
-
 extern int gbAutomapPartyNames; // 0x007113E8
 
 int gbAutomapLeftSaved; // 0x007A51E8
 
 int gaAutomapCellTable[0x800]; // 0x007A3150
-
-extern int gnAutomapOffsetX; // 0x007A5198
 
 static int gnAutomapOffsetY; // 0x007A519C
 
@@ -65,10 +59,6 @@ extern D2ShrineHandlerStrc gaShrineHandlers[];                                  
 
 extern int gnShrineHandlerCount;                                                                   // 0x0072779C
 
-
-extern "C" void __fastcall AUTOMAP_SetUnitFlag(D2UnitStrc* pUnit, unsigned int dwMask, int bSet); // 0x00457460
-
-void __fastcall VIEW_SpawnAroundUnit(D2UnitStrc* pUnit, int nMonsterId, int nCount);               // 0x0046C320
 
 
 
@@ -138,8 +128,6 @@ extern "C" char* __cdecl strncpy(char* szDest, const char* szSource, unsigned in
 extern "C" char* __cdecl _strrev(char* szString); // 0x00687860
 
 
-void __fastcall UNITMODE_DoUnitAction(int nMode, D2UnitStrc* pUnit, int nArg1, int nArg2, int nArg3); // 0x00481030
-
 
 
 D2BitBufferStrc* __cdecl MONSTER_GetQuestFlags(); // 0x004B32D0
@@ -150,8 +138,6 @@ D2BitBufferStrc* __cdecl MONSTER_GetQuestFlags(); // 0x004B32D0
 
 void __stdcall PATH_ClearPathingFlagAndPoints(D2DynamicPathStrc* pDynamicPath); // 0x00648730
 
-
-D2UnitStrc* __fastcall MISSILE_CreateClientMissile(D2MissileStrc* pMissileParams); // 0x004CD540
 
 
 

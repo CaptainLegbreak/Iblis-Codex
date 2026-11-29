@@ -81,8 +81,6 @@ void __fastcall sub_004DFC20(void* pStream); // 0x004DFC20
 
 void* __fastcall sub_004E01B0(D2ClientSoundStrc* pSound); // 0x004E01B0
 
-extern "C" int __fastcall SKILLDESC_RandomInRange(int nMin, int nMax); // 0x004E4100
-
 
 void __fastcall D2SOUNDUTIL_ListAddHead(void* ppList, void* pData); // 0x00516950
 
@@ -574,8 +572,6 @@ int __fastcall SOUNDINST_GetSoundIdByHandle(int nKey)
 }
 
 extern "C" int gbClientSoundReady; // 0x007C545C
-
-extern "C" void __cdecl SKILLDESC_ResetEnvironSounds(); // 0x004E4280
 
 // 0x004B9CD0
 void __fastcall SOUNDINST_SetEntryByte(int nId, unsigned char nValue)

@@ -34,8 +34,6 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(); // 0x00
 
 void __fastcall SCMD_RegisterMsgHandlers(void* hWnd, D2MsgHandlerEntryStrc* pTable, unsigned int nCount); // 0x00451DB0
 
-D2CelFileStrc* __fastcall ARCHIVE_LoadClientCellFile(const char* szFile, int nType); // 0x004788B0
-
 extern D2MsgHandlerEntryStrc gaCursorMsgHandlers[]; // 0x00711FEC
 
 extern D2PanelAnimEntryStrc gaPanelAnim[]; // 0x00712020
@@ -62,8 +60,6 @@ static void* gapCursorCels[NUM_CURSOR_CELLS];                                   
 static unsigned short gwGlobal_007A6AE4; // 0x007A6AE4
 
 #define NUM_CURSOR_MSG_HANDLERS 3
-
-void __fastcall ARCHIVE_FreeClientCellFile(void* pCel); // 0x00478A00
 
 void __fastcall AUTOMAP_UnregisterHandlerTable(void* hWnd, D2MsgHandlerEntryStrc* pTable, int nCount); // 0x00451E10
 
