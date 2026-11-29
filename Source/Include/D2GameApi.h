@@ -36,3 +36,5 @@ void __fastcall QUESTS_ObjectEvents(D2GameStrc* pGame, D2UnitStrc* pUnit); // 0x
 int __stdcall OBJECTS_SpawnNothing(int nArg); // 0x00551FF0
 
 void __stdcall TileSetHardwareFreeCallback(void* pfnCallback); // 0x00604A30
+
+int __fastcall SKILLS_GetMonsterClassFromChain(int nMonsterId, int nNoInChain); // 0x0054DA60

@@ -16,6 +16,7 @@
 #include "FogApi.h"
 #include "FogApi2.h"
 #include "D2CMPApi.h"
+#include "D2ClientApi.h"
 
 #pragma function(memset)
 
@@ -92,10 +93,6 @@ unsigned int __fastcall SEED_RollLimitedRandomNumber(D2SeedStrc* pSeed, int nMax
 
 extern D2DataTablesStrc* sgptDataTables; // 0x00744304
 
-int __fastcall SKILLDESC_ValidateMonsterId(int nMonsterId);                                              // 0x004E6C50
-
-
-
 int __fastcall DRLGROOM_AreXYInsideCoordinates(D2DrlgCoordStrc* pDrlgCoord, int nX, int nY); // 0x0066B980
 
 D2PresetUnitStrc* __fastcall DRLGROOM_AllocPresetUnit(D2DrlgRoomStrc* pDrlgRoom, D2PoolSystemStrc* pMemPool, int nUnitType, int nIndex, int nMode, int nX, int nY); // 0x0066BF30
@@ -146,8 +143,6 @@ struct D2DrlgOutdoorRoomStrc;
 
 
 static int __stdcall DRLGTILESUB_TestReplaceSubPreset(int nX, int nY, D2DrlgSubstGroupStrc* pSubstGroup, D2LvlSubTxt* pLvlSubTxtRecord, D2UnkOutdoorStrc* pOutdoor); // 0x0066F3B0
-
-unsigned int __fastcall ITEMS_RollLimitedRandomNumber(D2SeedStrc* pSeed, int nMax); // 0x0045C3E0
 
 static int __stdcall DRLGTILESUB_GetFloorGridEntry(D2LvlSubTxt* pLvlSubTxtRecord, int nX, int nY); // 0x0066F350
 

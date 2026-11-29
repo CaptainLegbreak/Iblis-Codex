@@ -17,6 +17,7 @@
 #include "D2CMPApi.h"
 #include "D2ClientApi.h"
 #include "D2LanguageNames.h"
+#include "FogApi2.h"
 // build: symbol _gaszLanguageNames 0x007498F4
 
 #pragma function(memset)
@@ -62,8 +63,6 @@ int __stdcall TileLibraryGetTiles(D2TileLibraryHeaderStrc** ppTiles, int nTileTy
 
 
 int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char* szFile, int nLine, int n0); // 0x0040B480
-
-void* __fastcall FOG_ReallocPool(D2PoolSystemStrc* pMemPool, void* pMemory, int nSize, const char* szFile, int nLine, int n0); // 0x0040B4B0
 
 void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
 

@@ -25,8 +25,6 @@ struct D2DrlgOutDesertInitStrc
 };
 
 
-int __fastcall DRLGOUTDOORS_SpawnOutdoorLevelPreset(D2DrlgLevelStrc* pLevel, int nLevelPrestId, int nRand, int nOffset, char nFlags); // 0x00674730
-
 
 
 

@@ -30,3 +30,6 @@ extern int gnCreateAccountResult; // 0x008822A4
 extern char gszReplyText[256]; // 0x00882428
 extern int gdwGlobal_00882528; // 0x00882528
 extern int gnLoginRetryCount; // 0x00882538
+
+struct D2Storm408ElemStrc;
+void __fastcall BNNEWS_CopyNewsItem(D2Storm408ElemStrc* pDst, const D2Storm408ElemStrc* pSrc); // 0x0051D350

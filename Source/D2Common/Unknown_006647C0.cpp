@@ -21,7 +21,6 @@ enum
 };
 
 
-extern D2DataTablesStrc* sgptDataTables;                                                                    // 0x00744304
 extern const int gnMonStatsMissileOffsets[];                                                             // 0x006EA938
 extern const unsigned int* gpSkeletonComponentCodes[16];                                           // 0x007489A8
 extern const unsigned int* gpArcherComponentCodes[16];                                             // 0x00748A18

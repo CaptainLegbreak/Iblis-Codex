@@ -8,6 +8,7 @@
 #include "FogApi.h"
 #include "D2ClientApi.h"
 #include "D2LanguageNames.h"
+#include "FogApi2.h"
 // build: symbol _gaszLanguageNames 0x00745A28
 
 #define UF_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
@@ -70,8 +71,6 @@ extern unsigned int gdwBitMasks[]; // 0x006CE268
 
 
 
-int __stdcall MONSTERS_IsUndead(D2UnitStrc*); // 0x0063E990
-
 int __fastcall sub_00451F30_TestUnitFlag(D2UnitStrc*,int); // 0x00451F30
 
 
@@ -89,9 +88,6 @@ inline int UnitGetType(D2UnitStrc* pUnit) { return pUnit ? pUnit->dwUnitType : U
 inline int UnitGetClassId(D2UnitStrc* pUnit) { return pUnit ? pUnit->dwClassId : -1; }
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
-
-void* __fastcall FOG_ReallocPool(D2PoolSystemStrc* pMemPool, void* pMemory, int nSize, const char* szFile, int nLine, int n0); // 0x0040B4B0
-
 
 int __stdcall UNITS_GetDistanceToCoordinates(D2UnitStrc* pUnit, int nX, int nY);
 
