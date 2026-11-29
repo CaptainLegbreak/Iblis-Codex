@@ -8,6 +8,8 @@
 
 #include "D2PathFind.h"
 #include "FogApi.h"
+#include "D2LanguageNames.h"
+// build: symbol _gaszLanguageNames 0x00749A98
 
 extern "C" const char gszEmptyAssertText;                                                                   // 0x006CC837
 

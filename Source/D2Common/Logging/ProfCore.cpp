@@ -1,6 +1,8 @@
 #include "D2Common.h"
 #include "D2ProfileCounter.h"
 #include "FogApi.h"
+#include "D2LanguageNames.h"
+// build: symbol _gaszLanguageNames 0x007437C0
 
 struct D2GameStrc;
 struct D2ProfileCounterStrc;

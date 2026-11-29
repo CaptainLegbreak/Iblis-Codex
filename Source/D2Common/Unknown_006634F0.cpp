@@ -25,6 +25,8 @@
 #include "D2LevelTxt.h"
 #include "D2CommonApi.h"
 #include "D2ClientApi.h"
+#include "D2LanguageNames.h"
+// build: symbol _gaszLanguageNames 0x00748488
 
 struct D2InventoryStrc;
 

@@ -28,6 +28,8 @@
 #include "D2WinApi2.h"
 #include "D2SquelchList.h"
 #include "D2Packets.h"
+#include "D2LanguageNames.h"
+// build: symbol _gaszLanguageNames 0x00712F08
 
 struct D2MsgHandlerEntryStrc;
 

@@ -17,6 +17,8 @@
 #include "D2AnimData.h"
 #include "D2CommonApi.h"
 #include "D2CommonApi2.h"
+#include "D2LanguageNames.h"
+// build: symbol _gaszLanguageNames 0x00727DF8
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
 

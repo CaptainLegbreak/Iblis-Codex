@@ -7,6 +7,8 @@
 #include "D2DrlgWarp.h"
 #include "FogApi.h"
 #include "D2ClientApi.h"
+#include "D2LanguageNames.h"
+// build: symbol _gaszLanguageNames 0x00749804
 
 struct D2ActiveRoomStrc;
 

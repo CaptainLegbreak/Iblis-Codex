@@ -7,6 +7,8 @@
 #include "FogApi.h"
 #include "FogApi2.h"
 #include "D2CMPApi.h"
+#include "D2LanguageNames.h"
+// build: symbol _gaszLanguageNames 0x007498B8
 struct D2PoolSystemStrc;
 extern const int gnTileTypeMappingTable[]; // 0x006EEF20
 

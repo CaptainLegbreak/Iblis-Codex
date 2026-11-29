@@ -4,6 +4,8 @@
 #include "D2AnimData.h"
 #include "FogApi.h"
 #include "D2ClientApi.h"
+#include "D2LanguageNames.h"
+// build: symbol _gaszLanguageNames 0x007466A0
 
 struct D2InventoryStrc;
 

@@ -5,6 +5,8 @@
 #include "D2LevelTxt.h"
 #include "D2Win32Types.h"
 #include "StormApi.h"
+#include "D2LanguageNames.h"
+// build: symbol _gaszLanguageNames 0x007445C4
 
 struct D2StatStrc;
 struct D2StatsArrayStrc;
@@ -104,4 +106,3 @@ int __stdcall STATLIST_GetTotalStatValue(D2StatListStrc* pStatList, int nStatId,
 }
 
 
-#include "gen/data/Source/D2Common/Unknown_00624740.inc"

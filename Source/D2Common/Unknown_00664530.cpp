@@ -4,6 +4,8 @@
 #include "D2Txt.h"
 #include "D2TxtTables.h"
 #include "D2ClientApi.h"
+#include "D2LanguageNames.h"
+// build: symbol _gaszLanguageNames 0x00748884
 
 struct D2MonStatsTxt;
 struct D2MonStats2CompStrc;
@@ -141,4 +143,3 @@ int __stdcall DATATBLS_GetDirFromOverlayTxt(int nOverlayId)
     return pOverlayTxt->nDir;
 }
 
-#include "gen/data/Source/D2Common/Unknown_00664530.inc"
