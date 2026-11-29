@@ -13,6 +13,7 @@
 #include "D2CmpCache.h"
 
 #include "D2SpriteCache.h"
+#include "D2CelDataHash.h"
 
 #include "D2FogSystemInfo.h"
 #include "FogApi.h"
@@ -56,8 +57,6 @@ struct D2CmpTileStrc;
 struct D2CmpTileBlockStrc;
 
 struct D2CmpTileLibraryStrc;
-
-struct D2CmpBlockTableAStrc;
 
 struct D2CmpValueObjStrc;
 
@@ -107,19 +106,13 @@ D2SpriteCacheNodeStrc* __fastcall D2CMPSpriteCacheEvict(D2SpriteCacheStrc* pCach
 
 
 
-struct D2CmpBlockTableAStrc
-{
-    unsigned char data[0x1000];
-    void sub_0060B130_Destroy();                                                                            // 0x0060B130
-};
-
 struct D2CmpValueObjStrc
 {
     char unk0x00[0x2C];
     int nValue;
 };
 
-D2CmpBlockTableAStrc gCmpBlockTableA; // 0x0088CB20
+D2CelDataHashStrc gCmpBlockTableA; // 0x0088CB20
 
 D2CmpBlockTableBStrc gCmpBlockTableB; // 0x0088DB58
 
@@ -164,23 +157,9 @@ extern int gnCmpTilePoolBlocks; // 0x00741EF8
 void __cdecl CodecInitLock(); // 0x0060CD30
 
 
-void __fastcall CelDataHashInit(D2CmpBlockTableAStrc* pTable); // 0x0060AEE0
-
 void __fastcall GfxHashInit(D2CmpBlockTableBStrc* pTable); // 0x0060AAF0
 
 void __fastcall D2CMPTileFreePoolEntry(D2LRUNodeStrc* pNode); // 0x005FE1D0
-
-struct D2CelDataHashStrc;
-
-struct D2CelDataHashEntryStrc;
-
-struct D2CelDataViewStrc
-{
-    char unk0x00[0x24];
-    int nRef;
-};
-
-void __fastcall CelDataHashRemove(D2PoolSystemStrc* pMemPool, D2CelDataHashStrc* pHash, D2CelDataHashEntryStrc* pEntry); // 0x0060B0B0
 
 void __fastcall D2CMPSpriteCacheFreeAll(D2SpriteCacheStrc* pCache); // 0x005FFBE0
 
@@ -310,7 +289,7 @@ struct SpriteFile
     char name[32];
 };
 
-struct HashNode { char pad00[0x20]; D2CmpSpriteEntryStrc* entry; D2LRUNodeStrc* link; };
+struct HashNode { char pad00[0x20]; D2CmpSpriteEntryStrc* entry; void* link; };
 
 struct HashTable { int unused; };
 
@@ -326,13 +305,7 @@ int __stdcall CelConvertDir(unsigned int nDirection, unsigned int nDirections, i
 
 #define SPRITE_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
 
-extern HashTable gtFileHash; // 0x0088CB20
-
 unsigned int gaFileOffsets[0x4000]; // 0x0089DBB0
-
-HashNode* __fastcall CelDataHashFind(HashTable*, const char*); // 0x0060AF90
-
-HashNode* __fastcall CelDataHashAdd(void*, HashTable*, int, const char*); // 0x0060B010
 
 int __fastcall CodecLoadTileHeader(const char*, SpriteFile*); // 0x0060BF20
 
@@ -487,9 +460,9 @@ void __fastcall SPRITECACHE_SpriteCacheFreeCallback(void* pNode)
 // 0x005FE1D0
 void __fastcall D2CMPTileFreePoolEntry(D2LRUNodeStrc* pNode)
 {
-    D2CelDataViewStrc* pCelData = (D2CelDataViewStrc*)pNode->pOwner;
-    pCelData->nRef = 0;
-    CelDataHashRemove(gCmpTilePool.pMemPool, (D2CelDataHashStrc*)&gCmpBlockTableA, (D2CelDataHashEntryStrc*)pCelData);
+    D2CelDataHashEntryStrc* pCelData = (D2CelDataHashEntryStrc*)pNode->pOwner;
+    pCelData->pNode = 0;
+    CelDataHashRemove(gCmpTilePool.pMemPool, &gCmpBlockTableA, pCelData);
 }
 
 // 0x005FE610
@@ -1654,21 +1627,21 @@ static SpriteFile* __stdcall D2CMPSpriteLoadFile(D2CmpSpriteContextStrc* context
     *path = 0;
     if (!D2CMPSpriteBuildName(context, name))
         return 0;
-    HashNode* node = CelDataHashFind(&gtFileHash, name);
+    D2CelDataHashEntryStrc* node = CelDataHashFind(&gCmpBlockTableA, name);
     if (node)
     {
-        LRUCacheTouch(&gCmpTilePool, node->link);
-        file = (SpriteFile*)node->link->pData;
+        LRUCacheTouch(&gCmpTilePool, node->pNode);
+        file = (SpriteFile*)node->pNode->pData;
     }
     else
     {
         if (!D2CMPSpriteBuildPath(name, context, path))
             return 0;
-        node = CelDataHashAdd(gCmpTilePool.pMemPool, &gtFileHash, 0, name);
+        node = CelDataHashAdd(gCmpTilePool.pMemPool, &gCmpBlockTableA, 0, name);
         SPRITE_ASSERT(node, 0x413);
-        node->link = LRUCacheAlloc(&gCmpTilePool, 0xC0, node);
-        SPRITE_ASSERT(node->link, 0x418);
-        file = (SpriteFile*)node->link->pData;
+        node->pNode = LRUCacheAlloc(&gCmpTilePool, 0xC0, node);
+        SPRITE_ASSERT(node->pNode, 0x418);
+        file = (SpriteFile*)node->pNode->pData;
         memset(file, 0, 0xC0);
         strcpy(file->name, name);
         if (*(unsigned char*)&context->dwGfxFlags & 1)
