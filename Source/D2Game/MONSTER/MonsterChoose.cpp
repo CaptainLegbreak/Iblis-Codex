@@ -7,13 +7,13 @@
 #include "D2ItemsWorld.h"
 #include "FogApi.h"
 #include "D2CommonApi2.h"
+#include "D2ClientApi.h"
+#include "D2CommonApi.h"
 extern "C" const char gszEmptyAssertText; // 0x006CC837
 extern "C" __declspec(noreturn) void __cdecl exit(int); // 0x00681E09
 #define D2_ASSERT(expr,line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 extern "C" void* __cdecl memcpy(void*, const void*, unsigned int);
 extern "C" int __cdecl memcmp(const void*, const void*, unsigned int);
-D2MonStats2Txt* __fastcall UNITS_GetMonStats2TxtRecordFromMonsterId(int); // 0x00451FE0
-unsigned int __fastcall SEED_RollLimitedRandomNumber(D2SeedStrc* pSeed, int nMax); // 0x0045C390
 static inline unsigned int RollRandom(D2SeedStrc* pSeed)
 {
  unsigned __int64 nSeed = pSeed->nHighSeed + 0x6AC690C5i64 * pSeed->nLowSeed;
@@ -107,11 +107,7 @@ struct D2LevelsTxt;
 
 struct D2MonStatsTxt;
 
-extern D2DataTablesStrc* sgptDataTables; // 0x00744304
-
 extern const unsigned int gdwBitMasks[32]; // 0x006CE268
-
-unsigned int __fastcall ITEMS_RollLimitedRandomNumber(D2SeedStrc* pSeed, int nMax); // 0x0045C3E0
 
 static inline D2MonStatsTxt* MONSTERMODE_GetMonStatsTxtRecord(int nMonsterId)
 {
