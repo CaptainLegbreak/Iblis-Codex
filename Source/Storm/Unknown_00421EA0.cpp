@@ -17,10 +17,10 @@ struct D2StormArrayAStrc
     unsigned int m_count;
     unsigned int* m_data;
     unsigned int m_chunk;
-    unsigned int sub_004210A0_CalcChunkSize(unsigned int nCount);                                           // 0x004210A0
-    void sub_004215C0_Set(unsigned int nCount, const unsigned int* pData);                                  // 0x004215C0
-    void sub_004216E0_ReallocData(unsigned int nAlloc);                                                     // 0x004216E0
-    void sub_00421EA0_GrowToFit(unsigned int nIndex, int bZero);
+    unsigned int CalcChunkSize(unsigned int nCount);                                           // 0x004210A0
+    void Set(unsigned int nCount, const unsigned int* pData);                                  // 0x004215C0
+    void ReallocData(unsigned int nAlloc);                                                     // 0x004216E0
+    void GrowToFit(unsigned int nIndex, int bZero);
     void SetCount(unsigned int nCount);
     static unsigned int __stdcall RoundUp(unsigned int nValue, unsigned int nAlign)
     {
@@ -36,10 +36,10 @@ struct D2StormArrayAStrc
         {
             if (bRound)
             {
-                unsigned int nChunk = m_chunk ? m_chunk : sub_004210A0_CalcChunkSize(nCount);
+                unsigned int nChunk = m_chunk ? m_chunk : CalcChunkSize(nCount);
                 nCount = RoundUp(nCount, nChunk);
             }
-            sub_004216E0_ReallocData(nCount);
+            ReallocData(nCount);
         }
     }
     void SetCountReserve(unsigned int nCount)
@@ -56,7 +56,7 @@ struct BigBuffer
     unsigned int m_start;
     void GrowToFit(int nIndex);                                                                // 0x00421FE0
     unsigned int* sub_00422050_At(unsigned int nIndex);
-    void sub_00422120_SetStart(unsigned int nStart);
+    void SetStart(unsigned int nStart);
     BigBuffer& operator=(const BigBuffer& tSource);
     void TrimToStart(); // 0x00422080
     unsigned int Count() const
@@ -85,12 +85,12 @@ struct BigBuffer
         {
             unsigned int nChunk = m_array.m_chunk;
             if (!nChunk)
-                nChunk = m_array.sub_004210A0_CalcChunkSize(nCount);
+                nChunk = m_array.CalcChunkSize(nCount);
             unsigned int nAlloc = nCount;
             const unsigned int nRemainder = nCount % nChunk;
             if (nRemainder)
                 nAlloc = nCount + nChunk - nRemainder;
-            m_array.sub_004216E0_ReallocData(nAlloc);
+            m_array.ReallocData(nAlloc);
         }
         m_array.m_count = nCount;
     }
@@ -102,8 +102,8 @@ struct BigBuffer
             unsigned int nNewCount = nPosition + 1;
             if (nNewCount > m_array.m_alloc)
             {
-                unsigned int nChunk = m_array.m_chunk ? m_array.m_chunk : m_array.sub_004210A0_CalcChunkSize(nNewCount);
-                m_array.sub_004216E0_ReallocData(RoundUp(nNewCount, nChunk));
+                unsigned int nChunk = m_array.m_chunk ? m_array.m_chunk : m_array.CalcChunkSize(nNewCount);
+                m_array.ReallocData(RoundUp(nNewCount, nChunk));
             }
             SMemZero(&m_array.m_data[m_array.m_count], (nPosition - m_array.m_count + 1) * sizeof(unsigned int));
             m_array.m_count = nNewCount;
