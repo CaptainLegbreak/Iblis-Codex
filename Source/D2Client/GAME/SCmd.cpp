@@ -60,8 +60,6 @@ struct Unicode;
 
 struct D2WinMsgStrc;
 
-struct D2UnitFlagsStrc;
-
 struct D2GSPacketSrv17;
 
 struct D2ClientPacket6Strc;
@@ -116,11 +114,6 @@ extern "C" const char gszEmptyAssertText; // 0x006CC837
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
 
-struct D2UnitFlagsStrc
-{
-    char unk0x00[0xC8];
-    unsigned int dwFlagEx;
-};
 
 struct D2GSPacketSrv17
 {
@@ -1029,7 +1022,7 @@ unsigned int __fastcall SEED_RollLimitedRandomNumber(D2SeedStrc* pSeed, int nMax
 
 
 // 0x0045C430
-void __fastcall SCMD_SetUnitFlagEx(D2UnitFlagsStrc* pUnit, unsigned int dwFlag, int bSet)
+void __fastcall SCMD_SetUnitFlagEx(D2UnitStrc* pUnit, unsigned int dwFlag, int bSet)
 {
     if (pUnit)
     {
