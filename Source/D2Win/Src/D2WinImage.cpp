@@ -47,8 +47,6 @@ struct D2UnitStrc;
 
 struct D2CofDataStrc;
 
-struct D2WinControl004FD110Strc;
-
 struct Unicode;
 
 struct tagRECT;
@@ -74,14 +72,6 @@ struct D2CofNodeStrc;
 
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
-
-struct D2WinControl004FD110Strc
-{
-    int eType;
-    D2CelFileStrc* pCellFile;
-    unsigned char f_8[0x38];
-    int nFrame;
-};
 
 enum D2ControlTypes
 {
@@ -163,7 +153,7 @@ void __fastcall IMAGE2_Destroy(void* pArg)
 // build: symbol ?IMAGE_Draw@@YIHPAUD2WinControlStrc@@@Z 0x004FD470
 
 // 0x004FD110
-int __stdcall IMAGE_SetFrame(D2WinControl004FD110Strc* pControl, int nFrame)
+int __stdcall IMAGE_SetFrame(D2WinImageStrc* pControl, int nFrame)
 {
     D2_ASSERT(pControl->eType == 2, 0x8B);
     const int nFrames = CelFileGetCelsPerDirection(pControl->pCellFile);
