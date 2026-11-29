@@ -13,7 +13,12 @@ own). tools/genheaders.py for the other modules' symbols; every touched unit bui
 tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane15/<topic>, newest main.
 
 ### Ready
-#- Sun Nov 29 01:26 PST 2026: **lane15/stack-531** (d6c03f1ae, VERIFIED tree 9ab9c2ae3aa7f2aec2556fe4b54f14cf0f3b9a2c, on main df08f7b76 = #531;
+#- Sun Nov 29 01:38 PST 2026: **lane15/decls-ui-rest** (f6546529f, VERIFIED tree 06b1977b1618cdcecb1d9d8b64bb12c6ab6da278, **stacked on stack-531**;
+  merge-tree clean on b7e9f2022). UI/ui.cpp's 24 own copies stack-531 held back for Wall2.cpp: with stack-531's lines in
+  D2ClientFuncs.h, these 24 names leave Wall2.cpp's 0x004DD7C0 equal. Game.exe identical. Audit guard vs #531: no count
+  rose. Linkdebt: 11,315 -> 11,315 over stack-531, no module changed. D2Client's .cpp files carry 5,130 private `// 0x`
+  declarations with this stack, against 6,308 this morning.
+- Sun Nov 29 01:26 PST 2026: **lane15/stack-531** (d6c03f1ae, VERIFIED tree 9ab9c2ae3aa7f2aec2556fe4b54f14cf0f3b9a2c, on main df08f7b76 = #531;
   merge-tree clean on the newest main b7e9f2022). Three commits, one branch; replaces decls-uicpp and decls-unit-2 (never
   merged):
   1. **UI/ui.cpp**: 78 of its own copies (54 new D2ClientFuncs.h prototypes) and its D2Gfx/D2Common ones. Kept:
