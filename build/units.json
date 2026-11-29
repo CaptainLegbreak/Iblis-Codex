@@ -12547,22 +12547,22 @@
     {
      "va": "0x00449C90",
      "length": 15,
-     "name": "sub_00449C90_SetValue"
+     "name": "CHATDLG_SetMcpPacket0BReceived"
     },
     {
      "va": "0x00449CA0",
      "length": 6,
-     "name": "sub_00449CA0_IsPacket0BReceived"
+     "name": "GAME_IsMcpPacket0BReceived"
     },
     {
      "va": "0x00449CB0",
      "length": 6,
-     "name": "sub_00449CB0_IsPacket0CReceived"
+     "name": "GAME_IsMcpPacket0CReceived"
     },
     {
      "va": "0x00449CC0",
      "length": 15,
-     "name": "sub_00449CC0_SetValue"
+     "name": "CHATDLG_SetMcpPacket0CReceived"
     },
     {
      "va": "0x00449CD0",
@@ -12587,22 +12587,22 @@
     {
      "va": "0x00449D80",
      "length": 6,
-     "name": "sub_00449D80_IsPacket0DReceived"
+     "name": "GAME_IsMcpPacket0DReceived"
     },
     {
      "va": "0x00449D90",
      "length": 15,
-     "name": "sub_00449D90_SetValue"
+     "name": "CHATDLG_SetMcpPacket0DReceived"
     },
     {
      "va": "0x00449DA0",
      "length": 6,
-     "name": "sub_00449DA0_IsPacket0FReceived"
+     "name": "GAME_IsMcpPacket0FReceived"
     },
     {
      "va": "0x00449DB0",
      "length": 15,
-     "name": "sub_00449DB0_SetValue"
+     "name": "CHATDLG_SetMcpPacket0FReceived"
     },
     {
      "va": "0x00449DC0",
@@ -12612,7 +12612,7 @@
     {
      "va": "0x00449DD0",
      "length": 15,
-     "name": "sub_00449DD0_SetValue"
+     "name": "CHATDLG_SetMcpServerAddressReceived"
     },
     {
      "va": "0x00449DE0",
@@ -12637,7 +12637,7 @@
     {
      "va": "0x00449E30",
      "length": 15,
-     "name": "sub_00449E30_SetValue"
+     "name": "CHATDLG_SetMcpCharLevel"
     },
     {
      "va": "0x00449E40",
@@ -12647,12 +12647,12 @@
     {
      "va": "0x00449E50",
      "length": 15,
-     "name": "sub_00449E50_SetValue"
+     "name": "CHATDLG_SetMcpCreateQueued"
     },
     {
      "va": "0x00449E60",
      "length": 6,
-     "name": "sub_00449E60_GetPacket"
+     "name": "GAME_GetMcpPacket"
     },
     {
      "va": "0x00449E70",
@@ -12886,12 +12886,12 @@
     {
      "va": "0x0044A680",
      "length": 142,
-     "name": "?sub_0044A680_SendPacket08@@YIHPBDG@Z"
+     "name": "?WINMAIN_SendMcpPacket08@@YIHPBDG@Z"
     },
     {
      "va": "0x0044A710",
      "length": 142,
-     "name": "?sub_0044A710_SendPacket09@@YIHPBDG@Z"
+     "name": "?WINMAIN_SendMcpPacket09@@YIHPBDG@Z"
     },
     {
      "va": "0x0044A7A0",
@@ -12906,27 +12906,27 @@
     {
      "va": "0x0044A870",
      "length": 144,
-     "name": "?sub_0044A870_SendPacket0B@@YIHPBD0@Z"
+     "name": "?WINMAIN_SendMcpPacket0B@@YIHPBD0@Z"
     },
     {
      "va": "0x0044A900",
      "length": 125,
-     "name": "?sub_0044A900_SendPacket0C@@YIHPBD@Z"
+     "name": "?WINMAIN_SendMcpPacket0C@@YIHPBD@Z"
     },
     {
      "va": "0x0044A980",
      "length": 37,
-     "name": "sub_0044A980_SendPacket0D"
+     "name": "WINMAIN_SendMcpPacket0D"
     },
     {
      "va": "0x0044A9B0",
      "length": 37,
-     "name": "sub_0044A9B0_SendPacket0F"
+     "name": "WINMAIN_SendMcpPacket0F"
     },
     {
      "va": "0x0044A9E0",
      "length": 37,
-     "name": "sub_0044A9E0_SendPacket10"
+     "name": "WINMAIN_SendMcpPacket10"
     },
     {
      "va": "0x0044AA10",
@@ -12990,12 +12990,12 @@
     {
      "va": "0x0044ADF0",
      "length": 24,
-     "name": "?sub_0044ADF0_McpIncoming08@@YIHPAUD2McpIncoming08Strc@@H@Z"
+     "name": "?WINMAIN_HandleMcpPacket08@@YIHPAUD2McpIncoming08Strc@@H@Z"
     },
     {
      "va": "0x0044AE10",
      "length": 24,
-     "name": "?sub_0044AE10_McpIncoming09@@YIHPAUD2McpIncoming09Strc@@H@Z"
+     "name": "?WINMAIN_HandleMcpPacket09@@YIHPAUD2McpIncoming09Strc@@H@Z"
     },
     {
      "va": "0x0044AE30",
@@ -13010,27 +13010,27 @@
     {
      "va": "0x0044AE80",
      "length": 22,
-     "name": "?sub_0044AE80_McpIncoming0B@@YIHPAUD2McpPacketValueStrc@@H@Z"
+     "name": "?WINMAIN_HandleMcpPacket0B@@YIHPAUD2McpPacketValueStrc@@H@Z"
     },
     {
      "va": "0x0044AEA0",
      "length": 22,
-     "name": "?sub_0044AEA0_McpIncoming0C@@YIHPAUD2McpPacketValueStrc@@H@Z"
+     "name": "?WINMAIN_HandleMcpPacket0C@@YIHPAUD2McpPacketValueStrc@@H@Z"
     },
     {
      "va": "0x0044AEC0",
      "length": 47,
-     "name": "?sub_0044AEC0_McpIncoming0E@@YIHPAUD2McpIncoming0EStrc@@H@Z"
+     "name": "?WINMAIN_HandleMcpPacket0E@@YIHPAUD2McpIncoming0EStrc@@H@Z"
     },
     {
      "va": "0x0044AEF0",
      "length": 22,
-     "name": "?sub_0044AEF0_McpIncoming0D@@YIHPAUD2McpPacketValueStrc@@H@Z"
+     "name": "?WINMAIN_HandleMcpPacket0D@@YIHPAUD2McpPacketValueStrc@@H@Z"
     },
     {
      "va": "0x0044AF10",
      "length": 22,
-     "name": "?sub_0044AF10_McpIncoming0F@@YIHPAUD2McpPacketValueStrc@@H@Z"
+     "name": "?WINMAIN_HandleMcpPacket0F@@YIHPAUD2McpPacketValueStrc@@H@Z"
     },
     {
      "va": "0x0044AF30",

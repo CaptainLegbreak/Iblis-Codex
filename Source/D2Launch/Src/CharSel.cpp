@@ -2523,7 +2523,7 @@ int __stdcall CHARSEL_PollConnect(int nUnused)
     {
         CHARSEL_UpdateStatus();
         sub_00449B70_Receive();
-        int pPacket = sub_00449E60_GetPacket();
+        int pPacket = GAME_GetMcpPacket();
         if (pPacket)
         {
             gnBusy = 0;
