@@ -1,4 +1,5 @@
 #include "D2BNClient.h"
+#include "D2BnCache.h"
 #include "FogApi.h"
 #include "FogApi2.h"
 #include "BnclientApi.h"
@@ -47,19 +48,7 @@ extern long volatile gnSendBusy; // 0x00881C00
 
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
-struct D2CacheHeaderStrc
-{
-    char unk0x00[0x18];
-    unsigned int nHashTableSize;
-    unsigned int f_1C;
-};
 
-struct D2CacheBlockEntryStrc
-{
-    char unk0x00[0x08];
-    unsigned int dwFieldA;
-    unsigned int dwFieldB;
-};
 
 extern D2CacheHeaderStrc* gpCacheHeader; // 0x00881880
 
