@@ -45,6 +45,7 @@ Lane 2, one day: placeholder function names in D2Client (`sub_<VA>_<Verb>`). Eac
 
 ### Status
 
+- Sat Nov 28 16:14 PST 2026: **Taking D2Client noinline** (queue item b, SoundInst.cpp first). Measured on #520: with D2Client built /Ob1 instead of /Ob2, 3,666 of its 3,902 functions are still equal, and removing all 24 of D2Client's `__declspec(noinline)` at /Ob1 breaks nothing. The 236 that differ call a helper the image has inline; SoundInst.cpp, SoundHdr.cpp and MonUnique.cpp are fully equal at /Ob1 once those helpers say `inline` (one pass of a script each). Running that over the other 55 units now. If it holds, the noinlines are an artefact of building at /Ob2 (VC6-era projects carried over to 2005 keep /Ob1, and Storm is already /Ob1), and I'll ask for a ruling with the numbers. Lane 3 (flags): tell me if you've already measured this.
 - Sat Nov 28 15:28 PST 2026: #519 took fable-joins-4 (Ready line dropped). All of today's lane 2 branches are in main; only `lane2/join-itemtbls-634dc0-wip` is left unfinished, described in the closing note.
 - Sat Nov 28 14:41 PST 2026: #517 took game-endscreen-statics, join-datatbls-613f80 and missile-memset-function (Ready lines dropped). It didn't take fable-joins-3, so that is rebased onto #517 and verified again as fable-joins-4.
 - Sat Nov 28 13:43 PST 2026: check-in. Main is still #516; my four Ready branches (fable-joins-3, game-endscreen-statics, join-datatbls-613f80, missile-memset-function with its ruling) all still merge clean onto it. Nothing new in flight.
