@@ -589,7 +589,7 @@ int __stdcall D2COMMON_10209_PathCheckPathingFlag(D2DynamicPathStrc* pDynamicPat
 }
 
 // 0x006487C0
-int __stdcall D2Common_10155(D2DynamicPathStrc* pDynamicPath)
+int __stdcall PATH_GetCurrentPointIndex(D2DynamicPathStrc* pDynamicPath)
 {
     return pDynamicPath->dwCurrentPointIdx;
 }
@@ -1522,7 +1522,7 @@ int __stdcall PATH_GetStepNum(D2DynamicPathStrc* pDynamicPath)
 }
 
 // 0x006490C0
-void __stdcall D2Common_10207(D2DynamicPathStrc* pDynamicPath, char nSpeedParam, char dwSpeed)
+void __stdcall PATH_SetSpeedParams(D2DynamicPathStrc* pDynamicPath, char nSpeedParam, char dwSpeed)
 {
     pDynamicPath->nSpeedParam = nSpeedParam;
     pDynamicPath->dwSpeed = dwSpeed;
@@ -1984,7 +1984,7 @@ extern "C" __declspec(dllexport) int __stdcall PATH_ComputeSquaredDistance(int n
 }
 
 // 0x006492C0
-int __stdcall D2Common_10237(D2UnitStrc* pUnit)
+int __stdcall PATH_HasPointsLeft(D2UnitStrc* pUnit)
 {
     if (!pUnit)
     {
