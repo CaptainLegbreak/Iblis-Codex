@@ -467,8 +467,6 @@ struct D2MercStatLineStrc;
 
 struct D2ElemDamageStrc;
 
-struct D2BodyLocRectStrc;
-
 struct D2InventoryGridInfoStrc;
 
 int __fastcall AUTOMAP_IsCursorOverMiniPanelButton(SMSGHANDLER_PARAMS* pMsg); // 0x00498DC0
@@ -546,17 +544,6 @@ extern D2MercStatLineStrc gaMercStatLines[12]; // 0x007221A8
 
 static void INV_DrawMercStats(D2UnitStrc* pUnit); // 0x0048A990
 
-struct D2BodyLocRectStrc
-{
-    int nLeft;
-    int nRight;
-    int nTop;
-    int nBottom;
-    unsigned char nWidth;
-    unsigned char nHeight;
-    unsigned char unk0x12[2];
-};
-
 int __fastcall GFX_DrawItemCel(D2UnitStrc* pItem, int nX, int nY); // 0x0046EE80
 
 void __stdcall INV_DrawItemSockets(D2UnitStrc* pItem, D2InventoryGridInfoStrc* pGrid, int nX, int nY); // 0x00483E40
@@ -566,7 +553,7 @@ void __fastcall INV_DrawMercEquipHighlights(D2UnitStrc* pUnit); // 0x0048B3F0
 
 unsigned char __stdcall ITEMS_GetMaxSockets(D2UnitStrc* pItem); // 0x0062BC20
 
-extern D2BodyLocRectStrc gaBodyLocRects[11]; // 0x007BCD38
+extern D2InvCompGridStrc gaBodyLocRects[11]; // 0x007BCD38
 
 int __fastcall ROSTERPETS_FindPetIdByOwner(D2UnitStrc* pOwner, int nPetType, int nIndex); // 0x00478F20
 
@@ -2428,9 +2415,9 @@ static void INV_DrawUnitEquippedItems(D2UnitStrc* pUnit)
             unsigned char nWidth;
             unsigned char nHeight;
             ITEMS_GetDimensions(pItem, &nWidth, &nHeight, "d:\\diablo2\\Diablo2\\Source\\D2Common/CmnItems.h", 0x6DC);
-            const int nX = gaBodyLocRects[i].nLeft
+            const int nX = gaBodyLocRects[i].rect.nLeft
                 + (gaBodyLocRects[i].nWidth - nWidth * gtHirelingInvGrid.nGridBoxWidth) / 2;
-            const int nY = gaBodyLocRects[i].nTop
+            const int nY = gaBodyLocRects[i].rect.nTop
                 + (gaBodyLocRects[i].nHeight - nHeight * gtHirelingInvGrid.nGridBoxWidth) / 2;
             GFX_DrawItemCel(pItem, nX, nY);
             if (gpHoverItem == pItem && ITEMS_CheckIfSocketable(pItem) && ITEMS_GetMaxSockets(pItem) > 0
