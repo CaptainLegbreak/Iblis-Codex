@@ -2877,18 +2877,6 @@ void __stdcall TEXT_OpenTextPanel(int bDraw)
     D2Win_10127_SetFont(nOldMode);
 }
 
-extern "C" void __fastcall sub_00524280_InitializeDigest(unsigned int index)
-{
-    HashState* state = &gatBnHashCtx[index];
-    state->a = 0x67452301u;
-    state->b = 0xEFCDAB89u;
-    state->c = 0x98BADCFEu;
-    state->d = 0x10325476u;
-    state->e = 0xC3D2E1F0u;
-    state->lowCount = 0;
-    state->highCount = 0;
-}
-
 // build: symbol ??0ListBoxWrapper@@QAE@HHHHHHHHH@Z 0x004BF8F0
 // 0x0049FE10
 void __cdecl TEXT_FreeTextPanelCels()

@@ -1516,11 +1516,6 @@ void __fastcall SCMD_HandleGameQuestInfo(const unsigned char* pPacket)
     NPCMENU_CopyQuestBuffer(pPacket + 1);
 }
 
-void __fastcall OBJMODE_HandleQuestObjectEvent(D2GameStrc* pGame, D2UnitStrc* pObject)
-{
-    QUESTS_ObjectEvents(pGame, pObject);
-}
-
 // 0x0045D3B0
 static void SCMD_RefreshUnitItems(D2UnitStrc* pUnit)
 {

@@ -5323,27 +5323,6 @@ extern "C" RangeNode* __fastcall EXCEPTIONS_FindModuleByAddress(unsigned int add
     return 0;
 }
 
-extern "C" void __fastcall sub_00468040_SetMode(unsigned int value, unsigned int alternate)
-{
-    unsigned int result = alternate != 0;
-    gValue_007A6ABC = 0;
-    gValue_007A6ADC = 0x6;
-    gValue_007A6AE0 = value;
-    gValue_007A6AF0 = result + 0x7;
-}
-
-extern "C" unsigned int __fastcall sub_00479080_FindListValue(unsigned int key)
-{
-    LookupNode* node = gLookupHead_007BB5BC;
-    while (node)
-    {
-        if (node->key == key)
-            return node->value;
-        node = node->next;
-    }
-    return 0;
-}
-
 // build: symbol _CHAT_ResetChatHistory 0x0047BD30
 extern "C" void __cdecl CHAT_ResetChatHistory()
 {
@@ -5896,12 +5875,6 @@ void __cdecl INV_LoadCubePanelCel()
         SStrPrintf(szPath, sizeof(szPath), "%s\\ui\\panel\\supertransmogrifier", gszDataGlobal);
         gpSuperTransmogrifierCel = ARCHIVE_LoadClientCellFile(szPath, 0);
     }
-}
-
-void __cdecl sub_00494EB0_DrawUiRectangle()
-{
-    InitializePalette();
-    D2GFX_DrawBox(0, 0, gScreenWidth, gScreenHeight - 49, gColor, 1);
 }
 
 // 0x0048A500
