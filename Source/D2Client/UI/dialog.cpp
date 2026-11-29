@@ -19,17 +19,9 @@ class D2DialogWidget;
 
 struct D2DialogWidgetNodeStrc;
 
-struct Handler;
-
-struct HandlerNode;
-
 struct SMSGHANDLER_PARAMS;
 
 struct D2ClientDialogStrc;
-
-struct Message;
-
-struct SelectionState;
 
 struct D2MsgHandlerEntryStrc;
 
@@ -38,11 +30,15 @@ class D2DialogWidget
 public:
     virtual void V0();
     virtual void Draw();
-    virtual void V2();
+    virtual int OnMouseWheel(SMSGHANDLER_PARAMS* pMsg);
     virtual int OnLButtonDown(SMSGHANDLER_PARAMS* pMsg);
     virtual int OnLButtonUp(SMSGHANDLER_PARAMS* pMsg);
     virtual int OnMouseMove(SMSGHANDLER_PARAMS* pMsg);
     virtual int OnKeyDown(SMSGHANDLER_PARAMS* pMsg);
+    virtual int MsgSlot07(SMSGHANDLER_PARAMS* pMsg);
+    virtual int MsgSlot08(SMSGHANDLER_PARAMS* pMsg);
+    virtual int OnKeyRight(SMSGHANDLER_PARAMS* pMsg);
+    virtual int OnKeyLeft(SMSGHANDLER_PARAMS* pMsg);
 };
 
 
@@ -60,50 +56,7 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(); // 0x00
 
 int __fastcall SOUNDINST_PlaySound(int nSoundId, D2UnitStrc* pUnit, int nDelay, int nArg3, int nArg4); // 0x004B9A00
 
-struct Message
-{
-    char pad00[10];
-    short wheel;
-    char padWheel[24-10-2];
-    int handled;
-    int result;
-};
-
-struct Handler
-{
-    virtual int unused0(Message*);
-    virtual int unused1(Message*);
-    virtual int wheel(Message*);
-    virtual int unused3(Message*);
-    virtual int unused4(Message*);
-    virtual int unused5(Message*);
-    virtual int unused6(Message*);
-    virtual int previous2(Message*);
-    virtual int next2(Message*);
-    virtual int previous1(Message*);
-    virtual int next1(Message*);
-};
-
-struct HandlerNode
-{
-    Handler* object;
-    HandlerNode* next;
-};
-
-struct SelectionState
-{
-    char pad00[68];
-    int selected;
-    char padSelected[76-68-4];
-    int activeCount;
-    int totalCount;
-    char padTotal[372-80-4];
-    SelectionEntry entries[9];
-    char padEntries[4];
-    HandlerNode* handlers;
-};
-
-static void __cdecl DIALOG_Select(SelectionState* state, int step); // 0x004B7100
+static void __cdecl DIALOG_Select(D2ClientDialogStrc* pDialog, int step); // 0x004B7100
 
 extern "C" void* __cdecl memset(void* pDest, int nValue, unsigned int nSize); // 0x00681EF0
 
@@ -140,18 +93,18 @@ extern int gnGlobal_00727400; // 0x00727400
 
 static D2ClientDialogStrc* gpDialogList; // 0x007C0E54
 
-extern "C" void __stdcall DIALOG_SelectPreviousMsg(Message* message);
+extern "C" void __stdcall DIALOG_SelectPreviousMsg(SMSGHANDLER_PARAMS* pMsg);
 
-extern "C" void __stdcall DIALOG_SelectNextMsg(Message* message);
+extern "C" void __stdcall DIALOG_SelectNextMsg(SMSGHANDLER_PARAMS* pMsg);
 
-extern "C" void __stdcall DIALOG_SelectPreviousAltMsg(Message* message);
+extern "C" void __stdcall DIALOG_SelectPreviousAltMsg(SMSGHANDLER_PARAMS* pMsg);
 
-extern "C" void __stdcall DIALOG_SelectNextAltMsg(Message* message);
+extern "C" void __stdcall DIALOG_SelectNextAltMsg(SMSGHANDLER_PARAMS* pMsg);
 
 static void __stdcall DIALOG_LButtonDownMsg(SMSGHANDLER_PARAMS* pMsg);
 
 
-extern "C" void __stdcall DIALOG_WheelMsg(Message* message);
+extern "C" void __stdcall DIALOG_WheelMsg(SMSGHANDLER_PARAMS* pMsg);
 
 static int gnDialogHandlerRegCount; // 0x007C0E4C
 
@@ -187,16 +140,6 @@ int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
 
 extern int gdwGlobal_007C0E54; // 0x007C0E54
 
-struct D2DialogTimerStrc
-{
-    unsigned int dwTick;
-    char unk0x04[0x50];
-    unsigned int nVersion;
-    char unk0x58[8];
-    void (__cdecl* pfnCallback)();
-};
-
-static D2DialogTimerStrc* gpTimer_007C0E54;                                                                 // 0x007C0E54
 
 // 0x004B7150
 static inline void DIALOG_HoverFirstEnabledLine(D2ClientDialogStrc* pDialog)
@@ -415,11 +358,11 @@ void __stdcall DIALOG_KeyMsg(SMSGHANDLER_PARAMS* pMsg)
         DIALOG_HandleDialogKey(pDialog->bModal == 0, pMsg);
 }
 
-static inline bool DispatchWheelHandlers(HandlerNode* pNode, Message* pMessage)
+static inline bool DispatchWheelHandlers(D2DialogWidgetNodeStrc* pNode, SMSGHANDLER_PARAMS* pMsg)
 {
-    for (; pNode; pNode = pNode->next)
+    for (; pNode; pNode = pNode->pNext)
     {
-        if (pNode->object && pNode->object->wheel(pMessage) == 1)
+        if (pNode->pWidget && pNode->pWidget->OnMouseWheel(pMsg) == 1)
         {
             return true;
         }
@@ -428,35 +371,35 @@ static inline bool DispatchWheelHandlers(HandlerNode* pNode, Message* pMessage)
 }
 
 // 0x004B7610
-extern "C" void __stdcall DIALOG_WheelMsg(Message* message)
+extern "C" void __stdcall DIALOG_WheelMsg(SMSGHANDLER_PARAMS* pMsg)
 {
-    if (message->wheel)
+    if ((short)pMsg->wParamHigh)
     {
-        int turns = message->wheel / 120;
+        int turns = (short)pMsg->wParamHigh / 120;
         if (turns)
         {
-            SelectionState* state = gVar_007C0E54;
-            D2_ASSERT(gVar_007C0E54, 505);
-            if (DispatchWheelHandlers(gVar_007C0E54->handlers, message))
+            D2ClientDialogStrc* pDialog = gpDialogList;
+            D2_ASSERT(gpDialogList, 505);
+            if (DispatchWheelHandlers(gpDialogList->pWidgets, pMsg))
             {
                 return;
             }
             if (turns > 0)
-                DIALOG_Select(state, -1);
+                DIALOG_Select(pDialog, -1);
             else
-                DIALOG_Select(state, 1);
+                DIALOG_Select(pDialog, 1);
         }
     }
-    message->handled = 1;
-    message->result = 0;
-    sub_00420290_QueueMessage(message);
+    pMsg->bReturn = 1;
+    pMsg->lResult = 0;
+    SMsgBreakHandlerChain(pMsg);
 }
 
 // 0x004B76D0
 void __stdcall ROSTERPETS_HandleDialogEscape(SMSGHANDLER_PARAMS* pMsg)
 {
-    D2DialogTimerStrc* pTimer = gpTimer_007C0E54;
-    if (pTimer && pTimer->dwTick + 0x50 > GetTickCount())
+    D2ClientDialogStrc* pDialog = gpDialogList;
+    if (pDialog && pDialog->dwTick + 0x50 > GetTickCount())
     {
         pMsg->bReturn = 1;
         pMsg->lResult = 0;
@@ -466,11 +409,11 @@ void __stdcall ROSTERPETS_HandleDialogEscape(SMSGHANDLER_PARAMS* pMsg)
     pMsg->bReturn = 1;
     pMsg->lResult = 0;
     SMsgBreakHandlerChain(pMsg);
-    pTimer = gpTimer_007C0E54;
-    D2_ASSERT(pTimer, 0x1C2);
-    if (pTimer->nVersion >= 5)
+    pDialog = gpDialogList;
+    D2_ASSERT(pDialog, 0x1C2);
+    if (pDialog->nState >= 5)
     {
-        void (__cdecl* pfnCallback)() = pTimer->pfnCallback;
+        void (__cdecl* pfnCallback)() = pDialog->pfnDefault;
         if (pfnCallback)
         {
             pfnCallback();
@@ -480,81 +423,80 @@ void __stdcall ROSTERPETS_HandleDialogEscape(SMSGHANDLER_PARAMS* pMsg)
 }
 
 
-extern "C" { SelectionState* gVar_007C0E54; } // 0x007C0E54
 
 // 0x004B7770
-extern "C" void __stdcall DIALOG_SelectPreviousMsg(Message* message)
+extern "C" void __stdcall DIALOG_SelectPreviousMsg(SMSGHANDLER_PARAMS* pMsg)
 {
-    message->handled = 1;
-    message->result = 0;
-    sub_00420290_QueueMessage(message);
-    SelectionState* state = gVar_007C0E54;
-    D2_ASSERT(gVar_007C0E54, 565);
-    for (HandlerNode* node = gVar_007C0E54->handlers; node; node = node->next)
-        if (node->object && node->object->previous1(message) == 1)
+    pMsg->bReturn = 1;
+    pMsg->lResult = 0;
+    SMsgBreakHandlerChain(pMsg);
+    D2ClientDialogStrc* pDialog = gpDialogList;
+    D2_ASSERT(gpDialogList, 565);
+    for (D2DialogWidgetNodeStrc* pNode = gpDialogList->pWidgets; pNode; pNode = pNode->pNext)
+        if (pNode->pWidget && pNode->pWidget->OnKeyRight(pMsg) == 1)
             return;
-    DIALOG_Select(state, -1);
+    DIALOG_Select(pDialog, -1);
 }
 
 // 0x004B7100
-static void __cdecl DIALOG_Select(SelectionState* state, int step)
+static void __cdecl DIALOG_Select(D2ClientDialogStrc* pDialog, int step)
 {
-    if (state->activeCount > 1)
+    if (pDialog->nEnabled > 1)
     {
-        int selection = state->selected;
+        int selection = pDialog->nHover;
         do
         {
             selection += step;
-            if (selection >= state->totalCount)
+            if (selection >= pDialog->nLines)
                 selection = 0;
             else if (selection < 0)
-                selection = state->totalCount - 1;
-        } while (!state->entries[selection].enabled);
+                selection = pDialog->nLines - 1;
+        } while (!pDialog->pLines[selection].bEnabled);
         sub_004B9A00_Notify(1, 0, 0, 0, 0);
-        state->selected = selection;
+        pDialog->nHover = selection;
     }
 }
 
 // 0x004B77F0
-extern "C" void __stdcall DIALOG_SelectNextMsg(Message* message)
+extern "C" void __stdcall DIALOG_SelectNextMsg(SMSGHANDLER_PARAMS* pMsg)
 {
-    message->handled = 1;
-    message->result = 0;
-    sub_00420290_QueueMessage(message);
-    SelectionState* state = gVar_007C0E54;
-    D2_ASSERT(gVar_007C0E54, 597);
-    for (HandlerNode* node = gVar_007C0E54->handlers; node; node = node->next)
-        if (node->object && node->object->next1(message) == 1)
+    pMsg->bReturn = 1;
+    pMsg->lResult = 0;
+    SMsgBreakHandlerChain(pMsg);
+    D2ClientDialogStrc* pDialog = gpDialogList;
+    D2_ASSERT(gpDialogList, 597);
+    for (D2DialogWidgetNodeStrc* pNode = gpDialogList->pWidgets; pNode; pNode = pNode->pNext)
+        if (pNode->pWidget && pNode->pWidget->OnKeyLeft(pMsg) == 1)
             return;
-    DIALOG_Select(state, 1);
+    DIALOG_Select(pDialog, 1);
 }
 
 // 0x004B7870
-extern "C" void __stdcall DIALOG_SelectPreviousAltMsg(Message* message)
+extern "C" void __stdcall DIALOG_SelectPreviousAltMsg(SMSGHANDLER_PARAMS* pMsg)
 {
-    message->handled = 1;
-    message->result = 0;
-    sub_00420290_QueueMessage(message);
-    SelectionState* state = gVar_007C0E54;
-    D2_ASSERT(gVar_007C0E54, 626);
-    for (HandlerNode* node = gVar_007C0E54->handlers; node; node = node->next)
-        if (node->object && node->object->previous2(message) == 1)
+    pMsg->bReturn = 1;
+    pMsg->lResult = 0;
+    SMsgBreakHandlerChain(pMsg);
+    D2ClientDialogStrc* pDialog = gpDialogList;
+    D2_ASSERT(gpDialogList, 626);
+    for (D2DialogWidgetNodeStrc* pNode = gpDialogList->pWidgets; pNode; pNode = pNode->pNext)
+        if (pNode->pWidget && pNode->pWidget->MsgSlot07(pMsg) == 1)
             return;
-    DIALOG_Select(state, -1);
+    DIALOG_Select(pDialog, -1);
 }
 
 // 0x004B78F0
-extern "C" void __stdcall DIALOG_SelectNextAltMsg(Message* message)
+extern "C" void __stdcall DIALOG_SelectNextAltMsg(SMSGHANDLER_PARAMS* pMsg)
 {
-    message->handled = 1;
-    message->result = 0;
-    sub_00420290_QueueMessage(message);
-    SelectionState* state = gVar_007C0E54;
-    D2_ASSERT(gVar_007C0E54, 656);
-    for (HandlerNode* node = gVar_007C0E54->handlers; node; node = node->next)
-        if (node->object && node->object->next2(message) == 1)
+    pMsg->bReturn = 1;
+    pMsg->lResult = 0;
+    SMsgBreakHandlerChain(pMsg);
+    D2ClientDialogStrc* pDialog = gpDialogList;
+    D2_ASSERT(gpDialogList, 656);
+    for (D2DialogWidgetNodeStrc* pNode = gpDialogList->pWidgets; pNode; pNode = pNode->pNext)
+        if (pNode->pWidget && pNode->pWidget->MsgSlot08(pMsg) == 1)
             return;
-    DIALOG_Select(state, 1);
+    DIALOG_Select(pDialog, 1);
 }
 
 // 0x004B7970
