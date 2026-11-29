@@ -37624,7 +37624,7 @@
     {
      "va": "0x005271A0",
      "length": 259,
-     "name": "?sub_005271A0_EndsWithCharOf@@YA_NPBDPBUUnicode@@@Z"
+     "name": "?UNICODE_EndsWithCharOf@@YA_NPBDPBUUnicode@@@Z"
     },
     {
      "va": "0x005272B0",
@@ -37832,7 +37832,7 @@
     {
      "va": "0x00526820",
      "length": 275,
-     "name": "?sub_00526820_StrStrI@@YIPAUUnicode@@PBU1@0@Z"
+     "name": "?UNICODE_StrStrI@@YIPAUUnicode@@PBU1@0@Z"
     },
     {
      "va": "0x00526940",
@@ -37879,17 +37879,17 @@
     {
      "va": "0x00526100",
      "length": 139,
-     "name": "?sub_00526100_Utf8ToUnicodeChar@@YGHPAUUnicode@@HPBD@Z"
+     "name": "?UNICODE_Utf8ToUnicodeChar@@YGHPAUUnicode@@HPBD@Z"
     },
     {
      "va": "0x00526190",
      "length": 108,
-     "name": "?sub_00526190_UnicodeCharToUtf8@@YGHUUnicode@@PAD@Z"
+     "name": "?UNICODE_UnicodeCharToUtf8@@YGHUUnicode@@PAD@Z"
     },
     {
      "va": "0x00526200",
      "length": 146,
-     "name": "?sub_00526200_Utf8CharLength@@YGHHPBD@Z"
+     "name": "?UNICODE_Utf8CharLength@@YGHHPBD@Z"
     },
     {
      "va": "0x005262A0",
@@ -37908,7 +37908,7 @@
     {
      "va": "0x00526430",
      "length": 88,
-     "name": "?sub_00526430_UnicodeUtf8Length@@YIHPBUUnicode@@H@Z"
+     "name": "?UNICODE_GetUtf8Length@@YIHPBUUnicode@@H@Z"
     }
    ]
   },
