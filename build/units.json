@@ -69781,7 +69781,7 @@
     {
      "va": "0x0065C7D0",
      "length": 65,
-     "name": "?D2Common_10846@@YGXHPAH000@Z"
+     "name": "?ITEMMODS_DecodeChargedSkill@@YGXHPAH000@Z"
     },
     {
      "va": "0x0065C820",
@@ -69801,27 +69801,27 @@
     {
      "va": "0x0065CB00",
      "length": 16,
-     "name": "?D2Common_10849@@YGHHH@Z"
+     "name": "?ITEMMODS_EncodeSkillAndLevel@@YGHHH@Z"
     },
     {
      "va": "0x0065CB10",
      "length": 47,
-     "name": "?D2Common_10845@@YGXHPAH00@Z"
+     "name": "?ITEMMODS_DecodeChanceSkill@@YGXHPAH00@Z"
     },
     {
      "va": "0x0065CB40",
      "length": 22,
-     "name": "?D2Common_10850@@YGHHHH@Z"
+     "name": "?ITEMMODS_EncodeChanceSkill@@YGHHHH@Z"
     },
     {
      "va": "0x0065CB60",
      "length": 107,
-     "name": "?D2Common_10848@@YGXHPAH00@Z"
+     "name": "?ITEMMODS_DecodeSkillTab@@YGXHPAH00@Z"
     },
     {
      "va": "0x0065CBD0",
      "length": 27,
-     "name": "?D2Common_10851@@YGHHHH@Z"
+     "name": "?ITEMMODS_EncodeSkillTab@@YGHHHH@Z"
     },
     {
      "va": "0x0065CBF0",
