@@ -54,7 +54,7 @@ extern D2CacheHeaderStrc* gpCacheHeader; // 0x00881880
 
 extern D2CacheBlockEntryStrc* gpCacheBlockTable; // 0x00881884
 
-extern unsigned int* gpCacheTable_00881888; // 0x00881888
+extern unsigned int* gpCacheCryptTable; // 0x00881888
 
 extern D2CacheHashEntryStrc* gpCacheHashTable; // 0x0088188C
 
