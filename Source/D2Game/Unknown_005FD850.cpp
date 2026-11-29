@@ -58,11 +58,6 @@ void __fastcall D2GAME_PACKETS_SendPacketSize06(D2ClientStrc* pClient, unsigned 
 typedef void(__fastcall* StatListRemoveCallback)(D2UnitStrc*, int, D2StatListStrc*);
 
 
-extern D2DataTablesStrc* sgptDataTables; // 0x00744304
-
-
-D2UnitStrc* __stdcall SUNIT_GetTargetUnit(D2GameStrc* pGame, D2UnitStrc* pUnit); // 0x00553540
-
 #include "D2GameFuncs.h"
 #include "D2CommonApi2.h"
 
@@ -187,8 +182,6 @@ inline int CLIENTS_GetUnitYInline(D2UnitStrc* pUnit)
      (pSeed)->nHighSeed = (unsigned int)(lSeed >> 32), \
      (pSeed)->nLowSeed = (unsigned int)lSeed, \
      (unsigned int)lSeed)
-
-void __stdcall PATH_SetTargetPos(D2DynamicPathStrc* pPath, int nX, int nY); // 0x00648AD0
 
 // 0x005FD850
 int __fastcall SKILLITEM_FindTargetPosition(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
