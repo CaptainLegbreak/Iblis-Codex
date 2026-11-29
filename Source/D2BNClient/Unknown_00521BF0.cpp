@@ -552,6 +552,18 @@ void __fastcall BNDOWNLOAD_DecodeCDKey(const char* szKey, unsigned int* pProduct
     *(unsigned int*)(pPrivate + 6) = aKey[3];
 }
 
+// 0x00522BB0
+// build: symbol ?BNDOWNLOAD_GetTime@* 0x00521B40
+static long BNDOWNLOAD_GetTime(long* pTime)
+{
+    return _time32(pTime);
+}
+
+long __stdcall sub_M106_Emit_0051DC70(long* pTime)
+{
+    return BNDOWNLOAD_GetTime(pTime);
+}
+
 // 0x00522BC0
 void __fastcall BNDOWNLOAD_FillRandomBytes(char* szBuffer, int nSize)
 {

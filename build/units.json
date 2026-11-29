@@ -36139,6 +36139,11 @@
      "length": 202
     },
     {
+     "va": "0x00522BB0",
+     "length": 10,
+     "name": "?BNDOWNLOAD_GetTime@@YAJPAJ@Z"
+    },
+    {
      "va": "0x00522BC0",
      "length": 86,
      "name": "?BNDOWNLOAD_FillRandomBytes@@YIXPADH@Z"
@@ -37228,14 +37233,9 @@
    ]
   },
   {
-   "file": "Source/Bnclient/Unknown_00520DC0.cpp",
+   "file": "Source/Bnclient/Unknown_005241A0.cpp",
    "rank": 0,
    "functions": [
-    {
-     "va": "0x00522BB0",
-     "length": 10,
-     "name": "?BNDOWNLOAD_GetTime@@YAJPAJ@Z"
-    },
     {
      "va": "0x005241A0",
      "length": 21,

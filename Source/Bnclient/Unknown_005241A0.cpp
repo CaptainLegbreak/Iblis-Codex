@@ -69,22 +69,10 @@ static inline D2IdeaUInt16 IdeaMul(D2IdeaUInt16 a, D2IdeaUInt16 b)
 
 void __fastcall sub_00524780_SetKey(int nIndex, int bEncrypt, const D2IdeaUserKeyStrc* pUserKey); // 0x00524780
 
-#include "gen/data/Source/Bnclient/Unknown_00520DC0.inc"
+#include "gen/data/Source/Bnclient/Unknown_005241A0.inc"
 
 #include "D2BnCryptTypes.h"
 #include "FogApi.h"
-
-// 0x00522BB0
-// build: symbol ?BNDOWNLOAD_GetTime@* 0x00521B40
-static long BNDOWNLOAD_GetTime(long* pTime)
-{
-    return _time32(pTime);
-}
-
-long __stdcall sub_M106_Emit_0051DC70(long* pTime)
-{
-    return BNDOWNLOAD_GetTime(pTime);
-}
 
 // 0x005241A0
 void __cdecl sub_005241A0_ClearHashContexts()
