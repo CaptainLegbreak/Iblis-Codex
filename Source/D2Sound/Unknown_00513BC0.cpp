@@ -51,7 +51,7 @@ extern int gnChannelTableSel;                                                   
 
 extern int gbChannelTableInit;                                                                     // 0x008817A8
 
-void __cdecl sub_00419F30(); // 0x00419F30
+int __cdecl SFileDdaDestroy(); // 0x00419F30
 
 D2DirectSoundStrc* __cdecl D2SOUND_GetDirectSound(); // 0x00513B50
 
@@ -160,7 +160,7 @@ int __fastcall D2SOUNDSMP_ClearSoundBuffer(D2DSoundBufferStrc* pBuffer, unsigned
 void __cdecl D2SOUNDSMP_StartSoundThread(); // 0x00516510
 
 
-extern D2KsPropertySetStrc* gpPropertySet_008816D8; // 0x008816D8
+extern D2KsPropertySetStrc* gpEaxListenerPropertySet; // 0x008816D8
 
 D2DSCaps gtDSCaps; // 0x008816E0
 
@@ -498,8 +498,8 @@ void __cdecl D2SOUND_InitDirectSound()
         {
             if (gpDirectSound->CreateSoundBuffer(&tEaxDesc, &gpEaxBuffer, 0) >= 0
                 && gpEaxBuffer->QueryInterface(gtIidDirectSound3DBuffer, (void**)&gp3DBuffer) >= 0
-                && gp3DBuffer->QueryInterface(gtIidKsPropertySet, (void**)&gpPropertySet_008816D8) >= 0
-                && gpPropertySet_008816D8->QuerySupport(gDSPROPSETID_EAX20_ListenerProperties_006DE460, 1, &nSupport) >= 0
+                && gp3DBuffer->QueryInterface(gtIidKsPropertySet, (void**)&gpEaxListenerPropertySet) >= 0
+                && gpEaxListenerPropertySet->QuerySupport(gDSPROPSETID_EAX20_ListenerProperties_006DE460, 1, &nSupport) >= 0
                 && (nSupport & 3) == 3
                 && D2SOUND_SetEaxRoomOff(2))
             {
@@ -514,8 +514,8 @@ void __cdecl D2SOUND_InitDirectSound()
         {
             if (gpDirectSound->CreateSoundBuffer(&tEaxDesc, &gpEaxBuffer, 0) >= 0
                 && gpEaxBuffer->QueryInterface(gtIidDirectSound3DBuffer, (void**)&gp3DBuffer) >= 0
-                && gp3DBuffer->QueryInterface(gtIidKsPropertySet, (void**)&gpPropertySet_008816D8) >= 0
-                && gpPropertySet_008816D8->QuerySupport(gDSPROPSETID_EAX_ReverbProperties_006DE480, 0, &nSupport) >= 0
+                && gp3DBuffer->QueryInterface(gtIidKsPropertySet, (void**)&gpEaxListenerPropertySet) >= 0
+                && gpEaxListenerPropertySet->QuerySupport(gDSPROPSETID_EAX_ReverbProperties_006DE480, 0, &nSupport) >= 0
                 && (nSupport & 3) == 3
                 && D2SOUND_SetEaxRoomOff(1))
             {
@@ -665,7 +665,7 @@ void __cdecl D2SOUND_DestroyStreamChannel()
         D2SOUNDSMP_DestroySound(gpSoundChannel);
         gpSoundChannel = 0;
     }
-    sub_00419F30();
+    SFileDdaDestroy();
 }
 
 
