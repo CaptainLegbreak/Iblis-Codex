@@ -574,7 +574,7 @@ void __stdcall D3DFLOORCACHE_RenderTile(D2TileStrc* tile,unsigned short* output,
 }
 
 // 0x006BB870
-int __fastcall sub_006BB870_BindTileTexture(D2TileLibraryEntryStrc* pTile)
+int __fastcall D3DFLOORCACHE_BindFloorTileTexture(D2TileLibraryEntryStrc* pTile)
 {
     int nResult = 0;
     if (D2CMPTileValidate(pTile, 1, 0))

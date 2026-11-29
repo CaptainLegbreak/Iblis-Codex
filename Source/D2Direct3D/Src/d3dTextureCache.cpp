@@ -23,7 +23,7 @@ void __fastcall D3DCORE_LogDDrawError(const char* szWhere, int hResult); // 0x00
 static void D3DTEXTURECACHE_Append(D2TexPoolStrc* pList, D2TexPoolEntryStrc* pNode); // 0x006BA5C0
 
 
-D2TexPoolEntryStrc* __fastcall sub_006BA660_Unlink(D2TexPoolStrc* pList, int nIndex);
+D2TexPoolEntryStrc* __fastcall D3DTEXTURECACHE_UnlinkInUse(D2TexPoolStrc* pList, int nIndex); // 0x006BA660
 
 struct D2OwnerSlot006BA7C0Strc
 {
@@ -58,7 +58,7 @@ struct D2List006BA7C0Strc
     D2Node006BA7C0Strc* pTail14;
 };
 
-int __fastcall sub_006BA420_Init(D2TexPoolStrc* pPool, int nBase, int nLimit, int nWidth, int nHeight);
+int __fastcall D3DTEXTURECACHE_InitPool(D2TexPoolStrc* pPool, int nBase, int nLimit, int nWidth, int nHeight); // 0x006BA420
 
 static void D3DTEXTURECACHE_AppendSpare(D2TexPoolStrc* pPool, D2TexPoolEntryStrc* pEntry); // 0x006BA5E0
 
@@ -73,7 +73,7 @@ void __fastcall sub_006BA830_Destroy(D2TexPoolStrc* pPool, int bReleaseAll);
 int __fastcall D3DTEXTURECACHE_AllocOrEvict(D2TexPoolStrc* pPool); // 0x006BA920
 
 // 0x006BA420
-int __fastcall sub_006BA420_Init(D2TexPoolStrc* pPool, int nBase, int nLimit, int nWidth, int nHeight)
+int __fastcall D3DTEXTURECACHE_InitPool(D2TexPoolStrc* pPool, int nBase, int nLimit, int nWidth, int nHeight)
 {
 // build: symbol ?gnBytesPerPixel@* 0x00970E80
 	int nUnit = gnBytesPerPixel * nWidth * nHeight;
@@ -209,7 +209,7 @@ static D2TexPoolEntryStrc* D3DTEXTURECACHE_PopSpare(D2TexPoolStrc* pPool)
 }
 
 // 0x006BA660
-D2TexPoolEntryStrc* __fastcall sub_006BA660_Unlink(D2TexPoolStrc* pList, int nIndex)
+D2TexPoolEntryStrc* __fastcall D3DTEXTURECACHE_UnlinkInUse(D2TexPoolStrc* pList, int nIndex)
 {
     D2TexPoolEntryStrc* pHead = pList->pInUseFirst;
     if (!pHead)
@@ -271,7 +271,7 @@ void __fastcall D3DTEXTURECACHE_MoveToTail(D2TexPoolStrc* pList, int nIndex)
         LRU_ASSERT(nIndex, 245);
         LRU_ASSERT(nIndex <= pList->nCapacity, 246);
         LRU_ASSERT(nIndex >= 1, 248);
-        D3DTEXTURECACHE_Append(pList, sub_006BA660_Unlink(pList, nIndex - 1));
+        D3DTEXTURECACHE_Append(pList, D3DTEXTURECACHE_UnlinkInUse(pList, nIndex - 1));
     }
 }
 

@@ -76,5 +76,5 @@ extern "C" void __cdecl D3DSMACK_SmackFree(); // 0x006B9B00
 void __cdecl D3DSMACK_ReleaseSmackSurfaces(); // 0x006B9B30
 void __cdecl D3DFLOORCACHE_CreateTileSurfaces(); // 0x006BB5E0
 void __cdecl D3DFLOORCACHE_ReleaseTileSurfaces(); // 0x006BB640
-int __fastcall sub_006BB870_BindTileTexture(D2TileLibraryEntryStrc* pTile); // 0x006BB870
+int __fastcall D3DFLOORCACHE_BindFloorTileTexture(D2TileLibraryEntryStrc* pTile); // 0x006BB870
 void __fastcall D3DFLOORCACHE_InvalidateTileCaches(D2TileLibraryEntryStrc* pTile); // 0x006BBB90
