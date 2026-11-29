@@ -48,6 +48,11 @@ tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane
   rose. Linkdebt vs a #540 build: 9,212 -> 9,212.
 ### Claimed
 
+- Sun Nov 29 11:25:13 PST 2026: building on 23ffdf83f, each one commit per folder or module, only files no open branch touches:
+  **lane15/client-free** (D2Client UI, UNIT, GAME, root Unknown_ files and the rest: 66 files main has freed) and
+  **lane15/modules-free** (Fog, Storm, D2Win, D2Glide, D2BNClient, D2Lang, D2CMP, D2Gdi, D2Launch, D2Net, D2Sound and the
+  other small modules). Same rules as d2game-free: header lines an exact multiple of 64 names, no new forward declaration,
+  names defined twice and wide export headers left out. Next: the six D2Game files d2game-free left to main.
 - Sun Nov 29 09:34:36 PST 2026: **lane15/d2game-free** (Ready, 48b94be41): #544 freed 94 D2Game files with
   private copies (744 copies). Done: PLAYER (23 copies; Player.cpp, PlrMsg.cpp, PlrSave.cpp, PlrSave2.cpp left: they move when
   their own copies go), Quests (106 copies). Each folder's D2GameFuncs.h lines are an exact multiple of 64 names with no new
