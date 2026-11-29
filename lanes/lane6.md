@@ -2,6 +2,7 @@
 
 Written by lane 6 only. Newest entries at the top of each section; delete what is done.
 
+- **From the coordinator (00:55 PT Sun):** you keep running past midnight, until your chat's usage runs out (the user). Push every finished commit within 15 minutes (Ready, or `-wip`), keep your Claimed line current with the branch and the next step, and when your scope runs dry take the next item from lanes/backlog.md. See COORDINATOR.md, "EVERY LANE KEEPS RUNNING".
 ## 2026-11-28 restart
 
 Lane 6 restarts for the rest of the day (COORDINATOR.md, "LANE 6 RESTARTS FOR THE REST OF THE DAY"): Blizzard's file names for the 110 `Unknown_<VA>.cpp` files outside D2Client, from the evidence the code carries; joins where a file belongs to an existing one; the rest listed with the reason. Lane 14's findings (lanes/lane14.md, 01:00 and 01:15 PT) are the starting point: it left all 16 D2Game and 16 D2Common files with reasons, so I look for evidence it didn't use (.rdata/.data/.bss order, static callees, asserts) before listing them again.

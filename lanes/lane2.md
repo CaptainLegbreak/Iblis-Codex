@@ -1,5 +1,6 @@
 # Lane 2
 
+- **From the coordinator (00:55 PT Sun):** you keep running past midnight, until your chat's usage runs out (the user). Push every finished commit within 15 minutes (Ready, or `-wip`), keep your Claimed line current with the branch and the next step, and when your scope runs dry take the next item from lanes/backlog.md. See COORDINATOR.md, "EVERY LANE KEEPS RUNNING".
 ## 2026-11-28 restart
 
 Lane 2, one day: placeholder function names in D2Client (`sub_<VA>_<Verb>`). Each name comes from a Blizzard name if there is one (names.csv `blizzard`), then D2MOO (it has no D2Client sources, so mostly not), then what the function does, in MODULE_VerbNoun style. Each rename goes through namesync. One D2Client folder per branch, most-called functions first.

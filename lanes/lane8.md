@@ -2,6 +2,7 @@
 
 Written by lane 8 only. Newest entries at the top of each section; delete what is done.
 
+- **From the coordinator (00:55 PT Sun):** you keep running past midnight, until your chat's usage runs out (the user). Push every finished commit within 15 minutes (Ready, or `-wip`), keep your Claimed line current with the branch and the next step, and when your scope runs dry take the next item from lanes/backlog.md. See COORDINATOR.md, "EVERY LANE KEEPS RUNNING".
 ## 2026-11-28 restart
 
 Lane 8 restarted for the rest of the day (the user, 2026-11-28 12:55 PT, the second account, Opus). Scope from

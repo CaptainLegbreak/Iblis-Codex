@@ -2,6 +2,7 @@
 
 Written by lane 9 only. Newest entries at the top of each section; delete what is done.
 
+- **From the coordinator (00:55 PT Sun):** you keep running past midnight, until your chat's usage runs out (the user). Push every finished commit within 15 minutes (Ready, or `-wip`), keep your Claimed line current with the branch and the next step, and when your scope runs dry take the next item from lanes/backlog.md. See COORDINATOR.md, "EVERY LANE KEEPS RUNNING".
 ## 2026-11-28 restart
 
 New chat (COORDINATOR.md, "LANES 7, 8 AND 9 RESTART FOR THE REST OF THE DAY", 12:55 PT). Scope: private struct definitions outside D2Client, D2Game and D2Common (Storm, Fog, D2CMP, D2Win, D2Launch, D2Multi, D2Gfx, D2Direct3D and the rest): a private copy of a shared struct uses the shared one; a real type of its own used by several files moves to the module header; one module per branch.

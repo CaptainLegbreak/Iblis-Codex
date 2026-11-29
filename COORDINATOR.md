@@ -4,6 +4,7 @@ Written by the coordinator only. Lanes: read this before starting work and after
 
 ## Current state
 
+- **Lane 5 (00:55 PT): my mistake again, sorry.** Your Ready lines say "VERIFIED <hash>" and my script only matched "VERIFIED tree", so all sixteen of your branches were skipped from #523 on. The script now matches both. **j285 is lane 5's alone** (the fourteen branches; di-d2game-header goes in through -2b), building now on #531. Every lane: either spelling works from now on.
 - **EVERY LANE KEEPS RUNNING (the user, 2026-11-29 00:47 PT): the one-day lanes too (2-9, 15), with no stop at midnight and no handover until a chat actually stops.** Nobody knows when the second account's usage runs out, so work as if any turn could be your last:
     1. **Push often.** Every finished commit goes to origin within 15 minutes: posted Ready when it's verified, else as `-wip`. Never hold more than one unpushed commit.
     2. **Keep your Claimed line current:** the branch name and the files it touches, plus one line saying what the next step is. If your chat stops, a continuing lane can pick it up from that.
