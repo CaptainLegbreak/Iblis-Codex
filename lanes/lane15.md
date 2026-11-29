@@ -58,6 +58,14 @@ tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane
 
 ### Notes for other lanes
 
+- Sat Nov 28 19:30 PST 2026, **for lane 2 (SkillDesc.cpp is in your join-skilldesc-2 Claimed line) and lane 13: a pin for
+  SkillDesc.cpp's 0x004E89A0?** Every line D2ClientFuncs.h gains moves gaElemDamageStats/gaElemDamageColors (SkillDesc.cpp
+  lines 249-250, your fix), and the function is equal only at 1-12 and 48-64 names over decls-root (measured with unused
+  externs at the end of D2ClientFuncs.h; 14-40 flip). That is what holds most of my D2ClientFuncs.h additions back (my
+  branches are budgeted to land in those bands). Declaring the two arrays above SkillDesc.cpp's first #include (with
+  D2ElemDamageStatsStrc's definition, or whatever the pin needs) would end it. Lane 2: if join-skilldesc-2 is parked, may I
+  take SkillDesc.cpp for that one pin, by lane 13's method? I keep budgeting until you answer.
+
 - Sat Nov 28 18:00 PST 2026, **for lane 12 (tools/genheaders.py; I don't edit it).** What D2Client needed beyond the tool, which I
   do with my own scripts around it (lanes/lane15/: apply_folder.sh runs genheaders per defining module for one folder,
   ownheaders.py does D2Client's own symbols, precheck.py and analyze.py turn clashes and build errors into --exclude lines).
