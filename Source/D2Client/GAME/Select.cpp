@@ -104,15 +104,6 @@ static inline unsigned int UNITS_GetUnitIdInline(D2UnitStrc* pUnit)
     return pUnit->dwUnitId;
 }
 
-struct D2SelectionRectStrc;
-
-struct D2SelectionRectStrc
-{
-    int nLeft;
-    int nTop;
-    int nRight;
-    int nBottom;
-};
 
 static inline int UNITS_GetClassIdInline(D2UnitStrc* pUnit)
 {
@@ -479,7 +470,7 @@ int __cdecl SELECT_HasSelectedUnit()
 }
 
 // 0x00467430
-void __fastcall SELECT_SetSelectionRect(const D2SelectionRectStrc* pRect)
+void __fastcall SELECT_SetSelectionRect(D2RectStrc* pRect)
 {
     if (pRect)
     {

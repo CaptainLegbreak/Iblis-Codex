@@ -13,8 +13,6 @@
 #include "FogApi.h"
 #include "D2WinApi.h"
 
-struct D2SelectionRectStrc;
-
 struct Unicode;
 
 struct D2HotspotStrc;
@@ -93,7 +91,7 @@ void __fastcall DIALOG_DestroyDialog(void* pRes); // 0x004B8020
 
 int __fastcall UI_SetUIVar(unsigned int nUIVar, unsigned int nState, int nArg); // 0x00455F20
 
-void __fastcall SELECT_SetSelectionRect(const D2SelectionRectStrc* pRect); // 0x00467430
+void __fastcall SELECT_SetSelectionRect(D2RectStrc* pRect); // 0x00467430
 
 void __cdecl USEITEM_OpenPanel(); // 0x004C0380
 
