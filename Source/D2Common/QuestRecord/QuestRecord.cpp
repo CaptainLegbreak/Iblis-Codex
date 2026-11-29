@@ -104,16 +104,7 @@ void __stdcall QUESTRECORD_CopyRecordToBuffer(D2BitBufferStrc* pQuestRecord, uns
 
     memcpy(pBuffer, pQuestRecord->pBuffer, sizeof(unsigned short) * 48);
 }
-struct D2PropertiesTxt
-{
-    unsigned short wProp;
-    unsigned char nSet[7];
-    char unk0x09;
-    unsigned short wVal[7];
-    unsigned char nFunc[7];
-    char unk0x1F;
-    unsigned short wStat[7];
-};
+#include "D2PropertiesTxt.h"
 
 extern D2DataTablesStrc* sgptDataTables;  // 0x00744304
 

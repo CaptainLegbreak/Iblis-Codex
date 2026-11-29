@@ -163,15 +163,7 @@ D2UnitStrc* __fastcall OBJECTS_SpawnPresetChest(D2GameStrc* pGame, D2ActiveRoomS
 
 static int __stdcall OBJECTS_CanPlaceObject(D2DrlgCoordsStrc* pDrlgCoords, D2CoordStrc* pCoord, D2ActiveRoomStrc* pRoom, int nSizeX, int nSizeY);
 
-struct D2ObjGroupTxt
-{
-    unsigned int dwId[8];
-    unsigned char nDensity[8];
-    unsigned char nProbability[8];
-    unsigned char nShrines;
-    unsigned char nWells;
-    unsigned short pad0x32;
-};
+#include "D2ObjGroupTxt.h"
 
 typedef int (__fastcall* OBJTHEMEFN)(D2GameStrc* pGame, D2ActiveRoomStrc* pRoom, D2DrlgCoordsStrc* pDrlgCoords);
 

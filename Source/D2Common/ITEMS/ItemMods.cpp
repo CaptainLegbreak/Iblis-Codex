@@ -174,16 +174,7 @@ struct D2SetItemsTxt;
 
 struct D2PropertyAssignStrc;
 
-struct D2PropertiesTxt
-{
-    unsigned short wProp;
-    unsigned char nSet[7];
-    char unk0x09;
-    unsigned short wVal[7];
-    unsigned char nFunc[7];
-    char unk0x1F;
-    unsigned short wStat[7];
-};
+#include "D2PropertiesTxt.h"
 
 struct D2RareAffixTxt
 {

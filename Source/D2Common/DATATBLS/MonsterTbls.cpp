@@ -619,16 +619,7 @@ int __stdcall FOG_GetLinkIndex(D2TxtLinkStrc* pLinker, unsigned int dwCode, int 
 
 struct D2MonEquipTxt;
 
-struct D2MonEquipTxt
-{
-    short monster,level;
-    char onInit;
-    char unk05[3];
-    unsigned int item[3];
-    char location[3];
-    char modifier[3];
-    char unk1A[2];
-};
+#include "D2MonEquipTxt.h"
 
 
 extern const char gszField_level[]; // 0x006DCCBC
@@ -3261,10 +3252,10 @@ void __fastcall DATATBLS_LoadMonEquipTxt(void* archive)
  for(int i=0;i<sgptDataTables->nMonStatsTxtRecordCount;++i)sgtDataTables.pMonStatsTxt[i].nMonEquipTxtRecordId=-1;
  for(int i=0;i<sgtDataTables.nMonEquipTxtRecordCount;++i){
   D2MonEquipTxt* equip=&sgtDataTables.pMonEquipTxt[i];
-  if(equip->monster>=0 && equip->monster<sgptDataTables->nMonStatsTxtRecordCount){
-   if(sgtDataTables.pMonStatsTxt[equip->monster].nMonEquipTxtRecordId<0)sgtDataTables.pMonStatsTxt[equip->monster].nMonEquipTxtRecordId=(short)i;
-   char* location=equip->location;
-   unsigned int* item=equip->item;
+  if(equip->nMonster>=0 && equip->nMonster<sgptDataTables->nMonStatsTxtRecordCount){
+   if(sgtDataTables.pMonStatsTxt[equip->nMonster].nMonEquipTxtRecordId<0)sgtDataTables.pMonStatsTxt[equip->nMonster].nMonEquipTxtRecordId=(short)i;
+   char* location=equip->nLoc;
+   unsigned int* item=equip->dwItem;
    int remaining=3;
    do {
     if (*location<=0 || *location>=11)
