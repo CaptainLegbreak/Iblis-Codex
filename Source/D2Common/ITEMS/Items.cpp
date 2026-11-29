@@ -244,8 +244,6 @@ void __stdcall STATLIST_SetStat(D2StatListStrc* pStatList, int nStatId, int nVal
 int __stdcall STATLIST_GetUnitBaseStat(D2UnitStrc* pUnit, int nStatId, unsigned short nLayer); // 0x006253B0
 
 
-extern char* gpszDefaultString; // 0x007446E4
-
 static int ITEMS_IsPlainQuality(int nQuality);
 
 inline D2ItemDataStrc* ITEMS_GetItemDataInl(D2UnitStrc* pItem);
@@ -258,9 +256,26 @@ struct D2WeaponClassCodeStrc
     int nWeaponClassId;
 };
 
-extern D2WeaponClassCodeStrc gWeaponClassTable[]; // 0x007446A0
+D2WeaponClassCodeStrc gWeaponClassTable[8] = // 0x007446A0
+{
+    { ' wob', 1 },
+    { ' sh1', 2 },
+    { ' th1', 3 },
+    { ' fts', 4 },
+    { ' sh2', 5 },
+    { ' th2', 6 },
+    { ' wbx', 7 },
+    { ' 1th', 12 },
+};
 
-extern unsigned int gnWeaponClassTableCount; // 0x007446E0
+unsigned int gnWeaponClassTableCount = 8; // 0x007446E0
+
+char* gpszDefaultString = ""; // 0x007446E4
+
+// Included here and not with the other headers: the original has this unit's copy of the table after the
+// three definitions above.
+#include "D2LanguageNames.h"
+// build: symbol _gaszLanguageNames 0x007446E8
 
 int __stdcall ITEMS_IsNotQuestItemByItemId(int nItemId); // 0x00629D40
 
@@ -1456,12 +1471,12 @@ unsigned int __stdcall ITEMS_CheckIfBeltable(D2UnitStrc* pItem)
 // 0x00628A40
 int __stdcall ITEMS_ComparePotionTypes(D2UnitStrc* pItem1, D2UnitStrc* pItem2)
 {
-    static int gdwHealthPotionCodes[] = { 0x20317068, 0x20327068, 0x20337068, 0x20347068, 0x20357068 };  // 0x00744684
-    extern unsigned int gnHealthPotionCodeCount; // 0x00744698
-    static int gdwManaPotionCodes[] = { 0x2031706D, 0x2032706D, 0x2033706D, 0x2034706D, 0x2035706D };    // 0x0074466C
-    extern unsigned int gnManaPotionCodeCount; // 0x00744680
-    static int gdwRejuvPotionCodes[] = { 0x206C7672, 0x20737672 };                                       // 0x00744660
-    extern unsigned int gnRejuvPotionCodeCount; // 0x00744668
+    static int gdwHealthPotionCodes[] = { ' 1ph', ' 2ph', ' 3ph', ' 4ph', ' 5ph' }; // 0x00744684
+    static unsigned int gnHealthPotionCodeCount = sizeof(gdwHealthPotionCodes) / sizeof(gdwHealthPotionCodes[0]); // 0x00744698
+    static int gdwManaPotionCodes[] = { ' 1pm', ' 2pm', ' 3pm', ' 4pm', ' 5pm' }; // 0x0074466C
+    static unsigned int gnManaPotionCodeCount = sizeof(gdwManaPotionCodes) / sizeof(gdwManaPotionCodes[0]); // 0x00744680
+    static int gdwRejuvPotionCodes[] = { ' lvr', ' svr' }; // 0x00744660
+    static unsigned int gnRejuvPotionCodeCount = sizeof(gdwRejuvPotionCodes) / sizeof(gdwRejuvPotionCodes[0]); // 0x00744668
 
     if (pItem1 && pItem2)
     {
