@@ -154,8 +154,6 @@ extern "C" int __stdcall recv(unsigned int nSocket, char* pBuffer, int nLength, 
 struct FSafeSock;
 
 
-class CCritSect;
-
 extern "C" int __cdecl sscanf(const char* szSource, const char* szFormat, ...); // 0x00684BD5
 
 FSafeSock* __fastcall FOG_SOCKET_ConnectEx(char* szHostAddress, int nPortNumber, unsigned long (__stdcall* pThreadProc)(void* pParam), void* lpParameter, const char* szName, int bNonBlocking); // 0x0040D8E0
@@ -163,17 +161,6 @@ FSafeSock* __fastcall FOG_SOCKET_ConnectEx(char* szHostAddress, int nPortNumber,
 int gbLogInitialized; // 0x0075D2EC
 
 unsigned long gnLogThreadId; // 0x0075E834
-
-class CCritSect
-{
-public:
-    CCritSect();                                                                                            // 0x0040EB50
-    ~CCritSect();                                                                                           // 0x0040EB60
-    void Enter();
-    void Leave();
-
-    D2CriticalSectionStrc tLock;
-};
 
 struct D2ImageHlpLineStrc;
 
