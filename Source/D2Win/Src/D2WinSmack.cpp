@@ -42,7 +42,7 @@ int __stdcall CONTROL_RemoveFromList(D2WinControlStrc* pControl); // 0x004F9310
 
 
 // 0x00506A80
-void __stdcall D2Win_10184()
+void __stdcall SMACK_SetKeepFile()
 {
     gbSmackKeepFile = 1;
 }

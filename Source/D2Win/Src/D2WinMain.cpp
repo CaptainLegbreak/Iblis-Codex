@@ -349,9 +349,9 @@ int __fastcall D2COMP_DrawCompositeUnit(D2CompositeUnitStrc* pCompositeUnit, int
 
 D2CompositeUnitStrc* __cdecl D2COMP_GetFirstCompositeUnit();                                                                // 0x00505150
 
-D2CompositeUnitStrc* __stdcall D2Win_10148(D2CompositeUnitStrc* pCompositeUnit);                            // 0x00505160
+D2CompositeUnitStrc* __stdcall D2COMP_GetNextCompositeUnit(D2CompositeUnitStrc* pCompositeUnit);                            // 0x00505160
 
-void __cdecl D2Win_10157(); // 0x00505550
+void __cdecl D2COMP_LoadItemPalettes(); // 0x00505550
 
 int __fastcall D2COMP_DrawCompositeLabel(D2CompositeUnitStrc* unit); // 0x00505810
 
@@ -597,7 +597,7 @@ int __fastcall D2Win_10015()
     D2Win_10115_FONT();
     D2Win_10127_SetFont(1);
     LIST_LoadPentspinCellfile();
-    D2Win_10157();
+    D2COMP_LoadItemPalettes();
     gpfnWndProc = 0;
     WREGISTER_RegisterCommands(WINDOW_GetWindow(), gatCommandRegister, 0x21);
     D2Win_10177(0);
@@ -1076,17 +1076,17 @@ void __cdecl CURSOR_Draw()
 // 0x004F9870
 void __cdecl CONTROL_DrawAllCompositeUnits()
 {
-    for (D2CompositeUnitStrc* p = D2COMP_GetFirstCompositeUnit(); p; p = D2Win_10148(p))
+    for (D2CompositeUnitStrc* p = D2COMP_GetFirstCompositeUnit(); p; p = D2COMP_GetNextCompositeUnit(p))
     {
         D2COMP_DrawCompositeShadow(p);
     }
 
-    for (D2CompositeUnitStrc* p = D2COMP_GetFirstCompositeUnit(); p; p = D2Win_10148(p))
+    for (D2CompositeUnitStrc* p = D2COMP_GetFirstCompositeUnit(); p; p = D2COMP_GetNextCompositeUnit(p))
     {
         D2COMP_DrawCompositeUnit(p, -1);
     }
 
-    for (D2CompositeUnitStrc* p = D2COMP_GetFirstCompositeUnit(); p; p = D2Win_10148(p))
+    for (D2CompositeUnitStrc* p = D2COMP_GetFirstCompositeUnit(); p; p = D2COMP_GetNextCompositeUnit(p))
     {
         D2COMP_DrawCompositeLabel(p);
         D2COMP_DrawCompositeHover(p);

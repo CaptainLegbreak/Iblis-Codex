@@ -136,14 +136,14 @@ int __fastcall SCROLLBAR_HandleMouseWheel(SMSGHANDLER_PARAMS* pMsg, D2WinScrollB
 }
 
 // 0x005080C0
-extern "C" void __fastcall D2Win_10202(D2WinScrollBarStrc* ptScrollbarData, int nValue)
+extern "C" void __fastcall SCROLLBAR_SetPageStep(D2WinScrollBarStrc* ptScrollbarData, int nValue)
 {
     D2_ASSERT(ptScrollbarData->controlHeader.eType == D2WIN_SCROLLBAR, 0xCA);
     ptScrollbarData->nPageStep = nValue;
 }
 
 // 0x005080F0
-extern "C" int __fastcall D2Win_10201(D2WinScrollBarStrc* pScrollBar)
+extern "C" int __fastcall SCROLLBAR_GetPageStep(D2WinScrollBarStrc* pScrollBar)
 {
     D2_ASSERT(pScrollBar->controlHeader.eType == D2WIN_SCROLLBAR, 0xD2);
     return pScrollBar->nPageStep;
