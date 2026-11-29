@@ -45,6 +45,8 @@
 #include "FogApi.h"
 #include "D2CommonApi.h"
 #include "D2ClientApi.h"
+#include "D2LanguageNames.h"
+// build: symbol _gaszLanguageNames 0x00745738
 
 #define LVLSUB_UNUSED_INVALID -1
 
@@ -153,8 +155,6 @@ extern unsigned int gdwBitMasks[]; // 0x006CE268
 extern int gnPathResetPrecisionX; // 0x006EB7C8
 
 extern int gnPathResetPrecisionY; // 0x006EB7CC
-
-extern const int gaPathHeuristicTable[]; // 0x006F1698
 
 extern const int gaIdaStar_PointCacheHashMaskX[]; // 0x006F1998
 

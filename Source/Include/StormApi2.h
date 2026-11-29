@@ -10,9 +10,9 @@ struct SMEMBLOCKDETAILS;
 struct SMEMHEAPDETAILS;
 
 void __fastcall UnlinkAndFreeHeap(D2SMemHeapStrc** ppLink); // 0x00411A80
-int __stdcall SMemFindNextBlock(unsigned int hHeap, void* pMemory, void** ppBlock, SMEMBLOCKDETAILS* pInfo); // 0x004122F0
-int __stdcall SMemFindNextHeap(unsigned int hPrev, unsigned int* phNext, SMEMHEAPDETAILS* pInfo); // 0x004124B0
-unsigned int __stdcall SMemGetHeapByCaller(const char* szFile, int nLine); // 0x00412710
+extern "C" int __stdcall SMemFindNextBlock(unsigned int hHeap, void* pMemory, void** ppBlock, SMEMBLOCKDETAILS* pInfo); // 0x004122F0
+extern "C" int __stdcall SMemFindNextHeap(unsigned int hPrev, unsigned int* phNext, SMEMHEAPDETAILS* pInfo); // 0x004124B0
+extern "C" unsigned int __stdcall SMemGetHeapByCaller(const char* szFile, int nLine); // 0x00412710
 int __stdcall SStrCmp(const char* szString1, const char* szString2, int nMaxChars); // 0x00413550
 char* __stdcall SStrUpper(char* szString); // 0x004141E0
 char* __stdcall SStrLower(char* szString); // 0x00414200
@@ -40,7 +40,7 @@ void __fastcall SetErrorReportCallback(void* pCallback); // 0x0041C0E0
 void __cdecl LockErrorState(); // 0x0041C1A0
 void __cdecl UnlockErrorState(); // 0x0041C1E0
 int __stdcall SErrDisplayError(unsigned int nErrorCode,const char* szFile,int nLine,const char* szDescription,int bRecoverable,unsigned int nExitCode); // 0x0041CAF0
-void __stdcall SMemZero(void* pLocation, unsigned int nLength); // 0x0041D300
+extern "C" void __stdcall SMemZero(void* pLocation, unsigned int nLength); // 0x0041D300
 int __stdcall SBigCompare(D2StormBigStrc* pA, D2StormBigStrc* pB); // 0x00421530
 void __stdcall SBigAdd(D2StormBigStrc* pResult, D2StormBigStrc* pA, D2StormBigStrc* pB); // 0x00423790
 void __stdcall SBigFromUnsigned(D2StormBigStrc* pBig, unsigned int nValue); // 0x004238B0

@@ -711,7 +711,7 @@ int __fastcall MONSTERSPAWN_SpawnLinkedMinionsAtCoordinates(D2GameStrc* pGame, D
     return nResult;
 }
 
-extern const D2CoordStrc gaMinionSpawnOffsets[3][6];                                               // 0x006E2CF0
+extern const D2CoordStrc gaMinionSpawnOffsets[2][6];                                               // 0x006E2CF0
 
 inline int UNITS_GetUnitXPositionInline(D2UnitStrc* pUnit)
 {
@@ -1191,5 +1191,10 @@ int __fastcall MONSTERSPAWN_SpawnRandomMonsterForLevel(D2GameStrc* pGame, D2Acti
     monCreate.nY = nY;
     return D2GAME_SpawnNormalMonster(&monCreate) != 0;
 }
+
+extern const D2CoordStrc gaMinionSpawnOffsets[2][6] = { // 0x006E2CF0
+    { { -1, -4 }, { 1, 4 }, { 1, -3 }, { -1, 3 }, { 0, 2 }, { 0, -2 } },
+    { { -3, -1 }, { 3, 1 }, { 2, -1 }, { -2, 1 }, { 1, 0 }, { -1, 0 } }
+};
 
 #include "gen/data/Source/D2Game/MONSTER/MonsterSpawn.inc"

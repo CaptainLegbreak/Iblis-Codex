@@ -53,7 +53,7 @@ struct D2TargaHeaderStrc
 
 struct D2PaletteColorStrc { unsigned char red, green, blue, alpha; };
 
-void __stdcall SMemZero(void* destination, unsigned int size); // 0x0041D300
+extern "C" void __stdcall SMemZero(void* destination, unsigned int size); // 0x0041D300
 
 #pragma pack(push, 1)
 

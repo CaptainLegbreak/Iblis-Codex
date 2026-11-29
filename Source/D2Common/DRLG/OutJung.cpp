@@ -7,6 +7,8 @@
 #include "D2Drlg.h"
 #include "FogApi.h"
 #include "D2ClientApi.h"
+#include "D2LanguageNames.h"
+// build: symbol _gaszLanguageNames 0x00749C78
 
 #define LVLPREST_ACT3_JUNGLE_HEAD 573
 #define LVLPREST_ACT3_JUNGLE_TAIL 574
@@ -92,7 +94,9 @@ void __fastcall DRLGOUTJUNG_BuildJungle(D2DrlgLevelStrc* ptDrlgLevel)
     }
 }
 
-#include "gen/data/Source/D2Common/DRLG/OutJung.inc"
+extern const int gnJungleFiles[18] = { 0, 1, 2, 1, 0, 2, 0, 2, 1, 1, 2, 0, 2, 0, 1, 2, 1, 0 }; // 0x006F2328
+
+extern const int gnJungleDefOffsets[3] = { 0, 10, 20 }; // 0x006F2370
 
 // 0x0067EAD0
 void __fastcall DRLGOUTJUNG_BuildLowerKurast(D2DrlgLevelStrc* pLevel)

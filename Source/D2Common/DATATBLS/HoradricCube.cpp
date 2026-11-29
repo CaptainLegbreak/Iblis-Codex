@@ -4,6 +4,8 @@
 #include "D2Records.h"
 #include "FogApi.h"
 #include "D2HellApi.h"
+#include "D2LanguageNames.h"
+// build: symbol _gaszLanguageNames 0x007496CC
 
 extern D2DataTablesStrc sgtDataTables; // 0x0096BC30
 

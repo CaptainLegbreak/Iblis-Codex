@@ -6,6 +6,8 @@
 #include "D2DrlgPresets.h"
 #include "D2PathFoWallContext.h"
 #include "FogApi.h"
+#include "D2LanguageNames.h"
+// build: symbol _gaszLanguageNames 0x00749B34
 
 struct D2DynamicPathStrc;
 
@@ -76,7 +78,6 @@ int PATH_FindNonCollidingTargetPoint(D2PathInfoStrc* pInfo, D2PathMovStrc* pMov)
 
 static void __stdcall PATH_ReplaceSubpathPoints(D2PathPointStrc* pPoints, int* pSubPathStartIdx, int nSubPathLastIdx, int* nMaxIndex, D2PathMovStrc* pMov);
 
-// build: symbol ?gaPathDeltaTable@* 0x006F1E28
 int __stdcall PATH_GetAdjacentPointDirection(D2PathPointStrc tPoint1, D2PathPointStrc tPoint2); // 0x0067BBC0
 
 int __fastcall PATH_FindSubpathWithoutObstacles(D2PathInfoStrc* pInfo, D2PathPointStrc tSubPathStart, D2PathPointStrc* pPathPoints, int* pSubPathStartIdx, int* nMaxIndex, int nMaxLength, int nMajorDirection);
@@ -232,8 +233,7 @@ static int __stdcall PATH_BresenhamLine(D2PathPointStrc tStartPoint, D2PathPoint
 // 0x0067BBC0
 int __stdcall PATH_GetAdjacentPointDirection(D2PathPointStrc tPoint1, D2PathPointStrc tPoint2)
 {
-// build: symbol ?gaPathDeltaTable@* 0x006F1E28
-    return gaPathDeltaTable[3 * (tPoint2.Y - tPoint1.Y) + (tPoint2.X - tPoint1.X)];
+    return gnCellOffsetsToDirections[3 * (tPoint2.Y - tPoint1.Y) + (tPoint2.X - tPoint1.X) + 4];
 }
 
 static __forceinline int PATH_TestNewTargetPoint(D2PathMovStrc* pMov, D2ActiveRoomStrc* pRoom, int nCollisionPattern, int nCollisionMask)
@@ -546,4 +546,23 @@ int __fastcall PATH_ComputePathOrSlideAlongObstacles(D2PathInfoStrc* pPathInfo)
     return PATH_SimplifyToLines(tStart, ptPathInfo->PathPoints, aPathPoints, nPoints);
 }
 
-#include "gen/data/Source/D2Common/PATH/PathWF.inc"
+extern const D2CoordStrc gnDirectionsToAdjacentCellOffsets[16] = { // 0x006F1D98
+    { 0, -1 },
+    { 1, -1 },
+    { 1, 0 },
+    { 1, 1 },
+    { 0, 1 },
+    { -1, 1 },
+    { -1, 0 },
+    { -1, -1 },
+    { 0, -1 },
+    { 1, -1 },
+    { 1, 0 },
+    { 1, 1 },
+    { 0, 1 },
+    { -1, 1 },
+    { -1, 0 },
+    { -1, -1 }
+};
+
+extern const int gnCellOffsetsToDirections[9] = { 7, 0, 1, 6, -1, 2, 5, 4, 3 }; // 0x006F1E18

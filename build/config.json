@@ -71,7 +71,8 @@
    "/O2",
    "/Oy-",
    "/Ob1",
-   "/Gd"
+   "/Gd",
+   "/EHsc"
   ],
   "D2Hell": [
    "/nologo",
@@ -253,7 +254,8 @@
    "/Oy-",
    "/Ob1",
    "/Gd",
-   "/GS-"
+   "/GS-",
+   "/EHsc"
   ],
   "D2CMP": [
    "/nologo",

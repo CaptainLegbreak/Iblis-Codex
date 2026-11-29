@@ -11,6 +11,8 @@
 #include "D2CommonInternal.h"
 #include "D2Path.h"
 #include "FogApi.h"
+#include "D2LanguageNames.h"
+// build: symbol _gaszLanguageNames 0x00749CB4
 
 struct D2DrlgStrc;
 
@@ -85,19 +87,9 @@ static int DRLGOUTWILD_TestSpawnRiver(int nX, D2DrlgLevelStrc* pLevel);
 
 static int __stdcall DRLGOUTWILD_SpawnCliffCaves(D2DrlgLevelStrc* pLevel, int nX, int nY);
 
-struct D2PresetPairStrc;
-
-struct D2PresetPairStrc
-{
-    int nFirst;
-    int nSecond;
-};
-
-extern D2PresetPairStrc gaPresetPairs_006F2680[]; // 0x006F2680
-
 void __stdcall sub_M127_EmitSink(int nValue);
 
-extern D2OutdoorColumnFilesStrc gaPresetPairs[]; // 0x006F2680
+extern const D2OutdoorColumnFilesStrc gaPresetPairs[12]; // 0x006F26A0
 
 typedef int BOOL;
 
@@ -464,9 +456,9 @@ static inline int __stdcall DRLGOUTDESR_GetPresetPairValue(int bFirst, int nInde
         }
         if (bFirst)
         {
-            return gaPresetPairs_006F2680[nIndex].nFirst;
+            return gaPresetPairs[nIndex - 4].nLeft;
         }
-        return gaPresetPairs_006F2680[nIndex].nSecond;
+        return gaPresetPairs[nIndex - 4].nRight;
     }
     return (nFlags & 0x100) ? 0 : 3;
 }
@@ -543,7 +535,7 @@ void __stdcall DRLGOUTDESR_PlaceColumns(D2DrlgLevelStrc* pLevel, int nColumn)
             if (nType == 7 && (nFlags & 0xF0000) == 0x30000)
                 nFile = 3;
             else
-                nFile = gaPresetPairs[nType].nLeft;
+                nFile = gaPresetPairs[nType - 4].nLeft;
         }
         else
             nFile = (nFlags & 0x100) ? 0 : 3;
@@ -556,7 +548,7 @@ void __stdcall DRLGOUTDESR_PlaceColumns(D2DrlgLevelStrc* pLevel, int nColumn)
             if (nType == 7 && (nFlags & 0xF0000) == 0x30000)
                 nFile = 3;
             else
-                nFile = gaPresetPairs[nType].nRight;
+                nFile = gaPresetPairs[nType - 4].nRight;
         }
         else
             nFile = (nFlags & 0x100) ? 0 : 3;
@@ -1020,4 +1012,40 @@ void __fastcall DRLGOUTWILD_InitAct1OutdoorLevel(D2DrlgLevelStrc* pLevel)
     DRLGOUTWILD_SpawnSpecialPresets(pLevel);
 }
 
-#include "gen/data/Source/D2Common/DRLG/OutDesr.inc"
+extern const D2DrlgOutDesertInitStrc gaDesertCliffs[8][5] = { // 0x006F2390
+    { { 376, 1, 0, 4 }, { 378, -1, 2, 4 }, { 377, -1, 4, 4 }, { 377, -1, 6, 4 }, { 376, 2, 8, 4 } },
+    { { 376, 1, 0, 4 }, { 377, -1, 2, 4 }, { 378, -1, 4, 4 }, { 377, -1, 6, 4 }, { 376, 2, 8, 4 } },
+    { { 376, 1, 0, 4 }, { 377, -1, 2, 4 }, { 377, -1, 4, 4 }, { 378, -1, 6, 4 }, { 376, 2, 8, 4 } },
+    { { 376, 2, 8, 4 }, { 377, -1, 6, 4 }, { 382, -1, 4, 4 }, { 381, -1, 4, 6 }, { 379, 2, 4, 8 } },
+    { { 376, 2, 8, 4 }, { 378, -1, 6, 4 }, { 382, -1, 4, 4 }, { 380, -1, 4, 6 }, { 379, 2, 4, 8 } },
+    { { 379, 1, 4, 0 }, { 381, -1, 4, 2 }, { 380, -1, 4, 4 }, { 380, -1, 4, 6 }, { 379, 2, 4, 8 } },
+    { { 379, 1, 4, 0 }, { 380, -1, 4, 2 }, { 381, -1, 4, 4 }, { 380, -1, 4, 6 }, { 379, 2, 4, 8 } },
+    { { 379, 1, 4, 0 }, { 380, -1, 4, 2 }, { 380, -1, 4, 4 }, { 381, -1, 4, 6 }, { 379, 2, 4, 8 } }
+};
+
+extern const D2DrlgOutDesertInitStrc gaCanyonTombEntries[9] = { // 0x006F2610
+    { 384, 0, 8, 0 },
+    { 383, 2, 6, 0 },
+    { 383, 1, 4, 0 },
+    { 383, 0, 2, 0 },
+    { 387, 0, 0, 0 },
+    { 385, 0, 0, 2 },
+    { 385, 1, 0, 4 },
+    { 385, 2, 0, 6 },
+    { 386, 0, 0, 8 }
+};
+
+extern const D2OutdoorColumnFilesStrc gaPresetPairs[12] = { // 0x006F26A0
+    { 2, 2 },
+    { 0, 3 },
+    { 1, 1 },
+    { 3, 0 },
+    { 0, 2 },
+    { 0, 1 },
+    { 1, 0 },
+    { 2, 0 },
+    { 2, 3 },
+    { 1, 3 },
+    { 3, 1 },
+    { 3, 2 }
+};

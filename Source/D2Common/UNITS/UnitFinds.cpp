@@ -7,6 +7,8 @@
 #include "D2Txt.h"
 #include "FogApi.h"
 #include "D2ClientApi.h"
+#include "D2LanguageNames.h"
+// build: symbol _gaszLanguageNames 0x00745A28
 
 #define UF_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
 
@@ -469,4 +471,3 @@ int __stdcall UNITFINDS_FindAllMatchingUnitsInNeighboredRooms(D2UnitFindDataStrc
     return nCount;
 }
 
-#include "gen/data/Source/D2Common/UNITS/UnitFinds.inc"

@@ -24,6 +24,8 @@
 #include "D2CommonApi2.h"
 #include "D2CMPApi.h"
 #include "D2CommonApi3.h"
+#include "D2LanguageNames.h"
+// build: symbol _gaszLanguageNames 0x00727A50
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
 
@@ -553,12 +555,12 @@ static int SKILLS_GetAttackMode(D2UnitStrc* pUnit)
     if (pTarget && pTarget->dwUnitType == UNIT_MONSTER)
     {
         D2MonStats2Txt* pMonStats2TxtRecord = UNITS_GetMonStats2TxtRecordFromMonsterId(pTarget->dwClassId);
-        if (pMonStats2TxtRecord->nType == 2)
+        if (pMonStats2TxtRecord->nHeight == 2)
         {
             nMode = 8;
             bRandom = 0;
         }
-        if (pMonStats2TxtRecord->nType == 1)
+        if (pMonStats2TxtRecord->nHeight == 1)
         {
             bRandom = 0;
         }

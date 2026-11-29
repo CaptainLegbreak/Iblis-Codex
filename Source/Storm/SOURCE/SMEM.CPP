@@ -26,7 +26,7 @@ extern "C" __declspec(dllimport) int __cdecl wsprintfA(char* szBuffer, const cha
 int __stdcall SErrDisplayError(unsigned int nErrorCode, const char* szFile, int nLine, const char* szDescription, int bRecoverable, unsigned int nExitCode); // 0x0041CAF0
 void __stdcall SErrSetLastError(unsigned int dwErrCode);                                          // 0x0041C340
 void __stdcall SMemFill(void* pLocation, unsigned int nLength, unsigned char nFillWith);                    // 0x0041D2C0
-void __stdcall SMemZero(void* pDest, unsigned int nSize);                                                   // 0x0041D300
+extern "C" void __stdcall SMemZero(void* pDest, unsigned int nSize);                                                   // 0x0041D300
 void __cdecl SMemInitialize();                                                                      // 0x00411CD0
 void __cdecl InitPageSize();                                                                   // 0x00411A20
 void __fastcall UnlinkAndFreeHeap(D2SMemHeapStrc** ppLink);                                         // 0x00411A80
@@ -50,17 +50,6 @@ extern int gnLeakReportMode;                                                    
 static void __stdcall ReportHeapError(const char* szFile, int nLine, unsigned int nError); // 0x004117A0
 static void FreeBlock(D2SMemHeapStrc* pHeap, D2SMemBlockStrc* pBlock); // 0x00411AA0
 
-struct SMEMHEAPDETAILS;
-struct SMEMBLOCKDETAILS
-{
-    unsigned int size;
-    void* pMemory;
-    int bAllocated;
-    int bValid;
-    unsigned int nDataSize;
-    unsigned int nHeaderSize;
-    unsigned int unk_18;
-};
 extern "C" const char szSMemFindNextBlock[]; // 0x006CED04
 extern "C" const char szSMemFindNextHeap[]; // 0x006CED18
 extern "C" const char szSMemAlloc[]; // 0x006CEDCC
@@ -527,7 +516,7 @@ extern "C" int __stdcall SMemFree(void* pMemory, const char* szFile, int nLine, 
 }
 
 // 0x00412710
-unsigned int __stdcall SMemGetHeapByCaller(const char* szFile, int nLine)
+extern "C" unsigned int __stdcall SMemGetHeapByCaller(const char* szFile, int nLine)
 {
     if (!gbHeapInitialized)
     {
@@ -1132,7 +1121,7 @@ static void __stdcall CalcBlockSize(unsigned int* pTotal, unsigned int* pPadding
 }
 
 // 0x004122F0
-int __stdcall SMemFindNextBlock(unsigned int hHeap, void* pMemory, void** ppBlock, SMEMBLOCKDETAILS* pInfo)
+extern "C" int __stdcall SMemFindNextBlock(unsigned int hHeap, void* pMemory, void** ppBlock, SMEMBLOCKDETAILS* pInfo)
 {
     if (!gbHeapInitialized)
     {
@@ -1215,7 +1204,7 @@ int __stdcall SMemFindNextBlock(unsigned int hHeap, void* pMemory, void** ppBloc
 }
 
 // 0x004124B0
-int __stdcall SMemFindNextHeap(unsigned int hPrev, unsigned int* phNext, SMEMHEAPDETAILS* pInfo)
+extern "C" int __stdcall SMemFindNextHeap(unsigned int hPrev, unsigned int* phNext, SMEMHEAPDETAILS* pInfo)
 {
     if (!gbHeapInitialized)
     {
@@ -1541,7 +1530,7 @@ void __stdcall SMemMove(void* pDest, const void* pSource, unsigned int nSize)
 }
 
 // 0x0041D300
-void __stdcall SMemZero(void* pLocation, unsigned int nLength)
+extern "C" void __stdcall SMemZero(void* pLocation, unsigned int nLength)
 {
     memset(pLocation, 0, nLength);
 }

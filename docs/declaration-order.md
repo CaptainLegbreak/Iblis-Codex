@@ -140,6 +140,7 @@ that starts with "no" marks a function no pin can protect.
 | `UNITSND_GetHitSounds` (0x004CA560) | D2Client/UNIT/UnitSnd.cpp | `gszEmptyAssertText` | `gszEmptyAssertText` 48 of 34-55 | never |
 | `CHARSEL_Redraw` (0x00439210) | D2Launch/Src/CharSel.cpp | `gszLevelFormat`, `gszEmptyAssertText`, `gszNameTagFormat` | `gszLevelFormat` 26 of 16-33; `gszEmptyAssertText` 43 of 34-58; `gszNameTagFormat` 56 of 51-58 | never |
 | `INV_DrawItemTooltip` (0x0048DD90) | D2Client/UI/inv_0048DD90.cpp | `gszEmptyAssertText`, `NPCMENU_ClearUnicode` (its prototype) | `gszEmptyAssertText` 17 of 17-33; `NPCMENU_ClearUnicode` 33 of 33-76 | never |
+| 0x004E89A0 | D2Client/UI/SkillDesc.cpp | `gaElemDamageStats` and `gaElemDamageColors` together (lane 2's finding) | `gaElemDamageStats` 2 of 1-5; `gaElemDamageColors` 3 of 2-6 | at 0 of 9 shifts probed (1, 5, 13 ... 61) |
 | 0x0048BC10 | D2Client/UI/inv_0048BC10.cpp | `gwszRecipeScrollText` and its own string literals | no: the literals cannot be pinned. `gwszRecipeScrollText` 16 of 0-33 is pinned all the same, because it cuts the flips | at 3 of 63 shifts (36 before the pin) |
 | 0x00488100, 0x00488B00 | D2Client/UI/inv.cpp | `szFmtD_006D57BC` for the first; more than one name each, not all found | | at 10 of 16 shifts probed |
 | 0x006571A0 | D2Common/DATATBLS/MonsterTbls.cpp | `gszTxtField_mS1`, `sgtDataTables`, the `sub_00555C90_GetItemTypesTxtRecord` prototype | no: the prototype is D2Common.h's, and pinning it above the includes did not hold | at 3 of 16 shifts probed |
@@ -150,6 +151,8 @@ that starts with "no" marks a function no pin can protect.
 | 0x00594960 | D2Game/Quests/a1q5.cpp | more than one name; not found | | at 3 of 63 shifts (2, 17, 18 names added after its id headers) |
 | 0x00571F90 | D2Game/UNIT/SUnitMsg.cpp | the `D2GAME_MERCS_SendStat` prototype | no: the prototype is D2GameFuncs.h's | at 1 of 16 shifts probed |
 | 0x005E0490 | D2Game/Ai/AiThink4.cpp | the `AITHINK_TargetCallback_HighPriest` prototype | no: a prototype a header declares | at 1 of 16 shifts probed |
+| `DRLG_GenerateJungles` (0x00677880) | D2Common/DRLG/OutPlace.cpp | not found | | with the two names of D2LanguageNames.h (the include and its table) ahead of its code; the unit includes that header after its functions for this reason |
+| `WALL2_VisitRoom` (0x004DD7C0) | D2Client/GAME/Wall2.cpp | not found | | with the two names of D2LanguageNames.h ahead of its code; no other shift probed |
 
 "Still flips" is the number of header shifts (unused names added after the unit's first include) at which the unit
 came out unequal, out of the shifts tried. "never" was tested at every shift from 1 to 63 and again with names added

@@ -3,6 +3,8 @@
 #include "D2StormLink.h"
 
 #include "D2Structs.h"
+#include "D2LanguageNames.h"
+// build: symbol _gaszLanguageNames 0x00745998
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(void); // 0x006CC260
 
@@ -115,4 +117,3 @@ void __cdecl sub_00650EA0_Nop()
 {
 }
 
-#include "gen/data/Source/D2Common/Unknown_00650D70.inc"

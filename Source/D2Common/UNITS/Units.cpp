@@ -37,6 +37,8 @@
 #include "StormApi.h"
 #include "D2CommonApi.h"
 #include "D2ClientApi.h"
+#include "D2LanguageNames.h"
+// build: symbol _gaszLanguageNames 0x00744508
 
 #define FP16_SHIFT 16
 
@@ -2742,7 +2744,7 @@ int __stdcall UNITS_GetMeleeRange(D2UnitStrc* hUnit)
     case UNIT_MONSTER: {
         D2MonStats2Txt* record = UNITS_GetMonStats2TxtRecordFromMonsterId(hUnit->dwClassId);
         if (!record) goto fail;
-        range = record->nSteps;
+        range = record->nMeleeRng;
         if (range == 255) {
             int weaponClass;
             COMPOSIT_GetWeaponClassId(hUnit, hUnit->pInventory, &weaponClass, -1, 1);

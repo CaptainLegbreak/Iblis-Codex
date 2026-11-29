@@ -9871,7 +9871,7 @@
   ["0x005946D0", 33, "verified", "ACT1Q4_SetA1Q4Unk0xB0"],
   ["0x00594700", 60, "verified", "?ACT1Q5_AddUnitGUID@@YGXPAUD2Act1Quest5Strc@@HH@Z"],
   ["0x00594740", 149, "verified", "?ACT1Q5_UpdateUnitGUIDLists@@YGHPAUD2Act1Quest5Strc@@HH@Z"],
-  ["0x005947E0", 76, "verified", "?sub_005947E0_IsUnitGUIDInList@@YGHPAUD2Act1Quest5Strc@@HH@Z"],
+  ["0x005947E0", 76, "verified", "?ACT1Q5_IsUnitGUIDInList@@YGHPAUD2Act1Quest5Strc@@HH@Z"],
   ["0x00594830", 82, "verified", "?ACT1Q5_UnitIterate_StatusCyclerEx@@YIHPAUD2GameStrc@@PAUD2UnitStrc@@PAX@Z"],
   ["0x00594890", 204, "verified"],
   ["0x00594960", 590, "verified", "?ACT1Q5_Callback11_ScrollMessage@@YIXPAUD2QuestDataStrc@@PAUD2QuestArgStrc@@@Z"],

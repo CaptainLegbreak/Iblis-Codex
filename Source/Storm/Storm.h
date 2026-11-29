@@ -125,7 +125,7 @@ extern "C" int __fastcall deflate(z_stream* strm, int flush); // 0x00428C60
 int __stdcall GetCmdIndex(const char* s); // 0x00405570
 unsigned long __stdcall SFileSetFilePointer(void* hFile, long lDistanceToMove, long* plDistanceToMoveHigh, unsigned long dwMoveMethod); // 0x004165A0
 void __stdcall SErrSetLastError(unsigned int); // 0x0041C340
-void __stdcall SMemZero(void* pDest, unsigned int nSize); // 0x0041D300
+extern "C" void __stdcall SMemZero(void* pDest, unsigned int nSize); // 0x0041D300
 
 // build: symbol ?FOG_DisplayHalt@* 0x00408A60
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
@@ -556,19 +556,7 @@ struct D2SCompLinkStrc
     }
 };
 
-struct SMEMHEAPDETAILS
-{
-    unsigned int size;
-    unsigned int hHeap;
-    char szName[0x104];
-    int nLine;
-    unsigned int dwUnk110;
-    unsigned int dwSizeA;
-    unsigned int dwSizeB;
-    unsigned int dwUnk11C;
-    unsigned int nBlocks;
-    unsigned int dwSizeC;
-};
+#include "SMemDetails.h"
 
 struct D2Storm408ElemStrc
 {

@@ -34,17 +34,6 @@ void __stdcall sub_0045B5F0_DrawRoomTileDebug(D2ActiveRoomStrc* pRoom); // 0x004
 
 extern "C" __declspec(dllimport) int __stdcall wvsprintfA(char* szDest, const char* szFormat, va_list args); // 0x006CC4AC
 
-struct D2SMemBlockInfoStrc
-{
-    unsigned int dwSize;
-    unsigned int dw04;
-    unsigned int dw08;
-    unsigned int dw0C;
-    unsigned int nBytes;
-    unsigned int dw14;
-    unsigned int dw18;
-};
-
 struct D2HellAllocHeaderStrc
 {
     unsigned int dwSignature[4];
@@ -56,8 +45,6 @@ struct D2HellAllocHeaderStrc
 
 extern "C" __declspec(dllimport) void* __stdcall CreateFileA(const char* szFileName, unsigned long dwAccess, unsigned long dwShareMode, void* pSecurity, unsigned long dwCreation, unsigned long dwFlags, void* hTemplate); // 0x006CC19C
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* hObject);                                 // 0x006CC134
-int __stdcall SMemFindNextHeap(unsigned int hPrev, unsigned int* phNext, D2SMemHeapInfoStrc* pInfo);      // 0x004124B0
-int __stdcall SMemFindNextBlock(unsigned int hHeap, void* pMemory, void** ppBlock, D2SMemBlockInfoStrc* pInfo); // 0x004122F0
 
 inline void* operator new(unsigned int nSize, void* pWhere) throw()
 {
@@ -308,9 +295,9 @@ void __cdecl sub_0045BF00_DumpMemory()
     ARCHIVE_FilePrintf(hFile, "================================================\n\n");
 
     TSList<TALLOCREC> tList;
-    D2SMemHeapInfoStrc tInfo;
+    SMEMHEAPDETAILS tInfo;
     unsigned int hHeap = 0;
-    tInfo.dwSize = sizeof(tInfo);
+    tInfo.size = sizeof(tInfo);
     while (SMemFindNextHeap(hHeap, &hHeap, &tInfo))
     {
         TALLOCREC* pNode = tList.NewNode(0, 0, 0);
@@ -318,14 +305,14 @@ void __cdecl sub_0045BF00_DumpMemory()
         TALLOCREC* pCurrent = tList.Head();
         if (pCurrent)
         {
-            if (pCurrent->tInfo.dw124 < tInfo.dw124)
+            if (pCurrent->tInfo.dwSizeC < tInfo.dwSizeC)
             {
                 tList.LinkNode(pNode, 1, 0);
             }
             else
             {
                 TALLOCREC* pNext;
-                while ((pNext = pCurrent->Next()) != 0 && pNext->tInfo.dw124 > tInfo.dw124)
+                while ((pNext = pCurrent->Next()) != 0 && pNext->tInfo.dwSizeC > tInfo.dwSizeC)
                 {
                     pCurrent = pNext;
                 }
@@ -349,14 +336,14 @@ void __cdecl sub_0045BF00_DumpMemory()
     TALLOCREC* pHead = tList.Head();
     for (TALLOCREC* pRec = pHead; (int)pRec > 0; pRec = pRec->m_link.m_next)
     {
-        ARCHIVE_FilePrintf(hFile, "%10d|%10d|%10d|%10d|%10d|%10d|%s:%d\n", pRec->tInfo.dw124, pRec->tInfo.dw120, pRec->tInfo.dw118,
-            pRec->tInfo.dw114, pRec->tInfo.dw11C, pRec->tInfo.dw110, (char*)pRec->tInfo.adwName, pRec->tInfo.nLine);
-        nTotal124 += pRec->tInfo.dw124;
-        nTotal120 += pRec->tInfo.dw120;
-        nTotal118 += pRec->tInfo.dw118;
-        nTotal114 += pRec->tInfo.dw114;
-        nTotal11C += pRec->tInfo.dw11C;
-        nTotal110 += pRec->tInfo.dw110;
+        ARCHIVE_FilePrintf(hFile, "%10d|%10d|%10d|%10d|%10d|%10d|%s:%d\n", pRec->tInfo.dwSizeC, pRec->tInfo.nBlocks, pRec->tInfo.dwSizeB,
+            pRec->tInfo.dwSizeA, pRec->tInfo.dwUnk11C, pRec->tInfo.dwUnk110, pRec->tInfo.szName, pRec->tInfo.nLine);
+        nTotal124 += pRec->tInfo.dwSizeC;
+        nTotal120 += pRec->tInfo.nBlocks;
+        nTotal118 += pRec->tInfo.dwSizeB;
+        nTotal114 += pRec->tInfo.dwSizeA;
+        nTotal11C += pRec->tInfo.dwUnk11C;
+        nTotal110 += pRec->tInfo.dwUnk110;
         ++nHeaps;
     }
 
@@ -371,24 +358,24 @@ void __cdecl sub_0045BF00_DumpMemory()
     ARCHIVE_FilePrintf(hFile, "================================================\n\n");
 
     hHeap = SMemGetHeapByCaller("SOURCE\\D2HELL\\Src\\Archive.cpp", 0xF5);
-    D2SMemBlockInfoStrc tBlock;
-    tBlock.dwSize = sizeof(tBlock);
+    SMEMBLOCKDETAILS tBlock;
+    tBlock.size = sizeof(tBlock);
     void* pBlock = 0;
     unsigned int nAllocTotal = 0;
     unsigned int nAllocCount = 0;
     unsigned int nBlockTotal = 0;
     while (SMemFindNextBlock(hHeap, pBlock, &pBlock, &tBlock))
     {
-        if (tBlock.nBytes > 0x220 && tBlock.dw0C && tBlock.dw08)
+        if (tBlock.nDataSize > 0x220 && tBlock.bValid && tBlock.bAllocated)
         {
-            for (unsigned int* p = (unsigned int*)pBlock; p < (unsigned int*)((char*)pBlock + tBlock.nBytes); ++p)
+            for (unsigned int* p = (unsigned int*)pBlock; p < (unsigned int*)((char*)pBlock + tBlock.nDataSize); ++p)
             {
                 if (p[0] == 'LOAD' && p[1] == 'FUCK' && p[2] == 'THIS' && p[3] == 'NOW ')
                 {
                     D2HellAllocHeaderStrc* pHeader = (D2HellAllocHeaderStrc*)p;
                     ARCHIVE_FilePrintf(hFile, "%8d\t%50s\t(%s:%d)\n", pHeader->nSize, (char*)pHeader->adwName, (char*)pHeader->adwFile, pHeader->nLine);
                     nAllocTotal += pHeader->nSize;
-                    nBlockTotal += tBlock.nBytes;
+                    nBlockTotal += tBlock.nDataSize;
                     ++nAllocCount;
                     break;
                 }

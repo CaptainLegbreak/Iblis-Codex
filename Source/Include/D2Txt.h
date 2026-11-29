@@ -180,7 +180,7 @@ struct D2ItemsTxt
     unsigned char nComponent; // 0x115
     unsigned char nArmorComp[6]; // 0x116
     unsigned char n2Handed; // 0x11C
-    unsigned char bFlag0x11D; // 0x11D
+    unsigned char nUseable; // 0x11D
     short wType[2]; // 0x11E
     unsigned char nSubType; // 0x122
     unsigned char pad0x123; // 0x123
@@ -225,7 +225,7 @@ struct D2ItemsTxt
     unsigned int dwNightmareUpgrade; // 0x19C
     unsigned int dwHellUpgrade; // 0x1A0
     unsigned char nPermStoreItem; // 0x1A4
-    unsigned char nField1A5; // 0x1A5
+    unsigned char nMultiBuy; // 0x1A5
     unsigned char pad0x1A6[2]; // 0x1A6
 };
 
@@ -380,7 +380,7 @@ struct D2MonStatsTxt
     unsigned char nMaxChainId; // 0x4A
     unsigned char nChainId; // 0x4B
     unsigned char nAlign; // 0x4C
-    unsigned char nMode4D; // 0x4D
+    unsigned char nTransLvl; // 0x4D
     unsigned char nThreat; // 0x4E
     unsigned char nAIdel[3]; // 0x4F
     unsigned char nAiDist[3]; // 0x52
@@ -441,10 +441,10 @@ struct D2MonStats2Txt
     signed char nSizeX; // 0x08
     signed char nSizeY; // 0x09
     unsigned char nSpawnCol; // 0x0A
-    char nType; // 0x0B
+    char nHeight; // 0x0B
     unsigned char nOverlayHeight; // 0x0C
     unsigned char nPixHeight; // 0x0D
-    unsigned char nSteps; // 0x0E
+    unsigned char nMeleeRng; // 0x0E
     unsigned char pad0x0F; // 0x0F
     unsigned int dwBaseW; // 0x10
     unsigned char nHitClass; // 0x14
@@ -705,7 +705,7 @@ D2_CHECK_OFFSET(D2CharStatsTxt, nBaseSkill, 0xAE);
 D2_CHECK_SIZE(D2ItemStatCostTxt, 0x144);
 D2_CHECK_OFFSET(D2ItemStatCostTxt, nStuff, 0x140);
 D2_CHECK_SIZE(D2ItemsTxt, 0x1A8);
-D2_CHECK_OFFSET(D2ItemsTxt, nField1A5, 0x1A5);
+D2_CHECK_OFFSET(D2ItemsTxt, nMultiBuy, 0x1A5);
 D2_CHECK_SIZE(D2MissilesTxt, 0x1A4);
 D2_CHECK_SIZE(D2MonStatsTxt, 0x1A8);
 D2_CHECK_OFFSET(D2MonStatsTxt, nSplClientEnd, 0x1A7);

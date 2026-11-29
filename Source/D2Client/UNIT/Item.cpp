@@ -1255,14 +1255,6 @@ void __cdecl ITEM_ResetWeaponClasses()
     gwLeftHandWeaponClass = 0;
 }
 
-void __stdcall sub_004C0D20_CallerA(int nArg, D2UnitStrc* pItem, D2UnitStrc* pUnit)
-{
-    ITEM_ApplyItemStats(pItem, pUnit, 0);
-    ITEMS_UpdateSets(pUnit, pItem, nArg, nArg);
-    ITEM_ApplyItemStats(pItem, pUnit, nArg);
-    ITEMS_UpdateSets(pUnit, pItem, nArg, 0);
-}
-
 // 0x004C1E40
 int __fastcall ITEM_SetChargedSkill(D2UnitStrc* pItem, int nSkillId, int nSkillLevel, int nCharges)
 {
@@ -2640,96 +2632,6 @@ void __fastcall ITEM_HandleShopItem(D2GSPacketSrv9C* pPacket)
     ITEM_PlaceItemAt(tItemSave.nY, tItemSave.nStorePage, pUnit, pItem, tItemSave.nX);
     NPCMENU_SetInvRequest(pUnit);
     ITEM_ClearUninterruptableState(pItem);
-}
-
-void __fastcall sub_004C2C80_ItemFromStorage9D(D2GSPacketSrv9D* pPacket)
-{
-    D2ItemSaveStrc tItemSave;
-    ITEMS_GetCompactItemDataFromBitstreamDefault(pPacket->pBitstream, pPacket->nPacketSize - 0x0D, 0, &tItemSave);
-
-    D2UnitStrc* pUnit = CUNIT_FindClientUnit(pPacket->nUnitId, pPacket->nUnitType);
-    if (!pUnit)
-    {
-        return;
-    }
-
-    D2UnitStrc* pItem = CUNIT_FindClientUnit(pPacket->nItemId, 4);
-    if (!pItem)
-    {
-        if (tItemSave.nStorePage == 1)
-        {
-            CUNIT_GetPlayerUnit();
-        }
-        return;
-    }
-
-    D2InventoryStrc* pInventory = pUnit->pInventory;
-    D2_ASSERT(pInventory, 0x4B7);
-
-    D2UnitStrc* pRemoved = INVENTORY_RemoveItemFromInventory(pInventory, pItem);
-    if (!pRemoved)
-    {
-        if (tItemSave.nStorePage == 2)
-        {
-            CUNIT_GetPlayerUnit();
-        }
-        return;
-    }
-
-    D2_ASSERT(pRemoved == pItem, 0x4CB);
-
-    const unsigned char nPage = ITEMS_GetInvPage(pItem);
-    const int nRecordId = UNITS_GetInventoryRecordId(pUnit, nPage, GAME_IsExpansion());
-    INVENTORY_Return(".\\UNIT\\Item.cpp", 0x4CF, pInventory, tItemSave.nX, tItemSave.nY, nRecordId, 1, nPage);
-    INV_ResetHover();
-    if (pUnit->dwUnitType == UNIT_PLAYER)
-    {
-        INVENTORY_GetLeftHandWeapon(pUnit->pInventory);
-    }
-
-    if (!ITEMS_CheckItemFlag(pItem, 0x100, 0x96, ".\\UNIT\\Item.cpp"))
-    {
-        STATLIST_ExpireUnitStatlist(pUnit, pItem);
-    }
-
-    if (!sub_006287A0_TestFlags(tItemSave.dwFlags, 0x20))
-    {
-        if (sub_006287A0_TestFlags(tItemSave.dwFlags, 1))
-        {
-            CUNIT_RemoveClientSideUnit(pPacket->nItemId, 4);
-            pItem = ITEM_CreateOwnedItem(0, 0, 0, pPacket, &tItemSave);
-            D2_ASSERT(pItem, 0x4DD);
-        }
-        else
-        {
-            ITEM_PlaceItem(pItem, tItemSave.nX, tItemSave.nX, tItemSave.bMode, 0, tItemSave.nStorePage);
-        }
-
-        ITEMS_SetInvPage(pItem, 0xFF);
-        INVENTORY_SetCursorItem(pInventory, pItem);
-        CURSOR_SetCursorItemState(INVENTORY_GetCursorItem(pInventory));
-        ITEM_ClearUninterruptableState(pItem);
-    }
-    else
-    {
-        CUNIT_RemoveClientSideUnit(pItem->dwUnitId, 4);
-        if (pUnit == CUNIT_GetPlayerUnit())
-        {
-            if (tItemSave.nStorePage == 1)
-            {
-                sub_004B9A00(1, NULL, 0, 0, 0);
-            }
-            else
-            {
-                CURSOR_SetCursorItemState(NULL);
-            }
-        }
-    }
-
-    if (pUnit == CUNIT_GetPlayerUnit())
-    {
-        sub_004B2A00_FinishPendingAction(pItem->dwUnitId);
-    }
 }
 
 // 0x004C3E00

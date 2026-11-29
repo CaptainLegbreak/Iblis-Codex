@@ -27,6 +27,8 @@
 #include "FogApi.h"
 #include "D2CommonApi.h"
 #include "D2ClientApi.h"
+#include "D2LanguageNames.h"
+// build: symbol _gaszLanguageNames 0x00745648
 
 #define CHECK(p,line) if (!(p)) { FOG_DisplayHalt("",sub_00408090(),line); sub_00681E09(-1); }
 
@@ -53,7 +55,7 @@ D2LevelsTxt* __stdcall DATATBLS_GetLevelsTxtRecord(int nLevelId); // 0x0061DB70
 
 struct Coord { int x,y; };
 
-extern Coord gaMonsterChainDirections[4]; // 0x006EA9D0
+extern const Coord gaMonsterChainDirections[4]; // 0x006EA9D0
 
 
 
@@ -678,4 +680,10 @@ void __stdcall MONSTERS_GetMinionSpawnInfo(D2UnitStrc* pMonster, int* pMonsterId
     }
 }
 
-#include "gen/data/Source/D2Common/Monsters/MONSTERS.inc"
+extern const Coord gaMonsterChainDirections[4] = { { 0, 1 }, { 1, 0 }, { 1, 0 }, { -1, 0 } }; // 0x006EA9D0
+
+extern const D2DifficultyStatStrc gaClassicStatAdjustments[3] = { // 0x006EA9F0
+    { 7, 1, 2, 1, 2 },
+    { 31, 10, 12, 10, 12 },
+    { 13, 10, 17, 10, 26 }
+};

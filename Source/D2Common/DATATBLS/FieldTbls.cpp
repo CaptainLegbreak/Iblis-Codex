@@ -1,5 +1,7 @@
 #include "D2DataTbls.h"
 #include "FogApi.h"
+#include "D2LanguageNames.h"
+// build: symbol _gaszLanguageNames 0x00749744
 #pragma function(memcpy)
 #pragma intrinsic(memset)
 
