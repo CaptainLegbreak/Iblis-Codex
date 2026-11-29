@@ -54,10 +54,18 @@ extern "C" __declspec(dllimport) int __stdcall SystemTimeToFileTime(const D2Syst
 
 int gnLogonType; // 0x008818C0
 
+extern int gfSetEmailRequested; // 0x00881C04
+
 // 0x00518C00
 BnClientInterface* __cdecl BNCLIENT_GetInterface()
 {
     BNMESSQUEUE_InitMessageQueue();
+    return &gtBnClientInterface;
+}
+
+// 0x00518C10
+void* __cdecl BNCLIENT_GetInterfaceTable()
+{
     return &gtBnClientInterface;
 }
 
@@ -70,6 +78,12 @@ void __cdecl BNCLIENT_DebugLog(const char* szFormat, ...)
 int __cdecl BNCLIENT_GetServerToken()
 {
     return gdwServerToken;
+}
+
+// 0x0051A570
+int __cdecl BNCLIENT_GetLogonType()
+{
+    return gnLogonType;
 }
 
 // 0x0051BEC0
@@ -206,4 +220,16 @@ extern "C" struct d2data_0072FAA0_t gData_0072FAA0 = { // 0x0072FAA0
     { 0 }
 };
 #pragma comment(linker, "/alternatename:?gtBnClientInterface@@3UBnClientInterface@@A=_gData_0072FAA0")
+
+// 0x0051CA10
+int __cdecl sub_0051CA10_Return14()
+{
+    return 14;
+}
+
+// 0x0051CA70
+int __cdecl BNCLIENT_IsSetEmailRequested()
+{
+    return gfSetEmailRequested;
+}
 

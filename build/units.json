@@ -30439,26 +30439,6 @@
      "va": "0x0050A010",
      "length": 169,
      "name": "?GLCORE_Init@@YIHPAUD2GfxSettingsStrc@@PAUD2TileDrawFunctionsStrc@@@Z"
-    },
-    {
-     "va": "0x00518C10",
-     "length": 6,
-     "name": "BNCLIENT_GetInterfaceTable"
-    },
-    {
-     "va": "0x0051A570",
-     "length": 6,
-     "name": "BNCLIENT_GetLogonType"
-    },
-    {
-     "va": "0x0051CA10",
-     "length": 6,
-     "name": "sub_0051CA10_Return14"
-    },
-    {
-     "va": "0x0051CA70",
-     "length": 6,
-     "name": "BNCLIENT_IsSetEmailRequested"
     }
    ]
   },
@@ -35438,6 +35418,11 @@
      "name": "?BNCLIENT_GetInterface@@YAPAUBnClientInterface@@XZ"
     },
     {
+     "va": "0x00518C10",
+     "length": 6,
+     "name": "BNCLIENT_GetInterfaceTable"
+    },
+    {
      "va": "0x0051A480",
      "length": 1,
      "name": "?BNCLIENT_DebugLog@@YAXPBDZZ"
@@ -35448,9 +35433,24 @@
      "name": "BNCLIENT_GetServerToken"
     },
     {
+     "va": "0x0051A570",
+     "length": 6,
+     "name": "BNCLIENT_GetLogonType"
+    },
+    {
      "va": "0x0051BEC0",
      "length": 5,
      "name": "?BNCLIENT_IsExpansion@@YAHXZ"
+    },
+    {
+     "va": "0x0051CA10",
+     "length": 6,
+     "name": "sub_0051CA10_Return14"
+    },
+    {
+     "va": "0x0051CA70",
+     "length": 6,
+     "name": "BNCLIENT_IsSetEmailRequested"
     }
    ]
   },
