@@ -80,7 +80,7 @@ D2GfxLightStrc* __fastcall DLIGHTMAP_MakeLightEntry(D2UnitStrc* pUnit, int nArg1
 
 void __fastcall sub_00474290(D2GfxLightStrc* pLight, int nRadius);                           // 0x00474290
 
-int __fastcall sub_004B9A00(int nSoundId, D2UnitStrc* pUnit, int nArg2, int nArg3, int nArg4);           // 0x004B9A00
+int __fastcall SOUNDINST_PlaySound(int nSoundId, D2UnitStrc* pUnit, int nDelay, int nArg3, int nArg4); // 0x004B9A00
 
 
 
@@ -104,7 +104,7 @@ typedef char (__fastcall* D2ObjectClientFn)(D2UnitStrc* pUnit);
 
 
 
-extern void* gpGlobal_007A0634;                                                                             // 0x007A0634
+extern D2DrlgActStrc* gpAct; // 0x007A0634
 
 extern D2ObjectClientFn gapfnObjectClientFn[];                                                     // 0x007277F0
 
@@ -148,7 +148,7 @@ D2BitBufferStrc* __cdecl MONSTER_GetQuestFlags(); // 0x004B32D0
 
 
 
-void __stdcall D2Common_10153(D2DynamicPathStrc* pDynamicPath); // 0x00648730
+void __stdcall PATH_ClearPathingFlagAndPoints(D2DynamicPathStrc* pDynamicPath); // 0x00648730
 
 
 D2UnitStrc* __fastcall MISSILE_CreateClientMissile(D2MissileStrc* pMissileParams); // 0x004CD540
@@ -396,7 +396,7 @@ void __fastcall OBJECT_UpdateObjectOverlay(D2UnitStrc* pUnit)
 void __fastcall OBJECT_ReleaseObjectUnit(D2UnitStrc* pUnit)
 {
     GFX_FreeGfxData(pUnit);
-    if (gpGlobal_007A0634)
+    if (gpAct)
     {
         UNITS_FreeCollisionPath(pUnit);
         UNITROOM_RemoveUnitFromRoom(pUnit);
@@ -847,7 +847,7 @@ static void __stdcall OBJECT_PlayShrineSound(D2UnitStrc* pPlayer, D2UnitStrc* pU
 
     D2ShrineHandlerStrc* pHandler = &gaShrineHandlers[pShrinesTxt->bCode];
     if (pHandler->nSoundId)
-        sub_004B9A00(pHandler->nSoundId, pPlayer, 0, 0, 0);
+        SOUNDINST_PlaySound(pHandler->nSoundId, pPlayer, 0, 0, 0);
 }
 
 // 0x004BD5C0
@@ -1157,7 +1157,7 @@ char __fastcall OBJECT_AutoOperateQuestObject(D2UnitStrc* pUnit)
         {
             if (pPlayer->pDynamicPath)
             {
-                D2Common_10153(pPlayer->pDynamicPath);
+                PATH_ClearPathingFlagAndPoints(pPlayer->pDynamicPath);
             }
 
             UNITMODE_DoUnitAction(0x13, pPlayer, 2, pUnit->dwUnitId, 0);
@@ -1244,7 +1244,7 @@ char __fastcall OBJECT_RandomSound(D2UnitStrc* pUnit)
         SEED_STEP_HIFIRST(&pUnit->pSeed, nRoll);
         if (nRoll % 100 < 10)
         {
-            sub_004B9A00(0x9C9, pUnit, 0, 0, 0);
+            SOUNDINST_PlaySound(0x9C9, pUnit, 0, 0, 0);
         }
         SEED_STEP_HIFIRST(&pUnit->pSeed, nRoll);
         pUnit->dwTickCount = GetTickCount() + nRoll % 60 * 1000;

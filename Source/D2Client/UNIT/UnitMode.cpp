@@ -136,7 +136,7 @@ void __fastcall PLAYER_UpdatePlayerMode(D2UnitStrc* unit); // 0x00463390
 
 
 
-void __fastcall sub_0045FA40_FreeUnit(D2UnitStrc* unit); // 0x0045FA40
+void __fastcall AUTOMAP_ProcessUnitPacketBuffer(D2UnitStrc* pUnit); // 0x0045FA40
 
 #define D2ABS(x) ((x) < 0 ? -(x) : (x))
 
@@ -166,7 +166,7 @@ __forceinline int CLIENT_GetAnimModeInline(D2UnitStrc* pUnit)
     return 0;
 }
 
-void __stdcall D2COMMON_10170_PathSetTargetPos(D2DynamicPathStrc* pPath, int nX, int nY); // 0x00648AD0
+void __stdcall PATH_SetTargetPos(D2DynamicPathStrc* pDynamicPath, unsigned short nX, unsigned short nY); // 0x00648AD0
 
 inline int UNITS_GetFlag21Inl(D2UnitStrc* pUnit)
 {
@@ -177,7 +177,7 @@ inline int UNITS_GetFlag21Inl(D2UnitStrc* pUnit)
 int __fastcall UNITMODE_SetPathTargetPos(D2UnitStrc* pUnit, int nX, int nY)
 {
     D2DynamicPathStrc* pPath = pUnit->pDynamicPath;
-    D2COMMON_10170_PathSetTargetPos(pPath, nX, nY);
+    PATH_SetTargetPos(pPath, nX, nY);
     return D2Common_10142(pPath, pUnit, UNITS_GetFlag21Inl(pUnit));
 }
 
@@ -422,7 +422,7 @@ void __fastcall UNITMODE_UpdateUnit(D2UnitStrc* unit)
     }
     D2UnitStrc* found = server ? CUNIT_FindServerSideUnit(id, type) : CUNIT_FindClientUnit(id, type);
     if (found)
-        sub_0045FA40_FreeUnit(found);
+        AUTOMAP_ProcessUnitPacketBuffer(found);
 }
 
 // 0x00480930
