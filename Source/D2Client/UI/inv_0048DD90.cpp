@@ -4,7 +4,94 @@
 // INV_DrawInventoryPanel (0x0048EDF0) moves one push. The source is the same in both files, so the file around them decides.
 // INV_OnStashButtonUp (0x00492310) calls INV_IsInTradeGrid (0x00483B10) out of line at 0x00492395, as 0x00483FF0 and
 // 0x004873A0 do, but the image has it inline in 0x00483BF0 and 0x00489580, so a noinline cannot keep both.
+struct D2SkillStrc;
+struct D2UnitStrc;
+extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);
+struct D2InventoryStrc;
+extern "C" void __cdecl FOG_DisplayHalt(const char* szText, const char* szFile, int nLine); // 0x00408A60
+extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
+int __cdecl FOG_IsExpansion(); // 0x00408F20
+int __cdecl GAME_IsExpansion(); // 0x0044DCC0
+int __fastcall GAME_GetUIVarState(unsigned int nUIVar); // 0x004538D0
+
+// Pinned above the includes (docs/declaration-order.md): 0x0048DD90 matches the original only with 17 to 33 names
+// declared ahead of this one, and 17 are. Add or remove nothing above it.
+extern "C" const char gszEmptyAssertText; // 0x006CC837
+
+struct Unicode;
+Unicode* __fastcall sub_00452170_ReturnText(Unicode* pText); // 0x00452170
+Unicode* __fastcall INV_PrefixColorCode(Unicode* pText, int nDigit); // 0x004521C0
+D2UnitStrc* __cdecl CUNIT_GetPlayerUnit(); // 0x00463DD0
+D2UnitStrc* __cdecl CUNIT_GetPlayerUnit2(); // 0x00463DE0
+int __cdecl sub_00468730(); // 0x00468730
+int __cdecl sub_00468740(); // 0x00468740
+int __cdecl CURSOR_GetCursorState(); // 0x00468830
+unsigned short __fastcall CUNIT_GetHotkeyBinding(int nA, int nB); // 0x00469AA0
+void __cdecl INV_DrawBookTooltip(); // 0x0048CFF0
+
+// Pinned above the includes (docs/declaration-order.md): 0x0048DD90 matches the original only with 33 to 76 names
+// declared ahead of this one, and 33 are. Add or remove nothing above it.
+void __fastcall NPCMENU_ClearUnicode(void* pThis); // 0x0042F530
+
 #include "D2StatIds.h"
+extern int gnDummyK_0;
+extern int gnDummyK_1;
+extern int gnDummyK_2;
+extern int gnDummyK_3;
+extern int gnDummyK_4;
+extern int gnDummyK_5;
+extern int gnDummyK_6;
+extern int gnDummyK_7;
+extern int gnDummyK_8;
+extern int gnDummyK_9;
+extern int gnDummyK_10;
+extern int gnDummyK_11;
+extern int gnDummyK_12;
+extern int gnDummyK_13;
+extern int gnDummyK_14;
+extern int gnDummyK_15;
+extern int gnDummyK_16;
+extern int gnDummyK_17;
+extern int gnDummyK_18;
+extern int gnDummyK_19;
+extern int gnDummyK_20;
+extern int gnDummyK_21;
+extern int gnDummyK_22;
+extern int gnDummyK_23;
+extern int gnDummyK_24;
+extern int gnDummyK_25;
+extern int gnDummyK_26;
+extern int gnDummyK_27;
+extern int gnDummyK_28;
+extern int gnDummyK_29;
+extern int gnDummyK_30;
+extern int gnDummyK_31;
+extern int gnDummyK_32;
+extern int gnDummyK_33;
+extern int gnDummyK_34;
+extern int gnDummyK_35;
+extern int gnDummyK_36;
+extern int gnDummyK_37;
+extern int gnDummyK_38;
+extern int gnDummyK_39;
+extern int gnDummyK_40;
+extern int gnDummyK_41;
+extern int gnDummyK_42;
+extern int gnDummyK_43;
+extern int gnDummyK_44;
+extern int gnDummyK_45;
+extern int gnDummyK_46;
+extern int gnDummyK_47;
+extern int gnDummyK_48;
+extern int gnDummyK_49;
+extern int gnDummyK_50;
+extern int gnDummyK_51;
+extern int gnDummyK_52;
+extern int gnDummyK_53;
+extern int gnDummyK_54;
+extern int gnDummyK_55;
+extern int gnDummyK_56;
+extern int gnDummyK_57;
 #include "D2Structs.h"
 #include "D2Path.h"
 #include "D2ClientTypes.h"
@@ -25,16 +112,8 @@
 #include "FogApi.h"
 #include "StormApi.h"
 
-struct D2SkillStrc;
-
-struct D2UnitStrc;
-
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);
 
 #pragma intrinsic(memset)
-
-struct D2InventoryStrc;
-
 
 
 struct UBuf
@@ -57,44 +136,18 @@ struct UNum10
 
 #define W(x) ((Unicode*)(x))
 
-extern "C" void __cdecl FOG_DisplayHalt(const char* szText, const char* szFile, int nLine);                   // 0x00408A60
-
-extern "C" __declspec(noreturn) void __cdecl exit(int nCode);                                               // 0x00681E09
 
 // Placed by count: INV_DrawItemTooltip's code depends on how many names precede this declaration and
 // NPCMENU_ClearUnicode's below (docs/declaration-order.md).
-extern "C" const char gszEmptyAssertText;                                                                   // 0x006CC837
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt(&gszEmptyAssertText, sub_00408090(), line); exit(-1); }
 
 void __stdcall sub_00403040_VectorCtor(void* pArray, unsigned int nSize, int nCount, void (__fastcall* pfnCtor)(void*)); // 0x00403040
 
-int __cdecl FOG_IsExpansion(); // 0x00408F20
-
-int __cdecl GAME_IsExpansion(); // 0x0044DCC0
-
-Unicode* __fastcall sub_00452170_ReturnText(Unicode* pText);                                                           // 0x00452170
-
-Unicode* __fastcall INV_PrefixColorCode(Unicode* pText, int nDigit);                               // 0x004521C0
-
-int __fastcall GAME_GetUIVarState(unsigned int nUIVar); // 0x004538D0
-
-D2UnitStrc* __cdecl CUNIT_GetPlayerUnit(); // 0x00463DD0
-
-D2UnitStrc* __cdecl CUNIT_GetPlayerUnit2();                                                           // 0x00463DE0
-
-int __cdecl sub_00468730();                                                                                 // 0x00468730
-
-int __cdecl sub_00468740();                                                                                 // 0x00468740
-
-int __cdecl CURSOR_GetCursorState();                                                                                 // 0x00468830
-
-unsigned short __fastcall CUNIT_GetHotkeyBinding(int nA, int nB);                                                     // 0x00469AA0
 
 const Unicode* __fastcall CMDTBL_GetKeyName(int nA, int nB);                                         // 0x0046A530
 
 // Placed by count, not by address: see gszEmptyAssertText above.
-void __fastcall NPCMENU_ClearUnicode(void* pThis);                                                      // 0x0042F530
 
 int __fastcall DATATBLS_ApplyRatio(int nValue, int nMultiplier, int nDivisor);                              // 0x00483360
 
@@ -104,7 +157,6 @@ void __stdcall INV_AppendDefense(D2UnitStrc* pUnit, D2UnitStrc* pItem, Unicode* 
 
 void __fastcall INV_BuildItemName(D2UnitStrc* pItem, Unicode* pText, int nMaxLength);                            // 0x0048C060
 
-void __cdecl INV_DrawBookTooltip();                                                               // 0x0048CFF0
 
 void __fastcall INV_DrawSetItemTooltip(D2UnitStrc* pUnit);                                         // 0x0048D1D0
 
@@ -127,7 +179,6 @@ void __fastcall D2Win_10129_DrawFramedText(const Unicode* wszText, int nX, int n
 void __fastcall D2Win_10131_GetTextDimensions(const Unicode* pText, int* pWidth, int* pHeight);             // 0x00502520
 
 
-
 Unicode* __fastcall sub_00526700(Unicode* pDest, const Unicode* pSource);                                 // 0x00526700
 
 Unicode* __fastcall sub_005267E0(Unicode* pDst, const Unicode* pSrc);                                     // 0x005267E0
@@ -145,9 +196,6 @@ int __stdcall STATLIST_UnitGetItemStatOrSkillStatValue(D2UnitStrc* pUnit, int nS
 int __stdcall STATLIST_GetMaxDurabilityFromUnit(D2UnitStrc* pUnit);                                         // 0x00625E00
 
 
-
-
-
 int __stdcall ITEMS_GetItemQuality(D2UnitStrc* pItem);                                                      // 0x00627E70
 
 int __stdcall ITEMS_CheckItemFlag(D2UnitStrc* pItem, unsigned int dwFlag, int nLine, const char* szFile);   // 0x006280A0
@@ -159,31 +207,13 @@ int __stdcall ITEMS_CheckIfSocketable(D2UnitStrc* pItem);                       
 int __stdcall ITEMS_GetSockets(D2UnitStrc* hItem); // 0x006299B0
 
 
-
-
-
-
 int __stdcall ITEMS_GetItemType(D2UnitStrc* pItem);                                                         // 0x0062B400
 
 
 int __stdcall ITEMS_CheckIfThrowable(D2UnitStrc* pItem);                                                    // 0x0062BA80
 
 
-
-
-
-
-
-
-
-
-
-
-
-
 int __stdcall SKILLS_GetSkillLevel(D2UnitStrc* pUnit, void* pSkill, int bBonus);                            // 0x006442A0
-
-
 
 
 extern "C" const char gszFormatLd[];                                                                 // 0x006D9BE8
@@ -432,7 +462,6 @@ static int gbPanelButtonDown;                                                   
 
 #define D2_MIN(a, b) ((a) < (b) ? (a) : (b))
 
-struct Unicode;
 
 struct D2DifficultyLevelsTxt;
 
@@ -479,8 +508,6 @@ static int gnInvMouseX; // 0x007BCA4C
 extern D2InvRectStrc gtPlayerInvRect; // 0x007BCAA0
 
 
-
-
 static int gnInvMouseY; // 0x007BCBD8
 
 extern int gnInvPanelMode; // 0x007BCBF0
@@ -512,11 +539,7 @@ void __cdecl INV_DrawPanelLabels(); // 0x0048A890
 void __fastcall TEXT_DrawCenteredText(int nLeft, int nY, int nRight, const Unicode* wszText, int nColor); // 0x004A7080
 
 
-
 int __stdcall STATLIST_GetUnitBaseStat(D2UnitStrc* pUnit, int nStatId, int nLayer); // 0x006253B0
-
-
-
 
 
 int __stdcall SKILLS_GetWeaponMasteryBonus(D2UnitStrc* pUnit, D2UnitStrc* pItem, D2SkillStrc* pSkill, int nType); // 0x00645830
@@ -1993,9 +2016,6 @@ static int INV_IsOverTradeButtonRight(int nX, int nY)
     }
     return 0;
 }
-
-
-
 
 
 // 0x004922A0

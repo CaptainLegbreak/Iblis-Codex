@@ -1,3 +1,31 @@
+struct D2UnitSfxNodeStrc;
+struct D2UnitStrc;
+struct D2MonSoundsTxt;
+struct D2UnitSndPlayerStrc;
+struct D2UnitSndObjectStrc;
+struct D2SuperUniquesTxt;
+struct D2MonStatsTxt;
+struct D2DataTablesStrc;
+struct D2DirRateStrc;
+struct D2SkillsTxt;
+extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
+int __stdcall UNITS_GetAnimOrSeqMode(D2UnitStrc* pUnit); // 0x00621190
+void __stdcall D2COMMON_11013_ConvertMode(D2UnitStrc* pUnit, int* pType, int* pClass, int* pMode, const char* szFile, int nLine); // 0x00645270
+D2MonSoundsTxt* __stdcall DATATBLS_GetMonSoundsTxtRecordFromMonsterId(int nMonsterId); // 0x00656FC0
+D2SuperUniquesTxt* __stdcall DATATBLS_GetSuperUniquesTxtRecord(int nSuperUniqueId); // 0x006556E0
+D2MonStatsTxt* __fastcall DATATBLS_GetMonStatsTxtRecord(int nMonsterId); // 0x00451F80
+int __fastcall MONSTER_IsSuperUniqueMonster(D2UnitStrc* pUnit); // 0x004AE3A0
+int __fastcall sub_004B9A00(int nSoundId, D2UnitStrc* pUnit, int nArg2, int nArg3, int nArg4); // 0x004B9A00
+int __fastcall SOUNDINST_HasActiveHint(void* pEntry); // 0x004B9BE0
+int __fastcall SOUNDINST_GetSoundIdByHandle(int nKey); // 0x004B9CA0
+int __fastcall SOUNDINST_IsNearPlayer(D2UnitStrc* pUnit); // 0x004B9E10
+int __fastcall SOUNDINST_HasUnitSound(D2UnitStrc* pUnit); // 0x004B9E90
+void __fastcall SOUNDINST_ArmHint(void* pEntry, int nGroup, int nOffset, unsigned int nCount); // 0x004B9EF0
+
+// Pinned above the includes (docs/declaration-order.md): UNITSND_GetHitSounds matches the original only with 34 to 55 names
+// declared ahead of this one, and 48 are. Add or remove nothing above it.
+extern "C" const char gszEmptyAssertText; // 0x006CC837
+
 #include "D2StateIds.h"
 #include "D2StatIds.h"
 #include "D2Client.h"
@@ -21,29 +49,18 @@
 
 #define UNIT_INVALID 6
 
-struct D2UnitSfxNodeStrc;
-
-struct D2UnitStrc;
-
-struct D2MonSoundsTxt;
-
-struct D2UnitSndPlayerStrc;
-
-struct D2UnitSndObjectStrc;
-
-struct D2SuperUniquesTxt;
-
-struct D2MonStatsTxt;
-
-struct D2DataTablesStrc;
-
-struct D2DirRateStrc;
-
-struct D2SkillsTxt;
 
 
 
-extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
+
+
+
+
+
+
+
+
+
 
 extern D2DataTablesStrc* sgptDataTables; // 0x00744304
 
@@ -56,33 +73,18 @@ extern D2UnitSndObjectStrc gaUnitSndObjects[]; // 0x00727F48
 
 extern D2DirRateStrc gaDirRate[]; // 0x00727ED8
 
-int __stdcall UNITS_GetAnimOrSeqMode(D2UnitStrc* pUnit); // 0x00621190
 
-void __stdcall D2COMMON_11013_ConvertMode(D2UnitStrc* pUnit, int* pType, int* pClass, int* pMode, const char* szFile, int nLine); // 0x00645270
 
-D2MonSoundsTxt* __stdcall DATATBLS_GetMonSoundsTxtRecordFromMonsterId(int nMonsterId); // 0x00656FC0
 
-D2SuperUniquesTxt* __stdcall DATATBLS_GetSuperUniquesTxtRecord(int nSuperUniqueId); // 0x006556E0
 
-D2MonStatsTxt* __fastcall DATATBLS_GetMonStatsTxtRecord(int nMonsterId); // 0x00451F80
 
-// UNITSND_GetHitSounds matches only with this declaration here (docs/declaration-order.md): keep the count of
-// names ahead of it a multiple of 64.
-extern "C" const char gszEmptyAssertText; // 0x006CC837
 
-int __fastcall MONSTER_IsSuperUniqueMonster(D2UnitStrc* pUnit); // 0x004AE3A0
 
-int __fastcall sub_004B9A00(int nSoundId, D2UnitStrc* pUnit, int nArg2, int nArg3, int nArg4); // 0x004B9A00
 
-int __fastcall SOUNDINST_HasActiveHint(void* pEntry); // 0x004B9BE0
 
-int __fastcall SOUNDINST_GetSoundIdByHandle(int nKey); // 0x004B9CA0
 
-int __fastcall SOUNDINST_IsNearPlayer(D2UnitStrc* pUnit); // 0x004B9E10
 
-int __fastcall SOUNDINST_HasUnitSound(D2UnitStrc* pUnit); // 0x004B9E90
 
-void __fastcall SOUNDINST_ArmHint(void* pEntry, int nGroup, int nOffset, unsigned int nCount); // 0x004B9EF0
 
 void __fastcall sub_004BA790_ReleaseUnitSfx(void* pUnitSfx, D2UnitStrc* pUnit, int bForce); // 0x004BA790
 

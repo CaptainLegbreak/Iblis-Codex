@@ -6,7 +6,10 @@ A function's code can depend on how many names are declared before a global it r
 two versions of the tree:
 
   python tools/namecount.py --diff origin/main        which units this tree moves against REF, and by how much
-  python tools/namecount.py --known [--diff REF]      the known sensitive functions: names before their symbols
+  python tools/namecount.py --known [--diff REF]      the known sensitive functions: names before their symbols,
+                                                      and whether each symbol is pinned
+  python tools/namecount.py --unpinned                only the ones a header change can still move; exit status 1
+                                                      if there are any
   python tools/namecount.py --unit Source/X.cpp       the running count at every declaration of one unit
   python tools/namecount.py --unit Source/X.cpp --symbol gszEmptyAssertText
 
@@ -22,6 +25,11 @@ What a declaration counts (measured against the compiler; see the page above):
   D2_CHECK_SIZE 2, D2_CHECK_OFFSET 3 - function definition 2 + parameters + locals + string literals + casts and
   sizeof(type) in its body - a variable declared again 0 - a file included for the first time 1.
 Methods, templates and function bodies are approximated; a change inside one is marked `~`.
+
+A symbol is pinned when its first declaration stands in the unit's own file above the first #include: then the
+names ahead of it are the unit's own few, no header can change their number, and the count is exact. The table in
+docs/declaration-order.md records each pinned symbol's count and the range of counts at which its function was
+measured equal; --known and --unpinned check the tree against it.
 
 Standard library only.
 """
@@ -325,10 +333,42 @@ def known():
             c = [x.strip() for x in ln.strip().strip("|").split("|")]
             if len(c) >= 3:
                 unit = c[1] if c[1].startswith("Source/") else "Source/" + c[1]
-                out.append((c[0].replace("`", ""), unit, re.findall(r"`([A-Za-z_]\w*)`", c[2])))
+                out.append((c[0].replace("`", ""), unit, re.findall(r"`([A-Za-z_]\w*)`", c[2]),
+                            pins_of(c[3] if len(c) > 3 else "")))
         elif seen_header and not ln.startswith("|"):
             seen_header = False
     return out
+
+
+def pins_of(cell):
+    """The Pinned column: `symbol` N of LO-HI for each pinned symbol -> {symbol: (N, LO, HI)}; a cell that
+    starts with "no" marks a function no pin can protect and is kept under "*"."""
+    pins = {m.group(1): (int(m.group(2)), int(m.group(3)), int(m.group(4)))
+            for m in re.finditer(r"`([A-Za-z_]\w*)`\s+(\d+)\s+of\s+(\d+)-(\d+)", cell)}
+    if cell.strip().lower().startswith("no"):
+        pins["*"] = cell.strip()          # the function cannot be pinned; the cell says why
+    return pins
+
+
+def pin_state(counter, unit, symbol, pin):
+    """(ok, text) for one symbol of a known function. Pinned = first declared in the unit's own file, above its
+    first #include, so only the unit's own declarations stand ahead of it."""
+    first_inc = next((i for i, r in enumerate(counter.rows) if r[3] == "include"), len(counter.rows))
+    at = next((i for i, r in enumerate(counter.rows) if r[2] == symbol and r[3] != "include"), None)
+    if at is None:
+        return False, "not declared by that name"
+    rel, line, name, kind, n, total = counter.rows[at]; cnt = total - n
+    if rel != unit or at > first_inc:
+        where = "%s:%d" % (os.path.basename(rel), line)
+        return False, "UNPINNED: %d names ahead (%d mod %d), first declared at %s, below the includes" % (cnt, cnt % PERIOD, PERIOD, where)
+    if pin is None:
+        return False, "above the includes with %d names ahead, but the table records no count and range for it" % cnt
+    want, lo, hi = pin
+    if not lo <= cnt <= hi:
+        return False, "PIN BROKEN: %d names ahead, its function is equal only from %d to %d" % (cnt, lo, hi)
+    if cnt != want:
+        return True, "pinned at %d names (range %d-%d; the table says %d, update it)" % (cnt, lo, hi, want)
+    return True, "pinned at %d names (range %d-%d)" % (cnt, lo, hi)
 
 
 def before(counter, unit, symbol):
@@ -347,7 +387,7 @@ def first_own(counter, unit):
 
 
 def main(argv):
-    ref = None; unit = None; symbol = None; want_known = False
+    ref = None; unit = None; symbol = None; want_known = False; want_unpinned = False
     i = 0
     while i < len(argv):
         a = argv[i]
@@ -355,10 +395,30 @@ def main(argv):
         elif a == "--unit": unit = argv[i + 1]; i += 1
         elif a == "--symbol": symbol = argv[i + 1]; i += 1
         elif a == "--known": want_known = True
+        elif a == "--unpinned": want_unpinned = True
         else:
             print(__doc__); return 2
         i += 1
     new = Tree(None); old = Tree(ref) if ref else None
+    if want_unpinned:
+        bad = 0; never = 0; rows = known()
+        for fn, u, syms, pins in rows:
+            if "*" in pins:
+                never += 1; print("%-48s %-38s %s" % (fn, u[7:], "CANNOT BE PINNED (%s)" % pins["*"])); continue
+            c = Counter(new).unit(u)
+            if not syms:
+                bad += 1; print("%-48s %-38s %s" % (fn, u[7:], "UNPINNED: the name it depends on has not been found yet"))
+            for s_ in syms:
+                ok, text = pin_state(c, u, s_, pins.get(s_))
+                if not ok:
+                    bad += 1; print("%-48s %-38s %-28s %s" % (fn, u[7:], s_, text))
+        if bad or never:
+            print("\n%d known sensitive symbol%s can still be moved by a header change; %d function%s cannot be pinned at all.\n"
+                  "For their units a header change has to add or remove a multiple of %d names (--diff REF checks it)."
+                  % (bad, "" if bad == 1 else "s", never, "" if never == 1 else "s", PERIOD))
+        else:
+            print("every known sensitive symbol is pinned above its unit's includes")
+        return 1 if bad or never else 0
     if unit and not want_known:
         c = Counter(new).unit(unit)
         if symbol:
@@ -381,14 +441,17 @@ def main(argv):
         rows = known()
         if not rows:
             print("docs/declaration-order.md lists no functions"); return 1
-        for fn, u, syms in rows:
+        for fn, u, syms, pins in rows:
             c = Counter(new).unit(u); co = Counter(old).unit(u) if old else None
             for s in syms:
                 b = before(c, u, s)
                 if b is None:
                     print("%-48s %-38s %s: not declared by that name" % (fn, u[7:], s)); continue
-                msg = "%-48s %-38s %-28s %5d (%2d mod %d)" % (fn, u[7:], s, b[0], b[0] % PERIOD, PERIOD)
-                if co:
+                ok, text = pin_state(c, u, s, pins.get(s))
+                if "*" in pins:
+                    ok = False; text = "%d names ahead (%d mod %d); cannot be pinned (%s)" % (b[0], b[0] % PERIOD, PERIOD, pins["*"])
+                msg = "%-48s %-38s %-28s %s" % (fn, u[7:], s, text)
+                if co and not ok:
                     bo = before(co, u, s)
                     if bo is not None:
                         d = b[0] - bo[0]
@@ -398,9 +461,9 @@ def main(argv):
     if not ref:
         print(__doc__); return 2
     kn = collections.defaultdict(list)
-    for fn, u, syms in known():
-        kn[u].append((fn, syms))
-    groups = collections.defaultdict(list); moved_known = []
+    for fn, u, syms, pins in known():
+        kn[u].append((fn, syms, pins))
+    groups = collections.defaultdict(list); moved_known = []; broken = []
     for u in units():
         if new.read(u) is None:
             continue
@@ -411,13 +474,20 @@ def main(argv):
         e = c.count - co.count
         if d % PERIOD or e % PERIOD:
             groups[(d, e)].append((u, c.approx or co.approx))
-        for fn, syms in kn.get(u, ()):
+        for fn, syms, pins in kn.get(u, ()):
             for s in syms:
+                ok, text = pin_state(c, u, s, pins.get(s))
+                if ok and "*" not in pins:
+                    continue                 # pinned: nothing a header does can move it
+                if text.startswith("PIN BROKEN"):
+                    broken.append((u, fn, s, text)); continue
                 b = before(c, u, s); bo = before(co, u, s)
                 if b and bo and (b[0] - bo[0]) % PERIOD:
                     moved_known.append((u, fn, s, b[0] - bo[0]))
+    for u, fn, s, text in broken:
+        print("%s  %s: %s %s" % (u, fn, s, text))
     if not groups:
-        print("no unit moves against %s: every count changed by a multiple of %d" % (ref, PERIOD)); return 0
+        print("no unit moves against %s: every count changed by a multiple of %d" % (ref, PERIOD)); return 1 if broken else 0
     print("units whose declaration count changed against %s by other than a multiple of %d" % (ref, PERIOD))
     print("(ahead of the unit's own first declaration / at its end; ~ = includes approximated function bodies)\n")
     for (d, e), us in sorted(groups.items(), key=lambda kv: -len(kv[1])):
@@ -427,7 +497,7 @@ def main(argv):
         if len(us) > 12:
             print("    ... and %d more" % (len(us) - 12))
     if moved_known:
-        print("\nknown sensitive functions whose symbol moved (these need checking first):")
+        print("\nknown sensitive functions whose symbol is not pinned and moved (these need checking first):")
         for u, fn, s, d in moved_known:
             print("    %s  %s: %s moved %+d (%d modulo %d)" % (u, fn, s, d, d % PERIOD, PERIOD))
     return 0
