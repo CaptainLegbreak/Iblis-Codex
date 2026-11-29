@@ -52,9 +52,8 @@ struct D2KeyedNodeStrc;
 struct D2CltUnitEventStrc;
 
 
-struct D2DrawBoundsArgStrc;
 
-struct D2DrawBoundsStrc;
+struct D2GridLightStrc;
 
 struct D2SkillsTxt;
 
@@ -118,23 +117,7 @@ struct D2KeyedNodeStrc
     D2KeyedNodeStrc* pNext;
 };
 
-struct D2DrawBoundsArgStrc
-{
-    char unk0x00[0x14];
-    unsigned int dwFlags;
-};
-
-struct D2DrawBoundsStrc
-{
-    char unk0x00[0x28];
-    int bActive;
-    int nMinX;
-    int nMaxX;
-    int nMinY;
-    int nMaxY;
-
-    void ExtendBounds(D2DrawBoundsArgStrc* pArg, int nX, int nY); // 0x004DDE80
-};
+#include "D2ClientGridLight.h"
 
 extern "C" double __cdecl sqrt(double x); // 0x006879C0
 
@@ -895,26 +878,26 @@ int __stdcall GFXUTIL_TestLevelDrawEdges(int bArg)
 }
 
 // 0x004DDE80
-void D2DrawBoundsStrc::ExtendBounds(D2DrawBoundsArgStrc* pArg, int nX, int nY)
+void __thiscall D2GridLightStrc::ExtendBounds(D2GridUnitStrc* pUnit, int nSubX, int nSubY)
 {
-    pArg->dwFlags |= 0x20000;
+    pUnit->dwFlags |= 0x20000;
     if (bActive)
     {
-        if (nX < nMinX)
+        if (nSubX < nMinX)
         {
-            nMinX = nX;
+            nMinX = nSubX;
         }
-        if (nX > nMaxX)
+        if (nSubX > nMaxX)
         {
-            nMaxX = nX;
+            nMaxX = nSubX;
         }
-        if (nY < nMinY)
+        if (nSubY < nMinY)
         {
-            nMinY = nY;
+            nMinY = nSubY;
         }
-        if (nY > nMaxY)
+        if (nSubY > nMaxY)
         {
-            nMaxY = nY;
+            nMaxY = nSubY;
         }
     }
 }
