@@ -107,7 +107,11 @@ tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane
   disagreements whose callers' bytes depend on the narrow type.
 ### Claimed
 
-- Sun Nov 29 06:58:00 PST 2026: **lane15/d2game-rest** (53844afb4, on #541, which took d2game-quests; full build running): D2Game PLAYER/PartyScreen.cpp, SKILLS/SkillAma.cpp, Unknown_00570420/00596BB0/0059F440/005D1080/005FD850.cpp;
+- Sun Nov 29 07:21:16 PST 2026: **lane15/small-decls-2** (5d9e3823f on #541, full build running): D2Lang StrTable/strtable.cpp, D2Sound
+  Src/D2SoundFast.cpp and Unknown_00513A20.cpp, D2Glide Src/glCore.cpp and glVertex.cpp (freed since glide-decls); lines
+  appended to D2Lang.h, D2Sound.h, D2Glide.h, D2DDrawApi.h, D2GameApi.h. Next: post it and d2game-rest; then D2DDraw once
+  lane 9's structs-d2ddraw-com lands.
+- Sun Nov 29 06:58:00 PST 2026: **lane15/d2game-rest** (53844afb4, on #541, VERIFIED and pushed; linkdebt baseline for #541 building): D2Game PLAYER/PartyScreen.cpp, SKILLS/SkillAma.cpp, Unknown_00570420/00596BB0/0059F440/005D1080/005FD850.cpp;
   11 lines (exactly 42 names) appended to D2GameFuncs.h, so the two branches add 64; three D2Game.h lines take their
   definitions' prototypes. Next: post both, then a fresh busy list for whatever has been freed.
 - Sun Nov 29 06:42:46 PST 2026: **lane15/d2common-free** (Ready, bf270c5ef): D2Common COLLISN/Collisn.cpp,
