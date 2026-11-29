@@ -13,7 +13,14 @@ own). tools/genheaders.py for the other modules' symbols; every touched unit bui
 tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane15/<topic>, newest main.
 
 ### Ready
-- Sun Nov 29 06:23:33 PST 2026: **lane15/d2game-quests** (b923d1b85, VERIFIED tree 5d755913612cdb844199cc49d76cd9fd6870af75, on main fd244161f =
+- Sun Nov 29 07:16:00 PST 2026: **lane15/d2common-free** (bf270c5ef, VERIFIED tree b8145eb57041ddd012ef5fc8a44854fe8d2fca86, on main cc9673091 =
+  #540; merge-tree clean on #541 e2d5a694f; independent). D2Common's COLLISN/Collisn.cpp, DATATBLS/HoradricCube.cpp,
+  DRLG/OutJung.cpp, ENVIRONMENT/Env.cpp, UNITS/UnitRoom.cpp, Unknown_0063F690.cpp and Unknown_00681000.cpp drop their private
+  copies of D2Common's own symbols; 19 lines appended to D2CommonInternal.h, exactly 64 names with no new forward
+  declaration, so no includer moves mod 64 (tools/namecount.py --diff lists no unit ahead of its first declaration).
+  DRLG/OutPlace.cpp is left (it moves when any of its own copies goes). Game.exe identical. Audit guard vs #540: no count
+  rose. Linkdebt vs a #540 build: 9,212 -> 9,212.
+- (merged in #541) Sun Nov 29 06:23:33 PST 2026: **lane15/d2game-quests** (b923d1b85, VERIFIED tree 5d755913612cdb844199cc49d76cd9fd6870af75, on main fd244161f =
   #538; merge-tree clean on bf0eb0bf9; independent). First branch of D2Game private prototypes (lane 16's scope, unheld):
   Quests a1q6, a2q0, a2q7, a2q8, a3q0, a3q7, a4q2, a5q6 drop 16 private copies of D2Game's own functions; 7 lines appended
   to D2GameFuncs.h. The additions are held to 22 names: with 30 or more, PLAYER/PlrModes.cpp moves, and with all 52
@@ -100,11 +107,10 @@ tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane
   disagreements whose callers' bytes depend on the narrow type.
 ### Claimed
 
-- Sun Nov 29 06:58:00 PST 2026: **lane15/d2game-rest** (0bae2b5d5, on #540 with d2game-quests rebased under it as 416dbb308; full build
-  running): D2Game PLAYER/PartyScreen.cpp, SKILLS/SkillAma.cpp, Unknown_00570420/00596BB0/0059F440/005D1080/005FD850.cpp;
+- Sun Nov 29 06:58:00 PST 2026: **lane15/d2game-rest** (53844afb4, on #541, which took d2game-quests; full build running): D2Game PLAYER/PartyScreen.cpp, SKILLS/SkillAma.cpp, Unknown_00570420/00596BB0/0059F440/005D1080/005FD850.cpp;
   11 lines (exactly 42 names) appended to D2GameFuncs.h, so the two branches add 64; three D2Game.h lines take their
   definitions' prototypes. Next: post both, then a fresh busy list for whatever has been freed.
-- Sun Nov 29 06:42:46 PST 2026: **lane15/d2common-free** (bf270c5ef on #540, VERIFIED, pushed; linkdebt baseline building): D2Common COLLISN/Collisn.cpp,
+- Sun Nov 29 06:42:46 PST 2026: **lane15/d2common-free** (Ready, bf270c5ef): D2Common COLLISN/Collisn.cpp,
   DATATBLS/HoradricCube.cpp, DRLG/OutJung.cpp, ENVIRONMENT/Env.cpp, UNITS/UnitRoom.cpp, Unknown_0063F690.cpp,
   Unknown_00681000.cpp; 19 lines (exactly 64 names) appended to D2CommonInternal.h. Next: D2Game's other free folders
   (root files, SKILLS, PLAYER), each held to a count that leaves every includer equal.
