@@ -71,7 +71,7 @@ void __cdecl sub_00518C70_LogIndent(int nChannel, int nDelta); // 0x00518C70
 void __cdecl sub_00520AD0_SetDisconnected(); // 0x00520AD0
 void __fastcall FOG_SOCKET_Destroy(FSafeSock* pSafeSock); // 0x0040DBD0
 void __fastcall BNDOWNLOAD_HashBuffer(unsigned char* pDigest, const void* pData, unsigned int nLength); // 0x005209D0
-void __fastcall sub_00520C00_ClearReply(unsigned char nReply); // 0x00520C00
+extern "C" void __fastcall BNDOWNLOAD_ClearReply(unsigned char nSlot); // 0x00520C00
 void __stdcall SLogClose(void* hLog); // 0x0041FD00
 void __stdcall SErrSetLastError(unsigned int dwErrCode); // 0x0041C340
 void __stdcall SMemCopy(void* pDst, const void* pSrc, unsigned int nSize); // 0x0041D2A0

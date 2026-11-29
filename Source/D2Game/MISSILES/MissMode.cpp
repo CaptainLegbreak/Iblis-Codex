@@ -2445,8 +2445,8 @@ int __fastcall MISSMODE_SrvHit26_GrimWardStart(D2GameStrc* pGame, D2UnitStrc* pM
         return 1;
     }
 
-    const int nSkillId = sub_0064A280(pMissile);
-    const int nSkillLevel = sub_0064A210(pMissile);
+    const int nSkillId = MISSILE_GetSkill(pMissile);
+    const int nSkillLevel = MISSILE_GetLevel(pMissile);
     D2SkillsTxt* pSkillsTxtRecord = SKILLS_GetSkillsTxtRecord_Inline(nSkillId);
     if (!pSkillsTxtRecord)
     {
@@ -3183,8 +3183,8 @@ int __fastcall MISSMODE_SrvHit47_MoltenBoulder(D2GameStrc* pGame, D2UnitStrc* pM
         int nRange = pMissilesTxtRecord->dwHitPar[0];
         if (nRange <= 0)
         {
-            const int nSkillId = sub_0064A280(pMissile);
-            const int nLevel = sub_0064A210(pMissile);
+            const int nSkillId = MISSILE_GetSkill(pMissile);
+            const int nLevel = MISSILE_GetLevel(pMissile);
             D2SkillsTxt* pSkillsTxtRecord = SCMD_GetSkillsTxtRecord(nSkillId);
             if (!pSkillsTxtRecord)
             {
@@ -3586,8 +3586,8 @@ int __fastcall MISSMODE_SrvHit58_BaalTauntLightningControl(D2GameStrc* pGame, D2
     missileParams.dwFlags = 32;
     missileParams.pOwner = pOwner;
     missileParams.pOrigin = pMissile;
-    missileParams.nSkill = sub_0064A280(pMissile);
-    missileParams.nSkillLevel = sub_0064A210(pMissile);
+    missileParams.nSkill = MISSILE_GetSkill(pMissile);
+    missileParams.nSkillLevel = MISSILE_GetLevel(pMissile);
     missileParams.nMissile = pMissilesTxtRecord->wHitSubMissile[0];
     missileParams.nTargetX = nTargetX;
     missileParams.nTargetY = nTargetY;
