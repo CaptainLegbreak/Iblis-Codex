@@ -29,12 +29,6 @@ extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 
 
 
 
-void __fastcall ARCHIVE_FreeClientCellFile(void* pCel); // 0x00478A00
-
-
-int __fastcall ROSTERPETS_HasPets(D2UnitStrc* pUnit); // 0x00478F70
-
-int __fastcall ROSTER_HasPartyMate(D2UnitStrc* pUnit); // 0x0047A2C0
 
 
 int __stdcall D2GFX_GetResolutionMode(); // 0x004F5160
@@ -48,18 +42,6 @@ extern D2DataTablesStrc* sgptDataTables; // 0x00744304
 
 
 static int gnPetIconPopupState;                                                                               // 0x007BEECC
-
-extern void* gpBorderFrameCel; // 0x007BEF18
-
-extern void* gpCtrlPnl7Cel; // 0x007BEF1C
-
-extern void* gp800CtrlPnl7Cel; // 0x007BEF74
-
-extern int gbBeltRowsShown; // 0x007BEFA0
-
-extern unsigned char gnTextColorA; // 0x007BEFBB
-
-extern unsigned char gnTextColorB; // 0x007BEFE4
 
 
 
@@ -133,10 +115,6 @@ const Unicode* __fastcall CUNIT_GetUnitName(D2UnitStrc* pUnit);                 
 
 
 
-extern "C" const char* __fastcall ROSTER_GetEntryName(D2StoredUnitRecordStrc* pEntry); // 0x004795C0
-
-int __fastcall ROSTER_GetClassId(D2StoredUnitRecordStrc* pEntry);                                                // 0x00479BA0
-
 
 
 
@@ -158,21 +136,11 @@ Unicode* __fastcall sub_005267E0(Unicode* pDst, const Unicode* pSrc);           
 
 extern D2CelFileStrc* gapHirelingIcons[7];                                                         // 0x007BEEB0
 
-extern unsigned char gnLifeColorHigh; // 0x007BEED0
-
-extern unsigned char gnLifeColorMid; // 0x007BEED1
-
-extern unsigned char gnLifeColorLow; // 0x007BEED2
-
-extern unsigned char gbLifeColorsInit; // 0x007BEED3
-
 static int gnPopupX;                                                                               // 0x007BEED4
 
 static int gnPopupY;                                                                               // 0x007BEED8
 
 static int gbPopupShown;                                                                           // 0x007BEEDC
-
-extern unsigned char gbOpenMercInvPending; // 0x007BEEE4
 
 static int gdwPopupTick;                                                                           // 0x007BEEE8
 
@@ -409,8 +377,6 @@ static inline D2PetTypeTxt* sub_00493240_GetPetTypeTxtRecord(int nPetType)
 
 
 
-extern int gnGlobal_007BEED4; // 0x007BEED4
-
 // 0x004936E0
 void __stdcall WARDENCLIENT_HandlePetIconClick(SMSGHANDLER_PARAMS* pMsg)
 {
@@ -627,15 +593,7 @@ static int gbHelpCloseButtonDown; // 0x007BEEFC
 
 
 
-extern int gnGlobal_007BEF04; // 0x007BEF04
-
-extern int gbHelpButtonVisible; // 0x007BEF08
-
-void __cdecl PANEL_SetBlackColour(); // 0x00499E30
-
 void __fastcall AUTOMAP_DrawFramedBox(int nX, int nY, int nWidth, int nHeight, int nArg5, int nArg6); // 0x0046EFD0
-
-extern unsigned char gnHelpShadeColor; // 0x007BEEF8
 
 // 0x004943B0
 void __cdecl VIEW_DrawHelpFrameLowRes()
@@ -995,8 +953,6 @@ void __stdcall HIREABLES_ButtonUpMsg(SMSGHANDLER_PARAMS* pMsg)
 
 void __stdcall sub_00420290_HandleMsg(SMSGHANDLER_PARAMS* pMsg); // 0x00420290
 
-D2CelFileStrc* __fastcall ARCHIVE_LoadClientCellFile(const char* szFile, int nType); // 0x004788B0
-
 extern void* gpArrowCel; // 0x007BEF78
 
 extern void* gpCellFile_007BEF10; // 0x007BEF10
@@ -1004,8 +960,6 @@ extern void* gpCellFile_007BEF10; // 0x007BEF10
 extern void* gpMenuPanelCel; // 0x007BEF2C
 
 extern void* gpSkillPointsCel; // 0x007BEF20
-
-extern int gdwGlobal_007BEEFC; // 0x007BEEFC
 
 
 const Unicode* __fastcall CMDTBL_GetKeyText(int nKey, int nArg2);                                     // 0x00469DE0

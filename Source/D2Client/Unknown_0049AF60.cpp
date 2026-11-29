@@ -22,11 +22,7 @@ struct D2ClientNotifyStrc;
 
 Unicode* __fastcall sub_005267E0(Unicode* pDst, const Unicode* pSrc); // 0x005267E0
 void __fastcall AUTOMAP_DrawFramedBox(int nX, int nY, int nWidth, int nHeight, int nArg5, int nArg6); // 0x0046EFD0
-extern "C" const char* __fastcall ROSTER_GetEntryName(D2StoredUnitRecordStrc* pEntry); // 0x004795C0
-int __fastcall ROSTER_IsMaleClass(D2StoredUnitRecordStrc* pEntry); // 0x0047A670
-int __cdecl WINMAIN_IsHardcore(); // 0x0044B850
 extern unsigned char gnBoxColor; // 0x007BF034
-extern D2PartyRowStrc* gpRosterUnits; // 0x007BF014
 extern "C" char* __cdecl strcpy(char* szDest, const char* szSource);
 
 struct D2HintString2AndUnusedStrc
@@ -38,9 +34,6 @@ struct D2HintString2AndUnusedStrc
 extern "C" const char gszEmptyAssertText; // 0x006CC837
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 extern "C" char* __cdecl strcat(char* szDest, const char* szSource);
-
-int __fastcall ROSTER_GetPartyFlags(D2StoredUnitRecordStrc* pEntry); // 0x00479D20
-extern int gbRosterMode; // 0x007BF038
 
 static inline int GetCenteredStringXInline(unsigned short nStringIndex, int nCenterX)
 {

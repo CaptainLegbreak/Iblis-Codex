@@ -25,7 +25,6 @@ struct D2HintKeyListStrc;
 struct D2TimedHintNodeStrc;
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(); // 0x006CC260
-void __cdecl INV_ClearTradeFlag(); // 0x0048A6F0
 // build: symbol ?DIALOG_CreateDialog@* 0x004B7EB0
 D2ClientDialogStrc* __fastcall DIALOG_CreateDialog(int nArg1, int nArg2, int (__cdecl* pfnArg8)(),
     int (__cdecl* pfnArgC)(), int nArg10, int nArg14, int nArg18, int nArg1C, int nArg20, int nArg24, int nArg28); // 0x004B7EB0
@@ -58,31 +57,15 @@ char gbTradeActive; // 0x007C0E80
 
 int __fastcall sub_004B9A00(int nSoundId, int nArg1, int nArg2, int nArg3, int nArg4); // 0x004B9A00
 
-void __cdecl INV_OpenCubePanel(); // 0x0048A460
-
-void __cdecl INV_OpenStashPanel(); // 0x00489E00
-
-void __cdecl INV_ResetStashPanel(); // 0x00489F50
-
-void __fastcall INV_SetTradePanelOpen(int bOpen); // 0x00489360
 
 
 
 
 
-
-void __fastcall INV_UpdateTradeAcceptSound(int nArg1, int nArg2); // 0x004897E0
-
-
-void __cdecl INV_SetTradeFlag(); // 0x0048A6E0
 
 extern "C" void __fastcall sub_00478600_SendPacket(unsigned char command, unsigned short value, unsigned short first, unsigned short second);
 
-void __fastcall WINMAIN_SetExitApplication(int nValue); // 0x0044B880
 
-
-
-extern int gnTradePartnerUnitId; // 0x007C0E60
 
 extern "C" int gnTradeState; // 0x007C0E7C
 
@@ -95,8 +78,6 @@ void __fastcall sub_00526F20_ToUnicode(Unicode* pDst, const char* szSrc, int nMa
 
 
 
-
-int __cdecl UI_IsGoldPanelOpen(); // 0x004549C0
 
 void __fastcall DIALOG_DrawDialog(D2ClientDialogStrc* pDialog); // 0x004B8100
 

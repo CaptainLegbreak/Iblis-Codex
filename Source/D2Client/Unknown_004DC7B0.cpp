@@ -9,10 +9,6 @@
 
 
 
-extern "C" int __cdecl PLAYER_GetScreenOffsetX();                                                          // 0x0045AFC0
-extern "C" int __cdecl PLAYER_GetScreenOffsetY();                                                      // 0x0045AFD0
-int __fastcall GFX_DrawUnit(D2UnitStrc* pUnit, unsigned int dwColor, int nX, int nY, int nArg, int bOverlay); // 0x00471EC0
-
 inline int UNIT_HasFlagEx(D2UnitStrc* pUnit, unsigned int nFlag)
 {
     if (!pUnit)

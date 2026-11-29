@@ -9,6 +9,7 @@
 #include "FogApi.h"
 #include "D2SoundApi.h"
 #include "D2WinApi2.h"
+#include "D2GfxApi.h"
 #pragma pack(push, 2)
 struct D2TextScrollStrc
 {
@@ -32,7 +33,6 @@ extern "C" __declspec(noreturn) void __cdecl exit(int nCode);                   
 
 extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);                                // 0x006CC544
 
-void __fastcall UI_DrawRectangleBorder(D2RectStrc* pRect);                                               // 0x00452E50
 void __fastcall AUTOMAP_DrawFramedBox(int nX, int nY, int nWidth, int nHeight, int nArg5, int nArg6); // 0x0046EFD0
 int gnGlobal_007BF264;                                                                               // 0x007BF264
 
@@ -222,14 +222,11 @@ static int TEXT_UpdateScrollText(D2TextScrollStrc* pRec)
 #pragma pack(pop)
 
 extern D2TextScrollStrc* gpTextBox; // 0x007BF0A4
-extern D2TextCallback gpfnTextCallback; // 0x007BF258
 extern int gbTextHandlersRegistered; // 0x007BF27C
 extern char gaTextMsgHandlers[]; // 0x00722600
 
 void __stdcall TEXT_FreeTextBox(D2TextScrollStrc* pTextBox); // 0x0049D410
 void __fastcall SELECT_SetSelectionRect(D2RectStrc* pRect); // 0x00467430
-void __fastcall NPCMENU_CancelNpcAndFlag(void* pHint); // 0x004B3D10
-void* __cdecl WINDOW_GetWindow(); // 0x004F59A0
 void __fastcall AUTOMAP_UnregisterHandlerTable(void* hWnd, void* pTable, int nCount); // 0x00451E10
 
 // 0x004A0770

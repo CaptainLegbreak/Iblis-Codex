@@ -49,7 +49,6 @@ D2UnitStrc* __fastcall MISSILE_SubmitMissileRequest(D2UnitStrc* pUnit, int nRequ
 
 
 int __fastcall sub_004B9A00(int nSoundId, D2UnitStrc* pUnit, int nArg2, int nArg3, int nArg4); // 0x004B9A00
-D2UnitStrc* __fastcall MISSILE_CreateClientMissile(D2MissileStrc* pMissileParams); // 0x004CD540
 void __fastcall ITEM_ShowTimedHint(void* pOwner, int nDelayA, int nDelayC, unsigned int nIndex, int nArgE, int nDelayF, int nArgG); // 0x004DCD40
 int gbPulseDone; // 0x007A745C
 
@@ -208,8 +207,6 @@ struct Unicode;
 typedef void (__cdecl* LEVELEVENT_Fn)();
 
 extern LEVELEVENT_Fn gpfnLevelEvents[];                                                            // 0x007129D8
-
-extern unsigned int gdwLevelEventBits; // 0x007A7458
 
 // 0x0046B630
 void __fastcall VIEW_FireLevelEvent(int nIndex)
@@ -1022,8 +1019,6 @@ static void __stdcall VIEW_SpawnMonsterInRoom(D2ActiveRoomStrc* pRoom, int nMons
     if (nTry < 10)
         CUNIT_SpawnPresetUnit(nMonsterId, nPosX, nPosY, 1, 0);
 }
-
-D2ActiveRoomStrc* __fastcall COLLISION_GetRoomBySubTileCoordinates(D2ActiveRoomStrc* room, int x, int y); // 0x00463740
 
 static inline D2MonStats2Txt* GetMonStats2(int nMonsterId)
 {

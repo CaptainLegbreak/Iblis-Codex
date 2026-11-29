@@ -39,8 +39,6 @@ int __stdcall sub_004F6480(D2GfxDataStrc* pContext, int nX, int nY, int nGamma, 
 
 
 
-extern void* gpPartyButtonsCel; // 0x007BF01C
-
 
 #pragma pack(push, 1)
 
@@ -64,19 +62,11 @@ void __cdecl sub_K04_EmitUse(D2SevenIntStrc* pRecord);
 extern "C" char* __cdecl strcpy(char* szDest, const char* szSource);
 
 
-extern "C" const char* __fastcall ROSTER_GetEntryName(D2StoredUnitRecordStrc* pEntry); // 0x004795C0
-
-
-int __fastcall ROSTER_GetClassId(D2StoredUnitRecordStrc* pEntry); // 0x00479BA0
 
 
 
 
 
-int __fastcall ROSTER_GetPartyFlags(D2StoredUnitRecordStrc* pEntry); // 0x00479D20
-
-
-int __fastcall ROSTER_GetLevelId(D2StoredUnitRecordStrc* pEntry); // 0x0047A1E0
 
 
 D2PartyRowStrc* gpRosterUnits; // 0x007BF014
@@ -126,8 +116,6 @@ struct D2PanelIconRecordStrc
 
 static unsigned char gnBoxColor;                                                                   // 0x007BF034
 
-int __cdecl WINMAIN_IsHardcore();                                                                      // 0x0044B850
-
 
 void __fastcall AUTOMAP_DrawFramedBox(int nX, int nY, int nWidth, int nHeight, unsigned char nColor, unsigned char nArg6); // 0x0046EFD0
 
@@ -140,7 +128,6 @@ extern unsigned char gnBoxColor; // 0x007BF034
 
 static void __stdcall PARTY_DrawTextFrame(unsigned short nAltString, unsigned short nString, int nX, int bLarge); // 0x0049AAF0
 extern D2PartyRowStrc* gpRosterUnits; // 0x007BF014
-extern int gbRosterMode; // 0x007BF038
 
 // 0x00499DE0
 D2PartyRowStrc* __fastcall PANEL_FindPartyRow(int nId) {
@@ -163,10 +150,6 @@ void __cdecl PANEL_SetBlackColour()
 {
     gnBoxColor = D2Win_10034_MixRGB(0, 0, 0);
 }
-
-extern void* gpPanelQuadCel; // 0x007BF018
-
-extern void* gpPartyBarCel; // 0x007BF028
 
 int gaRosterIndex[8]; // 0x007BEFF4
 
@@ -927,8 +910,6 @@ int __fastcall TEXT_GetCenteredStringX(unsigned short nStringIndex, int nCenterX
 
 
 
-int __fastcall ROSTER_IsMaleClass(D2StoredUnitRecordStrc* pEntry);                                                // 0x0047A670
-
 
 static void __stdcall PARTY_DrawButtonHint(unsigned short nString1, unsigned short nString2, int nCenterX, int nUnused, int nY2, int nY1, int nColor); // 0x0049AF60
 
@@ -1219,13 +1200,7 @@ extern int gdwGlobal_007BF024; // 0x007BF024
 
 
 
-void __fastcall ARCHIVE_FreeClientCellFile(void* pCel); // 0x00478A00
-
 void __cdecl PARTY_DrawRosterHoverHints(); // 0x0049ABD0
-
-extern void* gpInvGoldBtnCel; // 0x007BF024
-
-extern void* gpPartyBarCel; // 0x007BF028
 
 // 0x0049C0A0
 void __cdecl PANEL_LoadPartyCels()

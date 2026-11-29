@@ -78,8 +78,6 @@ extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 
 extern D2NpcSoundStrc gaNpcSounds[];                                                               // 0x0072AE28
 
 
-int __fastcall SKILLDESC_RollPlayerSeed(int nRange);                                                                    // 0x004E40A0
-
 
 int __fastcall SOUNDINST_CompareSounds(D2SlotObjectStrc* pA, D2SlotObjectStrc* pB, int bCompareFloat, int bCompareValue); // 0x004B9DA0
 

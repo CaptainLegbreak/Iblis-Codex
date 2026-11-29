@@ -22,7 +22,6 @@ struct D2SkillStrc;
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);                              // 0x00681EF0
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(char* szBuffer, const char* szFormat, ...);           // 0x006CC468
 
-extern D2DataTablesStrc* sgptDataTables;                                                                     // 0x00744304
 extern unsigned int gdwBitMasks[];                                                                          // 0x006CE268
 extern "C" const char gszFormatD[];                                                                // 0x006D57BC
 extern int gnSkillPage;                                                                               // 0x00724BEC
@@ -34,8 +33,6 @@ int gbSkillPanelDrawn; // 0x007C0C4C
 int gaSkillButtonFrame[128];                                                                             // 0x007C0838
 int gaSkillButtonState[128]; // 0x007C0A38
 
-int __fastcall GAME_GetUnitClassId(D2UnitStrc* pUnit);                                                 // 0x00451F60
-D2SkillsTxt* __fastcall SCMD_GetSkillsTxtRecord(int nSkillId);                                      // 0x0045C4B0
 void __stdcall CURSOR_HandleButtonUp(SMSGHANDLER_PARAMS* pMsg);                                           // 0x00467FA0
 void __fastcall TEXT_DrawCenteredText(int nLeft, int nY, int nRight, const Unicode* wszText, int nColor); // 0x004A7080
 void* __fastcall SPELLSEL_GetSkillIconCel(D2SkillsTxt* pSkillsTxt);                                       // 0x004A8C80
@@ -106,8 +103,6 @@ void __cdecl sub_004AA920_LoadPanelCel()
     D2_ASSERT(szPath, 136);
     gaPanelCels[gnCharClass].pCelFile = GAME_LoadUiCelFile(szPath);
 }
-
-void __fastcall ARCHIVE_FreeClientCellFile(void* pCel); // 0x00478A00
 
 // 0x004AA980
 void __cdecl sub_004AA980_FreePanelCel()
