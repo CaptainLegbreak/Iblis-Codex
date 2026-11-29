@@ -1,6 +1,7 @@
 #include "D2CMP.h"
 #include "D2DrlgMaps.h"
 #include "D2CmpCache.h"
+#include "D2HellApi.h"
 
 struct D2TileLibraryEntryStrc;
 struct D2TileLibraryHeaderStrc;
@@ -28,10 +29,6 @@ extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);
 extern "C" char* __cdecl strcpy(char* szDest, const char* szSource);
 extern "C" char* __cdecl strcat(char* szDest, const char* szSource);
 #pragma intrinsic(strcpy, strcat)
-int __fastcall ARCHIVE_OpenFile(void* hArchive, const char* szFilePath, void** phFile, int bFileNotFoundLogSkipped); // 0x00516E46
-void __fastcall ARCHIVE_CloseFile(void* hArchive, void* hFile);                                             // 0x00516E84
-void __fastcall ARCHIVE_ReadFileToBuffer(void* hArchive, void* hFile, void* pBuffer, unsigned int dwBytesToRead); // 0x00516F85
-
 unsigned char gaItemShiftMaps[9][105][256];                                                                 // 0x008ADBB8
 
 static D2TileRecordStrc* gpTileRecords; // 0x008ADBB4

@@ -54,8 +54,6 @@ extern "C" void* __cdecl memset(void* destination, int value, unsigned int size)
 
 int __fastcall D2Win_10121_GetTextWidth(const Unicode* wszText); // 0x00501820
 
-int __fastcall D2Win_10127_SetFont(int nArg); // 0x00502EF0
-
 // 0x00508610
 int __stdcall POPUP_AddLine(D2WinPopUpLineStrc* pPopUpLine)
 {
@@ -147,8 +145,6 @@ int __stdcall POPUP_HandleMouseButtonInput(SMSGHANDLER_PARAMS* pMsg)
 void __stdcall D2GFX_DrawBox(int nXStart, int nYStart, int nXEnd, int nYEnd, unsigned char nColor, int eDrawMode); // 0x004F6300
 
 void __fastcall D2Win_10117_DrawText(const Unicode* wszText, int nX, int nY, int nColor, int bCentered); // 0x00502320
-
-int __fastcall D2Win_10127_SetFont(int nArg); // 0x00502EF0
 
 // 0x005087A0
 int __fastcall POPUP_Draw(D2WinControlStrc* pControl)

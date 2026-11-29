@@ -56,8 +56,7 @@ extern "C" const char gszFailedToUnlockMemorySurface[]; // 0x006FC284
 
 extern "C" const char gszFailedToLockMemorySurface[]; // 0x006FC2A4
 
-void __fastcall D3DCORE_LogDDrawError(const char* szWhere, int hResult); // 0x006B20E0
-
+static void __stdcall sub_006B9EB0_CopyWithAlpha(const unsigned short* pSrc, unsigned char* pDst, int nPitch);
 
 extern "C" __declspec(dllimport) void* __stdcall SmackOpen(const char* szName, unsigned int nFlags, unsigned int nExtraBuf); // 0x006CC604
 

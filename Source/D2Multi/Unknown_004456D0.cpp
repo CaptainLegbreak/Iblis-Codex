@@ -5,6 +5,8 @@
 #include "D2LangApi.h"
 #include "FogApi.h"
 #include "D2WinControls.h"
+#include "D2WinApi.h"
+#include "D2WinApi2.h"
 
 struct D2LaunchResultStrc
 {
@@ -17,8 +19,6 @@ extern "C" size_t __cdecl strlen(const char* szString);
 int __fastcall CHATDLG_SetupLogin(D2LaunchLoginStrc* pLogin, const char* szText0x37); // 0x0043FE40
 void __fastcall CHATDLG_ShowTimedMessage(const Unicode* pText, D2LaunchCallback pfnDone); // 0x004401C0
 int __stdcall CHATDLG_CheckStartAdvResult(int nUnused); // 0x00443840
-int __stdcall D2Win_RunMessageLoop(D2LaunchCallback pfnCallback); // 0x004FA590
-const Unicode* __fastcall D2Win_10077_EDITBOX_GetText(D2WinEditBoxStrc* pEditBox); // 0x004FDD90
 extern "C" const char gszMaxPlayer[]; // 0x006D57C0
 extern "C" const char gszLvlRest[]; // 0x006D57CC
 extern "C" const char gszDiffLevel[]; // 0x006D57DC

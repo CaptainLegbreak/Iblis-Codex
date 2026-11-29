@@ -36,8 +36,6 @@ int __fastcall FOG_FSetFilePointer(void* hFile, long nOffset, long* pnOffsetHigh
 
 void* __fastcall ERRORMANAGER_PoolAlloc(void* pPool, int nSize, const char* szFile, int nLine); // 0x0040A080
 
-void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
-
 // 0x0040A850
 void __fastcall FOG_AsyncDataSetPriority(AsyncData* pAsyncData, int nPriority)
 {

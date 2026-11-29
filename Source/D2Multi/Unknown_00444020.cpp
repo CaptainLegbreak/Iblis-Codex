@@ -50,8 +50,6 @@ int __fastcall CHATDLG_IsCharOverLimit(const char* szText); // 0x00442B20
 
 
 
-void __fastcall TEXTBOX_AddLine(D2WinControlStrc* pControl, const Unicode* pText, int nA, int nB, int nC); // 0x004FC9B0
-
 extern D2WinControlStrc* gpLevelDiffLabel; // 0x00798C04
 
 extern D2WinControlStrc* gpControl_00798C08; // 0x00798C08
@@ -87,8 +85,6 @@ extern "C" const unsigned char gData_006FFC46[18] = { // 0x006FFC46
     0x00, 0x00
 };
 #include "D2MCPClientApi.h"
-
-extern int gnGameCount; // 0x00798CCC
 
 static inline int sub_00444E70_HasProgress(unsigned short wFlags, unsigned int nClassic, unsigned int nExpansion)
 {

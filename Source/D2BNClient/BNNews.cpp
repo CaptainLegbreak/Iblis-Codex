@@ -82,8 +82,6 @@ int __cdecl BNNEWS_SaveNews(); // 0x0051D370
 
 void __cdecl BNNEWS_ReportNews(); // 0x0051D510
 
-int __fastcall CACHE_LoadCachedFile(const char*, D2FileTimeStrc*, void**, unsigned int*); // 0x00519920
-
 
 unsigned int gnNewsNewest;        // 0x00881C44
 

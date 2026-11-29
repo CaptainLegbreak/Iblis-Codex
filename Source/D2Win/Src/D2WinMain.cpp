@@ -30,6 +30,8 @@
 #include "D2SoundApi.h"
 #include "D2HellApi.h"
 #include "D2LaunchApi.h"
+#include "D2GfxApi.h"
+#include "D2GlideApi.h"
 
 typedef long (__stdcall* WNDPROC)(void* hWnd, unsigned int uMsg, unsigned int wParam, long lParam);
 
@@ -48,24 +50,6 @@ extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
 
 extern "C" __declspec(dllimport) int __stdcall GetWindowRect(void* hWnd, tagRECT* lpRect); // 0x006CC4BC
-
-void* __cdecl WINDOW_GetWindow(); // 0x004F59A0
-
-int __stdcall WINDOW_Create(int bWindowed, int nResolution); // 0x004F5610
-
-int __stdcall WINDOW_Resize(int nResolution, int bForceResize); // 0x004F5AA0
-
-void __stdcall WINDOW_EndCutScene(int nResolution); // 0x004F6080
-
-int __stdcall D2GFX_StartDraw(int bClear, unsigned char nRed, unsigned char nGreen, unsigned char nBlue); // 0x004F60F0
-
-int __stdcall D2GFX_EndScene(); // 0x004F6190
-
-void __stdcall D2GFX_DrawBoxAlpha(int nXStart, int nYStart, int nXEnd, int nYEnd, unsigned int dwColor, unsigned char nAlpha); // 0x004F6340
-
-void __stdcall D2GFX_ClearScreen(int bPartial); // 0x004F63B0
-
-void __stdcall TEXTURE_CelDraw(D2GfxDataStrc* pData, int nXPos, int nYPos, unsigned int dwGamma, int eDrawMode, unsigned char* pPalette); // 0x004F6480
 
 int __fastcall CONTROL_AppendToDeadList(D2WinControlStrc* pControl); // 0x004F9250
 
@@ -91,8 +75,6 @@ int gbSpriteCacheInitialized; // 0x007D55DC
 
 int (__cdecl* gpfnQuitCallback)(); // 0x007D55EC
 
-int __stdcall WINDOW_Destroy(); // 0x004F5900
-
 extern unsigned int gdwBitMasks[]; // 0x006CE268
 
 
@@ -114,16 +96,6 @@ extern "C" __declspec(dllimport) int __stdcall GetMonitorInfoA(void* hMonitor, t
 
 extern "C" __declspec(dllimport) void* __stdcall MonitorFromWindow(void* hWnd, unsigned long dwFlags); // 0x006CC514
 
-int __stdcall D2GFX_GetResolutionMode(); // 0x004F5160
-
-int __cdecl D2GFX_IsFixedAspectRatio(); // 0x004F5180
-
-void __stdcall WINDOW_GetResolutionSize(int nResolution, long* pWidth, long* pHeight); // 0x004F5570
-
-int __stdcall WINDOW_IsFullScreen(); // 0x004F5A30
-
-int __stdcall WINDOW_CenterWindow(int nResolution); // 0x004F5BC0
-
 typedef int (__stdcall* D2WinMsgHandler)(SMSGHANDLER_PARAMS* pMsg);
 
 typedef int (__fastcall* D2WinControlFn)(D2WinControlStrc* pControl);
@@ -137,12 +109,6 @@ void __stdcall D2Win_COMMANDS_VirtualKey(SMSGHANDLER_PARAMS* pMsg); // 0x004F9BF
 static D2WinControlStrc* __stdcall CONTROL_PickClosestToMouse(D2WinControlStrc* pScrollBar, D2WinControlStrc* pControl); // 0x004FA200
 
 int __fastcall BUTTON_OnMouseWheelScrolled(D2WinButtonStrc* pButton, int nMouseWheelIncrement); // 0x00500B50
-
-void __fastcall BUTTON_SimulateClick(SMSGHANDLER_PARAMS* pMsg); // 0x00500AB0
-
-int __fastcall SCROLLBAR_HandleMouseWheel(SMSGHANDLER_PARAMS* pMsg, D2WinScrollBarStrc* pScrollBar, int nWheelDelta); // 0x00508030
-
-int __stdcall POPUP_IsActive(); // 0x005085C0
 
 tagRECT gtSavedWindowRect; // 0x007D5580
 
@@ -202,16 +168,6 @@ extern "C" __declspec(dllimport) int __stdcall SetCursorPos(int nX, int nY); // 
 
 extern "C" __declspec(dllimport) int __stdcall TrackMouseEvent(tagTRACKMOUSEEVENT* pEventTrack); // 0x006CC520
 
-void __stdcall WINDOW_SetPaused(int bPaused); // 0x004F5990
-
-int __stdcall WINDOW_GetDimensions(int* pWidth, int* pHeight); // 0x004F59B0
-
-void __stdcall WINDOW_ShowCursor(int nArg); // 0x004F59F0
-
-int __stdcall WINDOW_CheckCutScene(); // 0x004F5DD0
-
-int __stdcall D2GFX_HardwareAcceleratedRenderMode(); // 0x004F6270
-
 D2WinControlStrc* __fastcall D2Win_10042_TEXTBOX_Create(int nX, int nY, int nWidth, int nHeight, int nInsetX, int nInsetY, D2CelFileStrc* pCellFile, int pfCallback, int dwTextBoxFlags, int pFontInfo, int pScrollBarRect); // 0x004FC7A0
 
 
@@ -237,18 +193,12 @@ D2WinControlStrc* __fastcall PROGRESSBAR_Create(int nX, int nY, int nWidth, int 
 
 D2WinControlStrc* __fastcall SCROLLBAR_Create(int nX, int nY, int nWidth, int nHeight, D2CelFileStrc* pCellFile, int pfnHandler); // 0x005084F0
 
-int __fastcall D2SOUND_SetMusicVolumeOption(int nValue); // 0x00514D00
-
-int __fastcall D2SOUND_SetOptionsMusicOption(int nValue); // 0x00514D90
-
 D2ArchiveHandleStrc* __fastcall ARCHIVE_LoadMPQFile(const char* szFileName, void* hFile, void* pfShowMessage, int nPriority); // 0x00517332
 
 extern "C" const char gszD2XVideoMpq[]; // 0x006DC788
 
 
 extern int gbAppActive; // 0x0072DC44
-
-extern D2ArchiveHandleStrc* gpD2VideoMPQ; // 0x007D5614
 
 
 
@@ -274,19 +224,9 @@ void __stdcall D2Win_10168_WINMAIN_CreateScreenshot(); // 0x004FA7A0
 
 
 
-int __fastcall EDITBOX_HandleChar(D2WinEditBoxStrc* pEditBox, char nChar); // 0x004FEAE0
-
-int __fastcall EDITBOX_HandleKeyDown(D2WinEditBoxStrc* pEditBox, char nKey); // 0x004FF050
-
 int __fastcall D2Win_10121_GetTextWidth(const Unicode* wszText); // 0x00501820
 
 void __fastcall D2Win_10131_GetTextDimensions(const Unicode* pText, int* pWidth, int* pHeight); // 0x00502520
-
-int __fastcall D2Win_10127_SetFont(int nArg); // 0x00502EF0
-
-int __stdcall POPUP_Destroy(); // 0x005085A0
-
-int __stdcall POPUP_HandleMouseButtonInput(SMSGHANDLER_PARAMS* pMsg); // 0x005086A0
 
 
 int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
@@ -319,28 +259,15 @@ struct D2CompositeUnitStrc;
 
 
 
-int __fastcall PALETTE_LoadActPalette(unsigned char nAct);                                                             // 0x004FB480
-
 int __fastcall D2Win_10043_TEXTBOX_Destroy(D2WinControlStrc* pControl);                                     // 0x004FC960
 
 // The *_Destroy functions below are void, but the control-destroy switch reads the eax each leaves as its
 // result, as the original did.
 typedef int (__fastcall* D2WinDestroyResultFn)(void* pArg);
-void __fastcall IMAGE_Destroy(void* pArg);                                                                    // 0x004FD0F0
-
-void __fastcall IMAGE2_Destroy(void* pArg);                                                                    // 0x004FD100
-
-void __fastcall TIMER_Destroy(void* pArg);                                                                    // 0x004FD820
 
 int __fastcall D2Win_10071_EDITBOX_Destroy(D2WinControlStrc* pControl);                                     // 0x004FDAA0
 
-void __fastcall ANIMIMAGE_Destroy(void* pArg);                                                                    // 0x00500300
-
 int __fastcall BUTTON_Destroy(D2WinControlStrc* pControl);                                                  // 0x00500930
-
-void __stdcall FONT_UnloadFonts(); // 0x005015F0
-
-void __fastcall D2Win_10115_FONT();                                                                         // 0x00502C60
 
 void __fastcall D2COMP_DrawCompositeShadow(D2CompositeUnitStrc* pCompositeUnit);                                          // 0x00503A50
 
@@ -349,8 +276,6 @@ int __fastcall D2COMP_DrawCompositeUnit(D2CompositeUnitStrc* pCompositeUnit, int
 D2CompositeUnitStrc* __cdecl D2COMP_GetFirstCompositeUnit();                                                                // 0x00505150
 
 D2CompositeUnitStrc* __stdcall D2COMP_GetNextCompositeUnit(D2CompositeUnitStrc* pCompositeUnit);                            // 0x00505160
-
-void __cdecl D2COMP_LoadItemPalettes(); // 0x00505550
 
 int __fastcall D2COMP_DrawCompositeLabel(D2CompositeUnitStrc* unit); // 0x00505810
 
@@ -364,15 +289,7 @@ void __fastcall WREGISTER_UnregisterCommands(void* hWnd, D2WinCommandRegisterStr
 
 int __fastcall LIST_Destroy(D2WinControlStrc* pControl);                                                    // 0x00506E60
 
-void __stdcall LIST_LoadPentspinCellfile();                                                                 // 0x005070D0
-
-void __stdcall LIST_UnloadPentspinCellfile();                                                               // 0x00507140
-
 int __fastcall ACCOUNTLIST_Destroy(D2WinControlStrc* pControl);                                             // 0x00507AF0
-
-void __fastcall PROGRESSBAR_Destroy(void* pArg);                                                                    // 0x00507DB0
-
-void __fastcall SCROLLBAR_Destroy(void* pArg);                                                                    // 0x00507EE0
 
 extern D2WinCommandRegisterStrc gatCommandRegister[0x21];                                          // 0x0072DC48
 
@@ -414,8 +331,6 @@ extern int gnScreenshotIndex; // 0x0072DC40
 
 
 
-int __stdcall D2GFX_GetBackBuffer(unsigned char* pBuffer); // 0x004F6250
-
 extern int gnMouseX_007D55A4; // 0x007D55A4
 
 
@@ -437,8 +352,6 @@ void __fastcall sub_004FDB00_SetEnterCallback(D2WinControlStrc* pControl, int (_
 
 void __fastcall sub_004FDD50_SetMaxLength(D2WinControlStrc* pControl, int nLength); // 0x004FDD50
 
-int __fastcall EDITBOX_SetAnsiText(D2WinControlStrc* pControl, const char* szText); // 0x004FFE10
-
 int __stdcall CONTROL_SetFocusedEditBox(D2WinControlStrc* pEditBox); // 0x004F91C0
 
 void __fastcall sub_004FDDD0_LinkTab(D2WinControlStrc* pControl, D2WinControlStrc* pNext); // 0x004FDDD0
@@ -453,15 +366,12 @@ void __fastcall sub_0042E6B0(int nValue); // 0x0042E6B0
 
 void __fastcall sub_0042E6A0(void (__cdecl* pfnCallback)()); // 0x0042E6A0
 
-void __stdcall WINDOW_PlayCutscene(); // 0x004F5D60
 // WINDOW_PlayCutscene is void, but the original D2Win export returns the eax it leaves (a tail call).
 typedef int (__stdcall* D2WinVoidResultFn)();
 
 extern D2WinControlStrc* gpButton; // 0x007799E4
 
 extern int gnResolution; // 0x007D55B8
-
-void __stdcall WINDOW_ClearCaches(); // 0x004F5D50
 
 int gnCursorDrawX; // 0x007D5598
 
@@ -485,54 +395,20 @@ extern "C" const char gszD2SfxMpq[]; // 0x006DC764
 
 extern "C" const char gszD2DataMpq[]; // 0x006DC770
 
-extern D2ArchiveHandleStrc* gpD2CharMPQ; // 0x007D5610
-
-extern D2ArchiveHandleStrc* gpD2XTalkMPQ; // 0x007D5618
-
-extern D2ArchiveHandleStrc* gpD2MusicMPQ; // 0x007D5628
-
 extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize); // 0x006829C0
 
 void __stdcall D2GFX_SetPalette(tagPALETTEENTRY* pPalette); // 0x004F63D0
 
-extern int gbPaletteFlash; // 0x0072DE50
-
 extern tagPALETTEENTRY gatRGBAPalette[]; // 0x0081E668
 
-extern int gbTextBoxSmallGap; // 0x00841B70
 
 
-
-
-extern D2ArchiveHandleStrc* gpD2XMusicMPQ; // 0x007D5604
-
-extern D2ArchiveHandleStrc* gpD2SfxMPQ; // 0x007D5608
-
-extern D2ArchiveHandleStrc* gpD2DeltaMPQ; // 0x007D560C
-
-extern D2ArchiveHandleStrc* gpD2DataMPQ; // 0x007D561C
-
-extern D2ArchiveHandleStrc* gpD2kfixupMPQ; // 0x007D5620
-
-extern D2ArchiveHandleStrc* gpD2SpeechMPQ; // 0x007D5624
-
-extern D2ArchiveHandleStrc* gpD2PatchMPQ; // 0x007D5630
-
-extern D2ArchiveHandleStrc* gpD2ExpMPQ; // 0x007D5634
 
 
 void __fastcall D2Win_10178_CopyGammaTable(unsigned char (*pRows)[0x100]); // 0x004FB1C0
 
-extern int gnPaletteFlashCount; // 0x007D5638
-
-extern int gbPaletteFlashWaiting; // 0x00841B68
-
-extern unsigned long gdwPaletteFlashTick; // 0x00841B6C
 
 
-
-
-void __fastcall TEXTBOX_SetSmallGap(int nValue); // 0x004FB590
 
 
 struct D2ConfigStrc;
@@ -547,8 +423,6 @@ extern "C" const char gszD2CharMpq[]; // 0x006DC77C
 typedef int (__cdecl* DiscCallback)();
 
 
-
-int __cdecl D2Win_10185_CheckCharMpq(); // 0x004FAC90
 
 
 
@@ -2030,8 +1904,6 @@ void __stdcall D2Win_COMMANDS_MouseButton(SMSGHANDLER_PARAMS* pMsg)
 
     SMsgBreakHandlerChain(pMsg);
 }
-
-int __fastcall SCROLLBAR_HandleMouseWheel(SMSGHANDLER_PARAMS* pMsg, D2WinScrollBarStrc* ptScrollbarData, int nWheelDelta); // 0x00508030
 
 extern "C" void __cdecl D2Win_COMMANDS_Char(); // 0x004F9B60
 extern "C" void __cdecl D2Win_COMMANDS_VirtualKey(); // 0x004F9BF0

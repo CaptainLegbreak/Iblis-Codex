@@ -3,6 +3,7 @@
 #include "D2GfxTypes.h"
 #include "StormApi.h"
 #include "StormApi2.h"
+#include "D2GdiApi.h"
 
 extern "C" __declspec(dllimport) int __stdcall SmackWait(D2SmackStrc* hSmack);                             // 0x006CC5F8
 
@@ -141,8 +142,6 @@ void __fastcall DDSMACK_DecodeSmacker(const char* szFile, D2SmackRecordStrc* pRe
 
     DDSMACK_CloseSmacker(pRecord);
 }
-
-extern void* ghRenderWindow;                                                                        // 0x007C9140
 
 // 0x005135F0
 void __fastcall DDSMACK_PlaySmacker(D2SmackRecordStrc* pRecord)
