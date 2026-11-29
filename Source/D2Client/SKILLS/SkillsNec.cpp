@@ -3,11 +3,10 @@
 
 #include "D2Structs.h"
 #include "D2CommonApi.h"
+#include "D2CommonApi2.h"
 
 extern "C" D2UnitStrc* __fastcall CUNIT_GetPathTargetUnit(D2UnitStrc* pUnit); // 0x004648F0
 extern "C" int __stdcall ITEMS_CheckItemFlag(D2UnitStrc* pItem, unsigned int dwFlag, int nLine, const char* szFile); // 0x006280A0
-extern "C" D2UnitStrc* __stdcall STATLIST_GetOwner(D2UnitStrc* pUnit, int* pStatNotDynamic); // 0x00625820
-
 // 0x004F3F50
 int __fastcall SKILLSNEC_CheckNecromancerSkill(D2UnitStrc* pUnit, int nArg1, int nArg2)
 {
