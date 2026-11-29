@@ -124,7 +124,7 @@ extern "C" __declspec(dllimport) int __stdcall SystemTimeToFileTime(const D2Syst
 static void CACHE_GetCacheFilePath(char* szPath); // 0x00519220
 
 // 0x00518DE0
-static unsigned int sub_00518DE0_Crc32(const void* pData, unsigned int nSize)
+static inline unsigned int sub_00518DE0_Crc32(const void* pData, unsigned int nSize)
 {
     VALIDATEBEGIN;
     VALIDATE(pData || !nSize);
@@ -233,7 +233,7 @@ static int __stdcall CACHE_FindHashEntry(const char* szName, unsigned int dwLoca
     return nFallback;
 }
 
-static void sub_H08_ClearBlockEntry(D2CacheBlockEntryStrc* pBlockTable, unsigned int nBlock)
+static inline void sub_H08_ClearBlockEntry(D2CacheBlockEntryStrc* pBlockTable, unsigned int nBlock)
 {
     pBlockTable[nBlock].dwDataSize = 0;
     pBlockTable[nBlock].dwFlags = 0;

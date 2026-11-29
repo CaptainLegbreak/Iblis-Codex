@@ -131,7 +131,7 @@ const char* __stdcall BNGatewayAccess::DNS(int nGateway)
 }
 
 // 0x00518060
-int __stdcall BNGatewayAccess::GMT(int nGateway)
+inline int __stdcall BNGatewayAccess::GMT(int nGateway)
 {
     const char* szEntry = Nth(nGateway);
     if (*szEntry)
