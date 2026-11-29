@@ -22,7 +22,6 @@ struct D2GridVertexStrc;
 struct D2FixedPointStrc;
 struct D2FixedShapeStrc;
 struct D2ResourceInterface;
-struct D2Object006B9730Strc;
 
 struct D2Unknown006B7250VtblStrc
 {
@@ -113,12 +112,6 @@ struct D2ResourceInterface {
     virtual long __stdcall QueryInterface(const void* id, void** output) = 0;
     virtual unsigned long __stdcall AddRef() = 0;
     virtual unsigned long __stdcall Release() = 0;
-};
-
-struct D2Object006B9730Strc
-{
-    unsigned char unk_00[0x10];
-    unsigned int dwColor10;
 };
 
 extern unsigned char gbD3DColorRed; // 0x0097173A
@@ -509,17 +502,17 @@ void __fastcall D3D_SetAmbientColor(unsigned char first, unsigned char second, u
 }
 
 // 0x006B9730
-void __fastcall sub_006B9730_SetColor(D2Object006B9730Strc* pObject, unsigned char nIndex, unsigned char nAlpha)
+void __fastcall sub_006B9730_SetColor(D2TLVertexStrc* pVertex, unsigned char nIndex, unsigned char nAlpha)
 {
     const unsigned char* pRow = gabMultiplyTable[nIndex];
-    pObject->dwColor10 = ((((unsigned int)nAlpha << 8 | pRow[gbD3DColorRed]) << 8 | pRow[gbD3DColorGreen]) << 8) | pRow[gbD3DColorBlue];
+    pVertex->dwColor = ((((unsigned int)nAlpha << 8 | pRow[gbD3DColorRed]) << 8 | pRow[gbD3DColorGreen]) << 8) | pRow[gbD3DColorBlue];
 }
 
 // 0x006B9780
-void __fastcall sub_006B9780_SetColor(D2Object006B9730Strc* pObject, unsigned int nPacked, unsigned char nAlpha)
+void __fastcall sub_006B9780_SetColor(D2TLVertexStrc* pVertex, unsigned int nPacked, unsigned char nAlpha)
 {
     const unsigned char* pRow = gabMultiplyTable[(unsigned char)nPacked];
-    pObject->dwColor10 = ((((unsigned int)nAlpha << 8 | pRow[(unsigned char)(nPacked >> 8)]) << 8 | pRow[(unsigned char)(nPacked >> 16)]) << 8) | pRow[nPacked >> 24];
+    pVertex->dwColor = ((((unsigned int)nAlpha << 8 | pRow[(unsigned char)(nPacked >> 8)]) << 8 | pRow[(unsigned char)(nPacked >> 16)]) << 8) | pRow[nPacked >> 24];
 }
 
 // 0x006B97D0
