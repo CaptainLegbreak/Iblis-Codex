@@ -34,6 +34,7 @@ struct D2DrlgRoomStrc;
 struct D2DrlgLevelStrc;
 struct D2DrlgStrc;
 struct D2ActiveRoomStrc;
+struct D2RoomCollisionGridStrc;
 
 struct D2DrlgTileInfoStrc
 {
@@ -123,8 +124,7 @@ struct D2DrlgRoomStrc
     D2ActiveRoomStrc* pRoom; // 0x30
     D2DrlgCoordStrc pDrlgCoord; // 0x34
     unsigned char fRoomStatus; // 0x44
-    unsigned char pad0x45; // 0x45
-    unsigned short pad0x46; // 0x46
+    unsigned char pad0x45[3]; // 0x45
     int nType; // 0x48
     D2RoomTileStrc* pRoomTiles; // 0x4C
     unsigned int dwDT1Mask; // 0x50
@@ -228,7 +228,7 @@ struct D2ActiveRoomStrc
     int nCurrentDeathIndex; // 0x14
     D2DrlgDeleteStrc* pDrlgDelete; // 0x18
     D2UnitStrc* pUnitUpdate; // 0x1C
-    void* pCollisionGrid; // 0x20
+    D2RoomCollisionGridStrc* pCollisionGrid; // 0x20
     int nNumRooms; // 0x24
     int nAllies; // 0x28
     D2DrlgActStrc* pAct; // 0x2C
