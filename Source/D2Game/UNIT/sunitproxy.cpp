@@ -95,7 +95,7 @@ D2UnitStrc* __fastcall SUNIT_GetServerUnit(D2GameStrc* ptGame, int nUnitType, in
 D2MonsterInteractStrc* __fastcall sub_00535E80_GetMonInteract(D2UnitStrc* pUnit); // 0x00535E80
 
 
-unsigned char __stdcall ITEMS_GetInvPage(D2UnitStrc*); // 0x00628250
+char __stdcall ITEMS_GetInventoryPage(D2UnitStrc* pItem); // 0x00628250
 
 void __fastcall SUNITNPC_SetItemTradeFlags(D2UnitStrc*,D2UnitStrc*,D2GameStrc*,int,int); // 0x005762C0
 
@@ -566,10 +566,10 @@ void __fastcall SUNITPROXY_ProcessNpcEvents(D2GameStrc* game,D2UnitStrc* npc)
   if(event->field_C==1) {
    int placed=D2GAME_PlaceItem(".\\UNIT\\sunitproxy.cpp",0x3cb,game,npc,!event->pUnit?-1:event->pUnit->dwUnitId,0,0,1,1,0);
    if(!placed) {
-    if(ITEMS_GetInvPage(event->pUnit)==1){
+    if(ITEMS_GetInventoryPage(event->pUnit)==1){
      ITEMS_SetInvPage(event->pUnit,2);
      placed=D2GAME_PlaceItem(".\\UNIT\\sunitproxy.cpp",0x3d1,game,npc,!event->pUnit?-1:event->pUnit->dwUnitId,0,0,1,1,0);
-    }else if(ITEMS_GetInvPage(event->pUnit)==2){
+    }else if(ITEMS_GetInventoryPage(event->pUnit)==2){
      ITEMS_SetInvPage(event->pUnit,1);
      placed=D2GAME_PlaceItem(".\\UNIT\\sunitproxy.cpp",0x3d9,game,npc,!event->pUnit?-1:event->pUnit->dwUnitId,0,0,1,1,0);
     }

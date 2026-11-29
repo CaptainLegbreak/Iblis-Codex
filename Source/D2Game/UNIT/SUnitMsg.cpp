@@ -129,7 +129,7 @@ extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);
 
 void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
 
-void __fastcall FOG_FreeServerMemory(D2PoolSystemStrc* pMemPool, void* pMemory, const char* szFile, int nLine, int n0); // 0x0040B480
+int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char* szFile, int nLine, int n0); // 0x0040B480
 
 D2PoolSystemStrc* __fastcall GFXUTIL_GetNextRosterInfo(D2UnitStrc* pUnit); // 0x004DC0B0
 
@@ -761,7 +761,7 @@ void __fastcall D2GAME_SUNITMSG_FreeUnitMessages(D2UnitStrc* pUnit)
         {
             D2UnitPacketListStrc* pFree = pMsg;
             pMsg = pMsg->pNext;
-            FOG_FreeServerMemory(GFXUTIL_GetNextRosterInfo(pUnit), pFree, ".\\UNIT\\SUnitMsg.cpp", 974, 0);
+            FOG_FreePool(GFXUTIL_GetNextRosterInfo(pUnit), pFree, ".\\UNIT\\SUnitMsg.cpp", 974, 0);
         }
         while (pMsg);
 

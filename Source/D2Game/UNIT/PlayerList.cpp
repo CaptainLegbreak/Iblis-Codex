@@ -216,7 +216,7 @@ void __fastcall D2GAME_PACKETS_SendPacket0x8B(D2ClientStrc* pClient, int nUnitGU
 
 void __fastcall SUNIT_IterateLivingPlayers(D2GameStrc* pGame, SUNIT_IterateFn pfIterate, void* pArg);       // 0x005538D0
 
-void __fastcall FOG_FreeServerMemory(D2PoolSystemStrc* pMemPool, void* pMemory, const char* szFile, int nLine, int n0); // 0x0040B480
+int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char* szFile, int nLine, int n0); // 0x0040B480
 
 void __fastcall PLAYERLIST_IterateCallback_InitializePlayerRelation(D2GameStrc* pGame, D2UnitStrc* pPlayer, void* pArg); // 0x0055B540
 
@@ -232,7 +232,7 @@ void __fastcall PLAYERLIST_FreePlayerLists(D2GameStrc* pGame, D2UnitStrc* pPlaye
     while (pPlayerList)
     {
         D2PlayerListStrc* pNext = pPlayerList->pNext;
-        FOG_FreeServerMemory(pGame->pMemoryPool, pPlayerList, ".\\UNIT\\PlayerList.cpp", 0x4E, 0);
+        FOG_FreePool(pGame->pMemoryPool, pPlayerList, ".\\UNIT\\PlayerList.cpp", 0x4E, 0);
         pPlayerList = pNext;
     }
 
