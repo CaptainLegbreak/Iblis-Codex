@@ -34,11 +34,9 @@ struct D2LevelsTxt;
 #include "D2CommonApi.h"
 #include "D2CommonApi2.h"
 #include "D2CommonApi3.h"
+#include "D2ClientApi.h"
 
 typedef D2UnitStrc* (__fastcall* AITARGETCALLBACK)(D2GameStrc*, D2UnitStrc*, D2UnitStrc*, void*);
-
-
-int __fastcall MONSTERUNIQUE_TestMonModeFlag(int nMonsterId, int nMode); // 0x0046C140
 
 
 D2UnitStrc* __fastcall AIUTIL_FindTargetWithCallback(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pArg, AITARGETCALLBACK pfnCallback, int nCallbackId); // 0x005DD0B0
@@ -72,11 +70,6 @@ extern "C" const char gszEmptyAssertText; // 0x006CC837
 
 
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
-
-extern D2DataTablesStrc* sgptDataTables; // 0x00744304
-
-
-void __fastcall AITACTICS_SetAiParam(D2UnitStrc* pUnit, int nParam, int nValue, unsigned char nArg); // 0x005DE190
 
 
 void __fastcall AITHINK_InitializeSpawnTimerAndCount(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005F6630
@@ -138,10 +131,6 @@ int __fastcall CLIENTS_GetUnitX(D2UnitStrc* pUnit); // 0x0045ADF0
 int __fastcall CLIENTS_GetUnitY(D2UnitStrc* pUnit); // 0x0045AE20
 
 
-D2AiCmdStrc* __fastcall AIGENERAL_GetCurrentAiCommandFromUnit(D2UnitStrc* pUnit); // 0x0058EE80
-
-
-void __fastcall AITACTICS_SetAiParam(D2UnitStrc* pUnit, int nParam, int nVel, unsigned char nArg); // 0x005DE190
 
 int __fastcall AITACTICS_WalkToTargetCoordinatesDeleteAiEvent(D2GameStrc* pGame, D2UnitStrc* pUnit, unsigned int nX, unsigned int nY); // 0x005DEE50
 
@@ -174,11 +163,6 @@ void __fastcall AIGENERAL_ExecuteCallbackOnMinions(D2UnitStrc* pUnit, void* pCal
 void __fastcall AITHINK_MinionCallback_CheckDead(D2UnitStrc* pUnit, void* pDeadMinionFound, void* pUnused);                                        // 0x005E5710
 
 
-int __fastcall SUNIT_TeleportUnit(D2GameStrc* pGame, D2UnitStrc* pUnit, D2ActiveRoomStrc* pRoom, int nX, int nY, int bSkipCollisionSearch, int bSyncOtherPlayersOnly); // 0x00554EA0
-
-
-void __stdcall PATH_ClearPathingFlagAndPoints(D2DynamicPathStrc* pDynamicPath);                                             // 0x00648730
-
 
 int __fastcall AITACTICS_RunToTargetUnitWithFlags(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, unsigned char nFlags); // 0x005DED00
 
@@ -188,10 +172,6 @@ unsigned int __fastcall AIUTIL_GetDistanceToCoordinates_FullUnitSize(D2UnitStrc*
 void __fastcall ACT5Q6_OpenWorldStoneChamber(D2GameStrc* pGame);                                            // 0x0058E600
 
 D2MonStatsTxt* __fastcall DATATBLS_GetMonStatsTxtRecord(int nMonsterId);                                    // 0x00451F80
-
-D2ActiveRoomStrc* __fastcall COLLISION_GetRoomBySubTileCoordinates(D2ActiveRoomStrc* pRoom, int nSubtileX, int nSubtileY); // 0x00463740
-
-D2UnitStrc* __fastcall D2GAME_SpawnMonster(D2GameStrc* pGame, D2ActiveRoomStrc* pRoom, int nX, int nY, int nMonsterId, int nAnimMode, int nMaxSearchRings, short nFlags); // 0x005B2F20
 
 int __fastcall SUNITINACTIVE_IsDeadMonsterAt(D2GameStrc* pGame, D2ActiveRoomStrc* pRoom, int nX, int nY, int nIndex); // 0x005429B0
 
@@ -220,17 +200,11 @@ unsigned int __fastcall AIUTIL_GetDistanceToCoordinates_FullUnitSize(D2UnitStrc*
 
 unsigned int __stdcall sub_006417F0_GetDistance(D2UnitStrc*,int,int); // 0x006417F0
 
-int __stdcall PATH_GetYPosition(D2DynamicPathStrc*); // 0x00648900
-
 struct D2SkillListStrc;
 
 extern "C" const char szAiThink4File[];                                                                     // 0x006E3500
 
 int __fastcall GAME_GetUnitTypeOrInvalid(D2UnitStrc* pUnit);                                        // 0x0044BE50
-
-D2SkillsTxt* __fastcall SCMD_GetSkillsTxtRecord(int nSkillId);                                      // 0x0045C4B0
-
-D2MissilesTxt* __fastcall VIEW_GetMissilesTxtRecord(int nMissileId);                                    // 0x0046ACE0
 
 D2MonStatsTxt* __fastcall MONSTER_GetMonStatsTxtFromUnit(D2UnitStrc* pUnit);                           // 0x0055B7E0
 
@@ -298,9 +272,6 @@ void __fastcall AITACTICS_UseSkillInRange(D2UnitStrc* pUnit, int nRange, int nSk
 
 inline unsigned __int64 SEED_RollRandomNumber(D2SeedStrc* pSeed);
 
-int __fastcall MISSILE_GetSkillMissileRange(int nSkillId, int nSkillLevel);                                   // 0x004CC7C0
-
-
 #define MINIMUM(a,b) ((a) < (b) ? (a) : (b))
 
 #pragma pack(push,1)
@@ -360,9 +331,6 @@ extern "C" const int gnDesertTurretIndices[64]; // 0x006E33E0
 
 extern "C" const D2CoordStrc gaDesertTurretOffsets[8]; // 0x006E33A0
 
-void __stdcall PATH_SetTargetPos(D2DynamicPathStrc* pDynamicPath, unsigned short nX, unsigned short nY); // 0x00648AD0
-
-
 int __fastcall PLAYERPETS_GetTotalPetCount(D2UnitStrc*); // 0x00574F40
 
 void __fastcall AITHINK_SelectHirelingAction(D2GameStrc*, D2UnitStrc*, int, int, D2UnitStrc*, D2SeedStrc*); // 0x005E4D30
@@ -394,9 +362,6 @@ struct D2AiControlStrc;
 
 struct D2MissilesTxt;
 
-int __fastcall SKILLDESC_GetSummonLevel(int nSkillId, int nSkillLevel); // 0x004EFCB0
-
-
 int __fastcall AITACTICS_WalkAroundTargetWithScaledDistance(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiControlStrc* pAiControl, D2UnitStrc* pTarget, int nScale); // 0x005DE6F0
 
 int __fastcall AITHINK_RavenWalkToUnit(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, unsigned char nArg, int nParam); // 0x005ECBC0
@@ -413,8 +378,6 @@ enum D2C_M80TotemAi
     TOTEM_AI_PARAM_FOLLOW_OWNER_DISTANCE = 3,
 };
 
-
-unsigned int __fastcall ITEMS_RollLimitedRandomNumber(D2SeedStrc* pSeed, int nMax); // 0x0045C3E0
 
 enum D2C_M230FallenAi
 {
@@ -503,8 +466,6 @@ void __fastcall ACT5Q3_OnDrehyaRescued(D2GameStrc* pGame, D2UnitStrc* pUnit); //
 
 int gnNpcWalkSequenceCounter; // 0x0088CADC
 
-
-int __fastcall AITACTICS_WalkToTargetWithRandomPathType(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, unsigned int nSteps, int bDeleteAiEventCallback); // 0x005DF7D0
 
 enum D2C_ScarabAIParams
 {
@@ -652,13 +613,9 @@ struct D2MonRegDataStrc;
 
 struct D2MonsterRegionStrc;
 
-int __fastcall SEED_RollMasked(D2SeedStrc* pSeed, int nMax); // 0x00472210
-
 int __fastcall AITACTICS_RunToTargetCoordinates(D2GameStrc* pGame, D2UnitStrc* pUnit, int nX, int nY); // 0x005DEDE0
 
 int __fastcall AITHINK_UseSkillAtMapAiPosition(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pTick); // 0x005E5B70
-
-int __fastcall MONSTER_GetLevelId(D2UnitStrc* pUnit); // 0x00573520
 
 
 #define GRISWOLD_WALK_FLAGS 7
@@ -890,8 +847,6 @@ enum D2C_M84QuillMotherAi
 
 
 struct D2CoordListStrc;
-
-extern D2DataTablesStrc* sgptDataTables; // 0x00744304
 
 extern const unsigned char gnPetMoveDirections[]; // 0x006E34F0
 
@@ -9579,8 +9534,6 @@ int __fastcall OBJMODE_GetSuperUniqueId(unsigned int nIndex); // 0x00586B30
 D2UnitStrc* __fastcall sub_005DD0B0_FindTarget(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pArg, void* pCallback, int nCallbackId); // 0x005DD0B0
 
 void __stdcall D2COMMON_10475_PostStatToStatList(D2UnitStrc* pUnit, D2StatListStrc* pList, int bReset); // 0x00626E10
-
-void __stdcall STATLIST_SetStatIfListIsValid(D2StatListStrc* pList, int nStat, int nValue, int nLayer); // 0x00627150
 
 static inline int BAALTHRONE_GetSuperUniqueClass(int nSuperUnique)
 {
