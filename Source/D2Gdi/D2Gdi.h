@@ -20,7 +20,7 @@ extern D2GfxBufferFuncsStrc* gpBufferFuncs_007C914C; // 0x007C914C
 extern D2TileDrawFunctionsStrc* gpTileDrawFunctions_007C914C; // 0x007C914C
 extern int gaSelectorValues[]; // 0x0074C5A0
 extern int gbRenderPaused; // 0x007C9144
-extern int gbSurfaceActive_007C9140; // 0x007C9140
+extern void* ghRenderWindow; // 0x007C9140
 extern int gnBufferHeight_007C913C; // 0x007C913C
 extern int gnBufferWidth_007C9138; // 0x007C9138
 extern int gnHeight_007C913C; // 0x007C913C

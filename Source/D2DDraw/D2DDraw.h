@@ -14,7 +14,7 @@ extern "C" const char gszDDSmackFile[]; // 0x006DE20C
 extern D2GfxSettingsStrc* gpGfxSettings; // 0x007C9148
 extern D2TileDrawFunctionsStrc* gpTileDrawFunctions; // 0x007C914C
 extern int gbRenderPaused; // 0x007C9144
-extern int gbSurfaceActive_007C9140; // 0x007C9140
+extern void* ghRenderWindow; // 0x007C9140
 extern int gnRenderHeight; // 0x007C913C
 extern int gnRenderWidth; // 0x007C9138
 extern unsigned char* gpSurfaceBits; // 0x007C9154
