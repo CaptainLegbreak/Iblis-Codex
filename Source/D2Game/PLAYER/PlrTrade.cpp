@@ -119,7 +119,7 @@ int __stdcall UNITS_ChangeAnimMode(D2UnitStrc* pUnit, int nMode); // 0x00624690
 int __stdcall ITEMS_CheckItemFlag(D2UnitStrc* pItem, unsigned int dwFlag, int nLine, const char* szFile); // 0x006280A0
 
 
-unsigned char __stdcall ITEMS_GetInvPage(D2UnitStrc* pItem); // 0x00628250
+char __stdcall ITEMS_GetInventoryPage(D2UnitStrc* pItem); // 0x00628250
 
 void __stdcall ITEMS_SetInvPage(D2UnitStrc* pItem, unsigned char nPage); // 0x00628280
 
@@ -193,7 +193,7 @@ int __stdcall ITEMS_GetFileIndex(D2UnitStrc* pItem); // 0x00629DA0
 unsigned char __stdcall ITEMS_GetMaxSockets(D2UnitStrc* pItem); // 0x0062BC20
 
 
-int __stdcall FOG_GetLinkIndex(void* pLink, unsigned int dwCode, int bLogError); // 0x006BD130
+extern "C" int __stdcall FOG_GetLinkIndexByCode(D2TxtLinkStrc* pLink, unsigned int nCode, int bLogError); // 0x006BD130
 
 static void __stdcall PLRTRADE_HandleStashButton(D2GameStrc* pGame, unsigned short nButton, D2UnitStrc* pPlayer, int nUnitGUID, int nGold); // 0x00564D50
 
@@ -456,7 +456,7 @@ static int __stdcall PLRTRADE_RemoveCubeInputs(D2GameStrc* pGame, D2UnitStrc* pU
     {
         D2UnitStrc* pCheckedItem = INVENTORY_UnitIsItem(pItem);
         pItem = INVENTORY_GetNextItem(pItem);
-        if (pCheckedItem && ITEMS_GetInvPage(pCheckedItem) == INVPAGE_CUBE)
+        if (pCheckedItem && ITEMS_GetInventoryPage(pCheckedItem) == INVPAGE_CUBE)
         {
             int nFlags = 0;
             ITEMS_SetOrRemoveFlag(&nFlags, 32, 1);
@@ -479,7 +479,7 @@ static int PLRTRADE_CountCubeItems(D2InventoryStrc* pInventory)
     {
         D2UnitStrc* pCheckedItem = INVENTORY_UnitIsItem(pItem);
         pItem = INVENTORY_GetNextItem(pItem);
-        if (ITEMS_GetInvPage(pCheckedItem) == 3)
+        if (ITEMS_GetInventoryPage(pCheckedItem) == 3)
         {
             ++nCount;
         }
@@ -527,7 +527,7 @@ int __fastcall PLRTRADE_CheckCubeInput(D2GameStrc* pGame, D2InventoryStrc* pInve
         D2CubeMainTxt* pRecord = pCubeMainTxt;
         pItem = INVENTORY_UnitIsItem(pNext);
         pNext = INVENTORY_GetNextItem(pNext);
-        if (!pItem || ITEMS_GetInvPage(pItem) != 3)
+        if (!pItem || ITEMS_GetInventoryPage(pItem) != 3)
         {
             continue;
         }
@@ -940,7 +940,7 @@ int __fastcall PLRTRADE_CheckCubeInput(D2GameStrc* pGame, D2InventoryStrc* pInve
                     {
                         if (pItemsTxtRecord->dwUberCode != 0x20202020)
                         {
-                            const int nClassId = FOG_GetLinkIndex(sgptDataTables->pItemsLinker, pItemsTxtRecord->dwUberCode, 0);
+                            const int nClassId = FOG_GetLinkIndexByCode(sgptDataTables->pItemsLinker, pItemsTxtRecord->dwUberCode, 0);
                             if (nClassId >= 0)
                             {
                                 D2ItemsTxt* pLinkItemsTxtRecord = DATATBLS_GetItemsTxtRecord(nClassId);
@@ -955,7 +955,7 @@ int __fastcall PLRTRADE_CheckCubeInput(D2GameStrc* pGame, D2InventoryStrc* pInve
                     {
                         if (pItemsTxtRecord->dwUltraCode != 0x20202020)
                         {
-                            const int nClassId = FOG_GetLinkIndex(sgptDataTables->pItemsLinker, pItemsTxtRecord->dwUltraCode, 0);
+                            const int nClassId = FOG_GetLinkIndexByCode(sgptDataTables->pItemsLinker, pItemsTxtRecord->dwUltraCode, 0);
                             if (nClassId >= 0)
                             {
                                 D2ItemsTxt* pLinkItemsTxtRecord = DATATBLS_GetItemsTxtRecord(nClassId);
@@ -976,7 +976,7 @@ int __fastcall PLRTRADE_CheckCubeInput(D2GameStrc* pGame, D2InventoryStrc* pInve
                     {
                         if (pItemsTxtRecord->dwUberCode != 0x20202020)
                         {
-                            const int nClassId = FOG_GetLinkIndex(sgptDataTables->pItemsLinker, pItemsTxtRecord->dwUberCode, 0);
+                            const int nClassId = FOG_GetLinkIndexByCode(sgptDataTables->pItemsLinker, pItemsTxtRecord->dwUberCode, 0);
                             if (nClassId >= 0)
                             {
                                 D2ItemsTxt* pLinkItemsTxtRecord = DATATBLS_GetItemsTxtRecord(nClassId);
@@ -991,7 +991,7 @@ int __fastcall PLRTRADE_CheckCubeInput(D2GameStrc* pGame, D2InventoryStrc* pInve
                     {
                         if (pItemsTxtRecord->dwUltraCode != 0x20202020)
                         {
-                            const int nClassId = FOG_GetLinkIndex(sgptDataTables->pItemsLinker, pItemsTxtRecord->dwUltraCode, 0);
+                            const int nClassId = FOG_GetLinkIndexByCode(sgptDataTables->pItemsLinker, pItemsTxtRecord->dwUltraCode, 0);
                             if (nClassId >= 0)
                             {
                                 D2ItemsTxt* pLinkItemsTxtRecord = DATATBLS_GetItemsTxtRecord(nClassId);
@@ -1745,7 +1745,7 @@ static int PLRTRADE_HasItemsInCube(D2UnitStrc* pPlayer)
     for (D2UnitStrc* pItem = INVENTORY_GetFirstItem(pPlayer->pInventory); pItem; pItem = pNext)
     {
         pNext = INVENTORY_GetNextItem(pItem);
-        if (ITEMS_GetInvPage(INVENTORY_UnitIsItem(pItem)) == 3)
+        if (ITEMS_GetInventoryPage(INVENTORY_UnitIsItem(pItem)) == 3)
         {
             return 1;
         }
@@ -1856,7 +1856,7 @@ static bool __stdcall PLRTRADE_TransferItems(D2GameStrc* pGame, D2UnitStrc* pPla
         {
             D2UnitStrc* pCheckedItem = INVENTORY_UnitIsItem(pItem);
             D2UnitStrc* pNextItem = INVENTORY_GetNextItem(pItem);
-            if (ITEMS_GetInvPage(pCheckedItem) == 2)
+            if (ITEMS_GetInventoryPage(pCheckedItem) == 2)
             {
                 D2UnitStrc* pDupeItem = ITEMS_Duplicate(pGame, pCheckedItem, 0, 0);
                 if (pDupeItem)
@@ -1890,7 +1890,7 @@ static bool __stdcall PLRTRADE_TransferItems(D2GameStrc* pGame, D2UnitStrc* pPla
     {
         D2UnitStrc* pNext = INVENTORY_GetNextItem(pItem);
         D2UnitStrc* pCheckedItem = INVENTORY_UnitIsItem(pItem);
-        const unsigned char nInvPage = ITEMS_GetInvPage(pCheckedItem);
+        const unsigned char nInvPage = ITEMS_GetInventoryPage(pCheckedItem);
         int nFlags;
         if (nInvPage == 1 || nInvPage == 2)
         {
@@ -1917,7 +1917,7 @@ static int __stdcall PLRTRADE_CanPickUpTradeItems(D2GameStrc* pGame, D2UnitStrc*
     {
         D2UnitStrc* pCheckedItem = INVENTORY_UnitIsItem(pItem);
         pItem = INVENTORY_GetNextItem(pItem);
-        if (ITEMS_GetInvPage(pCheckedItem) == 2 && !ITEMMODE_CanPickUpItem(pGame, pReceiver, pCheckedItem))
+        if (ITEMS_GetInventoryPage(pCheckedItem) == 2 && !ITEMMODE_CanPickUpItem(pGame, pReceiver, pCheckedItem))
         {
             return 0;
         }

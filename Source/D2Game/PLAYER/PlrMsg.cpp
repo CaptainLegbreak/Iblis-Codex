@@ -123,7 +123,7 @@ int __fastcall ITEMMODE_ReplaceOppositeHandItem(D2GameStrc* pGame, D2UnitStrc* p
 void __fastcall D2GAME_NPC_IdentifyBoughtItem(D2GameStrc* pGame, D2UnitStrc* pUnit, int nItemGUID); // 0x00578640
 
 
-unsigned char __stdcall ITEMS_GetInvPage(D2UnitStrc* pItem); // 0x00628250
+char __stdcall ITEMS_GetInventoryPage(D2UnitStrc* pItem); // 0x00628250
 
 
 struct D2ClientPlayerDataStrc
@@ -239,7 +239,7 @@ void __stdcall SKILLS_SetParam4(D2SkillStrc* pSkill, int nValue); // 0x00644620
 
 int __stdcall SKILLS_GetUseState(D2UnitStrc* pUnit, D2SkillStrc* pSkill); // 0x00647960
 
-void __stdcall D2Common_10153(D2DynamicPathStrc* pDynamicPath); // 0x00648730
+void __stdcall PATH_ClearPathingFlagAndPoints(D2DynamicPathStrc* pDynamicPath); // 0x00648730
 
 
 int __fastcall MONSTERUNIQUE_CheckMonTypeFlag(D2UnitStrc* pUnit, int nFlag); // 0x005A0180
@@ -1148,7 +1148,7 @@ int __fastcall PLRMSG_InteractWithUnit(D2UnitStrc* pPlayer, int nUnitType, int n
 
         if (UNITS_IsObjectInInteractRange(pPlayer, pUnit) && !UNITS_TestCollisionBetweenInteractingUnits(pPlayer, pUnit, 0x804))
         {
-            D2Common_10153(pPlayer->pDynamicPath);
+            PATH_ClearPathingFlagAndPoints(pPlayer->pDynamicPath);
             if (!OBJMODE_OperateObjectInRange(pGame, pPlayer, 2, nUnitGUID))
             {
                 return 3;
@@ -1246,7 +1246,7 @@ int __fastcall PLRMSG_InteractWithUnit(D2UnitStrc* pPlayer, int nUnitType, int n
         D2MonStatsTxt* pMonStatsTxtRecord = DATATBLS_GetMonStatsTxtRecord(pUnit->dwClassId);
         if (pMonStatsTxtRecord && pMonStatsTxtRecord->nMonStatsFlags[1] & gdwBitMasks[1] && pMonStatsTxtRecord->nMonStatsFlags[1] & gdwBitMasks[0])
         {
-            D2Common_10153(pUnit->pDynamicPath);
+            PATH_ClearPathingFlagAndPoints(pUnit->pDynamicPath);
             AIGENERAL_SetAiControlParam(pUnit, 1, 40);
             D2GAME_EVENTS_Delete(pGame, pUnit, 2, 0);
             EVENT_SetEvent(pGame, pUnit, 2, pGame->dwGameFrame + 1, 0, 0);
@@ -1264,7 +1264,7 @@ int __fastcall PLRMSG_InteractWithUnit(D2UnitStrc* pPlayer, int nUnitType, int n
         }
         else if (!PLAYER_IsBusy(pPlayer))
         {
-            D2Common_10153(pPlayer->pDynamicPath);
+            PATH_ClearPathingFlagAndPoints(pPlayer->pDynamicPath);
             MONSTERAI_StartNpcInteraction(pGame, pPlayer, pUnit, sub_00535E80_GetMonInteract(pUnit), 0);
         }
 
@@ -2802,7 +2802,7 @@ int __fastcall sRemoveItemGrid(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pPack
         return 2;
     }
 
-    if (ITEMS_GetInvPage(pItem) == 1)
+    if (ITEMS_GetInventoryPage(pItem) == 1)
     {
         return 3;
     }
@@ -3040,11 +3040,11 @@ int __fastcall D2GAME_PACKETCALLBACK_Rcv0x1F_SwapCursorBufferItems(D2GameStrc* p
         return 2;
     }
 
-    if (ITEMS_GetInvPage(pInventoryItem) == 1)
+    if (ITEMS_GetInventoryPage(pInventoryItem) == 1)
     {
         return 3;
     }
-    if (ITEMS_GetInvPage(pInventoryItem) == 2)
+    if (ITEMS_GetInventoryPage(pInventoryItem) == 2)
     {
         return 3;
     }
@@ -4395,7 +4395,7 @@ int __fastcall D2GAME_PACKETCALLBACK_Rcv0x59_MakeEntityMove(D2GameStrc* pGame, D
         {
             if (pNpc->pDynamicPath)
             {
-                D2Common_10153(pNpc->pDynamicPath);
+                PATH_ClearPathingFlagAndPoints(pNpc->pDynamicPath);
             }
 
             D2GAME_EVENTS_Delete(pGame, pNpc, EVENTTYPE_AITHINK, 0);
@@ -4932,7 +4932,7 @@ int __fastcall D2GAME_PACKETCALLBACK_Rcv0x63_ShiftLeftClickItemToBelt(D2GameStrc
         return 2;
     }
 
-    if (ITEMS_GetInvPage(hItem))
+    if (ITEMS_GetInventoryPage(hItem))
     {
         return 3;
     }
@@ -4944,7 +4944,7 @@ int __fastcall D2GAME_PACKETCALLBACK_Rcv0x63_ShiftLeftClickItemToBelt(D2GameStrc
         D2InventoryStrc* hInventory = pUnit->pInventory;
         D2_ASSERT(hInventory, 0x1821);
 
-        if (ITEMS_GetInvPage(hItem) || hItem->dwAnimMode != IMODE_STORED)
+        if (ITEMS_GetInventoryPage(hItem) || hItem->dwAnimMode != IMODE_STORED)
         {
             return 2;
         }
@@ -4953,7 +4953,7 @@ int __fastcall D2GAME_PACKETCALLBACK_Rcv0x63_ShiftLeftClickItemToBelt(D2GameStrc
         D2_ASSERT(hRemove, 0x182A);
         D2_ASSERT(hItem == hRemove, 0x182B);
 
-        nPage = ITEMS_GetInvPage(hItem);
+        nPage = ITEMS_GetInventoryPage(hItem);
         const int nInventoryRecordId = UNITS_GetInventoryRecordId(pUnit, nPage, ptGame->bExpansion);
         INVENTORY_Return(".\\PLAYER\\PlrMsg.cpp", 0x1830, hInventory, CLIENTS_GetUnitX(hItem), CLIENTS_GetUnitY(hItem), nInventoryRecordId, 0, nPage);
         ITEMS_SetItemCell(hItem, nPage);

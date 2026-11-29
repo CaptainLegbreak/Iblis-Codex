@@ -19,7 +19,7 @@ extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);
 extern D2NpcIndexMapStrc gaPlrIntroNpcIndexMap[]; // 0x00732738
 void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
 extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize);
-void __fastcall FOG_FreeServerMemory(D2PoolSystemStrc* pMemPool, void* pMemory, const char* szFile, int nLine, int n0); // 0x0040B480
+int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char* szFile, int nLine, int n0); // 0x0040B480
 
 // 0x00572330
 int __fastcall PLRINTRO_GetNpcIndex(int nNpcId)
@@ -121,19 +121,19 @@ void __fastcall PLRINTRO_Destroy(D2GameStrc* pGame, D2PlrIntroStrc* pPlayerIntro
 {
     if (pPlayerIntro->pQuestIntroFlags)
     {
-        FOG_FreeServerMemory(pGame->pMemoryPool, pPlayerIntro->pQuestIntroFlags->pBuffer, ".\\PLAYER\\PlrIntro.cpp", 219, 0);
-        FOG_FreeServerMemory(pGame->pMemoryPool, pPlayerIntro->pQuestIntroFlags, ".\\PLAYER\\PlrIntro.cpp", 220, 0);
+        FOG_FreePool(pGame->pMemoryPool, pPlayerIntro->pQuestIntroFlags->pBuffer, ".\\PLAYER\\PlrIntro.cpp", 219, 0);
+        FOG_FreePool(pGame->pMemoryPool, pPlayerIntro->pQuestIntroFlags, ".\\PLAYER\\PlrIntro.cpp", 220, 0);
         pPlayerIntro->pQuestIntroFlags = 0;
     }
 
     if (pPlayerIntro->pNpcIntroFlags)
     {
-        FOG_FreeServerMemory(pGame->pMemoryPool, pPlayerIntro->pNpcIntroFlags->pBuffer, ".\\PLAYER\\PlrIntro.cpp", 225, 0);
-        FOG_FreeServerMemory(pGame->pMemoryPool, pPlayerIntro->pNpcIntroFlags, ".\\PLAYER\\PlrIntro.cpp", 226, 0);
+        FOG_FreePool(pGame->pMemoryPool, pPlayerIntro->pNpcIntroFlags->pBuffer, ".\\PLAYER\\PlrIntro.cpp", 225, 0);
+        FOG_FreePool(pGame->pMemoryPool, pPlayerIntro->pNpcIntroFlags, ".\\PLAYER\\PlrIntro.cpp", 226, 0);
         pPlayerIntro->pNpcIntroFlags = 0;
     }
 
-    FOG_FreeServerMemory(pGame->pMemoryPool, pPlayerIntro, ".\\PLAYER\\PlrIntro.cpp", 229, 0);
+    FOG_FreePool(pGame->pMemoryPool, pPlayerIntro, ".\\PLAYER\\PlrIntro.cpp", 229, 0);
 }
 
 #include "gen/data/Source/D2Game/PLAYER/PlrIntro.inc"
