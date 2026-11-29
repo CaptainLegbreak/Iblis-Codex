@@ -37,7 +37,7 @@ void __fastcall sub_00511DF0_DDrawSetMode(int nResolutionMode)
 }
 
 // 0x00511E10
-static int __stdcall sub_00511E10_IsCelOffScreen(D2CelStrc* pCel, int nX, int nY, int bCenter)
+static inline int __stdcall sub_00511E10_IsCelOffScreen(D2CelStrc* pCel, int nX, int nY, int bCenter)
 {
     int nWidth = CelGetWidth(pCel);
     int nHeight = CelGetHeight(pCel);
@@ -300,7 +300,7 @@ void __fastcall sub_00512710_DDrawDrawBox(int nXStart, int nYStart, int nXEnd, i
 
 struct tagRECT;
 
-static void __fastcall DDRAW_PutPixel(int nX, int nY, unsigned char nColor)
+static inline void __fastcall DDRAW_PutPixel(int nX, int nY, unsigned char nColor)
 {
 // build: symbol ?gnRenderWidth@* 0x007C9138
 // build: symbol ?gnRenderHeight@* 0x007C913C
