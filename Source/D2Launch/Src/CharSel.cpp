@@ -204,42 +204,13 @@ int gnCellOriginX; // 0x007B0A54
 
 int gnCellOriginY; // 0x007B0A58
 
-struct D2ListMsgStrc
-{
-    void* hWnd;
-    unsigned int uMessage;
-};
-
-int __stdcall CHARSEL_OnCharSelectOk(D2ListMsgStrc* pMsg); // 0x00439840
+int __stdcall CHARSEL_OnCharSelectOk(SMSGHANDLER_PARAMS* pMsg); // 0x00439840
 
 struct D2CompositeUnitStrc;
 
 #include "D2LaunchCharEntry.h"
 
-struct D2CharSaveIdStrc
-{
-    unsigned char f_0[0x10];
-};
-
-struct D2CharSaveHeaderStrc
-{
-    unsigned int dwMagic;
-    unsigned int dwVersion;
-    unsigned int dwSize;
-    char unk0x0C[0x08];
-    char szName[0x10];
-    unsigned int dwFlags;
-    unsigned char nClass;
-    unsigned char nUnk0x29;
-    unsigned char nUnk0x2A;
-    unsigned char nUnk0x2B;
-    long nCreateTime;
-    long nSaveTime;
-    char unk0x34[0x54];
-    D2CharSaveIdStrc tId;
-    int anUnk0x98[4];
-    char unk0xA8[0xA7];
-};
+#include "D2MultiCharSave.h"
 
 struct D2ChatMessageStrc
 {
@@ -2388,7 +2359,7 @@ int __stdcall CHARSEL_CopyName(int nArg)
 }
 
 // 0x0043A9D0
-int __stdcall CHARSEL_OnListClick(D2ListMsgStrc* pMsg)
+int __stdcall CHARSEL_OnListClick(SMSGHANDLER_PARAMS* pMsg)
 {
     if (!gbFlag_00779C6C)
     {
