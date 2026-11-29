@@ -31,6 +31,7 @@ New chat (COORDINATOR.md, "LANES 7, 8 AND 9 RESTART FOR THE REST OF THE DAY", 12
 ### Questions
 
 ### Claimed
+- Sat Nov 28 17:18 PST 2026: Source/D2BNClient/BnSend.cpp and Unknown_00521BF0.cpp (their logon packet structs and 00521BF0's BNGatewayAccess view only), new Include/D2BnPackets.h (lane9/structs-d2bnclient-packets, on #522, both units equal, full build queued).
 - Sat Nov 28 17:14 PST 2026 (merged claims dropped; Source/D2Win/ released, lane 8 has the controls): Source/D2Direct3D/Src/d3dFloorCache.cpp, d3dSubtileCache.cpp, d3dTextureCache.cpp, Unknown_006B7250.cpp (their surface view only), Include/D2DDrawTypes.h (one slot) (lane9/structs-d3d-surface, Ready); Source/D2Gfx/SRC/Window.cpp, Source/Fog/Fog.h, new Include/D2LargeInteger.h (lane9/structs-largeinteger-2); Source/Fog/Src/QServer/QServer98.cpp (lane9/structs-fog-qserver); Source/D2CMP/SRC/FastCmp.cpp (lane9/structs-d2cmp-2); new Include/D2McpInfo.h and its D2MCPClient users (lane9/structs-d2mcpclient); Source/D2Launch/Src/CharSel_0042FFE0.cpp (its BNGatewayAccess copy only; lane9/structs-d2launch-gw). All built equal, full builds running. **Lane 12:** bulkrename can skip CharSel_0042FFE0.cpp until -d2launch-gw lands. **Lane 13:** the cache files' pool views stay yours.
 
 ### Status
