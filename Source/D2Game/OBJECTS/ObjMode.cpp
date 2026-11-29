@@ -175,7 +175,7 @@ int __fastcall MONSTERUNIQUE_TestMonModeFlag(int nMonsterId, int nMode); // 0x00
 
 D2MonStats2Txt* __fastcall UNITS_GetMonStats2TxtRecordFromMonsterId(int nMonsterId); // 0x00451FE0
 
-D2MonStatsTxt* __fastcall sub_0055B7E0_GetMonStatsTxtFromUnit(D2UnitStrc* pUnit); // 0x0055B7E0
+extern "C" D2MonStatsTxt* __fastcall MONSTER_GetMonStatsTxtFromUnit(D2UnitStrc* pUnit); // 0x0055B7E0
 
 int __stdcall MONSTERS_IsBoss(D2MonStatsTxt* pMonStatsTxtRecord, D2UnitStrc* pMonster); // 0x0063E9F0
 
@@ -2021,7 +2021,7 @@ int __fastcall OBJMODE_IsMonsterShrineCandidate(D2UnitStrc* pMonster, D2UnitStrc
     {
         return 0;
     }
-    D2MonStatsTxt* pMonStatsTxtRecord = sub_0055B7E0_GetMonStatsTxtFromUnit(pMonster);
+    D2MonStatsTxt* pMonStatsTxtRecord = MONSTER_GetMonStatsTxtFromUnit(pMonster);
     if (!pMonStatsTxtRecord)
     {
         return 0;

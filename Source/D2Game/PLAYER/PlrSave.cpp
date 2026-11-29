@@ -708,7 +708,7 @@ struct D2NpcControlStrc
 };
 
 
-D2MonsterInteractStrc* __fastcall sub_00535E80_GetMonInteract(D2UnitStrc* pUnit);                           // 0x00535E80
+extern "C" D2MonsterInteractStrc* __fastcall MONSTER_GetMonInteract(D2UnitStrc* pUnit);                           // 0x00535E80
 
 struct D2NpcVendorStateStrc
 {
@@ -2954,7 +2954,7 @@ void __stdcall SUNITPROXY_UpdateVendorInventory(D2GameStrc* pGame, unsigned char
                 D2UnitStrc* pNpc = SUNIT_GetServerUnit(pGame, UNIT_MONSTER, pNpcRecord->dwNPCGUID);
                 if (pNpc && (!pNpc ? -1 : pNpc->dwClassId) == pNpcRecord->nNPC)
                 {
-                    if (!MONSTERAI_GetInteractUnitCount(sub_00535E80_GetMonInteract(pNpc)))
+                    if (!MONSTERAI_GetInteractUnitCount(MONSTER_GetMonInteract(pNpc)))
                     {
                         SUNITPROXY_AllocNpcInventory(pGame, pNpcRecord, pNpc);
                     }
