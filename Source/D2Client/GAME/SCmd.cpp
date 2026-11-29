@@ -880,7 +880,6 @@ void __stdcall SCMD_HandleResetMessage(SMSGHANDLER_PARAMS* pMsg)
     SMsgBreakHandlerChain(pMsg);
 }
 
-Unicode* __fastcall sub_00526700(Unicode* pDest, const Unicode* pSource);                                 // 0x00526700
 
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(char* szOut, const char* szFormat, ...);             // 0x006CC468
 
@@ -891,13 +890,13 @@ Unicode* __fastcall SCMD_AppendDigitText(Unicode* pText, int nValue)
     unsigned short wszNumberBuf[3];
     Unicode* wszNumber = (Unicode*)wszNumberBuf;
     D2_ASSERT(UNICODE_StrLen(pText) < 500, 0x36C);
-    sub_00526700(pText, D2LANG_GetStringFromTblIndex(0xF9A));
+    Unicode::strcat(pText, D2LANG_GetStringFromTblIndex(0xF9A));
     wszNumber[0].wChar = 0;
     wszNumber[1].wChar = 0;
     wszNumber[2].wChar = 0;
     wsprintfA(szNumber, "%c", (char)(nValue + '0'));
     Unicode::win2Unicode(wszNumber, szNumber, 2);
-    sub_00526700(pText, wszNumber);
+    Unicode::strcat(pText, wszNumber);
     return pText;
 }
 
@@ -942,12 +941,12 @@ Unicode* __fastcall SCMD_FormatRangeText(Unicode* pText, int nFirst, int nSecond
         char szDigit[4];
         wsprintfA(szDigit, "%c", (char)(nFirst + '0'));
         sub_00526F20_ToUnicode(wszDigit, szDigit, 2);
-        sub_00526700(wszBuffer, wszDigit);
-        sub_00526700(wszBuffer, pText);
-        sub_00526700(wszBuffer, D2LANG_GetStringFromTblIndex(0xF9A));
+        Unicode::strcat(wszBuffer, wszDigit);
+        Unicode::strcat(wszBuffer, pText);
+        Unicode::strcat(wszBuffer, D2LANG_GetStringFromTblIndex(0xF9A));
         wsprintfA(szDigit, "%c", (char)(nSecond + '0'));
         sub_00526F20_ToUnicode(wszDigit, szDigit, 2);
-        sub_00526700(wszBuffer, wszDigit);
+        Unicode::strcat(wszBuffer, wszDigit);
         sub_005267E0(pText, wszBuffer);
     }
     return pText;
