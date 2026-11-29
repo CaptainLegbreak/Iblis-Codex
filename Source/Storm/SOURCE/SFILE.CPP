@@ -2746,7 +2746,7 @@ struct D2DirectSoundStrc {
     virtual long __stdcall QueryInterface() = 0;
     virtual unsigned long __stdcall AddRef() = 0;
     virtual unsigned long __stdcall Release() = 0;
-    virtual long __stdcall CreateSoundBuffer(D2SoundBufferDescStrc*, D2StormSoundBufferStrc**, void*) = 0;
+    virtual long __stdcall CreateSoundBuffer(D2SoundBufferDescStrc*, D2DSoundBufferStrc**, void*) = 0;
 };
 
 D2DirectSoundStrc* gpDirectSound_00778F20; // 0x00778F20
@@ -2756,7 +2756,7 @@ extern unsigned int gnBlock_007790A0; // 0x007790A0
 int __stdcall SFileDdaEnd(void*); // 0x0041A990
 
 // 0x0041B280
-int __stdcall SFileDdaBeginEx(void* hFile, unsigned int nBufferSize, unsigned int nFlags, unsigned int nOffset, int nVolume, int nPan, D2StormSoundBufferStrc* pBuffer)
+int __stdcall SFileDdaBeginEx(void* hFile, unsigned int nBufferSize, unsigned int nFlags, unsigned int nOffset, int nVolume, int nPan, D2DSoundBufferStrc* pBuffer)
 {
     VALIDATEBEGIN;
     VALIDATE(nBufferSize);
@@ -3105,7 +3105,7 @@ void __stdcall SFilePrioritizeRequest(void* pBuffer, int nValue)
 }
 
 // 0x00419790
-static REQUEST* __stdcall IssueRequest(FILEREC* pFile, unsigned int nPosition, void* pDest, unsigned int nDestSize, D2StormSoundBufferStrc* pBuffer, unsigned int nBufferOffset, AUDIOSTREAM* pStream, unsigned int nBytes, unsigned int nDelay, int nArg9, int nUser, int bDelete, int bSignal, D2StormRequestCallbackStrc* pCallback)
+static REQUEST* __stdcall IssueRequest(FILEREC* pFile, unsigned int nPosition, void* pDest, unsigned int nDestSize, D2DSoundBufferStrc* pBuffer, unsigned int nBufferOffset, AUDIOSTREAM* pStream, unsigned int nBytes, unsigned int nDelay, int nArg9, int nUser, int bDelete, int bSignal, D2StormRequestCallbackStrc* pCallback)
 {
     VALIDATEBEGIN;
     VALIDATE(pDest || pBuffer);
@@ -3925,7 +3925,7 @@ int __stdcall SFileReadFileEx(void* hFile, void* pBuffer, int nToRead, int* pnRe
     return SFileReadFileEx2(hFile, (unsigned char*)pBuffer, nToRead, (unsigned int*)pnRead, (D2StormOverlappedStrc*)pOverlapped, 0, (void*)nArg6);
 }
 
-static REQUEST* __stdcall IssueRequest(unsigned int nPosition, void* pDest, unsigned int nDestSize, D2StormSoundBufferStrc* pBuffer, unsigned int nBufferOffset, AUDIOSTREAM* pStream, unsigned int nBytes, unsigned int nDelay, int nArg9, int nUser, int nArg11, int bSignal, void* pCallback, FILEREC* pFile);
+static REQUEST* __stdcall IssueRequest(unsigned int nPosition, void* pDest, unsigned int nDestSize, D2DSoundBufferStrc* pBuffer, unsigned int nBufferOffset, AUDIOSTREAM* pStream, unsigned int nBytes, unsigned int nDelay, int nArg9, int nUser, int nArg11, int bSignal, void* pCallback, FILEREC* pFile);
 
 // 0x00419760
 static void RemoveFileRef(FILEREC* pFile)

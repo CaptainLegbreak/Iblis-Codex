@@ -5,7 +5,7 @@ struct D2SCmdArgStrc;
 struct D2SMemHeapStrc;
 struct D2StormBigStrc;
 struct D2StormOverlappedStrc;
-struct D2StormSoundBufferStrc;
+struct D2DSoundBufferStrc;
 struct SMEMBLOCKDETAILS;
 struct SMEMHEAPDETAILS;
 
@@ -33,7 +33,7 @@ int __stdcall SFileDdaEnd(void* hFile); // 0x0041A990
 void __stdcall SFilePrioritizeRequest(void* pBuffer, int nValue); // 0x0041AA80
 int __stdcall SFileReadFileEx2(void* hFile, unsigned char* buffer, unsigned int size, unsigned int* read, D2StormOverlappedStrc* overlap, int nArg6, void* callback); // 0x0041AAD0
 int __stdcall SFileReadFile(void* hFile, void* pBuffer, int nToRead, int* pnRead, void* pOverlapped); // 0x0041B050
-int __stdcall SFileDdaBeginEx(void* hFile, unsigned int nBufferSize, unsigned int nFlags, unsigned int nOffset, int nVolume, int nPan, D2StormSoundBufferStrc* pBuffer); // 0x0041B280
+int __stdcall SFileDdaBeginEx(void* hFile, unsigned int nBufferSize, unsigned int nFlags, unsigned int nOffset, int nVolume, int nPan, D2DSoundBufferStrc* pBuffer); // 0x0041B280
 int __stdcall SFileOpenArchive(const char* szMpqName, int nPriority, unsigned int dwFlags, void** phMpq); // 0x0041BA60
 int __stdcall StormGetOption(unsigned int nOption, const void* pInput, unsigned int nSize); // 0x0041BFC0
 void __fastcall SetErrorReportCallback(void* pCallback); // 0x0041C0E0
