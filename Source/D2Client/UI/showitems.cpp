@@ -139,49 +139,6 @@ static inline unsigned int UnitIsSelectable(D2UnitStrc* pUnit)
     return (pUnit->dwFlagEx>>7)&1;
 }
 
-int __fastcall sub_004C0640_AdjustLabel(int* pLeft, int* pTop, int* pRight, int* pBottom, int nMode, int nMaxX, int nMinX)
-{
-    int nMaxY = gnScreenHeight - 48;
-
-    sub_004C0640_ClampToScreen(pLeft, pTop, pRight, pBottom, nMaxX, nMinX, nMaxY);
-
-    if (gnItemLabelCount >= 32)
-    {
-        FOG_DisplayHalt("", sub_00408090(), 0x47);
-        exit(-1);
-    }
-
-    for (int i = 0; i < gnItemLabelCount; ++i)
-    {
-        const int bX = (*pLeft <= gaItemLabels[i].nRight && *pRight >= gaItemLabels[i].nLeft) ? 1 : 0;
-        const int bY = (*pTop <= gaItemLabels[i].nBottom && *pBottom >= gaItemLabels[i].nTop) ? 1 : 0;
-        if (bX && bY)
-        {
-            int nDelta;
-            if (nMode > 6)
-            {
-                if ((*pRight - *pLeft) / 2 && *pLeft >= nMaxX)
-                    nDelta = gaItemLabels[i].nLeft - *pRight - 1;
-                else
-                    nDelta = gaItemLabels[i].nRight - *pLeft + 1;
-                *pLeft += nDelta;
-                *pRight += nDelta;
-                return 0;
-            }
-
-            if ((*pBottom - *pTop) / 2 && *pTop <= nMaxY)
-                nDelta = gaItemLabels[i].nTop - *pBottom - 3;
-            else
-                nDelta = gaItemLabels[i].nBottom - *pTop + 5;
-            *pTop += nDelta;
-            *pBottom += nDelta;
-            return 0;
-        }
-    }
-
-    return 1;
-}
-
 // 0x004C0810
 void __cdecl SHOWITEMS_DrawUnitNames()
 {
@@ -254,7 +211,7 @@ void __cdecl SHOWITEMS_DrawUnitNames()
             int bPlaced=1;
             for(;nTry<12;++nTry)
             {
-                if(sub_004C0640_AdjustLabel(&nX,&nTop,&nRight,&nBottom,nTry,nMaxX,nMinX))
+                if(SHOWITEMS_ClampRectToScreen(&nX,&nTop,&nRight,&nBottom,nTry,nMaxX,nMinX))
                     goto Placed;
             }
             bPlaced=0;
