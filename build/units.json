@@ -68720,6 +68720,10 @@
      "name": "?COMPOSIT_GetWeaponClassIdFromCode@@YGHH@Z"
     },
     {
+     "va": "0x0064F060",
+     "length": 792
+    },
+    {
      "va": "0x0064F380",
      "length": 146,
      "name": "COMPOSIT_GetWeaponClassId"
@@ -69038,16 +69042,6 @@
      "va": "0x0064EFA0",
      "length": 53,
      "name": "?COLLISION_SetUnitCollisionMask@@YIXPAUD2ActiveRoomStrc@@HH0HHHG@Z"
-    }
-   ]
-  },
-  {
-   "file": "Source/D2Common/COMPOSIT/Composit_0064F060.cpp",
-   "rank": 1,
-   "functions": [
-    {
-     "va": "0x0064F060",
-     "length": 792
     }
    ]
   },
