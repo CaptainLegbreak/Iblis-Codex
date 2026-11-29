@@ -483,7 +483,7 @@ static D2ModuleInfoStrc* __stdcall EXCEPTIONS_GetModuleList(void* hProcess, unsi
 }
 
 // 0x0040BCB0
-D2ModuleInfoStrc* __fastcall EXCEPTIONS_FindModuleByAddress(unsigned long dwAddress, D2ModuleInfoStrc* pList)
+inline D2ModuleInfoStrc* __fastcall EXCEPTIONS_FindModuleByAddress(unsigned long dwAddress, D2ModuleInfoStrc* pList)
 {
     for (D2ModuleInfoStrc* pModule = pList; pModule; pModule = pModule->pNext)
     {

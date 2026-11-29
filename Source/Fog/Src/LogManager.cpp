@@ -440,12 +440,12 @@ inline void LogManager::Message::operator delete(void* pMemory)
 }
 
 // 0x0040FE10
-LogManager::Message::Message()
+inline LogManager::Message::Message()
 {
 }
 
 // 0x0040FD40
-LogManager::Message::~Message()
+inline LogManager::Message::~Message()
 {
 }
 

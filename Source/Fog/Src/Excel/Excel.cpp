@@ -160,7 +160,7 @@ int __stdcall FOG_GetRecordCountFromBinFile(D2BinFileStrc* pBinFile)
 }
 
 // 0x006BCDF0
-static unsigned int __stdcall EXCEL_HashName(const char* szName)
+static inline unsigned int __stdcall EXCEL_HashName(const char* szName)
 {
     return SStrHash(szName, 0, 0);
 }
