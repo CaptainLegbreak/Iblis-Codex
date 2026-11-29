@@ -4505,7 +4505,7 @@ int __stdcall MAINMENUS_CreateGatewayScreen(int nUnused)
     return 1;
 }
 
-int __fastcall D2Win_10049(D2WinControlStrc* pControl);                                       // 0x004FB990
+int __fastcall TEXTBOX_GetSelection(D2WinControlStrc* pControl);                                       // 0x004FB990
 
 int __stdcall SetCurGateway(D2FuncRecordStrc* pRecord, int nIndex);                                          // 0x00518150
 
@@ -4516,7 +4516,7 @@ struct D2ComInterfaceStrc;
 int __stdcall MAINMENUS_OnRealmSelected(SMSGHANDLER_PARAMS* pMsg)
 {
     D2FuncRecordStrc* pRecord = gpFuncTable->pfnGetBnGatewayAccess();
-    int nSelection = D2Win_10049(gpGatewayList);
+    int nSelection = TEXTBOX_GetSelection(gpGatewayList);
     if (nSelection != -1)
     {
         nSelection += 1;

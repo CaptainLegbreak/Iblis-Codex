@@ -50,7 +50,7 @@ extern int gnSelectionB; // 0x0070CC08
 extern "C" int __cdecl strcmp(const char* sz1, const char* sz2);
 int __fastcall MAINMENUS_ShowOptionDescription(unsigned int nArg, int nMode, int nStringId1, int nStringId2); // 0x004307A0
 void __fastcall CHARSEL_JoinSelectedWithDifficulty(SMSGHANDLER_PARAMS* pMsg, int nMode); // 0x00439AF0
-void __fastcall D2Win_10193(D2WinControlStrc* pControl, int nValue); // 0x004FC660
+void __fastcall TEXTBOX_SetScrollStep(D2WinControlStrc* pControl, int nValue); // 0x004FC660
 extern D2WinControlStrc* gpControl_007795E0; // 0x007795E0
 extern D2WinControlStrc* gpControl_007795E4; // 0x007795E4
 extern void** gppSlots; // 0x00779988
@@ -96,7 +96,7 @@ int __fastcall MAINMENUS_ReadPaletteFiles(const char* szFile1, const char* szFil
 int __stdcall CHARSEL_OnScroll(SMSGHANDLER_PARAMS* pMsg);                                              // 0x00439DF0
 int __cdecl CHARSEL_InitRealmScreen();                                                                 // 0x0043A2B0
 void __fastcall CHARSEL_UseName(char* szName);                                                         // 0x0043ADB0
-int __fastcall D2Win_10195(D2WinTextBoxStrc* pTextBox, void(__stdcall* pfScrollCallback)(SMSGHANDLER_PARAMS*)); // 0x004FC6E0
+int __fastcall TEXTBOX_SetScrollCallback(D2WinTextBoxStrc* pTextBox, void(__stdcall* pfScrollCallback)(SMSGHANDLER_PARAMS*)); // 0x004FC6E0
 extern D2WinControlStrc* gpControl_007799F8;                                                                       // 0x007799F8
 extern void* gapRowControls[];                                                                     // 0x00779A20
 extern void* gapRowControlsX[8];                                                                          // 0x00779B40

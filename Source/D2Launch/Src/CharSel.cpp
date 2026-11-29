@@ -170,7 +170,7 @@ int __cdecl CHARSEL_InitRealmScreen();                                          
 void __fastcall CHARSEL_UseName(char* szName);                                                         // 0x0043ADB0
 
 
-int __fastcall D2Win_10195(D2WinTextBoxStrc* pTextBox, void(__stdcall* pfScrollCallback)(SMSGHANDLER_PARAMS*)); // 0x004FC6E0
+int __fastcall TEXTBOX_SetScrollCallback(D2WinTextBoxStrc* pTextBox, void(__stdcall* pfScrollCallback)(SMSGHANDLER_PARAMS*)); // 0x004FC6E0
 
 D2WinControlStrc* gpControl_007799F8;                                                                       // 0x007799F8
 
@@ -849,7 +849,7 @@ void __cdecl CHARSEL_ScrollNameControl()
 {
     if (gbFlag_00779C6C)
 // build: symbol ?gpNameControl@* 0x007799E8
-        D2Win_10188(static_cast<D2WinTextBoxStrc*>(gpNameControl), -1, 4);
+        TEXTBOX_SetLineColor(static_cast<D2WinTextBoxStrc*>(gpNameControl), -1, 4);
 }
 
 struct D2WinControlStrc;
@@ -865,7 +865,7 @@ static void CHARSEL_SelectNamedSlot(const char* szName)
     while ((szSlot = (i < GAME_GetSlotNameCount() ? MAINMENUS_GetSlotName(i) : 0)) != 0)
     {
         if (!SStrCmpI(szName, szSlot, 0x7FFFFFFF))
-            D2Win_10188(static_cast<D2WinTextBoxStrc*>(gpNameControl), i, 1);
+            TEXTBOX_SetLineColor(static_cast<D2WinTextBoxStrc*>(gpNameControl), i, 1);
         ++i;
     }
 }
@@ -2119,7 +2119,7 @@ static void CHARSEL_ShowConnectError(int nError)
     sub_004FC9B0_SetText(gpControl_00779DD0, D2LANG_GetStringFromTblIndex(nStringId), 4, 0, 0);
     CONTROL_SetEnabled(gpControl_00779D90, 0);
     if (gbFlag_00779C6C)
-        D2Win_10188(static_cast<D2WinTextBoxStrc*>(gpNameControl), -1, 4);
+        TEXTBOX_SetLineColor(static_cast<D2WinTextBoxStrc*>(gpNameControl), -1, 4);
 }
 
 // 0x0043A270
@@ -2493,7 +2493,7 @@ int __stdcall CHARSEL_PollConnect(int nUnused)
     {
     case 1:
         if (gbFlag_00779C6C)
-            D2Win_10188(static_cast<D2WinTextBoxStrc*>(gpNameControl), -1, 4);
+            TEXTBOX_SetLineColor(static_cast<D2WinTextBoxStrc*>(gpNameControl), -1, 4);
         CHARSEL_SelectNamedSlot(gpszName);
         MAINMENUS_ConnectToRealm(gpszName, 1);
         gnBusy = 2;
@@ -2527,7 +2527,7 @@ int __stdcall CHARSEL_PollConnect(int nUnused)
         {
             gnBusy = 0;
             if (gbFlag_00779C6C)
-                D2Win_10188(static_cast<D2WinTextBoxStrc*>(gpNameControl), -1, 4);
+                TEXTBOX_SetLineColor(static_cast<D2WinTextBoxStrc*>(gpNameControl), -1, 4);
 // build: symbol ?CHARSEL_HandleCharList@* 0x0043AAB0
             CHARSEL_HandleCharList(gpszName, pPacket, 1);
         }
@@ -2621,8 +2621,8 @@ void __cdecl CHARSEL_InitCharList()
     BUTTON_SetStringId((D2WinButtonStrc*)gpControl_00779C80, 0x58CA);
     BUTTON_SetStringId((D2WinButtonStrc*)gpControl_007799F4, 0x5524);
     gpControl_00779C84 = MAINMENUS_CreateControl(0xA7);
-    D2Win_10194((D2WinTextBoxStrc*)gpControl_00779C84, 0);
-    D2Win_10195((D2WinTextBoxStrc*)gpControl_00779C84, (void(__stdcall*)(SMSGHANDLER_PARAMS*))CHARSEL_OnScroll);
+    TEXTBOX_LinkScrollTextBox((D2WinTextBoxStrc*)gpControl_00779C84, 0);
+    TEXTBOX_SetScrollCallback((D2WinTextBoxStrc*)gpControl_00779C84, (void(__stdcall*)(SMSGHANDLER_PARAMS*))CHARSEL_OnScroll);
     memset(gapRowControls, 0, 8 * sizeof(void*));
     gnVisibleRows = 8;
     for (int i = 0; i < gnVisibleRows; ++i)
@@ -2645,7 +2645,7 @@ void __cdecl CHARSEL_InitCharList()
         CHARSEL_UseName(gszPreferredRealm);
         const int nExtra = gnCharEntryCount - gnVisibleRows;
         if (nExtra > 0)
-            D2Win_10191((D2WinTextBoxStrc*)gpControl_00779C84, nExtra / 2 + (nExtra % 2 != 0));
+            TEXTBOX_SetScrollMaxSteps((D2WinTextBoxStrc*)gpControl_00779C84, nExtra / 2 + (nExtra % 2 != 0));
 // build: symbol ?D2SOUND_GetOptionsMusicOption@* 0x00514D80
         if (D2SOUND_GetOptionsMusicOption())
 // build: symbol ?D2SOUND_SetStreamChannelValue@* 0x005148F0
