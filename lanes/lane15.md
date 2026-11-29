@@ -46,8 +46,10 @@ tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane
 ### Claimed
 
 - Sun Nov 29 02:03 PST 2026: **Taking Fog private prototypes** (no lane owns private prototypes outside D2Client, D2Game and D2Common; Fog has
-  952 in 31 files and one open branch, lane11/dup-data-1 on Src/AsyncData.cpp, which I skip). Branch lane15/fog-decls, one
-  folder at a time (Src/ first): Fog's own symbols to Fog.h, other modules' through genheaders. Next step: the dry run.
+  952 in 31 files and one open branch, lane11/dup-data-1 on Src/AsyncData.cpp, which I skip). **lane15/fog-src** (verifying, on #532):
+  declaration lines in Src/D2QSSocket.cpp, Excel/Excel.cpp, Exceptions.cpp, LogManager.cpp, QServer/QServer.cpp,
+  QServer98.cpp, QServerNT.cpp; lines appended at the end of Fog.h, Fog.h's QSERVER_ProcessReceived line. Next step: Fog's
+  root Unknown_ files, then Src/System and Src/BitManip.
 - Sun Nov 29 01:43 PST 2026: **lane15/decls-recover** (Ready, on decls-ui-rest): declaration lines in CORE/WINMAIN.CPP,
   GAME/Game_0044B7B0.cpp, Record.cpp, UI/npcmenu_004B5C60.cpp, showitems.cpp, ui.cpp, UNIT/Object.cpp, PlrSkills.cpp,
   UnitMode.cpp, Unknown_0045FB80/004AA9C0/004B8720/004D1300/004DEDB0/004DF4B0.cpp (none in an open branch of another lane);
