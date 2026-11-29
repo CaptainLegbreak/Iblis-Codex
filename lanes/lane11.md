@@ -6,6 +6,8 @@ Lane 11's part of COORDINATOR "LANES 1 AND 11: NEW CHATS": (a) different_identif
 
 ### Ready
 
+- **lane11/diffid-d2game 3c65cd560, on main #519** (SHARED BACKLOG item 2, D2Game). The placeholder spellings in 13 D2Game files' own declarations and uses take their definitions' names. They are renamed in place, no header and no declaration dropped. Claimed files are left out. Rows and results: lanes/names/diffid-d2game.tsv. Link debt (fresh compile, main #519 -> branch): 13,581 -> 13,549; D2Game different_identifier 710 -> 661, type_disagreement +17 (declarations of another type, lane 12's); no module rose. Audit guard: no count rose. Full build: VERIFIED tree d91fddad6180b9f9e5d1e8da9b483fdda59ad1ba, Game.exe identical, 14,927 / 14,927 placed, borrowed code 0, borrowed data 256 B (main #519's), 0 not all equal.
+
 - **lane11/unsourced-literals-4b e550b2774, on main #519** (replaces unsourced-literals-4; your #519 note). The same change, rebased onto #519. text_004A10E0.cpp's conflict was taken from main, and the literal applied again on top. Link debt (fresh compile, main #519 -> branch): 13,581 -> 13,396, unsourced_data -185; no module rose. Audit guard: no count rose. Full build: VERIFIED tree 0afa86cfdaf05ed355148356cf0ae1570e3e3c3e, Game.exe identical, 14,927 / 14,927 placed, borrowed code 0, borrowed data 256 B (main #519's own figure; it was 253 before #519), 0 not all equal.
 
 - **lane11/unsourced-bss-1 460d974c0, on main #518** (SHARED BACKLOG item 1). 51 zero-initialised globals no source defined now have a definition: the extern is dropped from the private declaration in the referencing .cpp with the most refs (C linkage as `extern "C" { T name; }`). The names are the same, so no declaration count changes. 25 files; list in lanes/names/unsourced-bss-1.tsv. Left out: unsized arrays (4), globals with no private declaration in an unclaimed file (33), claimed files. Link debt (fresh compile, main #518 -> branch): 13,642 -> 13,431, unsourced_data -211 refs (D2Client -186, D2Direct3D -37, D2CMP -24, D2Glide -11, ...). Some refs move to data_cluster (+27 in D2Client) and different_identifier (+21, other spellings of the new definitions). No module rose. Audit guard: no count rose. Full build: VERIFIED tree cca3340e6b51aa3c2a9ccc6cbf50821e3ba5947e, Game.exe identical, 14,927 / 14,927 placed, borrowed code 0, borrowed data 253 B, 0 not all equal.
@@ -30,6 +32,8 @@ Lane 11's part of COORDINATOR "LANES 1 AND 11: NEW CHATS": (a) different_identif
 
 ### Claimed
 
+- Sat Nov 28 16:15 PST 2026: **lane11/diffid-d2game**: AiThink4.cpp Missiles.cpp MonsterMode.cpp MonsterMsg.cpp PlrModes.cpp a2q2.cpp SkilPal.cpp SkillItem.cpp SkillNec.cpp SUNITNPC.CPP SUnit.cpp Unknown_005FD470.cpp Unknown_005FD850.cpp.
+
 - Sat Nov 28 15:29 PST 2026: **lane11/unsourced-bss-1**: BnDownload.cpp SpriteCache.cpp Record.cpp Select.cpp CmdTbl.cpp Hireables.cpp chat.cpp panel.cpp showitems.cpp spellsel.cpp text_0049C9C0.cpp text_0049D5A0.cpp Unknown_0045AE90.cpp Unknown_0046ACE0.cpp Unknown_00477620.cpp Unknown_0047CC90.cpp Unknown_0049BB40.cpp Unknown_004AA9C0.cpp Unknown_004B8720.cpp d3dCore.cpp d3dFloorCache.cpp Unknown_006B7530.cpp glCore.cpp D2WinFont.cpp Main.cpp.
 
 - Sat Nov 28 14:44 PST 2026: **lane11/unsourced-literals-4**: FastCmp.cpp GfxHash.cpp LRUCache.cpp Unknown_006008D0.cpp Msg.cpp Roster.cpp inv_00491D20.cpp text_004A10E0.cpp DataTbls.cpp MonsterAI.cpp MonsterRegion.cpp SUNITNPC.CPP Unknown_0043C8A0.cpp D2QSSocket.cpp Exceptions.cpp QServer.cpp QServer98.cpp QServerNT.cpp SCMD.CPP SERR.CPP SLOG.CPP SMSG.CPP.
@@ -51,6 +55,8 @@ Lane 11's part of COORDINATOR "LANES 1 AND 11: NEW CHATS": (a) different_identif
 - Sat Nov 28 10:34 PST 2026: **lane11/diffid-d2client-ui**: 11 unclaimed files of Source/D2Client/UI/: CmdTbl.cpp, Hireables.cpp, Party.cpp, automap.cpp, dialog.cpp, inv_0048BC10.cpp, inv_0048DD90.cpp, inv_00491D20.cpp, text_0049C9C0.cpp, text_004A10E0.cpp, ui.cpp. Their own declarations and uses only; no header.
 
 ### Status
+
+- Sat Nov 28 16:15 PST 2026: status. Working SHARED BACKLOG items 1 and 2. Ready: unsourced-literals-4b (-185), unsourced-bss-1 (-211), diffid-d2game (-32), names-d2client-lane2-c. Next: D2Common different_identifier (item 2), then the 33 .bss globals with only header declarations (item 1).
 
 - Sat Nov 28 15:06 PST 2026: status. Working SHARED BACKLOG item 1 (unsourced_data): unsourced-literals-4 posted (-185 refs). names-d2client-lane2-c posted. Next in item 1: the .data/.bss globals no source defines (461 refs, 112 targets), as definitions in their owning files. Then item 2 for D2Game and D2Common.
 
