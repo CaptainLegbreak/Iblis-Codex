@@ -169,7 +169,7 @@ extern "C" __declspec(dllimport) int __stdcall SetRect(tagRECT* lprc, int xLeft,
 D2UnitStrc* __cdecl CUNIT_GetPlayerUnit(); // 0x00463DD0
 
 
-void __fastcall sub_00476070_GetViewRect(D2ViewStrc* pView, long* pLeft, long* pTop, long* pRight, long* pBottom); // 0x00476070
+void __fastcall VIEW_GetViewRect(D2ViewStrc* pView, long* pLeft, long* pTop, long* pRight, long* pBottom); // 0x00476070
 
 
 
@@ -869,7 +869,7 @@ static int NPCMENU_GetNpcDialogPos(D2CoordStrc* pCoords)
         UNITS_GetClientCoords(NPC_GetInteractUnit_Inline(), pCoords);
 
         tagRECT tView;
-        sub_00476070_GetViewRect(gpClientView, &tView.left, &tView.top, &tView.right, &tView.bottom);
+        VIEW_GetViewRect(gpClientView, &tView.left, &tView.top, &tView.right, &tView.bottom);
 
         D2CoordStrc tOffset;
         VIEW_GetViewOffset(gpClientView, &tOffset.nX, &tOffset.nY);

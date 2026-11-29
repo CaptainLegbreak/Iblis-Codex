@@ -510,7 +510,7 @@ static void __cdecl DIALOG_Select(SelectionState* state, int step)
             else if (selection < 0)
                 selection = state->totalCount - 1;
         } while (!state->entries[selection].enabled);
-        sub_004B9A00_Notify(1, 0, 0, 0, 0);
+        SOUNDINST_PlaySound(1, 0, 0, 0, 0);
         state->selected = selection;
     }
 }

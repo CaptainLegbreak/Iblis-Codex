@@ -142,13 +142,13 @@ D2PartyRowStrc* __fastcall PANEL_FindPartyRow(int nId) {
 // 0x00499E10
 void __cdecl PANEL_SetRedColour()
 {
-    gnBoxColor = D2Win_10034_MixRGB(0xFF, 0, 0);
+    gnBoxColor = PALETTE_FindPaletteIndex(0xFF, 0, 0);
 }
 
 // 0x00499E30
 void __cdecl PANEL_SetBlackColour()
 {
-    gnBoxColor = D2Win_10034_MixRGB(0, 0, 0);
+    gnBoxColor = PALETTE_FindPaletteIndex(0, 0, 0);
 }
 
 int gaRosterIndex[8]; // 0x007BEFF4
@@ -475,7 +475,7 @@ void __stdcall PARTY_DrawPanelIcons(D2PanelIconRecordStrc* pRecord)
 
             if (ROSTER_GetLevel(ROSTER_GetNextStoredUnit(0)) < 9 || bShowBox)
             {
-                AUTOMAP_DrawFramedBox(pRecord->pIcons[i].nX + gnPanelOffsetX, pRecord->pIcons[i].nY - gnPanelOffsetY - 19, 20, 20, gnBoxColor = D2Win_10034_MixRGB(255, 0, 0), 1);
+                AUTOMAP_DrawFramedBox(pRecord->pIcons[i].nX + gnPanelOffsetX, pRecord->pIcons[i].nY - gnPanelOffsetY - 19, 20, 20, gnBoxColor = PALETTE_FindPaletteIndex(255, 0, 0), 1);
             }
         }
     }
@@ -579,7 +579,7 @@ void __cdecl PARTY_DrawRosterHoverHints()
 {
     D2PartyRowStrc* pRow = gpRosterUnits;
     D2StoredUnitRecordStrc* pFirst = ROSTER_GetNextStoredUnit(0);
-    gnBoxColor = D2Win_10034_MixRGB(0, 0, 0);
+    gnBoxColor = PALETTE_FindPaletteIndex(0, 0, 0);
     if (ROSTER_GetEntryIndex(pFirst) != 0xFFFF)
     {
         const int nMouseX = sub_00468730();
@@ -1044,7 +1044,7 @@ void __cdecl PARTY_DrawRosterButtonHints()
     D2ActiveRoomStrc* pRoom = UNITS_GetRoom(CUNIT_GetPlayerUnit());
     int bInTown = 0;
     D2StoredUnitRecordStrc* pEntry = ROSTER_GetNextStoredUnit(pFirst);
-    gnBoxColor = D2Win_10034_MixRGB(0, 0, 0);
+    gnBoxColor = PALETTE_FindPaletteIndex(0, 0, 0);
     if (pRoom && DUNGEON_IsRoomInTown(pRoom))
         bInTown = 1;
     while (pRow)

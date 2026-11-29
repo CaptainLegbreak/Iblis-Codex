@@ -300,7 +300,7 @@ int __fastcall GFX_DrawItemCel(D2UnitStrc* pItem, int nX, int nY); // 0x0046EE80
 
 int __fastcall GFXUTIL_InitUnitCelContext(D2PanelGfxStrc* pGfx, D2UnitStrc* pUnit, int nArg3, int nArg4, int nArg5, int* pOut, int nArg7, int nArg8); // 0x004DBB50
 
-void __fastcall sub_004DBEA0(D2UnitStrc* pUnit, int nArg2, int nArg3, unsigned int* pWidth, unsigned int* pHeight); // 0x004DBEA0
+void __fastcall GFXUTIL_GetUnitCelSize(D2UnitStrc* pUnit, int nArg2, int nArg3, unsigned int* pWidth, unsigned int* pHeight); // 0x004DBEA0
 
 int __stdcall D2CMPSpriteValidate(D2PanelGfxStrc* pGfx, int nArg2, int nArg3); // 0x006001F0
 
@@ -391,7 +391,7 @@ void __cdecl USEITEM_DrawPanelUnit()
                 {
                     unsigned int nWidth;
                     unsigned int nHeight;
-                    sub_004DBEA0(pUnit, 0, 0, &nWidth, &nHeight);
+                    GFXUTIL_GetUnitCelSize(pUnit, 0, 0, &nWidth, &nHeight);
                     UNITS_ChangeAnimMode(pUnit, 0);
                     int nOffsetY = 0;
                     if (nHeight < 0x70)

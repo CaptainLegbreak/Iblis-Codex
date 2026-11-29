@@ -1582,7 +1582,7 @@ static int __stdcall SKILLDESC_SpawnMissileTowardTarget(D2UnitStrc* pUnit, int n
 
     const int nDeltaX = nTargetX - UNITS_GetUnitXPosition(pUnit);
     const int nDeltaY = nTargetY - UNITS_GetUnitYPosition(pUnit);
-    int nDistance = UNITS_GetDistanceToCoordinates(pUnit, nTargetX, nTargetY);
+    int nDistance = DRLG_GetDistanceToXY(pUnit, nTargetX, nTargetY);
     if (nDistance <= 1)
         nDistance = 1;
 

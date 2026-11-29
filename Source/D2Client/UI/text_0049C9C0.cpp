@@ -22,7 +22,7 @@ int __cdecl FOG_IsExpansion(); // 0x00408F20
 int __cdecl GAME_IsExpansion(); // 0x0044DCC0
 D2BitBufferStrc* __cdecl MONSTER_GetQuestFlags(); // 0x004B32D0
 int __stdcall QUESTRECORD_GetQuestState(D2BitBufferStrc* hQuestRecord, int nQuest, int nState); // 0x0065C310
-void* __cdecl sub_00454600_GetCloseButtonCell(); // 0x00454600
+void* __cdecl GAME_GetBuySellButtonCells(); // 0x00454600
 int __stdcall DUNGEON_GetLevelIdFromRoom(D2ActiveRoomStrc*); // 0x0061A1B0
 const Unicode* __fastcall UI_GetLevelName(int nLevelId); // 0x00453E70
 void __fastcall D2Win_10117_DrawText(const Unicode*,int,int,int,int); // 0x00502320
@@ -127,7 +127,7 @@ void __cdecl TEXT_DrawWaypointPanel()
         }
         TEXTURE_CelDraw(&tGfx,nActPositions[nAct]+gnPanelOffsetX,nYOffset-gnPanelOffsetY+33,-1,5,0);
     }
-    tGfx.pCellFile=sub_00454600_GetCloseButtonCell();
+    tGfx.pCellFile=GAME_GetBuySellButtonCells();
     tGfx.nFrame=10+(gbWaypointClosePressed!=0);
     TEXTURE_CelDraw(&tGfx,gnPanelOffsetX+273,417-gnPanelOffsetY,-1,5,0);
     int nLevelId=DUNGEON_GetLevelIdFromRoom(UNITS_GetRoom(CUNIT_GetPlayerUnit()));

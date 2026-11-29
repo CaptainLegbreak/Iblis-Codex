@@ -1252,7 +1252,7 @@ extern "C" int __cdecl isalpha(int c); // 0x00686DA5
 
 void __fastcall SCMD_RegisterMsgHandlers(void* hWnd, D2MsgHandlerEntryStrc* pTable, unsigned int nCount); // 0x00451DB0
 
-void __fastcall sub_00451E10_RegisterHandlerTable(void* hWnd, D2MsgHandlerEntryStrc* pTable, int nCount); // 0x00451E10
+void __fastcall AUTOMAP_UnregisterHandlerTable(void* hWnd, D2MsgHandlerEntryStrc* pTable, int nCount); // 0x00451E10
 
 void __cdecl CMDTBL_LoadHotkeyFile(); // 0x0046AAE0
 
@@ -2367,7 +2367,7 @@ void __fastcall CMDTBL_SetHotkeyHandlers(int bEnable, int bFlag)
             gbHotkeyHandlersRegistered = 1;
             if (bFlag && gbHotkeyUpHandlersSet != 0)
             {
-                sub_00451E10_RegisterHandlerTable(WINDOW_GetWindow(), gaHotkeyUpHandlers, 2);
+                AUTOMAP_UnregisterHandlerTable(WINDOW_GetWindow(), gaHotkeyUpHandlers, 2);
                 gbHotkeyUpHandlersSet = 0;
             }
             SCMD_RegisterMsgHandlers(WINDOW_GetWindow(), gaHotkeyHandlers, 4);
@@ -2378,7 +2378,7 @@ void __fastcall CMDTBL_SetHotkeyHandlers(int bEnable, int bFlag)
         if (gbHotkeyHandlersRegistered == 1)
         {
             gbHotkeyHandlersRegistered = 0;
-            sub_00451E10_RegisterHandlerTable(WINDOW_GetWindow(), gaHotkeyHandlers, 4);
+            AUTOMAP_UnregisterHandlerTable(WINDOW_GetWindow(), gaHotkeyHandlers, 4);
             if (bFlag && gbHotkeyUpHandlersSet == 0)
             {
                 SCMD_RegisterMsgHandlers(WINDOW_GetWindow(), gaHotkeyUpHandlers, 2);
@@ -2485,7 +2485,7 @@ void __cdecl CMDTBL_DisableHotkeyHandlers()
     if (gbHotkeyHandlersRegistered == 1)
     {
         gbHotkeyHandlersRegistered = 0;
-        sub_00451E10_RegisterHandlerTable(WINDOW_GetWindow(), gaHotkeyHandlers, 4);
+        AUTOMAP_UnregisterHandlerTable(WINDOW_GetWindow(), gaHotkeyHandlers, 4);
     }
 }
 
