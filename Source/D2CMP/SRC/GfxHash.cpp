@@ -10,8 +10,6 @@
 
 struct D2PoolSystemStrc;
 
-struct D2CmpGfxFrameStrc;
-
 struct D2CmpGfxHashEntryStrc;
 
 struct D2CmpGfxHashStrc;
@@ -31,13 +29,6 @@ void __fastcall FOG_FreeServerMemory(D2PoolSystemStrc* pMemPool, void* pMemory, 
 
 PixelDataFreeCallback __fastcall CelGetHardwareFreeCallback(struct D2CmpGfxHashStrc* pHash); // 0x00601A40
 
-struct D2CmpGfxFrameStrc
-{
-    char unk0x00[0x14];
-    int nSizeA;
-    void* pPixelData;
-    int nSizeB;
-};
 
 int __stdcall CelGameDirToFileDir(int nDirection, unsigned int nDirections); // 0x00600C90
 
@@ -241,20 +232,20 @@ void __fastcall GfxHashFreeEntry(D2CmpGfxHashStrc* pHash, int nUnused, D2PoolSys
             char* pData = (char*)FOG_AsyncDataGetBuffer(pAsync);
             D2_ASSERT(pData, 0x5F);
             unsigned int nOffset = 0;
-            pBlocks = ((D2CmpGfxFrameStrc*)pData)->pPixelData;
+            pBlocks = ((D2CelStrc*)pData)->pBlockPixelData;
             for (unsigned int i = 0; i < pInfo->tHeader.nFramesPerDirection * (int)pInfo->tHeader.nFrames;)
             {
-                D2CmpGfxFrameStrc* pFrame = (D2CmpGfxFrameStrc*)(nOffset + pData);
-                void* const tPPixelData = pFrame->pPixelData;
+                D2CelStrc* pFrame = (D2CelStrc*)(nOffset + pData);
+                void* const tPPixelData = pFrame->pBlockPixelData;
                 if (tPPixelData)
                 {
                     if (pfnFree)
                     {
                         pfnFree(tPPixelData);
                     }
-                    pFrame->pPixelData = 0;
+                    pFrame->pBlockPixelData = 0;
                 }
-                nOffset = nOffset + (pFrame->nSizeB + pFrame->nSizeA + 0x23);
+                nOffset = nOffset + (pFrame->nLength + pFrame->nDataSize + 0x23);
                 ++i;
             }
 

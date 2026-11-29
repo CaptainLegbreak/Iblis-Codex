@@ -186,15 +186,6 @@ int gnCelDataCacheUsedMemory; // 0x0088DB28
 
 int gnCelDataCacheMaxMemory; // 0x0088DB24
 
-struct D2CmpCelFileViewStrc;
-
-
-struct D2CmpCelFileViewStrc
-{
-    int nVersion;
-    char unk0x04[0x10];
-    unsigned int nFrames;
-};
 
 static D2SpriteCacheNodeStrc* __stdcall D2CMPSpriteCacheTakeNode(unsigned int nSize, int bLocked, D2SpriteCacheStrc* pCache);
 
