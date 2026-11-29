@@ -13,7 +13,13 @@ own). tools/genheaders.py for the other modules' symbols; every touched unit bui
 tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane15/<topic>, newest main.
 
 ### Ready
-#- Sun Nov 29 01:38 PST 2026: **lane15/decls-ui-rest** (f6546529f, VERIFIED tree 06b1977b1618cdcecb1d9d8b64bb12c6ab6da278, **stacked on stack-531**;
+#- Sun Nov 29 02:03 PST 2026: **lane15/decls-recover** (9885b76d9, VERIFIED tree 8e919b55492faade21ecf6dfabc155552816ab80, **stacked on
+  decls-ui-rest**; merge-tree clean on #532). CORE/WINMAIN.CPP, GAME/Game_0044B7B0.cpp, Record.cpp, UNIT/Object.cpp,
+  UnitMode.cpp, Unknown_004D1300/004DEDB0/004DF4B0.cpp: the copies my earlier exclusion lists held back only because another
+  name on the same line failed to compile; 18 go, all to lines D2Client.h/D2ClientFuncs.h/the export headers already have
+  (no header gains a line: the four prototypes this pass would add flip Wall2.cpp's count band). Game.exe identical. Audit
+  guard vs #531: no count rose. Linkdebt: 11,315 -> 11,315, no module changed.
+- Sun Nov 29 01:38 PST 2026: **lane15/decls-ui-rest** (f6546529f, VERIFIED tree 06b1977b1618cdcecb1d9d8b64bb12c6ab6da278, **stacked on stack-531**;
   merge-tree clean on b7e9f2022). UI/ui.cpp's 24 own copies stack-531 held back for Wall2.cpp: with stack-531's lines in
   D2ClientFuncs.h, these 24 names leave Wall2.cpp's 0x004DD7C0 equal. Game.exe identical. Audit guard vs #531: no count
   rose. Linkdebt: 11,315 -> 11,315 over stack-531, no module changed. D2Client's .cpp files carry 5,130 private `// 0x`
@@ -39,7 +45,10 @@ tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane
   disagreements whose callers' bytes depend on the narrow type.
 ### Claimed
 
-- Sun Nov 29 01:43 PST 2026: **lane15/decls-recover** (verifying, on decls-ui-rest): declaration lines in CORE/WINMAIN.CPP,
+- Sun Nov 29 02:03 PST 2026: **Taking Fog private prototypes** (no lane owns private prototypes outside D2Client, D2Game and D2Common; Fog has
+  952 in 31 files and one open branch, lane11/dup-data-1 on Src/AsyncData.cpp, which I skip). Branch lane15/fog-decls, one
+  folder at a time (Src/ first): Fog's own symbols to Fog.h, other modules' through genheaders. Next step: the dry run.
+- Sun Nov 29 01:43 PST 2026: **lane15/decls-recover** (Ready, on decls-ui-rest): declaration lines in CORE/WINMAIN.CPP,
   GAME/Game_0044B7B0.cpp, Record.cpp, UI/npcmenu_004B5C60.cpp, showitems.cpp, ui.cpp, UNIT/Object.cpp, PlrSkills.cpp,
   UnitMode.cpp, Unknown_0045FB80/004AA9C0/004B8720/004D1300/004DEDB0/004DF4B0.cpp (none in an open branch of another lane);
   two lines each at the end of FogApi.h and D2GfxApi.h.
