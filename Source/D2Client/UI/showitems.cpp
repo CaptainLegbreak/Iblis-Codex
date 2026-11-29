@@ -36,16 +36,10 @@ extern "C" const char gszShowItems[]; // 0x006DAB64
 
 
 
-D2UnitStrc* __cdecl SELECT_GetSelectedUnit(); // 0x00467A10
-
 void __stdcall DUNGEON_GetAdjacentRoomsListFromRoom(D2ActiveRoomStrc*,D2ActiveRoomStrc***,unsigned int*); // 0x00619790
 
 
 
-
-extern "C" int __cdecl PLAYER_GetScreenOffsetX(); // 0x0045AFC0
-
-extern "C" int __cdecl PLAYER_GetScreenOffsetY(); // 0x0045AFD0
 
 void __fastcall UI_BuildItemHoverName(D2UnitStrc*,Unicode*,int); // 0x004527D0
 
@@ -80,8 +74,6 @@ static inline void sub_004C0640_ClampToScreen(int* pLeft, int* pTop, int* pRight
         *pTop -= nDelta;
     }
 }
-
-void __fastcall WINMAIN_SetExitApplication(int nValue); // 0x0044B880
 
 
 

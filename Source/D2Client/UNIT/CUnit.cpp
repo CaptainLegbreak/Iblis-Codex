@@ -60,8 +60,6 @@ extern "C" __declspec(dllimport) int __stdcall IsBadCodePtr(FARPROC lpfn);      
 
 int __cdecl GAME_GetTickCounter(); // 0x0044DA90
 
-int __fastcall RECORD_DispatchRecordedMessage(D2MsgRecordStrc* pRecord);                                          // 0x00451880
-
 
 
 
@@ -70,27 +68,17 @@ extern D2DataTablesStrc* sgptDataTables;                                        
 
 
 
-extern int gnAutomapOriginY;                                                                              // 0x007A5208
-
-extern int gnAutomapOriginX;                                                                              // 0x007A520C
-
 extern D2HotkeyStrc gtHotkeys_007A6F90[NUM_HOTKEYS];                                                        // 0x007A6F90
 
 D2WheelCallbackFn gpfnWheelUp; // 0x007A7404
 
 D2WheelCallbackFn gpfnWheelDown; // 0x007A7408
 
-extern unsigned char gabGlobalPalShifts[0x1E][0x100];                                               // 0x007B9580
-
-extern int gbGlobalPalShifts;                                                                      // 0x007BB380
-
 D2UnitStrc* gapClientUnitTable[6 * 0x80]; // 0x007A5E70
 
 D2UnitStrc* gapServerUnitTable[6 * 0x80]; // 0x007A5270
 
 D2UnitStrc* gpPlayerUnit; // 0x007A6A70
-
-extern D2DrlgActStrc* gpAct; // 0x007A0634
 
 void __stdcall UNITROOM_RemoveUnitFromRoom(D2UnitStrc* pUnit);                                              // 0x0064C370
 
@@ -140,15 +128,9 @@ D2GfxLightStrc* __stdcall D2Common_10958(D2UnitStrc* pUnit, void* pValue);      
 
 
 
-void __fastcall SCMD_FreePacketBuffer(D2UnitStrc* pUnit); // 0x0045F9F0
-
 
 void __stdcall PATH_SetDirection(D2DynamicPathStrc* pDynamicPath, unsigned char nDirection); // 0x006488A0
 
-
-void __cdecl UI_LoadPlayerUI();                                                                   // 0x00453D90
-
-void __fastcall VIEW_ResetSelectionForUnit(D2UnitStrc* pUnit);                                                            // 0x004879D0
 
 
 
@@ -189,18 +171,12 @@ struct D2MonsterDataLocalStrc
 
 
 
-int __fastcall INV_RollUnitValue(D2UnitStrc* pUnit, unsigned short nOffset); // 0x00477620
 
 
 
 
 
 
-void __fastcall MONUNIQUE_SetBossHcIdx(D2UnitStrc* pUnit, unsigned short wSuperUniqueId); // 0x004AC7A0
-
-
-
-void __fastcall MONSTER_SetOwnerGUID(D2UnitStrc* pUnit, unsigned int dwValue);                                      // 0x004AE150
 
 
 void __fastcall MONSTER_InitMonster(D2UnitStrc* pUnit, D2ActiveRoomStrc* pRoom, int nX, int nY, int nClassId, int nMode); // 0x004AE8D0
@@ -287,18 +263,6 @@ struct D2ItemsTxt;
 struct D2PresetUnitStrc;
 
 
-extern D2DrlgActStrc* gpAct; // 0x007A0634
-
-void __fastcall UNITMODE_UpdateUnit(D2UnitStrc* pUnit); // 0x00480810
-
-void __fastcall GFX_RunClientAi(D2UnitStrc* pUnit); // 0x0046D780
-
-
-int __fastcall GFX_GetGfxBasePalShift(D2UnitGfxDataStrc* pGfxData); // 0x0046F1F0
-
-int __fastcall GFX_GetGfxPalShift(D2UnitGfxDataStrc* pGfxData); // 0x0046F250
-
-D2UnitStrc* __cdecl SELECT_GetSelectedUnit(); // 0x00467A10
 
 void __stdcall D2Common_10216(D2DynamicPathStrc* pPath, int nX, int nY, int bSetBothDirections); // 0x00649EF0
 
@@ -310,8 +274,6 @@ int __stdcall ENVIRONMENT_GetPeriodOfDayFromAct(D2DrlgActStrc* pAct, int* pBaseT
 
 
 
-
-int __fastcall PLAYER_ApplyUnitCommand(int nCommand, D2UnitStrc* pUnit, D2UnitTargetStrc* pTarget, int bForce); // 0x00461250
 
 
 
@@ -325,10 +287,6 @@ int __stdcall UNITS_GetUnitSizeX(D2UnitStrc* pUnit); // 0x00620510
 
 D2ActiveRoomStrc* __stdcall COLLISION_GetFreeCoordinates(D2ActiveRoomStrc* pRoom, D2CoordStrc* pSpawnPoint, int nUnitSize, unsigned int nMask, int bAllowNeighboringRooms); // 0x0064E7B0
 
-
-void __cdecl AUTOMAP_SkipAutomapReveal(); // 0x00459140
-
-void __fastcall GFX_OnPlayerMoved(int nArg); // 0x00472C20
 
 int __stdcall D2Common_11020(D2UnitStrc* pUnit); // 0x00645630
 
@@ -349,8 +307,6 @@ int __fastcall sub_M210_EmitUse(D2UnitStrc* pUnit);
 
 
 
-extern unsigned char gabInvHighlightColors[5]; // 0x007BCAD8
-
 
 extern int gnDialogState; // 0x00721E34
 
@@ -366,8 +322,6 @@ extern int gnHoverCellX; // 0x00721E4C
 
 extern int gnHoverCellY; // 0x00721E50
 
-extern int gbHoverInGrid; // 0x007BCBE4
-
 extern int gbHoverInBodyLoc; // 0x007BCBE8
 
 extern D2UnitStrc* gpHoverItem; // 0x007BCBF4
@@ -375,8 +329,6 @@ extern D2UnitStrc* gpHoverItem; // 0x007BCBF4
 extern int gpLastHoverItem; // 0x007BCBF8
 
 extern D2TextHeaderStrc* gpTextHeader; // 0x007BF250
-
-extern int gnTradeState; // 0x007C0E7C
 
 extern "C" void* gpGidFileData; // 0x00882744
 
@@ -414,13 +366,9 @@ extern "C" __declspec(dllimport) int __stdcall PtInRect(const D2RectStrc*, D2Coo
 
 
 
-int __fastcall sub_00451F30(D2UnitStrc*,unsigned int); // 0x00451F30
-
 int __stdcall UNITS_GetAnimOrSeqMode(D2UnitStrc*); // 0x00621190
 
 void __stdcall D2COMMON_11013_ConvertMode(D2UnitStrc*,int*,int*,int*,const char*,int); // 0x00645270
-
-int __fastcall GFX_HitTestUnitGfx(D2UnitStrc*,int,int,int,int); // 0x00470860
 
 
 
@@ -455,8 +403,6 @@ void __stdcall CUNIT_FreeUnitTable(D2UnitStrc** ppTable); // 0x00463CC0
 void __fastcall CUNIT_FreeUnitModStats(D2UnitStrc* pUnit); // 0x00463D80
 
 void __fastcall CUNIT_SyncFromServerUnit(D2UnitStrc* pUnit); // 0x00465070
-
-D2SkillsTxt* __fastcall SCMD_GetSkillsTxtRecord(int id); // 0x0045C4B0
 
 
 extern unsigned int gdwBitMasks[]; // 0x006CE268
@@ -523,8 +469,6 @@ D2ActiveRoomStrc* __stdcall DUNGEON_FindRoomBySubtileCoordinates(D2DrlgActStrc* 
 
 
 
-
-extern int gnTimerEnd; // 0x007A7464
 
 
 int __fastcall CUNIT_IsPetSkillTarget(D2UnitStrc* pUnit, D2UnitStrc* pTarget); // 0x00464EC0

@@ -25,6 +25,8 @@
 #include "D2CMPApi.h"
 #include "D2CommonApi3.h"
 #include "D2LanguageNames.h"
+#include "D2ClientApi.h"
+#include "D2GameApi.h"
 // build: symbol _gaszLanguageNames 0x00727A50
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
@@ -102,15 +104,9 @@ extern "C" const char gszEmptyAssertText; // 0x006CC837
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
 
-void __fastcall SOUNDHDR_SetCacheMax(unsigned int nSize); // 0x00481840
-
-void __fastcall GFX_InitGfxTables(int nSize); // 0x00470200
-
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
 
 D2UnitStrc* __fastcall sub_004C52E0(D2UnitStrc* pUnit, int* pTargetX, int* pTargetY); // 0x004C52E0
-
-D2UnitStrc* __fastcall MISSILE_CreateClientMissile(D2MissileStrc* pMissileParams); // 0x004CD540
 
 #pragma pack(push, 1)
 
@@ -136,22 +132,10 @@ struct D2AreaScanFindStrc
 
 
 
-extern D2DataTablesStrc* sgptDataTables; // 0x00744304
-
-
-
 int __fastcall MISSILE_DoSkillWithTempTarget(void* pArg1, int nArg2, int nArg3, int nArg4, int nArg5, int nArg6, int nArg7); // 0x004CA060
 
 
 
-
-extern "C" int __cdecl PLAYER_GetScreenOffsetX(); // 0x0045AFC0
-
-extern "C" int __cdecl PLAYER_GetScreenOffsetY(); // 0x0045AFD0
-
-D2ActiveRoomStrc* __fastcall COLLISION_GetRoomBySubTileCoordinates(D2ActiveRoomStrc* pRoom, int nX, int nY); // 0x00463740
-
-int __fastcall GFX_DrawUnit(D2UnitStrc* pUnit, unsigned int dwColor, int nX, int nY, int nArg, int bOverlay); // 0x00471EC0
 
 
 void __stdcall sub_006488A0_SetDirection(D2DynamicPathStrc* pPath, int nDirection); // 0x006488A0
@@ -319,8 +303,6 @@ bool R00601DC0::sub_00601DC0_IsOpen()
 
 unsigned int __fastcall SEED_RollLimitedRandomNumber(D2SeedStrc* pSeed, int nMax); // 0x0045C390
 
-int __fastcall ITEMS_RollLimitedRandomNumber(D2SeedStrc* pSeed, int nMax);                                  // 0x0045C3E0
-
 // 0x00457300
 void __fastcall SKILLS_InitGfxCaches(D2PoolSystemStrc* pMemPool, int bCelPool)
 {
@@ -356,8 +338,6 @@ void __fastcall SKILLS_ClearUnitActionState(D2PacketUnitRecordStrc* pPacket)
         ITEM_ClearUninterruptableState(pUnit);
     }
 }
-
-int __stdcall OBJECTS_SpawnNothing(int nArg); // 0x00551FF0
 
 int __stdcall SKILLS_Return1(int nArg); // 0x00643880
 
