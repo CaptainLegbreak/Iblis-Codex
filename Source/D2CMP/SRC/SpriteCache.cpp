@@ -13,6 +13,7 @@
 #include "D2CmpCache.h"
 
 #include "D2SpriteCache.h"
+#include "D2CelDataHash.h"
 
 #include "D2FogSystemInfo.h"
 #include "FogApi.h"
@@ -47,8 +48,6 @@ struct D2CmpCacheKeyStrc;
 
 struct D2CmpCacheListEntryStrc;
 
-struct D2CmpCelContextStrc;
-
 struct D2TileListHeaderStrc;
 
 struct D2CmpTileStrc;
@@ -56,8 +55,6 @@ struct D2CmpTileStrc;
 struct D2CmpTileBlockStrc;
 
 struct D2CmpTileLibraryStrc;
-
-struct D2CmpBlockTableAStrc;
 
 struct D2CmpValueObjStrc;
 
@@ -75,17 +72,9 @@ struct D2CelBlockStrc;
 
 struct AsyncData;
 
-struct D2CmpPoolStrc;
-
-struct D2CmpSpriteContextStrc;
-
 struct D2CmpSpriteFileStrc;
 
-struct D2CmpDC6CelStrc;
-
 struct D2CmpSpriteEntryStrc;
-
-struct D2CmpDC6FrameStrc;
 
 
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
@@ -97,7 +86,7 @@ extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(D2CriticalS
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(D2CriticalSectionStrc* pLock); // 0x006CC1FC
 
 
-D2CmpPoolStrc gCmpPool; // 0x0088CAE0
+D2LRUCacheStrc gCmpPool; // 0x0088CAE0
 
 extern void* gpfnTileFreeCallback; // 0x0088CB1C
 
@@ -109,21 +98,15 @@ D2SpriteCacheNodeStrc* __fastcall D2CMPSpriteCacheEvict(D2SpriteCacheStrc* pCach
 
 
 
-struct D2CmpBlockTableAStrc
-{
-    unsigned char data[0x1000];
-    void sub_0060B130_Destroy();                                                                            // 0x0060B130
-};
-
 struct D2CmpValueObjStrc
 {
     char unk0x00[0x2C];
     int nValue;
 };
 
-D2CmpBlockTableAStrc gCmpBlockTableA; // 0x0088CB20
+D2CelDataHashStrc gCmpBlockTableA; // 0x0088CB20
 
-D2CmpBlockTableBStrc gCmpBlockTableB; // 0x0088DB58
+D2CmpGfxHashStrc gCmpBlockTableB; // 0x0088DB58
 
 extern "C" void* __cdecl memset(void* pDst, int nValue, size_t nSize); // 0x00681EF0
 
@@ -159,36 +142,16 @@ int __fastcall CodecDecodeDccData(void* hArg, D2PoolSystemStrc* pMemPool, int nA
 
 void __fastcall D2CMPSpriteCacheResize(D2SpriteCacheStrc* pCache, D2SpriteCacheNodeStrc* pNode, int nDelta, int nArg); // 0x005FF630
 
-D2CmpPoolStrc gCmpTilePool; // 0x0088DB20
+D2LRUCacheStrc gCmpTilePool; // 0x0088DB20
 
 extern int gnCmpTilePoolBlocks; // 0x00741EF8
 
 void __cdecl CodecInitLock(); // 0x0060CD30
 
 
-void __fastcall CelDataHashInit(D2CmpBlockTableAStrc* pTable); // 0x0060AEE0
+void __fastcall GfxHashInit(D2CmpGfxHashStrc* pHash); // 0x0060AAF0
 
-void __fastcall GfxHashInit(D2CmpBlockTableBStrc* pTable); // 0x0060AAF0
-
-void __fastcall D2CMPTileFreePoolEntry(void* pEntry); // 0x005FE1D0
-
-struct D2CelDataHashStrc;
-
-struct D2CelDataHashEntryStrc;
-
-struct D2TilePoolEntryStrc
-{
-    char unk0x00[0x08];
-    D2CelDataHashEntryStrc* pCelData;
-};
-
-struct D2CelDataViewStrc
-{
-    char unk0x00[0x24];
-    int nRef;
-};
-
-void __fastcall CelDataHashRemove(D2PoolSystemStrc* pMemPool, D2CelDataHashStrc* pHash, D2CelDataHashEntryStrc* pEntry); // 0x0060B0B0
+void __fastcall D2CMPTileFreePoolEntry(D2LRUNodeStrc* pNode); // 0x005FE1D0
 
 void __fastcall D2CMPSpriteCacheFreeAll(D2SpriteCacheStrc* pCache); // 0x005FFBE0
 
@@ -247,8 +210,6 @@ extern "C" const char gszNoCompressName[];
 
 extern "C" const char gszDataGlobal[]; // 0x006D4118
 
-struct D2CmpDC6CelStrc { char unk0x00[0x2C]; };
-
 
 int gnCelDataCacheUsedMemory; // 0x0088DB28
 
@@ -277,9 +238,9 @@ extern "C" const char gszMonstersDir[];                                         
 extern "C" const char gszCharsDir[];                                                               // 0x006DCC34
 
 
-static int D2CMPSpriteBuildName(D2CmpSpriteContextStrc* pContext, char* szOut); // 0x005FE2B0
+static int D2CMPSpriteBuildName(D2GfxDataStrc* pContext, char* szOut); // 0x005FE2B0
 
-void __stdcall D2CMPSpriteInitFrames(D2CmpSpriteFileStrc* pFile, D2CmpSpriteContextStrc* pContext, D2CmpSpriteEntryStrc* pEntry);
+void __stdcall D2CMPSpriteInitFrames(D2CmpSpriteFileStrc* pFile, D2GfxDataStrc* pContext, D2CmpSpriteEntryStrc* pEntry);
 
 D2SpriteCacheNodeStrc* __fastcall D2CMPSpriteCacheAlloc(D2SpriteCacheStrc* pCache, unsigned int nSize, unsigned int nKey, int bLocked); // 0x005FFC40
 
@@ -289,21 +250,21 @@ int __stdcall D2CMPSpriteAsyncLoadCallback(void* hArg, int nArg, D2SpriteLoadReq
 
 int __stdcall CelGameDirToFileDir(int nDirection, unsigned int nDirections);                   // 0x00600C90
 
-D2CmpGfxHashEntryStrc* __fastcall GfxHashAdd(D2PoolSystemStrc* pMemPool, D2CmpBlockTableBStrc* pHash, D2CmpSpriteEntryStrc* pEntry, D2CmpSpriteContextStrc* pContext, D2CmpSpriteFileStrc* pFile); // 0x0060ADC0
+D2CmpGfxHashEntryStrc* __fastcall GfxHashAdd(D2PoolSystemStrc* pMemPool, D2CmpGfxHashStrc* pHash, D2CmpSpriteEntryStrc* pEntry, D2GfxDataStrc* pContext, D2CmpSpriteFileStrc* pFile); // 0x0060ADC0
 
-static void* SPRITECACHE_GetCachedDC6Frame(D2CmpSpriteContextStrc* pContext, D2CmpSpriteEntryStrc* pEntry); // 0x005FEC50
+static D2CelStrc* SPRITECACHE_GetCachedDC6Frame(D2GfxDataStrc* pContext, D2CmpSpriteEntryStrc* pEntry); // 0x005FEC50
 
-static int __stdcall D2CMPSpriteReadFrames(D2CmpSpriteContextStrc* pContext, int nDirection, int nFrames, const char* szName, D2CmpSpriteFileStrc* pFile, D2CmpSpriteEntryStrc* pEntry);
+static int __stdcall D2CMPSpriteReadFrames(D2GfxDataStrc* pContext, int nDirection, int nFrames, const char* szName, D2CmpSpriteFileStrc* pFile, D2CmpSpriteEntryStrc* pEntry);
 
 struct D2CmpGfxHashStrc;
 
 int __stdcall D2CMPSpriteCanConvertDirections(int nDirections, int nNewDirections); // 0x00600D30
 
-void* __fastcall GfxHashFind(D2CmpBlockTableBStrc* pHash, D2CmpSpriteContextStrc* pContext, int* pDirection, unsigned int* pFrames, D2CmpSpriteFileStrc* pFile); // 0x0060ACE0
+D2CmpGfxHashEntryStrc* __fastcall GfxHashFind(D2CmpGfxHashStrc* pHash, D2GfxDataStrc* pContext, int* pDirection, unsigned int* pFrames, D2CmpSpriteFileStrc* pFile); // 0x0060ACE0
 
 extern int gbCmpSmallCelCache;                                                                    // 0x0089DB58
 
-static int __stdcall D2CMPSpriteReadFramesAsync(D2CmpSpriteFileStrc* pFile, int nDirection, const char* szName, int nFrames, D2CmpSpriteEntryStrc* pEntry, D2CmpSpriteContextStrc* pContext);
+static int __stdcall D2CMPSpriteReadFramesAsync(D2CmpSpriteFileStrc* pFile, int nDirection, const char* szName, int nFrames, D2CmpSpriteEntryStrc* pEntry, D2GfxDataStrc* pContext);
 
 struct SpriteFile
 {
@@ -318,19 +279,9 @@ struct SpriteFile
     char name[32];
 };
 
-struct HashNode { char pad00[0x20]; D2CmpSpriteEntryStrc* entry; void* link; };
-
-struct HashTable { int unused; };
-
-struct SpriteCache { int unused; };
-
-extern HashTable gtHash; // 0x0088DB58
-
-extern SpriteCache gCache_0089DB60; // 0x0089DB60
-
 int gnWarn; // 0x008ADBB0
 
-extern void* __stdcall CelGetHandle(D2CmpSpriteContextStrc*); // 0x00601840
+D2CelStrc* __stdcall CelGetHandle(D2GfxDataStrc* pCelContext); // 0x00601840
 
 void __fastcall D2CMPSpriteCacheTouch(D2SpriteCacheStrc* pCache, D2SpriteCacheNodeStrc* pNode); // 0x005FF5B0
 
@@ -338,19 +289,7 @@ int __stdcall CelConvertDir(unsigned int nDirection, unsigned int nDirections, i
 
 #define SPRITE_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
 
-extern HashTable gtFileHash; // 0x0088CB20
-
-extern SpriteCache gtFileCache; // 0x0088DB20
-
 unsigned int gaFileOffsets[0x4000]; // 0x0089DBB0
-
-HashNode* __fastcall CelDataHashFind(HashTable*, const char*); // 0x0060AF90
-
-HashNode* __fastcall CelDataHashAdd(void*, HashTable*, int, const char*); // 0x0060B010
-
-void __fastcall LRUCacheTouch(SpriteCache*, void*); // 0x00609380
-
-void* __fastcall LRUCacheAlloc(SpriteCache*, unsigned int, HashNode*); // 0x00609420
 
 int __fastcall CodecLoadTileHeader(const char*, SpriteFile*); // 0x0060BF20
 
@@ -358,7 +297,7 @@ int __fastcall FOG_FOpenFile(const char*, char**); // 0x004068E0
 
 
 
-static SpriteFile* __stdcall D2CMPSpriteLoadFile(D2CmpSpriteContextStrc*, char*, char*); // 0x005FE990
+static SpriteFile* __stdcall D2CMPSpriteLoadFile(D2GfxDataStrc*, char*, char*); // 0x005FE990
 
 static D2SpriteCacheNodeStrc* __stdcall D2CMPSpriteCachePopHead(int bLocked, D2SpriteCacheStrc* pCache); // 0x005FF0F0
 
@@ -366,17 +305,17 @@ static void D2CMPSpriteCacheUnlink(D2SpriteCacheStrc* pCache, D2SpriteCacheNodeS
 
 int gbCmpSmallCelCache; // 0x0089DB58
 
-static int __stdcall D2CMPSpriteLoadDc6CacheEntry(D2CmpSpriteFileStrc* pFile, int nDirection, int nFrames, const char* szName, D2CmpSpriteContextStrc* pContext); // 0x005FFFA0
+static int __stdcall D2CMPSpriteLoadDc6CacheEntry(D2CmpSpriteFileStrc* pFile, int nDirection, int nFrames, const char* szName, D2GfxDataStrc* pContext); // 0x005FFFA0
 
-int __stdcall D2CMPSpriteBuildPath(const char* szName, D2CmpSpriteContextStrc* pContext, char* szOut); // 0x005FE610
+int __stdcall D2CMPSpriteBuildPath(const char* szName, D2GfxDataStrc* pContext, char* szOut); // 0x005FE610
 
-static int __stdcall D2CMPSpriteBuildPath(const char* szName, D2CmpSpriteContextStrc* pContext, char* szOut); // 0x005FE610
+static int __stdcall D2CMPSpriteBuildPath(const char* szName, D2GfxDataStrc* pContext, char* szOut); // 0x005FE610
 
-static void __stdcall D2CMPSpriteInitFrames(D2CmpSpriteFileStrc* pFile, D2CmpSpriteContextStrc* pContext, D2CmpSpriteEntryStrc* pEntry);
+static void __stdcall D2CMPSpriteInitFrames(D2CmpSpriteFileStrc* pFile, D2GfxDataStrc* pContext, D2CmpSpriteEntryStrc* pEntry);
 
-static int __stdcall D2CMPSpriteLoadDc6Entry(D2CmpSpriteFileStrc* pFile, int nArg2, int nArg3, const char* szName, D2CmpSpriteContextStrc* pContext); // 0x005FFE90
+static int __stdcall D2CMPSpriteLoadDc6Entry(D2CmpSpriteFileStrc* pFile, int nArg2, int nArg3, const char* szName, D2GfxDataStrc* pContext); // 0x005FFE90
 
-static void __stdcall D2CMPSpriteLoadConvertedEntry(int nDirection, unsigned int nFrames, char* szName, int bDC6, D2CmpSpriteContextStrc* pContext, D2CmpSpriteFileStrc* pFile, char* szPath); // 0x006000B0
+static void __stdcall D2CMPSpriteLoadConvertedEntry(int nDirection, unsigned int nFrames, char* szName, int bDC6, D2GfxDataStrc* pContext, D2CmpSpriteFileStrc* pFile, char* szPath); // 0x006000B0
 
 // 0x005FE000
 void __fastcall D2CMPTileCacheSetFreeCallback(void* pfnCallback)
@@ -417,9 +356,9 @@ void __stdcall D2CMPGetTileCacheHits(int* pnArg, int* pnCountB, int* pnCountA, i
     *pnArg = gnCmpPoolArg;
     *pnCountA = gnValue_0088CB10;
     *pnCountB = gnValue_0088CB0C;
-    if (gCmpPool.nTotal)
+    if (gCmpPool.nCostLimit)
     {
-        *pnHitPercent = gCmpPool.nHits * 100 / gCmpPool.nTotal;
+        *pnHitPercent = gCmpPool.nCostInUse * 100 / gCmpPool.nCostLimit;
     }
     else
     {
@@ -461,12 +400,12 @@ void __cdecl D2CMPTileCachePreLoadMarkedTiles()
 {
 }
 
-static __forceinline int SpriteCache_FlatPath(char* szOut, const char* szDir, const char* szName, D2CmpSpriteContextStrc* pContext)
+static __forceinline int SpriteCache_FlatPath(char* szOut, const char* szDir, const char* szName, D2GfxDataStrc* pContext)
 {
     if (gbCmpCompressedDataMode)
     {
         wsprintfA(szOut, "%s\\%s.dcc", szDir, szName);
-        pContext->dwGfxFlags |= 1;
+        pContext->dwFlags |= 1;
     }
     else
     {
@@ -499,19 +438,19 @@ void __fastcall SPRITECACHE_SpriteCacheFreeCallback(void* pNode)
         D2_ASSERT(pKey, 0xB5);
         gpfnCmpFreeCallback(pKey->nKeyA, pKey->nKeyC, pKey->nKeyB);
     }
-    GfxHashRemove(gCmpTileCache.pMemPool, (D2CmpGfxHashStrc*)&gCmpBlockTableB, (D2CmpGfxHashEntryStrc*)pNode);
+    GfxHashRemove(gCmpTileCache.pMemPool, &gCmpBlockTableB, (D2CmpGfxHashEntryStrc*)pNode);
 }
 
 // 0x005FE1D0
-void __fastcall D2CMPTileFreePoolEntry(void* pEntry)
+void __fastcall D2CMPTileFreePoolEntry(D2LRUNodeStrc* pNode)
 {
-    D2CelDataViewStrc* pCelData = (D2CelDataViewStrc*)((D2TilePoolEntryStrc*)pEntry)->pCelData;
-    pCelData->nRef = 0;
-    CelDataHashRemove(gCmpTilePool.pMemPool, (D2CelDataHashStrc*)&gCmpBlockTableA, (D2CelDataHashEntryStrc*)pCelData);
+    D2CelDataHashEntryStrc* pCelData = (D2CelDataHashEntryStrc*)pNode->pOwner;
+    pCelData->pNode = 0;
+    CelDataHashRemove(gCmpTilePool.pMemPool, &gCmpBlockTableA, pCelData);
 }
 
 // 0x005FE610
-static int __stdcall D2CMPSpriteBuildPath(const char* szName, D2CmpSpriteContextStrc* pContext, char* szOut)
+static int __stdcall D2CMPSpriteBuildPath(const char* szName, D2GfxDataStrc* pContext, char* szOut)
 {
     if (!*szName)
     {
@@ -519,18 +458,18 @@ static int __stdcall D2CMPSpriteBuildPath(const char* szName, D2CmpSpriteContext
         return 0;
     }
 
-    switch (pContext->nType)
+    switch (pContext->nUnitType)
     {
     case 3:
-        if (!pContext->pName)
+        if (!pContext->szName)
         {
             break;
         }
-        return SpriteCache_FlatPath(szOut, "DATA\\GLOBAL\\MISSILES", pContext->pName, pContext);
+        return SpriteCache_FlatPath(szOut, "DATA\\GLOBAL\\MISSILES", pContext->szName, pContext);
 
     case 4:
     {
-        if (!pContext->pName)
+        if (!pContext->szName)
         {
             break;
         }
@@ -538,7 +477,7 @@ static int __stdcall D2CMPSpriteBuildPath(const char* szName, D2CmpSpriteContext
         if (nMode == 4)
         {
 
-            if (pContext->dwFlags & 2)
+            if (pContext->nFlags & 2)
             {
                 wsprintfA(szOut, gszFmtItemsDc6, "DATA\\GLOBAL", szName);
                 return 1;
@@ -555,7 +494,7 @@ static int __stdcall D2CMPSpriteBuildPath(const char* szName, D2CmpSpriteContext
     }
 
     case 6:
-        if (!(pContext->dwFlags & 2))
+        if (!(pContext->nFlags & 2))
         {
             break;
         }
@@ -572,11 +511,11 @@ static int __stdcall D2CMPSpriteBuildPath(const char* szName, D2CmpSpriteContext
         if (bDcc && !SStrCmpI(szName, "OYTRlitTNhth", 0x7FFFFFFF))
         {
             bDcc = 0;
-            pContext->dwGfxFlags &= ~1;
+            pContext->dwFlags &= ~1;
         }
 
         const char* szDir;
-        switch (pContext->nType)
+        switch (pContext->nUnitType)
         {
         case 0:
             szDir = "DATA\\GLOBAL\\CHARS";
@@ -584,7 +523,7 @@ static int __stdcall D2CMPSpriteBuildPath(const char* szName, D2CmpSpriteContext
 
         case 1:
             szDir = "DATA\\GLOBAL\\MONSTERS";
-            switch (pContext->nIndex)
+            switch (pContext->nUnitIndex)
             {
             case 0xF3: case 0x11C: case 0x14D: case 0x220: case 0x22F: case 0x23A: case 0x2C1: case 0x2C5:
                 if (!pContext->nMode)
@@ -600,7 +539,7 @@ static int __stdcall D2CMPSpriteBuildPath(const char* szName, D2CmpSpriteContext
             break;
 
         case 2:
-            if (pContext->nIndex == 0x156 || pContext->nIndex == 0x233)
+            if (pContext->nUnitIndex == 0x156 || pContext->nUnitIndex == 0x233)
             {
                 bDcc = 0;
             }
@@ -615,17 +554,19 @@ static int __stdcall D2CMPSpriteBuildPath(const char* szName, D2CmpSpriteContext
         char szComponent[4];
         szToken[3] = 0;
         szComponent[3] = 0;
-        szToken[0] = pContext->szToken[0] == ' ' ? 0 : pContext->szToken[0];
-        szToken[1] = pContext->szToken[1] == ' ' ? 0 : pContext->szToken[1];
-        szToken[2] = pContext->szToken[2] == ' ' ? 0 : pContext->szToken[2];
-        szComponent[0] = pContext->szComponent[0] == ' ' ? 0 : pContext->szComponent[0];
-        szComponent[1] = pContext->szComponent[1] == ' ' ? 0 : pContext->szComponent[1];
-        szComponent[2] = pContext->szComponent[2] == ' ' ? 0 : pContext->szComponent[2];
+        const char* szUnitToken = (const char*)&pContext->dwUnitToken;
+        const char* szComponentToken = (const char*)&pContext->dwComponentToken;
+        szToken[0] = szUnitToken[0] == ' ' ? 0 : szUnitToken[0];
+        szToken[1] = szUnitToken[1] == ' ' ? 0 : szUnitToken[1];
+        szToken[2] = szUnitToken[2] == ' ' ? 0 : szUnitToken[2];
+        szComponent[0] = szComponentToken[0] == ' ' ? 0 : szComponentToken[0];
+        szComponent[1] = szComponentToken[1] == ' ' ? 0 : szComponentToken[1];
+        szComponent[2] = szComponentToken[2] == ' ' ? 0 : szComponentToken[2];
 
         if (bDcc)
         {
             wsprintfA(szOut, "%s\\%s\\%s\\%s.dcc", szDir, szToken, szComponent, szName);
-            pContext->dwGfxFlags |= 1;
+            pContext->dwFlags |= 1;
         }
         else
         {
@@ -640,12 +581,12 @@ Fail:
     return 0;
 }
 
-static __forceinline int SpriteCache_IsCompressible(D2CmpSpriteContextStrc* pContext)
+static __forceinline int SpriteCache_IsCompressible(D2GfxDataStrc* pContext)
 {
-    switch (pContext->nType)
+    switch (pContext->nUnitType)
     {
     case 1:
-        switch (pContext->nIndex)
+        switch (pContext->nUnitIndex)
         {
         case 0xF3: case 0x11C: case 0x14D: case 0x220: case 0x22F: case 0x23A: case 0x2C1: case 0x2C5:
             if (!pContext->nMode)
@@ -660,7 +601,7 @@ static __forceinline int SpriteCache_IsCompressible(D2CmpSpriteContextStrc* pCon
         break;
 
     case 2:
-        if (pContext->nIndex == 0x156 || pContext->nIndex == 0x233)
+        if (pContext->nUnitIndex == 0x156 || pContext->nUnitIndex == 0x233)
         {
             return 0;
         }
@@ -671,53 +612,53 @@ static __forceinline int SpriteCache_IsCompressible(D2CmpSpriteContextStrc* pCon
 }
 
 // 0x005FE2B0
-static int D2CMPSpriteBuildName(D2CmpSpriteContextStrc* pContext, char* szOut)
+static int D2CMPSpriteBuildName(D2GfxDataStrc* pContext, char* szOut)
 {
-    switch (pContext->nType)
+    switch (pContext->nUnitType)
     {
     case 4:
     {
-        if (!pContext->pName)
+        if (!pContext->szName)
         {
             *szOut = 0;
             return 0;
         }
-        strcpy(szOut, pContext->pName);
+        strcpy(szOut, pContext->szName);
         return 1;
     }
 
     case 3:
     {
-        if (!pContext->pName)
+        if (!pContext->szName)
         {
             *szOut = 0;
             return 0;
         }
         if (gbCmpCompressedDataMode)
         {
-            pContext->dwGfxFlags |= 1;
+            pContext->dwFlags |= 1;
         }
-        strcpy(szOut, pContext->pName);
+        strcpy(szOut, pContext->szName);
         return 1;
     }
 
     case 6:
     {
-        if (!(pContext->dwFlags & 2))
+        if (!(pContext->nFlags & 2))
         {
             *szOut = 0;
             return 0;
         }
-        if (!pContext->pName)
+        if (!pContext->szName)
         {
             *szOut = 0;
             return 0;
         }
         if (pContext->nOverlay != 0x7A && gbCmpCompressedDataMode)
         {
-            pContext->dwGfxFlags |= 1;
+            pContext->dwFlags |= 1;
         }
-        strcpy(szOut, pContext->pName);
+        strcpy(szOut, pContext->szName);
         return 1;
     }
 
@@ -727,16 +668,16 @@ static int D2CMPSpriteBuildName(D2CmpSpriteContextStrc* pContext, char* szOut)
     {
         char* p = szOut;
         unsigned int dw;
-        dw = pContext->dwName[0]; APPEND_CODE(p, dw);
-        dw = pContext->dwName[1]; APPEND_CODE(p, dw);
-        dw = pContext->dwName[2]; APPEND_CODE(p, dw);
-        dw = pContext->dwName[3]; APPEND_CODE(p, dw);
-        dw = pContext->dwName[4]; APPEND_CODE(p, dw);
+        dw = pContext->dwUnitToken; APPEND_CODE(p, dw);
+        dw = pContext->dwComponentToken; APPEND_CODE(p, dw);
+        dw = pContext->dwArmorType; APPEND_CODE(p, dw);
+        dw = pContext->dwModeToken; APPEND_CODE(p, dw);
+        dw = pContext->dwWClassToken; APPEND_CODE(p, dw);
         *p = 0;
 
         if (SpriteCache_IsCompressible(pContext) && gbCmpCompressedDataMode)
         {
-            pContext->dwGfxFlags |= 1;
+            pContext->dwFlags |= 1;
         }
         return 1;
     }
@@ -747,7 +688,7 @@ static int D2CMPSpriteBuildName(D2CmpSpriteContextStrc* pContext, char* szOut)
 }
 
 // 0x005FEC90
-static void __stdcall D2CMPSpriteInitFrames(D2CmpSpriteFileStrc* pFile, D2CmpSpriteContextStrc* pContext, D2CmpSpriteEntryStrc* pEntry)
+static void __stdcall D2CMPSpriteInitFrames(D2CmpSpriteFileStrc* pFile, D2GfxDataStrc* pContext, D2CmpSpriteEntryStrc* pEntry)
 {
     char szName[0x104];
     char szPath[0x104];
@@ -757,26 +698,26 @@ static void __stdcall D2CMPSpriteInitFrames(D2CmpSpriteFileStrc* pFile, D2CmpSpr
     D2_ASSERT(!(pFile->dwFlags & 1), 0x50F);
     D2_ASSERT(!pEntry->bFramesInitialized, 0x512);
 
-    const int nSize = pEntry->nFrames * pEntry->nFramesPerDirection * sizeof(D2CmpDC6CelStrc);
-    D2CmpDC6CelStrc* pCels = (D2CmpDC6CelStrc*)FOG_AllocPool(gCmpTileCache.pMemPool, nSize, ".\\SRC\\SpriteCache.cpp", 0x517, 0);
+    const int nSize = pEntry->nFrames * pEntry->nFramesPerDirection * sizeof(D2CelBlockStrc);
+    D2CelBlockStrc* pCels = (D2CelBlockStrc*)FOG_AllocPool(gCmpTileCache.pMemPool, nSize, ".\\SRC\\SpriteCache.cpp", 0x517, 0);
     memset(pCels, 0, nSize);
 
     char* pData = (char*)FOG_AsyncDataGetBuffer(pEntry->pAsync);
     D2_ASSERT(pData, 0x524);
 
     int nOffset = pEntry->aOffsets[pEntry->nFirstFrame];
-    D2CmpDC6FrameStrc* pFrame;
-    for (unsigned int i = 0; i < (unsigned int)(pEntry->nFrames * pEntry->nFramesPerDirection); ++i, nOffset += pFrame->nLength + pFrame->nOffsetY_14 + 0x23)
+    D2CelStrc* pFrame;
+    for (unsigned int i = 0; i < (unsigned int)(pEntry->nFrames * pEntry->nFramesPerDirection); ++i, nOffset += pFrame->nLength + pFrame->nDataSize + 0x23)
     {
-        pFrame = (D2CmpDC6FrameStrc*)(pData + nOffset);
-        if (pFrame->nFlip != 0 || pFrame->nWidth > 0x100 || pFrame->nHeight > 0x100)
+        pFrame = (D2CelStrc*)(pData + nOffset);
+        if (pFrame->bFlip != 0 || (unsigned int)pFrame->nWidth > 0x100 || (unsigned int)pFrame->nHeight > 0x100)
         {
             D2CMPSpriteBuildName(pContext, szName);
             D2CMPSpriteBuildPath(szName, pContext, szPath);
             D2_ASSERT(0, 0x58C);
         }
 
-        pFrame->pCel = &pCels[i];
+        pFrame->pBlockPixelData = &pCels[i];
     }
 
     pEntry->bFramesInitialized = 1;
@@ -1244,7 +1185,7 @@ void __stdcall D2CMPSpriteCacheInit(D2PoolSystemStrc* pMemPool, unsigned int nMa
 }
 
 // 0x005FEB80
-static void* __stdcall SPRITECACHE_FindDC6Frame(void* pData, D2CmpSpriteContextStrc* pContext, D2CmpDC6HeaderStrc* pHeader)
+static D2CelStrc* __stdcall SPRITECACHE_FindDC6Frame(void* pData, D2GfxDataStrc* pContext, D2CmpDC6HeaderStrc* pHeader)
 {
     if (!pData)
         return 0;
@@ -1254,12 +1195,12 @@ static void* __stdcall SPRITECACHE_FindDC6Frame(void* pData, D2CmpSpriteContextS
         return 0;
 
     int nIndex;
-    D2CmpDC6FrameStrc* pFrame = (D2CmpDC6FrameStrc*)pData;
-    if (pContext->nType == 6 && (pContext->dwFlags & 2))
+    D2CelStrc* pFrame = (D2CelStrc*)pData;
+    if (pContext->nUnitType == 6 && (pContext->nFlags & 2))
         nIndex = CelGameDirToFileDir(pContext->nDirection, pHeader->nDirections - 1);
-    else if (pContext->nType == 2)
+    else if (pContext->nUnitType == 2)
         nIndex = 0;
-    else if (pContext->nType == 4)
+    else if (pContext->nUnitType == 4)
         nIndex = pContext->nDirection;
     else
         nIndex = CelGameDirToFileDir(pContext->nDirection, pHeader->nDirections - 1);
@@ -1274,14 +1215,14 @@ static void* __stdcall SPRITECACHE_FindDC6Frame(void* pData, D2CmpSpriteContextS
     const int nFrame = pContext->nFrame;
     for (int i = 0; i <= nFrame; ++i)
     {
-        pFrame = (D2CmpDC6FrameStrc*)((char*)pData + nOffset);
-        if (pFrame->nFlip != 0)
+        pFrame = (D2CelStrc*)((char*)pData + nOffset);
+        if (pFrame->bFlip != 0)
             return 0;
-        if (pFrame->nWidth > 0x100)
+        if ((unsigned int)pFrame->nWidth > 0x100)
             return 0;
-        if (pFrame->nHeight > 0x100)
+        if ((unsigned int)pFrame->nHeight > 0x100)
             return 0;
-        nOffset += pFrame->nLength + pFrame->nOffsetY_14 + 0x23;
+        nOffset += pFrame->nLength + pFrame->nDataSize + 0x23;
         if (nOffset < 0)
             return 0;
     }
@@ -1290,7 +1231,7 @@ static void* __stdcall SPRITECACHE_FindDC6Frame(void* pData, D2CmpSpriteContextS
 }
 
 // 0x005FEC50
-static void* SPRITECACHE_GetCachedDC6Frame(D2CmpSpriteContextStrc* pContext, D2CmpSpriteEntryStrc* pEntry)
+static D2CelStrc* SPRITECACHE_GetCachedDC6Frame(D2GfxDataStrc* pContext, D2CmpSpriteEntryStrc* pEntry)
 {
     if (pEntry && pEntry->pAsync)
     {
@@ -1309,7 +1250,7 @@ static void* SPRITECACHE_GetCachedDC6Frame(D2CmpSpriteContextStrc* pContext, D2C
 }
 
 // 0x005FFE90
-static int __stdcall D2CMPSpriteLoadDc6Entry(D2CmpSpriteFileStrc* pFile, int nArg2, int nArg3, const char* szName, D2CmpSpriteContextStrc* pContext)
+static int __stdcall D2CMPSpriteLoadDc6Entry(D2CmpSpriteFileStrc* pFile, int nArg2, int nArg3, const char* szName, D2GfxDataStrc* pContext)
 {
     if (!pFile)
         return 0;
@@ -1320,16 +1261,16 @@ static int __stdcall D2CMPSpriteLoadDc6Entry(D2CmpSpriteFileStrc* pFile, int nAr
 
     D2CmpSpriteEntryStrc* pEntry = pHolder->pEntry;
     memset(pEntry, 0, sizeof(D2CmpSpriteEntryStrc));
-    pEntry->nType = pContext->nType;
-    pEntry->nArg0C = pContext->dwName[0];
-    pEntry->nArg18 = pContext->dwName[3];
-    pEntry->nArg10 = pContext->dwName[1];
-    pEntry->nArg14 = pContext->dwName[2];
-    pEntry->nArg1C = pContext->dwName[4];
+    pEntry->nType = pContext->nUnitType;
+    pEntry->nArg0C = pContext->dwUnitToken;
+    pEntry->nArg18 = pContext->dwModeToken;
+    pEntry->nArg10 = pContext->dwComponentToken;
+    pEntry->nArg14 = pContext->dwArmorType;
+    pEntry->nArg1C = pContext->dwWClassToken;
     pEntry->pHolder = pHolder;
     if (!(pFile->dwFlags & 1))
     {
-        pEntry->nArg08 = pContext->nIndex;
+        pEntry->nArg08 = pContext->nUnitIndex;
         pEntry->nArg04 = pContext->nMode;
         D2CMPSpriteReadFrames(pContext, nArg2, nArg3, szName, pFile, pEntry);
     }
@@ -1347,28 +1288,28 @@ static int __stdcall D2CMPSpriteLoadDc6Entry(D2CmpSpriteFileStrc* pFile, int nAr
     if (!pEntry->bFramesInitialized)
         D2CMPSpriteInitFrames(pFile, pContext, pEntry);
 
-    pContext->pFrame = SPRITECACHE_GetCachedDC6Frame(pContext, pEntry);
-    return pContext->pFrame != 0;
+    pContext->pCel = SPRITECACHE_GetCachedDC6Frame(pContext, pEntry);
+    return pContext->pCel != 0;
 }
 
 // 0x005FFFA0
-static int __stdcall D2CMPSpriteLoadDc6CacheEntry(D2CmpSpriteFileStrc* pFile, int nDirection, int nFrames, const char* szName, D2CmpSpriteContextStrc* pContext)
+static int __stdcall D2CMPSpriteLoadDc6CacheEntry(D2CmpSpriteFileStrc* pFile, int nDirection, int nFrames, const char* szName, D2GfxDataStrc* pContext)
 {
     D2SpriteCacheNodeStrc* pHolder = D2CMPSpriteCacheAlloc(&gCmpTileCache, sizeof(D2CmpSpriteEntryStrc), 0, 1);
     if (pHolder)
     {
         D2CmpSpriteEntryStrc* pEntry = pHolder->pEntry;
         memset(pEntry, 0, sizeof(D2CmpSpriteEntryStrc));
-        pEntry->nArg0C = pContext->dwName[0];
-        pEntry->nArg18 = pContext->dwName[3];
-        pEntry->nArg10 = pContext->dwName[1];
-        pEntry->nArg14 = pContext->dwName[2];
-        pEntry->nArg1C = pContext->dwName[4];
+        pEntry->nArg0C = pContext->dwUnitToken;
+        pEntry->nArg18 = pContext->dwModeToken;
+        pEntry->nArg10 = pContext->dwComponentToken;
+        pEntry->nArg14 = pContext->dwArmorType;
+        pEntry->nArg1C = pContext->dwWClassToken;
         pEntry->pHolder = pHolder;
         int nSize = 0;
         if (!(pFile->dwFlags & 1))
         {
-            pEntry->nArg08 = pContext->nIndex;
+            pEntry->nArg08 = pContext->nUnitIndex;
             pEntry->nArg04 = pContext->nMode;
             nSize = D2CMPSpriteReadFramesAsync(pFile, nDirection, szName, nFrames, pEntry, pContext);
             if (nSize != -1)
@@ -1419,7 +1360,7 @@ int __stdcall D2CMPSpriteAsyncLoadCallback(void* hArg, int nArg, D2SpriteLoadReq
 }
 
 // 0x005FF760
-static int __stdcall D2CMPSpriteReadFrames(D2CmpSpriteContextStrc* pContext, int nDirection, int nFrames, const char* szName, D2CmpSpriteFileStrc* pFile, D2CmpSpriteEntryStrc* pEntry)
+static int __stdcall D2CMPSpriteReadFrames(D2GfxDataStrc* pContext, int nDirection, int nFrames, const char* szName, D2CmpSpriteFileStrc* pFile, D2CmpSpriteEntryStrc* pEntry)
 {
     char szGfxName[0x104];
     char szGfxPath[0x104];
@@ -1431,7 +1372,7 @@ static int __stdcall D2CMPSpriteReadFrames(D2CmpSpriteContextStrc* pContext, int
 
     int nStart;
     int nEnd;
-    if ((pContext->nType == 6 && (pContext->dwFlags & 2)) || pContext->nType == 3)
+    if ((pContext->nUnitType == 6 && (pContext->nFlags & 2)) || pContext->nUnitType == 3)
     {
         if (nFrames != 1)
         {
@@ -1441,19 +1382,19 @@ static int __stdcall D2CMPSpriteReadFrames(D2CmpSpriteContextStrc* pContext, int
         nStart = CelGameDirToFileDir(pContext->nDirection, pFile->nDirections);
         nEnd = nStart + 1;
     }
-    else if (pContext->nType == 2)
+    else if (pContext->nUnitType == 2)
     {
         nStart = 0;
         nEnd = 1;
     }
-    else if (pContext->nType == 4)
+    else if (pContext->nUnitType == 4)
     {
         nStart = pContext->nDirection;
         nEnd = nStart + 1;
     }
     else
     {
-        if (pContext->nType == 1 && nFrames == 1)
+        if (pContext->nUnitType == 1 && nFrames == 1)
         {
             nStart = CelGameDirToFileDir(pContext->nDirection, pFile->nDirections);
         }
@@ -1517,7 +1458,7 @@ static int __stdcall D2CMPSpriteReadFrames(D2CmpSpriteContextStrc* pContext, int
 
 // 0x005FFA20
 
-static int __stdcall D2CMPSpriteReadFramesAsync(D2CmpSpriteFileStrc* pFile, int nDirection, const char* szName, int nFrames, D2CmpSpriteEntryStrc* pEntry, D2CmpSpriteContextStrc* pContext)
+static int __stdcall D2CMPSpriteReadFramesAsync(D2CmpSpriteFileStrc* pFile, int nDirection, const char* szName, int nFrames, D2CmpSpriteEntryStrc* pEntry, D2GfxDataStrc* pContext)
 {
     D2_ASSERT(pFile, 0x38F);
     D2_ASSERT(pEntry, 0x390);
@@ -1525,9 +1466,9 @@ static int __stdcall D2CMPSpriteReadFramesAsync(D2CmpSpriteFileStrc* pFile, int 
 
     unsigned int nStart = 0;
     unsigned int nEnd = 0;
-    if (pContext->nType == 1 || pContext->nType == 0)
+    if (pContext->nUnitType == 1 || pContext->nUnitType == 0)
     {
-        if (pContext->nType == 1 && nFrames == 1 && pFile->nDirections != 1)
+        if (pContext->nUnitType == 1 && nFrames == 1 && pFile->nDirections != 1)
         {
             return -1;
         }
@@ -1645,13 +1586,13 @@ D2SpriteCacheNodeStrc* __fastcall D2CMPSpriteCacheAlloc(D2SpriteCacheStrc* pCach
     return pNode;
 }
 
-static __forceinline int SpriteCache_ShouldConvert(D2CmpSpriteContextStrc* pContext, int nDirection, unsigned int nFrames)
+static __forceinline int SpriteCache_ShouldConvert(D2GfxDataStrc* pContext, int nDirection, unsigned int nFrames)
 {
     unsigned int bConvert = 1;
-    if (!(pContext->nType == 6 && (pContext->dwFlags & 2)))
+    if (!(pContext->nUnitType == 6 && (pContext->nFlags & 2)))
     {
-        if (!pContext->nType
-            && (!(pContext->dwFlags & 8) || !pContext->nMode || pContext->nMode == 0x11 || gbCmpSmallCelCache))
+        if (!pContext->nUnitType
+            && (!(pContext->nFlags & 8) || !pContext->nMode || pContext->nMode == 0x11 || gbCmpSmallCelCache))
         {
             bConvert = 0;
         }
@@ -1666,30 +1607,30 @@ static __forceinline int SpriteCache_ShouldConvert(D2CmpSpriteContextStrc* pCont
 }
 
 // 0x005FE990
-static SpriteFile* __stdcall D2CMPSpriteLoadFile(D2CmpSpriteContextStrc* context, char* name, char* path)
+static SpriteFile* __stdcall D2CMPSpriteLoadFile(D2GfxDataStrc* context, char* name, char* path)
 {
     SpriteFile* file = 0;
     *path = 0;
     if (!D2CMPSpriteBuildName(context, name))
         return 0;
-    HashNode* node = CelDataHashFind(&gtFileHash, name);
+    D2CelDataHashEntryStrc* node = CelDataHashFind(&gCmpBlockTableA, name);
     if (node)
     {
-        LRUCacheTouch(&gtFileCache, node->link);
-        file = *(SpriteFile**)node->link;
+        LRUCacheTouch(&gCmpTilePool, node->pNode);
+        file = (SpriteFile*)node->pNode->pData;
     }
     else
     {
         if (!D2CMPSpriteBuildPath(name, context, path))
             return 0;
-        node = CelDataHashAdd((void*)gtFileCache.unused, &gtFileHash, 0, name);
+        node = CelDataHashAdd(gCmpTilePool.pMemPool, &gCmpBlockTableA, 0, name);
         SPRITE_ASSERT(node, 0x413);
-        node->link = LRUCacheAlloc(&gtFileCache, 0xC0, node);
-        SPRITE_ASSERT(node->link, 0x418);
-        file = *(SpriteFile**)node->link;
+        node->pNode = LRUCacheAlloc(&gCmpTilePool, 0xC0, node);
+        SPRITE_ASSERT(node->pNode, 0x418);
+        file = (SpriteFile*)node->pNode->pData;
         memset(file, 0, 0xC0);
         strcpy(file->name, name);
-        if (*(unsigned char*)&context->dwGfxFlags & 1)
+        if (context->dwFlags & 1)
         {
             if (!CodecLoadTileHeader(path, file))
                 *(unsigned char*)&file->flags |= 1;
@@ -1730,7 +1671,7 @@ static SpriteFile* __stdcall D2CMPSpriteLoadFile(D2CmpSpriteContextStrc* context
 }
 
 // 0x006000B0
-static void __stdcall D2CMPSpriteLoadConvertedEntry(int nDirection, unsigned int nFrames, char* szName, int bDC6, D2CmpSpriteContextStrc* pContext, D2CmpSpriteFileStrc* pFile, char* szPath)
+static void __stdcall D2CMPSpriteLoadConvertedEntry(int nDirection, unsigned int nFrames, char* szName, int bDC6, D2GfxDataStrc* pContext, D2CmpSpriteFileStrc* pFile, char* szPath)
 {
     if (!pFile || !pContext)
     {
@@ -1775,14 +1716,14 @@ static void __stdcall D2CMPSpriteLoadConvertedEntry(int nDirection, unsigned int
 }
 
 // 0x006001F0
-int __stdcall D2CMPSpriteValidate(D2CmpSpriteContextStrc* context, int async, int flags)
+int __stdcall D2CMPSpriteValidate(D2GfxDataStrc* context, int async, int flags)
 {
     if (!context)
         return 0;
-    context->pFrame = 0;
-    if (context->pCel)
+    context->pCel = 0;
+    if (context->pCelFile)
     {
-        context->pFrame = CelGetHandle(context);
+        context->pCel = CelGetHandle(context);
         return 1;
     }
     char name[0x104];
@@ -1790,16 +1731,16 @@ int __stdcall D2CMPSpriteValidate(D2CmpSpriteContextStrc* context, int async, in
     SpriteFile* file = D2CMPSpriteLoadFile(context, name, path);
     unsigned int index = 0;
     unsigned int count = 0;
-    HashNode* node = (HashNode*)GfxHashFind(&gCmpBlockTableB, context, (int*)&index, &count, (D2CmpSpriteFileStrc*)file);
+    D2CmpGfxHashEntryStrc* node = GfxHashFind(&gCmpBlockTableB, context, (int*)&index, &count, (D2CmpSpriteFileStrc*)file);
     int result = 1;
     int loaded = 0;
     if (count > 1 && index > 0)
     {
         if (node)
         {
-            if (!node->entry->pAsync)
+            if (!node->pInfo->pAsync)
                 return 0;
-            loaded = FOG_AsyncDataTestLoaded(node->entry->pAsync);
+            loaded = FOG_AsyncDataTestLoaded(node->pInfo->pAsync);
         }
         if (!node || !loaded)
         {
@@ -1807,7 +1748,7 @@ int __stdcall D2CMPSpriteValidate(D2CmpSpriteContextStrc* context, int async, in
             {
                 const unsigned int directions = file->directions;
                 unsigned int frameDirection = (unsigned int)context->nDirection * directions;
-                const int directionFlags = *(unsigned char*)&context->dwFlags & 4;
+                const int directionFlags = context->nFlags & 4;
                 frameDirection >>= 6;
                 unsigned int direction = CelConvertDir(frameDirection, directions, count, directionFlags);
                 if (file->directions > 1)
@@ -1815,22 +1756,22 @@ int __stdcall D2CMPSpriteValidate(D2CmpSpriteContextStrc* context, int async, in
                 else
                     direction = 1;
                 context->nDirection = direction;
-                node = (HashNode*)GfxHashFind(&gCmpBlockTableB, context, (int*)&index, &count, (D2CmpSpriteFileStrc*)file);
+                node = GfxHashFind(&gCmpBlockTableB, context, (int*)&index, &count, (D2CmpSpriteFileStrc*)file);
             }
         }
     }
     if (node)
     {
-        D2CmpSpriteEntryStrc* entry = node->entry;
+        D2CmpSpriteEntryStrc* entry = node->pInfo;
         if (!entry || (entry->nFlags & 1) || !entry->pAsync)
             return 0;
         if (async)
             return FOG_AsyncDataTestLoaded(entry->pAsync) != 0;
-        D2CMPSpriteCacheTouch(&gCmpTileCache, (D2SpriteCacheNodeStrc*)node->link);
+        D2CMPSpriteCacheTouch(&gCmpTileCache, node->pHolder);
         if (entry->bFramesInitialized == 0)
             D2CMPSpriteInitFrames((D2CmpSpriteFileStrc*)file, context, entry);
-        context->pFrame = SPRITECACHE_GetCachedDC6Frame(context, entry);
-        if (!context->pFrame)
+        context->pCel = SPRITECACHE_GetCachedDC6Frame(context, entry);
+        if (!context->pCel)
         {
             if (!gnWarn)
                 gnWarn = 1;
@@ -1857,12 +1798,12 @@ int __stdcall D2CMPSpriteValidate(D2CmpSpriteContextStrc* context, int async, in
 }
 
 // 0x006004E0
-int __stdcall D2CMPSpriteRequest(D2CmpSpriteContextStrc* context)
+int __stdcall D2CMPSpriteRequest(D2GfxDataStrc* context)
 {
     SPRITE_ASSERT(context, 0x770);
-    if (context->pCel)
+    if (context->pCelFile)
     {
-        context->pFrame = CelGetHandle(context);
+        context->pCel = CelGetHandle(context);
         return 1;
     }
     char name[0x104];
@@ -1872,18 +1813,18 @@ int __stdcall D2CMPSpriteRequest(D2CmpSpriteContextStrc* context)
         return 0;
     unsigned int index = 0;
     unsigned int count = 0;
-    HashNode* node = (HashNode*)GfxHashFind((D2CmpBlockTableBStrc*)&gtHash, context, (int*)&index, &count, (D2CmpSpriteFileStrc*)file);
+    D2CmpGfxHashEntryStrc* node = GfxHashFind(&gCmpBlockTableB, context, (int*)&index, &count, (D2CmpSpriteFileStrc*)file);
     if (node)
     {
-        if (*(unsigned char*)&node->entry->nFlags & 1)
-            context->dwGfxFlags |= 4;
+        if (*(unsigned char*)&node->pInfo->nFlags & 1)
+            context->dwFlags |= 4;
         return 1;
     }
     if (count > 1 && index > 0 && !(file->flags & 1))
     {
         const unsigned int directions = file->directions;
         unsigned int frameDirection = (unsigned int)context->nDirection * directions;
-        const int directionFlags = *(unsigned char*)&context->dwFlags & 4;
+        const int directionFlags = context->nFlags & 4;
         frameDirection >>= 6;
         unsigned int direction = CelConvertDir(frameDirection, directions, count, directionFlags);
         if (file->directions > 1)
@@ -1891,7 +1832,7 @@ int __stdcall D2CMPSpriteRequest(D2CmpSpriteContextStrc* context)
         else
             direction = 1;
         context->nDirection = direction;
-        SPRITE_ASSERT((HashNode*)GfxHashFind((D2CmpBlockTableBStrc*)&gtHash, context, (int*)&index, &count, (D2CmpSpriteFileStrc*)file), 0x7AB);
+        SPRITE_ASSERT(GfxHashFind(&gCmpBlockTableB, context, (int*)&index, &count, (D2CmpSpriteFileStrc*)file), 0x7AB);
         SPRITE_ASSERT(!index, 0x7AC);
     }
     if (!path[0] && !D2CMPSpriteBuildPath(name, context, path))

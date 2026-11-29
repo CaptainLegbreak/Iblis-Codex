@@ -801,7 +801,7 @@ int __fastcall GDICORE_DrawImage(void* pData, int nX, int nY, unsigned int dwGam
     if (nDrawMode == 7)
         pGammaTable = gpGfxPaletteView->pRemap;
 
-    CelDraw((D2CmpCelContextStrc*)pContext, nX, nY, gnGdiOriginX, gnModeWidth,
+    CelDraw(pContext, nX, nY, gnGdiOriginX, gnModeWidth,
         gpScreenBuffer_007C9154, gnRenderHeight, gnRenderWidth, (int)pGammaTable, nCaps, (int)pPalette);
     return 1;
 }
@@ -829,7 +829,7 @@ int __fastcall GDICORE_CelDrawColor(void* pData, int nX, int nY, unsigned int dw
         if (nPalette)
             pPaletteTable = gpGfxPaletteView->pStandardShiftPalettes[nPalette];
 
-        CelDraw((D2CmpCelContextStrc*)pContext, nX, nY, gnGdiOriginX, gnModeWidth,
+        CelDraw(pContext, nX, nY, gnGdiOriginX, gnModeWidth,
             gpScreenBuffer_007C9154, gnRenderHeight, gnRenderWidth, (int)pGammaTable, nCaps, (int)pPaletteTable);
     }
     return 1;

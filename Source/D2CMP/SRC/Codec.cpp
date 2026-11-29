@@ -1,6 +1,7 @@
 #include "D2CMP.h"
 
 #include "D2CmpTypes.h"
+#include "D2CmpCelFile.h"
 
 #include "D2CmpCache.h"
 
@@ -87,7 +88,7 @@ extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(D2CriticalS
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(D2CriticalSectionStrc* pLock);        // 0x006CC214
 
 
-int __fastcall CodecEncodeSprite(D2DccFrameStrc* pFrame, D2Dc6FrameStrc* pHeader, unsigned char* pDst); // 0x0060BDB0
+int __fastcall CodecEncodeSprite(D2DccFrameStrc* pFrame, D2CelStrc* pHeader, unsigned char* pDst); // 0x0060BDB0
 
 extern D2CriticalSectionStrc gtCodecLock;                                                          // 0x008F03CC
 
@@ -476,7 +477,7 @@ void sub_M123_Emit_0060BD90(D2CmpByteRunStrc* pRun, const unsigned char* pTable)
 }
 
 // 0x0060BDB0
-int __fastcall CodecEncodeSprite(D2SpritePixelsStrc* sprite,D2Dc6FrameStrc* cel,unsigned char* output)
+int __fastcall CodecEncodeSprite(D2SpritePixelsStrc* sprite,D2CelStrc* cel,unsigned char* output)
 {
  unsigned char* dest=output;
  unsigned char* row=sprite->pixels;
@@ -510,7 +511,7 @@ int __fastcall CodecEncodeSprite(D2SpritePixelsStrc* sprite,D2Dc6FrameStrc* cel,
   ++y;
   row+=step;
  }
- if(dest!=cel->abData+cel->nLength) {
+ if(dest!=cel->data+cel->nLength) {
   LOGMANAGER_WriteLogLine("Sprite Decompression Error");
   return 0;
  }
@@ -850,16 +851,16 @@ int __fastcall CodecDecodeDccData(unsigned char* pData, D2PoolSystemStrc* pMemPo
                     if (tIt.nFrame != nPrevFrame)
                     {
                         D2DccFrameStrc* pDone = &gatDccFrames[nPrevFrame];
-                        D2Dc6FrameStrc* pHeader = (D2Dc6FrameStrc*)pOut;
-                        pHeader->nFlip = pDone->nVar0;
+                        D2CelStrc* pHeader = (D2CelStrc*)pOut;
+                        pHeader->bFlip = pDone->nVar0;
                         pHeader->nWidth = pDone->nWidth;
                         pHeader->nHeight = pDone->nHeight;
                         pHeader->nXOffset = pDone->nXOffset;
                         pHeader->nYOffset = pDone->nYOffset;
                         pHeader->nLength = pDone->nCodedBytes;
-                        pHeader->nExtraLength = 0;
-                        pHeader->nNextBlock = 0;
-                        if (!CodecEncodeSprite(pDone, pHeader, pHeader->abData))
+                        pHeader->nDataSize = 0;
+                        pHeader->pBlockPixelData = 0;
+                        if (!CodecEncodeSprite(pDone, pHeader, pHeader->data))
                         {
                             char szError[0x200];
                             LOGMANAGER_WriteLogLine("Sprite Decompression Error -- File:%s", szFile);
@@ -867,7 +868,7 @@ int __fastcall CodecDecodeDccData(unsigned char* pData, D2PoolSystemStrc* pMemPo
                             FOG_DisplayHalt("", sub_00408090(), 0x660);
                             exit(-1);
                         }
-                        pOut += pHeader->nLength + pHeader->nExtraLength + 0x23;
+                        pOut += pHeader->nLength + pHeader->nDataSize + 0x23;
                         nPrevFrame = tIt.nFrame;
                     }
                 }
