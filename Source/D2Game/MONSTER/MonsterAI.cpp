@@ -100,7 +100,7 @@ D2SkillsTxt* __fastcall SCMD_GetSkillsTxtRecord(int nSkillId); // 0x0045C4B0
 void __fastcall D2GAME_SetSkills(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel, int bRemove); // 0x0056DEB0
 
 
-void __fastcall FOG_FreeServerMemory(D2PoolSystemStrc* pMemPool, void* pMemory, const char* szFile, int nLine, int n0); // 0x0040B480
+int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char* szFile, int nLine, int n0); // 0x0040B480
 
 int __fastcall GAME_GetUnitGUID(D2UnitStrc* pUnit); // 0x00451F50
 
@@ -300,11 +300,11 @@ void __fastcall MONSTERAI_FreeMonsterInteract(D2GameStrc* pGame, D2MonsterIntera
     while (pInteractInfo)
     {
         D2InteractInfoStrc* pNext = pInteractInfo->pNext;
-        FOG_FreeServerMemory(pGame->pMemoryPool, pInteractInfo, ".\\MONSTER\\MonsterAI.cpp", 392, 0);
+        FOG_FreePool(pGame->pMemoryPool, pInteractInfo, ".\\MONSTER\\MonsterAI.cpp", 392, 0);
         pInteractInfo = pNext;
     }
 
-    FOG_FreeServerMemory(pGame->pMemoryPool, pMonInteract, ".\\MONSTER\\MonsterAI.cpp", 395, 0);
+    FOG_FreePool(pGame->pMemoryPool, pMonInteract, ".\\MONSTER\\MonsterAI.cpp", 395, 0);
 }
 
 // 0x00572C10
@@ -448,7 +448,7 @@ void __fastcall MONSTERAI_RemoveInteractInfoFor(D2GameStrc* pGame, D2UnitStrc* p
             {
                 pPrevious->pNext = pInteractInfo->pNext;
             }
-            FOG_FreeServerMemory(pGame->pMemoryPool, pInteractInfo, ".\\MONSTER\\MonsterAI.cpp", 553, 0);
+            FOG_FreePool(pGame->pMemoryPool, pInteractInfo, ".\\MONSTER\\MonsterAI.cpp", 553, 0);
             return;
         }
 
@@ -879,7 +879,7 @@ void __fastcall MONSTERAI_CloseNpcInteractions(D2GameStrc* pGame, D2UnitStrc* pM
             pCallback(pInteractInfo->pUnit);
         }
 
-        FOG_FreeServerMemory(pGame->pMemoryPool, pInteractInfo, ".\\MONSTER\\MonsterAI.cpp", 875, 0);
+        FOG_FreePool(pGame->pMemoryPool, pInteractInfo, ".\\MONSTER\\MonsterAI.cpp", 875, 0);
         pInteractInfo = pNext;
     }
 

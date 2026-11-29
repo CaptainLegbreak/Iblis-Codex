@@ -65,7 +65,7 @@ struct D2MapAIStrc;
 
 struct D2DataTablesStrc;
 
-void __fastcall FOG_FreeServerMemory(D2PoolSystemStrc* pMemPool, void* pMemory, const char* szFile, int nLine, int n0); // 0x0040B480
+int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char* szFile, int nLine, int n0); // 0x0040B480
 
 #include "D2GameFuncs.h"
 #include "D2CommonApi2.h"
@@ -102,7 +102,7 @@ extern "C" const char gszSUnitInactiveSourceFile[]; // 0x006E0BC8
 int __fastcall AITHINK_GetSpecialStateFromAiControl(D2AiControlStrc* pAiControl); // 0x005B0D60
 
 
-int __fastcall MONSTERUNIQUE_CheckMonTypeFlag(D2UnitStrc* pUnit, int nFlag); // 0x005A0180
+extern "C" int __fastcall MONSTERUNIQUE_CheckMonTypeFlag(D2UnitStrc* pUnit, unsigned short wMask); // 0x005A0180
 
 
 void __fastcall QUESTS_SetGoldenBirdSpawn(D2GameStrc* pGame, D2UnitStrc* pUnit); // 0x00544F20
@@ -217,7 +217,7 @@ static inline void SUNITINACTIVE_FreeInactiveMonsterNode(D2GameStrc* pGame, D2In
     {
         DRLGPRESET_FreeMapAI(pGame->pMemoryPool, pInactiveMonsterNode->pMapAI);
     }
-    FOG_FreeServerMemory(pGame->pMemoryPool, pInactiveMonsterNode, ".\\UNIT\\SUnitInactive.cpp", 140, 0);
+    FOG_FreePool(pGame->pMemoryPool, pInactiveMonsterNode, ".\\UNIT\\SUnitInactive.cpp", 140, 0);
 }
 
 void __fastcall sub_M105_Emit_00541970(D2GameStrc* pGame, D2InactiveUnitListStrc* pList)
@@ -233,7 +233,7 @@ void __fastcall sub_M105_Emit_00541970(D2GameStrc* pGame, D2InactiveUnitListStrc
                 pPrevious->pNext = pNext;
             else
                 pList->pInactiveItems = pNext;
-            FOG_FreeServerMemory(pGame->pMemoryPool, pCurrent, ".\\UNIT\\SUnitInactive.cpp", 0x723, 0);
+            FOG_FreePool(pGame->pMemoryPool, pCurrent, ".\\UNIT\\SUnitInactive.cpp", 0x723, 0);
         }
         else
         {
@@ -273,7 +273,7 @@ static void __stdcall SUNITINACTIVE_TakeInactiveListNode(D2InactiveUnitNodeStrc*
 
             *ppUnitNode = pList->pInactiveUnits;
             *ppItemNode = pList->pInactiveItems;
-            FOG_FreeServerMemory(pGame->pMemoryPool, pList, ".\\UNIT\\SUnitInactive.cpp", 0xB6, 0);
+            FOG_FreePool(pGame->pMemoryPool, pList, ".\\UNIT\\SUnitInactive.cpp", 0xB6, 0);
             return;
         }
 
@@ -352,7 +352,7 @@ static void __stdcall SUNITINACTIVE_RestoreInactiveItems(D2ActiveRoomStrc* pRoom
             SUNITINACTIVE_RestoreInactiveItem(pGame, pRoom, pItemNode);
         }
 
-        FOG_FreeServerMemory(pGame->pMemoryPool, pItemNode, ".\\UNIT\\SUnitInactive.cpp", 0x126, 0);
+        FOG_FreePool(pGame->pMemoryPool, pItemNode, ".\\UNIT\\SUnitInactive.cpp", 0x126, 0);
         pItemNode = pNext;
     }
 }
@@ -1013,7 +1013,7 @@ fallbackLocation:
         }
 cleanup:
         if (node->pMapAI) DRLGPRESET_FreeMapAI(pGame->pMemoryPool,node->pMapAI);
-        FOG_FreeServerMemory(pGame->pMemoryPool,node,".\\UNIT\\SUnitInactive.cpp",0x8C,0);
+        FOG_FreePool(pGame->pMemoryPool,node,".\\UNIT\\SUnitInactive.cpp",0x8C,0);
     }
 }
 
@@ -1074,7 +1074,7 @@ void __fastcall SUNITINACTIVE_DeleteExpiredItemNodes(D2GameStrc* pGame, int nAct
                     pPrevious->pNext = pNext;
                 else
                     i->pInactiveItems = pNext;
-                FOG_FreeServerMemory(pGame->pMemoryPool, pCurrent, ".\\UNIT\\SUnitInactive.cpp", 0x723, 0);
+                FOG_FreePool(pGame->pMemoryPool, pCurrent, ".\\UNIT\\SUnitInactive.cpp", 0x723, 0);
             }
             else
             {
@@ -1128,7 +1128,7 @@ void __fastcall SUNITINACTIVE_RestoreInactiveUnits(D2GameStrc* pGame,D2ActiveRoo
                     break;
                 }
             }
-            FOG_FreeServerMemory(pGame->pMemoryPool,node,".\\UNIT\\SUnitInactive.cpp",0x15C,0);
+            FOG_FreePool(pGame->pMemoryPool,node,".\\UNIT\\SUnitInactive.cpp",0x15C,0);
         }
         else
         {
@@ -1197,7 +1197,7 @@ void __fastcall SUNITINACTIVE_RestoreInactiveUnits(D2GameStrc* pGame,D2ActiveRoo
             }
             }
 objectDone:
-            FOG_FreeServerMemory(pGame->pMemoryPool,node,".\\UNIT\\SUnitInactive.cpp",0x1C3,0);
+            FOG_FreePool(pGame->pMemoryPool,node,".\\UNIT\\SUnitInactive.cpp",0x1C3,0);
         }
     }
 }
@@ -1335,17 +1335,17 @@ void __fastcall SUNITINACTIVE_FreeInactiveUnitLists(D2GameStrc* pGame)
             {
                 D2InactiveUnitNodeStrc* pUnit = pNextUnit;
                 pNextUnit = pNextUnit->pNext;
-                FOG_FreeServerMemory(pGame->pMemoryPool, pUnit, ".\\UNIT\\SUnitInactive.cpp", 666, 0);
+                FOG_FreePool(pGame->pMemoryPool, pUnit, ".\\UNIT\\SUnitInactive.cpp", 666, 0);
             }
             D2InactiveItemNodeStrc* pItem = pCurrentList->pInactiveItems;
             while (pItem)
             {
                 D2InactiveItemNodeStrc* pNextItem = pItem->pNext;
-                FOG_FreeServerMemory(pGame->pMemoryPool, pItem, ".\\UNIT\\SUnitInactive.cpp", 676, 0);
+                FOG_FreePool(pGame->pMemoryPool, pItem, ".\\UNIT\\SUnitInactive.cpp", 676, 0);
                 pItem = pNextItem;
             }
             SUNITINACTIVE_FreeInactiveMonsters(pGame, pCurrentList);
-            FOG_FreeServerMemory(pGame->pMemoryPool, pCurrentList, ".\\UNIT\\SUnitInactive.cpp", 683, 0);
+            FOG_FreePool(pGame->pMemoryPool, pCurrentList, ".\\UNIT\\SUnitInactive.cpp", 683, 0);
         }
     }
 }
@@ -1396,7 +1396,7 @@ void __fastcall SUNITINACTIVE_DeleteSingleListNode(D2GameStrc* pGame, unsigned s
                 {
                     pPreviousUnitNode->pNext = pInactiveUnitNode->pNext;
                 }
-                FOG_FreeServerMemory(pGame->pMemoryPool, pInactiveUnitNode, ".\\UNIT\\SUnitInactive.cpp", 804, 0);
+                FOG_FreePool(pGame->pMemoryPool, pInactiveUnitNode, ".\\UNIT\\SUnitInactive.cpp", 804, 0);
                 return;
             }
             pPreviousUnitNode = pInactiveUnitNode;

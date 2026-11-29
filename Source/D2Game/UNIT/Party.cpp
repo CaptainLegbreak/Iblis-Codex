@@ -39,7 +39,7 @@ extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 
 void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
 
 
-void __fastcall FOG_FreeServerMemory(D2PoolSystemStrc* pMemPool, void* pMemory, const char* szFile, int nLine, int n0); // 0x0040B480
+int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char* szFile, int nLine, int n0); // 0x0040B480
 
 D2UnitStrc* __fastcall SUNIT_GetServerUnit(D2GameStrc* ptGame, int nUnitType, int nUnitGUID); // 0x00552F60
 
@@ -135,13 +135,13 @@ void __fastcall PARTY_FreePartyControl(D2GameStrc* ptGame)
         while (pPartyNode)
         {
             D2PartyNodeStrc* pNextPartyNode = pPartyNode->pNext;
-            FOG_FreeServerMemory(ptGame->pMemoryPool, pPartyNode, ".\\UNIT\\Party.cpp", 0x3F, 0);
+            FOG_FreePool(ptGame->pMemoryPool, pPartyNode, ".\\UNIT\\Party.cpp", 0x3F, 0);
             pPartyNode = pNextPartyNode;
         }
-        FOG_FreeServerMemory(ptGame->pMemoryPool, pParty, ".\\UNIT\\Party.cpp", 0x43, 0);
+        FOG_FreePool(ptGame->pMemoryPool, pParty, ".\\UNIT\\Party.cpp", 0x43, 0);
         pParty = pNextParty;
     }
-    FOG_FreeServerMemory(ptGame->pMemoryPool, pPartyControl, ".\\UNIT\\Party.cpp", 0x47, 0);
+    FOG_FreePool(ptGame->pMemoryPool, pPartyControl, ".\\UNIT\\Party.cpp", 0x47, 0);
     ptGame->hParty = 0;
 }
 
@@ -205,10 +205,10 @@ static void __stdcall PARTY_FreeParty(D2PartyStrc* pParty, D2GameStrc* pGame)
         PARTYSCREEN_RefreshPartyRelationsAfterLeave(pGame, pMember);
         D2GAME_PACKETS_SendPacket0x8D(pMember, pMember);
         D2PartyNodeStrc* pNext = pNode->pNext;
-        FOG_FreeServerMemory(pGame->pMemoryPool, pNode, ".\\UNIT\\Party.cpp", 162, 0);
+        FOG_FreePool(pGame->pMemoryPool, pNode, ".\\UNIT\\Party.cpp", 162, 0);
         pNode = pNext;
     }
-    FOG_FreeServerMemory(pGame->pMemoryPool, pParty, ".\\UNIT\\Party.cpp", 165, 0);
+    FOG_FreePool(pGame->pMemoryPool, pParty, ".\\UNIT\\Party.cpp", 165, 0);
 }
 
 // 0x00540220
@@ -548,7 +548,7 @@ void __fastcall PARTY_LeaveParty(D2GameStrc* pGame, D2UnitStrc* pUnit)
             }
             PARTYSCREEN_RefreshPartyRelationsAfterLeave(pGame, pUnit);
             D2GAME_PACKETS_SendPacket0x8D(pUnit, pUnit);
-            FOG_FreeServerMemory(pGame->pMemoryPool, pPartyNode, ".\\UNIT\\Party.cpp", 328, 0);
+            FOG_FreePool(pGame->pMemoryPool, pPartyNode, ".\\UNIT\\Party.cpp", 328, 0);
             break;
         }
         pPreviousPartyNode = pPartyNode;

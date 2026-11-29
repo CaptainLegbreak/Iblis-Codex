@@ -78,8 +78,6 @@ struct D2DrlgCoordsStrc;
 
 struct Obj00554100;
 
-struct Obj00554190;
-
 struct D2SkillsTxt;
 
 struct D2MonsterDataStrc;
@@ -155,37 +153,6 @@ struct Obj00554100 {
     unsigned char nValue6C;
 };
 
-struct Obj00554190 {
-    unsigned int dwUnknown00;
-    unsigned int dwUnknown04;
-    unsigned int dwUnknown08;
-    unsigned int dwUnknown0C;
-    unsigned int f_10;
-    unsigned int dwUnknown14;
-    unsigned int dwUnknown18;
-    unsigned int dwUnknown1C;
-    unsigned int dwUnknown20;
-    unsigned int dwUnknown24;
-    unsigned int dwUnknown28;
-    unsigned int dwUnknown2C;
-    unsigned int dwUnknown30;
-    unsigned int dwUnknown34;
-    unsigned int dwUnknown38;
-    unsigned int dwUnknown3C;
-    unsigned int dwUnknown40;
-    unsigned int dwUnknown44;
-    unsigned int dwUnknown48;
-    unsigned int dwUnknown4C;
-    unsigned int dwUnknown50;
-    unsigned int dwUnknown54;
-    unsigned int dwUnknown58;
-    unsigned int dwUnknown5C;
-    unsigned int dwUnknown60;
-    int nValue64;
-    int nValue68;
-    unsigned char nValue6C;
-};
-
 extern D2DataTablesStrc* sgptDataTables; // 0x00744304
 
 extern unsigned int gdwBitMasks[]; // 0x006CE268
@@ -202,7 +169,7 @@ int __fastcall sub_00451F30_TestUnitFlag(D2UnitStrc* pUnit, int nFlag); // 0x004
 void __stdcall D2COMMON_10475_PostStatToStatList(D2UnitStrc* pUnit, D2StatListStrc* pStatList, int bResetFlag); // 0x00626E10
 
 
-void __stdcall STATLIST_SetStat(D2StatListStrc* pStatList, int nStatId, int nValue, int nLayer); // 0x00627150
+void __stdcall STATLIST_SetStatIfListIsValid(D2StatListStrc* pStatList, int nStatId, int nValue, int nLayer); // 0x00627150
 
 typedef int (__fastcall* EventTimerCallback)(D2GameStrc* pGame, D2UnitStrc* pUnit, int nEventType, int a4, int a5);
 
@@ -248,7 +215,7 @@ void __fastcall D2GAME_ITEMS_UpdateTransferredProperties(D2GameStrc* pGame, D2Un
 
 int __stdcall UNITS_GetInventoryRecordId(D2UnitStrc* pUnit, unsigned char nInvPage, int bLoD); // 0x00621050
 
-unsigned char __stdcall ITEMS_GetInvPage(D2UnitStrc* pItem); // 0x00628250
+char __stdcall ITEMS_GetInventoryPage(D2UnitStrc* pItem); // 0x00628250
 
 
 void __stdcall sub_0063BE30(D2InventoryStrc* pInventory, int nBodyLoc); // 0x0063BE30
@@ -879,7 +846,7 @@ void __fastcall SUNIT_ValidateTargetUnit(D2GameStrc* pGame, D2UnitStrc* pUnit)
     D2UnitStrc* pTarget = SUNIT_GetServerUnit(pGame, nTargetType, nTargetGUID);
     if (pTarget != PATH_GetTargetUnit(pPath))
     {
-        PATH_SetTargetUnit(pPath, 0);
+        PATH_SetPathTarget(pPath, 0);
     }
 
     if (!pTarget || pTarget->dwUnitType != UNIT_ITEM)
@@ -890,7 +857,7 @@ void __fastcall SUNIT_ValidateTargetUnit(D2GameStrc* pGame, D2UnitStrc* pUnit)
     const int nAnimMode = pTarget->dwAnimMode;
     if (nAnimMode == IMODE_INBELT || nAnimMode == IMODE_EQUIP)
     {
-        PATH_SetTargetUnit(pPath, 0);
+        PATH_SetPathTarget(pPath, 0);
     }
 }
 
@@ -1599,10 +1566,10 @@ void __stdcall SUNIT_SetInteractInfo(D2UnitStrc* pUnit, int nInteractUnitType, i
 }
 
 // 0x00554190
-__declspec(dllexport) void __stdcall SUNIT_ResetInteractInfo(Obj00554190* pObj) {
-    pObj->nValue64 = -1;
-    pObj->nValue68 = 6;
-    pObj->nValue6C = 0;
+__declspec(dllexport) void __stdcall SUNIT_ResetInteractInfo(D2UnitStrc* pUnit) {
+    pUnit->dwInteractGUID = -1;
+    pUnit->dwInteractType = 6;
+    pUnit->nInteract = 0;
 }
 
 // 0x005541B0
@@ -1941,7 +1908,7 @@ void __fastcall SUNIT_Restore(D2GameStrc* ptGame, D2UnitStrc* hUnit, D2ActiveRoo
         if (hUnit->dwAnimMode == PLRMODE_DEAD || hUnit->dwAnimMode == PLRMODE_DEATH)
         {
             PATH_RemoveCollisionFootprintForUnit(hUnit, 1);
-            sub_00649190_SetPathMode(hUnit, COLLISION_PATTERN_SMALL_NO_PRESENCE);
+            PATH_SetUnitCollisionPattern(hUnit, COLLISION_PATTERN_SMALL_NO_PRESENCE);
             PATH_SetFootprintCollisionMask(hUnit->pDynamicPath, COLLIDE_CORPSE);
         }
         break;
@@ -1963,7 +1930,7 @@ void __fastcall SUNIT_Restore(D2GameStrc* ptGame, D2UnitStrc* hUnit, D2ActiveRoo
         if (MONSTERS_IsDead(hUnit))
         {
             PATH_RemoveCollisionFootprintForUnit(hUnit, 1);
-            sub_00649190_SetPathMode(hUnit, COLLISION_PATTERN_SMALL_NO_PRESENCE);
+            PATH_SetUnitCollisionPattern(hUnit, COLLISION_PATTERN_SMALL_NO_PRESENCE);
             PATH_SetFootprintCollisionMask(hUnit->pDynamicPath, COLLIDE_CORPSE);
         }
         break;
@@ -2745,7 +2712,7 @@ void __fastcall SUNIT_SetAlignment(D2UnitStrc* pUnit, unsigned char nAlignNew, i
     {
         nAlignment = STATLIST_GetStatValue(hList, STAT_ALIGNMENT, 0);
     }
-    STATLIST_SetStat(hList, STAT_ALIGNMENT, eAlignNew, 0);
+    STATLIST_SetStatIfListIsValid(hList, STAT_ALIGNMENT, eAlignNew, 0);
     STATES_ToggleGfxStateFlag(pUnit, STATE_ALIGNMENT, 1);
     SUNIT_UpdateAlignmentRegion(pUnit, nAlignment, eAlignNew, bUpdate);
 }
@@ -2851,7 +2818,7 @@ void __fastcall SUNIT_RemoveAllItemsFromInventory(D2GameStrc* pGame, D2UnitStrc*
             }
             else if (ITEMS_IsCharmUsable(hItem, pUnit))
             {
-                const unsigned char nPage = ITEMS_GetInvPage(hItem);
+                const unsigned char nPage = ITEMS_GetInventoryPage(hItem);
                 const int nInventoryRecordId = UNITS_GetInventoryRecordId(pUnit, nPage, pGame->bExpansion);
                 INVENTORY_Return(".\\UNIT\\SUnit.cpp", 0xA03, pInventory, UNITS_GetUnitXPosition(hItem), UNITS_GetUnitYPosition(hItem), nInventoryRecordId, 0, nPage);
             }

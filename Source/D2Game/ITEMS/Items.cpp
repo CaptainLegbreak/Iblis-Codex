@@ -185,7 +185,7 @@ void __fastcall SUNIT_IterateLivingPlayers(D2GameStrc* pGame, SUNIT_IterateFn pf
 
 void __fastcall ITEMS_PlayerIterateCallback_RemoveItem(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pArg); // 0x00557FA0
 
-unsigned char __stdcall ITEMS_GetInvPage(D2UnitStrc* pItem); // 0x00628250
+char __stdcall ITEMS_GetInventoryPage(D2UnitStrc* pItem); // 0x00628250
 
 void __stdcall DUNGEON_AllocDrlgDelete(D2ActiveRoomStrc* pRoom, int nUnitType, int nUnitGUID); // 0x0061A270
 
@@ -777,7 +777,7 @@ int __stdcall ITEMS_RollUniqueItem(D2GameStrc* pGame,D2UnitStrc* pItem,D2ItemDro
  if(ITEMS_HasDurability(pItem) && !nFormat)
  {
   int nDur=STATLIST_UnitGetStatValue(pItem,STAT_DURABILITY,0);
-  int nMaxDur=sub_006253B0_GetBaseStat(pItem,73,0);
+  int nMaxDur=STATLIST_GetUnitBaseStat(pItem,73,0);
   STATLIST_SetUnitStat(pItem,STAT_DURABILITY,D2_MIN(5*nDur,255),0);
   STATLIST_SetUnitStat(pItem,STAT_MAXDURABILITY,D2_MIN(5*nMaxDur,255),0);
  }
@@ -1219,7 +1219,7 @@ int __fastcall ITEMMODE_AssignItemQualityAndProperties(D2GameStrc* pGame, D2Unit
         ITEMS_SetItemQuality(*ppItem, 4);
     }
 
-    if (sub_00628C70(*ppItem))
+    if (ITEMS_GetUniqueColumnFromItemsTxt(*ppItem))
     {
         ITEMS_SetItemQuality(*ppItem, 7);
     }
@@ -1235,7 +1235,7 @@ int __fastcall ITEMMODE_AssignItemQualityAndProperties(D2GameStrc* pGame, D2Unit
     case ITEMQUAL_INFERIOR:
     {
         const unsigned int nLowSeed = SEED_GetLowSeed(ITEMS_GetItemSeed(*ppItem));
-        if (!sub_005C2FB0_ApplyLowQuality(*ppItem, pItemDrop))
+        if (!ITEMS_ApplyLowQualityForFormat(*ppItem, pItemDrop))
         {
             ITEMS_ResetToNormalQuality(pGame, pItemDrop, ppItem, nLowSeed);
         }
@@ -1851,7 +1851,7 @@ D2UnitStrc* __fastcall ITEMS_FindUniqueItem(D2UnitStrc* pUnit, int nFileIndex)
     for (D2UnitStrc* pIt = INVENTORY_GetFirstItem(pInventory); pIt; pIt = INVENTORY_GetNextItem(pIt))
     {
         D2UnitStrc* pItem = INVENTORY_UnitIsItem(pIt);
-        if (ITEMS_IsUniqueWithFileIndex(pItem, nFileIndex) && ITEMS_GetInvPage(pItem) != 1)
+        if (ITEMS_IsUniqueWithFileIndex(pItem, nFileIndex) && ITEMS_GetInventoryPage(pItem) != 1)
         {
             return pItem;
         }
@@ -1882,7 +1882,7 @@ D2UnitStrc* __fastcall ITEMS_FindQuestItem(D2GameStrc* pGame, D2UnitStrc* pUnit,
     for (D2UnitStrc* pItem = INVENTORY_GetFirstItem(pInventory); pItem; pItem = INVENTORY_GetNextItem(pItem))
     {
         D2UnitStrc* pCheckItem = INVENTORY_UnitIsItem(pItem);
-        if (dwItemCode == ITEMS_GetBaseCode(pCheckItem) && ITEMS_GetInvPage(pCheckItem) != INVPAGE_EQUIP)
+        if (dwItemCode == ITEMS_GetBaseCode(pCheckItem) && ITEMS_GetInventoryPage(pCheckItem) != INVPAGE_EQUIP)
         {
             D2ItemsTxt* pItemsTxtRecord = DATATBLS_GetItemsTxtRecord(!pCheckItem ? -1 : pCheckItem->dwClassId);
             if (!pItemsTxtRecord || !pItemsTxtRecord->nQuest || !pItemsTxtRecord->nQuestDiffCheck || pGame->nDifficulty <= STATLIST_UnitGetStatValue(pCheckItem, STAT_QUESTITEMDIFFICULTY, 0))
@@ -3000,10 +3000,10 @@ D2UnitStrc* __fastcall D2GAME_CreateItemEx(D2GameStrc* pGame, D2ItemDropStrc* pI
 
     if (pItemDrop->bForce)
     {
-        ITEMS_SetItemFlag(pItem, 0x10, sub_006287A0_TestFlags(pItemDrop->dwFlags1, 0x10));
-        ITEMS_SetItemFlag(pItem, 0x1000, sub_006287A0_TestFlags(pItemDrop->dwFlags1, 0x1000));
+        ITEMS_SetItemFlag(pItem, 0x10, ITEMS_CheckIfFlagIsSet(pItemDrop->dwFlags1, 0x10));
+        ITEMS_SetItemFlag(pItem, 0x1000, ITEMS_CheckIfFlagIsSet(pItemDrop->dwFlags1, 0x1000));
 
-        if (!ITEMS_GetItemFormat(pItem) && !ITEMSIsA(pItem, 3) && sub_006287A0_TestFlags(pItemDrop->dwFlags1, 0x800) && !sub_006287A0_TestFlags(ITEMS_GetItemFlags(pItem), 0x800))
+        if (!ITEMS_GetItemFormat(pItem) && !ITEMSIsA(pItem, 3) && ITEMS_CheckIfFlagIsSet(pItemDrop->dwFlags1, 0x800) && !ITEMS_CheckIfFlagIsSet(ITEMS_GetItemFlags(pItem), 0x800))
         {
             if (ITEMS_GetMaxSockets(pItem))
             {
@@ -3015,9 +3015,9 @@ D2UnitStrc* __fastcall D2GAME_CreateItemEx(D2GameStrc* pGame, D2ItemDropStrc* pI
             }
         }
 
-        ITEMS_SetItemFlag(pItem, 0x800, sub_006287A0_TestFlags(pItemDrop->dwFlags1, 0x800));
-        ITEMS_SetItemFlag(pItem, 0x100, sub_006287A0_TestFlags(pItemDrop->dwFlags1, 0x100));
-        ITEMS_SetItemFlag(pItem, 0x20000, sub_006287A0_TestFlags(pItemDrop->dwFlags1, 0x20000));
+        ITEMS_SetItemFlag(pItem, 0x800, ITEMS_CheckIfFlagIsSet(pItemDrop->dwFlags1, 0x800));
+        ITEMS_SetItemFlag(pItem, 0x100, ITEMS_CheckIfFlagIsSet(pItemDrop->dwFlags1, 0x100));
+        ITEMS_SetItemFlag(pItem, 0x20000, ITEMS_CheckIfFlagIsSet(pItemDrop->dwFlags1, 0x20000));
 
         if (ITEMS_GetItemType(pItem) == ITEMTYPE_GOLD)
         {
@@ -3040,7 +3040,7 @@ D2UnitStrc* __fastcall D2GAME_CreateItemEx(D2GameStrc* pGame, D2ItemDropStrc* pI
         {
             ITEMS_SetEarName(pItem, pItemDrop->szName);
             ITEMS_SetEarLevel(pItem, *(unsigned char*)&pItemDrop->eEarLvl);
-            ITEMS_SetItemFlag(pItem, 0x8000, sub_006287A0_TestFlags(pItemDrop->dwFlags1, 0x8000));
+            ITEMS_SetItemFlag(pItem, 0x8000, ITEMS_CheckIfFlagIsSet(pItemDrop->dwFlags1, 0x8000));
         }
         else
         {
@@ -3068,7 +3068,7 @@ D2UnitStrc* __fastcall D2GAME_CreateItemEx(D2GameStrc* pGame, D2ItemDropStrc* pI
         }
     }
 
-    if (sub_006287A0_TestFlags(ITEMS_GetItemFlags(pItem), 0x1000000))
+    if (ITEMS_CheckIfFlagIsSet(ITEMS_GetItemFlags(pItem), 0x1000000))
     {
         if (pItemDrop->bForce)
         {

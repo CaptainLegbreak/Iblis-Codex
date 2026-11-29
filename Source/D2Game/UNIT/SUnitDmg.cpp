@@ -155,7 +155,7 @@ extern "C" const char gszEmptyAssertText; // 0x006CC837
 
 __declspec(noreturn) void __cdecl exit(int code); // 0x00681E09
 
-void __fastcall FOG_FreeServerMemory(D2PoolSystemStrc* pMemPool, void* pMemory, const char* szFile, int nLine, int n0); // 0x0040B480
+int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char* szFile, int nLine, int n0); // 0x0040B480
 
 
 int __fastcall D2GAME_RollElementalDamage(D2UnitStrc* pUnit, D2DamageStrc* pDamage, int nSkillId, int nSkillLevel); // 0x0056E0C0
@@ -215,9 +215,9 @@ struct D2PartyExperienceStrc {
     int count, totalLevel;
 };
 
-int __stdcall PATH_GetX(D2DynamicPathStrc* path); // 0x006488C0
+int __stdcall PATH_GetXPosition(D2DynamicPathStrc* hPath); // 0x006488C0
 
-int __stdcall PATH_GetY(D2DynamicPathStrc* path); // 0x00648900
+int __stdcall PATH_GetYPosition(D2DynamicPathStrc* hPath); // 0x00648900
 
 int __fastcall CLIENTS_GetUnitX(D2UnitStrc* unit); // 0x0045ADF0
 
@@ -273,7 +273,7 @@ D2SkillsTxt* __fastcall SCMD_GetSkillsTxtRecord(int nSkillId); // 0x0045C4B0
 
 void __fastcall DEBUG_ReportHitChance(D2GameStrc* pGame, D2UnitStrc* pAttacker, D2UnitStrc* pDefender, int nChance, int nRand); // 0x005347B0
 
-int __fastcall MONSTERUNIQUE_CheckMonTypeFlag(D2UnitStrc* pUnit, int nFlag); // 0x005A0180
+extern "C" int __fastcall MONSTERUNIQUE_CheckMonTypeFlag(D2UnitStrc* pUnit, unsigned short wMask); // 0x005A0180
 
 static unsigned char gnHitClassCounter; // 0x0088CAD0
 
@@ -304,11 +304,11 @@ void __fastcall SKILLS_RemoveStatesOnHit(D2UnitStrc* pUnit); // 0x005D6410
 void __stdcall STATLIST_SetStatRemoveCallback(D2StatListStrc* pStatList, StatListRemoveCallback pfStatRemove); // 0x00625CE0
 
 
-void __stdcall D2COMMON_10476(D2StatListStrc* pStatList, int nExpireFrame); // 0x006260B0
+void __stdcall STATLIST_SetListExpireFrame(D2StatListStrc* pStatList, int nExpireFrame); // 0x006260B0
 
 void __stdcall D2COMMON_10475_PostStatToStatList(D2UnitStrc* pUnit, D2StatListStrc* pStatList, int bResetFlag); // 0x00626E10
 
-void __stdcall STATLIST_SetStat(D2StatListStrc* pStatList, int nStatId, int nValue, int nLayer); // 0x00627150
+void __stdcall STATLIST_SetStatIfListIsValid(D2StatListStrc* pStatList, int nStatId, int nValue, int nLayer); // 0x00627150
 
 
 int __fastcall SEED_RollMasked(D2SeedStrc* pSeed, int nMax); // 0x00472210
@@ -706,9 +706,9 @@ static void __stdcall SUNITDMG_ApplyPoisonDamage(D2UnitStrc* pAttacker, D2UnitSt
     }
     else if (-STATLIST_GetStatValue(pStatList, STAT_HPREGEN, 0) <= nPoisonDamage)
     {
-        D2COMMON_10476(pStatList, nExpireFrame);
+        STATLIST_SetListExpireFrame(pStatList, nExpireFrame);
         EVENT_SetEvent(pGame, pDefender, 12, nExpireFrame, 0, 0);
-        STATLIST_SetStat(pStatList, STAT_HPREGEN, -nPoisonDamage, 0);
+        STATLIST_SetStatIfListIsValid(pStatList, STAT_HPREGEN, -nPoisonDamage, 0);
     }
 }
 
@@ -758,9 +758,9 @@ static void __stdcall SUNITDMG_ApplyBurnDamage(D2UnitStrc* pAttacker, D2UnitStrc
     }
     else if (-STATLIST_GetStatValue(pStatList, STAT_HPREGEN, 0) <= nBurnDamage)
     {
-        D2COMMON_10476(pStatList, nExpireFrame);
+        STATLIST_SetListExpireFrame(pStatList, nExpireFrame);
         EVENT_SetEvent(pGame, pDefender, 12, nExpireFrame, 0, 0);
-        STATLIST_SetStat(pStatList, STAT_HPREGEN, -nBurnDamage, 0);
+        STATLIST_SetStatIfListIsValid(pStatList, STAT_HPREGEN, -nBurnDamage, 0);
     }
 }
 
@@ -1880,7 +1880,7 @@ void __fastcall SUNITDMG_FreeAttackerCombatList(D2GameStrc* pGame, D2UnitStrc* p
                     pPrevious->pNext = pNext;
                 }
 
-                FOG_FreeServerMemory(pGame->pMemoryPool, pCombat, ".\\UNIT\\SUnitDmg.cpp", 1897, 0);
+                FOG_FreePool(pGame->pMemoryPool, pCombat, ".\\UNIT\\SUnitDmg.cpp", 1897, 0);
             }
             else
             {
@@ -1920,7 +1920,7 @@ void __fastcall SUNITDMG_FreeAttackerDefenderCombatList(D2GameStrc* pGame, D2Uni
                     pPrevious->pNext = pNext;
                 }
 
-                FOG_FreeServerMemory(pGame->pMemoryPool, pCombat, ".\\UNIT\\SUnitDmg.cpp", 1951, 0);
+                FOG_FreePool(pGame->pMemoryPool, pCombat, ".\\UNIT\\SUnitDmg.cpp", 1951, 0);
             }
             else
             {
@@ -2910,7 +2910,7 @@ static inline int GetReferenceX(D2UnitStrc* unit)
     case UNIT_TILE:
         return unit->pStaticPath->nXPos;
     }
-    return unit->pDynamicPath ? PATH_GetX(unit->pDynamicPath) : 0;
+    return unit->pDynamicPath ? PATH_GetXPosition(unit->pDynamicPath) : 0;
 }
 
 static inline int GetReferenceY(D2UnitStrc* unit)
@@ -2922,7 +2922,7 @@ static inline int GetReferenceY(D2UnitStrc* unit)
     case UNIT_TILE:
         return unit->pStaticPath->nYPos;
     }
-    return unit->pDynamicPath ? PATH_GetY(unit->pDynamicPath) : 0;
+    return unit->pDynamicPath ? PATH_GetYPosition(unit->pDynamicPath) : 0;
 }
 
 

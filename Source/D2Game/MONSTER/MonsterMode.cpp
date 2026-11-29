@@ -100,7 +100,7 @@ extern const D2MonModeCallbackTableStrc gShadowMasterWarrior_Skill4_Callbacks; /
 
 
 
-void __fastcall FOG_FreeServerMemory(D2PoolSystemStrc* pMemPool, void* pMemory, const char* szFile, int nLine, int n0); // 0x0040B480
+int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char* szFile, int nLine, int n0); // 0x0040B480
 
 
 struct D2Field14Strc
@@ -214,7 +214,7 @@ D2BitBufferStrc* __fastcall QUESTS_GetPlayerQuestRecord(D2GameStrc* pGame, D2Uni
 void __fastcall ITEMS_DropTreasureClassById(D2GameStrc* pGame, D2UnitStrc* pMonster, D2UnitStrc* pPlayer, int nTCId, int nQuality, int nItemLevel, int bIgnoreNoDrop, D2UnitStrc** ppItems, int* pnItemsDropped, int nMaxItems); // 0x0055AFA0
 
 
-int __fastcall MONSTERUNIQUE_CheckMonTypeFlag(D2UnitStrc* pUnit, int nFlag); // 0x005A0180
+extern "C" int __fastcall MONSTERUNIQUE_CheckMonTypeFlag(D2UnitStrc* pUnit, unsigned short wMask); // 0x005A0180
 
 int __fastcall MONSTERUNIQUE_GetSuperUniqueBossHcIdx(D2GameStrc* pGame, D2UnitStrc* pUnit); // 0x005A03A0
 
@@ -556,7 +556,7 @@ D2MonsterModeDataStrc* __fastcall MONSTERMODE_AllocParams(D2GameStrc* pGame)
 // 0x005A64D0
 void __fastcall D2GAME_MONSTERMODE_FreeParams(D2GameStrc* pGame, D2AiParamStrc* pAiParam)
 {
-    FOG_FreeServerMemory(pGame->pMemoryPool, pAiParam, ".\\MONSTER\\MonsterMode.cpp", 327, 0);
+    FOG_FreePool(pGame->pMemoryPool, pAiParam, ".\\MONSTER\\MonsterMode.cpp", 327, 0);
 }
 
 // 0x005A64F0
@@ -886,7 +886,7 @@ void __stdcall MONSTERMODE_FireMissileVolley(D2GameStrc* pGame, D2UnitStrc* pUni
 
         int nOffsetX = 5;
         int nOffsetY = 5;
-        PATH_SetTargetUnit(pPath, 0);
+        PATH_SetPathTarget(pPath, 0);
 
         D2SeedStrc tSeed;
         SEED_InitSeed(&tSeed);
@@ -909,7 +909,7 @@ void __stdcall MONSTERMODE_FireMissileVolley(D2GameStrc* pGame, D2UnitStrc* pUni
             SKILLS_CreateMissileAtOffset(pGame, nMissileId, pUnit, 0, 1, 0, 0, 0, 0, 0);
         }
 
-        PATH_SetTargetUnit(pPath, pTarget);
+        PATH_SetPathTarget(pPath, pTarget);
     }
 }
 
@@ -1185,7 +1185,7 @@ int __stdcall D2GAME_ModeChange(D2GameStrc* pGame, D2ModeChangeStrc* pModeChange
     {
         if (pModeChange->pTargetUnit)
         {
-            PATH_SetTargetUnit(pPath, pModeChange->pTargetUnit);
+            PATH_SetPathTarget(pPath, pModeChange->pTargetUnit);
         }
         else
         {
@@ -1789,11 +1789,11 @@ int __fastcall MONSTERMODE_StartKnockback(D2GameStrc* pGame, D2ModeChangeStrc* p
 
         if (nBaseId != MONSTER_SANDLEAPER1)
         {
-            D2COMMON_10190_PATH_SetDistance(pPath, 5);
+            PATH_SetDist(pPath, 5);
         }
         else
         {
-            D2COMMON_10190_PATH_SetDistance(pPath, 10);
+            PATH_SetDist(pPath, 10);
         }
         D2Common_10142(pPath, pUnit, 0);
         SUNIT_SetCombatMode(pGame, pUnit, 13);

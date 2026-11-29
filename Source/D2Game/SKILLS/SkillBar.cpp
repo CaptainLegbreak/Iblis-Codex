@@ -1804,7 +1804,7 @@ static int __stdcall SKILLS_ApplySandLeaperKnockback(D2GameStrc* pGame, int nX, 
     PATH_RecacheRoomIfNeeded(pPath);
     PATH_SetNewDistance(pPath, 5);
     PATH_SetStepNum(pPath, 1);
-    PATH_SetTargetUnit(pPath, 0);
+    PATH_SetPathTarget(pPath, 0);
 
     nX = 3 * nX - 2 * CLIENTS_GetUnitX(pTarget);
     nY = 3 * nY - 2 * CLIENTS_GetUnitY(pTarget);
@@ -1816,7 +1816,7 @@ static int __stdcall SKILLS_ApplySandLeaperKnockback(D2GameStrc* pGame, int nX, 
 
     PATH_SetTargetPos(pPath, nX, nY);
     PATH_SetType(pPath, 8);
-    D2COMMON_10190_PATH_SetDistance(pPath, 5);
+    PATH_SetDist(pPath, 5);
     D2Common_10142(pPath, pUnit, 0);
     return 1;
 }

@@ -46098,7 +46098,7 @@
     {
      "va": "0x00573520",
      "length": 23,
-     "name": "?sub_00573520@@YIHPAUD2UnitStrc@@@Z"
+     "name": "?MONSTER_GetLevelId@@YIHPAUD2UnitStrc@@@Z"
     },
     {
      "va": "0x00573540",
@@ -46218,7 +46218,7 @@
     {
      "va": "0x005762C0",
      "length": 91,
-     "name": "?SUNITNPC_SetItemTradeFlags@@YIXPAUD2UnitStrc@@00HH@Z"
+     "name": "?SUNITNPC_SetItemTradeFlags@@YIXPAUD2UnitStrc@@0PAUD2GameStrc@@HH@Z"
     },
     {
      "va": "0x00576320",
@@ -52190,7 +52190,7 @@
     {
      "va": "0x005A0180",
      "length": 34,
-     "name": "@sub_005A0180@8"
+     "name": "@MONSTERUNIQUE_CheckMonTypeFlag@8"
     },
     {
      "va": "0x005A01B0",

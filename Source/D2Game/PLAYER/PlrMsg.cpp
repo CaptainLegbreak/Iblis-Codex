@@ -144,7 +144,7 @@ extern D2DataTablesStrc* sgptDataTables; // 0x00744304
 int __stdcall STATLIST_GetMaxManaFromUnit(D2UnitStrc* pUnit); // 0x00625D60
 
 
-int __stdcall D2COMMON_10473(D2StatListStrc* pStatList); // 0x00626090
+int __stdcall STATLIST_GetListExpireFrame(D2StatListStrc* pStatList); // 0x00626090
 
 
 void* __fastcall CLIENTS_GetClientPlayerData(D2ClientStrc* pClient); // 0x00539330
@@ -238,7 +238,7 @@ int __stdcall SKILLS_GetUseState(D2UnitStrc* pUnit, D2SkillStrc* pSkill); // 0x0
 void __stdcall PATH_ClearPathingFlagAndPoints(D2DynamicPathStrc* pDynamicPath); // 0x00648730
 
 
-int __fastcall MONSTERUNIQUE_CheckMonTypeFlag(D2UnitStrc* pUnit, int nFlag); // 0x005A0180
+extern "C" int __fastcall MONSTERUNIQUE_CheckMonTypeFlag(D2UnitStrc* pUnit, unsigned short wMask); // 0x005A0180
 
 
 int __stdcall UNITS_GetInventoryRecordId(D2UnitStrc* pUnit, unsigned char nInvPage, int bLoD); // 0x00621050
@@ -490,7 +490,7 @@ unsigned int __stdcall PATH_GetMoveTestCollisionMask(D2DynamicPathStrc* pPath); 
 void __stdcall PATH_SetMoveTestCollisionMask(D2DynamicPathStrc* pDynamicPath, int nMask); // 0x00648CE0
 
 
-void __fastcall sub_0054CC30_StatRemoveCallback_ToggleStateOff(D2UnitStrc* pUnit, int nState, D2StatListStrc* pStatList);
+void __fastcall PLRMSG_ToggleStateOffCallback(D2UnitStrc* unit, int state, int unused);
 
 struct D2PacketTableStrc;
 
@@ -842,7 +842,7 @@ static unsigned char sub_005485B0_GetPotionLifePercent(D2UnitStrc* pUnit)
     if (pHealthPotStatList && nShiftedMaxHp)
     {
         D2GameStrc* pGame = SUNIT_GetGameFromUnit(pUnit);
-        const int nFrameDiff = D2COMMON_10473(pHealthPotStatList) - pGame->dwGameFrame;
+        const int nFrameDiff = STATLIST_GetListExpireFrame(pHealthPotStatList) - pGame->dwGameFrame;
         const unsigned char nPotionLifePercent = 100 * ((nHitpoints + nFrameDiff * STATLIST_GetStatValue(pHealthPotStatList, STAT_HPREGEN, 0)) >> 8) / nShiftedMaxHp;
         return nPotionLifePercent > 100 ? 100 : nPotionLifePercent;
     }
@@ -888,7 +888,7 @@ static unsigned char PLRMSG_GetPotionManaPercent(D2UnitStrc* pUnit)
     const int nRecovery = STATLIST_UnitGetStatValue(pUnit, STAT_MANARECOVERY, 0);
     const int nFrameMultiplier = nManaMultiplier * (nRecoveryBonus + 100) / 100 + nRecovery;
     D2GameStrc* pGame = SUNIT_GetGameFromUnit(pUnit);
-    const unsigned char nPotionManaPercent = 100 * (nMana + nFrameMultiplier * (D2COMMON_10473(pManaPotStatList) - pGame->dwGameFrame)) / nMaxMana;
+    const unsigned char nPotionManaPercent = 100 * (nMana + nFrameMultiplier * (STATLIST_GetListExpireFrame(pManaPotStatList) - pGame->dwGameFrame)) / nMaxMana;
     return nPotionManaPercent > 100 ? 100 : nPotionManaPercent;
 }
 
@@ -4508,7 +4508,7 @@ static int __stdcall PLRMSG_WarpToCoords(D2GameStrc* pGame, D2UnitStrc* pUnit, i
 
     D2StatListStrc* pStatList = STATLIST_AllocStatList(pGame->pMemoryPool, 2, nEndFrame, !pUnit ? 6 : pUnit->dwUnitType, !pUnit ? -1 : pUnit->dwUnitId);
     STATLIST_SetState(pStatList, STATE_SYNC_WARPED);
-    STATLIST_SetStatRemoveCallback(pStatList, (unsigned int)sub_0054CC30_StatRemoveCallback_ToggleStateOff);
+    STATLIST_SetStatRemoveCallback(pStatList, (unsigned int)PLRMSG_ToggleStateOffCallback);
     D2COMMON_10475_PostStatToStatList(pUnit, pStatList, 1);
     EVENT_SetEvent(pGame, pUnit, 12, nEndFrame, 0, 0);
     return 1;
@@ -4647,7 +4647,7 @@ static int __stdcall D2GAME_MERCS_EquipItem(D2UnitStrc* pPlayer, D2UnitStrc* pIt
 
         if (!ITEMS_CheckRequirements(pItem, pMerc, 0, 0, 0, 0))
         {
-            sub_0063BDB0(pMercInventory, pExchangeItem, nTargetBodyLoc);
+            INVENTORY_PlaceItemInBodyLoc(pMercInventory, pExchangeItem, nTargetBodyLoc);
             INVENTORY_PlaceItemInSocket(pMercInventory, pExchangeItem, 3);
             ITEMS_SetBodyLocation(pExchangeItem, nTargetBodyLoc);
             UNITS_ChangeAnimMode(pExchangeItem, 1);
