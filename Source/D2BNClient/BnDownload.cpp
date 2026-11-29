@@ -534,7 +534,7 @@ void D2BnLogStrc::Write(const char* szText)
 // build: symbol ?$S1@?1??BNDOWNLOAD_GetLog@@YAAAUD2BnLogStrc@@XZ@4IA 0x0088187C
 // build: symbol ??__FtLog_00881878@?1??BNDOWNLOAD_GetLog@@YAAAUD2BnLogStrc@@XZ@YAXXZ 0x006CB430
 // 0x00518C30
-static D2BnLogStrc& BNDOWNLOAD_GetLog()
+static inline D2BnLogStrc& BNDOWNLOAD_GetLog()
 {
     static D2BnLogStrc tLog_00881878; // 0x00881878
     return tLog_00881878;
@@ -542,9 +542,8 @@ static D2BnLogStrc& BNDOWNLOAD_GetLog()
 
 // build: symbol ?$S1@?1??BNDOWNLOAD_GetLog@@YAAAUD2BnLogStrc@@XZ@4IA 0x0088187C
 // build: symbol ??__FtLog_00881878@?1??BNDOWNLOAD_GetLog@@YAAAUD2BnLogStrc@@XZ@YAXXZ 0x006CB430
-// Kept noinline: BNDOWNLOAD_HandleClientId (0x520CB0) and BNDOWNLOAD_HandleLogonChallengeEx (0x520D70) call this out of line in the image; without it the compiler inlines it there.
 // 0x00518C70
-__declspec(noinline) int __cdecl BNDOWNLOAD_ConfigureLog(int nMode, int nValue)
+int __cdecl BNDOWNLOAD_ConfigureLog(int nMode, int nValue)
 {
     int nResult = 0;
     gtBnLogLock.Enter();
@@ -697,9 +696,8 @@ int __fastcall BNDOWNLOAD_SetDownloadText(const void* pSource, unsigned int nSiz
     return 1;
 }
 
-// Kept noinline: BNDOWNLOAD_HandleStartVersioning (0x520F60) and BNDOWNLOAD_HandleAuthInfo (0x521220) call this out of line in the image; without it the compiler inlines it there.
 // 0x0051E3B0
-__declspec(noinline) int __fastcall BNDOWNLOAD_SetCheckRevisionValue(const char* szValue)
+int __fastcall BNDOWNLOAD_SetCheckRevisionValue(const char* szValue)
 {
     SStrCopy(gszCheckRevisionValue, szValue, 0x104);
     return 1;
@@ -941,9 +939,8 @@ int __cdecl BNCLIENT_GetDownloadPercent()
     return gdwGlobal_00881C50;
 }
 
-// Kept noinline: BNDOWNLOAD_HandleAuthInfo (0x521220) calls this out of line in the image; without it the compiler inlines it there.
 // 0x0051EA80
-__declspec(noinline) int __fastcall BNDOWNLOAD_SetArchiveName(const char* szName)
+int __fastcall BNDOWNLOAD_SetArchiveName(const char* szName)
 {
     SStrCopy(gszDownloadArchive, szName, 0x7FFFFFFF);
     return 1;
@@ -2185,7 +2182,7 @@ int __fastcall BNDOWNLOAD_HandleNewsInfo(const void* pData, unsigned int nSize)
     return BNNEWS_ParseNewsInfo(pData);
 }
 
-static int BNAUTH_IsValidAuthInfo(const unsigned char* pData, unsigned int nSize)
+static inline int BNAUTH_IsValidAuthInfo(const unsigned char* pData, unsigned int nSize)
 {
     if (nSize < 0x16)
         return 0;
@@ -2202,7 +2199,7 @@ static int BNAUTH_IsValidAuthInfo(const unsigned char* pData, unsigned int nSize
     return 1;
 }
 
-static int BNAUTH_IsValidAuthCheck(const unsigned char* pData, unsigned int nSize)
+static inline int BNAUTH_IsValidAuthCheck(const unsigned char* pData, unsigned int nSize)
 {
     if (nSize < 5)
         return 0;

@@ -100,8 +100,7 @@ D2PresetUnitStrc* __fastcall DRLGROOM_AllocPresetUnit(D2DrlgRoomStrc* pDrlgRoom,
 
 void __fastcall DRLGROOMTILE_InitTileData(D2DrlgRoomStrc* pDrlgRoom, D2DrlgTileDataStrc* pTileData, int nX, int nY, unsigned int nPackedTileInformation, D2TileLibraryEntryStrc* pTileLibraryEntry); // 0x0066DDE0
 
-// Kept noinline: DRLGROOMTILE_AddLinkedTileData (0x0066E620) calls it once out of line in the image, and inlining it here changes that caller.
-__declspec(noinline) D2DrlgTileDataStrc* __fastcall DRLGROOMTILE_InitFloorTileData(D2DrlgRoomStrc* pDrlgRoom, D2DrlgTileDataStrc** ppTileData, int nX, int nY, unsigned int nPackedTileInformation, D2TileLibraryEntryStrc* pTileLibraryEntry); // 0x0066DEF0
+D2DrlgTileDataStrc* __fastcall DRLGROOMTILE_InitFloorTileData(D2DrlgRoomStrc* pDrlgRoom, D2DrlgTileDataStrc** ppTileData, int nX, int nY, unsigned int nPackedTileInformation, D2TileLibraryEntryStrc* pTileLibraryEntry); // 0x0066DEF0
 
 static void __stdcall DRLGROOMTILE_AddTilePresetUnits(D2DrlgTileDataStrc* pTileData, int nX, int nTileType, D2DrlgRoomStrc* pDrlgRoom, unsigned int nPackedTileInformation, int nY); // 0x0066D9E0
 
@@ -366,7 +365,7 @@ static void __stdcall DRLGROOMTILE_AddTilePresetUnits(D2DrlgTileDataStrc* pTileD
 }
 
 // 0x0066DB20
-static void __stdcall DRLGROOMTILE_InitializeTileDataFlags(unsigned int nTileFlags, int nY, D2DrlgRoomStrc* pDrlgRoom, D2DrlgTileDataStrc* pTileData, int nType, int nX)
+static inline void __stdcall DRLGROOMTILE_InitializeTileDataFlags(unsigned int nTileFlags, int nY, D2DrlgRoomStrc* pDrlgRoom, D2DrlgTileDataStrc* pTileData, int nType, int nX)
 {
     if (pDrlgRoom && (nType == 9 || nType == 8))
     {
@@ -449,7 +448,7 @@ static void __stdcall DRLGROOMTILE_InitializeTileDataFlags(unsigned int nTileFla
 }
 
 // 0x0066DC10
-static void __stdcall DRLGROOMTILE_SetTileDataPosition(D2DrlgTileDataStrc* pTileData, D2DrlgRoomStrc* pDrlgRoom, int nX, int nY)
+static inline void __stdcall DRLGROOMTILE_SetTileDataPosition(D2DrlgTileDataStrc* pTileData, D2DrlgRoomStrc* pDrlgRoom, int nX, int nY)
 {
     pTileData->nPosX = nX - pDrlgRoom->pDrlgCoord.nPosX;
     pTileData->nPosY = nY - pDrlgRoom->pDrlgCoord.nPosY;
@@ -812,7 +811,7 @@ static D2DrlgTileDataStrc* __stdcall DRLGROOMTILE_GetLinkedTileData(int bFloor, 
 }
 
 // 0x0066E5E0
-static D2DrlgTileLinkStrc* __stdcall DRLGROOMTILE_AllocTileLink(D2PoolSystemStrc* pMemPool, D2DrlgRoomStrc* pDrlgRoom, int bFloor)
+static inline D2DrlgTileLinkStrc* __stdcall DRLGROOMTILE_AllocTileLink(D2PoolSystemStrc* pMemPool, D2DrlgRoomStrc* pDrlgRoom, int bFloor)
 {
     D2DrlgTileLinkStrc* pTileLink = (D2DrlgTileLinkStrc*)FOG_AllocPool(pMemPool, sizeof(D2DrlgTileLinkStrc), ".\\DRLG\\RoomTile.cpp", 891, 0);
     pTileLink->bFloor = bFloor;
@@ -823,7 +822,7 @@ static D2DrlgTileLinkStrc* __stdcall DRLGROOMTILE_AllocTileLink(D2PoolSystemStrc
 }
 
 // 0x0066E620
-static D2DrlgTileDataStrc* __stdcall DRLGROOMTILE_AddLinkedTileData(D2PoolSystemStrc* pMemPool, unsigned int nPackedTileInformation, int nX, int nY, D2DrlgRoomStrc* pDrlgRoom, int nTileType)
+static inline D2DrlgTileDataStrc* __stdcall DRLGROOMTILE_AddLinkedTileData(D2PoolSystemStrc* pMemPool, unsigned int nPackedTileInformation, int nX, int nY, D2DrlgRoomStrc* pDrlgRoom, int nTileType)
 {
     if ((nTileType == 11 || nTileType == 10) && !DRLGROOM_AreXYInsideCoordinates(&pDrlgRoom->pDrlgCoord, nX, nY))
     {
@@ -1333,7 +1332,7 @@ void __fastcall DRLGROOMTILE_FreeTileGrid(D2DrlgRoomStrc* pDrlgRoom)
 }
 
 // 0x0066F180
-static void DRLGROOMTILE_ResetRoomTileSelections(D2DrlgRoomStrc* pDrlgRoom)
+static inline void DRLGROOMTILE_ResetRoomTileSelections(D2DrlgRoomStrc* pDrlgRoom)
 {
     for (D2RoomTileStrc* pRoomTile = pDrlgRoom->pRoomTiles; pRoomTile; pRoomTile = pRoomTile->pNext)
     {

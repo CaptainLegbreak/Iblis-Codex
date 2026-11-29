@@ -34,7 +34,7 @@ extern "C" const char gszEmptyAssertText; // 0x006CC837
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 D2LevelsTxt* __stdcall DATATBLS_GetLevelsTxtRecord(int nLevelId); // 0x0061DB70
 
-static void WAYPOINTS_ValidateWaypointData(D2WaypointDataStrc* pData)
+static inline void WAYPOINTS_ValidateWaypointData(D2WaypointDataStrc* pData)
 {
     if (pData->nFlags[0] != 0x102)
     {
@@ -43,7 +43,7 @@ static void WAYPOINTS_ValidateWaypointData(D2WaypointDataStrc* pData)
     }
 }
 
-static void WAYPOINTS_SetWaypointBit(D2WaypointDataStrc* pData, unsigned short nField)
+static inline void WAYPOINTS_SetWaypointBit(D2WaypointDataStrc* pData, unsigned short nField)
 {
     pData->nFlags[gaWaypointBits[nField].nIndex] |= gaWaypointBits[nField].nMask;
 }

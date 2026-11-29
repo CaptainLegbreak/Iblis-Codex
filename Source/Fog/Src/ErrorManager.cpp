@@ -396,7 +396,7 @@ extern "C" __declspec(dllimport) short __stdcall GetKeyState(int nVirtKey); // 0
 
 extern "C" int __cdecl _snprintf(char* szDest, size_t nCount, const char* szFormat, ...); // 0x006831DB
 
-extern long volatile gnCrashReportBusy; // 0x007076BC
+extern long gnCrashReportBusy; // 0x007076BC
 
 bool __fastcall ERRORMANAGER_ShowErrorReport(const char* szSummary, const char* szUnused, const char** ppszFiles, int nFiles, unsigned int nLine, bool bFlag); // 0x00408660
 
@@ -2029,7 +2029,7 @@ void __cdecl ERRORMANAGER_DebugPrintLog(const char* szFormat, ...)
     ERRORMANAGER_DebugPrintV(1, szFormat, (va_list)(&szFormat + 1));
 }
 
-extern long volatile gnReportBusy;                                                                 // 0x007076B8
+extern long gnReportBusy;                                                                 // 0x007076B8
 
 extern "C" const char gszCrashFile[];                                                              // 0x006CD1C0
 

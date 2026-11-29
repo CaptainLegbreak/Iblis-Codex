@@ -160,7 +160,7 @@ static inline void GRID_FreeKeyStrings(char* szFirst, char* szSecond)
 }
 
 // 0x00523480
-static void* GRID_LoadKeyFile(const char* szFileName, unsigned int* pSize)
+static inline void* GRID_LoadKeyFile(const char* szFileName, unsigned int* pSize)
 {
     void* pBuffer;
     *pSize = 0x400;
