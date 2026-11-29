@@ -1116,3 +1116,26 @@ D2AiCmdStrc* __fastcall AIGENERAL_GetCurrentAiCommandFromUnit(D2UnitStrc* pUnit)
 void __fastcall AIGENERAL_DetachOwnedMinions(D2UnitStrc* pUnit); // 0x0058F260
 int __fastcall D2GAME_SetSummonPassiveStats(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pPet, int nSkillId, int nSkillLevel, int nItemLevel); // 0x005C4470
 int __fastcall D2GAME_SKILLS_BloodMana(D2UnitStrc* pUnit, int nManaCost); // 0x005D2B60
+D2InventoryStrc* __fastcall SUNITPROXY_GetNpcInventory(D2GameStrc* pGame, int nNpc); // 0x00536B20
+void __fastcall SUNITPROXY_FreeNpcGamble(D2GameStrc* pGame, D2UnitStrc* pNpc, D2UnitStrc* pPlayer); // 0x00537190
+void __fastcall D2GAME_PACKETS_SendPacket0x68(D2ClientStrc* pClient, unsigned char nHeader, int nUnitGUID, char nMessage, char nTargetUnitType, int nTargetUnitGUID, char nUnitLife); // 0x0053B5F0
+void __fastcall D2GAME_PACKETS_SendPacket0x67(D2ClientStrc* pClient, unsigned char nHeader, int nUnitGUID, char nMessage, short nX, short nY, char nUnitLife); // 0x0053B710
+void __fastcall D2GAME_PACKETS_SendPacket0x68Ex(D2ClientStrc* pClient, unsigned char nHeader, int nUnitGUID, char nMessage, char nTargetUnitType, int nTargetUnitGUID, char nUnitLife, char nMaxDistance, char nHitClass); // 0x0053B7F0
+void __fastcall D2GAME_PACKETS_SendPacket0x67Ex(D2ClientStrc* pClient, unsigned char nHeader, int nUnitGUID, char nMessage, short nX, short nY, char nUnitLife, char nMaxDistance, char nHitClass); // 0x0053B910
+void __fastcall D2GAME_PACKETS_SendPacket0x6A(D2ClientStrc* pClient, char nHeader, int nUnitGUID, char nAction, char nTargetType, int nTargetGUID, char nDirection); // 0x0053B9F0
+void __fastcall D2GAME_PACKETS_SendPacket0x69(D2ClientStrc* pClient, char nHeader, int nUnitGUID, char nAction, short nX, short nY, char nModeData, char nHitClass); // 0x0053BA40
+void __fastcall D2GAME_PACKETS_SendPacket0x6C(D2ClientStrc* pClient, char nHeader, int nUnitGUID, char nAction, char nTargetType, int nTargetGUID, char nModeData, short nCurrentPosX, short nCurrentPosY); // 0x0053BAA0
+void __fastcall D2GAME_PACKETS_SendPacket0x6B(D2ClientStrc* pClient, char nHeader, int nUnitGUID, char nAction, short nX, short nY, char nModeData, char nHitClass, short nCurrentPosX, short nCurrentPosY); // 0x0053BB00
+void __fastcall D2GAME_PACKETS_SendPacket0x6D(D2ClientStrc* pClient, unsigned int dwUnitId, unsigned short nX, unsigned short nY, unsigned char nUnitLife); // 0x0053BB70
+void __fastcall QUESTS_SendCurrentFlags(D2GameStrc* pGame, D2ClientStrc* pClient); // 0x00544520
+int __fastcall SUNITDMG_SetHitClass(D2DamageStrc* pDamage, unsigned int nHitClass); // 0x00554650
+void __fastcall D2GAME_ITEMMODE_ServerStatlistCallback(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pOther, int nLayerStatId, int nPreviousValue, int nNewValue); // 0x0055B800
+D2MonsterInteractStrc* __fastcall MONSTERAI_AllocMonsterInteract(D2GameStrc* pGame); // 0x00572BA0
+void __fastcall MONSTERAI_FreeMonsterInteract(D2GameStrc* pGame, D2MonsterInteractStrc* pMonInteract); // 0x00572BC0
+void __fastcall D2GAME_NPC_Heal(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pNpc); // 0x00578E70
+D2AiControlStrc* __fastcall AIGENERAL_AllocAiControl(D2GameStrc* pGame); // 0x0058EBC0
+void __fastcall AIGENERAL_FreeAiControl(D2GameStrc* pGame, D2AiControlStrc* pAiControl); // 0x0058F810
+int __fastcall ACT1Q4_IsCainInTristramDeactivated(D2GameStrc* pGame); // 0x00594610
+int __fastcall SUNITPROXY_GetDifficultyScaledBonus(D2GameStrc* pGame, int nCount); // 0x005A4F20
+void __fastcall D2GAME_MONSTERMODE_FreeParams(D2GameStrc* pGame, D2AiParamStrc* pAiParam); // 0x005A64D0
+void __fastcall AITACTICS_AddMessage(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pScrollTarget, unsigned short wMessage, int bScrollMessage); // 0x005DE330

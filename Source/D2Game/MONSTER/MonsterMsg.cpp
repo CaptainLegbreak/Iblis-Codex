@@ -13,8 +13,6 @@ struct D2MonsterModeInfo;
 #include "D2GameFuncs.h"
 #include "D2CommonApi2.h"
 #include "D2ClientApi.h"
-void __fastcall SCMD_SendSkillUseOnUnit(D2ClientStrc* pClient, unsigned char nSourceUnitType, int nSourceUnitGUID, unsigned char nUnitType, int nUnitGUID, unsigned short nSkillId, unsigned short nSkillParam, unsigned char nSkillLevel, int bQueued); // 0x0053D530
-D2UnitStrc* __stdcall SUNIT_GetTargetUnit(D2GameStrc* pGame, D2UnitStrc* pUnit); // 0x00553540
 static void __stdcall MONSTERMSG_SendUsedSkill(D2UnitStrc* pMonster, D2UnitStrc* pTarget, D2ClientStrc* pClient); // 0x00597D70
 
 struct D2MonsterModeInfo { int bTarget,bTargetCoords,bSimple,bIncludeCoords,nCoordMode,nTargetMode; };
@@ -23,16 +21,6 @@ extern D2MonsterModeInfo gMonsterModeInfo[]; // 0x006E1D90
 extern "C" const char gszEmptyAssertText; // 0x006CC837
 extern "C" __declspec(noreturn) void __cdecl exit(int); // 0x00681E09
 unsigned char __fastcall MONSTERMODE_GetHpPercent128(D2UnitStrc*); // 0x005A5650
-int __fastcall MONSTERUNIQUE_CheckMonTypeFlag(D2UnitStrc* pUnit, int nFlag); // 0x005A0180
-void __fastcall D2GAME_PACKETS_SendPacket0x6D(D2ClientStrc*,unsigned int,unsigned short,unsigned short,unsigned char); // 0x0053BB70
-void __fastcall D2GAME_PACKETS_SendPacket0x68(D2ClientStrc*,unsigned char,int,char,char,int,char); // 0x0053B5F0
-void __fastcall D2GAME_PACKETS_SendPacket0x67(D2ClientStrc*,unsigned char,int,char,short,short,char); // 0x0053B710
-void __fastcall D2GAME_PACKETS_SendPacket0x68Ex(D2ClientStrc*,unsigned char,int,char,char,int,char,char,char); // 0x0053B7F0
-void __fastcall D2GAME_PACKETS_SendPacket0x67Ex(D2ClientStrc*,unsigned char,int,char,short,short,char,char,char); // 0x0053B910
-void __fastcall D2GAME_PACKETS_SendPacket0x6A(D2ClientStrc*,char,int,char,char,int,char); // 0x0053B9F0
-void __fastcall D2GAME_PACKETS_SendPacket0x69(D2ClientStrc*,char,int,char,short,short,char,char); // 0x0053BA40
-void __fastcall D2GAME_PACKETS_SendPacket0x6C(D2ClientStrc*,char,int,char,char,int,char,short,short); // 0x0053BAA0
-void __fastcall D2GAME_PACKETS_SendPacket0x6B(D2ClientStrc*,char,int,char,short,short,char,char,short,short); // 0x0053BB00
 
 static inline int sub_F05_MsgGetUnitId(D2UnitStrc* pUnit)
 {
