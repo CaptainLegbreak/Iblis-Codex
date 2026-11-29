@@ -4,6 +4,7 @@
 #include "D2Common.h"
 #include "D2CommonInternal.h"
 #include "D2Structs.h"
+#include "D2LevelTxt.h"
 #include "D2Path.h"
 #include "D2Drlg.h"
 #include "D2DrlgMaps.h"
@@ -18,20 +19,11 @@ struct D2DrlgVertexStrc;
 
 struct D2DrlgOutdoorInfoStrc;
 
-struct D2LvlPrestRecordStrc;
-
 struct D2DrlgOutPlaceCtxStrc;
 
 struct D2Act5TypeRangeStrc;
 
 struct D2Act5LevelPresetStrc;
-
-struct D2LvlPrestRecordStrc
-{
-    char unk0x00[0x28];
-    int nSizeX;
-    int nSizeY;
-};
 
 struct D2DrlgOutPlaceCtxStrc
 {
@@ -80,8 +72,6 @@ extern "C" __declspec(noreturn) void __cdecl exit(int nCode);
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);
 
 
-
-D2LvlPrestRecordStrc* __stdcall sub_0061F0B0(int nPresetId); // 0x0061F0B0
 
 
 int __fastcall DRLGOUTDOORS_SpawnOutdoorLevelPreset(D2DrlgLevelStrc* pLevel, int nLevelPrestId, int nRand, int nOffset, char nFlags); // 0x00674730
@@ -610,7 +600,7 @@ static void DRLGOUTSIEGE_ConnectBarricadeAndSiege(D2DrlgLevelStrc* ptLevelData)
         exit(-1);
     }
 
-    D2LvlPrestRecordStrc* pRecord = sub_0061F0B0(0x370);
+    D2LvlPrestTxt* pRecord = DATATBLS_GetLvlPrestTxtRecord(0x370);
     if (!pRecord)
     {
         FOG_DisplayHalt("", sub_00408090(), 631);
@@ -633,7 +623,7 @@ void __stdcall DRLGOUTSIEGE_PlaceSiegeToTownPresets(D2DrlgLevelStrc* pLevel)
         exit(-1);
     }
 
-    D2LvlPrestRecordStrc* pRecord = sub_0061F0B0(0x361);
+    D2LvlPrestTxt* pRecord = DATATBLS_GetLvlPrestTxtRecord(0x361);
     if (!pRecord)
     {
         FOG_DisplayHalt("", sub_00408090(), 653);

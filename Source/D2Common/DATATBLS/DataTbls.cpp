@@ -6,6 +6,7 @@
 #include "D2Path.h"
 
 #include "D2Txt.h"
+#include "D2LevelTxt.h"
 
 #include "D2Records.h"
 
@@ -31,8 +32,6 @@ struct D2BinFieldStrc;
 
 struct D2BinFileStrc;
 
-struct D2StatesTxt;
-
 struct D2ExperienceTxt;
 
 struct D2ExperienceDataTbl;
@@ -41,21 +40,11 @@ struct D2StaticPathStrc;
 
 struct D2SkillsTxt;
 
-struct D2DifficultyLevelsTxt;
-
 struct D2ObjectsTxt;
 
 struct D2RunesTxt;
 
 struct D2RuneDataTbl;
-
-struct D2StatesTxt
-{
-    unsigned short wState;
-    char unk0x02[0xE];
-    unsigned char nStateFlags[8];
-    char unk0x18[0x24];
-};
 
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
 
@@ -94,11 +83,6 @@ int __stdcall DATATBLS_CompileExpression(const char* szFormulaString, char* pOut
 
 
 int __stdcall FOG_GetLinkIndexByCode(D2TxtLinkStrc* pLinker, unsigned int dwCode, int bLogError); // 0x006BD130
-
-struct D2DifficultyLevelsTxt
-{
-    char unk0x00[0x58];
-};
 
 extern "C" const char gszEmptyAssertText; // 0x006CC837
 
@@ -292,8 +276,6 @@ struct D2AnimDataTableStrc;
 
 struct Unicode;
 
-struct D2PetTypeTxt;
-
 extern "C" const char gszOpenBracket[]; // 0x006E6438
 
 extern "C" const char gszCloseBracket[]; // 0x006E6434
@@ -323,14 +305,6 @@ extern "C" const char gszTxtField_Druid[]; // 0x006E06D8
 extern "C" const char gszTxtField_Assassin[]; // 0x006E06CC
 
 typedef unsigned int size_t;
-
-struct D2PetTypeTxt
-{
-    char unk0x00[0xBC];
-    int nSkillCount;
-    short wSkillIds[15];
-    short unk0xDE;
-};
 
 
 void __stdcall FOG_AddLinkCode(D2TxtLinkStrc* pLinker, int nCode); // 0x006BD230
