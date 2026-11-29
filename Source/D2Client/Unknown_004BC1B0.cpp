@@ -243,22 +243,6 @@ typedef char check_line_size[(sizeof(D2ListBoxLineStrc) == 0x300E) ? 1 : -1];
 
 typedef char check_listbox_size[(sizeof(ListBoxImplementation) == 0x180776) ? 1 : -1];
 
-void __stdcall sub_00646010_Empty(int nUnused1, int nUnused2, int nUnused3)
-{
-}
-
-void __stdcall sub_006460C0_Empty(int nUnused)
-{
-}
-
-void __stdcall sub_006460D0_Empty(int nUnused1, int nUnused2, int nUnused3)
-{
-}
-
-void __stdcall sub_006460E0_Empty(int nUnused)
-{
-}
-
 // 0x004BE020
 void __cdecl TEXT_LoadTextSliderCel()
 {
