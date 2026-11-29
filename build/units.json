@@ -13030,27 +13030,27 @@
     {
      "va": "0x0044AB80",
      "length": 28,
-     "name": "?sub_0044AB80_McpIncoming1B@@YIHPAUD2McpPacketValueStrc@@H@Z"
+     "name": "?WINMAIN_HandleMcpConnectResult@@YIHPAUD2McpPacketValueStrc@@H@Z"
     },
     {
      "va": "0x0044ABA0",
      "length": 22,
-     "name": "?sub_0044ABA0_McpIncoming02@@YIHPAUD2McpPacketValueStrc@@H@Z"
+     "name": "?WINMAIN_HandleMcpCharCreate@@YIHPAUD2McpPacketValueStrc@@H@Z"
     },
     {
      "va": "0x0044ABC0",
      "length": 22,
-     "name": "?sub_0044ABC0_McpIncoming07@@YIHPAUD2McpPacketValueStrc@@H@Z"
+     "name": "?WINMAIN_HandleMcpCharLogon@@YIHPAUD2McpPacketValueStrc@@H@Z"
     },
     {
      "va": "0x0044ABE0",
      "length": 53,
-     "name": "?sub_0044ABE0_McpIncoming03@@YIHPAUD2McpIncoming03Strc@@H@Z"
+     "name": "?WINMAIN_HandleMcpCreateGame@@YIHPAUD2McpIncoming03Strc@@H@Z"
     },
     {
      "va": "0x0044AC20",
      "length": 115,
-     "name": "?sub_0044AC20_McpIncoming04@@YIHPAUD2McpIncoming04Strc@@H@Z"
+     "name": "?WINMAIN_HandleMcpJoinGame@@YIHPAUD2McpIncoming04Strc@@H@Z"
     },
     {
      "va": "0x0044ACA0",
@@ -13070,12 +13070,12 @@
     {
      "va": "0x0044AE30",
      "length": 35,
-     "name": "?sub_0044AE30_McpIncoming0A@@YIHPAUD2McpIncoming0AStrc@@H@Z"
+     "name": "?WINMAIN_HandleMcpCharDelete@@YIHPAUD2McpIncoming0AStrc@@H@Z"
     },
     {
      "va": "0x0044AE60",
      "length": 22,
-     "name": "?sub_0044AE60_McpIncoming18@@YIHPAUD2McpPacketValueStrc@@H@Z"
+     "name": "?WINMAIN_HandleMcpCharUpgrade@@YIHPAUD2McpPacketValueStrc@@H@Z"
     },
     {
      "va": "0x0044AE80",
