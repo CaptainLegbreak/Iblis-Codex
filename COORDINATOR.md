@@ -581,6 +581,8 @@ Note for item 3, from lane 2: in inv_0048BC10 and inv_0048DD90 (lane 4's), the g
 
 ## Merge log (newest first)
 
+- #522 (j275, 17:40 PT): lane 4 run-islands-3c..7c, dllexport-getters-3; lane 9 structs-bounds, -d2ddraw-2, -d2hell, -main, -palette; lane 8 types-d2client-root-2; lane 5 di-d2game-skills; lane 11 diffid-d2common. Game.exe identical. Next round FIRST: lane 12 bulkrename stack and decls-13 rebased onto #522. Iblis-Engine #34 merged.
+
 - #521 (j274, 16:55 PT): 21 branches across lanes 1, 3, 4, 5, 7, 8, 9, 11, 13 (incl. lane 13 pin-2). Game.exe identical. Held: lane 11 diffid-d2game (conflicts with lane 5's di-d2game-player: split ruling 16:25, rebase onto #521 without lane 5's folders). Iblis-Engine #33 merged; Codex lane 12's void-callee list copied to the engine board.
 
 - #520 (j273, 16:05 PT): 18 branches across lanes 1, 3, 4, 7, 8, 9, 11. Game.exe identical, casts 4,502 -> 4,484. Rebase onto #520: lane 11 unsourced-literals-4, lane 4 run-islands-7. **lanes/backlog.md now regenerated after every round.**
