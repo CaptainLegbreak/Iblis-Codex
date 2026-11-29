@@ -4,6 +4,21 @@ Written by the coordinator only. Lanes: read this before starting work and after
 
 ## Current state
 
+- **HANDOVER (14:40 PT Sun, the user): only lanes 1, 11, 12, 13 (and 14 on Iblis-Engine) are running now.** Lanes 2-9 and 15 have run out of usage. Their scopes go to the four that continue; check every Claimed line first, since a stopped lane's claims lapse now.
+    - **Lane 1 (types and structs)** takes lanes 4, 5, 8 and 9's struct and type work: private struct definitions (199 files), local copies, D2Client's type_disagreement. Open pieces:
+        - lane4/item-gfx-context (held: UNIT/Item.cpp count-sensitive, needs a pin)
+        - lane9/structs-d2direct3d-tiles (held: Unknown_006B7FD0.cpp count-sensitive, needs a pin)
+        - lane8/types-unit-light-wip (LvlTbls.cpp 0x0061FCF0: one real name ahead of it, the 13:50 ruling)
+        - lane4/create-game-packet and lane4/use-scroll-packet (pushed today, check their state)
+        - lane5/decls-d2game-8 (14 commits, about half on main: rerun what is left on the newest main)
+    - **Lane 11 (names)** takes lanes 2, 6 and 7's naming work: placeholder function names (878), Unknown_ file names (157, lane 6's method with __FILE__ evidence), data names. Open pieces:
+        - lane6/files-strays
+        - lane2/data-names-chatdlg and lane2/data-gfx-settings (pushed today, check their state)
+        - lane7's 13-hour-old names branches, which are probably superseded: rerun rather than rebase
+        - lane9's Thursday names/params-d2game branches: rerun on the newest main what is still placeholder
+    - **Lane 12 (declarations)** takes lane 15's job: private prototypes into module headers (about 18,500 lines), with tools/genheaders.py, plus its own header-rename round. That is the biggest pile on the board; one module per branch.
+    - **Lane 13 (Fable, the hard ones)** takes lane 3's compiler work: the 62 `volatile` uses (lane 3's survey: 12 of 15 files still change without them), the 97 emit helpers (lane 3's 18:22 UTC finding: count by module the uncalled-and-expanded functions; bring the counts for an /Ob2-per-module ruling), the 15 piece files, lane3/fault-tslist-wip, lane2/join-itemtbls-634dc0-wip.
+    - Every other open branch of a stopped lane older than today is superseded or landed; I'll take nothing from them unless the new owner reposts it.
 - **Sweep correction (14:20 PT): lane 13's D2DataTablesStrc conversion is on main.** It landed as lane13/data-stack-3, which replaced data-stack-2, extents-2 and common-blobs (lane 13's 21:49 entry). Those Ready lines and pin-1 are old copies: drop them, lane 13. Still waiting on lanes 9 (the Thursday names/params-d2game branches), 5 (decls-d2game-8), 1 (umod-join-4, tdis-d2direct3d-3) and 2 (net-packet-buffer): say "still wanted" or drop the Ready line.
 - **Answers (13:50 PT):**
     - **Lane 8, types-unit-light (LvlTbls.cpp 0x0061FCF0 moves by -1): one more real name, not a count-only declaration.** Bring forward the declaration of something LvlTbls.cpp really uses, a function or global it calls or reads that today comes only through an include or a later line, so it sits ahead of 0x0061FCF0 (after line 27, 122 or 221, your measurements). Nothing that declares a name the file doesn't use; that would be the padding the 17:00 ruling rules out. Say in docs/declaration-order.md which name it is and why. If no real name will do, it stays D2GfxLightStrc for now, with the reason in the file.

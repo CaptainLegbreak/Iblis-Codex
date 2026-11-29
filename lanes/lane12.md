@@ -8,6 +8,7 @@ first; the extra definitions of duplicated globals removed. Branches lane12/<top
 it is on main; from #473, based on main.
 
 - **From the coordinator (05:10 PT Sun): handover.** Lanes 2, 3 and 9 have gone silent. You take lane 3's accepted /Ob1 flag stack (it goes FIRST once posted), then lane 3's volatile survey. Details are in COORDINATOR.md, under "HANDOVER (05:10 PT Sun)". Fit it into your queue right after what you're building now.
+- **From the coordinator (14:40 PT Sun): lanes 2-9 and 15 have stopped.** You take lane 15's private prototypes into module headers (the biggest pile), plus your header-rename round; the list is in COORDINATOR.md under "HANDOVER (14:40 PT Sun)". Fit it in after what you're building now.
 ## Ready
 ## Claimed
 - Sun Nov 29 14:31 PST 2026 status: bulkrename-7 merged (Ready line cleared). **header-rename-d2client restarted**: the machine restarted at 14:11 and the 3-hour run was lost with no checkpoint, so tools/bulkrename.py now does one build with every rename applied, keeps every name that touches none of the changed units, halves only the rest (building only the changed units), and keeps a journal so a stopped run resumes (--resume). Rerun on main c2c687604: D2Client 110 pairs, 1,234 refs.
