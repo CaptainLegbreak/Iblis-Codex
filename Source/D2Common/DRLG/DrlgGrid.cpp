@@ -34,7 +34,7 @@ void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char
 
 int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char* szFile, int nLine, int n0); // 0x0040B480
 
-int __fastcall DRLGROOM_AreXYInsideCoordinates(D2DrlgCoordsStrc* pCoords, int nX, int nY); // 0x0066B980
+int __fastcall DRLGROOM_AreXYInsideCoordinates(D2DrlgCoordStrc* pDrlgCoord, int nX, int nY); // 0x0066B980
 
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);
 
@@ -70,7 +70,7 @@ void __fastcall DRLGGRID_AlterGridFlagAtCoord(D2DrlgGridStrc* pGrid, D2CoordStrc
 
 void __fastcall DRLGGRID_AlterBottomAndRightEdgeFlags(D2DrlgGridStrc* pGrid, int nFlag, int eOperation);
 
-void __fastcall DRLGGRID_AlterFlagsAlongVertexLine(D2DrlgGridStrc* pGrid, D2DrlgVertexStrc* pVertex, D2DrlgCoordsStrc* pCoords, int nFlag, int eOperation, int nSize); // 0x0067C8E0
+void __fastcall DRLGGRID_AlterFlagsAlongVertexLine(D2DrlgGridStrc* pGrid, D2DrlgVertexStrc* pVertex, D2DrlgCoordStrc* pCoords, int nFlag, int eOperation, int nSize); // 0x0067C8E0
 
 void __fastcall DRLGGRID_CopyGridFlags(D2DrlgGridStrc* pDstGrid, D2DrlgGridStrc* pSrcGrid);
 
@@ -78,7 +78,7 @@ void __fastcall DRLGGRID_CopyGridFlags(D2DrlgGridStrc* pDstGrid, D2DrlgGridStrc*
 
 void __fastcall DRLGGRID_InitializeGridRowOffsets(D2PoolSystemStrc* pMemPool, D2DrlgGridStrc* pGrid, int* pCellsFlags, int nWidth, int nHeight);
 
-void __fastcall DRLGGRID_FillNewCellFlags(D2PoolSystemStrc* pMemPool, D2DrlgGridStrc* pGrid, int* pCellsFlags, D2DrlgCoordsStrc* pCoords, int nStride);
+void __fastcall DRLGGRID_FillNewCellFlags(D2PoolSystemStrc* pMemPool, D2DrlgGridStrc* pGrid, int* pCellFlags, D2DrlgCoordStrc* pCoord, int nWidth);
 
 
 // 0x0067C420
@@ -329,7 +329,7 @@ void __fastcall DRLGGRID_SetVertexGridFlags(D2DrlgGridStrc* pGrid, D2DrlgVertexS
 }
 
 // 0x0067C8E0
-void __fastcall DRLGGRID_AlterFlagsAlongVertexLine(D2DrlgGridStrc* pGrid, D2DrlgVertexStrc* pVertex, D2DrlgCoordsStrc* pCoords, int nFlag, int eOperation, int nSize)
+void __fastcall DRLGGRID_AlterFlagsAlongVertexLine(D2DrlgGridStrc* pGrid, D2DrlgVertexStrc* pVertex, D2DrlgCoordStrc* pCoords, int nFlag, int eOperation, int nSize)
 {
     int nX = pVertex->nPosX;
     int nY = pVertex->nPosY;
@@ -358,8 +358,8 @@ void __fastcall DRLGGRID_AlterFlagsAlongVertexLine(D2DrlgGridStrc* pGrid, D2Drlg
         nStepY = 1;
     }
 
-    int nOffsetX = nX - pCoords->nSubtileX;
-    int nOffsetY = nY - pCoords->nSubtileY;
+    int nOffsetX = nX - pCoords->nPosX;
+    int nOffsetY = nY - pCoords->nPosY;
     int nError = 0;
 
     if (nDiffX < nDiffY)
@@ -382,8 +382,8 @@ void __fastcall DRLGGRID_AlterFlagsAlongVertexLine(D2DrlgGridStrc* pGrid, D2Drlg
                 nError -= nDiffY;
             }
 
-            nOffsetX = nX - pCoords->nSubtileX;
-            nOffsetY = nY - pCoords->nSubtileY;
+            nOffsetX = nX - pCoords->nPosX;
+            nOffsetY = nY - pCoords->nPosY;
             for (int i = 0; i < nSize; ++i)
             {
                 if (DRLGROOM_AreXYInsideCoordinates(pCoords, nX + i, nY))
@@ -413,8 +413,8 @@ void __fastcall DRLGGRID_AlterFlagsAlongVertexLine(D2DrlgGridStrc* pGrid, D2Drlg
                 nError -= nDiffX;
             }
 
-            nOffsetX = nX - pCoords->nSubtileX;
-            nOffsetY = nY - pCoords->nSubtileY;
+            nOffsetX = nX - pCoords->nPosX;
+            nOffsetY = nY - pCoords->nPosY;
             for (int i = 0; i < nSize; ++i)
             {
                 if (DRLGROOM_AreXYInsideCoordinates(pCoords, nX, nY + i))
@@ -491,18 +491,18 @@ void __fastcall DRLGGRID_InitializeGridRowOffsets(D2PoolSystemStrc* pMemPool, D2
 }
 
 // 0x0067CCC0
-void __fastcall DRLGGRID_FillNewCellFlags(D2PoolSystemStrc* pMemPool, D2DrlgGridStrc* pGrid, int* pCellsFlags, D2DrlgCoordsStrc* pCoords, int nStride)
+void __fastcall DRLGGRID_FillNewCellFlags(D2PoolSystemStrc* pMemPool, D2DrlgGridStrc* pGrid, int* pCellFlags, D2DrlgCoordStrc* pCoord, int nWidth)
 {
-    pGrid->nWidth = pCoords->nSubtileWidth;
-    pGrid->nHeight = pCoords->nSubtileHeight;
-    pGrid->pCellsFlags = &pCellsFlags[pCoords->nSubtileY * nStride + pCoords->nSubtileX];
-    pGrid->pCellsRowOffsets = (int*)FOG_AllocPool(pMemPool, sizeof(int) * pCoords->nSubtileHeight, ".\\DRLG\\DrlgGrid.cpp", 492, 0);
+    pGrid->nWidth = pCoord->nWidth;
+    pGrid->nHeight = pCoord->nHeight;
+    pGrid->pCellsFlags = &pCellFlags[pCoord->nPosY * nWidth + pCoord->nPosX];
+    pGrid->pCellsRowOffsets = (int*)FOG_AllocPool(pMemPool, sizeof(int) * pCoord->nHeight, ".\\DRLG\\DrlgGrid.cpp", 492, 0);
 
     int nOffset = 0;
-    for (int i = 0; i < pCoords->nSubtileHeight; ++i)
+    for (int i = 0; i < pCoord->nHeight; ++i)
     {
         pGrid->pCellsRowOffsets[i] = nOffset;
-        nOffset += nStride;
+        nOffset += nWidth;
     }
 
     pGrid->nFlags = 1;

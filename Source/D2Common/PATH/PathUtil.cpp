@@ -15,7 +15,7 @@ struct D2UnkPathStrc;
 
 struct D2UnkPathStrc2;
 
-struct D2PathRayStrc;
+struct D2MotionPathStrc;
 
 struct D2UnkPathStrc
 {
@@ -37,17 +37,6 @@ extern const D2UnkPathStrc2 gaPathDirectionTripletsAlt[25]; // 0x006F1648
 
 int __stdcall PATH_GetDirectionIndex(D2PathPointStrc pPoint1, D2PathPointStrc pPoint2); // 0x00678C10
 
-struct D2PathRayStrc
-{
-    unsigned short nStartX;
-    unsigned short nStartY;
-    unsigned short nTargetX;
-    unsigned short nTargetY;
-    char unk0x08[0x08];
-    int nStepX;
-    int nStepY;
-    int bValid;
-};
 
 struct D2DynamicPathStrc;
 struct D2PathPointStrc;
@@ -63,7 +52,7 @@ extern "C" const char gszEmptyAssertText; // 0x006CC837
 
 
 
-void __fastcall PATH_UpdateMotionVelocity(D2PathRayStrc* pRay); // 0x00678E30
+int __fastcall PATH_UpdateMotionVelocity(D2MotionPathStrc* pPath); // 0x00678E30
 
 // 0x00678B10
 int __fastcall PATH_EstimateDistanceXY(int nX1, int nY1, int nX2, int nY2)
@@ -353,24 +342,24 @@ void __fastcall PATH_NormalizeStep(int* pX, int* pY)
 }
 
 // 0x00678F70
-int __fastcall PATH_TestRay(D2PathInfoStrc* pPath, D2PathRayStrc* pRay)
+int __fastcall PATH_TestRay(D2PathInfoStrc* pPath, D2MotionPathStrc* pRay)
 {
-    if (!pRay->bValid)
+    if (!pRay->nSpeed)
         return 0;
 
     PATH_UpdateMotionVelocity(pRay);
-    if (!pRay->bValid)
+    if (!pRay->nSpeed)
         return 0;
 
-    int nStepX = pRay->nStepX;
-    int nStepY = pRay->nStepY;
+    int nStepX = pRay->tVelocity.nX;
+    int nStepY = pRay->tVelocity.nY;
     if (!nStepX && !nStepY)
         return 0;
 
-    int nX = (pRay->nStartX << 16) + 0x8000;
-    int nY = (pRay->nStartY << 16) + 0x8000;
-    const int nTargetX = (pRay->nTargetX << 16) + 0x8000;
-    const int nTargetY = (pRay->nTargetY << 16) + 0x8000;
+    int nX = (pRay->tStart.X << 16) + 0x8000;
+    int nY = (pRay->tStart.Y << 16) + 0x8000;
+    const int nTargetX = (pRay->tTarget.X << 16) + 0x8000;
+    const int nTargetY = (pRay->tTarget.Y << 16) + 0x8000;
     PATH_NormalizeStep(&nStepX, &nStepY);
 
     int nStep;
