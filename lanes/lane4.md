@@ -9,6 +9,7 @@ Scope: D2Client's 61 `Unknown_<VA>.cpp` files (Blizzard file names from `__FILE_
 
 ### Status
 
+- Sun Nov 29 10:25:47 PST 2026: the builds take about 25 minutes each on this machine, so the small packet branches go into one: **lane4/packet-records-2** (b52fa20f4, six commits on #546; ignore server-error-packet, item-flag-packet, hover-clear-packet and use-scroll-packet, which are its first four). Two more in it: INV_EnterNpcMenuState built its 0x5A event in a private record and declared TEXT_HandleEventMessage over it (it is D2GSPacketSrv5A, one cast fewer), and npcmenu.cpp defined NPCMENU_OnNpcPacketStoreSubId over a private view while Unknown_004B9200.cpp calls it with D2GSPacketSrv50. Every touched unit equal; queued. npc-gossip-packet stays apart (it moves D2Game.h).
 - Sun Nov 29 10:21:39 PST 2026: three more on #546, units equal, queued: **lane4/hover-clear-packet** (084449a32) and **lane4/use-scroll-packet** (f93168225): packets 0x76 and 0x7C are D2Packets.h's D2PacketSize06Strc (D2Game sends both through D2GAME_PACKETS_SendPacketSize06), and SCmd.cpp declared text.cpp's TEXT_ClearHoverText and Skills.cpp's SKILLS_ClearUnitActionState over byte views while their files defined them over views of their own, so the calls bound by address; **lane4/npc-gossip-packet** (ac5c11342): D2Game.h's D2GSPacketSrv91 moves to Include/D2GSPacketSrv91.h for SCmd.cpp's and npcmenu.cpp's copies (same binding); the 110 D2Game units move by one name, the two known sensitive ones among them compile equal, the full build decides.
 - Sun Nov 29 10:14:33 PST 2026: two more on #546, units equal, queued: **lane4/server-error-packet** (1d6cebee7: SCMD_HandleServerError read packet 0xB4 through a private two-field view; it takes Include/D2GSPacketSrvB4.h's record, the one D2Game sends) and **lane4/item-flag-packet** (43c69c6af, on it: packet 0x40's handler and Item.cpp's ITEM_SetItemFlagFromPacket both named their copies D2PacketRecord13Strc, one as thirteen bytes; one D2GSPacketSrv40 in Include/D2GSPacketSrv40.h). npcmenu-dead-views-3 Ready.
 - Sun Nov 29 10:01:50 PST 2026: check-in, main #546 (none of mine in it yet). Ready: packet-records, soundinst-vector, ui-widget-header, list-box-header, timed-hint-header-2. Built, linkdebt running: npcmenu-dead-views-3 (VERIFIED, audit no count rose). Building/queued on #544: dialog-views, spinner-message, keyconfig-wheel-message, useitem-gfx-context, item-gfx-context.
@@ -138,11 +139,8 @@ Scope: D2Client's 61 `Unknown_<VA>.cpp` files (Blizzard file names from `__FILE_
 
 ### Claimed
 
-- lane4/hover-clear-packet: GAME/SCmd.cpp and UI/text.cpp (the 0x76 record), build/units.json's 0x49F8C0 entry.
-- lane4/use-scroll-packet: GAME/SCmd.cpp and SKILLS/Skills.cpp (the 0x7C record), build/units.json's 0x4C51B0 entry.
+- lane4/packet-records-2: GAME/SCmd.cpp, UNIT/Item.cpp, UI/text.cpp, SKILLS/Skills.cpp, UI/inv.cpp and UI/npcmenu.cpp (the packet records below), Include/D2GSPacketSrv40.h, D2ClientFuncs.h's ITEM_SetItemFlagFromPacket line, build/units.json's 0x4C2020, 0x49F8C0, 0x4C51B0 and 0x4B25C0 entries.
 - lane4/npc-gossip-packet: Include/D2GSPacketSrv91.h, D2Game/D2Game.h's D2GSPacketSrv91, GAME/SCmd.cpp and UI/npcmenu.cpp (the 0x91 record), build/units.json's 0x4B3510 and 0x4B3380 entries.
-- lane4/server-error-packet: GAME/SCmd.cpp (SCMD_HandleServerError and its view).
-- lane4/item-flag-packet (on server-error-packet): Include/D2GSPacketSrv40.h, GAME/SCmd.cpp and UNIT/Item.cpp (the 0x40 record), D2ClientFuncs.h's ITEM_SetItemFlagFromPacket line, build/units.json's 0x4C2020 entry.
 - lane4/spinner-message: Unknown_004BBE10.cpp (one function).
 - lane4/keyconfig-wheel-message: Unknown_004A43E0.cpp (one function), build/units.json's 0x4A59D0 entry.
 - lane4/useitem-gfx-context: UI/UseItem.cpp.
