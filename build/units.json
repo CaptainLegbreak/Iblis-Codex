@@ -786,7 +786,7 @@
     {
      "va": "0x00405EF0",
      "length": 6,
-     "name": "sub_00405EF0_AllowExpansion"
+     "name": "MAIN_AllowExpansion"
     },
     {
      "va": "0x00405F00",
@@ -862,12 +862,12 @@
     {
      "va": "0x00405430",
      "length": 29,
-     "name": "?sub_00405430_GetIniPath@@YAXPAD@Z"
+     "name": "?MAIN_GetIniPath@@YAXPAD@Z"
     },
     {
      "va": "0x00405450",
      "length": 256,
-     "name": "?sub_00405450_LoadIniSettings@@YGXPAD@Z"
+     "name": "?MAIN_LoadIniSettings@@YGXPAD@Z"
     },
     {
      "va": "0x00405550",
@@ -892,12 +892,12 @@
     {
      "va": "0x00405710",
      "length": 387,
-     "name": "?sub_00405710_ParseCmdArgument@@YIHPADPBD0@Z"
+     "name": "?MAIN_ParseCmdArgument@@YIHPADPBD0@Z"
     },
     {
      "va": "0x004058A0",
      "length": 242,
-     "name": "?sub_004058A0_ParseCmdArgs@@YGXPAUD2ConfigStrc@@PBD@Z"
+     "name": "?MAIN_ParseCmdArgs@@YGXPAUD2ConfigStrc@@PBD@Z"
     },
     {
      "va": "0x004059A0",
@@ -928,7 +928,7 @@
     {
      "va": "0x00405A70",
      "length": 437,
-     "name": "?sub_00405A70_WriteSurveyLocale@@YGXXZ"
+     "name": "?MAIN_WriteSurveyLocale@@YGXXZ"
     }
    ]
   },
@@ -38824,7 +38824,7 @@
     {
      "va": "0x0052B570",
      "length": 33,
-     "name": "D2NET_10016"
+     "name": "SERVER_CloseClientConnection"
     },
     {
      "va": "0x0052B5A0",
@@ -38976,7 +38976,7 @@
     {
      "va": "0x0052B910",
      "length": 5,
-     "name": "sub_0052B910_GetLastError"
+     "name": "NET_GetLastError"
     }
    ]
   },

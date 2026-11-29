@@ -18,9 +18,9 @@ int __stdcall SERVER_ReadAdminPacket(int nArg1, int nArg2); // 0x0052B310
 unsigned int __stdcall SERVER_SendPacketToClient(char nSendMode, void* pClientId, void* pPacketArg, unsigned int nPacketSize); // 0x0052B330
 int __stdcall CLIENT_ObjectCall_6BED90(int nArg1, int nArg2, int nArg3); // 0x0052B490
 int __stdcall SERVER_HackListClient(int nArg1, int nArg2, int nArg3); // 0x0052B4F0
-void __stdcall D2NET_10016(int nClientId); // 0x0052B570
+void __stdcall SERVER_CloseClientConnection(int nClientId); // 0x0052B570
 void __stdcall SERVER_Initialize(int nState, int bDisableNt); // 0x0052B7A0
-int __cdecl sub_0052B910_GetLastError(); // 0x0052B910
+int __cdecl NET_GetLastError(); // 0x0052B910
 int __fastcall SERVER_GetClientPacketSize(unsigned char* pBuffer, unsigned int nBufferSize, int* pSize); // 0x0052BC20
 void __cdecl sub_0052BDA0_Empty(); // 0x0052BDA0
 void __cdecl sub_0052BDB0_Empty(); // 0x0052BDB0

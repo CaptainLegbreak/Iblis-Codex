@@ -29,8 +29,8 @@ void __cdecl MoveBetaSettingsToRelease(); // 0x00406040
 void __fastcall ParseCmdLine(D2ConfigStrc* pCfg, const char* argv); // 0x004059A0
 int __fastcall GameStart(void* hInstance, D2ConfigStrc* pCfg, int nModType); // 0x00405C30
 int __stdcall ERRORMANAGER_RunModeInterface(D2ConfigStrc* pCfg); // 0x004059D0
-void __stdcall sub_00405A70_WriteSurveyLocale(); // 0x00405A70
-int __cdecl sub_00405EF0_AllowExpansion(); // 0x00405EF0
+void __stdcall MAIN_WriteSurveyLocale(); // 0x00405A70
+int __cdecl MAIN_AllowExpansion(); // 0x00405EF0
 extern "C" __declspec(dllimport) void* __stdcall OpenEventA(unsigned long dwDesiredAccess, int bInheritHandle, const char* szName); // 0x006CC12C
 extern "C" __declspec(dllimport) int __stdcall SetEvent(void* hEvent); // 0x006CC130
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* hObject); // 0x006CC134
@@ -102,7 +102,7 @@ int __fastcall GameStart(void* hInstance, D2ConfigStrc* pCfg, int nModType)
             return 0;
         }
         pCfg->bIsExpansion = FOG_IsExpansion();
-        sub_00405A70_WriteSurveyLocale();
+        MAIN_WriteSurveyLocale();
     }
 
     STRTABLE_GetLanguage();
@@ -251,7 +251,7 @@ int __fastcall GameStart(void* hInstance, D2ConfigStrc* pCfg, int nModType)
 }
 
 // 0x00405EF0
-int __cdecl sub_00405EF0_AllowExpansion()
+int __cdecl MAIN_AllowExpansion()
 {
     return 1;
 }
@@ -468,7 +468,7 @@ int __fastcall GameInit(int argc, const char** argv)
     MAIN_SelectModule(lpArgvCmd, &nChosenModule);
     D2ConfigStrc tCfg;
     ParseCmdLine(&tCfg, lpArgvCmd);
-    tCfg.pfnAllowExpansion = sub_00405EF0_AllowExpansion;
+    tCfg.pfnAllowExpansion = MAIN_AllowExpansion;
     tCfg.bOpenGL = 0;
     if (!tCfg.b3DFX)
     {
