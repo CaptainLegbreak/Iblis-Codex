@@ -6,6 +6,7 @@
 #include "D2GfxApi.h"
 #include "D2ClientApi.h"
 #include "D2GfxApi2.h"
+#include "D2Palette256.h"
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
 
@@ -16,19 +17,12 @@
 
 #define DISPLAYTYPE_GLIDE 4
 
-struct D2PaletteStrc;
-
 struct D2TileLibraryBlockStrc;
-
-struct D2PaletteStrc
-{
-    unsigned char unk0x00[0x100];
-};
 
 
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
-extern D2PaletteStrc gatLightPalettes[]; // 0x007D2348
+extern D2Palette256Strc gatLightPalettes[]; // 0x007D2348
 
 extern "C" int gfSStrInitialized;
 

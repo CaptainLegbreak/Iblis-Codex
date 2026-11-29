@@ -11,6 +11,7 @@
 #include "D2WinApi2.h"
 
 #include "D2TileLibraryBlock.h"
+#include "D2Palette256.h"
 
 #define D2_MAX(a, b) (((a) > (b)) ? (a) : (b))
 
@@ -23,8 +24,6 @@ union D2LargeIntegerStrc;
 struct D2GraphicsInterfaceStrc;
 
 struct D2GfxSettingsStrc;
-
-struct D2PaletteStrc;
 
 struct _AppBarData;
 
@@ -62,15 +61,6 @@ enum DisplayType
     DISPLAYTYPE_RAVE = 7,
 };
 
-struct D2PaletteStrc
-{
-    union
-    {
-        unsigned char colors[256];
-        unsigned char remap[256];
-    };
-};
-
 void __cdecl WINDOW_UpdatePauseState(); // 0x004F5FA0
 
 extern int gbCursorDisplayed; // 0x0072DB38
@@ -81,7 +71,7 @@ int gbWindowState; // 0x007C9340
 
 unsigned char gabLightCube[32][32][32]; // 0x007CA320
 
-D2PaletteStrc gatLightPalettes[49]; // 0x007D2348
+D2Palette256Strc gatLightPalettes[49]; // 0x007D2348
 
 int gnScreenPitch; // 0x007D544C
 
@@ -1579,45 +1569,45 @@ void __fastcall D2GFX_DrawLitSubtileRows(unsigned char* pSrc, unsigned char* pDs
         switch (ganSubtileRowWidth[i])
         {
         case 32:
-            pRow[nOff + 31] = gatLightPalettes[v[31]].colors[s[31]];
-            pRow[nOff + 30] = gatLightPalettes[v[30]].colors[s[30]];
-            pRow[nOff + 29] = gatLightPalettes[v[29]].colors[s[29]];
-            pRow[nOff + 28] = gatLightPalettes[v[28]].colors[s[28]];
+            pRow[nOff + 31] = gatLightPalettes[v[31]].data[s[31]];
+            pRow[nOff + 30] = gatLightPalettes[v[30]].data[s[30]];
+            pRow[nOff + 29] = gatLightPalettes[v[29]].data[s[29]];
+            pRow[nOff + 28] = gatLightPalettes[v[28]].data[s[28]];
         case 28:
-            pRow[nOff + 27] = gatLightPalettes[v[27]].colors[s[27]];
-            pRow[nOff + 26] = gatLightPalettes[v[26]].colors[s[26]];
-            pRow[nOff + 25] = gatLightPalettes[v[25]].colors[s[25]];
-            pRow[nOff + 24] = gatLightPalettes[v[24]].colors[s[24]];
+            pRow[nOff + 27] = gatLightPalettes[v[27]].data[s[27]];
+            pRow[nOff + 26] = gatLightPalettes[v[26]].data[s[26]];
+            pRow[nOff + 25] = gatLightPalettes[v[25]].data[s[25]];
+            pRow[nOff + 24] = gatLightPalettes[v[24]].data[s[24]];
         case 24:
-            pRow[nOff + 23] = gatLightPalettes[v[23]].colors[s[23]];
-            pRow[nOff + 22] = gatLightPalettes[v[22]].colors[s[22]];
-            pRow[nOff + 21] = gatLightPalettes[v[21]].colors[s[21]];
-            pRow[nOff + 20] = gatLightPalettes[v[20]].colors[s[20]];
+            pRow[nOff + 23] = gatLightPalettes[v[23]].data[s[23]];
+            pRow[nOff + 22] = gatLightPalettes[v[22]].data[s[22]];
+            pRow[nOff + 21] = gatLightPalettes[v[21]].data[s[21]];
+            pRow[nOff + 20] = gatLightPalettes[v[20]].data[s[20]];
         case 20:
-            pRow[nOff + 19] = gatLightPalettes[v[19]].colors[s[19]];
-            pRow[nOff + 18] = gatLightPalettes[v[18]].colors[s[18]];
-            pRow[nOff + 17] = gatLightPalettes[v[17]].colors[s[17]];
-            pRow[nOff + 16] = gatLightPalettes[v[16]].colors[s[16]];
+            pRow[nOff + 19] = gatLightPalettes[v[19]].data[s[19]];
+            pRow[nOff + 18] = gatLightPalettes[v[18]].data[s[18]];
+            pRow[nOff + 17] = gatLightPalettes[v[17]].data[s[17]];
+            pRow[nOff + 16] = gatLightPalettes[v[16]].data[s[16]];
         case 16:
-            pRow[nOff + 15] = gatLightPalettes[v[15]].colors[s[15]];
-            pRow[nOff + 14] = gatLightPalettes[v[14]].colors[s[14]];
-            pRow[nOff + 13] = gatLightPalettes[v[13]].colors[s[13]];
-            pRow[nOff + 12] = gatLightPalettes[v[12]].colors[s[12]];
+            pRow[nOff + 15] = gatLightPalettes[v[15]].data[s[15]];
+            pRow[nOff + 14] = gatLightPalettes[v[14]].data[s[14]];
+            pRow[nOff + 13] = gatLightPalettes[v[13]].data[s[13]];
+            pRow[nOff + 12] = gatLightPalettes[v[12]].data[s[12]];
         case 12:
-            pRow[nOff + 11] = gatLightPalettes[v[11]].colors[s[11]];
-            pRow[nOff + 10] = gatLightPalettes[v[10]].colors[s[10]];
-            pRow[nOff + 9] = gatLightPalettes[v[9]].colors[s[9]];
-            pRow[nOff + 8] = gatLightPalettes[v[8]].colors[s[8]];
+            pRow[nOff + 11] = gatLightPalettes[v[11]].data[s[11]];
+            pRow[nOff + 10] = gatLightPalettes[v[10]].data[s[10]];
+            pRow[nOff + 9] = gatLightPalettes[v[9]].data[s[9]];
+            pRow[nOff + 8] = gatLightPalettes[v[8]].data[s[8]];
         case 8:
-            pRow[nOff + 7] = gatLightPalettes[v[7]].colors[s[7]];
-            pRow[nOff + 6] = gatLightPalettes[v[6]].colors[s[6]];
-            pRow[nOff + 5] = gatLightPalettes[v[5]].colors[s[5]];
-            pRow[nOff + 4] = gatLightPalettes[v[4]].colors[s[4]];
+            pRow[nOff + 7] = gatLightPalettes[v[7]].data[s[7]];
+            pRow[nOff + 6] = gatLightPalettes[v[6]].data[s[6]];
+            pRow[nOff + 5] = gatLightPalettes[v[5]].data[s[5]];
+            pRow[nOff + 4] = gatLightPalettes[v[4]].data[s[4]];
         case 4:
-            pRow[nOff + 3] = gatLightPalettes[v[3]].colors[s[3]];
-            pRow[nOff + 2] = gatLightPalettes[v[2]].colors[s[2]];
-            pRow[nOff + 1] = gatLightPalettes[v[1]].colors[s[1]];
-            pRow[nOff + 0] = gatLightPalettes[v[0]].colors[s[0]];
+            pRow[nOff + 3] = gatLightPalettes[v[3]].data[s[3]];
+            pRow[nOff + 2] = gatLightPalettes[v[2]].data[s[2]];
+            pRow[nOff + 1] = gatLightPalettes[v[1]].data[s[1]];
+            pRow[nOff + 0] = gatLightPalettes[v[0]].data[s[0]];
         }
         pRow += gnScreenPitch;
         nLightX += nLightXStep;
@@ -1715,38 +1705,38 @@ void __fastcall CMNSUBTILE_DrawLitRleRows(unsigned char* pSrc, unsigned char* pD
             pRow += nSkip;
             pLight += nSkip;
             switch (nLength) {
-            case 32: pRow[31] = gatLightPalettes[pLight[31]].colors[pSrc[31]];
-            case 31: pRow[30] = gatLightPalettes[pLight[30]].colors[pSrc[30]];
-            case 30: pRow[29] = gatLightPalettes[pLight[29]].colors[pSrc[29]];
-            case 29: pRow[28] = gatLightPalettes[pLight[28]].colors[pSrc[28]];
-            case 28: pRow[27] = gatLightPalettes[pLight[27]].colors[pSrc[27]];
-            case 27: pRow[26] = gatLightPalettes[pLight[26]].colors[pSrc[26]];
-            case 26: pRow[25] = gatLightPalettes[pLight[25]].colors[pSrc[25]];
-            case 25: pRow[24] = gatLightPalettes[pLight[24]].colors[pSrc[24]];
-            case 24: pRow[23] = gatLightPalettes[pLight[23]].colors[pSrc[23]];
-            case 23: pRow[22] = gatLightPalettes[pLight[22]].colors[pSrc[22]];
-            case 22: pRow[21] = gatLightPalettes[pLight[21]].colors[pSrc[21]];
-            case 21: pRow[20] = gatLightPalettes[pLight[20]].colors[pSrc[20]];
-            case 20: pRow[19] = gatLightPalettes[pLight[19]].colors[pSrc[19]];
-            case 19: pRow[18] = gatLightPalettes[pLight[18]].colors[pSrc[18]];
-            case 18: pRow[17] = gatLightPalettes[pLight[17]].colors[pSrc[17]];
-            case 17: pRow[16] = gatLightPalettes[pLight[16]].colors[pSrc[16]];
-            case 16: pRow[15] = gatLightPalettes[pLight[15]].colors[pSrc[15]];
-            case 15: pRow[14] = gatLightPalettes[pLight[14]].colors[pSrc[14]];
-            case 14: pRow[13] = gatLightPalettes[pLight[13]].colors[pSrc[13]];
-            case 13: pRow[12] = gatLightPalettes[pLight[12]].colors[pSrc[12]];
-            case 12: pRow[11] = gatLightPalettes[pLight[11]].colors[pSrc[11]];
-            case 11: pRow[10] = gatLightPalettes[pLight[10]].colors[pSrc[10]];
-            case 10: pRow[9] = gatLightPalettes[pLight[9]].colors[pSrc[9]];
-            case 9: pRow[8] = gatLightPalettes[pLight[8]].colors[pSrc[8]];
-            case 8: pRow[7] = gatLightPalettes[pLight[7]].colors[pSrc[7]];
-            case 7: pRow[6] = gatLightPalettes[pLight[6]].colors[pSrc[6]];
-            case 6: pRow[5] = gatLightPalettes[pLight[5]].colors[pSrc[5]];
-            case 5: pRow[4] = gatLightPalettes[pLight[4]].colors[pSrc[4]];
-            case 4: pRow[3] = gatLightPalettes[pLight[3]].colors[pSrc[3]];
-            case 3: pRow[2] = gatLightPalettes[pLight[2]].colors[pSrc[2]];
-            case 2: pRow[1] = gatLightPalettes[pLight[1]].colors[pSrc[1]];
-            case 1: pRow[0] = gatLightPalettes[pLight[0]].colors[pSrc[0]];
+            case 32: pRow[31] = gatLightPalettes[pLight[31]].data[pSrc[31]];
+            case 31: pRow[30] = gatLightPalettes[pLight[30]].data[pSrc[30]];
+            case 30: pRow[29] = gatLightPalettes[pLight[29]].data[pSrc[29]];
+            case 29: pRow[28] = gatLightPalettes[pLight[28]].data[pSrc[28]];
+            case 28: pRow[27] = gatLightPalettes[pLight[27]].data[pSrc[27]];
+            case 27: pRow[26] = gatLightPalettes[pLight[26]].data[pSrc[26]];
+            case 26: pRow[25] = gatLightPalettes[pLight[25]].data[pSrc[25]];
+            case 25: pRow[24] = gatLightPalettes[pLight[24]].data[pSrc[24]];
+            case 24: pRow[23] = gatLightPalettes[pLight[23]].data[pSrc[23]];
+            case 23: pRow[22] = gatLightPalettes[pLight[22]].data[pSrc[22]];
+            case 22: pRow[21] = gatLightPalettes[pLight[21]].data[pSrc[21]];
+            case 21: pRow[20] = gatLightPalettes[pLight[20]].data[pSrc[20]];
+            case 20: pRow[19] = gatLightPalettes[pLight[19]].data[pSrc[19]];
+            case 19: pRow[18] = gatLightPalettes[pLight[18]].data[pSrc[18]];
+            case 18: pRow[17] = gatLightPalettes[pLight[17]].data[pSrc[17]];
+            case 17: pRow[16] = gatLightPalettes[pLight[16]].data[pSrc[16]];
+            case 16: pRow[15] = gatLightPalettes[pLight[15]].data[pSrc[15]];
+            case 15: pRow[14] = gatLightPalettes[pLight[14]].data[pSrc[14]];
+            case 14: pRow[13] = gatLightPalettes[pLight[13]].data[pSrc[13]];
+            case 13: pRow[12] = gatLightPalettes[pLight[12]].data[pSrc[12]];
+            case 12: pRow[11] = gatLightPalettes[pLight[11]].data[pSrc[11]];
+            case 11: pRow[10] = gatLightPalettes[pLight[10]].data[pSrc[10]];
+            case 10: pRow[9] = gatLightPalettes[pLight[9]].data[pSrc[9]];
+            case 9: pRow[8] = gatLightPalettes[pLight[8]].data[pSrc[8]];
+            case 8: pRow[7] = gatLightPalettes[pLight[7]].data[pSrc[7]];
+            case 7: pRow[6] = gatLightPalettes[pLight[6]].data[pSrc[6]];
+            case 6: pRow[5] = gatLightPalettes[pLight[5]].data[pSrc[5]];
+            case 5: pRow[4] = gatLightPalettes[pLight[4]].data[pSrc[4]];
+            case 4: pRow[3] = gatLightPalettes[pLight[3]].data[pSrc[3]];
+            case 3: pRow[2] = gatLightPalettes[pLight[2]].data[pSrc[2]];
+            case 2: pRow[1] = gatLightPalettes[pLight[1]].data[pSrc[1]];
+            case 1: pRow[0] = gatLightPalettes[pLight[0]].data[pSrc[0]];
             }
             pRow += nLength;
             pSrc += nLength;
@@ -1891,38 +1881,38 @@ void __fastcall CMNSUBTILE_DrawLitRleRowsClipped(int nX, int nY, unsigned char* 
                         pSrc += nStart;
                         switch(nVisible)
                         {
-                        case 32: pRow[31] = gatLightPalettes[pLight[31]].remap[pSrc[31]];
-                        case 31: pRow[30] = gatLightPalettes[pLight[30]].remap[pSrc[30]];
-                        case 30: pRow[29] = gatLightPalettes[pLight[29]].remap[pSrc[29]];
-                        case 29: pRow[28] = gatLightPalettes[pLight[28]].remap[pSrc[28]];
-                        case 28: pRow[27] = gatLightPalettes[pLight[27]].remap[pSrc[27]];
-                        case 27: pRow[26] = gatLightPalettes[pLight[26]].remap[pSrc[26]];
-                        case 26: pRow[25] = gatLightPalettes[pLight[25]].remap[pSrc[25]];
-                        case 25: pRow[24] = gatLightPalettes[pLight[24]].remap[pSrc[24]];
-                        case 24: pRow[23] = gatLightPalettes[pLight[23]].remap[pSrc[23]];
-                        case 23: pRow[22] = gatLightPalettes[pLight[22]].remap[pSrc[22]];
-                        case 22: pRow[21] = gatLightPalettes[pLight[21]].remap[pSrc[21]];
-                        case 21: pRow[20] = gatLightPalettes[pLight[20]].remap[pSrc[20]];
-                        case 20: pRow[19] = gatLightPalettes[pLight[19]].remap[pSrc[19]];
-                        case 19: pRow[18] = gatLightPalettes[pLight[18]].remap[pSrc[18]];
-                        case 18: pRow[17] = gatLightPalettes[pLight[17]].remap[pSrc[17]];
-                        case 17: pRow[16] = gatLightPalettes[pLight[16]].remap[pSrc[16]];
-                        case 16: pRow[15] = gatLightPalettes[pLight[15]].remap[pSrc[15]];
-                        case 15: pRow[14] = gatLightPalettes[pLight[14]].remap[pSrc[14]];
-                        case 14: pRow[13] = gatLightPalettes[pLight[13]].remap[pSrc[13]];
-                        case 13: pRow[12] = gatLightPalettes[pLight[12]].remap[pSrc[12]];
-                        case 12: pRow[11] = gatLightPalettes[pLight[11]].remap[pSrc[11]];
-                        case 11: pRow[10] = gatLightPalettes[pLight[10]].remap[pSrc[10]];
-                        case 10: pRow[9] = gatLightPalettes[pLight[9]].remap[pSrc[9]];
-                        case 9: pRow[8] = gatLightPalettes[pLight[8]].remap[pSrc[8]];
-                        case 8: pRow[7] = gatLightPalettes[pLight[7]].remap[pSrc[7]];
-                        case 7: pRow[6] = gatLightPalettes[pLight[6]].remap[pSrc[6]];
-                        case 6: pRow[5] = gatLightPalettes[pLight[5]].remap[pSrc[5]];
-                        case 5: pRow[4] = gatLightPalettes[pLight[4]].remap[pSrc[4]];
-                        case 4: pRow[3] = gatLightPalettes[pLight[3]].remap[pSrc[3]];
-                        case 3: pRow[2] = gatLightPalettes[pLight[2]].remap[pSrc[2]];
-                        case 2: pRow[1] = gatLightPalettes[pLight[1]].remap[pSrc[1]];
-                        case 1: pRow[0] = gatLightPalettes[pLight[0]].remap[pSrc[0]];
+                        case 32: pRow[31] = gatLightPalettes[pLight[31]].data[pSrc[31]];
+                        case 31: pRow[30] = gatLightPalettes[pLight[30]].data[pSrc[30]];
+                        case 30: pRow[29] = gatLightPalettes[pLight[29]].data[pSrc[29]];
+                        case 29: pRow[28] = gatLightPalettes[pLight[28]].data[pSrc[28]];
+                        case 28: pRow[27] = gatLightPalettes[pLight[27]].data[pSrc[27]];
+                        case 27: pRow[26] = gatLightPalettes[pLight[26]].data[pSrc[26]];
+                        case 26: pRow[25] = gatLightPalettes[pLight[25]].data[pSrc[25]];
+                        case 25: pRow[24] = gatLightPalettes[pLight[24]].data[pSrc[24]];
+                        case 24: pRow[23] = gatLightPalettes[pLight[23]].data[pSrc[23]];
+                        case 23: pRow[22] = gatLightPalettes[pLight[22]].data[pSrc[22]];
+                        case 22: pRow[21] = gatLightPalettes[pLight[21]].data[pSrc[21]];
+                        case 21: pRow[20] = gatLightPalettes[pLight[20]].data[pSrc[20]];
+                        case 20: pRow[19] = gatLightPalettes[pLight[19]].data[pSrc[19]];
+                        case 19: pRow[18] = gatLightPalettes[pLight[18]].data[pSrc[18]];
+                        case 18: pRow[17] = gatLightPalettes[pLight[17]].data[pSrc[17]];
+                        case 17: pRow[16] = gatLightPalettes[pLight[16]].data[pSrc[16]];
+                        case 16: pRow[15] = gatLightPalettes[pLight[15]].data[pSrc[15]];
+                        case 15: pRow[14] = gatLightPalettes[pLight[14]].data[pSrc[14]];
+                        case 14: pRow[13] = gatLightPalettes[pLight[13]].data[pSrc[13]];
+                        case 13: pRow[12] = gatLightPalettes[pLight[12]].data[pSrc[12]];
+                        case 12: pRow[11] = gatLightPalettes[pLight[11]].data[pSrc[11]];
+                        case 11: pRow[10] = gatLightPalettes[pLight[10]].data[pSrc[10]];
+                        case 10: pRow[9] = gatLightPalettes[pLight[9]].data[pSrc[9]];
+                        case 9: pRow[8] = gatLightPalettes[pLight[8]].data[pSrc[8]];
+                        case 8: pRow[7] = gatLightPalettes[pLight[7]].data[pSrc[7]];
+                        case 7: pRow[6] = gatLightPalettes[pLight[6]].data[pSrc[6]];
+                        case 6: pRow[5] = gatLightPalettes[pLight[5]].data[pSrc[5]];
+                        case 5: pRow[4] = gatLightPalettes[pLight[4]].data[pSrc[4]];
+                        case 4: pRow[3] = gatLightPalettes[pLight[3]].data[pSrc[3]];
+                        case 3: pRow[2] = gatLightPalettes[pLight[2]].data[pSrc[2]];
+                        case 2: pRow[1] = gatLightPalettes[pLight[1]].data[pSrc[1]];
+                        case 1: pRow[0] = gatLightPalettes[pLight[0]].data[pSrc[0]];
                         }
                     }
                     pSrc = pSrcEnd;
@@ -2097,7 +2087,7 @@ void __fastcall CMNSUBTILE_DrawRleVisTile(unsigned char* pSrc, int nX, int nY, u
     if (nY < gnClipTop || nY >= gnClipBottom || nX < gnClipLeft || nX >= gnClipRight)
         return;
 
-    unsigned char* pPalette = gatLightPalettes[nLight >> 3].colors;
+    unsigned char* pPalette = gatLightPalettes[nLight >> 3].data;
     unsigned char* pDst = gnRowOffsets_007C9828[nY] + gpScreenBuffer + nX;
     D2_ASSERT(gpScreenBuffer, 0x373);
     if (nY >= gnInnerTop && nY < gnInnerBottom && nX >= gnInnerLeft && nX < gnInnerRight)
@@ -2317,7 +2307,7 @@ void __fastcall CMNSUBTILE_DrawLitBlendVisTile(unsigned char* pSrc, int nX, int 
                 unsigned char* pEnd = pSrc + nCount;
                 while (pSrc < pEnd)
                 {
-                    const unsigned char nLit = gatLightPalettes[*pRamp].colors[*pSrc];
+                    const unsigned char nLit = gatLightPalettes[*pRamp].data[*pSrc];
                     ++pSrc;
                     *p = pBlend[(nLit << 8) + *p];
                     ++pRamp;
@@ -2371,7 +2361,7 @@ void __fastcall CMNSUBTILE_DrawLitBlendVisTile(unsigned char* pSrc, int nX, int 
                         p += nLeft;
                         while (pSrc < pEnd)
                         {
-                            const unsigned char nLit = gatLightPalettes[*pRamp].colors[*pSrc];
+                            const unsigned char nLit = gatLightPalettes[*pRamp].data[*pSrc];
                             ++pSrc;
                             *p = pBlend[(nLit << 8) + *p];
                             ++pRamp;
@@ -2397,7 +2387,7 @@ void __fastcall CMNSUBTILE_DrawLitBlendVisTile(unsigned char* pSrc, int nX, int 
 // 0x004F8810
 void __fastcall CMNSUBTILE_DrawBlock(D2TileLibraryBlockStrc* pBlock, unsigned char* pDst, unsigned char nLight)
 {
-    unsigned char* pPalette = gatLightPalettes[nLight >> 3].colors;
+    unsigned char* pPalette = gatLightPalettes[nLight >> 3].data;
     if (pBlock->nFormat & 4)
         CMNSUBTILE_DrawRleRows(pBlock->pData, pDst, pPalette, 0xF);
     else
@@ -2420,7 +2410,7 @@ void __fastcall CMNSUBTILE_DrawLitBlock(D2TileLibraryBlockStrc* pBlock, unsigned
 // 0x004F88B0
 void __fastcall CMNSUBTILE_DrawBlockClipped(D2TileLibraryBlockStrc* pBlock, int nX, int nY, unsigned char* pDst, unsigned char nLight)
 {
-    unsigned char* pPalette = gatLightPalettes[nLight >> 3].colors;
+    unsigned char* pPalette = gatLightPalettes[nLight >> 3].data;
     if (pBlock->nFormat & 4)
     {
         CMNSUBTILE_DrawRleRowsClipped(nX, nY, pBlock->pData, pDst, pPalette, 0xF);
@@ -2499,7 +2489,7 @@ void __fastcall CMNSUBTILE_DrawLitBlockClipped(D2TileLibraryBlockStrc* pBlock, i
                 unsigned char* pEnd = s + nCount;
                 while (s < pEnd)
                 {
-                    *d = gatLightPalettes[*pLevels].colors[*s];
+                    *d = gatLightPalettes[*pLevels].data[*s];
                     ++s, ++d, ++pLevels;
                 }
             }
@@ -2597,7 +2587,7 @@ void __fastcall CMNSUBTILE_SetPaletteTables(D2PaletteTableStrc* pPaletteTables)
     gpPaletteTables_007D5578 = &gtPaletteTables;
     for (int i = 0; i < 49; ++i)
     {
-        gatLightPalettes[i] = *(D2PaletteStrc*)gtPaletteTables.pShadowLightGammaPalettes[i];
+        gatLightPalettes[i] = *(D2Palette256Strc*)gtPaletteTables.pShadowLightGammaPalettes[i];
     }
 }
 
