@@ -103,7 +103,7 @@ void __fastcall CCMD_ProcessClientSystemMessage(void* pData, int nSize)
         D2GSPacketClt66* p66 = (D2GSPacketClt66*)pData;
         if (SrvVerifyCreateNewGame(nClientId, p66))
         {
-            sSrvSendGameInit(nClientId, p66->szGameName, p66->nGameType, p66->nPlayerClass, p66->szClientName, p66->wArena, p66->nGameFlags, p66->nTemplate, p66->unused0x2B, p66->unused0x2C, p66->nDifficulty, p66->nLocale, 0, 0);
+            sSrvSendGameInit(nClientId, p66->szGameName, p66->nGameType, p66->nPlayerClass, p66->szClientName, p66->wArena, p66->nGameFlags, p66->nTemplate, p66->nArenaParam1, p66->nArenaParam2, p66->nDifficulty, p66->nLocale, 0, 0);
         }
         break;
     }

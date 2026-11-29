@@ -497,7 +497,6 @@ enum D2C_CA2Constants
 
 
 
-#include "D2GSPacketSrv40.h"
 
 #include "D2GSPacketSrv91.h"
 

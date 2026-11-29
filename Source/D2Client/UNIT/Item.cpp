@@ -203,7 +203,6 @@ D2SkillStrc* __stdcall UNITS_GetRightSkill(D2UnitStrc* pUnit); // 0x006201D0
 
 void __stdcall ITEMMODS_AssignProperty(int nType, D2UnitStrc* a2, D2UnitStrc* pItem, const void* pMods, int nPropSet, int nApplyType); // 0x0065FEC0
 
-#include "D2GSPacketSrv40.h"
 
 short gwRightHandWeaponClass;                                                                                    // 0x007C78A8
 
