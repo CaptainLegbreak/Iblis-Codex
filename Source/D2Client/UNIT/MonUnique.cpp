@@ -638,9 +638,9 @@ int __fastcall MONUNIQUE_CheckMonTypeFlag(D2UnitStrc* pUnit, unsigned short nFla
 
 
 
-extern "C" int __stdcall sub_0064A280(D2UnitStrc* pMissile); // 0x0064A280
+int __stdcall MISSILE_GetSkill(D2UnitStrc* pMissile); // 0x0064A280
 
-extern "C" int __stdcall sub_0064A210(D2UnitStrc* pMissile); // 0x0064A210
+int __stdcall MISSILE_GetLevel(D2UnitStrc* pMissile); // 0x0064A210
 
 static inline D2MonStatsTxt* GetMonStatsTxtRecord(int nMonsterId)
 {
@@ -1071,8 +1071,8 @@ void __fastcall NPCMENU_StateMissileSplit(D2UnitStrc* pUnit, int nState, int bFl
         }
     }
 
-    MISSILE_SubmitOwnerRequest(pOwner, nMissileId, nX - nDY, bFlag + nDX, sub_0064A280(pUnit), sub_0064A210(pUnit));
-    MISSILE_SubmitOwnerRequest(pOwner, nMissileId, nX + nDY, bFlag - nDX, sub_0064A280(pUnit), sub_0064A210(pUnit));
+    MISSILE_SubmitOwnerRequest(pOwner, nMissileId, nX - nDY, bFlag + nDX, MISSILE_GetSkill(pUnit), MISSILE_GetLevel(pUnit));
+    MISSILE_SubmitOwnerRequest(pOwner, nMissileId, nX + nDY, bFlag - nDX, MISSILE_GetSkill(pUnit), MISSILE_GetLevel(pUnit));
 
     if (pOwner->dwUnitType == UNIT_MONSTER)
     {

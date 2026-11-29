@@ -80,7 +80,7 @@ enum
 
 
 
-int __fastcall sub_004B9A00(int nSoundId, int nArg1, int nArg2, int nArg3, int nArg4); // 0x004B9A00
+int __fastcall SOUNDINST_PlaySound(int nSoundId, D2UnitStrc* pUnit, int nDelay, int nArg3, int nArg4); // 0x004B9A00
 
 
 void __stdcall D2COMMON_10475_PostStatToStatList(D2UnitStrc* pUnit, D2StatListStrc* pStatList, int bResetFlag); // 0x00626E10
@@ -167,7 +167,7 @@ extern "C" const char gszEmptyAssertText;                                       
 
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(char* szOut, const char* szFormat, ...);             // 0x006CC468
 
-extern "C" const char szFmtD_006D57BC[];                                                                    // 0x006D57BC
+extern "C" const char gszFormatD[];                                                                    // 0x006D57BC
 
 extern "C" const char gszFmtRange[];                                                                // 0x006D9D70
 
@@ -418,7 +418,7 @@ int __fastcall SKILLDESC_CltDoPrgState(D2UnitStrc* pUnit, int nSkillId, int nSki
         }
         if (pSkillsTxtRecord->wPrgSound > 0)
         {
-            sub_004B9A00(pSkillsTxtRecord->wPrgSound, 0, 0, 0, 0);
+            SOUNDINST_PlaySound(pSkillsTxtRecord->wPrgSound, 0, 0, 0, 0);
         }
     }
     D2StatListStrc* pStatList = STATLIST_GetStatListFromUnitAndState(pUnit, STATE_INFERNO);
@@ -1011,7 +1011,7 @@ static void __stdcall SKILLDESC_DrawDamageRange(int nColor, int nY, int nMin, in
     char szText[32];
     if (nMin == nMax)
     {
-        wsprintfA(szText, szFmtD_006D57BC, nMin);
+        wsprintfA(szText, gszFormatD, nMin);
     }
     else if (nMin < 10000 && nMax < 10000)
     {
@@ -1386,7 +1386,7 @@ int __fastcall SKILLDESC_CltDoSoundMissile(D2UnitStrc* pUnit, int nSkillId, int 
     const short nSound = pSkillsTxtRecord->wPrgSound;
     if (nSound > 0)
     {
-        sub_004B9A00(nSound, 0, 0, 0, 0);
+        SOUNDINST_PlaySound(nSound, 0, 0, 0, 0);
     }
 
     sub_004C5470_CreateMissileToTarget(pUnit, MISSILE_BAAL_TAUNT_CONTROL, nSkillId, nSkillLevel);
