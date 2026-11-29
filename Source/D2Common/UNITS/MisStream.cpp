@@ -37,7 +37,7 @@ void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char
 int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char* szFile, int nLine, int n0); // 0x0040B480
 void* __fastcall FOG_ReallocPool(D2PoolSystemStrc* pMemPool, void* pMemory, int nSize, const char* szFile, int nLine, int n0); // 0x0040B4B0
 int __stdcall PATH_GetPathPoints(D2DynamicPathStrc* pPath, D2PathPointStrc** ppPathPoints); // 0x006487D0
-D2UnitStrc* __stdcall D2Common_10407(D2ActiveRoomStrc* pRoom, int nX, int nY, MISSTREAM_TEST pfTest, void* pArg, int nPattern); // 0x00641CB0
+D2UnitStrc* __stdcall DRLG_FindUnitAtPoint(D2ActiveRoomStrc* pRoom, int nX, int nY, MISSTREAM_TEST pfTest, void* pArg, int nPattern); // 0x00641CB0
 extern "C" __declspec(dllimport) int __stdcall IsBadCodePtr(void* lpfn); // 0x006CC34C
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
 extern "C" const char gszEmptyAssertText; // 0x006CC837
@@ -97,7 +97,7 @@ void __stdcall MISSTREAM_ExecuteHit(D2UnitStrc* pUnit, int nCollisionMask, int n
         int nY = pPathPoints[i].Y;
         if (COLLISION_CheckMaskWithSize(pRoom, nX, nY, nCollisionPattern, nCollisionMask))
         {
-            D2UnitStrc* pTargetUnit = D2Common_10407(pRoom, nX, nY, MISSTREAM_Return1, 0, nCollisionPattern);
+            D2UnitStrc* pTargetUnit = DRLG_FindUnitAtPoint(pRoom, nX, nY, MISSTREAM_Return1, 0, nCollisionPattern);
             if (pTargetUnit)
             {
                 MS_ASSERT(!IsBadCodePtr((void*)pfnHit), 113);

@@ -12970,7 +12970,7 @@ address,name,source,alias
 0x00641930,DRLG_IsPointNearRoom,inferred,
 0x006419A0,DRLG_IsUnitAlive,inferred,
 0x006419F0,DRLG_FindAdjacentUnit,inferred,
-0x00641CB0,D2Common_10407,placeholder,
+0x00641CB0,DRLG_FindUnitAtPoint,inferred,
 0x00641F20,UNITS_SetInteractData,d2moo,
 0x00641F60,DRLG_LoadTownTiles,inferred,
 0x00642010,DRLG_FreeLevel,d2moo,

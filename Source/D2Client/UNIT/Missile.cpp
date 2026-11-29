@@ -209,7 +209,7 @@ void __stdcall sub_00650840(D2UnitStrc* pUnit, int nValue); // 0x00650840
 unsigned short __stdcall PATH_GetCollidedWithMask(D2DynamicPathStrc* pDynamicPath); // 0x00648EB0
 
 
-D2UnitStrc* __stdcall D2Common_10407(D2ActiveRoomStrc* pRoom, int nX, int nY, D2UnitFindCallback pCallback, void* pArg, int nSize); // 0x00641CB0
+D2UnitStrc* __stdcall DRLG_FindUnitAtPoint(D2ActiveRoomStrc* pRoom, int nX, int nY, D2UnitFindCallback pCallback, void* pArg, int nSize); // 0x00641CB0
 
 
 
@@ -5539,7 +5539,7 @@ void __fastcall MISSILE_CltDoCommon(D2UnitStrc* pMissile)
             D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pMissile);
             for (int i = 0; i < nPathPoints; ++i)
             {
-                D2UnitStrc* pTarget = D2Common_10407(pRoom, pPathPoints[i].X, pPathPoints[i].Y, gaCltMissileModes[nMissileMode].pfUnitFindCallback, &tFindArg, UNITS_GetUnitSizeX(pMissile));
+                D2UnitStrc* pTarget = DRLG_FindUnitAtPoint(pRoom, pPathPoints[i].X, pPathPoints[i].Y, gaCltMissileModes[nMissileMode].pfUnitFindCallback, &tFindArg, UNITS_GetUnitSizeX(pMissile));
                 if (pTarget && !CUNIT_IsDeadOrDying(pTarget))
                 {
                     MISSILE_CltMissileHit(pMissile, pTarget, 0);

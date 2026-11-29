@@ -601,7 +601,7 @@ D2UnitStrc* __stdcall DRLG_FindAdjacentUnit(D2UnitStrc* pSource,D2UnitFindCallba
 }
 
 // 0x00641CB0
-D2UnitStrc* __stdcall D2Common_10407(D2ActiveRoomStrc* pRoom,int nX,int nY,D2UnitFindCallback pCallback,void* pArg,int nSize) {
+D2UnitStrc* __stdcall DRLG_FindUnitAtPoint(D2ActiveRoomStrc* pRoom,int nX,int nY,D2UnitFindCallback pCallback,void* pArg,int nSize) {
  if(!pRoom) return 0;
  if(nSize<1 || nSize>3) return 0;
  nSize=(nSize-1)*3;
