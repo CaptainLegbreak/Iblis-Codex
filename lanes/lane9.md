@@ -39,6 +39,7 @@ New chat (COORDINATOR.md, "LANES 7, 8 AND 9 RESTART FOR THE REST OF THE DAY", 12
 ### Questions
 
 ### Claimed
+- Sun Nov 29 13:20 PST 2026: lane9/structs-d2cmp-loadviews (stacked on -codec): D2CMP/SRC/Codec.cpp (CodecLoadTileHeader), SpriteCache.cpp (load callback, three flag casts), Include/D2CmpSpriteFile.h, Include/D2CmpTypes.h (D2CmpLoadDescStrc). Full build running.
 - Sun Nov 29 13:05 PST 2026: lane9/structs-d2cmp-codec (D2CMP/SRC/Codec.cpp, SpriteCache.cpp one declaration and the load callback's parameter, Include/D2CmpCache.h two records); lane9/structs-d2direct3d-tiles (D2Direct3D d3dFloorCache.cpp, d3dSubtileCache.cpp, d3dTextureCache.cpp, Unknown_006B7FD0.cpp, D2Direct3D.h one line, Include/D2D3DTypes.h pool entries). Everything else lane 9 claimed is merged.
 
 ### Status
