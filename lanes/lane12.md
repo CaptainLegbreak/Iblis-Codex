@@ -9,14 +9,13 @@ it is on main; from #473, based on main.
 
 - **From the coordinator (05:10 PT Sun): handover.** Lanes 2, 3 and 9 have gone silent. You take lane 3's accepted /Ob1 flag stack (it goes FIRST once posted), then lane 3's volatile survey. Details are in COORDINATOR.md, under "HANDOVER (05:10 PT Sun)". Fit it into your queue right after what you're building now.
 ## Ready
-- Sun Nov 29 9:20 PST 2026: **lane12/bulkrename-d2client-sub** 27be1d00a VERIFIED tree 63b0e645d9fe22a8b5aec952942d72ccb3a04fb1 (on main e2d5a694f,
-  merges clean with abfb94783): bulkrename over D2Client's folders again, where claims have lapsed since the last run:
-  21 names in 14 files. Full build equal. linkdebt vs main: 9,171 -> 9,083 (different_identifier 3,042 -> 2,954;
-  D2Client -88; no module rises). auditguard: no count rose. 25 units kept an old name (types differ in use; listed in
-  out/ordinary/BULKRENAME_D2Client.txt, the same kind as the list in Notes for lanes 8 and 1).
+- Sun Nov 29 11:05 PST 2026: **lane12/bulkrename-7** fcb99e08c VERIFIED tree ac2b5aad3f846df17d474d0d7dea231e53102bf0 (on main abfb94783, merges
+  clean with 547010a1d): bulkrename's leftovers in the small modules; D2Common (5 names) and D2Sound (3) built equal, the
+  rest had nothing that did. Full build equal. linkdebt vs main: 8,744 -> 8,735 (different_identifier -9: D2Sound -8,
+  D2Game -1; no module rises). auditguard: no count rose. **Bulkrename is down to single references a run now**: what's
+  left of different_identifier is placeholder definitions (lane 7/11), names only in build/data_plan.json, and renames
+  whose types differ in use (in each module's out/ordinary/BULKRENAME_<module>.txt).
 ## Claimed
-- Sun Nov 29 9:51 PST 2026 status: bulkrename-d2client-sub Ready; bulkrename-7 running (D2Common 5 names, D2Sound 3 so far).
-- Sun Nov 29 9:21 PST 2026: **lane12/bulkrename-7** building on the newest main: the small modules' leftovers (D2Common 10 pairs, D2Sound 5, D2Game 4, D2Glide 4, D2Hell 4, D2Win 3, Fog 3 and a few singles), a commit per module.
 - Sun Nov 29 6:07 PST 2026 status: **lane3/fog-enum-gl-wip stays parked**: it waits on lane 3's question for a ruling (lanes/lane3.md, Parked: let tools/ltcg.py accept `ltcg-noroot` for an image function nothing in the image calls, so the five out-of-line helper copies can come from link-time generation), and the pushed state is behind its best point. Coordinator: say the word on that and I'll take it. Meanwhile, once ob1-stack is in (every module /Ob1), I rerun the one-definition pass: the local copies that changed their unit did so because /Ob2 inlined them, which /Ob1 no longer does.
 - Sun Nov 29 6:07 PST 2026 status, **lane 3's volatile row (handover), re-measured on main fd244161f**: every `volatile` outside the Interlocked prototypes taken out at once and the 15 files built: 12 change (Fog Unknown_004025F0, D2Client dLightMap, dialog, SkillDesc, D2BNClient Unknown_00521BF0, D2Game Game, PlrModes, AiThink4, AiThink, MonsterSpawn, SkillAss, D2Common Drlg); the other 3 (PartyScreen, SkillItem, SUNITNPC) only had the word in comments. So the /Ob1 changes freed none of them: each stays a reading problem of the kind lane 3's notes describe (register webs across calls, a stack argument reloaded per pass): Fable work, lane 13 when it's back. The 11 Interlocked `long volatile*` prototypes are the Windows SDK's own signature (lane 3's question, still open for a ruling). Next: lane3/fog-enum-gl-wip.
 - Sun Nov 29 3:35 PST 2026 status, **emit helpers: none of the easy kind left.** emitdrop.py tried the 44 in files no lane holds: removing each (or each plus `static` off its callees) changes its unit in every case. Most are not wrappers at all but real functions of the image under an emit-style placeholder name (`sub_M274_Emit_0046DCC0` is the function at 0x0046DCC0): they want a name (lane 7/11), not removal. The few true shims left (DrlgActivate's sub_K14_EmitSetColorForId, ItemMods' two EmitRoll, OutPlace, Unknown_00555C90) change their unit's declaration count when they go, so they're Fable work (the pin rule). Released. Still asking the coordinator for lane 12's next item (status above).
