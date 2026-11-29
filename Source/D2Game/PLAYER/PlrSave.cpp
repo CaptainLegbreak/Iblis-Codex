@@ -696,7 +696,7 @@ struct D2NpcControlStrc
 };
 
 
-extern "C" D2MonsterInteractStrc* __fastcall MONSTER_GetMonInteract(D2UnitStrc* pUnit);                           // 0x00535E80
+D2MonsterInteractStrc* __fastcall MONSTER_GetMonInteract(D2UnitStrc* pUnit);                           // 0x00535E80
 
 struct D2NpcVendorStateStrc
 {

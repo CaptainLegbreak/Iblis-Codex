@@ -232,7 +232,7 @@ D2SkillsTxt* __fastcall SCMD_GetSkillsTxtRecord(int nSkillId);                  
 
 D2MissilesTxt* __fastcall VIEW_GetMissilesTxtRecord(int nMissileId);                                    // 0x0046ACE0
 
-extern "C" D2MonStatsTxt* __fastcall MONSTER_GetMonStatsTxtFromUnit(D2UnitStrc* pUnit);                           // 0x0055B7E0
+D2MonStatsTxt* __fastcall MONSTER_GetMonStatsTxtFromUnit(D2UnitStrc* pUnit);                           // 0x0055B7E0
 
 
 D2UnitStrc* __fastcall AITHINK_TargetCallback_ShadowMaster(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, void* pCallbackArg); // 0x005EB6D0

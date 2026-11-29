@@ -636,13 +636,13 @@ D2ObjectRegionStrc* __fastcall OBJRGN_GetObjectRegionForLevel(D2GameStrc* pGame,
 }
 
 // 0x00546FA0
-__declspec(dllexport) D2ObjectControlStrc* __fastcall OBJRGN_GetObjectControlFromGame(D2GameStrc* pGame, D2ActiveRoomStrc* pRoom)
+D2ObjectControlStrc* __fastcall OBJRGN_GetObjectControlFromGame(D2GameStrc* pGame, D2ActiveRoomStrc* pRoom)
 {
     return pGame->pObjectControl;
 }
 
 // 0x00546FB0
-extern "C" __declspec(dllexport) D2ShrineDataStrc* __fastcall OBJRGN_GetShrineDataFromGame(D2GameStrc* pGame)
+D2ShrineDataStrc* __fastcall OBJRGN_GetShrineDataFromGame(D2GameStrc* pGame)
 {
     return (D2ShrineDataStrc*)pGame->pObjectControl->nShrineCounts;
 }
@@ -1023,7 +1023,7 @@ struct D2MonRegDataStrc;
 
 
 // 0x00547390
-extern "C" __declspec(dllexport) void __fastcall OBJRGN_IncreaseHealingShrineCount(D2GameStrc* pGame, int nLevelId)
+void __fastcall OBJRGN_IncreaseHealingShrineCount(D2GameStrc* pGame, int nLevelId)
 {
     ++pGame->pObjectControl->pObjectRegion[nLevelId]->nHealingShrines;
 }
