@@ -100,7 +100,7 @@ void __stdcall sub_006C9220_ClearBuffer(int bPartial); // 0x006C9220
 
 int gnRenderHeight; // 0x007C913C
 
-static void __fastcall GDI_PutPixel(int nX, int nY, unsigned char nColor)
+static inline void __fastcall GDI_PutPixel(int nX, int nY, unsigned char nColor)
 {
 // build: symbol ?gnRenderWidth@* 0x007C9138
     if (nX >= 0 && nX < gnRenderWidth && nY >= 0 && nY < gnRenderHeight)
