@@ -40,8 +40,6 @@ void __stdcall sub_00403040_VectorConstructor(void* pArray, unsigned int nSize, 
 
 void __fastcall INV_PrefixColorCode(Unicode* wszText, int nLevel);                                // 0x004521C0
 
-int __fastcall DATATBLS_ApplyRatio(int nValue, int nMultiplier, int nDivisor);                              // 0x00483360
-
 
 int __cdecl GAME_GetLadderFlag();                                                                     // 0x0044DCA0
 
@@ -92,8 +90,6 @@ int __fastcall sub_004B9A00(int nSoundId, D2UnitStrc* pUnit, int nArg2, int nArg
 
 unsigned int __fastcall SEED_RollLimitedRandomNumber(D2SeedStrc* pSeed, int nMax); // 0x0045C390
 
-
-D2UnitStrc* __fastcall MISSILE_CreateClientMissile(D2MissileStrc* pMissileParams); // 0x004CD540
 
 static __forceinline int ApplyPercent(int nValue, int nPercent)
 {

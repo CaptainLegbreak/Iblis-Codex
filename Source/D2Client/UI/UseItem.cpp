@@ -12,6 +12,9 @@
 #include "D2LangApi.h"
 #include "FogApi.h"
 #include "D2WinApi.h"
+#include "D2CommonApi2.h"
+#include "D2GfxApi.h"
+#include "D2WinApi2.h"
 
 struct Unicode;
 
@@ -21,10 +24,6 @@ struct D2MsgHandlerEntryStrc;
 
 int gnUseItemDialogState;                                                                                      // 0x007C5474
 
-
-void __fastcall D2Win_10129_DrawFramedText(const Unicode* wszText, int nX, int nY, int nTextColor, int nAlign); // 0x00502280
-
-int __fastcall AUTOMAP_IsCursorOverMiniPanelButton(SMSGHANDLER_PARAMS* pMsg); // 0x00498DC0
 
 int __stdcall INV_InvRectClickMsg(SMSGHANDLER_PARAMS* pMsg); // 0x00489060
 
@@ -78,8 +77,6 @@ int __stdcall ITEMS_CheckItemFlag(D2UnitStrc* pItem, unsigned int dwFlag, int nL
 
 int __cdecl NPCMENU_GetUseItemMode(); // 0x004B1670
 
-void* __cdecl WINDOW_GetWindow(); // 0x004F59A0
-
 void __fastcall AUTOMAP_UnregisterHandlerTable(void* hWnd, D2MsgHandlerEntryStrc* pTable, unsigned int nCount); // 0x00451E10
 
 // USEITEM_DrawUseItemPanel (0x004BFDD0) matches only with this declaration here (docs/declaration-order.md):
@@ -124,12 +121,6 @@ void __fastcall AUTOMAP_DrawFramedBox(int nX, int nY, int nWidth, int nHeight, i
 void __fastcall DIALOG_DrawDialog(D2ClientDialogStrc* pDialog); // 0x004B8100
 
 int __stdcall sub_004F6480(D2GfxDataStrc*,int,int,int,int,int); // 0x004F6480
-
-int __fastcall D2Win_10121_GetTextWidth(const Unicode*); // 0x00501820
-
-void __fastcall D2Win_10117_DrawText(const Unicode*,int,int,int,int); // 0x00502320
-
-D2SplittedTextStrc* __fastcall D2WINFONT_SplitText(const Unicode*,int*,int); // 0x00502970
 
 void* gpUpgradeCel; // 0x007C5494
 
@@ -310,8 +301,6 @@ struct D2PanelGfxStrc
     int unk0x40[2];
 };
 
-int __cdecl CUNIT_IsPlayerDeadOrMissing(); // 0x00463DF0
-
 int __fastcall GFX_DrawItemCel(D2UnitStrc* pItem, int nX, int nY); // 0x0046EE80
 
 int __fastcall sub_004DBB50(D2PanelGfxStrc* pGfx, D2UnitStrc* pUnit, int nArg3, int nArg4, int nArg5, int* pOut, int nArg7, int nArg8); // 0x004DBB50
@@ -319,8 +308,6 @@ int __fastcall sub_004DBB50(D2PanelGfxStrc* pGfx, D2UnitStrc* pUnit, int nArg3, 
 void __fastcall sub_004DBEA0(D2UnitStrc* pUnit, int nArg2, int nArg3, unsigned int* pWidth, unsigned int* pHeight); // 0x004DBEA0
 
 int __stdcall D2CMPSpriteValidate(D2PanelGfxStrc* pGfx, int nArg2, int nArg3); // 0x006001F0
-
-int __stdcall UNITS_ChangeAnimMode(D2UnitStrc* pUnit, int nMode); // 0x00624690
 
 // 0x004BFDD0
 void __cdecl USEITEM_DrawUseItemPanel()

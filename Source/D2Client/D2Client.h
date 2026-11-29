@@ -236,8 +236,8 @@ extern const unsigned short gawPeriodOfDayStr[]; // 0x006DBD88
 extern float gfPhaseLevel; // 0x007A89A0
 extern int (__cdecl* gpfnGlobal_00726F91)(); // 0x00726F91
 extern int (__cdecl* gpfnGlobal_007272EB)(); // 0x007272EB
-extern int __cdecl CUNIT_IsPlayerDeadOrMissing(); // 0x00463DF0
-extern int __fastcall AUTOMAP_IsCursorOverMiniPanelButton(SMSGHANDLER_PARAMS*); // 0x00498DC0
+int __cdecl CUNIT_IsPlayerDeadOrMissing(); // 0x00463DF0
+int __fastcall AUTOMAP_IsCursorOverMiniPanelButton(SMSGHANDLER_PARAMS* pMsg); // 0x00498DC0
 extern int __fastcall sub_004B9A00_Sound(int,void*,int,int,int); // 0x004B9A00
 extern int __stdcall sub_004150E0_SaveValue(const char*,const char*,int,int); // 0x004150E0
 extern int gaBeltKeys[4]; // 0x00722404
