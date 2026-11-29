@@ -3348,7 +3348,7 @@ void __cdecl AUTOMAP_DrawGameInfoLines()
     {
 // build: symbol ?gszStringFormat@* 0x006FFC58
         sprintf(szText, gszStringFormat, szFirst);
-        sub_00526320_ToUnicode(wszName, szText, 25);
+        UNICODE_ToUnicode(wszName, szText, 25);
         sub_005267E0(wszLine, D2LANG_GetStringFromTblIndex(0x1055));
         Unicode::strcat(wszLine, wszName);
         D2Win_10117_DrawText(wszLine, gnAutomapWidth - D2Win_10121_GetTextWidth(wszLine) - 0x10, gnAutomapTextY, 4, 0);
@@ -3358,7 +3358,7 @@ void __cdecl AUTOMAP_DrawGameInfoLines()
     if (!szThird)
         return;
     sprintf(szText, gszStringFormat, szThird);
-    sub_00526320_ToUnicode(wszName, szText, 25);
+    UNICODE_ToUnicode(wszName, szText, 25);
     sub_005267E0(wszLine, D2LANG_GetStringFromTblIndex(0x1056));
     Unicode::strcat(wszLine, wszName);
     D2Win_10117_DrawText(wszLine, gnAutomapWidth - D2Win_10121_GetTextWidth(wszLine) - 0x10, gnAutomapTextY, 4, 0);
@@ -3396,7 +3396,7 @@ void __cdecl AUTOMAP_DrawVersionLine()
     for (int i = 0; i < 100; ++i)
         wszText[i].wChar = 0;
     SStrPrintf(szText, 100, "v %d.%d%c", 1, 14, 100);
-    sub_00526320_ToUnicode(wszText, szText, 100);
+    UNICODE_ToUnicode(wszText, szText, 100);
     const int nWidth = D2Win_10121_GetTextWidth(wszText);
     D2Win_10117_DrawText(wszText, gnAutomapWidth - nWidth - 0x10, gnAutomapTextY, 4, 0);
     gnAutomapTextY += 0x10;
@@ -3408,7 +3408,7 @@ void __cdecl AUTOMAP_DrawLocalIpLine()
     Unicode wszText[300];
     for (int i = 0; i < 300; ++i)
         wszText[i].wChar = 0;
-    sub_00526320_ToUnicode(wszText, FOG_GetHostIPAddress(), 300);
+    UNICODE_ToUnicode(wszText, FOG_GetHostIPAddress(), 300);
     D2Win_10117_DrawText(wszText, gnAutomapWidth - D2Win_10121_GetTextWidth(wszText) - 0x10, gnAutomapTextY, 4, 0);
     gnAutomapTextY += 0x10;
 }
@@ -3432,7 +3432,7 @@ void __cdecl AUTOMAP_DrawDifficultyLine()
     for (int i = 0; i < 300; ++i)
         wszText[i].wChar = 0;
     D2_ASSERT(UNICODE_StrLen(D2LANG_GetStringFromTblIndex(nString)) + UNICODE_StrLen(D2LANG_GetStringFromTblIndex(0x1057)) + 3 < 300, 0xB2A);
-    sub_005269D0_FormatText(300, wszText, D2LANG_GetStringFromTblIndex(0x1057), D2LANG_GetStringFromTblIndex(nString));
+    UNICODE_Sprintf(300, wszText, D2LANG_GetStringFromTblIndex(0x1057), D2LANG_GetStringFromTblIndex(nString));
     D2Win_10117_DrawText(wszText, gnAutomapWidth - D2Win_10121_GetTextWidth(wszText) - 0x10, gnAutomapTextY, 4, 0);
     gnAutomapTextY += 0x10;
 }
@@ -3635,7 +3635,7 @@ static void __stdcall AUTOMAP_DrawAutomapText(unsigned char nColor, const char* 
     const int nOldFont = D2Win_10127_SetFont(6);
     Unicode wszText[0x17];
     memset(wszText, 0, sizeof(wszText));
-    sub_00526320_ToUnicode(wszText, szText, 0x17);
+    UNICODE_ToUnicode(wszText, szText, 0x17);
     D2Win_10117_DrawText(wszText, nX - D2Win_10121_GetTextWidth(wszText) / 2, nY - 10, nColor, 0);
     D2Win_10127_SetFont(nOldFont);
 }

@@ -606,7 +606,7 @@ void __fastcall SPELLSEL_DrawSkillQuantity(short* pId, int nState, int nQuantity
     char szNumber[12];
 // build: symbol ?gszFormatI@* 0x006D6454
     wsprintfA(szNumber, gszFormatI, nQuantity);
-    sub_00526320_ToUnicode(wszNumber, szNumber, 9);
+    UNICODE_ToUnicode(wszNumber, szNumber, 9);
     Unicode::strcat(wszText, wszNumber);
     Unicode::strcat(wszText, wszNewline);
     Unicode::strcat(wszText, D2LANG_GetStringFromTblIndex(nNameId));
@@ -944,7 +944,7 @@ static void __stdcall SPELLSEL_DrawSkillCharges(int nCharges, int nX, int nY)
     char szText[16];
     if (nCharges > 0)
     {
-        sub_00526320_ToUnicode(wszText, _itoa(nCharges, szText, 10), 16);
+        UNICODE_ToUnicode(wszText, _itoa(nCharges, szText, 10), 16);
         int nLength = UNICODE_StrLen(wszText);
         while (D2Win_10121_GetTextWidth(wszText) > 40)
         {

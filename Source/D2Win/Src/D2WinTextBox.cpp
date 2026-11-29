@@ -1560,7 +1560,7 @@ void __fastcall D2Win_10046(D2WinControlStrc* pTextBox, const char* szText, int 
         wszText[i].wChar = 0;
 
     D2_ASSERT(pTextBox, 0x11E);
-    sub_00526E40_Utf8ToUnicode(wszText, szText, 1024);
+    UNICODE_Utf8ToUnicode(wszText, szText, 1024);
     D2Win_10051(pTextBox, wszText, nColor, 0, 0);
 }
 

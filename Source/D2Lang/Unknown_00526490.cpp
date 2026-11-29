@@ -306,7 +306,7 @@ static __forceinline void Unicode_strcpy_Inline(Unicode* pDest, const Unicode* p
 }
 
 // 0x005269D0
-void __cdecl sub_005269D0_FormatText(int nBufferSize, Unicode* pBuffer, const Unicode* pFormat, ...)
+void __cdecl UNICODE_Sprintf(int nBufferSize, Unicode* pBuffer, const Unicode* pFormat, ...)
 {
     if (!pFormat)
     {
@@ -379,7 +379,7 @@ void __cdecl sub_005269D0_FormatText(int nBufferSize, Unicode* pBuffer, const Un
             {
                 _ultoa(nArg, szNumber, 10);
             }
-            sub_00526320_ToUnicode(wszNumber, szNumber, 15);
+            UNICODE_ToUnicode(wszNumber, szNumber, 15);
             const int nLength = Unicode_strlen_Inline(wszNumber);
             if (nLength + nPos + 1 >= nBufferSize)
             {
@@ -497,7 +497,7 @@ int __fastcall sub_00526D30_IsLineBreak(const Unicode* pText, unsigned int nInde
 }
 
 // 0x00526E40
-Unicode* __fastcall sub_00526E40_Utf8ToUnicode(Unicode* pDst, const char* szSrc, int nMaxLength)
+Unicode* __fastcall UNICODE_Utf8ToUnicode(Unicode* pDst, const char* szSrc, int nMaxLength)
 {
     unsigned int nWritten;
     unsigned short wszBuffer[0x400];

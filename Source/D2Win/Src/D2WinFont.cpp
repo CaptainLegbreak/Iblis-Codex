@@ -48,7 +48,7 @@ D2CharStrc* __fastcall FONT_GetCharInfoByIndex(unsigned short wChar);           
 D2CharStrc* __fastcall FONT_FindCharInfo(unsigned short wChar);                                                  // 0x00501690
 
 
-void __fastcall sub_00526320_ToUnicode(wchar_t* pDest, const char* szSource, int nLength);                  // 0x00526320
+void __fastcall UNICODE_ToUnicode(wchar_t* pDest, const char* szSource, int nLength);                  // 0x00526320
 
 extern "C" const char gszDataGlobal[];                                                             // 0x006D4118
 
@@ -1335,9 +1335,9 @@ void __fastcall D2Win_10115_FONT()
     gpFontCache = &gatFontCache[1];
     memset(gwszFramedText, 0, 0x800);
     *(unsigned short*)szFile = 'c';
-    sub_00526320_ToUnicode((wchar_t*)gwszColorCode_008426E0, szFile, 2);
+    UNICODE_ToUnicode((wchar_t*)gwszColorCode_008426E0, szFile, 2);
     *(unsigned short*)szFile = 'm';
-    sub_00526320_ToUnicode((wchar_t*)gwszMonsterCode_008426DC, szFile, 2);
+    UNICODE_ToUnicode((wchar_t*)gwszMonsterCode_008426DC, szFile, 2);
 }
 
 // 0x00502EF0

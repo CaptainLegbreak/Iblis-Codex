@@ -35,7 +35,7 @@ extern D2LangByteRangeStrc* gpLeadByteRanges; // 0x00882B28
 extern unsigned short* gpCharMapIndex; // 0x00882B2C
 int __cdecl UNISYS_CompareKey(const void* pLeft, const void* pRight); // 0x00527AE0
 
-Unicode* __fastcall sub_00526320_ToUnicode(Unicode* pDest, const char* szSource, int nLength); // 0x00526320
+Unicode* __fastcall UNICODE_ToUnicode(Unicode* pDest, const char* szSource, int nLength); // 0x00526320
 Unicode* __fastcall sub_005267E0(Unicode* pDest, const Unicode* pSource); // 0x005267E0
 int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
 char* __fastcall UNICODE_ToAscii(char* szDest, const Unicode* pSource, int nCount); // 0x00526F70

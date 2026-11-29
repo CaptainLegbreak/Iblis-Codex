@@ -300,7 +300,7 @@ extern "C" const char gszCloseBracket[]; // 0x006E6434
 
 const Unicode* __fastcall D2LANG_GetStringByReferenceString(const char* szKey); // 0x00524E20
 
-Unicode* __fastcall sub_00526320_ToUnicode(Unicode* pDest, const char* szSource, int nLength); // 0x00526320
+Unicode* __fastcall UNICODE_ToUnicode(Unicode* pDest, const char* szSource, int nLength); // 0x00526320
 
 Unicode* __fastcall sub_005267E0(Unicode* pDst, const Unicode* pSrc); // 0x005267E0
 
@@ -1028,8 +1028,8 @@ void __fastcall DATATBLS_InitUnicodeClassNamesInCharStatsTxt(void* pTable, int n
     Unicode wszOpen[16] = {};
     Unicode wszClose[16] = {};
 
-    sub_00526320_ToUnicode(wszOpen, "<", 16);
-    sub_00526320_ToUnicode(wszClose, ">", 16);
+    UNICODE_ToUnicode(wszOpen, "<", 16);
+    UNICODE_ToUnicode(wszClose, ">", 16);
 
     for (int i = 0; i < nRecordCount; ++i)
     {
@@ -1040,7 +1040,7 @@ void __fastcall DATATBLS_InitUnicodeClassNamesInCharStatsTxt(void* pTable, int n
         if (!pString)
         {
             sub_005267E0(wszClass, wszOpen);
-            sub_00526320_ToUnicode(wszName, pRecord + nNameOffset, nNameLength - 1);
+            UNICODE_ToUnicode(wszName, pRecord + nNameOffset, nNameLength - 1);
             sub_00526700(wszClass, wszName);
             sub_00526700(wszClass, wszClose);
             sub_00526790((Unicode*)(pRecord + nUnicodeNameOffset), wszClass, nNameLength);

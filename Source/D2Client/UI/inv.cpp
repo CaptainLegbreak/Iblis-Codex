@@ -3177,7 +3177,7 @@ static void __stdcall INV_AppendItemFormulaText(D2UnitStrc* pItem, D2ItemFormula
     {
         int nValue = ITEMMODS_EvaluateItemFormula(pPlayer, pItem, pRecord->nCalc);
         Unicode wszText[0x200];
-        sub_005269D0_FormatText(0x200, wszText, D2LANG_GetStringFromTblIndex(pRecord->wStringId), nValue);
+        UNICODE_Sprintf(0x200, wszText, D2LANG_GetStringFromTblIndex(pRecord->wStringId), nValue);
         sub_00526700(pBuffer, wszText);
         sub_00526700(pBuffer, pLineEnd);
         break;
@@ -3238,7 +3238,7 @@ static void __stdcall INV_AppendSocketedGemLetters(Unicode* pText, D2UnitStrc* p
                         bAny = 1;
                         sub_00526700(pText, D2LANG_GetStringFromTblIndex(0x501A));
                     }
-                    sub_00526320_ToUnicode(wszLetter, pGemsTxtRecord->szLetter, 6);
+                    UNICODE_ToUnicode(wszLetter, pGemsTxtRecord->szLetter, 6);
                     sub_00526700(pText, wszLetter);
                 }
             }
@@ -3247,7 +3247,7 @@ static void __stdcall INV_AppendSocketedGemLetters(Unicode* pText, D2UnitStrc* p
     if (bAny)
     {
 // build: symbol ?gszQuote@* 0x006D9BF4
-        sub_00526320_ToUnicode(wszLetter, gszQuote, 5);
+        UNICODE_ToUnicode(wszLetter, gszQuote, 5);
         sub_00526700(pText, wszLetter);
         sub_00526700(pText, pColorEnd);
     }
@@ -4694,7 +4694,7 @@ void __cdecl INV_DrawButtonHoverText()
                 if (pPlayer && pNpc)
                 {
                     const int nNpcClass = pNpc->dwClassId;
-                    sub_005269D0_FormatText(0x100, wszText, D2LANG_GetStringFromTblIndex(0x276F),
+                    UNICODE_Sprintf(0x100, wszText, D2LANG_GetStringFromTblIndex(0x276F),
                         ITEMS_GetAllRepairCosts(0, pPlayer, nNpcClass, GAME_GetDifficulty(), MONSTER_GetQuestFlags(), 0));
                     D2Win_10129_DrawFramedText(wszText, gaNpcButtonX[gnButtonRow][i] + gnPanelOffsetX,
                         gnScreenHeight + gnPanelOffsetY - 0x64, 0, 0);
@@ -6159,7 +6159,7 @@ static void INV_DrawMercStats(D2UnitStrc* pUnit)
                 nLife = 1;
             }
             SStrPrintf(szText, 0x80, "%d / %d", nLife, nMaxLife);
-            sub_00526320_ToUnicode(wszText, szText, 0x80);
+            UNICODE_ToUnicode(wszText, szText, 0x80);
             if ((STATLIST_GetUnitBaseStat(pUnit, STAT_MAXHP, 0) >> 8) < nMaxLife)
             {
                 nColor = 3;
@@ -6272,7 +6272,7 @@ static void INV_DrawMercStats(D2UnitStrc* pUnit)
             }
 
             SStrPrintf(szText, 0x80, "%d-%d", nMin, nMax);
-            sub_00526320_ToUnicode(wszText, szText, 0x80);
+            UNICODE_ToUnicode(wszText, szText, 0x80);
             break;
         }
         case 0x1F:
@@ -7125,7 +7125,7 @@ void __fastcall INV_BuildItemName(D2UnitStrc* pItem, Unicode* pOut, int nMaxLen)
                         strcat(SZ(aBuffer), pRarePrefix->szName);
                         strcat(SZ(aBuffer), ")");
                         nLen = strlen(SZ(aBuffer));
-                        sub_00526320_ToUnicode(WSZ(aPrefix), SZ(aBuffer), 0x200);
+                        UNICODE_ToUnicode(WSZ(aPrefix), SZ(aBuffer), 0x200);
                     }
                 }
                 else
@@ -7154,7 +7154,7 @@ void __fastcall INV_BuildItemName(D2UnitStrc* pItem, Unicode* pOut, int nMaxLen)
                         strcpy(SZ(aBuffer), "(");
                         strcat(SZ(aBuffer), pRareSuffix->szName);
                         strcat(SZ(aBuffer), ")");
-                        sub_00526320_ToUnicode(WSZ(aTemp), SZ(aBuffer), 0x200);
+                        UNICODE_ToUnicode(WSZ(aTemp), SZ(aBuffer), 0x200);
                         nLen += UNICODE_StrLen(WSZ(aTemp));
                         if (pRarePrefix)
                         {
@@ -7270,7 +7270,7 @@ void __fastcall INV_BuildItemName(D2UnitStrc* pItem, Unicode* pOut, int nMaxLen)
                         strcat(SZ(aBuffer), pPrefix->szName);
                         strcat(SZ(aBuffer), ")");
                         nLen = strlen(SZ(aBuffer));
-                        sub_00526320_ToUnicode(WSZ(aPrefix), SZ(aBuffer), 0x200);
+                        UNICODE_ToUnicode(WSZ(aPrefix), SZ(aBuffer), 0x200);
                     }
                 }
                 else
@@ -7293,7 +7293,7 @@ void __fastcall INV_BuildItemName(D2UnitStrc* pItem, Unicode* pOut, int nMaxLen)
                         strcat(SZ(aBuffer), pSuffix->szName);
                         strcat(SZ(aBuffer), ")");
                         nLen += strlen(SZ(aBuffer));
-                        sub_00526320_ToUnicode(WSZ(aTemp), SZ(aBuffer), 0x200);
+                        UNICODE_ToUnicode(WSZ(aTemp), SZ(aBuffer), 0x200);
                         sub_00526700(WSZ(aSuffix), WSZ(aTemp));
                     }
                 }

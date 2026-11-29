@@ -4184,7 +4184,7 @@ void __cdecl GAME_DrawEndGameCharInfo() {
  Unicode nameText[100];
  char name[100];
  strcpy(name,info->name);
- sub_00526320_ToUnicode(nameText,name,64);
+ UNICODE_ToUnicode(nameText,name,64);
  int halfNameWidth=D2Win_10121_GetTextWidth(nameText)/2;
  D2Win_10117_DrawText(nameText,gnScreenWidth/2-halfNameWidth,187,4,0);
  int hardcore=info->flags&4;
@@ -4209,7 +4209,7 @@ void __cdecl GAME_DrawEndGameCharInfo() {
  } else return;
  if(text) {
   strcpy(title,text);strcat(title,name);
-  sub_00526320_ToUnicode(titleText,title,64);
+  UNICODE_ToUnicode(titleText,title,64);
   int x=gnScreenWidth/2-D2Win_10121_GetTextWidth(titleText)/2;
   int y=277; if(gbExpansion)y=357;
   D2Win_10117_DrawText(titleText,x,y,4,0);

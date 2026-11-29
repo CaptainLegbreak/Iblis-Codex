@@ -1638,7 +1638,7 @@ void __fastcall COMCALLBACK_AppendNumberText(Unicode* pText, int nValue)
     Unicode wszNumber[3];
     sub_005267E0(wszBuffer, D2LANG_GetStringFromTblIndex(0xF9A));
     wsprintfA(szNumber, gszFormatD, nValue);
-    sub_00526320_ToUnicode(wszNumber, szNumber, 2);
+    UNICODE_ToUnicode(wszNumber, szNumber, 2);
     sub_00526700(wszBuffer, wszNumber);
 
     if (!pText[0].wChar)
@@ -1661,7 +1661,7 @@ void __fastcall COMCALLBACK_PrependNumberText(Unicode* pText, int nValue)
     Unicode wszNumber[3];
     sub_005267E0(wszBuffer, D2LANG_GetStringFromTblIndex(0xF9A));
     wsprintfA(szNumber, gszFormatD, nValue);
-    sub_00526320_ToUnicode(wszNumber, szNumber, 2);
+    UNICODE_ToUnicode(wszNumber, szNumber, 2);
     sub_00526700(wszBuffer, wszNumber);
 
     if (!pText[0].wChar)
@@ -1711,7 +1711,7 @@ int __stdcall COMCALLBACK_OnActivate(SMSGHANDLER_PARAMS* pMsg)
 static int __stdcall COMCALLBACK_AddChatLine(const char* szText, int nColor)
 {
     Unicode wszText[0x240];
-    sub_00526E40_Utf8ToUnicode(wszText, szText, 0x240);
+    UNICODE_Utf8ToUnicode(wszText, szText, 0x240);
     COMCALLBACK_RemoveTableString(wszText);
     CHATDLG_PrintText(wszText, nColor);
     return 1;
@@ -1934,7 +1934,7 @@ int __fastcall COMCALLBACK_OnUserUpdate(unsigned int nFlags, int nUnused, const 
 int __stdcall COMCALLBACK_PrintNormalText(int nUnused, const char* szText)
 {
     Unicode wszText[0x240];
-    sub_00526E40_Utf8ToUnicode(wszText, szText, 0x240);
+    UNICODE_Utf8ToUnicode(wszText, szText, 0x240);
     COMCALLBACK_RemoveTableString(wszText);
     CHATDLG_PrintText(wszText, 0);
     return 1;
@@ -2057,7 +2057,7 @@ int __stdcall COMCALLBACK_OnChannelTalk(const char* szSender, const char* szMess
 int __stdcall COMCALLBACK_PrintInfoText(int nUnused, const char* szText)
 {
     Unicode wszText[0x240];
-    sub_00526E40_Utf8ToUnicode(wszText, szText, 0x240);
+    UNICODE_Utf8ToUnicode(wszText, szText, 0x240);
     COMCALLBACK_RemoveTableString(wszText);
     CHATDLG_PrintText(wszText, 3);
     return 1;
@@ -2067,7 +2067,7 @@ int __stdcall COMCALLBACK_PrintInfoText(int nUnused, const char* szText)
 int __stdcall COMCALLBACK_PrintErrorText(int nUnused, const char* szText)
 {
     Unicode wszText[0x240];
-    sub_00526E40_Utf8ToUnicode(wszText, szText, 0x240);
+    UNICODE_Utf8ToUnicode(wszText, szText, 0x240);
     COMCALLBACK_RemoveTableString(wszText);
     CHATDLG_PrintText(wszText, 1);
     return 1;
@@ -2079,7 +2079,7 @@ int __stdcall COMCALLBACK_OnChannelFull(int nUnused, const char* szText)
     char szBuffer[0x1F4];
     sprintf(szBuffer, "The channel \"%s\" is full. If you are having problems using Battle.net commands, please click the Help button.", szText);
     Unicode wszText[0x240];
-    sub_00526E40_Utf8ToUnicode(wszText, szBuffer, 0x240);
+    UNICODE_Utf8ToUnicode(wszText, szBuffer, 0x240);
     COMCALLBACK_RemoveTableString(wszText);
     CHATDLG_PrintText(wszText, 1);
     return 1;
@@ -2091,7 +2091,7 @@ int __stdcall COMCALLBACK_OnChannelRestricted(int nUnused, const char* szText)
     char szBuffer[0x1F4];
     sprintf(szBuffer, "The channel \"%s\" is restricted. If you are having problems using Battle.net commands, please click the Help button.", szText);
     Unicode wszText[0x240];
-    sub_00526E40_Utf8ToUnicode(wszText, szBuffer, 0x240);
+    UNICODE_Utf8ToUnicode(wszText, szBuffer, 0x240);
     COMCALLBACK_RemoveTableString(wszText);
     CHATDLG_PrintText(wszText, 1);
     return 1;
@@ -2103,7 +2103,7 @@ static void COMCALLBACK_PrintEmote(const char* szName, const char* szMessage)
     char szText[0x1F4];
     sprintf(szText, "*%s %s*", szName, szMessage);
     Unicode wszText[0x240];
-    sub_00526E40_Utf8ToUnicode(wszText, szText, 0x240);
+    UNICODE_Utf8ToUnicode(wszText, szText, 0x240);
     COMCALLBACK_RemoveTableString(wszText);
     CHATDLG_PrintText(wszText, 5);
 }
@@ -2152,7 +2152,7 @@ static void __stdcall COMCALLBACK_PrintWhisper(const char* szSender, const char*
         sprintf(szText, "%s whispers: %s", szAccount, szMessage);
     }
     Unicode wszText[0x240];
-    sub_00526E40_Utf8ToUnicode(wszText, szText, 0x240);
+    UNICODE_Utf8ToUnicode(wszText, szText, 0x240);
     COMCALLBACK_RemoveTableString(wszText);
     CHATDLG_PrintText(wszText, 2);
 }
@@ -2193,7 +2193,7 @@ static void COMCALLBACK_PrintWhisperSent(const char* szName, const char* szText)
     char szLine[0x1F4];
     sprintf(szLine, "You whisper to %s: %s", szName, szText);
     Unicode wszLine[0x240];
-    sub_00526E40_Utf8ToUnicode(wszLine, szLine, 0x240);
+    UNICODE_Utf8ToUnicode(wszLine, szLine, 0x240);
     COMCALLBACK_RemoveTableString(wszLine);
     CHATDLG_PrintText(wszLine, 2);
 }
@@ -2678,7 +2678,7 @@ int __fastcall COMCALLBACK_OnJoinChannel(int nA, int nB, int nC, const char* szC
     char szText[500];
     sprintf(szText, "You have joined channel: %s", szChannel);
     Unicode wszText[0x240];
-    sub_00526E40_Utf8ToUnicode(wszText, szText, 0x240);
+    UNICODE_Utf8ToUnicode(wszText, szText, 0x240);
     COMCALLBACK_RemoveTableString(wszText);
     CHATDLG_PrintText(wszText, 5);
     strcpy(gszChannelName, szChannel);
