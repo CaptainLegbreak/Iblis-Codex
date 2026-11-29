@@ -90,6 +90,11 @@ tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane
   disagreements whose callers' bytes depend on the narrow type.
 ### Claimed
 
+- Sun Nov 29 05:34:28 PST 2026: **Taking D2Game private prototypes** (lane 16's scope in COORDINATOR.md "LANES 15, 16 AND 17"; there is no
+  lanes/lane16.md and no lane16/ branch, so nobody holds it). D2Client's free files are done (client-rest). Only files no open
+  branch touches: first **lane15/d2game-quests**: Source/D2Game/Quests a1q0, a1q6, a2q0, a2q7, a2q8, a3q0, a3q7, a4q2, a5q0,
+  a5q6 (.cpp); lines appended to D2GameFuncs.h, with tools/namecount.py --known for SUnitMsg.cpp 0x571F90 and AiThink4.cpp
+  0x5E0490. Then D2Common DRLG, PATH, COLLISN, ENVIRONMENT, Logging.
 - Sun Nov 29 05:32:31 PST 2026: **lane15/client-rest** (one commit above decls-stack-536; full build running): Source/D2Client/Unknown_0049BB40.cpp
   (six copies) and one D2ClientFuncs.h line. That is what is left in the D2Client files no open branch touches: the others'
   copies disagree with their header lines or move their unit (list in Notes, for lane 12). Next: storm-small and
