@@ -24,7 +24,7 @@ extern int gaDDrawDebugFontCharWidths[96]; // 0x00881428
 
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);
 
-extern D2DDrawSurfaceStrc* gpDDrawOffscreenSurface; // 0x00881280
+extern D2DDrawSurfaceClass* gpDDrawOffscreenSurface; // 0x00881280
 
 
 extern int gaDDrawDebugFontCharWidths[96]; // 0x00881428
@@ -117,7 +117,7 @@ void __fastcall sub_00512ED0_ClearScreen(int bPartial)
 
     if (gpDDrawOffscreenSurface)
     {
-        long nResult = gpDDrawOffscreenSurface->lpVtbl->Blt(gpDDrawOffscreenSurface, 0, 0, 0, 0x400, &tBltFx);
+        long nResult = gpDDrawOffscreenSurface->Blt(0, 0, 0, 0x400, &tBltFx);
         if (nResult)
         {
             if (nResult == 0x887601AE)
