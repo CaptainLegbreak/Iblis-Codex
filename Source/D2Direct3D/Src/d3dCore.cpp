@@ -429,7 +429,7 @@ struct D2ComObjectVtbl006B58A0Strc
     void* pfn0C;
     void* pfn10;
     void* pfn14;
-    long (__stdcall* CreateSurface)(D2ComObject006B58A0Strc* pThis, D2DDSurfaceDesc006B58A0Strc* pDesc, D2ComObject006B58A0Strc** ppSurface, void* pOuter);
+    long (__stdcall* CreateSurface)(D2ComObject006B58A0Strc* pThis, D2DDSurfaceDesc006B58A0Strc* pDesc, D2DDSurfaceStrc** ppSurface, void* pOuter);
 };
 
 struct D2ComObject006B58A0Strc
@@ -1582,7 +1582,7 @@ int __fastcall D3DCORE_GetBackBuffer(unsigned char* pDst)
 }
 
 // 0x006B3730
-int __fastcall D3DCORE_CreateMemoryTexture(D2ComObject006B58A0Strc** ppSurface, D2ComObject006B58A0Strc** ppTexture, unsigned int nWidth, unsigned int nHeight)
+int __fastcall D3DCORE_CreateMemoryTexture(D2DDSurfaceStrc** ppSurface, D2D3DTextureStrc** ppTexture, unsigned int nWidth, unsigned int nHeight)
 {
     D2DDSurfaceDesc006B58A0Strc tDesc = { sizeof(tDesc) };
     tDesc.dwFlags = 0x1007;
@@ -2331,7 +2331,7 @@ int __fastcall D3DCORE_ChangeRes(void* window,int mode)
 }
 
 // 0x006B58A0
-int __fastcall D3DCORE_CreateDeviceTexture(D2ComObject006B58A0Strc** ppSurface, D2ComObject006B58A0Strc** ppTexture, unsigned int nWidth, unsigned int nHeight)
+int __fastcall D3DCORE_CreateDeviceTexture(D2DDSurfaceStrc** ppSurface, D2D3DTextureStrc** ppTexture, unsigned int nWidth, unsigned int nHeight)
 {
     D2DDSurfaceDesc006B58A0Strc tDesc = { sizeof(tDesc) };
     tDesc.dwFlags = 0x1007;
