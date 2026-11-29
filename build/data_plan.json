@@ -2220,7 +2220,7 @@
     "extern \"C\" void __cdecl AITHINK_Fn012_019_Goatman_Swarm(); // 0x005F12A0",
     "extern \"C\" void __cdecl AITHINK_SpecialFn015_SandMaggot(); // 0x005F1750",
     "extern \"C\" void __cdecl AITHINK_Fn018_PantherWoman(); // 0x005F22B0",
-    "extern \"C\" void __cdecl sub_005F2460_AiThink(); // 0x005F2460",
+    "extern \"C\" void __cdecl AITHINK_Fn019_Swarm(); // 0x005F2460",
     "extern \"C\" void __cdecl sub_005F2B10(); // 0x005F2B10",
     "extern \"C\" void __cdecl sub_005F3170(); // 0x005F3170",
     "extern \"C\" void __cdecl AITHINK_Fn025_Willowisp(); // 0x005F39B0",
@@ -2309,9 +2309,9 @@
     "extern \"C\" void __cdecl MISSMODE_SrvHit22_FistOfTheHeavensDelay(); // 0x005ADD20",
     "extern \"C\" void __cdecl AITHINK_Fn000(); // 0x005B0CC0",
     "extern \"C\" void __cdecl AITHINK_Fn127_NpcBarb(); // 0x005EDC50",
-    "extern \"C\" void __cdecl sub_005EDC40_Nop(); // 0x005EDC40",
-    "extern \"C\" void __cdecl sub_005EE5C0_Nop(); // 0x005EE5C0",
-    "extern \"C\" void __cdecl sub_005EF310_Nop(); // 0x005EF310"
+    "extern \"C\" void __cdecl AITHINK_InitializeNpcBarb(); // 0x005EDC40",
+    "extern \"C\" void __cdecl AITHINK_InitializeNihlathak(); // 0x005EE5C0",
+    "extern \"C\" void __cdecl AITHINK_InitializeBaalThrone(); // 0x005EF310"
    ],
    "fn_types": {},
    "include": "gen/data/Source/D2Game/MISSILES/MissMode.inc",
@@ -2403,7 +2403,7 @@
     "void __fastcall AITHINK_Fn016_ClawViper(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005F1B60",
     "void __fastcall AITHINK_Fn017_SandLeaper(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005F20A0",
     "void __fastcall AITHINK_Fn018_PantherWoman(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005F22B0",
-    "void __fastcall sub_005F2460_AiThink(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005F2460",
+    "void __fastcall AITHINK_Fn019_Swarm(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005F2460",
     "void __fastcall AITHINK_Fn020_Scarab(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005F2540",
     "void __fastcall AITHINK_Fn021_Mummy(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005F2850",
     "void __fastcall AITHINK_Fn022_GreaterMummy(D2GameStrc* pGame,D2UnitStrc* pUnit,D2AiTickParamStrc* pAiTickParam); // 0x005F2B10",
@@ -2558,9 +2558,9 @@
     "void __fastcall AITHINK_SpecialState16_MountedImp(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005E2D80",
     "void __fastcall AITHINK_Fn130_DeathMauler(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005EE260",
     "void __fastcall AITHINK_Fn127_NpcBarb(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005EDC50",
-    "void __stdcall sub_005EDC40_Nop(int nUnused); // 0x005EDC40",
-    "void __stdcall sub_005EE5C0_Nop(int nUnused); // 0x005EE5C0",
-    "void __stdcall sub_005EF310_Nop(int nUnused); // 0x005EF310"
+    "void __stdcall AITHINK_InitializeNpcBarb(int nUnused); // 0x005EDC40",
+    "void __stdcall AITHINK_InitializeNihlathak(int nUnused); // 0x005EE5C0",
+    "void __stdcall AITHINK_InitializeBaalThrone(int nUnused); // 0x005EF310"
    ],
    "fn_types": {},
    "include": "gen/data/Source/D2Game/Ai/AiThink.inc",
@@ -97806,7 +97806,7 @@
      312,
      "0x005F2460",
      "source",
-     "sub_005F2460_AiThink",
+     "AITHINK_Fn019_Swarm",
      0,
      "func"
     ],
@@ -98822,7 +98822,7 @@
      2036,
      "0x005EDC40",
      "names.json",
-     "sub_005EDC40_Nop",
+     "AITHINK_InitializeNpcBarb",
      0,
      "func"
     ],
@@ -98838,7 +98838,7 @@
      2052,
      "0x005EE5C0",
      "names.json",
-     "sub_005EE5C0_Nop",
+     "AITHINK_InitializeNihlathak",
      0,
      "func"
     ],
@@ -98910,7 +98910,7 @@
      2148,
      "0x005EF310",
      "names.json",
-     "sub_005EF310_Nop",
+     "AITHINK_InitializeBaalThrone",
      0,
      "func"
     ],

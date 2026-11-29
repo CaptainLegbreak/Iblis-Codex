@@ -53993,7 +53993,7 @@
     {
      "va": "0x005EDC40",
      "length": 3,
-     "name": "sub_005EDC40_Nop"
+     "name": "AITHINK_InitializeNpcBarb"
     },
     {
      "va": "0x005EDC50",
@@ -54021,7 +54021,7 @@
     {
      "va": "0x005EE5C0",
      "length": 3,
-     "name": "sub_005EE5C0_Nop"
+     "name": "AITHINK_InitializeNihlathak"
     },
     {
      "va": "0x005EE5D0",
@@ -54072,7 +54072,7 @@
     {
      "va": "0x005EF310",
      "length": 3,
-     "name": "sub_005EF310_Nop"
+     "name": "AITHINK_InitializeBaalThrone"
     },
     {
      "va": "0x005EF320",
