@@ -1521,7 +1521,7 @@ address,name,source,alias
 0x00436EB0,MAINMENUS_UpdateEmailOk,inferred,
 0x00436F20,MAINMENUS_OnEditChange,inferred,
 0x00436F30,MAINMENUS_CreateEmailScreen,inferred,
-0x004370B0,sub_004370B0_ShowLoginScreen,placeholder,
+0x004370B0,MAINMENUS_OnResetPasswordDone,inferred,
 0x004370C0,MAINMENUS_CreateInfoScreen,inferred,
 0x004371B0,MAINMENUS_OpenLoginScreen,inferred,
 0x004371C0,MAINMENUS_OnEmailScreen,inferred,

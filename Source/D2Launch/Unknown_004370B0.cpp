@@ -334,7 +334,7 @@ void __cdecl MAINMENUS_CreateEmailScreen()
 }
 
 // 0x004370B0
-int __stdcall sub_004370B0_ShowLoginScreen(int unused)
+int __stdcall MAINMENUS_OnResetPasswordDone(int unused)
 {
     MAINMENUS_ShowLoginScreen();
     return 1;
@@ -654,7 +654,7 @@ int __stdcall CHARSEL_SubmitPasswordReset(int nArg)
 
     if (gpFuncTable->pfnIsSocketConnected() && gpFuncTable->pfnResetPassword(szA, szB))
     {
-        MAINMENUS_ShowMessageBox(0, D2LANG_GetStringFromTblIndex(0x2B60), 0x13EE, 0, sub_004370B0_ShowLoginScreen, 0, 1, 0);
+        MAINMENUS_ShowMessageBox(0, D2LANG_GetStringFromTblIndex(0x2B60), 0x13EE, 0, MAINMENUS_OnResetPasswordDone, 0, 1, 0);
         return 1;
     }
 

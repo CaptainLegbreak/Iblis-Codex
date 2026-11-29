@@ -505,7 +505,7 @@ int __fastcall MAINMENUS_UpgradeCharacter(D2LaunchCharEntryStrc* pEntry, const c
 
 void __fastcall MAINMENUS_ShowExpansionMessage(const Unicode* pText, D2LaunchDoneFn pfnDone, int nArg); // 0x00435180
 
-int __stdcall sub_004370B0_ShowLoginScreen(int nArg); // 0x004370B0
+int __stdcall MAINMENUS_OnResetPasswordDone(int nArg); // 0x004370B0
 
 
 void __fastcall MAINMENUS_DeleteCharFiles(D2LaunchCharEntryStrc* pEntry, const char* szName); // 0x0043C750
