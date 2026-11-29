@@ -11,6 +11,10 @@ struct D2WinScrollBarStrc;
 struct D2WinAccountListDataStrc;
 struct D2WinTextBoxLineStrc;
 struct D2WinTextBoxStrc;
+
+// The edit box's key filter (EDITBOX_SetKeyFilter) and change callback (EDITBOX_SetChangeCallback), as callers write them.
+typedef int (__stdcall* D2WinEditBoxFilterFn)(D2WinControlStrc* pControl, int nCaret, const char* pKey);
+typedef int (__stdcall* D2WinEditBoxChangeFn)(int nArg);
 struct D2WinEditBoxStrc;
 struct D2WinButtonStrc;
 struct D2WinAccountListStrc;
@@ -69,8 +73,8 @@ struct D2WinEditBoxStrc : D2WinControlStrc
     int nCaretPosition; // 0x25C
     unsigned int dwEditBoxFlags; // 0x260
     void* pfOnEnter; // 0x264
-    void* pfFilter; // 0x268
-    void* pfOnChange; // 0x26C
+    D2WinEditBoxFilterFn pfFilter; // 0x268
+    D2WinEditBoxChangeFn pfOnChange; // 0x26C
     int eFont; // 0x270
     int nTextColor; // 0x274
     D2WinEditBoxStrc* pNext; // 0x278

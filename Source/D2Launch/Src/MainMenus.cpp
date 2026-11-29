@@ -2045,13 +2045,13 @@ void __cdecl MAINMENUS_CreateMultiplayerScreen()
 
 // build: symbol ?gpAccountEdit@* 0x0077958C
     gpAccountEdit = MAINMENUS_CreateControl(0x54);
-    sub_004FDAD0_SetKeyCallback(gpAccountEdit, MAINMENUS_FilterLoginChar);
+    sub_004FDAD0_SetKeyCallback(static_cast<D2WinEditBoxStrc*>(gpAccountEdit), MAINMENUS_FilterLoginChar);
     sub_004FDD50_SetMaxLength(gpAccountEdit, 0x10);
     EDITBOX_SetAnsiText(gpAccountEdit, gpLaunchRecord->szAccount);
 
 // build: symbol ?gpPasswordEdit@* 0x00779334
     gpPasswordEdit = MAINMENUS_CreateControl(0x55);
-    sub_004FDAD0_SetKeyCallback(gpPasswordEdit, MAINMENUS_FilterPasswordChar);
+    sub_004FDAD0_SetKeyCallback(static_cast<D2WinEditBoxStrc*>(gpPasswordEdit), MAINMENUS_FilterPasswordChar);
     sub_004FDD50_SetMaxLength(gpPasswordEdit, 0x0D);
     EDITBOX_SetAnsiText(gpPasswordEdit, gpLaunchRecord->szPassword);
 
@@ -3356,11 +3356,11 @@ void __cdecl MAINMENUS_CreateLoginScreen()
         pControl = MAINMENUS_CreateControl(0x1F);
     TEXTBOX_AddLine(static_cast<D2WinTextBoxStrc*>(pControl), D2LANG_GetStringFromTblIndex(0x2B2B), 0x0, 0x0, 0x0);
     gpAccountEdit = MAINMENUS_CreateControl(0x59);
-    sub_004FDAD0_SetKeyCallback(gpAccountEdit, MAINMENUS_FilterLoginChar);
+    sub_004FDAD0_SetKeyCallback(static_cast<D2WinEditBoxStrc*>(gpAccountEdit), MAINMENUS_FilterLoginChar);
     sub_004FDD50_SetMaxLength(gpAccountEdit, 0x10);
     EDITBOX_SetAnsiText(gpAccountEdit, gpLaunchRecord->szAccount);
     gpPasswordEdit = MAINMENUS_CreateControl(0x5A);
-    sub_004FDAD0_SetKeyCallback(gpPasswordEdit, MAINMENUS_FilterPasswordChar);
+    sub_004FDAD0_SetKeyCallback(static_cast<D2WinEditBoxStrc*>(gpPasswordEdit), MAINMENUS_FilterPasswordChar);
     sub_004FDD50_SetMaxLength(gpPasswordEdit, 0xD);
     gpCreatePasswordEdit = MAINMENUS_CreateControl(0x5B);
     sub_004FDD50_SetMaxLength(gpCreatePasswordEdit, 0xD);
@@ -5028,12 +5028,12 @@ create:
     sub_004FC9B0_SetText(pControl, D2LANG_GetStringFromTblIndex(0x1455), 0, 0, 0);
     gpAccountEdit = MAINMENUS_CreateControl(0x22);
     sub_004FDD50_SetMaxLength(gpAccountEdit, 0x10);
-    sub_004FDB00_SetEnterCallback(gpAccountEdit, MAINMENUS_OnLoginChanged);
-    sub_004FDAD0_SetKeyCallback(gpAccountEdit, MAINMENUS_IsRestrictedChar);
+    sub_004FDB00_SetEnterCallback(static_cast<D2WinEditBoxStrc*>(gpAccountEdit), MAINMENUS_OnLoginChanged);
+    sub_004FDAD0_SetKeyCallback(static_cast<D2WinEditBoxStrc*>(gpAccountEdit), MAINMENUS_IsRestrictedChar);
     gpPasswordEdit = MAINMENUS_CreateControl(0x23);
     sub_004FDD50_SetMaxLength(gpPasswordEdit, 0xD);
-    sub_004FDB00_SetEnterCallback(gpPasswordEdit, MAINMENUS_OnLoginChanged);
-    sub_004FDAD0_SetKeyCallback(gpPasswordEdit, sub_0042FE60_KeyFilter);
+    sub_004FDB00_SetEnterCallback(static_cast<D2WinEditBoxStrc*>(gpPasswordEdit), MAINMENUS_OnLoginChanged);
+    sub_004FDAD0_SetKeyCallback(static_cast<D2WinEditBoxStrc*>(gpPasswordEdit), sub_0042FE60_KeyFilter);
     if (SRegLoadString("Diablo II", "Last BNet", 0, szAccount, 0x400))
     {
         EDITBOX_SetAnsiText(gpAccountEdit, szAccount);
@@ -5087,8 +5087,8 @@ void __cdecl MAINMENUS_CreateCharCreateScreen()
     sub_004FC9B0_SetText(gpControl_007795CC, D2LANG_GetStringFromTblIndex(0x1405), 4, 0, 0);
     gpNameEdit = MAINMENUS_CreateControl(0xCC);
     sub_004FDD50_SetMaxLength(gpNameEdit, 0x10);
-    sub_004FDAD0_SetKeyCallback(gpNameEdit, MAINMENUS_FilterNameChar);
-    sub_004FDB00_SetEnterCallback(gpNameEdit, MAINMENUS_OnNameChanged);
+    sub_004FDAD0_SetKeyCallback(static_cast<D2WinEditBoxStrc*>(gpNameEdit), MAINMENUS_FilterNameChar);
+    sub_004FDB00_SetEnterCallback(static_cast<D2WinEditBoxStrc*>(gpNameEdit), MAINMENUS_OnNameChanged);
 
     if (FOG_IsExpansion())
     {

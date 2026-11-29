@@ -79,9 +79,9 @@ int __stdcall D2Win_10142_CompUnitDestroy(D2CelFileStrc* pCellFile, int nFlag); 
 
 int __stdcall CONTROL_SetFocusedEditBox(D2WinEditBoxStrc* pEditBox); // 0x004F91C0
 
-void __fastcall EDITBOX_SetKeyFilter(D2WinControlStrc* pControl, int (__stdcall* pfnCallback)(D2WinControlStrc*, int, const char*)); // 0x004FDAD0
+void __fastcall EDITBOX_SetKeyFilter(D2WinEditBoxStrc* pEditBox, int (__stdcall* pfnCallback)(D2WinControlStrc*, int, const char*)); // 0x004FDAD0
 
-void __fastcall EDITBOX_SetChangeCallback(D2WinControlStrc* pControl, int (__stdcall* pfnCallback)(int)); // 0x004FDB00
+void __fastcall EDITBOX_SetChangeCallback(D2WinEditBoxStrc* pEditBox, int (__stdcall* pfnCallback)(int)); // 0x004FDB00
 
 void __cdecl CHATDLG_ResetChatControls(); // 0x0043E130
 
@@ -2948,8 +2948,8 @@ void __cdecl CHATDLG_CreateChatScreen()
     CONTROL_SetEnabled(gapChatDlgControls[CHATINIT_CONTROL_7], 1);
 
     gpChatEdit = CONTROL_Create(&gtChatEditInit);
-    EDITBOX_SetKeyFilter(gpChatEdit, sub_0043F9B0_EditKey);
-    EDITBOX_SetChangeCallback(gpChatEdit, CHATDLG_OnChatEditEnter);
+    EDITBOX_SetKeyFilter(static_cast<D2WinEditBoxStrc*>(gpChatEdit), sub_0043F9B0_EditKey);
+    EDITBOX_SetChangeCallback(static_cast<D2WinEditBoxStrc*>(gpChatEdit), CHATDLG_OnChatEditEnter);
     CONTROL_SetFocusedEditBox(static_cast<D2WinEditBoxStrc*>(gpChatEdit));
     sub_004FDD50_SetMaxLength(gpChatEdit, 0xC8);
     COMCALLBACK_RefreshChatButtons();
@@ -3606,8 +3606,8 @@ void __cdecl CHATDLG_CreateGatewayControls()
 
     gpChannelNameEdit = CONTROL_Create(&gtChannelNameEditInit);
     sub_004FDD50_SetMaxLength(gpChannelNameEdit, 0x20);
-    EDITBOX_SetKeyFilter(gpChannelNameEdit, (int (__stdcall *)(D2WinControlStrc *,int,const char *))CHATDLG_ClearSelection);
-    EDITBOX_SetChangeCallback(gpChannelNameEdit, (int (__stdcall *)(int))CHATDLG_OnEditChange);
+    EDITBOX_SetKeyFilter(static_cast<D2WinEditBoxStrc*>(gpChannelNameEdit), (int (__stdcall *)(D2WinControlStrc *,int,const char *))CHATDLG_ClearSelection);
+    EDITBOX_SetChangeCallback(static_cast<D2WinEditBoxStrc*>(gpChannelNameEdit), (int (__stdcall *)(int))CHATDLG_OnEditChange);
 
     gpChannelListBox = CONTROL_Create(&gtChannelListInit);
 
@@ -4126,8 +4126,8 @@ int __fastcall CHATDLG_RunChat(D2ConfigStrc* pInfo)
     if (gpCharInfo->szRealm0x361[0])
     {
         gpChatEdit = CONTROL_Create(&gtChatEditInit);
-        EDITBOX_SetKeyFilter(gpChatEdit, sub_0043F9B0_EditKey);
-        EDITBOX_SetChangeCallback(gpChatEdit, CHATDLG_OnChatEditEnter);
+        EDITBOX_SetKeyFilter(static_cast<D2WinEditBoxStrc*>(gpChatEdit), sub_0043F9B0_EditKey);
+        EDITBOX_SetChangeCallback(static_cast<D2WinEditBoxStrc*>(gpChatEdit), CHATDLG_OnChatEditEnter);
         CONTROL_SetFocusedEditBox(static_cast<D2WinEditBoxStrc*>(gpChatEdit));
         sub_004FDD50_SetMaxLength(gpChatEdit, 200);
         COMCALLBACK_RefreshChatButtons();
@@ -6174,11 +6174,11 @@ void __cdecl CHATDLG_CreateJoinScreen()
     sub_004FA450_SetActive(gpControl_00798BD0);
     gpJoinName = CONTROL_Create(&gtJoinNameInit);
     sub_004FDD50_SetMaxLength(gpJoinName, 0x10);
-    EDITBOX_SetKeyFilter(gpJoinName, CHATDLG_JoinNameKey);
-    EDITBOX_SetChangeCallback(gpJoinName, CHATDLG_JoinNameEnter);
+    EDITBOX_SetKeyFilter(static_cast<D2WinEditBoxStrc*>(gpJoinName), CHATDLG_JoinNameKey);
+    EDITBOX_SetChangeCallback(static_cast<D2WinEditBoxStrc*>(gpJoinName), CHATDLG_JoinNameEnter);
     gpJoinPassword = CONTROL_Create(&gtJoinPasswordInit);
     sub_004FDD50_SetMaxLength(gpJoinPassword, 0x10);
-    EDITBOX_SetKeyFilter(gpJoinPassword, (int (__stdcall*)(D2WinControlStrc*, int, const char*))CHATDLG_IsPrintableChar);
+    EDITBOX_SetKeyFilter(static_cast<D2WinEditBoxStrc*>(gpJoinPassword), (int (__stdcall*)(D2WinControlStrc*, int, const char*))CHATDLG_IsPrintableChar);
     sub_004FDDD0_LinkTab(gpJoinName, gpJoinPassword);
     sub_004FDDD0_LinkTab(gpJoinPassword, gpJoinName);
 // build: symbol ?gpGameList@* 0x00798BC0
