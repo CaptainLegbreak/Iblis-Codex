@@ -567,9 +567,9 @@ int __fastcall DDCORE_StartDraw(int bClear, unsigned char nRed, unsigned char nG
         LeaveCriticalSection(gpRenderCriticalSection);
         return 0;
     }
-    gpScreenBuffer_007C9154 = (unsigned char*)tDesc.lpSurface;
+    gpSurfaceBits = (unsigned char*)tDesc.lpSurface;
     gnRenderWidth = tDesc.lPitch;
-    gpTileDrawFunctions_007C914C->pfFillYBufferTable((unsigned char*)tDesc.lpSurface, tDesc.lPitch, gnRenderHeight, 0);
+    gpTileDrawFunctions->pfFillYBufferTable((unsigned char*)tDesc.lpSurface, tDesc.lPitch, gnRenderHeight, 0);
     return 1;
 }
 
@@ -583,8 +583,8 @@ int __fastcall DDCORE_EndDraw()
         return 0;
     }
 
-    gpScreenBuffer_007C9154 = 0;
-    gpTileDrawFunctions_007C914C->pfFillYBufferTable(0, 0, 0, 0);
+    gpSurfaceBits = 0;
+    gpTileDrawFunctions->pfFillYBufferTable(0, 0, 0, 0);
     D2_ASSERT(gpRenderCriticalSection, 1036);
     LeaveCriticalSection(gpRenderCriticalSection);
     return 1;
@@ -714,7 +714,7 @@ void __cdecl DDCORE_ReleaseSurfaces()
             gpDDrawPrimarySurface->Release();
             gpDDrawPrimarySurface = 0;
         }
-        gpTileDrawFunctions_007C914C->pfFillYBufferTable(0, 0, 0, 0);
+        gpTileDrawFunctions->pfFillYBufferTable(0, 0, 0, 0);
         gbDDrawReady = 0;
         gbDDrawReady2 = 0;
     }
@@ -825,7 +825,7 @@ int __fastcall DDCORE_Init(D2GfxSettingsStrc* pSettings, D2TileDrawFunctionsStrc
 {
 // build: symbol ?gpGfxSettings@* 0x007C9148
     gpGfxSettings = pSettings;
-    gpTileDrawFunctions_007C914C = pHelpers;
+    gpTileDrawFunctions = pHelpers;
     DDDEBUGFONT_CreateDebugFont();
     long hResult;
     if (gdwVideoFlags & gdwBitMasks[0])
@@ -904,7 +904,7 @@ void __fastcall DDCORE_DrawBoxAlpha(int nXStart, int nYStart, int nXEnd, int nYE
 void __fastcall DDCORE_SetPixel(int nX, int nY, unsigned char nColor)
 {
     if (nX >= 0 && nX < gnRenderWidth && nY >= 0 && nY < gnRenderHeight)
-        gpScreenBuffer_007C9154[gnRenderWidth * nY + nX] = nColor;
+        gpSurfaceBits[gnRenderWidth * nY + nX] = nColor;
 }
 
 // 0x00512E80
@@ -935,7 +935,7 @@ int __fastcall DDCORE_FloorTileDraw(D2TileLibraryEntryStrc* pTile, D2GfxLightExS
             nPosX += gnRenderWidth / 4;
             break;
         }
-        nResult = gpTileDrawFunctions_007C914C->pfDrawFloorTile(pTile, nPosX, nPosY, pLight);
+        nResult = gpTileDrawFunctions->pfDrawFloorTile(pTile, nPosX, nPosY, pLight);
     }
     return nResult;
 }

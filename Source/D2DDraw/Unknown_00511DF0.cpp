@@ -114,7 +114,7 @@ void __fastcall sub_00512250_DrawCel(D2GfxDataStrc* pContext, int nX, int nY, co
         return;
     if (sub_00511E80_ClipCel(pContext->pCel, nY, nX, &tOut, pClip))
         return;
-    CelDrawEx((D2CmpCelContextStrc*)pContext, nX, nY, tOut.nLeft, tOut.nRight, gpScreenBuffer_007C9154,
+    CelDrawEx((D2CmpCelContextStrc*)pContext, nX, nY, tOut.nLeft, tOut.nRight, gpSurfaceBits,
         gnRenderHeight, gnRenderWidth, 0, DDCORE_GetDrawModePalette(nDrawMode, (int*)&pClip), tOut.nFirstRow, tOut.nRows, 0); // 0x00511D70
 }
 
@@ -137,7 +137,7 @@ int __fastcall sub_00511FB0_DrawImage(void* pData, int nX, int nY, unsigned int 
         pGammaTable = gpGfxPaletteView->pRemap;
 
     CelDraw((D2CmpCelContextStrc*)pContext, nX, nY, gnDDrawClipLeft, gnDDrawClipRight,
-        gpScreenBuffer_007C9154, gnRenderHeight, gnRenderWidth, (int)pGammaTable, nCaps, (int)pPalette);
+        gpSurfaceBits, gnRenderHeight, gnRenderWidth, (int)pGammaTable, nCaps, (int)pPalette);
     return 1;
 }
 
@@ -151,7 +151,7 @@ void __fastcall sub_005123B0_DDrawDebugFillBackBuffer(int nX, int nY)
 {
     D2_ASSERT(nX > 0 && nX < gnRenderWidth - 0x50, 0x186);
     D2_ASSERT(nY > 0 && nY < gnRenderHeight - 0x50, 0x187);
-    CmpDoLensEffect(gpScreenBuffer_007C9154 + gnRenderWidth * nY + nX, gnRenderWidth);
+    CmpDoLensEffect(gpSurfaceBits + gnRenderWidth * nY + nX, gnRenderWidth);
 }
 
 struct D2CelStrc;
@@ -183,7 +183,7 @@ int __fastcall sub_005120A0_DrawImagePalette(void* pData, int nX, int nY, unsign
             pPaletteTable = gpGfxPaletteView->pStandardShiftPalettes[nPalette];
 
         CelDraw((D2CmpCelContextStrc*)pContext, nX, nY, gnDDrawClipLeft, gnDDrawClipRight,
-            gpScreenBuffer_007C9154, gnRenderHeight, gnRenderWidth, (int)pGammaTable, nCaps, (int)pPaletteTable);
+            gpSurfaceBits, gnRenderHeight, gnRenderWidth, (int)pGammaTable, nCaps, (int)pPaletteTable);
     }
     return 1;
 }
@@ -191,7 +191,7 @@ int __fastcall sub_005120A0_DrawImagePalette(void* pData, int nX, int nY, unsign
 struct D2CelStrc;
 int __stdcall D2CMPSpriteValidate(D2CmpCelContextStrc*, int, int); // 0x006001F0
 extern int gnRenderHeight; // 0x007C913C
-extern unsigned char* gpScreenBuffer_007C9154; // 0x007C9154
+extern unsigned char* gpSurfaceBits; // 0x007C9154
 
 // 0x005121A0
 void __fastcall sub_005121A0_DrawClipped(D2CmpCelContextStrc* context, int x, int y, int top, int rows, int index)
@@ -199,7 +199,7 @@ void __fastcall sub_005121A0_DrawClipped(D2CmpCelContextStrc* context, int x, in
     if (!D2CMPSpriteValidate(context, 0, 1)) return;
     if (sub_00511E10_IsCelOffScreen(context->pCel, x, y, 0)) return;
     int screenHeight = gnRenderHeight;
-    CelDrawEx(context, x, y, gnDDrawClipLeft, gnDDrawClipRight, gpScreenBuffer_007C9154, screenHeight, gnRenderWidth, 0, DDCORE_GetDrawModePalette(index, &rows), top, rows, 0);
+    CelDrawEx(context, x, y, gnDDrawClipLeft, gnDDrawClipRight, gpSurfaceBits, screenHeight, gnRenderWidth, 0, DDCORE_GetDrawModePalette(index, &rows), top, rows, 0);
 }
 
 struct D2CelStrc;
@@ -218,7 +218,7 @@ void __fastcall sub_005122E0_DrawShadow(D2CmpCelContextStrc* pContext, int nX, i
     int nTable = 0;
     if (DDCORE_GetBlendedShadows())
         nTable = *gpShadowTable_007C9150;
-    CelDrawShadow(pContext, nX, nY, gnDDrawClipLeft, gnDDrawClipRight, gpScreenBuffer_007C9154, gnRenderHeight, gnRenderWidth, nTable, 0);
+    CelDrawShadow(pContext, nX, nY, gnDDrawClipLeft, gnDDrawClipRight, gpSurfaceBits, gnRenderHeight, gnRenderWidth, nTable, 0);
 }
 
 extern "C" const char gszEmptyAssertText;                                                                   // 0x006CC837
@@ -255,7 +255,7 @@ void __fastcall sub_00512710_DDrawDrawBox(int nXStart, int nYStart, int nXEnd, i
 
     D2_ASSERT(nY2 > nY1, 0x39);
 
-    unsigned char* pDst = gpScreenBuffer_007C9154 + gnRenderWidth * nY1 + nX1;
+    unsigned char* pDst = gpSurfaceBits + gnRenderWidth * nY1 + nX1;
     int nRows = nY2 - nY1;
 
     switch (nTransMode)
@@ -305,7 +305,7 @@ static inline void __fastcall DDRAW_PutPixel(int nX, int nY, unsigned char nColo
 // build: symbol ?gnRenderWidth@* 0x007C9138
 // build: symbol ?gnRenderHeight@* 0x007C913C
     if (nX >= 0 && nX < gnRenderWidth && nY >= 0 && nY < gnRenderHeight)
-        gpScreenBuffer_007C9154[gnRenderWidth * nY + nX] = nColor;
+        gpSurfaceBits[gnRenderWidth * nY + nX] = nColor;
 }
 
 // 0x00512930
@@ -392,7 +392,7 @@ void __fastcall sub_00512D90_DDrawUtilFilledRect(tagRECT* pRect, unsigned char n
     int nHeight = pRect->bottom - pRect->top;
     if (!nWidth || !nHeight)
         return;
-    unsigned char* pDst = &gpScreenBuffer_007C9154[pRect->top * gnRenderWidth + pRect->left];
+    unsigned char* pDst = &gpSurfaceBits[pRect->top * gnRenderWidth + pRect->left];
     while (nHeight--)
     {
         for (unsigned int x = 0; x < nWidth; ++x)
@@ -489,7 +489,7 @@ static void __stdcall sub_00512A50_DrawLine(const D2CoordPairStrc* pFrom, const 
         ++i;
     }
 
-    unsigned char* pDst = gpScreenBuffer_007C9154 + gnRenderWidth * nY + nX;
+    unsigned char* pDst = gpSurfaceBits + gnRenderWidth * nY + nX;
     *pDst = nColor;
     for (++i; i < nSteps; ++i)
     {
