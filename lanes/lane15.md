@@ -59,6 +59,9 @@ tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane
   disagreements whose callers' bytes depend on the narrow type.
 ### Claimed
 
+- Sun Nov 29 03:19 PST 2026: **lane15/glide-decls** (building, on #534): declaration lines in Source/D2Glide/Src/*.cpp and
+  Unknown_0050F910.cpp (Unknown_0050BD30.cpp is in lane11/dup-data-1: skipped); lines appended to D2Glide.h. Next: D2DDraw,
+  D2Gdi, D2Sound (small modules), then D2Direct3D.
 - Sun Nov 29 02:40 PST 2026: **lane15/bnclient-decls** (building, on #533): declaration lines in Source/D2BNClient's BNNews.cpp, BNetGW.cpp,
   BnMessQueue.cpp, CACHE.CPP, grid.cpp and its four Unknown_ files (BnDownload.cpp and BnSend.cpp are in lane7/def-name-calls:
   skipped); lines appended at the end of D2BNClient.h.
