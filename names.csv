@@ -12664,7 +12664,7 @@ address,name,source,alias
 0x0062BBD0,ITEMS_GetStaffMods,d2moo,
 0x0062BC20,ITEMS_GetMaxSockets,d2moo,
 0x0062BCB0,ITEMS_AddSockets,d2moo,
-0x0062BE00,ITEMS_AddSockets,d2moo,
+0x0062BE00,ITEMS_SetSockets,d2moo,
 0x0062BEB0,ITEMS_IsSocketFiller,d2moo,
 0x0062BED0,ITEMS_GetRunesTxtRecordFromItem,d2moo,
 0x0062C060,ITEMS_IsClassValid,d2moo,

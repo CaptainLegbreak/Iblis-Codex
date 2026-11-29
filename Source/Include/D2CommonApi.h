@@ -313,7 +313,7 @@ int __stdcall DUNGEON_AreRoomUnitsActive(D2ActiveRoomStrc* pRoom); // 0x0061A4D0
 void __stdcall DUNGEON_SetRoomUnitsActive(D2ActiveRoomStrc* pRoom, int bSet); // 0x0061A510
 int __stdcall ENVIRONMENT_UpdateCycleIndex(D2DrlgActStrc* pAct, int nActNo); // 0x0061C040
 void __stdcall ITEMS_GetAllowedBodyLocations(D2UnitStrc* pItem, unsigned char* pBodyLoc1, unsigned char* pBodyLoc2); // 0x0062EA80
-void __stdcall sub_0062BCB0_AddSockets(D2UnitStrc* item, int sockets); // 0x0062BCB0
+void __stdcall ITEMS_AddSockets(D2UnitStrc* item, int sockets); // 0x0062BCB0
 D2BookDataTbl* __fastcall DATATBLS_GetBookDataTables(); // 0x006374A0
 int __stdcall STATLIST_SetStatValue(D2StatListStrc* pStatList, int nStatId, int nValue, unsigned short nLayer); // 0x006270B0
 void __stdcall TEXT_AddNodeToTextList(D2TextHeaderStrc* pTextHeader, short nStringId, int nMenu); // 0x006612F0
