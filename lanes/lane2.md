@@ -67,6 +67,7 @@ Lane 2, one day: placeholder function names in D2Client (`sub_<VA>_<Verb>`). Eac
 
 ### Status
 
+- Sun Nov 29 11:55 PST 2026: **Taking D2Client local_copy** (backlog 331 refs, no lane on it; lane 5 did D2Game's and D2Common's): copies of a function kept under another name in the same or another file; each copy replaced by calls to the real one and deleted where the unit stays equal. One folder or file group per branch, files claimed as I build them; lane 11's diffid claims are respected (where a file is in a live lane 11 branch I keep the edit to the copy's lines).
 - Sun Nov 29 11:54 PST 2026: operand-order flip narrowed to one name's count (gaLayouts, 39-42 mod 64, after gaWaypointEntries) in the piece file, but that does not carry over to the joined text.cpp; written up, left. Ready: join-skilldesc-4f30a0.
 - Sun Nov 29 11:33 PST 2026: ItemTbls_00634DC0.cpp: with the old wip on #548 no pad count before 0x00634DC0 (0-63) gives it, so not a plain count shift; left. Spent the hour on the operand-order flip that keeps five pieces apart, measured in text_0049C9C0.cpp: findings under What I learned (it follows the counts of the names declared from gaLayouts on, periodic in 64). Not solved yet. Ready: forceinline-rolls, join-skilldesc-4f30a0.
 - Sun Nov 29 11:04 PST 2026: join-skilldesc-4f30a0 Ready (VERIFIED 22dee224b). CharSel pieces looked at and left (note: likely their own files). Next: ItemTbls_00634DC0.cpp, the old wip.
