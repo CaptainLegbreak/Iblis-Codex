@@ -8,7 +8,6 @@
 #include "D2CommonApi.h"
 #include "D2CommonApi2.h"
 
-extern D2DataTablesStrc* sgptDataTables; // 0x00744304
 D2UnitStrc* __fastcall SKILLS_ScanFindUnit(D2UnitStrc*, int, int, int, int, int, int); // 0x004C5EB0
 
 inline D2SkillsTxt* DATATBLS_GetSkillsTxtRecord(int skillId)

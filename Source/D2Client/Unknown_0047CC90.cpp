@@ -39,12 +39,6 @@ extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize
 
 int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
 
-extern int gnLanguageId;        // 0x007BB5DC
-
-extern int gnChatHistoryCursor; // 0x007BB5D8
-
-
-extern int gnChatDrawCount; // 0x007BB5EC
 
 extern Unicode gwszChatLine_007BB638[0x101]; // 0x007BB638
 
@@ -71,8 +65,6 @@ extern "C" __declspec(dllimport) HKL__* __stdcall GetKeyboardLayout(unsigned lon
 
 
 
-
-extern unsigned char gbChatInputOpen; // 0x007BB5E1
 
 void __fastcall AUTOMAP_UnregisterHandlerTable(int hWnd, D2MsgHandlerEntryStrc* pTable, int nCount); // 0x00451E10
 
@@ -133,8 +125,6 @@ struct D2MenuItemStrc
 
 
 
-int __cdecl SOUNDINST_IsSoundMode1Or2(); // 0x004DF980
-
 void __fastcall VIEW_SetGamma(void* pArg); // 0x004776C0
 
 
@@ -142,16 +132,12 @@ void __fastcall VIEW_SetGamma(void* pArg); // 0x004776C0
 
 
 
-void __fastcall AUTOMAP_SetAutomapMode(int nMode); // 0x0045A720
-
 
 
 
 
 
 int __fastcall sub_004B9A00(int nSoundId, int nArg1, int nArg2, int nArg3, int nArg4); // 0x004B9A00
-
-extern D2ViewStrc* gpClientView; // 0x007A0640
 
 
 
@@ -163,8 +149,6 @@ extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
 
 
-
-void __fastcall ARCHIVE_FreeClientCellFile(void* pCel); // 0x00478A00
 
 
 extern "C" __declspec(dllimport) void __stdcall OutputDebugStringA(const char* szText); // 0x006CC200
@@ -186,13 +170,9 @@ void __cdecl GAME_ResetMouseState(); // 0x0044DA40
 
 static int gbSlotClicked; // 0x007BC97C
 
-extern int gdwGlobal_007BC974; // 0x007BC974
-
 int gbAnyLeftPanelOpen; // 0x007BC968
 
 int gbAnyPanelOpen; // 0x007BC96C
-
-void __fastcall WINMAIN_SetExitApplication(int nValue); // 0x0044B880
 
 
 
@@ -258,8 +238,6 @@ static int gbOptionDragging; // 0x007BC94C
 
 
 
-
-extern int gaSlotX[]; // 0x007BC898
 
 static void ESCMENU_ActivateOption(SMSGHANDLER_PARAMS* pMsg); // 0x0047D5C0
 
@@ -609,8 +587,6 @@ Unicode* __fastcall sub_00526700(Unicode* pDest, const Unicode* pSource);       
 void __fastcall TEXT_PrintChatLine(const Unicode* pText, char nColor);                              // 0x0049E3A0
 
 
-extern unsigned short gwChatHistoryCount;                                                          // 0x007BB5E4
-
 extern Unicode gawszChatHistory_007BB840[8][257];                                                           // 0x007BB840
 
 
@@ -621,10 +597,6 @@ extern Unicode gawszChatHistory_007BB840[8][257];                               
 extern "C" char* __cdecl strncpy(char* szDest, const char* szSource, unsigned int nCount); // 0x00687330
 
 
-extern "C" const char* __fastcall ROSTER_GetEntryName(D2StoredUnitRecordStrc* pEntry); // 0x004795C0
-
-
-D2CelFileStrc* __fastcall ARCHIVE_LoadClientCellFile(const char* szFile, int nType); // 0x004788B0
 
 D2CelFileStrc* __cdecl UI_GetPentspinCel(); // 0x00453AA0
 
@@ -654,26 +626,6 @@ void __stdcall MINIPANEL_DrawSlots(int bDraw); // 0x0047E9A0
 
 
 void* gpMiniPanelCel; // 0x007BC960
-
-extern int gbSlotBarBlocked; // 0x007BC970
-
-extern int gaSlotX[]; // 0x007BC898
-
-extern int gaSlotY[]; // 0x007BC8B8
-
-extern int gaSlotKind[]; // 0x007BC8D8
-
-extern int gaSlotFrame[]; // 0x007BC918
-
-extern int gaSlotX[8]; // 0x007BC898
-
-extern int gaSlotY[8]; // 0x007BC8B8
-
-extern int gaSlotKind[8]; // 0x007BC8D8
-
-extern int gaSlotFrame[8]; // 0x007BC918
-
-extern int gbSlotBarBlocked; // 0x007BC970
 
 #define D2_MIN(a, b) ((a) < (b) ? (a) : (b))
 

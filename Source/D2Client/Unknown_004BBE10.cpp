@@ -193,8 +193,6 @@ extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
 
 
-void __fastcall ARCHIVE_FreeClientCellFile(void* pCel);                                                                   // 0x00478A00
-
 struct SMSGHANDLER_PARAMS;
 
 
@@ -217,8 +215,6 @@ struct SMSGHANDLER_PARAMS;
 
 
 
-
-D2CelFileStrc* __fastcall ARCHIVE_LoadClientCellFile(const char* szFile, int nType); // 0x004788B0
 
 extern "C" D2CelStrc* __stdcall CelGetHandle(D2GfxDataStrc* pContext);                                        // 0x00601840
 

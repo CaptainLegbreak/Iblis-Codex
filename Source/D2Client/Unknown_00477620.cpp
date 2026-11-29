@@ -6,6 +6,7 @@
 #include "D2CommonApi.h"
 #include "D2GfxApi.h"
 #include "D2CMPApi.h"
+#include "FogApi2.h"
 
 
 
@@ -160,10 +161,6 @@ int __cdecl VIEW_IsAcceleratedRenderMode()
     return gnLightmapRenderMode >= 4;
 }
 
-
-extern int gbCacheStats;                                                                           // 0x007BB3A4
-
-extern int gbCacheStatsChecked; // 0x007BB3AC
 
 extern "C" int __cdecl sprintf(char* szDest, const char* szFormat, ...); // 0x006823FD
 
@@ -434,24 +431,7 @@ int __stdcall GAME_GetPing(); // 0x0044CE60
 
 
 
-int __stdcall sub_0040ABE0(); // 0x0040ABE0
-
-
 extern "C" const char gszUnknownText[]; // 0x006CC780
-
-extern unsigned int gnDisplayFps; // 0x007BB390
-
-extern unsigned int gdwFpsCounterTick; // 0x007BB394
-
-extern unsigned int gnFpsCounterFrames; // 0x007BB398
-
-extern unsigned int gnCacheStatsFrames; // 0x007BB39C
-
-extern unsigned int gdwCacheStatsStart; // 0x007BB3A0
-
-extern int gbCacheStats; // 0x007BB3A4
-
-extern int gbCacheStatsChecked; // 0x007BB3AC
 
 #define FRAME_INTERVAL 1000
 
@@ -537,8 +517,6 @@ void __cdecl INV_CheckCacheStats()
         VIEW_ToggleCacheStats();
     gbCacheStatsChecked = 1;
 }
-
-extern int gdwGlobal_007BB388; // 0x007BB388
 
 // 0x00477C90
 int __cdecl sub_00477C90()

@@ -1090,3 +1090,38 @@ extern D2TextBoxStrc* gpMainTextBox; // 0x007BF1A8
 extern int gdwGlobal_007C0E5C; // 0x007C0E5C
 extern char gbTextOffsetInit; // 0x007C8C9C
 extern char gbSkillRefreshInit; // 0x007C8CA4
+struct D2PartyRowStrc;
+void __fastcall GAME_SetClientState(int nState); // 0x0044C930
+void __fastcall RECORD_RecordInputMessage(unsigned int uMessage, unsigned int wParam, int lParam); // 0x004514B0
+int __cdecl UI_IsGoldPanelOpen(); // 0x004549C0
+void __fastcall AUTOMAP_SetAutomapMode(int mode); // 0x0045A720
+int __fastcall GFX_DrawUnit(D2UnitStrc* pUnit, unsigned int dwColor, int nX, int nY, int nArg, int bOverlay); // 0x00471EC0
+void __fastcall SCMD_ReadGridCell(int nX, int nY, unsigned char* pValue0, unsigned char* pValue1, unsigned char* pValue2, unsigned char* pValue3); // 0x00475AA0
+void __fastcall INV_SetTradePanelOpen(int bOpen); // 0x00489360
+void __fastcall INV_UpdateTradeAcceptSound(int bFirst, int bSecond); // 0x004897E0
+void __cdecl INV_OpenStashPanel(); // 0x00489E00
+void __cdecl INV_ResetStashPanel(); // 0x00489F50
+void __cdecl INV_OpenCubePanel(); // 0x0048A460
+extern "C" void __cdecl INV_SetTradeFlag(); // 0x0048A6E0
+void __cdecl INV_ClearTradeFlag(); // 0x0048A6F0
+int __cdecl SOUNDINST_IsSoundMode1Or2(); // 0x004DF980
+extern void* ghAccelerators; // 0x007A0708
+extern int gnAutomapTextY; // 0x007A51BC
+extern unsigned int gdwLevelEventBits; // 0x007A7458
+extern int gdwGlobal_007BB388; // 0x007BB388
+extern unsigned int gnDisplayFps; // 0x007BB390
+extern unsigned int gdwFpsCounterTick; // 0x007BB394
+extern unsigned int gnFpsCounterFrames; // 0x007BB398
+extern unsigned int gnCacheStatsFrames; // 0x007BB39C
+extern unsigned int gdwCacheStatsStart; // 0x007BB3A0
+extern int gbCacheStats; // 0x007BB3A4
+extern int gbCacheStatsChecked; // 0x007BB3AC
+extern int gaSlotX[8]; // 0x007BC898
+extern int gaSlotY[8]; // 0x007BC8B8
+extern int gaSlotKind[8]; // 0x007BC8D8
+extern int gaSlotFrame[8]; // 0x007BC918
+extern int gbSlotBarBlocked; // 0x007BC970
+extern int gdwGlobal_007BC974; // 0x007BC974
+extern void* gpSkillPointsCel; // 0x007BEF20
+extern D2PartyRowStrc* gpRosterUnits; // 0x007BF014
+extern int gnTradePartnerUnitId; // 0x007C0E60
