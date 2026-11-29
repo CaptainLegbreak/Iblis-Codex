@@ -12679,7 +12679,7 @@
   ["0x00623660", 464, "verified"],
   ["0x00623830", 140, "verified", "?UNITS_FreeCollisionPath@@YGXPAUD2UnitStrc@@@Z"],
   ["0x006238C0", 204, "verified", "UNITS_GetNewDirection"],
-  ["0x00623990", 380, "verified", "D2Common_10434"],
+  ["0x00623990", 380, "verified", "UNITS_GetWeaponForSkill"],
   ["0x00623B10", 266, "verified"],
   ["0x00623C20", 62, "verified", "?UNITS_GetHitClass@@YIHPAUD2UnitStrc@@@Z"],
   ["0x00623C60", 25, "verified", "?UNITS_GetWeaponClass@@YIHPAUD2UnitStrc@@@Z"],

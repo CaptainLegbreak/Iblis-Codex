@@ -2465,7 +2465,7 @@ inline unsigned char MONSTERS_GetComponentInline(D2UnitStrc* pUnit, int nCompone
 }
 
 // 0x00623990
-D2UnitStrc* __stdcall D2Common_10434(D2UnitStrc* pUnit, int a2)
+D2UnitStrc* __stdcall UNITS_GetWeaponForSkill(D2UnitStrc* pUnit, int a2)
 {
     D2UnitStrc* pItem;
     int nBodyLoc;
@@ -3063,7 +3063,7 @@ int __fastcall UNITS_GetHitClass(D2UnitStrc* pUnit)
     {
         if (pUnit->dwUnitType == UNIT_PLAYER)
         {
-            if (D2UnitStrc* pItem = D2Common_10434(pUnit, 0))
+            if (D2UnitStrc* pItem = UNITS_GetWeaponForSkill(pUnit, 0))
                 return ITEMS_GetHitClassFromItem(pItem);
             else
                 return 1;
@@ -3080,7 +3080,7 @@ int __fastcall UNITS_GetHitClass(D2UnitStrc* pUnit)
 // 0x00623C60
 int __fastcall UNITS_GetWeaponClass(D2UnitStrc* pUnit)
 {
-    if (D2UnitStrc* pItem = D2Common_10434(pUnit, 1))
+    if (D2UnitStrc* pItem = UNITS_GetWeaponForSkill(pUnit, 1))
         return ITEMS_GetWeaponClassId(pItem);
     return 0;
 }
@@ -3092,7 +3092,7 @@ void __stdcall UNITS_MergeDualWieldWeaponStatLists(D2UnitStrc* pUnit, int a2)
     {
         return;
     }
-    D2UnitStrc* pWeapon = D2Common_10434(pUnit, a2);
+    D2UnitStrc* pWeapon = UNITS_GetWeaponForSkill(pUnit, a2);
     D2UnitStrc* pPrimaryWeapon = INVENTORY_GetLeftHandWeapon(pUnit->pInventory);
     if (!pWeapon)
     {
@@ -3554,7 +3554,7 @@ int __stdcall UNITS_GetFrameBonus(D2UnitStrc* pUnit)
     case 7:
     case 8:
     {
-        D2UnitStrc* pWeapon = D2Common_10434(pUnit, 1);
+        D2UnitStrc* pWeapon = UNITS_GetWeaponForSkill(pUnit, 1);
         unsigned short nWeaponClass = 0;
         if (pWeapon)
             nWeaponClass = ITEMS_GetWeaponClassId(pWeapon);
@@ -3564,7 +3564,7 @@ int __stdcall UNITS_GetFrameBonus(D2UnitStrc* pUnit)
     case 16:
         if (UNITS_CanDualWield(pUnit))
         {
-            D2UnitStrc* pWeapon = D2Common_10434(pUnit, 1);
+            D2UnitStrc* pWeapon = UNITS_GetWeaponForSkill(pUnit, 1);
             unsigned short nWeaponClass = 0;
             if (pWeapon)
                 nWeaponClass = ITEMS_GetWeaponClassId(pWeapon);

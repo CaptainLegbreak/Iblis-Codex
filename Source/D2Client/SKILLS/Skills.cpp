@@ -413,7 +413,7 @@ int __fastcall SKILLS_CanThrow(D2UnitStrc* pUnit)
     {
         return 1;
     }
-    D2UnitStrc* pWeapon = D2Common_10434(pUnit, 0);
+    D2UnitStrc* pWeapon = UNITS_GetWeaponForSkill(pUnit, 0);
     int bNoAmmo = 1;
     if (!pWeapon)
     {
@@ -1094,7 +1094,7 @@ int __fastcall SKILLS_CheckWeaponStart(D2UnitStrc* pUnit, int nSkillId, int nSki
     }
     else
     {
-        D2UnitStrc* pWeapon = D2Common_10434(pUnit, 0);
+        D2UnitStrc* pWeapon = UNITS_GetWeaponForSkill(pUnit, 0);
         if (pWeapon && ITEMSIsA(pWeapon, 0x26))
         {
             return 0;
@@ -1110,7 +1110,7 @@ int __fastcall SKILLS_CheckThrowStart(D2UnitStrc* pUnit, int nSkillId, int nSkil
     {
         return 0;
     }
-    return D2Common_10434(pUnit, 0) != 0;
+    return UNITS_GetWeaponForSkill(pUnit, 0) != 0;
 }
 
 static inline D2PetTypeTxt* DATATBLS_GetPetTypeTxtRecord(int nPetType)
@@ -1195,7 +1195,7 @@ int __fastcall SKILLS_ThrowWeapon(D2UnitStrc* pUnit, int nSkillId, int nArg)
         pUnit->dwFlags |= 0x40;
     }
 
-    pItem = D2Common_10434(pUnit, 0);
+    pItem = UNITS_GetWeaponForSkill(pUnit, 0);
     if (!pItem)
     {
         return 0;
@@ -2529,7 +2529,7 @@ int __fastcall SKILLS_LeapToTarget(D2UnitStrc* pUnit, int nSkillId, int nSkillLe
 // 0x004C7E10
 int __fastcall SKILLS_FireWeaponMissile(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
 {
-    D2UnitStrc* pItem = D2Common_10434(pUnit, 1);
+    D2UnitStrc* pItem = UNITS_GetWeaponForSkill(pUnit, 1);
     if (!pItem)
     {
         return 0;
