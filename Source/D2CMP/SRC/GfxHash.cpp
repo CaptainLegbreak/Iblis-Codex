@@ -117,9 +117,9 @@ unsigned int __fastcall GfxHashGetDirectionKey(D2CmpSpriteContextStrc* pKey, uns
 }
 
 // 0x0060AC60
-static unsigned int GfxHashGetIndex(D2CmpSpriteContextStrc* pKey, int* pAux, void* pCel, unsigned int* pValue)
+static unsigned int GfxHashGetIndex(D2CmpSpriteContextStrc* pKey, unsigned int* pAux, D2CmpSpriteFileStrc* pFile, int* pValue)
 {
-    const unsigned int nValue = GfxHashGetDirectionKey(pKey, (unsigned int*)pAux, (D2CmpSpriteFileStrc*)pCel);
+    const unsigned int nValue = GfxHashGetDirectionKey(pKey, pAux, pFile);
     *pValue = nValue;
     unsigned int nHash;
     if ((pKey->nType == 6 && (pKey->dwFlags & 2)) || pKey->nType == 3 || pKey->nType == 4)
@@ -138,9 +138,9 @@ static unsigned int GfxHashGetIndex(D2CmpSpriteContextStrc* pKey, int* pAux, voi
 void __stdcall sub_0054FB30_Nop(); // 0x0054FB30
 
 // 0x0060ACE0
-D2CmpGfxHashEntryStrc* __fastcall GfxHashFind(D2CmpGfxHashStrc* pHash, D2CmpSpriteContextStrc* pKey, unsigned int* pValue, int* pAux, void* pCel)
+D2CmpGfxHashEntryStrc* __fastcall GfxHashFind(D2CmpGfxHashStrc* pHash, D2CmpSpriteContextStrc* pKey, int* pValue, unsigned int* pAux, D2CmpSpriteFileStrc* pFile)
 {
-    const unsigned int nIndex = GfxHashGetIndex(pKey, pAux, pCel, pValue);
+    const unsigned int nIndex = GfxHashGetIndex(pKey, pAux, pFile, pValue);
     const int nKey1 = pKey->dwName[0];
     const int nKey2 = pKey->dwName[1];
     const int nKey3 = pKey->dwName[2];
@@ -175,12 +175,12 @@ D2CmpGfxHashEntryStrc* __fastcall GfxHashFind(D2CmpGfxHashStrc* pHash, D2CmpSpri
 }
 
 // 0x0060ADC0
-D2CmpGfxHashEntryStrc* __fastcall GfxHashAdd(D2PoolSystemStrc* pMemPool, D2CmpGfxHashStrc* pHash, int nArg, D2CmpSpriteContextStrc* pKey, void* pCel)
+D2CmpGfxHashEntryStrc* __fastcall GfxHashAdd(D2PoolSystemStrc* pMemPool, D2CmpGfxHashStrc* pHash, D2CmpSpriteEntryStrc* pInfo, D2CmpSpriteContextStrc* pKey, D2CmpSpriteFileStrc* pFile)
 {
     D2CmpGfxHashEntryStrc* pEntry = (D2CmpGfxHashEntryStrc*)FOG_AllocPool(pMemPool, sizeof(D2CmpGfxHashEntryStrc), ".\\SRC\\GfxHash.cpp", 0xEF, 0);
-    pEntry->nArg = nArg;
-    nArg = 0;
-    const unsigned int nIndex = GfxHashGetIndex(pKey, &nArg, pCel, &pEntry->nValue);
+    pEntry->pInfo = pInfo;
+    pInfo = 0;
+    const unsigned int nIndex = GfxHashGetIndex(pKey, (unsigned int*)&pInfo, pFile, &pEntry->nValue);
     pEntry->nKey1 = pKey->dwName[0];
     pEntry->nKey2 = pKey->dwName[1];
     pEntry->nKey3 = pKey->dwName[2];

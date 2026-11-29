@@ -88,7 +88,7 @@ struct D2CmpGfxHashEntryStrc
     int nKey3; // 0x10
     int nKey4; // 0x14
     int nKey5; // 0x18
-    unsigned int nValue; // 0x1C
+    int nValue; // 0x1C
     union
     {
         int nArg; // 0x20

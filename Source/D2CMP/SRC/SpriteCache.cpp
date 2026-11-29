@@ -157,7 +157,7 @@ extern int gnCmpTilePoolBlocks; // 0x00741EF8
 void __cdecl CodecInitLock(); // 0x0060CD30
 
 
-void __fastcall GfxHashInit(D2CmpGfxHashStrc* pTable); // 0x0060AAF0
+void __fastcall GfxHashInit(D2CmpGfxHashStrc* pHash); // 0x0060AAF0
 
 void __fastcall D2CMPTileFreePoolEntry(D2LRUNodeStrc* pNode); // 0x005FE1D0
 
