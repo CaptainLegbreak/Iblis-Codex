@@ -13391,7 +13391,7 @@ address,name,source,alias
 0x0064E7B0,COLLISION_GetFreeCoordinates,d2moo,
 0x0064E7E0,COLLISION_GetFreeCoordinatesEx,d2moo,
 0x0064E810,COLLISION_GetFreeCoordinatesWithField,d2moo,
-0x0064E840,D2Common_10136,placeholder,
+0x0064E840,COLLISION_FindFreeSpotNear,inferred,
 0x0064EA00,COLLISION_SetMaskWithSize,d2moo,
 0x0064EA90,COLLISION_SetMaskWithPattern,d2moo,
 0x0064EBA0,COLLISION_ResetMaskWithSize,d2moo,

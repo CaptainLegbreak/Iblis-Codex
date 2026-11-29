@@ -2052,7 +2052,7 @@ static D2UnitStrc* __stdcall MONSTERUNIQUE_SpawnUniqueMonster(D2GameStrc* pGame,
                     tCoord.nX = nX;
                     tCoord.nY = nY;
                     D2ActiveRoomStrc* pTargetRoom;
-                    D2Common_10136(pRoom, &tCoord, 1, 0x3C01, &pTargetRoom);
+                    COLLISION_FindFreeSpotNear(pRoom, &tCoord, 1, 0x3C01, &pTargetRoom);
                     if (!pTargetRoom)
                     {
                         return 0;

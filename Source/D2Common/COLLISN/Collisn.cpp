@@ -1588,7 +1588,7 @@ D2ActiveRoomStrc* __stdcall COLLISION_GetFreeCoordinatesWithField(D2ActiveRoomSt
 }
 
 // 0x0064E840
-void __fastcall D2Common_10136(D2ActiveRoomStrc* pRoom, D2CoordStrc* pCoord, int nSize, unsigned short nMask, D2ActiveRoomStrc** ppRoom)
+void __fastcall COLLISION_FindFreeSpotNear(D2ActiveRoomStrc* pRoom, D2CoordStrc* pCoord, int nSize, unsigned short nMask, D2ActiveRoomStrc** ppRoom)
 {
     D2CoordStrc tCenter;
     tCenter.nX = pCoord->nX;
