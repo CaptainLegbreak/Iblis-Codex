@@ -12,7 +12,7 @@ Lane 7's part of COORDINATOR "LANES 7, 8 AND 9 RESTART FOR THE REST OF THE DAY":
 
 ### Claimed
 
-(none)
+- Sat Nov 28 22:58 PST 2026: **lane7/names-d2common-path**: three name lines in D2Common/PATH/Path.cpp (D2Common_10155, 10207, 10237) and their names.csv rows.
 
 ### Status
 
