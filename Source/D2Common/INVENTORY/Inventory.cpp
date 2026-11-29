@@ -2427,7 +2427,7 @@ int __stdcall INVENTORY_GetUseableItemFromBeltSlot(D2InventoryStrc* inventory, D
     if (width != 1 || height != 1)
         return 0;
     D2ItemsTxt* record = DATATBLS_GetItemsTxtRecord(!item ? -1 : item->dwClassId);
-    if (!record || record->bFlag0x11D != 1 || record->nBelt != 1)
+    if (!record || record->nUseable != 1 || record->nBelt != 1)
         return 0;
     *previous = INVENTORY_GetItemFromBeltSlot(inventory, slot);
     return 1;

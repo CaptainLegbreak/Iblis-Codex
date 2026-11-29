@@ -70,12 +70,12 @@ struct D2MonSoundsTxt
     unsigned int dwAttack1; // 0x04
     unsigned int dwAtt1Del; // 0x08
     unsigned int dwAtt1Prb; // 0x0C
-    unsigned int dwAttack2; // 0x10
-    unsigned int dwAtt2Del; // 0x14
-    unsigned int dwAtt2Prb; // 0x18
-    unsigned int dwWeapon1; // 0x1C
-    unsigned int dwWea1Del; // 0x20
-    unsigned int dwWea1Vol; // 0x24
+    unsigned int dwWeapon1; // 0x10
+    unsigned int dwWea1Del; // 0x14
+    unsigned int dwWea1Vol; // 0x18
+    unsigned int dwAttack2; // 0x1C
+    unsigned int dwAtt2Del; // 0x20
+    unsigned int dwAtt2Prb; // 0x24
     unsigned int dwWeapon2; // 0x28
     unsigned int dwWea2Del; // 0x2C
     unsigned int dwWea2Vol; // 0x30

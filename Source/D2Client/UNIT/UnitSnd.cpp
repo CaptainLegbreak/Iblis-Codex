@@ -1168,7 +1168,7 @@ void __stdcall UNITSND_ReleaseMonsterSfx(D2UnitStrc* pUnit)
         void* pEntry = pNode->pUnitSfx;
         D2UnitSfxNodeStrc* pNext = pNode->pNext;
         const int nGroup = SOUNDHDR_GetGroupStart(SOUNDINST_GetSoundIdByHandle((int)pEntry));
-        if (nGroup == pMonSoundsTxtRecord->dwAttack1 || nGroup == pMonSoundsTxtRecord->dwWeapon1
+        if (nGroup == pMonSoundsTxtRecord->dwAttack1 || nGroup == pMonSoundsTxtRecord->dwAttack2
             || nGroup == pMonSoundsTxtRecord->dwHitSound || nGroup == pMonSoundsTxtRecord->dwNeutral
             || nGroup == pMonSoundsTxtRecord->dwSkill[0] || nGroup == pMonSoundsTxtRecord->dwSkill[1]
             || nGroup == pMonSoundsTxtRecord->dwSkill[2] || nGroup == pMonSoundsTxtRecord->dwSkill[3]
@@ -1340,13 +1340,13 @@ void __fastcall UNITSND_PlayAttackSound(D2UnitStrc* pUnit, int nMode, int bDelay
     if (nMode == 4)
         nSound = pMonSoundsTxtRecord->dwAttack1;
     else
-        nSound = pMonSoundsTxtRecord->dwWeapon1;
+        nSound = pMonSoundsTxtRecord->dwAttack2;
 
     int nDelay;
     if (nMode == 4)
         nDelay = pMonSoundsTxtRecord->dwAtt1Del;
     else
-        nDelay = pMonSoundsTxtRecord->dwWea1Del;
+        nDelay = pMonSoundsTxtRecord->dwAtt2Del;
 
     if (!bDelay)
         nDelay = 0;
@@ -1355,7 +1355,7 @@ void __fastcall UNITSND_PlayAttackSound(D2UnitStrc* pUnit, int nMode, int bDelay
     if (nMode == 4)
         nChance = pMonSoundsTxtRecord->dwAtt1Prb;
     else
-        nChance = pMonSoundsTxtRecord->dwWea1Vol;
+        nChance = pMonSoundsTxtRecord->dwAtt2Prb;
 
     int bPlay = 1;
     if (!nSound)
@@ -1382,20 +1382,20 @@ second:
         nSpeed = 1;
 
     if (nMode == 4)
-        nSound = pMonSoundsTxtRecord->dwAttack2;
+        nSound = pMonSoundsTxtRecord->dwWeapon1;
     else
         nSound = pMonSoundsTxtRecord->dwWeapon2;
 
     unsigned int nRate;
     if (nMode == 4)
-        nRate = pMonSoundsTxtRecord->dwAtt2Del;
+        nRate = pMonSoundsTxtRecord->dwWea1Del;
     else
         nRate = pMonSoundsTxtRecord->dwWea2Del;
     nRate = ((nRate << 8) + 0x80) / nSpeed;
 
     int nVolume;
     if (nMode == 4)
-        nVolume = pMonSoundsTxtRecord->dwAtt2Prb;
+        nVolume = pMonSoundsTxtRecord->dwWea1Vol;
     else
         nVolume = pMonSoundsTxtRecord->dwWea2Vol;
 
@@ -1714,7 +1714,7 @@ void __fastcall UNITSND_AddUnitSoundRefs(D2UnitStrc* pUnit, int nDelta)
         if (!pMonSoundsTxtRecord)
             return;
         SOUNDHDR_AddVariantRefs(pMonSoundsTxtRecord->dwAttack1, nDelta);
-        SOUNDHDR_AddVariantRefs(pMonSoundsTxtRecord->dwWeapon1, nDelta);
+        SOUNDHDR_AddVariantRefs(pMonSoundsTxtRecord->dwAttack2, nDelta);
         SOUNDHDR_AddVariantRefs(pMonSoundsTxtRecord->dwHitSound, nDelta);
         SOUNDHDR_AddVariantRefs(pMonSoundsTxtRecord->dwDeathSound, nDelta);
         SOUNDHDR_AddVariantRefs(pMonSoundsTxtRecord->dwFlee, nDelta);

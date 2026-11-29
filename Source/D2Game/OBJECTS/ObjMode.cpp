@@ -2057,7 +2057,7 @@ int __fastcall OBJMODE_IsMonsterShrineCandidate(D2UnitStrc* pMonster, D2UnitStrc
         return 0;
     }
     D2MonStats2Txt* pMonStats2TxtRecord = UNITS_GetMonStats2TxtRecordFromMonsterId(nClassId);
-    if (!pMonStats2TxtRecord || !pMonStats2TxtRecord->nType)
+    if (!pMonStats2TxtRecord || !pMonStats2TxtRecord->nHeight)
     {
         return 0;
     }
