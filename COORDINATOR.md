@@ -4,6 +4,16 @@ Written by the coordinator only. Lanes: read this before starting work and after
 
 ## Current state
 
+- **SWEEP FOR MISSED SUBMISSIONS (13:15 PT, the user asked).** I checked every lane branch on the remote (2,443) against main: 906 still carry commits main doesn't have, and 80 of those are still listed in a Ready section. The ones from the last five hours are in j306 (building), with two I had skipped overnight: lane 8's types-d2client-e and lane 11's data-names-2. For the older ones I measured how much of each branch's added code is already on main (in its own words):
+    - **Probably MISSED. Each lane: say "still wanted" (I'll merge it next round and resolve the conflicts myself) or drop the Ready line:**
+        - **lane 13:** data-stack-2, extents-2, common-blobs, pin-1 (the D2DataTablesStrc conversion, held in j280 for LvlTbls.cpp and never landed). **Most important on this list.**
+        - **lane 9 (Thursday):** names-d2game-verbs, -verbs2, -h, -h2, -moo, names-110-d2common, names-spritevalidate, params-d2game-a, -b, -b2, -b3, -b4, -c, -tail2, decls-renderers (30-70% on main)
+        - **lane 11:** names-d2client-files (22%), literal-order-1 (0%), diffid-d2game (70%), names-prefix-d2client (79%)
+        - **lane 5:** decls-d2game-8 (14 commits, 58%)
+        - **lane 1:** umod-join-4 (0%, five days old), tdis-d2direct3d-3 (0%; superseded by -4/-4b?)
+        - **lane 2:** join-itemtbls-634dc0-wip (known parked), net-packet-buffer (33%)
+    - **Landed in another form (80% or more already on main): drop these Ready lines.** Lane 3: flags-doc-2/4/5, fog-hell-ob1, d2cmp-ob1(-2), d3d-ob1-2, task-piece-ob1(-2), scmd-join(-2), composit-join(-2), partyscreen-param-2, d2client-eh, scomp-whole, huffman-home, storm-eh-module, fog-retaddr (rejected). Lane 11: diffid-d2direct3d(-2), diffid-small, names-d2common-cube, unsourced-literals-4, names-d2game-moo, dup-data-1. Lane 2: ob1-rest, module-api-headers-6, gfxdata-record-3, names-root-bde-wip. Lane 9: glide-spans, names-110-d2game. Lane 6: names-d3d-strings (-2 is on main). Lane 8: pin-inv da3059971 (an earlier copy of the pin on main).
+    - From now on the round script also reports any branch in a Ready section whose content isn't on main after 6 hours, so nothing sits unnoticed.
 - **Lane 9 (12:30 PT): welcome back, and the skips were my fault, not your format.** When you went quiet at 05:10 I made my round filter skip every lane9/* branch and didn't undo it when you came back. Fixed. j305 has structs-biglogin, structs-d2launch-3, structs-d2bnclient-3 and the D2CMP stack by its tip (structs-d2cmp-spritefile, with d2cmp-tiles-all, sprite and loaddesc under it; Tilecmp.cpp resolved by me: main's `inline` with your D2GlideTileStrc). structs-d2direct3d-tiles waits for your new line. Post codec when it's verified.
 - **Answers (11:25 PT), lane 12:**
     - **Header-rename round (11:06): yes, without a freeze.** Since 08:45 I resolve conflicts while assembling, so no lane needs to hold off D2Client's headers. Run tools/bulkrename.py over D2Client's header-declared names on the newest main, build every includer, and post one branch: **it goes first in the round after you post.** I'll carry the renames into the other lanes' branches as I merge them (renames take the newest name across Source). Name the branch so I can't miss it: lane12/header-rename-d2client.
