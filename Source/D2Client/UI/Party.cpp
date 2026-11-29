@@ -91,27 +91,6 @@ extern "C" size_t __cdecl strlen(const char* szString);
 
 #pragma pack(push, 1)
 
-struct D2PanelIconStrc
-{
-    int nX;
-    int nY;
-    D2CelFileStrc* pCelFile;
-    unsigned int nFrame;
-    int nType;
-    int nState;
-    int unk0x18[2];
-};
-
-struct D2PanelIconRecordStrc
-{
-    int unk0x00;
-    D2PanelIconStrc pIcons[5];
-    unsigned char unk0xA4[0x19];
-    int nLevel;
-    int unk0xC1;
-    int nUnitId;
-};
-
 #pragma pack(pop)
 
 static unsigned char gnBoxColor;                                                                   // 0x007BF034
@@ -399,7 +378,7 @@ void __cdecl PARTY_RebuildRosterUnits()
 }
 
 // 0x0049A690
-void __stdcall PARTY_DrawPanelIcons(D2PanelIconRecordStrc* pRecord)
+void __stdcall PARTY_DrawPanelIcons(D2PartyRowStrc* pRow)
 {
     D2UnitStrc* pPlayer = CUNIT_GetPlayerUnit();
 
@@ -409,20 +388,20 @@ void __stdcall PARTY_DrawPanelIcons(D2PanelIconRecordStrc* pRecord)
 
     for (int i = 0; i < 5; ++i)
     {
-        if (pRecord->pIcons[i].nType || pRecord->pIcons[i].nState != 1)
+        if (pRow->aSlots[i].nType || pRow->aSlots[i].nState != 1)
         {
-            tGfx.pCelFile = pRecord->pIcons[i].pCelFile;
-            const unsigned int nFrame = pRecord->pIcons[i].nFrame;
+            tGfx.pCelFile = pRow->aSlots[i].pCellFile;
+            const unsigned int nFrame = pRow->aSlots[i].nFrame;
             tGfx.nFrame = nFrame;
 
-            switch (pRecord->pIcons[i].nType)
+            switch (pRow->aSlots[i].nType)
             {
             case 1:
                 if (nFrame < 4 || nFrame > 7)
                 {
                     tGfx.nFrame = 4;
                 }
-                TEXTURE_CelDraw(&tGfx, pRecord->pIcons[i].nX + gnPanelOffsetX, pRecord->pIcons[i].nY - gnPanelOffsetY, -1, 5, 0);
+                TEXTURE_CelDraw(&tGfx, pRow->aSlots[i].nX + gnPanelOffsetX, pRow->aSlots[i].nY - gnPanelOffsetY, -1, 5, 0);
                 break;
 
             case 2:
@@ -433,7 +412,7 @@ void __stdcall PARTY_DrawPanelIcons(D2PanelIconRecordStrc* pRecord)
 
                 if (WINMAIN_IsHardcore())
                 {
-                    TEXTURE_CelDraw(&tGfx, pRecord->pIcons[i].nX + gnPanelOffsetX, pRecord->pIcons[i].nY - gnPanelOffsetY, -1, 5, 0);
+                    TEXTURE_CelDraw(&tGfx, pRow->aSlots[i].nX + gnPanelOffsetX, pRow->aSlots[i].nY - gnPanelOffsetY, -1, 5, 0);
                 }
                 break;
 
@@ -442,7 +421,7 @@ void __stdcall PARTY_DrawPanelIcons(D2PanelIconRecordStrc* pRecord)
                 {
                     tGfx.nFrame = 0;
                 }
-                TEXTURE_CelDraw(&tGfx, pRecord->pIcons[i].nX + gnPanelOffsetX, pRecord->pIcons[i].nY - gnPanelOffsetY, -1, 5, 0);
+                TEXTURE_CelDraw(&tGfx, pRow->aSlots[i].nX + gnPanelOffsetX, pRow->aSlots[i].nY - gnPanelOffsetY, -1, 5, 0);
                 break;
 
             case 4:
@@ -450,16 +429,16 @@ void __stdcall PARTY_DrawPanelIcons(D2PanelIconRecordStrc* pRecord)
                 {
                     tGfx.nFrame = 8;
                 }
-                TEXTURE_CelDraw(&tGfx, pRecord->pIcons[i].nX + gnPanelOffsetX, pRecord->pIcons[i].nY - gnPanelOffsetY, -1, 5, 0);
+                TEXTURE_CelDraw(&tGfx, pRow->aSlots[i].nX + gnPanelOffsetX, pRow->aSlots[i].nY - gnPanelOffsetY, -1, 5, 0);
                 break;
 
             default:
-                TEXTURE_CelDraw(&tGfx, pRecord->pIcons[i].nX + gnPanelOffsetX, pRecord->pIcons[i].nY - gnPanelOffsetY, -1, 5, 0);
+                TEXTURE_CelDraw(&tGfx, pRow->aSlots[i].nX + gnPanelOffsetX, pRow->aSlots[i].nY - gnPanelOffsetY, -1, 5, 0);
                 break;
             }
         }
 
-        if (pRecord->pIcons[i].nType == 1)
+        if (pRow->aSlots[i].nType == 1)
         {
             int bShowBox = 0;
             D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pPlayer);
@@ -468,14 +447,14 @@ void __stdcall PARTY_DrawPanelIcons(D2PanelIconRecordStrc* pRecord)
                 bShowBox = 1;
             }
 
-            if (pRecord->nLevel < 9 && !GFXUTIL_TestRelationFlags(GAME_GetUnitGUID(pPlayer), pRecord->nUnitId, 8))
+            if (pRow->nLevel < 9 && !GFXUTIL_TestRelationFlags(GAME_GetUnitGUID(pPlayer), pRow->nId, 8))
             {
                 bShowBox = 1;
             }
 
             if (ROSTER_GetLevel(ROSTER_GetNextStoredUnit(0)) < 9 || bShowBox)
             {
-                AUTOMAP_DrawFramedBox(pRecord->pIcons[i].nX + gnPanelOffsetX, pRecord->pIcons[i].nY - gnPanelOffsetY - 19, 20, 20, gnBoxColor = PALETTE_FindPaletteIndex(255, 0, 0), 1);
+                AUTOMAP_DrawFramedBox(pRow->aSlots[i].nX + gnPanelOffsetX, pRow->aSlots[i].nY - gnPanelOffsetY - 19, 20, 20, gnBoxColor = PALETTE_FindPaletteIndex(255, 0, 0), 1);
             }
         }
     }
