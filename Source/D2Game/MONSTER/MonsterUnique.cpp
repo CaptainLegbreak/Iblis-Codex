@@ -130,7 +130,7 @@ struct D2MissilesTxt;
 
 extern const unsigned int gdwBitMasks[]; // 0x006CE268
 
-extern "C" __declspec(dllexport) int __fastcall MONSTERUNIQUE_CheckMonTypeFlag(D2UnitStrc* pUnit, unsigned short wMask); // 0x005A0180
+int __fastcall MONSTERUNIQUE_CheckMonTypeFlag(D2UnitStrc* pUnit, int nFlag); // 0x005A0180
 
 
 #define D2_MAX(a, b) ((a) > (b) ? (a) : (b))
@@ -1137,7 +1137,8 @@ extern "C" __declspec(dllexport) void __fastcall MONSTERUNIQUE_SetNameSeed(D2Uni
 }
 
 // 0x005A0180
-extern "C" __declspec(dllexport) int __fastcall MONSTERUNIQUE_CheckMonTypeFlag(D2UnitStrc* pUnit, unsigned short wMask) {
+int __fastcall MONSTERUNIQUE_CheckMonTypeFlag(D2UnitStrc* pUnit, int nFlag) {
+    const unsigned short wMask = (unsigned short)nFlag;
     D2MonsterDataStrc* pData = (pUnit && pUnit->dwUnitType == UNIT_MONSTER) ? pUnit->pMonsterData : 0;
     if (!pData) {
         return 0;
