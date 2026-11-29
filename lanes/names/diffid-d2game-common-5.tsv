@@ -1,0 +1,104 @@
+module	va	old_name	new_name	refs	result
+D2Game	0x00628250	ITEMS_GetInvPage	ITEMS_GetInventoryPage	17	renamed
+D2Game	0x005C9290	SKILLS_MissileInit_ChargedBolt	SKILLDESC_InitCappedChargedPath	9	left: changes the unit's bytes or needs a header
+D2Game	0x00628250	sub_00628250_Page	ITEMS_GetInventoryPage	8	left: no use outside lane 5's folders or headers
+D2Game	0x0063D630	INVENTORY_GetUnitGUIDFromCorpse	SKILLS_GetFirstSkillFromSkillList	7	left: changes the unit's bytes or needs a header
+D2Game	0x0052F6E0	sub_0052F6E0_LockFirstGame	GAME_LockDebugGame	4	left: changes the unit's bytes or needs a header
+D2Game	0x0052DF40	sub_0052DF40_UnlockFirstGame	GAME_UnlockDebugGame	4	left: changes the unit's bytes or needs a header
+D2Game	0x00627150	STATLIST_SetStat	STATLIST_SetStatIfListIsValid	4	left: no use outside lane 5's folders or headers
+D2Game	0x00648AD0	D2COMMON_10170_PathSetTargetPos	PATH_SetTargetPos	4	renamed
+D2Game	0x0045C390	sub_0045C390_SeedRollLimited	SEED_RollLimitedRandomNumber	4	left: changes the unit's bytes or needs a header
+D2Game	0x00882D38	ghGameArray	gnGamesGUIDs	3	left: changes the unit's bytes or needs a header
+D2Game	0x00628170	sub_00628170_CommandFlag	ITEMS_SetItemCMDFlag	3	left: no use outside lane 5's folders or headers
+D2Game	0x0088C708	gpTaskQueues_0088C708	gtTaskSlots	3	left: changes the unit's bytes or needs a header
+D2Game	0x005F6630	sub_005F6630_InitAiParamsFrame	AITHINK_InitializeSpawnTimerAndCount	3	left: no use outside lane 5's folders or headers
+D2Game	0x0052C170	sub_0052C170_AllocGameId	GAME_ReserveGameId	2	left: changes the unit's bytes or needs a header
+D2Game	0x005531C0	sub_005531C0_Client	UnitGetClient	2	left: no use outside lane 5's folders or headers
+D2Game	0x0063E510	sub_0063E510_InventoryGridQuery	INVENTORY_GetItemSaveGfxInfo	2	renamed
+D2Game	0x0063E510	sub_0063E510_FillInventoryTables	INVENTORY_GetItemSaveGfxInfo	2	left: changes the unit's bytes or needs a header
+D2Game	0x00643560	DUNGEON_GameTileToSubtileCoords	SKILLS_GameTileToSubtileCoords	2	left: changes the unit's bytes or needs a header
+D2Game	0x0062E880	sub_0062E880	ITEMS_GetStorePage	2	left: no use outside lane 5's folders or headers
+D2Game	0x005824B0	sub_005824B0	D2GAME_OBJECTS_TrapHandler2_6	2	left: no use outside lane 5's folders or headers
+D2Game	0x005822F0	sub_005822F0	D2GAME_OBJECTS_TrapHandler8_9	2	left: no use outside lane 5's folders or headers
+D2Game	0x006417F0	sub_006417F0_GetDistance	DRLG_GetDistanceToXY	2	left: changes the unit's bytes or needs a header
+D2Game	0x005531C0	sub_005531C0_MakeQuantityPacket	UnitGetClient	1	left: no use outside lane 5's folders or headers
+D2Game	0x005935E0	sub_005935E0	OBJECTS_InitFunction06_CairnStone	1	left: no use outside lane 5's folders or headers
+D2Game	0x005500E0	OBJECTS_InitFunction_005500E0	OBJECTS_SetOperatingMode	1	left: no use outside lane 5's folders or headers
+D2Game	0x005506D0	sub_005506D0	OBJECTS_InitFunction46_TrappedSoulPlaceHolder	1	left: no use outside lane 5's folders or headers
+D2Game	0x00550C20	sub_00550C20	OBJECTS_PopulateFn1_CasketJarSarcophagusUrn	1	left: no use outside lane 5's folders or headers
+D2Game	0x00551850	sub_00551850	OBJECTS_PopulateFn4_Barrel	1	left: no use outside lane 5's folders or headers
+D2Game	0x00551C00	sub_00551C00	OBJECTS_PopulateFn5_Crate	1	left: no use outside lane 5's folders or headers
+D2Game	0x005516C0	sub_005516C0	OBJECTS_PopulateFn8_Well	1	left: no use outside lane 5's folders or headers
+D2Game	0x0054F370	sub_0054F370	OBJECTS_SpawnSpecialChest	1	left: no use outside lane 5's folders or headers
+D2Game	0x00559130	ITEMS_DropRandomItemAtCoordinates	ITEMS_DropRandomItemNearCoordinates	1	renamed
+D2Game	0x005B5210	sub_005B5210	ACT4Q2_IsChaosSanctumCleared	1	left: changes the unit's bytes or needs a header
+D2Game	0x006417F0	sub_006417F0	DRLG_GetDistanceToXY	1	left: no use outside lane 5's folders or headers
+D2Game	0x0055A2A0	sub_0055A2A0	ITEMS_Duplicate	1	left: no use outside lane 5's folders or headers
+D2Game	0x00582490	sub_00582490	D2GAME_OBJECTS_TrapHandler1	1	left: no use outside lane 5's folders or headers
+D2Game	0x005824D0	sub_005824D0	D2GAME_OBJECTS_TrapHandler3	1	left: no use outside lane 5's folders or headers
+D2Game	0x005824F0	sub_005824F0	D2GAME_OBJECTS_TrapHandler4	1	left: no use outside lane 5's folders or headers
+D2Game	0x00585F60	sub_00585F60	OBJECTS_OperateFunction04_Chest	1	left: no use outside lane 5's folders or headers
+D2Game	0x00593AF0	sub_00593AF0	OBJECTS_OperateFunction12_InifussTree	1	left: no use outside lane 5's folders or headers
+D2Game	0x00584870	sub_00584870	OBJECTS_OperateFunction15_Portal	1	left: no use outside lane 5's folders or headers
+D2Game	0x00581BF0	sub_00581BF0	OBJECTS_OperateFunction27_TeleportPad	1	left: no use outside lane 5's folders or headers
+D2Game	0x005B8530	sub_005B8530	OBJECTS_OperateFunction45_SewerLever	1	left: no use outside lane 5's folders or headers
+D2Game	0x00581F60	sub_00581F60_HandleState	OBJECTS_OperateFunction47_Stair	1	renamed
+D2Game	0x005936B0	sub_005936B0_UpdateParty	ACT1Q4_UnitIterate_SetEnterAreaFlag	1	left: no use outside lane 5's folders or headers
+D2Game	0x00648730	D2Common_10153	PATH_ClearPathingFlagAndPoints	1	left: no use outside lane 5's folders or headers
+D2Game	0x00599A10	ACT2Q2_Callback10_PlayerLeavesGame	ACT3Q5_Callback10_PlayerLeavesGame	1	left: no use outside lane 5's folders or headers
+D2Game	0x0059E4A0	ACT2Q8_StatusFilterCallback	ACT3Q7_StatusFilterCallback	1	left: no use outside lane 5's folders or headers
+D2Game	0x005AE520	sub_005AE520	MISSMODE_SrvDo05_FireWall_ImmolationFire_MeteorFire_MoltenBoulderFirePath	1	left: no use outside lane 5's folders or headers
+D2Game	0x005AFB80	sub_005AFB80	MISSMODE_SrvDo28_Volcano	1	left: no use outside lane 5's folders or headers
+D2Game	0x005B0AA0	MISSMODE_SrvDo37_Unused	MISSMODE_SrvDo37_CreateTimedSubmissiles	1	left: no use outside lane 5's folders or headers
+D2Game	0x005ABC40	MISSMODE_SrvHit05_Unused	MISSMODE_SrvHit05_CreateRadialSubmissiles	1	left: no use outside lane 5's folders or headers
+D2Game	0x005AA1C0	MISSMODE_SrvHit06_Unused	MISSMODE_SrvHit06_SpawnMonster	1	left: no use outside lane 5's folders or headers
+D2Game	0x005AA650	sub_005AA650	MISSMODE_SrvHit10_GuidedArrow_BoneSpirit	1	left: no use outside lane 5's folders or headers
+D2Game	0x005B0870	MISSMODE_SrvHit11_Unused	MISSMODE_SrvHit11_CreateHitSubmissiles	1	left: no use outside lane 5's folders or headers
+D2Game	0x005AAFB0	sub_005AAFB0	MISSMODE_SrvHit17_Howl	1	left: no use outside lane 5's folders or headers
+D2Game	0x005ACFC0	MISSMODE_SrvHit23_Unused	MISSMODE_SrvHit23_ExecuteSkillDo	1	left: no use outside lane 5's folders or headers
+D2Game	0x005AD0F0	sub_005AD0F0	MISSMODE_SrvDmg12_LightningJavelin	1	left: no use outside lane 5's folders or headers
+D2Game	0x00650E40	SEED_InitSeed	SEED_InitLowSeed	1	left: changes the unit's bytes or needs a header
+D2Game	0x005ADAF0	MISSMODE_ToggleStateOff	SKILLDESC_ToggleStateOffCallback	1	renamed
+D2Game	0x00648A20	PATH_GetX	PATH_GetFinalTargetX	1	left: changes the unit's bytes or needs a header
+D2Game	0x005A6190	sub_005A6190_GetAiControl	MONSTERMODE_GetAiParamFromUnit	1	renamed
+D2Game	0x0054DC40	sub_0054DC40_FindSpawnCoordinates	MONSTERREGION_FindSpawnLocation	1	left: changes the unit's bytes or needs a header
+D2Game	0x005A6190	sub_005A6190_GetAiParam	MONSTERMODE_GetAiParamFromUnit	1	left: changes the unit's bytes or needs a header
+D2Game	0x005DD0B0	sub_005DD0B0_FindTarget	AIUTIL_FindTargetWithCallback	1	left: changes the unit's bytes or needs a header
+D2Game	0x006488A0	sub_006488A0_SetDirection	PATH_SetDirection	1	renamed
+D2Game	0x0054DC40	sub_0054DC40_FindSpawnPosition	MONSTERREGION_FindSpawnLocation	1	renamed
+D2Game	0x005B15D0	sub_005B15D0_GetAiState	AITHINK_GetAiTableRecord	1	left: changes the unit's bytes or needs a header
+D2Game	0x005BEF90	SKILLITEM_pSpell09_AntidoteThawingPotion	SKILLITEM_pSpell06_AntidoteThawingPotion	1	left: no use outside lane 5's folders or headers
+D2Game	0x005BF060	SKILLITEM_pSpell08_ExperienceElixir	SKILLITEM_pSpell08_AddItemValueToStat	1	left: no use outside lane 5's folders or headers
+D2Game	0x00648C10	PATH_GetFootprintCollisionMask	PATH_GetFootprintCollisionMaskExported	1	left: changes the unit's bytes or needs a header
+D2Game	0x005D3310	SKILLS_StatRemoveCallback_ProgressiveStrike	SKILLDESC_ToggleStateOffCallback	1	left: no use outside lane 5's folders or headers
+D2Game	0x006417F0	UNITS_GetDistanceToCoordinates	DRLG_GetDistanceToXY	1	left: changes the unit's bytes or needs a header
+D2Common	0x00643560	DUNGEON_GameTileToSubtileCoords	SKILLS_GameTileToSubtileCoords	13	renamed
+D2Common	0x006760F0	sub_006760F0	DRLGOUTPLACE_PlaceAtLevelDefOffset	11	left: no use outside lane 5's folders or headers
+D2Common	0x006439B0	SKILLS_GetSkill	SKILLS_GetSkillById	9	renamed
+D2Common	0x006C9A38	sub_006C9A38	STRING_GetLength	5	left: changes the unit's bytes or needs a header
+D2Common	0x00679C80	sub_00679C80	PATH_Toward	4	left: no use outside lane 5's folders or headers
+D2Common	0x00744384	gRoomExSetStatus	gpfnRoomExSetStatus	3	left: changes the unit's bytes or needs a header
+D2Common	0x00627150	STATLIST_SetStat	STATLIST_SetStatIfListIsValid	3	left: changes the unit's bytes or needs a header
+D2Common	0x00642740	DRLG_GetActNoFromLevelId	D2COMMON_10018_Return0	2	left: changes the unit's bytes or needs a header
+D2Common	0x0067AD00	sub_0067AD00	PATH_IdaStar	2	left: no use outside lane 5's folders or headers
+D2Common	0x0096D4F0	gnInventoryTxtRecordCount	gnTable96D4F4RecordCount	2	left: changes the unit's bytes or needs a header
+D2Common	0x00674200	sub_00674200_IsValid	DRLGOUTDOORS_TestGridCellSpawnValid	2	left: changes the unit's bytes or needs a header
+D2Common	0x00555C90	sub_00555C90_GetItemTypesTxtRecord	SUNIT_GetTableRow	1	left: changes the unit's bytes or needs a header
+D2Common	0x006EA918	gszInventorySource_006EA918	gszInventorySourceFile	1	left: changes the unit's bytes or needs a header
+D2Common	0x0096CC68	gTable_0096CC68	gaTxtComponentItemTypeMap	1	left: changes the unit's bytes or needs a header
+D2Common	0x0096D4B0	gwTreasureClassItemTypes	gnTreasureClassItemTypes	1	left: changes the unit's bytes or needs a header
+D2Common	0x00646C00	sub_00646C00	SKILLS_CalcOtherSkillParamCallback	1	left: no use outside lane 5's folders or headers
+D2Common	0x004A89D0	sub_004A89D0	TEXT_GetSkillDescTxtRecord	1	renamed
+D2Common	0x00679E50	sub_00679E50	PATH_RestartToward	1	left: no use outside lane 5's folders or headers
+D2Common	0x0067A000	sub_0067A000	PATH_Knockback_Server	1	left: no use outside lane 5's folders or headers
+D2Common	0x00679F70	sub_00679F70	PATH_Leap	1	left: no use outside lane 5's folders or headers
+D2Common	0x0067C2D0	sub_0067C2D0	PATH_ComputePathOrSlideAlongObstacles	1	left: no use outside lane 5's folders or headers
+D2Common	0x0096D4F4	gpInventoryTxt	gpTable96D4F4	1	left: changes the unit's bytes or needs a header
+D2Common	0x0065D220	sub_0065D220	ITEMMODS_AssignSockets	1	left: no use outside lane 5's folders or headers
+D2Common	0x0065DBC0	sub_0065DBC0	ITEMMODS_AssignChargedSkill	1	left: no use outside lane 5's folders or headers
+D2Common	0x0065F470	sub_0065F470	ITEMMODS_PropertyFunc11	1	left: no use outside lane 5's folders or headers
+D2Common	0x0065F6A0	sub_0065F6A0	ITEMMODS_PropertyFunc19	1	left: no use outside lane 5's folders or headers
+D2Common	0x00627150	sub_00627150	STATLIST_SetStatIfListIsValid	1	left: changes the unit's bytes or needs a header
+D2Common	0x0045C3E0	SEED_RollLimitedRandomNumber	ITEMS_RollLimitedRandomNumber	1	left: changes the unit's bytes or needs a header
+D2Common	0x0045C3E0	sub_0045C3E0_RollLimited	ITEMS_RollLimitedRandomNumber	1	left: changes the unit's bytes or needs a header
+D2Common	0x00676AE0	sub_00676AE0	DRLGOUTPLACE_TryNextCenteredSide	1	left: no use outside lane 5's folders or headers
