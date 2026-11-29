@@ -900,7 +900,7 @@ int __fastcall SKILLS_SrvSt31_Charge(D2GameStrc* pGame, D2UnitStrc* pUnit, int n
     int nBonus = STATLIST_UnitGetStatValue(pUnit, STAT_VELOCITYPERCENT, 0);
     if (nBonus <= 50) nBonus = 50;
     PATH_SetVelocity(pPath, DATATBLS_ApplyRatio(nVelocity, SKILLS_GetFirstSkillParam(nSkillId) + nBonus, 100), ".\\SKILLS\\SkilPal.cpp", 816);
-    D2Common_10142(pPath, pUnit, 0);
+    PATH_CalculatePath(pPath, pUnit, 0);
     SKILLS_SetFlags(pSkill, 0x1001);
     STATES_ToggleState(pUnit, 18, 1);
     return 1;
@@ -1200,7 +1200,7 @@ int __fastcall SKILLS_SrvDo073_BlessedHammer(D2GameStrc* pGame, D2UnitStrc* pUni
 
     D2DynamicPathStrc* pPath = pMissile->pDynamicPath;
     PATH_SetType(pPath, PATHTYPE_BLESSEDHAMMER);
-    D2Common_10142(pPath, pMissile, 0);
+    PATH_CalculatePath(pPath, pMissile, 0);
 
     const int nBonus = SKILLS_GetConcentrationDamageBonus(pUnit, nSkillId);
     if (nBonus)

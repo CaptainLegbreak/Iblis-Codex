@@ -1350,7 +1350,7 @@ void __fastcall SCMD_HandleReassignUnit(const D2GSPacketSrv15* pPacket)
         {
             if (pUnit->dwUnitType == UNIT_PLAYER)
             {
-                D2Common_10214(pUnit);
+                PATH_RefreshCollisionPattern(pUnit);
                 PATH_SetMoveTestCollisionMask(pUnit->pDynamicPath, 0x1C09);
             }
             else if (pUnit->dwUnitType == UNIT_MONSTER && !MONSTERS_IsDead(pUnit))
@@ -1932,7 +1932,7 @@ void __fastcall SCMD_DropUnitItems(D2GSPacketSrv74* pPacket)
         D2DynamicPathStrc* pPath = pOther->pDynamicPath;
         PATH_SetMoveTestCollisionMask(pPath, 0);
         sub_00649190_SetPathMode(pOther, 5);
-        D2_ASSERT(D2Common_10229(pPath, pOther, UNITS_GetRoom(pUnit), CLIENTS_GetUnitX(pUnit), CLIENTS_GetUnitY(pUnit)), 0xABA);
+        D2_ASSERT(PATH_PlaceUnitAtDestination(pPath, pOther, UNITS_GetRoom(pUnit), CLIENTS_GetUnitX(pUnit), CLIENTS_GetUnitY(pUnit)), 0xABA);
         PATH_SetDirection(pOther->pDynamicPath, PATH_GetDirection(pUnit->pDynamicPath));
     }
     D2InventoryStrc* pInventory = pUnit->pInventory;
@@ -1949,7 +1949,7 @@ void __fastcall SCMD_DropUnitItems(D2GSPacketSrv74* pPacket)
             D2_ASSERT(pRemoved, 0xAC8);
             D2_ASSERT(pRemoved == pItem, 0xAC9);
             ITEM_UpdateItemLink(pItem, pUnit, 0, 0);
-            sub_0063BE30(pInventory, ITEMS_GetBodyLocation(pItem));
+            INVENTORY_OnBodyLocChanged(pInventory, ITEMS_GetBodyLocation(pItem));
             GFX_RefreshUnitGfx(pUnit, 0);
             const int nUnitType = !pItem ? 6 : pItem->dwUnitType;
             const int nUnitId = !pItem ? -1 : pItem->dwUnitId;

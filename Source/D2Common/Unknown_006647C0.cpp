@@ -80,7 +80,7 @@ int __fastcall sub_00664800_GetCompChoiceCount(int nMonsterId, unsigned int nCom
 }
 
 // 0x00664860
-unsigned int __stdcall D2Common_11069(D2UnitStrc* pMonster, unsigned int nIndex, unsigned int nComponent)
+unsigned int __stdcall MONSTERS_GetComponentCode(D2UnitStrc* pMonster, unsigned int nIndex, unsigned int nComponent)
 {
     const int nType = pMonster ? pMonster->dwUnitType : UNIT_INVALID;
     if (nType == UNIT_MONSTER)
@@ -138,7 +138,7 @@ unsigned int __stdcall D2Common_11069(D2UnitStrc* pMonster, unsigned int nIndex,
 }
 
 // 0x00664930
-int __stdcall D2Common_11070(int nMonsterId, unsigned int nComponent, unsigned int nIndex)
+int __stdcall MONSTERS_GetComponentChoiceCode(int nMonsterId, unsigned int nComponent, unsigned int nIndex)
 {
     if (nComponent >= sizeof(((D2MonStats2Txt*)0)->nComponentChoiceCounts))
     {

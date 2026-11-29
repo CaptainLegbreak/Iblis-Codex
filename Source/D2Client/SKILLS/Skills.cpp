@@ -413,7 +413,7 @@ int __fastcall SKILLS_CanThrow(D2UnitStrc* pUnit)
     {
         return 1;
     }
-    D2UnitStrc* pWeapon = D2Common_10434(pUnit, 0);
+    D2UnitStrc* pWeapon = UNITS_GetWeaponForSkill(pUnit, 0);
     int bNoAmmo = 1;
     if (!pWeapon)
     {
@@ -481,7 +481,7 @@ void __fastcall SKILLS_AttachMissileLight(D2UnitStrc* pUnit, int nMissileId)
     {
         D2GfxLightStrc* pLight = DLIGHTMAP_MakeLightEntry(pUnit, 1, 1, 0xFF, pMissilesTxt->nRGB[0], pMissilesTxt->nRGB[1], pMissilesTxt->nRGB[2]);
         sub_00474290(pLight, pMissilesTxt->nLight);
-        void* pOld = D2Common_10958(pUnit, pLight);
+        void* pOld = SKILLS_SwapSkillListLight(pUnit, pLight);
         if (pOld)
             DLIGHTMAP_ReleaseLight(pOld);
     }
@@ -1094,7 +1094,7 @@ int __fastcall SKILLS_CheckWeaponStart(D2UnitStrc* pUnit, int nSkillId, int nSki
     }
     else
     {
-        D2UnitStrc* pWeapon = D2Common_10434(pUnit, 0);
+        D2UnitStrc* pWeapon = UNITS_GetWeaponForSkill(pUnit, 0);
         if (pWeapon && ITEMSIsA(pWeapon, 0x26))
         {
             return 0;
@@ -1110,7 +1110,7 @@ int __fastcall SKILLS_CheckThrowStart(D2UnitStrc* pUnit, int nSkillId, int nSkil
     {
         return 0;
     }
-    return D2Common_10434(pUnit, 0) != 0;
+    return UNITS_GetWeaponForSkill(pUnit, 0) != 0;
 }
 
 static inline D2PetTypeTxt* DATATBLS_GetPetTypeTxtRecord(int nPetType)
@@ -1195,7 +1195,7 @@ int __fastcall SKILLS_ThrowWeapon(D2UnitStrc* pUnit, int nSkillId, int nArg)
         pUnit->dwFlags |= 0x40;
     }
 
-    pItem = D2Common_10434(pUnit, 0);
+    pItem = UNITS_GetWeaponForSkill(pUnit, 0);
     if (!pItem)
     {
         return 0;
@@ -1250,7 +1250,7 @@ static int __stdcall SKILLS_StartClientSkill(int nOwnerGUID, int nSkillLevel, D2
             return 0;
         }
 
-        if (!D2Common_11026(nX, nY, pUnit, nCollisionMask))
+        if (!SKILLS_TestLineToUnit(nX, nY, pUnit, nCollisionMask))
         {
             return 0;
         }
@@ -1608,7 +1608,7 @@ int __fastcall SKILLS_DoClientSkill(D2UnitStrc* unit,int skillId,int skillLevel,
   if(unit)unit->dwFlags|=0x40;
   result=1;
  }
- void* resource=D2Common_10958(unit,0);
+ void* resource=SKILLS_SwapSkillListLight(unit,0);
  if(resource)DLIGHTMAP_ReleaseLight(resource);
  if(!result)return 0;
  if(skill->wDoSound>0)sub_004B9A00(skill->wDoSound,unit,0,0,0);
@@ -2454,7 +2454,7 @@ int __fastcall SKILLS_TestTarget11018(D2UnitStrc* pUnit, int nSkillId, int nSkil
         return 0;
     }
 
-    return D2COMMON_11018(pTarget) != 0;
+    return SKILLS_IsSelectableSoftCorpse(pTarget) != 0;
 }
 
 // 0x004C7CB0
@@ -2507,7 +2507,7 @@ int __fastcall SKILLS_LeapToTarget(D2UnitStrc* pUnit, int nSkillId, int nSkillLe
         D2UnitStrc* pTarget = CUNIT_GetPathTargetUnit(pUnit);
         if (pTarget && pUnit->pDynamicPath)
         {
-            D2Common_10216(pUnit->pDynamicPath, CLIENTS_GetUnitX(pTarget), CLIENTS_GetUnitY(pTarget), 0);
+            PATH_SetDirectionToPoint(pUnit->pDynamicPath, CLIENTS_GetUnitX(pTarget), CLIENTS_GetUnitY(pTarget), 0);
         }
         return 1;
     }
@@ -2521,7 +2521,7 @@ int __fastcall SKILLS_LeapToTarget(D2UnitStrc* pUnit, int nSkillId, int nSkillLe
     D2UnitStrc* pDest = sub_004C5EB0_FindDestination(pUnit, 0, 0, 3, 0, nUnitId, 0);
     if (pDest && pUnit->pDynamicPath)
     {
-        D2Common_10216(pUnit->pDynamicPath, CLIENTS_GetUnitX(pDest), CLIENTS_GetUnitY(pDest), 0);
+        PATH_SetDirectionToPoint(pUnit->pDynamicPath, CLIENTS_GetUnitX(pDest), CLIENTS_GetUnitY(pDest), 0);
     }
     return 1;
 }
@@ -2529,7 +2529,7 @@ int __fastcall SKILLS_LeapToTarget(D2UnitStrc* pUnit, int nSkillId, int nSkillLe
 // 0x004C7E10
 int __fastcall SKILLS_FireWeaponMissile(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
 {
-    D2UnitStrc* pItem = D2Common_10434(pUnit, 1);
+    D2UnitStrc* pItem = UNITS_GetWeaponForSkill(pUnit, 1);
     if (!pItem)
     {
         return 0;
@@ -2580,7 +2580,7 @@ int __fastcall SKILLS_TestTarget11019(D2UnitStrc* pUnit, int nSkillId, int nSkil
         return 0;
     }
 
-    return D2COMMON_11019(pTarget) != 0;
+    return SKILLS_IsFindItemCorpse(pTarget) != 0;
 }
 
 // 0x004C7F00

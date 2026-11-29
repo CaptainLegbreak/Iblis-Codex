@@ -754,7 +754,7 @@ D2UnitStrc* __fastcall AIUTIL_TargetCallback_SelectHostileTarget(D2GameStrc* pGa
         if (pTarget->dwUnitType == UNIT_MONSTER && (!pUnit || pUnit->dwUnitType != UNIT_PLAYER) && !STATLIST_GetUnitAlignment(pUnit) && pArg->bCheckTargetCollision && !MONSTERS_IsDead(pTarget))
         {
             D2AiControlStrc* pAiControl = AIGENERAL_GetAiControlFromUnit(pTarget);
-            if ((pAiControl->nAiFlags & 8) && pArg->nAreaTile == D2Common_10095(UNITS_GetRoom(pTarget), CLIENTS_GetUnitX(pTarget), CLIENTS_GetUnitY(pTarget)))
+            if ((pAiControl->nAiFlags & 8) && pArg->nAreaTile == DUNGEON_GetCoordListIndex(UNITS_GetRoom(pTarget), CLIENTS_GetUnitX(pTarget), CLIENTS_GetUnitY(pTarget)))
             {
                 pAiControl->nAiFlags |= 8;
                 pArg->bCheckTargetCollision = 0;
@@ -1518,7 +1518,7 @@ static int __stdcall AIUTIL_ShouldUseAlternativeTarget(D2UnitStrc** ppTarget, in
     const int nY = D2COMMON_10176_PathGetFirstPointY(pPath);
     PATH_SetPathTarget(pPath, pCurrentTarget);
     PATH_SetType(pPath, 2);
-    D2Common_10142(pPath, pUnit, 0);
+    PATH_CalculatePath(pPath, pUnit, 0);
     PATH_SetPathTarget(pPath, pPathTarget);
     PATH_SetTargetPos(pPath, nX, nY);
     PATH_SetType(pPath, nPathType);
@@ -1641,7 +1641,7 @@ static int __stdcall AIUTIL_ResolveTargetOverride(int bCheckCollision, int bUseE
         {
             arg.pTarget = 0;
             arg.nDistance = 0x7FFFFFFF;
-            const int nAreaTile = D2Common_10095(UNITS_GetRoom(pUnit), CLIENTS_GetUnitX(pUnit), CLIENTS_GetUnitY(pUnit));
+            const int nAreaTile = DUNGEON_GetCoordListIndex(UNITS_GetRoom(pUnit), CLIENTS_GetUnitX(pUnit), CLIENTS_GetUnitY(pUnit));
             arg.tSearch.bCheckTargetCollision = bCheckCollision;
             arg.tSearch.nMaxDistance = 35;
             arg.tSearch.nAreaTile = nAreaTile;
@@ -1821,7 +1821,7 @@ D2UnitStrc* __fastcall AIUTIL_FindAiTarget(D2GameStrc* pGame, D2UnitStrc* pUnit,
         }
         else
         {
-            const int nCollision = D2Common_10095(pRoom, CLIENTS_GetUnitX(pUnit), CLIENTS_GetUnitY(pUnit));
+            const int nCollision = DUNGEON_GetCoordListIndex(pRoom, CLIENTS_GetUnitX(pUnit), CLIENTS_GetUnitY(pUnit));
             D2AiTargetArgsStrc arg;
             arg.pTarget = 0;
             arg.nDistance = 0x7FFFFFFF;

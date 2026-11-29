@@ -297,7 +297,7 @@ int __stdcall ITEMS_CheckItemFlag(D2UnitStrc* pItem, unsigned int dwFlag, int nL
 D2InventoryStrc* __stdcall INVENTORY_AllocInventory(D2PoolSystemStrc* pMemPool, D2UnitStrc* pOwner); // 0x0063ABD0
 
 
-void __stdcall sub_0063BE30(D2InventoryStrc* pInventory, int nBodyLoc); // 0x0063BE30
+void __stdcall INVENTORY_OnBodyLocChanged(D2InventoryStrc* pInventory, int nBodyLoc); // 0x0063BE30
 
 void __fastcall D2GAME_ITEMS_UpdateTransferredProperties(D2GameStrc* pGame, D2UnitStrc* pItem, D2UnitStrc* pTarget, int bUpdateStatList, int bUpdateVitals); // 0x0055C730
 
@@ -313,7 +313,7 @@ static int __stdcall PLRMSG_CheckTargetUnit(int nMaxDistance, D2GameStrc* pGame,
 static inline int PLRMSG_CheckSkillLevel(D2UnitStrc* pUnit, int nSkillId, int nOwnerGUID);
 
 
-void __stdcall sub_0063BE30_Return(D2InventoryStrc* pInventory, int nBodyLoc); // 0x0063BE30
+void __stdcall INVENTORY_OnBodyLocChanged(D2InventoryStrc* pInventory, int nBodyLoc); // 0x0063BE30
 
 
 static int __stdcall PLRMSG_TakeMercItemToCursor(D2GameStrc* pGame, D2UnitStrc* pMerc, D2UnitStrc* pPlayer, int nBodyLoc);
@@ -1117,7 +1117,7 @@ int __fastcall PLRMSG_InteractWithUnit(D2UnitStrc* pPlayer, int nUnitType, int n
             return 3;
         }
 
-        if (D2Common_10399(pPlayer, pUnit) > 50)
+        if (UNITS_GetDistanceToOtherUnit(pPlayer, pUnit) > 50)
         {
             return 1;
         }
@@ -1145,7 +1145,7 @@ int __fastcall PLRMSG_InteractWithUnit(D2UnitStrc* pPlayer, int nUnitType, int n
             return 1;
         }
 
-        const int nDistance = D2Common_10399(pPlayer, pUnit);
+        const int nDistance = UNITS_GetDistanceToOtherUnit(pPlayer, pUnit);
         if (nDistance > 50)
         {
             return 1;
@@ -1175,7 +1175,7 @@ int __fastcall PLRMSG_InteractWithUnit(D2UnitStrc* pPlayer, int nUnitType, int n
             return 1;
         }
 
-        const int nDistance = D2Common_10399(pPlayer, pUnit);
+        const int nDistance = UNITS_GetDistanceToOtherUnit(pPlayer, pUnit);
         if (nDistance > 50)
         {
             return 1;
@@ -1213,7 +1213,7 @@ int __fastcall PLRMSG_InteractWithUnit(D2UnitStrc* pPlayer, int nUnitType, int n
             return 1;
         }
 
-        const int nDistance = D2Common_10399(pPlayer, pUnit);
+        const int nDistance = UNITS_GetDistanceToOtherUnit(pPlayer, pUnit);
         if (nDistance > 50)
         {
             return 1;
@@ -1254,7 +1254,7 @@ int __fastcall PLRMSG_InteractWithUnit(D2UnitStrc* pPlayer, int nUnitType, int n
             return 1;
         }
 
-        const unsigned int nDistance = D2Common_10399(pPlayer, pUnit);
+        const unsigned int nDistance = UNITS_GetDistanceToOtherUnit(pPlayer, pUnit);
         if (nDistance > 50)
         {
             return 1;
@@ -2019,7 +2019,7 @@ static int __stdcall PLRMSG_UseSkillOnUnit(D2GameStrc* pGame, D2UnitStrc* pUnit,
 
     if (bCheckRange && pOtherUnit)
     {
-        switch (D2Common_11016(pUnit, pSkill))
+        switch (SKILLS_GetSkillRange(pUnit, pSkill))
         {
         case 1:
             if (UNITS_IsInMeleeRange(pUnit, pOtherUnit, UNITS_IsInMovingModeEx(pOtherUnit)))
@@ -4364,7 +4364,7 @@ int __fastcall D2GAME_PACKETCALLBACK_Rcv0x59_MakeEntityMove(D2GameStrc* pGame, D
     }
 
     D2UnitStrc* pNpc = SUNIT_GetServerUnit(pGame, nUnitType, nUnitGUID);
-    if (pNpc && D2Common_10399(pUnit, pNpc) <= 50)
+    if (pNpc && UNITS_GetDistanceToOtherUnit(pUnit, pNpc) <= 50)
     {
         D2MonStatsTxt* pMonStatsTxtRecord = DATATBLS_GetMonStatsTxtRecord(pNpc->dwClassId);
         if (pMonStatsTxtRecord && pMonStatsTxtRecord->nMonStatsFlags[MONSTATSFLAGINDEX_INTERACT >> 3] & gdwBitMasks[MONSTATSFLAGINDEX_INTERACT & 7] && pMonStatsTxtRecord->nMonStatsFlags[MONSTATSFLAGINDEX_NPC >> 3] & gdwBitMasks[MONSTATSFLAGINDEX_NPC & 7])
@@ -4419,7 +4419,7 @@ static int __stdcall PLRMSG_TestPathToCoords(D2GameStrc* pGame, D2UnitStrc* pUni
     PATH_SetNewDistance(pPath, 77);
     PATH_SetTargetPos(pPath, nX, nY);
 
-    int bResult = D2Common_10142(pPath, pUnit, 0);
+    int bResult = PATH_CalculatePath(pPath, pUnit, 0);
     if (bResult)
     {
         if (nX == PATH_GetLastPointX(pPath) && nY == PATH_GetLastPointY(pPath))
@@ -4621,7 +4621,7 @@ static int __stdcall D2GAME_MERCS_EquipItem(D2UnitStrc* pPlayer, D2UnitStrc* pIt
             return 0;
         }
 
-        sub_0063BE30(pMercInventory, nTargetBodyLoc);
+        INVENTORY_OnBodyLocChanged(pMercInventory, nTargetBodyLoc);
         D2GAME_ITEMS_UpdateTransferredProperties(pGame, pExchangeItem, pMerc, 0, 0);
         D2GAME_ITEMS_UpdateInventoryItems(pGame, pMerc, 0, 0);
 
@@ -4695,7 +4695,7 @@ static int __stdcall PLRMSG_TakeMercItemToCursor(D2GameStrc* pGame, D2UnitStrc* 
         return 2;
     }
 
-    sub_0063BE30_Return(pMerc->pInventory, nBodyLoc);
+    INVENTORY_OnBodyLocChanged(pMerc->pInventory, nBodyLoc);
     D2GAME_ITEMS_UpdateTransferredProperties(pGame, pItem, pMerc, 0, 0);
     ITEMS_SetItemCMDFlag(pItem, 16, 1);
     INVENTORY_AddItemToTradeInventory(pMerc->pInventory, pItem);

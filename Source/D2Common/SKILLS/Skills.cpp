@@ -780,7 +780,7 @@ D2SkillStrc* __fastcall SKILLS_GetHighestLevelSkillFromUnitAndId(D2UnitStrc* pUn
 }
 
 // 0x00643A00
-void* __stdcall D2Common_10958(D2UnitStrc* pUnit, void* pValue)
+void* __stdcall SKILLS_SwapSkillListLight(D2UnitStrc* pUnit, void* pValue)
 {
     if (!pUnit)
     {
@@ -2210,7 +2210,7 @@ void __stdcall SKILLS_AdvanceSkillSeed(D2UnitStrc* pUnit, int bByUnitId, int nSk
 }
 
 // 0x00645460
-int __stdcall D2Common_11016(D2UnitStrc* pUnit, D2SkillStrc* pSkill)
+int __stdcall SKILLS_GetSkillRange(D2UnitStrc* pUnit, D2SkillStrc* pSkill)
 {
     if (!pSkill)
     {
@@ -2303,7 +2303,7 @@ static inline int CORPSE_CanUnitCorpseBeSelected(D2UnitStrc* pUnit)
 }
 
 // 0x00645590
-int __stdcall D2COMMON_11018(D2UnitStrc* pUnit)
+int __stdcall SKILLS_IsSelectableSoftCorpse(D2UnitStrc* pUnit)
 {
     if (!CORPSE_CanUnitCorpseBeSelected(pUnit))
         return 0;
@@ -2311,7 +2311,7 @@ int __stdcall D2COMMON_11018(D2UnitStrc* pUnit)
 }
 
 // 0x006455E0
-int __stdcall D2COMMON_11019(D2UnitStrc* pUnit)
+int __stdcall SKILLS_IsFindItemCorpse(D2UnitStrc* pUnit)
 {
     const int nUnitType = pUnit ? pUnit->dwUnitType : UNIT_INVALID;
     const int bCorpseSelectable = (nUnitType == UNIT_MONSTER && pUnit->dwAnimMode == MONMODE_DEAD && !STATES_CheckStateMaskUdeadOnUnit(pUnit)) ? MONSTERREGION_CheckMonStats2Flag(pUnit->dwClassId, MONSTATS2FLAGINDEX_CORPSESEL) : 0;
@@ -3009,7 +3009,7 @@ void __stdcall SKILLS_AssignSkill(D2UnitStrc* pUnit, int nSkillId, int nSkillLev
 }
 
 // 0x00647530
-void __stdcall D2Common_10954(D2UnitStrc* pUnit, int nOwnerGUID, int nSkillId, int nSkillLevel, int nCharges, int bFreeMemory)
+void __stdcall SKILLS_RefreshChargedSkill(D2UnitStrc* pUnit, int nOwnerGUID, int nSkillId, int nSkillLevel, int nCharges, int bFreeMemory)
 {
     SKILLS_UpdateChargedSkill(pUnit, nOwnerGUID, nSkillId, nSkillLevel, nCharges, bFreeMemory);
 }
@@ -3181,7 +3181,7 @@ void __stdcall D2Common_11030(D2UnitStrc* pUnit, int nSkillId, int nLevelBonus)
 }
 
 // 0x00645630
-int __stdcall D2Common_11020(D2UnitStrc* pUnit)
+int __stdcall SKILLS_IsSoftCorpse(D2UnitStrc* pUnit)
 {
     if (!CORPSE_CanUnitCorpseBeSelected(pUnit))
         return 0;
@@ -3189,7 +3189,7 @@ int __stdcall D2Common_11020(D2UnitStrc* pUnit)
 }
 
 // 0x00645680
-int __stdcall D2COMMON_11021(D2UnitStrc* pUnit)
+int __stdcall SKILLS_IsUsableCorpse(D2UnitStrc* pUnit)
 {
     const int nUnitType = pUnit ? pUnit->dwUnitType : UNIT_INVALID;
     const int bCorpseSelectable = (nUnitType == UNIT_MONSTER && pUnit->dwAnimMode == MONMODE_DEAD && !STATES_CheckStateMaskUdeadOnUnit(pUnit)) ? MONSTERREGION_CheckMonStats2Flag(pUnit->dwClassId, MONSTATS2FLAGINDEX_CORPSESEL) : 0;
@@ -3605,7 +3605,7 @@ int __stdcall SKILLS_GetMinPhysDamage(D2UnitStrc* pUnit, int nSkillId, int nSkil
     int nDamage = 0;
     if (pSkillsTxtRecord->nSrcDam && bAddWeaponDamage)
     {
-        D2UnitStrc* pItem = D2Common_10434(pUnit, 0);
+        D2UnitStrc* pItem = UNITS_GetWeaponForSkill(pUnit, 0);
         int nWeaponDamage;
         if (pItem)
         {
@@ -3656,7 +3656,7 @@ int __stdcall SKILLS_GetMaxPhysDamage(D2UnitStrc* pUnit, int nSkillId, int nSkil
             D2UnitStrc* const pSource = pUnit;
             if (pSkillsTxtRecord->nSrcDam && bAddWeaponDamage)
             {
-                D2UnitStrc* pItem = D2Common_10434(pSource, 0);
+                D2UnitStrc* pItem = UNITS_GetWeaponForSkill(pSource, 0);
                 int nWeaponDamage = 0;
                 if (pItem)
                 {
@@ -4017,7 +4017,7 @@ int __stdcall SKILLS_TestLine(int nX1, int nY1, int nX2, int nY2, D2ActiveRoomSt
 }
 
 // 0x00645950
-int __stdcall D2Common_11026(int nX, int nY, D2UnitStrc* pUnit, int nColMask)
+int __stdcall SKILLS_TestLineToUnit(int nX, int nY, D2UnitStrc* pUnit, int nColMask)
 {
     int nUnitY = UNITS_GetYPositionInl(pUnit);
     int nUnitX = UNITS_GetXPositionInl(pUnit);
@@ -4416,7 +4416,7 @@ int __stdcall SKILLS_GetPlayerSkillCount(int nClassId)
 }
 
 // 0x00646170
-unsigned int __stdcall D2Common_11043(D2UnitStrc* pUnit)
+unsigned int __stdcall SKILLS_GetShapeshiftedAttackRate(D2UnitStrc* pUnit)
 {
     D2UnitStrc* pItem = 0;
     int nAttackSpeed;
@@ -4433,7 +4433,7 @@ unsigned int __stdcall D2Common_11043(D2UnitStrc* pUnit)
     }
 
     nAttackSpeed = 19;
-    pItem = D2Common_10434(pUnit, 0);
+    pItem = UNITS_GetWeaponForSkill(pUnit, 0);
     if (pItem)
     {
         nAttackSpeed = ITEMS_GetWeaponAttackSpeed(pUnit, pItem);

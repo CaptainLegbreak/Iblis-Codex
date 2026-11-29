@@ -1025,7 +1025,7 @@ int __fastcall GFXUTIL_SkillStartPlace(D2UnitStrc* pUnit, int nSkillId, int nSki
         return 0;
     }
 
-    if (!D2Common_10231(pUnit->pDynamicPath, pUnit, pRoom, tCoord.nX, tCoord.nY))
+    if (!PATH_ForceTeleportUnit(pUnit->pDynamicPath, pUnit, pRoom, tCoord.nX, tCoord.nY))
     {
         return 0;
     }
@@ -1172,11 +1172,11 @@ int __fastcall GFXUTIL_CltStartPathToTarget(D2UnitStrc* pUnit, int nSkillId, int
 
     PATH_SetNewDistance(pPath, 5);
     PATH_SetType(pPath, 2);
-    D2Common_10142(pPath, pUnit, 0);
+    PATH_CalculatePath(pPath, pUnit, 0);
     if (PATH_GetNumberOfPathPoints(pPath) <= 0)
     {
         PATH_SetType(pPath, 1);
-        D2Common_10142(pPath, pUnit, 0);
+        PATH_CalculatePath(pPath, pUnit, 0);
         if (PATH_GetNumberOfPathPoints(pPath) <= 0)
         {
             return 0;
@@ -1825,9 +1825,9 @@ found:
     const unsigned int nComponentId = pToken->nComponent;
     const unsigned char nIndex = pClassInfo->aComp[nRow][nComponentId];
     if (nMode != 0 && nMode != 0xC)
-        pToken->dwArmorType = D2Common_11070(nClass, nComponentId, nIndex);
+        pToken->dwArmorType = MONSTERS_GetComponentChoiceCode(nClass, nComponentId, nIndex);
     else if (MONSTERREGION_CheckMonStats2Flag(nClass, 0x10))
-        pToken->dwArmorType = D2Common_11070(nClass, nComponentId, nIndex);
+        pToken->dwArmorType = MONSTERS_GetComponentChoiceCode(nClass, nComponentId, nIndex);
 
     D2CompCodeStrc tCode;
     tCode.dwCode = 0;
@@ -2068,9 +2068,9 @@ found:
             const unsigned char nComp = pComp->nComponent;
             const unsigned char nIndex = GFXUTIL_GetMonComponentIndex(pUnit, nComp);
             if (nMonMode != 0 && nMonMode != 0xC)
-                pToken->dwArmorType = D2Common_11069(pUnit, nComp, nIndex);
+                pToken->dwArmorType = MONSTERS_GetComponentCode(pUnit, nComp, nIndex);
             else if (MONSTERREGION_CheckMonStats2Flag(pToken->nUnitIndex, 0x10))
-                pToken->dwArmorType = D2Common_11069(pUnit, nComp, nIndex);
+                pToken->dwArmorType = MONSTERS_GetComponentCode(pUnit, nComp, nIndex);
             break;
         }
         case 2:

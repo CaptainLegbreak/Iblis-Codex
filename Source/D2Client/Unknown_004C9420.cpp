@@ -195,7 +195,7 @@ int __fastcall MISSILE_SkillStartAtTargetPos(D2UnitStrc* pUnit, int nSkillId, in
     }
 
     PATH_SetType(pPath, 0xE);
-    D2Common_10142(pPath, pMissile, 0);
+    PATH_CalculatePath(pPath, pMissile, 0);
     return 1;
 }
 

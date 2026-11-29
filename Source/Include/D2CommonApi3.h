@@ -112,7 +112,7 @@ int __stdcall STATES_CheckStateMaskExpOnUnit(D2UnitStrc* pUnit); // 0x0063A690
 int __stdcall STATES_CheckStateMaskExpByStateId(int nState); // 0x0063A6B0
 void __stdcall INVENTORY_CreateCorpseForPlayer(D2InventoryStrc* pInventory, int nUnitId, int nArg3, int bCounted); // 0x0063D470
 int __stdcall INVENTORY_GetItemGUID(D2UnitStrc* pItem); // 0x0063E000
-int __stdcall D2Common_11050(D2UnitStrc* pUnit, int nArg2); // 0x0063E6B0
+int __stdcall MONSTERS_GetModeMissile(D2UnitStrc* pUnit, int nArg2); // 0x0063E6B0
 void __fastcall MONSTERS_SetMonsterNameInMonsterData(D2UnitStrc* pMonster, const Unicode* wszName); // 0x0063E810
 int __stdcall MONSTERS_IsUndead(D2UnitStrc* pMonster); // 0x0063E990
 unsigned char __stdcall MONSTERS_GetMaximalLightRadius(D2UnitStrc* pMonster); // 0x0063EBD0
@@ -125,8 +125,8 @@ void __stdcall SKILLS_SetSkillMode(D2SkillStrc* pSkill, unsigned int nSkillMode)
 int __stdcall SKILLS_GetManaCosts(int nSkillId, int nSkillLevel); // 0x00644B10
 int __stdcall SKILLS_IsPlayerClassSkill(int nSkillId, int* pPlayerClass); // 0x00645080
 int __stdcall D2COMMON_11017_CheckUnitIfConsumeable(D2UnitStrc* pUnit, int bAllowDying); // 0x00645510
-int __stdcall D2COMMON_11018(D2UnitStrc* pUnit); // 0x00645590
-int __stdcall D2COMMON_11019(D2UnitStrc* pUnit); // 0x006455E0
+int __stdcall SKILLS_IsSelectableSoftCorpse(D2UnitStrc* pUnit); // 0x00645590
+int __stdcall SKILLS_IsFindItemCorpse(D2UnitStrc* pUnit); // 0x006455E0
 int __stdcall SKILLS_CanUnitCorpseBeSelected(D2UnitStrc* pUnit); // 0x006456D0
 int __stdcall SKILLS_EvaluateDm12(int nLevel, int nSkillId); // 0x00645B70
 int __stdcall SKILLS_RemoveTransformStatesFromShapeshiftedUnit(D2UnitStrc* pUnit); // 0x00646020
@@ -145,7 +145,7 @@ extern "C" void __stdcall PATH_SetNewDistance(D2DynamicPathStrc* pDynamicPath, u
 void __stdcall PATH_SetStepNum(D2DynamicPathStrc* pDynamicPath, unsigned char nSteps); // 0x00649070
 void __stdcall D2COMMON_10212_PATH_SetMoveFlags(D2UnitStrc* pUnit, int bSet); // 0x006491B0
 void __stdcall D2Common_10213(D2UnitStrc* pUnit); // 0x00649210
-void __stdcall D2Common_10214(D2UnitStrc* pUnit); // 0x00649CA0
+void __stdcall PATH_RefreshCollisionPattern(D2UnitStrc* pUnit); // 0x00649CA0
 void __stdcall PATH_SetUnitAliveCollision(D2UnitStrc* pUnit, int bSkip); // 0x00649FF0
 unsigned int __stdcall MISSILE_GetFlags(D2UnitStrc* pMissile); // 0x0064A190
 void __stdcall MISSILE_SetFlags(D2UnitStrc* pMissile, unsigned int dwFlags); // 0x0064A1C0
@@ -184,6 +184,6 @@ short __stdcall TEXT_GetStringIdOfMenuType0Node(D2TextHeaderStrc* pTextHeader, i
 int __stdcall DATATBLS_GetSeqFrameCount(D2UnitStrc* pUnit); // 0x006633F0
 const Unicode* __fastcall MONSTERS_GetHirelingDescString(int nId); // 0x00663720
 int __stdcall D2COMMON_11068_GetCompInfo(D2UnitStrc* pMonster, int nComponent); // 0x006647C0
-unsigned int __stdcall D2Common_11069(D2UnitStrc* pMonster, unsigned int nIndex, unsigned int nComponent); // 0x00664860
-int __stdcall D2Common_11070(int nMonsterId, unsigned int nComponent, unsigned int nIndex); // 0x00664930
+unsigned int __stdcall MONSTERS_GetComponentCode(D2UnitStrc* pMonster, unsigned int nIndex, unsigned int nComponent); // 0x00664860
+int __stdcall MONSTERS_GetComponentChoiceCode(int nMonsterId, unsigned int nComponent, unsigned int nIndex); // 0x00664930
 D2ArenaTxt* __fastcall DATATBLS_GetArenaTxtRecord(int nArenaType); // 0x00664AB0

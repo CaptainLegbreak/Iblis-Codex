@@ -3758,7 +3758,7 @@ D2UnitStrc* __fastcall D2GAME_SpawnSuperUnique(D2GameStrc* pGame, D2ActiveRoomSt
     case 60:
     {
         AIGENERAL_SetOwnerData(pGame, pMonster, !pMonster ? -1 : pMonster->dwUnitId, 1, 1, 0);
-        const int nMinionId = D2Common_11063(UNITS_GetRoom(pMonster), 0x1C5);
+        const int nMinionId = MONSTERS_GetMonsterIdForLevel(UNITS_GetRoom(pMonster), 0x1C5);
         MONSTERSPAWN_SpawnLinkedMinionsAtCoordinates(pGame, pMonster, nMinionId, 1, 10, 20, 64);
         QUESTS_CreateChainRecord(pGame, pMonster, 0x22);
         break;

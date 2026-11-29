@@ -500,7 +500,7 @@ int __fastcall AITHINK_TryTeleportAway(D2GameStrc* pGame, D2UnitStrc* pUnit, D2A
     if ((int)SEED_RollLimitedRandomNumber(&pUnit->pSeed, 100) < 15)
     {
         D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pUnit);
-        D2RoomCoordListStrc* pCoordList = D2Common_10096(pRoom, CLIENTS_GetUnitX(pUnit), CLIENTS_GetUnitY(pUnit));
+        D2RoomCoordListStrc* pCoordList = DUNGEON_GetRoomCoordListAtSubtile(pRoom, CLIENTS_GetUnitX(pUnit), CLIENTS_GetUnitY(pUnit));
         int nX;
         int nY;
         if (MONSTERREGION_FindSpawnLocation(pGame, pRoom, pCoordList, nBaseId, &nX, &nY, 0))

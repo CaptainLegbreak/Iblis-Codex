@@ -185,7 +185,7 @@ int __stdcall UNITS_GetInventoryRecordId(D2UnitStrc* pUnit, unsigned char nInvPa
 char __stdcall ITEMS_GetInventoryPage(D2UnitStrc* pItem); // 0x00628250
 
 
-void __stdcall sub_0063BE30(D2InventoryStrc* pInventory, int nBodyLoc); // 0x0063BE30
+void __stdcall INVENTORY_OnBodyLocChanged(D2InventoryStrc* pInventory, int nBodyLoc); // 0x0063BE30
 
 
 // build: base-profile
@@ -292,7 +292,7 @@ void __fastcall EVENT_SetEventWithCallback(D2GameStrc* pGame, D2UnitStrc* pUnit,
 
 int __fastcall SUNIT_EventClearTeleportCoordinates(D2GameStrc* pGame, D2UnitStrc* pPlayer, int nEventType, int nUnusedParam1, int nUnusedParam2); // 0x00554570
 
-int __stdcall D2Common_10229(D2DynamicPathStrc* pDynamicPath, D2UnitStrc* pUnit, D2ActiveRoomStrc* pRoom, int nX, int nY); // 0x00650BE0
+int __stdcall PATH_PlaceUnitAtDestination(D2DynamicPathStrc* pDynamicPath, D2UnitStrc* pUnit, D2ActiveRoomStrc* pRoom, int nX, int nY); // 0x00650BE0
 
 enum D2C_M108SUnitConstants
 {
@@ -1668,7 +1668,7 @@ static void __stdcall SUNIT_UpdateAlignmentRegion(D2UnitStrc* pUnit, int nAlignm
     }
     if (!MONSTERS_IsDead(pUnit))
     {
-        D2Common_10214(pUnit);
+        PATH_RefreshCollisionPattern(pUnit);
     }
 }
 
@@ -2117,16 +2117,16 @@ void __fastcall SUNIT_DetachUnit(D2UnitStrc* pUnit, D2GameStrc* pGame, int bKeep
     {
     case UNIT_PLAYER:
         SUNIT_ClearPlayerInteraction(pGame, pUnit);
-        D2Common_10228(pUnit);
+        PATH_RemoveCollisionFootprint(pUnit);
         break;
     case UNIT_MONSTER:
-        D2Common_10228(pUnit);
+        PATH_RemoveCollisionFootprint(pUnit);
         break;
     case UNIT_OBJECT:
-        D2Common_10228(pUnit);
+        PATH_RemoveCollisionFootprint(pUnit);
         break;
     case UNIT_MISSILE:
-        D2Common_10228(pUnit);
+        PATH_RemoveCollisionFootprint(pUnit);
         break;
     }
 
@@ -2576,7 +2576,7 @@ int __fastcall SUNIT_TeleportUnit(D2GameStrc* pGame, D2UnitStrc* hUnit, D2Active
         return 0;
     }
 
-    if (!D2Common_10229(hPath, hUnit, pRoom, tCoords.nX, tCoords.nY))
+    if (!PATH_PlaceUnitAtDestination(hPath, hUnit, pRoom, tCoords.nX, tCoords.nY))
     {
         return 0;
     }
@@ -2764,7 +2764,7 @@ void __fastcall SUNIT_RemoveAllItemsFromInventory(D2GameStrc* pGame, D2UnitStrc*
 
             if (INVENTORY_GetItemNodePage(i) == 3)
             {
-                sub_0063BE30(pInventory, INVENTORY_GetBodyLocFromEquippedItem(pInventory, hItem));
+                INVENTORY_OnBodyLocChanged(pInventory, INVENTORY_GetBodyLocFromEquippedItem(pInventory, hItem));
             }
             else if (ITEMS_IsCharmUsable(hItem, pUnit))
             {

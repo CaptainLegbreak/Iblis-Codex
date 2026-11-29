@@ -3689,7 +3689,7 @@ int __fastcall SKILLS_StartSkill(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkil
         case 5: nCollisionMask = 0x805; break;
         default: return 0;
         }
-        if (!D2Common_11026(nX, nY, pUnit, nCollisionMask))
+        if (!SKILLS_TestLineToUnit(nX, nY, pUnit, nCollisionMask))
             return 0;
     }
     if (pSkillsTxtRecord->wSrvStartFunc < 0 || pSkillsTxtRecord->wSrvStartFunc >= 91)
@@ -4042,7 +4042,7 @@ int __fastcall SKILLS_CanSwitchAi(D2UnitStrc* pUnit, int nAiSpecialState)
 // 0x0056E370
 int __fastcall SKILLS_UnitFindTest_Corpse(D2UnitStrc* pUnit, D2UnitFindArgStrc* pArg)
 {
-    if (D2COMMON_11021(pUnit))
+    if (SKILLS_IsUsableCorpse(pUnit))
     {
         return UNITFINDS_TestUnit(pUnit, pArg);
     }

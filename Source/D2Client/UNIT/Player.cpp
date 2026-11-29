@@ -81,7 +81,7 @@ extern void* gpGlobal_007A0634; // 0x007A0634
 extern int gbPlayerCommandPending; // 0x007A5264
 
 
-D2GfxLightStrc* __stdcall D2Common_10958(D2UnitStrc* pUnit, void* pValue); // 0x00643A00
+D2GfxLightStrc* __stdcall SKILLS_SwapSkillListLight(D2UnitStrc* pUnit, void* pValue); // 0x00643A00
 
 void __fastcall DLIGHTMAP_ReleaseLight(D2GfxLightStrc* pLight); // 0x004743D0
 
@@ -577,11 +577,11 @@ void __fastcall PLAYER_HandleStatChanged(D2GameStrc* pGame, D2UnitStrc* pOwner, 
                 int nCharges = STATLIST_UnitGetStatValue(pOther, nStatId, nLayer) & 0xFF;
                 if (nCharges > 0 && STATLIST_GetOwner(pOther, 0) == pOwner)
                 {
-                    D2Common_10954(pOwner, nOwnerGUID, nSkillId, nSkillLevel, nCharges, 0);
+                    SKILLS_RefreshChargedSkill(pOwner, nOwnerGUID, nSkillId, nSkillLevel, nCharges, 0);
                 }
                 else
                 {
-                    D2Common_10954(pOwner, nOwnerGUID, nSkillId, nSkillLevel, 0, 1);
+                    SKILLS_RefreshChargedSkill(pOwner, nOwnerGUID, nSkillId, nSkillLevel, 0, 1);
                 }
             }
         }
@@ -596,7 +596,7 @@ void __fastcall PLAYER_FreeClientPlayer(D2UnitStrc* pUnit)
     GFX_FreeGfxData(pUnit);
     if (gpDrlgAct_007A0634)
     {
-        D2Common_10228(pUnit);
+        PATH_RemoveCollisionFootprint(pUnit);
         UNITROOM_RemoveUnitFromRoom(pUnit);
     }
     PATH_FreeDynamicPath(0, pUnit->pDynamicPath);
@@ -704,7 +704,7 @@ static void PLAYER_PlaceOnFreeCoords(D2UnitStrc* pUnit)
 // 0x00460FF0
 static inline void PLAYER_ReleaseRoomLight(D2UnitStrc* pUnit)
 {
-    D2GfxLightStrc* pLight = D2Common_10958(pUnit, 0);
+    D2GfxLightStrc* pLight = SKILLS_SwapSkillListLight(pUnit, 0);
     if (pLight)
         DLIGHTMAP_ReleaseLight(pLight);
 }
@@ -904,7 +904,7 @@ int __fastcall PLAYER_ApplyUnitCommand(int nCommand, D2UnitStrc* pUnit, D2UnitTa
         PATH_SetType(pPath, 11);
         PATH_SetDist(pPath, 5);
         D2COMMON_10170_PathSetTargetPos(pPath, pTarget->nParam1, pTarget->nParam2);
-        D2Common_10142(pPath, pUnit, 0);
+        PATH_CalculatePath(pPath, pUnit, 0);
         UNITMODE_SetUnitMode(pUnit, 19);
         return 1;
     case 18:
@@ -1074,7 +1074,7 @@ static int __stdcall PLAYER_WalkTo(int nMode, D2UnitStrc* pUnit, int nX, int nY)
 {
     D2DynamicPathStrc* pPath = pUnit->pDynamicPath;
     D2COMMON_10170_PathSetTargetPos(pPath, nX, nY);
-    if (!D2Common_10142(pPath, pUnit, 0))
+    if (!PATH_CalculatePath(pPath, pUnit, 0))
         return 0;
 
     const int nTargetX = PATH_GetLastPointX(pPath);
@@ -1113,7 +1113,7 @@ static void __stdcall PLAYER_OperateObject(int nObjectIdArg, D2PlayerCmdStrc* pC
 // 0x004619E0
 static void PLAYER_InteractWithTarget(D2PlayerCmdStrc* pCmd, int nTargetId)
 {
-    switch (D2Common_10399(pCmd->pTarget, pCmd->pPlayer))
+    switch (UNITS_GetDistanceToOtherUnit(pCmd->pTarget, pCmd->pPlayer))
     {
     case 0:
     case 1:
@@ -1213,7 +1213,7 @@ static void __stdcall PLAYER_UseSkillOnTarget(int nArg1, int nArg2, D2PlayerCmdS
     if (!PLAYER_CheckCommandSkill(pCmd, 0))
         return;
 
-    const int nResult = D2Common_11016(pCmd->pPlayer, pCmd->pSkill);
+    const int nResult = SKILLS_GetSkillRange(pCmd->pPlayer, pCmd->pSkill);
     D2UnitStrc* pUnit = CUNIT_FindClientUnit(nArg2, nArg1);
     if (!pUnit)
         return;
@@ -1351,7 +1351,7 @@ static void __stdcall PLAYER_InteractWithUnit(int nUnitType, int nUnitId, D2Play
         {
             if (pCmd->dwFlags & 8)
                 return;
-            if (D2Common_10399(pTarget, pCmd->pPlayer) > 4 || UNITS_TestCollisionBetweenInteractingUnits(pCmd->pPlayer, pCmd->pTarget, 0x804))
+            if (UNITS_GetDistanceToOtherUnit(pTarget, pCmd->pPlayer) > 4 || UNITS_TestCollisionBetweenInteractingUnits(pCmd->pPlayer, pCmd->pTarget, 0x804))
             {
                 if (PLAYER_IsPendingMode(nUnitType, nUnitId))
                     return;
@@ -1366,7 +1366,7 @@ static void __stdcall PLAYER_InteractWithUnit(int nUnitType, int nUnitId, D2Play
         }
         case UNIT_PLAYER:
         {
-            if (D2Common_10399(pTarget, pCmd->pPlayer) <= 4 && !UNITS_TestCollisionBetweenInteractingUnits(pCmd->pPlayer, pCmd->pTarget, 0x804))
+            if (UNITS_GetDistanceToOtherUnit(pTarget, pCmd->pPlayer) <= 4 && !UNITS_TestCollisionBetweenInteractingUnits(pCmd->pPlayer, pCmd->pTarget, 0x804))
             {
                 UNITMODE_DoUnitAction(0x13, pCmd->pPlayer, nUnitType, nUnitId, 0);
                 return;
@@ -1379,7 +1379,7 @@ static void __stdcall PLAYER_InteractWithUnit(int nUnitType, int nUnitId, D2Play
         {
             if (GAME_GetCurrentTime() < GAME_GetInteractDeadline())
                 return;
-            if (D2Common_10399(pCmd->pTarget, pCmd->pPlayer) > 4)
+            if (UNITS_GetDistanceToOtherUnit(pCmd->pTarget, pCmd->pPlayer) > 4)
             {
                 UNITMODE_DoUnitAction(pCmd->nMode, pCmd->pPlayer, nUnitType, nUnitId, 0);
                 PLAYER_SetPlayerMode(0x13, pCmd->pPlayer, nUnitType, nUnitId);
@@ -1428,7 +1428,7 @@ check_range:
         }
     }
 
-    if (D2Common_10399(pCmd->pTarget, pCmd->pPlayer) > nRange)
+    if (UNITS_GetDistanceToOtherUnit(pCmd->pTarget, pCmd->pPlayer) > nRange)
     {
         UNITMODE_DoUnitAction(pCmd->nMode, pCmd->pPlayer, nUnitType, nUnitId, 0);
         D2UnitStrc* pPlayer = pCmd->pPlayer;
@@ -1498,7 +1498,7 @@ int __stdcall PLAYER_IsPendingMode(int nValue1, int nValue2)
 // 0x004621D0
 static int PLAYER_PrepareCommand(D2PlayerCmdStrc* pCmd)
 {
-    const int nResult = D2Common_11016(pCmd->pPlayer, pCmd->pSkill);
+    const int nResult = SKILLS_GetSkillRange(pCmd->pPlayer, pCmd->pSkill);
     if (pCmd->pSkill && (pCmd->dwFlags & 2) && nResult != 1)
     {
         D2SkillsTxt* pSkillsTxt = SKILLS_GetSkillsTxtRecordFromSkill(pCmd->pSkill);
@@ -1695,7 +1695,7 @@ static void PLAYER_ExecuteCommand(D2PlayerCmdStrc* pCmd)
     D2UnitStrc* pTarget = pCmd->pTarget;
     D2SkillStrc** ppSkill = &pCmd->pSkill;
     int bAuraTarget = 0;
-    const int nResult = D2Common_11016(pPlayer, *ppSkill);
+    const int nResult = SKILLS_GetSkillRange(pPlayer, *ppSkill);
     D2SkillsTxt* pSkillsTxt = 0;
     if (*ppSkill)
     {
@@ -2145,7 +2145,7 @@ struct D2DynamicPathStrc;
 struct D2RoomStrc;
 void __stdcall D2Common_10230(D2DynamicPathStrc* pPath, D2UnitStrc* pUnit, int nArg1, int nArg2, int nArg3); // 0x00650C60
 void __stdcall INVENTORY_GetItemSaveGfxInfo(D2UnitStrc* pUnit, unsigned char* pTableA, unsigned char* pTableB); // 0x0063E510
-D2UnitStrc* __stdcall D2Common_10958(D2UnitStrc*, int); // 0x00643A00
+D2UnitStrc* __stdcall SKILLS_SwapSkillListLight(D2UnitStrc*, int); // 0x00643A00
 struct D2InventoryStrc;
 extern D2PlayerModeInfoStrc gaPlayerModeInfo[];                                                    // 0x00711E00
 extern "C" int __fastcall UNITMODE_UpdateUnitPath(D2UnitStrc* unit); // 0x004807C0
@@ -2252,7 +2252,7 @@ static void PLAYER_UpdateStoredUnit(D2UnitStrc* unit)
     }
     args[0] = D2COMMON_10175_PathGetFirstPointX(path);
     args[1] = D2COMMON_10176_PathGetFirstPointY(path);
-    D2UnitStrc* related = D2Common_10958(unit, 0);
+    D2UnitStrc* related = SKILLS_SwapSkillListLight(unit, 0);
     if (related)
         DLIGHTMAP_ReleaseLight((D2GfxLightStrc*)related);
     int const tArg1 = unit == CUNIT_GetPlayerUnit();
@@ -2307,7 +2307,7 @@ static inline int PLAYER_GetPlayerMode(D2UnitStrc* pUnit)
 
 static inline int PLAYER_QueueMoveInline(int nCommand, D2UnitStrc* pUnit, D2UnitTargetStrc* pTarget, int bForce)
 {
-    void* pResource = D2Common_10958(pUnit, 0);
+    void* pResource = SKILLS_SwapSkillListLight(pUnit, 0);
     if (pResource) DLIGHTMAP_ReleaseLight((D2GfxLightStrc*)pResource);
     D2UnitStrc* pPlayer = CUNIT_GetPlayerUnit();
     if (nCommand != 19)
@@ -2399,7 +2399,7 @@ static inline int PLAYER_QueueMoveInline(int nCommand, D2UnitStrc* pUnit, D2Unit
         PATH_SetType(pPath, 11);
         PATH_SetDist(pPath, 5);
         D2COMMON_10170_PathSetTargetPos(pPath, pTarget->nParam1, pTarget->nParam2);
-        D2Common_10142(pPath, pUnit, 0);
+        PATH_CalculatePath(pPath, pUnit, 0);
         UNITMODE_SetUnitMode(pUnit, 19);
         return 1;
     case 18:

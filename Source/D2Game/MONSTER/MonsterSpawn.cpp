@@ -296,7 +296,7 @@ D2UnitStrc* __fastcall MONSTERSPAWN_SpawnLevelVariantAtUnit(D2GameStrc* pGame, D
         return 0;
     }
 
-    const int nSpawnMonsterId = D2Common_11063(pRoom, nMonsterId);
+    const int nSpawnMonsterId = MONSTERS_GetMonsterIdForLevel(pRoom, nMonsterId);
     return MONSTERSPAWN_SpawnAtUnit(pGame, pUnit, nSpawnMonsterId, nAnimMode, nMaxSearchRings, nFlags);
 }
 
@@ -966,7 +966,7 @@ D2UnitStrc* __fastcall D2GAME_SpawnNormalMonster(D2UnkMonCreateStrc* pCreate)
                 }
                 nX+=nStepX;nY+=nStepY;
                 tagPOINT point;point.x=nX;point.y=nY;
-                if(PtInRect(&area,point) && (!bCheckTile || D2Common_10095(pRoom,nX,nY)==nAreaTile)
+                if(PtInRect(&area,point) && (!bCheckTile || DUNGEON_GetCoordListIndex(pRoom,nX,nY)==nAreaTile)
                     && MONSTERSPAWN_CanSpawnAtSpawnerExit(pCreate->nMonsterId,pRoom,nX,nY,1)
                     && (!COLLISION_CheckMaskWithSize(pRoom,nX,nY,pRecord2->nSizeX,nCollisionMask) || (pCreate->nFlags&0x80)))
                 {
@@ -989,7 +989,7 @@ D2UnitStrc* __fastcall D2GAME_SpawnNormalMonster(D2UnkMonCreateStrc* pCreate)
         if(pRecord->nMonStatsFlags[2]&gdwBitMasks[2]) bNeverCount=1;
         MONSTERREGION_RegisterSpawnedMonster(pCreate->pGame->pMonReg,pRoom,pMonster,bNeverCount);
         D2RoomCoordListStrc* pList=pCreate->pRoomCoordList;
-        if(!pList) pList=D2Common_10096(pRoom,nSpawnX,nSpawnY);
+        if(!pList) pList=DUNGEON_GetRoomCoordListAtSubtile(pRoom,nSpawnX,nSpawnY);
         SUNIT_SetMonsterVision(pMonster,pList);
         switch(pRecord->nAlign)
         {

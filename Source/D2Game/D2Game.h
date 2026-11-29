@@ -107,7 +107,7 @@ D2ObjectsTxt* __stdcall UNITS_GetObjectTxtRecordFromObject(D2UnitStrc* pUnit); /
 D2QualityItemDataTbl* __fastcall DATATBLS_GetQualityItemDataTables(); // 0x00636B10
 D2QualityItemsTxt* __stdcall DATATBLS_GetQualityItemsTxtRecord(int nIndex); // 0x00636B20
 D2RareAffixDataTbl* __fastcall DATATBLS_GetRareAffixDataTables(); // 0x00634250
-D2RoomCoordListStrc* __stdcall D2Common_10096(D2ActiveRoomStrc* pRoom, int nX, int nY); // 0x0061AD30
+D2RoomCoordListStrc* __stdcall DUNGEON_GetRoomCoordListAtSubtile(D2ActiveRoomStrc* pRoom, int nX, int nY); // 0x0061AD30
 D2ShrinesTxt* __stdcall UNITS_GetShrineTxtRecordFromObject(D2UnitStrc* pUnit); // 0x00621B70
 D2SkillStrc* __fastcall SKILLS_GetSkillById(D2UnitStrc* pUnit, int nSkillId, int nOwnerGUID); // 0x006439B0
 D2StatListStrc* __stdcall STATLIST_GetStatListFromUnitStateOrFlag(D2UnitStrc* pUnit, int nState, int nFlag); // 0x00625790
@@ -124,7 +124,7 @@ D2UnitStrc* __fastcall CUNIT_GetPathTargetUnit(D2UnitStrc* pUnit); // 0x004648F0
 D2UnitStrc* __fastcall D2GAME_CreateItemEx(D2GameStrc* pGame, D2ItemDropStrc* pItemDrop, int bUseSeed); // 0x00558D90
 D2UnitStrc* __fastcall MONSTERSPAWN_SpawnAtCoordinates(D2GameStrc* pGame, D2ActiveRoomStrc* pRoom, int nX, int nY, int nMonsterId, int nAnimMode, short nFlags); // 0x005B3090
 D2UnitStrc* __fastcall AIUTIL_SelectAiTargetWithCollisionCheck(D2GameStrc* pGame, D2UnitStrc* pUnit, int* pDistance, int* pInMeleeRange); // 0x005DDC30
-D2UnitStrc* __stdcall D2Common_10434(D2UnitStrc* pUnit, int a2); // 0x00623990
+D2UnitStrc* __stdcall UNITS_GetWeaponForSkill(D2UnitStrc* pUnit, int a2); // 0x00623990
 D2UnitStrc* __stdcall PATH_GetTargetUnit(D2DynamicPathStrc* pDynamicPath); // 0x00648BF0
 Room* __stdcall sub_00620BB0(Unit*); // 0x00620BB0
 D2ShrineDataStrc* __fastcall OBJRGN_GetShrineDataFromGame(D2GameStrc* pGame); // 0x00546FB0
@@ -315,13 +315,13 @@ int __stdcall COLLISION_RayTrace(D2ActiveRoomStrc* pRoom, D2CoordStrc* pBegin, D
 int __stdcall COMPOSIT_IsWeaponBowOrXBow(D2UnitStrc* pUnit); // 0x0064F460
 int __stdcall D2COMMON_10530_D2CheckStatlistFlagDMGRed(D2UnitStrc* pUnit); // 0x00625A20
 int __stdcall D2COMMON_11017_CheckUnitIfConsumeable(D2UnitStrc* pUnit, int bAllowDying); // 0x00645510
-int __stdcall D2COMMON_11018(D2UnitStrc* pUnit); // 0x00645590
-int __stdcall D2COMMON_11019(D2UnitStrc* pUnit); // 0x006455E0
+int __stdcall SKILLS_IsSelectableSoftCorpse(D2UnitStrc* pUnit); // 0x00645590
+int __stdcall SKILLS_IsFindItemCorpse(D2UnitStrc* pUnit); // 0x006455E0
 int __stdcall D2COMMON_11039_CheckWeaponIsMissileBased(D2UnitStrc* pUnit, int* pValue); // 0x00645F00
 int __stdcall D2COMMON_11068_GetCompInfo(D2UnitStrc* pMonster, int nComponent); // 0x006647C0
 int __stdcall DUNGEON_CheckMazeRoomOutdoorFlag(D2ActiveRoomStrc* ptRoom); // 0x0061ABB0
 int __stdcall SKILLS_EvaluateDm12(int nLevel, int nSkillId); // 0x00645B70
-int __stdcall D2Common_11050(D2UnitStrc* pUnit, int a2); // 0x0063E6B0
+int __stdcall MONSTERS_GetModeMissile(D2UnitStrc* pUnit, int a2); // 0x0063E6B0
 unsigned int __stdcall DATATBLS_GetExpRatio(int nLevel); // 0x00613E60
 int __stdcall DATATBLS_GetItemIdFromItemCode(unsigned int dwCode); // 0x00633680
 int __stdcall DATATBLS_GetMonsterLevelInArea(int nLevelId, unsigned char nDifficulty, int bExpansion); // 0x0061DCA0
@@ -498,8 +498,8 @@ void __fastcall SKILLS_RefreshPassivesAndPetLimits(D2UnitStrc* pUnit); // 0x0056
 void __fastcall SKILLS_ApplyAttackRateModifier(D2UnitStrc* pUnit, int nAttackRate); // 0x0056E520
 void __stdcall COLLISION_ResetMaskWithSize(D2ActiveRoomStrc* pRoom, int nX, int nY, int nUnitSize, unsigned short nMask); // 0x0064EBA0
 void __stdcall PATH_SetDist(D2DynamicPathStrc* pDynamicPath, unsigned char nDist); // 0x00648E40
-void __stdcall D2Common_10214(D2UnitStrc* pUnit); // 0x00649CA0
-void __stdcall D2Common_10216(D2DynamicPathStrc* pDynamicPath, int nX, int nY, int bSetBothDirections); // 0x00649EF0
+void __stdcall PATH_RefreshCollisionPattern(D2UnitStrc* pUnit); // 0x00649CA0
+void __stdcall PATH_SetDirectionToPoint(D2DynamicPathStrc* pDynamicPath, int nX, int nY, int bSetBothDirections); // 0x00649EF0
 void __stdcall STATLIST_RemoveStatListsOnDeath(D2UnitStrc* pUnit); // 0x00627540
 void __stdcall SERVER_CloseClientConnection(int nClientId); // 0x0052B570
 void __stdcall DATATBLS_GetSequenceEvent(D2AnimSeqTxt* pMonSeqTxt, int nSeqFramePoint, int* pEvent); // 0x006634C0

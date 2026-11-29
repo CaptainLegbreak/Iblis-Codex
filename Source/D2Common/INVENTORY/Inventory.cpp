@@ -299,7 +299,7 @@ int __stdcall INVENTORY_IsItemBodyLocFree(D2InventoryStrc* pInventory, D2UnitStr
 
 static int __stdcall INVENTORY_CheckHandSlotPlacement(D2UnitStrc* pUnit, int nOtherLoc, D2UnitStrc* pNewItem, D2UnitStrc* pLocItem, D2UnitStrc* pOtherItem);
 
-int __stdcall D2Common_10299(D2UnitStrc* pUnit, int nBodyLoc, D2UnitStrc* pItem, int bSkipRequirementCheck);
+int __stdcall INVENTORY_CanEquipItemAtBodyLoc(D2UnitStrc* pUnit, int nBodyLoc, D2UnitStrc* pItem, int bSkipRequirementCheck);
 
 static BOOL __stdcall INVENTORY_AreGridCellsFree(D2InventoryGridStrc* pInventoryGrid, int nX, int nY, unsigned char nItemWidth, unsigned char nItemHeight);
 
@@ -1747,7 +1747,7 @@ D2UnitStrc* __stdcall INVENTORY_GetItemFromBodyLoc(D2InventoryStrc* pInventory, 
 }
 
 // 0x0063BE30
-void __stdcall sub_0063BE30_Return(D2InventoryStrc* pInventory, int nBodyLoc){
+void __stdcall INVENTORY_OnBodyLocChanged(D2InventoryStrc* pInventory, int nBodyLoc){
 }
 
 // 0x0063BE40
@@ -3729,7 +3729,7 @@ inline D2MonStatsTxt* MONSTERS_GetMonStatsTxtRecordFromUnit(D2UnitStrc* pUnit)
 }
 
 // 0x0063E6B0
-int __stdcall D2Common_11050(D2UnitStrc* pUnit, int a2)
+int __stdcall MONSTERS_GetModeMissile(D2UnitStrc* pUnit, int a2)
 {
     if (a2)
     {
@@ -3834,7 +3834,7 @@ inline D2UnitStrc* __stdcall INVENTORY_GetNextItem(D2UnitStrc* pItem)
 }
 
 // 0x0063DE60
-int __stdcall D2Common_10299(D2UnitStrc* pUnit, int nBodyLoc, D2UnitStrc* pItem, int bSkipRequirementCheck)
+int __stdcall INVENTORY_CanEquipItemAtBodyLoc(D2UnitStrc* pUnit, int nBodyLoc, D2UnitStrc* pItem, int bSkipRequirementCheck)
 {
     if (!pUnit)
     {

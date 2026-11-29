@@ -442,7 +442,7 @@ static int __stdcall MONSTERMODE_ComputePath(int nPathType, D2AiParamStrc* pAiPa
     }
 
     PATH_SetType(pPath, nPathType);
-    D2Common_10142(pPath, pUnit, 0);
+    PATH_CalculatePath(pPath, pUnit, 0);
 
     if (PATH_GetNumberOfPathPoints(pPath))
     {
@@ -462,7 +462,7 @@ static int __stdcall MONSTERMODE_ComputePath(int nPathType, D2AiParamStrc* pAiPa
         UNITROOM_RefreshUnit(pUnit);
         pUnit->dwFlags |= UNITFLAG_DOUPDATE;
         PATH_SetType(pPath, PATHTYPE_WALL_FOLLOW);
-        D2Common_10142(pPath, pUnit, 0);
+        PATH_CalculatePath(pPath, pUnit, 0);
         return PATHTYPE_WALL_FOLLOW;
     }
 
@@ -772,7 +772,7 @@ int __fastcall MONSTERMODE_CreateMonsterMissile(D2GameStrc* pGame, D2UnitStrc* p
         return 0;
     }
 
-    const int nMissileId = D2Common_11050(pUnit, nParam);
+    const int nMissileId = MONSTERS_GetModeMissile(pUnit, nParam);
     if (nMissileId < 0)
     {
         return 0;
@@ -1405,7 +1405,7 @@ int __fastcall MONSTERMODE_StartAttackOrSkill(D2GameStrc* pGame, D2ModeChangeStr
             const int nBaseId = CUNIT_GetMonsterBaseId(pUnit);
             if (nBaseId >= 0 && nBaseId < sgptDataTables->nMonStatsTxtRecordCount && nBaseId == MONSTER_VULTURE1)
             {
-                D2Common_10142(pPath, pUnit, 0);
+                PATH_CalculatePath(pPath, pUnit, 0);
                 SUNIT_SetCombatMode(pGame, pUnit, pModeChange->nMode);
                 return 1;
             }
@@ -1413,7 +1413,7 @@ int __fastcall MONSTERMODE_StartAttackOrSkill(D2GameStrc* pGame, D2ModeChangeStr
             return 0;
         }
 
-        D2Common_10142(pPath, pUnit, 0);
+        PATH_CalculatePath(pPath, pUnit, 0);
     }
 
     SUNIT_SetCombatMode(pGame, pUnit, pModeChange->nMode);
@@ -1777,7 +1777,7 @@ int __fastcall MONSTERMODE_StartKnockback(D2GameStrc* pGame, D2ModeChangeStrc* p
         {
             PATH_SetDist(pPath, 10);
         }
-        D2Common_10142(pPath, pUnit, 0);
+        PATH_CalculatePath(pPath, pUnit, 0);
         SUNIT_SetCombatMode(pGame, pUnit, 13);
     }
 

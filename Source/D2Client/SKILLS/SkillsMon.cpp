@@ -99,7 +99,7 @@ void __stdcall PATH_SetTargetPos(D2DynamicPathStrc* pDynamicPath, unsigned short
 
 
 
-void __stdcall D2Common_10216(D2DynamicPathStrc* pPath, int nX, int nY, int bSetBothDirections);                            // 0x00649EF0
+void __stdcall PATH_SetDirectionToPoint(D2DynamicPathStrc* pPath, int nX, int nY, int bSetBothDirections);                            // 0x00649EF0
 
 void __stdcall MISSILE_SetStreamMissile(D2UnitStrc* pMissile, int nStreamMissile);                          // 0x0064A4E0
 
@@ -253,7 +253,7 @@ int __fastcall SKILLSMON_ChargeFrames(D2UnitStrc* pUnit, int nSkillId, int nSkil
     }
 
     D2UnitStrc* pTarget = PATH_GetTargetUnit(pPath);
-    if (pTarget && D2Common_10399(pTarget, pUnit) <= 1)
+    if (pTarget && UNITS_GetDistanceToOtherUnit(pTarget, pUnit) <= 1)
     {
         SKILLS_SetFlags(pSkill, 0);
         pUnit->dwFrameCountPrecise = pSkillsTxtRecord->dwParam[0] << 8;
@@ -280,7 +280,7 @@ int __fastcall SKILLSMON_ChargeFrames(D2UnitStrc* pUnit, int nSkillId, int nSkil
         const int nRate = STATLIST_UnitGetStatValue(pUnit, STAT_VELOCITYPERCENT, 0);
         PATH_SetVelocity(pPath, DATATBLS_ApplyRatio(nVelocity, nRate, 100), ".\\SKILLS\\SkillsMon.cpp", 0x466);
         PATH_SetType(pPath, 1);
-        D2Common_10142(pPath, pUnit, 0);
+        PATH_CalculatePath(pPath, pUnit, 0);
         SKILLS_SetFlags(pSkill, 1);
         return 1;
     }
@@ -1202,7 +1202,7 @@ int __fastcall SKILLSMON_StoreTargetInfo(D2UnitStrc* pUnit, int nSkillId, int nS
     if (pSkill)
     {
         D2UnitStrc* pTarget = CUNIT_GetPathTargetUnit(pUnit);
-        if (pTarget && D2COMMON_11018(pTarget))
+        if (pTarget && SKILLS_IsSelectableSoftCorpse(pTarget))
         {
             SKILLS_SetParam1(pSkill, CLIENTS_GetUnitX(pTarget));
             SKILLS_SetParam2(pSkill, CLIENTS_GetUnitY(pTarget));
@@ -1326,7 +1326,7 @@ int __fastcall SKILLSMON_StartStateList(D2UnitStrc* pUnit, int nSkillId, int nAr
 
     UNITS_SetAnimationFrame(pUnit, pSkillsTxtRecord->nSeqInput - 1);
     pUnit->dwFrameCountPrecise = 0x800;
-    D2COMMON_10476(pStatList, 7);
+    STATLIST_SetListExpireFrame(pStatList, 7);
     return 1;
 }
 

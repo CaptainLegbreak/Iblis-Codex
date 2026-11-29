@@ -1598,7 +1598,7 @@ int __fastcall SKILLS_SrvDo146_PeriodicRandomMissile(D2GameStrc* pGame, D2UnitSt
         nX += CLIENTS_GetUnitX(pUnit);
         nY = SEED_RollLimitedRandomNumber(pSeed, nMax) - nRange;
         nY += CLIENTS_GetUnitY(pUnit);
-        if (D2Common_11026(nX, nY, pUnit, 0x805))
+        if (SKILLS_TestLineToUnit(nX, nY, pUnit, 0x805))
         {
 // build: symbol ?COLLISION_GetRoomBySubTileCoordinates@* 0x00463740
             pRoom = COLLISION_GetRoomBySubTileCoordinates(pRoom, nX, nY);
@@ -1920,8 +1920,8 @@ void __fastcall AITHINK_Fn061_Hireable(D2GameStrc* pGame, D2UnitStrc* pUnit, D2A
         AITACTICS_WalkCloseToUnit(pGame, pUnit, 5);
         return;
     }
-    int nRegion = D2Common_10095(UNITS_GetRoom(pOwner), CLIENTS_GetUnitX(pOwner), CLIENTS_GetUnitY(pOwner));
-    if (D2Common_10095(UNITS_GetRoom(pUnit), CLIENTS_GetUnitX(pUnit), CLIENTS_GetUnitY(pUnit)) != nRegion)
+    int nRegion = DUNGEON_GetCoordListIndex(UNITS_GetRoom(pOwner), CLIENTS_GetUnitX(pOwner), CLIENTS_GetUnitY(pOwner));
+    if (DUNGEON_GetCoordListIndex(UNITS_GetRoom(pUnit), CLIENTS_GetUnitX(pUnit), CLIENTS_GetUnitY(pUnit)) != nRegion)
     {
         AITHINK_PetMove(pGame, pOwner, pUnit, 0, 1, 60, 0);
         return;

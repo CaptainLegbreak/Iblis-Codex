@@ -316,7 +316,7 @@ int __fastcall SKILLS_SrvSt33_FindPotion_GrimWard(D2GameStrc* pGame, D2UnitStrc*
         return 0;
     }
 
-    int nResult = D2COMMON_11018(pTarget);
+    int nResult = SKILLS_IsSelectableSoftCorpse(pTarget);
     if (!nResult || !STATES_CheckState(pTarget, STATE_CORPSE_NOSELECT))
     {
         return nResult;
@@ -378,7 +378,7 @@ D2UnitStrc* __fastcall OBJMODE_DropItemWithCodeAndQuality(D2GameStrc* pGame, D2U
 
 static inline int SKILLS_IsUnlootedCorpse(D2UnitStrc* pTarget)
 {
-    return pTarget && D2COMMON_11018(pTarget) && !STATES_CheckState(pTarget, STATE_CORPSE_NOSELECT);
+    return pTarget && SKILLS_IsSelectableSoftCorpse(pTarget) && !STATES_CheckState(pTarget, STATE_CORPSE_NOSELECT);
 }
 
 // 0x005D81C0
@@ -629,7 +629,7 @@ int __fastcall SKILLS_SrvSt34_FindItem(D2GameStrc* pGame, D2UnitStrc* pUnit, int
         return 0;
     }
 
-    return D2COMMON_11019(pTarget) != 0;
+    return SKILLS_IsFindItemCorpse(pTarget) != 0;
 }
 
 
@@ -651,7 +651,7 @@ int __fastcall SKILLS_SrvDoStageRoll(D2GameStrc* pGame, D2UnitStrc* pUnit, int n
         return 0;
     }
 
-    if (!D2COMMON_11019(pTarget))
+    if (!SKILLS_IsFindItemCorpse(pTarget))
     {
         return 0;
     }
@@ -754,7 +754,7 @@ int __fastcall SKILLS_SrvDo075_GrimWard(D2GameStrc* pGame, D2UnitStrc* pUnit, in
         return 0;
     }
 
-    if (!D2COMMON_11018(pTarget))
+    if (!SKILLS_IsSelectableSoftCorpse(pTarget))
     {
         return 0;
     }
@@ -1040,7 +1040,7 @@ int __fastcall SKILLS_SrvSt38_Whirlwind(D2GameStrc* pGame, D2UnitStrc* pUnit, in
         PATH_SetMoveTestCollisionMask(pPath, 0xC01);
         PATH_SetType(pPath, 7);
 
-        if (!D2Common_10142(pPath, pUnit, 0))
+        if (!PATH_CalculatePath(pPath, pUnit, 0))
         {
             SUNITMSG_QueueSkillStop(pUnit, nSkillId);
             PATH_SetMoveTestCollisionMask(pPath, nMask);
@@ -1746,7 +1746,7 @@ static int __stdcall SKILLS_SetVelocityForLeap(D2GameStrc* pGame, D2UnitStrc* pU
     }
 
     PATH_SetVelocity(pPath, nVelocity, ".\\SKILLS\\SkillBar.cpp", 0x6C2);
-    D2Common_10142(pPath, pUnit, 0);
+    PATH_CalculatePath(pPath, pUnit, 0);
     return 1;
 }
 
@@ -1813,7 +1813,7 @@ static int __stdcall SKILLS_ApplySandLeaperKnockback(D2GameStrc* pGame, int nX, 
     PATH_SetTargetPos(pPath, nX, nY);
     PATH_SetType(pPath, 8);
     PATH_SetDist(pPath, 5);
-    D2Common_10142(pPath, pUnit, 0);
+    PATH_CalculatePath(pPath, pUnit, 0);
     return 1;
 }
 

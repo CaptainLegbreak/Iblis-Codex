@@ -358,7 +358,7 @@ int __fastcall SKILLS_CltDoMissilePair(D2UnitStrc* pUnit, int nSkillId, int nSki
         return 0;
     }
 
-    D2Common_10216(pUnit->pDynamicPath, nX, nY, 0);
+    PATH_SetDirectionToPoint(pUnit->pDynamicPath, nX, nY, 0);
     for (int nCount = 2; nCount; --nCount)
     {
         int nMissile = nMissileA;
@@ -410,7 +410,7 @@ int __fastcall SKILLS_CltDoChargedMissile(D2UnitStrc* pUnit, int nSkillId, int n
         return 0;
     }
 
-    D2Common_10216(pUnit->pDynamicPath, nX, nY, 0);
+    PATH_SetDirectionToPoint(pUnit->pDynamicPath, nX, nY, 0);
     SKILLS_CltCreateSkillMissile(gaMissileVelocityCharged, nX, nY, nSkillId, nSkillLevel, pUnit, nMissile);
     SKILLS_SetInfernoFrames(pSkillsTxt, pUnit);
     return 1;
