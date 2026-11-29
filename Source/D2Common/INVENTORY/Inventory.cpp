@@ -183,7 +183,7 @@ void __stdcall ITEMS_GetDimensions(D2UnitStrc* pItem, unsigned char* pWidth, uns
 
 BOOL __stdcall INVENTORY_GetFreePosition(D2InventoryStrc* pInventory, D2UnitStrc* pItem, int nInventoryRecordId, int* pFreeX, int* pFreeY, unsigned char nPage); // 0x0063B850
 
-void __stdcall DATATBLS_GetInventoryGridInfo(int nInventoryRecordId, int nUnused, D2InventoryGridInfoStrc* pInventoryGridInfo); // 0x0065C1F0
+void __stdcall DATATBLS_GetInventoryGridInfo(int nInventoryRecordId, int nGroup, D2InventoryGridInfoStrc* pInventoryGridInfo); // 0x0065C1F0
 
 extern const signed char gaDirectionDeltaX[32]; // 0x006EA998
 
@@ -249,7 +249,7 @@ void __stdcall ITEMS_SetOwnerId(D2UnitStrc* pItem, int nOwnerGUID); // 0x00629ED
 
 int __stdcall INVENTORY_GetFreeBeltSlot(D2InventoryStrc* pInventory, D2UnitStrc* pItem, int* pFreeSlotId); // 0x0063C600
 
-void __stdcall DATATBLS_GetInventoryGridInfo(int nInventoryRecordId, int nUnused, D2InventoryGridInfoStrc* pInventoryGridInfo); // 0x0065C1F0
+void __stdcall DATATBLS_GetInventoryGridInfo(int nInventoryRecordId, int nGroup, D2InventoryGridInfoStrc* pInventoryGridInfo); // 0x0065C1F0
 
 static BOOL __stdcall INVENTORY_PlaceItemInGrid(D2InventoryStrc* pInventory, D2UnitStrc* pItem, int nXPos, int nYPos, int nInventoryGrid, int nInventoryRecordId); // 0x0063AFD0
 

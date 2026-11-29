@@ -69394,17 +69394,17 @@
     {
      "va": "0x0065C180",
      "length": 104,
-     "name": "?DATATBLS_GetInventoryRect@@YGXHHPAUD2Block0@@@Z"
+     "name": "?DATATBLS_GetInventoryRect@@YGXHHPAUD2InvRectStrc@@@Z"
     },
     {
      "va": "0x0065C1F0",
      "length": 117,
-     "name": "?DATATBLS_GetInventoryGridInfo@@YGXHHPAUD2Block1@@@Z"
+     "name": "?DATATBLS_GetInventoryGridInfo@@YGXHHPAUD2InventoryGridInfoStrc@@@Z"
     },
     {
      "va": "0x0065C270",
      "length": 131,
-     "name": "?DATATBLS_GetInventoryComponentGrid@@YGXHHPAUD2Block2@@H@Z"
+     "name": "?DATATBLS_GetInventoryComponentGrid@@YGXHHPAUD2InvCompGridStrc@@H@Z"
     },
     {
      "va": "0x0065C300",

@@ -10,9 +10,6 @@ struct D2Act00619DA0Strc;
 struct D2ActRoom00619DA0Strc;
 struct D2ActiveRoomStrc;
 struct D2BitBufferStrc;
-struct D2Block0;
-struct D2Block1;
-struct D2Block2;
 struct D2ClientStrc;
 struct D2CoordStrc;
 struct D2CubeMainTxt;
@@ -30,7 +27,10 @@ struct D2GfxLightStrc;
 struct D2HirelingInitStrc;
 struct D2HirelingTxt;
 struct D2HoverTextStrc;
+struct D2InvCompGridStrc;
 struct D2InvRectStrc;
+struct D2InventoryGridInfoStrc;
+struct D2InventoryTxt;
 struct D2InventoryNodeStrc;
 struct D2InventoryStrc;
 struct D2ItemDataTbl;
@@ -423,9 +423,9 @@ D2MonSoundsTxt* __stdcall DATATBLS_GetMonSoundsTxtRecordFromMonsterId(int nMonst
 int __stdcall UNITFINDS_TestUnit(D2UnitStrc* unit,D2UnitFindArgStrc* args); // 0x0065AA40
 D2TokRecord* __stdcall DATATBLS_GetCompositTxtRecord(int nComposit); // 0x0065B5E0
 D2TokRecord* __stdcall DATATBLS_GetArmTypeTxtRecord(int nId); // 0x0065B620
-void __stdcall DATATBLS_GetInventoryRect(int nId, int nGroup, D2Block0* pBlock); // 0x0065C180
-void __stdcall DATATBLS_GetInventoryGridInfo(int nId, int nGroup, D2Block1* pBlock); // 0x0065C1F0
-void __stdcall DATATBLS_GetInventoryComponentGrid(int nId, int nGroup, D2Block2* pBlock, int nEntry); // 0x0065C270
+void __stdcall DATATBLS_GetInventoryRect(int nInventoryRecordId, int nGroup, D2InvRectStrc* pInvRect); // 0x0065C180
+void __stdcall DATATBLS_GetInventoryGridInfo(int nInventoryRecordId, int nGroup, D2InventoryGridInfoStrc* pInventoryGridInfo); // 0x0065C1F0
+void __stdcall DATATBLS_GetInventoryComponentGrid(int nInventoryRecordId, int nGroup, D2InvCompGridStrc* pCompGrid, int nComponent); // 0x0065C270
 void __stdcall QUESTRECORD_ClearQuestState(D2BitBufferStrc* hQuestRecord, int nQuest, int nState); // 0x0065C3A0
 int __stdcall ITEMMODS_GetItemCharges(D2UnitStrc* pItem, int nSkillId, int nSkillLevel, int* pValue, D2StatListStrc** ppStatList); // 0x0065C820
 int __stdcall ITEMMODS_UpdateItemWithSkillCharges(D2UnitStrc* pItem, int nSkillId, int nSkillLevel, int nCharges); // 0x0065C940
