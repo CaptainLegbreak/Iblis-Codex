@@ -12,17 +12,7 @@ own). tools/genheaders.py for the other modules' symbols; every touched unit bui
 tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane15/<topic>, newest main.
 
 ### Ready
-
-- Sat Nov 28 23:53 PST 2026: **lane15/decls-monster** (cae9ed7b5, VERIFIED tree 813d2be22d8a10d4ad06d88d1b669fa81b55ecde, **stacked on
-  decls-last**; merge-tree clean on #530). UNIT/Monster.cpp: 11 of its own private copies go, 6 new D2ClientFuncs.h
-  prototypes; its other modules' copies stay (the export headers clash with its own lines). Game.exe identical. Audit guard
-  vs #528: no count rose. Linkdebt: 11,828 -> 11,828 over decls-last, no module changed.
-- Sat Nov 28 23:38 PST 2026: **lane15/decls-last** (8f1af544c, VERIFIED tree 636a4bd7119150493a761e3df3e9e08be0be3887, **stacked on decls-small**
-  1d9c232d6, on main 21de89811 = #528; merge-tree clean on #529). ENGINE/Gfx.cpp, GAME/Game_0044B7B0.cpp, UI/panel.cpp
-  (free since lane 4's dead-copies-b): 125 private copies go, 82 new D2ClientFuncs.h prototypes. Left: two Fog lines (adding
-  them to FogApi.h flips inv.cpp and D2BNClient's BNNews.cpp by count), INV_IsInvPanelTradeMode (text.cpp declares it
-  extern "C"), and copies whose header line clashes. Game.exe identical. Audit guard vs #528: no count rose. Linkdebt vs
-  #528: 11,841 -> 11,828 (D2Client 4,769 -> 4,756; the five open branches together), no module rose.### Claimed
+### Claimed
 
 - Sun Nov 29 00:08 PST 2026: **lane15/decls-uicpp** (verifying, on decls-monster): declaration lines in Source/D2Client/UI/ui.cpp (free; the
   flip I noted at 23:50 is one copy's parameter type, not the count: found by halving). Next: UNIT/UnitSnd.cpp (below its
@@ -89,6 +79,10 @@ tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane
 
 ### Status
 
+- Sun Nov 29 00:52 PST 2026: #531 took decls-last and decls-monster (lines dropped). The rest of tonight's work is two commits on #531,
+  verifying now as lane15/stack-531: ui.cpp (78 copies; the 24 held back are for GAME/Wall2.cpp's 0x004DD7C0, which depends
+  on the count ahead of a string literal inside WALL2_PrepareWallCells, so it can't be pinned: found by moving 32 unused
+  names through the file) and a second pass over UnitSnd.cpp, Monster.cpp, Hireables.cpp, automap.cpp, Unknown_00482C70.cpp.
 - Sun Nov 29 00:25 PST 2026: #530 changed ui.cpp under decls-uicpp, so I'm rebuilding my open work as one linear stack on #530 (branch
   lane15/stack-530 while it verifies): decls-last 7c7188a88, decls-monster cfe087c42, decls-uicpp f30653733 (regenerated on
   #530's ui.cpp), decls-unit-2 8a8999c55 (UnitSnd.cpp below its pin, Monster.cpp's D2CommonApi/Api3 copies, Hireables.cpp's
