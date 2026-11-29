@@ -1,0 +1,13 @@
+0x0052DAF0	GAME_VerifyGameListRequest	CCmd's 0x6A case tests it before GAME_HandleGameListRequest, like GAME_VerifyJoinAct
+0x00535E80	MONSTER_GetMonInteract	returns pMonsterData->pMonInteract (declarations spell it _GetMonInteract)
+0x0055B7E0	MONSTER_GetMonStatsTxtFromUnit	returns pMonsterData->pMonstatsTxt (declarations spell it _GetMonStatsTxtFromUnit)
+0x00573470	MONSTER_GetMonStats2Record	MonStats2.txt record of a monster id
+0x00573520	MONSTER_GetLevelId	the name D2Game.h already uses
+0x0058EE80	AIGENERAL_GetCurrentAiCommandFromUnit	the name three files already use
+0x005947E0	ACT1Q5_IsUnitGUIDInList	tests a GUID against one of act 1 quest 5's two GUID lists
+0x005A0180	MONSTERUNIQUE_CheckMonTypeFlag	the name 22 call sites already use
+0x005DCF70	AIUTIL_FindTargetInAdjacentActiveRooms	searches the active rooms next to the unit (AIUTIL_FindTargetInAdjacentRooms, 0x5DCE60, is the other search)
+0x005EDC40	AITHINK_InitializeNpcBarb	gaAiTable entry 127 (NpcBarb) init slot
+0x005EE5C0	AITHINK_InitializeNihlathak	gaAiTable entry 128 (Nihlathak) init slot
+0x005EF310	AITHINK_InitializeBaalThrone	gaAiTable entry 134 (BaalThrone) init slot
+0x005F2460	AITHINK_Fn019_Swarm	gaAiTable entry 19's think function, between PantherWoman (18) and Scarab (20)
