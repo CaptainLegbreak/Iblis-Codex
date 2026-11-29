@@ -2128,9 +2128,9 @@ void __fastcall GAME_CalcCdKeyChecksum(char* szKey, unsigned int* pChecksum)
 
 struct D2ActiveRoomStrc;
 
-extern "C" { unsigned int gSlotFirst; } // 0x00799300
+extern "C" unsigned int gSlotFirst; // 0x00799300
 
-extern "C" { unsigned int gSlotSecond; } // 0x00799304
+extern "C" unsigned int gSlotSecond; // 0x00799304
 
 void __fastcall WINMAIN_SetExitApplication(int nValue); // 0x0044B880
 
