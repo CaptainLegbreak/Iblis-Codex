@@ -1010,11 +1010,11 @@ void __stdcall COMCALLBACK_RemoveTableString(Unicode* pText)
     D2_ASSERT(UNICODE_StrLen(pText) < 500, 0x300);
     const Unicode* pPattern = D2LANG_GetStringFromTblIndex(0xF9A);
     const int nPatternLength = UNICODE_StrLen(pPattern);
-    Unicode* pFound = sub_00526940_FindSubstring(pText, pPattern);
+    Unicode* pFound = UNICODE_FindSubstring(pText, pPattern);
     while (pFound && pFound[nPatternLength].wChar)
     {
         memmove(pFound, &pFound[nPatternLength + 1], (UNICODE_StrLen(pFound) - nPatternLength) * sizeof(Unicode));
-        pFound = sub_00526940_FindSubstring(pText, pPattern);
+        pFound = UNICODE_FindSubstring(pText, pPattern);
     }
 }
 

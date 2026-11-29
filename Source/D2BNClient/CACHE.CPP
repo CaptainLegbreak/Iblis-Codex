@@ -132,7 +132,7 @@ static inline unsigned int CACHE_Crc32(const void* pData, unsigned int nSize)
 }
 
 // 0x00518E60
-static void sub_00518E60_DecryptBlock(unsigned int* pData, unsigned int nLength, unsigned int dwKey)
+static void CACHE_DecryptBlock(unsigned int* pData, unsigned int nLength, unsigned int dwKey)
 {
     unsigned int dwSeed = 0xEEEEEEEE;
     nLength >>= 2;
@@ -147,7 +147,7 @@ static void sub_00518E60_DecryptBlock(unsigned int* pData, unsigned int nLength,
 }
 
 // 0x00518EC0
-static void sub_00518EC0_EncryptBlock(unsigned int* pData, unsigned int nLength, unsigned int dwKey)
+static void CACHE_EncryptBlock(unsigned int* pData, unsigned int nLength, unsigned int dwKey)
 {
     unsigned int dwSeed = 0xEEEEEEEE;
     unsigned int nCount = nLength >> 2;
@@ -234,7 +234,7 @@ static inline void sub_H08_ClearBlockEntry(D2CacheBlockEntryStrc* pBlockTable, u
 }
 
 // 0x005191D0
-static void sub_005191D0_DeleteHashEntries(const char* szName)
+static void CACHE_DeleteHashEntries(const char* szName)
 {
     int nIndex;
     while ((nIndex = CACHE_FindHashEntry(szName, 0)) != -1)
@@ -432,7 +432,7 @@ int __cdecl CACHE_LoadCache()
             goto error;
         }
 
-        sub_00518E60_DecryptBlock((unsigned int*)gpCacheHashTable, nHashSize, CACHE_HashString(3, "(hash table)"));
+        CACHE_DecryptBlock((unsigned int*)gpCacheHashTable, nHashSize, CACHE_HashString(3, "(hash table)"));
 
         nBlockSize = gpCacheHeader->nBlockTableSize;
         if (nBlockSize < 0x400)
@@ -461,7 +461,7 @@ int __cdecl CACHE_LoadCache()
             goto error;
         }
 
-        sub_00518E60_DecryptBlock((unsigned int*)gpCacheBlockTable, nBlockSize, CACHE_HashString(3, "(block table)"));
+        CACHE_DecryptBlock((unsigned int*)gpCacheBlockTable, nBlockSize, CACHE_HashString(3, "(block table)"));
         goto loaded;
 
 error:
@@ -579,7 +579,7 @@ int __fastcall CACHE_LoadCachedFile(const char* szName,D2FileTimeStrc* time,void
  if(block>=gpCacheHeader->nBlockTableSize) archiveError=1;
  else if(sub_00519920_ReadEntry(szName,time,data,size,block,&archiveError,&fileError)) goto unlock;
  if(archiveError){BNDOWNLOAD_LogPrintf(gszCorruptCache,archiveError);CACHE_ResetCache();}
- else {BNDOWNLOAD_LogPrintf(gszCorruptFile,szName,fileError);sub_005191D0_DeleteHashEntries(szName);}
+ else {BNDOWNLOAD_LogPrintf(gszCorruptFile,szName,fileError);CACHE_DeleteHashEntries(szName);}
  if(*data){SMemFree(*data,gszCacheFile,0x2DE,0);*data=0;}*size=0;
 unlock: gtCacheLock.Leave();return !fileError&&!archiveError;
 }
@@ -597,7 +597,7 @@ int __fastcall CACHE_WriteCachedFile(const char* szName, const void* pData, unsi
 
     int nError = 0;
     gtCacheLock.Enter();
-    sub_005191D0_DeleteHashEntries(szName);
+    CACHE_DeleteHashEntries(szName);
 
     const unsigned int nNeeded = nSize + 0x144;
     unsigned int nBlock = 0;
@@ -761,7 +761,7 @@ int __fastcall CACHE_WriteCachedFile(const char* szName, const void* pData, unsi
         unsigned int* pBuffer = (unsigned int*)SMemAlloc(nHashBytes > nBlockBytes ? nHashBytes : nBlockBytes, ".\\CACHE.CPP", 0x391, 0);
         SetFilePointer(ghCacheFile, gpCacheHeader->dwHashOffset, 0, 0);
         memcpy(pBuffer, gpCacheHashTable, nHashBytes);
-        sub_00518EC0_EncryptBlock(pBuffer, nHashBytes, CACHE_HashString(3, "(hash table)"));
+        CACHE_EncryptBlock(pBuffer, nHashBytes, CACHE_HashString(3, "(hash table)"));
         gpCacheHeader->dwHashCrc = CACHE_Crc32(pBuffer, nHashBytes);
         WriteFile(ghCacheFile, pBuffer, nHashBytes, &nCount, 0);
         if (nCount != nHashBytes)
@@ -773,7 +773,7 @@ int __fastcall CACHE_WriteCachedFile(const char* szName, const void* pData, unsi
 
         SetFilePointer(ghCacheFile, gpCacheHeader->dwBlockOffset, 0, 0);
         memcpy(pBuffer, gpCacheBlockTable, nBlockBytes);
-        sub_00518EC0_EncryptBlock(pBuffer, nBlockBytes, CACHE_HashString(3, "(block table)"));
+        CACHE_EncryptBlock(pBuffer, nBlockBytes, CACHE_HashString(3, "(block table)"));
         gpCacheHeader->dwBlockCrc = CACHE_Crc32(pBuffer, nBlockBytes);
         WriteFile(ghCacheFile, pBuffer, nBlockBytes, &nCount, 0);
         SMemFree(pBuffer, ".\\CACHE.CPP", 0x3AB, 0);
