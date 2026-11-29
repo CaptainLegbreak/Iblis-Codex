@@ -4953,7 +4953,7 @@ void __cdecl CHATDLG_DestroyCreateControls()
 
 extern "C" int __cdecl atoi(const char* szString); // 0x00681EBB
 
-extern D2WinControlStrc* gpEditBox_00798C3C; // 0x00798C3C
+extern D2WinControlStrc* gpLevelDiffEdit; // 0x00798C3C
 
 // 0x00443360
 int __cdecl CHATDLG_GetMaxPlayers()
@@ -4968,7 +4968,7 @@ int __cdecl CHATDLG_GetMaxPlayers()
 int __cdecl CHATDLG_GetLevelRange()
 {
     char szText[5];
-    const Unicode* pText = D2Win_10077_EDITBOX_GetText(gpEditBox_00798C3C);
+    const Unicode* pText = D2Win_10077_EDITBOX_GetText(gpLevelDiffEdit);
     UNICODE_ToUtf8(szText, pText, 5);
     return atoi(szText);
 }
@@ -5006,13 +5006,13 @@ int __stdcall CHATDLG_DecrementMaxPlayers(int nArg)
 int __stdcall CHATDLG_IncrementLevelRange(int nArg)
 {
     char szText[5];
-    const Unicode* pText = D2Win_10077_EDITBOX_GetText(gpEditBox_00798C3C);
+    const Unicode* pText = D2Win_10077_EDITBOX_GetText(gpLevelDiffEdit);
     UNICODE_ToUtf8(szText, pText, 5);
     int nValue = atoi(szText);
     if (nValue < 0x63)
         ++nValue;
     sprintf(gszLevelDiffText, gszFormatD, nValue);
-    sub_004FFE10_SetTextA(gpEditBox_00798C3C, gszLevelDiffText);
+    sub_004FFE10_SetTextA(gpLevelDiffEdit, gszLevelDiffText);
     return 1;
 }
 
@@ -5020,13 +5020,13 @@ int __stdcall CHATDLG_IncrementLevelRange(int nArg)
 int __stdcall CHATDLG_DecrementLevelRange(int nArg)
 {
     char szText[5];
-    const Unicode* pText = D2Win_10077_EDITBOX_GetText(gpEditBox_00798C3C);
+    const Unicode* pText = D2Win_10077_EDITBOX_GetText(gpLevelDiffEdit);
     UNICODE_ToUtf8(szText, pText, 5);
     int nValue = atoi(szText);
     if (nValue > 0)
         --nValue;
     sprintf(gszLevelDiffText, gszFormatD, nValue);
-    sub_004FFE10_SetTextA(gpEditBox_00798C3C, gszLevelDiffText);
+    sub_004FFE10_SetTextA(gpLevelDiffEdit, gszLevelDiffText);
     return 1;
 }
 
@@ -5071,7 +5071,7 @@ D2WinControlStrc* gpCreateButton;                                               
 
 extern D2WinControlStrc* gpCreateName;                                                             // 0x00798C2C
 
-extern D2WinControlStrc* gpEditBox_00798C3C;                                                                // 0x00798C3C
+extern D2WinControlStrc* gpLevelDiffEdit;                                                                // 0x00798C3C
 
 // 0x00443630
 void __cdecl CHATDLG_UpdateCreateButton()
@@ -5112,7 +5112,7 @@ void __cdecl CHATDLG_UpdateCreateButton()
 
         if (sub_00500960_IsPressed(gpLevelDiffCheck))
         {
-            pText = D2Win_10077_EDITBOX_GetText(gpEditBox_00798C3C);
+            pText = D2Win_10077_EDITBOX_GetText(gpLevelDiffEdit);
             UNICODE_ToAscii(szText, pText, 3);
             if (strlen(szText) && atoi(szText) >= 0)
                 bLevel = 1;
@@ -5902,7 +5902,7 @@ void __cdecl CHATDLG_LoadLevelRestriction()
         return;
     }
     SStrPrintf(szText, 4, gszFormatD, nValue);
-    EDITBOX_SetAnsiText((D2WinEditBoxStrc*)gpEditBox_00798C3C, szText);
+    EDITBOX_SetAnsiText((D2WinEditBoxStrc*)gpLevelDiffEdit, szText);
     BUTTON_SetIsPressed(static_cast<D2WinButtonStrc*>(gpLevelDiffCheck), 1);
     CHATDLG_UpdateLevelControls();
 }
