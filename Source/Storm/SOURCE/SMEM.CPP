@@ -77,7 +77,6 @@ typedef void (__stdcall* SMEMDUMPCALLBACK)(void* pParam, const char* szText);
 extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(D2CriticalSectionStrc* pLock); // 0x006CC210
 
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(D2CriticalSectionStrc* pLock); // 0x006CC1FC
-void __stdcall SErrReportResourceLeak(const char* szName); // 0x0041D1E0
 
 // 0x00411620
 static __declspec(noreturn) void FatalMemoryError(unsigned int nError, const char* szFile, int nLine)

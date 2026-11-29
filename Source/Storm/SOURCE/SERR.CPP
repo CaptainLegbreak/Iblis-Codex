@@ -38,16 +38,7 @@ extern "C" __declspec(dllimport) int __stdcall TerminateProcess(void*,unsigned i
 extern "C" void __cdecl __debugbreak();
 extern "C" int __cdecl vsprintf(char* buffer, const char* format, char* args); // 0x00682DA1
 extern "C" char* __cdecl strpbrk(const char* szString, const char* szCharSet);                              // 0x00686990
-extern "C" int __cdecl SStrPrintf(char* szDest, unsigned int nMaxCount, const char* szFormat, ...); // 0x00413A40
 
-void* __fastcall StormGetInstance();                                                                           // 0x0041BEF0
-unsigned int __stdcall SStrLen(const char* szString); // 0x00413750
-unsigned int __stdcall SStrCopy(char* szDest, const char* szSource, unsigned int nDestSize); // 0x004135D0
-unsigned int __stdcall SStrPack(char* szDest, const char* szSource, unsigned int nDestSize); // 0x00413800
-char* __stdcall SStrChrR(const char*,char); // 0x004134D0
-extern "C" int __stdcall SMemFree(void* pMemory, const char* szFile, int nLine, unsigned int dwFlags); // 0x00412650
-extern "C" void __stdcall SMemZero(void* pLocation, unsigned int nLength); // 0x0041D300
-int __stdcall SRegLoadValue(const char* szKeyName, const char* szValueName, unsigned int nFlags, unsigned long* pValue); // 0x00414F10
 void* __cdecl SMsgGetDefaultWindow(); // 0x00420310
 
 void __cdecl LockErrorState(); // 0x0041C1A0

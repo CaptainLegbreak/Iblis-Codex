@@ -22,14 +22,6 @@ extern "C" void* __cdecl _alloca(unsigned int nSize);
 
 extern "C" void* __stdcall SMemAlloc(unsigned int nSize, const char* szFile, int nLine, unsigned int dwFlags); // 0x00413020
 
-extern "C" int __stdcall SMemFree(void* pMemory, const char* szFile, int nLine, unsigned int dwFlags); // 0x00412650
-
-void* __stdcall SMemReAlloc(void* pLocation, unsigned int nSize, const char* szFile, int nLine, unsigned int nFlags); // 0x004133D0
-
-int __stdcall SMemCmp(void* pLocation1, void* pLocation2, unsigned int nSize); // 0x0041D200
-
-void __stdcall SMemFill(void* pLocation, unsigned int nLength, unsigned char nFillWith); // 0x0041D2C0
-
 extern unsigned int gaCrc32Table[256]; // 0x00708448
 
 struct D2StormNodeListStrc
@@ -154,8 +146,6 @@ inline void* operator new(unsigned int, void* pPlace) throw()
 }
 
 struct D2StormBigStrc;
-void __stdcall SBigNew(D2StormBigStrc** ppBig);                                                             // 0x00423950
-void __stdcall SBigDel(D2StormBigStrc* pBig);                                                               // 0x00424E40
 
 // A big number handle that owns its SBig.
 struct BigNum

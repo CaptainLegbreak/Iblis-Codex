@@ -154,10 +154,7 @@ extern "C" int __cdecl _strnicmp(const char* szString1, const char* szString2, u
 extern "C" long __cdecl strtol(const char* szString, char** ppEnd, int nRadix); // 0x0068676E
 extern "C" unsigned long __cdecl strtoul(const char* szString, char** ppEnd, int nRadix); // 0x006867B2
 
-extern "C" int __stdcall SMemFree(void* pMemory, const char* szFile, int nLine, unsigned int dwFlags); // 0x00412650
 extern "C" void* __stdcall SMemAlloc(unsigned int nSize, const char* szFile, int nLine, unsigned int dwFlags); // 0x00413020
-extern "C" void __stdcall SMemZero(void* pDst, unsigned int nSize); // 0x0041D300
-void* __fastcall StormGetInstance(); // 0x0041BEF0
 void __stdcall SErrSetLastError(unsigned int dwErrCode); // 0x0041C340
 
 extern "C" const char gszDelete[]; // 0x006CC824

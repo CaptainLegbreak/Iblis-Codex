@@ -53,8 +53,6 @@ struct D2TargaHeaderStrc
 
 struct D2PaletteColorStrc { unsigned char red, green, blue, alpha; };
 
-extern "C" void __stdcall SMemZero(void* destination, unsigned int size); // 0x0041D300
-
 #pragma pack(push, 1)
 
 struct D2TgaFieldsStrc
@@ -153,8 +151,6 @@ struct D2BmpInfoHeaderStrc
 
 extern "C" void* __stdcall SMemAlloc(unsigned int nSize, const char* szFile, int nLine, unsigned int dwFlags); // 0x00413020
 
-extern "C" int __stdcall SMemFree(void* pMemory, const char* szFile, int nLine, unsigned int dwFlags); // 0x00412650
-
 
 
 static int IsSupportedTgaHeader(const D2TgaFieldsStrc* pHeader); // 0x006C50D0
@@ -192,10 +188,6 @@ static unsigned int __stdcall sub_006C59C0_CopyPixels(BYTE* out, D2CopyStackArg 
 
 
 
-int __stdcall SFileGetFileSize(void* hFile, unsigned int* pdwFileSizeHigh); // 0x00416370
-
-int __stdcall SFileReadFile(void* hFile, void* pBuffer, int nToRead, int* pnRead, void* pOverlapped); // 0x0041B050
-
 static void __cdecl CompressPcxRow(unsigned char** ppDest, unsigned char** ppSource, int nCount);
 
 
@@ -230,10 +222,6 @@ static int __stdcall EncodeTgaFile(void* hFile, const unsigned char* pPixels, co
 int __stdcall SBmpSaveImageEx(char* szFile, unsigned char* pPalette, unsigned char* pPixels, int nWidth, int nHeight, int nBits, int nPitch); // 0x006C6CB0
 
 typedef void* (__stdcall* SBMPALLOCPROC)(unsigned int nSize);
-
-int __stdcall SFileCloseFile(void* pArg); // 0x004198D0
-
-int __stdcall SFileOpenFile(const char* szFileName, void** phFile); // 0x00419980
 
 
 // build: base-profile
