@@ -2645,15 +2645,6 @@ long __stdcall sub_M106_Emit_0051DC70(long* pTime)
 // bEncrypt: the original reloads it from its stack slot on each SetKey call and frees ebx before that loop; a plain parameter stays in ebx.
 struct D2CDKeyInfoStrc;
 
-struct D2CDKeyInfoStrc
-{
-    unsigned int dwKeyLength;
-    unsigned int dwProductValue;
-    unsigned int f_8;
-    unsigned int f_C;
-    unsigned int dwHash[5];
-};
-
 int __cdecl BNCLIENT_IsExpansion(); // 0x0051BEC0
 
 int __fastcall BNSEND_BuildCDKeyInfoForSlot(D2CDKeyInfoStrc* pInfo, unsigned int dwClientToken, int nSlot); // 0x0051E340
