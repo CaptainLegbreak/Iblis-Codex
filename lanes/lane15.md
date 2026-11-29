@@ -100,7 +100,11 @@ tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane
   disagreements whose callers' bytes depend on the narrow type.
 ### Claimed
 
-- Sun Nov 29 06:42:46 PST 2026: **lane15/d2common-free** (bf270c5ef on #540, full build running): D2Common COLLISN/Collisn.cpp,
+- Sun Nov 29 06:58:00 PST 2026: **lane15/d2game-rest** (0bae2b5d5, on #540 with d2game-quests rebased under it as 416dbb308; full build
+  running): D2Game PLAYER/PartyScreen.cpp, SKILLS/SkillAma.cpp, Unknown_00570420/00596BB0/0059F440/005D1080/005FD850.cpp;
+  11 lines (exactly 42 names) appended to D2GameFuncs.h, so the two branches add 64; three D2Game.h lines take their
+  definitions' prototypes. Next: post both, then a fresh busy list for whatever has been freed.
+- Sun Nov 29 06:42:46 PST 2026: **lane15/d2common-free** (bf270c5ef on #540, VERIFIED, pushed; linkdebt baseline building): D2Common COLLISN/Collisn.cpp,
   DATATBLS/HoradricCube.cpp, DRLG/OutJung.cpp, ENVIRONMENT/Env.cpp, UNITS/UnitRoom.cpp, Unknown_0063F690.cpp,
   Unknown_00681000.cpp; 19 lines (exactly 64 names) appended to D2CommonInternal.h. Next: D2Game's other free folders
   (root files, SKILLS, PLAYER), each held to a count that leaves every includer equal.
