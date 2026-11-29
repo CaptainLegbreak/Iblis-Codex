@@ -31,8 +31,6 @@ void __stdcall DWALL_DrawCellTiles(D2ViewCellStrc* pCell, int nArg, D2ViewStrc* 
 
 int __stdcall TILE_ShadowTileDraw(D2TileLibraryEntryStrc* pTile, int nXPos, int nYPos, int eDrawMode, int nScreenPanels); // 0x004F6980
 
-extern D2DataTablesStrc* sgptDataTables; // 0x00744304
-
 extern int gnEnvironLevelId; // 0x007C8C7C
 
 extern int gnEnvironSoundHandle; // 0x007C8C80
