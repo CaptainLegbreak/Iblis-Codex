@@ -445,7 +445,6 @@ extern D2GuidStrc gDeviceGuid_0096F3AC; // 0x0096F3AC
 
 extern D2ComObjectStrc* gpDirect3D3; // 0x00970E64
 
-extern D2DDrawSurfaceStrc* gpDevice_00970E68; // 0x00970E68
 
 void __fastcall sub_006BBCE0_Run(int a, int b, int c); // 0x006BBCE0
 
@@ -507,7 +506,6 @@ unsigned int gadwColors[256]; // 0x009702C0
 
 unsigned short gawColors16[256]; // 0x0096FA80
 
-extern D2DDSurfaceStrc* gpSurface_00970E6C; // 0x00970E6C
 
 struct D2Device006B2030Strc;
 
@@ -528,13 +526,12 @@ extern int gbVideoUp; // 0x00970E40
 
 extern int gnVideoState; // 0x00970E44
 
-extern D2ComObjectStrc* gpPrimarySurface; // 0x00970E68
+extern D2DDSurfaceStrc* gpPrimarySurface; // 0x00970E68
 
-typedef long (__stdcall* D2DDFlipFn)(D2ComObjectStrc* pThis, D2ComObjectStrc* pTarget, unsigned long dwFlags);
 
 D2PaletteTableStrc gPaletteView; // 0x0096F280
 
-extern D2ComObjectStrc* gpRenderSurface; // 0x00970E6C
+extern D2DDSurfaceStrc* gpRenderSurface; // 0x00970E6C
 
 extern D2ComObjectStrc* gpInterface; // 0x00970E70
 
@@ -586,8 +583,6 @@ struct D2Object006BADC0Strc;
 
 struct D2Cache006BA830Strc;
 
-struct D2ComObject006B3420Strc;
-
 extern "C" __declspec(dllimport) long __stdcall RegCreateKeyExA(void* hKey, const char* szSubKey, unsigned long nReserved, char* szClass, unsigned long nOptions, unsigned long samDesired, void* pSecurity, void** phkResult, unsigned long* pDisposition); // 0x006CC004
 
 extern "C" __declspec(dllimport) long __stdcall RegCloseKey(void* hKey); // 0x006CC030
@@ -621,35 +616,8 @@ extern D2Cache006BA830Strc gtTextureCache3; // 0x00970F00
 
 extern void* ghRenderWindow; // 0x007C9140
 
-struct D2ComObject006B3420Strc
-{
-    virtual void __stdcall Unused00() = 0;
-    virtual void __stdcall Unused04() = 0;
-    virtual void __stdcall Unused08() = 0;
-    virtual void __stdcall Unused0C() = 0;
-    virtual void __stdcall Unused10() = 0;
-    virtual void __stdcall Unused14() = 0;
-    virtual long __stdcall CreateSurface(D2DDSurfaceDesc2Strc* pDesc, D2ComObject006B3420Strc** ppSurface, void* pOuter) = 0;
-    virtual void __stdcall Unused1C() = 0;
-    virtual void __stdcall Unused20() = 0;
-    virtual void __stdcall Unused24() = 0;
-    virtual void __stdcall Unused28() = 0;
-    virtual void __stdcall Unused2C() = 0;
-    virtual void __stdcall Unused30() = 0;
-    virtual void __stdcall Unused34() = 0;
-    virtual void __stdcall Unused38() = 0;
-    virtual void __stdcall Unused3C() = 0;
-    virtual void __stdcall Unused40() = 0;
-    virtual void __stdcall Unused44() = 0;
-    virtual void __stdcall Unused48() = 0;
-    virtual void __stdcall Unused4C() = 0;
-    virtual void __stdcall Unused50() = 0;
-    virtual long __stdcall SetDisplayMode(unsigned int nWidth, unsigned int nHeight, unsigned int nBpp, unsigned int nRefresh, unsigned int dwFlags) = 0;
-};
-
 extern "C" const char gszEmptyAssertText; // 0x006CC837
 
-extern D2ComObject006B3420Strc* gpPrimary_00970E68; // 0x00970E68
 
 extern int gnRenderHeight; // 0x007C913C
 
@@ -657,13 +625,9 @@ void __fastcall D3DCORE_SaveVideoConfig(int nRender, int nDevice); // 0x006B2F60
 
 struct D2ComObject006B3730Strc;
 
-struct D2Surface006B3570Strc;
-
 struct D2GammaRampStrc;
 
 struct D2ComObjectVtbl006B3730Strc;
-
-struct D2Surface006B3570VtableStrc;
 
 struct D2VideoKeyStrc;
 
@@ -682,7 +646,6 @@ extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 
 
 extern int gnRenderHeight; // 0x007C913C
 
-extern D2DDSurfaceStrc* gpSurface_00970E6C; // 0x00970E6C
 
 struct D2ComObjectVtbl006B3730Strc
 {
@@ -705,23 +668,6 @@ extern D2ComObject006B3730Strc* gpDDraw4_00970E60; // 0x00970E60
 extern D2DDPixelFormatStrc gtWantedDDFormat_0074C024; // 0x0074C024
 
 extern const unsigned char gabIidTexture[16]; // 0x006FF478
-
-struct D2Surface006B3570VtableStrc
-{
-    void* unk_00[25];
-    int (__stdcall* Lock)(D2Surface006B3570Strc*, void*, D2DDSurfaceDesc2Strc*, unsigned int, void*);
-    void* unk_68[6];
-    int (__stdcall* Unlock)(D2Surface006B3570Strc*, void*);
-};
-
-struct D2Surface006B3570Strc
-{
-    D2Surface006B3570VtableStrc* lpVtbl;
-};
-
-extern D2Surface006B3570Strc* gpPrimarySurface_00970E68; // 0x00970E68
-
-extern D2Surface006B3570Strc* gpRenderSurface_00970E6C; // 0x00970E6C
 
 
 
@@ -1089,9 +1035,9 @@ unsigned int __cdecl D3DCORE_GetMaskedFlags()
 int __cdecl D3DCORE_FlipPrimary()
 {
     if (gpGfxSettings->bVSync)
-        ((D2DDFlipFn)gpPrimarySurface->lpVtbl[11])(gpPrimarySurface, 0, 1);
+        gpPrimarySurface->lpVtbl->Flip(gpPrimarySurface, 0, 1);
     else
-        ((D2DDFlipFn)gpPrimarySurface->lpVtbl[11])(gpPrimarySurface, 0, 9);
+        gpPrimarySurface->lpVtbl->Flip(gpPrimarySurface, 0, 9);
     return 1;
 }
 
@@ -1327,13 +1273,13 @@ void __cdecl D3DCORE_ReleaseResources()
 
     if (gpRenderSurface)
     {
-        ((D2ComReleaseFn)gpRenderSurface->lpVtbl[2])(gpRenderSurface);
+        gpRenderSurface->lpVtbl->Release(gpRenderSurface);
         gpRenderSurface = 0;
     }
 
     if (gpPrimarySurface)
     {
-        ((D2ComReleaseFn)gpPrimarySurface->lpVtbl[2])(gpPrimarySurface);
+        gpPrimarySurface->lpVtbl->Release(gpPrimarySurface);
         gpPrimarySurface = 0;
     }
 
@@ -1444,12 +1390,12 @@ void __fastcall D3DCORE_SetGamma(int nGamma)
 int __fastcall D3DCORE_GetBackBuffer(unsigned char* pDst)
 {
     D2DDSurfaceDesc2Strc tDesc = { sizeof(D2DDSurfaceDesc2Strc) };
-    if (!gpSurface_00970E6C)
+    if (!gpRenderSurface)
     {
         return 0;
     }
 
-    long hResult = gpSurface_00970E6C->lpVtbl->Lock(gpSurface_00970E6C, 0, &tDesc, 0x11, 0);
+    long hResult = gpRenderSurface->lpVtbl->Lock(gpRenderSurface, 0, &tDesc, 0x11, 0);
     if (hResult)
     {
         D3DCORE_LogDDrawError("Lock failed!", hResult);
@@ -1474,7 +1420,7 @@ int __fastcall D3DCORE_GetBackBuffer(unsigned char* pDst)
         pSrcRow += nPitch;
     }
 
-    hResult = gpSurface_00970E6C->lpVtbl->Unlock(gpSurface_00970E6C, 0);
+    hResult = gpRenderSurface->lpVtbl->Unlock(gpRenderSurface, 0);
     if (hResult)
     {
         D3DCORE_LogDDrawError("Unlock failed!", hResult);
@@ -1511,7 +1457,7 @@ int __fastcall D3DCORE_CreateMemoryTexture(D2DDSurfaceStrc** ppSurface, D2D3DTex
 // 0x006B3800
 void __cdecl D3DCORE_Flush()
 {
-    D2Surface006B3570Strc* pSurface = gpRenderSurface_00970E6C ? gpRenderSurface_00970E6C : gpPrimarySurface_00970E68;
+    D2DDSurfaceStrc* pSurface = gpRenderSurface ? gpRenderSurface : gpPrimarySurface;
     D2DDSurfaceDesc2Strc desc;
     desc.dwSize = sizeof(desc);
     memset((char*)&desc + sizeof(desc.dwSize), 0, sizeof(desc) - sizeof(desc.dwSize));
@@ -2099,11 +2045,11 @@ void __cdecl D3DCORE_FlushAndFlip()
     D3DCORE_Flush();
     if (gpGfxSettings->bVSync)
     {
-        gpDevice_00970E68->lpVtbl->Flip(gpDevice_00970E68, 0, 1);
+        gpPrimarySurface->lpVtbl->Flip(gpPrimarySurface, 0, 1);
     }
     else
     {
-        gpDevice_00970E68->lpVtbl->Flip(gpDevice_00970E68, 0, 9);
+        gpPrimarySurface->lpVtbl->Flip(gpPrimarySurface, 0, 9);
     }
 }
 
@@ -2171,11 +2117,11 @@ void __fastcall D3DCORE_OpenSmackCutscene(int a, int b, int c)
         D3DCORE_Flush();
         if (gpGfxSettings->bVSync)
         {
-            gpDevice_00970E68->lpVtbl->Flip(gpDevice_00970E68, 0, 1);
+            gpPrimarySurface->lpVtbl->Flip(gpPrimarySurface, 0, 1);
         }
         else
         {
-            gpDevice_00970E68->lpVtbl->Flip(gpDevice_00970E68, 0, 9);
+            gpPrimarySurface->lpVtbl->Flip(gpPrimarySurface, 0, 9);
         }
         sub_006BBCE0_Run(a, b, c);
         gbD3DBusy = 0;
@@ -2478,8 +2424,6 @@ struct D2Object006BADC0Strc;
 
 struct D2Cache006BA830Strc;
 
-struct D2ComObject006B3420Strc;
-
 
 extern "C" __declspec(dllimport) long __stdcall RegCreateKeyExA(void* hKey, const char* szSubKey, unsigned long nReserved, char* szClass, unsigned long nOptions, unsigned long samDesired, void* pSecurity, void** phkResult, unsigned long* pDisposition); // 0x006CC004
 
@@ -2531,7 +2475,6 @@ extern int gbVideoUp; // 0x00970E40
 extern int gnVideoState; // 0x00970E44
 
 
-extern D2ComObject006B3420Strc* gpPrimary_00970E68; // 0x00970E68
 
 
 
@@ -2585,8 +2528,8 @@ extern D2ComObjectStrc* gpInterface_00970E78; // 0x00970E78
 void __cdecl D3D_ReleaseGridBuffer(); // 0x006B9150
 int gbVideoUp; // 0x00970E40
 int gnVideoState; // 0x00970E44
-D2ComObjectStrc* gpPrimarySurface; // 0x00970E68
-D2ComObjectStrc* gpRenderSurface; // 0x00970E6C
+D2DDSurfaceStrc* gpPrimarySurface; // 0x00970E68
+D2DDSurfaceStrc* gpRenderSurface; // 0x00970E6C
 D2ComObjectStrc* gpInterface; // 0x00970E70
 Gamma* gpGammaControl; // 0x00970E74
 D2ComObjectStrc* gpViewport; // 0x00970E7C
