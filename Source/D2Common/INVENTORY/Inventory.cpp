@@ -101,9 +101,9 @@ struct D2BeltsTxt;
 
 extern D2DataTablesStrc* sgptDataTables; // 0x00744304
 
-extern "C" int __fastcall sub_0045ADF0_GetX(D2UnitStrc* pItem); // 0x0045ADF0
+int __fastcall CLIENTS_GetUnitX(D2UnitStrc* pUnit); // 0x0045ADF0
 
-extern "C" int __fastcall sub_0045AE20_GetY(D2UnitStrc* pItem); // 0x0045AE20
+int __fastcall CLIENTS_GetUnitY(D2UnitStrc* pUnit); // 0x0045AE20
 
 void __stdcall ITEMS_GetDimensions(D2UnitStrc* pItem, unsigned char* pWidth, unsigned char* pHeight, const char* szSource, int nLine); // 0x006286C0
 
@@ -535,8 +535,8 @@ static void __stdcall INVENTORY_UnlinkGridItem(D2InventoryGridStrc* pGrid, int b
     {
         if (bMultiCell)
         {
-            const int nX = sub_0045ADF0_GetX(pItem);
-            const int nY = sub_0045AE20_GetY(pItem);
+            const int nX = CLIENTS_GetUnitX(pItem);
+            const int nY = CLIENTS_GetUnitY(pItem);
             unsigned char nWidth;
             unsigned char nHeight;
             ITEMS_GetDimensions(pItem, &nWidth, &nHeight, &gszInventorySource_006EA918, SIZE_LINE);
@@ -551,8 +551,8 @@ static void __stdcall INVENTORY_UnlinkGridItem(D2InventoryGridStrc* pGrid, int b
         }
         else
         {
-            const int nX = sub_0045ADF0_GetX(pItem);
-            const int nY = sub_0045AE20_GetY(pItem);
+            const int nX = CLIENTS_GetUnitX(pItem);
+            const int nY = CLIENTS_GetUnitY(pItem);
             pGrid->ppItems[nX + nY * pGrid->nGridWidth] = 0;
         }
     }

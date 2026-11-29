@@ -108,7 +108,7 @@ void __stdcall PATH_SetRoom(D2DynamicPathStrc* pPath, D2ActiveRoomStrc* pRoom); 
 
 void __stdcall PATH_GetTargetTypeAndGUID(D2DynamicPathStrc* pPath, int* pUnitType, int* pUnitGUID); // 0x00648BB0
 
-void __stdcall PATH_SetTargetUnit(D2DynamicPathStrc* pPath, D2UnitStrc* pTargetUnit); // 0x00648B90
+extern "C" void __stdcall PATH_SetPathTarget(D2DynamicPathStrc* pDynamicPath, D2UnitStrc* pUnit); // 0x00648B90
 
 D2SkillStrc* __fastcall SKILLS_GetLeftSkillFromSkillList(D2SkillListStrc* pSkillList); // 0x00643930
 
@@ -339,7 +339,7 @@ void __stdcall UNITS_StoreOwner(D2UnitStrc* pUnit, D2UnitStrc* pOwner);
 
 #define DEX_MUL 5
 
-int __stdcall PATH_GetFootprintCollisionMask(D2DynamicPathStrc* pPath); // 0x00648C10
+unsigned int __stdcall PATH_GetFootprintCollisionMaskExported(D2DynamicPathStrc* pDynamicPath); // 0x00648C10
 
 int __stdcall STATLIST_GetMaxManaFromUnit(D2UnitStrc* pUnit); // 0x00625D60
 
@@ -986,7 +986,7 @@ int __fastcall UNITS_GetCollisionMask(D2UnitStrc* ptUnit)
         return COLLIDE_WALL;
 
     default:
-        return PATH_GetFootprintCollisionMask(ptUnit->pDynamicPath);
+        return PATH_GetFootprintCollisionMaskExported(ptUnit->pDynamicPath);
     }
 }
 
@@ -1075,7 +1075,7 @@ void __stdcall UNITS_SetTargetUnitForDynamicUnit(D2UnitStrc* ptUnit, D2UnitStrc*
 {
     D2_ASSERT(ptUnit, 2220);
     D2_ASSERT((ptUnit->dwUnitType == UNIT_PLAYER) || (ptUnit->dwUnitType == UNIT_MONSTER) || (ptUnit->dwUnitType == UNIT_MISSILE), 2222);
-    PATH_SetTargetUnit(ptUnit->pDynamicPath, pTargetUnit);
+    PATH_SetPathTarget(ptUnit->pDynamicPath, pTargetUnit);
 }
 
 // 0x00620C70
@@ -1108,7 +1108,7 @@ void __stdcall UNITS_SetTargetUnitForPlayerOrMonster(D2UnitStrc* ptUnit, D2UnitS
     D2_ASSERT(ptUnit, 2268);
     D2_ASSERT((ptUnit->dwUnitType == UNIT_PLAYER) || (ptUnit->dwUnitType == UNIT_MONSTER), 2270);
 
-    PATH_SetTargetUnit(ptUnit->pDynamicPath, pTargetUnit);
+    PATH_SetPathTarget(ptUnit->pDynamicPath, pTargetUnit);
 }
 
 // 0x00620D80
