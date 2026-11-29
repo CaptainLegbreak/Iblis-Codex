@@ -1,6 +1,7 @@
 #include "D2Net.h"
 
 #include "D2GameServer.h"
+#include "D2GameApi.h"
 
 struct D2NetLockStrc;
 
@@ -19,8 +20,6 @@ struct D2Net52BE10Strc
     char unk0x00[0xD0];
     char aData[4];
 };
-
-extern int gdwGlobal_00882D14; // 0x00882D14
 
 extern "C" const char* gData_00730F84[15] = { // 0x00730F84
     "English",

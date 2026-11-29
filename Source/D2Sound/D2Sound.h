@@ -68,3 +68,9 @@ float __stdcall D2SOUNDSMP_DecibelsToScale(float fRoom); // 0x00516670
 void __fastcall D2SOUNDSMP_InitWaveFormat(D2WaveFormatStrc* pFormat, int nChannels); // 0x00516720
 void __fastcall D2SOUNDUTIL_ListAddHead(D2SoundNodeStrc** ppList, void* pData); // 0x00516950
 void __fastcall D2SOUNDUTIL_ListRemove(D2SoundNodeStrc** ppList, void* pData); // 0x00516980
+extern int gnSoundMode; // 0x008817AC
+extern int gnMasterVolume; // 0x008817B0
+extern int gnMusicVolume; // 0x008817B4
+extern int gnPositionalBias; // 0x008817B8
+extern int gnNpcSpeech; // 0x008817BC
+extern int gnOptionsMusic; // 0x008817C0

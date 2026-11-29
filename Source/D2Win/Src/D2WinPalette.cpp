@@ -25,19 +25,11 @@ extern const char gszD2WinPaletteSourceFile[]; // 0x006DC828
 
 unsigned char gabStandardColorsPalette[39]; // 0x007D563C
 
-extern unsigned char gabDarkenPalette[256]; // 0x0081E468
-
-extern unsigned char gabRedPaletteMap[256]; // 0x0081E568
-
 extern tagPALETTEENTRY gatRGBAPalette[256]; // 0x0081E668
 
 extern D2Palette256Strc gatShadowsLightGammaPalette[49]; // 0x0081EA68
 
 
-
-extern unsigned char gabLuminancePalette[65536]; // 0x00821B68
-
-extern unsigned char gabDarkBlendPalette[65536]; // 0x00831B68
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(); // 0x006CC260
 
@@ -55,11 +47,7 @@ D2Palette256Strc gatStandardShiftsPalette[13]; // 0x007D5668
 unsigned char gabPaletteRemap[256]; // 0x007D6368
 unsigned char gabScreenPalette[65536]; // 0x007DE468
 D2TransPaletteStrc gatTransPalette[3]; // 0x007EE468
-extern unsigned char gabDarkenPalette[256]; // 0x0081E468
-extern unsigned char gabRedPaletteMap[256]; // 0x0081E568
 extern D2Palette256Strc gatShadowsLightGammaPalette[49]; // 0x0081EA68
-extern unsigned char gabLuminancePalette[65536]; // 0x00821B68
-extern unsigned char gabDarkBlendPalette[65536]; // 0x00831B68
 
 // 0x004FB010
 void __cdecl PALETTE_ApplyPaletteTables()

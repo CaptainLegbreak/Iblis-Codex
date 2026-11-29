@@ -252,3 +252,5 @@ struct D2LaunchSlotStrc
 };
 
 typedef unsigned int size_t;
+int __fastcall MAINMENUS_ReadPaletteFiles(const char* szFile1, const char* szFile2); // 0x0042F2E0
+extern "C" void __cdecl MAINMENUS_ConfigureLanguageLayout(); // 0x00432EF0
