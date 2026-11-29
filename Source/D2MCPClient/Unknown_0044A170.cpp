@@ -1004,7 +1004,6 @@ int __fastcall WINMAIN_HandleMcpMotd(const unsigned char* pPacket, unsigned int 
         ((D2McpCallback)gpfnMcpMotdCallback)(pPacket[1], nSize - 2, pPacket + 2);
     return 1;
 }
-extern "C" void __cdecl sub_0044AFC0(); // 0x0044AFC0
 
 extern "C" const char* gData_0070ECC0[15] = { // 0x0070ECC0
     "English",
@@ -1042,7 +1041,7 @@ D2McpPacketHandler gpfnMcpPacketHandlers[26] = { // 0x0070ED00
     (D2McpPacketHandler)&sub_0044AEC0_McpIncoming0E,
     (D2McpPacketHandler)&sub_0044AF10_McpIncoming0F,
     (D2McpPacketHandler)&WINMAIN_HandleMcpServerAddress,
-    (D2McpPacketHandler)&sub_0044AFC0,
+    (D2McpPacketHandler)&sub_0044AFC0_ReceiveChunk,
     (D2McpPacketHandler)&WINMAIN_HandleMcpMotd,
     0,
     (D2McpPacketHandler)&WINMAIN_HandleMcpCreateQueue,

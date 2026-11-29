@@ -185,7 +185,6 @@ D2NPCMessageTableStrc gpAct3Q2NpcMessages[13] = { // 0x0073F1A0
 
 void __fastcall QUESTS_ResetPlayerGUIDCount(D2QuestGUIDStrc* pQuestGUID); // 0x00545300
 
-void __fastcall sub_005B7FE0_EmptyCallback(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg); // 0x005B7FE0
 
 void __fastcall ACT3Q2_Callback03_ChangedLevel(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg); // 0x005B7FF0
 
@@ -231,7 +230,7 @@ int __fastcall ACT3Q2_UnitIterate_StatusCyclerEx(D2GameStrc* pGame, D2UnitStrc* 
 }
 
 // 0x005B7FE0
-void __cdecl sub_005B7FE0_Nop()
+void __fastcall sub_005B7FE0_Nop(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg)
 {
 }
 
@@ -367,7 +366,7 @@ void __fastcall ACT3Q2_InitQuestData(D2QuestDataStrc* pQuestData)
     pQuestData->pCallback[11] = ACT3Q2_Callback11_ScrollMessage;
     pQuestData->pCallback[3] = ACT3Q2_Callback03_ChangedLevel;
     pQuestData->pCallback[13] = ACT3Q2_Callback13_PlayerStartedGame;
-    pQuestData->pCallback[10] = sub_005B7FE0_EmptyCallback;
+    pQuestData->pCallback[10] = sub_005B7FE0_Nop;
     pQuestData->pCallback[4] = ACT3Q2_Callback04_ItemPickedUp;
 
     D2Act3Quest2Strc* pQuestDataEx = (D2Act3Quest2Strc*)FOG_AllocPool(pQuestData->pGame->pMemoryPool, sizeof(D2Act3Quest2Strc), "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a3q2.cpp", 923, 0);
