@@ -514,8 +514,6 @@ struct D2MonsterDataStrc;
 struct D2HotkeyStrc;
 
 
-struct D2PacketRecord6Strc;
-
 struct D2GSPacketSrv40;
 
 struct D2GSPacket91Strc;
@@ -539,16 +537,6 @@ enum D2C_CA2Constants
 
 
 
-
-struct D2PacketRecord6Strc
-{
-    unsigned char nHeader;
-    unsigned char unk0x01;
-    unsigned char unk0x02;
-    unsigned char unk0x03;
-    unsigned char unk0x04;
-    unsigned char unk0x05;
-};
 
 #include "D2GSPacketSrv40.h"
 
@@ -584,7 +572,7 @@ void __fastcall sub_004B9210(D2GSPacketSrv50* pPacket); // 0x004B9210
 
 void __fastcall NPCMENU_FlagNpcEntries(D2GSPacket91Strc* pPacket); // 0x004B3510
 
-void __fastcall SKILLS_ClearUnitActionState(D2PacketRecord6Strc* pPacket); // 0x004C51B0
+void __fastcall SKILLS_ClearUnitActionState(D2PacketSize06Strc* pPacket); // 0x004C51B0
 
 
 
@@ -2503,9 +2491,9 @@ void __fastcall SCMD_HandleAssignHotkey(const D2GSPacketSrv7B* pPacket)
 }
 
 // 0x0045E910
-void __fastcall SCMD_HandleUseScroll(const D2PacketRecord6Strc* pPacket)
+void __fastcall SCMD_HandleUseScroll(const D2PacketSize06Strc* pPacket)
 {
-    D2PacketRecord6Strc tPacket = *pPacket;
+    D2PacketSize06Strc tPacket = *pPacket;
     SKILLS_ClearUnitActionState(&tPacket);
 }
 
