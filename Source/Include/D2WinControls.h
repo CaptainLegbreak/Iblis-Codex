@@ -33,9 +33,8 @@ struct D2WinTextBoxLineStrc
     D2WinTextBoxLineStrc* pNext; // 0x1C
 };
 
-struct D2WinTextBoxStrc
+struct D2WinTextBoxStrc : D2WinControlStrc
 {
-    D2WinControlStrc controlHeader; // 0x00
     int nTextInsetX; // 0x40
     int nTextInsetY; // 0x44
     D2WinTextBoxLineStrc* pFirstLine; // 0x48
@@ -57,9 +56,8 @@ struct D2WinTextBoxStrc
     int nLineSpacing; // 0xA8
 };
 
-struct D2WinEditBoxStrc
+struct D2WinEditBoxStrc : D2WinControlStrc
 {
-    D2WinControlStrc controlHeader; // 0x00
     int nTextInsetX; // 0x40
     int nTextInsetY; // 0x44
     int nMaxLength; // 0x48
@@ -80,9 +78,8 @@ struct D2WinEditBoxStrc
     int bMouseSelecting; // 0x280
 };
 
-struct D2WinButtonStrc
+struct D2WinButtonStrc : D2WinControlStrc
 {
-    D2WinControlStrc controlHeader; // 0x00
     unsigned int dwButtonFlags; // 0x40
     int bIsPressed; // 0x44
     int bIsCallbackPending; // 0x48
@@ -99,9 +96,8 @@ struct D2WinButtonStrc
     int nStringId; // 0x270
 };
 
-struct D2WinAccountListStrc
+struct D2WinAccountListStrc : D2WinControlStrc
 {
-    D2WinControlStrc controlHeader; // 0x00
     D2WinAccountListDataStrc* pDataList; // 0x40
     D2WinAccountListDataStrc* pSelectedDataEntry; // 0x44
     int nFirstDrawnEntry; // 0x48
@@ -110,9 +106,8 @@ struct D2WinAccountListStrc
     int nTextColor; // 0x54
 };
 
-struct D2WinScrollBarStrc
+struct D2WinScrollBarStrc : D2WinControlStrc
 {
-    D2WinControlStrc controlHeader; // 0x00
     int bIsUpperArrowPressed; // 0x40
     int bIsLowerArrowPressed; // 0x44
     int nMaxSteps; // 0x48
@@ -123,9 +118,8 @@ struct D2WinScrollBarStrc
     D2WinMsgHandler field_5C; // 0x5C
 };
 
-struct D2WinListStrc
+struct D2WinListStrc : D2WinControlStrc
 {
-    D2WinControlStrc controlHeader; // 0x00
     int eFont; // 0x40
     int field_44; // 0x44
     int field_48; // 0x48
@@ -139,9 +133,8 @@ struct D2WinListStrc
     D2WinListDataStrc* pSelectedDataEntry; // 0x68
 };
 
-struct D2WinImageStrc
+struct D2WinImageStrc : D2WinControlStrc
 {
-    D2WinControlStrc controlHeader; // 0x00
     int nFrame; // 0x40
     int eDrawMode; // 0x44
     D2WinImageClickRectStrc* pClickRect; // 0x48
@@ -149,9 +142,8 @@ struct D2WinImageStrc
     int field_50; // 0x50
 };
 
-struct D2WinAnimImageStrc
+struct D2WinAnimImageStrc : D2WinControlStrc
 {
-    D2WinControlStrc controlHeader; // 0x00
     D2AnimatedImageDescriptor* pAnimatedImageDescriptor; // 0x40
     int nAnimSpeed; // 0x44
     unsigned long dwStartTickCount; // 0x48
@@ -162,9 +154,8 @@ struct D2WinAnimImageStrc
     int bIsRunning; // 0x5C
 };
 
-struct D2WinSmackStrc
+struct D2WinSmackStrc : D2WinControlStrc
 {
-    D2WinControlStrc controlHeader; // 0x00
     char szFileName[256]; // 0x40
     int field_140; // 0x140
     int field_144; // 0x144
@@ -172,16 +163,14 @@ struct D2WinSmackStrc
     int nMovieY; // 0x14C
 };
 
-struct D2WinTimerStrc
+struct D2WinTimerStrc : D2WinControlStrc
 {
-    D2WinControlStrc controlHeader; // 0x00
     unsigned int nTimeout; // 0x40
     unsigned int dwTickCount; // 0x44
 };
 
-struct D2WinImage2Strc
+struct D2WinImage2Strc : D2WinControlStrc
 {
-    D2WinControlStrc controlHeader; // 0x00
     int nFrame; // 0x40
     int eDrawMode; // 0x44
     D2WinImageClickRectStrc* pClickRect; // 0x48

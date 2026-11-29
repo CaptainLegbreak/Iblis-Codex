@@ -2371,7 +2371,7 @@ const char* __stdcall D2Win_10161(int nClass, int nLevel, int bExpansion, int bS
 // 0x00506910
 int __stdcall SMACK_Decode(D2WinSmackStrc* pSmack, const char* szFileName, int nVersion)
 {
-    D2_ASSERT(pSmack->controlHeader.eType == D2WIN_SMACK, 0x53);
+    D2_ASSERT(pSmack->eType == D2WIN_SMACK, 0x53);
     strncpy(pSmack->szFileName, szFileName, 0x100);
     WINDOW_CloseSmacker(&pSmack->field_140);
     WINDOW_DecodeSmacker(pSmack->szFileName, (unsigned char*)&pSmack->field_140, nVersion);
@@ -2383,7 +2383,7 @@ int __stdcall SMACK_Decode(D2WinSmackStrc* pSmack, const char* szFileName, int n
 // 0x00506990
 int __stdcall SMACK_DeleteFile(D2WinSmackStrc* pSmack)
 {
-    D2_ASSERT(pSmack->controlHeader.eType == D2WIN_SMACK, 0x66);
+    D2_ASSERT(pSmack->eType == D2WIN_SMACK, 0x66);
     WINDOW_CloseSmacker(&pSmack->field_140);
     if (!gbSmackKeepFile)
         DeleteFileA(pSmack->szFileName);
@@ -2393,9 +2393,9 @@ int __stdcall SMACK_DeleteFile(D2WinSmackStrc* pSmack)
 // 0x005069F0
 int __stdcall SMACK_SetCoordinates(D2WinSmackStrc* pSmack, int nX, int nY)
 {
-    D2_ASSERT(pSmack->controlHeader.eType == D2WIN_SMACK, 0x7B);
-    pSmack->controlHeader.nImageX = nX;
-    pSmack->controlHeader.nImageY = nY;
+    D2_ASSERT(pSmack->eType == D2WIN_SMACK, 0x7B);
+    pSmack->nImageX = nX;
+    pSmack->nImageY = nY;
     pSmack->nMovieX = nX;
     pSmack->nMovieY = nY;
     return 1;
