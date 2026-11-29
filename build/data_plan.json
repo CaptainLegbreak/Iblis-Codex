@@ -144245,7 +144245,7 @@
    "file": "Source/D2Direct3D/Src/d3dCore.cpp",
    "form": "declared",
    "fwd": null,
-   "head": "extern const Guid gGammaGuid = ",
+   "head": "extern const D2GuidStrc gGammaGuid = ",
    "model": {
     "k": "struct",
     "members": [
