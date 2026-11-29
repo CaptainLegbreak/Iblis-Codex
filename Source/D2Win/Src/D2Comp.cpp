@@ -724,21 +724,21 @@ void __fastcall D2COMP_InitGfxData(D2CompositeUnitStrc* pCompositeUnit, D2GfxDat
     D2CofDataStrc* pCofData = D2COMP_GetCofData(pGfxInfo, pCompositeUnit->nUnitIndex, pCompositeUnit->nMode, gadwWClassTokens[pCompositeUnit->nWClassTokenIndex]);
     D2_ASSERT(pCofData, 0x506);
 
-    const unsigned char* pLayer = (const unsigned char*)pCofData + 0x1C;
+    const D2CofLayerStrc* pLayer = pCofData->pLayers;
     for (unsigned int i = 0; i < pCofData->nLayers; ++i)
     {
         D2_ASSERT(nComponent < 16, 0x50E);
-        if (pLayer[0] == nComponent)
+        if (pLayer->nComponent == nComponent)
         {
             pGfxData->nUnitType = pGfxData->nUnitIndex >= 7;
             pGfxData->dwModeToken = gadwModeTokens[pGfxData->nMode];
             D2_ASSERT(pGfxData->dwArmorType, 0x51F);
             unsigned int dwHitClass = 0;
-            D2COMP_CopyTokenPadded((char*)&dwHitClass, (const char*)pLayer + 5);
+            D2COMP_CopyTokenPadded((char*)&dwHitClass, pLayer->szWeaponClass);
             pGfxData->dwWClassToken = dwHitClass;
             break;
         }
-        pLayer += 9;
+        ++pLayer;
     }
 
     D2_ASSERT(pGfxData->dwComponentToken, 0x52B);
