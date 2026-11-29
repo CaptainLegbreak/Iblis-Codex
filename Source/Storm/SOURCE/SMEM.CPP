@@ -50,17 +50,6 @@ extern int gnLeakReportMode;                                                    
 static void __stdcall ReportHeapError(const char* szFile, int nLine, unsigned int nError); // 0x004117A0
 static void FreeBlock(D2SMemHeapStrc* pHeap, D2SMemBlockStrc* pBlock); // 0x00411AA0
 
-struct SMEMHEAPDETAILS;
-struct SMEMBLOCKDETAILS
-{
-    unsigned int size;
-    void* pMemory;
-    int bAllocated;
-    int bValid;
-    unsigned int nDataSize;
-    unsigned int nHeaderSize;
-    unsigned int unk_18;
-};
 extern "C" const char szSMemFindNextBlock[]; // 0x006CED04
 extern "C" const char szSMemFindNextHeap[]; // 0x006CED18
 extern "C" const char szSMemAlloc[]; // 0x006CEDCC
@@ -527,7 +516,7 @@ extern "C" int __stdcall SMemFree(void* pMemory, const char* szFile, int nLine, 
 }
 
 // 0x00412710
-unsigned int __stdcall SMemGetHeapByCaller(const char* szFile, int nLine)
+extern "C" unsigned int __stdcall SMemGetHeapByCaller(const char* szFile, int nLine)
 {
     if (!gbHeapInitialized)
     {
@@ -1132,7 +1121,7 @@ static void __stdcall CalcBlockSize(unsigned int* pTotal, unsigned int* pPadding
 }
 
 // 0x004122F0
-int __stdcall SMemFindNextBlock(unsigned int hHeap, void* pMemory, void** ppBlock, SMEMBLOCKDETAILS* pInfo)
+extern "C" int __stdcall SMemFindNextBlock(unsigned int hHeap, void* pMemory, void** ppBlock, SMEMBLOCKDETAILS* pInfo)
 {
     if (!gbHeapInitialized)
     {
@@ -1215,7 +1204,7 @@ int __stdcall SMemFindNextBlock(unsigned int hHeap, void* pMemory, void** ppBloc
 }
 
 // 0x004124B0
-int __stdcall SMemFindNextHeap(unsigned int hPrev, unsigned int* phNext, SMEMHEAPDETAILS* pInfo)
+extern "C" int __stdcall SMemFindNextHeap(unsigned int hPrev, unsigned int* phNext, SMEMHEAPDETAILS* pInfo)
 {
     if (!gbHeapInitialized)
     {

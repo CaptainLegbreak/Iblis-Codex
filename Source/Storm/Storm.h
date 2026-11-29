@@ -556,19 +556,7 @@ struct D2SCompLinkStrc
     }
 };
 
-struct SMEMHEAPDETAILS
-{
-    unsigned int size;
-    unsigned int hHeap;
-    char szName[0x104];
-    int nLine;
-    unsigned int dwUnk110;
-    unsigned int dwSizeA;
-    unsigned int dwSizeB;
-    unsigned int dwUnk11C;
-    unsigned int nBlocks;
-    unsigned int dwSizeC;
-};
+#include "SMemDetails.h"
 
 struct D2Storm408ElemStrc
 {

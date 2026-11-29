@@ -10496,21 +10496,6 @@
      "va": "0x006CB400",
      "length": 1
     }
-   ],
-   "flags": [
-    "/nologo",
-    "/c",
-    "/TP",
-    "/Zl",
-    "/Z7",
-    "/Gy",
-    "/MT",
-    "/O2",
-    "/Oy-",
-    "/Ob1",
-    "/Gd",
-    "/EHsc",
-    "/GS-"
    ]
   },
   {
@@ -14855,21 +14840,6 @@
      "va": "0x006CAA70",
      "length": 17
     }
-   ],
-   "flags": [
-    "/nologo",
-    "/c",
-    "/TP",
-    "/Zl",
-    "/Z7",
-    "/Gy",
-    "/MT",
-    "/O2",
-    "/Oy-",
-    "/Ob1",
-    "/Gd",
-    "/GS-",
-    "/EHsc"
    ]
   },
   {
@@ -21820,21 +21790,6 @@
      "length": 22,
      "name": "TEXT_KeyDownMsg"
     }
-   ],
-   "flags": [
-    "/nologo",
-    "/c",
-    "/TP",
-    "/Zl",
-    "/Z7",
-    "/Gy",
-    "/MT",
-    "/O2",
-    "/Oy-",
-    "/Ob1",
-    "/Gd",
-    "/EHsc",
-    "/GS-"
    ]
   },
   {
@@ -24618,21 +24573,6 @@
      "va": "0x004B5C60",
      "length": 1828
     }
-   ],
-   "flags": [
-    "/nologo",
-    "/c",
-    "/TP",
-    "/Zl",
-    "/Z7",
-    "/Gy",
-    "/MT",
-    "/O2",
-    "/Oy-",
-    "/Ob1",
-    "/Gd",
-    "/EHsc",
-    "/GS-"
    ]
   },
   {
@@ -25241,21 +25181,6 @@
   {
    "file": "Source/D2Client/Unknown_004BABF0.cpp",
    "rank": 0,
-   "flags": [
-    "/nologo",
-    "/c",
-    "/TP",
-    "/Zl",
-    "/Z7",
-    "/Gy",
-    "/MT",
-    "/O2",
-    "/Oy-",
-    "/Ob1",
-    "/Gd",
-    "/EHsc",
-    "/GS-"
-   ],
    "functions": [
     {
      "va": "0x004BABE0",
@@ -25642,41 +25567,11 @@
      "length": 138,
      "name": "??0EditBoxWrapper@@QAE@HHHHHGHH@Z"
     }
-   ],
-   "flags": [
-    "/nologo",
-    "/c",
-    "/TP",
-    "/Zl",
-    "/Z7",
-    "/Gy",
-    "/MT",
-    "/O2",
-    "/Oy-",
-    "/Ob1",
-    "/Gd",
-    "/EHsc",
-    "/GS-"
    ]
   },
   {
    "file": "Source/D2Client/Unknown_004BBE10.cpp",
    "rank": 0,
-   "flags": [
-    "/nologo",
-    "/c",
-    "/TP",
-    "/Zl",
-    "/Z7",
-    "/Gy",
-    "/MT",
-    "/O2",
-    "/Oy-",
-    "/Ob1",
-    "/Gd",
-    "/EHsc",
-    "/GS-"
-   ],
    "functions": [
     {
      "va": "0x004BBE10",
@@ -26092,21 +25987,6 @@
      "length": 145,
      "name": "??0ListBoxWrapper@@QAE@HHHHHHHH_N@Z"
     }
-   ],
-   "flags": [
-    "/nologo",
-    "/c",
-    "/TP",
-    "/Zl",
-    "/Z7",
-    "/Gy",
-    "/MT",
-    "/O2",
-    "/Oy-",
-    "/Ob1",
-    "/Gd",
-    "/EHsc",
-    "/GS-"
    ]
   },
   {
