@@ -8,22 +8,7 @@ first; the extra definitions of duplicated globals removed. Branches lane12/<top
 it is on main; from #473, based on main.
 
 ## Ready
-- Sun Nov 29 3:12 PST 2026: **lane12/copies-3** 883cf4779 VERIFIED tree 8a0e1d100d7a4fe045bb214513ca740777842b7c (on main be89d587e, merges clean
-  with 56d3ccf83): one definition per function and per global on the newest main (the backlog's local copy / duplicate
-  data, taken 03:00 PT): 131 function copies outside the link's home become declarations of the home (members removed),
-  15 global copies become extern declarations; files other lanes claim left out. Functions defined in more than one
-  object 229 -> 176, globals 39 -> 24 (tools12/dups.py; these are the duplicate symbols an ordinary link refuses).
-  linkdebt is unchanged (10,745: the copies had no references of their own; the referenced local copies left, 238 refs
-  outside claims, all change their unit when replaced, so they stay). Full build equal. auditguard: no count rose
-  (pointer casts 4,849 -> 4,840).
-- Sun Nov 29 2:19 PST 2026: **lane12/void-calls-2** a13035fb4 VERIFIED tree 45a5f194a7b4ba593b38dd1852d8687acac5defb (on main b7e9f2022, merges
-  clean with be89d587e; independent): the 15:05 ruling's next caller file now free: WardenClient.cpp's
-  WARDENCLIENT_SendWardenPacket tail-calls void MSG_SendWardenPacket through `D2WardenSendResultFn`; its declaration
-  takes the definition's void prototype. Full build equal. linkdebt: the one type_disagreement ref at 0x00478830 goes,
-  nothing else moves. auditguard: no count rose. Still waiting on other lanes' files: gdiCore.cpp (CmpDoLensEffect),
-  Unknown_006B7250.cpp, Storm SBig.cpp / Unknown_00425720.cpp, Bnclient Unknown_0052A240.cpp, D2Client Game.cpp.
 ## Claimed
-- Sun Nov 29 4:17 PST 2026 status: bulkrename-modules-2 is in. bulkrename-6 still on D2Direct3D (48 pairs, each built), then D2BNClient, D2Game, D2Gdi, D2Sound, D2Hell. void-calls-2 and copies-3 Ready, merging clean.
 - Sun Nov 29 3:37 PST 2026: **lane12/bulkrename-6** building on the newest main: claims have lapsed in D2Direct3D (48 pairs in the dry run), D2BNClient (9), D2Game (12), D2Gdi, D2Sound, D2Hell; a commit per module. Files other lanes claim left out.
 - Sun Nov 29 3:35 PST 2026 status, **emit helpers: none of the easy kind left.** emitdrop.py tried the 44 in files no lane holds: removing each (or each plus `static` off its callees) changes its unit in every case. Most are not wrappers at all but real functions of the image under an emit-style placeholder name (`sub_M274_Emit_0046DCC0` is the function at 0x0046DCC0): they want a name (lane 7/11), not removal. The few true shims left (DrlgActivate's sub_K14_EmitSetColorForId, ItemMods' two EmitRoll, OutPlace, Unknown_00555C90) change their unit's declaration count when they go, so they're Fable work (the pin rule). Released. Still asking the coordinator for lane 12's next item (status above).
 - Sun Nov 29 3:13 PST 2026 status, **coordinator: lane 12's own queue is close to empty under the current claims; what next?** Ready:
