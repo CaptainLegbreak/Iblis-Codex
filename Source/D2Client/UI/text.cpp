@@ -1071,83 +1071,6 @@ void __stdcall sub_004A1770(SMSGHANDLER_PARAMS* pMsg); // 0x004A1770
 
 
 
-// build: symbol _CUNIT_IsInvPanelTradeMode 0x00489840
-extern "C" int __cdecl INV_IsInvPanelTradeMode()
-{
-    int mode = gB27_007BCBF0;
-    if (mode == 1 || mode == 2 || mode == 3)
-        return 1;
-    return 0;
-}
-
-// build: symbol _NPCMENU_ResetHandlers 0x004B2250
-extern "C" void __cdecl NPCMENU_ResetHandlers()
-{
-    bool oldAction = (gpfnResurrectMenuHandler == NPCMENU_ResurrectMercWait);
-    gnHireMenuState = 2;
-    gB27_00726E01 = 0;
-    gB27_00726E0F = 0;
-    gnTravelLutGholeinState = 2;
-    gB27_00726E4F = 0;
-    gB27_00726E5D = 0;
-    gnTravelKurastDocksState = 2;
-    gB27_00726E9D = 0;
-    gB27_00726EAB = 0;
-    gnImbueMenuState = 3;
-    gB27_00726CCB = 0;
-    gB27_00726CDB = 0;
-    gnResurrectMenuState = 2;
-    gB27_007272E1 = 0;
-    gB27_007272EF = 0;
-    if (oldAction)
-        gnResurrectMenuState = 3;
-    gB27_00727247 = 0;
-    gB27_00727257 = 0;
-    gB27_00727297 = 0;
-    gB27_007272A9 = 0;
-    gnTravelHarrogathState = 2;
-    gB27_00726F87 = 0;
-    gB27_00726F95 = 0;
-    gwTravelHarrogathStringId = 0;
-    gpfnTravelHarrogathHandler = 0;
-    gnSocketMenuState = 3;
-    gnPersonalizeMenuState = 4;
-    gwIdentifyMenu1StringId = 0xfb4;
-    gpfnIdentifyMenu1Handler = NPCMENU_IdentifyItemsWait;
-    gnIdentifyMenu1State = 3;
-    gwIdentifyMenu2StringId = 0xfb4;
-    gpfnIdentifyMenu2Handler = NPCMENU_IdentifyItemsWait;
-    gnIdentifyMenu2State = 3;
-    gwIdentifyMenu3StringId = 0xfb4;
-    gpfnIdentifyMenu3Handler = NPCMENU_IdentifyItemsWait;
-    gnIdentifyMenu3State = 3;
-    gwIdentifyMenu4StringId = 0xfb4;
-    gpfnIdentifyMenu4Handler = NPCMENU_IdentifyItemsWait;
-    gnIdentifyMenu4State = 3;
-    gwIdentifyMenu5StringId = 0xfb4;
-    gpfnIdentifyMenu5Handler = NPCMENU_IdentifyItemsWait;
-    gnIdentifyMenu5State = 3;
-}
-
-// build: symbol @PLAYER_SetVirtualPlayerCount@* 0x00535780
-extern "C" void __fastcall PLAYER_SetVirtualPlayerCount(unsigned int count)
-{
-    if (count <= 8)
-        gnVirtualPlayerCount = count;
-}
-
-// build: symbol @SPELLSEL_GetSkillMaxLevel@* 0x004AA8B0
-extern "C" int __fastcall SPELLSEL_GetSkillMaxLevel(int index)
-{
-    if (index >= 0 && index < gTables_00744304->inputCount)
-    {
-        int value = gTables_00744304->inputs[index].value;
-        if (value > 0)
-            return value;
-    }
-    return 20;
-}
-
 // 0x00491940
 void __cdecl TEXT_ResetNpcPanel()
 {
@@ -3766,41 +3689,6 @@ int TEXT_FindQuestIndex(int nKey)
     }
     return -1;
 }
-
-// build: symbol ?SCMD_HandleQuestEvent@* 0x0045E540
-void __fastcall SCMD_HandleQuestEvent(const D2GSPacketSrv5D* pPacket)
-{
-    D2GSPacketSrv5D tPacket = *pPacket;
-    TEXT_HandleQuestEvent(1, &tPacket);
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-// build: symbol ?EXCEPTIONS_ReleaseAllSymbols@* 0x0040D530
-int __cdecl EXCEPTIONS_ReleaseAllSymbols()
-{
-    return EXCEPTIONS_ReleaseSymbols(1);
-}
-
-
-
-
-
-
-
-
 
 int __fastcall AITHINK_BaalThroneCheckAiParamFlag(D2AiTickParamStrc* pAiTickParam, int nFlag)
 {
