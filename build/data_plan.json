@@ -1364,18 +1364,9 @@
    "state": "sourced",
    "sourced": 4
   },
-  "Source/Bnclient/Unknown_00527BE0.cpp": {
-   "bytes": 4,
-   "definitions": 1,
-   "externs": [],
-   "fn_types": {},
-   "include": "gen/data/Source/Bnclient/Unknown_00527BE0.inc",
-   "lang": "cpp",
-   "state": "included"
-  },
   "Source/SRP/SRP.cpp": {
-   "bytes": 4,
-   "definitions": 1,
+   "bytes": 8,
+   "definitions": 2,
    "externs": [],
    "fn_types": {},
    "include": "gen/data/Source/SRP/SRP.inc",
@@ -80467,7 +80458,7 @@
    "cname": null,
    "declared": true,
    "decorated": null,
-   "file": "Source/Bnclient/Unknown_00527BE0.cpp",
+   "file": "Source/SRP/SRP.cpp",
    "form": "declared",
    "fwd": null,
    "head": "extern const char* gpszSrpSeparator = ",
