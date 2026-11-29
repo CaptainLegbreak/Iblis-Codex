@@ -843,6 +843,23 @@ static inline unsigned int AI_RollSeed(D2SeedStrc* pSeed)
     return (unsigned int)lSeed;
 }
 
+static inline unsigned __int64 AI_RollRandomInline(D2SeedStrc* pSeed)
+{
+    const unsigned __int64 lSeed = pSeed->nHighSeed + 0x6AC690C5i64 * pSeed->nLowSeed;
+    pSeed->nHighSeed = (unsigned int)(lSeed >> 32);
+    pSeed->nLowSeed = (unsigned int)lSeed;
+    return lSeed;
+}
+
+static inline unsigned int AI_RollLimitedInline(D2SeedStrc* pSeed, int nMax)
+{
+    if (nMax <= 0)
+        return 0;
+    if ((nMax - 1) & nMax)
+        return (unsigned int)AI_RollRandomInline(pSeed) % nMax;
+    return (unsigned int)AI_RollRandomInline(pSeed) & (nMax - 1);
+}
+
 static __forceinline int AI_RollPercentageInline(D2UnitStrc* pUnit)
 {
     const unsigned __int64 lSeed = pUnit->pSeed.nHighSeed + 0x6AC690C5i64 * pUnit->pSeed.nLowSeed;
@@ -869,14 +886,6 @@ static inline int AI_RollPercentage_005EFB80(D2UnitStrc* pUnit)
     const unsigned __int64 lSeed = pUnit->pSeed.nHighSeed + 0x6AC690C5i64 * pUnit->pSeed.nLowSeed;
     pUnit->pSeed.nHighSeed = (unsigned int)(lSeed >> 32);
     pUnit->pSeed.nLowSeed = (unsigned int)lSeed;
-    return (unsigned int)lSeed % 100;
-}
-
-static __forceinline int AI_RollPercentage_005F0CD0(D2SeedStrc* pSeed)
-{
-    const unsigned __int64 lSeed = pSeed->nHighSeed + 0x6AC690C5i64 * pSeed->nLowSeed;
-    pSeed->nHighSeed = (unsigned int)(lSeed >> 32);
-    pSeed->nLowSeed = (unsigned int)lSeed;
     return (unsigned int)lSeed % 100;
 }
 
@@ -1745,9 +1754,9 @@ zero_vel:
                 return;
             }
         }
-        else if (AI_RollPercentage_005F0CD0(pSeed) < 33)
+        else if ((int)AI_RollLimitedInline(pSeed, 100) < 33)
         {
-            if (AI_RollPercentage_005F0CD0(pSeed) < AI_GetParam(pGame, pMonStatsTxt, BABOON_AI_PARAM_ATTACK_1_OR_2_CHANCE_PCT))
+            if ((int)AI_RollLimitedInline(pSeed, 100) < AI_GetParam(pGame, pMonStatsTxt, BABOON_AI_PARAM_ATTACK_1_OR_2_CHANCE_PCT))
             {
                 AITACTICS_ChangeModeAndTargetUnit(pGame, pUnit, MONMODE_ATTACK1, pTarget);
                 return;
@@ -1825,10 +1834,10 @@ zero_vel:
         }
     }
 
-    if (!pAiControl->dwAiParam[1] || AI_RollPercentage_005F0CD0(pSeed) < AI_GetParam(pGame, pMonStatsTxt, BABOON_AI_PARAM_ATTACK_CHANCE_PCT))
+    if (!pAiControl->dwAiParam[1] || (int)AI_RollLimitedInline(pSeed, 100) < AI_GetParam(pGame, pMonStatsTxt, BABOON_AI_PARAM_ATTACK_CHANCE_PCT))
     {
         pAiControl->dwAiParam[1] = 1;
-        if (AI_RollPercentage_005F0CD0(pSeed) < AI_GetParam(pGame, pMonStatsTxt, BABOON_AI_PARAM_ATTACK_1_OR_2_CHANCE_PCT))
+        if ((int)AI_RollLimitedInline(pSeed, 100) < AI_GetParam(pGame, pMonStatsTxt, BABOON_AI_PARAM_ATTACK_1_OR_2_CHANCE_PCT))
         {
             AITACTICS_ChangeModeAndTargetUnit(pGame, pUnit, MONMODE_ATTACK1, pTarget);
             return;
@@ -4441,18 +4450,6 @@ void __fastcall AITHINK_Fn013_FallenShaman(D2GameStrc* pGame, D2UnitStrc* pUnit,
     }
 }
 
-static __forceinline bool AI_RollChanceLimited(D2GameStrc* pGame, D2SeedStrc* pSeed, D2MonStatsTxt* pMonStatsTxt, int nParamId)
-{
-    const int nRoll = SEED_RollLimitedRandomNumber(pSeed, 100);
-    return nRoll < AI_GetParam(pGame, pMonStatsTxt, nParamId);
-}
-
-static __forceinline bool AI_RollChanceLimited_005F4850(D2GameStrc* pGame, D2UnitStrc* pUnit, D2MonStatsTxt* pMonStatsTxt, int nParamId)
-{
-    const int nRoll = SEED_RollLimitedRandomNumber(&pUnit->pSeed, 100);
-    return nRoll < AI_GetParam(pGame, pMonStatsTxt, nParamId);
-}
-
 static inline bool AI_RollLimitedBelow(D2SeedStrc* pSeed, int nChance)
 {
     const int nRoll = SEED_RollLimitedRandomNumber(pSeed, 100);
@@ -4514,7 +4511,7 @@ void __fastcall AITHINK_Fn015_SandMaggot(D2GameStrc* pGame, D2UnitStrc* pUnit, D
         return;
     }
 
-    if (pNearest && nDistance < 15 && AI_RollChanceLimited(pGame, pSeed, pMonStatsTxt, SANDMAGGOT_AI_PARAM_SPIT_CHANCE_PCT))
+    if (pNearest && nDistance < 15 && AI_RollChance(pGame, pSeed, pMonStatsTxt, SANDMAGGOT_AI_PARAM_SPIT_CHANCE_PCT))
     {
         AITACTICS_ChangeModeAndTargetUnit(pGame, pUnit, MONMODE_ATTACK2, pNearest);
         return;
@@ -4527,7 +4524,7 @@ void __fastcall AITHINK_Fn015_SandMaggot(D2GameStrc* pGame, D2UnitStrc* pUnit, D
     }
 
     if (pAiControl->dwAiParam[2] >= AI_GetParam(pGame, pMonStatsTxt, SANDMAGGOT_AI_PARAM_NUMBER_OF_EGGS)
-        || !AI_RollChanceLimited(pGame, pSeed, pMonStatsTxt, SANDMAGGOT_AI_PARAM_LAY_CHANCE_PCT))
+        || !AI_RollChance(pGame, pSeed, pMonStatsTxt, SANDMAGGOT_AI_PARAM_LAY_CHANCE_PCT))
     {
         AITACTICS_ScheduleEarlierAiThink(pGame, pUnit, 12);
         return;
@@ -4643,14 +4640,6 @@ void __fastcall AITHINK_Fn016_ClawViper(D2GameStrc* pGame, D2UnitStrc* pUnit, D2
     AITACTICS_IdleInNeutralMode(pGame, pUnit, AI_GetParam_005F1B60(pGame, pMonStatsTxt, CLAWVIPER_AI_PARAM_STALL_DURATION));
 }
 
-static __forceinline int AI_RollPercentage_005F1DE0(D2UnitStrc* pUnit)
-{
-    const unsigned __int64 lSeed = pUnit->pSeed.nHighSeed + 0x6AC690C5i64 * pUnit->pSeed.nLowSeed;
-    pUnit->pSeed.nHighSeed = (unsigned int)(lSeed >> 32);
-    pUnit->pSeed.nLowSeed = (unsigned int)lSeed;
-    return (unsigned int)lSeed % 100;
-}
-
 // 0x005F1DE0
 void __fastcall AITHINK_Fn142_ClawViperEx(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam)
 {
@@ -4676,7 +4665,7 @@ void __fastcall AITHINK_Fn142_ClawViperEx(D2GameStrc* pGame, D2UnitStrc* pUnit, 
 
     if (bCombat)
     {
-        if (AI_RollPercentage_005F1DE0(pUnit) < AI_GetParam_005F1B60(pGame, pMonStatsTxt, CLAWVIPER_AI_PARAM_ATTACK_CHANCE_PCT))
+        if ((int)AI_RollLimitedInline(&pUnit->pSeed, 100) < AI_GetParam_005F1B60(pGame, pMonStatsTxt, CLAWVIPER_AI_PARAM_ATTACK_CHANCE_PCT))
         {
             AITACTICS_ChangeModeAndTargetUnit(pGame, pUnit, MONMODE_ATTACK2, pTarget);
             return;
@@ -4688,7 +4677,7 @@ void __fastcall AITHINK_Fn142_ClawViperEx(D2GameStrc* pGame, D2UnitStrc* pUnit, 
 
     if (nTargetDistance < AI_GetParam_005F1B60(pGame, pMonStatsTxt, CLAWVIPEREX_AI_PARAM_SHOOT_DISTANCE))
     {
-        if (AI_RollPercentage_005F1DE0(pUnit) < AI_GetParam_005F1B60(pGame, pMonStatsTxt, CLAWVIPER_AI_PARAM_ATTACK_1_OR_2_CHANCE_PCT))
+        if ((int)AI_RollLimitedInline(&pUnit->pSeed, 100) < AI_GetParam_005F1B60(pGame, pMonStatsTxt, CLAWVIPER_AI_PARAM_ATTACK_1_OR_2_CHANCE_PCT))
         {
             if (pAiTickParam->pAiControl->dwAiParam[1] < pGame->dwGameFrame)
             {
@@ -4703,7 +4692,7 @@ void __fastcall AITHINK_Fn142_ClawViperEx(D2GameStrc* pGame, D2UnitStrc* pUnit, 
     }
 
     if (pMonStatsTxt->nSkill[0] >= 0 && nTargetDistance < AI_GetParam_005F1B60(pGame, pMonStatsTxt, CLAWVIPER_AI_PARAM_CHARGE_DISTANCE)
-        && AI_RollPercentage_005F1DE0(pUnit) < AI_GetParam_005F1B60(pGame, pMonStatsTxt, CLAWVIPER_AI_PARAM_CHARGE_CHANCE_PCT)
+        && (int)AI_RollLimitedInline(&pUnit->pSeed, 100) < AI_GetParam_005F1B60(pGame, pMonStatsTxt, CLAWVIPER_AI_PARAM_CHARGE_CHANCE_PCT)
         && MONSTERSPAWN_CheckSkillPlacement(pGame, pUnit, pMonStatsTxt->nSkill[0], pTarget, CLIENTS_GetUnitX(pTarget), CLIENTS_GetUnitY(pTarget)))
     {
         AITACTICS_UseSkill(pGame, pUnit, pMonStatsTxt->nSkillMode[0], pMonStatsTxt->nSkill[0], pTarget, 0, 0);
@@ -4724,7 +4713,7 @@ void __fastcall AITHINK_Fn142_ClawViperEx(D2GameStrc* pGame, D2UnitStrc* pUnit, 
         return;
     }
 
-    if (AI_RollPercentage_005F1DE0(pUnit) < 50)
+    if ((int)AI_RollLimitedInline(&pUnit->pSeed, 100) < 50)
     {
         AITACTICS_WalkToTargetUnitWithFlags(pGame, pUnit, pTarget, 7);
         return;
@@ -4903,10 +4892,10 @@ void __fastcall AITHINK_Fn027_ThornHulk(D2GameStrc* pGame, D2UnitStrc* pUnit, D2
 
     if (AI_RollPercentage_005F4850(pUnit) < AI_GetParam(pGame, pMonStatsTxt, 0))
     {
-        if (pAiControl->dwAiParam[1] > 0 || !AI_RollChanceLimited_005F4850(pGame, pUnit, pMonStatsTxt, 3))
+        if (pAiControl->dwAiParam[1] > 0 || !AI_RollChance(pGame, &pUnit->pSeed, pMonStatsTxt, 3))
         {
             --pAiControl->dwAiParam[1];
-            if (AI_RollChanceLimited_005F4850(pGame, pUnit, pMonStatsTxt, 1))
+            if (AI_RollChance(pGame, &pUnit->pSeed, pMonStatsTxt, 1))
             {
                 AITACTICS_ChangeModeAndTargetUnit(pGame, pUnit, MONMODE_ATTACK2, pTarget);
             }
@@ -4929,7 +4918,7 @@ void __fastcall AITHINK_Fn027_ThornHulk(D2GameStrc* pGame, D2UnitStrc* pUnit, D2
         return;
     }
 
-    if (AI_RollChanceLimited_005F4850(pGame, pUnit, pMonStatsTxt, 2))
+    if (AI_RollChance(pGame, &pUnit->pSeed, pMonStatsTxt, 2))
     {
         AITACTICS_WalkToTargetWithRandomPathType(pGame, pUnit, pTarget, MONMODE_ATTACK1, 0);
         return;
@@ -5084,14 +5073,14 @@ void __fastcall AITHINK_Fn029_BatDemon(D2GameStrc* pGame, D2UnitStrc* pUnit, D2A
                 AITACTICS_ChangeModeAndTargetUnit(pGame, pUnit, MONMODE_ATTACK2, pTarget);
                 pAiControl->dwAiParam[1] = 0;
             }
-            else if (AIUTIL_IsGettingHit(pUnit) && AI_RollChanceLimited(pGame, pSeed, pMonStatsTxt, BATDEMON_AI_PARAM_DISENGAGE_ON_HIT_CHANCE_PCT)
+            else if (AIUTIL_IsGettingHit(pUnit) && AI_RollChance(pGame, pSeed, pMonStatsTxt, BATDEMON_AI_PARAM_DISENGAGE_ON_HIT_CHANCE_PCT)
                 && AITACTICS_WalkAwayFromTarget(pGame, pUnit, pTarget, 12, 0))
             {
                 pAiControl->dwAiParam[0] = 2;
             }
-            else if (AI_RollChanceLimited(pGame, pSeed, pMonStatsTxt, BATDEMON_AI_PARAM_ATTACK_CHANCE_PCT))
+            else if (AI_RollChance(pGame, pSeed, pMonStatsTxt, BATDEMON_AI_PARAM_ATTACK_CHANCE_PCT))
             {
-                if (AI_RollChanceLimited(pGame, pSeed, pMonStatsTxt, BATDEMON_AI_PARAM_LIGHTNING_OR_ATTACK_1_CHANCE_PCT))
+                if (AI_RollChance(pGame, pSeed, pMonStatsTxt, BATDEMON_AI_PARAM_LIGHTNING_OR_ATTACK_1_CHANCE_PCT))
                 {
                     AITACTICS_ChangeModeAndTargetUnit(pGame, pUnit, MONMODE_ATTACK2, pTarget);
                 }
@@ -5793,14 +5782,6 @@ void __fastcall AITHINK_Fn033_HellMeteor(D2GameStrc* pGame, D2UnitStrc* pUnit, D
     AITACTICS_IdleInNeutralMode(pGame, pUnit, AI_PARAM(pGame, pMonStatsTxt, 1));
 }
 
-static __forceinline int RollPercentage(D2SeedStrc* pSeed)
-{
-    unsigned __int64 nSeed = pSeed->nHighSeed + 0x6AC690C5i64 * pSeed->nLowSeed;
-    pSeed->nHighSeed = (unsigned int)(nSeed >> 32);
-    pSeed->nLowSeed = (unsigned int)nSeed;
-    return (unsigned int)nSeed % 100;
-}
-
 // 0x005F53E0
 void __fastcall AITHINK_Fn030_Fetish(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pTick)
 {
@@ -5853,7 +5834,7 @@ void __fastcall AITHINK_Fn030_Fetish(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiT
                 pAi->dwAiParam[0] = 0;
                 pAi->dwAiParam[1] = 0;
             }
-            if (RollPercentage(pUnitSeed) < 20)
+            if ((int)AI_RollLimitedInline(pUnitSeed, 100) < 20)
                 AITACTICS_WalkToTargetWithRandomPathType(pGame, pUnit, pTarget, 4, 0);
             else
                 AITACTICS_IdleInNeutralMode(pGame, pUnit, 10);
@@ -5891,7 +5872,7 @@ void __fastcall AITHINK_Fn030_Fetish(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiT
         {
             pAi->dwAiParam[1] = 0;
             pAi->dwAiParam[0] = 1;
-            if (RollPercentage(pUnitSeed) < AI_GetParam(pGame, pRecord, 0))
+            if ((int)AI_RollLimitedInline(pUnitSeed, 100) < AI_GetParam(pGame, pRecord, 0))
             {
                 AITACTICS_ChangeModeAndTargetUnit(pGame, pUnit, 4, pTarget);
                 return;
