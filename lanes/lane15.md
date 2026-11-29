@@ -37,19 +37,17 @@ tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane
   Game.exe identical. Audit guard vs #531: no count rose. Linkdebt vs #531: 11,317 -> 11,315 (D2Client 4,398 -> 4,396), no
   module rose. **For lane 12 (width ruling):** the three copies above that keep a narrower parameter are width-only
   disagreements whose callers' bytes depend on the narrow type.
-## Claimed
+### Claimed
 
-- Sun Nov 29 00:53 PST 2026: **lane15/stack-531** (Ready; decls-free-531 is its third commit): declaration lines in Source/D2Client/GAME/SCmd.cpp, Select.cpp,
-  Roster.cpp, UNIT/Player.cpp, CUnit.cpp, Item.cpp, UI/chat.cpp, showitems.cpp, SKILLS/Skills.cpp, ENGINE/Gfx_0046DB90.cpp,
-  Unknown_00472210.cpp, Unknown_0045B5F0.cpp, Unknown_004C9420.cpp (no open branch from the last three hours touches them).
-- Sun Nov 29 00:08 PST 2026: **lane15/decls-uicpp** (verifying, on decls-monster): declaration lines in Source/D2Client/UI/ui.cpp (free; the
-  flip I noted at 23:50 is one copy's parameter type, not the count: found by halving). Next: UNIT/UnitSnd.cpp (below its
-  pin only) and a second look at the copies my runs excluded wholesale (Hireables.cpp's, Monster.cpp's).
-- Sat Nov 28 23:40 PST 2026: **lane15/decls-monster** (Ready, on decls-last): declaration lines in Source/D2Client/UNIT/Monster.cpp.
-  npcmenu.cpp released (its copies all clash).
-- Sat Nov 28 23:03 PST 2026: **lane15/decls-last** (Ready, on decls-small): declaration lines in Source/D2Client/ENGINE/Gfx.cpp,
-  GAME/Game_0044B7B0.cpp and UI/panel.cpp (no open branch touches them now; lane4/dead-copies, 3 hours old, is superseded by
-  dead-copies-b on main). Lane 4: say if you still want them.
+- Sun Nov 29 01:43 PST 2026: **lane15/decls-recover** (verifying, on decls-ui-rest): declaration lines in CORE/WINMAIN.CPP,
+  GAME/Game_0044B7B0.cpp, Record.cpp, UI/npcmenu_004B5C60.cpp, showitems.cpp, ui.cpp, UNIT/Object.cpp, PlrSkills.cpp,
+  UnitMode.cpp, Unknown_0045FB80/004AA9C0/004B8720/004D1300/004DEDB0/004DF4B0.cpp (none in an open branch of another lane);
+  two lines each at the end of FogApi.h and D2GfxApi.h.
+- Sun Nov 29 01:29 PST 2026: **lane15/decls-ui-rest** (Ready, on stack-531): declaration lines in UI/ui.cpp.
+- Sun Nov 29 00:53 PST 2026: **lane15/stack-531** (Ready): declaration lines in GAME/SCmd.cpp, Select.cpp, Roster.cpp,
+  UNIT/Player.cpp, CUnit.cpp, Item.cpp, UnitSnd.cpp, Monster.cpp, UI/ui.cpp, chat.cpp, showitems.cpp, Hireables.cpp,
+  automap.cpp, SKILLS/Skills.cpp, ENGINE/Gfx_0046DB90.cpp, Unknown_00472210/0045B5F0/004C9420/00482C70.cpp; lines at the end
+  of D2ClientFuncs.h and D2GameApi.h, D2Client.h's AUTOMAP_RequestAtTarget, D2CommonApi.h's STATLIST_SetUnitStat.
 
 ### Closing note (kept current; the day may end any time)
 
