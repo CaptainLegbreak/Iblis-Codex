@@ -851,7 +851,7 @@ void __cdecl CHARSEL_ScrollNameControl()
 {
     if (gbFlag_00779C6C)
 // build: symbol ?gpNameControl@* 0x007799E8
-        D2Win_10188(gpNameControl, -1, 4);
+        D2Win_10188(static_cast<D2WinTextBoxStrc*>(gpNameControl), -1, 4);
 }
 
 struct D2WinControlStrc;
@@ -867,7 +867,7 @@ static void CHARSEL_SelectNamedSlot(const char* szName)
     while ((szSlot = (i < GAME_GetSlotNameCount() ? MAINMENUS_GetSlotName(i) : 0)) != 0)
     {
         if (!SStrCmpI(szName, szSlot, 0x7FFFFFFF))
-            D2Win_10188(gpNameControl, i, 1);
+            D2Win_10188(static_cast<D2WinTextBoxStrc*>(gpNameControl), i, 1);
         ++i;
     }
 }
@@ -2121,7 +2121,7 @@ static void CHARSEL_ShowConnectError(int nError)
     sub_004FC9B0_SetText(gpControl_00779DD0, D2LANG_GetStringFromTblIndex(nStringId), 4, 0, 0);
     CONTROL_SetEnabled(gpControl_00779D90, 0);
     if (gbFlag_00779C6C)
-        D2Win_10188(gpNameControl, -1, 4);
+        D2Win_10188(static_cast<D2WinTextBoxStrc*>(gpNameControl), -1, 4);
 }
 
 // 0x0043A270
@@ -2495,7 +2495,7 @@ int __stdcall CHARSEL_PollConnect(int nUnused)
     {
     case 1:
         if (gbFlag_00779C6C)
-            D2Win_10188(gpNameControl, -1, 4);
+            D2Win_10188(static_cast<D2WinTextBoxStrc*>(gpNameControl), -1, 4);
         CHARSEL_SelectNamedSlot(gpszName);
         MAINMENUS_ConnectToRealm(gpszName, 1);
         gnBusy = 2;
@@ -2529,7 +2529,7 @@ int __stdcall CHARSEL_PollConnect(int nUnused)
         {
             gnBusy = 0;
             if (gbFlag_00779C6C)
-                D2Win_10188(gpNameControl, -1, 4);
+                D2Win_10188(static_cast<D2WinTextBoxStrc*>(gpNameControl), -1, 4);
 // build: symbol ?CHARSEL_HandleCharList@* 0x0043AAB0
             CHARSEL_HandleCharList(gpszName, pPacket, 1);
         }
