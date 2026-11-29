@@ -8,6 +8,15 @@ first; the extra definitions of duplicated globals removed. Branches lane12/<top
 it is on main; from #473, based on main.
 
 ## Ready
+- Sat Nov 28 17:14 PST 2026: **lane12/void-calls** (896d9f8d5, on main f7aea8dfc; independent): the 15:05 ruling's void callees, in the one
+  caller file no lane holds today: D2WinMain.cpp's control-destroy switch calls IMAGE_Destroy, IMAGE2_Destroy,
+  ANIMIMAGE_Destroy, SCROLLBAR_Destroy, TIMER_Destroy and PROGRESSBAR_Destroy through `D2WinDestroyResultFn`, and the
+  WINDOW_PlayCutscene export's tail call goes through `D2WinVoidResultFn`; the declarations take the definitions' void
+  prototypes; one comment per group. Full build equal, VERIFIED tree 1e47362faf422d85f1adc52907049bfa3f1bd678.
+  linkdebt: those 7 type_disagreement refs go (D2Win), nothing else moves; auditguard vs main: no count rose (the casts
+  aren't counted as pointer casts, so no AUDIT_ALLOW needed). The other callers (gdiCore.cpp, WardenClient.cpp,
+  Unknown_006B7250.cpp, SBig.cpp, Bnclient Unknown_0052A240.cpp, Storm Unknown_00425720.cpp, D2Client Game.cpp) are in
+  files lanes 1, 3, 4, 7, 9 or the day's scopes hold: next once they're free. All listed in lanes/from-lane12-for-engine.md.
 - Sat Nov 28 17:01 PST 2026: **lane12/decls-13** (0a3dae82d; decls-12's six commits replayed on #520 14df6abc1, main a5fb578ab merged in;
   **replaces decls-12**; the contents are decls-12's, see its description in the commits): statics, one definition per
   function and per global (295 -> 247 functions, 81 -> 31 globals defined more than once), type_disagreement outside
