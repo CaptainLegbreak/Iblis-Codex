@@ -309,7 +309,7 @@ struct D2BnPacket33HeaderStrc
 
 int __cdecl BNSEND_SendCrashDump(); // 0x0051BCF0
 
-int __fastcall sub_0051E370_SetText(const char* szText, int nLength); // 0x0051E370
+int __fastcall BNDOWNLOAD_SetDownloadText(const void* pSource, unsigned int nSize); // 0x0051E370
 
 int __fastcall BNMESSQUEUE_SetStateArg(void* pArg); // 0x00520550
 
@@ -573,7 +573,7 @@ void __cdecl BNDOWNLOAD_LogPrintf(const char* szFormat, ...)
 }
 
 // 0x00519000
-void __cdecl sub_00519000_InitCryptTable()
+void __cdecl CACHE_InitCryptTable()
 {
     unsigned int* pTable = gpCacheCryptTable;
     if (!pTable)
@@ -2009,7 +2009,7 @@ int __fastcall BNDOWNLOAD_HandleReportVersion(D2VersionReplyStrc* pReply, int nS
     {
         const char* szText = pReply->szText;
         const int nLength = nSize - 4;
-        sub_0051E370_SetText(szText, nLength);
+        BNDOWNLOAD_SetDownloadText(szText, nLength);
         SRegSaveData("Patch", "Patches", 0x82, szText, nLength);
         D2FileTimeStrc tFileTime = { 0 };
         BNDOWNLOAD_RequestDownload(0x80000002, 2, 0, 0, &tFileTime, szText, 0);
@@ -2270,7 +2270,7 @@ int __fastcall BNDOWNLOAD_HandleAuthCheck(const unsigned char* pData, unsigned i
         unsigned int nLength = SStrCopy(szPatches, szInfo, 0xFE) + 1;
         szPatches[nLength] = 0;
         ++nLength;
-        sub_0051E370_SetText(szPatches, nLength);
+        BNDOWNLOAD_SetDownloadText(szPatches, nLength);
         SRegSaveData("Patch", "Patches", 0x82, szPatches, nLength);
         D2FileTimeStrc tFileTime;
         tFileTime.dwLowDateTime = 0;
@@ -2668,7 +2668,7 @@ const char* __cdecl GAME_GetExeInfo(); // 0x00523AA0
 
 unsigned int gdwBnClientToken; // 0x00882530
 
-int __cdecl sub_00521DC0_SendAuthCheck(); // 0x00521DC0
+int __cdecl BNSEND_SubmitAuthCheck(); // 0x00521DC0
 
 int gnLastStatus = 255; // 0x0072FFA8
 

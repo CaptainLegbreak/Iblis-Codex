@@ -159,7 +159,7 @@ int __stdcall BNSEND_SendAuthInfo()
 }
 
 // 0x00521DC0
-int __cdecl sub_00521DC0_SendAuthCheck()
+int __cdecl BNSEND_SubmitAuthCheck()
 {
     D2AuthCheckPacketStrc tPacket;
     memset(&tPacket, 0, sizeof(tPacket));

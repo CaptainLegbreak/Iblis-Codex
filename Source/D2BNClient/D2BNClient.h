@@ -67,7 +67,7 @@ int __stdcall SFileOpenFileEx(void* hMpq, const char* szFileName, unsigned int d
 int __stdcall SLogCreate(const char* szFileName, unsigned long dwFlags, void** phLog); // 0x0041FD40
 int __stdcall SRegLoadData(const char* szKeyName, const char* szValueName, unsigned int nFlags, void* pBuffer, unsigned int nBufferSize, unsigned int* pnBytesRead); // 0x00414DE0
 unsigned int __stdcall SStrPack(char* dest, const char* source, unsigned int limit); // 0x00413800
-void __cdecl sub_00518C70_LogIndent(int nChannel, int nDelta); // 0x00518C70
+int __cdecl BNDOWNLOAD_ConfigureLog(int nMode, int nValue); // 0x00518C70
 void __cdecl sub_00520AD0_SetDisconnected(); // 0x00520AD0
 void __fastcall FOG_SOCKET_Destroy(FSafeSock* pSafeSock); // 0x0040DBD0
 void __fastcall BNDOWNLOAD_HashBuffer(unsigned char* pDigest, const void* pData, unsigned int nLength); // 0x005209D0

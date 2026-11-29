@@ -2012,7 +2012,7 @@ unsigned long __cdecl BattleConnectFastest(void* pParameter)
     BNDOWNLOAD_SetStatus(0x66);
     BNSEND_GetServerAddress(gszBnetHost, 0x100);
     BNCLIENT_DebugLog("   connect to: %s", gszBnetHost);
-    sub_00518C70_LogIndent(2, 4);
+    BNDOWNLOAD_ConfigureLog(2, 4);
     BNDOWNLOAD_LogPrintf("querying gateway %s", gszBnetHost);
     gszBnetAddress[0] = 0;
     if (FOG_SOCKET_WSAStartup())
@@ -2023,13 +2023,13 @@ unsigned long __cdecl BattleConnectFastest(void* pParameter)
         InterlockedDecrement(&gnSendBusy);
         BNMESSQUEUE_SetState(0xC);
         BNCLIENT_DebugLog("   failed to get server list");
-        sub_00518C70_LogIndent(2, -4);
+        BNDOWNLOAD_ConfigureLog(2, -4);
         return 0;
     }
 
     BNMESSQUEUE_SetState(0);
     sFastestConnect(gszBnetAddress);
-    sub_00518C70_LogIndent(2, -4);
+    BNDOWNLOAD_ConfigureLog(2, -4);
     if (!InterlockedCompareExchange(&gnConnected, 0, 0) && !InterlockedCompareExchange(&gnDnsDone, 0, 0))
         BNMESSQUEUE_SetState(0xC);
 
