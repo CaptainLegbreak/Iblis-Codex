@@ -1023,7 +1023,7 @@ int __stdcall MAINMENUS_OnNameChanged(int nArg); // 0x00433BD0
 
 void __stdcall CONTROL_SetEscapeButton(void* pButton); // 0x004FA450
 
-void __fastcall TEXTBOX_SetLineGaps(D2WinControlStrc* pList, int nA, int nB); // 0x004FB740
+int __fastcall TEXTBOX_SetLineGaps(D2WinTextBoxStrc* ptTextData, int nWrappedLineGap, int nLineGap); // 0x004FB740
 
 extern "C" const char gszFeCharPalDat[]; // 0x006D39E8
 
@@ -1046,7 +1046,7 @@ extern D2WinControlStrc* gpTextControl1; // 0x007795D8
 
 extern D2WinControlStrc* gpTextControl2; // 0x007795DC
 
-const Unicode* __fastcall D2Win_10077_EDITBOX_GetText(D2WinControlStrc*); // 0x004FDD90
+const Unicode* __fastcall D2Win_10077_EDITBOX_GetText(D2WinEditBoxStrc* pEditBox); // 0x004FDD90
 
 D2WinControlStrc* gpPasswordEdit; // 0x00779334
 
@@ -2164,7 +2164,7 @@ void __cdecl sub_00430520_CreateControls()
 static __forceinline int FilterNoSeparator(D2WinControlStrc* pControl)
 {
     char szText[0x20];
-    const Unicode* pText = sub_004FDD90_GetEditText(pControl);
+    const Unicode* pText = sub_004FDD90_GetEditText(static_cast<D2WinEditBoxStrc*>(pControl));
     UNICODE_ToUtf8(szText, pText, 0x20);
     for (int i = 0; szText[i]; i += 1)
     {
@@ -2201,7 +2201,7 @@ static inline int MAINMENUS_CountNameSeparators(const char* szText, int nLength)
 void __cdecl MAINMENUS_UpdateNameOk()
 {
     char szText[0x20];
-    const Unicode* pText = sub_004FDD90_GetEditText(gpNameEdit);
+    const Unicode* pText = sub_004FDD90_GetEditText(static_cast<D2WinEditBoxStrc*>(gpNameEdit));
     int bValid = 0;
     if (pText)
     {
@@ -2231,9 +2231,9 @@ void __cdecl MAINMENUS_UpdateNameOk()
 void __cdecl MAINMENUS_UpdateLoginOk()
 {
 // build: symbol ?gpAccountEdit@* 0x0077958C
-    const Unicode* pName = sub_004FDD90_GetEditText(gpAccountEdit);
+    const Unicode* pName = sub_004FDD90_GetEditText(static_cast<D2WinEditBoxStrc*>(gpAccountEdit));
 // build: symbol ?gpPasswordEdit@* 0x00779334
-    const Unicode* pPassword = sub_004FDD90_GetEditText(gpPasswordEdit);
+    const Unicode* pPassword = sub_004FDD90_GetEditText(static_cast<D2WinEditBoxStrc*>(gpPasswordEdit));
     int bOk = 0;
     if (pName && pPassword)
     {
@@ -3274,7 +3274,7 @@ int __cdecl MAINMENUS_SaveExists()
     char szPath[0x104];
     char szName[0x100];
     FOG_GetSavePath(szDir, 0x400);
-    const Unicode* pText = sub_004FDD90_GetEditText(gpNameEdit);
+    const Unicode* pText = sub_004FDD90_GetEditText(static_cast<D2WinEditBoxStrc*>(gpNameEdit));
     UNICODE_ToUtf8(szUtf8, pText, 0x100);
 // build: symbol ?gszStringFormat@* 0x006FFC58
     sprintf(szName, gszStringFormat, szUtf8);
@@ -3319,12 +3319,12 @@ static void MAINMENUS_StoreAccountTexts(D2WinControlStrc* pAccountEdit, D2WinCon
 {
     if (pAccountEdit)
     {
-        const Unicode* pText = sub_004FDD90_GetEditText(pAccountEdit);
+        const Unicode* pText = sub_004FDD90_GetEditText(static_cast<D2WinEditBoxStrc*>(pAccountEdit));
         UNICODE_ToAscii(gpLaunchRecord->szAccount, pText, 0x100);
     }
     if (pPasswordEdit)
     {
-        const Unicode* pText = sub_004FDD90_GetEditText(pPasswordEdit);
+        const Unicode* pText = sub_004FDD90_GetEditText(static_cast<D2WinEditBoxStrc*>(pPasswordEdit));
         UNICODE_ToAscii(gpLaunchRecord->szPassword, pText, 0x100);
         gpLaunchRecord->dwPasswordHash = SStrHashHT(gpLaunchRecord->szPassword);
         gpLaunchRecord->nPasswordLength = SStrLen(gpLaunchRecord->szPassword);
@@ -3385,7 +3385,7 @@ int __stdcall MAINMENUS_OnLoginScreen(int nArg)
 // 0x00432310
 int __stdcall MAINMENUS_StoreAccount(int nArg)
 {
-    const Unicode* pText = sub_004FDD90_GetEditText(gpAccountEdit);
+    const Unicode* pText = sub_004FDD90_GetEditText(static_cast<D2WinEditBoxStrc*>(gpAccountEdit));
     UNICODE_ToAscii(gpLaunchRecord->szAccount, pText, 0x100);
 // build: symbol ?MAINMENUS_CreateInfoScreen@* 0x004370C0
     MAINMENUS_CreateInfoScreen();
@@ -3529,10 +3529,10 @@ void __cdecl MAINMENUS_CreateScreen()
     int nValue = FONT_GetFontHeight();
     D2Win_10127_SetFont(nOld);
     sub_004FC9B0_SetText(pList, D2LANG_GetStringFromTblIndex(0x146C), 0, 0, 0);
-    TEXTBOX_SetLineGaps(pList, nValue / -10, 0);
+    TEXTBOX_SetLineGaps(static_cast<D2WinTextBoxStrc*>(pList), nValue / -10, 0);
     pControl = MAINMENUS_CreateFromTemplate(0x61);
     sub_004FC9B0_SetText(pControl, D2LANG_GetStringFromTblIndex(0x146D), 0, 0, 0);
-    TEXTBOX_SetLineGaps(pControl, nValue / -10, 0);
+    TEXTBOX_SetLineGaps(static_cast<D2WinTextBoxStrc*>(pControl), nValue / -10, 0);
     pControl = MAINMENUS_CreateFromTemplate(0x62);
     sub_004FC9B0_SetText(pControl, D2LANG_GetStringFromTblIndex(0x2B77), 0, 0, 0);
 }
@@ -4545,7 +4545,7 @@ int __stdcall MAINMENUS_JoinTcpIp(int nUnused)
     int b;
     int c;
     int d;
-    const Unicode* pText = sub_004FDD90_GetEditText(gpAddressEdit);
+    const Unicode* pText = sub_004FDD90_GetEditText(static_cast<D2WinEditBoxStrc*>(gpAddressEdit));
     UNICODE_ToUtf8(szText, pText, 0x100);
     if (!szText[0])
         return 1;
@@ -4868,10 +4868,10 @@ int __stdcall MAINMENUS_ChangePasswordOk(int nArg)
         return 1;
     }
     MAINMENUS_StoreAccountTexts(gpAccountEdit, gpCreatePasswordEdit);
-    const Unicode* pAccount = sub_004FDD90_GetEditText(gpAccountEdit);
-    const Unicode* pOldPassword = sub_004FDD90_GetEditText(gpPasswordEdit);
-    const Unicode* pPassword = sub_004FDD90_GetEditText(gpCreatePasswordEdit);
-    const Unicode* pConfirm = sub_004FDD90_GetEditText(gpCreatePasswordConfirmEdit);
+    const Unicode* pAccount = sub_004FDD90_GetEditText(static_cast<D2WinEditBoxStrc*>(gpAccountEdit));
+    const Unicode* pOldPassword = sub_004FDD90_GetEditText(static_cast<D2WinEditBoxStrc*>(gpPasswordEdit));
+    const Unicode* pPassword = sub_004FDD90_GetEditText(static_cast<D2WinEditBoxStrc*>(gpCreatePasswordEdit));
+    const Unicode* pConfirm = sub_004FDD90_GetEditText(static_cast<D2WinEditBoxStrc*>(gpCreatePasswordConfirmEdit));
     UNICODE_ToAscii(gszOldPassword, pOldPassword, 0x100);
     int nLength = UNICODE_StrLen(pAccount);
     if (nLength < 2)
@@ -5073,7 +5073,7 @@ void __cdecl MAINMENUS_CreateCharCreateScreen()
     if (gnLaunchMode == 1)
     {
         gpControl_0077933C = MAINMENUS_CreateControl(0xC7);
-        TEXTBOX_SetLineGaps(gpControl_0077933C, -6, 0);
+        TEXTBOX_SetLineGaps(static_cast<D2WinTextBoxStrc*>(gpControl_0077933C), -6, 0);
         sub_004FC9B0_SetText(gpControl_0077933C, D2LANG_GetStringFromTblIndex(0x2B87), 1, 0, 0);
         sub_004FC9B0_SetText(gpControl_0077933C, D2LANG_GetStringFromTblIndex(0x2B88), 1, 0, 0);
     }
@@ -5633,7 +5633,7 @@ void __cdecl MAINMENUS_CreateCharacter()
     }
     if (gpLaunchRecord->nMode == 6 || gpLaunchRecord->nMode == 5)
         gpLaunchRecord->wFlags1EF |= 0x20;
-    const Unicode* pText = sub_004FDD90_GetEditText(gpNameEdit);
+    const Unicode* pText = sub_004FDD90_GetEditText(static_cast<D2WinEditBoxStrc*>(gpNameEdit));
     UNICODE_ToUtf8(szName, pText, 0x100);
     sprintf((gpLaunchRecord->szPassword + 0x18), gszStringFormat, szName);
     gpLaunchRecord->szPassword[0x30] = 0;
@@ -5712,9 +5712,9 @@ int __stdcall MAINMENUS_CreateAccountOk(int nArg)
         return 1;
     }
     MAINMENUS_StoreAccountTexts(gpAccountEdit, gpPasswordEdit);
-    const Unicode* pAccount = sub_004FDD90_GetEditText(gpAccountEdit);
-    const Unicode* pPassword = sub_004FDD90_GetEditText(gpPasswordEdit);
-    const Unicode* pConfirm = sub_004FDD90_GetEditText(gpCreatePasswordConfirmEdit);
+    const Unicode* pAccount = sub_004FDD90_GetEditText(static_cast<D2WinEditBoxStrc*>(gpAccountEdit));
+    const Unicode* pPassword = sub_004FDD90_GetEditText(static_cast<D2WinEditBoxStrc*>(gpPasswordEdit));
+    const Unicode* pConfirm = sub_004FDD90_GetEditText(static_cast<D2WinEditBoxStrc*>(gpCreatePasswordConfirmEdit));
     int nLength = UNICODE_StrLen(pAccount);
     if (nLength < 2)
     {
@@ -5790,7 +5790,7 @@ int gnStatusDots; // 0x007799B4
 int __stdcall MAINMENUS_OnRealmListClick(SMSGHANDLER_PARAMS* pMsg)
 {
 // build: symbol ?gpNameControl@* 0x007799E8
-    const Unicode* pText = sub_004FBB30_GetText(gpNameControl);
+    const Unicode* pText = sub_004FBB30_GetText(static_cast<D2WinTextBoxStrc*>(gpNameControl));
     UNICODE_ToUtf8(gszEnteredName, pText, 0x100);
     CHARSEL_UseName(gszEnteredName);
     CHARSEL_RefreshCharEntry();

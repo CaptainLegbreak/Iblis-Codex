@@ -79,7 +79,7 @@ void __fastcall sub_004FC9B0_SetText(D2WinControlStrc* pControl, const Unicode* 
 
 int __stdcall IMAGE_GetFrameCount(D2WinControlStrc* pBar); // 0x004FD1B0
 
-const Unicode* __fastcall D2Win_10077_EDITBOX_GetText(D2WinControlStrc* pControl); // 0x004FDD90
+const Unicode* __fastcall D2Win_10077_EDITBOX_GetText(D2WinEditBoxStrc* pEditBox); // 0x004FDD90
 
 
 
@@ -536,7 +536,7 @@ static inline int ProgressBarValue(int nPercent)
 static __forceinline int FilterNoSeparator(D2WinControlStrc* pControl)
 {
     char szText[0x20];
-    const Unicode* pText = D2Win_10077_EDITBOX_GetText(pControl);
+    const Unicode* pText = D2Win_10077_EDITBOX_GetText(static_cast<D2WinEditBoxStrc*>(pControl));
     UNICODE_ToUtf8(szText, pText, 0x20);
     for (int i = 0; szText[i]; i += 1)
     {
@@ -930,7 +930,7 @@ int __stdcall CHARSEL_SendChatLine(int nArg)
 {
     char szText[0x100];
 
-    const Unicode* pText = D2Win_10077_EDITBOX_GetText(gpChatEdit);
+    const Unicode* pText = D2Win_10077_EDITBOX_GetText(static_cast<D2WinEditBoxStrc*>(gpChatEdit));
     if (pText && UNICODE_StrLen(pText))
     {
         UNICODE_ToAscii(szText, pText, 0x100);
@@ -1611,7 +1611,7 @@ static int COMCALLBACK_DispatchMessage(D2LaunchMsgStrc* pMsg)
 // 0x004477A0
 void __cdecl COMCALLBACK_RefreshChatButtons()
 {
-    const Unicode* pText = D2Win_10077_EDITBOX_GetText(gpChatEdit);
+    const Unicode* pText = D2Win_10077_EDITBOX_GetText(static_cast<D2WinEditBoxStrc*>(gpChatEdit));
     int bHasText = 0;
     if (pText && UNICODE_StrLen(pText))
         bHasText = 1;

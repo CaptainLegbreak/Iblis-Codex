@@ -536,7 +536,7 @@ int __fastcall TEXTBOX_GetVisibleLineCount(D2WinTextBoxStrc* ptTextData)
 }
 
 // 0x004FBB30
-void* __fastcall TEXTBOX_GetSelectedText(D2WinTextBoxStrc* pTextBox)
+const Unicode* __fastcall TEXTBOX_GetSelectedText(D2WinTextBoxStrc* pTextBox)
 {
     D2_ASSERT(pTextBox, 0x2A6);
     D2_ASSERT(pTextBox->eType == 4, 0x2A7);
