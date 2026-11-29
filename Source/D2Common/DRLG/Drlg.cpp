@@ -31,16 +31,9 @@
 struct D2PoolSystemStrc;
 unsigned __int64 SEED_RollRandomNumber(D2SeedStrc* pSeed);
 
-struct D2ObjGroupTxt
-{
-    char unk0x00[0x34];
-};
+#include "D2ObjGroupTxt.h"
 
-struct D2LvlTypesTxt
-{
-    char szFile[32][60];
-    unsigned char nAct;
-};
+#include "D2LvlTypesTxt.h"
 
 extern "C" const char gszEmptyAssertText;                                                                   // 0x006CC837
 
@@ -1588,6 +1581,31 @@ void __stdcall DUNGEON_GameTileToClientCoords(int* pX, int* pY)
     int nY = *pY;
     *pX = 80 * (nX - nY);
     *pY = (80 * (nX + nY)) >> 1;
+}
+
+// 0x00643340
+void __stdcall DUNGEON_ClientTileDrawPositionToGameCoords(int nX, int nY, int* pX, int* pY)
+{
+    *pX = 2 * nY + nX;
+    *pY = 2 * nY - nX;
+
+    if (*pX < 0)
+    {
+        *pX = *pX / 160 - 1;
+    }
+    else
+    {
+        *pX /= 160;
+    }
+
+    if (*pY < 0)
+    {
+        *pY = *pY / 160 - 1;
+    }
+    else
+    {
+        *pY /= 160;
+    }
 }
 
 // 0x006433C0

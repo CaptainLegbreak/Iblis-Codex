@@ -166,17 +166,7 @@ void __fastcall SKILLS_MissileInit_CurvingPath(D2UnitStrc* pMissile, int nInitSe
 static void __stdcall SKILLS_CreateChargedBoltMissileRing(D2GameStrc* pGame, D2UnitStrc* pUnit, int nMissileId, int nX, int nY, int nSkillId, int nSkillLevel, int nStep, int nLowSeed); // 0x005D4150
 
 
-struct D2MonEquipTxt
-{
-    short nMonster;
-    short wLevel;
-    unsigned char nOnInit;
-    char unk0x05[3];
-    unsigned int dwItem[3];
-    char nLoc[3];
-    char nMod[3];
-    char unk0x1A[2];
-};
+#include "D2MonEquipTxt.h"
 
 struct D2MonsterItemCodeStrc
 {

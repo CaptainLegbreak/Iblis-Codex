@@ -485,12 +485,7 @@ extern "C" const char gszMonStats2TxtName[]; // 0x006ECE74
 void __fastcall DATATBLS_MonStats2CompositLinker(char* pSrc, void* pRecord, int nOffset, int nPosition, int nTxtRow, int nTxtColumn); // 0x00657010
 
 
-struct D2MonPresetTxt
-{
-    unsigned char nAct;
-    unsigned char nType;
-    unsigned short nPlace;
-};
+#include "D2MonPresetTxt.h"
 
 
 void __fastcall DATATBLS_MonPresetPlaceLinker(char* pSrc, D2MonPresetTxt* pRecord, int nOffset, int nPosition, int nTxtRow, int nTxtColumn); // 0x00659990
@@ -595,11 +590,7 @@ int gnTreasureClassItemTypes; // 0x0096D4B0
 
 struct D2MonItemPercentDataTbl;
 
-struct D2NpcTxt
-{
-    unsigned int dwNpc;
-    char unk[0x4C - 4];
-};
+#include "D2NpcTxt.h"
 
 struct D2MonItemPercentTxt
 {
@@ -619,16 +610,7 @@ int __stdcall FOG_GetLinkIndex(D2TxtLinkStrc* pLinker, unsigned int dwCode, int 
 
 struct D2MonEquipTxt;
 
-struct D2MonEquipTxt
-{
-    short monster,level;
-    char onInit;
-    char unk05[3];
-    unsigned int item[3];
-    char location[3];
-    char modifier[3];
-    char unk1A[2];
-};
+#include "D2MonEquipTxt.h"
 
 
 extern const char gszField_level[]; // 0x006DCCBC
@@ -1373,6 +1355,60 @@ const Unicode* __fastcall DATATBLS_RollRandomUniqueTitleString(D2UnitStrc* pUnit
         if (gUniqueNameTables.pTables[0][nRand].wStringId)
         {
             const Unicode* pString = D2LANG_GetStringFromTblIndex(gUniqueNameTables.pTables[0][nRand].wStringId);
+            if (pString)
+            {
+                return pString;
+            }
+        }
+    }
+    return &gwszDataTablesDefault;
+}
+
+// 0x00653ED0
+const Unicode* __fastcall DATATBLS_RollRandomUniquePrefixString(D2UnitStrc* pUnit)
+{
+    if (pUnit && gUniqueNameTables.nCounts[1] > 0)
+    {
+        const int nRand = ITEMS_RollLimitedRandomNumber(&pUnit->pSeed, gUniqueNameTables.nCounts[1]);
+        if (gUniqueNameTables.pTables[1][nRand].wStringId)
+        {
+            const Unicode* pString = D2LANG_GetStringFromTblIndex(gUniqueNameTables.pTables[1][nRand].wStringId);
+            if (pString)
+            {
+                return pString;
+            }
+        }
+    }
+    return &gwszDataTablesDefault;
+}
+
+// 0x00653F10
+const Unicode* __fastcall DATATBLS_RollRandomUniqueSuffixString(D2UnitStrc* pUnit)
+{
+    if (pUnit && gUniqueNameTables.nCounts[2] > 0)
+    {
+        const int nRand = ITEMS_RollLimitedRandomNumber(&pUnit->pSeed, gUniqueNameTables.nCounts[2]);
+        if (gUniqueNameTables.pTables[2][nRand].wStringId)
+        {
+            const Unicode* pString = D2LANG_GetStringFromTblIndex(gUniqueNameTables.pTables[2][nRand].wStringId);
+            if (pString)
+            {
+                return pString;
+            }
+        }
+    }
+    return &gwszDataTablesDefault;
+}
+
+// 0x00653F50
+const Unicode* __fastcall DATATBLS_RollRandomUniqueAppellationString(D2UnitStrc* pUnit)
+{
+    if (pUnit && gUniqueNameTables.nCounts[3] > 0)
+    {
+        const int nRand = ITEMS_RollLimitedRandomNumber(&pUnit->pSeed, gUniqueNameTables.nCounts[3]);
+        if (gUniqueNameTables.pTables[3][nRand].wStringId)
+        {
+            const Unicode* pString = D2LANG_GetStringFromTblIndex(gUniqueNameTables.pTables[3][nRand].wStringId);
             if (pString)
             {
                 return pString;
@@ -3034,7 +3070,7 @@ void __fastcall DATATBLS_MonPresetPlaceLinker(char* pSrc, D2MonPresetTxt* pRecor
     if (pRecord)
     {
         pRecord->nType = 0;
-        pRecord->nPlace = 0;
+        pRecord->wPlace = 0;
 
         if (pSrc && *pSrc)
         {
@@ -3042,7 +3078,7 @@ void __fastcall DATATBLS_MonPresetPlaceLinker(char* pSrc, D2MonPresetTxt* pRecor
             if (nRow >= 0)
             {
                 pRecord->nType = 2;
-                pRecord->nPlace = nRow;
+                pRecord->wPlace = nRow;
                 return;
             }
 
@@ -3050,7 +3086,7 @@ void __fastcall DATATBLS_MonPresetPlaceLinker(char* pSrc, D2MonPresetTxt* pRecor
             if (nRow >= 0)
             {
                 pRecord->nType = 1;
-                pRecord->nPlace = nRow;
+                pRecord->wPlace = nRow;
                 return;
             }
 
@@ -3058,7 +3094,7 @@ void __fastcall DATATBLS_MonPresetPlaceLinker(char* pSrc, D2MonPresetTxt* pRecor
             if (nRow >= 0)
             {
                 pRecord->nType = 0;
-                pRecord->nPlace = nRow;
+                pRecord->wPlace = nRow;
             }
         }
     }
@@ -3261,10 +3297,10 @@ void __fastcall DATATBLS_LoadMonEquipTxt(void* archive)
  for(int i=0;i<sgptDataTables->nMonStatsTxtRecordCount;++i)sgtDataTables.pMonStatsTxt[i].nMonEquipTxtRecordId=-1;
  for(int i=0;i<sgtDataTables.nMonEquipTxtRecordCount;++i){
   D2MonEquipTxt* equip=&sgtDataTables.pMonEquipTxt[i];
-  if(equip->monster>=0 && equip->monster<sgptDataTables->nMonStatsTxtRecordCount){
-   if(sgtDataTables.pMonStatsTxt[equip->monster].nMonEquipTxtRecordId<0)sgtDataTables.pMonStatsTxt[equip->monster].nMonEquipTxtRecordId=(short)i;
-   char* location=equip->location;
-   unsigned int* item=equip->item;
+  if(equip->nMonster>=0 && equip->nMonster<sgptDataTables->nMonStatsTxtRecordCount){
+   if(sgtDataTables.pMonStatsTxt[equip->nMonster].nMonEquipTxtRecordId<0)sgtDataTables.pMonStatsTxt[equip->nMonster].nMonEquipTxtRecordId=(short)i;
+   char* location=equip->nLoc;
+   unsigned int* item=equip->dwItem;
    int remaining=3;
    do {
     if (*location<=0 || *location>=11)

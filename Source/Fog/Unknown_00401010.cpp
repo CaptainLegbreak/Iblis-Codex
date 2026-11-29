@@ -5,11 +5,7 @@ extern "C" __int64 __cdecl _time64(__int64* pTime);                             
 
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(D2CriticalSectionStrc* pLock);         // 0x006CC214
 
-extern void* gpfnSymCleanup;                                                                       // 0x0098A6B8
-
 extern D2CriticalSectionStrc gtSymbolLock;                                                         // 0x0098A6F0
-
-extern char gszLogDirectory[0x400];                                                                // 0x00992708
 
 extern "C" __declspec(dllimport) void* __stdcall LoadLibraryW(const wchar_t* szFileName); // 0x006CC294
 

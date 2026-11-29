@@ -17,8 +17,6 @@ extern void* ghDbgHelp;                                                         
 
 extern bool gbSymInitialized;                                                                      // 0x0098A6B0
 
-extern D2CriticalSectionStrc gtSymbolLock;                                                         // 0x0098A6F0
-
 extern "C" __declspec(dllimport) unsigned long __stdcall VirtualQuery(const void* pAddress, D2MemoryBasicInfoStrc* pBuffer, unsigned long nLength); // 0x006CC244
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();                               // 0x006CC20C

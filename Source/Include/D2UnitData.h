@@ -112,6 +112,8 @@ struct D2MonsterDataStrc
     int pVision; // 0x50
     unsigned int dwAiState; // 0x54
     int nLevelId; // 0x58
+    unsigned short nSummonerFlags; // 0x5C
+    unsigned short pad0x5E; // 0x5E
 };
 
 struct D2QuestGUIDStrc
@@ -157,9 +159,8 @@ struct D2QuestDataStrc
 D2_CHECK_SIZE(D2PlayerDataStrc, 0x16C);
 D2_CHECK_OFFSET(D2PlayerDataStrc, pPositionHistory, 0xA8);
 D2_CHECK_OFFSET(D2PlayerDataStrc, dwGameFrame, 0x168);
-D2_CHECK_SIZE(D2MonsterDataStrc, 0x5C);
+D2_CHECK_SIZE(D2MonsterDataStrc, 0x60);
 D2_CHECK_OFFSET(D2MonsterDataStrc, pAiControl, 0x28);
-D2_CHECK_SIZE(D2QuestGUIDStrc, 0x84);
 D2_CHECK_SIZE(D2QuestDataStrc, 0xF8);
 D2_CHECK_OFFSET(D2QuestDataStrc, pCallback, 0xA0);
 D2_CHECK_OFFSET(D2QuestDataStrc, pfSeqFilter, 0xF0);

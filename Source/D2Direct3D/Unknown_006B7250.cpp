@@ -44,7 +44,7 @@ extern "C" __declspec(dllimport) int __stdcall DeleteDC(void* hDC);
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 extern unsigned int gdwBitMasks[]; // 0x006CE268
 extern unsigned long gdwFontTextColor; // 0x0074C0CC
-extern unsigned int gdwRenderFlags_0096F3A8; // 0x0096F3A8
+extern unsigned long gdwRenderFlags; // 0x0096F3A8
 extern void* gapFontGlyphA_00971150[]; // 0x00971150
 extern D2D3DTextureStrc* gapFontGlyphB_009712D0[]; // 0x009712D0
 void __fastcall D3DCORE_LogDDrawError(const char* szWhere, int hResult); // 0x006B20E0
@@ -157,7 +157,7 @@ void __cdecl D3D_CreateFontTextures()
         }
 
         D2_ASSERT(sub_006B58A0_CreateGlyphTexture(&gapFontGlyphA_00971150[nChar - ' '], &gapFontGlyphB_009712D0[nChar - ' '], 8, 16), 0xBF);
-        if (gdwRenderFlags_0096F3A8 & gdwBitMasks[10])
+        if (gdwRenderFlags & gdwBitMasks[10])
         {
             D3DCORE_CopySurface(gapFontGlyphA_00971150[nChar - ' '], pSurface, 16);
         }
@@ -220,7 +220,7 @@ static int __stdcall D3D_DrawGlyph(int nX, int nY, char nChar)
         gaVertices[3].fY = (float)nY;
 
         nChar -= 0x20;
-        gpD3DDevice_00970E78->lpVtbl->SetTexture(gpD3DDevice_00970E78, 0, gapGlyphTextures_009712D0[nChar]);
+        gpD3DDevice_00970E78->lpVtbl->SetTexture(gpD3DDevice_00970E78, 0, gapGlyphTextures[nChar]);
         gpD3DDevice_00970E78->lpVtbl->DrawPrimitive(gpD3DDevice_00970E78, 6, 0x1C4, gaVertices, 4, 0x1C);
         return ganGlyphWidths[nChar];
     }

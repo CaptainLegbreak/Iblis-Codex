@@ -59,18 +59,12 @@ struct D2GfxBufferFuncsStrc
 {
     void (__fastcall* pfnSetBuffer)(void* pBits, int nWidth, int nHeight, int nReserved);
 };
-struct D2PaletteEntry006C7C10Strc
-{
-    unsigned char peRed;
-    unsigned char peGreen;
-    unsigned char peBlue;
-    unsigned char peFlags;
-};
+#include "D2Win32Types.h"
 struct D2LogPalette006C7C10Strc
 {
     unsigned short palVersion;
     unsigned short palNumEntries;
-    D2PaletteEntry006C7C10Strc palPalEntry[256];
+    tagPALETTEENTRY palPalEntry[256];
 };
 
 int __fastcall GDICORE_GetSetting(unsigned int nSelector, int* pValue); // 0x006C8250

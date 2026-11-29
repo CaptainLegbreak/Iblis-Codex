@@ -166,7 +166,6 @@ int __stdcall PALETTE_LoadPaletteFiles(const char* szDatFileName, const char* sz
 
 
 
-Unicode* __fastcall sub_00526700(Unicode* pDest, const Unicode* pSource); // 0x00526700
 
 
 
@@ -176,7 +175,6 @@ extern tagPALETTEENTRY gatRGBAPalette[]; // 0x0081E668
 
 extern "C" const char gszD2WinTextBoxCpp[]; // 0x006DC840
 
-Unicode* __fastcall sub_00526790(Unicode* pDest, const Unicode* pSource, int nCount); // 0x00526790
 
 int __fastcall D2Win_10121_GetTextWidth(const Unicode* wszText); // 0x00501820
 
@@ -1528,9 +1526,9 @@ int __fastcall TEXTBOX_AddWrappedText(D2WinTextBoxStrc* pTextBox, const Unicode*
 
     Unicode* pFirst = (Unicode*)SMemAlloc(0x800, ".\\Src\\D2WinTextBox.cpp", 0x4B7, 0);
     pText = (Unicode*)SMemAlloc(0x800, ".\\Src\\D2WinTextBox.cpp", 0x4B8, 0);
-    sub_00526790(pFirst, pBuffer, nSplit);
+    Unicode::strncpy(pFirst, pBuffer, nSplit);
     pFirst[nSplit].wChar = 0;
-    sub_00526790(pText, pChar, nLength - nSplit);
+    Unicode::strncpy(pText, pChar, nLength - nSplit);
     pText[nLength - nSplit].wChar = 0;
     SMemFree(pBuffer, ".\\Src\\D2WinTextBox.cpp", 0x4BF, 0);
 

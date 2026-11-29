@@ -48,7 +48,7 @@ extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);
 D2UnitStrc* __fastcall MISSILE_SubmitMissileRequest(D2UnitStrc* pUnit, int nRequest, int nX, int nY, int nA, int nB); // 0x004CDB40
 
 
-int __fastcall sub_004B9A00(int nSoundId, D2UnitStrc* pUnit, int nArg2, int nArg3, int nArg4); // 0x004B9A00
+int __fastcall SOUNDINST_PlaySound(int nSoundId, D2UnitStrc* pUnit, int nArg2, int nArg3, int nArg4); // 0x004B9A00
 void __fastcall ITEM_ShowTimedHint(void* pOwner, int nDelayA, int nDelayC, unsigned int nIndex, int nArgE, int nDelayF, int nArgG); // 0x004DCD40
 int gbPulseDone; // 0x007A745C
 
@@ -784,7 +784,7 @@ void __cdecl VIEW_EventObject178Request()
         return;
 
     ITEM_ShowTimedHint((void*)0x1251, 0, 0x15E, 0, 0, 0, 0);
-    sub_004B9A00(0x23, pObject, 0, 0, 0);
+    SOUNDINST_PlaySound(0x23, pObject, 0, 0, 0);
     const int nX = CLIENTS_GetUnitX(pObject);
     const int nY = CLIENTS_GetUnitY(pObject);
     D2UnitStrc* pMissile = MISSILE_SubmitMissileRequest(pPlayer, 0x175, nX, nY, 0, 1);

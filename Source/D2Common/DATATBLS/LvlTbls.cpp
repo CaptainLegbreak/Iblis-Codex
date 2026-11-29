@@ -87,13 +87,7 @@ extern "C" char* __cdecl strcpy(char* szDest, const char* szSource);
 
 extern "C" unsigned int __cdecl strlen(const char* sz);
 
-struct D2LvlTypesTxt
-{
-    char szFile[32][60];
-    unsigned char nAct;
-    unsigned char pad0x781[3];
-    unsigned int dwExpansion;
-};
+#include "D2LvlTypesTxt.h"
 
 extern "C" int __cdecl strcmp(const char* s1, const char* s2);
 

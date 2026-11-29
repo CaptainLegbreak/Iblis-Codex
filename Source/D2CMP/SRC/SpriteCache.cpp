@@ -13,6 +13,7 @@
 #include "D2CmpCache.h"
 
 #include "D2SpriteCache.h"
+#include "D2CelDataHash.h"
 
 #include "D2FogSystemInfo.h"
 #include "FogApi.h"
@@ -57,8 +58,6 @@ struct D2CmpTileBlockStrc;
 
 struct D2CmpTileLibraryStrc;
 
-struct D2CmpBlockTableAStrc;
-
 struct D2CmpValueObjStrc;
 
 struct D2SpriteCacheLockStrc;
@@ -74,8 +73,6 @@ struct D2FogSystemInfoStrc;
 struct D2CelBlockStrc;
 
 struct AsyncData;
-
-struct D2CmpPoolStrc;
 
 struct D2CmpSpriteContextStrc;
 
@@ -97,7 +94,7 @@ extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(D2CriticalS
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(D2CriticalSectionStrc* pLock); // 0x006CC1FC
 
 
-D2CmpPoolStrc gCmpPool; // 0x0088CAE0
+D2LRUCacheStrc gCmpPool; // 0x0088CAE0
 
 extern void* gpfnTileFreeCallback; // 0x0088CB1C
 
@@ -109,19 +106,13 @@ D2SpriteCacheNodeStrc* __fastcall D2CMPSpriteCacheEvict(D2SpriteCacheStrc* pCach
 
 
 
-struct D2CmpBlockTableAStrc
-{
-    unsigned char data[0x1000];
-    void sub_0060B130_Destroy();                                                                            // 0x0060B130
-};
-
 struct D2CmpValueObjStrc
 {
     char unk0x00[0x2C];
     int nValue;
 };
 
-D2CmpBlockTableAStrc gCmpBlockTableA; // 0x0088CB20
+D2CelDataHashStrc gCmpBlockTableA; // 0x0088CB20
 
 D2CmpBlockTableBStrc gCmpBlockTableB; // 0x0088DB58
 
@@ -159,36 +150,16 @@ int __fastcall CodecDecodeDccData(void* hArg, D2PoolSystemStrc* pMemPool, int nA
 
 void __fastcall D2CMPSpriteCacheResize(D2SpriteCacheStrc* pCache, D2SpriteCacheNodeStrc* pNode, int nDelta, int nArg); // 0x005FF630
 
-D2CmpPoolStrc gCmpTilePool; // 0x0088DB20
+D2LRUCacheStrc gCmpTilePool; // 0x0088DB20
 
 extern int gnCmpTilePoolBlocks; // 0x00741EF8
 
 void __cdecl CodecInitLock(); // 0x0060CD30
 
 
-void __fastcall CelDataHashInit(D2CmpBlockTableAStrc* pTable); // 0x0060AEE0
-
 void __fastcall GfxHashInit(D2CmpBlockTableBStrc* pTable); // 0x0060AAF0
 
-void __fastcall D2CMPTileFreePoolEntry(void* pEntry); // 0x005FE1D0
-
-struct D2CelDataHashStrc;
-
-struct D2CelDataHashEntryStrc;
-
-struct D2TilePoolEntryStrc
-{
-    char unk0x00[0x08];
-    D2CelDataHashEntryStrc* pCelData;
-};
-
-struct D2CelDataViewStrc
-{
-    char unk0x00[0x24];
-    int nRef;
-};
-
-void __fastcall CelDataHashRemove(D2PoolSystemStrc* pMemPool, D2CelDataHashStrc* pHash, D2CelDataHashEntryStrc* pEntry); // 0x0060B0B0
+void __fastcall D2CMPTileFreePoolEntry(D2LRUNodeStrc* pNode); // 0x005FE1D0
 
 void __fastcall D2CMPSpriteCacheFreeAll(D2SpriteCacheStrc* pCache); // 0x005FFBE0
 
@@ -322,11 +293,7 @@ struct HashNode { char pad00[0x20]; D2CmpSpriteEntryStrc* entry; void* link; };
 
 struct HashTable { int unused; };
 
-struct SpriteCache { int unused; };
-
 extern HashTable gtHash; // 0x0088DB58
-
-extern SpriteCache gCache_0089DB60; // 0x0089DB60
 
 int gnWarn; // 0x008ADBB0
 
@@ -338,19 +305,7 @@ int __stdcall CelConvertDir(unsigned int nDirection, unsigned int nDirections, i
 
 #define SPRITE_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
 
-extern HashTable gtFileHash; // 0x0088CB20
-
-extern SpriteCache gtFileCache; // 0x0088DB20
-
 unsigned int gaFileOffsets[0x4000]; // 0x0089DBB0
-
-HashNode* __fastcall CelDataHashFind(HashTable*, const char*); // 0x0060AF90
-
-HashNode* __fastcall CelDataHashAdd(void*, HashTable*, int, const char*); // 0x0060B010
-
-void __fastcall LRUCacheTouch(SpriteCache*, void*); // 0x00609380
-
-void* __fastcall LRUCacheAlloc(SpriteCache*, unsigned int, HashNode*); // 0x00609420
 
 int __fastcall CodecLoadTileHeader(const char*, SpriteFile*); // 0x0060BF20
 
@@ -417,9 +372,9 @@ void __stdcall D2CMPGetTileCacheHits(int* pnArg, int* pnCountB, int* pnCountA, i
     *pnArg = gnCmpPoolArg;
     *pnCountA = gnValue_0088CB10;
     *pnCountB = gnValue_0088CB0C;
-    if (gCmpPool.nTotal)
+    if (gCmpPool.nCostLimit)
     {
-        *pnHitPercent = gCmpPool.nHits * 100 / gCmpPool.nTotal;
+        *pnHitPercent = gCmpPool.nCostInUse * 100 / gCmpPool.nCostLimit;
     }
     else
     {
@@ -503,11 +458,11 @@ void __fastcall SPRITECACHE_SpriteCacheFreeCallback(void* pNode)
 }
 
 // 0x005FE1D0
-void __fastcall D2CMPTileFreePoolEntry(void* pEntry)
+void __fastcall D2CMPTileFreePoolEntry(D2LRUNodeStrc* pNode)
 {
-    D2CelDataViewStrc* pCelData = (D2CelDataViewStrc*)((D2TilePoolEntryStrc*)pEntry)->pCelData;
-    pCelData->nRef = 0;
-    CelDataHashRemove(gCmpTilePool.pMemPool, (D2CelDataHashStrc*)&gCmpBlockTableA, (D2CelDataHashEntryStrc*)pCelData);
+    D2CelDataHashEntryStrc* pCelData = (D2CelDataHashEntryStrc*)pNode->pOwner;
+    pCelData->pNode = 0;
+    CelDataHashRemove(gCmpTilePool.pMemPool, &gCmpBlockTableA, pCelData);
 }
 
 // 0x005FE610
@@ -1672,21 +1627,21 @@ static SpriteFile* __stdcall D2CMPSpriteLoadFile(D2CmpSpriteContextStrc* context
     *path = 0;
     if (!D2CMPSpriteBuildName(context, name))
         return 0;
-    HashNode* node = CelDataHashFind(&gtFileHash, name);
+    D2CelDataHashEntryStrc* node = CelDataHashFind(&gCmpBlockTableA, name);
     if (node)
     {
-        LRUCacheTouch(&gtFileCache, node->link);
-        file = *(SpriteFile**)node->link;
+        LRUCacheTouch(&gCmpTilePool, node->pNode);
+        file = (SpriteFile*)node->pNode->pData;
     }
     else
     {
         if (!D2CMPSpriteBuildPath(name, context, path))
             return 0;
-        node = CelDataHashAdd((void*)gtFileCache.unused, &gtFileHash, 0, name);
+        node = CelDataHashAdd(gCmpTilePool.pMemPool, &gCmpBlockTableA, 0, name);
         SPRITE_ASSERT(node, 0x413);
-        node->link = LRUCacheAlloc(&gtFileCache, 0xC0, node);
-        SPRITE_ASSERT(node->link, 0x418);
-        file = *(SpriteFile**)node->link;
+        node->pNode = LRUCacheAlloc(&gCmpTilePool, 0xC0, node);
+        SPRITE_ASSERT(node->pNode, 0x418);
+        file = (SpriteFile*)node->pNode->pData;
         memset(file, 0, 0xC0);
         strcpy(file->name, name);
         if (*(unsigned char*)&context->dwGfxFlags & 1)

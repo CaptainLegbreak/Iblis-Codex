@@ -25,8 +25,6 @@ struct Unicode;
 
 struct D2ConfigStrc;
 
-struct D2GameListRecordStrc;
-
 struct D2LaunchFuncsStrc;
 
 
@@ -43,25 +41,9 @@ extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
 extern "C" char* __cdecl strcpy(char* szDest, const char* szSource);
 
-#pragma pack(push, 1)
-
-struct D2GameListRecordStrc
-{
-    char szName[0x10];
-    char szDesc[0x22];
-    unsigned short wType;
-    char unk0x34[2];
-    unsigned int f_36;
-    char unk0x3A;
-};
-
-#pragma pack(pop)
-
 extern D2LaunchFuncsStrc* gpLaunchFuncs; // 0x0077B09C
 
 extern D2ConfigStrc* gpCharInfo; // 0x0077BBD8
-
-extern D2GameListRecordStrc gtGameList_0077BDC9[]; // 0x0077BDC9
 
 int __fastcall CHATDLG_IsCharOverLimit(const char* szText); // 0x00442B20
 

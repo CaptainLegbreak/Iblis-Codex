@@ -59,10 +59,10 @@ void __fastcall CelDataHashFreeAll(D2PoolSystemStrc* pMemPool, D2CelDataHashStrc
 }
 
 // 0x0060B010
-D2CelDataHashEntryStrc* __fastcall CelDataHashAdd(D2PoolSystemStrc* pMemPool, D2CelDataHashStrc* pHash, int nValue, const char* szName)
+D2CelDataHashEntryStrc* __fastcall CelDataHashAdd(D2PoolSystemStrc* pMemPool, D2CelDataHashStrc* pHash, D2LRUNodeStrc* pNode, const char* szName)
 {
     D2CelDataHashEntryStrc* pEntry = (D2CelDataHashEntryStrc*)FOG_AllocPool(pMemPool, sizeof(D2CelDataHashEntryStrc), ".\\SRC\\CelDataHash.cpp", 0x88, 0);
-    pEntry->nValue = nValue;
+    pEntry->pNode = pNode;
     unsigned int nHash = SStrHash(szName, 1, 0);
     unsigned int nKey = ((nHash ^ (nHash >> 8)) ^ ((nHash ^ (nHash >> 8)) >> 16)) & 0x1FF;
     pEntry->pPrev = 0;

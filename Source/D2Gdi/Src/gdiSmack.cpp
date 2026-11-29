@@ -14,7 +14,7 @@ void __fastcall GDISMACK_GdiCloseSmacker(D2SmackRecordStrc* pRecord); // 0x006C9
 extern unsigned char* gpScreenBuffer_007C9154; // 0x007C9154
 extern unsigned char gabGdiSmackPaletteMap[256]; // 0x0098A178
 int gbRemapValid; // 0x0098A27C
-extern unsigned char gatGamePalette[]; // 0x007C8CC8
+extern tagPALETTEENTRY gatGamePalette[256]; // 0x007C8CC8
 extern int gbSurfaceActive_007C9140; // 0x007C9140
 static void __stdcall GDISMACK_RemapRows(int nWidth, D2SmackRecordStrc* pRect, unsigned int nRows); // 0x006C9690
 
@@ -118,7 +118,7 @@ void __fastcall GDISMACK_GdiDecodeSmacker(const char* szFile, D2SmackRecordStrc*
 
         for (int i = 0; i < 256; ++i)
         {
-            gabGdiSmackPaletteMap[i] = GetClosestColor(gatGamePalette, 0x100, aPalette[i].peRed, aPalette[i].peGreen, aPalette[i].peBlue);
+            gabGdiSmackPaletteMap[i] = GetClosestColor(&gatGamePalette[0].peRed, 0x100, aPalette[i].peRed, aPalette[i].peGreen, aPalette[i].peBlue);
         }
         return;
     }
@@ -159,7 +159,7 @@ void __fastcall GDISMACK_PlaySmacker(D2SmackRecordStrc* pRecord)
             {
                 for (int i = 0; i < 256; ++i)
                 {
-                    gabGdiSmackPaletteMap[i] = GetClosestColor(gatGamePalette, 256, hSmack->aPalette[i].nRed, hSmack->aPalette[i].nGreen, hSmack->aPalette[i].nBlue);
+                    gabGdiSmackPaletteMap[i] = GetClosestColor(&gatGamePalette[0].peRed, 256, hSmack->aPalette[i].nRed, hSmack->aPalette[i].nGreen, hSmack->aPalette[i].nBlue);
                 }
                 gbRemapValid = 1;
             }
