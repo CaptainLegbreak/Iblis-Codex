@@ -2395,20 +2395,6 @@ static int ITEMMODE_AddScrollToFillableBook(D2GameStrc* pGame, D2UnitStrc* pUnit
     return 0;
 }
 
-static void __stdcall sub_0055E0D0_DecrementBook(D2UnitStrc* player, int skillId)
-{
-    D2SkillStrc* skill = SKILLS_GetSkillById(player, skillId, -1);
-    D2_ASSERT(skill, 0xFC4);
-    int quantity = SKILLS_GetQuantity(skill) - 1;
-    if (quantity <= 0) {
-        if (UNITS_GetRightSkill(player) == skill) D2GAME_AssignSkill(player, 0, SKILL_ATTACK, -1);
-        quantity = 0;
-    }
-    SKILLS_SetQuantity(skill, quantity);
-    int id = !player ? -1 : player->dwUnitId;
-    int type = !player ? 6 : player->dwUnitType;
-    D2GAME_PACKETS_SendPacket0x22(UnitGetClient(player, ".\\ITEMS\\ItemMode.cpp", 0xFC2), type, id, skillId, quantity);
-}
 
 static inline D2InventoryStrc* UNITS_GetInventory(D2UnitStrc* pUnit)
 {
@@ -2992,7 +2978,7 @@ int __fastcall ITEMMODE_UseStoredItemAtCoordinates(D2GameStrc* ptGame, D2UnitStr
             int id = item->dwUnitId;
             int type = item->dwUnitType;
             D2GAME_PACKETS_SendPacketSize06(UnitGetClient(hUnit, ".\\ITEMS\\ItemMode.cpp", 0x10B3), 0x7C, type, id);
-            sub_0055E0D0_DecrementBook(hUnit, skillId);
+            ITEMMODE_DecrementBookScrollSkillQuantity(hUnit, skillId);
             return 1;
             }
         } else {
