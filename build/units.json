@@ -28719,19 +28719,13 @@
      "name": "?WALL2_UpdateTileLights@@YGXPAUD2TileLightEntryStrc@@PAUD2TileLightCtxStrc@@@Z"
     },
     {
+     "va": "0x004DEF80",
+     "length": 569
+    },
+    {
      "va": "0x004DF480",
      "length": 46,
      "name": "?sub_004DF480_UpdateAllTileLights@@YIXPAUD2TileLightCtxStrc@@@Z"
-    }
-   ]
-  },
-  {
-   "file": "Source/D2Client/DRAW/dWall.cpp",
-   "rank": 1,
-   "functions": [
-    {
-     "va": "0x004DEF80",
-     "length": 569
     }
    ]
   },

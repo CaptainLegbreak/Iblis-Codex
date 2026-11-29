@@ -6,8 +6,12 @@
 #include "D2ClientUi.h"
 
 #include "D2ClientSound.h"
+#include "FogApi.h"
 #include "D2GfxApi.h"
 #include "D2ClientView.h"
+
+extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
+#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
 
 
 
@@ -91,6 +95,95 @@ static void __stdcall WALL2_UpdateTileLights(D2ViewCellStrc* pEntry, D2ViewStrc*
 
         if (bDrawn)
             pTileData->dwFlags |= 0x20000;
+    }
+}
+
+// 0x004DEF80
+void __stdcall DWALL_DrawCellTiles(D2ViewCellStrc* pCell, int nPass, D2ViewStrc* pView)
+{
+    const int nGamma = UI_GetPanelSlideMode();
+    const int bPerspective = D2GFX_CheckPerspective();
+    const int nDetail = DLIGHTMAP_GetRenderMode();
+    const unsigned int dwTick = GetTickCount();
+    const int bFade = nDetail >= 4;
+    D2_ASSERT(nPass == 0 || nPass == 1, 0xF3);
+
+    for (D2ViewNodeStrc* pNode = pCell->pWallList; pNode; pNode = pNode->pNext)
+    {
+        D2DrlgTileDataStrc* ptTile = pNode->pTileData;
+        D2_ASSERT(ptTile->nTileType != 0xF, 0xF9);
+
+        const unsigned int dwFade = ptTile->dwPopFlags;
+        if (dwFade & 2)
+        {
+            if (bFade)
+            {
+                if (dwTick < ptTile->nPopTick)
+                {
+                    ptTile->nRed = ptTile->nGreen + (ptTile->nBlue - ptTile->nGreen) * (int)(dwTick - ptTile->nPopTick + 500) / 500;
+                }
+                else
+                {
+                    unsigned char* pAlpha = &ptTile->nRed;
+                    *pAlpha = ptTile->nBlue;
+                    ptTile->dwPopFlags = dwFade & ~2;
+                }
+            }
+            else
+            {
+                unsigned char* pAlpha = &ptTile->nRed;
+                *pAlpha = ptTile->nBlue;
+                ptTile->dwPopFlags = dwFade & ~2;
+            }
+
+            if (!ptTile->nRed)
+                ptTile->dwFlags |= 0x400;
+            else
+                ptTile->dwFlags &= ~0x400;
+        }
+
+        if ((ptTile->dwPopFlags & 4) && dwTick >= ptTile->nPopTick)
+        {
+            ptTile->dwPopFlags &= ~4;
+            ptTile->dwFlags |= 8;
+        }
+
+        if (!(ptTile->dwFlags & 0x408) && nPass != ((ptTile->dwFlags & 0x1C000) != 0))
+        {
+            unsigned int nCount;
+            const D2LightOffsetsStrc* pOffsets = WALL2_GetLightOffsets(ptTile->pTile, &nCount, ptTile->dwPopFlags & 1);
+            D2GfxLightStrc tLight;
+            for (unsigned int i = 0; i < nCount; ++i)
+            {
+                unsigned char nC0, nC1, nC2, nC3;
+                SCMD_ReadGridCell(pNode->nX + 8 * pOffsets->aOffset[i].nX, pNode->nY + 8 * pOffsets->aOffset[i].nY, &nC0, &nC1, &nC2, &nC3);
+                nC0 = nC0 > 0 ? nC0 : 0;
+                tLight.aColor[i] = (((((nC3 << 8) | nC2) << 8) | nC1) << 8) | nC0;
+            }
+
+            const unsigned char nAlpha = ptTile->nRed;
+            int nX;
+            int nY;
+            if (bPerspective)
+            {
+                nX = pNode->nX;
+                nY = pNode->nY;
+            }
+            else
+            {
+                nX = pView->tViewRect.left - pView->nPosX + ptTile->nWidth;
+                nY = ptTile->nHeight - pView->nPosY + pView->tViewRect.top;
+            }
+
+            int bDrawn;
+            if (nAlpha != 0xFF)
+                bDrawn = TILE_TileDrawTrans(ptTile->pTile, nX, nY, &tLight, nGamma, nAlpha);
+            else
+                bDrawn = TILE_TileDrawLit(ptTile->pTile, nX, nY, &tLight, nGamma);
+
+            if (bDrawn)
+                ptTile->dwFlags |= 0x20000;
+        }
     }
 }
 
