@@ -65,3 +65,5 @@ extern char gszMcpText2[28]; // 0x00798F60
 extern char gszMcpText1[4]; // 0x00799294
 
 void __cdecl sub_0043CBF0_Nop(); // 0x0043CBF0
+
+int __cdecl CHATDLG_DestroyGameListControls(); // 0x00444E20
