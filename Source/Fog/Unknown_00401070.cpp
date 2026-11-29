@@ -53,7 +53,7 @@ crashy::Report::Report()
 // build: symbol ??_7Report@crashy@@6B@ 0x006FF984
 // build: symbol ??_GReport@crashy@@UAEPAXI@Z 0x00401090
 // 0x004010D0
-crashy::Report::~Report()
+inline crashy::Report::~Report()
 {
     if (m_pFile)
     {

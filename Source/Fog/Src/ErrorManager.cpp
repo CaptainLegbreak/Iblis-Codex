@@ -529,7 +529,7 @@ static void ERRORMANAGER_MoveBlockToFront(D2MemPoolRecStrc* pPool, D2MemPoolBloc
 void __fastcall ERRORMANAGER_PoolFree(D2PoolSystemStrc* pSystem, void** ppMemory, const char* szFile, int nLine); // 0x00409AB0
 
 // 0x00401000
-static int __cdecl ERRORMANAGER_ConvertLocalTime(tm* pTm, const __int64* pTime)
+static inline int __cdecl ERRORMANAGER_ConvertLocalTime(tm* pTm, const __int64* pTime)
 {
     return _localtime64_s(pTm, pTime);
 }
@@ -762,8 +762,7 @@ int D2ThreadContextStrc::CaptureFrames(unsigned long dwThreadId, D2StackFrameStr
 }
 
 // 0x004016A0
-// noinline: FOG_InitErrorMgr (0x408CE0) calls it out of line in the image
-__declspec(noinline) void __cdecl ERRORMANAGER_StartDbgHelpThread()
+void __cdecl ERRORMANAGER_StartDbgHelpThread()
 {
     ERRORMANAGER_StartDbgHelpWorker();
 }
@@ -954,11 +953,10 @@ static bool ERRORMANAGER_AppendPathSeparator(char* szPath)
     return ERRORMANAGER_StrLCopy(szPath, "BlizzardError", 0x400) < 0x400;
 }
 
-// Kept noinline: ERRORMANAGER_AppendPathSeparator (0x004040B0) calls it out of line in the image; without it the compiler inlines it there.
 // 0x00404110
 // Out of line by evidence: the original passes nSize in ecx and szSource in edi, a register convention the
 // compiler gives only a static whose callers are all in this unit (0x403FA0, 0x4040B0), so it was one here.
-static __declspec(noinline) size_t ERRORMANAGER_StrLCopy(char* szDest, const char* szSource, size_t nSize)
+static size_t ERRORMANAGER_StrLCopy(char* szDest, const char* szSource, size_t nSize)
 {
     const char* p = szSource;
     if (nSize)
@@ -1214,7 +1212,7 @@ void __cdecl ERRORMANAGER_ExitHandler()
     }
 }
 
-static int __fastcall FOG_AppendBackslash(char* szPath, int nSize)
+static inline int __fastcall FOG_AppendBackslash(char* szPath, int nSize)
 {
     if (!szPath || !nSize)
         return 0;
@@ -1240,7 +1238,7 @@ void __fastcall ERRORMANAGER_RegisterThread(unsigned int nId, void* hThread)
 {
 }
 
-static bool AppendPathSeparator_Inl(char* szPath, size_t nSize)
+static inline bool AppendPathSeparator_Inl(char* szPath, size_t nSize)
 {
     if (!nSize)
     {
@@ -1644,8 +1642,7 @@ void __stdcall sub_K01_Emit_00407FC0(const char* szPrefix, const char* szText, i
 }
 
 // 0x004013C0
-// noinline: ERRORMANAGER_CrashHandler (0x4082E0) calls it out of line in the image
-__declspec(noinline) void __fastcall ERRORMANAGER_TerminateCurrentProcess(unsigned int nExitCode)
+void __fastcall ERRORMANAGER_TerminateCurrentProcess(unsigned int nExitCode)
 {
     TerminateProcess(GetCurrentProcess(), nExitCode);
 }
@@ -1673,8 +1670,7 @@ int __cdecl ERRORMANAGER_GetProcessThreadCount()
 }
 
 // 0x00401690
-// noinline: ERRORMANAGER_CrashHandler (0x4082E0) calls it out of line in the image
-__declspec(noinline) unsigned long __cdecl ERRORMANAGER_GetCurrentThreadId()
+unsigned long __cdecl ERRORMANAGER_GetCurrentThreadId()
 {
     return GetCurrentThreadId();
 }
@@ -1765,8 +1761,7 @@ void __fastcall ERRORMANAGER_DumpOtherThreads(D2CrashPrintFn pfnPrint, void* pCo
 }
 
 // 0x00403F60
-// noinline: FOG_InitErrorMgr (0x408CE0) calls it out of line in the image
-__declspec(noinline) void __fastcall ERRORMANAGER_SetCrashHandler(void* pfnHandler, void* pContext, int nUnused)
+void __fastcall ERRORMANAGER_SetCrashHandler(void* pfnHandler, void* pContext, int nUnused)
 {
     gpfnCrashHandler = pfnHandler;
     gpCrashContext = pContext;
@@ -1936,7 +1931,7 @@ void __cdecl sub_00408080_Empty()
 {
 }
 
-static int sub_00406BA0_GetModuleDirectoryAndSave(char* szPath, unsigned int nSize)
+static inline int sub_00406BA0_GetModuleDirectoryAndSave(char* szPath, unsigned int nSize)
 {
     const unsigned long nLength = GetModuleFileNameA(0, szPath, nSize);
     if (nLength && nLength != nSize)
@@ -1952,11 +1947,10 @@ static int sub_00406BA0_GetModuleDirectoryAndSave(char* szPath, unsigned int nSi
     return 0;
 }
 
-// Kept noinline: ERRORMANAGER_DebugPrintLog (0x004082C0) calls it out of line in the image; without it the compiler inlines it there.
 // 0x004080B0
 // Out of line by evidence: the original passes the va_list in edi, a register convention the compiler gives
 // only a static whose callers are all in this unit (0x4082A0, 0x4082C0), so it was one here.
-static __declspec(noinline) void __stdcall ERRORMANAGER_DebugPrintV(unsigned int nFlags, const char* szFormat, va_list args)
+static void __stdcall ERRORMANAGER_DebugPrintV(unsigned int nFlags, const char* szFormat, va_list args)
 {
     char szBuffer[0x1000];
     szBuffer[0] = 0;
@@ -2813,8 +2807,7 @@ bool __fastcall ERRORMANAGER_ShowErrorReport(const char* szSummary, const char* 
 }
 
 // 0x004088C0
-// noinline: ERRORMANAGER_RaiseErrorReport (0x408900) calls it out of line in the image
-__declspec(noinline) int __fastcall ERRORMANAGER_ReportNestedError(const char* szFile, int nLine, const char* szMessage)
+int __fastcall ERRORMANAGER_ReportNestedError(const char* szFile, int nLine, const char* szMessage)
 {
     if (gbWritingCrashReport)
     {
@@ -2845,8 +2838,7 @@ int __fastcall ERRORMANAGER_AppendBackslash(char* szPath, unsigned int nSize)
 }
 
 // 0x00406B60
-// noinline: FOG_InitErrorMgr (0x408CE0) calls it out of line in the image
-__declspec(noinline) int __fastcall ERRORMANAGER_GetModuleDirectory(char* szPath, unsigned int nSize)
+int __fastcall ERRORMANAGER_GetModuleDirectory(char* szPath, unsigned int nSize)
 {
     const unsigned long nLength = GetModuleFileNameA(0, szPath, nSize);
     if (nLength && nLength != nSize)
@@ -2956,9 +2948,8 @@ int __stdcall ERRORMANAGER_MeasureCpuMHz()
     return (int)((nTsc2 - nTsc1) * tFrequency / (tCount2 - tCount1) / 1000000);
 }
 
-// Kept noinline: ERRORMANAGER_GetCpuBrandIndex (0x0040E980) and ERRORMANAGER_WriteProcessorReport (0x0040EA00) call it out of line in the image; without it the compiler inlines it there.
 // 0x0040E960
-__declspec(noinline) unsigned int __cdecl ERRORMANAGER_GetCpuSignature()
+unsigned int __cdecl ERRORMANAGER_GetCpuSignature()
 {
     unsigned int nSignature;
     __asm
@@ -3298,7 +3289,7 @@ static int gbExpansionChecked; // 0x0074F0DC
 
 static int gbExpansionMpq; // 0x0074F0D8
 
-static int FOG_FileExists(const char* szFile)
+static inline int FOG_FileExists(const char* szFile)
 {
     return GetFileAttributesA(szFile) != (unsigned long)-1;
 }
@@ -3325,7 +3316,7 @@ int __cdecl FOG_IsExpansion()
 }
 
 // 0x00409000
-int __fastcall ERRORMANAGER_GetBitWidth(unsigned int nValue)
+inline int __fastcall ERRORMANAGER_GetBitWidth(unsigned int nValue)
 {
     if (!nValue)
     {
@@ -3407,7 +3398,7 @@ void* __fastcall ERRORMANAGER_PoolReallocLarge(D2PoolSystemStrc* pSystem, int* p
 }
 
 // 0x004091B0
-static int ERRORMANAGER_GetPoolIndex(int nSize)
+static inline int ERRORMANAGER_GetPoolIndex(int nSize)
 {
     if (nSize <= 0x10)
     {
@@ -3432,7 +3423,7 @@ int __fastcall sub_M126_Emit_00409200(int a, int nIndex, int nUnused)
 }
 
 // 0x004099C0
-static D2PoolSystemStrc* ERRORMANAGER_GetPoolSystem(D2PoolSystemStrc* pSystem)
+static inline D2PoolSystemStrc* ERRORMANAGER_GetPoolSystem(D2PoolSystemStrc* pSystem)
 {
     if (!pSystem)
     {
@@ -3484,8 +3475,7 @@ void __cdecl FOG_DisplayAssert(const char* szMsg, const char* szFile, int nLine)
 }
 
 // 0x00408A60
-// noinline: the image calls it out of line from the D2_ASSERT expansions in this file (0x406D30, 0x409370 and the rest)
-extern "C" __declspec(noinline) void __cdecl FOG_DisplayHalt(const char* szText, const char* szFile, int nLine)
+extern "C" void __cdecl FOG_DisplayHalt(const char* szText, const char* szFile, int nLine)
 {
     FOG_SOCKET_WSACleanup();
     ERRORMANAGER_RaiseErrorReport(6, "", nLine, "Unrecoverable internal error %08x", szFile);
