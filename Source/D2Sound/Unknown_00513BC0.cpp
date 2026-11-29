@@ -269,22 +269,7 @@ extern "C" void __fastcall D2SOUND_CreateStreamChannel(int nArg); // 0x00514780
 
 #define DSERR_BUFFERLOST ((long)0x88780096)
 
-struct D2EaxEnvironmentStrc
-{
-    unsigned int dwEnvironment;
-    float fEnvironmentSize;
-    float fEnvironmentDiffusion;
-    int nRoom;
-    int nRoomHF;
-    float fDecayTime;
-    float fDecayHFRatio;
-    int nReflections;
-    float fReflectionsDelay;
-    int nReverb;
-    float fReverbDelay;
-    float fRoomRolloffFactor;
-    float fAirAbsorptionHF;
-};
+#include "D2SoundEax.h"
 
 
 extern D2KsPropertySetStrc* gpEaxListenerPropertySet; // 0x008816D8
