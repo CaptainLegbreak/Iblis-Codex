@@ -6,10 +6,6 @@
 #include "FogApi.h"
 #include "D2CMPApi.h"
 
-struct D2SurfaceStrc;
-
-struct D2SurfaceVtableStrc;
-
 struct D2FloorEntryStrc;
 
 struct D2FloorSetStrc;
@@ -21,11 +17,7 @@ extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
 
 
-struct D2SurfaceVtableStrc { void* unknown[31]; int (__stdcall* SetPalette)(D2SurfaceStrc*, void*); };
-
-struct D2SurfaceStrc { D2SurfaceVtableStrc* vtable; };
-
-struct D2FloorEntryStrc { char unknown[8]; D2SurfaceStrc* surface; char tail[12]; };
+struct D2FloorEntryStrc { char unknown[8]; D2DDSurfaceStrc* surface; char tail[12]; };
 
 struct D2FloorSetStrc { int count; char unknown[20]; D2FloorEntryStrc* entries; };
 
@@ -230,7 +222,7 @@ void __fastcall D3DFLOORCACHE_SetFloorCachePalette(D2FloorSetStrc* textures, voi
     for (int i=0; i<textures->count-1; ++i) {
         D2FloorEntryStrc* entry=&textures->entries[i];
         if (entry->surface) {
-            int result=entry->surface->vtable->SetPalette(entry->surface,palette);
+            int result=entry->surface->lpVtbl->SetPalette(entry->surface,palette);
             if (result) { D3DCORE_LogDDrawError("SetPalette (floor surface)",result); return; }
         }
     }
