@@ -31585,7 +31585,7 @@
     {
      "va": "0x004FB870",
      "length": 154,
-     "name": "?D2Win_10197@@YIXPAUD2WinTextBoxStrc@@H@Z"
+     "name": "?TEXTBOX_ClearLineText@@YIXPAUD2WinTextBoxStrc@@H@Z"
     },
     {
      "va": "0x004FB910",
@@ -31600,7 +31600,7 @@
     {
      "va": "0x004FB990",
      "length": 51,
-     "name": "?D2Win_10049@@YIHPAUD2WinTextBoxStrc@@@Z"
+     "name": "?TEXTBOX_GetSelection@@YIHPAUD2WinTextBoxStrc@@@Z"
     },
     {
      "va": "0x004FB9D0",
@@ -31624,32 +31624,32 @@
     {
      "va": "0x004FBB90",
      "length": 135,
-     "name": "D2Win_10196"
+     "name": "TEXTBOX_GetLineText"
     },
     {
      "va": "0x004FBC20",
      "length": 87,
-     "name": "?D2Win_10056@@YIXPAUD2WinTextBoxStrc@@H@Z"
+     "name": "?TEXTBOX_SetColumnCount@@YIXPAUD2WinTextBoxStrc@@H@Z"
     },
     {
      "va": "0x004FBC80",
      "length": 77,
-     "name": "D2Win_10059"
+     "name": "TEXTBOX_SetColumnOffset"
     },
     {
      "va": "0x004FBCD0",
      "length": 72,
-     "name": "D2Win_10060"
+     "name": "TEXTBOX_SetColumnAlign"
     },
     {
      "va": "0x004FBD20",
      "length": 71,
-     "name": "?D2Win_10061@@YIHPAUD2WinTextBoxStrc@@@Z"
+     "name": "?TEXTBOX_GetLineCount@@YIHPAUD2WinTextBoxStrc@@@Z"
     },
     {
      "va": "0x004FBD70",
      "length": 80,
-     "name": "?D2Win_10187@@YIXPAUD2WinControlStrc@@H@Z"
+     "name": "?TEXTBOX_SetVisible@@YIXPAUD2WinControlStrc@@H@Z"
     },
     {
      "va": "0x004FBDC0",
@@ -31659,7 +31659,7 @@
     {
      "va": "0x004FBDE0",
      "length": 169,
-     "name": "D2Win_10188"
+     "name": "TEXTBOX_SetLineColor"
     },
     {
      "va": "0x004FBE90",
@@ -31693,7 +31693,7 @@
     {
      "va": "0x004FC5E0",
      "length": 58,
-     "name": "?D2Win_10191@@YIHPAUD2WinTextBoxStrc@@H@Z"
+     "name": "?TEXTBOX_SetScrollMaxSteps@@YIHPAUD2WinTextBoxStrc@@H@Z"
     },
     {
      "va": "0x004FC620",
@@ -31703,22 +31703,22 @@
     {
      "va": "0x004FC660",
      "length": 58,
-     "name": "?D2Win_10193@@YIHPAUD2WinTextBoxStrc@@H@Z"
+     "name": "?TEXTBOX_SetScrollStep@@YIHPAUD2WinTextBoxStrc@@H@Z"
     },
     {
      "va": "0x004FC6A0",
      "length": 58,
-     "name": "?D2Win_10194@@YIHPAUD2WinTextBoxStrc@@0@Z"
+     "name": "?TEXTBOX_LinkScrollTextBox@@YIHPAUD2WinTextBoxStrc@@0@Z"
     },
     {
      "va": "0x004FC6E0",
      "length": 58,
-     "name": "?D2Win_10195@@YIHPAUD2WinTextBoxStrc@@P6GXPAUSMSGHANDLER_PARAMS@@@Z@Z"
+     "name": "?TEXTBOX_SetScrollCallback@@YIHPAUD2WinTextBoxStrc@@P6GXPAUSMSGHANDLER_PARAMS@@@Z@Z"
     },
     {
      "va": "0x004FC720",
      "length": 58,
-     "name": "?D2Win_10204@@YIXPAUD2WinTextBoxStrc@@H@Z"
+     "name": "?TEXTBOX_SetScrollPageStep@@YIXPAUD2WinTextBoxStrc@@H@Z"
     },
     {
      "va": "0x004FC760",
@@ -31742,12 +31742,12 @@
     {
      "va": "0x004FCC40",
      "length": 244,
-     "name": "D2Win_10198"
+     "name": "TEXTBOX_AddLines"
     },
     {
      "va": "0x004FCD40",
      "length": 73,
-     "name": "?D2Win_10057@@YIHPAUD2WinControlStrc@@PBDHH@Z"
+     "name": "?TEXTBOX_SetColumnTextA@@YIHPAUD2WinControlStrc@@PBDHH@Z"
     },
     {
      "va": "0x004FCD90",
