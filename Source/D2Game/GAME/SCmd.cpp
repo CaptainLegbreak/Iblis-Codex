@@ -2815,6 +2815,12 @@ void __fastcall D2GAME_PACKETS_SendPacket0xA9_StateOff(D2ClientStrc* pClient, un
     D2GAME_PACKETS_SendPacket(pClient, &packetA9, sizeof(packetA9));
 }
 
+// 0x0053E2C0
+void D2BitBufferStrc::SCMD_WriteBitBufferBool(int bValue)
+{
+    BITMANIP_Write(this, bValue != 0, 1);
+}
+
 // 0x0053E2E0
 void __fastcall SCMD_SendMonsterAssign(D2ClientStrc* pClient, D2UnitStrc* pUnit)
 {
