@@ -372,7 +372,7 @@ extern const int gnItemSetStates[]; // 0x006EE424
 
 
 
-int __stdcall D2Common_10574(D2UnitStrc* pUnit, int nStateId, int bSet); // 0x006279A0
+int __stdcall STATLIST_SetStateListSetFlag(D2UnitStrc* pUnit, int nStateId, int bSet); // 0x006279A0
 
 // 0x00663A20
 int __fastcall ITEMS_SetItemBonusStates(D2UnitStrc* pItem, unsigned int nSetItemMask)
@@ -403,11 +403,11 @@ int __fastcall ITEMS_SetItemBonusStates(D2UnitStrc* pItem, unsigned int nSetItem
 
                         if ((1 << i) & nSetItemMask)
                         {
-                            D2Common_10574(pItem, gnItemSetStates[nIndex], 0);
+                            STATLIST_SetStateListSetFlag(pItem, gnItemSetStates[nIndex], 0);
                         }
                         else
                         {
-                            D2Common_10574(pItem, gnItemSetStates[nIndex], 1);
+                            STATLIST_SetStateListSetFlag(pItem, gnItemSetStates[nIndex], 1);
                         }
                     }
                 }
@@ -420,7 +420,7 @@ int __fastcall ITEMS_SetItemBonusStates(D2UnitStrc* pItem, unsigned int nSetItem
 
                 for (int i = 0; i < nBonuses; ++i)
                 {
-                    D2Common_10574(pItem, gnItemSetStates[i], 0);
+                    STATLIST_SetStateListSetFlag(pItem, gnItemSetStates[i], 0);
                 }
 
                 if (nBonuses >= 5)
@@ -430,7 +430,7 @@ int __fastcall ITEMS_SetItemBonusStates(D2UnitStrc* pItem, unsigned int nSetItem
 
                 for (int i = nBonuses; i < 5; ++i)
                 {
-                    D2Common_10574(pItem, gnItemSetStates[i], 1);
+                    STATLIST_SetStateListSetFlag(pItem, gnItemSetStates[i], 1);
                 }
                 break;
             }

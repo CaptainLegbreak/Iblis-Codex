@@ -607,7 +607,7 @@ static void __stdcall MONSTERMODE_CleanupDeath(int nDirection, D2GameStrc* pGame
         pUnit->dwFlags &= 0xFFFF7FF3;
     }
 
-    D2Common_10469(pUnit);
+    STATLIST_RemoveStatListsOnDeath(pUnit);
     STATES_UpdateStayDeathFlags(pUnit, MONSTERS_IsBoss(pMonStatsTxtRecord, pUnit));
     if (STATES_CheckStateMaskHideOnUnit(pUnit) && pUnit)
     {
