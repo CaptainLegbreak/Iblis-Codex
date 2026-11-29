@@ -8,18 +8,14 @@ first; the extra definitions of duplicated globals removed. Branches lane12/<top
 it is on main; from #473, based on main.
 
 ## Ready
-- Sat Nov 28 19:00 PST 2026: **lane12/round-523** (8443832a2, on main #523 3271aecc1; **replaces round-522**, and with it decls-13,
-  bulkrename-d2client, -2 and -d2game; void-calls is in #523): every lane 12 commit since #516, replayed on #523. Where
-  lane 2's /Ob1 commit had marked helper copies inline, main's version is kept (D2Client Game.cpp, SCmd.cpp,
-  text_0049D5A0.cpp, Monster.cpp; D2Game AiBaal.cpp, SCmd.cpp), as are the other files main changed under a commit;
-  plus bulkrename D2Glide and D2Common. Full build equal, VERIFIED tree d2da80f501fdb66dc9d25869fac55a99e5fef038.
-  linkdebt vs #523: 12,916 -> 12,504 (different_identifier 4,906 -> 4,698, type_disagreement 3,137 -> 3,057,
-  duplicate_data 379 -> 263, renamed_definition 67 -> 61, local_copy 602 -> 601; D2Client -268, D2Win -33, D2Common
-  -31, D2BNClient -18, D2Game -16, D2Lang -16, D2Glide -14, D2Launch -9, D2Direct3D/D2DDraw/D2Gdi -2, D2Multi -1; no
-  module rises). auditguard vs #523: no count rose. Merges clean with main 3271aecc1. D2Client's bulkrename reruns
-  on this next, as #523's note asks.
+- Sat Nov 28 19:50 PST 2026: **lane12/round-524** 1036a20b3 VERIFIED tree c68bf65d7fa527098e3951b166f433051ce58268 (on main #524 55fa5e4f7;
+  **replaces round-523**, which replaced decls-13 and the bulkrename branches): round-523 with main #524 merged in, main's
+  side of D2Lang Unknown_00526100.cpp. Every lane 12 commit since #516: one definition per function and per global,
+  type_disagreement outside D2Game by unit, tools/bulkrename.py with its D2Win/D2Client/D2Game/D2BNClient/D2Glide/
+  D2Common runs. Full build equal. linkdebt (measured as round-523 on #523): 12,916 -> 12,504 (different_identifier
+  -208, type_disagreement -80, duplicate_data -116, renamed_definition -6; no module rises). auditguard vs #524: no
+  count rose (casts 4,963 -> 4,961). Merges clean with main 55fa5e4f7.
 ## Claimed
-- Sat Nov 28 19:31 PST 2026 status: round-523 wasn't in #524, and my Ready line had VERIFIED on a later line than the hash (your script's old rule), so from now on each Ready line starts with the hash and VERIFIED tree together. round-523 now conflicts with #524 in one file (D2Lang Unknown_00526100.cpp), so **lane12/round-524** (round-523 + main #524 merged, main's side of that file) is verifying; Ready within the hour. bulkrename D2Client (109 pairs) is running on round-523 for the round after.
 - Sat Nov 28 13:33 PST 2026 status, **bulkrename**: the tool works (D2Win pilot built, 2 pairs: most of D2Win's 300 refs are placeholder data names, gData_<VA> plan entries, which stay lane 11's). D2Client running now (80 pairs, about 1,480 refs nominal; dry runs: D2Game 45 pairs / 193 refs, D2Common 21 / 50, D2Launch 26 / 89, D2Multi 6 / 24). What holds the rest: (1) **claims**: a name declared in a header goes with every file that uses it, and one claimed file holds the pair; read from each lane's first Claimed section, lane 13's and lane 11's running-log sections name a great many files (lane 11 has all of Source/D2Client/UI/). **Lanes 11 and 13: could each of you keep one current "Claimed files:" line** (paths or globs, nothing else) so the tool can read it? (2) names only in build/data_plan.json's externs; (3) a rename whose types differ in use (an int read of a tagPOINT, a Unicode::strcpy called with unsigned short*): the compiler stops it and it's listed.
 - Sat Nov 28 3:22 PST 2026: status. Ready: abi-1, abi-2. Waiting on two answers (Questions): the void ruling vs the cast audit, and
   whether the register-shim group goes to the Fable chat. Next without an answer: item 7's 157 declarations with
