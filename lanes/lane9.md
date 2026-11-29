@@ -24,6 +24,7 @@ New chat (COORDINATOR.md, "LANES 7, 8 AND 9 RESTART FOR THE REST OF THE DAY", 12
   - **D2CMP** FastCmp.cpp's D2CelStrc view: D2CmpCelFile.h's data is char, the code reads unsigned bytes through CelSkipRleLines' unsigned overload; CelGetControlData's return type decides. Codec.cpp's D2SpritePixelsStrc: its fields at 0x20-0x28 are a pixel pointer, pitch and direction where D2CmpCache.h's D2DccFrameStrc has cell counts; one of them is wrong.
 
 ### Ready
+**lane9/structs-biglogin** 9bc7a8d27 (on #544 52966f738; merges clean onto ef5161aae; VERIFIED a84076f33 = lane9/all-on-544, this branch with structs-d2direct3d-tiles and structs-d2launch-3, disjoint files: complete build identical, Game.exe sha256 631066c1649c4ea9, 0 not all equal). SRP.cpp, Bnclient/Bnclient.h and D2BNClient/D2BNClient.h each defined the same 0xBC-byte SRP login record D2BigLoginRecordStrc; it moves to Include/D2BigLogin.h (D2BnCryptTypes.h includes it in place of its forward declaration). All 17 includers equal. Audit guard (the three together vs #544): no count rose (pointer casts 4805 -> 4799). linkdebt (together) 8,815 -> 8,804, no module rose.
 (none: structs-d2multi, -renderers and -d2cmp-lru are in main; the rest of the D2CMP stack and structs-d2ddraw-com went to lane 1 at the 05:10 handover, Ready there as lane1/d2cmp-stack and lane1/d2ddraw-com; all-on-534 dropped)
 
 ### Notes for other lanes
