@@ -13,7 +13,7 @@ tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane
 
 ### Ready
 
-- Sat Nov 28 19:20 PST 2026: **lane15/decls-ui** (de275de3e, **stacked on decls-root** 38d37dbd9, on main 3271aecc1 = #523;
+- Sat Nov 28 19:01 PST 2026: **lane15/decls-ui** (de275de3e, **stacked on decls-root** 38d37dbd9, on main 3271aecc1 = #523;
   merge-tree clean on #523). UI/SkillDesc_004E1FF0.cpp, SkillDesc_004F30A0.cpp, UseItem.cpp, npcmenu.cpp: 17 private copies go
   (the headers already have them, or 5 new D2ClientFuncs.h prototypes); D2Client.h's CUNIT_IsPlayerDeadOrMissing and
   AUTOMAP_IsCursorOverMiniPanelButton take their definitions' text (no count change). The new lines are held to 8 names:
@@ -21,7 +21,7 @@ tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane
   with 1-12 or 48-64 names more and flips with 14-40 (measured with unused externs at the end of D2ClientFuncs.h); the other
   25 copies of these units wait for a later branch. VERIFIED tree 806a28843097a46547a05a4e43e652e20e50f203; Game.exe
   identical. Audit guard vs main: no count rose. Linkdebt: 12,916 -> 12,916, no module changed.
-- Sat Nov 28 19:05 PST 2026: **lane15/decls-root** (38d37dbd9, on main 3271aecc1 = #523; merge-tree clean on #523; replaces
+- Sat Nov 28 18:57 PST 2026: **lane15/decls-root** (38d37dbd9, on main 3271aecc1 = #523; merge-tree clean on #523; replaces
   67fc4ef82, same change regenerated on #523 since D2Client is /Ob1 now). D2Client's root folder, the nine unclaimed units
   (Unknown_0044B400, 0044BA20, 0045C370, 0045FB80, 00482C70, 004A9BD0, 004D9FC0, 004E1320, 004E4670): 69 private `// 0x`
   declarations go. Other modules' symbols through tools/genheaders.py (missing lines appended to D2CommonApi.h, D2GameApi.h,
@@ -35,9 +35,12 @@ tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane
 
 ### Claimed
 
-- Sat Nov 28 19:20 PST 2026: **lane15/decls-root-2** (building, stacked on decls-ui): the private declarations in
-  Source/D2Client/Unknown_004A43E0.cpp, Unknown_004A6260.cpp, Unknown_004B9200.cpp, Unknown_004BC1B0.cpp,
-  Unknown_004BC1B0_004BE770.cpp; lines appended at the end of D2ClientFuncs.h.
+- Sat Nov 28 19:06 PST 2026: **lane15/decls-root-2** (verifying, stacked on decls-ui): the private declarations in
+  Source/D2Client/Unknown_004A43E0.cpp, Unknown_004B9200.cpp, Unknown_004BC1B0.cpp, Unknown_004BC1B0_004BE770.cpp and the rest
+  of UI/SkillDesc_004E1FF0.cpp's and UI/npcmenu.cpp's; lines appended at the end of D2ClientFuncs.h.
+  **lane15/decls-engine-warden** (building, stacked on decls-root-2): the private declarations in ENGINE/GfxUtil.cpp,
+  Gfx_0046F870.cpp, Particle.cpp and WARDEN/WardenClient.cpp; D2Client.h's DATATBLS_GetMonModeTxtRecord line; lines appended
+  at the end of D2ClientFuncs.h and D2CommonApi.h.
 - Sat Nov 28 18:02 PST 2026: **lane15/decls-ui** (Ready): the private declarations in Source/D2Client/UI/SkillDesc_004E1FF0.cpp,
   SkillDesc_004F30A0.cpp, UseItem.cpp, npcmenu.cpp; lines appended at the end of D2ClientFuncs.h and D2CommonApi.h; two
   lines of D2Client.h (CUNIT_IsPlayerDeadOrMissing, AUTOMAP_IsCursorOverMiniPanelButton take their definitions' text).
