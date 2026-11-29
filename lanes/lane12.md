@@ -27,6 +27,7 @@ it is on main; from #473, based on main.
   D2Launch had nothing that built equal). Full build equal. linkdebt vs main: 11,317 -> 11,294 (different_identifier
   -23: D2Game -9, D2Client -9, D2Direct3D -3, D2Win -2; no module rises). auditguard: no count rose.
 ## Claimed
+- Sun Nov 29 3:37 PST 2026: **lane12/bulkrename-6** building on the newest main: claims have lapsed in D2Direct3D (48 pairs in the dry run), D2BNClient (9), D2Game (12), D2Gdi, D2Sound, D2Hell; a commit per module. Files other lanes claim left out.
 - Sun Nov 29 3:35 PST 2026 status, **emit helpers: none of the easy kind left.** emitdrop.py tried the 44 in files no lane holds: removing each (or each plus `static` off its callees) changes its unit in every case. Most are not wrappers at all but real functions of the image under an emit-style placeholder name (`sub_M274_Emit_0046DCC0` is the function at 0x0046DCC0): they want a name (lane 7/11), not removal. The few true shims left (DrlgActivate's sub_K14_EmitSetColorForId, ItemMods' two EmitRoll, OutPlace, Unknown_00555C90) change their unit's declaration count when they go, so they're Fable work (the pin rule). Released. Still asking the coordinator for lane 12's next item (status above).
 - Sun Nov 29 3:13 PST 2026 status, **coordinator: lane 12's own queue is close to empty under the current claims; what next?** Ready:
   bulkrename-modules-2, void-calls-2, copies-3 (all merge clean). What's left of mine and why: bulkrename has a few refs
