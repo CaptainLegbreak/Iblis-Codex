@@ -355,7 +355,7 @@ void __stdcall QSERVER_LogHackListSize(int nSize)
     const unsigned long dwNow = GetTickCount();
     if (dwNow - gdwLastHackListLog > 2000)
     {
-        LOGMANAGER_LogWritePrefixedLine(gszHack, gszHackListSizeFormat, nSize);
+        LOGMANAGER_LogWritePrefixedLine("HACK", "[HACKLIST]  Hacklist size is %d", nSize);
         gdwLastHackListLog = dwNow;
     }
 }
@@ -430,7 +430,7 @@ void D2QueueServerStrc::ExpireEntries()
             unsigned int logTick = GetTickCount();
             if (logTick - gnLastHackListLog_00989C34 > 2000)
             {
-                LOGMANAGER_LogWritePrefixedLine(gszHackCategory_006FC4A8, gszHackListSizeFormat, count);
+                LOGMANAGER_LogWritePrefixedLine("HACK", "[HACKLIST]  Hacklist size is %d", count);
                 gnLastHackListLog_00989C34 = logTick;
             }
         }
@@ -750,7 +750,7 @@ void __stdcall QSERVER_HackUnlistIP(D2QueueServerStrc* pServer, unsigned long dw
 {
     if (pServer->bEnabled)
     {
-        LOGMANAGER_LogWritePrefixedLine(gszHack, "[HACKLIST]  IP:%s  QSHackUnlistIP() from FILE:%s  LINE:%d", sub_006B013E_InetNtoa(dwAddress), szFile, nLine);
+        LOGMANAGER_LogWritePrefixedLine("HACK", "[HACKLIST]  IP:%s  QSHackUnlistIP() from FILE:%s  LINE:%d", sub_006B013E_InetNtoa(dwAddress), szFile, nLine);
         QSERVER_UnlistIP(pServer, szFile, dwAddress, nLine);
     }
 }
@@ -955,9 +955,9 @@ int __stdcall FOG_QueueReceivedPacket(D2QueueServerStrc* server,const unsigned c
   EnterCriticalSection(&server->tLock);
   packet=server->pFreeMessages;
   if(packet) server->pFreeMessages=packet->pNext;
-  else packet=(D2MessageStrc*)FOG_Alloc(sizeof(D2MessageStrc),gszQServerSource,2569,0);
+  else packet=(D2MessageStrc*)FOG_Alloc(sizeof(D2MessageStrc),".\\Src\\QServer\\QServer.cpp",2569,0);
   LeaveCriticalSection(&server->tLock);
- } else packet=(D2MessageStrc*)FOG_Alloc(sizeof(D2MessageStrc),gszQServerSource,2578,0);
+ } else packet=(D2MessageStrc*)FOG_Alloc(sizeof(D2MessageStrc),".\\Src\\QServer\\QServer.cpp",2578,0);
  sub_006829C0_Copy(packet->aData,buffer+consumed,size-consumed);
  packet->nSize=size-consumed;
  packet->dwTick=GetTickCount();
@@ -1113,31 +1113,30 @@ void __cdecl sub_006BF750_Nop()
 // 0x006BF760
 D2QueueServerStrc* __stdcall QSInit(int nState, int nSlots, int nPort, int bDisableNt, D2MessageCallback pfnProcess, D2NewClientFn pfnOnNewClient, D2QRemoveCallback pfnOnRemove, D2QServerHandler pfnHandler)
 {
-// build: symbol ?gszQServerCppFile@* 0x006FC460
-    D2QueueServerStrc* pServer = (D2QueueServerStrc*)FOG_Alloc(sizeof(D2QueueServerStrc), gszQServerCppFile, 148, 0);
+    D2QueueServerStrc* pServer = (D2QueueServerStrc*)FOG_Alloc(sizeof(D2QueueServerStrc), ".\\Src\\QServer\\QServer.cpp", 148, 0);
     memset(pServer, 0, sizeof(D2QueueServerStrc));
     pServer->nBuckets = gnLockCount;
     pServer->nMask = gnQServerClientCapacity;
     pServer->nIpBuckets = gnQServerSlotCount;
     pServer->bInitialized = gnGlobal_00989C28;
     pServer->nBucketCount = gnLockCount;
-    pServer->ppClients = (D2QClientStrc**)FOG_Alloc(gnLockCount * sizeof(D2QClientStrc*), gszQServerCppFile, 159, 0);
+    pServer->ppClients = (D2QClientStrc**)FOG_Alloc(gnLockCount * sizeof(D2QClientStrc*), ".\\Src\\QServer\\QServer.cpp", 159, 0);
     memset(pServer->ppClients, 0, gnLockCount * sizeof(D2QClientStrc*));
-    pServer->pLocks = (D2CriticalSectionStrc*)FOG_Alloc(gnLockCount * sizeof(D2CriticalSectionStrc), gszQServerCppFile, 162, 0);
+    pServer->pLocks = (D2CriticalSectionStrc*)FOG_Alloc(gnLockCount * sizeof(D2CriticalSectionStrc), ".\\Src\\QServer\\QServer.cpp", 162, 0);
     memset(pServer->pLocks, 0, gnLockCount * sizeof(D2CriticalSectionStrc));
     for (int i = 0; i < gnLockCount; ++i)
         InitializeCriticalSection(&pServer->pLocks[i]);
     pServer->nAddressBuckets = gnLockCount;
-    pServer->ppAddressBuckets = (D2QClientStrc**)FOG_Alloc(gnLockCount * sizeof(D2QClientStrc*), gszQServerCppFile, 169, 0);
+    pServer->ppAddressBuckets = (D2QClientStrc**)FOG_Alloc(gnLockCount * sizeof(D2QClientStrc*), ".\\Src\\QServer\\QServer.cpp", 169, 0);
     memset(pServer->ppAddressBuckets, 0, gnLockCount * sizeof(D2QClientStrc*));
     InitializeCriticalSection(&pServer->tAddressLock);
     pServer->nIpCountBuckets = gnQServerSlotCount;
-    pServer->ppIpCounts = (D2QIpCountStrc**)FOG_Alloc(gnQServerSlotCount * sizeof(D2QIpCountStrc*), gszQServerCppFile, 175, 0);
+    pServer->ppIpCounts = (D2QIpCountStrc**)FOG_Alloc(gnQServerSlotCount * sizeof(D2QIpCountStrc*), ".\\Src\\QServer\\QServer.cpp", 175, 0);
     memset(pServer->ppIpCounts, 0, gnQServerSlotCount * sizeof(D2QIpCountStrc*));
     pServer->nRecordBuckets = gnQServerBucketCount;
-    pServer->ppRecords = (D2QServerNodeStrc**)FOG_Alloc(gnQServerBucketCount * sizeof(D2QServerNodeStrc*), gszQServerCppFile, 180, 0);
+    pServer->ppRecords = (D2QServerNodeStrc**)FOG_Alloc(gnQServerBucketCount * sizeof(D2QServerNodeStrc*), ".\\Src\\QServer\\QServer.cpp", 180, 0);
     memset(pServer->ppRecords, 0, gnQServerBucketCount * sizeof(D2QServerNodeStrc*));
-    sub_006BE300_Nop(gszQServerTag, gszQServerAllocated, pServer);
+    sub_006BE300_Nop("QSRV", gszQServerAllocated, pServer);
     pServer->nClients = 0;
     pServer->pHead = 0;
     pServer->pTail = 0;
@@ -1154,10 +1153,10 @@ D2QueueServerStrc* __stdcall QSInit(int nState, int nSlots, int nPort, int bDisa
     pServer->hListenSockets[1] = -1;
     pServer->hListenSockets[2] = -1;
     pServer->hListenSockets[3] = -1;
-    pServer->ppMsgHeads = (D2MessageStrc**)FOG_Alloc(nSlots * sizeof(D2MessageStrc*), gszQServerCppFile, 218, 0);
+    pServer->ppMsgHeads = (D2MessageStrc**)FOG_Alloc(nSlots * sizeof(D2MessageStrc*), ".\\Src\\QServer\\QServer.cpp", 218, 0);
     for (int i = 0; i < nSlots; ++i)
         pServer->ppMsgHeads[i] = 0;
-    pServer->ppMsgTails = (D2MessageStrc**)FOG_Alloc(nSlots * sizeof(D2MessageStrc*), gszQServerCppFile, 222, 0);
+    pServer->ppMsgTails = (D2MessageStrc**)FOG_Alloc(nSlots * sizeof(D2MessageStrc*), ".\\Src\\QServer\\QServer.cpp", 222, 0);
     for (int i = 0; i < nSlots; ++i)
         pServer->ppMsgTails[i] = 0;
     pServer->nQueueCount = nSlots;
@@ -1251,7 +1250,7 @@ void __fastcall sub_006BF320_Shim(D2QueueServerStrc* pServer)
 // 0x006BFB70
 D2QClientStrc* __fastcall QSrvAddClient(D2QueueServerStrc* server,unsigned int socket,unsigned int address)
 {
- D2QClientStrc* client=(D2QClientStrc*)FOG_Alloc(sizeof(D2QClientStrc),gszQServerSource,571,0);
+ D2QClientStrc* client=(D2QClientStrc*)FOG_Alloc(sizeof(D2QClientStrc),".\\Src\\QServer\\QServer.cpp",571,0);
  memset(client,0,sizeof(D2QClientStrc));
  EnterCriticalSection(&server->tLock);
  unsigned int id=++server->nNextId;
@@ -1279,7 +1278,7 @@ D2QClientStrc* __fastcall QSrvAddClient(D2QueueServerStrc* server,unsigned int s
  InterlockedIncrement(&client->nRefCount);
  ++server->nClients;
  LeaveCriticalSection(&server->tLock);
- sub_006BE300_Nop(gszQServerPrefix,"[QSrvAddClient]  Added client %d %s on socket %d",client->nId,sub_006B013E_InetNtoa(client->nAddress),client->nSocket);
+ sub_006BE300_Nop("QSRV","[QSrvAddClient]  Added client %d %s on socket %d",client->nId,sub_006B013E_InetNtoa(client->nAddress),client->nSocket);
  return client;
 }
 
@@ -1397,7 +1396,7 @@ void __fastcall QSERVER_HackListAddress(D2QueueServerStrc* pTable, const char* s
     if (pRecord)
         pTable->pFreeRecords = pRecord->pNext;
     else
-        pRecord = (D2QServerNodeStrc*)FOG_Alloc(sizeof(D2QServerNodeStrc), gszServerFile_006FC460, 0x4AA, 0);
+        pRecord = (D2QServerNodeStrc*)FOG_Alloc(sizeof(D2QServerNodeStrc), ".\\Src\\QServer\\QServer.cpp", 0x4AA, 0);
     pRecord->nKey = nAddress;
     pRecord->iTime = 120;
     pRecord->iCount = 0;
@@ -1520,7 +1519,7 @@ static void sub_006BF320_FreeChain(D2QueueServerStrc* pServer)
     while (pNode)
     {
         D2QServerNodeStrc* pNext = pNode->pNext;
-        FOG_Free(pNode, gszQServerCppFile, 0x9B0, 0);
+        FOG_Free(pNode, ".\\Src\\QServer\\QServer.cpp", 0x9B0, 0);
         pNode = pNext;
     }
     pServer->pHead = 0;
@@ -1536,7 +1535,7 @@ static void sub_006BF0F0_FreeBuckets(D2QueueServerStrc* pServer)
         while (pNode)
         {
             D2QServerNodeStrc* pNext = pNode->pNext;
-            FOG_Free(pNode, gszQServerCppFile, 0x8BE, 0);
+            FOG_Free(pNode, ".\\Src\\QServer\\QServer.cpp", 0x8BE, 0);
             pNode = pNext;
         }
         pServer->ppRecords[i] = 0;
@@ -1583,30 +1582,30 @@ int __stdcall FOG_ShutdownServer(D2QueueServerStrc* pServer, char* pData, int nS
     while (pServer->pFreeClients)
     {
         D2QClientStrc* pNext = pServer->pFreeClients->pNextQueued;
-        FOG_Free(pServer->pFreeClients, gszQServerCppFile, 0x183, 0);
+        FOG_Free(pServer->pFreeClients, ".\\Src\\QServer\\QServer.cpp", 0x183, 0);
         pServer->pFreeClients = pNext;
     }
 
     while (pServer->pFreeRecords)
     {
         D2QServerNodeStrc* pNext = pServer->pFreeRecords->pNext;
-        FOG_Free(pServer->pFreeRecords, gszQServerCppFile, 0x189, 0);
+        FOG_Free(pServer->pFreeRecords, ".\\Src\\QServer\\QServer.cpp", 0x189, 0);
         pServer->pFreeRecords = pNext;
     }
 
-    FOG_Free(pServer->ppMsgHeads, gszQServerCppFile, 0x18D, 0);
-    FOG_Free(pServer->ppMsgTails, gszQServerCppFile, 0x18E, 0);
-    FOG_Free(pServer->ppIpCounts, gszQServerCppFile, 0x192, 0);
-    FOG_Free(pServer->ppRecords, gszQServerCppFile, 0x193, 0);
-    FOG_Free(pServer->ppAddressBuckets, gszQServerCppFile, 0x195, 0);
+    FOG_Free(pServer->ppMsgHeads, ".\\Src\\QServer\\QServer.cpp", 0x18D, 0);
+    FOG_Free(pServer->ppMsgTails, ".\\Src\\QServer\\QServer.cpp", 0x18E, 0);
+    FOG_Free(pServer->ppIpCounts, ".\\Src\\QServer\\QServer.cpp", 0x192, 0);
+    FOG_Free(pServer->ppRecords, ".\\Src\\QServer\\QServer.cpp", 0x193, 0);
+    FOG_Free(pServer->ppAddressBuckets, ".\\Src\\QServer\\QServer.cpp", 0x195, 0);
     DeleteCriticalSection(&pServer->tAddressLock);
-    FOG_Free(pServer->ppClients, gszQServerCppFile, 0x198, 0);
+    FOG_Free(pServer->ppClients, ".\\Src\\QServer\\QServer.cpp", 0x198, 0);
 
     for (int i = 0; i < gnLockCount; ++i)
         DeleteCriticalSection(&pServer->pLocks[i]);
 
-    FOG_Free(pServer->pLocks, gszQServerCppFile, 0x19C, 0);
-    FOG_Free(pServer, gszQServerCppFile, 0x19F, 0);
+    FOG_Free(pServer->pLocks, ".\\Src\\QServer\\QServer.cpp", 0x19C, 0);
+    FOG_Free(pServer, ".\\Src\\QServer\\QServer.cpp", 0x19F, 0);
     return 1;
 }
 
@@ -1686,11 +1685,11 @@ void __stdcall QSERVER_HackListClient(D2QueueServerStrc* pTable, int nClient, co
     LeaveCriticalSection(&pTable->pLocks[nBucket]);
     if (!pNode)
     {
-        LOGMANAGER_LogWritePrefixedLine(gszLogTag_006FC4A8, "[HACKLIST]  Couldn't hacklist client %d (closed) from FILE:%s  LINE:%d", nClient, szFile, nLine);
+        LOGMANAGER_LogWritePrefixedLine("HACK", "[HACKLIST]  Couldn't hacklist client %d (closed) from FILE:%s  LINE:%d", nClient, szFile, nLine);
         return;
     }
     unsigned int nAddress = pNode->nAddress;
-    LOGMANAGER_LogWritePrefixedLine(gszLogTag_006FC4A8, "[HACKLIST]  IP:%s  QSHackList() from FILE:%s  LINE:%d", sub_006B013E_InetNtoa(nAddress), szFile, nLine);
+    LOGMANAGER_LogWritePrefixedLine("HACK", "[HACKLIST]  IP:%s  QSHackList() from FILE:%s  LINE:%d", sub_006B013E_InetNtoa(nAddress), szFile, nLine);
     QSrvCloseRemoteConnection(pTable, nClient, szFile, nLine);
     QSERVER_HackListAddress(pTable, szFile, nAddress, nLine);
 }
@@ -1705,8 +1704,8 @@ void __stdcall QSERVER_HackListIP(D2QueueServerStrc* table, unsigned int ip, con
     while (node && node->nAddress != ip) node = node->pNextByAddress;
     LeaveCriticalSection(&table->tAddressLock);
     if (node) QSrvCloseRemoteConnection(table, node->iId, file, line);
-    else LOGMANAGER_LogWritePrefixedLine(gszLogTag_006FC4A8, "[HACKLIST]  Client %s is already closed", sub_006B013E_InetNtoa(ip));
-    LOGMANAGER_LogWritePrefixedLine(gszLogTag_006FC4A8, "[HACKLIST]  IP:%s  QSHackListIP() from FILE:%s  LINE:%d", sub_006B013E_InetNtoa(ip), file, line);
+    else LOGMANAGER_LogWritePrefixedLine("HACK", "[HACKLIST]  Client %s is already closed", sub_006B013E_InetNtoa(ip));
+    LOGMANAGER_LogWritePrefixedLine("HACK", "[HACKLIST]  IP:%s  QSHackListIP() from FILE:%s  LINE:%d", sub_006B013E_InetNtoa(ip), file, line);
     QSERVER_HackListAddress(table, file, ip, line);
 }
 
@@ -1732,8 +1731,8 @@ void __stdcall QSERVER_DisconnectIP(D2QueueServerStrc* pServer, unsigned int nIP
     if (pNode)
         QSrvCloseRemoteConnection(pServer, pNode->iId, pFile, nLine);
     else
-        LOGMANAGER_LogWritePrefixedLine(gszHack, "[HACKLIST]  Client %s is already closed", sub_006B013E_FormatIP(nIP));
-    LOGMANAGER_LogWritePrefixedLine(gszHack, "[HACKLIST]  IP:%s  QSDisconnectIP() from FILE:%s  LINE:%d", sub_006B013E_FormatIP(nIP), pFile, nLine);
+        LOGMANAGER_LogWritePrefixedLine("HACK", "[HACKLIST]  Client %s is already closed", sub_006B013E_FormatIP(nIP));
+    LOGMANAGER_LogWritePrefixedLine("HACK", "[HACKLIST]  IP:%s  QSDisconnectIP() from FILE:%s  LINE:%d", sub_006B013E_FormatIP(nIP), pFile, nLine);
 }
 
 // calling-convention shim (not game code)
@@ -1761,8 +1760,8 @@ int __fastcall QSERVER_BanAddress(D2QueueServerStrc* pServer, unsigned int* pAdd
     LeaveCriticalSection(&pServer->tAddressLock);
     if (pNode && !pServer->HasMaskedKey(pNode->nAddress))
     {
-        LOGMANAGER_LogWritePrefixedLine(gszHack, "[HACKLIST]  Client %d at %s banned via QSBanByAddr()", pNode->iId, sub_006B013E_FormatAddress(*pAddress));
-        QSERVER_BanClient(pNode->iId, gszServerFile_006FC460, 0x584);
+        LOGMANAGER_LogWritePrefixedLine("HACK", "[HACKLIST]  Client %d at %s banned via QSBanByAddr()", pNode->iId, sub_006B013E_FormatAddress(*pAddress));
+        QSERVER_BanClient(pNode->iId, ".\\Src\\QServer\\QServer.cpp", 0x584);
     }
     return 1;
 }
@@ -1779,15 +1778,15 @@ void __fastcall QSERVER_ProcessReceived(D2QueueServerStrc* server, D2QClientStrc
         switch (result) {
         case 2:
             if (server->bEnabled && !QSERVER_AccountTraffic(server, charge, client)) {
-                LOGMANAGER_LogWritePrefixedLine(gszHack, "[HACKLIST]  User at %s banned due to sQSSpamCheck in QSrvProcessMsg", sub_006B013E_InetNtoa(client->nAddress));
-                QSERVER_BanClient(server, client->iId, gszQServerCppFile, 0x649);
+                LOGMANAGER_LogWritePrefixedLine("HACK", "[HACKLIST]  User at %s banned due to sQSSpamCheck in QSrvProcessMsg", sub_006B013E_InetNtoa(client->nAddress));
+                QSERVER_BanClient(server, client->iId, ".\\Src\\QServer\\QServer.cpp", 0x649);
                 return;
             }
             break;
         case 3: return;
         case 4:
-            LOGMANAGER_LogWritePrefixedLine(gszHack, "[HACKLIST]  User at %s banned due to PACKET_INVALID in QSrvProcessMsg", sub_006B013E_InetNtoa(client->nAddress));
-            QSERVER_BanClient(server, client->iId, gszQServerCppFile, 0x635);
+            LOGMANAGER_LogWritePrefixedLine("HACK", "[HACKLIST]  User at %s banned due to PACKET_INVALID in QSrvProcessMsg", sub_006B013E_InetNtoa(client->nAddress));
+            QSERVER_BanClient(server, client->iId, ".\\Src\\QServer\\QServer.cpp", 0x635);
             return;
         }
         if (result != 5) {
@@ -1796,9 +1795,9 @@ void __fastcall QSERVER_ProcessReceived(D2QueueServerStrc* server, D2QClientStrc
                 EnterCriticalSection(&server->tLock);
                 message = server->pFreeMessages;
                 if (message) server->pFreeMessages = message->pNext;
-                else message = (D2MessageStrc*)FOG_Alloc(sizeof(D2MessageStrc), gszQServerCppFile, 0x664, 0);
+                else message = (D2MessageStrc*)FOG_Alloc(sizeof(D2MessageStrc), ".\\Src\\QServer\\QServer.cpp", 0x664, 0);
                 LeaveCriticalSection(&server->tLock);
-            } else message = (D2MessageStrc*)FOG_Alloc(sizeof(D2MessageStrc), gszQServerCppFile, 0x66D, 0);
+            } else message = (D2MessageStrc*)FOG_Alloc(sizeof(D2MessageStrc), ".\\Src\\QServer\\QServer.cpp", 0x66D, 0);
             int size = consumed - start;
             if (size > 0) {
                 EnterCriticalSection(&client->tLock);

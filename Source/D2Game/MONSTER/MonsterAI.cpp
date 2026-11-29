@@ -341,8 +341,8 @@ static int __stdcall MONSTERAI_TryStartNpcInteraction(D2GameStrc* pGame, D2Monst
         }
     }
 
-    D2ClientStrc* pClient = UnitGetClient(pUnit, gszMonsterAISourceFile, 0x1C4);
-    D2InteractInfoStrc* pNewInteractInfo = (D2InteractInfoStrc*)FOG_AllocPool(pGame->pMemoryPool, sizeof(D2InteractInfoStrc), gszMonsterAISourceFile, 0x1C7, 0);
+    D2ClientStrc* pClient = UnitGetClient(pUnit, ".\\MONSTER\\MonsterAI.cpp", 0x1C4);
+    D2InteractInfoStrc* pNewInteractInfo = (D2InteractInfoStrc*)FOG_AllocPool(pGame->pMemoryPool, sizeof(D2InteractInfoStrc), ".\\MONSTER\\MonsterAI.cpp", 0x1C7, 0);
     pNewInteractInfo->pUnit = pUnit;
 
     D2InteractInfoStrc* pFirstInteractInfo = pMonInteract->pInteractInfo;
@@ -788,7 +788,7 @@ void __fastcall MONSTERAI_AssignHireling(D2GameStrc* pGame, D2UnitStrc* pPlayer,
     D2UnitStrc* pPet = PLAYERPETS_GetFirstPetByType(pGame, pPlayer, 7, 1);
     if (pPet)
     {
-        D2GAME_PACKETS_SendPacket0x9B(UnitGetClient(pPlayer, gszMonsterAISourceFile, 0x52), 0xFFFF, 0);
+        D2GAME_PACKETS_SendPacket0x9B(UnitGetClient(pPlayer, ".\\MONSTER\\MonsterAI.cpp", 0x52), 0xFFFF, 0);
 
         AIGENERAL_SetOwnerData(pGame, pPet, -1, 1, 0, 0);
         PLAYERPETS_RemovePet(pGame, pPlayer, UNITS_GetUnitId(pPet), 0);

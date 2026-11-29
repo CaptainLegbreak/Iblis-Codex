@@ -419,7 +419,7 @@ void __fastcall MONSTERREGION_InitializeAll(void* pool,D2MonsterRegionStrc** reg
   FOG_DisplayHalt("",sub_00408090(),0x83);exit(-1);
  }
  for(int level=1;level<sgptDataTables->nLevelsTxtRecordCount;++level) {
-  D2MonsterRegionStrc* region=(D2MonsterRegionStrc*)FOG_AllocPool(pool,sizeof(D2MonsterRegionStrc),gszMonsterRegion,0x87,0);
+  D2MonsterRegionStrc* region=(D2MonsterRegionStrc*)FOG_AllocPool(pool,sizeof(D2MonsterRegionStrc),".\\MONSTER\\MonsterRegion.cpp",0x87,0);
   memset(region,0,sizeof(D2MonsterRegionStrc));
   D2LevelsTxt* levels=DATATBLS_GetLevelsTxtRecord(level);
   region->nAct=levels->nAct;region->dwlevel=level;

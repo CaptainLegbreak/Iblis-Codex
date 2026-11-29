@@ -73,7 +73,7 @@ extern D2DDrawSurfaceStrc* gpDDrawPrimarySurface; // 0x00881278
 extern tagPALETTEENTRY gaDDrawSavedPalette[256]; // 0x00880D40
 
 // 0x0050F910
-static void sub_0050F910_DecodeTileRuns(const unsigned char* pData, unsigned char* pDst)
+static void GLIDE_DecodeTileRuns(const unsigned char* pData, unsigned char* pDst)
 {
     int nRows = 0x20;
     unsigned char* pRow = pDst;
@@ -108,14 +108,14 @@ D2GlideTileCacheStrc gtGlideTileCache; // 0x0087EB48
 int gnGlideTileTmu; // 0x00880BF8
 
 // 0x0050FBD0
-void __fastcall sub_0050FBD0_GlideBindTileTexture(D2GlideTileStrc* pTile)
+void __fastcall GLIDE_BindTileTexture(D2GlideTileStrc* pTile)
 {
     D2_ASSERT(pTile->nCacheIndex >= 0, 0x105);
 
     int nTexAddress;
     if (pTile->nCacheIndex == 0)
     {
-        sub_0050F910_DecodeTileRuns(pTile->pData, gpGlideTileDecodeBuffer);
+        GLIDE_DecodeTileRuns(pTile->pData, gpGlideTileDecodeBuffer);
         pTile->nCacheIndex = GLSUBTILECACHE_TileCacheAdd(&gtGlideTileCache);
         const int nEntry = pTile->nCacheIndex - 1;
         D2_ASSERT(nEntry >= 0, 0x112);
@@ -170,7 +170,7 @@ void __cdecl GLIDE_DrawVideoFrame()
 }
 
 // 0x0050FDF0
-void __fastcall sub_0050FDF0_GlidePlayVideoFile(const char* szFile, int nMode, void (__cdecl* pfCallback)())
+void __fastcall GLIDE_PlayVideoFile(const char* szFile, int nMode, void (__cdecl* pfCallback)())
 {
     int bAbort = 0;
     gbGlideBinkDone = 0;

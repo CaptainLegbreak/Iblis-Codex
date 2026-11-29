@@ -417,8 +417,6 @@ static int UNITS_GetBaseAnimSpeed(int nUnitType, int nClassId, int nAnimMode);
 
 void __stdcall DUNGEON_GameSubtileToClientCoords(int* pX, int* pY); // 0x00643260
 
-// Kept noinline: UNITS_TestCollisionWithUnit (0x00622AA0) calls it once out of line in the image, and inlining it here changes that caller.
-static __declspec(noinline) int __stdcall sub_00622920_TestCollision(int nX1, int nY1, int nSize1, int nX2, int nY2, int nSize2, D2ActiveRoomStrc* pRoom, int nCollisionMask);
 
 extern int gaClassesWeaponFrameBonus[][7]; // 0x006E8E60
 
@@ -2768,12 +2766,6 @@ fail:
     return range;
 }
 
-static int __stdcall sub_00622920_TestCollision(int nX1, int nY1, int nSize1, int nX2, int nY2, int nSize2, D2ActiveRoomStrc* pRoom, int nCollisionMask)
-{
-    COLLISION_RayTrace((D2ActiveRoomStrc*)nSize2, (D2CoordStrc*)nX1, (D2CoordStrc*)nX2, 0);
-    return COLLISION_RayTrace(pRoom, (D2CoordStrc*)nY1, (D2CoordStrc*)nSize1, nY2 + nCollisionMask);
-}
-
 // 0x00622920
 static int __fastcall UNITS_TestCollision(int nX1, int nY1, int nSize1, int nX2, int nY2, int nSize2, D2ActiveRoomStrc* pRoom, int nCollisionMask)
 {
@@ -2890,7 +2882,7 @@ int __stdcall UNITS_TestCollisionWithUnit(D2UnitStrc* pUnit1, D2UnitStrc* pUnit2
     const int nX2 = CLIENTS_GetUnitX(pUnit2);
     const int nY2 = CLIENTS_GetUnitY(pUnit2);
     const int nSize2 = UNITS_GetUnitSizeX(pUnit2);
-    return sub_00622920_TestCollision(nX1, nY1, nSize1, nX2, nY2, nSize2, pRoom, nCollisionMask);
+    return UNITS_TestCollision(nX1, nY1, nSize1, nX2, nY2, nSize2, pRoom, nCollisionMask);
 }
 
 inline int UNITS_GetAnimModeInline(D2UnitStrc* pUnit)

@@ -78,9 +78,8 @@ extern "C" void __fastcall BUTTON_SetBaseFrame(D2WinButtonStrc* ptBtnData, int n
     ptBtnData->nBaseFrame = nValue;
 }
 
-// Kept noinline: a static that takes its arguments in registers; BUTTON_Draw (0x500DB0) calls it out of line in the image (the #368 case).
 // 0x00500C20
-static __declspec(noinline) int BUTTON_IsPointInside(D2WinButtonStrc* pButton, int nX, int nY)
+static int BUTTON_IsPointInside(D2WinButtonStrc* pButton, int nX, int nY)
 {
     const int nLeft = pButton->controlHeader.nImageX;
     const int nBottom = pButton->controlHeader.nImageY;
@@ -253,10 +252,7 @@ int __fastcall BUTTON_Draw(D2WinButtonStrc* pButton)
         }
         else
         {
-            const int nImageX = pButton->controlHeader.nImageX;
-            const int nImageY = pButton->controlHeader.nImageY;
-            pButton->isButtonHovered = gtMousePosition.x >= nImageX && gtMousePosition.y >= nImageY - pButton->controlHeader.nHeight
-                && gtMousePosition.x < nImageX + pButton->controlHeader.nWidth && gtMousePosition.y < nImageY;
+            pButton->isButtonHovered = BUTTON_IsPointInside(pButton, gtMousePosition.x, gtMousePosition.y);
         }
 
         SMSGHANDLER_PARAMS tMsg;

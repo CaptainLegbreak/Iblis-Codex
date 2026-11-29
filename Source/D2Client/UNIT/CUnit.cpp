@@ -613,6 +613,17 @@ static inline D2MonStatsTxt* MONSTATS_GetRecordInline(int nMonsterId)
     return 0;
 }
 
+// 0x00463830
+int __fastcall PLAYER_GetBaseIdFromMonsterId(int nMonsterId)
+{
+    D2MonStatsTxt* pMonStatsTxtRecord = MONSTATS_GetRecordInline(nMonsterId);
+    if (pMonStatsTxtRecord)
+    {
+        return pMonStatsTxtRecord->nBaseId;
+    }
+    return nMonsterId;
+}
+
 static inline int MONSTATS_GetBaseIdInline(int nClassId)
 {
     D2MonStatsTxt* pMonStatsTxtRecord = MONSTATS_GetRecordInline(nClassId);
@@ -828,6 +839,46 @@ static void CUNIT_QueueIdleMove(D2UnitStrc* pUnit)
                 PLAYER_ApplyUnitCommand(7, pUnit, 0, 1);
                 break;
             }
+        }
+    }
+}
+
+// 0x00463BC0
+static void __stdcall SCMD_PlaceUnitInRoom(D2UnitStrc* pUnit, D2ActiveRoomStrc* pRoom, int nX, int nY)
+{
+    if (pUnit)
+        pUnit->dwFlags |= 0x22;
+    UNITS_InitializeStaticPath(pUnit, pRoom, nX, nY);
+    UNITS_BlockCollisionPath(pUnit, pRoom, nX, nY);
+    UNITROOM_AddUnitToRoom(pUnit, pRoom);
+}
+
+void __stdcall sub_G05_Emit_00463BC0(D2UnitStrc* pUnit, D2ActiveRoomStrc* pRoom, int nX, int nY)
+{
+    SCMD_PlaceUnitInRoom(pUnit, pRoom, nX, nY);
+}
+
+void __stdcall DUNGEON_IncreaseAlliedCountOfRoom(D2ActiveRoomStrc* pRoom); // 0x00619EE0
+
+// 0x00463C00
+void __fastcall SCMD_HandleMonsterModeChange(D2UnitStrc* pUnit, unsigned char nOldMode, unsigned char nNewMode)
+{
+    int nOld = nOldMode;
+    int nNew = nNewMode;
+    if (pUnit && pUnit->dwUnitType == UNIT_MONSTER && nOld != nNew)
+    {
+        D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pUnit);
+        if (pRoom)
+        {
+            if (nNew == MONMODE_WALK)
+            {
+                DUNGEON_IncreaseAlliedCountOfRoom(pRoom);
+            }
+            else if (nOld == MONMODE_WALK)
+            {
+                DUNGEON_DecreaseAlliedCountOfRoom(pRoom);
+            }
+            D2Common_10214(pUnit);
         }
     }
 }
@@ -2639,18 +2690,6 @@ static D2UnitStrc* CUNIT_InsertUnit(D2UnitStrc* pUnit)
     return pUnit;
 }
 
-// build: symbol ?VIEW_SpawnRoomPresets@* 0x00466820
-void __fastcall VIEW_SpawnRoomPresets(D2ActiveRoomStrc* pRoom)
-{
-    for (D2PresetUnitStrc* pPresetUnit = DUNGEON_GetPresetUnitsFromRoom(pRoom); pPresetUnit; pPresetUnit = pPresetUnit->pNext)
-    {
-        if (pPresetUnit->bSpawned & 1)
-        {
-            CUNIT_SpawnPresetUnitInRoom(pRoom, pPresetUnit);
-        }
-    }
-}
-
 // 0x00465FD0
 static D2UnitStrc* __stdcall CUNIT_InitUnit(unsigned int nUnitId, int nClassId, int nY, int nUnitType, int nArg5, int nArg6, D2UnitStrc* pUnit, int nX)
 {
@@ -3084,6 +3123,18 @@ static void CUNIT_SpawnPresetUnitInRoom(D2ActiveRoomStrc* pRoom, D2PresetUnitStr
     CUNIT_SpawnPresetUnit(pPresetUnit->nIndex, pPresetUnit->nXpos + tCoords.nSubtileX, pPresetUnit->nYpos + tCoords.nSubtileY, pPresetUnit->nUnitType, pPresetUnit->nMode);
 }
 
+// 0x00466820
+void __fastcall VIEW_SpawnRoomPresets(D2ActiveRoomStrc* pRoom)
+{
+    for (D2PresetUnitStrc* pPresetUnit = DUNGEON_GetPresetUnitsFromRoom(pRoom); pPresetUnit; pPresetUnit = pPresetUnit->pNext)
+    {
+        if (pPresetUnit->bSpawned & 1)
+        {
+            CUNIT_SpawnPresetUnitInRoom(pRoom, pPresetUnit);
+        }
+    }
+}
+
 // 0x00466870
 int __fastcall CUNIT_IsUnitSelectable(D2UnitStrc* pUnit, int nX, int nY, int bHitTest)
 {
@@ -3231,16 +3282,6 @@ void __fastcall CUNIT_RemoveInventoryUnits(D2UnitStrc* pUnit, int bCheckOwner)
 
 
 
-
-
-// 0x0046D750
-void __cdecl CUNIT_ClearAiTargets()
-{
-    for (int i = 0; i < 8; ++i)
-    {
-        gapAiTargets[i] = 0;
-    }
-}
 
 
 void __fastcall sub_M109_Emit_00463C60(D2UnitStrc* pUnit)

@@ -389,11 +389,6 @@ typedef void(__fastcall* CELDRAWFN)(D2CelStrc* pCel, unsigned char* pDst, int nX
 
 extern CELDRAWFN gpfnCelDraw[]; // 0x006E3688
 
-struct D2FindTileNodeStrc
-{
-    void* pTile;
-    D2FindTileNodeStrc* pNext;
-};
 
 
 

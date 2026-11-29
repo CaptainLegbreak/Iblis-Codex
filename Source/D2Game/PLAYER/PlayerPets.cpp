@@ -82,7 +82,7 @@ extern const unsigned int gdwBitMasks[]; // 0x006CE268
 
 void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
 
-void __fastcall FOG_FreeServerMemory(D2PoolSystemStrc* pMemPool, void* pMemory, const char* szFile, int nLine, int n0); // 0x0040B480
+int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char* szFile, int nLine, int n0); // 0x0040B480
 
 void __fastcall D2GAME_PACKETS_SendPacket0x9B(D2ClientStrc* pClient, unsigned short nUnitGUID, int nReviveCost); // 0x0053E0E0
 
@@ -226,7 +226,7 @@ static void __stdcall PLAYERPETS_ClearPetList(D2UnitStrc* pPlayer, D2PetListStrc
         {
             --pPetList->nCurrent;
             --pPetList->nMax;
-            FOG_FreeServerMemory(pGame->pMemoryPool, pPetData, ".\\PLAYER\\PlayerPets.cpp", 0xE8, 0);
+            FOG_FreePool(pGame->pMemoryPool, pPetData, ".\\PLAYER\\PlayerPets.cpp", 0xE8, 0);
         }
 
         pPetData = pNext;
@@ -341,7 +341,7 @@ static void __stdcall PLAYERPETS_RemovePetFromList(D2PetListStrc* pPetList, int 
                 }
             }
 
-            FOG_FreeServerMemory(pGame->pMemoryPool, pPetData, ".\\PLAYER\\PlayerPets.cpp", 0x25C, 0);
+            FOG_FreePool(pGame->pMemoryPool, pPetData, ".\\PLAYER\\PlayerPets.cpp", 0x25C, 0);
 
             --pPetList->nCurrent;
             D2_ASSERT(pPetList->nCurrent >= 0, 0x260);
@@ -478,7 +478,7 @@ static void __stdcall PLAYERPETS_KillPetList(D2PetListStrc* pPetList, D2GameStrc
     {
         D2PetDataStrc* pNext = pPetData->pNext;
         PLAYERPETS_KillPet(pGame, pPetData->nUnitGUID);
-        FOG_FreeServerMemory(pGame->pMemoryPool, pPetData, ".\\PLAYER\\PlayerPets.cpp", 0x4A5, 0);
+        FOG_FreePool(pGame->pMemoryPool, pPetData, ".\\PLAYER\\PlayerPets.cpp", 0x4A5, 0);
         pPetData = pNext;
     }
 
@@ -698,8 +698,8 @@ void __fastcall PLAYERPETS_FreePetsFromPlayerData(D2GameStrc* pGame, D2UnitStrc*
         PLAYERPETS_ClearPetList(pUnit, pPetList, nPetType == 7, 0, pGame);
     }
 
-    FOG_FreeServerMemory(pGame->pMemoryPool, pPlayerPets->pPetList, ".\\PLAYER\\PlayerPets.cpp", 0x161, 0);
-    FOG_FreeServerMemory(pGame->pMemoryPool, pPlayerPets, ".\\PLAYER\\PlayerPets.cpp", 0x162, 0);
+    FOG_FreePool(pGame->pMemoryPool, pPlayerPets->pPetList, ".\\PLAYER\\PlayerPets.cpp", 0x161, 0);
+    FOG_FreePool(pGame->pMemoryPool, pPlayerPets, ".\\PLAYER\\PlayerPets.cpp", 0x162, 0);
     pPlayerData->pPlayerPets = 0;
 }
 

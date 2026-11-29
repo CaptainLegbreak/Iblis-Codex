@@ -359,20 +359,6 @@ void __fastcall VIEW_AdjustViewPos(int* pX, int* pY); // 0x00476D40
 extern void* gpCel_007B9554; // 0x007B9554
 extern void* gpCel_007B9558; // 0x007B9558
 
-// 0x00466820
-void __fastcall VIEW_SpawnRoomPresets(D2ActiveRoomStrc* pRoom)
-{
-    for (D2PresetUnitStrc* pPresetUnit = DUNGEON_GetPresetUnitsFromRoom(pRoom); pPresetUnit; pPresetUnit = pPresetUnit->pNext)
-    {
-        if (pPresetUnit->bSpawned & 1)
-        {
-            D2DrlgCoordsStrc tCoords;
-            DUNGEON_GetRoomCoordinates(pRoom, &tCoords);
-            CUNIT_SpawnPresetUnit(pPresetUnit->nIndex, pPresetUnit->nXpos + tCoords.nSubtileX, pPresetUnit->nYpos + tCoords.nSubtileY, pPresetUnit->nUnitType, pPresetUnit->nMode);
-        }
-    }
-}
-
 // 0x00467410
 void __fastcall VIEW_SetPetEntryValue(void* pOwner, D2ClientRecordStrc* pRecord, int nValue)
 {
@@ -1078,16 +1064,6 @@ extern int gbCacheStatsChecked; // 0x007BB3AC
 #define SCREEN_RIGHT 160
 
 #define MEMORY_SHIFT 20
-
-// 0x0047E860
-void __stdcall VIEW_DrawCelFrame(int nFrame, int nX, int nY)
-{
-    D2GfxDataStrc tContext;
-    memset(&tContext, 0, sizeof(tContext));
-    tContext.pCelFile = gpSlotCells;
-    tContext.nFrame = nFrame;
-    sub_004F6480(&tContext, nX, nY, -1, 5, 0);
-}
 
 // 0x00480400
 int __fastcall VIEW_GetPlayerInteractState(D2UnitStrc* pUnit)

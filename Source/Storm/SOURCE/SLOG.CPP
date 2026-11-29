@@ -125,7 +125,7 @@ static void AppendIndent(D2SLogStrc* pLog)
 // 0x0041FB80
 static void AppendNewline(D2SLogStrc* pLog)
 {
-    SMemCopy(pLog->szBuffer + pLog->nUsed, gszSLogNewline, 3);
+    SMemCopy(pLog->szBuffer + pLog->nUsed, "\r\n", 3);
     pLog->nUsed += 2;
 }
 
@@ -259,7 +259,7 @@ void __stdcall SLogDump(void* hLog, const void* pData, unsigned long nSize)
             else
             {
 // build: symbol ?gszSpace@* 0x006FFC44
-                pLog->nUsed += SStrCopy(pLog->szBuffer + pLog->nUsed, c ? gszDot : gszSpace, 0x7FFFFFFF);
+                pLog->nUsed += SStrCopy(pLog->szBuffer + pLog->nUsed, c ? "." : gszSpace, 0x7FFFFFFF);
             }
             if ((i & 7) == 3)
                 pLog->nUsed += SStrCopy(pLog->szBuffer + pLog->nUsed, gszSpace, 0x7FFFFFFF);

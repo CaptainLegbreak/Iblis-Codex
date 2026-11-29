@@ -308,7 +308,7 @@ void __fastcall GfxHashFreeEntry(D2CmpGfxHashStrc* pHash, int nUnused, D2PoolSys
 
             if (pBlocks)
             {
-                FOG_FreeServerMemory(pMemPool, pBlocks, szGfxHashFile, 0x82, 0);
+                FOG_FreeServerMemory(pMemPool, pBlocks, ".\\SRC\\GfxHash.cpp", 0x82, 0);
             }
         }
 
@@ -316,7 +316,7 @@ void __fastcall GfxHashFreeEntry(D2CmpGfxHashStrc* pHash, int nUnused, D2PoolSys
         pInfo->pAsync = 0;
     }
 
-    FOG_FreeServerMemory(pMemPool, pEntry, szGfxHashFile, 0x8E, 0);
+    FOG_FreeServerMemory(pMemPool, pEntry, ".\\SRC\\GfxHash.cpp", 0x8E, 0);
 }
 
 // 0x0060AAF0

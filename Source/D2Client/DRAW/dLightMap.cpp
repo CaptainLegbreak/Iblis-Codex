@@ -405,6 +405,15 @@ int __cdecl sub_00474380_Return32()
     return 32;
 }
 
+// 0x00474390
+void __fastcall SCMD_SetLightColorBytes(D2R01LightStrc* pLight, unsigned char nRed, unsigned char nGreen, unsigned char nBlue)
+{
+    D2_ASSERT(pLight, 359);
+    pLight->nRed = nRed;
+    pLight->nGreen = nGreen;
+    pLight->nBlue = nBlue;
+}
+
 // 0x004743D0
 void __fastcall DLIGHTMAP_ReleaseLight(D2R01LightStrc* pLight)
 {
@@ -1407,21 +1416,6 @@ int gbCacheStatsChecked;                                                        
 
 
 
-// 0x00478150
-int __cdecl DLIGHTMAP_GetProgress()
-{
-    return gnProgress;
-}
-
-
-
-
-
-
-
-
-
-
 // 0x00486E00
 int __cdecl sub_00486E00_Return0()
 {
@@ -1445,18 +1439,6 @@ void __stdcall sub_0048BDF0_Nop(int nUnused1)
 }
 
 
-
-// 0x0049E8A0
-int __cdecl sub_0049E8A0()
-{
-    return gtTextState.nTextDisplaySetting;
-}
-
-// 0x0049F900
-int __cdecl DLIGHTMAP_GetTextHeader()
-{
-    return gdwGlobal_007BF250;
-}
 
 // 0x004A8A20
 int __cdecl sub_004A8A20_Return7()

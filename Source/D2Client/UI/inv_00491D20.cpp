@@ -84,7 +84,7 @@ static int INV_CanSocketInto(D2UnitStrc* pItem, D2UnitStrc* pSocketable)
     {
         return 0;
     }
-    if (!ITEMS_CheckItemFlag(pItem, 0x800, 0x5CC, gszInvCpp))
+    if (!ITEMS_CheckItemFlag(pItem, 0x800, 0x5CC, ".\\UI\\inv.cpp"))
     {
         return 0;
     }
@@ -96,11 +96,11 @@ static int INV_CanSocketInto(D2UnitStrc* pItem, D2UnitStrc* pSocketable)
     {
         return 0;
     }
-    if (!ITEMS_CheckItemFlag(pItem, 0x10, 0x5D2, gszInvCpp))
+    if (!ITEMS_CheckItemFlag(pItem, 0x10, 0x5D2, ".\\UI\\inv.cpp"))
     {
         return 0;
     }
-    if (ITEMS_CheckItemFlag(pItem, 0x100, 0x5D4, gszInvCpp))
+    if (ITEMS_CheckItemFlag(pItem, 0x100, 0x5D4, ".\\UI\\inv.cpp"))
     {
         return 0;
     }
@@ -142,7 +142,7 @@ static void __stdcall sub_00486BD0_GetItemCell(unsigned int nX, unsigned int nY,
     unsigned char nHeight;
     unsigned int nPixelWidth;
     unsigned int nPixelHeight;
-    ITEMS_GetDimensions(pItem, &nWidth, &nHeight, gszCmnItemsH, 0x6DC);
+    ITEMS_GetDimensions(pItem, &nWidth, &nHeight, "d:\\diablo2\\Diablo2\\Source\\D2Common/CmnItems.h", 0x6DC);
     GFXUTIL_GetUnitCelSize(pItem, 0, 0, &nPixelWidth, &nPixelHeight);
     if (nWidth % 2 == 0)
     {

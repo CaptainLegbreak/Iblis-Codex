@@ -50,8 +50,6 @@ struct D2List006BABD0Strc
 
 static void D3DSUBTILECACHE_SubtileCacheAppendUsed(D2SubtilePoolStrc* pList, D2SubtilePoolEntryStrc* pNode); // 0x006BAB30
 
-// Kept noinline: a static whose callers here pass its arguments in registers (the #368 case).
-static __declspec(noinline) void sub_006BAB30_AppendTail(D2SubtilePoolStrc* pList, D2SubtilePoolEntryStrc* pNode);
 
 D2SubtilePoolEntryStrc* __fastcall D3DSUBTILECACHE_SubtileCacheUnlink(D2SubtilePoolStrc* pList, int nIndex);
 
@@ -135,26 +133,6 @@ static void D3DSUBTILECACHE_SubtileCacheAppendUsed(D2SubtilePoolStrc* pList, D2S
     pList->pInUseLast->pNext = pNode;
     pNode->pPrev = pList->pInUseLast;
     pList->pInUseLast = pNode;
-}
-
-void __cdecl sub_006BAB30_EmitCaller(D2SubtilePoolStrc* pList, D2SubtilePoolEntryStrc* pNode)
-{
-    D3DSUBTILECACHE_SubtileCacheAppendUsed(pList, pNode);
-}
-
-static void sub_006BAB30_AppendInUse(D2SubtilePoolStrc* pPool, D2SubtilePoolEntryStrc* pEntry)
-{
-	if (!pPool->pInUseFirst)
-	{
-		pPool->pInUseFirst = pEntry;
-		pPool->pInUseLast = pEntry;
-	}
-	else
-	{
-		pPool->pInUseLast->pNext = pEntry;
-		pEntry->pPrev = pPool->pInUseLast;
-		pPool->pInUseLast = pEntry;
-	}
 }
 
 // 0x006BAB50
@@ -267,24 +245,10 @@ static int D3DSUBTILECACHE_SubtileCacheAlloc(D2SubtilePoolStrc* pPool)
 	}
 
 	D2SubtilePoolEntryStrc* pEntry = D3DSUBTILECACHE_SubtileCachePopFree(pPool);
-	sub_006BAB30_AppendInUse(pPool, pEntry);
+	D3DSUBTILECACHE_SubtileCacheAppendUsed(pPool, pEntry);
 	++pPool->nInUse;
 	return pEntry->nIndex + 1;
 }
-
-static void sub_006BAB30_AppendTail(D2SubtilePoolStrc* pList, D2SubtilePoolEntryStrc* pNode)
-{
-    if (!pList->pInUseFirst)
-    {
-        pList->pInUseFirst = pNode;
-        pList->pInUseLast = pNode;
-        return;
-    }
-    pList->pInUseLast->pNext = pNode;
-    pNode->pPrev = pList->pInUseLast;
-    pList->pInUseLast = pNode;
-}
-
 
 // 0x006BACB0
 void __fastcall D3DSUBTILECACHE_SubtileCacheTouch(D2SubtilePoolStrc* pList, int nIndex)
@@ -294,7 +258,7 @@ void __fastcall D3DSUBTILECACHE_SubtileCacheTouch(D2SubtilePoolStrc* pList, int 
         LRU_ASSERT(nIndex, 199);
         LRU_ASSERT(nIndex <= pList->nCapacity, 200);
         LRU_ASSERT(nIndex >= 1, 201);
-        sub_006BAB30_AppendTail(pList, D3DSUBTILECACHE_SubtileCacheUnlink(pList, nIndex - 1));
+        D3DSUBTILECACHE_SubtileCacheAppendUsed(pList, D3DSUBTILECACHE_SubtileCacheUnlink(pList, nIndex - 1));
     }
 }
 

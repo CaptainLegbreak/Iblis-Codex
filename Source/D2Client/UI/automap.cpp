@@ -1629,46 +1629,18 @@ void __fastcall sub_00457440_Nop(int nUnused)
 {
 }
 
-struct AUTOMAP_SetUnitFlag;
-
-struct Obj00457460;
-
-struct AUTOMAP_SetUnitFlag {
-    unsigned int dw00;
-    unsigned int dw04;
-    unsigned int dw08;
-    unsigned int f_C;
-    unsigned int dw10;
-    unsigned int dw14;
-    unsigned int dw18;
-    unsigned int dw1C;
-    unsigned int dw20;
-    unsigned int dw24;
-    unsigned int dw28;
-    unsigned int dw2C;
-    unsigned int dw30;
-    unsigned int dw34;
-    unsigned int dw38;
-    unsigned int dw3C;
-};
-
-struct Obj00457460 {
-    AUTOMAP_SetUnitFlag tPad000;
-    AUTOMAP_SetUnitFlag tPad040;
-    AUTOMAP_SetUnitFlag tPad080;
-    unsigned int dwUnknownC0;
-    unsigned int dwFlagsC4;
-};
-
-void __fastcall AUTOMAP_SetUnitFlag(D2UnitStrc* pUnit, int nArg, int nValue);                                      // 0x00457460
-
 // 0x00457460
-extern "C" __declspec(dllexport) void __fastcall AUTOMAP_SetUnitFlag(Obj00457460* pObj, unsigned int dwMask, int bSet) {
-    if (pObj) {
-        if (bSet) {
-            pObj->dwFlagsC4 |= dwMask;
-        } else {
-            pObj->dwFlagsC4 &= ~dwMask;
+extern "C" void __fastcall AUTOMAP_SetUnitFlag(D2UnitStrc* pUnit, unsigned int dwMask, int bSet)
+{
+    if (pUnit)
+    {
+        if (bSet)
+        {
+            pUnit->dwFlags |= dwMask;
+        }
+        else
+        {
+            pUnit->dwFlags &= ~dwMask;
         }
     }
 }
@@ -3901,31 +3873,6 @@ void __stdcall AUTOMAP_DrawUnitTileRect(D2UnitStrc* pUnit); // 0x0045B1E0
 
 
 
-// 0x0045D3E0
-void __fastcall AUTOMAP_RefreshItemStats(D2UnitStrc* pUnit)
-{
-    if (!pUnit || !pUnit->pInventory)
-    {
-        return;
-    }
-    int nLeftSkillId = pUnit->pSkills->pLeftSkill ? pUnit->pSkills->pLeftSkill->pSkillsTxt->nSkillId : 0;
-    int nRightSkillId = pUnit->pSkills->pRightSkill ? pUnit->pSkills->pRightSkill->pSkillsTxt->nSkillId : 0;
-    D2UnitStrc* pNext;
-    for (D2UnitStrc* pItem = INVENTORY_GetFirstItem(pUnit->pInventory); pItem; pItem = pNext)
-    {
-        pNext = INVENTORY_GetNextItem(pItem);
-        D2UnitStrc* pCheckedItem = INVENTORY_UnitIsItem(pItem);
-        int bStatNotDynamic = 0;
-        if (pCheckedItem && pCheckedItem->dwUnitType == UNIT_ITEM && STATLIST_GetOwner(pCheckedItem, &bStatNotDynamic))
-        {
-            STATLIST_ExpireUnitStatlist(pUnit, pCheckedItem);
-            STATLIST_MergeStatLists(pUnit, pCheckedItem, bStatNotDynamic);
-        }
-    }
-    SKILLS_SetLeftActiveSkill(pUnit, nLeftSkillId, -1);
-    SKILLS_SetRightActiveSkill(pUnit, nRightSkillId, -1);
-}
-
 // 0x0045FA40
 void __fastcall AUTOMAP_ProcessUnitPacketBuffer(D2UnitStrc* pUnit)
 {
@@ -4047,54 +3994,6 @@ unsigned char __stdcall AUTOMAP_GetItemComponent(D2UnitStrc* pUnit, D2UnitStrc* 
     }
     return ITEMS_GetComponent(pItem);
 }
-
-// 0x0046EFD0
-void __fastcall AUTOMAP_DrawFramedBox(int nX, int nY, int nWidth, int nHeight, int nArg5, int nArg6)
-{
-    D2GFX_DrawBox(nX, nY, nX + nWidth, nY + nHeight, nArg5, nArg6);
-}
-
-inline D2OverlayTxt* DATATBLS_GetOverlayTxtRecordInline(int nOverlay)
-{
-    if (nOverlay >= 0 && nOverlay < sgptDataTables->nOverlayTxtRecordCount)
-    {
-        return &sgptDataTables->pOverlayTxt[nOverlay];
-    }
-    return 0;
-}
-
-// 0x0046F0C0
-void __fastcall AUTOMAP_RemoveUnitOverlay(D2UnitStrc* pUnit, int nArg, int nValue)
-{
-    if (!pUnit)
-    {
-        return;
-    }
-    D2UnitGfxDataStrc* pGfxData = CUNIT_GetGfxData(pUnit);
-    if (!pGfxData)
-    {
-        return;
-    }
-    D2_ASSERT(DATATBLS_GetOverlayTxtRecordInline(nValue), 0xCA9);
-    D2UnitOverlayStrc* pOverlay = pGfxData->pOverlays;
-    while (pOverlay)
-    {
-        D2UnitOverlayStrc* pNext = pOverlay->pNext;
-        if (pOverlay->nOverlay == nValue)
-        {
-            GFX_RemoveStateOverlay(pUnit, pOverlay);
-            return;
-        }
-        const int nType = pOverlay->nType;
-        if ((nType == 4 || nType == 9) && (pOverlay->nCurrent == nValue || pOverlay->nNextOverlay == nValue))
-        {
-            GFX_RemoveStateOverlay(pUnit, pOverlay);
-            return;
-        }
-        pOverlay = pNext;
-    }
-}
-
 
 // 0x004C5420
 D2UnitStrc* __fastcall AUTOMAP_RequestAtTarget(D2UnitStrc* pUnit, int nRequest, int nArg3, int nArg4)

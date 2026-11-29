@@ -1,4 +1,5 @@
 #include "D2BNClient.h"
+#include "BNGatewayAccess.h"
 #include "FogApi.h"
 #include "StormApi.h"
 #include "StormApi.h"
@@ -26,43 +27,6 @@ void __cdecl BNDOWNLOAD_LogPrintf(const char* szFormat, ...); // 0x00518D40
 
 char* __stdcall BNETGW_LoadGatewayFile(unsigned int* pSize); // 0x00518300
 
-class BNGatewayAccess
-{
-public:
-    BNGatewayAccess& operator=(const BNGatewayAccess& source);
-    void __stdcall Unload();                                                                         // 0x00517ED0
-    int __stdcall GMT(int nGateway);                                                                        // 0x00518060
-    const char* __stdcall Name(int nGateway);
-    const char* __stdcall Realm(int nGateway);
-    const char* __stdcall DNS(int nGateway);
-    void __stdcall SetCurGateway(int nGateway);
-    void __stdcall Load();                                                                                  // 0x005186D0
-    void __stdcall UpdateGatewaysFromIni(char* szText);                                                     // 0x00518850
-
-private:
-    int GetSystemTimeZone();                                                                                // 0x00517E60
-    const char* sub_00517FD0_GetGatewayEntry(int nGateway);                                                 // 0x00517FD0
-    const char* Nth(int nGateway);
-    void GetGatewayList(const char* szValueName);                                                           // 0x00518190
-    void GetBattlenetGatewayList();
-    void GetBattlenetRealmsList();                                                                          // 0x005182B0
-    void WriteDefaultGatewayList();
-    char* SkipToEOL(char* pText, char* pEnd);                                                               // 0x00518390
-    char* SkipEOL(char* pText, char* pEnd);                                                                 // 0x005183C0
-    char* FindSection(char* pText, const char* szSection);                                                  // 0x005183F0
-    char* FindKey(char* pSection, const char* szKey);                                                       // 0x005184C0
-    void PickClosestZone(int nTimeZone);                                                                    // 0x00518580
-
-    char m_szEmpty[4];
-    int m_bModified;
-    int m_nNumGateways;
-    int m_nCurGateway;
-    char* m_pGatewayList;
-    int m_nGatewayListSize;
-    unsigned int m_nVersion;
-    int m_bOverride;
-    void* m_pRealms;
-};
 
 
 struct Table { char pad0[8]; int count; char padC[4]; const char* data; int length; const char* Nth(int n); };

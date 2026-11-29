@@ -61,7 +61,7 @@ int __stdcall CelGetOffsetX(D2CelStrc* pCel); // 0x00601920
 int __stdcall CelGetOffsetY(D2CelStrc* pCel); // 0x00601950
 void __cdecl sub_00509AA0_GlideSuspend(); // 0x00509AA0
 void __fastcall GLVERTEX_SetVertexAmbientColor(D2GlideSpriteVertexStrc* pVertex, unsigned char nShade); // 0x0050DBE0
-void __fastcall sub_0050FBD0_GlideBindTileTexture(D2GlideTileStrc* pTile); // 0x0050FBD0
+void __fastcall GLIDE_BindTileTexture(D2GlideTileStrc* pTile); // 0x0050FBD0
 void __stdcall CelDraw(D2GfxDataStrc* pContext, int nX, int nY, int nArg4, int nArg5, unsigned char* pBuffer, int nHeight, int nPitch, int nArg9, int nArg10, int nArg11); // 0x006014C0
 void* __fastcall FOG_Alloc(int nSize, const char* szFile, int nLine, int n0); // 0x0040B380
 
@@ -106,10 +106,10 @@ void __stdcall GLVERTEX_DecodeTileBlocks(D2TileLibraryEntryStrc* pTile, unsigned
 int __cdecl GLVERTEX_IsPerspective(); // 0x0050DD30
 void __fastcall GLVERTEX_SetAmbientColor(int nRed, int nGreen, int nBlue); // 0x0050DBC0
 void __fastcall GLVERTEX_SetVertexColor(D2GlideSpriteVertexStrc* pVertex, unsigned int dwColor); // 0x0050DC30
-void __cdecl sub_0050BE20_GlideDebugRefresh(); // 0x0050BE20
-void __fastcall sub_0050BF50_GlideDrawBox(int nXStart, int nYStart, int nXEnd, int nYEnd, unsigned int dwColor, int nDrawMode); // 0x0050BF50
-int __fastcall sub_0050C890_GlideTileDrawShaded(D2TileLibraryEntryStrc* pTile, int nPosX, int nPosY, unsigned char nShade, int nScreenPanels); // 0x0050C890
-int __fastcall sub_0050CA00_GlideShadowTileDrawPerspective(D2TileLibraryEntryStrc* pTile, int nPosX, int nPosY, int eDrawMode, int nScreenPanels); // 0x0050CA00
+void __cdecl GLIDE_DebugRefresh(); // 0x0050BE20
+void __fastcall GLIDE_DrawBox(int nXStart, int nYStart, int nXEnd, int nYEnd, unsigned int dwColor, int nDrawMode); // 0x0050BF50
+int __fastcall GLIDE_TileDrawShaded(D2TileLibraryEntryStrc* pTile, int nPosX, int nPosY, unsigned char nShade, int nScreenPanels); // 0x0050C890
+int __fastcall GLIDE_ShadowTileDrawPerspective(D2TileLibraryEntryStrc* pTile, int nPosX, int nPosY, int eDrawMode, int nScreenPanels); // 0x0050CA00
 int __cdecl GLCORE_GetFloorTilesFlag(); // 0x00509650
 void __cdecl GLSPRITE_FreeSpriteBuffers(); // 0x0050A0C0
 void __fastcall GLCORE_ReleaseTexSlots(void* pData); // 0x0050A110
@@ -117,10 +117,10 @@ void __cdecl GLSPRITE_InitSprites(); // 0x0050B7B0
 int __fastcall GLDEBUGFONT_DownloadDebugFont(int nStartAddress, int nAlignment); // 0x0050B860
 void __cdecl GLDEBUGFONT_CreateDebugFont(); // 0x0050B9E0
 void __cdecl GLDEBUGFONT_FreeDebugFont(); // 0x0050BB70
-int __cdecl sub_0050BF40_GlideGetBlendedShadows(); // 0x0050BF40
-void __fastcall sub_0050C270_GlideDrawLine(int nXStart, int nYStart, int nXEnd, int nYEnd, unsigned char nColor, unsigned char nAlpha); // 0x0050C270
-void __cdecl sub_0050C760_GlideInitVertices(); // 0x0050C760
-void __cdecl sub_0050D540_GlideInitD(); // 0x0050D540
+int __cdecl GLIDE_GetBlendedShadows(); // 0x0050BF40
+void __fastcall GLIDE_DrawLine(int nXStart, int nYStart, int nXEnd, int nYEnd, unsigned char nColor, unsigned char nAlpha); // 0x0050C270
+void __cdecl GLIDE_InitVertices(); // 0x0050C760
+void __cdecl GLIDE_InitTileVertices(); // 0x0050D540
 void __cdecl GLVERTEX_AllocBlendTable(); // 0x0050DB20
 void __cdecl GLVERTEX_FreeBlendTable(); // 0x0050DB40
 void __cdecl GLVERTEX_BuildBlendTable(); // 0x0050DB70
@@ -150,4 +150,4 @@ void __cdecl GLBLOCKS_InitBlockBuffers(); // 0x0050F870
 void __cdecl GLBLOCKS_FreeBlockBuffers(); // 0x0050F8C0
 int __fastcall GLTEXTURECACHE_BindFloorTexture(void* pTile); // 0x0050FAD0
 void __fastcall GLFLOORCACHE_ReleaseTileCache(D2TileLibraryEntryStrc* pTile); // 0x0050FCB0
-void __fastcall sub_0050FDF0_GlidePlaySmacker(const char* szFile, int nResolutionMode, void* pfFrame); // 0x0050FDF0
+void __fastcall GLIDE_PlayVideoFile(const char* szFile, int nResolutionMode, void* pfFrame); // 0x0050FDF0

@@ -972,7 +972,8 @@ void __fastcall GLSPRITE_CelDrawShadow(D2GfxDataStrc* pContext, int nX, int nY)
         return;
 
     GLCORE_SetColorCombineMode(1);
-    if (sub_0050BF40_GlideGetBlendedShadows())
+// build: symbol ?GLIDE_GetBlendedShadows@* 0x0050BF40
+    if (GLIDE_GetBlendedShadows())
     {
         GLCORE_SetAlphaBlendMode(4);
         gpfnGrConstantColorValue(0xC0);

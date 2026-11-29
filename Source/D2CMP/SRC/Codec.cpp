@@ -32,8 +32,6 @@ struct D2DccIterStrc;
 
 struct D2SpritePixelsStrc;
 
-struct D2SpriteCelStrc;
-
 struct D2CmpTileFileHeaderStrc;
 
 struct D2CmpTileHeaderTargetStrc;
@@ -41,8 +39,6 @@ struct D2CmpTileHeaderTargetStrc;
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
 
 struct D2SpritePixelsStrc { int unknown00,width,height; char unknown0C[0x14]; unsigned char* pixels; int pitch; int topDown; };
-
-struct D2SpriteCelStrc { int unknown00[7]; unsigned int dataSize; };
 
 
 void* __cdecl sub_006829C0_Copy(void* dest,const void* source,unsigned int size); // 0x006829C0
@@ -480,7 +476,7 @@ void sub_M123_Emit_0060BD90(D2CmpByteRunStrc* pRun, const unsigned char* pTable)
 }
 
 // 0x0060BDB0
-int __fastcall CodecEncodeSprite(D2SpritePixelsStrc* sprite,D2SpriteCelStrc* cel,unsigned char* output)
+int __fastcall CodecEncodeSprite(D2SpritePixelsStrc* sprite,D2Dc6FrameStrc* cel,unsigned char* output)
 {
  unsigned char* dest=output;
  unsigned char* row=sprite->pixels;
@@ -514,7 +510,7 @@ int __fastcall CodecEncodeSprite(D2SpritePixelsStrc* sprite,D2SpriteCelStrc* cel
   ++y;
   row+=step;
  }
- if(dest!=(unsigned char*)cel+32+cel->dataSize) {
+ if(dest!=cel->abData+cel->nLength) {
   LOGMANAGER_WriteLogLine("Sprite Decompression Error");
   return 0;
  }

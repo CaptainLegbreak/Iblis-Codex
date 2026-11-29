@@ -162,7 +162,7 @@ static unsigned char* MSG_ReadSaveFile(int* pnFileSize)
     char szFileName[0x1F4];
     D2_ASSERT(gszClientCharName[0], 0x1EB);
     FOG_GetSavePath(szSavePath, 0x400);
-    sprintf(szFileName, gszSavePathFormat_006D4230, szSavePath, gszClientCharName);
+    sprintf(szFileName, "%s%s.d2s", szSavePath, gszClientCharName);
     _iobuf* pFile = fopen(szFileName, gszFileModeRb);
     if (!pFile)
         return 0;
@@ -193,6 +193,12 @@ void __fastcall MSG_SetProgress(int nValue, int nDivisor)
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long nMilliseconds); // 0x006CC258
 
 void __fastcall UI_DrawLoadingScreen(int nArg); // 0x004565E0
+
+// 0x00478150
+int __cdecl DLIGHTMAP_GetProgress()
+{
+    return gnProgress;
+}
 
 // 0x00478160
 void __fastcall MSG_ShowProgressSteps(int nDone, int nTotal)
