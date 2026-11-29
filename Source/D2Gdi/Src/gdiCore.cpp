@@ -461,8 +461,8 @@ int __fastcall GDICORE_CreateSurface(int nValue, int nArg)
     tLogPalette.palNumEntries = 0x100;
     memset(tLogPalette.palPalEntry, 0, sizeof(tLogPalette.palPalEntry));
     ghPalette = CreatePalette(&tLogPalette);
-    sub_006C8930_Init();
-    sub_006C82D0_Apply(nArg);
+    GDICORE_CreateGraphicFont();
+    GDICORE_SetResolution(nArg);
     return 1;
 }
 
@@ -598,7 +598,7 @@ int __fastcall GDICORE_ChangeRes(int nUnused, int nMode)
     gpSurfaceBits = 0;
     gpBufferFuncs_007C914C->pfnSetBuffer(0, 0, 0, 0);
     GDICORE_CreateBackBuffer(nMode);
-    sub_006C82D0_Apply(nMode);
+    GDICORE_SetResolution(nMode);
     return 1;
 }
 
