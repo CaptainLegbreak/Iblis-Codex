@@ -608,6 +608,8 @@ Note for item 3, from lane 2: in inv_0048BC10 and inv_0048DD90 (lane 4's), the g
 
 ## Merge log (newest first)
 
+#535 (j288, 04:00 PT): summoner-flags-2, tdis-d2ddraw-2, txt-shared (lane 1); fog-root, fog-src (lane 15); tdis-decls, assert-literals (lane 5); files-d2common-2, files-d2multi, files-d2multi-mixchar (lane 6); d2game-ai-names (lane 7); structs-d2cmp-lru, -hash, structs-d2multi, structs-renderers (lane 9); diffid-d2client-root-2, -ui-2 (lane 11); bulkrename-modules-2 (lane 12). VERIFIED tree 2a476d906, Game.exe identical, 0 not all equal. Audit: no count rose.
+
 #534 (j287, 02:38 PT): common-txt-copies, game-views (lane 1); client-dead-structs, -2, hotkey-slots (lane 13); joins-531 (lane 2); tdis-player (lane 5); files-d2game-5, split-d2hell (lane 6); d2game-exports, items-sockets, lane5-handovers (lane 7); structs-d2launch-2, structs-d2sound (lane 9); data-names-3 (lane 11); bulkrename-d2client-rest-2 (lane 12). VERIFIED tree 7b69092af, Game.exe identical, 0 not all equal. Audit: no count rose.
 
 #533 (j286, 02:15 PT): lane 8's winctl-alltest alone (D2Win controls derive from D2WinControlStrc; lane 9's two commits inside). VERIFIED tree 29aba3f0a, Game.exe identical, 0 not all equal. Audit: no count rose (pointer casts 4887 -> 4849). With the other twenty branches of j286 it made D2Win/Src/D2Comp.cpp NOT_ALL_EQUAL; those go in j287 on #533, and whichever flips D2Comp.cpp is held.
