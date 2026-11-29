@@ -56,7 +56,7 @@ struct D2CoordStrc;
 struct D2DataTablesStrc;
 
 
-void __fastcall FOG_FreeServerMemory(D2PoolSystemStrc* pMemPool, void* pMemory, const char* szFile, int nLine, int n0); // 0x0040B480
+int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char* szFile, int nLine, int n0); // 0x0040B480
 
 
 void __fastcall PLRINTRO_Destroy(D2GameStrc* pGame, D2PlrIntroStrc* pPlayerIntro); // 0x00572620
@@ -142,7 +142,7 @@ static void PLAYER_FreePartyLifeList(D2GameStrc* pGame, D2PlayerDataStrc* pPlaye
     while (pNode)
     {
         D2LifeSyncStrc* pNext = pNode->pNext;
-        FOG_FreeServerMemory(pGame->pMemoryPool, pNode, ".\\PLAYER\\Player.cpp", 43, 0);
+        FOG_FreePool(pGame->pMemoryPool, pNode, ".\\PLAYER\\Player.cpp", 43, 0);
         pNode = pNext;
     }
     pPlayerData->pPartyLifeList = 0;
