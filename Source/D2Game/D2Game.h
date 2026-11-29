@@ -92,7 +92,7 @@ struct tagRECT;
 D2ActiveRoomStrc* __stdcall DUNGEON_FindActSpawnLocation(D2DrlgActStrc* ptAct, int nLevelId, int nTileIndex, int* pX, int* pY); // 0x00619E50
 D2AnimSeqTxt* __stdcall DATATBLS_GetMonSeqTxtRecordFromUnit(D2UnitStrc* pUnit); // 0x006633B0
 D2ArenaTxt* __fastcall DATATBLS_GetArenaTxtRecord(int nArenaType); // 0x00664AB0
-D2ClientStrc* __fastcall sub_00539070_GetClientList(D2GameStrc* pGame); // 0x00539070
+D2ClientStrc* __fastcall CLIENTS_GetFirstClient(D2GameStrc* pGame); // 0x00539070
 D2CubeMainTxt* __stdcall DATATBLS_GetCubemainTxtRecord(int nIndex); // 0x0066A1B0
 D2GameStrc* __cdecl sub_0052F6E0_LockFirstGame(); // 0x0052F6E0
 D2GameStrc* __fastcall GAME_GetGameByClientId(int nClientId); // 0x0052FEE0
@@ -459,7 +459,7 @@ void __fastcall SUNIT_ResetRecurringModeChangeEvent(D2GameStrc* pGame, D2UnitStr
 void __fastcall SUNIT_SetTimerOnUnit(D2UnitStrc* pUnit, D2EventTimerStrc* pTimer); // 0x00553970
 int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char* szFile, int nLine, int n0); // 0x0040B480
 void __fastcall GAME_RemoveUnit(D2UnitStrc*,D2GameStrc*); // 0x0052E050
-void __fastcall sub_00539230_SetWeaponSwitch(D2ClientStrc*, unsigned char); // 0x00539230
+void __fastcall CLIENTS_SetWeaponSwitch(D2ClientStrc* pClient, unsigned char bSwitchWeapon); // 0x00539230
 void __fastcall D2GAME_PACKETS_SendGameExit(int nClientId); // 0x0053B240
 void __fastcall D2GAME_EVENTS_Delete(D2GameStrc*,D2UnitStrc*,int,int); // 0x00540E60
 extern "C" __declspec(dllexport) void __fastcall OBJRGN_IncreaseHealingShrineCount(D2GameStrc* pGame, int nLevelId); // 0x00547390

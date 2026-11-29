@@ -471,8 +471,7 @@ struct D2StormHashTable0052E650Strc
 };
 
 
-void __fastcall CLIENTS_GetGuildEmblem(D2ClientStrc*, unsigned char*, unsigned char*, unsigned char*); // 0x00539190
-
+void __fastcall CLIENTS_GetGuildEmblem(D2ClientStrc* pClient, unsigned char* pBgColor, unsigned char* pFgColor, unsigned char* pEmblem); // 0x00539190
 struct D2StormSlotLink00530600Strc
 {
     D2StormSlotLink00530600Strc* m_prevlink;
@@ -2874,7 +2873,7 @@ void __fastcall SrvEndGame(int nClientId, int bSendLeaveMessage)
                 break;
             }
 
-            pClient = sub_00539070_GetClientList(pGame);
+            pClient = CLIENTS_GetFirstClient(pGame);
             if (!pClient)
             {
                 break;

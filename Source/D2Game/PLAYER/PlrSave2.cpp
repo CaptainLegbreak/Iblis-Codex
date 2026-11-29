@@ -115,8 +115,7 @@ extern "C" long __cdecl _time32(long* pTime); // 0x006850E6
 extern D2DataTablesStrc* sgptDataTables; // 0x00744304
 
 
-void __fastcall CLIENTS_GetGuildEmblem(D2ClientStrc* pClient, unsigned char* pBackgroundColor, unsigned char* pForegroundColor, unsigned char* pEmblemType); // 0x00539190
-
+void __fastcall CLIENTS_GetGuildEmblem(D2ClientStrc* pClient, unsigned char* pBgColor, unsigned char* pFgColor, unsigned char* pEmblem); // 0x00539190
 #include "D2GameFuncs.h"
 #include "FogApi2.h"
 #include "D2ClientApi.h"
@@ -290,8 +289,7 @@ void __fastcall CLIENTS_SetCreateTime(D2ClientStrc*, unsigned int); // 0x0053876
 
 void __fastcall PLRSAVE2_UnpackWord(unsigned int* pRaw, int* pId, int* pFlag, int* pCount); // 0x00569EC0
 
-void __fastcall CLIENTS_SetGuildEmblem(D2ClientStrc*, unsigned char, unsigned char, unsigned char); // 0x005391C0
-
+void __fastcall CLIENTS_SetGuildEmblem(D2ClientStrc* pClient, unsigned char nBgColor, unsigned char nFgColor, unsigned char nEmblem); // 0x005391C0
 struct D2CorpseStrc;
 
 struct D2CorpseSaveStrc
@@ -1193,7 +1191,7 @@ int __fastcall PLRSAVE2_ReadSaveHeader(D2GameStrc* pGame, D2ClientStrc* pClient,
         *ppSection = pNext;
         return 2;
     }
-    sub_00539230_SetWeaponSwitch(pClient, pHeader->dwWeaponSwitch & 1);
+    CLIENTS_SetWeaponSwitch(pClient, pHeader->dwWeaponSwitch & 1);
     CLIENTS_SetFlags(pClient, (unsigned short)pHeader->dwSaveFlags);
     CLIENTS_SetCreateTime(pClient, pHeader->dwCreateTime);
     unsigned char nAct = pHeader->nTown[pGame->nDifficulty];

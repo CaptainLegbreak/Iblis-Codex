@@ -1128,9 +1128,7 @@ void __fastcall ACT5Q2_OnWussieActivated(D2GameStrc* pGame, D2UnitStrc* pUnit, D
     QUESTS_UnitIterate(pQuestData, 5, 0, ACT5Q2_UnitIterate_StatusCyclerEx, 1);
 }
 
-D2ClientStrc* __fastcall sub_00539070_GetFirstClient(D2GameStrc* pGame); // 0x00539070
-
-
+D2ClientStrc* __fastcall CLIENTS_GetFirstClient(D2GameStrc* pGame); // 0x00539070
 // 0x00588E10
 int __fastcall ACT5Q2_IsMonsterNearby(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pDefault)
 {
@@ -1138,7 +1136,7 @@ int __fastcall ACT5Q2_IsMonsterNearby(D2GameStrc* pGame, D2UnitStrc* pUnit, D2Un
     {
         if (pGame->nGameType == 3)
         {
-            D2ClientStrc* pClient = sub_00539070_GetFirstClient(pGame);
+            D2ClientStrc* pClient = CLIENTS_GetFirstClient(pGame);
             if (pClient)
             {
                 pUnit = CLIENTS_GetPlayerFromClient(pClient, 0);

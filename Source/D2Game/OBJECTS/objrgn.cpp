@@ -360,9 +360,7 @@ extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void); // 0
 extern "C" void _ReadWriteBarrier(void);
 
 
-void __fastcall CLIENTS_GetGuildEmblem(D2ClientStrc*, unsigned char*, unsigned char*, unsigned char*); // 0x00539190
-
-
+void __fastcall CLIENTS_GetGuildEmblem(D2ClientStrc* pClient, unsigned char* pBgColor, unsigned char* pFgColor, unsigned char* pEmblem); // 0x00539190
 extern int gdwGlobal_00882D14; // 0x00882D14
 
 

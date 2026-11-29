@@ -193,7 +193,7 @@ inline int CLIENTS_GetUnitYInline(D2UnitStrc* pUnit)
 }
 
 // 0x005A4EE0
-extern "C" __declspec(dllexport) int __fastcall MONSTERMODE_IsMonster(D2UnitStrc* pUnit) {
+int __fastcall MONSTERMODE_IsMonster(D2UnitStrc* pUnit) {
     if (pUnit) {
         int nType = pUnit->dwUnitType;
         if (nType == 1) {

@@ -305,13 +305,13 @@ void __fastcall AIGENERAL_FreeAllAiCommands(D2GameStrc* pGame, D2UnitStrc* pUnit
 }
 
 // 0x0058EE80
-extern "C" __declspec(dllexport) unsigned int __fastcall AIGENERAL_GetCurrentAiCommandFromUnit(D2UnitStrc* pUnit) {
+D2AiCmdStrc* __fastcall AIGENERAL_GetCurrentAiCommandFromUnit(D2UnitStrc* pUnit) {
     D2MonsterDataStrc* pData = (pUnit && pUnit->dwUnitType == UNIT_MONSTER) ? pUnit->pMonsterData : 0;
     D2AiControlStrc* pAiControl = pData ? pData->pAiControl : 0;
     if (!pAiControl) {
         return 0;
     }
-    return (unsigned int)pAiControl->pCurrentCmd;
+    return pAiControl->pCurrentCmd;
 }
 
 // 0x0058EEA0
@@ -449,14 +449,14 @@ D2AiCmdStrc* __fastcall AIGENERAL_SetCurrentAiCommand(D2GameStrc* pGame, D2UnitS
 }
 
 // 0x0058F000
-extern "C" __declspec(dllexport) unsigned int* __stdcall AIGENERAL_GetMapAiFromUnit(D2UnitStrc* pUnit) {
+D2MapAIStrc** __stdcall AIGENERAL_GetMapAiFromUnit(D2UnitStrc* pUnit) {
     D2AiControlStrc* pAiControl;
     if (pUnit && pUnit->dwUnitType == UNIT_MONSTER && pUnit->pMonsterData) {
         pAiControl = pUnit->pMonsterData->pAiControl;
     } else {
         pAiControl = 0;
     }
-    return (unsigned int*)&pAiControl->pMapAi;
+    return &pAiControl->pMapAi;
 }
 
 // 0x0058F030

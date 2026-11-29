@@ -40410,7 +40410,7 @@
     {
      "va": "0x00538410",
      "length": 194,
-     "name": "?CLIENTS_SendUnitIfOutsideAdjacentRooms@@YIXPAUClient@@PAUUnit@@@Z"
+     "name": "?CLIENTS_SendUnitIfOutsideAdjacentRooms@@YIXPAUD2ClientStrc@@PAUD2UnitStrc@@@Z"
     },
     {
      "va": "0x005384E0",
@@ -40460,7 +40460,7 @@
     {
      "va": "0x00538650",
      "length": 27,
-     "name": "@CLIENTS_ToggleFlag@12"
+     "name": "?CLIENTS_ToggleFlag@@YIXPAUD2ClientStrc@@GH@Z"
     },
     {
      "va": "0x00538670",
@@ -40598,12 +40598,12 @@
     {
      "va": "0x00539070",
      "length": 7,
-     "name": "@CLIENTS_GetFirstClient@4"
+     "name": "?CLIENTS_GetFirstClient@@YIPAUD2ClientStrc@@PAUD2GameStrc@@@Z"
     },
     {
      "va": "0x00539080",
      "length": 7,
-     "name": "@CLIENTS_GetNext@4"
+     "name": "?CLIENTS_GetNext@@YIPAUD2ClientStrc@@PAU1@@Z"
     },
     {
      "va": "0x00539090",
@@ -40623,42 +40623,42 @@
     {
      "va": "0x00539110",
      "length": 8,
-     "name": "@CLIENTS_GetGuildFlags@4"
+     "name": "?CLIENTS_GetGuildFlags@@YIGPAUD2ClientStrc@@@Z"
     },
     {
      "va": "0x00539120",
      "length": 8,
-     "name": "@CLIENTS_SetGuildFlags@8"
+     "name": "?CLIENTS_SetGuildFlags@@YIXPAUD2ClientStrc@@G@Z"
     },
     {
      "va": "0x00539130",
      "length": 9,
-     "name": "@CLIENTS_GetGuildTag@8"
+     "name": "?CLIENTS_GetGuildTag@@YIXPAUD2ClientStrc@@PAI@Z"
     },
     {
      "va": "0x00539140",
      "length": 9,
-     "name": "@CLIENTS_SetGuildTag@8"
+     "name": "?CLIENTS_SetGuildTag@@YIXPAUD2ClientStrc@@PBI@Z"
     },
     {
      "va": "0x00539150",
      "length": 21,
-     "name": "@CLIENTS_GetGuildName@8"
+     "name": "?CLIENTS_GetGuildName@@YIXPAUD2ClientStrc@@PAD@Z"
     },
     {
      "va": "0x00539170",
      "length": 30,
-     "name": "@CLIENTS_SetGuildName@8"
+     "name": "?CLIENTS_SetGuildName@@YIXPAUD2ClientStrc@@PBD@Z"
     },
     {
      "va": "0x00539190",
      "length": 37,
-     "name": "@CLIENTS_GetGuildEmblem@16"
+     "name": "?CLIENTS_GetGuildEmblem@@YIXPAUD2ClientStrc@@PAE11@Z"
     },
     {
      "va": "0x005391C0",
      "length": 31,
-     "name": "@CLIENTS_SetGuildEmblem@16"
+     "name": "?CLIENTS_SetGuildEmblem@@YIXPAUD2ClientStrc@@EEE@Z"
     },
     {
      "va": "0x005391E0",
@@ -40668,17 +40668,17 @@
     {
      "va": "0x00539210",
      "length": 7,
-     "name": "@CLIENTS_GetExperienceLoss@4"
+     "name": "?CLIENTS_GetExperienceLoss@@YIHPAUD2ClientStrc@@@Z"
     },
     {
      "va": "0x00539220",
      "length": 7,
-     "name": "@CLIENTS_GetWeaponSwitch@4"
+     "name": "?CLIENTS_GetWeaponSwitch@@YIEPAUD2ClientStrc@@@Z"
     },
     {
      "va": "0x00539230",
      "length": 7,
-     "name": "@CLIENTS_SetWeaponSwitch@8"
+     "name": "?CLIENTS_SetWeaponSwitch@@YIXPAUD2ClientStrc@@E@Z"
     },
     {
      "va": "0x00539240",
@@ -40698,12 +40698,12 @@
     {
      "va": "0x005392D0",
      "length": 7,
-     "name": "@CLIENTS_PacketDataList_GetTail@4"
+     "name": "?CLIENTS_PacketDataList_GetTail@@YIPAUD2PacketDataStrc@@PAUD2ClientStrc@@@Z"
     },
     {
      "va": "0x005392E0",
      "length": 7,
-     "name": "@CLIENTS_PacketDataList_GetHead@4"
+     "name": "?CLIENTS_PacketDataList_GetHead@@YIPAUD2PacketDataStrc@@PAUD2ClientStrc@@@Z"
     },
     {
      "va": "0x005392F0",
@@ -42179,7 +42179,7 @@
     {
      "va": "0x00541860",
      "length": 23,
-     "name": "@AIGENERAL_GetAiControlFromUnit@4"
+     "name": "?AIGENERAL_GetAiControlFromUnit@@YIPAUD2AiControlStrc@@PAUD2UnitStrc@@@Z"
     }
    ]
   },
@@ -49458,7 +49458,7 @@
     {
      "va": "0x0058EE80",
      "length": 30,
-     "name": "@AIGENERAL_GetCurrentAiCommandFromUnit@4"
+     "name": "?AIGENERAL_GetCurrentAiCommandFromUnit@@YIPAUD2AiCmdStrc@@PAUD2UnitStrc@@@Z"
     },
     {
      "va": "0x0058EEA0",
@@ -49482,7 +49482,7 @@
     {
      "va": "0x0058F000",
      "length": 43,
-     "name": "_AIGENERAL_GetMapAiFromUnit@4"
+     "name": "?AIGENERAL_GetMapAiFromUnit@@YGPAPAUD2MapAIStrc@@PAUD2UnitStrc@@@Z"
     },
     {
      "va": "0x0058F030",
@@ -52962,7 +52962,7 @@
     {
      "va": "0x005A4EE0",
      "length": 15,
-     "name": "@MONSTERMODE_IsMonster@4"
+     "name": "?MONSTERMODE_IsMonster@@YIHPAUD2UnitStrc@@@Z"
     },
     {
      "va": "0x005A4EF0",
@@ -68304,7 +68304,7 @@
     {
      "va": "0x006492A0",
      "length": 29,
-     "name": "_sub_006492A0@16"
+     "name": "?PATH_ComputeSquaredDistance@@YGHHHHH@Z"
     },
     {
      "va": "0x006492C0",
