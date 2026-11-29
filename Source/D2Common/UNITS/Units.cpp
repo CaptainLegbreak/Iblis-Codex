@@ -3035,7 +3035,7 @@ int __stdcall UNITS_IsInMovingMode(D2UnitStrc* hUnit)
 
         case MONMODE_SKILL1:
         case MONMODE_SKILL2:
-            return MONSTERS_GetBaseIdFromMonsterId(CUNIT_GetMonsterBaseId(hUnit)) == MONSTER_VULTURE1;
+            return CUNIT_ValidateMonsterId(CUNIT_GetMonsterBaseId(hUnit)) == MONSTER_VULTURE1;
 
         default:
             return 0;

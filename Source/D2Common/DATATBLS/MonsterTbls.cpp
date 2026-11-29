@@ -580,7 +580,7 @@ int __fastcall DATATBLS_CheckNestedMonsterTypes(int nMonType1, int nMonType2);
 
 extern "C" const char gszTxtField_gold[]; // 0x006DCD90
 
-extern "C" const char gszField_006D9060[]; // 0x006D9060
+extern "C" const char gszTxtField_end[]; // 0x006D9060
 
 
 int gnTreasureClassItemTypes; // 0x0096D4B0
@@ -2177,7 +2177,7 @@ void __fastcall DATATBLS_LoadHirelingTxt(void* hArchive)
         { FIELD_TEXT("torso"), 2, 0, 0x6C, 0 },
         { FIELD_TEXT("weapon"), 2, 0, 0x70, 0 },
         { FIELD_TEXT("shield"), 2, 0, 0x74, 0 },
-        { FIELD_TEXT(gszField_006D9060), 0, 0, 0x0, 0 },
+        { FIELD_TEXT(gszTxtField_end), 0, 0, 0x0, 0 },
     };
     sgtDataTables.pHirelingTxt = (D2HirelingTxt*)DATATBLS_CompileTxt(hArchive, FIELD_TEXT("hireling"), pTbl, &sgtDataTables.nHirelingTxtRecordCount, sizeof(D2HirelingTxt));
     for (int i = 0; i < 256; ++i)
