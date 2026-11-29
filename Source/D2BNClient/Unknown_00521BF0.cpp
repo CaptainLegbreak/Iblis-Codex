@@ -401,7 +401,7 @@ struct D2CipherKeyView {
  void Init(int); // 0x00522C30
 };
 
-void __fastcall sub_005241C0_GetDigest(int,void*); // 0x005241C0
+void __fastcall BSHA_GetDigest(int,void*); // 0x005241C0
 
 static unsigned int BNDOWNLOAD_CountTerminatedBytes(unsigned int maxLength, unsigned int length, const unsigned char* data); // 0x00523280
 
@@ -572,8 +572,8 @@ void __fastcall BNDOWNLOAD_FillRandomBytes(char* szBuffer, int nSize)
 // 0x00522C20
 void __cdecl BNDOWNLOAD_ClearCryptState()
 {
-    sub_00524740_ClearKeySchedules();
-    sub_005241A0_ClearHashContexts();
+    IDEA_ClearKeySchedules();
+    BSHA_ClearContexts();
 }
 
 // 0x00522C30
@@ -605,9 +605,9 @@ void __fastcall BNDOWNLOAD_InitCipherKeys(const char* szKey, int nUnused, volati
         ++j;
     }
 
-    sub_00524280_InitHashContext(0);
-    sub_00524200_HashBlock(0, abBlock, (unsigned int*)abDigest);
-    sub_005241A0_ClearHashContexts();
+    BSHA_InitContext(0);
+    BSHA_HashBlock(0, abBlock, (unsigned int*)abDigest);
+    BSHA_ClearContexts();
 
     for (unsigned int i = 0; i < 0x70; ++i)
     {
@@ -616,9 +616,9 @@ void __fastcall BNDOWNLOAD_InitCipherKeys(const char* szKey, int nUnused, volati
 
     for (int i = 0; i < 3; ++i)
     {
-        sub_00524780_SetKey(i, bEncrypt, (const D2IdeaUserKeyStrc*)&abRandom[i * 16]);
-        sub_00524280_InitHashContext(i);
-        sub_00524200_HashBlock(i, &abRandom[0x30], 0);
+        IDEA_SetKey(i, bEncrypt, (const D2IdeaUserKeyStrc*)&abRandom[i * 16]);
+        BSHA_InitContext(i);
+        BSHA_HashBlock(i, &abRandom[0x30], 0);
     }
 }
 
@@ -639,27 +639,27 @@ unsigned int __fastcall BNDOWNLOAD_DecryptData(unsigned char* data,unsigned int 
  int blockIndex=0;
  while(remaining){
   memcpy(buffers.input,data,64);
-  sub_005241C0_GetDigest(0,digest);
+  BSHA_GetDigest(0,digest);
   if(!(blockIndex&7)){
-   for(int i=0;i<64;i+=8)sub_00524760_CipherBlock(0,(const unsigned short*)&buffers.input[i],(unsigned short*)&buffers.output[i]);
+   for(int i=0;i<64;i+=8)IDEA_CipherBlock(0,(const unsigned short*)&buffers.input[i],(unsigned short*)&buffers.output[i]);
   }else memcpy(buffers.output,buffers.input,64);
   for(int i=0;i<64;++i)buffers.input[i]=buffers.output[i]-digest[(63-i)%20];
-  if(!(blockIndex&15))sub_00524200_HashBlock(0,buffers.input,0);
+  if(!(blockIndex&15))BSHA_HashBlock(0,buffers.input,0);
   ++blockIndex;
   memcpy(data,buffers.input,64);
   remaining-=64;
   data+=64;
  }
  if(data[4]>0){
-  sub_00524740_ClearKeySchedules();sub_005241A0_ClearHashContexts();return 0;
+  IDEA_ClearKeySchedules();BSHA_ClearContexts();return 0;
  }
- sub_005241C0_GetDigest(0,digest);
+ BSHA_GetDigest(0,digest);
  if(*(unsigned int*)data!=*(unsigned int*)digest){
-  sub_00524740_ClearKeySchedules();sub_005241A0_ClearHashContexts();return 0;
+  IDEA_ClearKeySchedules();BSHA_ClearContexts();return 0;
  }
  size+=data[5];
  size-=64;
- sub_00524740_ClearKeySchedules();sub_005241A0_ClearHashContexts();return size;
+ IDEA_ClearKeySchedules();BSHA_ClearContexts();return size;
 }
 
 // 0x00523020
@@ -699,9 +699,9 @@ void __fastcall BNDOWNLOAD_EncodeData(unsigned char* pData, unsigned int nSize, 
         if (nChunk < 0x40)
             memset(&aaBlocks[0][nChunk], 0, 0x40 - nChunk);
 
-        sub_005241C0_GetDigest(0, (unsigned int*)abDigest);
+        BSHA_GetDigest(0, (unsigned int*)abDigest);
         if (!(nBlock & 0xF))
-            sub_00524200_HashBlock(0, aaBlocks[0], 0);
+            BSHA_HashBlock(0, aaBlocks[0], 0);
 
         for (int i = 0; i < 0x40; ++i)
             aaBlocks[1][i] = abDigest[(unsigned int)(0x3F - i) % 20] + aaBlocks[0][i];
@@ -709,7 +709,7 @@ void __fastcall BNDOWNLOAD_EncodeData(unsigned char* pData, unsigned int nSize, 
         if (!(nBlock & 7))
         {
             for (int i = 0; i < 0x40; i += 8)
-                sub_00524760_CipherBlock(0, (unsigned short*)&aaBlocks[1][i], (unsigned short*)&aaBlocks[0][i]);
+                IDEA_CipherBlock(0, (unsigned short*)&aaBlocks[1][i], (unsigned short*)&aaBlocks[0][i]);
         }
         else
         {
@@ -722,15 +722,15 @@ void __fastcall BNDOWNLOAD_EncodeData(unsigned char* pData, unsigned int nSize, 
         ++nBlock;
     }
 
-    sub_005241C0_GetDigest(0, (unsigned int*)abFinalDigest);
+    BSHA_GetDigest(0, (unsigned int*)abFinalDigest);
     D2EncodedTrailerStrc* pTrailer = (D2EncodedTrailerStrc*)pData;
     pTrailer->nDigest = *(unsigned int*)abFinalDigest;
     pTrailer->nReserved = 0;
     pTrailer->nLastBlockSize = (unsigned char)nChunk;
     pTrailer->wReserved = 0;
 
-    sub_00524740_ClearKeySchedules();
-    sub_005241A0_ClearHashContexts();
+    IDEA_ClearKeySchedules();
+    BSHA_ClearContexts();
 }
 
 // 0x00523280

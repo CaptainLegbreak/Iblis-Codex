@@ -5,13 +5,13 @@ struct D2IdeaUserKeyStrc;
 
 void __cdecl sub_00521B50_ReseedLogin(); // 0x00521B50
 void __cdecl sub_00521B90_ClearSrpState(); // 0x00521B90
-void __cdecl sub_005241A0_ClearHashContexts(); // 0x005241A0
-void __fastcall sub_005241C0_GetDigest(int nIndex, unsigned int* pDigest); // 0x005241C0
-void __fastcall sub_00524200_HashBlock(int nIndex, const void* pBlock, unsigned int* pDigest); // 0x00524200
-void __fastcall sub_00524280_InitHashContext(int nIndex); // 0x00524280
-void __cdecl sub_00524740_ClearKeySchedules(); // 0x00524740
-void __fastcall sub_00524760_CipherBlock(int nIndex, const unsigned short* pIn, unsigned short* pOut); // 0x00524760
-void __fastcall sub_00524780_SetKey(int nIndex, int bEncrypt, const D2IdeaUserKeyStrc* pUserKey); // 0x00524780
+void __cdecl BSHA_ClearContexts(); // 0x005241A0
+void __fastcall BSHA_GetDigest(int nIndex, unsigned int* pDigest); // 0x005241C0
+void __fastcall BSHA_HashBlock(int nIndex, const void* pBlock, unsigned int* pDigest); // 0x00524200
+void __fastcall BSHA_InitContext(int nIndex); // 0x00524280
+void __cdecl IDEA_ClearKeySchedules(); // 0x00524740
+void __fastcall IDEA_CipherBlock(int nIndex, const unsigned short* pIn, unsigned short* pOut); // 0x00524760
+void __fastcall IDEA_SetKey(int nIndex, int bEncrypt, const D2IdeaUserKeyStrc* pUserKey); // 0x00524780
 void* __fastcall BIGNUM_FromUnsigned(unsigned int nValue); // 0x0052A240
 void* __fastcall BIGNUM_FromBinary(const void* pData, unsigned int nSize); // 0x0052A270
 unsigned int __fastcall BIGNUM_ToBinary(void* hBig, void* pBuffer, unsigned int nSize); // 0x0052A2A0

@@ -43,7 +43,7 @@ extern D2IdeaKeyScheduleStrc gaIdeaKeySchedules[]; // 0x00882878
 
 extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize);
 
-void __stdcall sub_00523AF0_HashTransform(D2BnHashCtxStrc* pCtx); // 0x00523AF0
+void __stdcall BSHA_Transform(D2BnHashCtxStrc* pCtx); // 0x00523AF0
 
 typedef unsigned int D2IdeaUInt16;
 
@@ -67,7 +67,7 @@ static inline D2IdeaUInt16 IdeaMul(D2IdeaUInt16 a, D2IdeaUInt16 b)
     return 1 - b;
 }
 
-void __fastcall sub_00524780_SetKey(int nIndex, int bEncrypt, const D2IdeaUserKeyStrc* pUserKey); // 0x00524780
+void __fastcall IDEA_SetKey(int nIndex, int bEncrypt, const D2IdeaUserKeyStrc* pUserKey); // 0x00524780
 
 #include "gen/data/Source/Bnclient/Unknown_00520DC0.inc"
 
@@ -87,13 +87,13 @@ long __stdcall sub_M106_Emit_0051DC70(long* pTime)
 }
 
 // 0x005241A0
-void __cdecl sub_005241A0_ClearHashContexts()
+void __cdecl BSHA_ClearContexts()
 {
     memset(gatBnHashCtx, 0, sizeof(D2BnHashCtxStrc) * 3);
 }
 
 // 0x005241C0
-void __fastcall sub_005241C0_GetDigest(int nIndex, unsigned int* pDigest)
+void __fastcall BSHA_GetDigest(int nIndex, unsigned int* pDigest)
 {
     if (pDigest)
     {
@@ -103,7 +103,7 @@ void __fastcall sub_005241C0_GetDigest(int nIndex, unsigned int* pDigest)
 }
 
 // 0x00524200
-void __fastcall sub_00524200_HashBlock(int nIndex, const void* pBlock, unsigned int* pDigest)
+void __fastcall BSHA_HashBlock(int nIndex, const void* pBlock, unsigned int* pDigest)
 {
     D2BnHashCtxStrc* pCtx = &gatBnHashCtx[nIndex];
     const int nOld = pCtx->nBitCountLo;
@@ -112,7 +112,7 @@ void __fastcall sub_00524200_HashBlock(int nIndex, const void* pBlock, unsigned 
         ++pCtx->nBitCountHi;
     pCtx->nBitCountLo = nNew;
     memcpy(pCtx->aBlock, pBlock, sizeof(pCtx->aBlock));
-    sub_00523AF0_HashTransform(pCtx);
+    BSHA_Transform(pCtx);
     if (pDigest)
     {
         for (int i = 0; i < 5; ++i)
@@ -121,7 +121,7 @@ void __fastcall sub_00524200_HashBlock(int nIndex, const void* pBlock, unsigned 
 }
 
 // 0x00524280
-void __fastcall sub_00524280_InitHashContext(int nIndex)
+void __fastcall BSHA_InitContext(int nIndex)
 {
     D2BnHashCtxStrc* pCtx = &gatBnHashCtx[nIndex];
     pCtx->aState[0] = 0x67452301;
@@ -134,7 +134,7 @@ void __fastcall sub_00524280_InitHashContext(int nIndex)
 }
 
 // 0x005242C0
-D2IdeaUInt16 __fastcall sub_005242C0_IdeaMul(D2IdeaUInt16 a, D2IdeaUInt16 b)
+D2IdeaUInt16 __fastcall IDEA_Mul(D2IdeaUInt16 a, D2IdeaUInt16 b)
 {
     if (a)
     {
@@ -151,7 +151,7 @@ D2IdeaUInt16 __fastcall sub_005242C0_IdeaMul(D2IdeaUInt16 a, D2IdeaUInt16 b)
 }
 
 // 0x005242F0
-unsigned int __fastcall sub_005242F0_MulInv(unsigned int x)
+unsigned int __fastcall IDEA_MulInv(unsigned int x)
 {
     if (x <= 1)
         return x;
@@ -176,7 +176,7 @@ unsigned int __fastcall sub_005242F0_MulInv(unsigned int x)
 }
 
 // 0x00524360
-void __fastcall sub_00524360_ExpandKey(const D2IdeaUserKeyStrc* pUserKey, D2IdeaKeyScheduleStrc* pSchedule)
+void __fastcall IDEA_ExpandKey(const D2IdeaUserKeyStrc* pUserKey, D2IdeaKeyScheduleStrc* pSchedule)
 {
     const unsigned short* pKey = (const unsigned short*)pUserKey->aKey;
     unsigned short* pEK = pSchedule->aKey;
@@ -193,7 +193,7 @@ void __fastcall sub_00524360_ExpandKey(const D2IdeaUserKeyStrc* pUserKey, D2Idea
 }
 
 // 0x005243E0
-void __fastcall sub_005243E0_InvertKey(const D2IdeaWord16* pEK, D2IdeaWord16* pDK)
+void __fastcall IDEA_InvertKey(const D2IdeaWord16* pEK, D2IdeaWord16* pDK)
 {
     D2IdeaUInt16 u1;
     D2IdeaUInt16 u2;
@@ -203,10 +203,10 @@ void __fastcall sub_005243E0_InvertKey(const D2IdeaWord16* pEK, D2IdeaWord16* pD
     const D2IdeaUInt16 t1 = *pEK++;
     const D2IdeaUInt16 t2 = -*pEK++;
     const D2IdeaUInt16 t3 = -*pEK++;
-    *--p = sub_005242F0_MulInv(*pEK++);
+    *--p = IDEA_MulInv(*pEK++);
     *--p = t3;
     *--p = t2;
-    *--p = sub_005242F0_MulInv(t1);
+    *--p = IDEA_MulInv(t1);
     for (int j = 1; j < 8; j++)
     {
         u1 = *pEK++;
@@ -215,20 +215,20 @@ void __fastcall sub_005243E0_InvertKey(const D2IdeaWord16* pEK, D2IdeaWord16* pD
         u1 = *pEK++;
         u2 = -*pEK++;
         u3 = -*pEK++;
-        *--p = sub_005242F0_MulInv(*pEK++);
+        *--p = IDEA_MulInv(*pEK++);
         *--p = u2;
         *--p = u3;
-        *--p = sub_005242F0_MulInv(u1);
+        *--p = IDEA_MulInv(u1);
     }
     u1 = *pEK++;
     *--p = *pEK++;
     *--p = u1;
     u1 = *pEK++;
     u2 = -*pEK++;
-    *--p = sub_005242F0_MulInv(pEK[1]);
+    *--p = IDEA_MulInv(pEK[1]);
     *--p = -*pEK;
     *--p = u2;
-    *--p = sub_005242F0_MulInv(u1);
+    *--p = IDEA_MulInv(u1);
     int j;
     for (j = 0, p = aTemp; j < 52; j++)
     {
@@ -238,7 +238,7 @@ void __fastcall sub_005243E0_InvertKey(const D2IdeaWord16* pEK, D2IdeaWord16* pD
 }
 
 // 0x00524540
-void __fastcall sub_00524540_Cipher(const D2IdeaWord16* pIn, D2IdeaWord16* pOut, const D2IdeaWord16* pKey)
+void __fastcall IDEA_Cipher(const D2IdeaWord16* pIn, D2IdeaWord16* pOut, const D2IdeaWord16* pKey)
 {
     D2IdeaUInt16 x1, x2, x3, x4, t1, t2;
     int r = 8;
@@ -273,16 +273,16 @@ void __fastcall sub_00524540_Cipher(const D2IdeaWord16* pIn, D2IdeaWord16* pOut,
 }
 
 // 0x00524740
-void __cdecl sub_00524740_ClearKeySchedules()
+void __cdecl IDEA_ClearKeySchedules()
 {
     memset(gaIdeaKeySchedules, 0, sizeof(D2IdeaKeyScheduleStrc) * 3);
 }
 
 
 // 0x00524760
-void __fastcall sub_00524760_CipherBlock(int nIndex, const unsigned short* pIn, unsigned short* pOut)
+void __fastcall IDEA_CipherBlock(int nIndex, const unsigned short* pIn, unsigned short* pOut)
 {
-    sub_00524540_Cipher(pIn, pOut, gaIdeaKeySchedules[nIndex].aKey);
+    IDEA_Cipher(pIn, pOut, gaIdeaKeySchedules[nIndex].aKey);
 }
 
 static inline unsigned int sub_GetTerminatedLength(const unsigned char* pString, unsigned int nSize)
