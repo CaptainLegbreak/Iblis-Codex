@@ -826,7 +826,7 @@ void __fastcall DATATBLS_MonStatsSkillModeLinker(char* pSrc, void* pRecord, int 
     }
 
     pMonStatsTxtRecord->nSkillMode[nOffset] = 14;
-    pMonStatsTxtRecord->nSkillLevel[nOffset] = FOG_GetRowFromTxt(sgtDataTables.pMonSeqLinker, pSrc, 1);
+    pMonStatsTxtRecord->nSkillLevel[nOffset] = FOG_GetLinkIndex(sgtDataTables.pMonSeqLinker, pSrc, 1);
 }
 
 // 0x00651210
@@ -1634,7 +1634,7 @@ static int __stdcall DATATBLS_ParseTreasureClassItem(D2TCExRecordArgStrc tRecord
     }
 
     {
-        int nIndex = FOG_GetRowFromTxt(sgtDataTables.pTreasureClassExLinker, szItem, 0);
+        int nIndex = FOG_GetLinkIndex(sgtDataTables.pTreasureClassExLinker, szItem, 0);
         if (nIndex > 0)
         {
             pTCExInfo = DATATBLS_AddTreasureClassInfo(tRecord.pRecord);
@@ -1646,7 +1646,7 @@ static int __stdcall DATATBLS_ParseTreasureClassItem(D2TCExRecordArgStrc tRecord
             }
             DATATBLS_UpdateTreasureClassProbabilities(tRecord.pRecord, pTCExInfo, nProb, sgtDataTables.pTreasureClassEx[nIndex].nClassic == 0);
         }
-        else if (sgtDataTables.pUniqueItemsLinker && (nIndex = FOG_GetRowFromTxt(sgtDataTables.pUniqueItemsLinker, szItem, 0)) > 0)
+        else if (sgtDataTables.pUniqueItemsLinker && (nIndex = FOG_GetLinkIndex(sgtDataTables.pUniqueItemsLinker, szItem, 0)) > 0)
         {
             pTCExInfo = DATATBLS_AddTreasureClassInfo(tRecord.pRecord);
             int nUniqueItemId;
@@ -1656,7 +1656,7 @@ static int __stdcall DATATBLS_ParseTreasureClassItem(D2TCExRecordArgStrc tRecord
             pTCExInfo->nTxtRow = nIndex;
             DATATBLS_UpdateTreasureClassProbabilities(tRecord.pRecord, pTCExInfo, nProb, 1);
         }
-        else if (sgtDataTables.pSetItemsLinker && (nIndex = FOG_GetRowFromTxt(sgtDataTables.pSetItemsLinker, szItem, 0)) >= 0)
+        else if (sgtDataTables.pSetItemsLinker && (nIndex = FOG_GetLinkIndex(sgtDataTables.pSetItemsLinker, szItem, 0)) >= 0)
         {
             pTCExInfo = DATATBLS_AddTreasureClassInfo(tRecord.pRecord);
             int nSetItemId;
@@ -1852,7 +1852,7 @@ void __fastcall DATATBLS_FreeTreasureClassEx()
 // 0x00654DD0
 D2TCExShortStrc* __stdcall DATATBLS_GetTreasureClassExRecordFromName(char* szText)
 {
-    int nId = FOG_GetRowFromTxt(sgtDataTables.pTreasureClassExLinker, szText, 0);
+    int nId = FOG_GetLinkIndex(sgtDataTables.pTreasureClassExLinker, szText, 0);
     if (nId >= 0)
     {
         return &sgtDataTables.pTreasureClassEx[nId];
@@ -2777,7 +2777,7 @@ void __cdecl DATATBLS_InitChestTreasureClasses()
             {
                 SStrPrintf(szName, sizeof(szName), "Act %d%s Chest %s", nAct + 1, gaszDifficultySuffixes[nDifficulty], gaszChestNames[i]);
 
-                const int nId = FOG_GetRowFromTxt(sgtDataTables.pTreasureClassExLinker, szName, 0);
+                const int nId = FOG_GetLinkIndex(sgtDataTables.pTreasureClassExLinker, szName, 0);
                 sgtDataTables.pChestTreasureClasses[nDifficulty][nAct][i] = nId >= 0 ? &sgtDataTables.pTreasureClassEx[nId] : 0;
             }
         }
@@ -3074,7 +3074,7 @@ void __fastcall DATATBLS_MonPresetPlaceLinker(char* pSrc, D2MonPresetTxt* pRecor
 
         if (pSrc && *pSrc)
         {
-            nRow = FOG_GetRowFromTxt(sgtDataTables.pSuperUniquesLinker, pSrc, 0);
+            nRow = FOG_GetLinkIndex(sgtDataTables.pSuperUniquesLinker, pSrc, 0);
             if (nRow >= 0)
             {
                 pRecord->nType = 2;
@@ -3082,7 +3082,7 @@ void __fastcall DATATBLS_MonPresetPlaceLinker(char* pSrc, D2MonPresetTxt* pRecor
                 return;
             }
 
-            nRow = FOG_GetRowFromTxt(sgtDataTables.pMonStatsLinker, pSrc, 0);
+            nRow = FOG_GetLinkIndex(sgtDataTables.pMonStatsLinker, pSrc, 0);
             if (nRow >= 0)
             {
                 pRecord->nType = 1;
@@ -3090,7 +3090,7 @@ void __fastcall DATATBLS_MonPresetPlaceLinker(char* pSrc, D2MonPresetTxt* pRecor
                 return;
             }
 
-            nRow = FOG_GetRowFromTxt(sgtDataTables.pMonPlaceLinker, pSrc, 1);
+            nRow = FOG_GetLinkIndex(sgtDataTables.pMonPlaceLinker, pSrc, 1);
             if (nRow >= 0)
             {
                 pRecord->nType = 0;

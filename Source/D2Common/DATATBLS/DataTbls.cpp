@@ -570,7 +570,7 @@ int __fastcall DATATBLS_SkillsCalcParamCallback(char* szText, int* pResult, int 
         {
             if (sgtDataTables.pSkillsLinker)
             {
-                const int nRow = FOG_GetRowFromTxt(sgtDataTables.pSkillsLinker, szText, 0);
+                const int nRow = FOG_GetLinkIndex(sgtDataTables.pSkillsLinker, szText, 0);
                 if (nRow >= 0)
                 {
                     *pResult = 1;
@@ -586,7 +586,7 @@ int __fastcall DATATBLS_SkillsCalcParamCallback(char* szText, int* pResult, int 
         {
             if (sgtDataTables.pMissilesLinker)
             {
-                const int nRow = FOG_GetRowFromTxt(sgtDataTables.pMissilesLinker, szText, 0);
+                const int nRow = FOG_GetLinkIndex(sgtDataTables.pMissilesLinker, szText, 0);
                 if (nRow >= 0)
                 {
                     *pResult = 1;
@@ -602,7 +602,7 @@ int __fastcall DATATBLS_SkillsCalcParamCallback(char* szText, int* pResult, int 
         {
             if (sgtDataTables.pItemStatCostLinker)
             {
-                const int nRow = FOG_GetRowFromTxt(sgtDataTables.pItemStatCostLinker, szText, 0);
+                const int nRow = FOG_GetLinkIndex(sgtDataTables.pItemStatCostLinker, szText, 0);
                 if (nRow >= 0)
                 {
                     *pResult = 1;
@@ -627,7 +627,7 @@ int __fastcall DATATBLS_SkillsCalcParamCallback(char* szText, int* pResult, int 
         {
             if (sgtDataTables.pSkillsLinker)
             {
-                const int nRow = FOG_GetRowFromTxt(sgtDataTables.pSkillsLinker, szText, 0);
+                const int nRow = FOG_GetLinkIndex(sgtDataTables.pSkillsLinker, szText, 0);
                 if (nRow >= 0)
                 {
                     *pResult = 1;
