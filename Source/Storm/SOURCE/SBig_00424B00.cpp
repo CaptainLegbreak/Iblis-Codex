@@ -5,7 +5,7 @@
 // built with the plain count.
 #include "Storm.h"
 #include "D2StormTypes.h"
-void __stdcall SMemZero(void* pDest, unsigned int nSize);                                                    // 0x0041D300
+extern "C" void __stdcall SMemZero(void* pDest, unsigned int nSize);                                                    // 0x0041D300
 
 struct D2StormCountStrc
 {

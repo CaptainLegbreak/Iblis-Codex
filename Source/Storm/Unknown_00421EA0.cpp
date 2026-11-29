@@ -9,7 +9,7 @@ struct D2StormBigStrc;
 struct BigStack;
 struct D2StormArrayBStrc;
 struct D2GameLinkStrc;
-void __stdcall SMemZero(void* pLocation, unsigned int nLength); // 0x0041D300
+extern "C" void __stdcall SMemZero(void* pLocation, unsigned int nLength); // 0x0041D300
 
 struct D2StormArrayAStrc
 {
