@@ -8897,7 +8897,7 @@ address,name,source,alias
 0x005734C0,MONSTER_SetAiState,declared,
 0x005734E0,MONSTER_GetAiState,declared,
 0x00573500,MONSTER_SetLevelId,declared,
-0x00573520,sub_00573520,placeholder,
+0x00573520,MONSTER_GetLevelId,declared,
 0x00573540,MONSTER_CheckSummonerFlag,declared,
 0x00573570,MONSTER_ToggleSummonerFlag,declared,
 0x005735A0,MONSTER_SetVelocityAndPosition,d2moo,
