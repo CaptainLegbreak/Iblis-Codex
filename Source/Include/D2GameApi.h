@@ -26,3 +26,9 @@ void __fastcall SUNIT_SetCombatMode(D2GameStrc* pGame, D2UnitStrc* pUnit, int nM
 int __fastcall SKILLS_StartBasicAttack(D2GameStrc* ptGame, D2UnitStrc* pUnit, D2UnitStrc* hTarget); // 0x0056E230
 int __stdcall D2GAME_ModeChange(D2GameStrc* pGame, D2ModeChangeStrc* pModeChange, int bClearUsedSkill); // 0x005A7C20
 void __stdcall MONSTERMODE_GetModeChangeInfo(D2UnitStrc* pUnit, int nMode, D2ModeChangeStrc* pModeChange); // 0x005A7E60
+
+struct D2ServerCallbackFunctions;
+extern int gdwGlobal_00882D14; // 0x00882D14
+extern int gnGamesGUIDs[1024]; // 0x00882D38
+extern D2ServerCallbackFunctions* gpD2EventCallbackTable; // 0x00883D50
+extern int gbD2ServerCallbackFunctionsInitialized; // 0x00883D54

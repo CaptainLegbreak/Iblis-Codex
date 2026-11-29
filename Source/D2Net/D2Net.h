@@ -39,3 +39,8 @@ struct D2NetPacketRecStrc
 #include "D2SysTypes.h"
 
 int __fastcall NET_IsLocalConnection(); // 0x0052B7E0
+int __fastcall SERVER_EnqueueLocalClientPacket(const unsigned char* pBuffer, unsigned short nSize); // 0x0052B690
+void __fastcall SERVER_SendConnectionInfo(); // 0x0052B780
+int __fastcall NET_DequeueFirstPacketFromList(D2CriticalSectionStrc* pCriticalSection, D2NetPacketRecStrc** ppPacketList, unsigned char* pBuffer, unsigned int nBufferSize); // 0x0052B820
+int __fastcall NET_FreePacketList(D2CriticalSectionStrc* pCriticalSection, D2NetPacketRecStrc** ppPacketList); // 0x0052B8B0
+int __fastcall SERVER_GetServerPacketSize(D2PacketBufferStrc* pBuffer, int nBufferSize, int* pSize); // 0x0052B920

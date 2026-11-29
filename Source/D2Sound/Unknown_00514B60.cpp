@@ -9,30 +9,6 @@
 #include "D2SoundTypes.h"
 #include "StormApi.h"
 
-extern int gnNpcSpeech;                                                                              // 0x008817BC
-
-extern int gnSoundMode; // 0x008817AC
-
-extern int gnMasterVolume; // 0x008817B0
-
-extern int gnMusicVolume; // 0x008817B4
-
-extern int gnPositionalBias; // 0x008817B8
-
-extern int gnOptionsMusic; // 0x008817C0
-
-extern int gnSoundMode; // 0x008817AC
-
-extern int gnMusicVolume; // 0x008817B4
-
-extern int gnOptionsMusic; // 0x008817C0
-
-
-extern int gnMasterVolume; // 0x008817B0
-
-extern int gnPositionalBias; // 0x008817B8
-
-extern int gnNpcSpeech; // 0x008817BC
 
 // 0x00514B60
 void __cdecl D2SOUND_LoadRegistrySettings()
