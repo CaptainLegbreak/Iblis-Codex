@@ -8757,6 +8757,110 @@ void __stdcall INV_InventoryClickMsg(SMSGHANDLER_PARAMS* pMsg)
     SMsgBreakHandlerChain(pMsg);
 }
 
+static inline int GetNpcTabLeft(int tab)
+{
+    return gnPanelOffsetX+80*tab;
+}
+static inline int GetNpcTabRight(int tab)
+{
+    return GetNpcTabLeft(tab)+80;
+}
+// 0x00491D20
+void __stdcall INV_HandleNpcClick(SMSGHANDLER_PARAMS* msg)
+{
+    const int x=msg->nXpos;
+    const int y=msg->nYpos;
+    if(gnInvPanelMode!=0 && gnInvPanelMode!=1 && gnInvPanelMode!=3 && gnInvPanelMode!=2 && gnInvPanelMode!=4) goto HANDLE;
+    if(!AUTOMAP_IsCursorOverMiniPanelButton(msg) && INV_IsInNpcPanelRect(x,y) && INV_IsNpcStateIdle()) {
+        gbPanelButtonDown=1;msg->bReturn=1;msg->lResult=0;
+        sub_004B9A00(4,0,0,0,0);
+        SMsgBreakHandlerChain(msg);return;
+    }
+    if(CURSOR_GetCursorItem()) {
+        int nArg;
+        if(AUTOMAP_IsCursorOverMiniPanelButton(msg)==1) {INV_ResetNpcButtons();return;}
+        if(x<0 || x>gtPlayerInvRect.nLeft || y<0 || y>gtPlayerInvRect.nBottom) goto OUTSIDE;
+        msg->bReturn=1;msg->lResult=0;SMsgBreakHandlerChain(msg);
+        if(x<gtNpcInvGrid.nGridLeft || x>gtNpcInvGrid.nGridRight || y<gtNpcInvGrid.nGridTop || y>gtNpcInvGrid.nGridBottom) return;
+        if(CURSOR_GetCursorState()==6 || !NPCMENU_GetInteractNpcId(&nArg)) return;
+        D2UnitStrc* player=CUNIT_FindClientUnit(nArg,1);
+        if(!player) return;
+        Unicode text[64];int cost;
+        if(!NPCMENU_GetTradeCostText(CURSOR_GetCursorItem(),1,&cost,text,64)) return;
+        const int arg=msg->wParam;
+        D2UnitStrc* item=CURSOR_GetCursorItem();
+        if(item && NPCMENU_HandleTradeClick(player,item,1,x,y,arg,1,0)) CURSOR_SetCursorItemState(0);
+        return;
+    }
+    if(AUTOMAP_IsCursorOverMiniPanelButton(msg)==1) {INV_ResetNpcButtons();return;}
+    msg->bReturn=0;
+    if(x>=gnPanelOffsetX && x<=gnScreenWidth/2-1 && y>=gnScreenHeight + gnPanelOffsetY-0x1DF && y<=gnPanelOffsetY+gnScreenHeight-0x1C1) {
+        if(x>=GetNpcTabLeft(0) && x<=GetNpcTabRight(0)) {
+            if(gaNpcTabs[0].bEnabled && gnSelectedTab!=0) {
+                sub_004B9A00(6,0,0,0,0);gdwNpcPanelDelayTick=0;INV_SelectItemPageTab(0);
+            }
+        } else if(x>=GetNpcTabLeft(1) && x<=GetNpcTabRight(1)) {
+            if(gaNpcTabs[1].bEnabled && gnSelectedTab!=1) {
+                sub_004B9A00(6,0,0,0,0);gdwNpcPanelDelayTick=0;INV_SelectItemPageTab(1);
+            }
+        } else if(x>=GetNpcTabLeft(2) && x<=GetNpcTabRight(2)) {
+            if(gaNpcTabs[2].bEnabled && gnSelectedTab!=2) {
+                sub_004B9A00(6,0,0,0,0);gdwNpcPanelDelayTick=0;INV_SelectItemPageTab(2);
+            }
+        } else if(x>GetNpcTabLeft(3) && x<GetNpcTabRight(3)) {
+            if(gaNpcTabs[3].bEnabled && gnSelectedTab!=3) {
+                sub_004B9A00(6,0,0,0,0);gdwNpcPanelDelayTick=0;INV_SelectItemPageTab(3);
+            }
+        } else {
+            msg->bReturn=1;msg->lResult=0;SMsgBreakHandlerChain(msg);return;
+        }
+        msg->bReturn=1;msg->lResult=0;SMsgBreakHandlerChain(msg);return;
+    }
+    if(x<gtNpcInvRect.nLeft || x>gtNpcInvRect.nRight) goto OUTSIDE;
+    {
+        const int top=gnScreenHeight+gnPanelOffsetY-0x6D;
+        if(y>=top && y<=gtNpcInvRect.nBottom) {
+            int hasSelected=0;int selected=0;int clicked=-1;
+            for(int i=0;i<gnButtonCount;++i) {
+                if(gaNpcButtons[i].bActive==1) {selected=i;hasSelected=1;}
+                if(gnInvMouseX>gaNpcButtonX[gnButtonRow][i]+gnPanelOffsetX && gnInvMouseX<gaNpcButtonX[gnButtonRow][i]+gnPanelOffsetX+45 && gnInvMouseY>top && gnInvMouseY<gnPanelOffsetY+gnScreenHeight-0x41) clicked=i;
+            }
+            if(clicked!=-1) {
+                if(gaNpcButtons[clicked].nId==1) {
+                    sub_004B9A00(1,0,0,0,0);
+                    if(hasSelected==1) {
+                        if(clicked==selected) {
+                            gaNpcButtons[clicked].bActive=0;gnInvPanelMode=1;
+                            if(CUNIT_GetPlayerUnit()) {
+                                D2InventoryStrc* inventory=CUNIT_GetPlayerUnit()->pInventory;
+                                if(inventory && !INVENTORY_GetCursorItem(inventory)) CURSOR_SetCursorItemState(0);
+                            }
+                        } else {
+                            gaNpcButtons[clicked].bActive=1;gaNpcButtons[selected].bActive=0;
+                        }
+                    } else gaNpcButtons[clicked].bActive=1;
+                    gbPanelButtonClicked=1;
+                } else {INV_ResetNpcButtons();gbPanelButtonClicked=0;}
+            }
+            msg->bReturn=1;msg->lResult=0;SMsgBreakHandlerChain(msg);return;
+        }
+    }
+    if(y<gtNpcInvRect.nTop || y>gtNpcInvRect.nBottom) goto OUTSIDE;
+    {
+    int nArg;
+    if((gnInvPanelMode==1 || gnInvPanelMode==2) && x>=gtNpcInvGrid.nGridLeft && x<=gtNpcInvGrid.nGridRight && y>=gtNpcInvGrid.nGridTop && y<=gtNpcInvGrid.nGridBottom && NPCMENU_GetInteractNpcId(&nArg)) {
+        D2UnitStrc* player=CUNIT_FindClientUnit(nArg,1);
+        if(player) INV_ClickInvGrid(player,player->pInventory,x,y,msg->wParam,&gtNpcInvGrid,gnSelectedTab);
+    }
+    }
+HANDLE:
+    msg->bReturn=1;msg->lResult=0;SMsgBreakHandlerChain(msg);return;
+OUTSIDE:
+    INV_HandlePanelClick(msg);
+}
+
+// build: symbol ??_H@YGXPAXIHP6EPAX0@Z@Z 0x00403040
+
 // 0x00492510
 void __stdcall INV_StashButtonDownMsg(SMSGHANDLER_PARAMS* pMsg)
 {

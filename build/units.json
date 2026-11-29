@@ -14193,6 +14193,10 @@
      "length": 577
     },
     {
+     "va": "0x00491D20",
+     "length": 1403
+    },
+    {
      "va": "0x00492510",
      "length": 603,
      "name": "?INV_StashButtonDownMsg@@YGXPAUSMSGHANDLER_PARAMS@@@Z"
@@ -22269,16 +22273,6 @@
     {
      "va": "0x006CACE0",
      "length": 24
-    }
-   ]
-  },
-  {
-   "file": "Source/D2Client/UI/inv_00491D20.cpp",
-   "rank": 1,
-   "functions": [
-    {
-     "va": "0x00491D20",
-     "length": 1403
     }
    ]
   },
