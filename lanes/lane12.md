@@ -8,6 +8,10 @@ first; the extra definitions of duplicated globals removed. Branches lane12/<top
 it is on main; from #473, based on main.
 
 ## Ready
+- Sat Nov 28 23:17 PST 2026: **lane12/bulkrename-d2client-unit** 4f3ac2096 VERIFIED tree f6cbdb95d2007bf16b072354115cd3f16f6fe8ee (on main 21de89811;
+  merges clean with 009cb01e9; independent of -ui, the shared tools/bulkrename.py change is the same): bulkrename
+  --module D2Client --files ^Source/D2Client/UNIT/: 16 names in 6 files. Full build equal. linkdebt vs main: 11,841 ->
+  11,792 (different_identifier -48, type_disagreement -1; D2Client -49; no module rises). auditguard: no count rose.
 - Sat Nov 28 22:19 PST 2026: **lane12/bulkrename-d2client-ui** 51b8a39b1 VERIFIED tree e95036864e3124388766c74fc8973d966ac8d1b2 (on main 993d0cd41;
   merges clean with 21de89811): tools/bulkrename.py --module D2Client --files ^Source/D2Client/UI/ (the tool takes --files
   now): 54 names in 13 UI files take their definitions' names (Unicode::strcat/strcpy/strncpy for sub_00526700 and
