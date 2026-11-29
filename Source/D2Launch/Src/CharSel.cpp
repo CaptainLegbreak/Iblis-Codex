@@ -416,7 +416,7 @@ D2WinControlStrc* gpControl_00779D8C; // 0x00779D8C
 
 void __cdecl MAINMENUS_UpdateProgress(); // 0x0042F990
 
-extern int gdwGlobal_0077AC04; // 0x0077AC04
+extern int gfCharSelCancelled; // 0x0077AC04
 
 D2WinControlStrc* gpControl_00779D98; // 0x00779D98
 
@@ -2633,7 +2633,7 @@ int __stdcall CHARSEL_OnName(SMSGHANDLER_PARAMS* pMsg)
     return 1;
 }
 
-int gdwGlobal_0077AC04; // 0x0077AC04
+int gfCharSelCancelled; // 0x0077AC04
 extern int gbBattleNetConnected; // 0x0077AC08
 static int gbConnecting; // 0x0077AC0C
 
