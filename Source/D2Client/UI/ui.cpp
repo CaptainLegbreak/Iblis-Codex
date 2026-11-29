@@ -67,8 +67,6 @@ struct D2DataTablesStrc;
 
 struct D2ImmunityTextStrc;
 
-extern int gbPlaybackRequested; // 0x007A277C
-
 extern int gdwGlobal_007A2878; // 0x007A2878
 
 extern int gdwGlobal_007A2880; // 0x007A2880
@@ -76,8 +74,6 @@ extern int gdwGlobal_007A2880; // 0x007A2880
 int gnLoadingAct; // 0x007A288C
 
 extern int gbAutomapPartyNames; // 0x007113E8
-
-extern int gnAutomapMode; // 0x007A5150
 
 
 D2CelFileStrc* gpBoxPiecesCel; // 0x007A2798
@@ -215,8 +211,6 @@ extern void* gpPopupOkCelB; // 0x007A5244
 
 extern D2RosterPetStrc* gpRosterPets; // 0x007BB5BC
 
-extern "C" void __cdecl INV_ClearGoldDialogFlag(); // 0x004A7A80
-
 
 
 void __cdecl UI_CloseGoldDialog(); // 0x00453EE0
@@ -280,8 +274,6 @@ void __fastcall GAME_SetHoverLine(const Unicode* pText, int nColor); // 0x004525
 extern const D2ImmunityTextStrc gaImmunityTexts[6]; // 0x006D6418
 
 extern Unicode gwszHoverText[]; // 0x007A2A78
-
-extern int gnHoverTextState; // 0x007A2C78
 
 extern Unicode gwszHoverName[]; // 0x007A2F38
 
@@ -364,8 +356,6 @@ int gaUIVarStates[0x26]; // 0x007A27C0
 
 extern Unicode gwszPopUpText[80];                                                                       // 0x007A2C80
 
-extern int gnPopUpTextMode;                                                                              // 0x007A2D28
-
 // build: symbol ??__EgwszPopUpText@@YAXXZ 0x006CAA10
 Unicode gwszPopUpText[80]; // 0x007A2C80
 
@@ -395,13 +385,7 @@ struct D2Block0xA0Strc
 
 
 
-void __cdecl sub_0049CF50_SendWaypointClose(); // 0x0049CF50
 
-void __cdecl sub_0049FF00_Nop(); // 0x0049FF00
-
-
-
-extern "C" void __cdecl QUESTLOG_ResetQuestButtonState(); // 0x004A3000
 
 
 
@@ -429,23 +413,6 @@ void __fastcall UI_DrawUnitHover(D2UnitStrc* pUnit); // 0x00454F30
 void __cdecl UI_DrawPetHover(); // 0x00452D20
 
 
-void __cdecl PANEL_DrawQuantityWarningIcons(); // 0x00497E00
-
-
-
-
-
-
-void __cdecl PANEL_DrawPartyPanel(); // 0x0049C3D0
-
-void __cdecl TEXT_DispatchTextData(); // 0x0049FF10
-
-void __cdecl TEXT_DrawWaypointPanel(); // 0x0049C9C0
-
-void __cdecl PANEL_DrawControlPanel(); // 0x00499450
-
-
-void __cdecl PANEL_SetBeltExpandedMode(); // 0x00498E90
 
 
 
@@ -453,12 +420,13 @@ void __cdecl PANEL_SetBeltExpandedMode(); // 0x00498E90
 
 
 
-void __cdecl PANEL_DrawLifeManaText(); // 0x00498120
 
 
 
 
-void __cdecl WARDENCLIENT_DrawHostileIcon(); // 0x00496B10
+
+
+
 
 void __cdecl UI_DrawHoverText(); // 0x00454A70
 
@@ -532,14 +500,6 @@ void __fastcall sub_00472890(D2DrlgActStrc* pAct); // 0x00472890
 
 
 
-void __cdecl PANEL_ClearPair(); // 0x00498E80
-
-
-void __cdecl PANEL_LoadPartyCels(); // 0x0049C0A0
-
-void __cdecl PANEL_FreePartyCels(); // 0x0049C0F0
-
-void __cdecl TEXT_CloseWaypointPanel(); // 0x0049C700
 
 
 
@@ -562,10 +522,6 @@ void __cdecl TEXT_CloseWaypointPanel(); // 0x0049C700
 
 
 extern D2DrlgActStrc* gnTownLevelId; // 0x007A063C
-
-extern D2CelFileStrc* gpLoadingCell; // 0x007A2794
-
-extern D2CelFileStrc* gpBuySellButton; // 0x007A287C
 
 D2CelFileStrc* gpPentspinCel; // 0x007A2878
 
@@ -2021,10 +1977,6 @@ static __forceinline int SetHoverPositionFromUnit(D2UnitStrc* pUnit)
 }
 
 int gnHoverTextColor; // 0x007A2F30
-
-void __cdecl TEXT_InitWaypointData(); // 0x0049C6A0
-
-void __cdecl TEXT_LoadTextSettings(); // 0x0049D440
 
 
 

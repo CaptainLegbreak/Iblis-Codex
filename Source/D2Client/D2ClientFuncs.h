@@ -1417,3 +1417,27 @@ extern int gnOptionLastX; // 0x007BC980
 extern int gnOptionLastY; // 0x007BC984
 extern int gbHoverInGrid; // 0x007BCBE4
 extern int gnTradeState; // 0x007C0E7C
+void __cdecl WARDENCLIENT_DrawHostileIcon(); // 0x00496B10
+void __cdecl PANEL_DrawQuantityWarningIcons(); // 0x00497E00
+void __cdecl PANEL_DrawLifeManaText(); // 0x00498120
+void __cdecl PANEL_ClearPair(); // 0x00498E80
+void __cdecl PANEL_SetBeltExpandedMode(); // 0x00498E90
+void __cdecl PANEL_DrawControlPanel(); // 0x00499450
+void __cdecl PANEL_LoadPartyCels(); // 0x0049C0A0
+void __cdecl PANEL_FreePartyCels(); // 0x0049C0F0
+void __cdecl PANEL_DrawPartyPanel(); // 0x0049C3D0
+void __cdecl TEXT_InitWaypointData(); // 0x0049C6A0
+void __cdecl TEXT_CloseWaypointPanel(); // 0x0049C700
+void __cdecl TEXT_DrawWaypointPanel(); // 0x0049C9C0
+void __cdecl sub_0049CF50_SendWaypointClose(); // 0x0049CF50
+void __cdecl TEXT_LoadTextSettings(); // 0x0049D440
+void __cdecl sub_0049FF00_Nop(); // 0x0049FF00
+void __cdecl TEXT_DispatchTextData(); // 0x0049FF10
+extern "C" void __cdecl QUESTLOG_ResetQuestButtonState(); // 0x004A3000
+extern "C" void __cdecl INV_ClearGoldDialogFlag(); // 0x004A7A80
+extern int gbPlaybackRequested; // 0x007A277C
+extern D2CelFileStrc* gpLoadingCell; // 0x007A2794
+extern D2CelFileStrc* gpBuySellButton; // 0x007A287C
+extern int gnHoverTextState; // 0x007A2C78
+extern int gnPopUpTextMode; // 0x007A2D28
+extern int gnAutomapMode; // 0x007A5150
