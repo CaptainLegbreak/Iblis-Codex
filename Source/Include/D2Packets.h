@@ -1083,8 +1083,8 @@ struct D2GSPacketClt66
     char szClientName[16]; // 0x15
     unsigned short wArena; // 0x25
     unsigned int nGameFlags; // 0x27
-    unsigned char unused0x2B; // 0x2B
-    unsigned char unused0x2C; // 0x2C
+    unsigned char nArenaParam1; // 0x2B
+    unsigned char nArenaParam2; // 0x2C
     unsigned char nLocale; // 0x2D
 };
 

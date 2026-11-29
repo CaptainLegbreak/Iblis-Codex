@@ -1278,24 +1278,7 @@ static int INV_IsInCubeRect(int nX, int nY); // 0x00483BF0
 
 #define LOBYTE(w) ((unsigned char)(((unsigned long)(w)) & 0xFF))
 #define HIBYTE(w) ((unsigned char)((((unsigned long)(w)) >> 8) & 0xFF))
-struct D2ClientPacket67Strc;
 struct D2ConfigStrc;
-
-struct D2ClientPacket67Strc
-{
-    unsigned char nHeader;
-    char szName[16];
-    unsigned char nGameType;
-    unsigned char nClass;
-    unsigned char nByte13;
-    unsigned char nByte14;
-    char szCharName[16];
-    unsigned char aWord[2];
-    unsigned char aFlags[4];
-    unsigned char nByte2B;
-    unsigned char nByte2C;
-    unsigned char f_2D;
-};
 
 extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, size_t nSize);
 extern unsigned char gnCharClass; // 0x007A0522
@@ -1445,9 +1428,9 @@ extern "C" { int gnFlag_007C02EC; } // 0x007C02EC
 // 0x00477CA0
 void __fastcall INV_SendPacket67(const char* szName)
 {
-    D2ClientPacket67Strc tPacket;
+    D2GSPacketClt66 tPacket;
     tPacket.nHeader = 0x67;
-    SStrCopy(tPacket.szName, szName, 0x7FFFFFFF);
+    SStrCopy(tPacket.szGameName, szName, 0x7FFFFFFF);
     switch (gnGameType)
     {
     case 0:
@@ -1464,22 +1447,22 @@ void __fastcall INV_SendPacket67(const char* szName)
         break;
     }
     if (CHAT_HasClassOverride())
-        tPacket.nClass = sub_0047AA20_GetClassOverride();
+        tPacket.nPlayerClass = sub_0047AA20_GetClassOverride();
     else
-        tPacket.nClass = gnCharClass;
-    tPacket.f_2D = STRTABLE_GetLanguage();
+        tPacket.nPlayerClass = gnCharClass;
+    tPacket.nLocale = STRTABLE_GetLanguage();
     if (!gpClientConfig->dwFlags209)
     {
         gpClientConfig->dwFlags209 = 4;
         gpClientConfig->dwFlags209 |= 0x100000;
     }
-    memcpy(tPacket.aWord, gpClientConfig->aWord207, sizeof(tPacket.aWord));
-    memcpy(tPacket.aFlags, gpClientConfig->aState209, sizeof(tPacket.aFlags));
-    tPacket.nByte13 = gpClientConfig->nArenaTemplate;
-    tPacket.nByte2B = gpClientConfig->nArenaParam1;
-    tPacket.nByte2C = gpClientConfig->nArenaParam2;
-    tPacket.nByte14 = gpClientConfig->nByte210;
-    SStrCopy(tPacket.szCharName, gszClientCharName, 0x7FFFFFFF);
+    memcpy(&tPacket.wArena, gpClientConfig->aWord207, sizeof(tPacket.wArena));
+    memcpy(&tPacket.nGameFlags, gpClientConfig->aState209, sizeof(tPacket.nGameFlags));
+    tPacket.nTemplate = gpClientConfig->nArenaTemplate;
+    tPacket.nArenaParam1 = gpClientConfig->nArenaParam1;
+    tPacket.nArenaParam2 = gpClientConfig->nArenaParam2;
+    tPacket.nDifficulty = gpClientConfig->nByte210;
+    SStrCopy(tPacket.szClientName, gszClientCharName, 0x7FFFFFFF);
 // build: symbol ?CLIENT_Send@* 0x0052AE50
     CLIENT_Send(sizeof(tPacket), 0, &tPacket);
     gnSentBytes += sizeof(tPacket);
