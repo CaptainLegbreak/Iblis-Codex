@@ -28,7 +28,7 @@ void __stdcall CHATDLG_SetMcpPacket0FReceived(int nValue); // 0x00449DB0
 void __stdcall CHATDLG_SetMcpServerAddressReceived(int nValue); // 0x00449DD0
 int __cdecl GAME_GetMcpGameHash(); // 0x00449DE0
 int __stdcall CHATDLG_RequestCharCreate(int nA, int nB, int nC); // 0x00449DF0
-int __stdcall CHATDLG_RequestCharLogon(int nA); // 0x00449E10
+int __stdcall CHATDLG_RequestCharLogon(const char* szName); // 0x00449E10
 int __cdecl GAME_GetMcpCharLevel(); // 0x00449E20
 void __stdcall CHATDLG_SetMcpCharLevel(int nValue); // 0x00449E30
 void __stdcall CHATDLG_SetMcpCreateQueued(int nValue); // 0x00449E50

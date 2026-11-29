@@ -98,7 +98,7 @@ int __cdecl CHARSEL_InitRealmScreen();                                          
 void __fastcall CHARSEL_UseName(char* szName);                                                         // 0x0043ADB0
 int __fastcall TEXTBOX_SetScrollCallback(D2WinTextBoxStrc* pTextBox, void(__stdcall* pfScrollCallback)(SMSGHANDLER_PARAMS*)); // 0x004FC6E0
 extern D2WinControlStrc* gpControl_007799F8;                                                                       // 0x007799F8
-extern void* gapRowControls[];                                                                     // 0x00779A20
+extern D2WinControlStrc* gapRowControls[8];                                                                     // 0x00779A20
 extern void* gapRowControlsX[8];                                                                          // 0x00779B40
 static int gnSelected;         // 0x0070CC00
 extern D2WinControlStrc* gpCharSelectText; // 0x00779DD4

@@ -561,7 +561,7 @@ void __fastcall GAME_SetMcpChatCallback(void (__fastcall* pfnCallback)(void* pAr
 
 int __cdecl CHATDLG_ConnectRealm(); // 0x00441A90
 
-void __stdcall D2Win_RunMessageLoop(D2LaunchCallback pfnCallback); // 0x004FA590
+int __stdcall D2Win_RunMessageLoop(D2LaunchCallback pfnCallback); // 0x004FA590
 
 void __cdecl COMCALLBACK_ClearChannel(); // 0x004495A0
 
@@ -6203,7 +6203,7 @@ void __cdecl CHATDLG_CreateJoinScreen()
     CHATDLG_UpdateJoinButtonState();
 }
 
-int __stdcall CHATDLG_RequestCharLogon(int nA); // 0x00449E10
+int __stdcall CHATDLG_RequestCharLogon(const char* szName); // 0x00449E10
 
 int __stdcall COMCALLBACK_SendChatLine(int nUnused); // 0x004468F0
 int __stdcall COMCALLBACK_OnChatPanelClick(int nArg); // 0x00446950
