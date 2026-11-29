@@ -1,6 +1,7 @@
 #include "D2CMP.h"
 #include "D2CmpTypes.h"
 #include "D2CelDataHash.h"
+#include "D2CmpTiles.h"
 #include "D2DrlgMaps.h"
 #include "FogApi.h"
 
@@ -11,8 +12,6 @@ struct D2CmpTileStrc;
 struct D2CmpTileProjectStrc;
 struct D2CmpTileBlockStrc;
 struct D2CmpTileLibraryStrc;
-struct D2CmpGfxHashEntryStrc;
-struct D2CmpGfxHashStrc;
 struct D2CelDataHashEntryStrc;
 struct D2CelDataHashStrc;
 struct D2CmpFindTilesSubStrc;
@@ -27,11 +26,6 @@ extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize
 extern "C" char* __cdecl strcpy(char* szDst, const char* szSrc);
 int __fastcall FindTileGetTiles(D2CmpTileProjectStrc* pProject, D2CmpTileStrc** ppTiles, int nMaxTiles, int nOrientation, int nMainIndex, int nSubIndex); // 0x0060D040
 
-
-struct D2CmpGfxHashStrc
-{
-    void GfxHashFreeEntry(D2PoolSystemStrc* pMemPool, D2CmpGfxHashEntryStrc* pEntry);                               // 0x0060A9D0
-};
 
 
 

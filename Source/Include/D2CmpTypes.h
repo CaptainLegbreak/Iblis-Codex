@@ -2,28 +2,25 @@
 // D2CMP sprite, DC6, tile library and COF layouts
 
 #include "D2Check.h"
+#include "D2CelContext.h"
 #include "D2Structs.h"
 
 struct D2CelFileStrc;
 struct D2CelStrc;
-struct D2CmpDC6CelStrc;
+struct D2CelBlockStrc;
 struct D2CmpTileNodeStrc;
 struct D2CofDataStrc;
 struct D2SpriteCacheNodeStrc;
 struct AsyncData;
-struct D2CmpSpriteContextStrc;
 struct D2CmpGfxHashEntryStrc;
-struct D2CmpGfxInfoStrc;
 struct D2CmpTileBlockStrc;
 struct D2CmpSpriteEntryStrc;
-struct D2CmpDC6FrameStrc;
 struct D2CmpSpriteFileStrc;
 struct D2CmpLoadDescStrc;
 struct D2CmpDC6HeaderStrc;
 struct D2CmpTileLibraryStrc;
 struct D2CmpTileStrc;
 struct D2CmpSubTileRecordStrc;
-struct D2CmpCelContextStrc;
 struct D2CmpBitCursorStrc;
 struct D2CofNodeStrc;
 struct D2CofInfoStrc;
@@ -51,35 +48,6 @@ struct D2CmpSubTileHeaderStrc
     int unused0x0C; // 0x0C
 };
 
-struct D2CmpSpriteContextStrc
-{
-    int nFrame; // 0x00
-    unsigned int dwFlags; // 0x04
-    int nType; // 0x08
-    int nIndex; // 0x0C
-    int nMode; // 0x10
-    int nOverlay; // 0x14
-    union
-    {
-        struct
-        {
-            char szToken[4]; // 0x18
-            char szComponent[4]; // 0x1C
-            char szArmorType[4]; // 0x20
-            char szMode[4]; // 0x24
-            char szHitClass[4]; // 0x28
-        };
-        unsigned int dwName[5]; // 0x18
-    };
-    const char* pName; // 0x2C
-    int nFrames; // 0x30
-    void* pCel; // 0x34
-    int nDrawFlag; // 0x38
-    void* pFrame; // 0x3C
-    int nDirection; // 0x40
-    unsigned int dwGfxFlags; // 0x44
-};
-
 struct D2CmpGfxHashEntryStrc
 {
     unsigned int nIndex; // 0x00
@@ -89,11 +57,11 @@ struct D2CmpGfxHashEntryStrc
     int nKey3; // 0x10
     int nKey4; // 0x14
     int nKey5; // 0x18
-    unsigned int nValue; // 0x1C
+    int nValue; // 0x1C
     union
     {
         int nArg; // 0x20
-        D2CmpGfxInfoStrc* pInfo; // 0x20
+        D2CmpSpriteEntryStrc* pInfo; // 0x20
     };
     D2SpriteCacheNodeStrc* pHolder; // 0x24
     D2CmpGfxHashEntryStrc* pPrev; // 0x28
@@ -133,6 +101,20 @@ struct D2CmpTileBlockStrc
     void* pExtra; // 0x5C
 };
 
+// One cel of a cel file: its size and offsets, the block D2CMP caches its pixels in, and the coded data.
+struct D2CelStrc
+{
+    int bFlip; // 0x00
+    int nWidth; // 0x04
+    int nHeight; // 0x08
+    int nXOffset; // 0x0C
+    int nYOffset; // 0x10
+    unsigned int nDataSize; // 0x14
+    D2CelBlockStrc* pBlockPixelData; // 0x18
+    unsigned int nLength; // 0x1C
+    unsigned char data[1]; // 0x20
+};
+
 struct D2CmpSpriteEntryStrc
 {
     int nType; // 0x00
@@ -154,19 +136,6 @@ struct D2CmpSpriteEntryStrc
     int aOffsets[33]; // 0x2C
     AsyncData* pAsync; // 0xB0
     D2SpriteCacheNodeStrc* pHolder; // 0xB4
-};
-
-struct D2CmpDC6FrameStrc
-{
-    int nFlip; // 0x00
-    unsigned int nWidth; // 0x04
-    unsigned int nHeight; // 0x08
-    int nOffsetX; // 0x0C
-    int nOffsetY_10; // 0x10
-    int nOffsetY_14; // 0x14
-    D2CmpDC6CelStrc* pCel; // 0x18
-    int nLength; // 0x1C
-    unsigned char pPixels[4]; // 0x20
 };
 
 struct D2CmpSpriteFileStrc
@@ -200,7 +169,7 @@ struct D2CmpDC6HeaderStrc
     int bFramesReady; // 0x08
     int aOffsets[1]; // 0x0C
     int unused0x10[2]; // 0x10
-    D2CmpDC6FrameStrc* pFrames[1]; // 0x18
+    D2CelStrc* pFrames[1]; // 0x18
     int unused0x1C[29]; // 0x1C
     AsyncData* pAsync; // 0x90
 };
@@ -267,16 +236,6 @@ struct D2CmpSubTileRecordStrc
         D2CmpSubTileHeaderStrc tHeader; // 0x00
     };
     unsigned char* ptData; // 0x10
-};
-
-struct D2CmpCelContextStrc
-{
-    unsigned int nFrame; // 0x00
-    int unused0x04[12]; // 0x04
-    D2CelFileStrc* pCelFile; // 0x34
-    int nDrawFlag; // 0x38
-    D2CelStrc* pCel; // 0x3C
-    unsigned int nDirection; // 0x40
 };
 
 struct D2CmpBitCursorStrc
@@ -377,18 +336,15 @@ struct D2CmpFindTilesNodeStrc
 D2_CHECK_SIZE(D2CmpColorStrc, 0x4);
 D2_CHECK_SIZE(D2CmpTileInfoStrc, 0x19);
 D2_CHECK_SIZE(D2CmpSubTileHeaderStrc, 0x10);
-D2_CHECK_SIZE(D2CmpSpriteContextStrc, 0x48);
 D2_CHECK_SIZE(D2CmpGfxHashEntryStrc, 0x30);
 D2_CHECK_SIZE(D2CmpTileBlockStrc, 0x60);
 D2_CHECK_SIZE(D2CmpSpriteEntryStrc, 0xB8);
-D2_CHECK_SIZE(D2CmpDC6FrameStrc, 0x24);
 D2_CHECK_SIZE(D2CmpSpriteFileStrc, 0x20);
 D2_CHECK_SIZE(D2CmpLoadDescStrc, 0x1C);
 D2_CHECK_SIZE(D2CmpDC6HeaderStrc, 0x94);
 D2_CHECK_SIZE(D2CmpTileLibraryStrc, 0x114);
 D2_CHECK_SIZE(D2CmpTileStrc, 0x60);
 D2_CHECK_SIZE(D2CmpSubTileRecordStrc, 0x14);
-D2_CHECK_SIZE(D2CmpCelContextStrc, 0x44);
 D2_CHECK_SIZE(D2CmpBitCursorStrc, 0x10);
 D2_CHECK_SIZE(D2CofNodeStrc, 0x20);
 D2_CHECK_SIZE(D2CofInfoStrc, 0x8);

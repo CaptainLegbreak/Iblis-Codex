@@ -18,6 +18,8 @@
 #include "D2StormListArray.h"
 #include "D2FindTileEntry.h"
 #include "D2CmpDC6CacheEntry.h"
+#include "D2WinTypes.h"
+#include "D2SpriteCache.h"
 #include "FogApi.h"
 #include "StormApi.h"
 #include "FogApi.h"
@@ -32,26 +34,16 @@ struct D2CmpCellStrc;
 
 struct D2DrlgLevelStrc;
 
-struct D2CmpTileCacheStrc;
-
 struct D2TileLibraryEntryStrc;
 
 struct D2TSLinkStrc;
 
 
-struct D2CmpCacheBlockOwnerStrc;
-
 struct D2CmpCacheKeyStrc;
 
 struct D2CmpCacheListEntryStrc;
 
-struct D2CmpCacheNodeStrc;
-
-struct D2CmpCacheStrc;
-
 struct D2CelBlockStrc;
-
-struct D2CmpCelContextStrc;
 
 struct D2FindTileNodeStrc;
 
@@ -303,13 +295,6 @@ struct D2WardenModuleHolderAStrc;
 
 struct D2WardenModuleHolderBStrc;
 
-struct D2CmpTileCacheStrc
-{
-    unsigned char unk0x00[0x2C];
-    int bActive;
-    unsigned char unk0x30[0x20];
-};
-
 struct D2TSLinkStrc
 {
     D2TSLinkStrc* pPrevLink;
@@ -320,7 +305,7 @@ extern D2LRUCacheStrc gCmpPool; // 0x0088CAE0
 
 extern D2LRUCacheStrc gCmpTilePool; // 0x0088DB20
 
-extern D2CmpTileCacheStrc gCmpTileCache; // 0x0089DB60
+extern D2SpriteCacheStrc gCmpTileCache; // 0x0089DB60
 
 extern "C" void* __cdecl memset(void* pDst, int nValue, size_t nSize); // 0x00681EF0
 typedef void(__fastcall* CELFILECELLOPFN)(D2CelStrc* pCel, int nArg);
@@ -330,7 +315,7 @@ void __fastcall D2CMPTileCacheReleaseTile(D2LRUNodeStrc* pNode); // 0x005FDE50
 
 void __cdecl D2CMPDestroyTileHeaders(); // 0x006006B0
 
-void __fastcall D2CMPSpriteCacheFreeAll(D2CmpTileCacheStrc* pCache); // 0x005FFBE0
+void __fastcall D2CMPSpriteCacheFreeAll(D2SpriteCacheStrc* pCache); // 0x005FFBE0
 
 void __cdecl CodecReleaseLock(); // 0x0060CD50
 
@@ -339,37 +324,12 @@ extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
 
 
-struct D2CmpCacheBlockOwnerStrc
-{
-    char unk0x00[0x54];
-    int nBlockUsed;
-    char unk0x58[4];
-    D2LRUNodeStrc* pBlock;
-};
-
 extern const char* gszCmpCompressedExtension; // 0x00741F00
 
 extern const char* gszCmpDefaultExtension; // 0x00741F04
 
 
-struct D2CmpCacheNodeStrc
-{
-    char unk0x00[0x04];
-    unsigned int nSize;
-    char unk0x08[0x04];
-    unsigned int dwFlags;
-};
-
-struct D2CmpCacheStrc
-{
-    char unk0x00[0x04];
-    unsigned int nMaxSize;
-    unsigned int nTotalSize;
-    char unk0x0C[0x24];
-    D2CriticalSectionStrc tLock;
-};
-
-D2CmpCacheNodeStrc* __fastcall D2CMPSpriteCacheEvict(D2CmpCacheStrc* pCache, D2CmpCacheNodeStrc* pNode, int nArg); // 0x005FF4A0
+D2SpriteCacheNodeStrc* __fastcall D2CMPSpriteCacheEvict(D2SpriteCacheStrc* pCache, D2SpriteCacheNodeStrc* pNode, int bLocked); // 0x005FF4A0
 
 extern D2TileRecordStrc* gpTileRecords; // 0x008ADBB4
 
@@ -1256,13 +1216,6 @@ extern "C" __declspec(dllimport) int __stdcall IsBadCodePtr(D2FarProcFn lpfn); /
 
 typedef void (__fastcall* D2TileFreeCallbackFn)(D2CmpTileStrc* pTile);
 
-struct D2TileLibraryStrc
-{
-    char unk0x000[0x10C];
-    int nTiles;
-    D2TileLibraryEntryStrc* pTiles;
-};
-
 
 D2TileFreeCallbackFn gpfnTileFreeCallback; // 0x0088CB1C
 
@@ -1270,13 +1223,10 @@ void __stdcall TileNormalizeSubTiles(D2TileLibraryEntryStrc* pEntry); // 0x0060A
 
 struct Config;
 
-struct D2CmpSpriteContextStrc;
-
 struct D2CmpDC6HeaderStrc;
 
 struct D2CmpDC6CacheEntryStrc;
 
-struct D2CmpDC6FrameStrc;
 
 typedef char* va_list;
 
@@ -1287,9 +1237,9 @@ extern "C" char* __cdecl strcat(char*,const char*);
 
 
 
-static void* __stdcall SPRITECACHE_FindDC6Frame(void* pData, D2CmpSpriteContextStrc* pContext, D2CmpDC6HeaderStrc* pHeader); // 0x005FEB80
+static void* __stdcall SPRITECACHE_FindDC6Frame(void* pData, D2GfxDataStrc* pContext, D2CmpDC6HeaderStrc* pHeader); // 0x005FEB80
 
-static void* SPRITECACHE_GetCachedDC6Frame(D2CmpSpriteContextStrc* pContext, D2CmpDC6CacheEntryStrc* pEntry); // 0x005FEC50
+static void* SPRITECACHE_GetCachedDC6Frame(D2GfxDataStrc* pContext, D2CmpDC6CacheEntryStrc* pEntry); // 0x005FEC50
 
 // 0x005FE210
 void __stdcall D2CMPBuildFileName(char* output,int allowCompressed,const char* format,va_list args)
@@ -1441,9 +1391,9 @@ void __stdcall CelFileTransform(D2CelFileStrc* pCelFile, int nArg)
 }
 
 // 0x006014C0
-void __stdcall CelDraw(D2CmpCelContextStrc* pContext, int nX, int nY, int nArg4, int nArg5, unsigned char* pBuffer, int nHeight, int nPitch, int nArg9, int nArg10, int nArg11)
+void __stdcall CelDraw(D2GfxDataStrc* pContext, int nX, int nY, int nArg4, int nArg5, unsigned char* pBuffer, int nHeight, int nPitch, int nArg9, int nArg10, int nArg11)
 {
-    D2CelFileStrc* pCelFile = pContext->pCelFile;
+    D2CelFileStrc* pCelFile = (D2CelFileStrc*)pContext->pCelFile;
     if (pCelFile)
     {
         D2_ASSERT(pCelFile->dwVersion == 6, 0x452);
@@ -1542,9 +1492,9 @@ void __fastcall D2CMPTileCacheReleaseTile(D2LRUNodeStrc* pNode)
 }
 
 // 0x00601650
-void __stdcall CelDrawEx(D2CmpCelContextStrc* pContext, int nX, int nY, int nArg4, int nArg5, unsigned char* pBuffer, int nHeight, int nPitch, int nArg9, int nArg10, int nClipTop, int nClipRows, int nArg13)
+void __stdcall CelDrawEx(D2GfxDataStrc* pContext, int nX, int nY, int nArg4, int nArg5, unsigned char* pBuffer, int nHeight, int nPitch, int nArg9, int nArg10, int nClipTop, int nClipRows, int nArg13)
 {
-    D2CelFileStrc* pCelFile = pContext->pCelFile;
+    D2CelFileStrc* pCelFile = (D2CelFileStrc*)pContext->pCelFile;
     if (pCelFile)
     {
         D2_ASSERT(pCelFile->dwVersion == 6, 0x4C6);
@@ -1580,9 +1530,9 @@ void __stdcall CelDrawEx(D2CmpCelContextStrc* pContext, int nX, int nY, int nArg
 }
 
 // 0x00601730
-void __stdcall CelDrawShadow(D2CmpCelContextStrc* pContext, int nX, int nY, int nClipLeft, int nClipRight, unsigned char* pBuffer, int nHeightLimit, int nPitch, int nTable, int nColor)
+void __stdcall CelDrawShadow(D2GfxDataStrc* pContext, int nX, int nY, int nClipLeft, int nClipRight, unsigned char* pBuffer, int nHeightLimit, int nPitch, int nTable, int nColor)
 {
-    D2CelFileStrc* pCelFile = pContext->pCelFile;
+    D2CelFileStrc* pCelFile = (D2CelFileStrc*)pContext->pCelFile;
     if (pCelFile)
     {
         D2_ASSERT(pCelFile->dwVersion == 6, 0x50D);
@@ -1623,7 +1573,7 @@ void __stdcall CelDrawShadow(D2CmpCelContextStrc* pContext, int nX, int nY, int 
 }
 
 // 0x00601810
-inline int __stdcall CelValidateContext(D2CmpCelContextStrc* pContext)
+inline int __stdcall CelValidateContext(D2GfxDataStrc* pContext)
 {
     D2CelFileStrc* pCelFile = (D2CelFileStrc*)pContext->pCelFile;
     if (!pCelFile)
@@ -1636,12 +1586,12 @@ inline int __stdcall CelValidateContext(D2CmpCelContextStrc* pContext)
         return 0;
     }
 
-    if (pContext->nDirection >= 0x40)
+    if ((unsigned int)pContext->nDirection >= 0x40)
     {
         return 0;
     }
 
-    if (pContext->nFrame > pCelFile->nFrames)
+    if ((unsigned int)pContext->nFrame > pCelFile->nFrames)
     {
         return 0;
     }
@@ -1685,7 +1635,7 @@ int __stdcall CelGetOffsetY(D2CelStrc* pCel)
 char* __stdcall CelGetControlData(D2CelStrc* pCel)
 {
     D2_ASSERT(pCel, 0x5B4);
-    return pCel->data;
+    return (char*)pCel->data;
 }
 
 // 0x006019B0
@@ -1743,7 +1693,7 @@ int __stdcall CelFileFreeHardware(D2CelFileStrc* ptFile)
 }
 
 // 0x00601840
-D2CelStrc* __stdcall CelGetHandle(D2CmpCelContextStrc* pCelContext)
+D2CelStrc* __stdcall CelGetHandle(D2GfxDataStrc* pCelContext)
 {
     D2_ASSERT(pCelContext, 0x566);
     D2_ASSERT(CelValidateContext(pCelContext), 0x567);
@@ -2805,7 +2755,7 @@ void __stdcall D2CMPSetNoCompress(int bAllowCompressed)
 // 0x005FFE30
 void __stdcall D2CMPSpriteCacheDestroy(int bFree)
 {
-    if (bFree && gCmpTileCache.bActive)
+    if (bFree && gCmpTileCache.nArg)
     {
         D2CMPSpriteCacheFreeAll(&gCmpTileCache);
     }
@@ -2911,7 +2861,7 @@ NWardenClient::Library::Library()
 }
 
 // 0x005FF630
-void __fastcall D2CMPSpriteCacheResize(D2CmpCacheStrc* pCache, D2CmpCacheNodeStrc* pNode, int nDelta, int nArg)
+void __fastcall D2CMPSpriteCacheResize(D2SpriteCacheStrc* pCache, D2SpriteCacheNodeStrc* pNode, int nDelta, int nArg)
 {
     EnterCriticalSection(&pCache->tLock);
     const unsigned int nNewSize = nDelta + pNode->nSize;
@@ -2924,7 +2874,7 @@ void __fastcall D2CMPSpriteCacheResize(D2CmpCacheStrc* pCache, D2CmpCacheNodeStr
 
     while (nTotalSize > pCache->nMaxSize)
     {
-        D2CmpCacheNodeStrc* pEvicted = D2CMPSpriteCacheEvict(pCache, 0, nArg);
+        D2SpriteCacheNodeStrc* pEvicted = D2CMPSpriteCacheEvict(pCache, 0, nArg);
         if (!pEvicted)
         {
             break;
@@ -2969,12 +2919,12 @@ void __stdcall D2CMPTileCacheDestroy(int bFree)
 }
 
 // 0x005FDF50
-void __stdcall D2CMPTileCacheFreeTile(D2CmpCacheBlockOwnerStrc* pOwner)
+void __stdcall D2CMPTileCacheFreeTile(D2TileLibraryEntryStrc* pEntry)
 {
 // build: symbol ?LRUCacheRelease@* 0x006092D0
-    LRUCacheRelease(&gCmpPool, pOwner->pBlock);
-    pOwner->nBlockUsed = 0;
-    pOwner->pBlock = 0;
+    LRUCacheRelease(&gCmpPool, pEntry->pNode);
+    pEntry->pBlocks = 0;
+    pEntry->pNode = 0;
 }
 
 // 0x005FDEA0
@@ -3024,11 +2974,11 @@ int __fastcall D2CMPGetTileHeadersSize(const char* szFilePath)
 }
 
 // 0x005FE080
-void __fastcall D2CMPTileCacheFreeProject(D2TileLibraryStrc* pLibrary)
+void __fastcall D2CMPTileCacheFreeProject(D2TileLibraryHeaderStrc* pLibrary)
 {
     for (int i = 0; i < pLibrary->nTiles; ++i)
     {
-        D2TileLibraryEntryStrc* pEntry = &pLibrary->pTiles[i];
+        D2TileLibraryEntryStrc* pEntry = &pLibrary->pFirst[i];
         if (pEntry->pNode)
         {
             LRUCacheRelease(&gCmpPool, pEntry->pNode);

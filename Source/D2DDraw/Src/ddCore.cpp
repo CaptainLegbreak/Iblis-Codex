@@ -1381,9 +1381,9 @@ void __fastcall DDSMACK_DecodeSmacker(const char*, D2SmackRecordStrc*, unsigned 
 void __fastcall DDSMACK_PlaySmacker(D2SmackRecordStrc* pRecord); // 0x005135F0
 int __fastcall DDRAW_CelDraw(void*, int, int, unsigned int, int, void*); // 0x00511FB0
 int __fastcall DDRAW_CelDrawColor(void*, int, int, unsigned int, int, int); // 0x005120A0
-void __fastcall DDRAW_CelDrawEx(D2CmpCelContextStrc*, int, int, int, int, int); // 0x005121A0
+void __fastcall DDRAW_CelDrawEx(D2GfxDataStrc*, int, int, int, int, int); // 0x005121A0
 void __fastcall DDRAW_CelDrawClipped(D2GfxDataStrc*, int, int, const D2BoundsStrc*, int); // 0x00512250
-void __fastcall DDRAW_CelDrawShadow(D2CmpCelContextStrc*, int, int); // 0x005122E0
+void __fastcall DDRAW_CelDrawShadow(D2GfxDataStrc*, int, int); // 0x005122E0
 void __fastcall DDRAW_DebugFillBackBuffer(int nX, int nY); // 0x005123B0
 void __fastcall DDRAW_DrawLine(int, int, int, int, unsigned char, int); // 0x00512930
 void __fastcall DDRAW_UtilDiamond(tagRECT*, int); // 0x00512C20
