@@ -129,7 +129,7 @@ int __stdcall BNSEND_SendAuthInfo()
     memset(&tPacket, 0, sizeof(tPacket));
     tPacket.nProtocol = 0;
     tPacket.nPlatform = 0x49583836;
-    tPacket.nProduct = sub_0051BEC0_IsExpansion() ? 0x44325850 : 0x44324456;
+    tPacket.nProduct = BNCLIENT_IsExpansion() ? 0x44325850 : 0x44324456;
     tPacket.nVersion = 0xE;
     STRTABLE_GetLanguageInfoField(&tPacket.nLanguage, 3);
 
@@ -193,7 +193,7 @@ int __cdecl sub_00521DC0_SendAuthCheck()
     GRID_LockCDKeys();
 
     char* pString;
-    if (sub_0051BEC0_IsExpansion())
+    if (BNCLIENT_IsExpansion())
     {
         pString = &tPacket.szData[SStrCopy(tPacket.szData, szText, 0x200) + 1];
         tPacket.nKeys = 2;

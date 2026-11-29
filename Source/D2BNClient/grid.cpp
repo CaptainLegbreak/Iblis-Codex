@@ -218,7 +218,7 @@ void __cdecl GRID_LockCDKeys()
         gpClhFileData = GRID_LoadKeyFile(szPath, &gnClhFileSize);
     }
 
-    if (sub_0051BEC0_IsExpansion())
+    if (BNCLIENT_IsExpansion())
     {
         char szKey[] = "vwaxdnirosucflbgt\\.mpyeh8";
         char aIndex[] = { 4, 2, 16, 2, 17, 15, 13, 8, 14, 2, 13, 17, 11, 23, 2, 7, 9, 17, 2, 19, 17, 11, 8, 12, 17, 2, 19, 14, 13, 3, 14, 8, 1, 18, 11, 8, 12, 39 };

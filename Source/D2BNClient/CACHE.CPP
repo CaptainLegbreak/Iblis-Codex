@@ -183,7 +183,7 @@ static D2FileTimeStrc* sub_00518F30_GetCacheFileTime(unsigned int nSeconds)
 }
 
 // 0x00518FA0
-static unsigned int __stdcall sub_00518FA0_HashString(unsigned int nHashType, const char* szString)
+static unsigned int __stdcall CACHE_HashString(unsigned int nHashType, const char* szString)
 {
     unsigned int dwSeed1 = 0x7FED7FED;
     unsigned int dwSeed2 = 0xEEEEEEEE;
@@ -199,9 +199,9 @@ static unsigned int __stdcall sub_00518FA0_HashString(unsigned int nHashType, co
 // 0x00519110
 static int __stdcall CACHE_FindHashEntry(const char* szName, unsigned int dwLocale)
 {
-    unsigned int dwHash = sub_00518FA0_HashString(0, szName);
-    unsigned int dwNameA = sub_00518FA0_HashString(1, szName);
-    unsigned int dwNameB = sub_00518FA0_HashString(2, szName);
+    unsigned int dwHash = CACHE_HashString(0, szName);
+    unsigned int dwNameA = CACHE_HashString(1, szName);
+    unsigned int dwNameB = CACHE_HashString(2, szName);
     unsigned int nSize = gpCacheHeader->nHashTableSize;
     unsigned int dwIndex = dwHash & (nSize - 1);
     D2CacheHashEntryStrc* pTable = gpCacheHashTable;
@@ -432,7 +432,7 @@ int __cdecl CACHE_LoadCache()
             goto error;
         }
 
-        sub_00518E60_DecryptBlock((unsigned int*)gpCacheHashTable, nHashSize, sub_00518FA0_HashString(3, "(hash table)"));
+        sub_00518E60_DecryptBlock((unsigned int*)gpCacheHashTable, nHashSize, CACHE_HashString(3, "(hash table)"));
 
         nBlockSize = gpCacheHeader->nBlockTableSize;
         if (nBlockSize < 0x400)
@@ -461,7 +461,7 @@ int __cdecl CACHE_LoadCache()
             goto error;
         }
 
-        sub_00518E60_DecryptBlock((unsigned int*)gpCacheBlockTable, nBlockSize, sub_00518FA0_HashString(3, "(block table)"));
+        sub_00518E60_DecryptBlock((unsigned int*)gpCacheBlockTable, nBlockSize, CACHE_HashString(3, "(block table)"));
         goto loaded;
 
 error:
@@ -667,9 +667,9 @@ int __fastcall CACHE_WriteCachedFile(const char* szName, const void* pData, unsi
     }
 
     {
-        const unsigned int dwIndex = sub_00518FA0_HashString(0, szName);
-        const unsigned int dwNameA = sub_00518FA0_HashString(1, szName);
-        const unsigned int dwNameB = sub_00518FA0_HashString(2, szName);
+        const unsigned int dwIndex = CACHE_HashString(0, szName);
+        const unsigned int dwNameA = CACHE_HashString(1, szName);
+        const unsigned int dwNameB = CACHE_HashString(2, szName);
         unsigned int nSlot = dwIndex & (gpCacheHeader->nHashTableSize - 1);
         const unsigned int nStart = nSlot;
         D2CacheHashEntryStrc* pTable = gpCacheHashTable;
@@ -761,7 +761,7 @@ int __fastcall CACHE_WriteCachedFile(const char* szName, const void* pData, unsi
         unsigned int* pBuffer = (unsigned int*)SMemAlloc(nHashBytes > nBlockBytes ? nHashBytes : nBlockBytes, ".\\CACHE.CPP", 0x391, 0);
         SetFilePointer(ghCacheFile, gpCacheHeader->dwHashOffset, 0, 0);
         memcpy(pBuffer, gpCacheHashTable, nHashBytes);
-        sub_00518EC0_EncryptBlock(pBuffer, nHashBytes, sub_00518FA0_HashString(3, "(hash table)"));
+        sub_00518EC0_EncryptBlock(pBuffer, nHashBytes, CACHE_HashString(3, "(hash table)"));
         gpCacheHeader->dwHashCrc = sub_00518DE0_Crc32(pBuffer, nHashBytes);
         WriteFile(ghCacheFile, pBuffer, nHashBytes, &nCount, 0);
         if (nCount != nHashBytes)
@@ -773,7 +773,7 @@ int __fastcall CACHE_WriteCachedFile(const char* szName, const void* pData, unsi
 
         SetFilePointer(ghCacheFile, gpCacheHeader->dwBlockOffset, 0, 0);
         memcpy(pBuffer, gpCacheBlockTable, nBlockBytes);
-        sub_00518EC0_EncryptBlock(pBuffer, nBlockBytes, sub_00518FA0_HashString(3, "(block table)"));
+        sub_00518EC0_EncryptBlock(pBuffer, nBlockBytes, CACHE_HashString(3, "(block table)"));
         gpCacheHeader->dwBlockCrc = sub_00518DE0_Crc32(pBuffer, nBlockBytes);
         WriteFile(ghCacheFile, pBuffer, nBlockBytes, &nCount, 0);
         SMemFree(pBuffer, ".\\CACHE.CPP", 0x3AB, 0);

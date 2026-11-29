@@ -172,7 +172,7 @@ extern "C" long __cdecl _time32(long* pTime); // 0x006850E6
 
 int __fastcall BNSEND_SendReportVersion(unsigned int dwExeVersion, unsigned int dwExeHash, const char* szExeInfo); // 0x0051A8F0
 
-int __cdecl sub_0051BEC0_IsExpansion(); // 0x0051BEC0
+int __cdecl BNCLIENT_IsExpansion(); // 0x0051BEC0
 
 int __fastcall BNSEND_SendPacket(unsigned char nId, const void* pData, unsigned int nSize); // 0x0051C5C0
 
@@ -335,7 +335,7 @@ void __cdecl BNDOWNLOAD_LogPrintf(const char* szFormat, ...); // 0x00518D40
 
 int __cdecl CACHE_LoadCache(); // 0x005193E0
 
-void __cdecl sub_0051A480_DebugLog(const char* szFormat, ...); // 0x0051A480
+void __cdecl BNCLIENT_DebugLog(const char* szFormat, ...); // 0x0051A480
 
 int __fastcall BNSEND_SendChangePasswordLegacy(const char* szAccountName, const char* szOldPassword, const char* szNewPassword); // 0x0051A7D0
 
@@ -744,7 +744,7 @@ int __fastcall BNSEND_SendReportVersion(unsigned int dwExeVersion, unsigned int 
     D2BnReportVersionPacketStrc tPacket;
     memset(&tPacket, 0, sizeof(tPacket));
     tPacket.dwPlatform = 0x49583836;
-    tPacket.dwProduct = sub_0051BEC0_IsExpansion() ? 0x44325850 : 0x44324456;
+    tPacket.dwProduct = BNCLIENT_IsExpansion() ? 0x44325850 : 0x44324456;
     tPacket.dwVersion = 0xE;
     tPacket.nExeVersion = dwExeVersion;
     tPacket.nExeHash = dwExeHash;
@@ -760,7 +760,7 @@ int __cdecl BNSEND_SendStartVersioning()
     D2BnLogonRequestStrc tRequest;
     memset(&tRequest, 0, sizeof(tRequest));
     tRequest.dwPlatform = 0x49583836;
-    tRequest.dwProduct = sub_0051BEC0_IsExpansion() ? 0x44325850 : 0x44324456;
+    tRequest.dwProduct = BNCLIENT_IsExpansion() ? 0x44325850 : 0x44324456;
     tRequest.dwVersion = 0x0E;
     sub_00520C00_ClearReply(6);
     if (BNSEND_SendPacket(6, &tRequest, sizeof(tRequest)) < 0)
@@ -856,7 +856,7 @@ void __cdecl BNSEND_FreeChannelList()
 int __fastcall BNSEND_GetChannelList(int bNoExpansion)
 {
     unsigned int nFlags = 0;
-    if (sub_0051BEC0_IsExpansion() && !bNoExpansion)
+    if (BNCLIENT_IsExpansion() && !bNoExpansion)
     {
         nFlags |= 1;
     }
@@ -880,7 +880,7 @@ int __fastcall BNSEND_JoinChannel(const char* szChannel, int bFlag, int bNoExpan
     else
     {
         tPacket.dwFlags = 1;
-        if (sub_0051BEC0_IsExpansion() && !bNoExpansion)
+        if (BNCLIENT_IsExpansion() && !bNoExpansion)
             tPacket.dwFlags |= 4;
         SStrCopy(tPacket.szChannel, "Diablo II", 0x100);
     }
@@ -920,7 +920,7 @@ int __fastcall BNSEND_EscapeBytes(unsigned char* data, unsigned int length)
 // 0x0051AE10
 int __fastcall BNSEND_SendEnterChat(const char* szArg1, const char* szArg2, int nArg3)
 {
-    int nProduct = sub_0051BEC0_IsExpansion() ? 0x44325850 : 0x44324456;
+    int nProduct = BNCLIENT_IsExpansion() ? 0x44325850 : 0x44324456;
     BNSEND_SendPacket(0x0B, &nProduct, 4);
 
     char szBuffer[0x200] = { 0 };
@@ -967,7 +967,7 @@ int __cdecl BNSEND_CheckAd()
 {
     D2BnCheckAdPacketStrc tPacket;
     tPacket.dwPlatform = 0x49583836;
-    tPacket.dwProduct = sub_0051BEC0_IsExpansion() ? 0x44325850 : 0x44324456;
+    tPacket.dwProduct = BNCLIENT_IsExpansion() ? 0x44325850 : 0x44324456;
     tPacket.dwVersion = gnVersion;
     tPacket.nTime = _time32(0);
     BNSEND_SendPacket(0x15, &tPacket, sizeof(tPacket));
@@ -979,7 +979,7 @@ int __cdecl BNSEND_SendDisplayAd()
 {
     D2BnVersionPacketStrc tPacket;
     tPacket.dwPlatform = 0x49583836;
-    tPacket.dwProduct = sub_0051BEC0_IsExpansion() ? 0x44325850 : 0x44324456;
+    tPacket.dwProduct = BNCLIENT_IsExpansion() ? 0x44325850 : 0x44324456;
     tPacket.dwVersion = gnVersion;
     tPacket.szText[1] = tPacket.szText[0] = 0;
     BNSEND_SendPacket(0x21, &tPacket, 0x0E);
@@ -1086,7 +1086,7 @@ void* __fastcall BNSEND_GetGamesList(const char* szGameName, const char* szGameP
 int __fastcall BNSEND_SendNotifyJoin(const char* szGameName, const char* szPassword)
 {
     D2BnNotifyJoinPacketStrc tPacket;
-    tPacket.dwProduct = sub_0051BEC0_IsExpansion() ? 0x44325850 : 0x44324456;
+    tPacket.dwProduct = BNCLIENT_IsExpansion() ? 0x44325850 : 0x44324456;
     tPacket.dwVersion = 0xE;
     char* pText = tPacket.aData;
     pText += SStrCopy(pText, szGameName, 0x100) + 1;
@@ -1433,27 +1433,27 @@ unsigned long __stdcall BNSEND_ResolveHostThread(void* pArguments)
 
     char** ppList = pHost->h_addr_list;
     int nCount = 0;
-    sub_0051A480_DebugLog("");
-    sub_0051A480_DebugLog("Original servlist:");
+    BNCLIENT_DebugLog("");
+    BNCLIENT_DebugLog("Original servlist:");
     while (ppList[nCount])
     {
-        sub_0051A480_DebugLog("%d --> %s", nCount, inet_ntoa(*(D2InAddrStrc*)ppList[nCount]));
+        BNCLIENT_DebugLog("%d --> %s", nCount, inet_ntoa(*(D2InAddrStrc*)ppList[nCount]));
         ++nCount;
     }
-    sub_0051A480_DebugLog("");
-    sub_0051A480_DebugLog("Scrambled servlist:");
+    BNCLIENT_DebugLog("");
+    BNCLIENT_DebugLog("Scrambled servlist:");
 
     srand(GetTickCount());
     for (int j = 0; j < nCount - 1; ++j)
     {
         const int k = rand() * (nCount - 1 - j) / 0x8000 + j;
         D2_ASSERT(j <= k, 0x1AD);
-        sub_0051A480_DebugLog("%d <-> %d SWAP", j, k);
+        BNCLIENT_DebugLog("%d <-> %d SWAP", j, k);
         const unsigned long nTemp = ((D2InAddrStrc*)ppList[j])->s_addr;
         ((D2InAddrStrc*)ppList[j])->s_addr = ((D2InAddrStrc*)ppList[k])->s_addr;
         ((D2InAddrStrc*)ppList[k])->s_addr = nTemp;
     }
-    sub_0051A480_DebugLog("");
+    BNCLIENT_DebugLog("");
 
     char* p = szOut;
     for (char** pp = pHost->h_addr_list; *pp; ++pp)
@@ -1818,7 +1818,7 @@ int __stdcall sFastestConnect(char* szServerList)
 {
     D2BnServerEntryStrc aServers[32];
 
-    sub_0051A480_DebugLog("sFastestConnect()");
+    BNCLIENT_DebugLog("sFastestConnect()");
     memset(aServers, 0, sizeof(aServers));
     BNDOWNLOAD_SetStatus(0x66);
     if (!szServerList)
@@ -1850,7 +1850,7 @@ int __stdcall sFastestConnect(char* szServerList)
             dwLastTick = GetTickCount();
             if (szToken && *szToken && nServers < 32)
             {
-                sub_0051A480_DebugLog("  Try to connect to %s", szToken);
+                BNCLIENT_DebugLog("  Try to connect to %s", szToken);
                 strcpy(pEntry->szAddress, szToken);
                 pEntry->pSafeSock = FOG_SOCKET_ConnectEx(pEntry->szAddress, 6112, BNSEND_ReceiveThread, 0, "Client->BNet", 1);
                 ++nServers;
@@ -1942,7 +1942,7 @@ int __stdcall sFastestConnect(char* szServerList)
     gbReady = 1;
     if (!BNDOWNLOAD_IsReady())
     {
-        sub_0051A480_DebugLog("  Error, not connected.");
+        BNCLIENT_DebugLog("  Error, not connected.");
         return 0;
     }
 
@@ -1959,7 +1959,7 @@ int __stdcall sFastestConnect(char* szServerList)
     char nByte = 1;
     if (FOG_SOCKET_Send(pConnected, &nByte, 1) <= 0)
     {
-        sub_0051A480_DebugLog("  Failed send.");
+        BNCLIENT_DebugLog("  Failed send.");
         return 0;
     }
 
@@ -2002,7 +2002,7 @@ int __stdcall sFastestConnect(char* szServerList)
 // 0x0051D0A0
 unsigned long __cdecl BattleConnectFastest(void* pParameter)
 {
-    sub_0051A480_DebugLog("BattleConnectFastest()");
+    BNCLIENT_DebugLog("BattleConnectFastest()");
     if (InterlockedIncrement(&gnSendBusy) > 1)
     {
         InterlockedDecrement(&gnSendBusy);
@@ -2011,7 +2011,7 @@ unsigned long __cdecl BattleConnectFastest(void* pParameter)
 
     BNDOWNLOAD_SetStatus(0x66);
     BNSEND_GetServerAddress(gszBnetHost, 0x100);
-    sub_0051A480_DebugLog("   connect to: %s", gszBnetHost);
+    BNCLIENT_DebugLog("   connect to: %s", gszBnetHost);
     sub_00518C70_LogIndent(2, 4);
     BNDOWNLOAD_LogPrintf("querying gateway %s", gszBnetHost);
     gszBnetAddress[0] = 0;
@@ -2022,7 +2022,7 @@ unsigned long __cdecl BattleConnectFastest(void* pParameter)
     {
         InterlockedDecrement(&gnSendBusy);
         BNMESSQUEUE_SetState(0xC);
-        sub_0051A480_DebugLog("   failed to get server list");
+        BNCLIENT_DebugLog("   failed to get server list");
         sub_00518C70_LogIndent(2, -4);
         return 0;
     }
@@ -2044,7 +2044,7 @@ void* __cdecl BNSEND_OpenBNetConnection()
     BNDOWNLOAD_LogPrintf("Connecting to Battle.net...");
     if (InterlockedCompareExchange(&gnConnected, 0, 0))
     {
-        sub_0051A480_DebugLog("   already connected");
+        BNCLIENT_DebugLog("   already connected");
         return 0;
     }
     if (!sub_0051C470_CloseBNetConnection())
@@ -2376,7 +2376,7 @@ int __stdcall BNSEND_SendAuthCheck()
     const unsigned int dwExeHash = GAME_GetExeHash();
     gdwClientToken += _time32(0);
     gdwClientToken += GetTickCount();
-    if (sub_0051BEC0_IsExpansion())
+    if (BNCLIENT_IsExpansion())
     {
         D2AuthCheck2Strc tPacket;
         if (!BNSEND_BuildCDKeyInfo(&tPacket.aKeys[0], szKey0, gdwClientToken, BNCLIENT_GetServerToken()))
@@ -2426,7 +2426,7 @@ int __stdcall BNSEND_CheckCDKeys()
     char aKeyBlock[12];
     GRID_LockCDKeys();
     int bResult = CheckCDKeySlot(0, &nProduct, &nValue1, &nValue2, aKeyBlock);
-    if (bResult && sub_0051BEC0_IsExpansion())
+    if (bResult && BNCLIENT_IsExpansion())
         bResult = CheckCDKeySlot(1, &nProduct, &nValue1, &nValue2, aKeyBlock);
     GRID_UnlockCDKeys();
     return bResult;
