@@ -74,11 +74,7 @@ struct AsyncData;
 
 struct D2CmpSpriteFileStrc;
 
-struct D2CmpDC6CelStrc;
-
 struct D2CmpSpriteEntryStrc;
-
-struct D2CmpDC6FrameStrc;
 
 
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
@@ -213,8 +209,6 @@ extern "C" const char gszObjectsDir[];
 extern "C" const char gszNoCompressName[];
 
 extern "C" const char gszDataGlobal[]; // 0x006D4118
-
-struct D2CmpDC6CelStrc { char unk0x00[0x2C]; };
 
 
 int gnCelDataCacheUsedMemory; // 0x0088DB28
@@ -704,26 +698,26 @@ static void __stdcall D2CMPSpriteInitFrames(D2CmpSpriteFileStrc* pFile, D2GfxDat
     D2_ASSERT(!(pFile->dwFlags & 1), 0x50F);
     D2_ASSERT(!pEntry->bFramesInitialized, 0x512);
 
-    const int nSize = pEntry->nFrames * pEntry->nFramesPerDirection * sizeof(D2CmpDC6CelStrc);
-    D2CmpDC6CelStrc* pCels = (D2CmpDC6CelStrc*)FOG_AllocPool(gCmpTileCache.pMemPool, nSize, ".\\SRC\\SpriteCache.cpp", 0x517, 0);
+    const int nSize = pEntry->nFrames * pEntry->nFramesPerDirection * sizeof(D2CelBlockStrc);
+    D2CelBlockStrc* pCels = (D2CelBlockStrc*)FOG_AllocPool(gCmpTileCache.pMemPool, nSize, ".\\SRC\\SpriteCache.cpp", 0x517, 0);
     memset(pCels, 0, nSize);
 
     char* pData = (char*)FOG_AsyncDataGetBuffer(pEntry->pAsync);
     D2_ASSERT(pData, 0x524);
 
     int nOffset = pEntry->aOffsets[pEntry->nFirstFrame];
-    D2CmpDC6FrameStrc* pFrame;
-    for (unsigned int i = 0; i < (unsigned int)(pEntry->nFrames * pEntry->nFramesPerDirection); ++i, nOffset += pFrame->nLength + pFrame->nOffsetY_14 + 0x23)
+    D2CelStrc* pFrame;
+    for (unsigned int i = 0; i < (unsigned int)(pEntry->nFrames * pEntry->nFramesPerDirection); ++i, nOffset += pFrame->nLength + pFrame->nDataSize + 0x23)
     {
-        pFrame = (D2CmpDC6FrameStrc*)(pData + nOffset);
-        if (pFrame->nFlip != 0 || pFrame->nWidth > 0x100 || pFrame->nHeight > 0x100)
+        pFrame = (D2CelStrc*)(pData + nOffset);
+        if (pFrame->bFlip != 0 || (unsigned int)pFrame->nWidth > 0x100 || (unsigned int)pFrame->nHeight > 0x100)
         {
             D2CMPSpriteBuildName(pContext, szName);
             D2CMPSpriteBuildPath(szName, pContext, szPath);
             D2_ASSERT(0, 0x58C);
         }
 
-        pFrame->pCel = &pCels[i];
+        pFrame->pBlockPixelData = &pCels[i];
     }
 
     pEntry->bFramesInitialized = 1;
@@ -1201,7 +1195,7 @@ static D2CelStrc* __stdcall SPRITECACHE_FindDC6Frame(void* pData, D2GfxDataStrc*
         return 0;
 
     int nIndex;
-    D2CmpDC6FrameStrc* pFrame = (D2CmpDC6FrameStrc*)pData;
+    D2CelStrc* pFrame = (D2CelStrc*)pData;
     if (pContext->nUnitType == 6 && (pContext->nFlags & 2))
         nIndex = CelGameDirToFileDir(pContext->nDirection, pHeader->nDirections - 1);
     else if (pContext->nUnitType == 2)
@@ -1221,19 +1215,19 @@ static D2CelStrc* __stdcall SPRITECACHE_FindDC6Frame(void* pData, D2GfxDataStrc*
     const int nFrame = pContext->nFrame;
     for (int i = 0; i <= nFrame; ++i)
     {
-        pFrame = (D2CmpDC6FrameStrc*)((char*)pData + nOffset);
-        if (pFrame->nFlip != 0)
+        pFrame = (D2CelStrc*)((char*)pData + nOffset);
+        if (pFrame->bFlip != 0)
             return 0;
-        if (pFrame->nWidth > 0x100)
+        if ((unsigned int)pFrame->nWidth > 0x100)
             return 0;
-        if (pFrame->nHeight > 0x100)
+        if ((unsigned int)pFrame->nHeight > 0x100)
             return 0;
-        nOffset += pFrame->nLength + pFrame->nOffsetY_14 + 0x23;
+        nOffset += pFrame->nLength + pFrame->nDataSize + 0x23;
         if (nOffset < 0)
             return 0;
     }
 
-    return (D2CelStrc*)pFrame;
+    return pFrame;
 }
 
 // 0x005FEC50

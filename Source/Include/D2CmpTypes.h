@@ -7,7 +7,7 @@
 
 struct D2CelFileStrc;
 struct D2CelStrc;
-struct D2CmpDC6CelStrc;
+struct D2CelBlockStrc;
 struct D2CmpTileNodeStrc;
 struct D2CofDataStrc;
 struct D2SpriteCacheNodeStrc;
@@ -15,7 +15,6 @@ struct AsyncData;
 struct D2CmpGfxHashEntryStrc;
 struct D2CmpTileBlockStrc;
 struct D2CmpSpriteEntryStrc;
-struct D2CmpDC6FrameStrc;
 struct D2CmpSpriteFileStrc;
 struct D2CmpLoadDescStrc;
 struct D2CmpDC6HeaderStrc;
@@ -102,6 +101,20 @@ struct D2CmpTileBlockStrc
     void* pExtra; // 0x5C
 };
 
+// One cel of a cel file: its size and offsets, the block D2CMP caches its pixels in, and the coded data.
+struct D2CelStrc
+{
+    int bFlip; // 0x00
+    int nWidth; // 0x04
+    int nHeight; // 0x08
+    int nXOffset; // 0x0C
+    int nYOffset; // 0x10
+    unsigned int nDataSize; // 0x14
+    D2CelBlockStrc* pBlockPixelData; // 0x18
+    unsigned int nLength; // 0x1C
+    unsigned char data[1]; // 0x20
+};
+
 struct D2CmpSpriteEntryStrc
 {
     int nType; // 0x00
@@ -123,19 +136,6 @@ struct D2CmpSpriteEntryStrc
     int aOffsets[33]; // 0x2C
     AsyncData* pAsync; // 0xB0
     D2SpriteCacheNodeStrc* pHolder; // 0xB4
-};
-
-struct D2CmpDC6FrameStrc
-{
-    int nFlip; // 0x00
-    unsigned int nWidth; // 0x04
-    unsigned int nHeight; // 0x08
-    int nOffsetX; // 0x0C
-    int nOffsetY_10; // 0x10
-    int nOffsetY_14; // 0x14
-    D2CmpDC6CelStrc* pCel; // 0x18
-    int nLength; // 0x1C
-    unsigned char pPixels[4]; // 0x20
 };
 
 struct D2CmpSpriteFileStrc
@@ -169,7 +169,7 @@ struct D2CmpDC6HeaderStrc
     int bFramesReady; // 0x08
     int aOffsets[1]; // 0x0C
     int unused0x10[2]; // 0x10
-    D2CmpDC6FrameStrc* pFrames[1]; // 0x18
+    D2CelStrc* pFrames[1]; // 0x18
     int unused0x1C[29]; // 0x1C
     AsyncData* pAsync; // 0x90
 };
@@ -339,7 +339,6 @@ D2_CHECK_SIZE(D2CmpSubTileHeaderStrc, 0x10);
 D2_CHECK_SIZE(D2CmpGfxHashEntryStrc, 0x30);
 D2_CHECK_SIZE(D2CmpTileBlockStrc, 0x60);
 D2_CHECK_SIZE(D2CmpSpriteEntryStrc, 0xB8);
-D2_CHECK_SIZE(D2CmpDC6FrameStrc, 0x24);
 D2_CHECK_SIZE(D2CmpSpriteFileStrc, 0x20);
 D2_CHECK_SIZE(D2CmpLoadDescStrc, 0x1C);
 D2_CHECK_SIZE(D2CmpDC6HeaderStrc, 0x94);

@@ -35,16 +35,16 @@ void __fastcall RawBuildCelFile(D2CmpRawStrc* pRaw, D2CmpDC6HeaderStrc* pDC6)
          (int)pRawFrame > 0; pRawFrame = pRawFrame->pNext)
     {
         unsigned int nLength = pRawFrame->nWidth * pRawFrame->nHeight * 3;
-        D2CmpDC6FrameStrc* pFrame = (D2CmpDC6FrameStrc*)FOG_Alloc(nLength + 0x23, ".\\SRC\\Raw.cpp", 0x22, 0);
-        pFrame->nFlip = pRawFrame->nFlip;
+        D2CelStrc* pFrame = (D2CelStrc*)FOG_Alloc(nLength + 0x23, ".\\SRC\\Raw.cpp", 0x22, 0);
+        pFrame->bFlip = pRawFrame->nFlip;
         pFrame->nWidth = pRawFrame->nWidth;
         pFrame->nHeight = pRawFrame->nHeight;
-        pFrame->nOffsetX = pRawFrame->nOffsetX;
-        pFrame->nOffsetY_10 = pRawFrame->nOffsetY;
-        pFrame->nOffsetY_14 = 0;
-        pFrame->pCel = 0;
+        pFrame->nXOffset = pRawFrame->nOffsetX;
+        pFrame->nYOffset = pRawFrame->nOffsetY;
+        pFrame->nDataSize = 0;
+        pFrame->pBlockPixelData = 0;
         pFrame->nLength = nLength;
-        memcpy(pFrame->pPixels, pRawFrame->pData, nLength);
+        memcpy(pFrame->data, pRawFrame->pData, nLength);
 
         unsigned int nDirections = pRaw->nDirections;
         int nDirection;

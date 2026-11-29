@@ -1227,7 +1227,6 @@ struct D2CmpDC6HeaderStrc;
 
 struct D2CmpDC6CacheEntryStrc;
 
-struct D2CmpDC6FrameStrc;
 
 typedef char* va_list;
 
@@ -1637,7 +1636,7 @@ int __stdcall CelGetOffsetY(D2CelStrc* pCel)
 char* __stdcall CelGetControlData(D2CelStrc* pCel)
 {
     D2_ASSERT(pCel, 0x5B4);
-    return pCel->data;
+    return (char*)pCel->data;
 }
 
 // 0x006019B0

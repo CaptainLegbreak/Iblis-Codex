@@ -87,8 +87,6 @@ int ganRemapEnd[80]; // 0x008E9E88
 
 int ganRemapOffsets[80 * 80]; // 0x008E9FC8
 
-struct D2CelStrc { unsigned int flags,width,height; unsigned char unknown0C[0x14]; unsigned char pixels[1]; };
-
 extern const char gszEmptyAssert[]; // 0x006CC837
 
 
@@ -1977,20 +1975,20 @@ int __cdecl D2CMPToggleCelDrawMode()
 void __fastcall CelDrawRle(D2CelStrc* pCel, unsigned char* pDest, int nX, int nLeft, int nRight, int nPitch, int nSkipRows, int nRows, const unsigned char* pMapA, const unsigned char* pBlend, const unsigned char* pMapB)
 {
     const int nStartX = nX;
-    const int nWidth = pCel->width;
+    const int nWidth = pCel->nWidth;
     if ((unsigned int)nPitch < (unsigned int)nWidth)
     {
         FOG_DisplayHalt("", sub_00408090(), 1514);
         exit(-1);
     }
-    if ((unsigned int)(nSkipRows + nRows) > pCel->height)
+    if ((unsigned int)(nSkipRows + nRows) > (unsigned int)pCel->nHeight)
     {
         FOG_DisplayHalt("", sub_00408090(), 1515);
         exit(-1);
     }
 
-    const unsigned char* pSrc = CelSkipRleLines(pCel->pixels, nSkipRows);
-    const int nStride = (pCel->flags & 1) ? nPitch : -nPitch;
+    const unsigned char* pSrc = CelSkipRleLines(pCel->data, nSkipRows);
+    const int nStride = (pCel->bFlip & 1) ? nPitch : -nPitch;
 
     if (gnGenericRle)
     {
@@ -2294,7 +2292,7 @@ static inline const char* __fastcall SkipCelRows(const char* current,int rows)
 void __fastcall CelDrawRleShadow(const D2CelStrc* cel,unsigned char* dst,int x,int clipLeft,int clipRight,unsigned int pitch,int skip,int rows,const unsigned char* table,int color)
 {
  int startX=x;
- if(pitch<cel->width) { FOG_DisplayHalt("",sub_00408090(),1871);exit(-1); }
+ if(pitch<(unsigned int)cel->nWidth) { FOG_DisplayHalt("",sub_00408090(),1871);exit(-1); }
  const char* src=SkipCelRows((const char*)cel+32,skip*2);
  int step=-(int)pitch;
  unsigned char* nextRow=dst+step;
