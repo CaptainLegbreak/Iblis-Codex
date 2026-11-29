@@ -35,65 +35,13 @@ tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane
   D2ElemDamageStatsStrc moved up (nothing new declared; the two tables' old lines and comment go). Immunity: equal with 1, 5,
   13, 21 ... 61 unused names added after the first include. docs/declaration-order.md gains the row; namecount --known reads
   both pins inside their ranges. Game.exe identical. Audit guard vs main: no count rose. Linkdebt: 12,382 -> 12,382.
-  Lane 2: join-skilldesc-2 rebases onto this (the coordinator's note).
-- Sat Nov 28 19:57 PST 2026: **lane15/decls-engine-skills** (d11847ad9, VERIFIED tree 5adfd62aa591a0a400059046330fefdbc09b63c9, **stacked on decls-root-2** 3920340d2, decls-ui and decls-root, on main
-  3271aecc1 = #523; merge-tree clean on #524). ENGINE/GfxUtil.cpp, Gfx_0046F870.cpp, SKILLS/SkillsMon.cpp, SkillsNec.cpp and
-  WARDEN/WardenClient.cpp: 14 private copies go (SkillsNec.cpp takes D2CommonApi2.h for STATLIST_GetOwner), 6 new
-  D2ClientFuncs.h prototypes (held to 9 names for SkillDesc.cpp's band); D2Client.h's SCMD_StartTimedEffect takes its
-  definition's parameter names. Particle.cpp's and SkillsMon.cpp's D2Common copies stay (D2CommonApi*.h clashes with their
-  own WAYPOINTS_AllocWaypointData / PATH_GetDirection). VERIFIED tree 5adfd62aa591a0a400059046330fefdbc09b63c9; Game.exe
-  identical. Audit guard vs its base #523: no count rose (pointer casts 4,967 -> 4,965). Linkdebt: 12,916 -> 12,911
-  (D2Client 5,194 -> 5,189), no module rose. **The whole stack merged into #524 builds identical** (VERIFIED tree
-  8d057735e7a2e4413c16f7150da4d19b1c52fea1; audit vs #524: pointer casts 4,963 -> 4,961, no count rose).
-- Sat Nov 28 19:13 PST 2026: **lane15/decls-root-2** (3920340d2, VERIFIED tree 2ae155eba1ac2053f89566641b86133f4a6e9d15, **stacked on decls-ui** de275de3e and decls-root, on main 3271aecc1 = #523;
-  merge-tree clean on #523). Unknown_004A43E0.cpp, 004B9200.cpp, 004BC1B0.cpp, 004BC1B0_004BE770.cpp (unclaimed since lane
-  4's closing note) and the copies decls-ui left in UI/SkillDesc_004E1FF0.cpp and npcmenu.cpp: 53 private copies go, 39 new
-  D2ClientFuncs.h prototypes. The two folders go together on purpose: the lines come to 58 names, which with decls-ui's 8 is
-  2 over a multiple of 64 above decls-root, where SkillDesc.cpp's 0x004E89A0 is equal; root's copies alone need 30 names,
-  inside the band where it flips. VERIFIED tree 2ae155eba1ac2053f89566641b86133f4a6e9d15; Game.exe identical. Audit guard vs
-  main: no count rose. Linkdebt: 12,916 -> 12,912 (D2Client 5,194 -> 5,190), no module rose.
-- Sat Nov 28 19:01 PST 2026: **lane15/decls-ui** (de275de3e, VERIFIED tree 806a28843097a46547a05a4e43e652e20e50f203, **stacked on decls-root** 38d37dbd9, on main 3271aecc1 = #523;
-  merge-tree clean on #523). UI/SkillDesc_004E1FF0.cpp, SkillDesc_004F30A0.cpp, UseItem.cpp, npcmenu.cpp: 17 private copies go
-  (the headers already have them, or 5 new D2ClientFuncs.h prototypes); D2Client.h's CUNIT_IsPlayerDeadOrMissing and
-  AUTOMAP_IsCursorOverMiniPanelButton take their definitions' text (no count change). The new lines are held to 8 names:
-  **SkillDesc.cpp's 0x004E89A0** (count-sensitive through gaElemDamageStats, lane 2's note) stays equal on top of decls-root
-  with 1-12 or 48-64 names more and flips with 14-40 (measured with unused externs at the end of D2ClientFuncs.h); the other
-  25 copies of these units wait for a later branch. VERIFIED tree 806a28843097a46547a05a4e43e652e20e50f203; Game.exe
-  identical. Audit guard vs main: no count rose. Linkdebt: 12,916 -> 12,916, no module changed.
-- Sat Nov 28 18:57 PST 2026: **lane15/decls-root** (38d37dbd9, VERIFIED tree 06d211dfd1ce742400f3374de0b8e01e95dca34c, on main 3271aecc1 = #523; merge-tree clean on #523; replaces
-  67fc4ef82, same change regenerated on #523 since D2Client is /Ob1 now). D2Client's root folder, the nine unclaimed units
-  (Unknown_0044B400, 0044BA20, 0045C370, 0045FB80, 00482C70, 004A9BD0, 004D9FC0, 004E1320, 004E4670): 69 private `// 0x`
-  declarations go. Other modules' symbols through tools/genheaders.py (missing lines appended to D2CommonApi.h, D2GameApi.h,
-  D2MCPClientApi.h with the definition's type); D2Client's own: where D2Client.h/D2ClientFuncs.h already declares the address
-  the copy just goes, otherwise the definition's prototype is appended to D2ClientFuncs.h (34 lines). Left in place (56
-  addresses): a copy whose header line would clash with another unit's own declaration or with the generated data's
-  `extern "C"` placeholder (type_disagreement items in claimed files), static/duplicated definitions, copies under another
-  name, Unknown_00482C70.cpp's D2Common copies (it defines a static UNITS_GetWeaponClass), anything above a unit's first
-  #include (pins). VERIFIED tree 06d211dfd1ce742400f3374de0b8e01e95dca34c; Game.exe identical. Audit guard vs main: no
-  count rose. Linkdebt: 12,916 -> 12,916, no module changed (the copies removed already agreed with their definitions).
-
-### Claimed
+  Lane 2: join-skilldesc-2 rebases onto this (the coordinator's note).### Claimed
 
 - Sat Nov 28 21:16 PST 2026: **lane15/decls-root-3** (building, on decls-ui-2): declaration lines in D2ClientFuncs.h Unknown_00451E70.cpp Unknown_0045AE90.cpp Unknown_00460420.cpp Unknown_0046ACE0.cpp Unknown_00477620.cpp Unknown_0047CC90.cpp Unknown_0049AF60.cpp Unknown_004A6460.cpp Unknown_004AA9C0.cpp Unknown_004B8720.cpp Unknown_004BABF0.cpp Unknown_004BBE10.cpp Unknown_004C9D50.cpp Unknown_004DC7B0.cpp Unknown_004DCAA0.cpp Unknown_004DF1C0.cpp Unknown_004DF770.cpp Unknown_004F1430.cpp Unknown_004F3FB0.cpp Unknown_004F4170.cpp Unknown_004F42E0.cpp Unknown_004F4450.cpp (none in another lane's open branch).
 - Sat Nov 28 21:01 PST 2026: **lane15/decls-ui-2** (Ready, on decls-deferred): the private declarations in Source/D2Client/UI/automap.cpp,
   Hireables.cpp, SkillDesc.cpp, Party.cpp, CmdTbl.cpp, dialog.cpp, QuestLog.cpp, text_0049D5A0.cpp, text_004A10E0.cpp,
   spellsel.cpp, editbox.cpp, npcmenu_004B5C60.cpp (none is in an open branch of another lane from the last three hours);
-  lines appended at the end of D2ClientFuncs.h and the export headers.
-- Sat Nov 28 19:06 PST 2026: **lane15/decls-root-2** (Ready, stacked on decls-ui): the private declarations in
-  Source/D2Client/Unknown_004A43E0.cpp, Unknown_004B9200.cpp, Unknown_004BC1B0.cpp, Unknown_004BC1B0_004BE770.cpp and the rest
-  of UI/SkillDesc_004E1FF0.cpp's and UI/npcmenu.cpp's; lines appended at the end of D2ClientFuncs.h.
-  **lane15/decls-engine-skills** (Ready, stacked on decls-root-2): the private declarations in ENGINE/GfxUtil.cpp,
-  Gfx_0046F870.cpp, SKILLS/SkillsMon.cpp, SkillsNec.cpp and WARDEN/WardenClient.cpp; D2Client.h's SCMD_StartTimedEffect line;
-  lines appended at the end of D2ClientFuncs.h.
-- Sat Nov 28 18:02 PST 2026: **lane15/decls-ui** (Ready): the private declarations in Source/D2Client/UI/SkillDesc_004E1FF0.cpp,
-  SkillDesc_004F30A0.cpp, UseItem.cpp, npcmenu.cpp; lines appended at the end of D2ClientFuncs.h and D2CommonApi.h; two
-  lines of D2Client.h (CUNIT_IsPlayerDeadOrMissing, AUTOMAP_IsCursorOverMiniPanelButton take their definitions' text).
-- Sat Nov 28 17:25 PST 2026: **lane15/decls-root** (Ready): the private declarations in Source/D2Client/Unknown_0044B400.cpp,
-  Unknown_0044BA20.cpp, Unknown_0045C370.cpp, Unknown_0045FB80.cpp, Unknown_00482C70.cpp, Unknown_004A9BD0.cpp,
-  Unknown_004D9FC0.cpp, Unknown_004E1320.cpp, Unknown_004E4670.cpp (declaration lines only; lane 4: no function moved);
-  lines appended at the end of D2Client/D2ClientFuncs.h, Include/D2CommonApi.h, D2GameApi.h, D2LangApi.h, D2MCPClientApi.h.
-
-### Notes for other lanes
+  lines appended at the end of D2ClientFuncs.h and the export headers.### Notes for other lanes
 
 - Sat Nov 28 19:55 PST 2026, **for lane 4: we overlap in a few files.** My stack (claimed 17:25-19:06: decls-root, decls-ui,
   decls-root-2, decls-engine-skills) deletes private declaration lines in Unknown_00482C70.cpp, Unknown_004A43E0.cpp,
@@ -134,6 +82,7 @@ tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane
 
 ### Status
 
+- Sat Nov 28 21:39 PST 2026: #527 took decls-root, -ui, -root-2, -engine-skills (Ready lines and claims dropped). Open: pin-skilldesc, decls-deferred, decls-ui-2 (Ready), decls-root-3 (verifying).
 - Sat Nov 28 20:44 PST 2026: check-in on #525. **Coordinator: my four decls branches have missed #524 and #525**; they still merge clean on #525
   (each checked with merge-tree). I've moved each one's VERIFIED tree onto its first line, in case that was it. They are a
   stack (root -> ui -> root-2 -> engine-skills), to be merged in that order. pin-skilldesc is Ready and independent; with it
