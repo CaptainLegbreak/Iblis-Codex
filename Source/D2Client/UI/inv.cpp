@@ -1899,10 +1899,7 @@ static int INV_IsInCubeRect(int nX, int nY)
     return 0;
 }
 
-int __cdecl sub_E04_Emit_00483AE0(int nX, int nY)
-{
-    return INV_IsInTradeOtherGrid(nX, nY);
-}
+
 
 
 
