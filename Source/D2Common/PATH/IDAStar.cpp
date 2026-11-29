@@ -38,7 +38,7 @@ struct D2PathIDAStarContextStrc
 typedef char chkIdaCount_M125[(int)&((D2PathIDAStarContextStrc*)0)->nNodesCount == 0x6274 ? 1 : -1];
 
 // 0x0067A550
-int __stdcall sub_0067A550_PathHeuristic(D2PathPointStrc tPoint1, D2PathPointStrc tPoint2)
+int __stdcall PATH_IDAStarHeuristic(D2PathPointStrc tPoint1, D2PathPointStrc tPoint2)
 {
     int nDiffX = tPoint2.X - tPoint1.X;
     if (nDiffX < 0)
