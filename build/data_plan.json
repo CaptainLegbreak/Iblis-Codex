@@ -48,12 +48,12 @@
    "bytes": 48,
    "definitions": 1,
    "externs": [
-    "extern \"C\" void __cdecl sub_0042E590_SetOwner(); // 0x0042E590",
-    "extern \"C\" void __cdecl sub_0042E5A0_Nop(); // 0x0042E5A0",
+    "void* __fastcall sub_0042E590_SetOwner(void* pOwner); // 0x0042E590",
+    "void __cdecl sub_0042E5A0_Nop(void); // 0x0042E5A0",
     "extern \"C\" void __cdecl CHATDLG_GetModuleInterface(); // 0x0043CBE0",
-    "extern \"C\" void __cdecl sub_0043CBF0_Nop(); // 0x0043CBF0",
+    "void __cdecl sub_0043CBF0_Nop(void); // 0x0043CBF0",
     "extern \"C\" void __cdecl WINMAIN_InitInterface(); // 0x0044B400",
-    "extern \"C\" void __cdecl WINMAIN_ShutdownInterface(); // 0x0044B420"
+    "void __cdecl WINMAIN_ShutdownInterface(void); // 0x0044B420"
    ],
    "fn_types": {},
    "include": "gen/data/Source/Main/Unknown_004059D0.inc",
@@ -2539,7 +2539,7 @@
     "void __fastcall D2GAME_AI_SpecialState12(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005E8340",
     "void __fastcall AITHINK_SpecialState13_Countess(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005E5C50",
     "void __fastcall AITHINK_SpecialState14_AttackOrApproach(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005E2610",
-    "extern \"C\" void __cdecl AITHINK_InitializeMountedImpSkills(); // 0x005E2CD0",
+    "void __fastcall AITHINK_InitializeMountedImpSkills(D2GameStrc*, D2UnitStrc*, D2AiTickParamStrc*); // 0x005E2CD0",
     "void __fastcall AITHINK_SpecialState16_MountedImp(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005E2D80",
     "void __fastcall AITHINK_Fn130_DeathMauler(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005EE260",
     "void __fastcall AITHINK_Fn127_NpcBarb(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005EDC50",

@@ -958,3 +958,10 @@ extern int gnQuestInitTableCount; // 0x00731888
 extern int gnQuestIntroTableCount; // 0x007318AC
 extern int gnBaseStatIdsToSend[]; // 0x00731AD8
 extern unsigned int gnA5Q4NpcIndices[]; // 0x007350E8
+int __fastcall QUESTS_QuickCheckPlayerGUID(D2QuestGUIDStrc* pGUIDs, int dwGUID); // 0x00545290
+void __fastcall D2Game_10034_Return(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg, int nValue); // 0x00545990
+void __stdcall SUNIT_ResetInteractInfo(D2UnitStrc* pUnit); // 0x00554190
+short __fastcall SUNIT_GetPartyId(D2UnitStrc* pPlayer); // 0x00554630
+D2UnitStrc* __fastcall D2GAME_SpawnMonster(D2GameStrc* pGame, D2ActiveRoomStrc* pRoom, int nX, int nY, int nMonsterId, int nAnimMode, int nMaxSearchRings, short nFlags); // 0x005B2F20
+extern "C" extern unsigned int gdwA1Q6ChippedGemCodes[7]; // 0x007361DC
+extern "C" extern unsigned int gdwA1Q6NormalGemCodes[7]; // 0x00736444

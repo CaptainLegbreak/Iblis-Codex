@@ -357,7 +357,7 @@ void D2BigPowModStrc::sub_005282A0_ComputeProof(const char* szName, const unsign
 }
 
 // 0x00528480
-void __stdcall sub_00528480_HashThreeBlocks(const unsigned char* pFirst, const unsigned char* pSecond, const unsigned char* pThird, unsigned char* pDigest)
+void D2BigPowModStrc::sub_00528480_HashThreeBlocks(const unsigned char* pFirst, const unsigned char* pSecond, const unsigned char* pThird, unsigned char* pDigest)
 {
     D2SrpSha1ContextStrc tContext;
     SHA_Init(&tContext);
