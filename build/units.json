@@ -35631,104 +35631,6 @@
      "name": "?BNDOWNLOAD_GetTime@@YAJPAJ@Z"
     },
     {
-     "va": "0x00521B50",
-     "length": 51,
-     "name": "?sub_00521B50_ReseedLogin@@YAXXZ"
-    },
-    {
-     "va": "0x00521B90",
-     "length": 10,
-     "name": "?sub_00521B90_ClearSrpState@@YAXXZ"
-    },
-    {
-     "va": "0x00521BA0",
-     "length": 71
-    },
-    {
-     "va": "0x00522050",
-     "length": 96,
-     "name": "?BNDOWNLOAD_ResendAccountLogon@@YAHXZ"
-    },
-    {
-     "va": "0x005223A0",
-     "length": 72,
-     "name": "?BNDOWNLOAD_SendAccountUpgrade@@YIHH@Z"
-    },
-    {
-     "va": "0x00522500",
-     "length": 38,
-     "name": "?BNDOWNLOAD_GetKeyNibble@@YIIPBII@Z"
-    },
-    {
-     "va": "0x00522530",
-     "length": 58,
-     "name": "BNDOWNLOAD_SetKeyNibble"
-    },
-    {
-     "va": "0x00522570",
-     "length": 34,
-     "name": "?BNDOWNLOAD_GetKeyBit@@YIIPBII@Z"
-    },
-    {
-     "va": "0x005225A0",
-     "length": 54,
-     "name": "BNDOWNLOAD_SetKeyBit"
-    },
-    {
-     "va": "0x005225E0",
-     "length": 98,
-     "name": "BNDOWNLOAD_MulAddWords"
-    },
-    {
-     "va": "0x00522650",
-     "length": 113,
-     "name": "BNDOWNLOAD_DecodeKeyDigits"
-    },
-    {
-     "va": "0x005226D0",
-     "length": 678
-    },
-    {
-     "va": "0x00522980",
-     "length": 349,
-     "name": "BNDOWNLOAD_SubstituteKeyNibbles"
-    },
-    {
-     "va": "0x00522AE0",
-     "length": 202
-    },
-    {
-     "va": "0x00522BC0",
-     "length": 86,
-     "name": "?BNDOWNLOAD_FillRandomBytes@@YIXPADH@Z"
-    },
-    {
-     "va": "0x00522C20",
-     "length": 10,
-     "name": "?BNDOWNLOAD_ClearCryptState@@YAXXZ"
-    },
-    {
-     "va": "0x00522C30",
-     "length": 478
-    },
-    {
-     "va": "0x00522E10",
-     "length": 520
-    },
-    {
-     "va": "0x00523020",
-     "length": 55,
-     "name": "?BNDOWNLOAD_GetAlignedData@@YIPADPAD@Z"
-    },
-    {
-     "va": "0x00523060",
-     "length": 537
-    },
-    {
-     "va": "0x00523280",
-     "length": 43
-    },
-    {
      "va": "0x006CAE80",
      "length": 23
     },
@@ -36331,6 +36233,20 @@
    "rank": 0,
    "functions": [
     {
+     "va": "0x00521B50",
+     "length": 51,
+     "name": "?sub_00521B50_ReseedLogin@@YAXXZ"
+    },
+    {
+     "va": "0x00521B90",
+     "length": 10,
+     "name": "?sub_00521B90_ClearSrpState@@YAXXZ"
+    },
+    {
+     "va": "0x00521BA0",
+     "length": 71
+    },
+    {
      "va": "0x00521BF0",
      "length": 449,
      "name": "?NET_SID_CLIENT_Send_0x50_AuthInfo@@YGHXZ"
@@ -36343,6 +36259,11 @@
      "va": "0x00521F60",
      "length": 230,
      "name": "?BNSEND_SendAccountLogon@@YIHPBD0@Z"
+    },
+    {
+     "va": "0x00522050",
+     "length": 96,
+     "name": "?BNDOWNLOAD_ResendAccountLogon@@YAHXZ"
     },
     {
      "va": "0x005220B0",
@@ -36365,6 +36286,11 @@
      "name": "BNSEND_SendAccountChangeProof"
     },
     {
+     "va": "0x005223A0",
+     "length": 72,
+     "name": "?BNDOWNLOAD_SendAccountUpgrade@@YIHH@Z"
+    },
+    {
      "va": "0x005223F0",
      "length": 200,
      "name": "?BNSEND_SendAccountUpgradeProof@@YIHI@Z"
@@ -36383,6 +36309,80 @@
      "va": "0x005224F0",
      "length": 13,
      "name": "?BNSEND_ClearPassword@@YAXXZ"
+    },
+    {
+     "va": "0x00522500",
+     "length": 38,
+     "name": "?BNDOWNLOAD_GetKeyNibble@@YIIPBII@Z"
+    },
+    {
+     "va": "0x00522530",
+     "length": 58,
+     "name": "BNDOWNLOAD_SetKeyNibble"
+    },
+    {
+     "va": "0x00522570",
+     "length": 34,
+     "name": "?BNDOWNLOAD_GetKeyBit@@YIIPBII@Z"
+    },
+    {
+     "va": "0x005225A0",
+     "length": 54,
+     "name": "BNDOWNLOAD_SetKeyBit"
+    },
+    {
+     "va": "0x005225E0",
+     "length": 98,
+     "name": "BNDOWNLOAD_MulAddWords"
+    },
+    {
+     "va": "0x00522650",
+     "length": 113,
+     "name": "BNDOWNLOAD_DecodeKeyDigits"
+    },
+    {
+     "va": "0x005226D0",
+     "length": 678
+    },
+    {
+     "va": "0x00522980",
+     "length": 349,
+     "name": "BNDOWNLOAD_SubstituteKeyNibbles"
+    },
+    {
+     "va": "0x00522AE0",
+     "length": 202
+    },
+    {
+     "va": "0x00522BC0",
+     "length": 86,
+     "name": "?BNDOWNLOAD_FillRandomBytes@@YIXPADH@Z"
+    },
+    {
+     "va": "0x00522C20",
+     "length": 10,
+     "name": "?BNDOWNLOAD_ClearCryptState@@YAXXZ"
+    },
+    {
+     "va": "0x00522C30",
+     "length": 478
+    },
+    {
+     "va": "0x00522E10",
+     "length": 520
+    },
+    {
+     "va": "0x00523020",
+     "length": 55,
+     "name": "?BNDOWNLOAD_GetAlignedData@@YIPADPAD@Z"
+    },
+    {
+     "va": "0x00523060",
+     "length": 537
+    },
+    {
+     "va": "0x00523280",
+     "length": 43
     },
     {
      "va": "0x00528890",

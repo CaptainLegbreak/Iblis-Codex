@@ -168,6 +168,45 @@ static unsigned int GetUILanguageId()
     return GetSystemDefaultLangID();
 }
 
+extern const unsigned char gabSrpData1[]; // 0x00730164
+
+extern int gnSrpSize1; // 0x00730168
+
+extern const unsigned char gabSrpData2[]; // 0x0073016C
+
+extern int gnSrpSize2; // 0x0073018C
+
+// 0x00521B50
+void __cdecl sub_00521B50_ReseedLogin()
+{
+    gtBigPair.sub_005285A0_Init(gnSrpSize1, gabSrpData1, gnSrpSize2, gabSrpData2);
+    gtBigPair.sub_00528620_InitRandom(GetTickCount());
+}
+
+// 0x00521B90
+void __cdecl sub_00521B90_ClearSrpState()
+{
+    gtBigPair.sub_00528630_Release();
+}
+
+// 0x00521BA0
+unsigned int __cdecl BNDOWNLOAD_GetUILanguageId()
+{
+    void* hKernel = LoadLibraryA(gszKernel32);
+    if (hKernel)
+    {
+        unsigned short (__stdcall* pfnGetUILanguage)() = (unsigned short (__stdcall*)())GetProcAddress(hKernel, "GetSystemDefaultUILanguage");
+        if (pfnGetUILanguage)
+        {
+            unsigned short nLangId = pfnGetUILanguage();
+            FreeLibrary(hKernel);
+            return nLangId;
+        }
+        FreeLibrary(hKernel);
+    }
+    return GetSystemDefaultLangID();
+}
+
 // 0x00521BF0
 int __stdcall BNSEND_SendAuthInfo()
 {
@@ -283,6 +322,16 @@ int __fastcall BNSEND_SendAccountLogon(const char* szName, const char* szPasswor
     return 1;
 }
 
+// 0x00522050
+int __cdecl BNDOWNLOAD_ResendAccountLogon()
+{
+    D2BnLogonPacketStrc tPacket;
+    SMemCopy(tPacket.abPublic, gtLoginRecord.abPublic, sizeof(tPacket.abPublic));
+    const unsigned int nLength = SStrCopy(tPacket.szName, gszAccountName, sizeof(tPacket.szName));
+    BNSEND_SendPacket(0x53, &tPacket, sizeof(tPacket.abPublic) + nLength + 1);
+    return 1;
+}
+
 // 0x005220B0
 int __fastcall BNSEND_SendAccountLogonProof(const unsigned char* pSalt, const unsigned char* pServerPublic)
 {
@@ -355,6 +404,18 @@ int __fastcall BNSEND_SendAccountChangeProof(const unsigned char* pSalt, const u
     return 0;
 }
 
+// 0x005223A0
+int __fastcall BNDOWNLOAD_SendAccountUpgrade(int bRetry)
+{
+    if (bRetry && (unsigned int)++gnLoginRetryCount > 1)
+        return 0;
+
+// build: symbol ?MakeVerifier@* 0x00528660
+    gtBigPair.MakeVerifier(gtLoginRecord.szName, gtLoginRecord.szPassword, gabNewVerifier, gabNewVerifier + 0x20);
+    BNSEND_SendPacket(0x57, 0, 0);
+    return 1;
+}
+
 // 0x005223F0
 int __fastcall BNSEND_SendAccountUpgradeProof(unsigned int nServerToken)
 {
@@ -389,6 +450,381 @@ int __cdecl GAME_GetLoginRetryCount()
 void __cdecl BNSEND_ClearPassword()
 {
     SMemZero(gtLoginRecord.szPassword, sizeof(gtLoginRecord.szPassword));
+}
+
+extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
+
+#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
+#define CHECK(p,line) if(!(p)){FOG_DisplayHalt("",sub_00408090(),line);exit(-1);}
+
+extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize); // 0x006829C0
+
+extern "C" void __cdecl srand(unsigned int nSeed); // 0x00687454
+
+extern "C" int __cdecl rand(); // 0x00687461
+
+extern unsigned char gaSubstitutionBox[30][16]; // 0x006DFF20
+
+extern unsigned char gaCdKeyCharMap[256]; // 0x006E0100
+
+unsigned int __fastcall BNDOWNLOAD_MulAddWords(unsigned int nWords, unsigned int nMultiplier, const unsigned int* pSource, unsigned int* pDest, unsigned int nCarry); // 0x005225E0
+
+void __fastcall BNDOWNLOAD_DecodeKeyDigits(const char* szKey, unsigned char* pOut); // 0x00522650
+
+void __stdcall BNDOWNLOAD_SubstituteKeyNibbles(unsigned int* pKey); // 0x00522980
+
+struct D2CipherKeyView {
+ void Init(int); // 0x00522C30
+};
+
+void __fastcall sub_005241C0_GetDigest(int,void*); // 0x005241C0
+
+static unsigned int BNDOWNLOAD_CountTerminatedBytes(unsigned int maxLength, unsigned int length, const unsigned char* data); // 0x00523280
+
+inline unsigned int GetNibble(const unsigned int* pKey, unsigned int nIndex)
+{
+    const int nShift = (nIndex & 7) * 4;
+    const unsigned int nWord = 3 - (nIndex >> 3);
+    return (pKey[nWord] & (0xF << nShift)) >> nShift;
+}
+
+inline void SetNibble(unsigned int* pKey, unsigned int nIndex, unsigned char nValue)
+{
+    const int nShift = (nIndex & 7) * 4;
+    const unsigned int nWord = 3 - (nIndex >> 3);
+    pKey[nWord] = (pKey[nWord] & ~(0xF << nShift)) | ((nValue & 0xF) << nShift);
+}
+
+struct D2CipherKeyStringView
+{
+    void __thiscall BNDOWNLOAD_InitCipherKeys(int bEncrypt); // 0x00522C30
+};
+
+unsigned int __fastcall BNDOWNLOAD_GetAlignedData(unsigned int nSize); // 0x00523020
+
+// 0x00522500
+unsigned int __fastcall BNDOWNLOAD_GetKeyNibble(const unsigned int* pKey, unsigned int nIndex)
+{
+    const int nShift = (nIndex & 7) * 4;
+    return (pKey[3 - (nIndex >> 3)] & (0xF << nShift)) >> nShift;
+}
+
+// 0x00522530
+void __fastcall BNDOWNLOAD_SetKeyNibble(unsigned int* pKey, unsigned int nIndex, unsigned char nValue)
+{
+    const int nShift = (nIndex & 7) * 4;
+    const unsigned int nWord = 3 - (nIndex >> 3);
+    pKey[nWord] = (pKey[nWord] & ~(0xF << nShift)) | ((nValue & 0xF) << nShift);
+}
+
+// 0x00522570
+unsigned int __fastcall BNDOWNLOAD_GetKeyBit(const unsigned int* pKey, unsigned int nIndex)
+{
+    const int nShift = nIndex & 0x1F;
+    return (pKey[3 - (nIndex >> 5)] & (1 << nShift)) >> nShift;
+}
+
+// 0x005225A0
+void __fastcall BNDOWNLOAD_SetKeyBit(unsigned int* pKey, unsigned int nIndex, unsigned char nValue)
+{
+    const unsigned int nShift = nIndex & 0x1F;
+    const unsigned int nWord = 3 - (nIndex >> 5);
+    pKey[nWord] = (pKey[nWord] & ~(1 << nShift)) | ((nValue & 1) << nShift);
+}
+
+// 0x005225E0
+unsigned int __fastcall BNDOWNLOAD_MulAddWords(unsigned int nWords, unsigned int nMultiplier, const unsigned int* pSource, unsigned int* pDest, unsigned int nCarry)
+{
+    pSource += nWords;
+    pDest += nWords;
+    while (nWords > 0)
+    {
+        --nWords;
+        const unsigned __int64 nResult = (unsigned __int64)*--pSource * nMultiplier + nCarry;
+        *--pDest = (unsigned int)nResult;
+        nCarry = (unsigned int)(nResult >> 32);
+    }
+    return nCarry;
+}
+
+// 0x00522650
+void __fastcall BNDOWNLOAD_DecodeKeyDigits(const char* szKey, unsigned char* pOut)
+{
+    int nBase = 5;
+    unsigned int nPosition = 0x21;
+    for (unsigned int i = 0; i < 26; ++i)
+    {
+        const unsigned int nFirst = (nPosition + 0x7B5) % 0x34;
+        nPosition = (nFirst + 0x7B5) % 0x34;
+        const int nValue = gaCdKeyCharMap[(unsigned char)szKey[i]];
+        pOut[nFirst] = nValue / nBase;
+        pOut[nPosition] = nValue % nBase;
+    }
+}
+
+// 0x005226D0
+static void __fastcall BNDOWNLOAD_PermuteKeyBits(int nUnused, unsigned int* pKey)
+{
+    unsigned int aCopy[4];
+    aCopy[0] = pKey[0];
+    aCopy[1] = pKey[1];
+    aCopy[2] = pKey[2];
+    aCopy[3] = pKey[3];
+
+    unsigned int nPos = 0;
+    for (unsigned int i = 0; i < 120; ++i)
+    {
+        BNDOWNLOAD_SetKeyBit(pKey, i, (unsigned char)BNDOWNLOAD_GetKeyBit(aCopy, nPos));
+        nPos += 11;
+        if (nPos >= 120)
+        {
+            nPos -= 120;
+            if ((int)nPos < 0)
+            {
+                nPos += 11;
+            }
+        }
+    }
+}
+
+// 0x00522980
+void __stdcall BNDOWNLOAD_SubstituteKeyNibbles(unsigned int* pKey)
+{
+    for (int i = 29; i >= 0; --i)
+    {
+        unsigned char nValue = (unsigned char)GetNibble(pKey, i);
+        for (int j = 29; j > i; --j)
+            nValue = gaSubstitutionBox[i][(unsigned char)GetNibble(pKey, j) ^ gaSubstitutionBox[i][nValue]];
+        for (int j = i - 1; j >= 0; --j)
+            nValue = gaSubstitutionBox[i][(unsigned char)GetNibble(pKey, j) ^ gaSubstitutionBox[i][nValue]];
+        SetNibble(pKey, i, gaSubstitutionBox[i][nValue]);
+    }
+}
+
+// 0x00522AE0
+void __fastcall BNDOWNLOAD_DecodeCDKey(const char* szKey, unsigned int* pProduct, unsigned int* pPublic, unsigned char* pPrivate)
+{
+    if (!szKey || !pPrivate)
+    {
+        return;
+    }
+
+    unsigned char aDigits[52];
+    BNDOWNLOAD_DecodeKeyDigits(szKey, aDigits);
+
+    unsigned int aKey[4] = { 0 };
+    for (int i = 52; i > 0; --i)
+    {
+        BNDOWNLOAD_MulAddWords(4, 5, aKey, aKey, aDigits[i - 1]);
+    }
+
+    BNDOWNLOAD_SubstituteKeyNibbles(aKey);
+    BNDOWNLOAD_PermuteKeyBits(0, aKey);
+
+    *pProduct = aKey[0] >> 10;
+    *pPublic = ((aKey[0] & 0x3FF) << 16) | (aKey[1] >> 16);
+    *(unsigned short*)pPrivate = (unsigned short)aKey[1];
+    *(unsigned int*)(pPrivate + 2) = aKey[2];
+    *(unsigned int*)(pPrivate + 6) = aKey[3];
+}
+
+// 0x00522BC0
+void __fastcall BNDOWNLOAD_FillRandomBytes(char* szBuffer, int nSize)
+{
+    srand(0x150B);
+    for (int i = 0; i < nSize - 1; )
+    {
+        const char c = (char)rand();
+        if (c)
+        {
+            szBuffer[i] = c;
+            i += 1;
+        }
+    }
+    srand(_time32(0));
+    szBuffer[nSize - 1] = 0;
+}
+
+// 0x00522C20
+void __cdecl BNDOWNLOAD_ClearCryptState()
+{
+    sub_00524740_ClearKeySchedules();
+    sub_005241A0_ClearHashContexts();
+}
+
+// 0x00522C30
+void __fastcall BNDOWNLOAD_InitCipherKeys(const char* szKey, int nUnused, volatile int bEncrypt)
+{
+    unsigned char abRandom[0x70];
+    unsigned char abBlock[0x40];
+    unsigned char abDigest[20];
+
+    D2_ASSERT(szKey, 0x4E);
+
+    srand(0x4FA7);
+    unsigned char* pRandom = abRandom;
+    int nCount = 0x70;
+    while (nCount--)
+    {
+        *pRandom++ = (unsigned char)rand();
+    }
+    srand(_time32(0));
+
+    int j = 0;
+    for (int i = 0; i < 0x40; ++i)
+    {
+        if (!szKey[j])
+        {
+            j = 0;
+        }
+        abBlock[i] = szKey[j];
+        ++j;
+    }
+
+    sub_00524280_InitHashContext(0);
+    sub_00524200_HashBlock(0, abBlock, (unsigned int*)abDigest);
+    sub_005241A0_ClearHashContexts();
+
+    for (unsigned int i = 0; i < 0x70; ++i)
+    {
+        abRandom[i] ^= abDigest[i % 20];
+    }
+
+    for (int i = 0; i < 3; ++i)
+    {
+        sub_00524780_SetKey(i, bEncrypt, (const D2IdeaUserKeyStrc*)&abRandom[i * 16]);
+        sub_00524280_InitHashContext(i);
+        sub_00524200_HashBlock(i, &abRandom[0x30], 0);
+    }
+}
+
+// 0x00522E10
+unsigned int __fastcall BNDOWNLOAD_DecryptData(unsigned char* data,unsigned int size,unsigned int key)
+{
+ struct { unsigned char input[64],output[64]; } buffers;
+ unsigned char digest[20];
+ CHECK(data,0x91);
+ const unsigned int& keyValue=key;
+ const char* checkedKey=(const char*)keyValue;
+ CHECK(checkedKey,0x92);
+ ((D2CipherKeyView*)checkedKey)->Init(0);
+ if(size<=8)return 0;
+ size-=8;
+ if(size&63)return 0;
+ unsigned int remaining=size;
+ int blockIndex=0;
+ while(remaining){
+  memcpy(buffers.input,data,64);
+  sub_005241C0_GetDigest(0,digest);
+  if(!(blockIndex&7)){
+   for(int i=0;i<64;i+=8)sub_00524760_CipherBlock(0,(const unsigned short*)&buffers.input[i],(unsigned short*)&buffers.output[i]);
+  }else memcpy(buffers.output,buffers.input,64);
+  for(int i=0;i<64;++i)buffers.input[i]=buffers.output[i]-digest[(63-i)%20];
+  if(!(blockIndex&15))sub_00524200_HashBlock(0,buffers.input,0);
+  ++blockIndex;
+  memcpy(data,buffers.input,64);
+  remaining-=64;
+  data+=64;
+ }
+ if(data[4]>0){
+  sub_00524740_ClearKeySchedules();sub_005241A0_ClearHashContexts();return 0;
+ }
+ sub_005241C0_GetDigest(0,digest);
+ if(*(unsigned int*)data!=*(unsigned int*)digest){
+  sub_00524740_ClearKeySchedules();sub_005241A0_ClearHashContexts();return 0;
+ }
+ size+=data[5];
+ size-=64;
+ sub_00524740_ClearKeySchedules();sub_005241A0_ClearHashContexts();return size;
+}
+
+// 0x00523020
+char* __fastcall BNDOWNLOAD_GetAlignedData(char* pBuffer)
+{
+    D2_ASSERT(pBuffer, 0xF2);
+    const unsigned int nMisalign = (unsigned int)pBuffer & 0x3F;
+    if (nMisalign)
+        pBuffer += 0x40 - nMisalign;
+    return pBuffer + 8;
+}
+
+// 0x00523060
+void __fastcall BNDOWNLOAD_EncodeData(unsigned char* pData, unsigned int nSize, unsigned int nBufferSize, unsigned int nKey)
+{
+    unsigned char abDigest[20];
+    unsigned char aaBlocks[2][64];
+    unsigned char abFinalDigest[20];
+
+    D2_ASSERT(pData, 0x105);
+    const unsigned int& nKeyValue = nKey;
+    const char* szKey = (const char*)nKeyValue;
+    D2_ASSERT(szKey, 0x106);
+    D2_ASSERT(nBufferSize == BNDOWNLOAD_GetAlignedData(nSize), 0x108);
+
+    ((D2CipherKeyStringView*)szKey)->BNDOWNLOAD_InitCipherKeys(1);
+
+    unsigned int nBlock = 0;
+    unsigned int nChunk = 0;
+    while (nSize)
+    {
+        nChunk = nSize;
+        if (nChunk >= 0x40)
+            nChunk = 0x40;
+
+        memcpy(aaBlocks[0], pData, nChunk);
+        if (nChunk < 0x40)
+            memset(&aaBlocks[0][nChunk], 0, 0x40 - nChunk);
+
+        sub_005241C0_GetDigest(0, (unsigned int*)abDigest);
+        if (!(nBlock & 0xF))
+            sub_00524200_HashBlock(0, aaBlocks[0], 0);
+
+        for (int i = 0; i < 0x40; ++i)
+            aaBlocks[1][i] = abDigest[(unsigned int)(0x3F - i) % 20] + aaBlocks[0][i];
+
+        if (!(nBlock & 7))
+        {
+            for (int i = 0; i < 0x40; i += 8)
+                sub_00524760_CipherBlock(0, (unsigned short*)&aaBlocks[1][i], (unsigned short*)&aaBlocks[0][i]);
+        }
+        else
+        {
+            memcpy(aaBlocks[0], aaBlocks[1], 0x40);
+        }
+
+        memcpy(pData, aaBlocks[0], 0x40);
+        nSize -= nChunk;
+        pData += 0x40;
+        ++nBlock;
+    }
+
+    sub_005241C0_GetDigest(0, (unsigned int*)abFinalDigest);
+    D2EncodedTrailerStrc* pTrailer = (D2EncodedTrailerStrc*)pData;
+    pTrailer->nDigest = *(unsigned int*)abFinalDigest;
+    pTrailer->nReserved = 0;
+    pTrailer->nLastBlockSize = (unsigned char)nChunk;
+    pTrailer->wReserved = 0;
+
+    sub_00524740_ClearKeySchedules();
+    sub_005241A0_ClearHashContexts();
+}
+
+// 0x00523280
+static unsigned int BNDOWNLOAD_CountTerminatedBytes(unsigned int maxLength, unsigned int length, const unsigned char* data)
+{
+    unsigned int count = 0;
+    if (length >= maxLength)
+        length = maxLength;
+    if (!length)
+        return 0;
+    do
+    {
+        --length;
+        ++count;
+        if (!(*data++))
+            return count;
+    } while (length);
+    return 0;
 }
 
 // 0x00528890
@@ -557,3 +993,8 @@ extern "C" const char* gData_00730128[15] = { // 0x00730128
     "Unknown",
     "14"
 };
+
+unsigned int __fastcall CountTerminatedBytesContext(unsigned int length, const unsigned char* data, unsigned int maxLength)
+{
+    return BNDOWNLOAD_CountTerminatedBytes(maxLength, length, data);
+}
