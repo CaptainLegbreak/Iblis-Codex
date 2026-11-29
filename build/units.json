@@ -44003,7 +44003,7 @@
     {
      "va": "0x00554100",
      "length": 30,
-     "name": "_sub_00554100@12"
+     "name": "_SUNIT_GetInteractInfo@12"
     },
     {
      "va": "0x00554120",
@@ -67571,7 +67571,7 @@
     {
      "va": "0x00645910",
      "length": 64,
-     "name": "D2Common_11025"
+     "name": "SKILLS_TestLine"
     },
     {
      "va": "0x00645950",
