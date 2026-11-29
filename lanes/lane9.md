@@ -33,10 +33,12 @@ New chat (COORDINATOR.md, "LANES 7, 8 AND 9 RESTART FOR THE REST OF THE DAY", 12
 ### Questions
 
 ### Claimed
+- Sat Nov 28 23:42 PST 2026: **Taking D2Sound private record views** (lane 1 listed them as not a declaration fix: D2DSBuffer vs D2DSoundBufferStrc, the list-node views, gpDirectSound as int): Source/D2Sound/** (D2Sound.h, Unknown_00513A20.cpp, Unknown_00513BC0.cpp, Unknown_00514B60.cpp, Src/D2SoundFast.cpp, D2SoundSmp.cpp, D2SoundUtil.cpp) and Include/D2SoundTypes.h; branch lane9/structs-d2sound.
 - Sat Nov 28 22:50 PST 2026: Source/Fog/Src/LogManager.cpp (its CCritSect and lock calls) and Source/Fog/Src/Safesock.cpp (its unused CCritSect copy only) (lane9/structs-fog-critsect, on #529, both units equal, full build running).
 - Sat Nov 28 19:54 PST 2026: nothing claimed (all merged in #518-#524).
 
 ### Status
+- Sat Nov 28 23:42 PST 2026: the user: keep working past the day's end. structs-fog-critsect Ready (on #529). Taking D2Sound's private record views (17 type_disagreement refs, 2 struct copies).
 - Sat Nov 28 22:50 PST 2026: found one more free item: Fog LogManager.cpp's private CCritSect is Include/CCritSect.h's (the functions at 0x40EB50-0x40EB80 come out as the header's inline copies); both units equal, full build running.
 - Sat Nov 28 21:56 PST 2026: main 41fb2430f. Nothing Ready, claimed or unpushed. Still blocked as the closing note says (d3dCore.cpp with lane 11, Fog Unknown_00404AB0.cpp with lane 3, no Unicode ruling, no stpl.h).
 - Sat Nov 28 20:54 PST 2026: main 993d0cd41. Nothing Ready, claimed or unpushed. Still blocked as the closing note says (d3dCore.cpp with lane 11, Fog Unknown_00404AB0.cpp with lane 3, no Unicode ruling, no stpl.h); checking every 30 minutes and starting the first item that frees.
