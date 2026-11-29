@@ -1005,7 +1005,7 @@
     {
      "va": "0x00401380",
      "length": 28,
-     "name": "Printf"
+     "name": "PrintfToFile"
     },
     {
      "va": "0x00407270",

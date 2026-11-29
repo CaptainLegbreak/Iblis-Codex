@@ -15,7 +15,7 @@ public:
     bool Close();                                                           // 0x004011F0
     bool IsOpen();                                                          // 0x00401210
     bool AddFile(const char* szPath, bool bCopy);                           // 0x00401220
-    int Printf(const char* szFormat, ...);                            // 0x00401380
+    int PrintfToFile(const char* szFormat, ...);                            // 0x00401380
     char* sub_00407270_GetText08();
     char* sub_00407280_GetText408();
     int GetLineCount();                                                     // 0x00407290

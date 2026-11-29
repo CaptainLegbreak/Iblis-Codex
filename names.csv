@@ -9,7 +9,7 @@ address,name,source,alias
 0x004011F0,Close,inferred,
 0x00401210,IsOpen,inferred,
 0x00401220,AddFile,inferred,
-0x00401380,Printf,inferred,
+0x00401380,PrintfToFile,inferred,
 0x004013A0,ERRORMANAGER_IsDebuggerAttached,inferred,
 0x004013C0,ERRORMANAGER_TerminateCurrentProcess,inferred,
 0x004013D0,ERRORMANAGER_GetProcessThreadCount,inferred,

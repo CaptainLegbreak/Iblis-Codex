@@ -1168,7 +1168,7 @@ void __cdecl ERRORMANAGER_ForceCrash()
 // 0x00407980
 void __fastcall ERRORMANAGER_ReportPrint(void* pContext, const char* szText)
 {
-    ((crashy::Report*)pContext)->Printf(gszStringFormat, szText);
+    ((crashy::Report*)pContext)->PrintfToFile(gszStringFormat, szText);
 }
 
 // 0x00407990
@@ -1311,16 +1311,16 @@ bool crashy::Report::WriteInspectorHeader()
         return false;
     }
 
-    Printf("<Application>%s\n", gtInspectorInfo.szApplication);
-    Printf("<Inspector.ProjectId>%d\n", gtInspectorInfo.nProjectId);
-    Printf("<Inspector.Module>%s\n", gtInspectorInfo.szModule);
-    Printf("<Inspector.Milestone>%s\n", gtInspectorInfo.szMilestone);
-    Printf("<Inspector.BuildNumber>%s\n", gtInspectorInfo.szBuildNumber);
-    Printf("<Inspector.Platform>%s\n", gtInspectorInfo.szPlatform);
-    Printf("<Inspector.IssueType>%s\n", "Exception");
-    Printf("<Inspector.Priority>%s\n", "1 - Critical");
-    Printf("<Inspector.PrimaryAssignment>%s\n", gtInspectorInfo.szPrimaryAssignment);
-    Printf("<Inspector.Assignments>%s\n", gtInspectorInfo.szAssignments);
+    PrintfToFile("<Application>%s\n", gtInspectorInfo.szApplication);
+    PrintfToFile("<Inspector.ProjectId>%d\n", gtInspectorInfo.nProjectId);
+    PrintfToFile("<Inspector.Module>%s\n", gtInspectorInfo.szModule);
+    PrintfToFile("<Inspector.Milestone>%s\n", gtInspectorInfo.szMilestone);
+    PrintfToFile("<Inspector.BuildNumber>%s\n", gtInspectorInfo.szBuildNumber);
+    PrintfToFile("<Inspector.Platform>%s\n", gtInspectorInfo.szPlatform);
+    PrintfToFile("<Inspector.IssueType>%s\n", "Exception");
+    PrintfToFile("<Inspector.Priority>%s\n", "1 - Critical");
+    PrintfToFile("<Inspector.PrimaryAssignment>%s\n", gtInspectorInfo.szPrimaryAssignment);
+    PrintfToFile("<Inspector.Assignments>%s\n", gtInspectorInfo.szAssignments);
 
     int bIsAdmin = 0;
     D2SidAuthorityStrc tNtAuthority = { { 0, 0, 0, 0, 0, 5 } };
@@ -1328,36 +1328,36 @@ bool crashy::Report::WriteInspectorHeader()
     if (AllocateAndInitializeSid(&tNtAuthority, 2, 0x20, 0x220, 0, 0, 0, 0, 0, 0, &pSid))
     {
         bIsAdmin = CheckTokenMembership(0, pSid, &bIsAdmin);
-        Printf("<Process.UserIsAdmin> %s\n", bIsAdmin ? "TRUE" : "FALSE");
+        PrintfToFile("<Process.UserIsAdmin> %s\n", bIsAdmin ? "TRUE" : "FALSE");
         FreeSid(pSid);
     }
-    Printf("<Process.Elevated> %s\n", gszUnknownUpper);
+    PrintfToFile("<Process.Elevated> %s\n", gszUnknownUpper);
 
     unsigned long dwProcessId = GetCurrentProcessId();
     bool bFound = ERRORMANAGER_GetProcessImageName(dwProcessId, gszProcessPath, 0x800);
-    Printf("<Process.Path> %s\n", bFound ? gszProcessPath : gszUnknownTitle);
+    PrintfToFile("<Process.Path> %s\n", bFound ? gszProcessPath : gszUnknownTitle);
     const char* szSlash = strrchr(gszProcessPath, '\\');
     const char* szName = szSlash ? szSlash + 1 : 0;
-    Printf("<Process.Name> %s\n", (szName && bFound) ? szName : gszUnknownTitle);
+    PrintfToFile("<Process.Name> %s\n", (szName && bFound) ? szName : gszUnknownTitle);
 
     unsigned long dwParentId = ERRORMANAGER_FindParentProcessId(dwProcessId);
     bFound = ERRORMANAGER_GetProcessImageName(dwParentId, gszProcessPath, 0x800);
-    Printf("<Process.ParentProcessPath> %s\n", bFound ? gszProcessPath : gszUnknownTitle);
+    PrintfToFile("<Process.ParentProcessPath> %s\n", bFound ? gszProcessPath : gszUnknownTitle);
     szSlash = strrchr(gszProcessPath, '\\');
     szName = szSlash ? szSlash + 1 : 0;
-    Printf("<Process.ParentProcessName> %s\n", (szName && bFound) ? szName : gszUnknownTitle);
+    PrintfToFile("<Process.ParentProcessName> %s\n", (szName && bFound) ? szName : gszUnknownTitle);
 
     unsigned long dwGrandParentId = ERRORMANAGER_FindParentProcessId(dwParentId);
     bFound = ERRORMANAGER_GetProcessImageName(dwGrandParentId, gszProcessPath, 0x800);
-    Printf("<Process.GrandParentProcessPath> %s\n", bFound ? gszProcessPath : gszUnknownTitle);
+    PrintfToFile("<Process.GrandParentProcessPath> %s\n", bFound ? gszProcessPath : gszUnknownTitle);
     szSlash = strrchr(gszProcessPath, '\\');
     szName = szSlash ? szSlash + 1 : 0;
-    Printf("<Process.GrandParentProcessName> %s\n", (szName && bFound) ? szName : gszUnknownTitle);
+    PrintfToFile("<Process.GrandParentProcessName> %s\n", (szName && bFound) ? szName : gszUnknownTitle);
 
-    Printf("<Locale.Game> %s\n", gaszLanguageNames[STRTABLE_GetLanguage()]);
-    Printf("<Locale.System> %s\n", gaszLanguageNames[STRTABLE_GetSystemLanguage()]);
-    Printf("<Game.Type> %s\n", "Client");
-    Printf("<Game.Build> %s\n", "79b7ae8fe1e97d05d57ebdc4b65bf012d38c797e");
+    PrintfToFile("<Locale.Game> %s\n", gaszLanguageNames[STRTABLE_GetLanguage()]);
+    PrintfToFile("<Locale.System> %s\n", gaszLanguageNames[STRTABLE_GetSystemLanguage()]);
+    PrintfToFile("<Game.Type> %s\n", "Client");
+    PrintfToFile("<Game.Build> %s\n", "79b7ae8fe1e97d05d57ebdc4b65bf012d38c797e");
 
     char* apszFiles[0x15];
     memset(apszFiles, 0, sizeof(apszFiles));
@@ -2135,10 +2135,10 @@ int __fastcall ERRORMANAGER_CrashHandler(D2CrashInputStrc* pInput)
         else
         {
             report.WriteInspectorHeader();
-            report.Printf(gszCrashSummary,pInput->szSummary);
-            if (pInput->szDetail[0]) report.Printf(gszCrashDetail,pInput->szDetail);
-            report.Printf(gszCrashNewline);
-            report.Printf(gszAssertionBegin);
+            report.PrintfToFile(gszCrashSummary,pInput->szSummary);
+            if (pInput->szDetail[0]) report.PrintfToFile(gszCrashDetail,pInput->szDetail);
+            report.PrintfToFile(gszCrashNewline);
+            report.PrintfToFile(gszAssertionBegin);
             int nSkip = 0;
             if (!pThread && !pInput->pFrames)
             {
@@ -2149,26 +2149,26 @@ int __fastcall ERRORMANAGER_CrashHandler(D2CrashInputStrc* pInput)
                 ERRORMANAGER_PrintFrames(pInput->dwThreadId,pInput->pFrames,pInput->nFrames,ERRORMANAGER_ReportPrint,&report,0,1);
             else
                 ERRORMANAGER_DumpThread(pInput->dwThreadId,pThread,ERRORMANAGER_ReportPrint,&report,0,1,nSkip);
-            report.Printf(gszAssertionEnd);
-            report.Printf(gszRegisters);
+            report.PrintfToFile(gszAssertionEnd);
+            report.PrintfToFile(gszRegisters);
             ERRORMANAGER_DumpRegisters(pInput->dwThreadId,ERRORMANAGER_ReportPrint,&report);
-            report.Printf(gszThreads);
+            report.PrintfToFile(gszThreads);
             ERRORMANAGER_DumpOtherThreads(ERRORMANAGER_ReportPrint,&report,pInput->dwThreadId);
-            report.Printf(gszModules);
+            report.PrintfToFile(gszModules);
             ERRORMANAGER_DumpModules(ERRORMANAGER_ReportPrint,&report);
-            report.Printf(gszMore1);
-            report.Printf(gszMore2);
-            report.Printf(gszMore3);
+            report.PrintfToFile(gszMore1);
+            report.PrintfToFile(gszMore2);
+            report.PrintfToFile(gszMore3);
             if (pInput->pFrames)
                 ERRORMANAGER_PrintFrames(pInput->dwThreadId,pInput->pFrames,pInput->nFrames,ERRORMANAGER_ReportPrint,&report,0,0);
             else
                 ERRORMANAGER_DumpThread(pInput->dwThreadId,pThread,ERRORMANAGER_ReportPrint,&report,0,0,nSkip);
-            report.Printf(gszMore4);
+            report.PrintfToFile(gszMore4);
             SStrCopy(gszProcessPath,report.m_szText408,0x800);
             SStrPack(gszProcessPath,gszMinidump,0x800);
             if (ERRORMANAGER_WriteMiniDump(gszProcessPath,"",pInput->pException,0))
                 report.AddFile(gszProcessPath,false);
-            report.Printf(gszMore5);
+            report.PrintfToFile(gszMore5);
             report.Close();
             D2CrashSubmitInfoStrc info;
             memset(&info,0,sizeof(info));
@@ -2769,18 +2769,18 @@ bool __fastcall ERRORMANAGER_ShowErrorReport(const char* szSummary, const char* 
     }
 
     tReport.WriteInspectorHeader();
-    tReport.Printf("<Inspector.Summary:>\n%s\n<:Inspector.Summary>\n", szSummary);
+    tReport.PrintfToFile("<Inspector.Summary:>\n%s\n<:Inspector.Summary>\n", szSummary);
     if (nLine > 0)
     {
-        tReport.Printf("<Inspector.LineNumber>%u\n", nLine);
+        tReport.PrintfToFile("<Inspector.LineNumber>%u\n", nLine);
     }
-    tReport.Printf("<Inspector.Assertion:>\n");
+    tReport.PrintfToFile("<Inspector.Assertion:>\n");
     const unsigned long dwThreadId = GetCurrentThreadId();
     ERRORMANAGER_DumpThread(dwThreadId, 0, ERRORMANAGER_ReportPrint, &tReport, nBusy, 1, 4);
-    tReport.Printf("<:Inspector.Assertion>\n");
-    tReport.Printf("Registers:\n");
+    tReport.PrintfToFile("<:Inspector.Assertion>\n");
+    tReport.PrintfToFile("Registers:\n");
     ERRORMANAGER_DumpRegisters(dwThreadId, ERRORMANAGER_ReportPrint, &tReport);
-    tReport.Printf("Threads:\n");
+    tReport.PrintfToFile("Threads:\n");
     ERRORMANAGER_DumpOtherThreads(ERRORMANAGER_ReportPrint, &tReport, dwThreadId);
 
     const char** ppszEnd = ppszFiles + nFiles;

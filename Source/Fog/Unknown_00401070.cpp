@@ -80,7 +80,7 @@ bool crashy::Report::IsOpen()
 }
 
 // 0x00401380
-int crashy::Report::Printf(const char* szFormat, ...)
+int crashy::Report::PrintfToFile(const char* szFormat, ...)
 {
     va_list args;
     va_start(args, szFormat);
