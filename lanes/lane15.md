@@ -13,7 +13,13 @@ own). tools/genheaders.py for the other modules' symbols; every touched unit bui
 tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane15/<topic>, newest main.
 
 ### Ready
-#- Sun Nov 29 02:03 PST 2026: **lane15/decls-recover** (9885b76d9, VERIFIED tree 8e919b55492faade21ecf6dfabc155552816ab80, **stacked on
+#- Sun Nov 29 02:34 PST 2026: **lane15/fog-src** (792df942b, VERIFIED tree 39947d07cb938dc78ea97c9f4ff7760f3e16b8d6, on main b7e9f2022 = #532;
+  merge-tree clean on #533; independent of my D2Client stack). Fog's Src/D2QSSocket.cpp, Excel/Excel.cpp, Exceptions.cpp,
+  LogManager.cpp, QServer/QServer.cpp, QServer98.cpp, QServerNT.cpp: 54 private copies of Fog's own symbols go (the lines
+  Fog.h has, or 39 new Fog.h prototypes; Fog.h's QSERVER_ProcessReceived takes its definition's text). Left: ErrorManager.cpp
+  (its code changes with the copies gone), Safesock.cpp (its copies clash), AsyncData.cpp (lane 11's open branch).
+  Game.exe identical. Audit guard: no count rose. Linkdebt vs #532: 10,929 -> 10,927 (Fog 226 -> 224), no module rose.
+- Sun Nov 29 02:03 PST 2026: **lane15/decls-recover** (9885b76d9, VERIFIED tree 8e919b55492faade21ecf6dfabc155552816ab80, **stacked on
   decls-ui-rest**; merge-tree clean on #532). CORE/WINMAIN.CPP, GAME/Game_0044B7B0.cpp, Record.cpp, UNIT/Object.cpp,
   UnitMode.cpp, Unknown_004D1300/004DEDB0/004DF4B0.cpp: the copies my earlier exclusion lists held back only because another
   name on the same line failed to compile; 18 go, all to lines D2Client.h/D2ClientFuncs.h/the export headers already have
@@ -46,7 +52,8 @@ tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane
 ### Claimed
 
 - Sun Nov 29 02:03 PST 2026: **Taking Fog private prototypes** (no lane owns private prototypes outside D2Client, D2Game and D2Common; Fog has
-  952 in 31 files and one open branch, lane11/dup-data-1 on Src/AsyncData.cpp, which I skip). **lane15/fog-src** (verifying, on #532):
+  952 in 31 files and one open branch, lane11/dup-data-1 on Src/AsyncData.cpp, which I skip). **lane15/fog-src** (Ready), then **lane15/fog-root** (verifying, on it: nine
+  Unknown_ files):
   declaration lines in Src/D2QSSocket.cpp, Excel/Excel.cpp, Exceptions.cpp, LogManager.cpp, QServer/QServer.cpp,
   QServer98.cpp, QServerNT.cpp; lines appended at the end of Fog.h, Fog.h's QSERVER_ProcessReceived line. Next step: Fog's
   root Unknown_ files, then Src/System and Src/BitManip.
