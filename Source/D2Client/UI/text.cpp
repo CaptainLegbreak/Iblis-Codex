@@ -919,16 +919,7 @@ static void TEXT_FreeTextNode(D2TextNodeStrc* pNode); // 0x0049D490
 
 
 struct D2ClientTextBoxStrc;
-struct D2HoverClearPacketStrc;
 #pragma pack(push, 2)
-#pragma pack(pop)
-#pragma pack(push, 1)
-struct D2HoverClearPacketStrc
-{
-    unsigned char nHeader;
-    unsigned char nUnitType;
-    int dwUnitId;
-};
 #pragma pack(pop)
 void __fastcall AUTOMAP_UnregisterHandlerTable(void* hWnd, D2MsgHandlerEntryStrc* pTable, unsigned int nCount); // 0x00451E10
 
@@ -2711,9 +2702,9 @@ void __fastcall TEXT_HandleChatPacket(D2GSPacketSrv26* pPacket)
 }
 
 // 0x0049F8C0
-void __fastcall TEXT_ClearHoverText(D2HoverClearPacketStrc* pPacket)
+void __fastcall TEXT_ClearHoverText(D2PacketSize06Strc* pPacket)
 {
-    D2UnitStrc* pUnit = CUNIT_FindClientUnit(pPacket->dwUnitId, pPacket->nUnitType);
+    D2UnitStrc* pUnit = CUNIT_FindClientUnit(pPacket->nUnitGUID, pPacket->nUnitType);
     if (pUnit)
     {
         if (pUnit->pHoverText)

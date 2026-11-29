@@ -64,7 +64,6 @@ struct D2WinMsgStrc;
 
 struct D2GSPacketSrv17;
 
-struct D2ClientPacket6Strc;
 
 struct D2SaveChunkPacketStrc;
 
@@ -127,15 +126,6 @@ struct D2GSPacketSrv17
     unsigned char unk0x0A[2];
 };
 
-struct D2ClientPacket6Strc
-{
-    unsigned char nHeader;
-    unsigned char nUnitType;
-    unsigned char nUnitGUID0;
-    unsigned char nUnitGUID1;
-    unsigned char nUnitGUID2;
-    unsigned char nUnitGUID3;
-};
 
 extern "C" __declspec(dllimport) void __stdcall PostQuitMessage(int nExitCode); // 0x006CC4A4
 
@@ -173,7 +163,7 @@ void __stdcall D2Win_10130_DrawFramedTextEx(const Unicode* wszText, int nX, int 
 
 
 
-void __fastcall TEXT_ClearHoverText(D2ClientPacket6Strc* pPacket); // 0x0049F8C0
+void __fastcall TEXT_ClearHoverText(D2PacketSize06Strc* pPacket); // 0x0049F8C0
 
 extern int gbRunKeyHeld; // 0x007A065C
 
@@ -2425,9 +2415,9 @@ void __fastcall SCMD_HandleGoldInTrade(const D2GSPacketSrv79* pPacket)
 }
 
 // 0x0045E050
-void __fastcall SCMD_HandleClearHoverText(const D2ClientPacket6Strc* pPacket)
+void __fastcall SCMD_HandleClearHoverText(const D2PacketSize06Strc* pPacket)
 {
-    D2ClientPacket6Strc tPacket = *pPacket;
+    D2PacketSize06Strc tPacket = *pPacket;
     TEXT_ClearHoverText(&tPacket);
 }
 
