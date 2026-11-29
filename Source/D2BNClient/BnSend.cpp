@@ -396,7 +396,7 @@ struct D2AuthCheckPacketStrc
     D2CDKeyInfoStrc pKeys[2];
     char szData[0x200];
 };
-int __fastcall BNDOWNLOAD_RunCheckRevision(unsigned int* pExeVersion, unsigned int* pExeHash, char* szText); // 0x0051E6D0
+int __fastcall BNDOWNLOAD_RunCheckRevision(int* pExeVersion, int* pExeHash, char* szText); // 0x0051E6D0
 unsigned int __fastcall BNDOWNLOAD_GetAlignedData(unsigned int nSize); // 0x00523020
 extern unsigned int gdwBnClientToken; // 0x00882530
 
