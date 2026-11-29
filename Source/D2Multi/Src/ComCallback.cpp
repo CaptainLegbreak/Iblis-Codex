@@ -176,16 +176,7 @@ extern int gnPendingValueB; // 0x00798CE8
 
 D2MultiChannelUserStrc* gpSelectedChannelUser; // 0x00798F48
 
-class D2SquelchListStrc
-{
-public:
-    virtual void Squelch(const char* szName);
-    virtual void Unsquelch(const char* szName);
-    virtual int IsSquelched(const char* szName);
-    virtual void VirtSlot3();
-    virtual void VirtSlot4();
-    virtual int IsFiltered(const char* szText);
-};
+#include "D2SquelchList.h"
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(); // 0x006CC260
 

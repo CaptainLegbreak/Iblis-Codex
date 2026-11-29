@@ -234,20 +234,7 @@ extern "C" __declspec(dllimport) int __stdcall FileTimeToSystemTime(const _FILET
 extern "C" __declspec(dllimport) int __stdcall FileTimeToLocalFileTime(const _FILETIME* pFileTime, _FILETIME* pLocalFileTime); // 0x006CC338
 
 
-class D2SquelchListStrc
-{
-public:
-    virtual int Squelch(const char* szName);
-    virtual int Unsquelch(const char* szName);
-    virtual int IsSquelched(const char* szName);
-    virtual int AddFilter(const char* szText);
-    virtual int RemoveFilter(const char* szText);
-    virtual int IsFiltered(const char* szText);
-    virtual void VirtSlot6();
-    virtual void VirtSlot7();
-    virtual int GetPersist();
-    virtual void SetPersist(int bPersist);
-};
+#include "D2SquelchList.h"
 
 extern "C" char* __cdecl strcpy(char* szDest, const char* szSource);
 
@@ -774,17 +761,6 @@ int __stdcall CHATDLG_SelectHell(int nArg); // 0x00443CC0
 int __stdcall CHATDLG_OnRefresh(int nArg); // 0x00443F70
 
 #include "D2LaunchPayload.h"
-
-struct D2LaunchLoginStrc
-{
-    char szText0x00[0x10];
-    char szText0x10[0x10];
-    char szText0x20[0x20];
-    int nValue0x40;
-    char nValue0x44;
-    char nValue0x45;
-    char nValue0x46;
-};
 
 #pragma pack(push, 1)
 
@@ -4395,8 +4371,8 @@ void __fastcall CHATDLG_RunCommand(char* szText)
 
     if (!CHATDLG_CompareCommand(szText, "/ignorepersist"))
     {
-        sub_00611560_GetSquelchList()->SetPersist(!sub_00611560_GetSquelchList()->GetPersist());
-        if (sub_00611560_GetSquelchList()->GetPersist())
+        sub_00611560_GetSquelchList()->SetPersistent(!sub_00611560_GetSquelchList()->IsPersistent());
+        if (sub_00611560_GetSquelchList()->IsPersistent())
             CHATDLG_PrintMessage(D2LANG_GetStringFromTblIndex(0x2BA1), 3);
         else
             CHATDLG_PrintMessage(D2LANG_GetStringFromTblIndex(0x2BA2), 3);
@@ -5537,22 +5513,6 @@ extern D2WinControlInitStrc gtControlInit_0070EA10; // 0x0070EA10
 extern D2WinControlInitStrc gtControlInit_0070EA40; // 0x0070EA40
 
 extern D2WinControlInitStrc gtControlInit_0070EA70; // 0x0070EA70
-
-#pragma pack(push, 1)
-
-struct D2GameListRecordStrc
-{
-    char szName[0x10];
-    char szDesc[0x22];
-    unsigned short wType;
-    char unk0x34[2];
-    unsigned int f_36;
-    char unk0x3A;
-};
-
-#pragma pack(pop)
-
-extern D2GameListRecordStrc gtGameList_0077BDC9[]; // 0x0077BDC9
 
 void __fastcall D2Win_10050_TEXTBOX_SetLine(D2WinTextBoxStrc* pTextBox, int nLine); // 0x004FB9D0
 

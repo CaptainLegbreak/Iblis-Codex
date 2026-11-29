@@ -10,17 +10,6 @@ struct D2LaunchResultStrc
     int nResult;
 };
 
-struct D2LaunchLoginStrc
-{
-    char szText0x00[0x10];
-    char szText0x10[0x10];
-    char szText0x20[0x20];
-    unsigned int nValue0x40;
-    char nValue0x44;
-    unsigned char nValue0x45;
-    char nValue0x46;
-};
-
 extern "C" int __cdecl atoi(const char* szString);
 extern "C" size_t __cdecl strlen(const char* szString);
 
