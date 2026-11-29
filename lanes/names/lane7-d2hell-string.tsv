@@ -1,0 +1,11 @@
+0x006C9A38	STRING_GetLength	counts chars to the terminator (D2Common's unsigned sub_006C9A38 declarations keep their spelling: the signed and unsigned prototypes would overload)
+0x006C9A46	STRING_Equals	true when both strings are equal
+0x006C9A68	STRING_IsDigit	gCharacterClass bit 2
+0x006C9A76	STRING_ParseNumber	parses a decimal number, returns its end
+0x006C9AB9	STRING_IsSpace	gCharacterClass bit 1
+0x006C9AC7	STRING_SkipSpaces	skips gCharacterClass spaces
+0x006C9ADF	STRING_CopyWord	copies chars up to the next space, returns the rest
+0x006C9AFF	STRING_FindLastChar	pointer to the last occurrence of a char, or 0
+0x006C9B17	STRING_StripFileName	cuts the path at its last backslash
+0x006C9B30	STRING_GetFileName	part after the last backslash
+0x006C9B45	STRING_TrimTrailingBackslash	removes a trailing backslash
