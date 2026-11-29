@@ -156,8 +156,6 @@ extern int gnPathResetPrecisionX; // 0x006EB7C8
 
 extern int gnPathResetPrecisionY; // 0x006EB7CC
 
-extern const int gaPathHeuristicTable[]; // 0x006F1698
-
 extern const int gaIdaStar_PointCacheHashMaskX[]; // 0x006F1998
 
 extern const int gaIdaStar_PointCacheHashMaskY[]; // 0x006F1B98
