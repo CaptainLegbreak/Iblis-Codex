@@ -1027,3 +1027,5 @@ ListBoxWrapper::ListBoxWrapper(int nX, int nY, int nWidth, int nHeight, int nArg
 }
 
 #include "gen/data/Source/D2Client/Unknown_004BC1B0.inc"
+
+void* gpListBoxSliderCel; // 0x007C546C

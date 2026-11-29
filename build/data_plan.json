@@ -8236,7 +8236,7 @@
    "file": "Source/Storm/SOURCE/SSignature.cpp",
    "form": "declared",
    "fwd": null,
-   "head": "extern unsigned int gaCrc32Table_00708448[256] = ",
+   "head": "extern unsigned int gaCrc32Table[256] = ",
    "model": {
     "elem": {
      "k": "prim",
@@ -8248,7 +8248,7 @@
     "n": 256,
     "size": 1024
    },
-   "name": "gaCrc32Table_00708448",
+   "name": "gaCrc32Table",
    "pointers": [],
    "region": "data",
    "size": 1024,
@@ -60350,7 +60350,7 @@
    "file": "Source/D2Client/UNIT/Missile.cpp",
    "form": "declared",
    "fwd": null,
-   "head": "extern const int gaRingOffsetY_006DB340[64] = ",
+   "head": "extern const int gaRingOffsetY[64] = ",
    "model": {
     "elem": {
      "k": "prim",
@@ -60362,7 +60362,7 @@
     "n": 64,
     "size": 256
    },
-   "name": "gaRingOffsetY_006DB340",
+   "name": "gaRingOffsetY",
    "pointers": [],
    "region": "rdata",
    "size": 256,
@@ -60380,7 +60380,7 @@
    "file": "Source/D2Client/UNIT/Missile.cpp",
    "form": "declared",
    "fwd": null,
-   "head": "extern const int gaRingOffsetX_006DB440[64] = ",
+   "head": "extern const int gaRingOffsetX[64] = ",
    "model": {
     "elem": {
      "k": "prim",
@@ -60392,7 +60392,7 @@
     "n": 64,
     "size": 256
    },
-   "name": "gaRingOffsetX_006DB440",
+   "name": "gaRingOffsetX",
    "pointers": [],
    "region": "rdata",
    "size": 256,
