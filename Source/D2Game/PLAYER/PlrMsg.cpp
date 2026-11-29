@@ -498,7 +498,7 @@ typedef int (__fastcall* PacketCallback)(D2GameStrc*,D2UnitStrc*,unsigned char*,
 
 struct D2PacketTableStrc { PacketCallback pfCallback; int nSize; };
 
-extern D2PacketTableStrc sgcptIncomingMessageChart[]; // 0x006E0D18
+extern const D2PacketTableStrc sgcptIncomingMessageChart[]; // 0x006E0D18
 
 extern "C" __declspec(dllimport) int __stdcall IsBadCodePtr(void*); // 0x006CC34C
 

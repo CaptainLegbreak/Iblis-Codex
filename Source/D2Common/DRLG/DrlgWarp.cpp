@@ -267,7 +267,7 @@ static inline D2ActiveRoomStrc* DRLGWARP_GetActiveRoomFromRoomEx(D2DrlgRoomStrc*
     return pDrlgRoom->pRoom;
 }
 
-extern D2TileGroupStrc gaTileGroups[];                                                             // 0x006EED88
+extern const D2TileGroupStrc gaTileGroups[];                                                             // 0x006EED88
 
 static inline int TileMatches(int nTileIndex, int nOther)
 {

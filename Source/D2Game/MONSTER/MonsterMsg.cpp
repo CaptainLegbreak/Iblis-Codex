@@ -19,7 +19,7 @@ static void __stdcall MONSTERMSG_SendUsedSkill(D2UnitStrc* pMonster, D2UnitStrc*
 
 struct D2MonsterModeInfo { int bTarget,bTargetCoords,bSimple,bIncludeCoords,nCoordMode,nTargetMode; };
 
-extern D2MonsterModeInfo gMonsterModeInfo[]; // 0x006E1D90
+extern const D2MonsterModeInfo gMonsterModeInfo[]; // 0x006E1D90
 extern "C" const char gszEmptyAssertText; // 0x006CC837
 extern "C" __declspec(noreturn) void __cdecl exit(int); // 0x00681E09
 unsigned char __fastcall MONSTERMODE_GetHpPercent128(D2UnitStrc*); // 0x005A5650
@@ -117,7 +117,7 @@ void __fastcall MONSTERMSG_SendMonsterModeUpdate(D2GameStrc* pGame,D2UnitStrc* p
  D2_ASSERT(pUnit,0xD4);
  D2_ASSERT(hClient,0xD5);
  int nMode=pUnit->dwAnimMode;
- D2MonsterModeInfo* pInfo=&gMonsterModeInfo[nMode];
+ const D2MonsterModeInfo* pInfo=&gMonsterModeInfo[nMode];
  D2UnitStrc* pTarget=SUNIT_GetTargetUnit(pGame,pUnit);
  if((pTarget && !CLIENTS_IsInUnitsRoom(pTarget,hClient)) || !pInfo->bTarget) pTarget=0;
  if(nMode==14 || UNITS_GetUsedSkill(pUnit)) { MONSTERMSG_SendUsedSkill(pUnit,pTarget,hClient); return; }

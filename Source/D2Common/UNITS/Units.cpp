@@ -289,7 +289,7 @@ extern D2AnimModeModulatorStrc gaMonModesAnimModulators_006E8B90[]; // 0x006E8B9
 
 extern D2AnimModeModulatorStrc gaMonModesAnimModulatorsExpansion_006E8CD0[]; // 0x006E8CD0
 
-extern D2AnimModeStatBasePercentageStrc gaAnimModeStatBasePercentage[]; // 0x006E8E24
+extern const D2AnimModeStatBasePercentageStrc gaAnimModeStatBasePercentage[]; // 0x006E8E24
 
 int __fastcall UNITS_CanAnimModeUseAttackRate(int nAnimMode, int nUnitType, D2UnitStrc* pUnit, int nClassId); // 0x00621580
 
@@ -420,7 +420,7 @@ static int UNITS_GetBaseAnimSpeed(int nUnitType, int nClassId, int nAnimMode);
 void __stdcall DUNGEON_GameSubtileToClientCoords(int* pX, int* pY); // 0x00643260
 
 
-extern int gaClassesWeaponFrameBonus[][7]; // 0x006E8E60
+extern const int gaClassesWeaponFrameBonus[][7]; // 0x006E8E60
 
 
 static int __stdcall UNITS_UpdateSequenceFrame(D2UnitStrc* pUnit, int nPrevFrame);
