@@ -134,7 +134,7 @@ void __fastcall sub_004DC7B0_DrawUnitByType(D2UnitStrc* pUnit, int nColor, int b
         D2MissilesTxt* pMisTxt = VIEW_GetMissilesTxtRecord(!pUnit ? -1 : pUnit->dwClassId);
         if (!pMisTxt)
             break;
-        if (GFX_DrawUnit(pUnit, nColor, nX + pMisTxt->nOffsetX, nY + pMisTxt->nOffsetY + pMisTxt->wYoffset, 0, 1) && pUnit)
+        if (GFX_DrawUnit(pUnit, nColor, nX + pMisTxt->nXOffset, nY + pMisTxt->nZOffset + pMisTxt->nYOffset, 0, 1) && pUnit)
             pUnit->dwFlags |= 0x10000000;
         break;
     }
