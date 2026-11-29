@@ -2801,7 +2801,7 @@
    "bytes": 1864,
    "definitions": 10,
    "externs": [
-    "extern \"C\" void __cdecl sub_00646C00(); // 0x00646C00"
+    "int __fastcall SKILLS_CalcOtherSkillParamCallback(int nSkillId, int nParamId, int nUnused, void* pUserData); // 0x00646C00"
    ],
    "fn_types": {},
    "include": "gen/data/Source/D2Common/SKILLS/Skills.inc",
@@ -2816,12 +2816,12 @@
     "int __fastcall PATH_BackupTurn_Compute(D2PathInfoStrc*); // 0x00679E60",
     "int __fastcall PATH_Knockback_Client(D2PathInfoStrc*); // 0x00679FD0",
     "int __fastcall PATH_Straight_Compute(D2PathInfoStrc*); // 0x00679ED0",
-    "extern \"C\" void __cdecl sub_00679C80(); // 0x00679C80",
-    "extern \"C\" void __cdecl sub_00679E50(); // 0x00679E50",
-    "extern \"C\" void __cdecl sub_00679F70(); // 0x00679F70",
-    "extern \"C\" void __cdecl sub_0067A000(); // 0x0067A000",
-    "extern \"C\" void __cdecl sub_0067AD00(); // 0x0067AD00",
-    "extern \"C\" void __cdecl sub_0067C2D0(); // 0x0067C2D0"
+    "int __fastcall PATH_Toward(D2PathInfoStrc* pPathInfo); // 0x00679C80",
+    "int __fastcall PATH_RestartToward(D2PathInfoStrc* pPathInfo); // 0x00679E50",
+    "int __fastcall PATH_Leap(D2PathInfoStrc* pPathInfo); // 0x00679F70",
+    "int __fastcall PATH_Knockback_Server(D2PathInfoStrc* pPathInfo); // 0x0067A000",
+    "int __fastcall PATH_IdaStar(D2PathInfoStrc* pPathInfo); // 0x0067AD00",
+    "int __fastcall PATH_ComputePathOrSlideAlongObstacles(D2PathInfoStrc* pPathInfo); // 0x0067C2D0"
    ],
    "fn_types": {},
    "include": "gen/data/Source/D2Common/PATH/Path.inc",
@@ -2859,10 +2859,10 @@
    "bytes": 2444,
    "definitions": 8,
    "externs": [
-    "extern \"C\" void __cdecl sub_0065F470(); // 0x0065F470",
-    "extern \"C\" void __cdecl sub_0065F6A0(); // 0x0065F6A0",
-    "extern \"C\" void __cdecl sub_0065D220(); // 0x0065D220",
-    "extern \"C\" void __cdecl sub_0065DBC0(); // 0x0065DBC0"
+    "int __fastcall ITEMMODS_PropertyFunc11(int nType, D2UnitStrc* pUnit, D2UnitStrc* pItem, const D2PropertyStrc* pProperty, int nSet, short nStatId, int nLayer, int nValue, int nState, int fStatList, D2UnitStrc* pTargetUnit); // 0x0065F470",
+    "int __fastcall ITEMMODS_PropertyFunc19(int nType, D2UnitStrc* pUnit, D2UnitStrc* pItem, const D2PropertyStrc* pProperty, int nSet, short nStatId, int nLayer, int nValue, int nState, int fStatList, D2UnitStrc* pTargetUnit); // 0x0065F6A0",
+    "int __fastcall ITEMMODS_AssignSockets(int nType, D2UnitStrc* pUnit, D2UnitStrc* pItem, const D2PropertyStrc* ptProperty, int nStatId, int nApplyType, int nState, int fStatList, D2UnitStrc* pTargetUnit); // 0x0065D220",
+    "int __fastcall ITEMMODS_AssignChargedSkill(int nType, D2UnitStrc* pUnit, D2UnitStrc* pItem, const D2PropertyStrc* pProperty, int nStatId, int nApplyType, int nState, int fStatList, D2UnitStrc* pTargetUnit); // 0x0065DBC0"
    ],
    "fn_types": {},
    "include": "gen/data/Source/D2Common/ITEMS/ItemMods.inc",
@@ -3640,11 +3640,11 @@
    "bytes": 3440,
    "definitions": 19,
    "externs": [
-    "extern \"C\" void __cdecl sub_006760F0(); // 0x006760F0",
+    "int __fastcall DRLGOUTPLACE_PlaceAtLevelDefOffset(D2DrlgLevelLinkDataStrc* pLevelLinkData); // 0x006760F0",
     "int __fastcall DRLGOUTROOM_LinkLevelsByLevelCoords(D2DrlgLevelLinkDataStrc*); // 0x0067D830",
     "int __fastcall DRLGOUTROOM_LinkLevelsByLevelDef(D2DrlgLevelLinkDataStrc*); // 0x0067D8E0",
     "int __fastcall DRLGOUTROOM_LinkLevelsByOffsetCoords(D2DrlgLevelLinkDataStrc*); // 0x0067D980",
-    "extern \"C\" void __cdecl sub_00676AE0(); // 0x00676AE0"
+    "int __fastcall DRLGOUTPLACE_TryNextCenteredSide(D2DrlgLevelLinkDataStrc* pLevelLinkData); // 0x00676AE0"
    ],
    "fn_types": {},
    "include": "gen/data/Source/D2Common/DRLG/OutPlace.inc",
@@ -116010,7 +116010,7 @@
      24,
      "0x00646C00",
      "queue_function",
-     "sub_00646C00",
+     "SKILLS_CalcOtherSkillParamCallback",
      0,
      "func"
     ],
@@ -116280,7 +116280,7 @@
      0,
      "0x0067AD00",
      "queue_function",
-     "sub_0067AD00",
+     "PATH_IdaStar",
      0,
      "func"
     ],
@@ -116296,7 +116296,7 @@
      8,
      "0x00679C80",
      "queue_function",
-     "sub_00679C80",
+     "PATH_Toward",
      0,
      "func"
     ],
@@ -116304,7 +116304,7 @@
      12,
      "0x00679E50",
      "queue_function",
-     "sub_00679E50",
+     "PATH_RestartToward",
      0,
      "func"
     ],
@@ -116312,7 +116312,7 @@
      20,
      "0x00679C80",
      "queue_function",
-     "sub_00679C80",
+     "PATH_Toward",
      0,
      "func"
     ],
@@ -116320,7 +116320,7 @@
      24,
      "0x00679C80",
      "queue_function",
-     "sub_00679C80",
+     "PATH_Toward",
      0,
      "func"
     ],
@@ -116336,7 +116336,7 @@
      32,
      "0x0067A000",
      "queue_function",
-     "sub_0067A000",
+     "PATH_Knockback_Server",
      0,
      "func"
     ],
@@ -116344,7 +116344,7 @@
      36,
      "0x00679F70",
      "queue_function",
-     "sub_00679F70",
+     "PATH_Leap",
      0,
      "func"
     ],
@@ -116368,7 +116368,7 @@
      52,
      "0x00679C80",
      "queue_function",
-     "sub_00679C80",
+     "PATH_Toward",
      0,
      "func"
     ],
@@ -116376,7 +116376,7 @@
      60,
      "0x0067C2D0",
      "queue_function",
-     "sub_0067C2D0",
+     "PATH_ComputePathOrSlideAlongObstacles",
      0,
      "func"
     ],
@@ -116384,7 +116384,7 @@
      64,
      "0x0067AD00",
      "queue_function",
-     "sub_0067AD00",
+     "PATH_IdaStar",
      0,
      "func"
     ]
@@ -117420,7 +117420,7 @@
      44,
      "0x0065F470",
      "queue_function",
-     "sub_0065F470",
+     "ITEMMODS_PropertyFunc11",
      0,
      "func"
     ],
@@ -117484,7 +117484,7 @@
      76,
      "0x0065F6A0",
      "queue_function",
-     "sub_0065F6A0",
+     "ITEMMODS_PropertyFunc19",
      0,
      "func"
     ],
@@ -118719,7 +118719,7 @@
      1064,
      "0x0065D220",
      "queue_function",
-     "sub_0065D220",
+     "ITEMMODS_AssignSockets",
      0,
      "func"
     ],
@@ -119599,7 +119599,7 @@
      1944,
      "0x0065DBC0",
      "queue_function",
-     "sub_0065DBC0",
+     "ITEMMODS_AssignChargedSkill",
      0,
      "func"
     ]
@@ -136928,7 +136928,7 @@
      0,
      "0x006760F0",
      "queue_function",
-     "sub_006760F0",
+     "DRLGOUTPLACE_PlaceAtLevelDefOffset",
      0,
      "func"
     ],
@@ -137071,7 +137071,7 @@
      0,
      "0x006760F0",
      "queue_function",
-     "sub_006760F0",
+     "DRLGOUTPLACE_PlaceAtLevelDefOffset",
      0,
      "func"
     ],
@@ -137079,7 +137079,7 @@
      16,
      "0x006760F0",
      "queue_function",
-     "sub_006760F0",
+     "DRLGOUTPLACE_PlaceAtLevelDefOffset",
      0,
      "func"
     ],
@@ -137183,7 +137183,7 @@
      0,
      "0x006760F0",
      "queue_function",
-     "sub_006760F0",
+     "DRLGOUTPLACE_PlaceAtLevelDefOffset",
      0,
      "func"
     ],
@@ -137223,7 +137223,7 @@
      80,
      "0x00676AE0",
      "queue_function",
-     "sub_00676AE0",
+     "DRLGOUTPLACE_TryNextCenteredSide",
      0,
      "func"
     ]
@@ -137303,7 +137303,7 @@
      0,
      "0x006760F0",
      "queue_function",
-     "sub_006760F0",
+     "DRLGOUTPLACE_PlaceAtLevelDefOffset",
      0,
      "func"
     ]
@@ -137383,7 +137383,7 @@
      0,
      "0x006760F0",
      "queue_function",
-     "sub_006760F0",
+     "DRLGOUTPLACE_PlaceAtLevelDefOffset",
      0,
      "func"
     ],
@@ -137391,7 +137391,7 @@
      16,
      "0x006760F0",
      "queue_function",
-     "sub_006760F0",
+     "DRLGOUTPLACE_PlaceAtLevelDefOffset",
      0,
      "func"
     ]
@@ -137471,7 +137471,7 @@
      0,
      "0x006760F0",
      "queue_function",
-     "sub_006760F0",
+     "DRLGOUTPLACE_PlaceAtLevelDefOffset",
      0,
      "func"
     ],
@@ -137575,7 +137575,7 @@
      0,
      "0x006760F0",
      "queue_function",
-     "sub_006760F0",
+     "DRLGOUTPLACE_PlaceAtLevelDefOffset",
      0,
      "func"
     ]
@@ -137655,7 +137655,7 @@
      0,
      "0x006760F0",
      "queue_function",
-     "sub_006760F0",
+     "DRLGOUTPLACE_PlaceAtLevelDefOffset",
      0,
      "func"
     ],
@@ -137663,7 +137663,7 @@
      16,
      "0x006760F0",
      "queue_function",
-     "sub_006760F0",
+     "DRLGOUTPLACE_PlaceAtLevelDefOffset",
      0,
      "func"
     ],
