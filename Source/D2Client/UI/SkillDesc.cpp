@@ -1,3 +1,11 @@
+struct D2SoundEnvironTxtStrc;
+struct D2ElemDamageStatsStrc;
+// Pinned above the includes (docs/declaration-order.md): 0x004E89A0 reloads its two output pointers in an order that
+// depends on how many names are declared ahead of these two tables. Measured with unused externs: equal with 1 to 5
+// names ahead of gaElemDamageStats and 2 to 6 ahead of gaElemDamageColors (and again from 34 on); 2 and 3 are.
+// Add or remove nothing above them.
+extern const D2ElemDamageStatsStrc gaElemDamageStats[4]; // 0x006DBEF4
+extern const int gaElemDamageColors[4]; // 0x006DBEE4
 #include "D2ItemTypes.h"
 #include "D2StatIds.h"
 #include "D2Client.h"
@@ -20,7 +28,6 @@
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
 
-struct D2SoundEnvironTxtStrc;
 
 struct Unicode;
 
@@ -243,11 +250,6 @@ extern "C" const char gszFormatD[]; // 0x006D57BC
 
 extern const char gszSkillDescFile[]; // 0x006DBF24
 
-// The two elemental-damage tables are declared here, after the names above, on purpose: 0x004E89A0 reloads its two
-// output pointers in an order that depends on how many names precede these two (docs/declaration-order.md).
-// Measured here: equal from 12 names fewer to 10 names more ahead of them, not equal from 15 more.
-extern const D2ElemDamageStatsStrc gaElemDamageStats[4]; // 0x006DBEF4
-extern const int gaElemDamageColors[4]; // 0x006DBEE4
 
 void __fastcall GAME_StrToUpper(Unicode*); // 0x00452180
 
@@ -439,7 +441,6 @@ static inline D2SkillsTxt* sub_004F21B0_GetSkillsTxtRecord(int nSkillId)
 
 
 
-struct D2ElemDamageStatsStrc;
 
 extern "C" const char szFmtD_006D57BC[]; // 0x006D57BC
 
