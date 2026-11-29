@@ -76,7 +76,7 @@ int __fastcall D3DSUBTILECACHE_SubtileCacheInit(D2SubtilePoolStrc* pPool, unsign
 			pEntry->pPrev = &pPool->pEntries[i - 1];
 		}
 
-		if (!sub_006B58A0_CreateTexture(&pEntry->pTexture, &pEntry->pSurface, 32, 32))
+		if (!D3DCORE_CreateDeviceTexture(&pEntry->pSurface, &pEntry->pTexture, 32, 32))
 		{
 			if (pEntry->pPrev)
 			{
@@ -364,15 +364,15 @@ void __fastcall D3DSUBTILECACHE_SubtileCacheDestroy(D2SubtilePoolStrc* pPool, in
 	for (int i = 0; i <= pPool->nCapacity - 1; ++i)
 	{
 		D2SubtilePoolEntryStrc* pEntry = &pPool->pEntries[i];
-		if (pEntry->pSurface)
-		{
-			pEntry->pSurface->lpVtbl->Release(pEntry->pSurface);
-			pEntry->pSurface = 0;
-		}
 		if (pEntry->pTexture)
 		{
 			pEntry->pTexture->lpVtbl->Release(pEntry->pTexture);
 			pEntry->pTexture = 0;
+		}
+		if (pEntry->pSurface)
+		{
+			pEntry->pSurface->lpVtbl->Release(pEntry->pSurface);
+			pEntry->pSurface = 0;
 		}
 	}
 
