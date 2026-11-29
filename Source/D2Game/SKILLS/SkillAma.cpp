@@ -49,7 +49,7 @@ static void __stdcall SKILLS_DamageImpaleWeapon(D2GameStrc* pGame, int nChance, 
 
 typedef void(__fastcall* MissileInitFunc)(D2UnitStrc* pMissile, int nUnused);
 
-int __stdcall sub_00646CA0(D2UnitStrc*,unsigned,int,int); // 0x00646CA0
+int __stdcall SKILLS_EvaluateSkillFormula(D2UnitStrc* pUnit, unsigned int nCalc, int nSkillId, int nSkillLevel); // 0x00646CA0
 
 
 
@@ -1037,13 +1037,13 @@ int __fastcall SKILLS_SrvDo014_LightningStrike(D2GameStrc* game,D2UnitStrc* unit
     D2UnitStrc* target=SUNIT_GetTargetUnit(game,unit);
     if(!target) return 0;
     SUNITDMG_DrainItemDurability(game,unit,target,0);
-    int range=sub_00646CA0(unit,record->dwCalc[0],skillId,level);
+    int range=SKILLS_EvaluateSkillFormula(unit,record->dwCalc[0],skillId,level);
     const int targetId=target->dwUnitId;
     D2UnitStrc* other=SKILLS_FindNextAuraTarget(game,unit,UNITS_GetUnitXPosition(target),UNITS_GetUnitYPosition(target),range,3,targetId,0);
     if(!other) return 0;
     int missileId=SKILLS_GetProgressiveSkillMissileId(unit,skillId);
     if(missileId<0 || missileId>=sgptDataTables->nMissilesTxtRecordCount) return 0;
-    int duration=sub_00646CA0(unit,record->dwCalc[1],skillId,level);
+    int duration=SKILLS_EvaluateSkillFormula(unit,record->dwCalc[1],skillId,level);
     D2MissileStrc params;
     memset(&params,0,sizeof(params));
     params.dwFlags=MISSILE_FLAGS;

@@ -128,7 +128,7 @@ int __fastcall SKILLS_IsValidTerrorTarget(D2GameStrc* pGame, D2UnitStrc* pUnit, 
 
 D2StatListStrc* __fastcall SKILLS_ApplyStateEffect(D2CurseStrc* pCurse); // 0x0056E970
 
-void __stdcall STATLIST_SetStat(D2StatListStrc* pStatList, int nStatId, int nValue, int nLayer); // 0x00627150
+void __stdcall STATLIST_SetStatIfListIsValid(D2StatListStrc* pStatList, int nStatId, int nValue, int nLayer); // 0x00627150
 
 void __fastcall TARGETS_InsertUnitNode(D2GameStrc* pGame, D2UnitStrc* pUnit, int nNodeData, int nNodeIndex); // 0x005B1990
 
@@ -323,7 +323,7 @@ int __fastcall GAME_GetUnitTypeOrInvalid(D2UnitStrc* pUnit); // 0x0044BE50
 
 void __fastcall AIGENERAL_AllocMinionList(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pMinion); // 0x0058F100
 
-void __stdcall sub_006488A0_SetDirection(D2PathRecordStrc* pPath, int nDirection); // 0x006488A0
+void __stdcall PATH_SetDirection(D2PathRecordStrc* pPath, int nDirection); // 0x006488A0
 
 
 
@@ -1306,7 +1306,7 @@ int __fastcall SKILLS_AuraCallback_ApplyConfuse(D2UnitStrc* pUnit, D2UnkNecSkill
             const int nStatValue = SKILLS_ApplyResistanceImmunityPenalty(pUnit, pArgs->nAuraStat[i], pArgs->nAuraStatCalc[i]);
             if (nStatValue)
             {
-                STATLIST_SetStat(pStatList, pArgs->nAuraStat[i], nStatValue, 0);
+                STATLIST_SetStatIfListIsValid(pStatList, pArgs->nAuraStat[i], nStatValue, 0);
             }
         }
     }
@@ -1606,7 +1606,7 @@ int __fastcall D2GAME_SetSummonPassiveStats(D2GameStrc* pGame, D2UnitStrc* pUnit
                         if (!pList) return 0;
                         D2COMMON_10475_PostStatToStatList(pPet, pList, 1);
                     }
-                    STATLIST_SetStat(pList, nStat, nValue, 0);
+                    STATLIST_SetStatIfListIsValid(pList, nStat, nValue, 0);
                     if (pCost->wItemEvent[0] > 0 && !SUNITEVENT_GetEvent(pGame, pPet, 2, GAME_GetUnitGUID(pPet), nStat)) {
                         SKILLS_RegisterUnitEvent(pGame, pPet, pCost->wItemEvent[0], nStat << 16, 0, pCost->wItemEventFunc[0], 2, GAME_GetUnitGUID(pPet));
                         const short nSecondEvent = pCost->wItemEvent[1];
@@ -2303,7 +2303,7 @@ int __fastcall SKILLS_SrvDo062_BonePrison(D2GameStrc* pGame, D2UnitStrc* pUnit, 
             }
 
             UNITS_StoreOwner(pPet, pUnit);
-            sub_006488A0_SetDirection((D2PathRecordStrc*)pPet->pDynamicPath, PATH_ComputeDirection(UNITS_GetXPositionInline(pPet), UNITS_GetYPositionInline(pPet), nTargetX, nTargetY));
+            PATH_SetDirection((D2PathRecordStrc*)pPet->pDynamicPath, PATH_ComputeDirection(UNITS_GetXPositionInline(pPet), UNITS_GetYPositionInline(pPet), nTargetX, nTargetY));
         }
     }
 
@@ -2613,7 +2613,7 @@ int __fastcall SKILLS_EventFunc22_AbsorbPhysicalDamage(D2GameStrc* pGame, int nE
             pDamage->dwPhysDamage = 0;
         }
 
-        STATLIST_SetStat(pStatList, nStat0, nValue0, 0);
+        STATLIST_SetStatIfListIsValid(pStatList, nStat0, nValue0, 0);
     }
 
     if (nValue0)
@@ -2624,7 +2624,7 @@ int __fastcall SKILLS_EventFunc22_AbsorbPhysicalDamage(D2GameStrc* pGame, int nE
         if (nDiff >= 5)
         {
             STATES_ToggleGfxStateFlag(pAttacker, pSkillsTxtRecord->nAuraState, 1);
-            STATLIST_SetStat(pStatList, STAT_UNSENTPARAM1, nParam, 0);
+            STATLIST_SetStatIfListIsValid(pStatList, STAT_UNSENTPARAM1, nParam, 0);
         }
     }
     else

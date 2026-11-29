@@ -203,10 +203,10 @@ void __stdcall STATLIST_SetStatRemoveCallback(D2StatListStrc* pStatList, StatLis
 
 void __stdcall D2COMMON_10475_PostStatToStatList(D2UnitStrc* pUnit, D2StatListStrc* pStatList, int bResetFlag); // 0x00626E10
 
-void __stdcall D2COMMON_10476(D2StatListStrc* pStatList, int nExpireFrame); // 0x006260B0
+void __stdcall STATLIST_SetListExpireFrame(D2StatListStrc* pStatList, int nExpireFrame); // 0x006260B0
 
 
-void __stdcall STATLIST_SetStat(D2StatListStrc* pStatList, int nStatId, int nValue, int nLayer); // 0x00627150
+void __stdcall STATLIST_SetStatIfListIsValid(D2StatListStrc* pStatList, int nStatId, int nValue, int nLayer); // 0x00627150
 
 
 void __fastcall SKILLS_StatRemoveCallback_MindBlast(D2UnitStrc* pUnit, int nState, D2StatListStrc* pStatList); // 0x005D7310
@@ -322,7 +322,7 @@ int __stdcall SKILLS_GetParam3(D2SkillStrc* pSkill); // 0x00644500
 
 int __stdcall SKILLS_GetParam4(D2SkillStrc* pSkill); // 0x00644530
 
-D2ActiveRoomStrc* __fastcall sub_00463740_FindRoomAtPoint(D2ActiveRoomStrc* pRoom, int nX, int nY); // 0x00463740
+D2ActiveRoomStrc* __fastcall COLLISION_GetRoomBySubTileCoordinates(D2ActiveRoomStrc* pRoom, int nX, int nY); // 0x00463740
 
 D2UnitStrc* __fastcall D2GAME_SpawnMonster(D2GameStrc* pGame, D2ActiveRoomStrc* pRoom, int nX, int nY, int nMonsterId, int nAnimMode, int nMaxSearchRings, short nFlags); // 0x005B2F20
 
@@ -589,7 +589,7 @@ int __fastcall SKILLS_SrvDo135_MinionSpawner(D2GameStrc* pGame, D2UnitStrc* pUni
     const int nX = SKILLS_GetParam2(pSkill);
     const int nY = SKILLS_GetParam3(pSkill);
     const int nAnimMode = SKILLS_GetParam4(pSkill);
-    D2ActiveRoomStrc* pRoom = sub_00463740_FindRoomAtPoint(UNITS_GetRoom(pUnit), nX, nY);
+    D2ActiveRoomStrc* pRoom = COLLISION_GetRoomBySubTileCoordinates(UNITS_GetRoom(pUnit), nX, nY);
     if (!pRoom)
     {
         return 0;
@@ -1071,11 +1071,11 @@ static int __stdcall SKILLS_AddProgressiveCharge(D2GameStrc* pGame, int nSkillId
         STATLIST_SetState(pStatList, nAuraState);
         STATLIST_SetStatRemoveCallback(pStatList, SKILLS_StatRemoveCallback_ProgressiveStrike);
         D2COMMON_10475_PostStatToStatList(pUnit, pStatList, 1);
-        STATLIST_SetStat(pStatList, STAT_MODIFIERLIST_SKILL, nSkillId, 0);
-        STATLIST_SetStat(pStatList, STAT_MODIFIERLIST_LEVEL, nSkillLevel, 0);
+        STATLIST_SetStatIfListIsValid(pStatList, STAT_MODIFIERLIST_SKILL, nSkillId, 0);
+        STATLIST_SetStatIfListIsValid(pStatList, STAT_MODIFIERLIST_LEVEL, nSkillLevel, 0);
     }
 
-    D2COMMON_10476(pStatList, nExpireFrame);
+    STATLIST_SetListExpireFrame(pStatList, nExpireFrame);
     EVENT_SetEvent(pGame, pUnit, 12, nExpireFrame, 0, 0);
 
     const int nOldValue = STATLIST_GetStatValue(pStatList, nAuraStat, 0);
@@ -1087,7 +1087,7 @@ static int __stdcall SKILLS_AddProgressiveCharge(D2GameStrc* pGame, int nSkillId
 
     if (nOldValue != nNewValue)
     {
-        STATLIST_SetStat(pStatList, nAuraStat, nNewValue, 0);
+        STATLIST_SetStatIfListIsValid(pStatList, nAuraStat, nNewValue, 0);
         const short nAuraStat1 = pSkillsTxtRecord->wAuraStat[1];
         if (nAuraStat1 >= 0 && nAuraStat1 < sgptDataTables->nItemStatCostTxtRecordCount)
         {
@@ -2218,13 +2218,13 @@ void __fastcall SKILLS_ReleaseProgressiveCharges(D2GameStrc* pGame, D2UnitStrc* 
                     {
                         if (pSkills->wProgFunc[j] > 0 && pSkills->wProgFunc[j] < gnSkillSrvDoFnCount)
                         {
-                            STATLIST_SetStat(pStatList, pSkills->wAuraStat[0], j + 1, 0);
+                            STATLIST_SetStatIfListIsValid(pStatList, pSkills->wAuraStat[0], j + 1, 0);
                             SkillDoFunc pDo = gpfnSkillSrvDoFunctions[pSkills->wProgFunc[j]];
                             if (pDo)
                                 pDo(pGame, pUnit, nSkill, nLevel);
                         }
                     }
-                    STATLIST_SetStat(pStatList, pSkills->wAuraStat[0], nCharges + 1, 0);
+                    STATLIST_SetStatIfListIsValid(pStatList, pSkills->wAuraStat[0], nCharges + 1, 0);
                 }
                 if (pSkills->wProgFunc[nCharges] > 0 && pSkills->wProgFunc[nCharges] < gnSkillSrvDoFnCount)
                 {
@@ -2936,13 +2936,13 @@ int __fastcall SKILLS_SrvDo047_CloakOfShadows(D2GameStrc* pGame, D2UnitStrc* pUn
             const int nValue = SKILLS_EvaluateSkillFormula(pUnit, pSkillsTxtRecord->dwPassiveCalc[i], nSkillId, nSkillLevel);
             if (nValue)
             {
-                STATLIST_SetStat(pStatList, pSkillsTxtRecord->nPassiveStat[i], nValue, 0);
+                STATLIST_SetStatIfListIsValid(pStatList, pSkillsTxtRecord->nPassiveStat[i], nValue, 0);
             }
         }
     }
 
-    STATLIST_SetStat(pStatList, STAT_MODIFIERLIST_SKILL, nSkillId, 0);
-    STATLIST_SetStat(pStatList, STAT_MODIFIERLIST_LEVEL, nSkillLevel, 0);
+    STATLIST_SetStatIfListIsValid(pStatList, STAT_MODIFIERLIST_SKILL, nSkillId, 0);
+    STATLIST_SetStatIfListIsValid(pStatList, STAT_MODIFIERLIST_LEVEL, nSkillLevel, 0);
     STATES_ToggleGfxStateFlag(pUnit, pSkillsTxtRecord->nAuraState, 1);
 
     if (pSkillsTxtRecord->wAuraTargetState < 0 || pSkillsTxtRecord->wAuraTargetState >= sgptDataTables->nStatesTxtRecordCount)
@@ -3137,7 +3137,7 @@ int __fastcall SKILLS_SrvSt26_BladeFury(D2GameStrc* pGame, D2UnitStrc* pUnit, in
     }
 
     const int nExpireFrame = pGame->dwGameFrame + 7;
-    D2COMMON_10476(pStatList, nExpireFrame);
+    STATLIST_SetListExpireFrame(pStatList, nExpireFrame);
     EVENT_SetEvent(pGame, pUnit, EVENTTYPE_REMOVESTATE, nExpireFrame, 0, 0);
 
     if (SKILLS_GetParam1(pSkill) > pGame->dwGameFrame)
@@ -3281,7 +3281,7 @@ static void __stdcall SKILLS_ScaleSummonedPetStats(D2GameStrc* pGame, D2SkillsTx
         if (pSkillsTxtRecord->wAuraStat[i] >= 0 && pSkillsTxtRecord->wAuraStat[i] < sgptDataTables->nItemStatCostTxtRecordCount)
         {
             const int nValue = SKILLS_EvaluateSkillFormula(pPet, pSkillsTxtRecord->dwAuraStatCalc[1], nSkillId, nSkillLevel);
-            STATLIST_SetStat(pStatList, pSkillsTxtRecord->wAuraStat[i], nValue, 0);
+            STATLIST_SetStatIfListIsValid(pStatList, pSkillsTxtRecord->wAuraStat[i], nValue, 0);
         }
     }
 
@@ -3290,7 +3290,7 @@ static void __stdcall SKILLS_ScaleSummonedPetStats(D2GameStrc* pGame, D2SkillsTx
         if (pSkillsTxtRecord->nPassiveStat[i] >= 0 && pSkillsTxtRecord->nPassiveStat[i] < sgptDataTables->nItemStatCostTxtRecordCount)
         {
             const int nValue = SKILLS_EvaluateSkillFormula(pPet, pSkillsTxtRecord->dwPassiveCalc[1], nSkillId, nSkillLevel);
-            STATLIST_SetStat(pStatList, pSkillsTxtRecord->nPassiveStat[i], nValue, 0);
+            STATLIST_SetStatIfListIsValid(pStatList, pSkillsTxtRecord->nPassiveStat[i], nValue, 0);
         }
     }
 
@@ -3542,7 +3542,7 @@ static int __stdcall SKILLS_ApplyMindBlastConversion(D2GameStrc* pGame, D2UnitSt
         STATES_ToggleState(pUnit, 0x35, 1);
     }
 
-    D2COMMON_10476(pConversionStatList, nExpireFrame);
+    STATLIST_SetListExpireFrame(pConversionStatList, nExpireFrame);
     EVENT_SetEvent(pGame, pUnit, 12, nExpireFrame, 0, 0);
     SKILLS_ClearMonsterMinionOwnership(pUnit);
     SUNIT_SetAlignment(pUnit, 2, 1);
@@ -3576,8 +3576,8 @@ static int __stdcall SKILLS_ApplyMindBlastConversion(D2GameStrc* pGame, D2UnitSt
     D2COMMON_10475_PostStatToStatList(pUnit, pConversionSaveStatList, 1);
     const int nHitpoints = STATLIST_UnitGetStatValue(pUnit, 6, 0) >> 8;
     const int nMaxHp = STATLIST_GetMaxLifeFromUnit(pUnit) >> 8;
-    STATLIST_SetStat(pConversionSaveStatList, 0xB0, nLevel, 0);
-    STATLIST_SetStat(pConversionSaveStatList, 0xB1, nMaxHp, 0);
+    STATLIST_SetStatIfListIsValid(pConversionSaveStatList, 0xB0, nLevel, 0);
+    STATLIST_SetStatIfListIsValid(pConversionSaveStatList, 0xB1, nMaxHp, 0);
 
     int nNewHitpoints = DATATBLS_ApplyRatio(nHitpoints, nOwnerLevel, nLevel) << 8;
     int nNewMaxHp = DATATBLS_ApplyRatio(nMaxHp, nOwnerLevel, nLevel) << 8;
@@ -3745,8 +3745,8 @@ int __fastcall SKILLS_SrvSt28_BladeShield(D2GameStrc* pGame, D2UnitStrc* pUnit, 
     }
 
     SKILLS_ApplyAuraStatsToStatList(pUnit, pStatList, pSkillsTxtRecord, nSkillId, nSkillLevel);
-    STATLIST_SetStat(pStatList, STAT_MODIFIERLIST_SKILL, nSkillId, 0);
-    STATLIST_SetStat(pStatList, STAT_MODIFIERLIST_LEVEL, nSkillLevel, 0);
+    STATLIST_SetStatIfListIsValid(pStatList, STAT_MODIFIERLIST_SKILL, nSkillId, 0);
+    STATLIST_SetStatIfListIsValid(pStatList, STAT_MODIFIERLIST_LEVEL, nSkillLevel, 0);
     STATES_ToggleGfxStateFlag(pUnit, pSkillsTxtRecord->nAuraState, 1);
     return 1;
 }
