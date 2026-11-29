@@ -404,7 +404,14 @@ def main(argv):
         bad = 0; never = 0; rows = known()
         for fn, u, syms, pins in rows:
             if "*" in pins:
-                never += 1; print("%-48s %-38s %s" % (fn, u[7:], "CANNOT BE PINNED (%s)" % pins["*"])); continue
+                never += 1; print("%-48s %-38s %s" % (fn, u[7:], "CANNOT BE PINNED (%s)" % pins["*"]))
+                c = Counter(new).unit(u)
+                for s_ in syms:          # a partial pin that cuts the flips is still checked
+                    if s_ in pins:
+                        ok, text = pin_state(c, u, s_, pins[s_])
+                        if not ok:
+                            bad += 1; print("%-48s %-38s %-28s %s" % ("", "", s_, text))
+                continue
             c = Counter(new).unit(u)
             if not syms:
                 bad += 1; print("%-48s %-38s %s" % (fn, u[7:], "UNPINNED: the name it depends on has not been found yet"))
