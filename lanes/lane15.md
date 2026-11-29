@@ -13,6 +13,12 @@ own). tools/genheaders.py for the other modules' symbols; every touched unit bui
 tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane15/<topic>, newest main.
 
 ### Ready
+- Sun Nov 29 10:49:22 PST 2026: **lane15/d2common-free-2** (5fa81c4e4, VERIFIED tree 610e1bfc2fcd8778eaac9807b6d8b8b955634e9e, on main 52966f738 =
+  #544; merge-tree clean on 547010a1d; independent). The D2Common files #544 freed: Chat/Ignorelist.cpp, DUNGEON/Dungeon.cpp,
+  ITEMS/Items.cpp, Monsters/MONSTERS.CPP, UNITS/MisStream.cpp, Missile.cpp, UnitFinds.cpp, DRLG's DrlgRoom, OutDesr,
+  OutSiege, RoomTile, TileSub, DATATBLS/MonsterTbls.cpp, Unknown_006634F0/006647C0.cpp drop their private copies; 27 lines
+  appended to D2CommonInternal.h, exactly 64 names with no new forward declaration; three lines in D2BNClientApi.h, two in
+  D2GameApi.h. Game.exe identical. Audit guard vs #544: no count rose. Linkdebt vs a #544 build: 8,815 -> 8,744, none rising.
 - Sun Nov 29 07:36:59 PST 2026: **lane15/small-decls-2** (5d9e3823f, VERIFIED tree a94e9cefdd37b326f4e02426b5cc037df98e9915, on main e2d5a694f =
   #541; merge-tree clean on #542 a75d7c111; independent). D2Lang StrTable/strtable.cpp, D2Sound Src/D2SoundFast.cpp and
   Unknown_00513A20.cpp, D2Glide Src/glCore.cpp and glVertex.cpp drop 42 private copies; lines appended to D2Lang.h (3),
