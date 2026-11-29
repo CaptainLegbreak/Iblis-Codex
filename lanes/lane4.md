@@ -9,6 +9,7 @@ Scope: D2Client's 61 `Unknown_<VA>.cpp` files (Blizzard file names from `__FILE_
 
 ### Status
 
+- Sun Nov 29 09:26:46 PST 2026: check-in, main #545. Ready: packet-records, soundinst-vector. Queued on #544 (units equal): ui-widget-header, list-box-header, timed-hint-header-2, npcmenu-dead-views-3, dialog-views, and new **lane4/spinner-message** (ea9ea5516: EDITBOX_HandleSpinnerPress's mouse-message view is SMSGHANDLER_PARAMS), **lane4/keyconfig-wheel-message** (5d698079a: TEXT_KeyConfigWheelMsg's message view and its extern "C" void* SMsgBreakHandlerChain declaration give way to SMSGHANDLER_PARAMS and StormApi.h's), **lane4/useitem-gfx-context** (7cc92c9ec: USEITEM_DrawUseItemPanel's D2PanelGfxStrc is D2GfxDataStrc), **lane4/item-gfx-context** (047844523: Item.cpp's two declarations over the same view take D2GfxDataStrc).
 - Sun Nov 29 09:00:45 PST 2026: three more on #544, units equal, queued: **lane4/timed-hint-header-2** (54388d72a: Unknown_004DCAA0.cpp's gtTimedHint record and Item.cpp's copy of it, with signed ticks, in Include/D2ClientTimedHint.h; ignore lane4/timed-hint-header, its message miscounted), **lane4/npcmenu-dead-views-3** (a0f7e0dfb: npcmenu.cpp's unused copies of dialog.cpp's Message and Handler views go), **lane4/dialog-views** (5e7184e47: dialog.cpp defined 0x7C0E54 three times, as gpDialogList and over a timer view and a selection view of D2ClientDialogStrc, and its wheel and selection handlers walked the widgets and read the message through views of D2DialogWidgetNodeStrc, the widget class and SMSGHANDLER_PARAMS, calling Storm's SMsgBreakHandlerChain as sub_00420290_QueueMessage; all use the shared types now).
 - Sun Nov 29 08:54:38 PST 2026: four on #544, units equal, full builds queued: **lane4/packet-records** (25a59b5d0: SCmd.cpp's handlers for server packets 0x20 and 0xAC, gaPacketTable's single-handler entries, read D2Packets.h's D2GSPacketSrv20Strc and D2GSPacketSrvAC instead of private copies), **lane4/soundinst-vector** (36a7c61bf: SOUNDINST_IsNearPlayer's D2Vector3FStrc is the file's own D2SoundVecStrc), **lane4/ui-widget-header** (ae304c32c: editbox.cpp, Unknown_004BBE10.cpp, Unknown_004BC1B0.cpp and its piece take one UIWidget from Include/D2ClientUiWidget.h; text.cpp, npcmenu_004B5C60.cpp and Unknown_004BABF0.cpp keep their different forms, which build differently with the header's), **lane4/list-box-header** (8fd0cab1f, on ui-widget-header: the 004BC1B0 pair's ListBoxImplementation and D2ListScrollStrc in Include/D2ClientListBox.h).
 - Sun Nov 29 08:46:21 PST 2026: **lane 4 is back** (the user: keep working). Same scope as the restart: D2Client's private struct definitions (323 on #544) and its Unknown_ files (52), files other lanes have open left out. Branches go on whatever main they're built on (the 08:45 ruling).
@@ -130,6 +131,10 @@ Scope: D2Client's 61 `Unknown_<VA>.cpp` files (Blizzard file names from `__FILE_
 
 ### Claimed
 
+- lane4/spinner-message: Unknown_004BBE10.cpp (one function).
+- lane4/keyconfig-wheel-message: Unknown_004A43E0.cpp (one function), build/units.json's 0x4A59D0 entry.
+- lane4/useitem-gfx-context: UI/UseItem.cpp.
+- lane4/item-gfx-context: UNIT/Item.cpp (two declarations).
 - lane4/timed-hint-header-2: UNIT/Item.cpp, Unknown_004DCAA0.cpp, Include/D2ClientTimedHint.h.
 - lane4/npcmenu-dead-views-3: UI/npcmenu.cpp.
 - lane4/dialog-views: UI/dialog.cpp.
