@@ -929,9 +929,8 @@ void* __cdecl BNSEND_QueryRealms()
     return gpReply40;
 }
 
-// Kept noinline: sub_0051C470_CloseBNetConnection (0x51C470) calls this out of line in the image; without it the compiler inlines it there.
 // 0x0051AC20
-__declspec(noinline) void __cdecl BNSEND_FreeChannelList()
+void __cdecl BNSEND_FreeChannelList()
 {
     if (gpChannelList)
     {
@@ -1017,9 +1016,8 @@ int __fastcall BNSEND_SendEnterChat(const char* szArg1, const char* szArg2, int 
     return BNSEND_SendPacket(0x0A, szBuffer, strlen(szBuffer) + strlen(&szBuffer[strlen(szBuffer) + 1]) + 2) >= 0;
 }
 
-// Kept noinline: BNSEND_LeaveChat (0x51C460) calls this out of line in the image; without it the compiler inlines it there.
 // 0x0051AF20
-__declspec(noinline) int __cdecl BNSEND_SendLeaveChat()
+int __cdecl BNSEND_SendLeaveChat()
 {
     return BNSEND_SendPacket(0x10, 0, 0) >= 0;
 }
@@ -1123,9 +1121,8 @@ int __fastcall BNSEND_GetStartAdvResult(int* pValue)
     return BNDOWNLOAD_IsReplyReceived(0x1C);
 }
 
-// Kept noinline: sub_0051C470_CloseBNetConnection (0x51C470) calls this out of line in the image; without it the compiler inlines it there.
 // 0x0051B210
-__declspec(noinline) void __cdecl BNSEND_FreeGamesList()
+void __cdecl BNSEND_FreeGamesList()
 {
     if (gpReply)
     {
@@ -1893,7 +1890,7 @@ void __fastcall BNSEND_SetEmailRequested(int nValue)
 }
 
 // build: symbol ?BNDOWNLOAD_IsReady@* 0x0051CA30
-int __cdecl BNDOWNLOAD_IsReady()
+inline int __cdecl BNDOWNLOAD_IsReady()
 {
     D2BnStateStrc tState;
     BNMESSQUEUE_GetState(&tState);
@@ -2263,7 +2260,7 @@ static inline int CheckCDKeySlot(int nSlot, int* pProduct, int* pValue1, int* pV
 }
 
 // 0x0051DCD0
-static void __stdcall BNSEND_EncodeChar(char* pChar, unsigned int* pBits, int nFlag)
+static inline void __stdcall BNSEND_EncodeChar(char* pChar, unsigned int* pBits, int nFlag)
 {
     const char ch = (char)toupper(*pChar);
     *pChar = ch;

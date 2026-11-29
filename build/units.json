@@ -35147,6 +35147,19 @@
      "va": "0x00518850",
      "length": 777
     }
+   ],
+   "flags": [
+    "/nologo",
+    "/c",
+    "/TP",
+    "/Zl",
+    "/Z7",
+    "/Gy",
+    "/MT",
+    "/O2",
+    "/Oy-",
+    "/Ob1",
+    "/Gd"
    ]
   },
   {
@@ -35183,6 +35196,19 @@
      "length": 5,
      "name": "?sub_00518C20_DeleteQueueLock@@YAXXZ"
     }
+   ],
+   "flags": [
+    "/nologo",
+    "/c",
+    "/TP",
+    "/Zl",
+    "/Z7",
+    "/Gy",
+    "/MT",
+    "/O2",
+    "/Oy-",
+    "/Ob2",
+    "/Gd"
    ]
   },
   {
@@ -35721,6 +35747,19 @@
      "va": "0x006CB470",
      "length": 12
     }
+   ],
+   "flags": [
+    "/nologo",
+    "/c",
+    "/TP",
+    "/Zl",
+    "/Z7",
+    "/Gy",
+    "/MT",
+    "/O2",
+    "/Oy-",
+    "/Ob1",
+    "/Gd"
    ]
   },
   {
@@ -35747,6 +35786,19 @@
      "length": 5,
      "name": "?sub_0051BEC0_IsExpansion@@YAHXZ"
     }
+   ],
+   "flags": [
+    "/nologo",
+    "/c",
+    "/TP",
+    "/Zl",
+    "/Z7",
+    "/Gy",
+    "/MT",
+    "/O2",
+    "/Oy-",
+    "/Ob1",
+    "/Gd"
    ]
   },
   {
@@ -35832,6 +35884,19 @@
      "va": "0x006CB440",
      "length": 12
     }
+   ],
+   "flags": [
+    "/nologo",
+    "/c",
+    "/TP",
+    "/Zl",
+    "/Z7",
+    "/Gy",
+    "/MT",
+    "/O2",
+    "/Oy-",
+    "/Ob1",
+    "/Gd"
    ]
   },
   {
@@ -35843,6 +35908,19 @@
      "length": 10,
      "name": "?BNDOWNLOAD_GetTime@@YAJPAJ@Z"
     }
+   ],
+   "flags": [
+    "/nologo",
+    "/c",
+    "/TP",
+    "/Zl",
+    "/Z7",
+    "/Gy",
+    "/MT",
+    "/O2",
+    "/Oy-",
+    "/Ob1",
+    "/Gd"
    ]
   },
   {
@@ -36296,6 +36374,19 @@
      "length": 6,
      "name": "sub_00520650_GetInfoText"
     }
+   ],
+   "flags": [
+    "/nologo",
+    "/c",
+    "/TP",
+    "/Zl",
+    "/Z7",
+    "/Gy",
+    "/MT",
+    "/O2",
+    "/Oy-",
+    "/Ob1",
+    "/Gd"
    ]
   },
   {
@@ -36370,6 +36461,19 @@
      "va": "0x006CB480",
      "length": 10
     }
+   ],
+   "flags": [
+    "/nologo",
+    "/c",
+    "/TP",
+    "/Zl",
+    "/Z7",
+    "/Gy",
+    "/MT",
+    "/O2",
+    "/Oy-",
+    "/Ob1",
+    "/Gd"
    ]
   },
   {
@@ -36523,7 +36627,7 @@
     "/MT",
     "/O2",
     "/Oy-",
-    "/Ob2",
+    "/Ob1",
     "/Gd",
     "/Ob1"
    ]
@@ -36591,6 +36695,19 @@
      "length": 11,
      "name": "?BNMESSQUEUE_SetSlot@@YIXEH@Z"
     }
+   ],
+   "flags": [
+    "/nologo",
+    "/c",
+    "/TP",
+    "/Zl",
+    "/Z7",
+    "/Gy",
+    "/MT",
+    "/O2",
+    "/Oy-",
+    "/Ob1",
+    "/Gd"
    ]
   },
   {
@@ -37551,6 +37668,19 @@
      "length": 43,
      "name": "?GRID_InitShaContext@@YAXPAUD2BnHashCtxStrc@@@Z"
     }
+   ],
+   "flags": [
+    "/nologo",
+    "/c",
+    "/TP",
+    "/Zl",
+    "/Z7",
+    "/Gy",
+    "/MT",
+    "/O2",
+    "/Oy-",
+    "/Ob1",
+    "/Gd"
    ]
   },
   {

@@ -151,7 +151,7 @@ typedef int (__fastcall* D2BnPacketHandler)(const void* pData, int nSize);
 int __fastcall BNSEND_BuildCDKeyInfoForSlot(D2CDKeyInfoStrc* pInfo, unsigned int dwClientToken, int nSlot); // 0x0051E340
 const char* __cdecl GAME_GetExeInfo(); // 0x00523AA0
 
-static unsigned int GetUILanguageId()
+static inline unsigned int GetUILanguageId()
 {
     void* hKernel = LoadLibraryA(gszKernel32);
     if (hKernel)
