@@ -22,7 +22,7 @@ unsigned char gabDirection64To8[64] = { // 0x00745600
 unsigned char gabDirection8To64[8] = { 4, 12, 20, 28, 36, 44, 52, 60 }; // 0x00745640
 
 // 0x0063E780
-unsigned char __stdcall D2Common_11052(unsigned char nIndex)
+unsigned char __stdcall INVENTORY_GetSixteenWayDirection(unsigned char nIndex)
 {
     return gabDirection64To16[nIndex];
 }
@@ -34,7 +34,7 @@ unsigned char __stdcall INVENTORY_GetEightWayDirection(unsigned char nIndex)
 }
 
 // 0x0063E7C0
-unsigned char __stdcall D2Common_11054(unsigned char nIndex)
+unsigned char __stdcall INVENTORY_EightWayToDirection(unsigned char nIndex)
 {
     return gabDirection8To64[nIndex];
 }

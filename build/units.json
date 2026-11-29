@@ -61781,7 +61781,7 @@
     {
      "va": "0x00619C40",
      "length": 186,
-     "name": "D2Common_10052"
+     "name": "DUNGEON_GetRoomClientRect"
     },
     {
      "va": "0x00619D00",
@@ -63829,7 +63829,7 @@
     {
      "va": "0x00626070",
      "length": 22,
-     "name": "D2Common_11248"
+     "name": "STATLIST_GetUnitStat"
     },
     {
      "va": "0x00626090",
@@ -66164,7 +66164,7 @@
     {
      "va": "0x0063E780",
      "length": 17,
-     "name": "D2Common_11052"
+     "name": "INVENTORY_GetSixteenWayDirection"
     },
     {
      "va": "0x0063E7A0",
@@ -66174,7 +66174,7 @@
     {
      "va": "0x0063E7C0",
      "length": 17,
-     "name": "D2Common_11054"
+     "name": "INVENTORY_EightWayToDirection"
     },
     {
      "va": "0x0063E7E0",
@@ -66200,12 +66200,12 @@
     {
      "va": "0x00664860",
      "length": 208,
-     "name": "?D2Common_11069@@YGIPAUD2UnitStrc@@II@Z"
+     "name": "?MONSTERS_GetComponentCode@@YGIPAUD2UnitStrc@@II@Z"
     },
     {
      "va": "0x00664930",
      "length": 125,
-     "name": "D2Common_11070"
+     "name": "MONSTERS_GetComponentChoiceCode"
     }
    ]
   },
@@ -67534,7 +67534,7 @@
     {
      "va": "0x00645630",
      "length": 71,
-     "name": "?D2Common_11020@@YGHPAUD2UnitStrc@@@Z"
+     "name": "?SKILLS_IsSoftCorpse@@YGHPAUD2UnitStrc@@@Z"
     },
     {
      "va": "0x00645680",
@@ -67673,7 +67673,7 @@
     {
      "va": "0x00646170",
      "length": 89,
-     "name": "?D2Common_11043@@YGIPAUD2UnitStrc@@@Z"
+     "name": "?SKILLS_GetShapeshiftedAttackRate@@YGIPAUD2UnitStrc@@@Z"
     },
     {
      "va": "0x006461D0",
@@ -67759,7 +67759,7 @@
     {
      "va": "0x00647530",
      "length": 9,
-     "name": "?D2Common_10954@@YGXPAUD2UnitStrc@@HHHHH@Z"
+     "name": "?SKILLS_RefreshChargedSkill@@YGXPAUD2UnitStrc@@HHHHH@Z"
     },
     {
      "va": "0x00647540",
@@ -68207,7 +68207,7 @@
     {
      "va": "0x00648EF0",
      "length": 14,
-     "name": "D2Common_10202"
+     "name": "PATH_GetLastCollisionMask"
     },
     {
      "va": "0x00648F00",

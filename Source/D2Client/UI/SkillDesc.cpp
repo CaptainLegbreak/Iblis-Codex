@@ -1971,8 +1971,8 @@ static int __stdcall SKILLDESC_GetWeaponDamage(int* pMinDamage, int* pMaxDamage,
         DATATBLS_GetItemsTxtRecord(!pItem ? -1 : pItem->dwClassId);
         if (bStatBonus)
         {
-            nMin = D2Common_11248(pUnit, pItem, 0x15);
-            nMax = D2Common_11248(pUnit, pItem, 0x16);
+            nMin = STATLIST_GetUnitStat(pUnit, pItem, 0x15);
+            nMax = STATLIST_GetUnitStat(pUnit, pItem, 0x16);
         }
         else if (INVENTORY_GetWieldType(pUnit, pInventory) != 2)
         {

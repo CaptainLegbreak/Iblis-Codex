@@ -627,11 +627,11 @@ unsigned int __cdecl sub_0044CE60_GetPing(); // 0x0044CE60
 unsigned int __cdecl D2CMPSpriteNumAsyncLoads(); // 0x005FF2A0
 unsigned int __fastcall FOG_AsyncDataGetBufferSize(AsyncData* pAsyncData); // 0x0040AA40
 unsigned int __fastcall D2SOUNDSMP_GetStreamPosition(D2SoundStrc* pSound); // 0x005159B0
-unsigned int __stdcall D2Common_11069(D2UnitStrc* pMonster, unsigned int nIndex, unsigned int nComponent); // 0x00664860
+unsigned int __stdcall MONSTERS_GetComponentCode(D2UnitStrc* pMonster, unsigned int nIndex, unsigned int nComponent); // 0x00664860
 int __stdcall INVENTORY_GetItemGUID(D2UnitStrc* pItem); // 0x0063E000
 unsigned int __stdcall ITEMS_GetAltGfx(D2UnitStrc* hItem); // 0x006285F0
 unsigned int __stdcall UNITS_SetNameInPlayerData(D2UnitStrc* ptUnit, char* szName); // 0x006220F0
-int __stdcall D2Common_11070(int nMonsterId, unsigned int nComponent, unsigned int nIndex); // 0x00664930
+int __stdcall MONSTERS_GetComponentChoiceCode(int nMonsterId, unsigned int nComponent, unsigned int nIndex); // 0x00664930
 unsigned short __stdcall COLLISION_CheckMask(D2ActiveRoomStrc* pRoom, int nX, int nY, unsigned short nMask); // 0x0064CB30
 unsigned short __stdcall COLLISION_CheckMaskWithSize(D2ActiveRoomStrc* pRoom, int nX, int nY, int nUnitSize, unsigned short nMask); // 0x0064D9B0
 short __stdcall TEXT_GetStringIdOfMenuType0Node(D2TextHeaderStrc* pTextHeader, int nNodeId); // 0x00661400

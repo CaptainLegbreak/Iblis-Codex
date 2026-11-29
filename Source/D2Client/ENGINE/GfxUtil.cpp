@@ -1825,9 +1825,9 @@ found:
     const unsigned int nComponentId = pToken->nComponent;
     const unsigned char nIndex = pClassInfo->aComp[nRow][nComponentId];
     if (nMode != 0 && nMode != 0xC)
-        pToken->dwArmorType = D2Common_11070(nClass, nComponentId, nIndex);
+        pToken->dwArmorType = MONSTERS_GetComponentChoiceCode(nClass, nComponentId, nIndex);
     else if (MONSTERREGION_CheckMonStats2Flag(nClass, 0x10))
-        pToken->dwArmorType = D2Common_11070(nClass, nComponentId, nIndex);
+        pToken->dwArmorType = MONSTERS_GetComponentChoiceCode(nClass, nComponentId, nIndex);
 
     D2CompCodeStrc tCode;
     tCode.dwCode = 0;
@@ -2068,9 +2068,9 @@ found:
             const unsigned char nComp = pComp->nComponent;
             const unsigned char nIndex = GFXUTIL_GetMonComponentIndex(pUnit, nComp);
             if (nMonMode != 0 && nMonMode != 0xC)
-                pToken->dwArmorType = D2Common_11069(pUnit, nComp, nIndex);
+                pToken->dwArmorType = MONSTERS_GetComponentCode(pUnit, nComp, nIndex);
             else if (MONSTERREGION_CheckMonStats2Flag(pToken->nUnitIndex, 0x10))
-                pToken->dwArmorType = D2Common_11069(pUnit, nComp, nIndex);
+                pToken->dwArmorType = MONSTERS_GetComponentCode(pUnit, nComp, nIndex);
             break;
         }
         case 2:

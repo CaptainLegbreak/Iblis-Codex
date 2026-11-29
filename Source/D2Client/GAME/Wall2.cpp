@@ -14,7 +14,7 @@
 #include "D2CommonApi2.h"
 #include "D2GfxApi.h"
 
-void __stdcall D2Common_10052(D2ActiveRoomStrc* pRoom, Rectangle* pRect); // 0x00619C40
+void __stdcall DUNGEON_GetRoomClientRect(D2ActiveRoomStrc* pRoom, Rectangle* pRect); // 0x00619C40
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
 
@@ -519,7 +519,7 @@ inline int __stdcall WALL2_VisitRoom(D2ActiveRoomStrc* room,D2WallRoomArgStrc* p
 {
     D2ViewGridStrc* context=&pArg->pCtx->tGrid;
     Rectangle rectangle;
-    D2Common_10052(room, &rectangle);
+    DUNGEON_GetRoomClientRect(room, &rectangle);
     if(rectangle.left>pArg->tRect.right) return 1;
     if(rectangle.top>pArg->tRect.bottom+400) return 1;
     if(rectangle.right<pArg->tRect.left-200) return 1;

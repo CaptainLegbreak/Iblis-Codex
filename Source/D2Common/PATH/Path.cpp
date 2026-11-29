@@ -1428,7 +1428,7 @@ unsigned short __stdcall PATH_GetCollidedWithMask(D2DynamicPathStrc* pDynamicPat
 }
 
 // 0x00648EF0
-unsigned short __stdcall D2Common_10202(D2DynamicPathStrc* pDynamicPath)
+unsigned short __stdcall PATH_GetLastCollisionMask(D2DynamicPathStrc* pDynamicPath)
 {
     return pDynamicPath->nCollidedWithMask;
 }

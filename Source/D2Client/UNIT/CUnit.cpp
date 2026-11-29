@@ -288,7 +288,7 @@ int __stdcall UNITS_GetUnitSizeX(D2UnitStrc* pUnit); // 0x00620510
 D2ActiveRoomStrc* __stdcall COLLISION_GetFreeCoordinates(D2ActiveRoomStrc* pRoom, D2CoordStrc* pSpawnPoint, int nUnitSize, unsigned int nMask, int bAllowNeighboringRooms); // 0x0064E7B0
 
 
-int __stdcall D2Common_11020(D2UnitStrc* pUnit); // 0x00645630
+int __stdcall SKILLS_IsSoftCorpse(D2UnitStrc* pUnit); // 0x00645630
 
 int __fastcall SOUNDINST_PlaySound(int nSoundId, D2UnitStrc* pUnit, int nDelay, int nArg3, int nArg4); // 0x004B9A00
 
@@ -1194,7 +1194,7 @@ int __fastcall CUNIT_SkillSelectProc4(D2UnitStrc* pPlayer, D2UnitStrc* pTarget)
 // 0x00464290
 int __fastcall CUNIT_SelectProcSoftCorpse(D2UnitStrc* pPlayer, D2UnitStrc* pTarget)
 {
-    return D2Common_11020(pTarget);
+    return SKILLS_IsSoftCorpse(pTarget);
 }
 
 

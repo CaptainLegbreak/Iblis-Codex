@@ -577,11 +577,11 @@ void __fastcall PLAYER_HandleStatChanged(D2GameStrc* pGame, D2UnitStrc* pOwner, 
                 int nCharges = STATLIST_UnitGetStatValue(pOther, nStatId, nLayer) & 0xFF;
                 if (nCharges > 0 && STATLIST_GetOwner(pOther, 0) == pOwner)
                 {
-                    D2Common_10954(pOwner, nOwnerGUID, nSkillId, nSkillLevel, nCharges, 0);
+                    SKILLS_RefreshChargedSkill(pOwner, nOwnerGUID, nSkillId, nSkillLevel, nCharges, 0);
                 }
                 else
                 {
-                    D2Common_10954(pOwner, nOwnerGUID, nSkillId, nSkillLevel, 0, 1);
+                    SKILLS_RefreshChargedSkill(pOwner, nOwnerGUID, nSkillId, nSkillLevel, 0, 1);
                 }
             }
         }

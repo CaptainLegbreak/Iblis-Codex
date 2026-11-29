@@ -257,7 +257,7 @@ extern unsigned int gdwNoBlockItemCodes[]; // 0x00744580
 
 extern unsigned int gnNoBlockItemCodeCount; // 0x00744584
 
-unsigned int __stdcall D2Common_11069(D2UnitStrc* pMonster, unsigned int nIndex, unsigned int nComponent); // 0x00664860
+unsigned int __stdcall MONSTERS_GetComponentCode(D2UnitStrc* pMonster, unsigned int nIndex, unsigned int nComponent); // 0x00664860
 
 int __stdcall UNITS_GetMeleeRange(D2UnitStrc* pUnit); // 0x00622870
 
@@ -298,7 +298,7 @@ void __stdcall UNITS_MergeDualWieldWeaponStatLists(D2UnitStrc* pUnit, int bSet);
 
 
 
-unsigned int __stdcall D2Common_11043(D2UnitStrc* pUnit); // 0x00646170
+unsigned int __stdcall SKILLS_GetShapeshiftedAttackRate(D2UnitStrc* pUnit); // 0x00646170
 
 void __stdcall STATLIST_SetStat(D2StatListStrc* pStatList, int nStatId, int nValue, int nLayer); // 0x00627150
 
@@ -2626,7 +2626,7 @@ int __fastcall UNITS_CanMonsterBlock(D2UnitStrc* pUnit)
         break;
     }
 
-    const unsigned int dwCode = D2Common_11069(pUnit, COMPOSIT_RIGHTHAND, MONSTERS_GetComponentInline(pUnit, COMPOSIT_RIGHTHAND));
+    const unsigned int dwCode = MONSTERS_GetComponentCode(pUnit, COMPOSIT_RIGHTHAND, MONSTERS_GetComponentInline(pUnit, COMPOSIT_RIGHTHAND));
     if (!dwCode)
     {
         return 0;
@@ -3888,7 +3888,7 @@ void __stdcall UnitUpdateAnimRateAndVel(D2UnitStrc* pUnit, const char* szFile, i
         unsigned int nBaseSpeed = 0;
         if (STATES_CheckStateMaskOnUnit(pUnit, 0x26))
         {
-            nBaseSpeed = D2Common_11043(pUnit);
+            nBaseSpeed = SKILLS_GetShapeshiftedAttackRate(pUnit);
         }
 
         if (!nBaseSpeed)

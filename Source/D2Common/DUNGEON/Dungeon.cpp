@@ -576,7 +576,7 @@ void __stdcall DUNGEON_CallRoomCallback(D2ActiveRoomStrc* ptRoom, ROOMCALLBACKFN
 }
 
 // 0x00619C40
-void __stdcall D2Common_10052(D2ActiveRoomStrc* pRoom, RECT* pRect)
+void __stdcall DUNGEON_GetRoomClientRect(D2ActiveRoomStrc* pRoom, RECT* pRect)
 {
     int nTemp;
     D2_ASSERT(pRoom, 464);

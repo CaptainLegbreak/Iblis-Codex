@@ -3009,7 +3009,7 @@ void __stdcall SKILLS_AssignSkill(D2UnitStrc* pUnit, int nSkillId, int nSkillLev
 }
 
 // 0x00647530
-void __stdcall D2Common_10954(D2UnitStrc* pUnit, int nOwnerGUID, int nSkillId, int nSkillLevel, int nCharges, int bFreeMemory)
+void __stdcall SKILLS_RefreshChargedSkill(D2UnitStrc* pUnit, int nOwnerGUID, int nSkillId, int nSkillLevel, int nCharges, int bFreeMemory)
 {
     SKILLS_UpdateChargedSkill(pUnit, nOwnerGUID, nSkillId, nSkillLevel, nCharges, bFreeMemory);
 }
@@ -3181,7 +3181,7 @@ void __stdcall D2Common_11030(D2UnitStrc* pUnit, int nSkillId, int nLevelBonus)
 }
 
 // 0x00645630
-int __stdcall D2Common_11020(D2UnitStrc* pUnit)
+int __stdcall SKILLS_IsSoftCorpse(D2UnitStrc* pUnit)
 {
     if (!CORPSE_CanUnitCorpseBeSelected(pUnit))
         return 0;
@@ -4416,7 +4416,7 @@ int __stdcall SKILLS_GetPlayerSkillCount(int nClassId)
 }
 
 // 0x00646170
-unsigned int __stdcall D2Common_11043(D2UnitStrc* pUnit)
+unsigned int __stdcall SKILLS_GetShapeshiftedAttackRate(D2UnitStrc* pUnit)
 {
     D2UnitStrc* pItem = 0;
     int nAttackSpeed;

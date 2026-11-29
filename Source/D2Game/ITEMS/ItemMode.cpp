@@ -839,9 +839,9 @@ void __fastcall D2GAME_ITEMMODE_ServerStatlistCallback(D2GameStrc* pGame, D2Unit
             nLevel &= nLayer;
             int nCharges = STATLIST_UnitGetStatValue(pOther, nStat, nLayer) & 255;
             if (nCharges > 0 && STATLIST_GetOwner(pOther, 0) == pUnit) {
-                D2Common_10954(pUnit, nItemGUID, nSkillId, nLevel, nCharges, 0);
+                SKILLS_RefreshChargedSkill(pUnit, nItemGUID, nSkillId, nLevel, nCharges, 0);
             } else {
-                D2Common_10954(pUnit, nItemGUID, nSkillId, nLevel, 0, 1);
+                SKILLS_RefreshChargedSkill(pUnit, nItemGUID, nSkillId, nLevel, 0, 1);
                 SKILLS_UpdatePetLimitForSkill(pGame, pUnit, nSkillId);
             }
         }

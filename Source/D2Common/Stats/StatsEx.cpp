@@ -1572,7 +1572,7 @@ int __stdcall STATLIST_GetDefenseFromUnit(D2UnitStrc* pUnit)
 }
 
 // 0x00626070
-int __stdcall D2Common_11248(D2UnitStrc* pUnused, D2UnitStrc* pUnit, int nStatId)
+int __stdcall STATLIST_GetUnitStat(D2UnitStrc* pUnused, D2UnitStrc* pUnit, int nStatId)
 {
     return STATLIST_UnitGetStatValue(pUnit, nStatId, 0);
 }
