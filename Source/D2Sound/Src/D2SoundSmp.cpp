@@ -53,7 +53,7 @@ extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
 
-void __cdecl sub_00419F30(); // 0x00419F30
+int __cdecl SFileDdaDestroy(); // 0x00419F30
 
 D2DirectSoundStrc* __cdecl D2SOUND_GetDirectSound(); // 0x00513B50
 
@@ -73,7 +73,7 @@ extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(D2CriticalS
 
 
 
-extern D2KsPropertySetStrc* gpPropertySet_008816D8; // 0x008816D8
+extern D2KsPropertySetStrc* gpEaxListenerPropertySet; // 0x008816D8
 
 extern D2DSound3DBufferStrc* gp3DBuffer; // 0x00881740
 
@@ -207,7 +207,7 @@ extern "C" __declspec(dllimport) int __stdcall IsIconic(void* hWnd); // 0x006CC5
 
 int gbIconic; // 0x00881814
 
-extern "C" void* __cdecl sub_004F59A0_GetHwnd(); // 0x004F59A0
+void* __cdecl WINDOW_GetWindow(); // 0x004F59A0
 
 
 
@@ -855,7 +855,7 @@ unsigned long __stdcall D2SOUNDSMP_SoundThreadProc(void* pParameter)
         EnterCriticalSection(&gtSoundLock);
 
         const int bWasIconic = gbIconic;
-        gbIconic = IsIconic(sub_004F59A0_GetHwnd());
+        gbIconic = IsIconic(WINDOW_GetWindow());
 
         if (D2SOUND_GetStreamChannelValue() && !D2SOUND_IsStreamChannelPlaying())
         {
