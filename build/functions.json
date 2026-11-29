@@ -13163,7 +13163,7 @@
   ["0x0063BD10", 156, "verified", "?INVENTORY_GetItemFromInventoryPage@@YGPAUD2UnitStrc@@PAUD2InventoryStrc@@HHPAH1HE@Z"],
   ["0x0063BDB0", 45, "verified", "?INVENTORY_PlaceItemInBodyLoc@@YGHPAUD2InventoryStrc@@PAUD2UnitStrc@@H@Z"],
   ["0x0063BDE0", 69, "verified"],
-  ["0x0063BE30", 3, "verified", "sub_0063BE30_Return"],
+  ["0x0063BE30", 3, "verified", "INVENTORY_OnBodyLocChanged"],
   ["0x0063BE40", 162, "verified", "?INVENTORY_CheckEquipmentForWeaponByClass@@YGHPAUD2InventoryStrc@@H@Z"],
   ["0x0063BEF0", 149, "verified"],
   ["0x0063BF90", 179, "verified"],

@@ -65780,7 +65780,7 @@
     {
      "va": "0x0063BE30",
      "length": 3,
-     "name": "sub_0063BE30_Return"
+     "name": "INVENTORY_OnBodyLocChanged"
     },
     {
      "va": "0x0063BE40",

@@ -247,7 +247,7 @@ extern "C" unsigned int gnTableCount; // 0x00727A3C
 
 extern "C" unsigned int __stdcall ITEMS_CheckItemFlag(D2UnitStrc* pUnit, unsigned int dwMask, unsigned int dwUnused3, unsigned int dwUnused4); // 0x006280A0
 
-void __stdcall sub_0063BE30_Return(int nUnused1, int nUnused2); // 0x0063BE30
+void __stdcall INVENTORY_OnBodyLocChanged(int nUnused1, int nUnused2); // 0x0063BE30
 
 extern "C" const char szItemCppFile[];
 
@@ -1157,7 +1157,7 @@ int __fastcall ITEM_PlaceBodyItem(D2InventoryStrc* pInventory, D2UnitStrc* pItem
 
     if (INVENTORY_GetItemFromBodyLoc(pInventory, nBodyLoc))
     {
-        sub_0063BE30(pInventory, nBodyLoc);
+        INVENTORY_OnBodyLocChanged(pInventory, nBodyLoc);
     }
 
     return sub_0063BDB0(pInventory, pItem, nBodyLoc) != 0;
@@ -1188,7 +1188,7 @@ static void __stdcall ITEM_RemoveBodyItem(D2UnitStrc* pItem, D2UnitStrc* pUnit)
             STATLIST_ExpireUnitStatlist(pUnit, pRemoved);
         }
 
-        sub_0063BE30(pInventory, nBodyLoc);
+        INVENTORY_OnBodyLocChanged(pInventory, nBodyLoc);
     }
 
     CUNIT_RemoveClientSideUnit(!pItem ? -1 : pItem->dwUnitId, !pItem ? 6 : pItem->dwUnitType);
@@ -1506,7 +1506,7 @@ void __fastcall ITEM_RemoveEquippedItems(D2UnitStrc* pUnit)
             D2_ASSERT(pRemoved == pItem, 0xD5B);
 
             if (INVENTORY_GetItemNodePage(pNode) == 3)
-                sub_0063BE30_Return((int)pInventory, INVENTORY_GetBodyLocFromEquippedItem(pInventory, pItem));
+                INVENTORY_OnBodyLocChanged((int)pInventory, INVENTORY_GetBodyLocFromEquippedItem(pInventory, pItem));
 
             ITEMS_UpdateSets(pUnit, pRemoved, 1, 1);
             if (pUnit->dwUnitType == UNIT_PLAYER)
@@ -1646,7 +1646,7 @@ void __fastcall ITEM_HandleItemOnGround(D2GSPacketSrv9C* pPacket)
             D2UnitStrc* pRemoved = INVENTORY_RemoveItemFromInventory(pInventory, pItem);
             if (pRemoved)
             {
-                sub_0063BE30(pInventory, nBodyLoc);
+                INVENTORY_OnBodyLocChanged(pInventory, nBodyLoc);
                 if (pPlayer->dwUnitType == UNIT_PLAYER)
                 {
                     INVENTORY_GetLeftHandWeapon(pPlayer->pInventory);
@@ -2084,7 +2084,7 @@ void __fastcall ITEM_HandleIndirectSwapBodyItem(D2GSPacketSrv9D* pPacket)
             STATLIST_ExpireUnitStatlist(pUnit, pRemoved);
         }
 
-        sub_0063BE30(pInventory, nOtherLoc);
+        INVENTORY_OnBodyLocChanged(pInventory, nOtherLoc);
         GFX_RefreshUnitGfx(pUnit, 0);
 
         if (pUnit == pPlayer)
@@ -2206,7 +2206,7 @@ void __fastcall ITEM_HandleUnequipItem(D2GSPacketSrv9D* pPacket)
     INVENTORY_GetSecondWieldingWeapon(pUnit, pInventory, &hItem, tItemSave.nBodyloc);
 
     D2UnitStrc* pRemoved = INVENTORY_RemoveItemFromInventory(pInventory, hItem);
-    sub_0063BE30(pInventory, tItemSave.nBodyloc);
+    INVENTORY_OnBodyLocChanged(pInventory, tItemSave.nBodyloc);
     ITEMS_UpdateSets(pUnit, pRemoved, 1, 1);
     if (pUnit->dwUnitType == UNIT_PLAYER)
     {
@@ -2365,7 +2365,7 @@ static void __stdcall ITEM_HandleItemFromBody(D2GSPacketSrv9D* pPacket, D2ItemSa
     }
 
     ITEMS_UpdateSets(pUnit, pRemoved, 1, 1);
-    sub_0063BE30(pInventory, pItemSave->nBodyloc);
+    INVENTORY_OnBodyLocChanged(pInventory, pItemSave->nBodyloc);
 
     if (sub_006287A0_TestFlags(pItemSave->dwFlags, 1))
     {
@@ -3014,7 +3014,7 @@ void __fastcall ITEM_HandleAutoUnequip(D2GSPacketSrv9D* pPacket)
 
     ITEMS_UpdateSets(pUnit, pRemoved, 1, 1);
     ITEM_ClearUninterruptableState(pRemoved);
-    sub_0063BE30(pInventory, tItemSave.nBodyloc);
+    INVENTORY_OnBodyLocChanged(pInventory, tItemSave.nBodyloc);
     GFX_RefreshUnitGfx(pUnit, 0);
 
     if (sub_006287A0_TestFlags(tItemSave.dwFlags, 1))
@@ -3275,7 +3275,7 @@ D2UnitStrc* __fastcall ITEM_HandleBodyGridSwap(D2GSPacketSrv9D* pPacket)
         }
 
         ITEMS_UpdateSets(pUnit, pRemoved, 1, 1);
-        sub_0063BE30(hInventory, tItemSave.nBodyloc);
+        INVENTORY_OnBodyLocChanged(hInventory, tItemSave.nBodyloc);
         GFX_RefreshUnitGfx(pUnit, 0);
         CUNIT_RemoveClientSideUnit(!pBodyItem ? -1 : pBodyItem->dwUnitId, !pBodyItem ? 6 : pBodyItem->dwUnitType);
         pBodyItem = NULL;

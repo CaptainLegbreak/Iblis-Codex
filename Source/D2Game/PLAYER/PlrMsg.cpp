@@ -297,7 +297,7 @@ int __stdcall ITEMS_CheckItemFlag(D2UnitStrc* pItem, unsigned int dwFlag, int nL
 D2InventoryStrc* __stdcall INVENTORY_AllocInventory(D2PoolSystemStrc* pMemPool, D2UnitStrc* pOwner); // 0x0063ABD0
 
 
-void __stdcall sub_0063BE30(D2InventoryStrc* pInventory, int nBodyLoc); // 0x0063BE30
+void __stdcall INVENTORY_OnBodyLocChanged(D2InventoryStrc* pInventory, int nBodyLoc); // 0x0063BE30
 
 void __fastcall D2GAME_ITEMS_UpdateTransferredProperties(D2GameStrc* pGame, D2UnitStrc* pItem, D2UnitStrc* pTarget, int bUpdateStatList, int bUpdateVitals); // 0x0055C730
 
@@ -313,7 +313,7 @@ static int __stdcall PLRMSG_CheckTargetUnit(int nMaxDistance, D2GameStrc* pGame,
 static inline int PLRMSG_CheckSkillLevel(D2UnitStrc* pUnit, int nSkillId, int nOwnerGUID);
 
 
-void __stdcall sub_0063BE30_Return(D2InventoryStrc* pInventory, int nBodyLoc); // 0x0063BE30
+void __stdcall INVENTORY_OnBodyLocChanged(D2InventoryStrc* pInventory, int nBodyLoc); // 0x0063BE30
 
 
 static int __stdcall PLRMSG_TakeMercItemToCursor(D2GameStrc* pGame, D2UnitStrc* pMerc, D2UnitStrc* pPlayer, int nBodyLoc);
@@ -4639,7 +4639,7 @@ static int __stdcall D2GAME_MERCS_EquipItem(D2UnitStrc* pPlayer, D2UnitStrc* pIt
             return 0;
         }
 
-        sub_0063BE30(pMercInventory, nTargetBodyLoc);
+        INVENTORY_OnBodyLocChanged(pMercInventory, nTargetBodyLoc);
         D2GAME_ITEMS_UpdateTransferredProperties(pGame, pExchangeItem, pMerc, 0, 0);
         D2GAME_ITEMS_UpdateInventoryItems(pGame, pMerc, 0, 0);
 
@@ -4713,7 +4713,7 @@ static int __stdcall PLRMSG_TakeMercItemToCursor(D2GameStrc* pGame, D2UnitStrc* 
         return 2;
     }
 
-    sub_0063BE30_Return(pMerc->pInventory, nBodyLoc);
+    INVENTORY_OnBodyLocChanged(pMerc->pInventory, nBodyLoc);
     D2GAME_ITEMS_UpdateTransferredProperties(pGame, pItem, pMerc, 0, 0);
     ITEMS_SetItemCMDFlag(pItem, 16, 1);
     INVENTORY_AddItemToTradeInventory(pMerc->pInventory, pItem);

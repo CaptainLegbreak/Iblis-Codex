@@ -166,7 +166,7 @@ int __stdcall D2COMMON_11079_Return0(D2UnitStrc* pUnit, D2UnitStrc* pItem); // 0
 int __stdcall INVENTORY_PlaceItemInSocket(D2InventoryStrc* pInventory, D2UnitStrc* pItem, int nPage); // 0x0063B210
 
 
-void __stdcall sub_0063BE30_Return(D2InventoryStrc* pInventory, int nBodyLoc); // 0x0063BE30
+void __stdcall INVENTORY_OnBodyLocChanged(D2InventoryStrc* pInventory, int nBodyLoc); // 0x0063BE30
 
 
 int __stdcall INVENTORY_PlaceItemInBeltSlot(D2InventoryStrc* pInventory, D2UnitStrc* pItem, int nSlot); // 0x0063C4F0
@@ -392,7 +392,7 @@ D2BitBufferStrc* __fastcall QUESTS_GetPlayerQuestRecord(D2GameStrc* pGame, D2Uni
 static int __stdcall ITEMMODE_HasConflictingQuestOrUniqueItem(D2UnitStrc* pItem, D2ItemsTxt* pItemsTxtRecordArg, D2UnitStrc* pPreviousItem); // 0x0055CA40
 
 
-void __stdcall sub_0063BE30(D2InventoryStrc* pInventory, int nBodyLoc); // 0x0063BE30
+void __stdcall INVENTORY_OnBodyLocChanged(D2InventoryStrc* pInventory, int nBodyLoc); // 0x0063BE30
 
 void __stdcall INVENTORY_GetSecondWieldingWeapon(D2UnitStrc* pUnit, D2InventoryStrc* pInventory, D2UnitStrc** ppItem, int nBodyLoc); // 0x0063E490
 
@@ -2799,7 +2799,7 @@ int __fastcall ITEMMODE_EquipCursorItem(D2GameStrc* ptGame, D2UnitStrc* hUnit, i
         return 0;
     }
 
-    if (D2Common_10299(hUnit, nBodyLoc, pItem, bSkipRequirementCheck) != 1)
+    if (INVENTORY_CanEquipItemAtBodyLoc(hUnit, nBodyLoc, pItem, bSkipRequirementCheck) != 1)
     {
         if (pItemStatus)
         {
@@ -4031,7 +4031,7 @@ int __fastcall ITEMMODE_UnequipBodyItem(D2GameStrc* ptGame, D2UnitStrc* pUnit, u
 
     ITEMMODE_ClearTargetingFlags(pUnit, ".\\ITEMS\\ItemMode.cpp", 0xC64);
 
-    const int nResult = D2Common_10299(pUnit, nBodyLoc, 0, 0);
+    const int nResult = INVENTORY_CanEquipItemAtBodyLoc(pUnit, nBodyLoc, 0, 0);
     if (nResult != 3 && nResult != 4)
     {
         *pItemStatus = 1;
@@ -4052,7 +4052,7 @@ int __fastcall ITEMMODE_UnequipBodyItem(D2GameStrc* ptGame, D2UnitStrc* pUnit, u
     D2_ASSERT(hRemove, 0xC76);
     D2_ASSERT(hItem == hRemove, 0xC77);
 
-    sub_0063BE30(hInventory, nBodyLoc);
+    INVENTORY_OnBodyLocChanged(hInventory, nBodyLoc);
 
     if (ITEMS_GetItemType(hRemove) == ITEMTYPE_BELT)
     {
@@ -4274,7 +4274,7 @@ int __fastcall ITEMMODE_ReplaceOppositeHandItem(D2GameStrc* ptGame, D2UnitStrc* 
         return 0;
     }
 
-    if (D2Common_10299(pUnit, nBodyLoc, pItem, bSkipRequirementCheck) != 2)
+    if (INVENTORY_CanEquipItemAtBodyLoc(pUnit, nBodyLoc, pItem, bSkipRequirementCheck) != 2)
     {
         *pItemStatus = 1;
         return 0;
@@ -4408,7 +4408,7 @@ int __fastcall D2GAME_PickupItem(D2GameStrc* ptGame, D2UnitStrc* pUnit, int nIte
 
             if (ITEMMODE_FindFreeBodyLocation(pUnit, pItem, &nItemGUID, 0))
             {
-                if (D2Common_10299(pUnit, nItemGUID, pItem, 0) != 1)
+                if (INVENTORY_CanEquipItemAtBodyLoc(pUnit, nItemGUID, pItem, 0) != 1)
                 {
                     *pItemStatus = 1;
                     return 0;
@@ -4645,7 +4645,7 @@ int __fastcall ITEMMODE_SwapCursorAndBodyItem(D2GameStrc* ptGame, D2UnitStrc* pU
  if (pItem->dwUnitType != UNIT_ITEM) return 0;
  if (pItem->dwAnimMode != IMODE_ONCURSOR) { *pFailed = 0; return 0; }
  const int nLoc = nBodyLoc;
- if (D2Common_10299(pUnit, nLoc, pItem, bSkipRequirementCheck) != 5) { *pFailed = 0; return 0; }
+ if (INVENTORY_CanEquipItemAtBodyLoc(pUnit, nLoc, pItem, bSkipRequirementCheck) != 5) { *pFailed = 0; return 0; }
  D2InventoryStrc* pInventory = pUnit->pInventory;
  D2UnitStrc* pWeapon = INVENTORY_GetLeftHandWeapon(pInventory);
  if (pWeapon) UNITS_SetWeaponGUID(pUnit, pWeapon);
@@ -4671,7 +4671,7 @@ fail:
  D2UnitStrc* pRemoved = INVENTORY_RemoveItemFromInventory(pInventory, hBodyItem);
  D2_ASSERT(pRemoved, 0xcee);
  D2_ASSERT(hBodyItem == pRemoved, 0xcef);
- sub_0063BE30(pInventory, nLoc);
+ INVENTORY_OnBodyLocChanged(pInventory, nLoc);
  INVENTORY_SetCursorItem(pInventory, hBodyItem);
  if (hBodyItem) hBodyItem->dwFlags &= ~2;
  UNITS_ChangeAnimMode(hBodyItem, 4);
@@ -4716,7 +4716,7 @@ int __fastcall ITEMMODE_ReplaceHandItemsWithCursorItem(D2GameStrc* ptGame, D2Uni
     D2UnitStrc* pItem = SUNIT_GetServerUnit(ptGame, 4, nItemGUID);
     if (!pItem || pItem->dwUnitType != UNIT_ITEM || pItem->dwAnimMode != IMODE_ONCURSOR)
         return 0;
-    if (D2Common_10299(pUnit, nBodyLoc, pItem, 0) != 7)
+    if (INVENTORY_CanEquipItemAtBodyLoc(pUnit, nBodyLoc, pItem, 0) != 7)
         return 0;
     if (!ITEMS_CheckRequirements(pItem, pUnit, 0, 0, 0, 0))
         return 0;
@@ -4751,7 +4751,7 @@ int __fastcall ITEMMODE_ReplaceHandItemsWithCursorItem(D2GameStrc* ptGame, D2Uni
     D2UnitStrc* pRemoved = INVENTORY_RemoveItemFromInventory(pInventory, pOther);
     D2_ASSERT(pRemoved, 0xD7D);
     D2_ASSERT(pOther == pRemoved, 0xD7E);
-    sub_0063BE30(pInventory, nOtherBodyLoc);
+    INVENTORY_OnBodyLocChanged(pInventory, nOtherBodyLoc);
     D2GAME_ITEMS_UpdateTransferredProperties(ptGame, pRemoved, pUnit, 0, 1);
     if (INVENTORY_PlaceItemAtFreePosition(pInventory, pRemoved, nRecord, 0, 0, ".\\ITEMS\\ItemMode.cpp", 0xD86))
     {
@@ -4797,7 +4797,7 @@ int __fastcall ITEMMODE_ReplaceHandItemsWithCursorItem(D2GameStrc* ptGame, D2Uni
     D2UnitStrc* pRemovedEquipped = INVENTORY_RemoveItemFromInventory(pInventory, pEquipped);
     D2_ASSERT(pRemovedEquipped, 0xDB6);
     D2_ASSERT(pEquipped == pRemovedEquipped, 0xDB7);
-    sub_0063BE30(pInventory, nBodyLoc);
+    INVENTORY_OnBodyLocChanged(pInventory, nBodyLoc);
     INVENTORY_SetCursorItem(pInventory, pEquipped);
     pEquipped->dwFlags &= ~2;
     UNITS_ChangeAnimMode(pEquipped, 4);
@@ -4872,7 +4872,7 @@ int __fastcall ITEMMODE_SwapWeaponSets(D2GameStrc* ptGame, D2UnitStrc* hUnit, in
         if (i<2) INVENTORY_UpdateWeaponGUIDOnRemoval(inventory, item);
         D2UnitStrc* removed = INVENTORY_RemoveItemFromInventory(inventory, entry->item);
         if (!removed || removed != entry->item) { *status=1; return 0; }
-        sub_0063BE30_Return(inventory, entry->from);
+        INVENTORY_OnBodyLocChanged(inventory, entry->from);
         ITEMS_SetInvPage(removed, 255);
         ITEMS_SetItemCMDFlag(removed, 0x200000, 1);
         ITEMS_SetItemFlag(removed, 1, 1);
@@ -5520,7 +5520,7 @@ int __fastcall ITEMMODE_EquipStoredItem(D2GameStrc* ptGame, D2UnitStrc* pUnit, i
             return 1;
         }
 
-        sub_0063BE30(pInventory, nBodyLoc);
+        INVENTORY_OnBodyLocChanged(pInventory, nBodyLoc);
         D2_ASSERT(0, 0x1534);
     }
 
@@ -5567,7 +5567,7 @@ int __fastcall ITEMMODE_EquipItemAtResolvedBodyLocation(D2GameStrc* pGame, D2Uni
                     ITEMMODE_RefreshSkillsForEquippedWeapons(pUnit);
                     return 1;
                 }
-                sub_0063BE30(pInventory, nBodyLoc);
+                INVENTORY_OnBodyLocChanged(pInventory, nBodyLoc);
                 D2_ASSERT(0, 0x1671);
             }
             D2_ASSERT(0, 0x1656);
@@ -5719,7 +5719,7 @@ int __fastcall ITEMMODE_RecoverCorpseItems(D2GameStrc* pGame, D2UnitStrc* pPlaye
                             }
                             else
                             {
-                                sub_0063BE30_Return(pPlayerInventory, eLoc);
+                                INVENTORY_OnBodyLocChanged(pPlayerInventory, eLoc);
                             }
                         }
                     }
@@ -5728,7 +5728,7 @@ int __fastcall ITEMMODE_RecoverCorpseItems(D2GameStrc* pGame, D2UnitStrc* pPlaye
                     {
                         ITEMS_SetItemFlag(pCorpseItem, 1, 1);
                         INVENTORY_RemoveItemFromInventory(pCorpseInventory, pCorpseItem);
-                        sub_0063BE30_Return(pCorpseInventory, i);
+                        INVENTORY_OnBodyLocChanged(pCorpseInventory, i);
                         bItemRemoved = 1;
                         --nCounter;
                     }
@@ -6203,7 +6203,7 @@ void __fastcall ITEMMODE_RemoveInventoryItemProperties(D2GameStrc* pGame, D2Unit
 
             if (INVENTORY_GetItemNodePage(pNode) == 3)
             {
-                sub_0063BE30_Return(pInventory, INVENTORY_GetBodyLocFromEquippedItem(pInventory, pItem));
+                INVENTORY_OnBodyLocChanged(pInventory, INVENTORY_GetBodyLocFromEquippedItem(pInventory, pItem));
             }
 
             D2GAME_ITEMS_UpdateTransferredProperties(pGame, pItem, pUnit, 0, 1);

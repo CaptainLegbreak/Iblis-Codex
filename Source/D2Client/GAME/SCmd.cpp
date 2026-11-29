@@ -1949,7 +1949,7 @@ void __fastcall SCMD_DropUnitItems(D2GSPacketSrv74* pPacket)
             D2_ASSERT(pRemoved, 0xAC8);
             D2_ASSERT(pRemoved == pItem, 0xAC9);
             ITEM_UpdateItemLink(pItem, pUnit, 0, 0);
-            sub_0063BE30(pInventory, ITEMS_GetBodyLocation(pItem));
+            INVENTORY_OnBodyLocChanged(pInventory, ITEMS_GetBodyLocation(pItem));
             GFX_RefreshUnitGfx(pUnit, 0);
             const int nUnitType = !pItem ? 6 : pItem->dwUnitType;
             const int nUnitId = !pItem ? -1 : pItem->dwUnitId;

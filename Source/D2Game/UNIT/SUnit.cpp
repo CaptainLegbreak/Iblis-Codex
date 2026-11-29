@@ -185,7 +185,7 @@ int __stdcall UNITS_GetInventoryRecordId(D2UnitStrc* pUnit, unsigned char nInvPa
 char __stdcall ITEMS_GetInventoryPage(D2UnitStrc* pItem); // 0x00628250
 
 
-void __stdcall sub_0063BE30(D2InventoryStrc* pInventory, int nBodyLoc); // 0x0063BE30
+void __stdcall INVENTORY_OnBodyLocChanged(D2InventoryStrc* pInventory, int nBodyLoc); // 0x0063BE30
 
 
 // build: base-profile
@@ -2764,7 +2764,7 @@ void __fastcall SUNIT_RemoveAllItemsFromInventory(D2GameStrc* pGame, D2UnitStrc*
 
             if (INVENTORY_GetItemNodePage(i) == 3)
             {
-                sub_0063BE30(pInventory, INVENTORY_GetBodyLocFromEquippedItem(pInventory, hItem));
+                INVENTORY_OnBodyLocChanged(pInventory, INVENTORY_GetBodyLocFromEquippedItem(pInventory, hItem));
             }
             else if (ITEMS_IsCharmUsable(hItem, pUnit))
             {
