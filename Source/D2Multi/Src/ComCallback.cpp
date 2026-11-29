@@ -79,7 +79,7 @@ void __fastcall sub_004FC9B0_SetText(D2WinControlStrc* pControl, const Unicode* 
 
 int __stdcall IMAGE_GetFrameCount(D2WinControlStrc* pBar); // 0x004FD1B0
 
-const Unicode* __fastcall sub_004FDD90_GetEditText(D2WinControlStrc* pControl); // 0x004FDD90
+const Unicode* __fastcall D2Win_10077_EDITBOX_GetText(D2WinControlStrc* pControl); // 0x004FDD90
 
 
 
@@ -274,9 +274,9 @@ int __fastcall CHATDLG_ShowChannelText(Unicode* pText);                         
 void __fastcall COMCALLBACK_SetNamedValue(const char* szName, const char* szValue);                        // 0x00447400
 
 
-void __stdcall sub_00504270_SetCompositeText(D2CompositeStrc* pComposite, Unicode* wszName, Unicode* wszAccount, Unicode* wszS97, Unicode* wszRealm, int nLevel, unsigned int dwCode); // 0x00504270
+void __stdcall D2COMP_SetCharInfo(D2CompositeStrc* pComposite, Unicode* wszName, Unicode* wszAccount, Unicode* wszS97, Unicode* wszRealm, int nLevel, unsigned int dwCode); // 0x00504270
 
-D2CompositeStrc* __stdcall sub_005066C0(int nA, int nMode, unsigned char* pComponents, unsigned char* pColors); // 0x005066C0
+D2CompositeStrc* __stdcall D2COMP_CreateCompositeUnit(int nA, int nMode, unsigned char* pComponents, unsigned char* pColors); // 0x005066C0
 
 char gszChannelName[256]; // 0x00798D30
 
@@ -307,7 +307,7 @@ static void __stdcall COMCALLBACK_UpdateUser(D2MultiChannelUserStrc* pUser, cons
 struct D2ChannelEntryStrc;
 
 D2MultiChannelUserStrc* __stdcall COMCALLBACK_AddChannelUser(const char* szName, const unsigned char* pStat, unsigned int nFlags); // 0x00449050
-int __stdcall sub_005041B0_Destroy(D2CompositeStrc* pComposite, int nFlag); // 0x005041B0
+int __stdcall D2Win_10142_CompUnitDestroy(D2CompositeStrc* pComposite, int nFlag); // 0x005041B0
 
 extern D2WinControlStrc* gapChatButtons[11]; // 0x0077AD78
 
@@ -376,7 +376,7 @@ int __fastcall COMCALLBACK_OnUserUpdate(unsigned int nFlags, int nUnused, const 
 
 extern D2ChannelEntryStrc* gpChannelEntries; // 0x00798F38
 
-extern int gnChannelEntries_00798F3C; // 0x00798F3C
+extern int gnChannelEntries; // 0x00798F3C
 
 void __fastcall COMCALLBACK_PrintOwnLine(const char* szText);
 
@@ -409,7 +409,7 @@ int __stdcall SRegSaveValue(const char* szKeyName, const char* szValueName, unsi
 int __stdcall SMsgDispatchMessage(void* hWnd, unsigned int uMessage, unsigned int wParam, int lParam, int* pUseResult, int* pResult); // 0x00420B00
 
 
-unsigned int __stdcall sub_00505330_GetCompositeFlags(D2CompositeStrc* pComposite); // 0x00505330
+unsigned int __stdcall D2COMP_GetFlags(D2CompositeStrc* pComposite); // 0x00505330
 
 void __cdecl CHATDLG_UpdateLevelControls(); // 0x004451C0
 
@@ -419,7 +419,7 @@ int __stdcall SErrGetErrorStr(unsigned long error, char* buffer, unsigned long s
 
 void __fastcall SCMD_RegisterMsgHandler(void* hWnd, int nType, int nId, SMSGHANDLER pfnHandler); // 0x00451C70
 
-extern const char gszFormatInt_006D57BC[]; // 0x006D57BC
+extern const char gszFormatD[]; // 0x006D57BC
 
 extern const unsigned int gdwTitleMaskA; // 0x006CE280
 
@@ -478,9 +478,9 @@ void __fastcall CHATDLG_ShowUserInfoDialog(const char* szUser, const char* szTex
 
 int __fastcall CHATDLG_ShowWait(const Unicode* pText, D2LaunchCallback pfnDone); // 0x0043FB50
 
-void __fastcall sub_004FDAD0_SetKeyCallback(D2WinControlStrc* pControl, int (__stdcall* pfnCallback)(D2WinControlStrc*, int, const char*)); // 0x004FDAD0
+void __fastcall EDITBOX_SetKeyFilter(D2WinControlStrc* pControl, int (__stdcall* pfnCallback)(D2WinControlStrc*, int, const char*)); // 0x004FDAD0
 
-void __fastcall sub_004FDB00_SetEnterCallback(D2WinControlStrc* pControl, int (__stdcall* pfnCallback)(int)); // 0x004FDB00
+void __fastcall EDITBOX_SetChangeCallback(D2WinControlStrc* pControl, int (__stdcall* pfnCallback)(int)); // 0x004FDB00
 
 int __stdcall CHATDLG_JoinNameKey(D2WinControlStrc* pControl, int nArg, const char* pChar);            // 0x004450A0
 
@@ -536,7 +536,7 @@ static inline int ProgressBarValue(int nPercent)
 static __forceinline int FilterNoSeparator(D2WinControlStrc* pControl)
 {
     char szText[0x20];
-    const Unicode* pText = sub_004FDD90_GetEditText(pControl);
+    const Unicode* pText = D2Win_10077_EDITBOX_GetText(pControl);
     UNICODE_ToUtf8(szText, pText, 0x20);
     for (int i = 0; szText[i]; i += 1)
     {
@@ -727,33 +727,33 @@ void __cdecl COMCALLBACK_BuildCreateScreen()
     CONTROL_SetEscapeButton(gpPanelCancelButton);
     gpCreateName = CONTROL_Create(&gtCreateNameInit);
     sub_004FDD50_SetMaxLength(gpCreateName, 0x10);
-    sub_004FDAD0_SetKeyCallback(gpCreateName, CHATDLG_IsNameChar);
-    sub_004FDB00_SetEnterCallback(gpCreateName, CHATDLG_OnCreateNameEnter);
+    EDITBOX_SetKeyFilter(gpCreateName, CHATDLG_IsNameChar);
+    EDITBOX_SetChangeCallback(gpCreateName, CHATDLG_OnCreateNameEnter);
     gpCreatePassword = CONTROL_Create(&gtCreatePasswordInit);
     sub_004FDD50_SetMaxLength(gpCreatePassword, 0x10);
-    sub_004FDAD0_SetKeyCallback(gpCreatePassword, CHATDLG_IsPrintableChar);
+    EDITBOX_SetKeyFilter(gpCreatePassword, CHATDLG_IsPrintableChar);
     gpCreateDesc = CONTROL_Create(&gtCreateDescInit);
     sub_004FDD50_SetMaxLength(gpCreateDesc, 0x20);
-    sub_004FDAD0_SetKeyCallback(gpCreateDesc, sub_004435D0_IsTextChar);
+    EDITBOX_SetKeyFilter(gpCreateDesc, sub_004435D0_IsTextChar);
 // build: symbol ?gszLevelDiffText@* 0x0070EBD0
-    sprintf(gszLevelDiffText, gszFormatInt_006D57BC, 4);
+    sprintf(gszLevelDiffText, gszFormatD, 4);
 // build: symbol ?gszMaxPlayersText@* 0x0070EBD4
-    sprintf(gszMaxPlayersText, gszFormatInt_006D57BC, 4);
+    sprintf(gszMaxPlayersText, gszFormatD, 4);
     if (MCPCONNECT_QueryAddress())
     {
         gpMaxPlayerControl = CONTROL_Create(&gtMaxPlayersEditInit);
         sub_004FFE10_SetTextA(gpMaxPlayerControl, gszMaxPlayersText);
         sub_004FDD50_SetMaxLength(gpMaxPlayerControl, 3);
-        sub_004FDAD0_SetKeyCallback(gpMaxPlayerControl, D2Win_10078_IsNumber);
-        sub_004FDB00_SetEnterCallback(gpMaxPlayerControl, CHATDLG_OnMaxPlayersEnter);
+        EDITBOX_SetKeyFilter(gpMaxPlayerControl, D2Win_10078_IsNumber);
+        EDITBOX_SetChangeCallback(gpMaxPlayerControl, CHATDLG_OnMaxPlayersEnter);
         gpLevelDiffCheck = (D2WinButtonStrc *)CONTROL_Create(&gtLevelDiffCheckInit);
         BUTTON_SetIsPressed(gpLevelDiffCheck, 1);
         gpLevelDiffBoxImage = CONTROL_Create(&gtLevelDiffBoxImageInit);
         gpLevelDiffEdit = CONTROL_Create(&gtLevelDiffEditInit);
         sub_004FFE10_SetTextA(gpLevelDiffEdit, gszLevelDiffText);
         sub_004FDD50_SetMaxLength(gpLevelDiffEdit, 3);
-        sub_004FDAD0_SetKeyCallback(gpLevelDiffEdit, D2Win_10078_IsNumber);
-        sub_004FDB00_SetEnterCallback(gpLevelDiffEdit, CHATDLG_OnLevelDiffEnter);
+        EDITBOX_SetKeyFilter(gpLevelDiffEdit, D2Win_10078_IsNumber);
+        EDITBOX_SetChangeCallback(gpLevelDiffEdit, CHATDLG_OnLevelDiffEnter);
 // build: symbol ?CONTROL_SetEnabled@* 0x004F96F0
         CONTROL_SetEnabled(gpLevelDiffEdit, 0);
         gpLevelDiffLabel = CONTROL_Create(&gtLevelDiffLabelInit);
@@ -930,7 +930,7 @@ int __stdcall CHARSEL_SendChatLine(int nArg)
 {
     char szText[0x100];
 
-    const Unicode* pText = sub_004FDD90_GetEditText(gpChatEdit);
+    const Unicode* pText = D2Win_10077_EDITBOX_GetText(gpChatEdit);
     if (pText && UNICODE_StrLen(pText))
     {
         UNICODE_ToAscii(szText, pText, 0x100);
@@ -957,7 +957,7 @@ int __stdcall COMCALLBACK_SendChatLine(int nUnused)
 int __stdcall COMCALLBACK_OnChatPanelClick(int nArg)
 {
     sub_00444020();
-    sub_0043D990();
+    CHATDLG_ActivateChatEdit();
     return 1;
 }
 
@@ -1438,7 +1438,7 @@ static void COMCALLBACK_UpdateUserText(D2MultiChannelUserStrc* pUser)
         nLevel = pUser->wLevel;
     }
 
-    sub_00504270_SetCompositeText(pUser->pComposite, wszName, wszAccount, wszS97, wszRealm, nLevel, dwCode);
+    D2COMP_SetCharInfo(pUser->pComposite, wszName, wszAccount, wszS97, wszRealm, nLevel, dwCode);
 }
 
 int __fastcall EmitClassify(int code) { return COMCALLBACK_Classify(code); }
@@ -1544,7 +1544,7 @@ void __fastcall COMCALLBACK_SplitName(const char* szName, char* szTitle, char* s
         }
         if (pUser)
         {
-            const unsigned int nFlags = sub_00505330_GetCompositeFlags(pUser->pComposite);
+            const unsigned int nFlags = D2COMP_GetFlags(pUser->pComposite);
             if ((nFlags & gdwTitleMaskA) || (nFlags & gdwBitMask7))
             {
                 SStrCopy(szTitle, D2Win_10160_GetPlayerTitle(pUser->nClass, 3 * ((nFlags >> 5) & 1) + 2 * ((nFlags >> 7) & 1) + ((nFlags >> 6) & 1), (nFlags >> 12) & 1), 0x7FFFFFFF);
@@ -1611,7 +1611,7 @@ static int COMCALLBACK_DispatchMessage(D2LaunchMsgStrc* pMsg)
 // 0x004477A0
 void __cdecl COMCALLBACK_RefreshChatButtons()
 {
-    const Unicode* pText = sub_004FDD90_GetEditText(gpChatEdit);
+    const Unicode* pText = D2Win_10077_EDITBOX_GetText(gpChatEdit);
     int bHasText = 0;
     if (pText && UNICODE_StrLen(pText))
         bHasText = 1;
@@ -2443,7 +2443,7 @@ D2MultiChannelUserStrc* __stdcall COMCALLBACK_AddChannelUser(const char* szName,
         nMode = 1;
     }
 
-    pUser->pComposite = sub_005066C0(nResult, nMode, pUser->aComponents, pUser->aColors);
+    pUser->pComposite = D2COMP_CreateCompositeUnit(nResult, nMode, pUser->aComponents, pUser->aColors);
     if (!pUser->pComposite)
     {
         pUser->nClass = 7;
@@ -2460,7 +2460,7 @@ D2MultiChannelUserStrc* __stdcall COMCALLBACK_AddChannelUser(const char* szName,
             pUser->aColors[i] = 0xFF;
         }
 
-        pUser->pComposite = sub_005066C0(pUser->nClass, 5, pUser->aComponents, pUser->aColors);
+        pUser->pComposite = D2COMP_CreateCompositeUnit(pUser->nClass, 5, pUser->aComponents, pUser->aColors);
     }
 
     D2_ASSERT(pUser->pComposite, 0x708);
@@ -2618,7 +2618,7 @@ void __stdcall COMCALLBACK_RemoveChannelUser(const char* szName)
             COMCALLBACK_ClearSelectedUser();
         }
 
-        sub_005041B0_Destroy(pUser->pComposite, 1);
+        D2Win_10142_CompUnitDestroy(pUser->pComposite, 1);
         pUser->pComposite = 0;
         FOG_Free(pUser, ".\\Src\\ComCallback.cpp", 0x7FE, 0);
     }
@@ -2644,7 +2644,7 @@ void __cdecl COMCALLBACK_ClearChannel()
     while (pUser)
     {
         D2MultiChannelUserStrc* pNext = pUser->pNext;
-        sub_005041B0_Destroy(pUser->pComposite, 1);
+        D2Win_10142_CompUnitDestroy(pUser->pComposite, 1);
         pUser->pComposite = 0;
         FOG_Free(pUser, ".\\Src\\ComCallback.cpp", 0x822, 0);
         pUser = pNext;
@@ -2658,7 +2658,7 @@ void __cdecl COMCALLBACK_ClearChannel()
         pEntry = pNext;
     }
     gpChannelEntries = 0;
-    gnChannelEntries_00798F3C = 0;
+    gnChannelEntries = 0;
     gnChannelUserCount = 0;
     sprintf(szText, "%s (%d)", gszChannelName, 0);
     Unicode wszText[0x240];
