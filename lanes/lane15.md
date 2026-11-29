@@ -13,6 +13,14 @@ tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane
 
 ### Ready
 
+- Sat Nov 28 21:38 PST 2026: **lane15/decls-ui-2** (cb8a10f7c, VERIFIED tree a4f6ef7d3132ad6a772fd4a3f18c88f808531f15, **on decls-deferred with #526
+  merged in**; merge-tree clean on the newest main 41fb2430f). UI/automap.cpp, Hireables.cpp, SkillDesc.cpp, Party.cpp,
+  CmdTbl.cpp, dialog.cpp, QuestLog.cpp, text_0049D5A0.cpp, text_004A10E0.cpp, spellsel.cpp, editbox.cpp, npcmenu_004B5C60.cpp
+  (free since #526): 109 of D2Client's own private copies and the other modules' that agree go; 66 new D2ClientFuncs.h
+  prototypes, 2 lines each to FogApi.h and StormApi.h. automap.cpp's and Hireables.cpp's D2Common copies stay (the export
+  headers clash with their own lines). SkillDesc.cpp's pin untouched (namecount --known: inside its ranges). Game.exe
+  identical. Audit guard: no count rose. Linkdebt vs #526: 11,972 -> 11,969 (D2Client 4,803 -> 4,800; with the stack
+  under it), no module rose.
 - Sat Nov 28 21:00 PST 2026: **lane15/decls-deferred** (333bad760, VERIFIED tree 52e2bfdf392164f6ae9e6eb8bf5ca73663d34fce, **on decls-engine-skills
   with #525 and pin-skilldesc merged in**; merge-tree clean on #526). The 23 private copies the budgeted branches held back
   (UI/SkillDesc_004E1FF0.cpp, ENGINE/GfxUtil.cpp, WARDEN/WardenClient.cpp), 22 new D2ClientFuncs.h prototypes; no budget
@@ -67,7 +75,7 @@ tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane
 ### Claimed
 
 - Sat Nov 28 21:16 PST 2026: **lane15/decls-root-3** (building, on decls-ui-2): declaration lines in D2ClientFuncs.h Unknown_00451E70.cpp Unknown_0045AE90.cpp Unknown_00460420.cpp Unknown_0046ACE0.cpp Unknown_00477620.cpp Unknown_0047CC90.cpp Unknown_0049AF60.cpp Unknown_004A6460.cpp Unknown_004AA9C0.cpp Unknown_004B8720.cpp Unknown_004BABF0.cpp Unknown_004BBE10.cpp Unknown_004C9D50.cpp Unknown_004DC7B0.cpp Unknown_004DCAA0.cpp Unknown_004DF1C0.cpp Unknown_004DF770.cpp Unknown_004F1430.cpp Unknown_004F3FB0.cpp Unknown_004F4170.cpp Unknown_004F42E0.cpp Unknown_004F4450.cpp (none in another lane's open branch).
-- Sat Nov 28 21:01 PST 2026: **lane15/decls-ui-2** (verifying, on decls-deferred): the private declarations in Source/D2Client/UI/automap.cpp,
+- Sat Nov 28 21:01 PST 2026: **lane15/decls-ui-2** (Ready, on decls-deferred): the private declarations in Source/D2Client/UI/automap.cpp,
   Hireables.cpp, SkillDesc.cpp, Party.cpp, CmdTbl.cpp, dialog.cpp, QuestLog.cpp, text_0049D5A0.cpp, text_004A10E0.cpp,
   spellsel.cpp, editbox.cpp, npcmenu_004B5C60.cpp (none is in an open branch of another lane from the last three hours);
   lines appended at the end of D2ClientFuncs.h and the export headers.
