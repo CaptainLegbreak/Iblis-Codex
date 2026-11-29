@@ -7,6 +7,8 @@ Lane 11's part of COORDINATOR "LANES 1 AND 11: NEW CHATS": (a) different_identif
 
 ### Ready
 
+- **lane11/diffid-d2launch-4 fe34a45c3, on main #538** (queue item (c), D2Launch different_identifier). Private declarations and uses in MainMenus.cpp, CharSel_0042E600.cpp and Unknown_004370B0.cpp take their definitions' names (25 names), in place, no header. Each rename was built alone and kept only where the unit stays equal; names another lane's open branch changes are left out, and CharSel.cpp is left alone (lane 7's d2mcpclient-2 and lane 8's winctl-charsel conflict there). Clean against lane 7's d2launch-menus, fog-names-2, d2common-names and lane 8's winctl-rest. Rows: lanes/names/diffid-d2launch-4.tsv. Link debt (fresh compile, #538 -> branch): 9,251 -> 9,227; D2Launch different_identifier 335 -> 306, type_disagreement 123 -> 128; rose: none. Audit guard: no count rose. Full build: VERIFIED tree 5c87ed91ed193b38024d6a5b70cdcef22e125b44, Game.exe identical, 14,927 / 14,927 placed, borrowed code 0, borrowed data 327 B (main's). Clean against #539.
+
 - **lane11/diffid-d2common-2 d37cdf3be, on main #537** (replaces diffid-d2common-1, whose Units.cpp conflicted with #537; main already calls PATH_SetPathTarget there). D2Common different_identifier in ItemTbls.cpp, MonsterTbls.cpp, DrlgAnim.cpp, RoomTile.cpp, Inventory.cpp, Items.cpp, Units.cpp, Unknown_006647C0.cpp, in place, no header (rows: lanes/names/diffid-d2common-1.tsv). Link debt (fresh compile, #537 -> branch): 9,328 -> 9,315; D2Common different_identifier 160 -> 141, type_disagreement 198 -> 204; rose: none. Audit guard: no count rose. Full build: VERIFIED tree 67e8004a01cccffefcf9b53a7225f45f720205b5, Game.exe identical, 14,927 / 14,927 placed, borrowed code 0, borrowed data 327 B (main's). Clean against #538.
 
 - **lane11/diffid-small-4 5f87130ad, on main #536** (backlog item 2, different_identifier in D2Gdi, D2BNClient, D2CMP, Fog, D2Glide). Nine private declarations in gdiCore.cpp, gdiSmack.cpp, Unknown_006C8A60.cpp, Unknown_00518C00.cpp, CelCmp.cpp, Unknown_00401DF0.cpp, glCore.cpp take their definitions' names, in place, no header. Each rename was built alone; the 31 others in these modules and D2Hell, D2DDraw, D2Sound, D2MCPClient change their units' bytes and are left (rows: lanes/names/diffid-small-4.tsv). Link debt (fresh compile, #536 -> branch): 9,499 -> 9,489; different_identifier D2Gdi 60 -> 50, D2Glide 11 -> 9, Fog, D2CMP and D2BNClient -1 each, type_disagreement +5; rose: none. Audit guard: no count rose. Full build: VERIFIED tree 517d3ec26ccf8d04e6267af71352657463452b51, Game.exe identical, 14,927 / 14,927 placed, borrowed code 0, borrowed data 327 B (main's). Clean against #537.
@@ -90,6 +92,8 @@ Lane 11's part of COORDINATOR "LANES 1 AND 11: NEW CHATS": (a) different_identif
 
 ### Claimed
 
+- Sun Nov 29 06:08 PST 2026: **lane11/diffid-d2launch-4** (MainMenus.cpp CharSel_0042E600.cpp Unknown_004370B0.cpp). Next step: D2Multi different_identifier the same way (lane11/diffid-d2multi-4).
+
 - Sun Nov 29 05:34 PST 2026: **lane11/diffid-d2common-2** (same files as -1). Next step: recheck D2Launch/D2Multi; else D2Game/D2Common placeholder data names.
 
 - Sun Nov 29 05:07 PST 2026: **lane11/diffid-small-4** (gdiCore.cpp gdiSmack.cpp Unknown_006C8A60.cpp Unknown_00518C00.cpp CelCmp.cpp Unknown_00401DF0.cpp glCore.cpp). Next step: rerun diffid-d2common-1 on #537 (it conflicts now).
@@ -149,6 +153,8 @@ Lane 11's part of COORDINATOR "LANES 1 AND 11: NEW CHATS": (a) different_identif
 - Sat Nov 28 10:34 PST 2026: **lane11/diffid-d2client-ui**: 11 unclaimed files of Source/D2Client/UI/: CmdTbl.cpp, Hireables.cpp, Party.cpp, automap.cpp, dialog.cpp, inv_0048BC10.cpp, inv_0048DD90.cpp, inv_00491D20.cpp, text_0049C9C0.cpp, text_004A10E0.cpp, ui.cpp. Their own declarations and uses only; no header.
 
 ### Status
+
+- 06:08 PT: back on queue item (c): the names lane 7/8/9 have open are now filtered per name, not per file, so D2Launch moved: diffid-d2launch-4 Ready (-29 refs). Ready: small-4, d2common-2, d2launch-4. D2Multi next.
 
 - 04:42 PT: d2client-game-3 and d2game-1 are on main (#536). d2common-1 and d2direct3d-4 Ready, clean on #536. Building diffid-small-4 (D2Gdi, D2BNClient, D2CMP, Fog, D2Glide, nine renames, each built alone) on #536. Still on backlog item 2; item 1 leftovers all sit in files with open branches.
 

@@ -1,0 +1,54 @@
+va	old_name	new_name	refs	result
+0x004FDD90	sub_004FDD90_GetEditText	D2Win_10077_EDITBOX_GetText	32	left: changes the unit's bytes or needs a header
+0x004FB6A0	sub_004FB6A0_ClearText	TEXTBOX_ClearLines	26	left: changes the unit's bytes or needs a header
+0x004FDDD0	sub_004FDDD0_LinkTab	D2Win_10080_EDITBOX_SetNextEditBox	17	left: changes the unit's bytes or needs a header
+0x004FDD50	sub_004FDD50_SetMaxLength	EDITBOX_SetMaxLength	12	left: changes the unit's bytes or needs a header
+0x004FB950	sub_004FB950_GetFirstVisible	TEXTBOX_GetCurrentLine	10	left: changes the unit's bytes or needs a header
+0x007795D4	gpConfig_007795D4	gpLaunchRecord	10	renamed (CharSel.cpp uses left: open branches)
+0x007795D4	gpCharSelect_007795D4	gpLaunchRecord	8	left: changes the unit's bytes or needs a header
+0x004FFE10	sub_004FFE10_SetTextA	EDITBOX_SetAnsiText	7	renamed (CharSel.cpp uses left: open branches)
+0x004F90A0	sub_004F90A0	D2WIN_SetResolution	7	left: changes the unit's bytes or needs a header
+0x004FB740	sub_004FB740	TEXTBOX_SetLineGaps	5	renamed (CharSel.cpp uses left: open branches)
+0x00449B70	sub_00449B70_Receive	WINMAIN_PollMcpConnection	5	renamed (CharSel.cpp uses left: open branches)
+0x004FD830	sub_004FD830	TIMER_DisableSpaceKey	4	left: changes the unit's bytes or needs a header
+0x004FDA50	sub_004FDA50	TIMER_SetRepeating	4	left: changes the unit's bytes or needs a header
+0x005041B0	sub_005041B0_Destroy	D2Win_10142_CompUnitDestroy	4	renamed (CharSel.cpp uses left: open branches)
+0x00505360	sub_00505360_SetAnimFlags	D2COMP_SetFlags	4	renamed (CharSel.cpp uses left: open branches)
+0x00432400	sub_00432400_GetStatus	MAINMENUS_PollStatus	3	left: changes the unit's bytes or needs a header
+0x00779DC4	gnGlobal_00779DC4	gnCharEntryCount	3	renamed (CharSel.cpp uses left: open branches)
+0x00779808	gapCellFiles_00779808	gapAmazonCelFiles	2	left: changes the unit's bytes or needs a header
+0x0077981C	gapCellFiles_0077981C	gapNecromancerCelFiles	2	left: changes the unit's bytes or needs a header
+0x00779830	gapCellFiles_00779830	gapBarbarianCelFiles	2	left: changes the unit's bytes or needs a header
+0x00779844	gapCellFiles_00779844	gapSorceressCelFiles	2	left: changes the unit's bytes or needs a header
+0x00779858	gapCellFiles_00779858	gapPaladinCelFiles	2	left: changes the unit's bytes or needs a header
+0x0077989C	gapCellFiles_0077989C	gapSorceressSCelFiles	2	left: changes the unit's bytes or needs a header
+0x00779888	gapCellFiles_00779888	gapNecromancerSCelFiles	2	left: changes the unit's bytes or needs a header
+0x007797E0	gapCellFiles_007797E0	gapAssassinCelFiles	2	left: changes the unit's bytes or needs a header
+0x007797F4	gapCellFiles_007797F4	gapDruidCelFiles	2	left: changes the unit's bytes or needs a header
+0x004FA450	sub_004FA450_SetActive	CONTROL_SetEscapeButton	2	renamed (CharSel.cpp uses left: open branches)
+0x00449AC0	sub_00449AC0_GetHandle	GAME_GetWaitHandle	2	left: changes the unit's bytes or needs a header
+0x005052B0	sub_005052B0_SetAnimX	D2COMP_SetX	2	renamed (CharSel.cpp uses left: open branches)
+0x005052F0	sub_005052F0_SetAnimY	D2COMP_SetY	2	renamed (CharSel.cpp uses left: open branches)
+0x00779DC4	gnCount_00779DC4	gnCharEntryCount	2	renamed (CharSel.cpp uses left: open branches)
+0x004FC620	sub_004FC620_GetValue	D2Win_10192	2	left: changes the unit's bytes or needs a header
+0x0077ABF0	gpFuncTable_0077ABF0	gpFuncTable	2	renamed (CharSel.cpp uses left: open branches)
+0x0074C82C	gnLaunchDirectFlags	gnStormDirectFlags	1	renamed (CharSel.cpp uses left: open branches)
+0x007795BC	gnGatewayValue_007795BC	gpfnGatewayDone	1	left: changes the unit's bytes or needs a header
+0x004FB500	sub_004FB500	PALETTE_LoadPalettes	1	left: changes the unit's bytes or needs a header
+0x004FB9D0	sub_004FB9D0_Select	D2Win_10050_TEXTBOX_SetLine	1	renamed (CharSel.cpp uses left: open branches)
+0x004FB990	sub_004FB990_GetSelection	D2Win_10049	1	renamed (CharSel.cpp uses left: open branches)
+0x004309B0	sub_004309B0_ClearState	MAINMENUS_ClearLaunchState	1	left: changes the unit's bytes or needs a header
+0x004FA550	sub_004FA550	D2WIN_Shutdown	1	left: changes the unit's bytes or needs a header
+0x004FBB30	sub_004FBB30_GetText	D2Win_10048	1	left: changes the unit's bytes or needs a header
+0x00779B68	gszBaseName_00779B68	gszCharName	1	renamed (CharSel.cpp uses left: open branches)
+0x005041B0	sub_005041B0_FreeAnim	D2Win_10142_CompUnitDestroy	1	renamed (CharSel.cpp uses left: open branches)
+0x005051A0	sub_005051A0_SetAnimField	D2COMP_SetDirection	1	left: changes the unit's bytes or needs a header
+0x00505260	sub_00505260_SetAnimField	D2COMP_SetFrame	1	renamed (CharSel.cpp uses left: open branches)
+0x005042F0	sub_005042F0_SetAnimMode	D2COMP_SetMode	1	renamed (CharSel.cpp uses left: open branches)
+0x004FC660	sub_004FC660_SetValue	D2Win_10193	1	renamed (CharSel.cpp uses left: open branches)
+0x005066C0	sub_005066C0_CreateComposite	D2COMP_CreateCompositeUnit	1	renamed (CharSel.cpp uses left: open branches)
+0x0070CC08	gdwGlobal_0070CC08	gnSelectionB	1	renamed (CharSel.cpp uses left: open branches)
+0x007795EC	gnGlobal_007795EC	gnLaunchMode	1	renamed (CharSel.cpp uses left: open branches)
+0x0070CC04	gnGlobal_0070CC04	gnSelectionA	1	renamed (CharSel.cpp uses left: open branches)
+0x0070CC08	gnGlobal_0070CC08	gnSelectionB	1	renamed (CharSel.cpp uses left: open branches)
+0x00438F70	sub_00438F70	CHARSEL_ScanCharFiles	1	left: changes the unit's bytes or needs a header
