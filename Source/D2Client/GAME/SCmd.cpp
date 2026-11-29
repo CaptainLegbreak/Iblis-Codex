@@ -29,6 +29,7 @@
 #include "D2CommonApi2.h"
 #include "D2GfxApi.h"
 #include "D2CommonApi3.h"
+#include "D2Skills.h"
 #include "D2ClientOverlay.h"
 #include "D2ClientPacketTable.h"
 #include "D2ClientUnitSpawn.h"
@@ -603,7 +604,6 @@ struct D2MonsterDataStrc;
 
 struct D2HotkeyStrc;
 
-struct D2ByteRecordStrc;
 
 struct D2PacketRecord6Strc;
 
@@ -630,13 +630,6 @@ enum D2C_CA2Constants
 
 
 
-struct D2ByteRecordStrc
-{
-    char unk0x00[0x25];
-    unsigned char nValue0;
-    unsigned char nValue1;
-    unsigned char f_27;
-};
 
 struct D2PacketRecord6Strc
 {
@@ -1550,6 +1543,31 @@ static void SCMD_RefreshUnitItems(D2UnitStrc* pUnit)
     }
 }
 
+// 0x0045D3E0
+void __fastcall AUTOMAP_RefreshItemStats(D2UnitStrc* pUnit)
+{
+    if (!pUnit || !pUnit->pInventory)
+    {
+        return;
+    }
+    int nLeftSkillId = pUnit->pSkills->pLeftSkill ? pUnit->pSkills->pLeftSkill->pSkillsTxt->nSkillId : 0;
+    int nRightSkillId = pUnit->pSkills->pRightSkill ? pUnit->pSkills->pRightSkill->pSkillsTxt->nSkillId : 0;
+    D2UnitStrc* pNext;
+    for (D2UnitStrc* pItem = INVENTORY_GetFirstItem(pUnit->pInventory); pItem; pItem = pNext)
+    {
+        pNext = INVENTORY_GetNextItem(pItem);
+        D2UnitStrc* pCheckedItem = INVENTORY_UnitIsItem(pItem);
+        int bStatNotDynamic = 0;
+        if (pCheckedItem && pCheckedItem->dwUnitType == UNIT_ITEM && STATLIST_GetOwner(pCheckedItem, &bStatNotDynamic))
+        {
+            STATLIST_ExpireUnitStatlist(pUnit, pCheckedItem);
+            STATLIST_MergeStatLists(pUnit, pCheckedItem, bStatNotDynamic);
+        }
+    }
+    SKILLS_SetLeftActiveSkill(pUnit, nLeftSkillId, -1);
+    SKILLS_SetRightActiveSkill(pUnit, nRightSkillId, -1);
+}
+
 // 0x0045D4B0
 static void __stdcall SCMD_HandleStatChange(int nValue, int nStat, D2UnitStrc* pUnit)
 {
@@ -2061,25 +2079,6 @@ void __fastcall SCMD_DropUnitItems(D2GSPacketSrv74* pPacket)
         pItem = pNext;
     }
 }
-
-// 0x004689D0
-void __cdecl SCMD_ShowHelpOnce()
-{
-    if (GAME_IsExitPending())
-        return;
-    if (CUNIT_IsPlayerDeadOrMissing())
-        return;
-
-    UI_SetUIVar(0x21, 2, 0);
-    unsigned long dwValue;
-    if (!SRegLoadValue("Diablo II", "Help Menu", 1, &dwValue) || !dwValue)
-    {
-        dwValue = 1;
-        SRegSaveValue("Diablo II", "Help Menu", 1, dwValue);
-    }
-}
-
-
 
 // 0x0045DDB0
 void __fastcall SCMD_HandleSetSkillQuantity(const D2GSPacketSrv22* pPacket)
@@ -3348,35 +3347,6 @@ void __fastcall SCMD_ProcessPackets(unsigned char* pData, int nSize)
 
     ++gnPacketBlocks;
 }
-
-
-
-
-// 0x0046E150
-void __fastcall SCMD_SetGfxNodeValue(D2UnitStrc* pUnit, int nId, int nValue)
-{
-    D2UnitGfxDataStrc* pGfxData = CUNIT_GetGfxData(pUnit);
-    D2_ASSERT(pGfxData, 510);
-
-    for (D2UnitOverlayStrc* pNode = pGfxData->pOverlays; pNode; pNode = pNode->pNext)
-    {
-        if (pNode->nOverlay == nId)
-        {
-            D2_ASSERT(pNode->nType == 1, 517);
-            pNode->nCurrent = nValue;
-        }
-    }
-}
-
-// 0x00474390
-void __fastcall SCMD_SetLightColorBytes(D2ByteRecordStrc* pRecord, unsigned char nValue0, unsigned char nValue1, unsigned char nValue2)
-{
-    D2_ASSERT(pRecord, 359);
-    pRecord->nValue0 = nValue0;
-    pRecord->nValue1 = nValue1;
-    pRecord->f_27 = nValue2;
-}
-
 
 
 

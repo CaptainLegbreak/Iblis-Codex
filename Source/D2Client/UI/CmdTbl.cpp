@@ -1420,6 +1420,23 @@ void __cdecl CMDTBL_SetUIVar5()
         UI_SetUIVar(5, 2, 0);
 }
 
+// 0x004689D0
+extern "C" void __cdecl SCMD_ShowHelpOnce()
+{
+    if (GAME_IsExitPending())
+        return;
+    if (CUNIT_IsPlayerDeadOrMissing())
+        return;
+
+    UI_SetUIVar(0x21, 2, 0);
+    unsigned long dwValue;
+    if (!SRegLoadValue("Diablo II", "Help Menu", 1, &dwValue) || !dwValue)
+    {
+        dwValue = 1;
+        SRegSaveValue("Diablo II", "Help Menu", 1, dwValue);
+    }
+}
+
 // 0x00468A30
 void __cdecl CMDTBL_SetUIVar10()
 {

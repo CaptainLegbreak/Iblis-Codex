@@ -405,6 +405,15 @@ int __cdecl sub_00474380_Return32()
     return 32;
 }
 
+// 0x00474390
+void __fastcall SCMD_SetLightColorBytes(D2R01LightStrc* pLight, unsigned char nRed, unsigned char nGreen, unsigned char nBlue)
+{
+    D2_ASSERT(pLight, 359);
+    pLight->nRed = nRed;
+    pLight->nGreen = nGreen;
+    pLight->nBlue = nBlue;
+}
+
 // 0x004743D0
 void __fastcall DLIGHTMAP_ReleaseLight(D2R01LightStrc* pLight)
 {
