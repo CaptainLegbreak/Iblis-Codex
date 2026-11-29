@@ -5453,26 +5453,6 @@ int __fastcall GAME_GetUIVarState(unsigned int nUIVar)
     return gaUIVarStates[nUIVar];
 }
 
-// build: symbol _CUNIT_ClearTextPanel 0x004A1730
-extern "C" void __cdecl TEXT_ClearTextPanel()
-{
-    TEXT_ResetTextBox();
-    Allocation* allocation=gAllocation;
-    gCleanupState=0;
-    if(allocation) {
-        TEXT_FreeTextHeader(allocation);
-        gAllocation=(Allocation*)0;
-    }
-}
-
-// build: symbol _INV_GetPanelY 0x00486B00
-extern "C" int __cdecl INV_GetPanelY()
-{
-    if(!GAME_IsExpansion())
-        return gCoordinateOffset+gCoordinateBase-65;
-    return gCoordinateOffset+gCoordinateBase-64;
-}
-
 #include "gen/data/Source/D2Client/GAME/Game.inc"
 // 0x00453BB0
 void __cdecl GAME_DrawEntryList()
