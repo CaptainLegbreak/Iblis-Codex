@@ -37732,6 +37732,19 @@
      "va": "0x005272B0",
      "length": 929
     }
+   ],
+   "flags": [
+    "/nologo",
+    "/c",
+    "/TP",
+    "/Zl",
+    "/Z7",
+    "/Gy",
+    "/MT",
+    "/O2",
+    "/Oy-",
+    "/Ob1",
+    "/Gd"
    ]
   },
   {
@@ -37870,6 +37883,19 @@
      "length": 331,
      "name": "D2LANG_FormatInt"
     }
+   ],
+   "flags": [
+    "/nologo",
+    "/c",
+    "/TP",
+    "/Zl",
+    "/Z7",
+    "/Gy",
+    "/MT",
+    "/O2",
+    "/Oy-",
+    "/Ob1",
+    "/Gd"
    ]
   },
   {
@@ -37972,6 +37998,19 @@
      "length": 211,
      "name": "?directionality@Unicode@@QAE?AW4Direction@1@XZ"
     }
+   ],
+   "flags": [
+    "/nologo",
+    "/c",
+    "/TP",
+    "/Zl",
+    "/Z7",
+    "/Gy",
+    "/MT",
+    "/O2",
+    "/Oy-",
+    "/Ob1",
+    "/Gd"
    ]
   },
   {
@@ -38012,6 +38051,19 @@
      "length": 88,
      "name": "?sub_00526430_UnicodeUtf8Length@@YIHPBUUnicode@@H@Z"
     }
+   ],
+   "flags": [
+    "/nologo",
+    "/c",
+    "/TP",
+    "/Zl",
+    "/Z7",
+    "/Gy",
+    "/MT",
+    "/O2",
+    "/Oy-",
+    "/Ob1",
+    "/Gd"
    ]
   },
   {
@@ -38022,12 +38074,38 @@
      "va": "0x005262F0",
      "length": 47
     }
+   ],
+   "flags": [
+    "/nologo",
+    "/c",
+    "/TP",
+    "/Zl",
+    "/Z7",
+    "/Gy",
+    "/MT",
+    "/O2",
+    "/Oy-",
+    "/Ob1",
+    "/Gd"
    ]
   },
   {
    "file": "Source/D2Lang/Unknown_00730538.cpp",
    "rank": 0,
-   "functions": []
+   "functions": [],
+   "flags": [
+    "/nologo",
+    "/c",
+    "/TP",
+    "/Zl",
+    "/Z7",
+    "/Gy",
+    "/MT",
+    "/O2",
+    "/Oy-",
+    "/Ob1",
+    "/Gd"
+   ]
   },
   {
    "file": "Source/D2Lang/Unicode/UNISYS.CPP",
@@ -38100,6 +38178,19 @@
      "length": 95,
      "name": "?UNISYS_GetCodePageCharCount@@YIHPBDH@Z"
     }
+   ],
+   "flags": [
+    "/nologo",
+    "/c",
+    "/TP",
+    "/Zl",
+    "/Z7",
+    "/Gy",
+    "/MT",
+    "/O2",
+    "/Oy-",
+    "/Ob2",
+    "/Gd"
    ]
   },
   {
