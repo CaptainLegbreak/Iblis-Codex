@@ -1736,7 +1736,7 @@ int __fastcall BNSEND_SendPacket(unsigned char nId, const void* pData, unsigned 
     FSafeSock* pSafeSock = (FSafeSock*)InterlockedCompareExchange(&gnConnected, 0, 0);
     if (!pSafeSock || InterlockedCompareExchange(&gnDnsDone, 0, 0))
     {
-        sub_00520AD0_SetDisconnected();
+        BNDOWNLOAD_SetDisconnected();
         return 0;
     }
     if (!pData)
@@ -1824,7 +1824,7 @@ unsigned long __stdcall BNSEND_ReceiveThread(void* pParameter)
             const int nReceived = FOG_SOCKET_Receive(pSafeSock, &aBuffer[nUsed], 0x2000 - nUsed);
             if (nReceived <= 0)
             {
-                sub_00520AD0_SetDisconnected();
+                BNDOWNLOAD_SetDisconnected();
                 nResult = 0;
                 break;
             }
