@@ -67,8 +67,8 @@ extern const char gszServerFile_006FC460[]; // 0x006FC460
 extern const char* gaszErrorTypeNames[]; // 0x00706654
 extern int gbLogThreadStop; // 0x0075E830
 extern int gbWritingCrashReport; // 0x0074F0C8
-extern unsigned int gdwBitMasks[]; // 0x006CE268
-extern unsigned int gdwInvBitMasks[]; // 0x006CE2E8
+extern const unsigned int gdwBitMasks[]; // 0x006CE268
+extern const unsigned int gdwInvBitMasks[]; // 0x006CE2E8
 extern unsigned long gadwLogWriteTick[20]; // 0x0075D2F0
 extern void* ghDbgHelpDoneEvent; // 0x0098A6BC
 extern void* ghDbgHelpWorkEvent; // 0x0098A6C0
