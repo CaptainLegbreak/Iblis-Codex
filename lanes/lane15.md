@@ -13,6 +13,13 @@ own). tools/genheaders.py for the other modules' symbols; every touched unit bui
 tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane15/<topic>, newest main.
 
 ### Ready
+- Sun Nov 29 05:23:33 PST 2026: **lane15/decls-stack-536** (6b653ea0b, VERIFIED tree df6bbd302f635cc81570a2832b2aa676e11aefa8, on main ebe019113 =
+  #537; merge-tree clean on #537). **Replaces stack-531, decls-ui-rest and decls-recover** (held from j288 for UI/inv.cpp):
+  their five commits, cherry-picked onto #536 with no conflict and rebased onto #537 (one conflict, D2GameApi.h's last
+  lines, where small-decls also appended: both kept). UI/inv.cpp is equal with this branch alone and with lane1/txt-shared-2,
+  lane7/d2common-stats-2 and lane2/joins-531b merged on top of it (built on #537); tools/namecount.py --diff does not list
+  inv.cpp (its count moves by a multiple of 64). Game.exe identical, 516 units equal. Audit guard vs #537: no count rose.
+  Linkdebt vs a #537 build: 9,328 -> 9,326 (D2Client 4,287 -> 4,285), none rising.
 - Sun Nov 29 04:36:23 PST 2026: **lane15/storm-small** (34a2e2b2a, VERIFIED tree ff6bd84773131f23e912c7658847cfe84eacc818, one commit above
   storm-source, which is in #536; merge-tree clean on #536 82a6703d3). Storm's Unknown_0041E9C0.cpp and Unknown_00425720.cpp
   drop four copies; Storm.h gains SBigFromBinary (4 names). docs/declaration-order.md gets a row for SFILE.CPP's
@@ -51,18 +58,18 @@ tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane
   Fog.h has, or 39 new Fog.h prototypes; Fog.h's QSERVER_ProcessReceived takes its definition's text). Left: ErrorManager.cpp
   (its code changes with the copies gone), Safesock.cpp (its copies clash), AsyncData.cpp (lane 11's open branch).
   Game.exe identical. Audit guard: no count rose. Linkdebt vs #532: 10,929 -> 10,927 (Fog 226 -> 224), no module rose.
-- Sun Nov 29 02:03 PST 2026: **lane15/decls-recover** (9885b76d9, VERIFIED tree 8e919b55492faade21ecf6dfabc155552816ab80, **stacked on
+- (superseded by decls-stack-536) Sun Nov 29 02:03 PST 2026: **lane15/decls-recover** (9885b76d9, VERIFIED tree 8e919b55492faade21ecf6dfabc155552816ab80, **stacked on
   decls-ui-rest**; merge-tree clean on #532). CORE/WINMAIN.CPP, GAME/Game_0044B7B0.cpp, Record.cpp, UNIT/Object.cpp,
   UnitMode.cpp, Unknown_004D1300/004DEDB0/004DF4B0.cpp: the copies my earlier exclusion lists held back only because another
   name on the same line failed to compile; 18 go, all to lines D2Client.h/D2ClientFuncs.h/the export headers already have
   (no header gains a line: the four prototypes this pass would add flip Wall2.cpp's count band). Game.exe identical. Audit
   guard vs #531: no count rose. Linkdebt: 11,315 -> 11,315, no module changed.
-- Sun Nov 29 01:38 PST 2026: **lane15/decls-ui-rest** (f6546529f, VERIFIED tree 06b1977b1618cdcecb1d9d8b64bb12c6ab6da278, **stacked on stack-531**;
+- (superseded by decls-stack-536) Sun Nov 29 01:38 PST 2026: **lane15/decls-ui-rest** (f6546529f, VERIFIED tree 06b1977b1618cdcecb1d9d8b64bb12c6ab6da278, **stacked on stack-531**;
   merge-tree clean on b7e9f2022). UI/ui.cpp's 24 own copies stack-531 held back for Wall2.cpp: with stack-531's lines in
   D2ClientFuncs.h, these 24 names leave Wall2.cpp's 0x004DD7C0 equal. Game.exe identical. Audit guard vs #531: no count
   rose. Linkdebt: 11,315 -> 11,315 over stack-531, no module changed. D2Client's .cpp files carry 5,130 private `// 0x`
   declarations with this stack, against 6,308 this morning.
-- Sun Nov 29 01:26 PST 2026: **lane15/stack-531** (d6c03f1ae, VERIFIED tree 9ab9c2ae3aa7f2aec2556fe4b54f14cf0f3b9a2c, on main df08f7b76 = #531;
+- (superseded by decls-stack-536) Sun Nov 29 01:26 PST 2026: **lane15/stack-531** (d6c03f1ae, VERIFIED tree 9ab9c2ae3aa7f2aec2556fe4b54f14cf0f3b9a2c, on main df08f7b76 = #531;
   merge-tree clean on the newest main b7e9f2022). Three commits, one branch; replaces decls-uicpp and decls-unit-2 (never
   merged):
   1. **UI/ui.cpp**: 78 of its own copies (54 new D2ClientFuncs.h prototypes) and its D2Gfx/D2Common ones. Kept:
@@ -83,7 +90,7 @@ tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane
   disagreements whose callers' bytes depend on the narrow type.
 ### Claimed
 
-- Sun Nov 29 04:41:21 PST 2026: **lane15/decls-stack-536** (b6215feaa, full build running): the held stack-531, decls-ui-rest and decls-recover
+- Sun Nov 29 04:41:21 PST 2026: **lane15/decls-stack-536** (Ready, 6b653ea0b): the held stack-531, decls-ui-rest and decls-recover
   (five commits) cherry-picked onto #536 82a6703d3 with no conflict, for the j288 hold on D2Client/UI/inv.cpp. inv.cpp builds
   equal with it alone on #536 and with lane1/txt-shared-2, lane7/d2common-stats-2 and lane2/joins-531b merged on top; the
   stack moves inv.cpp's count by a multiple of 64 (tools/namecount.py --diff does not list it). Next: post it with VERIFIED,
