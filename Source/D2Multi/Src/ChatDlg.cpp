@@ -6975,7 +6975,7 @@ int gnHistoryIndex = -1; // 0x0070CD74
 
 extern "C" unsigned char gData_0070CD78[4] = { 0xFF, 0xFF, 0xFF, 0xFF }; // 0x0070CD78
 
-int gnSelectIdA_0070CD7C = -1; // 0x0070CD7C
+int gnSelectIdA = -1; // 0x0070CD7C
 
 int gnSelectIdB = -1; // 0x0070CD80
 

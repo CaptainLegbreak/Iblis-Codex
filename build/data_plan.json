@@ -21567,14 +21567,14 @@
    "file": "Source/D2Multi/Src/ChatDlg.cpp",
    "form": "declared",
    "fwd": null,
-   "head": "extern int gnSelectIdA_0070CD7C = ",
+   "head": "extern int gnSelectIdA = ",
    "model": {
     "k": "prim",
     "kind": "s",
     "name": "int",
     "size": 4
    },
-   "name": "gnSelectIdA_0070CD7C",
+   "name": "gnSelectIdA",
    "pointers": [],
    "region": "data",
    "size": 4,

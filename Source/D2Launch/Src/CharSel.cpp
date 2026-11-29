@@ -513,7 +513,7 @@ extern D2WinControlStrc* gpLevelDiffCheck; // 0x00798C40
 
 static void CHARSEL_SelectNamedSlot(const char* szName); // 0x00437CB0
 
-D2WinControlStrc* gpButton_007799E4; // 0x007799E4
+D2WinControlStrc* gpButton; // 0x007799E4
 
 int gbCharSelBusy; // 0x00779DA0
 
