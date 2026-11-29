@@ -11,8 +11,6 @@ struct D2StormHashBufferStrc;
 
 namespace Crypt { struct RSA; }
 
-struct D2StormHuffLinkSlotStrc;
-
 
 
 struct BigBuffer;

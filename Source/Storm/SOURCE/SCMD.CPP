@@ -156,7 +156,7 @@ extern "C" unsigned long __cdecl strtoul(const char* szString, char** ppEnd, int
 
 extern "C" int __stdcall SMemFree(void* pMemory, const char* szFile, int nLine, unsigned int dwFlags); // 0x00412650
 extern "C" void* __stdcall SMemAlloc(unsigned int nSize, const char* szFile, int nLine, unsigned int dwFlags); // 0x00413020
-void __stdcall SMemZero(void* pDst, unsigned int nSize); // 0x0041D300
+extern "C" void __stdcall SMemZero(void* pDst, unsigned int nSize); // 0x0041D300
 void* __fastcall StormGetInstance(); // 0x0041BEF0
 void __stdcall SErrSetLastError(unsigned int dwErrCode); // 0x0041C340
 
