@@ -60,7 +60,7 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount();
 int __fastcall SKILLS_StartSkillOnUnit(D2UnitStrc* pUnit, D2ClientSkillArgsStrc* pArgs); // 0x004C6EB0
 
 
-void __stdcall PATH_SetPathTarget(D2DynamicPathStrc* pPath, D2UnitStrc* pTargetUnit); // 0x00648B90
+extern "C" void __stdcall PATH_SetPathTarget(D2DynamicPathStrc* pDynamicPath, D2UnitStrc* pUnit); // 0x00648B90
 
 extern unsigned int gdwBitMasks[]; // 0x006CE268
 
@@ -1201,7 +1201,7 @@ int __cdecl UNITMODE_GetPlayerSoundEnviron()
 // 0x00481830
 void __cdecl UNITMODE_StopAllSounds()
 {
-    sub_004DF800_StopAllSlots();
+    SOUNDINST_StopAllSlots();
     SOUNDINST_RefreshGroupTimers();
 }
 

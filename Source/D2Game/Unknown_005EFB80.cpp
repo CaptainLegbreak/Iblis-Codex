@@ -113,15 +113,6 @@ enum
     MONTYPEFLAG_CHAMPION = 0x04,
 };
 
-struct D2FallenShamanAiCallbackArgStrc
-{
-    D2UnitStrc* pTarget;
-    int nCounter;
-    int nDistance;
-    int nMaxDistance;
-    int unk0x10[6];
-};
-
 
 int __fastcall MONSTERUNIQUE_CheckMonTypeFlag(D2UnitStrc* pUnit, int nFlag); // 0x005A0180
 
@@ -645,14 +636,6 @@ void __stdcall INVENTORY_GetDirectionDelta(unsigned char, unsigned int*, unsigne
 
 int __fastcall OBJECTS_RollRandomNumber(D2SeedStrc* pSeed, int nMin, int nMax);                                       // 0x004BC500
 
-struct D2VileMotherAiCallbackArgStrc
-{
-    int nLastInClass;
-    int nMaxDistance;
-    int nCounter;
-    int unk0x0C[7];
-};
-
 enum D2C_VileMotherAIParams
 {
     VILEMOTHER_AI_PARAM_MAX_SPAWN = 0,
@@ -992,7 +975,7 @@ int __fastcall AITHINK_UnitFindCallback_Willowisp(D2UnitStrc* pUnit)
 }
 
 // 0x005F6630
-extern "C" __declspec(dllexport) void __fastcall AITHINK_InitializeSpawnTimerAndCount(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam)
+void __fastcall AITHINK_InitializeSpawnTimerAndCount(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam)
 {
     D2AiControlStrc* pAiControl = pAiTickParam->pAiControl;
     pAiControl->dwAiParam[0] = pGame->dwGameFrame;

@@ -19,29 +19,12 @@ struct D2DrlgVertexStrc;
 
 struct D2DrlgOutdoorInfoStrc;
 
-struct D2DrlgOutPlaceCtxStrc;
 
 struct D2Act5TypeRangeStrc;
 
 struct D2Act5LevelPresetStrc;
 
-struct D2DrlgOutPlaceCtxStrc
-{
-    D2DrlgLevelStrc* pLevel;
-    int* pUnk54;
-    D2DrlgGridStrc* pGrid04;
-    D2DrlgGridStrc* pGrid2C;
-    int unk0x10;
-    int n14;
-    int n18;
-    int unk0x1C;
-    int unk0x20;
-    int (__fastcall* pfnTest)(D2DrlgLevelStrc*, int, int, int, int, unsigned int);
-    int (__fastcall* pfnGetPreset)(D2DrlgLevelStrc*, int, int);
-    int (__fastcall* pfn2C)(D2DrlgLevelStrc*, int, int);
-    int (__fastcall* pfn30)(D2DrlgLevelStrc*, int, int);
-    void (__fastcall* pfnPlace)(D2DrlgLevelStrc*, int, int, int, int, int);
-};
+#include "D2DrlgOutdoor.h"
 
 struct D2Act5TypeRangeStrc
 {
@@ -77,14 +60,14 @@ extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);
 int __fastcall DRLGOUTDOORS_SpawnOutdoorLevelPreset(D2DrlgLevelStrc* pLevel, int nLevelPrestId, int nRand, int nOffset, char nFlags); // 0x00674730
 
 
-void __fastcall DRLGTILESUB_ApplySubstitutionBorder(D2DrlgOutPlaceCtxStrc* pCtx); // 0x00670750
+void __fastcall DRLGTILESUB_ApplySubstitutionBorder(D2UnkOutdoorStrc* pOutdoor); // 0x00670750
 
 
 int __fastcall DRLGOUTDOORS_GetPresetIndexFromGridCell(D2DrlgLevelStrc* pLevel, int nX, int nY); // 0x00674120
 
-int __fastcall DRLGOUTDOORS_AlterAdjacentPresetGridCells(D2DrlgLevelStrc* pLevel, int nX, int nY); // 0x00674160
+void __fastcall DRLGOUTDOORS_AlterAdjacentPresetGridCells(D2DrlgLevelStrc* pLevel, int nX, int nY); // 0x00674160
 
-int __fastcall DRLGOUTDOORS_SetBlankGridCell(D2DrlgLevelStrc* pLevel, int nX, int nY); // 0x006741A0
+void __fastcall DRLGOUTDOORS_SetBlankGridCell(D2DrlgLevelStrc* pLevel, int nX, int nY); // 0x006741A0
 
 int __fastcall DRLGOUTDOORS_GetBorderLevelPrestId(int nDirX, int nDirY, int nSize); // 0x006755C0
 
@@ -425,19 +408,19 @@ static void DRLGOUTSIEGE_AddAct5SecondaryBorder(D2DrlgLevelStrc* pLevel)
     }
 
     D2DrlgOutdoorInfoStrc* pInfo = pLevel->pOutdoors;
-    D2DrlgOutPlaceCtxStrc tCtx;
+    D2UnkOutdoorStrc tCtx;
     memset(&tCtx, 0, sizeof(tCtx));
     tCtx.pLevel = pLevel;
-    tCtx.pUnk54 = &pInfo->nWidth;
-    tCtx.pGrid04 = &pInfo->pGrid[0];
-    tCtx.pGrid2C = &pInfo->pGrid[2];
-    tCtx.pfnTest = DRLGOUTSIEGE_TestSecondaryBorderCell;
-    tCtx.pfn2C = DRLGOUTDOORS_AlterAdjacentPresetGridCells;
-    tCtx.pfn30 = DRLGOUTDOORS_SetBlankGridCell;
-    tCtx.pfnPlace = DRLGOUTDOORS_SpawnOutdoorLevelPresetEx;
-    tCtx.pfnGetPreset = DRLGOUTSIEGE_GetSecondaryBorderPresetId;
-    tCtx.n14 = -1;
-    tCtx.n18 = 12;
+    tCtx.field_4 = &pInfo->nWidth;
+    tCtx.pGrid1 = &pInfo->pGrid[0];
+    tCtx.pGrid2 = &pInfo->pGrid[2];
+    tCtx.field_24 = DRLGOUTSIEGE_TestSecondaryBorderCell;
+    tCtx.field_2C = DRLGOUTDOORS_AlterAdjacentPresetGridCells;
+    tCtx.field_30 = DRLGOUTDOORS_SetBlankGridCell;
+    tCtx.field_34 = DRLGOUTDOORS_SpawnOutdoorLevelPresetEx;
+    tCtx.field_28 = DRLGOUTSIEGE_GetSecondaryBorderPresetId;
+    tCtx.field_14 = -1;
+    tCtx.nLvlSubId = 12;
     DRLGTILESUB_ApplySubstitutionBorder(&tCtx);
 }
 

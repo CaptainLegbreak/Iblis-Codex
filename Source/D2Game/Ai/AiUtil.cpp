@@ -5,6 +5,7 @@
 #include "D2MonModes.h"
 #include "D2Game.h"
 #include "D2Drlg.h"
+#include "D2DrlgMaps.h"
 #include "D2UnitData.h"
 #include "D2Constants.h"
 #include "D2Structs.h"
@@ -48,6 +49,7 @@ struct D2MonStatsTxt;
 #include "D2CommonApi.h"
 #include "D2CommonApi3.h"
 #include "D2ClientApi.h"
+#include "D2AiCallbackArgs.h"
 
 int __stdcall PATH_GetXPosition(D2DynamicPathStrc* pPath); // 0x006488C0
 
@@ -87,13 +89,6 @@ int __fastcall sub_00451F30_TestUnitFlag(D2UnitStrc* pUnit, int nFlag); // 0x004
 int __stdcall STATES_CheckState(D2UnitStrc* pUnit, int nState); // 0x00639DF0
 
 int __fastcall AIUTIL_GetThreat(D2UnitStrc* pUnit); // 0x005DC920
-
-struct D2AiCallback11ArgStrc
-{
-    D2UnitStrc* pTarget;
-    int nDistance;
-    D2UnitStrc* pExcludedUnit;
-};
 
 
 struct D2UbersAiCallbackArgStrc
@@ -151,14 +146,6 @@ enum D2C_J07AiConstants
     TRAPMISSILE_AI_PARAM_DISTANCE = 0,
     TRAPMISSILE_AI_PARAM_NUM_TO_SHOOT = 1,
     TRAPMISSILE_AI_PARAM_DELAY = 2,
-};
-
-struct D2FallenShamanAiCallbackArgStrc
-{
-    D2UnitStrc* pTarget;
-    int nCounter;
-    int nDistance;
-    int nMaxDistance;
 };
 
 extern unsigned int gdwBitMasks[]; // 0x006CE268
@@ -233,13 +220,6 @@ enum D2C_F41AiUtilConstants
 
 typedef void (__fastcall* StatListRemoveCallback)(D2UnitStrc* pUnit, int nState, D2StatListStrc* pStatList);
 
-struct D2VileMotherAiCallbackArgStrc
-{
-    int nLastInClass;
-    int nMaxDistance;
-    int nCounter;
-};
-
 struct D2PartyCallbackArgStrc
 {
     AIUTIL_TargetCallback pfCallback;
@@ -282,7 +262,7 @@ static int __stdcall AIUTIL_ShouldUseAlternativeTarget(D2UnitStrc** ppTarget, in
 D2UnitStrc* __fastcall AIUTIL_SelectAiTargetWithCollisionCheck(D2GameStrc* pGame, D2UnitStrc* pUnit, int* pDistance, int* pInMeleeRange);
 
 // 0x005DC360
-int __fastcall AIUTIL_GetMonsterVision(D2UnitStrc* pUnit)
+D2RoomCoordListStrc* __fastcall AIUTIL_GetMonsterVision(D2UnitStrc* pUnit)
 {
     if (pUnit && pUnit->dwUnitType == UNIT_MONSTER && pUnit->pMonsterData)
     {
@@ -1680,7 +1660,7 @@ static int __stdcall AIUTIL_ResolveTargetOverride(int bCheckCollision, int bUseE
     return 0;
 }
 
-static inline int AIUTIL_GetMonsterVisionInline(D2UnitStrc* pUnit)
+static inline D2RoomCoordListStrc* AIUTIL_GetMonsterVisionInline(D2UnitStrc* pUnit)
 {
     if (pUnit && pUnit->dwUnitType == UNIT_MONSTER)
     {
@@ -1699,7 +1679,7 @@ D2UnitStrc* __fastcall AIUTIL_FindAiTarget(D2GameStrc* pGame, D2UnitStrc* pUnit,
     D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pUnit);
     if (!pRoom)
         return 0;
-    int* pVision = 0;
+    D2RoomCoordListStrc* pVision = 0;
     int nOldVisionToggle = 0;
     int bCheckCollision;
     int bHadFlag = AIUTIL_CheckAiControlFlag(pAiControl, 0x40);
@@ -1715,10 +1695,10 @@ D2UnitStrc* __fastcall AIUTIL_FindAiTarget(D2GameStrc* pGame, D2UnitStrc* pUnit,
         const int nType = pUnit ? pUnit->dwUnitType : UNIT_INVALID;
         if (nType == UNIT_MONSTER)
         {
-            pVision = (int*)AIUTIL_GetMonsterVisionInline(pUnit);
+            pVision = AIUTIL_GetMonsterVisionInline(pUnit);
             if (bCheckCollision && pVision)
             {
-                nOldVisionToggle = pVision[9];
+                nOldVisionToggle = pVision->bRoomActive;
                 bCheckCollision = nOldVisionToggle == 0;
             }
         }
@@ -1853,7 +1833,7 @@ D2UnitStrc* __fastcall AIUTIL_FindAiTarget(D2GameStrc* pGame, D2UnitStrc* pUnit,
     {
         pAiControl->nAiFlags |= 8;
         if (pVision)
-            pVision[9] = nOldVisionToggle == 0;
+            pVision->bRoomActive = nOldVisionToggle == 0;
     }
     *pCombat = UNITS_IsInMeleeRange(pUnit, pTarget, 0);
     *pDistance = nDistance;

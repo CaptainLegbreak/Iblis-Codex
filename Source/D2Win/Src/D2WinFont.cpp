@@ -1131,7 +1131,7 @@ D2SplittedTextStrc* __fastcall D2WINFONT_SplitText(const Unicode* wszText, int* 
         }
         for (; nEnd > nStart; --nEnd)
         {
-            if (nEnd == nLength || sub_00526D30_IsLineBreak(&wszText[nStart], nEnd - nStart + 1))
+            if (nEnd == nLength || UNICODE_IsLineBreak(&wszText[nStart], nEnd - nStart + 1))
             {
                 break;
             }
@@ -1178,7 +1178,7 @@ D2SplittedTextStrc* __fastcall D2WINFONT_SplitText(const Unicode* wszText, int* 
                 }
                 for (; nEnd > nStart; --nEnd)
                 {
-                    if (nEnd == nLength || sub_00526D30_IsLineBreak(&wszText[nStart], nEnd - nStart + 1))
+                    if (nEnd == nLength || UNICODE_IsLineBreak(&wszText[nStart], nEnd - nStart + 1))
                     {
                         break;
                     }

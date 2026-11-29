@@ -151,9 +151,9 @@ extern "C" int __stdcall ImmGetConversionStatus(HIMC__* hImc, unsigned long* pCo
 int __fastcall SEED_RollInRange(D2SeedStrc* pSeed, int nOffset, int nRange); // 0x00472280
 
 
-void __fastcall AUTOMAP_UnregisterHandlerTable(int hWnd, D2MsgHandlerEntryStrc* pTable, int nCount); // 0x00451E10
+void __fastcall AUTOMAP_UnregisterHandlerTable(void* hWnd, D2MsgHandlerEntryStrc* pTable, unsigned int nCount); // 0x00451E10
 
-void __stdcall PATH_SetPathTarget(D2DynamicPathStrc* pPath, D2UnitStrc* pTargetUnit); // 0x00648B90
+extern "C" void __stdcall PATH_SetPathTarget(D2DynamicPathStrc* pDynamicPath, D2UnitStrc* pUnit); // 0x00648B90
 
 extern D2RosterPetStrc* gpRosterPets; // 0x007BB5BC
 
@@ -562,7 +562,7 @@ void __fastcall sub_M110_Emit_00472530(int bValue)
 
 extern "C" double __cdecl fabs(double x);
 
-extern D2DrlgActStrc* gpDrlgAct_007A0634;                                                                   // 0x007A0634
+extern D2DrlgActStrc* gpAct; // 0x007A0634
 
 extern const D2PeriodLightStrc gaPeriodLights[];                                                    // 0x006D6E40
 
@@ -4638,7 +4638,7 @@ static inline void GFX_SetPhaseActive(int bValue)
 {
     gbPhaseActive = bValue;
     if (bValue)
-        sub_00473D00_SetPhase(2);
+        GFX_SetWeatherPhase(2);
 }
 
 // 0x00475B80

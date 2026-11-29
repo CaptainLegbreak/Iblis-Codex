@@ -665,11 +665,11 @@ void __fastcall SOUNDHDR_UpdateCache(unsigned int nTick); // 0x00482B40
 
 void __fastcall SOUNDINST_UpdateSounds(unsigned int nTick); // 0x004BA020
 
-void __fastcall sub_004DCAA0_UpdateLevelSong(unsigned int nTick); // 0x004DCAA0
+void __fastcall SOUNDHDR_UpdateLevelSong(unsigned int nTick); // 0x004DCAA0
 
-int __cdecl sub_004DF870_IsSoundSystemInit(); // 0x004DF870
+int __cdecl SOUNDINST_IsSoundSystemInit2(); // 0x004DF870
 
-void __cdecl sub_004DF890_ReleaseFinishedSlots(); // 0x004DF890
+void __cdecl SOUNDINST_ReleaseFinishedSlots(); // 0x004DF890
 
 void __fastcall SKILLDESC_UpdateEnvironSounds(unsigned int nTick); // 0x004E42E0
 
@@ -1184,11 +1184,11 @@ void __fastcall INV_UpdateAuxBattleNetAddress(int nIndex); // 0x00482CA0
 
 void __fastcall PLAYER_SetCinematicExpansion(int bExpansion); // 0x00460480
 
-int __cdecl sub_00460500_RunPopup(); // 0x00460500
+int __cdecl UI_RunPopup(); // 0x00460500
 
-int __cdecl sub_00460680_RunOkCancel(); // 0x00460680
+int __cdecl UI_RunOkCancel(); // 0x00460680
 
-int __cdecl sub_004605A0_RunPopup(); // 0x004605A0
+int __cdecl UI_RunPopup2(); // 0x004605A0
 
 void __cdecl sub_00477DD0(); // 0x00477DD0
 
@@ -2508,7 +2508,7 @@ static int INV_FormatEarName(D2UnitStrc* pItem, Unicode* pText)
         Unicode wszName[0x200];
         Unicode wszFormatted[0x200];
         Unicode::win2Unicode(wszName, ITEMS_GetEarName(pItem), 0x20);
-        sub_005272B0_FormatText(wszFormatted, wszName, pText, 0x200, STRTABLE_GetLanguage());
+        UNICODE_FormatText(wszFormatted, wszName, pText, 0x200, STRTABLE_GetLanguage());
         Unicode::strcpy(pText, wszFormatted);
         return 1;
     }
@@ -2523,7 +2523,7 @@ static int __stdcall INV_FormatEarNameTo(D2UnitStrc* pItem, Unicode* pOut, const
     {
         Unicode wszName[0x200];
         Unicode::win2Unicode(wszName, ITEMS_GetEarName(pItem), 0x20);
-        sub_005272B0_FormatText(pOut, wszName, pFormat, 0x200, STRTABLE_GetLanguage());
+        UNICODE_FormatText(pOut, wszName, pFormat, 0x200, STRTABLE_GetLanguage());
         return 1;
     }
 
@@ -7030,7 +7030,7 @@ void __fastcall INV_BuildItemName(D2UnitStrc* pItem, Unicode* pOut, int nMaxLen)
                         Unicode aText[100] = { 0 };
                         Unicode aFormat[0x200];
                         sub_005267E0(WSZ(aFormat), D2LANG_GetStringFromTblIndex(pItemsTxt->wNameStr));
-                        sub_005272B0_FormatText(WSZ(aText), WSZ(aEarName), WSZ(aFormat), 100, STRTABLE_GetLanguage());
+                        UNICODE_FormatText(WSZ(aText), WSZ(aEarName), WSZ(aFormat), 100, STRTABLE_GetLanguage());
                         sub_00526700(pOut, WSZ(aText));
                     }
                     else if (ITEMSIsA(pItem, 0x28))
@@ -8023,7 +8023,7 @@ int __fastcall INV_IsInPlayerInvRect(int nX, int nY)
 #define PACKET(x) (x)
 
 // 0x00490780
-int __fastcall sub_00490780_ClickRightArm(D2UnitStrc* pPlayer, D2InventoryStrc* pInventory, int nBodyLoc)
+int __fastcall INV_ClickRightArm(D2UnitStrc* pPlayer, D2InventoryStrc* pInventory, int nBodyLoc)
 {
     int nResult = 0;
     D2UnitStrc* pItem = INVENTORY_GetCursorItem(pInventory);
@@ -8147,7 +8147,7 @@ int __fastcall sub_00490780_ClickRightArm(D2UnitStrc* pPlayer, D2InventoryStrc* 
 }
 
 // 0x00490BA0
-int __fastcall sub_00490BA0_ClickLeftArm(D2UnitStrc* pPlayer, D2InventoryStrc* pInventory, int nBodyLoc)
+int __fastcall INV_ClickLeftArm(D2UnitStrc* pPlayer, D2InventoryStrc* pInventory, int nBodyLoc)
 {
     int nResult = 0;
     D2UnitStrc* pItem = INVENTORY_GetCursorItem(pInventory);
@@ -8271,7 +8271,7 @@ int __fastcall sub_00490BA0_ClickLeftArm(D2UnitStrc* pPlayer, D2InventoryStrc* p
 }
 
 // 0x00490FC0
-int __fastcall sub_00490FC0_ClickBodyLoc(D2UnitStrc* pPlayer, D2InventoryStrc* pInventory, int nBodyLoc)
+int __fastcall INV_ClickBodyLoc(D2UnitStrc* pPlayer, D2InventoryStrc* pInventory, int nBodyLoc)
 {
     int nResult = 0;
     D2UnitStrc* pItem = INVENTORY_GetCursorItem(pInventory);
@@ -8977,9 +8977,9 @@ static int __fastcall GetCenteredX_Inl(unsigned short nString, int nX)
     return nX - nWidth;
 }
 
-void __cdecl sub_00495410_DrawHelpText(); // 0x00495410
+void __cdecl HIREABLES_DrawHelpText(); // 0x00495410
 
-void __cdecl sub_00495DC0_DrawHelpText(); // 0x00495DC0
+void __cdecl HIREABLES_DrawHelpText2(); // 0x00495DC0
 
 // 0x004927C0
 void __stdcall INV_CubeButtonUpMsg(SMSGHANDLER_PARAMS* pMsg)

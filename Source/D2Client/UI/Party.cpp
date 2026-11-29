@@ -369,7 +369,7 @@ void __cdecl PARTY_DrawPlayerName()
     const char* szName = ROSTER_GetUnitName(pPlayer);
     if (!szName)
         return;
-    unsigned int nLen = sub_005262A0_Utf8CountChars(szName, strlen(szName)) + 1;
+    unsigned int nLen = UNICODE_Utf8CountChars(szName, strlen(szName)) + 1;
     if (nLen > 11)
     {
         if (nLen >= 14)

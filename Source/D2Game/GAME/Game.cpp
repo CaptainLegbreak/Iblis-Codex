@@ -3192,12 +3192,12 @@ void __cdecl GAME_AssertFail()
 }
 
 // 0x0052DAF0
-extern "C" __declspec(dllexport) int __cdecl sub_0052DAF0() {
+int __cdecl sub_0052DAF0() {
     return 1;
 }
 
 // 0x0052DB00
-extern "C" __declspec(dllexport) int __cdecl GAME_VerifyReceiveSaveFilePart() {
+int __fastcall GAME_VerifyReceiveSaveFilePart(int nClientId) {
     return 1;
 }
 

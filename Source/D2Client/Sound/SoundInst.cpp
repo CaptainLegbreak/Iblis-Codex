@@ -640,15 +640,6 @@ int __fastcall SOUNDINST_GetPosition(int nKey)
     return 0;
 }
 
-struct D2Vector3FStrc;
-
-struct D2Vector3FStrc
-{
-    float fX;
-    float fY;
-    float fZ;
-};
-
 // 0x004B9DA0
 int __fastcall SOUNDINST_CompareSounds(D2ClientSoundStrc* pA, D2ClientSoundStrc* pB, int bCompareFloat,
                                          int bCompareValue)
@@ -695,7 +686,7 @@ int __fastcall SOUNDINST_CompareSounds(D2ClientSoundStrc* pA, D2ClientSoundStrc*
 // 0x004B9E10
 int __fastcall SOUNDINST_IsNearPlayer(D2UnitStrc* pUnit)
 {
-    D2Vector3FStrc tDelta;
+    D2SoundVecStrc tDelta;
     D2CoordStrc tPlayerCoords;
     D2CoordStrc tUnitCoords;
     D2UnitStrc* pPlayer = CUNIT_GetPlayerUnit();

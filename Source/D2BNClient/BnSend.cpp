@@ -1615,7 +1615,7 @@ int __cdecl sub_0051C470_CloseBNetConnection()
     BNSEND_FreeGamesList();
     CACHE_FreeCache();
     BNMESSQUEUE_FreeAllMessages();
-    sub_00521B90_ClearSrpState();
+    BNSEND_ClearSrpState();
     InterlockedExchange(&gnDnsDone, 1);
     while (InterlockedCompareExchange(&gnReceiveThreads, 0, 0))
         Sleep(10);
@@ -2054,7 +2054,7 @@ void* __cdecl BNSEND_OpenBNetConnection()
     Sleep(10);
     CACHE_LoadCache();
     BNDOWNLOAD_ResetReplies();
-    sub_00521B50_ReseedLogin();
+    BNSEND_ReseedLogin();
     gfSetEmailRequested = 0;
     return CreateThread(0, 0, (unsigned long (__stdcall*)(void*))BattleConnectFastest, 0, 0, &nThreadId);
 }
@@ -2460,7 +2460,7 @@ int __fastcall BNSEND_SetInfoText(const char* szText)
 }
 
 // 0x00520650
-void* __cdecl sub_00520650_GetInfoText()
+void* __cdecl BNSEND_GetInfoText()
 {
     return gszInfoText;
 }

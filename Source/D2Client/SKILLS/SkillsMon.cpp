@@ -195,7 +195,7 @@ int __fastcall SKILLSMON_FireVolley(D2UnitStrc* pUnit, int nSkillId, int nSkillL
     tMissileParams.nY = CLIENTS_GetUnitY(pUnit);
     tMissileParams.nMissile = nMissile;
     tMissileParams.nSkillLevel = nSkillLevel;
-    tMissileParams.pInitFunc = sub_004E1C80_CltMissileInitDiabWall;
+    tMissileParams.pInitFunc = MISSILE_CltInitDiabWall;
     if (!ITEM_GetTargetPosition(pUnit, &tMissileParams.nTargetX, &tMissileParams.nTargetY))
     {
         return 0;
@@ -1550,7 +1550,7 @@ int __fastcall SKILLSMON_UseSkillParamsB(D2UnitStrc* pUnit, int nSkillId, int nS
 }
 
 // 0x004F3EB0
-int __fastcall sub_004F3EB0_CheckTargetRoom(D2UnitStrc* pUnit, int nSkillId, int nArg)
+int __fastcall SKILLSMON_CheckTargetRoom2(D2UnitStrc* pUnit, int nSkillId, int nArg)
 {
     D2SkillsTxt* pSkillsTxtRecord = SKILLS_GetSkillsTxtRecord(nSkillId);
     if (!pSkillsTxtRecord)
@@ -1651,7 +1651,7 @@ int __fastcall SKILLSMON_MissileLine(D2UnitStrc* pUnit, int nSkillId, int nSkill
     int nDy = nY - CLIENTS_GetUnitY(pUnit);
 // build: symbol ?SKILLS_ScaleUpDirection@* 0x004C5390
     SKILLS_ScaleUpDirection(&nDx, &nDy);
-    sub_004C53D0_ScaleDownDirection(&nDx, &nDy);
+    SKILLS_ScaleDownDirection(&nDx, &nDy);
     nX -= nDx * nCount / 2;
     nY -= nDy * nCount / 2;
 

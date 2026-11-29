@@ -115,7 +115,7 @@ enum D2C_Y09SkillConstants
     SKILLSFLAGINDEX_IMMEDIATE = 15,
 };
 
-extern unsigned int gdwBitMasks[]; // 0x006CE268
+extern const unsigned int gdwBitMasks[]; // 0x006CE268
 
 
 

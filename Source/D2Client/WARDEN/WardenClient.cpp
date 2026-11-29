@@ -88,7 +88,7 @@ extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
 
 
-int __stdcall sub_004F6480(D2GfxDataStrc* pContext, int nX, int nY, int nGamma, int nDrawMode, int nPalette); // 0x004F6480
+void __stdcall TEXTURE_CelDraw(D2GfxDataStrc* pData, int nXPos, int nYPos, unsigned int dwGamma, int eDrawMode, unsigned char* pPalette); // 0x004F6480
 
 void __cdecl GAME_ResetMouseState(); // 0x0044DA40
 
@@ -99,7 +99,7 @@ void __fastcall SCMD_RegisterMsgHandlers(void* hWnd, D2MsgHandlerEntryStrc* pTab
 
 
 
-void* __fastcall sub_0046E570_GetGfxEntry(D2UnitStrc* pUnit, int nMode); // 0x0046E570
+int __fastcall GFX_GetNodeValue(D2UnitStrc* pUnit, int nMode); // 0x0046E570
 
 void* __fastcall sub_0046E5A0_FindGfxNode(D2UnitStrc* pUnit, int nWeaponClassId, int nArg); // 0x0046E5A0
 
@@ -116,7 +116,7 @@ void __fastcall SELECT_SetSelectionRect(D2RectStrc* pRect); // 0x00467430
 
 D2TextBoxStrc* __fastcall TEXT_CreateTextBox(const Unicode* wszText, int nMode); // 0x004A05E0
 
-int __fastcall sub_004B9A00(int nSoundId, D2UnitStrc* pUnit, int nArg2, int nArg3, int nArg4); // 0x004B9A00
+int __fastcall SOUNDINST_PlaySound(int nSoundId, D2UnitStrc* pUnit, int nDelay, int nArg3, int nArg4); // 0x004B9A00
 
 void __fastcall SOUNDINST_ArmHint(int nKey, int nGroup, int nOffset, unsigned int nCount); // 0x004B9EF0
 
@@ -332,7 +332,6 @@ bool __fastcall CHAT_IsNarrowText(const Unicode* pText);                        
 int __stdcall CHAT_ParseChatCommand(char** ppText, char* pCode, char* szArgument);                  // 0x0047BAD0
 
 
-Unicode* __fastcall sub_00526700(Unicode* pDest, const Unicode* pSource);                                 // 0x00526700
 
 
 int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
@@ -913,11 +912,11 @@ void __fastcall WARDENCLIENT_OpenTextPanel(unsigned short nStringId, int bSide, 
         SCMD_RegisterMsgHandlers(WINDOW_GetWindow(), gaTextMsgHandlers, 7);
     }
 
-    const int nSoundId = sub_004E0650_GetStringSound(nStringId);
+    const int nSoundId = SOUNDINST_GetStringSound(nStringId);
     if (nSoundId)
     {
 // build: symbol ?CUNIT_GetPlayerUnit@* 0x00463DD0
-        gtTextState.hHintSound = sub_004B9A00(nSoundId, CUNIT_GetPlayerUnit(), 5, 0, 0);
+        gtTextState.hHintSound = SOUNDINST_PlaySound(nSoundId, CUNIT_GetPlayerUnit(), 5, 0, 0);
         gnHintId = nSoundId;
     }
 

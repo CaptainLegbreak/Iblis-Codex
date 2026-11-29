@@ -138,7 +138,7 @@ int __fastcall MISSILE_DoSkillWithTempTarget(void* pArg1, int nArg2, int nArg3, 
 
 
 
-void __stdcall sub_006488A0_SetDirection(D2DynamicPathStrc* pPath, int nDirection); // 0x006488A0
+void __stdcall PATH_SetDirection(D2DynamicPathStrc* pDynamicPath, unsigned char nDirection); // 0x006488A0
 
 typedef void (__fastcall* StatListRemoveCallback)(D2UnitStrc* pUnit, int nState, D2StatListStrc* pStatList);
 
@@ -163,7 +163,7 @@ void __fastcall SKILLS_HandleMoveSkillEnd(D2UnitStrc* pUnit, int nState, D2StatL
 
 void __stdcall D2COMMON_10475_PostStatToStatList(D2UnitStrc* pUnit, D2StatListStrc* pStatList, int bResetFlag); // 0x00626E10
 
-void __stdcall STATLIST_SetStat(D2StatListStrc* pStatList, int nStatId, int nValue, unsigned short nLayer); // 0x00627150
+void __stdcall STATLIST_SetStatIfListIsValid(D2StatListStrc* pStatList, int nStatId, int nValue, int nLayer); // 0x00627150
 
 
 void __fastcall SOUNDINST_StopSound(int nHandle); // 0x004BA840
@@ -180,14 +180,14 @@ extern CLIENTSKILLSTARTFN gpfnClientSkillStartFuncs[]; // 0x00727A90
 
 int __fastcall SPELLSEL_GetSkillMaxLevel(int nSkillId); // 0x004AA8B0
 
-int __fastcall sub_004B9A00(int nSoundId, D2UnitStrc* pUnit, int nArg2, int nArg3, int nArg4); // 0x004B9A00
+int __fastcall SOUNDINST_PlaySound(int nSoundId, D2UnitStrc* pUnit, int nDelay, int nArg3, int nArg4); // 0x004B9A00
 
 
 
 
 void __stdcall D2COMMON_10160_PathUpdateDirection(D2DynamicPathStrc* pDynamicPath, D2PathDirectionStrc tDirection); // 0x00648820
 
-void __stdcall D2COMMON_10170_PathSetTargetPos(D2DynamicPathStrc* pPath, int nX, int nY); // 0x00648AD0
+void __stdcall PATH_SetTargetPos(D2DynamicPathStrc* pDynamicPath, unsigned short nX, unsigned short nY); // 0x00648AD0
 
 
 extern const int gaSpiralOuterY[7]; // 0x006DADC0
@@ -205,7 +205,7 @@ extern const int gaSpiralInnerX[4]; // 0x006DAE48
 
 
 
-D2BallisticStrc* __fastcall sub_0046F060(D2UnitStrc* pUnit); // 0x0046F060
+D2GfxMotionStrc* __fastcall GFX_GetGfxMotion(D2UnitStrc* pUnit); // 0x0046F060
 
 D2MonStatsTxt* __fastcall DATATBLS_GetMonStatsTxtRecord(int nMonsterId); // 0x00451F80
 
@@ -235,7 +235,7 @@ typedef int (__fastcall* CLIENTSKILLDOFN)(D2UnitStrc* pUnit, int nSkillId, int n
 
 extern CLIENTSKILLDOFN gpfnClientSkillDoFuncs[]; // 0x00727BA8
 
-D2UnitStrc* __fastcall sub_004C5EB0_FindDestination(D2UnitStrc* pUnit, int nX, int nY, int nRange, int nArg5, int nUnitId, int nArg7); // 0x004C5EB0
+int __fastcall SKILLS_ScanFindUnit(D2UnitStrc* pUnit, int nX, int nY, int nRange, int nFlags, int nArg, int* pOut); // 0x004C5EB0
 
 void __fastcall SKILLS_SetMissileDirection(D2UnitStrc* pMissile, int nDirection); // 0x004C7470
 
@@ -265,9 +265,9 @@ extern "C" const char gszSkillsCppFile[]; // 0x006DAB88
 
 typedef int (__fastcall* ClientSkillDo)(D2UnitStrc*,int,int);
 
-extern int gnClientDoCount; // 0x00727DB0
+extern int gnClientSkillDoFuncs; // 0x00727DB0
 
-extern ClientSkillDo gaClientDo[]; // 0x00727BA8
+extern ClientSkillDo gpfnClientSkillDoFuncs[]; // 0x00727BA8
 
 D2UnitStrc* __fastcall SKILLS_FireMissileAtTarget(int,D2UnitStrc*,int,int,int,int,int,int); // 0x004C57B0
 
@@ -356,7 +356,7 @@ int __fastcall MISSILE_GetMaximum(int nA, int nB, int nUnused1, int nUnused2); /
 int __stdcall sub_00648390_AlwaysZero(int nUnused1, int nUnused2); // 0x00648390
 
 // 0x004C51D0
-int __cdecl sub_004C51D0_GetStatesTxtRecordCount()
+int __cdecl SKILLS_GetStatesTxtRecordCount()
 {
     return sgptDataTables->nStatesTxtRecordCount;
 }
@@ -389,7 +389,7 @@ inline D2SkillsTxt* SKILLS_GetSkillsTxtRecord(int nSkillId)
 }
 
 // 0x004C53D0
-void __fastcall sub_004C53D0_ScaleDownDirection(int* pX, int* pY)
+void __fastcall SKILLS_ScaleDownDirection(int* pX, int* pY)
 {
     int nY = *pY;
     int nX = -*pX;
@@ -1393,11 +1393,11 @@ static int __stdcall SKILLS_StartClientSkill(int nOwnerGUID, int nSkillLevel, D2
             const int nDirection = UNITS_GetHitClass(pUnit);
             UNITSND_GetAnimRate(pUnit, nDirection);
             const int nDelay = UNITSND_GetAnimRate(pUnit, nDirection) - 3;
-            sub_004B9A00(nSound, pUnit, nDelay, 0, 0);
+            SOUNDINST_PlaySound(nSound, pUnit, nDelay, 0, 0);
         }
         else
         {
-            sub_004B9A00(nSound, pUnit, 0, 0, 0);
+            SOUNDINST_PlaySound(nSound, pUnit, 0, 0, 0);
         }
     }
 
@@ -1409,7 +1409,7 @@ static int __stdcall SKILLS_StartClientSkill(int nOwnerGUID, int nSkillLevel, D2
             const int nDirection = UNITS_GetHitClass(pUnit);
             UNITSND_GetAnimRate(pUnit, nDirection);
             const int nRate = UNITSND_GetAnimRate(pUnit, nDirection);
-            sub_004B9A00(nSoundId, pUnit, nRate, 0, 0);
+            SOUNDINST_PlaySound(nSoundId, pUnit, nRate, 0, 0);
         }
     }
 
@@ -1422,11 +1422,11 @@ static int __stdcall SKILLS_StartClientSkill(int nOwnerGUID, int nSkillLevel, D2
             const int nDirection = UNITS_GetHitClass(pUnit);
             UNITSND_GetAnimRate(pUnit, nDirection);
             const int nDelay = UNITSND_GetAnimRate(pUnit, nDirection) - 3;
-            sub_004B9A00(nClassSound, pUnit, nDelay, 0, 0);
+            SOUNDINST_PlaySound(nClassSound, pUnit, nDelay, 0, 0);
         }
         else
         {
-            sub_004B9A00(nClassSound, pUnit, 0, 0, 0);
+            SOUNDINST_PlaySound(nClassSound, pUnit, 0, 0, 0);
         }
     }
 
@@ -1580,7 +1580,7 @@ int __fastcall SKILLS_DoClientSkill(D2UnitStrc* unit,int skillId,int skillLevel,
 {
  D2SkillsTxt* skill=GetSkillRecord(skillId);
  if(!skill)return 0;
- if(skill->clientDo<0 || skill->clientDo>=gnClientDoCount)return 0;
+ if(skill->clientDo<0 || skill->clientDo>=gnClientSkillDoFuncs)return 0;
  int result=0;
  if(skill->wAuraFunc>0){
   int x=0,y=0,targetX=0,targetY=0;
@@ -1602,8 +1602,8 @@ int __fastcall SKILLS_DoClientSkill(D2UnitStrc* unit,int skillId,int skillLevel,
  }
  int index=skill->clientDo;
  if(mode && skill->clientDoSecondary>1)index=skill->clientDoSecondary;
- if(index>=0 && index<gnClientDoCount && gaClientDo[index]){
-  if(gaClientDo[index](unit,skillId,skillLevel))result=1;
+ if(index>=0 && index<gnClientSkillDoFuncs && gpfnClientSkillDoFuncs[index]){
+  if(gpfnClientSkillDoFuncs[index](unit,skillId,skillLevel))result=1;
  }else{
   if(unit)unit->dwFlags|=0x40;
   result=1;
@@ -1611,10 +1611,10 @@ int __fastcall SKILLS_DoClientSkill(D2UnitStrc* unit,int skillId,int skillLevel,
  void* resource=SKILLS_SwapSkillListLight(unit,0);
  if(resource)DLIGHTMAP_ReleaseLight(resource);
  if(!result)return 0;
- if(skill->wDoSound>0)sub_004B9A00(skill->wDoSound,unit,0,0,0);
+ if(skill->wDoSound>0)SOUNDINST_PlaySound(skill->wDoSound,unit,0,0,0);
  if(skill->wTgtSound>0){
   D2UnitStrc* target=CUNIT_GetPathTargetUnit(unit);
-  if(target)sub_004B9A00(skill->wTgtSound,target,0,0,0);
+  if(target)SOUNDINST_PlaySound(skill->wTgtSound,target,0,0,0);
  }
  if(skill->wTgtOverlay>0){
   D2UnitStrc* target=CUNIT_GetPathTargetUnit(unit);
@@ -1667,7 +1667,7 @@ void __fastcall SKILLS_DoSkillPrgFunc(D2UnitStrc* pUnit, D2UnitStrc* pTarget, in
     }
     else if (nX && nY)
     {
-        D2COMMON_10170_PathSetTargetPos(pUnit->pDynamicPath, nX, nY);
+        PATH_SetTargetPos(pUnit->pDynamicPath, nX, nY);
         pUnit->dwInitSeed = nMode;
     }
 
@@ -1683,7 +1683,7 @@ void __fastcall SKILLS_DoSkillPrgFunc(D2UnitStrc* pUnit, D2UnitStrc* pTarget, in
     {
         if (pSkillsTxtRecord->wDoSound > 0)
         {
-            sub_004B9A00(pSkillsTxtRecord->wDoSound, pUnit, 0, 0, 0);
+            SOUNDINST_PlaySound(pSkillsTxtRecord->wDoSound, pUnit, 0, 0, 0);
         }
 
         if (pSkillsTxtRecord->wTgtSound > 0)
@@ -1691,7 +1691,7 @@ void __fastcall SKILLS_DoSkillPrgFunc(D2UnitStrc* pUnit, D2UnitStrc* pTarget, in
             D2UnitStrc* pCurrentTarget = CUNIT_GetPathTargetUnit(pUnit);
             if (pCurrentTarget)
             {
-                sub_004B9A00(pSkillsTxtRecord->wTgtSound, pCurrentTarget, 0, 0, 0);
+                SOUNDINST_PlaySound(pSkillsTxtRecord->wTgtSound, pCurrentTarget, 0, 0, 0);
             }
         }
 
@@ -1708,7 +1708,7 @@ void __fastcall SKILLS_DoSkillPrgFunc(D2UnitStrc* pUnit, D2UnitStrc* pTarget, in
     UNITS_SetTargetUnitForDynamicUnit(pUnit, pOldTarget);
     if (bHasTargetPos && !pOldTarget)
     {
-        D2COMMON_10170_PathSetTargetPos(pUnit->pDynamicPath, nTargetX, nTargetY);
+        PATH_SetTargetPos(pUnit->pDynamicPath, nTargetX, nTargetY);
     }
 
     pUnit->dwInitSeed = nOldValue;
@@ -1763,7 +1763,7 @@ void __fastcall SKILLS_DoSkill(D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nSkil
     }
     else if (nX && nY)
     {
-        D2COMMON_10170_PathSetTargetPos(pUnit->pDynamicPath, nX, nY);
+        PATH_SetTargetPos(pUnit->pDynamicPath, nX, nY);
     }
 
     const int nOldValue = pUnit->dwInitSeed;
@@ -1813,7 +1813,7 @@ void __fastcall SKILLS_DoSkill(D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nSkil
             {
                 if (pSkillsTxtRecord->wDoSound > 0)
                 {
-                    sub_004B9A00(pSkillsTxtRecord->wDoSound, pUnit, 0, 0, 0);
+                    SOUNDINST_PlaySound(pSkillsTxtRecord->wDoSound, pUnit, 0, 0, 0);
                 }
 
                 if (pSkillsTxtRecord->wTgtSound > 0)
@@ -1821,7 +1821,7 @@ void __fastcall SKILLS_DoSkill(D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nSkil
                     D2UnitStrc* pCurrentTarget = CUNIT_GetPathTargetUnit(pUnit);
                     if (pCurrentTarget)
                     {
-                        sub_004B9A00(pSkillsTxtRecord->wTgtSound, pCurrentTarget, 0, 0, 0);
+                        SOUNDINST_PlaySound(pSkillsTxtRecord->wTgtSound, pCurrentTarget, 0, 0, 0);
                     }
                 }
 
@@ -1844,7 +1844,7 @@ void __fastcall SKILLS_DoSkill(D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nSkil
     UNITS_SetTargetUnitForDynamicUnit(pUnit, pOldTarget);
     if (bHasTargetPos)
     {
-        D2COMMON_10170_PathSetTargetPos(pUnit->pDynamicPath, nTargetX, nTargetY);
+        PATH_SetTargetPos(pUnit->pDynamicPath, nTargetX, nTargetY);
     }
 
     if (nX && !nY)
@@ -1923,7 +1923,7 @@ int __fastcall SKILLS_StartSkillAtPos(D2UnitStrc* pUnit, D2ClientSkillArgsStrc* 
         SKILLS_SwapDualWieldSkill(pArgs, pUnit);
     }
 
-    D2COMMON_10170_PathSetTargetPos(pUnit->pDynamicPath, nX, nY);
+    PATH_SetTargetPos(pUnit->pDynamicPath, nX, nY);
 // build: symbol ?UNITS_UpdateDirectionAndSpeed@* 0x00621C00
     UNITS_UpdateDirectionAndSpeed(pUnit, nX, nY);
     D2MonStatsTxt* pMonStatsTxtRecord = NULL;
@@ -2119,7 +2119,7 @@ D2UnitStrc* __fastcall SKILLS_CreateTargetedMissile(D2UnitStrc* pUnit, int nMiss
 // 0x004C7470
 void __fastcall SKILLS_SetMissileDirection(D2UnitStrc* pMissile, int nDirection)
 {
-    sub_006488A0_SetDirection(pMissile->pDynamicPath, nDirection);
+    PATH_SetDirection(pMissile->pDynamicPath, nDirection);
 }
 
 static inline unsigned int SEED_RollLimitedRandomNumberInline(D2SeedStrc* pSeed, int nMax)
@@ -2415,7 +2415,7 @@ void __fastcall SKILLS_ApplyClientSkillCalc(D2UnitStrc* pUnit, int nValue)
     if (pStatList)
     {
         D2COMMON_10475_PostStatToStatList(pUnit, pStatList, 1);
-        STATLIST_SetStat(pStatList, STAT_ATTACKRATE, nValue, 0);
+        STATLIST_SetStatIfListIsValid(pStatList, STAT_ATTACKRATE, nValue, 0);
         UnitUpdateAnimRateAndVel(pUnit, ".\\SKILLS\\Skills.cpp", 0x9E5);
     }
 }
@@ -2503,7 +2503,7 @@ int __fastcall SKILLS_LeapToTarget(D2UnitStrc* pUnit, int nSkillId, int nSkillLe
 {
     if ((pUnit->dwSeqFrame & ~0xFF) < 0x600)
     {
-        sub_004B9A00(UNITSND_GetDirectionRate(pUnit, UNITS_GetHitClass(pUnit)), pUnit, 4, 0, 0);
+        SOUNDINST_PlaySound(UNITSND_GetDirectionRate(pUnit, UNITS_GetHitClass(pUnit)), pUnit, 4, 0, 0);
         D2UnitStrc* pTarget = CUNIT_GetPathTargetUnit(pUnit);
         if (pTarget && pUnit->pDynamicPath)
         {
@@ -2518,7 +2518,7 @@ int __fastcall SKILLS_LeapToTarget(D2UnitStrc* pUnit, int nSkillId, int nSkillLe
     {
         nUnitId = pTarget->dwUnitId;
     }
-    D2UnitStrc* pDest = sub_004C5EB0_FindDestination(pUnit, 0, 0, 3, 0, nUnitId, 0);
+    D2UnitStrc* pDest = SKILLS_ScanFindUnit(pUnit, 0, 0, 3, 0, nUnitId, 0);
     if (pDest && pUnit->pDynamicPath)
     {
         PATH_SetDirectionToPoint(pUnit->pDynamicPath, CLIENTS_GetUnitX(pDest), CLIENTS_GetUnitY(pDest), 0);
@@ -2719,9 +2719,9 @@ inline int UNITS_GetYInline(D2UnitStrc* pUnit)
     }
 }
 
-static inline D2UnitStrc* sub_004C9D50_FindDestinationById(D2UnitStrc* pUnit, int nUnitId)
+static inline D2UnitStrc* SKILLS_FindDestinationById(D2UnitStrc* pUnit, int nUnitId)
 {
-    return sub_004C5EB0_FindDestination(pUnit, 0, 0, 3, 3, nUnitId, 0);
+    return SKILLS_ScanFindUnit(pUnit, 0, 0, 3, 3, nUnitId, 0);
 }
 
 

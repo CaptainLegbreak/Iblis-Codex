@@ -468,7 +468,7 @@ int __fastcall SCMD_GetLevelLight(D2ActiveRoomStrc* pRoom, unsigned char* pRed, 
 }
 
 // 0x0046BFD0
-void __fastcall sub_0046BFD0_StartTimer(int nDelay)
+void __fastcall VIEW_StartTimerDelay(int nDelay)
 {
     if (nDelay > 0 && gnTimerEnd == 0)
     {

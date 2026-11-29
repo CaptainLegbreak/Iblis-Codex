@@ -84,7 +84,7 @@ extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
 
-int __stdcall sub_004F6480(D2GfxDataStrc* pContext, int nX, int nY, int nGamma, int nDrawMode, int nPalette); // 0x004F6480
+void __stdcall TEXTURE_CelDraw(D2GfxDataStrc* pData, int nXPos, int nYPos, unsigned int dwGamma, int eDrawMode, unsigned char* pPalette); // 0x004F6480
 
 
 
@@ -164,7 +164,7 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(); // 0x00
 
 int __fastcall SEED_RollInRange(D2SeedStrc* pSeed, int nOffset, int nRange); // 0x00472280
 
-int __fastcall sub_004B9A00(int nSoundId, int nArg1, int nArg2, int nArg3, int nArg4); // 0x004B9A00
+int __fastcall SOUNDINST_PlaySound(int nSoundId, D2UnitStrc* pUnit, int nDelay, int nArg3, int nArg4); // 0x004B9A00
 
 
 
@@ -318,7 +318,7 @@ void __fastcall D2Win_10178_CopyGammaTable(unsigned char (*pRows)[0x100]); // 0x
 
 
 
-extern unsigned char** gppRampTable_007B954C; // 0x007B954C
+extern void* gppRampTable; // 0x007B954C
 
 // 0x00475C30
 void __fastcall VIEW_FreeIfSet(void* pMemory)
@@ -335,13 +335,13 @@ void __cdecl DLIGHTMAP_BuildLerpTables()
     D2_ASSERT(!gppLerpRows, 0xCA);
     D2_ASSERT(!gpLerpTable16, 0xCB);
     D2_ASSERT(!gpLerpTable32, 0xCC);
-    D2_ASSERT(!gppRampTable_007B954C, 0xCD);
+    D2_ASSERT(!gppRampTable, 0xCD);
     D2_ASSERT(!gpLerpTable40, 0xCE);
     D2Win_10178_CopyGammaTable(gabRowTable);
     gppLerpRows = GFX_BuildLerpRowTable(0x20, 8);
     gpLerpTable16 = GFX_BuildLerpTable(0x20, 0x10);
     gpLerpTable32 = GFX_BuildLerpTable(0x20, 0x20);
-    gppRampTable_007B954C = SCMD_BuildRampTable(0x20, 0x20);
+    gppRampTable = SCMD_BuildRampTable(0x20, 0x20);
     gpLerpTable40 = GFX_BuildLerpTable(0x20, 0x28);
 }
 
@@ -494,11 +494,11 @@ void __fastcall VIEW_PrepareSceneLighting(D2ViewStrc* pView)
 
     if (pView->tGrid.dwFlags & gdwBitMasks[0])
     {
-        sub_004DF480_UpdateAllTileLights(pView);
+        WALL2_UpdateAllTileLights(pView);
     }
 // build: symbol ?WALL2_UpdateView@* 0x004DED10
     WALL2_UpdateView(pView);
-    sub_00473C00_DrawWeatherLayers();
+    GFX_DrawWeatherLayers();
     if (pView->tGrid.dwFlags & gdwBitMasks[3])
     {
         pView->sub_004DF510_DrawCellNodes();
@@ -615,7 +615,7 @@ static void VIEW_UpdateShakeSound(int nIntensity)
 
     if (nVolume && !ghShakeSound)
     {
-        ghShakeSound = sub_004B9A00(0x1C4, 0, 0, 0, 0);
+        ghShakeSound = SOUNDINST_PlaySound(0x1C4, 0, 0, 0, 0);
         if (!ghShakeSound)
         {
             return;

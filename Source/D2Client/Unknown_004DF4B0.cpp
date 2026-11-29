@@ -163,7 +163,7 @@ static inline D2MissilesTxt* DATATBLS_GetMissilesTxtRecord_Inline(int nMissileId
 }
 
 // 0x004E3170
-void __fastcall sub_004E3170_SetMissileFrames(D2UnitStrc* pMissile, int nDivisor)
+void __fastcall SKILLS_SetMissileFrames(D2UnitStrc* pMissile, int nDivisor)
 {
     if (pMissile && pMissile->dwUnitType == UNIT_MISSILE && nDivisor)
     {

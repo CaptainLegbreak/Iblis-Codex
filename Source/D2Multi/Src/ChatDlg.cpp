@@ -284,7 +284,7 @@ void __cdecl CHATDLG_CreateControls(); // 0x0043EB30
 
 extern "C" void __fastcall BUTTON_SetIsPressed(D2WinButtonStrc* pButton, int bIsPressed); // 0x005009A0
 
-Unicode* __fastcall D2Win_10196(D2WinTextBoxStrc* pTextBox, int nLineNum, int nColumnNum); // 0x004FBB90
+Unicode* __fastcall TEXTBOX_GetLineText(D2WinTextBoxStrc* pTextBox, int nLineNum, int nColumnNum); // 0x004FBB90
 
 
 D2WinControlStrc* gbSelectActive; // 0x0077BD00
@@ -355,7 +355,7 @@ extern unsigned char gnSelectModeB; // 0x0070CD63
 extern unsigned char gnSelectModeA; // 0x0070CD62
 
 
-void __fastcall D2Win_10198(D2WinControlStrc* pControl, const Unicode* pText, int nColor, int nA, int nB); // 0x004FCC40
+void __fastcall TEXTBOX_AddLines(D2WinControlStrc* pControl, const Unicode* pText, int nColor, int nA, int nB); // 0x004FCC40
 
 extern "C" const char gszDash[]; // 0x006CCA2C
 
@@ -402,11 +402,11 @@ struct UnicodeChar;
 
 int __stdcall CONTROL_SetActiveList(D2WinControlStrc* pControl, int nArg); // 0x004FA470
 
-void __fastcall D2Win_10204(D2WinControlStrc* pList, int nValue); // 0x004FC720
+void __fastcall TEXTBOX_SetScrollPageStep(D2WinControlStrc* pList, int nValue); // 0x004FC720
 
 void __fastcall TEXTBOX_SetLineGaps(D2WinControlStrc* pList, int nA, int nB); // 0x004FB740
 
-void __fastcall D2Win_10060(D2WinControlStrc* pList, int nColumn, int nValue); // 0x004FBCD0
+void __fastcall TEXTBOX_SetColumnAlign(D2WinControlStrc* pList, int nColumn, int nValue); // 0x004FBCD0
 
 void __cdecl CHATDLG_ClearLadderList(); // 0x0043F0E0
 
@@ -464,9 +464,9 @@ extern "C" char* __cdecl strcat(char* szDest, const char* szSource);
 
 void __fastcall CHATDLG_CopyName(char* szName);                                                   // 0x00443F50
 
-void __fastcall D2Win_10197(D2WinControlStrc* pControl, int nRow);                                // 0x004FB870
+void __fastcall TEXTBOX_ClearLineText(D2WinControlStrc* pControl, int nRow);                                // 0x004FB870
 
-int __fastcall D2Win_10188(D2WinTextBoxStrc* pTextBox, int nLineNum, int nColor); // 0x004FBDE0
+int __fastcall TEXTBOX_SetLineColor(D2WinTextBoxStrc* pTextBox, int nLineNum, int nColor); // 0x004FBDE0
 
 const char* __stdcall D2COMP_GetCharTitle(int nA, int nB, int nC, int nD);                                         // 0x005068A0
 
@@ -655,7 +655,7 @@ struct D2LaunchGameRecStrc;
 
 struct D2GameDetailsStrc;
 
-const Unicode* __fastcall D2Win_10048(D2WinControlStrc* pControl); // 0x004FBB30
+const Unicode* __fastcall TEXTBOX_GetSelectedText(D2WinControlStrc* pControl); // 0x004FBB30
 
 
 
@@ -2441,7 +2441,7 @@ void __cdecl CHATDLG_ClearLadderList()
     Unicode wszText[2] = { Unicode(0), Unicode(0) };
     sprintf(szText, gszDash);
     Unicode::win2Unicode(wszText, szText, 2);
-    D2Win_10198(gbSelectActive, wszText, gnColor, 4, 0);
+    TEXTBOX_AddLines(gbSelectActive, wszText, gnColor, 4, 0);
     TEXTBOX_SetCurrentLine(static_cast<D2WinTextBoxStrc*>(gbSelectActive), 0);
     gnSelection = -2;
 }
@@ -3124,7 +3124,7 @@ int __cdecl CHATDLG_FindDashLine()
 
     for (; nLine < nEnd; ++nLine)
     {
-        const Unicode* pText = D2Win_10196(static_cast<D2WinTextBoxStrc*>(gbSelectActive), nLine, 0);
+        const Unicode* pText = TEXTBOX_GetLineText(static_cast<D2WinTextBoxStrc*>(gbSelectActive), nLine, 0);
         UNICODE_ToAscii(szText, pText, 0x100);
         if (!strcmp(szText, "-"))
         {
@@ -3228,8 +3228,8 @@ void __fastcall CHATDLG_FillLadderList(int nStart, int nCount, int nNameLength, 
         const int nLevel = (dwFlags >> 16) & 0xFF;
         const int nColor = !strcmp(pEntry->szName, gszSelectName) ? 0 : ((dwFlags & 0x10) ? 5 : 4);
 
-        D2Win_10197(gbSelectActive, i);
-        D2Win_10188(static_cast<D2WinTextBoxStrc*>(gbSelectActive), i, nColor);
+        TEXTBOX_ClearLineText(gbSelectActive, i);
+        TEXTBOX_SetLineColor(static_cast<D2WinTextBoxStrc*>(gbSelectActive), i, nColor);
 
         _itoa(i + 1, szNumber, 10);
         sub_004FCD40_SetCell(gbSelectActive, szNumber, i, 0);
@@ -3249,7 +3249,7 @@ void __fastcall CHATDLG_FillLadderList(int nStart, int nCount, int nNameLength, 
 
         Unicode wszDate[256];
         STR_GroupUint64DigitsWithSuffix(wszDate, pEntry->nA, pEntry->nB, 0xFF);
-        D2Win_10058(gbSelectActive, wszDate, i, 4);
+        TEXTBOX_SetColumnText(gbSelectActive, wszDate, i, 4);
 
         pEntry = (D2LadderEntryStrc*)((char*)pEntry + nNameLength + 0xC);
     }
@@ -3271,17 +3271,17 @@ void __cdecl CHATDLG_CreateClassScreen()
     pControl = CHATDLG_CreateControl(0x6A);
     TEXTBOX_AddText(pControl, D2LANG_GetStringFromTblIndex(0xFD9));
     gbSelectActive = CHATDLG_CreateControl(0x6C);
-    D2Win_10204(gbSelectActive, 0x10);
+    TEXTBOX_SetScrollPageStep(gbSelectActive, 0x10);
     sub_004FBC20(gbSelectActive, 5);
     TEXTBOX_SetLineGaps(gbSelectActive, 0, -6);
     sub_004FBC80(gbSelectActive, 0, 0);
-    D2Win_10060(gbSelectActive, 0, 0x10);
+    TEXTBOX_SetColumnAlign(gbSelectActive, 0, 0x10);
     sub_004FBC80(gbSelectActive, 1, 0x23);
     sub_004FBC80(gbSelectActive, 2, 0xA5);
     sub_004FBC80(gbSelectActive, 3, 0xC3);
-    D2Win_10060(gbSelectActive, 3, 0x10);
+    TEXTBOX_SetColumnAlign(gbSelectActive, 3, 0x10);
     sub_004FBC80(gbSelectActive, 4, 0xDC);
-    D2Win_10060(gbSelectActive, 4, 0x10);
+    TEXTBOX_SetColumnAlign(gbSelectActive, 4, 0x10);
     CHATDLG_ClearLadderList();
     pControl = CHATDLG_CreateControl(0x80);
     TIMER_DisableSpaceKey(pControl);
@@ -3750,7 +3750,7 @@ int __stdcall CHATDLG_ListClick(D2ListMessage00441320Strc* pMsg)
         break;
     }
 
-    const Unicode* pText = D2Win_10048(gpChannelListBox);
+    const Unicode* pText = TEXTBOX_GetSelectedText(gpChannelListBox);
     if (!pText)
     {
         return 0;
@@ -4622,9 +4622,9 @@ void __fastcall CHATDLG_HandleGameListReply(D2LaunchReplyStrc* pReply)
 }
 
 
-int __fastcall D2Win_10061(D2WinControlStrc* pControl); // 0x004FBD20
+int __fastcall TEXTBOX_GetLineCount(D2WinControlStrc* pControl); // 0x004FBD20
 
-int __fastcall D2Win_10057(D2WinControlStrc* pControl, const char* szText, int nLineNum, int nColumn); // 0x004FCD40
+int __fastcall TEXTBOX_SetColumnTextA(D2WinControlStrc* pControl, const char* szText, int nLineNum, int nColumn); // 0x004FCD40
 
 
 
@@ -4645,7 +4645,7 @@ void __cdecl CHATDLG_FillGameListControl()
     if (!gpGameList)
         return;
 
-    const Unicode* pSel = D2Win_10048(gpGameList);
+    const Unicode* pSel = TEXTBOX_GetSelectedText(gpGameList);
     int bHaveSel = 0;
     if (pSel)
     {
@@ -4665,11 +4665,11 @@ void __cdecl CHATDLG_FillGameListControl()
     for (int i = 0; i < gnLastGameCount; ++i)
     {
         TEXTBOX_AddAnsiText(gpGameList, gaGames[i].szName);
-        int nRow = D2Win_10061(gpGameList);
+        int nRow = TEXTBOX_GetLineCount(gpGameList);
         if (!bNoNumbers)
         {
             _itoa(*(unsigned short*)gaGames[i].wValue0x31, szNumber, 10);
-            D2Win_10057(gpGameList, szNumber, nRow, 1);
+            TEXTBOX_SetColumnTextA(gpGameList, szNumber, nRow, 1);
         }
     }
 
@@ -4752,7 +4752,7 @@ static int __stdcall CHATDLG_OnGameListEvent(SMSGHANDLER_PARAMS* pMsg)
 
         if (MCPCONNECT_QueryAddress())
         {
-            const Unicode* pText = D2Win_10048(gpGameList);
+            const Unicode* pText = TEXTBOX_GetSelectedText(gpGameList);
             if (pText)
             {
                 char szText[0x100];

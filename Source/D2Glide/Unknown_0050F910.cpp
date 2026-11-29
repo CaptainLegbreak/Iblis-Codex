@@ -43,7 +43,7 @@ extern "C" __declspec(dllimport) void __stdcall BinkNextFrame(D2BinkStrc* pBink)
 extern "C" __declspec(dllimport) int __stdcall BinkCopyToBuffer(D2BinkStrc* pBink, void* pDest, int nDestPitch, unsigned int nDestHeight, unsigned int nDestX, unsigned int nDestY, unsigned int nFlags); // 0x006CC5C0
 extern "C" __declspec(dllimport) int __stdcall BinkDoFrame(D2BinkStrc* pBink); // 0x006CC5C4
 extern D2CriticalSectionStrc* gpRenderCriticalSection; // 0x007C9134
-extern int gbSurfaceActive_007C9140; // 0x007C9140
+extern void* ghRenderWindow; // 0x007C9140
 
 extern int gnRenderHeight; // 0x007C913C
 
@@ -68,7 +68,7 @@ unsigned long gdwGlideBinkAbortTick; // 0x00880C1C
 // 0x0050FD10
 void __cdecl GLIDE_DrawVideoFrame()
 {
-    if (!gbSurfaceActive_007C9140)
+    if (!ghRenderWindow)
         return;
     BinkDoFrame(gpGlideBink);
     D2_ASSERT(gpRenderCriticalSection, 0x39);

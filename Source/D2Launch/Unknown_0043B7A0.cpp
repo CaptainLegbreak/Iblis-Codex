@@ -108,7 +108,7 @@ int __fastcall CHARSEL_InitFuncTable(D2ConfigStrc* pRecord)
 void __cdecl CHARSEL_ClearFuncTable()
 {
     gpFuncTable = 0;
-    sub_00518C20_DeleteQueueLock();
+    BNCLIENT_DeleteQueueLock();
 }
 
 // 0x0043B810
@@ -124,7 +124,7 @@ void __cdecl CHARSEL_ClearCancelled()
 }
 
 // 0x0043B830
-int __cdecl sub_0043B830_IsCancelled()
+int __cdecl CHARSEL_IsCancelled()
 {
     return gfCharSelCancelled;
 }
@@ -469,7 +469,7 @@ static void CHARSEL_ReportStatus(int nCode, int nArg)
 }
 
 // 0x0043BF60
-int __cdecl sub_0043BF60_ConnectToBattleNet()
+int __cdecl CHARSEL_ConnectToBattleNet()
 {
     if (!gpFuncTable)
     {

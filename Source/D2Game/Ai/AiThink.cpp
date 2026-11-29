@@ -534,14 +534,6 @@ int __fastcall AITHINK_HandleMonsterAiPreActions(D2GameStrc* pGame, D2UnitStrc* 
 
 struct D2AiCallback11ArgStrc;
 
-struct D2AiCallback11ArgStrc
-{
-    D2UnitStrc* pTarget;
-    int nDistance;
-    D2UnitStrc* unk0x08;
-    int unk0x0C[7];
-};
-
 // 0x005B13E0
 int __fastcall AITHINK_HandleMonsterAiPreActions(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam)
 {
@@ -592,7 +584,7 @@ int __fastcall AITHINK_HandleMonsterAiPreActions(D2GameStrc* pGame, D2UnitStrc* 
     D2AiCallback11ArgStrc arg;
     arg.pTarget = 0;
     arg.nDistance = 0x7FFFFFFF;
-    arg.unk0x08 = pTarget;
+    arg.pExcludedUnit = pTarget;
     AIUTIL_FindTargetWithCallback(pGame, pUnit, &arg, 0, 11);
 
     if (!arg.pTarget)

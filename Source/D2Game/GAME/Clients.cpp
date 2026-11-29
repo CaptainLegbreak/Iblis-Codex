@@ -461,7 +461,6 @@ extern int gnArrowQuiverItemId; // 0x00883EA0
 
 #define UNIT_MONSTER 1
 
-#define NPCREC_FIELD(type, cursor, offset) (*(type*)((cursor) + (offset) - 0x2C))
 
 extern "C" const char szSUnitProxyCppFile[]; // 0x006E0A30
 
@@ -2878,7 +2877,7 @@ D2PacketDataStrc* __fastcall CLIENTS_PacketDataList_GetHead(D2ClientStrc* pClien
 }
 
 // 0x00539300
-extern "C" __declspec(dllexport) void __fastcall CLIENTS_GetCharSaveTransactionToken(D2ClientStrc* pClient, int* pToken)
+void __fastcall CLIENTS_GetCharSaveTransactionToken(D2ClientStrc* pClient, int* pToken)
 {
     *pToken = pClient->nCharSaveTransactionToken;
 }

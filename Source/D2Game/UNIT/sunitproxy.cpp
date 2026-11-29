@@ -57,12 +57,7 @@ void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char
 
 extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize); // 0x006829C0
 
-struct D2NpcVendorChainStrc
-{
-    int dwGUID;
-    int unk0x04;
-    D2NpcVendorChainStrc* pNext;
-};
+#include "D2NpcVendorChain.h"
 
 
 struct D2NpcTradeStrc
@@ -122,7 +117,7 @@ static void SUNITPROXY_InitializeItemCache(D2GameStrc* pGame, D2UnitProxyStrc* p
 
 extern D2DataTablesStrc* sgptDataTables; // 0x00744304
 
-extern unsigned int gdwBitMasks[]; // 0x006CE268
+extern const unsigned int gdwBitMasks[]; // 0x006CE268
 
 extern int gnNpcConfigCount; // 0x00731184
 extern D2NpcConfigStrc gaNpcConfig[]; // 0x00731188

@@ -422,7 +422,7 @@ int __fastcall D2Win_10058_0(D2WinTextBoxStrc* pTextBox, const Unicode* pText, i
 }
 
 // 0x004FB870
-void __fastcall D2Win_10197(D2WinTextBoxStrc* pTextBox, int nLineNum)
+void __fastcall TEXTBOX_ClearLineText(D2WinTextBoxStrc* pTextBox, int nLineNum)
 {
     D2_ASSERT(pTextBox, 0x21D);
     D2_ASSERT(pTextBox->eType == D2WIN_TEXTBOX, 0x21E);
@@ -472,7 +472,7 @@ int __fastcall TEXTBOX_GetCurrentLine(D2WinTextBoxStrc* ptTextData)
 }
 
 // 0x004FB990
-int __fastcall D2Win_10049(D2WinTextBoxStrc* ptTextData)
+int __fastcall TEXTBOX_GetSelection(D2WinTextBoxStrc* ptTextData)
 {
     D2_ASSERT(ptTextData, 0x256);
     D2_ASSERT(ptTextData->eType == D2WIN_TEXTBOX, 0x257);
@@ -536,7 +536,7 @@ int __fastcall TEXTBOX_GetVisibleLineCount(D2WinTextBoxStrc* ptTextData)
 }
 
 // 0x004FBB30
-void* __fastcall D2Win_10048(D2WinTextBoxStrc* pTextBox)
+void* __fastcall TEXTBOX_GetSelectedText(D2WinTextBoxStrc* pTextBox)
 {
     D2_ASSERT(pTextBox, 0x2A6);
     D2_ASSERT(pTextBox->eType == 4, 0x2A7);
@@ -556,7 +556,7 @@ void* __fastcall D2Win_10048(D2WinTextBoxStrc* pTextBox)
 }
 
 // 0x004FBB90
-Unicode* __fastcall D2Win_10196(D2WinTextBoxStrc* pTextBox, int nLineNum, int nColumnNum)
+Unicode* __fastcall TEXTBOX_GetLineText(D2WinTextBoxStrc* pTextBox, int nLineNum, int nColumnNum)
 {
     D2_ASSERT(pTextBox, 0x2C2);
     D2_ASSERT(pTextBox->eType == D2WIN_TEXTBOX, 0x2C3);
@@ -583,7 +583,7 @@ Unicode* __fastcall D2Win_10196(D2WinTextBoxStrc* pTextBox, int nLineNum, int nC
 }
 
 // 0x004FBC20
-void __fastcall D2Win_10056(D2WinTextBoxStrc* pTextBox, int nNumColumns)
+void __fastcall TEXTBOX_SetColumnCount(D2WinTextBoxStrc* pTextBox, int nNumColumns)
 {
     D2_ASSERT(pTextBox, 0x2DD);
     D2_ASSERT(pTextBox->eType == D2WIN_TEXTBOX, 0x2DE);
@@ -599,7 +599,7 @@ void __fastcall D2Win_10056(D2WinTextBoxStrc* pTextBox, int nNumColumns)
 }
 
 // 0x004FBC80
-void __fastcall D2Win_10059(D2WinTextBoxStrc* pTextBox, int nColumn, int nOffset)
+void __fastcall TEXTBOX_SetColumnOffset(D2WinTextBoxStrc* pTextBox, int nColumn, int nOffset)
 {
     D2_ASSERT(pTextBox, 0x2EF);
     D2_ASSERT(pTextBox->eType == 4, 0x2F0);
@@ -608,7 +608,7 @@ void __fastcall D2Win_10059(D2WinTextBoxStrc* pTextBox, int nColumn, int nOffset
 }
 
 // 0x004FBCD0
-void __fastcall D2Win_10060(D2WinTextBoxStrc* ptTextData, int nColumn, int nAlignFlags)
+void __fastcall TEXTBOX_SetColumnAlign(D2WinTextBoxStrc* ptTextData, int nColumn, int nAlignFlags)
 {
     D2_ASSERT(ptTextData, 0x2FC);
     D2_ASSERT(ptTextData->eType == 4, 0x2FD);
@@ -617,7 +617,7 @@ void __fastcall D2Win_10060(D2WinTextBoxStrc* ptTextData, int nColumn, int nAlig
 }
 
 // 0x004FBD20
-int __fastcall D2Win_10061(D2WinTextBoxStrc* ptTextData)
+int __fastcall TEXTBOX_GetLineCount(D2WinTextBoxStrc* ptTextData)
 {
     D2_ASSERT(ptTextData, 0x309);
     D2_ASSERT(ptTextData->eType == D2WIN_TEXTBOX, 0x30A);
@@ -637,7 +637,7 @@ int __fastcall D2Win_10061(D2WinTextBoxStrc* ptTextData)
 }
 
 // 0x004FBD70
-void __fastcall D2Win_10187(D2WinControlStrc* pControl, int bSet)
+void __fastcall TEXTBOX_SetVisible(D2WinControlStrc* pControl, int bSet)
 {
     CONTROL_SetVisible(pControl, bSet);
     D2_ASSERT(pControl, 0x320);
@@ -656,7 +656,7 @@ void __cdecl TEXTBOX_AssertUnsupported()
 }
 
 // 0x004FBDE0
-int __fastcall D2Win_10188(D2WinTextBoxStrc* pTextBox, int nLineNum, int nColor)
+int __fastcall TEXTBOX_SetLineColor(D2WinTextBoxStrc* pTextBox, int nLineNum, int nColor)
 {
     D2_ASSERT(pTextBox, 0x368);
     D2_ASSERT(pTextBox->eType == D2WIN_TEXTBOX, 0x369);
@@ -1067,7 +1067,7 @@ extern "C" int __fastcall D2Win_10190(D2WinTextBoxStrc* ptTextData)
 }
 
 // 0x004FC5E0
-int __fastcall D2Win_10191(D2WinTextBoxStrc* ptTextData, int nMaxSteps)
+int __fastcall TEXTBOX_SetScrollMaxSteps(D2WinTextBoxStrc* ptTextData, int nMaxSteps)
 {
     D2_ASSERT(ptTextData, 0x582);
     D2_ASSERT(ptTextData->eType == D2WIN_TEXTBOX, 0x583);
@@ -1087,7 +1087,7 @@ int __fastcall D2Win_10192(D2WinTextBoxStrc* ptTextData)
 }
 
 // 0x004FC660
-int __fastcall D2Win_10193(D2WinTextBoxStrc* ptTextData, int nCurrentStep)
+int __fastcall TEXTBOX_SetScrollStep(D2WinTextBoxStrc* ptTextData, int nCurrentStep)
 {
     D2_ASSERT(ptTextData, 0x596);
     D2_ASSERT(ptTextData->eType == D2WIN_TEXTBOX, 0x597);
@@ -1096,7 +1096,7 @@ int __fastcall D2Win_10193(D2WinTextBoxStrc* ptTextData, int nCurrentStep)
 }
 
 // 0x004FC6A0
-int __fastcall D2Win_10194(D2WinTextBoxStrc* ptTextData, D2WinTextBoxStrc* pLinkedTextBox)
+int __fastcall TEXTBOX_LinkScrollTextBox(D2WinTextBoxStrc* ptTextData, D2WinTextBoxStrc* pLinkedTextBox)
 {
     D2_ASSERT(ptTextData, 0x5A0);
     D2_ASSERT(ptTextData->eType == D2WIN_TEXTBOX, 0x5A1);
@@ -1105,7 +1105,7 @@ int __fastcall D2Win_10194(D2WinTextBoxStrc* ptTextData, D2WinTextBoxStrc* pLink
 }
 
 // 0x004FC6E0
-int __fastcall D2Win_10195(D2WinTextBoxStrc* pTextBox, void(__stdcall* pfScrollCallback)(SMSGHANDLER_PARAMS*))
+int __fastcall TEXTBOX_SetScrollCallback(D2WinTextBoxStrc* pTextBox, void(__stdcall* pfScrollCallback)(SMSGHANDLER_PARAMS*))
 {
     D2_ASSERT(pTextBox, 0x5AA);
     D2_ASSERT(pTextBox->eType == D2WIN_TEXTBOX, 0x5AB);
@@ -1114,7 +1114,7 @@ int __fastcall D2Win_10195(D2WinTextBoxStrc* pTextBox, void(__stdcall* pfScrollC
 }
 
 // 0x004FC720
-void __fastcall D2Win_10204(D2WinTextBoxStrc* ptTextData, int nPosition)
+void __fastcall TEXTBOX_SetScrollPageStep(D2WinTextBoxStrc* ptTextData, int nPosition)
 {
     D2_ASSERT(ptTextData, 0x5B4);
     D2_ASSERT(ptTextData->eType == D2WIN_TEXTBOX, 0x5B5);
@@ -1402,7 +1402,7 @@ int __fastcall TEXTBOX_AddLine(D2WinTextBoxStrc* ptTextData, const Unicode* wszT
 }
 
 // 0x004FCC40
-int __fastcall D2Win_10198(D2WinTextBoxStrc* ptTextData, const Unicode* pText, int nCount, int nValue, char nFlag)
+int __fastcall TEXTBOX_AddLines(D2WinTextBoxStrc* ptTextData, const Unicode* pText, int nCount, int nValue, char nFlag)
 {
     D2_ASSERT(ptTextData, 0x1A7);
     D2_ASSERT(ptTextData->eType == 4, 0x1A8);
@@ -1445,7 +1445,7 @@ int __fastcall D2Win_10198(D2WinTextBoxStrc* ptTextData, const Unicode* pText, i
 
 // build: symbol ??_H@YGXPAXIHP6EPAX0@Z@Z 0x00403040
 // 0x004FCD40
-int __fastcall D2Win_10057(D2WinControlStrc* pControl, const char* szText, int nLineNum, int nColumn)
+int __fastcall TEXTBOX_SetColumnTextA(D2WinControlStrc* pControl, const char* szText, int nLineNum, int nColumn)
 {
     Unicode wszText[1024];
     Unicode::win2Unicode(wszText, szText, 1024);
@@ -1453,7 +1453,7 @@ int __fastcall D2Win_10057(D2WinControlStrc* pControl, const char* szText, int n
 }
 
 // 0x004FCD90
-int __fastcall D2Win_10058(D2WinControlStrc* pControl, const Unicode* pText, int nLineNum, int nColumn)
+int __fastcall TEXTBOX_SetColumnText(D2WinControlStrc* pControl, const Unicode* pText, int nLineNum, int nColumn)
 {
     return D2Win_10058_0(pControl, pText, nLineNum, nColumn);
 }

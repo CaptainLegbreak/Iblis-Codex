@@ -97,7 +97,7 @@ static int __stdcall UNICODE_Utf8CharLength(int nCount, const char* pSrc)
 }
 
 // 0x005262A0
-int __fastcall sub_005262A0_Utf8CountChars(const char* pSrc, int nCount)
+int __fastcall UNICODE_Utf8CountChars(const char* pSrc, int nCount)
 {
     int n = 0;
     while (nCount > 0)

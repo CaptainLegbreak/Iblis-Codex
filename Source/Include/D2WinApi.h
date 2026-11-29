@@ -53,20 +53,20 @@ int __stdcall PALETTE_LoadPalettes(const char* pszPalDatFilename, const char* ps
 void __fastcall TEXTBOX_SetSmallGap(int nValue); // 0x004FB590
 int __fastcall TEXTBOX_ClearLines(D2WinTextBoxStrc* ptTextData); // 0x004FB6A0
 int __fastcall TEXTBOX_SetLineGaps(D2WinTextBoxStrc* ptTextData, int nWrappedLineGap, int nLineGap); // 0x004FB740
-void __fastcall D2Win_10197(D2WinTextBoxStrc* pTextBox, int nLineNum); // 0x004FB870
+void __fastcall TEXTBOX_ClearLineText(D2WinTextBoxStrc* pTextBox, int nLineNum); // 0x004FB870
 int __fastcall D2Win_10052_TEXTBOX_GetNumLines(D2WinTextBoxStrc* ptTextData); // 0x004FB910
 int __fastcall TEXTBOX_GetCurrentLine(D2WinTextBoxStrc* ptTextData); // 0x004FB950
-int __fastcall D2Win_10049(D2WinTextBoxStrc* ptTextData); // 0x004FB990
+int __fastcall TEXTBOX_GetSelection(D2WinTextBoxStrc* ptTextData); // 0x004FB990
 void __fastcall D2Win_10050_TEXTBOX_SetLine(D2WinTextBoxStrc* ptTextData, int nLine); // 0x004FB9D0
-void* __fastcall D2Win_10048(D2WinTextBoxStrc* pTextBox); // 0x004FBB30
-void __fastcall D2Win_10060(D2WinTextBoxStrc* ptTextData, int nColumn, int nAlignFlags); // 0x004FBCD0
-int __fastcall D2Win_10061(D2WinTextBoxStrc* ptTextData); // 0x004FBD20
-int __fastcall D2Win_10191(D2WinTextBoxStrc* ptTextData, int nMaxSteps); // 0x004FC5E0
+void* __fastcall TEXTBOX_GetSelectedText(D2WinTextBoxStrc* pTextBox); // 0x004FBB30
+void __fastcall TEXTBOX_SetColumnAlign(D2WinTextBoxStrc* ptTextData, int nColumn, int nAlignFlags); // 0x004FBCD0
+int __fastcall TEXTBOX_GetLineCount(D2WinTextBoxStrc* ptTextData); // 0x004FBD20
+int __fastcall TEXTBOX_SetScrollMaxSteps(D2WinTextBoxStrc* ptTextData, int nMaxSteps); // 0x004FC5E0
 int __fastcall D2Win_10192(D2WinTextBoxStrc* ptTextData); // 0x004FC620
-int __fastcall D2Win_10193(D2WinTextBoxStrc* ptTextData, int nCurrentStep); // 0x004FC660
-int __fastcall D2Win_10194(D2WinTextBoxStrc* ptTextData, D2WinTextBoxStrc* pLinkedTextBox); // 0x004FC6A0
-void __fastcall D2Win_10204(D2WinTextBoxStrc* ptTextData, int nPosition); // 0x004FC720
-int __fastcall D2Win_10057(D2WinControlStrc* pControl, const char* szText, int nLineNum, int nColumn); // 0x004FCD40
+int __fastcall TEXTBOX_SetScrollStep(D2WinTextBoxStrc* ptTextData, int nCurrentStep); // 0x004FC660
+int __fastcall TEXTBOX_LinkScrollTextBox(D2WinTextBoxStrc* ptTextData, D2WinTextBoxStrc* pLinkedTextBox); // 0x004FC6A0
+void __fastcall TEXTBOX_SetScrollPageStep(D2WinTextBoxStrc* ptTextData, int nPosition); // 0x004FC720
+int __fastcall TEXTBOX_SetColumnTextA(D2WinControlStrc* pControl, const char* szText, int nLineNum, int nColumn); // 0x004FCD40
 void __fastcall TEXTBOX_AddAnsiText(D2WinControlStrc* pControl, const char* szText); // 0x004FCF80
 void __fastcall TEXTBOX_AddUtf8TextColored(D2WinControlStrc* pTextBox, const char* szText, int nColor); // 0x004FCFF0
 int __stdcall IMAGE_SetCoordinates(D2WinImageStrc* ptImageData, int nX, int nY); // 0x004FD0B0
