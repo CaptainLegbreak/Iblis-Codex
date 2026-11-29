@@ -13,6 +13,15 @@ own). tools/genheaders.py for the other modules' symbols; every touched unit bui
 tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane15/<topic>, newest main.
 
 ### Ready
+- Sun Nov 29 11:24:15 PST 2026: **lane15/d2game-free** (48b94be41, VERIFIED tree ec0effb4ef442f24e4f29c78941bd0bf4a812b04, on main 547010a1d;
+  merge-tree clean on 23ffdf83f). **Seven commits, one per D2Game folder** (PLAYER, Quests, UNIT, SKILLS, MONSTER, the rest,
+  Ai): the D2Game files #544 freed drop about 600 private copies (2,000 lines). Each folder's D2GameFuncs.h lines are an exact
+  multiple of 64 names with no new forward declaration, so no includer moves mod 64; names defined at two addresses
+  (PLAYER_CloseInteraction, OBJMODE_DropItemWithCodeAndQuality) stay out, so do lines for the widely included export
+  headers. Left: units that move when their own copies go (Player.cpp, PlrMsg.cpp, PlrSave.cpp, PlrSave2.cpp,
+  Ai/AiThink4.cpp), and six files where main changed under the branch (SUnit.cpp, sunitproxy.cpp, Monster.cpp,
+  MonsterAI.cpp, MonsterChoose.cpp, Unknown_005EFB80.cpp: kept as main has them; I rerun them next). Game.exe identical.
+  Audit guard vs 547010a1d: no count rose. Linkdebt vs a #544 build: 8,815 -> 8,213 (with #545's own changes), none rising.
 - Sun Nov 29 10:49:22 PST 2026: **lane15/d2common-free-2** (5fa81c4e4, VERIFIED tree 610e1bfc2fcd8778eaac9807b6d8b8b955634e9e, on main 52966f738 =
   #544; merge-tree clean on 547010a1d; independent). The D2Common files #544 freed: Chat/Ignorelist.cpp, DUNGEON/Dungeon.cpp,
   ITEMS/Items.cpp, Monsters/MONSTERS.CPP, UNITS/MisStream.cpp, Missile.cpp, UnitFinds.cpp, DRLG's DrlgRoom, OutDesr,
@@ -39,7 +48,7 @@ tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane
   rose. Linkdebt vs a #540 build: 9,212 -> 9,212.
 ### Claimed
 
-- Sun Nov 29 09:34:36 PST 2026: **lane15/d2game-free** (on #544; pushed unverified, one commit per folder): #544 freed 94 D2Game files with
+- Sun Nov 29 09:34:36 PST 2026: **lane15/d2game-free** (Ready, 48b94be41): #544 freed 94 D2Game files with
   private copies (744 copies). Done: PLAYER (23 copies; Player.cpp, PlrMsg.cpp, PlrSave.cpp, PlrSave2.cpp left: they move when
   their own copies go), Quests (106 copies). Each folder's D2GameFuncs.h lines are an exact multiple of 64 names with no new
   forward declaration; names defined at two addresses stay out. Next: UNIT, SKILLS, Ai, MONSTER, the rest; then a full build.
