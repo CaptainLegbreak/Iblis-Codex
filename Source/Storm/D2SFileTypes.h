@@ -186,30 +186,7 @@ struct FILEREC : TSLinkedNode<FILEREC>
     }
 };
 
-// The DirectSound buffer interface the stream player writes through.
-struct D2StormSoundBufferStrc
-{
-    virtual long __stdcall QueryInterface(const void* pIid, void** ppObject) = 0;
-    virtual unsigned long __stdcall AddRef() = 0;
-    virtual unsigned long __stdcall Release() = 0;
-    virtual long __stdcall GetCaps(void* pCaps) = 0;
-    virtual long __stdcall GetCurrentPosition(unsigned long* pnPlay, unsigned long* pnWrite) = 0;
-    virtual long __stdcall GetFormat(void* pFormat, unsigned long nSize, unsigned long* pnWritten) = 0;
-    virtual long __stdcall GetVolume(long* pnVolume) = 0;
-    virtual long __stdcall GetPan(long* pnPan) = 0;
-    virtual long __stdcall GetFrequency(unsigned long* pnFrequency) = 0;
-    virtual long __stdcall GetStatus(unsigned long* pnStatus) = 0;
-    virtual long __stdcall Initialize(void* pDirectSound, const void* pDesc) = 0;
-    virtual long __stdcall Lock(unsigned long nOffset, unsigned long nBytes, void** ppPtr1, unsigned long* pnBytes1, void** ppPtr2, unsigned long* pnBytes2, unsigned long nFlags) = 0;
-    virtual long __stdcall Play(unsigned long nReserved, unsigned long nPriority, unsigned long nFlags) = 0;
-    virtual long __stdcall SetCurrentPosition(unsigned long nPosition) = 0;
-    virtual long __stdcall SetFormat(const void* pFormat) = 0;
-    virtual long __stdcall SetVolume(long nVolume) = 0;
-    virtual long __stdcall SetPan(long nPan) = 0;
-    virtual long __stdcall SetFrequency(unsigned long nFrequency) = 0;
-    virtual long __stdcall Stop() = 0;
-    virtual long __stdcall Unlock(void* pPtr1, unsigned long nBytes1, void* pPtr2, unsigned long nBytes2) = 0;
-};
+#include "D2DSoundBuffer.h"
 
 // A streamed sound (0x50 bytes).
 struct AUDIOSTREAM : TSLinkedNode<AUDIOSTREAM>
@@ -227,7 +204,7 @@ struct AUDIOSTREAM : TSLinkedNode<AUDIOSTREAM>
     unsigned int writecursor;                      // 0x30
     int nVolume;                                // 0x34
     int nPan;                                   // 0x38
-    D2StormSoundBufferStrc* pBuffer;            // 0x3C
+    D2DSoundBufferStrc* pBuffer;            // 0x3C
     unsigned int soundbuffersize;                   // 0x40
     int bBufferOwned;                           // 0x44
     unsigned char nFill;                        // 0x48
@@ -257,7 +234,7 @@ struct REQUEST : TSLinkedNode<REQUEST>
     int nArg9;                                  // 0x1C
     unsigned char* pDest;                       // 0x20
     unsigned int nDestSize;                     // 0x24
-    D2StormSoundBufferStrc* pBuffer;            // 0x28
+    D2DSoundBufferStrc* pBuffer;            // 0x28
     unsigned int soundbufferoffset;                 // 0x2C
     AUDIOSTREAM* stream;                 // 0x30
     unsigned int nBytes;                        // 0x34
