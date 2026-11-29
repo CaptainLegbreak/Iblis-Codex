@@ -52153,7 +52153,7 @@
     {
      "va": "0x005A0180",
      "length": 34,
-     "name": "@MONSTERUNIQUE_CheckMonTypeFlag@8"
+     "name": "?MONSTERUNIQUE_CheckMonTypeFlag@@YIHPAUD2UnitStrc@@H@Z"
     },
     {
      "va": "0x005A01B0",
