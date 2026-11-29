@@ -1895,11 +1895,11 @@ send:
 // 0x0053D270
 void __fastcall D2GAME_PACKETS_SendPacket0x40(D2ClientStrc* client,D2UnitStrc* unit,int x,int y)
 {
-    Packet40 packet = {};
-    packet.header = HEADER;
-    packet.guid = SCMD_GetUnitGUID(unit);
-    packet.x = x;
-    packet.y = y;
+    D2GSPacketSrv40 packet = {};
+    packet.nHeader = HEADER;
+    packet.dwItemGUID = SCMD_GetUnitGUID(unit);
+    packet.dwFlag = x;
+    packet.bSet = y;
     D2GAME_PACKETS_SendPacket(client, &packet, sizeof(packet));
 }
 

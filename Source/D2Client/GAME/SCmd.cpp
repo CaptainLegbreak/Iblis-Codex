@@ -498,7 +498,6 @@ enum D2C_CA2Constants
 
 
 
-#include "D2GSPacketSrv40.h"
 
 struct D2GSPacket91Strc
 {

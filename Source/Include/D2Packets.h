@@ -996,12 +996,12 @@ struct D2GSPacketSrv9D
     unsigned char pBitstream[244]; // 0x0D
 };
 
-struct Packet40
+struct D2GSPacketSrv40
 {
-    unsigned char header; // 0x00
-    int guid; // 0x01
-    int x; // 0x05
-    int y; // 0x09
+    unsigned char nHeader; // 0x00
+    unsigned int dwItemGUID; // 0x01
+    unsigned int dwFlag; // 0x05
+    unsigned int bSet; // 0x09
 };
 
 struct D2GSPacketSrv4D
@@ -1287,7 +1287,7 @@ D2_CHECK_SIZE(D2SkillPacketEntryStrc, 0x3);
 D2_CHECK_SIZE(D2GSPacketSrv94, 0x6);
 D2_CHECK_SIZE(D2GSPacketSrv5B, 0x122);
 D2_CHECK_SIZE(D2GSPacketSrv9D, 0x101);
-D2_CHECK_SIZE(Packet40, 0xD);
+D2_CHECK_SIZE(D2GSPacketSrv40, 0xD);
 D2_CHECK_SIZE(D2GSPacketSrv4D, 0x11);
 D2_CHECK_SIZE(D2GSPacketSrv8C, 0xB);
 D2_CHECK_SIZE(D2GSPacketSrv8D, 0x7);
