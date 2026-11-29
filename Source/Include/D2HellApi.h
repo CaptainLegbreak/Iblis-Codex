@@ -18,4 +18,4 @@ void __fastcall sub_005179A4_FreeVirtualMemory(void* address); // 0x005179A4
 void __fastcall sub_005179B3_CopyRect(unsigned char* pDest, const unsigned char* pSource, int nDestPitch, int nSourcePitch, int nRows, int nWidth); // 0x005179B3
 int __cdecl sub_00517ABB_FindLowestSetBit(unsigned int dwMask); // 0x00517ABB
 unsigned int __fastcall CRC32_Compute(void* pData, unsigned int dwSize); // 0x006C99F6
-int __fastcall sub_006C9A38_StringLength(char* pString); // 0x006C9A38
+int __fastcall STRING_GetLength(char* pString); // 0x006C9A38
