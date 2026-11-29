@@ -13,6 +13,13 @@ tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane
 
 ### Ready
 
+- Sat Nov 28 19:13 PST 2026: **lane15/decls-root-2** (3920340d2, **stacked on decls-ui** de275de3e and decls-root, on main 3271aecc1 = #523;
+  merge-tree clean on #523). Unknown_004A43E0.cpp, 004B9200.cpp, 004BC1B0.cpp, 004BC1B0_004BE770.cpp (unclaimed since lane
+  4's closing note) and the copies decls-ui left in UI/SkillDesc_004E1FF0.cpp and npcmenu.cpp: 53 private copies go, 39 new
+  D2ClientFuncs.h prototypes. The two folders go together on purpose: the lines come to 58 names, which with decls-ui's 8 is
+  2 over a multiple of 64 above decls-root, where SkillDesc.cpp's 0x004E89A0 is equal; root's copies alone need 30 names,
+  inside the band where it flips. VERIFIED tree 2ae155eba1ac2053f89566641b86133f4a6e9d15; Game.exe identical. Audit guard vs
+  main: no count rose. Linkdebt: 12,916 -> 12,912 (D2Client 5,194 -> 5,190), no module rose.
 - Sat Nov 28 19:01 PST 2026: **lane15/decls-ui** (de275de3e, **stacked on decls-root** 38d37dbd9, on main 3271aecc1 = #523;
   merge-tree clean on #523). UI/SkillDesc_004E1FF0.cpp, SkillDesc_004F30A0.cpp, UseItem.cpp, npcmenu.cpp: 17 private copies go
   (the headers already have them, or 5 new D2ClientFuncs.h prototypes); D2Client.h's CUNIT_IsPlayerDeadOrMissing and
@@ -35,7 +42,7 @@ tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane
 
 ### Claimed
 
-- Sat Nov 28 19:06 PST 2026: **lane15/decls-root-2** (verifying, stacked on decls-ui): the private declarations in
+- Sat Nov 28 19:06 PST 2026: **lane15/decls-root-2** (Ready, stacked on decls-ui): the private declarations in
   Source/D2Client/Unknown_004A43E0.cpp, Unknown_004B9200.cpp, Unknown_004BC1B0.cpp, Unknown_004BC1B0_004BE770.cpp and the rest
   of UI/SkillDesc_004E1FF0.cpp's and UI/npcmenu.cpp's; lines appended at the end of D2ClientFuncs.h.
   **lane15/decls-engine-warden** (building, stacked on decls-root-2): the private declarations in ENGINE/GfxUtil.cpp,
