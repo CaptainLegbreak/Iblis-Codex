@@ -1087,7 +1087,7 @@ extern void* gpInvGoldBtnCel; // 0x007BF024
 extern void* gpPartyBarCel; // 0x007BF028
 extern int gbRosterMode; // 0x007BF038
 extern D2TextBoxStrc* gpMainTextBox; // 0x007BF1A8
-extern int gdwGlobal_007C0E5C; // 0x007C0E5C
+extern int gnDialogCount; // 0x007C0E5C
 extern char gbTextOffsetInit; // 0x007C8C9C
 extern char gbSkillRefreshInit; // 0x007C8CA4
 struct D2PartyRowStrc;
