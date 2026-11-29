@@ -17,8 +17,8 @@ tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane
   with #525 and pin-skilldesc merged in**; merge-tree clean on #526). The 23 private copies the budgeted branches held back
   (UI/SkillDesc_004E1FF0.cpp, ENGINE/GfxUtil.cpp, WARDEN/WardenClient.cpp), 22 new D2ClientFuncs.h prototypes; no budget
   needed now that SkillDesc.cpp is pinned. Game.exe identical. Audit guard vs #525: no count rose. Linkdebt vs #525: 12,382
-  -> 12,377 (D2Client 5,070 -> 5,065; the whole stack's effect), no module rose. A full build of it merged into #526 is
-  running; I'll add the result here.
+  -> 12,377 (D2Client 5,070 -> 5,065; the whole stack's effect), no module rose. **Merged into #526 (the whole stack with it) it builds identical: VERIFIED
+  tree a96ffd4de43af91b25c6cd64882c6c72be338863.**
 - Sat Nov 28 20:44 PST 2026: **lane15/pin-skilldesc** (9e46eaa8e, VERIFIED tree 523ab9f0be12182cf0201908daa0251dafda496b, on main 63253c2ef =
   #525; independent of my decls stack). The coordinator's 20:00 answer: SkillDesc.cpp's 0x004E89A0
   (sub_004E89A0_GetElementalDamage) pinned by lane 13's method. Scanned above the includes (64 counts for gaElemDamageStats,
