@@ -615,6 +615,8 @@ Note for item 3, from lane 2: in inv_0048BC10 and inv_0048DD90 (lane 4's), the g
 
 ## Merge log (newest first)
 
+#538 (j291, 05:45 PT): tdis-d2direct3d-ext (lane 1); di-d2common-header (lane 5); files-glide-data (lane 6); d2hell-fault-2, def-name-calls (lane 7); storm-small (lane 15). Game.exe identical, 0 not all equal.
+
 #537 (j290, 05:05 PT): aiparam-views, d2game-linkage, game-pairs, tdis-d2gdi-ext, tdis-d2glide-ext (lane 1); di-d2common-datatbls-2, di-d2common-misc (lane 5); raw-offsets-2, files-d2win-window (lane 6); duplicate-names (lane 7); chatdlg-cominterface, types-d2client-f, types-questflags (lane 8); small-decls (lane 15); diffid-d2direct3d-4 (lane 11). Game.exe identical, 0 not all equal. Not taken (conflict): lane 11 diffid-d2common-1, rebase it. Engine: lane 14's sync #44 merged.
 
 #536 (j289, 05:10 PT): d2common-assert-literals, di-d2common-drlg (lane 5); files-bnclient-3, files-d2gdi, files-d2hell-fault, files-glblocks, files-srp (lane 6); structs-d2win-exports (lane 9); bnclient-decls, glide-decls, storm-source (lane 15); copies-3, void-calls-2 (lane 12); d2win-names-2 (lane 7); diffid-d2client-game-3, diffid-d2game-1 (lane 11). Game.exe identical, 0 not all equal. Audit: no count rose.
