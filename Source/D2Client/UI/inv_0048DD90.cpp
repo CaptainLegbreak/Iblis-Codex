@@ -179,14 +179,12 @@ void __fastcall D2Win_10129_DrawFramedText(const Unicode* wszText, int nX, int n
 void __fastcall D2Win_10131_GetTextDimensions(const Unicode* pText, int* pWidth, int* pHeight);             // 0x00502520
 
 
-Unicode* __fastcall sub_00526700(Unicode* pDest, const Unicode* pSource);                                 // 0x00526700
 
 Unicode* __fastcall sub_005267E0(Unicode* pDst, const Unicode* pSrc);                                     // 0x005267E0
 
 unsigned int __fastcall UNICODE_StrLen(const Unicode* pString);                                             // 0x00526800
 
 
-Unicode* __fastcall sub_00526F20(Unicode* pDst, const char* szSrc, int nMaxLength);                  // 0x00526F20
 
 int __stdcall STATLIST_UnitGetStatValue(D2UnitStrc* pUnit, int nStatId, unsigned short nLayer); // 0x00625480
 
@@ -585,35 +583,35 @@ static void __stdcall INV_AppendEtherealSocketed(D2UnitStrc* pItem, Unicode* pTe
     unsigned int wszLabel[8];
     memset(wszLabel, 0, sizeof(wszLabel));
     const Unicode* pColorEnd = D2LANG_GetStringFromTblIndex(0xF9E);
-    sub_00526F20(W(wszLabel), &gszEmptyAssertText, 15);
+    Unicode::win2Unicode(W(wszLabel), &gszEmptyAssertText, 15);
     sub_005267E0(pText, W(wszLabel));
     if (ITEMS_CheckItemFlag(pItem, 0x400000, 0x6C1, ".\\UI\\inv.cpp"))
     {
-        sub_00526F20(W(wszLabel), "Ethereal", 15);
-        sub_00526700(pText, D2LANG_GetStringFromTblIndex(0x58D9));
+        Unicode::win2Unicode(W(wszLabel), "Ethereal", 15);
+        Unicode::strcat(pText, D2LANG_GetStringFromTblIndex(0x58D9));
         bEthereal = 1;
     }
     if (ITEMS_CheckItemFlag(pItem, 0x800, 0x6C9, ".\\UI\\inv.cpp"))
     {
         if (bEthereal)
         {
-            sub_00526F20(W(wszLabel), ", ", 15);
-            sub_00526700(pText, W(wszLabel));
+            Unicode::win2Unicode(W(wszLabel), ", ", 15);
+            Unicode::strcat(pText, W(wszLabel));
         }
-        sub_00526700(pText, D2LANG_GetStringFromTblIndex(0xD7D));
+        Unicode::strcat(pText, D2LANG_GetStringFromTblIndex(0xD7D));
         UNum10 wszNumber;
         unsigned int szNumber[3];
         const Unicode* pColorStart = D2LANG_GetStringFromTblIndex(0xF9B);
         SStrPrintf((char*)szNumber, 10, "(%i)", ITEMS_GetSockets(pItem));
-        sub_00526F20(W(&wszNumber), (char*)szNumber, 9);
-        sub_00526700(pText, pColorStart);
-        sub_00526700(pText, W(&wszNumber));
-        sub_00526700(pText, pColorEnd);
+        Unicode::win2Unicode(W(&wszNumber), (char*)szNumber, 9);
+        Unicode::strcat(pText, pColorStart);
+        Unicode::strcat(pText, W(&wszNumber));
+        Unicode::strcat(pText, pColorEnd);
         return;
     }
     if (bEthereal)
     {
-        sub_00526700(pText, pColorEnd);
+        Unicode::strcat(pText, pColorEnd);
     }
 }
 
@@ -627,11 +625,11 @@ static void __stdcall INV_AppendQuantity(D2ItemsTxt* pItemsTxt, D2UnitStrc* pIte
     {
         sub_005267E0(pText, D2LANG_GetStringFromTblIndex(0xD86));
         SStrPrintf((char*)szNumber, 10, gszFormatLd, STATLIST_UnitGetStatValue(pItem, STAT_QUANTITY, 0));
-        sub_00526F20(W(&wszNumber), (char*)szNumber, 9);
-        sub_00526700(pText, pColorStart);
-        sub_00526700(pText, W(&wszNumber));
-        sub_00526700(pText, pColorEnd);
-        sub_00526700(pText, D2LANG_GetStringFromTblIndex(pItemsTxt->wNameStr));
+        Unicode::win2Unicode(W(&wszNumber), (char*)szNumber, 9);
+        Unicode::strcat(pText, pColorStart);
+        Unicode::strcat(pText, W(&wszNumber));
+        Unicode::strcat(pText, pColorEnd);
+        Unicode::strcat(pText, D2LANG_GetStringFromTblIndex(pItemsTxt->wNameStr));
     }
 }
 
@@ -650,20 +648,20 @@ static void __stdcall INV_AppendDurability(D2UnitStrc* pItem, Unicode* pText)
         }
         sub_005267E0(pText, D2LANG_GetStringFromTblIndex(0xD81));
         SStrPrintf((char*)szNumber, 10, gszFormatI, STATLIST_UnitGetStatValue(pItem, STAT_DURABILITY, 0));
-        sub_00526700(pText, pColorStart);
-        sub_00526F20(W(&wszNumber), (char*)szNumber, 9);
-        sub_00526700(pText, W(&wszNumber));
-        sub_00526700(pText, pColorStart);
-        sub_00526700(pText, D2LANG_GetStringFromTblIndex(0xD87));
-        sub_00526700(pText, pColorStart);
+        Unicode::strcat(pText, pColorStart);
+        Unicode::win2Unicode(W(&wszNumber), (char*)szNumber, 9);
+        Unicode::strcat(pText, W(&wszNumber));
+        Unicode::strcat(pText, pColorStart);
+        Unicode::strcat(pText, D2LANG_GetStringFromTblIndex(0xD87));
+        Unicode::strcat(pText, pColorStart);
         SStrPrintf((char*)szNumber, 10, gszFormatI, STATLIST_GetMaxDurabilityFromUnit(pItem));
-        sub_00526F20(W(&wszNumber), (char*)szNumber, 9);
+        Unicode::win2Unicode(W(&wszNumber), (char*)szNumber, 9);
         if (bBonus)
         {
             INV_PrefixColorCode(W(&wszNumber), 3);
         }
-        sub_00526700(pText, W(&wszNumber));
-        sub_00526700(pText, pColorEnd);
+        Unicode::strcat(pText, W(&wszNumber));
+        Unicode::strcat(pText, pColorEnd);
     }
 }
 
@@ -675,10 +673,10 @@ static void __stdcall INV_AppendLabeledNumber(int nValue, Unicode* pText)
     const Unicode* pColorEnd = D2LANG_GetStringFromTblIndex(0xF9E);
     sub_005267E0(pText, D2LANG_GetStringFromTblIndex(0xD8D));
     SStrPrintf((char*)szNumber, 10, gszFormatI, nValue);
-    sub_00526F20(W(&wszNumber), (char*)szNumber, 9);
-    sub_00526700(pText, pColorStart);
-    sub_00526700(pText, W(&wszNumber));
-    sub_00526700(pText, pColorEnd);
+    Unicode::win2Unicode(W(&wszNumber), (char*)szNumber, 9);
+    Unicode::strcat(pText, pColorStart);
+    Unicode::strcat(pText, W(&wszNumber));
+    Unicode::strcat(pText, pColorEnd);
 }
 
 static void __stdcall INV_AppendReqStr(D2ItemsTxt* pItemsTxt, int nBonus, Unicode* pText)
@@ -695,10 +693,10 @@ static void __stdcall INV_AppendReqStr(D2ItemsTxt* pItemsTxt, int nBonus, Unicod
     }
     sub_005267E0(pText, D2LANG_GetStringFromTblIndex(0xD82));
     SStrPrintf((char*)szNumber, 10, gszFormatI, nValue);
-    sub_00526F20(W(&wszNumber), (char*)szNumber, 9);
-    sub_00526700(pText, pColorStart);
-    sub_00526700(pText, W(&wszNumber));
-    sub_00526700(pText, pColorEnd);
+    Unicode::win2Unicode(W(&wszNumber), (char*)szNumber, 9);
+    Unicode::strcat(pText, pColorStart);
+    Unicode::strcat(pText, W(&wszNumber));
+    Unicode::strcat(pText, pColorEnd);
 }
 
 static void __stdcall INV_AppendReqDex(D2ItemsTxt* pItemsTxt, int nBonus, Unicode* pText)
@@ -715,10 +713,10 @@ static void __stdcall INV_AppendReqDex(D2ItemsTxt* pItemsTxt, int nBonus, Unicod
     }
     sub_005267E0(pText, D2LANG_GetStringFromTblIndex(0xD83));
     SStrPrintf((char*)szNumber, 10, gszFormatI, nValue);
-    sub_00526F20(W(&wszNumber), (char*)szNumber, 9);
-    sub_00526700(pText, pColorStart);
-    sub_00526700(pText, W(&wszNumber));
-    sub_00526700(pText, pColorEnd);
+    Unicode::win2Unicode(W(&wszNumber), (char*)szNumber, 9);
+    Unicode::strcat(pText, pColorStart);
+    Unicode::strcat(pText, W(&wszNumber));
+    Unicode::strcat(pText, pColorEnd);
 }
 
 static void __stdcall INV_AppendThrowDamage(D2UnitStrc* pItem, D2ItemsTxt* pItemsTxt, Unicode* pText)
@@ -752,16 +750,16 @@ static void __stdcall INV_AppendThrowDamage(D2UnitStrc* pItem, D2ItemsTxt* pItem
     }
     sub_005267E0(pText, D2LANG_GetStringFromTblIndex(nStringId));
     SStrPrintf((char*)szNumber, 10, gszFormatI, nMin);
-    sub_00526F20(W(&wszNumber), (char*)szNumber, 9);
-    sub_00526700(pText, pColorStart);
-    sub_00526700(pText, W(&wszNumber));
-    sub_00526700(pText, pColorStart);
-    sub_00526700(pText, D2LANG_GetStringFromTblIndex(0xD88));
+    Unicode::win2Unicode(W(&wszNumber), (char*)szNumber, 9);
+    Unicode::strcat(pText, pColorStart);
+    Unicode::strcat(pText, W(&wszNumber));
+    Unicode::strcat(pText, pColorStart);
+    Unicode::strcat(pText, D2LANG_GetStringFromTblIndex(0xD88));
     SStrPrintf((char*)szNumber, 10, gszFormatI, nMax);
-    sub_00526F20(W(&wszNumber), (char*)szNumber, 9);
-    sub_00526700(pText, pColorStart);
-    sub_00526700(pText, W(&wszNumber));
-    sub_00526700(pText, pColorEnd);
+    Unicode::win2Unicode(W(&wszNumber), (char*)szNumber, 9);
+    Unicode::strcat(pText, pColorStart);
+    Unicode::strcat(pText, W(&wszNumber));
+    Unicode::strcat(pText, pColorEnd);
 }
 
 static void __stdcall INV_AppendStackQuantity(D2UnitStrc* pItem, Unicode* pText)
@@ -774,10 +772,10 @@ static void __stdcall INV_AppendStackQuantity(D2UnitStrc* pItem, Unicode* pText)
     {
         sub_005267E0(pText, D2LANG_GetStringFromTblIndex(0xD86));
         SStrPrintf((char*)szNumber, 10, gszFormatLd, STATLIST_UnitGetStatValue(pItem, STAT_QUANTITY, 0));
-        sub_00526F20(W(&wszNumber), (char*)szNumber, 9);
-        sub_00526700(pText, pColorStart);
-        sub_00526700(pText, W(&wszNumber));
-        sub_00526700(pText, pColorEnd);
+        Unicode::win2Unicode(W(&wszNumber), (char*)szNumber, 9);
+        Unicode::strcat(pText, pColorStart);
+        Unicode::strcat(pText, W(&wszNumber));
+        Unicode::strcat(pText, pColorEnd);
     }
 }
 
@@ -809,7 +807,7 @@ static void __stdcall INV_AppendBlockChance(Unicode* pText, D2ItemsTxt* pItemsTx
     unsigned int szBlock[8];
     UBuf wszText[128];
     SStrPrintf((char*)szBlock, 32, "%d%%\n", nBlock);
-    sub_00526F20(W(wszBlock), (char*)szBlock, 32);
+    Unicode::win2Unicode(W(wszBlock), (char*)szBlock, 32);
     if (nBlock > pItemsTxt->nBlock)
     {
         INV_PrefixColorCode(W(wszBlock), 3);
@@ -817,7 +815,7 @@ static void __stdcall INV_AppendBlockChance(Unicode* pText, D2ItemsTxt* pItemsTx
     sub_005267E0(W(wszText), D2LANG_GetStringFromTblIndex(0x2B0A));
     INV_PrefixColorCode(W(wszText), 0);
     sub_005267E0(pText, W(wszText));
-    sub_00526700(pText, W(wszBlock));
+    Unicode::strcat(pText, W(wszBlock));
 }
 
 static void __stdcall INV_AppendAttackSpeed(Unicode* pText, D2UnitStrc* pItem)
@@ -860,9 +858,9 @@ static void __stdcall INV_AppendAttackSpeed(Unicode* pText, D2UnitStrc* pItem)
     if (nFound >= 0)
     {
         sub_005267E0(pText, D2LANG_GetStringFromTblIndex(gaItemTypeNames[nFound].nString));
-        sub_00526700(pText, pColorStart);
-        sub_00526700(pText, pColorAlt);
-        sub_00526700(pText, pColorStart);
+        Unicode::strcat(pText, pColorStart);
+        Unicode::strcat(pText, pColorAlt);
+        Unicode::strcat(pText, pColorStart);
     }
     UBuf wszText[128];
     sub_005267E0(W(wszText), D2LANG_GetStringFromTblIndex(gaSpeedNames[nSpeed].nString));
@@ -870,8 +868,8 @@ static void __stdcall INV_AppendAttackSpeed(Unicode* pText, D2UnitStrc* pItem)
     {
         INV_PrefixColorCode(W(wszText), 3);
     }
-    sub_00526700(pText, W(wszText));
-    sub_00526700(pText, pColorEnd);
+    Unicode::strcat(pText, W(wszText));
+    Unicode::strcat(pText, pColorEnd);
 }
 
 static void __stdcall INV_AppendItemFormulaText(D2UnitStrc* pItem, D2ItemsTxt* pRecord, Unicode* pBuffer)
@@ -893,7 +891,7 @@ static void __stdcall INV_AppendItemFormulaText(D2UnitStrc* pItem, D2ItemsTxt* p
     {
     case 1:
         sub_005267E0(pBuffer, D2LANG_GetStringFromTblIndex(pRecord->wStringId));
-        sub_00526700(pBuffer, pLineEnd);
+        Unicode::strcat(pBuffer, pLineEnd);
         break;
 
     case 2:
@@ -914,10 +912,10 @@ static void __stdcall INV_AppendItemFormulaText(D2UnitStrc* pItem, D2ItemsTxt* p
         }
         sub_005267E0(pBuffer, D2LANG_GetStringFromTblIndex(pRecord->wStringId));
         SStrPrintf((char*)szValue, 10, gszFormatLd, nValue);
-        sub_00526F20(W(wszValue), (char*)szValue, 9);
-        sub_00526700(pBuffer, pSeparator);
-        sub_00526700(pBuffer, W(wszValue));
-        sub_00526700(pBuffer, pLineEnd);
+        Unicode::win2Unicode(W(wszValue), (char*)szValue, 9);
+        Unicode::strcat(pBuffer, pSeparator);
+        Unicode::strcat(pBuffer, W(wszValue));
+        Unicode::strcat(pBuffer, pLineEnd);
         break;
     }
 
@@ -928,10 +926,10 @@ static void __stdcall INV_AppendItemFormulaText(D2UnitStrc* pItem, D2ItemsTxt* p
         int nValue = ITEMMODS_EvaluateItemFormula(pPlayer, pItem, pRecord->dwCalc[0]);
         sub_005267E0(pBuffer, D2LANG_GetStringFromTblIndex(pRecord->wStringId));
         SStrPrintf((char*)szValue, 10, gszFormatLd, nValue);
-        sub_00526F20(W(wszValue), (char*)szValue, 9);
-        sub_00526700(pBuffer, pSeparator);
-        sub_00526700(pBuffer, W(wszValue));
-        sub_00526700(pBuffer, pLineEnd);
+        Unicode::win2Unicode(W(wszValue), (char*)szValue, 9);
+        Unicode::strcat(pBuffer, pSeparator);
+        Unicode::strcat(pBuffer, W(wszValue));
+        Unicode::strcat(pBuffer, pLineEnd);
         break;
     }
 
@@ -940,8 +938,8 @@ static void __stdcall INV_AppendItemFormulaText(D2UnitStrc* pItem, D2ItemsTxt* p
         int nValue = ITEMMODS_EvaluateItemFormula(pPlayer, pItem, pRecord->dwCalc[0]);
         unsigned int wszText[0x100];
         sub_005269D0_FormatText(0x200, W(wszText), D2LANG_GetStringFromTblIndex(pRecord->wStringId), nValue);
-        sub_00526700(pBuffer, W(wszText));
-        sub_00526700(pBuffer, pLineEnd);
+        Unicode::strcat(pBuffer, W(wszText));
+        Unicode::strcat(pBuffer, pLineEnd);
         break;
     }
     }
@@ -952,8 +950,8 @@ static void INV_AppendBookCharges(Unicode* pText)
     const Unicode* pColorEnd = D2LANG_GetStringFromTblIndex(0xF9E);
     D2_ASSERT(ITEMSIsA(gpHoverItem, 0x35), 0xC43);
     SKILLDESC_BuildSocketFillerText(gpHoverItem, pText, 0x200);
-    sub_00526700(pText, D2LANG_GetStringFromTblIndex(0x2B48));
-    sub_00526700(pText, pColorEnd);
+    Unicode::strcat(pText, D2LANG_GetStringFromTblIndex(0x2B48));
+    Unicode::strcat(pText, pColorEnd);
 }
 
 static void __stdcall INV_AppendSocketedGemLetters(Unicode* pText, D2UnitStrc* pItem)
@@ -986,10 +984,10 @@ static void __stdcall INV_AppendSocketedGemLetters(Unicode* pText, D2UnitStrc* p
                     if (!bAny)
                     {
                         bAny = 1;
-                        sub_00526700(pText, D2LANG_GetStringFromTblIndex(0x501A));
+                        Unicode::strcat(pText, D2LANG_GetStringFromTblIndex(0x501A));
                     }
                     sub_00526320_ToUnicode(W(wszLetter), pGemsTxtRecord->szLetter, 6);
-                    sub_00526700(pText, W(wszLetter));
+                    Unicode::strcat(pText, W(wszLetter));
                 }
             }
         }
@@ -997,8 +995,8 @@ static void __stdcall INV_AppendSocketedGemLetters(Unicode* pText, D2UnitStrc* p
     if (bAny)
     {
         sub_00526320_ToUnicode(W(wszLetter), gszQuote, 5);
-        sub_00526700(pText, W(wszLetter));
-        sub_00526700(pText, pColorEnd);
+        Unicode::strcat(pText, W(wszLetter));
+        Unicode::strcat(pText, pColorEnd);
     }
 }
 
@@ -1034,8 +1032,8 @@ static void __stdcall INV_AppendShopPriceText(const Unicode* pSource, Unicode* p
     {
         unsigned int wszLabel[0x40];
         sub_005267E0(W(wszLabel), D2LANG_GetStringFromTblIndex(0x58DA));
-        sub_00526700(pText, pColorEnd);
-        sub_00526700(pText, INV_PrefixColorCode(W(wszLabel), 1));
+        Unicode::strcat(pText, pColorEnd);
+        Unicode::strcat(pText, INV_PrefixColorCode(W(wszLabel), 1));
     }
 
     int nSetIndex;
@@ -1043,9 +1041,9 @@ static void __stdcall INV_AppendShopPriceText(const Unicode* pSource, Unicode* p
     {
         if (W(wszName)[0].wChar)
         {
-            sub_00526700(pText, pColorEnd);
+            Unicode::strcat(pText, pColorEnd);
         }
-        sub_00526700(pText, W(wszName));
+        Unicode::strcat(pText, W(wszName));
         return;
     }
 
@@ -1053,8 +1051,8 @@ static void __stdcall INV_AppendShopPriceText(const Unicode* pSource, Unicode* p
     {
         unsigned int wszLabel[0x20];
         sub_005267E0(W(wszLabel), D2LANG_GetStringFromTblIndex(0xD05));
-        sub_00526700(pText, pColorEnd);
-        sub_00526700(pText, INV_PrefixColorCode(W(wszLabel), 1));
+        Unicode::strcat(pText, pColorEnd);
+        Unicode::strcat(pText, INV_PrefixColorCode(W(wszLabel), 1));
     }
 }
 
@@ -1145,13 +1143,13 @@ void __stdcall INV_DrawItemTooltip(D2UnitStrc* pUnit, int nFlag)
                 sub_005267E0(W(wszSwap), D2LANG_GetStringFromTblIndex(0x58C6));
                 if (CUNIT_GetHotkeyBinding(0x2C, 1) != 0xFFFF)
                 {
-                    sub_00526700(W(wszSwap), D2LANG_GetStringFromTblIndex(0xF9D));
-                    sub_00526700(W(wszSwap), CMDTBL_GetKeyName(0x2C, 1));
+                    Unicode::strcat(W(wszSwap), D2LANG_GetStringFromTblIndex(0xF9D));
+                    Unicode::strcat(W(wszSwap), CMDTBL_GetKeyName(0x2C, 1));
                 }
                 else if (CUNIT_GetHotkeyBinding(0x2C, 0) != 0xFFFF)
                 {
-                    sub_00526700(W(wszSwap), D2LANG_GetStringFromTblIndex(0xF9D));
-                    sub_00526700(W(wszSwap), CMDTBL_GetKeyName(0x2C, 0));
+                    Unicode::strcat(W(wszSwap), D2LANG_GetStringFromTblIndex(0xF9D));
+                    Unicode::strcat(W(wszSwap), CMDTBL_GetKeyName(0x2C, 0));
                 }
                 int nOffset = 0x170;
                 if (sub_00468730() > gnPanelOffsetX + 0x1F4)
@@ -1179,51 +1177,51 @@ void __stdcall INV_DrawItemTooltip(D2UnitStrc* pUnit, int nFlag)
             {
                 INV_BuildItemName(gpHoverItem, W(wszName), 0x80);
                 sub_005267E0(W(wszUnidentified), D2LANG_GetStringFromTblIndex(0xD7F));
-                sub_00526700(W(wszUnidentified), pColorEnd);
-                sub_00526700(W(wszText), W(wszUnidentified));
+                Unicode::strcat(W(wszUnidentified), pColorEnd);
+                Unicode::strcat(W(wszText), W(wszUnidentified));
                 switch (ITEMS_GetItemType(gpHoverItem))
                 {
                 case 0x3C:
                 case 0x55:
                 case 0x56:
                 case 0x57:
-                    sub_00526700(W(wszText), D2LANG_GetStringFromTblIndex(0x2AA5));
-                    sub_00526700(W(wszText), pColorEnd);
+                    Unicode::strcat(W(wszText), D2LANG_GetStringFromTblIndex(0x2AA5));
+                    Unicode::strcat(W(wszText), pColorEnd);
                     break;
                 case 0x3D:
                 case 0x47:
-                    sub_00526700(W(wszText), D2LANG_GetStringFromTblIndex(0x2AA9));
-                    sub_00526700(W(wszText), pColorEnd);
+                    Unicode::strcat(W(wszText), D2LANG_GetStringFromTblIndex(0x2AA9));
+                    Unicode::strcat(W(wszText), pColorEnd);
                     break;
                 case 0x3E:
                 case 0x45:
-                    sub_00526700(W(wszText), D2LANG_GetStringFromTblIndex(0x2AA7));
-                    sub_00526700(W(wszText), pColorEnd);
+                    Unicode::strcat(W(wszText), D2LANG_GetStringFromTblIndex(0x2AA7));
+                    Unicode::strcat(W(wszText), pColorEnd);
                     break;
                 case 0x3F:
                 case 0x46:
-                    sub_00526700(W(wszText), D2LANG_GetStringFromTblIndex(0x2AA8));
-                    sub_00526700(W(wszText), pColorEnd);
+                    Unicode::strcat(W(wszText), D2LANG_GetStringFromTblIndex(0x2AA8));
+                    Unicode::strcat(W(wszText), pColorEnd);
                     break;
                 case 0x40:
                 case 0x44:
-                    sub_00526700(W(wszText), D2LANG_GetStringFromTblIndex(0x2AA6));
-                    sub_00526700(W(wszText), pColorEnd);
+                    Unicode::strcat(W(wszText), D2LANG_GetStringFromTblIndex(0x2AA6));
+                    Unicode::strcat(W(wszText), pColorEnd);
                     break;
                 case 0x41:
                 case 0x43:
                 case 0x58:
-                    sub_00526700(W(wszText), D2LANG_GetStringFromTblIndex(0x2AAB));
-                    sub_00526700(W(wszText), pColorEnd);
+                    Unicode::strcat(W(wszText), D2LANG_GetStringFromTblIndex(0x2AAB));
+                    Unicode::strcat(W(wszText), pColorEnd);
                     break;
                 case 0x42:
                 case 0x48:
                 case 0x49:
-                    sub_00526700(W(wszText), D2LANG_GetStringFromTblIndex(0x2AAA));
-                    sub_00526700(W(wszText), pColorEnd);
+                    Unicode::strcat(W(wszText), D2LANG_GetStringFromTblIndex(0x2AAA));
+                    Unicode::strcat(W(wszText), pColorEnd);
                     break;
                 }
-                sub_00526700(W(wszText), W(wszName));
+                Unicode::strcat(W(wszText), W(wszName));
                 INV_PrefixColorCode(W(wszText), 0);
                 INV_AppendShopPriceText(W(wszText), W(wszTooltip));
                 D2Win_10131_GetTextDimensions(W(wszTooltip), &nWidth, &nHeight);
@@ -1258,8 +1256,8 @@ void __stdcall INV_DrawItemTooltip(D2UnitStrc* pUnit, int nFlag)
             const int nClass = ITEMS_GetClassOfClassSpecificItem(gpHoverItem);
             if (nClass != 7)
             {
-                sub_00526700(W(wszClassReq), D2LANG_GetStringFromTblIndex(nClass + 0x2AA5));
-                sub_00526700(W(wszClassReq), pColorEnd);
+                Unicode::strcat(W(wszClassReq), D2LANG_GetStringFromTblIndex(nClass + 0x2AA5));
+                Unicode::strcat(W(wszClassReq), pColorEnd);
                 if (UNITS_GetWeaponClass(pPlayer) != nClass)
                 {
                     bRedClass = 1;
@@ -1304,8 +1302,8 @@ void __stdcall INV_DrawItemTooltip(D2UnitStrc* pUnit, int nFlag)
             if (ITEMSIsA(gpHoverItem, 0xD))
             {
                 const Unicode* pColorEnd2 = D2LANG_GetStringFromTblIndex(0xF9E);
-                sub_00526700(W(wszMisc), D2LANG_GetStringFromTblIndex(0x4FD6));
-                sub_00526700(W(wszMisc), pColorEnd2);
+                Unicode::strcat(W(wszMisc), D2LANG_GetStringFromTblIndex(0x4FD6));
+                Unicode::strcat(W(wszMisc), pColorEnd2);
             }
 
             if (ITEMSIsA(gpHoverItem, 0x2D) || ITEMSIsA(gpHoverItem, 0x32))
@@ -1414,7 +1412,7 @@ void __stdcall INV_DrawItemTooltip(D2UnitStrc* pUnit, int nFlag)
             else
             {
                 sub_005267E0(W(wszUnidentified), D2LANG_GetStringFromTblIndex(0xD7F));
-                sub_00526700(W(wszUnidentified), pColorEnd);
+                Unicode::strcat(W(wszUnidentified), pColorEnd);
             }
             INV_AppendItemFormulaText(gpHoverItem, pItemsTxt, W(wszFormula));
             INV_BuildItemName(gpHoverItem, W(wszName), 0x100);
@@ -1429,27 +1427,27 @@ void __stdcall INV_DrawItemTooltip(D2UnitStrc* pUnit, int nFlag)
                 nColor = 8;
             }
 
-            sub_00526700(W(wszText), INV_PrefixColorCode(W(wszProps), 3));
-            sub_00526700(W(wszText), INV_PrefixColorCode(W(wszUnidentified), 1));
-            sub_00526700(W(wszText), INV_PrefixColorCode(W(wszAttackSpeed), 0));
-            sub_00526700(W(wszText), INV_PrefixColorCode(W(wszLevelReq), bRedLevel));
-            sub_00526700(W(wszText), INV_PrefixColorCode(W(wszReqStr), bRedStr));
-            sub_00526700(W(wszText), INV_PrefixColorCode(W(wszReqDex), bRedDex));
-            sub_00526700(W(wszText), INV_PrefixColorCode(W(wszClassReq), bRedClass));
-            sub_00526700(W(wszText), INV_PrefixColorCode(W(wszDurability), 0));
-            sub_00526700(W(wszText), INV_PrefixColorCode(W(wszBookCharges), 0));
-            sub_00526700(W(wszText), INV_PrefixColorCode(W(wszMisc), 0));
-            sub_00526700(W(wszText), INV_PrefixColorCode(W(wszFormula), 0));
-            sub_00526700(W(wszText), INV_PrefixColorCode(W(wszDamage), 0));
-            sub_00526700(W(wszText), INV_PrefixColorCode(W(wszThrowDamage), 0));
-            sub_00526700(W(wszText), INV_PrefixColorCode(W(wszBlock), 0));
-            sub_00526700(W(wszText), INV_PrefixColorCode(W(wszDefense), 0));
-            sub_00526700(W(wszText), INV_PrefixColorCode(W(wszGems), 4));
+            Unicode::strcat(W(wszText), INV_PrefixColorCode(W(wszProps), 3));
+            Unicode::strcat(W(wszText), INV_PrefixColorCode(W(wszUnidentified), 1));
+            Unicode::strcat(W(wszText), INV_PrefixColorCode(W(wszAttackSpeed), 0));
+            Unicode::strcat(W(wszText), INV_PrefixColorCode(W(wszLevelReq), bRedLevel));
+            Unicode::strcat(W(wszText), INV_PrefixColorCode(W(wszReqStr), bRedStr));
+            Unicode::strcat(W(wszText), INV_PrefixColorCode(W(wszReqDex), bRedDex));
+            Unicode::strcat(W(wszText), INV_PrefixColorCode(W(wszClassReq), bRedClass));
+            Unicode::strcat(W(wszText), INV_PrefixColorCode(W(wszDurability), 0));
+            Unicode::strcat(W(wszText), INV_PrefixColorCode(W(wszBookCharges), 0));
+            Unicode::strcat(W(wszText), INV_PrefixColorCode(W(wszMisc), 0));
+            Unicode::strcat(W(wszText), INV_PrefixColorCode(W(wszFormula), 0));
+            Unicode::strcat(W(wszText), INV_PrefixColorCode(W(wszDamage), 0));
+            Unicode::strcat(W(wszText), INV_PrefixColorCode(W(wszThrowDamage), 0));
+            Unicode::strcat(W(wszText), INV_PrefixColorCode(W(wszBlock), 0));
+            Unicode::strcat(W(wszText), INV_PrefixColorCode(W(wszDefense), 0));
+            Unicode::strcat(W(wszText), INV_PrefixColorCode(W(wszGems), 4));
             if (ITEMS_CheckItemFlag(gpHoverItem, 0x100, 0x10A7, ".\\UI\\inv.cpp"))
             {
                 nColor = 1;
             }
-            sub_00526700(W(wszText), INV_PrefixColorCode(W(wszName), nColor));
+            Unicode::strcat(W(wszText), INV_PrefixColorCode(W(wszName), nColor));
 
             if (gnInvPanelMode && (unsigned int)(gnInvPanelMode - 1) <= 8)
             {
@@ -1468,15 +1466,15 @@ void __stdcall INV_DrawItemTooltip(D2UnitStrc* pUnit, int nFlag)
                     {
                         sub_005267E0(W(wszText), W(wszTooltip));
                         sub_005267E0(W(wszTooltip), D2LANG_GetStringFromTblIndex(0x89D));
-                        sub_00526700(W(wszTooltip), pColorEnd);
-                        sub_00526700(W(wszTooltip), W(wszText));
+                        Unicode::strcat(W(wszTooltip), pColorEnd);
+                        Unicode::strcat(W(wszTooltip), W(wszText));
                     }
                     else if (pItemsTxt->dwCode == 0x20786F62)
                     {
                         sub_005267E0(W(wszText), W(wszTooltip));
                         sub_005267E0(W(wszTooltip), D2LANG_GetStringFromTblIndex(0x89C));
-                        sub_00526700(W(wszTooltip), pColorEnd);
-                        sub_00526700(W(wszTooltip), W(wszText));
+                        Unicode::strcat(W(wszTooltip), pColorEnd);
+                        Unicode::strcat(W(wszTooltip), W(wszText));
                     }
                 }
                 nPopupArg = 4;
