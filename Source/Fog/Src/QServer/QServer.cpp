@@ -1224,12 +1224,6 @@ int __stdcall QSERVER_BroadcastToAllClients(D2QueueServerStrc* pServer, char* pD
     return 1;
 }
 
-// calling-convention shim (not game code)
-void __fastcall sub_006BF320_Shim(D2QueueServerStrc* pServer)
-{
-    QSERVER_FreePending(pServer);
-    FOG_Free(pServer, ".\\Src\\QServer\\QServer.cpp", 0, 0);
-}
 
 // 0x006BFB70
 D2QClientStrc* __fastcall QSrvAddClient(D2QueueServerStrc* server,unsigned int socket,unsigned int address)
@@ -1689,11 +1683,6 @@ void __stdcall QSERVER_DisconnectIP(D2QueueServerStrc* pServer, unsigned int nIP
     LOGMANAGER_LogWritePrefixedLine("HACK", "[HACKLIST]  IP:%s  QSDisconnectIP() from FILE:%s  LINE:%d", sub_006B013E_FormatIP(nIP), pFile, nLine);
 }
 
-// calling-convention shim (not game code)
-void __stdcall shim_9(D2QueueServerStrc* pServer)
-{
-    QSERVER_FreeRecords(pServer);
-}
 
 // build: context sub_CallSite_SendToKey
 // calling-convention shim (not game code)

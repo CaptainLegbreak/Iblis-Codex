@@ -5873,10 +5873,5 @@ int __fastcall MISSMODE_SrvDo01_BasicMissile(D2GameStrc* pGame, D2UnitStrc* pMis
 
 struct D2LevelsTxt;
 
-// calling-convention shim (not game code)
-int __fastcall sub_005ADA80_Shim(D2UnitStrc* pMissile)
-{
-    return MISSMODE_GetPierceFlags(pMissile);
-}
 
 #include "gen/data/Source/D2Game/MISSILES/MissMode.inc"

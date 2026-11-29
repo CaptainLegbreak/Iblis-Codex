@@ -702,11 +702,6 @@ void __fastcall PLRMSG_SendWalkMode(D2GameStrc* pGame, D2UnitStrc* pUnit, D2Clie
     }
 }
 
-// calling-convention shim (not game code)
-int __stdcall sub_005485B0_Shim(D2UnitStrc* pUnit)
-{
-	return PLRMSG_GetPotionLifePercent(pUnit);
-}
 
 // 0x005482A0
 void __fastcall PLRMSG_SendKnockbackMode(D2GameStrc* pGame, D2UnitStrc* pUnit, D2ClientStrc* pClient, int nAnimMode)

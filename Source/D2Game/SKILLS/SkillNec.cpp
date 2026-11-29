@@ -1092,11 +1092,6 @@ void __fastcall SKILLS_CurseStateCallback_ResetAlignment(D2UnitStrc* pUnit, int 
     TARGETS_RemoveUnitNode(SUNIT_GetGameFromUnit(pUnit), pUnit);
 }
 
-// calling-convention shim (not game code)
-int __fastcall sub_005C3300_Shim(D2UnitStrc* pUnit)
-{
-    return SKILLS_CanReviveCorpse(pUnit);
-}
 
 static inline int UNITS_GetUnitId(D2UnitStrc* pUnit)
 {
