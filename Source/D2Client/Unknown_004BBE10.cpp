@@ -220,7 +220,7 @@ extern "C" D2CelStrc* __stdcall CelGetHandle(D2GfxDataStrc* pContext);          
 
 extern "C" int __stdcall CelGetWidth(D2CelStrc* pCel);                                                                 // 0x006018C0
 
-extern "C" int __stdcall CelGetHeight(D2CelStrc* pCel);                                                                // 0x006018F0
+extern "C" unsigned int __stdcall CelGetHeight(D2CelStrc* pCel);                                                                // 0x006018F0
 
 
 

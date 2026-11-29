@@ -2629,7 +2629,7 @@ int __stdcall INVENTORY_GetItemGUIDFromNode(D2InventoryNodeStrc* pNode)
 }
 
 // 0x0063CD60
-int __stdcall INVENTORY_GetItemCount(D2InventoryStrc* pInventory)
+unsigned int __stdcall INVENTORY_GetItemCount(D2InventoryStrc* pInventory)
 {
     if (!pInventory)
     {

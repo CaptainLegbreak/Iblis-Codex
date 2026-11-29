@@ -141,7 +141,7 @@ D2SkillStrc* __stdcall UNITS_GetRightSkill(D2UnitStrc* hUnit); // 0x006201D0
 void __stdcall UNITS_SetUsedSkill(D2UnitStrc* hUnit, D2SkillStrc* pUsedSkill); // 0x00620210
 D2UnitStrc* __stdcall UNITS_AllocUnit(D2PoolSystemStrc* pMemPool, int nUnitType); // 0x00620290
 void __stdcall UNITS_FreeUnit(D2UnitStrc* unit); // 0x00620300
-int __stdcall UNITS_GetPrecisionX(D2UnitStrc* ptUnit); // 0x006203B0
+unsigned int __stdcall UNITS_GetPrecisionX(D2UnitStrc* ptUnit); // 0x006203B0
 int __stdcall UNITS_GetPrecisionY(D2UnitStrc* ptUnit); // 0x00620410
 int __stdcall UNITS_GetUnitSizeX(D2UnitStrc* pUnit); // 0x00620510
 int __stdcall UNITS_GetUnitSizeY(D2UnitStrc* ptUnit); // 0x006205A0
@@ -301,7 +301,7 @@ D2InventoryNodeStrc* __stdcall INVENTORY_GetTradeInventory(D2InventoryStrc* pInv
 void __stdcall INVENTORY_FreeTradeInventory(D2InventoryStrc* pInventory); // 0x0063CBD0
 D2InventoryNodeStrc* __stdcall INVENTORY_GetNextNode(D2InventoryNodeStrc* pNode); // 0x0063CD20
 int __stdcall INVENTORY_GetItemGUIDFromNode(D2InventoryNodeStrc* pNode); // 0x0063CD40
-int __stdcall INVENTORY_GetItemCount(D2InventoryStrc* pInventory); // 0x0063CD60
+unsigned int __stdcall INVENTORY_GetItemCount(D2InventoryStrc* pInventory); // 0x0063CD60
 int __stdcall INVENTORY_GetWieldType(D2UnitStrc* pPlayer, D2InventoryStrc* pInventory); // 0x0063D340
 int __stdcall INVENTORY_GetCorpseCount(D2InventoryStrc* pInventory); // 0x0063D5F0
 struct D2CorpseStrc;

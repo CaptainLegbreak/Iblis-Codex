@@ -2973,7 +2973,7 @@ int __cdecl GAME_GetPing()
 }
 
 // 0x0044CE70
-int __cdecl GAME_GetPingAverage()
+unsigned int __cdecl GAME_GetPingAverage()
 {
     return gdwPingAverage;
 }
@@ -3579,7 +3579,7 @@ int __cdecl GAME_GetFrameCount()
 }
 
 // 0x0044DAC0
-int __cdecl GAME_GetInteractDeadline()
+unsigned int __cdecl GAME_GetInteractDeadline()
 {
     return gnInteractDeadline;
 }

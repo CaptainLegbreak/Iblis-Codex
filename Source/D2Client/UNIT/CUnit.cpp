@@ -2078,7 +2078,7 @@ void __fastcall CUNIT_SyncFromServerUnit(D2UnitStrc* pUnit)
 }
 
 // 0x00465400
-short __fastcall CUNIT_GetPlayerPartyId(D2UnitStrc* pUnit)
+unsigned short __fastcall CUNIT_GetPlayerPartyId(D2UnitStrc* pUnit)
 {
     if (pUnit && pUnit->dwUnitType == UNIT_PLAYER)
     {

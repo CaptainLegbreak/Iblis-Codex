@@ -974,7 +974,7 @@ static void D2CMPSpriteCacheUnlink(D2SpriteCacheStrc* pCache, D2SpriteCacheNodeS
 }
 
 // 0x005FF2A0
-int __cdecl D2CMPSpriteNumAsyncLoads()
+unsigned int __cdecl D2CMPSpriteNumAsyncLoads()
 {
     int nCount = 0;
     for (D2SpriteCacheNodeStrc* pNode = gCmpTileCache.pHeadB; pNode; pNode = pNode->pNext)

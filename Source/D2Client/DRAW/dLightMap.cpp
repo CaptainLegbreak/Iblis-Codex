@@ -143,7 +143,7 @@ static void __stdcall DLIGHTMAP_SetupStepDirection(int nX, int nY, D2R01LightStr
 static void DLIGHTMAP_BlendLightCell(int nCol, int nRow); // 0x00474C00
 
 
-unsigned int __stdcall UNITS_GetPrecisionX(D2UnitStrc* pUnit); // 0x006203B0
+unsigned int __stdcall UNITS_GetPrecisionX(D2UnitStrc* ptUnit); // 0x006203B0
 
 int __stdcall UNITS_GetPrecisionY(D2UnitStrc* ptUnit); // 0x00620410
 
