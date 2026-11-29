@@ -1959,32 +1959,14 @@ inline void D2StormArray408Strc::ReserveInline(unsigned int nCount, int bRound)
     }
 }
 
-D2StormArray408Strc* D2StormArray408Strc::sub_0051D2C0_InitBase()
-{
-    m_alloc = 0;
-    m_count = 0;
-    m_data = 0;
-    return this;
-}
+
 
 // build: symbol ?BNNEWS_CopyNewsItem@* 0x0051D350
-void __fastcall BNNEWS_CopyNewsItem(D2Storm408ElemStrc* pDst, const D2Storm408ElemStrc* pSrc)
-{
-    if (pDst)
-        *pDst = *pSrc;
-}
+void __fastcall BNNEWS_CopyNewsItem(D2Storm408ElemStrc* pDst, const D2Storm408ElemStrc* pSrc); // 0x0051D350
 
-void D2StormArray408Strc::sub_0051D570_FreeData()
-{
-    if (m_data)
-        SMemFree(m_data, gszTypeNewsTableItem, -2, 0);
-}
 
-void D2StormArray408Strc::sub_0051D670_FreeData()
-{
-    if (m_data)
-        SMemFree(m_data, gszTypeNewsTableItem, -2, 0);
-}
+
+
 
 // 0x0060F930
 D2CommonStormSlotArrayAViewStrc::~D2CommonStormSlotArrayAViewStrc()
@@ -2132,35 +2114,13 @@ D2CommonStormZeroAStrc::D2CommonStormZeroAStrc()
     m_value = 0;
 }
 
-void D2StormArray408Strc::sub_0051D6A0_Clear()
-{
-    if (m_data)
-        SMemFree(m_data, gszTypeNewsTableItem, -2, 0);
-    m_alloc = 0;
-    m_count = 0;
-    m_data = 0;
-}
 
-D2StormArray408Strc* D2StormArray408Strc::sub_0051D720_Init()
-{
-    m_alloc = 0;
-    m_count = 0;
-    m_data = 0;
-    m_chunk = 0;
-    return this;
-}
 
-void D2StormArray408Strc::sub_0051D730_FreeData()
-{
-    if (m_data)
-        SMemFree(m_data, gszTypeNewsTableItem, -2, 0);
-}
 
-D2Storm408ElemStrc* D2StormArray408Strc::sub_0051D7A0_New()
-{
-    ReserveInline(1, 1);
-    return &m_data[m_count++];
-}
+
+
+
+
 
 // 0x0060FE40
 D2CommonStormZeroBStrc::D2CommonStormZeroBStrc()
@@ -2342,18 +2302,10 @@ D2CommonStormHashTableBStrc::~TSHashTable()
 }
 
 // build: symbol ?DRLGANIM_MapTileType@* 0x0066D7E0
-int __fastcall DRLGANIM_MapTileType(int nId)
-{
-    return gnTileTypeTable[nId];
-}
+int __fastcall DRLGANIM_MapTileType(int nId); // 0x0066D7E0
 
 // build: symbol ?DRLGANIM_TileToClientCoords@* 0x0066D800
-void __fastcall DRLGANIM_TileToClientCoords(int* pX, int* pY)
-{
-    *pY += 1;
-    DUNGEON_GameTileToClientCoords(pX, pY);
-    *pY += 0x28;
-}
+void __fastcall DRLGANIM_TileToClientCoords(int* pX, int* pY); // 0x0066D800
 
 // 0x006105F0
 D2CommonStormZero6105F0Strc::D2CommonStormZero6105F0Strc() : n0x04(0), n0x08(0), n0x0C(0), n0x10(0), n0x14(0)

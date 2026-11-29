@@ -183,7 +183,7 @@ int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char*
 
 extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize); // 0x006829C0
 
-void __stdcall FOG_AddLinkCode(D2TxtLinkStrc* pLinker, unsigned int dwCode); // 0x006BD230
+int __stdcall FOG_AddLinkCode(void* pLinker, unsigned nCode); // 0x006BD230
 
 void* __stdcall D2COMP_CompileTxt(void* hArchive, const char* szName, D2BinFieldStrc* pBinField, int* pRecordCount, int nRecordSize); // 0x00504430
 
@@ -197,11 +197,9 @@ extern const char gszGuildSuffix[]; // 0x006DCE64
 
 Unicode* __fastcall sub_005267E0(Unicode*,const Unicode*); // 0x005267E0
 
-Unicode* __fastcall sub_00526700(Unicode*,const Unicode*); // 0x00526700
 
 int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
 
-Unicode* __fastcall sub_00526F20(Unicode*,const char*,int); // 0x00526F20
 
 
 int __fastcall D2Win_10127_SetFont(int); // 0x00502EF0
@@ -1918,10 +1916,10 @@ int __fastcall D2COMP_DrawCompositeLabel(D2CompositeUnitStrc* unit)
  if((flags & gdwBitMasks[6]) || (flags & gdwBitMasks[7])){
   const char* title=D2Win_10160_GetPlayerTitle(unit->nUnitIndex,3*((flags>>5)&1)+2*((flags>>7)&1)+((flags>>6)&1),(flags>>12)&1);
   Unicode titleText[256];
-  sub_00526F20(titleText,title,255);
+  Unicode::win2Unicode(titleText,title,255);
   memset(text,0,sizeof(text));
   sub_005267E0(text,titleText);
-  sub_00526700(text,(Unicode*)unit->wszCharName);
+  Unicode::strcat(text,(Unicode*)unit->wszCharName);
  }else{
   if(unit->dwProductCode=='D2DV' || unit->dwProductCode=='D2ST' || unit->dwProductCode=='D2XP')
    sub_005267E0(text,(Unicode*)unit->wszCharName);
@@ -1930,10 +1928,10 @@ int __fastcall D2COMP_DrawCompositeLabel(D2CompositeUnitStrc* unit)
  Unicode decoration[256];
  if(UNICODE_StrLen((Unicode*)unit->wszGuildTag)){
   sub_00526320_ToUnicode(decoration,gszGuildPrefix,256);
-  sub_00526700(text,decoration);
-  sub_00526700(text,(Unicode*)unit->wszGuildTag);
+  Unicode::strcat(text,decoration);
+  Unicode::strcat(text,(Unicode*)unit->wszGuildTag);
   sub_00526320_ToUnicode(decoration,gszGuildSuffix,256);
-  sub_00526700(text,decoration);
+  Unicode::strcat(text,decoration);
  }
  D2Win_10127_SetFont(12);
  D2COMP_TruncateTextToWidth(text,120);
@@ -1998,7 +1996,7 @@ ShowLevel:
                 }
 
                 sub_00526320_ToUnicode(wszText, "Realm: ", 256);
-                sub_00526700(wszText, (Unicode*)pCompositeUnit->wszRealmName);
+                Unicode::strcat(wszText, (Unicode*)pCompositeUnit->wszRealmName);
                 D2COMP_AddHoverTextLine(wszText, lines, &nCount, &nWidth, &nHeight);
             }
         }
@@ -2082,7 +2080,7 @@ ShowLevel:
     }
 
     sub_00526320_ToUnicode(wszText, "Account Name: ", 256);
-    sub_00526700(wszText, (Unicode*)pCompositeUnit->wszAccountName);
+    Unicode::strcat(wszText, (Unicode*)pCompositeUnit->wszAccountName);
     D2COMP_AddHoverTextLine(wszText, lines, &nCount, &nWidth, &nHeight);
 
     const int nBoxHeight = nHeight + 6;

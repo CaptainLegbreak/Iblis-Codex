@@ -65,7 +65,7 @@ void __stdcall D2GFX_DrawBoxAlpha(int nXStart, int nYStart, int nXEnd, int nYEnd
 
 void __stdcall D2GFX_ClearScreen(int bPartial); // 0x004F63B0
 
-int __stdcall sub_004F6480(D2GfxDataStrc* pContext, int nX, int nY, int nGamma, int nDrawMode, int nPalette); // 0x004F6480
+void __stdcall TEXTURE_CelDraw(D2GfxDataStrc* pData, int nXPos, int nYPos, unsigned int dwGamma, int eDrawMode, unsigned char* pPalette); // 0x004F6480
 
 int __fastcall CONTROL_AppendToDeadList(D2WinControlStrc* pControl); // 0x004F9250
 
@@ -237,9 +237,9 @@ D2WinControlStrc* __fastcall PROGRESSBAR_Create(int nX, int nY, int nWidth, int 
 
 D2WinControlStrc* __fastcall SCROLLBAR_Create(int nX, int nY, int nWidth, int nHeight, D2CelFileStrc* pCellFile, int pfnHandler); // 0x005084F0
 
-void __fastcall D2SOUND_10049(int nState); // 0x00514D00
+int __fastcall D2SOUND_SetMusicVolumeOption(int nValue); // 0x00514D00
 
-void __fastcall D2SOUND_10070(int nArg); // 0x00514D90
+int __fastcall D2SOUND_SetOptionsMusicOption(int nValue); // 0x00514D90
 
 D2ArchiveHandleStrc* __fastcall ARCHIVE_LoadMPQFile(const char* szFileName, void* hFile, void* pfShowMessage, int nPriority); // 0x00517332
 
@@ -1069,7 +1069,7 @@ void __cdecl CURSOR_Draw()
         tContext.nFrame = gnCursorFrame;
         tContext.pCelFile = gpCursorCellFile;
         tContext.nDirection = 0;
-        sub_004F6480(&tContext, nX <= 0 ? 0 : nX, (nY <= 0 ? 0 : nY) - 1, -1, 5, 0);
+        TEXTURE_CelDraw(&tContext, nX <= 0 ? 0 : nX, (nY <= 0 ? 0 : nY) - 1, -1, 5, 0);
     }
 }
 
@@ -1134,14 +1134,14 @@ void __stdcall D2Win_UpdateAndDraw()
             {
                 for (int x = 0; x < 1024; x += 256)
                 {
-                    sub_004F6480(&tContext, x, y, -1, 5, 0);
+                    TEXTURE_CelDraw(&tContext, x, y, -1, 5, 0);
                     ++tContext.nFrame;
                 }
             }
 
             for (int x = 0; x < 1024; x += 256)
             {
-                sub_004F6480(&tContext, x, nScreenHeight - 1, -1, 5, 0);
+                TEXTURE_CelDraw(&tContext, x, nScreenHeight - 1, -1, 5, 0);
                 ++tContext.nFrame;
             }
         }
@@ -1457,7 +1457,7 @@ void __stdcall D2Win_COMMANDS_ActivateApp(SMSGHANDLER_PARAMS* pMsg)
             D2Win_10176_StartPaletteFlash(1);
         }
 
-        D2SOUND_10049(gnSavedVolume);
+        D2SOUND_SetMusicVolumeOption(gnSavedVolume);
         gbDeactivated = 0;
     }
     else
@@ -1559,12 +1559,12 @@ void __stdcall D2Win_COMMANDS_ToggleMusic(SMSGHANDLER_PARAMS* pMsg)
     if (D2SOUND_GetOptionsMusicOption())
     {
         D2SOUND_FadeOutStreamChannel();
-        D2SOUND_10070(0);
+        D2SOUND_SetOptionsMusicOption(0);
     }
     else
     {
         D2SOUND_10034(1);
-        D2SOUND_10070(1);
+        D2SOUND_SetOptionsMusicOption(1);
     }
 
     pMsg->bReturn = 1;

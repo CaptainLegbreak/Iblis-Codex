@@ -138,7 +138,7 @@ D2GfxLightStrc* __stdcall D2Common_10958(D2UnitStrc* pUnit, void* pValue);      
 
 
 
-void __fastcall SCMD_FreePacketBuffer(void* pArg);                                                  // 0x0045F9F0
+void __fastcall SCMD_FreePacketBuffer(D2UnitStrc* pUnit); // 0x0045F9F0
 
 
 void __stdcall sub_006488A0_SetDirection(D2DynamicPathStrc* pPath, int nDirection);                         // 0x006488A0
@@ -368,7 +368,7 @@ extern int gbHoverInGrid; // 0x007BCBE4
 
 extern int gbHoverInBodyLoc; // 0x007BCBE8
 
-extern int gpHoverItem; // 0x007BCBF4
+extern D2UnitStrc* gpHoverItem; // 0x007BCBF4
 
 extern int gpLastHoverItem; // 0x007BCBF8
 
@@ -3360,40 +3360,12 @@ void __fastcall CUNIT_SetDialogState(int nState)
 
 
 // build: symbol ?DDDEBUGFONT_FreeDebugFont@* 0x005125B0
-void __cdecl DDDEBUGFONT_FreeDebugFont()
-{
-    if (gpDDrawDebugFontGlyphs)
-    {
-        FOG_Free(gpDDrawDebugFontGlyphs, ".\\Src\\ddDebugFont.cpp", 0x5D, 0);
-        gpDDrawDebugFontGlyphs = 0;
-    }
-}
+void __cdecl DDDEBUGFONT_FreeDebugFont(); // 0x005125B0
 
 // build: symbol ?BNSEND_FreeGamesList@* 0x0051B210
-void __cdecl BNSEND_FreeGamesList()
-{
-    if (gpReply)
-    {
-        FOG_Free(gpReply, ".\\BnSend.cpp", 0x36A, 0);
-    }
-
-    gpReply = 0;
-}
+void __cdecl BNSEND_FreeGamesList(); // 0x0051B210
 
 // build: symbol ?GRID_UnlockCDKeys@* 0x005239C0
-void __cdecl GRID_UnlockCDKeys()
-{
-    if (gpGidFileData)
-    {
-        SFileUnloadFile(gpGidFileData);
-        gpGidFileData = 0;
-    }
-
-    if (gpClhFileData)
-    {
-        SFileUnloadFile(gpClhFileData);
-        gpClhFileData = 0;
-    }
-}
+void __cdecl GRID_UnlockCDKeys(); // 0x005239C0
 
 #include "gen/data/Source/D2Client/UNIT/CUnit.inc"

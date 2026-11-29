@@ -303,13 +303,9 @@ void __fastcall DRLGANIM_UpdateFrameInAdjacentRooms(D2DrlgRoomStrc* pRoom1, D2Dr
     }
 }
 
-D2CommonStormSlotGrowArrayBStrc::~D2CommonStormSlotGrowArrayBStrc()
-{
-}
 
-D2CommonStormZero6105F0Strc::D2CommonStormZero6105F0Strc() : n0x04(0), n0x08(0), n0x0C(0), n0x10(0), n0x14(0)
-{
-}
+
+
 
 // 0x0066D7E0
 int __fastcall DRLGANIM_MapTileType(int nId)

@@ -31,7 +31,7 @@ struct D2UnitStrc;
 
 extern D2DataTablesStrc* sgptDataTables;                                                                    // 0x00744304
 
-int __fastcall sub_004B9A00(int nSoundId, D2UnitStrc* pUnit, int nArg2, int nArg3, int nArg4);              // 0x004B9A00
+int __fastcall SOUNDINST_PlaySound(int nSoundId, D2UnitStrc* pUnit, int nDelay, int nArg3, int nArg4); // 0x004B9A00
 D2UnitStrc* __fastcall sub_004C5EB0_FindDestination(D2UnitStrc* pUnit, int nX, int nY, int nRange, int nArg5, int nUnitId, int nArg7); // 0x004C5EB0
 
 static inline D2SkillsTxt* SKILLS_GetSkillsTxtRecord(int nSkillId)
@@ -115,7 +115,7 @@ int __fastcall SKILLSAMA_CltDoRepeatAttack(D2UnitStrc* pUnit, int nSkillId, int 
         SKILLS_SetParam3(pSkill, !pTarget ? -1 : pTarget->dwUnitId);
         SKILLS_ScaleFramePrecise(pUnit, SKILLDESC_GetSkillParamTwo(SKILLS_GetSkillIdFromSkill(pSkill, ".\\SKILLS\\SkillsAma.cpp", 592)));
         const int nHitClass = UNITS_GetHitClass(pUnit);
-        sub_004B9A00(UNITSND_GetDirectionRate(pUnit, nHitClass), pUnit, 0, 0, 0);
+        SOUNDINST_PlaySound(UNITSND_GetDirectionRate(pUnit, nHitClass), pUnit, 0, 0, 0);
     }
 
     return 1;

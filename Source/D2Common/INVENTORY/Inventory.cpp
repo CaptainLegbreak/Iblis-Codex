@@ -166,7 +166,7 @@ u8 __stdcall ITEMS_GetBodyLocation(D2UnitStrc*); // 0x00627D40
 u8 __stdcall ITEMS_GetComponent(D2UnitStrc*); // 0x00628660
 
 
-s32 __stdcall ITEMS_GetColor(D2UnitStrc*, D2UnitStrc*, u8*, s32); // 0x0062C100
+unsigned char* __stdcall ITEMS_GetColor(D2UnitStrc* pPlayer, D2UnitStrc* pItem, unsigned char* pColor, int nTransType); // 0x0062C100
 
 D2UnitStrc* __stdcall INVENTORY_GetCompositItem(D2InventoryStrc*, s32); // 0x0063C050
 

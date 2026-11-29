@@ -43,7 +43,7 @@ int __fastcall D2Win_10121_GetTextWidth(const Unicode* wszText); // 0x00501820
 
 void __fastcall D2Win_10118_DrawBlendedText(const Unicode* wszText, int nX, int nY, int nColor, int bCentered, int eDrawMode); // 0x00502360
 
-int __stdcall sub_004F6480(D2GfxDataStrc* pContext, int nX, int nY, int nGamma, int nDrawMode, int nPalette); // 0x004F6480
+void __stdcall TEXTURE_CelDraw(D2GfxDataStrc* pData, int nXPos, int nYPos, unsigned int dwGamma, int eDrawMode, unsigned char* pPalette); // 0x004F6480
 
 static int BUTTON_IsPointInside(D2WinButtonStrc* pButton, int nX, int nY); // 0x00500C20
 
@@ -197,7 +197,7 @@ int __fastcall BUTTON_Draw(D2WinButtonStrc* pButton)
             for (int j = 0; j < nColumns; ++j)
             {
                 tContext.nFrame = nBaseFrame + j + 4 * i;
-                sub_004F6480(&tContext, nImageX + 256 * j, nBaseY + 256 * (i + 1), -1, nDrawMode, 0);
+                TEXTURE_CelDraw(&tContext, nImageX + 256 * j, nBaseY + 256 * (i + 1), -1, nDrawMode, 0);
             }
         }
 
@@ -206,7 +206,7 @@ int __fastcall BUTTON_Draw(D2WinButtonStrc* pButton)
             for (int i = 0; i < nColumns; ++i)
             {
                 tContext.nFrame = nBaseFrame + i + 4 * nRows;
-                sub_004F6480(&tContext, nImageX + 256 * i, pButton->controlHeader.nImageY, -1, nDrawMode, 0);
+                TEXTURE_CelDraw(&tContext, nImageX + 256 * i, pButton->controlHeader.nImageY, -1, nDrawMode, 0);
             }
         }
 

@@ -106,7 +106,7 @@ static int ITEMMODS_IsPercentArmorOrDamageStat(int nStatId);
 
 enum { MAX_DURABILITY = 73, DURABILITY = 72 };
 
-void __stdcall STATLIST_SetStat(D2StatListStrc* pStatList, int nStatId, int nValue, int nLayer); // 0x00627150
+void __stdcall STATLIST_SetStatIfListIsValid(D2StatListStrc* pStatList, int nStatId, int nValue, int nLayer); // 0x00627150
 
 int __stdcall STATLIST_GetBaseStatValueByLayer(D2StatListStrc* pStatList, int nStatId, unsigned short nLayer); // 0x006254E0
 
@@ -1634,7 +1634,7 @@ int __fastcall ITEMMODS_AssignByTimeStat(int nType, D2UnitStrc* pUnit, D2UnitStr
     D2_ASSERT(nPeriod >= 0 && nPeriod <= 3, 0x44C);
     D2_ASSERT(nMin >= 0 && nMin < (1 << 10), 0x44D);
     D2_ASSERT(nMax >= 0 && nMax < (1 << 10), 0x44E);
-    STATLIST_SetStat(hStatsList, nStatId, nPeriod + 4 * (nMin + (nMax << 10)), 0);
+    STATLIST_SetStatIfListIsValid(hStatsList, nStatId, nPeriod + 4 * (nMin + (nMax << 10)), 0);
     return 1;
 }
 

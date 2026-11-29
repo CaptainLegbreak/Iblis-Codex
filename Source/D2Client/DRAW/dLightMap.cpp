@@ -163,7 +163,7 @@ static void DLIGHTMAP_BlendLightCell(int nCol, int nRow); // 0x00474C00
 
 unsigned int __stdcall UNITS_GetPrecisionX(D2UnitStrc* pUnit); // 0x006203B0
 
-unsigned int __stdcall UNITS_GetPrecisionY(D2UnitStrc* pUnit); // 0x00620410
+int __stdcall UNITS_GetPrecisionY(D2UnitStrc* ptUnit); // 0x00620410
 
 int gnLightsAllocated; // 0x007B566C
 

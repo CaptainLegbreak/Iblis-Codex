@@ -190,7 +190,7 @@ void __fastcall D3D_PerspectiveTransform(int nX, int nY, int nZ, int* pScreenX, 
 
 extern int gnRenderHeight; // 0x007C913C
 
-void __fastcall D3DTEXTURECACHE_MoveToTail(int* pValue, int nValue); // 0x006BA760
+void __fastcall D3DTEXTURECACHE_MoveToTail(D2TexPoolStrc* pList, int nIndex); // 0x006BA760
 
 extern const char gszEmptyString[]; // 0x006CC837
 

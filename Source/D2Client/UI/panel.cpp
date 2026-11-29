@@ -68,7 +68,7 @@ extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 
 
 unsigned int __cdecl GAME_GetTickCounter(); // 0x0044DA90
 
-int __stdcall sub_004F6480(D2GfxDataStrc* pContext, int nX, int nY, int nGamma, int nDrawMode, int nPalette); // 0x004F6480
+void __stdcall TEXTURE_CelDraw(D2GfxDataStrc* pData, int nXPos, int nYPos, unsigned int dwGamma, int eDrawMode, unsigned char* pPalette); // 0x004F6480
 
 int __stdcall STATLIST_UnitGetStatValue(D2UnitStrc* pUnit, int nStatId, unsigned short nLayer); // 0x00625480
 
@@ -253,7 +253,7 @@ int __stdcall ITEMS_CheckItemFlag(D2UnitStrc* pItem, unsigned int dwFlag, int nL
 
 
 
-extern D2CelFileStrc* gpCellFile_007BEF10;                                                                  // 0x007BEF10
+extern void* gpPopBeltCel; // 0x007BEF10
 
 unsigned char gabBeltColors[4];                                                                    // 0x007BEF6C
 
@@ -279,7 +279,7 @@ void* gpPartyBarCel; // 0x007BF028
 
 void __cdecl PARTY_DrawPlayerName(); // 0x0049A580
 
-int __stdcall STATLIST_GetUnitBaseStat(D2UnitStrc* pUnit, int nStatId, int nLayer);                         // 0x006253B0
+int __stdcall STATLIST_GetUnitBaseStat(D2UnitStrc* pUnit, int nStatId, unsigned short nLayer); // 0x006253B0
 
 
 
@@ -570,7 +570,7 @@ void __cdecl PANEL_DrawLifeOrb()
 
     tContext.pCelFile = gpOverlapCel;
     tContext.nFrame = 0;
-    sub_004F6480(&tContext, 0x1C, gnScreenHeight - 5, -1, 5, 0);
+    TEXTURE_CelDraw(&tContext, 0x1C, gnScreenHeight - 5, -1, 5, 0);
 }
 
 // 0x00497110
@@ -618,7 +618,7 @@ void __cdecl PANEL_DrawManaOrb()
 
     tContext.pCelFile = gpOverlapCel;
     tContext.nFrame = 1;
-    sub_004F6480(&tContext, gnScreenWidth - 0x6E, gnScreenHeight - 9, -1, 5, 0);
+    TEXTURE_CelDraw(&tContext, gnScreenWidth - 0x6E, gnScreenHeight - 9, -1, 5, 0);
 }
 
 void __cdecl INV_DrawKeyBindingPopup(); // 0x00497300
@@ -728,7 +728,7 @@ void __cdecl VIEW_DrawRunButton()
             tContext.nFrame = 0;
         }
     }
-    sub_004F6480(&tContext, gnScreenWidth / 2 - 0x91, gnScreenHeight - 0xA, -1, 5, 0);
+    TEXTURE_CelDraw(&tContext, gnScreenWidth / 2 - 0x91, gnScreenHeight - 0xA, -1, 5, 0);
     if (nX >= gnScreenWidth / 2 - 0x91 && nX <= gnScreenWidth / 2 - 0x80
         && nY >= gnScreenHeight - 0x1C && nY <= gnScreenHeight - 8)
     {
@@ -849,7 +849,7 @@ void __stdcall INV_DrawWarningIcon(int nFrame)
         }
         nY += 0x1E;
     }
-    sub_004F6480(&tContext, nX, nY, -1, 5, 0);
+    TEXTURE_CelDraw(&tContext, nX, nY, -1, 5, 0);
 }
 
 // 0x00498D50
@@ -1001,7 +1001,7 @@ void __cdecl PANEL_DrawMiniPanelButton()
             tContext.nFrame = 0;
         }
     }
-    sub_004F6480(&tContext, gnScreenWidth / 2 - 8, gnScreenHeight - 16, -1, 5, 0);
+    TEXTURE_CelDraw(&tContext, gnScreenWidth / 2 - 8, gnScreenHeight - 16, -1, 5, 0);
 }
 
 // 0x004978D0
@@ -1155,10 +1155,10 @@ static void __stdcall PANEL_DrawDurabilityIcon(int nState, int bType, int nQuive
     {
         if (ROSTER_IsAnyoneHostile())
             nOffset = 0x2B;
-        sub_004F6480(&tContext, gnScreenWidth - 0x3C, nOffset + 0x8C, -1, 1, 0);
+        TEXTURE_CelDraw(&tContext, gnScreenWidth - 0x3C, nOffset + 0x8C, -1, 1, 0);
     }
     else
-        sub_004F6480(&tContext, gnScreenWidth - 0x3C, 0x6E, -1, 1, 0);
+        TEXTURE_CelDraw(&tContext, gnScreenWidth - 0x3C, 0x6E, -1, 1, 0);
 }
 
 // 0x00497E00
@@ -1368,15 +1368,15 @@ static void PANEL_DrawControlPanelFrame(int nOffset)
         tContext.pCelFile = gpCtrlPnl7Cel;
         tContext.nDirection = 0;
         tContext.nFrame = 0;
-        sub_004F6480(&tContext, 0, gnScreenHeight - nOffset, -1, 5, 0);
+        TEXTURE_CelDraw(&tContext, 0, gnScreenHeight - nOffset, -1, 5, 0);
         tContext.nFrame = 1;
-        sub_004F6480(&tContext, gnScreenWidth / 2 - 0x9B, gnScreenHeight, -1, 5, 0);
+        TEXTURE_CelDraw(&tContext, gnScreenWidth / 2 - 0x9B, gnScreenHeight, -1, 5, 0);
         tContext.nFrame = 2;
-        sub_004F6480(&tContext, gnScreenWidth / 2 - 0x1B, gnScreenHeight, -1, 5, 0);
+        TEXTURE_CelDraw(&tContext, gnScreenWidth / 2 - 0x1B, gnScreenHeight, -1, 5, 0);
         tContext.nFrame = 3;
-        sub_004F6480(&tContext, gnScreenWidth / 2 + 0x65, gnScreenHeight, -1, 5, 0);
+        TEXTURE_CelDraw(&tContext, gnScreenWidth / 2 + 0x65, gnScreenHeight, -1, 5, 0);
         tContext.nFrame = 4;
-        sub_004F6480(&tContext, gnScreenWidth - 0x75, gnScreenHeight - nOffset, -1, 5, 0);
+        TEXTURE_CelDraw(&tContext, gnScreenWidth - 0x75, gnScreenHeight - nOffset, -1, 5, 0);
     }
     else
     {
@@ -1392,17 +1392,17 @@ static void PANEL_DrawControlPanelFrame(int nOffset)
         tContext.pCelFile = gp800CtrlPnl7Cel;
         tContext.nDirection = 0;
         tContext.nFrame = 0;
-        sub_004F6480(&tContext, 0, gnScreenHeight - nOffset, -1, 5, 0);
+        TEXTURE_CelDraw(&tContext, 0, gnScreenHeight - nOffset, -1, 5, 0);
         tContext.nFrame = 1;
-        sub_004F6480(&tContext, gnScreenWidth / 2 - 0xEB, gnScreenHeight, -1, 5, 0);
+        TEXTURE_CelDraw(&tContext, gnScreenWidth / 2 - 0xEB, gnScreenHeight, -1, 5, 0);
         tContext.nFrame = 2;
-        sub_004F6480(&tContext, gnScreenWidth / 2 - 0x6B, gnScreenHeight, -1, 5, 0);
+        TEXTURE_CelDraw(&tContext, gnScreenWidth / 2 - 0x6B, gnScreenHeight, -1, 5, 0);
         tContext.nFrame = 3;
-        sub_004F6480(&tContext, gnScreenWidth / 2 + 0x15, gnScreenHeight, -1, 5, 0);
+        TEXTURE_CelDraw(&tContext, gnScreenWidth / 2 + 0x15, gnScreenHeight, -1, 5, 0);
         tContext.nFrame = 4;
-        sub_004F6480(&tContext, gnScreenWidth / 2 + 0x95, gnScreenHeight, -1, 5, 0);
+        TEXTURE_CelDraw(&tContext, gnScreenWidth / 2 + 0x95, gnScreenHeight, -1, 5, 0);
         tContext.nFrame = 5;
-        sub_004F6480(&tContext, gnScreenWidth - 0x75, gnScreenHeight - nOffset, -1, 5, 0);
+        TEXTURE_CelDraw(&tContext, gnScreenWidth - 0x75, gnScreenHeight - nOffset, -1, 5, 0);
     }
 }
 
@@ -1418,15 +1418,15 @@ void __cdecl PANEL_DrawBorderFrameLeft()
     tContext.pCelFile = gpBorderFrameCel;
     tContext.nDirection = 0;
     tContext.nFrame = 0;
-    sub_004F6480(&tContext, 0, 253, -1, 5, 0);
+    TEXTURE_CelDraw(&tContext, 0, 253, -1, 5, 0);
     tContext.nFrame = 1;
-    sub_004F6480(&tContext, 256, 63, -1, 5, 0);
+    TEXTURE_CelDraw(&tContext, 256, 63, -1, 5, 0);
     tContext.nFrame = 2;
-    sub_004F6480(&tContext, 0, 484, -1, 5, 0);
+    TEXTURE_CelDraw(&tContext, 0, 484, -1, 5, 0);
     tContext.nFrame = 3;
-    sub_004F6480(&tContext, 0, 553, -1, 5, 0);
+    TEXTURE_CelDraw(&tContext, 0, 553, -1, 5, 0);
     tContext.nFrame = 4;
-    sub_004F6480(&tContext, 256, 553, -1, 5, 0);
+    TEXTURE_CelDraw(&tContext, 256, 553, -1, 5, 0);
 }
 
 // 0x00498700
@@ -1441,15 +1441,15 @@ void __cdecl PANEL_DrawBorderFrameRight()
     tContext.pCelFile = gpBorderFrameCel;
     tContext.nDirection = 0;
     tContext.nFrame = 5;
-    sub_004F6480(&tContext, 400, 63, -1, 5, 0);
+    TEXTURE_CelDraw(&tContext, 400, 63, -1, 5, 0);
     tContext.nFrame = 6;
-    sub_004F6480(&tContext, 544, 253, -1, 5, 0);
+    TEXTURE_CelDraw(&tContext, 544, 253, -1, 5, 0);
     tContext.nFrame = 7;
-    sub_004F6480(&tContext, 713, 484, -1, 5, 0);
+    TEXTURE_CelDraw(&tContext, 713, 484, -1, 5, 0);
     tContext.nFrame = 8;
-    sub_004F6480(&tContext, 544, 553, -1, 5, 0);
+    TEXTURE_CelDraw(&tContext, 544, 553, -1, 5, 0);
     tContext.nFrame = 9;
-    sub_004F6480(&tContext, 400, 553, -1, 5, 0);
+    TEXTURE_CelDraw(&tContext, 400, 553, -1, 5, 0);
 }
 
 // build: symbol @SCMD_WriteVariableValue@* 0x0053B0E0
@@ -1888,13 +1888,13 @@ void __cdecl PANEL_DrawBelt()
         memset(&tContext, 0, sizeof(tContext));
         tContext.nDirection = 0;
         tContext.nFrame = 0;
-        tContext.pCelFile = gpCellFile_007BEF10;
+        tContext.pCelFile = gpPopBeltCel;
         int nOffset = 0;
         unsigned char* pShow = abShow;
         for (int i = 0; i < 3; ++i)
         {
             if (*pShow)
-                sub_004F6480(&tContext, gnScreenWidth / 2 + 0x15, gnScreenHeight - nOffset - 0x29, -1, 5, 0);
+                TEXTURE_CelDraw(&tContext, gnScreenWidth / 2 + 0x15, gnScreenHeight - nOffset - 0x29, -1, 5, 0);
 
             ++pShow;
             nOffset += 0x20;

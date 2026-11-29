@@ -31,8 +31,8 @@ extern D2ModeEntryStrc gaModeTable[6]; // 0x00706554
 extern void* gpModeContext_0074C718; // 0x0074C718
 extern D2ModeIfaceStrc* gpModeIface; // 0x0074C700
 extern int gnMode; // 0x0074C704
-int gbUseKeyhook; // 0x0074C708
-void* ghModKeyhook; // 0x0074C70C
+extern int gbUseKeyhook; // 0x0074C708
+extern void* ghModKeyhook; // 0x0074C70C
 
 // 0x004059D0
 int __stdcall ERRORMANAGER_RunModeInterface(D2ConfigStrc* pCfg)

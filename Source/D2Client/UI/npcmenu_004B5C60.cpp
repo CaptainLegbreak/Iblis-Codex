@@ -79,8 +79,6 @@ void __fastcall ROSTER_SetCtrlState(D2ClientDialogStrc* pDialog, int nValue);   
 // build: symbol ?DIALOG_AddTextLine@* 0x004B85F0
 void __fastcall DIALOG_AddTextLine(D2ClientDialogStrc* pDialog, const Unicode* wszText, int nArg8, int nArgC,
     int nArg10, int nArg14, int (__cdecl* pfnCallback)(), int nArg1C);                                      // 0x004B85F0
-Unicode* __fastcall sub_00526700(Unicode* pDest, const Unicode* pSource);                                 // 0x00526700
-Unicode* __fastcall sub_00526790(Unicode* pDest, const Unicode* pSource, int nCount);                    // 0x00526790
 Unicode* __fastcall sub_005267E0(Unicode* pDst, const Unicode* pSrc);                                     // 0x005267E0
 void __fastcall sub_00526F20_ToUnicode(Unicode* pDst, const char* szSrc, int nMaxLength);                   // 0x00526F20
 
@@ -158,60 +156,60 @@ int __cdecl NPCMENU_ShowMainMenu()
                 wNameId = 0x2B0D;
             }
             sub_005267E0(wszText, D2LANG_GetStringFromTblIndex(wNameId));
-            sub_00526700(wszText, D2LANG_GetStringFromTblIndex(0xF9B));
-            sub_00526700(wszText, D2LANG_GetStringFromTblIndex(0xF9C));
-            sub_00526700(wszText, D2LANG_GetStringFromTblIndex(0xF9B));
+            Unicode::strcat(wszText, D2LANG_GetStringFromTblIndex(0xF9B));
+            Unicode::strcat(wszText, D2LANG_GetStringFromTblIndex(0xF9C));
+            Unicode::strcat(wszText, D2LANG_GetStringFromTblIndex(0xF9B));
 
             Unicode wszLabel[20];
             Unicode wszNumber[10];
             char szNumber[10];
 
-            sub_00526790(wszLabel, D2LANG_GetStringFromTblIndex(0xD28), 20);
-            sub_00526700(wszText, wszLabel);
-            sub_00526700(wszText, D2LANG_GetStringFromTblIndex(0xF9D));
-            sub_00526700(wszText, D2LANG_GetStringFromTblIndex(0xF9B));
+            Unicode::strncpy(wszLabel, D2LANG_GetStringFromTblIndex(0xD28), 20);
+            Unicode::strcat(wszText, wszLabel);
+            Unicode::strcat(wszText, D2LANG_GetStringFromTblIndex(0xF9D));
+            Unicode::strcat(wszText, D2LANG_GetStringFromTblIndex(0xF9B));
             wsprintfA(szNumber, "%2u", nLevel);
             sub_00526F20_ToUnicode(wszNumber, szNumber, 9);
-            sub_00526700(wszText, wszNumber);
-            sub_00526700(wszText, D2LANG_GetStringFromTblIndex(0xF9B));
-            sub_00526700(wszText, D2LANG_GetStringFromTblIndex(0xF9B));
+            Unicode::strcat(wszText, wszNumber);
+            Unicode::strcat(wszText, D2LANG_GetStringFromTblIndex(0xF9B));
+            Unicode::strcat(wszText, D2LANG_GetStringFromTblIndex(0xF9B));
 
-            sub_00526790(wszLabel, D2LANG_GetStringFromTblIndex(0xD26), 20);
-            sub_00526700(wszText, wszLabel);
-            sub_00526700(wszText, D2LANG_GetStringFromTblIndex(0xF9D));
-            sub_00526700(wszText, D2LANG_GetStringFromTblIndex(0xF9B));
+            Unicode::strncpy(wszLabel, D2LANG_GetStringFromTblIndex(0xD26), 20);
+            Unicode::strcat(wszText, wszLabel);
+            Unicode::strcat(wszText, D2LANG_GetStringFromTblIndex(0xF9D));
+            Unicode::strcat(wszText, D2LANG_GetStringFromTblIndex(0xF9B));
             wsprintfA(szNumber, "%2u", nHitpoints);
             sub_00526F20_ToUnicode(wszNumber, szNumber, 9);
-            sub_00526700(wszText, wszNumber);
-            sub_00526700(wszText, D2LANG_GetStringFromTblIndex(0xF9B));
-            sub_00526700(wszText, D2LANG_GetStringFromTblIndex(0xF9B));
+            Unicode::strcat(wszText, wszNumber);
+            Unicode::strcat(wszText, D2LANG_GetStringFromTblIndex(0xF9B));
+            Unicode::strcat(wszText, D2LANG_GetStringFromTblIndex(0xF9B));
 
-            sub_00526790(wszLabel, D2LANG_GetStringFromTblIndex(0xD27), 20);
-            sub_00526700(wszText, wszLabel);
-            sub_00526700(wszText, D2LANG_GetStringFromTblIndex(0xF9D));
-            sub_00526700(wszText, D2LANG_GetStringFromTblIndex(0xF9B));
+            Unicode::strncpy(wszLabel, D2LANG_GetStringFromTblIndex(0xD27), 20);
+            Unicode::strcat(wszText, wszLabel);
+            Unicode::strcat(wszText, D2LANG_GetStringFromTblIndex(0xF9D));
+            Unicode::strcat(wszText, D2LANG_GetStringFromTblIndex(0xF9B));
             wsprintfA(szNumber, "%2u", nDefense);
             sub_00526F20_ToUnicode(wszNumber, szNumber, 9);
-            sub_00526700(wszText, wszNumber);
-            sub_00526700(wszText, D2LANG_GetStringFromTblIndex(0xF9B));
-            sub_00526700(wszText, D2LANG_GetStringFromTblIndex(0xF9B));
+            Unicode::strcat(wszText, wszNumber);
+            Unicode::strcat(wszText, D2LANG_GetStringFromTblIndex(0xF9B));
+            Unicode::strcat(wszText, D2LANG_GetStringFromTblIndex(0xF9B));
 
-            sub_00526790(wszLabel, D2LANG_GetStringFromTblIndex(0xD29), 20);
-            sub_00526700(wszText, wszLabel);
-            sub_00526700(wszText, D2LANG_GetStringFromTblIndex(0xF9D));
-            sub_00526700(wszText, D2LANG_GetStringFromTblIndex(0xF9B));
+            Unicode::strncpy(wszLabel, D2LANG_GetStringFromTblIndex(0xD29), 20);
+            Unicode::strcat(wszText, wszLabel);
+            Unicode::strcat(wszText, D2LANG_GetStringFromTblIndex(0xF9D));
+            Unicode::strcat(wszText, D2LANG_GetStringFromTblIndex(0xF9B));
             wsprintfA(szNumber, "%2u", nGold);
             sub_00526F20_ToUnicode(wszNumber, szNumber, 9);
-            sub_00526700(wszText, wszNumber);
-            sub_00526700(wszHover, D2LANG_GetStringFromTblIndex(0xF9B));
-            sub_00526700(wszHover, D2LANG_GetStringFromTblIndex(0xF9B));
+            Unicode::strcat(wszText, wszNumber);
+            Unicode::strcat(wszHover, D2LANG_GetStringFromTblIndex(0xF9B));
+            Unicode::strcat(wszHover, D2LANG_GetStringFromTblIndex(0xF9B));
 
             if (MONSTERS_GetHirelingDescString(nHireDesc))
             {
                 Unicode wszDesc[150];
                 Unicode wszFormat[6] = { 'a', '0', ':', '%', '0', 0 };
                 INV_FormatArgs(wszDesc, wszFormat, MONSTERS_GetHirelingDescString(nHireDesc), 0);
-                sub_00526700(wszHover, wszDesc);
+                Unicode::strcat(wszHover, wszDesc);
             }
 
             gtNpcMenu.pListBox->AddItem(wszText, wszHover, 0, 0, 0, 0, i, 0, 1, 0xE);

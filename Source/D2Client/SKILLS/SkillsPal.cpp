@@ -50,7 +50,7 @@ inline D2SkillsTxt* SKILLS_GetSkillsTxtRecord(int nSkillId) {
     return 0;
 }
 
-void __fastcall sub_004B9A00(int,D2UnitStrc*,int,int,int); // 0x004B9A00
+int __fastcall SOUNDINST_PlaySound(int nSoundId, D2UnitStrc* pUnit, int nDelay, int nArg3, int nArg4); // 0x004B9A00
 
 extern "C" int __cdecl PLAYER_GetScreenOffsetX(); // 0x0045AFC0
 extern "C" int __cdecl PLAYER_GetScreenOffsetY(); // 0x0045AFD0
@@ -159,10 +159,10 @@ int __fastcall SKILLSPAL_StartCharge(D2UnitStrc* pUnit,int nSkillId,int nSkillLe
  D2UnitStrc* pTarget=CUNIT_GetPathTargetUnit(pUnit);
  if(UNITS_GetUnitTypeChecked(pUnit)==0 && pTarget && UNITS_IsInMeleeRange(pUnit,pTarget,0))return SKILLS_RaiseTargetUnitEvent(pUnit,pTarget);
  if(UNITS_GetUnitTypeChecked(pUnit)==0){
-  if(pRecord->wDoSoundA>0)sub_004B9A00(pRecord->wDoSoundA,pUnit,0,0,0);
+  if(pRecord->wDoSoundA>0)SOUNDINST_PlaySound(pRecord->wDoSoundA,pUnit,0,0,0);
  }else if(UNITS_GetUnitTypeChecked(pUnit)==1){
   int sound=SKILLDESC_GetMonSkillSound(pUnit,nSkillId);
-  if(sound>0)sub_004B9A00(sound,pUnit,0,0,0);
+  if(sound>0)SOUNDINST_PlaySound(sound,pUnit,0,0,0);
  }
  if(pTarget){
   if(!STATES_CheckState(pTarget,STATE_UNINTERRUPTABLE)){

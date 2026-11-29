@@ -81,9 +81,9 @@ static int gnCharEntryCount; // 0x00779DC4
 extern int gdwGlobal_0070CC08; // 0x0070CC08
 
 
-D2WinControlStrc* gpControl_007795E0;                                                                       // 0x007795E0
+extern D2WinControlStrc* gpControl_007795E0; // 0x007795E0
 
-D2WinControlStrc* gpControl_007795E4;                                                                       // 0x007795E4
+extern D2WinControlStrc* gpControl_007795E4; // 0x007795E4
 
 D2LaunchSlotStrc** gppSlots;                                                                       // 0x00779988
 
@@ -2749,7 +2749,7 @@ int __stdcall CHARSEL_OnName(SMSGHANDLER_PARAMS* pMsg)
 }
 
 int gdwGlobal_0077AC04; // 0x0077AC04
-static int gbBattleNetConnected; // 0x0077AC08
+extern int gbBattleNetConnected; // 0x0077AC08
 static int gbConnecting; // 0x0077AC0C
 
 int __stdcall CHARSEL_OnDownloadTick(SMSGHANDLER_PARAMS* pMsg); // 0x0043B850

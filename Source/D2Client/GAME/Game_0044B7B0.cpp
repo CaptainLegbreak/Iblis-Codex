@@ -340,7 +340,8 @@ int __fastcall GAME_GetRangeEnd(D2RangeStrc* pRange); // 0x0044BE10
 
 void* ghAccelerators;                                                                                    // 0x007A0708
 
-int __stdcall SCmdRegisterArgument(unsigned int dwFlags, unsigned int dwId, const char* szName, void* pVariable, unsigned int nBytes, int bSet, void* pfnCallback, void* pParam); // 0x006C4580
+struct OptionInfoStrc;
+int __stdcall SCmdRegisterArgument(unsigned int dwFlags, unsigned int dwId, const char* szName, void* pVariable, unsigned int nBytes, int nSetValue, int nSetMask, int (__stdcall * pfnCallback)(OptionInfoStrc* pInfo, const char* szString)); // 0x006C4580
 
 
 

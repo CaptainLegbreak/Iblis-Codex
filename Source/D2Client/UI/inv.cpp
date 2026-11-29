@@ -221,7 +221,7 @@ void __stdcall STATLIST_MergeStatLists(D2UnitStrc* pTarget, D2UnitStrc* pUnit, i
 
 int __stdcall STATLIST_UnitGetStatValue(D2UnitStrc* pUnit, int nStatId, unsigned short nLayer); // 0x00625480
 
-int __stdcall STATLIST_GetUnitBaseStat(D2UnitStrc* pUnit, int nStatId, int nLayer); // 0x006253B0
+int __stdcall STATLIST_GetUnitBaseStat(D2UnitStrc* pUnit, int nStatId, unsigned short nLayer); // 0x006253B0
 
 int __stdcall ENVIRONMENT_GetPeriodOfDayFromAct(D2DrlgActStrc* pAct, int* pBaseTime); // 0x0061C100
 
@@ -771,7 +771,7 @@ static int gnHoverBodyLoc; // 0x007BCC20
 
 static int gnSelectedShopButtonKey; // 0x007BCC44
 
-static int gbGoldButtonDisabled; // 0x007BCE2C
+extern int gbGoldButtonDisabled; // 0x007BCE2C
 
 static int gbStashGoldButtonDown; // 0x007BCE34
 
@@ -1243,7 +1243,7 @@ void __cdecl INV_DrawPanelLabels(); // 0x0048A890
 
 
 
-int __stdcall STATLIST_UnitGetItemStatOrSkillStatValue(D2UnitStrc* pUnit, int nStatId, int nLayer); // 0x00625500
+int __stdcall STATLIST_UnitGetItemStatOrSkillStatValue(D2UnitStrc* pUnit, int nStatId, unsigned short nLayer); // 0x00625500
 
 
 
@@ -1389,7 +1389,7 @@ extern int gdwGlobal_007A6AF0;                                                  
 #define gnGlobal_007BCBBC (gtNpcInvRect.nBottom)
 D2UnitStrc* __cdecl NPCMENU_GetInteractNpc();                                                          // 0x004B1620
 
-int __stdcall ITEMS_GetAllRepairCosts(void* pGame, D2UnitStrc* pUnit, int nNpcId, int nDifficulty, D2BitBufferStrc* pQuestFlags, void* pfCallback); // 0x0062FE60
+int __stdcall ITEMS_GetAllRepairCosts(D2GameStrc* pGame, D2UnitStrc* pUnit, int nNpcId, int nDifficulty, D2BitBufferStrc* pQuestFlags, void (__fastcall* pfCallback)(D2GameStrc*, D2UnitStrc*, D2UnitStrc*)); // 0x0062FE60
 
 D2UnitStrc* __cdecl sub_00463DD0();
 #define _INTSIZEOF(n) ((sizeof(n) + sizeof(int) - 1) & ~(sizeof(int) - 1))
@@ -1404,7 +1404,7 @@ extern int gaButtonY_00722168[][4]; // 0x00722168
 extern unsigned char gnGlobal_007BCC05; // 0x007BCC05
 
 typedef char* va_list;
-static int gbNpcButtonHandled; // 0x007BCC48
+extern int gbNpcButtonHandled; // 0x007BCC48
 
 
 static int sub_00483AE0_IsInGrid7BCB18(int nX, int nY)
@@ -6024,19 +6024,7 @@ void __cdecl INV_ClearTradeFlag()
 }
 
 // build: symbol ?GRID_UnlockCDKeys@* 0x005239C0
-void __cdecl GRID_UnlockCDKeys()
-{
-    if (gResourceA)
-    {
-        ReleaseResource(gResourceA);
-        gResourceA = 0;
-    }
-    if (gResourceB)
-    {
-        ReleaseResource(gResourceB);
-        gResourceB = 0;
-    }
-}
+void __cdecl GRID_UnlockCDKeys(); // 0x005239C0
 
 // 0x0048A700
 void __cdecl INV_ToggleWeaponSwitch()
