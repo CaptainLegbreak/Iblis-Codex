@@ -73,7 +73,7 @@ extern "C" __declspec(dllimport) void* __stdcall CreatePalette(const D2LogPalett
 
 extern "C" __declspec(dllimport) int __stdcall DeleteObject(void* ho);
 
-extern D2PaletteEntry006C7C10Strc gatGamePalette[256]; // 0x007C8CC8
+extern tagPALETTEENTRY gatGamePalette[256]; // 0x007C8CC8
 
 void* gpSurfaceBits; // 0x007C9154
 
@@ -89,7 +89,7 @@ extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(D2CriticalS
 
 extern int gnValue_007C9144;                                                                                        // 0x007C9144
 
-extern "C" __declspec(dllimport) unsigned int __stdcall SetPaletteEntries(void* hPalette, unsigned int nStart, unsigned int nEntries, const D2PaletteEntry006C7C10Strc* pEntries);
+extern "C" __declspec(dllimport) unsigned int __stdcall SetPaletteEntries(void* hPalette, unsigned int nStart, unsigned int nEntries, const tagPALETTEENTRY* pEntries);
 
 extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize);
 
@@ -183,7 +183,7 @@ int __cdecl GDICORE_EndDraw(); // 0x006C7DF0
 int __cdecl GDICORE_BlitWindow(); // 0x006C7E30
 int __fastcall GDICORE_ChangeRes(int nUnused, int nMode); // 0x006C80B0
 void __fastcall GDICORE_GetScreenSize(int* width, int* height); // 0x006C7F90
-void __fastcall GDICORE_SetPalette(D2PaletteEntry006C7C10Strc* pEntries); // 0x006C7FA0
+void __fastcall GDICORE_SetPalette(tagPALETTEENTRY* pEntries); // 0x006C7FA0
 int __fastcall GDICORE_ForwardDraw(void* context, int second, int third, int fourth, int fifth, int unused, int last); // 0x006C8910
 int __fastcall GDICORE_CelDrawColor(void* pData, int nX, int nY, unsigned int dwGamma, int nDrawMode, int nPalette); // 0x006C85A0
 void __fastcall GDICORE_DrawImageRows(D2GfxDataStrc* pContext, int nX, int nY, int nSkipTop, int nDrawHeight, int nDrawMode); // 0x006C86A0
@@ -297,10 +297,10 @@ extern int gnRenderHeight; // 0x007C913C
 extern void* ghPalette; // 0x0098A160
 
 
-extern "C" __declspec(dllimport) unsigned int __stdcall SetPaletteEntries(void* hPalette, unsigned int nStart, unsigned int nEntries, const D2PaletteEntry006C7C10Strc* pEntries);
+extern "C" __declspec(dllimport) unsigned int __stdcall SetPaletteEntries(void* hPalette, unsigned int nStart, unsigned int nEntries, const tagPALETTEENTRY* pEntries);
 extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize);
 extern D2RgbQuad006C7FA0Strc gatGdiColors[256]; // 0x00989C40
-extern D2PaletteEntry006C7C10Strc gatGamePalette[256]; // 0x007C8CC8
+extern tagPALETTEENTRY gatGamePalette[256]; // 0x007C8CC8
 
 void* ghRenderWindow; // 0x007C9140
 
@@ -398,8 +398,6 @@ int __cdecl GDICORE_Close()
     }
     return 1;
 }
-
-struct D2PaletteEntry006C7C10Strc;
 
 struct D2LogPalette006C7C10Strc;
 
@@ -564,7 +562,7 @@ void __fastcall GDICORE_GetScreenSize(int* width, int* height)
 }
 
 // 0x006C7FA0
-void __fastcall GDICORE_SetPalette(D2PaletteEntry006C7C10Strc* pEntries)
+void __fastcall GDICORE_SetPalette(tagPALETTEENTRY* pEntries)
 {
     for (int i = 0; i < 256; ++i)
     {

@@ -2,21 +2,13 @@
 #include "D2DrlgMaps.h"
 #include "D2DDrawApi.h"
 
-struct D2GlideSettingsStrc;
-
 unsigned char* gpBlendTable; // 0x00880B5C
 
 int* gpnPerspectiveTable; // 0x00880B6C
 
-struct D2GlideSettingsStrc
-{
-    int bPerspectiveEnabled;
-    int bPerspectiveCapable;
-};
-
 extern unsigned char* sgbSmack8BitBuffer; // 0x00880BF0
 
-extern D2GlideSettingsStrc* gpGfxSettings; // 0x007C9148
+extern D2GfxSettingsStrc* gpGfxSettings; // 0x007C9148
 
 extern unsigned char* gpBlendTable; // 0x00880B5C
 
