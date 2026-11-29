@@ -63,7 +63,7 @@ int __stdcall D2COMMON_11068_GetCompInfo(D2UnitStrc* pMonster, int nComponent)
 }
 
 // 0x00664800
-int __fastcall sub_00664800_GetCompChoiceCount(int nMonsterId, unsigned int nComponent)
+int __fastcall MONSTERS_GetComponentChoiceCount(int nMonsterId, unsigned int nComponent)
 {
     if (nComponent >= sizeof(((D2MonStats2Txt*)0)->nComponentChoiceCounts))
     {

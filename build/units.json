@@ -36964,7 +36964,7 @@
     {
      "va": "0x0052E5B0",
      "length": 31,
-     "name": "sub_0052E5B0"
+     "name": "RemoveGame"
     },
     {
      "va": "0x0052E5D0",
@@ -51412,7 +51412,7 @@
     {
      "va": "0x0059F820",
      "length": 23,
-     "name": "?sub_0059F820_ClearGameBlock@@YIXPAUD2GameStrc@@@Z"
+     "name": "?GAME_ClearGameBlock@@YIXPAUD2GameStrc@@@Z"
     }
    ]
   },
@@ -66191,7 +66191,7 @@
     {
      "va": "0x00664800",
      "length": 83,
-     "name": "?sub_00664800_GetCompChoiceCount@@YIHHI@Z"
+     "name": "?MONSTERS_GetComponentChoiceCount@@YIHHI@Z"
     },
     {
      "va": "0x00664860",
@@ -72378,7 +72378,7 @@
     {
      "va": "0x0067A550",
      "length": 55,
-     "name": "sub_0067A550_PathHeuristic"
+     "name": "PATH_IDAStarHeuristic"
     },
     {
      "va": "0x0067A590",

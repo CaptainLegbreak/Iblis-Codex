@@ -113,7 +113,7 @@ static
 void __stdcall ACT2Q4_InitializeJerhynMonster(D2QuestDataStrc* quest,D2ActiveRoomStrc* room,D2CoordStrc* coords);
 
 // 0x0059F820
-void __fastcall sub_0059F820_ClearGameBlock(D2GameStrc* pGame)
+void __fastcall GAME_ClearGameBlock(D2GameStrc* pGame)
 {
     memset(pGame->unk0x1920, 0, sizeof(pGame->unk0x1920));
 }
