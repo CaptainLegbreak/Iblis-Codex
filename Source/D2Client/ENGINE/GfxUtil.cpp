@@ -73,10 +73,6 @@ struct D2MissilesTxt;
 
 struct D2MonGfxCacheStrc;
 
-struct PartialTableRecord;
-
-struct PartialTableView;
-
 struct D2CofLayerStrc;
 
 struct D2CofDataStrc;
@@ -125,15 +121,11 @@ struct D2OffsetTableRefStrc
 extern "C" const char gszEmptyAssertText; // 0x006CC837
 
 
-
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
 extern "C" void* __cdecl memset(void* pDest, int nValue, unsigned int nSize); // 0x00681EF0
 
 D2UnitGfxDataStrc* __fastcall CUNIT_GetGfxData(D2UnitStrc* pUnit); // 0x00463E10
-
-
-
 
 
 struct D2KeyedNodeStrc
@@ -167,20 +159,10 @@ extern "C" double __cdecl sqrt(double x); // 0x006879C0
 extern D2DataTablesStrc* sgptDataTables; // 0x00744304
 
 
-
-
 int __fastcall sub_004648F0_GetPathValue(D2UnitStrc* pUnit); // 0x004648F0
 
 
-
-
-
-
-
-
-
 extern int gbCharArchiveLoaded; // 0x007A8928
-
 
 
 D2MonGfxCacheStrc* __fastcall GFX_GetMonGfxCache(int nMonsterId); // 0x0046F9D0
@@ -191,37 +173,7 @@ void __stdcall sub_006488A0_SetDirection(D2DynamicPathStrc* pPath, int nDirectio
 extern unsigned int gdwBitMasks[]; // 0x006CE268
 
 
-struct PartialTableRecord
-{
-    char opaque[12];
-};
-
-struct PartialTableView
-{
-    char unknown_00[0xC34];
-    int count;
-    char unknown_C38[4];
-    PartialTableRecord* records;
-};
-
-extern "C" PartialTableView* gTableView_00744304;
-
-typedef char check_PartialTableRecord_size[sizeof(PartialTableRecord) == 12 ? 1 : -1];
-
-typedef char check_PartialTableView_size[sizeof(PartialTableView) == 0xC40 ? 1 : -1];
-
-typedef char check_PartialTableView_count[offsetof(PartialTableView, count) == 0xC34 ? 1 : -1];
-
-typedef char check_PartialTableView_records[offsetof(PartialTableView, records) == 0xC3C ? 1 : -1];
-
-
-
-
 extern "C" unsigned int __stdcall ITEMS_CheckItemFlag(D2UnitStrc* pUnit, unsigned int dwMask, unsigned int dwUnused3, unsigned int dwUnused4); // 0x006280A0
-
-
-
-
 
 
 static void GFXUTIL_ConvertDirection(int nSrcDirCount, int nDirCount, unsigned int* pDirection); // 0x004DB290
@@ -261,7 +213,6 @@ unsigned int gaClassTokens[3];                                                  
 D2InventoryStrc* __fastcall GFX_GetCompInventory(D2UnitStrc* pUnit, int* pOut);                    // 0x0046DB30
 
 
-
 D2CompEntryStrc* __fastcall sub_0046E570_GetGfxEntry(D2UnitStrc* pUnit, int nMode);                         // 0x0046E570
 
 int __fastcall GFXUTIL_GetModeArg(D2UnitStrc* pUnit, int nType, int nClass);                           // 0x004DAA00
@@ -274,8 +225,6 @@ void __fastcall GFXUTIL_GetArmorComponents(D2UnitStrc* pUnit, D2InventoryStrc* p
 void __fastcall GFXUTIL_ConvertItemMode(D2UnitStrc* pUnit, int* pMode);                                    // 0x004DAA70
 
 int __stdcall ITEMS_CheckItemFlag(D2UnitStrc* pItem, unsigned int dwFlag, int nLine, const char* szFile);   // 0x006280A0
-
-
 
 
 int __stdcall INVENTORY_GetEquippedShield(D2InventoryStrc* pInventory, D2UnitStrc** ppItem);                // 0x0063C8F0
@@ -372,7 +321,6 @@ struct D2GfxNodeStrc
 D2BallisticStrc* __fastcall sub_0046F060(D2UnitStrc* pUnit); // 0x0046F060
 
 D2TokRecord* __stdcall DATATBLS_GetMonModeTxtRecord(unsigned int nIndex, int bGetMode);                     // 0x0065B500
-
 
 
 // 0x0046E5A0
@@ -648,8 +596,6 @@ int __fastcall GFXUTIL_GetGfxMotionFlag5(D2UnitStrc* pUnit)
     }
     return 0;
 }
-
-
 
 
 static inline int UNITS_GetClassIdInline(D2UnitStrc* pUnit)
@@ -1007,10 +953,6 @@ void* D2OffsetTableRefStrc::GetEntry(int nId)
 struct D2CoordStrc;
 
 
-
-
-
-
 inline D2SkillsTxt* DATATBLS_GetSkillsTxtRecordStd(int nSkillId)
 {
     if (nSkillId >= 0 && nSkillId < sgptDataTables->nSkillsTxtRecordCount)
@@ -1046,8 +988,6 @@ static inline int UNITS_GetUnitYPosition(D2UnitStrc* pUnit)
 
     return pUnit->pDynamicPath ? PATH_GetYPosition(pUnit->pDynamicPath) : 0;
 }
-
-
 
 
 // 0x004E0A40
@@ -1142,9 +1082,6 @@ int __fastcall GFXUTIL_SetSkillTargetPos(D2UnitStrc* unit, int skillId, int skil
 extern const unsigned char gabFrameDirections[8][9]; // 0x006DBA08
 
 extern const unsigned char gabBaseDirections[8]; // 0x006DBA50
-
-
-
 
 
 inline D2SkillsTxt* SKILLS_GetSkillsTxtRecord(int nSkillId)
@@ -1567,25 +1504,6 @@ int __fastcall GFXUTIL_UnitSupportsMode(D2UnitStrc* pUnit, int nMode)
     return 0;
 }
 
-void __fastcall sub_004DB2E0_GetUnitDirection(D2UnitStrc* pUnit, int nUnitType, int nClassId, int nMode, unsigned int* pDirection, int* pIndex, int* pDirCount, int nSrcDirCount, int bSet)
-{
-    if (*pDirection >= 64)
-    {
-        *pDirCount = 1;
-        *pIndex = 0;
-        return;
-    }
-
-    *pDirCount = GFXUTIL_GetUnitModeDirections(pUnit, nMode, nClassId, nUnitType);
-    if (bSet)
-    {
-        GFXUTIL_ConvertDirection(nSrcDirCount, *pDirCount, pDirection);
-        GFXUTIL_SetDeathDirection(*pDirection, bSet, pUnit, *pDirCount, nSrcDirCount);
-    }
-
-    *pIndex = CelGameDirToNormalDir(*pDirection, nSrcDirCount);
-}
-
 // 0x004DB090
 int __fastcall GFXUTIL_GetCofLayerShadow(void* pCof, int nComponent)
 {
@@ -1638,20 +1556,6 @@ unsigned char* __fastcall GFXUTIL_GetLayerOrder(D2CellBlockStrc* pBlock, int nX,
     }
 
     return &pBlock->pData[(pBlock->nWidth * nX + nY + 9) * pBlock->nCount + pBlock->nWidth];
-}
-
-extern "C" int __fastcall sub_004DB180_range(const int* record)
-{
-    if (record && *record >= 0 && *record <= 2)
-        return 1;
-    return 0;
-}
-
-extern "C" PartialTableRecord* __fastcall sub_004E4640_boundedTable(int index)
-{
-    if (index >= 0 && index < gTableView_00744304->count)
-        return &gTableView_00744304->records[index];
-    return gTableView_00744304->records;
 }
 
 // 0x004DB140
@@ -2504,7 +2408,6 @@ void __cdecl GFXUTIL_InitModeTokens()
         gaClassTokens[i] = pRecord->dwCode;
     }
 }
-
 
 
 // 0x004DA8E0

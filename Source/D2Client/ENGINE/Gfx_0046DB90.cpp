@@ -44,7 +44,6 @@ struct D2MonGfxCacheStrc;
 extern "C" const char gszEmptyAssertText; // 0x006CC837
 
 
-
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
 extern "C" size_t __cdecl strlen(const char* szString);
@@ -60,16 +59,10 @@ extern "C" char* __cdecl _strlwr(char* szString); // 0x006864E1
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(char* szOut, const char* szFormat, ...); // 0x006CC468
 
 
-
-
 D2UnitGfxDataStrc* __fastcall CUNIT_GetGfxData(D2UnitStrc* pUnit); // 0x00463E10
 
 
 int __fastcall GFX_GetNodeValue(D2UnitStrc* pUnit, int nMode); // 0x0046E570
-
-
-
-
 
 
 D2GfxLayerHeaderStrc* __fastcall sub_004DB040_GetLayerHeader(void* pGfx); // 0x004DB040
@@ -77,7 +70,6 @@ D2GfxLayerHeaderStrc* __fastcall sub_004DB040_GetLayerHeader(void* pGfx); // 0x0
 int __fastcall GFXUTIL_InitMonsterCelContext(D2GfxDataStrc* pContext, int nA, int nB, int nLayer, int nMode, unsigned int dwCode, D2HashedFileEntryStrc* pEntry, D2MonCofInfoStrc* pInfo, D2MonStatsTxt* pMonStats, int nIndex); // 0x004DBCF0
 
 int __stdcall D2CMPSpriteValidate(D2GfxDataStrc* pContext, int nArg2, int nArg3); // 0x006001F0
-
 
 
 extern D2DataTablesStrc* sgptDataTables; // 0x00744304
@@ -108,9 +100,6 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(); // 0x00
 void __fastcall GFXUTIL_GetLayerInfo(D2UnitStrc* pUnit, int nType, int nClass, int nMode, int* pDirection, int* pA, int* pB, int nArg, int nFlag); // 0x004DB2E0
 
 
-
-
-
 D2MonGfxCacheStrc gaPlayerGfxCache[7]; // 0x007A7490
 
 int gbPreloadForce; // 0x007A8920
@@ -128,8 +117,6 @@ static void __stdcall GFX_PreloadMonsterMode(int bAsync, D2UnitStrc* pUnit, int 
 static D2MonGfxCacheStrc* gpPoolBlock; // 0x007A80FC
 
 void __fastcall GFX_ResetMonsterModeGfx(D2UnitStrc* pUnit); // 0x00470B70
-
-
 
 
 extern "C" D2GfxLayerHeaderStrc* __fastcall GFXUTIL_identity(void* pGfx); // 0x004DB040
@@ -151,8 +138,6 @@ static int GFX_LoadObjectGfx(D2UnitStrc* pUnit, int nIndex); // 0x0046E980
 
 
 static void __stdcall GFX_LoadMonsterCof(D2MonStatsTxt* pMonStatsTxtRecord, int nMode, int bLoadNow, D2MonCofInfoStrc* pInfo); // 0x0046F650
-
-
 
 
 void __cdecl GFX_PreloadForce(); // 0x00470B10
@@ -1184,42 +1169,6 @@ void __fastcall GFX_ResetMonsterModeGfx(D2UnitStrc* pUnit)
                 bAsync = 0;
             }
 
-            GFX_PreloadMonsterModes(bAsync, pUnit);
-        }
-        break;
-    }
-}
-
-
-void __fastcall sub_00470B70_ResetMonsterMode(D2UnitStrc* pUnit)
-{
-    int nType;
-    int nAnimMode;
-    int nClass;
-
-    int nTypeValue = 6;
-    if (pUnit)
-    {
-        nTypeValue = pUnit->dwUnitType;
-    }
-
-    nType = nTypeValue;
-    const int nClassValue = !pUnit ? -1 : pUnit->dwClassId;
-    nClass = nClassValue;
-    nAnimMode = UNITS_GetAnimOrSeqMode(pUnit);
-    D2COMMON_11013_ConvertMode(pUnit, &nType, &nClass, &nAnimMode, ".\\ENGINE\\Gfx.cpp", 0x1072);
-    switch (nType)
-    {
-    case 1:
-        if (nClass < sgptDataTables->nMonStatsTxtRecordCount)
-        {
-            gpPoolBlock[nClass].nModeFlags[nAnimMode] = 0;
-            gpPoolBlock[nClass].aPending[nAnimMode] = 0;
-            int bAsync = 1;
-            if (!UNITS_GetRoom(pUnit) || WINDOW_GetState() || UI_IsLoadingScreenActive())
-            {
-                bAsync = 0;
-            }
             GFX_PreloadMonsterModes(bAsync, pUnit);
         }
         break;
