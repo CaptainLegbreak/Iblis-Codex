@@ -18941,11 +18941,6 @@
      "name": "GFXUTIL_CltDoResetActionFrame2"
     },
     {
-     "va": "0x004E24D0",
-     "length": 86,
-     "name": "GFXUTIL_CltDoMissileA"
-    },
-    {
      "va": "0x004E3330",
      "length": 22,
      "name": "GFXUTIL_CltDoTest"
@@ -29085,6 +29080,11 @@
      "va": "0x004E2410",
      "length": 190,
      "name": "SKILLSMON_RepeatOnTarget"
+    },
+    {
+     "va": "0x004E24D0",
+     "length": 86,
+     "name": "GFXUTIL_CltDoMissileA"
     },
     {
      "va": "0x004E2530",
