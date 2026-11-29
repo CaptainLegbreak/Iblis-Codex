@@ -1,7 +1,8 @@
-// Not joined into SSignature.cpp: the two Crypt::RSA functions here need /EHsc (their member BigNum destructors
-// unwind), while SSignature.cpp is built without it: under /EHsc SSignatureGenerate (0x41D590),
-// SSignatureVerifyStream_Finish (0x41D6D0) and HuffmanDecompress (0x41F9E0) gain unwind frames the image does not have.
-// The original compiled these with different exception settings, so they were most likely separate files.
+// Not joined into SSignature.cpp: the two Crypt::RSA functions here unwind their BigNum members, as Storm's /EHsc
+// gives, while SSignatureGenerate (0x41D590) and SSignatureVerifyStream_Finish (0x41D6D0) in SSignature.cpp hold a
+// Crypt::RSA across calls with no unwind frame, so that file is built without /EHsc. One file gives both only if the
+// compiler knows that nothing those two call can throw: Crypt::RSA's four members declared throw() and SMemCmp and
+// SMemCopy extern "C" do it (measured), but nothing in the image says the class was declared that way.
 #include "Storm.h"
 
 struct D2StormBigStrc;
