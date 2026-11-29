@@ -377,7 +377,7 @@ static void __stdcall SUNITPROXY_ClearNpcRecordData(D2NpcRecordStrc* pNpcRecord,
                 INVENTORY_FreeInventory(pGamble->pInventory);
                 pGamble->pInventory = 0;
             }
-            sub_0040B480(pGame->pMemoryPool, pGamble, ".\\UNIT\\sunitproxy.cpp", 0x1E6, 0);
+            FOG_FreePool(pGame->pMemoryPool, pGamble, ".\\UNIT\\sunitproxy.cpp", 0x1E6, 0);
             pGamble = pNextGamble;
         }
         pNpcRecord->pGamble = 0;
@@ -395,7 +395,7 @@ static void __stdcall SUNITPROXY_ClearNpcRecordData(D2NpcRecordStrc* pNpcRecord,
         {
             ITEMS_RemoveFromAllPlayers(pGame, pNpcEvent->pUnit);
         }
-        sub_0040B480(pGame->pMemoryPool, pNpcEvent, ".\\UNIT\\sunitproxy.cpp", 0x204, 0);
+        FOG_FreePool(pGame->pMemoryPool, pNpcEvent, ".\\UNIT\\sunitproxy.cpp", 0x204, 0);
         pNpcEvent = pNextEvent;
     }
     pNpcRecord->pEvent = 0;
@@ -415,7 +415,7 @@ void __fastcall SUNITPROXY_FreeNpcControl(D2GameStrc* pGame)
             do
             {
                 D2NpcVendorChainStrc* pNext = pVendorChain->pNext;
-                sub_0040B480(pGame->pMemoryPool, pVendorChain, ".\\UNIT\\sunitproxy.cpp", 0x21E, 0);
+                FOG_FreePool(pGame->pMemoryPool, pVendorChain, ".\\UNIT\\sunitproxy.cpp", 0x21E, 0);
                 pVendorChain = pNext;
             }
             while (pVendorChain);
@@ -426,27 +426,27 @@ void __fastcall SUNITPROXY_FreeNpcControl(D2GameStrc* pGame)
 
         if (NPCREC_FIELD(void*, pCursor, 0x2C))
         {
-            sub_0040B480(pGame->pMemoryPool, NPCREC_FIELD(void*, pCursor, 0x2C), ".\\UNIT\\sunitproxy.cpp", 0x227, 0);
+            FOG_FreePool(pGame->pMemoryPool, NPCREC_FIELD(void*, pCursor, 0x2C), ".\\UNIT\\sunitproxy.cpp", 0x227, 0);
             NPCREC_FIELD(void*, pCursor, 0x2C) = 0;
         }
 
         if (NPCREC_FIELD(void*, pCursor, 0x34))
         {
-            sub_0040B480(pGame->pMemoryPool, NPCREC_FIELD(void*, pCursor, 0x34), ".\\UNIT\\sunitproxy.cpp", 0x22C, 0);
+            FOG_FreePool(pGame->pMemoryPool, NPCREC_FIELD(void*, pCursor, 0x34), ".\\UNIT\\sunitproxy.cpp", 0x22C, 0);
             NPCREC_FIELD(void*, pCursor, 0x34) = 0;
         }
 
         if (NPCREC_FIELD(void*, pCursor, 0x10))
         {
-            sub_0040B480(pGame->pMemoryPool, NPCREC_FIELD(void*, pCursor, 0x10), ".\\UNIT\\sunitproxy.cpp", 0x237, 0);
+            FOG_FreePool(pGame->pMemoryPool, NPCREC_FIELD(void*, pCursor, 0x10), ".\\UNIT\\sunitproxy.cpp", 0x237, 0);
             NPCREC_FIELD(void*, pCursor, 0x10) = 0;
         }
 
         NPCREC_FIELD(void*, pCursor, 0x14) = 0;
     }
 
-    sub_0040B480(pGame->pMemoryPool, pNpcControl->pFirstRecord, ".\\UNIT\\sunitproxy.cpp", 0x242, 0);
-    sub_0040B480(pGame->pMemoryPool, pNpcControl, ".\\UNIT\\sunitproxy.cpp", 0x243, 0);
+    FOG_FreePool(pGame->pMemoryPool, pNpcControl->pFirstRecord, ".\\UNIT\\sunitproxy.cpp", 0x242, 0);
+    FOG_FreePool(pGame->pMemoryPool, pNpcControl, ".\\UNIT\\sunitproxy.cpp", 0x243, 0);
     pGame->pNpcControl = 0;
 }
 
@@ -634,7 +634,7 @@ void __fastcall SUNITPROXY_FreeVendorChain(D2GameStrc* pGame, D2UnitStrc* pPlaye
                     pGamble->pInventory = 0;
                 }
 
-                sub_0040B480(pGame->pMemoryPool, pGamble, ".\\UNIT\\sunitproxy.cpp", 0x48F, 0);
+                FOG_FreePool(pGame->pMemoryPool, pGamble, ".\\UNIT\\sunitproxy.cpp", 0x48F, 0);
                 break;
             }
 
@@ -662,7 +662,7 @@ void __fastcall SUNITPROXY_FreeVendorChain(D2GameStrc* pGame, D2UnitStrc* pPlaye
                 pNpcRecord->pVendorChain = pVendorChain->pNext;
             }
 
-            sub_0040B480(pGame->pMemoryPool, pVendorChain, ".\\UNIT\\sunitproxy.cpp", 0x4A7, 0);
+            FOG_FreePool(pGame->pMemoryPool, pVendorChain, ".\\UNIT\\sunitproxy.cpp", 0x4A7, 0);
             return;
         }
 
@@ -927,7 +927,7 @@ void __fastcall SUNITPROXY_FreeNpcGamble(D2GameStrc* pGame, D2UnitStrc* pNpc, D2
                     pGamble->pInventory = 0;
                 }
 
-                sub_0040B480(pGame->pMemoryPool, pGamble, ".\\UNIT\\sunitproxy.cpp", 0x5D0, 0);
+                FOG_FreePool(pGame->pMemoryPool, pGamble, ".\\UNIT\\sunitproxy.cpp", 0x5D0, 0);
                 return;
             }
 

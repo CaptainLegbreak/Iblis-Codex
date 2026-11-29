@@ -1560,10 +1560,10 @@ static int __stdcall AIUTIL_ShouldUseAlternativeTarget(D2UnitStrc** ppTarget, in
     D2UnitStrc* pPathTarget = PATH_GetTargetUnit(pPath);
     const int nX = D2COMMON_10175_PathGetFirstPointX(pPath);
     const int nY = D2COMMON_10176_PathGetFirstPointY(pPath);
-    PATH_SetTargetUnit(pPath, pCurrentTarget);
+    PATH_SetPathTarget(pPath, pCurrentTarget);
     PATH_SetType(pPath, 2);
     D2Common_10142(pPath, pUnit, 0);
-    PATH_SetTargetUnit(pPath, pPathTarget);
+    PATH_SetPathTarget(pPath, pPathTarget);
     D2COMMON_10170_PathSetTargetPos(pPath, nX, nY);
     PATH_SetType(pPath, nPathType);
 

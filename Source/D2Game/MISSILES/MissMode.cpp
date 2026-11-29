@@ -2094,7 +2094,7 @@ static void __stdcall MISSMODE_SetGuidedMissileTarget(D2UnitStrc* pTarget, D2Uni
     D2DynamicPathStrc* pPath = pMissile->pDynamicPath;
     if (pTarget)
     {
-        PATH_SetTargetUnit(pPath, pTarget);
+        PATH_SetPathTarget(pPath, pTarget);
         MISSILE_SetTargetX(pMissile, 5);
         nDistance = DRLG_UnitEdgeDistance(pMissile, pTarget);
     }

@@ -1741,7 +1741,7 @@ void __fastcall D2GAME_SendPacket0x9C(D2ClientStrc* pClient, D2UnitStrc* pItem, 
 // 0x0053EA50
 int __fastcall SCMD_SendSocketedItems(D2ClientStrc* pClient, D2UnitStrc* pItem, int nFlags)
 {
-    if (ITEMS_CheckIfSocketable(pItem) && !sub_006287A0_TestFlags(nFlags, IFLAG_QUANTITY) && pItem->pInventory)
+    if (ITEMS_CheckIfSocketable(pItem) && !ITEMS_CheckIfFlagIsSet(nFlags, IFLAG_QUANTITY) && pItem->pInventory)
     {
         for (D2UnitStrc* i = INVENTORY_GetFirstItem(pItem->pInventory); i; i = INVENTORY_GetNextItem(i))
         {

@@ -859,7 +859,7 @@ int __fastcall SKILLS_SrvDo089_Jump(D2GameStrc* pGame, D2UnitStrc* pUnit, int nS
                     PATH_RecacheRoomIfNeeded(pPath);
                     PATH_SetNewDistance(pPath, 5);
                     PATH_SetStepNum(pPath, 1);
-                    PATH_SetTargetUnit(pPath, 0);
+                    PATH_SetPathTarget(pPath, 0);
                     const int nTargetX = 3 * nX - 2 * CLIENTS_GetUnitX(pTarget);
                     const int nTargetY = 3 * nY - 2 * CLIENTS_GetUnitY(pTarget);
                     PATH_SetTargetPos(pPath, nTargetX, nTargetY);
@@ -1958,7 +1958,7 @@ int __fastcall SKILLS_SrvSt54_DiabRun(D2GameStrc* pGame, D2UnitStrc* pUnit, int 
     SKILLS_SetParam1(pSkill, sub_00451F50(pTarget));
     const int nTargetType = sub_0044BE50(pTarget);
     SKILLS_SetParam2(pSkill, nTargetType);
-    PATH_SetTargetUnit(pUnit->pDynamicPath, 0);
+    PATH_SetPathTarget(pUnit->pDynamicPath, 0);
     PATH_SetTargetPos(pUnit->pDynamicPath, CLIENTS_GetUnitXInline(pTarget), CLIENTS_GetUnitYInline(pTarget));
     return 1;
 }

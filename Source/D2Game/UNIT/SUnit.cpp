@@ -879,7 +879,7 @@ void __fastcall SUNIT_ValidateTargetUnit(D2GameStrc* pGame, D2UnitStrc* pUnit)
     D2UnitStrc* pTarget = SUNIT_GetServerUnit(pGame, nTargetType, nTargetGUID);
     if (pTarget != PATH_GetTargetUnit(pPath))
     {
-        PATH_SetTargetUnit(pPath, 0);
+        PATH_SetPathTarget(pPath, 0);
     }
 
     if (!pTarget || pTarget->dwUnitType != UNIT_ITEM)
@@ -890,7 +890,7 @@ void __fastcall SUNIT_ValidateTargetUnit(D2GameStrc* pGame, D2UnitStrc* pUnit)
     const int nAnimMode = pTarget->dwAnimMode;
     if (nAnimMode == IMODE_INBELT || nAnimMode == IMODE_EQUIP)
     {
-        PATH_SetTargetUnit(pPath, 0);
+        PATH_SetPathTarget(pPath, 0);
     }
 }
 
@@ -1941,7 +1941,7 @@ void __fastcall SUNIT_Restore(D2GameStrc* ptGame, D2UnitStrc* hUnit, D2ActiveRoo
         if (hUnit->dwAnimMode == PLRMODE_DEAD || hUnit->dwAnimMode == PLRMODE_DEATH)
         {
             PATH_RemoveCollisionFootprintForUnit(hUnit, 1);
-            sub_00649190_SetPathMode(hUnit, COLLISION_PATTERN_SMALL_NO_PRESENCE);
+            PATH_SetUnitCollisionPattern(hUnit, COLLISION_PATTERN_SMALL_NO_PRESENCE);
             PATH_SetFootprintCollisionMask(hUnit->pDynamicPath, COLLIDE_CORPSE);
         }
         break;
@@ -1963,7 +1963,7 @@ void __fastcall SUNIT_Restore(D2GameStrc* ptGame, D2UnitStrc* hUnit, D2ActiveRoo
         if (MONSTERS_IsDead(hUnit))
         {
             PATH_RemoveCollisionFootprintForUnit(hUnit, 1);
-            sub_00649190_SetPathMode(hUnit, COLLISION_PATTERN_SMALL_NO_PRESENCE);
+            PATH_SetUnitCollisionPattern(hUnit, COLLISION_PATTERN_SMALL_NO_PRESENCE);
             PATH_SetFootprintCollisionMask(hUnit->pDynamicPath, COLLIDE_CORPSE);
         }
         break;
