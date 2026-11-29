@@ -221,12 +221,7 @@ D2UnitStrc* __fastcall SUNIT_GetServerUnit(D2GameStrc* ptGame, int nUnitType, in
 int __stdcall UNITS_GetInventoryGoldLimit(D2UnitStrc* pUnit); // 0x00622E70
 
 
-struct D2CorpseSaveStrc
-{
-    unsigned int unk0x00;
-    int nX;
-    int nY;
-};
+#include "D2CorpseSave.h"
 
 extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize); // 0x006829C0
 
@@ -314,13 +309,7 @@ void __fastcall CLIENTS_SetClientInfo(D2ClientStrc* pClient, unsigned int nClien
 void __fastcall D2GAME_SetSaveFileChecksum(D2ClientStrc* pClient, unsigned int nChecksum); // 0x00538380
 
 
-struct D2PlrIntroSaveStrc
-{
-    unsigned short nHeader;
-    unsigned short nLength;
-    unsigned char nQuestIntroFlags[NUM_DIFFICULTIES][8];
-    unsigned char nNpcIntroFlags[NUM_DIFFICULTIES][8];
-};
+#include "D2PlrIntroSave.h"
 
 
 
@@ -379,17 +368,7 @@ unsigned int __stdcall ITEMS_CheckIfFlagIsSet(unsigned int dwFlags, unsigned int
 
 struct D2QuestSaveSectionStrc;
 
-#pragma pack(push, 1)
-
-struct D2QuestSaveSectionStrc
-{
-    unsigned int dwHeaderMagic;
-    unsigned int dwVersion;
-    unsigned short nSize;
-    unsigned char pQuestRecord[3][96];
-};
-
-#pragma pack(pop)
+#include "D2QuestSaveSection.h"
 
 
 int __stdcall STATLIST_GetMaxManaFromUnit(D2UnitStrc*); // 0x00625D60
