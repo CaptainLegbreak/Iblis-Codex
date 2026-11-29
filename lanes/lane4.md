@@ -9,6 +9,7 @@ Scope: D2Client's 61 `Unknown_<VA>.cpp` files (Blizzard file names from `__FILE_
 
 ### Status
 
+- Sun Nov 29 02:05:53 PST 2026: end of the one-day restart. Nothing for lane 4 on the coordinator board; nothing open, nothing unfinished. The closing note above is final.
 - Sun Nov 29 01:34:35 PST 2026: last check-in of the day, main #532. Lane 4 has nothing open and no unfinished work; the closing note above is final.
 - Sun Nov 29 01:03:05 PST 2026: check-in, main #531, nothing for lane 4 on the coordinator board. Lane 4 has nothing open; the closing note is current.
 - Sun Nov 29 00:31:40 PST 2026: checked again: text_0049C9C0.cpp's one-line D2GfxDataStrc still flips 0x49C9C0 when D2CelContext.h's takes its place, even included where the copy was (UseItem.cpp's did not), so it stays with its file header's reason. Nothing open.
