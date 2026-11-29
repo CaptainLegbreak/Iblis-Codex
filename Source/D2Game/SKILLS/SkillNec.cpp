@@ -642,31 +642,6 @@ static int SKILLS_CanReviveCorpse(D2UnitStrc* pUnit)
     return SKILLS_CanSwitchAi(pUnit, 7) != 0;
 }
 
-static int sub_005C3300_CanReviveTarget(D2UnitStrc* pTarget)
-{
-    if (!pTarget)
-    {
-        return 0;
-    }
-    if (pTarget->dwUnitType != UNIT_MONSTER)
-    {
-        return 0;
-    }
-    if (!MONSTERREGION_CheckMonStats2Flag(pTarget->dwClassId, 8))
-    {
-        return 0;
-    }
-    if (!SUNIT_IsDead(pTarget))
-    {
-        return 0;
-    }
-    if (!D2COMMON_11017_CheckUnitIfConsumeable(pTarget, 0))
-    {
-        return 0;
-    }
-    return SKILLS_CanSwitchAi(pTarget, 7) != 0;
-}
-
 // 0x005C3350
 int __fastcall SKILLS_SrvSt21_Revive(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
 {
@@ -675,7 +650,7 @@ int __fastcall SKILLS_SrvSt21_Revive(D2GameStrc* pGame, D2UnitStrc* pUnit, int n
     {
         return 0;
     }
-    return sub_005C3300_CanReviveTarget(pTarget);
+    return SKILLS_CanReviveCorpse(pTarget);
 }
 
 void __fastcall AITHINK_ExecuteAiFn(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiControlStrc* pAiControl, int nAiSpecialState); // 0x005B0E00
@@ -953,15 +928,6 @@ int __fastcall SKILLS_AuraCallback_ApplyCurse(D2UnitStrc* pUnit, D2UnkNecSkillSt
     return 1;
 }
 
-int __fastcall sub_005C3400_IsDimVisionOrTerror(int nState)
-{
-    if (nState != 23)
-    {
-        return nState == 56;
-    }
-    return 1;
-}
-
 // 0x005C37A0
 static int SKILLS_ApplyAiCurseDivisor(unsigned char nDifficulty, int nLength)
 {
@@ -997,7 +963,7 @@ int __fastcall SKILLS_SrvDo030_Curse(D2GameStrc* pGame, D2UnitStrc* pUnit, int n
         pUnit->dwFlags |= 0x40;
     }
 
-    const int bIsDimVisionOrTerrorCurse = sub_005C3400_IsDimVisionOrTerror(pSkillsTxtRecord->wAuraTargetState);
+    const int bIsDimVisionOrTerrorCurse = SKILLS_IsDimVisionOrTerrorState(pSkillsTxtRecord->wAuraTargetState);
     const int nRange = SKILLS_EvaluateSkillFormula(pUnit, pSkillsTxtRecord->dwAuraRangeCalc, nSkillId, nSkillLevel);
     int nLength = SKILLS_EvaluateSkillFormula(pUnit, pSkillsTxtRecord->dwAuraLenCalc, nSkillId, nSkillLevel);
     if (bIsDimVisionOrTerrorCurse)
@@ -2071,7 +2037,7 @@ int __fastcall SKILLS_SrvDo058_Revive(D2GameStrc* pGame, D2UnitStrc* pUnit, int 
     {
         return 0;
     }
-    if (!sub_005C3300_CanReviveTarget(pTarget))
+    if (!SKILLS_CanReviveCorpse(pTarget))
     {
         return 0;
     }
