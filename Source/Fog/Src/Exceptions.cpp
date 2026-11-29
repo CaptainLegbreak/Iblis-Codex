@@ -59,8 +59,6 @@ extern "C" __declspec(dllimport) void* __stdcall GetCurrentProcess(); // 0x006CC
 
 extern "C" char* __cdecl strcat(char* szDest, const char* szSource);
 
-void __cdecl LOGMANAGER_LogWritePrefixedLine(const char* szPrefix, const char* szFormat, ...); // 0x00410660
-
 int __fastcall EXCEPTIONS_GetAppPath(char* szPath, unsigned int nSize); // 0x0040C220
 
 D2ModuleInfoStrc* __stdcall EXCEPTIONS_GetModuleListToolhelp(unsigned long dwPid); // 0x0040B690
@@ -95,8 +93,6 @@ extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);
 
 extern "C" const char gszSpace[]; // 0x006FFC44
 
-const char* __fastcall ERRORMANAGER_StripSourcePath(const char* szPath); // 0x00408000
-
 int __cdecl s_DoSymInitialize(); // 0x0040C620
 
 int (__stdcall* gpfnSymGetLineFromAddr)(void* hProcess, unsigned long dwAddress, unsigned long* pdwDisplacement, D2ImageHlpLineStrc* pLine); // 0x0075CFE4
@@ -122,8 +118,6 @@ struct D2CrashDumpRecordStrc
     unsigned long adwData[8];
 };
 
-void __fastcall LOGMANAGER_GetLogDirectory(char* szDirectory, int nSize); // 0x0040F000
-
 
 extern "C" unsigned int __cdecl fread(void* pBuffer, unsigned int nSize, unsigned int nCount, _iobuf* pFile); // 0x00684782
 
@@ -132,8 +126,6 @@ int __stdcall SMemCmp(void* pLocation1, void* pLocation2, unsigned int nSize); /
 extern "C" const char gszFileModeRb[]; // 0x006CDC90
 
 extern D2CriticalSectionStrc gtImageHlpLock; // 0x0075CFBC
-
-extern int gnSymInitCount; // 0x0075CFD4
 
 static void __stdcall EXCEPTIONS_GetLogicalAddress(char* szModule, unsigned long* pnSection, unsigned long* pnOffset, void* pAddress, unsigned int nSize); // 0x0040C520
 
@@ -161,10 +153,6 @@ extern "C" int __cdecl _stricmp(const char* szString1, const char* szString2); /
 
 #pragma intrinsic(strlen)
 
-void __cdecl LOGMANAGER_LogWritePrefixed(const char* szPrefix, const char* szFormat, ...); // 0x00410740
-
-char* __fastcall STRING_Escape(char* szDst, const char* szSrc, int nSize, char cQuote); // 0x004113E0
-
 D2ModuleInfoStrc* __fastcall EXCEPTIONS_FindModuleByAddress(unsigned long dwAddress, D2ModuleInfoStrc* pList); // 0x0040BCB0
 
 extern const char gszStackEipLine[]; // 0x006CD938
@@ -185,18 +173,10 @@ static D2ModuleInfoStrc* __stdcall EXCEPTIONS_LoadModuleSymbols(unsigned long dw
 
 static char* EXCEPTIONS_ComposeSymbolPath(char* szPath); // 0x0040C290
 
-void __cdecl LOGMANAGER_LogWritePrefixedNoNewline(const char* szPrefix, const char* szFormat, ...);               // 0x004106B0
-
-void __cdecl LOGMANAGER_CloseLogFiles();                                                                  // 0x0040F960
-
 extern "C" void __fastcall EXCEPTIONS_FreeModuleList(D2ModuleInfoStrc* pList);                                  // 0x0040B660
 
 void __fastcall EXCEPTIONS_DumpAnnotatedStack(void* hProcess, D2ThreadContextStrc* pContext, D2ModuleInfoStrc* pModules); // 0x0040BCF0
 
-
-extern char gszImageHlpSymSearchPath[4096]; // 0x0075BFB8
-
-extern int gbSymQuiet; // 0x0075CFB8
 
 void* ghImageHlp; // 0x0075CFD8
 
@@ -219,8 +199,6 @@ extern "C" __declspec(dllimport) int __stdcall DuplicateHandle(void* hSourceProc
 typedef void (__cdecl* D2SETranslatorFn)(unsigned int, D2ExceptionPointersStrc*);
 
 extern "C" D2SETranslatorFn __cdecl _set_se_translator(D2SETranslatorFn pfnTranslator); // 0x00684AF3
-
-void __cdecl LOGMANAGER_LogMemoryDump(const char* szPrefix, const char* szTitle, unsigned long dwAddress, unsigned int nSize, int nArg5, int nArg6, int nArg7); // 0x00410040
 
 int __fastcall QuickStackWalk(const char* szPrefix, void* hThread, D2ThreadContextStrc* pContext); // 0x0040C7A0
 

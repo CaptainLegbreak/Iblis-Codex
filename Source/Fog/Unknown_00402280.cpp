@@ -7,7 +7,6 @@ extern void* ghProcess;                                                         
 extern void* ghDbgHelp;                                                                            // 0x0098A680
 extern SymSetSearchPathFn gpfnSymSetSearchPath;                                                    // 0x0098A690
 extern bool gbSymInitialized;                                                                      // 0x0098A6B0
-extern D2CriticalSectionStrc gtSymbolLock;                                                         // 0x0098A6F0
 extern char gszSymSearchPath[];                                                                    // 0x0098A708
 bool __cdecl ERRORMANAGER_LoadDbgHelp();                                                                    // 0x00401B00
 bool __cdecl ERRORMANAGER_InitSymbols();                                                                    // 0x00401CB0

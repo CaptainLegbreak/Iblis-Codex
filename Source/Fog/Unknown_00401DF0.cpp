@@ -25,8 +25,6 @@ extern SymGetModuleInfo64Fn gpfnSymGetModuleInfo64;                             
 
 extern bool gbSymInitialized;                                                                      // 0x0098A6B0
 
-extern D2CriticalSectionStrc gtSymbolLock;                                                         // 0x0098A6F0
-
 static bool __stdcall ERRORMANAGER_GetModuleFromAddr(unsigned long dwAddress, char* szModule, unsigned long* pdwBase); // 0x00401DF0
 
 extern "C" __declspec(dllimport) unsigned long __stdcall VirtualQuery(const void* pAddress, D2MemoryBasicInfoStrc* pBuffer, unsigned long nLength); // 0x006CC244

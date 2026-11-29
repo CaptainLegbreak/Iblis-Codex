@@ -5,8 +5,6 @@ struct D2CriticalSectionStrc;
 struct D2TimevalStrc;
 struct D2SocketAddressStrc;
 
-D2QClientStrc* __fastcall QSrvAddClient(D2QueueServerStrc* pServer, unsigned int s, unsigned int nAddress); // 0x006BFB70
-
 static void __stdcall QSERVER98_AddClient(D2QueueServerStrc* pServer, unsigned int s, D2InAddrStrc tAddress); // 0x006C3440
 
 #include "D2SysTypes.h"
@@ -27,14 +25,8 @@ extern "C" __declspec(dllimport) int __stdcall SetEvent(void*);
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void* hHandle, unsigned long dwMilliseconds);
 extern "C" __declspec(dllimport) void* __stdcall CreateEventA(void* pAttributes, int bManualReset, int bInitialState, const char* szName);
 extern "C" __declspec(dllimport) void* __stdcall CreateThread(void* pAttributes, unsigned long nStackSize, unsigned long (__stdcall* pfStart)(void*), void* pParameter, unsigned long nFlags, unsigned long* pThreadId);
-void __fastcall QSERVER_AddReference(D2QueueServerStrc*,D2QClientStrc*); // 0x006BE640
-D2QClientStrc* __fastcall QSERVER_FindNodeInAnyBucket(D2QueueServerStrc*,int); // 0x006BE5B0
 int __fastcall QSERVER_CheckRecordThreshold(D2QueueServerStrc*, const unsigned int*); // 0x006BE9F0
 int __fastcall QSERVER_BanAddress(D2QueueServerStrc*,unsigned int*,const char*,int); // 0x006C0800
-void __fastcall QSERVER_HackListAddress(D2QueueServerStrc*,const char*,unsigned int,int); // 0x006BFEA0
-D2QClientStrc* __fastcall QSrvAddClient(D2QueueServerStrc*,int,unsigned int); // 0x006BFB70
-void __fastcall QSERVER_ProcessReceived(D2QueueServerStrc*,D2QClientStrc*); // 0x006C08A0
-void __fastcall ERRORMANAGER_UnregisterThread(unsigned int nId); // 0x00407F90
 int __stdcall sub_006B0186_Select(int,D2FdSetStrc*,void*,D2FdSetStrc*,D2TimevalStrc*); // 0x006B0186
 int __stdcall sub_006B0180_IsSocketSet(int,D2FdSetStrc*); // 0x006B0180
 int __stdcall sub_006B0174_Receive(int,char*,int,int); // 0x006B0174
@@ -46,12 +38,10 @@ int __stdcall sub_006B015C_Ioctl(unsigned int nSocket, unsigned int nCommand, un
 unsigned short __stdcall sub_006B0156_Htons(unsigned short nValue); // 0x006B0156
 int __stdcall sub_006C9B76_Bind(unsigned int nSocket, const D2SockAddrInStrc* pAddress, int nSize); // 0x006C9B76
 int __stdcall sub_006C9B70_Listen(unsigned int nSocket, int nBacklog); // 0x006C9B70
-void __fastcall ERRORMANAGER_RegisterThread(unsigned int nId, void* hThread); // 0x00407F80
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);
 int __stdcall sub_006C9B6A_Accept(int,D2SocketAddressStrc*,int*); // 0x006C9B6A
 void __stdcall sub_006C9B7C_SetLastSocketError(int); // 0x006C9B7C
 int __cdecl sub_006823FD_Format(char*,const char*,...); // 0x006823FD
-void __cdecl LOGMANAGER_LogWritePrefixedLine(const char*,const char*,...); // 0x00410660
 extern const char gszSource[]; // 0x006FCB1C
 extern const char gszHack[]; // 0x006FC4A8
 extern const char gszReconnect[]; // 0x006FCB6C
