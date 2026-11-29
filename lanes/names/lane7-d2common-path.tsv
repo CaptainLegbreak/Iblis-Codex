@@ -1,0 +1,3 @@
+0x006487C0	PATH_GetCurrentPointIndex	returns pDynamicPath->dwCurrentPointIdx
+0x006490C0	PATH_SetSpeedParams	sets pDynamicPath->nSpeedParam and dwSpeed
+0x006492C0	PATH_HasPointsLeft	true when the unit's path has points after the current one

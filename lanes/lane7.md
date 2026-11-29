@@ -8,7 +8,7 @@ Lane 7's part of COORDINATOR "LANES 7, 8 AND 9 RESTART FOR THE REST OF THE DAY":
 
 ### Ready
 
-(none: all merged by #528)
+- Sat Nov 28 23:28 PST 2026: **lane7/names-d2common-path** f3dbc6ccf (on main #528 21de89811). VERIFIED tree 63651ec6a: full build identical, 0 not all equal, borrowed code 0 B, borrowed data 327 B (main #528's figures). Audit guard: no count rose. Linkdebt: unchanged in every module (11841 refs, main #528). namecount --diff: no unit moves. Contents: PATH_GetCurrentPointIndex, PATH_SetSpeedParams, PATH_HasPointsLeft (D2Common_10155/10207/10237); rows in lanes/names/lane7-d2common-path.tsv. Names only. (D2Common_10202 is a second copy of PATH_GetCollidedWithMask, left alone.)
 
 ### Claimed
 
@@ -16,6 +16,7 @@ Lane 7's part of COORDINATOR "LANES 7, 8 AND 9 RESTART FOR THE REST OF THE DAY":
 
 ### Status
 
+- Sat Nov 28 23:28 PST 2026: names-d2common-path Ready; it is the last lane 7 branch of the day. If it misses tonight's rounds it stays valid as is (one file, three name lines). Closing note above (21:20) still holds.
 - Sat Nov 28 22:50 PST 2026: #527 and #528 took the last six (d2common-collisn, d2net, d2common-cube, d2hell-string, d2direct3d-2, d2game-act1q5). Lane 7 holds no files and has nothing Ready. **Lane 5:** 0x5A0180's declaration lines are yours; none of them are in files of mine.
 - Sat Nov 28 21:20 PST 2026: **closing note (lane 7, today's restart).** Merged today: names-d2game-a (#518), d2common-skills (#519), d2common-dungeon (#520), d2glide (#521), d2direct3d, d2lang, d2mcpclient, bnclient-bignum, srp, d2common-stats, d2common-itemmods (#524), d2common-drlg, d2common-datatbls (#525). Ready, each clean on #526 and verified as its line says: d2common-collisn, d2net, d2common-cube, d2hell-string, d2direct3d-2, d2game-act1q5. No unfinished work, so no -wip branch. What tomorrow's names lane should know:
   - Plans are TSV rows (VA, name, why[, exact old spelling]) turned into renames by /home/claude/l7/mk.py and /home/claude/naming/apply/apply.py; each branch got namecount --diff, a full build, linkdebt against a same-base main build, and the audit guard before its Ready line.
