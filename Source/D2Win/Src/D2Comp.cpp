@@ -259,8 +259,7 @@ extern int gnItemsTotalCount; // 0x008426EC
 
 static void D2COMP_CopyTokenPadded(char* pDst, const char* pSrc);
 
-// Kept noinline: a static that takes its arguments in registers; D2COMP_GetCofNode (0x503340) calls it out of line in the image (the #368 case).
-static __declspec(noinline) D2CofDataStrc* __stdcall D2COMP_LoadCofFile(const char* szPath, unsigned int* pnSize);
+static D2CofDataStrc* __stdcall D2COMP_LoadCofFile(const char* szPath, unsigned int* pnSize);
 
 struct D2WinEditBoxStrc;
 
@@ -755,9 +754,8 @@ void __fastcall D2COMP_InitGfxData(D2CompositeUnitStrc* pCompositeUnit, D2GfxDat
     }
 }
 
-// Kept noinline: a static that takes its arguments in registers; D2COMP_DrawCompositeShadow (0x503A50) calls it out of line in the image (the #368 case).
 // 0x005038A0
-static __declspec(noinline) void __stdcall D2COMP_SetupGfxData(D2CompositeUnitStrc* pCompositeUnit, unsigned char nComponent, int nFrame, int nDirection, D2GfxDataStrc* pGfxData, D2CelFileStrc* pCelFile)
+static void __stdcall D2COMP_SetupGfxData(D2CompositeUnitStrc* pCompositeUnit, unsigned char nComponent, int nFrame, int nDirection, D2GfxDataStrc* pGfxData, D2CelFileStrc* pCelFile)
 {
     pGfxData->pCelFile = pCelFile;
     pGfxData->nDirection = nDirection;
@@ -1180,7 +1178,7 @@ void __stdcall D2Win_10154(D2CompositeUnitStrc* hCompositeUnit, const Unicode* p
     hCompositeUnit->dwProductCode = dwProductCode;
 }
 
-static int sub_D2Win_10143_ApplyCof(D2CompositeUnitStrc* pCompositeUnit, D2CofNodeStrc* pCofNode, int nMode)
+static inline int sub_D2Win_10143_ApplyCof(D2CompositeUnitStrc* pCompositeUnit, D2CofNodeStrc* pCofNode, int nMode)
 {
     D2CofDataStrc* pCofData = pCofNode->pCofData;
     D2_ASSERT(pCofData, 0x3DD);

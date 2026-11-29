@@ -1521,7 +1521,7 @@ void __cdecl MAINMENUS_RestorePalette()
 }
 
 // 0x0042F3A0
-D2WinControlStrc* __fastcall MAINMENUS_CreateFromTemplate(int nTemplateId)
+inline D2WinControlStrc* __fastcall MAINMENUS_CreateFromTemplate(int nTemplateId)
 {
     D2_ASSERT(gnControlCountA < 0x40, 0x610);
     D2WinControlStrc* pControl = CONTROL_Create(&gatControlTemplates[nTemplateId]);
@@ -1530,7 +1530,7 @@ D2WinControlStrc* __fastcall MAINMENUS_CreateFromTemplate(int nTemplateId)
 }
 
 // 0x0042F3F0
-void __cdecl MAINMENUS_DestroyControls()
+inline void __cdecl MAINMENUS_DestroyControls()
 {
     for (int i = 0; i < gnControlCountA; ++i)
         sub_004F95C0_ControlDestroy(&gapControlsA[i]);
@@ -1837,7 +1837,7 @@ void __cdecl MAINMENUS_CreateVideoScreen()
 }
 
 // 0x0042FCE0
-static int MAINMENUS_IsArchiveFilePresent(const char* szFile)
+static inline int MAINMENUS_IsArchiveFilePresent(const char* szFile)
 {
     void* hFile;
     if (!SFileOpenFileEx(0, szFile, 0, &hFile))
@@ -3855,7 +3855,7 @@ void __fastcall MAINMENUS_ShowFourTexts(const Unicode* pText1, const Unicode* pT
 }
 
 // 0x00433380
-void __fastcall MAINMENUS_ShowMessage(const Unicode* pText, D2LaunchDoneFn pfnDone, int nArg)
+inline void __fastcall MAINMENUS_ShowMessage(const Unicode* pText, D2LaunchDoneFn pfnDone, int nArg)
 {
     D2WinControlStrc* pFrame;
     D2WinControlStrc* pButton;
@@ -3889,7 +3889,7 @@ void __fastcall MAINMENUS_ShowMessageNoArg(const Unicode* pText, D2LaunchDoneFn 
 }
 
 // 0x00433450
-void __fastcall MAINMENUS_ShowText(const Unicode* pText, D2LaunchDoneFn pfnDone)
+inline void __fastcall MAINMENUS_ShowText(const Unicode* pText, D2LaunchDoneFn pfnDone)
 {
     MAINMENUS_ShowMessage(pText, pfnDone, 1);
 }
