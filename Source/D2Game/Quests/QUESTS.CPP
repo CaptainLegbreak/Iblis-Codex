@@ -27,7 +27,7 @@
 #include "D2CommonApi3.h"
 #include "D2ClientApi.h"
 
-#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
+#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
 #define QUEST_A2Q3_TAINTEDSUN 10
 
@@ -596,7 +596,7 @@ D2SeedStrc* __fastcall QUESTS_GetGlobalSeed(D2GameStrc* pGame)
         return &pGame->pQuestControl->pSeed;
     }
 
-    FOG_DisplayHalt("", sub_00408090(), 507);
+    FOG_DisplayHalt("", FOG_GetReturnAddress(), 507);
     exit(-1);
 }
 
@@ -981,7 +981,7 @@ void __fastcall QUESTS_RefreshStatus(D2QuestDataStrc* pQuest, unsigned char* pSt
         {
             if (pQuest->eFilter >= 41)
             {
-                FOG_DisplayHalt("", sub_00408090(), 1109);
+                FOG_DisplayHalt("", FOG_GetReturnAddress(), 1109);
                 exit(-1);
             }
             *pStatus = pQuest->fLastState;
@@ -1062,7 +1062,7 @@ void __fastcall QUESTS_UnitIterate(D2QuestDataStrc* pQuest, int nIterateState, D
             return;
         }
 
-        FOG_DisplayHalt("", sub_00408090(), 1464);
+        FOG_DisplayHalt("", FOG_GetReturnAddress(), 1464);
         exit(-1);
     }
 }

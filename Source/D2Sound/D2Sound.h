@@ -35,7 +35,7 @@ struct D2ComObjectStrc
 };
 
 // build: symbol ?FOG_DisplayHalt@* 0x00408A60
-#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
+#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
 struct D2SoundNodeStrc;
 struct D2SoundStrc;
@@ -74,3 +74,22 @@ extern int gnMusicVolume; // 0x008817B4
 extern int gnPositionalBias; // 0x008817B8
 extern int gnNpcSpeech; // 0x008817BC
 extern int gnOptionsMusic; // 0x008817C0
+struct D2DSound3DBufferStrc;
+struct D2DSoundBufferStrc;
+struct D2DirectSoundStrc;
+struct D2WaveStrc;
+D2DirectSoundStrc* __cdecl D2SOUND_GetDirectSound(); // 0x00513B50
+int __fastcall D2SOUNDSMP_SetSoundData(D2SoundStrc* pSound, const void* pFile, unsigned int nSize); // 0x005155D0
+int __fastcall D2SOUNDSMP_PlaySound(D2SoundStrc* pSound); // 0x005156A0
+int __fastcall D2SOUNDSMP_GetSoundPlayingFlag(D2SoundStrc* pSound); // 0x00515710
+extern D2DSound3DBufferStrc* gp3DBuffer; // 0x00881740
+extern D2DSoundBufferStrc* gpEaxBuffer; // 0x00881744
+extern D2DSoundBufferStrc* gpSoundObject; // 0x00881748
+extern D2DirectSoundStrc* gpDirectSound; // 0x00881768
+extern int gb3DSound; // 0x0088176C
+extern int gbEaxEnabled; // 0x00881770
+extern int gnEaxVersion; // 0x00881774
+extern int gbEaxRoomOff; // 0x00881778
+extern int gbSoundLockInit; // 0x0088177C
+extern int gbCheckEmu10k1; // 0x00881788
+extern D2WaveStrc* gpWaveList; // 0x00881800

@@ -9,7 +9,6 @@ struct D2TxtLinkStrc;
 
 
 
-extern D2ObjectsTxt* gpObjectsTxt;                                                                          // 0x0096D470
 int gnObjectsTxtRecordCount;                                                                                // 0x0096D474
 extern void* gpObjgroupTxt; // 0x0096D478
 extern int gnObjgroupTxtRecordCount; // 0x0096D47C

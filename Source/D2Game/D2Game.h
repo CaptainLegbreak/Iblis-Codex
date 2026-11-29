@@ -135,7 +135,7 @@ extern "C" DataTables* gVar_00744304; // 0x00744304
 extern "C" ItemRecord* __stdcall sub_006335F0_Record(int); // 0x006335F0
 extern "C" D2StatListStrc* __fastcall SKILLS_ApplyStateEffect(AuraRequest*); // 0x0056E970
 extern "C" D2StatListStrc* __stdcall sub_006251F0_Allocate(void*, int, int, int, int); // 0x006251F0
-extern "C" Unit* __stdcall SUNIT_GetTargetUnit(Game*, Unit*); // 0x00553540
+D2UnitStrc* __stdcall SUNIT_GetTargetUnit(D2GameStrc* pGame, D2UnitStrc* pUnit); // 0x00553540
 extern "C" Unit* __stdcall INVENTORY_RemoveItemFromInventory(void*, Unit*); // 0x0063AD90
 extern "C" Unit* __stdcall INVENTORY_GetFirstItem(void*); // 0x0063B2C0
 extern "C" Unit* __stdcall INVENTORY_GetNextItem(Unit*); // 0x0063DFA0
@@ -164,7 +164,7 @@ extern "C" int __fastcall CUNIT_GetMonsterBaseId(Unit*); // 0x00463860
 int __fastcall CUNIT_ValidateMonsterId(int nMonsterId); // 0x00463900
 int __fastcall SKILLS_GetMonsterClassFromChain(int nMonsterId, int nNoInChain); // 0x0054DA60
 extern "C" int __fastcall SUNIT_IsDead(Unit*); // 0x005541B0
-extern "C" int __fastcall D2GAME_GetSummonIdFromSkill(Unit*, int, int, int, int*, int, int); // 0x0056E620
+int __fastcall D2GAME_GetSummonIdFromSkill(D2UnitStrc* pUnit, int bFromMonster, int nSkillId, int nSkillLevel, int* pSpawnMode, int* pX, int* pY); // 0x0056E620
 extern "C" int __fastcall MONSTER_Reinitialize(Game*, Unit*, int, int); // 0x00574370
 extern "C" int __stdcall D2GAME_ModeChange(Game*, ModeRequest*, int); // 0x005A7C20
 extern "C" int __stdcall ITEMS_IsCharmUsable(Unit*, Unit*); // 0x0062FF70
@@ -179,7 +179,7 @@ int __stdcall DATATBLS_GetMonsterChainInfo(int nMonsterId, int* pMaxChainId, int
 extern "C" unsigned int __cdecl fread(void* pBuffer, unsigned int nSize, unsigned int nCount, _iobuf* pFile); // 0x00684782
 extern "C" unsigned int __security_cookie; // 0x00749DE0
 extern "C" void __cdecl _chkstk(); // 0x006831B0
-extern "C" void __fastcall D2GAME_BOSSES_AssignUMod(Game*, Unit*, int, int); // 0x005A4850
+void __fastcall D2GAME_BOSSES_AssignUMod(D2GameStrc* pGame, D2UnitStrc* pUnit, int nUMod, int bUnique); // 0x005A4850
 extern "C" void __fastcall AITHINK_ExecuteAiFn(Game*, Unit*, AiState*, int); // 0x005B0E00
 extern "C" void __fastcall SKILLS_ApplyAuraStatsToStatList(Unit*, D2StatListStrc*, SkillRecord*, int, int); // 0x005C6CC0
 extern "C" void __stdcall MONSTERMODE_GetModeChangeInfo(Unit*, int, ModeRequest*); // 0x005A7E60
@@ -261,7 +261,7 @@ extern void __fastcall DEBUG_Stub9(Game*,Unit*,Unit*,int,int,int,int,const char*
 extern void __fastcall DEBUG_ReportAbsorb(Game*,Unit*,Unit*,int,const char*); // 0x005347E0
 extern void __fastcall EVENT_FreeEventQueue(D2GameStrc*); // 0x00541400
 extern void __fastcall sub_00553970_SetTimer(D2UnitStrc*, D2EventTimerStrc*); // 0x00553970
-extern void* __fastcall sub_0040B430_Alloc(void*, unsigned int, const char*, int, int); // 0x0040B430
+void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
 int __cdecl FOG_GetMemoryUsage(D2PoolSystemStrc* pSystem); // 0x0040A040
 int __cdecl DATATBLS_GetShrinesTxtRecordCount(); // 0x00641500
 int __fastcall ACT1Q2_UnitIterate_UpdateQuestStateFlags(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData); // 0x00590890

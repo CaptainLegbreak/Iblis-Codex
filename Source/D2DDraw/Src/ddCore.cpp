@@ -274,7 +274,7 @@ int gbDDrawPlatformFlag; // 0x0088125C
 char gszDDrawDeviceName[256]; // 0x00881154
 
 
-#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
+#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
 struct D2FogSystemInfoStrc;
 
@@ -362,7 +362,7 @@ static int DDCORE_OpenSurfaces(int nResolutionMode)
     gnScreenWidth2 = gaDDrawModeWidth[nResolutionMode];
     gnScreenHeight2 = gaDDrawModeHeight[nResolutionMode];
 
-    long hResult = gpDirectDraw->SetCooperativeLevel(ghDDrawWindow_007C9140, 0x11);
+    long hResult = gpDirectDraw->SetCooperativeLevel(ghRenderWindow, 0x11);
     if (hResult && hResult != 0x88760245)
     {
         DDCORE_DDrawLogError("SetCooperativeLevel failed!", hResult);
@@ -505,7 +505,7 @@ fail:
 // 0x005115E0
 int __fastcall DDCORE_CreateSurface(void* hWnd, int nResolutionMode)
 {
-    ghDDrawWindow_007C9140 = hWnd;
+    ghRenderWindow = hWnd;
     long hResult = gpDirectDraw->SetCooperativeLevel(hWnd, 0x11);
     if (hResult)
     {
@@ -741,7 +741,7 @@ int __fastcall DDCORE_CloseSurface()
         gpDDrawPalette->Release();
         gpDDrawPalette = 0;
     }
-    ghDDrawWindow_007C9140 = 0;
+    ghRenderWindow = 0;
     return 1;
 }
 
@@ -767,7 +767,7 @@ int __fastcall DDCORE_Close()
             gpDDrawPalette->Release();
             gpDDrawPalette = 0;
         }
-        ghDDrawWindow_007C9140 = 0;
+        ghRenderWindow = 0;
         if (gpDDrawObject)
         {
             gpDDrawObject->Release();
@@ -969,7 +969,7 @@ extern "C" __declspec(dllimport) int __stdcall PeekMessageA(tagMSG* pMsg, void* 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds); // 0x006CC258
 extern "C" __declspec(dllimport) int __stdcall TranslateMessage(const tagMSG* pMsg); // 0x006CC47C
 
-#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
+#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
 struct D2DDrawSurfaceStrc;
 

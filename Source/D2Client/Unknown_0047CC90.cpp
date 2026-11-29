@@ -77,7 +77,6 @@ extern "C" long __stdcall ImmGetCompositionStringA(HIMC__* hImc, unsigned long d
 
 int __fastcall SOUNDINST_PlaySound(int nSoundId, int nArg1, int nArg2, int nArg3, int nArg4);                   // 0x004B9A00
 
-Unicode* __fastcall sub_00526700(Unicode* pDest, const Unicode* pSource);                                 // 0x00526700
 
 Unicode* __fastcall sub_005267E0(Unicode* pDst, const Unicode* pSrc);                                     // 0x005267E0
 
@@ -94,7 +93,7 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(); // 0x00
 
 
 
-#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
+#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
 struct D2MenuItemStrc;
 
@@ -502,7 +501,6 @@ void __fastcall TEXT_PrintChatLine(const Unicode* pText, char nColor); // 0x0049
 
 
 
-Unicode* __fastcall sub_00526700(Unicode* pDest, const Unicode* pSource); // 0x00526700
 
 
 
@@ -521,7 +519,7 @@ struct D2OptionEntryStrc;
 
 struct D2EscMenuUIStateStrc;
 
-int __stdcall sub_004F6480(D2GfxDataStrc* pContext, int nX, int nY, int nGamma, int nDrawMode, int nPalette); // 0x004F6480
+void __stdcall TEXTURE_CelDraw(D2GfxDataStrc* pData, int nXPos, int nYPos, unsigned int dwGamma, int eDrawMode, unsigned char* pPalette); // 0x004F6480
 
 
 
@@ -581,7 +579,6 @@ extern "C" int __cdecl atoi(const char* szString);                              
 int __stdcall CHAT_ParseChatCommand(char** ppText, char* pCode, char* szArgument);                  // 0x0047BAD0
 
 
-Unicode* __fastcall sub_00526700(Unicode* pDest, const Unicode* pSource);                                 // 0x00526700
 
 
 void __fastcall TEXT_PrintChatLine(const Unicode* pText, char nColor);                              // 0x0049E3A0
@@ -1423,9 +1420,9 @@ void __cdecl ESCMENU_DrawOptions()
     }
 
     const int nArrowY = gpOptionEntries[gnOptionSelected].nY + gpOptionHeader->nArrowOffset;
-    sub_004F6480(&tContext, gnScreenWidth / 2 - gnOptionMaxWidth - 0xF9, nArrowY, -1, 5, 0);
+    TEXTURE_CelDraw(&tContext, gnScreenWidth / 2 - gnOptionMaxWidth - 0xF9, nArrowY, -1, 5, 0);
     tContext.nFrame = gnOptionArrowFrame;
-    sub_004F6480(&tContext, gnScreenWidth / 2 + 0xF9, nArrowY, -1, 5, 0);
+    TEXTURE_CelDraw(&tContext, gnScreenWidth / 2 + 0xF9, nArrowY, -1, 5, 0);
     if (UI_TickElapsed())
     {
         gnOptionArrowFrame = (gnOptionArrowFrame + 1) % 8;
@@ -1458,18 +1455,18 @@ static void MINIPANEL_DrawModeCel(int nMode)
     switch (nMode)
     {
     case 1:
-        sub_004F6480(&tContext, gnScreenWidth / 2 - 0xCD, gnScreenHeight - 0x2F, -1, 5, 0);
+        TEXTURE_CelDraw(&tContext, gnScreenWidth / 2 - 0xCD, gnScreenHeight - 0x2F, -1, 5, 0);
         break;
     case 2:
     {
         const int nX = gbSmallPanel ? gnScreenWidth / 2 - 0x4A : gnScreenWidth / 2 - 0x54;
-        sub_004F6480(&tContext, nX - 3, gnScreenHeight - 0x2F, -1, 5, 0);
+        TEXTURE_CelDraw(&tContext, nX - 3, gnScreenHeight - 0x2F, -1, 5, 0);
         break;
     }
     case 3:
     {
         const int nX = gbSmallPanel ? gnScreenWidth / 2 + 0x38 : gnScreenWidth / 2 + 0x23;
-        sub_004F6480(&tContext, nX - 2, gnScreenHeight - 0x2F, -1, 5, 0);
+        TEXTURE_CelDraw(&tContext, nX - 2, gnScreenHeight - 0x2F, -1, 5, 0);
         break;
     }
     }
@@ -1484,7 +1481,7 @@ void __stdcall VIEW_DrawCelFrame(int nFrame, int nX, int nY)
     memset(&tContext, 0, sizeof(tContext));
     tContext.pCelFile = gpSlotCells;
     tContext.nFrame = nFrame;
-    sub_004F6480(&tContext, nX, nY, -1, 5, 0);
+    TEXTURE_CelDraw(&tContext, nX, nY, -1, 5, 0);
 }
 
 // 0x0047E8B0
@@ -2098,13 +2095,13 @@ static void __stdcall MINIPANEL_ShowSlotTooltip(int nX, int nY, int nKind)
         {
             memset(wszKey, 0, sizeof(wszKey));
             UNICODE_Sprintf(30, wszKey, D2LANG_GetStringFromTblIndex(0x1052), CMDTBL_GetKeyText(nHotKey, 1));
-            sub_00526700(wszText, wszKey);
+            Unicode::strcat(wszText, wszKey);
         }
         if (CUNIT_GetHotkeyBinding(nHotKey, 0) != 0xFFFF)
         {
             memset(wszKey, 0, sizeof(wszKey));
             UNICODE_Sprintf(30, wszKey, D2LANG_GetStringFromTblIndex(0x1052), CMDTBL_GetKeyText(nHotKey, 0));
-            sub_00526700(wszText, wszKey);
+            Unicode::strcat(wszText, wszKey);
         }
     }
     D2Win_10129_DrawFramedText(wszText, nX - 3, nY - 0x1A, 0, 1);
@@ -2170,7 +2167,7 @@ void __cdecl MINIPANEL_UpdateSlotBar()
         {
             nX += 0x23;
         }
-        sub_004F6480(&tContext, nX - 2, gnScreenHeight - 0x2F, -1, 5, 0);
+        TEXTURE_CelDraw(&tContext, nX - 2, gnScreenHeight - 0x2F, -1, 5, 0);
         MINIPANEL_LayoutSlots(3);
         MINIPANEL_DrawSlots(1);
         MINIPANEL_UpdateSlotHover(3);
@@ -2191,7 +2188,7 @@ void __cdecl MINIPANEL_UpdateSlotBar()
         {
             nX -= 0x54;
         }
-        sub_004F6480(&tContext, nX - 3, gnScreenHeight - 0x2F, -1, 5, 0);
+        TEXTURE_CelDraw(&tContext, nX - 3, gnScreenHeight - 0x2F, -1, 5, 0);
         MINIPANEL_LayoutSlots(2);
         MINIPANEL_DrawSlots(1);
         MINIPANEL_UpdateSlotHover(2);
@@ -2203,7 +2200,7 @@ void __cdecl MINIPANEL_UpdateSlotBar()
     {
         memset(&tContext, 0, sizeof(tContext));
         tContext.pCelFile = gpMiniPanelCel;
-        sub_004F6480(&tContext, gnScreenWidth / 2 - 0xCD, gnScreenHeight - 0x2F, -1, 5, 0);
+        TEXTURE_CelDraw(&tContext, gnScreenWidth / 2 - 0xCD, gnScreenHeight - 0x2F, -1, 5, 0);
         MINIPANEL_LayoutSlots(1);
         MINIPANEL_DrawSlots(1);
         MINIPANEL_UpdateSlotHover(1);

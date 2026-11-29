@@ -28,7 +28,7 @@
 
 #pragma intrinsic(strcpy)
 
-#define LVL_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
+#define LVL_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
 struct D2PoolSystemStrc;
 union D2SeedStrc;
@@ -868,7 +868,7 @@ void __fastcall DATATBLS_LoadLvlSubTxt(void* archive,int loadFiles,int extra)
   if((expansion||!row->dwExpansion)&&(loadFiles||extra)) {
    DRLGPRESET_LoadDrlgFile(&gppLvlSubDrlgFiles[i],0,row->szFile);
    if(!gppLvlSubDrlgFiles[i]->nSubstGroups) {
-    FOG_DisplayHalt("",sub_00408090(),0x3c8);sub_00681E09_Exit(-1);
+    FOG_DisplayHalt("",FOG_GetReturnAddress(),0x3c8);sub_00681E09_Exit(-1);
    }
   }
  }

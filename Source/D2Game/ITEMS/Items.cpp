@@ -36,7 +36,7 @@ struct D2ClientStrc;
 
 struct D2UnitStrc;
 
-#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
+#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
 #define D2_MIN(a,b) ((a)<(b)?(a):(b))
 
@@ -3219,7 +3219,7 @@ D2UnitStrc* __fastcall ITEMS_Duplicate(D2GameStrc* pGame, D2UnitStrc* pItem, D2U
             int bPlaced;
             if (!D2GAME_ITEMSOCKET_PlaceItem(pGame, pNewItem, !pFiller ? -1 : pFiller->dwUnitId, GAME_GetUnitGUID(pNewItem), &bPlaced, 0, 1, 0, 0))
             {
-                FOG_DisplayHalt("", sub_00408090(), 0xDD4);
+                FOG_DisplayHalt("", FOG_GetReturnAddress(), 0xDD4);
                 exit(-1);
             }
             ITEMS_SetItemFlag(pFiller, 0x80000, 1);

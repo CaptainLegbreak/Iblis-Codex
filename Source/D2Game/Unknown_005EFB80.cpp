@@ -49,7 +49,7 @@ struct D2GameStrc;
 
 struct D2UnitStrc;
 
-#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
+#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
 #define D2_MAX(a, b) ((a) > (b) ? (a) : (b))
 
@@ -699,7 +699,7 @@ void __fastcall ACT2Q1_OnRadamentActivated(D2GameStrc*,D2UnitStrc*); // 0x005994
 
 D2UnitStrc* __fastcall AITHINK_TargetCallback_GreaterMummy(D2GameStrc*,D2UnitStrc*,D2UnitStrc*,void*); // 0x005F2A00
 
-void __stdcall sub_006488A0_SetDirection(D2DynamicPathStrc*, int); // 0x006488A0
+void __stdcall PATH_SetDirection(D2DynamicPathStrc*, int); // 0x006488A0
 
 
 struct D2CoordListStrc;
@@ -6495,7 +6495,7 @@ void __fastcall AITHINK_Fn063_GargoyleTrap(D2GameStrc* pGame, D2UnitStrc* pUnit,
         nY = nUnitY;
     }
     const unsigned char nDirection = UNITS_GetDirectionToCoords(pUnit, nX, nY);
-    sub_006488A0_SetDirection(pUnit->pDynamicPath, gnGargoyleTrapDirectionAxis[gnGargoyleTrapDirectionMap[nDirection]]);
+    PATH_SetDirection(pUnit->pDynamicPath, gnGargoyleTrapDirectionAxis[gnGargoyleTrapDirectionMap[nDirection]]);
     if ((ABS_VALUE(nTargetX - nUnitX) < 6 || ABS_VALUE(nTargetY - nUnitY) < 6)
         && pMonStatsTxt->nSkill[0] >= 0 && nTargetDistance < AI_PARAM(pGame, pMonStatsTxt, 0) && AI_RollPercentage_005F9490(pUnit) < AI_PARAM(pGame, pMonStatsTxt, 1))
     {

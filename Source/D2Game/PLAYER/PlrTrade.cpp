@@ -21,7 +21,7 @@
 #include "StormApi.h"
 #include "D2CommonApi.h"
 struct D2PoolSystemStrc;
-extern "C" const char* __cdecl sub_00408090(); // 0x00408090
+extern "C" const char* __cdecl FOG_GetReturnAddress(); // 0x00408090
 extern "C" void __cdecl FOG_DisplayHalt(const char* szText, const char* szFile, int nLine); // 0x00408A60
 // build: symbol _gaszLanguageNames 0x00732048
 
@@ -31,7 +31,7 @@ struct D2GameStrc;
 
 struct D2UnitStrc;
 
-#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
+#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
 #define INVPAGE_CUBE 3
 
@@ -1052,7 +1052,7 @@ unsigned short __fastcall PLRTRADE_RollRandomItemClassOfSameType(D2GameStrc* pGa
     int nCount = 0;
     if (!pItemDataTables)
     {
-        FOG_DisplayHalt("", sub_00408090(), 0x384);
+        FOG_DisplayHalt("", FOG_GetReturnAddress(), 0x384);
         exit(-1);
     }
 

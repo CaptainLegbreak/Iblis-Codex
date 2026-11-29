@@ -45,7 +45,7 @@
 
 #pragma intrinsic(strcpy)
 
-#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
+#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 #define CLIENTFLAGEX_PLAYER_UNIT_ALIVE 0x01
 #define UNIT_PLAYER 0
 #define UNIT_OBJECT 2
@@ -112,7 +112,7 @@ typedef D2UnitStrc* (__fastcall* OBJECTPOPULATEFN)(D2GameStrc* pGame, D2ActiveRo
 
 extern OBJECTPOPULATEFN sgPopulateTable[10]; // 0x00731D00
 void __stdcall DUNGEON_GetAdjacentRoomsListFromRoom(D2ActiveRoomStrc* pRoom, D2ActiveRoomStrc*** pppRoomList, unsigned int* pnNumRooms); // 0x00619790
-int __stdcall sub_0063E510_InventoryGridQuery(D2UnitStrc* pUnit, unsigned char* pFirst, unsigned char* pSecond); // 0x0063E510
+int __stdcall INVENTORY_GetItemSaveGfxInfo(D2UnitStrc* pUnit, unsigned char* pFirst, unsigned char* pSecond); // 0x0063E510
 #include "D2GameFuncs.h"
 #include "FogApi2.h"
 #include "D2CommonApi2.h"
@@ -365,7 +365,7 @@ int __fastcall CLIENTS_GetPlayerGfxComponents(D2GameStrc* pGame, D2UnitStrc* pUn
     unsigned char abOther[16];
     D2_ASSERT(nSize >= 16 && pUnit, 0x3D4);
     memset(pGrid, 0xFF, 16);
-    return sub_0063E510_InventoryGridQuery(pUnit, pGrid, abOther);
+    return INVENTORY_GetItemSaveGfxInfo(pUnit, pGrid, abOther);
 }
 
 // 0x00537A40
@@ -374,7 +374,7 @@ int __fastcall CLIENTS_GetPlayerGfxColors(D2GameStrc* pGame, D2UnitStrc* pUnit, 
     unsigned char abOther[16];
     D2_ASSERT(nSize >= 16 && pUnit, 0x3DF);
     memset(pGrid, 0xFF, 16);
-    return sub_0063E510_InventoryGridQuery(pUnit, abOther, pGrid);
+    return INVENTORY_GetItemSaveGfxInfo(pUnit, abOther, pGrid);
 }
 
 // 0x00537AB0

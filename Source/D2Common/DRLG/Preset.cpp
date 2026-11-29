@@ -845,7 +845,7 @@ static void __stdcall DRLGPRESET_AddPresetRiverObjects(D2DrlgMapStrc* pDrlgMap, 
         const int nX = nOffsetX > 0 ? nOffsetX : 0;
         int nObjectX = pDrlgMap->tCoords.nPosX + nOffsetX;
         int nObjectY = pDrlgMap->tCoords.nPosY + nY;
-        DUNGEON_GameTileToSubtileCoords(&nObjectX, &nObjectY);
+        SKILLS_GameTileToSubtileCoords(&nObjectX, &nObjectY);
         nObjectX -= 5;
 
         DRLGPRESET_AddRiverObject_Inline(pDrlgMap, pMemPool, 40, nObjectX, nObjectY);
@@ -1145,7 +1145,7 @@ static void DRLGPRESET_FindTombStoneTiles(D2PoolSystemStrc* pMemPool, D2DrlgRoom
                     int nX;
                     nX = j + pDrlgRoom->pDrlgCoord.nPosX;
                     nY = i + pDrlgRoom->pDrlgCoord.nPosY;
-                    DUNGEON_GameTileToSubtileCoords(&nX, &nY);
+                    SKILLS_GameTileToSubtileCoords(&nX, &nY);
                     nX += 2;
                     nY += 2;
                     pMaze->pTombStoneTiles[nTombStoneTiles].nX = nX;
@@ -1458,7 +1458,7 @@ static void __stdcall DRLGPRESET_TogglePopsVisibility(D2DrlgRoomStrc* ptRoom, in
 {
     if (!ptRoom->ptDrlgTiles)
     {
-        FOG_DisplayHalt("", sub_00408090(), 2619);
+        FOG_DisplayHalt("", FOG_GetReturnAddress(), 2619);
         exit(-1);
     }
 
@@ -1875,7 +1875,7 @@ void __fastcall DRLGPRESET_AddPresetUnitToDrlgMap(D2PoolSystemStrc* pMemPool, D2
     D2PresetUnitStrc* pPresetUnit = pDrlgMap->ptFile->pPresetUnit;
     int nX = pDrlgMap->tCoords.nPosX;
     int nY = pDrlgMap->tCoords.nPosY;
-    DUNGEON_GameTileToSubtileCoords(&nX, &nY);
+    SKILLS_GameTileToSubtileCoords(&nX, &nY);
 
     for (; pPresetUnit; pPresetUnit = pPresetUnit->pNext)
     {

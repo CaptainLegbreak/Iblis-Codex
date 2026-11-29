@@ -59,7 +59,7 @@ int __stdcall TileLibraryGetTiles(D2TileLibraryHeaderStrc** ppTiles, int nTileTy
 
 
 
-void __fastcall sub_0040B480(void*,void*,const char*,int,int); // 0x0040B480
+int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char* szFile, int nLine, int n0); // 0x0040B480
 
 void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
 
@@ -415,9 +415,9 @@ static void __stdcall DRLGTILESUB_AddPresetUnits(int nX, int nY, D2DrlgSubstGrou
     int nSizeX = pSubstGroup->tBox.nWidth;
     int nSizeY = pSubstGroup->tBox.nHeight;
 
-    DUNGEON_GameTileToSubtileCoords(&nSubX, &nSubY);
-    DUNGEON_GameTileToSubtileCoords(&nMinX, &nMinY);
-    DUNGEON_GameTileToSubtileCoords(&nSizeX, &nSizeY);
+    SKILLS_GameTileToSubtileCoords(&nSubX, &nSubY);
+    SKILLS_GameTileToSubtileCoords(&nMinX, &nMinY);
+    SKILLS_GameTileToSubtileCoords(&nSizeX, &nSizeY);
 
     for (D2PresetUnitStrc* pPresetUnit = pLvlSubTxtRecord->pDrlgFile->pPresetUnit; pPresetUnit; pPresetUnit = pPresetUnit->pNext)
     {

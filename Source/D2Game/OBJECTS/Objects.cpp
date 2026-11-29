@@ -26,7 +26,7 @@
 #include "D2TxtItems.h"
 #include "D2ClientApi.h"
 
-#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
+#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
 #define UNIT_OBJECT 2
 
@@ -718,7 +718,7 @@ static int __stdcall OBJECTS_GetShrineId(D2GameStrc* pGame, unsigned int nLevelI
         } while (nRetries > 0);
         return nShrineId;
     }
-    FOG_DisplayHalt("",sub_00408090(),716);
+    FOG_DisplayHalt("",FOG_GetReturnAddress(),716);
     exit(-1);
 }
 
@@ -1918,7 +1918,7 @@ int __fastcall OBJECTS_SpawnRandomItemGrid(D2GameStrc* pGame, D2ActiveRoomStrc* 
             coord.nY = nY;
             if (OBJECTS_CanPlaceObject(pDrlgCoords, &coord, pRoom, 1, 1) == 1)
             {
-                ITEMS_DropRandomItemAtCoordinates(pGame, pRoom, &coord, 0);
+                ITEMS_DropRandomItemNearCoordinates(pGame, pRoom, &coord, 0);
                 ++nCounter;
                 if (nCounter >= 32)
                 {

@@ -86,7 +86,7 @@ int __fastcall SHOWITEMS_ClampRectToScreen(int* pLeft, int* pTop, int* pRight, i
 
     if (gnItemLabelCount >= 32)
     {
-        FOG_DisplayHalt("", sub_00408090(), 0x47);
+        FOG_DisplayHalt("", FOG_GetReturnAddress(), 0x47);
         exit(-1);
     }
 

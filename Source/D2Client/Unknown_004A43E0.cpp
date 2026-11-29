@@ -203,7 +203,7 @@ extern D2TextBoxStrc* gpTextBox; // 0x007BF0A4
 
 
 
-#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
+#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
 struct D2RectStrc;
 
@@ -539,7 +539,6 @@ struct D2SuperUniquesTxt;
 void __fastcall SKILLDESC_BuildPropText(D2UnitStrc* pItem, Unicode* wszText, int nArg, int bFlag, int nArg2); // 0x004E6410
 
 
-Unicode* __fastcall sub_00526700(Unicode* pDst, const Unicode* pSrc); // 0x00526700
 
 
 extern Unicode gwszTradePartnerName[]; // 0x007C0E84
@@ -551,7 +550,7 @@ extern "C" int __cdecl strcmp(const char* sz1, const char* sz2);
 void __fastcall TEXT_PrintPartyText(const Unicode* wszText, char nColor); // 0x0049E5C0
 
 
-extern D2DrlgActStrc* gpGlobal_007A0634; // 0x007A0634
+extern D2DrlgActStrc* gpAct; // 0x007A0634
 
 void __fastcall TEXT_PrintChatLine(const Unicode* wszText, char nColor); // 0x0049E3A0
 
@@ -600,7 +599,7 @@ const Unicode* __fastcall CMDTBL_GetKeyText(int nKey, int nArg2); // 0x00469DE0
 
 extern D2KeyConfigButtonStrc gaButtons_007246D8[3]; // 0x007246D8
 
-extern unsigned int gdwMessageTick_007C02C8; // 0x007C02C8
+extern unsigned long gdwMessageTick; // 0x007C02C8
 
 int gnKeyConfigPressedButton; // 0x007C02B4
 
@@ -1530,7 +1529,7 @@ void __cdecl TEXT_DrawKeyConfigPanel()
         D2Win_10117_DrawText(D2LANG_GetStringFromTblIndex(gaButtons_007246D8[m].nString), gaButtons_007246D8[m].nX + 10, KEYCFG_Y + ((KEYCFG_Y + 0x171) - KEYCFG_Y) - 0x12, nColor, 0);
     }
 
-    if (GetTickCount() < gdwMessageTick_007C02C8 + 2000)
+    if (GetTickCount() < gdwMessageTick + 2000)
     {
         const int nCenterX = gnScreenWidth_0071146C / 2;
         const int nTextY = KEYCFG_Y + ((KEYCFG_Y + 0x171) - KEYCFG_Y) + 0x1E;

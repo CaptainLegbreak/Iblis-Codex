@@ -1081,7 +1081,7 @@ D2WinControlStrc* gpControl_007795CC; // 0x007795CC
 
 int gnGlobal_00779DA4; // 0x00779DA4
 
-#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt(&gszEmptyAssertText, sub_00408090(), line); exit(-1); }
+#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt(&gszEmptyAssertText, FOG_GetReturnAddress(), line); exit(-1); }
 
 
 
@@ -1689,7 +1689,7 @@ void __cdecl MAINMENUS_DestroyStatusScreen()
     MAINMENUS_DestroyControls();
 }
 
-int __stdcall IMAGE_SetFrame(D2WinControlStrc* pBar, int nValue); // 0x004FD110
+int __stdcall IMAGE_SetFrame(D2WinImageStrc* pImage, int nFrame); // 0x004FD110
 
 int __stdcall IMAGE_ForceNormalDrawMode(D2WinImageStrc* ptImageData, int nUnused); // 0x004FD170
 
@@ -1723,7 +1723,7 @@ void __cdecl MAINMENUS_ShowProgressScreen()
     pControl = MAINMENUS_CreateControl(0x112);
     sub_004FC9B0_SetText(pControl, D2LANG_GetStringFromTblIndex(0x143B), 0, 0, 0);
     MAINMENUS_CreateControl(0x118);
-    IMAGE_SetFrame(gpProgressBar, ProgressBarValue(nPercent));
+    IMAGE_SetFrame(static_cast<D2WinImageStrc*>(gpProgressBar), ProgressBarValue(nPercent));
     sprintf(szText, "%d%%", nPercent);
     TEXTBOX_AddUtf8TextColored(gpProgressText, szText, 0);
 }
@@ -1736,7 +1736,7 @@ void __cdecl MAINMENUS_UpdateProgress()
     int nPercent = gpFuncTable->pfnGetPatchState();
     if (nPercent > 100)
         nPercent = 100;
-    IMAGE_SetFrame(gpProgressBar, ProgressBarValue(nPercent));
+    IMAGE_SetFrame(static_cast<D2WinImageStrc*>(gpProgressBar), ProgressBarValue(nPercent));
     sprintf(szText, "%d%%", nPercent);
     if (gpProgressText)
         TEXTBOX_AddUtf8TextColored(gpProgressText, szText, 0);

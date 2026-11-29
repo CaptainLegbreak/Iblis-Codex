@@ -17,7 +17,7 @@ void __fastcall CUNITEVENT_FreeCltUnitEvents(D2UnitStrc* pUnit)
     while (pEvent)
     {
         D2CltUnitEventStrc* pNext = pEvent->pNext;
-        sub_0040B480(GFXUTIL_GetNextRosterInfo(pUnit), pEvent, ".\\UNIT\\CUnitEvent.cpp", 0x2F, 0);
+        FOG_FreePool(GFXUTIL_GetNextRosterInfo(pUnit), pEvent, ".\\UNIT\\CUnitEvent.cpp", 0x2F, 0);
         pEvent = pNext;
     }
 
@@ -79,7 +79,7 @@ void __fastcall CUNITEVENT_RemoveCltUnitEvents(D2UnitStrc* pUnit, int nParam4, i
                 pEvent->pNext->pPrevious = pEvent->pPrevious;
             }
 
-            sub_0040B480(GFXUTIL_GetNextRosterInfo(pUnit), pEvent, ".\\UNIT\\CUnitEvent.cpp", 0x80, 0);
+            FOG_FreePool(GFXUTIL_GetNextRosterInfo(pUnit), pEvent, ".\\UNIT\\CUnitEvent.cpp", 0x80, 0);
         }
 
         pEvent = pNext;

@@ -228,7 +228,7 @@ void __fastcall D3DSMACK_PlaySmacker(D2SmackRecordStrc* video)
             {
                 if (!SmackWait(smack))
                 {
-                    if (!ghDDrawWindow_007C9140)
+                    if (!ghRenderWindow)
                         return;
                     SmackDoFrame(smack);
                     D3DSMACK_UploadSmackFrameBuffer();
@@ -315,7 +315,7 @@ void __cdecl D3DSMACK_UploadSmackFrameBuffer()
 
     if (!gapSmackSurfaces[1])
     {
-        FOG_DisplayHalt("", sub_00408090(), 0x1DB);
+        FOG_DisplayHalt("", FOG_GetReturnAddress(), 0x1DB);
         exit(-1);
     }
 

@@ -26,7 +26,7 @@ extern "C" int __cdecl sprintf(char* szDest, const char* szFormat, ...); // 0x00
 
 int __fastcall PANEL_CountLinesInView(ListBoxImplementation* pListBox); // 0x004BE340
 
-int __stdcall sub_004F6480(D2GfxDataStrc* pContext, int nX, int nY, int nGamma, int nDrawMode, int nPalette); // 0x004F6480
+void __stdcall TEXTURE_CelDraw(D2GfxDataStrc* pData, int nXPos, int nYPos, unsigned int dwGamma, int eDrawMode, unsigned char* pPalette); // 0x004F6480
 
 Unicode* __fastcall sub_005267E0(Unicode* pDst, const Unicode* pSrc); // 0x005267E0
 
@@ -357,15 +357,15 @@ void ListBoxImplementation::sub_004BE110_UpdateScrollBar()
     tContext.pCelFile = gpListBoxSliderCel;
     tContext.nDirection = 0;
     tContext.nFrame = 16;
-    sub_004F6480(&tContext, nLeft, nTop + 12 * nStart, -1, 5, 0);
+    TEXTURE_CelDraw(&tContext, nLeft, nTop + 12 * nStart, -1, 5, 0);
     tContext.nFrame = 14;
     int nRow = nStart;
     for (; nRow < nEnd; ++nRow)
     {
-        sub_004F6480(&tContext, nLeft, nTop + 12 * (nRow + 1), -1, 5, 0);
+        TEXTURE_CelDraw(&tContext, nLeft, nTop + 12 * (nRow + 1), -1, 5, 0);
     }
     tContext.nFrame = 15;
-    sub_004F6480(&tContext, nLeft, nTop + 12 * (nRow + 1), -1, 5, 0);
+    TEXTURE_CelDraw(&tContext, nLeft, nTop + 12 * (nRow + 1), -1, 5, 0);
     unk0x180752 = nStart;
     unk0x180756 = nEnd;
 }
@@ -684,7 +684,7 @@ int ListBoxImplementation::GetValue()
     return nSelectedIndex;
 }
 
-#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
+#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
 // 0x004BEC40
 int ListBoxImplementation::GetListEntryData(int nIndex)
@@ -796,7 +796,7 @@ __forceinline int D2ListScrollStrc::DrawRows(D2GfxDataStrc* pContext)
     for (i = 0; i < nRows; ++i)
     {
         pContext->nFrame = 13;
-        sub_004F6480(pContext, nX, nY + 12 * (i + 1), -1, 5, 0);
+        TEXTURE_CelDraw(pContext, nX, nY + 12 * (i + 1), -1, 5, 0);
     }
     return i;
 }
@@ -838,12 +838,12 @@ void ListBoxImplementation::Draw()
     tContext.pCelFile = gpListBoxSliderCel;
     tContext.nFrame = bTopPressed ? 11 : 9;
     tContext.nDirection = 0;
-    sub_004F6480(&tContext, tBar.nX, tBar.nY, -1, 5, 0);
+    TEXTURE_CelDraw(&tContext, tBar.nX, tBar.nY, -1, 5, 0);
 
     const int i = tBar.DrawRows(&tContext);
 
     tContext.nFrame = bBottomPressed ? 10 : 8;
-    sub_004F6480(&tContext, tBar.nX, tBar.nY + 12 * i, -1, 5, 0);
+    TEXTURE_CelDraw(&tContext, tBar.nX, tBar.nY + 12 * i, -1, 5, 0);
 
     int nDrawn = 0;
     const int nLines = PANEL_CountLinesInView(this);

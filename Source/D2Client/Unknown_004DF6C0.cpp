@@ -38,7 +38,7 @@ int __fastcall SOUNDINST_ReadWaveFormat(D2SoundsTxt* pEntry)
 {
     if (pEntry->nState != 2)
     {
-        FOG_DisplayHalt(&gszEmptyAssertText_006CC837, sub_00408090(), 0x5D);
+        FOG_DisplayHalt(&gszEmptyAssertText_006CC837, FOG_GetReturnAddress(), 0x5D);
         exit(-1);
     }
 

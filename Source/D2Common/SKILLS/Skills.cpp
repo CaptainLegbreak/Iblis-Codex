@@ -278,7 +278,7 @@ extern "C" void _ReadWriteBarrier(void);
 
 #pragma intrinsic(_ReadWriteBarrier)
 
-#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
+#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
 int __stdcall SKILLS_GetToHitFactor(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel);
 
@@ -1275,7 +1275,7 @@ static int __stdcall SKILLS_GetBonusSkillLevel(D2UnitStrc* pUnit, D2SkillStrc* p
         {
             nSkillLevel += STATLIST_UnitGetStatValue(pUnit, STAT_ITEM_ADDCLASSSKILLS, (unsigned short)nClassId);
 
-            D2SkillDescTxt* pSkillDescTxtRecord = sub_004A89D0(nSkillId);
+            D2SkillDescTxt* pSkillDescTxtRecord = TEXT_GetSkillDescTxtRecord(nSkillId);
             if (pSkillDescTxtRecord->nSkillPage)
             {
                 const int nTab = (!pUnit ? -1 : pUnit->dwClassId) * 8 + pSkillDescTxtRecord->nSkillPage - 1;
@@ -1350,7 +1350,7 @@ int __stdcall SKILLS_GetBonusSkillLevelFromSkillId(D2UnitStrc* pUnit, int nSkill
 {
     if (pUnit)
     {
-        D2SkillStrc* pSkill = SKILLS_GetSkill(pUnit, nSkillId, -1);
+        D2SkillStrc* pSkill = SKILLS_GetSkillById(pUnit, nSkillId, -1);
         if (pSkill && pSkill->nOwnerGUID == -1)
         {
             return SKILLS_GetBonusSkillLevel(pUnit, pSkill);
@@ -1557,7 +1557,7 @@ int __stdcall SKILLS_GetRequiredLevelBasedOnCurrent(D2UnitStrc* pUnit, int nSkil
     }
 
     int nRequiredLevel = pSkillsTxtRecord->wReqLevel;
-    D2SkillStrc* pSkill = SKILLS_GetSkill(pUnit, nSkillId, -1);
+    D2SkillStrc* pSkill = SKILLS_GetSkillById(pUnit, nSkillId, -1);
     if (pSkill)
     {
         nRequiredLevel += pSkill->nSkillLevel;
@@ -1574,7 +1574,7 @@ int __fastcall SKILLS_GetBaseSkillLevelById(D2UnitStrc* pUnit, int nSkillId)
         return 0;
     }
 
-    D2SkillStrc* pSkill = SKILLS_GetSkill(pUnit, nSkillId, -1);
+    D2SkillStrc* pSkill = SKILLS_GetSkillById(pUnit, nSkillId, -1);
     if (!pSkill)
     {
         return 0;
@@ -1623,7 +1623,7 @@ int __stdcall SKILLS_CheckRequiredSkills(D2UnitStrc* pUnit, int nSkillId)
             return 0;
         }
 
-        D2SkillStrc* pSkill = SKILLS_GetSkill(pUnit, pSkillsTxtRecord->nReqSkill[0], -1);
+        D2SkillStrc* pSkill = SKILLS_GetSkillById(pUnit, pSkillsTxtRecord->nReqSkill[0], -1);
         if (!pSkill || pSkill->nSkillLevel <= 0)
         {
             return 0;
@@ -3144,7 +3144,7 @@ void __stdcall D2Common_11030(D2UnitStrc* pUnit, int nSkillId, int nLevelBonus)
 
     if (pUnit)
     {
-        pSkill = SKILLS_GetSkill(pUnit, nSkillId, -1);
+        pSkill = SKILLS_GetSkillById(pUnit, nSkillId, -1);
         if (!pSkill)
         {
             if (nLevelBonus <= 0)
@@ -3158,11 +3158,11 @@ void __stdcall D2Common_11030(D2UnitStrc* pUnit, int nSkillId, int nLevelBonus)
                 return;
             }
 
-            D2SkillStrc* pAssigned = SKILLS_GetSkill(pUnit, nSkillId, -1);
+            D2SkillStrc* pAssigned = SKILLS_GetSkillById(pUnit, nSkillId, -1);
             if (!pAssigned)
             {
                 SKILLS_AddSkill(pUnit, nSkillId);
-                pAssigned = SKILLS_GetSkill(pUnit, nSkillId, -1);
+                pAssigned = SKILLS_GetSkillById(pUnit, nSkillId, -1);
             }
 
             if (pAssigned)
@@ -3873,11 +3873,11 @@ void __stdcall D2Common_11031(D2UnitStrc* pUnit, int nSkillId, int nBonus)
             return;
         }
 
-        D2SkillStrc* pAssigned = SKILLS_GetSkill(pUnit, nSkillId, -1);
+        D2SkillStrc* pAssigned = SKILLS_GetSkillById(pUnit, nSkillId, -1);
         if (!pAssigned)
         {
             SKILLS_AddSkill(pUnit, nSkillId);
-            pAssigned = SKILLS_GetSkill(pUnit, nSkillId, -1);
+            pAssigned = SKILLS_GetSkillById(pUnit, nSkillId, -1);
         }
 
         if (pAssigned)

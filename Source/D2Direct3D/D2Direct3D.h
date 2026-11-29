@@ -26,7 +26,7 @@ extern int gnRenderWidth; // 0x007C9138
 extern int gnWidth_007C9138; // 0x007C9138
 extern unsigned int gnRenderFlags_0096F3A8; // 0x0096F3A8
 extern void* gapGlyphTextures_009712D0[]; // 0x009712D0
-extern void* ghDDrawWindow_007C9140; // 0x007C9140
+extern void* ghRenderWindow; // 0x007C9140
 int __fastcall sub_006B58A0_CreateTexture(D2D3DObjStrc** ppTexture, D2D3DObjStrc** ppSurface, int nWidth, int nHeight); // 0x006B58A0
 unsigned int __fastcall D3DCORE_GetColor(unsigned int index); // 0x006B1D50
 void __cdecl D3DCORE_Flush(); // 0x006B3800
@@ -46,8 +46,8 @@ extern unsigned int gdwBitMasks_006CE268[]; // 0x006CE268
 extern const char gszEmptyString[]; // 0x006CC837
 
 // build: symbol ?FOG_DisplayHalt@* 0x00408A60
-#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
-#define LRU_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
+#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
+#define LRU_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 #define RELEASE(p) if (p) { p->lpVtbl->Release(p); p = 0; }
 
 struct D2RectStrc

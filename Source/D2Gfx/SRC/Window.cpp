@@ -1111,7 +1111,7 @@ int __stdcall D2GFX_StartDraw(int bClear, unsigned char nRed, unsigned char nGre
 
 #define va_start(ap, v) (ap = (va_list)&v + _INTSIZEOF(v))
 
-#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt(&gszEmptyAssertText, sub_00408090(), line); exit(-1); }
+#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt(&gszEmptyAssertText, FOG_GetReturnAddress(), line); exit(-1); }
 
 struct D2TileLibraryEntryStrc;
 

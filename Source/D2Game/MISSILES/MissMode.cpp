@@ -30,7 +30,7 @@
 #include "FogApi.h"
 #include "D2CommonApi.h"
 
-#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
+#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
 #define UNITFLAGEX_0x40000 0x40000
 
@@ -4117,7 +4117,7 @@ static void __fastcall MISSMODE_SetJustHitState(D2UnitStrc* pMissile, D2UnitStrc
 
     EVENT_SetEvent(pGame, pUnit, 0xC, nDelay, 0, 0);
     STATLIST_SetState(pStatList, STATE_JUSTHIT);
-    STATLIST_SetStatRemoveCallback(pStatList, MISSMODE_ToggleStateOff);
+    STATLIST_SetStatRemoveCallback(pStatList, SKILLDESC_ToggleStateOffCallback);
     D2COMMON_10475_PostStatToStatList(pUnit, pStatList, 1);
     STATES_ToggleState(pUnit, 0x56, 1);
 }

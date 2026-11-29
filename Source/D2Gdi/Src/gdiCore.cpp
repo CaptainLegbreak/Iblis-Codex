@@ -113,7 +113,7 @@ void __stdcall GDICORE_PerspectiveTransformScale(int unused1, int unused2, int u
 
 void __cdecl GDICORE_PerspectiveClearScale(); // 0x006C80A0
 
-#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
+#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
 
 extern int gnRenderHeight; // 0x007C913C
@@ -752,7 +752,7 @@ int __stdcall GDICORE_ClipCel(D2CelStrc* cel, int x, int y, const D2BoundsStrc* 
         result->nRows = y - result->nFirstRow - top + 1;
     if (result->nRows <= 0)
     {
-        FOG_DisplayHalt("", sub_00408090(), 209);
+        FOG_DisplayHalt("", FOG_GetReturnAddress(), 209);
         exit(-1);
     }
     return 0;

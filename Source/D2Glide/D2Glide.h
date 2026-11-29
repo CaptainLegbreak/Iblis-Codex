@@ -27,7 +27,7 @@ extern "C" __declspec(dllimport) void* __stdcall CreateFontA(int cHeight, int cW
 extern "C" __declspec(dllimport) void* __stdcall SelectObject(void* hdc, void* h); // 0x006CC09C
 extern "C" const char gszCourier[]; // 0x006DD52C
 extern "C" const char gszEmptyAssertText; // 0x006CC837
-extern "C" const char* __cdecl sub_00408090(); // 0x00408090
+extern "C" const char* __cdecl FOG_GetReturnAddress(); // 0x00408090
 extern "C" void __cdecl FOG_DisplayHalt(const char* szText, const char* szFile, int nLine); // 0x00408A60
 extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize); // 0x006829C0
 extern D2CriticalSectionStrc* gpRenderCriticalSection; // 0x007C9134
@@ -65,7 +65,7 @@ void __fastcall GLIDE_BindTileTexture(D2GlideTileStrc* pTile); // 0x0050FBD0
 void __stdcall CelDraw(D2GfxDataStrc* pContext, int nX, int nY, int nArg4, int nArg5, unsigned char* pBuffer, int nHeight, int nPitch, int nArg9, int nArg10, int nArg11); // 0x006014C0
 void* __fastcall FOG_Alloc(int nSize, const char* szFile, int nLine, int n0); // 0x0040B380
 
-#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
+#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 #define GLIDE_VERTEX_IN_RECT(v, r) ((v).x >= (r).left && (v).x < (r).right && (v).y >= (r).top && (v).y < (r).bottom)
 
 struct D2GfxLightStrc
@@ -166,3 +166,19 @@ extern int gnGlideSmackTmu; // 0x00880BF4
 extern int gnGlideTileTmu; // 0x00880BF8
 extern unsigned char* gpGlideTileDecodeBuffer; // 0x00880BFC
 extern unsigned char* gpGlideFloorDecodeBuffer; // 0x00880C00
+struct D2BinkStrc;
+struct D2GlideTileCacheStrc;
+void __fastcall GLSPRITE_CelDrawShadow(D2GfxDataStrc* pContext, int nX, int nY); // 0x0050B690
+void __cdecl GLSPRITE_DebugFillBackBuffer(); // 0x0050B7A0
+void __fastcall GLDEBUGFONT_DebugPrintf(int nX, int nY, const char* szFormat, char* args); // 0x0050BC90
+void __cdecl GLIDE_ClearScreen(); // 0x0050C680
+int __fastcall GLIDE_ShadowTileDraw(D2TileLibraryEntryStrc* pTile, int nPosX, int nPosY, int eDrawMode, int nScreenPanels); // 0x0050CD40
+int __fastcall GLIDE_TileDrawLit(D2TileLibraryEntryStrc* pTile, int nPosX, int nPosY, D2GfxLightStrc* pLight, int nScreenPanels); // 0x0050D4C0
+void __fastcall GLPERSPECTIVE_SetProjectOrigin(int nX, int nY); // 0x0050DD50
+void __fastcall GLPERSPECTIVE_ProjectToScreenScaled(int nX, int nY, int nZ, int* pScreenX, int* pScreenY, int bLarge); // 0x0050DE10
+void __cdecl GLVERTEX_PerspectiveClearScale(); // 0x0050DF00
+void __fastcall GLSUBTILECACHE_TileCacheDestroy(D2GlideTileCacheStrc* pCache, int bFlush); // 0x0050F210
+void __fastcall GLFLOORCACHE_FloorCacheDestroy(D2GlideFloorCacheStrc* pCache, int bFlush); // 0x0050F7C0
+extern unsigned int gnGlideBinkX; // 0x00880C08
+extern D2BinkStrc* gpGlideBink; // 0x00880C0C
+extern int gbGlideBinkDone; // 0x00880C18

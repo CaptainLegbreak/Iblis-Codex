@@ -137,7 +137,7 @@ void __cdecl INV_SetNpcStateTrade(); // 0x00487B80
 
 void __cdecl GAME_ResetMouseState(); // 0x0044DA40
 
-#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
+#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 void __cdecl NPCMENU_CloseNpc2(); // 0x004B3FB0
 
 
@@ -406,7 +406,7 @@ void __cdecl USEITEM_DrawPanelUnit()
     }
     else
     {
-        FOG_DisplayHalt("", sub_00408090(), 0x31D);
+        FOG_DisplayHalt("", FOG_GetReturnAddress(), 0x31D);
         exit(-1);
     }
 }

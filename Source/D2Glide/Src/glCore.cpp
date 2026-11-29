@@ -18,6 +18,8 @@
 #include "D2WinApi2.h"
 #include "D2BNClientApi.h"
 #include "D2DDrawApi.h"
+#include "D2GameApi.h"
+#include "D2GdiApi.h"
 
 extern int gbGlideDrawing; // 0x0087EFE4
 
@@ -81,8 +83,6 @@ void __fastcall GLCORE_SetGamma(int nGamma); // 0x005090B0
 
 int gnRenderWidth;                                                                                 // 0x007C9138
 
-extern void* ghRenderWindow; // 0x007C9140
-
 int gbRenderPaused;                                                                                // 0x007C9144
 
 extern void* ghGlideLibrary; // 0x0087EFA8
@@ -109,8 +109,6 @@ struct D2GlideHwQueryStrc
 extern void* gnGlideHandle; // 0x0087EB94
 
 extern int gdwGlobal_0072F250; // 0x0072F250
-
-extern int gdwGlobal_0087EFB8; // 0x0087EFB8
 
 extern void* (__stdcall* gpfnGrSstWinOpen)(void* hWnd, int nRes, int nRefresh, int nFormat, int nOrigin, int nBuffers, int nAux); // 0x0087EAF4
 
@@ -222,14 +220,6 @@ extern void (__stdcall* gpfnGrTexDownloadTable)(int nType, void* pData);        
 
 void (__stdcall* gpfnGrChromakeyMode)(int bEnable);                                                       // 0x0087EB8C
 
-extern unsigned int gnGlideBinkX;                                                                  // 0x00880C08
-
-extern D2BinkStrc* gpGlideBink;                                                                    // 0x00880C0C
-
-extern int gbGlideBinkDone;                                                                        // 0x00880C18
-
-extern int gaDDrawDebugFontCharWidths[96];                                                         // 0x00881428
-
 int __fastcall GLSMACK_SetSmackTexAddresses(int nBase, int nAlign); // 0x0050DFE0
 
 // The three texture caches, by cache id - 1 (cache ids run from 1).
@@ -239,8 +229,6 @@ D2GlideTexCacheStrc gaGlideTexCaches[3]; // 0x0087F068
 
 
 
-
-void __stdcall TileSetHardwareFreeCallback(void* pfnCallback); // 0x00604A30
 
 extern unsigned int (__stdcall* gpfnGrTexMinAddress_0087EB24)(int nTmu); // 0x0087EB24
 
@@ -272,10 +260,6 @@ unsigned int gnTexCacheSize3; // 0x007C90E8
 
 extern const char gszInsufficientTextureMemory[]; // 0x006DD480
 
-void __fastcall GLFLOORCACHE_FloorCacheDestroy(D2GlideTexCacheStrc* pCache, int bFree); // 0x0050F7C0
-
-void __fastcall GLSUBTILECACHE_TileCacheDestroy(D2GlideTexCacheStrc* pCache, int bFree); // 0x0050F210
-
 
 
 
@@ -288,12 +272,10 @@ extern D2GlideFloorCacheStrc gtGlideFloorCache; // 0x0087EB68
 
 extern D2GlideTileCacheStrc gtGlideTileCache; // 0x0087EB48
 
-extern void* ghRenderWindow; // 0x007C9140
-
 extern void (__stdcall* gpfnGrTexDownloadMipMap)(int nTmu, int nStartAddress, int nEvenOdd, D2GrTexInfoStrc* pInfo); // 0x0087EAB8
 extern void (__stdcall* gpfnGrTexSource)(int nTmu, int nStartAddress, int nEvenOdd, D2GrTexInfoStrc* pInfo); // 0x0087EB98
 
-#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
+#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 #define GLIDE_GETPROC(pfn, szName, nLine) *(void**)&pfn = GetProcAddress(ghGlideLibrary, szName); D2_ASSERT(pfn, nLine)
 
 struct D2GrLfbInfoStrc;
@@ -320,8 +302,6 @@ extern void (__stdcall* gpfnGrGlideInit)(); // 0x0087EB04
 extern void (__stdcall* gpfnGrGlideShutdown)(); // 0x0087EAB0
 
 int __cdecl GLCORE_GlideLoadLibrary(); // 0x00508970
-void __fastcall GLSUBTILECACHE_TileCacheDestroy(D2GlideTileCacheStrc* pCache, int bFlush); // 0x0050F210
-void __fastcall GLFLOORCACHE_FloorCacheDestroy(D2GlideFloorCacheStrc* pCache, int bFlush); // 0x0050F7C0
 extern D2GlideTileCacheStrc gtGlideTileCache; // 0x0087EB48
 extern D2GlideFloorCacheStrc gtGlideFloorCache; // 0x0087EB68
 
@@ -380,10 +360,6 @@ void __fastcall SCROLLBAR_Destroy(void* pArg)
     CONTROL_RemoveFromList(pArg);
 }
 
-
-void __fastcall GLSUBTILECACHE_TileCacheDestroy(D2GlideTileCacheStrc* pCache, int bFlush);                    // 0x0050F210
-
-void __fastcall GLFLOORCACHE_FloorCacheDestroy(D2GlideFloorCacheStrc* pCache, int bFlush);                  // 0x0050F7C0
 
 extern D2GlideTileCacheStrc gtGlideTileCache;                                                       // 0x0087EB48
 
@@ -1248,14 +1224,10 @@ int __cdecl BNCLIENT_IsSetEmailRequested()
 // The entry points of the Glide renderer, which D2Gfx selects by video mode (gapGraphicsInterfaces).
 extern D2GraphicsInterfaceStrc gtGlideGraphicsInterface; // 0x0072F178
 
-void __fastcall GLDEBUGFONT_DebugPrintf(int, int, const char*, char*); // 0x0050BC90
 void __fastcall GLIDE_DebugDraw(const unsigned int*, const unsigned int*, int, int); // 0x0050BEF0
 void __fastcall GLIDE_UtilDiamond(tagRECT*, int); // 0x0050C3A0
 void __fastcall GLIDE_UtilPoint(tagPOINT*, unsigned char, int); // 0x0050C630
 void __fastcall GLIDE_UtilRect(tagRECT*, int); // 0x0050C490
-void __fastcall GLPERSPECTIVE_PerspectiveTransform(int, int, int, int*, int*); // 0x0050DD60
-void __fastcall GLPERSPECTIVE_ProjectToScreenScaled(int, int, int, int*, int*, int); // 0x0050DE10
-void __fastcall GLPERSPECTIVE_SetProjectOrigin(int, int); // 0x0050DD50
 void __fastcall GLSMACK_CloseSmacker(D2SmackRecordStrc* pRecord); // 0x0050E040
 void __fastcall GLSMACK_DecodeSmacker(const char*, D2SmackRecordStrc*, unsigned char); // 0x0050E5D0
 void __fastcall GLSMACK_PlaySmacker(D2SmackRecordStrc* pRecord); // 0x0050E7F0
@@ -1264,17 +1236,11 @@ void __fastcall GLSPRITE_CelDrawClipped(D2GfxDataStrc*, int, int, const D2Bounds
 int __fastcall GLSPRITE_CelDrawColor(D2GfxDataStrc*, int, int, unsigned int, int, int); // 0x0050B190
 void __fastcall GLSPRITE_CelDrawEx(D2GfxDataStrc*, int, int, unsigned int, unsigned int, int); // 0x0050B230
 void __fastcall GLSPRITE_CelDrawHilight(D2GfxDataStrc*, int, int, int); // 0x0050B720
-void __fastcall GLSPRITE_CelDrawShadow(D2GfxDataStrc*, int, int); // 0x0050B690
 int __fastcall GLSPRITE_CelFlatSpriteDraw(D2GfxDataStrc*, int, int, unsigned int, int, int, unsigned char*); // 0x0050ACC0
-void __cdecl GLSPRITE_DebugFillBackBuffer(void); // 0x0050B7A0
 void __fastcall GLIDE_DrawBoxAlpha(int, int, int, int, unsigned int, unsigned char); // 0x0050C0F0
 void __fastcall GLIDE_UtilFilledRect(tagRECT*, int); // 0x0050C5E0
-void __cdecl GLIDE_ClearScreen(void); // 0x0050C680
-int __fastcall GLIDE_ShadowTileDraw(D2TileLibraryEntryStrc*, int, int, int, int); // 0x0050CD40
 int __fastcall GLIDE_TileDrawTrans(D2TileLibraryEntryStrc*, int, int, D2GfxLightStrc*, int, unsigned char); // 0x0050D490
-int __fastcall GLIDE_TileDrawLit(D2TileLibraryEntryStrc*, int, int, D2GfxLightStrc*, int); // 0x0050D4C0
 extern "C" void __cdecl GLIDE_FloorTileDraw(); // 0x0050D6A0
-void __cdecl GLVERTEX_PerspectiveClearScale(void); // 0x0050DF00
 
 extern "C" const char gData_006DD480[76] = "\t\tDoesn't have enough video memory (3.5 MB) to adequately run Diablo II!\n"; // 0x006DD480
 #pragma comment(linker, "/alternatename:?gszInsufficientTextureMemory@@3QBDB=_gData_006DD480")

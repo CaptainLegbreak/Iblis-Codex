@@ -67,7 +67,7 @@ extern D2NpcButtonStrc gaNpcButtons[4]; // 0x007BC9E0
 
 
 
-#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt(&gszEmptyAssertText, sub_00408090(), line); exit(-1); }
+#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt(&gszEmptyAssertText, FOG_GetReturnAddress(), line); exit(-1); }
 
 #define OFFSET(T,F) ((unsigned int)&(((T*)0)->F))
 
@@ -2452,7 +2452,7 @@ static const Unicode* INV_GetClassNameText(unsigned int nClass)
         return 0;
     }
 
-    FOG_DisplayHalt(&gszEmptyAssertText, sub_00408090(), 0x69C);
+    FOG_DisplayHalt(&gszEmptyAssertText, FOG_GetReturnAddress(), 0x69C);
     exit(-1);
 }
 
@@ -7288,7 +7288,7 @@ void __fastcall INV_BuildItemName(D2UnitStrc* pItem, Unicode* pOut, int nMaxLen)
                 break;
             }
             default:
-                FOG_DisplayHalt(&gszEmptyAssertText, sub_00408090(), 0x8CE);
+                FOG_DisplayHalt(&gszEmptyAssertText, FOG_GetReturnAddress(), 0x8CE);
                 exit(-1);
             }
         }

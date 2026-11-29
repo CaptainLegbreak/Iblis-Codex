@@ -15,7 +15,7 @@
 
 #pragma function(memset)
 
-#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
+#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
 struct Unicode;
 
@@ -112,10 +112,6 @@ static int EDITBOX_HasSelection(D2WinEditBoxStrc* pEditBox); // 0x004FDC70
 static void EDITBOX_DeleteSelection(D2WinEditBoxStrc* pEditBox); // 0x004FE9F0
 
 static void EDITBOX_UpdateVisibleChars(D2WinEditBoxStrc* pEditBox); // 0x004FE7C0
-
-struct Character;
-
-struct Character { signed char value; };
 
 enum { FIRST_DIGIT = 48, LAST_DIGIT = 57 };
 
@@ -834,9 +830,9 @@ int __stdcall EDITBOX_PlaceMultiLineCaret(SMSGHANDLER_PARAMS* pMsg, int nX, int 
 }
 
 // 0x004FE770
-int __stdcall D2Win_10078_IsNumber(void* unused1,void* unused2,const Character* text)
+int __stdcall D2Win_10078_IsNumber(D2WinControlStrc* pControl, int nUnused, const char* pChar)
 {
-    return text->value>=FIRST_DIGIT && text->value<=LAST_DIGIT;
+    return *pChar>=FIRST_DIGIT && *pChar<=LAST_DIGIT;
 }
 
 // 0x004FE7C0

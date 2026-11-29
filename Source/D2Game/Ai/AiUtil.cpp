@@ -21,7 +21,7 @@
 #include "FogApi.h"
 // build: symbol _gaszLanguageNames 0x00741C48
 
-#define D2_ASSERT(expr,line) if(!(expr)) { FOG_DisplayHalt("",sub_00408090(),line);exit(-1); }
+#define D2_ASSERT(expr,line) if(!(expr)) { FOG_DisplayHalt("",FOG_GetReturnAddress(),line);exit(-1); }
 
 struct D2MonsterDataStrc;
 
@@ -203,7 +203,7 @@ struct D2AiTargetArgsStrc
 
 typedef D2UnitStrc* (__fastcall* AIUTIL_TargetCallback)(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, void* pCallbackArg);
 
-void __stdcall D2COMMON_10170_PathSetTargetPos(D2DynamicPathStrc* pPath, int nX, int nY); // 0x00648AD0
+void __stdcall PATH_SetTargetPos(D2DynamicPathStrc* pPath, int nX, int nY); // 0x00648AD0
 
 D2UnitStrc* __fastcall AIUTIL_FindTargetWithCallback(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pCallbackArg, AIUTIL_TargetCallback pfFallbackCallback, int nCallbackId); // 0x005DD0B0
 
@@ -1520,7 +1520,7 @@ static int __stdcall AIUTIL_ShouldUseAlternativeTarget(D2UnitStrc** ppTarget, in
     PATH_SetType(pPath, 2);
     D2Common_10142(pPath, pUnit, 0);
     PATH_SetPathTarget(pPath, pPathTarget);
-    D2COMMON_10170_PathSetTargetPos(pPath, nX, nY);
+    PATH_SetTargetPos(pPath, nX, nY);
     PATH_SetType(pPath, nPathType);
 
     if (PATH_GetNumberOfPathPoints(pPath))

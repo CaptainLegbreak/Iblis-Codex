@@ -34,3 +34,5 @@ extern D2ServerCallbackFunctions* gpD2EventCallbackTable; // 0x00883D50
 extern int gbD2ServerCallbackFunctionsInitialized; // 0x00883D54
 void __fastcall QUESTS_ObjectEvents(D2GameStrc* pGame, D2UnitStrc* pUnit); // 0x005449E0
 int __stdcall OBJECTS_SpawnNothing(int nArg); // 0x00551FF0
+
+void __stdcall TileSetHardwareFreeCallback(void* pfnCallback); // 0x00604A30

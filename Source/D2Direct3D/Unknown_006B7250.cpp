@@ -3,7 +3,7 @@
 #include "FogApi.h"
 #include "D2GlideApi.h"
 
-#define ASSERT(expr,line) if (!(expr)) { FOG_DisplayHalt("",sub_00408090(),line); exit(-1); }
+#define ASSERT(expr,line) if (!(expr)) { FOG_DisplayHalt("",FOG_GetReturnAddress(),line); exit(-1); }
 #define MIN(a,b) ((a)<(b)?(a):(b))
 #define MAX(a,b) ((a)>(b)?(a):(b))
 
@@ -403,7 +403,7 @@ void __fastcall D3D_DrawBoxAlpha(int left, int top, int right, int bottom, unsig
         return;
     if (bottom <= top)
     {
-        FOG_DisplayHalt("", sub_00408090(), 0x68);
+        FOG_DisplayHalt("", FOG_GetReturnAddress(), 0x68);
         exit(-1);
     }
     D3DCORE_SetColorCombineMode(2);

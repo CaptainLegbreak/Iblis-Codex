@@ -99,7 +99,7 @@ static inline D2EventTimerStrc** __stdcall EVENT_GetTimerListTail(D2GameStrc* pG
 // 0x00540BB0
 static D2EventTimerSlabListStrc* EVENT_AllocTimerSlab(D2GameStrc* pGame)
 {
-    D2EventTimerSlabListStrc* pSlab = (D2EventTimerSlabListStrc*)sub_0040B430_Alloc(pGame->pMemoryPool, sizeof(D2EventTimerSlabListStrc), ".\\GAME\\Event.cpp", 169, 0);
+    D2EventTimerSlabListStrc* pSlab = (D2EventTimerSlabListStrc*)FOG_AllocPool(pGame->pMemoryPool, sizeof(D2EventTimerSlabListStrc), ".\\GAME\\Event.cpp", 169, 0);
     if (!pSlab)
         return 0;
     memset(pSlab, 0, sizeof(D2EventTimerSlabListStrc));
@@ -502,7 +502,7 @@ void __fastcall EVENT_AllocEventQueue(D2GameStrc* pGame)
 {
     if (pGame->pTimerQueue)
         EVENT_FreeEventQueue(pGame);
-    D2EventTimerQueueStrc* pQueue = (D2EventTimerQueueStrc*)sub_0040B430_Alloc(pGame->pMemoryPool, sizeof(D2EventTimerQueueStrc), ".\\GAME\\Event.cpp", 807, 0);
+    D2EventTimerQueueStrc* pQueue = (D2EventTimerQueueStrc*)FOG_AllocPool(pGame->pMemoryPool, sizeof(D2EventTimerQueueStrc), ".\\GAME\\Event.cpp", 807, 0);
     memset(pQueue, 0, sizeof(D2EventTimerQueueStrc));
     pQueue->pSlabListHead = EVENT_AllocTimerSlab(pGame);
     pGame->pTimerQueue = pQueue;
