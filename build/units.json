@@ -5040,42 +5040,6 @@
    "rank": 0,
    "functions": [
     {
-     "va": "0x0041D880",
-     "length": 31
-    },
-    {
-     "va": "0x0041D8A0",
-     "length": 41
-    },
-    {
-     "va": "0x0041D8D0",
-     "length": 46
-    },
-    {
-     "va": "0x0041D900",
-     "length": 18
-    },
-    {
-     "va": "0x0041D920",
-     "length": 31
-    },
-    {
-     "va": "0x0041D940",
-     "length": 6
-    },
-    {
-     "va": "0x0041D950",
-     "length": 75
-    },
-    {
-     "va": "0x0041D9A0",
-     "length": 57
-    },
-    {
-     "va": "0x0041D9E0",
-     "length": 75
-    },
-    {
      "va": "0x0041DA30",
      "length": 44
     },
@@ -5231,14 +5195,84 @@
      "name": "?sub_0041E9D0_SwapDwords@@YIXPAH0@Z"
     },
     {
-     "va": "0x0041E9E0",
-     "length": 62,
-     "name": "?Get@D2SCompBitInputStrc@@QAEIII@Z"
-    },
-    {
      "va": "0x0041EA20",
      "length": 30,
      "name": "?sub_0041EA20_Forward@@YGHPAXPAIPBXI@Z"
+    },
+    {
+     "va": "0x0041EAC0",
+     "length": 21,
+     "name": "?sub_0041EAC0_Tail@D2SCompListTailStrc@@QAEPADXZ"
+    },
+    {
+     "va": "0x0041EB20",
+     "length": 17,
+     "name": "?sub_0041EB20_Init@D2SCompListInitStrc@@QAEXXZ"
+    },
+    {
+     "va": "0x0041F980",
+     "length": 89,
+     "name": "HuffmanCompress"
+    },
+    {
+     "va": "0x0041F9E0",
+     "length": 82,
+     "name": "HuffmanDecompress"
+    },
+    {
+     "va": "0x006CA8C0",
+     "length": 23
+    },
+    {
+     "va": "0x006CB300",
+     "length": 12
+    }
+   ]
+  },
+  {
+   "file": "Source/Storm/SOURCE/HUFFMAN.CPP",
+   "rank": 0,
+   "functions": [
+    {
+     "va": "0x0041D880",
+     "length": 31
+    },
+    {
+     "va": "0x0041D8A0",
+     "length": 41
+    },
+    {
+     "va": "0x0041D8D0",
+     "length": 46
+    },
+    {
+     "va": "0x0041D900",
+     "length": 18
+    },
+    {
+     "va": "0x0041D920",
+     "length": 31
+    },
+    {
+     "va": "0x0041D940",
+     "length": 6
+    },
+    {
+     "va": "0x0041D950",
+     "length": 75
+    },
+    {
+     "va": "0x0041D9A0",
+     "length": 57
+    },
+    {
+     "va": "0x0041D9E0",
+     "length": 75
+    },
+    {
+     "va": "0x0041E9E0",
+     "length": 62,
+     "name": "?Get@D2SCompBitInputStrc@@QAEIII@Z"
     },
     {
      "va": "0x0041EA40",
@@ -5266,19 +5300,9 @@
      "name": "?Head@?$TSList@UHUFFNODE@@U?$TSGetLink@UHUFFNODE@@@@@@QAEPAUHUFFNODE@@XZ"
     },
     {
-     "va": "0x0041EAC0",
-     "length": 21,
-     "name": "?sub_0041EAC0_Tail@D2SCompListTailStrc@@QAEPADXZ"
-    },
-    {
      "va": "0x0041EAE0",
      "length": 50,
      "name": "??1?$TSLink@UHUFFNODE@@@@QAE@XZ"
-    },
-    {
-     "va": "0x0041EB20",
-     "length": 17,
-     "name": "?sub_0041EB20_Init@D2SCompListInitStrc@@QAEXXZ"
     },
     {
      "va": "0x0041EB40",
@@ -5378,14 +5402,6 @@
     {
      "va": "0x0041F950",
      "length": 37
-    },
-    {
-     "va": "0x006CA8C0",
-     "length": 23
-    },
-    {
-     "va": "0x006CB300",
-     "length": 12
     }
    ],
    "flags": [
@@ -6194,11 +6210,6 @@
      "name": "CrcBuffer"
     },
     {
-     "va": "0x0041F9E0",
-     "length": 82,
-     "name": "HuffmanDecompress"
-    },
-    {
      "va": "0x00420DB0",
      "length": 20,
      "name": "sub_00420DB0_InRange"
@@ -6749,11 +6760,6 @@
    "file": "Source/Storm/Unknown_0041F6A0.cpp",
    "rank": 0,
    "functions": [
-    {
-     "va": "0x0041F980",
-     "length": 89,
-     "name": "HuffmanCompress"
-    },
     {
      "va": "0x00420E70",
      "length": 4,
