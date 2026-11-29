@@ -193,7 +193,7 @@ struct CERT_INFO;
 
 struct CMSG_SIGNER_INFO;
 
-void __fastcall sub_00517804_GetText(unsigned int, char*, unsigned int); // 0x00517804
+void __fastcall FAULT_GetMessage(unsigned int, char*, unsigned int); // 0x00517804
 
 extern "C" __declspec(dllimport) int __stdcall wvsprintfA(char*, const char*, char*); // 0x006CC4AC
 
@@ -336,7 +336,7 @@ int __cdecl FAULT_ShowError(unsigned int message, ...)
 {
  char format[512];
  char text[512];
- sub_00517804_GetText(message, format, sizeof(format));
+ FAULT_GetMessage(message, format, sizeof(format));
  wvsprintfA(text, format, (char*)(&message+1));
  int result;
  if(MessageBoxA(0,text,gpszModuleName,0x2215)==4) result=1;
@@ -998,7 +998,7 @@ void __fastcall FAULT_GetMessage(unsigned int id,char* dest,unsigned int size) {
 
 extern "C" __declspec(dllimport) int __stdcall wvsprintfA(char*,const char*,char*);  // 0x006CC4AC
 void __fastcall FAULT_GetMessage(unsigned int,char*,unsigned int);
-void __fastcall sub_005173EF_Display(const char*);
+int __fastcall FAULT_FatalBox(const char* text); // 0x005173EF
 #define BUFFER_SIZE 512
 // 0x005178E9
 void __cdecl FAULT_FatalFormat(unsigned int id,...) {
@@ -1006,7 +1006,7 @@ void __cdecl FAULT_FatalFormat(unsigned int id,...) {
  char format[BUFFER_SIZE];
  FAULT_GetMessage(id,format,BUFFER_SIZE);
  wvsprintfA(formatted,format,(char*)(&id+1));
- sub_005173EF_Display(formatted);
+ FAULT_FatalBox(formatted);
 }
 
 extern "C" __declspec(dllimport) int __stdcall wvsprintfA(char* szDest, const char* szFormat, char* pArgs);
