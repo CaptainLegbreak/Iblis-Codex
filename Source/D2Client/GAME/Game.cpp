@@ -3561,7 +3561,7 @@ void __cdecl GAME_ResetMouseButtons()
 }
 
 // 0x0044DA90
-int __cdecl GAME_GetTickCounter()
+unsigned int __cdecl GAME_GetTickCounter()
 {
     return gnTickCounter;
 }
