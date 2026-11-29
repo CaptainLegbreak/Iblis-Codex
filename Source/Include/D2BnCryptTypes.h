@@ -2,8 +2,8 @@
 // Battle.net client big numbers, hashing and IDEA key records
 
 #include "D2Check.h"
+#include "D2BigLogin.h"
 
-struct D2BigLoginRecordStrc;
 struct D2BigServerRecordStrc;
 struct D2BigPairStrc;
 struct D2BnHashCtxStrc;
