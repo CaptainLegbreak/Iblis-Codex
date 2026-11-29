@@ -8,7 +8,7 @@ struct D2CmpTileStrc;
 struct D2CmpTileNodeStrc;
 struct D2CmpTileListStrc;
 struct D2CmpGfxHashStrc;
-struct D2CmpBlockTableBStrc;
+struct D2PoolSystemStrc;
 struct D2Dc6FrameStrc;
 
 struct D2CmpTileNodeStrc
@@ -36,12 +36,8 @@ struct D2CmpGfxHashStrc
 {
     int unused0x00[8192]; // 0x00
     D2CmpGfxHashEntryStrc* pBuckets[8192]; // 0x8000
-};
 
-struct D2CmpBlockTableBStrc
-{
-    unsigned char data[65536]; // 0x00
-
+    void GfxHashFreeEntry(D2PoolSystemStrc* pMemPool, D2CmpGfxHashEntryStrc* pEntry); // 0x0060A9D0
     void GfxHashDumpStats(); // 0x0060AB70
 };
 
@@ -63,5 +59,4 @@ struct D2Dc6FrameStrc
 D2_CHECK_SIZE(D2CmpTileNodeStrc, 0x14);
 D2_CHECK_SIZE(D2CmpTileListStrc, 0x10);
 D2_CHECK_SIZE(D2CmpGfxHashStrc, 0x10000);
-D2_CHECK_SIZE(D2CmpBlockTableBStrc, 0x10000);
 D2_CHECK_SIZE(D2Dc6FrameStrc, 0x24);

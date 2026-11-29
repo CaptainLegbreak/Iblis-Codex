@@ -13,7 +13,6 @@ struct D2SpriteCacheNodeStrc;
 struct AsyncData;
 struct D2CmpSpriteContextStrc;
 struct D2CmpGfxHashEntryStrc;
-struct D2CmpGfxInfoStrc;
 struct D2CmpTileBlockStrc;
 struct D2CmpSpriteEntryStrc;
 struct D2CmpDC6FrameStrc;
@@ -93,7 +92,7 @@ struct D2CmpGfxHashEntryStrc
     union
     {
         int nArg; // 0x20
-        D2CmpGfxInfoStrc* pInfo; // 0x20
+        D2CmpSpriteEntryStrc* pInfo; // 0x20
     };
     D2SpriteCacheNodeStrc* pHolder; // 0x24
     D2CmpGfxHashEntryStrc* pPrev; // 0x28
