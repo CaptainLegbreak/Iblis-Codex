@@ -2978,176 +2978,119 @@ extern "C" const char gData_006FB14C[32] = "Failed to lock source surface"; // 0
 
 extern "C" const unsigned char gData_006FB77B[1] = { 0 }; // 0x006FB77B
 
-extern "C" const char gData_006FB77C[48] = "Create 3D HAL Device (mode enumeration) failed!"; // 0x006FB77C
-#pragma comment(linker, "/alternatename:?gszCreateHalDeviceFailed@@3QBDB=_gData_006FB77C")
+extern const char gszCreateHalDeviceFailed[48] = "Create 3D HAL Device (mode enumeration) failed!"; // 0x006FB77C
 
-extern "C" const char gData_006FB7AC[48] = "GetAttachedSurface (mode enumeration) failed!"; // 0x006FB7AC
-#pragma comment(linker, "/alternatename:?gszAttached@@3QBDB=_gData_006FB7AC")
+extern const char gszAttached[48] = "GetAttachedSurface (mode enumeration) failed!"; // 0x006FB7AC
 
-extern "C" const char gData_006FB7DC[52] = "CreateSurface (primary, mode enumeration) failed!"; // 0x006FB7DC
-#pragma comment(linker, "/alternatename:?gszPrimary@@3QBDB=_gData_006FB7DC")
+extern const char gszPrimary[52] = "CreateSurface (primary, mode enumeration) failed!"; // 0x006FB7DC
 
-extern "C" const char gData_006FB810[44] = "SetDisplayMode (mode enumeration) failed!"; // 0x006FB810
-#pragma comment(linker, "/alternatename:?gszSetDisplayModeFailed@@3QBDB=_gData_006FB810")
+extern const char gszSetDisplayModeFailed[44] = "SetDisplayMode (mode enumeration) failed!"; // 0x006FB810
 
-extern "C" const char gData_006FB83C[48] = "SetCooperativeLevel (mode enumeration) failed!"; // 0x006FB83C
-#pragma comment(linker, "/alternatename:?gszCoop@@3QBDB=_gData_006FB83C")
+extern const char gszCoop[48] = "SetCooperativeLevel (mode enumeration) failed!"; // 0x006FB83C
 
-extern "C" const char gData_006FB86C[56] = "***** Exceeded Maximum Display Mode Count (%d >= %d)"; // 0x006FB86C
-#pragma comment(linker, "/alternatename:?gszTooMany@@3QBDB=_gData_006FB86C")
+extern const char gszTooMany[56] = "***** Exceeded Maximum Display Mode Count (%d >= %d)"; // 0x006FB86C
 
-extern "C" const char gData_006FB8A4[48] = " ** Couldn't clean up sEnumerateD3DDevices ** "; // 0x006FB8A4
-#pragma comment(linker, "/alternatename:?gszEnumD3DCleanupFailed@@3QBDB=_gData_006FB8A4")
+extern const char gszEnumD3DCleanupFailed[48] = " ** Couldn't clean up sEnumerateD3DDevices ** "; // 0x006FB8A4
 
-extern "C" const char gData_006FB8D4[52] = " ** Caught a failure in sEnumerateD3DDevices ** "; // 0x006FB8D4
-#pragma comment(linker, "/alternatename:?gszEnumD3DCaughtFailure@@3QBDB=_gData_006FB8D4")
+extern const char gszEnumD3DCaughtFailure[52] = " ** Caught a failure in sEnumerateD3DDevices ** "; // 0x006FB8D4
 
-extern "C" const char gData_006FB908[32] = "\t\tDoes not support triangles!"; // 0x006FB908
-#pragma comment(linker, "/alternatename:?gszNoTriangleSupport@@3QBDB=_gData_006FB908")
+extern const char gszNoTriangleSupport[32] = "\t\tDoes not support triangles!"; // 0x006FB908
 
-extern "C" const char gData_006FB928[40] = "\t\tPassed requirements for Diablo II."; // 0x006FB928
-#pragma comment(linker, "/alternatename:?gszPassedRequirements@@3QBDB=_gData_006FB928")
+extern const char gszPassedRequirements[40] = "\t\tPassed requirements for Diablo II."; // 0x006FB928
 
-extern "C" const char gData_006FB950[60] = "\t\tDoes not support any of the necessary texture formats!"; // 0x006FB950
-#pragma comment(linker, "/alternatename:?gszNoTextureFormats@@3QBDB=_gData_006FB950")
+extern const char gszNoTextureFormats[60] = "\t\tDoes not support any of the necessary texture formats!"; // 0x006FB950
 
-extern "C" const char gData_006FB98C[28] = "\t\tSupports 1555 textures."; // 0x006FB98C
-#pragma comment(linker, "/alternatename:?gszSupports1555Textures@@3QBDB=_gData_006FB98C")
+extern const char gszSupports1555Textures[28] = "\t\tSupports 1555 textures."; // 0x006FB98C
 
-extern "C" const char gData_006FB9A8[28] = "EnumTextureFormats() failed"; // 0x006FB9A8
-#pragma comment(linker, "/alternatename:?gszEnumTextureFormatsFailed@@3QBDB=_gData_006FB9A8")
+extern const char gszEnumTextureFormatsFailed[28] = "EnumTextureFormats() failed"; // 0x006FB9A8
 
-extern "C" const char gData_006FB9C4[48] = "\t\t\tDoes not support texturing from AGP memory."; // 0x006FB9C4
-#pragma comment(linker, "/alternatename:?gszNoAgpTexturing@@3QBDB=_gData_006FB9C4")
+extern const char gszNoAgpTexturing[48] = "\t\t\tDoes not support texturing from AGP memory."; // 0x006FB9C4
 
-extern "C" const char gData_006FB9F4[40] = "\t\t\tAGP Total= %2.3f MB, Free= %2.3f MB"; // 0x006FB9F4
-#pragma comment(linker, "/alternatename:?gszAgpMemoryFormat@@3QBDB=_gData_006FB9F4")
+extern const char gszAgpMemoryFormat[40] = "\t\t\tAGP Total= %2.3f MB, Free= %2.3f MB"; // 0x006FB9F4
 
-extern "C" const char gData_006FBA1C[44] = "Failed to get available AGP texture memory"; // 0x006FBA1C
-#pragma comment(linker, "/alternatename:?gszAgpMemoryFailed@@3QBDB=_gData_006FBA1C")
+extern const char gszAgpMemoryFailed[44] = "Failed to get available AGP texture memory"; // 0x006FBA1C
 
-extern "C" const char gData_006FBA48[44] = "\t\t\tLocal Total= %2.3f MB, Free= %2.3f MB"; // 0x006FBA48
-#pragma comment(linker, "/alternatename:?gszLocalMemoryFormat@@3QBDB=_gData_006FBA48")
+extern const char gszLocalMemoryFormat[44] = "\t\t\tLocal Total= %2.3f MB, Free= %2.3f MB"; // 0x006FBA48
 
-extern "C" const char gData_006FBA74[48] = "Failed to get available local texture memory"; // 0x006FBA74
-#pragma comment(linker, "/alternatename:?gszLocalMemoryFailed@@3QBDB=_gData_006FBA74")
+extern const char gszLocalMemoryFailed[48] = "Failed to get available local texture memory"; // 0x006FBA74
 
-extern "C" const char gData_006FBAA4[52] = "\t\tTexture Memory Total= %2.3f MB, Free= %2.3f MB"; // 0x006FBAA4
-#pragma comment(linker, "/alternatename:?gszTextureMemoryFormat@@3QBDB=_gData_006FBAA4")
+extern const char gszTextureMemoryFormat[52] = "\t\tTexture Memory Total= %2.3f MB, Free= %2.3f MB"; // 0x006FBAA4
 
-extern "C" const char gData_006FBAD8[40] = "Failed to get available texture memory"; // 0x006FBAD8
-#pragma comment(linker, "/alternatename:?gszTextureMemoryFailed@@3QBDB=_gData_006FBAD8")
+extern const char gszTextureMemoryFailed[40] = "Failed to get available texture memory"; // 0x006FBAD8
 
-extern "C" const char gData_006FBB00[48] = "\t\tVideo Memory Total= %2.3f MB, Free= %2.3f MB"; // 0x006FBB00
-#pragma comment(linker, "/alternatename:?gszVideoMemoryFormat@@3QBDB=_gData_006FBB00")
+extern const char gszVideoMemoryFormat[48] = "\t\tVideo Memory Total= %2.3f MB, Free= %2.3f MB"; // 0x006FBB00
 
-extern "C" const char gData_006FBB30[32] = "\t\tDoesn't support mipmapping."; // 0x006FBB30
-#pragma comment(linker, "/alternatename:?gszNoMipmapping@@3QBDB=_gData_006FBB30")
+extern const char gszNoMipmapping[32] = "\t\tDoesn't support mipmapping."; // 0x006FBB30
 
-extern "C" const char gData_006FBB50[28] = "\t\tRequires square textures!"; // 0x006FBB50
-#pragma comment(linker, "/alternatename:?gszRequiresSquareTextures@@3QBDB=_gData_006FBB50")
+extern const char gszRequiresSquareTextures[28] = "\t\tRequires square textures!"; // 0x006FBB50
 
-extern "C" const char gData_006FBB6C[52] = "\t\tDoes not support perspective correct textures!"; // 0x006FBB6C
-#pragma comment(linker, "/alternatename:?gszNoPerspectiveTextures@@3QBDB=_gData_006FBB6C")
+extern const char gszNoPerspectiveTextures[52] = "\t\tDoes not support perspective correct textures!"; // 0x006FBB6C
 
-extern "C" const char gData_006FBBA0[40] = "\t\tSupports non-power of two textures."; // 0x006FBBA0
-#pragma comment(linker, "/alternatename:?gszSupportsNonPow2Textures@@3QBDB=_gData_006FBBA0")
+extern const char gszSupportsNonPow2Textures[40] = "\t\tSupports non-power of two textures."; // 0x006FBBA0
 
-extern "C" const char gData_006FBBC8[44] = "\t\tDoesn't support textures in video memory!"; // 0x006FBBC8
-#pragma comment(linker, "/alternatename:?gszNoVideoMemoryTextures@@3QBDB=_gData_006FBBC8")
+extern const char gszNoVideoMemoryTextures[44] = "\t\tDoesn't support textures in video memory!"; // 0x006FBBC8
 
-extern "C" const char gData_006FBBF4[32] = "Failed to get D3D device caps"; // 0x006FBBF4
-#pragma comment(linker, "/alternatename:?gszGetD3DDeviceCapsFailed@@3QBDB=_gData_006FBBF4")
+extern const char gszGetD3DDeviceCapsFailed[32] = "Failed to get D3D device caps"; // 0x006FBBF4
 
-extern "C" const char gData_006FBC14[48] = "\t\tDoesn't appear to have hardware 3D support"; // 0x006FBC14
-#pragma comment(linker, "/alternatename:?gszNoHardware3D@@3QBDB=_gData_006FBC14")
+extern const char gszNoHardware3D[48] = "\t\tDoesn't appear to have hardware 3D support"; // 0x006FBC14
 
-extern "C" const char gData_006FBC44[32] = "\t\tSupports gamma calibration."; // 0x006FBC44
-#pragma comment(linker, "/alternatename:?gszSupportsGammaCalibration@@3QBDB=_gData_006FBC44")
+extern const char gszSupportsGammaCalibration[32] = "\t\tSupports gamma calibration."; // 0x006FBC44
 
-extern "C" const char gData_006FBC64[36] = "\t\tDoesn't support gamma control."; // 0x006FBC64
-#pragma comment(linker, "/alternatename:?gszNoGammaControl@@3QBDB=_gData_006FBC64")
+extern const char gszNoGammaControl[36] = "\t\tDoesn't support gamma control."; // 0x006FBC64
 
-extern "C" const char gData_006FBC88[32] = "\t\tDoesn't appear to support 3D."; // 0x006FBC88
-#pragma comment(linker, "/alternatename:?gszNo3DSupport@@3QBDB=_gData_006FBC88")
+extern const char gszNo3DSupport[32] = "\t\tDoesn't appear to support 3D."; // 0x006FBC88
 
-extern "C" const char gData_006FBCA8[24] = "Failed to get DD4 Caps"; // 0x006FBCA8
-#pragma comment(linker, "/alternatename:?gszGetDD4CapsFailed@@3QBDB=_gData_006FBCA8")
+extern const char gszGetDD4CapsFailed[24] = "Failed to get DD4 Caps"; // 0x006FBCA8
 
-extern "C" const char gData_006FBCC0[36] = "Failed to get backbuffer surface"; // 0x006FBCC0
-#pragma comment(linker, "/alternatename:?gszGetBackbufferFailed@@3QBDB=_gData_006FBCC0")
+extern const char gszGetBackbufferFailed[36] = "Failed to get backbuffer surface"; // 0x006FBCC0
 
-extern "C" const char gData_006FBCE4[36] = "Failed to create primary surface"; // 0x006FBCE4
-#pragma comment(linker, "/alternatename:?gszCreatePrimarySurfaceFailed@@3QBDB=_gData_006FBCE4")
+extern const char gszCreatePrimarySurfaceFailed[36] = "Failed to create primary surface"; // 0x006FBCE4
 
-extern "C" const char gData_006FBD08[28] = "IDirectDraw4_SetDisplayMode"; // 0x006FBD08
-#pragma comment(linker, "/alternatename:?gszSetDisplayModeCall@@3QBDB=_gData_006FBD08")
+extern const char gszSetDisplayModeCall[28] = "IDirectDraw4_SetDisplayMode"; // 0x006FBD08
 
-extern "C" const char gData_006FBD24[56] = "\t\tCouldn't find valid display mode for game screens."; // 0x006FBD24
-#pragma comment(linker, "/alternatename:?gszNoGameDisplayMode@@3QBDB=_gData_006FBD24")
+extern const char gszNoGameDisplayMode[56] = "\t\tCouldn't find valid display mode for game screens."; // 0x006FBD24
 
-extern "C" const char gData_006FBD5C[64] = "\t\tCouldn't find valid display mode for user interface screens."; // 0x006FBD5C
-#pragma comment(linker, "/alternatename:?gszNoUIDisplayMode@@3QBDB=_gData_006FBD5C")
+extern const char gszNoUIDisplayMode[64] = "\t\tCouldn't find valid display mode for user interface screens."; // 0x006FBD5C
 
-extern "C" const char gData_006FBD9C[32] = "\t\tSupports 24 bit cutscenes."; // 0x006FBD9C
-#pragma comment(linker, "/alternatename:?gszSupports24BitCutscenes@@3QBDB=_gData_006FBD9C")
+extern const char gszSupports24BitCutscenes[32] = "\t\tSupports 24 bit cutscenes."; // 0x006FBD9C
 
-extern "C" const char gData_006FBDBC[32] = "\t\tSupports 32 bit cutscenes."; // 0x006FBDBC
-#pragma comment(linker, "/alternatename:?gszSupports32BitCutscenes@@3QBDB=_gData_006FBDBC")
+extern const char gszSupports32BitCutscenes[32] = "\t\tSupports 32 bit cutscenes."; // 0x006FBDBC
 
-extern "C" const char gData_006FBDDC[44] = "\t\tCouldn't find any valid display modes."; // 0x006FBDDC
-#pragma comment(linker, "/alternatename:?gszNoValidDisplayModes@@3QBDB=_gData_006FBDDC")
+extern const char gszNoValidDisplayModes[44] = "\t\tCouldn't find any valid display modes."; // 0x006FBDDC
 
-extern "C" const char gData_006FBE08[32] = "IDirectDraw_EnumDisplayModes"; // 0x006FBE08
-#pragma comment(linker, "/alternatename:?gszEnumDisplayModesCall@@3QBDB=_gData_006FBE08")
+extern const char gszEnumDisplayModesCall[32] = "IDirectDraw_EnumDisplayModes"; // 0x006FBE08
 
-extern "C" const char gData_006FBE28[28] = "SetCooperativeLevel failed"; // 0x006FBE28
-#pragma comment(linker, "/alternatename:?gszSetCooperativeLevelFailed@@3QBDB=_gData_006FBE28")
+extern const char gszSetCooperativeLevelFailed[28] = "SetCooperativeLevel failed"; // 0x006FBE28
 
-extern "C" const char gData_006FBE44[28] = "Failed to get D3D interface"; // 0x006FBE44
-#pragma comment(linker, "/alternatename:?gszGetD3DInterfaceFailed@@3QBDB=_gData_006FBE44")
+extern const char gszGetD3DInterfaceFailed[28] = "Failed to get D3D interface"; // 0x006FBE44
 
-extern "C" const char gData_006FBE60[40] = "\t\tVendorID = 0x%08x, DeviceID = 0x%08x"; // 0x006FBE60
-#pragma comment(linker, "/alternatename:?gszVendorDeviceIdFormat@@3QBDB=_gData_006FBE60")
+extern const char gszVendorDeviceIdFormat[40] = "\t\tVendorID = 0x%08x, DeviceID = 0x%08x"; // 0x006FBE60
 
-extern "C" const char gData_006FBE88[32] = "\tChecking capabilities of %s..."; // 0x006FBE88
-#pragma comment(linker, "/alternatename:?gszCheckingCapabilitiesFormat@@3QBDB=_gData_006FBE88")
+extern const char gszCheckingCapabilitiesFormat[32] = "\tChecking capabilities of %s..."; // 0x006FBE88
 
-extern "C" const char gData_006FBEA8[48] = "Enumeration failed to get DirectDraw4 interface"; // 0x006FBEA8
-#pragma comment(linker, "/alternatename:?gszEnumGetDirectDraw4Failed@@3QBDB=_gData_006FBEA8")
+extern const char gszEnumGetDirectDraw4Failed[48] = "Enumeration failed to get DirectDraw4 interface"; // 0x006FBEA8
 
-extern "C" const char gData_006FBED8[36] = "Enumeration DirectDrawCreate failed"; // 0x006FBED8
-#pragma comment(linker, "/alternatename:?gszEnumDirectDrawCreateFailed@@3QBDB=_gData_006FBED8")
+extern const char gszEnumDirectDrawCreateFailed[36] = "Enumeration DirectDrawCreate failed"; // 0x006FBED8
 
-extern "C" const char gData_006FBEFC[48] = "***** Exceeded Maximum Display Count (%d >= %d)"; // 0x006FBEFC
-#pragma comment(linker, "/alternatename:?gszMaxDisplayCountFormat@@3QBDB=_gData_006FBEFC")
+extern const char gszMaxDisplayCountFormat[48] = "***** Exceeded Maximum Display Count (%d >= %d)"; // 0x006FBEFC
 
-extern "C" const char gData_006FC010[28] = "SetCurrentViewport failed!"; // 0x006FC010
-#pragma comment(linker, "/alternatename:?gCurrentViewError@@3QBDB=_gData_006FC010")
+extern const char gCurrentViewError[28] = "SetCurrentViewport failed!"; // 0x006FC010
 
-extern "C" const char gData_006FC02C[20] = "SetViewport failed!"; // 0x006FC02C
-#pragma comment(linker, "/alternatename:?gSetViewError@@3QBDB=_gData_006FC02C")
+extern const char gSetViewError[20] = "SetViewport failed!"; // 0x006FC02C
 
-extern "C" const char gData_006FC040[36] = "Failed to add viewport to device!"; // 0x006FC040
-#pragma comment(linker, "/alternatename:?gAddViewError@@3QBDB=_gData_006FC040")
+extern const char gAddViewError[36] = "Failed to add viewport to device!"; // 0x006FC040
 
-extern "C" const char gData_006FC064[28] = "Failed to create viewport!"; // 0x006FC064
-#pragma comment(linker, "/alternatename:?gCreateViewError@@3QBDB=_gData_006FC064")
+extern const char gCreateViewError[28] = "Failed to create viewport!"; // 0x006FC064
 
-extern "C" const char gData_006FC080[32] = "Failed to create D3D device!"; // 0x006FC080
-#pragma comment(linker, "/alternatename:?gDeviceError@@3QBDB=_gData_006FC080")
+extern const char gDeviceError[32] = "Failed to create D3D device!"; // 0x006FC080
 
-extern "C" const char gData_006FC0A0[36] = "Failed to get original gamma ramp"; // 0x006FC0A0
-#pragma comment(linker, "/alternatename:?gGammaError@@3QBDB=_gData_006FC0A0")
+extern const char gGammaError[36] = "Failed to get original gamma ramp"; // 0x006FC0A0
 
-extern "C" const char gData_006FC0C4[40] = "Failed to get gamma control interface!"; // 0x006FC0C4
-#pragma comment(linker, "/alternatename:?gGammaInterfaceError@@3QBDB=_gData_006FC0C4")
+extern const char gGammaInterfaceError[40] = "Failed to get gamma control interface!"; // 0x006FC0C4
 
-extern "C" const char gData_006FC0EC[28] = "GetAttachedSurface failed!"; // 0x006FC0EC
-#pragma comment(linker, "/alternatename:?gAttachedError@@3QBDB=_gData_006FC0EC")
+extern const char gAttachedError[28] = "GetAttachedSurface failed!"; // 0x006FC0EC
 
-extern "C" const char gData_006FC108[24] = "CreateSurface failed!"; // 0x006FC108
-#pragma comment(linker, "/alternatename:?gSurfaceError@@3QBDB=_gData_006FC108")
+extern const char gSurfaceError[24] = "CreateSurface failed!"; // 0x006FC108
 
 extern "C" const unsigned char gData_006FF478[16] = { // 0x006FF478
     0x02, 0x15, 0x28, 0x93, 0xF8, 0x8C, 0xD0, 0x11, 0x89, 0xAB, 0x00, 0xA0, 0xC9, 0x05, 0x41, 0x29
@@ -3166,8 +3109,7 @@ extern "C" const unsigned char gData_006FF488[144] = { // 0x006FF488
     0xA1, 0x49, 0x19, 0x88, 0xF3, 0xD6, 0xD0, 0x11, 0x89, 0xAB, 0x00, 0xA0, 0xC9, 0x05, 0x41, 0x29
 };
 
-extern "C" const unsigned int gData_006FF518[4] = { 0x84E63DE0, 0x11CF46AA, 0x00006F81, 0x6E1520C0 }; // 0x006FF518
-#pragma comment(linker, "/alternatename:?gadwHalGuid@@3QBIB=_gData_006FF518")
+extern const unsigned int gadwHalGuid[4] = { 0x84E63DE0, 0x11CF46AA, 0x00006F81, 0x6E1520C0 }; // 0x006FF518
 
 extern "C" const unsigned char gData_006FF528[48] = { // 0x006FF528
     0x60, 0x5C, 0x66, 0xA4, 0x73, 0x26, 0xCF, 0x11, 0xA3, 0x1A, 0x00, 0xAA, 0x00, 0xB9, 0x33, 0x56,

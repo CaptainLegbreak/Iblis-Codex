@@ -2412,11 +2412,9 @@ extern "C" const unsigned char gData_006DCA60[7][64] = { // 0x006DCA60
 };
 #pragma comment(linker, "/alternatename:?gaDirectionIndex@@3PAY0EA@EA=_gData_006DCA60")
 
-extern "C" const char gData_006DCE64[4] = "}"; // 0x006DCE64
-#pragma comment(linker, "/alternatename:?gszGuildSuffix@@3QBDB=_gData_006DCE64")
+extern const char gszGuildSuffix[4] = "}"; // 0x006DCE64
 
-extern "C" const char gData_006DCE68[4] = " {"; // 0x006DCE68
-#pragma comment(linker, "/alternatename:?gszGuildPrefix@@3QBDB=_gData_006DCE68")
+extern const char gszGuildPrefix[4] = " {"; // 0x006DCE68
 
 extern "C" const char* gData_0072E010[15] = { // 0x0072E010
     "English",

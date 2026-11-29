@@ -485,5 +485,4 @@ int __fastcall D3DSUBTILECACHE_SubtileCacheAdd(D2CacheListStrc* list)
     }
 }
 
-extern "C" const char gData_006FC3A8[28] = ".\\Src\\d3dSubtileCache.cpp"; // 0x006FC3A8
-#pragma comment(linker, "/alternatename:?gszSubtilePoolSourceFile@@3QBDB=_gData_006FC3A8")
+extern const char gszSubtilePoolSourceFile[28] = ".\\Src\\d3dSubtileCache.cpp"; // 0x006FC3A8

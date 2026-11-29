@@ -892,17 +892,13 @@ void __stdcall TileLibraryCopyHeaders(D2TileLibraryHeaderStrc* pSource, D2TileLi
     *pnSize = nSize;
 }
 
-extern "C" const unsigned char gData_006E5DA0[8] = { 1, 1, 3, 3, 5, 5, 7, 7 }; // 0x006E5DA0
-#pragma comment(linker, "/alternatename:?gaDirection8To4@@3QBEB=_gData_006E5DA0")
+extern const unsigned char gaDirection8To4[8] = { 1, 1, 3, 3, 5, 5, 7, 7 }; // 0x006E5DA0
 
-extern "C" const unsigned char gData_006E5DA8[16] = { 0, 0, 2, 2, 4, 4, 6, 6, 8, 8, 10, 10, 12, 12, 14, 14 }; // 0x006E5DA8
-#pragma comment(linker, "/alternatename:?gaDirection16To8@@3QBEB=_gData_006E5DA8")
+extern const unsigned char gaDirection16To8[16] = { 0, 0, 2, 2, 4, 4, 6, 6, 8, 8, 10, 10, 12, 12, 14, 14 }; // 0x006E5DA8
 
-extern "C" const unsigned char gData_006E5DB8[8] = { 3, 3, 5, 5, 7, 7, 1, 1 }; // 0x006E5DB8
-#pragma comment(linker, "/alternatename:?gaDirection8To4Alt@@3QBEB=_gData_006E5DB8")
+extern const unsigned char gaDirection8To4Alt[8] = { 3, 3, 5, 5, 7, 7, 1, 1 }; // 0x006E5DB8
 
-extern "C" const unsigned char gData_006E5DC0[16] = { 2, 2, 4, 4, 6, 6, 8, 8, 10, 10, 12, 12, 14, 14, 0, 0 }; // 0x006E5DC0
-#pragma comment(linker, "/alternatename:?gaDirection16To8Alt@@3QBEB=_gData_006E5DC0")
+extern const unsigned char gaDirection16To8Alt[16] = { 2, 2, 4, 4, 6, 6, 8, 8, 10, 10, 12, 12, 14, 14, 0, 0 }; // 0x006E5DC0
 
 D2CmpSubTilePosStrc gatSubTilePositions[25] = { // 0x00743500
     { 64, 0 },
