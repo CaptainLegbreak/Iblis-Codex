@@ -52190,7 +52190,7 @@
     {
      "va": "0x005A0180",
      "length": 34,
-     "name": "@sub_005A0180@8"
+     "name": "@MONSTERUNIQUE_CheckMonTypeFlag@8"
     },
     {
      "va": "0x005A01B0",

@@ -162,7 +162,7 @@ int __stdcall STATLIST_GetMaxLifeFromUnit(D2UnitStrc* pUnit); // 0x00625D10
 
 void __stdcall UNITS_SetOverlay(D2UnitStrc* pUnit, int nOverlay, int nUnused); // 0x00621E40
 
-int __fastcall MONSTERUNIQUE_CheckMonTypeFlag(D2UnitStrc* pUnit, int nFlag); // 0x005A0180
+extern "C" int __fastcall MONSTERUNIQUE_CheckMonTypeFlag(D2UnitStrc* pUnit, unsigned short wMask); // 0x005A0180
 
 int __stdcall MONSTERS_IsBoss(D2MonStatsTxt* pMonStatsTxtRecord, D2UnitStrc* pMonster); // 0x0063E9F0
 
@@ -196,7 +196,7 @@ int __stdcall DUNGEON_IsRoomInTown(D2ActiveRoomStrc* pRoom); // 0x0061AB00
 int __stdcall STATLIST_GetStatValue(D2StatListStrc* pStatList, int nStatId, unsigned short nLayer); // 0x00625D00
 
 
-extern "C" int __fastcall sub_005A0180(D2UnitStrc* pUnit, unsigned short wMask); // 0x005A0180
+extern "C" int __fastcall MONSTERUNIQUE_CheckMonTypeFlag(D2UnitStrc* pUnit, unsigned short wMask); // 0x005A0180
 
 
 int __fastcall MONSTER_GetHpBonus(int nPlayerCount); // 0x005738F0
@@ -1375,7 +1375,7 @@ int __fastcall SKILLITEM_EventFunc15_OpenWounds(D2GameStrc* pGame, int nEvent, D
             nHpRegen /= 2;
         }
     }
-    else if (pUnit->dwUnitType == UNIT_MONSTER && sub_005A0180(pUnit, 0x0C))
+    else if (pUnit->dwUnitType == UNIT_MONSTER && MONSTERUNIQUE_CheckMonTypeFlag(pUnit, 0x0C))
     {
         nHpRegen /= 2;
     }
@@ -1425,7 +1425,7 @@ int __fastcall SKILLITEM_EventFunc16_CrushingBlow(D2GameStrc* pGame, int nEvent,
         }
         else
         {
-            if (MONSTERS_IsBoss(0, pUnit) || sub_005A0180(pUnit, 2))
+            if (MONSTERS_IsBoss(0, pUnit) || MONSTERUNIQUE_CheckMonTypeFlag(pUnit, 2))
             {
                 nDivisor = 8;
             }

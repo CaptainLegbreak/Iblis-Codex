@@ -9904,7 +9904,7 @@ address,name,source,alias
 0x005A0120,MONSTERUNIQUE_GetUMods,d2moo,
 0x005A0140,MONSTERUNIQUE_GetNameSeed,d2moo,
 0x005A0160,MONSTERUNIQUE_SetNameSeed,inferred,
-0x005A0180,sub_005A0180,placeholder,
+0x005A0180,MONSTERUNIQUE_CheckMonTypeFlag,declared,
 0x005A01B0,MONSTERUNIQUE_ToggleMonTypeFlag,d2moo,
 0x005A01E0,MONSTERUNIQUE_GetBossHcIdx,inferred,
 0x005A0200,MONSTERUNIQUE_SetBossHcIdx,inferred,
