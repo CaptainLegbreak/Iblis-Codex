@@ -2738,24 +2738,23 @@
    "state": "included"
   },
   "Source/D2Common/ENVIRONMENT/Env.cpp": {
-   "bytes": 228,
-   "definitions": 4,
-   "externs": [],
-   "fn_types": {},
-   "include": "gen/data/Source/D2Common/ENVIRONMENT/Env.inc",
+   "bytes": 0,
+   "definitions": 0,
    "lang": "cpp",
-   "state": "included"
+   "state": "sourced",
+   "sourced": 4
   },
   "Source/D2Common/DATATBLS/LvlTbls.cpp": {
-   "bytes": 1016,
-   "definitions": 29,
+   "bytes": 280,
+   "definitions": 27,
    "externs": [
     "extern \"C\" char gData_0096C8C8[]; // 0x0096C8C8"
    ],
    "fn_types": {},
    "include": "gen/data/Source/D2Common/DATATBLS/LvlTbls.inc",
    "lang": "cpp",
-   "state": "included"
+   "state": "included",
+   "sourced": 2
   },
   "Source/D2Common/UNITS/Units.cpp": {
    "bytes": 1562,
@@ -2794,22 +2793,21 @@
    "state": "included"
   },
   "Source/D2Common/INVENTORY/Inventory.cpp": {
-   "bytes": 3842,
-   "definitions": 11,
+   "bytes": 3706,
+   "definitions": 8,
    "externs": [],
    "fn_types": {},
    "include": "gen/data/Source/D2Common/INVENTORY/Inventory.inc",
    "lang": "cpp",
-   "state": "included"
+   "state": "included",
+   "sourced": 3
   },
   "Source/D2Common/Unknown_006647C0.cpp": {
-   "bytes": 412,
-   "definitions": 12,
-   "externs": [],
-   "fn_types": {},
-   "include": "gen/data/Source/D2Common/Unknown_006647C0.inc",
+   "bytes": 0,
+   "definitions": 0,
    "lang": "cpp",
-   "state": "included"
+   "state": "sourced",
+   "sourced": 12
   },
   "Source/D2Common/Monsters/MONSTERS.CPP": {
    "bytes": 92,
@@ -2913,13 +2911,11 @@
    "state": "included"
   },
   "Source/D2Common/Waypoint/Waypoint.cpp": {
-   "bytes": 452,
-   "definitions": 2,
-   "externs": [],
-   "fn_types": {},
-   "include": "gen/data/Source/D2Common/Waypoint/Waypoint.inc",
+   "bytes": 0,
+   "definitions": 0,
    "lang": "cpp",
-   "state": "included"
+   "state": "sourced",
+   "sourced": 2
   },
   "Source/D2Common/DATATBLS/MissileTbls.cpp": {
    "bytes": 1665,
@@ -3001,16 +2997,11 @@
    "state": "included"
   },
   "Source/D2Common/DRLG/Maze.cpp": {
-   "bytes": 3820,
-   "definitions": 57,
-   "externs": [
-    "extern \"C\" void __cdecl sub_00672460(); // 0x00672460",
-    "extern \"C\" void __cdecl sub_006724A0(); // 0x006724A0"
-   ],
-   "fn_types": {},
-   "include": "gen/data/Source/D2Common/DRLG/Maze.inc",
+   "bytes": 0,
+   "definitions": 0,
    "lang": "cpp",
-   "state": "included"
+   "state": "sourced",
+   "sourced": 57
   },
   "Source/D2Common/Unknown_00674040.cpp": {
    "bytes": 32,
@@ -3085,13 +3076,11 @@
    "state": "included"
   },
   "Source/D2Common/Unknown_00681490.cpp": {
-   "bytes": 24,
-   "definitions": 3,
-   "externs": [],
-   "fn_types": {},
-   "include": "gen/data/Source/D2Common/Unknown_00681490.inc",
+   "bytes": 0,
+   "definitions": 0,
    "lang": "cpp",
-   "state": "included"
+   "state": "sourced",
+   "sourced": 3
   },
   "Source/Fog/Src/QServer/QServer.cpp": {
    "bytes": 0,
@@ -3564,13 +3553,11 @@
    "state": "included"
   },
   "Source/D2Common/DRLG/OutSiege.cpp": {
-   "bytes": 156,
-   "definitions": 2,
-   "externs": [],
-   "fn_types": {},
-   "include": "gen/data/Source/D2Common/DRLG/OutSiege.inc",
+   "bytes": 0,
+   "definitions": 0,
    "lang": "cpp",
-   "state": "included"
+   "state": "sourced",
+   "sourced": 2
   },
   "Source/D2Common/PATH/IDAStar.cpp": {
    "bytes": 192,
@@ -80632,39 +80619,67 @@
   },
   {
    "alias": false,
-   "cname": "gData_007455C0",
+   "cname": null,
    "declared": true,
-   "decorated": "?gabDirection64To16@@3PAEA",
+   "decorated": null,
    "file": "Source/D2Common/INVENTORY/Inventory.cpp",
-   "form": "bytes",
-   "fwd": "extern \"C\" struct d2data_007455C0_t gData_007455C0; // 0x007455C0",
-   "head": "extern \"C\" struct d2data_007455C0_t gData_007455C0 = ",
+   "form": "declared",
+   "fwd": null,
+   "head": "extern unsigned char gabDirection64To16[64] = ",
    "name": "gabDirection64To16",
    "pointers": [],
    "region": "data",
    "size": 64,
-   "struct": "#pragma pack(push, 1)\nstruct d2data_007455C0_t\n{\n    unsigned char b0[64];\n};\n#pragma pack(pop)",
-   "tail": "; // 0x007455C0\n#pragma comment(linker, \"/alternatename:?gabDirection64To16@@3PAEA=_gData_007455C0\")",
-   "va": "0x007455C0"
+   "struct": null,
+   "tail": "; // 0x007455C0",
+   "va": "0x007455C0",
+   "type": "unsigned char",
+   "stars": 0,
+   "model": {
+    "k": "arr",
+    "n": 64,
+    "size": 64,
+    "elem": {
+     "k": "prim",
+     "kind": "u",
+     "name": "unsigned char",
+     "size": 1
+    }
+   },
+   "fill": 64,
+   "sourced": true
   },
   {
-   "alias": true,
-   "cname": "gData_00745640",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "?gabDirection8To64@@3PAEA",
+   "decorated": null,
    "file": "Source/D2Common/INVENTORY/Inventory.cpp",
-   "form": "bytes",
-   "fwd": "extern \"C\" struct d2data_00745640_t gData_00745640; // 0x00745640",
-   "head": "extern \"C\" struct d2data_00745640_t gData_00745640 = ",
+   "form": "declared",
+   "fwd": null,
+   "head": "extern unsigned char gabDirection8To64[8] = ",
    "name": "gabDirection8To64",
    "pointers": [],
    "region": "data",
    "size": 8,
    "stars": 0,
-   "struct": "#pragma pack(push, 1)\nstruct d2data_00745640_t\n{\n    unsigned char b0[8];\n};\n#pragma pack(pop)",
-   "tail": "; // 0x00745640\n#pragma comment(linker, \"/alternatename:?gabDirection8To64@@3PAEA=_gData_00745640\")",
+   "struct": null,
+   "tail": "; // 0x00745640",
    "type": "unsigned char",
-   "va": "0x00745640"
+   "va": "0x00745640",
+   "model": {
+    "k": "arr",
+    "n": 8,
+    "size": 8,
+    "elem": {
+     "k": "prim",
+     "kind": "u",
+     "name": "unsigned char",
+     "size": 1
+    }
+   },
+   "fill": 8,
+   "sourced": true
   },
   {
    "alias": false,
@@ -106925,7 +106940,8 @@
    "struct": null,
    "tail": "; // 0x007443E4",
    "type": "int",
-   "va": "0x007443E4"
+   "va": "0x007443E4",
+   "sourced": true
   },
   {
    "alias": false,
@@ -107017,7 +107033,8 @@
    "struct": null,
    "tail": "; // 0x007443F0",
    "type": "D2EnvironmentCycleStrc",
-   "va": "0x007443F0"
+   "va": "0x007443F0",
+   "sourced": true
   },
   {
    "alias": false,
@@ -107109,61 +107126,175 @@
    "struct": null,
    "tail": "; // 0x00744438",
    "type": "D2EnvironmentCycleStrc",
-   "va": "0x00744438"
+   "va": "0x00744438",
+   "sourced": true
   },
   {
-   "alias": true,
-   "cname": "gData_00744480",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "?gEclipseEnvironmentCycle@@3PAUD2EnvironmentCycleStrc@@A",
+   "decorated": null,
    "file": "Source/D2Common/ENVIRONMENT/Env.cpp",
-   "fill": 11,
-   "form": "bytes",
-   "fwd": "extern \"C\" struct d2data_00744480_t gData_00744480; // 0x00744480",
-   "head": "extern \"C\" struct d2data_00744480_t gData_00744480 = ",
+   "fill": 6,
+   "form": "declared",
+   "fwd": null,
+   "head": "extern D2EnvironmentCycleStrc gEclipseEnvironmentCycle[6] = ",
    "name": "gEclipseEnvironmentCycle",
    "pointers": [],
    "region": "data",
    "size": 72,
    "stars": 0,
-   "struct": "#pragma pack(push, 1)\nstruct d2data_00744480_t\n{\n    unsigned char b0[72];\n};\n#pragma pack(pop)",
-   "tail": "; // 0x00744480\n#pragma comment(linker, \"/alternatename:?gEclipseEnvironmentCycle@@3PAUD2EnvironmentCycleStrc@@A=_gData_00744480\")",
+   "struct": null,
+   "tail": "; // 0x00744480",
    "type": "D2EnvironmentCycleStrc",
-   "va": "0x00744480"
+   "va": "0x00744480",
+   "model": {
+    "k": "arr",
+    "n": 6,
+    "size": 72,
+    "elem": {
+     "k": "struct",
+     "name": "D2EnvironmentCycleStrc",
+     "size": 12,
+     "members": [
+      [
+       "nTicksBegin",
+       0,
+       {
+        "k": "prim",
+        "kind": "s",
+        "name": "int",
+        "size": 4
+       }
+      ],
+      [
+       "nPeriodOfDay",
+       4,
+       {
+        "k": "prim",
+        "kind": "s",
+        "name": "int",
+        "size": 4
+       }
+      ],
+      [
+       "nRed",
+       8,
+       {
+        "k": "prim",
+        "kind": "u",
+        "name": "unsigned char",
+        "size": 1
+       }
+      ],
+      [
+       "nGreen",
+       9,
+       {
+        "k": "prim",
+        "kind": "u",
+        "name": "unsigned char",
+        "size": 1
+       }
+      ],
+      [
+       "nBlue",
+       10,
+       {
+        "k": "prim",
+        "kind": "u",
+        "name": "unsigned char",
+        "size": 1
+       }
+      ],
+      [
+       "unk0x0B",
+       11,
+       {
+        "k": "prim",
+        "kind": "u",
+        "name": "unsigned char",
+        "size": 1
+       }
+      ]
+     ]
+    }
+   },
+   "sourced": true
   },
   {
    "alias": false,
-   "cname": "gData_006E7D50",
+   "cname": null,
    "declared": true,
-   "decorated": "?gszAutomapLevelNames@@3QAY0BA@$$CBDA",
+   "decorated": null,
    "file": "Source/D2Common/DATATBLS/LvlTbls.cpp",
-   "form": "bytes",
-   "fwd": "extern \"C\" const struct d2data_006E7D50_t gData_006E7D50; // 0x006E7D50",
-   "head": "extern \"C\" const struct d2data_006E7D50_t gData_006E7D50 = ",
+   "form": "declared",
+   "fwd": null,
+   "head": "extern const char gszAutomapLevelNames[36][16] = ",
    "name": "gszAutomapLevelNames",
    "pointers": [],
    "region": "rdata",
    "size": 576,
-   "struct": "#pragma pack(push, 1)\nstruct d2data_006E7D50_t\n{\n    unsigned char b0[576];\n};\n#pragma pack(pop)",
-   "tail": "; // 0x006E7D50\n#pragma comment(linker, \"/alternatename:?gszAutomapLevelNames@@3QAY0BA@$$CBDA=_gData_006E7D50\")",
-   "va": "0x006E7D50"
+   "struct": null,
+   "tail": "; // 0x006E7D50",
+   "va": "0x006E7D50",
+   "type": "char",
+   "stars": 0,
+   "model": {
+    "k": "arr",
+    "n": 36,
+    "size": 576,
+    "elem": {
+     "k": "arr",
+     "n": 16,
+     "size": 16,
+     "elem": {
+      "k": "prim",
+      "kind": "c",
+      "name": "char",
+      "size": 1
+     }
+    }
+   },
+   "fill": 36,
+   "sourced": true
   },
   {
    "alias": false,
-   "cname": "gData_006E7F90",
+   "cname": null,
    "declared": true,
-   "decorated": "?gszAutomapTileNames@@3QAY07$$CBDA",
+   "decorated": null,
    "file": "Source/D2Common/DATATBLS/LvlTbls.cpp",
-   "form": "bytes",
-   "fwd": "extern \"C\" const struct d2data_006E7F90_t gData_006E7F90; // 0x006E7F90",
-   "head": "extern \"C\" const struct d2data_006E7F90_t gData_006E7F90 = ",
+   "form": "declared",
+   "fwd": null,
+   "head": "extern const char gszAutomapTileNames[20][8] = ",
    "name": "gszAutomapTileNames",
    "pointers": [],
    "region": "rdata",
    "size": 160,
-   "struct": "#pragma pack(push, 1)\nstruct d2data_006E7F90_t\n{\n    unsigned char b0[160];\n};\n#pragma pack(pop)",
-   "tail": "; // 0x006E7F90\n#pragma comment(linker, \"/alternatename:?gszAutomapTileNames@@3QAY07$$CBDA=_gData_006E7F90\")",
-   "va": "0x006E7F90"
+   "struct": null,
+   "tail": "; // 0x006E7F90",
+   "va": "0x006E7F90",
+   "type": "char",
+   "stars": 0,
+   "model": {
+    "k": "arr",
+    "n": 20,
+    "size": 160,
+    "elem": {
+     "k": "arr",
+     "n": 8,
+     "size": 8,
+     "elem": {
+      "k": "prim",
+      "kind": "c",
+      "name": "char",
+      "size": 1
+     }
+    }
+   },
+   "fill": 20,
+   "sourced": true
   },
   {
    "alias": false,
@@ -111843,20 +111974,35 @@
   },
   {
    "alias": false,
-   "cname": "gData_00745600",
+   "cname": null,
    "declared": true,
-   "decorated": "?gabDirection64To8@@3PAEA",
+   "decorated": null,
    "file": "Source/D2Common/INVENTORY/Inventory.cpp",
-   "form": "bytes",
-   "fwd": "extern \"C\" struct d2data_00745600_t gData_00745600; // 0x00745600",
-   "head": "extern \"C\" struct d2data_00745600_t gData_00745600 = ",
+   "form": "declared",
+   "fwd": null,
+   "head": "extern unsigned char gabDirection64To8[64] = ",
    "name": "gabDirection64To8",
    "pointers": [],
    "region": "data",
    "size": 64,
-   "struct": "#pragma pack(push, 1)\nstruct d2data_00745600_t\n{\n    unsigned char b0[64];\n};\n#pragma pack(pop)",
-   "tail": "; // 0x00745600\n#pragma comment(linker, \"/alternatename:?gabDirection64To8@@3PAEA=_gData_00745600\")",
-   "va": "0x00745600"
+   "struct": null,
+   "tail": "; // 0x00745600",
+   "va": "0x00745600",
+   "type": "unsigned char",
+   "stars": 0,
+   "model": {
+    "k": "arr",
+    "n": 64,
+    "size": 64,
+    "elem": {
+     "k": "prim",
+     "kind": "u",
+     "name": "unsigned char",
+     "size": 1
+    }
+   },
+   "fill": 64,
+   "sourced": true
   },
   {
    "alias": false,
@@ -111930,15 +112076,15 @@
    "va": "0x0074479C"
   },
   {
-   "alias": true,
-   "cname": "gData_006EA938",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "?gnMonStatsMissileOffsets@@3PAHA",
+   "decorated": null,
    "file": "Source/D2Common/Unknown_006647C0.cpp",
    "fill": 16,
    "form": "declared",
    "fwd": "extern \"C\" const int gData_006EA938[16]; // 0x006EA938",
-   "head": "extern \"C\" const int gData_006EA938[16] = ",
+   "head": "extern const int gnMonStatsMissileOffsets[16] = ",
    "model": {
     "elem": {
      "k": "prim",
@@ -111956,128 +112102,234 @@
    "size": 64,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006EA938\n#pragma comment(linker, \"/alternatename:?gnMonStatsMissileOffsets@@3PAHA=_gData_006EA938\")",
+   "tail": "; // 0x006EA938",
    "type": "int",
-   "va": "0x006EA938"
+   "va": "0x006EA938",
+   "sourced": true
   },
   {
    "alias": false,
-   "cname": "gdwSkeletonHeadCodes",
-   "declared": false,
+   "cname": null,
+   "declared": true,
    "decorated": null,
    "file": "Source/D2Common/Unknown_006647C0.cpp",
-   "form": "bytes",
-   "fwd": "extern \"C\" struct d2data_007488FC_t gdwSkeletonHeadCodes; // 0x007488FC",
-   "head": "extern \"C\" struct d2data_007488FC_t gdwSkeletonHeadCodes = ",
+   "form": "declared",
+   "fwd": null,
+   "head": "extern unsigned int gdwSkeletonHeadCodes[7] = ",
    "name": "gdwSkeletonHeadCodes",
    "pointers": [],
    "region": "data",
    "size": 28,
-   "struct": "#pragma pack(push, 1)\nstruct d2data_007488FC_t\n{\n    unsigned char b0[28];\n};\n#pragma pack(pop)",
+   "struct": null,
    "tail": "; // 0x007488FC",
-   "va": "0x007488FC"
+   "va": "0x007488FC",
+   "type": "unsigned int",
+   "stars": 0,
+   "model": {
+    "k": "arr",
+    "n": 7,
+    "size": 28,
+    "elem": {
+     "k": "prim",
+     "kind": "u",
+     "name": "unsigned int",
+     "size": 4
+    }
+   },
+   "fill": 7,
+   "sourced": true
   },
   {
    "alias": false,
-   "cname": "gdwSkeletonLimbCodes",
-   "declared": false,
+   "cname": null,
+   "declared": true,
    "decorated": null,
    "file": "Source/D2Common/Unknown_006647C0.cpp",
-   "form": "bytes",
-   "fwd": "extern \"C\" struct d2data_00748918_t gdwSkeletonLimbCodes; // 0x00748918",
-   "head": "extern \"C\" struct d2data_00748918_t gdwSkeletonLimbCodes = ",
+   "form": "declared",
+   "fwd": null,
+   "head": "extern unsigned int gdwSkeletonLimbCodes[3] = ",
    "name": "gdwSkeletonLimbCodes",
    "pointers": [],
    "region": "data",
    "size": 12,
-   "struct": "#pragma pack(push, 1)\nstruct d2data_00748918_t\n{\n    unsigned char b0[12];\n};\n#pragma pack(pop)",
+   "struct": null,
    "tail": "; // 0x00748918",
-   "va": "0x00748918"
+   "va": "0x00748918",
+   "type": "unsigned int",
+   "stars": 0,
+   "model": {
+    "k": "arr",
+    "n": 3,
+    "size": 12,
+    "elem": {
+     "k": "prim",
+     "kind": "u",
+     "name": "unsigned int",
+     "size": 4
+    }
+   },
+   "fill": 3,
+   "sourced": true
   },
   {
    "alias": false,
-   "cname": "gdwSkeletonWeaponCodes",
-   "declared": false,
+   "cname": null,
+   "declared": true,
    "decorated": null,
    "file": "Source/D2Common/Unknown_006647C0.cpp",
-   "form": "bytes",
-   "fwd": "extern \"C\" struct d2data_00748924_t gdwSkeletonWeaponCodes; // 0x00748924",
-   "head": "extern \"C\" struct d2data_00748924_t gdwSkeletonWeaponCodes = ",
+   "form": "declared",
+   "fwd": null,
+   "head": "extern unsigned int gdwSkeletonWeaponCodes[10] = ",
    "name": "gdwSkeletonWeaponCodes",
    "pointers": [],
    "region": "data",
    "size": 40,
-   "struct": "#pragma pack(push, 1)\nstruct d2data_00748924_t\n{\n    unsigned char b0[40];\n};\n#pragma pack(pop)",
+   "struct": null,
    "tail": "; // 0x00748924",
-   "va": "0x00748924"
+   "va": "0x00748924",
+   "type": "unsigned int",
+   "stars": 0,
+   "model": {
+    "k": "arr",
+    "n": 10,
+    "size": 40,
+    "elem": {
+     "k": "prim",
+     "kind": "u",
+     "name": "unsigned int",
+     "size": 4
+    }
+   },
+   "fill": 10,
+   "sourced": true
   },
   {
    "alias": false,
-   "cname": "gdwSkeletonShieldCodes",
-   "declared": false,
+   "cname": null,
+   "declared": true,
    "decorated": null,
    "file": "Source/D2Common/Unknown_006647C0.cpp",
-   "form": "bytes",
-   "fwd": "extern \"C\" struct d2data_0074894C_t gdwSkeletonShieldCodes; // 0x0074894C",
-   "head": "extern \"C\" struct d2data_0074894C_t gdwSkeletonShieldCodes = ",
+   "form": "declared",
+   "fwd": null,
+   "head": "extern unsigned int gdwSkeletonShieldCodes[5] = ",
    "name": "gdwSkeletonShieldCodes",
    "pointers": [],
    "region": "data",
    "size": 20,
-   "struct": "#pragma pack(push, 1)\nstruct d2data_0074894C_t\n{\n    unsigned char b0[20];\n};\n#pragma pack(pop)",
+   "struct": null,
    "tail": "; // 0x0074894C",
-   "va": "0x0074894C"
+   "va": "0x0074894C",
+   "type": "unsigned int",
+   "stars": 0,
+   "model": {
+    "k": "arr",
+    "n": 5,
+    "size": 20,
+    "elem": {
+     "k": "prim",
+     "kind": "u",
+     "name": "unsigned int",
+     "size": 4
+    }
+   },
+   "fill": 5,
+   "sourced": true
   },
   {
    "alias": false,
-   "cname": "gdwSkeletonSpecialCodes",
-   "declared": false,
+   "cname": null,
+   "declared": true,
    "decorated": null,
    "file": "Source/D2Common/Unknown_006647C0.cpp",
-   "form": "bytes",
-   "fwd": "extern \"C\" struct d2data_00748960_t gdwSkeletonSpecialCodes; // 0x00748960",
-   "head": "extern \"C\" struct d2data_00748960_t gdwSkeletonSpecialCodes = ",
+   "form": "declared",
+   "fwd": null,
+   "head": "extern unsigned int gdwSkeletonSpecialCodes[12] = ",
    "name": "gdwSkeletonSpecialCodes",
    "pointers": [],
    "region": "data",
    "size": 48,
-   "struct": "#pragma pack(push, 1)\nstruct d2data_00748960_t\n{\n    unsigned char b0[48];\n};\n#pragma pack(pop)",
+   "struct": null,
    "tail": "; // 0x00748960",
-   "va": "0x00748960"
+   "va": "0x00748960",
+   "type": "unsigned int",
+   "stars": 0,
+   "model": {
+    "k": "arr",
+    "n": 12,
+    "size": 48,
+    "elem": {
+     "k": "prim",
+     "kind": "u",
+     "name": "unsigned int",
+     "size": 4
+    }
+   },
+   "fill": 12,
+   "sourced": true
   },
   {
    "alias": false,
-   "cname": "gdwSkeletonTorsoCodes",
-   "declared": false,
+   "cname": null,
+   "declared": true,
    "decorated": null,
    "file": "Source/D2Common/Unknown_006647C0.cpp",
-   "form": "bytes",
-   "fwd": "extern \"C\" struct d2data_00748990_t gdwSkeletonTorsoCodes; // 0x00748990",
-   "head": "extern \"C\" struct d2data_00748990_t gdwSkeletonTorsoCodes = ",
+   "form": "declared",
+   "fwd": null,
+   "head": "extern unsigned int gdwSkeletonTorsoCodes[3] = ",
    "name": "gdwSkeletonTorsoCodes",
    "pointers": [],
    "region": "data",
    "size": 12,
-   "struct": "#pragma pack(push, 1)\nstruct d2data_00748990_t\n{\n    unsigned char b0[12];\n};\n#pragma pack(pop)",
+   "struct": null,
    "tail": "; // 0x00748990",
-   "va": "0x00748990"
+   "va": "0x00748990",
+   "type": "unsigned int",
+   "stars": 0,
+   "model": {
+    "k": "arr",
+    "n": 3,
+    "size": 12,
+    "elem": {
+     "k": "prim",
+     "kind": "u",
+     "name": "unsigned int",
+     "size": 4
+    }
+   },
+   "fill": 3,
+   "sourced": true
   },
   {
    "alias": false,
-   "cname": "gdwArcherArmorCodes",
-   "declared": false,
+   "cname": null,
+   "declared": true,
    "decorated": null,
    "file": "Source/D2Common/Unknown_006647C0.cpp",
-   "form": "bytes",
-   "fwd": "extern \"C\" struct d2data_0074899C_t gdwArcherArmorCodes; // 0x0074899C",
-   "head": "extern \"C\" struct d2data_0074899C_t gdwArcherArmorCodes = ",
+   "form": "declared",
+   "fwd": null,
+   "head": "extern unsigned int gdwArcherArmorCodes[3] = ",
    "name": "gdwArcherArmorCodes",
    "pointers": [],
    "region": "data",
    "size": 12,
-   "struct": "#pragma pack(push, 1)\nstruct d2data_0074899C_t\n{\n    unsigned char b0[12];\n};\n#pragma pack(pop)",
+   "struct": null,
    "tail": "; // 0x0074899C",
-   "va": "0x0074899C"
+   "va": "0x0074899C",
+   "type": "unsigned int",
+   "stars": 0,
+   "model": {
+    "k": "arr",
+    "n": 3,
+    "size": 12,
+    "elem": {
+     "k": "prim",
+     "kind": "u",
+     "name": "unsigned int",
+     "size": 4
+    }
+   },
+   "fill": 3,
+   "sourced": true
   },
   {
    "alias": false,
@@ -112180,41 +112432,72 @@
    "struct": null,
    "tail": "; // 0x007489A8",
    "type": "unsigned int",
-   "va": "0x007489A8"
+   "va": "0x007489A8",
+   "sourced": true
   },
   {
    "alias": false,
-   "cname": "gdwArcherSpecialCodes",
-   "declared": false,
+   "cname": null,
+   "declared": true,
    "decorated": null,
    "file": "Source/D2Common/Unknown_006647C0.cpp",
-   "form": "bytes",
-   "fwd": "extern \"C\" struct d2data_007489E8_t gdwArcherSpecialCodes; // 0x007489E8",
-   "head": "extern \"C\" struct d2data_007489E8_t gdwArcherSpecialCodes = ",
+   "form": "declared",
+   "fwd": null,
+   "head": "extern unsigned int gdwArcherSpecialCodes[11] = ",
    "name": "gdwArcherSpecialCodes",
    "pointers": [],
    "region": "data",
    "size": 44,
-   "struct": "#pragma pack(push, 1)\nstruct d2data_007489E8_t\n{\n    unsigned char b0[44];\n};\n#pragma pack(pop)",
+   "struct": null,
    "tail": "; // 0x007489E8",
-   "va": "0x007489E8"
+   "va": "0x007489E8",
+   "type": "unsigned int",
+   "stars": 0,
+   "model": {
+    "k": "arr",
+    "n": 11,
+    "size": 44,
+    "elem": {
+     "k": "prim",
+     "kind": "u",
+     "name": "unsigned int",
+     "size": 4
+    }
+   },
+   "fill": 11,
+   "sourced": true
   },
   {
    "alias": false,
-   "cname": "gdwArcherBowCodes",
-   "declared": false,
+   "cname": null,
+   "declared": true,
    "decorated": null,
    "file": "Source/D2Common/Unknown_006647C0.cpp",
-   "form": "bytes",
-   "fwd": "extern \"C\" struct d2data_00748A14_t gdwArcherBowCodes; // 0x00748A14",
-   "head": "extern \"C\" struct d2data_00748A14_t gdwArcherBowCodes = ",
+   "form": "declared",
+   "fwd": null,
+   "head": "extern unsigned int gdwArcherBowCodes[1] = ",
    "name": "gdwArcherBowCodes",
    "pointers": [],
    "region": "data",
    "size": 4,
-   "struct": "#pragma pack(push, 1)\nstruct d2data_00748A14_t\n{\n    unsigned char b0[4];\n};\n#pragma pack(pop)",
+   "struct": null,
    "tail": "; // 0x00748A14",
-   "va": "0x00748A14"
+   "va": "0x00748A14",
+   "type": "unsigned int",
+   "stars": 0,
+   "model": {
+    "k": "arr",
+    "n": 1,
+    "size": 4,
+    "elem": {
+     "k": "prim",
+     "kind": "u",
+     "name": "unsigned int",
+     "size": 4
+    }
+   },
+   "fill": 1,
+   "sourced": true
   },
   {
    "alias": false,
@@ -112309,7 +112592,8 @@
    "struct": null,
    "tail": "; // 0x00748A18",
    "type": "unsigned int",
-   "va": "0x00748A18"
+   "va": "0x00748A18",
+   "sourced": true
   },
   {
    "alias": false,
@@ -119589,27 +119873,61 @@
    "struct": null,
    "tail": "; // 0x00746424",
    "type": "int",
-   "va": "0x00746424"
+   "va": "0x00746424",
+   "sourced": true
   },
   {
-   "alias": true,
-   "cname": "gData_00746428",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "_gaWaypointBits",
+   "decorated": null,
    "file": "Source/D2Common/Waypoint/Waypoint.cpp",
    "fill": 112,
-   "form": "bytes",
-   "fwd": "extern \"C\" struct d2data_00746428_t gData_00746428; // 0x00746428",
-   "head": "extern \"C\" struct d2data_00746428_t gData_00746428 = ",
+   "form": "declared",
+   "fwd": null,
+   "head": "extern \"C\" D2WaypointBitStrc gaWaypointBits[112] = ",
    "name": "gaWaypointBits",
    "pointers": [],
    "region": "data",
    "size": 448,
    "stars": 0,
-   "struct": "#pragma pack(push, 1)\nstruct d2data_00746428_t\n{\n    unsigned char b0[448];\n};\n#pragma pack(pop)",
-   "tail": "; // 0x00746428\n#pragma comment(linker, \"/alternatename:_gaWaypointBits=_gData_00746428\")",
+   "struct": null,
+   "tail": "; // 0x00746428",
    "type": "D2WaypointBitStrc",
-   "va": "0x00746428"
+   "va": "0x00746428",
+   "model": {
+    "k": "arr",
+    "n": 112,
+    "size": 448,
+    "elem": {
+     "k": "struct",
+     "name": "D2WaypointBitStrc",
+     "size": 4,
+     "members": [
+      [
+       "nIndex",
+       0,
+       {
+        "k": "prim",
+        "kind": "u",
+        "name": "unsigned short",
+        "size": 2
+       }
+      ],
+      [
+       "nMask",
+       2,
+       {
+        "k": "prim",
+        "kind": "u",
+        "name": "unsigned short",
+        "size": 2
+       }
+      ]
+     ]
+    }
+   },
+   "sourced": true
   },
   {
    "alias": false,
@@ -132328,7 +132646,8 @@
    "struct": null,
    "tail": "; // 0x006EF6D8",
    "type": "int",
-   "va": "0x006EF6D8"
+   "va": "0x006EF6D8",
+   "sourced": true
   },
   {
    "alias": false,
@@ -132363,7 +132682,8 @@
    "struct": null,
    "tail": "; // 0x006EF758",
    "type": "int",
-   "va": "0x006EF758"
+   "va": "0x006EF758",
+   "sourced": true
   },
   {
    "alias": false,
@@ -132434,7 +132754,8 @@
    "struct": null,
    "tail": "; // 0x006F00F8",
    "type": "D2MazeLevelIdStrc",
-   "va": "0x006F00F8"
+   "va": "0x006F00F8",
+   "sourced": true
   },
   {
    "alias": false,
@@ -132469,7 +132790,8 @@
    "struct": null,
    "tail": "; // 0x006EF888",
    "type": "int",
-   "va": "0x006EF888"
+   "va": "0x006EF888",
+   "sourced": true
   },
   {
    "alias": false,
@@ -132530,7 +132852,8 @@
    "struct": null,
    "tail": "; // 0x006EF828",
    "type": "D2MazeLavaSetStrc",
-   "va": "0x006EF828"
+   "va": "0x006EF828",
+   "sourced": true
   },
   {
    "alias": false,
@@ -132601,7 +132924,8 @@
    "struct": null,
    "tail": "; // 0x006EF8A8",
    "type": "D2MazeLevelIdStrc",
-   "va": "0x006EF8A8"
+   "va": "0x006EF8A8",
+   "sourced": true
   },
   {
    "alias": false,
@@ -132672,7 +132996,8 @@
    "struct": null,
    "tail": "; // 0x006EF8E8",
    "type": "D2MazeLevelIdStrc",
-   "va": "0x006EF8E8"
+   "va": "0x006EF8E8",
+   "sourced": true
   },
   {
    "alias": false,
@@ -132743,7 +133068,8 @@
    "struct": null,
    "tail": "; // 0x006EF928",
    "type": "D2MazeLevelIdStrc",
-   "va": "0x006EF928"
+   "va": "0x006EF928",
+   "sourced": true
   },
   {
    "alias": false,
@@ -132814,7 +133140,8 @@
    "struct": null,
    "tail": "; // 0x006EF968",
    "type": "D2MazeLevelIdStrc",
-   "va": "0x006EF968"
+   "va": "0x006EF968",
+   "sourced": true
   },
   {
    "alias": false,
@@ -132885,7 +133212,8 @@
    "struct": null,
    "tail": "; // 0x006EF9A8",
    "type": "D2MazeLevelIdStrc",
-   "va": "0x006EF9A8"
+   "va": "0x006EF9A8",
+   "sourced": true
   },
   {
    "alias": false,
@@ -132956,7 +133284,8 @@
    "struct": null,
    "tail": "; // 0x006EF9E8",
    "type": "D2MazeLevelIdStrc",
-   "va": "0x006EF9E8"
+   "va": "0x006EF9E8",
+   "sourced": true
   },
   {
    "alias": false,
@@ -133027,24 +133356,81 @@
    "struct": null,
    "tail": "; // 0x006EFA28",
    "type": "D2MazeLevelIdStrc",
-   "va": "0x006EFA28"
+   "va": "0x006EFA28",
+   "sourced": true
   },
   {
    "alias": false,
-   "cname": "gData_006EFA68",
-   "declared": false,
+   "cname": null,
+   "declared": true,
    "decorated": null,
    "file": "Source/D2Common/DRLG/Maze.cpp",
-   "form": "bytes",
-   "fwd": "extern \"C\" const struct d2data_006EFA68_t gData_006EFA68; // 0x006EFA68",
-   "head": "extern \"C\" const struct d2data_006EFA68_t gData_006EFA68 = ",
+   "form": "declared",
+   "fwd": null,
+   "head": "extern const D2MazeLevelIdStrc gData_006EFA68[4] = ",
    "name": "gData_006EFA68",
    "pointers": [],
    "region": "rdata",
    "size": 64,
-   "struct": "#pragma pack(push, 1)\nstruct d2data_006EFA68_t\n{\n    unsigned char b0[64];\n};\n#pragma pack(pop)",
+   "struct": null,
    "tail": "; // 0x006EFA68",
-   "va": "0x006EFA68"
+   "va": "0x006EFA68",
+   "type": "D2MazeLevelIdStrc",
+   "stars": 0,
+   "model": {
+    "k": "arr",
+    "n": 4,
+    "size": 64,
+    "elem": {
+     "k": "struct",
+     "name": "D2MazeLevelIdStrc",
+     "size": 16,
+     "members": [
+      [
+       "nLevelPrestId1",
+       0,
+       {
+        "k": "prim",
+        "kind": "s",
+        "name": "int",
+        "size": 4
+       }
+      ],
+      [
+       "nLevelPrestId2",
+       4,
+       {
+        "k": "prim",
+        "kind": "s",
+        "name": "int",
+        "size": 4
+       }
+      ],
+      [
+       "nPickedFile",
+       8,
+       {
+        "k": "prim",
+        "kind": "s",
+        "name": "int",
+        "size": 4
+       }
+      ],
+      [
+       "nDirection",
+       12,
+       {
+        "k": "prim",
+        "kind": "s",
+        "name": "int",
+        "size": 4
+       }
+      ]
+     ]
+    }
+   },
+   "fill": 4,
+   "sourced": true
   },
   {
    "alias": false,
@@ -133115,7 +133501,8 @@
    "struct": null,
    "tail": "; // 0x006EFAA8",
    "type": "D2MazeLevelIdStrc",
-   "va": "0x006EFAA8"
+   "va": "0x006EFAA8",
+   "sourced": true
   },
   {
    "alias": false,
@@ -133186,7 +133573,8 @@
    "struct": null,
    "tail": "; // 0x006EFAE8",
    "type": "D2MazeLevelIdStrc",
-   "va": "0x006EFAE8"
+   "va": "0x006EFAE8",
+   "sourced": true
   },
   {
    "alias": false,
@@ -133257,7 +133645,8 @@
    "struct": null,
    "tail": "; // 0x006EFB28",
    "type": "D2MazeLevelIdStrc",
-   "va": "0x006EFB28"
+   "va": "0x006EFB28",
+   "sourced": true
   },
   {
    "alias": false,
@@ -133328,7 +133717,8 @@
    "struct": null,
    "tail": "; // 0x006EFB68",
    "type": "D2MazeLevelIdStrc",
-   "va": "0x006EFB68"
+   "va": "0x006EFB68",
+   "sourced": true
   },
   {
    "alias": false,
@@ -133399,7 +133789,8 @@
    "struct": null,
    "tail": "; // 0x006EFBA8",
    "type": "D2MazeLevelIdStrc",
-   "va": "0x006EFBA8"
+   "va": "0x006EFBA8",
+   "sourced": true
   },
   {
    "alias": false,
@@ -133470,7 +133861,8 @@
    "struct": null,
    "tail": "; // 0x006EFBE8",
    "type": "D2MazeLevelIdStrc",
-   "va": "0x006EFBE8"
+   "va": "0x006EFBE8",
+   "sourced": true
   },
   {
    "alias": false,
@@ -133541,7 +133933,8 @@
    "struct": null,
    "tail": "; // 0x006EFC28",
    "type": "D2MazeLevelIdStrc",
-   "va": "0x006EFC28"
+   "va": "0x006EFC28",
+   "sourced": true
   },
   {
    "alias": false,
@@ -133612,7 +134005,8 @@
    "struct": null,
    "tail": "; // 0x006EFC68",
    "type": "D2MazeLevelIdStrc",
-   "va": "0x006EFC68"
+   "va": "0x006EFC68",
+   "sourced": true
   },
   {
    "alias": false,
@@ -133683,7 +134077,8 @@
    "struct": null,
    "tail": "; // 0x006EFCA8",
    "type": "D2MazeLevelIdStrc",
-   "va": "0x006EFCA8"
+   "va": "0x006EFCA8",
+   "sourced": true
   },
   {
    "alias": false,
@@ -133754,7 +134149,8 @@
    "struct": null,
    "tail": "; // 0x006EFE28",
    "type": "D2MazeLevelIdStrc",
-   "va": "0x006EFE28"
+   "va": "0x006EFE28",
+   "sourced": true
   },
   {
    "alias": false,
@@ -133825,7 +134221,8 @@
    "struct": null,
    "tail": "; // 0x006EFE68",
    "type": "D2MazeLevelIdStrc",
-   "va": "0x006EFE68"
+   "va": "0x006EFE68",
+   "sourced": true
   },
   {
    "alias": false,
@@ -133896,7 +134293,8 @@
    "struct": null,
    "tail": "; // 0x006EFEA8",
    "type": "D2MazeLevelIdStrc",
-   "va": "0x006EFEA8"
+   "va": "0x006EFEA8",
+   "sourced": true
   },
   {
    "alias": false,
@@ -133967,7 +134365,8 @@
    "struct": null,
    "tail": "; // 0x006EFEE8",
    "type": "D2MazeLevelIdStrc",
-   "va": "0x006EFEE8"
+   "va": "0x006EFEE8",
+   "sourced": true
   },
   {
    "alias": false,
@@ -134038,7 +134437,8 @@
    "struct": null,
    "tail": "; // 0x006EFF28",
    "type": "D2MazeLevelIdStrc",
-   "va": "0x006EFF28"
+   "va": "0x006EFF28",
+   "sourced": true
   },
   {
    "alias": false,
@@ -134109,7 +134509,8 @@
    "struct": null,
    "tail": "; // 0x006EFF68",
    "type": "D2MazeLevelIdStrc",
-   "va": "0x006EFF68"
+   "va": "0x006EFF68",
+   "sourced": true
   },
   {
    "alias": false,
@@ -134180,7 +134581,8 @@
    "struct": null,
    "tail": "; // 0x006EFFA8",
    "type": "D2MazeLevelIdStrc",
-   "va": "0x006EFFA8"
+   "va": "0x006EFFA8",
+   "sourced": true
   },
   {
    "alias": false,
@@ -134251,7 +134653,8 @@
    "struct": null,
    "tail": "; // 0x006EFFE8",
    "type": "D2MazeLevelIdStrc",
-   "va": "0x006EFFE8"
+   "va": "0x006EFFE8",
+   "sourced": true
   },
   {
    "alias": false,
@@ -134322,7 +134725,8 @@
    "struct": null,
    "tail": "; // 0x006F0028",
    "type": "D2MazeLevelIdStrc",
-   "va": "0x006F0028"
+   "va": "0x006F0028",
+   "sourced": true
   },
   {
    "alias": false,
@@ -134393,7 +134797,8 @@
    "struct": null,
    "tail": "; // 0x006F0068",
    "type": "D2MazeLevelIdStrc",
-   "va": "0x006F0068"
+   "va": "0x006F0068",
+   "sourced": true
   },
   {
    "alias": false,
@@ -134464,7 +134869,8 @@
    "struct": null,
    "tail": "; // 0x006F0138",
    "type": "D2MazeLevelIdStrc",
-   "va": "0x006F0138"
+   "va": "0x006F0138",
+   "sourced": true
   },
   {
    "alias": false,
@@ -134535,7 +134941,8 @@
    "struct": null,
    "tail": "; // 0x006F0178",
    "type": "D2MazeLevelIdStrc",
-   "va": "0x006F0178"
+   "va": "0x006F0178",
+   "sourced": true
   },
   {
    "alias": false,
@@ -134606,7 +135013,8 @@
    "struct": null,
    "tail": "; // 0x006F01B8",
    "type": "D2MazeLevelIdStrc",
-   "va": "0x006F01B8"
+   "va": "0x006F01B8",
+   "sourced": true
   },
   {
    "alias": false,
@@ -134677,7 +135085,8 @@
    "struct": null,
    "tail": "; // 0x006F01F8",
    "type": "D2MazeLevelIdStrc",
-   "va": "0x006F01F8"
+   "va": "0x006F01F8",
+   "sourced": true
   },
   {
    "alias": false,
@@ -134748,7 +135157,8 @@
    "struct": null,
    "tail": "; // 0x006F0238",
    "type": "D2MazeLevelIdStrc",
-   "va": "0x006F0238"
+   "va": "0x006F0238",
+   "sourced": true
   },
   {
    "alias": false,
@@ -134819,7 +135229,8 @@
    "struct": null,
    "tail": "; // 0x006F0278",
    "type": "D2MazeLevelIdStrc",
-   "va": "0x006F0278"
+   "va": "0x006F0278",
+   "sourced": true
   },
   {
    "alias": false,
@@ -134890,24 +135301,81 @@
    "struct": null,
    "tail": "; // 0x006F02B8",
    "type": "D2MazeLevelIdStrc",
-   "va": "0x006F02B8"
+   "va": "0x006F02B8",
+   "sourced": true
   },
   {
    "alias": false,
-   "cname": "gData_006F02F8",
+   "cname": null,
    "declared": true,
-   "decorated": "?gnAct5TemplePrevIds@@3QBUD2MazeLevelIdStrc@@B",
+   "decorated": null,
    "file": "Source/D2Common/DRLG/Maze.cpp",
-   "form": "bytes",
-   "fwd": "extern \"C\" const struct d2data_006F02F8_t gData_006F02F8; // 0x006F02F8",
-   "head": "extern \"C\" const struct d2data_006F02F8_t gData_006F02F8 = ",
+   "form": "declared",
+   "fwd": null,
+   "head": "extern const D2MazeLevelIdStrc gnAct5TemplePrevIds[3] = ",
    "name": "gnAct5TemplePrevIds",
    "pointers": [],
    "region": "rdata",
    "size": 48,
-   "struct": "#pragma pack(push, 1)\nstruct d2data_006F02F8_t\n{\n    unsigned char b0[48];\n};\n#pragma pack(pop)",
-   "tail": "; // 0x006F02F8\n#pragma comment(linker, \"/alternatename:?gnAct5TemplePrevIds@@3QBUD2MazeLevelIdStrc@@B=_gData_006F02F8\")",
-   "va": "0x006F02F8"
+   "struct": null,
+   "tail": "; // 0x006F02F8",
+   "va": "0x006F02F8",
+   "type": "D2MazeLevelIdStrc",
+   "stars": 0,
+   "model": {
+    "k": "arr",
+    "n": 3,
+    "size": 48,
+    "elem": {
+     "k": "struct",
+     "name": "D2MazeLevelIdStrc",
+     "size": 16,
+     "members": [
+      [
+       "nLevelPrestId1",
+       0,
+       {
+        "k": "prim",
+        "kind": "s",
+        "name": "int",
+        "size": 4
+       }
+      ],
+      [
+       "nLevelPrestId2",
+       4,
+       {
+        "k": "prim",
+        "kind": "s",
+        "name": "int",
+        "size": 4
+       }
+      ],
+      [
+       "nPickedFile",
+       8,
+       {
+        "k": "prim",
+        "kind": "s",
+        "name": "int",
+        "size": 4
+       }
+      ],
+      [
+       "nDirection",
+       12,
+       {
+        "k": "prim",
+        "kind": "s",
+        "name": "int",
+        "size": 4
+       }
+      ]
+     ]
+    }
+   },
+   "fill": 3,
+   "sourced": true
   },
   {
    "alias": false,
@@ -134978,7 +135446,8 @@
    "struct": null,
    "tail": "; // 0x006F0328",
    "type": "D2MazeLevelIdStrc",
-   "va": "0x006F0328"
+   "va": "0x006F0328",
+   "sourced": true
   },
   {
    "alias": false,
@@ -135049,7 +135518,8 @@
    "struct": null,
    "tail": "; // 0x006F0368",
    "type": "D2MazeLevelIdStrc",
-   "va": "0x006F0368"
+   "va": "0x006F0368",
+   "sourced": true
   },
   {
    "alias": false,
@@ -135120,7 +135590,8 @@
    "struct": null,
    "tail": "; // 0x006F03A8",
    "type": "D2MazeLevelIdStrc",
-   "va": "0x006F03A8"
+   "va": "0x006F03A8",
+   "sourced": true
   },
   {
    "alias": false,
@@ -135191,7 +135662,8 @@
    "struct": null,
    "tail": "; // 0x006F03E8",
    "type": "D2MazeLevelIdStrc",
-   "va": "0x006F03E8"
+   "va": "0x006F03E8",
+   "sourced": true
   },
   {
    "alias": false,
@@ -135262,7 +135734,8 @@
    "struct": null,
    "tail": "; // 0x006F0428",
    "type": "D2MazeLevelIdStrc",
-   "va": "0x006F0428"
+   "va": "0x006F0428",
+   "sourced": true
   },
   {
    "alias": false,
@@ -135333,7 +135806,8 @@
    "struct": null,
    "tail": "; // 0x006F0498",
    "type": "D2MazeLevelIdStrc",
-   "va": "0x006F0498"
+   "va": "0x006F0498",
+   "sourced": true
   },
   {
    "alias": false,
@@ -135404,7 +135878,8 @@
    "struct": null,
    "tail": "; // 0x006F04D8",
    "type": "D2MazeLevelIdStrc",
-   "va": "0x006F04D8"
+   "va": "0x006F04D8",
+   "sourced": true
   },
   {
    "alias": false,
@@ -135475,7 +135950,8 @@
    "struct": null,
    "tail": "; // 0x006F0518",
    "type": "D2MazeLevelIdStrc",
-   "va": "0x006F0518"
+   "va": "0x006F0518",
+   "sourced": true
   },
   {
    "alias": false,
@@ -135546,7 +136022,8 @@
    "struct": null,
    "tail": "; // 0x006F0558",
    "type": "D2MazeLevelIdStrc",
-   "va": "0x006F0558"
+   "va": "0x006F0558",
+   "sourced": true
   },
   {
    "alias": false,
@@ -135617,7 +136094,8 @@
    "struct": null,
    "tail": "; // 0x006F0598",
    "type": "D2MazeLevelIdStrc",
-   "va": "0x006F0598"
+   "va": "0x006F0598",
+   "sourced": true
   },
   {
    "alias": false,
@@ -135672,7 +136150,8 @@
    "struct": null,
    "tail": "; // 0x006F0468",
    "type": "D2MazeRoomFn",
-   "va": "0x006F0468"
+   "va": "0x006F0468",
+   "sourced": true
   },
   {
    "alias": false,
@@ -135743,7 +136222,8 @@
    "struct": null,
    "tail": "; // 0x006EFCE8",
    "type": "D2MazeLevelIdStrc",
-   "va": "0x006EFCE8"
+   "va": "0x006EFCE8",
+   "sourced": true
   },
   {
    "alias": false,
@@ -135814,7 +136294,8 @@
    "struct": null,
    "tail": "; // 0x006EFD28",
    "type": "D2MazeLevelIdStrc",
-   "va": "0x006EFD28"
+   "va": "0x006EFD28",
+   "sourced": true
   },
   {
    "alias": false,
@@ -135885,7 +136366,8 @@
    "struct": null,
    "tail": "; // 0x006EFD68",
    "type": "D2MazeLevelIdStrc",
-   "va": "0x006EFD68"
+   "va": "0x006EFD68",
+   "sourced": true
   },
   {
    "alias": false,
@@ -135956,7 +136438,8 @@
    "struct": null,
    "tail": "; // 0x006EFDA8",
    "type": "D2MazeLevelIdStrc",
-   "va": "0x006EFDA8"
+   "va": "0x006EFDA8",
+   "sourced": true
   },
   {
    "alias": false,
@@ -136027,7 +136510,8 @@
    "struct": null,
    "tail": "; // 0x006EFDE8",
    "type": "D2MazeLevelIdStrc",
-   "va": "0x006EFDE8"
+   "va": "0x006EFDE8",
+   "sourced": true
   },
   {
    "alias": false,
@@ -136099,7 +136583,8 @@
    "tail": "; // 0x006F0474",
    "type": "D2MazeLevelIdStrc",
    "va": "0x006F0474",
-   "zero_tail": 4
+   "zero_tail": 4,
+   "sourced": true
   },
   {
    "alias": true,
@@ -137853,24 +138338,61 @@
    "struct": null,
    "tail": "; // 0x006F1F9C",
    "type": "D2DrlgOutSiegeInitStrc",
-   "va": "0x006F1F9C"
+   "va": "0x006F1F9C",
+   "sourced": true
   },
   {
-   "alias": true,
-   "cname": "gData_006F1FD8",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "?gaAct5WallSteps@@3QBUD2CoordStrc@@B",
+   "decorated": null,
    "file": "Source/D2Common/DRLG/OutSiege.cpp",
-   "form": "bytes",
-   "fwd": "extern \"C\" const struct d2data_006F1FD8_t gData_006F1FD8; // 0x006F1FD8",
-   "head": "extern \"C\" const struct d2data_006F1FD8_t gData_006F1FD8 = ",
+   "form": "declared",
+   "fwd": null,
+   "head": "extern const D2CoordStrc gaAct5WallSteps[12] = ",
    "name": "gaAct5WallSteps",
    "pointers": [],
    "region": "rdata",
    "size": 96,
-   "struct": "#pragma pack(push, 1)\nstruct d2data_006F1FD8_t\n{\n    unsigned char b0[96];\n};\n#pragma pack(pop)",
-   "tail": "; // 0x006F1FD8\n#pragma comment(linker, \"/alternatename:?gaAct5WallSteps@@3QBUD2CoordStrc@@B=_gData_006F1FD8\")",
-   "va": "0x006F1FD8"
+   "struct": null,
+   "tail": "; // 0x006F1FD8",
+   "va": "0x006F1FD8",
+   "type": "D2CoordStrc",
+   "stars": 0,
+   "model": {
+    "k": "arr",
+    "n": 12,
+    "size": 96,
+    "elem": {
+     "k": "struct",
+     "name": "D2CoordStrc",
+     "size": 8,
+     "members": [
+      [
+       "nX",
+       0,
+       {
+        "k": "prim",
+        "kind": "s",
+        "name": "int",
+        "size": 4
+       }
+      ],
+      [
+       "nY",
+       4,
+       {
+        "k": "prim",
+        "kind": "s",
+        "name": "int",
+        "size": 4
+       }
+      ]
+     ]
+    }
+   },
+   "fill": 12,
+   "sourced": true
   },
   {
    "alias": false,
@@ -138263,41 +138785,72 @@
    "struct": null,
    "tail": "; // 0x006F2840",
    "type": "unsigned char",
-   "va": "0x006F2840"
+   "va": "0x006F2840",
+   "sourced": true
   },
   {
-   "alias": true,
-   "cname": "gData_006F2850",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "?gPathStepY@@3QBDB",
+   "decorated": null,
    "file": "Source/D2Common/Unknown_00681490.cpp",
-   "form": "bytes",
-   "fwd": "extern \"C\" const struct d2data_006F2850_t gData_006F2850; // 0x006F2850",
-   "head": "extern \"C\" const struct d2data_006F2850_t gData_006F2850 = ",
+   "form": "declared",
+   "fwd": null,
+   "head": "extern const char gPathStepY[4] = ",
    "name": "gPathStepY",
    "pointers": [],
    "region": "rdata",
    "size": 4,
-   "struct": "#pragma pack(push, 1)\nstruct d2data_006F2850_t\n{\n    unsigned char b0[4];\n};\n#pragma pack(pop)",
-   "tail": "; // 0x006F2850\n#pragma comment(linker, \"/alternatename:?gPathStepY@@3QBDB=_gData_006F2850\")",
-   "va": "0x006F2850"
+   "struct": null,
+   "tail": "; // 0x006F2850",
+   "va": "0x006F2850",
+   "type": "char",
+   "stars": 0,
+   "model": {
+    "k": "arr",
+    "n": 4,
+    "size": 4,
+    "elem": {
+     "k": "prim",
+     "kind": "c",
+     "name": "char",
+     "size": 1
+    }
+   },
+   "fill": 4,
+   "sourced": true
   },
   {
-   "alias": true,
-   "cname": "gData_006F2854",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "?gPathStepX@@3QBDB",
+   "decorated": null,
    "file": "Source/D2Common/Unknown_00681490.cpp",
-   "form": "bytes",
-   "fwd": "extern \"C\" const struct d2data_006F2854_t gData_006F2854; // 0x006F2854",
-   "head": "extern \"C\" const struct d2data_006F2854_t gData_006F2854 = ",
+   "form": "declared",
+   "fwd": null,
+   "head": "extern const char gPathStepX[4] = ",
    "name": "gPathStepX",
    "pointers": [],
    "region": "rdata",
    "size": 4,
-   "struct": "#pragma pack(push, 1)\nstruct d2data_006F2854_t\n{\n    unsigned char b0[4];\n};\n#pragma pack(pop)",
-   "tail": "; // 0x006F2854\n#pragma comment(linker, \"/alternatename:?gPathStepX@@3QBDB=_gData_006F2854\")",
-   "va": "0x006F2854"
+   "struct": null,
+   "tail": "; // 0x006F2854",
+   "va": "0x006F2854",
+   "type": "char",
+   "stars": 0,
+   "model": {
+    "k": "arr",
+    "n": 4,
+    "size": 4,
+    "elem": {
+     "k": "prim",
+     "kind": "c",
+     "name": "char",
+     "size": 1
+    }
+   },
+   "fill": 4,
+   "sourced": true
   },
   {
    "alias": false,

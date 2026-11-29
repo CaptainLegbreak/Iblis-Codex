@@ -22,8 +22,6 @@ struct D2LvlPrestRecordStrc;
 
 struct D2DrlgOutPlaceCtxStrc;
 
-struct D2Act5CornerPresetStrc;
-
 struct D2Act5TypeRangeStrc;
 
 struct D2Act5LevelPresetStrc;
@@ -51,15 +49,6 @@ struct D2DrlgOutPlaceCtxStrc
     int (__fastcall* pfn2C)(D2DrlgLevelStrc*, int, int);
     int (__fastcall* pfn30)(D2DrlgLevelStrc*, int, int);
     void (__fastcall* pfnPlace)(D2DrlgLevelStrc*, int, int, int, int, int);
-};
-
-struct D2Act5CornerPresetStrc
-{
-    int nLevelId;
-    int nArg;
-    int f_8;
-    int nPresetTall;
-    int nPresetWide;
 };
 
 struct D2Act5TypeRangeStrc
@@ -175,7 +164,7 @@ static const int gAct4FirstPresetBase[3] = { 812, 817, 823 }; // 0x006F22B0
 
 int __fastcall DRLGOUTDOORS_GetBorderLevelPrestId(int nA, int nB, int nC);                                             // 0x006755C0
 
-static const D2Act5CornerPresetStrc gAct5CornerPresets[3] =
+extern const D2DrlgOutSiegeInitStrc gaOutSiegeCaves[3] = // 0x006F1F9C
 {
     { 112, 0, 0, 913, 914 },
     { 117, 0, 1, 983, 984 },
@@ -372,7 +361,7 @@ void __stdcall DRLGOUTSIEGE_PlaceRavineBorder(D2DrlgLevelStrc* pLevel)
     DRLGOUTDOORS_SpawnOutdoorLevelPresetEx(pLevel, 0, nBottom, bTundra ? 0x3D5 : 0x389, -1, 0);
 }
 
-static const D2CoordStrc gAct5WallSteps[12] =
+extern const D2CoordStrc gaAct5WallSteps[12] = // 0x006F1FD8
 {
     { -1, 0 }, { 0, -1 }, { 1, 0 }, { 0, 1 },
     { 0, -1 }, { 1, 0 }, { 0, 1 }, { -1, 0 },
@@ -793,5 +782,3 @@ void __fastcall DRLGOUTDOORS_InitAct4OutdoorLevel(D2DrlgLevelStrc* pLevel)
         break;
     }
 }
-
-#include "gen/data/Source/D2Common/DRLG/OutSiege.inc"
