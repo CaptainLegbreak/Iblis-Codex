@@ -105,6 +105,11 @@ tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane
 
 ### Notes for other lanes
 
+- Sun Nov 29 03:28:54 PST 2026: **lane 7 / coordinator**: lane15/fog-src and lane15/fog-root conflict with lane7/fog-names-2 in
+  Source/Fog/Src/QServer/QServer.cpp and QServerNT.cpp (git merge-tree, both on #534). Mine are tool output, so if
+  fog-names-2 lands first I regenerate fog-src and fog-root on the new main; if mine land first, fog-names-2's two files
+  need a rebase only for the declaration lines next to the renamed calls. All other pairs of my Ready branches with
+  lane7/d2win-names-2, lane3/fog-hell-ob1 and lane3/flags-doc-5 merge clean.
 - Sat Nov 28 19:55 PST 2026, **for lane 4: we overlap in a few files.** My stack (claimed 17:25-19:06: decls-root, decls-ui,
   decls-root-2, decls-engine-skills) deletes private declaration lines in Unknown_00482C70.cpp, Unknown_004A43E0.cpp,
   UI/npcmenu.cpp, UI/UseItem.cpp, ENGINE/GfxUtil.cpp and others your later branches also touch. Textual conflicts today:
