@@ -3264,13 +3264,14 @@
    "state": "included"
   },
   "Source/D2Game/MONSTER/MonsterSpawn.cpp": {
-   "bytes": 312,
-   "definitions": 5,
+   "bytes": 188,
+   "definitions": 3,
    "externs": [],
    "fn_types": {},
    "include": "gen/data/Source/D2Game/MONSTER/MonsterSpawn.inc",
    "lang": "cpp",
-   "state": "included"
+   "state": "included",
+   "sourced": 1
   },
   "Source/D2Client/UI/editbox.cpp": {
    "bytes": 0,
@@ -99417,20 +99418,61 @@
   },
   {
    "alias": false,
-   "cname": "gData_006E2CF0",
+   "cname": null,
    "declared": true,
-   "decorated": "?gaMinionSpawnOffsets@@3QAY05$$CBUD2CoordStrc@@A",
+   "decorated": null,
    "file": "Source/D2Game/MONSTER/MonsterSpawn.cpp",
-   "form": "bytes",
-   "fwd": "extern \"C\" const struct d2data_006E2CF0_t gData_006E2CF0; // 0x006E2CF0",
-   "head": "extern \"C\" const struct d2data_006E2CF0_t gData_006E2CF0 = ",
+   "form": "declared",
+   "fwd": null,
+   "head": "extern const D2CoordStrc gaMinionSpawnOffsets[2][6] = ",
    "name": "gaMinionSpawnOffsets",
    "pointers": [],
    "region": "rdata",
    "size": 96,
-   "struct": "#pragma pack(push, 1)\nstruct d2data_006E2CF0_t\n{\n    unsigned char b0[96];\n};\n#pragma pack(pop)",
-   "tail": "; // 0x006E2CF0\n#pragma comment(linker, \"/alternatename:?gaMinionSpawnOffsets@@3QAY05$$CBUD2CoordStrc@@A=_gData_006E2CF0\")",
-   "va": "0x006E2CF0"
+   "struct": null,
+   "tail": "; // 0x006E2CF0",
+   "va": "0x006E2CF0",
+   "type": "D2CoordStrc",
+   "stars": 0,
+   "model": {
+    "k": "arr",
+    "n": 2,
+    "size": 96,
+    "elem": {
+     "k": "arr",
+     "n": 6,
+     "size": 48,
+     "elem": {
+      "k": "struct",
+      "name": "D2CoordStrc",
+      "size": 8,
+      "members": [
+       [
+        "nX",
+        0,
+        {
+         "k": "prim",
+         "kind": "s",
+         "name": "int",
+         "size": 4
+        }
+       ],
+       [
+        "nY",
+        4,
+        {
+         "k": "prim",
+         "kind": "s",
+         "name": "int",
+         "size": 4
+        }
+       ]
+      ]
+     }
+    }
+   },
+   "fill": 2,
+   "sourced": true
   },
   {
    "alias": true,
