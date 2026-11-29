@@ -13294,11 +13294,6 @@
      "name": "?VIEW_GetPlayerInteractState@@YIHPAUD2UnitStrc@@@Z"
     },
     {
-     "va": "0x004804D0",
-     "length": 12,
-     "name": "?VIEW_GetPingScaled@@YAIXZ"
-    },
-    {
      "va": "0x004879D0",
      "length": 64,
      "name": "?VIEW_ResetSelectionForUnit@@YIXPAUD2UnitStrc@@@Z"
@@ -21157,6 +21152,11 @@
      "va": "0x004804A0",
      "length": 47,
      "name": "?UNITMODE_SetPathTargetPos@@YIHPAUD2UnitStrc@@HH@Z"
+    },
+    {
+     "va": "0x004804D0",
+     "length": 12,
+     "name": "?VIEW_GetPingScaled@@YAIXZ"
     },
     {
      "va": "0x004804E0",

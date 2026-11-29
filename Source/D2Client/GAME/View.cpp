@@ -1075,12 +1075,6 @@ int __fastcall VIEW_GetPlayerInteractState(D2UnitStrc* pUnit)
     return 0;
 }
 
-// 0x004804D0
-unsigned int __cdecl VIEW_GetPingScaled()
-{
-    return (sub_0044CE60_GetPing() + 0x32) >> 7;
-}
-
 // 0x004879D0
 void __fastcall VIEW_ResetSelectionForUnit(D2UnitStrc* pUnit)
 {
