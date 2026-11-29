@@ -1,0 +1,2 @@
+0x0052B5A0	SERVER_SetAddressCallback	FOG_SetAddressCallback on gpServer
+0x0052B6D0	SERVER_WaitForMessages	FOG_WaitForMessages on gpServer
