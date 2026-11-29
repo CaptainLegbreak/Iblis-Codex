@@ -686,21 +686,7 @@ struct D2FloorViewArgStrc;
 
 struct D2FloorTileViewStrc;
 
-struct D2GridLightStrc
-{
-    int bCorners;
-    int bSmall;
-    int bEffectA;
-    int bEffectB;
-    int nLimitA;
-    char pad0x14[0x8];
-    int f_1C;
-    int nMode;
-    D2GridOwnerStrc* pOwner;
-
-    void __thiscall ApplyUnitLight(D2GridUnitStrc* pUnit, int nArg, int nX, int nY, int nSubX, int nSubY); // 0x004DE410
-    void __thiscall ExtendBounds(D2GridUnitStrc* pUnit, int nSubX, int nSubY);     // 0x004DDE80
-};
+#include "D2ClientGridLight.h"
 
 
 
