@@ -9,6 +9,7 @@
 #include "D2WinTypes.h"
 
 #include "D2CmpTypes.h"
+#include "D2DrlgMaps.h"
 
 #include "D2CmpCache.h"
 
@@ -51,8 +52,6 @@ struct D2CmpCacheListEntryStrc;
 struct D2TileListHeaderStrc;
 
 struct D2CmpTileStrc;
-
-struct D2CmpTileBlockStrc;
 
 struct D2CmpTileLibraryStrc;
 

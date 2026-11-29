@@ -4,11 +4,9 @@
 
 #include "D2Check.h"
 
-struct D2CmpTileBlockStrc;
-
 struct D2FindTileNodeStrc
 {
-    D2CmpTileBlockStrc* pTile;
+    D2TileLibraryEntryStrc* pTile;
     D2FindTileNodeStrc* pNext;
 };
 

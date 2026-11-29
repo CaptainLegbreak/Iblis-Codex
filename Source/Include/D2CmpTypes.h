@@ -3,6 +3,7 @@
 
 #include "D2Check.h"
 #include "D2CelContext.h"
+#include "D2CmpTileColor.h"
 #include "D2Structs.h"
 
 struct D2CelFileStrc;
@@ -14,7 +15,7 @@ struct D2CofDataStrc;
 struct D2SpriteCacheNodeStrc;
 struct AsyncData;
 struct D2CmpGfxHashEntryStrc;
-struct D2CmpTileBlockStrc;
+struct D2TileLibraryEntryStrc;
 struct D2CmpSpriteEntryStrc;
 struct D2CmpSpriteFileStrc;
 struct D2CmpLoadDescStrc;
@@ -25,19 +26,6 @@ struct D2CmpBitCursorStrc;
 struct D2CofNodeStrc;
 struct D2CofInfoStrc;
 struct D2CofLayerStrc;
-
-struct D2CmpColorStrc
-{
-    unsigned char nRed; // 0x00
-    unsigned char nGreen; // 0x01
-    unsigned char nBlue; // 0x02
-    unsigned char nPad; // 0x03
-};
-
-struct D2CmpTileInfoStrc
-{
-    char data[25]; // 0x00
-};
 
 struct D2CmpGfxHashEntryStrc
 {
@@ -57,39 +45,6 @@ struct D2CmpGfxHashEntryStrc
     D2SpriteCacheNodeStrc* pHolder; // 0x24
     D2CmpGfxHashEntryStrc* pPrev; // 0x28
     D2CmpGfxHashEntryStrc* pNext; // 0x2C
-};
-
-struct D2CmpTileBlockStrc
-{
-    int nLightDirection; // 0x00
-    short nRoofHeight; // 0x04
-    unsigned short nMaterialFlags; // 0x06
-    int nHeight; // 0x08
-    int nWidth; // 0x0C
-    int nHeightToBottom; // 0x10
-    int nOrientation; // 0x14
-    int nIndex; // 0x18
-    int nSubIndex; // 0x1C
-    int nRarity; // 0x20
-    union
-    {
-        int nOwnerId; // 0x24
-        D2CmpColorStrc tColor; // 0x24
-    };
-    union
-    {
-        int unused0x28[7]; // 0x28
-        D2CmpTileInfoStrc tInfo; // 0x28
-    };
-    unsigned short unused0x44; // 0x44
-    unsigned char nFlags; // 0x46
-    unsigned char pad0x47; // 0x47
-    int nSubsOffset; // 0x48
-    int nSubBytes; // 0x4C
-    int nSubs; // 0x50
-    D2GlideTileStrc* pSubs; // 0x54
-    char* pName; // 0x58
-    void* pExtra; // 0x5C
 };
 
 // One cel of a cel file: its size and offsets, the block D2CMP caches its pixels in, and the coded data.
@@ -171,7 +126,7 @@ struct D2CmpTileLibraryStrc
     unsigned int dwFlags; // 0x04
     char szName[260]; // 0x08
     int nBlocks; // 0x10C
-    D2CmpTileBlockStrc* pBlocks; // 0x110
+    D2TileLibraryEntryStrc* pBlocks; // 0x110
 };
 
 struct D2CmpTileStrc
@@ -307,7 +262,6 @@ struct D2CmpFindTilesNodeStrc
 D2_CHECK_SIZE(D2CmpColorStrc, 0x4);
 D2_CHECK_SIZE(D2CmpTileInfoStrc, 0x19);
 D2_CHECK_SIZE(D2CmpGfxHashEntryStrc, 0x30);
-D2_CHECK_SIZE(D2CmpTileBlockStrc, 0x60);
 D2_CHECK_SIZE(D2CmpSpriteEntryStrc, 0xB8);
 D2_CHECK_SIZE(D2CmpSpriteFileStrc, 0x20);
 D2_CHECK_SIZE(D2CmpLoadDescStrc, 0x1C);

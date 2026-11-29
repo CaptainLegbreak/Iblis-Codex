@@ -1,6 +1,7 @@
 #include "D2CMP.h"
 #include "D2GfxTypes.h"
 #include "D2CmpTypes.h"
+#include "D2DrlgMaps.h"
 #include "D2GlideTypes.h"
 #include "FogApi.h"
 
@@ -13,8 +14,6 @@
 #define GetBValue(rgb) ((unsigned char)((rgb) >> 16))
 
 struct D2CmpColorStrc;
-
-struct D2CmpTileBlockStrc;
 
 struct D2RgbKeyStrc;
 
@@ -75,7 +74,7 @@ struct D2CmpSubTileBlockStrc
 
 
 
-void __fastcall SubTileMapBlock(D2CmpTileBlockStrc* pSrc, D2CmpTileBlockStrc* pDst, D2CmpColorStrc tColor, D2CmpMapColorFn pfnMap); // 0x0060DB60
+void __fastcall SubTileMapBlock(D2TileLibraryEntryStrc* pSrc, D2TileLibraryEntryStrc* pDst, D2CmpColorStrc tColor, D2CmpMapColorFn pfnMap); // 0x0060DB60
 
 // 0x0060D430
 unsigned char* __fastcall SubTileCompress(const unsigned char* pData, unsigned int* pSize)
@@ -440,17 +439,17 @@ void __fastcall SubTileEncodeFloor(D2GlideTileStrc* pRecord)
 }
 
 // 0x0060DB60
-void __fastcall SubTileMapBlock(D2CmpTileBlockStrc* ptTile24, D2CmpTileBlockStrc* ptTile8, D2CmpColorStrc tColor, D2CmpMapColorFn pfnQuantize)
+void __fastcall SubTileMapBlock(D2TileLibraryEntryStrc* ptTile24, D2TileLibraryEntryStrc* ptTile8, D2CmpColorStrc tColor, D2CmpMapColorFn pfnQuantize)
 {
     D2_ASSERT(ptTile24, 0x1EC);
     D2_ASSERT(ptTile8, 0x1ED);
     D2_ASSERT(pfnQuantize, 0x1EE);
-    D2_ASSERT(ptTile24->nFlags & 8, 0x1EF);
+    D2_ASSERT(ptTile24->nTileFlags & 8, 0x1EF);
 
-    for (int i = 0; i < ptTile24->nSubs; ++i)
+    for (int i = 0; i < ptTile24->nBlocks; ++i)
     {
-        D2GlideTileStrc* pDst = &ptTile8->pSubs[i];
-        const D2GlideTileStrc* pSrc = &ptTile24->pSubs[i];
+        D2GlideTileStrc* pDst = &ptTile8->pBlocks[i];
+        const D2GlideTileStrc* pSrc = &ptTile24->pBlocks[i];
 
         *pDst = *pSrc;
         pDst->pData = 0;
@@ -459,7 +458,7 @@ void __fastcall SubTileMapBlock(D2CmpTileBlockStrc* ptTile24, D2CmpTileBlockStrc
             SubTileConvertFloor24To8(tColor, pfnQuantize, pDst, pSrc);
             if (pDst->nFormat & 4)
             {
-                ptTile8->nFlags |= 0x10;
+                ptTile8->nTileFlags |= 0x10;
             }
         }
     }

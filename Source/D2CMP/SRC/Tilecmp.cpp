@@ -16,8 +16,6 @@ struct D2CmpTileStrc;
 
 struct D2CmpTileListStrc;
 
-struct D2CmpTileBlockStrc;
-
 struct D2CmpTileLibraryStrc;
 
 struct D2TileLibraryEntryStrc;
@@ -428,38 +426,38 @@ static void TileCopySubTile(D2GlideTileStrc* pSub, D2CmpTileNodeStrc* pNode)
 }
 
 // 0x00609C30
-static void __stdcall TileConvertToProjectTile(D2CmpTileStrc* pSrc, D2CmpTileBlockStrc* ptTile)
+static void __stdcall TileConvertToProjectTile(D2CmpTileStrc* pSrc, D2TileLibraryEntryStrc* ptTile)
 {
     ptTile->nLightDirection = pSrc->nLightDirection;
     ptTile->nRoofHeight = pSrc->nRoofHeight;
-    ptTile->nMaterialFlags = pSrc->nMaterialFlags;
+    ptTile->nFlags = pSrc->nMaterialFlags;
     ptTile->nWidth = pSrc->nMaxX - pSrc->nMinX;
     ptTile->nHeight = pSrc->nMinY - pSrc->nMaxY;
     ptTile->nOrientation = pSrc->nOrientation;
     ptTile->nIndex = pSrc->nIndex;
     ptTile->nSubIndex = pSrc->nSubIndex;
     ptTile->nRarity = pSrc->nRarity;
-    ptTile->nOwnerId = pSrc->nOwnerId;
-    ptTile->nSubs = pSrc->nCount;
+    ptTile->transparentColorRGB24 = pSrc->nOwnerId;
+    ptTile->nBlocks = pSrc->nCount;
     ptTile->tInfo = pSrc->tInfo;
-    const int nSize = ptTile->nSubs * sizeof(D2GlideTileStrc);
+    const int nSize = ptTile->nBlocks * sizeof(D2GlideTileStrc);
     if (nSize)
     {
-        ptTile->pSubs = (D2GlideTileStrc*)FOG_Alloc(nSize, ".\\SRC\\Tilecmp.cpp", 0x201, 0);
-        D2_ASSERT(ptTile->pSubs, 0x202);
-        memset(ptTile->pSubs, 0, nSize);
+        ptTile->pBlocks = (D2GlideTileStrc*)FOG_Alloc(nSize, ".\\SRC\\Tilecmp.cpp", 0x201, 0);
+        D2_ASSERT(ptTile->pBlocks, 0x202);
+        memset(ptTile->pBlocks, 0, nSize);
     }
     else
     {
-        ptTile->pSubs = 0;
+        ptTile->pBlocks = 0;
     }
     int i = 0;
     for (D2CmpTileNodeStrc* pNode = pSrc->pNodes; pNode; pNode = pNode->pNext)
     {
-        TileCopySubTile(&ptTile->pSubs[i], pNode);
+        TileCopySubTile(&ptTile->pBlocks[i], pNode);
         i++;
     }
-    D2_ASSERT(i == ptTile->nSubs, 0x213);
+    D2_ASSERT(i == ptTile->nBlocks, 0x213);
 }
 
 // 0x00609D60
@@ -480,9 +478,9 @@ int __stdcall TileListCreateProject(D2CmpTileListStrc* pList, D2CmpTileLibrarySt
         pLibrary->dwFlags = 1;
     }
     const int nBlocks = pList->nCount;
-    const int nSize = nBlocks * sizeof(D2CmpTileBlockStrc);
+    const int nSize = nBlocks * sizeof(D2TileLibraryEntryStrc);
     pLibrary->nBlocks = nBlocks;
-    pLibrary->pBlocks = (D2CmpTileBlockStrc*)FOG_Alloc(nSize, ".\\SRC\\Tilecmp.cpp", 0x238, 0);
+    pLibrary->pBlocks = (D2TileLibraryEntryStrc*)FOG_Alloc(nSize, ".\\SRC\\Tilecmp.cpp", 0x238, 0);
     D2_ASSERT(pLibrary->pBlocks, 0x239);
     memset(pLibrary->pBlocks, 0, nSize);
     int i = 0;
@@ -511,19 +509,19 @@ void __stdcall TileProjectDestroy(D2CmpTileLibraryStrc* pLibrary, int bKeep)
     D2_ASSERT(!(pLibrary->dwFlags & 8), 0x267);
     for (int i = 0; i < pLibrary->nBlocks; i++)
     {
-        D2CmpTileBlockStrc* pBlock = &pLibrary->pBlocks[i];
-        for (int j = 0; j < pBlock->nSubs; j++)
+        D2TileLibraryEntryStrc* pBlock = &pLibrary->pBlocks[i];
+        for (int j = 0; j < pBlock->nBlocks; j++)
         {
-            D2GlideTileStrc* pSub = &pBlock->pSubs[j];
+            D2GlideTileStrc* pSub = &pBlock->pBlocks[j];
             if (pSub->pData)
                 FOG_Free(pSub->pData, ".\\SRC\\Tilecmp.cpp", 0x274, 0);
             pSub->nLength = 0;
             pSub->pData = 0;
         }
-        if (pBlock->pSubs)
-            FOG_Free(pBlock->pSubs, ".\\SRC\\Tilecmp.cpp", 0x27B, 0);
-        pBlock->pSubs = 0;
-        pBlock->nSubs = 0;
+        if (pBlock->pBlocks)
+            FOG_Free(pBlock->pBlocks, ".\\SRC\\Tilecmp.cpp", 0x27B, 0);
+        pBlock->pBlocks = 0;
+        pBlock->nBlocks = 0;
     }
     FOG_Free(pLibrary->pBlocks, ".\\SRC\\Tilecmp.cpp", 0x281, 0);
     pLibrary->pBlocks = 0;
@@ -535,32 +533,32 @@ void __stdcall TileProjectDestroy(D2CmpTileLibraryStrc* pLibrary, int bKeep)
 static int TileProjectGetSerializedSize(D2CmpTileLibraryStrc* pLibrary)
 {
     D2_ASSERT(pLibrary, 0x293);
-    int nSize = pLibrary->nBlocks * sizeof(D2CmpTileBlockStrc) + sizeof(D2CmpTileLibraryStrc);
+    int nSize = pLibrary->nBlocks * sizeof(D2TileLibraryEntryStrc) + sizeof(D2CmpTileLibraryStrc);
     for (int i = 0; i < pLibrary->nBlocks; i++)
     {
-        D2CmpTileBlockStrc* pBlock = &pLibrary->pBlocks[i];
-        nSize += pBlock->nSubs * sizeof(D2GlideTileStrc);
-        for (int j = 0; j < pBlock->nSubs; j++)
+        D2TileLibraryEntryStrc* pBlock = &pLibrary->pBlocks[i];
+        nSize += pBlock->nBlocks * sizeof(D2GlideTileStrc);
+        for (int j = 0; j < pBlock->nBlocks; j++)
         {
-            nSize += pBlock->pSubs[j].nLength;
+            nSize += pBlock->pBlocks[j].nLength;
         }
     }
     return nSize;
 }
 
-static int sub_0060A050_PackBlockSubs(unsigned char* pDst, D2CmpTileBlockStrc* pBlock)
+static int sub_0060A050_PackBlockSubs(unsigned char* pDst, D2TileLibraryEntryStrc* pBlock)
 {
     unsigned char* pWrite = pDst;
-    int nSize = pBlock->nSubs * sizeof(D2GlideTileStrc);
-    memcpy(pWrite, pBlock->pSubs, nSize);
+    int nSize = pBlock->nBlocks * sizeof(D2GlideTileStrc);
+    memcpy(pWrite, pBlock->pBlocks, nSize);
     D2GlideTileStrc* pDstSubs = (D2GlideTileStrc*)pWrite;
     pWrite += nSize;
-    for (int i = 0; i < pBlock->nSubs; i++)
+    for (int i = 0; i < pBlock->nBlocks; i++)
     {
-        memcpy(pWrite, pBlock->pSubs[i].pData, pBlock->pSubs[i].nLength);
+        memcpy(pWrite, pBlock->pBlocks[i].pData, pBlock->pBlocks[i].nLength);
         pDstSubs[i].pData = (unsigned char*)(pWrite - pDst);
-        nSize += pBlock->pSubs[i].nLength;
-        pWrite += pBlock->pSubs[i].nLength;
+        nSize += pBlock->pBlocks[i].nLength;
+        pWrite += pBlock->pBlocks[i].nLength;
     }
     return nSize;
 }
@@ -590,21 +588,21 @@ int __stdcall shim_5(unsigned char* pOut, D2BlockSet0060A050Strc* pSet)
     return TileSerializeSubTiles(pOut, pSet);
 }
 
-static unsigned int sub_0060A050(unsigned char * pDstBuf, D2CmpTileBlockStrc * pTileSetEntry) {
+static unsigned int sub_0060A050(unsigned char * pDstBuf, D2TileLibraryEntryStrc * pTileSetEntry) {
     unsigned char* pBase = pDstBuf;
     unsigned int nNodeSize;
     int* pFixupPtr;
-    unsigned int nCumSize = pTileSetEntry->nSubs * 0x14;
-    memcpy(pDstBuf, pTileSetEntry->pSubs, nCumSize);
+    unsigned int nCumSize = pTileSetEntry->nBlocks * 0x14;
+    memcpy(pDstBuf, pTileSetEntry->pBlocks, nCumSize);
     pFixupPtr = (int*)pDstBuf;
     pDstBuf += nCumSize;
     int iNode = 0;
-    if (pTileSetEntry->nSubs > 0) {
+    if (pTileSetEntry->nBlocks > 0) {
       D2GlideTileStrc* pDVar1;
       int nSubOffset = 0;
       pFixupPtr += 4;
       do {
-        pDVar1 = (D2GlideTileStrc*)((char*)pTileSetEntry->pSubs + nSubOffset);
+        pDVar1 = (D2GlideTileStrc*)((char*)pTileSetEntry->pBlocks + nSubOffset);
         memcpy(pDstBuf, (void*)pDVar1->pData, (unsigned int)pDVar1->nLength);
         *pFixupPtr = pDstBuf - pBase;
         nNodeSize = (unsigned int)pDVar1->nLength;
@@ -613,7 +611,7 @@ static unsigned int sub_0060A050(unsigned char * pDstBuf, D2CmpTileBlockStrc * p
         nSubOffset += 0x14;
         iNode++;
         pFixupPtr += 5;
-      } while (iNode < pTileSetEntry->nSubs);
+      } while (iNode < pTileSetEntry->nBlocks);
 
       return nCumSize;
     }
@@ -640,18 +638,18 @@ void __stdcall TileProjectSerialize(D2CmpTileLibraryStrc* pLibrary, unsigned cha
     memcpy(pData, pLibrary, nHeaderSize);
     D2CmpTileLibraryStrc* pHeader = (D2CmpTileLibraryStrc*)pData;
     pData += sizeof(D2CmpTileLibraryStrc);
-    const int nBlockBytes = pLibrary->nBlocks * sizeof(D2CmpTileBlockStrc);
+    const int nBlockBytes = pLibrary->nBlocks * sizeof(D2TileLibraryEntryStrc);
     memcpy(pData, pLibrary->pBlocks, nBlockBytes);
-    pHeader->pBlocks = (D2CmpTileBlockStrc*)(pData - pBase);
-    D2CmpTileBlockStrc* pDstBlocks = (D2CmpTileBlockStrc*)pData;
+    pHeader->pBlocks = (D2TileLibraryEntryStrc*)(pData - pBase);
+    D2TileLibraryEntryStrc* pDstBlocks = (D2TileLibraryEntryStrc*)pData;
     pData += nBlockBytes;
     for (int i = 0; i < pLibrary->nBlocks; i++)
     {
-        D2CmpTileBlockStrc* pBlock = &pLibrary->pBlocks[i];
-        pDstBlocks[i].pSubs = 0;
+        D2TileLibraryEntryStrc* pBlock = &pLibrary->pBlocks[i];
+        pDstBlocks[i].pBlocks = 0;
         const int nBytes = sub_0060A050(pData, pBlock);
-        pDstBlocks[i].nSubsOffset = pData - pBase;
-        pDstBlocks[i].nSubBytes = nBytes;
+        pDstBlocks[i].nFileOffset = pData - pBase;
+        pDstBlocks[i].nSize = nBytes;
         pData += nBytes;
     }
     pLibrary->dwFlags |= 2;
@@ -659,12 +657,12 @@ void __stdcall TileProjectSerialize(D2CmpTileLibraryStrc* pLibrary, unsigned cha
 }
 
 // 0x0060A260
-static inline int TileProjectNormalizeSubTiles(D2CmpTileBlockStrc* pBlock, unsigned char* pData)
+static inline int TileProjectNormalizeSubTiles(D2TileLibraryEntryStrc* pBlock, unsigned char* pData)
 {
-    int nSize = pBlock->nSubs * sizeof(D2GlideTileStrc);
-    for (int j = 0; j < pBlock->nSubs; j++)
+    int nSize = pBlock->nBlocks * sizeof(D2GlideTileStrc);
+    for (int j = 0; j < pBlock->nBlocks; j++)
     {
-        D2GlideTileStrc* pSub = &pBlock->pSubs[j];
+        D2GlideTileStrc* pSub = &pBlock->pBlocks[j];
         pSub->pData += (int)pData;
         nSize += pSub->nLength;
     }
@@ -677,19 +675,19 @@ void __stdcall TileProjectNormalize(D2CmpTileLibraryStrc* pLibrary, D2CmpTileLib
     D2_ASSERT(pLibrary->dwVersion == 7, 0x348);
     if (pLibrary->dwFlags & 3)
     {
-        pLibrary->pBlocks = (D2CmpTileBlockStrc*)((char*)pLibrary + (int)pLibrary->pBlocks);
+        pLibrary->pBlocks = (D2TileLibraryEntryStrc*)((char*)pLibrary + (int)pLibrary->pBlocks);
         if (szName)
             strcpy(pLibrary->szName, szName);
-        char* pData = (char*)pLibrary + sizeof(D2CmpTileLibraryStrc) + pLibrary->nBlocks * sizeof(D2CmpTileBlockStrc);
+        char* pData = (char*)pLibrary + sizeof(D2CmpTileLibraryStrc) + pLibrary->nBlocks * sizeof(D2TileLibraryEntryStrc);
         for (int i = 0; i < pLibrary->nBlocks; i++)
         {
-            D2CmpTileBlockStrc* pBlock = &pLibrary->pBlocks[i];
-            pBlock->pName = pLibrary->szName;
-            pBlock->pSubs = (D2GlideTileStrc*)((char*)pLibrary + pBlock->nSubsOffset);
-            int nSize = pBlock->nSubs * sizeof(D2GlideTileStrc);
-            for (int j = 0; j < pBlock->nSubs; j++)
+            D2TileLibraryEntryStrc* pBlock = &pLibrary->pBlocks[i];
+            pBlock->szFilePath = pLibrary->szName;
+            pBlock->pBlocks = (D2GlideTileStrc*)((char*)pLibrary + pBlock->nFileOffset);
+            int nSize = pBlock->nBlocks * sizeof(D2GlideTileStrc);
+            for (int j = 0; j < pBlock->nBlocks; j++)
             {
-                D2GlideTileStrc* pSub = &pBlock->pSubs[j];
+                D2GlideTileStrc* pSub = &pBlock->pBlocks[j];
                 pSub->pData += (int)pData;
                 nSize += pSub->nLength;
             }
@@ -706,14 +704,14 @@ void __stdcall TileProjectNormalizeHeaders(D2CmpTileLibraryStrc* pLibrary, D2Cmp
     D2_ASSERT(pLibrary->dwVersion == 7, 0x37F);
     if (pLibrary->dwFlags & 2)
     {
-        pLibrary->pBlocks = (D2CmpTileBlockStrc*)((char*)pLibrary + (int)pLibrary->pBlocks);
+        pLibrary->pBlocks = (D2TileLibraryEntryStrc*)((char*)pLibrary + (int)pLibrary->pBlocks);
         strcpy(pLibrary->szName, szName);
         for (int i = 0; i < pLibrary->nBlocks; i++)
         {
-            D2CmpTileBlockStrc* pBlock = &pLibrary->pBlocks[i];
-            pBlock->pName = pLibrary->szName;
-            D2_ASSERT(!pBlock->pSubs, 0x3A2);
-            D2_ASSERT(!pBlock->pExtra, 0x3A3);
+            D2TileLibraryEntryStrc* pBlock = &pLibrary->pBlocks[i];
+            pBlock->szFilePath = pLibrary->szName;
+            D2_ASSERT(!pBlock->pBlocks, 0x3A2);
+            D2_ASSERT(!pBlock->pNode, 0x3A3);
         }
         pLibrary->dwFlags = (pLibrary->dwFlags & ~2) | 4;
         *ppLibrary = pLibrary;
@@ -736,13 +734,13 @@ D2TileLibraryHashStrc* __fastcall TileProjectBuildFindTable(D2CmpTileLibraryStrc
 }
 
 // 0x0060A4C0
-void __stdcall TileNormalizeSubTiles(D2CmpTileBlockStrc* pBlock)
+void __stdcall TileNormalizeSubTiles(D2TileLibraryEntryStrc* pBlock)
 {
     D2_ASSERT(pBlock, 0x3C9);
-    char* pBase = (char*)pBlock->pSubs;
-    for (int i = 0; i < pBlock->nSubs; i++)
+    char* pBase = (char*)pBlock->pBlocks;
+    for (int i = 0; i < pBlock->nBlocks; i++)
     {
-        D2GlideTileStrc* pSub = &pBlock->pSubs[i];
+        D2GlideTileStrc* pSub = &pBlock->pBlocks[i];
         pSub->pData += (int)pBase;
     }
 }
@@ -764,10 +762,10 @@ void __stdcall TileProjectIteratePixels(D2CmpTileLibraryStrc* pLibrary, D2CmpCol
     D2_ASSERT(pLibrary->dwFlags & 1, 0x3EB);
     for (int i = 0; i < pLibrary->nBlocks; i++)
     {
-        D2CmpTileBlockStrc* pBlock = &pLibrary->pBlocks[i];
-        for (int j = 0; j < pBlock->nSubs; j++)
+        D2TileLibraryEntryStrc* pBlock = &pLibrary->pBlocks[i];
+        for (int j = 0; j < pBlock->nBlocks; j++)
         {
-            D2GlideTileStrc* pSub = &pBlock->pSubs[j];
+            D2GlideTileStrc* pSub = &pBlock->pBlocks[j];
             TileIterateSubTilePixels(pfnColor, pSub->pData, pSub->nLength);
         }
     }
@@ -788,7 +786,7 @@ static inline int SubTileRecordIsEmpty(const D2GlideTileStrc* pRecord)
     return 1;
 }
 
-int __stdcall sub_M213_Emit_0060A260(D2CmpTileBlockStrc* pBlock, unsigned char* pData)
+int __stdcall sub_M213_Emit_0060A260(D2TileLibraryEntryStrc* pBlock, unsigned char* pData)
 {
     return TileProjectNormalizeSubTiles(pBlock, pData);
 }
@@ -842,26 +840,26 @@ void __stdcall TileProjectConvert24To8(D2CmpTileLibraryStrc* pSrc, D2CmpTileLibr
     *pLibrary = *pSrc;
     pLibrary->dwFlags &= ~1;
     pLibrary->pBlocks = 0;
-    const int nSize = pLibrary->nBlocks * sizeof(D2CmpTileBlockStrc);
-    pLibrary->pBlocks = (D2CmpTileBlockStrc*)FOG_Alloc(nSize, ".\\SRC\\Tilecmp.cpp", 0x45E, 0);
+    const int nSize = pLibrary->nBlocks * sizeof(D2TileLibraryEntryStrc);
+    pLibrary->pBlocks = (D2TileLibraryEntryStrc*)FOG_Alloc(nSize, ".\\SRC\\Tilecmp.cpp", 0x45E, 0);
     D2_ASSERT(pLibrary->pBlocks, 0x45F);
     memset(pLibrary->pBlocks, 0, nSize);
     for (int i = 0; i < pSrc->nBlocks; i++)
     {
-        D2CmpTileBlockStrc* pDstBlock = &pLibrary->pBlocks[i];
-        D2CmpTileBlockStrc* pSrcBlock = &pSrc->pBlocks[i];
+        D2TileLibraryEntryStrc* pDstBlock = &pLibrary->pBlocks[i];
+        D2TileLibraryEntryStrc* pSrcBlock = &pSrc->pBlocks[i];
         *pDstBlock = *pSrcBlock;
-        pDstBlock->pSubs = 0;
-        if (pDstBlock->nSubs)
+        pDstBlock->pBlocks = 0;
+        if (pDstBlock->nBlocks)
         {
-            const int nSubSize = pDstBlock->nSubs * sizeof(D2GlideTileStrc);
+            const int nSubSize = pDstBlock->nBlocks * sizeof(D2GlideTileStrc);
             D2_ASSERT(nSubSize, 0x470);
-            pDstBlock->pSubs = (D2GlideTileStrc*)FOG_Alloc(nSubSize, ".\\SRC\\Tilecmp.cpp", 0x472, 0);
-            D2_ASSERT(pDstBlock->pSubs, 0x473);
-            memset(pDstBlock->pSubs, 0, nSubSize);
-            for (int j = 0; j < pSrcBlock->nSubs; j++)
+            pDstBlock->pBlocks = (D2GlideTileStrc*)FOG_Alloc(nSubSize, ".\\SRC\\Tilecmp.cpp", 0x472, 0);
+            D2_ASSERT(pDstBlock->pBlocks, 0x473);
+            memset(pDstBlock->pBlocks, 0, nSubSize);
+            for (int j = 0; j < pSrcBlock->nBlocks; j++)
             {
-                TileConvertSubTile24To8(&pDstBlock->pSubs[j], &pSrcBlock->pSubs[j], pfnMapColor, pSrcBlock->tColor);
+                TileConvertSubTile24To8(&pDstBlock->pBlocks[j], &pSrcBlock->pBlocks[j], pfnMapColor, pSrcBlock->tColor);
             }
         }
     }

@@ -1,5 +1,6 @@
 #include "D2CMP.h"
 #include "D2CmpTypes.h"
+#include "D2DrlgMaps.h"
 #include "D2FindTileEntry.h"
 #include "FogApi.h"
 
@@ -15,7 +16,7 @@ extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);    
 
 
 // 0x0060CEA0
-static void FindTileAddToEntry(D2FindTileEntryStrc* pEntry, D2CmpTileBlockStrc* pTile)
+static void FindTileAddToEntry(D2FindTileEntryStrc* pEntry, D2TileLibraryEntryStrc* pTile)
 {
     for (D2FindTileNodeStrc* pNode = pEntry->pTileList; pNode; pNode = pNode->pNext)
     {
@@ -33,7 +34,7 @@ static void FindTileAddToEntry(D2FindTileEntryStrc* pEntry, D2CmpTileBlockStrc* 
 }
 
 // 0x0060CF00
-static void FindTileAddEntry(D2FindTileEntryStrc** ppBucket, D2CmpTileBlockStrc* pTile)
+static void FindTileAddEntry(D2FindTileEntryStrc** ppBucket, D2TileLibraryEntryStrc* pTile)
 {
     D2FindTileEntryStrc* pEntry = (D2FindTileEntryStrc*)FOG_Alloc(sizeof(D2FindTileEntryStrc), ".\\SRC\\FindTiles.cpp", 0x82, 0);
     D2_ASSERT(pEntry, 0x83);
@@ -87,7 +88,7 @@ void __fastcall FindTileDestroyTable(D2CmpFindTilesNodeStrc** ppBuckets)
 }
 
 // 0x0060CFA0
-void __fastcall FindTileAddTile(D2FindTileEntryStrc** ppTable, D2CmpTileBlockStrc* pTile)
+void __fastcall FindTileAddTile(D2FindTileEntryStrc** ppTable, D2TileLibraryEntryStrc* pTile)
 {
     int bNew = 1;
     D2_ASSERT(ppTable, 0xA5);

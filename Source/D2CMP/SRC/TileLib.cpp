@@ -11,7 +11,6 @@
 struct D2PoolSystemStrc;
 struct D2CmpTileStrc;
 struct D2CmpTileProjectStrc;
-struct D2CmpTileBlockStrc;
 struct D2CmpTileLibraryStrc;
 struct D2CelDataHashEntryStrc;
 struct D2CelDataHashStrc;
@@ -158,7 +157,7 @@ int __stdcall TileGetTileLight(D2TileLibraryEntryStrc* hTile) { D2_ASSERT(hTile,
 int __stdcall TileGetTotalHeight(D2TileLibraryEntryStrc* hTile) { D2_ASSERT(hTile, 128); return hTile->nHeight; }
 
 // 0x00604CE0
-unsigned char* __stdcall TileGetCollisionInfo(D2TileLibraryEntryStrc* pTile) { D2_ASSERT(pTile, 129); return pTile->aSubtileFlags; }
+unsigned char* __stdcall TileGetCollisionInfo(D2TileLibraryEntryStrc* pTile) { D2_ASSERT(pTile, 129); return pTile->tInfo.data; }
 
 // 0x00604D10
 int __stdcall TileGetHeightToBottom(D2TileLibraryEntryStrc* hTile) { D2_ASSERT(hTile, 130); return hTile->nHeightToBottom; }
