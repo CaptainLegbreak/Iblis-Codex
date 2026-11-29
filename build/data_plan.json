@@ -1927,7 +1927,7 @@
     "void __fastcall SKILLS_EventCallback_ActiveState(D2GameStrc*, D2UnitStrc*, int, int); // 0x0056D790",
     "void __fastcall SKILLS_EventCallback_PeriodicSkillAura(D2GameStrc*, D2UnitStrc*, int, int); // 0x0056FCB0",
     "void __fastcall SKILLS_EventCallback_ItemAura(D2GameStrc*, D2UnitStrc*, int, int); // 0x0056FE40",
-    "void __fastcall MONSTERMODE_EventUpdateStatListExpirations(D2GameStrc* pGame, D2UnitStrc* pUnit, int nEventCustomId, int nEventCustomParam); // 0x00580800",
+    "void __fastcall PLRMODE_EventUpdateStatListsExpiration(D2GameStrc* pGame, D2UnitStrc* pUnit, int nEventCustomId, int nEventCustomParam); // 0x00580800",
     "void __fastcall D2GAME_EVENTS_StatRegen(D2GameStrc* pGame, D2UnitStrc* pUnit, int nEventCustomId, int nEventCustomParam); // 0x00580810",
     "void __fastcall PLRMODE_EventFreeHoverText(D2GameStrc* pGame, D2UnitStrc* pUnit, int nEventCustomId, int nEventCustomParam); // 0x00580B70",
     "void __fastcall PLRMODE_EventSynchronizePartyAndPets(D2GameStrc* pGame, D2UnitStrc* pUnit, int nEventCustomId, int nEventCustomParam); // 0x00580BE0",
@@ -87652,7 +87652,7 @@
      48,
      "0x00580800",
      "queue_function",
-     "MONSTERMODE_EventUpdateStatListExpirations",
+     "PLRMODE_EventUpdateStatListsExpiration",
      0,
      "func"
     ],

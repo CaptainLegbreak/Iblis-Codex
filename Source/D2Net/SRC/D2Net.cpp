@@ -101,7 +101,7 @@ void __stdcall NET_DefaultUpdateCharacterLadder(int, int, int, int, int)
 }
 
 // 0x0052BFE0
-int __fastcall GAME_GetGamesCount()
+int __fastcall NET_GetGamesCount()
 {
     int nResult = 0;
     for (int i = 0; i < 1024; ++i)

@@ -26364,7 +26364,7 @@
     {
      "va": "0x004C10E0",
      "length": 121,
-     "name": "?ITEMMODE_CheckEquipRequirements@@YIHPAUD2UnitStrc@@0@Z"
+     "name": "?ITEM_CheckEquipRequirements@@YIHPAUD2UnitStrc@@0@Z"
     },
     {
      "va": "0x004C1160",
@@ -26516,7 +26516,7 @@
     {
      "va": "0x004C21E0",
      "length": 12,
-     "name": "?SKILLDESC_ToggleStateOffCallback@@YIXPAUD2UnitStrc@@HPAUD2StatListStrc@@@Z"
+     "name": "?ITEM_ToggleStateOffCallback@@YIXPAUD2UnitStrc@@HPAUD2StatListStrc@@@Z"
     },
     {
      "va": "0x004C21F0",
@@ -26887,7 +26887,7 @@
     {
      "va": "0x004CCCC0",
      "length": 84,
-     "name": "?MISSMODE_CatapultChargedBall_LightningTrailingJavelin_SubmissileInitFunc@@YIXPAUD2UnitStrc@@H@Z"
+     "name": "?MISSILE_InitChargedBoltSubmissile@@YIXPAUD2UnitStrc@@H@Z"
     },
     {
      "va": "0x004CCD20",
@@ -38947,7 +38947,7 @@
     {
      "va": "0x0052BFE0",
      "length": 78,
-     "name": "?GAME_GetGamesCount@@YIHXZ"
+     "name": "?NET_GetGamesCount@@YIHXZ"
     }
    ]
   },
@@ -39799,7 +39799,7 @@
     {
      "va": "0x005350F0",
      "length": 208,
-     "name": "PLAYER_CloseInteraction"
+     "name": "PLAYER_StopInteractions"
     },
     {
      "va": "0x00537230",
@@ -47417,7 +47417,7 @@
     {
      "va": "0x00580800",
      "length": 16,
-     "name": "?MONSTERMODE_EventUpdateStatListExpirations@@YIXPAUD2GameStrc@@PAUD2UnitStrc@@HH@Z"
+     "name": "?PLRMODE_EventUpdateStatListsExpiration@@YIXPAUD2GameStrc@@PAUD2UnitStrc@@HH@Z"
     },
     {
      "va": "0x00580810",
@@ -51892,7 +51892,7 @@
     {
      "va": "0x005ADAF0",
      "length": 12,
-     "name": "?SKILLDESC_ToggleStateOffCallback@@YIXPAUD2UnitStrc@@HPAUD2StatListStrc@@@Z"
+     "name": "?MISSMODE_ToggleStateOff@@YIXPAUD2UnitStrc@@HPAUD2StatListStrc@@@Z"
     },
     {
      "va": "0x005ADB00",
@@ -57475,7 +57475,7 @@
     {
      "va": "0x005D3310",
      "length": 12,
-     "name": "?SKILLDESC_ToggleStateOffCallback@@YIXPAUD2UnitStrc@@HPAUD2StatListStrc@@@Z"
+     "name": "?SKILLS_StatRemoveCallback_ProgressiveStrike@@YIXPAUD2UnitStrc@@HPAUD2StatListStrc@@@Z"
     },
     {
      "va": "0x005D3320",
