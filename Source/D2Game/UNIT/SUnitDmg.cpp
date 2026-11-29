@@ -112,7 +112,7 @@ struct D2CombatStrc
     D2CombatStrc* pNext;
 };
 
-extern unsigned int gdwBitMasks[]; // 0x006CE268
+extern const unsigned int gdwBitMasks[]; // 0x006CE268
 
 extern D2DataTablesStrc* sgptDataTables; // 0x00744304
 

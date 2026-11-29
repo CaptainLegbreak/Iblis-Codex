@@ -193,7 +193,7 @@ extern const D2UnkPlrMsgStrc gaUnitModeMessages[]; // 0x007319E8
 void __fastcall MONSTER_SetLevelId(D2UnitStrc* pUnit, int nLevelId); // 0x00573500
 
 
-extern unsigned int gdwBitMasks[]; // 0x006CE268
+extern const unsigned int gdwBitMasks[]; // 0x006CE268
 
 
 
