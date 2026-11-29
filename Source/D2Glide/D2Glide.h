@@ -33,7 +33,7 @@ extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize
 extern D2CriticalSectionStrc* gpRenderCriticalSection; // 0x007C9134
 extern D2DDrawSurfaceStrc* gpDDrawPrimarySurface; // 0x00881278
 extern D2PaletteTableStrc* gpGfxPaletteView; // 0x007C9150
-extern D2TileDrawFunctionsStrc* gpTileDrawFunctions_007C914C; // 0x007C914C
+extern D2TileDrawFunctionsStrc* gpTileDrawFunctions; // 0x007C914C
 extern const char gszEmptyString[]; // 0x006CC837
 extern int (__stdcall* gpfnGrLfbLock)(int nType, int nBuffer, int nWriteMode, int nOrigin, int bPixelPipeline, D2GrLfbInfoStrc* pInfo); // 0x0087EADC
 extern int (__stdcall* gpfnGrLfbUnlock)(int nType, int nBuffer); // 0x0087EAD8

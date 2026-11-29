@@ -36,7 +36,7 @@ extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);
 unsigned short __stdcall COLLISION_CheckMask(D2ActiveRoomStrc* pRoom, int nX, int nY, unsigned short nMask); // 0x0064CB30
 extern "C" const char gszEmptyAssertText; // 0x006CC837
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
-int __stdcall D2Common_11098(D2FieldStrc* pField, int* pX, int* pY); // 0x0066A5D0
+int __stdcall DATATBLS_StepFieldPath(D2FieldStrc* pField, int* pX, int* pY); // 0x0066A5D0
 extern "C" const char gszDataGlobal[]; // 0x006D4118
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(char* szBuffer, const char* szFormat, ...); // 0x006CC468
 void* __fastcall ARCHIVE_AllocateBufferAndReadFile(void* hArchive, const char* szPath, int* pSize, const char* szFile, int nLine); // 0x00517079
@@ -136,7 +136,7 @@ void __stdcall DATATBLS_SetFieldCoordinates(D2FieldStrc* pField, int nX, int nY)
 }
 
 // 0x0066A580
-int __stdcall D2Common_11097(D2FieldStrc* pField, int nX, int nY)
+int __stdcall DATATBLS_GetFieldCellValue(D2FieldStrc* pField, int nX, int nY)
 {
     FIELD_ASSERT(pField, 176);
 
@@ -146,7 +146,7 @@ int __stdcall D2Common_11097(D2FieldStrc* pField, int nX, int nY)
 
 
 // 0x0066A5D0
-int __stdcall D2Common_11098(D2FieldStrc* pField, int* pX, int* pY)
+int __stdcall DATATBLS_StepFieldPath(D2FieldStrc* pField, int* pX, int* pY)
 {
     FIELD_ASSERT(pField, 191);
 
@@ -159,7 +159,7 @@ int __stdcall D2Common_11098(D2FieldStrc* pField, int* pX, int* pY)
 }
 
 // 0x0066A670
-int __stdcall D2Common_11099(D2FieldStrc* pField, D2ActiveRoomStrc* pRoom, int nX, int nY, unsigned short fMask)
+int __stdcall DATATBLS_IsFieldPathBlocked(D2FieldStrc* pField, D2ActiveRoomStrc* pRoom, int nX, int nY, unsigned short fMask)
 {
     if (!pRoom)
     {
@@ -171,7 +171,7 @@ int __stdcall D2Common_11099(D2FieldStrc* pField, D2ActiveRoomStrc* pRoom, int n
         return 1;
     }
 
-    while (D2Common_11098(pField, &nX, &nY))
+    while (DATATBLS_StepFieldPath(pField, &nX, &nY))
     {
         if (COLLISION_CheckMask(pRoom, nX, nY, fMask))
         {

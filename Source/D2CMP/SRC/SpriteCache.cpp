@@ -301,7 +301,7 @@ int __stdcall D2CMPSpriteCanConvertDirections(int nDirections, int nNewDirection
 
 void* __fastcall GfxHashFind(D2CmpBlockTableBStrc* pHash, D2CmpSpriteContextStrc* pContext, int* pDirection, unsigned int* pFrames, D2CmpSpriteFileStrc* pFile); // 0x0060ACE0
 
-extern int gbCmpDisableConvert;                                                                    // 0x0089DB58
+extern int gbCmpSmallCelCache;                                                                    // 0x0089DB58
 
 static int __stdcall D2CMPSpriteReadFramesAsync(D2CmpSpriteFileStrc* pFile, int nDirection, const char* szName, int nFrames, D2CmpSpriteEntryStrc* pEntry, D2CmpSpriteContextStrc* pContext);
 
@@ -1651,7 +1651,7 @@ static __forceinline int SpriteCache_ShouldConvert(D2CmpSpriteContextStrc* pCont
     if (!(pContext->nType == 6 && (pContext->dwFlags & 2)))
     {
         if (!pContext->nType
-            && (!(pContext->dwFlags & 8) || !pContext->nMode || pContext->nMode == 0x11 || gbCmpDisableConvert))
+            && (!(pContext->dwFlags & 8) || !pContext->nMode || pContext->nMode == 0x11 || gbCmpSmallCelCache))
         {
             bConvert = 0;
         }

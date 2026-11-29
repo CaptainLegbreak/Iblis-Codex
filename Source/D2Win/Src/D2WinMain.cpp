@@ -1801,7 +1801,7 @@ int __fastcall D2Win_10016()
 }
 
 // 0x004FA590
-int __stdcall D2Win_RunMessageLoop(void (__stdcall* pCallback)(unsigned long))
+int __stdcall D2Win_RunMessageLoop(int (__stdcall* pCallback)(int))
 {
     unsigned long dwCounter = 0;
     unsigned long dwTickCount = GetTickCount();

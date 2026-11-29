@@ -33,7 +33,7 @@ int __stdcall D2SOUND_EnumCallback(void* pGuid, const char* szDescription, const
 
 extern int gpDirectSound; // 0x00881768
 
-extern int gfPositionalSound; // 0x0088176C
+extern int gb3DSound; // 0x0088176C
 
 extern int gbEaxEnabled; // 0x00881770
 
@@ -80,7 +80,7 @@ int __cdecl D2SOUND_GetDirectSound()
 // 0x00513B60
 int __cdecl D2SOUND_IsPositionalSoundEnabled()
 {
-    return gfPositionalSound;
+    return gb3DSound;
 }
 
 // 0x00513B70

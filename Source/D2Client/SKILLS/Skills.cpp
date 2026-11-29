@@ -75,8 +75,6 @@ struct D2BallisticStrc;
 
 struct D2DrlgCoordsStrc;
 
-struct D2ActiveRoomViewStrc;
-
 struct D2AreaScanStrc;
 
 struct D2StatesTxt;
@@ -230,11 +228,6 @@ D2MonStatsTxt* __fastcall DATATBLS_GetMonStatsTxtRecord(int nMonsterId); // 0x00
 int __fastcall SKILLS_IsAlliedUnit(D2UnitStrc* pUnitA, D2UnitStrc* pUnitB); // 0x004C5910
 
 
-struct D2ActiveRoomViewStrc
-{
-    char unk0x00[0x74];
-    D2UnitStrc* pUnitFirst;
-};
 
 struct D2AreaScanStrc
 {
@@ -1025,7 +1018,7 @@ void __fastcall SKILLS_ScanArea(D2UnitStrc* pUnit, int nX, int nY, int nRange, i
             continue;
         }
 
-        D2UnitStrc* pTarget = ((D2ActiveRoomViewStrc*)ppRoomList[i])->pUnitFirst;
+        D2UnitStrc* pTarget = ppRoomList[i]->pUnitFirst;
         while (pTarget)
         {
             D2UnitStrc* pNext = pTarget->ptRoomNext;

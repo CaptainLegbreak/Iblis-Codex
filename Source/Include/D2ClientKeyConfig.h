@@ -1,6 +1,6 @@
 #pragma once
 // Client: the key configuration file (.key) the client saves and loads (tag, version, size, then the
-// key table), and the button record of the key configuration screen.
+// key table), the button record of the key configuration screen, and the entry of its command list.
 
 #include "D2Check.h"
 
@@ -20,5 +20,14 @@ struct D2KeyConfigButtonStrc
     int nColor;
     int nX;
     unsigned char unk0x0E[0x0C];
+};
+#pragma pack(pop)
+
+#pragma pack(push, 2)
+struct D2ClientListEntryStrc
+{
+    int nId;
+    unsigned short nString;
+    unsigned char unk0x06[4];
 };
 #pragma pack(pop)

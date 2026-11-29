@@ -175,7 +175,7 @@ extern const char gszStackStringLine[]; // 0x006CD8C8
 
 extern const char gszStackSymbolLine[]; // 0x006CD890
 
-extern const char gszStackPad_006FFC44[]; // 0x006FFC44
+extern const char gszSpace[]; // 0x006FFC44
 
 static int __stdcall EXCEPTIONS_GetLineFromAddrRetry(void* hProcess, unsigned long dwAddress, unsigned long* pdwDisplacement, D2ImageHlpLineStrc* pLine); // 0x0040B600
 
@@ -546,7 +546,7 @@ void __fastcall EXCEPTIONS_DumpAnnotatedStack(void* hProcess, D2ThreadContextStr
 
         int nBytes = i;
         for (i = (unsigned int)((16 - i) * 9) / 4 + 2; i > 0; i--)
-            SStrPack(szLine, gszStackPad_006FFC44, 0x100);
+            SStrPack(szLine, gszSpace, 0x100);
 
         int nLen = strlen(szLine);
         int j = nLen;
