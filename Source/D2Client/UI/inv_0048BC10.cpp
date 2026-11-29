@@ -283,22 +283,11 @@ extern "C" const char gszCmnItemsH[];                                           
 
 extern "C" const char gszInvCpp[];                                                                  // 0x006D9BC0
 
-struct D2BodyLocRectStrc
-{
-    int nLeft;
-    int nRight;
-    int nTop;
-    int nBottom;
-    int unk0x10;
-};
-
 int __fastcall ROSTERPETS_FindPetIdByOwner(D2UnitStrc* pUnit, int nType, int bAny);                       // 0x00478F20
 
 void __cdecl INV_ResetHover();                                                                     // 0x00487990
 
 int __stdcall INV_IsCursorInRect(int nLeft, int nTop, int nRight, int nBottom);                    // 0x0048A790
-
-extern D2BodyLocRectStrc gaBodyLocRects[11];                                                       // 0x007BCD38
 
 extern int gbBuySellPressed; // 0x007BCEA0
 
