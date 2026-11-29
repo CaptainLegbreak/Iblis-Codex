@@ -13,12 +13,11 @@
 #define gpMsgRecordChunkHead_007A2760 (gtMsgRecordChunkFirst.pNext)
 #define FILE_ATTRIBUTE_NORMAL 0x00000080
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
-#define gnRecordCount_007A2758 (gFirstRecordBlock_007A0818.nCount)
+#define gnRecordCount_007A2758 (gtMsgRecordChunkFirst.nCount)
 
 struct D2MsgRecordStrc;
 struct D2RecordFileHeaderStrc;
 struct D2MsgRecordChunkStrc;
-struct D2RecordBlockStrc;
 struct D2RecordHeaderStrc;
 
 
@@ -42,14 +41,6 @@ extern D2DrlgActStrc* gpAct; // 0x007A0634
 void __stdcall RECORD_RecordMessage(unsigned int uMessage, unsigned int wParam, int lParam); // 0x00451450
 int gbRecordHandlerInstalled; // 0x007A2780
 
-struct D2RecordBlockStrc
-{
-    char aRecords[500 * 16];
-    int nCount;
-    int nPos;
-    D2RecordBlockStrc* pNext;
-};
-
 struct D2RecordHeaderStrc
 {
     int nVersion;
@@ -60,7 +51,6 @@ struct D2RecordHeaderStrc
 extern "C" __declspec(dllimport) int __stdcall ReadFile(void* hFile, void* pBuffer, unsigned long nBytes, unsigned long* pRead, void* pOverlapped);
 extern "C" const char gszEmptyAssertText; // 0x006CC837
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
-extern D2RecordBlockStrc gFirstRecordBlock_007A0818; // 0x007A0818
 D2RecordHeaderStrc sgtReadFileHeader; // 0x007A2768
 extern int gnRecordPos; // 0x007A2784
 extern int gbRecordPlaying; // 0x007A2788
@@ -154,7 +144,7 @@ void __cdecl RECORD_WriteRecordFile()
     CloseHandle(hFile);
 }
 
-static D2RecordBlockStrc* gpMsgRecordChunk; // 0x0070F7A0
+static D2MsgRecordChunkStrc* gpMsgRecordChunk; // 0x0070F7A0
 
 // 0x00451710
 void __cdecl RECORD_LoadRecordFile()
@@ -176,9 +166,9 @@ void __cdecl RECORD_LoadRecordFile()
     {
         if (i)
         {
-            D2RecordBlockStrc* pBlock = (D2RecordBlockStrc*)FOG_Alloc(sizeof(D2RecordBlockStrc), ".\\GAME\\Record.cpp", 0x35, 0);
+            D2MsgRecordChunkStrc* pBlock = (D2MsgRecordChunkStrc*)FOG_Alloc(sizeof(D2MsgRecordChunkStrc), ".\\GAME\\Record.cpp", 0x35, 0);
             pBlock->nCount = 0;
-            pBlock->nPos = 0;
+            pBlock->nIndex = 0;
             gpMsgRecordChunk->pNext = pBlock;
             pBlock->pNext = 0;
             gpMsgRecordChunk = pBlock;
@@ -197,7 +187,7 @@ void __cdecl RECORD_LoadRecordFile()
         ReadFile(hFile, gpMsgRecordChunk, gnRecordCount_007A2758 * 16, &nRead, 0);
     }
 
-    gpMsgRecordChunk = &gFirstRecordBlock_007A0818;
+    gpMsgRecordChunk = &gtMsgRecordChunkFirst;
     CloseHandle(hFile);
 }
 
