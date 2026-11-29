@@ -25,7 +25,7 @@ struct D2AnimDataTableStrc
 extern "C" const char gszDataGlobal[];                                                                      // 0x006D4118
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(char* szBuffer, const char* szFormat, ...);           // 0x006CC468
 void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0);               // 0x0040B430
-void __fastcall sub_0040B480(D2PoolSystemStrc* pMemPool, void* pMemory, const char* szFile, int nLine, int n0);             // 0x0040B480
+int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char* szFile, int nLine, int n0); // 0x0040B480
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);                                  // 0x00681EF0
 #pragma function(memset)
 unsigned int __fastcall sub_006C9A38(const char* szString);                                                    // 0x006C9A38
@@ -64,7 +64,7 @@ void __fastcall DATATBLS_UnloadAnimDataD2(D2AnimDataTableStrc* pAnimData)
     if (pAnimData)
     {
         FOG_Free(pAnimData->pBinaryData, ".\\DATATBLS\\AnimTbls.cpp", 190, 0);
-        sub_0040B480(0, pAnimData, ".\\DATATBLS\\AnimTbls.cpp", 191, 0);
+        FOG_FreePool(0, pAnimData, ".\\DATATBLS\\AnimTbls.cpp", 191, 0);
     }
 }
 

@@ -137,7 +137,7 @@ int gnLvlwarpTxtRecordCount; // 0x0096CA04
 int gnLvlmazeTxtRecordCount; // 0x0096CA0C
 
 
-void __fastcall sub_0040B480(D2PoolSystemStrc* pMemPool, void* pMemory, const char* szFile, int nLine, int n0); // 0x0040B480
+int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char* szFile, int nLine, int n0); // 0x0040B480
 
 
 void __fastcall DRLGTILESUB_FreeDrlgFile(D2LvlSubTxt* pLvlSubTxtRecord); // 0x00670630
@@ -484,7 +484,7 @@ void __fastcall DATATBLS_UnloadLevelDefsBin()
 
     if (gpPortalLevels)
     {
-        sub_0040B480(0, gpPortalLevels, ".\\DATATBLS\\LvlTbls.cpp", 473, 0);
+        FOG_FreePool(0, gpPortalLevels, ".\\DATATBLS\\LvlTbls.cpp", 473, 0);
     }
 }
 
@@ -913,7 +913,7 @@ void __fastcall DATATBLS_UnloadLvlSubTxt()
 
     if (gpLvlSubTypeStartIds)
     {
-        sub_0040B480(0, gpLvlSubTypeStartIds, ".\\DATATBLS\\LvlTbls.cpp", 1000, 0);
+        FOG_FreePool(0, gpLvlSubTypeStartIds, ".\\DATATBLS\\LvlTbls.cpp", 1000, 0);
         gpLvlSubTypeStartIds = 0;
     }
 }
@@ -961,7 +961,7 @@ void __fastcall DATATBLS_FreeGlobalTileLibraryHash()
 {
     if (gppTileLibraryHash)
     {
-        sub_0040B480(0, gppTileLibraryHash, ".\\DATATBLS\\LvlTbls.cpp", 1082, 0);
+        FOG_FreePool(0, gppTileLibraryHash, ".\\DATATBLS\\LvlTbls.cpp", 1082, 0);
     }
 }
 
