@@ -185,7 +185,7 @@ void __fastcall SUNIT_IterateLivingPlayers(D2GameStrc* pGame, SUNIT_IterateFn pf
 
 void __fastcall ITEMS_PlayerIterateCallback_RemoveItem(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pArg); // 0x00557FA0
 
-unsigned char __stdcall ITEMS_GetInvPage(D2UnitStrc* pItem); // 0x00628250
+char __stdcall ITEMS_GetInventoryPage(D2UnitStrc* pItem); // 0x00628250
 
 void __stdcall DUNGEON_AllocDrlgDelete(D2ActiveRoomStrc* pRoom, int nUnitType, int nUnitGUID); // 0x0061A270
 
@@ -1851,7 +1851,7 @@ D2UnitStrc* __fastcall ITEMS_FindUniqueItem(D2UnitStrc* pUnit, int nFileIndex)
     for (D2UnitStrc* pIt = INVENTORY_GetFirstItem(pInventory); pIt; pIt = INVENTORY_GetNextItem(pIt))
     {
         D2UnitStrc* pItem = INVENTORY_UnitIsItem(pIt);
-        if (ITEMS_IsUniqueWithFileIndex(pItem, nFileIndex) && ITEMS_GetInvPage(pItem) != 1)
+        if (ITEMS_IsUniqueWithFileIndex(pItem, nFileIndex) && ITEMS_GetInventoryPage(pItem) != 1)
         {
             return pItem;
         }
@@ -1882,7 +1882,7 @@ D2UnitStrc* __fastcall ITEMS_FindQuestItem(D2GameStrc* pGame, D2UnitStrc* pUnit,
     for (D2UnitStrc* pItem = INVENTORY_GetFirstItem(pInventory); pItem; pItem = INVENTORY_GetNextItem(pItem))
     {
         D2UnitStrc* pCheckItem = INVENTORY_UnitIsItem(pItem);
-        if (dwItemCode == ITEMS_GetBaseCode(pCheckItem) && ITEMS_GetInvPage(pCheckItem) != INVPAGE_EQUIP)
+        if (dwItemCode == ITEMS_GetBaseCode(pCheckItem) && ITEMS_GetInventoryPage(pCheckItem) != INVPAGE_EQUIP)
         {
             D2ItemsTxt* pItemsTxtRecord = DATATBLS_GetItemsTxtRecord(!pCheckItem ? -1 : pCheckItem->dwClassId);
             if (!pItemsTxtRecord || !pItemsTxtRecord->nQuest || !pItemsTxtRecord->nQuestDiffCheck || pGame->nDifficulty <= STATLIST_UnitGetStatValue(pCheckItem, STAT_QUESTITEMDIFFICULTY, 0))
