@@ -19,13 +19,6 @@ struct D2DrlgCoordsStrc;
 
 extern "C" const char gszEmptyAssertText; // 0x006CC837
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
-void __stdcall DUNGEON_IncreaseAlliedCountOfRoom(D2ActiveRoomStrc* pRoom); // 0x00619EE0
-D2UnitStrc** __fastcall DUNGEON_GetUnitListFromRoom(D2ActiveRoomStrc* pRoom); // 0x00619F60
-D2UnitStrc** __fastcall DUNGEON_GetUnitUpdateListFromRoom(D2ActiveRoomStrc* pRoom, int bUpdate); // 0x00619F90
-int __stdcall D2Common_10084(D2ActiveRoomStrc* pRoom); // 0x0061AB60
-int __stdcall UNITS_GetClientCoordY(D2UnitStrc* pUnit); // 0x006206B0
-void __stdcall PATH_ResetDynamicPathRoom(D2DynamicPathStrc* pDynamicPath); // 0x0064FC20
-void __stdcall UNITS_ResetRoom(D2UnitStrc* pUnit); // 0x00620B50
 void __stdcall UNITROOM_RemoveUnitFromUpdateQueue(D2UnitStrc* pUnit); // 0x0064C1B0
 
 inline int UNITS_GetXPositionInline(D2UnitStrc* pUnit)
