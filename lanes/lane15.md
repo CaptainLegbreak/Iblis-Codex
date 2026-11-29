@@ -13,18 +13,17 @@ tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane
 
 ### Ready
 
-- Sat Nov 28 17:55 PST 2026 (**re-verifying on #523**, which made D2Client /Ob1; the new hash replaces this line within the half hour): **lane15/decls-root** (67fc4ef82, on main ee449d564 = #522; merge-tree clean on #522). D2Client's root
-  folder, the nine unclaimed units (Unknown_0044B400, 0044BA20, 0045C370, 0045FB80, 00482C70, 004A9BD0, 004D9FC0, 004E1320,
-  004E4670): 69 private `// 0x` declarations go. Other modules' symbols through tools/genheaders.py (missing lines appended to
-  D2CommonApi.h, D2GameApi.h, D2MCPClientApi.h with the definition's type); D2Client's own: where D2Client.h/D2ClientFuncs.h
-  already declares the address the copy just goes, otherwise the definition's prototype is appended to D2ClientFuncs.h (34
-  lines). Left in place (56 addresses): a copy whose header line would clash with another unit's own declaration or with the
-  generated data's `extern "C"` placeholder (those are type_disagreement items in claimed files), static/duplicated
-  definitions, copies under another name, Unknown_00482C70.cpp's D2Common copies (it defines a static UNITS_GetWeaponClass),
-  and anything above a unit's first #include (pins). All 253 touched units and includers compile equal before the full build.
-  VERIFIED tree 4f48de918e97b22d664e581c5e6fa044490fa6bd; Game.exe identical. Audit guard vs main: no count rose (pointer
-  casts 4,476 -> 4,476). Linkdebt: 12,960 -> 12,960, no module changed (the copies removed already agreed with their
-  definitions' names and types).
+- Sat Nov 28 19:05 PST 2026: **lane15/decls-root** (38d37dbd9, on main 3271aecc1 = #523; merge-tree clean on #523; replaces
+  67fc4ef82, same change regenerated on #523 since D2Client is /Ob1 now). D2Client's root folder, the nine unclaimed units
+  (Unknown_0044B400, 0044BA20, 0045C370, 0045FB80, 00482C70, 004A9BD0, 004D9FC0, 004E1320, 004E4670): 69 private `// 0x`
+  declarations go. Other modules' symbols through tools/genheaders.py (missing lines appended to D2CommonApi.h, D2GameApi.h,
+  D2MCPClientApi.h with the definition's type); D2Client's own: where D2Client.h/D2ClientFuncs.h already declares the address
+  the copy just goes, otherwise the definition's prototype is appended to D2ClientFuncs.h (34 lines). Left in place (56
+  addresses): a copy whose header line would clash with another unit's own declaration or with the generated data's
+  `extern "C"` placeholder (type_disagreement items in claimed files), static/duplicated definitions, copies under another
+  name, Unknown_00482C70.cpp's D2Common copies (it defines a static UNITS_GetWeaponClass), anything above a unit's first
+  #include (pins). VERIFIED tree 06d211dfd1ce742400f3374de0b8e01e95dca34c; Game.exe identical. Audit guard vs main: no
+  count rose. Linkdebt: 12,916 -> 12,916, no module changed (the copies removed already agreed with their definitions).
 
 ### Claimed
 
