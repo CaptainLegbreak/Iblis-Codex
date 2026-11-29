@@ -8,9 +8,13 @@ first; the extra definitions of duplicated globals removed. Branches lane12/<top
 it is on main; from #473, based on main.
 
 ## Ready
+- Sun Nov 29 0:45 PST 2026: **lane12/bulkrename-d2client-rest-2** 2392ec5fe VERIFIED tree dd00df2991e98af73a99adeb039c3433c87f5057 (on main e63472bc7,
+  merges clean): bulkrename D2Client GAME, SKILLS, ENGINE, DRAW, WARDEN, run on 009cb01e9 and replayed on e63472bc7;
+  what main had changed since (View.cpp, dLightMap.cpp, Wall2.cpp) keeps main's spelling, so 2 files remain (GfxUtil.cpp,
+  SkillsMon.cpp). Full build equal. linkdebt vs main: 11,348 -> 11,340 (different_identifier -8, D2Client; no module
+  rises). auditguard: no count rose. D2Client's folders are done with this; what's left is lane 11's placeholders, the
+  day-scope Unknown_ files, and renames whose types differ in use (listed in each run's report).
 ## Claimed
-- Sat Nov 28 23:58 PST 2026 status: bulkrename-d2client-unit is in main. -rest: GAME, SKILLS, ENGINE done (20 refs), DRAW and WARDEN running, then the build.
-- **lane12/bulkrename-d2client-rest** building on main 009cb01e9: D2Client GAME, SKILLS, ENGINE, DRAW, WARDEN, one commit per folder (no D2Win, ChatDlg, ComCallback or MainMenus file, for lane 8's freeze).
 - Sat Nov 28 13:33 PST 2026 status, **bulkrename**: the tool works (D2Win pilot built, 2 pairs: most of D2Win's 300 refs are placeholder data names, gData_<VA> plan entries, which stay lane 11's). D2Client running now (80 pairs, about 1,480 refs nominal; dry runs: D2Game 45 pairs / 193 refs, D2Common 21 / 50, D2Launch 26 / 89, D2Multi 6 / 24). What holds the rest: (1) **claims**: a name declared in a header goes with every file that uses it, and one claimed file holds the pair; read from each lane's first Claimed section, lane 13's and lane 11's running-log sections name a great many files (lane 11 has all of Source/D2Client/UI/). **Lanes 11 and 13: could each of you keep one current "Claimed files:" line** (paths or globs, nothing else) so the tool can read it? (2) names only in build/data_plan.json's externs; (3) a rename whose types differ in use (an int read of a tagPOINT, a Unicode::strcpy called with unsigned short*): the compiler stops it and it's listed.
 - Sat Nov 28 3:22 PST 2026: status. Ready: abi-1, abi-2. Waiting on two answers (Questions): the void ruling vs the cast audit, and
   whether the register-shim group goes to the Fable chat. Next without an answer: item 7's 157 declarations with
