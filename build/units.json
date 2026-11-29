@@ -9241,6 +9241,11 @@
      "name": "?GAME_CloseAllPanels@@YAXXZ"
     },
     {
+     "va": "0x0044C6E0",
+     "length": 111,
+     "name": "?WINMAIN_DrainPacketQueues@@YAXXZ"
+    },
+    {
      "va": "0x0044C750",
      "length": 63,
      "name": "?GAME_InitRooms@@YAXXZ"
@@ -12868,11 +12873,6 @@
      "va": "0x0044B8A0",
      "length": 370,
      "name": "?WINMAIN_LauncherRun@@YGHPAXPAUD2ClientCharRecordStrc@@@Z"
-    },
-    {
-     "va": "0x0044C6E0",
-     "length": 111,
-     "name": "?WINMAIN_DrainPacketQueues@@YAXXZ"
     },
     {
      "va": "0x006CA9A0",
