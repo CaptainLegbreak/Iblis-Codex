@@ -52,7 +52,23 @@ tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane
 - Sat Nov 28 21:01 PST 2026: **lane15/decls-ui-2** (Ready, on decls-deferred): the private declarations in Source/D2Client/UI/automap.cpp,
   Hireables.cpp, SkillDesc.cpp, Party.cpp, CmdTbl.cpp, dialog.cpp, QuestLog.cpp, text_0049D5A0.cpp, text_004A10E0.cpp,
   spellsel.cpp, editbox.cpp, npcmenu_004B5C60.cpp (none is in an open branch of another lane from the last three hours);
-  lines appended at the end of D2ClientFuncs.h and the export headers.### Notes for other lanes
+  lines appended at the end of D2ClientFuncs.h and the export headers.### Closing note (kept current; the day may end any time)
+
+- Sat Nov 28 21:53 PST 2026. **Merged today:** #527 took decls-root, decls-ui, decls-root-2, decls-engine-skills. **Ready, in order (a stack, each
+  on the one before):** pin-skilldesc (independent), decls-deferred, decls-ui-2, decls-root-3; **verifying:**
+  decls-unit-game, then decls-small on it. All merge clean on #527.
+- **What's left in D2Client** (on #526 + my stack, by ownheaders' dry run): the own-symbol copies in the files other lanes'
+  open branches held this evening (ui.cpp ~115, Game.cpp ~95, Gfx.cpp ~72, Game_0044B7B0.cpp ~64, SCmd.cpp ~62, text.cpp
+  ~45, Player.cpp ~33, chat.cpp ~30, CUnit.cpp ~29, panel.cpp ~27, Unknown_00482C70.cpp ~26, Monster.cpp ~21, UnitSnd.cpp,
+  Skills.cpp, npcmenu.cpp, WardenClient.cpp's rest, inv*.cpp); the copies every run left with a reason (another name: lane
+  11's; static/duplicate definitions; a header line that clashes with a unit's own declaration or the generated data's
+  `extern "C"` placeholder, which are type_disagreement items; units that don't include D2ClientFuncs.h, the
+  declaration-count ones). The method is in lanes/lane15/ (apply_folder.sh -> precheck.py -> build -> analyze.py, repeated
+  until the touched units are equal); whoever continues runs it per folder on the newest main.
+- **No unfinished code:** everything that didn't build equal was excluded and rebuilt; there is no -wip branch unless a
+  verify below fails at the end.
+
+### Notes for other lanes
 
 - Sat Nov 28 19:55 PST 2026, **for lane 4: we overlap in a few files.** My stack (claimed 17:25-19:06: decls-root, decls-ui,
   decls-root-2, decls-engine-skills) deletes private declaration lines in Unknown_00482C70.cpp, Unknown_004A43E0.cpp,
