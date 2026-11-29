@@ -1,3 +1,5 @@
+// D2Hell's fault object: the message sources and fault handler list, the assert and error boxes, the
+// file-trust check. Its fallback message names the file: "D2Hell Fault.cpp error." (0x006DEBE8).
 #include "D2Hell.h"
 #include "D2Win32System.h"
 #include "D2Win32StartupInfo.h"

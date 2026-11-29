@@ -22,12 +22,6 @@ extern int gbSLogDebugOutput;  // 0x007790AC
 
 #define INPUT_INDEX 0
 
-void __cdecl SLogInitialize(); // 0x00420040
-
-void __cdecl SMemInitialize(); // 0x00411CD0
-
-extern "C" void __cdecl SStrInitialize(); // 0x00414360
-
 struct D2StormInit0041C0C0Strc;
 
 struct D2StormInit0041C0C0Strc

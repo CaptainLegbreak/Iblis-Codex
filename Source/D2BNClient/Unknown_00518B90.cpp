@@ -1,7 +1,6 @@
 #include "D2BNClient.h"
 #include "StormApi2.h"
 
-void __cdecl BNMESSQUEUE_DeleteQueueLock();                                                                // 0x00520200
 void* gpField00Arg;                                                                                // 0x0088185C
 
 struct D2BnLogStrc

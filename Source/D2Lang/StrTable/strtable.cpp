@@ -284,7 +284,7 @@ wchar_t* __fastcall STRTABLE_GetUntranslatedString(const char* szKey)
     strcat(szText, gszNotTranslated);
     const int nChars = UNISYS_GetCodePageCharCount(szText, nLength);
     pNode->pText = (wchar_t*)FOG_Alloc(nChars * 2 + 2, ".\\StrTable\\strtable.cpp", 0x271, 0);
-    sub_00526320_ToUnicode((Unicode*)pNode->pText, szText, nChars);
+    UNICODE_ToUnicode((Unicode*)pNode->pText, szText, nChars);
     FOG_Free(szText, ".\\StrTable\\strtable.cpp", 0x277, 0);
     return pNode->pText;
 }
@@ -590,7 +590,7 @@ int __fastcall STRTABLE_LoadStringTables(D2PoolSystemStrc* pMemPool, const char*
         gppStringIndex[i] = pText;
         const char* szText = (char*)sghStringTable + pNodes[i].dwKeyOffset;
         const int nCount = UNISYS_GetCodePageCharCount(szText, pNodes[i].nNameLen) + 1;
-        sub_00526320_ToUnicode(gppStringIndex[i], szText, nCount);
+        UNICODE_ToUnicode(gppStringIndex[i], szText, nCount);
         pText += nCount;
     }
 
@@ -621,7 +621,7 @@ int __fastcall STRTABLE_LoadStringTables(D2PoolSystemStrc* pMemPool, const char*
         gppPatchStringIndex[i] = pText;
         const char* szText = (char*)sghPatchStringTable + pNodes[i].dwKeyOffset;
         const int nCount = UNISYS_GetCodePageCharCount(szText, pNodes[i].nNameLen) + 1;
-        sub_00526320_ToUnicode(gppPatchStringIndex[i], szText, nCount);
+        UNICODE_ToUnicode(gppPatchStringIndex[i], szText, nCount);
         pText += nCount;
     }
 
@@ -654,7 +654,7 @@ int __fastcall STRTABLE_LoadStringTables(D2PoolSystemStrc* pMemPool, const char*
             gppExpansionStringIndex[i] = pText;
             const char* szText = (char*)sghExpansionStringTable + pNodes[i].dwKeyOffset;
             const int nCount = UNISYS_GetCodePageCharCount(szText, pNodes[i].nNameLen) + 1;
-            sub_00526320_ToUnicode(gppExpansionStringIndex[i], szText, nCount);
+            UNICODE_ToUnicode(gppExpansionStringIndex[i], szText, nCount);
             pText += nCount;
         }
     }
@@ -749,7 +749,7 @@ void __stdcall D2LANG_FormatInt(Unicode* pOut, int nValue, int nSize)
         Unicode wszStar[2];
         wszStar[0].wChar = 0;
         wszStar[1].wChar = 0;
-        sub_00526320_ToUnicode(wszStar, "*", 2);
+        UNICODE_ToUnicode(wszStar, "*", 2);
         sub_005267E0(pOut, wszStar);
     }
 }
@@ -791,7 +791,7 @@ void __stdcall STR_GroupUintDigits(Unicode* pOut, unsigned int nValue, int nSize
     Unicode wszStar[2];
     wszStar[0].wChar = 0;
     wszStar[1].wChar = 0;
-    sub_00526320_ToUnicode(wszStar, "*", 2);
+    UNICODE_ToUnicode(wszStar, "*", 2);
     sub_005267E0(pOut, wszStar);
 }
 
@@ -839,7 +839,7 @@ void __stdcall STR_GroupInt64Digits(Unicode* pOut, __int64 nValue, int nSize)
     Unicode wszStar[2];
     wszStar[0].wChar = 0;
     wszStar[1].wChar = 0;
-    sub_00526320_ToUnicode(wszStar, "*", 2);
+    UNICODE_ToUnicode(wszStar, "*", 2);
     sub_005267E0(pOut, wszStar);
 }
 
@@ -910,7 +910,7 @@ void __stdcall STR_GroupUint64DigitsWithSuffix(Unicode* pOut, unsigned __int64 n
         Unicode wszStar[2];
         wszStar[0].wChar = 0;
         wszStar[1].wChar = 0;
-        sub_00526320_ToUnicode(wszStar, "*", 2);
+        UNICODE_ToUnicode(wszStar, "*", 2);
         sub_005267E0(pOut, wszStar);
     }
 }

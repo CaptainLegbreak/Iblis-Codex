@@ -132,7 +132,7 @@ int __fastcall CLIENTS_GetUnitY(D2UnitStrc* pUnit); // 0x0045AE20
 
 extern "C" D2AiCmdStrc* __fastcall AIGENERAL_GetCurrentAiCommandFromUnit(D2UnitStrc* pUnit); // 0x0058EE80
 
-void __fastcall AITACTICS_SetVelocity(D2UnitStrc* pUnit, int nParam, int nVel, unsigned char nArg); // 0x005DE190
+void __fastcall AITACTICS_SetAiParam(D2UnitStrc* pUnit, int nParam, int nVel, unsigned char nArg); // 0x005DE190
 
 
 struct D2ActiveRoomStrc;
@@ -3100,7 +3100,7 @@ void __fastcall AITHINK_Fn050_Mephisto(D2GameStrc* game,D2UnitStrc* unit,D2AiTic
         break;
     case 1:
         state=0;
-        AITACTICS_SetVelocity(unit,0,50,0);
+        AITACTICS_SetAiParam(unit,0,50,0);
         if(AITACTICS_WalkAwayFromTarget(game,unit,target,8,1)) break;
         if(combat) {
             AITACTICS_UseSkill(game,unit,stats->nSkillMode[2],stats->nSkill[2],target,0,0);
@@ -3147,13 +3147,13 @@ void __fastcall AITHINK_Fn050_Mephisto(D2GameStrc* game,D2UnitStrc* unit,D2AiTic
             else AITACTICS_UseSkill(game,unit,stats->nSkillMode[2],stats->nSkill[2],target,0,0);
         }
         else {
-            AITACTICS_SetVelocity(unit,0,50,0);
+            AITACTICS_SetAiParam(unit,0,50,0);
             if(!AITACTICS_WalkToTargetWithRandomPathType(game,unit,target,3,1)) AITACTICS_WalkCloseToUnit(game,unit,12);
         }
         break;
     case 4:
         state=0;
-        AITACTICS_SetVelocity(unit,0,50,0);
+        AITACTICS_SetAiParam(unit,0,50,0);
         if(!D2GAME_AICORE_WalkToOwner(game,unit,target,6)) {
             D2GAME_EVENTS_Delete(game,unit,2,0);
             if(!D2GAME_AICORE_Escape(game,unit,target,12,6)) AITACTICS_WalkCloseToUnit(game,unit,12);
@@ -3165,7 +3165,7 @@ void __fastcall AITHINK_Fn050_Mephisto(D2GameStrc* game,D2UnitStrc* unit,D2AiTic
         if(AI_ROLL_PERCENT(seed)<65) {
             if(AI_ROLL_PERCENT(seed)<65 || distance>5) AITACTICS_WalkToTargetWithRandomPathType(game,unit,target,4,0);
             else {
-                AITACTICS_SetVelocity(unit,0,0,4);
+                AITACTICS_SetAiParam(unit,0,0,4);
                 AITACTICS_WalkToTargetUnitWithFlags(game,unit,target,7);
             }
         }
@@ -3828,7 +3828,7 @@ void __fastcall AITHINK_Fn073_AbyssKnight(D2GameStrc* pGame, D2UnitStrc* pUnit, 
 
     if ((int)((unsigned int)SEED_RollRandomNumber(pSeed) % 100) < AI_PARAM(pGame, pMonStatsTxt, ABYSSKNIGHT_AI_PARAM_APPROACH_CHANCE_PCT))
     {
-        AITACTICS_SetVelocity(pUnit, 2, 0, ((unsigned int)SEED_RollRandomNumber(pSeed) & 1) + 6);
+        AITACTICS_SetAiParam(pUnit, 2, 0, ((unsigned int)SEED_RollRandomNumber(pSeed) & 1) + 6);
         AITACTICS_WalkToTargetUnitWithFlags(pGame, pUnit, pTarget, 7);
         return;
     }
@@ -5431,7 +5431,7 @@ SUCCESS:
                     pAiControl->dwAiParam[1] = tCoord.nX; pAiControl->dwAiParam[2] = tCoord.nY;
                 }
                 --pAiControl->dwAiParam[0];
-                AITACTICS_SetVelocity(pUnit, 7, 0, 0);
+                AITACTICS_SetAiParam(pUnit, 7, 0, 0);
                 AITACTICS_ChangeModeAndTargetCoordinatesOneStep(pGame, pUnit, pAiControl->dwAiParam[1], pAiControl->dwAiParam[2], 8);
                 AITACTICS_Idle(pGame, pUnit, 12);
                 return;
@@ -5450,7 +5450,7 @@ SUCCESS:
                 if (nMoveX == nX && nMoveY == nY) { ++nMoveX; ++nMoveY; }
             }
             pAiControl->dwAiParam[1] = nMoveX; pAiControl->dwAiParam[2] = nMoveY;
-            AITACTICS_SetVelocity(pUnit, 1, 0, 0);
+            AITACTICS_SetAiParam(pUnit, 1, 0, 0);
             AITACTICS_ChangeModeAndTargetCoordinatesOneStep(pGame, pUnit, nMoveX, nMoveY, 8);
             AITACTICS_Idle(pGame, pUnit, 12);
             --pAiControl->dwAiParam[0];

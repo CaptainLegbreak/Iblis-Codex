@@ -90,7 +90,7 @@ static inline int BUTTON_IsPointInside(D2WinButtonStrc* pButton, int nX, int nY)
 static void __stdcall BUTTON_DrawText(int nOffsetY, D2WinButtonStrc* pButton)
 {
     D2Win_10127_SetFont(pButton->eFont);
-    const int nTextHeight = D2Win_10125();
+    const int nTextHeight = FONT_GetFontHeight();
     int nOffsetX = (pButton->nWidth - D2Win_10121_GetTextWidth((const Unicode*)pButton->wszText)) / 2;
     if (nOffsetX < 0)
     {
@@ -422,7 +422,7 @@ int __stdcall BUTTON_HandleMouseDown(SMSGHANDLER_PARAMS* pMsg)
         pButton->bIsCallbackPending = 1;
     }
     if (!(pButton->dwButtonFlags & 4))
-        D2SOUND_10039("data\\global\\sfx\\cursor\\button.wav");
+        D2SOUNDFAST_PlayWave("data\\global\\sfx\\cursor\\button.wav");
     if ((pButton->dwButtonFlags & 3) && pButton->field_34)
     {
         D2_ASSERT(gnWinCallbackDepth > 0, 0x221);

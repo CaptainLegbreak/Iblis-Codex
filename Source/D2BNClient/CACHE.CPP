@@ -46,10 +46,6 @@ extern "C" __declspec(dllimport) int __stdcall ReadFile(void* hFile, void* pBuff
 extern "C" __declspec(dllimport) unsigned long __stdcall SetFilePointer(void* hFile, long nDistance, long* pnDistanceHigh, unsigned long dwMoveMethod); // 0x006CC1AC
 
 
-void __cdecl BNDOWNLOAD_LogPrintf(const char* szFormat, ...);                                                   // 0x00518D40
-
-void __cdecl sub_00519000_InitCryptTable(); // 0x00519000
-
 void __cdecl CACHE_DeleteCacheFile();                                                                // 0x005192A0
 
 struct D2CacheRecordStrc
@@ -67,8 +63,6 @@ struct D2CacheRecordStrc
     D2FileTimeStrc tExpiry;
     char szName[0x104];
 };
-
-extern unsigned int gadwCacheCrcTable[];                                                            // 0x0072FB80
 
 static D2CacheHeaderStrc* gpCacheHeader; // 0x00881880
 

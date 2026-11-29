@@ -125,15 +125,11 @@ int __fastcall sub_005262A0_Utf8CountChars(const char* pSrc, int nCount)
 }
 
 // build: symbol ?UNICODE_UnicodeCharUtf8Length@* 0x005262F0
-int __fastcall UNICODE_UnicodeCharUtf8Length(const Unicode* pChar)
-{
-    char szBuffer[8];
-    return UNICODE_UnicodeCharToUtf8(szBuffer, *pChar);
-}
+int __fastcall UNICODE_UnicodeCharUtf8Length(const Unicode* pChar); // 0x005262F0
 
 
 // 0x00526320
-Unicode* __fastcall sub_00526320_ToUnicode(Unicode* pDest, const char* szSource, int nLength)
+Unicode* __fastcall UNICODE_ToUnicode(Unicode* pDest, const char* szSource, int nLength)
 {
     int nDest = 0;
     const int nSourceLength = strlen(szSource);

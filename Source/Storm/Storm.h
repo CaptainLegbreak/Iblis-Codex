@@ -125,7 +125,7 @@ extern "C" int __fastcall deflate(z_stream* strm, int flush); // 0x00428C60
 int __stdcall GetCmdIndex(const char* s); // 0x00405570
 unsigned long __stdcall SFileSetFilePointer(void* hFile, long lDistanceToMove, long* plDistanceToMoveHigh, unsigned long dwMoveMethod); // 0x004165A0
 void __stdcall SErrSetLastError(unsigned int); // 0x0041C340
-extern "C" void __stdcall SMemZero(void* pDest, unsigned int nSize); // 0x0041D300
+extern "C" void __stdcall SMemZero(void* pLocation, unsigned int nLength); // 0x0041D300
 
 // build: symbol ?FOG_DisplayHalt@* 0x00408A60
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
@@ -689,3 +689,25 @@ typedef void (__fastcall* free_func)(void* opaque, void* address);
 
 typedef unsigned int size_t;
 
+struct D2StormBigStrc;
+void __cdecl SMemInitialize(); // 0x00411CD0
+extern "C" int __stdcall SMemFree(void* pMemory, const char* szFile, int nLine, unsigned int dwFlags); // 0x00412650
+char* __stdcall SStrChrR(const char* szString, char nChar); // 0x004134D0
+unsigned int __stdcall SStrCopy(char* dest,const char* source,unsigned int limit); // 0x004135D0
+unsigned int __stdcall SStrLen(const char* szString); // 0x00413750
+unsigned int __stdcall SStrPack(char* dest, const char* source, unsigned int limit); // 0x00413800
+extern "C" int __cdecl SStrPrintf(char* szDest, unsigned int nMaxCount, const char* szFormat, ...); // 0x00413A40
+double __cdecl sub_00414260_PowInt(double x, int nExp); // 0x00414260
+extern "C" void __cdecl SStrInitialize(); // 0x00414360
+int __stdcall SRegLoadValue(const char* szKeyName, const char* szValueName, unsigned int nFlags, unsigned long* pValue); // 0x00414F10
+int __stdcall SFileGetFileSize(void* hFile, unsigned int* pdwFileSizeHigh); // 0x00416370
+int __stdcall SFileCloseFile(void* hFile); // 0x004198D0
+int __stdcall SFileOpenFile(const char* szFileName, void** phFile); // 0x00419980
+int __stdcall SFileReadFile(void* hFile, void* pBuffer, int nToRead, int* pnRead, void* pOverlapped); // 0x0041B050
+void* __fastcall StormGetInstance(); // 0x0041BEF0
+void __stdcall SErrReportResourceLeak(const char* szName); // 0x0041D1E0
+int __stdcall SMemCmp(void* pLocation1, void* pLocation2, unsigned int nSize); // 0x0041D200
+void __stdcall SMemFill(void* pLocation, unsigned int nLength, unsigned char nFillWith); // 0x0041D2C0
+void __cdecl SLogInitialize(); // 0x00420040
+void __stdcall SBigNew(D2StormBigStrc** ppBig); // 0x00423950
+void __stdcall SBigDel(D2StormBigStrc* pBig); // 0x00424E40

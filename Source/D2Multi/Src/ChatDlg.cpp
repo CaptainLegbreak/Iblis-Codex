@@ -71,7 +71,7 @@ struct SMSGHANDLER_PARAMS;
 
 
 
-D2CelFileStrc* __fastcall sub_004FA9B0_LoadCellFile(const char* szFile, int nType); // 0x004FA9B0
+D2CelFileStrc* __fastcall ARCHIVE_LoadCellFile(const char* szFile, int nType); // 0x004FA9B0
 
 void __stdcall sub_00504D30(D2CelFileStrc* pCellFileA, D2CelFileStrc* pCellFileB); // 0x00504D30
 
@@ -251,7 +251,6 @@ void __fastcall CHATDLG_ShowError(const Unicode* pText, D2LaunchCallback pfnDone
 int __fastcall CHATDLG_PrintMessage(const Unicode* pText, int nColor); // 0x0043E5F0
 
 
-Unicode* __fastcall sub_00526700(Unicode* pDest, const Unicode* pSource); // 0x00526700
 
 char gaszHistory[10][0x100]; // 0x0077B1D8
 
@@ -355,7 +354,6 @@ extern unsigned char gnSelectModeB; // 0x0070CD63
 
 extern unsigned char gnSelectModeA; // 0x0070CD62
 
-void __fastcall sub_00526F20_ToUnicode(Unicode* pDst, const char* szSrc, int nMaxLength); // 0x00526F20
 
 void __fastcall sub_004FCC40_AddLine(D2WinControlStrc* pControl, const Unicode* pText, int nColor, int nA, int nB); // 0x004FCC40
 
@@ -402,7 +400,7 @@ struct D2WinTextBoxStrc;
 
 struct UnicodeChar;
 
-int __stdcall D2Win_10033(D2WinControlStrc* pControl, int nArg); // 0x004FA470
+int __stdcall CONTROL_SetActiveList(D2WinControlStrc* pControl, int nArg); // 0x004FA470
 
 void __fastcall sub_004FC720(D2WinControlStrc* pList, int nValue); // 0x004FC720
 
@@ -447,7 +445,6 @@ extern "C" char* __cdecl strncpy(char* szDest, const char* szSource, unsigned in
 
 const Unicode* __fastcall sub_004FDD90_GetEditText(D2WinControlStrc* pControl);                             // 0x004FDD90
 
-Unicode* __fastcall sub_00526F20(Unicode* pDst, const char* szSrc, int nMaxLength);                  // 0x00526F20
 
 void __cdecl CHATDLG_CreateClassScreen();                                                              // 0x004406F0
 
@@ -471,7 +468,7 @@ void __fastcall sub_004FB870_InsertRow(D2WinControlStrc* pControl, int nRow);   
 
 int __fastcall D2Win_10188(D2WinTextBoxStrc* pTextBox, int nLineNum, int nColor); // 0x004FBDE0
 
-const char* __stdcall D2Win_10161(int nA, int nB, int nC, int nD);                                         // 0x005068A0
+const char* __stdcall D2COMP_GetCharTitle(int nA, int nB, int nC, int nD);                                         // 0x005068A0
 
 void __stdcall STR_GroupUint64DigitsWithSuffix(Unicode* wszOut, int nA, int nB, int nMaxLength);                   // 0x005255C0
 
@@ -569,7 +566,7 @@ void __stdcall sub_004FA590_RunLoop(D2LaunchCallback pfnCallback); // 0x004FA590
 
 void __cdecl COMCALLBACK_ClearChannel(); // 0x004495A0
 
-void __stdcall D2Win_10146(); // 0x00505100
+void __stdcall D2COMP_FreeAllCompositeUnits(); // 0x00505100
 
 void __cdecl CHATDLG_FreeNameList(); // 0x0043F800
 
@@ -618,13 +615,13 @@ int __cdecl CHATDLG_DestroyGameListControls(); // 0x00444E20
 
 void __cdecl CHATDLG_CreateGatewayControls(); // 0x00440FC0
 
-int __fastcall D2Win_10015(); // 0x004F8FE0
+int __fastcall D2WIN_Init(); // 0x004F8FE0
 
-int __stdcall D2Win_10005(int nResolution); // 0x004F90A0
+int __stdcall D2WIN_SetResolution(int nResolution); // 0x004F90A0
 
 int __fastcall CHATDLG_RunChat(D2ConfigStrc* pInfo); // 0x00441B70
 
-int __fastcall D2Win_10016(); // 0x004FA550
+int __fastcall D2WIN_Shutdown(); // 0x004FA550
 
 extern D2WinControlInitStrc gtWaitInit; // 0x0070D3C0
 
@@ -970,111 +967,111 @@ void __cdecl CHATDLG_LoadFrontEndCels()
     char szPath[0x104];
 
     sprintf(szPath, "%s\\UI\\FrontEnd\\PopUpLargest2", gszDataGlobal);
-    gpPopUpLargest2CelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpPopUpLargest2CelFile = ARCHIVE_LoadCellFile(szPath, 0);
     sprintf(szPath, "%s\\UI\\FrontEnd\\MediumButtonBlank2", gszDataGlobal);
-    gpMediumButtonBlank2CelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpMediumButtonBlank2CelFile = ARCHIVE_LoadCellFile(szPath, 0);
     sprintf(szPath, "%s\\UI\\BIGMENU\\bnet", gszDataGlobal);
-    gpChatBackground = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpChatBackground = ARCHIVE_LoadCellFile(szPath, 0);
     sprintf(szPath, "%s\\UI\\BIGMENU\\waitingroombkgd", gszDataGlobal);
-    gpWaitingRoomBkgdCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpWaitingRoomBkgdCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     sprintf(szPath, "%s\\UI\\CURSOR\\ohand", gszDataGlobal);
-    gpBnetCursorOHandCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpBnetCursorOHandCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     sprintf(szPath, "%s\\UI\\CURSOR\\lrotate", gszDataGlobal);
-    gpCursorLRotateCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpCursorLRotateCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     sprintf(szPath, "%s\\UI\\BIGMENU\\scrollbar", gszDataGlobal);
-    gpScrollBarCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpScrollBarCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     sprintf(szPath, "%s\\UI\\FRONTEND\\joingamescrollbars", gszDataGlobal);
-    gpBnetJoinGameScrollBarsCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpBnetJoinGameScrollBarsCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     sprintf(szPath, "%s\\UI\\BIGMENU\\chatleftbuttons", gszDataGlobal);
-    gpChatLeftButtonsCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpChatLeftButtonsCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     sprintf(szPath, "%s\\UI\\BIGMENU\\chatleftbuttons1", gszDataGlobal);
-    gpChatLeftButtons1CelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpChatLeftButtons1CelFile = ARCHIVE_LoadCellFile(szPath, 0);
     sprintf(szPath, "%s\\UI\\BIGMENU\\chatleftbuttons2", gszDataGlobal);
-    gpChatLeftButtons2CelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpChatLeftButtons2CelFile = ARCHIVE_LoadCellFile(szPath, 0);
     sprintf(szPath, "%s\\UI\\BIGMENU\\chatrightbuttons", gszDataGlobal);
-    gpChatRightButtonsCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpChatRightButtonsCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     sprintf(szPath, "%s\\UI\\BIGMENU\\chatrighttopbuttons", gszDataGlobal);
-    gpChatRightTopButtonsCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpChatRightTopButtonsCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     sprintf(szPath, "%s\\UI\\BIGMENU\\chatarrows", gszDataGlobal);
-    gpChatArrowsCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpChatArrowsCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     sprintf(szPath, "%s\\UI\\BIGMENU\\joingamebckg", gszDataGlobal);
-    gpJoinGameBckgCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpJoinGameBckgCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     sprintf(szPath, "%s\\UI\\BIGMENU\\GameButtonBlank", gszDataGlobal);
-    gpGameButtonBlankCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpGameButtonBlankCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     sprintf(szPath, "%s\\UI\\BIGMENU\\joingameclickbox", gszDataGlobal);
-    gpJoinGameClickBoxCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpJoinGameClickBoxCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     sprintf(szPath, "%s\\UI\\BIGMENU\\numberarrows", gszDataGlobal);
-    gpNumberArrowsCelFileA = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpNumberArrowsCelFileA = ARCHIVE_LoadCellFile(szPath, 0);
     sprintf(szPath, "%s\\UI\\BIGMENU\\numberarrows", gszDataGlobal);
-    gpNumberArrowsCelFileB = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpNumberArrowsCelFileB = ARCHIVE_LoadCellFile(szPath, 0);
     sprintf(szPath, "%s\\UI\\BIGMENU\\numberarrows", gszDataGlobal);
-    gpNumberArrowsCelFileC = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpNumberArrowsCelFileC = ARCHIVE_LoadCellFile(szPath, 0);
     sprintf(szPath, "%s\\UI\\BIGMENU\\numberarrows", gszDataGlobal);
-    gpNumberArrowsCelFileD = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpNumberArrowsCelFileD = ARCHIVE_LoadCellFile(szPath, 0);
     sprintf(szPath, "%s\\UI\\BIGMENU\\numbergreyarrows", gszDataGlobal);
-    gpNumberGreyArrowsCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpNumberGreyArrowsCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     sprintf(szPath, "%s\\UI\\BIGMENU\\GreyLevelBox", gszDataGlobal);
-    gpGreyLevelBoxCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpGreyLevelBoxCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     sprintf(szPath, "%s\\UI\\BIGMENU\\createjoinbckg", gszDataGlobal);
-    gpCreateJoinBckgCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpCreateJoinBckgCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     sprintf(szPath, "%s\\UI\\BIGMENU\\okaybutton", gszDataGlobal);
-    gpOkayButtonCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpOkayButtonCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     sprintf(szPath, "%s\\UI\\BIGMENU\\creategamebckg", gszDataGlobal);
-    gpCreateGameBckgCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpCreateGameBckgCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     sprintf(szPath, "%s\\UI\\BIGMENU\\creategamebutton", gszDataGlobal);
-    gpCreateGameButtonCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpCreateGameButtonCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     sprintf(szPath, "%s\\UI\\BIGMENU\\widebuttonblank", gszDataGlobal);
-    gpBnetWideButtonBlankCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpBnetWideButtonBlankCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     sprintf(szPath, "%s\\UI\\BIGMENU\\CancelButtonBlank", gszDataGlobal);
-    gpBnetCancelButtonBlankCelFileB = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpBnetCancelButtonBlankCelFileB = ARCHIVE_LoadCellFile(szPath, 0);
     sprintf(szPath, "%s\\UI\\BIGMENU\\yesnobuttonblank", gszDataGlobal);
-    gpYesNoButtonBlankCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpYesNoButtonBlankCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\BIGMENU\\D2logoBlackBnet", gszDataGlobal);
-    gpD2LogoBlackBnetCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpD2LogoBlackBnetCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\BIGMENU\\D2logoBnet", gszDataGlobal);
-    gpD2LogoBnetCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpD2LogoBnetCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     sprintf(szPath, "%s\\UI\\BIGMENU\\blankbckg2", gszDataGlobal);
-    gpBlankBckg2CelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpBlankBckg2CelFile = ARCHIVE_LoadCellFile(szPath, 0);
     sprintf(szPath, "%s\\UI\\BIGMENU\\gembutton", gszDataGlobal);
-    gpGemButtonCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpGemButtonCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     sprintf(szPath, "%s\\UI\\BIGMENU\\LadderChoiceEXP", gszDataGlobal);
-    gpLadderChoiceExpCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpLadderChoiceExpCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     sprintf(szPath, "%s\\UI\\BIGMENU\\HardcoreLadderBckg", gszDataGlobal);
-    gpHardcoreLadderBckgCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpHardcoreLadderBckgCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     sprintf(szPath, "%s\\UI\\BIGMENU\\PlayerProfileBckg", gszDataGlobal);
-    gpPlayerProfileBckgCelFileB = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpPlayerProfileBckgCelFileB = ARCHIVE_LoadCellFile(szPath, 0);
     sprintf(szPath, "%s\\UI\\BIGMENU\\PlayerProfileBckg", gszDataGlobal);
-    gpPlayerProfileBckgCelFileA = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpPlayerProfileBckgCelFileA = ARCHIVE_LoadCellFile(szPath, 0);
     sprintf(szPath, "%s\\UI\\BIGMENU\\HelpBckg", gszDataGlobal);
-    gpHelpBckgCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpHelpBckgCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     sprintf(szPath, "%s\\UI\\BIGMENU\\radiobutton", gszDataGlobal);
-    gpRadioButtonCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpRadioButtonCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     sprintf(szPath, "%s\\UI\\BIGMENU\\radiobuttonGrey", gszDataGlobal);
-    gpRadioButtonGreyCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpRadioButtonGreyCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\BIGMENU\\PopUpOK", gszDataGlobal);
-    gpBnetPopUpOkCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpBnetPopUpOkCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\BIGMENU\\CancelButtonBlank", gszDataGlobal);
-    gpBnetCancelButtonBlankCelFileA = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpBnetCancelButtonBlankCelFileA = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\BIGMENU\\overalltab", gszDataGlobal);
-    gpOverallTabCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpOverallTabCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\BIGMENU\\amazontab", gszDataGlobal);
-    gpAmazonTabCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpAmazonTabCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\BIGMENU\\sorceresstab", gszDataGlobal);
-    gpSorceressTabCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpSorceressTabCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\BIGMENU\\necromancertab", gszDataGlobal);
-    gpNecromancerTabCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpNecromancerTabCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\BIGMENU\\paladintab", gszDataGlobal);
-    gpPaladinTabCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpPaladinTabCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\BIGMENU\\barbariantab", gszDataGlobal);
-    gpBarbarianTabCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpBarbarianTabCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\BIGMENU\\druidtab", gszDataGlobal);
-    gpDruidTabCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpDruidTabCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\ui\\BIGMENU\\assassintab", gszDataGlobal);
-    gpAssassinTabCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpAssassinTabCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\UncompOverlays\\SquelchAura", gszDataGlobal);
-    gpSquelchAuraCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpSquelchAuraCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\UncompOverlays\\SelectAura", gszDataGlobal);
-    gpSelectAuraCelFile = sub_004FA9B0_LoadCellFile(szPath, 0);
+    gpSelectAuraCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     sub_00504D30(gpSquelchAuraCelFile, gpSelectAuraCelFile);
 }
 
@@ -1592,14 +1589,14 @@ static int __stdcall CHATDLG_ReadRegValueHKLM(const char* szSubKey, const char* 
 // 0x0043DAD0
 int __fastcall CHATDLG_SetMainControlState(int bSet)
 {
-    sub_004F9740_SetControlState(gpControlMain, bSet);
+    CONTROL_SetVisible(gpControlMain, bSet);
     return 1;
 }
 
 // 0x0043DAF0
 int __stdcall sub_0043DAF0_OnConnect(int nArg)
 {
-    sub_004F9740_SetControlState(gpControlMain, 1);
+    CONTROL_SetVisible(gpControlMain, 1);
     return 1;
 }
 
@@ -1616,14 +1613,14 @@ extern D2WinControlStrc* gpControl_0077BCF0; // 0x0077BCF0
 // 0x0043DB20
 void __cdecl CHATDLG_DestroyDialogControls()
 {
-    sub_004F95C0_ControlDestroy(&gpCreateJoinBckgImage);
-    sub_004F95C0_ControlDestroy(&gpChannelScreenTitle);
-    sub_004F95C0_ControlDestroy(&gpControl_0077BCE4);
-    sub_004F95C0_ControlDestroy(&gpControl_0077BCE8);
-    sub_004F95C0_ControlDestroy(&gpChannelOkButton);
-    sub_004F95C0_ControlDestroy(&gpControl_0077BCF0);
-    sub_004F95C0_ControlDestroy(&gpChannelNameEdit);
-    sub_004F95C0_ControlDestroy(&gpChannelListBox);
+    CONTROL_Destroy(&gpCreateJoinBckgImage);
+    CONTROL_Destroy(&gpChannelScreenTitle);
+    CONTROL_Destroy(&gpControl_0077BCE4);
+    CONTROL_Destroy(&gpControl_0077BCE8);
+    CONTROL_Destroy(&gpChannelOkButton);
+    CONTROL_Destroy(&gpControl_0077BCF0);
+    CONTROL_Destroy(&gpChannelNameEdit);
+    CONTROL_Destroy(&gpChannelListBox);
     sub_004FA450_SetActive(gapChatDlgControls[CHATINIT_QUITBUTTON]);
     if (gpChatEdit)
         CONTROL_SetFocusedEditBox(static_cast<D2WinEditBoxStrc*>(gpChatEdit));
@@ -1705,7 +1702,6 @@ void __cdecl CHATDLG_FreeChatCellFile()
     gpChatCellFile = 0;
 }
 
-Unicode* __fastcall sub_005267E0(Unicode* pDst, const Unicode* pSrc);                                     // 0x005267E0
 
 
 
@@ -1732,28 +1728,28 @@ static void __cdecl CHATDLG_GetClassName(int nClass, Unicode* pDest)
     switch (nClass)
     {
     case 0:
-        sub_005267E0(pDest, D2LANG_GetStringFromTblIndex(0xFAB));
+        Unicode::strcpy(pDest, D2LANG_GetStringFromTblIndex(0xFAB));
         break;
     case 1:
-        sub_005267E0(pDest, D2LANG_GetStringFromTblIndex(0xFAA));
+        Unicode::strcpy(pDest, D2LANG_GetStringFromTblIndex(0xFAA));
         break;
     case 2:
-        sub_005267E0(pDest, D2LANG_GetStringFromTblIndex(0xFA9));
+        Unicode::strcpy(pDest, D2LANG_GetStringFromTblIndex(0xFA9));
         break;
     case 3:
-        sub_005267E0(pDest, D2LANG_GetStringFromTblIndex(0xFA8));
+        Unicode::strcpy(pDest, D2LANG_GetStringFromTblIndex(0xFA8));
         break;
     case 4:
-        sub_005267E0(pDest, D2LANG_GetStringFromTblIndex(0xFA7));
+        Unicode::strcpy(pDest, D2LANG_GetStringFromTblIndex(0xFA7));
         break;
     case 5:
-        sub_005267E0(pDest, D2LANG_GetStringFromTblIndex(0x2771));
+        Unicode::strcpy(pDest, D2LANG_GetStringFromTblIndex(0x2771));
         break;
     case 6:
-        sub_005267E0(pDest, D2LANG_GetStringFromTblIndex(0x2772));
+        Unicode::strcpy(pDest, D2LANG_GetStringFromTblIndex(0x2772));
         break;
     default:
-        sub_005267E0(pDest, D2LANG_GetStringFromTblIndex(0x1507));
+        Unicode::strcpy(pDest, D2LANG_GetStringFromTblIndex(0x1507));
         break;
     }
 }
@@ -1786,20 +1782,20 @@ void __cdecl CHATDLG_CreateCharControls()
     const int nMask20 = pInfo->wFlags1EF & 0x20;
     const int nMask4 = pInfo->wFlags1EF & 4;
     const int nLevel = (pInfo->wFlags1EF >> 8) & 0x1F;
-    const char* szRealm = D2Win_10161(pInfo->nClass, nLevel, nMask4, nMask20);
+    const char* szRealm = D2COMP_GetCharTitle(pInfo->nClass, nLevel, nMask4, nMask20);
     if (szRealm)
         strcat(szText, szRealm);
     strcat(szText, gpCharInfo->szCharName);
-    D2Win_10046(gpControl_0077BC40, szText, (gpCharInfo->aFlags3CB[0] >> 2) & 1);
+    TEXTBOX_AddUtf8TextColored(gpControl_0077BC40, szText, (gpCharInfo->aFlags3CB[0] >> 2) & 1);
     GET_CLASS_NAME(gpCharInfo->nClass, wszClass);
 
     Unicode wszLine[100];
     Unicode wszLevel[10];
     sprintf(szText, gszLevelFormat, gpCharInfo->nLevel ? gpCharInfo->nLevel : 1);
-    sub_00526F20_ToUnicode(wszLevel, szText, 9);
-    sub_005267E0(wszLine, D2LANG_GetStringFromTblIndex(0xFD9));
-    sub_00526700(wszLine, wszLevel);
-    sub_00526700(wszLine, wszClass);
+    Unicode::win2Unicode(wszLevel, szText, 9);
+    Unicode::strcpy(wszLine, D2LANG_GetStringFromTblIndex(0xFD9));
+    Unicode::strcat(wszLine, wszLevel);
+    Unicode::strcat(wszLine, wszClass);
     sub_004FC9B0_SetText(gpControl_0077BC40, wszLine, 0, 0, 0);
     sub_004FC9B0_SetText(gpControl_0077BC40, D2LANG_GetStringFromTblIndex(0x2B74), 0, 0, 0);
 
@@ -1831,13 +1827,13 @@ void __cdecl CHATDLG_ResetChatControls()
     {
         if (gapControls_0077B050[i])
         {
-            sub_004F95C0_ControlDestroy(&gapControls_0077B050[i]);
+            CONTROL_Destroy(&gapControls_0077B050[i]);
             gapControls_0077B050[i] = 0;
         }
     }
     if (gpControl_0077BC40)
     {
-        sub_004F95C0_ControlDestroy(&gpControl_0077BC40);
+        CONTROL_Destroy(&gpControl_0077BC40);
         gpControl_0077BC40 = 0;
     }
 }
@@ -1871,10 +1867,10 @@ static void __stdcall CHATDLG_AddTextLines(D2WinControlStrc* pControl, int bBlan
                 *pText = 0;
                 pText++;
             }
-            sub_004FCFF0_SetTextA(pControl, pLine, nColor);
+            TEXTBOX_AddUtf8TextColored(pControl, pLine, nColor);
             if (bBlankLine)
             {
-                sub_004FCFF0_SetTextA(pControl, &gszEmptyAssertText, nColor);
+                TEXTBOX_AddUtf8TextColored(pControl, &gszEmptyAssertText, nColor);
             }
             if (pBreak)
             {
@@ -1884,7 +1880,7 @@ static void __stdcall CHATDLG_AddTextLines(D2WinControlStrc* pControl, int bBlan
     }
     else
     {
-        sub_004FCFF0_SetTextA(pControl, &gszEmptyAssertText, nColor);
+        TEXTBOX_AddUtf8TextColored(pControl, &gszEmptyAssertText, nColor);
     }
 }
 
@@ -1994,7 +1990,7 @@ void __cdecl CHATDLG_FlushChatMessages()
             CHATDLG_AddTextLines(gpChatTextBox, 0, pMessage->szText, pMessage->nColor);
         }
         CHATDLG_FreeChatMessage(pMessage);
-        D2Win_10053(static_cast<D2WinTextBoxStrc*>(gpChatTextBox), 0);
+        TEXTBOX_SetCurrentLine(static_cast<D2WinTextBoxStrc*>(gpChatTextBox), 0);
     }
 }
 
@@ -2156,7 +2152,7 @@ static int CHATDLG_NotifyCommand(const char* szText, const char* szCommand)
                 strcpy(szMessage, "Player entering/leaving notifications are enabled.");
             else
                 strcpy(szMessage, "Player entering/leaving notifications are disabled.");
-            sub_00526320_ToUnicode((Unicode*)wszMessage, szMessage, 0x200);
+            UNICODE_ToUnicode((Unicode*)wszMessage, szMessage, 0x200);
             if (gpChatTextBox)
                 sub_004FC9B0_SetText(gpChatTextBox, (Unicode*)wszMessage, 3, 0, 1);
         }
@@ -2240,7 +2236,7 @@ static D2WinControlStrc* CHATDLG_CreateControl(int nIndex)
 void __cdecl CHATDLG_DestroyPopupControls()
 {
     for (int i = 0; i < gnControlCount; i++)
-        sub_004F95C0_ControlDestroy(&gapControls[i]);
+        CONTROL_Destroy(&gapControls[i]);
     gnControlCount = 0;
     sub_004FA450_SetActive(gapChatDlgControls[CHATINIT_QUITBUTTON]);
     gdwConnectTime = 0;
@@ -2252,16 +2248,16 @@ void __fastcall CHATDLG_ShowMessage(const Unicode* pTitle, const Unicode* pText)
 // build: symbol ?CHATDLG_DestroyPopupControls@* 0x0043EA20
     CHATDLG_DestroyPopupControls();
     D2WinControlStrc* pControl = CHATDLG_CreateControl(0x25);
-    D2Win_10033(pControl, 0);
+    CONTROL_SetActiveList(pControl, 0);
     D2Win_10030_CONTROL_ToggleFourthFlag(pControl, 1);
     pControl = CHATDLG_CreateControl(0x27);
     D2Win_10030_CONTROL_ToggleFourthFlag(pControl, 1);
     pControl = CHATDLG_CreateControl(0x28);
     D2Win_10030_CONTROL_ToggleFourthFlag(pControl, 1);
-    D2Win_10051((D2WinTextBoxStrc*)pControl, pTitle, 0, 0, 0);
+    TEXTBOX_AddLine((D2WinTextBoxStrc*)pControl, pTitle, 0, 0, 0);
     pControl = CHATDLG_CreateControl(0x29);
     D2Win_10030_CONTROL_ToggleFourthFlag(pControl, 1);
-    D2Win_10051((D2WinTextBoxStrc*)pControl, pText, 0, 0, 0);
+    TEXTBOX_AddLine((D2WinTextBoxStrc*)pControl, pText, 0, 0, 0);
 }
 
 // 0x0043EB00
@@ -2286,7 +2282,7 @@ void __cdecl CHATDLG_CreateControls()
     D2WinControlStrc* pControl;
     CHATDLG_CreateControl(0x5D);
     pControl = CHATDLG_CreateControl(0x5E);
-    D2Win_10044(pControl, D2LANG_GetStringFromTblIndex(0x14C5));
+    TEXTBOX_AddText(pControl, D2LANG_GetStringFromTblIndex(0x14C5));
     CHATDLG_CreateControl(0x5F);
     CHATDLG_CreateControl(0x61);
     CHATDLG_CreateControl(0x62);
@@ -2384,40 +2380,40 @@ void __cdecl CHATDLG_CreateClassButtons()
     Unicode szText4[0x10];
     Unicode szText5[0x10];
     Unicode szText6[0x10];
-    sub_00526F20_ToUnicode(szText0, "AMA", 0x10);
-    sub_00526F20_ToUnicode(szText1, "SOR", 0x10);
-    sub_00526F20_ToUnicode(szText2, "NEC", 0x10);
-    sub_00526F20_ToUnicode(szText3, "PAL", 0x10);
-    sub_00526F20_ToUnicode(szText4, "BAR", 0x10);
-    sub_00526F20_ToUnicode(szText5, "DRU", 0x10);
-    sub_00526F20_ToUnicode(szText6, "ASN", 0x10);
+    Unicode::win2Unicode(szText0, "AMA", 0x10);
+    Unicode::win2Unicode(szText1, "SOR", 0x10);
+    Unicode::win2Unicode(szText2, "NEC", 0x10);
+    Unicode::win2Unicode(szText3, "PAL", 0x10);
+    Unicode::win2Unicode(szText4, "BAR", 0x10);
+    Unicode::win2Unicode(szText5, "DRU", 0x10);
+    Unicode::win2Unicode(szText6, "ASN", 0x10);
     gapClassButtons[0] = (D2WinButtonStrc*)CHATDLG_CreateControl(0x6E);
     BUTTON_SetIsPressed(gapClassButtons[0], 1);
     pControl = CHATDLG_CreateControl(0x76);
-    D2Win_10044(pControl, D2LANG_GetStringFromTblIndex(0x14CE));
+    TEXTBOX_AddText(pControl, D2LANG_GetStringFromTblIndex(0x14CE));
     gapClassButtons[1] = (D2WinButtonStrc*)CHATDLG_CreateControl(0x6F);
     BUTTON_SetIsPressed(gapClassButtons[1], 0);
-    D2Win_10044(CHATDLG_CreateControl(0x77), szText0);
+    TEXTBOX_AddText(CHATDLG_CreateControl(0x77), szText0);
     gapClassButtons[2] = (D2WinButtonStrc*)CHATDLG_CreateControl(0x70);
     BUTTON_SetIsPressed(gapClassButtons[2], 0);
-    D2Win_10044(CHATDLG_CreateControl(0x78), szText1);
+    TEXTBOX_AddText(CHATDLG_CreateControl(0x78), szText1);
     gapClassButtons[3] = (D2WinButtonStrc*)CHATDLG_CreateControl(0x71);
     BUTTON_SetIsPressed(gapClassButtons[3], 0);
-    D2Win_10044(CHATDLG_CreateControl(0x79), szText2);
+    TEXTBOX_AddText(CHATDLG_CreateControl(0x79), szText2);
     gapClassButtons[4] = (D2WinButtonStrc*)CHATDLG_CreateControl(0x72);
     BUTTON_SetIsPressed(gapClassButtons[4], 0);
-    D2Win_10044(CHATDLG_CreateControl(0x7A), szText3);
+    TEXTBOX_AddText(CHATDLG_CreateControl(0x7A), szText3);
     gapClassButtons[5] = (D2WinButtonStrc*)CHATDLG_CreateControl(0x73);
     BUTTON_SetIsPressed(gapClassButtons[5], 0);
-    D2Win_10044(CHATDLG_CreateControl(0x7B), szText4);
+    TEXTBOX_AddText(CHATDLG_CreateControl(0x7B), szText4);
     if (gbExpansionClasses)
     {
         gapClassButtons[6] = (D2WinButtonStrc*)CHATDLG_CreateControl(0x74);
         BUTTON_SetIsPressed(gapClassButtons[6], 0);
-        D2Win_10044(CHATDLG_CreateControl(0x7C), szText5);
+        TEXTBOX_AddText(CHATDLG_CreateControl(0x7C), szText5);
         gapClassButtons[7] = (D2WinButtonStrc*)CHATDLG_CreateControl(0x75);
         BUTTON_SetIsPressed(gapClassButtons[7], 0);
-        D2Win_10044(CHATDLG_CreateControl(0x7D), szText6);
+        TEXTBOX_AddText(CHATDLG_CreateControl(0x7D), szText6);
     }
 }
 
@@ -2444,9 +2440,9 @@ void __cdecl CHATDLG_ClearLadderList()
     char szText[2];
     Unicode wszText[2] = { Unicode(0), Unicode(0) };
     sprintf(szText, gszDash);
-    sub_00526F20_ToUnicode(wszText, szText, 2);
+    Unicode::win2Unicode(wszText, szText, 2);
     sub_004FCC40_AddLine(gbSelectActive, wszText, gnColor, 4, 0);
-    D2Win_10053(static_cast<D2WinTextBoxStrc*>(gbSelectActive), 0);
+    TEXTBOX_SetCurrentLine(static_cast<D2WinTextBoxStrc*>(gbSelectActive), 0);
     gnSelection = -2;
 }
 
@@ -2668,7 +2664,7 @@ int __fastcall CHATDLG_WriteUserData(int nA, int nB, int nC, int nD)
 static inline void PrintTextBox(const Unicode* pText, int nColor)
 {
     if (gpChatTextBox)
-        D2Win_10051((D2WinTextBoxStrc*)gpChatTextBox, pText, nColor, 0, 1);
+        TEXTBOX_AddLine((D2WinTextBoxStrc*)gpChatTextBox, pText, nColor, 0, 1);
 }
 
 // build: symbol ??0UnicodeChar@@QAE@XZ 0x0042F530
@@ -2693,7 +2689,7 @@ int __stdcall CHATDLG_OnToggleButton(int nArg)
         else if (rand() % 1000 == 0 && rand() % 1000 == 0)
         {
             UnicodeChar wszText[20];
-            sub_00526320_ToUnicode(wszText, "Moooooooo!", 12);
+            UNICODE_ToUnicode(wszText, "Moooooooo!", 12);
             PrintTextBox(wszText, 9);
         }
         else
@@ -2741,11 +2737,11 @@ void __cdecl CHATDLG_UpdateNameListText()
     }
 
     if (!szText[0])
-        sub_004F9740_SetControlState(gpNamesButton, 1);
+        CONTROL_SetVisible(gpNamesButton, 1);
     else
-        sub_004F9740_SetControlState(gpNamesButton, 0);
+        CONTROL_SetVisible(gpNamesButton, 0);
 
-    sub_00526E40_Utf8ToUnicode(wszText, szText, 0x200);
+    UNICODE_Utf8ToUnicode(wszText, szText, 0x200);
     sub_004FC9B0_SetText(gpControlMain, wszText, 1, 0, 0);
 }
 
@@ -2809,15 +2805,15 @@ void __cdecl CHATDLG_ResetLaunchState()
 // build: symbol ?CHATDLG_DestroyProfileControls@* 0x00443E10
     CHATDLG_DestroyProfileControls();
     gbSelectActive = 0;
-    sub_004F95C0_ControlDestroy(&gpWaitText_0077BD9C);
-    sub_004F95C0_ControlDestroy(&gpControl_0077BD90);
+    CONTROL_Destroy(&gpWaitText_0077BD9C);
+    CONTROL_Destroy(&gpControl_0077BD90);
     if (gdwGlobal_00798CC0 == 1)
         CHATDLG_DestroyGameListControls();
 // build: symbol ?gnChatLaunchMode@* 0x0077BBE4
     if (gnChatLaunchMode == 3)
         gnChatLaunchMode = 0;
     if (gpControlMain)
-        sub_004F9740_ControlSetState(gpControlMain, 1);
+        CONTROL_SetVisible(gpControlMain, 1);
 }
 
 // 0x0043F930
@@ -2871,7 +2867,7 @@ int __stdcall CHATDLG_ChatEditKeyCallback(void* pArg, int nCursor, const char* p
             strncpy(szRight, &szText[nCursor], nTextLength - nCursor);
             szRight[nTextLength - nCursor] = 0;
             sprintf(szText, "%s%s%s", szLeft, szName, szRight);
-            sub_00526F20(wszText, szText, 0x100);
+            Unicode::win2Unicode(wszText, szText, 0x100);
             EDITBOX_SetText(static_cast<D2WinEditBoxStrc*>(gpChatEdit), wszText);
         }
         return 0;
@@ -2900,13 +2896,13 @@ int __fastcall CHATDLG_ShowWait(const Unicode* pText, D2LaunchCallback pfnDone)
 {
     CHATDLG_ResetLaunchState();
     if (gpControlMain)
-        sub_004F9740_ControlSetState(gpControlMain, 0);
+        CONTROL_SetVisible(gpControlMain, 0);
     BUTTON_SetIsPressed(static_cast<D2WinButtonStrc*>(gapChatDlgControls[CHATINIT_CONTROL_7]), 0);
     BUTTON_SetIsPressed(static_cast<D2WinButtonStrc*>(gapChatDlgControls[CHATINIT_CREATESCREENBUTTON]), 0);
     BUTTON_SetIsPressed(static_cast<D2WinButtonStrc*>(gapChatDlgControls[CHATINIT_JOINSCREENBUTTON]), 0);
     BUTTON_SetIsPressed(static_cast<D2WinButtonStrc*>(gapChatDlgControls[CHATINIT_CONTROL_C]), 0);
     gpWaitText_0077BD9C = CONTROL_Create(&gtWaitInit);
-    D2Win_10044(gpWaitText_0077BD9C, pText);
+    TEXTBOX_AddText(gpWaitText_0077BD9C, pText);
     gpfnLaunchCallback = pfnDone;
     return 1;
 }
@@ -2970,7 +2966,7 @@ void __cdecl CHATDLG_CreateChatScreen()
     }
 
     gpChatControl_0077BC44 = CONTROL_Create(&gtControlInit_0070D210);
-    sub_004F9740_SetControlState(gpChatControl_0077BC44, 0);
+    CONTROL_SetVisible(gpChatControl_0077BC44, 0);
     gpGemButton = CONTROL_Create(&gtGemButtonInit);
     if (gbGemToggle)
         sub_00500B20_SetValue(gpGemButton, 2);
@@ -3037,7 +3033,7 @@ int __fastcall CHATDLG_SetupCharacter(unsigned short wValue, const char* szText0
 // build: symbol ?WINMAIN_SendMcpJoinGame@* 0x0044A4E0
             WINMAIN_SendMcpJoinGame(szText0x1F, szText0x245, gwRequestId);
             gwSavedRequestId = gwRequestId;
-            sub_004F9740_ControlSetState(gpControlMain, 1);
+            CONTROL_SetVisible(gpControlMain, 1);
             return 1;
         }
         gnChatLaunchMode = 0;
@@ -3073,13 +3069,13 @@ void __fastcall CHATDLG_ShowError(const Unicode* pText, D2LaunchCallback pfnDone
 {
     CHATDLG_DestroyPopupControls();
     D2WinControlStrc* pControl = CHATDLG_CreateControl(0x21);
-    D2Win_10033(pControl, 0);
+    CONTROL_SetActiveList(pControl, 0);
     D2Win_10030_CONTROL_ToggleFourthFlag(pControl, 1);
     pControl = CHATDLG_CreateControl(0x22);
     D2Win_10030_CONTROL_ToggleFourthFlag(pControl, 1);
     pControl = CHATDLG_CreateControl(0x24);
     D2Win_10030_CONTROL_ToggleFourthFlag(pControl, 1);
-    D2Win_10051((D2WinTextBoxStrc*)pControl, pText, 0, 0, 0);
+    TEXTBOX_AddLine((D2WinTextBoxStrc*)pControl, pText, 0, 0, 0);
     gpfnLaunchCallback = pfnDone ? pfnDone : sub_0043EB00_OnErrorDone;
 }
 
@@ -3088,13 +3084,13 @@ void __fastcall CHATDLG_ShowTimedMessage(const Unicode* pText, D2LaunchCallback 
 {
     CHATDLG_DestroyPopupControls();
     D2WinControlStrc* pControl = CHATDLG_CreateControl(0x21);
-    D2Win_10033(pControl, 0);
+    CONTROL_SetActiveList(pControl, 0);
     D2Win_10030_CONTROL_ToggleFourthFlag(pControl, 1);
     pControl = CHATDLG_CreateControl(0x23);
     D2Win_10030_CONTROL_ToggleFourthFlag(pControl, 1);
     pControl = CHATDLG_CreateControl(0x24);
     D2Win_10030_CONTROL_ToggleFourthFlag(pControl, 1);
-    D2Win_10051((D2WinTextBoxStrc*)pControl, pText, 0, 0, 0);
+    TEXTBOX_AddLine((D2WinTextBoxStrc*)pControl, pText, 0, 0, 0);
     gpfnLaunchCallback = pfnDone ? pfnDone : sub_0043EB00_OnErrorDone;
     gdwConnectTime = GetTickCount();
 }
@@ -3123,7 +3119,7 @@ int __cdecl CHATDLG_FindDashLine()
 {
     char szText[0x100];
     int nLine = sub_004FB950_GetFirstVisible(gbSelectActive);
-    const int nCount = D2Win_10055(static_cast<D2WinTextBoxStrc*>(gbSelectActive));
+    const int nCount = TEXTBOX_GetVisibleLineCount(static_cast<D2WinTextBoxStrc*>(gbSelectActive));
     const int nEnd = (nLine + nCount < gnColor) ? nLine + nCount : gnColor;
 
     for (; nLine < nEnd; ++nLine)
@@ -3196,9 +3192,9 @@ void __fastcall CHATDLG_FillLadderList(int nStart, int nCount, int nNameLength, 
             Unicode wszName[256];
             char szName[256];
             CHATDLG_CopyName(szName);
-            sub_00526F20_ToUnicode(wszFormat, "Player '%s' is not on the ladder.", 0x100);
-            sub_00526F20_ToUnicode(wszName, szName, 0x100);
-            sub_005269D0_FormatText(0x100, wszText, wszFormat, wszName);
+            Unicode::win2Unicode(wszFormat, "Player '%s' is not on the ladder.", 0x100);
+            Unicode::win2Unicode(wszName, szName, 0x100);
+            UNICODE_Sprintf(0x100, wszText, wszFormat, wszName);
         }
 
         CHATDLG_ShowWait(wszText, 0);
@@ -3212,7 +3208,7 @@ void __fastcall CHATDLG_FillLadderList(int nStart, int nCount, int nNameLength, 
 
     if (gnSelectIdA == -1)
     {
-        D2Win_10053(static_cast<D2WinTextBoxStrc*>(gbSelectActive), nStart);
+        TEXTBOX_SetCurrentLine(static_cast<D2WinTextBoxStrc*>(gbSelectActive), nStart);
         gnSelectIdB = nStart;
         gnSelection = nStart;
         gnSelectIdA = nStart;
@@ -3239,7 +3235,7 @@ void __fastcall CHATDLG_FillLadderList(int nStart, int nCount, int nNameLength, 
         sub_004FCD40_SetCell(gbSelectActive, szNumber, i, 0);
 
         szTitle[0] = '\0';
-        const char* szPrefix = D2Win_10161(nClass, ((unsigned int)dwFlags >> 8) & 0x1F, dwFlags & 0x20, dwFlags & 0x40);
+        const char* szPrefix = D2COMP_GetCharTitle(nClass, ((unsigned int)dwFlags >> 8) & 0x1F, dwFlags & 0x20, dwFlags & 0x40);
         if (szPrefix)
         {
             strcat(szTitle, szPrefix);
@@ -3265,15 +3261,15 @@ void __cdecl CHATDLG_CreateClassScreen()
     CHATDLG_CreateClassButtons();
     sub_004FA450_SetActive(CHATDLG_CreateControl(0x6D));
     D2WinControlStrc* pControl = CHATDLG_CreateControl(0x67);
-    D2Win_10044(pControl, STRTABLE_GetLanguage() == 3 ? D2LANG_GetStringFromTblIndex(0x2B54) : D2LANG_GetStringFromTblIndex(0x14C8));
+    TEXTBOX_AddText(pControl, STRTABLE_GetLanguage() == 3 ? D2LANG_GetStringFromTblIndex(0x2B54) : D2LANG_GetStringFromTblIndex(0x14C8));
     pControl = CHATDLG_CreateControl(0x68);
-    D2Win_10044(pControl, D2LANG_GetStringFromTblIndex(0x14C9));
+    TEXTBOX_AddText(pControl, D2LANG_GetStringFromTblIndex(0x14C9));
     pControl = CHATDLG_CreateControl(0x69);
-    D2Win_10044(pControl, D2LANG_GetStringFromTblIndex(0x14CA));
+    TEXTBOX_AddText(pControl, D2LANG_GetStringFromTblIndex(0x14CA));
     pControl = CHATDLG_CreateControl(0x6B);
-    D2Win_10044(pControl, D2LANG_GetStringFromTblIndex(0x14CC));
+    TEXTBOX_AddText(pControl, D2LANG_GetStringFromTblIndex(0x14CC));
     pControl = CHATDLG_CreateControl(0x6A);
-    D2Win_10044(pControl, D2LANG_GetStringFromTblIndex(0xFD9));
+    TEXTBOX_AddText(pControl, D2LANG_GetStringFromTblIndex(0xFD9));
     gbSelectActive = CHATDLG_CreateControl(0x6C);
     sub_004FC720(gbSelectActive, 0x10);
     sub_004FBC20(gbSelectActive, 5);
@@ -3312,7 +3308,7 @@ void __cdecl CHATDLG_OpenStandardLadder()
 
     CHATDLG_CreateControl(0x65);
     D2WinControlStrc* pControl = CHATDLG_CreateControl(0x66);
-    D2Win_10044(pControl, D2LANG_GetStringFromTblIndex(0x14C5));
+    TEXTBOX_AddText(pControl, D2LANG_GetStringFromTblIndex(0x14C5));
     CHATDLG_CreateClassScreen();
     gnSelection = -2;
     gnSelectModeB_0070CD63 = 0x23;
@@ -3340,7 +3336,7 @@ void __cdecl CHATDLG_OpenHardcoreLadder()
 
     CHATDLG_CreateControl(0x65);
     D2WinControlStrc* pControl = CHATDLG_CreateControl(0x66);
-    D2Win_10044(pControl, D2LANG_GetStringFromTblIndex(0x14C6));
+    TEXTBOX_AddText(pControl, D2LANG_GetStringFromTblIndex(0x14C6));
     CHATDLG_CreateClassScreen();
     gnSelection = -2;
     gnSelectModeB_0070CD63 = 0x23;
@@ -3368,7 +3364,7 @@ void __cdecl CHATDLG_OpenExpansionLadder()
 
     CHATDLG_CreateControl(0x65);
     D2WinControlStrc* pControl = CHATDLG_CreateControl(0x66);
-    D2Win_10044(pControl, D2LANG_GetStringFromTblIndex(0x276A));
+    TEXTBOX_AddText(pControl, D2LANG_GetStringFromTblIndex(0x276A));
     CHATDLG_CreateClassScreen();
     gnSelection = -2;
     gnSelectModeB_0070CD63 = 0x23;
@@ -3396,7 +3392,7 @@ void __cdecl CHATDLG_OpenExpansionHardcoreLadder()
 
     CHATDLG_CreateControl(0x65);
     D2WinControlStrc* pControl = CHATDLG_CreateControl(0x66);
-    D2Win_10044(pControl, D2LANG_GetStringFromTblIndex(0x276B));
+    TEXTBOX_AddText(pControl, D2LANG_GetStringFromTblIndex(0x276B));
     CHATDLG_CreateClassScreen();
     gnSelection = -2;
     gnSelectModeB_0070CD63 = 0x23;
@@ -3550,7 +3546,7 @@ struct D2LaunchGameEntryStrc;
 
 struct D2LaunchGameListStrc;
 
-void __fastcall D2Win_10045(D2WinControlStrc* pControl, const char* szText); // 0x004FCF80
+void __fastcall TEXTBOX_AddAnsiText(D2WinControlStrc* pControl, const char* szText); // 0x004FCF80
 
 void* __cdecl GAME_GetChannelName(); // 0x00446CF0
 
@@ -3595,13 +3591,13 @@ void __cdecl CHATDLG_CreateGatewayControls()
     gpCreateJoinBckgImage = CONTROL_Create(&gtCreateJoinBckgImageInit);
 
     gpChannelScreenTitle = CONTROL_Create(&gtChannelScreenTitleInit);
-    D2Win_10044(gpChannelScreenTitle, D2LANG_GetStringFromTblIndex(0x148D));
+    TEXTBOX_AddText(gpChannelScreenTitle, D2LANG_GetStringFromTblIndex(0x148D));
 
     gpControl_0077BCE4 = CONTROL_Create(&gtControlInit_0070D930);
-    D2Win_10044(gpControl_0077BCE4, D2LANG_GetStringFromTblIndex(0x148E));
+    TEXTBOX_AddText(gpControl_0077BCE4, D2LANG_GetStringFromTblIndex(0x148E));
 
     gpControl_0077BCE8 = CONTROL_Create(&gtControlInit_0070D960);
-    D2Win_10044(gpControl_0077BCE8, D2LANG_GetStringFromTblIndex(0x148F));
+    TEXTBOX_AddText(gpControl_0077BCE8, D2LANG_GetStringFromTblIndex(0x148F));
 
     gpChannelOkButton = CONTROL_Create(&gtChannelOkButtonInit);
 
@@ -3619,19 +3615,19 @@ void __cdecl CHATDLG_CreateGatewayControls()
 
     if (gpCharInfo->szRealm0x381[0])
     {
-        D2Win_10045(gpChannelListBox, gpCharInfo->szRealm0x381);
+        TEXTBOX_AddAnsiText(gpChannelListBox, gpCharInfo->szRealm0x381);
     }
 
     if (gpCharInfo->szRealm0x361[0] && strcmp(gpCharInfo->szRealm0x381, gpCharInfo->szRealm0x361))
     {
-        D2Win_10045(gpChannelListBox, gpCharInfo->szRealm0x361);
+        TEXTBOX_AddAnsiText(gpChannelListBox, gpCharInfo->szRealm0x361);
     }
 
     while (*szList)
     {
         if (!gpCharInfo->szRealm0x361[0] || strcmp(szList, gpCharInfo->szRealm0x361))
         {
-            D2Win_10045(gpChannelListBox, szList);
+            TEXTBOX_AddAnsiText(gpChannelListBox, szList);
         }
 
         while (*szList)
@@ -3643,8 +3639,8 @@ void __cdecl CHATDLG_CreateGatewayControls()
 
     sub_004FFE10_SetTextA(gpChannelNameEdit, (const char*)GAME_GetChannelName());
     CONTROL_SetFocusedEditBox(static_cast<D2WinEditBoxStrc*>(gpChannelNameEdit));
-    D2Win_10082(static_cast<D2WinEditBoxStrc*>(gpChannelNameEdit));
-    D2Win_10053(static_cast<D2WinTextBoxStrc*>(gpChannelListBox), 0);
+    EDITBOX_SelectAll(static_cast<D2WinEditBoxStrc*>(gpChannelNameEdit));
+    TEXTBOX_SetCurrentLine(static_cast<D2WinTextBoxStrc*>(gpChannelListBox), 0);
 // build: symbol ?CHATDLG_UpdateOkEnabled@* 0x0043E660
     CHATDLG_UpdateOkEnabled();
 }
@@ -3691,7 +3687,7 @@ int __stdcall CHATDLG_UseEditText(int nArg)
 {
     char szText[0x100];
 
-    if (!sub_004F9710_TestFlag(gpChannelOkButton))
+    if (!CONTROL_IsEnabled(gpChannelOkButton))
         return 0;
 
     const Unicode* pText = sub_004FDD90_GetEditText(gpChannelNameEdit);
@@ -3777,7 +3773,7 @@ void __stdcall CHATDLG_EnableConnection(int bEnable)
         gnChatLaunchMode = 0;
         CHATDLG_ShowWait(D2LANG_GetStringFromTblIndex(0x2B0C), sub_0043DAF0_OnConnect);
         if (gpControlMain)
-            sub_004F9740_ControlSetState(gpControlMain, 0);
+            CONTROL_SetVisible(gpControlMain, 0);
         return;
     }
     if (!gnChatLaunchMode && gpWaitText)
@@ -3790,7 +3786,7 @@ void __stdcall CHATDLG_EnableConnection(int bEnable)
     }
     CONTROL_SetEnabled(gapChatDlgControls[CHATINIT_CONTROL_C], gbCheck == 0);
     if (gpControlMain)
-        sub_004F9740_ControlSetState(gpControlMain, 1);
+        CONTROL_SetVisible(gpControlMain, 1);
 }
 
 // 0x004414C0
@@ -4143,7 +4139,7 @@ int __fastcall CHATDLG_RunChat(D2ConfigStrc* pInfo)
         for (int nX = 40; nX < 700; nX += 60, ppButton++)
             *ppButton = BUTTON_Create(nX, 591, 60, 100, 0, (int)COMCALLBACK_ButtonCallback, 0, 0, 4, 0, 0);
         gpChatControl_0077BC44 = CONTROL_Create(&gtControlInit_0070D210);
-        sub_004F9740_SetControlState(gpChatControl_0077BC44, 0);
+        CONTROL_SetVisible(gpChatControl_0077BC44, 0);
         gpGemButton = CONTROL_Create(&gtGemButtonInit);
         if (gbGemToggle)
             sub_00500B20_SetValue(gpGemButton, 2);
@@ -4176,7 +4172,7 @@ int __fastcall CHATDLG_RunChat(D2ConfigStrc* pInfo)
     D2SOUNDFAST_InitWaveSlots();
     D2SOUNDFAST_PreloadWave("data\\global\\sfx\\cursor\\button.wav");
     if (D2SOUND_GetOptionsMusicOption())
-        D2SOUND_10034(1);
+        D2SOUND_SetStreamChannelValue(1);
     gbCheck = gpCharInfo->nStartMode == 4;
     CONTROL_SetEnabled(gapChatDlgControls[CHATINIT_CONTROL_C], gbCheck == 0);
     if (CHATDLG_ConnectRealm())
@@ -4221,31 +4217,31 @@ int __fastcall CHATDLG_RunChat(D2ConfigStrc* pInfo)
     GetTickCount();
     D2SOUNDFAST_FreeWaveSlots();
     COMCALLBACK_ClearChannel();
-    D2Win_10146();
+    D2COMP_FreeAllCompositeUnits();
     CHATDLG_ResetLaunchState();
     CHATDLG_FreeNameList();
-    sub_004F95C0_ControlDestroy(&gpChatTextBox);
+    CONTROL_Destroy(&gpChatTextBox);
     if (gpControl_0077BD98)
-        sub_004F95C0_ControlDestroy(&gpControl_0077BD98);
-    sub_004F95C0_ControlDestroy(&pControl8);
-    sub_004F95C0_ControlDestroy(&pControl4);
-    sub_004F95C0_ControlDestroy(&gpNamesButton);
-    sub_004F95C0_ControlDestroy(&gpControlMain);
+        CONTROL_Destroy(&gpControl_0077BD98);
+    CONTROL_Destroy(&pControl8);
+    CONTROL_Destroy(&pControl4);
+    CONTROL_Destroy(&gpNamesButton);
+    CONTROL_Destroy(&gpControlMain);
     if (gpGemButton)
-        sub_004F95C0_ControlDestroy(&gpGemButton);
+        CONTROL_Destroy(&gpGemButton);
     if (gpChatEdit)
-        sub_004F95C0_ControlDestroy(&gpChatEdit);
+        CONTROL_Destroy(&gpChatEdit);
     for (int j = 0; j < 11; j++)
     {
         if (gapChatButtons[j])
-            sub_004F95C0_ControlDestroy(&gapChatButtons[j]);
+            CONTROL_Destroy(&gapChatButtons[j]);
         gapChatButtons[j] = 0;
     }
-    sub_004F95C0_ControlDestroy(&gpChatControl_0077BC44);
+    CONTROL_Destroy(&gpChatControl_0077BC44);
     for (int k = 0; k < 17; k++)
     {
         if (gapChatDlgControls[k])
-            sub_004F95C0_ControlDestroy(&gapChatDlgControls[k]);
+            CONTROL_Destroy(&gapChatDlgControls[k]);
         gapChatDlgControls[k] = 0;
     }
     if (!gpCharInfo->szRealm0x361[0])
@@ -4254,13 +4250,13 @@ int __fastcall CHATDLG_RunChat(D2ConfigStrc* pInfo)
         {
             if (gapControls_0077B050[m])
             {
-                sub_004F95C0_ControlDestroy(&gapControls_0077B050[m]);
+                CONTROL_Destroy(&gapControls_0077B050[m]);
                 gapControls_0077B050[m] = 0;
             }
         }
         if (gpControl_0077BC40)
         {
-            sub_004F95C0_ControlDestroy(&gpControl_0077BC40);
+            CONTROL_Destroy(&gpControl_0077BC40);
             gpControl_0077BC40 = 0;
         }
     }
@@ -4276,10 +4272,10 @@ int __fastcall CHATDLG_RunChat(D2ConfigStrc* pInfo)
 int __fastcall CHATDLG_StartChat(D2ConfigStrc* pInfo)
 {
     gpCharInfo = pInfo;
-    D2Win_10015();
-    D2Win_10005(1);
+    D2WIN_Init();
+    D2WIN_SetResolution(1);
     CHATDLG_RunChat(pInfo);
-    D2Win_10016();
+    D2WIN_Shutdown();
     return gbDone;
 }
 
@@ -4297,7 +4293,7 @@ static int CHATDLG_ReplyCommand(const char* szText, const char* szCommand)
                 Unicode wszMessage[0x100] = {};
 // build: symbol ?gszNobodyToReply@* 0x006D561C
                 sprintf(szMessage, gszNobodyToReply);
-                sub_00526320_ToUnicode(wszMessage, szMessage, 0x100);
+                UNICODE_ToUnicode(wszMessage, szMessage, 0x100);
                 if (gpChatTextBox)
                     sub_004FC9B0_SetText(gpChatTextBox, wszMessage, 1, 0, 1);
                 return 1;
@@ -4313,7 +4309,7 @@ static int CHATDLG_ReplyCommand(const char* szText, const char* szCommand)
                 Unicode wszMessage[0x100];
 // build: symbol ?gszCorrectUsage@* 0x006D55F8
                 sprintf(szMessage, gszCorrectUsage, szCommand);
-                sub_00526320_ToUnicode(wszMessage, szMessage, 0x100);
+                UNICODE_ToUnicode(wszMessage, szMessage, 0x100);
                 if (gpChatTextBox)
                     sub_004FC9B0_SetText(gpChatTextBox, wszMessage, 1, 0, 1);
                 return 1;
@@ -4391,12 +4387,12 @@ void __fastcall CHATDLG_RunCommand(char* szText)
         if (!SStrCmpI(&szName[1], gpCharInfo->szAccount, 0x7FFFFFFF))
             return;
 
-        sub_00526320_ToUnicode(wszName, szName, 0x22);
+        UNICODE_ToUnicode(wszName, szName, 0x22);
         if (sub_00611560_GetSquelchList()->Squelch(szName))
-            sub_005269D0_FormatText(0x208, wszFormat, D2LANG_GetStringFromTblIndex(0x2BA3), wszName);
+            UNICODE_Sprintf(0x208, wszFormat, D2LANG_GetStringFromTblIndex(0x2BA3), wszName);
         else
-            sub_005269D0_FormatText(0x208, wszFormat, D2LANG_GetStringFromTblIndex(0x2BA4), wszName);
-        sub_00526700(wszMessage, wszFormat);
+            UNICODE_Sprintf(0x208, wszFormat, D2LANG_GetStringFromTblIndex(0x2BA4), wszName);
+        Unicode::strcat(wszMessage, wszFormat);
         CHATDLG_PrintMessage(wszMessage, 3);
         return;
     }
@@ -4409,12 +4405,12 @@ void __fastcall CHATDLG_RunCommand(char* szText)
         Unicode wszName[0x22];
         char szName[0x11];
         CHATDLG_GetArgument(0x11, szText, szName);
-        sub_00526320_ToUnicode(wszName, szName, 0x22);
+        UNICODE_ToUnicode(wszName, szName, 0x22);
         if (sub_00611560_GetSquelchList()->Unsquelch(szName))
-            sub_005269D0_FormatText(0x208, wszFormat, D2LANG_GetStringFromTblIndex(0x2BA5), wszName);
+            UNICODE_Sprintf(0x208, wszFormat, D2LANG_GetStringFromTblIndex(0x2BA5), wszName);
         else
-            sub_005269D0_FormatText(0x208, wszFormat, D2LANG_GetStringFromTblIndex(0x2BA6), wszName);
-        sub_00526700(wszMessage, wszFormat);
+            UNICODE_Sprintf(0x208, wszFormat, D2LANG_GetStringFromTblIndex(0x2BA6), wszName);
+        Unicode::strcat(wszMessage, wszFormat);
         CHATDLG_PrintMessage(wszMessage, 3);
         return;
     }
@@ -4488,10 +4484,10 @@ int __cdecl CHATDLG_SendChatBuffer()
         COMCALLBACK_PrintOwnLine(gszChatBuffer);
     }
     EDITBOX_SetText(static_cast<D2WinEditBoxStrc*>(gpChatEdit), 0);
-    const int nFirst = D2Win_10055(static_cast<D2WinTextBoxStrc*>(gpChatTextBox));
+    const int nFirst = TEXTBOX_GetVisibleLineCount(static_cast<D2WinTextBoxStrc*>(gpChatTextBox));
     const int nCount = D2Win_10052_TEXTBOX_GetNumLines(static_cast<D2WinTextBoxStrc*>(gpChatTextBox));
     if (nCount > nFirst)
-        D2Win_10053(static_cast<D2WinTextBoxStrc*>(gpChatTextBox), nCount - nFirst);
+        TEXTBOX_SetCurrentLine(static_cast<D2WinTextBoxStrc*>(gpChatTextBox), nCount - nFirst);
     return 1;
 }
 
@@ -4668,7 +4664,7 @@ void __cdecl CHATDLG_FillGameListControl()
     memcpy(gaGames, gaNewGames, gnGameCount * sizeof(D2LaunchGameRecStrc));
     for (int i = 0; i < gnLastGameCount; ++i)
     {
-        D2Win_10045(gpGameList, gaGames[i].szName);
+        TEXTBOX_AddAnsiText(gpGameList, gaGames[i].szName);
         int nRow = sub_004FBD20_GetLastRow(gpGameList);
         if (!bNoNumbers)
         {
@@ -4687,11 +4683,11 @@ void __cdecl CHATDLG_FillGameListControl()
                 break;
             }
         }
-        D2Win_10053(static_cast<D2WinTextBoxStrc*>(gpGameList), nTop);
+        TEXTBOX_SetCurrentLine(static_cast<D2WinTextBoxStrc*>(gpGameList), nTop);
     }
     else
     {
-        D2Win_10053(static_cast<D2WinTextBoxStrc*>(gpGameList), 0);
+        TEXTBOX_SetCurrentLine(static_cast<D2WinTextBoxStrc*>(gpGameList), 0);
     }
 }
 
@@ -4723,10 +4719,10 @@ static void CHATDLG_ShowGameInfo(int nIndex)
     sub_004FB6A0_ClearText(gpGameInfoText);
     if (strlen(&pGame->szName[0x10]))
     {
-        sub_004FCF80_SetTextA(gpGameInfoText, &pGame->szName[0x10]);
-        sub_004FCF80_SetTextA(gpGameInfoText, &gszEmptyAssertText);
+        TEXTBOX_AddAnsiText(gpGameInfoText, &pGame->szName[0x10]);
+        TEXTBOX_AddAnsiText(gpGameInfoText, &gszEmptyAssertText);
     }
-    D2Win_10053(static_cast<D2WinTextBoxStrc*>(gpGameInfoText), 0);
+    TEXTBOX_SetCurrentLine(static_cast<D2WinTextBoxStrc*>(gpGameInfoText), 0);
     if (pGame->szName)
     {
         sub_004FFE10_SetTextA(gpJoinName, pGame->szName);
@@ -4789,8 +4785,8 @@ void __fastcall CHATDLG_ShowGameDetails(D2GameDetailsStrc* pDetails)
     sub_004FB6A0_ClearText(gpGameInfoText);
     if (strlen(pDetails->szDescription))
     {
-        sub_004FCF80_SetTextA(gpGameInfoText, pDetails->szDescription);
-        sub_004FCF80_SetTextA(gpGameInfoText, gszEmptyString_006CC837);
+        TEXTBOX_AddAnsiText(gpGameInfoText, pDetails->szDescription);
+        TEXTBOX_AddAnsiText(gpGameInfoText, gszEmptyString_006CC837);
     }
 
     unsigned int nSecondsPerHour = 3600;
@@ -4799,7 +4795,7 @@ void __fastcall CHATDLG_ShowGameDetails(D2GameDetailsStrc* pDetails)
     unsigned int nHours = dwElapsed / nSecondsPerHour;
     unsigned int nRest = dwElapsed % nSecondsPerHour;
     sprintf(szLine, "Elapsed Time: %d:%02d:%02d", nHours, nRest / 60, dwElapsed % nSecondsPerMinute);
-    sub_004FCF80_SetTextA(gpGameInfoText, szLine);
+    TEXTBOX_AddAnsiText(gpGameInfoText, szLine);
 
     unsigned char nLevelDiff = pDetails->nLevelDiff;
     if (nLevelDiff < 100)
@@ -4820,77 +4816,77 @@ void __fastcall CHATDLG_ShowGameDetails(D2GameDetailsStrc* pDetails)
         {
             sprintf(szLine, "Level %d", pDetails->nLevel);
         }
-        sub_004FCF80_SetTextA(gpGameInfoText, szLine);
+        TEXTBOX_AddAnsiText(gpGameInfoText, szLine);
     }
 
     if (pDetails->nMaxPlayers > 0 && pDetails->nMaxPlayers < 8)
     {
         sprintf(szLine, "Up to %d Players", pDetails->nMaxPlayers);
-        sub_004FCF80_SetTextA(gpGameInfoText, szLine);
+        TEXTBOX_AddAnsiText(gpGameInfoText, szLine);
     }
 
-    sub_004FCF80_SetTextA(gpGameInfoText, gszEmptyString_006CC837);
+    TEXTBOX_AddAnsiText(gpGameInfoText, gszEmptyString_006CC837);
 
     for (int i = 0; i < pDetails->nPlayers; ++i)
     {
         if (pDetails->szNames[i][0])
         {
-            sub_004FCF80_SetTextA(gpGameInfoText, pDetails->szNames[i]);
+            TEXTBOX_AddAnsiText(gpGameInfoText, pDetails->szNames[i]);
             switch (pDetails->wClass[i])
             {
             case 0:
                 sprintf(szLine, "Level %d Amazon", pDetails->wLevel[i]);
-                D2Win_10046(gpGameInfoText, szLine, 5);
+                TEXTBOX_AddUtf8TextColored(gpGameInfoText, szLine, 5);
                 break;
             case 1:
                 sprintf(szLine, "Level %d Sorceress", pDetails->wLevel[i]);
-                D2Win_10046(gpGameInfoText, szLine, 5);
+                TEXTBOX_AddUtf8TextColored(gpGameInfoText, szLine, 5);
                 break;
             case 2:
                 sprintf(szLine, "Level %d Necromancer", pDetails->wLevel[i]);
-                D2Win_10046(gpGameInfoText, szLine, 5);
+                TEXTBOX_AddUtf8TextColored(gpGameInfoText, szLine, 5);
                 break;
             case 3:
                 sprintf(szLine, "Level %d Paladin", pDetails->wLevel[i]);
-                D2Win_10046(gpGameInfoText, szLine, 5);
+                TEXTBOX_AddUtf8TextColored(gpGameInfoText, szLine, 5);
                 break;
             case 4:
                 sprintf(szLine, "Level %d Barbarian", pDetails->wLevel[i]);
-                D2Win_10046(gpGameInfoText, szLine, 5);
+                TEXTBOX_AddUtf8TextColored(gpGameInfoText, szLine, 5);
                 break;
             case 5:
                 sprintf(szLine, "Level %d Druid", pDetails->wLevel[i]);
-                D2Win_10046(gpGameInfoText, szLine, 5);
+                TEXTBOX_AddUtf8TextColored(gpGameInfoText, szLine, 5);
                 break;
             case 6:
                 sprintf(szLine, "Level %d Assassin", pDetails->wLevel[i]);
-                D2Win_10046(gpGameInfoText, szLine, 5);
+                TEXTBOX_AddUtf8TextColored(gpGameInfoText, szLine, 5);
                 break;
             default:
                 sprintf(szLine, "Level %d", pDetails->wLevel[i]);
-                D2Win_10046(gpGameInfoText, szLine, 5);
+                TEXTBOX_AddUtf8TextColored(gpGameInfoText, szLine, 5);
                 break;
             }
         }
     }
 
-    D2Win_10053(static_cast<D2WinTextBoxStrc*>(gpGameInfoText), 0);
+    TEXTBOX_SetCurrentLine(static_cast<D2WinTextBoxStrc*>(gpGameInfoText), 0);
 }
 
 // 0x00443130
 void __cdecl CHATDLG_DestroyJoinControls()
 {
-    sub_004F95C0_ControlDestroy(&gpJoinGameBckgImage);
-    sub_004F95C0_ControlDestroy(&gpJoinName);
-    sub_004F95C0_ControlDestroy(&gpJoinPassword);
-    sub_004F95C0_ControlDestroy(&gpGameList);
-    sub_004F95C0_ControlDestroy(&gpControl_00798BC4);
-    sub_004F95C0_ControlDestroy(&gpJoinButton);
-    sub_004F95C0_ControlDestroy(&gpControl_00798BD0);
-    sub_004F95C0_ControlDestroy(&gpJoinGameTitle);
-    sub_004F95C0_ControlDestroy(&gpJoinNameLabel);
-    sub_004F95C0_ControlDestroy(&gpJoinPasswordLabel);
-    sub_004F95C0_ControlDestroy(&gpControl_00798BE8);
+    CONTROL_Destroy(&gpJoinGameBckgImage);
+    CONTROL_Destroy(&gpJoinName);
+    CONTROL_Destroy(&gpJoinPassword);
+    CONTROL_Destroy(&gpGameList);
+    CONTROL_Destroy(&gpControl_00798BC4);
+    CONTROL_Destroy(&gpJoinButton);
+    CONTROL_Destroy(&gpControl_00798BD0);
+    CONTROL_Destroy(&gpJoinGameTitle);
+    CONTROL_Destroy(&gpJoinNameLabel);
+    CONTROL_Destroy(&gpJoinPasswordLabel);
+    CONTROL_Destroy(&gpControl_00798BE8);
     sub_004FA450_SetActive(gapChatDlgControls[CHATINIT_QUITBUTTON]);
 }
 
@@ -4914,36 +4910,36 @@ void __cdecl MAINMENUS_LoadMaxPlayers()
 // 0x00443220
 void __cdecl CHATDLG_DestroyCreateControls()
 {
-    sub_004F95C0_ControlDestroy(&gpPanelBackground);
-    sub_004F95C0_ControlDestroy(&gpPanelTitle);
-    sub_004F95C0_ControlDestroy(&gpPanelText);
-    sub_004F95C0_ControlDestroy(&gpCreatePasswordLabel);
-    sub_004F95C0_ControlDestroy(&gpCreateDescLabel);
-    sub_004F95C0_ControlDestroy(&gpMaxPlayersLabel);
-    sub_004F95C0_ControlDestroy(&gpLevelDiffLabel);
-    sub_004F95C0_ControlDestroy(&gpControl_00798C08);
-    sub_004F95C0_ControlDestroy(&gpCreateName);
-    sub_004F95C0_ControlDestroy(&gpCreatePassword);
-    sub_004F95C0_ControlDestroy(&gpCreateDesc);
-    sub_004F95C0_ControlDestroy(&gpMaxPlayerControl);
-    sub_004F95C0_ControlDestroy(&gpLevelDiffEdit);
-    sub_004F95C0_ControlDestroy(&gpCreateButton);
-    sub_004F95C0_ControlDestroy(&gpPanelCancelButton);
-    sub_004F95C0_ControlDestroy(&gpLevelDiffCheck);
-    sub_004F95C0_ControlDestroy(&gpNormalRadio);
-    sub_004F95C0_ControlDestroy(&gpNightmareRadio);
-    sub_004F95C0_ControlDestroy(&gpHellRadio);
-    sub_004F95C0_ControlDestroy(&gpNormalLabel);
-    sub_004F95C0_ControlDestroy(&gpNightmareLabel);
-    sub_004F95C0_ControlDestroy(&gpHellLabel);
-    sub_004F95C0_ControlDestroy(&gpLevelDiffBoxImage);
-    sub_004F95C0_ControlDestroy(&gpMaxPlayersUpButton);
-    sub_004F95C0_ControlDestroy(&gpMaxPlayersDownButton);
-    sub_004F95C0_ControlDestroy(&gpLevelDiffUpButton);
-    sub_004F95C0_ControlDestroy(&gpLevelDiffDownButton);
-    sub_004F95C0_ControlDestroy(&gpLevelDiffGreyArrows);
-    sub_004F95C0_ControlDestroy(&gpMaxPlayersBoxImage);
-    sub_004F95C0_ControlDestroy(&gpControl_00798C10);
+    CONTROL_Destroy(&gpPanelBackground);
+    CONTROL_Destroy(&gpPanelTitle);
+    CONTROL_Destroy(&gpPanelText);
+    CONTROL_Destroy(&gpCreatePasswordLabel);
+    CONTROL_Destroy(&gpCreateDescLabel);
+    CONTROL_Destroy(&gpMaxPlayersLabel);
+    CONTROL_Destroy(&gpLevelDiffLabel);
+    CONTROL_Destroy(&gpControl_00798C08);
+    CONTROL_Destroy(&gpCreateName);
+    CONTROL_Destroy(&gpCreatePassword);
+    CONTROL_Destroy(&gpCreateDesc);
+    CONTROL_Destroy(&gpMaxPlayerControl);
+    CONTROL_Destroy(&gpLevelDiffEdit);
+    CONTROL_Destroy(&gpCreateButton);
+    CONTROL_Destroy(&gpPanelCancelButton);
+    CONTROL_Destroy(&gpLevelDiffCheck);
+    CONTROL_Destroy(&gpNormalRadio);
+    CONTROL_Destroy(&gpNightmareRadio);
+    CONTROL_Destroy(&gpHellRadio);
+    CONTROL_Destroy(&gpNormalLabel);
+    CONTROL_Destroy(&gpNightmareLabel);
+    CONTROL_Destroy(&gpHellLabel);
+    CONTROL_Destroy(&gpLevelDiffBoxImage);
+    CONTROL_Destroy(&gpMaxPlayersUpButton);
+    CONTROL_Destroy(&gpMaxPlayersDownButton);
+    CONTROL_Destroy(&gpLevelDiffUpButton);
+    CONTROL_Destroy(&gpLevelDiffDownButton);
+    CONTROL_Destroy(&gpLevelDiffGreyArrows);
+    CONTROL_Destroy(&gpMaxPlayersBoxImage);
+    CONTROL_Destroy(&gpControl_00798C10);
     sub_004FA450_SetActive(gapChatDlgControls[CHATINIT_QUITBUTTON]);
     sub_0043D990();
 }
@@ -5270,7 +5266,7 @@ int __stdcall CHATDLG_JoinByName(int nArg)
     char szName[0x100];
     D2LaunchGameRecStrc tRecord;
 
-    if (!sub_004F9710_TestFlag(gpJoinButton))
+    if (!CONTROL_IsEnabled(gpJoinButton))
         return 0;
 
     const Unicode* pName = sub_004FDD90_GetEditText(gpJoinName);
@@ -5426,15 +5422,15 @@ static void __stdcall CHATDLG_SetPendingName(int nA, int nB, const char* szText)
 void __cdecl CHATDLG_CreateProfileControls()
 {
     gpControl_00798C90 = CONTROL_Create(&gtControlInit_0070E860);
-    D2Win_10044(gpControl_00798C90, D2LANG_GetStringFromTblIndex(0x1493));
+    TEXTBOX_AddText(gpControl_00798C90, D2LANG_GetStringFromTblIndex(0x1493));
     gpControl_00798C94 = CONTROL_Create(&gtControlInit_0070E890);
-    D2Win_10044(gpControl_00798C94, D2LANG_GetStringFromTblIndex(0x1494));
+    TEXTBOX_AddText(gpControl_00798C94, D2LANG_GetStringFromTblIndex(0x1494));
     gpControl_00798C98 = CONTROL_Create(&gtControlInit_0070E8C0);
-    D2Win_10044(gpControl_00798C98, D2LANG_GetStringFromTblIndex(0x1496));
+    TEXTBOX_AddText(gpControl_00798C98, D2LANG_GetStringFromTblIndex(0x1496));
     gpControl_00798C9C = CONTROL_Create(&gtControlInit_0070E8F0);
-    D2Win_10044(gpControl_00798C9C, D2LANG_GetStringFromTblIndex(0x1497));
+    TEXTBOX_AddText(gpControl_00798C9C, D2LANG_GetStringFromTblIndex(0x1497));
     gpControl_00798CA8 = CONTROL_Create(&gtControlInit_0070E9B0);
-    D2Win_10044(gpControl_00798CA8, D2LANG_GetStringFromTblIndex(0x1492));
+    TEXTBOX_AddText(gpControl_00798CA8, D2LANG_GetStringFromTblIndex(0x1492));
 }
 
 // 0x00443E10
@@ -5444,29 +5440,29 @@ void __cdecl CHATDLG_DestroyProfileControls()
     {
         if (gnSubmitMode == 1)
         {
-            sub_004F95C0_ControlDestroy(&gpProfileViewBckg);
-            sub_004F95C0_ControlDestroy(&gpControl_00798C68);
-            sub_004F95C0_ControlDestroy(&gpControl_00798C6C);
-            sub_004F95C0_ControlDestroy(&gpControl_00798C70);
-            sub_004F95C0_ControlDestroy(&gpControl_00798C74);
+            CONTROL_Destroy(&gpProfileViewBckg);
+            CONTROL_Destroy(&gpControl_00798C68);
+            CONTROL_Destroy(&gpControl_00798C6C);
+            CONTROL_Destroy(&gpControl_00798C70);
+            CONTROL_Destroy(&gpControl_00798C74);
         }
         else
         {
-            sub_004F95C0_ControlDestroy(&gpProfileEditBckg);
-            sub_004F95C0_ControlDestroy(&gpControl_00798C7C);
-            sub_004F95C0_ControlDestroy(&gpSubmitEditA);
-            sub_004F95C0_ControlDestroy(&gpSubmitEditB);
-            sub_004F95C0_ControlDestroy(&gpSubmitEditC);
-            sub_004F95C0_ControlDestroy(&gpRefreshButton);
+            CONTROL_Destroy(&gpProfileEditBckg);
+            CONTROL_Destroy(&gpControl_00798C7C);
+            CONTROL_Destroy(&gpSubmitEditA);
+            CONTROL_Destroy(&gpSubmitEditB);
+            CONTROL_Destroy(&gpSubmitEditC);
+            CONTROL_Destroy(&gpRefreshButton);
         }
         gnSubmitMode = 0;
-        sub_004F95C0_ControlDestroy(&gpControl_00798C90);
-        sub_004F95C0_ControlDestroy(&gpControl_00798C94);
-        sub_004F95C0_ControlDestroy(&gpControl_00798C98);
-        sub_004F95C0_ControlDestroy(&gpControl_00798C9C);
-        sub_004F95C0_ControlDestroy(&gpSubmitButton);
-        sub_004F95C0_ControlDestroy(&gpSelectButton);
-        sub_004F95C0_ControlDestroy(&gpControl_00798CA8);
+        CONTROL_Destroy(&gpControl_00798C90);
+        CONTROL_Destroy(&gpControl_00798C94);
+        CONTROL_Destroy(&gpControl_00798C98);
+        CONTROL_Destroy(&gpControl_00798C9C);
+        CONTROL_Destroy(&gpSubmitButton);
+        CONTROL_Destroy(&gpSelectButton);
+        CONTROL_Destroy(&gpControl_00798CA8);
     }
     sub_004FA450_SetActive(gapChatDlgControls[CHATINIT_QUITBUTTON]);
     sub_0043D990();
@@ -5593,187 +5589,187 @@ int __cdecl sub_00444020_CreateControls()
     BUTTON_SetIsPressed(static_cast<D2WinButtonStrc*>(gapChatDlgControls[CHATINIT_CONTROL_C]), 0);
     gpHelpBckgImage = CONTROL_Create(&gtHelpBckgImageInit);
     gpControl_00798CB0 = CONTROL_Create(&gtControlInit_0070EA10);
-    D2Win_10044(gpControl_00798CB0, D2LANG_GetStringFromTblIndex(bExpansion ? 0x14BC : 0x2AE));
+    TEXTBOX_AddText(gpControl_00798CB0, D2LANG_GetStringFromTblIndex(bExpansion ? 0x14BC : 0x2AE));
     gpControl_00798CB4 = CONTROL_Create(&gtControlInit_0070EA40);
     if (!bExpansion)
     {
-        D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2AF));
-        D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2B0));
+        TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2AF));
+        TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2B0));
 // build: symbol ?gszSpace@* 0x006FFC44
-        D2Win_10046(gpControl_00798CB4, gszSpace, bExpansion);
-        D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2B1));
-        D2Win_10046(gpControl_00798CB4, gszSpace, bExpansion);
-        D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2B2));
-        D2Win_10046(gpControl_00798CB4, gszSpace, bExpansion);
-        D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2B3));
-        D2Win_10046(gpControl_00798CB4, gszSpace, bExpansion);
-        D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2B4));
-        D2Win_10046(gpControl_00798CB4, gszSpace, bExpansion);
-        D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2B5));
-        D2Win_10046(gpControl_00798CB4, gszSpace, bExpansion);
-        D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2B6));
-        D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2B7));
-        D2Win_10046(gpControl_00798CB4, gszSpace, bExpansion);
-        D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2B8));
-        D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2B34));
-        D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2B9));
-        D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2BA));
-        D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2BB));
-        D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2B35));
-        D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2BD));
-        D2Win_10046(gpControl_00798CB4, gszSpace, bExpansion);
+        TEXTBOX_AddUtf8TextColored(gpControl_00798CB4, gszSpace, bExpansion);
+        TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2B1));
+        TEXTBOX_AddUtf8TextColored(gpControl_00798CB4, gszSpace, bExpansion);
+        TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2B2));
+        TEXTBOX_AddUtf8TextColored(gpControl_00798CB4, gszSpace, bExpansion);
+        TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2B3));
+        TEXTBOX_AddUtf8TextColored(gpControl_00798CB4, gszSpace, bExpansion);
+        TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2B4));
+        TEXTBOX_AddUtf8TextColored(gpControl_00798CB4, gszSpace, bExpansion);
+        TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2B5));
+        TEXTBOX_AddUtf8TextColored(gpControl_00798CB4, gszSpace, bExpansion);
+        TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2B6));
+        TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2B7));
+        TEXTBOX_AddUtf8TextColored(gpControl_00798CB4, gszSpace, bExpansion);
+        TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2B8));
+        TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2B34));
+        TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2B9));
+        TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2BA));
+        TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2BB));
+        TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2B35));
+        TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2BD));
+        TEXTBOX_AddUtf8TextColored(gpControl_00798CB4, gszSpace, bExpansion);
     }
-    D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2BE));
-    D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2BF));
-    D2Win_10046(gpControl_00798CB4, gszSpace, 0);
-    D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2C0));
-    D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2C1));
-    D2Win_10046(gpControl_00798CB4, gszSpace, 0);
-    D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2C2));
-    D2Win_10046(gpControl_00798CB4, gszSpace, 0);
-    D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2C3));
-    D2Win_10046(gpControl_00798CB4, gszSpace, 0);
-    D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2C4));
-    D2Win_10046(gpControl_00798CB4, gszSpace, 0);
-    D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2C5));
-    D2Win_10046(gpControl_00798CB4, gszSpace, 0);
-    D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2C6));
-    D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2C7));
-    D2Win_10046(gpControl_00798CB4, gszSpace, 0);
-    D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2C8));
-    D2Win_10046(gpControl_00798CB4, gszSpace, 0);
-    D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2C9));
-    D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2CA));
-    D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2CB));
-    D2Win_10046(gpControl_00798CB4, gszSpace, 0);
-    D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2CC));
-    D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2CD));
-    D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2CE));
-    D2Win_10046(gpControl_00798CB4, gszSpace, 0);
-    D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2CF));
-    D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2D0));
-    D2Win_10046(gpControl_00798CB4, gszSpace, 0);
-    D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2D1));
-    D2Win_10046(gpControl_00798CB4, gszSpace, 0);
-    D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2D2));
-    D2Win_10046(gpControl_00798CB4, gszSpace, 0);
-    D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x276C));
-    D2Win_10046(gpControl_00798CB4, gszSpace, 0);
-    D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x276D));
-    D2Win_10046(gpControl_00798CB4, gszSpace, 0);
-    D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2D3));
-    D2Win_10046(gpControl_00798CB4, gszSpace, 0);
+    TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2BE));
+    TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2BF));
+    TEXTBOX_AddUtf8TextColored(gpControl_00798CB4, gszSpace, 0);
+    TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2C0));
+    TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2C1));
+    TEXTBOX_AddUtf8TextColored(gpControl_00798CB4, gszSpace, 0);
+    TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2C2));
+    TEXTBOX_AddUtf8TextColored(gpControl_00798CB4, gszSpace, 0);
+    TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2C3));
+    TEXTBOX_AddUtf8TextColored(gpControl_00798CB4, gszSpace, 0);
+    TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2C4));
+    TEXTBOX_AddUtf8TextColored(gpControl_00798CB4, gszSpace, 0);
+    TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2C5));
+    TEXTBOX_AddUtf8TextColored(gpControl_00798CB4, gszSpace, 0);
+    TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2C6));
+    TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2C7));
+    TEXTBOX_AddUtf8TextColored(gpControl_00798CB4, gszSpace, 0);
+    TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2C8));
+    TEXTBOX_AddUtf8TextColored(gpControl_00798CB4, gszSpace, 0);
+    TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2C9));
+    TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2CA));
+    TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2CB));
+    TEXTBOX_AddUtf8TextColored(gpControl_00798CB4, gszSpace, 0);
+    TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2CC));
+    TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2CD));
+    TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2CE));
+    TEXTBOX_AddUtf8TextColored(gpControl_00798CB4, gszSpace, 0);
+    TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2CF));
+    TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2D0));
+    TEXTBOX_AddUtf8TextColored(gpControl_00798CB4, gszSpace, 0);
+    TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2D1));
+    TEXTBOX_AddUtf8TextColored(gpControl_00798CB4, gszSpace, 0);
+    TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2D2));
+    TEXTBOX_AddUtf8TextColored(gpControl_00798CB4, gszSpace, 0);
+    TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x276C));
+    TEXTBOX_AddUtf8TextColored(gpControl_00798CB4, gszSpace, 0);
+    TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x276D));
+    TEXTBOX_AddUtf8TextColored(gpControl_00798CB4, gszSpace, 0);
+    TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2D3));
+    TEXTBOX_AddUtf8TextColored(gpControl_00798CB4, gszSpace, 0);
     if (!bExpansion)
     {
-        D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2D4));
-        D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2B26));
-        D2Win_10046(gpControl_00798CB4, gszSpace, 0);
-        D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2B27));
-        D2Win_10046(gpControl_00798CB4, gszSpace, 0);
-        D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2B28));
-        D2Win_10046(gpControl_00798CB4, gszSpace, 0);
-        D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2714));
-        D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2715));
-        D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2DA));
-        D2Win_10046(gpControl_00798CB4, gszSpace, 0);
-        D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2B21));
-        D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2B22));
-        D2Win_10046(gpControl_00798CB4, gszSpace, 0);
-        D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2DB));
-        D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2DC));
-        D2Win_10046(gpControl_00798CB4, gszSpace, 0);
-        D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2716));
-        D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2717));
-        D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2DF));
-        D2Win_10046(gpControl_00798CB4, gszSpace, 0);
-        D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2718));
-        D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2719));
-        D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2E2));
-        D2Win_10046(gpControl_00798CB4, gszSpace, 0);
-        D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2E3));
-        D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2E4));
-        D2Win_10046(gpControl_00798CB4, gszSpace, 0);
-        D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2E5));
-        D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2E6));
-        D2Win_10046(gpControl_00798CB4, gszSpace, 0);
-        D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2E7));
-        D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2E8));
-        D2Win_10046(gpControl_00798CB4, gszSpace, 0);
-        D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2E9));
-        D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2EA));
-        D2Win_10046(gpControl_00798CB4, gszSpace, 0);
-        D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x271A));
-        D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2EC));
-        D2Win_10046(gpControl_00798CB4, gszSpace, 0);
-        D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2ED));
-        D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2EE));
-        D2Win_10046(gpControl_00798CB4, gszSpace, 0);
-        D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x271B));
-        D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2F0));
-        D2Win_10046(gpControl_00798CB4, gszSpace, 0);
-        D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x271C));
-        D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2F2));
-        D2Win_10046(gpControl_00798CB4, gszSpace, 0);
-        D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2F3));
-        D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2F4));
-        D2Win_10046(gpControl_00798CB4, gszSpace, 0);
-        D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x271D));
-        D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x271E));
-        D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2F7));
-        D2Win_10046(gpControl_00798CB4, gszSpace, 0);
-        D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2F8));
-        D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2F9));
-        D2Win_10046(gpControl_00798CB4, gszSpace, 0);
-        D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2FA));
-        D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2FB));
-        D2Win_10046(gpControl_00798CB4, gszSpace, 0);
-        D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2FC));
-        D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2FD));
-        D2Win_10046(gpControl_00798CB4, gszSpace, 0);
-        D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2FE));
-        D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2FF));
-        D2Win_10046(gpControl_00798CB4, gszSpace, 0);
-        D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x300));
-        D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x301));
-        D2Win_10046(gpControl_00798CB4, gszSpace, 0);
-        D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x271F));
-        D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x303));
-        D2Win_10046(gpControl_00798CB4, gszSpace, 0);
-        D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x304));
-        D2Win_10046(gpControl_00798CB4, gszSpace, 0);
-        D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x305));
-        D2Win_10046(gpControl_00798CB4, gszSpace, 0);
-        D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x306));
-        D2Win_10046(gpControl_00798CB4, gszSpace, 0);
-        D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x307));
-        D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2B23));
-        D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x309));
-        D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x30A));
-        D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x30B));
-        D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x30C));
-        D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x30D));
-        D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x30E));
-        D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x30F));
-        D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x310));
-        D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x311));
-        D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x312));
-        D2Win_10044(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x313));
-        D2Win_10046(gpControl_00798CB4, gszSpace, 0);
+        TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2D4));
+        TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2B26));
+        TEXTBOX_AddUtf8TextColored(gpControl_00798CB4, gszSpace, 0);
+        TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2B27));
+        TEXTBOX_AddUtf8TextColored(gpControl_00798CB4, gszSpace, 0);
+        TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2B28));
+        TEXTBOX_AddUtf8TextColored(gpControl_00798CB4, gszSpace, 0);
+        TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2714));
+        TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2715));
+        TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2DA));
+        TEXTBOX_AddUtf8TextColored(gpControl_00798CB4, gszSpace, 0);
+        TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2B21));
+        TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2B22));
+        TEXTBOX_AddUtf8TextColored(gpControl_00798CB4, gszSpace, 0);
+        TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2DB));
+        TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2DC));
+        TEXTBOX_AddUtf8TextColored(gpControl_00798CB4, gszSpace, 0);
+        TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2716));
+        TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2717));
+        TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2DF));
+        TEXTBOX_AddUtf8TextColored(gpControl_00798CB4, gszSpace, 0);
+        TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2718));
+        TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2719));
+        TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2E2));
+        TEXTBOX_AddUtf8TextColored(gpControl_00798CB4, gszSpace, 0);
+        TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2E3));
+        TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2E4));
+        TEXTBOX_AddUtf8TextColored(gpControl_00798CB4, gszSpace, 0);
+        TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2E5));
+        TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2E6));
+        TEXTBOX_AddUtf8TextColored(gpControl_00798CB4, gszSpace, 0);
+        TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2E7));
+        TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2E8));
+        TEXTBOX_AddUtf8TextColored(gpControl_00798CB4, gszSpace, 0);
+        TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2E9));
+        TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2EA));
+        TEXTBOX_AddUtf8TextColored(gpControl_00798CB4, gszSpace, 0);
+        TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x271A));
+        TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2EC));
+        TEXTBOX_AddUtf8TextColored(gpControl_00798CB4, gszSpace, 0);
+        TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2ED));
+        TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2EE));
+        TEXTBOX_AddUtf8TextColored(gpControl_00798CB4, gszSpace, 0);
+        TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x271B));
+        TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2F0));
+        TEXTBOX_AddUtf8TextColored(gpControl_00798CB4, gszSpace, 0);
+        TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x271C));
+        TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2F2));
+        TEXTBOX_AddUtf8TextColored(gpControl_00798CB4, gszSpace, 0);
+        TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2F3));
+        TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2F4));
+        TEXTBOX_AddUtf8TextColored(gpControl_00798CB4, gszSpace, 0);
+        TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x271D));
+        TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x271E));
+        TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2F7));
+        TEXTBOX_AddUtf8TextColored(gpControl_00798CB4, gszSpace, 0);
+        TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2F8));
+        TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2F9));
+        TEXTBOX_AddUtf8TextColored(gpControl_00798CB4, gszSpace, 0);
+        TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2FA));
+        TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2FB));
+        TEXTBOX_AddUtf8TextColored(gpControl_00798CB4, gszSpace, 0);
+        TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2FC));
+        TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2FD));
+        TEXTBOX_AddUtf8TextColored(gpControl_00798CB4, gszSpace, 0);
+        TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2FE));
+        TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2FF));
+        TEXTBOX_AddUtf8TextColored(gpControl_00798CB4, gszSpace, 0);
+        TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x300));
+        TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x301));
+        TEXTBOX_AddUtf8TextColored(gpControl_00798CB4, gszSpace, 0);
+        TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x271F));
+        TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x303));
+        TEXTBOX_AddUtf8TextColored(gpControl_00798CB4, gszSpace, 0);
+        TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x304));
+        TEXTBOX_AddUtf8TextColored(gpControl_00798CB4, gszSpace, 0);
+        TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x305));
+        TEXTBOX_AddUtf8TextColored(gpControl_00798CB4, gszSpace, 0);
+        TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x306));
+        TEXTBOX_AddUtf8TextColored(gpControl_00798CB4, gszSpace, 0);
+        TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x307));
+        TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x2B23));
+        TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x309));
+        TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x30A));
+        TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x30B));
+        TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x30C));
+        TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x30D));
+        TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x30E));
+        TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x30F));
+        TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x310));
+        TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x311));
+        TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x312));
+        TEXTBOX_AddText(gpControl_00798CB4, D2LANG_GetStringFromTblIndex(0x313));
+        TEXTBOX_AddUtf8TextColored(gpControl_00798CB4, gszSpace, 0);
     }
     gpControl_00798CB8 = CONTROL_Create(&gtControlInit_0070EA70);
     sub_004FA450_SetActive(gpControl_00798CB8);
     gfGameListControlsCreated = 1;
-    D2Win_10053(static_cast<D2WinTextBoxStrc*>(gpControl_00798CB4), 0);
+    TEXTBOX_SetCurrentLine(static_cast<D2WinTextBoxStrc*>(gpControl_00798CB4), 0);
     return 1;
 }
 
 // 0x00444E20
 int __cdecl CHATDLG_DestroyGameListControls()
 {
-    sub_004F95C0_ControlDestroy(&gpHelpBckgImage);
-    sub_004F95C0_ControlDestroy(&gpControl_00798CB0);
-    sub_004F95C0_ControlDestroy(&gpControl_00798CB4);
-    sub_004F95C0_ControlDestroy(&gpControl_00798CB8);
+    CONTROL_Destroy(&gpHelpBckgImage);
+    CONTROL_Destroy(&gpControl_00798CB0);
+    CONTROL_Destroy(&gpControl_00798CB4);
+    CONTROL_Destroy(&gpControl_00798CB8);
     gfGameListControlsCreated = 0;
     sub_004FA450_SetActive(gapChatDlgControls[CHATINIT_QUITBUTTON]);
     return 1;
@@ -5817,7 +5813,7 @@ void __cdecl CHATDLG_FillGameList()
             strcpy(gtGameList_0077BDC9[i].szName, p);
 // build: symbol ?gpGameList@* 0x00798BC0
             if (gpGameList)
-                sub_004FCF80_SetTextA(gpGameList, p);
+                TEXTBOX_AddAnsiText(gpGameList, p);
             p = sub_00444E70_NextString(p);
             p = sub_00444E70_NextString(p);
             if (CHATDLG_IsCharOverLimit((const unsigned char*)p))
@@ -5857,10 +5853,10 @@ void __cdecl CHATDLG_UpdateLevelControls()
 {
     if (sub_00500960_IsPressed(gpLevelDiffCheck))
     {
-        sub_004F9740_SetControlState(gpLevelDiffBoxImage, 0);
-        sub_004F9740_SetControlState(gpLevelDiffGreyArrows, 0);
-        sub_004F9740_SetControlState(gpLevelDiffUpButton, 1);
-        sub_004F9740_SetControlState(gpLevelDiffDownButton, 1);
+        CONTROL_SetVisible(gpLevelDiffBoxImage, 0);
+        CONTROL_SetVisible(gpLevelDiffGreyArrows, 0);
+        CONTROL_SetVisible(gpLevelDiffUpButton, 1);
+        CONTROL_SetVisible(gpLevelDiffDownButton, 1);
 // build: symbol ?CONTROL_SetEnabled@* 0x004F96F0
         CONTROL_SetEnabled(gpLevelDiffEdit, 1);
         CONTROL_SetEnabled(gpLevelDiffUpButton, 1);
@@ -5870,10 +5866,10 @@ void __cdecl CHATDLG_UpdateLevelControls()
     }
     else
     {
-        sub_004F9740_SetControlState(gpLevelDiffBoxImage, 1);
-        sub_004F9740_SetControlState(gpLevelDiffGreyArrows, 1);
-        sub_004F9740_SetControlState(gpLevelDiffUpButton, 0);
-        sub_004F9740_SetControlState(gpLevelDiffDownButton, 0);
+        CONTROL_SetVisible(gpLevelDiffBoxImage, 1);
+        CONTROL_SetVisible(gpLevelDiffGreyArrows, 1);
+        CONTROL_SetVisible(gpLevelDiffUpButton, 0);
+        CONTROL_SetVisible(gpLevelDiffDownButton, 0);
         CONTROL_SetEnabled(gpLevelDiffEdit, 0);
         CONTROL_SetEnabled(gpLevelDiffUpButton, 0);
         CONTROL_SetEnabled(gpLevelDiffDownButton, 0);
@@ -5883,7 +5879,7 @@ void __cdecl CHATDLG_UpdateLevelControls()
     CHATDLG_UpdateCreateButton();
 }
 
-int __fastcall D2Win_10076(D2WinControlStrc* pControl, const char* szText); // 0x004FFE10
+int __fastcall EDITBOX_SetAnsiText(D2WinControlStrc* pControl, const char* szText); // 0x004FFE10
 
 extern const char gszFormatInt_006D57BC[]; // 0x006D57BC
 
@@ -5906,7 +5902,7 @@ void __cdecl CHATDLG_LoadLevelRestriction()
         return;
     }
     SStrPrintf(szText, 4, gszFormatInt_006D57BC, nValue);
-    D2Win_10076((D2WinEditBoxStrc*)gpEditBox_00798C3C, szText);
+    EDITBOX_SetAnsiText((D2WinEditBoxStrc*)gpEditBox_00798C3C, szText);
     BUTTON_SetIsPressed(static_cast<D2WinButtonStrc*>(gpLevelDiffCheck), 1);
     CHATDLG_UpdateLevelControls();
 }
@@ -5932,26 +5928,26 @@ void __cdecl COMCALLBACK_BuildCreateGamePanel()
 
     gpPanelBackground = CONTROL_Create(&gtBlankBckgImageInit);
     gpPanelTitle = CONTROL_Create(&gtPanelTitleInit);
-    D2Win_10044(gpPanelTitle, D2LANG_GetStringFromTblIndex(0x141E));
+    TEXTBOX_AddText(gpPanelTitle, D2LANG_GetStringFromTblIndex(0x141E));
     gpPanelText = CONTROL_Create(&gtPanelTextInit);
-    D2Win_10044(gpPanelText, D2LANG_GetStringFromTblIndex(0x2B0F));
+    TEXTBOX_AddText(gpPanelText, D2LANG_GetStringFromTblIndex(0x2B0F));
 // build: symbol ?gszSpace@* 0x006FFC44
-    sub_004FCFF0_SetTextA(gpPanelText, gszSpace, 0);
+    TEXTBOX_AddUtf8TextColored(gpPanelText, gszSpace, 0);
 
     Unicode wszText[0xC8];
     Unicode wszLevel[0x64];
 
     sprintf(szLevel, "%d ", GAME_GetMcpCharLevel());
-    sub_00526320_ToUnicode(wszLevel, szLevel, 0x32);
-    sub_005267E0(wszText, D2LANG_GetStringFromTblIndex(0x2B12));
-    sub_00526700(wszText, D2LANG_GetStringFromTblIndex(0xF9A));
+    UNICODE_ToUnicode(wszLevel, szLevel, 0x32);
+    Unicode::strcpy(wszText, D2LANG_GetStringFromTblIndex(0x2B12));
+    Unicode::strcat(wszText, D2LANG_GetStringFromTblIndex(0xF9A));
     Unicode wszNumber[3];
 // build: symbol ?gszFormatD@* 0x006D57BC
     wsprintfA(szNumber, gszFormatD, 0);
-    sub_00526F20_ToUnicode(wszNumber, szNumber, 2);
-    sub_00526700(wszText, wszNumber);
-    sub_00526700(wszText, wszLevel);
-    D2Win_10044(gpPanelText, wszText);
+    Unicode::win2Unicode(wszNumber, szNumber, 2);
+    Unicode::strcat(wszText, wszNumber);
+    Unicode::strcat(wszText, wszLevel);
+    TEXTBOX_AddText(gpPanelText, wszText);
 
     gpPanelCancelButton = CONTROL_Create(&gtPanelCancelButtonInit);
     sub_004FA450_SetActive(gpPanelCancelButton);
@@ -5972,10 +5968,10 @@ int __stdcall CHATDLG_OnLevelRestrictToggle(int nArg)
 {
     if (sub_00500960_IsPressed(gpLevelDiffCheck))
     {
-        sub_004F9740_SetControlState(gpLevelDiffBoxImage, 0);
-        sub_004F9740_SetControlState(gpLevelDiffGreyArrows, 0);
-        sub_004F9740_SetControlState(gpLevelDiffUpButton, 1);
-        sub_004F9740_SetControlState(gpLevelDiffDownButton, 1);
+        CONTROL_SetVisible(gpLevelDiffBoxImage, 0);
+        CONTROL_SetVisible(gpLevelDiffGreyArrows, 0);
+        CONTROL_SetVisible(gpLevelDiffUpButton, 1);
+        CONTROL_SetVisible(gpLevelDiffDownButton, 1);
 // build: symbol ?CONTROL_SetEnabled@* 0x004F96F0
         CONTROL_SetEnabled(gpLevelDiffEdit, 1);
         CONTROL_SetEnabled(gpLevelDiffUpButton, 1);
@@ -5985,10 +5981,10 @@ int __stdcall CHATDLG_OnLevelRestrictToggle(int nArg)
     }
     else
     {
-        sub_004F9740_SetControlState(gpLevelDiffBoxImage, 1);
-        sub_004F9740_SetControlState(gpLevelDiffGreyArrows, 1);
-        sub_004F9740_SetControlState(gpLevelDiffUpButton, 0);
-        sub_004F9740_SetControlState(gpLevelDiffDownButton, 0);
+        CONTROL_SetVisible(gpLevelDiffBoxImage, 1);
+        CONTROL_SetVisible(gpLevelDiffGreyArrows, 1);
+        CONTROL_SetVisible(gpLevelDiffUpButton, 0);
+        CONTROL_SetVisible(gpLevelDiffDownButton, 0);
         CONTROL_SetEnabled(gpLevelDiffEdit, 0);
         CONTROL_SetEnabled(gpLevelDiffUpButton, 0);
         CONTROL_SetEnabled(gpLevelDiffDownButton, 0);
@@ -6042,7 +6038,7 @@ void __fastcall CHATDLG_ShowProfileDialog(const char* szText, int nA, int nB)
     gnSubmitMode = 2;
     gpProfileEditBckg = CONTROL_Create(&gtProfileEditBckgInit);
     gpControl_00798C7C = CONTROL_Create(&gtControlInit_0070E6B0);
-    sub_004FCF80_SetTextA(gpControl_00798C7C, szName);
+    TEXTBOX_AddAnsiText(gpControl_00798C7C, szName);
     gpSubmitEditA = CONTROL_Create(&gtSubmitEditAInit);
     sub_004FFE10_SetTextA(gpSubmitEditA, szA);
     sub_004FDD50_SetMaxLength(gpSubmitEditA, 8);
@@ -6070,7 +6066,7 @@ void __fastcall CHATDLG_ShowProfileDialog(const char* szText, int nA, int nB)
     else
     {
         CONTROL_SetFocusedEditBox(static_cast<D2WinEditBoxStrc*>(gpSubmitEditC));
-        D2Win_10082(static_cast<D2WinEditBoxStrc*>(gpSubmitEditC));
+        EDITBOX_SelectAll(static_cast<D2WinEditBoxStrc*>(gpSubmitEditC));
     }
     CHATDLG_SetPendingName(nA, nB, szText);
 }
@@ -6096,17 +6092,17 @@ void __fastcall CHATDLG_ShowUserInfoDialog(const char* szUser, const char* szTex
     gnSubmitMode = 1;
     gpProfileViewBckg = CONTROL_Create(&gtProfileViewBckgInit);
     gpControl_00798C68 = CONTROL_Create(&gtControlInit_0070E7A0);
-    sub_004FCF80_SetTextA(gpControl_00798C68, szName);
+    TEXTBOX_AddAnsiText(gpControl_00798C68, szName);
     gpControl_00798C6C = CONTROL_Create(&gtControlInit_0070E7D0);
-    sub_004FCF80_SetTextA(gpControl_00798C6C, szA);
+    TEXTBOX_AddAnsiText(gpControl_00798C6C, szA);
     gpControl_00798C70 = CONTROL_Create(&gtControlInit_0070E800);
-    sub_004FCF80_SetTextA(gpControl_00798C70, szB);
+    TEXTBOX_AddAnsiText(gpControl_00798C70, szB);
     gpControl_00798C74 = CONTROL_Create(&gtControlInit_0070E830);
     char szDelim[] = "\r\n";
     char* szLine = strtok(szC, szDelim);
     while (szLine)
     {
-        sub_004FCF80_SetTextA(gpControl_00798C74, szLine);
+        TEXTBOX_AddAnsiText(gpControl_00798C74, szLine);
         szLine = strtok(0, szDelim);
     }
     gpSubmitButton = CONTROL_Create(&gtSubmitButtonInit);
@@ -6166,13 +6162,13 @@ void __cdecl CHATDLG_CreateJoinScreen()
     }
     gpJoinGameBckgImage = CONTROL_Create(&gtJoinGameBckgImageInit);
     gpJoinGameTitle = CONTROL_Create(&gtJoinGameTitleInit);
-    D2Win_10044(gpJoinGameTitle, D2LANG_GetStringFromTblIndex(0x141F));
+    TEXTBOX_AddText(gpJoinGameTitle, D2LANG_GetStringFromTblIndex(0x141F));
     gpJoinNameLabel = CONTROL_Create(&gtJoinNameLabelInit);
-    D2Win_10044(gpJoinNameLabel, D2LANG_GetStringFromTblIndex(0x149A));
+    TEXTBOX_AddText(gpJoinNameLabel, D2LANG_GetStringFromTblIndex(0x149A));
     gpJoinPasswordLabel = CONTROL_Create(&gtJoinPasswordLabelInit);
-    D2Win_10044(gpJoinPasswordLabel, D2LANG_GetStringFromTblIndex(0x1469));
+    TEXTBOX_AddText(gpJoinPasswordLabel, D2LANG_GetStringFromTblIndex(0x1469));
     gpControl_00798BE8 = CONTROL_Create(&gtControlInit_0070D6F0);
-    D2Win_10044(gpControl_00798BE8, D2LANG_GetStringFromTblIndex(0x149B));
+    TEXTBOX_AddText(gpControl_00798BE8, D2LANG_GetStringFromTblIndex(0x149B));
     gpJoinButton = CONTROL_Create(&gtJoinButtonInit);
     gpControl_00798BD0 = CONTROL_Create(&gtControlInit_0070E110);
     sub_004FA450_SetActive(gpControl_00798BD0);

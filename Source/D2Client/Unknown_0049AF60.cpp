@@ -182,7 +182,7 @@ static void PARTY_DrawRosterTooltip(D2StoredUnitRecordStrc* pEntry)
         strcpy(szDefault, "ERROR PLAYER NAME");
         szName = szDefault;
     }
-    sub_00526320_ToUnicode(wszName, szName, 0x80);
+    UNICODE_ToUnicode(wszName, szName, 0x80);
     const int nA = ROSTER_IsPlayerHostile(pEntry);
     const int nB = ROSTER_PlayerAllowsLoot(pEntry);
     const int nC = ROSTER_IsHostileToPlayer(pEntry);
@@ -200,7 +200,7 @@ static void PARTY_DrawRosterTooltip(D2StoredUnitRecordStrc* pEntry)
     else
     {
         const unsigned short nFormat = bE ? gawRosterHostileMale[nA][nC] : gawRosterHostileFemale[nA][nC];
-        sub_005269D0_FormatText(0x80, wszLine1, D2LANG_GetStringFromTblIndex(nFormat), wszName);
+        UNICODE_Sprintf(0x80, wszLine1, D2LANG_GetStringFromTblIndex(nFormat), wszName);
     }
     if (WINMAIN_IsHardcore())
     {
@@ -217,9 +217,9 @@ static void PARTY_DrawRosterTooltip(D2StoredUnitRecordStrc* pEntry)
         else
         {
             if (ROSTER_IsMaleClass(pEntry))
-                sub_005269D0_FormatText(0x80, wszLine2, D2LANG_GetStringFromTblIndex(gawRosterLootMale[nB][nD]), wszName);
+                UNICODE_Sprintf(0x80, wszLine2, D2LANG_GetStringFromTblIndex(gawRosterLootMale[nB][nD]), wszName);
             else
-                sub_005269D0_FormatText(0x80, wszLine2, D2LANG_GetStringFromTblIndex(gawRosterLootFemale[nB][nD]), wszName);
+                UNICODE_Sprintf(0x80, wszLine2, D2LANG_GetStringFromTblIndex(gawRosterLootFemale[nB][nD]), wszName);
         }
     }
     if (nA)

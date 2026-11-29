@@ -17,18 +17,6 @@ struct D2CacheBlockEntryStrc;
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(long volatile* pDestination, long nExchange, long nComparand); // 0x006CC3A0
 
-void __cdecl CACHE_FreeCache(); // 0x00519300
-
-void __cdecl BNSEND_FreeChannelList(); // 0x0051AC20
-
-void __cdecl BNSEND_FreeGamesList(); // 0x0051B210
-
-void __cdecl BNDOWNLOAD_StopDownloads(); // 0x0051E5D0
-
-extern "C" int __cdecl BNDOWNLOAD_HasPendingDownloads(); // 0x0051E5E0
-
-void __cdecl BNMESSQUEUE_InitMessageQueue(); // 0x005201E0
-
 int __cdecl BNMESSQUEUE_FreeAllMessages(); // 0x00520440
 
 extern "C" int __cdecl BNDOWNLOAD_SetDisconnected(); // 0x00520AD0
@@ -64,8 +52,6 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(); // 0x00
 
 extern "C" __declspec(dllimport) int __stdcall SystemTimeToFileTime(const D2SystemTimeStrc* pSystemTime, void* pFileTime); // 0x006CC26C
 
-int __cdecl sub_0051C470_CloseBNetConnection(); // 0x0051C470
-
 int gnLogonType; // 0x008818C0
 
 // 0x00518C00
@@ -93,51 +79,11 @@ int __cdecl sub_0051BEC0_IsExpansion()
     return FOG_IsExpansion();
 }
 
-void __fastcall sub_00518BC0_Field00(void* pArg); // 0x00518BC0
 extern "C" void __cdecl BNDOWNLOAD_ConfigureLog(); // 0x00518C70
-void __cdecl BNDOWNLOAD_LogPrintf(const char* szFormat, ...); // 0x00518D40
-int __fastcall CACHE_FreeCachedFile(void* pData, unsigned int nSize); // 0x005193C0
-int __fastcall CACHE_LoadCachedFile(const char* szName,D2FileTimeStrc* time,void** data,unsigned int* size); // 0x00519920
 extern "C" void __cdecl sub_00519DB0_HandOnDownload(); // 0x00519DB0
-char* __fastcall BNSEND_QueryAdUrl(int nAdId); // 0x0051ABB0
-void* __cdecl BNSEND_QueryRealms(); // 0x0051ABF0
-int __fastcall BNSEND_GetChannelList(int bNoExpansion); // 0x0051AC50
-int __fastcall BNSEND_JoinChannel(const char* szChannel, int bFlag, int bNoExpansion); // 0x0051ACA0
-int __fastcall BNSEND_ChatCommand(const char* szText); // 0x0051AF40
-int __cdecl BNSEND_CheckAd(); // 0x0051B010
-int __fastcall BNSEND_SendStartAdvex(const char* szGameName, const char* szPassword, const char* szStatstring, int nGameType); // 0x0051B0E0
-int __cdecl BNSEND_SendStopAdv(); // 0x0051B1B0
-int __cdecl BNSEND_LeaveGame(); // 0x0051B1D0
-int __fastcall BNSEND_GetStartAdvResult(int* pValue); // 0x0051B1F0
-void* __fastcall BNSEND_GetGamesList(const char* szGameName, const char* szGamePassword, int nUnused1, int nUnused2); // 0x0051B240
-int __fastcall BNSEND_SendNotifyJoin(const char* szGameName, const char* szPassword); // 0x0051B320
-D2BnSizedReplyStrc* __fastcall BNSEND_LogonRealm(const char* szRealmName, const char* szRealmPassword); // 0x0051B460
-int __fastcall BNSEND_SendAdClick(int nAdId, int bFlag); // 0x0051B6C0
-int __fastcall BNSEND_SendWriteUserData(const char* szName, unsigned int nCount, const char** ppKeys, const char** ppValues); // 0x0051B6F0
-int __fastcall BNSEND_SendReadUserData(const char* szAccount, unsigned int nKeys, unsigned int nCookie, const char* const* ppKeys); // 0x0051B870
-int __fastcall BNSEND_GetReadUserDataReply(unsigned int nKeys, unsigned int nCookie, char** ppValues, const unsigned int* pSizes); // 0x0051B960
-int __fastcall BNSEND_SetEmail(const char* szEmail); // 0x0051BA00
-int __fastcall BNSEND_ResetPassword(const char* szAccountName, const char* szEmail); // 0x0051BAA0
-int __fastcall BNSEND_ChangeEmail(const char* first,const char* second,const char* third); // 0x0051BB90
 extern "C" void __cdecl BNSEND_GetGatewayAccess(); // 0x0051C180
-void __fastcall BNSEND_GetDnsPending(int* pState); // 0x0051C210
-int __fastcall BNSEND_Logon(const char* szName, const char* szPassword); // 0x0051C240
-int __cdecl BNSEND_GetLogonResult(); // 0x0051C290
-int __fastcall BNSEND_CreateAccount(const char* szName, const char* szPassword); // 0x0051C2D0
-int __fastcall BNSEND_GetCreateAccountResult(int* pResult); // 0x0051C320
-int __fastcall BNSEND_ChangePassword(const char* szAccountName, const char* szOldPassword, const char* szNewPassword); // 0x0051C350
-int __fastcall BNSEND_GetChangePasswordResult(int* pResult); // 0x0051C3B0
-int __fastcall BNDOWNLOAD_EnterChat(const char* szArg1, const char* szArg2, int nArg3, const char* szText, int nFlags); // 0x0051C3E0
-int __cdecl BNSEND_LeaveChat(); // 0x0051C460
-char __cdecl BNSEND_GetGatewayLetter(); // 0x0051CA20
 int __cdecl BNDOWNLOAD_IsReady(); // 0x0051CA30
-void* __cdecl BNSEND_OpenBNetConnection(); // 0x0051D1C0
-int __cdecl BNNEWS_UnloadBNetNews(); // 0x0051D750
 extern "C" int __fastcall BNSEND_LoadBNetNews(int (__fastcall* pfnMessage)(unsigned int nStamp, const char* szText), int (__cdecl* pfnRefresh)()); // 0x0051DBF0
-int __stdcall BNSEND_CheckCDKeys(); // 0x0051E270
-int __fastcall BNDOWNLOAD_SendGetFileTime(const char* szText, int nValue); // 0x0051E3D0
-int __cdecl BNCLIENT_GetDownloadPercent(); // 0x0051EA70
-int __fastcall BNSEND_GetPatchResult(int* pResult); // 0x0051F2D0
 int __fastcall BNDOWNLOAD_RequestNamedFile(const char* szText, int nLen); // 0x00520020
 unsigned int __fastcall BNMESSQUEUE_TakeMessage(int* pId, void* pBuffer); // 0x005203B0
 int __fastcall BNMESSQUEUE_TakeState(D2BnStateStrc* pState); // 0x00520580

@@ -11,8 +11,6 @@ inline void* operator new(unsigned int, void* pWhere) throw()
     return pWhere;
 }
 
-extern "C" void __stdcall SMemZero(void* pDest, unsigned int nSize);                                                   // 0x0041D300
-
 #include "D2StormArrayA.h"
 // build: symbol ?Set@?$TSFixedArray@IU?$TSCD@I@@@@QAEXIPBI@Z 0x004215C0
 
@@ -480,10 +478,7 @@ static int __stdcall IsPrime(BigStack* pStack, BigBuffer& a)
 void __stdcall FindPrime(unsigned int nBits, BigBuffer& b, BigBuffer& c, BigStack* pStack, BigBuffer& a); // 0x004255E0
 
 // 0x00425330
-void __stdcall SBigPowMod(D2StormBigStrc* pResult, D2StormBigStrc* pBase, D2StormBigStrc* pExponent, D2StormBigStrc* pModulus)
-{
-    PowMod(pResult->tPrimary, pBase->tPrimary, pExponent->tPrimary, pModulus->tPrimary, pResult->tStack);
-}
+void __stdcall SBigPowMod(D2StormBigStrc* pResult, D2StormBigStrc* pBase, D2StormBigStrc* pExponent, D2StormBigStrc* pModulus); // 0x00425330
 
 // 0x004255C0
 int __stdcall SBigIsPrime(D2StormBigStrc* pBig)
@@ -492,10 +487,7 @@ int __stdcall SBigIsPrime(D2StormBigStrc* pBig)
 }
 
 // 0x00425700
-void __stdcall SBigFindPrime(D2StormBigStrc* pResult, unsigned int nBits, D2StormBigStrc* pRandom, D2StormBigStrc* pExponent)
-{
-    FindPrime(nBits, pRandom->tPrimary, pExponent->tPrimary, &pResult->tStack, pResult->tPrimary);
-}
+void __stdcall SBigFindPrime(D2StormBigStrc* pResult, unsigned int nBits, D2StormBigStrc* pRandom, D2StormBigStrc* pExponent); // 0x00425700
 
 static void __stdcall InvMod(BigBuffer& a, BigBuffer& b, BigBuffer& c, BigStack& tStack); // 0x00424FB0
 
@@ -528,7 +520,4 @@ static void __stdcall InvMod(BigBuffer& a, BigBuffer& b, BigBuffer& c, BigStack&
 }
 
 // 0x00425310
-void __stdcall SBigInvMod(D2StormBigStrc* pResult, D2StormBigStrc* pA, D2StormBigStrc* pB)
-{
-    InvMod(pResult->tPrimary, pA->tPrimary, pB->tPrimary, pResult->tStack);
-}
+void __stdcall SBigInvMod(D2StormBigStrc* pResult, D2StormBigStrc* pA, D2StormBigStrc* pB); // 0x00425310

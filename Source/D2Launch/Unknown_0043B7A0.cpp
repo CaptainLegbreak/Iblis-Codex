@@ -425,7 +425,7 @@ int __fastcall CHARSEL_HandleStatus(D2StatusStrc* pStatus)
         break;
 
     case 27:
-        sub_00526E40_Utf8ToUnicode(wszText, (const char*)pStatus->nArg, 0x200);
+        UNICODE_Utf8ToUnicode(wszText, (const char*)pStatus->nArg, 0x200);
         Unicode::strncpy(wszTitle, D2LANG_GetStringFromTblIndex(0x147C), 0x200);
         MAINMENUS_ShowTwoTexts(wszTitle, wszText, MAINMENUS_ShowLoginScreen);
         return 0;

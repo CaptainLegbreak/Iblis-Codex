@@ -34,7 +34,7 @@ struct D2DrlgOutdoorTileCtxStrc
 
 void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0);    // 0x0040B430
 
-void __fastcall sub_0040B480(D2PoolSystemStrc* pMemPool, void* pMemory, const char* szFile, int nLine, int n0);  // 0x0040B480
+int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char* szFile, int nLine, int n0); // 0x0040B480
 
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);
 
@@ -230,7 +230,7 @@ void __fastcall DRLGOUTROOM_FreeDrlgOutdoorRoom(D2DrlgRoomStrc* pRoom)
     if (pOutdoor)
     {
         DRLGOUTROOM_FreeOutdoorRoomGrids(pMemPool, pOutdoor);
-        sub_0040B480(pMemPool, pOutdoor, ".\\DRLG\\OutRoom.cpp", 173, 0);
+        FOG_FreePool(pMemPool, pOutdoor, ".\\DRLG\\OutRoom.cpp", 173, 0);
         pRoom->pOutdoor = 0;
     }
 }

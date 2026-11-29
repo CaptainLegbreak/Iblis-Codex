@@ -274,7 +274,7 @@ void __stdcall D2Win_10168_WINMAIN_CreateScreenshot(); // 0x004FA7A0
 
 
 
-int __fastcall D2Win_10074(D2WinEditBoxStrc* pEditBox, char nChar); // 0x004FEAE0
+int __fastcall EDITBOX_HandleChar(D2WinEditBoxStrc* pEditBox, char nChar); // 0x004FEAE0
 
 int __fastcall EDITBOX_HandleKeyDown(D2WinEditBoxStrc* pEditBox, char nKey); // 0x004FF050
 
@@ -288,7 +288,6 @@ int __stdcall POPUP_Destroy(); // 0x005085A0
 
 int __stdcall POPUP_HandleMouseButtonInput(SMSGHANDLER_PARAMS* pMsg); // 0x005086A0
 
-Unicode* __fastcall sub_005267E0(Unicode* pDst, const Unicode* pSrc); // 0x005267E0
 
 int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
 
@@ -320,7 +319,7 @@ struct D2CompositeUnitStrc;
 
 
 
-int __fastcall D2Win_10177(unsigned char nAct);                                                             // 0x004FB480
+int __fastcall PALETTE_LoadActPalette(unsigned char nAct);                                                             // 0x004FB480
 
 int __fastcall D2Win_10043_TEXTBOX_Destroy(D2WinControlStrc* pControl);                                     // 0x004FC960
 
@@ -339,7 +338,7 @@ void __fastcall ANIMIMAGE_Destroy(void* pArg);                                  
 
 int __fastcall BUTTON_Destroy(D2WinControlStrc* pControl);                                                  // 0x00500930
 
-void __stdcall D2Win_10116(); // 0x005015F0
+void __stdcall FONT_UnloadFonts(); // 0x005015F0
 
 void __fastcall D2Win_10115_FONT();                                                                         // 0x00502C60
 
@@ -349,9 +348,9 @@ int __fastcall D2COMP_DrawCompositeUnit(D2CompositeUnitStrc* pCompositeUnit, int
 
 D2CompositeUnitStrc* __cdecl D2COMP_GetFirstCompositeUnit();                                                                // 0x00505150
 
-D2CompositeUnitStrc* __stdcall D2Win_10148(D2CompositeUnitStrc* pCompositeUnit);                            // 0x00505160
+D2CompositeUnitStrc* __stdcall D2COMP_GetNextCompositeUnit(D2CompositeUnitStrc* pCompositeUnit);                            // 0x00505160
 
-void __cdecl D2Win_10157(); // 0x00505550
+void __cdecl D2COMP_LoadItemPalettes(); // 0x00505550
 
 int __fastcall D2COMP_DrawCompositeLabel(D2CompositeUnitStrc* unit); // 0x00505810
 
@@ -428,9 +427,9 @@ struct D2ComInterfaceStrc;
 
 typedef void (__cdecl* D2LaunchDoneFn)();
 
-void __fastcall D2Win_10044(D2WinControlStrc* pControl, const Unicode* pText); // 0x004FD060
+void __fastcall TEXTBOX_AddText(D2WinControlStrc* pControl, const Unicode* pText); // 0x004FD060
 
-int __fastcall D2Win_10051(D2WinTextBoxStrc* ptTextData, const Unicode* wszText, int nColor, char bIsWrapped, int nIndent); // 0x004FC9B0
+int __fastcall TEXTBOX_AddLine(D2WinTextBoxStrc* ptTextData, const Unicode* wszText, int nColor, char bIsWrapped, int nIndent); // 0x004FC9B0
 
 void __fastcall sub_004FDAD0_SetKeyCallback(D2WinControlStrc* pControl, int (__stdcall* pfnCallback)(D2WinControlStrc*, int, const char*)); // 0x004FDAD0
 
@@ -438,7 +437,7 @@ void __fastcall sub_004FDB00_SetEnterCallback(D2WinControlStrc* pControl, int (_
 
 void __fastcall sub_004FDD50_SetMaxLength(D2WinControlStrc* pControl, int nLength); // 0x004FDD50
 
-int __fastcall D2Win_10076(D2WinControlStrc* pControl, const char* szText); // 0x004FFE10
+int __fastcall EDITBOX_SetAnsiText(D2WinControlStrc* pControl, const char* szText); // 0x004FFE10
 
 int __stdcall CONTROL_SetFocusedEditBox(D2WinControlStrc* pEditBox); // 0x004F91C0
 
@@ -446,7 +445,7 @@ void __fastcall sub_004FDDD0_LinkTab(D2WinControlStrc* pControl, D2WinControlStr
 
 void __fastcall MAINMENUS_ShowText(const Unicode* pText, D2LaunchDoneFn pfnDone); // 0x00433450
 
-int __stdcall D2Win_10033(D2WinControlStrc* pControl, int nArg); // 0x004FA470
+int __stdcall CONTROL_SetActiveList(D2WinControlStrc* pControl, int nArg); // 0x004FA470
 
 void __stdcall D2Win_10030_CONTROL_ToggleFourthFlag(D2WinControlStrc* pControl, int bSet); // 0x004FA420
 
@@ -592,15 +591,15 @@ int __stdcall D2Win_10014_SetWndProc(WNDPROC wndProc)
 }
 
 // 0x004F8FE0
-int __fastcall D2Win_10015()
+int __fastcall D2WIN_Init()
 {
     D2Win_10115_FONT();
     D2Win_10127_SetFont(1);
     LIST_LoadPentspinCellfile();
-    D2Win_10157();
+    D2COMP_LoadItemPalettes();
     gpfnWndProc = 0;
     WREGISTER_RegisterCommands(WINDOW_GetWindow(), gatCommandRegister, 0x21);
-    D2Win_10177(0);
+    PALETTE_LoadActPalette(0);
     gpfnQuitCallback = 0;
     return 1;
 }
@@ -616,14 +615,14 @@ int __stdcall D2Win_CloseSpriteCache()
 }
 
 // 0x004F9050
-int __cdecl D2Win_10003()
+int __cdecl D2WIN_PlayCutscene()
 {
     gnResolution = 0x0;
     return ((D2WinVoidResultFn)&WINDOW_PlayCutscene)();
 }
 
 // 0x004F9060
-void __stdcall D2Win_10004(int nResolution)
+void __stdcall D2WIN_EndCutscene(int nResolution)
 {
     gnResolution = nResolution;
 
@@ -641,7 +640,7 @@ void __stdcall D2Win_10004(int nResolution)
 }
 
 // 0x004F90A0
-int __stdcall D2Win_10005(int nResolution)
+int __stdcall D2WIN_SetResolution(int nResolution)
 {
     if (!gnResolution && !gtSavedWindowRect.right)
     {
@@ -1076,17 +1075,17 @@ void __cdecl CURSOR_Draw()
 // 0x004F9870
 void __cdecl CONTROL_DrawAllCompositeUnits()
 {
-    for (D2CompositeUnitStrc* p = D2COMP_GetFirstCompositeUnit(); p; p = D2Win_10148(p))
+    for (D2CompositeUnitStrc* p = D2COMP_GetFirstCompositeUnit(); p; p = D2COMP_GetNextCompositeUnit(p))
     {
         D2COMP_DrawCompositeShadow(p);
     }
 
-    for (D2CompositeUnitStrc* p = D2COMP_GetFirstCompositeUnit(); p; p = D2Win_10148(p))
+    for (D2CompositeUnitStrc* p = D2COMP_GetFirstCompositeUnit(); p; p = D2COMP_GetNextCompositeUnit(p))
     {
         D2COMP_DrawCompositeUnit(p, -1);
     }
 
-    for (D2CompositeUnitStrc* p = D2COMP_GetFirstCompositeUnit(); p; p = D2Win_10148(p))
+    for (D2CompositeUnitStrc* p = D2COMP_GetFirstCompositeUnit(); p; p = D2COMP_GetNextCompositeUnit(p))
     {
         D2COMP_DrawCompositeLabel(p);
         D2COMP_DrawCompositeHover(p);
@@ -1249,7 +1248,7 @@ void __stdcall D2Win_COMMANDS_Char(SMSGHANDLER_PARAMS* pMsg)
         }
 
 check_edit_box:
-        if (D2Win_10074(gpFocusedEditBox, nChar))
+        if (EDITBOX_HandleChar(gpFocusedEditBox, nChar))
         {
             goto done;
         }
@@ -1563,7 +1562,7 @@ void __stdcall D2Win_COMMANDS_ToggleMusic(SMSGHANDLER_PARAMS* pMsg)
     }
     else
     {
-        D2SOUND_10034(1);
+        D2SOUND_SetStreamChannelValue(1);
         D2SOUND_SetOptionsMusicOption(1);
     }
 
@@ -1699,7 +1698,7 @@ done:
 }
 
 // 0x004FA410
-void __stdcall D2Win_10029(int bDrawCursor)
+void __stdcall D2WIN_SetDrawCursor(int bDrawCursor)
 {
     gbDrawCursor = bDrawCursor;
 }
@@ -1731,7 +1730,7 @@ int __cdecl D2Win_IsMouseButtonPressed()
 }
 
 // 0x004FA470
-int __stdcall D2Win_10033(D2WinControlStrc* pControlList, int bDimBehind)
+int __stdcall CONTROL_SetActiveList(D2WinControlStrc* pControlList, int bDimBehind)
 {
     gpActiveControlList = pControlList;
     gbDimBehindActiveList = bDimBehind;
@@ -1790,12 +1789,12 @@ int __stdcall D2Win_CreateWindow(void* hInstance, int nRenderMode, int bWindowed
 }
 
 // 0x004FA550
-int __fastcall D2Win_10016()
+int __fastcall D2WIN_Shutdown()
 {
     gnWinCallbackDepth = 0;
     CONTROL_FreeDeadList();
     LIST_UnloadPentspinCellfile();
-    D2Win_10116();
+    FONT_UnloadFonts();
     WREGISTER_UnregisterCommands(WINDOW_GetWindow(), gatCommandRegister, 0x21);
     return 1;
 }

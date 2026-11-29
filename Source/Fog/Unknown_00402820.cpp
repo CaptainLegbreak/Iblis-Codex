@@ -325,22 +325,13 @@ int __cdecl ERRORMANAGER_IsDbgHelpLoaded()
 }
 
 // 0x0045FDD0
-int __cdecl INV_IsPopupDismissed()
-{
-    return gbPopupDismissed != 0;
-}
+int __cdecl INV_IsPopupDismissed(); // 0x0045FDD0
 
 // 0x0047EC40
-int __cdecl sub_0047EC40_IsSet()
-{
-    return gdwGlobal_007BC974 != 0;
-}
+int __cdecl sub_0047EC40_IsSet(); // 0x0047EC40
 
 // 0x0048A690
-int __cdecl INV_HasHoverItem()
-{
-    return gpHoverItem != 0;
-}
+int __cdecl INV_HasHoverItem(); // 0x0048A690
 
 // 0x00402A90
 bool __stdcall ERRORMANAGER_GetDbgHelpModuleRange(void** ppBase, unsigned long* pSize)
@@ -565,29 +556,19 @@ void __cdecl sub_00403F50_Nop()
 }
 
 // 0x00648370
-void __cdecl sub_00648370_Nop()
-{
-}
+void __cdecl sub_00648370_Nop(); // 0x00648370
 
 // 0x00648380
-void __cdecl sub_00648380_Nop()
-{
-}
+void __cdecl sub_00648380_Nop(); // 0x00648380
 
 // 0x00648430
-void __cdecl sub_00648430_Nop()
-{
-}
+void __cdecl sub_00648430_Nop(); // 0x00648430
 
 // 0x00648440
-void __cdecl sub_00648440_Nop()
-{
-}
+void __cdecl sub_00648440_Nop(); // 0x00648440
 
 // 0x00648450
-void __cdecl sub_00648450_Nop()
-{
-}
+void __cdecl sub_00648450_Nop(); // 0x00648450
 
 // 0x00401790
 bool __fastcall ERRORMANAGER_SubmitReport(const char* szText, D2CrashSubmitInfoStrc* pInfo)

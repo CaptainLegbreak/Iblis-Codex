@@ -42,7 +42,6 @@ struct D2LevelsTxt;
 
 struct Coord;
 
-Unicode* __fastcall sub_005267E0(Unicode* pDst, const Unicode* pSrc); // 0x005267E0
 
 int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
 
@@ -104,7 +103,7 @@ void __fastcall MONSTERS_SetMonsterNameInMonsterData(D2UnitStrc* pMonster, const
         {
             const int nLength = UNICODE_StrLen(wszName);
             pMonster->pMonsterData->wszMonName = (Unicode*)FOG_Alloc((nLength + 1) * sizeof(Unicode), ".\\Monsters\\MONSTERS.CPP", 195, 0);
-            sub_005267E0(pMonster->pMonsterData->wszMonName, wszName);
+            Unicode::strcpy(pMonster->pMonsterData->wszMonName, wszName);
         }
     }
 }

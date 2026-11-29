@@ -7,8 +7,6 @@
 
 struct D2StormBigStrc;
 
-void __stdcall SBigNew(D2StormBigStrc** ppBig);                                                             // 0x00423950
-void __stdcall SBigDel(D2StormBigStrc* pBig);                                                               // 0x00424E40
 void __stdcall SBigToBinaryBuffer(void* hBig, void* pBuffer, unsigned int nSize, unsigned int* pRead);            // 0x00423B30
 
 struct BigNum

@@ -1510,7 +1510,7 @@ static int TEXT_UpdateScrollText(D2TextBoxStrc* pRec)
         {
             int nY = TEXT_CalcTextOffsetInline(nLastPos + 0x400);
             int nSkip = nY - 0x5E;
-            int nHeight = D2Win_10125();
+            int nHeight = FONT_GetFontHeight();
             if (nSkip < nHeight)
             {
 
@@ -1771,7 +1771,7 @@ void __cdecl TEXT_DrawMessageList()
                     do
                     {
                         pNextLine = pTextLine->pNextLine;
-                        nWidth = D2Win_10123(pTextLine->wszLine, UNICODE_StrLen(pTextLine->wszLine));
+                        nWidth = FONT_GetPartialTextWidthNoColor(pTextLine->wszLine, UNICODE_StrLen(pTextLine->wszLine));
                         if (nWidth)
                         {
                             AUTOMAP_DrawFramedBox(nX - 5, nY - 0xE, nWidth + 0xA, 0x10, 0, 1);
@@ -1788,7 +1788,7 @@ void __cdecl TEXT_DrawMessageList()
             }
             else
             {
-                nWidth = D2Win_10123(pNode->pLines[i], UNICODE_StrLen(pNode->pLines[i]));
+                nWidth = FONT_GetPartialTextWidthNoColor(pNode->pLines[i], UNICODE_StrLen(pNode->pLines[i]));
                 if (nWidth)
                 {
                     AUTOMAP_DrawFramedBox(nX - 4, 15 * nLine + nBaseY - 0xE, nWidth + 8, 0x10, 0, 1);
@@ -1863,7 +1863,7 @@ void __cdecl TEXT_DrawOverheadTextList()
                 if (pNode->pLines[i])
                 {
                     AUTOMAP_DrawFramedBox(nX - 5, gnScreenHeight - 25 * nBoxRow - i * 25 / 2 - 0x81,
-                                               D2Win_10123(pNode->pLines[i], UNICODE_StrLen(pNode->pLines[i])) + 10, 0x10, 0, 1);
+                                               FONT_GetPartialTextWidthNoColor(pNode->pLines[i], UNICODE_StrLen(pNode->pLines[i])) + 10, 0x10, 0, 1);
                     D2Win_10117_DrawText(pNode->pLines[i], nX, gnScreenHeight + 25 * nTextRow - i * 25 / 2 - 0x73, pNode->nColor, 0);
                 }
             }
@@ -1959,7 +1959,7 @@ void __fastcall sub_0049E5C0_PrintWrappedLine(const Unicode* wszText, char nColo
     pNode->nLines = 0;
     while (nCount > 0)
     {
-        while (D2Win_10123(&wszText[nStart], nCount) > gnScreenWidth - 0x46)
+        while (FONT_GetPartialTextWidthNoColor(&wszText[nStart], nCount) > gnScreenWidth - 0x46)
         {
             nCount--;
             if (nCount <= 0)
@@ -2271,7 +2271,7 @@ void __fastcall TEXT_PrintPartyText(const Unicode* wszText, char nColor)
     pNode->nLines = 0;
     for (;;)
     {
-        while (nCount > 0 && D2Win_10123(&wszText[nStart], nCount) > gnScreenWidth - 0x46)
+        while (nCount > 0 && FONT_GetPartialTextWidthNoColor(&wszText[nStart], nCount) > gnScreenWidth - 0x46)
             nCount--;
 
         if (nStart + nCount != nTotal)
@@ -2416,10 +2416,10 @@ static int TEXT_FormatPartyEvent(Unicode* pOut, D2GSPacketSrv5A* pPacket)
     switch (pPacket->nParam)
     {
     case 1:
-        sub_005269D0_FormatText(0x132, pOut, D2LANG_GetStringFromTblIndex(0x277A), wszName);
+        UNICODE_Sprintf(0x132, pOut, D2LANG_GetStringFromTblIndex(0x277A), wszName);
         break;
     case 2:
-        sub_005269D0_FormatText(0x132, pOut, D2LANG_GetStringFromTblIndex(0x277B), wszName);
+        UNICODE_Sprintf(0x132, pOut, D2LANG_GetStringFromTblIndex(0x277B), wszName);
         break;
     case 3:
         sub_005267E0(pOut, wszName);
@@ -2451,10 +2451,10 @@ static int TEXT_FormatPartyEvent(Unicode* pOut, D2GSPacketSrv5A* pPacket)
         Unicode::strcat(pOut, D2LANG_GetStringFromTblIndex(0xFC0));
         break;
     case 10:
-        sub_005269D0_FormatText(0x132, pOut, D2LANG_GetStringFromTblIndex(0x277C), wszName);
+        UNICODE_Sprintf(0x132, pOut, D2LANG_GetStringFromTblIndex(0x277C), wszName);
         break;
     case 11:
-        sub_005269D0_FormatText(0x132, pOut, D2LANG_GetStringFromTblIndex(0x277D), wszName);
+        UNICODE_Sprintf(0x132, pOut, D2LANG_GetStringFromTblIndex(0x277D), wszName);
         break;
     }
     if (pPlayer)
@@ -2520,10 +2520,10 @@ void __fastcall TEXT_HandleEventMessage(D2GSPacketSrv5A* pPacket)
         {
             Unicode wszAccount[16];
             sub_00526F20_ToUnicode(wszAccount, &pPacket->szText[16], 16);
-            sub_005269D0_FormatText(0x132, wszBuffer, D2LANG_GetStringFromTblIndex(0xE3B), wszName, wszAccount);
+            UNICODE_Sprintf(0x132, wszBuffer, D2LANG_GetStringFromTblIndex(0xE3B), wszName, wszAccount);
             break;
         }
-        sub_005269D0_FormatText(0x132, wszBuffer, D2LANG_GetStringFromTblIndex(0xE39), wszName);
+        UNICODE_Sprintf(0x132, wszBuffer, D2LANG_GetStringFromTblIndex(0xE39), wszName);
         break;
     case 3:
         D2_ASSERT(UNICODE_StrLen(D2LANG_GetStringFromTblIndex(0xE3A)) < 0x104, 0x116A);
@@ -2532,10 +2532,10 @@ void __fastcall TEXT_HandleEventMessage(D2GSPacketSrv5A* pPacket)
         {
             Unicode wszAccount[16];
             sub_00526F20_ToUnicode(wszAccount, &pPacket->szText[16], 16);
-            sub_005269D0_FormatText(0x132, wszBuffer, D2LANG_GetStringFromTblIndex(0xE3C), wszName, wszAccount);
+            UNICODE_Sprintf(0x132, wszBuffer, D2LANG_GetStringFromTblIndex(0xE3C), wszName, wszAccount);
             break;
         }
-        sub_005269D0_FormatText(0x132, wszBuffer, D2LANG_GetStringFromTblIndex(0xE3A), wszName);
+        UNICODE_Sprintf(0x132, wszBuffer, D2LANG_GetStringFromTblIndex(0xE3A), wszName);
         break;
     case 4:
         D2_ASSERT(UNICODE_StrLen(D2LANG_GetStringFromTblIndex(0xE3D)) < 0x104, 0x1178);
@@ -2629,16 +2629,16 @@ void __fastcall TEXT_HandleEventMessage(D2GSPacketSrv5A* pPacket)
         return;
     case 11:
         sub_00526F20_ToUnicode(wszName, pPacket->szText, 16);
-        sub_005269D0_FormatText(0x132, wszBuffer, D2LANG_GetStringFromTblIndex(0x69B), wszName);
+        UNICODE_Sprintf(0x132, wszBuffer, D2LANG_GetStringFromTblIndex(0x69B), wszName);
         break;
     case 15:
-        sub_005269D0_FormatText(0x132, wszBuffer, D2LANG_GetStringFromTblIndex(0xE43), pPacket->dwParam);
+        UNICODE_Sprintf(0x132, wszBuffer, D2LANG_GetStringFromTblIndex(0xE43), pPacket->dwParam);
         break;
     case 17:
-        sub_005269D0_FormatText(0x132, wszBuffer, D2LANG_GetStringFromTblIndex(0x2AFC), pPacket->dwParam);
+        UNICODE_Sprintf(0x132, wszBuffer, D2LANG_GetStringFromTblIndex(0x2AFC), pPacket->dwParam);
         break;
     case 18:
-        sub_005269D0_FormatText(0x132, wszBuffer, D2LANG_GetStringFromTblIndex(0x2AFD));
+        UNICODE_Sprintf(0x132, wszBuffer, D2LANG_GetStringFromTblIndex(0x2AFD));
         if (gpAct)
             ENVIRONMENT_InitializeEnvironment(gpAct, CUNIT_GetPlayerRoom(), 5, 0, 1);
         SCMD_StartTimedEffect(6, 0xFA0, 0x2710, 0xFA0);
@@ -2722,7 +2722,7 @@ void __fastcall TEXT_HandleChatPacket(D2GSPacketSrv26* pPacket)
     {
         Unicode::win2Unicode(wszB, pPacket->szMessage, 0x100);
         Unicode::win2Unicode(wszC, pPacket->szName, 0x10);
-        sub_005269D0_FormatText(0x264, wszA, D2LANG_GetStringFromTblIndex(0xE4A), wszC, wszB);
+        UNICODE_Sprintf(0x264, wszA, D2LANG_GetStringFromTblIndex(0xE4A), wszC, wszB);
         SCMD_StripColorCodes(wszA);
         TEXT_PrintChatLine(wszA, 2);
     }

@@ -64,14 +64,14 @@ void __fastcall ANIMIMAGE_Destroy(void* pArg)
 }
 
 // 0x00500310
-extern "C" int __fastcall D2Win_10106(D2WinAnimImageStrc* ptAnim)
+extern "C" int __fastcall IMAGE_GetAnimType(D2WinAnimImageStrc* ptAnim)
 {
     D2_ASSERT(ptAnim->eType == D2WIN_IMAGE, 0x50);
     return ptAnim->nAnimType;
 }
 
 // 0x00500340
-int __fastcall D2Win_10104(D2WinAnimImageStrc* ptAnim)
+int __fastcall IMAGE_StartAnim(D2WinAnimImageStrc* ptAnim)
 {
     D2_ASSERT(ptAnim->eType == 2, 92);
 

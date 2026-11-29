@@ -8,8 +8,6 @@ void __stdcall SErrSetLastError(unsigned int dwErrCode); // 0x0041C340
 
 extern "C" void* __stdcall SMemAlloc(unsigned int nSize, const char* szFile, int nLine, unsigned int dwFlags); // 0x00413020
 
-double __cdecl sub_00414260_PowInt(double x, int nExp); // 0x00414260
-
 extern "C" int __cdecl strncmp(const char* szLeft, const char* szRight, unsigned int nCount);
 
 extern "C" int __cdecl _strnicmp(const char* szString1, const char* szString2, unsigned int nCount); // 0x00686040

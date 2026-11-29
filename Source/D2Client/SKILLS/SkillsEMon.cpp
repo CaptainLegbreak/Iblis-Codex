@@ -264,7 +264,7 @@ int __fastcall SKILLSEMON_CltSkillMonMissile(D2UnitStrc* pUnit, int nSkillId, in
     }
 
     tLocals.nValue = SKILLS_EvaluateSkillFormula(pUnit, pSkillsTxtRecord->dwCltCalc[1], nSkill, nSkillLevel);
-    if (UNITS_GetDistanceToCoordinates(pUnit, tLocals.nX, tLocals.nY) >= tLocals.nValue)
+    if (DRLG_GetDistanceToXY(pUnit, tLocals.nX, tLocals.nY) >= tLocals.nValue)
     {
         bFire = 1;
     }

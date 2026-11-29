@@ -88,9 +88,9 @@ extern "C" __declspec(dllimport) int __cdecl wsprintfA(char* szDst, const char* 
 
 int __fastcall DRLGROOM_AreXYInsideCoordinates(D2DrlgCoordStrc* pDrlgCoord, int nX, int nY); // 0x0066B980
 
-extern "C" void* __fastcall sub_0040B430_Allocate(void*, unsigned, const char*, int, int); // 0x0040B430
+void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
 
-extern "C" int __fastcall sub_0040B480_Free(void*, void*, const char*, int, int); // 0x0040B480
+int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char* szFile, int nLine, int n0); // 0x0040B480
 
 extern "C" void __fastcall DRLGROOM_FreeRoomEx(D2DrlgRoomStrc*); // 0x0066C100
 
@@ -690,7 +690,7 @@ static void __stdcall DRLG_FreeLevel(D2PoolSystemStrc* pMemPool, int bAlloc, D2D
         if (!pLevel->pPresetMaps)
         {
             if (pLevel->nRooms)
-                pLevel->pPresetMaps = (int*)sub_0040B430_Allocate(pMemPool, 4 * pLevel->nRooms, ".\\DRLG\\Drlg.cpp", 124, 0);
+                pLevel->pPresetMaps = (int*)FOG_AllocPool(pMemPool, 4 * pLevel->nRooms, ".\\DRLG\\Drlg.cpp", 124, 0);
             else
                 pLevel->nRooms = 0;
             memset(pLevel->pPresetMaps, 0, 4 * pLevel->nRooms);
@@ -698,7 +698,7 @@ static void __stdcall DRLG_FreeLevel(D2PoolSystemStrc* pMemPool, int bAlloc, D2D
     }
     else if (pLevel->pPresetMaps)
     {
-        sub_0040B480_Free(pMemPool, pLevel->pPresetMaps, ".\\DRLG\\Drlg.cpp", 132, 0);
+        FOG_FreePool(pMemPool, pLevel->pPresetMaps, ".\\DRLG\\Drlg.cpp", 132, 0);
         pLevel->pPresetMaps = 0;
     }
     D2DrlgRoomStrc* pNextRoomEx = pLevel->ptRoomFirst;
@@ -732,7 +732,7 @@ static void __stdcall DRLG_FreeLevel(D2PoolSystemStrc* pMemPool, int bAlloc, D2D
     memset(pLevel->nRoom_Center_Warp_X, 0, sizeof(pLevel->nRoom_Center_Warp_X) + sizeof(pLevel->nRoom_Center_Warp_Y) + sizeof(pLevel->nRoomCoords));
     if (!bAlloc && pLevel->pnJungleDefs)
     {
-        sub_0040B480_Free(pMemPool, pLevel->pnJungleDefs, ".\\DRLG\\Drlg.cpp", 183, 0);
+        FOG_FreePool(pMemPool, pLevel->pnJungleDefs, ".\\DRLG\\Drlg.cpp", 183, 0);
         pLevel->pnJungleDefs = 0;
     }
     D2DrlgBuildStrc* pNextDrlgBuild = pLevel->pBuild;
@@ -742,7 +742,7 @@ static void __stdcall DRLG_FreeLevel(D2PoolSystemStrc* pMemPool, int bAlloc, D2D
         {
             D2DrlgBuildStrc* pDrlgBuild = pNextDrlgBuild;
             pNextDrlgBuild = pNextDrlgBuild->pNext;
-            sub_0040B480_Free(pMemPool, pDrlgBuild, ".\\DRLG\\Drlg.cpp", 197, 0);
+            FOG_FreePool(pMemPool, pDrlgBuild, ".\\DRLG\\Drlg.cpp", 197, 0);
         } while (pNextDrlgBuild);
         pLevel->pBuild = 0;
     }
@@ -759,7 +759,7 @@ void __fastcall DRLG_FreeDrlg(D2DrlgStrc* pDrlg)
             D2DrlgLevelStrc* pLevel = pNextLevel;
             pNextLevel = pNextLevel->pNextLevel;
             DRLG_FreeLevel(pDrlg->pMempool, 0, pLevel);
-            sub_0040B480_Free(pDrlg->pMempool, pLevel, ".\\DRLG\\Drlg.cpp", 221, 0);
+            FOG_FreePool(pDrlg->pMempool, pLevel, ".\\DRLG\\Drlg.cpp", 221, 0);
         } while (pNextLevel);
         pDrlg->pLevel = 0;
     }
@@ -770,11 +770,11 @@ void __fastcall DRLG_FreeDrlg(D2DrlgStrc* pDrlg)
         {
             D2DrlgWarpStrc* pDrlgWarp = pNextDrlgWarp;
             pNextDrlgWarp = pNextDrlgWarp->pNext;
-            sub_0040B480_Free(pDrlg->pMempool, pDrlgWarp, ".\\DRLG\\Drlg.cpp", 236, 0);
+            FOG_FreePool(pDrlg->pMempool, pDrlgWarp, ".\\DRLG\\Drlg.cpp", 236, 0);
         } while (pNextDrlgWarp);
         pDrlg->pWarp = 0;
     }
-    sub_0040B480_Free(pDrlg->pMempool, pDrlg, ".\\DRLG\\Drlg.cpp", 242, 0);
+    FOG_FreePool(pDrlg->pMempool, pDrlg, ".\\DRLG\\Drlg.cpp", 242, 0);
 }
 
 // 0x00642230

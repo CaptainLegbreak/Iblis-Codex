@@ -50,7 +50,7 @@ int __fastcall CHATDLG_IsCharOverLimit(const char* szText); // 0x00442B20
 
 
 
-void __fastcall D2Win_10051(D2WinControlStrc* pControl, const Unicode* pText, int nA, int nB, int nC); // 0x004FC9B0
+void __fastcall TEXTBOX_AddLine(D2WinControlStrc* pControl, const Unicode* pText, int nA, int nB, int nC); // 0x004FC9B0
 
 extern D2WinControlStrc* gpLevelDiffLabel; // 0x00798C04
 

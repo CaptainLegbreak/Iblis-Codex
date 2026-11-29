@@ -1,35 +1,8 @@
 #include "Bnclient.h"
 #include "D2BnCryptTypes.h"
 
+extern "C" int __cdecl memcmp(const void* pBuffer1, const void* pBuffer2, unsigned int nSize);
 unsigned char* __fastcall SHA_Interleave(unsigned char* pDest, const unsigned char* pData, unsigned int nSize); // 0x0052A120
-
-// 0x00528030
-void D2BigPowModStrc::sub_00528030_HashToUInt(void* const& hBig, unsigned int* pValue)
-{
-    unsigned char abBuffer[0x20];
-    D2SrpSha1ContextStrc tContext;
-    unsigned char abDigest[20];
-// build: symbol ?BIGNUM_ToBinary@* 0x0052A2A0
-    const unsigned int nSize = BIGNUM_ToBinary(hBig, abBuffer, 0x20);
-// build: symbol ?SHA_Init@* 0x00529F50
-    SHA_Init(&tContext);
-// build: symbol ?SHA_Update@* 0x00529F80
-    SHA_Update(&tContext, abBuffer, nSize);
-// build: symbol ?SHA_Final@* 0x0052A040
-    SHA_Final(abDigest, &tContext);
-    *pValue = ((((abDigest[0] << 8) | abDigest[1]) << 8 | abDigest[2]) << 8) | abDigest[3];
-}
-
-// 0x00528480
-void __stdcall sub_00528480_HashThreeBlocks(const unsigned char* pFirst, const unsigned char* pSecond, const unsigned char* pThird, unsigned char* pDigest)
-{
-    D2SrpSha1ContextStrc tContext;
-    SHA_Init(&tContext);
-    SHA_Update(&tContext, pFirst, 0x20);
-    SHA_Update(&tContext, pSecond, 0x14);
-    SHA_Update(&tContext, pThird, 0x28);
-    SHA_Final(pDigest, &tContext);
-}
 
 // 0x00528760
 int D2BigPairStrc::sub_00528760_ComputeLoginProof(D2BigLoginRecordStrc* pRecord, const unsigned char* pSalt, const unsigned char* pServerPublic)
@@ -65,3 +38,12 @@ int D2BigPairStrc::sub_00528760_ComputeLoginProof(D2BigLoginRecordStrc* pRecord,
     pState->sub_005282A0_ComputeProof(pRecord->szName, pSalt, pRecord->abPublic, pServerPublic, pRecord->abKey, pRecord->abProof);
     return 1;
 }
+
+// 0x00528890
+int D2BigPairStrc::BNSEND_CompareServerProof(const D2BigLoginRecordStrc* pRecord, const unsigned char* pServerProof)
+{
+    unsigned char abProof[0x14];
+    pState->sub_00528480_HashThreeBlocks(pRecord->abPublic, pRecord->abProof, pRecord->abKey, abProof);
+    return memcmp(abProof, pServerProof, sizeof(abProof)) == 0;
+}
+

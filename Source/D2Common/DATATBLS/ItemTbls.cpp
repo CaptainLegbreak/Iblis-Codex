@@ -139,6 +139,15 @@ D2BookDataTbl gBookDataTables; // 0x0096CC60
 
 extern "C" const char gszEmptyAssertText; // 0x006CC837
 
+// This unit's table loaders depend on their own string-literal count (docs/declaration-order.md, TokTbls/ItemTbls rows),
+// so its asserts keep naming the pooled "" at 0x006CC837 instead of adding a literal of their own.
+#undef D2_ASSERT
+#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt(&gszEmptyAssertText, sub_00408090(), line); exit(-1); }
+#undef ITEM_ASSERT
+#define ITEM_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt(&gszEmptyAssertText, sub_00408090(), line); exit(-1); }
+#undef TBL_ASSERT
+#define TBL_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt(&gszEmptyAssertText, sub_00408090(), line); exit(-1); }
+
 int __stdcall FOG_GetLinkIndex(D2TxtLinkStrc* pLinker, unsigned int dwCode, int bLogError); // 0x006BD130
 
 void __fastcall sub_0040B480(D2PoolSystemStrc* pMemPool, void* pMemory, const char* szFile, int nLine, int n0); // 0x0040B480

@@ -4,8 +4,6 @@
 
 struct D2GlideTexDimsStrc;
 
-extern int gnRenderWidth; // 0x007C9138
-
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);
@@ -18,8 +16,6 @@ int __stdcall D2CMPSpriteValidate(D2GfxDataStrc* pContext, int nArg2, int nArg3)
 
 
 
-
-void __fastcall GLPERSPECTIVE_PerspectiveTransform(int nX, int nY, int nZ, int* pScreenX, int* pScreenY); // 0x0050DD60
 
 
 
@@ -40,8 +36,6 @@ extern D2GlideTexCacheStrc gaGlideTexCaches[3]; // 0x0087F068
 extern unsigned char* gpGlideSpriteBufferA; // 0x0087F0C8
 
 extern unsigned char* gpGlideSpriteBufferB_0087F0CC; // 0x0087F0CC
-
-extern int gnGlideSpriteScale; // 0x00880B64
 
 extern D2GlideTexDimsStrc gaGlideAspectTexDims[7]; // 0x0072F278
 
@@ -98,17 +92,9 @@ extern D2GrTexInfoStrc gtGlideSmackTexInfoB;                                    
 
 extern D2GfxSettingsStrc* gpGfxSettings;                                                           // 0x007C9148
 
-extern int gnGlideTmuCount;                                                                        // 0x0087EFB4
-
-extern unsigned char* gpGlideSmackBufferB;                                                          // 0x00880B70
-
-extern unsigned char* gpGlideSmackBufferC;                                                          // 0x00880B74
-
 int gnGlideSmackTexAddrA;                                                                          // 0x00880BE8
 
 int gnGlideSmackTexAddrB;                                                                          // 0x00880BEC
-
-extern int gnGlideSmackTmu;                                                                        // 0x00880BF4
 
 // 0x0050A0C0
 void __cdecl GLSPRITE_FreeSpriteBuffers()

@@ -9,8 +9,6 @@ void __fastcall GLTEXTURECACHE_TexCacheEvict(D2GlideTexCacheStrc* pCache); // 0x
 extern D2GrTexInfoStrc gtGlideFloorTexInfo; // 0x0072F6BC
 extern void (__stdcall* gpfnGrTexDownloadMipMap)(int nTmu, int nStartAddress, int nEvenOdd, D2GrTexInfoStrc* pInfo); // 0x0087EAB8
 extern void (__stdcall* gpfnGrTexSource)(int nTmu, int nStartAddress, int nEvenOdd, D2GrTexInfoStrc* pInfo); // 0x0087EB98
-extern int gnGlideTileTmu; // 0x00880BF8
-extern unsigned char* gpGlideFloorDecodeBuffer; // 0x00880C00
 
 int gdwGlobal_0087EFB8; // 0x0087EFB8
 

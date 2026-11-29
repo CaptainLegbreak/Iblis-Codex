@@ -2862,11 +2862,11 @@ void __cdecl GAME_DrawLoadingText()
         for (unsigned int i = 0; i < nLines; ++i)
         {
             const int nX = (gnAutomapWidth - D2Win_10121_GetTextWidth(pLine->wszLine)) >> 1;
-            D2Win_10117_DrawText(pLine->wszLine, nX, 2 * (D2Win_10125() * i) + 0xC8, 0, 0);
+            D2Win_10117_DrawText(pLine->wszLine, nX, 2 * (FONT_GetFontHeight() * i) + 0xC8, 0, 0);
             pLine = pLine->pNextLine;
         }
-// build: symbol ?D2Win_10200@* 0x005028A0
-        D2Win_10200(pLines);
+// build: symbol ?FONT_FreeSplitText@* 0x005028A0
+        FONT_FreeSplitText(pLines);
     }
     D2Win_UpdateAndDraw();
     D2GFX_EndScene();
@@ -3128,7 +3128,7 @@ int __stdcall GAME_ShowBetaScreens(int nArg)
                 wsprintfA(szPath, "%s\\ui\\betascreens\\%s", gszDataGlobal, gaBetaScreens[gnBetaScreenIndex].szName);
                 gaBetaScreens[gnBetaScreenIndex].pCelFile = ARCHIVE_LoadClientCellFile(szPath, 0);
                 gaBetaScreens[gnBetaScreenIndex].dwTick = GetTickCount();
-                D2Win_10177(gaBetaScreens[gnBetaScreenIndex].nAct);
+                PALETTE_LoadActPalette(gaBetaScreens[gnBetaScreenIndex].nAct);
             }
             memset(&tData, 0, sizeof(tData));
             tData.pCelFile = gaBetaScreens[gnBetaScreenIndex].pCelFile;
@@ -4182,7 +4182,7 @@ void __cdecl GAME_DrawEndGameCharInfo() {
  Unicode nameText[100];
  char name[100];
  strcpy(name,info->name);
- sub_00526320_ToUnicode(nameText,name,64);
+ UNICODE_ToUnicode(nameText,name,64);
  int halfNameWidth=D2Win_10121_GetTextWidth(nameText)/2;
  D2Win_10117_DrawText(nameText,gnScreenWidth/2-halfNameWidth,187,4,0);
  int hardcore=info->flags&4;
@@ -4194,20 +4194,20 @@ void __cdecl GAME_DrawEndGameCharInfo() {
  int difficulty=gnDifficulty;
  if(difficulty==0) {
   int level=expansion?5:4;
-  if(hardcore)text=D2Win_10161(classId,level,hardcore,expansion);
-  else text=D2Win_10161(classId,level,0,expansion);
+  if(hardcore)text=D2COMP_GetCharTitle(classId,level,hardcore,expansion);
+  else text=D2COMP_GetCharTitle(classId,level,0,expansion);
  } else if(difficulty==1) {
   int level=expansion?10:8;
-  if(hardcore)text=D2Win_10161(classId,level,hardcore,expansion);
-  else text=D2Win_10161(classId,level,0,expansion);
+  if(hardcore)text=D2COMP_GetCharTitle(classId,level,hardcore,expansion);
+  else text=D2COMP_GetCharTitle(classId,level,0,expansion);
  } else if(difficulty==2) {
   int level=expansion?15:12;
-  if(hardcore)text=D2Win_10161(classId,level,hardcore,expansion);
-  else text=D2Win_10161(classId,level,0,expansion);
+  if(hardcore)text=D2COMP_GetCharTitle(classId,level,hardcore,expansion);
+  else text=D2COMP_GetCharTitle(classId,level,0,expansion);
  } else return;
  if(text) {
   strcpy(title,text);strcat(title,name);
-  sub_00526320_ToUnicode(titleText,title,64);
+  UNICODE_ToUnicode(titleText,title,64);
   int x=gnScreenWidth/2-D2Win_10121_GetTextWidth(titleText)/2;
   int y=277; if(gbExpansion)y=357;
   D2Win_10117_DrawText(titleText,x,y,4,0);
@@ -4241,7 +4241,7 @@ int __stdcall GAME_DrawEndGameScreen(int nUnused)
                 s_pEndGameCell = ARCHIVE_LoadClientCellFile(szPath, 0);
                 sprintf(szPalette, "%s\\Palette\\%s\\pal.dat", gszDataGlobal, szName);
                 sprintf(szPl2, "%s\\Palette\\%s\\pal.pl2", gszDataGlobal, szName);
-                D2Win_10028(szPalette, szPl2);
+                PALETTE_LoadPalettes(szPalette, szPl2);
             }
 
             if (!s_pEndGameOkCell)
@@ -5398,7 +5398,7 @@ void __cdecl GAME_DrawPopUpText()
     if (!UNICODE_StrLen(gwszPopUpText))
         return;
     const int nWidth = D2Win_10121_GetTextWidth(gwszPopUpText) + 8;
-    const int nHeight = D2Win_10125() + 7;
+    const int nHeight = FONT_GetFontHeight() + 7;
     int nX = gnPopUpTextX - (nWidth >> 1);
     int nY = gnPopUpTextY + 2;
     if (nX < 0)
@@ -5496,7 +5496,7 @@ void __cdecl GAME_LoadLoadingPalette()
     char szPalette[0x104];
     sprintf(szPalette, "%s\\Palette\\Loading\\pal.dat", gszDataGlobal);
     sprintf(szPl2, "%s\\Palette\\Loading\\pal.pl2", gszDataGlobal);
-    D2Win_10028(szPalette, szPl2);
+    PALETTE_LoadPalettes(szPalette, szPl2);
 }
 
 // 0x00455510

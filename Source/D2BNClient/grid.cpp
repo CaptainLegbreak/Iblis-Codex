@@ -25,8 +25,6 @@ extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 
 
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
-int __cdecl sub_0051BEC0_IsExpansion(); // 0x0051BEC0
-
 extern const char gszGrid[]; // 0x006E0200
 
 extern int gdwGlobal_00730190; // 0x00730190

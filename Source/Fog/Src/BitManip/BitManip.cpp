@@ -92,7 +92,7 @@ extern "C" size_t __cdecl strlen(const char* szString);
 
 extern "C" int __cdecl toupper(int nChar);                                                                  // 0x00685385
 
-D2PoolDirectoryStrc gtPoolManager;                                                                   // 0x0074F0E8
+extern D2PoolDirectoryStrc gtPoolManager; // 0x0074F0E8
 
 extern const unsigned char gabOffsetMasks[9]; // 0x006CE38C
 
