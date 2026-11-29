@@ -104,14 +104,14 @@ struct D2StormBigStrc
 
 unsigned int __stdcall BigHighBitIndex(BigBuffer* pQueue);                              // 0x004213B0
 int __stdcall Compare(const BigBuffer* pLeft, const BigBuffer* pRight);                      // 0x004212F0
-int __stdcall Mul(BigBuffer* pResult, BigBuffer* pA, BigBuffer* pB, BigStack* pStack); // 0x004242C0
+void __stdcall Mul(BigBuffer* pResult, const BigBuffer* pB, const BigBuffer* pC, BigStack* pStack); // 0x004242C0
 
 unsigned int __stdcall FindLowestSetBit(BigBuffer* pQueue);                            // 0x00421470
 extern "C" const unsigned int gaSBigFermatBases[1];                                                         // 0x006CFF70
 extern "C" const unsigned int gaSBigSmallPrimes[171];                                                        // 0x006CFF78
 static void __stdcall ToBinaryAppend(D2StormArrayBStrc* pOut, const BigBuffer* pIn);                         // 0x00421CB0
 static void __stdcall Rand(BigBuffer* pResult, BigBuffer* pModulus, BigBuffer* pSeed, BigStack* pStack); // 0x00424700
-int __stdcall sub_00424B00_Square(BigBuffer* pResult, BigBuffer* pA, BigStack* pStack); // 0x00424B00
+void __stdcall Square(BigBuffer* pResult, BigBuffer* pA, BigStack* pStack); // 0x00424B00
 
 inline unsigned __int64 MakeLarge(const unsigned int& nLow, const unsigned int& nHigh)
 {
@@ -328,9 +328,9 @@ void __stdcall SBigDel(D2StormBigStrc* pBig)
 }
 
 // 0x00424F10
-int __stdcall SBigMul(D2StormBigStrc* pResult, D2StormBigStrc* pA, D2StormBigStrc* pB)
+void __stdcall SBigMul(D2StormBigStrc* pResult, D2StormBigStrc* pA, D2StormBigStrc* pB)
 {
-    return Mul(&pResult->tPrimary, &pA->tPrimary, &pB->tPrimary, &pResult->tStack);
+    Mul(&pResult->tPrimary, &pA->tPrimary, &pB->tPrimary, &pResult->tStack);
 }
 
 // 0x00424F70
@@ -340,9 +340,9 @@ void __stdcall SBigRand(D2StormBigStrc* pResult, D2StormBigStrc* pA, D2StormBigS
 }
 
 // 0x00424F90
-int __stdcall SBigSquare(D2StormBigStrc* pResult, D2StormBigStrc* pA)
+void __stdcall SBigSquare(D2StormBigStrc* pResult, D2StormBigStrc* pA)
 {
-    return sub_00424B00_Square(&pResult->tPrimary, &pA->tPrimary, &pResult->tStack);
+    Square(&pResult->tPrimary, &pA->tPrimary, &pResult->tStack);
 }
 
 // 0x004228C0
@@ -1058,9 +1058,9 @@ static void __stdcall PowMod(BigBuffer& a, BigBuffer& b, BigBuffer& c, BigBuffer
             }
             for (; nBits > 0; nBits -= 2)
             {
-                sub_00424B00_Square(&tWork, &tWork, &tStack);
+                Square(&tWork, &tWork, &tStack);
                 Div(tQuot, tWork, tWork, d, tStack);
-                sub_00424B00_Square(&tWork, &tWork, &tStack);
+                Square(&tWork, &tWork, &tStack);
                 Div(tQuot, tWork, tWork, d, tStack);
                 if (nDigit >> 30)
                     BigMulMod(tWork, tWork, *aPowers[(nDigit >> 30) - 1], d, tStack);

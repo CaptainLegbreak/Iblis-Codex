@@ -281,19 +281,19 @@ struct z_stream
     unsigned int reserved;
 };
 
-int __fastcall deflateInit_(z_stream* strm, int level, const char* version, int stream_size); // 0x004297F0
+extern "C" int __fastcall deflateInit_(z_stream* strm, int level, const char* version, int stream_size); // 0x004297F0
 
-int __fastcall deflateEnd(z_stream* strm); // 0x004274A0
+extern "C" int __fastcall deflateEnd(z_stream* strm); // 0x004274A0
 
 void* __fastcall ZArenaAlloc(void* pArena, unsigned int nItems, unsigned int nSize); // 0x0041E080
 
 void __fastcall ZArenaFree(void* pArena, void* pAddress); // 0x0041E0D0
 
-int __fastcall inflateInit_(z_stream* strm, const char* version, int stream_size); // 0x00429A10
+extern "C" int __fastcall inflateInit_(z_stream* strm, const char* version, int stream_size); // 0x00429A10
 
-int __fastcall inflate(z_stream* strm, int flush); // 0x00429BB0
+extern "C" int __fastcall inflate(z_stream* strm, int flush); // 0x00429BB0
 
-int __fastcall inflateEnd(z_stream* strm); // 0x0042B170
+extern "C" int __fastcall inflateEnd(z_stream* strm); // 0x0042B170
 
 
 // 0x0041DEC0
@@ -356,15 +356,16 @@ void __fastcall PkwareDecompress(char* pDst, unsigned int* pDstLen, char* pSrc, 
 }
 
 // 0x0041E080
-void* __fastcall ZArenaAlloc(D2StormZArenaStrc* pArena, unsigned int nItems, unsigned int nSize)
+void* __fastcall ZArenaAlloc(void* pArena, unsigned int nItems, unsigned int nSize)
 {
+    D2StormZArenaStrc* pZArena = (D2StormZArenaStrc*)pArena;
     unsigned int nBytes = nItems * nSize;
     if (nBytes & 3)
         nBytes += 4 - (nBytes & 3);
-    if (nBytes < (unsigned int)(pArena->pBase + pArena->nSize - pArena->pNext))
+    if (nBytes < (unsigned int)(pZArena->pBase + pZArena->nSize - pZArena->pNext))
     {
-        char* pResult = pArena->pNext;
-        pArena->pNext += nBytes;
+        char* pResult = pZArena->pNext;
+        pZArena->pNext += nBytes;
         return pResult;
     }
     return SMemAlloc(nBytes, ".\\SOURCE\\SCOMP.CPP", 0x4C4, 0);
