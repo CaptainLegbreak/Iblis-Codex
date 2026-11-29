@@ -77,9 +77,12 @@ void D2BigPowModStrc::sub_00527DD0_InitRandom(unsigned int nSeed)
     tRecord.nSeed = nSeed;
     srand(nSeed);
     tRecord.nRandom = rand();
-    sub_00529F50_Sha1Init(&tContext);
-    sub_00529F80_Sha1Update(&tContext, (const unsigned char*)&tRecord, sizeof(tRecord));
-    sub_0052A040_Sha1Final(tDigest.ab, &tContext);
+// build: symbol ?SHA_Init@* 0x00529F50
+    SHA_Init(&tContext);
+// build: symbol ?SHA_Update@* 0x00529F80
+    SHA_Update(&tContext, (const unsigned char*)&tRecord, sizeof(tRecord));
+// build: symbol ?SHA_Final@* 0x0052A040
+    SHA_Final(tDigest.ab, &tContext);
     memcpy(&tSavedDigest, &tDigest, sizeof(tSavedDigest));
     memset(aClear, 0, sizeof(aClear));
 }
@@ -98,11 +101,11 @@ void D2BigPairStrc::sub_00527E70_RandomBytes(unsigned char* pBuffer, unsigned in
         memcpy(pBuffer, &pState->abOutput[sizeof(pState->abOutput) - nAvail], nAvail);
         pBuffer += pState->nRandomBytesLeft;
         nSize -= pState->nRandomBytesLeft;
-        sub_00529F50_Sha1Init(&tContext);
-        sub_00529F80_Sha1Update(&tContext, pState->tDigest.ab, 0x14);
-        sub_00529F80_Sha1Update(&tContext, pState->abOutput, 0x14);
-        sub_00529F80_Sha1Update(&tContext, pState->tSavedDigest.ab, 0x14);
-        sub_0052A040_Sha1Final(pState->abOutput, &tContext);
+        SHA_Init(&tContext);
+        SHA_Update(&tContext, pState->tDigest.ab, 0x14);
+        SHA_Update(&tContext, pState->abOutput, 0x14);
+        SHA_Update(&tContext, pState->tSavedDigest.ab, 0x14);
+        SHA_Final(pState->abOutput, &tContext);
         pState->nRandomBytesLeft = 0x14;
         nAvail = pState->nRandomBytesLeft;
     }
@@ -119,15 +122,15 @@ void D2BigPowModStrc::sub_00527F40_ComputePrivateKey(const unsigned char* pSalt,
 {
     D2SrpSha1ContextStrc tContext;
     unsigned char abDigest[0x14];
-    sub_00529F50_Sha1Init(&tContext);
-    sub_00529F80_Sha1Update(&tContext, (const unsigned char*)szName, SStrLen(szName));
-    sub_00529F80_Sha1Update(&tContext, (const unsigned char*)gpszSrpSeparator, SStrLen(gpszSrpSeparator));
-    sub_00529F80_Sha1Update(&tContext, (const unsigned char*)szPassword, SStrLen(szPassword));
-    sub_0052A040_Sha1Final(abDigest, &tContext);
-    sub_00529F50_Sha1Init(&tContext);
-    sub_00529F80_Sha1Update(&tContext, pSalt, 0x20);
-    sub_00529F80_Sha1Update(&tContext, abDigest, 0x14);
-    sub_0052A040_Sha1Final(abDigest, &tContext);
+    SHA_Init(&tContext);
+    SHA_Update(&tContext, (const unsigned char*)szName, SStrLen(szName));
+    SHA_Update(&tContext, (const unsigned char*)gpszSrpSeparator, SStrLen(gpszSrpSeparator));
+    SHA_Update(&tContext, (const unsigned char*)szPassword, SStrLen(szPassword));
+    SHA_Final(abDigest, &tContext);
+    SHA_Init(&tContext);
+    SHA_Update(&tContext, pSalt, 0x20);
+    SHA_Update(&tContext, abDigest, 0x14);
+    SHA_Final(abDigest, &tContext);
 // build: symbol ?BIGNUM_FromBinary@* 0x0052A270
     *phResult = BIGNUM_FromBinary(abDigest, 0x14);
 }
@@ -142,30 +145,30 @@ void D2BigPowModStrc::sub_005282A0_ComputeProof(const char* szName, const unsign
 
 // build: symbol ?BIGNUM_ToBinary@* 0x0052A2A0
     unsigned int nLength = BIGNUM_ToBinary(hModulus, abBuffer, 0x20);
-    sub_00529F50_Sha1Init(&tContext);
-    sub_00529F80_Sha1Update(&tContext, abBuffer, nLength);
-    sub_0052A040_Sha1Final(abHash, &tContext);
+    SHA_Init(&tContext);
+    SHA_Update(&tContext, abBuffer, nLength);
+    SHA_Final(abHash, &tContext);
 
     nLength = BIGNUM_ToBinary(hBase, abBuffer, 0x20);
-    sub_00529F50_Sha1Init(&tContext);
-    sub_00529F80_Sha1Update(&tContext, abBuffer, nLength);
-    sub_0052A040_Sha1Final(abHashBase, &tContext);
+    SHA_Init(&tContext);
+    SHA_Update(&tContext, abBuffer, nLength);
+    SHA_Final(abHashBase, &tContext);
 
     for (int i = 0; i < 0x14; ++i)
         abBuffer[i] = abHashBase[i] ^ abHash[i];
 
-    sub_00529F50_Sha1Init(&tContext);
-    sub_00529F80_Sha1Update(&tContext, (const unsigned char*)szName, SStrLen(szName));
-    sub_0052A040_Sha1Final(abHash, &tContext);
+    SHA_Init(&tContext);
+    SHA_Update(&tContext, (const unsigned char*)szName, SStrLen(szName));
+    SHA_Final(abHash, &tContext);
 
-    sub_00529F50_Sha1Init(&tContext);
-    sub_00529F80_Sha1Update(&tContext, abBuffer, 0x14);
-    sub_00529F80_Sha1Update(&tContext, abHash, 0x14);
-    sub_00529F80_Sha1Update(&tContext, pSalt, 0x20);
-    sub_00529F80_Sha1Update(&tContext, pClientPublic, 0x20);
-    sub_00529F80_Sha1Update(&tContext, pServerPublic, 0x20);
-    sub_00529F80_Sha1Update(&tContext, pKey, 0x28);
-    sub_0052A040_Sha1Final(pProof, &tContext);
+    SHA_Init(&tContext);
+    SHA_Update(&tContext, abBuffer, 0x14);
+    SHA_Update(&tContext, abHash, 0x14);
+    SHA_Update(&tContext, pSalt, 0x20);
+    SHA_Update(&tContext, pClientPublic, 0x20);
+    SHA_Update(&tContext, pServerPublic, 0x20);
+    SHA_Update(&tContext, pKey, 0x28);
+    SHA_Final(pProof, &tContext);
 }
 
 // 0x005286D0
