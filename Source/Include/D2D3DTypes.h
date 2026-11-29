@@ -66,7 +66,7 @@ struct D2VertexBufferVtbl
 {
     void* QueryInterface; // 0x00
     void* AddRef; // 0x04
-    void* Release; // 0x08
+    unsigned long (__stdcall* Release)(D2VertexBufferStrc* pThis); // 0x08
     long (__stdcall* Lock)(D2VertexBufferStrc* pThis, unsigned long dwFlags, void** ppData, unsigned long* pSize); // 0x0C
     long (__stdcall* Unlock)(D2VertexBufferStrc* pThis); // 0x10
     void* ProcessVertices; // 0x14
