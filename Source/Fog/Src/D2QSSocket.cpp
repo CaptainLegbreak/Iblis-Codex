@@ -2,6 +2,7 @@
 #include "FogApi.h"
 #include "D2FogSafeSock.h"
 #include "StormApi.h"
+#include "D2QSQueue.h"
 
 #define D2_ASSERT(x,line) do { if (!(x)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); } } while (0)
 
@@ -26,7 +27,7 @@ struct D2ThreadRecord006BC5A0Strc
     char szLabel[0x40];                     // 0x128
     D2QSPacketHandlerFn pfnHandler;         // 0x168
     void* pHandlerArg;                      // 0x16C
-    char tQueue[0x24];                      // 0x170
+    D2QSQueueStrc tQueue;                   // 0x170
 };
 
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
@@ -34,9 +35,9 @@ extern const char gszAssert_006CC837[]; // 0x006CC837
 extern "C" unsigned int __cdecl strlen(const char*);
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize); // 0x006829C0
-void __fastcall D2QSQUEUE_InitQueue(void* pList); // 0x006C1F60
-void __fastcall D2QSQUEUE_Destroy(void* pQueue); // 0x006C1F80
-void __fastcall D2QSQUEUE_Push(void* pQueue, unsigned char* pData, unsigned short nLength); // 0x006C1FF0
+void __fastcall D2QSQUEUE_InitQueue(D2QSQueueStrc* pQueue); // 0x006C1F60
+void __fastcall D2QSQUEUE_Destroy(D2QSQueueStrc* pQueue); // 0x006C1F80
+void __fastcall D2QSQUEUE_Push(D2QSQueueStrc* pQueue, const void* pSource, unsigned short nLength); // 0x006C1FF0
 extern const char gszSocketFile[]; // 0x006FC418
 extern const char gszUnknownUpper[]; // 0x006CCED8
 
@@ -55,7 +56,7 @@ FSafeSock* __fastcall FOG_SOCKET_Connect(void* pSocket, int nPort, void (__stdca
 
 struct D2PacketHeaderStrc { unsigned char id, command; unsigned short size; };
 
-int __fastcall D2QSQUEUE_Pop(void* pQueue, void* pDest, unsigned short nMaxLength); // 0x006C2090
+int __fastcall D2QSQUEUE_Pop(D2QSQueueStrc* pQueue, void* pDest, unsigned short nMaxLength); // 0x006C2090
 extern "C" int __stdcall send(unsigned int nSocket, const char* pBuffer, int nLength, int nFlags); // 0x006B017A
 extern "C" int __stdcall WSAGetLastError(); // 0x006B0168
 
@@ -152,7 +153,7 @@ extern "C" unsigned int __stdcall FOG_ConnectionReceive(D2ThreadRecord006BC5A0St
 {
     if (!pRecord)
         return 0;
-    return D2QSQUEUE_Pop(pRecord->tQueue, pBuffer, (unsigned short)nCapacity);
+    return D2QSQUEUE_Pop(&pRecord->tQueue, pBuffer, (unsigned short)nCapacity);
 }
 
 // 0x006BC150
@@ -181,15 +182,15 @@ static int __stdcall D2QSSOCKET_SplitPackets(unsigned char* pBuffer, int nLength
             if (!bHandled)
             {
                 if (pRecord->nLengthOffset > 0)
-                    D2QSQUEUE_Push(pRecord->tQueue, pCursor, nPacketSize);
+                    D2QSQUEUE_Push(&pRecord->tQueue, pCursor, nPacketSize);
                 else
-                    D2QSQUEUE_Push(pRecord->tQueue, pPayload, nPayloadSize);
+                    D2QSQUEUE_Push(&pRecord->tQueue, pPayload, nPayloadSize);
                 SetEvent(pRecord->hEvent);
             }
         }
         else
         {
-            D2QSQUEUE_Push(pRecord->tQueue, pPayload, nPayloadSize);
+            D2QSQUEUE_Push(&pRecord->tQueue, pPayload, nPayloadSize);
             SetEvent(pRecord->hEvent);
         }
 
@@ -362,7 +363,7 @@ D2ThreadRecord006BC5A0Strc* __stdcall D2QSSOCKET_CreateRecord(const char* szName
         else
             SStrCopy(pRecord->szLabel, gszUnknownUpper, 0x40);
         pRecord->nPort = nPort;
-        D2QSQUEUE_InitQueue(pRecord->tQueue);
+        D2QSQUEUE_InitQueue(&pRecord->tQueue);
         pRecord->nHeaderSize = 2;
         pRecord->nLengthOffset = 0;
     }
@@ -375,7 +376,7 @@ void __stdcall D2QSSOCKET_DestroyRecord(D2ThreadRecord006BC5A0Strc* pRecord)
     if (pRecord)
     {
         D2QSSOCKET_SetClosing(pRecord);
-        D2QSQUEUE_Destroy(pRecord->tQueue);
+        D2QSQUEUE_Destroy(&pRecord->tQueue);
         if (pRecord->pSafeSock && pRecord->pSafeSock->hThread)
         {
             FOG_SOCKET_Destroy(pRecord->pSafeSock);
