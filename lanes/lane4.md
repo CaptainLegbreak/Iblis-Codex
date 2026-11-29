@@ -90,6 +90,8 @@ Scope: D2Client's 61 `Unknown_<VA>.cpp` files (Blizzard file names from `__FILE_
 
 ### Ready
 
+- **lane4/join-dedb0-dwall** (b8ddfa0da, on main #521 f7aea8dfc; VERIFIED tree 0a7d91c9acc201dd60f734b8c68b346a23f27f19). DRAW/dWall.cpp joins Unknown_004DEDB0.cpp: its one checked function, DWALL_DrawCellTiles (0x4DEF80), sits inside Unknown_004DEDB0.cpp's run and calls its static WALL2_GetLightOffsets (0x4DEDB0), of which dWall.cpp kept an unchecked copy; the image has no dWall.cpp string. It fills its light block through D2GfxLightStrc as the file's other sampler does. On join-wall2-dfloor. Full build: Game.exe identical. Audit guard against #521: no count rose (pointer casts 4476 -> 4476). linkdebt: 13,044 -> 13,041 (main #521; D2Client 5,209 -> 5,206 references, 1,004 -> 1,001 targets), no module rose.
+- **lane4/join-wall2-dfloor** (8c3b0e1e1, on main #521 f7aea8dfc; VERIFIED tree c5c872c52d0b874ec0dac1f599ff96b50607b972). DRAW/dFloor.cpp joins GAME/Wall2.cpp: its one checked function, DFLOOR_UpdateFloorView (0x4DEA70), sits inside Wall2.cpp's run, calls Wall2.cpp's static WALL2_BuildLargeGrid (0x4DDEF0) out of line (dFloor.cpp kept an unchecked copy) and WALL2_FillGridLight/FillCellLights; the image has no dFloor.cpp file-name string. dFloor.cpp and its copy go; build/units.json follows. Full build: Game.exe identical. Audit guard against #521: no count rose (pointer casts 4476 -> 4476). linkdebt: 13,044 -> 13,043 (main #521; D2Client 5,209 -> 5,208 references, 1,004 -> 1,003 targets), no module rose.
 
 ### Claimed
 
