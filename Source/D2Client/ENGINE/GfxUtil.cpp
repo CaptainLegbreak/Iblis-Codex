@@ -25,6 +25,7 @@
 #include "D2GfxApi.h"
 #include "D2CMPApi.h"
 #include "D2CommonApi3.h"
+#include "D2ClientWardenModule.h"
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
 
@@ -47,10 +48,6 @@ struct D2GfxEntryStrc;
 struct D2GfxListNodeStrc;
 
 struct D2CellBlockStrc;
-
-struct D2OffsetTableStrc;
-
-struct D2OffsetTableRefStrc;
 
 struct D2KeyedNodeStrc;
 
@@ -101,21 +98,6 @@ struct D2CellBlockStrc
     unsigned char nWidth;
     char unk0x02[0x1A];
     unsigned char pData[1];
-};
-
-struct D2OffsetTableStrc
-{
-    char unk0x00[0x10];
-    int nOffsetsOffset;
-    unsigned int nCount;
-    int nFirstId;
-};
-
-struct D2OffsetTableRefStrc
-{
-    D2OffsetTableStrc* f_0;
-
-    void* GetEntry(int nId); // 0x004E0700
 };
 
 extern "C" const char gszEmptyAssertText; // 0x006CC837
@@ -940,21 +922,22 @@ void D2DrawBoundsStrc::ExtendBounds(D2DrawBoundsArgStrc* pArg, int nX, int nY)
 }
 
 // 0x004E0700
-void* D2OffsetTableRefStrc::GetEntry(int nId)
+void* WardenModule::GetEntry(int nOrdinal)
 {
-    D2OffsetTableStrc* pTable = this->f_0;
-    if (!pTable)
+    WardenHeaderStrc* pHeader = (WardenHeaderStrc*)this->pImage;
+    if (!pHeader)
     {
         return 0;
     }
 
-    unsigned int nIndex = nId - pTable->nFirstId;
-    if (nIndex >= pTable->nCount)
+    unsigned int nIndex = nOrdinal - pHeader->nExportBase;
+    if (nIndex >= pHeader->nExportCount)
     {
         return 0;
     }
 
-    return (char*)pTable + *(int*)((char*)pTable + pTable->nOffsetsOffset + nIndex * 4);
+    const unsigned int* pExports = (const unsigned int*)((unsigned char*)pHeader + pHeader->dwExportOffset);
+    return (unsigned char*)pHeader + pExports[nIndex];
 }
 
 struct D2CoordStrc;
