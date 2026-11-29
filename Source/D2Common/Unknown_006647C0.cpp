@@ -22,7 +22,7 @@ enum
 
 
 extern D2DataTablesStrc* sgptDataTables;                                                                    // 0x00744304
-extern int gnMonStatsMissileOffsets[];                                                             // 0x006EA938
+extern const int gnMonStatsMissileOffsets[];                                                             // 0x006EA938
 extern const unsigned int* gpSkeletonComponentCodes[16];                                           // 0x007489A8
 extern const unsigned int* gpArcherComponentCodes[16];                                             // 0x00748A18
 
@@ -159,4 +159,41 @@ int __stdcall D2Common_11070(int nMonsterId, unsigned int nComponent, unsigned i
     return DATATBLS_GetCodeFromCompCodeTxt(pMonStats2TxtRecord->pComponents[nComponent].nComposit[nIndex]);
 }
 
-#include "gen/data/Source/D2Common/Unknown_006647C0.inc"
+extern const int gnMonStatsMissileOffsets[16] = { 0, 0, 0, 0, 58, 60, 0, 70, 62, 64, 66, 68, 0, 0, 72, 0 }; // 0x006EA938
+
+unsigned int gdwSkeletonHeadCodes[7] = { // 0x007488FC
+    ' til', ' til', ' sed', ' sed', ' yvh', ' yvh', ' yvh'
+};
+
+unsigned int gdwSkeletonLimbCodes[3] = { ' til', ' sed', ' yvh' }; // 0x00748918
+
+unsigned int gdwSkeletonWeaponCodes[10] = { // 0x00748924
+    ' exa', ' exa', ' alf', ' alf', ' xah', ' xah', ' cam', ' cam',
+    ' mcs', ' mcs'
+};
+
+unsigned int gdwSkeletonShieldCodes[5] = { 0, ' cub', ' grl', ' tik', ' lms' }; // 0x0074894C
+
+unsigned int gdwSkeletonSpecialCodes[12] = { 0, 0, 0, 0, 0, 0, 0, 0, 0, ' til', ' sed', ' yvh' }; // 0x00748960
+
+unsigned int gdwSkeletonTorsoCodes[3] = { ' til', ' dem', ' yvh' }; // 0x00748990
+
+unsigned int gdwArcherArmorCodes[3] = { ' til', ' sed', ' yvh' }; // 0x0074899C
+
+extern const unsigned int* gpSkeletonComponentCodes[16] = { // 0x007489A8
+    gdwSkeletonHeadCodes, gdwSkeletonTorsoCodes, gdwSkeletonLimbCodes, gdwSkeletonLimbCodes,
+    gdwSkeletonLimbCodes, gdwSkeletonWeaponCodes, 0, gdwSkeletonShieldCodes,
+    gdwSkeletonSpecialCodes, gdwSkeletonSpecialCodes, 0, 0,
+    0, 0, 0, 0
+};
+
+unsigned int gdwArcherSpecialCodes[11] = { 0, 0, 0, 0, 0, 0, 0, 0, ' til', ' sed', ' yvh' }; // 0x007489E8
+
+unsigned int gdwArcherBowCodes[1] = { ' wbs' }; // 0x00748A14
+
+extern const unsigned int* gpArcherComponentCodes[16] = { // 0x00748A18
+    gdwArcherArmorCodes, gdwSkeletonTorsoCodes, gdwArcherArmorCodes, gdwArcherArmorCodes,
+    gdwArcherArmorCodes, 0, gdwArcherBowCodes, 0,
+    gdwArcherSpecialCodes, gdwArcherSpecialCodes, 0, 0,
+    0, 0, 0, 0
+};
