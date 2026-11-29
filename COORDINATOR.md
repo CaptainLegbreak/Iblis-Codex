@@ -604,6 +604,8 @@ Note for item 3, from lane 2: in inv_0048BC10 and inv_0048DD90 (lane 4's), the g
 
 ## Merge log (newest first)
 
+#532 (j285, 01:08 PT): lane 5's fourteen D2Game branches (di-d2game-header-2b, -items, -monster-2, -player-2, -unit; di-plan-ai, -monster, -player, -skills; inventory-belts, monster-levelid, montypeflag, tdis-skills, tdis-unit). VERIFIED tree e2536a3b9, Game.exe identical, 0 not all equal. Audit: no count rose (pointer casts 4889 -> 4887).
+
 - #531 (j284, 00:55 PT): lane 13 game-data-2; lane 15 decls-last, decls-monster; lane 3 d2game-growlist, bn-flags-plain; lane 4 five branches; lane 1 tokrecord. Game.exe identical. Iblis-Engine #41 merged.
 
 - #528 (j281, 22:25 PT): lane 3 scomp-whole-3, d2client-eh-3 (**D2Client now has no per-file compiler options at all**); lane 13 data-stack-3; lane 15 pin-skilldesc, decls-deferred; lane 6 split-d2direct3d-3, files-d2glide; lane 4 item-dead-copies, roster-sound-copies-2, showitems-copy; lane 1 txt-names-3; lane 7 names-d2direct3d-2, -d2game-act1q5, -d2hell-string. Game.exe identical. **j282: lane 8 winctl-alltest alone (rebase onto #528).** Iblis-Engine #39 merged.
