@@ -121,8 +121,6 @@ extern D2StringMapStrc gaStringMap[]; // 0x0072739C
 void __fastcall CUNIT_ForEachObject(UNITFN pfnCallback); // 0x004649D0
 
 
-D2UnitStrc* __cdecl SELECT_GetSelectedUnit(); // 0x00467A10
-
 
 
 void __cdecl INV_SetRequest(); // 0x00487B70
@@ -145,8 +143,6 @@ struct D2ClientObjectStrc
     virtual void Destroy(int bFree) = 0;
 };
 
-
-void __fastcall ARCHIVE_FreeClientCellFile(void* pCel); // 0x00478A00
 
 
 extern D2NpcQuestHandlerStrc gaNpcHandlers[]; // 0x007253E0
@@ -394,8 +390,6 @@ typedef char check_size_npcindex[(sizeof(D2NpcIndexStrc) == 0x27) ? 1 : -1];
 void __cdecl GAME_ResetMouseState(); // 0x0044DA40
 
 
-void __fastcall CUNIT_TurnTowardPlayer(D2UnitStrc* pUnit);                                                 // 0x00464420
-
 void __fastcall CUNIT_PlayerFaceUnit(D2UnitStrc* pUnit);                                             // 0x004644E0
 
 void __fastcall CUNIT_ForEachMonster(UNITFN pfnCallback);                                                           // 0x00464990
@@ -425,16 +419,12 @@ void __stdcall NPCMENU_PickNpcChoice(D2NpcEntryStrc* pEntry); // 0x004B1680
 
 
 
-void __fastcall WINMAIN_SetExitApplication(int nValue); // 0x0044B880
-
 
 
 unsigned int __fastcall ITEMS_RollLimitedRandomNumber(D2SeedStrc* pSeed, int nMax); // 0x0045C3E0
 
 
 void __cdecl INV_SendLeaveGame(); // 0x00477EE0
-
-void __cdecl INV_EnterNpcMenuState(); // 0x0048A630
 
 void __cdecl NPCMENU_CloseWaitDialog(); // 0x004B2900
 
@@ -448,15 +438,11 @@ struct D2BitBufferStrc;
 struct D2GameStrc;
 
 
-void __cdecl INV_ResetNpcButtonsFromPending(); // 0x00487C20
-
 void __cdecl INV_AdvancePendingNpcState(); // 0x00487C60
 
 int __cdecl VIEW_SetNpcMenuMode(); // 0x00487CA0
 
 int __cdecl DLIGHTMAP_GetNpcButtonHandled(); // 0x00489870
-
-void __cdecl INV_EnterNpcMenuState(); // 0x0048A630
 
 
 
@@ -540,8 +526,6 @@ void __fastcall VIEW_SpawnAroundUnit(D2UnitStrc* pUnit, int nMonsterId, int nCou
 
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
 
-D2UnitStrc* __fastcall MISSILE_CreateClientMissile(D2MissileStrc* pMissileParams); // 0x004CD540
-
 
 
 
@@ -606,8 +590,6 @@ typedef char TablesView_size[(sizeof(TablesView)==0xa84)?1:-1];
 typedef char TablesView_records_offset[(FIELD_OFFSET(TablesView,records)==0xa78)?1:-1];
 
 typedef char TablesView_count_offset[(FIELD_OFFSET(TablesView,count)==0xa80)?1:-1];
-
-void __cdecl INV_ResetNpcButtonsFromPending(); // 0x00487C20
 
 
 
@@ -674,8 +656,6 @@ static D2MonStatsTxt* GetMonStatsTxtRecord(int nMonsterId)
 
 
 extern "C" int __cdecl sprintf(char* szDest, const char* szFormat, ...); // 0x006823FD
-
-D2CelFileStrc* __fastcall ARCHIVE_LoadClientCellFile(const char* szFile, int nType); // 0x004788B0
 
 
 

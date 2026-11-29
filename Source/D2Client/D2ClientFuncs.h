@@ -949,3 +949,8 @@ extern int gbSkillSelectRight; // 0x007C07FC
 extern int gbInSkillPanelDraw; // 0x007C0C44
 extern int gbSkillPanelDrawn; // 0x007C0C4C
 extern int gbQuestIntroFlagsReady; // 0x007C0ECC
+void __fastcall WINMAIN_SetExitApplication(int nValue); // 0x0044B880
+void __fastcall CUNIT_TurnTowardPlayer(D2UnitStrc* pUnit); // 0x00464420
+void __cdecl INV_ResetNpcButtonsFromPending(); // 0x00487C20
+void __cdecl INV_EnterNpcMenuState(); // 0x0048A630
+D2UnitStrc* __fastcall MISSILE_CreateClientMissile(D2MissileStrc* pMissileParams); // 0x004CD540
