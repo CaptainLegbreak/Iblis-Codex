@@ -978,26 +978,6 @@ struct D2GameStrc;
 
 struct D2UnitStrc;
 
-// 0x00592D50
-bool __fastcall ACT1Q4_OpenPortalToTristram(D2GameStrc* pGame, D2QuestDataStrc* pQuestData)
-{
-    D2Act1Quest4Strc* pQuestDataEx = (D2Act1Quest4Strc*)pQuestData->pQuestDataEx;
-    D2UnitStrc* pCairnStone = SUNIT_GetServerUnit(pGame, UNIT_OBJECT, pQuestDataEx->nCairnStoneAlphaGUID);
-    if (pCairnStone)
-    {
-        if (D2GAME_CreatePortalObject(pGame, 0, UNITS_GetRoom(pCairnStone), CLIENTS_GetUnitX(pCairnStone) + 4, CLIENTS_GetUnitY(pCairnStone) + 4, LEVEL_TRISTRAM, 0, OBJECT_PERMANENT_TOWN_PORTAL, 1))
-        {
-            pQuestDataEx->bPortalToTristramOpened = 1;
-            pQuestDataEx->bOpenPortalTimerActive = 0;
-            return true;
-        }
-
-        return false;
-    }
-
-    pQuestDataEx->bOpenPortalTimerActive = 0;
-    return true;
-}
 
 struct D2ActiveRoomStrc;
 
