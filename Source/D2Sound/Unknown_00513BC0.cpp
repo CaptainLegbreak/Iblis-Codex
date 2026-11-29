@@ -82,7 +82,7 @@ extern int gnChannelArg;                                                        
 
 int gbSoundReady;                                                                                  // 0x00881764
 
-extern int gfPositionalSound;                                                                              // 0x0088176C
+extern int gb3DSound;                                                                              // 0x0088176C
 
 int gbEaxEnabled;                                                                                  // 0x00881770
 
@@ -635,17 +635,17 @@ void __fastcall D2SOUND_InitSound(int nArg1, int nArg2)
 
     if (!gbSoundReady)
     {
-        gfPositionalSound = 1;
+        gb3DSound = 1;
         gbEaxEnabled = 1;
         D2SOUND_InitDirectSound();
         if (!gbSoundReady)
         {
-            gfPositionalSound = 1;
+            gb3DSound = 1;
             gbEaxEnabled = 0;
             D2SOUND_InitDirectSound();
             if (!gbSoundReady)
             {
-                gfPositionalSound = 0;
+                gb3DSound = 0;
                 gbEaxEnabled = 0;
                 D2SOUND_InitDirectSound();
                 if (!gbSoundReady)

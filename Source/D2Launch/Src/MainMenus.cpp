@@ -1192,7 +1192,7 @@ void __cdecl MAINMENUS_FreeFrontEndCells();                                     
 
 int __cdecl sub_004309B0_ClearState();                                                                      // 0x004309B0
 
-void __stdcall MAINMENUS_IdleLoopCallback(unsigned long nArg);                                               // 0x00430BB0
+int __stdcall MAINMENUS_IdleLoopCallback(int nArg);                                               // 0x00430BB0
 
 void __cdecl MAINMENUS_PlayIntroVideos();                                                                // 0x00435230
 
@@ -1204,7 +1204,7 @@ int __stdcall CURSOR_SetCellFile(D2CelFileStrc* pCellFile);                     
 
 void __stdcall D2Win_SetQuitCallback(int (__cdecl* pfnQuitCallback)());                                                            // 0x004F9180
 
-int __stdcall D2Win_RunMessageLoop(void (__stdcall* pCallback)(unsigned long));                                      // 0x004FA590
+int __stdcall D2Win_RunMessageLoop(int (__stdcall* pCallback)(int));                                      // 0x004FA590
 
 void* __stdcall sub_004FAC80(int nArg);                                                                     // 0x004FAC80
 
@@ -5722,7 +5722,7 @@ void __cdecl MAINMENUS_CreateCharacter()
     if (gnLaunchMode == 0)
     {
         MAINMENUS_Reset();
-        AUTOMAP_InitCharSaveHeader((gpLaunchRecord->szPassword + 0x18), gpLaunchRecord->nMode, (gpLaunchRecord->szPassword + 0x48), gpLaunchRecord->wFlags1EF);
+        AUTOMAP_InitCharSaveHeader(gpLaunchRecord->szCharName, gpLaunchRecord->nMode, gpLaunchRecord->aDataED, gpLaunchRecord->wFlags1EF);
         CHATDLG_WriteSaveHeader((gpLaunchRecord->szPassword + 0x18));
         gpLaunchRecord->nByte35E = 1;
         gpLaunchRecord->dwGameType = 0;
@@ -5738,7 +5738,7 @@ void __cdecl MAINMENUS_CreateCharacter()
     {
         MAINMENUS_Reset();
         CHARSEL_SetFlagBit2(0);
-        AUTOMAP_InitCharSaveHeader((gpLaunchRecord->szPassword + 0x18), gpLaunchRecord->nMode, (gpLaunchRecord->szPassword + 0x48), gpLaunchRecord->wFlags1EF);
+        AUTOMAP_InitCharSaveHeader(gpLaunchRecord->szCharName, gpLaunchRecord->nMode, gpLaunchRecord->aDataED, gpLaunchRecord->wFlags1EF);
         CHATDLG_WriteSaveHeader((gpLaunchRecord->szPassword + 0x18));
         gpLaunchRecord->nByte35E = 3;
         gnLaunchState = 1;
@@ -5754,7 +5754,7 @@ void __cdecl MAINMENUS_CreateCharacter()
         MAINMENUS_Reset();
         D2MCPClientCloseMCP();
         CHARSEL_SetFlagBit2(0);
-        AUTOMAP_InitCharSaveHeader((gpLaunchRecord->szPassword + 0x18), gpLaunchRecord->nMode, (gpLaunchRecord->szPassword + 0x48), gpLaunchRecord->wFlags1EF);
+        AUTOMAP_InitCharSaveHeader(gpLaunchRecord->szCharName, gpLaunchRecord->nMode, gpLaunchRecord->aDataED, gpLaunchRecord->wFlags1EF);
         CHATDLG_WriteSaveHeader((gpLaunchRecord->szPassword + 0x18));
         gpLaunchRecord->nLevel = 1;
         SMemCopy(gpLaunchRecord->szText0x3A1, gabDefault, 0x10);

@@ -59,7 +59,7 @@ enum
 
 D2RoomCollisionGridStrc* __fastcall DUNGEON_GetCollisionGridFromRoom(D2ActiveRoomStrc* pRoom); // 0x0061A010
 
-void __fastcall DUNGEON_SetCollisionGridInRoom(D2ActiveRoomStrc* pRoom, void* pCollisionGrid); // 0x0061A040
+void __fastcall DUNGEON_SetCollisionGridInRoom(D2ActiveRoomStrc* pRoom, D2RoomCollisionGridStrc* pCollisionGrid); // 0x0061A040
 
 int __fastcall DUNGEON_AreSubtileCoordinatesInsideRoom(D2DrlgCoordsStrc* pDrlgCoords, int nX, int nY); // 0x00619DF0
 
@@ -114,7 +114,7 @@ void __stdcall DATATBLS_FreeField(D2FieldStrc* pField); // 0x0066A500
 
 void __stdcall DATATBLS_SetFieldCoordinates(D2FieldStrc* pField, int nX, int nY); // 0x0066A540
 
-int __stdcall D2Common_11099(D2FieldStrc* pField, D2ActiveRoomStrc* pRoom, int nX, int nY, unsigned short fMask); // 0x0066A670
+int __stdcall DATATBLS_IsFieldPathBlocked(D2FieldStrc* pField, D2ActiveRoomStrc* pRoom, int nX, int nY, unsigned short fMask); // 0x0066A670
 
 extern "C" const char gszCollisnSourceFile[];                                                               // 0x006EB730
 
@@ -1212,7 +1212,7 @@ D2ActiveRoomStrc* __stdcall COLLISION_GetFreeCoordinatesImpl(D2ActiveRoomStrc* p
 
     if (pRoom && !COLLISION_CheckMaskWithSize(pRoom, ptSpawnPoint->nX, ptSpawnPoint->nY, nUnitSize, nMask))
     {
-        if (!pFieldCoord || !D2Common_11099(pField, pRoom, ptSpawnPoint->nX, ptSpawnPoint->nY, nFieldMask))
+        if (!pFieldCoord || !DATATBLS_IsFieldPathBlocked(pField, pRoom, ptSpawnPoint->nX, ptSpawnPoint->nY, nFieldMask))
         {
             if (pField)
             {
@@ -1237,7 +1237,7 @@ D2ActiveRoomStrc* __stdcall COLLISION_GetFreeCoordinatesImpl(D2ActiveRoomStrc* p
                 {
                     pRoom = pTemp;
 
-                    if (!COLLISION_CheckMaskWithSize(pTemp, nX, nY, nUnitSize, nMask) && (!pFieldCoord || !D2Common_11099(pField, pTemp, nX, nY, nFieldMask)))
+                    if (!COLLISION_CheckMaskWithSize(pTemp, nX, nY, nUnitSize, nMask) && (!pFieldCoord || !DATATBLS_IsFieldPathBlocked(pField, pTemp, nX, nY, nFieldMask)))
                     {
                         const int nAbsX = COLLISION_ABS(nX - tSpawn.nX);
                         int nDY = nY - tSpawn.nY;
@@ -1266,7 +1266,7 @@ D2ActiveRoomStrc* __stdcall COLLISION_GetFreeCoordinatesImpl(D2ActiveRoomStrc* p
                 {
                     pRoom = pTemp;
 
-                    if (!COLLISION_CheckMaskWithSize(pTemp, nX, nY, nUnitSize, nMask) && (!pFieldCoord || !D2Common_11099(pField, pTemp, nX, nY, nFieldMask)))
+                    if (!COLLISION_CheckMaskWithSize(pTemp, nX, nY, nUnitSize, nMask) && (!pFieldCoord || !DATATBLS_IsFieldPathBlocked(pField, pTemp, nX, nY, nFieldMask)))
                     {
                         int nDX = nX - tSpawn.nX;
                         if (nDX < 0)

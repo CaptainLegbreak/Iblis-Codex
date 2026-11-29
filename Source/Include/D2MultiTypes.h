@@ -139,7 +139,7 @@ struct D2ConfigStrc
                 char szRealm[24]; // 0xD5
                 char szGamePassword[24];
             };
-            char aDataED[0x100]; // 0xED
+            unsigned char aDataED[0x100]; // 0xED
         };
     };
     unsigned char nCTemp; // 0x1ED

@@ -107,6 +107,7 @@ int __stdcall PATH_ComputeSquaredDistance(int nX1, int nY1, int nX2, int nY2); /
 #include "D2GameFuncs.h"
 #include "D2CommonApi2.h"
 #include "D2CommonApi3.h"
+#include "D2ClientApi.h"
 
 D2ActiveRoomStrc* __fastcall COLLISION_GetRoomBySubTileCoordinates(D2ActiveRoomStrc* pRoom, int nX, int nY); // 0x00463740
 
@@ -448,10 +449,35 @@ extern D2ServerCallbacks* gpServerCallbacks; // 0x00883D50
 
 extern const unsigned int gdwInvBitMasks[]; // 0x006CE2E8
 
+// build: symbol _gaszLanguageNames 0x007320C0
 
+#define STAT_HITPOINTS 6
+#define STAT_MANA 8
+struct D2PlayerDataStrc;
+struct D2SaveHeaderStrc;
 
+typedef char M195_CheckUnitFlags[(int)&((D2UnitStrc*)0)->dwFlags == 0xC4 ? 1 : -1];
 
+typedef char M195_CheckUnitMode[(int)&((D2UnitStrc*)0)->dwAnimMode == 0x10 ? 1 : -1];
 
+typedef char M195_CheckMonStatsFlags[(int)&((D2MonStatsTxt*)0)->nMonStatsFlags == 0x0C ? 1 : -1];
+
+typedef char M195_CheckMissilesFlags[(int)&((D2MissilesTxt*)0)->nMissileFlags == 0x04 ? 1 : -1];
+
+enum
+{
+    UNITFLAG_CANBEATTACKED = 0x00000004,
+    UNITFLAG_ISVALIDTARGET = 0x00000008,
+};
+
+static __forceinline int UNIT_HasFlag_M195(D2UnitStrc* pUnit, unsigned int nFlag)
+{
+    if (pUnit)
+    {
+        return (pUnit->dwFlags & nFlag) != 0;
+    }
+    return 0;
+}
 
 inline int UNITS_GetUnitXPosition(D2UnitStrc* pUnit)
 {
@@ -492,6 +518,213 @@ inline int UNITS_GetUnitYPosition(D2UnitStrc* pUnit)
 static inline int SKILLS_IsInRangeY(int nY, int nDistance, const D2DrlgCoordsStrc& drlgCoords)
 {
     return nY + nDistance >= drlgCoords.nSubtileY || nY - nDistance <= drlgCoords.nSubtileY + drlgCoords.nSubtileHeight;
+}
+
+// 0x0056B3E0
+int __fastcall SKILLS_CheckAuraTarget(D2UnitStrc* pUnit, D2UnitStrc* pTarget, unsigned int nAuraFilter)
+{
+    D2UnitStrc* pAttacker = pUnit;
+    const int nType = pTarget ? pTarget->dwUnitType : UNIT_INVALID;
+
+    switch (nType)
+    {
+    case 0:
+    {
+        if (!(nAuraFilter & 1))
+        {
+            return 0;
+        }
+
+        const int nMode = pTarget->dwAnimMode;
+        if (nAuraFilter & 0x1000)
+        {
+            if (nMode != 0x11)
+            {
+                return 0;
+            }
+        }
+        else
+        {
+            if (nMode == 0x11 || nMode == 0)
+            {
+                return 0;
+            }
+        }
+        break;
+    }
+    case 1:
+    {
+        if (!(nAuraFilter & 2))
+        {
+            return 0;
+        }
+
+        const int nMode = pTarget->dwAnimMode;
+        if (nAuraFilter & 0x1000)
+        {
+            if (nMode != 0x0C)
+            {
+                return 0;
+            }
+        }
+        else
+        {
+            if (nMode == 0x0C || nMode == 0)
+            {
+                return 0;
+            }
+        }
+
+        if (nAuraFilter & 4 && !MONSTERS_IsUndead(pTarget) || nAuraFilter & 0x4000 && MONSTERS_IsBoss(0, pTarget) || nAuraFilter & 0x40000 && MONSTERS_IsPrimeEvil(pTarget))
+        {
+            return 0;
+        }
+        break;
+    }
+    case 2:
+    {
+        if (!(nAuraFilter & 0x10))
+        {
+            return 0;
+        }
+        break;
+    }
+    case 3:
+    {
+        if (!(nAuraFilter & 8))
+        {
+            return 0;
+        }
+
+// build: symbol ?VIEW_GetMissilesTxtRecord@* 0x0046ACE0
+        D2MissilesTxt* pMissilesTxtRecord = VIEW_GetMissilesTxtRecord(pTarget->dwClassId);
+        if (!pMissilesTxtRecord || pMissilesTxtRecord->nMissileFlags[0] & gdwBitMasks[1])
+        {
+            return 0;
+        }
+        break;
+    }
+    case 4:
+    {
+        if (!(nAuraFilter & 0x20))
+        {
+            return 0;
+        }
+        break;
+    }
+    default:
+        return 0;
+    }
+
+    if (nAuraFilter & 0x80 && !UNIT_HasFlag_M195(pTarget, UNITFLAG_CANBEATTACKED))
+    {
+        return 0;
+    }
+
+    if (nAuraFilter & 0x400 && !UNIT_HasFlag_M195(pTarget, UNITFLAG_ISVALIDTARGET))
+    {
+        return 0;
+    }
+
+    if (nAuraFilter & 0x100 && DUNGEON_IsRoomInTown(UNITS_GetRoom(pTarget)))
+    {
+        return 0;
+    }
+
+    if (nAuraFilter & 0x10000)
+    {
+        if (pAttacker && pAttacker->dwUnitType == UNIT_MISSILE)
+        {
+            D2UnitStrc* pOwner = SUNIT_GetOwner(SUNIT_GetGameFromUnit(pAttacker), pAttacker);
+            if (!pOwner)
+            {
+                return 0;
+            }
+
+            pAttacker = pOwner;
+        }
+
+        if (!SUNIT_AreUnitsAligned(SUNIT_GetGameFromUnit(pAttacker), pAttacker, pTarget))
+        {
+            return 0;
+        }
+
+        if (pTarget->dwUnitType == UNIT_MONSTER)
+        {
+            D2MonStatsTxt* pMonStatsTxtRecord = DATATBLS_GetMonStatsTxtRecord(pTarget->dwClassId);
+            if (!pMonStatsTxtRecord || pMonStatsTxtRecord->nMonStatsFlags[1] & gdwBitMasks[0])
+            {
+                return 0;
+            }
+        }
+    }
+
+    if (nAuraFilter & 0x8000)
+    {
+        if (pAttacker && pAttacker->dwUnitType == UNIT_MISSILE)
+        {
+            D2UnitStrc* pOwner = SUNIT_GetOwner(SUNIT_GetGameFromUnit(pAttacker), pAttacker);
+            if (!pOwner)
+            {
+                return 0;
+            }
+
+            pAttacker = pOwner;
+        }
+
+        if (!SUNIT_AreUnitsHostile(SUNIT_GetGameFromUnit(pAttacker), pAttacker, pTarget))
+        {
+            return 0;
+        }
+    }
+
+    if (nAuraFilter & 0x20000)
+    {
+        if (pAttacker && pAttacker->dwUnitType == UNIT_MISSILE)
+        {
+            D2UnitStrc* pOwner = SUNIT_GetOwner(SUNIT_GetGameFromUnit(pAttacker), pAttacker);
+            if (!pOwner)
+            {
+                return 0;
+            }
+
+            pAttacker = pOwner;
+        }
+
+        if (!UNITS_IsInMeleeRange(pAttacker, pTarget, 0))
+        {
+            return 0;
+        }
+    }
+
+    if (nAuraFilter & 0x80000 && STATES_CheckState(pTarget, STATE_JUSTHIT))
+    {
+        return 0;
+    }
+
+    if (nAuraFilter & 0x200)
+    {
+        D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pAttacker);
+        if (!pRoom || !UNITS_GetRoom(pTarget))
+        {
+            return 0;
+        }
+
+        D2CoordStrc coords;
+        coords.nX = CLIENTS_GetUnitX(pAttacker);
+        coords.nY = CLIENTS_GetUnitY(pAttacker);
+
+        D2CoordStrc targetCoords;
+        targetCoords.nX = CLIENTS_GetUnitX(pTarget);
+        targetCoords.nY = CLIENTS_GetUnitY(pTarget);
+
+        if (COLLISION_RayTrace(pRoom, &coords, &targetCoords, 4))
+        {
+            return 0;
+        }
+    }
+
+    return 1;
 }
 
 // 0x0056B6C0
@@ -1055,7 +1288,7 @@ static inline D2CharStatsTxt* DATATBLS_GetCharStatsTxtRecord(int nClassId)
     return 0;
 }
 
-static inline D2MonStatsTxt* DATATBLS_GetMonStatsTxtRecord(int nMonsterId)
+inline D2MonStatsTxt* __fastcall DATATBLS_GetMonStatsTxtRecord(int nMonsterId)
 {
     if (nMonsterId >= 0 && nMonsterId < sgptDataTables->nMonStatsTxtRecordCount)
     {
