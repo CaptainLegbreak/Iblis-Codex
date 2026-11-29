@@ -1243,7 +1243,7 @@ void __stdcall UNITS_RefreshInventory(D2UnitStrc* pUnit, int bSetFlag)
 
 
 // 0x00621050
-int __stdcall UNITS_GetInventoryRecordId(D2UnitStrc* hUnit, int nInvPage, int bLoD)
+int __stdcall UNITS_GetInventoryRecordId(D2UnitStrc* hUnit, unsigned char nInvPage, int bLoD)
 {
     D2_ASSERT(hUnit, 2607);
 
@@ -1251,7 +1251,7 @@ int __stdcall UNITS_GetInventoryRecordId(D2UnitStrc* hUnit, int nInvPage, int bL
     switch (hUnit->dwUnitType)
     {
     case UNIT_PLAYER:
-        switch ((unsigned char)nInvPage)
+        switch (nInvPage)
         {
         case INVPAGE_EQUIP:
             return INVENTORYRECORD_TRADE_PAGE_1;
