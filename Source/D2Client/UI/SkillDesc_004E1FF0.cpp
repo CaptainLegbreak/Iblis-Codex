@@ -116,17 +116,9 @@ int __fastcall SKILLS_ScanFindUnit(D2UnitStrc* pUnit, int nX, int nY, int nRange
 
 typedef char check_scalar_width[(sizeof(unsigned int) == 4 && sizeof(int) == 4) ? 1 : -1];
 
-extern "C" int __fastcall SKILLDESC_RollPlayerSeed(int nRange); // 0x004E40A0
-
 typedef char check_int_width[sizeof(int)==4?1:-1];
 
 typedef char check_uint_width[sizeof(unsigned int)==4?1:-1];
-
-extern int gnEnvironLevelId; // 0x007C8C7C
-
-extern int gnEnvironSoundHandle; // 0x007C8C80
-
-extern int gnWeatherSoundHandle; // 0x007C8C84
 
 extern int gnEnvironSoundId; // 0x007C8C88
 

@@ -123,11 +123,7 @@ void __fastcall CUNIT_ForEachObject(UNITFN pfnCallback); // 0x004649D0
 
 
 
-void __cdecl INV_SetRequest(); // 0x00487B70
-
 D2TextHeaderStrc* __cdecl DLIGHTMAP_GetTextHeader(); // 0x0049F900
-
-int __fastcall MONSTER_GetOwnerGUID(D2UnitStrc* pUnit); // 0x004AE130
 
 
 
@@ -198,8 +194,6 @@ int __cdecl NPCMENU_CloseSubMenuToMain(); // 0x004B5810
 
 int __cdecl NPCMENU_CloseConfirmAndRebuild(); // 0x004B5850
 
-extern D2ViewStrc* gpClientView; // 0x007A0640
-
 int gnHireMercIndex; // 0x007C0C60
 
 int gnHireMercNpcId; // 0x007C0C64
@@ -222,8 +216,6 @@ struct D2NpcPacketStrc
 
 #pragma pack(pop)
 
-
-void __cdecl INV_SelectFirstButton(); // 0x00487CC0
 
 int __cdecl NPCMENU_IdentifyItemsWait(); // 0x004B2020
 
@@ -303,8 +295,6 @@ void __cdecl NPCMENU_FreeDialogs(); // 0x004B2110
 
 typedef int (__cdecl* Callback)();
 
-void __cdecl INV_SetNpcStateMenuReturn(); // 0x00487D30
-
 int __cdecl NPCMENU_NpcMenuReturn(); // 0x004B4CF0
 
 
@@ -360,12 +350,8 @@ int __cdecl NPCMENU_NpcMenuCancelTextB(); // 0x004B46D0
 
 int __cdecl NPCMENU_NpcMenuTalk(); // 0x004B4730
 
-void __fastcall TEXT_SetTextCallback(D2TextCallback pfnCallback, void* pContext); // 0x0049E7E0
-
 unsigned short __fastcall NPCMENU_GetFreeStringId(unsigned short wStringId); // 0x004B1830
 
-
-int __fastcall sub_004B8580(D2ClientDialogStrc* pDialog); // 0x004B8580
 
 int __fastcall NPCMENU_NpcMessageCallback(void* pContext, int nArg, int nValue); // 0x004B18C0
 
@@ -389,8 +375,6 @@ typedef char check_size_npcindex[(sizeof(D2NpcIndexStrc) == 0x27) ? 1 : -1];
 
 void __cdecl GAME_ResetMouseState(); // 0x0044DA40
 
-
-void __fastcall CUNIT_PlayerFaceUnit(D2UnitStrc* pUnit);                                             // 0x004644E0
 
 void __fastcall CUNIT_ForEachMonster(UNITFN pfnCallback);                                                           // 0x00464990
 
@@ -437,12 +421,6 @@ struct D2BitBufferStrc;
 
 struct D2GameStrc;
 
-
-void __cdecl INV_AdvancePendingNpcState(); // 0x00487C60
-
-int __cdecl VIEW_SetNpcMenuMode(); // 0x00487CA0
-
-int __cdecl DLIGHTMAP_GetNpcButtonHandled(); // 0x00489870
 
 
 
@@ -521,8 +499,6 @@ struct UnitView;
 
 struct TablesView;
 
-
-void __fastcall VIEW_SpawnAroundUnit(D2UnitStrc* pUnit, int nMonsterId, int nCount); // 0x0046C320
 
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
 
@@ -606,10 +582,6 @@ void __cdecl NPCMENU_CloseTradeDialog(); // 0x004B3610
 
 int __fastcall NPCMENU_NpcTextCallback(void* pContext, int nArg, int nValue); // 0x004B6A30
 
-void __cdecl INV_ResetButtonsFromMenuReturn(); // 0x00487D40
-
-void __cdecl sub_004B17A0_ProcessNpcEntries(); // 0x004B17A0
-
 struct D2ClientDialogStrc;
 
 typedef int (__cdecl* D2MenuHandler)();
@@ -660,10 +632,6 @@ extern "C" int __cdecl sprintf(char* szDest, const char* szFormat, ...); // 0x00
 
 
 
-
-void __fastcall VIEW_SpawnMissileAtObject173(D2UnitStrc* pUnit);                                                            // 0x0046B710
-
-void __fastcall VIEW_SpawnMissileNearObject(D2UnitStrc* pUnit);                                                            // 0x0046B850
 
 
 

@@ -21,17 +21,11 @@ struct D2CinematicPacketStrc
     unsigned char nCinematic;
 };
 
-void __fastcall INV_PlayCinematic(int nIndex); // 0x00482EF0
-
-void __fastcall VIEW_FireLevelEvent(int nIndex); // 0x0046B630
-
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
 
 int gbQuestIntroFlagsReady; // 0x007C0ECC
 
 unsigned char gaQuestIntroFlags[37]; // 0x007C0EA4
-
-extern "C" void __fastcall QUESTLOG_SetQuestPacketValue(unsigned int value); // 0x004A3100
 
 
 void __fastcall QUESTLOG_AcceptShortPacket(D2GSPacketSrv50* pPacket); // 0x004A28A0
@@ -39,8 +33,6 @@ void __fastcall QUESTLOG_AcceptShortPacket(D2GSPacketSrv50* pPacket); // 0x004A2
 void __fastcall NPCMENU_OnNpcPacketStoreSubId(D2GSPacketSrv50* pPacket); // 0x004B25C0
 
 void __fastcall TEXT_AcceptWordPacket(D2GSPacketSrv50* pPacket); // 0x0049FF60
-
-void __fastcall WINMAIN_SetExitApplication(int nValue); // 0x0044B880
 
 
 
