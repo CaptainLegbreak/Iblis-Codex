@@ -5356,6 +5356,22 @@ D2CelFileStrc* __fastcall GAME_LoadUiCelFile(const char* szFile)
     return ARCHIVE_LoadClientCellFile(szPath, 0);
 }
 
+// 0x00452130
+void __cdecl GAME_InitColors()
+{
+    INV_InitColorTable();
+// build: symbol ?PANEL_SetRedColour@* 0x00499E10
+    PANEL_SetRedColour();
+    PANEL_SetBlackColour();
+    sub_004AB2F0();
+    VIEW_InitTextColorRed();
+// build: symbol ?HIREABLES_InitTextColorA@* 0x00497270
+    HIREABLES_InitTextColorA();
+    VIEW_InitBeltColors();
+// build: symbol ?HIREABLES_InitTextColorB@* 0x00497290
+    HIREABLES_InitTextColorB();
+}
+
 // 0x00452160
 void __cdecl sub_00452160_Nop()
 {
