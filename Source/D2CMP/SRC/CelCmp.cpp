@@ -45,8 +45,6 @@ struct D2CmpCacheListEntryStrc;
 
 struct D2CelBlockStrc;
 
-struct D2CmpCelContextStrc;
-
 struct D2FindTileNodeStrc;
 
 struct D2FindTileEntryStrc;
@@ -1402,8 +1400,6 @@ void __stdcall TileNormalizeSubTiles(D2TileLibraryEntryStrc* pEntry); // 0x0060A
 
 struct Config;
 
-struct D2CmpSpriteContextStrc;
-
 struct D2CmpDC6HeaderStrc;
 
 struct D2CmpDC6CacheEntryStrc;
@@ -1419,9 +1415,9 @@ extern "C" char* __cdecl strcat(char*,const char*);
 
 
 
-static void* __stdcall SPRITECACHE_FindDC6Frame(void* pData, D2CmpSpriteContextStrc* pContext, D2CmpDC6HeaderStrc* pHeader); // 0x005FEB80
+static void* __stdcall SPRITECACHE_FindDC6Frame(void* pData, D2GfxDataStrc* pContext, D2CmpDC6HeaderStrc* pHeader); // 0x005FEB80
 
-static void* SPRITECACHE_GetCachedDC6Frame(D2CmpSpriteContextStrc* pContext, D2CmpDC6CacheEntryStrc* pEntry); // 0x005FEC50
+static void* SPRITECACHE_GetCachedDC6Frame(D2GfxDataStrc* pContext, D2CmpDC6CacheEntryStrc* pEntry); // 0x005FEC50
 
 // 0x005FE210
 void __stdcall D2CMPBuildFileName(char* output,int allowCompressed,const char* format,va_list args)
@@ -1574,9 +1570,9 @@ void __stdcall CelFileTransform(D2CelFileStrc* pCelFile, int nArg)
 }
 
 // 0x006014C0
-void __stdcall CelDraw(D2CmpCelContextStrc* pContext, int nX, int nY, int nArg4, int nArg5, unsigned char* pBuffer, int nHeight, int nPitch, int nArg9, int nArg10, int nArg11)
+void __stdcall CelDraw(D2GfxDataStrc* pContext, int nX, int nY, int nArg4, int nArg5, unsigned char* pBuffer, int nHeight, int nPitch, int nArg9, int nArg10, int nArg11)
 {
-    D2CelFileStrc* pCelFile = pContext->pCelFile;
+    D2CelFileStrc* pCelFile = (D2CelFileStrc*)pContext->pCelFile;
     if (pCelFile)
     {
         D2_ASSERT(pCelFile->dwVersion == 6, 0x452);
@@ -1675,9 +1671,9 @@ void __fastcall D2CMPTileCacheReleaseTile(D2LRUNodeStrc* pNode)
 }
 
 // 0x00601650
-void __stdcall CelDrawEx(D2CmpCelContextStrc* pContext, int nX, int nY, int nArg4, int nArg5, unsigned char* pBuffer, int nHeight, int nPitch, int nArg9, int nArg10, int nClipTop, int nClipRows, int nArg13)
+void __stdcall CelDrawEx(D2GfxDataStrc* pContext, int nX, int nY, int nArg4, int nArg5, unsigned char* pBuffer, int nHeight, int nPitch, int nArg9, int nArg10, int nClipTop, int nClipRows, int nArg13)
 {
-    D2CelFileStrc* pCelFile = pContext->pCelFile;
+    D2CelFileStrc* pCelFile = (D2CelFileStrc*)pContext->pCelFile;
     if (pCelFile)
     {
         D2_ASSERT(pCelFile->dwVersion == 6, 0x4C6);
@@ -1713,9 +1709,9 @@ void __stdcall CelDrawEx(D2CmpCelContextStrc* pContext, int nX, int nY, int nArg
 }
 
 // 0x00601730
-void __stdcall CelDrawShadow(D2CmpCelContextStrc* pContext, int nX, int nY, int nClipLeft, int nClipRight, unsigned char* pBuffer, int nHeightLimit, int nPitch, int nTable, int nColor)
+void __stdcall CelDrawShadow(D2GfxDataStrc* pContext, int nX, int nY, int nClipLeft, int nClipRight, unsigned char* pBuffer, int nHeightLimit, int nPitch, int nTable, int nColor)
 {
-    D2CelFileStrc* pCelFile = pContext->pCelFile;
+    D2CelFileStrc* pCelFile = (D2CelFileStrc*)pContext->pCelFile;
     if (pCelFile)
     {
         D2_ASSERT(pCelFile->dwVersion == 6, 0x50D);
@@ -1756,7 +1752,7 @@ void __stdcall CelDrawShadow(D2CmpCelContextStrc* pContext, int nX, int nY, int 
 }
 
 // 0x00601810
-int __stdcall CelValidateContext(D2CmpCelContextStrc* pContext)
+int __stdcall CelValidateContext(D2GfxDataStrc* pContext)
 {
     D2CelFileStrc* pCelFile = (D2CelFileStrc*)pContext->pCelFile;
     if (!pCelFile)
@@ -1769,12 +1765,12 @@ int __stdcall CelValidateContext(D2CmpCelContextStrc* pContext)
         return 0;
     }
 
-    if (pContext->nDirection >= 0x40)
+    if ((unsigned int)pContext->nDirection >= 0x40)
     {
         return 0;
     }
 
-    if (pContext->nFrame > pCelFile->nFrames)
+    if ((unsigned int)pContext->nFrame > pCelFile->nFrames)
     {
         return 0;
     }
@@ -1876,7 +1872,7 @@ int __stdcall CelFileFreeHardware(D2CelFileStrc* ptFile)
 }
 
 // 0x00601840
-D2CelStrc* __stdcall CelGetHandle(D2CmpCelContextStrc* pCelContext)
+D2CelStrc* __stdcall CelGetHandle(D2GfxDataStrc* pCelContext)
 {
     D2_ASSERT(pCelContext, 0x566);
     D2_ASSERT(CelValidateContext(pCelContext), 0x567);

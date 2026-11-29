@@ -62,15 +62,15 @@ long gnTileLockRefCount; // 0x008F03E4
 D2CriticalSectionStrc gtCodecLock; // 0x008F03CC
 
 // 0x0060AB80
-unsigned int __fastcall GfxHashGetDirectionKey(D2CmpSpriteContextStrc* pKey, unsigned int* pDivisor, D2CmpSpriteFileStrc* pCel)
+unsigned int __fastcall GfxHashGetDirectionKey(D2GfxDataStrc* pKey, unsigned int* pDivisor, D2CmpSpriteFileStrc* pCel)
 {
     unsigned int nValue = 0;
     *pDivisor = 0;
-    switch (pKey->nType)
+    switch (pKey->nUnitType)
     {
     case 0:
         *pDivisor = 8;
-        if (pKey->nMode == 0 || pKey->nMode == 0x11 || (pKey->dwGfxFlags & 2))
+        if (pKey->nMode == 0 || pKey->nMode == 0x11 || (pKey->dwFlags & 2))
         {
             *pDivisor = 1;
         }
@@ -90,13 +90,13 @@ unsigned int __fastcall GfxHashGetDirectionKey(D2CmpSpriteContextStrc* pKey, uns
 
     default:
         *pDivisor = 1;
-        if (pKey->nType == 2)
+        if (pKey->nUnitType == 2)
         {
             nValue = 0;
         }
-        else if ((pKey->nType == 6 && (pKey->dwFlags & 2)) || pKey->nType == 4 || pKey->nType == 3)
+        else if ((pKey->nUnitType == 6 && (pKey->nFlags & 2)) || pKey->nUnitType == 4 || pKey->nUnitType == 3)
         {
-            if (pKey->nType == 4)
+            if (pKey->nUnitType == 4)
             {
                 nValue = pKey->nDirection;
             }
@@ -117,19 +117,19 @@ unsigned int __fastcall GfxHashGetDirectionKey(D2CmpSpriteContextStrc* pKey, uns
 }
 
 // 0x0060AC60
-static unsigned int GfxHashGetIndex(D2CmpSpriteContextStrc* pKey, unsigned int* pAux, D2CmpSpriteFileStrc* pFile, int* pValue)
+static unsigned int GfxHashGetIndex(D2GfxDataStrc* pKey, unsigned int* pAux, D2CmpSpriteFileStrc* pFile, int* pValue)
 {
     const unsigned int nValue = GfxHashGetDirectionKey(pKey, pAux, pFile);
     *pValue = nValue;
     unsigned int nHash;
-    if ((pKey->nType == 6 && (pKey->dwFlags & 2)) || pKey->nType == 3 || pKey->nType == 4)
+    if ((pKey->nUnitType == 6 && (pKey->nFlags & 2)) || pKey->nUnitType == 3 || pKey->nUnitType == 4)
     {
-        D2_ASSERT(pKey->pName, 0x2C);
-        nHash = SStrHash(pKey->pName, 1, 0) + *pValue;
+        D2_ASSERT(pKey->szName, 0x2C);
+        nHash = SStrHash(pKey->szName, 1, 0) + *pValue;
     }
     else
     {
-        nHash = pKey->dwName[4] + pKey->dwName[3] + pKey->dwName[2] + pKey->dwName[1] + pKey->dwName[0] + nValue;
+        nHash = pKey->dwWClassToken + pKey->dwModeToken + pKey->dwArmorType + pKey->dwComponentToken + pKey->dwUnitToken + nValue;
     }
     const unsigned int nShift = nHash >> 8;
     return ((nShift ^ nHash) >> 16 ^ nShift ^ nHash) & 0x1FFF;
@@ -140,33 +140,33 @@ void __stdcall sub_0054FB30_Nop()
 }
 
 // 0x0060ACE0
-D2CmpGfxHashEntryStrc* __fastcall GfxHashFind(D2CmpGfxHashStrc* pHash, D2CmpSpriteContextStrc* pKey, int* pValue, unsigned int* pAux, D2CmpSpriteFileStrc* pFile)
+D2CmpGfxHashEntryStrc* __fastcall GfxHashFind(D2CmpGfxHashStrc* pHash, D2GfxDataStrc* pKey, int* pValue, unsigned int* pAux, D2CmpSpriteFileStrc* pFile)
 {
     const unsigned int nIndex = GfxHashGetIndex(pKey, pAux, pFile, pValue);
-    const int nKey1 = pKey->dwName[0];
-    const int nKey2 = pKey->dwName[1];
-    const int nKey3 = pKey->dwName[2];
+    const int nKey1 = pKey->dwUnitToken;
+    const int nKey2 = pKey->dwComponentToken;
+    const int nKey3 = pKey->dwArmorType;
     for (D2CmpGfxHashEntryStrc* pEntry = pHash->pBuckets[nIndex]; pEntry; pEntry = pEntry->pNext)
     {
-        if (pKey->nType == 6 && (pKey->dwFlags & 2))
+        if (pKey->nUnitType == 6 && (pKey->nFlags & 2))
         {
-            if (nKey1 == pEntry->nKey1 && nKey2 == pEntry->nKey2 && nKey3 == pEntry->nKey3 && pKey->dwName[3] == pEntry->nKey4 && pKey->dwName[4] == pEntry->nKey5
+            if (nKey1 == pEntry->nKey1 && nKey2 == pEntry->nKey2 && nKey3 == pEntry->nKey3 && pKey->dwModeToken == pEntry->nKey4 && pKey->dwWClassToken == pEntry->nKey5
                 && pKey->nOverlay == pEntry->nSub && *pValue == pEntry->nValue)
             {
                 return pEntry;
             }
         }
-        else if (pKey->nType == 4 || pKey->nType == 3)
+        else if (pKey->nUnitType == 4 || pKey->nUnitType == 3)
         {
-            if (nKey1 == pEntry->nKey1 && nKey2 == pEntry->nKey2 && nKey3 == pEntry->nKey3 && pKey->dwName[3] == pEntry->nKey4 && pKey->dwName[4] == pEntry->nKey5
-                && pKey->nIndex == pEntry->nSub && *pValue == pEntry->nValue)
+            if (nKey1 == pEntry->nKey1 && nKey2 == pEntry->nKey2 && nKey3 == pEntry->nKey3 && pKey->dwModeToken == pEntry->nKey4 && pKey->dwWClassToken == pEntry->nKey5
+                && pKey->nUnitIndex == pEntry->nSub && *pValue == pEntry->nValue)
             {
                 return pEntry;
             }
         }
         else
         {
-            if (nKey1 == pEntry->nKey1 && nKey2 == pEntry->nKey2 && nKey3 == pEntry->nKey3 && pKey->dwName[3] == pEntry->nKey4 && pKey->dwName[4] == pEntry->nKey5
+            if (nKey1 == pEntry->nKey1 && nKey2 == pEntry->nKey2 && nKey3 == pEntry->nKey3 && pKey->dwModeToken == pEntry->nKey4 && pKey->dwWClassToken == pEntry->nKey5
                 && *pValue == pEntry->nValue)
             {
                 return pEntry;
@@ -177,24 +177,24 @@ D2CmpGfxHashEntryStrc* __fastcall GfxHashFind(D2CmpGfxHashStrc* pHash, D2CmpSpri
 }
 
 // 0x0060ADC0
-D2CmpGfxHashEntryStrc* __fastcall GfxHashAdd(D2PoolSystemStrc* pMemPool, D2CmpGfxHashStrc* pHash, D2CmpSpriteEntryStrc* pInfo, D2CmpSpriteContextStrc* pKey, D2CmpSpriteFileStrc* pFile)
+D2CmpGfxHashEntryStrc* __fastcall GfxHashAdd(D2PoolSystemStrc* pMemPool, D2CmpGfxHashStrc* pHash, D2CmpSpriteEntryStrc* pInfo, D2GfxDataStrc* pKey, D2CmpSpriteFileStrc* pFile)
 {
     D2CmpGfxHashEntryStrc* pEntry = (D2CmpGfxHashEntryStrc*)FOG_AllocPool(pMemPool, sizeof(D2CmpGfxHashEntryStrc), ".\\SRC\\GfxHash.cpp", 0xEF, 0);
     pEntry->pInfo = pInfo;
     pInfo = 0;
     const unsigned int nIndex = GfxHashGetIndex(pKey, (unsigned int*)&pInfo, pFile, &pEntry->nValue);
-    pEntry->nKey1 = pKey->dwName[0];
-    pEntry->nKey2 = pKey->dwName[1];
-    pEntry->nKey3 = pKey->dwName[2];
-    pEntry->nKey4 = pKey->dwName[3];
-    pEntry->nKey5 = pKey->dwName[4];
-    if (pKey->nType == 6 && (pKey->dwFlags & 2))
+    pEntry->nKey1 = pKey->dwUnitToken;
+    pEntry->nKey2 = pKey->dwComponentToken;
+    pEntry->nKey3 = pKey->dwArmorType;
+    pEntry->nKey4 = pKey->dwModeToken;
+    pEntry->nKey5 = pKey->dwWClassToken;
+    if (pKey->nUnitType == 6 && (pKey->nFlags & 2))
     {
         pEntry->nSub = pKey->nOverlay;
     }
-    else if (pKey->nType == 4 || pKey->nType == 3)
+    else if (pKey->nUnitType == 4 || pKey->nUnitType == 3)
     {
-        pEntry->nSub = pKey->nIndex;
+        pEntry->nSub = pKey->nUnitIndex;
     }
     pEntry->pPrev = 0;
     pEntry->pNext = pHash->pBuckets[nIndex];
