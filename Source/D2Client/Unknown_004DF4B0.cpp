@@ -21,6 +21,7 @@
 #include "D2ClientSound.h"
 #include "D2DrlgMaps.h"
 #include "D2ClientView.h"
+#include "D2ClientWardenModule.h"
 
 int __cdecl UI_GetPanelSlideMode(); // 0x0045AE90
 
@@ -50,12 +51,6 @@ extern int gnAmbientTick; // 0x007C8C98
 
 void __fastcall SOUNDINST_StopSound(int nHandle); // 0x004BA840
 
-struct D2ClientModuleListStrc
-{
-    void* pBase;
-    void* pUnknown04;
-    int nModuleCount;
-};
 
 extern "C" __declspec(dllimport) int __stdcall VirtualFree(void* pAddress, unsigned int nSize, unsigned int nFreeType); // 0x006CC220
 
@@ -195,21 +190,21 @@ void __fastcall sub_004E4050_Nothing(D2UnitStrc* pUnit, D2UnitStrc* pTarget)
 #include "gen/data/Source/D2Client/Unknown_004DF4B0.inc"
 
 // 0x004E06A0
-void __fastcall sub_004E06A0_FreeModules(D2ClientModuleListStrc* pList)
+WardenModule::~WardenModule()
 {
-    if (!pList->pBase)
+    if (!pImage)
         return;
-    unsigned char* pNames = (unsigned char*)pList->pBase + *(unsigned int*)((unsigned char*)pList->pBase + 0x1C);
+    WardenImportStrc* pImports = (WardenImportStrc*)((unsigned char*)pImage + ((WardenHeaderStrc*)pImage)->dwImportOffset);
     void* (__stdcall *pGetModuleHandleA)(const char*) = GetModuleHandleA;
-    while (pList->nModuleCount > 0)
+    while (nImports > 0)
     {
-        pList->nModuleCount--;
-        const char* szName = (const char*)((unsigned char*)pList->pBase + *(unsigned int*)(pNames + pList->nModuleCount * 8));
+        nImports--;
+        const char* szName = (const char*)pImage + pImports[nImports].dwNameOffset;
         FreeLibrary(pGetModuleHandleA(szName));
     }
-    VirtualFree(pList->pBase, 0, 0x8000);
-    pList->pBase = 0;
-    pList->pUnknown04 = 0;
+    VirtualFree(pImage, 0, 0x8000);
+    pImage = 0;
+    dwImageSize = 0;
 }
 
 // 0x004E0A30
