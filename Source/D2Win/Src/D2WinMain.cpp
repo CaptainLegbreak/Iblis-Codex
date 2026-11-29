@@ -93,7 +93,7 @@ int (__cdecl* gpfnQuitCallback)(); // 0x007D55EC
 
 int __stdcall WINDOW_Destroy(); // 0x004F5900
 
-extern unsigned int gdwBitMasks[]; // 0x006CE268
+extern const unsigned int gdwBitMasks[]; // 0x006CE268
 
 
 D2CelFileStrc* gpCursorCellFile; // 0x007D5594

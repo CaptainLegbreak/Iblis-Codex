@@ -53,7 +53,7 @@ extern tagPOINT gtMousePosition;                                                
 
 int __stdcall CONTROL_AppendToList(D2WinControlStrc* pControl); // 0x004F9210
 
-extern unsigned int gdwBitMasks[];                                                                          // 0x006CE268
+extern const unsigned int gdwBitMasks[];                                                                          // 0x006CE268
 
 void __stdcall CONTROL_RemoveFromList(void* pArg); // 0x004F9310
 

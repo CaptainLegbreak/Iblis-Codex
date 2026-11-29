@@ -93,7 +93,7 @@ int __fastcall D2COMP_SetMode(D2CompositeUnitStrc* pCompositeUnit, int nMode); /
 
 void __stdcall D2COMP_InitCompItems(); // 0x00506000
 
-extern unsigned int gdwBitMasks[]; // 0x006CE268
+extern const unsigned int gdwBitMasks[]; // 0x006CE268
 
 extern D2CompItemStrc gaCompItems[]; // 0x0072E1E0
 

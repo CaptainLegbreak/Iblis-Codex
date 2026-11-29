@@ -526,7 +526,7 @@ enum D2C_MonStatsTxtFlagIndices
 
 extern "C" const char gszQuestsSourceFile[]; // 0x006E0BE4
 
-extern unsigned int gdwBitMasks[]; // 0x006CE268
+extern const unsigned int gdwBitMasks[]; // 0x006CE268
 
 extern D2UnkPlrMsgStrc gaUnitModeMessages[20]; // 0x007319E8
 

@@ -48,7 +48,7 @@ typedef unsigned int size_t;
 
 extern D2DataTablesStrc* sgptDataTables;
 
-extern unsigned int gdwBitMasks[];
+extern const unsigned int gdwBitMasks[];
 
 extern unsigned int gdwInvBitMasks[];
 

@@ -42,7 +42,7 @@ extern "C" __declspec(dllimport) int __stdcall GetCharWidthA(void* hDC, unsigned
 extern "C" __declspec(dllimport) int __stdcall DeleteObject(void* hObject);
 extern "C" __declspec(dllimport) int __stdcall DeleteDC(void* hDC);
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
-extern unsigned int gdwBitMasks[]; // 0x006CE268
+extern const unsigned int gdwBitMasks[]; // 0x006CE268
 extern unsigned long gdwFontTextColor; // 0x0074C0CC
 extern unsigned long gdwRenderFlags; // 0x0096F3A8
 extern void* gapFontGlyphA_00971150[]; // 0x00971150
