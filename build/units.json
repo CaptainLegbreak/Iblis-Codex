@@ -52693,7 +52693,7 @@
     {
      "va": "0x005A6220",
      "length": 4,
-     "name": "sub_005A6220_GetField10"
+     "name": "MONSTERMODE_GetVelocityPercent"
     },
     {
      "va": "0x005A6230",
@@ -52703,7 +52703,7 @@
     {
      "va": "0x005A6250",
      "length": 4,
-     "name": "?MONSTERMODE_GetTargetTimerPtr@@YIPAHPAUD2Field14Strc@@@Z"
+     "name": "?MONSTERMODE_GetTargetTimerPtr@@YIPAHPAUD2AiParamStrc@@@Z"
     },
     {
      "va": "0x005A6260",
