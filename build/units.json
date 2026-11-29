@@ -50679,7 +50679,7 @@
     {
      "va": "0x005947E0",
      "length": 76,
-     "name": "?sub_005947E0_IsUnitGUIDInList@@YGHPAUD2Act1Quest5Strc@@HH@Z"
+     "name": "?ACT1Q5_IsUnitGUIDInList@@YGHPAUD2Act1Quest5Strc@@HH@Z"
     }
    ]
   },

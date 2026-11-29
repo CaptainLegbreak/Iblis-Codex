@@ -9613,7 +9613,7 @@ address,name,source,alias
 0x005946D0,ACT1Q4_SetA1Q4Unk0xB0,inferred,
 0x00594700,ACT1Q5_AddUnitGUID,inferred,
 0x00594740,ACT1Q5_UpdateUnitGUIDLists,d2moo,
-0x005947E0,sub_005947E0_IsUnitGUIDInList,placeholder,
+0x005947E0,ACT1Q5_IsUnitGUIDInList,inferred,
 0x00594830,ACT1Q5_UnitIterate_StatusCyclerEx,d2moo,
 0x00594890,ACT1Q5_UnitIterate_UpdateQuestStateFlags,d2moo,
 0x00594960,ACT1Q5_Callback11_ScrollMessage,d2moo,
