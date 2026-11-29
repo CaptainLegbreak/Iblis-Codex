@@ -21447,6 +21447,10 @@
      "name": "?TEXT_CalcTextOffset@@YIII@Z"
     },
     {
+     "va": "0x0049D5A0",
+     "length": 825
+    },
+    {
      "va": "0x0049D8E0",
      "length": 185,
      "name": "TEXT_DrawTextList"
@@ -23047,16 +23051,6 @@
     {
      "va": "0x0049C9C0",
      "length": 1276
-    }
-   ]
-  },
-  {
-   "file": "Source/D2Client/UI/text_0049D5A0.cpp",
-   "rank": 1,
-   "functions": [
-    {
-     "va": "0x0049D5A0",
-     "length": 825
     }
    ]
   },
