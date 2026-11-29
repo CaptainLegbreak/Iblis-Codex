@@ -395,5 +395,4 @@ int __fastcall D3DTEXTURECACHE_AllocOrEvict(D2TexPoolStrc* pPool)
 	return nId;
 }
 
-extern "C" const char gData_006FC36C[28] = ".\\Src\\d3dTextureCache.cpp"; // 0x006FC36C
-#pragma comment(linker, "/alternatename:?gszTexPoolSourceFile@@3QBDB=_gData_006FC36C")
+extern const char gszTexPoolSourceFile[28] = ".\\Src\\d3dTextureCache.cpp"; // 0x006FC36C
