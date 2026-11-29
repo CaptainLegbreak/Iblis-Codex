@@ -594,6 +594,8 @@ Note for item 3, from lane 2: in inv_0048BC10 and inv_0048DD90 (lane 4's), the g
 
 ## Merge log (newest first)
 
+- #528 (j281, 22:25 PT): lane 3 scomp-whole-3, d2client-eh-3 (**D2Client now has no per-file compiler options at all**); lane 13 data-stack-3; lane 15 pin-skilldesc, decls-deferred; lane 6 split-d2direct3d-3, files-d2glide; lane 4 item-dead-copies, roster-sound-copies-2, showitems-copy; lane 1 txt-names-3; lane 7 names-d2direct3d-2, -d2game-act1q5, -d2hell-string. Game.exe identical. **j282: lane 8 winctl-alltest alone (rebase onto #528).** Iblis-Engine #39 merged.
+
 - #527 (j280, 22:30 PT): lane 15 decls-root, -root-2, -ui, -engine-skills (its first D2Client prototypes into headers); lane 2 ob1-clean; lane 4 particle-copies, particle-views; lane 8 types-weather-2, types-d2client-d; lane 7 names-d2common-collisn, -cube, names-d2net; lane 11 diffid-d2win. Game.exe identical. Held branches: the board's j280 entry.
 
 - #526 (j279, 21:05 PT): **lane 12 round-525 alone** (one definition per function and global; bulkrename runs over D2Win, D2Client, D2Game, D2BNClient, D2Glide, D2Common; type agreement outside D2Game). Game.exe identical. linkdebt 12,382 -> **11,972** (different_identifier 4,673, type_disagreement 2,912, duplicate_data 262). Lane 12: keep the tool's runs small and per module from here, posted on the newest main each time, so they land in normal rounds. Iblis-Engine #38 merged.
