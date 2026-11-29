@@ -48131,6 +48131,11 @@
      "name": "?ACT1Q4_Callback10_PlayerLeavesGame@@YIXPAUD2QuestDataStrc@@PAUD2QuestArgStrc@@@Z"
     },
     {
+     "va": "0x00592D50",
+     "length": 203,
+     "name": "ACT1Q4_OpenPortalToTristram"
+    },
+    {
      "va": "0x00592E20",
      "length": 51,
      "name": "?ACT1Q4_Callback04_ItemPickedUp@@YIXPAUD2QuestDataStrc@@PAUD2QuestArgStrc@@@Z"
@@ -49031,11 +49036,6 @@
      "va": "0x0058BE20",
      "length": 96,
      "name": "?ACT5Q5_UnitIterate_StatusCyclerEx@@YIHPAUD2GameStrc@@PAUD2UnitStrc@@PAX@Z"
-    },
-    {
-     "va": "0x00592D50",
-     "length": 203,
-     "name": "ACT1Q4_OpenPortalToTristram"
     }
    ]
   },
