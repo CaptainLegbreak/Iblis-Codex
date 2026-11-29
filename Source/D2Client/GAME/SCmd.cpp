@@ -534,7 +534,7 @@ struct D2PacketRecord6Strc;
 
 struct D2PacketRecord13Strc;
 
-struct D2GSPacket91Strc;
+struct D2GSPacketSrv91;
 
 struct D2Packet81ArgsStrc;
 
@@ -583,22 +583,7 @@ struct D2PacketRecord13Strc
     unsigned char unk0x0C;
 };
 
-struct D2GSPacket91Strc
-{
-    unsigned short nData00;
-    unsigned short nData02;
-    unsigned short nData04;
-    unsigned short nData06;
-    unsigned short nData08;
-    unsigned short nData0A;
-    unsigned short nData0C;
-    unsigned short nData0E;
-    unsigned short nData10;
-    unsigned short nData12;
-    unsigned short f_14;
-    unsigned short nData16;
-    unsigned short nData18;
-};
+#include "D2GSPacketSrv91.h"
 
 extern "C" __declspec(dllimport) int __stdcall IsBadCodePtr(FARPROC lpfn); // 0x006CC34C
 
@@ -613,7 +598,7 @@ void __fastcall sub_004B9210(D2GSPacketSrv50* pPacket); // 0x004B9210
 
 
 
-void __fastcall NPCMENU_FlagNpcEntries(D2GSPacket91Strc* pPacket); // 0x004B3510
+void __fastcall NPCMENU_FlagNpcEntries(D2GSPacketSrv91* pPacket); // 0x004B3510
 
 void __fastcall SKILLS_ClearUnitActionState(D2PacketRecord6Strc* pPacket); // 0x004C51B0
 
@@ -2293,9 +2278,9 @@ void __fastcall SCMD_HandleStoreText(const D2GSPacketSrv5E* pPacket)
 }
 
 // 0x0045E580
-void __fastcall SCMD_HandleNpcGossipList(const D2GSPacket91Strc* pPacket)
+void __fastcall SCMD_HandleNpcGossipList(const D2GSPacketSrv91* pPacket)
 {
-    D2GSPacket91Strc tPacket = *pPacket;
+    D2GSPacketSrv91 tPacket = *pPacket;
     NPCMENU_FlagNpcEntries(&tPacket);
 }
 

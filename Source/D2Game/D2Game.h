@@ -752,12 +752,7 @@ struct D2EquipmentRefreshStateStrc
 
 typedef int (__stdcall* D2FarProcFn)();
 
-struct D2GSPacketSrv91
-{
-    unsigned char nHeader;
-    unsigned char nAct;
-    unsigned short pNPCFlags[12];
-};
+#include "D2GSPacketSrv91.h"
 
 struct D2HashKeyNoneStrc
 {
