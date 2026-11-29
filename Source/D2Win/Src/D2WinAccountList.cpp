@@ -23,7 +23,6 @@ void __fastcall D2Win_10117_DrawText(const Unicode* wszText, int nX, int nY, int
 
 int __fastcall D2Win_10127_SetFont(int nArg);                                                                      // 0x00502EF0
 
-void __fastcall sub_00526F20_ToUnicode(Unicode* pDst, const char* szSrc, int nMaxLength);                  // 0x00526F20
 
 extern const unsigned int gdwBitMasks[32];                                                                  // 0x006CE268
 
@@ -139,7 +138,7 @@ int __fastcall ACCOUNTLIST_Draw(D2WinControlStrc* pControl)
     int nCounter = 0;
     const int nBaseX = pAccountList->nImageX;
     D2WinAccountListDataStrc* pData = pAccountList->pDataList;
-    const int nBaseY = pAccountList->nImageY - pAccountList->nHeight + D2Win_10125();
+    const int nBaseY = pAccountList->nImageY - pAccountList->nHeight + FONT_GetFontHeight();
 
     for (; pData; pData = pData->pNext)
     {
@@ -149,7 +148,7 @@ int __fastcall ACCOUNTLIST_Draw(D2WinControlStrc* pControl)
             const int nY = nBaseY + 20 * (nCounter / 6);
             D2GFX_DrawBox(nX, nY - 14, nX + 28, nY, 0x55, 5);
 
-            sub_00526F20_ToUnicode(wszText, pData->szText, 256);
+            Unicode::win2Unicode(wszText, pData->szText, 256);
             D2Win_10117_DrawText(wszText, nX + 32, nY, 0, 0);
 
             if (pData == pAccountList->pSelectedDataEntry)

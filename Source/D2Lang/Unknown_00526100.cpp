@@ -129,7 +129,7 @@ int __fastcall UNICODE_UnicodeCharUtf8Length(const Unicode* pChar); // 0x005262F
 
 
 // 0x00526320
-Unicode* __fastcall sub_00526320_ToUnicode(Unicode* pDest, const char* szSource, int nLength)
+Unicode* __fastcall UNICODE_ToUnicode(Unicode* pDest, const char* szSource, int nLength)
 {
     int nDest = 0;
     const int nSourceLength = strlen(szSource);

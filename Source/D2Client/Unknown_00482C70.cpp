@@ -1263,8 +1263,8 @@ void __fastcall INV_PlayCinematic(int nIndex)
         gbCinematicPlaying = 1;
         GFXUTIL_ClearFadeTimer();
         UI_SetUIVar(0x12, 0, 0);
-// build: symbol ?D2Win_10003@* 0x004F9050
-        if (D2Win_10003())
+// build: symbol ?D2WIN_PlayCutscene@* 0x004F9050
+        if (D2WIN_PlayCutscene())
         {
             if (gbCinematicStop)
                 WINDOW_OpenSmackCutscene(szFile, nMode, 0);
@@ -1275,7 +1275,7 @@ void __fastcall INV_PlayCinematic(int nIndex)
 
         if (nIndex != 5 || !gbCinematicChain)
         {
-            D2Win_10004(D2GFX_GetResolutionMode());
+            D2WIN_EndCutscene(D2GFX_GetResolutionMode());
             UI_SetUIVar(0x12, 1, 0);
             gbCinematicPlaying = 0;
         }
@@ -1286,7 +1286,7 @@ void __fastcall INV_PlayCinematic(int nIndex)
         if (bLoaded)
             ARCHIVE_UnloadExpansionArchives();
         if (bPlayed)
-            D2Win_10004(D2GFX_GetResolutionMode());
+            D2WIN_EndCutscene(D2GFX_GetResolutionMode());
 
         PLAYER_SetCinematicExpansion(1);
         if (ARCHIVE_LoadVideoArchives((void*)sub_00460500_RunPopup, 0, 1))
@@ -1307,18 +1307,18 @@ void __fastcall INV_PlayCinematic(int nIndex)
             else
                 sprintf(szFile, "%s\\video\\%s", gszDataGlobal, szName);
 
-            if (D2Win_10003())
+            if (D2WIN_PlayCutscene())
             {
                 WINDOW_OpenSmackCutscene(szFile, nMode, (void*)sub_00477DD0);
                 INV_UpdateAuxBattleNetAddress(nIndex);
             }
         }
 
-        D2Win_10004(D2GFX_GetResolutionMode());
+        D2WIN_EndCutscene(D2GFX_GetResolutionMode());
         UI_SetUIVar(0x12, 1, 0);
         gbCinematicPlaying = 0;
         gbCinematicChain = 0;
-        D2Win_10177(4);
+        PALETTE_LoadActPalette(4);
     }
 
     MSG_SendHeaderOnly(0x48);

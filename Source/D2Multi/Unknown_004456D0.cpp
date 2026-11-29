@@ -43,7 +43,7 @@ int __stdcall sub_004456D0_SubmitCreateGame(int nArg)
     const Unicode* pPassword;
     const Unicode* pDesc;
 
-    if (!sub_004F9710_TestFlag(gpCreateButton))
+    if (!CONTROL_IsEnabled(gpCreateButton))
         return 0;
 
     pName = D2Win_10077_EDITBOX_GetText(static_cast<D2WinEditBoxStrc*>(gpCreateName));

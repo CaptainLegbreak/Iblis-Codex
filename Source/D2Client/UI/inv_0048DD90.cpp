@@ -924,7 +924,7 @@ static void __stdcall INV_AppendItemFormulaText(D2UnitStrc* pItem, D2ItemsTxt* p
     {
         int nValue = ITEMMODS_EvaluateItemFormula(pPlayer, pItem, pRecord->dwCalc[0]);
         unsigned int wszText[0x100];
-        sub_005269D0_FormatText(0x200, W(wszText), D2LANG_GetStringFromTblIndex(pRecord->wStringId), nValue);
+        UNICODE_Sprintf(0x200, W(wszText), D2LANG_GetStringFromTblIndex(pRecord->wStringId), nValue);
         Unicode::strcat(pBuffer, W(wszText));
         Unicode::strcat(pBuffer, pLineEnd);
         break;
@@ -973,7 +973,7 @@ static void __stdcall INV_AppendSocketedGemLetters(Unicode* pText, D2UnitStrc* p
                         bAny = 1;
                         Unicode::strcat(pText, D2LANG_GetStringFromTblIndex(0x501A));
                     }
-                    sub_00526320_ToUnicode(W(wszLetter), pGemsTxtRecord->szLetter, 6);
+                    UNICODE_ToUnicode(W(wszLetter), pGemsTxtRecord->szLetter, 6);
                     Unicode::strcat(pText, W(wszLetter));
                 }
             }
@@ -981,7 +981,7 @@ static void __stdcall INV_AppendSocketedGemLetters(Unicode* pText, D2UnitStrc* p
     }
     if (bAny)
     {
-        sub_00526320_ToUnicode(W(wszLetter), gszQuote, 5);
+        UNICODE_ToUnicode(W(wszLetter), gszQuote, 5);
         Unicode::strcat(pText, W(wszLetter));
         Unicode::strcat(pText, pColorEnd);
     }
@@ -1639,7 +1639,7 @@ timer_done:
 
         const int nGoldLimit = UNITS_GetStashGoldLimit(CUNIT_GetPlayerUnit());
         Unicode wszGold[100];
-        sub_005269D0_FormatText(100, wszGold, D2LANG_GetStringFromTblIndex(0xFD3), nGoldLimit);
+        UNICODE_Sprintf(100, wszGold, D2LANG_GetStringFromTblIndex(0xFD3), nGoldLimit);
         if (GAME_IsExpansion())
         {
             D2Win_10117_DrawText(wszGold, gnPanelOffsetX + 0x4E, gnScreenHeight + gnPanelOffsetY - 0x19F, 0, 0);
@@ -2155,7 +2155,7 @@ static void INV_DrawMercStats(D2UnitStrc* pUnit)
                 nLife = 1;
             }
             SStrPrintf(szText, 0x80, "%d / %d", nLife, nMaxLife);
-            sub_00526320_ToUnicode(wszText, szText, 0x80);
+            UNICODE_ToUnicode(wszText, szText, 0x80);
             if ((STATLIST_GetUnitBaseStat(pUnit, STAT_MAXHP, 0) >> 8) < nMaxLife)
             {
                 nColor = 3;
@@ -2268,7 +2268,7 @@ static void INV_DrawMercStats(D2UnitStrc* pUnit)
             }
 
             SStrPrintf(szText, 0x80, "%d-%d", nMin, nMax);
-            sub_00526320_ToUnicode(wszText, szText, 0x80);
+            UNICODE_ToUnicode(wszText, szText, 0x80);
             break;
         }
         case 0x1F:

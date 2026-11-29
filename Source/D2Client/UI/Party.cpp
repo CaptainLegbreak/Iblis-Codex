@@ -282,7 +282,7 @@ int __cdecl PARTY_IsPlayerHostileLevel()
 static void __stdcall PARTY_DrawRosterName(int nY, int nColor, int bShort, const char* szName)
 {
     Unicode wszName[100];
-    sub_00526320_ToUnicode(wszName, szName, 100);
+    UNICODE_ToUnicode(wszName, szName, 100);
     Unicode* pEnd = &wszName[99];
     char szDots[5] = "...";
     Unicode wszDots[5];
@@ -296,7 +296,7 @@ static void __stdcall PARTY_DrawRosterName(int nY, int nColor, int bShort, const
                 --pEnd;
                 *pEnd = 0;
             }
-            sub_00526320_ToUnicode(wszDots, szDots, 5);
+            UNICODE_ToUnicode(wszDots, szDots, 5);
             sub_00526700(wszName, wszDots);
         }
     }
@@ -307,7 +307,7 @@ static void __stdcall PARTY_DrawRosterName(int nY, int nColor, int bShort, const
             --pEnd;
             *pEnd = 0;
         }
-        sub_00526320_ToUnicode(wszDots, szDots, 5);
+        UNICODE_ToUnicode(wszDots, szDots, 5);
         sub_00526700(wszName, wszDots);
     }
     D2Win_10117_DrawText(wszName, gnPanelOffsetX + 0x24, nY - gnPanelOffsetY - 2, nColor, 0);
@@ -378,7 +378,7 @@ void __cdecl PARTY_DrawPlayerName()
             D2Win_10127_SetFont(0);
     }
     Unicode* wszName = (Unicode*)FOG_Alloc(sizeof(Unicode) * nLen, ".\\UI\\Party.cpp", 0x211, 0);
-    sub_00526320_ToUnicode(wszName, szName, nLen);
+    UNICODE_ToUnicode(wszName, szName, nLen);
     TEXT_DrawCenteredText(gnPanelOffsetX + 0x14, 0x1F - gnPanelOffsetY, gnPanelOffsetX + 0xBE, wszName, 0);
     D2Win_10127_SetFont(0);
     FOG_Free(wszName, ".\\UI\\Party.cpp", 0x21A, 0);
@@ -561,7 +561,7 @@ static void __stdcall PARTY_DrawRosterArea(int nY, D2PartyRowStrc* pEntry, int n
         const Unicode wLast = wszName[nLength - 1];
         char szDots[] = "....";
         Unicode wszDots[5];
-        sub_00526320_ToUnicode(wszDots, szDots, 5);
+        UNICODE_ToUnicode(wszDots, szDots, 5);
         wszDots[3] = wLast;
         const int nMax = 0x8B - D2Win_10121_GetTextWidth(wszDots);
         while (D2Win_10121_GetTextWidth(wszName) > nMax)
@@ -979,7 +979,7 @@ static void PARTY_DrawRosterTooltip(D2StoredUnitRecordStrc* pEntry)
         strcpy(szDefault, "ERROR PLAYER NAME");
         szName = szDefault;
     }
-    sub_00526320_ToUnicode(wszName, szName, 0x80);
+    UNICODE_ToUnicode(wszName, szName, 0x80);
     const int nA = ROSTER_IsPlayerHostile(pEntry);
     const int nB = ROSTER_PlayerAllowsLoot(pEntry);
     const int nC = ROSTER_IsHostileToPlayer(pEntry);
@@ -997,9 +997,9 @@ static void PARTY_DrawRosterTooltip(D2StoredUnitRecordStrc* pEntry)
     else
     {
         if (bE)
-            sub_005269D0_FormatText(0x80, wszLine1, D2LANG_GetStringFromTblIndex(gawRosterHostileMale[nA][nC]), wszName);
+            UNICODE_Sprintf(0x80, wszLine1, D2LANG_GetStringFromTblIndex(gawRosterHostileMale[nA][nC]), wszName);
         else
-            sub_005269D0_FormatText(0x80, wszLine1, D2LANG_GetStringFromTblIndex(gawRosterHostileFemale[nA][nC]), wszName);
+            UNICODE_Sprintf(0x80, wszLine1, D2LANG_GetStringFromTblIndex(gawRosterHostileFemale[nA][nC]), wszName);
     }
     if (WINMAIN_IsHardcore())
     {
@@ -1016,9 +1016,9 @@ static void PARTY_DrawRosterTooltip(D2StoredUnitRecordStrc* pEntry)
         else
         {
             if (ROSTER_IsMaleClass(pEntry))
-                sub_005269D0_FormatText(0x80, wszLine2, D2LANG_GetStringFromTblIndex(gawRosterLootMale[nB][nD]), wszName);
+                UNICODE_Sprintf(0x80, wszLine2, D2LANG_GetStringFromTblIndex(gawRosterLootMale[nB][nD]), wszName);
             else
-                sub_005269D0_FormatText(0x80, wszLine2, D2LANG_GetStringFromTblIndex(gawRosterLootFemale[nB][nD]), wszName);
+                UNICODE_Sprintf(0x80, wszLine2, D2LANG_GetStringFromTblIndex(gawRosterLootFemale[nB][nD]), wszName);
         }
     }
     if (nA)

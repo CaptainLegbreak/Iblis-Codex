@@ -31139,7 +31139,7 @@
     {
      "va": "0x004F8FE0",
      "length": 77,
-     "name": "?D2Win_10015@@YIHXZ"
+     "name": "?D2WIN_Init@@YIHXZ"
     },
     {
      "va": "0x004F9030",
@@ -31149,17 +31149,17 @@
     {
      "va": "0x004F9050",
      "length": 15,
-     "name": "?D2Win_10003@@YAHXZ"
+     "name": "?D2WIN_PlayCutscene@@YAHXZ"
     },
     {
      "va": "0x004F9060",
      "length": 59,
-     "name": "D2Win_10004"
+     "name": "D2WIN_EndCutscene"
     },
     {
      "va": "0x004F90A0",
      "length": 140,
-     "name": "D2Win_10005"
+     "name": "D2WIN_SetResolution"
     },
     {
      "va": "0x004F9130",
@@ -31348,7 +31348,7 @@
     {
      "va": "0x004FA410",
      "length": 15,
-     "name": "D2Win_10029"
+     "name": "D2WIN_SetDrawCursor"
     },
     {
      "va": "0x004FA420",
@@ -31368,7 +31368,7 @@
     {
      "va": "0x004FA470",
      "length": 29,
-     "name": "D2Win_10033"
+     "name": "CONTROL_SetActiveList"
     },
     {
      "va": "0x004FA490",
@@ -31398,7 +31398,7 @@
     {
      "va": "0x004FA550",
      "length": 50,
-     "name": "?D2Win_10016@@YIHXZ"
+     "name": "?D2WIN_Shutdown@@YIHXZ"
     },
     {
      "va": "0x004FA590",
@@ -31554,12 +31554,12 @@
     {
      "va": "0x004FB480",
      "length": 128,
-     "name": "?D2Win_10177@@YIHE@Z"
+     "name": "?PALETTE_LoadActPalette@@YIHE@Z"
     },
     {
      "va": "0x004FB500",
      "length": 136,
-     "name": "?D2Win_10028@@YGHPBD0@Z"
+     "name": "?PALETTE_LoadPalettes@@YGHPBD0@Z"
     },
     {
      "va": "0x004FB590",
@@ -31574,12 +31574,12 @@
     {
      "va": "0x004FB6A0",
      "length": 158,
-     "name": "?D2Win_10047@@YIHPAUD2WinTextBoxStrc@@@Z"
+     "name": "?TEXTBOX_ClearLines@@YIHPAUD2WinTextBoxStrc@@@Z"
     },
     {
      "va": "0x004FB740",
      "length": 74,
-     "name": "D2Win_10062"
+     "name": "TEXTBOX_SetLineGaps"
     },
     {
      "va": "0x004FB790",
@@ -31599,7 +31599,7 @@
     {
      "va": "0x004FB950",
      "length": 51,
-     "name": "?D2Win_10054@@YIHPAUD2WinTextBoxStrc@@@Z"
+     "name": "?TEXTBOX_GetCurrentLine@@YIHPAUD2WinTextBoxStrc@@@Z"
     },
     {
      "va": "0x004FB990",
@@ -31614,12 +31614,12 @@
     {
      "va": "0x004FBA30",
      "length": 116,
-     "name": "?D2Win_10053@@YIHPAUD2WinTextBoxStrc@@H@Z"
+     "name": "?TEXTBOX_SetCurrentLine@@YIHPAUD2WinTextBoxStrc@@H@Z"
     },
     {
      "va": "0x004FBAB0",
      "length": 117,
-     "name": "?D2Win_10055@@YIHPAUD2WinTextBoxStrc@@@Z"
+     "name": "?TEXTBOX_GetVisibleLineCount@@YIHPAUD2WinTextBoxStrc@@@Z"
     },
     {
      "va": "0x004FBB30",
@@ -31765,22 +31765,22 @@
     {
      "va": "0x004FCF80",
      "length": 104,
-     "name": "?D2Win_10045@@YIXPAUD2WinControlStrc@@PBD@Z"
+     "name": "?TEXTBOX_AddAnsiText@@YIXPAUD2WinControlStrc@@PBD@Z"
     },
     {
      "va": "0x004FCFF0",
      "length": 108,
-     "name": "?D2Win_10046@@YIXPAUD2WinControlStrc@@PBDH@Z"
+     "name": "?TEXTBOX_AddUtf8TextColored@@YIXPAUD2WinControlStrc@@PBDH@Z"
     },
     {
      "va": "0x004FD060",
      "length": 12,
-     "name": "?D2Win_10044@@YIXPAUD2WinControlStrc@@PBUUnicode@@@Z"
+     "name": "?TEXTBOX_AddText@@YIXPAUD2WinControlStrc@@PBUUnicode@@@Z"
     },
     {
      "va": "0x004FFE10",
      "length": 63,
-     "name": "?D2Win_10076@@YIHPAUD2WinControlStrc@@PBD@Z"
+     "name": "?EDITBOX_SetAnsiText@@YIHPAUD2WinControlStrc@@PBD@Z"
     }
    ]
   },
@@ -31952,7 +31952,7 @@
     {
      "va": "0x004FDD00",
      "length": 70,
-     "name": "?D2Win_10082@@YIHPAUD2WinEditBoxStrc@@@Z"
+     "name": "?EDITBOX_SelectAll@@YIHPAUD2WinEditBoxStrc@@@Z"
     },
     {
      "va": "0x004FDD50",
@@ -32016,7 +32016,7 @@
     {
      "va": "0x004FEAE0",
      "length": 1392,
-     "name": "?D2Win_10074@@YIHPAUD2WinEditBoxStrc@@D@Z"
+     "name": "?EDITBOX_HandleChar@@YIHPAUD2WinEditBoxStrc@@D@Z"
     },
     {
      "va": "0x004FF050",
@@ -32060,12 +32060,12 @@
     {
      "va": "0x00500310",
      "length": 37,
-     "name": "@D2Win_10106@4"
+     "name": "@IMAGE_GetAnimType@4"
     },
     {
      "va": "0x00500340",
      "length": 95,
-     "name": "?D2Win_10104@@YIHPAUD2WinAnimImageStrc@@@Z"
+     "name": "?IMAGE_StartAnim@@YIHPAUD2WinAnimImageStrc@@@Z"
     },
     {
      "va": "0x005003A0",
@@ -32209,7 +32209,7 @@
     {
      "va": "0x005015F0",
      "length": 88,
-     "name": "?D2Win_10116@@YGXXZ"
+     "name": "?FONT_UnloadFonts@@YGXXZ"
     },
     {
      "va": "0x00501650",
@@ -32224,12 +32224,12 @@
     {
      "va": "0x00501730",
      "length": 146,
-     "name": "?D2Win_10123@@YIHPBUUnicode@@H@Z"
+     "name": "?FONT_GetPartialTextWidthNoColor@@YIHPBUUnicode@@H@Z"
     },
     {
      "va": "0x005017D0",
      "length": 71,
-     "name": "D2Win_10122"
+     "name": "FONT_GetPartialTextWidth"
     },
     {
      "va": "0x00501820",
@@ -32253,7 +32253,7 @@
     {
      "va": "0x00501A40",
      "length": 20,
-     "name": "?D2Win_10125@@YGHXZ"
+     "name": "?FONT_GetFontHeight@@YGHXZ"
     },
     {
      "va": "0x00501A60",
@@ -32312,7 +32312,7 @@
     {
      "va": "0x00502480",
      "length": 155,
-     "name": "?D2Win_10133@@YIXPBUUnicode@@HHHHH@Z"
+     "name": "?FONT_DrawHighlightedText@@YIXPBUUnicode@@HHHHH@Z"
     },
     {
      "va": "0x00502520",
@@ -32322,7 +32322,7 @@
     {
      "va": "0x00502550",
      "length": 105,
-     "name": "?D2Win_10128@@YIIE@Z"
+     "name": "?FONT_IsCharValid@@YIIE@Z"
     },
     {
      "va": "0x005025C0",
@@ -32341,7 +32341,7 @@
     {
      "va": "0x005028A0",
      "length": 58,
-     "name": "?D2Win_10200@@YIXPAUD2TextLineStrc@@@Z"
+     "name": "?FONT_FreeSplitText@@YIXPAUD2TextLineStrc@@@Z"
     },
     {
      "va": "0x005028E0",
@@ -32517,12 +32517,12 @@
     {
      "va": "0x00504270",
      "length": 121,
-     "name": "D2Win_10154"
+     "name": "D2COMP_SetCharInfo"
     },
     {
      "va": "0x005042F0",
      "length": 118,
-     "name": "?D2Win_10143@@YIHPAUD2CompositeUnitStrc@@H@Z"
+     "name": "?D2COMP_SetMode@@YIHPAUD2CompositeUnitStrc@@H@Z"
     },
     {
      "va": "0x00504370",
@@ -32575,7 +32575,7 @@
     {
      "va": "0x00504D30",
      "length": 45,
-     "name": "D2Win_10159"
+     "name": "D2COMP_SetSquelchCelFiles"
     },
     {
      "va": "0x00504D60",
@@ -32585,12 +32585,12 @@
     {
      "va": "0x00504F80",
      "length": 374,
-     "name": "?D2Win_10145@@YGXPAUD2CompositeUnitStrc@@IIPAEPBE@Z"
+     "name": "?D2COMP_BuildGfxInfo@@YGXPAUD2CompositeUnitStrc@@IIPAEPBE@Z"
     },
     {
      "va": "0x00505100",
      "length": 68,
-     "name": "?D2Win_10146@@YGXXZ"
+     "name": "?D2COMP_FreeAllCompositeUnits@@YGXXZ"
     },
     {
      "va": "0x00505150",
@@ -32600,52 +32600,52 @@
     {
      "va": "0x00505160",
      "length": 51,
-     "name": "D2Win_10148"
+     "name": "D2COMP_GetNextCompositeUnit"
     },
     {
      "va": "0x005051A0",
      "length": 89,
-     "name": "D2Win_10149"
+     "name": "D2COMP_SetDirection"
     },
     {
      "va": "0x00505200",
      "length": 48,
-     "name": "D2Win_10150"
+     "name": "D2COMP_GetDirectionCount"
     },
     {
      "va": "0x00505230",
      "length": 48,
-     "name": "?D2Win_10169@@YGHPAUD2CompositeUnitStrc@@@Z"
+     "name": "?D2COMP_GetFrameCount@@YGHPAUD2CompositeUnitStrc@@@Z"
     },
     {
      "va": "0x00505260",
      "length": 75,
-     "name": "?D2Win_10151@@YGXPAUD2CompositeUnitStrc@@H@Z"
+     "name": "?D2COMP_SetFrame@@YGXPAUD2CompositeUnitStrc@@H@Z"
     },
     {
      "va": "0x005052B0",
      "length": 51,
-     "name": "D2Win_10152"
+     "name": "D2COMP_SetX"
     },
     {
      "va": "0x005052F0",
      "length": 51,
-     "name": "D2Win_10153"
+     "name": "D2COMP_SetY"
     },
     {
      "va": "0x00505330",
      "length": 47,
-     "name": "D2Win_10155"
+     "name": "D2COMP_GetFlags"
     },
     {
      "va": "0x00505360",
      "length": 50,
-     "name": "D2Win_10156"
+     "name": "D2COMP_SetFlags"
     },
     {
      "va": "0x005053A0",
      "length": 203,
-     "name": "?D2Win_10158@@YGXPAUD2CompositeUnitStrc@@EEE@Z"
+     "name": "?D2COMP_SetEmblem@@YGXPAUD2CompositeUnitStrc@@EEE@Z"
     },
     {
      "va": "0x00505470",
@@ -32655,7 +32655,7 @@
     {
      "va": "0x00505550",
      "length": 120,
-     "name": "?D2Win_10157@@YAXXZ"
+     "name": "?D2COMP_LoadItemPalettes@@YAXXZ"
     },
     {
      "va": "0x005055D0",
@@ -32685,7 +32685,7 @@
     {
      "va": "0x005068A0",
      "length": 103,
-     "name": "D2Win_10161"
+     "name": "D2COMP_GetCharTitle"
     },
     {
      "va": "0x00506910",
@@ -32716,7 +32716,7 @@
     {
      "va": "0x00506A80",
      "length": 11,
-     "name": "?D2Win_10184@@YGXXZ"
+     "name": "?SMACK_SetKeepFile@@YGXXZ"
     },
     {
      "va": "0x00506A90",
@@ -32772,7 +32772,7 @@
     {
      "va": "0x00506EC0",
      "length": 314,
-     "name": "D2Win_10137"
+     "name": "LIST_AddItem"
     },
     {
      "va": "0x00507000",
@@ -32827,7 +32827,7 @@
     {
      "va": "0x005077F0",
      "length": 85,
-     "name": "?D2Win_10138@@YIXPAUD2WinListStrc@@PBDP6GHPAUSMSGHANDLER_PARAMS@@@ZDHHH@Z"
+     "name": "?LIST_AddItemA@@YIXPAUD2WinListStrc@@PBDP6GHPAUSMSGHANDLER_PARAMS@@@ZDHHH@Z"
     }
    ]
   },
@@ -32919,12 +32919,12 @@
     {
      "va": "0x005080C0",
      "length": 40,
-     "name": "@D2Win_10202@8"
+     "name": "@SCROLLBAR_SetPageStep@8"
     },
     {
      "va": "0x005080F0",
      "length": 40,
-     "name": "@D2Win_10201@4"
+     "name": "@SCROLLBAR_GetPageStep@4"
     },
     {
      "va": "0x00508120",
@@ -34380,7 +34380,7 @@
     {
      "va": "0x005148F0",
      "length": 39,
-     "name": "?D2SOUND_10034@@YIXH@Z"
+     "name": "?D2SOUND_SetStreamChannelValue@@YIXH@Z"
     },
     {
      "va": "0x00514920",

@@ -403,7 +403,7 @@ int __cdecl D2GFX_CheckUnitPerspective(); // 0x004F5170
 int __cdecl D2GFX_IsHardwareRenderMode(); // 0x004F51C0
 int __cdecl sub_004F51D0_IsPerspective(); // 0x004F51D0
 int __cdecl SCALE_GetFactor(); // 0x004F65E0
-int __cdecl D2Win_10003(); // 0x004F9050
+int __cdecl D2WIN_PlayCutscene(); // 0x004F9050
 struct D2DirectSoundStrc;
 D2DirectSoundStrc* __cdecl D2SOUND_GetDirectSound(); // 0x00513B50
 int __cdecl D2SOUND_IsPositionalSoundEnabled(); // 0x00513B60
@@ -464,7 +464,7 @@ int __fastcall GFXUTIL_InitUnitCelContext(D2GfxDataStrc* pToken, D2UnitStrc* pUn
 int __fastcall GFXUTIL_GetComponentsMaxHeight(D2UnitStrc* pUnit, D2GfxLayerHeaderStrc* pHeader, unsigned char* pLayers, int* pOut, int nDirection, int nFrame); // 0x004DBD30
 int __fastcall sub_004E4120(int nRange); // 0x004E4120
 int __fastcall sub_004F2260_GetSkillCount(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel); // 0x004F2260
-int __fastcall sub_004F9710_TestFlag(D2WinControlStrc* pControl); // 0x004F9710
+int __fastcall CONTROL_IsEnabled(D2WinControlStrc* pControl); // 0x004F9710
 int __fastcall D2Win_10127_SetFont(int nFont); // 0x00502EF0
 int __cdecl D2SOUND_IsEaxEnabled(); // 0x00513B70
 int __fastcall sub_00514C90_GetSoundMode(); // 0x00514C90
@@ -483,7 +483,7 @@ int __stdcall D2GFX_GammaCanBeControlled(); // 0x004F5260
 int __stdcall D2GFX_HardwareAcceleratedRenderMode(); // 0x004F6270
 int __stdcall D2GFX_SetGamma(int nGamma); // 0x004F5230
 int __stdcall D2GFX_StartDraw(int bClear, unsigned char nRed, unsigned char nGreen, unsigned char nBlue); // 0x004F60F0
-int __stdcall D2Win_10125(); // 0x00501A40
+int __stdcall FONT_GetFontHeight(); // 0x00501A40
 int __stdcall DATATBLS_CalculateMonsterStatsByLevel(int nMonsterId, int nGameType, int nDifficulty, int nLevel, short nFlags, D2MonStatsInitStrc* pMonStatsInit); // 0x006538A0
 int __stdcall DATATBLS_GetLevelThreshold(int nClass, int nLevel); // 0x00611800
 int __stdcall DATATBLS_GetMaxLevel(int nClass); // 0x00611830
@@ -691,8 +691,8 @@ void __stdcall GAME_CloseAllGames(); // 0x0052E9C0
 void __cdecl LOG_11100(int nThreadId, int nLogLevel, int nComponent, int nSubsystem, const char* szContext, int nSequence, const char* szFormat, ...); // 0x006248E0
 void __fastcall ARCHIVE_CloseFile(void* hArchive, void* hFile); // 0x00516E84
 void __fastcall ARCHIVE_ReadFileToBuffer(void* hArchive, void* hFile, void* pBuffer, unsigned int dwBytesToRead); // 0x00516F85
-void __fastcall D2SOUND_10034(int nArg); // 0x005148F0
-void __fastcall D2Win_10045(D2WinControlStrc* pControl, const char* szText); // 0x004FCF80
+void __fastcall D2SOUND_SetStreamChannelValue(int nArg); // 0x005148F0
+void __fastcall TEXTBOX_AddAnsiText(D2WinControlStrc* pControl, const char* szText); // 0x004FCF80
 void __fastcall FOG_GetInstallPath(char* szPath, int nBufferSize); // 0x00406BA0
 int __fastcall FOG_FCloseFile(void* pArg); // 0x004068F0
 void __fastcall FOG_AsyncDataFree(AsyncData* ptAsyncData); // 0x0040AB00
@@ -760,13 +760,13 @@ void __fastcall GFXUTIL_SetGfxEntryByte(D2UnitStrc* pUnit, int nIndex, unsigned 
 void __fastcall sub_004DC7B0(D2UnitStrc* pUnit, unsigned int nColor, int nArg); // 0x004DC7B0
 void __fastcall GFXUTIL_ApplySoundEnviron(int nEnvironId); // 0x004DF6C0
 void __fastcall sub_004DF7B0(void* pStream); // 0x004DF7B0
-void __fastcall sub_004F9740_SetControlState(D2WinControlStrc* pControl, int bSet); // 0x004F9740
+void __fastcall CONTROL_SetVisible(D2WinControlStrc* pControl, int bSet); // 0x004F9740
 void __stdcall D2Win_10179_UpdatePaletteFlash(); // 0x004FB0D0
 void __fastcall D2Win_10176_StartPaletteFlash(int bActive); // 0x004FB130
 void __fastcall sub_004FB480_SetActA(unsigned char nAct); // 0x004FB480
-void __fastcall sub_004FCF80_SetTextA(D2WinControlStrc* pControl, const char* szText); // 0x004FCF80
-void __fastcall D2Win_10200(D2SplittedTextStrc* pLines); // 0x005028A0
-void __fastcall D2SOUND_10034(int nValue); // 0x005148F0
+void __fastcall TEXTBOX_AddAnsiText(D2WinControlStrc* pControl, const char* szText); // 0x004FCF80
+void __fastcall FONT_FreeSplitText(D2SplittedTextStrc* pLines); // 0x005028A0
+void __fastcall D2SOUND_SetStreamChannelValue(int nValue); // 0x005148F0
 void __fastcall D2SOUNDSMP_SetMasterVolume(int nVolume); // 0x00515CE0
 void __fastcall D2SOUNDSMP_StopSound(D2SoundStrc* pSound); // 0x00515EE0
 void __fastcall sub_005179A4_VirtualFree(void* pMemory); // 0x005179A4
@@ -790,8 +790,8 @@ void __stdcall D2Common_10235_PATH_UpdateRiderPath(D2UnitStrc* pRiderUnit, D2Uni
 void __stdcall D2GFX_ClearScreen(int bPartial); // 0x004F63B0
 void __stdcall D2GFX_DrawBoxAlpha(int nXStart, int nYStart, int nXEnd, int nYEnd, unsigned int dwColor, unsigned char nAlpha); // 0x004F6340
 void __stdcall D2GFX_UtilDiamond(tagRECT* pRect, unsigned char nPaletteIndex); // 0x004F6280
-void __stdcall D2Win_10004(int nResolution); // 0x004F9060
-void __stdcall D2Win_10029(int bDrawCursor); // 0x004FA410
+void __stdcall D2WIN_EndCutscene(int nResolution); // 0x004F9060
+void __stdcall D2WIN_SetDrawCursor(int bDrawCursor); // 0x004FA410
 void __stdcall D2Win_10030_CONTROL_ToggleFourthFlag(D2WinControlStrc* pControl, int bSet); // 0x004FA420
 void __stdcall DATATBLS_ComputeSequenceAnimation(D2AnimSeqTxt* pMonSeqTxt, int nTargetFramePoint, int nCurrentFramePoint, int* pMode, int* pFrame, int* pDirection, int* pEvent); // 0x00663410
 void __stdcall DUNGEON_ClientToGameSubtileCoords(int* pX, int* pY); // 0x00643510

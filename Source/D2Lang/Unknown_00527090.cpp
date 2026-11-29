@@ -126,7 +126,7 @@ void __fastcall sub_005272B0_FormatText(Unicode* pDst, const Unicode* pOwner, co
     if (nItemLength + nOwnerLength + 5 > nMaxLength)
     {
         if (nItemLength < nMaxLength)
-            sub_005267E0(pDst, pItem);
+            Unicode::strcpy(pDst, pItem);
         return;
     }
 
@@ -136,7 +136,7 @@ void __fastcall sub_005272B0_FormatText(Unicode* pDst, const Unicode* pOwner, co
     {
     case 0:
     case 12:
-        sub_005267E0(pDst, pOwner);
+        Unicode::strcpy(pDst, pOwner);
         if (UNICODE_EndsWithCharOf("s", pOwner))
             strcpy(szSuffix, "' ");
         else
@@ -147,7 +147,7 @@ void __fastcall sub_005272B0_FormatText(Unicode* pDst, const Unicode* pOwner, co
         break;
 
     case 1:
-        sub_005267E0(pDst, pItem);
+        Unicode::strcpy(pDst, pItem);
         strcpy(szSuffix, " de ");
         Unicode::win2Unicode((Unicode*)wszSuffix, szSuffix, strlen(szSuffix));
         Unicode::strcat(pDst, (Unicode*)wszSuffix);
@@ -155,7 +155,7 @@ void __fastcall sub_005272B0_FormatText(Unicode* pDst, const Unicode* pOwner, co
         break;
 
     case 2:
-        sub_005267E0(pDst, pOwner);
+        Unicode::strcpy(pDst, pOwner);
         if (UNICODE_EndsWithCharOf("sz", pOwner))
             strcpy(szSuffix, "' ");
         else
@@ -166,7 +166,7 @@ void __fastcall sub_005272B0_FormatText(Unicode* pDst, const Unicode* pOwner, co
         break;
 
     case 3:
-        sub_005267E0(pDst, pItem);
+        Unicode::strcpy(pDst, pItem);
         if (((const D2LangCharSetStrc*)"aeiou")->ContainsChar(pOwner))
             strcpy(szSuffix, " d'");
         else
@@ -177,7 +177,7 @@ void __fastcall sub_005272B0_FormatText(Unicode* pDst, const Unicode* pOwner, co
         break;
 
     case 5:
-        sub_005267E0(pDst, pItem);
+        Unicode::strcpy(pDst, pItem);
         strcpy(szSuffix, " di ");
         Unicode::win2Unicode((Unicode*)wszSuffix, szSuffix, strlen(szSuffix));
         Unicode::strcat(pDst, (Unicode*)wszSuffix);
@@ -188,7 +188,7 @@ void __fastcall sub_005272B0_FormatText(Unicode* pDst, const Unicode* pOwner, co
     {
         UnicodeChar wszChar[2];
         char szChar[2];
-        sub_005267E0(pDst, pItem);
+        Unicode::strcpy(pDst, pItem);
         strcpy(szChar, "(");
         Unicode::win2Unicode((Unicode*)wszChar, szChar, 2);
         Unicode::strcat(pDst, (Unicode*)wszChar);
@@ -208,7 +208,7 @@ void __fastcall sub_005272B0_FormatText(Unicode* pDst, const Unicode* pOwner, co
         char szChar[2];
         strcpy(szChar, "(");
         win2UnicodeInline((Unicode*)wszChar, szChar, 2);
-        sub_005267E0(pDst, (Unicode*)wszChar);
+        Unicode::strcpy(pDst, (Unicode*)wszChar);
         Unicode::strcat(pDst, pOwner);
         strcpy(szChar, ")");
         win2UnicodeInline((Unicode*)wszChar, szChar, 2);

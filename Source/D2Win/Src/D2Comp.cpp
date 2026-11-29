@@ -89,7 +89,7 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(); // 0x00
 
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
 
-int __fastcall D2Win_10143(D2CompositeUnitStrc* pCompositeUnit, int nMode); // 0x005042F0
+int __fastcall D2COMP_SetMode(D2CompositeUnitStrc* pCompositeUnit, int nMode); // 0x005042F0
 
 void __stdcall D2COMP_InitCompItems(); // 0x00506000
 
@@ -123,7 +123,7 @@ extern "C" char* __cdecl strcat(char* szDest, const char* szSource);
 
 extern "C" unsigned int __cdecl strlen(const char* szString);
 
-int __fastcall D2Win_10122(const Unicode* wszText, int nTextLength); // 0x005017D0
+int __fastcall FONT_GetPartialTextWidth(const Unicode* wszText, int nTextLength); // 0x005017D0
 
 void __fastcall sub_00526F20_ToUnicode(Unicode* pDst, const char* szSrc, int nMaxLength); // 0x00526F20
 
@@ -407,7 +407,7 @@ static D2CofNodeStrc* __stdcall D2COMP_GetCofNode(unsigned int nClass, const cha
 
 static D2CofDataStrc* __stdcall D2COMP_GetCofData(D2GfxInfoStrc* pGfxInfo, unsigned int nClass, unsigned int nMode, unsigned int dwWeaponClass); // 0x00503640
 
-void __stdcall D2Win_10145(D2CompositeUnitStrc* pCompositeUnit, unsigned int nUnitIndex, unsigned int nMode, unsigned char* pComponents, const unsigned char* pComponentColors); // 0x00504F80
+void __stdcall D2COMP_BuildGfxInfo(D2CompositeUnitStrc* pCompositeUnit, unsigned int nUnitIndex, unsigned int nMode, unsigned char* pComponents, const unsigned char* pComponentColors); // 0x00504F80
 
 D2CompositeUnitStrc* __stdcall D2COMP_CreateCompositeUnit(unsigned int nUnitIndex, unsigned int nMode, unsigned char* pComponents, const unsigned char* pComponentColors); // 0x005066C0
 
@@ -1012,7 +1012,7 @@ int __stdcall D2COMP_TruncateTextToWidth(Unicode* wszText, int nMaxWidth)
     int bTruncated = 0;
     while (nCount < nLength)
     {
-        if (D2Win_10122(wszText, nCount + 1) >= nMaxWidth)
+        if (FONT_GetPartialTextWidth(wszText, nCount + 1) >= nMaxWidth)
         {
             bTruncated = 1;
             break;
@@ -1167,7 +1167,7 @@ void __stdcall D2Win_10142_CompUnitDestroy(D2CompositeUnitStrc* pCompositeUnit, 
 }
 
 // 0x00504270
-void __stdcall D2Win_10154(D2CompositeUnitStrc* hCompositeUnit, const Unicode* pAccountName, const Unicode* pCharName, const Unicode* pGuildTag, const Unicode* pRealmName, int nCharLevel, int dwProductCode)
+void __stdcall D2COMP_SetCharInfo(D2CompositeUnitStrc* hCompositeUnit, const Unicode* pAccountName, const Unicode* pCharName, const Unicode* pGuildTag, const Unicode* pRealmName, int nCharLevel, int dwProductCode)
 {
     D2_ASSERT(hCompositeUnit, 0x8A8);
     sub_005267E0((Unicode*)hCompositeUnit->wszAccountName, pAccountName);
@@ -1191,7 +1191,7 @@ static inline int sub_D2Win_10143_ApplyCof(D2CompositeUnitStrc* pCompositeUnit, 
 }
 
 // 0x005042F0
-int __fastcall D2Win_10143(D2CompositeUnitStrc* pCompositeUnit, int nMode)
+int __fastcall D2COMP_SetMode(D2CompositeUnitStrc* pCompositeUnit, int nMode)
 {
     D2_ASSERT(pCompositeUnit, 0x8BF);
     for (D2CofInfoStrc* pCofInfo = pCompositeUnit->pGfxInfo->pCofInfo; pCofInfo; pCofInfo = pCofInfo->pNext)
@@ -1553,7 +1553,7 @@ static int __stdcall D2COMP_GetWeaponClass(unsigned int nUnitIndex, const unsign
 }
 
 // 0x00504D30
-void __stdcall D2Win_10159(D2CelFileStrc* pSquelchCelFile, D2CelFileStrc* pSelectedCelFile)
+void __stdcall D2COMP_SetSquelchCelFiles(D2CelFileStrc* pSquelchCelFile, D2CelFileStrc* pSelectedCelFile)
 {
     ghSquelchCelFile = pSquelchCelFile;
     gnSquelchCelFileFrameCount = CelFileGetCelsPerDirection(pSquelchCelFile);
@@ -1602,7 +1602,7 @@ static void D2COMP_FixComponent(int nComponent, unsigned char* pComponent)
 }
 
 // 0x00504F80
-void __stdcall D2Win_10145(D2CompositeUnitStrc* pCompositeUnit, unsigned int nUnitIndex, unsigned int nMode, unsigned char* pComponents, const unsigned char* pComponentColors)
+void __stdcall D2COMP_BuildGfxInfo(D2CompositeUnitStrc* pCompositeUnit, unsigned int nUnitIndex, unsigned int nMode, unsigned char* pComponents, const unsigned char* pComponentColors)
 {
     D2_ASSERT(pCompositeUnit, 0xCDD);
 
@@ -1663,12 +1663,12 @@ void __stdcall D2Win_10145(D2CompositeUnitStrc* pCompositeUnit, unsigned int nUn
 
     if (D2COMP_ValidateAndLoadCOFForUnit(pCompositeUnit))
     {
-        D2Win_10143(pCompositeUnit, nMode);
+        D2COMP_SetMode(pCompositeUnit, nMode);
     }
 }
 
 // 0x00505100
-void __stdcall D2Win_10146()
+void __stdcall D2COMP_FreeAllCompositeUnits()
 {
     D2CompositeUnitStrc* pCompositeUnit = gpCompositeUnitList;
     while (pCompositeUnit)
@@ -1690,14 +1690,14 @@ int __cdecl D2COMP_GetFirstCompositeUnit()
 }
 
 // 0x00505160
-D2CompositeUnitStrc* __stdcall D2Win_10148(D2CompositeUnitStrc* ptUnit)
+D2CompositeUnitStrc* __stdcall D2COMP_GetNextCompositeUnit(D2CompositeUnitStrc* ptUnit)
 {
     D2_ASSERT(ptUnit, 0xD4C);
     return ptUnit->pNext;
 }
 
 // 0x005051A0
-void __stdcall D2Win_10149(D2CompositeUnitStrc* ptUnit, unsigned char nValue)
+void __stdcall D2COMP_SetDirection(D2CompositeUnitStrc* ptUnit, unsigned char nValue)
 {
     D2_ASSERT(ptUnit, 0xD57);
     const int nLow = nValue > 0 ? nValue : 0;
@@ -1705,21 +1705,21 @@ void __stdcall D2Win_10149(D2CompositeUnitStrc* ptUnit, unsigned char nValue)
 }
 
 // 0x00505200
-unsigned char __stdcall D2Win_10150(D2CompositeUnitStrc* ptUnit)
+unsigned char __stdcall D2COMP_GetDirectionCount(D2CompositeUnitStrc* ptUnit)
 {
     D2_ASSERT(ptUnit, 0xD61);
     return ptUnit->nDirections;
 }
 
 // 0x00505230
-int __stdcall D2Win_10169(D2CompositeUnitStrc* ptUnit)
+int __stdcall D2COMP_GetFrameCount(D2CompositeUnitStrc* ptUnit)
 {
     D2_ASSERT(ptUnit, 0xD6B);
     return ptUnit->nFrameCount;
 }
 
 // 0x00505260
-void __stdcall D2Win_10151(D2CompositeUnitStrc* ptUnit, int nFrame)
+void __stdcall D2COMP_SetFrame(D2CompositeUnitStrc* ptUnit, int nFrame)
 {
     D2_ASSERT(ptUnit, 0xD76);
     const int nValue = nFrame > 0 ? nFrame : 0;
@@ -1728,35 +1728,35 @@ void __stdcall D2Win_10151(D2CompositeUnitStrc* ptUnit, int nFrame)
 }
 
 // 0x005052B0
-void __stdcall D2Win_10152(D2CompositeUnitStrc* ptUnit, int nX)
+void __stdcall D2COMP_SetX(D2CompositeUnitStrc* ptUnit, int nX)
 {
     D2_ASSERT(ptUnit, 0xD81);
     ptUnit->nX = nX;
 }
 
 // 0x005052F0
-void __stdcall D2Win_10153(D2CompositeUnitStrc* ptUnit, int nY)
+void __stdcall D2COMP_SetY(D2CompositeUnitStrc* ptUnit, int nY)
 {
     D2_ASSERT(ptUnit, 0xD8C);
     ptUnit->nY = nY;
 }
 
 // 0x00505330
-unsigned int __stdcall D2Win_10155(D2CompositeUnitStrc* hCompositeUnit)
+unsigned int __stdcall D2COMP_GetFlags(D2CompositeUnitStrc* hCompositeUnit)
 {
     D2_ASSERT(hCompositeUnit, 0xD95);
     return hCompositeUnit->dwFlags;
 }
 
 // 0x00505360
-void __stdcall D2Win_10156(D2CompositeUnitStrc* hCompositeUnit, int nFlags)
+void __stdcall D2COMP_SetFlags(D2CompositeUnitStrc* hCompositeUnit, int nFlags)
 {
     D2_ASSERT(hCompositeUnit, 0xDA2);
     hCompositeUnit->dwFlags = nFlags;
 }
 
 // 0x005053A0
-void __stdcall D2Win_10158(D2CompositeUnitStrc* hCompositeUnit, unsigned char nEmblemIcon, unsigned char nColor1, unsigned char nColor2)
+void __stdcall D2COMP_SetEmblem(D2CompositeUnitStrc* hCompositeUnit, unsigned char nEmblemIcon, unsigned char nColor1, unsigned char nColor2)
 {
     D2_ASSERT(hCompositeUnit, 0xDB0);
 
@@ -1803,7 +1803,7 @@ static void D2COMP_LoadItemPalette(const char* szName, int nIndex)
 }
 
 // 0x00505550
-void __cdecl D2Win_10157()
+void __cdecl D2COMP_LoadItemPalettes()
 {
     D2COMP_LoadItemPalette("grey", 1);
     D2COMP_LoadItemPalette("grey2", 2);
@@ -1925,10 +1925,10 @@ int __fastcall D2COMP_DrawCompositeLabel(D2CompositeUnitStrc* unit)
  }
  Unicode decoration[256];
  if(UNICODE_StrLen((Unicode*)unit->wszGuildTag)){
-  sub_00526320_ToUnicode(decoration,gszGuildPrefix,256);
+  UNICODE_ToUnicode(decoration,gszGuildPrefix,256);
   Unicode::strcat(text,decoration);
   Unicode::strcat(text,(Unicode*)unit->wszGuildTag);
-  sub_00526320_ToUnicode(decoration,gszGuildSuffix,256);
+  UNICODE_ToUnicode(decoration,gszGuildSuffix,256);
   Unicode::strcat(text,decoration);
  }
  D2Win_10127_SetFont(12);
@@ -1970,14 +1970,14 @@ int __fastcall D2COMP_DrawCompositeHover(D2CompositeUnitStrc* pCompositeUnit)
 
     if (pCompositeUnit->dwProductCode == 'D2XP')
     {
-        sub_00526320_ToUnicode(wszText, "Expansion", 256);
+        UNICODE_ToUnicode(wszText, "Expansion", 256);
         D2COMP_AddHoverTextLine(wszText, lines, &nCount, &nWidth, &nHeight);
     }
 
     const int nType = pCompositeUnit->nUnitIndex;
     if (nType == 19)
     {
-        sub_00526320_ToUnicode(wszText, "Moderator", 256);
+        UNICODE_ToUnicode(wszText, "Moderator", 256);
         D2COMP_AddHoverTextLine(wszText, lines, &nCount, &nWidth, &nHeight);
 ShowLevel:
         {
@@ -1985,7 +1985,7 @@ ShowLevel:
             if (nLevel > 0)
             {
                 memset(wszText, 0, sizeof(wszText));
-                sub_005269D0_FormatText(256, wszText, D2LANG_GetStringFromTblIndex(5017), nLevel);
+                UNICODE_Sprintf(256, wszText, D2LANG_GetStringFromTblIndex(5017), nLevel);
                 D2COMP_AddHoverTextLine(wszText, lines, &nCount, &nWidth, &nHeight);
 
                 if (pCompositeUnit->dwFlags & gdwBitMasks[5])
@@ -1993,7 +1993,7 @@ ShowLevel:
                     D2COMP_AddHoverTextLine(D2LANG_GetStringFromTblIndex(5016), lines, &nCount, &nWidth, &nHeight);
                 }
 
-                sub_00526320_ToUnicode(wszText, "Realm: ", 256);
+                UNICODE_ToUnicode(wszText, "Realm: ", 256);
                 Unicode::strcat(wszText, (Unicode*)pCompositeUnit->wszRealmName);
                 D2COMP_AddHoverTextLine(wszText, lines, &nCount, &nWidth, &nHeight);
             }
@@ -2001,34 +2001,34 @@ ShowLevel:
     }
     else if (nType == 20)
     {
-        sub_00526320_ToUnicode(wszText, "Sysop", 256);
+        UNICODE_ToUnicode(wszText, "Sysop", 256);
         D2COMP_AddHoverTextLine(wszText, lines, &nCount, &nWidth, &nHeight);
         nColor = 3;
     }
     else if (nType == 18)
     {
-        sub_00526320_ToUnicode(wszText, "Blizzard Rep", 256);
+        UNICODE_ToUnicode(wszText, "Blizzard Rep", 256);
         D2COMP_AddHoverTextLine(wszText, lines, &nCount, &nWidth, &nHeight);
         nColor = 3;
     }
     else if (nType == 23)
     {
-        sub_00526320_ToUnicode(wszText, "Speaker", 256);
+        UNICODE_ToUnicode(wszText, "Speaker", 256);
         D2COMP_AddHoverTextLine(wszText, lines, &nCount, &nWidth, &nHeight);
     }
     else if (nType == 21)
     {
-        sub_00526320_ToUnicode(wszText, "Referee", 256);
+        UNICODE_ToUnicode(wszText, "Referee", 256);
         D2COMP_AddHoverTextLine(wszText, lines, &nCount, &nWidth, &nHeight);
     }
     else if (nType == 22)
     {
-        sub_00526320_ToUnicode(wszText, "Chat", 256);
+        UNICODE_ToUnicode(wszText, "Chat", 256);
         D2COMP_AddHoverTextLine(wszText, lines, &nCount, &nWidth, &nHeight);
     }
     else if (nType == 24)
     {
-        sub_00526320_ToUnicode(wszText, "Open Character", 256);
+        UNICODE_ToUnicode(wszText, "Open Character", 256);
         D2COMP_AddHoverTextLine(wszText, lines, &nCount, &nWidth, &nHeight);
     }
     else
@@ -2073,11 +2073,11 @@ ShowLevel:
             break;
         }
 
-        sub_00526320_ToUnicode(wszText, szProduct, 256);
+        UNICODE_ToUnicode(wszText, szProduct, 256);
         D2COMP_AddHoverTextLine(wszText, lines, &nCount, &nWidth, &nHeight);
     }
 
-    sub_00526320_ToUnicode(wszText, "Account Name: ", 256);
+    UNICODE_ToUnicode(wszText, "Account Name: ", 256);
     Unicode::strcat(wszText, (Unicode*)pCompositeUnit->wszAccountName);
     D2COMP_AddHoverTextLine(wszText, lines, &nCount, &nWidth, &nHeight);
 
@@ -2321,7 +2321,7 @@ D2CompositeUnitStrc* __stdcall D2COMP_CreateCompositeUnit(unsigned int nUnitInde
         }
     }
 
-    if (D2COMP_ValidateAndLoadCOFForUnit(ptNewUnit) && !D2Win_10143(ptNewUnit, nMode))
+    if (D2COMP_ValidateAndLoadCOFForUnit(ptNewUnit) && !D2COMP_SetMode(ptNewUnit, nMode))
     {
         return 0;
     }
@@ -2338,7 +2338,7 @@ D2CompositeUnitStrc* __stdcall D2COMP_CreateCompositeUnit(unsigned int nUnitInde
 }
 
 // 0x005068A0
-const char* __stdcall D2Win_10161(int nClass, int nLevel, int bExpansion, int bSoftCore)
+const char* __stdcall D2COMP_GetCharTitle(int nClass, int nLevel, int bExpansion, int bSoftCore)
 {
     int nRank;
     if (bSoftCore)

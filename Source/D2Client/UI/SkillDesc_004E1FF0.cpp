@@ -1025,7 +1025,7 @@ static void __stdcall SKILLDESC_DrawDamageRange(int nColor, int nY, int nMin, in
     {
         wsprintfA(szText, "%s%d-%dK", "", nMin, (nMax + 500) / 1000);
     }
-    sub_00526320_ToUnicode(wszText, szText, 32);
+    UNICODE_ToUnicode(wszText, szText, 32);
     int nWidth = 0;
     int nHeight = 0;
     D2Win_10131_GetTextDimensions(wszText, &nWidth, &nHeight);

@@ -921,7 +921,7 @@ void __cdecl CHAT_DrawImeCandidates()
         }
 
         int nIndex = 0;
-        const int nLineHeight = D2Win_10125();
+        const int nLineHeight = FONT_GetFontHeight();
         for (int i = nFirst; i < nLast; i++)
         {
             const char* szCandidate = (const char*)pList + pList->dwOffset[i];
@@ -1070,8 +1070,8 @@ void __cdecl CHAT_DrawChatPanel()
             nLine += 1;
             pLine = pNext;
         }
-// build: symbol ?D2Win_10200@* 0x005028A0
-        D2Win_10200(pLines);
+// build: symbol ?FONT_FreeSplitText@* 0x005028A0
+        FONT_FreeSplitText(pLines);
 
         if (nLine > 0)
         {
@@ -1297,14 +1297,14 @@ int __cdecl CHAT_HandleBnetChatMessage()
             else
 // build: symbol ?gszStringFormat@* 0x006FFC58
                 sprintf(szFormatted, gszStringFormat, szName);
-            sub_00526E40_Utf8ToUnicode(wszLine, szFormatted, 0x154);
-            sub_00526E40_Utf8ToUnicode(wszText, szText, 0x154);
+            UNICODE_Utf8ToUnicode(wszLine, szFormatted, 0x154);
+            UNICODE_Utf8ToUnicode(wszText, szText, 0x154);
             wszLine[0x153].wChar = 0;
             wszText[0x153].wChar = 0;
             if (nType == 10)
-                sub_005269D0_FormatText(0x153, wszOut, D2LANG_GetStringFromTblIndex(0x14D5), wszLine, wszText);
+                UNICODE_Sprintf(0x153, wszOut, D2LANG_GetStringFromTblIndex(0x14D5), wszLine, wszText);
             else
-                sub_005269D0_FormatText(0x153, wszOut, D2LANG_GetStringFromTblIndex(0x14D4), wszLine, wszText);
+                UNICODE_Sprintf(0x153, wszOut, D2LANG_GetStringFromTblIndex(0x14D4), wszLine, wszText);
             wszOut[0x153].wChar = 0;
             TEXT_PrintChatLine(wszOut, 2);
             break;
@@ -1323,8 +1323,8 @@ int __cdecl CHAT_HandleBnetChatMessage()
         {
             char szPrefix[20];
             strcpy(szPrefix, "<BattleNet>: ");
-            sub_00526E40_Utf8ToUnicode(wszLine, szPrefix, 0x154);
-            sub_00526E40_Utf8ToUnicode(wszText, szText, 0x154);
+            UNICODE_Utf8ToUnicode(wszLine, szPrefix, 0x154);
+            UNICODE_Utf8ToUnicode(wszText, szText, 0x154);
             wszLine[0x153].wChar = 0;
             wszText[0x153].wChar = 0;
             if (UNICODE_StrLen(wszText) + UNICODE_StrLen(wszLine) >= 0x154)
@@ -1737,7 +1737,7 @@ static void __stdcall CHAT_HandleChatCommand(const Unicode* pLine, char* szText,
             sub_00611560_GetSquelchList()->SetPersistent(!sub_00611560_GetSquelchList()->IsPersistent());
             Unicode wszText[0x104];
 // build: symbol ?gszBattleNetPrefix@* 0x006D72B0
-            sub_00526320_ToUnicode(wszText, gszBattleNetPrefix, 0x208);
+            UNICODE_ToUnicode(wszText, gszBattleNetPrefix, 0x208);
             if (sub_00611560_GetSquelchList()->IsPersistent())
                 Unicode::strcat(wszText, D2LANG_GetStringFromTblIndex(0x2BA1));
             else
@@ -1753,12 +1753,12 @@ static void __stdcall CHAT_HandleChatCommand(const Unicode* pLine, char* szText,
             CHAT_CopyCommandArgs(pText, szName, sizeof(szName));
             if (SStrCmpI(&szName[1], gpClientConfig->szAccount, 0x7FFFFFFF))
             {
-                sub_00526320_ToUnicode(wszLine, gszBattleNetPrefix, 0x208);
-                sub_00526320_ToUnicode(wszName, szName, 0x22);
+                UNICODE_ToUnicode(wszLine, gszBattleNetPrefix, 0x208);
+                UNICODE_ToUnicode(wszName, szName, 0x22);
                 if (sub_00611560_GetSquelchList()->Squelch(szName))
-                    sub_005269D0_FormatText(0x208, wszText, D2LANG_GetStringFromTblIndex(0x2BA3), wszName);
+                    UNICODE_Sprintf(0x208, wszText, D2LANG_GetStringFromTblIndex(0x2BA3), wszName);
                 else
-                    sub_005269D0_FormatText(0x208, wszText, D2LANG_GetStringFromTblIndex(0x2BA4), wszName);
+                    UNICODE_Sprintf(0x208, wszText, D2LANG_GetStringFromTblIndex(0x2BA4), wszName);
                 Unicode::strcat(wszLine, wszText);
             }
             TEXT_PrintChatLine(wszLine, 3);
@@ -1770,12 +1770,12 @@ static void __stdcall CHAT_HandleChatCommand(const Unicode* pLine, char* szText,
             Unicode wszName[0x22];
             char szName[0x11];
             CHAT_CopyCommandArgs(pText, szName, sizeof(szName));
-            sub_00526320_ToUnicode(wszLine, gszBattleNetPrefix, 0x208);
-            sub_00526320_ToUnicode(wszName, szName, 0x22);
+            UNICODE_ToUnicode(wszLine, gszBattleNetPrefix, 0x208);
+            UNICODE_ToUnicode(wszName, szName, 0x22);
             if (sub_00611560_GetSquelchList()->Unsquelch(szName))
-                sub_005269D0_FormatText(0x208, wszText, D2LANG_GetStringFromTblIndex(0x2BA5), wszName);
+                UNICODE_Sprintf(0x208, wszText, D2LANG_GetStringFromTblIndex(0x2BA5), wszName);
             else
-                sub_005269D0_FormatText(0x208, wszText, D2LANG_GetStringFromTblIndex(0x2BA6), wszName);
+                UNICODE_Sprintf(0x208, wszText, D2LANG_GetStringFromTblIndex(0x2BA6), wszName);
             Unicode::strcat(wszLine, wszText);
             TEXT_PrintChatLine(wszLine, 3);
         }
@@ -1784,7 +1784,7 @@ static void __stdcall CHAT_HandleChatCommand(const Unicode* pLine, char* szText,
             Unicode wszText[0x208];
             char szFilter[0x104];
             CHAT_CopyCommandArgs(pText, szFilter, sizeof(szFilter));
-            sub_00526320_ToUnicode(wszText, gszBattleNetPrefix, 0x208);
+            UNICODE_ToUnicode(wszText, gszBattleNetPrefix, 0x208);
             if (sub_00611560_GetSquelchList()->AddFilter(szFilter))
                 Unicode::strcat(wszText, D2LANG_GetStringFromTblIndex(0x2BA7));
             else
@@ -1796,7 +1796,7 @@ static void __stdcall CHAT_HandleChatCommand(const Unicode* pLine, char* szText,
             Unicode wszText[0x104];
             char szFilter[0x104];
             CHAT_CopyCommandArgs(pText, szFilter, sizeof(szFilter));
-            sub_00526320_ToUnicode(wszText, gszBattleNetPrefix, 0x208);
+            UNICODE_ToUnicode(wszText, gszBattleNetPrefix, 0x208);
             if (sub_00611560_GetSquelchList()->RemoveFilter(szFilter))
                 Unicode::strcat(wszText, D2LANG_GetStringFromTblIndex(0x2BA9));
             else
@@ -1897,7 +1897,7 @@ void __stdcall CHAT_OnChatChar(SMSGHANDLER_PARAMS* pMsg)
     }
     default:
     {
-        if (!gbChatInputOpen && !D2Win_10128(pMsg->wParam))
+        if (!gbChatInputOpen && !FONT_IsCharValid(pMsg->wParam))
             break;
         if (gnChatCaret >= 0xFF || nLength >= 0xFF)
             break;
@@ -1911,8 +1911,8 @@ void __stdcall CHAT_OnChatChar(SMSGHANDLER_PARAMS* pMsg)
             nWidth = D2Win_10121_GetTextWidth(pLine->wszLine);
             pLine = pNext;
         }
-// build: symbol ?D2Win_10200@* 0x005028A0
-        D2Win_10200(pLines);
+// build: symbol ?FONT_FreeSplitText@* 0x005028A0
+        FONT_FreeSplitText(pLines);
         if (nLines <= 3 && (nLines != 3 || nWidth <= gnScreenWidth - 0x113))
         {
             gwszChatLine_007BB638[nLength].wChar = pMsg->wParam;
@@ -1924,7 +1924,7 @@ void __stdcall CHAT_OnChatChar(SMSGHANDLER_PARAMS* pMsg)
                 nWidth = D2Win_10121_GetTextWidth(pLine->wszLine);
                 pLine = pNext;
             }
-            D2Win_10200(pLines);
+            FONT_FreeSplitText(pLines);
             if (nLines != 3 || nWidth < gnScreenWidth - 0x113)
                 ++gnChatCaret;
         }

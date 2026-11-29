@@ -467,7 +467,7 @@ void __stdcall SKILLTREE_DrawSkillIcon(int nSkillId, D2SkillsTxt* pSkillsTxt, in
         Unicode wszLevel[10];
         char szLevel[12];
         wsprintfA(szLevel, gszFormatD, nSkillLevel);
-        sub_00526320_ToUnicode(wszLevel, szLevel, 9);
+        UNICODE_ToUnicode(wszLevel, szLevel, 9);
         if (nSkillLevel > 9)
         {
             D2Win_10127_SetFont(4);
