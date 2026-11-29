@@ -819,31 +819,19 @@ void __stdcall TEXT_CloseQuestPanelMsg(SMSGHANDLER_PARAMS* pMsg)
 }
 
 
-struct PacketShorts;
-
-#pragma pack(push, 1)
-struct PacketShorts
-{
-    char prefix[1];
-    unsigned short kind;
-    unsigned short a;
-    unsigned short b;
-    unsigned short c;
-};
-#pragma pack(pop)
 
 
 
 
 // 0x004A28A0
-extern "C" void __fastcall QUESTLOG_AcceptShortPacket(const PacketShorts* packet)
+void __fastcall QUESTLOG_AcceptShortPacket(D2GSPacketSrv50* pPacket)
 {
-    switch (packet->kind)
+    switch (pPacket->nQuestId)
     {
     case 1:
-        gtQuestLog.nQuestAct = packet->a;
-        gtQuestLog.nA8 = packet->b;
-        gtQuestLog.nQuestParam = packet->c;
+        gtQuestLog.nQuestAct = pPacket->nParams[0];
+        gtQuestLog.nA8 = pPacket->nParams[1];
+        gtQuestLog.nQuestParam = pPacket->nParams[2];
         break;
     }
 }
