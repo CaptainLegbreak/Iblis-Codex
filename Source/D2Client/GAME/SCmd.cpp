@@ -71,9 +71,7 @@ struct D2GSPacketSrvB4;
 
 struct D2PlayerDataStrc;
 
-struct D2GSPacketSrv0A;
 
-struct D2GSPacketSrv0B;
 
 struct D2ItemStatCostTxt;
 
@@ -100,7 +98,6 @@ struct D2Packet96RecordStrc;
 struct D2PacketListStrc;
 
 
-struct D2GSPacketSrv92;
 
 struct D2GSPacketSrv5F;
 
@@ -193,23 +190,7 @@ struct D2SaveChunkPacketStrc
 
 void __fastcall GFX_PreloadForce(int nAct); // 0x00470B10
 
-#pragma pack(push, 1)
-struct D2GSPacketSrv0A
-{
-    unsigned char nHeader;
-    unsigned char nUnitType;
-    unsigned int dwUnitGUID;
-};
-#pragma pack(pop)
 
-#pragma pack(push, 1)
-struct D2GSPacketSrv0B
-{
-    unsigned char nHeader;
-    unsigned char nUnitType;
-    unsigned int dwUnitGUID;
-};
-#pragma pack(pop)
 
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(); // 0x006CC260
@@ -430,14 +411,6 @@ int gnPacketRecordSize; // 0x007A5230
 
 extern "C" unsigned int __cdecl strlen(const char* szString);
 
-#pragma pack(push, 1)
-struct D2GSPacketSrv92
-{
-    unsigned char nHeader;
-    unsigned char nUnitType;
-    int nUnitGUID;
-};
-#pragma pack(pop)
 
 #pragma pack(push, 1)
 struct D2GSPacketSrv5F
@@ -1113,9 +1086,9 @@ void __fastcall SCMD_HandleAssignWarp(D2GSPacketSrv09* pPacket)
 }
 
 // 0x0045CC50
-void __fastcall SCMD_HandleGameHandshake(D2GSPacketSrv0B* pPacket)
+void __fastcall SCMD_HandleGameHandshake(D2PacketSize06Strc* pPacket)
 {
-    const int nUnitGUID = pPacket->dwUnitGUID;
+    const int nUnitGUID = pPacket->nUnitGUID;
     D2UnitStrc* pUnit = CUNIT_FindClientUnit(nUnitGUID, pPacket->nUnitType);
     if (pUnit)
         CUNIT_SetPlayerUnit((int)pUnit);
@@ -1537,9 +1510,9 @@ void __fastcall SCMD_HandleQuestLog(void* pPacket)
 }
 
 // 0x0045CC10
-void __fastcall SCMD_HandleRemoveObject(D2GSPacketSrv0A* pPacket)
+void __fastcall SCMD_HandleRemoveObject(D2PacketSize06Strc* pPacket)
 {
-    const int nUnitGUID = pPacket->dwUnitGUID;
+    const int nUnitGUID = pPacket->nUnitGUID;
     if (pPacket->nUnitType == 1 && nUnitGUID == ROSTERPETS_FindPetIdByOwner(CUNIT_GetPlayerUnit(), 7, 1))
         return;
     CUNIT_RemoveClientSideUnit(nUnitGUID, pPacket->nUnitType);
@@ -2257,7 +2230,7 @@ void __fastcall SCMD_HandleNpcGossipList(const D2GSPacket91Strc* pPacket)
 }
 
 // 0x0045E5B0
-void __fastcall SCMD_HandleRemoveEquippedItems(const D2GSPacketSrv92* pPacket)
+void __fastcall SCMD_HandleRemoveEquippedItems(const D2PacketSize06Strc* pPacket)
 {
     const int nUnitGUID = pPacket->nUnitGUID;
     D2UnitStrc* pUnit = CUNIT_FindClientUnit(nUnitGUID, pPacket->nUnitType);
