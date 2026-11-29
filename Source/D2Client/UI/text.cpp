@@ -901,8 +901,6 @@ int __stdcall TEXT_GetChanceToHit(int nAttackRate); // 0x004A7340
 
 struct D2QuestTableStrc;
 
-struct D2UiEntry10Strc;
-
 
 
 

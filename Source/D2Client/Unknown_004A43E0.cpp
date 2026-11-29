@@ -684,8 +684,6 @@ void __stdcall TEXT_QuestLButtonUpMsg(SMSGHANDLER_PARAMS* pMsg); // 0x004A42A0
 
 struct D2QuestTableStrc;
 
-struct D2UiEntry10Strc;
-
 
 
 

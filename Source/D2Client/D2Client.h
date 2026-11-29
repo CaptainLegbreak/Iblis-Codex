@@ -122,7 +122,6 @@ char* __fastcall MAINMENUS_GetSlotName(int nIndex); // 0x00430B50
 char* __stdcall SStrUpper(char* szString); // 0x004141E0
 const char* __fastcall sub_0047A1F0(int nIndex); // 0x0047A1F0
 const char* __fastcall sub_0047A210(D2UnitStrc* pUnit); // 0x0047A210
-const char* __fastcall sub_0047A210_GetPartyName(D2UnitStrc* pUnit); // 0x0047A210
 const char* __fastcall sub_004BDFD0_GetObjectText(D2UnitStrc* pUnit); // 0x004BDFD0
 const char* __stdcall D2CMPGetGfxFileExtension(int bAllowCompressed); // 0x005FE1F0
 const char* __stdcall SStrChr(const char* szString, char nChar); // 0x00413490
@@ -156,8 +155,6 @@ extern "C" const char gszSpace[]; // 0x006FFC44
 extern "C" const char gszTokenSeparator[]; // 0x00712FFC
 extern "C" const char gszStringFormat[]; // 0x006FFC58
 extern "C" const char gszDataGlobal[]; // 0x006D4118
-extern "C" const char szDataLocal_006D41A8[]; // 0x006D41A8
-extern "C" const char gszFmtDecRange[]; // 0x006DBEC8
 extern "C" const char gszFmtDecimal[]; // 0x006DBE94
 extern "C" const char gszFormatI[]; // 0x006D6454
 extern "C" const char gszFormatLd[]; // 0x006D9BE8
@@ -1053,15 +1050,6 @@ struct D2CellPosStrc
     int f_18;
 };
 
-struct D2CellNodeStrc
-{
-    unsigned int dwFlags;
-    int nA;
-    int nB;
-    D2CellPosStrc* pPos;
-    D2CellNodeStrc* pNext;
-};
-
 struct D2ChatSendStrc
 {
     char nType;
@@ -1561,14 +1549,6 @@ struct D2GridUnitStrc
 
 #include "D2HirelingInit.h"
 
-struct D2HotkeySlotTableStrc
-{
-    int nX[60];
-    int nY[60];
-    int nSkill[60];
-    int nOwnerGuid[60];
-};
-
 struct D2HoverBoxStrc
 {
     int nBoxX;
@@ -1677,12 +1657,6 @@ struct D2MonStatsInitStrc
     int nElMinD;
     int nElMaxD;
     int nElDur;
-};
-
-struct D2NpcMenuSlotStrc
-{
-    unsigned short wId;
-    char unk0x02[0x0E];
 };
 
 struct D2NpcQuestHandlerStrc
@@ -1798,16 +1772,6 @@ struct D2RectStrc
     int nBottom;
 };
 
-struct D2RosterButtonStrc
-{
-    int nX;
-    int nY;
-    int unk0x08[2];
-    int nType;
-    int nState;
-    int unk0x18[2];
-};
-
 struct D2RosterPetNodeStrc
 {
     int nValue;
@@ -1866,14 +1830,6 @@ struct D2TokRecord
     char nDirs[0x10];
 };
 
-struct D2UiEntry10Strc
-{
-    int nKey;
-    int nId;
-    int unk0x08;
-    int unk0x0C;
-};
-
 struct D2UnitSndObjectStrc
 {
     int nModeSound[8];
@@ -1925,8 +1881,6 @@ struct PlayerNode
     PlayerNode* next;
 };
 
-typedef char NodeSize[(sizeof(PlayerNode) == 12) ? 1 : -1];
-
 typedef int s32;
 
 struct Rectangle
@@ -1959,10 +1913,6 @@ struct D2WeatherParticleStrc
     unsigned char nAlpha;
     short pad0x26;
 };
-
-typedef unsigned short U16;
-
-typedef unsigned char U8;
 
 typedef char pointer_width[sizeof(void*)==4?1:-1];
 
