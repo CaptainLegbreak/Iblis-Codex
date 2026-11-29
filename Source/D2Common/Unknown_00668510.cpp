@@ -49,7 +49,7 @@ static void sub_00668510_MakeCode(const char* szText, char* szCode);
 
 static char* DATATBLS_NextSetToken(char** ppString, const char* szSet); // 0x00668590
 
-int __stdcall FOG_GetRowFromTxt(void* pLinker, const char* szText, int nColumn);                            // 0x006BD3C0
+int __stdcall FOG_GetLinkIndex(D2TxtLinkStrc* pLink, const char* szText, int bLogError); // 0x006BD3C0
 
 static int __stdcall DATATBLS_CubeMainInputParser(D2CubeInputItem* pCubeInput, char* szInput); // 0x00668600
 
@@ -174,7 +174,7 @@ static __forceinline int sub_00668A90_LookupItem(D2CubeOutputItem* pInput, char*
         nLinkId = -1;
         if (sgtDataTables.pUniqueItemsLinker)
         {
-            nLinkId = FOG_GetRowFromTxt(sgtDataTables.pUniqueItemsLinker, szText, 0);
+            nLinkId = FOG_GetLinkIndex(sgtDataTables.pUniqueItemsLinker, szText, 0);
         }
         if (nLinkId >= 0)
         {
@@ -192,7 +192,7 @@ static __forceinline int sub_00668A90_LookupItem(D2CubeOutputItem* pInput, char*
             nLinkId = -1;
             if (sgtDataTables.pSetItemsLinker)
             {
-                nLinkId = FOG_GetRowFromTxt(sgtDataTables.pSetItemsLinker, szText, 0);
+                nLinkId = FOG_GetLinkIndex(sgtDataTables.pSetItemsLinker, szText, 0);
             }
             if (nLinkId >= 0)
             {
@@ -263,7 +263,7 @@ static __forceinline int DATATBLS_CubeInputFindUniqueOrSet(D2CubeInputItem* pCub
 
     if (sgtDataTables.pUniqueItemsLinker)
     {
-        nLinkId = FOG_GetRowFromTxt(sgtDataTables.pUniqueItemsLinker, szInput, 0);
+        nLinkId = FOG_GetLinkIndex(sgtDataTables.pUniqueItemsLinker, szInput, 0);
     }
 
     if (nLinkId >= 0)
@@ -281,7 +281,7 @@ static __forceinline int DATATBLS_CubeInputFindUniqueOrSet(D2CubeInputItem* pCub
 
     if (sgtDataTables.pSetItemsLinker)
     {
-        nSetId = FOG_GetRowFromTxt(sgtDataTables.pSetItemsLinker, szInput, 0);
+        nSetId = FOG_GetLinkIndex(sgtDataTables.pSetItemsLinker, szInput, 0);
     }
 
     if (nSetId < 0)
@@ -666,7 +666,7 @@ void __fastcall DATATBLS_CubeMainParamLinker(char* pSrc, void* pRecord, int nOff
         {
             if (sgtDataTables.pItemStatCostLinker)
             {
-                nValue = FOG_GetRowFromTxt(sgtDataTables.pItemStatCostLinker, pSrc, 0);
+                nValue = FOG_GetLinkIndex(sgtDataTables.pItemStatCostLinker, pSrc, 0);
                 if (nValue >= 0)
                 {
                     *(int*)pRecord = nValue;
