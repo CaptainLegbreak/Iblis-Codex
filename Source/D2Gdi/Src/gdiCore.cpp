@@ -116,7 +116,7 @@ void __cdecl GDICORE_PerspectiveClearScale(); // 0x006C80A0
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
 
 
-extern int gnValue_007C913C; // 0x007C913C
+extern int gnRenderHeight; // 0x007C913C
 
 extern int gnValue_007C9138; // 0x007C9138
 
@@ -217,7 +217,7 @@ extern unsigned char* gpPixels_007C9154; // 0x007C9154
 int __fastcall GDICORE_ConvertPalette(unsigned char* buffer)
 {
     unsigned char* row = gpPixels_007C9154;
-    for (int y = 0; y < gnHeight_007C913C; ++y) {
+    for (int y = 0; y < gnRenderHeight; ++y) {
         unsigned char* source = row;
         unsigned char* destination = buffer;
         for (int x = 0; x < gnWidth_007C9138; ++x) {
@@ -432,7 +432,7 @@ static void GDICORE_CreateBackBuffer(int nResolution)
     }
 
     gnBufferWidth_007C9138 = nWidth;
-    gnBufferHeight_007C913C = nHeight;
+    gnRenderHeight = nHeight;
 
     D2BitmapInfoStrc tBitmapInfo;
     memset(&tBitmapInfo, 0, sizeof(tBitmapInfo));
@@ -447,7 +447,7 @@ static void GDICORE_CreateBackBuffer(int nResolution)
     ghBufferBitmap = CreateDIBSection(hDC, &tBitmapInfo, 0, &gpSurfaceBits, 0, 0);
     ReleaseDC(0, hDC);
 
-    gpBufferFuncs_007C914C->pfnSetBuffer(gpSurfaceBits, gnBufferWidth_007C9138, gnBufferHeight_007C913C, 0);
+    gpBufferFuncs_007C914C->pfnSetBuffer(gpSurfaceBits, gnBufferWidth_007C9138, gnRenderHeight, 0);
 }
 
 // 0x006C7C10
@@ -636,7 +636,7 @@ void __fastcall GDICORE_GetValues(int* pA, int* pB, int* pC)
     D2_ASSERT(pB, 0x231);
     D2_ASSERT(pC, 0x232);
     *pA = gnValue_007C9154;
-    *pB = gnValue_007C913C;
+    *pB = gnRenderHeight;
     *pC = gnValue_007C9138;
 }
 
@@ -887,7 +887,7 @@ void __stdcall GDICORE_CelDrawHilight(int nUnused1, int nUnused2)
 int __fastcall GDICORE_DrawAt(int nX, int nY)
 {
     D2_ASSERT(nX > 0 && nX < gnStride_007C9138 - 80, 0x1AB);
-    D2_ASSERT(nY > 0 && nY < gnHeight_007C913C - 80, 0x1AC);
+    D2_ASSERT(nY > 0 && nY < gnRenderHeight - 80, 0x1AC);
     return CmpDoLensEffect(gpBuffer_007C9154 + nY * gnStride_007C9138 + nX, gnStride_007C9138);
 }
 

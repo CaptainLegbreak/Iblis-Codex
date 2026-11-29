@@ -33,7 +33,7 @@ extern int gfCreateGameCancelled; // 0x00798CC4
 extern int gnDiffSelect; // 0x00798CD0
 
 // 0x004456D0
-int __stdcall sub_004456D0_SubmitCreateGame(int nArg)
+int __stdcall CHATDLG_SubmitCreateGame(int nArg)
 {
     char szName[0x100];
     D2LaunchLoginStrc tLogin;

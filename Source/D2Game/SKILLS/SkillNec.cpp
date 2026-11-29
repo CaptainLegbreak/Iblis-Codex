@@ -2630,7 +2630,7 @@ int __fastcall SKILLS_EventFunc22_AbsorbPhysicalDamage(D2GameStrc* pGame, int nE
     else
     {
         STATES_ToggleState(pAttacker, pSkillsTxtRecord->nAuraState, 0);
-        D2Common_10474(pAttacker, pStatList);
+        STATLIST_ExpireUnitStatList(pAttacker, pStatList);
         STATLIST_FreeStatList(pStatList);
     }
 

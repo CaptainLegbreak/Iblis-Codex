@@ -62,10 +62,6 @@ extern "C" __declspec(dllimport) int __cdecl wsprintfA(char* szOut, const char* 
 
 
 
-D2UnitGfxDataStrc* __fastcall CUNIT_GetGfxData(D2UnitStrc* pUnit); // 0x00463E10
-
-
-int __fastcall GFX_GetNodeValue(D2UnitStrc* pUnit, int nMode); // 0x0046E570
 
 
 
@@ -80,13 +76,9 @@ int __stdcall D2CMPSpriteValidate(D2GfxDataStrc* pContext, int nArg2, int nArg3)
 
 
 
-extern D2DataTablesStrc* sgptDataTables; // 0x00744304
-
 extern unsigned int gdwBitMasks[]; // 0x006CE268
 
 extern D2CofModeEntryStrc gaCofModeCodes[]; // 0x00712B04
-
-extern int gnCofMemoryUsed; // 0x007A8918
 
 extern D2HashedFileStrc gtGlobalHashedFile; // 0x007A78F0
 
@@ -114,8 +106,6 @@ void __fastcall GFXUTIL_GetLayerInfo(D2UnitStrc* pUnit, int nType, int nClass, i
 D2MonGfxCacheStrc gaPlayerGfxCache[7]; // 0x007A7490
 
 int gbPreloadForce; // 0x007A8920
-
-extern int gbCharArchiveLoaded; // 0x007A8928
 
 int gdwLastPreloadTick; // 0x007A8910
 

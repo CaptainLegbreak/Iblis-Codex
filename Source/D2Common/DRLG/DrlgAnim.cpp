@@ -180,7 +180,7 @@ static void __fastcall DRLGANIM_AllocAnimationTileGrid(D2DrlgRoomStrc* pDrlgRoom
     for (int i = 0; i < nTiles; ++i)
     {
         D2DrlgTileDataStrc& pCurrentTileData = pTiles[i];
-        if (pCurrentTileData.pTile && (D2CMP_10079_GetTileFlags(pCurrentTileData.pTile) & 0x100))
+        if (pCurrentTileData.pTile && (TileGetFlags(pCurrentTileData.pTile) & 0x100))
         {
             const int nGridIdx = GetMapTileLayer(pCurrentTileData.dwFlags);
             const unsigned int nPackedTileInformation = DRLGGRID_GetGridEntry(&pDrlgGrid[nGridIdx], pCurrentTileData.nPosX, pCurrentTileData.nPosY);

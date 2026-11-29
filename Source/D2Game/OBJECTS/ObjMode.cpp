@@ -1071,14 +1071,14 @@ void __fastcall OBJMODE_PetIterate_Heal(D2GameStrc* pGame, D2UnitStrc* pUnit, D2
     D2StatListStrc* pPoisonStatList = STATLIST_GetStatListFromUnitAndState(pUnit2, STATE_POISON);
     if (pPoisonStatList)
     {
-        D2Common_10474(pUnit2, pPoisonStatList);
+        STATLIST_ExpireUnitStatList(pUnit2, pPoisonStatList);
         STATLIST_FreeStatList(pPoisonStatList);
     }
 
     D2StatListStrc* pFreezeStatList = STATLIST_GetStatListFromUnitAndState(pUnit2, STATE_FREEZE);
     if (pFreezeStatList)
     {
-        D2Common_10474(pUnit2, pFreezeStatList);
+        STATLIST_ExpireUnitStatList(pUnit2, pFreezeStatList);
         STATLIST_FreeStatList(pFreezeStatList);
     }
 
@@ -1136,7 +1136,7 @@ static int __stdcall OBJMODE_WellHeal(D2GameStrc* pGame, D2UnitStrc* pPlayer, D2
     D2StatListStrc* pStatList = STATLIST_GetStatListFromUnitAndState(pPlayer, STATE_POISON);
     if (pStatList)
     {
-        D2Common_10474(pPlayer, pStatList);
+        STATLIST_ExpireUnitStatList(pPlayer, pStatList);
         STATLIST_FreeStatList(pStatList);
         bUsed = 1;
     }
@@ -1144,7 +1144,7 @@ static int __stdcall OBJMODE_WellHeal(D2GameStrc* pGame, D2UnitStrc* pPlayer, D2
     pStatList = STATLIST_GetStatListFromUnitAndState(pPlayer, STATE_FREEZE);
     if (pStatList)
     {
-        D2Common_10474(pPlayer, pStatList);
+        STATLIST_ExpireUnitStatList(pPlayer, pStatList);
         STATLIST_FreeStatList(pStatList);
         bUsed = 1;
     }

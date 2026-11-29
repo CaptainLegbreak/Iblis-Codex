@@ -35,7 +35,6 @@ extern "C" int __cdecl sprintf(char* szDest, const char* szFormat, ...);        
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);                                // 0x00681EF0
 
 extern unsigned int gdwBitMasks[];                                                                          // 0x006CE268
-extern D2ViewStrc* gpClientView;                                                                         // 0x007A0640
 static int gbHoverLocked;                                                                              // 0x007A6A98
 static int gbHasSelectedUnit;                                                                              // 0x007A6A94
 static int gnSelectedUnitType;                                                                     // 0x007A6A8C
@@ -47,19 +46,11 @@ int gnSelectionTop;                                                             
 int gnSelectionBottom;                                                                      // 0x007A6A88
 static int gbWarpTileHovered;                                                                              // 0x007A6AA0
 
-D2UnitStrc* __cdecl TEXT_GetTextUnit();                                                             // 0x0049E8B0
-void __fastcall TEXT_SetHoverUnit(D2UnitStrc* pUnit);                                                            // 0x0049DA30
-void __cdecl TEXT_ClearHoverUnit();                                                                      // 0x0049DA50
-void __fastcall VIEW_SetViewDirty(D2ViewStrc* pView);                                               // 0x00475FF0
 D2MonStatsTxt* __fastcall DATATBLS_GetMonStatsTxtRecord(int nMonsterId);                                    // 0x00451F80
-int __cdecl GAME_IsLeftButtonHeld();                                                                                 // 0x0044BF30
 unsigned int __cdecl GAME_GetInteractDeadline(); // 0x0044DAC0
-extern "C" int __cdecl PLAYER_GetScreenOffsetX();                                                          // 0x0045AFC0
-extern "C" int __cdecl PLAYER_GetScreenOffsetY();                                                      // 0x0045AFD0
 void __stdcall UNITFINDS_InitializeUnitFindData(D2PoolSystemStrc* pMemPool, D2UnitFindDataStrc* pUnitFindData, D2ActiveRoomStrc* pRoom, int nX, int nY, int nSize, D2UnitFindCallback pfnUnitTest, D2UnitFindArgStrc* pUnitFindArg); // 0x0065A950
 int __fastcall SELECT_IsMetalItemUnit(D2UnitStrc* pUnit, void* pArg);                                    // 0x00467470
 D2UnitStrc* __stdcall D2Common_10407(D2ActiveRoomStrc* pRoom, int nX, int nY, D2UnitFindCallback pCallback, void* pArg, int nSize); // 0x00641CB0
-extern "C" int __fastcall PLRSKILLS_GetSkillUseState(D2UnitStrc* unit,D2SkillStrc* skill); // 0x004D9FC0
 
 inline int UNIT_HasFlag(D2UnitStrc* pUnit, unsigned int nFlag)
 {

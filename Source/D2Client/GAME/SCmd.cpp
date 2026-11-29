@@ -33,6 +33,8 @@
 #include "D2ClientOverlay.h"
 #include "D2ClientPacketTable.h"
 #include "D2ClientUnitSpawn.h"
+#include "D2GameApi.h"
+#include "D2ClientApi.h"
 
 struct D2ActiveRoomStrc;
 
@@ -159,8 +161,6 @@ extern "C" void* __cdecl memmove(void* pDst, const void* pSrc, unsigned int nSiz
 
 
 
-void __cdecl TEXT_ClearListFlags(); // 0x004A01E0
-
 
 int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
 
@@ -175,24 +175,9 @@ void __stdcall D2Win_10130_DrawFramedTextEx(const Unicode* wszText, int nX, int 
 
 void __fastcall TEXT_ClearHoverText(D2ClientPacket6Strc* pPacket); // 0x0049F8C0
 
-extern int gbStandStillHeld; // 0x007A0664
-
 extern int gbRunKeyHeld; // 0x007A065C
 
-extern int gbClickHandled; // 0x007A0658
-
-extern void* ghAccelerators; // 0x007A0708
-
 extern Unicode gwszPopUpText[80]; // 0x007A2C80
-
-extern D2DataTablesStrc* sgptDataTables; // 0x00744304
-
-
-
-
-
-
-void __cdecl sub_00477DA0_SendPacket6B(); // 0x00477DA0
 
 void __fastcall QUESTLOG_SetQuestRecord(void* pPacket); // 0x004A40D0
 
@@ -217,22 +202,10 @@ struct D2ErrorPacketStrc
 
 
 
-void __cdecl GAME_SaveCharFile(); // 0x0045C520
-
-
-extern int gbGameServerReady; // 0x007A0618
 
 
 
 
-void __fastcall CHAT_SetClientFlags(int nFlags); // 0x0047A9A0
-
-void __cdecl UI_InitUI(); // 0x00456970
-
-void __fastcall GAME_LoadAct(unsigned char nAct, unsigned int dwGameSeed, unsigned int dwObjectSeed, int nTownLevelId); // 0x0044E100
-
-
-extern int gbActUnloaded; // 0x007A0624
 
 void __fastcall GFX_PreloadForce(int nAct); // 0x00470B10
 
@@ -255,22 +228,14 @@ struct D2GSPacketSrv0B
 #pragma pack(pop)
 
 
-extern int gbLeavingGame; // 0x007A0620
-
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(); // 0x006CC260
 
-int __cdecl GAME_IsCinematicExit(); // 0x0044C870
-
-
-void __fastcall GFX_ResetMonsterModeGfx(D2UnitStrc* pUnit); // 0x00470B70
 
 
 
 
 
 void __fastcall CUNIT_SetPlayerUnit(int nArg); // 0x00463D90
-
-void __cdecl sub_0046F360_Empty(); // 0x0046F360
 
 enum D2C_F23Constants
 {
@@ -309,8 +274,6 @@ extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 
 
 
 
-void __fastcall ROSTER_SetPartyLife(int nUnitGUID, unsigned char nLifePct); // 0x0047A690
-
 void __fastcall TEXT_HandleNpcTextPacket(D2GSPacketSrv27Strc* pPacket); // 0x004A1600
 
 
@@ -337,11 +300,6 @@ int __fastcall PLRSKILLS_SetStateStat(D2UnitStrc* pUnit, int nPrev, int nState, 
 
 
 
-void __stdcall STATLIST_SetUnitStat(D2UnitStrc* pUnit, int nStatId, int nValue, int nLayer); // 0x00627260
-
-
-void __fastcall QUESTS_ObjectEvents(D2GameStrc* pGame, D2UnitStrc* pUnit); // 0x005449E0
-
 #pragma pack(push, 1)
 struct D2GSPacketSrv62
 {
@@ -364,8 +322,6 @@ struct D2SkillLevelEntryStrc
 
 void __fastcall NPCMENU_CopyQuestBuffer(const unsigned char* pData); // 0x004B2620
 
-
-extern "C" void __cdecl INV_ClearSkillPointsHighlight(); // 0x004AA8F0
 
 
 
@@ -471,10 +427,6 @@ struct D2Packet96RecordStrc
 
 
 
-D2PacketListStrc* __fastcall CUNIT_GetPacketList(D2UnitStrc* pUnit); // 0x00464770
-
-void __fastcall CUNIT_SetPacketList(D2UnitStrc* pUnit, D2PacketListStrc* pBuffer); // 0x004647A0
-
 extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize); // 0x006829C0
 
 
@@ -513,10 +465,6 @@ struct D2GSPacketSrv5F
 
 
 
-void __fastcall ROSTER_AddRosterUnit(int nUnitId, int nClassId, const char* szName, unsigned short wLevel, unsigned short wPartyId, int nUnused, int nPartyFlags, unsigned short wGuildFlags, const char* szGuildTag, const char* szGuildName); // 0x0047A6F0
-
-void __fastcall ROSTER_RemoveRosterUnit(int nPlayerGUID); // 0x0047A8B0
-
 
 
 
@@ -526,12 +474,6 @@ void __fastcall ROSTER_RemoveRosterUnit(int nPlayerGUID); // 0x0047A8B0
 void __fastcall sub_004B90D0(int nGold, unsigned char nOwner); // 0x004B90D0
 
 
-void __fastcall ROSTERPETS_DropPetEntry(int nKey); // 0x00478C90
-
-
-
-
-void __fastcall VIEW_UpdatePetLife(int nUnitId, int nLifePercent, unsigned short nArg); // 0x00479010
 
 
 
@@ -540,32 +482,22 @@ void __fastcall VIEW_UpdatePetLife(int nUnitId, int nLifePercent, unsigned short
 
 
 
-void __cdecl INV_ToggleWeaponSwitch(); // 0x0048A700
 
 
 
-void __cdecl sub_00473CA0_Empty(); // 0x00473CA0
 
 
 
-D2UnitStrc* __fastcall MISSILE_CreateClientMissile(D2MissileStrc* pMissileParams); // 0x004CD540
-
-
-unsigned int __fastcall ITEMS_RollLimitedRandomNumber(D2SeedStrc* pSeed, int nMax); // 0x0045C3E0
 
 void __fastcall sub_004B8CF0(const D2GSPacketSrv77* pPacket); // 0x004B8CF0
 
 void __fastcall sub_004B9330_UniqueEvent(const D2GSPacketSrv89* pPacket); // 0x004B9330
-
-void __fastcall GAME_StorePong(const D2GSPacketSrv8F* pPacket); // 0x0044CDB0
 
 int gnPopUpTextX; // 0x007A2D20
 
 int gnPopUpTextY; // 0x007A2D24
 
 int gnPopUpTextMode; // 0x007A2D28
-
-void __fastcall GAME_ShowLoadingMessage(int nError); // 0x0044E380
 
 extern "C" void __stdcall DUNGEON_SetClientIsInSight(void* pAct, int nLevelId, int nX, int nY, void* pRoom); // 0x0061A070
 
@@ -674,55 +606,25 @@ extern "C" __declspec(dllimport) short __stdcall GetKeyState(int nVirtKey); // 0
 
 void __fastcall sub_0049EB10(D2GSPacketSrv5A* pPacket); // 0x0049EB10
 
-void __fastcall NPCMENU_HandleNpcTransaction(D2PacketSrv2AStrc* pPacket); // 0x004B6390
-
 
 
 
 void __fastcall sub_004B9210(D2GSPacketSrv50* pPacket); // 0x004B9210
 
-void __fastcall NPCMENU_StoreMessage(const D2GSPacketSrv4E* pPacket); // 0x004B3240
-
 
 
 void __fastcall NPCMENU_FlagNpcEntries(D2GSPacket91Strc* pPacket); // 0x004B3510
-
-void __fastcall ITEM_ApplyTownPortalState(D2GSPacketSrv60* pPacket); // 0x004BDF30
-
-void __fastcall TEXT_OpenWaypointPanel(D2GSPacketSrv63* pPacket); // 0x0049CF90
-
-void __fastcall TEXT_SetNameFromPacket(D2GSPacketSrv78* pPacket); // 0x004B9010
-
-void __fastcall ROSTERPETS_AssignMercEntry(int nKey, int nArg, int nType, int nValue, D2Packet81ArgsStrc* pArgs); // 0x00478BB0
 
 void __fastcall SKILLS_ClearUnitActionState(D2PacketRecord6Strc* pPacket); // 0x004C51B0
 
 
 
-D2UnitGfxDataStrc* __fastcall CUNIT_GetGfxData(D2UnitStrc* pUnit); // 0x00463E10
-
 extern int gbPopupMouseDown; // 0x007A5248
 
 extern int gbOkCancelAccepted; // 0x007A5258
 
-extern int gbCursorVisible; // 0x007A6B08
-
 extern D2HotkeyStrc gtHotkeys_007A6F90[NUM_HOTKEYS]; // 0x007A6F90
 
-extern int gnHotkeyMode; // 0x007A7418
-
-extern int gbChaosLightEvent; // 0x007A7460
-
-extern D2ClientTimedBoxStrc gtTimedBox; // 0x007A742C
-
-
-extern unsigned char gabRowTable[][0x100]; // 0x007B5C10
-
-extern int gdwViewEffectStartTick; // 0x007B8D10
-
-extern int gnSentBytes; // 0x007A6AF8
-
-extern int gnSentPackets; // 0x007A6B00
 
 struct D2StatListStrc;
 
@@ -749,8 +651,6 @@ extern D2DrlgActStrc* gpDrlgAct_007A0634; // 0x007A0634
 
 
 
-
-void __fastcall ITEM_HandleAddToGround(D2GSPacketSrv9C* pPacket); // 0x004C25B0
 
 
 
@@ -786,8 +686,6 @@ struct D2PacketSpawnStrc
 
 D2UnitStrc* __fastcall CUNIT_AddClientMonster(D2UnitSpawnStrc*, unsigned char*, unsigned char*, unsigned short, int, int); // 0x00466360
 
-void __fastcall PALSHIFT_LoadPalShift(int); // 0x00477170
-
 
 void __stdcall D2COMMON_10475_PostStatToStatList(D2UnitStrc*, D2StatListStrc*, int); // 0x00626E10
 
@@ -796,8 +694,6 @@ void __fastcall AUTOMAP_RefreshItemStats(D2UnitStrc* pUnit);                    
 
 
 static void SCMD_RefreshUnitItems(D2UnitStrc* pUnit); // 0x0045D3B0
-
-extern unsigned char* gpSaveBuffer; // 0x007A5224
 
 static unsigned int gnSaveBufferSize; // 0x007A5228
 
@@ -842,8 +738,6 @@ static D2PacketListStrc* SCMD_GrowPacketBuffer(D2UnitStrc* pUnit); // 0x0045F610
 
 static void __stdcall SCMD_QueuePacket(unsigned char* pPacket, int nLength, D2UnitStrc* pUnit); // 0x0045F730
 
-void __stdcall GAME_HandleActivateApp(SMSGHANDLER_PARAMS* pMsg); // 0x0044C5E0
-
 
 enum { USE_RESULT = 0 };
 
@@ -861,8 +755,6 @@ struct D2MsgRecordChunkStrc;
 
 
 
-
-void __fastcall RECORD_RecordInputMessage(unsigned int uMessage, unsigned int wParam, int lParam); // 0x004514B0
 
 
 

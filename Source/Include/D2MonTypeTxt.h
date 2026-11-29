@@ -1,10 +1,13 @@
 #pragma once
-// Client: the part of a montype.txt record the client reads (the plural name string id at 0x0A).
+// montype.txt: one record per monster type (the type, up to three types it counts as, and the string ids of its
+// singular and plural names).
 
 #include "D2Check.h"
 
 struct D2MonTypeTxt
 {
-    char unused0x00[0x0A];
-    unsigned short wStrPlur;
+    short nType; // 0x00
+    short nEquiv[3]; // 0x02
+    unsigned short wStrSing; // 0x08
+    unsigned short wStrPlur; // 0x0A
 };

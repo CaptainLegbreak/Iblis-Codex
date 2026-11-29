@@ -81,7 +81,7 @@ void __fastcall GLCORE_SetGamma(int nGamma); // 0x005090B0
 
 int gnRenderWidth;                                                                                 // 0x007C9138
 
-extern void* ghDDrawWindow_007C9140; // 0x007C9140
+extern void* ghRenderWindow; // 0x007C9140
 
 int gbRenderPaused;                                                                                // 0x007C9144
 
@@ -1017,7 +1017,7 @@ static int GLCORE_OpenDevice(int nResolution, void* hWnd)
         break;
     }
 
-    ghDDrawWindow_007C9140 = hWnd;
+    ghRenderWindow = hWnd;
     gnGlideHandle = gpfnGrSstWinOpen(hWnd, nGrRes, nRefresh, 2, 0, 2, 0);
     if (gnGlideHandle)
     {
@@ -1186,7 +1186,7 @@ void __cdecl GLCORE_CloseAtExit()
 // 0x00509FE0
 int __cdecl GLCORE_PlayCutscene()
 {
-    if (!gbRenderPaused && GLCORE_ChangeRes(ghDDrawWindow_007C9140, 0))
+    if (!gbRenderPaused && GLCORE_ChangeRes(ghRenderWindow, 0))
     {
         GLCORE_SetGamma(0x64);
         return 1;

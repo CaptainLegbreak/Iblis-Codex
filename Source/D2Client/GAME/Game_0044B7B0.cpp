@@ -74,8 +74,6 @@ int gnStateStackCount; // 0x007A044C
 
 
 
-extern int gnBeltUiRecordRow; // 0x007A5218
-
 
 
 
@@ -203,9 +201,6 @@ extern unsigned int gnTickCounter_007A0498; // 0x007A0498
 
 
 extern "C" Auxiliary* __cdecl sub_004646A0_GetAuxiliary();
-
-extern "C" void __stdcall TEXT_FreeTextHeader(Allocation* allocation); // 0x006612A0
-
 
 extern "C" Context* gContext; // 0x007A0634
 

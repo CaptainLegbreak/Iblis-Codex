@@ -681,15 +681,15 @@ void __fastcall CHATDLG_DisableControl(D2WinControlStrc* pControl);             
 int __stdcall CHATDLG_OnLevelRestrictToggle(int nArg); // 0x00445550
 
 
-int __stdcall sub_004456A0_OnEnter(int nArg);                                                               // 0x004456A0
+int __stdcall CHATDLG_OnCreateNameEnter(int nArg);                                                               // 0x004456A0
 
 int __stdcall sub_004435D0_IsTextChar(D2WinControlStrc* pControl, int nArg, const char* pChar);             // 0x004435D0
 
 int __stdcall D2Win_10078_IsNumber(D2WinControlStrc* pControl, int nArg, const char* pChar);            // 0x004FE770
 
-int __stdcall sub_004456B0_OnEnter(int nArg);                                                               // 0x004456B0
+int __stdcall CHATDLG_OnMaxPlayersEnter(int nArg);                                                               // 0x004456B0
 
-int __stdcall sub_004456C0_OnEnter(int nArg);                                                               // 0x004456C0
+int __stdcall CHATDLG_OnLevelDiffEnter(int nArg);                                                               // 0x004456C0
 
 // 0x00445FF0
 void __cdecl COMCALLBACK_BuildCreateScreen()
@@ -728,7 +728,7 @@ void __cdecl COMCALLBACK_BuildCreateScreen()
     gpCreateName = CONTROL_Create(&gtCreateNameInit);
     sub_004FDD50_SetMaxLength(gpCreateName, 0x10);
     sub_004FDAD0_SetKeyCallback(gpCreateName, CHATDLG_IsNameChar);
-    sub_004FDB00_SetEnterCallback(gpCreateName, sub_004456A0_OnEnter);
+    sub_004FDB00_SetEnterCallback(gpCreateName, CHATDLG_OnCreateNameEnter);
     gpCreatePassword = CONTROL_Create(&gtCreatePasswordInit);
     sub_004FDD50_SetMaxLength(gpCreatePassword, 0x10);
     sub_004FDAD0_SetKeyCallback(gpCreatePassword, CHATDLG_IsPrintableChar);
@@ -745,7 +745,7 @@ void __cdecl COMCALLBACK_BuildCreateScreen()
         sub_004FFE10_SetTextA(gpMaxPlayerControl, gszMaxPlayersText);
         sub_004FDD50_SetMaxLength(gpMaxPlayerControl, 3);
         sub_004FDAD0_SetKeyCallback(gpMaxPlayerControl, D2Win_10078_IsNumber);
-        sub_004FDB00_SetEnterCallback(gpMaxPlayerControl, sub_004456B0_OnEnter);
+        sub_004FDB00_SetEnterCallback(gpMaxPlayerControl, CHATDLG_OnMaxPlayersEnter);
         gpLevelDiffCheck = (D2WinButtonStrc *)CONTROL_Create(&gtLevelDiffCheckInit);
         BUTTON_SetIsPressed(gpLevelDiffCheck, 1);
         gpLevelDiffBoxImage = CONTROL_Create(&gtLevelDiffBoxImageInit);
@@ -753,7 +753,7 @@ void __cdecl COMCALLBACK_BuildCreateScreen()
         sub_004FFE10_SetTextA(gpLevelDiffEdit, gszLevelDiffText);
         sub_004FDD50_SetMaxLength(gpLevelDiffEdit, 3);
         sub_004FDAD0_SetKeyCallback(gpLevelDiffEdit, D2Win_10078_IsNumber);
-        sub_004FDB00_SetEnterCallback(gpLevelDiffEdit, sub_004456C0_OnEnter);
+        sub_004FDB00_SetEnterCallback(gpLevelDiffEdit, CHATDLG_OnLevelDiffEnter);
 // build: symbol ?CONTROL_SetEnabled@* 0x004F96F0
         CONTROL_SetEnabled(gpLevelDiffEdit, 0);
         gpLevelDiffLabel = CONTROL_Create(&gtLevelDiffLabelInit);
@@ -2756,7 +2756,7 @@ int __fastcall COMCALLBACK_IsValidKeyText(const char* szKey)
 
 extern "C" char gData_0070CD94[]; // 0x0070CD94
 extern "C" char gpBnetCancelButtonBlankCelFileB[]; // 0x0077BD2C
-int __stdcall sub_004438C0_OnCancel(int nArg); // 0x004438C0
+int __stdcall CHATDLG_OnCreateCancel(int nArg); // 0x004438C0
 extern "C" char gData_0070CD84[]; // 0x0070CD84
 extern "C" char gpPlayerProfileBckgCelFileA[]; // 0x0077BD3C
 extern "C" char gpPlayerProfileBckgCelFileB[]; // 0x0077BD40
@@ -2769,7 +2769,7 @@ extern "C" char gpJoinGameBckgCelFile[]; // 0x0077BC50
 extern "C" char gpGameButtonBlankCelFile[]; // 0x0077BC5C
 extern "C" char gpJoinGameClickBoxCelFile[]; // 0x0077BC60
 int __stdcall sub_00443C10_AlwaysOne(int nArg); // 0x00443C10
-int __stdcall sub_004450D0_OnGameListEvent(SMSGHANDLER_PARAMS* pMsg); // 0x004450D0
+int __stdcall CHATDLG_OnGameListEvent(SMSGHANDLER_PARAMS* pMsg); // 0x004450D0
 extern "C" char gpGreyLevelBoxCelFile[]; // 0x0077BC64
 extern "C" char gpRadioButtonCelFile[]; // 0x0077BC68
 extern "C" char gpNumberArrowsCelFileA[]; // 0x0077BCC0

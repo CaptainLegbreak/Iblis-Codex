@@ -1262,7 +1262,7 @@ int __fastcall SKILLS_RemoveWhirlwindStats(D2GameStrc* pGame, D2UnitStrc* pUnit,
         D2StatListStrc* pStatList = STATLIST_GetStatListFromUnitAndState(pUnit, pSkillsTxtRecord->nAuraState);
         if (pStatList)
         {
-            D2Common_10474(pUnit, pStatList);
+            STATLIST_ExpireUnitStatList(pUnit, pStatList);
             STATLIST_FreeStatList(pStatList);
         }
     }
@@ -2120,7 +2120,7 @@ static int __stdcall SKILLS_ApplyLeapAttackDamage(D2GameStrc* pGame, int nSkillI
         D2StatListStrc* pStatList = STATLIST_GetStatListFromUnitAndState(pDefender, STATE_STUNNED);
         if (pStatList)
         {
-            D2Common_10474(pDefender, pStatList);
+            STATLIST_ExpireUnitStatList(pDefender, pStatList);
             STATLIST_FreeStatList(pStatList);
         }
     }

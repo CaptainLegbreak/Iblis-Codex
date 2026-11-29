@@ -770,7 +770,7 @@ static void __stdcall SUNITINACTIVE_CompressInactiveMonster(D2GameStrc* pGame, D
             D2StatListStrc* pStatList = STATLIST_GetStatListFromUnitAndState(pUnit, nState);
             if (pStatList)
             {
-                D2Common_10474(pUnit, pStatList);
+                STATLIST_ExpireUnitStatList(pUnit, pStatList);
                 STATLIST_FreeStatList(pStatList);
             }
         }

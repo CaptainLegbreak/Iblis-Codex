@@ -1,3 +1,30 @@
+struct D2ClientInterfaceStrc;
+struct D2LowQualityItemsTxt;
+struct D2CelFileStrc;
+struct Unicode;
+struct D2MonsterDataStrc;
+struct D2ClientNotifyStrc;
+struct D2ClientRecordStrc;
+struct D2ItemStatCostTxt;
+struct D2StaticPathStrc;
+struct D2InventoryGridInfoStrc;
+struct RangeNode;
+struct LookupNode;
+
+// Pinned above the includes (docs/declaration-order.md): the function at 0x00488100 is equal unless
+// 32 to 40 names (mod 64) stand ahead of this declaration; 12 do. Add or remove nothing above it.
+extern "C" const char gszFormatD[]; // 0x006D57BC
+
+struct SMSGHANDLER_PARAMS;
+struct D2UnitStrc;
+struct D2ClientServiceStrc;
+struct D2DataTablesStrc;
+struct D2NpcButtonStrc;
+
+// Pinned above the includes: 0x00488B00 is equal with 2 to 33 names (mod 64) ahead of gaNpcButtons; 18 are.
+// Its definition stays below. Add or remove nothing above it.
+extern D2NpcButtonStrc gaNpcButtons[4]; // 0x007BC9E0
+
 #include "D2ClientUi.h"
 #include "D2Txt.h"
 #include "D2Unicode.h"
@@ -38,43 +65,27 @@
 #include "FogApi2.h"
 #include "D2WinApi2.h"
 
-struct D2ClientInterfaceStrc;
 
-struct D2LowQualityItemsTxt;
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt(&gszEmptyAssertText, sub_00408090(), line); exit(-1); }
 
 #define OFFSET(T,F) ((unsigned int)&(((T*)0)->F))
 
-struct D2CelFileStrc;
-
-struct Unicode;
-
-struct D2MonsterDataStrc;
-
-struct D2ClientNotifyStrc;
 
 
-struct D2ClientRecordStrc;
 
 
-struct D2ItemStatCostTxt;
 
-struct D2StaticPathStrc;
 
-struct D2InventoryGridInfoStrc;
 
-struct RangeNode;
 
-struct LookupNode;
 
-struct SMSGHANDLER_PARAMS;
 
-struct D2UnitStrc;
 
-struct D2ClientServiceStrc;
 
-struct D2DataTablesStrc;
+
+
+
 
 struct D2ItemsTxt;
 
@@ -496,7 +507,6 @@ extern int gbInvGoldButtonDown; // 0x007BCE30
 
 extern int gbStashGoldButtonDown; // 0x007BCE34
 
-extern "C" const char gszFormatD[]; // 0x006D57BC
 
 static int __stdcall INV_IsMouseInBox(int nLeft, int nBottom, int nWidth, int nHeight); // 0x00486820
 
@@ -6830,11 +6840,7 @@ void __fastcall INV_CutBracketToken(Unicode* pString, const Unicode* pToken)
 
 struct D2InventoryStrc;
 
-struct D2LowQualityItemsTxt
-{
-    char szName[0x20];
-    unsigned short wTblId;
-};
+#include "D2LowQualityItemDataTbl.h"
 
 struct D2RareAffixTxt
 {

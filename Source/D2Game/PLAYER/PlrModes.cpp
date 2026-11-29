@@ -1662,7 +1662,7 @@ static int EVENTS_HpRegen(D2UnitStrc* pUnit)
         D2StatListStrc* pHealthPotStatList = STATLIST_GetStatListFromUnitAndState(pUnit, STATE_HEALTHPOT);
         if (pHealthPotStatList)
         {
-            D2Common_10474(pUnit, pHealthPotStatList);
+            STATLIST_ExpireUnitStatList(pUnit, pHealthPotStatList);
             STATLIST_FreeStatList(pHealthPotStatList);
         }
     }
@@ -1719,7 +1719,7 @@ static void EVENTS_ManaRegen(D2UnitStrc* pUnit)
             D2StatListStrc* pManaPotStatList = STATLIST_GetStatListFromUnitAndState(pUnit, STATE_MANAPOT);
             if (pManaPotStatList)
             {
-                D2Common_10474(pUnit, pManaPotStatList);
+                STATLIST_ExpireUnitStatList(pUnit, pManaPotStatList);
                 STATLIST_FreeStatList(pManaPotStatList);
             }
         }

@@ -3052,13 +3052,13 @@ CELLIST* TSHashTable<CELLIST, HASHKEY_NONE>::InternalFind(unsigned int hashval, 
 }
 
 extern "C" void __cdecl CelFileConvertRle24To8(); // 0x00606B50
-extern "C" void __cdecl sub_00608540(); // 0x00608540
+extern "C" void __cdecl CelDrawRle(); // 0x00608540
 extern "C" void __cdecl CelCompressEncodeRleCels(); // 0x00608EE0
 
 extern "C" const CelFileBuildFn gData_006E3680[2] = { (CelFileBuildFn)&CelCompressEncodeRleCels, 0 }; // 0x006E3680
 #pragma comment(linker, "/alternatename:?gapfnCelFileBuilders@@3PAP6IXPAUCELLIST@@PAUD2CelFileStrc@@@ZA=_gData_006E3680")
 
-extern "C" const CELDRAWFN gData_006E3688[2] = { (CELDRAWFN)&sub_00608540, 0 }; // 0x006E3688
+extern "C" const CELDRAWFN gData_006E3688[2] = { (CELDRAWFN)&CelDrawRle, 0 }; // 0x006E3688
 #pragma comment(linker, "/alternatename:?gpfnCelDraw@@3PAP6IXPAUD2CelStrc@@PAEHHHHHHHHH@ZA=_gData_006E3688")
 
 extern "C" const CELFILECONVERTFN gData_006E3690[2] = { (CELFILECONVERTFN)&CelFileConvertRle24To8, 0 }; // 0x006E3690

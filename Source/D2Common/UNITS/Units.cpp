@@ -2075,7 +2075,7 @@ void __stdcall UNITS_StoreOwner(D2UnitStrc* pUnit, D2UnitStrc* pOwner)
                 pStatList = STATLIST_GetStatListFromUnitAndState(pUnit, STATE_SOURCEUNIT);
                 if (pStatList)
                 {
-                    D2Common_10474(pUnit, pStatList);
+                    STATLIST_ExpireUnitStatList(pUnit, pStatList);
                     STATLIST_FreeStatList(pStatList);
                 }
             }
@@ -3035,7 +3035,7 @@ int __stdcall UNITS_IsInMovingMode(D2UnitStrc* hUnit)
 
         case MONMODE_SKILL1:
         case MONMODE_SKILL2:
-            return MONSTERS_GetBaseIdFromMonsterId(CUNIT_GetMonsterBaseId(hUnit)) == MONSTER_VULTURE1;
+            return CUNIT_ValidateMonsterId(CUNIT_GetMonsterBaseId(hUnit)) == MONSTER_VULTURE1;
 
         default:
             return 0;

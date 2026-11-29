@@ -583,7 +583,7 @@ int __fastcall SKILLS_AuraCallback_BasicAura(D2AuraCallbackStrc* pAuraCallback, 
         D2StatListStrc* pPassive = STATLIST_GetStatListFromUnitAndState(pUnit, pArgs->nPassiveState);
         if (pPassive)
         {
-            D2Common_10474(pUnit, pPassive);
+            STATLIST_ExpireUnitStatList(pUnit, pPassive);
             STATLIST_FreeStatList(pPassive);
             STATES_ToggleGfxStateFlag(pUnit, pArgs->nPassiveState, 1);
         }
@@ -1253,12 +1253,12 @@ void __fastcall SKILLS_StatRemoveCallback_Conversion(D2UnitStrc* pUnit, int nSta
     STATLIST_SetUnitStat(pUnit, STAT_LEVEL, nConversionLevel, 0);
     STATLIST_SetUnitStat(pUnit, STAT_HITPOINTS, nNewHp << 8, 0);
     STATLIST_SetUnitStat(pUnit, STAT_MAXHP, nConversionMaxHp, 0);
-    D2Common_10474(pUnit, pConversionStatList);
+    STATLIST_ExpireUnitStatList(pUnit, pConversionStatList);
     STATLIST_FreeStatList(pConversionStatList);
 
     for (D2StatListStrc* i = STATLIST_GetStatListFromUnitAndFlag(pUnit, STATLIST_FLAG_8); i; i = STATLIST_GetStatListFromUnitAndFlag(pUnit, STATLIST_FLAG_8))
     {
-        D2Common_10474(pUnit, i);
+        STATLIST_ExpireUnitStatList(pUnit, i);
         STATLIST_FreeStatList(i);
     }
 }
@@ -1327,7 +1327,7 @@ Drain:
  UNITS_SetTargetUnitForDynamicUnit(pUnit, 0);
  for (D2StatListStrc* i = STATLIST_GetStatListFromUnitAndFlag(pTarget, 8); i; i = STATLIST_GetStatListFromUnitAndFlag(pTarget, 8))
  {
-  D2Common_10474(pTarget, i);
+  STATLIST_ExpireUnitStatList(pTarget, i);
   STATLIST_FreeStatList(i);
  }
  int nTargetLevel = STATLIST_UnitGetStatValue(pTarget, STAT_LEVEL, 0);

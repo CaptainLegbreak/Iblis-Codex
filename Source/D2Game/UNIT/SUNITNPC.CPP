@@ -187,10 +187,7 @@ D2SeedStrc* __fastcall SUNITPROXY_GetSeedFromNpcControl(D2GameStrc* pGame); // 0
 
 unsigned int __fastcall ITEMS_RollLimitedRandomNumber(D2SeedStrc* pSeed, int nMax); // 0x0045C3E0
 
-struct D2LowQualityItemsTxt
-{
-    char name[32];
-};
+#include "D2LowQualityItemDataTbl.h"
 
 
 int __fastcall CLIENTS_GetUnitX(D2UnitStrc* pUnit); // 0x0045ADF0
@@ -692,7 +689,7 @@ D2UnitStrc* __fastcall D2GAME_NPC_GenerateStoreItem(D2UnitStrc* hNPC, unsigned i
             pItem = D2GAME_CreateItemUnit(hNPC, nItemId, ptGame, 4, nQuality, 0, 1, nItemLevel, 0, 0, 0);
             if (ITEMS_GetItemQuality(pItem) == ITEMQUAL_INFERIOR)
             {
-                const char* szName = DATATBLS_GetLowQualityItemsTxtRecord(ITEMS_GetFileIndex(pItem))->name;
+                const char* szName = DATATBLS_GetLowQualityItemsTxtRecord(ITEMS_GetFileIndex(pItem))->szName;
                 if (!_stricmp(szName, "Cracked"))
             {
                 ITEMS_RemoveFromAllPlayers(ptGame, pItem);
@@ -2140,7 +2137,7 @@ int __fastcall D2GAME_NPC_RemoveStates(D2UnitStrc* pUnit)
             D2StatListStrc* pStatList = STATLIST_GetStatListFromUnitAndState(pUnit, nState);
             if (pStatList)
             {
-                D2Common_10474(pUnit, pStatList);
+                STATLIST_ExpireUnitStatList(pUnit, pStatList);
                 STATLIST_FreeStatList(pStatList);
                 bStateRemoved = 1;
             }
@@ -2169,7 +2166,7 @@ void __fastcall SUNITNPC_PetIterate_Heal(D2GameStrc* pGame, D2UnitStrc* pOwner, 
     D2StatListStrc* pStatListPoison = STATLIST_GetStatListFromUnitAndState(pUnit, STATE_POISON);
     if (pStatListPoison)
     {
-        D2Common_10474(pUnit, pStatListPoison);
+        STATLIST_ExpireUnitStatList(pUnit, pStatListPoison);
         STATLIST_FreeStatList(pStatListPoison);
         *(unsigned char*)pPlaySoundArg = 1;
     }
@@ -2177,7 +2174,7 @@ void __fastcall SUNITNPC_PetIterate_Heal(D2GameStrc* pGame, D2UnitStrc* pOwner, 
     D2StatListStrc* pStatListFreeze = STATLIST_GetStatListFromUnitAndState(pUnit, STATE_FREEZE);
     if (pStatListFreeze)
     {
-        D2Common_10474(pUnit, pStatListFreeze);
+        STATLIST_ExpireUnitStatList(pUnit, pStatListFreeze);
         STATLIST_FreeStatList(pStatListFreeze);
         *(unsigned char*)pPlaySoundArg = 1;
     }
@@ -2220,7 +2217,7 @@ void __fastcall D2GAME_NPC_HealPlayer(D2GameStrc* pGame, D2UnitStrc* pUnit, D2Un
     D2StatListStrc* pStatListPoison = STATLIST_GetStatListFromUnitAndState(pUnit, STATE_POISON);
     if (pStatListPoison)
     {
-        D2Common_10474(pUnit, pStatListPoison);
+        STATLIST_ExpireUnitStatList(pUnit, pStatListPoison);
         STATLIST_FreeStatList(pStatListPoison);
         bPlaySound = 1;
     }
@@ -2228,7 +2225,7 @@ void __fastcall D2GAME_NPC_HealPlayer(D2GameStrc* pGame, D2UnitStrc* pUnit, D2Un
     D2StatListStrc* pStatListFreeze = STATLIST_GetStatListFromUnitAndState(pUnit, STATE_FREEZE);
     if (pStatListFreeze)
     {
-        D2Common_10474(pUnit, pStatListFreeze);
+        STATLIST_ExpireUnitStatList(pUnit, pStatListFreeze);
         STATLIST_FreeStatList(pStatListFreeze);
         bPlaySound = 1;
     }
@@ -2663,7 +2660,7 @@ int __fastcall D2GAME_STORES_SellItem(D2GameStrc* ptGame,D2UnitStrc* player,int 
     const int vendorId=npc->dwClassId;
     int price=ITEMS_GetTransactionCost(player,item,ptGame->nDifficulty,QUESTS_GetPlayerQuestRecord(ptGame,player),vendorId,1);
     int keep=1;
-    if (ITEMS_GetItemQuality(item)==ITEMQUAL_INFERIOR) { const char* name=DATATBLS_GetLowQualityItemsTxtRecord(ITEMS_GetFileIndex(item))->name; if (!_stricmp(name,"Cracked")) keep=0; }
+    if (ITEMS_GetItemQuality(item)==ITEMQUAL_INFERIOR) { const char* name=DATATBLS_GetLowQualityItemsTxtRecord(ITEMS_GetFileIndex(item))->szName; if (!_stricmp(name,"Cracked")) keep=0; }
     if (ITEMS_CheckItemFlag(item,0x100,0x505,".\\UNIT\\SUNITNPC.CPP")) keep=0;
     if (ITEMS_GetItemType(item)==ITEMTYPE_PLAYER_BODY_PART) keep=0;
     if (ITEMS_CheckItemFlag(item,0x1000000,0x50D,".\\UNIT\\SUNITNPC.CPP")) keep=0;

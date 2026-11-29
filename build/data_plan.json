@@ -280,7 +280,7 @@
    "externs": [
     "extern \"C\" char gData_0070CD94[]; // 0x0070CD94",
     "extern \"C\" char gpBnetCancelButtonBlankCelFileB[]; // 0x0077BD2C",
-    "extern \"C\" void __cdecl sub_004438C0_OnCancel(); // 0x004438C0",
+    "extern \"C\" void __cdecl CHATDLG_OnCreateCancel(); // 0x004438C0",
     "extern \"C\" char gData_0070CD84[]; // 0x0070CD84",
     "extern \"C\" char gpPlayerProfileBckgCelFileA[]; // 0x0077BD3C",
     "extern \"C\" char gpPlayerProfileBckgCelFileB[]; // 0x0077BD40",
@@ -293,7 +293,7 @@
     "extern \"C\" char gpGameButtonBlankCelFile[]; // 0x0077BC5C",
     "extern \"C\" char gpJoinGameClickBoxCelFile[]; // 0x0077BC60",
     "extern \"C\" void __cdecl sub_00443C10_AlwaysOne(); // 0x00443C10",
-    "extern \"C\" void __cdecl sub_004450D0_OnGameListEvent(); // 0x004450D0",
+    "extern \"C\" void __cdecl CHATDLG_OnGameListEvent(); // 0x004450D0",
     "extern \"C\" char gpGreyLevelBoxCelFile[]; // 0x0077BC64",
     "extern \"C\" char gpRadioButtonCelFile[]; // 0x0077BC68",
     "extern \"C\" char gpNumberArrowsCelFileA[]; // 0x0077BCC0",
@@ -1334,7 +1334,7 @@
    "definitions": 0,
    "lang": "cpp",
    "state": "sourced",
-   "sourced": 4
+   "sourced": 3
   },
   "Source/D2Lang/Unknown_00526490.cpp": {
    "bytes": 0,
@@ -1364,7 +1364,8 @@
    "fn_types": {},
    "include": "gen/data/Source/SRP/SRP.inc",
    "lang": "cpp",
-   "state": "included"
+   "state": "included",
+   "sourced": 1
   },
   "Source/D2Game/ITEMS/ItemMode.cpp": {
    "bytes": 92,
@@ -15109,7 +15110,7 @@
      32,
      "0x004438C0",
      "names.json",
-     "sub_004438C0_OnCancel",
+     "CHATDLG_OnCreateCancel",
      0,
      "func"
     ]
@@ -26052,7 +26053,7 @@
      32,
      "0x004450D0",
      "source",
-     "sub_004450D0_OnGameListEvent",
+     "CHATDLG_OnGameListEvent",
      0,
      "func"
     ],
@@ -77545,7 +77546,7 @@
    "cname": null,
    "declared": true,
    "decorated": null,
-   "file": "Source/D2BNClient/Unknown_00518C00.cpp",
+   "file": "Source/D2BNClient/CACHE.CPP",
    "fill": 256,
    "form": "declared",
    "fwd": null,
@@ -80281,7 +80282,7 @@
    "cname": "gData_00730AA0",
    "declared": false,
    "decorated": null,
-   "file": "Source/D2Lang/Unknown_00526100.cpp",
+   "file": "Source/SRP/SRP.cpp",
    "form": "bytes",
    "fwd": "extern \"C\" struct d2data_00730AA0_t gData_00730AA0; // 0x00730AA0",
    "head": "extern \"C\" struct d2data_00730AA0_t gData_00730AA0 = ",

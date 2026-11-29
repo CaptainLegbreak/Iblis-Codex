@@ -97,11 +97,6 @@ struct D2QualityItemsTxt
     unsigned short wEffect2TblId;
 };
 
-struct D2LowQualityItemsTxt
-{
-    char szName[32];
-    unsigned short wTblId;
-};
 
 struct D2ItemStatCostDescStrc
 {
@@ -162,7 +157,7 @@ extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 extern "C" const char gszTxtField_index[]; // 0x006E9CCC
 
 
-unsigned short __stdcall D2LANG_GetTblIndex(const char* szReference, void** ppUnicode); // 0x00524D30
+unsigned short __stdcall STRTABLE_FindString(const char* szReference, void** ppUnicode); // 0x00524D30
 
 struct D2ItemRatioTxt
 {
@@ -224,7 +219,7 @@ enum D2C_TxtFieldTypes
     TXTFIELD_CALCTODWORD = 25,
 };
 
-extern int gbLoadFromBin; // 0x00744308
+extern int DATATBLS_LoadFromBin; // 0x00744308
 
 extern "C" unsigned int __security_cookie; // 0x00749DE0
 
@@ -887,7 +882,7 @@ void __fastcall DATATBLS_LoadRareSuffix_PrefixTxt(void* hArchive)
     void* pUnicode = 0;
     for (int i = 0; i < sgtRareItemModsDataTblDesc.nRareAffixTxtRecordCount; ++i)
     {
-        sgtRareItemModsDataTblDesc.pRareAffixTxt[i].wStringId = D2LANG_GetTblIndex(sgtRareItemModsDataTblDesc.pRareAffixTxt[i].szName, &pUnicode);
+        sgtRareItemModsDataTblDesc.pRareAffixTxt[i].wStringId = STRTABLE_FindString(sgtRareItemModsDataTblDesc.pRareAffixTxt[i].szName, &pUnicode);
     }
 }
 
@@ -1016,7 +1011,7 @@ void __fastcall DATATBLS_LoadUniqueItemsTxt(void* hArchive)
         pUniqueItemsTxtRecord->wId = i;
         FOG_10216_AddRecordToLinkingTable(sgtDataTables.pUniqueItemsLinker, pUniqueItemsTxtRecord->szName);
         void* pUnicode = 0;
-        pUniqueItemsTxtRecord->wTblIndex = D2LANG_GetTblIndex(pUniqueItemsTxtRecord->szName, &pUnicode);
+        pUniqueItemsTxtRecord->wTblIndex = STRTABLE_FindString(pUniqueItemsTxtRecord->szName, &pUnicode);
         if (!pUniqueItemsTxtRecord->wTblIndex)
         {
             pUniqueItemsTxtRecord->wTblIndex = 5383;
@@ -1079,12 +1074,12 @@ void __fastcall DATATBLS_LoadQualityItemsTxt(void* hArchive)
     {
         if (gQualityItemDataTables.pQualityItemsTxt[i].szEffect1[0])
         {
-            gQualityItemDataTables.pQualityItemsTxt[i].wEffect1TblId = D2LANG_GetTblIndex(gQualityItemDataTables.pQualityItemsTxt[i].szEffect1, &pUnicode);
+            gQualityItemDataTables.pQualityItemsTxt[i].wEffect1TblId = STRTABLE_FindString(gQualityItemDataTables.pQualityItemsTxt[i].szEffect1, &pUnicode);
         }
 
         if (gQualityItemDataTables.pQualityItemsTxt[i].szEffect2[0])
         {
-            gQualityItemDataTables.pQualityItemsTxt[i].wEffect2TblId = D2LANG_GetTblIndex(gQualityItemDataTables.pQualityItemsTxt[i].szEffect2, &pUnicode);
+            gQualityItemDataTables.pQualityItemsTxt[i].wEffect2TblId = STRTABLE_FindString(gQualityItemDataTables.pQualityItemsTxt[i].szEffect2, &pUnicode);
         }
     }
 }
@@ -1176,7 +1171,7 @@ void __fastcall DATATBLS_LoadGemsTxt(void* hArchive)
         szReference[2] = (gGemDataTables.pGemsTxt[i].szItemCode[2] == ' ') ? 0 : gGemDataTables.pGemsTxt[i].szItemCode[2];
         szReference[3] = 0;
 
-        gGemDataTables.pGemsTxt[i].wStringId = D2LANG_GetTblIndex(szReference, &pUnicode);
+        gGemDataTables.pGemsTxt[i].wStringId = STRTABLE_FindString(szReference, &pUnicode);
     }
 
     for (int i = 0; i < gGemDataTables.nGemsTxtRecordCount; ++i)
@@ -1278,7 +1273,7 @@ void __fastcall DATATBLS_LoadLowQualityItemsTxt(void* hArchive)
     void* pUnicode = 0;
     for (int i = 0; i < gLowQualityItemDataTables.nLowQualityItemsTxtRecordCount; ++i)
     {
-        gLowQualityItemDataTables.pLowQualityItemsTxt[i].wTblId = D2LANG_GetTblIndex(gLowQualityItemDataTables.pLowQualityItemsTxt[i].szName, &pUnicode);
+        gLowQualityItemDataTables.pLowQualityItemsTxt[i].wTblId = STRTABLE_FindString(gLowQualityItemDataTables.pLowQualityItemsTxt[i].szName, &pUnicode);
     }
 }
 
@@ -1825,7 +1820,7 @@ void __fastcall DATATBLS_LoadItemTypesTxt(void* hArchive)
     sgtDataTables.pItemTypesLinker = FOG_AllocLinker(".\\DATATBLS\\ItemTbls.cpp", 0x884);
     sgtDataTables.pItemTypesTxt = (D2ItemTypesTxt*)DATATBLS_CompileTxt(hArchive, "itemtypes", pTbl, &sgtDataTables.nItemTypesTxtRecordCount, sizeof(D2ItemTypesTxt));
 
-    if (!gbCompileTxt && gbLoadFromBin)
+    if (!gbCompileTxt && DATATBLS_LoadFromBin)
     {
         for (int i = 0; i < sgtDataTables.nItemTypesTxtRecordCount; ++i)
         {
