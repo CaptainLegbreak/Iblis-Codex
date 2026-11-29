@@ -4126,7 +4126,7 @@ int __fastcall CHATDLG_RunChat(D2ConfigStrc* pInfo)
     gnChatLaunchMode = 0;
     gbDone = 0;
     gdwGlobal_0077BBF8 = 1;
-    gpLaunchFuncs = *(D2LaunchFuncsStrc**)((char*)pInfo + 0x225);
+    gpLaunchFuncs = (D2LaunchFuncsStrc*)pInfo->pComInterface;
     D2_ASSERT(gpLaunchFuncs, 3303);
     if (!gpLaunchFuncs->pfnIsSocketConnected())
         gbDone = 4;
