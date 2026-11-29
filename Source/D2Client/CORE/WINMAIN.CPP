@@ -13,6 +13,7 @@
 #include "D2NetApi.h"
 #include "D2MCPClientApi.h"
 #include "D2MCPClientApi2.h"
+#include "D2McpInfo.h"
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
 
@@ -49,8 +50,6 @@ struct D2McpPacket0AStrc;
 struct D2McpPacket18Strc;
 
 struct D2McpPacket10Strc;
-
-struct D2McpInfoStrc;
 
 struct Unicode;
 
@@ -1534,23 +1533,6 @@ extern "C" unsigned int __cdecl strlen(const char* pString);
 extern unsigned short gwMcpRequestId; // 0x00798F8C
 
 
-
-
-struct D2McpInfoStrc
-{
-    unsigned short f_0;
-    unsigned short unk0x02;
-    int unk0x04;
-    int nValue;
-    unsigned char nByte0C;
-    unsigned char nByte0D;
-    unsigned char nByte0E;
-    unsigned char unk0x0F;
-    int nCount;
-    int nToken;
-    char unk0x18[0x10];
-    char szName[0x20];
-};
 
 
 void __fastcall sub_00526F20_ToUnicode(Unicode* pDst, const char* szSrc, int nMaxLength); // 0x00526F20
