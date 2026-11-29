@@ -93,7 +93,7 @@ int __fastcall GFXUTIL_GetOverlayFrameCount(D2UnitStrc* pUnit, D2UnitOverlayStrc
 
 void __fastcall DLIGHTMAP_ReleaseLight(void* pResource); // 0x004743D0
 
-extern unsigned int gdwBitMasks_006CE268[]; // 0x006CE268
+extern const unsigned int gdwBitMasks[]; // 0x006CE268
 
 
 
@@ -2476,7 +2476,7 @@ static unsigned char GFX_GetHealthBarColor(D2UnitStrc* pUnit)
         return gabHealthBarColors[0];
     }
     D2MonStatsTxt* pMonStatsTxtRecord = DATATBLS_GetMonStatsTxtRecordInl(nClass);
-    if (pMonStatsTxtRecord->nMonStatsFlags[MONSTATSFLAGINDEX_INTERACT >> 3] & gdwBitMasks_006CE268[MONSTATSFLAGINDEX_INTERACT & 7])
+    if (pMonStatsTxtRecord->nMonStatsFlags[MONSTATSFLAGINDEX_INTERACT >> 3] & gdwBitMasks[MONSTATSFLAGINDEX_INTERACT & 7])
     {
         return gabHealthBarColors[3];
     }

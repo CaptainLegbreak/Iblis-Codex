@@ -4180,7 +4180,7 @@ int __fastcall MISSMODE_SrvDmgHitHandler(D2GameStrc* pGame, D2UnitStrc* pMissile
     D2UnitStrc* pOwner = SUNIT_GetOwner(pGame, pMissile);
     int nHitResult = 2;
     int nPierceFlags = 3;
-    if (pTxt->nMissileFlags[0] & gdwBitMasks_006CE268[1])
+    if (pTxt->nMissileFlags[0] & gdwBitMasks[1])
     {
         nHitResult = 0;
     }
@@ -4204,7 +4204,7 @@ int __fastcall MISSMODE_SrvDmgHitHandler(D2GameStrc* pGame, D2UnitStrc* pMissile
         }
     }
 
-    if (pOwner && pUnit && (pTxt->nMissileFlags[0] & gdwBitMasks_006CE268[2])
+    if (pOwner && pUnit && (pTxt->nMissileFlags[0] & gdwBitMasks[2])
         && (STATLIST_UnitGetStatValue(pOwner, STAT_SKILL_PIERCE, 0) || STATLIST_UnitGetItemStatOrSkillStatValue(pOwner, STAT_ITEM_PIERCE, 0)))
     {
         nPierceFlags = MISSMODE_GetPierceFlags(pMissile);
@@ -4300,7 +4300,7 @@ static inline int __fastcall MISSMODE_SrvDmgHitHandler_005B01F0(D2GameStrc* pGam
     D2UnitStrc* pOwner = SUNIT_GetOwner(pGame, pMissile);
     int nHitResult = 2;
     int nPierceFlags = 3;
-    if (pTxt->nMissileFlags[0] & gdwBitMasks_006CE268[1])
+    if (pTxt->nMissileFlags[0] & gdwBitMasks[1])
     {
         nHitResult = 0;
     }
@@ -4324,7 +4324,7 @@ static inline int __fastcall MISSMODE_SrvDmgHitHandler_005B01F0(D2GameStrc* pGam
         }
     }
 
-    if (pOwner && pUnit && (pTxt->nMissileFlags[0] & gdwBitMasks_006CE268[2])
+    if (pOwner && pUnit && (pTxt->nMissileFlags[0] & gdwBitMasks[2])
         && (STATLIST_UnitGetStatValue(pOwner, STAT_SKILL_PIERCE, 0) || STATLIST_UnitGetItemStatOrSkillStatValue(pOwner, STAT_ITEM_PIERCE, 0)))
     {
         nPierceFlags = MISSMODE_GetPierceFlags(pMissile);

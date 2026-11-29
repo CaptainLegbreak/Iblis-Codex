@@ -384,8 +384,8 @@ D2WinListStrc* __fastcall LIST_Create(int nX, int nY, int nWidth, int nHeight, D
     D2WinListStrc* pList = (D2WinListStrc*)FOG_Alloc(sizeof(D2WinListStrc), ".\\Src\\D2WinList.cpp", 0x2E, 0);
     memset(pList, 0, sizeof(D2WinListStrc));
     pList->eType = D2WIN_LIST;
-    pList->dwFlags |= gdwBitMasks_006CE268[0];
-    pList->dwFlags |= gdwBitMasks_006CE268[2];
+    pList->dwFlags |= gdwBitMasks[0];
+    pList->dwFlags |= gdwBitMasks[2];
     pList->nImageX = nX;
     pList->nImageY = nY;
     pList->nWidth = nWidth;

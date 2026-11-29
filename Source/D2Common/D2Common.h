@@ -137,7 +137,7 @@ extern int gnObjectsTxtRecordCount; // 0x0096D474
 extern int gnShrinesTxtRecordCount; // 0x0096D46C
 extern int gnSkillsCalcFunctions; // 0x007457AC
 extern int gnTimeRates[]; // 0x007443E4
-extern unsigned int gdwBitMasks_006CE268[]; // 0x006CE268
+extern const unsigned int gdwBitMasks[]; // 0x006CE268
 extern void (__fastcall* gRoomExSetStatus[4])(D2DrlgRoomStrc*); // 0x00744384
 extern void (__fastcall* gRoomExUnsetStatus[4])(D2DrlgRoomStrc*); // 0x00744394
 extern void __fastcall DRLGOUTDOORS_SpawnOutdoorLevelPresetEx(D2DrlgLevelStrc* pLevel, int nX, int nY, int nPreset, int nFile, int nFlag); // 0x006743C0

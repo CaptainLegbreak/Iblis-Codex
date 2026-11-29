@@ -55,7 +55,7 @@ int __fastcall PROGRESSBAR_Draw(D2WinControlStrc* pControl)
 
     D2_ASSERT(pProgressBar->controlHeader.eType == D2WIN_PROGRESSBAR, 0x4F);
 
-    if (!(pProgressBar->controlHeader.dwFlags & gdwBitMasks_006CE268[2]) || !(pProgressBar->controlHeader.dwFlags & gdwBitMasks_006CE268[0]))
+    if (!(pProgressBar->controlHeader.dwFlags & gdwBitMasks[2]) || !(pProgressBar->controlHeader.dwFlags & gdwBitMasks[0]))
     {
         return 0;
     }
@@ -78,8 +78,8 @@ D2WinProgressBarStrc* __fastcall PROGRESSBAR_Create(int nX, int nY, int nWidth, 
     D2WinProgressBarStrc* pProgressBar = (D2WinProgressBarStrc*)FOG_Alloc(sizeof(D2WinProgressBarStrc), ".\\Src\\D2WinProgressBar.cpp", 0x1A, 0);
     memset(pProgressBar, 0, sizeof(D2WinProgressBarStrc));
     pProgressBar->controlHeader.eType = D2WIN_PROGRESSBAR;
-    pProgressBar->controlHeader.dwFlags |= gdwBitMasks_006CE268[0];
-    pProgressBar->controlHeader.dwFlags |= gdwBitMasks_006CE268[2];
+    pProgressBar->controlHeader.dwFlags |= gdwBitMasks[0];
+    pProgressBar->controlHeader.dwFlags |= gdwBitMasks[2];
     pProgressBar->controlHeader.pCellFile = 0;
     pProgressBar->controlHeader.nImageX = nX;
     pProgressBar->controlHeader.nImageY = nY;

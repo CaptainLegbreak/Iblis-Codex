@@ -178,7 +178,7 @@ int __fastcall IMAGE2_Draw(D2WinControlStrc* pControl)
 
     D2_ASSERT(pImage->eType == D2WIN_IMAGE, 0xB6);
 
-    if (!(pImage->dwFlags & gdwBitMasks_006CE268[2]) || !(pImage->dwFlags & gdwBitMasks_006CE268[0]))
+    if (!(pImage->dwFlags & gdwBitMasks[2]) || !(pImage->dwFlags & gdwBitMasks[0]))
     {
         return 0;
     }
@@ -340,7 +340,7 @@ int __stdcall IMAGE2_HandleMouseDown(SMSGHANDLER_PARAMS* pMsg)
 
     D2_ASSERT(pImage->eType == D2WIN_IMAGE, 0x159);
 
-    if (!(pImage->dwFlags & gdwBitMasks_006CE268[2]) || !(pImage->dwFlags & gdwBitMasks_006CE268[0]))
+    if (!(pImage->dwFlags & gdwBitMasks[2]) || !(pImage->dwFlags & gdwBitMasks[0]))
     {
         return 0;
     }

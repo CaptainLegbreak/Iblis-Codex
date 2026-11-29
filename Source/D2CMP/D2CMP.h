@@ -25,7 +25,7 @@ extern "C" double __cdecl sqrt(double x); // 0x006879C0
 extern const char gszSubTileFile[]; // 0x006E61F8
 extern int gaDirectionIndex64[][64]; // 0x006E45A0
 extern int gbCmpCompressedDataMode; // 0x00741EFC
-extern unsigned int gdwBitMasks_006CE268[]; // 0x006CE268
+extern const unsigned int gdwBitMasks[]; // 0x006CE268
 int __fastcall ARCHIVE_OpenFile(void* pUnused, const char* szFileName, void** phFile, int bAllowMissing); // 0x00516E46
 int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char* szFile, int nLine, int n0); // 0x0040B480
 int __fastcall FOG_AsyncDataTestLoaded(AsyncData* ptAsyncData); // 0x0040A7F0

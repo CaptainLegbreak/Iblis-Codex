@@ -253,7 +253,7 @@ extern int gnAct3NpcIds[7]; // 0x007318F4
 extern int gnAct5NpcIds[7]; // 0x00731910
 extern unsigned char gnObjectGoreLevel; // 0x00731BBC
 extern unsigned char gnObjectPopulateDensity; // 0x00731BBD
-extern unsigned int gdwBitMasks_006CE268[]; // 0x006CE268
+extern const unsigned int gdwBitMasks[]; // 0x006CE268
 extern void __fastcall DEBUG_Stub9(Game*,Unit*,Unit*,int,int,int,int,const char*,unsigned char); // 0x005347D0
 extern void __fastcall DEBUG_ReportAbsorb(Game*,Unit*,Unit*,int,const char*); // 0x005347E0
 extern void __fastcall EVENT_FreeEventQueue(D2GameStrc*); // 0x00541400

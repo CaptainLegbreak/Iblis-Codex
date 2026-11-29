@@ -83,7 +83,7 @@ int __fastcall POPUP_UpdateHoveredLine(D2WinControlStrc* pControl)
 
     D2_ASSERT(pPopUp->eType == D2WIN_POPUP, 0xA6);
 
-    if (!(pPopUp->dwFlags & gdwBitMasks_006CE268[2]) || !(pPopUp->dwFlags & gdwBitMasks_006CE268[0]))
+    if (!(pPopUp->dwFlags & gdwBitMasks[2]) || !(pPopUp->dwFlags & gdwBitMasks[0]))
     {
         return 0;
     }
@@ -120,7 +120,7 @@ int __stdcall POPUP_IsActive()
     if (!pPopUp)
         return 0;
     D2_ASSERT(pPopUp->eType == D2WIN_POPUP, 0x62);
-    if (!(pPopUp->dwFlags & gdwBitMasks_006CE268[2]) || !(pPopUp->dwFlags & gdwBitMasks_006CE268[0]))
+    if (!(pPopUp->dwFlags & gdwBitMasks[2]) || !(pPopUp->dwFlags & gdwBitMasks[0]))
         return 0;
     return 1;
 }
@@ -130,7 +130,7 @@ int __stdcall POPUP_HandleMouseButtonInput(SMSGHANDLER_PARAMS* pMsg)
 {
     D2WinPopUpStrc* pPopUp = gpPopUp;
     D2_ASSERT(pPopUp->eType == D2WIN_POPUP, 0x90);
-    if (!(pPopUp->dwFlags & gdwBitMasks_006CE268[2]) || !(pPopUp->dwFlags & gdwBitMasks_006CE268[0]))
+    if (!(pPopUp->dwFlags & gdwBitMasks[2]) || !(pPopUp->dwFlags & gdwBitMasks[0]))
         return 0;
     const int nCurrentLine = pPopUp->nCurrentLine;
     if (nCurrentLine == -1)
@@ -153,7 +153,7 @@ int __fastcall POPUP_Draw(D2WinControlStrc* pControl)
 
     D2_ASSERT(pPopUp->eType == D2WIN_POPUP, 0xC6);
 
-    if (!(pPopUp->dwFlags & gdwBitMasks_006CE268[2]) || !(pPopUp->dwFlags & gdwBitMasks_006CE268[0]))
+    if (!(pPopUp->dwFlags & gdwBitMasks[2]) || !(pPopUp->dwFlags & gdwBitMasks[0]))
     {
         return 0;
     }
@@ -185,9 +185,9 @@ void __stdcall POPUP_Create()
     D2WinPopUpStrc* pPopUp = (D2WinPopUpStrc*)FOG_Alloc(sizeof(D2WinPopUpStrc), ".\\Src\\D2WinPopup.cpp", 0x29, 0);
     memset(pPopUp, 0, sizeof(D2WinPopUpStrc));
     pPopUp->eType = D2WIN_POPUP;
-    pPopUp->dwFlags |= gdwBitMasks_006CE268[0];
-    pPopUp->dwFlags |= gdwBitMasks_006CE268[2];
-    pPopUp->dwFlags |= gdwBitMasks_006CE268[3];
+    pPopUp->dwFlags |= gdwBitMasks[0];
+    pPopUp->dwFlags |= gdwBitMasks[2];
+    pPopUp->dwFlags |= gdwBitMasks[3];
     pPopUp->nImageX = gtMousePosition.x;
     pPopUp->nImageY = gtMousePosition.y;
     pPopUp->pfDraw = POPUP_Draw;

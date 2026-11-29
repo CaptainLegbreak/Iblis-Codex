@@ -320,7 +320,7 @@ static void __fastcall CodecBuildColorMapsFromBits(D2CmpByteMapStrc* pForward, c
     unsigned char abFlags[0x100];
     for (int i = 0; i < 0x100; ++i)
     {
-        abFlags[i] = (pBits[i >> 5] & gdwBitMasks_006CE268[i & 0x1F]) != 0;
+        abFlags[i] = (pBits[i >> 5] & gdwBitMasks[i & 0x1F]) != 0;
     }
     CodecBuildColorMaps(*(D2CmpByteMapArgStrc*)&pInverse, abFlags, pForward);
 }
@@ -650,7 +650,7 @@ static void __stdcall CODEC_DecodeCell(D2CmpBitCursorStrc* pCursor, D2CmpBitCurs
 
 static inline int DccTestBit(const unsigned int* pBits, int nBit)
 {
-    return pBits[nBit >> 5] & gdwBitMasks_006CE268[nBit & 0x1F];
+    return pBits[nBit >> 5] & gdwBitMasks[nBit & 0x1F];
 }
 
 // CodecDecodeDccData takes the sprite file as an unsigned int.

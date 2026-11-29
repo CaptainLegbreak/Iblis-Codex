@@ -738,7 +738,7 @@ int __fastcall TEXTBOX_Draw(D2WinTextBoxStrc* pTextBox)
     D2_ASSERT(pTextBox, 0x3BC);
     D2_ASSERT(pTextBox->eType == 4, 0x3BD);
 
-    if (!(pTextBox->dwFlags & gdwBitMasks_006CE268[2]) || !(pTextBox->dwFlags & gdwBitMasks_006CE268[0]))
+    if (!(pTextBox->dwFlags & gdwBitMasks[2]) || !(pTextBox->dwFlags & gdwBitMasks[0]))
     {
         return 0;
     }
@@ -926,7 +926,7 @@ int __stdcall TEXTBOX_HandleMouseDown(SMSGHANDLER_PARAMS* pMsg)
     D2_ASSERT(pTextBox, 0x4D0);
     D2_ASSERT(pTextBox->eType == 4, 0x4D1);
 
-    if (!(pTextBox->dwFlags & gdwBitMasks_006CE268[2]) || !(pTextBox->dwFlags & gdwBitMasks_006CE268[0]) || pTextBox->nNumLines < 1)
+    if (!(pTextBox->dwFlags & gdwBitMasks[2]) || !(pTextBox->dwFlags & gdwBitMasks[0]) || pTextBox->nNumLines < 1)
     {
         return 0;
     }
@@ -962,7 +962,7 @@ int __stdcall TEXTBOX_HandleVirtualKeyInput(SMSGHANDLER_PARAMS* pMsg)
     D2_ASSERT(pTextBox, 0x501);
     D2_ASSERT(pTextBox->eType == D2WIN_TEXTBOX, 0x502);
 
-    if (!(pTextBox->dwFlags & gdwBitMasks_006CE268[2]) || !(pTextBox->dwFlags & gdwBitMasks_006CE268[0])
+    if (!(pTextBox->dwFlags & gdwBitMasks[2]) || !(pTextBox->dwFlags & gdwBitMasks[0])
 // build: symbol ?CONTROL_GetFocusedEditBox@* 0x004F9200
         || pTextBox->nNumLines < 1 || pTextBox->nCurrentLine == -1 || CONTROL_GetFocusedEditBox())
     {
@@ -1218,8 +1218,8 @@ D2WinTextBoxStrc* __fastcall D2Win_10042_TEXTBOX_Create(int nX, int nY, int nWid
     }
 
     pTextBox->eType = 4;
-    pTextBox->dwFlags |= gdwBitMasks_006CE268[0];
-    pTextBox->dwFlags |= gdwBitMasks_006CE268[2];
+    pTextBox->dwFlags |= gdwBitMasks[0];
+    pTextBox->dwFlags |= gdwBitMasks[2];
     pTextBox->pCellFile = pCellFile;
     pTextBox->nImageX = nX;
     pTextBox->nImageY = nY;

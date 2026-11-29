@@ -91,8 +91,8 @@ D2WinSmackStrc* __fastcall SMACK_Create(int nX, int nY, int nWidth, int nHeight,
     D2WinSmackStrc* pSmack = (D2WinSmackStrc*)FOG_Alloc(sizeof(D2WinSmackStrc), ".\\Src\\D2WinSmack.cpp", 0x23, 0);
     memset(pSmack, 0, sizeof(D2WinSmackStrc));
     pSmack->eType = 9;
-    pSmack->dwFlags |= gdwBitMasks_006CE268[0];
-    pSmack->dwFlags |= gdwBitMasks_006CE268[2];
+    pSmack->dwFlags |= gdwBitMasks[0];
+    pSmack->dwFlags |= gdwBitMasks[2];
     pSmack->nWidth = nWidth;
     pSmack->pNext = 0;
     memset(&pSmack->pfHandleMouseUp, 0, 3 * sizeof(D2WinMsgHandler));
