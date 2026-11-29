@@ -56,7 +56,6 @@ extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);
 
 // build: symbol ?GLSUBTILECACHE_FloorCachePopFree@* 0x0050F540
 
-D2GrTexInfoStrc gtGlideTileTexInfo = { 5, 5, 0, 5 }; // 0x0072F6A8
 
 unsigned int gnGlideBinkX; // 0x00880C08
 

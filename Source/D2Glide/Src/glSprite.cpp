@@ -1066,6 +1066,4 @@ D2GlideTexDimsStrc gaGlideAspectTexDims[7] = { // 0x0072F278
     { 256, 32 }
 };
 
-D2GrTexInfoStrc gtGlideSmackTexInfoA = { 8, 8, 2, 10, 0 }; // 0x0072F680
 
-D2GrTexInfoStrc gtGlideSmackTexInfoB = { 8, 8, 2, 10, 0 }; // 0x0072F694

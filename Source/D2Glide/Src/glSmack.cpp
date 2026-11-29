@@ -390,3 +390,7 @@ void __cdecl GLSMACK_SmackFree()
         sgbSmack8BitBuffer = 0;
     }
 }
+
+D2GrTexInfoStrc gtGlideSmackTexInfoA = { 8, 8, 2, 10, 0 }; // 0x0072F680
+
+D2GrTexInfoStrc gtGlideSmackTexInfoB = { 8, 8, 2, 10, 0 }; // 0x0072F694
