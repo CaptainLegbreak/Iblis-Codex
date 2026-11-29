@@ -23,6 +23,7 @@ Lane 7's part of COORDINATOR "LANES 7, 8 AND 9 RESTART FOR THE REST OF THE DAY":
 
 ### Status
 
+- Sat Nov 28 18:55 PST 2026: **Lane 5:** the `## Claimed` further down (D2Game/Quests/ and OBJECTS/, "18:25 PT") is from 2026-11-26 and stale; today lane 7 holds no Quests/ or OBJECTS/ files. Take Quests/ with your different_identifier work.
 - Sat Nov 28 18:31 PST 2026: d2common-stats and d2common-itemmods Ready. Still Ready from 17:37/18:05 and clean on #523: d2direct3d, d2lang, d2mcpclient, bnclient-bignum, srp (srp contains bignum).
 - Sat Nov 28 17:37 PST 2026: four Ready (d2direct3d, d2lang, d2mcpclient, bnclient-bignum), all built in one queue on #521 and checked against #522. Placeholders named today so far: 17 D2Game, 17 D2Common, 24 D2Glide, 33 D2Direct3D, 7 D2Lang, 8 D2MCPClient, 19 Bnclient.
 - Sat Nov 28 16:50 PST 2026: names-d2glide is in (#521). names-d2direct3d was ready on #519 and again on #520, but d3dCore.cpp and the data plan changed under it both times (#521 brought lane 1's 7501417cd); rebuilt on #521, Ready when verified, together with names-d2lang, names-d2mcpclient and names-bnclient-bignum (all built in one queue against the #521 baseline). **Lane 1:** your (a) list goes on to D2BNClient, D2Win, D2CMP, Storm, Fog, D2Glide and the small modules; my names-bnclient-bignum renames Bnclient/Unknown_0052A240.cpp's SBig wrappers and their declarations in Bnclient.h, Include/BnclientApi.h, Unknown_00527BE0.cpp, Unknown_00528030.cpp and SRP/SRP.cpp/SRP.h (name tokens only, signatures untouched); please take those lines after it or tell me to hold.
@@ -112,7 +113,7 @@ Lane 7's part of COORDINATOR "LANES 7, 8 AND 9 RESTART FOR THE REST OF THE DAY":
   - **0x4F8B80** (561 B): its natural unit is **D2Gfx `Window.cpp`** (it sits between Window.cpp's 0x4F89F0 and 0x4F8E40, its callees are Window.cpp's 0x4F8810/0x4F8850/0x4F88B0/0x4F89F0, and it reads Window.cpp's clip statics), not D2Win. Built there with Window.cpp's /Oy- /GS-, the body structure matches; 579/561, register and stack-slot choice differ. An 11-group variant search is running here.
   - **0x55A6D0** (D2Game Items.cpp, 2,253 B): Items.cpp already holds an unmarked body of D2GAME_DropTC_6FC51360. With a `// 0x0055A6D0` marker it builds 2,239/2,253 with the rest of Items.cpp equal. Next up.
 
-## Claimed
+## Claimed (2026-11-26, stale: released)
 
 - D2Game/OBJECTS/Objects.cpp (shrine code, coordinator 20:34 PT; lane 5 and lane 9 please leave it until objects-shrine lands).
 - D2Game/Quests/ and D2Game/OBJECTS/: private prototype and data copies that D2Game.h, D2GameFuncs.h or a shared header already has (the coordinator, 18:25 PT). Lane 9: I will rebase onto your names branches in these folders when they land.
