@@ -4,7 +4,7 @@
 struct D2ArchiveHandleStrc;
 
 bool __fastcall FAULT_RunSurvey(const char* szExePath); // 0x00516D8B
-bool __fastcall FAULT_CanRunSurvey(void* pContext); // 0x00516DE1
+bool __fastcall FAULT_CanRunSurvey(const char* szExePath); // 0x00516DE1
 int __fastcall ARCHIVE_OpenFile(void* pUnused, const char* szFileName, void** phFile, int bAllowMissing); // 0x00516E46
 void __fastcall ARCHIVE_CloseFile(void* pUnused, void* hFile); // 0x00516E84
 int __fastcall ARCHIVE_SetFilePointer(void* unused, void* file, long nOffset, long* pnOffsetHigh, int nMethod); // 0x00516F14
