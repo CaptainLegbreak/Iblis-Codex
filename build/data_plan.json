@@ -11138,15 +11138,15 @@
    "va": "0x00708C80"
   },
   {
-   "alias": true,
-   "cname": "gData_00708D10",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "?gatControlTemplates@@3PAUD2LaunchControlTemplateStrc@@A",
+   "decorated": null,
    "file": "Source/D2Launch/Src/MainMenus.cpp",
    "fill": 333,
    "form": "declared",
-   "fwd": "extern \"C\" D2LaunchControlTemplateStrc gData_00708D10[333]; // 0x00708D10",
-   "head": "extern \"C\" D2LaunchControlTemplateStrc gData_00708D10[333] = ",
+   "fwd": null,
+   "head": "extern D2LaunchControlTemplateStrc gatControlTemplates[333] = ",
    "model": {
     "elem": {
      "k": "struct",
@@ -15462,7 +15462,7 @@
    "size": 15984,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x00708D10\n#pragma comment(linker, \"/alternatename:?gatControlTemplates@@3PAUD2LaunchControlTemplateStrc@@A=_gData_00708D10\")",
+   "tail": "; // 0x00708D10",
    "type": "D2LaunchControlTemplateStrc",
    "va": "0x00708D10"
   },
@@ -16373,15 +16373,15 @@
    "sourced": true
   },
   {
-   "alias": true,
-   "cname": "gData_006D48E8",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "?gszTosPrefix@@3QBDB",
+   "decorated": null,
    "file": "Source/D2Launch/Src/MainMenus.cpp",
    "fill": 16,
    "form": "declared",
-   "fwd": "extern \"C\" const char gData_006D48E8[16]; // 0x006D48E8",
-   "head": "extern \"C\" const char gData_006D48E8[16] = ",
+   "fwd": null,
+   "head": "extern const char gszTosPrefix[16] = ",
    "model": {
     "elem": {
      "k": "prim",
@@ -16399,7 +16399,7 @@
    "size": 16,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006D48E8\n#pragma comment(linker, \"/alternatename:?gszTosPrefix@@3QBDB=_gData_006D48E8\")",
+   "tail": "; // 0x006D48E8",
    "type": "char",
    "va": "0x006D48E8"
   },
@@ -17137,15 +17137,15 @@
    "va": "0x00708D00"
   },
   {
-   "alias": true,
-   "cname": "gData_006D4D88",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "_gabDefault",
+   "decorated": null,
    "file": "Source/D2Launch/Src/MainMenus.cpp",
    "fill": 20,
    "form": "declared",
-   "fwd": "extern \"C\" const unsigned char gData_006D4D88[20]; // 0x006D4D88",
-   "head": "extern \"C\" const unsigned char gData_006D4D88[20] = ",
+   "fwd": null,
+   "head": "extern \"C\" const unsigned char gabDefault[20] = ",
    "model": {
     "elem": {
      "k": "prim",
@@ -17163,7 +17163,7 @@
    "size": 20,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006D4D88\n#pragma comment(linker, \"/alternatename:_gabDefault=_gData_006D4D88\")",
+   "tail": "; // 0x006D4D88",
    "type": "unsigned char",
    "va": "0x006D4D88"
   },
@@ -17908,15 +17908,15 @@
    "va": "0x006D3A08"
   },
   {
-   "alias": true,
-   "cname": "gData_006D55EC",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "_gszReplyFormat",
+   "decorated": null,
    "file": "Source/D2Multi/Src/ChatDlg.cpp",
    "fill": 12,
    "form": "declared",
-   "fwd": "extern \"C\" const char gData_006D55EC[12]; // 0x006D55EC",
-   "head": "extern \"C\" const char gData_006D55EC[12] = ",
+   "fwd": null,
+   "head": "extern \"C\" const char gszReplyFormat[12] = ",
    "model": {
     "elem": {
      "k": "prim",
@@ -17934,21 +17934,21 @@
    "size": 12,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006D55EC\n#pragma comment(linker, \"/alternatename:_gszReplyFormat=_gData_006D55EC\")",
+   "tail": "; // 0x006D55EC",
    "type": "char",
    "va": "0x006D55EC",
    "sourced": true
   },
   {
-   "alias": true,
-   "cname": "gData_006D55F8",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "_gszCorrectUsage",
+   "decorated": null,
    "file": "Source/D2Multi/Src/ChatDlg.cpp",
    "fill": 32,
    "form": "declared",
-   "fwd": "extern \"C\" const char gData_006D55F8[32]; // 0x006D55F8",
-   "head": "extern \"C\" const char gData_006D55F8[32] = ",
+   "fwd": null,
+   "head": "extern \"C\" const char gszCorrectUsage[32] = ",
    "model": {
     "elem": {
      "k": "prim",
@@ -17966,21 +17966,21 @@
    "size": 32,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006D55F8\n#pragma comment(linker, \"/alternatename:_gszCorrectUsage=_gData_006D55F8\")",
+   "tail": "; // 0x006D55F8",
    "type": "char",
    "va": "0x006D55F8",
    "sourced": true
   },
   {
-   "alias": true,
-   "cname": "gData_006D5618",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "_gszCommandSpace",
+   "decorated": null,
    "file": "Source/D2Multi/Src/ChatDlg.cpp",
    "fill": 4,
    "form": "declared",
-   "fwd": "extern \"C\" const char gData_006D5618[4]; // 0x006D5618",
-   "head": "extern \"C\" const char gData_006D5618[4] = ",
+   "fwd": null,
+   "head": "extern \"C\" const char gszCommandSpace[4] = ",
    "model": {
     "elem": {
      "k": "prim",
@@ -17998,21 +17998,21 @@
    "size": 4,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006D5618\n#pragma comment(linker, \"/alternatename:_gszCommandSpace=_gData_006D5618\")",
+   "tail": "; // 0x006D5618",
    "type": "char",
    "va": "0x006D5618",
    "sourced": true
   },
   {
-   "alias": true,
-   "cname": "gData_006D561C",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "_gszNobodyToReply",
+   "decorated": null,
    "file": "Source/D2Multi/Src/ChatDlg.cpp",
    "fill": 20,
    "form": "declared",
-   "fwd": "extern \"C\" const char gData_006D561C[20]; // 0x006D561C",
-   "head": "extern \"C\" const char gData_006D561C[20] = ",
+   "fwd": null,
+   "head": "extern \"C\" const char gszNobodyToReply[20] = ",
    "model": {
     "elem": {
      "k": "prim",
@@ -18030,21 +18030,21 @@
    "size": 20,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006D561C\n#pragma comment(linker, \"/alternatename:_gszNobodyToReply=_gData_006D561C\")",
+   "tail": "; // 0x006D561C",
    "type": "char",
    "va": "0x006D561C",
    "sourced": true
   },
   {
-   "alias": true,
-   "cname": "gData_006D5630",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "_gszCmdHome",
+   "decorated": null,
    "file": "Source/D2Multi/Src/ChatDlg.cpp",
    "fill": 8,
    "form": "declared",
-   "fwd": "extern \"C\" const char gData_006D5630[8]; // 0x006D5630",
-   "head": "extern \"C\" const char gData_006D5630[8] = ",
+   "fwd": null,
+   "head": "extern \"C\" const char gszCmdHome[8] = ",
    "model": {
     "elem": {
      "k": "prim",
@@ -18062,21 +18062,21 @@
    "size": 8,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006D5630\n#pragma comment(linker, \"/alternatename:_gszCmdHome=_gData_006D5630\")",
+   "tail": "; // 0x006D5630",
    "type": "char",
    "va": "0x006D5630",
    "sourced": true
   },
   {
-   "alias": true,
-   "cname": "gData_006D5638",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "_gszCmdHomeSpace",
+   "decorated": null,
    "file": "Source/D2Multi/Src/ChatDlg.cpp",
    "fill": 8,
    "form": "declared",
-   "fwd": "extern \"C\" const char gData_006D5638[8]; // 0x006D5638",
-   "head": "extern \"C\" const char gData_006D5638[8] = ",
+   "fwd": null,
+   "head": "extern \"C\" const char gszCmdHomeSpace[8] = ",
    "model": {
     "elem": {
      "k": "prim",
@@ -18094,21 +18094,21 @@
    "size": 8,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006D5638\n#pragma comment(linker, \"/alternatename:_gszCmdHomeSpace=_gData_006D5638\")",
+   "tail": "; // 0x006D5638",
    "type": "char",
    "va": "0x006D5638",
    "sourced": true
   },
   {
-   "alias": true,
-   "cname": "gData_006D5640",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "_gszCmdDefaultChannel",
+   "decorated": null,
    "file": "Source/D2Multi/Src/ChatDlg.cpp",
    "fill": 20,
    "form": "declared",
-   "fwd": "extern \"C\" const char gData_006D5640[20]; // 0x006D5640",
-   "head": "extern \"C\" const char gData_006D5640[20] = ",
+   "fwd": null,
+   "head": "extern \"C\" const char gszCmdDefaultChannel[20] = ",
    "model": {
     "elem": {
      "k": "prim",
@@ -18126,21 +18126,21 @@
    "size": 20,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006D5640\n#pragma comment(linker, \"/alternatename:_gszCmdDefaultChannel=_gData_006D5640\")",
+   "tail": "; // 0x006D5640",
    "type": "char",
    "va": "0x006D5640",
    "sourced": true
   },
   {
-   "alias": true,
-   "cname": "gData_006D5654",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "_gszCmdHomeChannel",
+   "decorated": null,
    "file": "Source/D2Multi/Src/ChatDlg.cpp",
    "fill": 16,
    "form": "declared",
-   "fwd": "extern \"C\" const char gData_006D5654[16]; // 0x006D5654",
-   "head": "extern \"C\" const char gData_006D5654[16] = ",
+   "fwd": null,
+   "head": "extern \"C\" const char gszCmdHomeChannel[16] = ",
    "model": {
     "elem": {
      "k": "prim",
@@ -18158,21 +18158,21 @@
    "size": 16,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006D5654\n#pragma comment(linker, \"/alternatename:_gszCmdHomeChannel=_gData_006D5654\")",
+   "tail": "; // 0x006D5654",
    "type": "char",
    "va": "0x006D5654",
    "sourced": true
   },
   {
-   "alias": true,
-   "cname": "gData_006D56C0",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "_gszCmdD2Notify",
+   "decorated": null,
    "file": "Source/D2Multi/Src/ChatDlg.cpp",
    "fill": 12,
    "form": "declared",
-   "fwd": "extern \"C\" const char gData_006D56C0[12]; // 0x006D56C0",
-   "head": "extern \"C\" const char gData_006D56C0[12] = ",
+   "fwd": null,
+   "head": "extern \"C\" const char gszCmdD2Notify[12] = ",
    "model": {
     "elem": {
      "k": "prim",
@@ -18190,21 +18190,21 @@
    "size": 12,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006D56C0\n#pragma comment(linker, \"/alternatename:_gszCmdD2Notify=_gData_006D56C0\")",
+   "tail": "; // 0x006D56C0",
    "type": "char",
    "va": "0x006D56C0",
    "sourced": true
   },
   {
-   "alias": true,
-   "cname": "gData_006D56CC",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "_gszCmdReply",
+   "decorated": null,
    "file": "Source/D2Multi/Src/ChatDlg.cpp",
    "fill": 8,
    "form": "declared",
-   "fwd": "extern \"C\" const char gData_006D56CC[8]; // 0x006D56CC",
-   "head": "extern \"C\" const char gData_006D56CC[8] = ",
+   "fwd": null,
+   "head": "extern \"C\" const char gszCmdReply[8] = ",
    "model": {
     "elem": {
      "k": "prim",
@@ -18222,21 +18222,21 @@
    "size": 8,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006D56CC\n#pragma comment(linker, \"/alternatename:_gszCmdReply=_gData_006D56CC\")",
+   "tail": "; // 0x006D56CC",
    "type": "char",
    "va": "0x006D56CC",
    "sourced": true
   },
   {
-   "alias": true,
-   "cname": "gData_006D56D4",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "_gszCmdR",
+   "decorated": null,
    "file": "Source/D2Multi/Src/ChatDlg.cpp",
    "fill": 4,
    "form": "declared",
-   "fwd": "extern \"C\" const char gData_006D56D4[4]; // 0x006D56D4",
-   "head": "extern \"C\" const char gData_006D56D4[4] = ",
+   "fwd": null,
+   "head": "extern \"C\" const char gszCmdR[4] = ",
    "model": {
     "elem": {
      "k": "prim",
@@ -18254,7 +18254,7 @@
    "size": 4,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006D56D4\n#pragma comment(linker, \"/alternatename:_gszCmdR=_gData_006D56D4\")",
+   "tail": "; // 0x006D56D4",
    "type": "char",
    "va": "0x006D56D4",
    "sourced": true
@@ -23233,15 +23233,15 @@
    "sourced": true
   },
   {
-   "alias": true,
-   "cname": "gData_006D5524",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "_gaszClassNames",
+   "decorated": null,
    "file": "Source/D2Multi/Src/ChatDlg.cpp",
    "fill": 7,
    "form": "declared",
-   "fwd": "extern \"C\" const char* const gData_006D5524[7]; // 0x006D5524",
-   "head": "extern \"C\" const char* const gData_006D5524[7] = ",
+   "fwd": null,
+   "head": "extern \"C\" const char* const gaszClassNames[7] = ",
    "model": {
     "elem": {
      "fn": false,
@@ -23316,7 +23316,7 @@
    "size": 28,
    "stars": 1,
    "struct": null,
-   "tail": "; // 0x006D5524\n#pragma comment(linker, \"/alternatename:_gaszClassNames=_gData_006D5524\")",
+   "tail": "; // 0x006D5524",
    "type": "char",
    "va": "0x006D5524",
    "sourced": true
@@ -23569,15 +23569,15 @@
    "sourced": true
   },
   {
-   "alias": true,
-   "cname": "gData_0070CE50",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "?gatChatControlInits@@3PAUD2WinControlInitStrc@@A",
+   "decorated": null,
    "file": "Source/D2Multi/Src/ChatDlg.cpp",
    "fill": 17,
    "form": "declared",
-   "fwd": "extern \"C\" D2WinControlInitStrc gData_0070CE50[17]; // 0x0070CE50",
-   "head": "extern \"C\" D2WinControlInitStrc gData_0070CE50[17] = ",
+   "fwd": null,
+   "head": "extern D2WinControlInitStrc gatChatControlInits[17] = ",
    "model": {
     "elem": {
      "k": "struct",
@@ -23965,7 +23965,7 @@
    "size": 816,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x0070CE50\n#pragma comment(linker, \"/alternatename:?gatChatControlInits@@3PAUD2WinControlInitStrc@@A=_gData_0070CE50\")",
+   "tail": "; // 0x0070CE50",
    "type": "D2WinControlInitStrc",
    "va": "0x0070CE50",
    "sourced": true
@@ -25512,14 +25512,14 @@
    "va": "0x0070F7A0"
   },
   {
-   "alias": true,
-   "cname": "gData_006D59F0",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "?gabCdKeyMap@@3QBEB",
+   "decorated": null,
    "file": "Source/D2Multi/Src/ComCallback.cpp",
    "form": "declared",
-   "fwd": "extern \"C\" const unsigned char gData_006D59F0[256]; // 0x006D59F0",
-   "head": "extern \"C\" const unsigned char gData_006D59F0[256] = ",
+   "fwd": null,
+   "head": "extern const unsigned char gabCdKeyMap[256] = ",
    "model": {
     "elem": {
      "k": "prim",
@@ -25537,7 +25537,7 @@
    "size": 256,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006D59F0\n#pragma comment(linker, \"/alternatename:?gabCdKeyMap@@3QBEB=_gData_006D59F0\")",
+   "tail": "; // 0x006D59F0",
    "type": "unsigned char",
    "va": "0x006D59F0"
   },
@@ -73288,15 +73288,15 @@
    "sourced": true
   },
   {
-   "alias": true,
-   "cname": "gData_0072DAA8",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "?gszRetryUnsupportedGraphics@@3QBDB",
+   "decorated": null,
    "file": "Source/D2Gfx/SRC/Window.cpp",
    "fill": 72,
    "form": "declared",
-   "fwd": "extern \"C\" const char gData_0072DAA8[72]; // 0x0072DAA8",
-   "head": "extern \"C\" const char gData_0072DAA8[72] = ",
+   "fwd": null,
+   "head": "extern const char gszRetryUnsupportedGraphics[72] = ",
    "model": {
     "elem": {
      "k": "prim",
@@ -73314,21 +73314,21 @@
    "size": 72,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x0072DAA8\n#pragma comment(linker, \"/alternatename:?gszRetryUnsupportedGraphics@@3QBDB=_gData_0072DAA8\")",
+   "tail": "; // 0x0072DAA8",
    "type": "char",
    "va": "0x0072DAA8",
    "sourced": true
   },
   {
-   "alias": true,
-   "cname": "gData_0072DAF0",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "?gszUnsupportedGraphics@@3QBDB",
+   "decorated": null,
    "file": "Source/D2Gfx/SRC/Window.cpp",
    "fill": 72,
    "form": "declared",
-   "fwd": "extern \"C\" const char gData_0072DAF0[72]; // 0x0072DAF0",
-   "head": "extern \"C\" const char gData_0072DAF0[72] = ",
+   "fwd": null,
+   "head": "extern const char gszUnsupportedGraphics[72] = ",
    "model": {
     "elem": {
      "k": "prim",
@@ -73346,7 +73346,7 @@
    "size": 72,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x0072DAF0\n#pragma comment(linker, \"/alternatename:?gszUnsupportedGraphics@@3QBDB=_gData_0072DAF0\")",
+   "tail": "; // 0x0072DAF0",
    "type": "char",
    "va": "0x0072DAF0",
    "sourced": true
@@ -75154,14 +75154,14 @@
    "sourced": true
   },
   {
-   "alias": true,
-   "cname": "gData_006DC980",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "?gaFontNames@@3PAPBDA",
+   "decorated": null,
    "file": "Source/D2Win/Src/D2WinFont.cpp",
    "form": "declared",
-   "fwd": "extern \"C\" const char* const gData_006DC980[14]; // 0x006DC980",
-   "head": "extern \"C\" const char* const gData_006DC980[14] = ",
+   "fwd": null,
+   "head": "extern const char* const gaFontNames[14] = ",
    "model": {
     "elem": {
      "fn": false,
@@ -75292,20 +75292,20 @@
    "size": 56,
    "stars": 1,
    "struct": null,
-   "tail": "; // 0x006DC980\n#pragma comment(linker, \"/alternatename:?gaFontNames@@3PAPBDA=_gData_006DC980\")",
+   "tail": "; // 0x006DC980",
    "type": "char",
    "va": "0x006DC980",
    "sourced": true
   },
   {
-   "alias": true,
-   "cname": "gData_006DC9B8",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "?gaFontCharValidBits@@3PAIA",
+   "decorated": null,
    "file": "Source/D2Win/Src/D2WinFont.cpp",
    "form": "declared",
-   "fwd": "extern \"C\" const unsigned int gData_006DC9B8[8]; // 0x006DC9B8",
-   "head": "extern \"C\" const unsigned int gData_006DC9B8[8] = ",
+   "fwd": null,
+   "head": "extern const unsigned int gaFontCharValidBits[8] = ",
    "model": {
     "elem": {
      "k": "prim",
@@ -75323,7 +75323,7 @@
    "size": 32,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006DC9B8\n#pragma comment(linker, \"/alternatename:?gaFontCharValidBits@@3PAIA=_gData_006DC9B8\")",
+   "tail": "; // 0x006DC9B8",
    "type": "unsigned int",
    "va": "0x006DC9B8",
    "sourced": true
@@ -75451,15 +75451,15 @@
    "sourced": true
   },
   {
-   "alias": true,
-   "cname": "gData_006DCA60",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "?gaDirectionIndex@@3PAY0EA@EA",
+   "decorated": null,
    "file": "Source/D2Win/Src/D2Comp.cpp",
    "fill": 7,
    "form": "declared",
-   "fwd": "extern \"C\" const unsigned char gData_006DCA60[7][64]; // 0x006DCA60",
-   "head": "extern \"C\" const unsigned char gData_006DCA60[7][64] = ",
+   "fwd": null,
+   "head": "extern const unsigned char gaDirectionIndex[7][64] = ",
    "model": {
     "elem": {
      "elem": {
@@ -75482,7 +75482,7 @@
    "size": 448,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006DCA60\n#pragma comment(linker, \"/alternatename:?gaDirectionIndex@@3PAY0EA@EA=_gData_006DCA60\")",
+   "tail": "; // 0x006DCA60",
    "type": "unsigned char",
    "va": "0x006DCA60",
    "sourced": true
@@ -76107,15 +76107,15 @@
    "sourced": true
   },
   {
-   "alias": true,
-   "cname": "gData_006DD024",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "?ganListFontHeight@@3PAHA",
+   "decorated": null,
    "file": "Source/D2Win/Src/D2WinList.cpp",
    "fill": 14,
    "form": "declared",
-   "fwd": "extern \"C\" const int gData_006DD024[14]; // 0x006DD024",
-   "head": "extern \"C\" const int gData_006DD024[14] = ",
+   "fwd": null,
+   "head": "extern const int ganListFontHeight[14] = ",
    "model": {
     "elem": {
      "k": "prim",
@@ -76133,7 +76133,7 @@
    "size": 56,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006DD024\n#pragma comment(linker, \"/alternatename:?ganListFontHeight@@3PAHA=_gData_006DD024\")",
+   "tail": "; // 0x006DD024",
    "type": "int",
    "va": "0x006DD024",
    "sourced": true
@@ -79478,15 +79478,15 @@
    "zero_tail": 4
   },
   {
-   "alias": true,
-   "cname": "gData_006DEEC0",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "?gszCorruptFile@@3QBDB",
+   "decorated": null,
    "file": "Source/D2BNClient/CACHE.CPP",
    "fill": 64,
    "form": "declared",
-   "fwd": "extern \"C\" const char gData_006DEEC0[64]; // 0x006DEEC0",
-   "head": "extern \"C\" const char gData_006DEEC0[64] = ",
+   "fwd": null,
+   "head": "extern const char gszCorruptFile[64] = ",
    "model": {
     "elem": {
      "k": "prim",
@@ -79504,7 +79504,7 @@
    "size": 64,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006DEEC0\n#pragma comment(linker, \"/alternatename:?gszCorruptFile@@3QBDB=_gData_006DEEC0\")",
+   "tail": "; // 0x006DEEC0",
    "type": "char",
    "va": "0x006DEEC0",
    "sourced": true
@@ -106828,15 +106828,15 @@
    "sourced": true
   },
   {
-   "alias": true,
-   "cname": "gData_006E3A20",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "?gaDirectionIndex32@@3PAY0CA@HA",
+   "decorated": null,
    "file": "Source/D2CMP/SRC/CelCmp.cpp",
    "fill": 23,
    "form": "declared",
-   "fwd": "extern \"C\" const int gData_006E3A20[23][32]; // 0x006E3A20",
-   "head": "extern \"C\" const int gData_006E3A20[23][32] = ",
+   "fwd": null,
+   "head": "extern const int gaDirectionIndex32[23][32] = ",
    "model": {
     "elem": {
      "elem": {
@@ -106859,7 +106859,7 @@
    "size": 2944,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006E3A20\n#pragma comment(linker, \"/alternatename:?gaDirectionIndex32@@3PAY0CA@HA=_gData_006E3A20\")",
+   "tail": "; // 0x006E3A20",
    "type": "int",
    "va": "0x006E3A20",
    "sourced": true
@@ -106961,15 +106961,15 @@
    "sourced": true
   },
   {
-   "alias": true,
-   "cname": "gData_006E3688",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "?gpfnCelDraw@@3PAP6IXPAUD2CelStrc@@PAEHHHHHHHHH@ZA",
+   "decorated": null,
    "file": "Source/D2CMP/SRC/CelCmp.cpp",
    "fill": 2,
    "form": "declared",
-   "fwd": "extern \"C\" const CELDRAWFN gData_006E3688[2]; // 0x006E3688",
-   "head": "extern \"C\" const CELDRAWFN gData_006E3688[2] = ",
+   "fwd": null,
+   "head": "extern const CELDRAWFN gpfnCelDraw[2] = ",
    "model": {
     "elem": {
      "fn": true,
@@ -106996,21 +106996,21 @@
    "size": 8,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006E3688\n#pragma comment(linker, \"/alternatename:?gpfnCelDraw@@3PAP6IXPAUD2CelStrc@@PAEHHHHHHHHH@ZA=_gData_006E3688\")",
+   "tail": "; // 0x006E3688",
    "type": "CELDRAWFN",
    "va": "0x006E3688",
    "sourced": true
   },
   {
-   "alias": true,
-   "cname": "gData_006E3680",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "?gapfnCelFileBuilders@@3PAP6IXPAUCELLIST@@PAUD2CelFileStrc@@@ZA",
+   "decorated": null,
    "file": "Source/D2CMP/SRC/CelCmp.cpp",
    "fill": 2,
    "form": "declared",
-   "fwd": "extern \"C\" const CelFileBuildFn gData_006E3680[2]; // 0x006E3680",
-   "head": "extern \"C\" const CelFileBuildFn gData_006E3680[2] = ",
+   "fwd": null,
+   "head": "extern const CelFileBuildFn gapfnCelFileBuilders[2] = ",
    "model": {
     "elem": {
      "fn": true,
@@ -107037,7 +107037,7 @@
    "size": 8,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006E3680\n#pragma comment(linker, \"/alternatename:?gapfnCelFileBuilders@@3PAP6IXPAUCELLIST@@PAUD2CelFileStrc@@@ZA=_gData_006E3680\")",
+   "tail": "; // 0x006E3680",
    "type": "CelFileBuildFn",
    "va": "0x006E3680",
    "sourced": true
@@ -107069,15 +107069,15 @@
    "sourced": true
   },
   {
-   "alias": true,
-   "cname": "gData_006E45A0",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "?gaDirectionIndex64@@3PAY0EA@HA",
+   "decorated": null,
    "file": "Source/D2CMP/SRC/CelCmp.cpp",
    "fill": 8,
    "form": "declared",
-   "fwd": "extern \"C\" const int gData_006E45A0[8][64]; // 0x006E45A0",
-   "head": "extern \"C\" const int gData_006E45A0[8][64] = ",
+   "fwd": null,
+   "head": "extern const int gaDirectionIndex64[8][64] = ",
    "model": {
     "elem": {
      "elem": {
@@ -107100,7 +107100,7 @@
    "size": 2048,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006E45A0\n#pragma comment(linker, \"/alternatename:?gaDirectionIndex64@@3PAY0EA@HA=_gData_006E45A0\")",
+   "tail": "; // 0x006E45A0",
    "type": "int",
    "va": "0x006E45A0",
    "sourced": true
