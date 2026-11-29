@@ -271,7 +271,7 @@ void __fastcall MONSTER_ClearTargetIfMatches(D2GameStrc* pGame, D2UnitStrc* pUni
     if (pTarget == SUNIT_GetTargetUnit(pGame, pUnit))
     {
         UNITS_SetTargetUnitForDynamicUnit(pUnit, 0);
-        PATH_SetTargetUnit(pUnit->pDynamicPath, 0);
+        PATH_SetPathTarget(pUnit->pDynamicPath, 0);
     }
 }
 

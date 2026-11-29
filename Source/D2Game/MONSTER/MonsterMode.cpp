@@ -886,7 +886,7 @@ void __stdcall MONSTERMODE_FireMissileVolley(D2GameStrc* pGame, D2UnitStrc* pUni
 
         int nOffsetX = 5;
         int nOffsetY = 5;
-        PATH_SetTargetUnit(pPath, 0);
+        PATH_SetPathTarget(pPath, 0);
 
         D2SeedStrc tSeed;
         SEED_InitSeed(&tSeed);
@@ -909,7 +909,7 @@ void __stdcall MONSTERMODE_FireMissileVolley(D2GameStrc* pGame, D2UnitStrc* pUni
             SKILLS_CreateMissileAtOffset(pGame, nMissileId, pUnit, 0, 1, 0, 0, 0, 0, 0);
         }
 
-        PATH_SetTargetUnit(pPath, pTarget);
+        PATH_SetPathTarget(pPath, pTarget);
     }
 }
 
@@ -1185,7 +1185,7 @@ int __stdcall D2GAME_ModeChange(D2GameStrc* pGame, D2ModeChangeStrc* pModeChange
     {
         if (pModeChange->pTargetUnit)
         {
-            PATH_SetTargetUnit(pPath, pModeChange->pTargetUnit);
+            PATH_SetPathTarget(pPath, pModeChange->pTargetUnit);
         }
         else
         {
@@ -1789,11 +1789,11 @@ int __fastcall MONSTERMODE_StartKnockback(D2GameStrc* pGame, D2ModeChangeStrc* p
 
         if (nBaseId != MONSTER_SANDLEAPER1)
         {
-            D2COMMON_10190_PATH_SetDistance(pPath, 5);
+            PATH_SetDist(pPath, 5);
         }
         else
         {
-            D2COMMON_10190_PATH_SetDistance(pPath, 10);
+            PATH_SetDist(pPath, 10);
         }
         D2Common_10142(pPath, pUnit, 0);
         SUNIT_SetCombatMode(pGame, pUnit, 13);

@@ -5228,7 +5228,7 @@ void __fastcall AITHINK_RemoveGroundCollision(D2GameStrc* pGame, D2UnitStrc* pUn
 
     COLLISION_ResetMask(UNITS_GetRoom(pUnit), CLIENTS_GetUnitXInline(pUnit), CLIENTS_GetUnitYInline(pUnit), 0x1000);
     COLLISION_ResetMask(UNITS_GetRoom(pUnit), CLIENTS_GetUnitXInline(pUnit), CLIENTS_GetUnitYInline(pUnit), 0x100);
-    sub_00649190_SetPathMode(pUnit, 5);
+    PATH_SetUnitCollisionPattern(pUnit, 5);
     PATH_SetMoveTestCollisionMask(pUnit->pDynamicPath, 0);
     AITACTICS_Idle(pGame, pUnit, 12);
 }
@@ -5250,7 +5250,7 @@ int __fastcall AITHINK_TryRestoreGroundCollision(D2GameStrc* pGame, D2UnitStrc* 
         }
 
         COLLISION_SetMaskWithPattern(UNITS_GetRoom(pUnit), CLIENTS_GetUnitXInline(pUnit), CLIENTS_GetUnitYInline(pUnit), 1, 0x100);
-        sub_00649190_SetPathMode(pUnit, 1);
+        PATH_SetUnitCollisionPattern(pUnit, 1);
         PATH_SetMoveTestCollisionMask(pUnit->pDynamicPath, 0x3C01);
         AITACTICS_Idle(pGame, pUnit, 12);
         return 1;
