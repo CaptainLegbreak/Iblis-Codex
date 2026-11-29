@@ -1918,7 +1918,7 @@ int __fastcall OBJECTS_SpawnRandomItemGrid(D2GameStrc* pGame, D2ActiveRoomStrc* 
             coord.nY = nY;
             if (OBJECTS_CanPlaceObject(pDrlgCoords, &coord, pRoom, 1, 1) == 1)
             {
-                ITEMS_DropRandomItemAtCoordinates(pGame, pRoom, &coord, 0);
+                ITEMS_DropRandomItemNearCoordinates(pGame, pRoom, &coord, 0);
                 ++nCounter;
                 if (nCounter >= 32)
                 {

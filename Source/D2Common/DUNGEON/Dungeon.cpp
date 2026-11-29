@@ -640,7 +640,7 @@ D2ActiveRoomStrc* __stdcall DUNGEON_FindActSpawnLocationEx(D2DrlgActStrc* ptAct,
     D2ActiveRoomStrc* pRoom = DRLGWARP_GetLevelEntryRoom(ptAct->pDrlg, nLevelId, nTileIndex, &nX, &nY);
     if (pRoom)
     {
-        DUNGEON_GameTileToSubtileCoords(&nX, &nY);
+        SKILLS_GameTileToSubtileCoords(&nX, &nY);
         tCoord.nX = nX + 3;
         tCoord.nY = nY + 3;
         D2_ASSERT(COLLISION_GetFreeCoordinates(pRoom, &tCoord, nUnitSize, 0x1C09, 0), 568);

@@ -4117,7 +4117,7 @@ static void __fastcall MISSMODE_SetJustHitState(D2UnitStrc* pMissile, D2UnitStrc
 
     EVENT_SetEvent(pGame, pUnit, 0xC, nDelay, 0, 0);
     STATLIST_SetState(pStatList, STATE_JUSTHIT);
-    STATLIST_SetStatRemoveCallback(pStatList, MISSMODE_ToggleStateOff);
+    STATLIST_SetStatRemoveCallback(pStatList, SKILLDESC_ToggleStateOffCallback);
     D2COMMON_10475_PostStatToStatList(pUnit, pStatList, 1);
     STATES_ToggleState(pUnit, 0x56, 1);
 }

@@ -322,7 +322,7 @@ static void __stdcall DRLGROOMTILE_AddTilePresetUnits(D2DrlgTileDataStrc* pTileD
         int nPosX = nX - pDrlgRoom->pDrlgCoord.nPosX;
         int nPosY = nY - pDrlgRoom->pDrlgCoord.nPosY;
 
-        DUNGEON_GameTileToSubtileCoords(&nPosX, &nPosY);
+        SKILLS_GameTileToSubtileCoords(&nPosX, &nPosY);
 
         nPosX += gaDrlgRoomTilePresetUnits[nIndex].nX;
         nPosY += gaDrlgRoomTilePresetUnits[nIndex].nY;
@@ -642,7 +642,7 @@ static int __stdcall DRLGROOMTILE_AddWarp(int nX, int nTileType, D2DrlgRoomStrc*
 
         if (nPosX != pDrlgRoom->pDrlgCoord.nWidth && nPosY != pDrlgRoom->pDrlgCoord.nHeight)
         {
-            DUNGEON_GameTileToSubtileCoords(&nPosX, &nPosY);
+            SKILLS_GameTileToSubtileCoords(&nPosX, &nPosY);
 
             nPosX += pLvlWarpTxtRecord->dwOffsetX;
             nPosY += pLvlWarpTxtRecord->dwOffsetY;

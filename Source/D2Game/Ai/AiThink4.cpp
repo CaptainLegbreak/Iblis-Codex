@@ -897,7 +897,7 @@ extern const unsigned char gnPetMoveDirections[]; // 0x006E34F0
 
 int __fastcall sub_0054DC40_FindSpawnCoordinates(D2GameStrc*, D2ActiveRoomStrc*, D2CoordListStrc*, int, int*, int*, int); // 0x0054DC40
 
-D2AiControlStrc* __fastcall sub_005A6190_GetAiControl(D2UnitStrc*); // 0x005A6190
+D2AiControlStrc* __fastcall MONSTERMODE_GetAiParamFromUnit(D2UnitStrc*); // 0x005A6190
 
 void __fastcall MONSTERMODE_SetVelocityParams(D2AiControlStrc*, int, int, int); // 0x005A6260
 
@@ -2878,7 +2878,7 @@ int __fastcall AITHINK_PetMove(D2GameStrc* pGame, D2UnitStrc* pPlayer, D2UnitStr
         }
         int nVel=nVelocity ? nVelocity : SEED_RollLimitedRandomNumber(pSeed,15)+50;
         unsigned char nTrail=pPlayerData->nPositionHistoryIndex;
-        D2AiControlStrc* pAi=sub_005A6190_GetAiControl(pPet);
+        D2AiControlStrc* pAi=MONSTERMODE_GetAiParamFromUnit(pPet);
         int bChanged=0;
         for (int i=0;i<20;++i)
         {
