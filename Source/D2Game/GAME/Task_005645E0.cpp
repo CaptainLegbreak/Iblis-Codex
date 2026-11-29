@@ -45,22 +45,22 @@ extern D2CriticalSectionStrc gTaskSlotsCriticalSection;                         
 static void TASK_QueueIncrement(D2TaskStrc*, int*, int);
 
 
-static D2TaskStrc* TASK_GetTaskFromTaskQueueLink(D2LinkStrc* pLink)
+static inline D2TaskStrc* TASK_GetTaskFromTaskQueueLink(D2LinkStrc* pLink)
 {
     return (D2TaskStrc*)((char*)pLink - 0x10);
 }
 
-static D2TaskStrc* TASK_GetTaskFromTaskType(int* pTaskType)
+static inline D2TaskStrc* TASK_GetTaskFromTaskType(int* pTaskType)
 {
     return (D2TaskStrc*)((char*)pTaskType - 4);
 }
 
-static D2LinkStrc* TASK_GetLastTaskFromListHead(D2LinkStrc* pListHead)
+static inline D2LinkStrc* TASK_GetLastTaskFromListHead(D2LinkStrc* pListHead)
 {
     return pListHead->pNext != pListHead ? pListHead->pPrev : 0;
 }
 
-static void TASK_LinkList_Insert(D2LinkStrc* pPrev, D2LinkStrc* pLink)
+static inline void TASK_LinkList_Insert(D2LinkStrc* pPrev, D2LinkStrc* pLink)
 {
     D2_ASSERT(pPrev, 0x6C);
     D2_ASSERT(pLink, 0x6D);
