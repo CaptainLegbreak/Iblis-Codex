@@ -56837,7 +56837,7 @@
     {
      "va": "0x005C9290",
      "length": 101,
-     "name": "?SKILLDESC_InitCappedChargedPath@@YIXPAUD2UnitStrc@@H@Z"
+     "name": "?SKILLS_MissileInit_ChargedBolt@@YIXPAUD2UnitStrc@@H@Z"
     },
     {
      "va": "0x005C9300",

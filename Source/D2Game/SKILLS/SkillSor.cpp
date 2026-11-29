@@ -412,7 +412,7 @@ void __stdcall MISSILE_SetCurrentFrame(D2UnitStrc* pMissile, int nCurrentFrame);
 
 
 // 0x005C9290
-void __fastcall SKILLDESC_InitCappedChargedPath(D2UnitStrc* pMissile, int nSeedOffset)
+void __fastcall SKILLS_MissileInit_ChargedBolt(D2UnitStrc* pMissile, int nSeedOffset)
 {
     if (!pMissile)
     {

@@ -10995,7 +10995,7 @@
   ["0x005C9030", 398, "verified", "SKILLS_SrvSt12_Telekinesis_DragonFlight"],
   ["0x005C91C0", 87, "verified", "SKILLS_SrvSt13_ThunderStorm"],
   ["0x005C9220", 97, "verified"],
-  ["0x005C9290", 101, "verified", "?SKILLDESC_InitCappedChargedPath@@YIXPAUD2UnitStrc@@H@Z"],
+  ["0x005C9290", 101, "verified", "?SKILLS_MissileInit_ChargedBolt@@YIXPAUD2UnitStrc@@H@Z"],
   ["0x005C9300", 288, "verified", "?SKILLS_SrvDo017_ChargedBolt_BoltSentry@@YIHPAUD2GameStrc@@PAUD2UnitStrc@@HH@Z"],
   ["0x005C9420", 82, "verified"],
   ["0x005C9480", 441, "verified", "SKILLS_SrvDo018_DefensiveBuff"],
