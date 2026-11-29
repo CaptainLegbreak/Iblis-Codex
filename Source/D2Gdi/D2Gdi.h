@@ -17,7 +17,7 @@ struct tagRECT;
 extern "C" __declspec(dllimport) int __stdcall SetRect(tagRECT* lprc, int xLeft, int yTop, int xRight, int yBottom); // 0x006CC498
 extern "C" __declspec(dllimport) void* __stdcall CreateDIBSection(void* hDC, const D2BitmapInfoStrc* pbmi, unsigned int usage, void** ppvBits, void* hSection, unsigned int offset); // 0x006CC0CC
 extern D2GfxBufferFuncsStrc* gpBufferFuncs_007C914C; // 0x007C914C
-extern D2TileDrawFunctionsStrc* gpTileDrawFunctions_007C914C; // 0x007C914C
+extern D2TileDrawFunctionsStrc* gpTileDrawFunctions; // 0x007C914C
 extern int gaSelectorValues[]; // 0x0074C5A0
 extern int gbRenderPaused; // 0x007C9144
 extern void* ghRenderWindow; // 0x007C9140
