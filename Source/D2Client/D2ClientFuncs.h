@@ -1266,3 +1266,58 @@ void __fastcall UNITMODE_SetUnitModeNoOverlay(D2UnitStrc* pUnit, int nMode); // 
 int __fastcall SKILLS_DoUsedSkill(D2UnitStrc* pUnit); // 0x004C68F0
 extern unsigned long gdwPrimaryTradeGold; // 0x007C0E68
 extern unsigned long gdwSecondaryTradeGold; // 0x007C0E78
+struct D2StatesTxt;
+extern "C" D2StatesTxt* __fastcall GAME_GetStatesTxtRecord(int nStateId); // 0x00452040
+void __cdecl GAME_DrawLevelLoadingScreen(); // 0x00455510
+void __cdecl AUTOMAP_InitAutomap(); // 0x0045A4C0
+void __cdecl AUTOMAP_FreeAutomap(); // 0x0045A5C0
+void __cdecl PLAYER_DrawAutomap(); // 0x0045AD60
+void __fastcall CURSOR_SetCursorPosition(int nX, int nY); // 0x00468770
+void __cdecl CMDTBL_EnableHotkeyHandlers(); // 0x0046AC70
+void __cdecl CMDTBL_DisableHotkeyHandlers(); // 0x0046ACB0
+void __cdecl VIEW_DrawCountdown(); // 0x0046C130
+void __fastcall VIEW_GetViewRect(D2ViewStrc* pView, int* pValue04, int* pValue08, int* pValue0C, int* pValue10); // 0x00476070
+int __cdecl DLIGHTMAP_GetProgress(); // 0x00478150
+int __fastcall ROSTER_GetKillCount(D2StoredUnitRecordStrc* pEntry); // 0x00479B80
+const char* __fastcall ROSTER_GetPortalOwnerName(int nUnitId); // 0x0047A290
+void __cdecl CHAT_InitChatIme(); // 0x0047B090
+void __cdecl CHAT_CloseChatInput(); // 0x0047B2E0
+void __cdecl sub_0047B4D0_Nop(); // 0x0047B4D0
+void __cdecl sub_0047B4E0_Nop(); // 0x0047B4E0
+void __cdecl CHAT_DrawChatPanel(); // 0x0047B720
+void __cdecl CHAT_ClearChatLine(); // 0x0047BDC0
+void __cdecl ESCMENU_LoadOptionMenus(); // 0x0047DD70
+void __cdecl ESCMENU_FreeOptionMenus(); // 0x0047DFD0
+void __cdecl ESCMENU_DrawOptions(); // 0x0047E3D0
+void __cdecl ESCMENU_LoadAlwaysRun(); // 0x0047E720
+void __cdecl ESCMENU_SaveAlwaysRun(); // 0x0047E750
+void __cdecl MINIPANEL_LoadMiniPanel(); // 0x0047F0C0
+void __cdecl MINIPANEL_SaveMiniPanel(); // 0x0047F130
+void __cdecl MINIPANEL_UpdateSlotBar(); // 0x0047F710
+void __cdecl INV_LoadInvPanelCels(); // 0x004868B0
+void __cdecl INV_FreeInvPanelCels(); // 0x00486980
+void __cdecl INV_LoadShopPanelCels(); // 0x00489220
+void __cdecl INV_FreeNpcCels(); // 0x004892F0
+extern "C" void __cdecl INV_ReturnToStashState(); // 0x00489880
+void __fastcall CUNIT_DisableGoldButton(int nMode); // 0x004898A0
+void __cdecl INV_LoadStashPanelCels(); // 0x00489E50
+void __cdecl INV_CloseStashPanel(); // 0x00489EE0
+void __cdecl INV_LoadCubePanelCel(); // 0x0048A4B0
+void __cdecl INV_ShutdownCubePanel(); // 0x0048A500
+void __cdecl INV_FreeHoradricCel(); // 0x0048A600
+void __cdecl INV_ClearPanelPage(); // 0x0048A680
+void __cdecl INV_DrawInventoryPanel(); // 0x0048EDF0
+void __cdecl TEXT_ResetNpcPanel(); // 0x00491940
+void __cdecl INV_DrawMercPanel(); // 0x004929F0
+void __cdecl HIREABLES_LoadHirelingIcons(); // 0x00492C20
+void __cdecl HIREABLES_FreeHirelingIcons(); // 0x00492EC0
+void __cdecl VIEW_ResetLifeColors(); // 0x00492F90
+void __cdecl HIREABLES_UpdateHirelingPanel(); // 0x00493340
+void __cdecl HIREABLES_DrawPetIcons(); // 0x00494020
+void __cdecl HIREABLES_LoadHelpCels(); // 0x00494320
+void __cdecl HIREABLES_DrawHelpShade(); // 0x00494EB0
+void __cdecl HIREABLES_FreeHelpCels(); // 0x00494EE0
+void __cdecl VIEW_DrawHelpButtons(); // 0x00495180
+void __cdecl INV_DrawHelpScreen(); // 0x004966C0
+void __cdecl INV_LoadPanelCels(); // 0x004967F0
+void __cdecl HIREABLES_FreePanelCels(); // 0x00496990
