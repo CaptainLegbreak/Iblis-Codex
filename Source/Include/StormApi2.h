@@ -1,7 +1,7 @@
 #pragma once
 // Storm's exports that the other modules call and StormApi.h doesn't declare; included only by the units that use it.
 
-struct D2CmdArg006C4E50Strc;
+struct D2SCmdArgStrc;
 struct D2SMemHeapStrc;
 struct D2StormBigStrc;
 struct D2StormOverlappedStrc;
@@ -53,7 +53,7 @@ int __stdcall SBigIsPrime(D2StormBigStrc* pBig); // 0x004255C0
 int __stdcall SEvtPopState(unsigned int nType, unsigned int nSubType); // 0x004269C0
 void __cdecl sub_0042B9D0_Nop(); // 0x0042B9D0
 void __cdecl sub_00650EA0_Nop(); // 0x00650EA0
-int __stdcall SCmdRegisterArgList(D2CmdArg006C4E50Strc* pArgs, unsigned int nCount); // 0x006C4E50
+int __stdcall SCmdRegisterArgList(const D2SCmdArgStrc* pArgs, unsigned int nCount); // 0x006C4E50
 int __stdcall SUniConvertUTF16to8(char* pDest, unsigned int nDestSize, const unsigned short* pSrc, unsigned int nSrcLength, unsigned int* pDestWritten, unsigned int* pSrcRead); // 0x006C7130
 int __stdcall SUniConvertUTF8to16(unsigned short* pDst, unsigned int nDstMax, const unsigned char* pSrc, unsigned int nSrcMax, unsigned int* pnDstWritten, unsigned int* pnSrcRead); // 0x006C7410
 int __stdcall SUniConvertWinToUTF16(unsigned short* pDest, const unsigned char* pSource, unsigned int nCount); // 0x006C7960
