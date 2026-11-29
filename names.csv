@@ -10028,7 +10028,7 @@ address,name,source,alias
 0x005A6190,MONSTERMODE_GetAiParamFromUnit,inferred,
 0x005A61B0,MONSTERMODE_TakeVelocityParams,inferred,
 0x005A61F0,D2GAME_MONSTERMODE_ResetVelocityParams,d2moo,
-0x005A6220,sub_005A6220_GetField10,placeholder,
+0x005A6220,MONSTERMODE_GetVelocityPercent,inferred,
 0x005A6230,MONSTERMODE_GetVelocityParams,inferred,
 0x005A6250,MONSTERMODE_GetTargetTimerPtr,inferred,
 0x005A6260,MONSTERMODE_SetVelocityParams,d2moo,
