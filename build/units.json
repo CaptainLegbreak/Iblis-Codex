@@ -15846,11 +15846,6 @@
      "name": "SCMD_DropUnitItems"
     },
     {
-     "va": "0x00463C00",
-     "length": 86,
-     "name": "SCMD_HandleMonsterModeChange"
-    },
-    {
      "va": "0x004689D0",
      "length": 95,
      "name": "SCMD_ShowHelpOnce"
@@ -16197,11 +16192,6 @@
     {
      "va": "0x00463390",
      "length": 912
-    },
-    {
-     "va": "0x00463830",
-     "length": 41,
-     "name": "?PLAYER_GetBaseIdFromMonsterId@@YIHH@Z"
     }
    ]
   },
@@ -17097,6 +17087,11 @@
      "name": "?sub_00463810_GetMonsterName@@YIPBUUnicode@@PAUD2UnitStrc@@@Z"
     },
     {
+     "va": "0x00463830",
+     "length": 41,
+     "name": "?PLAYER_GetBaseIdFromMonsterId@@YIHH@Z"
+    },
+    {
      "va": "0x00463860",
      "length": 58,
      "name": "?CUNIT_GetMonsterBaseId@@YIHPAUD2UnitStrc@@@Z"
@@ -17154,6 +17149,11 @@
      "va": "0x00463BC0",
      "length": 49,
      "name": "?SCMD_PlaceUnitInRoom@@YGXPAUD2UnitStrc@@PAUD2ActiveRoomStrc@@HH@Z"
+    },
+    {
+     "va": "0x00463C00",
+     "length": 86,
+     "name": "SCMD_HandleMonsterModeChange"
     },
     {
      "va": "0x00463C60",
