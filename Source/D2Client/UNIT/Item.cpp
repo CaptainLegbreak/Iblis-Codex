@@ -51,8 +51,6 @@ struct D2PanelGfxStrc;
 
 struct D2TimedHintStrc;
 
-struct D2CellNodeStrc;
-
 struct D2CellGridViewStrc;
 
 struct D2SlotObjectStrc;

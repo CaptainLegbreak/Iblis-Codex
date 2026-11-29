@@ -1177,8 +1177,6 @@ int __stdcall sub_004C6020_AlwaysOne(int nArg)
     return 1;
 }
 
-struct D2CellNodeStrc;
-
 
 // 0x004C6030
 int __fastcall SKILLS_UseBowOrCallTarget(D2UnitStrc* pUnit, int nArg2, int nArg3)

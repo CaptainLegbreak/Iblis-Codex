@@ -48,8 +48,6 @@ struct D2NpcIndexStrc;
 
 struct Unicode;
 
-struct D2NpcMenuSlotStrc;
-
 
 struct D2NpcPacketStrc;
 
