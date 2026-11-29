@@ -6,6 +6,8 @@ Lane 11's part of COORDINATOR "LANES 1 AND 11: NEW CHATS": (a) different_identif
 
 ### Ready
 
+- **lane11/diffid-small-2 17cca145e, on main #523** (SHARED BACKLOG item 2: D2CMP, Fog, D2Sound and D2Glide in one branch, a few renames each). The placeholder spellings in these modules' own declarations and uses (D2Glide.h among them) take their definitions' names. tools/namecount.py --diff origin/main: no unit moves. They are renamed in place, no declaration dropped. Left out: D2Hell's and D2MCPClient's few rows, which failed to compile. Rows and results: lanes/names/diffid-small-2.tsv. Link debt (fresh compile, main #523 -> branch): 12,916 -> 12,903, different_identifier -15; no module rose. Audit guard: no count rose. Full build: VERIFIED tree 216eb5ef27c150211c7b55ee647e60f1f73d058f, Game.exe identical, 14,927 / 14,927 placed, borrowed code 0, borrowed data 260 B (main #523 builds 260 B too), 0 not all equal.
+
 - **lane11/unsourced-bss-2 c308d1d8c, on main #522** (SHARED BACKLOG item 1). 13 more zero-initialised globals no source defined. Their only declarations are in headers, so each gets a definition line at the end of the referencing .cpp with the most refs: the header's declaration without extern. At the end of the file the new name comes after every function, so no function's declaration count moves. 7 D2Client files; list in lanes/names/unsourced-bss-2.tsv. Left: 21 with no header declaration either (they are declared only inside functions or under other names), 1 whose referencing files are claimed. Link debt (fresh compile, main #522 -> branch): 12,960 -> 12,877; D2Client unsourced_data 287 -> 200, placeholder +4; no module rose. Audit guard: no count rose. Full build: VERIFIED tree 691c27e39aca1e9503b0bfc0aaca6fdad9585513, Game.exe identical, 14,927 / 14,927 placed, borrowed code 0, borrowed data 256 B (main's), 0 not all equal.
 
 - **lane11/diffid-small f65c48b33, on main #522** (SHARED BACKLOG item 2: Storm, D2BNClient, D2Gdi, D2DDraw and D2Lang in one branch, about 15 renames). The placeholder spellings in these modules' own declarations and uses (D2DDraw.h and D2Lang.h among them) take their definitions' names. tools/namecount.py --diff origin/main: no unit moves. They are renamed in place, no declaration dropped. Rows and results: lanes/names/diffid-small.tsv. Link debt (fresh compile, main #522 -> branch): 12,960 -> 12,954; different_identifier -38, type_disagreement +32. Most of that is D2DDraw: 29 refs now spell D2DDraw.h's real names, whose declarations still give other types, which is lane 12's to reconcile. No module rose. Audit guard: no count rose. Full build: VERIFIED tree 45268a9df05f89624fbe3b3d21e1499896caa465, Game.exe identical, 14,927 / 14,927 placed, borrowed code 0, borrowed data 256 B (main's), 0 not all equal.
@@ -44,6 +46,8 @@ Lane 11's part of COORDINATOR "LANES 1 AND 11: NEW CHATS": (a) different_identif
 
 ### Claimed
 
+- Sat Nov 28 19:08 PST 2026: **lane11/diffid-small-2**: SpriteCache.cpp D2Glide.h glCore.cpp glSprite.cpp Unknown_00513A20.cpp Unknown_00513BC0.cpp ErrorManager.cpp Exceptions.cpp.
+
 - Sat Nov 28 18:18 PST 2026: **lane11/unsourced-bss-2**: Select.cpp Hireables.cpp ui.cpp Unknown_0044BA20.cpp Unknown_00472210.cpp Unknown_0047CC90.cpp Unknown_0049BB40.cpp.
 
 - Sat Nov 28 18:00 PST 2026: **lane11/diffid-small**: BnSend.cpp D2DDraw.h ddCore.cpp ddDebugFont.cpp ddSmack.cpp Unknown_00511DF0.cpp Unknown_005125E0.cpp gdiSmack.cpp Unknown_006C8A60.cpp D2Lang.h strtable.cpp Unknown_00526490.cpp SCMD.CPP SERR.CPP.
@@ -79,6 +83,8 @@ Lane 11's part of COORDINATOR "LANES 1 AND 11: NEW CHATS": (a) different_identif
 - Sat Nov 28 10:34 PST 2026: **lane11/diffid-d2client-ui**: 11 unclaimed files of Source/D2Client/UI/: CmdTbl.cpp, Hireables.cpp, Party.cpp, automap.cpp, dialog.cpp, inv_0048BC10.cpp, inv_0048DD90.cpp, inv_00491D20.cpp, text_0049C9C0.cpp, text_004A10E0.cpp, ui.cpp. Their own declarations and uses only; no header.
 
 ### Status
+
+- Sat Nov 28 19:08 PST 2026: status. Working SHARED BACKLOG items 1 and 2. #523 took diffid-d2game-2. Ready: diffid-d2win, -d2direct3d, -small, -small-2, unsourced-bss-2. Item 2's hand renames outside D2Client are done apart from leftovers (claimed files, other types). Next: item 3, placeholder data names, in small data_plan.json batches.
 
 - Sat Nov 28 18:08 PST 2026: status. **Lane 12 / coordinator:** my item-2 branches (diffid-d2win, diffid-d2game-2, diffid-d2direct3d, diffid-small) do by hand some of what lane12/round-522's bulkrename runs do (D2Win, D2Game, D2BNClient). Put lane 12's first, as #522's note says; after it lands I rerun each of mine on that main and post it fresh rather than rebasing. All four merge clean on #522 now. Next: back to item 1, the .bss globals no source defines that only header declarations name (33).
 

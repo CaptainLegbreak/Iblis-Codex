@@ -1,0 +1,40 @@
+D2CMP	FOG_FreeServerMemory	FOG_FreePool	left: a unit fails
+D2CMP	gbCmpDisableConvert	gbCmpSmallCelCache	renamed
+D2CMP	gtFileCache	gCmpTilePool	left: a unit fails
+D2CMP	gtFileHash	gCmpBlockTableA	left: a unit fails
+D2CMP	gtHash	gCmpBlockTableB	left: a unit fails
+D2CMP	sub_0040B480	FOG_FreePool	left: a unit fails
+D2CMP	sub_00608540	CelDrawRle	renamed
+D2CMP	sub_0060CDB0_AllocTileHash	FindTileCreateTable	left: a unit fails
+Fog	FOG_FreeServerMemory	FOG_FreePool	left: a unit fails
+Fog	gdwMainThreadId_00992B1C	gdwMainThreadId	left: a unit fails
+Fog	gpDecodeTable_0075AFA0	gapHuffmanDecode	left: a unit fails
+Fog	gpfnSymGetModuleInfo64B_0098A684	gpfnSymGetModuleInfo64	left: a unit fails
+Fog	gszPercentS_006FFC58	gszStringFormat	renamed
+Fog	gszStackPad_006FFC44	gszSpace	renamed
+Fog	gtSymbolLockB_0098A6F0	gtSymbolLock	left: a unit fails
+Fog	sub_00410A80_GetTime	SYSTEM_GetSyncTime	left: a unit fails
+Fog	sub_00525150	STRTABLE_GetLanguage	renamed
+D2Sound	gfPositionalSound	gb3DSound	renamed
+D2Sound	gpPropertySet_008816D8	gpEaxListenerPropertySet	left: a unit fails
+D2Sound	gpSoundObject	gp3DBuffer	left: a unit fails
+D2Sound	gpSoundObject_008816D8	gpEaxListenerPropertySet	left: a unit fails
+D2Sound	gpSoundWaveList_00881800	gpWaveList	left: a unit fails
+D2Sound	sub_00418140	SFileDdaGetPos	left: a unit fails
+D2Sound	sub_00419F30	SFileDdaDestroy	left: a unit fails
+D2Sound	sub_004F59A0_GetHwnd	WINDOW_GetWindow	renamed
+D2Sound	sub_005165F0_ToDecibels	D2SOUNDSMP_ScaleToDecibels	left: a unit fails
+D2Glide	gTexCacheA_0087EB68	gtGlideFloorCache	left: a unit fails
+D2Glide	gTexCacheB_0087EB48	gtGlideTileCache	left: a unit fails
+D2Glide	gbSurfaceActive_007C9140	ghRenderWindow	left: a unit fails
+D2Glide	ghDDrawWindow_007C9140	ghRenderWindow	left: a unit fails
+D2Glide	gnFloorCacheSize_007C90C8	gnFloorCacheSize	left: a unit fails
+D2Glide	gnGlideState_007C9140	ghRenderWindow	left: a unit fails
+D2Glide	gpGlideSpriteBufferB_0087F0CC	gpGlideSpriteBufferB	left: a unit fails
+D2Glide	gpTileDrawFunctions_007C914C	gpTileDrawFunctions	renamed
+D2Glide	gpfGlideFinish_0087EB14	gpfnGrFinish	left: a unit fails
+D2Glide	gpfGlideSstWinClose_0087EFA4	gpfnGrSstWinClose	left: a unit fails
+D2Glide	gpfnGrGlideState	gpfnGrDitherMode	renamed
+D2Glide	gpfnGrTexMaxAddress_0087EB44	gpfnGrTexMaxAddress	left: a unit fails
+D2Glide	gpfnGrTexMinAddress_0087EB24	gpfnGrTexMinAddress	left: a unit fails
+D2Glide	sub_00509AA0_GlideSuspend	GLCORE_CloseSurface	left: a unit fails
