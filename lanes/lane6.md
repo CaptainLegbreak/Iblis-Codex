@@ -12,6 +12,7 @@ Lane 6 restarts for the rest of the day (COORDINATOR.md, "LANE 6 RESTARTS FOR TH
 
 ### Claimed
 
+- Raw offsets (lanes/raw-offsets.md, lane 6's 23 lines on #473): most are gone on #529; D2Comp.cpp's COF layer walk and ChatDlg.cpp's launch interface read as members: lane6/raw-offsets, full build running.
 
 ### Questions (parked items)
 
@@ -44,6 +45,7 @@ How I tested each one, besides lane 14's language-copy test: (a) the run: a file
 
 ### Status
 
+- Sat Nov 28 23:55 PST 2026: the file-name list is done for today, so I took lane 6's raw-offset lines. On #529 only a few of the 23 remain; the rest are variable-length stream walks (ladder entries, .bin record count) that a member can't express. D2Comp.cpp's GfxData layer loop now walks D2CofDataStrc::pLayers (nComponent, szWeaponClass); ChatDlg.cpp reads D2ConfigStrc::pComInterface instead of +0x225. Both units equal; audit pointer casts 4896 -> 4893.
 - Sat Nov 28 22:55 PST 2026: #528 took split-d2direct3d-3 and files-d2glide. Nothing in flight; looking at D2Gdi's runs last.
 - Sat Nov 28 21:15 PST 2026: status. Ready: split-d2direct3d-3 (rebased onto #526, verified), files-d2glide (new: three misfiled named functions into Unknown_0050F910.cpp by contiguity). Nothing in flight.
 - Sat Nov 28 20:45 PST 2026 (2): D2DDraw regroup tried and left (DrawLine 0x00512A50 can't be placed; note in the list); D2Glide's glBlocks lead noted. Nothing unfinished in my worktrees; Ready: split-d2direct3d-2.
