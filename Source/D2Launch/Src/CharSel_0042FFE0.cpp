@@ -226,8 +226,8 @@ void __cdecl CHARSEL_InitCharSelectScreen()
     CHARSEL_UseName(gszPreferredRealm);
 // build: symbol ?D2SOUND_GetOptionsMusicOption@* 0x00514D80
     if (D2SOUND_GetOptionsMusicOption())
-// build: symbol ?D2SOUND_10034@* 0x005148F0
-        D2SOUND_10034(1);
+// build: symbol ?D2SOUND_SetStreamChannelValue@* 0x005148F0
+        D2SOUND_SetStreamChannelValue(1);
     CONTROL_SetEnabled(gpControl_007799F8, 1);
 }
 void __cdecl CHARSEL_ClearFuncTable(); // 0x0043B800

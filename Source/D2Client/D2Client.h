@@ -693,7 +693,7 @@ void __stdcall GAME_CloseAllGames(); // 0x0052E9C0
 void __cdecl LOG_11100(int nThreadId, int nLogLevel, int nComponent, int nSubsystem, const char* szContext, int nSequence, const char* szFormat, ...); // 0x006248E0
 void __fastcall ARCHIVE_CloseFile(void* hArchive, void* hFile); // 0x00516E84
 void __fastcall ARCHIVE_ReadFileToBuffer(void* hArchive, void* hFile, void* pBuffer, unsigned int dwBytesToRead); // 0x00516F85
-void __fastcall D2SOUND_10034(int nArg); // 0x005148F0
+void __fastcall D2SOUND_SetStreamChannelValue(int nArg); // 0x005148F0
 void __fastcall D2Win_10045(D2WinControlStrc* pControl, const char* szText); // 0x004FCF80
 void __fastcall FOG_GetInstallPath(char* szPath, int nBufferSize); // 0x00406BA0
 int __fastcall FOG_FCloseFile(void* pArg); // 0x004068F0
@@ -768,7 +768,7 @@ void __fastcall D2Win_10176_StartPaletteFlash(int bActive); // 0x004FB130
 void __fastcall sub_004FB480_SetActA(unsigned char nAct); // 0x004FB480
 void __fastcall sub_004FCF80_SetTextA(D2WinControlStrc* pControl, const char* szText); // 0x004FCF80
 void __fastcall FONT_FreeSplitText(D2SplittedTextStrc* pLines); // 0x005028A0
-void __fastcall D2SOUND_10034(int nValue); // 0x005148F0
+void __fastcall D2SOUND_SetStreamChannelValue(int nValue); // 0x005148F0
 void __fastcall D2SOUNDSMP_SetMasterVolume(int nVolume); // 0x00515CE0
 void __fastcall D2SOUNDSMP_StopSound(D2SoundStrc* pSound); // 0x00515EE0
 void __fastcall sub_005179A4_VirtualFree(void* pMemory); // 0x005179A4

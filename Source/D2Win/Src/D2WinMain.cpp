@@ -1563,7 +1563,7 @@ void __stdcall D2Win_COMMANDS_ToggleMusic(SMSGHANDLER_PARAMS* pMsg)
     }
     else
     {
-        D2SOUND_10034(1);
+        D2SOUND_SetStreamChannelValue(1);
         D2SOUND_SetOptionsMusicOption(1);
     }
 

@@ -6785,7 +6785,7 @@
   ["0x005147D0", 103, "verified", "?D2SOUND_PlayStreamChannel@@YIHPBDH@Z"],
   ["0x00514840", 28, "verified", "?D2SOUND_IsStreamChannelPlaying@@YAHXZ"],
   ["0x00514860", 131, "verified", "?D2SOUND_ClearChannelTable@@YAXXZ"],
-  ["0x005148F0", 39, "verified", "?D2SOUND_10034@@YIXH@Z"],
+  ["0x005148F0", 39, "verified", "?D2SOUND_SetStreamChannelValue@@YIXH@Z"],
   ["0x00514920", 6, "verified", "D2SOUND_GetStreamChannelValue"],
   ["0x00514930", 41, "verified", "?D2SOUND_StopChannel@@YAXXZ"],
   ["0x00514960", 48, "verified", "?D2SOUND_FadeOutStreamChannel@@YAXXZ"],
