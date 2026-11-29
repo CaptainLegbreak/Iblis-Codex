@@ -67,6 +67,12 @@ int __stdcall CONTROL_RemoveFromList(D2WinControlStrc* pControl); // 0x004F9310
 
 extern D2WinPopUpStrc* gpPopUp; // 0x0087E974
 
+// 0x00507EE0
+void __fastcall SCROLLBAR_Destroy(D2WinScrollBarStrc* pScrollBar)
+{
+    CONTROL_RemoveFromList(pScrollBar);
+}
+
 // 0x00507EF0
 extern "C" int __fastcall SCROLLBAR_GetScrollBarField48(D2WinScrollBarStrc* ptScrollbarData)
 {
