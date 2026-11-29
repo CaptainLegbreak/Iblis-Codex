@@ -17,7 +17,7 @@ struct SMSGHANDLER_PARAMS;
 struct D2LaunchFuncsStrc;
 struct D2WinControlInitStrc;
 struct D2ConfigStrc;
-struct D2CompositeStrc;
+struct D2CompositeUnitStrc;
 struct D2MultiChannelUserStrc;
 struct D2LaunchGameRecStrc;
 
@@ -223,7 +223,7 @@ struct D2ConfigStrc
     unsigned char unused0x360; // 0x360
     char szRealm0x361[32]; // 0x361
     char szRealm0x381[32]; // 0x381
-    char szText0x3A1[16]; // 0x3A1
+    unsigned char nComponents[16]; // 0x3A1
     unsigned char nComponentColors[16]; // 0x3B1
     unsigned char nLevel; // 0x3C1
     char nByte3C2; // 0x3C2
@@ -257,7 +257,7 @@ struct D2MultiChannelUserStrc
     unsigned char nB95; // 0x95
     unsigned char nB96; // 0x96
     char szS97[5]; // 0x97
-    D2CompositeStrc* pComposite; // 0x9C
+    D2CompositeUnitStrc* pComposite; // 0x9C
     int bFlagA0; // 0xA0
     int bFlagA4; // 0xA4
     int bFlagA8; // 0xA8

@@ -75,7 +75,6 @@ D2CelFileStrc* __fastcall ARCHIVE_LoadCellFile(const char* szFile, int nType); /
 
 void __stdcall D2COMP_SetSquelchCelFiles(D2CelFileStrc* pCellFileA, D2CelFileStrc* pCellFileB); // 0x00504D30
 
-int __stdcall D2Win_10142_CompUnitDestroy(D2CelFileStrc* pCellFile, int nFlag); // 0x005041B0
 
 int __stdcall CONTROL_SetFocusedEditBox(D2WinEditBoxStrc* pEditBox); // 0x004F91C0
 
@@ -99,7 +98,7 @@ D2ConfigStrc* gpCharInfo;                                                       
 
 int gbGemToggle; // 0x0077BBEC
 
-D2CelFileStrc* gpChatCellFile; // 0x0077BBFC
+D2CompositeUnitStrc* gpChatCellFile; // 0x0077BBFC
 
 D2WinControlStrc* gpChatControl_0077BC44; // 0x0077BC44
 
@@ -562,7 +561,7 @@ void __fastcall GAME_SetMcpChatCallback(void (__fastcall* pfnCallback)(void* pAr
 
 int __cdecl CHATDLG_ConnectRealm(); // 0x00441A90
 
-void __stdcall D2Win_RunMessageLoop(D2LaunchCallback pfnCallback); // 0x004FA590
+int __stdcall D2Win_RunMessageLoop(D2LaunchCallback pfnCallback); // 0x004FA590
 
 void __cdecl COMCALLBACK_ClearChannel(); // 0x004495A0
 
@@ -572,9 +571,9 @@ void __cdecl CHATDLG_FreeNameList(); // 0x0043F800
 
 void __cdecl CHATDLG_FreeCellFiles(); // 0x0043D510
 
-void* __stdcall D2COMP_CreateCompositeUnit(int nA, int nMode, char* szA, char* szB); // 0x005066C0
+D2CompositeUnitStrc* __stdcall D2COMP_CreateCompositeUnit(unsigned int nUnitIndex, unsigned int nMode, unsigned char* pComponents, const unsigned char* pComponentColors); // 0x005066C0
 
-void __stdcall D2COMP_SetX(void* pObject, int nValue); // 0x005052B0
+void __stdcall D2COMP_SetX(D2CompositeUnitStrc* ptUnit, int nX); // 0x005052B0
 
 void __fastcall CHATDLG_SetPlayerName(void* pArg); // 0x00440D10
 
@@ -1684,7 +1683,7 @@ static void __cdecl CHATDLG_CreateChatCellFile(D2ConfigStrc* pInfo)
 // build: symbol ?FOG_IsExpansion@* 0x00408F20
     if ((wFlags & 4) && !(wFlags & 8) && (FOG_IsExpansion() || pInfo->nClass < 5))
         nMode = 1;
-    gpChatCellFile = (D2CelFileStrc*)D2COMP_CreateCompositeUnit(pInfo->nClass, nMode, pInfo->szText0x3A1, (char*)pInfo->nComponentColors);
+    gpChatCellFile = D2COMP_CreateCompositeUnit(pInfo->nClass, nMode, pInfo->nComponents, pInfo->nComponentColors);
     if (gpChatCellFile)
     {
         D2COMP_SetX(gpChatCellFile, 0x42);
@@ -1698,7 +1697,7 @@ static void __cdecl CHATDLG_CreateChatCellFile(D2ConfigStrc* pInfo)
 void __cdecl CHATDLG_FreeChatCellFile()
 {
     if (gpChatCellFile)
-        D2Win_10142_CompUnitDestroy((D2CompositeUnitStrc*)gpChatCellFile, 1);
+        D2Win_10142_CompUnitDestroy(gpChatCellFile, 1);
     gpChatCellFile = 0;
 }
 
@@ -6204,7 +6203,7 @@ void __cdecl CHATDLG_CreateJoinScreen()
     CHATDLG_UpdateJoinButtonState();
 }
 
-int __stdcall CHATDLG_RequestCharLogon(int nA); // 0x00449E10
+int __stdcall CHATDLG_RequestCharLogon(const char* szName); // 0x00449E10
 
 int __stdcall COMCALLBACK_SendChatLine(int nUnused); // 0x004468F0
 int __stdcall COMCALLBACK_OnChatPanelClick(int nArg); // 0x00446950

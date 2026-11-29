@@ -4,7 +4,7 @@
 
 class D2SquelchListStrc;
 struct D2CelFileStrc;
-struct D2CompositeStrc;
+struct D2CompositeUnitStrc;
 struct D2CriticalSectionStrc;
 struct D2ComInterfaceStrc;
 struct D2LaunchCharEntryStrc;
@@ -101,7 +101,7 @@ int __fastcall sub_004FB950_GetFirstVisible(D2WinControlStrc* pControl); // 0x00
 int __fastcall sub_004FB990_GetSelection(D2WinControlStrc* pControl); // 0x004FB990
 int __fastcall sub_00500960_IsPressed(D2WinControlStrc* pButton); // 0x00500960
 int __stdcall BACKGROUND_SetCellFile(D2CelFileStrc* pCellFile); // 0x004F9140
-int __stdcall D2COMP_GetFrameCount(D2CompositeStrc* pCompositeUnit); // 0x00505230
+int __stdcall D2COMP_GetFrameCount(D2CompositeUnitStrc* pCompositeUnit); // 0x00505230
 int __stdcall SMACK_Decode(D2WinSmackStrc* pSmack, const char* szFileName, int nVersion); // 0x00506910
 int __stdcall SMACK_DeleteFile(D2WinSmackStrc* pSmack); // 0x00506990
 int __stdcall SRegLoadString(const char* szKeyName, const char* szValueName, unsigned int nFlags, char* szBuffer, unsigned long nBufferSize); // 0x00414E50
@@ -147,10 +147,10 @@ void __stdcall D2Win_10030_CONTROL_ToggleFourthFlag(D2WinControlStrc* pControl, 
 extern "C" void __stdcall SMemZero(void* pLocation, unsigned int nLength); // 0x0041D300
 void __stdcall sub_004F9160_SetLoopValue(int nValue); // 0x004F9160
 void __stdcall sub_004FA450_SetActive(D2WinControlStrc* pControl); // 0x004FA450
-void __stdcall sub_00504F80_UpdateComposite(D2CompositeStrc* pComposite, int nToken, int nMode, unsigned char* pComponents, unsigned char* pColors); // 0x00504F80
-void __stdcall sub_005051A0(void* pObject, int nValue); // 0x005051A0
-void __stdcall sub_00505260(void* pObject, int nValue); // 0x00505260
-void __stdcall sub_005052F0(void* pObject, int nValue); // 0x005052F0
+void __stdcall sub_00504F80_UpdateComposite(D2CompositeUnitStrc* pComposite, int nToken, int nMode, unsigned char* pComponents, unsigned char* pColors); // 0x00504F80
+void __stdcall sub_005051A0(D2CompositeUnitStrc* ptUnit, unsigned char nValue); // 0x005051A0
+void __stdcall sub_00505260(D2CompositeUnitStrc* ptUnit, int nFrame); // 0x00505260
+void __stdcall sub_005052F0(D2CompositeUnitStrc* ptUnit, int nY); // 0x005052F0
 
 #define D2_MAX(a, b) ((a) > (b) ? (a) : (b))
 #define D2_MIN(a, b) ((a) < (b) ? (a) : (b))
