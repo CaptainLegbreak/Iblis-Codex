@@ -13,6 +13,12 @@ own). tools/genheaders.py for the other modules' symbols; every touched unit bui
 tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane15/<topic>, newest main.
 
 ### Ready
+- Sun Nov 29 06:23:33 PST 2026: **lane15/d2game-quests** (b923d1b85, VERIFIED tree 5d755913612cdb844199cc49d76cd9fd6870af75, on main fd244161f =
+  #538; merge-tree clean on bf0eb0bf9; independent). First branch of D2Game private prototypes (lane 16's scope, unheld):
+  Quests a1q6, a2q0, a2q7, a2q8, a3q0, a3q7, a4q2, a5q6 drop 16 private copies of D2Game's own functions; 7 lines appended
+  to D2GameFuncs.h. The additions are held to 22 names: with 30 or more, PLAYER/PlrModes.cpp moves, and with all 52
+  Ai/AiThink4.cpp's 0x5E0490 too. Game.exe identical. Audit guard vs #538: no count rose. Linkdebt vs a #537 build (so with
+  #538's own changes): 9,328 -> 9,251, none rising.
 - Sun Nov 29 05:50:08 PST 2026: **lane15/client-rest** (b083f868e, VERIFIED tree 3941ffa11a8a756d47a7e7da83df615422e57ee1, **one commit above
   decls-stack-536**, on #537; merge-tree clean on #538 fd244161f). Unknown_0049BB40.cpp's six private copies go;
   MONSTER_GetQuestFlags joins D2ClientFuncs.h. Game.exe identical. Audit guard vs #537: no count rose. Linkdebt vs a #537
