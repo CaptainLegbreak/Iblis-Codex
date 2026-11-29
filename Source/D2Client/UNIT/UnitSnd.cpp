@@ -62,8 +62,6 @@ extern "C" const char gszEmptyAssertText; // 0x006CC837
 
 
 
-extern D2DataTablesStrc* sgptDataTables; // 0x00744304
-
 extern D2UnitSndPlayerStrc* gapUnitSndPlayers[]; // 0x0072A008
 
 extern D2UnitSndObjectStrc* gapUnitSndObjects[]; // 0x007295F8
@@ -88,27 +86,11 @@ extern D2DirRateStrc gaDirRate[]; // 0x00727ED8
 
 void __fastcall sub_004BA790_ReleaseUnitSfx(void* pUnitSfx, D2UnitStrc* pUnit, int bForce); // 0x004BA790
 
-int __fastcall SOUNDHDR_GetGroupStart(int nId); // 0x00481890
-
-void __fastcall SOUNDHDR_AddVariantRefs(int nIndex, int nDelta); // 0x004822B0
-
-int __fastcall SKILLDESC_RollPlayerSeed(int nRange); // 0x004E40A0
-
-extern "C" int __fastcall SKILLDESC_RandomInRange(int nMin, int nMax); // 0x004E4100
-
-int __fastcall SKILLDESC_GetCyclicDistance(int nFrame, int nOffset, int nStepLength); // 0x004E4180
-
 int __fastcall UNITSND_GetModeSound(D2UnitStrc* pUnit, int nMode); // 0x004CA810
 
 int __fastcall UNITSND_GetUnitFloorMaterial(D2UnitStrc* pUnit); // 0x004CADB0
 
 void __fastcall UNITSND_PurgeUnitHints(D2UnitStrc* pUnit); // 0x004CAA10
-
-D2SkillsTxt* __fastcall SCMD_GetSkillsTxtRecord(int nSkillId); // 0x0045C4B0
-
-void __fastcall TEXT_SetSpeechHoverText(D2UnitStrc* pUnit, int nStringId); // 0x004A0200
-
-void __fastcall sub_004DCE10_UpdateTimedHint(int nDelay, int nArg); // 0x004DCE10
 
 void __stdcall UNITSND_ReleaseMonsterSfx(D2UnitStrc* pUnit); // 0x004CB2C0
 
@@ -191,8 +173,6 @@ struct D2LevelSpeechStrc
 };
 
 extern D2LevelSpeechStrc* gapLevelSpeeches[15]; // 0x0072A2C4
-
-unsigned char __fastcall SOUNDHDR_GetGroupSize(int nId); // 0x004818C0
 
 struct D2ActiveRoomStrc;
 struct D2StatListStrc;
@@ -502,8 +482,6 @@ void __fastcall UNITSND_ReleaseUnitHints(D2UnitStrc* pUnit, int bForce)
         pNode = pNext;
     }
 }
-
-int __fastcall SOUNDHDR_GetLoopFlag(int nIndex); // 0x004818F0
 
 // 0x004CAA10
 void __fastcall UNITSND_PurgeUnitHints(D2UnitStrc* pUnit)
