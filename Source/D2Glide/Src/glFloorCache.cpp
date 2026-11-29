@@ -325,22 +325,6 @@ void __fastcall GLFLOORCACHE_FloorCacheTouch(D2GlideFloorCacheStrc* pCache, int 
     GLFLOORCACHE_FloorCacheAppendUsed(pCache, GLFLOORCACHE_FloorCacheUnlink(pCache, nIndex - 1));
 }
 
-// 0x0050FCB0
-void __fastcall GLFLOORCACHE_ReleaseTileCache(D2TileLibraryEntryStrc* pTile)
-{
-    if (pTile->nCacheIndex > 0)
-    {
-        GLFLOORCACHE_FloorCacheRemove(&gtGlideFloorCache, (short)(pTile->nCacheIndex - 1));
-    }
-
-    for (int i = 0; i < pTile->nBlocks; ++i)
-    {
-        if (pTile->pBlocks[i].nCacheIndex > 0)
-        {
-            GLSUBTILECACHE_TileCacheRelease(&gtGlideTileCache, (short)(pTile->pBlocks[i].nCacheIndex - 1));
-        }
-    }
-}
 
 // 0x0050F7C0
 void __fastcall GLFLOORCACHE_FloorCacheDestroy(D2GlideFloorCacheStrc* pCache, int bFlush)

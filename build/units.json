@@ -33484,11 +33484,6 @@
      "va": "0x0050DF00",
      "length": 11,
      "name": "?GLVERTEX_PerspectiveClearScale@@YAXXZ"
-    },
-    {
-     "va": "0x0050F980",
-     "length": 323,
-     "name": "GLVERTEX_DecodeTileBlocks"
     }
    ]
   },
@@ -33650,11 +33645,6 @@
      "va": "0x0050EFB0",
      "length": 46,
      "name": "?GLTEXTURECACHE_TileCachePopFree@@YAPAUD2GlideTileCacheEntryStrc@@PAUD2GlideTileCacheStrc@@@Z"
-    },
-    {
-     "va": "0x0050FAD0",
-     "length": 248,
-     "name": "?GLTEXTURECACHE_BindFloorTexture@@YIHPAUD2TileLibraryEntryStrc@@@Z"
     }
    ]
   },
@@ -33777,11 +33767,6 @@
      "va": "0x0050F820",
      "length": 65,
      "name": "?GLFLOORCACHE_FloorCacheAdd@@YIFPAUD2GlideFloorCacheStrc@@@Z"
-    },
-    {
-     "va": "0x0050FCB0",
-     "length": 92,
-     "name": "?GLFLOORCACHE_ReleaseTileCache@@YIXPAUD2TileLibraryEntryStrc@@@Z"
     }
    ]
   },
@@ -33811,9 +33796,24 @@
      "name": "?GLIDE_DecodeTileRuns@@YAXPBEPAE@Z"
     },
     {
+     "va": "0x0050F980",
+     "length": 323,
+     "name": "GLVERTEX_DecodeTileBlocks"
+    },
+    {
+     "va": "0x0050FAD0",
+     "length": 248,
+     "name": "?GLTEXTURECACHE_BindFloorTexture@@YIHPAUD2TileLibraryEntryStrc@@@Z"
+    },
+    {
      "va": "0x0050FBD0",
      "length": 218,
      "name": "?GLIDE_BindTileTexture@@YIXPAUD2GlideTileStrc@@@Z"
+    },
+    {
+     "va": "0x0050FCB0",
+     "length": 92,
+     "name": "?GLFLOORCACHE_ReleaseTileCache@@YIXPAUD2TileLibraryEntryStrc@@@Z"
     },
     {
      "va": "0x0050FD10",
