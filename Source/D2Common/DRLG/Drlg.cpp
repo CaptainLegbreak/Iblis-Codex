@@ -92,9 +92,9 @@ void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char
 
 int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char* szFile, int nLine, int n0); // 0x0040B480
 
-extern "C" void __fastcall DRLGROOM_FreeRoomEx(D2DrlgRoomStrc*); // 0x0066C100
+void __fastcall DRLGROOM_FreeRoomEx(D2DrlgRoomStrc*); // 0x0066C100
 
-extern "C" void __fastcall DRLGPRESET_FreeDrlgMap(void*, D2DrlgMapStrc*); // 0x006683D0
+void __fastcall DRLGPRESET_FreeDrlgMap(D2PoolSystemStrc*, D2DrlgMapStrc*); // 0x006683D0
 
 void __fastcall DRLGOUTDOORS_FreeOutdoorInfo(D2DrlgLevelStrc*, int); // 0x006754C0
 
