@@ -193,13 +193,7 @@ int __fastcall PLRSAVE2_WriteMercSection(D2GameStrc* pGame, D2UnitStrc* pPlayer,
 
 int __fastcall PLRSAVE2_WriteIronGolemSection(D2GameStrc* pGame, D2UnitStrc* pPlayer, unsigned char** ppSection, const unsigned char* pEnd, int nUnused, int bSizing); // 0x00569A00
 
-struct D2PlrIntroSaveStrc
-{
-    unsigned short nHeader;
-    unsigned short nLength;
-    unsigned char nQuestIntroFlags[3][8];
-    unsigned char nNpcIntroFlags[3][8];
-};
+#include "D2PlrIntroSave.h"
 
 
 void __fastcall sub_0055F4F0_Nop(D2GameStrc* pGame, D2UnitStrc* pUnit, int nUnused); // 0x0055F4F0
@@ -256,21 +250,11 @@ struct D2StatStrc;
 
 struct D2StatListExStrc;
 
-struct D2QuestSaveStrc;
+struct D2QuestSaveSectionStrc;
 
 struct D2PackedWordStrc;
 
-#pragma pack(push, 2)
-
-struct D2QuestSaveStrc
-{
-    unsigned int dwHeaderMagic;
-    unsigned int dwVersion;
-    unsigned short wSize;
-    unsigned char aQuestData[3][0x60];
-};
-
-#pragma pack(pop)
+#include "D2QuestSaveSection.h"
 
 void __fastcall PLRINTRO_CopyQuestIntroFlagsToBuffer(D2PlrIntroStrc* pPlayerIntro, unsigned char* pBuffer); // 0x00572520
 
@@ -292,12 +276,7 @@ void __fastcall PLRSAVE2_UnpackWord(unsigned int* pRaw, int* pId, int* pFlag, in
 void __fastcall CLIENTS_SetGuildEmblem(D2ClientStrc* pClient, unsigned char nBgColor, unsigned char nFgColor, unsigned char nEmblem); // 0x005391C0
 struct D2CorpseStrc;
 
-struct D2CorpseSaveStrc
-{
-    unsigned int nUnk;
-    int nX;
-    int nY;
-};
+#include "D2CorpseSave.h"
 
 D2UnitStrc* __fastcall SUNIT_GetServerUnit(D2GameStrc* ptGame, int nUnitType, int nUnitGUID); // 0x00552F60
 
@@ -536,7 +515,7 @@ int __fastcall PLRSAVE2_WriteSaveHeader(D2GameStrc* pGame, D2UnitStrc* pPlayer, 
 int __fastcall PLRSAVE2_WriteQuestSection(D2GameStrc* pGame, D2UnitStrc* pPlayer, unsigned char** ppSection, const unsigned char* pEnd)
 {
     unsigned char* pSection = *ppSection;
-    unsigned char* pSectionEnd = pSection + sizeof(D2QuestSaveStrc);
+    unsigned char* pSectionEnd = pSection + sizeof(D2QuestSaveSectionStrc);
     if (pSectionEnd > pEnd)
     {
         return 1;
@@ -548,14 +527,14 @@ int __fastcall PLRSAVE2_WriteQuestSection(D2GameStrc* pGame, D2UnitStrc* pPlayer
         return 2;
     }
 
-    D2QuestSaveStrc tQuestSave;
+    D2QuestSaveSectionStrc tQuestSave;
     memset(&tQuestSave, 0, sizeof(tQuestSave));
     tQuestSave.dwHeaderMagic = 0x216F6F57;
     tQuestSave.dwVersion = 6;
-    tQuestSave.wSize = sizeof(tQuestSave);
+    tQuestSave.nSize = sizeof(tQuestSave);
     for (int i = 0; i < 3; ++i)
     {
-        QUESTRECORD_CopyRecordToBuffer(pPlayerData->pQuestData[i], tQuestSave.aQuestData[i], 0x60, 1);
+        QUESTRECORD_CopyRecordToBuffer(pPlayerData->pQuestData[i], tQuestSave.pQuestRecord[i], 0x60, 1);
     }
 
     memcpy(pSection, &tQuestSave, sizeof(tQuestSave));
