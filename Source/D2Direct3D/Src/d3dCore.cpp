@@ -132,16 +132,12 @@ struct View;
 
 struct D2ComObject006B58A0Strc;
 
-struct SurfaceDesc;
-
 struct Caps;
 
 struct Viewport;
 
 
 struct WindowOptions;
-
-struct D2DDSurfaceDesc006B58A0Strc;
 
 struct D2ComObjectVtbl006B58A0Strc;
 
@@ -150,8 +146,6 @@ struct D2ComObjectStrc;
 struct D2GuidStrc;
 
 struct D2CriticalSectionStrc;
-
-struct SurfaceDesc { unsigned long size, flags, height, width; long pitch; unsigned long backBuffers; char unk18[80]; unsigned long caps; char unk6C[16]; };
 
 struct Caps { unsigned long flags, flags2, flags3, flags4; };
 
@@ -191,7 +185,7 @@ struct Draw
     virtual void __stdcall Unused0C() = 0;
     virtual void __stdcall Unused10() = 0;
     virtual void __stdcall Unused14() = 0;
-    virtual long __stdcall CreateSurface(SurfaceDesc* pDesc, Surface** ppSurface, void* pOuter) = 0;
+    virtual long __stdcall CreateSurface(D2DDSurfaceDesc2Strc* pDesc, Surface** ppSurface, void* pOuter) = 0;
     virtual void __stdcall Unused1C() = 0;
     virtual void __stdcall Unused20() = 0;
     virtual void __stdcall Unused24() = 0;
@@ -394,19 +388,6 @@ void __cdecl D3D_CreateGridVertexBuffer(); // 0x006B8F10
 
 static int D3DCORE_InitFullscreen(void*,int); // 0x006B4FD0
 
-struct D2DDSurfaceDesc006B58A0Strc
-{
-    unsigned int dwSize;
-    unsigned int dwFlags;
-    unsigned int dwHeight;
-    unsigned int dwWidth;
-    unsigned int aUnk0x10[14];
-    D2DDPixelFormatStrc tPixelFormat;
-    unsigned int dwCaps;
-    unsigned int aCaps2[3];
-    unsigned int dwTextureStage;
-};
-
 struct D2ComObjectVtbl006B58A0Strc
 {
     long (__stdcall* QueryInterface)(D2ComObject006B58A0Strc* pThis, const void* pIid, void** ppOut);
@@ -415,7 +396,7 @@ struct D2ComObjectVtbl006B58A0Strc
     void* pfn0C;
     void* pfn10;
     void* pfn14;
-    long (__stdcall* CreateSurface)(D2ComObject006B58A0Strc* pThis, D2DDSurfaceDesc006B58A0Strc* pDesc, D2DDSurfaceStrc** ppSurface, void* pOuter);
+    long (__stdcall* CreateSurface)(D2ComObject006B58A0Strc* pThis, D2DDSurfaceDesc2Strc* pDesc, D2DDSurfaceStrc** ppSurface, void* pOuter);
 };
 
 struct D2ComObject006B58A0Strc
@@ -610,10 +591,6 @@ struct D2Object006BADC0Strc;
 
 struct D2Cache006BA830Strc;
 
-struct D2DDCaps006B3420Strc;
-
-struct D2DDSurfaceDesc006B3420Strc;
-
 struct D2ComObject006B3420Strc;
 
 extern "C" __declspec(dllimport) long __stdcall RegCreateKeyExA(void* hKey, const char* szSubKey, unsigned long nReserved, char* szClass, unsigned long nOptions, unsigned long samDesired, void* pSecurity, void** phkResult, unsigned long* pDisposition); // 0x006CC004
@@ -649,23 +626,6 @@ extern D2Cache006BA830Strc gtTextureCache3; // 0x00970F00
 
 extern void* ghRenderWindow; // 0x007C9140
 
-struct D2DDCaps006B3420Strc
-{
-    unsigned int dwCaps;
-    unsigned int dwCaps2;
-    unsigned int dwCaps3;
-    unsigned int dwCaps4;
-};
-
-struct D2DDSurfaceDesc006B3420Strc
-{
-    unsigned int dwSize;
-    unsigned int dwFlags;
-    unsigned int aUnk0x08[24];
-    D2DDCaps006B3420Strc tCaps;
-    unsigned int dwTextureStage;
-};
-
 struct D2ComObject006B3420Strc
 {
     virtual void __stdcall Unused00() = 0;
@@ -674,7 +634,7 @@ struct D2ComObject006B3420Strc
     virtual void __stdcall Unused0C() = 0;
     virtual void __stdcall Unused10() = 0;
     virtual void __stdcall Unused14() = 0;
-    virtual long __stdcall CreateSurface(D2DDSurfaceDesc006B3420Strc* pDesc, D2ComObject006B3420Strc** ppSurface, void* pOuter) = 0;
+    virtual long __stdcall CreateSurface(D2DDSurfaceDesc2Strc* pDesc, D2ComObject006B3420Strc** ppSurface, void* pOuter) = 0;
     virtual void __stdcall Unused1C() = 0;
     virtual void __stdcall Unused20() = 0;
     virtual void __stdcall Unused24() = 0;
@@ -710,8 +670,6 @@ struct D2GammaRampStrc;
 
 struct D2GammaControlVTableStrc;
 
-struct D2DDSurfaceDesc006B3730Strc;
-
 struct D2ComObjectVtbl006B3730Strc;
 
 struct D2Surface006B3570VtableStrc;
@@ -744,19 +702,6 @@ extern int gnRenderHeight; // 0x007C913C
 
 extern D2DDSurfaceStrc* gpSurface_00970E6C; // 0x00970E6C
 
-struct D2DDSurfaceDesc006B3730Strc
-{
-    unsigned int dwSize;
-    unsigned int dwFlags;
-    unsigned int dwHeight;
-    unsigned int dwWidth;
-    unsigned int aUnk0x10[14];
-    D2DDPixelFormatStrc tPixelFormat;
-    unsigned int dwCaps;
-    unsigned int aCaps2[3];
-    unsigned int dwTextureStage;
-};
-
 struct D2ComObjectVtbl006B3730Strc
 {
     long (__stdcall* QueryInterface)(D2ComObject006B3730Strc* pThis, const void* pIid, void** ppOut);
@@ -765,7 +710,7 @@ struct D2ComObjectVtbl006B3730Strc
     void* pfn0C;
     void* pfn10;
     void* pfn14;
-    long (__stdcall* CreateSurface)(D2ComObject006B3730Strc* pThis, D2DDSurfaceDesc006B3730Strc* pDesc, D2ComObject006B3730Strc** ppSurface, void* pOuter);
+    long (__stdcall* CreateSurface)(D2ComObject006B3730Strc* pThis, D2DDSurfaceDesc2Strc* pDesc, D2ComObject006B3730Strc** ppSurface, void* pOuter);
 };
 
 struct D2ComObject006B3730Strc
@@ -891,7 +836,6 @@ int __fastcall D3DCORE_LoadVideoConfiguration(void* window); // 0x006B4E80
 typedef unsigned int DWORD;
 struct DDCAPS { DWORD size,caps,caps2; DWORD rest0C[12]; DWORD videoTotal,videoFree; DWORD rest44[78]; };
 struct DDSCAPS2 { DWORD caps,caps2,caps3,caps4; };
-struct DDSURFACEDESC2 { DWORD size,flags,height,width,pitch,backCount,mipCount,alphaDepth,reserved; void* surface; DWORD colorKeys[8]; D2DDPixelFormatStrc pixelFormat; DDSCAPS2 caps; DWORD textureStage; };
 struct D3DDEVICEDESC { DWORD size,flags,colorModel,devCaps; DWORD rest10[29]; DWORD textureCaps,textureFilterCaps; DWORD rest8C[28]; };
 struct DDDEVICEIDENTIFIER { char driver[512]; char description[512]; unsigned __int64 driverVersion; DWORD vendor,device,subsys,revision; D2GuidStrc identifier; };
 struct D2DisplayMode006B42F0Strc { int flags,bpp,width,height,refresh; };
@@ -909,9 +853,9 @@ struct IDirectDraw4Vtbl {
  DWORD (__stdcall* AddRef)(IDirectDraw4*);
  DWORD (__stdcall* Release)(IDirectDraw4*);
  void* methods03[3];
- HRESULT (__stdcall* CreateSurface)(IDirectDraw4*,DDSURFACEDESC2*,IDirectDrawSurface4**,void*);
+ HRESULT (__stdcall* CreateSurface)(IDirectDraw4*,D2DDSurfaceDesc2Strc*,IDirectDrawSurface4**,void*);
  void* method07;
- HRESULT (__stdcall* EnumDisplayModes)(IDirectDraw4*,DWORD,DDSURFACEDESC2*,void*,int(__stdcall*)(DDSURFACEDESC2*,void*));
+ HRESULT (__stdcall* EnumDisplayModes)(IDirectDraw4*,DWORD,D2DDSurfaceDesc2Strc*,void*,int(__stdcall*)(D2DDSurfaceDesc2Strc*,void*));
  void* methods09[2];
  HRESULT (__stdcall* GetCaps)(IDirectDraw4*,DDCAPS*,DDCAPS*);
  void* methods12[8];
@@ -946,13 +890,12 @@ struct IDirect3DDevice3Vtbl {
 };
 struct IDirect3DDevice3 { IDirect3DDevice3Vtbl* vtbl; };
 typedef char CheckCapsSize[sizeof(DDCAPS)==0x17c?1:-1];
-typedef char CheckDescSize[sizeof(DDSURFACEDESC2)==0x7c?1:-1];
 typedef char CheckD3DCapsSize[sizeof(D3DDEVICEDESC)==0xfc?1:-1];
 typedef char CheckIdentifierSize[sizeof(DDDEVICEIDENTIFIER)==0x428?1:-1];
 typedef char CheckRendererSize[sizeof(D2RendererInfoStrc)==0x3c0?1:-1];
 extern "C" char* __cdecl sub_00687330_Strncpy(char*,const char*,unsigned int); // 0x00687330
 void __fastcall D3DCORE_LogDDrawError(const char*,HRESULT) throw(); // 0x006B20E0
-int __stdcall D3DCORE_EnumerateDisplayMode(DDSURFACEDESC2*,void*); // 0x006B3FD0
+int __stdcall D3DCORE_EnumerateDisplayMode(D2DDSurfaceDesc2Strc*,void*); // 0x006B3FD0
 int __stdcall D3D_EnumTextureFormatCallback(void*,void*); // 0x006B1B60
 extern IDirectDraw4* gpIDirectDraw4_00970E60; // 0x00970E60
 extern IDirect3D3* gpIDirect3D3_00970E64; // 0x00970E64
@@ -1454,9 +1397,9 @@ int __cdecl D3DCORE_InitCutsceneMode()
     }
 
     {
-        SurfaceDesc tDesc = { sizeof(tDesc) };
-        tDesc.flags = 1;
-        tDesc.caps = 0x4200;
+        D2DDSurfaceDesc2Strc tDesc = { sizeof(tDesc) };
+        tDesc.dwFlags = 1;
+        tDesc.dwCaps = 0x4200;
         hResult = gpDraw->CreateSurface(&tDesc, &gpPrimary, 0);
     }
     if (hResult)
@@ -1562,10 +1505,10 @@ int __fastcall D3DCORE_GetBackBuffer(unsigned char* pDst)
 // 0x006B3730
 int __fastcall D3DCORE_CreateMemoryTexture(D2DDSurfaceStrc** ppSurface, D2D3DTextureStrc** ppTexture, unsigned int nWidth, unsigned int nHeight)
 {
-    D2DDSurfaceDesc006B58A0Strc tDesc = { sizeof(tDesc) };
+    D2DDSurfaceDesc2Strc tDesc = { sizeof(tDesc) };
     tDesc.dwFlags = 0x1007;
     tDesc.dwCaps = 0x840;
-    tDesc.tPixelFormat = gtWantedFormat;
+    tDesc.ddpfPixelFormat = gtWantedFormat;
     tDesc.dwWidth = nWidth;
     tDesc.dwHeight = nHeight;
     long hResult = gpDirectDraw4->lpVtbl->CreateSurface(gpDirectDraw4, &tDesc, ppSurface, 0);
@@ -1651,7 +1594,6 @@ void __fastcall D3DCORE_CopySurface(D2DDSurfaceStrc* pDst, D2DDSurfaceStrc* pSrc
     pDst->lpVtbl->Unlock(pDst, 0);
 }
 
-struct D2SurfaceDescStrc { unsigned int size, flags, height, width, pitch, backBuffers, refresh; unsigned int reserved1[14]; unsigned int bits; unsigned int reserved2[4]; unsigned int caps; unsigned int reserved3[4]; };
 struct D2CapsStrc { unsigned int caps, caps2, caps3, caps4; };
 struct D2DeviceStrc;
 struct D2SurfaceStrc;
@@ -1685,7 +1627,7 @@ struct D2DrawStrc
     virtual void __stdcall Unused0C() = 0;
     virtual void __stdcall Unused10() = 0;
     virtual void __stdcall Unused14() = 0;
-    virtual long __stdcall CreateSurface(D2SurfaceDescStrc* pDesc, D2SurfaceStrc** ppSurface, void* pOuter) = 0;
+    virtual long __stdcall CreateSurface(D2DDSurfaceDesc2Strc* pDesc, D2SurfaceStrc** ppSurface, void* pOuter) = 0;
     virtual void __stdcall Unused1C() = 0;
     virtual void __stdcall Unused20() = 0;
     virtual void __stdcall Unused24() = 0;
@@ -1795,17 +1737,17 @@ void __fastcall D3DCORE_ShowD3DError(const char* text,long result)
 }
 
 // 0x006B3FD0
-int __stdcall D3DCORE_EnumerateDisplayMode(D2SurfaceDescStrc* mode,D2DisplayContextStrc* context)
+int __stdcall D3DCORE_EnumerateDisplayMode(D2DDSurfaceDesc2Strc* mode,D2DisplayContextStrc* context)
 {
     D2SurfaceStrc* primary=0;
     D2SurfaceStrc* attached=0;
     D2DeviceStrc* device=0;
     D2CapsStrc caps;
-    D2SurfaceDescStrc desc;
+    D2DDSurfaceDesc2Strc desc;
     unsigned int flags=0;
     long result;
     if(!context) goto done;
-    if(!mode || mode->size!=0x7c) return 0;
+    if(!mode || mode->dwSize!=0x7c) return 0;
     if(context->count>=32) {
         LOGMANAGER_WriteLogLine(gszTooMany,context->count,32);
         if(device) { device->Release(); device=0; }
@@ -1813,22 +1755,22 @@ int __stdcall D3DCORE_EnumerateDisplayMode(D2SurfaceDescStrc* mode,D2DisplayCont
         if(primary) primary->Release();
         return 0;
     }
-    if(mode->bits==32 && mode->width==640 && mode->height==480) flags=gdwBitMasks_006CE268[2];
-    else if(mode->bits==24 && mode->width==640 && mode->height==480) flags=gdwBitMasks_006CE268[3];
-    if(mode->bits==32 && mode->width==ganWidths[0] && mode->height==ganHeights[0]) flags|=gdwBitMasks_006CE268[1];
-    if(mode->bits==32 && mode->width==ganWidths[1] && mode->height==ganHeights[1]) flags|=gdwBitMasks_006CE268[0];
+    if(mode->ddpfPixelFormat.dwRGBBitCount==32 && mode->dwWidth==640 && mode->dwHeight==480) flags=gdwBitMasks_006CE268[2];
+    else if(mode->ddpfPixelFormat.dwRGBBitCount==24 && mode->dwWidth==640 && mode->dwHeight==480) flags=gdwBitMasks_006CE268[3];
+    if(mode->ddpfPixelFormat.dwRGBBitCount==32 && mode->dwWidth==ganWidths[0] && mode->dwHeight==ganHeights[0]) flags|=gdwBitMasks_006CE268[1];
+    if(mode->ddpfPixelFormat.dwRGBBitCount==32 && mode->dwWidth==ganWidths[1] && mode->dwHeight==ganHeights[1]) flags|=gdwBitMasks_006CE268[0];
     if(!flags) goto done;
     result=gpDraw_00970E60->SetCooperativeLevel(ghEnumWindow,0x11);
     if(result && result!=(long)0x88760245) { D3DCORE_LogDDrawError(gszCoop,result); goto cleanup; }
-    result=gpDraw_00970E60->SetDisplayMode(mode->width,mode->height,mode->bits,mode->refresh,0);
+    result=gpDraw_00970E60->SetDisplayMode(mode->dwWidth,mode->dwHeight,mode->ddpfPixelFormat.dwRGBBitCount,mode->dwRefreshRate,0);
     if(result) { D3DCORE_LogDDrawError(gszSetDisplayModeFailed,result); goto cleanup; }
     if(!(flags&gdwBitMasks_006CE268[0]) && !(flags&gdwBitMasks_006CE268[1])) {
-        desc.size=sizeof(desc); memset(&desc.flags,0,sizeof(desc)-4); desc.flags=1; desc.caps=0x4200;
+        desc.dwSize=sizeof(desc); memset(&desc.dwFlags,0,sizeof(desc)-4); desc.dwFlags=1; desc.dwCaps=0x4200;
         result=gpDraw_00970E60->CreateSurface(&desc,&primary,0);
         if(result) { D3DCORE_LogDDrawError(gszCutscene,result); goto cleanup; }
     }
     else {
-        desc.size=sizeof(desc); memset(&desc.flags,0,sizeof(desc)-4); desc.flags=0x21; desc.caps=0x6218; desc.backBuffers=1;
+        desc.dwSize=sizeof(desc); memset(&desc.dwFlags,0,sizeof(desc)-4); desc.dwFlags=0x21; desc.dwCaps=0x6218; desc.dwBackBufferCount=1;
         result=gpDraw_00970E60->CreateSurface(&desc,&primary,0);
         if(result) { D3DCORE_LogDDrawError(gszPrimary,result); goto cleanup; }
         memset(&caps,0,sizeof(caps)); caps.caps=4;
@@ -1839,7 +1781,7 @@ int __stdcall D3DCORE_EnumerateDisplayMode(D2SurfaceDescStrc* mode,D2DisplayCont
     }
     {
         D2DisplayModeStrc* out=&context->modes[context->count];
-        out->flags=flags; out->width=mode->width; out->height=mode->height; out->bits=mode->bits; out->refresh=mode->refresh;
+        out->flags=flags; out->width=mode->dwWidth; out->height=mode->dwHeight; out->bits=mode->ddpfPixelFormat.dwRGBBitCount; out->refresh=mode->dwRefreshRate;
         ++context->count;
     }
 cleanup:
@@ -1907,8 +1849,8 @@ int __stdcall D3DCORE_EnumerateD3DDevices(D2GuidStrc* guid,char* description,cha
   D2DisplayMode006B42F0Strc* mode=&display->modes[display->modeCount-1];
   hr=gpIDirectDraw4_00970E60->vtbl->SetDisplayMode(gpIDirectDraw4_00970E60,mode->width,mode->height,mode->bpp,mode->refresh,0);
   if(hr) { D3DCORE_LogDDrawError(gszSetDisplayModeCall,hr); goto Cleanup; }
-  DDSURFACEDESC2 surface={sizeof(surface)};
-  surface.flags=0x21;surface.caps.caps=0x6218;surface.backCount=1;
+  D2DDSurfaceDesc2Strc surface={sizeof(surface)};
+  surface.dwFlags=0x21;surface.dwCaps=0x6218;surface.dwBackBufferCount=1;
   hr=gpIDirectDraw4_00970E60->vtbl->CreateSurface(gpIDirectDraw4_00970E60,&surface,&primary,0);
   if(hr) { D3DCORE_LogDDrawError(gszCreatePrimarySurfaceFailed,hr); goto Cleanup; }
   DDSCAPS2 attachCaps;memset(&attachCaps,0,sizeof(attachCaps));attachCaps.caps=4;
@@ -2112,10 +2054,10 @@ static int D3DCORE_InitFullscreen(void* window,int mode)
     if(error) { D3DCORE_LogDDrawError("SetDisplayMode failed!",error); return 0; }
     MoveWindow(window,0,0,gnWidth,gnHeight,1);
     gbVideoUp=1; gnVideoState=0;
-    SurfaceDesc desc;
-    desc.size=sizeof(desc);
+    D2DDSurfaceDesc2Strc desc;
+    desc.dwSize=sizeof(desc);
     memset((char*)&desc+4,0,sizeof(desc)-4);
-    desc.flags=0x21; desc.caps=0x6218; desc.backBuffers=1;
+    desc.dwFlags=0x21; desc.dwCaps=0x6218; desc.dwBackBufferCount=1;
     DD_CHECK(gpDraw->CreateSurface(&desc,&gpPrimary,0),gSurfaceError);
     Caps caps;
     memset(&caps,0,sizeof(caps)); caps.flags=4;
@@ -2311,10 +2253,10 @@ int __fastcall D3DCORE_ChangeRes(void* window,int mode)
 // 0x006B58A0
 int __fastcall D3DCORE_CreateDeviceTexture(D2DDSurfaceStrc** ppSurface, D2D3DTextureStrc** ppTexture, unsigned int nWidth, unsigned int nHeight)
 {
-    D2DDSurfaceDesc006B58A0Strc tDesc = { sizeof(tDesc) };
+    D2DDSurfaceDesc2Strc tDesc = { sizeof(tDesc) };
     tDesc.dwFlags = 0x1007;
-    tDesc.aCaps2[0] = 0x80;
-    tDesc.tPixelFormat = gtWantedFormat;
+    tDesc.dwCaps2 = 0x80;
+    tDesc.ddpfPixelFormat = gtWantedFormat;
     tDesc.dwWidth = nWidth;
     tDesc.dwHeight = nHeight;
     tDesc.dwCaps = gnDeviceTextureFlag ? 0x5000 : 0x10005000;
@@ -2555,10 +2497,6 @@ struct D2Object006BADC0Strc;
 
 
 struct D2Cache006BA830Strc;
-
-struct D2DDCaps006B3420Strc;
-
-struct D2DDSurfaceDesc006B3420Strc;
 
 struct D2ComObject006B3420Strc;
 
