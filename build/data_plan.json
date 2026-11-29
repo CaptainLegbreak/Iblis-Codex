@@ -2404,7 +2404,7 @@
     "void __fastcall AITHINK_Fn040_MaggotEgg(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005F6530",
     "void __fastcall AITHINK_Fn041_Towner(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005E7540",
     "void __fastcall AITHINK_Fn042_Vendor(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005E9E00",
-    "extern \"C\" void __cdecl sub_005F6630_InitAiParamsFrame(); // 0x005F6630",
+    "void __fastcall AITHINK_InitializeSpawnTimerAndCount(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005F6630",
     "void __fastcall AITHINK_Fn043_FoulCrowNest(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005F6650",
     "void __fastcall AITHINK_Fn044_Duriel(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005F67B0",
     "void __fastcall AITHINK_Fn045_Sarcophagus(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam); // 0x005F6A10",
@@ -97982,7 +97982,7 @@
      692,
      "0x005F6630",
      "source",
-     "sub_005F6630_InitAiParamsFrame",
+     "AITHINK_InitializeSpawnTimerAndCount",
      0,
      "func"
     ],
@@ -98006,7 +98006,7 @@
      724,
      "0x005F6630",
      "source",
-     "sub_005F6630_InitAiParamsFrame",
+     "AITHINK_InitializeSpawnTimerAndCount",
      0,
      "func"
     ],
@@ -98734,7 +98734,7 @@
      1940,
      "0x005F6630",
      "source",
-     "sub_005F6630_InitAiParamsFrame",
+     "AITHINK_InitializeSpawnTimerAndCount",
      0,
      "func"
     ],

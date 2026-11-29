@@ -975,7 +975,7 @@ int __fastcall AITHINK_UnitFindCallback_Willowisp(D2UnitStrc* pUnit)
 }
 
 // 0x005F6630
-extern "C" __declspec(dllexport) void __fastcall AITHINK_InitializeSpawnTimerAndCount(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam)
+void __fastcall AITHINK_InitializeSpawnTimerAndCount(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam)
 {
     D2AiControlStrc* pAiControl = pAiTickParam->pAiControl;
     pAiControl->dwAiParam[0] = pGame->dwGameFrame;

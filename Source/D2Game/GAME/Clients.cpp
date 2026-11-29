@@ -2877,7 +2877,7 @@ D2PacketDataStrc* __fastcall CLIENTS_PacketDataList_GetHead(D2ClientStrc* pClien
 }
 
 // 0x00539300
-extern "C" __declspec(dllexport) void __fastcall CLIENTS_GetCharSaveTransactionToken(D2ClientStrc* pClient, int* pToken)
+void __fastcall CLIENTS_GetCharSaveTransactionToken(D2ClientStrc* pClient, int* pToken)
 {
     *pToken = pClient->nCharSaveTransactionToken;
 }

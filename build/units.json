@@ -36760,12 +36760,12 @@
     {
      "va": "0x0052DAF0",
      "length": 6,
-     "name": "_sub_0052DAF0"
+     "name": "?sub_0052DAF0@@YAHXZ"
     },
     {
      "va": "0x0052DB00",
      "length": 6,
-     "name": "_GAME_VerifyReceiveSaveFilePart"
+     "name": "?GAME_VerifyReceiveSaveFilePart@@YIHH@Z"
     },
     {
      "va": "0x0052DB10",
@@ -40703,7 +40703,7 @@
     {
      "va": "0x00539300",
      "length": 6,
-     "name": "@CLIENTS_GetCharSaveTransactionToken@8"
+     "name": "?CLIENTS_GetCharSaveTransactionToken@@YIXPAUD2ClientStrc@@PAH@Z"
     },
     {
      "va": "0x00539310",
@@ -54325,7 +54325,7 @@
     {
      "va": "0x005F6630",
      "length": 28,
-     "name": "@AITHINK_InitializeSpawnTimerAndCount@12"
+     "name": "?AITHINK_InitializeSpawnTimerAndCount@@YIXPAUD2GameStrc@@PAUD2UnitStrc@@PAUD2AiTickParamStrc@@@Z"
     },
     {
      "va": "0x005F6650",
