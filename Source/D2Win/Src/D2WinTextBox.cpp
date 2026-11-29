@@ -63,7 +63,7 @@ D2WinScrollBarStrc* __fastcall SCROLLBAR_Create(int nX, int nY, int nWidth, int 
 
 int __fastcall SCROLLBAR_SetTextBox(D2WinScrollBarStrc* pScrollBar, D2WinTextBoxStrc* pTextBox); // 0x00507FD0
 
-extern "C" void __fastcall D2Win_10202(D2WinScrollBarStrc* pScrollBar, int nValue); // 0x005080C0
+extern "C" void __fastcall SCROLLBAR_SetPageStep(D2WinScrollBarStrc* pScrollBar, int nValue); // 0x005080C0
 
 int __fastcall TEXTBOX_Draw(D2WinTextBoxStrc* pTextBox); // 0x004FBF30
 
@@ -133,7 +133,7 @@ extern "C" int __fastcall SCROLLBAR_GetScrollBarField4C(D2WinScrollBarStrc* pScr
 
 int __fastcall SCROLLBAR_SetScrollCallback(D2WinScrollBarStrc* pScrollBar, void(__stdcall* pfScrollCallback)(SMSGHANDLER_PARAMS*)); // 0x00508000
 
-extern "C" int __fastcall D2Win_10201(D2WinScrollBarStrc* pScrollBar); // 0x005080F0
+extern "C" int __fastcall SCROLLBAR_GetPageStep(D2WinScrollBarStrc* pScrollBar); // 0x005080F0
 
 typedef int (__stdcall* D2WinMsgHandler)(struct SMSGHANDLER_PARAMS* pMsg);
 
@@ -1144,7 +1144,7 @@ void __fastcall D2Win_10204(D2WinTextBoxStrc* ptTextData, int nPosition)
     D2_ASSERT(ptTextData, 0x5B4);
     D2_ASSERT(ptTextData->eType == D2WIN_TEXTBOX, 0x5B5);
 
-    D2Win_10202(ptTextData->pScrollBar, nPosition);
+    SCROLLBAR_SetPageStep(ptTextData->pScrollBar, nPosition);
 }
 
 // 0x004FC760
@@ -1153,7 +1153,7 @@ int __fastcall D2Win_10203_TEXTBOX(D2WinTextBoxStrc* pTextBox)
     D2_ASSERT(pTextBox, 0x5BE);
     D2_ASSERT(pTextBox->eType == D2WIN_TEXTBOX, 0x5BF);
 
-    return D2Win_10201(pTextBox->pScrollBar);
+    return SCROLLBAR_GetPageStep(pTextBox->pScrollBar);
 }
 
 static inline int sub_B03_AddLineRecord(D2WinTextBoxStrc* pTextBox, const Unicode* pText, int nColor, char bIsWrapped, int nIndent)
@@ -1304,7 +1304,7 @@ D2WinTextBoxStrc* __fastcall D2Win_10042_TEXTBOX_Create(int nX, int nY, int nWid
         {
             nPosition = 1;
         }
-        D2Win_10202(pTextBox->pScrollBar, nPosition);
+        SCROLLBAR_SetPageStep(pTextBox->pScrollBar, nPosition);
     }
     else
     {

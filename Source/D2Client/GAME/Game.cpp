@@ -4194,16 +4194,16 @@ void __cdecl GAME_DrawEndGameCharInfo() {
  int difficulty=gnDifficulty;
  if(difficulty==0) {
   int level=expansion?5:4;
-  if(hardcore)text=D2Win_10161(classId,level,hardcore,expansion);
-  else text=D2Win_10161(classId,level,0,expansion);
+  if(hardcore)text=D2COMP_GetCharTitle(classId,level,hardcore,expansion);
+  else text=D2COMP_GetCharTitle(classId,level,0,expansion);
  } else if(difficulty==1) {
   int level=expansion?10:8;
-  if(hardcore)text=D2Win_10161(classId,level,hardcore,expansion);
-  else text=D2Win_10161(classId,level,0,expansion);
+  if(hardcore)text=D2COMP_GetCharTitle(classId,level,hardcore,expansion);
+  else text=D2COMP_GetCharTitle(classId,level,0,expansion);
  } else if(difficulty==2) {
   int level=expansion?15:12;
-  if(hardcore)text=D2Win_10161(classId,level,hardcore,expansion);
-  else text=D2Win_10161(classId,level,0,expansion);
+  if(hardcore)text=D2COMP_GetCharTitle(classId,level,hardcore,expansion);
+  else text=D2COMP_GetCharTitle(classId,level,0,expansion);
  } else return;
  if(text) {
   strcpy(title,text);strcat(title,name);

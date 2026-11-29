@@ -96,15 +96,15 @@ void __fastcall D2Win_10134_DrawCellFile(D2CelFileStrc* pCell, int nX, int nY, i
 int __fastcall D2Win_10127_SetFont(int nFontSize); // 0x00502EF0
 void __stdcall FONT_DrawQueuedFramedText(); // 0x00503000
 void __stdcall D2Win_10142_CompUnitDestroy(D2CompositeUnitStrc* pCompositeUnit, int bUnlink); // 0x005041B0
-int __fastcall D2Win_10143(D2CompositeUnitStrc* pCompositeUnit, int nMode); // 0x005042F0
-void __stdcall D2Win_10159(D2CelFileStrc* pSquelchCelFile, D2CelFileStrc* pSelectedCelFile); // 0x00504D30
-void __stdcall D2Win_10146(); // 0x00505100
-void __stdcall D2Win_10149(D2CompositeUnitStrc* ptUnit, unsigned char nValue); // 0x005051A0
-void __stdcall D2Win_10151(D2CompositeUnitStrc* ptUnit, int nFrame); // 0x00505260
-void __stdcall D2Win_10152(D2CompositeUnitStrc* ptUnit, int nX); // 0x005052B0
-void __stdcall D2Win_10153(D2CompositeUnitStrc* ptUnit, int nY); // 0x005052F0
-unsigned int __stdcall D2Win_10155(D2CompositeUnitStrc* hCompositeUnit); // 0x00505330
-void __stdcall D2Win_10156(D2CompositeUnitStrc* hCompositeUnit, int nFlags); // 0x00505360
+int __fastcall D2COMP_SetMode(D2CompositeUnitStrc* pCompositeUnit, int nMode); // 0x005042F0
+void __stdcall D2COMP_SetSquelchCelFiles(D2CelFileStrc* pSquelchCelFile, D2CelFileStrc* pSelectedCelFile); // 0x00504D30
+void __stdcall D2COMP_FreeAllCompositeUnits(); // 0x00505100
+void __stdcall D2COMP_SetDirection(D2CompositeUnitStrc* ptUnit, unsigned char nValue); // 0x005051A0
+void __stdcall D2COMP_SetFrame(D2CompositeUnitStrc* ptUnit, int nFrame); // 0x00505260
+void __stdcall D2COMP_SetX(D2CompositeUnitStrc* ptUnit, int nX); // 0x005052B0
+void __stdcall D2COMP_SetY(D2CompositeUnitStrc* ptUnit, int nY); // 0x005052F0
+unsigned int __stdcall D2COMP_GetFlags(D2CompositeUnitStrc* hCompositeUnit); // 0x00505330
+void __stdcall D2COMP_SetFlags(D2CompositeUnitStrc* hCompositeUnit, int nFlags); // 0x00505360
 const char* __stdcall D2Win_10160_GetPlayerTitle(int nClass, int nTitle, int bExpansion); // 0x00505640
 D2CompositeUnitStrc* __stdcall D2COMP_CreateCompositeUnit(unsigned int nUnitIndex, unsigned int nMode, unsigned char* pComponents, const unsigned char* pComponentColors); // 0x005066C0
-const char* __stdcall D2Win_10161(int nClass, int nLevel, int bExpansion, int bSoftCore); // 0x005068A0
+const char* __stdcall D2COMP_GetCharTitle(int nClass, int nLevel, int bExpansion, int bSoftCore); // 0x005068A0

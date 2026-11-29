@@ -566,9 +566,9 @@ extern "C" char* __cdecl strcat(char* szDest, const char* szSource);
 #pragma intrinsic(strcat, strlen)
 
 
-void __stdcall D2Win_10156(D2CompositeUnitStrc* pCompositeUnit, int nFlags);                                // 0x00505360
+void __stdcall D2COMP_SetFlags(D2CompositeUnitStrc* pCompositeUnit, int nFlags);                                // 0x00505360
 
-const char* __stdcall D2Win_10161(int nA, int nB, int nC, int nD);                                         // 0x005068A0
+const char* __stdcall D2COMP_GetCharTitle(int nA, int nB, int nC, int nD);                                         // 0x005068A0
 
 
 Unicode* __fastcall sub_00526700(Unicode* pDest, const Unicode* pSource);                                 // 0x00526700
@@ -1030,8 +1030,8 @@ void __cdecl CHARSEL_UpdateCharList()
         if (nIndex >= gnTopRow && nIndex < gnTopRow + gnVisibleRows)
         {
             const int nRow = nIndex - gnTopRow;
-            D2Win_10152(pEntry->pCompositeUnit, nX + 30);
-            D2Win_10153(pEntry->pCompositeUnit, nY);
+            D2COMP_SetX(pEntry->pCompositeUnit, nX + 30);
+            D2COMP_SetY(pEntry->pCompositeUnit, nY);
 
             const int bHardcore = pEntry->wFlags & 4;
             int nFlags = 1;
@@ -1051,7 +1051,7 @@ void __cdecl CHARSEL_UpdateCharList()
             {
                 nFlags &= gnFlagClear1;
             }
-            D2Win_10156(pEntry->pCompositeUnit, nFlags);
+            D2COMP_SetFlags(pEntry->pCompositeUnit, nFlags);
 
             if (pEntry->nState == 2)
             {
@@ -1068,7 +1068,7 @@ void __cdecl CHARSEL_UpdateCharList()
                     wszClass[j].wChar = 0;
                 }
 
-                const char* szTitle = D2Win_10161(nClass, (pEntry->wFlags >> 8) & 0x1F, bHardcore, pEntry->wFlags & 0x20);
+                const char* szTitle = D2COMP_GetCharTitle(nClass, (pEntry->wFlags >> 8) & 0x1F, bHardcore, pEntry->wFlags & 0x20);
                 if (szTitle)
                 {
                     int nColor;
@@ -1165,7 +1165,7 @@ void __cdecl CHARSEL_UpdateCharList()
         }
         else
         {
-            D2Win_10156(pEntry->pCompositeUnit, 0);
+            D2COMP_SetFlags(pEntry->pCompositeUnit, 0);
         }
 
         pEntry = pEntry->pNext;
@@ -1241,7 +1241,7 @@ void __cdecl CHARSEL_RefreshCharList()
             char text[100];text[0]=0;
             Unicode className[100];
             const int bExpansion=entry->wFlags&32;
-            const char* title=D2Win_10161(GetCharType(entry),(entry->wFlags>>8)&31,hardcore,bExpansion);
+            const char* title=D2COMP_GetCharTitle(GetCharType(entry),(entry->wFlags>>8)&31,hardcore,bExpansion);
             if(title) strcat(text,title);
             strcat(text,entry->szName);
             if(strlen(entry->szCode32A)) {
@@ -1378,9 +1378,9 @@ static int __stdcall CHARSEL_AddCharEntry(const char* szName, const char* szStat
 
     D2_ASSERT(pEntry->pCompositeUnit, 0x4BE);
     pEntry->nState = 0;
-    D2Win_10149(pEntry->pCompositeUnit, 0);
-    D2Win_10151(pEntry->pCompositeUnit, 0);
-    D2Win_10143(pEntry->pCompositeUnit, 5);
+    D2COMP_SetDirection(pEntry->pCompositeUnit, 0);
+    D2COMP_SetFrame(pEntry->pCompositeUnit, 0);
+    D2COMP_SetMode(pEntry->pCompositeUnit, 5);
 
     if (gpCharList)
     {
@@ -2218,9 +2218,9 @@ extern "C" int __stdcall CHARSEL_CreateNotice(const Unicode* pTitle, const Unico
     pEntry->aFlags[1] = 1;
     pEntry->pCompositeUnit = sub_005066C0_CreateComposite(pEntry->nType, 5, pEntry->aFlags, pEntry->aColors);
     pEntry->nState = nState;
-    D2Win_10149(pEntry->pCompositeUnit, 0);
-    D2Win_10151(pEntry->pCompositeUnit, 0);
-    D2Win_10143(pEntry->pCompositeUnit, 5);
+    D2COMP_SetDirection(pEntry->pCompositeUnit, 0);
+    D2COMP_SetFrame(pEntry->pCompositeUnit, 0);
+    D2COMP_SetMode(pEntry->pCompositeUnit, 5);
     if (!gpCharList)
     {
         gpCharList = pEntry;

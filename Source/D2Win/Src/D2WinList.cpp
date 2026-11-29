@@ -476,7 +476,7 @@ int __fastcall LIST_Destroy(D2WinListStrc* pList)
 }
 
 // 0x00506EC0
-void __fastcall D2Win_10137(D2WinListStrc* ptListData, const Unicode* wszText, D2WinMsgHandler pfnHandler, char cHotkey, int nVirtualKey, int bPrepend, int bSelect)
+void __fastcall LIST_AddItem(D2WinListStrc* ptListData, const Unicode* wszText, D2WinMsgHandler pfnHandler, char cHotkey, int nVirtualKey, int bPrepend, int bSelect)
 {
     D2_ASSERT(ptListData->eType == D2WIN_LIST, 0xA1);
 
@@ -541,13 +541,13 @@ void __fastcall D2Win_10137(D2WinListStrc* ptListData, const Unicode* wszText, D
 }
 
 // 0x005077F0
-void __fastcall D2Win_10138(D2WinListStrc* pList, const char* szText, D2WinMsgHandler pfnHandler, char cHotkey, int nVirtualKey, int bPrepend, int bSelect)
+void __fastcall LIST_AddItemA(D2WinListStrc* pList, const char* szText, D2WinMsgHandler pfnHandler, char cHotkey, int nVirtualKey, int bPrepend, int bSelect)
 {
     Unicode wszText[256];
     for (int i = 0; i < 256; i++)
         wszText[i].wChar = 0;
     sub_00526F20_ToUnicode(wszText, szText, 256);
-    D2Win_10137(pList, wszText, pfnHandler, cHotkey, nVirtualKey, bPrepend, bSelect);
+    LIST_AddItem(pList, wszText, pfnHandler, cHotkey, nVirtualKey, bPrepend, bSelect);
 }
 
 // 0x00507140

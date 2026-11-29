@@ -32517,12 +32517,12 @@
     {
      "va": "0x00504270",
      "length": 121,
-     "name": "D2Win_10154"
+     "name": "D2COMP_SetCharInfo"
     },
     {
      "va": "0x005042F0",
      "length": 118,
-     "name": "?D2Win_10143@@YIHPAUD2CompositeUnitStrc@@H@Z"
+     "name": "?D2COMP_SetMode@@YIHPAUD2CompositeUnitStrc@@H@Z"
     },
     {
      "va": "0x00504370",
@@ -32575,7 +32575,7 @@
     {
      "va": "0x00504D30",
      "length": 45,
-     "name": "D2Win_10159"
+     "name": "D2COMP_SetSquelchCelFiles"
     },
     {
      "va": "0x00504D60",
@@ -32585,12 +32585,12 @@
     {
      "va": "0x00504F80",
      "length": 374,
-     "name": "?D2Win_10145@@YGXPAUD2CompositeUnitStrc@@IIPAEPBE@Z"
+     "name": "?D2COMP_BuildGfxInfo@@YGXPAUD2CompositeUnitStrc@@IIPAEPBE@Z"
     },
     {
      "va": "0x00505100",
      "length": 68,
-     "name": "?D2Win_10146@@YGXXZ"
+     "name": "?D2COMP_FreeAllCompositeUnits@@YGXXZ"
     },
     {
      "va": "0x00505150",
@@ -32600,52 +32600,52 @@
     {
      "va": "0x00505160",
      "length": 51,
-     "name": "D2Win_10148"
+     "name": "D2COMP_GetNextCompositeUnit"
     },
     {
      "va": "0x005051A0",
      "length": 89,
-     "name": "D2Win_10149"
+     "name": "D2COMP_SetDirection"
     },
     {
      "va": "0x00505200",
      "length": 48,
-     "name": "D2Win_10150"
+     "name": "D2COMP_GetDirectionCount"
     },
     {
      "va": "0x00505230",
      "length": 48,
-     "name": "?D2Win_10169@@YGHPAUD2CompositeUnitStrc@@@Z"
+     "name": "?D2COMP_GetFrameCount@@YGHPAUD2CompositeUnitStrc@@@Z"
     },
     {
      "va": "0x00505260",
      "length": 75,
-     "name": "?D2Win_10151@@YGXPAUD2CompositeUnitStrc@@H@Z"
+     "name": "?D2COMP_SetFrame@@YGXPAUD2CompositeUnitStrc@@H@Z"
     },
     {
      "va": "0x005052B0",
      "length": 51,
-     "name": "D2Win_10152"
+     "name": "D2COMP_SetX"
     },
     {
      "va": "0x005052F0",
      "length": 51,
-     "name": "D2Win_10153"
+     "name": "D2COMP_SetY"
     },
     {
      "va": "0x00505330",
      "length": 47,
-     "name": "D2Win_10155"
+     "name": "D2COMP_GetFlags"
     },
     {
      "va": "0x00505360",
      "length": 50,
-     "name": "D2Win_10156"
+     "name": "D2COMP_SetFlags"
     },
     {
      "va": "0x005053A0",
      "length": 203,
-     "name": "?D2Win_10158@@YGXPAUD2CompositeUnitStrc@@EEE@Z"
+     "name": "?D2COMP_SetEmblem@@YGXPAUD2CompositeUnitStrc@@EEE@Z"
     },
     {
      "va": "0x00505470",
@@ -32655,7 +32655,7 @@
     {
      "va": "0x00505550",
      "length": 120,
-     "name": "?D2Win_10157@@YAXXZ"
+     "name": "?D2COMP_LoadItemPalettes@@YAXXZ"
     },
     {
      "va": "0x005055D0",
@@ -32685,7 +32685,7 @@
     {
      "va": "0x005068A0",
      "length": 103,
-     "name": "D2Win_10161"
+     "name": "D2COMP_GetCharTitle"
     },
     {
      "va": "0x00506910",
@@ -32716,7 +32716,7 @@
     {
      "va": "0x00506A80",
      "length": 11,
-     "name": "?D2Win_10184@@YGXXZ"
+     "name": "?SMACK_SetKeepFile@@YGXXZ"
     },
     {
      "va": "0x00506A90",
@@ -32772,7 +32772,7 @@
     {
      "va": "0x00506EC0",
      "length": 314,
-     "name": "D2Win_10137"
+     "name": "LIST_AddItem"
     },
     {
      "va": "0x00507000",
@@ -32827,7 +32827,7 @@
     {
      "va": "0x005077F0",
      "length": 85,
-     "name": "?D2Win_10138@@YIXPAUD2WinListStrc@@PBDP6GHPAUSMSGHANDLER_PARAMS@@@ZDHHH@Z"
+     "name": "?LIST_AddItemA@@YIXPAUD2WinListStrc@@PBDP6GHPAUSMSGHANDLER_PARAMS@@@ZDHHH@Z"
     }
    ]
   },
@@ -32919,12 +32919,12 @@
     {
      "va": "0x005080C0",
      "length": 40,
-     "name": "@D2Win_10202@8"
+     "name": "@SCROLLBAR_SetPageStep@8"
     },
     {
      "va": "0x005080F0",
      "length": 40,
-     "name": "@D2Win_10201@4"
+     "name": "@SCROLLBAR_GetPageStep@4"
     },
     {
      "va": "0x00508120",

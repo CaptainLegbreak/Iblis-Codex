@@ -484,7 +484,7 @@ void __fastcall sub_004FB870_InsertRow(D2WinControlStrc* pControl, int nRow);   
 
 int __fastcall D2Win_10188(D2WinTextBoxStrc* pTextBox, int nLineNum, int nColor); // 0x004FBDE0
 
-const char* __stdcall D2Win_10161(int nA, int nB, int nC, int nD);                                         // 0x005068A0
+const char* __stdcall D2COMP_GetCharTitle(int nA, int nB, int nC, int nD);                                         // 0x005068A0
 
 void __stdcall STR_GroupUint64DigitsWithSuffix(Unicode* wszOut, int nA, int nB, int nMaxLength);                   // 0x005255C0
 
@@ -582,7 +582,7 @@ void __stdcall sub_004FA590_RunLoop(D2LaunchCallback pfnCallback); // 0x004FA590
 
 void __cdecl COMCALLBACK_ClearChannel(); // 0x004495A0
 
-void __stdcall D2Win_10146(); // 0x00505100
+void __stdcall D2COMP_FreeAllCompositeUnits(); // 0x00505100
 
 void __cdecl CHATDLG_FreeNameList(); // 0x0043F800
 
@@ -1810,7 +1810,7 @@ void __cdecl CHATDLG_CreateCharControls()
     const int nMask20 = pInfo->wFlags1EF & 0x20;
     const int nMask4 = pInfo->wFlags1EF & 4;
     const int nLevel = (pInfo->wFlags1EF >> 8) & 0x1F;
-    const char* szRealm = D2Win_10161(pInfo->nClass, nLevel, nMask4, nMask20);
+    const char* szRealm = D2COMP_GetCharTitle(pInfo->nClass, nLevel, nMask4, nMask20);
     if (szRealm)
         strcat(szText, szRealm);
     strcat(szText, gpCharInfo->szCharName);
@@ -3263,7 +3263,7 @@ void __fastcall CHATDLG_FillLadderList(int nStart, int nCount, int nNameLength, 
         sub_004FCD40_SetCell(gbSelectActive, szNumber, i, 0);
 
         szTitle[0] = '\0';
-        const char* szPrefix = D2Win_10161(nClass, ((unsigned int)dwFlags >> 8) & 0x1F, dwFlags & 0x20, dwFlags & 0x40);
+        const char* szPrefix = D2COMP_GetCharTitle(nClass, ((unsigned int)dwFlags >> 8) & 0x1F, dwFlags & 0x20, dwFlags & 0x40);
         if (szPrefix)
         {
             strcat(szTitle, szPrefix);
@@ -4245,7 +4245,7 @@ int __fastcall CHATDLG_RunChat(D2ConfigStrc* pInfo)
     GetTickCount();
     D2SOUNDFAST_FreeWaveSlots();
     COMCALLBACK_ClearChannel();
-    D2Win_10146();
+    D2COMP_FreeAllCompositeUnits();
     CHATDLG_ResetLaunchState();
     CHATDLG_FreeNameList();
     sub_004F95C0_ControlDestroy(&gpChatTextBox);
