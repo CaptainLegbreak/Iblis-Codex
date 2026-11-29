@@ -312,7 +312,7 @@ extern int ganSubtileRowWidth[]; // 0x0072DB84
 extern int ganSubtileRowXOffset[]; // 0x0072DB48
 
 // 0x004F4FF0
-int __fastcall WINDOW_SetVideoMode(int nMode)
+inline int __fastcall WINDOW_SetVideoMode(int nMode)
 {
     if (!gapGraphicsInterfaces[nMode])
     {
@@ -1271,9 +1271,8 @@ void __stdcall D2GFX_ClearScreen(int bPartial)
     return gpGraphicsInterface->pfClearScreen(bPartial);
 }
 
-// Kept noinline: the original calls this out of line from its callers in this file; without it the compiler inlines it.
 // 0x004F63D0
-__declspec(noinline) void __stdcall D2GFX_SetPalette(tagPALETTEENTRY* pPalette)
+void __stdcall D2GFX_SetPalette(tagPALETTEENTRY* pPalette)
 {
     if (pPalette)
     {
