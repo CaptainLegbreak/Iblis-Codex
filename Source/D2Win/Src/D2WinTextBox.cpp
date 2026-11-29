@@ -164,7 +164,7 @@ void __fastcall SKILLDESC_BuildItemPropText(D2UnitStrc* pItem, int nArg, int nAr
 
 int __stdcall PALETTE_LoadPaletteFiles(const char* szDatFileName, const char* szPL2FileName); // 0x004FB1E0
 
-void __fastcall sub_004FC9B0_SetText(D2WinControlStrc* pControl, const Unicode* pText, int nA, int nB, int nC); // 0x004FC9B0
+void __fastcall D2Win_10051(D2WinControlStrc* pControl, const Unicode* pText, int nA, int nB, int nC); // 0x004FC9B0
 
 
 Unicode* __fastcall sub_00526700(Unicode* pDest, const Unicode* pSource); // 0x00526700
@@ -205,7 +205,7 @@ static int TEXTBOX_CountLinesFromCurrent(D2WinTextBoxStrc* pTextBox); // 0x004FB
 
 int __stdcall CONTROL_RemoveFromList(D2WinControlStrc* pControl); // 0x004F9310
 
-void __fastcall sub_004FB6A0_ClearText(D2WinControlStrc* pControl);                                         // 0x004FB6A0
+void __fastcall D2Win_10047(D2WinControlStrc* pControl);                                         // 0x004FB6A0
 
 void __fastcall FONT_DrawTextWithBackground(const Unicode* wszText, int nX, int nY, int nWidth, int nColor, int eDrawMode, int nTextColor); // 0x005025C0
 
@@ -402,7 +402,7 @@ void __fastcall TEXTBOX_SetSmallGap(int nValue)
 // 0x004FB5A0
 static void TEXTBOX_SetLineGapForFont(int nFont)
 {
-    if (sub_00525150() == 7)
+    if (STRTABLE_GetLanguage() == 7)
     {
         const int nOldFont = D2Win_10127_SetFont(nFont);
         if (D2Win_10125() > 13)
@@ -416,7 +416,7 @@ static void TEXTBOX_SetLineGapForFont(int nFont)
         }
         D2Win_10127_SetFont(nOldFont);
     }
-    else if (sub_00525150() == 9)
+    else if (STRTABLE_GetLanguage() == 9)
     {
         const int nOldFont = D2Win_10127_SetFont(nFont);
         if (D2Win_10125() > 13)
@@ -433,11 +433,11 @@ static void TEXTBOX_SetLineGapForFont(int nFont)
         }
         D2Win_10127_SetFont(nOldFont);
     }
-    else if (sub_00525150() == 6)
+    else if (STRTABLE_GetLanguage() == 6)
     {
         gnTextBoxLineGap = gbTextBoxSmallGap != 0 ? 0 : 4;
     }
-    else if (sub_00525150() == 10)
+    else if (STRTABLE_GetLanguage() == 10)
     {
         gnTextBoxLineGap = gbTextBoxSmallGap != 0 ? 0 : 4;
     }
@@ -835,7 +835,7 @@ int __fastcall TEXTBOX_Draw(D2WinTextBoxStrc* pTextBox)
         return 0;
     }
 
-    const unsigned char nColor = D2Win_10034_MixRGB(0x40, 0x40, 0x40);
+    const unsigned char nColor = PALETTE_FindPaletteIndex(0x40, 0x40, 0x40);
 
     D2CelFileStrc* pCellFile = pTextBox->controlHeader.pCellFile;
     if (pCellFile)
@@ -1391,7 +1391,7 @@ int __fastcall D2Win_10043_TEXTBOX_Destroy(D2WinTextBoxStrc* ptTextData)
     D2_ASSERT(ptTextData->controlHeader.eType == D2WIN_TEXTBOX, 0xCC);
     if (ptTextData->pScrollBar)
         SCROLLBAR_Destroy(ptTextData->pScrollBar);
-    sub_004FB6A0_ClearText(&ptTextData->controlHeader);
+    D2Win_10047(&ptTextData->controlHeader);
     return CONTROL_RemoveFromList(&ptTextData->controlHeader);
 }
 
@@ -1617,7 +1617,7 @@ void __fastcall D2Win_10045(D2WinControlStrc* pControl, const char* szText)
     D2_ASSERT(pControl, 0x109);
     Unicode wszText[1024];
     sub_00526F20_ToUnicode(wszText, szText, 1024);
-    sub_004FC9B0_SetText(pControl, wszText, 4, 0, 0);
+    D2Win_10051(pControl, wszText, 4, 0, 0);
 }
 
 // 0x004FCFF0
@@ -1629,13 +1629,13 @@ void __fastcall D2Win_10046(D2WinControlStrc* pTextBox, const char* szText, int 
 
     D2_ASSERT(pTextBox, 0x11E);
     sub_00526E40_Utf8ToUnicode(wszText, szText, 1024);
-    sub_004FC9B0_SetText(pTextBox, wszText, nColor, 0, 0);
+    D2Win_10051(pTextBox, wszText, nColor, 0, 0);
 }
 
 // 0x004FD060
 void __fastcall D2Win_10044(D2WinControlStrc* pControl, const Unicode* pText)
 {
-    sub_004FC9B0_SetText(pControl, pText, 4, 0, 0);
+    D2Win_10051(pControl, pText, 4, 0, 0);
 }
 
 // build: symbol ?IMAGE_DrawTiled@* 0x004FD340
