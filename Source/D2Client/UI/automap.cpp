@@ -1853,7 +1853,7 @@ int __fastcall AUTOMAP_SaveAutomapPartyNames(int nValue)
 static void AUTOMAP_RotateCellLeft(D2AutomapCellStrc** ppNode); // 0x00457860
 
 // 0x00457860
-static void AUTOMAP_RotateCellLeft(D2AutomapCellStrc** ppNode)
+static inline void AUTOMAP_RotateCellLeft(D2AutomapCellStrc** ppNode)
 {
     D2AutomapCellStrc* pNode = *ppNode;
     D2_ASSERT(pNode, 0x233);
@@ -1865,7 +1865,7 @@ static void AUTOMAP_RotateCellLeft(D2AutomapCellStrc** ppNode)
 }
 
 // 0x004578B0
-static void AUTOMAP_RotateCellRight(D2AutomapCellStrc** ppNode)
+static inline void AUTOMAP_RotateCellRight(D2AutomapCellStrc** ppNode)
 {
     D2AutomapCellStrc* pNode = *ppNode;
     D2_ASSERT(pNode, 0x244);
@@ -2127,7 +2127,7 @@ static void __stdcall AUTOMAP_RevealAutomapTile(D2DrlgTileDataStrc* pTileData, D
 }
 
 // 0x00457E40
-void __stdcall AUTOMAP_AddAutomapCell(unsigned short nCellNo, unsigned short xPixel, unsigned short yPixel, D2AutomapCellStrc** ppRoot, unsigned int fSaved)
+inline void __stdcall AUTOMAP_AddAutomapCell(unsigned short nCellNo, unsigned short xPixel, unsigned short yPixel, D2AutomapCellStrc** ppRoot, unsigned int fSaved)
 {
     D2AutomapCellStrc* pCell = AUTOMAP_AllocAutomapCell();
     pCell->fSaved = fSaved;
@@ -2926,7 +2926,7 @@ next:
 }
 
 // 0x00457450
-int __fastcall AUTOMAP_GetAbsValue(int nValue)
+inline int __fastcall AUTOMAP_GetAbsValue(int nValue)
 {
     return nValue < 0 ? -nValue : nValue;
 }

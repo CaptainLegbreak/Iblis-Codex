@@ -509,7 +509,7 @@ static void TEXT_SetQuestPage(int nPageArg)
 
 // The same page selection as TEXT_SetQuestPage, in the statement order that 0x004A2300 inlines
 // for its call with page 0.
-static void TEXT_SetQuestPage_Inline(int nPage)
+static inline void TEXT_SetQuestPage_Inline(int nPage)
 {
     if (nPage >= 5)
     {
@@ -680,7 +680,7 @@ void __cdecl QUESTLOG_FreeQuestPanel()
 }
 
 // 0x004A2610
-static unsigned char TEXT_HitTestButtonA(int nX, int nY)
+static inline unsigned char TEXT_HitTestButtonA(int nX, int nY)
 {
     if (nX >= 0xE6 && nX <= 0xE6 + 0x1D && nY >= 0x187 && nY <= 0x187 + 0x20)
     {
@@ -705,7 +705,7 @@ static int TEXT_GetQuestSlotAtPoint(int nX, int nY)
 }
 
 // 0x004A2690
-static unsigned char TEXT_HitTestQuestCloseButton(int nX, int nY)
+static inline unsigned char TEXT_HitTestQuestCloseButton(int nX, int nY)
 {
     if (nX >= 0x116 && nX <= 0x116 + 0x23 && nY >= 0x188 && nY <= 0x188 + 0x21)
     {

@@ -876,7 +876,7 @@ void __cdecl SPELLSEL_InitSkillIcons()
 }
 
 // 0x004A8CF0
-static int __stdcall SPELLSEL_IsMouseInRect(int nX, int nWidth, int nY, int nHeight)
+static inline int __stdcall SPELLSEL_IsMouseInRect(int nX, int nWidth, int nY, int nHeight)
 {
     const int nMouseX = sub_00468730();
     const int nMouseY = sub_00468740();

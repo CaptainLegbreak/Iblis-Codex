@@ -1659,7 +1659,7 @@ struct D2LaunchMsgStrc;
 struct D2MsgRecordStrc;
 struct D2MsgRecordChunkStrc;
 
-static int GetRoomBlankScreen(D2ActiveRoomStrc* pRoom)
+static inline int GetRoomBlankScreen(D2ActiveRoomStrc* pRoom)
 {
     if (!pRoom)
         return 0;
@@ -2135,7 +2135,7 @@ int __cdecl GAME_IsLaunchExpansion()
 }
 
 // build: symbol ?COMCALLBACK_NibbleToHex@* 0x00449840
-unsigned int __fastcall COMCALLBACK_NibbleToHex(unsigned int nValue)
+inline unsigned int __fastcall COMCALLBACK_NibbleToHex(unsigned int nValue)
 {
     unsigned int nResult = nValue & 0xF;
     if (nResult >= 10)
@@ -3231,7 +3231,7 @@ void __stdcall GAME_HandleKeyDown(SMSGHANDLER_PARAMS* pMsg)
 }
 
 // 0x0044D390
-int __fastcall GAME_GetCenteredTextX(unsigned short nStringIndex, int nCenterX)
+inline int __fastcall GAME_GetCenteredTextX(unsigned short nStringIndex, int nCenterX)
 {
     Unicode wszText[100];
     sub_005267E0(wszText, D2LANG_GetStringFromTblIndex(nStringIndex));
@@ -3914,7 +3914,7 @@ unsigned int D2TickTimerStrc::GetRemaining()
 }
 
 // 0x0044DFF0
-int __fastcall GAME_IsTimerExpired(D2LoadingTimerStrc* pTimer)
+inline int __fastcall GAME_IsTimerExpired(D2LoadingTimerStrc* pTimer)
 {
     if (pTimer->dwLength)
     {
@@ -5252,15 +5252,13 @@ D2SGameDataArrayOwnerStrc::D2SGameDataArrayOwnerStrc(int nUnused)
 }
 
 // 0x00451F10
-// noinline: GAME_RunGameSession (0x44F360) calls GAME_PushRegisterState (0x451F10); the image calls it out of line, and without this the compiler expands it there.
-__declspec(noinline) int __cdecl GAME_PushRegisterState()
+int __cdecl GAME_PushRegisterState()
 {
     return SMsgPushRegisterState((int)WINDOW_GetWindow());
 }
 
 // 0x00451F20
-// noinline: GAME_ShutdownClient (0x0044D550) calls GAME_RegisterWindowHandlers (0x00451F20); the image calls it out of line, and without this the compiler expands it there.
-__declspec(noinline) void __cdecl GAME_RegisterWindowHandlers()
+void __cdecl GAME_RegisterWindowHandlers()
 {
 // build: symbol ?SMsgPopRegisterState@* 0x00420320
     SMsgPopRegisterState(WINDOW_GetWindow());

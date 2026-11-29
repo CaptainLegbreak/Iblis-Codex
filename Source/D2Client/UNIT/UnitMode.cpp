@@ -703,7 +703,7 @@ void __fastcall UNITMODE_SetModeOverlay(D2UnitStrc* pUnit, int nMode)
 }
 
 // 0x00480E30
-static int __stdcall UNITMODE_ChangeModeAndRefresh(D2UnitStrc* pUnit, int nMode)
+static inline int __stdcall UNITMODE_ChangeModeAndRefresh(D2UnitStrc* pUnit, int nMode)
 {
     sub_004E4020_Nop(pUnit);
     if (pUnit)
@@ -1128,7 +1128,7 @@ static int __stdcall UNITMODE_TryUnitAction(D2UnitStrc* pUnit, D2UnitStrc* pPlay
     return 1;
 }
 
-static int sub_0044BE50(D2UnitStrc* pUnit)
+static inline int sub_0044BE50(D2UnitStrc* pUnit)
 {
     int nType = 6;
     if (pUnit)

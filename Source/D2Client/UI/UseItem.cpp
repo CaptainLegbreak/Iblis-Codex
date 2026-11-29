@@ -263,7 +263,7 @@ void __stdcall USEITEM_MouseMoveMsg(SMSGHANDLER_PARAMS* pMsg)
     }
 }
 
-static D2UnitStrc* GetCursorItem_Inline()
+static inline D2UnitStrc* GetCursorItem_Inline()
 {
     D2UnitStrc* pPlayer = CUNIT_GetPlayerUnit();
     if (!pPlayer)

@@ -147,7 +147,7 @@ D2ClientSoundStrc* __cdecl SOUNDINST_AllocSoundEntry()
 }
 
 // 0x004B9440
-D2ClientSoundStrc* __fastcall SOUNDINST_FindSoundByHandle(int nHandle)
+inline D2ClientSoundStrc* __fastcall SOUNDINST_FindSoundByHandle(int nHandle)
 {
     if (nHandle)
     {
@@ -368,7 +368,7 @@ static void __stdcall SOUNDINST_GetSoundOffset(D2UnitStrc* pUnit, int nSoundId, 
 }
 
 // 0x004B9890
-static float __stdcall SOUNDINST_GetSoundPan(D2UnitStrc* pUnit, int nSoundId)
+static inline float __stdcall SOUNDINST_GetSoundPan(D2UnitStrc* pUnit, int nSoundId)
 {
     D2SoundsTxt* pTxt = SOUNDHDR_GetSoundRecord(nSoundId);
     if (pTxt)
@@ -471,9 +471,7 @@ int __fastcall SOUNDINST_GetValue(int nKey)
 }
 
 // 0x004B9B50
-// noinline: 0x004B9EF0 (+0xF7) and 0x004BAAB0 (+0xCB) call this out of line in the original image; without it
-// the compiler expands it into both.
-__declspec(noinline) void __fastcall SOUNDINST_SetValue(int nKey, int nValue)
+void __fastcall SOUNDINST_SetValue(int nKey, int nValue)
 {
     if (!nKey)
         return;
@@ -742,7 +740,7 @@ int __fastcall SOUNDINST_HasUnitSound(D2UnitStrc* pUnit)
 }
 
 // 0x004B9EF0
-void __fastcall SOUNDINST_ArmHint(int nKey, int nGroup, int nOffset, unsigned int nCount)
+inline void __fastcall SOUNDINST_ArmHint(int nKey, int nGroup, int nOffset, unsigned int nCount)
 {
     if (!nKey)
     {
@@ -839,7 +837,7 @@ static inline int SOUNDINST_IsOnAndNotHeld(D2ClientSoundStrc* pSound)
 }
 
 // 0x004B9EB0
-void __cdecl SOUNDINST_PlayRandomSpeech()
+inline void __cdecl SOUNDINST_PlayRandomSpeech()
 {
     if (DLIGHTMAP_GetSoundTick() % 3 == 0)
     {
@@ -853,7 +851,7 @@ int __fastcall sub_M112_Emit_004B9BB0(D2ClientSoundStrc* pSound)
     return SOUNDINST_GetStreamValue(pSound);
 }
 
-static int sub_004BA020_SortsBefore(D2ClientSoundStrc* pSound1, D2ClientSoundStrc* pSound2)
+static inline int sub_004BA020_SortsBefore(D2ClientSoundStrc* pSound1, D2ClientSoundStrc* pSound2)
 {
     if (pSound1->nPriority > pSound2->nPriority)
         return 1;
@@ -870,12 +868,12 @@ static int sub_004BA020_SortsBefore(D2ClientSoundStrc* pSound1, D2ClientSoundStr
     return pSound1 > pSound2;
 }
 
-static float sub_004BA020_MinF(float a, float b)
+static inline float sub_004BA020_MinF(float a, float b)
 {
     return a < b ? a : b;
 }
 
-static float sub_004BA020_MaxF(float a, float b)
+static inline float sub_004BA020_MaxF(float a, float b)
 {
     return a > b ? a : b;
 }
@@ -1160,8 +1158,7 @@ void __fastcall SOUNDINST_UpdateSounds(unsigned int nTick)
 }
 
 // 0x004BA760
-// noinline: the original calls this; without it the compiler expands it into 0x004BA790.
-static __declspec(noinline) void SOUNDINST_RefreshHint(D2ClientSoundStrc* pSound)
+static void SOUNDINST_RefreshHint(D2ClientSoundStrc* pSound)
 {
     D2SoundsTxt* pTxt = SOUNDHDR_GetSoundRecord(pSound->nSoundId);
     pSound->bLocked = 1;

@@ -112,7 +112,7 @@ void __fastcall SOUNDINST_ReleaseSlotObject(D2SlotStrc* pSlot)
 }
 
 // 0x004DF7B0
-void __fastcall sub_004DF7B0_StopSlot(D2SlotStrc* pSlot)
+inline void __fastcall sub_004DF7B0_StopSlot(D2SlotStrc* pSlot)
 {
     if (pSlot->pSound)
     {
@@ -462,7 +462,7 @@ void __fastcall SOUNDINST_UpdateSoundSlot(D2SlotStrc* pSlot)
 }
 
 // 0x004E0000
-int __fastcall SOUNDINST_SetSoundMode(int nMode)
+inline int __fastcall SOUNDINST_SetSoundMode(int nMode)
 {
 // build: symbol ?D2SOUND_IsPositionalSoundEnabled@* 0x00513B60
     if (nMode == 1 && !D2SOUND_IsPositionalSoundEnabled())

@@ -111,7 +111,7 @@ void __stdcall PATH_SetDirection(D2DynamicPathStrc* pPath, int nDirection); // 0
 
 
 // build: symbol ?WALL2_GetLightOffsets@* 0x004DEDB0
-static D2LightOffsetsStrc* __stdcall WALL2_GetLightOffsets(D2TileLibraryEntryStrc* pTile, unsigned int* pCount, int bAlternate)
+static inline D2LightOffsetsStrc* __stdcall WALL2_GetLightOffsets(D2TileLibraryEntryStrc* pTile, unsigned int* pCount, int bAlternate)
 {
 // build: symbol ?gaLightSampleCounts@* 0x006DB9D8
     *pCount = gaLightSampleCounts[pTile->nLightDirection];
@@ -371,7 +371,7 @@ void D2RC4Strc::sub_004E09B0_Init(const unsigned char* pKey, unsigned int nKeySi
     } while (n < 0x100);
 }
 
-static int CLT_Abs(int nValue)
+static inline int CLT_Abs(int nValue)
 {
     return nValue < 0 ? -nValue : nValue;
 }

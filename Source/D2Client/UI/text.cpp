@@ -749,8 +749,7 @@ void __fastcall CUNIT_ForEachObject(UNITFN pfnCallback); // 0x004649D0
 void __fastcall sub_00476070_GetViewRect(D2ViewStrc* pView, int* pLeft, int* pTop, int* pRight, int* pBottom); // 0x00476070
 
 
-// noinline: the original calls this; without it the compiler expands it into 0x004A0770.
-static __declspec(noinline) int __cdecl sub_0049D5A0_UpdateTextBox(D2TextBoxStrc* pTextBox);
+static int __cdecl sub_0049D5A0_UpdateTextBox(D2TextBoxStrc* pTextBox);
 
 
 void __cdecl TEXT_DrawOverheadTextList(); // 0x0049DEE0
@@ -1372,7 +1371,7 @@ static void TEXT_MeasureTextBox(D2TextBoxStrc* pBox)
 }
 
 // 0x0049D410
-void __stdcall TEXT_FreeTextBox(D2TextBoxStrc* pTextBox)
+inline void __stdcall TEXT_FreeTextBox(D2TextBoxStrc* pTextBox)
 {
     if (pTextBox)
     {
@@ -3205,7 +3204,7 @@ D2SplittedTextStrc* __stdcall TEXT_BuildTextLines(const unsigned short* wszText,
 }
 
 // 0x004A05E0
-D2TextBoxStrc* __fastcall TEXT_CreateTextBox(const Unicode* wszText, int nMode)
+inline D2TextBoxStrc* __fastcall TEXT_CreateTextBox(const Unicode* wszText, int nMode)
 {
     D2TextBoxStrc* pTextBox = (D2TextBoxStrc*)FOG_Alloc(sizeof(D2TextBoxStrc), ".\\UI\\text.cpp", 0x65D, 0);
     if (nMode == 3)

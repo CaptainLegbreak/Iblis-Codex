@@ -142,12 +142,12 @@ extern D2ButtonStringStrc gaButtonStrings[]; // 0x007275A8
 
 // build: symbol ??1ButtonImplementation@@UAE@XZ 0x004BABF0
 // 0x004BABF0
-ButtonImplementation::~ButtonImplementation()
+inline ButtonImplementation::~ButtonImplementation()
 {
 }
 
 // 0x004BAC00
-int ButtonImplementation::HitTestButton(SMSGHANDLER_PARAMS* pMsg)
+inline int ButtonImplementation::HitTestButton(SMSGHANDLER_PARAMS* pMsg)
 {
     const int nMouseX = pMsg->nXpos;
     const int nMouseY = pMsg->nYpos;
@@ -507,7 +507,7 @@ struct D2CelFileStrc;
 // build: symbol ??1UIWidget@@UAE@XZ 0x004BE080
 // build: symbol ??_7UIWidget@@6B@ 0x006DA6C0
 // 0x004BABE0
-UIWidget::UIWidget()
+inline UIWidget::UIWidget()
 {
 }
 
