@@ -108,6 +108,7 @@ Scope: D2Client's 61 `Unknown_<VA>.cpp` files (Blizzard file names from `__FILE_
 - SCmd.cpp's multi-packet views (D2PlayerStatPacketStrc for 0x19-0x1F, D2UnitStatPacketStrc for 0x9E-0xA2).
 - Include/D2ClientApi.h still declares SCMD_DropUnitItems with D2UnitDropPacket.h's record (D2Launch's CharSel.cpp flips otherwise).
 - 99 cross-unit function copies with build: symbol lines (note to lane 14 above).
+- The floor view object (0x4DDE80 ExtendBounds, 0x4DE410, 0x4DE730): Wall2.cpp's D2FloorTileViewStrc is the full record (its bEdges/nMinX..nMaxY at 0x28-0x38 are GfxUtil.cpp's D2DrawBoundsStrc), while Wall2.cpp's D2GridLightStrc and GfxUtil.cpp's D2DrawBoundsStrc are views of it that name its first ten words differently; one header needs those names read first. 0x4DE410 is declared both as D2FloorTileViewStrc::sub_004DE410_DrawFloorTile and D2GridLightStrc::ApplyUnitLight.
 - Missile.cpp's D2SpawnOffsetMissileView: a one-method view that calls Skills.cpp's __fastcall SKILLS_SpawnOffsetMissile (0x4D16C0) as __thiscall, because the original call at 0x4D660A loads only ecx (edx is left as MISSILE_GetTargetX's call left it). No plain spelling found; perhaps the original is a member function.
 - SoundInst.cpp's D2ClientSoundStrc and Unknown_004DF770.cpp's D2SlotObjectStrc are one record (SOUNDINST_CompareSounds takes both), but the two views disagree at 0x38 (an int vs a flag byte) and on packing; the header move needs that read first.
 
