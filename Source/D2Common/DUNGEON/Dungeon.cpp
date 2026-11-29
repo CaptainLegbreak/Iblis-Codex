@@ -34,7 +34,6 @@
 struct D2PoolSystemStrc;
 struct D2DrlgRoomStrc;
 
-#pragma function(memset)
 
 #define ROOMFLAG_2 0x00000002
 

@@ -20,7 +20,6 @@
 #include "FogApi2.h"
 // build: symbol _gaszLanguageNames 0x007498F4
 
-#pragma function(memset)
 
 struct D2PoolSystemStrc;
 struct D2DrlgTileDataStrc;

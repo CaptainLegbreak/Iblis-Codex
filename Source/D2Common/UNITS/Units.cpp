@@ -345,7 +345,6 @@ int __stdcall STATLIST_GetMaxManaFromUnit(D2UnitStrc* pUnit); // 0x00625D60
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
-#pragma function(memset)
 
 struct D2BitBufferStrc;
 
@@ -361,7 +360,6 @@ struct D2SkillStrc;
 
 struct D2TimerArgStrc;
 
-#pragma intrinsic(memset)
 
 #define STRCOPY_MAX 0x7FFFFFFF
 

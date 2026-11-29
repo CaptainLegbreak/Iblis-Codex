@@ -2,7 +2,6 @@
 #include "FogApi.h"
 #include "StormApi.h"
 
-#pragma intrinsic(strlen)
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 

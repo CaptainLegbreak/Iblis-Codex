@@ -255,7 +255,6 @@ static __forceinline int sub_00668A90_ParseItemName(D2CubeOutputItem* pInput, ch
     return 0;
 }
 
-#pragma intrinsic(strlen, strcmp)
 
 static __forceinline int DATATBLS_CubeInputFindUniqueOrSet(D2CubeInputItem* pCubeInput, char* szInput, int* pBaseItemId)
 {

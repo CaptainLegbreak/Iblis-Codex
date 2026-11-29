@@ -163,7 +163,6 @@ D2UnitStrc* __fastcall D2GAME_SpawnMonster(D2GameStrc* pGame, D2ActiveRoomStrc* 
 
 extern "C" void* __cdecl memcpy(void*,const void*,unsigned int);
 
-#pragma intrinsic(memcpy)
 
 struct D2SkillStrc;
 

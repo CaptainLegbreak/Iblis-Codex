@@ -50,7 +50,6 @@ int __stdcall MAINMENUS_ConfirmText(int nArg); // 0x00437620
 
 #pragma intrinsic(_ReadWriteBarrier)
 
-#pragma intrinsic(strcmp)
 
 #define _INTSIZEOF(n) ((sizeof(n) + sizeof(int) - 1) & ~(sizeof(int) - 1))
 
@@ -420,7 +419,6 @@ void __cdecl MAINMENUS_UpdateTwoEditOk(); // 0x00436CF0
 
 extern "C" char* __cdecl strcpy(char* szDest, const char* szSource);
 
-#pragma intrinsic(strcpy)
 
 
 int gnLaunchMode;                                                                                  // 0x007795EC

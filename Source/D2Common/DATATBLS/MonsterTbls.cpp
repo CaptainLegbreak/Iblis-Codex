@@ -32,7 +32,6 @@ extern "C" void __cdecl FOG_DisplayHalt(const char* szText, const char* szFile, 
 
 static void DATATBLS_MakeCode(const char* szText, char* szCode);
 
-#pragma function(memset)
 
 #define MONSTATSFLAGINDEX_NORATIO 2
 
@@ -2531,7 +2530,6 @@ static inline void DATATBLS_MakeCompCode(const char* szText, char* szCode)
     szCode[3] = szText[3];
 }
 
-#pragma intrinsic(memset)
 
 // 0x00657010
 void __fastcall DATATBLS_MonStats2CompositLinker(char* pSrc, void* pRecord, int nOffset, int nPosition, int nTxtRow, int nTxtColumn)

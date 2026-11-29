@@ -35,7 +35,6 @@ extern "C" int __cdecl fclose(FILE* pFile); // 0x00681FDC
 
 extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize);
 
-#pragma intrinsic(memcpy)
 
 
 void __stdcall FOG_Encode14BitsToString(unsigned char* pBuffer, unsigned short nValue); // 0x006BBF40

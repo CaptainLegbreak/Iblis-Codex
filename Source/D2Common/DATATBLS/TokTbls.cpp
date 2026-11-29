@@ -14,7 +14,6 @@ void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char
 
 extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize);                          // 0x006829C0
 
-#pragma function(memcpy)
 
 extern "C" const char gszEmptyAssertText;                                                                   // 0x006CC837
 

@@ -223,7 +223,6 @@ typedef unsigned long (__stdcall* GetModuleNameFn)(void* hProcess, void* hModule
 
 typedef int (__stdcall* GetModuleInformationFn)(void* hProcess, void* hModule, D2PsapiModuleInfoStrc* pInfo, unsigned long nSize);
 
-#pragma intrinsic(strlen)
 
 static int __stdcall EXCEPTIONS_GetLineFromAddrRetry(void* hProcess, unsigned long dwAddress, unsigned long* pdwDisplacement, D2ImageHlpLineStrc* pLine); // 0x0040B600
 

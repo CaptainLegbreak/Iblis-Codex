@@ -19,7 +19,6 @@ extern "C" __declspec(noreturn) void __cdecl exit(int nCode);                   
 
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);                               // 0x00681EF0
 
-#pragma intrinsic(memset)
 
 struct D2PathIDAStarContextStrc
 {

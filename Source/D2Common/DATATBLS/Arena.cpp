@@ -3,7 +3,6 @@
 #include "FogApi.h"
 #include "D2LanguageNames.h"
 // build: symbol _gaszLanguageNames 0x00748A58
-#pragma function(memset)
 
 #define ARENA_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 

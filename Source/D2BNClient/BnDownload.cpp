@@ -363,7 +363,6 @@ extern unsigned int gnVersion; // 0x0088252C
 
 typedef unsigned int size_t;
 
-#pragma intrinsic(strlen)
 
 int __stdcall SRegSaveValue(const char* szKeyName, const char* szValueName, unsigned int nFlags, unsigned long dwValue); // 0x004150E0
 

@@ -308,7 +308,6 @@ int __fastcall PLRSAVE2_CreateItem(D2GameStrc* pGame, D2UnitStrc* pPlayer, D2Uni
 
 #define PLRSAVE2ERROR_BAD_IRONGOLEM 23
 
-#pragma intrinsic(memcpy)
 
 struct D2MercSaveDataStrc
 {

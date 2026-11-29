@@ -13,7 +13,6 @@
 #include "D2LangApi.h"
 #include "D2CMPApi.h"
 
-#pragma function(memset)
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 

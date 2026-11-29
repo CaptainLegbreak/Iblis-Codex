@@ -98,7 +98,6 @@ static int gnGlideDebugFontTmu;                                            // 0x
 
 
 
-#pragma intrinsic(memcpy)
 
 static inline int __fastcall GlideAlignAddress(int nAddress, int nAlignment)
 {
