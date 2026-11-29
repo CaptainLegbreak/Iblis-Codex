@@ -95,7 +95,7 @@ void __stdcall PATH_SetVelocity(D2DynamicPathStrc* pDynamicPath, int nVelocity, 
 
 
 
-void __stdcall D2COMMON_10170_PathSetTargetPos(D2DynamicPathStrc* pPath, int nX, int nY);                   // 0x00648AD0
+void __stdcall PATH_SetTargetPos(D2DynamicPathStrc* pDynamicPath, unsigned short nX, unsigned short nY); // 0x00648AD0
 
 
 
@@ -1236,7 +1236,7 @@ int __fastcall SKILLSMON_MoveToSkillPos(D2UnitStrc* pUnit, int nSkillId, int nSk
         return 0;
     }
 
-    D2COMMON_10170_PathSetTargetPos(pUnit->pDynamicPath, nX, nY);
+    PATH_SetTargetPos(pUnit->pDynamicPath, nX, nY);
     const int nMissile = pSkillsTxtRecord->wCltMissileA;
     if (nMissile >= 0 && nMissile < sgptDataTables->nMissilesTxtRecordCount)
     {

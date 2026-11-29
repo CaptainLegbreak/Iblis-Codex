@@ -153,7 +153,7 @@ int __fastcall sub_004648F0_GetPathValue(D2UnitStrc* pUnit); // 0x004648F0
 
 
 
-void __stdcall sub_006488A0_SetDirection(D2DynamicPathStrc* pPath, int nDirection); // 0x006488A0
+void __stdcall PATH_SetDirection(D2DynamicPathStrc* pDynamicPath, unsigned char nDirection); // 0x006488A0
 
 extern unsigned int gdwBitMasks[]; // 0x006CE268
 
@@ -1780,14 +1780,14 @@ static void __stdcall GFXUTIL_SetDeathDirection(unsigned int nDirection, int bSe
     case 0:
         if ((nMode == 0 || nMode == 17) && nDirCount != nSrcDirCount)
         {
-            sub_006488A0_SetDirection(pUnit->pDynamicPath, nDirection);
+            PATH_SetDirection(pUnit->pDynamicPath, nDirection);
         }
         break;
 
     case 1:
         if ((nMode == 0 || nMode == 12) && nDirCount != nSrcDirCount)
         {
-            sub_006488A0_SetDirection(pUnit->pDynamicPath, nDirection);
+            PATH_SetDirection(pUnit->pDynamicPath, nDirection);
         }
         break;
     }

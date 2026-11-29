@@ -125,7 +125,7 @@ struct D2GSPacketSrv91;
 void __fastcall D2GAME_SendPacket0x9D(D2ClientStrc* pClient, D2UnitStrc* pUnit, D2UnitStrc* pItem, char nAction, unsigned int dwFlag, int bGamble); // 0x0053CEF0
 
 
-unsigned char __stdcall ITEMS_GetInvPage(D2UnitStrc* pItem); // 0x00628250
+char __stdcall ITEMS_GetInventoryPage(D2UnitStrc* pItem); // 0x00628250
 
 void __stdcall ITEMS_SetInvPage(D2UnitStrc* pItem, unsigned char nPage); // 0x00628280
 
@@ -1662,7 +1662,7 @@ void __fastcall D2GAME_UpdateClientItem(D2ClientStrc* hClient, D2UnitStrc* hUnit
 {
     D2_ASSERT(UnitGetClient(hUnit, ".\\GAME\\SCmd.cpp", 2050) == hClient, 2050);
 
-    const unsigned char nPage = ITEMS_GetInvPage(pItem);
+    const unsigned char nPage = ITEMS_GetInventoryPage(pItem);
     ITEMS_SetInvPage(pItem, ITEMS_GetItemCell(pItem));
     D2GAME_SendPacket0x9D(hClient, hUnit, pItem, ITEMACTION_REMOVEFROMCONTAINER, dwCmdFlag, 0);
     ITEMS_SetInvPage(pItem, nPage);
@@ -2105,7 +2105,7 @@ void __fastcall D2GAME_SendP0x9C_ItemAction_AddOrRemoveFromShop(D2ClientStrc* pC
     }
     case 57:
     {
-        const unsigned char nPage = ITEMS_GetInvPage(pItem);
+        const unsigned char nPage = ITEMS_GetInventoryPage(pItem);
         ITEMS_SetInvPage(pItem, ITEMS_GetItemCell(pItem));
         D2GAME_SendPacket0x9C(pClient, pItem, ITEMACTION_REMOVEFROMSHOP, 0, 0);
         ITEMS_SetInvPage(pItem, nPage);
