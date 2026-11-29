@@ -32215,7 +32215,7 @@
     {
      "va": "0x005015F0",
      "length": 88,
-     "name": "?D2Win_10116@@YGXXZ"
+     "name": "?FONT_UnloadFonts@@YGXXZ"
     },
     {
      "va": "0x00501650",
@@ -32230,12 +32230,12 @@
     {
      "va": "0x00501730",
      "length": 146,
-     "name": "?D2Win_10123@@YIHPBUUnicode@@H@Z"
+     "name": "?FONT_GetPartialTextWidthNoColor@@YIHPBUUnicode@@H@Z"
     },
     {
      "va": "0x005017D0",
      "length": 71,
-     "name": "D2Win_10122"
+     "name": "FONT_GetPartialTextWidth"
     },
     {
      "va": "0x00501820",
@@ -32259,7 +32259,7 @@
     {
      "va": "0x00501A40",
      "length": 20,
-     "name": "?D2Win_10125@@YGHXZ"
+     "name": "?FONT_GetFontHeight@@YGHXZ"
     },
     {
      "va": "0x00501A60",
@@ -32318,7 +32318,7 @@
     {
      "va": "0x00502480",
      "length": 155,
-     "name": "?D2Win_10133@@YIXPBUUnicode@@HHHHH@Z"
+     "name": "?FONT_DrawHighlightedText@@YIXPBUUnicode@@HHHHH@Z"
     },
     {
      "va": "0x00502520",
@@ -32328,7 +32328,7 @@
     {
      "va": "0x00502550",
      "length": 105,
-     "name": "?D2Win_10128@@YIIE@Z"
+     "name": "?FONT_IsCharValid@@YIIE@Z"
     },
     {
      "va": "0x005025C0",
@@ -32347,7 +32347,7 @@
     {
      "va": "0x005028A0",
      "length": 58,
-     "name": "?D2Win_10200@@YIXPAUD2TextLineStrc@@@Z"
+     "name": "?FONT_FreeSplitText@@YIXPAUD2TextLineStrc@@@Z"
     },
     {
      "va": "0x005028E0",

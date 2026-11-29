@@ -1,5 +1,5 @@
 #pragma once
-// D2Win: one line of a text split to a width, as D2Win_AllocateSplitText allocates it and D2Win_10200
+// D2Win: one line of a text split to a width, as D2Win_AllocateSplitText allocates it and FONT_FreeSplitText
 // frees the list (the line's text, the next line).
 
 #include "D2Check.h"

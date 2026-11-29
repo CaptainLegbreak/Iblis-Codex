@@ -181,7 +181,7 @@ Unicode* __fastcall sub_00526790(Unicode* pDest, const Unicode* pSource, int nCo
 
 int __fastcall D2Win_10121_GetTextWidth(const Unicode* wszText); // 0x00501820
 
-int __fastcall D2Win_10122(const Unicode* wszText, int nTextLength); // 0x005017D0
+int __fastcall FONT_GetPartialTextWidth(const Unicode* wszText, int nTextLength); // 0x005017D0
 
 int __fastcall D2Win_10051(D2WinTextBoxStrc* pTextBox, const Unicode* wszText, int nColor, char bIsWrapped, int nIndent); // 0x004FC9B0
 
@@ -337,27 +337,27 @@ static void TEXTBOX_SetLineGapForFont(int nFont)
     if (STRTABLE_GetLanguage() == 7)
     {
         const int nOldFont = D2Win_10127_SetFont(nFont);
-        if (D2Win_10125() > 13)
+        if (FONT_GetFontHeight() > 13)
         {
 // build: symbol ?gnTextBoxLineGap@* 0x0072DE90
             gnTextBoxLineGap = 8;
         }
         else
         {
-            gnTextBoxLineGap = (D2Win_10125() > 7) + 6;
+            gnTextBoxLineGap = (FONT_GetFontHeight() > 7) + 6;
         }
         D2Win_10127_SetFont(nOldFont);
     }
     else if (STRTABLE_GetLanguage() == 9)
     {
         const int nOldFont = D2Win_10127_SetFont(nFont);
-        if (D2Win_10125() > 13)
+        if (FONT_GetFontHeight() > 13)
         {
             gnTextBoxLineGap = 8;
         }
         else
         {
-            gnTextBoxLineGap = (D2Win_10125() > 7) + 6;
+            gnTextBoxLineGap = (FONT_GetFontHeight() > 7) + 6;
         }
         if (gbTextBoxSmallGap)
         {
@@ -557,7 +557,7 @@ int __fastcall D2Win_10055(D2WinTextBoxStrc* ptTextData)
     D2Win_10127_SetFont(ptTextData->eFont);
     const int nHeight = ptTextData->controlHeader.nHeight - 2 * ptTextData->nTextInsetY;
     TEXTBOX_SetLineGapForFont(ptTextData->eFont);
-    const int nLineHeight = D2Win_10125() + ptTextData->nLineSpacing;
+    const int nLineHeight = FONT_GetFontHeight() + ptTextData->nLineSpacing;
     return (nHeight - nLineHeight) / (nLineHeight + ptTextData->nLineGap) + 1;
 }
 
@@ -743,7 +743,7 @@ static int __stdcall TEXTBOX_TruncateTextToWidth(int nWidth, Unicode* wszText)
     const int nLength = UNICODE_StrLen(wszText);
     while (i < nLength)
     {
-        if (D2Win_10122(wszText, i + 1) >= nWidth)
+        if (FONT_GetPartialTextWidth(wszText, i + 1) >= nWidth)
         {
             break;
         }
@@ -784,11 +784,11 @@ int __fastcall TEXTBOX_Draw(D2WinTextBoxStrc* pTextBox)
     D2Win_10127_SetFont(pTextBox->eFont);
 
     const int nTextX = pTextBox->controlHeader.nImageX + pTextBox->nTextInsetX;
-    int nY = D2Win_10125() + (pTextBox->controlHeader.nImageY - pTextBox->controlHeader.nHeight) + pTextBox->nTextInsetY;
+    int nY = FONT_GetFontHeight() + (pTextBox->controlHeader.nImageY - pTextBox->controlHeader.nHeight) + pTextBox->nTextInsetY;
 
     TEXTBOX_SetLineGapForFont(pTextBox->eFont);
 
-    const int nLineHeight = D2Win_10125() + pTextBox->nLineSpacing;
+    const int nLineHeight = FONT_GetFontHeight() + pTextBox->nLineSpacing;
     int nHeightLeft = pTextBox->controlHeader.nHeight - 2 * pTextBox->nTextInsetY;
     const int nBoxWidth = pTextBox->controlHeader.nWidth - 2 * pTextBox->nTextInsetX;
 
@@ -960,7 +960,7 @@ int __stdcall TEXTBOX_HandleMouseDown(SMSGHANDLER_PARAMS* pMsg)
         const int nY = pTextBox->controlHeader.nHeight - pTextBox->controlHeader.nImageY + gtMousePosition.y;
         D2Win_10127_SetFont(pTextBox->eFont);
         TEXTBOX_SetLineGapForFont(pTextBox->eFont);
-        pTextBox->nCurrentLine = pTextBox->nLine + (nY - pTextBox->nTextInsetY) / (D2Win_10125() + pTextBox->nLineSpacing);
+        pTextBox->nCurrentLine = pTextBox->nLine + (nY - pTextBox->nTextInsetY) / (FONT_GetFontHeight() + pTextBox->nLineSpacing);
         if (pTextBox->dwTextBoxFlags & 8)
         {
             pTextBox->nCurrentLine = D2_MIN(D2_MAX(pTextBox->nCurrentLine, 0), pTextBox->nNumLines - 1);
@@ -1358,7 +1358,7 @@ int __fastcall D2Win_10051(D2WinTextBoxStrc* ptTextData, const Unicode* wszText,
             nMaxWidth -= D2Win_10121_GetTextWidth(wszSpaces);
         }
 
-        if (D2Win_10122(pText, 0xFF) >= nMaxWidth)
+        if (FONT_GetPartialTextWidth(pText, 0xFF) >= nMaxWidth)
             return TEXTBOX_AddWrappedText(ptTextData, pText, nColor, nIndent);
     }
 
@@ -1513,7 +1513,7 @@ int __fastcall TEXTBOX_AddWrappedText(D2WinTextBoxStrc* pTextBox, const Unicode*
             pSpace = pChar;
 
         const int nNext = nSplit + 1;
-        if (D2Win_10122(wszText, nNext) >= nMaxWidth)
+        if (FONT_GetPartialTextWidth(wszText, nNext) >= nMaxWidth)
         {
             if (pSpace)
             {

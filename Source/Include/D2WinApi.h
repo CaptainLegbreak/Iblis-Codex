@@ -89,12 +89,12 @@ extern "C" void __fastcall BUTTON_SetIsPressed(D2WinButtonStrc* ptBtnData, int b
 void __fastcall BUTTON_SetCoordinates(D2WinButtonStrc* ptBtnData, int nX, int nY, int nWidth, int nHeight); // 0x00500A70
 extern "C" void __fastcall BUTTON_SetBaseFrame(D2WinButtonStrc* ptBtnData, int nValue); // 0x00500B20
 void __fastcall BUTTON_SetStringId(D2WinButtonStrc* pButton, int nStringId); // 0x00500BF0
-void __stdcall D2Win_10116(); // 0x005015F0
-int __stdcall D2Win_10125(); // 0x00501A40
-unsigned int __fastcall D2Win_10128(unsigned char nCharCode); // 0x00502550
+void __stdcall FONT_UnloadFonts(); // 0x005015F0
+int __stdcall FONT_GetFontHeight(); // 0x00501A40
+unsigned int __fastcall FONT_IsCharValid(unsigned char nCharCode); // 0x00502550
 void __fastcall D2Win_10134_DrawCellFile(D2CelFileStrc* pCell, int nX, int nY, int nAlign, int eDrawMode, int nShift); // 0x00502680
 int __fastcall D2Win_10127_SetFont(int nFontSize); // 0x00502EF0
-void __stdcall D2Win_10124(); // 0x00503000
+void __stdcall FONT_DrawQueuedFramedText(); // 0x00503000
 void __stdcall D2Win_10142_CompUnitDestroy(D2CompositeUnitStrc* pCompositeUnit, int bUnlink); // 0x005041B0
 int __fastcall D2Win_10143(D2CompositeUnitStrc* pCompositeUnit, int nMode); // 0x005042F0
 void __stdcall D2Win_10159(D2CelFileStrc* pSquelchCelFile, D2CelFileStrc* pSelectedCelFile); // 0x00504D30

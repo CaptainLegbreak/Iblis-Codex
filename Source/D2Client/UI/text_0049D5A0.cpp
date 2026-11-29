@@ -166,7 +166,7 @@ static int TEXT_UpdateScrollText(D2TextScrollStrc* pRec)
         {
             int nY = TEXT_CalcTextOffset(nLastPos + 0x400);
             int nSkip = nY - 0x5E;
-            int nHeight = D2Win_10125();
+            int nHeight = FONT_GetFontHeight();
             if (nSkip < nHeight)
             {
 

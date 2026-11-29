@@ -485,7 +485,7 @@ int __stdcall D2GFX_GammaCanBeControlled(); // 0x004F5260
 int __stdcall D2GFX_HardwareAcceleratedRenderMode(); // 0x004F6270
 int __stdcall D2GFX_SetGamma(int nGamma); // 0x004F5230
 int __stdcall D2GFX_StartDraw(int bClear, unsigned char nRed, unsigned char nGreen, unsigned char nBlue); // 0x004F60F0
-int __stdcall D2Win_10125(); // 0x00501A40
+int __stdcall FONT_GetFontHeight(); // 0x00501A40
 int __stdcall DATATBLS_CalculateMonsterStatsByLevel(int nMonsterId, int nGameType, int nDifficulty, int nLevel, short nFlags, D2MonStatsInitStrc* pMonStatsInit); // 0x006538A0
 int __stdcall DATATBLS_GetLevelThreshold(int nClass, int nLevel); // 0x00611800
 int __stdcall DATATBLS_GetMaxLevel(int nClass); // 0x00611830
@@ -767,7 +767,7 @@ void __stdcall D2Win_10179_UpdatePaletteFlash(); // 0x004FB0D0
 void __fastcall D2Win_10176_StartPaletteFlash(int bActive); // 0x004FB130
 void __fastcall sub_004FB480_SetActA(unsigned char nAct); // 0x004FB480
 void __fastcall sub_004FCF80_SetTextA(D2WinControlStrc* pControl, const char* szText); // 0x004FCF80
-void __fastcall D2Win_10200(D2SplittedTextStrc* pLines); // 0x005028A0
+void __fastcall FONT_FreeSplitText(D2SplittedTextStrc* pLines); // 0x005028A0
 void __fastcall D2SOUND_10034(int nValue); // 0x005148F0
 void __fastcall D2SOUNDSMP_SetMasterVolume(int nVolume); // 0x00515CE0
 void __fastcall D2SOUNDSMP_StopSound(D2SoundStrc* pSound); // 0x00515EE0
