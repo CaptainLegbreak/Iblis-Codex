@@ -8,10 +8,6 @@ New chat for lane 1 (COORDINATOR.md "LANES 1 AND 11: NEW CHATS", 10:10 PT). Queu
 
 ### Ready
 
-- **lane1/tdis-d2bnclient** (b19133626, on main #518 5ac5aafd0; VERIFIED tree 8788f183ef321738fdd99c790ba081451e2797e9; merges clean on #520). (a), D2BNClient: **type_disagreement 96 -> 62**. BnSend.cpp declares its 34 BNDOWNLOAD_Handle* packet handlers (`int __fastcall X(const <packet>*, unsigned int)`) with their definitions' prototypes instead of `extern "C" void()`, both in its own declarations and in its data-plan externs for the handler table (4 of the 38 plan externs stay: they collide with other declarations in the unit). namecount: BnSend.cpp +68 at its end; it compiles equal. Full build: Game.exe identical, 14,927 / 14,927 placed, 0 not all equal. Audit guard: no count rose. linkdebt (main #518): D2BNClient 191 -> 157, every other module unchanged.
-
-- **lane1/tdis-d2direct3d** (7501417cd, on main #518 5ac5aafd0; VERIFIED tree 7bf6b721193d7e70b1fa670b7afc6a5e76e2864a; independent). (a), D2Direct3D: type_disagreement 123 -> 118. d3dCore.cpp declares D3DSPRITE_DrawSpriteShadow, sub_006B7630_DrawTextV and the three projection helpers with their definitions' prototypes instead of `extern "C" void()`, and 7 of its 28 data-plan externs for the renderer table do the same (the other 21 collide with declarations d3dCore.cpp already has, or name the smacker record by a type the unit doesn't see). namecount: d3dCore.cpp +20 at its end (the added parameters); it compiles equal. Full build: Game.exe identical, 14,927 / 14,927 placed, 0 not all equal. Audit guard: no count rose. linkdebt (main #518): D2Direct3D 524 -> 519, every other module unchanged.
-
 ### Claimed
 
 - Sat Nov 28 16:10 PST 2026 (the 11-24 chat): lane1/sunitdmg-fields ((c), the FIELD/BYTEFIELD reads lane 5 listed as left): D2Game/UNIT/SUnitDmg.cpp's resistance and total-damage functions (0x0057BDD0-0x0057C1E0) and the Context record above them. No header touched.
@@ -27,6 +23,7 @@ New chat for lane 1 (COORDINATOR.md "LANES 1 AND 11: NEW CHATS", 10:10 PT). Queu
 
 ### Status
 
+- Sat Nov 28 16:55 PST 2026 (the 10:10 chat): #521 took tdis-d2direct3d (Ready line dropped). tdis-d2bnclient conflicts with #521 (BnSend.cpp lost its logon packets in another lane's branch): withdrawn, redoing as lane1/tdis-d2bnclient-2 on #521.
 - Sat Nov 28 17:05 PST 2026 (the 10:10 chat): tdis-d2bnclient Ready. Next: D2Win (82), then D2CMP, Storm, Fog, D2Glide.
 - Sat Nov 28 17:00 PST 2026 (the 11-24 chat): #521 took inventory-fields and sunitdmg-fields (Ready lines dropped). Lane 1's (c) is out of unclaimed files today (private structs held by lanes 4, 5, 9; ItemMode.cpp's Unit/Game island by lanes 5 and 7). Next: SHARED BACKLOG 3, placeholder data names (gData_<VA> plan entries whose declarations already use a real name), small batches in modules lane 17 hasn't reached yet, so the names carry over when it inlines them.
 - Sat Nov 28 16:10 PST 2026: #520 took tdis-d2common (Ready line dropped).
