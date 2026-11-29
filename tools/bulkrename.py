@@ -14,8 +14,9 @@ or `::`). A pair is renamed only when it is safe to do by token:
     files of the module (a declaration in a shared header or another module's file is left and listed);
   - no declaration of the new identifier anywhere carries another address;
   - neither side is a class member, constructor, destructor or operator;
-  - no file that would change is claimed by another lane (the Claimed sections of the board files, --board),
-    or matches a line of --skip (regular expressions on the path).
+  - no file that would change is claimed by another lane (the first Claimed section of each active lane's board
+    file, --board; a dated claim older than two hours has lapsed), or matches a line of --skip (regular expressions
+    on the path).
 
 The placeholder references (the definition's own name is still a placeholder, `sub_<VA>`, `gData_<VA>`, ...) and
 the renamed_definition ones (the name agrees; the definition is static or its name is not unique) are left for the
@@ -141,6 +142,21 @@ def rename_text(text, pairs):
 PATHISH = re.compile(r"(Source/[\w./*?-]+|[\w?-]+\.(?:cpp|CPP|c|h))")
 
 
+DATED = re.compile(r"(Mon|Tue|Wed|Thu|Fri|Sat|Sun) (\w{3}) +(\d+) (\d+):(\d+) (PST|PDT|UTC) (\d{4})")
+
+
+def lapsed(m, hours=2):
+    import datetime
+    try:
+        when = datetime.datetime.strptime("%s %s %s %s:%s" % (m.group(7), m.group(2), m.group(3), m.group(4), m.group(5)),
+                                          "%Y %b %d %H:%M")
+    except ValueError:
+        return False
+    off = {"PST": -8, "PDT": -7, "UTC": 0}[m.group(6)]
+    now = datetime.datetime.utcnow() + datetime.timedelta(hours=off)
+    return now - when > datetime.timedelta(hours=hours)
+
+
 def claimed_patterns(board, lane, active=None):
     """The files named in the first Claimed section of each other lane's board file (the current claims; older
     sections further down are a lane's record)."""
@@ -162,6 +178,16 @@ def claimed_patterns(board, lane, active=None):
                 continue
             if sec:
                 body.append(line)
+        # a claim lapses two hours after it was posted (the coordinator's rule, 13:55 PT): a dated bullet older than
+        # that is skipped with its sub-bullets
+        cur = []; keep_b = True
+        for l in body:
+            if re.match(r"- ", l):
+                m = DATED.search(l[:60])
+                keep_b = not (m and lapsed(m))
+            if keep_b:
+                cur.append(l)
+        body = cur
         # a Claimed section kept as a running log: only its lines that say what is claimed
         said = [l for l in body if re.search(r"\bclaim", l, re.I)] if len(body) > 12 else []
         for line in (said or body):
