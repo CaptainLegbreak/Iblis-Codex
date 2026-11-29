@@ -68,15 +68,7 @@ enum D2C_F41AiTacticsConstants
 
 extern unsigned int gdwBitMasks[]; // 0x006CE268
 
-struct D2GSPacketSrv27
-{
-    unsigned char nHeader;
-    unsigned char nUnitType;
-    D2PackedGuidStrc dwUnitGUID;
-    unsigned char nCount;
-    unsigned char pad0x07;
-    D2MessageStrc pMessages[8];
-};
+#include "D2GSPacketSrv27.h"
 
 struct UnkAiStrc1
 {
