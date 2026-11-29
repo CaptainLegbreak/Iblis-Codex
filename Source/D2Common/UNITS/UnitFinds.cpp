@@ -362,17 +362,6 @@ int __stdcall UNITFINDS_TestUnit(D2UnitStrc* unit,D2UnitFindArgStrc* args)
  return 1;
 }
 
-// calling-convention shim (not game code)
-int __stdcall sub_0065A710_Shim(UnitFindArgStrc* pArg, D2ActiveRoomStrc** ppRooms, int nRooms)
-{
-    int nCount = 0;
-    for (int i = 0; i < nRooms; ++i)
-    {
-        if (UNITFINDS_IsInRoomRange(ppRooms[i], pArg->nX, pArg->nY, pArg->nRange))
-            ++nCount;
-    }
-    return nCount;
-}
 
 // 0x0065AC70
 int __stdcall UNITFINDS_FindAllMatchingUnitsInNeighboredRooms(D2UnitFindDataStrc* pUnitFindData)
