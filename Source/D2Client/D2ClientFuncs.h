@@ -1441,3 +1441,4 @@ extern D2CelFileStrc* gpBuySellButton; // 0x007A287C
 extern int gnHoverTextState; // 0x007A2C78
 extern int gnPopUpTextMode; // 0x007A2D28
 extern int gnAutomapMode; // 0x007A5150
+D2BitBufferStrc* __cdecl MONSTER_GetQuestFlags(); // 0x004B32D0
