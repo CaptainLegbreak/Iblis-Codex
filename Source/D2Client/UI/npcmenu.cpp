@@ -658,7 +658,7 @@ static inline int NPC_GetUnitClassId(D2UnitStrc* pUnit)
     return pUnit ? pUnit->dwClassId : -1;
 }
 
-static D2MonStatsTxt* GetMonStatsTxtRecord(int nMonsterId)
+static inline D2MonStatsTxt* GetMonStatsTxtRecord(int nMonsterId)
 {
     if (nMonsterId >= 0 && nMonsterId < sgptDataTables->nMonStatsTxtRecordCount)
     {
@@ -799,7 +799,7 @@ void __stdcall NPCMENU_PickNpcChoice(D2NpcEntryStrc* pEntry)
     *pnSelected = 2;
 }
 
-static int CLIENT_IsStringUsed(unsigned short wString)
+static inline int CLIENT_IsStringUsed(unsigned short wString)
 {
     for (int i = 0; i < gtNpcMenu.tStringList.wCount; ++i)
     {
@@ -866,14 +866,19 @@ void __cdecl NPCMENU_ResetUsedStrings()
     gtNpcMenu.tStringList.wCount = 0;
 }
 
-// 0x004B1980
-void __fastcall NPCMENU_AddUsedString(unsigned short wStringId)
+static inline void NPCMENU_AppendUsedString(unsigned short wStringId)
 {
     if (gtNpcMenu.tStringList.wCount < 9)
     {
         gtNpcMenu.tStringList.awStrings[gtNpcMenu.tStringList.wCount] = wStringId;
         gtNpcMenu.tStringList.wCount++;
     }
+}
+
+// 0x004B1980
+void __fastcall NPCMENU_AddUsedString(unsigned short wStringId)
+{
+    NPCMENU_AppendUsedString(wStringId);
 }
 
 // 0x004B19A0
@@ -1305,14 +1310,14 @@ static inline D2UnitStrc* GetInteractNpc_Inline()
     return CUNIT_FindClientUnit(gtNpcMenu.nInteractNpcId, 1);
 }
 
-static int GetUnitIdOrNone(D2UnitStrc* pUnit)
+static inline int GetUnitIdOrNone(D2UnitStrc* pUnit)
 {
     if (!pUnit)
         return -1;
     return pUnit->dwUnitId;
 }
 
-static int GetClassIdOrNone(D2UnitStrc* pUnit)
+static inline int GetClassIdOrNone(D2UnitStrc* pUnit)
 {
     if (!pUnit)
         return -1;
@@ -1432,7 +1437,7 @@ void __stdcall NPCMENU_SendTradeRequest(int bAlternate, int nFlags)
 }
 
 // 0x004B2900
-void __cdecl NPCMENU_CloseWaitDialog()
+inline void __cdecl NPCMENU_CloseWaitDialog()
 {
     if (gtNpcMenu.pWaitDialog)
     {
@@ -2768,7 +2773,7 @@ int __cdecl NPCMENU_NpcMenuTalk()
     }
 
     TEXT_ShowNpcMessage(gtNpcMenu.bInteracting ? CUNIT_FindClientUnit(gtNpcMenu.nInteractNpcId, 1) : 0, gtNpcMenu.wGreetingString, 0);
-    NPCMENU_AddUsedString(gtNpcMenu.wGreetingString);
+    NPCMENU_AppendUsedString(gtNpcMenu.wGreetingString);
     if (gtNpcMenu.wMessageString == 0xFFFF)
     {
         gtNpcMenu.nMenuState = 0;
@@ -3771,7 +3776,7 @@ int __fastcall NPCMENU_NpcTextCallback(void* pContext, int nArg, int nValue)
         {
             gtNpcMenu.wLastString = gtNpcMenu.wMessageString;
             TEXT_ShowNpcMessage(gtNpcMenu.bInteracting ? CUNIT_FindClientUnit(gtNpcMenu.nInteractNpcId, 1) : 0, gtNpcMenu.wLastString, 1);
-            NPCMENU_AddUsedString(gtNpcMenu.wLastString);
+            NPCMENU_AppendUsedString(gtNpcMenu.wLastString);
             TEXT_SetTextCallback(NPCMENU_NpcTextCallback, 0);
             gtNpcMenu.wGreetingString = gtNpcMenu.wLastString;
             MSG_SendTwoDwords(0x31, gtNpcMenu.nInteractNpcId, gtNpcMenu.wLastString);

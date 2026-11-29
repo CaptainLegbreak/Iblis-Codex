@@ -811,6 +811,7 @@ int __cdecl INV_GetPanelX();
 int __cdecl INV_GetPanelY();
 
 int __fastcall INV_IsInNpcPanelRect(int nX, int nY); // 0x00486E10
+static int INV_IsInNpcPanelRectInline(int nX, int nY);
 
 void __stdcall sub_E05_Emit_00486E60(SMSGHANDLER_PARAMS* pMsg); // 0x00486E60
 
@@ -1047,6 +1048,7 @@ extern D2BodyClickFn gaBodyClick[]; // 0x00721E58
 static void __stdcall INV_DrawGridCells(D2InventoryGridInfoStrc* pGrid, int nX, int nY, unsigned char nWidth, unsigned char nHeight, int nColor); // 0x004839D0
 
 int __fastcall INV_IsInPlayerInvRect(int nX, int nY); // 0x00483AB0
+static int INV_IsInPlayerInvRectInline(int nX, int nY);
 
 static int INV_IsOverWeaponSwapTab(int nX, int nY); // 0x00486860
 
@@ -1805,7 +1807,7 @@ static void __stdcall INV_DrawGridCells(D2InventoryGridInfoStrc* pGrid, int nX, 
 }
 
 // 0x00483A70
-static void INV_DrawSlotFrame(D2InvCompGridStrc* pCompGrid, int nColor)
+static inline void INV_DrawSlotFrame(D2InvCompGridStrc* pCompGrid, int nColor)
 {
     if (nColor == 2)
     {
@@ -1830,7 +1832,7 @@ static int INV_IsInTradeOtherGrid(int nX, int nY)
 }
 
 // 0x00483B10
-static int INV_IsInTradeGrid(int nX, int nY)
+static inline int INV_IsInTradeGrid(int nX, int nY)
 {
     if (nX > gnGlobal_007BCA34 && nX < gnGlobal_007BCA38 && nY >= gnGlobal_007BCA3C && nY <= gnGlobal_007BCA40)
     {
@@ -3429,7 +3431,7 @@ void __cdecl INV_ToggleFlag()
 }
 
 // 0x00486AE0
-int __cdecl INV_GetPanelX()
+inline int __cdecl INV_GetPanelX()
 {
     if (!GAME_IsExpansion())
     {
@@ -3439,7 +3441,7 @@ int __cdecl INV_GetPanelX()
 }
 
 // 0x00486B00
-int __cdecl INV_GetPanelY()
+inline int __cdecl INV_GetPanelY()
 {
     if (!GAME_IsExpansion())
     {
@@ -3608,8 +3610,7 @@ int __cdecl sub_00486E00_Return0()
     return 0;
 }
 
-// 0x00486E10
-int __fastcall INV_IsInNpcPanelRect(int nX, int nY)
+static inline int INV_IsInNpcPanelRectInline(int nX, int nY)
 {
     if (nX < gnScreenWidth - gnPanelOffsetX - 0x12E || nX > gnScreenWidth - gnPanelOffsetX - 0x10E)
     {
@@ -3620,6 +3621,12 @@ int __fastcall INV_IsInNpcPanelRect(int nX, int nY)
         return 0;
     }
     return 1;
+}
+
+// 0x00486E10
+int __fastcall INV_IsInNpcPanelRect(int nX, int nY)
+{
+    return INV_IsInNpcPanelRectInline(nX, nY);
 }
 
 // 0x00486E60
@@ -3671,7 +3678,7 @@ void __stdcall INV_NpcPanelMouseMove(SMSGHANDLER_PARAMS* pMsg)
     D2InventoryStrc* pInventory = CUNIT_GetPlayerUnit()->pInventory;
     if (!AUTOMAP_IsCursorOverMiniPanelButton(pMsg))
     {
-        if (INV_IsInNpcPanelRect(nX, nY))
+        if (INV_IsInNpcPanelRectInline(nX, nY))
         {
             UI_SetUIVar(1, 1, 0);
             return;
@@ -3687,7 +3694,7 @@ void __stdcall INV_NpcPanelMouseMove(SMSGHANDLER_PARAMS* pMsg)
         }
     }
     GAME_ResetMouseButtons();
-    if (INV_IsInPlayerInvRect(nX, nY) && !AUTOMAP_IsCursorOverMiniPanelButton(pMsg))
+    if (INV_IsInPlayerInvRectInline(nX, nY) && !AUTOMAP_IsCursorOverMiniPanelButton(pMsg))
     {
         pMsg->lResult = 0;
         pMsg->bReturn = 1;
@@ -3982,7 +3989,7 @@ void __stdcall INV_UpdateInventoryHover(SMSGHANDLER_PARAMS* pMsg)
     gbHoverPlayerItem = 0;
 }
 
-static int UNITS_GetXPositionInline(D2UnitStrc* pUnit)
+static inline int UNITS_GetXPositionInline(D2UnitStrc* pUnit)
 {
     switch (pUnit->dwUnitType)
     {
@@ -3995,7 +4002,7 @@ static int UNITS_GetXPositionInline(D2UnitStrc* pUnit)
     return pUnit->pDynamicPath ? PATH_GetXPosition(pUnit->pDynamicPath) : 0;
 }
 
-static int UNITS_GetYPositionInline(D2UnitStrc* pUnit)
+static inline int UNITS_GetYPositionInline(D2UnitStrc* pUnit)
 {
     switch (pUnit->dwUnitType)
     {
@@ -4078,8 +4085,7 @@ static int __stdcall INV_ClickGridItem(D2UnitStrc* pPlayer, D2InventoryStrc* pIn
 }
 
 // 0x00487990
-// noinline: INV_TradeMouseMoveMsg (0x4894D0) calls INV_ResetHover (0x487990); the image calls it out of line, and without this the compiler expands it there.
-__declspec(noinline) void __cdecl INV_ResetHover()
+void __cdecl INV_ResetHover()
 {
     gnHoverTopX = -1;
     gnHoverTopY = -1;
@@ -4206,7 +4212,7 @@ void __cdecl INV_SetNpcStateTrade()
 
 
 // 0x00487BA0
-static void __stdcall INV_ForwardTradeClick(int nArg1, int nArg2, int nArg3, int nArg4, int nArg5, int nArg6, int nArg7)
+static inline void __stdcall INV_ForwardTradeClick(int nArg1, int nArg2, int nArg3, int nArg4, int nArg5, int nArg6, int nArg7)
 {
     if (!nArg2)
         return;
@@ -4218,7 +4224,7 @@ static void __stdcall INV_ForwardTradeClick(int nArg1, int nArg2, int nArg3, int
 }
 
 // 0x00487BE0
-int __cdecl INV_ResetNpcButtons()
+inline int __cdecl INV_ResetNpcButtons()
 {
     gaNpcButtons[0].bActive = 0;
     gaNpcButtons[1].bActive = 0;
@@ -4349,8 +4355,7 @@ static void INV_SetSellButton(int nButton)
 }
 
 // 0x00487EA0
-// noinline: the original calls this; without it the compiler expands it into 0x00487ED0.
-static __declspec(noinline) void INV_ClearButton(int nButton)
+static void INV_ClearButton(int nButton)
 {
     gaNpcButtons[nButton].nTextId = 0;
     gaNpcButtons[nButton].nMode = 1;
@@ -4365,7 +4370,7 @@ void __stdcall sub_00486BD0_Emit(D2UnitStrc* pItem, D2InventoryGridInfoStrc* pGr
 }
 
 // build: symbol ?UNITS_GetWeaponClass@* 0x00623C60
-static int UNITS_GetWeaponClass(D2UnitStrc* pUnit)
+static inline int UNITS_GetWeaponClass(D2UnitStrc* pUnit)
 {
     int nClassId = -1;
     if (pUnit)
@@ -4718,7 +4723,7 @@ int __cdecl INV_IsNpcShopState()
 }
 
 // 0x004888C0
-int __cdecl INV_CanUseCursor()
+inline int __cdecl INV_CanUseCursor()
 {
     if (gnInvPanelMode == 1 || gnInvPanelMode == 2 || gnInvPanelMode == 4 || gnInvPanelMode == 3)
     {
@@ -5016,7 +5021,7 @@ int __fastcall INV_ClickNpcPanel(SMSGHANDLER_PARAMS* pMsg)
     pMsg->bReturn = 1;
     pMsg->lResult = 0;
     SMsgBreakHandlerChain(pMsg);
-    if (INV_IsInNpcPanelRect(nX, nY))
+    if (INV_IsInNpcPanelRectInline(nX, nY))
     {
         gbPanelButtonDown = 1;
         pMsg->bReturn = 1;
@@ -5404,7 +5409,7 @@ void __stdcall INV_StashMouseMoveMsg(SMSGHANDLER_PARAMS* pMsg)
         const int nY = pMsg->nYpos;
         gnInvMouseX = nX;
         gnInvMouseY = nY;
-        if (INV_IsInPlayerInvRect(nX, nY) || INV_IsInStashRect(nX, nY))
+        if (INV_IsInPlayerInvRectInline(nX, nY) || INV_IsInStashRect(nX, nY))
         {
             INV_UpdateInventoryHover(pMsg);
             return;
@@ -8054,14 +8059,19 @@ LBL_DONE:
 }
 
 
-// 0x00483AB0
-int __fastcall INV_IsInPlayerInvRect(int nX, int nY)
+static inline int INV_IsInPlayerInvRectInline(int nX, int nY)
 {
     if (nX >= gtPlayerInvRect.nLeft && nX < gtPlayerInvRect.nRight && nY >= gtPlayerInvRect.nTop && nY <= gtPlayerInvRect.nBottom)
     {
         return 1;
     }
     return 0;
+}
+
+// 0x00483AB0
+int __fastcall INV_IsInPlayerInvRect(int nX, int nY)
+{
+    return INV_IsInPlayerInvRectInline(nX, nY);
 }
 
 #define MV(x) (x)
@@ -8758,7 +8768,7 @@ void __stdcall INV_StashButtonDownMsg(SMSGHANDLER_PARAMS* pMsg)
     const int nX = pMsg->nXpos;
     gnInvMouseX = nX;
     gnInvMouseY = nY;
-    if ((!HIREABLES_AreBeltRowsShown() || !AUTOMAP_IsCursorOverMiniPanelButton(pMsg)) && INV_IsInNpcPanelRect(nX, nY))
+    if ((!HIREABLES_AreBeltRowsShown() || !AUTOMAP_IsCursorOverMiniPanelButton(pMsg)) && INV_IsInNpcPanelRectInline(nX, nY))
     {
         gbPanelButtonDown = 1;
         pMsg->bReturn = 1;
