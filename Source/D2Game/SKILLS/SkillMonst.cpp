@@ -1107,7 +1107,7 @@ int __fastcall SKILLS_SrvDo092_QuickStrike(D2GameStrc* pGame, D2UnitStrc* pUnit,
     {
         if (pUnit && pUnit->dwUnitType == UNIT_MONSTER)
         {
-            nMissileId = D2Common_11050(pUnit, 1);
+            nMissileId = MONSTERS_GetModeMissile(pUnit, 1);
         }
 
         if (nMissileId < 0)

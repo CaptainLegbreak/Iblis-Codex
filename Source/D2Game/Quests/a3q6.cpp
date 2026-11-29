@@ -748,7 +748,7 @@ void __fastcall ACT3Q6_UpdateHellGatePortal(D2QuestDataStrc* pQuest, D2UnitStrc*
         if (nMode == 2) return;
         for (D2UnitStrc* pUnit = UNITS_GetRoom(pObject)->pUnitFirst; pUnit; pUnit = pUnit->ptRoomNext)
         {
-            if (UNITS_GetUnitTypeInline(pUnit) == 0 && (unsigned int)D2Common_10399(pUnit, pObject) < 18)
+            if (UNITS_GetUnitTypeInline(pUnit) == 0 && (unsigned int)UNITS_GetDistanceToOtherUnit(pUnit, pObject) < 18)
             {
                 if (nMode == 0)
                 {

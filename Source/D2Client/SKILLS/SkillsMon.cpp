@@ -253,7 +253,7 @@ int __fastcall SKILLSMON_ChargeFrames(D2UnitStrc* pUnit, int nSkillId, int nSkil
     }
 
     D2UnitStrc* pTarget = PATH_GetTargetUnit(pPath);
-    if (pTarget && D2Common_10399(pTarget, pUnit) <= 1)
+    if (pTarget && UNITS_GetDistanceToOtherUnit(pTarget, pUnit) <= 1)
     {
         SKILLS_SetFlags(pSkill, 0);
         pUnit->dwFrameCountPrecise = pSkillsTxtRecord->dwParam[0] << 8;
@@ -1326,7 +1326,7 @@ int __fastcall SKILLSMON_StartStateList(D2UnitStrc* pUnit, int nSkillId, int nAr
 
     UNITS_SetAnimationFrame(pUnit, pSkillsTxtRecord->nSeqInput - 1);
     pUnit->dwFrameCountPrecise = 0x800;
-    D2COMMON_10476(pStatList, 7);
+    STATLIST_SetListExpireFrame(pStatList, 7);
     return 1;
 }
 

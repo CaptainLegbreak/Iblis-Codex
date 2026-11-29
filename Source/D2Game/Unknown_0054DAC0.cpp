@@ -355,7 +355,7 @@ static D2UnitStrc* __stdcall MONSTERREGION_SpawnGroupAtPoint(D2GameStrc* pGame, 
     if (!nMinGrp || !nMaxGrp || nMaxGrp < nMinGrp)
         return 0;
 
-    D2RoomCoordListStrc* pCoordList = D2Common_10096(pRoom, nX, nY);
+    D2RoomCoordListStrc* pCoordList = DUNGEON_GetRoomCoordListAtSubtile(pRoom, nX, nY);
     if (!pCoordList)
         return 0;
 
@@ -671,7 +671,7 @@ D2UnitStrc* __fastcall D2GAME_SpawnPresetMonster(D2GameStrc* pGame, D2ActiveRoom
             return 0;
         }
 
-        nMonsterId = MONSTERREGION_GetFallenVariantForLevel(nLevelId, D2Common_11063(pRoom, SKILLDESC_ValidateMonsterId(nMonsterId)));
+        nMonsterId = MONSTERREGION_GetFallenVariantForLevel(nLevelId, MONSTERS_GetMonsterIdForLevel(pRoom, SKILLDESC_ValidateMonsterId(nMonsterId)));
 
         int nFlags = 0;
         D2MonStatsTxt* pMonStatsTxtRecord = DATATBLS_GetMonStatsTxtRecord(nMonsterId);
@@ -713,7 +713,7 @@ D2UnitStrc* __fastcall D2GAME_SpawnPresetMonster(D2GameStrc* pGame, D2ActiveRoom
             break;
         }
 
-        nMonsterId = D2Common_11063(pRoom, SKILLDESC_ValidateMonsterId(nMonsterId));
+        nMonsterId = MONSTERS_GetMonsterIdForLevel(pRoom, SKILLDESC_ValidateMonsterId(nMonsterId));
         MONSTERREGION_SpawnGroupAtPoint(pGame, pRoom, nMonsterId, nX, nY);
         break;
     }

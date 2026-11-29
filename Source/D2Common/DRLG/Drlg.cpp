@@ -352,7 +352,7 @@ void __fastcall DATATBLS_UnloadShrinesTxt()
 }
 
 // 0x00641530
-int __stdcall D2Common_10399(D2UnitStrc* a,D2UnitStrc* b)
+int __stdcall UNITS_GetDistanceToOtherUnit(D2UnitStrc* a,D2UnitStrc* b)
 {
  const int rawX=CLIENTS_GetUnitXInline(b)-CLIENTS_GetUnitXInline(a);
  int dx=rawX>=0 ? rawX : -rawX;

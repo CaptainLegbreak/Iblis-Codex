@@ -1276,7 +1276,7 @@ void __stdcall DUNGEON_GetTombStoneTileCoords(D2ActiveRoomStrc* pRoom, D2CoordSt
 }
 
 // 0x0061AD30
-D2RoomCoordListStrc* __stdcall D2Common_10096(D2ActiveRoomStrc* pRoom, int nX, int nY)
+D2RoomCoordListStrc* __stdcall DUNGEON_GetRoomCoordListAtSubtile(D2ActiveRoomStrc* pRoom, int nX, int nY)
 {
     return DRLGLOGIC_GetRoomCoordListAtSubtile(pRoom->pDrlgRoom, nX, nY);
 }

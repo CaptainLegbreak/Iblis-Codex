@@ -683,7 +683,7 @@ static BOOL PATH_CheckPathDone(D2DynamicPathStrc* pDynamicPath)
         return TRUE;
     }
 
-    const int nDistance = D2Common_10399(pTargetUnit, pUnit);
+    const int nDistance = UNITS_GetDistanceToOtherUnit(pTargetUnit, pUnit);
     if (nDistance <= pDynamicPath->nStepNum)
     {
         return FALSE;
@@ -750,7 +750,7 @@ int __stdcall PATH_IsAtTarget(D2UnitStrc* pUnit)
         return 1;
     }
 
-    if (pDynamicPath->hTarget && D2Common_10399(pDynamicPath->hTarget, pUnit) <= pDynamicPath->nStepNum)
+    if (pDynamicPath->hTarget && UNITS_GetDistanceToOtherUnit(pDynamicPath->hTarget, pUnit) <= pDynamicPath->nStepNum)
     {
         return 1;
     }

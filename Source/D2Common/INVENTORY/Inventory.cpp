@@ -3729,7 +3729,7 @@ inline D2MonStatsTxt* MONSTERS_GetMonStatsTxtRecordFromUnit(D2UnitStrc* pUnit)
 }
 
 // 0x0063E6B0
-int __stdcall D2Common_11050(D2UnitStrc* pUnit, int a2)
+int __stdcall MONSTERS_GetModeMissile(D2UnitStrc* pUnit, int a2)
 {
     if (a2)
     {
