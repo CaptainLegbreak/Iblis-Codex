@@ -296,8 +296,6 @@ struct D2StormArray408Strc;
 
 struct D2CriticalSectionStrc;
 
-struct D2CmpPoolStrc;
-
 class WardenModule;
 
 
@@ -318,9 +316,9 @@ struct D2TSLinkStrc
     unsigned int nNext;
 };
 
-extern D2CmpPoolStrc gCmpPool; // 0x0088CAE0
+extern D2LRUCacheStrc gCmpPool; // 0x0088CAE0
 
-extern D2CmpPoolStrc gCmpTilePool; // 0x0088DB20
+extern D2LRUCacheStrc gCmpTilePool; // 0x0088DB20
 
 extern D2CmpTileCacheStrc gCmpTileCache; // 0x0089DB60
 
@@ -328,7 +326,7 @@ extern "C" void* __cdecl memset(void* pDst, int nValue, size_t nSize); // 0x0068
 typedef void(__fastcall* CELFILECELLOPFN)(D2CelStrc* pCel, int nArg);
 extern CELFILECELLOPFN gpfnCelFileCellOp[]; // 0x006E3698
 
-void __fastcall D2CMPTileCacheReleaseTile(void* pEntry); // 0x005FDE50
+void __fastcall D2CMPTileCacheReleaseTile(D2LRUNodeStrc* pNode); // 0x005FDE50
 
 void __cdecl D2CMPDestroyTileHeaders(); // 0x006006B0
 
@@ -346,7 +344,7 @@ struct D2CmpCacheBlockOwnerStrc
     char unk0x00[0x54];
     int nBlockUsed;
     char unk0x58[4];
-    void* pBlock;
+    D2LRUNodeStrc* pBlock;
 };
 
 extern const char* gszCmpCompressedExtension; // 0x00741F00
@@ -1433,13 +1431,6 @@ typedef int (__stdcall* D2FarProcFn)();
 
 extern "C" __declspec(dllimport) int __stdcall IsBadCodePtr(D2FarProcFn lpfn); // 0x006CC34C
 
-struct D2CmpPoolEntryStrc
-{
-    int unk0x00;
-    int unk0x04;
-    D2CmpTileStrc* pTile;
-};
-
 typedef void (__fastcall* D2TileFreeCallbackFn)(D2CmpTileStrc* pTile);
 
 struct D2TileLibraryStrc
@@ -1451,10 +1442,6 @@ struct D2TileLibraryStrc
 
 
 D2TileFreeCallbackFn gpfnTileFreeCallback; // 0x0088CB1C
-
-void __fastcall LRUCacheTouch(D2CmpPoolStrc* pPool, D2LRUNodeStrc* pNode); // 0x00609380
-
-D2LRUNodeStrc* __fastcall LRUCacheAlloc(D2CmpPoolStrc* pPool, unsigned int nSize, D2TileLibraryEntryStrc* pOwner); // 0x00609420
 
 void __stdcall TileNormalizeSubTiles(D2TileLibraryEntryStrc* pEntry); // 0x0060A4C0
 
@@ -1719,9 +1706,9 @@ int __fastcall DATATBLS_CallFree(void* pMemory)
 
 
 // 0x005FDE50
-void __fastcall D2CMPTileCacheReleaseTile(void* pEntry)
+void __fastcall D2CMPTileCacheReleaseTile(D2LRUNodeStrc* pNode)
 {
-    D2CmpTileStrc* pTile = ((D2CmpPoolEntryStrc*)pEntry)->pTile;
+    D2CmpTileStrc* pTile = (D2CmpTileStrc*)pNode->pOwner;
     if (gpfnTileFreeCallback)
     {
         D2_ASSERT(!IsBadCodePtr((D2FarProcFn)gpfnTileFreeCallback), 0xB4);

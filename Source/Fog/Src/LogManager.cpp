@@ -60,13 +60,9 @@ extern "C" int __cdecl sscanf(const char* szSource, const char* szFormat, ...); 
 
 extern "C" __declspec(dllimport) long __stdcall SHGetFolderPathA(void* hWnd, int nFolder, void* hToken, unsigned long dwFlags, char* szPath); // 0x006CC43C
 
-int __fastcall ERRORMANAGER_AppendBackslash(char* szPath, unsigned int nSize); // 0x00406B20
-
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(void); // 0x006CC260
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds); // 0x006CC258
-
-extern int gbLogInitialized; // 0x0075D2EC
 
 
 
@@ -251,10 +247,6 @@ void __fastcall LOGMANAGER_WriteStartupBanner(_iobuf* pFile)
         gLogStartTime_0075D288.wMinute, gLogStartTime_0075D288.wSecond, gLogStartTime_0075D288.wMilliseconds);
     fprintf(pFile, "---------------------------------------------------------------\n");
 }
-
-extern int ganLogNewFile[20]; // 0x0075D298
-
-extern char gaszLogFilePaths[20][0x104]; // 0x0075D340
 
 // 0x0040EB90
 unsigned int __fastcall LOGMANAGER_GetLogFilePaths(char** apszFiles, unsigned int nCount)
@@ -448,12 +440,6 @@ LogManager::Message::Message()
 LogManager::Message::~Message()
 {
 }
-
-extern void* ghLogThread; // 0x0075D2E8
-
-extern int gbLogThreadStop; // 0x0075E830
-
-extern unsigned long gnLogThreadId; // 0x0075E834
 
 // 0x0040FFD0
 void __cdecl LOGMANAGER_ShutdownLogSystem()

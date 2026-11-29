@@ -180,9 +180,9 @@ struct D2SkillCalcStrc
     int nSkillLevel;
 };
 
-void* __fastcall sub_0040B430(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
+void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
 
-void __fastcall sub_0040B480(D2PoolSystemStrc* pMemPool, void* pMemory, const char* szFile, int nLine, int n0); // 0x0040B480
+int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char* szFile, int nLine, int n0); // 0x0040B480
 
 D2PoolSystemStrc* __fastcall GFXUTIL_GetNextRosterInfo(D2UnitStrc* pUnit); // 0x004DC0B0
 
@@ -341,31 +341,6 @@ static int __stdcall SKILLS_GetKickDamage(D2UnitStrc* pUnit, int bMin);
 
 // build: symbol ?SKILLS_ScaleUpDirection@* 0x004C5390
 void __fastcall SKILLS_ScaleUpDirection(int* pX, int* pY); // 0x004C5390
-
-// 0x00643340
-void __stdcall DUNGEON_ClientTileDrawPositionToGameCoords(int nX, int nY, int* pX, int* pY)
-{
-    *pX = 2 * nY + nX;
-    *pY = 2 * nY - nX;
-
-    if (*pX < 0)
-    {
-        *pX = *pX / 160 - 1;
-    }
-    else
-    {
-        *pX /= 160;
-    }
-
-    if (*pY < 0)
-    {
-        *pY = *pY / 160 - 1;
-    }
-    else
-    {
-        *pY /= 160;
-    }
-}
 
 // 0x00643400
 void __stdcall DUNGEON_ClientSubileDrawPositionToGameCoords(int nX, int nY, int* pX, int* pY)
@@ -736,7 +711,7 @@ int __stdcall SKILLS_GetRange(D2SkillStrc* pSkill)
 // 0x006438B0
 D2SkillListStrc* __stdcall SKILLS_AllocSkillList(D2PoolSystemStrc* pMemPool)
 {
-    D2SkillListStrc* pSkillList = (D2SkillListStrc*)sub_0040B430(pMemPool, sizeof(D2SkillListStrc), ".\\SKILLS\\Skills.cpp", 895, 0);
+    D2SkillListStrc* pSkillList = (D2SkillListStrc*)FOG_AllocPool(pMemPool, sizeof(D2SkillListStrc), ".\\SKILLS\\Skills.cpp", 895, 0);
     memset(pSkillList, 0x00, sizeof(D2SkillListStrc));
     pSkillList->pMemPool = pMemPool;
     return pSkillList;
@@ -851,11 +826,11 @@ void __stdcall SKILLS_FreeSkillList(D2UnitStrc* pUnit)
             while (pSkill)
             {
                 D2SkillStrc* pNextSkill = pSkill->pNextSkill;
-                sub_0040B480(GFXUTIL_GetNextRosterInfo(pUnit), pSkill, ".\\SKILLS\\Skills.cpp", 1285, 0);
+                FOG_FreePool(GFXUTIL_GetNextRosterInfo(pUnit), pSkill, ".\\SKILLS\\Skills.cpp", 1285, 0);
                 pSkill = pNextSkill;
             }
 
-            sub_0040B480(pUnit->pMemoryPool, pSkillList, ".\\SKILLS\\Skills.cpp", 1288, 0);
+            FOG_FreePool(pUnit->pMemoryPool, pSkillList, ".\\SKILLS\\Skills.cpp", 1288, 0);
             pUnit->pSkills = 0;
         }
     }
@@ -3814,7 +3789,7 @@ D2SkillStrc* __stdcall SKILLS_AddSkill(D2UnitStrc* pUnit, int nSkillId)
             return 0;
         }
 
-        pSkill = (D2SkillStrc*)sub_0040B430(pSkillList->pMemPool, sizeof(D2SkillStrc), ".\\SKILLS\\Skills.cpp", 1337, 0);
+        pSkill = (D2SkillStrc*)FOG_AllocPool(pSkillList->pMemPool, sizeof(D2SkillStrc), ".\\SKILLS\\Skills.cpp", 1337, 0);
         memset(pSkill, 0x00, sizeof(D2SkillStrc));
         pSkill->pSkillsTxt = pSkillsTxtRecord;
 

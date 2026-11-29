@@ -33,12 +33,10 @@ extern "C" __declspec(dllimport) void* __stdcall CreateFileW(const wchar_t* szFi
 extern "C" __declspec(dllimport) int __stdcall SetEvent(void* hEvent); // 0x006CC130
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void* hHandle, unsigned long dwMilliseconds); // 0x006CC230
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* hObject); // 0x006CC134
-bool __cdecl ERRORMANAGER_LoadDbgHelp(); // 0x00401B00
 extern bool gbMiniDumpEnabled; // 0x0098A6B1
 extern D2CriticalSectionStrc gtDbgHelpRequestLock; // 0x0098A6C4
 extern void* ghDbgHelpWorkEvent; // 0x0098A6C0
 extern void* ghDbgHelpDoneEvent; // 0x0098A6BC
-extern D2MiniDumpRequestStrc* gpMiniDumpRequest; // 0x0098A6E4
 
 struct D2CrashGuidStrc
 {
@@ -87,7 +85,6 @@ extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(D2Crit
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(D2CriticalSectionStrc* pLock); // 0x006CC1FC
 extern "C" __declspec(dllimport) void* __stdcall CreateEventW(void* pAttributes, int bManualReset, int bInitialState, const wchar_t* szName); // 0x006CC2A4
 extern "C" __declspec(dllimport) void* __stdcall CreateThread(void* pAttributes, unsigned long nStackSize, unsigned long (__stdcall* pfnStart)(void* pParam), void* pParam, unsigned long dwFlags, unsigned long* pThreadId); // 0x006CC250
-unsigned long __stdcall LOGMANAGER_DbgHelpThreadProc(void* pParam); // 0x004027C0
 void __stdcall sub_M127_EmitSink(D2CrashGuidStrc* pGuid);
 extern D2CriticalSectionStrc gtSymbolLock; // 0x0098A6F0
 
@@ -131,8 +128,6 @@ extern void* gpCrashContext; // 0x00992B14
 
 extern "C" size_t __cdecl strlen(const char* szString);
 extern char gszTextBuffer[0x400]; // 0x0098A280
-bool __stdcall ERRORMANAGER_FileExistsUtf8(const char* szPath); // 0x00404330
-bool __fastcall ERRORMANAGER_CreateProcessUtf8(const char* szApplicationName, const char* szCommandLine); // 0x00404210
 static size_t __stdcall ERRORMANAGER_StrlCat(const char* szSource, char* szDest, size_t nSize); // 0x00404150
 
 struct D2CvRsdsStrc

@@ -130,7 +130,7 @@ void __fastcall DDSMACK_DecodeSmacker(const char* szFile, D2SmackRecordStrc* pRe
 
         for (int i = 0; i < 256; ++i)
         {
-            gabDDrawSmackRemap[i] = GetClosestColor((const unsigned char*)gatGamePalette, 256, aPalette[i].peRed, aPalette[i].peGreen, aPalette[i].peBlue);
+            gabDDrawSmackRemap[i] = GetClosestColor(&gatGamePalette[0].peRed, 256, aPalette[i].peRed, aPalette[i].peGreen, aPalette[i].peBlue);
         }
         return;
     }

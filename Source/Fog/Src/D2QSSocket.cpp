@@ -49,17 +49,12 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMillisecon
 extern "C" __declspec(dllimport) int __stdcall SetEvent(void* hEvent); // 0x006CC130
 extern "C" __declspec(dllimport) int __stdcall IsBadCodePtr(void* lpfn); // 0x006CC34C
 
-void __fastcall FOG_SOCKET_Destroy(FSafeSock* pSafeSock); // 0x0040DBD0
 unsigned int __fastcall FOG_SOCKET_Receive(FSafeSock* pSafeSock, unsigned char* pData, unsigned int nLength); // 0x0040DC60
-int __fastcall FOG_SOCKET_Select(FSafeSock* pSafeSock); // 0x0040DDF0
 void __fastcall FOG_SOCKET_GetError(FSafeSock* pSafeSock, int* pnError, int* pnStatus); // 0x0040E0B0
 FSafeSock* __fastcall FOG_SOCKET_Connect(void* pSocket, int nPort, void (__stdcall* pfnCallback)(void*), void* pContext, void* pAddress); // 0x0040E230
 
 struct D2PacketHeaderStrc { unsigned char id, command; unsigned short size; };
 
-void __fastcall FOG_SOCKET_Lock(FSafeSock* pSafeSock); // 0x0040DDD0
-void __fastcall FOG_SOCKET_Unlock(FSafeSock* pSafeSock); // 0x0040DDE0
-int __fastcall FOG_SOCKET_SendNoLock(FSafeSock* pSafeSock, char* pBuffer, int nBufferLength); // 0x0040DD80
 int __fastcall D2QSQUEUE_Pop(void* pQueue, void* pDest, unsigned short nMaxLength); // 0x006C2090
 extern "C" int __stdcall send(unsigned int nSocket, const char* pBuffer, int nLength, int nFlags); // 0x006B017A
 extern "C" int __stdcall WSAGetLastError(); // 0x006B0168

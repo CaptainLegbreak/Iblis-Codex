@@ -1381,10 +1381,7 @@ void __fastcall DRLGROOMTILE_FreeRoom(D2DrlgRoomStrc* pDrlgRoom, int bKeepRoom)
     }
 }
 
-struct D2LvlTypesTxt
-{
-    char szFile[32][60];
-};
+#include "D2LvlTypesTxt.h"
 
 // 0x0066F240
 void __fastcall DRLGROOMTILE_LoadDT1FilesForRoom(D2DrlgRoomStrc* pDrlgRoom)

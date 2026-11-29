@@ -8,13 +8,13 @@ extern "C" void _ReadWriteBarrier(void);
 extern D2DataTablesStrc sgtDataTables; // 0x0096BC30
 extern D2DataTablesStrc* sgptDataTables; // 0x00744304
 
-int __stdcall FOG_GetLinkIndex(D2TxtLinkStrc* pLinker, unsigned int dwCode, int bLogError); // 0x006BD130
+extern "C" int __stdcall FOG_GetLinkIndexByCode(D2TxtLinkStrc* pLink, unsigned int nCode, int bLogError); // 0x006BD130
 int __fastcall DATATBLS_AppendMemoryBuffer(char** ppCodes, int* pSize, int* pSizeEx, void* pBuffer, int nBufferSize); // 0x006118B0
 int __fastcall DATATBLS_MapMissilesTxtKeywordToNumber(char* szKey); // 0x00661800
 int __fastcall DATATBLS_MissileLinkerResolveKeyword(char* szText, int* a2, int a3, int nKeywordNumber); // 0x00661880
 int __stdcall DATATBLS_CompileExpression(const char* szFormulaString, char* pOutBuffer, int nOutBufferSize, int (__fastcall* pfnKeywordToNumber)(char*), int (__cdecl* pfnGetParameterCount)(), int (__fastcall* pfnLinkParse)(char*, int*, int, int)); // 0x006C1AE0
 static int __stdcall DATATBLS_ClampMissileField(D2BinFieldStrc* pFields, int nMissileId, int nOffset, int nType, int nMin, int nMax); // 0x00661A30
-int __stdcall FOG_GetRowFromTxt(D2TxtLinkStrc* pLinker, const char* szText, int nColumn); // 0x006BD3C0
+int __stdcall FOG_GetLinkIndex(D2TxtLinkStrc* pLink, const char* szText, int bLogError); // 0x006BD3C0
 int __stdcall SStrCmpI(const char* szString1, const char* szString2, unsigned int nMaxChars); // 0x00413590
 D2TxtLinkStrc* __stdcall FOG_AllocLinker(const char* szFile, int nLine);                                    // 0x006BD040
 
@@ -272,7 +272,7 @@ int __fastcall DATATBLS_MissileLinkerResolveKeyword(char* szText, int* a2, int a
         {
             if (sgtDataTables.pSkillCodeLinker)
             {
-                const int nRow = FOG_GetRowFromTxt(sgtDataTables.pSkillCodeLinker, szText, 0);
+                const int nRow = FOG_GetLinkIndex(sgtDataTables.pSkillCodeLinker, szText, 0);
                 if (nRow >= 0)
                 {
                     *a2 = 1;
@@ -280,7 +280,7 @@ int __fastcall DATATBLS_MissileLinkerResolveKeyword(char* szText, int* a2, int a
                 }
 
                 DATATBLS_TextToLinkCode(szText, szCode);
-                const int nIndex = FOG_GetLinkIndex(sgtDataTables.pSkillCalcLinker, *(unsigned int*)szCode, 1);
+                const int nIndex = FOG_GetLinkIndexByCode(sgtDataTables.pSkillCalcLinker, *(unsigned int*)szCode, 1);
                 *a2 = 0;
                 return nIndex;
             }
@@ -289,7 +289,7 @@ int __fastcall DATATBLS_MissileLinkerResolveKeyword(char* szText, int* a2, int a
         {
             if (sgtDataTables.pMissilesLinker)
             {
-                const int nRow = FOG_GetRowFromTxt(sgtDataTables.pMissilesLinker, szText, 0);
+                const int nRow = FOG_GetLinkIndex(sgtDataTables.pMissilesLinker, szText, 0);
                 if (nRow >= 0)
                 {
                     *a2 = 1;
@@ -298,14 +298,14 @@ int __fastcall DATATBLS_MissileLinkerResolveKeyword(char* szText, int* a2, int a
             }
 
             DATATBLS_TextToLinkCode(szText, szCode);
-            const int nIndex = FOG_GetLinkIndex(sgtDataTables.pMissileCalcLinker, *(unsigned int*)szCode, 1);
+            const int nIndex = FOG_GetLinkIndexByCode(sgtDataTables.pMissileCalcLinker, *(unsigned int*)szCode, 1);
             *a2 = 0;
             return nIndex;
         }
     }
 
     DATATBLS_TextToLinkCode(szText, szCode);
-    const int nIndex = FOG_GetLinkIndex(sgtDataTables.pMissileCalcLinker, *(unsigned int*)szCode, 1);
+    const int nIndex = FOG_GetLinkIndexByCode(sgtDataTables.pMissileCalcLinker, *(unsigned int*)szCode, 1);
     *a2 = 0;
     return nIndex;
 }
@@ -591,7 +591,7 @@ void __fastcall DATATBLS_LoadMissilesTxt(void* hArchive)
     DATATBLS_GetBinFileHandle(hArchive, gszMissCodeName, &sgtDataTables.pMissCode, &sgtDataTables.nMissCodeSize, &sgtDataTables.nMissCodeSizeEx);
 }
 
-void __fastcall sub_0040B480(void* pMemPool, void* pMemory, const char* szFile, int nLine, int n0);             // 0x0040B480
+int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char* szFile, int nLine, int n0); // 0x0040B480
 void __stdcall DATATBLS_UnloadBin(void* pBinFile);                                                               // 0x006125C0
 #include "FogApi2.h"
 // 0x00663210
@@ -599,7 +599,7 @@ void __fastcall DATATBLS_UnloadMissilesTxt()
 {
     if (sgtDataTables.pMissCode)
     {
-        sub_0040B480(0, sgtDataTables.pMissCode, ".\\DATATBLS\\MissileTbls.cpp", 414, 0);
+        FOG_FreePool(0, sgtDataTables.pMissCode, ".\\DATATBLS\\MissileTbls.cpp", 414, 0);
         sgtDataTables.pMissCode = 0;
     }
     sgtDataTables.nMissCodeSize = 0;

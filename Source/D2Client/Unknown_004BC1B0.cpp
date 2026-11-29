@@ -37,7 +37,7 @@ int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
 
-int __fastcall sub_004B9A00(int nSoundId, int nArg1, int nArg2, int nArg3, int nArg4); // 0x004B9A00
+int __fastcall SOUNDINST_PlaySound(int nSoundId, int nArg1, int nArg2, int nArg3, int nArg4); // 0x004B9A00
 
 extern "C" const char gszEmptyAssertText; // 0x006CC837
 
@@ -552,7 +552,7 @@ int ListBoxImplementation::MsgSlot07(SMSGHANDLER_PARAMS* pMsg)
     if (nSelectedIndex > 0)
     {
         --nSelectedIndex;
-        sub_004B9A00(1, 0, 0, 0, 0);
+        SOUNDINST_PlaySound(1, 0, 0, 0, 0);
         if (nSelectedIndex < f_180730)
             f_180730 = nSelectedIndex;
         if (nSelectedIndex >= f_180730 + f_18074E)
@@ -574,7 +574,7 @@ int ListBoxImplementation::MsgSlot08(SMSGHANDLER_PARAMS* pMsg)
     if (nSelectedIndex < nEntryCount - 1)
     {
         ++nSelectedIndex;
-        sub_004B9A00(1, 0, 0, 0, 0);
+        SOUNDINST_PlaySound(1, 0, 0, 0, 0);
         if (nSelectedIndex < f_180730)
             f_180730 = nSelectedIndex;
         if (nSelectedIndex >= f_180730 + f_18074E)
@@ -970,7 +970,7 @@ int ListBoxView::ClickScrollTrack(SMSGHANDLER_PARAMS* pMsg)
             }
 
             nTopIndex = nSelectedIndex;
-            sub_004B9A00(1, 0, 0, 0, 0);
+            SOUNDINST_PlaySound(1, 0, 0, 0, 0);
             sub_004BE8D0_Refresh();
             return 1;
         }

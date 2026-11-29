@@ -8794,11 +8794,6 @@
      "name": "?CHARSEL_SetFlagBit2@@YIXH@Z"
     },
     {
-     "va": "0x00446890",
-     "length": 88,
-     "name": "?CHARSEL_SendChatLine@@YGHH@Z"
-    },
-    {
      "va": "0x006CA940",
      "length": 17
     }
@@ -10579,6 +10574,11 @@
      "name": "?SKILLS_Return0@@YGHH@Z"
     },
     {
+     "va": "0x00446890",
+     "length": 88,
+     "name": "?CHARSEL_SendChatLine@@YGHH@Z"
+    },
+    {
      "va": "0x004468F0",
      "length": 91,
      "name": "?COMCALLBACK_SendChatLine@@YGHH@Z"
@@ -10884,6 +10884,11 @@
      "va": "0x004497D0",
      "length": 27,
      "name": "?COMCALLBACK_HexToNibble@@YIHD@Z"
+    },
+    {
+     "va": "0x004497F0",
+     "length": 65,
+     "name": "CHATDLG_MixChar"
     },
     {
      "va": "0x00449840",
@@ -12403,11 +12408,6 @@
      "va": "0x00445DF0",
      "length": 502,
      "name": "?CHATDLG_CreateJoinScreen@@YAXXZ"
-    },
-    {
-     "va": "0x004497F0",
-     "length": 65,
-     "name": "CHATDLG_MixChar"
     }
    ]
   },
@@ -46084,12 +46084,12 @@
     {
      "va": "0x00573540",
      "length": 34,
-     "name": "@MONSTER_CheckSummonerFlag@8"
+     "name": "?MONSTER_CheckSummonerFlag@@YIHPAUD2UnitStrc@@H@Z"
     },
     {
      "va": "0x00573570",
      "length": 43,
-     "name": "@MONSTER_ToggleSummonerFlag@12"
+     "name": "?MONSTER_ToggleSummonerFlag@@YIXPAUD2UnitStrc@@HH@Z"
     },
     {
      "va": "0x005735A0",
@@ -53993,7 +53993,7 @@
     {
      "va": "0x005EDC40",
      "length": 3,
-     "name": "sub_005EDC40_Nop"
+     "name": "AITHINK_InitializeNpcBarb"
     },
     {
      "va": "0x005EDC50",
@@ -54021,7 +54021,7 @@
     {
      "va": "0x005EE5C0",
      "length": 3,
-     "name": "sub_005EE5C0_Nop"
+     "name": "AITHINK_InitializeNihlathak"
     },
     {
      "va": "0x005EE5D0",
@@ -54072,7 +54072,7 @@
     {
      "va": "0x005EF310",
      "length": 3,
-     "name": "sub_005EF310_Nop"
+     "name": "AITHINK_InitializeBaalThrone"
     },
     {
      "va": "0x005EF320",
@@ -62179,21 +62179,6 @@
      "va": "0x0061B130",
      "length": 49,
      "name": "D2Common_10095"
-    },
-    {
-     "va": "0x00653ED0",
-     "length": 52,
-     "name": "?DATATBLS_RollRandomUniquePrefixString@@YIPBUUnicode@@PAUD2UnitStrc@@@Z"
-    },
-    {
-     "va": "0x00653F10",
-     "length": 52,
-     "name": "?DATATBLS_RollRandomUniqueSuffixString@@YIPBUUnicode@@PAUD2UnitStrc@@@Z"
-    },
-    {
-     "va": "0x00653F50",
-     "length": 52,
-     "name": "?DATATBLS_RollRandomUniqueAppellationString@@YIPBUUnicode@@PAUD2UnitStrc@@@Z"
     }
    ]
   },
@@ -66187,7 +66172,13 @@
      "va": "0x0063E6B0",
      "length": 205,
      "name": "?D2Common_11050@@YGHPAUD2UnitStrc@@H@Z"
-    },
+    }
+   ]
+  },
+  {
+   "file": "Source/D2Common/INVENTORY/Unknown_0063E780.cpp",
+   "rank": 0,
+   "functions": [
     {
      "va": "0x0063E780",
      "length": 17,
@@ -66409,6 +66400,21 @@
      "va": "0x00653E90",
      "length": 52,
      "name": "?DATATBLS_RollRandomUniqueTitleString@@YIPBUUnicode@@PAUD2UnitStrc@@@Z"
+    },
+    {
+     "va": "0x00653ED0",
+     "length": 52,
+     "name": "?DATATBLS_RollRandomUniquePrefixString@@YIPBUUnicode@@PAUD2UnitStrc@@@Z"
+    },
+    {
+     "va": "0x00653F10",
+     "length": 52,
+     "name": "?DATATBLS_RollRandomUniqueSuffixString@@YIPBUUnicode@@PAUD2UnitStrc@@@Z"
+    },
+    {
+     "va": "0x00653F50",
+     "length": 52,
+     "name": "?DATATBLS_RollRandomUniqueAppellationString@@YIPBUUnicode@@PAUD2UnitStrc@@@Z"
     },
     {
      "va": "0x00653F90",
@@ -67027,6 +67033,11 @@
      "name": "DUNGEON_GameTileToClientCoords"
     },
     {
+     "va": "0x00643340",
+     "length": 116,
+     "name": "DUNGEON_ClientTileDrawPositionToGameCoords"
+    },
+    {
      "va": "0x006433C0",
      "length": 52,
      "name": "DUNGEON_GameToClientTileDrawPositionCoords"
@@ -67047,11 +67058,6 @@
    "file": "Source/D2Common/SKILLS/Skills.cpp",
    "rank": 0,
    "functions": [
-    {
-     "va": "0x00643340",
-     "length": 116,
-     "name": "DUNGEON_ClientTileDrawPositionToGameCoords"
-    },
     {
      "va": "0x00643400",
      "length": 97,

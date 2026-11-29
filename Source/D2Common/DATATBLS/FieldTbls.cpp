@@ -32,7 +32,7 @@ D2CollisionFieldStrc gtCollisionField; // 0x0096D658
 extern const int gnFieldXOffsets[9]; // 0x00749780
 extern const int gnFieldYOffsets[9]; // 0x007497A4
 void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
-void __fastcall sub_0040B480(D2PoolSystemStrc* pMemPool, void* pMemory, const char* szFile, int nLine, int n0); // 0x0040B480
+int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char* szFile, int nLine, int n0); // 0x0040B480
 extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize); // 0x006829C0
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);
 unsigned short __stdcall COLLISION_CheckMask(D2ActiveRoomStrc* pRoom, int nX, int nY, unsigned short nMask); // 0x0064CB30
@@ -79,7 +79,7 @@ int __stdcall DATATBLS_FreeCollisionFieldTable()
 {
     if (gpFieldData)
     {
-        sub_0040B480(0, gpFieldData, ".\\DATATBLS\\FieldTbls.cpp", 91, 0);
+        FOG_FreePool(0, gpFieldData, ".\\DATATBLS\\FieldTbls.cpp", 91, 0);
     }
 
     gpFieldData = 0;
@@ -125,7 +125,7 @@ void __stdcall DATATBLS_FreeField(D2FieldStrc* pField)
 {
     FIELD_ASSERT(pField, 147);
 
-    sub_0040B480(0, pField, ".\\DATATBLS\\FieldTbls.cpp", 148, 0);
+    FOG_FreePool(0, pField, ".\\DATATBLS\\FieldTbls.cpp", 148, 0);
 }
 
 // 0x0066A540

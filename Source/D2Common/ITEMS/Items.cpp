@@ -162,7 +162,7 @@ extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
 
-void* __fastcall sub_0040B430(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
+void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
 
 extern D2DataTablesStrc* sgptDataTables; // 0x00744304
 
@@ -238,7 +238,7 @@ unsigned int __stdcall ITEMS_GetNormalCode(D2UnitStrc* pItem); // 0x006287D0
 
 D2ItemsTxt* __stdcall DATATBLS_GetItemRecordFromItemCode(unsigned int dwCode, int* pItemId); // 0x00633640
 
-void __stdcall STATLIST_SetStat(D2StatListStrc* pStatList, int nStatId, int nValue, int nLayer); // 0x00627150
+void __stdcall STATLIST_SetStatIfListIsValid(D2StatListStrc* pStatList, int nStatId, int nValue, int nLayer); // 0x00627150
 
 
 int __stdcall STATLIST_GetUnitBaseStat(D2UnitStrc* pUnit, int nStatId, unsigned short nLayer); // 0x006253B0
@@ -333,20 +333,9 @@ int __stdcall ITEMS_HasUsedCharges(D2UnitStrc* pItem, int* pHasChargedSkills); /
 
 int __stdcall ITEMS_IsRepairable(D2UnitStrc* pItem); // 0x0062E660
 
-#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt(&gszEmptyAssertText, sub_00408090(), line); exit(-1); }
+#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
 
-struct D2NpcTxt
-{
-    int dwNpc;
-    int dwSellMult;
-    int dwBuyMult;
-    int dwRepMult;
-    int dwQuestFlag[3];
-    int dwQuestSellMult[3];
-    int dwQuestBuyMult[3];
-    int dwQuestRepMult[3];
-    int nMaxBuy[3];
-};
+#include "D2NpcTxt.h"
 
 
 unsigned short __stdcall ITEMS_GetAutoAffix(D2UnitStrc* pItem);                                             // 0x00627F20
@@ -595,9 +584,9 @@ struct D2InventoryGridStrc;
 void __stdcall STATES_UpdateGfxFlagsWithMask(D2UnitStrc* pUnit, unsigned int* pMask); // 0x0063A180
 
 
-extern "C" int __fastcall sub_0045ADF0_GetX(D2UnitStrc* pItem);
+int __fastcall CLIENTS_GetUnitX(D2UnitStrc* pUnit);
 
-extern "C" int __fastcall sub_0045AE20_GetY(D2UnitStrc* pItem);
+int __fastcall CLIENTS_GetUnitY(D2UnitStrc* pUnit);
 
 
 
@@ -609,7 +598,7 @@ void __stdcall ITEMS_AllocItemData(D2PoolSystemStrc* pMemPool, D2UnitStrc* pItem
 {
     if (pItem && pItem->dwUnitType == UNIT_ITEM)
     {
-        D2ItemDataStrc* pItemData = (D2ItemDataStrc*)sub_0040B430(pMemPool, sizeof(D2ItemDataStrc), ".\\ITEMS\\Items.cpp", 210, 0);
+        D2ItemDataStrc* pItemData = (D2ItemDataStrc*)FOG_AllocPool(pMemPool, sizeof(D2ItemDataStrc), ".\\ITEMS\\Items.cpp", 210, 0);
         D2_ASSERT(pItemData, 213);
         memset(pItemData, 0, sizeof(D2ItemDataStrc));
         pItemData->dwOwnerGUID = -1;
@@ -3385,7 +3374,7 @@ static int __stdcall ITEMS_DecodeItemBitstreamCompact(D2UnitStrc* pItem, D2BitBu
             D2ItemStatCostTxt* pRecord = DATATBLS_GetItemStatCostTxtRecord(356);
             if (!pRecord)
             {
-                FOG_DisplayHalt(&gszEmptyAssertText, sub_00408090(), 0x1607);
+                FOG_DisplayHalt("", sub_00408090(), 0x1607);
                 exit(-1);
             }
             const int nValue = ITEMS_ReadQuestItemDifficultyForceInl(pBuffer, pRecord);
@@ -3395,7 +3384,7 @@ static int __stdcall ITEMS_DecodeItemBitstreamCompact(D2UnitStrc* pItem, D2BitBu
                 pStatList = STATLIST_AllocStatList(!pItem ? 0 : pItem->pMemoryPool, 0x40, 0, 4, !pItem ? -1 : pItem->dwUnitId);
                 D2COMMON_10475_PostStatToStatList(pItem, pStatList, 1);
             }
-            STATLIST_SetStat(pStatList, 356, nValue, 0);
+            STATLIST_SetStatIfListIsValid(pStatList, 356, nValue, 0);
         }
     }
 
@@ -3495,7 +3484,7 @@ static void __stdcall ITEMS_ReadStatFromItemBitstream(D2BitBufferStrc* pBuffer, 
         nParam = (unsigned short)BITMANIP_Read(pBuffer, nParamBits);
 
     const unsigned int nValue = BITMANIP_Read(pBuffer, nSaveBits);
-    STATLIST_SetStat(pStatList, nStatId, (nValue - nSaveAdd) << pItemStatCostTxtRecord->nValShift, nParam);
+    STATLIST_SetStatIfListIsValid(pStatList, nStatId, (nValue - nSaveAdd) << pItemStatCostTxtRecord->nValShift, nParam);
 }
 
 // calling-convention shim (not game code)
@@ -7952,8 +7941,8 @@ static void __stdcall INVENTORY_UnlinkGridItem(D2InventoryGridStrc* pGrid, int b
     {
         if (bMultiCell)
         {
-            const int nX = sub_0045ADF0_GetX(pItem);
-            const int nY = sub_0045AE20_GetY(pItem);
+            const int nX = CLIENTS_GetUnitX(pItem);
+            const int nY = CLIENTS_GetUnitY(pItem);
             unsigned char nWidth;
             unsigned char nHeight;
             ITEMS_GetDimensions(pItem, &nWidth, &nHeight, &gszInventorySource_006EA918, SIZE_LINE);
@@ -7968,8 +7957,8 @@ static void __stdcall INVENTORY_UnlinkGridItem(D2InventoryGridStrc* pGrid, int b
         }
         else
         {
-            const int nX = sub_0045ADF0_GetX(pItem);
-            const int nY = sub_0045AE20_GetY(pItem);
+            const int nX = CLIENTS_GetUnitX(pItem);
+            const int nY = CLIENTS_GetUnitY(pItem);
             pGrid->ppItems[nX + nY * pGrid->nGridWidth] = 0;
         }
     }

@@ -190,3 +190,31 @@ const char* __fastcall COMCALLBACK_SkipNamePrefix(const char* szName); // 0x0044
 void __fastcall COMCALLBACK_CopyNamePrefix(const char* szName, char* szOut); // 0x00446840
 void __cdecl COMCALLBACK_RefreshChatButtons(); // 0x004477A0
 void __fastcall CHATDLG_UpdateScroll(int nDelta); // 0x00448BD0
+
+// One row of the game list the join screen shows (0x3B bytes, packed).
+#pragma pack(push, 1)
+
+struct D2GameListRecordStrc
+{
+    char szName[0x10];
+    char szDesc[0x22];
+    unsigned short wType;
+    char unk0x34[2];
+    unsigned int f_36;
+    char unk0x3A;
+};
+
+#pragma pack(pop)
+
+extern D2GameListRecordStrc gtGameList_0077BDC9[]; // 0x0077BDC9
+
+struct D2LaunchLoginStrc
+{
+    char szText0x00[0x10];
+    char szText0x10[0x10];
+    char szText0x20[0x20];
+    unsigned int nValue0x40;
+    char nValue0x44;
+    unsigned char nValue0x45;
+    char nValue0x46;
+};

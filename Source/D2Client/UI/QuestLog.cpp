@@ -1364,7 +1364,7 @@ void __stdcall TEXT_LoadQuestPage(int nPage, int bReset)
         if (!gtQuestLog.apIconCels[i])
         {
 // build: symbol ?gaszQuestCelNames@* 0x006DA2C8
-            sprintf(szPath, "%s\\ui\\menu\\%s", gszDataGlobal_006D4118, gaszQuestCelNames[i]);
+            sprintf(szPath, "%s\\ui\\menu\\%s", gszDataGlobal, gaszQuestCelNames[i]);
             gtQuestLog.apIconCels[i] = ARCHIVE_LoadClientCellFile(szPath, 0);
         }
     }
