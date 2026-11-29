@@ -45,38 +45,7 @@ extern void* gpListBoxSliderCel; // 0x007C546C
 
 #pragma pack(push, 2)
 
-class UIWidget
-{
-public:
-    virtual ~UIWidget() = 0;
-    virtual void Draw() = 0;
-    virtual int OnMouseWheel(SMSGHANDLER_PARAMS* pMsg) = 0;
-    virtual int OnLButtonDown(SMSGHANDLER_PARAMS* pMsg) = 0;
-    virtual int OnLButtonUp(SMSGHANDLER_PARAMS* pMsg) = 0;
-    virtual int MsgSlot05(SMSGHANDLER_PARAMS* pMsg) = 0;
-    virtual int OnKeyDown(SMSGHANDLER_PARAMS* pMsg) = 0;
-    virtual int MsgSlot07(SMSGHANDLER_PARAMS* pMsg) = 0;
-    virtual int MsgSlot08(SMSGHANDLER_PARAMS* pMsg) = 0;
-    virtual int OnKeyRight(SMSGHANDLER_PARAMS* pMsg) = 0;
-    virtual int OnKeyLeft(SMSGHANDLER_PARAMS* pMsg) = 0;
-    virtual int GetValue() = 0;
-
-    static void* operator new(unsigned int nSize)
-    {
-// build: symbol ?gszNew@* 0x006CC82C
-        return SMemAlloc(nSize, gszNew, -1, 0);
-    }
-
-    static void operator delete(void* pMemory)
-    {
-        if (pMemory)
-        {
-            SMemFree(pMemory, "delete", -1, 0);
-        }
-    }
-
-    int unk0x04;
-};
+#include "D2ClientUiWidget.h"
 
 
 
