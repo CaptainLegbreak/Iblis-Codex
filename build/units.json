@@ -34540,7 +34540,69 @@
     {
      "va": "0x00516DE1",
      "length": 101
+    }
+   ]
+  },
+  {
+   "file": "Source/D2Hell/SRC/Archive.cpp",
+   "rank": 0,
+   "functions": [
+    {
+     "va": "0x00516E46",
+     "length": 62
     },
+    {
+     "va": "0x00516E84",
+     "length": 39
+    },
+    {
+     "va": "0x00516EAB",
+     "length": 105,
+     "name": "?ARCHIVE_GetFileSize@@YIIPAX0PAI@Z"
+    },
+    {
+     "va": "0x00516F14",
+     "length": 113
+    },
+    {
+     "va": "0x00516F85",
+     "length": 144
+    },
+    {
+     "va": "0x00517015",
+     "length": 100
+    },
+    {
+     "va": "0x00517079",
+     "length": 110
+    },
+    {
+     "va": "0x005170E7",
+     "length": 65
+    },
+    {
+     "va": "0x00517128",
+     "length": 369
+    },
+    {
+     "va": "0x00517299",
+     "length": 153
+    },
+    {
+     "va": "0x00517332",
+     "length": 122
+    },
+    {
+     "va": "0x005173AC",
+     "length": 39,
+     "name": "?ARCHIVE_UnloadMPQFile@@YIXPAUD2ArchiveHandleStrc@@@Z"
+    }
+   ]
+  },
+  {
+   "file": "Source/D2Hell/Unknown_005173D3.cpp",
+   "rank": 0,
+   "functions": [
     {
      "va": "0x005173D3",
      "length": 12,
@@ -34731,62 +34793,6 @@
     {
      "va": "0x006CB401",
      "length": 20
-    }
-   ]
-  },
-  {
-   "file": "Source/D2Hell/SRC/Archive.cpp",
-   "rank": 0,
-   "functions": [
-    {
-     "va": "0x00516E46",
-     "length": 62
-    },
-    {
-     "va": "0x00516E84",
-     "length": 39
-    },
-    {
-     "va": "0x00516EAB",
-     "length": 105,
-     "name": "?ARCHIVE_GetFileSize@@YIIPAX0PAI@Z"
-    },
-    {
-     "va": "0x00516F14",
-     "length": 113
-    },
-    {
-     "va": "0x00516F85",
-     "length": 144
-    },
-    {
-     "va": "0x00517015",
-     "length": 100
-    },
-    {
-     "va": "0x00517079",
-     "length": 110
-    },
-    {
-     "va": "0x005170E7",
-     "length": 65
-    },
-    {
-     "va": "0x00517128",
-     "length": 369
-    },
-    {
-     "va": "0x00517299",
-     "length": 153
-    },
-    {
-     "va": "0x00517332",
-     "length": 122
-    },
-    {
-     "va": "0x005173AC",
-     "length": 39,
-     "name": "?ARCHIVE_UnloadMPQFile@@YIXPAUD2ArchiveHandleStrc@@@Z"
     }
    ]
   },
