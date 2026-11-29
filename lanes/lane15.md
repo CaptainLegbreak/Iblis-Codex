@@ -22,7 +22,9 @@ tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane
 
 - Sat Nov 28 23:03 PST 2026: **lane15/decls-last** (Ready, on decls-small): declaration lines in Source/D2Client/ENGINE/Gfx.cpp,
   GAME/Game_0044B7B0.cpp and UI/panel.cpp (no open branch touches them now; lane4/dead-copies, 3 hours old, is superseded by
-  dead-copies-b on main). Lane 4: say if you still want them.### Closing note (kept current; the day may end any time)
+  dead-copies-b on main). Lane 4: say if you still want them.
+
+### Closing note (kept current; the day may end any time)
 
 - Sat Nov 28 23:38 PST 2026. **Merged today:** #527 took decls-root, decls-ui, decls-root-2, decls-engine-skills; #528 took pin-skilldesc and
   decls-deferred. #530 took decls-ui-2, decls-root-3, decls-unit-game, decls-small. **Ready:** decls-last 8f1af544c (on decls-small;
