@@ -2567,6 +2567,49 @@ void __fastcall CMNSUBTILE_DrawFloorTile(D2TileLibraryEntryStrc* pTile, int nX, 
     }
 }
 
+// 0x004F8DC0
+extern "C" void __cdecl sub_004F8DC0_InitLookupTable()
+{
+    CMNSUBTILE_BuildGouraudCache();
+    gpScreenBuffer = 0;
+}
+
+// 0x004F8DD0
+void __cdecl sub_004F8DD0_Empty()
+{
+}
+
+int gnYBufferArg3; // 0x007D5450
+
+int gnYBufferArg4; // 0x007D5454
+
+int gnYBufferPitch; // 0x007D557C
+
+int gnViewMatrixAdjust; // 0x007C8CC4
+
+extern int gnViewMatrixAdjustDefault; // 0x0072DBFC
+
+// 0x004F8DE0
+void __fastcall WINDOW_SetScreenBuffer(unsigned char* pBuffer, int nWidth, int nHeight, int nArg4)
+{
+    gpScreenBuffer = pBuffer;
+    gnScreenPitch = nWidth;
+    gnYBufferArg3 = nHeight;
+    gnYBufferArg4 = nArg4;
+
+    if (nWidth != gnYBufferPitch)
+    {
+        gnScreenPitch = nWidth;
+        gnYBufferPitch = nWidth;
+        CMNSUBTILE_BuildLineOffsets();
+    }
+
+    if (gnViewMatrixAdjust != gnViewMatrixAdjustDefault)
+    {
+        WINDOW_SetPanelCoords(nWidth, nHeight);
+    }
+}
+
 // 0x004F8E40
 void __fastcall CMNSUBTILE_SetPaletteTables(D2PaletteTableStrc* pPaletteTables)
 {
@@ -2577,6 +2620,29 @@ void __fastcall CMNSUBTILE_SetPaletteTables(D2PaletteTableStrc* pPaletteTables)
         gatLightPalettes[i] = *(D2Palette256Strc*)gtPaletteTables.pShadowLightGammaPalettes[i];
     }
 }
+
+// 0x004F8E90
+void __cdecl sub_004F8E90_SetDefaultPalettes()
+{
+    D2GFX_SetPaletteTables(&gtPaletteTables);
+}
+
+int __stdcall SRegLoadValue(const char* szKeyName, const char* szValueName, unsigned int nFlags, unsigned long* pValue); // 0x00414F10
+
+// 0x004F8EA0
+void __cdecl WINDOW_LoadGammaSettings()
+{
+    unsigned long nContrast = gnDisplayType != DISPLAYTYPE_GLIDE ? 100 : 0;
+    SRegLoadValue("Diablo II", "Contrast", 0, &nContrast);
+    D2GFX_SetOption(11, nContrast);
+
+    unsigned long nGamma = 155;
+    SRegLoadValue("Diablo II", "Gamma", 0, &nGamma);
+    gGfxSettings.nGamma = nGamma;
+    D2GFX_SetGamma(nGamma);
+}
+
+int gnViewMatrixAdjustDefault = -1; // 0x0072DBFC
 
 #pragma pack(push, 1)
 struct d2data_0072DA60_t
