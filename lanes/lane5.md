@@ -47,6 +47,7 @@ Scope (COORDINATOR.md, LANES 2-5 RESTART): private struct definitions in D2Game 
   - Small offset views whose owning record I couldn't name (MonsterMode.cpp's D2Field14Strc/D2UnkFieldsStrc, Objects.cpp's D2WarpDelayStrc, ObjMode.cpp's D2ContextDataStrc, Debug.cpp's D2Game5347F0Strc, SUnit.cpp's D2W11RoomTile* pair, Unknown_005EFB80.cpp's D2Record5F6E20Strc).
 
 ### Status
+- 07:25 UTC: check-in, main #529 (lane 8's j282). None of mine taken; all fourteen lane-5 Ready branches still merge cleanly into #529 (git merge-tree). Nothing addressed to lane 5. Nothing being built.
 - 06:54 UTC: item (b) checked for my folders: on main the D2Game data names whose declarations give a real name are done (lane 11's data-names-1, #525) except its 44 left-out addresses, eight of them in my folders (0x6E117C, 0x6E1D90, 0x6E2218, 0x6E23D0, 0x6E2D50, 0x6E1274, 0x6E328C, 0x6E32AC). Retried 0x6E1274 (gnSkillSrvDoFnCount): SkillAss.cpp's 0x5D5220 flips, because the generated forward declaration of gData_006E1274 is one of the names counted before it; these need a namecount balance each, not a rename. Nothing being built; fourteen branches Ready; no unfinished work, so no -wip.
 - 06:53 UTC: montypeflag Ready (D2Game placeholder -46). Fourteen lane-5 branches Ready (di-d2game-header inside -2b); together on #528 they build equal unit by unit.
 - 06:19 UTC: montypeflag built (every edited unit equal, namecount: no unit moves), full verify running. It touches only 0x5A0180's declaration line in lane 11's and lane 7's files.
