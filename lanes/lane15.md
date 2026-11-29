@@ -20,7 +20,7 @@ tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane
   its in-class operator delete's "delete" literal, and is equal from 17 names fewer to 6 more (this branch: +4). So Storm.h
   can grow by 2 more names, or by a multiple of 64; SMSG.CPP's six SEvt copies (21 names) wait. Game.exe identical. Audit
   guard: no count rose. Linkdebt vs #534: 10,568 -> 10,568.
-- Sun Nov 29 04:02:06 PST 2026: **lane15/small-decls** (88f2e2737, VERIFIED tree 1a8011d04f7d2400c1daaa79bdef022b31655d58, on main 56d3ccf83 = #534;
+- (merged in #537) Sun Nov 29 04:02:06 PST 2026: **lane15/small-decls** (88f2e2737, VERIFIED tree 1a8011d04f7d2400c1daaa79bdef022b31655d58, on main 56d3ccf83 = #534;
   merge-tree clean on #535 704ccfa78; independent). D2Net's SRC/Client.cpp, SRC/D2Net.cpp, Unknown_0052BDA0.cpp, D2Sound's
   Unknown_00514B60.cpp, D2Win's Src/D2WinPalette.cpp and D2Launch's Unknown_0043C4F0.cpp drop their private copies of
   symbols other units define; lines appended to D2Net.h (5), D2Sound.h (6), D2Win.h (4), D2Launch.h (2) and D2GameApi.h
