@@ -526,7 +526,7 @@ struct D2HotkeyStrc;
 
 struct D2PacketRecord6Strc;
 
-struct D2PacketRecord13Strc;
+struct D2GSPacketSrv40;
 
 struct D2GSPacket91Strc;
 
@@ -560,22 +560,7 @@ struct D2PacketRecord6Strc
     unsigned char unk0x05;
 };
 
-struct D2PacketRecord13Strc
-{
-    unsigned char nHeader;
-    unsigned char unk0x01;
-    unsigned char unk0x02;
-    unsigned char unk0x03;
-    unsigned char unk0x04;
-    unsigned char unk0x05;
-    unsigned char unk0x06;
-    unsigned char unk0x07;
-    unsigned char unk0x08;
-    unsigned char unk0x09;
-    unsigned char unk0x0A;
-    unsigned char unk0x0B;
-    unsigned char unk0x0C;
-};
+#include "D2GSPacketSrv40.h"
 
 struct D2GSPacket91Strc
 {
@@ -2128,9 +2113,9 @@ void __fastcall SCMD_HandleUseStackableItem(const D2GSPacketSrv3F* pPacket)
 }
 
 // 0x0045E240
-void __fastcall SCMD_HandleSetItemFlag(const D2PacketRecord13Strc* pPacket)
+void __fastcall SCMD_HandleSetItemFlag(const D2GSPacketSrv40* pPacket)
 {
-    D2PacketRecord13Strc tPacket = *pPacket;
+    D2GSPacketSrv40 tPacket = *pPacket;
     ITEM_SetItemFlagFromPacket(&tPacket);
 }
 
