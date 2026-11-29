@@ -1177,3 +1177,92 @@ extern void* gpLerpTable40; // 0x007B9550
 extern int gdwGlobal_007BB38C; // 0x007BB38C
 extern int gnProgress; // 0x007BB3B4
 extern unsigned int gdwSoundTick; // 0x007BC9BC
+struct D2RangeStrc;
+void __fastcall WINMAIN_PushStateValue(int nValue); // 0x0044B440
+void __cdecl WINMAIN_RaiseGameWindow(); // 0x0044B780
+void __cdecl WINMAIN_SetCharDiedFlag(); // 0x0044B860
+void __cdecl WINMAIN_SetLaunchStateOne(); // 0x0044B870
+int __stdcall GAME_StartSubsystem(); // 0x0044BB70
+extern "C" int __cdecl GAME_ShutdownIfActive(); // 0x0044BB80
+int __fastcall GAME_RunClient(int nArg, const char* szAddress); // 0x0044BC10
+int __fastcall GAME_GetRangeEnd(D2RangeStrc* pRange); // 0x0044BE10
+void __stdcall GAME_HandleLeftButtonUp(SMSGHANDLER_PARAMS* pMsg); // 0x0044C0F0
+void __stdcall GAME_HandleRightButtonDown(SMSGHANDLER_PARAMS* pMsg); // 0x0044C180
+int __fastcall CUNIT_IsSelectedUnit(D2UnitStrc* pUnit); // 0x00464370
+int __fastcall CUNIT_TickDrawDelay(D2UnitStrc* pUnit); // 0x00464C40
+void __cdecl sub_00472400_ResetPhaseState(); // 0x00472400
+void __cdecl DLIGHTMAP_ClearLightGrid(); // 0x00474790
+void __fastcall VIEW_SetViewPos(D2ViewStrc* pView, int nX, int nY); // 0x004760A0
+D2ViewStrc* __cdecl VIEW_CreateView(); // 0x00476B10
+int __cdecl VIEW_IsAcceleratedRenderMode(); // 0x00477750
+void __fastcall MSG_UploadSaveFile(int bAnimate); // 0x004781D0
+int __fastcall ROSTERPETS_IsPetFriendly(D2UnitStrc* pPlayer, D2UnitStrc* pUnit); // 0x00478E70
+void __cdecl CHAT_ResetChatHistory(); // 0x0047BD30
+void __cdecl PARTY_DrawPanelQuad(); // 0x00499E50
+void __cdecl PARTY_DrawPartyButtons(); // 0x0049A510
+void __cdecl PARTY_DrawPlayerName(); // 0x0049A580
+void __cdecl TEXT_DrawPanelCloseButton(); // 0x0049A950
+void __cdecl PARTY_RefreshRosterIndices(); // 0x0049A9B0
+void __cdecl PARTY_DrawRosterHoverHints(); // 0x0049ABD0
+void __cdecl PARTY_DrawRosterButtonHints(); // 0x0049B330
+void __cdecl PARTY_DrawPartyRows(); // 0x0049C270
+extern "C" int* __fastcall MONSTER_GetAiValuePtr(D2UnitStrc* pUnit); // 0x004AE170
+int __fastcall GFXUTIL_GetCompTransparency(D2UnitStrc* pUnit, int nComponent, int* pOut, int nItemId); // 0x004DB360
+extern D2McpCallbackFn gpfnMcpPacket08Callback; // 0x007992F8
+extern D2McpCallbackFn gpfnMcpPacket09Callback; // 0x007992FC
+extern int gnClientState; // 0x007A0480
+extern D2ClientCallbackFn gpfnClientCallback; // 0x007A0484
+extern D2PoolSystemStrc* gpMemPool; // 0x007A0488
+extern unsigned int gdwTickCount; // 0x007A048C
+extern int gnTickCounter; // 0x007A0498
+extern unsigned int gdwNextKeepAliveTick; // 0x007A049C
+extern unsigned long gdwLastPingTick; // 0x007A04A0
+extern int gnFramesPerSecond; // 0x007A04A8
+extern unsigned long gdwDelayEnd; // 0x007A04BC
+extern int gnInteractDeadline; // 0x007A04C8
+extern int gbExpansion; // 0x007A04F4
+extern int gnSkillDelayUntil; // 0x007A04FC
+extern int gdwUnloadCompleteTick; // 0x007A0524
+extern int gdwGameStartTick; // 0x007A05F8
+extern unsigned char gbEnvironmentPending; // 0x007A060E
+extern int gbActUnloaded; // 0x007A0624
+extern int gnPlayCinematic; // 0x007A0628
+extern int gnCinematicPlayed; // 0x007A062C
+extern int gbClickHandled; // 0x007A0658
+extern int gbStandStillHeld; // 0x007A0664
+extern int gbCinematicExit; // 0x007A0674
+extern int gnViewDeltaX; // 0x007A0678
+extern int gnViewDeltaY; // 0x007A067C
+extern int gbRecordHandlerInstalled; // 0x007A2780
+extern int gbRecordPlaying; // 0x007A2788
+extern int gaUIVarStates[0x26]; // 0x007A27C0
+extern int gnPopUpTextX; // 0x007A2D20
+extern int gnPopUpTextY; // 0x007A2D24
+extern int gnHoverTextColor; // 0x007A2F30
+extern int gdwLastPreloadTick; // 0x007A8910
+extern int gnCofMemoryLimit; // 0x007A891C
+extern int gbPreloadForce; // 0x007A8920
+extern unsigned char gabParticleColorsTwilight[12]; // 0x007A894C
+extern int gaWeatherPhaseRange[4]; // 0x007A8958
+extern int gaWeatherPhaseOffset[4]; // 0x007A8970
+extern unsigned char gabParticleColorsDay[12]; // 0x007A8980
+extern unsigned char gabPeriodLightColors[12]; // 0x007A898C
+extern int gnBaseWindAngleMax; // 0x007A899C
+extern unsigned char gabParticleColorsNight[12]; // 0x007A89A4
+extern int gnBaseWindAngleMin; // 0x007A89DC
+extern unsigned char gabOutdoorLightColors[12]; // 0x007A89EC
+extern int gbPhaseActive; // 0x007A8A1C
+extern int gbPhaseBusy; // 0x007A8A20
+extern unsigned int gnWeatherTick; // 0x007A8A34
+extern void* gpWardenBuffer; // 0x007BC988
+extern unsigned int gnWardenBufferSize; // 0x007BC98C
+extern void* gpPopBeltCel; // 0x007BEF10
+extern unsigned char gabSlots[6]; // 0x007BEFB4
+extern void* gpPartyBoxesCel; // 0x007BF020
+extern int gbSkillTabPressed; // 0x007C0C38
+void __fastcall CUNIT_SetDrawDelay(D2UnitStrc* pUnit); // 0x00464C90
+void __fastcall UNITMODE_RecacheUnitPath(D2UnitStrc* pUnit); // 0x00480490
+void __fastcall UNITMODE_SetUnitModeNoOverlay(D2UnitStrc* pUnit, int nMode); // 0x00480EC0
+int __fastcall SKILLS_DoUsedSkill(D2UnitStrc* pUnit); // 0x004C68F0
+extern unsigned long gdwPrimaryTradeGold; // 0x007C0E68
+extern unsigned long gdwSecondaryTradeGold; // 0x007C0E78

@@ -1673,8 +1673,8 @@
    "state": "included"
   },
   "Source/D2Game/SKILLS/Skills.cpp": {
-   "bytes": 1676,
-   "definitions": 12,
+   "bytes": 1568,
+   "definitions": 11,
    "externs": [
     "int __fastcall SKILLS_SrvSt05_Jab(D2GameStrc*, D2UnitStrc*, int, int); // 0x005DA8F0",
     "int __fastcall SKILLS_SrvSt06_PowerStrike_ChargedStrike(D2GameStrc*, D2UnitStrc*, int, int); // 0x005DA940",
@@ -1968,8 +1968,8 @@
    "state": "included"
   },
   "Source/D2Game/OBJECTS/ObjMode.cpp": {
-   "bytes": 1118,
-   "definitions": 12,
+   "bytes": 830,
+   "definitions": 9,
    "externs": [
     "extern \"C\" void __cdecl sub_005822F0(); // 0x005822F0",
     "extern \"C\" void __cdecl sub_00582490(); // 0x00582490",
@@ -2034,7 +2034,8 @@
    "fn_types": {},
    "include": "gen/data/Source/D2Game/OBJECTS/ObjMode.inc",
    "lang": "cpp",
-   "state": "included"
+   "state": "included",
+   "sourced": 1
   },
   "Source/D2Game/Quests/a5q3.cpp": {
    "bytes": 0,
@@ -4523,6 +4524,13 @@
    "lang": "cpp",
    "state": "sourced",
    "sourced": 1
+  },
+  "Source/D2Game/PLAYER/PlrSave2.cpp": {
+   "bytes": 0,
+   "definitions": 0,
+   "lang": "cpp",
+   "state": "sourced",
+   "sourced": 1
   }
  },
  "definitions": [
@@ -4639,23 +4647,6 @@
    "struct": "#pragma pack(push, 1)\nstruct d2data_006CCA6B_t\n{\n    unsigned char b0[1];\n};\n#pragma pack(pop)",
    "tail": "; // 0x006CCA6B",
    "va": "0x006CCA6B"
-  },
-  {
-   "alias": false,
-   "cname": "gData_006E196C",
-   "declared": false,
-   "decorated": null,
-   "file": "Source/D2Game/OBJECTS/ObjMode.cpp",
-   "form": "bytes",
-   "fwd": "extern \"C\" const struct d2data_006E196C_t gData_006E196C; // 0x006E196C",
-   "head": "extern \"C\" const struct d2data_006E196C_t gData_006E196C = ",
-   "name": "gData_006E196C",
-   "pointers": [],
-   "region": "rdata",
-   "size": 4,
-   "struct": "#pragma pack(push, 1)\nstruct d2data_006E196C_t\n{\n    unsigned char b0[4];\n};\n#pragma pack(pop)",
-   "tail": "; // 0x006E196C",
-   "va": "0x006E196C"
   },
   {
    "alias": false,
@@ -85731,20 +85722,35 @@
   },
   {
    "alias": false,
-   "cname": "gData_006E1208",
+   "cname": null,
    "declared": true,
-   "decorated": "?gnPlrSave2ErrorRemap@@3QBHB",
-   "file": "Source/D2Game/SKILLS/Skills.cpp",
-   "form": "bytes",
-   "fwd": "extern \"C\" const struct d2data_006E1208_t gData_006E1208; // 0x006E1208",
-   "head": "extern \"C\" const struct d2data_006E1208_t gData_006E1208 = ",
+   "decorated": null,
+   "file": "Source/D2Game/PLAYER/PlrSave2.cpp",
+   "form": "declared",
+   "fwd": null,
+   "head": "extern const int gnPlrSave2ErrorRemap[27] = ",
    "name": "gnPlrSave2ErrorRemap",
    "pointers": [],
    "region": "rdata",
    "size": 108,
-   "struct": "#pragma pack(push, 1)\nstruct d2data_006E1208_t\n{\n    unsigned char b0[108];\n};\n#pragma pack(pop)",
-   "tail": "; // 0x006E1208\n#pragma comment(linker, \"/alternatename:?gnPlrSave2ErrorRemap@@3QBHB=_gData_006E1208\")",
-   "va": "0x006E1208"
+   "struct": null,
+   "tail": "; // 0x006E1208",
+   "va": "0x006E1208",
+   "type": "int",
+   "stars": 0,
+   "fill": 27,
+   "model": {
+    "k": "arr",
+    "n": 27,
+    "size": 108,
+    "elem": {
+     "k": "prim",
+     "kind": "s",
+     "name": "int",
+     "size": 4
+    }
+   },
+   "sourced": true
   },
   {
    "alias": false,
@@ -88425,20 +88431,243 @@
   },
   {
    "alias": false,
-   "cname": "gData_006E1850",
+   "cname": null,
    "declared": true,
-   "decorated": "?sgcptShrineChart@@3QBUD2ShrineTableStrc@@B",
+   "decorated": null,
    "file": "Source/D2Game/OBJECTS/ObjMode.cpp",
-   "form": "bytes",
-   "fwd": "extern \"C\" const struct d2data_006E1850_t gData_006E1850; // 0x006E1850",
-   "head": "extern \"C\" const struct d2data_006E1850_t gData_006E1850 = ",
+   "form": "declared",
+   "fwd": null,
+   "head": "extern const D2ShrineTableStrc sgcptShrineChart[24] = ",
    "name": "sgcptShrineChart",
-   "pointers": [],
+   "pointers": [
+    [
+     12,
+     "0x005828E0",
+     "queue_function",
+     "sub_005828E0",
+     0,
+     "func"
+    ],
+    [
+     24,
+     "0x00582860",
+     "queue_function",
+     "sub_00582860",
+     0,
+     "func"
+    ],
+    [
+     36,
+     "0x005828A0",
+     "queue_function",
+     "sub_005828A0",
+     0,
+     "func"
+    ],
+    [
+     48,
+     "0x00582940",
+     "queue_function",
+     "sub_00582940",
+     0,
+     "func"
+    ],
+    [
+     60,
+     "0x005829A0",
+     "queue_function",
+     "sub_005829A0",
+     0,
+     "func"
+    ],
+    [
+     72,
+     "0x00583B30",
+     "queue_function",
+     "sub_00583B30",
+     0,
+     "func"
+    ],
+    [
+     84,
+     "0x005839B0",
+     "queue_function",
+     "sub_005839B0",
+     0,
+     "func"
+    ],
+    [
+     96,
+     "0x00583B30",
+     "queue_function",
+     "sub_00583B30",
+     0,
+     "func"
+    ],
+    [
+     108,
+     "0x00583B30",
+     "queue_function",
+     "sub_00583B30",
+     0,
+     "func"
+    ],
+    [
+     120,
+     "0x00583B30",
+     "queue_function",
+     "sub_00583B30",
+     0,
+     "func"
+    ],
+    [
+     132,
+     "0x00583B30",
+     "queue_function",
+     "sub_00583B30",
+     0,
+     "func"
+    ],
+    [
+     144,
+     "0x00583BF0",
+     "owner",
+     "D2GAME_SHRINES_SkillBoost",
+     0,
+     "func"
+    ],
+    [
+     156,
+     "0x00583B30",
+     "queue_function",
+     "sub_00583B30",
+     0,
+     "func"
+    ],
+    [
+     168,
+     "0x00583A70",
+     "queue_function",
+     "sub_00583A70",
+     0,
+     "func"
+    ],
+    [
+     180,
+     "0x00583B30",
+     "queue_function",
+     "sub_00583B30",
+     0,
+     "func"
+    ],
+    [
+     192,
+     "0x00582A00",
+     "queue_function",
+     "sub_00582A00",
+     0,
+     "func"
+    ],
+    [
+     204,
+     "0x00582A30",
+     "names.json",
+     "D2GAME_SHRINES_Portal",
+     0,
+     "func"
+    ],
+    [
+     216,
+     "0x00582C40",
+     "queue_function",
+     "sub_00582C40",
+     0,
+     "func"
+    ],
+    [
+     228,
+     "0x00582DA0",
+     "source",
+     "D2GAME_SHRINES_Storm",
+     0,
+     "func"
+    ],
+    [
+     240,
+     "0x00583050",
+     "queue_function",
+     "sub_00583050",
+     0,
+     "func"
+    ],
+    [
+     252,
+     "0x005830E0",
+     "queue_function",
+     "sub_005830E0",
+     0,
+     "func"
+    ],
+    [
+     264,
+     "0x00583410",
+     "queue_function",
+     "sub_00583410",
+     0,
+     "func"
+    ]
+   ],
    "region": "rdata",
-   "size": 8,
-   "struct": "#pragma pack(push, 1)\nstruct d2data_006E1850_t\n{\n    unsigned char b0[8];\n};\n#pragma pack(pop)",
-   "tail": "; // 0x006E1850\n#pragma comment(linker, \"/alternatename:?sgcptShrineChart@@3QBUD2ShrineTableStrc@@B=_gData_006E1850\")",
-   "va": "0x006E1850"
+   "size": 288,
+   "struct": null,
+   "tail": "; // 0x006E1850",
+   "va": "0x006E1850",
+   "type": "D2ShrineTableStrc",
+   "stars": 0,
+   "fill": 24,
+   "model": {
+    "k": "arr",
+    "n": 24,
+    "size": 288,
+    "elem": {
+     "k": "struct",
+     "name": "D2ShrineTableStrc",
+     "size": 12,
+     "members": [
+      [
+       "pfShrineCallback",
+       0,
+       {
+        "fn": true,
+        "k": "ptr",
+        "size": 4,
+        "spell": "ObjShrineFunction"
+       }
+      ],
+      [
+       "nStatId",
+       4,
+       {
+        "k": "prim",
+        "kind": "s",
+        "name": "int",
+        "size": 4
+       }
+      ],
+      [
+       "nStateId",
+       8,
+       {
+        "k": "prim",
+        "kind": "s",
+        "name": "int",
+        "size": 4
+       }
+      ]
+     ]
+    }
+   },
+   "sourced": true
   },
   {
    "alias": false,
@@ -88464,241 +88693,6 @@
    "tail": "; // 0x00732EAC",
    "type": "int",
    "va": "0x00732EAC"
-  },
-  {
-   "alias": true,
-   "cname": "gData_006E1858",
-   "declared": true,
-   "decorated": "?gaShrineSkillBoostStates@@3PAUD2EventState00583BF0Strc@@A",
-   "file": "Source/D2Game/OBJECTS/ObjMode.cpp",
-   "fill": 23,
-   "form": "declared",
-   "fwd": "extern \"C\" const D2EventState00583BF0Strc gData_006E1858[23]; // 0x006E1858",
-   "head": "extern \"C\" const D2EventState00583BF0Strc gData_006E1858[23] = ",
-   "model": {
-    "elem": {
-     "k": "struct",
-     "members": [
-      [
-       "nState",
-       0,
-       {
-        "k": "prim",
-        "kind": "s",
-        "name": "int",
-        "size": 4
-       }
-      ],
-      [
-       "unk_04",
-       4,
-       {
-        "elem": {
-         "k": "prim",
-         "kind": "s",
-         "name": "int",
-         "size": 4
-        },
-        "k": "arr",
-        "n": 2,
-        "size": 8
-       }
-      ]
-     ],
-     "name": "D2EventState00583BF0Strc",
-     "size": 12
-    },
-    "k": "arr",
-    "n": 23,
-    "size": 276
-   },
-   "name": "gaShrineSkillBoostStates",
-   "pointers": [
-    [
-     4,
-     "0x005828E0",
-     "queue_function",
-     "sub_005828E0",
-     0,
-     "func"
-    ],
-    [
-     16,
-     "0x00582860",
-     "queue_function",
-     "sub_00582860",
-     0,
-     "func"
-    ],
-    [
-     28,
-     "0x005828A0",
-     "queue_function",
-     "sub_005828A0",
-     0,
-     "func"
-    ],
-    [
-     40,
-     "0x00582940",
-     "queue_function",
-     "sub_00582940",
-     0,
-     "func"
-    ],
-    [
-     52,
-     "0x005829A0",
-     "queue_function",
-     "sub_005829A0",
-     0,
-     "func"
-    ],
-    [
-     64,
-     "0x00583B30",
-     "queue_function",
-     "sub_00583B30",
-     0,
-     "func"
-    ],
-    [
-     76,
-     "0x005839B0",
-     "queue_function",
-     "sub_005839B0",
-     0,
-     "func"
-    ],
-    [
-     88,
-     "0x00583B30",
-     "queue_function",
-     "sub_00583B30",
-     0,
-     "func"
-    ],
-    [
-     100,
-     "0x00583B30",
-     "queue_function",
-     "sub_00583B30",
-     0,
-     "func"
-    ],
-    [
-     112,
-     "0x00583B30",
-     "queue_function",
-     "sub_00583B30",
-     0,
-     "func"
-    ],
-    [
-     124,
-     "0x00583B30",
-     "queue_function",
-     "sub_00583B30",
-     0,
-     "func"
-    ],
-    [
-     136,
-     "0x00583BF0",
-     "owner",
-     "D2GAME_SHRINES_SkillBoost",
-     0,
-     "func"
-    ],
-    [
-     148,
-     "0x00583B30",
-     "queue_function",
-     "sub_00583B30",
-     0,
-     "func"
-    ],
-    [
-     160,
-     "0x00583A70",
-     "queue_function",
-     "sub_00583A70",
-     0,
-     "func"
-    ],
-    [
-     172,
-     "0x00583B30",
-     "queue_function",
-     "sub_00583B30",
-     0,
-     "func"
-    ],
-    [
-     184,
-     "0x00582A00",
-     "queue_function",
-     "sub_00582A00",
-     0,
-     "func"
-    ],
-    [
-     196,
-     "0x00582A30",
-     "names.json",
-     "D2GAME_SHRINES_Portal",
-     0,
-     "func"
-    ],
-    [
-     208,
-     "0x00582C40",
-     "queue_function",
-     "sub_00582C40",
-     0,
-     "func"
-    ],
-    [
-     220,
-     "0x00582DA0",
-     "source",
-     "D2GAME_SHRINES_Storm",
-     0,
-     "func"
-    ],
-    [
-     232,
-     "0x00583050",
-     "queue_function",
-     "sub_00583050",
-     0,
-     "func"
-    ],
-    [
-     244,
-     "0x005830E0",
-     "queue_function",
-     "sub_005830E0",
-     0,
-     "func"
-    ],
-    [
-     256,
-     "0x00583410",
-     "queue_function",
-     "sub_00583410",
-     0,
-     "func"
-    ]
-   ],
-   "region": "rdata",
-   "size": 276,
-   "stars": 0,
-   "struct": null,
-   "tail": "; // 0x006E1858\n#pragma comment(linker, \"/alternatename:?gaShrineSkillBoostStates@@3PAUD2EventState00583BF0Strc@@A=_gData_006E1858\")",
-   "type": "D2EventState00583BF0Strc",
-   "va": "0x006E1858",
-   "zero_tail": 4
   },
   {
    "alias": false,

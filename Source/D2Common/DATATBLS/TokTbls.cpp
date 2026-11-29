@@ -1,34 +1,11 @@
 #include "D2Common.h"
 #include "D2Records.h"
+#include "D2TokRecord.h"
 
 struct D2PoolSystemStrc;
 struct D2BinFieldStrc;
 
 void* __stdcall DATATBLS_CompileTxt(void* hArchive, const char* szName, D2BinFieldStrc* pTbl, int* pRecordCount, int nRecordSize); // 0x006122F0
-
-// A record of the token tables (composit, armtype, plrtype, monmode, objtype, objmode): a name and its code.
-// Only monmode.txt fills the sixteen direction counts.
-struct D2TokRecord
-{
-    char szName[32];
-    unsigned int dwToken;
-    unsigned char nDTDir;
-    unsigned char nNUDir;
-    unsigned char nWLDir;
-    unsigned char nGHDir;
-    unsigned char nA1Dir;
-    unsigned char nA2Dir;
-    unsigned char nBLDir;
-    unsigned char nSCDir;
-    unsigned char nS1Dir;
-    unsigned char nS2Dir;
-    unsigned char nS3Dir;
-    unsigned char nS4Dir;
-    unsigned char nDDDir;
-    unsigned char nKBDir;
-    unsigned char nSQDir;
-    unsigned char nRNDir;
-};
 
 D2TokRecord* gpCompositTxt;                                                                                 // 0x0096D4EC
 

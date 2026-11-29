@@ -2114,3 +2114,8 @@ void __fastcall PLRSAVE2_InitializeStats(D2GameStrc* pGame, D2UnitStrc* pUnit, i
     }
 }
 
+extern const int gnPlrSave2ErrorRemap[PLRSAVE2ERROR_COUNT] = // 0x006E1208
+{
+    0, 14, 9, 14, 9, 14, 14, 1, 24, 23, 21, 20, 19, 17, 18, 2,
+    3, 11, 4, 5, 7, 8, 10, 10, 14, 26, 25,
+};

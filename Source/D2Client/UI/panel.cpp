@@ -68,12 +68,6 @@ extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 
 
 unsigned int __cdecl GAME_GetTickCounter(); // 0x0044DA90
 
-void __stdcall TEXTURE_CelDraw(D2GfxDataStrc* pData, int nXPos, int nYPos, unsigned int dwGamma, int eDrawMode, unsigned char* pPalette); // 0x004F6480
-
-int __stdcall STATLIST_UnitGetStatValue(D2UnitStrc* pUnit, int nStatId, unsigned short nLayer); // 0x00625480
-
-
-
 D2OrbSmoothStrc gaOrbSmooth[3]; // 0x007BEF30
 
 static int gbControlPanelClicked;        // 0x007BEFA4
@@ -120,10 +114,6 @@ extern D2HotkeySlotTableStrc gtHotkeySlots_007C0300; // 0x007C0300
 
 
 
-
-extern int gbSkillSelectRight; // 0x007C07FC
-
-extern int gbSkillTabPressed; // 0x007C0C38
 
 
 
@@ -194,26 +184,8 @@ extern "C" size_t __cdecl strlen(const char* szString);
 
 void __fastcall TEXT_DrawCenteredText(int nLeft, int nY, int nRight, const Unicode* wszText, int nColor); // 0x004A7080
 
-void __fastcall ARCHIVE_FreeClientCellFile(void* pCel); // 0x00478A00
-
-void __cdecl PARTY_DrawPanelQuad(); // 0x00499E50
-
-void __cdecl PARTY_DrawPartyRows(); // 0x0049C270
-
-void __cdecl PARTY_DrawPartyButtons(); // 0x0049A510
-
-void __cdecl TEXT_DrawPanelCloseButton(); // 0x0049A950
-
-void __cdecl PARTY_DrawRosterHoverHints(); // 0x0049ABD0
-
-void __cdecl PARTY_DrawRosterButtonHints(); // 0x0049B330
-
-void __cdecl PARTY_RefreshRosterIndices(); // 0x0049A9B0
-
 
 extern int gpBeltItemB; // 0x007BEFAC
-
-extern void* gpPartyBoxesCel; // 0x007BF020
 
 extern unsigned char gnBoxColor; // 0x007BF034
 
@@ -252,8 +224,6 @@ int __stdcall ITEMS_CheckItemFlag(D2UnitStrc* pItem, unsigned int dwFlag, int nL
 
 
 
-extern void* gpPopBeltCel; // 0x007BEF10
-
 unsigned char gabBeltColors[4];                                                                    // 0x007BEF6C
 
 int gbBeltRowsShown;                                                                                      // 0x007BEFA0
@@ -276,16 +246,7 @@ void* gpInvGoldBtnCel; // 0x007BF024
 
 void* gpPartyBarCel; // 0x007BF028
 
-void __cdecl PARTY_DrawPlayerName(); // 0x0049A580
-
-int __stdcall STATLIST_GetUnitBaseStat(D2UnitStrc* pUnit, int nStatId, unsigned short nLayer); // 0x006253B0
-
-
-
-
 struct D2StaticPathStrc;
-
-void __fastcall ITEM_SetUninterruptableState(D2UnitStrc* pItem); // 0x004C21F0
 
 static void PANEL_HoverBeltBox(int nX, D2InventoryStrc* pInventory, int nY); // 0x00498930
 
@@ -314,8 +275,6 @@ struct D2QtyWarnStrc
     unsigned int nLevel2;
 };
 
-extern unsigned char gabSlots[]; // 0x007BEFB4
-
 extern int gaBodyLocs[]; // 0x00722374
 
 extern unsigned int gnBodyLocCount; // 0x0072237C
@@ -323,8 +282,6 @@ extern unsigned int gnBodyLocCount; // 0x0072237C
 extern D2QtyWarnStrc gaQtyWarn[]; // 0x00722380
 
 extern unsigned int gnQtyWarnCount; // 0x007223E4
-
-int __fastcall GAME_GetUnitClassId(D2UnitStrc* pUnit); // 0x00451F60
 
 void __stdcall INV_DrawWarningIcon(int nFrame); // 0x00497C50
 
@@ -2188,8 +2145,6 @@ void __stdcall PANEL_BeltClickMsg(SMSGHANDLER_PARAMS* pMsg)
 }
 
 
-
-extern D2PartyRowStrc* gpRosterUnits;  // 0x007BF014
 
 
 

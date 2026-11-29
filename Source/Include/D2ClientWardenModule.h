@@ -18,7 +18,9 @@ struct WardenHeaderStrc
     unsigned int unk0x04;
     unsigned int dwRelocOffset;
     unsigned int nRelocCount;
-    unsigned int unk0x10[3];
+    unsigned int dwExportOffset;
+    unsigned int nExportCount;
+    unsigned int nExportBase;
     unsigned int dwImportOffset;
     unsigned int nImportCount;
     unsigned int nSections;
