@@ -33,7 +33,7 @@ struct D2SoundEnvironTxtStrc;
 struct D2UnitTargetStrc;
 struct D2MissilesTxt;
 struct D2UnitStrc;
-struct D2CinematicPacketStrc;
+struct D2GSPacketSrv61;
 struct D2GSPacketSrv98;
 struct D2GSPacketSrv42;
 struct D2GSPacketSrv5E;
@@ -705,7 +705,7 @@ void __cdecl MONSTER_BeginTradeWait(); // 0x004B8CB0
 void __fastcall MONSTER_SendGoldRequest(unsigned long nGold); // 0x004B9110
 void __cdecl sub_004B91F0_CloseWait(); // 0x004B91F0
 void __fastcall sub_004B92B0_StorePacketText(const D2GSPacketSrv5E* pPacket); // 0x004B92B0
-void __fastcall sub_004B9320_PlayCinematicFromPacket(const D2CinematicPacketStrc* pPacket); // 0x004B9320
+void __fastcall sub_004B9320_PlayCinematicFromPacket(const D2GSPacketSrv61* pPacket); // 0x004B9320
 float __fastcall sub_004B93A0_ClampFloat(float fValue, float fMin, float fMax); // 0x004B93A0
 void __fastcall SOUNDINST_SetValue(int nKey, int nValue); // 0x004B9B50
 int __cdecl SOUNDINST_IsSongPlaying(); // 0x004B9C60
@@ -882,7 +882,7 @@ extern int gbTextBoxDone; // 0x007BF1BC
 extern int gnTextActive; // 0x007BF1C0
 extern int gbTextBoxShown; // 0x007BF1C8
 extern unsigned short gwTextStringId; // 0x007BF212
-extern D2ClientTextDataStrc* gpTextData; // 0x007BF228
+extern D2ItemsTxt* gpTextData; // 0x007BF228
 extern unsigned long gnStartTick; // 0x007BF22C
 extern int gbTextSound; // 0x007BF230
 extern unsigned char gbTextHoverSet; // 0x007BF23A
@@ -932,7 +932,7 @@ void __stdcall INV_DrawItemSockets(D2UnitStrc* item, D2InventoryGridInfoStrc* gr
 void __stdcall INV_DrawUnitInventory(D2UnitStrc* pUnit); // 0x00483FF0
 void __cdecl INV_SetupPanelButtons(); // 0x00487ED0
 void __stdcall INV_DrawRecipeScroll(); // 0x0048BC10
-void __fastcall TEXT_OpenTextData(D2UnitStrc* pUnit, D2ClientTextDataStrc* pTextData); // 0x0049FF90
+void __fastcall TEXT_OpenTextData(D2UnitStrc* pUnit, D2ItemsTxt* pTextData); // 0x0049FF90
 int __fastcall NPCMENU_HandleTradeClick(D2UnitStrc* pPlayer, D2UnitStrc* pItem, int nMode, int nX, int nY, int nArg, int bCheckTick, int bRepairAll); // 0x004B3870
 extern "C" void __cdecl MONSTER_SendState(); // 0x004B90B0
 extern char gszClientCharName[16]; // 0x007A05C4

@@ -17,21 +17,9 @@ struct D2CacheBlockEntryStrc;
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(long volatile* pDestination, long nExchange, long nComparand); // 0x006CC3A0
 
-int __cdecl BNMESSQUEUE_FreeAllMessages(); // 0x00520440
-
 extern "C" int __cdecl BNDOWNLOAD_SetDisconnected(); // 0x00520AD0
 
 extern BnClientInterface gtBnClientInterface; // 0x0072FAA0
-
-extern int gdwServerToken; // 0x008818BC
-
-extern long gnConnected; // 0x00881BF0
-
-extern long gnReceiveThreads; // 0x00881BF4
-
-extern long gnDnsDone; // 0x00881BFC
-
-extern long gnSendBusy; // 0x00881C00
 
 
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
@@ -84,10 +72,6 @@ extern "C" void __cdecl CACHE_WriteCachedFile(); // 0x00519DB0
 extern "C" void __cdecl BNSEND_GetGatewayAccess(); // 0x0051C180
 int __cdecl BNDOWNLOAD_IsReady(); // 0x0051CA30
 extern "C" int __fastcall BNSEND_LoadBNetNews(int (__fastcall* pfnMessage)(unsigned int nStamp, const char* szText), int (__cdecl* pfnRefresh)()); // 0x0051DBF0
-int __fastcall BNDOWNLOAD_RequestNamedFile(const char* szText, int nLen); // 0x00520020
-unsigned int __fastcall BNMESSQUEUE_TakeMessage(int* pId, void* pBuffer); // 0x005203B0
-int __fastcall BNMESSQUEUE_TakeState(D2BnStateStrc* pState); // 0x00520580
-void* __cdecl BNSEND_GetInfoText(); // 0x00520650
 
 #pragma pack(push, 1)
 struct d2data_0072FAA0_t

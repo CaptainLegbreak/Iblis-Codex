@@ -269,7 +269,7 @@ void __fastcall QUESTS_QuickRemovePlayerGUID(D2QuestDataStrc* pQuest, D2QuestArg
 
 static void __stdcall ACT2Q4_InitializeJerhynMonster(D2QuestDataStrc* pQuestData, D2CoordStrc* pCoords, D2ActiveRoomStrc* pRoom); // 0x0059EF70
 
-int __fastcall MONSTERAI_HasInteractUnit(void*); // 0x00572DC0
+int __fastcall MONSTERAI_HasInteractUnit(D2MonsterInteractStrc*); // 0x00572DC0
 
 void __fastcall MONSTERAI_CloseNpcInteractions(D2GameStrc* pGame, D2UnitStrc* pMonster, void(__fastcall* pCallback)(D2UnitStrc*), char bClientSide); // 0x00573180
 
@@ -1034,7 +1034,7 @@ struct D2ActiveRoomStrc;
 
 struct D2CoordStrc;
 
-static inline void* GetMonsterInteract(D2UnitStrc* unit) {
+static inline D2MonsterInteractStrc* GetMonsterInteract(D2UnitStrc* unit) {
     if (unit && unit->dwUnitType==UNIT_MONSTER && unit->pMonsterData) return unit->pMonsterData->pMonInteract;
     return 0;
 }
@@ -1115,7 +1115,7 @@ void __stdcall ACT2Q4_InitializeJerhynMonster(D2QuestDataStrc* quest,D2CoordStrc
     if (ex->bJerhynStartInitialized==1) {
         D2UnitStrc* unit=SUNIT_GetServerUnit(quest->pGame,1,ex->nJerhynGUID);
         if (unit) {
-            void* interact=GetMonsterInteract(unit);
+            D2MonsterInteractStrc* interact=GetMonsterInteract(unit);
             if (MONSTERAI_HasInteractUnit(interact)) {
                 MONSTERAI_CloseNpcInteractions(quest->pGame,unit,0,1);
                 return;
@@ -1252,7 +1252,7 @@ void __fastcall ACT2Q4_SetPortalMode(D2GameStrc* pGame, int nLevelId)
     }
 }
 
-static inline void* QUESTS_GetMonsterInteract(D2UnitStrc* pUnit)
+static inline D2MonsterInteractStrc* QUESTS_GetMonsterInteract(D2UnitStrc* pUnit)
 {
     if (pUnit && pUnit->dwUnitType == UNIT_MONSTER && pUnit->pMonsterData)
     {

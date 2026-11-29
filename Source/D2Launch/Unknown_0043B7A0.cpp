@@ -36,16 +36,12 @@ int __stdcall CHARSEL_OnChangePasswordTick(SMSGHANDLER_PARAMS* pMsg); // 0x0043B
 extern "C" __declspec(dllimport) void __stdcall OutputDebugStringA(const char* szText);                     // 0x006CC200
 
 
-int __stdcall D2Win_RunMessageLoop(D2LaunchCallback pfnCallback);                                          // 0x004FA590
-
 D2ComInterfaceStrc* __cdecl sub_00518C00();                                                           // 0x00518C00
 
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
 
-
-void __cdecl MAINMENUS_UpdateProgress(); // 0x0042F990
 
 
 void __fastcall MAINMENUS_SetValue(int nValue); // 0x0042FF10
@@ -58,13 +54,7 @@ static int gbBattleNetConnected; // 0x0077AC08
 
 static int gbConnecting; // 0x0077AC0C
 
-void __cdecl MAINMENUS_DestroyStatusScreen(); // 0x0042F880
-
-void __cdecl CHARSEL_CreateConnectScreen(); // 0x00436D50
-
 int __stdcall sub_00436E90_AlwaysOne(int nArg); // 0x00436E90
-
-int __cdecl MAINMENUS_IsConnectCancelled(); // 0x00436EA0
 
 int __stdcall CHARSEL_OnLogonTick(int nArg); // 0x0043B890
 
@@ -77,19 +67,11 @@ int __fastcall CHARSEL_HandleStatus(D2StatusStrc* pStatus); // 0x0043B9F0
 extern "C" __declspec(dllimport) int __stdcall TerminateProcess(void* hProcess, unsigned int nExitCode); // 0x006CC274
 
 
-void __cdecl MAINMENUS_ShowProgressScreen(); // 0x0042F890
-
-void __cdecl MAINMENUS_ClearStopMainLoop(); // 0x0042FA20
-
 int __stdcall MAINMENUS_UpdateConnectStatus(int nArg); // 0x004374F0
-
-void __cdecl MAINMENUS_CreateStatusScreen(); // 0x00437550
 
 int __stdcall CHARSEL_OnDownloadTick(int nArg); // 0x0043B850
 
 void __stdcall Unload(int nValue); // 0x00517ED0
-
-extern int gbConnectCancelled; // 0x007795F4
 
 // 0x0043B7A0
 int __fastcall CHARSEL_InitFuncTable(D2ConfigStrc* pRecord)
@@ -208,7 +190,6 @@ struct UnicodeChar : Unicode
 void __fastcall MAINMENUS_ShowTwoTexts(const Unicode* pText1, const Unicode* pText2, D2LaunchDoneFn pfnDone); // 0x00433130
 void __fastcall MAINMENUS_ShowThreeTexts(const Unicode* pText1, const Unicode* pText2, const Unicode* pText3, D2LaunchDoneFn pfnDone); // 0x004331C0
 void __fastcall MAINMENUS_ShowFourTexts(const Unicode* pText1, const Unicode* pText2, const Unicode* pText3, const Unicode* pText4, D2LaunchDoneFn pfnDone); // 0x004332B0
-void __cdecl MAINMENUS_ShowLoginScreen(); // 0x00435330
 extern int gnLogonRetries; // 0x0070CC4C
 extern char gszLastAccount[16]; // 0x0077ABF4
 

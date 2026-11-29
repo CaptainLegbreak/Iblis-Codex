@@ -26,8 +26,6 @@ typedef int (__fastcall* D2WinControlFn)(D2WinControlStrc* pControl);
 
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
-int __stdcall SMACK_Decode(D2WinSmackStrc* pSmack, const char* szFileName, int nVersion); // 0x00506910
-
 extern unsigned int gdwBitMasks[]; // 0x006CE268
 
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0

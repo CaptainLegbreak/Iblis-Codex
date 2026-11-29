@@ -59,7 +59,6 @@ struct D2CommonChatIgnoreListStrc;
 struct D2TextBoxStrc;
 
 
-struct D2ClientTextDataStrc;
 
 struct D2UnitStrc;
 
@@ -358,7 +357,7 @@ int gnKeyConfigThumbY = (gnAutomapHeight - 420) / 2 + 47; // 0x007C02CC
 
 
 
-extern int gbRedraw; // 0x007C0280
+extern "C" int gbRedraw; // 0x007C0280
 
 int gnKeyConfigSelected; // 0x007C02B0
 

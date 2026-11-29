@@ -12,19 +12,9 @@
 #include "D2MultiApi.h"
 #include "D2BNClientApi.h"
 #include "D2WinControls.h"
-int __fastcall MAINMENUS_ReadPaletteFiles(const char* szFile1, const char* szFile2); // 0x0042F2E0
-void __cdecl MAINMENUS_ShowLocalAddress();                                                                                // 0x0042FF20
+#include "D2WinApi2.h"
 int __cdecl MAINMENUS_FreeSlots();                                                                       // 0x00430A20
-void __cdecl MAINMENUS_UpdateTwoEditOk();                                                                                // 0x00436CF0
 int __stdcall MAINMENUS_OnTwoEditChange(int nArg);                                                                       // 0x00436D40
-int __cdecl CHATDLG_DestroyGameListControls();                                                                                 // 0x00444E20
-extern D2WinControlStrc* gpControl_00779338;                                                                // 0x00779338
-extern D2WinControlStrc* gpControl_00779344;                                                                // 0x00779344
-extern D2WinControlStrc* gpControl_00779588;                                                                // 0x00779588
-extern D2WinControlStrc* gpControl_007795A0;                                                                // 0x007795A0
-extern D2WinControlStrc* gpControl_007795A4;                                                                // 0x007795A4
-extern D2WinControlStrc* gpControl_007795E0;                                                                       // 0x007795E0
-extern D2WinControlStrc* gpControl_007795E4;                                                                       // 0x007795E4
 extern int gbGatewayFlag;                                                                          // 0x00779954
 extern D2WinControlStrc* gpControl_007799D4;                                                                       // 0x007799D4
 extern int gfConnectCancelled;                                                                              // 0x007799D8
@@ -39,7 +29,6 @@ struct D2WinButtonStrc;
 struct D2CelFileStrc;
 struct D2CharSelCacheStrc;
 class BNGatewayAccess;
-void __cdecl CHARSEL_CreateCharListControls(); // 0x0043A800
 extern int gnSelectionA; // 0x0070CC04
 extern D2WinControlStrc* gpControl_007799F8; // 0x007799F8
 extern D2WinControlStrc* gpScrollUpButton; // 0x00779A1C
@@ -48,21 +37,14 @@ extern D2WinControlStrc* gpScrollDownButton; // 0x00779B64
 extern char gszEnteredName[]; // 0x00779C88
 extern int gnCharEntryCount; // 0x00779DC4
 void __cdecl MAINMENUS_DestroyControls(); // 0x0042F3F0
-void __cdecl CHARSEL_UpdateButtons(); // 0x0043A730
 extern int gbFlag_00779C6C; // 0x00779C6C
 void __fastcall MAINMENUS_ShowText(const Unicode* pText, D2LaunchDoneFn pfnDone); // 0x00433450
-void __cdecl CHARSEL_FreeCharList(); // 0x00438EA0
-void __cdecl CHARSEL_ShowMessage(); // 0x0043A5D0
 void __cdecl sub_00438F70();
 extern int gnBusy; // 0x00779DAC
 extern char* gpszName; // 0x00779DB0
 extern "C" void* __cdecl memset(void* pDest, int nValue, unsigned int nSize);
-void __cdecl CHARSEL_InitCharList(); // 0x0043AE30
 void __fastcall CHARSEL_UseName(char* szName); // 0x0043ADB0
-int __fastcall TEXTBOX_AddLine(D2WinTextBoxStrc* pTextBox, const Unicode* wszText, int nColor, char bIsWrapped, int nIndent); // 0x004FC9B0
-extern D2CelFileStrc* gpCharSelectBckgCelFile; // 0x00779768
 extern int gnTopRow; // 0x00779DC8
-void __cdecl MAINMENUS_UpdateProgress(); // 0x0042F990
 extern "C" int __cdecl strcmp(const char* sz1, const char* sz2);
 int __fastcall MAINMENUS_ShowOptionDescription(unsigned int nArg, int nMode, int nStringId1, int nStringId2); // 0x004307A0
 void __fastcall CHARSEL_JoinSelectedWithDifficulty(SMSGHANDLER_PARAMS* pMsg, int nMode); // 0x00439AF0
@@ -74,9 +56,6 @@ extern D2WinControlStrc* gapRowControls[8]; // 0x00779A20
 extern D2WinControlStrc* gpControl_00779C70; // 0x00779C70
 extern D2WinControlStrc* gpControl_00779C78; // 0x00779C78
 
-void __cdecl CHARSEL_FreeCache(); // 0x00437B90
-void __cdecl CHARSEL_UpdateButtons(); // 0x0043A730
-void __cdecl CHARSEL_ResetRealmScreen(); // 0x0043A7E0
 int __stdcall CHARSEL_CopyName(int nArg); // 0x0043A9A0
 static inline void* CharSelCache_FindData(unsigned int dwHash, int nTick)
 {
@@ -231,8 +210,6 @@ void __cdecl CHARSEL_InitCharSelectScreen()
         D2SOUND_SetStreamChannelValue(1);
     CONTROL_SetEnabled(gpControl_007799F8, 1);
 }
-void __cdecl CHARSEL_ClearFuncTable(); // 0x0043B800
-void __cdecl CHARSEL_SetCancelled(); // 0x0043B810
 int __stdcall CHARSEL_OnDownloadTick(SMSGHANDLER_PARAMS* pMsg); // 0x0043B850
 int __stdcall CHARSEL_OnLogonTick(SMSGHANDLER_PARAMS* pMsg); // 0x0043B890
 int __stdcall CHARSEL_OnCreateAccountTick(SMSGHANDLER_PARAMS* pMsg); // 0x0043B8E0

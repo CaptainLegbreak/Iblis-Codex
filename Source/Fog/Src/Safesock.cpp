@@ -58,8 +58,6 @@ extern "C" const char gszEmptyAssertText; // 0x006CC837
 
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
-void __cdecl LOGMANAGER_CloseLogFiles(); // 0x0040F960
-
 extern "C" size_t __cdecl strlen(const char* szString);
 
 void __fastcall ERRORMANAGER_DumpThread(unsigned long dwThreadId, D2ThreadContextStrc* pThreadContext, D2CrashPrintFn pfnPrint, void* pContext, bool bSymbols, bool bHeader, int nArg7); // 0x00403070
@@ -295,8 +293,6 @@ const char* __fastcall FOG_GetHostIPAddress()
     return gszResolvedHostIP;
 }
 
-
-extern int gbWritingCrashReport; // 0x0074F0C8
 
 // 0x0040D890
 int __fastcall FOG_SOCKET_WSAStartup()

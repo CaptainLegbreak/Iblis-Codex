@@ -9,7 +9,7 @@
 
 struct D2BnetChatPacketStrc;
 struct D2DialogWidgetNodeStrc;
-struct D2SlotObjectStrc;
+struct D2ClientSoundStrc;
 struct D2SoundStrc;
 struct D2TextNodeStrc;
 struct D2DialogLineStrc;
@@ -177,7 +177,7 @@ struct D2SlotStrc
 {
     D2SoundStrc* pSound; // 0x00
     int nType; // 0x04
-    D2SlotObjectStrc* pObject; // 0x08
+    D2ClientSoundStrc* pObject; // 0x08
     D2SoundPosStrc tPos; // 0x0C
     int nVolume; // 0x18
     float fAttenuation; // 0x1C

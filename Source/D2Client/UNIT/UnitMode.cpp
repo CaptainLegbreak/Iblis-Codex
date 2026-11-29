@@ -60,8 +60,6 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount();
 int __fastcall SKILLS_StartSkillOnUnit(D2UnitStrc* pUnit, D2ClientSkillArgsStrc* pArgs); // 0x004C6EB0
 
 
-extern "C" void __stdcall PATH_SetPathTarget(D2DynamicPathStrc* pDynamicPath, D2UnitStrc* pUnit); // 0x00648B90
-
 extern unsigned int gdwBitMasks[]; // 0x006CE268
 
 extern "C" const char gszEmptyAssertText; // 0x006CC837

@@ -76,10 +76,9 @@ void* gpSpriteOutlineBuffer; // 0x00970F38
 #include "FogApi.h"
 #include "FogApi.h"
 #include "D2GlideApi.h"
+#include "D2DDrawApi.h"
 
 struct D2CelStrc;
-
-extern D2PaletteTableStrc* gpGfxPaletteView; // 0x007C9150
 
 struct D2TexturePoolEntryStrc
 {
@@ -114,15 +113,11 @@ extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);    
 void __stdcall CelDraw(D2GfxDataStrc* pContext, int nX, int nY, int nArg4, int nArg5, unsigned char* pBuffer, int nHeight, int nPitch, int nArg9, int nArg10, int nArg11); // 0x006014C0
 
 
-void __fastcall D3DCORE_LogDDrawError(const char* szWhere, int hResult); // 0x006B20E0
-
 void __fastcall D3DCORE_CopySurface(void* pTarget, D2DDSurfaceStrc* pSurface, int nRows); // 0x006B38A0
 
 void __fastcall D3DTEXTURECACHE_MoveToTail(D2TexturePoolStrc* pPool, int nIndex); // 0x006BA760
 
 int __fastcall D3DTEXTURECACHE_AllocOrEvict(D2TexturePoolStrc* pPool); // 0x006BA920
-
-extern unsigned long gdwRenderFlags; // 0x0096F3A8
 
 extern unsigned int gdwBitMasks[]; // 0x006CE268
 

@@ -344,12 +344,7 @@ int __fastcall NPCMENU_NpcMessageCallback(void* pContext, int nArg, int nValue);
 
 void __fastcall ROSTER_SetCtrlState(void* pPanel, int nValue); // 0x004B8370
 
-struct D2NpcMonListPacketStrc
-{
-    unsigned char nHeader;
-    unsigned char unk0x01;
-    unsigned short nMonIds[12];
-};
+#include "D2GSPacketSrv91.h"
 
 void __cdecl TEXT_ClearTextPanel();                                                                     // 0x004A1730
 
@@ -1823,15 +1818,15 @@ int __cdecl NPCMENU_IsGambleShop()
 }
 
 // 0x004B3510
-void __fastcall NPCMENU_FlagNpcEntries(D2NpcMonListPacketStrc* pPacket)
+void __fastcall NPCMENU_FlagNpcEntries(D2GSPacketSrv91* pPacket)
 {
     for (int i = 0; i < 12; ++i)
     {
-        if (pPacket->nMonIds[i] < sgptDataTables->nMonStatsTxtRecordCount)
+        if (pPacket->pNPCFlags[i] < sgptDataTables->nMonStatsTxtRecordCount)
         {
             for (int j = 0; j < gnNpcEntryCount; ++j)
             {
-                if (gaNpcEntries[j].nId == pPacket->nMonIds[i])
+                if (gaNpcEntries[j].nId == pPacket->pNPCFlags[i])
                 {
                     gaNpcEntries[j].bFlag = 1;
                 }

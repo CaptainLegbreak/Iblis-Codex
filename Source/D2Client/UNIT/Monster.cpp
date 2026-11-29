@@ -262,13 +262,6 @@ extern "C" unsigned short* __fastcall sub_005267E0(unsigned short* pDst, const u
 
 int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
 
-struct D2SeqModeStrc;
-
-struct D2SeqModeStrc
-{
-    int unk0x00;
-    int nMode;
-};
 
 void __fastcall MONSTER_HandleMonsterCommand(int nCommand, D2UnitStrc* pUnit, D2MonCommandStrc* pCommand); // 0x004AFF60
 
@@ -1855,7 +1848,7 @@ static void MONSTER_UpdateCollisionForMode(D2UnitStrc* pUnit, int nMode)
     }
 }
 
-int __fastcall MONSTER_HandleSequenceStop(D2UnitStrc* pUnit, D2SeqModeStrc* pMode); // 0x004B1280
+int __fastcall MONSTER_HandleSequenceStop(D2UnitStrc* pUnit, D2MonAnimRecStrc* pRecord); // 0x004B1280
 
 // 0x004AFF60
 void __fastcall MONSTER_HandleMonsterCommand(int nCommand, D2UnitStrc* pUnit, D2MonCommandStrc* pCommand)
@@ -2577,26 +2570,8 @@ void __fastcall MONSTER_InitHireling(D2UnitStrc* pUnit, D2HirelingInfoStrc* pInf
     ITEM_RefreshUnitEquipment(pUnit);
 }
 
-void __fastcall CUNIT_SetOverlayWithSound(D2UnitStrc* pUnit, int nOverlay, int nArg)
-{
-    if (!pUnit)
-        return;
+void __fastcall CUNIT_SetOverlayWithSound(D2UnitStrc* pUnit, int nOverlay, int nArg);
 
-    if (nArg > 0)
-        GFX_AddUnitOverlay(pUnit, nOverlay, 1, 0, nArg, 0, 0, 0);
-    else
-        GFX_AddUnitOverlay(pUnit, nOverlay, 2, 0, 0, 0, 0, 0);
-
-    switch (nOverlay)
-    {
-    case 0x97:
-        SOUNDINST_PlaySound(0x18C, pUnit, 0, 0, 0);
-        break;
-    case 0x98:
-        SOUNDINST_PlaySound(0x18D, pUnit, 0, 0, 0);
-        break;
-    }
-}
 
 static inline int sub_n5b_Distance(int nDelta)
 {
@@ -2703,7 +2678,7 @@ static inline D2MonStatsTxt* MONSTATS_GetUnitRecord(D2UnitStrc* pUnit, int nType
 }
 
 // 0x004B1280
-int __fastcall MONSTER_HandleSequenceStop(D2UnitStrc* pUnit, D2SeqModeStrc* pMode)
+int __fastcall MONSTER_HandleSequenceStop(D2UnitStrc* pUnit, D2MonAnimRecStrc* pRecord)
 {
     if (!pUnit)
     {
@@ -2734,7 +2709,7 @@ int __fastcall MONSTER_HandleSequenceStop(D2UnitStrc* pUnit, D2SeqModeStrc* pMod
     }
 
     int nResult = 0;
-    switch (pMode->nMode)
+    switch (pRecord->nMode)
     {
     case 0:
         UNITS_StopSequence(pUnit);

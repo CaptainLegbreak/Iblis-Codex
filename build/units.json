@@ -21663,12 +21663,12 @@
     {
      "va": "0x0049FF60",
      "length": 43,
-     "name": "@TEXT_AcceptWordPacket@4"
+     "name": "?TEXT_AcceptWordPacket@@YIXPAUD2GSPacketSrv50@@@Z"
     },
     {
      "va": "0x0049FF90",
      "length": 109,
-     "name": "?TEXT_OpenTextData@@YIXPAUD2UnitStrc@@PAUD2ClientTextDataStrc@@@Z"
+     "name": "?TEXT_OpenTextData@@YIXPAUD2UnitStrc@@PAUD2ItemsTxt@@@Z"
     },
     {
      "va": "0x004A0000",
@@ -23171,7 +23171,7 @@
     {
      "va": "0x004A28A0",
      "length": 38,
-     "name": "@QUESTLOG_AcceptShortPacket@4"
+     "name": "?QUESTLOG_AcceptShortPacket@@YIXPAUD2GSPacketSrv50@@@Z"
     },
     {
      "va": "0x004A28D0",
@@ -23556,7 +23556,7 @@
     {
      "va": "0x004B1280",
      "length": 280,
-     "name": "?MONSTER_HandleSequenceStop@@YIHPAUD2UnitStrc@@PAUD2SeqModeStrc@@@Z"
+     "name": "?MONSTER_HandleSequenceStop@@YIHPAUD2UnitStrc@@PAUD2MonAnimRecStrc@@@Z"
     },
     {
      "va": "0x004B13A0",
@@ -24200,7 +24200,7 @@
     {
      "va": "0x004B3380",
      "length": 237,
-     "name": "?NPCMENU_OnNpcWantsInteract@@YIXPAUD2PacketRecord6Strc@@@Z"
+     "name": "?NPCMENU_OnNpcWantsInteract@@YIXPAUD2GSPacketSrv8A@@@Z"
     },
     {
      "va": "0x004B3470",
@@ -24220,7 +24220,7 @@
     {
      "va": "0x004B3510",
      "length": 79,
-     "name": "?NPCMENU_FlagNpcEntries@@YIXPAUD2NpcMonListPacketStrc@@@Z"
+     "name": "?NPCMENU_FlagNpcEntries@@YIXPAUD2GSPacketSrv91@@@Z"
     },
     {
      "va": "0x004B3560",
@@ -24785,7 +24785,7 @@
     {
      "va": "0x004B9320",
      "length": 9,
-     "name": "?sub_004B9320_PlayCinematicFromPacket@@YIXPBUD2CinematicPacketStrc@@@Z"
+     "name": "?sub_004B9320_PlayCinematicFromPacket@@YIXPBUD2GSPacketSrv61@@@Z"
     },
     {
      "va": "0x004B9330",
@@ -25007,7 +25007,7 @@
     {
      "va": "0x004B97D0",
      "length": 177,
-     "name": "?SOUNDINST_GetSoundOffset@@YGXPAUD2UnitStrc@@HPAUD2SoundVecStrc@@@Z"
+     "name": "?SOUNDINST_GetSoundOffset@@YGXPAUD2UnitStrc@@HPAUD2SoundPosStrc@@@Z"
     },
     {
      "va": "0x004B9890",
@@ -25017,7 +25017,7 @@
     {
      "va": "0x004B98F0",
      "length": 164,
-     "name": "?SOUNDINST_SetSoundPosition@@YAXPAUD2ClientSoundStrc@@PAUD2SoundVecStrc@@@Z"
+     "name": "?SOUNDINST_SetSoundPosition@@YAXPAUD2ClientSoundStrc@@PAUD2SoundPosStrc@@@Z"
     },
     {
      "va": "0x004B99A0",
@@ -25352,7 +25352,7 @@
     {
      "va": "0x004BB200",
      "length": 13,
-     "name": "sub_004BB200_SetUnk20"
+     "name": "SetNumeric"
     },
     {
      "va": "0x004BB210",
@@ -25362,12 +25362,12 @@
     {
      "va": "0x004BB4D0",
      "length": 93,
-     "name": "?sub_004BB4D0_Slot15@EditBoxImplementation@@UAEXH@Z"
+     "name": "?SetValue@EditBoxImplementation@@UAEXH@Z"
     },
     {
      "va": "0x004BB530",
      "length": 41,
-     "name": "sub_004BB530_Slot14"
+     "name": "SetText"
     },
     {
      "va": "0x004BB560",
@@ -25377,7 +25377,7 @@
     {
      "va": "0x004BB5B0",
      "length": 23,
-     "name": "sub_004BB5B0_Slot12"
+     "name": "GetText"
     },
     {
      "va": "0x004BB5D0",
@@ -25426,12 +25426,12 @@
     {
      "va": "0x004BB990",
      "length": 13,
-     "name": "sub_004BB990_SetUnk18"
+     "name": "SetTextWidth"
     },
     {
      "va": "0x004BB9A0",
      "length": 13,
-     "name": "sub_004BB9A0_SetUnk24"
+     "name": "SetAllowRepeat"
     },
     {
      "va": "0x004BB9B0",
@@ -25516,17 +25516,17 @@
     {
      "va": "0x004BBB40",
      "length": 14,
-     "name": "sub_004BBB40_Slot14"
+     "name": "SetValue"
     },
     {
      "va": "0x004BBB50",
      "length": 14,
-     "name": "sub_004BBB50_Slot13"
+     "name": "SetText"
     },
     {
      "va": "0x004BBB60",
      "length": 14,
-     "name": "sub_004BBB60_Slot15"
+     "name": "GetText"
     },
     {
      "va": "0x004BBB70",
@@ -25536,17 +25536,17 @@
     {
      "va": "0x004BBB80",
      "length": 14,
-     "name": "?sub_004BBB80_Forward@D2WrapperStrc@@UAEXH@Z"
+     "name": "?SetTextWidth@D2WrapperStrc@@UAEXH@Z"
     },
     {
      "va": "0x004BBB90",
      "length": 14,
-     "name": "sub_004BBB90_SetUnk24"
+     "name": "SetAllowRepeat"
     },
     {
      "va": "0x004BBBA0",
      "length": 14,
-     "name": "sub_004BBBA0_SetUnk20"
+     "name": "SetNumeric"
     },
     {
      "va": "0x004BBBB0",
@@ -28546,36 +28546,13 @@
    ]
   },
   {
-   "file": "Source/D2Client/Unknown_004DF1C0.cpp",
+   "file": "Source/D2Client/Unknown_004DF4B0.cpp",
    "rank": 0,
    "functions": [
     {
      "va": "0x004DF1C0",
      "length": 699
     },
-    {
-     "va": "0x004E0730",
-     "length": 640
-    },
-    {
-     "va": "0x004E09B0",
-     "length": 117,
-     "name": "?sub_004E09B0_Init@D2RC4Strc@@QAEXPBEI@Z"
-    },
-    {
-     "va": "0x004E1120",
-     "length": 428
-    },
-    {
-     "va": "0x004E1400",
-     "length": 204
-    }
-   ]
-  },
-  {
-   "file": "Source/D2Client/Unknown_004DF4B0.cpp",
-   "rank": 0,
-   "functions": [
     {
      "va": "0x004DF4B0",
      "length": 85,
@@ -28592,9 +28569,26 @@
      "name": "??1WardenModule@@QAE@XZ"
     },
     {
+     "va": "0x004E0730",
+     "length": 640
+    },
+    {
+     "va": "0x004E09B0",
+     "length": 117,
+     "name": "?sub_004E09B0_Init@D2RC4Strc@@QAEXPBEI@Z"
+    },
+    {
      "va": "0x004E0A30",
      "length": 15,
      "name": "?SKILLS_CltDoClearSeqSpeed@@YIHPAUD2UnitStrc@@HH@Z"
+    },
+    {
+     "va": "0x004E1120",
+     "length": 428
+    },
+    {
+     "va": "0x004E1400",
+     "length": 204
     },
     {
      "va": "0x004E14D0",
@@ -28780,7 +28774,7 @@
     {
      "va": "0x004DFB50",
      "length": 207,
-     "name": "?SOUNDINST_GetFreeSlot@@YGPAUD2SlotStrc@@PAUD2SlotObjectStrc@@H@Z"
+     "name": "?SOUNDINST_GetFreeSlot@@YGPAUD2SlotStrc@@PAUD2ClientSoundStrc@@H@Z"
     },
     {
      "va": "0x004DFC20",

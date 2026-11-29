@@ -56,6 +56,7 @@ struct D2McpPacket10Strc;
 struct Unicode;
 
 #include "D2SCmdArgs.h"
+#include "StormApi2.h"
 
 union D2CdKeyWordStrc
 {
@@ -1480,8 +1481,6 @@ extern "C" unsigned long __cdecl strtoul(const char* szString, char** ppEnd, int
 
 extern "C" char* __cdecl strcpy(char* szDst, const char* szSrc);
 
-
-int __stdcall SCmdRegisterArgList(const D2SCmdArgStrc* pArgList, unsigned int nCount); // 0x006C4E50
 
 int __stdcall SCmdProcess(const char* szCmdLine, int bSkipProgName, int (__stdcall* pfnExtra)(const char*), int (__stdcall* pfnError)(const char*)); // 0x006C4FB0
 

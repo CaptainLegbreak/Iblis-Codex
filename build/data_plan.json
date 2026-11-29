@@ -972,18 +972,9 @@
    "lang": "cpp",
    "state": "included"
   },
-  "Source/D2Client/Unknown_004DF1C0.cpp": {
-   "bytes": 68,
-   "definitions": 2,
-   "externs": [],
-   "fn_types": {},
-   "include": "gen/data/Source/D2Client/Unknown_004DF1C0.inc",
-   "lang": "cpp",
-   "state": "included"
-  },
   "Source/D2Client/Unknown_004DF4B0.cpp": {
-   "bytes": 172,
-   "definitions": 4,
+   "bytes": 240,
+   "definitions": 6,
    "externs": [],
    "fn_types": {},
    "include": "gen/data/Source/D2Client/Unknown_004DF4B0.inc",
@@ -2745,13 +2736,11 @@
    "sourced": 3
   },
   "Source/D2Common/DATATBLS/ItemTbls_00634DC0.cpp": {
-   "bytes": 602,
-   "definitions": 86,
-   "externs": [],
-   "fn_types": {},
-   "include": "gen/data/Source/D2Common/DATATBLS/ItemTbls_00634DC0.inc",
+   "bytes": 0,
+   "definitions": 0,
    "lang": "cpp",
-   "state": "included"
+   "state": "sourced",
+   "sourced": 0
   },
   "Source/D2Common/INVENTORY/Inventory.cpp": {
    "bytes": 3706,
@@ -10355,15 +10344,15 @@
    "va": "0x00708C80"
   },
   {
-   "alias": true,
-   "cname": "gData_00708D10",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "?gatControlTemplates@@3PAUD2LaunchControlTemplateStrc@@A",
+   "decorated": null,
    "file": "Source/D2Launch/Src/MainMenus.cpp",
    "fill": 333,
    "form": "declared",
-   "fwd": "extern \"C\" D2LaunchControlTemplateStrc gData_00708D10[333]; // 0x00708D10",
-   "head": "extern \"C\" D2LaunchControlTemplateStrc gData_00708D10[333] = ",
+   "fwd": null,
+   "head": "extern D2LaunchControlTemplateStrc gatControlTemplates[333] = ",
    "model": {
     "elem": {
      "k": "struct",
@@ -14679,7 +14668,7 @@
    "size": 15984,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x00708D10\n#pragma comment(linker, \"/alternatename:?gatControlTemplates@@3PAUD2LaunchControlTemplateStrc@@A=_gData_00708D10\")",
+   "tail": "; // 0x00708D10",
    "type": "D2LaunchControlTemplateStrc",
    "va": "0x00708D10"
   },
@@ -15590,15 +15579,15 @@
    "sourced": true
   },
   {
-   "alias": true,
-   "cname": "gData_006D48E8",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "?gszTosPrefix@@3QBDB",
+   "decorated": null,
    "file": "Source/D2Launch/Src/MainMenus.cpp",
    "fill": 16,
    "form": "declared",
-   "fwd": "extern \"C\" const char gData_006D48E8[16]; // 0x006D48E8",
-   "head": "extern \"C\" const char gData_006D48E8[16] = ",
+   "fwd": null,
+   "head": "extern const char gszTosPrefix[16] = ",
    "model": {
     "elem": {
      "k": "prim",
@@ -15616,7 +15605,7 @@
    "size": 16,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006D48E8\n#pragma comment(linker, \"/alternatename:?gszTosPrefix@@3QBDB=_gData_006D48E8\")",
+   "tail": "; // 0x006D48E8",
    "type": "char",
    "va": "0x006D48E8"
   },
@@ -16354,15 +16343,15 @@
    "va": "0x00708D00"
   },
   {
-   "alias": true,
-   "cname": "gData_006D4D88",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "_gabDefault",
+   "decorated": null,
    "file": "Source/D2Launch/Src/MainMenus.cpp",
    "fill": 20,
    "form": "declared",
-   "fwd": "extern \"C\" const unsigned char gData_006D4D88[20]; // 0x006D4D88",
-   "head": "extern \"C\" const unsigned char gData_006D4D88[20] = ",
+   "fwd": null,
+   "head": "extern \"C\" const unsigned char gabDefault[20] = ",
    "model": {
     "elem": {
      "k": "prim",
@@ -16380,7 +16369,7 @@
    "size": 20,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006D4D88\n#pragma comment(linker, \"/alternatename:_gabDefault=_gData_006D4D88\")",
+   "tail": "; // 0x006D4D88",
    "type": "unsigned char",
    "va": "0x006D4D88"
   },
@@ -17125,15 +17114,15 @@
    "va": "0x006D3A08"
   },
   {
-   "alias": true,
-   "cname": "gData_006D55EC",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "_gszReplyFormat",
+   "decorated": null,
    "file": "Source/D2Multi/Src/ChatDlg.cpp",
    "fill": 12,
    "form": "declared",
-   "fwd": "extern \"C\" const char gData_006D55EC[12]; // 0x006D55EC",
-   "head": "extern \"C\" const char gData_006D55EC[12] = ",
+   "fwd": null,
+   "head": "extern \"C\" const char gszReplyFormat[12] = ",
    "model": {
     "elem": {
      "k": "prim",
@@ -17151,21 +17140,21 @@
    "size": 12,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006D55EC\n#pragma comment(linker, \"/alternatename:_gszReplyFormat=_gData_006D55EC\")",
+   "tail": "; // 0x006D55EC",
    "type": "char",
    "va": "0x006D55EC",
    "sourced": true
   },
   {
-   "alias": true,
-   "cname": "gData_006D55F8",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "_gszCorrectUsage",
+   "decorated": null,
    "file": "Source/D2Multi/Src/ChatDlg.cpp",
    "fill": 32,
    "form": "declared",
-   "fwd": "extern \"C\" const char gData_006D55F8[32]; // 0x006D55F8",
-   "head": "extern \"C\" const char gData_006D55F8[32] = ",
+   "fwd": null,
+   "head": "extern \"C\" const char gszCorrectUsage[32] = ",
    "model": {
     "elem": {
      "k": "prim",
@@ -17183,21 +17172,21 @@
    "size": 32,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006D55F8\n#pragma comment(linker, \"/alternatename:_gszCorrectUsage=_gData_006D55F8\")",
+   "tail": "; // 0x006D55F8",
    "type": "char",
    "va": "0x006D55F8",
    "sourced": true
   },
   {
-   "alias": true,
-   "cname": "gData_006D5618",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "_gszCommandSpace",
+   "decorated": null,
    "file": "Source/D2Multi/Src/ChatDlg.cpp",
    "fill": 4,
    "form": "declared",
-   "fwd": "extern \"C\" const char gData_006D5618[4]; // 0x006D5618",
-   "head": "extern \"C\" const char gData_006D5618[4] = ",
+   "fwd": null,
+   "head": "extern \"C\" const char gszCommandSpace[4] = ",
    "model": {
     "elem": {
      "k": "prim",
@@ -17215,21 +17204,21 @@
    "size": 4,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006D5618\n#pragma comment(linker, \"/alternatename:_gszCommandSpace=_gData_006D5618\")",
+   "tail": "; // 0x006D5618",
    "type": "char",
    "va": "0x006D5618",
    "sourced": true
   },
   {
-   "alias": true,
-   "cname": "gData_006D561C",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "_gszNobodyToReply",
+   "decorated": null,
    "file": "Source/D2Multi/Src/ChatDlg.cpp",
    "fill": 20,
    "form": "declared",
-   "fwd": "extern \"C\" const char gData_006D561C[20]; // 0x006D561C",
-   "head": "extern \"C\" const char gData_006D561C[20] = ",
+   "fwd": null,
+   "head": "extern \"C\" const char gszNobodyToReply[20] = ",
    "model": {
     "elem": {
      "k": "prim",
@@ -17247,21 +17236,21 @@
    "size": 20,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006D561C\n#pragma comment(linker, \"/alternatename:_gszNobodyToReply=_gData_006D561C\")",
+   "tail": "; // 0x006D561C",
    "type": "char",
    "va": "0x006D561C",
    "sourced": true
   },
   {
-   "alias": true,
-   "cname": "gData_006D5630",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "_gszCmdHome",
+   "decorated": null,
    "file": "Source/D2Multi/Src/ChatDlg.cpp",
    "fill": 8,
    "form": "declared",
-   "fwd": "extern \"C\" const char gData_006D5630[8]; // 0x006D5630",
-   "head": "extern \"C\" const char gData_006D5630[8] = ",
+   "fwd": null,
+   "head": "extern \"C\" const char gszCmdHome[8] = ",
    "model": {
     "elem": {
      "k": "prim",
@@ -17279,21 +17268,21 @@
    "size": 8,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006D5630\n#pragma comment(linker, \"/alternatename:_gszCmdHome=_gData_006D5630\")",
+   "tail": "; // 0x006D5630",
    "type": "char",
    "va": "0x006D5630",
    "sourced": true
   },
   {
-   "alias": true,
-   "cname": "gData_006D5638",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "_gszCmdHomeSpace",
+   "decorated": null,
    "file": "Source/D2Multi/Src/ChatDlg.cpp",
    "fill": 8,
    "form": "declared",
-   "fwd": "extern \"C\" const char gData_006D5638[8]; // 0x006D5638",
-   "head": "extern \"C\" const char gData_006D5638[8] = ",
+   "fwd": null,
+   "head": "extern \"C\" const char gszCmdHomeSpace[8] = ",
    "model": {
     "elem": {
      "k": "prim",
@@ -17311,21 +17300,21 @@
    "size": 8,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006D5638\n#pragma comment(linker, \"/alternatename:_gszCmdHomeSpace=_gData_006D5638\")",
+   "tail": "; // 0x006D5638",
    "type": "char",
    "va": "0x006D5638",
    "sourced": true
   },
   {
-   "alias": true,
-   "cname": "gData_006D5640",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "_gszCmdDefaultChannel",
+   "decorated": null,
    "file": "Source/D2Multi/Src/ChatDlg.cpp",
    "fill": 20,
    "form": "declared",
-   "fwd": "extern \"C\" const char gData_006D5640[20]; // 0x006D5640",
-   "head": "extern \"C\" const char gData_006D5640[20] = ",
+   "fwd": null,
+   "head": "extern \"C\" const char gszCmdDefaultChannel[20] = ",
    "model": {
     "elem": {
      "k": "prim",
@@ -17343,21 +17332,21 @@
    "size": 20,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006D5640\n#pragma comment(linker, \"/alternatename:_gszCmdDefaultChannel=_gData_006D5640\")",
+   "tail": "; // 0x006D5640",
    "type": "char",
    "va": "0x006D5640",
    "sourced": true
   },
   {
-   "alias": true,
-   "cname": "gData_006D5654",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "_gszCmdHomeChannel",
+   "decorated": null,
    "file": "Source/D2Multi/Src/ChatDlg.cpp",
    "fill": 16,
    "form": "declared",
-   "fwd": "extern \"C\" const char gData_006D5654[16]; // 0x006D5654",
-   "head": "extern \"C\" const char gData_006D5654[16] = ",
+   "fwd": null,
+   "head": "extern \"C\" const char gszCmdHomeChannel[16] = ",
    "model": {
     "elem": {
      "k": "prim",
@@ -17375,21 +17364,21 @@
    "size": 16,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006D5654\n#pragma comment(linker, \"/alternatename:_gszCmdHomeChannel=_gData_006D5654\")",
+   "tail": "; // 0x006D5654",
    "type": "char",
    "va": "0x006D5654",
    "sourced": true
   },
   {
-   "alias": true,
-   "cname": "gData_006D56C0",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "_gszCmdD2Notify",
+   "decorated": null,
    "file": "Source/D2Multi/Src/ChatDlg.cpp",
    "fill": 12,
    "form": "declared",
-   "fwd": "extern \"C\" const char gData_006D56C0[12]; // 0x006D56C0",
-   "head": "extern \"C\" const char gData_006D56C0[12] = ",
+   "fwd": null,
+   "head": "extern \"C\" const char gszCmdD2Notify[12] = ",
    "model": {
     "elem": {
      "k": "prim",
@@ -17407,21 +17396,21 @@
    "size": 12,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006D56C0\n#pragma comment(linker, \"/alternatename:_gszCmdD2Notify=_gData_006D56C0\")",
+   "tail": "; // 0x006D56C0",
    "type": "char",
    "va": "0x006D56C0",
    "sourced": true
   },
   {
-   "alias": true,
-   "cname": "gData_006D56CC",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "_gszCmdReply",
+   "decorated": null,
    "file": "Source/D2Multi/Src/ChatDlg.cpp",
    "fill": 8,
    "form": "declared",
-   "fwd": "extern \"C\" const char gData_006D56CC[8]; // 0x006D56CC",
-   "head": "extern \"C\" const char gData_006D56CC[8] = ",
+   "fwd": null,
+   "head": "extern \"C\" const char gszCmdReply[8] = ",
    "model": {
     "elem": {
      "k": "prim",
@@ -17439,21 +17428,21 @@
    "size": 8,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006D56CC\n#pragma comment(linker, \"/alternatename:_gszCmdReply=_gData_006D56CC\")",
+   "tail": "; // 0x006D56CC",
    "type": "char",
    "va": "0x006D56CC",
    "sourced": true
   },
   {
-   "alias": true,
-   "cname": "gData_006D56D4",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "_gszCmdR",
+   "decorated": null,
    "file": "Source/D2Multi/Src/ChatDlg.cpp",
    "fill": 4,
    "form": "declared",
-   "fwd": "extern \"C\" const char gData_006D56D4[4]; // 0x006D56D4",
-   "head": "extern \"C\" const char gData_006D56D4[4] = ",
+   "fwd": null,
+   "head": "extern \"C\" const char gszCmdR[4] = ",
    "model": {
     "elem": {
      "k": "prim",
@@ -17471,7 +17460,7 @@
    "size": 4,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006D56D4\n#pragma comment(linker, \"/alternatename:_gszCmdR=_gData_006D56D4\")",
+   "tail": "; // 0x006D56D4",
    "type": "char",
    "va": "0x006D56D4",
    "sourced": true
@@ -22450,15 +22439,15 @@
    "sourced": true
   },
   {
-   "alias": true,
-   "cname": "gData_006D5524",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "_gaszClassNames",
+   "decorated": null,
    "file": "Source/D2Multi/Src/ChatDlg.cpp",
    "fill": 7,
    "form": "declared",
-   "fwd": "extern \"C\" const char* const gData_006D5524[7]; // 0x006D5524",
-   "head": "extern \"C\" const char* const gData_006D5524[7] = ",
+   "fwd": null,
+   "head": "extern \"C\" const char* const gaszClassNames[7] = ",
    "model": {
     "elem": {
      "fn": false,
@@ -22533,7 +22522,7 @@
    "size": 28,
    "stars": 1,
    "struct": null,
-   "tail": "; // 0x006D5524\n#pragma comment(linker, \"/alternatename:_gaszClassNames=_gData_006D5524\")",
+   "tail": "; // 0x006D5524",
    "type": "char",
    "va": "0x006D5524",
    "sourced": true
@@ -22786,15 +22775,15 @@
    "sourced": true
   },
   {
-   "alias": true,
-   "cname": "gData_0070CE50",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "?gatChatControlInits@@3PAUD2WinControlInitStrc@@A",
+   "decorated": null,
    "file": "Source/D2Multi/Src/ChatDlg.cpp",
    "fill": 17,
    "form": "declared",
-   "fwd": "extern \"C\" D2WinControlInitStrc gData_0070CE50[17]; // 0x0070CE50",
-   "head": "extern \"C\" D2WinControlInitStrc gData_0070CE50[17] = ",
+   "fwd": null,
+   "head": "extern D2WinControlInitStrc gatChatControlInits[17] = ",
    "model": {
     "elem": {
      "k": "struct",
@@ -23182,7 +23171,7 @@
    "size": 816,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x0070CE50\n#pragma comment(linker, \"/alternatename:?gatChatControlInits@@3PAUD2WinControlInitStrc@@A=_gData_0070CE50\")",
+   "tail": "; // 0x0070CE50",
    "type": "D2WinControlInitStrc",
    "va": "0x0070CE50",
    "sourced": true
@@ -24729,14 +24718,14 @@
    "va": "0x0070F7A0"
   },
   {
-   "alias": true,
-   "cname": "gData_006D59F0",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "?gabCdKeyMap@@3QBEB",
+   "decorated": null,
    "file": "Source/D2Multi/Src/ComCallback.cpp",
    "form": "declared",
-   "fwd": "extern \"C\" const unsigned char gData_006D59F0[256]; // 0x006D59F0",
-   "head": "extern \"C\" const unsigned char gData_006D59F0[256] = ",
+   "fwd": null,
+   "head": "extern const unsigned char gabCdKeyMap[256] = ",
    "model": {
     "elem": {
      "k": "prim",
@@ -24754,7 +24743,7 @@
    "size": 256,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006D59F0\n#pragma comment(linker, \"/alternatename:?gabCdKeyMap@@3QBEB=_gData_006D59F0\")",
+   "tail": "; // 0x006D59F0",
    "type": "unsigned char",
    "va": "0x006D59F0"
   },
@@ -63934,7 +63923,7 @@
    "cname": null,
    "declared": true,
    "decorated": null,
-   "file": "Source/D2Client/Unknown_004DF1C0.cpp",
+   "file": "Source/D2Client/Unknown_004DF4B0.cpp",
    "form": "declared",
    "fwd": null,
    "head": "extern const unsigned char gaDirection4[4] = ",
@@ -63965,7 +63954,7 @@
    "cname": null,
    "declared": true,
    "decorated": null,
-   "file": "Source/D2Client/Unknown_004DF1C0.cpp",
+   "file": "Source/D2Client/Unknown_004DF4B0.cpp",
    "form": "declared",
    "fwd": null,
    "head": "extern const unsigned char gaDirection64To4[64] = ",
@@ -71401,15 +71390,15 @@
    "sourced": true
   },
   {
-   "alias": true,
-   "cname": "gData_0072DAA8",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "?gszRetryUnsupportedGraphics@@3QBDB",
+   "decorated": null,
    "file": "Source/D2Gfx/SRC/Window.cpp",
    "fill": 72,
    "form": "declared",
-   "fwd": "extern \"C\" const char gData_0072DAA8[72]; // 0x0072DAA8",
-   "head": "extern \"C\" const char gData_0072DAA8[72] = ",
+   "fwd": null,
+   "head": "extern const char gszRetryUnsupportedGraphics[72] = ",
    "model": {
     "elem": {
      "k": "prim",
@@ -71427,21 +71416,21 @@
    "size": 72,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x0072DAA8\n#pragma comment(linker, \"/alternatename:?gszRetryUnsupportedGraphics@@3QBDB=_gData_0072DAA8\")",
+   "tail": "; // 0x0072DAA8",
    "type": "char",
    "va": "0x0072DAA8",
    "sourced": true
   },
   {
-   "alias": true,
-   "cname": "gData_0072DAF0",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "?gszUnsupportedGraphics@@3QBDB",
+   "decorated": null,
    "file": "Source/D2Gfx/SRC/Window.cpp",
    "fill": 72,
    "form": "declared",
-   "fwd": "extern \"C\" const char gData_0072DAF0[72]; // 0x0072DAF0",
-   "head": "extern \"C\" const char gData_0072DAF0[72] = ",
+   "fwd": null,
+   "head": "extern const char gszUnsupportedGraphics[72] = ",
    "model": {
     "elem": {
      "k": "prim",
@@ -71459,7 +71448,7 @@
    "size": 72,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x0072DAF0\n#pragma comment(linker, \"/alternatename:?gszUnsupportedGraphics@@3QBDB=_gData_0072DAF0\")",
+   "tail": "; // 0x0072DAF0",
    "type": "char",
    "va": "0x0072DAF0",
    "sourced": true
@@ -73267,14 +73256,14 @@
    "sourced": true
   },
   {
-   "alias": true,
-   "cname": "gData_006DC980",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "?gaFontNames@@3PAPBDA",
+   "decorated": null,
    "file": "Source/D2Win/Src/D2WinFont.cpp",
    "form": "declared",
-   "fwd": "extern \"C\" const char* const gData_006DC980[14]; // 0x006DC980",
-   "head": "extern \"C\" const char* const gData_006DC980[14] = ",
+   "fwd": null,
+   "head": "extern const char* const gaFontNames[14] = ",
    "model": {
     "elem": {
      "fn": false,
@@ -73405,20 +73394,20 @@
    "size": 56,
    "stars": 1,
    "struct": null,
-   "tail": "; // 0x006DC980\n#pragma comment(linker, \"/alternatename:?gaFontNames@@3PAPBDA=_gData_006DC980\")",
+   "tail": "; // 0x006DC980",
    "type": "char",
    "va": "0x006DC980",
    "sourced": true
   },
   {
-   "alias": true,
-   "cname": "gData_006DC9B8",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "?gaFontCharValidBits@@3PAIA",
+   "decorated": null,
    "file": "Source/D2Win/Src/D2WinFont.cpp",
    "form": "declared",
-   "fwd": "extern \"C\" const unsigned int gData_006DC9B8[8]; // 0x006DC9B8",
-   "head": "extern \"C\" const unsigned int gData_006DC9B8[8] = ",
+   "fwd": null,
+   "head": "extern const unsigned int gaFontCharValidBits[8] = ",
    "model": {
     "elem": {
      "k": "prim",
@@ -73436,7 +73425,7 @@
    "size": 32,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006DC9B8\n#pragma comment(linker, \"/alternatename:?gaFontCharValidBits@@3PAIA=_gData_006DC9B8\")",
+   "tail": "; // 0x006DC9B8",
    "type": "unsigned int",
    "va": "0x006DC9B8",
    "sourced": true
@@ -73564,15 +73553,15 @@
    "sourced": true
   },
   {
-   "alias": true,
-   "cname": "gData_006DCA60",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "?gaDirectionIndex@@3PAY0EA@EA",
+   "decorated": null,
    "file": "Source/D2Win/Src/D2Comp.cpp",
    "fill": 7,
    "form": "declared",
-   "fwd": "extern \"C\" const unsigned char gData_006DCA60[7][64]; // 0x006DCA60",
-   "head": "extern \"C\" const unsigned char gData_006DCA60[7][64] = ",
+   "fwd": null,
+   "head": "extern const unsigned char gaDirectionIndex[7][64] = ",
    "model": {
     "elem": {
      "elem": {
@@ -73595,7 +73584,7 @@
    "size": 448,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006DCA60\n#pragma comment(linker, \"/alternatename:?gaDirectionIndex@@3PAY0EA@EA=_gData_006DCA60\")",
+   "tail": "; // 0x006DCA60",
    "type": "unsigned char",
    "va": "0x006DCA60",
    "sourced": true
@@ -74220,15 +74209,15 @@
    "sourced": true
   },
   {
-   "alias": true,
-   "cname": "gData_006DD024",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "?ganListFontHeight@@3PAHA",
+   "decorated": null,
    "file": "Source/D2Win/Src/D2WinList.cpp",
    "fill": 14,
    "form": "declared",
-   "fwd": "extern \"C\" const int gData_006DD024[14]; // 0x006DD024",
-   "head": "extern \"C\" const int gData_006DD024[14] = ",
+   "fwd": null,
+   "head": "extern const int ganListFontHeight[14] = ",
    "model": {
     "elem": {
      "k": "prim",
@@ -74246,7 +74235,7 @@
    "size": 56,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006DD024\n#pragma comment(linker, \"/alternatename:?ganListFontHeight@@3PAHA=_gData_006DD024\")",
+   "tail": "; // 0x006DD024",
    "type": "int",
    "va": "0x006DD024",
    "sourced": true
@@ -77591,15 +77580,15 @@
    "zero_tail": 4
   },
   {
-   "alias": true,
-   "cname": "gData_006DEEC0",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "?gszCorruptFile@@3QBDB",
+   "decorated": null,
    "file": "Source/D2BNClient/CACHE.CPP",
    "fill": 64,
    "form": "declared",
-   "fwd": "extern \"C\" const char gData_006DEEC0[64]; // 0x006DEEC0",
-   "head": "extern \"C\" const char gData_006DEEC0[64] = ",
+   "fwd": null,
+   "head": "extern const char gszCorruptFile[64] = ",
    "model": {
     "elem": {
      "k": "prim",
@@ -77617,7 +77606,7 @@
    "size": 64,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006DEEC0\n#pragma comment(linker, \"/alternatename:?gszCorruptFile@@3QBDB=_gData_006DEEC0\")",
+   "tail": "; // 0x006DEEC0",
    "type": "char",
    "va": "0x006DEEC0",
    "sourced": true
@@ -105229,15 +105218,15 @@
    "sourced": true
   },
   {
-   "alias": true,
-   "cname": "gData_006E3A20",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "?gaDirectionIndex32@@3PAY0CA@HA",
+   "decorated": null,
    "file": "Source/D2CMP/SRC/CelCmp.cpp",
    "fill": 23,
    "form": "declared",
-   "fwd": "extern \"C\" const int gData_006E3A20[23][32]; // 0x006E3A20",
-   "head": "extern \"C\" const int gData_006E3A20[23][32] = ",
+   "fwd": null,
+   "head": "extern const int gaDirectionIndex32[23][32] = ",
    "model": {
     "elem": {
      "elem": {
@@ -105260,7 +105249,7 @@
    "size": 2944,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006E3A20\n#pragma comment(linker, \"/alternatename:?gaDirectionIndex32@@3PAY0CA@HA=_gData_006E3A20\")",
+   "tail": "; // 0x006E3A20",
    "type": "int",
    "va": "0x006E3A20",
    "sourced": true
@@ -105362,15 +105351,15 @@
    "sourced": true
   },
   {
-   "alias": true,
-   "cname": "gData_006E3688",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "?gpfnCelDraw@@3PAP6IXPAUD2CelStrc@@PAEHHHHHHHHH@ZA",
+   "decorated": null,
    "file": "Source/D2CMP/SRC/CelCmp.cpp",
    "fill": 2,
    "form": "declared",
-   "fwd": "extern \"C\" const CELDRAWFN gData_006E3688[2]; // 0x006E3688",
-   "head": "extern \"C\" const CELDRAWFN gData_006E3688[2] = ",
+   "fwd": null,
+   "head": "extern const CELDRAWFN gpfnCelDraw[2] = ",
    "model": {
     "elem": {
      "fn": true,
@@ -105397,21 +105386,21 @@
    "size": 8,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006E3688\n#pragma comment(linker, \"/alternatename:?gpfnCelDraw@@3PAP6IXPAUD2CelStrc@@PAEHHHHHHHHH@ZA=_gData_006E3688\")",
+   "tail": "; // 0x006E3688",
    "type": "CELDRAWFN",
    "va": "0x006E3688",
    "sourced": true
   },
   {
-   "alias": true,
-   "cname": "gData_006E3680",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "?gapfnCelFileBuilders@@3PAP6IXPAUCELLIST@@PAUD2CelFileStrc@@@ZA",
+   "decorated": null,
    "file": "Source/D2CMP/SRC/CelCmp.cpp",
    "fill": 2,
    "form": "declared",
-   "fwd": "extern \"C\" const CelFileBuildFn gData_006E3680[2]; // 0x006E3680",
-   "head": "extern \"C\" const CelFileBuildFn gData_006E3680[2] = ",
+   "fwd": null,
+   "head": "extern const CelFileBuildFn gapfnCelFileBuilders[2] = ",
    "model": {
     "elem": {
      "fn": true,
@@ -105438,7 +105427,7 @@
    "size": 8,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006E3680\n#pragma comment(linker, \"/alternatename:?gapfnCelFileBuilders@@3PAP6IXPAUCELLIST@@PAUD2CelFileStrc@@@ZA=_gData_006E3680\")",
+   "tail": "; // 0x006E3680",
    "type": "CelFileBuildFn",
    "va": "0x006E3680",
    "sourced": true
@@ -105470,15 +105459,15 @@
    "sourced": true
   },
   {
-   "alias": true,
-   "cname": "gData_006E45A0",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "?gaDirectionIndex64@@3PAY0EA@HA",
+   "decorated": null,
    "file": "Source/D2CMP/SRC/CelCmp.cpp",
    "fill": 8,
    "form": "declared",
-   "fwd": "extern \"C\" const int gData_006E45A0[8][64]; // 0x006E45A0",
-   "head": "extern \"C\" const int gData_006E45A0[8][64] = ",
+   "fwd": null,
+   "head": "extern const int gaDirectionIndex64[8][64] = ",
    "model": {
     "elem": {
      "elem": {
@@ -105501,7 +105490,7 @@
    "size": 2048,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006E45A0\n#pragma comment(linker, \"/alternatename:?gaDirectionIndex64@@3PAY0EA@HA=_gData_006E45A0\")",
+   "tail": "; // 0x006E45A0",
    "type": "int",
    "va": "0x006E45A0",
    "sourced": true
@@ -106811,13 +106800,13 @@
    "fill": 4,
    "form": "declared",
    "fwd": null,
-   "head": "extern LEVELNODEFN gpfnRoomExSetStatus[4] = ",
+   "head": "extern ROOMEXSTATUSFN gpfnRoomExSetStatus[4] = ",
    "model": {
     "elem": {
      "fn": true,
      "k": "ptr",
      "size": 4,
-     "spell": "LEVELNODEFN"
+     "spell": "ROOMEXSTATUSFN"
     },
     "k": "arr",
     "n": 4,
@@ -106863,7 +106852,7 @@
    "stars": 0,
    "struct": null,
    "tail": "; // 0x00744384",
-   "type": "LEVELNODEFN",
+   "type": "ROOMEXSTATUSFN",
    "va": "0x00744384"
   },
   {
@@ -108767,2672 +108756,6 @@
    "tail": "; // 0x006E90B8",
    "type": "int",
    "va": "0x006E90B8"
-  },
-  {
-   "alias": false,
-   "cname": null,
-   "declared": true,
-   "decorated": null,
-   "file": "Source/D2Common/DATATBLS/ItemTbls_00634DC0.cpp",
-   "fill": 4,
-   "form": "declared",
-   "fwd": null,
-   "head": "extern \"C\" const char gszTxtField_set[4] = ",
-   "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
-    "k": "arr",
-    "n": 4,
-    "size": 4
-   },
-   "name": "gszTxtField_set",
-   "pointers": [],
-   "region": "rdata",
-   "size": 4,
-   "stars": 0,
-   "struct": null,
-   "tail": "; // 0x006D5BCC",
-   "type": "char",
-   "va": "0x006D5BCC"
-  },
-  {
-   "alias": false,
-   "cname": null,
-   "declared": true,
-   "decorated": null,
-   "file": "Source/D2Common/DATATBLS/ItemTbls_00634DC0.cpp",
-   "fill": 9,
-   "form": "declared",
-   "fwd": null,
-   "head": "extern \"C\" const char gszTxtField_cost_add[9] = ",
-   "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
-    "k": "arr",
-    "n": 9,
-    "size": 9
-   },
-   "name": "gszTxtField_cost_add",
-   "pointers": [],
-   "region": "rdata",
-   "size": 9,
-   "stars": 0,
-   "struct": null,
-   "tail": "; // 0x006E6854",
-   "type": "char",
-   "va": "0x006E6854"
-  },
-  {
-   "alias": false,
-   "cname": null,
-   "declared": true,
-   "decorated": null,
-   "file": "Source/D2Common/DATATBLS/ItemTbls_00634DC0.cpp",
-   "fill": 10,
-   "form": "declared",
-   "fwd": null,
-   "head": "extern \"C\" const char gszTxtField_cost_mult[10] = ",
-   "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
-    "k": "arr",
-    "n": 10,
-    "size": 10
-   },
-   "name": "gszTxtField_cost_mult",
-   "pointers": [],
-   "region": "rdata",
-   "size": 10,
-   "stars": 0,
-   "struct": null,
-   "tail": "; // 0x006E6860",
-   "type": "char",
-   "va": "0x006E6860"
-  },
-  {
-   "alias": false,
-   "cname": null,
-   "declared": true,
-   "decorated": null,
-   "file": "Source/D2Common/DATATBLS/ItemTbls_00634DC0.cpp",
-   "fill": 5,
-   "form": "declared",
-   "fwd": null,
-   "head": "extern \"C\" const char gszTxtField_max9[5] = ",
-   "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
-    "k": "arr",
-    "n": 5,
-    "size": 5
-   },
-   "name": "gszTxtField_max9",
-   "pointers": [],
-   "region": "rdata",
-   "size": 5,
-   "stars": 0,
-   "struct": null,
-   "tail": "; // 0x006E9B60",
-   "type": "char",
-   "va": "0x006E9B60"
-  },
-  {
-   "alias": false,
-   "cname": null,
-   "declared": true,
-   "decorated": null,
-   "file": "Source/D2Common/DATATBLS/ItemTbls_00634DC0.cpp",
-   "fill": 5,
-   "form": "declared",
-   "fwd": null,
-   "head": "extern \"C\" const char gszTxtField_min9[5] = ",
-   "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
-    "k": "arr",
-    "n": 5,
-    "size": 5
-   },
-   "name": "gszTxtField_min9",
-   "pointers": [],
-   "region": "rdata",
-   "size": 5,
-   "stars": 0,
-   "struct": null,
-   "tail": "; // 0x006E9B68",
-   "type": "char",
-   "va": "0x006E9B68"
-  },
-  {
-   "alias": false,
-   "cname": null,
-   "declared": true,
-   "decorated": null,
-   "file": "Source/D2Common/DATATBLS/ItemTbls_00634DC0.cpp",
-   "fill": 5,
-   "form": "declared",
-   "fwd": null,
-   "head": "extern \"C\" const char gszTxtField_par9[5] = ",
-   "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
-    "k": "arr",
-    "n": 5,
-    "size": 5
-   },
-   "name": "gszTxtField_par9",
-   "pointers": [],
-   "region": "rdata",
-   "size": 5,
-   "stars": 0,
-   "struct": null,
-   "tail": "; // 0x006E9B70",
-   "type": "char",
-   "va": "0x006E9B70"
-  },
-  {
-   "alias": false,
-   "cname": null,
-   "declared": true,
-   "decorated": null,
-   "file": "Source/D2Common/DATATBLS/ItemTbls_00634DC0.cpp",
-   "fill": 6,
-   "form": "declared",
-   "fwd": null,
-   "head": "extern \"C\" const char gszTxtField_prop9[6] = ",
-   "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
-    "k": "arr",
-    "n": 6,
-    "size": 6
-   },
-   "name": "gszTxtField_prop9",
-   "pointers": [],
-   "region": "rdata",
-   "size": 6,
-   "stars": 0,
-   "struct": null,
-   "tail": "; // 0x006E9B78",
-   "type": "char",
-   "va": "0x006E9B78"
-  },
-  {
-   "alias": false,
-   "cname": null,
-   "declared": true,
-   "decorated": null,
-   "file": "Source/D2Common/DATATBLS/ItemTbls_00634DC0.cpp",
-   "fill": 5,
-   "form": "declared",
-   "fwd": null,
-   "head": "extern \"C\" const char gszTxtField_max8[5] = ",
-   "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
-    "k": "arr",
-    "n": 5,
-    "size": 5
-   },
-   "name": "gszTxtField_max8",
-   "pointers": [],
-   "region": "rdata",
-   "size": 5,
-   "stars": 0,
-   "struct": null,
-   "tail": "; // 0x006E9B80",
-   "type": "char",
-   "va": "0x006E9B80"
-  },
-  {
-   "alias": false,
-   "cname": null,
-   "declared": true,
-   "decorated": null,
-   "file": "Source/D2Common/DATATBLS/ItemTbls_00634DC0.cpp",
-   "fill": 5,
-   "form": "declared",
-   "fwd": null,
-   "head": "extern \"C\" const char gszTxtField_min8[5] = ",
-   "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
-    "k": "arr",
-    "n": 5,
-    "size": 5
-   },
-   "name": "gszTxtField_min8",
-   "pointers": [],
-   "region": "rdata",
-   "size": 5,
-   "stars": 0,
-   "struct": null,
-   "tail": "; // 0x006E9B88",
-   "type": "char",
-   "va": "0x006E9B88"
-  },
-  {
-   "alias": false,
-   "cname": null,
-   "declared": true,
-   "decorated": null,
-   "file": "Source/D2Common/DATATBLS/ItemTbls_00634DC0.cpp",
-   "fill": 5,
-   "form": "declared",
-   "fwd": null,
-   "head": "extern \"C\" const char gszTxtField_par8[5] = ",
-   "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
-    "k": "arr",
-    "n": 5,
-    "size": 5
-   },
-   "name": "gszTxtField_par8",
-   "pointers": [],
-   "region": "rdata",
-   "size": 5,
-   "stars": 0,
-   "struct": null,
-   "tail": "; // 0x006E9B90",
-   "type": "char",
-   "va": "0x006E9B90"
-  },
-  {
-   "alias": false,
-   "cname": null,
-   "declared": true,
-   "decorated": null,
-   "file": "Source/D2Common/DATATBLS/ItemTbls_00634DC0.cpp",
-   "fill": 6,
-   "form": "declared",
-   "fwd": null,
-   "head": "extern \"C\" const char gszTxtField_prop8[6] = ",
-   "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
-    "k": "arr",
-    "n": 6,
-    "size": 6
-   },
-   "name": "gszTxtField_prop8",
-   "pointers": [],
-   "region": "rdata",
-   "size": 6,
-   "stars": 0,
-   "struct": null,
-   "tail": "; // 0x006E9B98",
-   "type": "char",
-   "va": "0x006E9B98"
-  },
-  {
-   "alias": false,
-   "cname": null,
-   "declared": true,
-   "decorated": null,
-   "file": "Source/D2Common/DATATBLS/ItemTbls_00634DC0.cpp",
-   "fill": 5,
-   "form": "declared",
-   "fwd": null,
-   "head": "extern \"C\" const char gszTxtField_max7[5] = ",
-   "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
-    "k": "arr",
-    "n": 5,
-    "size": 5
-   },
-   "name": "gszTxtField_max7",
-   "pointers": [],
-   "region": "rdata",
-   "size": 5,
-   "stars": 0,
-   "struct": null,
-   "tail": "; // 0x006E9BA0",
-   "type": "char",
-   "va": "0x006E9BA0"
-  },
-  {
-   "alias": false,
-   "cname": null,
-   "declared": true,
-   "decorated": null,
-   "file": "Source/D2Common/DATATBLS/ItemTbls_00634DC0.cpp",
-   "fill": 5,
-   "form": "declared",
-   "fwd": null,
-   "head": "extern \"C\" const char gszTxtField_min7[5] = ",
-   "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
-    "k": "arr",
-    "n": 5,
-    "size": 5
-   },
-   "name": "gszTxtField_min7",
-   "pointers": [],
-   "region": "rdata",
-   "size": 5,
-   "stars": 0,
-   "struct": null,
-   "tail": "; // 0x006E9BA8",
-   "type": "char",
-   "va": "0x006E9BA8"
-  },
-  {
-   "alias": false,
-   "cname": null,
-   "declared": true,
-   "decorated": null,
-   "file": "Source/D2Common/DATATBLS/ItemTbls_00634DC0.cpp",
-   "fill": 5,
-   "form": "declared",
-   "fwd": null,
-   "head": "extern \"C\" const char gszTxtField_par7[5] = ",
-   "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
-    "k": "arr",
-    "n": 5,
-    "size": 5
-   },
-   "name": "gszTxtField_par7",
-   "pointers": [],
-   "region": "rdata",
-   "size": 5,
-   "stars": 0,
-   "struct": null,
-   "tail": "; // 0x006E9BB0",
-   "type": "char",
-   "va": "0x006E9BB0"
-  },
-  {
-   "alias": false,
-   "cname": null,
-   "declared": true,
-   "decorated": null,
-   "file": "Source/D2Common/DATATBLS/ItemTbls_00634DC0.cpp",
-   "fill": 6,
-   "form": "declared",
-   "fwd": null,
-   "head": "extern \"C\" const char gszTxtField_prop7[6] = ",
-   "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
-    "k": "arr",
-    "n": 6,
-    "size": 6
-   },
-   "name": "gszTxtField_prop7",
-   "pointers": [],
-   "region": "rdata",
-   "size": 6,
-   "stars": 0,
-   "struct": null,
-   "tail": "; // 0x006E9BB8",
-   "type": "char",
-   "va": "0x006E9BB8"
-  },
-  {
-   "alias": false,
-   "cname": null,
-   "declared": true,
-   "decorated": null,
-   "file": "Source/D2Common/DATATBLS/ItemTbls_00634DC0.cpp",
-   "fill": 5,
-   "form": "declared",
-   "fwd": null,
-   "head": "extern \"C\" const char gszTxtField_max6[5] = ",
-   "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
-    "k": "arr",
-    "n": 5,
-    "size": 5
-   },
-   "name": "gszTxtField_max6",
-   "pointers": [],
-   "region": "rdata",
-   "size": 5,
-   "stars": 0,
-   "struct": null,
-   "tail": "; // 0x006E9BC0",
-   "type": "char",
-   "va": "0x006E9BC0"
-  },
-  {
-   "alias": false,
-   "cname": null,
-   "declared": true,
-   "decorated": null,
-   "file": "Source/D2Common/DATATBLS/ItemTbls_00634DC0.cpp",
-   "fill": 5,
-   "form": "declared",
-   "fwd": null,
-   "head": "extern \"C\" const char gszTxtField_min6[5] = ",
-   "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
-    "k": "arr",
-    "n": 5,
-    "size": 5
-   },
-   "name": "gszTxtField_min6",
-   "pointers": [],
-   "region": "rdata",
-   "size": 5,
-   "stars": 0,
-   "struct": null,
-   "tail": "; // 0x006E9BC8",
-   "type": "char",
-   "va": "0x006E9BC8"
-  },
-  {
-   "alias": false,
-   "cname": null,
-   "declared": true,
-   "decorated": null,
-   "file": "Source/D2Common/DATATBLS/ItemTbls_00634DC0.cpp",
-   "fill": 5,
-   "form": "declared",
-   "fwd": null,
-   "head": "extern \"C\" const char gszTxtField_par6[5] = ",
-   "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
-    "k": "arr",
-    "n": 5,
-    "size": 5
-   },
-   "name": "gszTxtField_par6",
-   "pointers": [],
-   "region": "rdata",
-   "size": 5,
-   "stars": 0,
-   "struct": null,
-   "tail": "; // 0x006E9BD0",
-   "type": "char",
-   "va": "0x006E9BD0"
-  },
-  {
-   "alias": false,
-   "cname": null,
-   "declared": true,
-   "decorated": null,
-   "file": "Source/D2Common/DATATBLS/ItemTbls_00634DC0.cpp",
-   "fill": 6,
-   "form": "declared",
-   "fwd": null,
-   "head": "extern \"C\" const char gszTxtField_prop6[6] = ",
-   "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
-    "k": "arr",
-    "n": 6,
-    "size": 6
-   },
-   "name": "gszTxtField_prop6",
-   "pointers": [],
-   "region": "rdata",
-   "size": 6,
-   "stars": 0,
-   "struct": null,
-   "tail": "; // 0x006E9BD8",
-   "type": "char",
-   "va": "0x006E9BD8"
-  },
-  {
-   "alias": false,
-   "cname": null,
-   "declared": true,
-   "decorated": null,
-   "file": "Source/D2Common/DATATBLS/ItemTbls_00634DC0.cpp",
-   "fill": 5,
-   "form": "declared",
-   "fwd": null,
-   "head": "extern \"C\" const char gszTxtField_max5[5] = ",
-   "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
-    "k": "arr",
-    "n": 5,
-    "size": 5
-   },
-   "name": "gszTxtField_max5",
-   "pointers": [],
-   "region": "rdata",
-   "size": 5,
-   "stars": 0,
-   "struct": null,
-   "tail": "; // 0x006E9BE0",
-   "type": "char",
-   "va": "0x006E9BE0"
-  },
-  {
-   "alias": false,
-   "cname": null,
-   "declared": true,
-   "decorated": null,
-   "file": "Source/D2Common/DATATBLS/ItemTbls_00634DC0.cpp",
-   "fill": 5,
-   "form": "declared",
-   "fwd": null,
-   "head": "extern \"C\" const char gszTxtField_min5[5] = ",
-   "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
-    "k": "arr",
-    "n": 5,
-    "size": 5
-   },
-   "name": "gszTxtField_min5",
-   "pointers": [],
-   "region": "rdata",
-   "size": 5,
-   "stars": 0,
-   "struct": null,
-   "tail": "; // 0x006E9BE8",
-   "type": "char",
-   "va": "0x006E9BE8"
-  },
-  {
-   "alias": false,
-   "cname": null,
-   "declared": true,
-   "decorated": null,
-   "file": "Source/D2Common/DATATBLS/ItemTbls_00634DC0.cpp",
-   "fill": 5,
-   "form": "declared",
-   "fwd": null,
-   "head": "extern \"C\" const char gszTxtField_par5[5] = ",
-   "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
-    "k": "arr",
-    "n": 5,
-    "size": 5
-   },
-   "name": "gszTxtField_par5",
-   "pointers": [],
-   "region": "rdata",
-   "size": 5,
-   "stars": 0,
-   "struct": null,
-   "tail": "; // 0x006E9BF0",
-   "type": "char",
-   "va": "0x006E9BF0"
-  },
-  {
-   "alias": false,
-   "cname": null,
-   "declared": true,
-   "decorated": null,
-   "file": "Source/D2Common/DATATBLS/ItemTbls_00634DC0.cpp",
-   "fill": 6,
-   "form": "declared",
-   "fwd": null,
-   "head": "extern \"C\" const char gszTxtField_prop5[6] = ",
-   "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
-    "k": "arr",
-    "n": 6,
-    "size": 6
-   },
-   "name": "gszTxtField_prop5",
-   "pointers": [],
-   "region": "rdata",
-   "size": 6,
-   "stars": 0,
-   "struct": null,
-   "tail": "; // 0x006E9BF8",
-   "type": "char",
-   "va": "0x006E9BF8"
-  },
-  {
-   "alias": false,
-   "cname": null,
-   "declared": true,
-   "decorated": null,
-   "file": "Source/D2Common/DATATBLS/ItemTbls_00634DC0.cpp",
-   "fill": 5,
-   "form": "declared",
-   "fwd": null,
-   "head": "extern \"C\" const char gszTxtField_max4[5] = ",
-   "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
-    "k": "arr",
-    "n": 5,
-    "size": 5
-   },
-   "name": "gszTxtField_max4",
-   "pointers": [],
-   "region": "rdata",
-   "size": 5,
-   "stars": 0,
-   "struct": null,
-   "tail": "; // 0x006E9C00",
-   "type": "char",
-   "va": "0x006E9C00"
-  },
-  {
-   "alias": false,
-   "cname": null,
-   "declared": true,
-   "decorated": null,
-   "file": "Source/D2Common/DATATBLS/ItemTbls_00634DC0.cpp",
-   "fill": 5,
-   "form": "declared",
-   "fwd": null,
-   "head": "extern \"C\" const char gszTxtField_min4[5] = ",
-   "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
-    "k": "arr",
-    "n": 5,
-    "size": 5
-   },
-   "name": "gszTxtField_min4",
-   "pointers": [],
-   "region": "rdata",
-   "size": 5,
-   "stars": 0,
-   "struct": null,
-   "tail": "; // 0x006E9C08",
-   "type": "char",
-   "va": "0x006E9C08"
-  },
-  {
-   "alias": false,
-   "cname": null,
-   "declared": true,
-   "decorated": null,
-   "file": "Source/D2Common/DATATBLS/ItemTbls_00634DC0.cpp",
-   "fill": 5,
-   "form": "declared",
-   "fwd": null,
-   "head": "extern \"C\" const char gszTxtField_par4[5] = ",
-   "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
-    "k": "arr",
-    "n": 5,
-    "size": 5
-   },
-   "name": "gszTxtField_par4",
-   "pointers": [],
-   "region": "rdata",
-   "size": 5,
-   "stars": 0,
-   "struct": null,
-   "tail": "; // 0x006E9C10",
-   "type": "char",
-   "va": "0x006E9C10"
-  },
-  {
-   "alias": false,
-   "cname": null,
-   "declared": true,
-   "decorated": null,
-   "file": "Source/D2Common/DATATBLS/ItemTbls_00634DC0.cpp",
-   "fill": 6,
-   "form": "declared",
-   "fwd": null,
-   "head": "extern \"C\" const char gszTxtField_prop4[6] = ",
-   "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
-    "k": "arr",
-    "n": 6,
-    "size": 6
-   },
-   "name": "gszTxtField_prop4",
-   "pointers": [],
-   "region": "rdata",
-   "size": 6,
-   "stars": 0,
-   "struct": null,
-   "tail": "; // 0x006E9C18",
-   "type": "char",
-   "va": "0x006E9C18"
-  },
-  {
-   "alias": false,
-   "cname": null,
-   "declared": true,
-   "decorated": null,
-   "file": "Source/D2Common/DATATBLS/ItemTbls_00634DC0.cpp",
-   "fill": 5,
-   "form": "declared",
-   "fwd": null,
-   "head": "extern \"C\" const char gszTxtField_max3[5] = ",
-   "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
-    "k": "arr",
-    "n": 5,
-    "size": 5
-   },
-   "name": "gszTxtField_max3",
-   "pointers": [],
-   "region": "rdata",
-   "size": 5,
-   "stars": 0,
-   "struct": null,
-   "tail": "; // 0x006E9C20",
-   "type": "char",
-   "va": "0x006E9C20"
-  },
-  {
-   "alias": false,
-   "cname": null,
-   "declared": true,
-   "decorated": null,
-   "file": "Source/D2Common/DATATBLS/ItemTbls_00634DC0.cpp",
-   "fill": 5,
-   "form": "declared",
-   "fwd": null,
-   "head": "extern \"C\" const char gszTxtField_min3[5] = ",
-   "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
-    "k": "arr",
-    "n": 5,
-    "size": 5
-   },
-   "name": "gszTxtField_min3",
-   "pointers": [],
-   "region": "rdata",
-   "size": 5,
-   "stars": 0,
-   "struct": null,
-   "tail": "; // 0x006E9C28",
-   "type": "char",
-   "va": "0x006E9C28"
-  },
-  {
-   "alias": false,
-   "cname": null,
-   "declared": true,
-   "decorated": null,
-   "file": "Source/D2Common/DATATBLS/ItemTbls_00634DC0.cpp",
-   "fill": 5,
-   "form": "declared",
-   "fwd": null,
-   "head": "extern \"C\" const char gszTxtField_par3[5] = ",
-   "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
-    "k": "arr",
-    "n": 5,
-    "size": 5
-   },
-   "name": "gszTxtField_par3",
-   "pointers": [],
-   "region": "rdata",
-   "size": 5,
-   "stars": 0,
-   "struct": null,
-   "tail": "; // 0x006E9C30",
-   "type": "char",
-   "va": "0x006E9C30"
-  },
-  {
-   "alias": false,
-   "cname": null,
-   "declared": true,
-   "decorated": null,
-   "file": "Source/D2Common/DATATBLS/ItemTbls_00634DC0.cpp",
-   "fill": 6,
-   "form": "declared",
-   "fwd": null,
-   "head": "extern \"C\" const char gszTxtField_prop3[6] = ",
-   "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
-    "k": "arr",
-    "n": 6,
-    "size": 6
-   },
-   "name": "gszTxtField_prop3",
-   "pointers": [],
-   "region": "rdata",
-   "size": 6,
-   "stars": 0,
-   "struct": null,
-   "tail": "; // 0x006E9C38",
-   "type": "char",
-   "va": "0x006E9C38"
-  },
-  {
-   "alias": false,
-   "cname": null,
-   "declared": true,
-   "decorated": null,
-   "file": "Source/D2Common/DATATBLS/ItemTbls_00634DC0.cpp",
-   "fill": 5,
-   "form": "declared",
-   "fwd": null,
-   "head": "extern \"C\" const char gszTxtField_max2[5] = ",
-   "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
-    "k": "arr",
-    "n": 5,
-    "size": 5
-   },
-   "name": "gszTxtField_max2",
-   "pointers": [],
-   "region": "rdata",
-   "size": 5,
-   "stars": 0,
-   "struct": null,
-   "tail": "; // 0x006E9C40",
-   "type": "char",
-   "va": "0x006E9C40"
-  },
-  {
-   "alias": false,
-   "cname": null,
-   "declared": true,
-   "decorated": null,
-   "file": "Source/D2Common/DATATBLS/ItemTbls_00634DC0.cpp",
-   "fill": 5,
-   "form": "declared",
-   "fwd": null,
-   "head": "extern \"C\" const char gszTxtField_min2[5] = ",
-   "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
-    "k": "arr",
-    "n": 5,
-    "size": 5
-   },
-   "name": "gszTxtField_min2",
-   "pointers": [],
-   "region": "rdata",
-   "size": 5,
-   "stars": 0,
-   "struct": null,
-   "tail": "; // 0x006E9C48",
-   "type": "char",
-   "va": "0x006E9C48"
-  },
-  {
-   "alias": false,
-   "cname": null,
-   "declared": true,
-   "decorated": null,
-   "file": "Source/D2Common/DATATBLS/ItemTbls_00634DC0.cpp",
-   "fill": 5,
-   "form": "declared",
-   "fwd": null,
-   "head": "extern \"C\" const char gszTxtField_par2[5] = ",
-   "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
-    "k": "arr",
-    "n": 5,
-    "size": 5
-   },
-   "name": "gszTxtField_par2",
-   "pointers": [],
-   "region": "rdata",
-   "size": 5,
-   "stars": 0,
-   "struct": null,
-   "tail": "; // 0x006E9C50",
-   "type": "char",
-   "va": "0x006E9C50"
-  },
-  {
-   "alias": false,
-   "cname": null,
-   "declared": true,
-   "decorated": null,
-   "file": "Source/D2Common/DATATBLS/ItemTbls_00634DC0.cpp",
-   "fill": 6,
-   "form": "declared",
-   "fwd": null,
-   "head": "extern \"C\" const char gszTxtField_prop2[6] = ",
-   "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
-    "k": "arr",
-    "n": 6,
-    "size": 6
-   },
-   "name": "gszTxtField_prop2",
-   "pointers": [],
-   "region": "rdata",
-   "size": 6,
-   "stars": 0,
-   "struct": null,
-   "tail": "; // 0x006E9C58",
-   "type": "char",
-   "va": "0x006E9C58"
-  },
-  {
-   "alias": false,
-   "cname": null,
-   "declared": true,
-   "decorated": null,
-   "file": "Source/D2Common/DATATBLS/ItemTbls_00634DC0.cpp",
-   "fill": 5,
-   "form": "declared",
-   "fwd": null,
-   "head": "extern \"C\" const char gszTxtField_max1[5] = ",
-   "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
-    "k": "arr",
-    "n": 5,
-    "size": 5
-   },
-   "name": "gszTxtField_max1",
-   "pointers": [],
-   "region": "rdata",
-   "size": 5,
-   "stars": 0,
-   "struct": null,
-   "tail": "; // 0x006E9C60",
-   "type": "char",
-   "va": "0x006E9C60"
-  },
-  {
-   "alias": false,
-   "cname": null,
-   "declared": true,
-   "decorated": null,
-   "file": "Source/D2Common/DATATBLS/ItemTbls_00634DC0.cpp",
-   "fill": 5,
-   "form": "declared",
-   "fwd": null,
-   "head": "extern \"C\" const char gszTxtField_min1[5] = ",
-   "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
-    "k": "arr",
-    "n": 5,
-    "size": 5
-   },
-   "name": "gszTxtField_min1",
-   "pointers": [],
-   "region": "rdata",
-   "size": 5,
-   "stars": 0,
-   "struct": null,
-   "tail": "; // 0x006E9C68",
-   "type": "char",
-   "va": "0x006E9C68"
-  },
-  {
-   "alias": false,
-   "cname": null,
-   "declared": true,
-   "decorated": null,
-   "file": "Source/D2Common/DATATBLS/ItemTbls_00634DC0.cpp",
-   "fill": 5,
-   "form": "declared",
-   "fwd": null,
-   "head": "extern \"C\" const char gszTxtField_par1[5] = ",
-   "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
-    "k": "arr",
-    "n": 5,
-    "size": 5
-   },
-   "name": "gszTxtField_par1",
-   "pointers": [],
-   "region": "rdata",
-   "size": 5,
-   "stars": 0,
-   "struct": null,
-   "tail": "; // 0x006E9C70",
-   "type": "char",
-   "va": "0x006E9C70"
-  },
-  {
-   "alias": false,
-   "cname": null,
-   "declared": true,
-   "decorated": null,
-   "file": "Source/D2Common/DATATBLS/ItemTbls_00634DC0.cpp",
-   "fill": 6,
-   "form": "declared",
-   "fwd": null,
-   "head": "extern \"C\" const char gszTxtField_prop1[6] = ",
-   "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
-    "k": "arr",
-    "n": 6,
-    "size": 6
-   },
-   "name": "gszTxtField_prop1",
-   "pointers": [],
-   "region": "rdata",
-   "size": 6,
-   "stars": 0,
-   "struct": null,
-   "tail": "; // 0x006E9C78",
-   "type": "char",
-   "va": "0x006E9C78"
-  },
-  {
-   "alias": false,
-   "cname": null,
-   "declared": true,
-   "decorated": null,
-   "file": "Source/D2Common/DATATBLS/ItemTbls_00634DC0.cpp",
-   "fill": 13,
-   "form": "declared",
-   "fwd": null,
-   "head": "extern \"C\" const char gszTxtField_invtransform[13] = ",
-   "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
-    "k": "arr",
-    "n": 13,
-    "size": 13
-   },
-   "name": "gszTxtField_invtransform",
-   "pointers": [],
-   "region": "rdata",
-   "size": 13,
-   "stars": 0,
-   "struct": null,
-   "tail": "; // 0x006E9C80",
-   "type": "char",
-   "va": "0x006E9C80"
-  },
-  {
-   "alias": false,
-   "cname": null,
-   "declared": true,
-   "decorated": null,
-   "file": "Source/D2Common/DATATBLS/ItemTbls_00634DC0.cpp",
-   "fill": 13,
-   "form": "declared",
-   "fwd": null,
-   "head": "extern \"C\" const char gszTxtField_chrtransform[13] = ",
-   "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
-    "k": "arr",
-    "n": 13,
-    "size": 13
-   },
-   "name": "gszTxtField_chrtransform",
-   "pointers": [],
-   "region": "rdata",
-   "size": 13,
-   "stars": 0,
-   "struct": null,
-   "tail": "; // 0x006E9C90",
-   "type": "char",
-   "va": "0x006E9C90"
-  },
-  {
-   "alias": false,
-   "cname": null,
-   "declared": true,
-   "decorated": null,
-   "file": "Source/D2Common/DATATBLS/ItemTbls_00634DC0.cpp",
-   "fill": 8,
-   "form": "declared",
-   "fwd": null,
-   "head": "extern \"C\" const char gszTxtField_lvl_req[8] = ",
-   "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
-    "k": "arr",
-    "n": 8,
-    "size": 8
-   },
-   "name": "gszTxtField_lvl_req",
-   "pointers": [],
-   "region": "rdata",
-   "size": 8,
-   "stars": 0,
-   "struct": null,
-   "tail": "; // 0x006E9CB0",
-   "type": "char",
-   "va": "0x006E9CB0"
-  },
-  {
-   "alias": false,
-   "cname": null,
-   "declared": true,
-   "decorated": null,
-   "file": "Source/D2Common/DATATBLS/ItemTbls_00634DC0.cpp",
-   "fill": 4,
-   "form": "declared",
-   "fwd": null,
-   "head": "extern \"C\" const char gszTxtField_lvl[4] = ",
-   "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
-    "k": "arr",
-    "n": 4,
-    "size": 4
-   },
-   "name": "gszTxtField_lvl",
-   "pointers": [],
-   "region": "rdata",
-   "size": 4,
-   "stars": 0,
-   "struct": null,
-   "tail": "; // 0x006E9CB8",
-   "type": "char",
-   "va": "0x006E9CB8"
-  },
-  {
-   "alias": false,
-   "cname": null,
-   "declared": true,
-   "decorated": null,
-   "file": "Source/D2Common/DATATBLS/ItemTbls_00634DC0.cpp",
-   "fill": 12,
-   "form": "declared",
-   "fwd": null,
-   "head": "extern \"C\" const char gszTxtName_setitems[12] = ",
-   "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
-    "k": "arr",
-    "n": 12,
-    "size": 12
-   },
-   "name": "gszTxtName_setitems",
-   "pointers": [],
-   "region": "rdata",
-   "size": 12,
-   "stars": 0,
-   "struct": null,
-   "tail": "; // 0x006E9CD4",
-   "type": "char",
-   "va": "0x006E9CD4"
-  },
-  {
-   "alias": false,
-   "cname": null,
-   "declared": true,
-   "decorated": null,
-   "file": "Source/D2Common/DATATBLS/ItemTbls_00634DC0.cpp",
-   "fill": 8,
-   "form": "declared",
-   "fwd": null,
-   "head": "extern \"C\" const char gszTxtField_amax5b[8] = ",
-   "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
-    "k": "arr",
-    "n": 8,
-    "size": 8
-   },
-   "name": "gszTxtField_amax5b",
-   "pointers": [],
-   "region": "rdata",
-   "size": 8,
-   "stars": 0,
-   "struct": null,
-   "tail": "; // 0x006E9CE0",
-   "type": "char",
-   "va": "0x006E9CE0"
-  },
-  {
-   "alias": false,
-   "cname": null,
-   "declared": true,
-   "decorated": null,
-   "file": "Source/D2Common/DATATBLS/ItemTbls_00634DC0.cpp",
-   "fill": 8,
-   "form": "declared",
-   "fwd": null,
-   "head": "extern \"C\" const char gszTxtField_amin5b[8] = ",
-   "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
-    "k": "arr",
-    "n": 8,
-    "size": 8
-   },
-   "name": "gszTxtField_amin5b",
-   "pointers": [],
-   "region": "rdata",
-   "size": 8,
-   "stars": 0,
-   "struct": null,
-   "tail": "; // 0x006E9CE8",
-   "type": "char",
-   "va": "0x006E9CE8"
-  },
-  {
-   "alias": false,
-   "cname": null,
-   "declared": true,
-   "decorated": null,
-   "file": "Source/D2Common/DATATBLS/ItemTbls_00634DC0.cpp",
-   "fill": 8,
-   "form": "declared",
-   "fwd": null,
-   "head": "extern \"C\" const char gszTxtField_apar5b[8] = ",
-   "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
-    "k": "arr",
-    "n": 8,
-    "size": 8
-   },
-   "name": "gszTxtField_apar5b",
-   "pointers": [],
-   "region": "rdata",
-   "size": 8,
-   "stars": 0,
-   "struct": null,
-   "tail": "; // 0x006E9CF0",
-   "type": "char",
-   "va": "0x006E9CF0"
-  },
-  {
-   "alias": false,
-   "cname": null,
-   "declared": true,
-   "decorated": null,
-   "file": "Source/D2Common/DATATBLS/ItemTbls_00634DC0.cpp",
-   "fill": 8,
-   "form": "declared",
-   "fwd": null,
-   "head": "extern \"C\" const char gszTxtField_aprop5b[8] = ",
-   "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
-    "k": "arr",
-    "n": 8,
-    "size": 8
-   },
-   "name": "gszTxtField_aprop5b",
-   "pointers": [],
-   "region": "rdata",
-   "size": 8,
-   "stars": 0,
-   "struct": null,
-   "tail": "; // 0x006E9CF8",
-   "type": "char",
-   "va": "0x006E9CF8"
-  },
-  {
-   "alias": false,
-   "cname": null,
-   "declared": true,
-   "decorated": null,
-   "file": "Source/D2Common/DATATBLS/ItemTbls_00634DC0.cpp",
-   "fill": 8,
-   "form": "declared",
-   "fwd": null,
-   "head": "extern \"C\" const char gszTxtField_amax5a[8] = ",
-   "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
-    "k": "arr",
-    "n": 8,
-    "size": 8
-   },
-   "name": "gszTxtField_amax5a",
-   "pointers": [],
-   "region": "rdata",
-   "size": 8,
-   "stars": 0,
-   "struct": null,
-   "tail": "; // 0x006E9D00",
-   "type": "char",
-   "va": "0x006E9D00"
-  },
-  {
-   "alias": false,
-   "cname": null,
-   "declared": true,
-   "decorated": null,
-   "file": "Source/D2Common/DATATBLS/ItemTbls_00634DC0.cpp",
-   "fill": 8,
-   "form": "declared",
-   "fwd": null,
-   "head": "extern \"C\" const char gszTxtField_amin5a[8] = ",
-   "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
-    "k": "arr",
-    "n": 8,
-    "size": 8
-   },
-   "name": "gszTxtField_amin5a",
-   "pointers": [],
-   "region": "rdata",
-   "size": 8,
-   "stars": 0,
-   "struct": null,
-   "tail": "; // 0x006E9D08",
-   "type": "char",
-   "va": "0x006E9D08"
-  },
-  {
-   "alias": false,
-   "cname": null,
-   "declared": true,
-   "decorated": null,
-   "file": "Source/D2Common/DATATBLS/ItemTbls_00634DC0.cpp",
-   "fill": 8,
-   "form": "declared",
-   "fwd": null,
-   "head": "extern \"C\" const char gszTxtField_apar5a[8] = ",
-   "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
-    "k": "arr",
-    "n": 8,
-    "size": 8
-   },
-   "name": "gszTxtField_apar5a",
-   "pointers": [],
-   "region": "rdata",
-   "size": 8,
-   "stars": 0,
-   "struct": null,
-   "tail": "; // 0x006E9D10",
-   "type": "char",
-   "va": "0x006E9D10"
-  },
-  {
-   "alias": false,
-   "cname": null,
-   "declared": true,
-   "decorated": null,
-   "file": "Source/D2Common/DATATBLS/ItemTbls_00634DC0.cpp",
-   "fill": 8,
-   "form": "declared",
-   "fwd": null,
-   "head": "extern \"C\" const char gszTxtField_aprop5a[8] = ",
-   "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
-    "k": "arr",
-    "n": 8,
-    "size": 8
-   },
-   "name": "gszTxtField_aprop5a",
-   "pointers": [],
-   "region": "rdata",
-   "size": 8,
-   "stars": 0,
-   "struct": null,
-   "tail": "; // 0x006E9D18",
-   "type": "char",
-   "va": "0x006E9D18"
-  },
-  {
-   "alias": false,
-   "cname": null,
-   "declared": true,
-   "decorated": null,
-   "file": "Source/D2Common/DATATBLS/ItemTbls_00634DC0.cpp",
-   "fill": 8,
-   "form": "declared",
-   "fwd": null,
-   "head": "extern \"C\" const char gszTxtField_amax4b[8] = ",
-   "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
-    "k": "arr",
-    "n": 8,
-    "size": 8
-   },
-   "name": "gszTxtField_amax4b",
-   "pointers": [],
-   "region": "rdata",
-   "size": 8,
-   "stars": 0,
-   "struct": null,
-   "tail": "; // 0x006E9D20",
-   "type": "char",
-   "va": "0x006E9D20"
-  },
-  {
-   "alias": false,
-   "cname": null,
-   "declared": true,
-   "decorated": null,
-   "file": "Source/D2Common/DATATBLS/ItemTbls_00634DC0.cpp",
-   "fill": 8,
-   "form": "declared",
-   "fwd": null,
-   "head": "extern \"C\" const char gszTxtField_amin4b[8] = ",
-   "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
-    "k": "arr",
-    "n": 8,
-    "size": 8
-   },
-   "name": "gszTxtField_amin4b",
-   "pointers": [],
-   "region": "rdata",
-   "size": 8,
-   "stars": 0,
-   "struct": null,
-   "tail": "; // 0x006E9D28",
-   "type": "char",
-   "va": "0x006E9D28"
-  },
-  {
-   "alias": false,
-   "cname": null,
-   "declared": true,
-   "decorated": null,
-   "file": "Source/D2Common/DATATBLS/ItemTbls_00634DC0.cpp",
-   "fill": 8,
-   "form": "declared",
-   "fwd": null,
-   "head": "extern \"C\" const char gszTxtField_apar4b[8] = ",
-   "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
-    "k": "arr",
-    "n": 8,
-    "size": 8
-   },
-   "name": "gszTxtField_apar4b",
-   "pointers": [],
-   "region": "rdata",
-   "size": 8,
-   "stars": 0,
-   "struct": null,
-   "tail": "; // 0x006E9D30",
-   "type": "char",
-   "va": "0x006E9D30"
-  },
-  {
-   "alias": false,
-   "cname": null,
-   "declared": true,
-   "decorated": null,
-   "file": "Source/D2Common/DATATBLS/ItemTbls_00634DC0.cpp",
-   "fill": 8,
-   "form": "declared",
-   "fwd": null,
-   "head": "extern \"C\" const char gszTxtField_aprop4b[8] = ",
-   "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
-    "k": "arr",
-    "n": 8,
-    "size": 8
-   },
-   "name": "gszTxtField_aprop4b",
-   "pointers": [],
-   "region": "rdata",
-   "size": 8,
-   "stars": 0,
-   "struct": null,
-   "tail": "; // 0x006E9D38",
-   "type": "char",
-   "va": "0x006E9D38"
-  },
-  {
-   "alias": false,
-   "cname": null,
-   "declared": true,
-   "decorated": null,
-   "file": "Source/D2Common/DATATBLS/ItemTbls_00634DC0.cpp",
-   "fill": 8,
-   "form": "declared",
-   "fwd": null,
-   "head": "extern \"C\" const char gszTxtField_amax4a[8] = ",
-   "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
-    "k": "arr",
-    "n": 8,
-    "size": 8
-   },
-   "name": "gszTxtField_amax4a",
-   "pointers": [],
-   "region": "rdata",
-   "size": 8,
-   "stars": 0,
-   "struct": null,
-   "tail": "; // 0x006E9D40",
-   "type": "char",
-   "va": "0x006E9D40"
-  },
-  {
-   "alias": false,
-   "cname": null,
-   "declared": true,
-   "decorated": null,
-   "file": "Source/D2Common/DATATBLS/ItemTbls_00634DC0.cpp",
-   "fill": 8,
-   "form": "declared",
-   "fwd": null,
-   "head": "extern \"C\" const char gszTxtField_amin4a[8] = ",
-   "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
-    "k": "arr",
-    "n": 8,
-    "size": 8
-   },
-   "name": "gszTxtField_amin4a",
-   "pointers": [],
-   "region": "rdata",
-   "size": 8,
-   "stars": 0,
-   "struct": null,
-   "tail": "; // 0x006E9D48",
-   "type": "char",
-   "va": "0x006E9D48"
-  },
-  {
-   "alias": false,
-   "cname": null,
-   "declared": true,
-   "decorated": null,
-   "file": "Source/D2Common/DATATBLS/ItemTbls_00634DC0.cpp",
-   "fill": 8,
-   "form": "declared",
-   "fwd": null,
-   "head": "extern \"C\" const char gszTxtField_apar4a[8] = ",
-   "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
-    "k": "arr",
-    "n": 8,
-    "size": 8
-   },
-   "name": "gszTxtField_apar4a",
-   "pointers": [],
-   "region": "rdata",
-   "size": 8,
-   "stars": 0,
-   "struct": null,
-   "tail": "; // 0x006E9D50",
-   "type": "char",
-   "va": "0x006E9D50"
-  },
-  {
-   "alias": false,
-   "cname": null,
-   "declared": true,
-   "decorated": null,
-   "file": "Source/D2Common/DATATBLS/ItemTbls_00634DC0.cpp",
-   "fill": 8,
-   "form": "declared",
-   "fwd": null,
-   "head": "extern \"C\" const char gszTxtField_aprop4a[8] = ",
-   "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
-    "k": "arr",
-    "n": 8,
-    "size": 8
-   },
-   "name": "gszTxtField_aprop4a",
-   "pointers": [],
-   "region": "rdata",
-   "size": 8,
-   "stars": 0,
-   "struct": null,
-   "tail": "; // 0x006E9D58",
-   "type": "char",
-   "va": "0x006E9D58"
-  },
-  {
-   "alias": false,
-   "cname": null,
-   "declared": true,
-   "decorated": null,
-   "file": "Source/D2Common/DATATBLS/ItemTbls_00634DC0.cpp",
-   "fill": 8,
-   "form": "declared",
-   "fwd": null,
-   "head": "extern \"C\" const char gszTxtField_amax3b[8] = ",
-   "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
-    "k": "arr",
-    "n": 8,
-    "size": 8
-   },
-   "name": "gszTxtField_amax3b",
-   "pointers": [],
-   "region": "rdata",
-   "size": 8,
-   "stars": 0,
-   "struct": null,
-   "tail": "; // 0x006E9D60",
-   "type": "char",
-   "va": "0x006E9D60"
-  },
-  {
-   "alias": false,
-   "cname": null,
-   "declared": true,
-   "decorated": null,
-   "file": "Source/D2Common/DATATBLS/ItemTbls_00634DC0.cpp",
-   "fill": 8,
-   "form": "declared",
-   "fwd": null,
-   "head": "extern \"C\" const char gszTxtField_amin3b[8] = ",
-   "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
-    "k": "arr",
-    "n": 8,
-    "size": 8
-   },
-   "name": "gszTxtField_amin3b",
-   "pointers": [],
-   "region": "rdata",
-   "size": 8,
-   "stars": 0,
-   "struct": null,
-   "tail": "; // 0x006E9D68",
-   "type": "char",
-   "va": "0x006E9D68"
-  },
-  {
-   "alias": false,
-   "cname": null,
-   "declared": true,
-   "decorated": null,
-   "file": "Source/D2Common/DATATBLS/ItemTbls_00634DC0.cpp",
-   "fill": 8,
-   "form": "declared",
-   "fwd": null,
-   "head": "extern \"C\" const char gszTxtField_apar3b[8] = ",
-   "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
-    "k": "arr",
-    "n": 8,
-    "size": 8
-   },
-   "name": "gszTxtField_apar3b",
-   "pointers": [],
-   "region": "rdata",
-   "size": 8,
-   "stars": 0,
-   "struct": null,
-   "tail": "; // 0x006E9D70",
-   "type": "char",
-   "va": "0x006E9D70"
-  },
-  {
-   "alias": false,
-   "cname": null,
-   "declared": true,
-   "decorated": null,
-   "file": "Source/D2Common/DATATBLS/ItemTbls_00634DC0.cpp",
-   "fill": 8,
-   "form": "declared",
-   "fwd": null,
-   "head": "extern \"C\" const char gszTxtField_aprop3b[8] = ",
-   "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
-    "k": "arr",
-    "n": 8,
-    "size": 8
-   },
-   "name": "gszTxtField_aprop3b",
-   "pointers": [],
-   "region": "rdata",
-   "size": 8,
-   "stars": 0,
-   "struct": null,
-   "tail": "; // 0x006E9D78",
-   "type": "char",
-   "va": "0x006E9D78"
-  },
-  {
-   "alias": false,
-   "cname": null,
-   "declared": true,
-   "decorated": null,
-   "file": "Source/D2Common/DATATBLS/ItemTbls_00634DC0.cpp",
-   "fill": 8,
-   "form": "declared",
-   "fwd": null,
-   "head": "extern \"C\" const char gszTxtField_amax3a[8] = ",
-   "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
-    "k": "arr",
-    "n": 8,
-    "size": 8
-   },
-   "name": "gszTxtField_amax3a",
-   "pointers": [],
-   "region": "rdata",
-   "size": 8,
-   "stars": 0,
-   "struct": null,
-   "tail": "; // 0x006E9D80",
-   "type": "char",
-   "va": "0x006E9D80"
-  },
-  {
-   "alias": false,
-   "cname": null,
-   "declared": true,
-   "decorated": null,
-   "file": "Source/D2Common/DATATBLS/ItemTbls_00634DC0.cpp",
-   "fill": 8,
-   "form": "declared",
-   "fwd": null,
-   "head": "extern \"C\" const char gszTxtField_amin3a[8] = ",
-   "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
-    "k": "arr",
-    "n": 8,
-    "size": 8
-   },
-   "name": "gszTxtField_amin3a",
-   "pointers": [],
-   "region": "rdata",
-   "size": 8,
-   "stars": 0,
-   "struct": null,
-   "tail": "; // 0x006E9D88",
-   "type": "char",
-   "va": "0x006E9D88"
-  },
-  {
-   "alias": false,
-   "cname": null,
-   "declared": true,
-   "decorated": null,
-   "file": "Source/D2Common/DATATBLS/ItemTbls_00634DC0.cpp",
-   "fill": 8,
-   "form": "declared",
-   "fwd": null,
-   "head": "extern \"C\" const char gszTxtField_apar3a[8] = ",
-   "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
-    "k": "arr",
-    "n": 8,
-    "size": 8
-   },
-   "name": "gszTxtField_apar3a",
-   "pointers": [],
-   "region": "rdata",
-   "size": 8,
-   "stars": 0,
-   "struct": null,
-   "tail": "; // 0x006E9D90",
-   "type": "char",
-   "va": "0x006E9D90"
-  },
-  {
-   "alias": false,
-   "cname": null,
-   "declared": true,
-   "decorated": null,
-   "file": "Source/D2Common/DATATBLS/ItemTbls_00634DC0.cpp",
-   "fill": 8,
-   "form": "declared",
-   "fwd": null,
-   "head": "extern \"C\" const char gszTxtField_aprop3a[8] = ",
-   "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
-    "k": "arr",
-    "n": 8,
-    "size": 8
-   },
-   "name": "gszTxtField_aprop3a",
-   "pointers": [],
-   "region": "rdata",
-   "size": 8,
-   "stars": 0,
-   "struct": null,
-   "tail": "; // 0x006E9D98",
-   "type": "char",
-   "va": "0x006E9D98"
-  },
-  {
-   "alias": false,
-   "cname": null,
-   "declared": true,
-   "decorated": null,
-   "file": "Source/D2Common/DATATBLS/ItemTbls_00634DC0.cpp",
-   "fill": 8,
-   "form": "declared",
-   "fwd": null,
-   "head": "extern \"C\" const char gszTxtField_amax2b[8] = ",
-   "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
-    "k": "arr",
-    "n": 8,
-    "size": 8
-   },
-   "name": "gszTxtField_amax2b",
-   "pointers": [],
-   "region": "rdata",
-   "size": 8,
-   "stars": 0,
-   "struct": null,
-   "tail": "; // 0x006E9DA0",
-   "type": "char",
-   "va": "0x006E9DA0"
-  },
-  {
-   "alias": false,
-   "cname": null,
-   "declared": true,
-   "decorated": null,
-   "file": "Source/D2Common/DATATBLS/ItemTbls_00634DC0.cpp",
-   "fill": 8,
-   "form": "declared",
-   "fwd": null,
-   "head": "extern \"C\" const char gszTxtField_amin2b[8] = ",
-   "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
-    "k": "arr",
-    "n": 8,
-    "size": 8
-   },
-   "name": "gszTxtField_amin2b",
-   "pointers": [],
-   "region": "rdata",
-   "size": 8,
-   "stars": 0,
-   "struct": null,
-   "tail": "; // 0x006E9DA8",
-   "type": "char",
-   "va": "0x006E9DA8"
-  },
-  {
-   "alias": false,
-   "cname": null,
-   "declared": true,
-   "decorated": null,
-   "file": "Source/D2Common/DATATBLS/ItemTbls_00634DC0.cpp",
-   "fill": 8,
-   "form": "declared",
-   "fwd": null,
-   "head": "extern \"C\" const char gszTxtField_apar2b[8] = ",
-   "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
-    "k": "arr",
-    "n": 8,
-    "size": 8
-   },
-   "name": "gszTxtField_apar2b",
-   "pointers": [],
-   "region": "rdata",
-   "size": 8,
-   "stars": 0,
-   "struct": null,
-   "tail": "; // 0x006E9DB0",
-   "type": "char",
-   "va": "0x006E9DB0"
-  },
-  {
-   "alias": false,
-   "cname": null,
-   "declared": true,
-   "decorated": null,
-   "file": "Source/D2Common/DATATBLS/ItemTbls_00634DC0.cpp",
-   "fill": 8,
-   "form": "declared",
-   "fwd": null,
-   "head": "extern \"C\" const char gszTxtField_aprop2b[8] = ",
-   "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
-    "k": "arr",
-    "n": 8,
-    "size": 8
-   },
-   "name": "gszTxtField_aprop2b",
-   "pointers": [],
-   "region": "rdata",
-   "size": 8,
-   "stars": 0,
-   "struct": null,
-   "tail": "; // 0x006E9DB8",
-   "type": "char",
-   "va": "0x006E9DB8"
-  },
-  {
-   "alias": false,
-   "cname": null,
-   "declared": true,
-   "decorated": null,
-   "file": "Source/D2Common/DATATBLS/ItemTbls_00634DC0.cpp",
-   "fill": 8,
-   "form": "declared",
-   "fwd": null,
-   "head": "extern \"C\" const char gszTxtField_amax2a[8] = ",
-   "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
-    "k": "arr",
-    "n": 8,
-    "size": 8
-   },
-   "name": "gszTxtField_amax2a",
-   "pointers": [],
-   "region": "rdata",
-   "size": 8,
-   "stars": 0,
-   "struct": null,
-   "tail": "; // 0x006E9DC0",
-   "type": "char",
-   "va": "0x006E9DC0"
-  },
-  {
-   "alias": false,
-   "cname": null,
-   "declared": true,
-   "decorated": null,
-   "file": "Source/D2Common/DATATBLS/ItemTbls_00634DC0.cpp",
-   "fill": 8,
-   "form": "declared",
-   "fwd": null,
-   "head": "extern \"C\" const char gszTxtField_amin2a[8] = ",
-   "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
-    "k": "arr",
-    "n": 8,
-    "size": 8
-   },
-   "name": "gszTxtField_amin2a",
-   "pointers": [],
-   "region": "rdata",
-   "size": 8,
-   "stars": 0,
-   "struct": null,
-   "tail": "; // 0x006E9DC8",
-   "type": "char",
-   "va": "0x006E9DC8"
-  },
-  {
-   "alias": false,
-   "cname": null,
-   "declared": true,
-   "decorated": null,
-   "file": "Source/D2Common/DATATBLS/ItemTbls_00634DC0.cpp",
-   "fill": 8,
-   "form": "declared",
-   "fwd": null,
-   "head": "extern \"C\" const char gszTxtField_apar2a[8] = ",
-   "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
-    "k": "arr",
-    "n": 8,
-    "size": 8
-   },
-   "name": "gszTxtField_apar2a",
-   "pointers": [],
-   "region": "rdata",
-   "size": 8,
-   "stars": 0,
-   "struct": null,
-   "tail": "; // 0x006E9DD0",
-   "type": "char",
-   "va": "0x006E9DD0"
-  },
-  {
-   "alias": false,
-   "cname": null,
-   "declared": true,
-   "decorated": null,
-   "file": "Source/D2Common/DATATBLS/ItemTbls_00634DC0.cpp",
-   "fill": 8,
-   "form": "declared",
-   "fwd": null,
-   "head": "extern \"C\" const char gszTxtField_aprop2a[8] = ",
-   "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
-    "k": "arr",
-    "n": 8,
-    "size": 8
-   },
-   "name": "gszTxtField_aprop2a",
-   "pointers": [],
-   "region": "rdata",
-   "size": 8,
-   "stars": 0,
-   "struct": null,
-   "tail": "; // 0x006E9DD8",
-   "type": "char",
-   "va": "0x006E9DD8"
-  },
-  {
-   "alias": false,
-   "cname": null,
-   "declared": true,
-   "decorated": null,
-   "file": "Source/D2Common/DATATBLS/ItemTbls_00634DC0.cpp",
-   "fill": 8,
-   "form": "declared",
-   "fwd": null,
-   "head": "extern \"C\" const char gszTxtField_amax1b[8] = ",
-   "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
-    "k": "arr",
-    "n": 8,
-    "size": 8
-   },
-   "name": "gszTxtField_amax1b",
-   "pointers": [],
-   "region": "rdata",
-   "size": 8,
-   "stars": 0,
-   "struct": null,
-   "tail": "; // 0x006E9DE0",
-   "type": "char",
-   "va": "0x006E9DE0"
-  },
-  {
-   "alias": false,
-   "cname": null,
-   "declared": true,
-   "decorated": null,
-   "file": "Source/D2Common/DATATBLS/ItemTbls_00634DC0.cpp",
-   "fill": 8,
-   "form": "declared",
-   "fwd": null,
-   "head": "extern \"C\" const char gszTxtField_amin1b[8] = ",
-   "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
-    "k": "arr",
-    "n": 8,
-    "size": 8
-   },
-   "name": "gszTxtField_amin1b",
-   "pointers": [],
-   "region": "rdata",
-   "size": 8,
-   "stars": 0,
-   "struct": null,
-   "tail": "; // 0x006E9DE8",
-   "type": "char",
-   "va": "0x006E9DE8"
-  },
-  {
-   "alias": false,
-   "cname": null,
-   "declared": true,
-   "decorated": null,
-   "file": "Source/D2Common/DATATBLS/ItemTbls_00634DC0.cpp",
-   "fill": 8,
-   "form": "declared",
-   "fwd": null,
-   "head": "extern \"C\" const char gszTxtField_apar1b[8] = ",
-   "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
-    "k": "arr",
-    "n": 8,
-    "size": 8
-   },
-   "name": "gszTxtField_apar1b",
-   "pointers": [],
-   "region": "rdata",
-   "size": 8,
-   "stars": 0,
-   "struct": null,
-   "tail": "; // 0x006E9DF0",
-   "type": "char",
-   "va": "0x006E9DF0"
-  },
-  {
-   "alias": false,
-   "cname": null,
-   "declared": true,
-   "decorated": null,
-   "file": "Source/D2Common/DATATBLS/ItemTbls_00634DC0.cpp",
-   "fill": 8,
-   "form": "declared",
-   "fwd": null,
-   "head": "extern \"C\" const char gszTxtField_aprop1b[8] = ",
-   "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
-    "k": "arr",
-    "n": 8,
-    "size": 8
-   },
-   "name": "gszTxtField_aprop1b",
-   "pointers": [],
-   "region": "rdata",
-   "size": 8,
-   "stars": 0,
-   "struct": null,
-   "tail": "; // 0x006E9DF8",
-   "type": "char",
-   "va": "0x006E9DF8"
-  },
-  {
-   "alias": false,
-   "cname": null,
-   "declared": true,
-   "decorated": null,
-   "file": "Source/D2Common/DATATBLS/ItemTbls_00634DC0.cpp",
-   "fill": 8,
-   "form": "declared",
-   "fwd": null,
-   "head": "extern \"C\" const char gszTxtField_amax1a[8] = ",
-   "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
-    "k": "arr",
-    "n": 8,
-    "size": 8
-   },
-   "name": "gszTxtField_amax1a",
-   "pointers": [],
-   "region": "rdata",
-   "size": 8,
-   "stars": 0,
-   "struct": null,
-   "tail": "; // 0x006E9E00",
-   "type": "char",
-   "va": "0x006E9E00"
-  },
-  {
-   "alias": false,
-   "cname": null,
-   "declared": true,
-   "decorated": null,
-   "file": "Source/D2Common/DATATBLS/ItemTbls_00634DC0.cpp",
-   "fill": 8,
-   "form": "declared",
-   "fwd": null,
-   "head": "extern \"C\" const char gszTxtField_amin1a[8] = ",
-   "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
-    "k": "arr",
-    "n": 8,
-    "size": 8
-   },
-   "name": "gszTxtField_amin1a",
-   "pointers": [],
-   "region": "rdata",
-   "size": 8,
-   "stars": 0,
-   "struct": null,
-   "tail": "; // 0x006E9E08",
-   "type": "char",
-   "va": "0x006E9E08"
-  },
-  {
-   "alias": false,
-   "cname": null,
-   "declared": true,
-   "decorated": null,
-   "file": "Source/D2Common/DATATBLS/ItemTbls_00634DC0.cpp",
-   "fill": 8,
-   "form": "declared",
-   "fwd": null,
-   "head": "extern \"C\" const char gszTxtField_apar1a[8] = ",
-   "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
-    "k": "arr",
-    "n": 8,
-    "size": 8
-   },
-   "name": "gszTxtField_apar1a",
-   "pointers": [],
-   "region": "rdata",
-   "size": 8,
-   "stars": 0,
-   "struct": null,
-   "tail": "; // 0x006E9E10",
-   "type": "char",
-   "va": "0x006E9E10"
-  },
-  {
-   "alias": false,
-   "cname": null,
-   "declared": true,
-   "decorated": null,
-   "file": "Source/D2Common/DATATBLS/ItemTbls_00634DC0.cpp",
-   "fill": 8,
-   "form": "declared",
-   "fwd": null,
-   "head": "extern \"C\" const char gszTxtField_aprop1a[8] = ",
-   "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
-    "k": "arr",
-    "n": 8,
-    "size": 8
-   },
-   "name": "gszTxtField_aprop1a",
-   "pointers": [],
-   "region": "rdata",
-   "size": 8,
-   "stars": 0,
-   "struct": null,
-   "tail": "; // 0x006E9E18",
-   "type": "char",
-   "va": "0x006E9E18"
-  },
-  {
-   "alias": false,
-   "cname": null,
-   "declared": true,
-   "decorated": null,
-   "file": "Source/D2Common/DATATBLS/ItemTbls_00634DC0.cpp",
-   "fill": 12,
-   "form": "declared",
-   "fwd": null,
-   "head": "extern \"C\" const char gszTxtField_add_func[12] = ",
-   "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
-    "k": "arr",
-    "n": 12,
-    "size": 12
-   },
-   "name": "gszTxtField_add_func",
-   "pointers": [],
-   "region": "rdata",
-   "size": 12,
-   "stars": 0,
-   "struct": null,
-   "tail": "; // 0x006E9E20",
-   "type": "char",
-   "va": "0x006E9E20"
-  },
-  {
-   "alias": false,
-   "cname": null,
-   "declared": true,
-   "decorated": null,
-   "file": "Source/D2Common/DATATBLS/ItemTbls_00634DC0.cpp",
-   "fill": 8,
-   "form": "declared",
-   "fwd": null,
-   "head": "extern \"C\" const char gszTxtField_item[8] = ",
-   "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "c",
-     "name": "char",
-     "size": 1
-    },
-    "k": "arr",
-    "n": 8,
-    "size": 8
-   },
-   "name": "gszTxtField_item",
-   "pointers": [],
-   "region": "rdata",
-   "size": 8,
-   "stars": 0,
-   "struct": null,
-   "tail": "; // 0x006E9E2C",
-   "type": "char",
-   "va": "0x006E9E2C"
   },
   {
    "alias": false,

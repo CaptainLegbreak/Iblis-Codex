@@ -53,7 +53,7 @@ struct D2TimedHintStrc;
 
 struct D2CellGridViewStrc;
 
-struct D2SlotObjectStrc;
+struct D2ClientSoundStrc;
 
 struct D2SlotStrc;
 

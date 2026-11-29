@@ -696,25 +696,15 @@ void __fastcall SKILLS_ClampVitalsAndUpdateAnimRate(D2UnitStrc* pUnit)
     UnitUpdateAnimRateAndVel(pUnit, ".\\SKILLS\\Skills.cpp", 267);
 }
 
-struct D2UnkCallRecordStrc;
-
-struct D2UnkCallRecordStrc
-{
-    void* pArg1;
-    void* pArg2;
-    int nZero;
-    int nArg4;
-};
-
 // 0x0056B740
-int __fastcall SKILLS_ApplyAuraToSelf(void* pArg1, void* pArg2, int (__fastcall* pfnCallback)(D2UnkCallRecordStrc*), int nArg4)
+int __fastcall SKILLS_ApplyAuraToSelf(D2GameStrc* pGame, D2UnitStrc* pUnit, AURACALLBACK pCallback, void* pArgs)
 {
-    D2UnkCallRecordStrc record;
-    record.pArg1 = pArg1;
-    record.pArg2 = pArg2;
-    record.nArg4 = nArg4;
-    record.nZero = 0;
-    return pfnCallback(&record);
+    D2AuraCallbackStrc auraCallback;
+    auraCallback.pGame = pGame;
+    auraCallback.pOwner = pUnit;
+    auraCallback.pArgs = pArgs;
+    auraCallback.nCounter = 0;
+    return pCallback(&auraCallback, pUnit);
 }
 
 // 0x0056B770

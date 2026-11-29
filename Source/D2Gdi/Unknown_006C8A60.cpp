@@ -7,6 +7,7 @@
 #include "FogApi.h"
 #include "D2CMPApi.h"
 #include "D2GlideApi.h"
+#include "D2Direct3DApi.h"
 
 extern "C" const char gszEmptyAssertText; // 0x006CC837
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
@@ -78,7 +79,6 @@ void __fastcall GDI_DrawBox(int nX1, int nY1, int nX2, int nY2, unsigned char nC
     }
 }
 
-extern int gnRenderWidth; // 0x007C9138
 extern int gnRenderHeight; // 0x007C913C
 extern unsigned char* gpBuffer_007C9154; // 0x007C9154
 
@@ -508,9 +508,6 @@ int __fastcall GDI_ShadowTileDraw(D2TileLibraryEntryStrc* pTile, int nPosX, int 
 void __cdecl sub_006C95C0_Nop()
 {
 }
-
-extern D2TileDrawFunctionsStrc* gpTileDrawFunctions; // 0x007C914C
-int __stdcall D2CMPTileValidate(void* a, int n1, int n0); // 0x005FDEA0
 
 // 0x006C95D0
 void __fastcall GDI_FloorTileDraw(D2TileLibraryEntryStrc* pTile, D2GfxLightExStrc* pLight, int nX, int nY, int nUnused1, int nUnused2, int nUnused3, int nMode, int nUnused4)

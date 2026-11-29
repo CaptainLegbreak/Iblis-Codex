@@ -15,12 +15,6 @@
 
 extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize);
 
-struct D2CinematicPacketStrc
-{
-    unsigned char nHeader;
-    unsigned char nCinematic;
-};
-
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
 int gbQuestIntroFlagsReady; // 0x007C0ECC
@@ -99,7 +93,7 @@ int __stdcall sub_004B92D0_IsTableReady(int nUnused)
 }
 
 // 0x004B9320
-void __fastcall sub_004B9320_PlayCinematicFromPacket(const D2CinematicPacketStrc* pPacket)
+void __fastcall sub_004B9320_PlayCinematicFromPacket(const D2GSPacketSrv61* pPacket)
 {
     INV_PlayCinematic(pPacket->nCinematic);
 }

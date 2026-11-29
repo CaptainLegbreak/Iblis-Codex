@@ -1391,17 +1391,6 @@ unsigned int __stdcall ITEMS_CheckWeaponIfTwoHandedByItemId(int nItemId)
     return pItemsTxtRecord->n2Handed;
 }
 
-// calling-convention shim (not game code)
-int __fastcall sub_00628830_Shim(D2UnitStrc* item, D2UnitStrc* player)
-{
-    D2MagicAffixTxt* prefix = DATATBLS_GetMagicAffixTxtRecord(ITEMS_GetPrefixId(item, 0));
-    D2MagicAffixTxt* suffix = DATATBLS_GetMagicAffixTxtRecord(ITEMS_GetSuffixId(item, 0));
-    D2MagicAffixTxt* automatic = DATATBLS_GetMagicAffixTxtRecord(ITEMS_GetAutoAffix(item));
-    int required = ITEMS_ApplyAffixLevelRequirement(0, prefix, player);
-    required = ITEMS_ApplyAffixLevelRequirement(required, suffix, player);
-    required = ITEMS_ApplyAffixLevelRequirement(required, automatic, player);
-    return required;
-}
 
 // 0x006289C0
 unsigned int __stdcall ITEMS_CheckWeaponIfTwoHanded(D2UnitStrc* pItem)
@@ -3472,11 +3461,6 @@ static void __stdcall ITEMS_ReadStatFromItemBitstream(D2BitBufferStrc* pBuffer, 
     STATLIST_SetStatIfListIsValid(pStatList, nStatId, (nValue - nSaveAdd) << pItemStatCostTxtRecord->nValShift, nParam);
 }
 
-// calling-convention shim (not game code)
-int __fastcall sub_0062A900_Shim(D2UnitStrc* pItem)
-{
-    return ITEMS_GetSocketedItemCount(pItem) + 1;
-}
 
 static inline void GetDimensions(D2UnitStrc* item, unsigned char* width, unsigned char* height, const char* file, int line) {
     *width = 0;

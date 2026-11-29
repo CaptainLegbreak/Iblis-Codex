@@ -103,8 +103,6 @@ struct D2GfxDataStrc;
 
 struct Unicode;
 
-D2CelStrc* __stdcall CelGetHandle(D2GfxDataStrc* pContext); // 0x00601840
-
 int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
 
 int gnFramedTextAlign;                                                                             // 0x008426D4
@@ -129,8 +127,6 @@ static int FONT_GetFirstLineWidth(const Unicode* pText); // 0x00501910
 static void __stdcall FONT_DrawString(const Unicode* wszText, int nX, int nY, int nWidth, int nGlobalPaletteShift, int bCentered);
 
 static void __stdcall FONT_DrawTextLineWithDrawMode(const Unicode* wszText, int nX, int nY, int nWidth, int nColor, int bCentered, int eDrawMode); // 0x00501C30
-
-void __stdcall TEXTURE_CelDraw(D2GfxDataStrc* pData, int nXPos, int nYPos, unsigned int dwGamma, int eDrawMode, unsigned char* pPalette); // 0x004F6480
 
 extern "C" int __fastcall UNICODE_StrLen(const unsigned short* pText);
 

@@ -121,7 +121,7 @@ struct D2SpriteLoadRequestStrc
     int nSize;
 };
 
-int __fastcall CodecDecodeDccData(void* hArg, D2PoolSystemStrc* pMemPool, int nArg, D2CmpSpriteFileStrc* pFile, D2CmpDC6HeaderStrc* pEntry, int nArg0C, int nArg10, int* pSize, char* pData); // 0x0060BFF0
+int __fastcall CodecDecodeDccData(unsigned char* pData, D2PoolSystemStrc* pMemPool, int nSize, unsigned int dwFile, D2CmpDC6HeaderStrc* pTable, int nFirstDir, int nDirs, int* pnOutSize, const char* szFile); // 0x0060BFF0
 
 void __fastcall D2CMPSpriteCacheResize(D2SpriteCacheStrc* pCache, D2SpriteCacheNodeStrc* pNode, int nDelta, int nArg); // 0x005FF630
 
@@ -229,7 +229,7 @@ D2SpriteCacheNodeStrc* __fastcall D2CMPSpriteCacheAlloc(D2SpriteCacheStrc* pCach
 
 AsyncData* __fastcall FOG_AsyncDataLoadFileEx(D2PoolSystemStrc* pMemPool, const char* szFileName, int bAllowAsync, long nFileOffset, int nFileSize, void* pBuffer, D2CmpLoadDescStrc* pAsyncOpDesc, int nPriority, const char* szFile, int nLine); // 0x0040A620
 
-int __stdcall D2CMPSpriteAsyncLoadCallback(void* hArg, int nArg, D2SpriteLoadRequestStrc* pRequest);    // 0x005FF6E0
+int __stdcall D2CMPSpriteAsyncLoadCallback(unsigned char* hArg, int nArg, D2SpriteLoadRequestStrc* pRequest);    // 0x005FF6E0
 
 int __stdcall CelGameDirToFileDir(int nDirection, unsigned int nDirections);                   // 0x00600C90
 
@@ -1312,13 +1312,13 @@ static int __stdcall D2CMPSpriteLoadDc6CacheEntry(D2CmpSpriteFileStrc* pFile, in
 }
 
 // 0x005FF6E0
-int __stdcall D2CMPSpriteAsyncLoadCallback(void* hArg, int nArg, D2SpriteLoadRequestStrc* pRequest)
+int __stdcall D2CMPSpriteAsyncLoadCallback(unsigned char* hArg, int nArg, D2SpriteLoadRequestStrc* pRequest)
 {
     D2CmpSpriteFileStrc* pFile = pRequest->pFile;
     D2CmpDC6HeaderStrc* pEntry = pRequest->pEntry;
     D2SpriteCacheNodeStrc* pNode = pEntry->pHolder;
     pNode->dwFlags |= 2;
-    pRequest->nResult = CodecDecodeDccData(hArg, gCmpTileCache.pMemPool, nArg, pFile, pEntry, pRequest->nArg0C, pRequest->nArg10, &pRequest->nSize, pFile->szName);
+    pRequest->nResult = CodecDecodeDccData(hArg, gCmpTileCache.pMemPool, nArg, (unsigned int)pFile, pEntry, pRequest->nArg0C, pRequest->nArg10, &pRequest->nSize, pFile->szName);
     pNode->dwFlags &= ~2;
     pEntry->nFlags &= ~4;
     D2CMPSpriteCacheResize(&gCmpTileCache, pNode, pRequest->nSize, 0);
@@ -1810,11 +1810,8 @@ int __stdcall D2CMPSpriteRequest(D2GfxDataStrc* context)
     return D2CMPSpriteLoadDc6CacheEntry(file, index, count, path, context);
 }
 
-int __stdcall CelGameDirToFileDir(int nDirection, unsigned int nDirections)
-{
-// build: symbol ?gaDirectionIndex64@* 0x006E45A0
-    return gaDirectionIndex64[HELL_FindLowestSetBit(nDirections)][nDirection];
-}
+int __stdcall CelGameDirToFileDir(int nDirection, unsigned int nDirections);
+
 
 // 0x00600D60
 int __stdcall CelGameDirToShadowGameDir(unsigned int nIndex, unsigned int nDirections)

@@ -819,31 +819,19 @@ void __stdcall TEXT_CloseQuestPanelMsg(SMSGHANDLER_PARAMS* pMsg)
 }
 
 
-struct PacketShorts;
-
-#pragma pack(push, 1)
-struct PacketShorts
-{
-    char prefix[1];
-    unsigned short kind;
-    unsigned short a;
-    unsigned short b;
-    unsigned short c;
-};
-#pragma pack(pop)
 
 
 
 
 // 0x004A28A0
-extern "C" void __fastcall QUESTLOG_AcceptShortPacket(const PacketShorts* packet)
+void __fastcall QUESTLOG_AcceptShortPacket(D2GSPacketSrv50* pPacket)
 {
-    switch (packet->kind)
+    switch (pPacket->nQuestId)
     {
     case 1:
-        gtQuestLog.nQuestAct = packet->a;
-        gtQuestLog.nA8 = packet->b;
-        gtQuestLog.nQuestParam = packet->c;
+        gtQuestLog.nQuestAct = pPacket->nParams[0];
+        gtQuestLog.nA8 = pPacket->nParams[1];
+        gtQuestLog.nQuestParam = pPacket->nParams[2];
         break;
     }
 }
@@ -1773,19 +1761,6 @@ void __cdecl QUESTLOG_DrawQuestPage()
     }
 }
 
-static void sub_004A2390_ResetQuestSelection()
-{
-    gtQuestLog.bQuestSlotDown = 0;
-    gtQuestLog.bCloseButtonDown = 0;
-    gtQuestLog.bQuestButtonDown = 0;
-    gtQuestLog.nPressedSlot = -1;
-    gtQuestLog.bDescButtonDown = 0;
-    gtQuestLog.bDurielCofsLoaded = 0;
-    gtQuestLog.bAncientsCofsLoaded = 0;
-    gtQuestLog.bHasQuestPacketValue = 0;
-    gtQuestLog.bQuestUnitsSpawned = 0;
-}
-
 static __forceinline void sub_004A3E40_ClickSlot_Inline(int nIndex)
 {
     for (int i = 0; i < gtQuestLog.nMsgCount; ++i)
@@ -1833,7 +1808,7 @@ void __stdcall TEXT_QuestLButtonDownMsg(SMSGHANDLER_PARAMS* pMsg)
                 QUESTLOG_SendQuestUpdates(gtQuestLog.nPage);
                 TEXT_SetQuestPage(nIndex);
                 TEXT_LoadQuestPage(gtQuestLog.nPage, 1);
-                sub_004A2390_ResetQuestSelection();
+                QUESTLOG_ResetQuestGlobals();
             }
         }
         else

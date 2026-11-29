@@ -16,6 +16,7 @@
 #include "FogApi.h"
 #include "StormApi.h"
 #include "FogApi.h"
+#include "FogApi2.h"
 struct _iobuf;
 
 typedef struct _iobuf FILE;
@@ -37,8 +38,6 @@ extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize
 
 #pragma intrinsic(memcpy)
 
-
-void __stdcall FOG_Encode14BitsToString(unsigned char* pBuffer, unsigned short nValue); // 0x006BBF40
 
 extern const char gtCharSaveId[]; // 0x0070CCC8
 
