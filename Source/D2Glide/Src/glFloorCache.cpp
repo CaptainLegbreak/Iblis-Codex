@@ -70,7 +70,7 @@ int __fastcall GLFLOORCACHE_FloorCacheInit(D2GlideFloorCacheStrc* pCache, unsign
 }
 
 // 0x0050F4D0
-static void GLFLOORCACHE_FloorCacheAppendUsed(D2GlideFloorCacheStrc* pCache, D2GlideFloorCacheEntryStrc* pEntry)
+static inline void GLFLOORCACHE_FloorCacheAppendUsed(D2GlideFloorCacheStrc* pCache, D2GlideFloorCacheEntryStrc* pEntry)
 {
     if (!pCache->pHead)
     {
@@ -167,7 +167,7 @@ D2GlideFloorCacheEntryStrc* __fastcall sub_M117_Emit_0050F150(D2GlideTileCacheSt
     return GLSUBTILECACHE_FloorCachePopFree(pCache);
 }
 
-static D2GlideFloorCacheEntryStrc* sub_N19_FloorPopHead(D2GlideFloorCacheStrc* pCache)
+static inline D2GlideFloorCacheEntryStrc* sub_N19_FloorPopHead(D2GlideFloorCacheStrc* pCache)
 {
     D2GlideFloorCacheEntryStrc* pEntry = pCache->pHead;
     if (!pEntry)

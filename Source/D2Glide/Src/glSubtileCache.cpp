@@ -68,7 +68,7 @@ int __fastcall GLSUBTILECACHE_TileCacheInit(D2GlideTileCacheStrc* pCache, unsign
 }
 
 // 0x0050EF40
-static void GLSUBTILECACHE_TileCacheAppendUsed(D2GlideTileCacheStrc* pCache, D2GlideTileCacheEntryStrc* pEntry)
+static inline void GLSUBTILECACHE_TileCacheAppendUsed(D2GlideTileCacheStrc* pCache, D2GlideTileCacheEntryStrc* pEntry)
 {
     if (!pCache->pHead)
     {
@@ -105,7 +105,7 @@ static D2GlideTileCacheEntryStrc* sub_0050EF80_TileCachePopUsed(D2GlideTileCache
 }
 
 // 0x0050EF80
-static D2GlideTileCacheEntryStrc* sub_M117_TilePopHead(D2GlideTileCacheStrc* pCache)
+static inline D2GlideTileCacheEntryStrc* sub_M117_TilePopHead(D2GlideTileCacheStrc* pCache)
 {
     D2GlideTileCacheEntryStrc* pEntry = pCache->pHead;
     if (!pEntry)
@@ -168,7 +168,7 @@ static D2GlideTileCacheEntryStrc* GLSUBTILECACHE_TileCacheUnlink(int nIndex, D2G
     return pEntry;
 }
 
-static D2GlideTileCacheEntryStrc* sub_N19_TilePopHead(D2GlideTileCacheStrc* pCache)
+static inline D2GlideTileCacheEntryStrc* sub_N19_TilePopHead(D2GlideTileCacheStrc* pCache)
 {
     D2GlideTileCacheEntryStrc* pEntry = pCache->pHead;
     if (!pEntry)
@@ -183,7 +183,7 @@ static D2GlideTileCacheEntryStrc* sub_N19_TilePopHead(D2GlideTileCacheStrc* pCac
     return pEntry;
 }
 
-static void sub_N19_TileEvict(D2GlideTileCacheStrc* pCache)
+static inline void sub_N19_TileEvict(D2GlideTileCacheStrc* pCache)
 {
     if (!pCache->nUsed)
         return;

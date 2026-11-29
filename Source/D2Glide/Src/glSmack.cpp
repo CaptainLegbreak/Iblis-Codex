@@ -159,7 +159,7 @@ void __fastcall GLSMACK_CloseSmacker(D2SmackRecordStrc* pRecord)
     pRecord->nType = 0;
 }
 
-static unsigned short PackRgb565(int red, int green, int blue)
+static inline unsigned short PackRgb565(int red, int green, int blue)
 {
  unsigned short packed=red;
  packed &= ~7;
