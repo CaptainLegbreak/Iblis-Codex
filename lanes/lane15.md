@@ -51,6 +51,8 @@ tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane
   disagreements whose callers' bytes depend on the narrow type.
 ### Claimed
 
+- Sun Nov 29 02:35 PST 2026: **lane15/storm-source** (building, on #533): declaration lines in Source/Storm/SOURCE/*.CPP (no open branch
+  touches them); lines appended at the end of Storm.h. Next step after it: D2BNClient, then D2Glide.
 - Sun Nov 29 02:03 PST 2026: **Taking Fog private prototypes** (no lane owns private prototypes outside D2Client, D2Game and D2Common; Fog has
   952 in 31 files and one open branch, lane11/dup-data-1 on Src/AsyncData.cpp, which I skip). **lane15/fog-src** (Ready), then **lane15/fog-root** (verifying, on it: nine
   Unknown_ files):
