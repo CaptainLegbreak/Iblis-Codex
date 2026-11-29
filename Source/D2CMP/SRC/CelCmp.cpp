@@ -1299,9 +1299,8 @@ void __stdcall D2CMPBuildFileName(char* output,int allowCompressed,const char* f
     strcat(output,suffix);
 }
 
-// Kept noinline: CelGetRawData (0x6015D0) calls this out of line in the image; without it the compiler inlines it there.
 // 0x00600C90
-__declspec(noinline) int __stdcall CelGameDirToFileDir(int nDirection, unsigned int nDirections)
+int __stdcall CelGameDirToFileDir(int nDirection, unsigned int nDirections)
 {
 // build: symbol ?gaDirectionIndex64@* 0x006E45A0
     return gaDirectionIndex64[HELL_FindLowestSetBit(nDirections)][nDirection];
@@ -1624,7 +1623,7 @@ void __stdcall CelDrawShadow(D2CmpCelContextStrc* pContext, int nX, int nY, int 
 }
 
 // 0x00601810
-int __stdcall CelValidateContext(D2CmpCelContextStrc* pContext)
+inline int __stdcall CelValidateContext(D2CmpCelContextStrc* pContext)
 {
     D2CelFileStrc* pCelFile = (D2CelFileStrc*)pContext->pCelFile;
     if (!pCelFile)
@@ -1811,15 +1810,15 @@ int __fastcall sub_00416AB0_TestField14C(D2Storm416A90Strc* pRecord); // 0x00416
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
 
-// Three members of the cel list table keep the forms this file had before: the original reloads the slot list
+// Two members of the cel list table keep the forms this file had before: the original reloads the slot list
 // on every step of its loops, and no plain form of the templates' members has given that yet. InternalFind is
-// defined at the end of the file; GenerateHandle is CelCmp_00603280.cpp's.
+// defined at the end of the file. It says `inline` so that it is an ordinary template member to the compiler
+// again: of a function that is not one, the compiler uses what it has seen of the body (here, that ecx
+// survives the call), and GenerateHandle, which calls it, then stops matching.
 template<>
-CELLIST* TSHashTable<CELLIST, HASHKEY_NONE>::InternalFind(unsigned int hashval, const HASHKEY_NONE& key);
+inline CELLIST* TSHashTable<CELLIST, HASHKEY_NONE>::InternalFind(unsigned int hashval, const HASHKEY_NONE& key);
 template<>
 int TSHashTable<CELLIST, HASHKEY_NONE>::MonitorFullness(unsigned int slot);
-template<>
-HCELLIST__* TSExportTableSimple<CELLIST, HCELLIST__*, 0>::GenerateHandle(); // 0x0052E6D0
 
 
 // 0x00601B10
@@ -2205,6 +2204,8 @@ template unsigned int TSBaseArray<CELLIST>::Count() const;
 template TCELENTRY* D2CelEntryList::Next(const TCELENTRY*);
 template CELLIST* TSList<CELLIST, TSGetExplicitLink<CELLIST> >::Next(const CELLIST*);
 template TCELENTRY* D2CelEntryList::RawNext(const TCELENTRY*);
+template CELLIST* TSList<CELLIST, TSGetExplicitLink<CELLIST> >::RawNext(const CELLIST*);
+template HCELLIST__* D2CelListExportTable::GenerateHandle();
 template void D2CelListSyncTable::Unlock(HLOCKEDCELLIST__*);
 template void D2CelListTable::Delete(CELLIST*); // 0x0052E590
 template void D2CelListSyncTable::DeleteUnlock(CELLIST*, HLOCKEDCELLIST__*); // 0x0052E5D0
@@ -3041,9 +3042,9 @@ void __fastcall D2CMPTileCacheFreeProject(D2TileLibraryStrc* pLibrary)
 // The cel list table's lookup. The original reloads the slot list on every step of the loop; no plain form of
 // the template's InternalFind has given that yet, so this specialisation keeps the barrier the file had before.
 template<>
-CELLIST* TSHashTable<CELLIST, HASHKEY_NONE>::InternalFind(unsigned int hashval, const HASHKEY_NONE& key)
+inline CELLIST* TSHashTable<CELLIST, HASHKEY_NONE>::InternalFind(unsigned int hashval, const HASHKEY_NONE& key)
 {
-    for (CELLIST* ptr = m_slotlistarray[hashval & m_slotmask].Head(); _ReadWriteBarrier(), (int)ptr > 0; ptr = m_slotlistarray[hashval & m_slotmask].RawNext(ptr))
+    for (CELLIST* ptr = m_slotlistarray[hashval & m_slotmask].Head(); _ReadWriteBarrier(), (int)ptr > 0; ptr = m_slotlistarray[hashval & m_slotmask].Link(ptr)->RawNext())
     {
         if (ptr->m_hashval == hashval)
             return ptr;
