@@ -33,10 +33,10 @@ public:
     virtual int OnKeyRight(SMSGHANDLER_PARAMS* pMsg);
     virtual int OnKeyLeft(SMSGHANDLER_PARAMS* pMsg);
     virtual int GetValue();
-    virtual void sub_004BE110_UpdateScrollBar();
-    virtual int sub_004BE0A0_GetLineCount();
-    virtual void sub_004BE0B0_Clear();
-    virtual void sub_004BE500_AddLine(const Unicode* wszText0, const Unicode* wszText1, const Unicode* wszText2,
+    virtual void UpdateScrollBar();
+    virtual int GetLineCount();
+    virtual void Clear();
+    virtual void AddLine(const Unicode* wszText0, const Unicode* wszText1, const Unicode* wszText2,
         const Unicode* wszText3, const Unicode* wszText4, const Unicode* wszText5, int nEntryData, int nColor,
         int bUseDefault, int nFont);
 
@@ -44,10 +44,10 @@ public:
     int HitTestScrollDown(SMSGHANDLER_PARAMS* pMsg); // 0x004BE770
     int HitTestScrollTrack(SMSGHANDLER_PARAMS* pMsg); // 0x004BE7C0
     int HitTestScrollUp(SMSGHANDLER_PARAMS* pMsg);
-    int sub_004BE810_HitTestRect(SMSGHANDLER_PARAMS* pMsg);
-    void sub_004BE8D0_ClampTopToSelection();
+    int HitTestRect(SMSGHANDLER_PARAMS* pMsg);
+    void ClampTopToSelection();
     int ClickScrollTrack(SMSGHANDLER_PARAMS* pMsg); // 0x004BF2F0
-    int sub_004BEA50_HitTestEntry(SMSGHANDLER_PARAMS* pMsg);
+    int HitTestEntry(SMSGHANDLER_PARAMS* pMsg);
     int GetListEntryData(int nIndex);
 
     D2ListBoxLineStrc aLines[0x80];

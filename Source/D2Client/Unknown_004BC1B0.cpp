@@ -84,12 +84,12 @@ public:
     virtual int OnKeyRight(SMSGHANDLER_PARAMS* pMsg);
     virtual int OnKeyLeft(SMSGHANDLER_PARAMS* pMsg);
     virtual int GetValue();
-    virtual void sub_004BEDE0_ForwardSlot3C(const Unicode* wszText0, const Unicode* wszText1,
+    virtual void AddLine(const Unicode* wszText0, const Unicode* wszText1,
         const Unicode* wszText2, const Unicode* wszText3, const Unicode* wszText4, const Unicode* wszText5,
         int nEntryData, int nColor, int bUseDefault, int nFont);
-    virtual int sub_004BEDF0_ForwardGetEntryData(int nIndex);
-    virtual int sub_004BEE00_Slot14();
-    virtual void sub_004BEE10_Slot15();
+    virtual int GetListEntryData(int nIndex);
+    virtual int GetLineCount();
+    virtual void Clear();
 
     ListBoxImplementation* pImpl;
 };
@@ -109,7 +109,7 @@ void __cdecl TEXT_LoadTextSliderCel()
 }
 
 // 0x004BE060
-void __cdecl sub_004BE060_FreeSliderCel()
+void __cdecl LISTBOX_FreeSliderCel()
 {
     if (gpListBoxSliderCel)
     {
@@ -124,14 +124,16 @@ inline ListBoxImplementation::~ListBoxImplementation()
 {
 }
 
+// build: symbol ?GetLineCount@ListBoxImplementation@@UAEHXZ 0x004BE0A0
 // 0x004BE0A0
-int ListBoxImplementation::sub_004BE0A0_GetLineCount()
+int ListBoxImplementation::GetLineCount()
 {
     return nEntryCount;
 }
 
+// build: symbol ?Clear@ListBoxImplementation@@UAEXXZ 0x004BE0B0
 // 0x004BE0B0
-void ListBoxImplementation::sub_004BE0B0_Clear()
+void ListBoxImplementation::Clear()
 {
     for (int i = 0; i < nEntryCount; ++i)
     {
@@ -146,7 +148,7 @@ void ListBoxImplementation::sub_004BE0B0_Clear()
 }
 
 // 0x004BE110
-void ListBoxImplementation::sub_004BE110_UpdateScrollBar()
+void ListBoxImplementation::UpdateScrollBar()
 {
     const int nEntries = nEntryCount;
     int nHeight = 0;
@@ -285,8 +287,9 @@ void ListBoxImplementation::DrawClippedText(const Unicode* wszSource, int nX, in
     D2Win_10117_DrawText(wszText, nX, nY, nColor, 0);
 }
 
+// build: symbol ?AddLine@ListBoxImplementation@@UAEXPBUUnicode@@00000HHHH@Z 0x004BE500
 // 0x004BE500
-void ListBoxImplementation::sub_004BE500_AddLine(const Unicode* wszText0, const Unicode* wszText1, const Unicode* wszText2,
+void ListBoxImplementation::AddLine(const Unicode* wszText0, const Unicode* wszText1, const Unicode* wszText2,
     const Unicode* wszText3, const Unicode* wszText4, const Unicode* wszText5, int nEntryData, int nColor, int bUseDefault,
     int nFont)
 {
@@ -361,7 +364,7 @@ inline int ListBoxImplementation::HitTestScrollUp(SMSGHANDLER_PARAMS* pMsg)
 }
 
 // 0x004BE810
-inline int ListBoxImplementation::sub_004BE810_HitTestRect(SMSGHANDLER_PARAMS* pMsg)
+inline int ListBoxImplementation::HitTestRect(SMSGHANDLER_PARAMS* pMsg)
 {
     const int nMouseX = pMsg->nXpos;
     const int nMouseY = pMsg->nYpos;
@@ -394,7 +397,7 @@ int ListBoxImplementation::OnMouseWheel(SMSGHANDLER_PARAMS* pMsg)
 }
 
 // 0x004BE8D0
-void ListBoxImplementation::sub_004BE8D0_ClampTopToSelection()
+void ListBoxImplementation::ClampTopToSelection()
 {
     if (nSelectedIndex < nTopIndex)
     {
@@ -461,7 +464,7 @@ int ListBoxImplementation::OnKeyRight(SMSGHANDLER_PARAMS* pMsg)
 }
 
 // 0x004BEA50
-int ListBoxImplementation::sub_004BEA50_HitTestEntry(SMSGHANDLER_PARAMS* pMsg)
+int ListBoxImplementation::HitTestEntry(SMSGHANDLER_PARAMS* pMsg)
 {
     if (pMsg->nXpos <= tBar.nX - 0xF && pfnCallback)
     {
@@ -511,9 +514,9 @@ int ListBoxImplementation::sub_004BEA50_HitTestEntry(SMSGHANDLER_PARAMS* pMsg)
 // 0x004BEB70
 int ListBoxImplementation::MsgSlot05(SMSGHANDLER_PARAMS* pMsg)
 {
-    if (sub_004BE810_HitTestRect(pMsg))
+    if (HitTestRect(pMsg))
     {
-        sub_004BEA50_HitTestEntry(pMsg);
+        HitTestEntry(pMsg);
     }
     return 0;
 }
@@ -549,6 +552,7 @@ int ListBoxImplementation::GetValue()
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
+// build: symbol ?GetListEntryData@ListBoxImplementation@@QAEHH@Z 0x004BEC40
 // 0x004BEC40
 int ListBoxImplementation::GetListEntryData(int nIndex)
 {
@@ -638,17 +642,19 @@ void ListBoxWrapper::Draw()
     pImpl->Draw();
 }
 
+// build: symbol ?AddLine@ListBoxWrapper@@UAEXPBUUnicode@@00000HHHH@Z 0x004BEDE0
 // 0x004BEDE0
-void ListBoxWrapper::sub_004BEDE0_ForwardSlot3C(const Unicode* wszText0, const Unicode* wszText1,
+void ListBoxWrapper::AddLine(const Unicode* wszText0, const Unicode* wszText1,
     const Unicode* wszText2, const Unicode* wszText3, const Unicode* wszText4, const Unicode* wszText5,
     int nEntryData, int nColor, int bUseDefault, int nFont)
 {
-    pImpl->sub_004BE500_AddLine(wszText0, wszText1, wszText2, wszText3, wszText4, wszText5, nEntryData, nColor,
+    pImpl->AddLine(wszText0, wszText1, wszText2, wszText3, wszText4, wszText5, nEntryData, nColor,
         bUseDefault, nFont);
 }
 
+// build: symbol ?GetListEntryData@ListBoxWrapper@@UAEHH@Z 0x004BEDF0
 // 0x004BEDF0
-int ListBoxWrapper::sub_004BEDF0_ForwardGetEntryData(int nIndex)
+int ListBoxWrapper::GetListEntryData(int nIndex)
 {
     return pImpl->GetListEntryData(nIndex);
 }
@@ -664,16 +670,18 @@ __forceinline int D2ListScrollStrc::DrawRows(D2GfxDataStrc* pContext)
     return i;
 }
 
+// build: symbol ?GetLineCount@ListBoxWrapper@@UAEHXZ 0x004BEE00
 // 0x004BEE00
-int ListBoxWrapper::sub_004BEE00_Slot14()
+int ListBoxWrapper::GetLineCount()
 {
-    return pImpl->sub_004BE0A0_GetLineCount();
+    return pImpl->GetLineCount();
 }
 
+// build: symbol ?Clear@ListBoxWrapper@@UAEXXZ 0x004BEE10
 // 0x004BEE10
-void ListBoxWrapper::sub_004BEE10_Slot15()
+void ListBoxWrapper::Clear()
 {
-    pImpl->sub_004BE0B0_Clear();
+    pImpl->Clear();
 }
 
 // build: symbol ?OnMouseWheel@ListBoxWrapper@@UAEHPAUSMSGHANDLER_PARAMS@@@Z 0x004BEE20
@@ -758,7 +766,7 @@ void ListBoxImplementation::Draw()
         ++nRow;
     }
 
-    sub_004BE110_UpdateScrollBar();
+    UpdateScrollBar();
     ++nState;
 
     SMSGHANDLER_PARAMS tMsg;
@@ -849,7 +857,7 @@ int ListBoxImplementation::ClickScrollTrack(SMSGHANDLER_PARAMS* pMsg)
 // 0x004BF430
 int ListBoxImplementation::OnLButtonDown(SMSGHANDLER_PARAMS* pMsg)
 {
-    if (!sub_004BE810_HitTestRect(pMsg))
+    if (!HitTestRect(pMsg))
     {
         return 0;
     }
@@ -878,7 +886,7 @@ int ListBoxImplementation::OnLButtonDown(SMSGHANDLER_PARAMS* pMsg)
 
     if (pfnCallback)
     {
-        nCallbackRow = sub_004BEA50_HitTestEntry(pMsg);
+        nCallbackRow = HitTestEntry(pMsg);
     }
     return 1;
 }
@@ -919,7 +927,7 @@ int ListBoxImplementation::OnLButtonUp(SMSGHANDLER_PARAMS* pMsg)
     }
     if (pfnCallback)
     {
-        const int nHit = sub_004BEA50_HitTestEntry(pMsg);
+        const int nHit = HitTestEntry(pMsg);
         if (nCallbackRow == nHit && nCallbackRow != -1)
         {
             nCallbackRow = -1;

@@ -210,12 +210,12 @@ public:
     virtual int OnKeyRight(SMSGHANDLER_PARAMS* pMsg);
     virtual int OnKeyLeft(SMSGHANDLER_PARAMS* pMsg);
     virtual int GetValue();
-    virtual void sub_004BEDE0_ForwardSlot3C(const Unicode* wszText0, const Unicode* wszText1,
+    virtual void AddLine(const Unicode* wszText0, const Unicode* wszText1,
         const Unicode* wszText2, const Unicode* wszText3, const Unicode* wszText4, const Unicode* wszText5,
         int nEntryData, int nColor, int bUseDefault, int nFont);
-    virtual int sub_004BEDF0_ForwardGetEntryData(int nIndex);
-    virtual int sub_004BEE00_Slot14();
-    virtual void sub_004BEE10_Slot15();
+    virtual int GetListEntryData(int nIndex);
+    virtual int GetLineCount();
+    virtual void Clear();
 
     ListBoxImplementation* pImpl;
 };
@@ -2071,7 +2071,7 @@ void __cdecl TEXT_FreeMainTextBox()
 void __cdecl TEXT_FillListBox()
 {
     for (D2TextNodeStrc* pNode = gtTextState.tHistory.pFirst; pNode; pNode = pNode->pNext)
-        gpListBox->sub_004BEDE0_ForwardSlot3C(pNode->pLines[0], pNode->pLines[1], pNode->pLines[2], pNode->pLines[3],
+        gpListBox->AddLine(pNode->pLines[0], pNode->pLines[1], pNode->pLines[2], pNode->pLines[3],
                                         pNode->pLines[4], pNode->pLines[5], 0, pNode->nColor, 0, 0xD);
 }
 
@@ -2160,7 +2160,7 @@ void __fastcall TEXT_PrintChatLine(const Unicode* wszText, char nColor)
     SOUNDINST_PlaySound(6, 0, 0, 0, 0);
     if (GAME_GetUIVarState(0x18) && gpListBox)
     {
-        gpListBox->sub_004BEE10_Slot15();
+        gpListBox->Clear();
         TEXT_FillListBox();
     }
     D2Win_10127_SetFont(nOldFont);
@@ -2243,7 +2243,7 @@ void __fastcall TEXT_PrintPartyText(const Unicode* wszText, char nColor)
 
     if (GAME_GetUIVarState(0x18) && gpListBox)
     {
-        gpListBox->sub_004BEE10_Slot15();
+        gpListBox->Clear();
         TEXT_FillListBox();
     }
     D2Win_10127_SetFont(nOldFont);
