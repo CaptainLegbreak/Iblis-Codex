@@ -274,7 +274,7 @@ void __fastcall sub_004FB740(D2WinControlStrc* pList, int nA, int nB);          
 int __fastcall sub_004FB990_GetSelection(D2WinControlStrc* pControl);                                       // 0x004FB990
 
 
-int __stdcall IMAGE_SetCoordinates(D2WinControlStrc* pControl, int nColor, int nValue);                    // 0x004FD0B0
+int __stdcall IMAGE_SetCoordinates(D2WinImageStrc* ptImageData, int nX, int nY);                    // 0x004FD0B0
 
 int __fastcall D2Win_10127_SetFont(int nArg);                                                                      // 0x00502EF0
 
@@ -627,7 +627,6 @@ extern unsigned int gdwInverseMasks[]; // 0x006CE2E8
 int __cdecl CHARSEL_UpdateSelection(); // 0x004390A0
 
 
-void __stdcall IMAGE_SetCoordinates(D2WinControlStrc*,int,void*); // 0x004FD0B0
 
 
 void __stdcall sub_005041B0_FreeAnim(void*,int); // 0x005041B0
@@ -644,7 +643,6 @@ void __stdcall sub_005052F0_SetAnimY(void*,int); // 0x005052F0
 
 void __stdcall sub_00505360_SetAnimFlags(void*,unsigned int); // 0x00505360
 
-extern void* ganSlotY[]; // 0x007799FC
 
 
 extern int gnGlobal_007795EC;                                                                               // 0x007795EC
@@ -1215,7 +1213,7 @@ void __cdecl CHARSEL_RefreshCharList()
             sub_005052F0_SetAnimY(entry->pAnim,y);
             if(entry->nState==1) {
                 sub_00505360_SetAnimFlags(entry->pAnim,0);
-                IMAGE_SetCoordinates(gpControl_00779D90,0x200,(void*)(ganRowValues_007799FC[row]-3));
+                IMAGE_SetCoordinates(static_cast<D2WinImageStrc*>(gpControl_00779D90),0x200,ganRowValues_007799FC[row]-3);
                 CONTROL_SetVisible(gpControl_00779D90,1);
                 sub_004FC9B0_SetText(gapRowControls[row],D2LANG_GetStringFromTblIndex(0x1419),1,0,0);
                 if(gnLaunchMode==1 && gbFlag_00779DD8) {
@@ -1523,7 +1521,7 @@ int __cdecl CHARSEL_UpdateSelection()
 // build: symbol ?gnVisibleRows@* 0x0070CC0C
     if (nRow >= 0 && nRow < gnVisibleRows)
     {
-        IMAGE_SetCoordinates(gpControl_00779D94, (nRow % 2) ? 0x135 : 0x25, ganRowValues_007799FC[nRow]);
+        IMAGE_SetCoordinates(static_cast<D2WinImageStrc*>(gpControl_00779D94), (nRow % 2) ? 0x135 : 0x25, ganRowValues_007799FC[nRow]);
         bShow = 1;
     }
     else
@@ -1566,11 +1564,11 @@ int __cdecl CHARSEL_Redraw()
     CONTROL_SetEnabled(gpControl_00779C68,1);
     if(row>=0 && row<gnVisibleRows) {
         if(gnSelected==gnSelectionA && gbFlag_00779DD8) {
-            IMAGE_SetCoordinates(gpControl_00779C78,0x202,ganSlotY[row]);
+            IMAGE_SetCoordinates(static_cast<D2WinImageStrc*>(gpControl_00779C78),0x202,ganRowValues_007799FC[row]);
             CONTROL_SetVisible(gpControl_00779C78,1);
             CONTROL_SetVisible(gpControl_00779D94,0);
         } else {
-            IMAGE_SetCoordinates(gpControl_00779D94,0x202,ganSlotY[row]);
+            IMAGE_SetCoordinates(static_cast<D2WinImageStrc*>(gpControl_00779D94),0x202,ganRowValues_007799FC[row]);
             CONTROL_SetVisible(gpControl_00779D94,1);
             CONTROL_SetVisible(gpControl_00779C78,0);
         }
