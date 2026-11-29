@@ -1478,7 +1478,7 @@ void __fastcall SrvDisconnectClient(D2GameStrc* pGame, D2ClientStrc* pClient, in
 
     ClientRemoveFromGame(pGame, CLIENTS_GetClientId(pClient), 1);
     D2GAME_PACKETS_SendGameLeft(nClientId);
-    D2NET_10016(nClientId);
+    SERVER_CloseClientConnection(nClientId);
 }
 
 // 0x0052CBB0
@@ -1512,7 +1512,7 @@ int __fastcall GAME_VerifyDisconnect(int nClientId)
 void __fastcall GAME_SendHeaderAndRelease(int nClientId)
 {
     D2GAME_PACKETS_SendGameLeft(nClientId);
-    D2NET_10016(nClientId);
+    SERVER_CloseClientConnection(nClientId);
 }
 
 // 0x0052CC20
@@ -1533,7 +1533,7 @@ void __fastcall GAME_ProcessAdminMessage(void* pData,int nSize) {
   CLIENT_ObjectCall_6BED90(client,(int)received,16);
   response.command=REPLY_FB;
   SERVER_SendPacketToClient(2,client,&response,16);
-  D2NET_10016(client);
+  SERVER_CloseClientConnection(client);
   InterlockedDecrement(&gnAdminConnectionCount);
   break;
  case 0xFC:
@@ -2301,7 +2301,7 @@ void __fastcall SrvJoinGame(int dwClientId, unsigned short nGameId, int nClass, 
         }
         GAME_LeaveGamesCriticalSection(pGame);
         D2GAME_PACKETS_SendGameLeft(dwClientId);
-        D2NET_10016(dwClientId);
+        SERVER_CloseClientConnection(dwClientId);
         GAME_LogMessage(6, "[JOIN]  SrvJoinGame: ERROR adding Client to game - Game(%d), ClientID(%d), Player(%s)", nGameId, dwClientId, szClientName);
         return;
     }
@@ -2556,7 +2556,7 @@ static void __stdcall GAME_SendClientPackets(D2GameStrc* ptGame, int bSyncPlayer
         }
         else
         {
-            sub_0052B910_GetLastError();
+            NET_GetLastError();
             bError = 1;
             ++ptClient->nSaveHeaderSendFailures;
             CLIENTS_PacketDataList_Reset(ptClient, pPacketData);
@@ -2891,7 +2891,7 @@ void __fastcall SrvEndGame(int nClientId, int bSendLeaveMessage)
         Sleep(100);
     }
 
-    D2NET_10016(nClientId);
+    SERVER_CloseClientConnection(nClientId);
 }
 
 // 0x0052E2A0

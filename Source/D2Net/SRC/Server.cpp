@@ -266,7 +266,7 @@ int __stdcall SERVER_DisconnectIP(int nArg1, int nArg2, int nArg3)
 }
 
 // 0x0052B570
-void __stdcall D2NET_10016(int nClientId)
+void __stdcall SERVER_CloseClientConnection(int nClientId)
 {
     FOG_CloseRemoteConnection(gpServer, nClientId, ".\\SRC\\Server.cpp", 468);
 }
