@@ -1213,7 +1213,7 @@ static int __stdcall CUNIT_GetUnitSelectRect(D2UnitStrc* pUnit, int nMode, D2Rec
 // 0x00464210
 int __fastcall CUNIT_SelectProcCorpse(D2UnitStrc* pPlayer, D2UnitStrc* pTarget)
 {
-    return D2COMMON_11021(pTarget);
+    return SKILLS_IsUsableCorpse(pTarget);
 }
 
 // 0x00464220
@@ -1257,7 +1257,7 @@ int __fastcall CUNIT_SelectProcSoftCorpse(D2UnitStrc* pPlayer, D2UnitStrc* pTarg
 // 0x004642A0
 int __fastcall CUNIT_SkillSelectProc5(D2UnitStrc* pPlayer, D2UnitStrc* pTarget)
 {
-    return D2COMMON_11019(pTarget);
+    return SKILLS_IsFindItemCorpse(pTarget);
 }
 
 inline D2SkillsTxt* DATATBLS_GetSkillsTxtRecord_Inl(int nSkillId)

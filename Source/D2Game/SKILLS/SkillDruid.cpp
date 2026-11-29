@@ -1598,7 +1598,7 @@ int __fastcall SKILLS_SrvDo146_PeriodicRandomMissile(D2GameStrc* pGame, D2UnitSt
         nX += CLIENTS_GetUnitX(pUnit);
         nY = SEED_RollLimitedRandomNumber(pSeed, nMax) - nRange;
         nY += CLIENTS_GetUnitY(pUnit);
-        if (D2Common_11026(nX, nY, pUnit, 0x805))
+        if (SKILLS_TestLineToUnit(nX, nY, pUnit, 0x805))
         {
 // build: symbol ?COLLISION_GetRoomBySubTileCoordinates@* 0x00463740
             pRoom = COLLISION_GetRoomBySubTileCoordinates(pRoom, nX, nY);

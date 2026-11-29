@@ -477,7 +477,7 @@ int __stdcall COLLISION_RayTrace(D2ActiveRoomStrc* pRoom, D2CoordStrc* pBegin, D
 int __stdcall COMPOSIT_IsWeaponBowOrXBow(D2UnitStrc* pUnit); // 0x0064F460
 int __stdcall D2COMMON_11017_CheckUnitIfConsumeable(D2UnitStrc* pUnit, int bAllowDying); // 0x00645510
 int __stdcall SKILLS_IsSelectableSoftCorpse(D2UnitStrc* pUnit); // 0x00645590
-int __stdcall D2COMMON_11019(D2UnitStrc* pUnit); // 0x006455E0
+int __stdcall SKILLS_IsFindItemCorpse(D2UnitStrc* pUnit); // 0x006455E0
 int __stdcall D2COMMON_11269_CopyStats(D2StatListStrc* pStatList, int nStatId, D2StatStrc* pBuffer, int nBufferSize); // 0x006261B0
 int __stdcall D2Common_11050(D2UnitStrc* pUnit, int a2); // 0x0063E6B0
 int __stdcall D2GFX_EndScene(); // 0x004F6190
@@ -599,8 +599,8 @@ int __stdcall INVENTORY_GetUseableItemFromBeltSlot(D2InventoryStrc* pInventory, 
 int __stdcall MONSTERS_IsSandLeaper(D2UnitStrc* pMonster, int bAlwaysReturnFalse); // 0x0063E8D0
 int __stdcall DRLG_GetDistanceToXY(D2UnitStrc* pUnit, int nX, int nY); // 0x006417F0
 int __stdcall SKILLS_IsPlayerClassSkill(int nSkillId, int* pPlayerClass); // 0x00645080
-int __stdcall D2COMMON_11021(D2UnitStrc* pUnit); // 0x00645680
-int __stdcall D2Common_11026(int nX, int nY, D2UnitStrc* pUnit, int nColMask); // 0x00645950
+int __stdcall SKILLS_IsUsableCorpse(D2UnitStrc* pUnit); // 0x00645680
+int __stdcall SKILLS_TestLineToUnit(int nX, int nY, D2UnitStrc* pUnit, int nColMask); // 0x00645950
 int __stdcall PATH_GetType(D2DynamicPathStrc* pDynamicPath); // 0x00648E30
 int __stdcall MISSILE_GetCurrentFrame(D2UnitStrc* pMissile); // 0x0064A380
 int __stdcall MISSILE_GetRemainingFrames(D2UnitStrc* pMissile); // 0x0064A3B0

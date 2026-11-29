@@ -529,7 +529,7 @@ int __fastcall SKILLS_SrvSt17_Poison_CorpseExplosion(D2GameStrc* pGame, D2UnitSt
         return 0;
     }
 
-    return D2COMMON_11021(pTarget);
+    return SKILLS_IsUsableCorpse(pTarget);
 }
 
 int __fastcall SUNIT_AreUnitsHostile(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget); // 0x00554200
@@ -1793,7 +1793,7 @@ int __fastcall SKILLS_AuraCallback_ApplyCorpseExplosionDamage(D2AuraCallbackStrc
 int __fastcall SKILLS_ExplodeCorpse(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
 {
     D2UnitStrc* pTarget = SUNIT_GetTargetUnit(pGame, pUnit);
-    if (!pTarget || !D2COMMON_11021(pTarget))
+    if (!pTarget || !SKILLS_IsUsableCorpse(pTarget))
         return 0;
     STATES_ToggleState(pTarget, 104, 1);
     UNITROOM_RefreshUnit(pTarget);
@@ -2323,7 +2323,7 @@ int __fastcall SKILLS_SrvDo063_PoisonExplosion(D2GameStrc* pGame, D2UnitStrc* pU
     if (nMissileId >= 0 && nMissileId < sgptDataTables->nMissilesTxtRecordCount)
     {
         D2UnitStrc* pTarget = SUNIT_GetTargetUnit(pGame, pUnit);
-        if (!pTarget || !D2COMMON_11021(pTarget))
+        if (!pTarget || !SKILLS_IsUsableCorpse(pTarget))
         {
             return 0;
         }

@@ -2039,7 +2039,7 @@ static int __stdcall PLRMSG_UseSkillOnUnit(D2GameStrc* pGame, D2UnitStrc* pUnit,
 
     if (bCheckRange && pOtherUnit)
     {
-        switch (D2Common_11016(pUnit, pSkill))
+        switch (SKILLS_GetSkillRange(pUnit, pSkill))
         {
         case 1:
             if (UNITS_IsInMeleeRange(pUnit, pOtherUnit, UNITS_IsInMovingModeEx(pOtherUnit)))

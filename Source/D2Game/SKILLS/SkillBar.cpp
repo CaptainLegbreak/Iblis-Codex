@@ -633,7 +633,7 @@ int __fastcall SKILLS_SrvSt34_FindItem(D2GameStrc* pGame, D2UnitStrc* pUnit, int
         return 0;
     }
 
-    return D2COMMON_11019(pTarget) != 0;
+    return SKILLS_IsFindItemCorpse(pTarget) != 0;
 }
 
 
@@ -655,7 +655,7 @@ int __fastcall SKILLS_SrvDoStageRoll(D2GameStrc* pGame, D2UnitStrc* pUnit, int n
         return 0;
     }
 
-    if (!D2COMMON_11019(pTarget))
+    if (!SKILLS_IsFindItemCorpse(pTarget))
     {
         return 0;
     }

@@ -6886,7 +6886,7 @@ void __fastcall AITHINK_Fn105_ShadowWarrior(D2GameStrc* game, D2UnitStrc* unit, 
     }
     if (!selected) goto idle;
     skillId = SKILLS_GetSkillIdFromSkill(selected, ".\\Ai\\AiThink4.cpp", 0xB8F);
-    if (D2Common_11016(unit, selected) == 1) {
+    if (SKILLS_GetSkillRange(unit, selected) == 1) {
         if (combat) {
             AITACTICS_UseSkill(game, unit, SKILLS_GetSkillMode(selected), SKILLS_GetSkillIdFromSkill(selected, ".\\Ai\\AiThink4.cpp", 0xB96), target, 0, 0);
             D2SkillsTxt* record = SCMD_GetSkillsTxtRecord(skillId);
@@ -7159,7 +7159,7 @@ int __fastcall AITHINK_UseShadowMasterSkill(D2GameStrc* pGame, D2UnitStrc* pOwne
         return 0;
     }
 
-    if (D2Common_11016(pUnit, pSkill) == 1 && !bCombat)
+    if (SKILLS_GetSkillRange(pUnit, pSkill) == 1 && !bCombat)
     {
         return AITACTICS_RunToTargetUnitWithFlags(pGame, pUnit, pTarget, 4);
     }
@@ -7246,7 +7246,7 @@ void __fastcall AITHINK_Fn106_143_ShadowMaster(D2GameStrc* pGame, D2UnitStrc* pU
                                 if (pUseSkill)
                                 {
                                     int nResult;
-                                    if (D2Common_11016(pUnit, pUseSkill) == 1)
+                                    if (SKILLS_GetSkillRange(pUnit, pUseSkill) == 1)
                                     {
                                         if (!bCombat)
                                         {
