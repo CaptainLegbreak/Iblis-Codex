@@ -6,8 +6,6 @@ struct D2CelFileStrc;
 struct D2CompositeUnitStrc;
 struct D2WinAnimImageStrc;
 struct D2WinButtonStrc;
-struct D2WinControl004FBB30Strc;
-struct D2WinControl004FD110Strc;
 struct D2WinControlInitStrc;
 struct D2WinControlStrc;
 struct D2WinEditBoxStrc;
@@ -60,7 +58,7 @@ int __fastcall D2Win_10052_TEXTBOX_GetNumLines(D2WinTextBoxStrc* ptTextData); //
 int __fastcall D2Win_10054(D2WinTextBoxStrc* ptTextData); // 0x004FB950
 int __fastcall D2Win_10049(D2WinTextBoxStrc* ptTextData); // 0x004FB990
 void __fastcall D2Win_10050_TEXTBOX_SetLine(D2WinTextBoxStrc* ptTextData, int nLine); // 0x004FB9D0
-void* __fastcall D2Win_10048(D2WinControl004FBB30Strc* pControl); // 0x004FBB30
+void* __fastcall D2Win_10048(D2WinTextBoxStrc* pTextBox); // 0x004FBB30
 void __fastcall D2Win_10060(D2WinTextBoxStrc* ptTextData, int nColumn, int nAlignFlags); // 0x004FBCD0
 int __fastcall D2Win_10061(D2WinTextBoxStrc* ptTextData); // 0x004FBD20
 int __fastcall D2Win_10191(D2WinTextBoxStrc* ptTextData, int nMaxSteps); // 0x004FC5E0
@@ -72,7 +70,7 @@ int __fastcall D2Win_10057(D2WinControlStrc* pControl, const char* szText, int n
 void __fastcall D2Win_10045(D2WinControlStrc* pControl, const char* szText); // 0x004FCF80
 void __fastcall D2Win_10046(D2WinControlStrc* pTextBox, const char* szText, int nColor); // 0x004FCFF0
 int __stdcall IMAGE_SetCoordinates(D2WinImageStrc* ptImageData, int nX, int nY); // 0x004FD0B0
-int __stdcall IMAGE_SetFrame(D2WinControl004FD110Strc* pControl, int nFrame); // 0x004FD110
+int __stdcall IMAGE_SetFrame(D2WinImageStrc* pImage, int nFrame); // 0x004FD110
 int __stdcall IMAGE_ForceNormalDrawMode(D2WinImageStrc* ptImageData, int nUnused); // 0x004FD170
 int __stdcall IMAGE_GetFrameCount(D2WinImageStrc* ptImageData); // 0x004FD1B0
 void __fastcall TIMER_DisableSpaceKey(D2WinTimerStrc* ptTimerData); // 0x004FD830
