@@ -49,7 +49,7 @@ static inline int sub_004450D0_IsDoubleClick(int nSelection)
 }
 
 // 0x004450D0
-int __stdcall sub_004450D0_OnGameListEvent(SMSGHANDLER_PARAMS* pMsg)
+int __stdcall CHATDLG_OnGameListEvent(SMSGHANDLER_PARAMS* pMsg)
 {
 // build: symbol ?gpGameList@* 0x00798BC0
     const int nSelection = sub_004FB990_GetSelection(gpGameList);
