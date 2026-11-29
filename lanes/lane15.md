@@ -90,6 +90,10 @@ tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane
   disagreements whose callers' bytes depend on the narrow type.
 ### Claimed
 
+- Sun Nov 29 05:32:31 PST 2026: **lane15/client-rest** (one commit above decls-stack-536; full build running): Source/D2Client/Unknown_0049BB40.cpp
+  (six copies) and one D2ClientFuncs.h line. That is what is left in the D2Client files no open branch touches: the others'
+  copies disagree with their header lines or move their unit (list in Notes, for lane 12). Next: storm-small and
+  decls-stack-536 follow-ups; then the backlog's next declarations cell.
 - Sun Nov 29 04:41:21 PST 2026: **lane15/decls-stack-536** (Ready, 6b653ea0b): the held stack-531, decls-ui-rest and decls-recover
   (five commits) cherry-picked onto #536 82a6703d3 with no conflict, for the j288 hold on D2Client/UI/inv.cpp. inv.cpp builds
   equal with it alone on #536 and with lane1/txt-shared-2, lane7/d2common-stats-2 and lane2/joins-531b merged on top; the
@@ -148,6 +152,13 @@ tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane
 
 ### Notes for other lanes
 
+- Sun Nov 29 05:32:31 PST 2026: **lane 12** (type disagreements found while dropping D2Client copies; each unit's copy is what its
+  calls need, the header line says otherwise, so the copy stays): Unknown_0046C570.cpp DUNGEON_GetAdjacentRoomsListFromRoom
+  parameter 3 (unsigned int* vs int*); Unknown_00477620.cpp D2GFX_SetGamma parameter 1 (void* vs int) and D2CMPGetTileCacheHits
+  parameter 1 (unsigned int* vs int*); Unknown_004A6260.cpp CMDTBL_QueryKey parameter 4 (int* vs unsigned short*);
+  Unknown_004BBE10.cpp CelGetHandle parameter 1 (D2GfxDataStrc* vs D2CmpCelContextStrc*); Unknown_004DCAA0.cpp
+  SOUNDINST_IsTypeOneSound and SOUNDINST_GetPosition parameter 1 (void* vs int); D2Win's UNICODE_StrLen
+  (const unsigned short* in D2WinFont.cpp vs const Unicode*).
 - Sun Nov 29 04:02:06 PST 2026: **lane 7**: fog-src and fog-root are in #535, so lane7/fog-names-2 now meets them in Src/QServer/QServer.cpp and
   QServerNT.cpp. If it is easier, rebase fog-names-2 on #535 and take your side for the renamed calls; my declaration lines there are
   tool output and I can regenerate anything the rebase drops.
