@@ -4579,6 +4579,321 @@ D2UnitStrc* __fastcall SKILLS_ScanFindUnit(D2UnitStrc* pUnit, int nX, int nY, in
 
 
 
+extern D2DataTablesStrc* sgptDataTables;                                                                     // 0x00744304
+
+extern "C" __declspec(dllimport) int __cdecl wsprintfA(char* szOut, const char* szFormat, ...);             // 0x006CC468
+
+extern "C" const char gszFormatD[];                                                                // 0x006D57BC
+
+extern "C" const char gszFmtRange[];                                                                // 0x006D9D70
+
+const Unicode* __fastcall D2LANG_GetStringFromTblIndex(unsigned short nIndex); // 0x00524A30
+
+Unicode* __fastcall UNICODE_ToUnicode(Unicode* pDest, const char* szSource, int nLength); // 0x00526320
+
+Unicode* __fastcall sub_00526700(Unicode* pDest, const Unicode* pSource);                                 // 0x00526700
+
+Unicode* __fastcall sub_005267E0(Unicode* pDest, const Unicode* pSource);                                 // 0x005267E0
+
+void __cdecl UNICODE_Sprintf(int nBufferSize, Unicode* pBuffer, const Unicode* pFormat, ...); // 0x005269D0
+
+void __fastcall NPCMENU_ClearUnicode(Unicode* pChar);                                                  // 0x0042F530
+
+void __stdcall sub_00403040_VectorConstructor(void* pArray, unsigned int nSize, int nCount, void (__fastcall* pfnConstructor)(Unicode*)); // 0x00403040
+
+int __stdcall SKILLDESC_AddMonsterDamage(Unicode* wszText, D2SkillsTxt* pSkillsTxt, int nBonusMin, int nBonusMax); // 0x004ECF50
+
+int __stdcall SKILLDESC_AddSummonDamageBonus(D2UnitStrc* pUnit, Unicode* wszText, int nSkillId, D2SkillsTxt* pSkillsTxt, int nSkillLevel); // 0x004ED150
+
+static int __stdcall SKILLDESC_AddSkillElemRate(D2UnitStrc* pUnit, Unicode* wszText, int nSkillId, int nSkillLevel); // 0x004EC6F0
+
+#define MIN(a, b) ((a) < (b) ? (a) : (b))
+
+#define MAX(a, b) ((a) > (b) ? (a) : (b))
+
+extern const unsigned int gdwBitMasks[32]; // 0x006CE268
+
+int __fastcall SOUNDINST_PlaySound(int nSoundId, D2UnitStrc* pUnit, int nDelay, int nArg3, int nArg4); // 0x004B9A00
+
+unsigned int __fastcall SEED_RollLimitedRandomNumber(D2SeedStrc* pSeed, int nMax); // 0x0045C390
+
+static inline int ApplyPercent(int nValue, int nPercent)
+{
+    if (nValue > 0x100000)
+    {
+        if (100 > (nValue >> 4))
+        {
+            return (int)(nValue * (__int64)nPercent / 100);
+        }
+        return nPercent * (nValue / 100);
+    }
+
+    if (nPercent > 0x10000)
+    {
+        if (100 > (nPercent >> 4))
+        {
+            return (int)(nValue * (__int64)nPercent / 100);
+        }
+        return nValue * (nPercent / 100);
+    }
+
+    return nPercent * nValue / 100;
+}
+
+// build: symbol ?SKILLDESC_ApplyFireMasteryBonus@* 0x004E6EA0
+
+// build: symbol ?SKILLDESC_ApplyLightningMasteryBonus@* 0x004E6F00
+
+// build: symbol ?SKILLDESC_GetElemDamage@* 0x004E72D0
+
+// build: symbol ?SKILLDESC_FormatSignedInt@* 0x004E73E0
+
+// build: symbol ?SKILLDESC_AppendFrameRange@* 0x004E7650
+
+// build: symbol ?SKILLDESC_AppendScaledRange@* 0x004E77A0
+
+// build: symbol ?SKILLDESC_AppendFormattedValue@* 0x004E7930
+
+// build: symbol ?SKILLDESC_AppendLabelValue@* 0x004E79E0
+
+// build: symbol ?SKILLDESC_AppendScaledValue@* 0x004E7A90
+
+// build: symbol ?SKILLDESC_AppendValueLabel@* 0x004E7C30
+
+// build: symbol ?SKILLDESC_AppendValueTwoLabels@* 0x004E7CE0
+
+// build: symbol ?SKILLDESC_AppendValueCountLabel@* 0x004E7DB0
+
+// build: symbol ?SKILLDESC_AppendLabelValueLabel@* 0x004E7E70
+
+// build: symbol ?SKILLDESC_AppendLabelRangeLabel@* 0x004E7F40
+
+// build: symbol ?SKILLDESC_AppendLabelsRange@* 0x004E8020
+
+// build: symbol ?SKILLDESC_AppendLabelRange@* 0x004E80F0
+
+// build: symbol ?SKILLDESC_AppendLabelValueLabels@* 0x004E81C0
+
+// build: symbol ?SKILLDESC_AppendSecondsTwentieths@* 0x004E82A0
+
+// build: symbol ?SKILLDESC_AppendSecondsTenths@* 0x004E83E0
+
+// build: symbol ?SKILLDESC_AddSummonLife@* 0x004EC090
+
+// build: symbol ?SKILLDESC_AddElemRange@* 0x004EC140
+
+// build: symbol ?SKILLDESC_AddSkillElemDamage@* 0x004EC220
+
+// build: symbol ?SKILLDESC_AddMissileElemDamage@* 0x004EC280
+
+// build: symbol ?SKILLDESC_AddPhysDamage@* 0x004EC2E0
+
+// build: symbol ?SKILLDESC_AddToHit@* 0x004EC510
+
+// build: symbol ?SKILLDESC_AddElemRatePerSecond@* 0x004EC540
+
+// build: symbol ?SKILLDESC_AddMissileElemRate@* 0x004EC620
+
+// build: symbol ?SKILLDESC_AddSkillElemRateByType@* 0x004EC740
+
+// build: symbol ?SKILLDESC_AddValueLine@* 0x004EC7E0
+
+// build: symbol ?SKILLDESC_AddDecimalLine@* 0x004EC900
+
+// build: symbol ?SKILLDESC_AddValueOverTime@* 0x004ECA00
+
+// build: symbol ?SKILLDESC_AddTextPair@* 0x004ECB10
+
+// build: symbol ?SKILLDESC_AddValueAfterText@* 0x004ECB80
+
+// build: symbol ?SKILLDESC_AddFormattedText@* 0x004ECC80
+
+// build: symbol ?SKILLDESC_AddSummonDamage@* 0x004ECCF0
+
+// build: symbol ?SKILLDESC_AddNextLevelParam@* 0x004ED0D0
+
+// build: symbol ?SKILLDESC_AddSeconds@* 0x004EDB30
+
+// build: symbol ?SKILLDESC_AddElemDuration@* 0x004EDC40
+
+// 0x004F30A0
+int __fastcall SKILLDESC_CltDoTargetPrgOverlay(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
+{
+    D2SkillsTxt* pSkillsTxtRecord = SKILLS_GetSkillsTxtRecord(nSkillId);
+    if (!pSkillsTxtRecord)
+    {
+        return 0;
+    }
+
+    D2UnitStrc* pTarget = CUNIT_GetPathTargetUnit(pUnit);
+    if (!pTarget)
+    {
+        return 0;
+    }
+
+    int nOverlay;
+    int nSound;
+    D2StatListStrc* pStatList;
+    if ((pSkillsTxtRecord->nFlags[2 >> 3] & gdwBitMasks[2 & 7])
+        && pSkillsTxtRecord->nAuraState >= 0 && pSkillsTxtRecord->nAuraState < sgptDataTables->nStatesTxtRecordCount
+        && pSkillsTxtRecord->wAuraStat[0] >= 0 && pSkillsTxtRecord->wAuraStat[0] < sgptDataTables->nItemStatCostTxtRecordCount
+        && (pStatList = STATLIST_GetStatListFromUnitAndState(pUnit, pSkillsTxtRecord->nAuraState)) != 0)
+    {
+        const int nLevel = STATLIST_GetStatValue(pStatList, pSkillsTxtRecord->wAuraStat[0], 0);
+        const int nBonus = MIN(MAX(nLevel, 1), 3) - 1;
+        nOverlay = pSkillsTxtRecord->wPrgOverlay + nBonus;
+        nSound = pSkillsTxtRecord->wPrgSound + nBonus;
+    }
+    else
+    {
+        nOverlay = pSkillsTxtRecord->wPrgOverlay;
+        nSound = pSkillsTxtRecord->wPrgSound;
+    }
+
+    GFX_AddUnitOverlay(pTarget, nOverlay, 2, 0, 0, 0, 0, 0);
+    SOUNDINST_PlaySound(nSound, pUnit, 0, 0, 0);
+    return 1;
+}
+
+// 0x004F31A0
+int __fastcall SKILLDESC_CltDoPrgOverlay(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
+{
+    D2SkillsTxt* pSkillsTxtRecord = SKILLS_GetSkillsTxtRecord(nSkillId);
+    if (!pSkillsTxtRecord)
+    {
+        return 0;
+    }
+
+    int nOverlay;
+    int nSound;
+    D2StatListStrc* pStatList;
+    if ((pSkillsTxtRecord->nFlags[2 >> 3] & gdwBitMasks[2 & 7])
+        && pSkillsTxtRecord->nAuraState >= 0 && pSkillsTxtRecord->nAuraState < sgptDataTables->nStatesTxtRecordCount
+        && pSkillsTxtRecord->wAuraStat[0] >= 0 && pSkillsTxtRecord->wAuraStat[0] < sgptDataTables->nItemStatCostTxtRecordCount
+        && (pStatList = STATLIST_GetStatListFromUnitAndState(pUnit, pSkillsTxtRecord->nAuraState)) != 0)
+    {
+        const int nLevel = STATLIST_GetStatValue(pStatList, pSkillsTxtRecord->wAuraStat[0], 0);
+        const int nBonus = MIN(MAX(nLevel, 1), 3) - 1;
+        nOverlay = pSkillsTxtRecord->wPrgOverlay + nBonus;
+        nSound = pSkillsTxtRecord->wPrgSound + nBonus;
+    }
+    else
+    {
+        nOverlay = pSkillsTxtRecord->wPrgOverlay;
+        nSound = pSkillsTxtRecord->wPrgSound;
+    }
+
+    GFX_AddUnitOverlay(pUnit, nOverlay, 2, 0, 0, 0, 0, 0);
+    SOUNDINST_PlaySound(nSound, pUnit, 0, 0, 0);
+    return 1;
+}
+
+// 0x004F3A60
+int __fastcall SKILLDESC_CreateCorpseExplosionMissiles(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel, int nX, int nY, int nMonsterId)
+{
+    D2SkillsTxt* pSkillsTxtRecord = SKILLS_GetSkillsTxtRecord(nSkillId);
+    if (!pSkillsTxtRecord)
+    {
+        return 0;
+    }
+
+    const int nMissile = pSkillsTxtRecord->wCltMissileA;
+    if (nMissile < 0 || nMissile >= sgptDataTables->nMissilesTxtRecordCount)
+    {
+        return 0;
+    }
+
+    if (!nX)
+    {
+        return 0;
+    }
+
+    if (!nY)
+    {
+        return 0;
+    }
+
+    D2MonStats2Txt* pMonStats2TxtRecord = UNITS_GetMonStats2TxtRecordFromMonsterId(nMonsterId);
+    if (!pMonStats2TxtRecord)
+    {
+        return 0;
+    }
+
+    if (pUnit)
+    {
+        pUnit->dwFlags |= 0x40;
+    }
+
+    D2MissileStrc tMissileParams;
+    memset(&tMissileParams, 0, sizeof(tMissileParams));
+    tMissileParams.dwFlags = 0x2021;
+    tMissileParams.pOwner = pUnit;
+    tMissileParams.pOrigin = pUnit;
+    tMissileParams.nTargetX = SEED_RollLimitedRandomNumber(&pUnit->pSeed, 3) + nX - 1;
+    tMissileParams.nTargetY = SEED_RollLimitedRandomNumber(&pUnit->pSeed, 3) + nY - 1;
+    tMissileParams.nX = nX;
+    tMissileParams.nY = nY;
+    tMissileParams.nSkill = nSkillId;
+    tMissileParams.nSkillLevel = nSkillLevel;
+    tMissileParams.nMissile = nMissile;
+
+    if (pMonStats2TxtRecord->nFlags[1] & gdwBitMasks[2])
+    {
+        SKILLS_SpawnMissileRing(pUnit, &tMissileParams, 0, 1);
+    }
+    else if (pMonStats2TxtRecord->nFlags[1] & gdwBitMasks[3])
+    {
+        SKILLS_SpawnMissileRing(pUnit, &tMissileParams, 3, 3);
+// build: symbol ?VIEW_GetMissilesTxtRecord@* 0x0046ACE0
+        const short nSubMissile = VIEW_GetMissilesTxtRecord(nMissile)->wSubMissile[0];
+        if (nSubMissile > 0 && nSubMissile < sgptDataTables->nMissilesTxtRecordCount)
+        {
+            tMissileParams.nMissile = nSubMissile;
+            SKILLS_SpawnMissileRing(pUnit, &tMissileParams, 2, 4);
+        }
+    }
+    else
+    {
+        SKILLS_SpawnMissileRing(pUnit, &tMissileParams, 2, 2);
+        const short nSubMissile = VIEW_GetMissilesTxtRecord(nMissile)->wSubMissile[1];
+        if (nSubMissile > 0 && nSubMissile < sgptDataTables->nMissilesTxtRecordCount)
+        {
+            tMissileParams.nMissile = nSubMissile;
+            SKILLS_SpawnMissileRing(pUnit, &tMissileParams, 1, 3);
+        }
+    }
+
+    tMissileParams.nY = nY;
+    tMissileParams.nX = nX;
+
+    D2UnitStrc* pMissile = 0;
+    const int nMissileB = pSkillsTxtRecord->wCltMissileB;
+    if (nMissileB > 0 && nMissileB < sgptDataTables->nMissilesTxtRecordCount)
+    {
+        tMissileParams.nMissile = nMissileB;
+        pMissile = MISSILE_CreateClientMissile(&tMissileParams);
+    }
+
+    const int nMissileC = pSkillsTxtRecord->wCltMissileC;
+    if (nMissileC > 0 && nMissileC < sgptDataTables->nMissilesTxtRecordCount)
+    {
+        tMissileParams.nSkillLevel = 2;
+        tMissileParams.nMissile = nMissileC;
+        MISSILE_CreateClientMissile(&tMissileParams);
+    }
+
+    if (!CUNIT_GetPathTargetUnit(pUnit) && pMissile)
+    {
+        const short nSound = pSkillsTxtRecord->wTgtSound;
+        if (nSound > 0)
+        {
+            SOUNDINST_PlaySound(nSound, pMissile, 0, 0, 0);
+        }
+    }
+
+    return 1;
+}
+
 // 0x004F4A30
 int __fastcall SKILLDESC_CltDoChargedMissile(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
 {
