@@ -40,12 +40,6 @@ extern "C" const char gszEmptyAssertText; // 0x006CC837
 
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
-void __cdecl sub_006BE2F0_Nop(const char* szText, const char* szFormat, ...); // 0x006BE2F0
-
-
-D2QClientStrc* __fastcall QSERVER_FindClient(D2QueueServerStrc* pServer, unsigned int nKey); // 0x006BE540
-
-long __fastcall QSERVER_AddReference(D2QueueServerStrc* pServer, D2QClientStrc* pClient); // 0x006BE640
 
 extern "C" __declspec(dllimport) int __stdcall QueryPerformanceCounter(__int64* pCounter);
 
@@ -59,15 +53,9 @@ extern "C" int __stdcall WSAGetLastError(void); // 0x006B0168
 
 extern "C" char* __stdcall inet_ntoa(unsigned int nAddress); // 0x006B013E
 
-void __cdecl LOGMANAGER_LogWritePrefixedLine(const char* szChannel, const char* szFormat, ...); // 0x00410660
-
 int __fastcall QSERVER_CheckRecordThreshold(D2QueueServerStrc* pServer, const unsigned long* pAddress); // 0x006BE9F0
 
 int __fastcall QSERVER_BanAddress(D2QueueServerStrc* pServer, unsigned long* pAddress, const char* szFile, int nLine); // 0x006C0800
-
-void __fastcall QSERVER_HackListAddress(D2QueueServerStrc* pServer, const char* szFile, unsigned int nAddress, int nLine); // 0x006BFEA0
-
-D2QClientStrc* __fastcall QSrvAddClient(D2QueueServerStrc* pServer, unsigned int s, unsigned int nAddress); // 0x006BFB70
 
 extern "C" const char gszHack[]; // 0x006FC4A8
 
@@ -76,8 +64,6 @@ static int QSERVERNT_PostRead(D2QueueServerStrc* pServer, D2QClientStrc* pClient
 extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize); // 0x006829C0
 
 static void __stdcall QSERVERNT_QueueMessage(D2QClientStrc* pConn, const void* pData, unsigned int nSize); // 0x006C23B0
-
-void __fastcall ERRORMANAGER_UnregisterThread(unsigned int nId); // 0x00407F90
 
 
 static unsigned int __stdcall sQSNTAccept(int nSlot, int* pAddrLen, D2QueueServerStrc* pServer, D2SockAddrInStrc* pAddr);
@@ -99,10 +85,6 @@ union D2QTickStrc;
 
 static int QSERVERNT_PopWrite(D2QClientStrc* pClient); // 0x006C2810
 
-void __cdecl sub_006BE2F0_Nop(const char* unused1, const char* unused2, int unused3); // 0x006BE2F0
-
-
-D2HashNode006BE540Strc* __fastcall QSERVER_FindClient(D2HashTable006BE540Strc* pTable, unsigned int nKey); // 0x006BE540
 
 union D2QTickStrc
 {
@@ -121,8 +103,6 @@ extern "C" __declspec(dllimport) int __stdcall GetThreadPriority(void* hThread);
 extern "C" __declspec(dllimport) int __stdcall SetThreadPriority(void* hThread, int nPriority);
 
 extern "C" int __stdcall select(int nCount, D2FdSetStrc* pRead, D2FdSetStrc* pWrite, D2FdSetStrc* pExcept, const D2TimevalStrc* pTimeout); // 0x006B0186
-
-void __cdecl sub_006BF750_Nop(); // 0x006BF750
 
 extern "C" int __cdecl abs(int n);
 
@@ -145,8 +125,6 @@ extern "C" unsigned short __stdcall htons(unsigned short hostshort);            
 extern "C" int __stdcall bind(unsigned int s, const D2SockAddrInStrc* name, int namelen);                   // 0x006C9B76
 
 extern "C" int __stdcall listen(unsigned int s, int backlog);                                               // 0x006C9B70
-
-void __fastcall ERRORMANAGER_RegisterThread(unsigned int nId, void* hThread); // 0x00407F80
 
 unsigned long __stdcall QSERVERNT_AcceptThread(void* pParam);                                              // 0x006C2860
 

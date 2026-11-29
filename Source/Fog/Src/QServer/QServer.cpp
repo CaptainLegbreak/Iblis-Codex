@@ -22,8 +22,6 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile lo
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount();
 
-void __cdecl LOGMANAGER_LogWritePrefixedLine(const char* szChannel, const char* szFormat, ...); // 0x00410660
-
 extern const char gszHack[]; // 0x006FC4A8
 
 extern const char gszHackListSizeFormat[]; // 0x006FC4B0
@@ -47,13 +45,7 @@ extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
 extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(D2CriticalSectionStrc* pLock); // 0x006CC210
 
-int __cdecl SYSTEM_IsPlatformNT(); // 0x00410960
-
 extern "C" int __stdcall WSAStartup(unsigned short wVersionRequested, D2WSADataStrc* pData); // 0x006B0132
-
-int __fastcall QSERVERNT_Startup(D2QueueServerStrc* pServer, int nPort); // 0x006C3360
-
-int __fastcall QSERVER98_StartServer(D2QueueServerStrc* pServer, int nPort); // 0x006C3B50
 
 extern "C" const char gszQServerTag[]; // 0x006FC47C
 
@@ -66,8 +58,6 @@ const char* __stdcall sub_006B013E_FormatIP(unsigned int nIP); // 0x006B013E
 
 void __fastcall QSERVER_HackListAddress(D2QueueServerStrc* table, const char* file, unsigned int address, int line); // 0x006BFEA0
 
-
-int __fastcall QSERVER98_Send(D2QueueServerStrc* pServer, D2QClientStrc* pClient, char* pData, int nSize); // 0x006C3410
 
 struct D2QueueServerStrc;
 
@@ -88,10 +78,6 @@ extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(D2Critical
 extern "C" int __stdcall WSACleanup(void); // 0x006B0138
 
 
-
-void __fastcall QSERVERNT_StopServerThreads(D2QueueServerStrc* pServer); // 0x006C2110
-
-void __fastcall QSERVER98_Stop(D2QueueServerStrc* pServer); // 0x006C33D0
 
 static void sub_006BF320_FreeChain(D2QueueServerStrc* pServer);
 
@@ -142,8 +128,6 @@ static int QSERVER_ExpireNodes(D2QueueServerStrc* pServer); // 0x006BF260
 static void QSERVER_FreePending(D2QueueServerStrc* pServer); // 0x006BF320
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* lpAddend);
-
-void __cdecl sub_006BE2F0_Nop(const char* szTag, const char* szFormat, ...); // 0x006BE2F0
 
 static void __stdcall sRemoveClient(D2QueueServerStrc* pServer, unsigned int nClientId);
 

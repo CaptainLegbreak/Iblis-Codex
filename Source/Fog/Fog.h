@@ -89,7 +89,7 @@ void __cdecl LOGMANAGER_LogWritePrefixed(const char* szPrefix, const char* szFor
 void __fastcall FOG_FreeServerMemory(D2PoolSystemStrc* pMemPool, void* pMemory, const char* szFile, int nLine, int n0); // 0x0040B480
 bool __fastcall ERRORMANAGER_ShowErrorReport(const char* szSummary, const char* szUnused, const char** ppszFiles, int nFiles, unsigned int nLine, bool bFlag); // 0x00408660
 void __fastcall ERRORMANAGER_PoolFreeLarge(D2PoolSystemStrc* pSystem, void* pMemory, const char* szFile, int nLine); // 0x00409810
-void __fastcall QSERVER_ProcessReceived(D2QueueServerStrc* pServer, D2QClientStrc* pClient); // 0x006C08A0
+void __fastcall QSERVER_ProcessReceived(D2QueueServerStrc* server, D2QClientStrc* client); // 0x006C08A0
 extern "C" void __stdcall SMemZero(void* pLocation, unsigned int nLength); // 0x0041D300
 void* __fastcall ERRORMANAGER_PoolReallocLarge(D2PoolSystemStrc* pSystem, void* pMemory, int nSize, const char* szFile, int nLine); // 0x004098B0
 
@@ -502,3 +502,43 @@ struct D2StormArray408Strc
 typedef unsigned char FOGASTType;
 
 typedef unsigned char FOGCalcExpressionParserTokenType;
+struct FSafeSock;
+int __fastcall ERRORMANAGER_AppendBackslash(char* szPath, unsigned int nSize); // 0x00406B20
+void __fastcall ERRORMANAGER_RegisterThread(unsigned int nId, void* hThread); // 0x00407F80
+void __fastcall ERRORMANAGER_UnregisterThread(unsigned int nId); // 0x00407F90
+const char* __fastcall ERRORMANAGER_StripSourcePath(const char* szFile); // 0x00408000
+void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
+void* __fastcall FOG_ReallocPool(D2PoolSystemStrc* pMemPool, void* pMemory, int nSize, const char* szFile, int nLine, int n0); // 0x0040B4B0
+void __fastcall FOG_SOCKET_Destroy(FSafeSock* pSafeSock); // 0x0040DBD0
+int __fastcall FOG_SOCKET_SendNoLock(FSafeSock* pSafeSock, char* pBuffer, int nBufferLength); // 0x0040DD80
+void __fastcall FOG_SOCKET_Lock(FSafeSock* pSafeSock); // 0x0040DDD0
+void __fastcall FOG_SOCKET_Unlock(FSafeSock* pSafeSock); // 0x0040DDE0
+int __fastcall FOG_SOCKET_Select(FSafeSock* pSafeSock); // 0x0040DDF0
+void __fastcall LOGMANAGER_GetLogDirectory(char* szDirectory, int nSize); // 0x0040F000
+void __cdecl LOGMANAGER_CloseLogFiles(); // 0x0040F960
+void __cdecl LOGMANAGER_LogMemoryDump(const char* szPrefix, const char* szTitle, unsigned long dwAddress, unsigned int nSize, int nArg5, int bBadPointer, int nArg7); // 0x00410040
+void __cdecl LOGMANAGER_LogWritePrefixedLine(const char* szPrefix, const char* szFormat, ...); // 0x00410660
+void __cdecl LOGMANAGER_LogWritePrefixedNoNewline(const char* szPrefix, const char* szFormat, ...); // 0x004106B0
+int __cdecl SYSTEM_IsPlatformNT(); // 0x00410960
+void __fastcall STRING_ToLowerN(char* szString, int nLength); // 0x004113C0
+char* __fastcall STRING_Escape(char* szDst, const char* szSrc, int nSize, char cQuote); // 0x004113E0
+void __cdecl sub_006BE2F0_Nop(const char* szTag, const char* szFormat, ...); // 0x006BE2F0
+D2QClientStrc* __fastcall QSERVER_FindClient(D2QueueServerStrc* pTable, unsigned int nKey); // 0x006BE540
+D2QClientStrc* __fastcall QSERVER_FindNodeInAnyBucket(D2QueueServerStrc* pTable, int nSocket); // 0x006BE5B0
+long __fastcall QSERVER_AddReference(D2QueueServerStrc* pServer, D2QClientStrc* pClient); // 0x006BE640
+void __cdecl sub_006BF750_Nop(); // 0x006BF750
+D2QClientStrc* __fastcall QSrvAddClient(D2QueueServerStrc* server,unsigned int socket,unsigned int address); // 0x006BFB70
+void __fastcall QSERVER_HackListAddress(D2QueueServerStrc* pTable, const char* szFile, unsigned int nAddress, int nLine); // 0x006BFEA0
+void __fastcall QSERVERNT_StopServerThreads(D2QueueServerStrc* server); // 0x006C2110
+int __fastcall QSERVERNT_Startup(D2QueueServerStrc* pServer, int nPort); // 0x006C3360
+void __fastcall QSERVER98_Stop(D2QueueServerStrc* pServer); // 0x006C33D0
+int __fastcall QSERVER98_Send(D2QueueServerStrc* pServer, D2QClientStrc* pClient, char* pData, int nSize); // 0x006C3410
+int __fastcall QSERVER98_StartServer(D2QueueServerStrc* pServer, int nPort); // 0x006C3B50
+extern char gszImageHlpSymSearchPath[4096]; // 0x0075BFB8
+extern int gbSymQuiet; // 0x0075CFB8
+extern int gnSymInitCount; // 0x0075CFD4
+extern int ganLogNewFile[20]; // 0x0075D298
+extern void* ghLogThread; // 0x0075D2E8
+extern int gbLogInitialized; // 0x0075D2EC
+extern char gaszLogFilePaths[20][0x104]; // 0x0075D340
+extern unsigned long gnLogThreadId; // 0x0075E834
