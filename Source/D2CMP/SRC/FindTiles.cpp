@@ -52,48 +52,48 @@ static void FindTileAddEntry(D2FindTileEntryStrc** ppBucket, D2TileLibraryEntryS
 }
 
 // 0x0060CDB0
-D2FindTileEntryStrc** __cdecl FindTileCreateTable()
+D2TileLibraryHashStrc* __cdecl FindTileCreateTable()
 {
-    D2FindTileEntryStrc** ppBuckets = (D2FindTileEntryStrc**)FOG_Alloc(0x200, ".\\SRC\\FindTiles.cpp", 0x2A, 0);
-    D2_ASSERT(ppBuckets, 0x2B);
-    memset(ppBuckets, 0, 0x200);
-    return ppBuckets;
+    D2TileLibraryHashStrc* pHash = (D2TileLibraryHashStrc*)FOG_Alloc(sizeof(D2TileLibraryHashStrc), ".\\SRC\\FindTiles.cpp", 0x2A, 0);
+    D2_ASSERT(pHash, 0x2B);
+    memset(pHash, 0, sizeof(D2TileLibraryHashStrc));
+    return pHash;
 }
 
 // 0x0060CE00
-void __fastcall FindTileDestroyTable(D2CmpFindTilesNodeStrc** ppBuckets)
+void __fastcall FindTileDestroyTable(D2TileLibraryHashStrc* pHash)
 {
-    if (!ppBuckets)
+    if (!pHash)
         return;
     for (int i = 0; i < 0x80; i++)
     {
-        D2CmpFindTilesNodeStrc* pNode = ppBuckets[i];
+        D2FindTileEntryStrc* pNode = pHash->pNodes[i];
         while (pNode)
         {
-            D2CmpFindTilesSubStrc* pSub = pNode->pSubs;
-            D2CmpFindTilesNodeStrc* pNext = pNode->pNext;
+            D2FindTileNodeStrc* pSub = pNode->pTileList;
+            D2FindTileEntryStrc* pNext = pNode->pNext;
             while (pSub)
             {
-                D2CmpFindTilesSubStrc* pSubNext = pSub->pNext;
+                D2FindTileNodeStrc* pSubNext = pSub->pNext;
                 FOG_Free(pSub, ".\\SRC\\FindTiles.cpp", 0x4C, 0);
                 pSub = pSubNext;
             }
-            pNode->pSubs = 0;
+            pNode->pTileList = 0;
             FOG_Free(pNode, ".\\SRC\\FindTiles.cpp", 0x50, 0);
             pNode = pNext;
         }
-        ppBuckets[i] = 0;
+        pHash->pNodes[i] = 0;
     }
-    FOG_Free(ppBuckets, ".\\SRC\\FindTiles.cpp", 0x57, 0);
+    FOG_Free(pHash, ".\\SRC\\FindTiles.cpp", 0x57, 0);
 }
 
 // 0x0060CFA0
-void __fastcall FindTileAddTile(D2FindTileEntryStrc** ppTable, D2TileLibraryEntryStrc* pTile)
+void __fastcall FindTileAddTile(D2TileLibraryHashStrc* pHash, D2TileLibraryEntryStrc* pTile)
 {
     int bNew = 1;
-    D2_ASSERT(ppTable, 0xA5);
+    D2_ASSERT(pHash, 0xA5);
     D2_ASSERT(pTile, 0xA6);
-    D2FindTileEntryStrc** ppBucket = &ppTable[FindTileHash(pTile->nSubIndex, pTile->nIndex, pTile->nOrientation)];
+    D2FindTileEntryStrc** ppBucket = &pHash->pNodes[FindTileHash(pTile->nSubIndex, pTile->nIndex, pTile->nOrientation)];
     D2FindTileEntryStrc* pEntry = *ppBucket;
     while (pEntry && bNew)
     {

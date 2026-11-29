@@ -236,19 +236,6 @@ struct D2CofDataStrc
     D2CofLayerStrc pLayers[1]; // 0x1C
 };
 
-struct D2CmpFindTilesSubStrc
-{
-    int unused0x00; // 0x00
-    D2CmpFindTilesSubStrc* pNext; // 0x04
-};
-
-struct D2CmpFindTilesNodeStrc
-{
-    int unused0x00[3]; // 0x00
-    D2CmpFindTilesSubStrc* pSubs; // 0x0C
-    D2CmpFindTilesNodeStrc* pNext; // 0x10
-};
-
 D2_CHECK_SIZE(D2CmpColorStrc, 0x4);
 D2_CHECK_SIZE(D2CmpTileInfoStrc, 0x19);
 D2_CHECK_SIZE(D2CmpGfxHashEntryStrc, 0x30);

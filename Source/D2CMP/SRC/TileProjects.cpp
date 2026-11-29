@@ -1,11 +1,10 @@
 #include "D2CMP.h"
 #include "D2CmpCache.h"
 #include "FogApi.h"
-struct D2CmpFindTilesNodeStrc;
 
 
 void __stdcall TileProjectDestroy(D2TileLibraryHeaderStrc* pLibrary, int bKeep);                    // 0x00609E90
-void __fastcall FindTileDestroyTable(D2CmpFindTilesNodeStrc** ppBuckets);                        // 0x0060CE00
+void __fastcall FindTileDestroyTable(D2TileLibraryHashStrc* pHash);                        // 0x0060CE00
 static D2TileRecordStrc* gpTileRecords;                                                                   // 0x008ADBB4
 
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode);                                               // 0x00681E09
@@ -28,7 +27,7 @@ void __cdecl D2CMPDestroyTileHeaders()
         D2TileRecordStrc* pNext = pRecord->pPrev;
         TileProjectDestroy(pRecord->pLibrary, 0);
         pRecord->pLibrary = 0;
-        FindTileDestroyTable((D2CmpFindTilesNodeStrc**)pRecord->pHashBlock);
+        FindTileDestroyTable(pRecord->pHashBlock);
         pRecord->pHashBlock = 0;
         FOG_Free(pRecord, ".\\SRC\\TileProjects.cpp", 0x2A, 0);
         pRecord = pNext;

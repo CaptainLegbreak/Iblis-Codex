@@ -2456,18 +2456,18 @@ unsigned int __stdcall CelCompressCreate(int nType, unsigned int nDirections, in
 
 
 // 0x0060D040
-int __fastcall FindTileGetTiles(D2FindTileEntryStrc** ppTable, void** ppResults, unsigned int nMax, int nKey1, int nKey2, int nKey3)
+int __fastcall FindTileGetTiles(D2TileLibraryHashStrc* pHash, D2TileLibraryEntryStrc** ppResults, unsigned int nMax, int nKey1, int nKey2, int nKey3)
 {
     int bFound = 0;
     int nCount = 0;
-    D2_ASSERT(ppTable, 0xCF);
+    D2_ASSERT(pHash, 0xCF);
     D2_ASSERT(ppResults, 0xD0);
     if (!nMax)
     {
         return 0;
     }
 
-    D2FindTileEntryStrc* pEntry = ppTable[FindTileHash(nKey3, nKey2, nKey1)];
+    D2FindTileEntryStrc* pEntry = pHash->pNodes[FindTileHash(nKey3, nKey2, nKey1)];
     while (pEntry && !bFound)
     {
         if (pEntry->nKey3 == nKey3 && pEntry->nKey2 == nKey2 && pEntry->nKey1 == nKey1)

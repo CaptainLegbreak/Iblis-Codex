@@ -10,11 +10,9 @@
 
 struct D2PoolSystemStrc;
 struct D2CmpTileStrc;
-struct D2CmpTileProjectStrc;
 struct D2CelDataHashEntryStrc;
 struct D2CelDataHashStrc;
-struct D2CmpFindTilesSubStrc;
-struct D2CmpFindTilesNodeStrc;
+struct D2TileLibraryHashStrc;
 struct D2CmpRGBStrc;
 struct D2CmpRGBImageStrc;
 struct D2TileLibraryEntryStrc;
@@ -22,7 +20,7 @@ extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
 extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize); // 0x006829C0
 extern "C" char* __cdecl strcpy(char* szDst, const char* szSrc);
-int __fastcall FindTileGetTiles(D2CmpTileProjectStrc* pProject, D2CmpTileStrc** ppTiles, int nMaxTiles, int nOrientation, int nMainIndex, int nSubIndex); // 0x0060D040
+int __fastcall FindTileGetTiles(D2TileLibraryHashStrc* pHash, D2TileLibraryEntryStrc** ppTiles, int nMaxTiles, int nOrientation, int nMainIndex, int nSubIndex); // 0x0060D040
 
 
 
@@ -58,16 +56,16 @@ void __stdcall TileLibraryAddProject(D2TileLibraryHeaderStrc** ptTileLibrary, co
 
 
 // 0x00604AA0
-void __stdcall TileLibraryReleaseProject(int* pSlots, char* pEntry)
+void __stdcall TileLibraryReleaseProject(D2TileLibraryHashStrc** pSlots, char* pEntry)
 {
     if (pEntry)
     {
-        int nValue = D2CMPGetFindTile(pEntry + 8);
-        if (nValue)
+        D2TileLibraryHashStrc* pHash = D2CMPGetFindTile(pEntry + 8);
+        if (pHash)
         {
             for (int i = 0; i < 0x20; i++)
             {
-                if (pSlots[i] == nValue)
+                if (pSlots[i] == pHash)
                 {
                     pSlots[i] = 0;
                     return;
@@ -109,7 +107,7 @@ int __stdcall TileGetType(D2TileLibraryEntryStrc* hTile) { D2_ASSERT(hTile, 121)
 
 
 // 0x00604AE0
-int __stdcall TileLibraryGetTiles(D2CmpTileProjectStrc** ppProjects, int nOrientation, int nMainIndex, int nSubIndex, D2CmpTileStrc** ppTiles, int nMaxTiles)
+int __stdcall TileLibraryGetTiles(D2TileLibraryHashStrc** ppProjects, int nOrientation, int nMainIndex, int nSubIndex, D2TileLibraryEntryStrc** ppTiles, int nMaxTiles)
 {
     D2_ASSERT(ppProjects, 0x5D);
     int nFound = 0;
