@@ -249,9 +249,9 @@ void __fastcall VIEW_InitLifeColors(int nMode)
         gbLifeColorsInit = 1;
     }
 
-    gnLifeColorHigh = D2Win_10034_MixRGB(0, 0x80, 0);
-    gnLifeColorMid = D2Win_10034_MixRGB(0xC0, 0xC0, 0);
-    gnLifeColorLow = D2Win_10034_MixRGB(0xFF, 0, 0);
+    gnLifeColorHigh = PALETTE_FindPaletteIndex(0, 0x80, 0);
+    gnLifeColorMid = PALETTE_FindPaletteIndex(0xC0, 0xC0, 0);
+    gnLifeColorLow = PALETTE_FindPaletteIndex(0xFF, 0, 0);
 }
 
 // 0x00492F90
@@ -952,7 +952,7 @@ void __stdcall sub_00420290_HandleMsg(SMSGHANDLER_PARAMS* pMsg); // 0x00420290
 
 extern void* gpArrowCel; // 0x007BEF78
 
-extern void* gpCellFile_007BEF10; // 0x007BEF10
+extern void* gpPopBeltCel; // 0x007BEF10
 
 extern void* gpMenuPanelCel; // 0x007BEF2C
 
@@ -1318,7 +1318,7 @@ void __cdecl INV_LoadPanelCels()
     gpInvWarnCel = GAME_LoadUiCelFile("Panel\\Invwarn");
     gpDuroIconCel = GAME_LoadUiCelFile("Panel\\DuroIcon");
     gpGemSocketCel = GAME_LoadUiCelFile("Panel\\GemSocket");
-    gpCellFile_007BEF10 = GAME_LoadUiCelFile("Panel\\ctrlpnl_popbelt");
+    gpPopBeltCel = GAME_LoadUiCelFile("Panel\\ctrlpnl_popbelt");
     gpHlthManaCel = GAME_LoadUiCelFile("Panel\\Hlthmana");
     gpOverlapCel = GAME_LoadUiCelFile("Panel\\overlap");
     gpStateButtonCel = GAME_LoadUiCelFile("Panel\\menubutton");
@@ -1472,9 +1472,9 @@ static void __stdcall HIREABLES_DrawLifeBar(int nPetType, int nUnitId, int nX)
     if (!gbLifeColorsInit)
     {
         gbLifeColorsInit = 1;
-        gnLifeColorHigh = D2Win_10034_MixRGB(0, 0x80, 0);
-        gnLifeColorMid = D2Win_10034_MixRGB(0xC0, 0xC0, 0);
-        gnLifeColorLow = D2Win_10034_MixRGB(0xFF, 0, 0);
+        gnLifeColorHigh = PALETTE_FindPaletteIndex(0, 0x80, 0);
+        gnLifeColorMid = PALETTE_FindPaletteIndex(0xC0, 0xC0, 0);
+        gnLifeColorLow = PALETTE_FindPaletteIndex(0xFF, 0, 0);
     }
     unsigned char nColor = gnLifeColorHigh;
     if (nPct < 50)

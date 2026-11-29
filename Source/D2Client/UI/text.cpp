@@ -2431,7 +2431,7 @@ void __fastcall TEXT_HandleEventMessage(D2GSPacketSrv5A* pPacket)
         Unicode::strcat(wszBuffer, D2LANG_GetStringFromTblIndex(0xE38));
         break;
     case 2:
-        if (CUNIT_GetPlayerUnit() && !strcmp(pPacket->szText, sub_0047A210(CUNIT_GetPlayerUnit())))
+        if (CUNIT_GetPlayerUnit() && !strcmp(pPacket->szText, ROSTER_GetUnitName(CUNIT_GetPlayerUnit())))
             break;
         D2_ASSERT(UNICODE_StrLen(D2LANG_GetStringFromTblIndex(0xE39)) < 0x104, 0x115C);
         sub_00526F20_ToUnicode(wszName, pPacket->szText, 16);
