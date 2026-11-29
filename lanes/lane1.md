@@ -16,6 +16,7 @@ Audit guard against #525: no count rose. linkdebt: unchanged (no declaration tou
 
 ### Claimed
 
+- Sun Nov 29 00:20 PST 2026 (the 11-24 chat): lane1/common-txt-copies: D2Common/DATATBLS/DataTbls.cpp (its three private txt records), DRLG/Outdoors.cpp and DRLG/OutSiege.cpp (D2LvlPrestRecordStrc views). No header touched. Next of this kind in D2Game (files with no open branch): Unknown_0059F440.cpp, Unknown_00555C90.cpp, GAME/Game.cpp's views.
 - Sat Nov 28 23:35 PST 2026 (the 11-24 chat): lane1/tokrecord: new Include/D2TokRecord.h, D2Common/DATATBLS/TokTbls.cpp (its private D2TokRecord), INVENTORY/Inventory.cpp (4 lines), D2Common.h (the unused FIELD macro line). ItemMode.cpp's Unit/Game island stays with lane 5 (its items-widths branch is open on that file).
 - Sat Nov 28 23:05 PST 2026 (the 11-24 chat): lane1/missile-views: D2Common/UNITS/Missile.cpp (the MISSILE_CalculateDamageData island's private Unit/MissileRecord/SkillRecord/DataTables/Damage views; lane 5 listed it as left for lane 1's record fix, which is on main). No header touched.
 - Sat Nov 28 20:55 PST 2026 (the 10:10 chat): Taking Bnclient type_disagreement (67). lane1/tdis-bnclient: Include/D2BnCryptTypes.h (D2BigPowModStrc's hBase/hModulus and member parameters), Include/BnclientApi.h, Bnclient/Bnclient.h, SRP/SRP.h, SRP/SRP.cpp, Bnclient/Unknown_0052A240.cpp, Unknown_00527BE0.cpp, Unknown_00528030.cpp: the big number handles take D2StormBigStrc*. **Lane 7:** your bnclient-bignum and srp are in (#524); this is on #525 and only changes types.
