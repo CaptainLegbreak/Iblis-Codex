@@ -711,3 +711,4 @@ void __stdcall SMemFill(void* pLocation, unsigned int nLength, unsigned char nFi
 void __cdecl SLogInitialize(); // 0x00420040
 void __stdcall SBigNew(D2StormBigStrc** ppBig); // 0x00423950
 void __stdcall SBigDel(D2StormBigStrc* pBig); // 0x00424E40
+void __stdcall SBigFromBinary(D2StormBigStrc* pBig, const void* pData, unsigned int nSize); // 0x00423850

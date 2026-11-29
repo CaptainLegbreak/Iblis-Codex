@@ -3,9 +3,6 @@
 
 struct D2StormBigStrc;
 
-void __stdcall SBigNew(D2StormBigStrc** ppBig);                                                             // 0x00423950
-void __stdcall SBigDel(D2StormBigStrc* pBig);                                                               // 0x00424E40
-void __stdcall SBigFromBinary(D2StormBigStrc* pBig, const void* pData, unsigned int nSize);                    // 0x00423850
 void __stdcall SBigToBinaryBuffer(D2StormBigStrc* pBig, void* pBuffer, unsigned int nSize, unsigned int* pRead); // 0x00423B30
 void __stdcall SBigPowMod(D2StormBigStrc* pResult, D2StormBigStrc* pBase, D2StormBigStrc* pExponent, D2StormBigStrc* pModulus); // 0x00425330
 

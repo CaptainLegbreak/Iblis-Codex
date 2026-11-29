@@ -58,8 +58,6 @@ struct SlotArray {
     Entry* sub_00420E10(Entry* existing,int mode);
 };
 
-extern "C" void __stdcall SMemZero(void* pDest, unsigned int nSize); // 0x0041D300
-
 inline void* operator new(unsigned int, void* pWhere) throw()
 {
     return pWhere;
