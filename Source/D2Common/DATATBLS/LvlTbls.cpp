@@ -408,11 +408,7 @@ int* __fastcall DATATBLS_GetPortalLevels(int* pnPortalLevels)
     return gpPortalLevels;
 }
 
-void __stdcall sub_M13_Emit_0061DD00(D2LevelDefBin* pLevelDefBin)
-{
-    sgtDataTables.pLevelDefBin = pLevelDefBin;
-    DATATBLS_InitPortalLevels(pLevelDefBin);
-}
+
 
 // 0x0061DE00
 void __fastcall DATATBLS_LoadLevelDefsBin(void* hArchive)
@@ -705,14 +701,7 @@ D2LvlPrestTxt* __fastcall DATATBLS_GetLvlPrestTxtRecordFromLevelId(int nLevelId)
     return 0;
 }
 
-void __fastcall sub_Z16_EmitFixPathSlashes(char* pRecords, int nCount)
-{
-    for (int i = 0; i < nCount; ++i)
-    {
-        DATATBLS_PrefixPathWithDirectory("DATA\\GLOBAL\\TILES", pRecords);
-        pRecords += 0x3C;
-    }
-}
+
 
 // 0x0061F130
 void __fastcall DATATBLS_LoadLvlWarpTxt(void* hArchive)
@@ -959,11 +948,7 @@ void __fastcall DATATBLS_FreeGlobalTileLibraryHash()
     }
 }
 
-void sub_W12_EmitLvlTypesTxtWrites(D2LvlTypesTxt* pLvlTypesTxt, int nRecordCount)
-{
-    gpLvlTypesTxt = pLvlTypesTxt;
-    gnLvlTypesTxtRecordCount = nRecordCount;
-}
+
 
 // 0x0061FC10
 static int DATATBLS_GetAutomapLevelType(const char* szLevelName)
