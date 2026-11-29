@@ -666,7 +666,7 @@ int __fastcall STRTABLE_LoadStringTables(D2PoolSystemStrc* pMemPool, const char*
 // 0x00525260
 void __stdcall STRTABLE_GetLanguageInfoField(void* pOut, int nField)
 {
-    const int nLanguageId = sub_00525150();
+    const int nLanguageId = STRTABLE_GetLanguage();
     D2_ASSERT(gaLanguageInfo[0].nLanguageId == 0, 0x490);
 
     int nIndex = 0;

@@ -448,7 +448,7 @@ int __fastcall sub_00526D30_IsLineBreak(const Unicode* pText, unsigned int nInde
         return 1;
     }
 
-    switch (sub_00525150())
+    switch (STRTABLE_GetLanguage())
     {
     case 6:
     case 8:

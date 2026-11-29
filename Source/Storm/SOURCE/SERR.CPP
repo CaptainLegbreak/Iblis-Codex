@@ -64,7 +64,7 @@ static const char* GetMessageText(int nIndex); // 0x0041C170
 static int __stdcall FormatTypeName(const char* szName, char* szOut, unsigned int nSize); // 0x0041C1F0
 
 extern "C" const char gszCloseParen_006CF324[]; // 0x006CF324
-extern "C" const char gszFormatName[]; // 0x006FFC58
+extern "C" const char gszStringFormat[]; // 0x006FFC58
 extern const char* gpszMessageFallback_006CF2F4[]; // 0x006CF2F4
 extern const char gszEmptyAssertText; // 0x006CC837
 extern const char gszDiagnosticFormat_006CF330[]; // 0x006CF330
@@ -523,7 +523,7 @@ void __stdcall SErrReportNamedResourceLeak(const char* szName, const char* szDet
     if (szDetail && *szDetail)
         SStrPrintf(szText, 0x100, "%s (%s)", szName, szDetail);
     else
-        SStrPrintf(szText, 0x100, gszFormatName, szName);
+        SStrPrintf(szText, 0x100, gszStringFormat, szName);
     if (!gnErrorOutputMode_0077909C)
     {
         SErrDisplayError(0x8510007F, szText, -3, 0, 1, 1);

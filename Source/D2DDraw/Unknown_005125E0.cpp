@@ -76,7 +76,7 @@ void __fastcall sub_00512A50_DrawLine(D2CoordPairStrc* pFrom, D2CoordPairStrc* p
         ++i;
     }
 
-    unsigned char* pPixel = gpScreenBuffer_007C9154 + nY * gnRenderWidth + nX;
+    unsigned char* pPixel = gpSurfaceBits + nY * gnRenderWidth + nX;
     *pPixel = nColor;
 
     for (++i; i < nLength; ++i)
@@ -124,11 +124,11 @@ void __fastcall sub_00512ED0_ClearScreen(int bPartial)
             {
                 if (bPartial)
                 {
-                    memset(gpScreenBuffer_007C9154, 0, gnRenderWidth * (gnRenderHeight - 47));
+                    memset(gpSurfaceBits, 0, gnRenderWidth * (gnRenderHeight - 47));
                 }
                 else
                 {
-                    memset(gpScreenBuffer_007C9154, 0, gnRenderWidth * gnRenderHeight);
+                    memset(gpSurfaceBits, 0, gnRenderWidth * gnRenderHeight);
                 }
             }
             else
@@ -173,9 +173,9 @@ int __fastcall sub_00512F90_DrawWallTile(D2TileLibraryEntryStrc* pTile, int nPos
             {
                 bDrawn = 1;
                 if (DDCORE_GetBlendedShadows())
-                    gpTileDrawFunctions_007C914C->pfDrawShadowBlock(pTile->pBlocks[i].pData, nX, nY, 0xC0);
+                    gpTileDrawFunctions->pfDrawShadowBlock(pTile->pBlocks[i].pData, nX, nY, 0xC0);
                 else
-                    gpTileDrawFunctions_007C914C->pfDrawWallBlock(pTile->pBlocks[i].pData, nX, nY);
+                    gpTileDrawFunctions->pfDrawWallBlock(pTile->pBlocks[i].pData, nX, nY);
             }
         }
     }
@@ -216,7 +216,7 @@ int __fastcall sub_005130A0_DrawLitTile(D2TileLibraryEntryStrc* pTile, int nX, i
                 tLight.nCorner[3] = pLight[4 * nIndex];
                 tLight.nCorner[1] = pLight[4 * nIndex + 4];
                 tLight.nCorner[2] = pLight[4 * nIndex + 4];
-                gpTileDrawFunctions_007C914C->pfDrawLitBlock(pBlock->pData, nPosX, nPosY, &tLight, nArg);
+                gpTileDrawFunctions->pfDrawLitBlock(pBlock->pData, nPosX, nPosY, &tLight, nArg);
             }
         }
     }
@@ -255,7 +255,7 @@ int __fastcall sub_005131B0_DrawTile(D2TileLibraryEntryStrc* pTile, int nX, int 
                 tLight.nCorner[3] = tLight.nCorner[0] = pLight[4 * nIndex];
                 tLight.nCorner[2] = tLight.nCorner[1] = pLight[4 * nIndex + 4];
                 bResult = 1;
-                gpTileDrawFunctions_007C914C->pfDrawBlock(pBlock->pData, nPosX, nPosY, &tLight);
+                gpTileDrawFunctions->pfDrawBlock(pBlock->pData, nPosX, nPosY, &tLight);
             }
         }
     }

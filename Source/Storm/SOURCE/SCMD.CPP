@@ -166,7 +166,7 @@ extern const char gszEmptyString[]; // 0x006CC837
 extern const char* gszErrorDefaults_006FCC24[]; // 0x006FCC24
 extern const char gszSCmdFile_006FCC30[]; // 0x006FCC30
 extern "C" const char gszCmdWhitespace_006FCC4C[];                                                         // 0x006FCC4C
-extern const char gszPercentS_006FFC58[]; // 0x006FFC58
+extern const char gszStringFormat[]; // 0x006FFC58
 extern const char gszNewline[]; // 0x006FFCB0
 
 // build: symbol ??__EgOptionList_0074C48C@@YAXXZ 0x006CB030
@@ -337,7 +337,7 @@ static void __stdcall GenerateError(D2ErrorCallback callback, unsigned int error
     LoadStringA(StormGetInstance(), resource, format, 256);
     if (!format[0])
         SStrCopy(format, gszErrorDefaults_006FCC24[index], 256);
-    if (strstr(format, gszPercentS_006FFC58))
+    if (strstr(format, gszStringFormat))
         wsprintfA(message, format, context);
     else
         SStrCopy(message, format, 256);
