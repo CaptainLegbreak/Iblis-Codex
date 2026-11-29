@@ -45399,20 +45399,14 @@
    ]
   },
   {
-   "file": "Source/D2Game/Unknown_0056B180.cpp",
+   "file": "Source/D2Game/SKILLS/Skills.cpp",
    "rank": 0,
    "functions": [
     {
      "va": "0x0056B3E0",
      "length": 736,
      "name": "?SKILLS_CheckAuraTarget@@YIHPAUD2UnitStrc@@0I@Z"
-    }
-   ]
-  },
-  {
-   "file": "Source/D2Game/SKILLS/Skills.cpp",
-   "rank": 0,
-   "functions": [
+    },
     {
      "va": "0x0056B6C0",
      "length": 122,
