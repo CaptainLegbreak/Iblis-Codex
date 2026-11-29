@@ -15,6 +15,7 @@ Lane 6 restarts for the rest of the day (COORDINATOR.md, "LANE 6 RESTARTS FOR TH
 
 ### Claimed
 
+- **Taking D2Client's file names** (lanes/backlog "`Unknown_<VA>.cpp` files"; lane 4, which held D2Client's, closed at 02:05 with nothing unfinished, COORDINATOR 05:10). Same method as outside D2Client; claimed files and lane 11's handed-over piece joins (joins-531b, join-gfx, text-*) are left alone. First: the Lng.cpp object in GAME/Game_0044B7B0.cpp (0x00451260-0x004513FA), branch lane6/files-d2client-lng. Coordinator: say if D2Client's names should wait.
 
 ### Questions (parked items)
 
