@@ -56,7 +56,7 @@ struct D2MissileStrc;
 
 struct D2FogSystemInfoStrc;
 
-struct D2PacketUnitRecordStrc;
+struct D2PacketSize06Strc;
 
 struct D2AreaScanFindStrc;
 
@@ -108,16 +108,7 @@ extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 
 
 D2UnitStrc* __fastcall sub_004C52E0(D2UnitStrc* pUnit, int* pTargetX, int* pTargetY); // 0x004C52E0
 
-#pragma pack(push, 1)
-
-struct D2PacketUnitRecordStrc
-{
-    unsigned char nHeader;
-    unsigned char nUnitType;
-    unsigned int dwUnitId;
-};
-
-#pragma pack(pop)
+#include "D2Packets.h"
 
 struct D2AreaScanFindStrc
 {
@@ -330,9 +321,9 @@ void __fastcall SKILLS_InitGfxCaches(D2PoolSystemStrc* pMemPool, int bCelPool)
 }
 
 // 0x004C51B0
-void __fastcall SKILLS_ClearUnitActionState(D2PacketUnitRecordStrc* pPacket)
+void __fastcall SKILLS_ClearUnitActionState(D2PacketSize06Strc* pPacket)
 {
-    D2UnitStrc* pUnit = CUNIT_FindClientUnit(pPacket->dwUnitId, pPacket->nUnitType);
+    D2UnitStrc* pUnit = CUNIT_FindClientUnit(pPacket->nUnitGUID, pPacket->nUnitType);
     if (pUnit)
     {
         ITEM_ClearUninterruptableState(pUnit);
