@@ -22,6 +22,7 @@
 #include "D2SetsTxt.h"
 
 #include "D2BnMessages.h"
+#include "D2BnPackets.h"
 #include "FogApi.h"
 #include "StormApi.h"
 #include "D2CommonApi.h"
@@ -94,7 +95,6 @@ struct D2BigPairStrc;
 
 struct D2BnAdClickStrc;
 
-struct D2BnChangeProofStrc;
 
 struct D2BnKeyValuePacketStrc;
 
@@ -327,12 +327,6 @@ struct D2BnAdClickStrc
     int bFlag;
 };
 
-struct D2BnChangeProofStrc
-{
-    unsigned char abProof[0x14];
-    unsigned char abVerifier[0x40];
-};
-
 extern "C" __declspec(dllimport) void* __stdcall CreateThread(void* pThreadAttributes, unsigned long nStackSize, unsigned long (__stdcall* pStartAddress)(void*), void* pParameter, unsigned long nCreationFlags, unsigned long* pThreadId); // 0x006CC250
 
 extern "C" int __cdecl memcmp(const void* pBuffer1, const void* pBuffer2, unsigned int nSize);
@@ -377,25 +371,6 @@ extern unsigned int gnNewsNewest; // 0x00881C44
 
 D2BigLoginRecordStrc gtLoginRecord;                                                                // 0x00882680
 
-struct D2CDKeyInfoStrc
-{
-    unsigned int nKeyLength;
-    int nProduct;
-    int nValue1;
-    int f_C;
-    unsigned char abDigest[20];
-};
-struct D2AuthCheckPacketStrc;
-struct D2AuthCheckPacketStrc
-{
-    unsigned int dwClientToken;
-    unsigned int nVersion;
-    unsigned int nChecksum;
-    unsigned int nKeys;
-    unsigned int bSpawn;
-    D2CDKeyInfoStrc pKeys[2];
-    char szData[0x200];
-};
 int __fastcall BNDOWNLOAD_RunCheckRevision(int* pExeVersion, int* pExeHash, char* szText); // 0x0051E6D0
 unsigned int __fastcall BNDOWNLOAD_GetAlignedData(unsigned int nSize); // 0x00523020
 extern unsigned int gdwBnClientToken; // 0x00882530
@@ -518,48 +493,6 @@ extern "C" unsigned short __stdcall ntohs(unsigned short nValue);               
 
 static void* gpReadUserDataReply;                                                                                    // 0x008818D8
 
-
-struct D2BnAuthInfoPacketStrc
-{
-    unsigned int nProtocol;
-    unsigned int nPlatform;
-    unsigned int nProduct;
-    unsigned int nVersion;
-    unsigned int nLanguage;
-    unsigned int nLocalIp;
-    int nTimeZoneBias;
-    unsigned int nLcid;
-    unsigned int nLangId;
-    unsigned int nCountryAbbrev;
-    char szCountry[0x100];
-};
-
-struct D2BnLogonPacketStrc
-{
-    unsigned char abPublic[0x20];
-    char szName[0x100];
-};
-
-struct D2BnAuthAccountCreatePacketStrc
-{
-    unsigned char abSalt[0x20];
-    unsigned char abVerifier[0x20];
-    char szName[0x100];
-};
-
-struct D2BnUpgradeInputStrc
-{
-    unsigned int nTick;
-    unsigned int nServerToken;
-    unsigned char abDigest[0x14];
-};
-
-struct D2BnUpgradePacketStrc
-{
-    unsigned int nTick;
-    unsigned char abProof[0x14];
-    unsigned char abVerifier[0x40];
-};
 
 extern "C" __declspec(dllimport) unsigned short __stdcall GetSystemDefaultLangID(void);                    // 0x006CC354
 
