@@ -59,7 +59,7 @@ struct Unicode
     }
 };
 
-void* __fastcall BIGNUM_FromUnsigned(unsigned int nValue); // 0x0052A240
-void* __fastcall BIGNUM_FromBinary(const void* pData, unsigned int nSize); // 0x0052A270
-unsigned int __fastcall BIGNUM_ToBinary(void* hBig, void* pBuffer, unsigned int nSize); // 0x0052A2A0
-int __fastcall BIGNUM_CompareUnsigned(void* hBig, unsigned int nValue); // 0x0052A2F0
+D2StormBigStrc* __fastcall BIGNUM_FromUnsigned(unsigned int nValue); // 0x0052A240
+D2StormBigStrc* __fastcall BIGNUM_FromBinary(const void* pData, unsigned int nSize); // 0x0052A270
+unsigned int __fastcall BIGNUM_ToBinary(D2StormBigStrc* hBig, void* pBuffer, unsigned int nSize); // 0x0052A2A0
+int __fastcall BIGNUM_CompareUnsigned(D2StormBigStrc* hBig, unsigned int nValue); // 0x0052A2F0

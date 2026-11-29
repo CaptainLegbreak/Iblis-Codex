@@ -1,41 +1,41 @@
 struct D2StormBigStrc;
 
-int __stdcall SBigNew(void** phBig); // 0x00423950
-int __stdcall SBigFromUnsigned(void* hBig, unsigned int nValue); // 0x004238B0
-int __stdcall SBigFromBinary(void* hBig, const void* pData, unsigned int nSize); // 0x00423850
-void __stdcall SBigToBinaryBuffer(void* hBig, void* pBuffer, unsigned int nSize, unsigned int* pRead); // 0x00423B30
-void __stdcall SBigDel(void* hBig); // 0x00424E40
-int __stdcall SBigCompare(void* hLeft, void* hRight); // 0x00421530
-int __stdcall SBigShl(void* hResult, void* hLeft, void* hRight); // 0x00423A80
-int __stdcall SBigAdd(void* hResult, void* hLeft, void* hRight); // 0x00423790
-int __stdcall SBigSub(void* hResult, void* hLeft, void* hRight); // 0x00423AC0
-int __stdcall SBigMul(void* hResult, void* hLeft, void* hRight); // 0x00424F10
-int __stdcall SBigDiv(void* hResult, void* hLeft, void* hRight); // 0x00424E70
-int __stdcall SBigMod(void* hResult, void* hLeft, void* hRight); // 0x00424ED0
-void __stdcall SBigPowMod(void* hResult, void* hArg1, void* hArg2, void* hArg3); // 0x00425330
+void __stdcall SBigNew(D2StormBigStrc** phBig); // 0x00423950
+void __stdcall SBigFromUnsigned(D2StormBigStrc* hBig, unsigned int nValue); // 0x004238B0
+void __stdcall SBigFromBinary(D2StormBigStrc* hBig, const void* pData, unsigned int nSize); // 0x00423850
+void __stdcall SBigToBinaryBuffer(D2StormBigStrc* hBig, void* pBuffer, unsigned int nSize, unsigned int* pRead); // 0x00423B30
+void __stdcall SBigDel(D2StormBigStrc* hBig); // 0x00424E40
+int __stdcall SBigCompare(D2StormBigStrc* hLeft, D2StormBigStrc* hRight); // 0x00421530
+void __stdcall SBigShl(D2StormBigStrc* hResult, D2StormBigStrc* hLeft, unsigned int nShift); // 0x00423A80
+void __stdcall SBigAdd(D2StormBigStrc* hResult, D2StormBigStrc* hLeft, D2StormBigStrc* hRight); // 0x00423790
+void __stdcall SBigSub(D2StormBigStrc* hResult, D2StormBigStrc* hLeft, D2StormBigStrc* hRight); // 0x00423AC0
+void __stdcall SBigMul(D2StormBigStrc* hResult, D2StormBigStrc* hLeft, D2StormBigStrc* hRight); // 0x00424F10
+void __stdcall SBigDiv(D2StormBigStrc* hResult, D2StormBigStrc* hLeft, D2StormBigStrc* hRight); // 0x00424E70
+void __stdcall SBigMod(D2StormBigStrc* hResult, D2StormBigStrc* hLeft, D2StormBigStrc* hRight); // 0x00424ED0
+void __stdcall SBigPowMod(D2StormBigStrc* hResult, D2StormBigStrc* hArg1, D2StormBigStrc* hArg2, D2StormBigStrc* hArg3); // 0x00425330
 extern "C" void __stdcall SMemZero(void* pDest, unsigned int nSize); // 0x0041D300
 int __stdcall SBigIsPrime(D2StormBigStrc* pBig); // 0x004255C0
 
 // 0x0052A240
-void* __fastcall BIGNUM_FromUnsigned(unsigned int nValue)
+D2StormBigStrc* __fastcall BIGNUM_FromUnsigned(unsigned int nValue)
 {
-    void* hBig;
+    D2StormBigStrc* hBig;
     SBigNew(&hBig);
     SBigFromUnsigned(hBig, nValue);
     return hBig;
 }
 
 // 0x0052A270
-void* __fastcall BIGNUM_FromBinary(const void* pData, unsigned int nSize)
+D2StormBigStrc* __fastcall BIGNUM_FromBinary(const void* pData, unsigned int nSize)
 {
-    void* hBig;
+    D2StormBigStrc* hBig;
     SBigNew(&hBig);
     SBigFromBinary(hBig, pData, nSize);
     return hBig;
 }
 
 // 0x0052A2A0
-unsigned int __fastcall BIGNUM_ToBinary(void* hBig, void* pBuffer, unsigned int nSize)
+unsigned int __fastcall BIGNUM_ToBinary(D2StormBigStrc* hBig, void* pBuffer, unsigned int nSize)
 {
     unsigned int nRead;
     SBigToBinaryBuffer(hBig, pBuffer, nSize, &nRead);
@@ -45,9 +45,9 @@ unsigned int __fastcall BIGNUM_ToBinary(void* hBig, void* pBuffer, unsigned int 
 }
 
 // 0x0052A2F0
-int __fastcall BIGNUM_CompareUnsigned(void* hBig, unsigned int nValue)
+int __fastcall BIGNUM_CompareUnsigned(D2StormBigStrc* hBig, unsigned int nValue)
 {
-    void* hValue;
+    D2StormBigStrc* hValue;
     SBigNew(&hValue);
     SBigFromUnsigned(hValue, nValue);
     const int nResult = SBigCompare(hBig, hValue);
@@ -56,21 +56,21 @@ int __fastcall BIGNUM_CompareUnsigned(void* hBig, unsigned int nValue)
 }
 
 // 0x0052A330
-int __fastcall BIGNUM_Shl(void* hResult, void* hLeft, void* hRight)
+void __fastcall BIGNUM_Shl(D2StormBigStrc* hResult, D2StormBigStrc* hLeft, unsigned int nShift)
 {
-    return SBigShl(hResult, hLeft, hRight);
+    SBigShl(hResult, hLeft, nShift);
 }
 
 // 0x0052A350
-int __fastcall BIGNUM_Add(void* hResult, void* hLeft, void* hRight)
+void __fastcall BIGNUM_Add(D2StormBigStrc* hResult, D2StormBigStrc* hLeft, D2StormBigStrc* hRight)
 {
-    return SBigAdd(hResult, hLeft, hRight);
+    SBigAdd(hResult, hLeft, hRight);
 }
 
 // 0x0052A370
-void __fastcall BIGNUM_AddUnsigned(void* hResult, void* hLeft, unsigned int nValue)
+void __fastcall BIGNUM_AddUnsigned(D2StormBigStrc* hResult, D2StormBigStrc* hLeft, unsigned int nValue)
 {
-    void* hValue;
+    D2StormBigStrc* hValue;
     SBigNew(&hValue);
     SBigFromUnsigned(hValue, nValue);
     SBigAdd(hResult, hLeft, hValue);
@@ -78,15 +78,15 @@ void __fastcall BIGNUM_AddUnsigned(void* hResult, void* hLeft, unsigned int nVal
 }
 
 // 0x0052A3B0
-int __fastcall BIGNUM_Sub(void* hResult, void* hLeft, void* hRight)
+void __fastcall BIGNUM_Sub(D2StormBigStrc* hResult, D2StormBigStrc* hLeft, D2StormBigStrc* hRight)
 {
-    return SBigSub(hResult, hLeft, hRight);
+    SBigSub(hResult, hLeft, hRight);
 }
 
 // 0x0052A3D0
-void __fastcall BIGNUM_SubUnsigned(void* hResult, void* hLeft, unsigned int nValue)
+void __fastcall BIGNUM_SubUnsigned(D2StormBigStrc* hResult, D2StormBigStrc* hLeft, unsigned int nValue)
 {
-    void* hValue;
+    D2StormBigStrc* hValue;
     SBigNew(&hValue);
     SBigFromUnsigned(hValue, nValue);
     SBigSub(hResult, hLeft, hValue);
@@ -94,15 +94,15 @@ void __fastcall BIGNUM_SubUnsigned(void* hResult, void* hLeft, unsigned int nVal
 }
 
 // 0x0052A410
-int __fastcall BIGNUM_Mul(void* hResult, void* hLeft, void* hRight)
+void __fastcall BIGNUM_Mul(D2StormBigStrc* hResult, D2StormBigStrc* hLeft, D2StormBigStrc* hRight)
 {
-    return SBigMul(hResult, hLeft, hRight);
+    SBigMul(hResult, hLeft, hRight);
 }
 
 // 0x0052A430
-void __fastcall BIGNUM_MulUnsigned(void* hResult, void* hLeft, unsigned int nValue)
+void __fastcall BIGNUM_MulUnsigned(D2StormBigStrc* hResult, D2StormBigStrc* hLeft, unsigned int nValue)
 {
-    void* hValue;
+    D2StormBigStrc* hValue;
     SBigNew(&hValue);
     SBigFromUnsigned(hValue, nValue);
     SBigMul(hResult, hLeft, hValue);
@@ -110,9 +110,9 @@ void __fastcall BIGNUM_MulUnsigned(void* hResult, void* hLeft, unsigned int nVal
 }
 
 // 0x0052A470
-void __fastcall BIGNUM_DivUnsigned(void* hResult, void* hLeft, unsigned int nValue)
+void __fastcall BIGNUM_DivUnsigned(D2StormBigStrc* hResult, D2StormBigStrc* hLeft, unsigned int nValue)
 {
-    void* hValue;
+    D2StormBigStrc* hValue;
     SBigNew(&hValue);
     SBigFromUnsigned(hValue, nValue);
     SBigDiv(hResult, hLeft, hValue);
@@ -120,16 +120,16 @@ void __fastcall BIGNUM_DivUnsigned(void* hResult, void* hLeft, unsigned int nVal
 }
 
 // 0x0052A4B0
-int __fastcall BIGNUM_Mod(void* hResult, void* hLeft, void* hRight)
+void __fastcall BIGNUM_Mod(D2StormBigStrc* hResult, D2StormBigStrc* hLeft, D2StormBigStrc* hRight)
 {
-    return SBigMod(hResult, hLeft, hRight);
+    SBigMod(hResult, hLeft, hRight);
 }
 
 // 0x0052A4D0
-unsigned int __fastcall BIGNUM_ModUnsigned(void* hLeft, unsigned int nValue)
+unsigned int __fastcall BIGNUM_ModUnsigned(D2StormBigStrc* hLeft, unsigned int nValue)
 {
-    void* hValue;
-    void* hResult;
+    D2StormBigStrc* hValue;
+    D2StormBigStrc* hResult;
     SBigNew(&hValue);
     SBigNew(&hResult);
     SBigFromUnsigned(hValue, nValue);
@@ -146,22 +146,22 @@ unsigned int __fastcall BIGNUM_ModUnsigned(void* hLeft, unsigned int nValue)
 }
 
 // 0x0052A560
-void __fastcall BIGNUM_MulMod(void* hResult, void* hLeft, void* hRight, void* hSecond)
+void __fastcall BIGNUM_MulMod(D2StormBigStrc* hResult, D2StormBigStrc* hLeft, D2StormBigStrc* hRight, D2StormBigStrc* hSecond)
 {
     SBigMul(hResult, hLeft, hRight);
     SBigMod(hResult, hResult, hSecond);
 }
 
 // 0x0052A590
-void __fastcall BIGNUM_PowMod(void* hResult, void* hArg1, void* hArg2, void* hArg3)
+void __fastcall BIGNUM_PowMod(D2StormBigStrc* hResult, D2StormBigStrc* hArg1, D2StormBigStrc* hArg2, D2StormBigStrc* hArg3)
 {
     SBigPowMod(hResult, hArg1, hArg2, hArg3);
 }
 
 // 0x0052A5B0
-void __fastcall BIGNUM_PowModUnsigned(void* hResult, void* hArg1, unsigned int nValue, void* hArg3)
+void __fastcall BIGNUM_PowModUnsigned(D2StormBigStrc* hResult, D2StormBigStrc* hArg1, unsigned int nValue, D2StormBigStrc* hArg3)
 {
-    void* hValue;
+    D2StormBigStrc* hValue;
     SBigNew(&hValue);
     SBigFromUnsigned(hValue, nValue);
     SBigPowMod(hResult, hArg1, hValue, hArg3);
@@ -169,7 +169,7 @@ void __fastcall BIGNUM_PowModUnsigned(void* hResult, void* hArg1, unsigned int n
 }
 
 // 0x0052A2E0
-int __fastcall BIGNUM_Compare(void* hLeft, void* hRight)
+int __fastcall BIGNUM_Compare(D2StormBigStrc* hLeft, D2StormBigStrc* hRight)
 {
     return SBigCompare(hLeft, hRight);
 }
