@@ -34,8 +34,6 @@ inline D2BitBufferStrc* PLAYER_GetQuestFlags(D2GameStrc* pGame, D2UnitStrc* pPla
 }
 
 
-int __fastcall QUESTS_QuickCheckPlayerGUID(D2QuestGUIDStrc* pGUIDs, int dwGUID); // 0x00545290
-
 
 static inline int UNITS_GetUnitId(D2UnitStrc* pUnit)
 {
