@@ -324,7 +324,7 @@ extern D2MissileUnitFindTableStrc gtMissileCollisionModes[]; // 0x0073C720
 
 unsigned short __stdcall COLLISION_CheckMaskWithSize(D2ActiveRoomStrc*, int, int, int, int); // 0x0064D9B0
 
-D2UnitStrc* __stdcall D2Common_10407(D2ActiveRoomStrc*, int, int, void*, void*, int); // 0x00641CB0
+D2UnitStrc* __stdcall DRLG_FindUnitAtPoint(D2ActiveRoomStrc*, int, int, void*, void*, int); // 0x00641CB0
 
 void __fastcall MISSMODE_CreatePlagueJavelin_PoisonJavelin_PoisonTrapHitSubmissiles(D2GameStrc* pGame, D2UnitStrc* pOrigin, int nMissileId, int nRange, int nLoops); // 0x005A9720
 
@@ -4485,7 +4485,7 @@ int __fastcall MISSMODE_HandleMissileCollision(D2GameStrc* pGame, D2UnitStrc* pM
                 nCollision = COLLISION_CheckMaskWithSize(pRoom, nX, nY, nSize, gtMissileCollisionModes[nMode].nCollisionMask);
                 if (nCollision)
                 {
-                    D2UnitStrc* pTarget = D2Common_10407(pRoom, nX, nY, gtMissileCollisionModes[nMode].pfUnitFindCallback, &tFindArg, nSize);
+                    D2UnitStrc* pTarget = DRLG_FindUnitAtPoint(pRoom, nX, nY, gtMissileCollisionModes[nMode].pfUnitFindCallback, &tFindArg, nSize);
                     if (pTarget) return MISSMODE_SrvDmgHitHandler(pGame, pMissile, pTarget, 0);
                     if (nCollision & 4)
                     {
