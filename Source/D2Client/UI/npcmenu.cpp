@@ -49,8 +49,6 @@ struct D2NpcIndexStrc;
 struct Unicode;
 
 
-struct D2NpcPacketStrc;
-
 struct D2ClientValueBlockStrc;
 
 struct D2UnitStrc;
@@ -204,15 +202,6 @@ D2UnitStrc* __stdcall sub_Z12_EmitNext(D2UnitStrc* pItem);
 
 void __stdcall sub_Z12_EmitUseItem(D2UnitStrc* pItem);
 
-#pragma pack(push, 1)
-
-struct D2NpcPacketStrc
-{
-    unsigned char nHeader;
-    unsigned short wSubId;
-};
-
-#pragma pack(pop)
 
 
 int __cdecl NPCMENU_IdentifyItemsWait(); // 0x004B2020
@@ -1157,13 +1146,13 @@ void __cdecl NPCMENU_FreeNpcMenu()
 }
 
 // 0x004B25C0
-void __fastcall NPCMENU_OnNpcPacketStoreSubId(D2NpcPacketStrc* pPacket)
+void __fastcall NPCMENU_OnNpcPacketStoreSubId(D2GSPacketSrv50* pPacket)
 {
     D2_ASSERT(pPacket, 0xFC6);
-    if (pPacket->wSubId == 3 && gtNpcMenu.bInteracting && CUNIT_FindClientUnit(gtNpcMenu.nInteractNpcId, 1))
+    if (pPacket->nQuestId == 3 && gtNpcMenu.bInteracting && CUNIT_FindClientUnit(gtNpcMenu.nInteractNpcId, 1))
     {
         gtNpcMenu.bSubIdReceived = 1;
-        gtNpcMenu.wSubId = pPacket->wSubId;
+        gtNpcMenu.wSubId = pPacket->nQuestId;
     }
 }
 

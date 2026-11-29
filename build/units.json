@@ -10928,7 +10928,7 @@
     {
      "va": "0x004C51B0",
      "length": 24,
-     "name": "?SKILLS_ClearUnitActionState@@YIXPAUD2PacketUnitRecordStrc@@@Z"
+     "name": "?SKILLS_ClearUnitActionState@@YIXPAUD2PacketSize06Strc@@@Z"
     },
     {
      "va": "0x004C51D0",
@@ -15128,12 +15128,12 @@
     {
      "va": "0x0045CC10",
      "length": 52,
-     "name": "?SCMD_HandleRemoveObject@@YIXPAUD2GSPacketSrv0A@@@Z"
+     "name": "?SCMD_HandleRemoveObject@@YIXPAUD2PacketSize06Strc@@@Z"
     },
     {
      "va": "0x0045CC50",
      "length": 30,
-     "name": "?SCMD_HandleGameHandshake@@YIXPAUD2GSPacketSrv0B@@@Z"
+     "name": "?SCMD_HandleGameHandshake@@YIXPAUD2PacketSize06Strc@@@Z"
     },
     {
      "va": "0x0045CC70",
@@ -15529,7 +15529,7 @@
     {
      "va": "0x0045E5B0",
      "length": 26,
-     "name": "?SCMD_HandleRemoveEquippedItems@@YIXPBUD2GSPacketSrv92@@@Z"
+     "name": "?SCMD_HandleRemoveEquippedItems@@YIXPBUD2PacketSize06Strc@@@Z"
     },
     {
      "va": "0x0045E5D0",
@@ -21609,7 +21609,7 @@
     {
      "va": "0x0049F8C0",
      "length": 49,
-     "name": "?TEXT_ClearHoverText@@YIXPAUD2HoverClearPacketStrc@@@Z"
+     "name": "?TEXT_ClearHoverText@@YIXPAUD2PacketSize06Strc@@@Z"
     },
     {
      "va": "0x0049F900",
@@ -24068,7 +24068,7 @@
     {
      "va": "0x004B25C0",
      "length": 96,
-     "name": "?NPCMENU_OnNpcPacketStoreSubId@@YIXPAUD2NpcPacketStrc@@@Z"
+     "name": "?NPCMENU_OnNpcPacketStoreSubId@@YIXPAUD2GSPacketSrv50@@@Z"
     },
     {
      "va": "0x004B2620",
@@ -26491,7 +26491,7 @@
     {
      "va": "0x004C2020",
      "length": 36,
-     "name": "?ITEM_SetItemFlagFromPacket@@YIXPAUD2PacketRecord13Strc@@@Z"
+     "name": "?ITEM_SetItemFlagFromPacket@@YIXPAUD2GSPacketSrv40@@@Z"
     },
     {
      "va": "0x004C2050",

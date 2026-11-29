@@ -64,17 +64,14 @@ struct D2WinMsgStrc;
 
 struct D2GSPacketSrv17;
 
-struct D2ClientPacket6Strc;
 
 struct D2SaveChunkPacketStrc;
 
-struct D2ErrorPacketStrc;
+struct D2GSPacketSrvB4;
 
 struct D2PlayerDataStrc;
 
-struct D2GSPacketSrv0A;
 
-struct D2GSPacketSrv0B;
 
 struct D2ItemStatCostTxt;
 
@@ -100,7 +97,6 @@ struct D2Packet96RecordStrc;
 struct D2PacketListStrc;
 
 
-struct D2GSPacketSrv92;
 
 struct D2GSPacketSrv5F;
 
@@ -126,15 +122,6 @@ struct D2GSPacketSrv17
     unsigned char unk0x0A[2];
 };
 
-struct D2ClientPacket6Strc
-{
-    unsigned char nHeader;
-    unsigned char nUnitType;
-    unsigned char nUnitGUID0;
-    unsigned char nUnitGUID1;
-    unsigned char nUnitGUID2;
-    unsigned char nUnitGUID3;
-};
 
 extern "C" __declspec(dllimport) void __stdcall PostQuitMessage(int nExitCode); // 0x006CC4A4
 
@@ -172,7 +159,7 @@ void __stdcall D2Win_10130_DrawFramedTextEx(const Unicode* wszText, int nX, int 
 
 
 
-void __fastcall TEXT_ClearHoverText(D2ClientPacket6Strc* pPacket); // 0x0049F8C0
+void __fastcall TEXT_ClearHoverText(D2PacketSize06Strc* pPacket); // 0x0049F8C0
 
 extern int gbRunKeyHeld; // 0x007A065C
 
@@ -191,13 +178,7 @@ struct D2SaveChunkPacketStrc
 };
 #pragma pack(pop)
 
-#pragma pack(push, 1)
-struct D2ErrorPacketStrc
-{
-    unsigned char f_0;
-    int nCode;
-};
-#pragma pack(pop)
+#include "D2GSPacketSrvB4.h"
 
 
 
@@ -205,23 +186,7 @@ struct D2ErrorPacketStrc
 
 void __fastcall GFX_PreloadForce(int nAct); // 0x00470B10
 
-#pragma pack(push, 1)
-struct D2GSPacketSrv0A
-{
-    unsigned char nHeader;
-    unsigned char nUnitType;
-    unsigned int dwUnitGUID;
-};
-#pragma pack(pop)
 
-#pragma pack(push, 1)
-struct D2GSPacketSrv0B
-{
-    unsigned char nHeader;
-    unsigned char nUnitType;
-    unsigned int dwUnitGUID;
-};
-#pragma pack(pop)
 
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(); // 0x006CC260
@@ -433,14 +398,6 @@ int gnPacketRecordSize; // 0x007A5230
 
 extern "C" unsigned int __cdecl strlen(const char* szString);
 
-#pragma pack(push, 1)
-struct D2GSPacketSrv92
-{
-    unsigned char nHeader;
-    unsigned char nUnitType;
-    int nUnitGUID;
-};
-#pragma pack(pop)
 
 #pragma pack(push, 1)
 struct D2GSPacketSrv5F
@@ -517,9 +474,7 @@ struct D2MonsterDataStrc;
 struct D2HotkeyStrc;
 
 
-struct D2PacketRecord6Strc;
-
-struct D2PacketRecord13Strc;
+struct D2GSPacketSrv40;
 
 struct D2GSPacket91Strc;
 
@@ -543,32 +498,7 @@ enum D2C_CA2Constants
 
 
 
-struct D2PacketRecord6Strc
-{
-    unsigned char nHeader;
-    unsigned char unk0x01;
-    unsigned char unk0x02;
-    unsigned char unk0x03;
-    unsigned char unk0x04;
-    unsigned char unk0x05;
-};
-
-struct D2PacketRecord13Strc
-{
-    unsigned char nHeader;
-    unsigned char unk0x01;
-    unsigned char unk0x02;
-    unsigned char unk0x03;
-    unsigned char unk0x04;
-    unsigned char unk0x05;
-    unsigned char unk0x06;
-    unsigned char unk0x07;
-    unsigned char unk0x08;
-    unsigned char unk0x09;
-    unsigned char unk0x0A;
-    unsigned char unk0x0B;
-    unsigned char unk0x0C;
-};
+#include "D2GSPacketSrv40.h"
 
 struct D2GSPacket91Strc
 {
@@ -602,7 +532,7 @@ void __fastcall sub_004B9210(D2GSPacketSrv50* pPacket); // 0x004B9210
 
 void __fastcall NPCMENU_FlagNpcEntries(D2GSPacket91Strc* pPacket); // 0x004B3510
 
-void __fastcall SKILLS_ClearUnitActionState(D2PacketRecord6Strc* pPacket); // 0x004C51B0
+void __fastcall SKILLS_ClearUnitActionState(D2PacketSize06Strc* pPacket); // 0x004C51B0
 
 
 
@@ -678,7 +608,7 @@ static void SCMD_RefreshUnitItems(D2UnitStrc* pUnit); // 0x0045D3B0
 
 static unsigned int gnSaveBufferSize; // 0x007A5228
 
-static void SCMD_HandleServerError(D2ErrorPacketStrc* pPacket); // 0x0045C6D0
+static void SCMD_HandleServerError(D2GSPacketSrvB4* pPacket); // 0x0045C6D0
 
 
 int gdwUnloadCompleteTick; // 0x007A0524
@@ -941,9 +871,9 @@ static void SCMD_ReceiveSaveChunk(D2SaveChunkPacketStrc* pPacket)
 }
 
 // 0x0045C6D0
-static void SCMD_HandleServerError(D2ErrorPacketStrc* pPacket)
+static void SCMD_HandleServerError(D2GSPacketSrvB4* pPacket)
 {
-    switch (pPacket->nCode)
+    switch (pPacket->nErrorCode)
     {
     case 1: GAME_ShowLoadingMessage(0); return;
     case 2: GAME_ShowLoadingMessage(1); return;
@@ -992,7 +922,7 @@ void __fastcall SCMD_HandleSystemPacket(unsigned char* pPacket, int nSize)
         SCMD_ReceiveSaveChunk((D2SaveChunkPacketStrc*)pPacket);
         return;
     case 0xB4:
-        SCMD_HandleServerError((D2ErrorPacketStrc*)pPacket);
+        SCMD_HandleServerError((D2GSPacketSrvB4*)pPacket);
         return;
     }
 }
@@ -1137,9 +1067,9 @@ void __fastcall SCMD_HandleAssignWarp(D2GSPacketSrv09* pPacket)
 }
 
 // 0x0045CC50
-void __fastcall SCMD_HandleGameHandshake(D2GSPacketSrv0B* pPacket)
+void __fastcall SCMD_HandleGameHandshake(D2PacketSize06Strc* pPacket)
 {
-    const int nUnitGUID = pPacket->dwUnitGUID;
+    const int nUnitGUID = pPacket->nUnitGUID;
     D2UnitStrc* pUnit = CUNIT_FindClientUnit(nUnitGUID, pPacket->nUnitType);
     if (pUnit)
         CUNIT_SetPlayerUnit((int)pUnit);
@@ -1561,9 +1491,9 @@ void __fastcall SCMD_HandleQuestLog(void* pPacket)
 }
 
 // 0x0045CC10
-void __fastcall SCMD_HandleRemoveObject(D2GSPacketSrv0A* pPacket)
+void __fastcall SCMD_HandleRemoveObject(D2PacketSize06Strc* pPacket)
 {
-    const int nUnitGUID = pPacket->dwUnitGUID;
+    const int nUnitGUID = pPacket->nUnitGUID;
     if (pPacket->nUnitType == 1 && nUnitGUID == ROSTERPETS_FindPetIdByOwner(CUNIT_GetPlayerUnit(), 7, 1))
         return;
     CUNIT_RemoveClientSideUnit(nUnitGUID, pPacket->nUnitType);
@@ -2115,9 +2045,9 @@ void __fastcall SCMD_HandleUseStackableItem(const D2GSPacketSrv3F* pPacket)
 }
 
 // 0x0045E240
-void __fastcall SCMD_HandleSetItemFlag(const D2PacketRecord13Strc* pPacket)
+void __fastcall SCMD_HandleSetItemFlag(const D2GSPacketSrv40* pPacket)
 {
-    D2PacketRecord13Strc tPacket = *pPacket;
+    D2GSPacketSrv40 tPacket = *pPacket;
     ITEM_SetItemFlagFromPacket(&tPacket);
 }
 
@@ -2281,7 +2211,7 @@ void __fastcall SCMD_HandleNpcGossipList(const D2GSPacket91Strc* pPacket)
 }
 
 // 0x0045E5B0
-void __fastcall SCMD_HandleRemoveEquippedItems(const D2GSPacketSrv92* pPacket)
+void __fastcall SCMD_HandleRemoveEquippedItems(const D2PacketSize06Strc* pPacket)
 {
     const int nUnitGUID = pPacket->nUnitGUID;
     D2UnitStrc* pUnit = CUNIT_FindClientUnit(nUnitGUID, pPacket->nUnitType);
@@ -2406,9 +2336,9 @@ void __fastcall SCMD_HandleGoldInTrade(const D2GSPacketSrv79* pPacket)
 }
 
 // 0x0045E050
-void __fastcall SCMD_HandleClearHoverText(const D2ClientPacket6Strc* pPacket)
+void __fastcall SCMD_HandleClearHoverText(const D2PacketSize06Strc* pPacket)
 {
-    D2ClientPacket6Strc tPacket = *pPacket;
+    D2PacketSize06Strc tPacket = *pPacket;
     TEXT_ClearHoverText(&tPacket);
 }
 
@@ -2515,9 +2445,9 @@ void __fastcall SCMD_HandleAssignHotkey(const D2GSPacketSrv7B* pPacket)
 }
 
 // 0x0045E910
-void __fastcall SCMD_HandleUseScroll(const D2PacketRecord6Strc* pPacket)
+void __fastcall SCMD_HandleUseScroll(const D2PacketSize06Strc* pPacket)
 {
-    D2PacketRecord6Strc tPacket = *pPacket;
+    D2PacketSize06Strc tPacket = *pPacket;
     SKILLS_ClearUnitActionState(&tPacket);
 }
 
