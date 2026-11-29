@@ -830,7 +830,7 @@ int __fastcall D3DSPRITE_CelDraw(D2GfxDataStrc* pContext, int nX, int nY, unsign
     return 1;
 }
 
-static int D3D_IsOnScreen(D2SpriteInfoStrc* pInfo, int nX, int nY)
+static inline int D3D_IsOnScreen(D2SpriteInfoStrc* pInfo, int nX, int nY)
 {
     nX += pInfo->nOffsetX;
     if (nX > gnRenderWidth || nX + pInfo->nWidth < 0)
