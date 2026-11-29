@@ -38051,7 +38051,7 @@
     {
      "va": "0x005281D0",
      "length": 200,
-     "name": "?sub_005281D0_ComputeServerKey@D2BigPowModStrc@@QAEHABQAX0000@Z"
+     "name": "?ComputeServerKey@D2BigPowModStrc@@QAEHABQAX0000@Z"
     },
     {
      "va": "0x005284F0",
@@ -38071,7 +38071,7 @@
     {
      "va": "0x00528550",
      "length": 68,
-     "name": "sub_00528550_ReadBoth"
+     "name": "ReadBoth"
     },
     {
      "va": "0x005285A0",
@@ -38096,12 +38096,12 @@
     {
      "va": "0x00528970",
      "length": 114,
-     "name": "sub_00528970_FillRecord"
+     "name": "SRP_FillRecord"
     },
     {
      "va": "0x005289F0",
      "length": 195,
-     "name": "?sub_005289F0_ComputeServerPublic@D2BigPairStrc@@QAEXPAUD2BigServerRecordStrc@@@Z"
+     "name": "?ComputeServerPublic@D2BigPairStrc@@QAEXPAUD2BigServerRecordStrc@@@Z"
     },
     {
      "va": "0x00528AC0",
@@ -38110,7 +38110,7 @@
     {
      "va": "0x00528C60",
      "length": 42,
-     "name": "?sub_00528C60_ComputeServerProof@D2BigPairStrc@@QAEXPAUD2BigServerRecordStrc@@@Z"
+     "name": "?ComputeServerProof@D2BigPairStrc@@QAEXPAUD2BigServerRecordStrc@@@Z"
     }
    ]
   },
@@ -38130,12 +38130,12 @@
     {
      "va": "0x00529F80",
      "length": 182,
-     "name": "?sub_00529F80_SHA1Update@@YIXPAUD2Sha1ContextStrc@@PAEI@Z"
+     "name": "?SHA_Update@@YIXPAUD2Sha1ContextStrc@@PAEI@Z"
     },
     {
      "va": "0x0052A040",
      "length": 216,
-     "name": "sub_0052A040_Sha1Final"
+     "name": "SHA_Final"
     },
     {
      "va": "0x0052A120",

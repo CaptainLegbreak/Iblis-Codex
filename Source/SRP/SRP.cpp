@@ -82,7 +82,7 @@ void D2BigPowModStrc::sub_00528010_PowMod(void* const& hExp, void* const& hResul
 }
 
 // 0x005281D0
-int D2BigPowModStrc::sub_005281D0_ComputeServerKey(void* const& hClientPublic, void* const& hServerPublic, void* const& hSecret, void* const& hVerifier, void* const& hKey)
+int D2BigPowModStrc::ComputeServerKey(void* const& hClientPublic, void* const& hServerPublic, void* const& hSecret, void* const& hVerifier, void* const& hKey)
 {
     unsigned int nHash;
     sub_00528030_HashToUInt(hServerPublic, &nHash);
@@ -125,13 +125,13 @@ D2BigPairStrc::D2BigPairStrc()
 }
 
 // 0x005284F0
-int __fastcall sub_005284F0_IsValid(D2BigPowModStrc* pState)
+int __fastcall SRP_IsStateValid(D2BigPowModStrc* pState)
 {
     return pState->bValid != 0;
 }
 
 // 0x00528550
-int D2BigPairStrc::sub_00528550_ReadBoth(unsigned int* pnFirst, void* pFirst, unsigned int* pnSecond, void* pSecond)
+int D2BigPairStrc::ReadBoth(unsigned int* pnFirst, void* pFirst, unsigned int* pnSecond, void* pSecond)
 {
     if (!pState->bValid)
         return 0;
@@ -153,7 +153,7 @@ int D2BigPairStrc::sub_005285A0_Init(int nSize1, const unsigned char* pData1, in
     pState->hBase = BIGNUM_FromBinary(pData1, nSize1);
     pState->hModulus = BIGNUM_FromBinary(pData2, nSize2);
     pState->bValid = 1;
-    if (!sub_005284F0_IsValid(pState))
+    if (!SRP_IsStateValid(pState))
     {
         GAME_DeleteBigNum(pState->hModulus);
         GAME_DeleteBigNum(pState->hBase);
@@ -210,7 +210,7 @@ void D2BigPairStrc::sub_00528630_Release()
 }
 
 // 0x00528970
-int __stdcall sub_00528970_FillRecord(D2BigRecordStrc* pRecord, const char* szName, const D2Blob32Strc* pFirst, const D2Blob32Strc* pSecond, const D2Blob32Strc* pThird)
+int __stdcall SRP_FillRecord(D2BigRecordStrc* pRecord, const char* szName, const D2Blob32Strc* pFirst, const D2Blob32Strc* pSecond, const D2Blob32Strc* pThird)
 {
     SStrCopy(pRecord->szName, szName, 0x7FFFFFFF);
     pRecord->tFirst = *pFirst;
@@ -223,7 +223,7 @@ int __stdcall sub_00528970_FillRecord(D2BigRecordStrc* pRecord, const char* szNa
 }
 
 // 0x005289F0
-void D2BigPairStrc::sub_005289F0_ComputeServerPublic(D2BigServerRecordStrc* pRecord)
+void D2BigPairStrc::ComputeServerPublic(D2BigServerRecordStrc* pRecord)
 {
     void* hVerifier = BIGNUM_FromBinary(pRecord->abVerifier, 0x20);
     sub_00527E70_RandomBytes(pRecord->abPrivate, 0x20);
@@ -242,13 +242,13 @@ void D2BigPairStrc::sub_005289F0_ComputeServerPublic(D2BigServerRecordStrc* pRec
 }
 
 // 0x00528C60
-void D2BigPairStrc::sub_00528C60_ComputeServerProof(D2BigServerRecordStrc* pRecord)
+void D2BigPairStrc::ComputeServerProof(D2BigServerRecordStrc* pRecord)
 {
     pState->sub_00528480_HashThreeBlocks(pRecord->abClientPublic, pRecord->abClientProof, pRecord->abKey, pRecord->abServerProof);
 }
 
 // 0x00528AC0
-int D2BigPairStrc::sub_00528AC0_VerifyClientProof(D2BigServerRecordStrc* pRecord, const unsigned char* pClientProof)
+int D2BigPairStrc::VerifyClientProof(D2BigServerRecordStrc* pRecord, const unsigned char* pClientProof)
 {
     unsigned char abKey[0x20];
     void* hKey = BIGNUM_FromUnsigned(0);
@@ -257,7 +257,7 @@ int D2BigPairStrc::sub_00528AC0_VerifyClientProof(D2BigServerRecordStrc* pRecord
     tHandles.hPrivate = BIGNUM_FromBinary(pRecord->abPrivate, 0x20);
     tHandles.hServerPublic = BIGNUM_FromBinary(pRecord->abServerPublic, 0x20);
     tHandles.hClientPublic = BIGNUM_FromBinary(pRecord->abClientPublic, 0x20);
-    pState->sub_005281D0_ComputeServerKey(tHandles.hClientPublic, tHandles.hServerPublic, tHandles.hPrivate, tHandles.hVerifier, hKey);
+    pState->ComputeServerKey(tHandles.hClientPublic, tHandles.hServerPublic, tHandles.hPrivate, tHandles.hVerifier, hKey);
     GAME_DeleteBigNum(tHandles.hClientPublic);
     GAME_DeleteBigNum(tHandles.hServerPublic);
     GAME_DeleteBigNum(tHandles.hPrivate);

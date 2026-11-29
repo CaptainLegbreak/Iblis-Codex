@@ -24,9 +24,9 @@ int __fastcall BNMESSQUEUE_SetState(int nState); // 0x00520520
 int __fastcall BNMESSQUEUE_SetStateArg(void* pArg); // 0x00520550
 int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
 int __fastcall GAME_DeleteBigNum(void* pArg); // 0x0052A600
-void __fastcall sub_00529F50_Sha1Init(D2SrpSha1ContextStrc* pContext); // 0x00529F50
-void __fastcall sub_00529F80_Sha1Update(D2SrpSha1ContextStrc* pContext, const unsigned char* pData, unsigned int nLength); // 0x00529F80
-void __fastcall sub_0052A040_Sha1Final(unsigned char* pDigest, D2SrpSha1ContextStrc* pContext); // 0x0052A040
+void __fastcall SHA_Init(D2SrpSha1ContextStrc* pContext); // 0x00529F50
+void __fastcall SHA_Update(D2SrpSha1ContextStrc* pContext, const unsigned char* pData, unsigned int nLength); // 0x00529F80
+void __fastcall SHA_Final(unsigned char* pDigest, D2SrpSha1ContextStrc* pContext); // 0x0052A040
 
 // build: symbol ?FOG_DisplayHalt@* 0x00408A60
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
