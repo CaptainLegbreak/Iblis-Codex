@@ -93,7 +93,7 @@ int __fastcall DATATBLS_SkillsCalcParamCallback(char* szText, int* pResult, int 
 int __stdcall DATATBLS_CompileExpression(const char* szFormulaString, char* pOutBuffer, int nOutBufferSize, int (__fastcall* pfnKeywordToNumber)(char*), int (__fastcall* pfnGetParameterCount)(int), int (__fastcall* pfnLinkParse)(char*, int*, int, int)); // 0x006C1AE0
 
 
-int __stdcall FOG_GetLinkIndex(D2TxtLinkStrc* pLinker, unsigned int dwCode, int bLogError); // 0x006BD130
+int __stdcall FOG_GetLinkIndexByCode(D2TxtLinkStrc* pLinker, unsigned int dwCode, int bLogError); // 0x006BD130
 
 struct D2DifficultyLevelsTxt
 {
@@ -604,7 +604,7 @@ int __fastcall DATATBLS_SkillsCalcParamCallback(char* szText, int* pResult, int 
                 }
             }
             DATATBLS_MakeCalcCode(szText, szCode);
-            const int nIndex = FOG_GetLinkIndex(sgtDataTables.pSkillCalcLinker, *(unsigned int*)szCode, 1);
+            const int nIndex = FOG_GetLinkIndexByCode(sgtDataTables.pSkillCalcLinker, *(unsigned int*)szCode, 1);
             *pResult = 0;
             return nIndex;
         }
@@ -620,7 +620,7 @@ int __fastcall DATATBLS_SkillsCalcParamCallback(char* szText, int* pResult, int 
                 }
             }
             DATATBLS_MakeCalcCode(szText, szCode);
-            const int nIndex = FOG_GetLinkIndex(sgtDataTables.pMissileCalcLinker, *(unsigned int*)szCode, 1);
+            const int nIndex = FOG_GetLinkIndexByCode(sgtDataTables.pMissileCalcLinker, *(unsigned int*)szCode, 1);
             *pResult = 0;
             return nIndex;
         }
@@ -661,14 +661,14 @@ int __fastcall DATATBLS_SkillsCalcParamCallback(char* szText, int* pResult, int 
                 }
             }
             DATATBLS_MakeCalcCode(szText, szCode);
-            const int nIndex = FOG_GetLinkIndex(sgtDataTables.pSkillCalcLinker, *(unsigned int*)szCode, 1);
+            const int nIndex = FOG_GetLinkIndexByCode(sgtDataTables.pSkillCalcLinker, *(unsigned int*)szCode, 1);
             *pResult = 0;
             return nIndex;
         }
         }
     }
     DATATBLS_MakeCalcCode(szText, szCode);
-    const int nIndex = FOG_GetLinkIndex(sgtDataTables.pSkillCalcLinker, *(unsigned int*)szCode, 1);
+    const int nIndex = FOG_GetLinkIndexByCode(sgtDataTables.pSkillCalcLinker, *(unsigned int*)szCode, 1);
     *pResult = 0;
     return nIndex;
 }
