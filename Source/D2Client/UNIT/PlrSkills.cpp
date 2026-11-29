@@ -80,7 +80,7 @@ unsigned int __cdecl GAME_GetTickCounter(); // 0x0044DA90
 void __fastcall SCMD_SetLightColorBytes(D2GfxLightStrc* pLight, unsigned char nValue0, unsigned char nValue1, unsigned char nValue2); // 0x00474390
 
 
-int __fastcall sub_00480C10_DispatchUnitEvent(int nEvent, D2UnitStrc* pUnit, D2UnitEventArgsStrc* pArgs, int nArg); // 0x00480C10
+int __fastcall UNITMODE_DispatchUnitCommand(int nEvent, D2UnitStrc* pUnit, D2UnitEventArgsStrc* pArgs, int nArg); // 0x00480C10
 
 // 0x004D84C0
 static int PLRSKILLS_IsInSequenceMode(D2UnitStrc* pUnit)
@@ -1123,7 +1123,7 @@ void __fastcall PLRSKILLS_SendPositionEvent(D2UnitStrc* pUnit)
     }
     tArgs.nY = nY;
 
-    sub_00480C10_DispatchUnitEvent(0x19, pUnit, &tArgs, 0);
+    UNITMODE_DispatchUnitCommand(0x19, pUnit, &tArgs, 0);
     D2COMMON_10160_PathUpdateDirection(pUnit->pDynamicPath, 0);
 }
 

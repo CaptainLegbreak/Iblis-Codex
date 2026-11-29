@@ -213,7 +213,7 @@ int __stdcall UNITS_GetPlayerPortalFlags(D2UnitStrc* pUnit);                    
 
 void __stdcall PATH_ClearPathingFlagAndPoints(D2DynamicPathStrc* pDynamicPath);                                             // 0x00648730
 
-void __stdcall PATH_SetTargetUnit(D2DynamicPathStrc* pPath, D2UnitStrc* pTargetUnit);                       // 0x00648B90
+void __stdcall PATH_SetPathTarget(D2DynamicPathStrc* pPath, D2UnitStrc* pTargetUnit);                       // 0x00648B90
 
 void __stdcall SKILLS_SetFlags(D2SkillStrc* pSkill, int nValue);                                            // 0x00644660
 
@@ -1970,7 +1970,7 @@ static int PLAYER_CmdLeftSkillMove(D2PlayerCmdStrc* pCmd)
         D2UnitStrc* pCurrent = CUNIT_GetPathTargetUnit(pCmd->pPlayer);
         if (pCmd->pTarget != pCurrent || bChanged)
         {
-            PATH_SetTargetUnit(pPath, pCmd->pTarget);
+            PATH_SetPathTarget(pPath, pCmd->pTarget);
             pCmd->dwFlags |= 0x80;
             PLAYER_ExecuteCommand(pCmd);
             return 1;

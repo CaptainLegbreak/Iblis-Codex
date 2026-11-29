@@ -84,7 +84,7 @@ extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 
 
 D2GfxLightStrc* __fastcall DLIGHTMAP_MakeLightEntry(D2UnitStrc* pUnit, int nArg1, int nArg2, int nArg3, int nArg4, int nArg5, int nArg6); // 0x00474160
 
-void __fastcall sub_00474290(D2GfxLightStrc* pLight, int nRadius); // 0x00474290
+void __fastcall DLIGHTMAP_SetLightSize(D2GfxLightStrc* pLight, int nRadius); // 0x00474290
 
 int __fastcall GFXUTIL_GetOverlayFrameCount(D2UnitStrc* pUnit, D2UnitOverlayStrc* pOverlay); // 0x004DBE20
 
@@ -151,9 +151,9 @@ extern "C" int __stdcall ImmGetConversionStatus(HIMC__* hImc, unsigned long* pCo
 int __fastcall SEED_RollInRange(D2SeedStrc* pSeed, int nOffset, int nRange); // 0x00472280
 
 
-void __fastcall sub_00451E10_RegisterHandlerTable(int hWnd, D2MsgHandlerEntryStrc* pTable, int nCount); // 0x00451E10
+void __fastcall AUTOMAP_UnregisterHandlerTable(int hWnd, D2MsgHandlerEntryStrc* pTable, int nCount); // 0x00451E10
 
-void __stdcall PATH_SetTargetUnit(D2DynamicPathStrc* pPath, D2UnitStrc* pTargetUnit); // 0x00648B90
+void __stdcall PATH_SetPathTarget(D2DynamicPathStrc* pPath, D2UnitStrc* pTargetUnit); // 0x00648B90
 
 extern D2RosterPetStrc* gpRosterPets; // 0x007BB5BC
 
@@ -740,7 +740,7 @@ static int __stdcall GFX_StepAwayFromUnit(D2UnitStrc* pUnit, unsigned char nScal
     }
 
     D2DynamicPathStrc* pPath = pUnit->pDynamicPath;
-    if (COLLISION_CheckMaskWithSize(UNITS_GetRoom(pUnit), nDirX + nUnitX, nDirY + nUnitY, 1, PATH_GetFootprintCollisionMask(pPath)))
+    if (COLLISION_CheckMaskWithSize(UNITS_GetRoom(pUnit), nDirX + nUnitX, nDirY + nUnitY, 1, PATH_GetFootprintCollisionMaskExported(pPath)))
     {
         return 0;
     }
@@ -1203,7 +1203,7 @@ static void sub_0046D660_AiFlagged(D2UnitStrc* pTarget, D2UnitStrc* pUnit)
         return;
     }
 
-    if (!sub_0046C140_CheckMonStats2ModeFlag(!pUnit ? -1 : pUnit->dwClassId, 2))
+    if (!MONSTERUNIQUE_TestMonModeFlag(!pUnit ? -1 : pUnit->dwClassId, 2))
     {
         AI_SetTimer_Inline(pUnit, 20);
         sub_0046CB40_CommandMode7(pUnit);
@@ -2452,10 +2452,10 @@ static unsigned char GFX_GetHealthBarColor(D2UnitStrc* pUnit)
 {
     if (!gbHealthBarColorsInit)
     {
-        gabHealthBarColors[0] = D2Win_10034_MixRGB(0, 0xC0, 0);
-        gabHealthBarColors[1] = D2Win_10034_MixRGB(0xE0, 0xE0, 0);
-        gabHealthBarColors[2] = D2Win_10034_MixRGB(0xE0, 0, 0);
-        gabHealthBarColors[3] = D2Win_10034_MixRGB(0, 0, 0xC0);
+        gabHealthBarColors[0] = PALETTE_FindPaletteIndex(0, 0xC0, 0);
+        gabHealthBarColors[1] = PALETTE_FindPaletteIndex(0xE0, 0xE0, 0);
+        gabHealthBarColors[2] = PALETTE_FindPaletteIndex(0xE0, 0, 0);
+        gabHealthBarColors[3] = PALETTE_FindPaletteIndex(0, 0, 0xC0);
         gbHealthBarColorsInit = 1;
     }
     int nType;
@@ -3481,7 +3481,7 @@ void __fastcall GFX_AddUnitOverlay(D2UnitStrc* pUnit, int nOverlay, int nType, i
     {
         pNew->pLight = DLIGHTMAP_MakeLightEntry(pUnit, 1, pTxt->dwInitRadius, 0xFF, pTxt->nRed, pTxt->nGreen, pTxt->nBlue);
         if (pTxt->dwRadius != pTxt->dwInitRadius)
-            sub_00474290(pNew->pLight, pTxt->dwRadius);
+            DLIGHTMAP_SetLightSize(pNew->pLight, pTxt->dwRadius);
     }
 
     D2UnitGfxDataStrc* pGfx = CUNIT_GetGfxData(pUnit);
@@ -4676,7 +4676,7 @@ void __fastcall GFX_RefreshPathTarget(D2UnitStrc* pUnit)
         D2UnitStrc* pTarget = CUNIT_FindClientUnit(nUnitGUID, nUnitType);
         if (pTarget != PATH_GetTargetUnit(pPath))
         {
-            PATH_SetTargetUnit(pPath, 0);
+            PATH_SetPathTarget(pPath, 0);
         }
     }
 }

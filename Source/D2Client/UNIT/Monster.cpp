@@ -156,7 +156,7 @@ void __stdcall SKILLS_SetFlags(D2SkillStrc* pSkill, int nValue); // 0x00644660
 
 void __stdcall PATH_SetPathingFlag(D2DynamicPathStrc* pPath, int nArg); // 0x00648750
 
-void __stdcall PATH_SetTargetUnit(D2DynamicPathStrc* pPath, D2UnitStrc* pTargetUnit); // 0x00648B90
+void __stdcall PATH_SetPathTarget(D2DynamicPathStrc* pPath, D2UnitStrc* pTargetUnit); // 0x00648B90
 
 void __stdcall PATH_SetDirectionToPoint(D2DynamicPathStrc* pPath, int nX, int nY, int bSetBothDirections); // 0x00649EF0
 
@@ -164,7 +164,7 @@ typedef char I07_check_unit_a[(I07_OFFSET(D2UnitStrc, pSeed) == 0x20 && I07_OFFS
 
 typedef char I07_check_unit_b[(I07_OFFSET(D2UnitStrc, dwFlagEx) == 0xC8 && I07_OFFSET(D2StaticPathStrc, nYPos) == 0x10) ? 1 : -1];
 
-void __stdcall sub_006488A0_SetDirection(D2DynamicPathStrc* pPath, D2DirectionArgStrc tDirection); // 0x006488A0
+void __stdcall PATH_SetDirection(D2DynamicPathStrc* pPath, D2DirectionArgStrc tDirection); // 0x006488A0
 
 extern const int gaBloodOffsetY[]; // 0x006DA5F0
 
@@ -708,7 +708,7 @@ static void MONSTER_HandleMonsterEvent(D2UnitStrc* pUnit, int nEvent)
         tDirection.nDirection = sub_I07_SeedRoll(&pPlayer->pSeed) & 0x3F;
         D2DynamicPathStrc* pPath = pUnit->pDynamicPath;
         D2COMMON_10203_PATH_SetRotateFlag(pPath, 1);
-        sub_006488A0_SetDirection(pPath, tDirection);
+        PATH_SetDirection(pPath, tDirection);
         D2COMMON_10203_PATH_SetRotateFlag(pPath, 0);
         break;
     }
@@ -904,7 +904,7 @@ void __fastcall MONSTER_InitMonster(D2UnitStrc* pUnit, D2RoomStrc* pRoom, int nX
     else if(nClassId==0x160) tDirection.nDirection=0;
     else if(nClassId==0x161) tDirection.nDirection=0x28;
     else if(nClassId==0x165 || nClassId==0x158) tDirection.nDirection=0;
-    sub_006488A0_SetDirection(pPath,tDirection);
+    PATH_SetDirection(pPath,tDirection);
 }
 
 // 0x004AED30
@@ -1492,7 +1492,7 @@ static void MONSTER_HandleAttackEvent(D2UnitStrc* pUnit)
             if (nMonsterId == MONSTER_TRAPPEDSOUL1 || nMonsterId == MONSTER_TRAPPEDSOUL2)
             {
                 UNITMODE_SetUnitMode(pUnit, 8);
-                sub_00624390(pUnit);
+                UNITS_SetAnimStartFrame(pUnit);
                 return;
             }
             break;
@@ -1501,7 +1501,7 @@ static void MONSTER_HandleAttackEvent(D2UnitStrc* pUnit)
             if (nMonsterId == MONSTER_BATDEMON1)
             {
                 UNITMODE_SetUnitMode(pUnit, 0xB);
-                sub_00624390(pUnit);
+                UNITS_SetAnimStartFrame(pUnit);
                 return;
             }
             break;
@@ -1524,7 +1524,7 @@ static void MONSTER_HandleAttackEvent(D2UnitStrc* pUnit)
             if (nMonsterId == MONSTER_TRAPPEDSOUL1 || nMonsterId == MONSTER_TRAPPEDSOUL2)
             {
                 UNITMODE_SetUnitMode(pUnit, 8);
-                sub_00624390(pUnit);
+                UNITS_SetAnimStartFrame(pUnit);
                 return;
             }
             if (nMonsterId == MONSTER_CATAPULT1)
@@ -1553,14 +1553,14 @@ static void MONSTER_HandleAttackEvent(D2UnitStrc* pUnit)
     if (sub_J20_HasUnitFlagBit(pUnit))
     {
         UNITMODE_SetUnitMode(pUnit, 1);
-        sub_00624390(pUnit);
+        UNITS_SetAnimStartFrame(pUnit);
         return;
     }
 
     if (!ITEMS_CheckUnitFlagEx(pUnit, 0x2000))
     {
         UNITMODE_SetUnitMode(pUnit, 1);
-        sub_00624390(pUnit);
+        UNITS_SetAnimStartFrame(pUnit);
     }
 }
 
@@ -2817,7 +2817,7 @@ void __fastcall MONSTER_UpdateMonsterClient(D2UnitStrc* pUnit)
             int nUnitGUID;
             PATH_GetTargetTypeAndGUID(pPath, &nUnitType, &nUnitGUID);
             D2UnitStrc* pTarget = CUNIT_FindClientUnit(nUnitGUID, nUnitType);
-            PATH_SetTargetUnit(pPath, pTarget);
+            PATH_SetPathTarget(pPath, pTarget);
             if (pTarget)
             {
                 D2Common_10213(pUnit);
