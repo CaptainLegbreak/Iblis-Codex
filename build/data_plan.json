@@ -118751,7 +118751,7 @@
      1096,
      "0x0065E070",
      "source",
-     "sub_0065E070_AddStatTriple",
+     "ITEMMODS_AssignStatTriple",
      0,
      "func"
     ],
@@ -118759,7 +118759,7 @@
      1104,
      "0x0065E070",
      "source",
-     "sub_0065E070_AddStatTriple",
+     "ITEMMODS_AssignStatTriple",
      0,
      "func"
     ],

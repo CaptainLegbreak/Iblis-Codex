@@ -736,34 +736,6 @@ static D2StatListStrc* __stdcall ITEMMODS_GetOrCreateStatList(D2UnitStrc* pUnit,
     return hStatsList;
 }
 
-int __fastcall sub_0065E070_AddStatTriple(int nType, D2UnitStrc* pUnit, D2UnitStrc* pItem, const D2PropertyStrc* pProperty, int nStatId, int nApplyType, int nState, int fStatList, D2UnitStrc* pTargetUnit)
-{
-    int nMin = pProperty->nMin;
-    int nMax = pProperty->nMax;
-    int nLayer = pProperty->nLayer;
-    const int nStatId1 = nStatId + 1;
-    const int nStatId2 = nStatId + 2;
-    ITEMMODS_ShiftStatValue(nStatId, &nMin);
-    ITEMMODS_ShiftStatValue(nStatId1, &nMax);
-    ITEMMODS_ShiftStatValue(nStatId2, &nLayer);
-    D2StatListStrc* pStatList = ITEMMODS_GetOrCreateStatList(pUnit, pItem, nState, fStatList);
-    D2_ASSERT(pStatList, 1197);
-    if (nApplyType)
-    {
-        nMin = -STATLIST_GetStatValue(pStatList, nStatId, 0);
-        nMax = -STATLIST_GetStatValue(pStatList, nStatId1, 0);
-        nLayer = -STATLIST_GetStatValue(pStatList, nStatId2, 0);
-    }
-    STATLIST_AddStat(pStatList, nStatId, nMin, 0);
-    STATLIST_AddStat(pStatList, nStatId1, nMax, 0);
-    STATLIST_AddStat(pStatList, nStatId2, nLayer, 0);
-    if (nStatId == 57)
-    {
-        STATLIST_AddStat(pStatList, STAT_POISON_COUNT, 1, 0);
-    }
-    return 1;
-}
-
 static inline int IsStatInRange(int nStatId, int nMin, int nMax)
 {
     if (nStatId < nMin)
