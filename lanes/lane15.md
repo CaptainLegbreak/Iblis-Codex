@@ -13,6 +13,13 @@ own). tools/genheaders.py for the other modules' symbols; every touched unit bui
 tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane15/<topic>, newest main.
 
 ### Ready
+- Sun Nov 29 13:28:36 PST 2026: **lane15/movers-2** (3ce4a2364, VERIFIED tree 92ccdc08f9453db04b2fe8678962bef0decdd1f2, on main 3a330f80f;
+  merge-tree clean on b645aebc3; independent of d2game-movers). Two commits: Fog Src/ErrorManager.cpp drops 5 of its 8
+  copy groups; D2Game PLAYER Player.cpp (8 of 9), PlrMsg.cpp (18 of 27), PlrSave2.cpp (10 of 16) with 48 D2GameFuncs.h lines,
+  exactly 192 names, no new forward declaration. These units move when all their copies go, so each copy was tried on its
+  own unit and kept out only while every function stayed equal. PLAYER_SetSkillHotKey stays private (PlrMsg.cpp's hand
+  argument is int, the definition's unsigned char: lane 12's width row). Game.exe identical. Audit guard vs 3a330f80f: no
+  count rose. Linkdebt: none rising.
 - Sun Nov 29 13:11:03 PST 2026: **lane15/d2game-movers** (c199cdbee, VERIFIED tree 7db248c1081809ccde91e7c7b3250132e21a75b8, on main 3a330f80f;
   merge-tree clean on b645aebc3; independent). Ai/AiThink4.cpp and PLAYER/PlrSave.cpp, which move when all their copies go:
   each copy was tried in file order on its own unit (a new script, scripts/greedy.py in my notes) and kept out only while
@@ -35,7 +42,7 @@ tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane
   headers already declare; no header changes. Game.exe identical. Audit guard: no count rose. Linkdebt: 8,033 -> 8,033.
 ### Claimed
 
-- Sun Nov 29 13:17:14 PST 2026: **lane15/movers-2** (3ce4a2364 on 3a330f80f, full build running): the units that move when all their copies go,
+- Sun Nov 29 13:17:14 PST 2026: **lane15/movers-2** (Ready, 3ce4a2364): the units that move when all their copies go,
   done one copy at a time on the unit itself: Fog Src/ErrorManager.cpp (5 of 8 groups), D2Game PLAYER Player.cpp, PlrMsg.cpp,
   PlrSave2.cpp with 48 D2GameFuncs.h lines (exactly 192 names). Next: D2Common DRLG/OutPlace.cpp the same way; D2Client
   text_0049C9C0.cpp and Unknown_004BBE10.cpp keep every copy (each one alone moves them or fails to build).
