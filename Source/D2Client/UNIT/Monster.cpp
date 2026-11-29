@@ -255,7 +255,7 @@ int __fastcall MONSTER_CheckMonsterFacing(D2UnitStrc*, D2UnitStrc*, int, int); /
 
 int __fastcall GFXUTIL_ForEachUnitInAdjacentRooms(D2UnitStrc*, int, int, int (__fastcall*)(D2UnitStrc*,D2UnitStrc*,int,int)); // 0x0046C570
 
-extern "C" { Unicode gwszNameSeparator[1]; }                                                                // 0x007C0C58
+extern Unicode gwszNameSeparator[2];                                                                // 0x007C0C58
 
 
 extern "C" unsigned short* __fastcall sub_005267E0(unsigned short* pDst, const unsigned short* pSrc);     // 0x005267E0
@@ -341,7 +341,7 @@ static void MONSTER_CastRandomCurse(D2UnitStrc* pUnit); // 0x004AE400
 
 int gpEventUnit; // 0x007C0C5C
 
-int gdwGlobal_007C0E5C; // 0x007C0E5C
+int gnDialogCount; // 0x007C0E5C
 
 void* __cdecl sub_004E03B0(); // 0x004E03B0
 
