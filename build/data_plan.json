@@ -1495,13 +1495,11 @@
    "state": "included"
   },
   "Source/D2Game/UNIT/sunitproxy.cpp": {
-   "bytes": 384,
-   "definitions": 3,
-   "externs": [],
-   "fn_types": {},
-   "include": "gen/data/Source/D2Game/UNIT/sunitproxy.inc",
+   "bytes": 0,
+   "definitions": 0,
    "lang": "cpp",
-   "state": "included"
+   "state": "sourced",
+   "sourced": 3
   },
   "Source/D2Game/GAME/Event.cpp": {
    "bytes": 24,
@@ -1682,13 +1680,11 @@
    "state": "included"
   },
   "Source/D2Game/Unknown_0056B180.cpp": {
-   "bytes": 108,
-   "definitions": 1,
-   "externs": [],
-   "fn_types": {},
-   "include": "gen/data/Source/D2Game/Unknown_0056B180.inc",
+   "bytes": 0,
+   "definitions": 0,
    "lang": "cpp",
-   "state": "included"
+   "state": "sourced",
+   "sourced": 1
   },
   "Source/D2Game/SKILLS/Skills.cpp": {
    "bytes": 1568,
@@ -2356,8 +2352,8 @@
    "state": "included"
   },
   "Source/D2Game/MONSTER/MonsterMode.cpp": {
-   "bytes": 952,
-   "definitions": 10,
+   "bytes": 936,
+   "definitions": 9,
    "externs": [
     "void __fastcall SKILLS_EventCallback_ActiveState(D2GameStrc*, D2UnitStrc*, int, int); // 0x0056D790",
     "void __fastcall SKILLS_EventCallback_PeriodicSkillAura(D2GameStrc*, D2UnitStrc*, int, int); // 0x0056FCB0",
@@ -2388,7 +2384,8 @@
    "fn_types": {},
    "include": "gen/data/Source/D2Game/MONSTER/MonsterMode.inc",
    "lang": "cpp",
-   "state": "included"
+   "state": "included",
+   "sourced": 1
   },
   "Source/D2CMP/SRC/SpriteCache.cpp": {
    "bytes": 0,
@@ -2615,13 +2612,14 @@
    "state": "included"
   },
   "Source/D2Game/SKILLS/SkillNec.cpp": {
-   "bytes": 282,
-   "definitions": 5,
+   "bytes": 182,
+   "definitions": 4,
    "externs": [],
    "fn_types": {},
    "include": "gen/data/Source/D2Game/SKILLS/SkillNec.inc",
    "lang": "cpp",
-   "state": "included"
+   "state": "included",
+   "sourced": 1
   },
   "Source/D2Game/SKILLS/SkillMonst.cpp": {
    "bytes": 324,
@@ -81843,45 +81841,117 @@
    "struct": null,
    "tail": "; // 0x006E21F4",
    "type": "int",
-   "va": "0x006E21F4"
+   "va": "0x006E21F4",
+   "sourced": true
   },
   {
-   "alias": true,
-   "cname": "gData_00731184",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "?gnNpcConfigCount@@3HA",
+   "decorated": null,
    "file": "Source/D2Game/UNIT/sunitproxy.cpp",
-   "form": "bytes",
-   "fwd": "extern \"C\" struct d2data_00731184_t gData_00731184; // 0x00731184",
-   "head": "extern \"C\" struct d2data_00731184_t gData_00731184 = ",
+   "form": "declared",
+   "fwd": null,
+   "head": "extern int gnNpcConfigCount = ",
    "name": "gnNpcConfigCount",
    "pointers": [],
    "region": "data",
    "size": 4,
    "stars": 0,
-   "struct": "#pragma pack(push, 1)\nstruct d2data_00731184_t\n{\n    unsigned char b0[4];\n};\n#pragma pack(pop)",
-   "tail": "; // 0x00731184\n#pragma comment(linker, \"/alternatename:?gnNpcConfigCount@@3HA=_gData_00731184\")",
+   "struct": null,
+   "tail": "; // 0x00731184",
    "type": "int",
-   "va": "0x00731184"
+   "va": "0x00731184",
+   "model": {
+    "k": "prim",
+    "kind": "s",
+    "name": "int",
+    "size": 4
+   },
+   "sourced": true
   },
   {
-   "alias": true,
-   "cname": "gData_00731188",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "?gaNpcConfig@@3PAUD2NpcConfigStrc@@A",
+   "decorated": null,
    "file": "Source/D2Game/UNIT/sunitproxy.cpp",
-   "form": "bytes",
+   "form": "declared",
    "name": "gaNpcConfig",
    "pointers": [],
    "region": "data",
    "size": 344,
    "va": "0x00731188",
-   "fwd": "extern \"C\" struct d2data_00731188_t gData_00731188; // 0x00731188",
-   "struct": "#pragma pack(push, 1)\nstruct d2data_00731188_t\n{\n    unsigned char b0[344];\n};\n#pragma pack(pop)",
-   "head": "extern \"C\" struct d2data_00731188_t gData_00731188 = ",
-   "tail": "; // 0x00731188\n#pragma comment(linker, \"/alternatename:?gaNpcConfig@@3PAUD2NpcConfigStrc@@A=_gData_00731188\")",
+   "fwd": null,
+   "struct": null,
+   "head": "extern D2NpcConfigStrc gaNpcConfig[43] = ",
+   "tail": "; // 0x00731188",
    "type": "D2NpcConfigStrc",
-   "stars": 0
+   "stars": 0,
+   "model": {
+    "k": "arr",
+    "n": 43,
+    "size": 344,
+    "elem": {
+     "k": "struct",
+     "name": "D2NpcConfigStrc",
+     "size": 8,
+     "members": [
+      [
+       "nClassId",
+       0,
+       {
+        "k": "prim",
+        "kind": "s",
+        "name": "int",
+        "size": 4
+       }
+      ],
+      [
+       "bTrader",
+       4,
+       {
+        "k": "prim",
+        "kind": "u",
+        "name": "unsigned char",
+        "size": 1
+       }
+      ],
+      [
+       "nAct",
+       5,
+       {
+        "k": "prim",
+        "kind": "u",
+        "name": "unsigned char",
+        "size": 1
+       }
+      ],
+      [
+       "unknown06",
+       6,
+       {
+        "k": "prim",
+        "kind": "u",
+        "name": "unsigned char",
+        "size": 1
+       }
+      ],
+      [
+       "unknown07",
+       7,
+       {
+        "k": "prim",
+        "kind": "u",
+        "name": "unsigned char",
+        "size": 1
+       }
+      ]
+     ]
+    }
+   },
+   "fill": 43,
+   "sourced": true
   },
   {
    "alias": true,
@@ -85683,20 +85753,35 @@
   },
   {
    "alias": false,
-   "cname": "gData_006E1208",
+   "cname": null,
    "declared": true,
-   "decorated": "?gnPlrSave2ErrorRemap@@3QBHB",
+   "decorated": null,
    "file": "Source/D2Game/Unknown_0056B180.cpp",
-   "form": "bytes",
-   "fwd": "extern \"C\" const struct d2data_006E1208_t gData_006E1208; // 0x006E1208",
-   "head": "extern \"C\" const struct d2data_006E1208_t gData_006E1208 = ",
+   "form": "declared",
+   "fwd": null,
+   "head": "extern const int gnPlrSave2ErrorRemap[27] = ",
    "name": "gnPlrSave2ErrorRemap",
    "pointers": [],
    "region": "rdata",
    "size": 108,
-   "struct": "#pragma pack(push, 1)\nstruct d2data_006E1208_t\n{\n    unsigned char b0[108];\n};\n#pragma pack(pop)",
-   "tail": "; // 0x006E1208\n#pragma comment(linker, \"/alternatename:?gnPlrSave2ErrorRemap@@3QBHB=_gData_006E1208\")",
-   "va": "0x006E1208"
+   "struct": null,
+   "tail": "; // 0x006E1208",
+   "va": "0x006E1208",
+   "type": "int",
+   "stars": 0,
+   "model": {
+    "k": "arr",
+    "n": 27,
+    "size": 108,
+    "elem": {
+     "k": "prim",
+     "kind": "s",
+     "name": "int",
+     "size": 4
+    }
+   },
+   "fill": 27,
+   "sourced": true
   },
   {
    "alias": false,
@@ -96329,24 +96414,36 @@
    "va": "0x006E23D0"
   },
   {
-   "alias": true,
-   "cname": "gData_0073C6D0",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "?gbModeReset@@3PAEA",
+   "decorated": null,
    "file": "Source/D2Game/MONSTER/MonsterMode.cpp",
-   "fill": 76,
-   "form": "bytes",
-   "fwd": "extern \"C\" struct d2data_0073C6D0_t gData_0073C6D0; // 0x0073C6D0",
-   "head": "extern \"C\" struct d2data_0073C6D0_t gData_0073C6D0 = ",
+   "fill": 16,
+   "form": "declared",
+   "fwd": null,
+   "head": "extern unsigned char gbModeReset[16] = ",
    "name": "gbModeReset",
    "pointers": [],
    "region": "data",
    "size": 16,
    "stars": 0,
-   "struct": "#pragma pack(push, 1)\nstruct d2data_0073C6D0_t\n{\n    unsigned char b0[16];\n};\n#pragma pack(pop)",
-   "tail": "; // 0x0073C6D0\n#pragma comment(linker, \"/alternatename:?gbModeReset@@3PAEA=_gData_0073C6D0\")",
+   "struct": null,
+   "tail": "; // 0x0073C6D0",
    "type": "unsigned char",
-   "va": "0x0073C6D0"
+   "va": "0x0073C6D0",
+   "model": {
+    "k": "arr",
+    "n": 16,
+    "size": 16,
+    "elem": {
+     "k": "prim",
+     "kind": "u",
+     "name": "unsigned char",
+     "size": 1
+    }
+   },
+   "sourced": true
   },
   {
    "alias": false,
@@ -101492,20 +101589,126 @@
   },
   {
    "alias": false,
-   "cname": "gData_00741940",
+   "cname": null,
    "declared": true,
-   "decorated": "?gaNecroSkeletonComponents@@3QBUD2NecroSkeletonComponentStrc@@B",
+   "decorated": null,
    "file": "Source/D2Game/SKILLS/SkillNec.cpp",
-   "form": "bytes",
-   "fwd": "extern \"C\" struct d2data_00741940_t gData_00741940; // 0x00741940",
-   "head": "extern \"C\" struct d2data_00741940_t gData_00741940 = ",
+   "form": "declared",
+   "fwd": null,
+   "head": "extern D2NecroSkeletonComponentStrc gaNecroSkeletonComponents[11] = ",
    "name": "gaNecroSkeletonComponents",
    "pointers": [],
    "region": "data",
-   "size": 100,
-   "struct": "#pragma pack(push, 1)\nstruct d2data_00741940_t\n{\n    unsigned char b0[100];\n};\n#pragma pack(pop)",
-   "tail": "; // 0x00741940\n#pragma comment(linker, \"/alternatename:?gaNecroSkeletonComponents@@3QBUD2NecroSkeletonComponentStrc@@B=_gData_00741940\")",
-   "va": "0x00741940"
+   "size": 99,
+   "struct": null,
+   "tail": "; // 0x00741940",
+   "va": "0x00741940",
+   "type": "D2NecroSkeletonComponentStrc",
+   "stars": 0,
+   "model": {
+    "k": "arr",
+    "n": 11,
+    "size": 99,
+    "elem": {
+     "k": "struct",
+     "name": "D2NecroSkeletonComponentStrc",
+     "size": 9,
+     "members": [
+      [
+       "nHead",
+       0,
+       {
+        "k": "prim",
+        "kind": "u",
+        "name": "unsigned char",
+        "size": 1
+       }
+      ],
+      [
+       "nShield",
+       1,
+       {
+        "k": "prim",
+        "kind": "u",
+        "name": "unsigned char",
+        "size": 1
+       }
+      ],
+      [
+       "nTorso",
+       2,
+       {
+        "k": "prim",
+        "kind": "u",
+        "name": "unsigned char",
+        "size": 1
+       }
+      ],
+      [
+       "nSpecial1",
+       3,
+       {
+        "k": "prim",
+        "kind": "u",
+        "name": "unsigned char",
+        "size": 1
+       }
+      ],
+      [
+       "nSpecial2",
+       4,
+       {
+        "k": "prim",
+        "kind": "u",
+        "name": "unsigned char",
+        "size": 1
+       }
+      ],
+      [
+       "nLegs",
+       5,
+       {
+        "k": "prim",
+        "kind": "u",
+        "name": "unsigned char",
+        "size": 1
+       }
+      ],
+      [
+       "nRightArm",
+       6,
+       {
+        "k": "prim",
+        "kind": "u",
+        "name": "unsigned char",
+        "size": 1
+       }
+      ],
+      [
+       "nLeftArm",
+       7,
+       {
+        "k": "prim",
+        "kind": "u",
+        "name": "unsigned char",
+        "size": 1
+       }
+      ],
+      [
+       "nRightHand",
+       8,
+       {
+        "k": "prim",
+        "kind": "u",
+        "name": "unsigned char",
+        "size": 1
+       }
+      ]
+     ]
+    }
+   },
+   "fill": 11,
+   "sourced": true
   },
   {
    "alias": false,

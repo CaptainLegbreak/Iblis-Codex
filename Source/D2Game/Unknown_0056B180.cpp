@@ -40,7 +40,10 @@ enum
 };
 
 extern unsigned int gdwBitMasks[]; // 0x006CE268
-#include "gen/data/Source/D2Game/Unknown_0056B180.inc"
+extern const int gnPlrSave2ErrorRemap[27] = { // 0x006E1208
+    0, 14, 9, 14, 9, 14, 14, 1, 24, 23, 21, 20, 19, 17, 18, 2,
+    3, 11, 4, 5, 7, 8, 10, 10, 14, 26, 25
+};
 struct D2SkillStrc;
 struct D2UnitStrc;
 
