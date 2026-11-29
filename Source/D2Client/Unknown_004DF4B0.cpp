@@ -22,6 +22,9 @@
 #include "D2DrlgMaps.h"
 #include "D2ClientView.h"
 #include "D2ClientWardenModule.h"
+#include "FogApi.h"
+#include "D2GfxApi.h"
+#include "D2WardenRC4.h"
 
 int __cdecl UI_GetPanelSlideMode(); // 0x0045AE90
 
@@ -50,7 +53,6 @@ extern int gnAmbientTick; // 0x007C8C98
 void __fastcall SOUNDINST_StopSound(int nHandle); // 0x004BA840
 
 
-extern "C" __declspec(dllimport) int __stdcall VirtualFree(void* pAddress, unsigned int nSize, unsigned int nFreeType); // 0x006CC220
 
 
 
@@ -74,6 +76,216 @@ void __fastcall SKILLS_SetInfernoFrames(D2SkillsTxt* pSkillsTxtRecord, D2UnitStr
 extern const int gaMissileVelocityPair[]; // 0x006DBAA0
 
 extern const int gaMissileVelocityCharged[]; // 0x006DBB38
+
+#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
+
+#define SKILLS_GetSkillsTxtRecord_E1120(nSkillId) \
+    ((nSkillId) >= 0 && (nSkillId) < sgptDataTables->nSkillsTxtRecordCount ? &sgptDataTables->pSkillsTxt[nSkillId] : 0)
+
+#define D2_MAX(a, b) ((a) > (b) ? (a) : (b))
+
+#define D2_MIN(a, b) ((a) < (b) ? (a) : (b))
+
+int __cdecl DLIGHTMAP_GetRenderMode(); // 0x00477730
+int __fastcall CLIENTS_GetUnitX(D2UnitStrc* pUnit); // 0x0045ADF0
+int __fastcall CLIENTS_GetUnitY(D2UnitStrc* pUnit); // 0x0045AE20
+
+extern "C" const char gszEmptyAssertText; // 0x006CC837
+
+
+
+extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
+
+
+extern D2LightOffsetsStrc gaLightOffsetsA[]; // 0x0072ABC8
+
+extern D2LightOffsetsStrc gaLightOffsetsB[]; // 0x0072A9E8
+
+
+
+extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(); // 0x006CC260
+
+
+
+extern "C" __declspec(dllimport) void* __stdcall VirtualAlloc(void* pAddress, unsigned long nSize, unsigned long nType, unsigned long nProtect); // 0x006CC21C
+
+extern "C" __declspec(dllimport) int __stdcall VirtualFree(void* pAddress, unsigned long nSize, unsigned long nFreeType); // 0x006CC220
+
+extern "C" __declspec(dllimport) int __stdcall VirtualProtect(void* pAddress, unsigned long nSize, unsigned long nNewProtect, unsigned long* pOldProtect); // 0x006CC360
+
+extern "C" __declspec(dllimport) void* __stdcall LoadLibraryA(const char* szLibFileName); // 0x006CC144
+
+extern "C" __declspec(dllimport) void* __stdcall GetProcAddress(void* hModule, const char* szProcName); // 0x006CC148
+
+extern "C" __declspec(dllimport) int __stdcall FlushInstructionCache(void* hProcess, const void* pBaseAddress, unsigned long nSize); // 0x006CC35C
+
+extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, size_t nSize); // 0x006829C0
+
+extern const unsigned char gaDirection64To4[64]; // 0x006DBA60
+
+extern const unsigned char gaDirection4[4]; // 0x006DBA58
+
+
+
+
+// build: symbol ?WALL2_GetLightOffsets@* 0x004DEDB0
+static inline D2LightOffsetsStrc* __stdcall WALL2_GetLightOffsets(D2TileLibraryEntryStrc* pTile, unsigned int* pCount, int bAlternate)
+{
+// build: symbol ?gaLightSampleCounts@* 0x006DB9D8
+    *pCount = gaLightSampleCounts[pTile->nLightDirection];
+    if (bAlternate)
+        return &gaLightOffsetsA[pTile->nLightDirection];
+    return &gaLightOffsetsB[pTile->nLightDirection];
+}
+
+
+
+
+
+
+
+
+
+
+
+static inline int CLT_Abs(int nValue)
+{
+    return nValue < 0 ? -nValue : nValue;
+}
+
+
+
+
+
+
+
+static inline D2MissilesTxt* sub_004E1400_GetMissilesTxtRecordFromUnit(D2UnitStrc* pMissile)
+{
+    if (pMissile)
+    {
+        const int nMissileId = pMissile->dwClassId;
+        if (nMissileId >= 0 && nMissileId < sgptDataTables->nMissilesTxtRecordCount)
+        {
+            return &sgptDataTables->pMissilesTxt[nMissileId];
+        }
+    }
+
+    return 0;
+}
+
+// 0x004DF1C0
+void __fastcall WALL2_UpdateFadingTileLights(D2ViewStrc* pCtx)
+{
+    int nCount = pCtx->tGrid.nSize * pCtx->tGrid.nSize;
+    D2ViewCellStrc* pEntry = pCtx->tGrid.pCells;
+    while (nCount--)
+    {
+        if (pEntry->pWallList)
+        {
+// build: symbol ?UI_GetPanelSlideMode@* 0x0045AE90
+            const int nScreenPanels = UI_GetPanelSlideMode();
+            const int bPerspective = sub_004F51D0_IsPerspective();
+            const int nLightDetail = DLIGHTMAP_GetRenderMode();
+            const unsigned int nTick = GetTickCount();
+            const int bFade = nLightDetail >= 4;
+            for (D2ViewNodeStrc* pNode = pEntry->pWallList; pNode; pNode = pNode->pNext)
+            {
+                D2DrlgTileDataStrc* pTileData = pNode->pTileData;
+                D2_ASSERT(pTileData->nTileType != 15, 0xF9);
+
+                const unsigned int dwLightFlags = pTileData->dwPopFlags;
+                if (dwLightFlags & 2)
+                {
+                    if (bFade)
+                    {
+                        if (nTick < pTileData->nPopTick)
+                        {
+                            pTileData->nRed = pTileData->nGreen + (pTileData->nBlue - pTileData->nGreen) * (int)(nTick - pTileData->nPopTick + 500) / 500;
+                        }
+                        else
+                        {
+                            unsigned char* pAlpha = &pTileData->nRed;
+                            *pAlpha = pTileData->nBlue;
+                            pTileData->dwPopFlags = dwLightFlags & ~2;
+                        }
+                    }
+                    else
+                    {
+                        unsigned char* pAlpha = &pTileData->nRed;
+                        *pAlpha = pTileData->nBlue;
+                        pTileData->dwPopFlags = dwLightFlags & ~2;
+                    }
+
+                    if (!pTileData->nRed)
+                        pTileData->dwFlags |= 0x400;
+                    else
+                        pTileData->dwFlags &= ~0x400;
+                }
+
+                if ((pTileData->dwPopFlags & 4) && nTick >= pTileData->nPopTick)
+                {
+                    pTileData->dwPopFlags &= ~4;
+                    pTileData->dwFlags |= 8;
+                }
+
+                if (pTileData->dwFlags & 0x408)
+                    continue;
+
+                if (!(pTileData->dwFlags & 0x1C000))
+                    continue;
+
+                unsigned int nLights;
+                D2LightOffsetsStrc* pOffsets = WALL2_GetLightOffsets(pTileData->pTile, &nLights, pTileData->dwPopFlags & 1);
+                D2GfxLightStrc tLight;
+                for (unsigned int i = 0; i < nLights; ++i)
+                {
+                    unsigned char nValue0;
+                    unsigned char nValue1;
+                    unsigned char nValue2;
+                    unsigned char nValue3;
+                    SCMD_ReadGridCell(pNode->nX + 8 * pOffsets->aOffset[i].nX, pNode->nY + 8 * pOffsets->aOffset[i].nY, &nValue0, &nValue1, &nValue2, &nValue3);
+                    nValue0 = nValue0 > 0 ? nValue0 : 0;
+                    tLight.aColor[i] = (nValue3 << 24) | (nValue2 << 16) | (nValue1 << 8) | nValue0;
+                }
+
+                const unsigned char nAlpha = pTileData->nRed;
+                int nX;
+                int nY;
+                if (bPerspective)
+                {
+                    nX = pNode->nX;
+                    nY = pNode->nY;
+                }
+                else
+                {
+                    nX = pCtx->tViewRect.left - pCtx->nPosX + pTileData->nWidth;
+                    nY = pTileData->nHeight - pCtx->nPosY + pCtx->tViewRect.top;
+                }
+
+                int bDrawn;
+                if (nAlpha != 0xFF)
+                    bDrawn = TILE_TileDrawTrans(pTileData->pTile, nX, nY, &tLight, nScreenPanels, nAlpha);
+                else
+                    bDrawn = TILE_TileDrawLit(pTileData->pTile, nX, nY, &tLight, nScreenPanels);
+
+                if (bDrawn)
+                    pTileData->dwFlags |= 0x20000;
+            }
+        }
+
+        for (D2ViewNodeStrc* pUnitNode = pEntry->pUnitList; pUnitNode; pUnitNode = pUnitNode->pNext)
+        {
+            unsigned char nValue0;
+            unsigned char nValue1;
+            unsigned char nValue2;
+            unsigned char nValue3;
+            SCMD_ReadGridCell(pUnitNode->nX, pUnitNode->nY, &nValue0, &nValue1, &nValue2, &nValue3);
+            sub_004DC7B0(pUnitNode->pUnit, (nValue3 << 24) | (nValue2 << 16) | (nValue1 << 8) | nValue0, 0);
+        }
+
+        ++pEntry;
+    }
+}
 
 // 0x004DF4B0
 static inline void SKILLS_DrawCellNode(D2ViewStrc* pView, D2ViewNodeStrc* pNode, int nArg)
@@ -205,6 +417,143 @@ WardenModule::~WardenModule()
     dwImageSize = 0;
 }
 
+// 0x004E0730
+bool WardenModule::sub_004E0730_Load(void* pData, int nSize)
+{
+    int bFailed = 1;
+    __try
+    {
+        WardenRawModuleStrc* pRaw = (WardenRawModuleStrc*)pData;
+        dwImageSize = pRaw->tHeader.dwImageSize;
+        pImage = VirtualAlloc(0, dwImageSize, 0x1000, 4);
+        if (!pImage)
+        {
+            __leave;
+        }
+
+        *(WardenHeaderStrc*)pImage = pRaw->tHeader;
+
+        unsigned char* pChunk = (unsigned char*)&pRaw->aSections[((WardenHeaderStrc*)pImage)->nSections];
+        unsigned char* pDest = (unsigned char*)pImage + pRaw->aSections[0].dwRva;
+        unsigned char* pEnd = (unsigned char*)pImage + ((WardenHeaderStrc*)pImage)->dwImageSize;
+        bool bCopy = true;
+        while (pDest < pEnd)
+        {
+            unsigned short nLength = *(unsigned short*)pChunk;
+            pChunk += 2;
+            if (bCopy)
+            {
+                memcpy(pDest, pChunk, nLength);
+                pChunk += nLength;
+            }
+            pDest += nLength;
+            if (pDest >= pEnd)
+            {
+                break;
+            }
+            bCopy = !bCopy;
+        }
+
+        unsigned char* pReloc = (unsigned char*)pImage + ((WardenHeaderStrc*)pImage)->dwRelocOffset;
+        unsigned int nOffset = 0;
+        for (unsigned int i = 0; i < ((WardenHeaderStrc*)pImage)->nRelocCount; ++i)
+        {
+            if (pReloc[0] & 0x80)
+            {
+                nOffset = (((((pReloc[0] & 0x7F) << 8) + pReloc[1]) << 8) + pReloc[2] << 8) + pReloc[3];
+                pReloc += 4;
+            }
+            else
+            {
+                nOffset += (pReloc[0] << 8) + pReloc[1];
+                pReloc += 2;
+            }
+            *(unsigned int*)((unsigned char*)pImage + nOffset) += (unsigned int)pImage;
+        }
+
+        WardenImportStrc* pImports = (WardenImportStrc*)((unsigned char*)pImage + ((WardenHeaderStrc*)pImage)->dwImportOffset);
+        for (unsigned int j = 0; j < ((WardenHeaderStrc*)pImage)->nImportCount; ++j)
+        {
+            const char* const szLibrary = (const char*)pImage + pImports[j].dwNameOffset;
+            void* hLibrary = LoadLibraryA(szLibrary);
+            if (!hLibrary)
+            {
+                __leave;
+            }
+            for (unsigned int* pThunk = (unsigned int*)((unsigned char*)pImage + pImports[j].dwThunkOffset); *pThunk; ++pThunk)
+            {
+                if (*pThunk & 0x80000000)
+                {
+                    *pThunk = (unsigned int)GetProcAddress(hLibrary, (const char*)(*pThunk & 0x7FFFFFFF));
+                }
+                else
+                {
+                    *pThunk = (unsigned int)GetProcAddress(hLibrary, (const char*)pImage + *pThunk);
+                }
+            }
+            ++nImports;
+        }
+
+        for (unsigned int k = 0; k < ((WardenHeaderStrc*)pImage)->nSections; ++k)
+        {
+            WardenSectionStrc* pSection = &pRaw->aSections[k];
+            void* pAddress = (unsigned char*)pImage + pSection->dwRva;
+            unsigned long nLength = pSection->dwSize;
+            unsigned long dwOldProtect;
+            VirtualProtect(pAddress, nLength, pSection->dwProtect, &dwOldProtect);
+            if (pSection->dwProtect & 0xF0)
+            {
+                FlushInstructionCache(GetCurrentProcess(), pAddress, nLength);
+            }
+        }
+
+        if (((WardenHeaderStrc*)pImage)->dwRelocOffset < ((WardenHeaderStrc*)pImage)->dwImageSize)
+        {
+            const unsigned int nRelocStart = ((WardenHeaderStrc*)pImage)->dwRelocOffset;
+            const unsigned int nPage = (nRelocStart + 0xFFF) & 0xFFFFF000;
+            if (nPage >= nRelocStart && nPage < ((WardenHeaderStrc*)pImage)->dwImageSize)
+            {
+                VirtualFree((unsigned char*)pImage + nPage, ((WardenHeaderStrc*)pImage)->dwImageSize - nPage, 0x4000);
+            }
+        }
+        bFailed = 0;
+    }
+    __except (1)
+    {
+    }
+
+    if (bFailed)
+    {
+        this->~WardenModule();
+    }
+    return !bFailed;
+}
+
+// 0x004E09B0
+void D2RC4Strc::sub_004E09B0_Init(const unsigned char* pKey, unsigned int nKeySize)
+{
+    for (unsigned int n = 0; n < 0x100; ++n)
+    {
+        S[n] = (unsigned char)n;
+    }
+    i = 0;
+    j = 0;
+    unsigned char k = 0;
+    unsigned char b = 0;
+    unsigned int n = 0;
+    do
+    {
+        b += pKey[k] + S[n];
+        unsigned char* pA = &S[n];
+        unsigned char* pB = &S[b];
+        unsigned char t = *pA;
+        *pA = *pB;
+        *pB = t;
+        k = (unsigned char)((k + 1) % nKeySize);
+        ++n;
+    } while (n < 0x100);
+}
+
 // 0x004E0A30
 int __fastcall SKILLS_CltDoClearSeqSpeed(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
 {
@@ -269,32 +618,115 @@ static inline int CLIENTS_GetUnitYInline(D2UnitStrc* pUnit)
     return pUnit->pDynamicPath ? PATH_GetYPosition(pUnit->pDynamicPath) : 0;
 }
 
-static int __stdcall sub_004E1400_SetMissileFrames(D2UnitStrc* pUnit, int nSkillLevel, D2UnitStrc* pMissile, int nSkillId)
+// 0x004E1120
+int __fastcall SKILLS_CltCreateTargetMissile(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
 {
-    D2SkillsTxt* pSkillsTxt = SKILLS_GetSkillsTxtRecord(nSkillId);
+    D2SkillsTxt* pSkillsTxt = SKILLS_GetSkillsTxtRecord_E1120(nSkillId);
     if (!pSkillsTxt)
     {
         return 0;
     }
 
-    D2MissilesTxt* pMissilesTxt = pMissile ? DATATBLS_GetMissilesTxtRecord(pMissile->dwClassId) : 0;
-    if (!pMissilesTxt)
+    const int nMissile = pSkillsTxt->wCltMissileA;
+    if (nMissile < 0 || nMissile >= sgptDataTables->nMissilesTxtRecordCount)
     {
         return 0;
     }
 
-    int nFrames = SKILLS_EvaluateSkillFormula(pUnit, pSkillsTxt->dwCalc[0], nSkillId, nSkillLevel);
-    if (nFrames <= 0)
+    if (pUnit)
     {
-        nFrames = pMissilesTxt->dwParam[1] + nSkillLevel - 1;
+        pUnit->dwFlags |= 0x40;
     }
 
-    nFrames = nFrames > 1 ? (nFrames < 0xFF ? nFrames : 0xFF) : 1;
+    D2UnitStrc* pTarget = CUNIT_GetPathTargetUnit(pUnit);
+    if (!pTarget)
+    {
+        return 0;
+    }
 
-    PATH_SetNewDistance(pMissile->pDynamicPath, nFrames);
-    UNITS_SetAnimationSpeed(pMissile, (pMissilesTxt->nAnimLen << 8) / nFrames);
-    MISSILE_SetTotalFrames(pMissile, nFrames);
-    MISSILE_SetCurrentFrame(pMissile, nFrames);
+    const int nTargetX = CLIENTS_GetUnitX(pTarget);
+    const int nTargetY = CLIENTS_GetUnitY(pTarget);
+    const int nX = CLIENTS_GetUnitX(pUnit);
+    const int nY = CLIENTS_GetUnitY(pUnit);
+    int nEndX = nTargetX;
+    int nEndY = nTargetY;
+    int nSteps = 4;
+    if (CLT_Abs(nTargetX - nX) < CLT_Abs(nTargetY - nY))
+    {
+        nEndX = nX;
+        do
+        {
+            if (nEndX > nTargetX)
+            {
+                --nEndX;
+            }
+            else if (nEndX < nTargetX)
+            {
+                ++nEndX;
+            }
+        }
+        while (--nSteps > 0);
+    }
+    else
+    {
+        nEndY = nY;
+        do
+        {
+            if (nEndY > nTargetY)
+            {
+                --nEndY;
+            }
+            else if (nEndY < nTargetY)
+            {
+                ++nEndY;
+            }
+        }
+        while (--nSteps > 0);
+    }
+
+    D2MissileStrc tMissile;
+    memset(&tMissile, 0, sizeof(tMissile));
+    tMissile.dwFlags = 3;
+    tMissile.pOwner = pUnit;
+    tMissile.nTargetX = nEndX - nX;
+    tMissile.nTargetY = nEndY - nY;
+    tMissile.nX = nX + tMissile.nTargetX / 6 - 1;
+    tMissile.nY = nY + tMissile.nTargetY / 6 - 1;
+    tMissile.nSkill = nSkillId;
+    tMissile.nSkillLevel = nSkillLevel;
+    tMissile.nMissile = nMissile;
+    PATH_SetDirection(pUnit->pDynamicPath, gaDirection4[gaDirection64To4[UNITS_GetDirectionToCoords(pUnit, nEndX, nEndY) & 0x3F] & 3]);
+    MISSILE_CreateClientMissile(&tMissile);
+    return 1;
+}
+
+// 0x004E1400
+static int __stdcall SKILLS_UpdateInfernoAnimation(D2UnitStrc* pUnit, D2UnitStrc* pMissile, int nSkillId, int nSkillLevel)
+{
+    D2SkillsTxt* pSkillsTxtRecord = SKILLS_GetSkillsTxtRecord(nSkillId);
+    if (!pSkillsTxtRecord)
+    {
+        return 0;
+    }
+
+    D2MissilesTxt* pMissilesTxtRecord = sub_004E1400_GetMissilesTxtRecordFromUnit(pMissile);
+    if (!pMissilesTxtRecord)
+    {
+        return 0;
+    }
+
+    int nFrame = SKILLS_EvaluateSkillFormula(pUnit, pSkillsTxtRecord->dwCalc[0], nSkillId, nSkillLevel);
+    if (nFrame <= 0)
+    {
+        nFrame = pMissilesTxtRecord->dwParam[1] + nSkillLevel - 1;
+    }
+
+    nFrame = D2_MIN(D2_MAX(nFrame, 1), 255);
+
+    PATH_SetNewDistance(pMissile->pDynamicPath, nFrame);
+    UNITS_SetAnimationSpeed(pMissile, (pMissilesTxtRecord->nAnimLen << 8) / nFrame);
+    MISSILE_SetTotalFrames(pMissile, nFrame);
+    MISSILE_SetCurrentFrame(pMissile, nFrame);
     return 1;
 }
 
@@ -331,7 +763,7 @@ static D2UnitStrc* __stdcall SKILLS_CltCreateSkillMissile(const int* pVelocityTa
         return 0;
     }
 
-    sub_004E1400_SetMissileFrames(pUnit, nSkillLevel, pMissile, nSkillId);
+    SKILLS_UpdateInfernoAnimation(pUnit, pMissile, nSkillId, nSkillLevel);
     return pMissile;
 }
 
@@ -430,8 +862,6 @@ static inline D2MonStats2Txt* UNITS_GetMonStats2TxtRecordFromMonsterId_J03(int n
     return 0;
 }
 
-int __fastcall CLIENTS_GetUnitX(D2UnitStrc* pUnit); // 0x0045ADF0
-int __fastcall CLIENTS_GetUnitY(D2UnitStrc* pUnit); // 0x0045AE20
 extern const int gaSkillRingOffsetX[16]; // 0x006DBAF8
 extern const int gaSkillRingOffsetY[16]; // 0x006DBAB8
 

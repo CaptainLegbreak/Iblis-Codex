@@ -28546,36 +28546,13 @@
    ]
   },
   {
-   "file": "Source/D2Client/Unknown_004DF1C0.cpp",
+   "file": "Source/D2Client/Unknown_004DF4B0.cpp",
    "rank": 0,
    "functions": [
     {
      "va": "0x004DF1C0",
      "length": 699
     },
-    {
-     "va": "0x004E0730",
-     "length": 640
-    },
-    {
-     "va": "0x004E09B0",
-     "length": 117,
-     "name": "?sub_004E09B0_Init@D2RC4Strc@@QAEXPBEI@Z"
-    },
-    {
-     "va": "0x004E1120",
-     "length": 428
-    },
-    {
-     "va": "0x004E1400",
-     "length": 204
-    }
-   ]
-  },
-  {
-   "file": "Source/D2Client/Unknown_004DF4B0.cpp",
-   "rank": 0,
-   "functions": [
     {
      "va": "0x004DF4B0",
      "length": 85,
@@ -28592,9 +28569,26 @@
      "name": "??1WardenModule@@QAE@XZ"
     },
     {
+     "va": "0x004E0730",
+     "length": 640
+    },
+    {
+     "va": "0x004E09B0",
+     "length": 117,
+     "name": "?sub_004E09B0_Init@D2RC4Strc@@QAEXPBEI@Z"
+    },
+    {
      "va": "0x004E0A30",
      "length": 15,
      "name": "?SKILLS_CltDoClearSeqSpeed@@YIHPAUD2UnitStrc@@HH@Z"
+    },
+    {
+     "va": "0x004E1120",
+     "length": 428
+    },
+    {
+     "va": "0x004E1400",
+     "length": 204
     },
     {
      "va": "0x004E14D0",
