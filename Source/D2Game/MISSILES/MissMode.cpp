@@ -4181,21 +4181,6 @@ static void __fastcall MISSMODE_ApplyDamageFlagsAndTargetAc(D2GameStrc* pGame, D
     }
 }
 
-static int sub_005ADA80_GetPierceFlags_005B01F0(D2UnitStrc* pMissile)
-{
-    int nResult = 3;
-    D2MissilesTxt* pTxt = pMissile ? SKILLS_GetMissilesTxtRecord_005B01F0(pMissile->dwClassId) : 0;
-    if ((pTxt->nMissileFlags[0] & gdwBitMasks_006CE268[2]))
-    {
-        const int nPierce = STATLIST_UnitGetStatValue(pMissile, STAT_PIERCE_IDX, 0);
-        if (nPierce)
-        {
-            nResult = 2;
-            STATLIST_SetUnitStat(pMissile, STAT_PIERCE_IDX, nPierce - 1, 0);
-        }
-    }
-    return nResult;
-}
 
 // 0x005ADF10
 int __fastcall MISSMODE_SrvDmgHitHandler(D2GameStrc* pGame, D2UnitStrc* pMissile, D2UnitStrc* pUnit, int bForceCollision)
@@ -4356,7 +4341,7 @@ static inline int __fastcall MISSMODE_SrvDmgHitHandler_005B01F0(D2GameStrc* pGam
     if (pOwner && pUnit && (pTxt->nMissileFlags[0] & gdwBitMasks_006CE268[2])
         && (STATLIST_UnitGetStatValue(pOwner, STAT_SKILL_PIERCE, 0) || STATLIST_UnitGetItemStatOrSkillStatValue(pOwner, STAT_ITEM_PIERCE, 0)))
     {
-        nPierceFlags = sub_005ADA80_GetPierceFlags_005B01F0(pMissile);
+        nPierceFlags = MISSMODE_GetPierceFlags(pMissile);
     }
 
     if (pTxt->nCollideKill)
