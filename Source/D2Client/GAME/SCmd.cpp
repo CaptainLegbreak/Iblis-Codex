@@ -90,7 +90,6 @@ struct D2UnitStatPacketStrc;
 
 struct D2PlayerStatPacketStrc;
 
-struct D2UnitStatPacket2Strc;
 
 struct D2Packet18RecordStrc;
 
@@ -199,9 +198,6 @@ struct D2ErrorPacketStrc
     int nCode;
 };
 #pragma pack(pop)
-
-
-
 
 
 
@@ -368,15 +364,6 @@ struct D2PlayerStatPacketStrc
 };
 #pragma pack(pop)
 
-#pragma pack(push, 1)
-struct D2UnitStatPacket2Strc
-{
-    unsigned char nHeader;
-    int nUnitId;
-    unsigned char nStat;
-    int nValue;
-};
-#pragma pack(pop)
 
 
 
@@ -708,7 +695,7 @@ static void __stdcall SCMD_HandleStatChange(int nValue, int nStat, D2UnitStrc* p
 
 void __fastcall SCMD_HandlePlayerStatUpdate(D2PlayerStatPacketStrc* pPacket); // 0x0045D780
 
-void __fastcall SCMD_HandleAttributeUpdate(D2UnitStatPacket2Strc* pPacket); // 0x0045D880
+void __fastcall SCMD_HandleAttributeUpdate(D2GSPacketSrv20Strc* pPacket); // 0x0045D880
 
 void __fastcall SCMD_HandleMercStatUpdate(D2UnitStatPacketStrc* pPacket); // 0x0045D540
 
@@ -1540,10 +1527,10 @@ void __fastcall SCMD_HandlePlayerStatUpdate(D2PlayerStatPacketStrc* pPacket)
 }
 
 // 0x0045D880
-void __fastcall SCMD_HandleAttributeUpdate(D2UnitStatPacket2Strc* pPacket)
+void __fastcall SCMD_HandleAttributeUpdate(D2GSPacketSrv20Strc* pPacket)
 {
     const int nValue = pPacket->nValue;
-    D2UnitStrc* pUnit = CUNIT_FindClientUnit(pPacket->nUnitId, 0);
+    D2UnitStrc* pUnit = CUNIT_FindClientUnit(pPacket->dwUnitGUID, 0);
     if (pUnit)
     {
         const int nStat = pPacket->nStat;
