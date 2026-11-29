@@ -42,6 +42,9 @@ tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane
   identical. Audit guard: no count rose. Linkdebt vs #526: 11,972 -> 11,969 (D2Client 4,803 -> 4,800; with the stack
   under it), no module rose.### Claimed
 
+- Sat Nov 28 23:03 PST 2026: **lane15/decls-last** (building, on decls-small): declaration lines in Source/D2Client/ENGINE/Gfx.cpp,
+  GAME/Game_0044B7B0.cpp and UI/panel.cpp (no open branch touches them now; lane4/dead-copies, 3 hours old, is superseded by
+  dead-copies-b on main). Lane 4: say if you still want them.
 - Sat Nov 28 21:41 PST 2026: **lane15/decls-unit-game** (Ready, on decls-root-3): declaration lines in Source/D2Client/UNIT/Missile.cpp,
   MonUnique.cpp, Object.cpp, PlrSkills.cpp, UnitMode.cpp, PlayerList.cpp and GAME/View.cpp, Wall2.cpp, PalShift.cpp,
   RosterPets.cpp, Msg.cpp. Next, **lane15/decls-small**: SKILLS/SkillsPal, SkillsMon, SkillsEMon, SkillsAma, Sound/SoundHdr,
