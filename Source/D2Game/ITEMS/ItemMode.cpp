@@ -546,11 +546,7 @@ static void __stdcall ITEMMODE_DropBackToGround(int nSoundId, D2UnitStrc* pItem,
 
 struct D2InvRectStrc;
 
-struct BeltRecord;
-
-struct BeltRecord { char unknown00[4]; unsigned char nBoxes; unsigned char reserved5; unsigned short reserved6; D2InvRectStrc boxes[16]; };
-
-extern "C" void __stdcall DATATBLS_GetBeltsTxtRecord(int, int, BeltRecord*); // 0x00660CB0
+void __stdcall DATATBLS_GetBeltsTxtRecord(int nIndex, int bHigherRes, D2BeltsTxt* pRecord); // 0x00660CB0
 
 extern "C" int __stdcall UNITS_GetBeltType(Unit*); // 0x00621ED0
 
@@ -4603,7 +4599,7 @@ void __fastcall ITEMMODE_MoveExcessBeltItems(Game* game, Unit* player, Unit* bel
 {
     void* hInventory = player->inventory;
     D2_ASSERT(hInventory, 0xC0C);
-    BeltRecord record;
+    D2BeltsTxt record;
     if (belt) DATATBLS_GetBeltsTxtRecord(UNITS_GetBeltType(belt), 0, &record);
     else DATATBLS_GetBeltsTxtRecord(2, 0, &record); // 0x00660CB0
     for (int index = 0; index < 16; ++index) {
