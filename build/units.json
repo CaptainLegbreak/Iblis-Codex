@@ -25007,7 +25007,7 @@
     {
      "va": "0x004B97D0",
      "length": 177,
-     "name": "?SOUNDINST_GetSoundOffset@@YGXPAUD2UnitStrc@@HPAUD2SoundVecStrc@@@Z"
+     "name": "?SOUNDINST_GetSoundOffset@@YGXPAUD2UnitStrc@@HPAUD2SoundPosStrc@@@Z"
     },
     {
      "va": "0x004B9890",
@@ -25017,7 +25017,7 @@
     {
      "va": "0x004B98F0",
      "length": 164,
-     "name": "?SOUNDINST_SetSoundPosition@@YAXPAUD2ClientSoundStrc@@PAUD2SoundVecStrc@@@Z"
+     "name": "?SOUNDINST_SetSoundPosition@@YAXPAUD2ClientSoundStrc@@PAUD2SoundPosStrc@@@Z"
     },
     {
      "va": "0x004B99A0",
@@ -28780,7 +28780,7 @@
     {
      "va": "0x004DFB50",
      "length": 207,
-     "name": "?SOUNDINST_GetFreeSlot@@YGPAUD2SlotStrc@@PAUD2SlotObjectStrc@@H@Z"
+     "name": "?SOUNDINST_GetFreeSlot@@YGPAUD2SlotStrc@@PAUD2ClientSoundStrc@@H@Z"
     },
     {
      "va": "0x004DFC20",
