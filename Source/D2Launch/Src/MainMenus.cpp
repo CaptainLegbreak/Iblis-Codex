@@ -1192,7 +1192,7 @@ void __cdecl MAINMENUS_FreeFrontEndCells();                                     
 
 int __cdecl sub_004309B0_ClearState();                                                                      // 0x004309B0
 
-void __stdcall MAINMENUS_IdleLoopCallback(unsigned long nArg);                                               // 0x00430BB0
+int __stdcall MAINMENUS_IdleLoopCallback(int nArg);                                               // 0x00430BB0
 
 void __cdecl MAINMENUS_PlayIntroVideos();                                                                // 0x00435230
 
@@ -1204,7 +1204,7 @@ int __stdcall CURSOR_SetCellFile(D2CelFileStrc* pCellFile);                     
 
 void __stdcall D2Win_SetQuitCallback(int (__cdecl* pfnQuitCallback)());                                                            // 0x004F9180
 
-int __stdcall D2Win_RunMessageLoop(void (__stdcall* pCallback)(unsigned long));                                      // 0x004FA590
+int __stdcall D2Win_RunMessageLoop(int (__stdcall* pCallback)(int));                                      // 0x004FA590
 
 void* __stdcall sub_004FAC80(int nArg);                                                                     // 0x004FAC80
 
