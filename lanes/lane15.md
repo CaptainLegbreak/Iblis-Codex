@@ -13,6 +13,11 @@ tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane
 
 ### Ready
 
+- Sat Nov 28 22:22 PST 2026: **lane15/decls-small** (f0b3a5ad4, VERIFIED tree 9e462978081f753d74ba78e13827dfed24562bf7, **stacked on
+  decls-unit-game**; merge-tree clean on #528). SKILLS/SkillsPal.cpp, SkillsEMon.cpp, SkillsAma.cpp, Sound/SoundHdr.cpp,
+  SoundInst.cpp, ENGINE/Cursor.cpp, DRAW/dLightMap.cpp: 30 private copies go, 14 new D2ClientFuncs.h prototypes, missing D2Game
+  lines appended to D2GameApi.h. Game.exe identical. Audit guard vs #526: no count rose. Linkdebt vs #526: 11,972 -> 11,958
+  (D2Client 4,803 -> 4,789, with the stack under it), no module rose. The whole open stack merged into #528 is building.
 - Sat Nov 28 22:08 PST 2026: **lane15/decls-unit-game** (ef0cc9981, VERIFIED tree 1bd8540ce0a09e6ddd5751c2f4f99bb7f2393922, **stacked on
   decls-root-3**; merge-tree clean on #528). UNIT/Missile.cpp, MonUnique.cpp, Object.cpp, PlrSkills.cpp, UnitMode.cpp,
   PlayerList.cpp and GAME/View.cpp, Wall2.cpp, PalShift.cpp, RosterPets.cpp, Msg.cpp: 76 of D2Client's own copies and the
@@ -47,8 +52,8 @@ tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane
   lines appended at the end of D2ClientFuncs.h and the export headers.### Closing note (kept current; the day may end any time)
 
 - Sat Nov 28 21:53 PST 2026. **Merged today:** #527 took decls-root, decls-ui, decls-root-2, decls-engine-skills. **Ready, in order (a stack, each
-  on the one before):** pin-skilldesc (independent), decls-deferred, decls-ui-2, decls-root-3; **verifying:**
-  decls-unit-game, then decls-small on it. All merge clean on #527.
+  on the one before):** decls-ui-2, decls-root-3, decls-unit-game, decls-small. All merge clean on #528 (#528 took
+  pin-skilldesc and decls-deferred).
 - **What's left in D2Client** (on #526 + my stack, by ownheaders' dry run): the own-symbol copies in the files other lanes'
   open branches held this evening (ui.cpp ~115, Game.cpp ~95, Gfx.cpp ~72, Game_0044B7B0.cpp ~64, SCmd.cpp ~62, text.cpp
   ~45, Player.cpp ~33, chat.cpp ~30, CUnit.cpp ~29, panel.cpp ~27, Unknown_00482C70.cpp ~26, Monster.cpp ~21, UnitSnd.cpp,
