@@ -485,12 +485,7 @@ extern "C" const char gszMonStats2TxtName[]; // 0x006ECE74
 void __fastcall DATATBLS_MonStats2CompositLinker(char* pSrc, void* pRecord, int nOffset, int nPosition, int nTxtRow, int nTxtColumn); // 0x00657010
 
 
-struct D2MonPresetTxt
-{
-    unsigned char nAct;
-    unsigned char nType;
-    unsigned short nPlace;
-};
+#include "D2MonPresetTxt.h"
 
 
 void __fastcall DATATBLS_MonPresetPlaceLinker(char* pSrc, D2MonPresetTxt* pRecord, int nOffset, int nPosition, int nTxtRow, int nTxtColumn); // 0x00659990
@@ -595,11 +590,7 @@ int gnTreasureClassItemTypes; // 0x0096D4B0
 
 struct D2MonItemPercentDataTbl;
 
-struct D2NpcTxt
-{
-    unsigned int dwNpc;
-    char unk[0x4C - 4];
-};
+#include "D2NpcTxt.h"
 
 struct D2MonItemPercentTxt
 {
@@ -3025,7 +3016,7 @@ void __fastcall DATATBLS_MonPresetPlaceLinker(char* pSrc, D2MonPresetTxt* pRecor
     if (pRecord)
     {
         pRecord->nType = 0;
-        pRecord->nPlace = 0;
+        pRecord->wPlace = 0;
 
         if (pSrc && *pSrc)
         {
@@ -3033,7 +3024,7 @@ void __fastcall DATATBLS_MonPresetPlaceLinker(char* pSrc, D2MonPresetTxt* pRecor
             if (nRow >= 0)
             {
                 pRecord->nType = 2;
-                pRecord->nPlace = nRow;
+                pRecord->wPlace = nRow;
                 return;
             }
 
@@ -3041,7 +3032,7 @@ void __fastcall DATATBLS_MonPresetPlaceLinker(char* pSrc, D2MonPresetTxt* pRecor
             if (nRow >= 0)
             {
                 pRecord->nType = 1;
-                pRecord->nPlace = nRow;
+                pRecord->wPlace = nRow;
                 return;
             }
 
@@ -3049,7 +3040,7 @@ void __fastcall DATATBLS_MonPresetPlaceLinker(char* pSrc, D2MonPresetTxt* pRecor
             if (nRow >= 0)
             {
                 pRecord->nType = 0;
-                pRecord->nPlace = nRow;
+                pRecord->wPlace = nRow;
             }
         }
     }

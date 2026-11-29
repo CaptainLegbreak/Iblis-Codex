@@ -184,19 +184,7 @@ struct D2RareAffixTxt
     short wEType[4];
 };
 
-struct D2QualityItemsTxt
-{
-    unsigned char nArmor;
-    unsigned char nWeapon;
-    unsigned char nShield;
-    unsigned char nScepter;
-    unsigned char nWand;
-    unsigned char nStaff;
-    unsigned char nBow;
-    unsigned char nBoots;
-    unsigned char nGloves;
-    unsigned char nBelt;
-};
+#include "D2QualityItemsTxt.h"
 
 struct D2ItemTypeCheckStrc
 {
