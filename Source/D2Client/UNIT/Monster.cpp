@@ -100,9 +100,9 @@ void __stdcall SKILLS_AssignSkill(D2UnitStrc* pUnit, int nSkillId, int nSkillLev
 void __fastcall DLIGHTMAP_ReleaseLight(D2GfxLightStrc* pLight); // 0x004743D0
 
 
-D2GfxLightStrc* __stdcall D2Common_10958(D2UnitStrc* pUnit, void* pValue); // 0x00643A00
+D2GfxLightStrc* __stdcall SKILLS_SwapSkillListLight(D2UnitStrc* pUnit, void* pValue); // 0x00643A00
 
-void __stdcall D2Common_10228(D2UnitStrc* pUnit); // 0x00649F50
+void __stdcall PATH_RemoveCollisionFootprint(D2UnitStrc* pUnit); // 0x00649F50
 
 void __stdcall UNITROOM_RemoveUnitFromRoom(D2UnitStrc* pUnit); // 0x0064C370
 
@@ -158,7 +158,7 @@ void __stdcall PATH_SetPathingFlag(D2DynamicPathStrc* pPath, int nArg); // 0x006
 
 void __stdcall PATH_SetTargetUnit(D2DynamicPathStrc* pPath, D2UnitStrc* pTargetUnit); // 0x00648B90
 
-void __stdcall D2Common_10216(D2DynamicPathStrc* pPath, int nX, int nY, int bSetBothDirections); // 0x00649EF0
+void __stdcall PATH_SetDirectionToPoint(D2DynamicPathStrc* pPath, int nX, int nY, int bSetBothDirections); // 0x00649EF0
 
 typedef char I07_check_unit_a[(I07_OFFSET(D2UnitStrc, pSeed) == 0x20 && I07_OFFSET(D2UnitStrc, pDynamicPath) == 0x2C) ? 1 : -1];
 
@@ -922,7 +922,7 @@ void __fastcall MONSTER_FreeClientUnit(D2UnitStrc* pUnit)
 
     if (gpAct)
     {
-        D2Common_10228(pUnit);
+        PATH_RemoveCollisionFootprint(pUnit);
         UNITROOM_RemoveUnitFromRoom(pUnit);
         CUNIT_FreeLight(pUnit);
     }
@@ -930,7 +930,7 @@ void __fastcall MONSTER_FreeClientUnit(D2UnitStrc* pUnit)
     PATH_FreeDynamicPath(0, pUnit->pDynamicPath);
     pUnit->pDynamicPath = 0;
 
-    D2GfxLightStrc* pResource = D2Common_10958(pUnit, 0);
+    D2GfxLightStrc* pResource = SKILLS_SwapSkillListLight(pUnit, 0);
     if (pResource)
     {
         DLIGHTMAP_ReleaseLight(pResource);
@@ -967,7 +967,7 @@ void __fastcall MONSTER_ChangeMonsterClass(D2UnitStrc* pUnit, int nClassId)
     INVENTORY_FreeInventory(pUnit->pInventory);
     pUnit->pInventory = 0;
     CUNIT_FreeLight(pUnit);
-    D2GfxLightStrc* pLight = D2Common_10958(pUnit, 0);
+    D2GfxLightStrc* pLight = SKILLS_SwapSkillListLight(pUnit, 0);
     if (pLight)
     {
         DLIGHTMAP_ReleaseLight(pLight);
@@ -1194,7 +1194,7 @@ static void MONSTER_HandleSkillEvent(D2UnitStrc* pUnit)
         return;
     }
 
-    const int nMissile = D2Common_11050(pUnit, 1);
+    const int nMissile = MONSTERS_GetModeMissile(pUnit, 1);
     if (nMissile == -1)
     {
         return;
@@ -2087,7 +2087,7 @@ void __fastcall MONSTER_HandleMonsterCommand(int nCommand, D2UnitStrc* pUnit, D2
         PATH_SetType(pPath, 0xB);
         D2COMMON_10190_PATH_SetDistance(pPath, (unsigned char)pCommand->nZero);
         PATH_SetTargetPos(pPath, (unsigned short)pCommand->nX, (unsigned short)pCommand->nY);
-        D2Common_10142(pPath, pUnit, 0);
+        PATH_CalculatePath(pPath, pUnit, 0);
         UNITMODE_SetUnitMode(pUnit, 0xD);
         break;
 
@@ -2841,7 +2841,7 @@ void __fastcall MONSTER_UpdateMonsterClient(D2UnitStrc* pUnit)
         && nClassId != 0x219 && nClassId != 0x21A && nClassId != 0x21B)
     {
         D2UnitStrc* pPlayer = CUNIT_GetPlayerUnit();
-        if (pPlayer && (unsigned int)D2Common_10399(pUnit, pPlayer) < 7)
+        if (pPlayer && (unsigned int)UNITS_GetDistanceToOtherUnit(pUnit, pPlayer) < 7)
         {
             D2SeedStrc* pSeed = &pUnit->pSeed;
             if (pSeed && (int)SEED_RollLimitedRandomNumber(pSeed, 0x64) < 0xA)
@@ -2849,7 +2849,7 @@ void __fastcall MONSTER_UpdateMonsterClient(D2UnitStrc* pUnit)
                 D2DynamicPathStrc* pPath = pUnit->pDynamicPath;
                 if (pPath)
                 {
-                    D2Common_10216(pPath, CLIENTS_GetUnitX(pPlayer), CLIENTS_GetUnitY(pPlayer), 0);
+                    PATH_SetDirectionToPoint(pPath, CLIENTS_GetUnitX(pPlayer), CLIENTS_GetUnitY(pPlayer), 0);
                 }
             }
         }

@@ -2258,7 +2258,7 @@ void __fastcall PLRTRADE_IterateCallback_SendInventoryReset(D2GameStrc* pGame, D
 }
 
 
-void __stdcall sub_0063BE30_Return(D2InventoryStrc* pInventory, int nBodyLoc); // 0x0063BE30
+void __stdcall INVENTORY_OnBodyLocChanged(D2InventoryStrc* pInventory, int nBodyLoc); // 0x0063BE30
 
 // 0x00566CC0
 void __fastcall PLRTRADE_RestoreTradeSnapshot(D2GameStrc* pGame, D2UnitStrc* pPlayer)
@@ -2268,7 +2268,7 @@ void __fastcall PLRTRADE_RestoreTradeSnapshot(D2GameStrc* pGame, D2UnitStrc* pPl
 
     for (int i = 1; i < 13; ++i)
     {
-        sub_0063BE30_Return(pPlayer->pInventory, i);
+        INVENTORY_OnBodyLocChanged(pPlayer->pInventory, i);
     }
 
     D2PlayerTradeStrc* ptTradeRecord = pPlayerData->hTrade;

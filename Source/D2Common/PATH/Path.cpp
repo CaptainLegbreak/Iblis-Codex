@@ -177,7 +177,7 @@ void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char
 
 int __stdcall D2Common_11281_CollisionPatternFromSize(D2UnitStrc* pUnit, int nSize); // 0x00648580
 
-int __stdcall D2Common_10227(D2UnitStrc* pUnit); // 0x00650540
+int __stdcall PATH_IsAtTarget(D2UnitStrc* pUnit); // 0x00650540
 
 extern int gaOffsetForPathType[]; // 0x006EB648
 
@@ -734,7 +734,7 @@ void __stdcall PATH_SetVelocity(D2DynamicPathStrc* pDynamicPath, int nVelocity, 
 }
 
 // 0x00649F50
-inline void __stdcall D2Common_10228(D2UnitStrc* pUnit)
+inline void __stdcall PATH_RemoveCollisionFootprint(D2UnitStrc* pUnit)
 {
     if (pUnit->pDynamicPath)
     {
@@ -1027,7 +1027,7 @@ static unsigned char PATH_AdvanceToDoor(D2PathInfoStrc* pPathInfo)
 }
 
 // 0x00649970
-int __stdcall D2Common_10142(D2DynamicPathStrc* pPath, D2UnitStrc* pUnit, int bAllowInTown)
+int __stdcall PATH_CalculatePath(D2DynamicPathStrc* pPath, D2UnitStrc* pUnit, int bAllowInTown)
 {
     if (!pPath)
     {
@@ -1163,7 +1163,7 @@ int __stdcall D2Common_10142(D2DynamicPathStrc* pPath, D2UnitStrc* pUnit, int bA
 }
 
 // 0x00649CA0
-void __stdcall D2Common_10214(D2UnitStrc* pUnit)
+void __stdcall PATH_RefreshCollisionPattern(D2UnitStrc* pUnit)
 {
     D2DynamicPathStrc* pDynamicPath = pUnit->pDynamicPath;
     if (pDynamicPath)
@@ -1187,7 +1187,7 @@ void __stdcall PATH_SetUnitDeadCollision(D2UnitStrc* pUnit, BOOL bForGameLogic)
     D2DynamicPathStrc* pPath = pUnit->pDynamicPath;
     if (bForGameLogic || pUnit->dwUnitType != UNIT_MONSTER)
     {
-        D2Common_10228(pUnit);
+        PATH_RemoveCollisionFootprint(pUnit);
         COLLISION_SetMaskWithSizeXY(pPath->pRoom, pPath->wPosX, pPath->wPosY, PATH_CORPSE_SIZE, PATH_CORPSE_SIZE, COLLIDE_CORPSE);
     }
     else
@@ -1428,7 +1428,7 @@ unsigned short __stdcall PATH_GetCollidedWithMask(D2DynamicPathStrc* pDynamicPat
 }
 
 // 0x00648EF0
-unsigned short __stdcall D2Common_10202(D2DynamicPathStrc* pDynamicPath)
+unsigned short __stdcall PATH_GetLastCollisionMask(D2DynamicPathStrc* pDynamicPath)
 {
     return pDynamicPath->nCollidedWithMask;
 }
@@ -1763,9 +1763,9 @@ void __stdcall D2Common_10213(D2UnitStrc* pUnit)
         if ((int)ptPath->nStepCounter > 1)
         {
             ptPath->nStepCounter = 0;
-            if (!D2Common_10227(pUnit))
+            if (!PATH_IsAtTarget(pUnit))
             {
-                if (D2Common_10236(pUnit, PATH_GetTargetUnit(pUnit->pDynamicPath) != 0))
+                if (PATH_RestartPathToTarget(pUnit, PATH_GetTargetUnit(pUnit->pDynamicPath) != 0))
                 {
                     UNITS_ChangeAnimMode(pUnit, 2);
                 }
@@ -1872,7 +1872,7 @@ void __stdcall PATH_AllocDynamicPath(D2PoolSystemStrc* pMemPool, D2ActiveRoomStr
 }
 
 // 0x00649EF0
-void __stdcall D2Common_10216(D2DynamicPathStrc* pDynamicPath, int nX, int nY, int bSetBothDirections)
+void __stdcall PATH_SetDirectionToPoint(D2DynamicPathStrc* pDynamicPath, int nX, int nY, int bSetBothDirections)
 {
     if (pDynamicPath)
     {

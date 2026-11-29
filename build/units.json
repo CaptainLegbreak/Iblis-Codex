@@ -52167,7 +52167,7 @@
     {
      "va": "0x005A0180",
      "length": 34,
-     "name": "@MONSTERUNIQUE_CheckMonTypeFlag@8"
+     "name": "?MONSTERUNIQUE_CheckMonTypeFlag@@YIHPAUD2UnitStrc@@H@Z"
     },
     {
      "va": "0x005A01B0",
@@ -61789,7 +61789,7 @@
     {
      "va": "0x00619C40",
      "length": 186,
-     "name": "D2Common_10052"
+     "name": "DUNGEON_GetRoomClientRect"
     },
     {
      "va": "0x00619D00",
@@ -62103,7 +62103,7 @@
     {
      "va": "0x0061AD30",
      "length": 25,
-     "name": "D2Common_10096"
+     "name": "DUNGEON_GetRoomCoordListAtSubtile"
     },
     {
      "va": "0x0061AD50",
@@ -62168,7 +62168,7 @@
     {
      "va": "0x0061B130",
      "length": 49,
-     "name": "D2Common_10095"
+     "name": "DUNGEON_GetCoordListIndex"
     }
    ]
   },
@@ -63383,7 +63383,7 @@
     {
      "va": "0x00623990",
      "length": 380,
-     "name": "D2Common_10434"
+     "name": "UNITS_GetWeaponForSkill"
     },
     {
      "va": "0x00623B10",
@@ -63837,7 +63837,7 @@
     {
      "va": "0x00626070",
      "length": 22,
-     "name": "D2Common_11248"
+     "name": "STATLIST_GetUnitStat"
     },
     {
      "va": "0x00626090",
@@ -65788,7 +65788,7 @@
     {
      "va": "0x0063BE30",
      "length": 3,
-     "name": "sub_0063BE30_Return"
+     "name": "INVENTORY_OnBodyLocChanged"
     },
     {
      "va": "0x0063BE40",
@@ -66161,7 +66161,7 @@
     {
      "va": "0x0063E6B0",
      "length": 205,
-     "name": "?D2Common_11050@@YGHPAUD2UnitStrc@@H@Z"
+     "name": "?MONSTERS_GetModeMissile@@YGHPAUD2UnitStrc@@H@Z"
     }
    ]
   },
@@ -66172,7 +66172,7 @@
     {
      "va": "0x0063E780",
      "length": 17,
-     "name": "D2Common_11052"
+     "name": "INVENTORY_GetSixteenWayDirection"
     },
     {
      "va": "0x0063E7A0",
@@ -66182,7 +66182,7 @@
     {
      "va": "0x0063E7C0",
      "length": 17,
-     "name": "D2Common_11054"
+     "name": "INVENTORY_EightWayToDirection"
     },
     {
      "va": "0x0063E7E0",
@@ -66208,12 +66208,12 @@
     {
      "va": "0x00664860",
      "length": 208,
-     "name": "?D2Common_11069@@YGIPAUD2UnitStrc@@II@Z"
+     "name": "?MONSTERS_GetComponentCode@@YGIPAUD2UnitStrc@@II@Z"
     },
     {
      "va": "0x00664930",
      "length": 125,
-     "name": "D2Common_11070"
+     "name": "MONSTERS_GetComponentChoiceCode"
     }
    ]
   },
@@ -66272,7 +66272,7 @@
     {
      "va": "0x0063EC70",
      "length": 328,
-     "name": "?D2Common_11063@@YGHPAUD2ActiveRoomStrc@@H@Z"
+     "name": "?MONSTERS_GetMonsterIdForLevel@@YGHPAUD2ActiveRoomStrc@@H@Z"
     },
     {
      "va": "0x0063EDC0",
@@ -66779,7 +66779,7 @@
     {
      "va": "0x00641530",
      "length": 416,
-     "name": "?D2Common_10399@@YGHPAUD2UnitStrc@@0@Z"
+     "name": "?UNITS_GetDistanceToOtherUnit@@YGHPAUD2UnitStrc@@0@Z"
     },
     {
      "va": "0x006416D0",
@@ -67216,7 +67216,7 @@
     {
      "va": "0x00643A00",
      "length": 39,
-     "name": "D2Common_10958"
+     "name": "SKILLS_SwapSkillListLight"
     },
     {
      "va": "0x00643A30",
@@ -67517,7 +67517,7 @@
     {
      "va": "0x00645460",
      "length": 92,
-     "name": "D2Common_11016"
+     "name": "SKILLS_GetSkillRange"
     },
     {
      "va": "0x006454C0",
@@ -67532,22 +67532,22 @@
     {
      "va": "0x00645590",
      "length": 71,
-     "name": "?D2COMMON_11018@@YGHPAUD2UnitStrc@@@Z"
+     "name": "?SKILLS_IsSelectableSoftCorpse@@YGHPAUD2UnitStrc@@@Z"
     },
     {
      "va": "0x006455E0",
      "length": 66,
-     "name": "D2COMMON_11019"
+     "name": "SKILLS_IsFindItemCorpse"
     },
     {
      "va": "0x00645630",
      "length": 71,
-     "name": "?D2Common_11020@@YGHPAUD2UnitStrc@@@Z"
+     "name": "?SKILLS_IsSoftCorpse@@YGHPAUD2UnitStrc@@@Z"
     },
     {
      "va": "0x00645680",
      "length": 66,
-     "name": "D2COMMON_11021"
+     "name": "SKILLS_IsUsableCorpse"
     },
     {
      "va": "0x006456D0",
@@ -67572,7 +67572,7 @@
     {
      "va": "0x00645950",
      "length": 158,
-     "name": "D2Common_11026"
+     "name": "SKILLS_TestLineToUnit"
     },
     {
      "va": "0x006459F0",
@@ -67681,7 +67681,7 @@
     {
      "va": "0x00646170",
      "length": 89,
-     "name": "?D2Common_11043@@YGIPAUD2UnitStrc@@@Z"
+     "name": "?SKILLS_GetShapeshiftedAttackRate@@YGIPAUD2UnitStrc@@@Z"
     },
     {
      "va": "0x006461D0",
@@ -67767,7 +67767,7 @@
     {
      "va": "0x00647530",
      "length": 9,
-     "name": "?D2Common_10954@@YGXPAUD2UnitStrc@@HHHHH@Z"
+     "name": "?SKILLS_RefreshChargedSkill@@YGXPAUD2UnitStrc@@HHHHH@Z"
     },
     {
      "va": "0x00647540",
@@ -68215,7 +68215,7 @@
     {
      "va": "0x00648EF0",
      "length": 14,
-     "name": "D2Common_10202"
+     "name": "PATH_GetLastCollisionMask"
     },
     {
      "va": "0x00648F00",
@@ -68339,12 +68339,12 @@
     {
      "va": "0x00649970",
      "length": 802,
-     "name": "?D2Common_10142@@YGHPAUD2DynamicPathStrc@@PAUD2UnitStrc@@H@Z"
+     "name": "?PATH_CalculatePath@@YGHPAUD2DynamicPathStrc@@PAUD2UnitStrc@@H@Z"
     },
     {
      "va": "0x00649CA0",
      "length": 83,
-     "name": "D2Common_10214"
+     "name": "PATH_RefreshCollisionPattern"
     },
     {
      "va": "0x00649D00",
@@ -68358,7 +68358,7 @@
     {
      "va": "0x00649F50",
      "length": 24,
-     "name": "D2Common_10228"
+     "name": "PATH_RemoveCollisionFootprint"
     },
     {
      "va": "0x00649F70",
@@ -69102,7 +69102,7 @@
     {
      "va": "0x00650350",
      "length": 152,
-     "name": "D2Common_10236"
+     "name": "PATH_RestartPathToTarget"
     },
     {
      "va": "0x006503F0",
@@ -69115,7 +69115,7 @@
     {
      "va": "0x00650540",
      "length": 76,
-     "name": "D2Common_10227"
+     "name": "PATH_IsAtTarget"
     },
     {
      "va": "0x00650590",
@@ -69159,17 +69159,17 @@
     {
      "va": "0x00650AA0",
      "length": 316,
-     "name": "?D2Common_10231_Impl@@YGHPAUD2ActiveRoomStrc@@UD2PathPointStrc@@PAUD2DynamicPathStrc@@@Z"
+     "name": "?PATH_ForceTeleportPath@@YGHPAUD2ActiveRoomStrc@@UD2PathPointStrc@@PAUD2DynamicPathStrc@@@Z"
     },
     {
      "va": "0x00650BE0",
      "length": 64,
-     "name": "?D2Common_10229@@YGHPAUD2DynamicPathStrc@@PAUD2UnitStrc@@PAUD2ActiveRoomStrc@@II@Z"
+     "name": "?PATH_PlaceUnitAtDestination@@YGHPAUD2DynamicPathStrc@@PAUD2UnitStrc@@PAUD2ActiveRoomStrc@@II@Z"
     },
     {
      "va": "0x00650C20",
      "length": 55,
-     "name": "?D2Common_10231@@YGHPAUD2DynamicPathStrc@@PAUD2UnitStrc@@PAUD2ActiveRoomStrc@@GG@Z"
+     "name": "?PATH_ForceTeleportUnit@@YGHPAUD2DynamicPathStrc@@PAUD2UnitStrc@@PAUD2ActiveRoomStrc@@GG@Z"
     },
     {
      "va": "0x00650C60",
@@ -69179,7 +69179,7 @@
     {
      "va": "0x00650CA0",
      "length": 195,
-     "name": "?D2Common_10232@@YGHPAUD2DynamicPathStrc@@PAUD2UnitStrc@@PAUD2ActiveRoomStrc@@HH@Z"
+     "name": "?PATH_TeleportUnit@@YGHPAUD2DynamicPathStrc@@PAUD2UnitStrc@@PAUD2ActiveRoomStrc@@HH@Z"
     }
    ]
   },

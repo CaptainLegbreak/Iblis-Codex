@@ -393,7 +393,7 @@ void __fastcall SKILLDESC_InitCappedChargedPath(D2UnitStrc* pMissile, int nSeedO
     SEED_InitLowSeed(&pMissile->pSeed, D2COMMON_10175_PathGetFirstPointX(pPath) + nSeedOffset);
     PATH_SetType(pPath, PATHTYPE_CHARGEDBOLT);
     PATH_SetNewDistance(pPath, nFrames);
-    D2Common_10142(pPath, pMissile, 0);
+    PATH_CalculatePath(pPath, pMissile, 0);
 }
 
 // 0x004E3050
@@ -437,7 +437,7 @@ int __fastcall SKILLDESC_CltDoPrgState(D2UnitStrc* pUnit, int nSkillId, int nSki
     }
     UNITS_SetAnimationFrame(pUnit, 8);
     pUnit->dwFrameCountPrecise = 0x500;
-    D2COMMON_10476(pStatList, 7);
+    STATLIST_SetListExpireFrame(pStatList, 7);
     return 1;
 }
 
@@ -862,8 +862,8 @@ static int __stdcall SKILLDESC_GetWeaponDamage(int* pMinDamage, int* pMaxDamage,
         DATATBLS_GetItemsTxtRecord(pItem->dwClassId);
         if (bStatBonus)
         {
-            nMin = D2Common_11248(pUnit, pItem, 0x15);
-            nMax = D2Common_11248(pUnit, pItem, 0x16);
+            nMin = STATLIST_GetUnitStat(pUnit, pItem, 0x15);
+            nMax = STATLIST_GetUnitStat(pUnit, pItem, 0x16);
         }
         else if (INVENTORY_GetWieldType(pUnit, pInventory) != 2)
         {
@@ -1764,7 +1764,7 @@ int __fastcall SKILLDESC_CltStartSetTargetParams(D2UnitStrc* pUnit, int nSkillId
     }
 
 // build: symbol ?CUNIT_GetPlayerUnit@* 0x00463DD0
-    if (pUnit == CUNIT_GetPlayerUnit() && !D2COMMON_11021(pTarget))
+    if (pUnit == CUNIT_GetPlayerUnit() && !SKILLS_IsUsableCorpse(pTarget))
     {
         return 0;
     }

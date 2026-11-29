@@ -35,7 +35,7 @@ struct D2SkillListStrc
     D2SkillStrc* pLeftSkill; // 0x08
     D2SkillStrc* pRightSkill; // 0x0C
     D2SkillStrc* pUsedSkill; // 0x10
-    void* pLight; // 0x14: the unit's skill light, D2Common_10958/10959
+    void* pLight; // 0x14: the unit's skill light, SKILLS_SwapSkillListLight/10959
 };
 
 D2_CHECK_SIZE(D2SkillStrc, 0x40);

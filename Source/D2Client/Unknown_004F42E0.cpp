@@ -61,7 +61,7 @@ int __fastcall SKILLS_StartMeleeTarget(D2UnitStrc* unit, int skillId, int skillL
     }
     SKILLS_SetParam1(skill, count);
     int posY = UNITS_GetYPosition(target);
-    D2Common_10216(unit->pDynamicPath, UNITS_GetXPosition(target), posY, 0);
+    PATH_SetDirectionToPoint(unit->pDynamicPath, UNITS_GetXPosition(target), posY, 0);
     int targetType = target ? target->dwUnitType : UNIT_INVALID;
     SKILLS_SetParam2(skill, targetType);
     range = target ? target->dwUnitId : -1;

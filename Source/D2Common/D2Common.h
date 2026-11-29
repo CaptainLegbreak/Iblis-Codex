@@ -159,7 +159,7 @@ int __fastcall ITEMS_CalculateTransactionCost(D2UnitStrc* pUnit, D2UnitStrc* pIt
 int __fastcall PATH_GetFirstDirectionXY(int nX1, int nY1, int nX2, int nY2); // 0x00678CF0
 extern "C" int __stdcall BITMANIP_GetSize(D2BitBufferStrc* pBuffer); // 0x00410E90
 int __stdcall BITMANIP_ReadSigned(D2BitBufferStrc* pBuffer, int nBits); // 0x00411030
-int __stdcall D2Common_10399(D2UnitStrc* pUnit1, D2UnitStrc* pUnit2); // 0x00641530
+int __stdcall UNITS_GetDistanceToOtherUnit(D2UnitStrc* pUnit1, D2UnitStrc* pUnit2); // 0x00641530
 int __stdcall DATATBLS_CalcEvaluateExpression(char* pCode, unsigned int nSize, int (__fastcall* pfParam)(int, void*), void** pFuncs, int nFuncs, void* pUserData); // 0x006C0BC0
 int __stdcall FOG_GetLinkIndex(D2TxtLinkStrc* pLink, const char* szText, int bLogError); // 0x006BD3C0
 int __stdcall SStrCmpI(const char* szString1, const char* szString2, int nMaxChars); // 0x00413590
@@ -421,8 +421,8 @@ int __stdcall D2COMMON_10175_PathGetFirstPointX(D2DynamicPathStrc* pDynamicPath)
 int __stdcall D2COMMON_10176_PathGetFirstPointY(D2DynamicPathStrc* pDynamicPath); // 0x00648A10
 void __stdcall D2COMMON_11013_ConvertMode(D2UnitStrc* pUnit, int* pType, int* pClass, int* pMode, const char* szFile, int nLine); // 0x00645270
 unsigned int* __stdcall D2COMMON_STATES_GetStatFlags(D2UnitStrc* pUnit); // 0x00625BB0
-int __stdcall D2Common_10236(D2UnitStrc* pUnit, int a2); // 0x00650350
-D2UnitStrc* __stdcall D2Common_10434(D2UnitStrc* pUnit, int a2); // 0x00623990
+int __stdcall PATH_RestartPathToTarget(D2UnitStrc* pUnit, int a2); // 0x00650350
+D2UnitStrc* __stdcall UNITS_GetWeaponForSkill(D2UnitStrc* pUnit, int a2); // 0x00623990
 void __stdcall STATLIST_ExpireUnitStatList(D2UnitStrc* pUnused, D2StatListStrc* pStatList); // 0x006277E0
 int __stdcall SKILLS_CalcDiminishingValue(int nLevel, int nParam, int nMax); // 0x00645B20
 int __fastcall DATATBLS_AppendMemoryBuffer(char** ppCodes, int* pSize, int* pSizeEx, void* pBuffer, int nBufferSize); // 0x006118B0

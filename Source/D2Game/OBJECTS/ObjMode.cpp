@@ -163,7 +163,7 @@ D2MonStatsTxt* __fastcall MONSTER_GetMonStatsTxtFromUnit(D2UnitStrc* pUnit); // 
 
 int __stdcall MONSTERS_IsBoss(D2MonStatsTxt* pMonStatsTxtRecord, D2UnitStrc* pMonster); // 0x0063E9F0
 
-extern "C" int __fastcall MONSTERUNIQUE_CheckMonTypeFlag(D2UnitStrc* pUnit, unsigned short wMask); // 0x005A0180
+int __fastcall MONSTERUNIQUE_CheckMonTypeFlag(D2UnitStrc* pUnit, int nFlag); // 0x005A0180
 
 D2UnitStrc* __fastcall D2GAME_SpawnMonster(D2GameStrc* pGame, D2ActiveRoomStrc* pRoom, int nX, int nY, int nMonsterId, int nAnimMode, int nMaxSearchRings, short nFlags); // 0x005B2F20
 
@@ -2087,7 +2087,7 @@ static inline int OBJMODE_GetToHitPercentageValue(D2UnitStrc* pUnit, D2UnitStrc*
 static inline int OBJMODE_GetMinDamagePercentage(D2UnitStrc* pUnit, D2UnitStrc* pWeapon)
 {
     int bTwoHanded = 0;
-    if (D2Common_10434(pUnit, 1) || pWeapon)
+    if (UNITS_GetWeaponForSkill(pUnit, 1) || pWeapon)
     {
         bTwoHanded = INVENTORY_GetWieldType(pUnit, pUnit->pInventory) == 2;
     }
@@ -3896,7 +3896,7 @@ static int __stdcall OBJMODE_CalculateShrineStatBonus(int nStatId, int nValue, D
     case 0x15:
     {
         int bTwoHanded = 0;
-        if (D2Common_10434(pUnit, 1) || pWeapon)
+        if (UNITS_GetWeaponForSkill(pUnit, 1) || pWeapon)
         {
             bTwoHanded = INVENTORY_GetWieldType(pUnit, pUnit->pInventory) == 2;
         }

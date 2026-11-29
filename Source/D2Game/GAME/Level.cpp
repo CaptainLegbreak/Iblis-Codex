@@ -46,7 +46,7 @@ int __fastcall ARENA_GetAlternateStartTown(D2GameStrc* pGame); // 0x0053F5D0
 D2DrlgActStrc* __stdcall DUNGEON_AllocAct(unsigned char nAct, unsigned int nInitSeed, int bClient, D2GameStrc* pGame, unsigned char nDifficulty, D2PoolSystemStrc* pMemPool, int nTownLevelId, AUTOMAPFN pfAutoMap, TOWNAUTOMAPFN pfTownAutoMap); // 0x006194A0
 void __fastcall ACT2Q3_ApplyPendingDarkness(D2GameStrc* pGame, unsigned char nAct); // 0x0059AC40
 
-int __stdcall D2Common_10229(D2DynamicPathStrc* pDynamicPath, D2UnitStrc* pUnit, D2ActiveRoomStrc* pRoom, unsigned int nX, unsigned int nY); // 0x00650BE0
+int __stdcall PATH_PlaceUnitAtDestination(D2DynamicPathStrc* pDynamicPath, D2UnitStrc* pUnit, D2ActiveRoomStrc* pRoom, unsigned int nX, unsigned int nY); // 0x00650BE0
 void __fastcall D2GAME_PACKETS_SendPacket0x08(D2ClientStrc* pClient, int nLevelId, int nX, int nY); // 0x0053BC90
 
 static void LEVEL_ClearUnitTargetIfMatch(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget);
@@ -416,10 +416,10 @@ void __fastcall LEVEL_ChangeAct(D2GameStrc* pGame, D2ClientStrc* ptClient, int n
 
     D2DynamicPathStrc* pPath = hUnit->pDynamicPath;
     D2ActiveRoomStrc* pOldRoom = UNITS_GetRoom(hUnit);
-    D2_ASSERT(D2Common_10229(pPath, hUnit, 0, 0, 0), 0x1D1);
+    D2_ASSERT(PATH_PlaceUnitAtDestination(pPath, hUnit, 0, 0, 0), 0x1D1);
 
     SUNIT_SynchronizeRoomClients(pGame, hUnit, pOldRoom);
-    D2_ASSERT(D2Common_10229(pPath, hUnit, pRoom, nX, nY), 0x1D6);
+    D2_ASSERT(PATH_PlaceUnitAtDestination(pPath, hUnit, pRoom, nX, nY), 0x1D6);
 
     CLIENTS_SetRoomInClient(ptClient, 0);
     D2GAME_PACKETS_SendHeaderOnlyPacket(ptClient, 5);

@@ -31,7 +31,7 @@ int __fastcall CLIENTS_GetUnitX(D2UnitStrc* pUnit); // 0x0045ADF0
 D2UnitStrc* __fastcall SUNIT_AllocUnitData(int nUnitType, int nClassId, int nX, int nY, D2GameStrc* pGame, D2ActiveRoomStrc* pRoom, char nAllocFlags, int nMode, unsigned int nOverrideUnitGUID); // 0x00555230
 unsigned int __fastcall ITEMS_RollLimitedRandomNumber(D2SeedStrc* pSeed, int nMax); // 0x0045C3E0
 int __stdcall MONSTERREGION_FindFormationSpawnLocation(D2GameStrc* pGame, D2ActiveRoomStrc* pRoom, int pArea, int nClassId, D2UnkMonCreateStrc2* pCreate, int* pX, int* pY); // 0x0054DDC0
-extern "C" int __fastcall MONSTERUNIQUE_CheckMonTypeFlag(D2UnitStrc* pUnit, unsigned short wMask); // 0x005A0180
+int __fastcall MONSTERUNIQUE_CheckMonTypeFlag(D2UnitStrc* pUnit, int nFlag); // 0x005A0180
 void __fastcall MONSTERUNIQUE_PromoteToChampion(D2GameStrc* pGame, D2UnitStrc* pUnit, unsigned char nUMod); // 0x005A48C0
 D2UnitStrc* __fastcall MONSTERUNIQUE_SpawnUniqueGroup(D2GameStrc* pGame, D2ActiveRoomStrc* pRoom, D2RoomCoordListStrc* pRoomCoordList, int nClassId, int bAllowChampion, unsigned short nX, unsigned short nY, int bAvoidWarps); // 0x005A43E0
 D2UnitStrc* __fastcall D2GAME_SpawnMonster(D2GameStrc* pGame, D2ActiveRoomStrc* pRoom, int nX, int nY, int nMonsterId, int nAnimMode, int nMaxSearchRings, short nFlags); // 0x005B2F20
@@ -212,7 +212,7 @@ int __fastcall MONSTERREGION_FindSpawnLocation(D2GameStrc* pGame, D2ActiveRoomSt
         D2UnitStrc* pMonster;
         if (bHasArea)
         {
-            if (D2Common_10095(pRoom, nPosX, nPosY) != nAreaIndex)
+            if (DUNGEON_GetCoordListIndex(pRoom, nPosX, nPosY) != nAreaIndex)
             {
                 continue;
             }
@@ -272,7 +272,7 @@ int __stdcall MONSTERREGION_FindFormationSpawnLocation(D2GameStrc* pGame, D2Acti
             D2UnitStrc* pMonster;
             if (bHasArea)
             {
-                if (D2Common_10095(pRoom, pOffset->nX + nPosX, pOffset->nY) != nAreaIndex)
+                if (DUNGEON_GetCoordListIndex(pRoom, pOffset->nX + nPosX, pOffset->nY) != nAreaIndex)
                 {
                     bPlaced = 0;
                     break;
@@ -355,7 +355,7 @@ static D2UnitStrc* __stdcall MONSTERREGION_SpawnGroupAtPoint(D2GameStrc* pGame, 
     if (!nMinGrp || !nMaxGrp || nMaxGrp < nMinGrp)
         return 0;
 
-    D2RoomCoordListStrc* pCoordList = D2Common_10096(pRoom, nX, nY);
+    D2RoomCoordListStrc* pCoordList = DUNGEON_GetRoomCoordListAtSubtile(pRoom, nX, nY);
     if (!pCoordList)
         return 0;
 
@@ -671,7 +671,7 @@ D2UnitStrc* __fastcall D2GAME_SpawnPresetMonster(D2GameStrc* pGame, D2ActiveRoom
             return 0;
         }
 
-        nMonsterId = MONSTERREGION_GetFallenVariantForLevel(nLevelId, D2Common_11063(pRoom, SKILLDESC_ValidateMonsterId(nMonsterId)));
+        nMonsterId = MONSTERREGION_GetFallenVariantForLevel(nLevelId, MONSTERS_GetMonsterIdForLevel(pRoom, SKILLDESC_ValidateMonsterId(nMonsterId)));
 
         int nFlags = 0;
         D2MonStatsTxt* pMonStatsTxtRecord = DATATBLS_GetMonStatsTxtRecord(nMonsterId);
@@ -713,7 +713,7 @@ D2UnitStrc* __fastcall D2GAME_SpawnPresetMonster(D2GameStrc* pGame, D2ActiveRoom
             break;
         }
 
-        nMonsterId = D2Common_11063(pRoom, SKILLDESC_ValidateMonsterId(nMonsterId));
+        nMonsterId = MONSTERS_GetMonsterIdForLevel(pRoom, SKILLDESC_ValidateMonsterId(nMonsterId));
         MONSTERREGION_SpawnGroupAtPoint(pGame, pRoom, nMonsterId, nX, nY);
         break;
     }

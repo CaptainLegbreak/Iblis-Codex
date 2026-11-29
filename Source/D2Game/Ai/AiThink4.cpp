@@ -123,7 +123,7 @@ enum
 D2AiControlStrc* __fastcall AIGENERAL_GetAiControlFromUnit(D2UnitStrc* pUnit); // 0x00541860
 
 
-extern "C" int __fastcall MONSTERUNIQUE_CheckMonTypeFlag(D2UnitStrc* pUnit, unsigned short wMask); // 0x005A0180
+int __fastcall MONSTERUNIQUE_CheckMonTypeFlag(D2UnitStrc* pUnit, int nFlag); // 0x005A0180
 
 
 int __fastcall AITHINK_IsTargetKillableByShadowMaster(D2UnitStrc* pUnit, D2UnitStrc* pTarget); // 0x005EB650
@@ -1076,7 +1076,7 @@ void __fastcall AITHINK_Fn082_InvisoSpawner(D2GameStrc* pGame, D2UnitStrc* pUnit
         if (pAiControl->dwAiParam[0] <= pGame->dwGameFrame)
         {
             D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pUnit);
-            int nMonsterId = D2Common_11063(pRoom, ValidateMonsterId(96));
+            int nMonsterId = MONSTERS_GetMonsterIdForLevel(pRoom, ValidateMonsterId(96));
             int nX;
             int nY;
             if (MONSTERREGION_FindSpawnLocation(pGame, pRoom, 0, nMonsterId, &nX, &nY, 0))
@@ -3034,14 +3034,14 @@ int __fastcall D2GAME_AI_PetMove(D2GameStrc* pGame, D2UnitStrc* pOwner, D2UnitSt
         {
             unsigned char nDirection = UNITS_GetDirectionToCoords(pOwner, nLastX, nLastY);
             nDirection = INVENTORY_GetEightWayDirection(nDirection);
-            int nCollision = D2Common_10095(UNITS_GetRoom(pOwner), CLIENTS_GetUnitX(pOwner), CLIENTS_GetUnitY(pOwner));
+            int nCollision = DUNGEON_GetCoordListIndex(UNITS_GetRoom(pOwner), CLIENTS_GetUnitX(pOwner), CLIENTS_GetUnitY(pOwner));
             for (int i = 0; i < 8; ++i) {
                 int nOffsetX;
                 int nOffsetY;
                 INVENTORY_GetDirectionDelta(gnPetDirections[nDirection], &nOffsetX, &nOffsetY);
                 nTargetX = nLastX + 8 * nOffsetX;
                 nTargetY = nLastY + 8 * nOffsetY;
-                if (D2Common_10095(UNITS_GetRoom(pOwner), nTargetX, nTargetY) == nCollision) {
+                if (DUNGEON_GetCoordListIndex(UNITS_GetRoom(pOwner), nTargetX, nTargetY) == nCollision) {
                     AITACTICS_SetAiParam(pUnit, 0, nVelocity, 40);
                     if (bRun) {
                         if (AITACTICS_RunToTargetCoordinatesDeleteAiEvent(pGame, pUnit, nTargetX, nTargetY)) return 1;
@@ -3120,7 +3120,7 @@ int __fastcall D2GAME_AI_PetMove(D2GameStrc* pGame, D2UnitStrc* pOwner, D2UnitSt
     case 3:
         {
             D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pOwner);
-            D2RoomCoordListStrc* pCoords = D2Common_10096(pRoom, CLIENTS_GetUnitX(pOwner), CLIENTS_GetUnitY(pOwner));
+            D2RoomCoordListStrc* pCoords = DUNGEON_GetRoomCoordListAtSubtile(pRoom, CLIENTS_GetUnitX(pOwner), CLIENTS_GetUnitY(pOwner));
             int nSpawnX;
             int nSpawnY;
             if (!MONSTERREGION_FindSpawnLocation(pGame, pRoom, pCoords, GetMonsterId(363), &nSpawnX, &nSpawnY, 0)) break;
@@ -3183,8 +3183,8 @@ int __fastcall AITHINK_TryPetFollowOwner(D2GameStrc* pGame, D2UnitStrc* pUnit, D
             return D2GAME_AI_PetMove(pGame, pOwner, pUnit, 3, 0, 0, nRange);
         goto ReturnZero;
     }
-    nOwnerCollision = D2Common_10095(UNITS_GetRoom(pOwner), GetUnitX(pOwner), GetUnitY(pOwner));
-    nUnitCollision = D2Common_10095(UNITS_GetRoom(pUnit), GetUnitX(pUnit), GetUnitY(pUnit));
+    nOwnerCollision = DUNGEON_GetCoordListIndex(UNITS_GetRoom(pOwner), GetUnitX(pOwner), GetUnitY(pOwner));
+    nUnitCollision = DUNGEON_GetCoordListIndex(UNITS_GetRoom(pUnit), GetUnitX(pUnit), GetUnitY(pUnit));
     nFirstX = D2COMMON_10175_PathGetFirstPointX(pPath);
     nFirstY = D2COMMON_10176_PathGetFirstPointY(pPath);
     nLastX = PATH_GetFinalTargetX(pPath);
@@ -3919,14 +3919,14 @@ void __fastcall AITHINK_SpecialState13_Countess(D2GameStrc* pGame, D2UnitStrc* p
         pCmd->nCmdParam[1] = GetX(pUnit);
         pCmd->nCmdParam[2] = GetY(pUnit);
     }
-    int nRegion = D2Common_10095(pRoom, pCmd->nCmdParam[1], pCmd->nCmdParam[2]);
-    if (nRegion != D2Common_10095(pRoom, GetX(pUnit), GetY(pUnit)))
+    int nRegion = DUNGEON_GetCoordListIndex(pRoom, pCmd->nCmdParam[1], pCmd->nCmdParam[2]);
+    if (nRegion != DUNGEON_GetCoordListIndex(pRoom, GetX(pUnit), GetY(pUnit)))
     {
         MONSTERMODE_SetVelocityParams(GetAiParam(pUnit), 1, 0, 0);
         if (AITACTICS_RunToTargetCoordinates(pGame, pUnit, pCmd->nCmdParam[1], pCmd->nCmdParam[2])) return;
         D2GAME_EVENTS_Delete(pGame, pUnit, 2, 0);
     }
-    if (nRegion != D2Common_10095(pRoom, GetX(pTarget), GetY(pTarget)))
+    if (nRegion != DUNGEON_GetCoordListIndex(pRoom, GetX(pTarget), GetY(pTarget)))
     {
         if (CLIENTS_GetUnitX(pUnit) == pCmd->nCmdParam[1] && CLIENTS_GetUnitY(pUnit) == pCmd->nCmdParam[2])
         {
@@ -6884,7 +6884,7 @@ void __fastcall AITHINK_Fn105_ShadowWarrior(D2GameStrc* game, D2UnitStrc* unit, 
     }
     if (!selected) goto idle;
     skillId = SKILLS_GetSkillIdFromSkill(selected, ".\\Ai\\AiThink4.cpp", 0xB8F);
-    if (D2Common_11016(unit, selected) == 1) {
+    if (SKILLS_GetSkillRange(unit, selected) == 1) {
         if (combat) {
             AITACTICS_UseSkill(game, unit, SKILLS_GetSkillMode(selected), SKILLS_GetSkillIdFromSkill(selected, ".\\Ai\\AiThink4.cpp", 0xB96), target, 0, 0);
             D2SkillsTxt* record = SCMD_GetSkillsTxtRecord(skillId);
@@ -7157,7 +7157,7 @@ int __fastcall AITHINK_UseShadowMasterSkill(D2GameStrc* pGame, D2UnitStrc* pOwne
         return 0;
     }
 
-    if (D2Common_11016(pUnit, pSkill) == 1 && !bCombat)
+    if (SKILLS_GetSkillRange(pUnit, pSkill) == 1 && !bCombat)
     {
         return AITACTICS_RunToTargetUnitWithFlags(pGame, pUnit, pTarget, 4);
     }
@@ -7244,7 +7244,7 @@ void __fastcall AITHINK_Fn106_143_ShadowMaster(D2GameStrc* pGame, D2UnitStrc* pU
                                 if (pUseSkill)
                                 {
                                     int nResult;
-                                    if (D2Common_11016(pUnit, pUseSkill) == 1)
+                                    if (SKILLS_GetSkillRange(pUnit, pUseSkill) == 1)
                                     {
                                         if (!bCombat)
                                         {
@@ -8925,7 +8925,7 @@ void __fastcall AITHINK_Fn128_Nihlathak(D2GameStrc* pGame, D2UnitStrc* pUnit, D2
             const int nMonsterId = MONSTERS_ValidateMonsterId(MONSTER_EVILHUT);
             if (MONSTERSPAWN_CanSpawnAtSpawnerExit(nMonsterId, UNITS_GetRoom(pUnit), CLIENTS_GetUnitX(pUnit), CLIENTS_GetUnitY(pUnit), 0))
             {
-                pAiTickParam->pAiControl->nMinionSpawnClassId = D2Common_11063(UNITS_GetRoom(pUnit), MONSTERS_ValidateMonsterId(MONSTER_MINION1));
+                pAiTickParam->pAiControl->nMinionSpawnClassId = MONSTERS_GetMonsterIdForLevel(UNITS_GetRoom(pUnit), MONSTERS_ValidateMonsterId(MONSTER_MINION1));
                 AITACTICS_UseSkill(pGame, pUnit, pMonStatsTxt->nSkillMode[4], pMonStatsTxt->nSkill[4], pTarget, 0, 0);
                 return;
             }
@@ -9074,7 +9074,7 @@ D2UnitStrc* __fastcall AIBAAL_GetTarget(D2GameStrc* pGame, D2UnitStrc* pUnit, in
             D2DynamicPathStrc* pPath = pUnit->pDynamicPath;
             PATH_SetPathTarget(pPath, pTarget);
             PATH_SetType(pPath, PATHTYPE_TOWARD);
-            D2Common_10142(pPath, pUnit, 0);
+            PATH_CalculatePath(pPath, pUnit, 0);
 
             if (!PATH_GetNumberOfPathPoints(pPath))
             {

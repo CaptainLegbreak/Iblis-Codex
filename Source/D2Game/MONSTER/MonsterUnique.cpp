@@ -130,7 +130,7 @@ struct D2MissilesTxt;
 
 extern const unsigned int gdwBitMasks[]; // 0x006CE268
 
-extern "C" __declspec(dllexport) int __fastcall MONSTERUNIQUE_CheckMonTypeFlag(D2UnitStrc* pUnit, unsigned short wMask); // 0x005A0180
+int __fastcall MONSTERUNIQUE_CheckMonTypeFlag(D2UnitStrc* pUnit, int nFlag); // 0x005A0180
 
 
 #define D2_MAX(a, b) ((a) > (b) ? (a) : (b))
@@ -1137,7 +1137,8 @@ extern "C" __declspec(dllexport) void __fastcall MONSTERUNIQUE_SetNameSeed(D2Uni
 }
 
 // 0x005A0180
-extern "C" __declspec(dllexport) int __fastcall MONSTERUNIQUE_CheckMonTypeFlag(D2UnitStrc* pUnit, unsigned short wMask) {
+int __fastcall MONSTERUNIQUE_CheckMonTypeFlag(D2UnitStrc* pUnit, int nFlag) {
+    const unsigned short wMask = (unsigned short)nFlag;
     D2MonsterDataStrc* pData = (pUnit && pUnit->dwUnitType == UNIT_MONSTER) ? pUnit->pMonsterData : 0;
     if (!pData) {
         return 0;
@@ -3757,7 +3758,7 @@ D2UnitStrc* __fastcall D2GAME_SpawnSuperUnique(D2GameStrc* pGame, D2ActiveRoomSt
     case 60:
     {
         AIGENERAL_SetOwnerData(pGame, pMonster, !pMonster ? -1 : pMonster->dwUnitId, 1, 1, 0);
-        const int nMinionId = D2Common_11063(UNITS_GetRoom(pMonster), 0x1C5);
+        const int nMinionId = MONSTERS_GetMonsterIdForLevel(UNITS_GetRoom(pMonster), 0x1C5);
         MONSTERSPAWN_SpawnLinkedMinionsAtCoordinates(pGame, pMonster, nMinionId, 1, 10, 20, 64);
         QUESTS_CreateChainRecord(pGame, pMonster, 0x22);
         break;

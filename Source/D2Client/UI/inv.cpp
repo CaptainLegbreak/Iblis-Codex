@@ -8048,12 +8048,12 @@ int __fastcall sub_00490780_ClickRightArm(D2UnitStrc* pPlayer, D2InventoryStrc* 
             nResult = 1;
         }
     }
-    switch (D2Common_10299(pPlayer, nBodyLoc, pItem, 0))
+    switch (INVENTORY_CanEquipItemAtBodyLoc(pPlayer, nBodyLoc, pItem, 0))
     {
     case 0:
         if (pItem)
         {
-            if (D2Common_10299(pPlayer, nBodyLoc, pItem, 1))
+            if (INVENTORY_CanEquipItemAtBodyLoc(pPlayer, nBodyLoc, pItem, 1))
             {
                 const int nClass = sub_0062C0B0_GetItemTypeClass(pItem);
                 if (nClass == MV(7) || nClass == (!pPlayer ? -1 : pPlayer->dwClassId))
@@ -8172,12 +8172,12 @@ int __fastcall sub_00490BA0_ClickLeftArm(D2UnitStrc* pPlayer, D2InventoryStrc* p
             nResult = 1;
         }
     }
-    switch (D2Common_10299(pPlayer, nBodyLoc, pItem, 0))
+    switch (INVENTORY_CanEquipItemAtBodyLoc(pPlayer, nBodyLoc, pItem, 0))
     {
     case 0:
         if (pItem)
         {
-            if (D2Common_10299(pPlayer, nBodyLoc, pItem, 1))
+            if (INVENTORY_CanEquipItemAtBodyLoc(pPlayer, nBodyLoc, pItem, 1))
             {
                 const int nClass = sub_0062C0B0_GetItemTypeClass(pItem);
                 if (nClass == MV(7) || nClass == (!pPlayer ? -1 : pPlayer->dwClassId))
@@ -8298,12 +8298,12 @@ int __fastcall sub_00490FC0_ClickBodyLoc(D2UnitStrc* pPlayer, D2InventoryStrc* p
     }
     else
     {
-        switch (D2Common_10299(pPlayer, nBodyLoc, pItem, 0))
+        switch (INVENTORY_CanEquipItemAtBodyLoc(pPlayer, nBodyLoc, pItem, 0))
         {
         case 0:
             if (pItem)
             {
-                if (D2Common_10299(pPlayer, nBodyLoc, pItem, 1))
+                if (INVENTORY_CanEquipItemAtBodyLoc(pPlayer, nBodyLoc, pItem, 1))
                 {
                     const int nClass = sub_0062C0B0_GetItemTypeClass(pItem);
                     if (nClass == MV(7) || nClass == (!pPlayer ? -1 : pPlayer->dwClassId))

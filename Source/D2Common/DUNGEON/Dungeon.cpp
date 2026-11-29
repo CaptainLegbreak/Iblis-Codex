@@ -576,7 +576,7 @@ void __stdcall DUNGEON_CallRoomCallback(D2ActiveRoomStrc* ptRoom, ROOMCALLBACKFN
 }
 
 // 0x00619C40
-void __stdcall D2Common_10052(D2ActiveRoomStrc* pRoom, RECT* pRect)
+void __stdcall DUNGEON_GetRoomClientRect(D2ActiveRoomStrc* pRoom, RECT* pRect)
 {
     int nTemp;
     D2_ASSERT(pRoom, 464);
@@ -653,7 +653,7 @@ D2ActiveRoomStrc* __stdcall DUNGEON_FindActSpawnLocationEx(D2DrlgActStrc* ptAct,
 }
 
 // 0x0061B130
-int __stdcall D2Common_10095(D2ActiveRoomStrc* pRoom, int nX, int nY)
+int __stdcall DUNGEON_GetCoordListIndex(D2ActiveRoomStrc* pRoom, int nX, int nY)
 {
     D2ActiveRoomStrc* pFoundRoom = COLLISION_GetRoomBySubTileCoordinates(pRoom, nX, nY);
     if (!pFoundRoom)
@@ -1276,7 +1276,7 @@ void __stdcall DUNGEON_GetTombStoneTileCoords(D2ActiveRoomStrc* pRoom, D2CoordSt
 }
 
 // 0x0061AD30
-D2RoomCoordListStrc* __stdcall D2Common_10096(D2ActiveRoomStrc* pRoom, int nX, int nY)
+D2RoomCoordListStrc* __stdcall DUNGEON_GetRoomCoordListAtSubtile(D2ActiveRoomStrc* pRoom, int nX, int nY)
 {
     return DRLGLOGIC_GetRoomCoordListAtSubtile(pRoom->pDrlgRoom, nX, nY);
 }

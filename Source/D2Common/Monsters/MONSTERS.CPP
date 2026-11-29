@@ -82,7 +82,7 @@ struct D2StaticPathStrc;
 
 D2ItemsTxt* __stdcall DATATBLS_GetItemRecordFromItemCode(unsigned int dwCode, int* pItemId); // 0x00633640
 
-unsigned int __stdcall D2Common_11069(D2UnitStrc* pMonster, unsigned int nIndex, unsigned int nComponent); // 0x00664860
+unsigned int __stdcall MONSTERS_GetComponentCode(D2UnitStrc* pMonster, unsigned int nIndex, unsigned int nComponent); // 0x00664860
 
 struct D2DifficultyStatStrc { int stat; int numerator1; int denominator1; int numerator2; int denominator2; };
 
@@ -333,7 +333,7 @@ unsigned char __stdcall MONSTERS_GetMaximalLightRadius(D2UnitStrc* pMonster)
             return 0;
         for (int i = 0; i < 16; ++i)
         {
-            unsigned int nCode = D2Common_11069(pMonster, i, pComponents[i]);
+            unsigned int nCode = MONSTERS_GetComponentCode(pMonster, i, pComponents[i]);
             if (nCode && nCode != ' til' && nCode != ' dem' && nCode != ' yvh')
             {
                 int nItemId;
@@ -358,7 +358,7 @@ inline int MONSTERS_GetBaseIdFromMonsterIdInline(int nMonsterId)
 }
 
 // 0x0063EC70
-int __stdcall D2Common_11063(D2ActiveRoomStrc* pRoom, int nMonsterId)
+int __stdcall MONSTERS_GetMonsterIdForLevel(D2ActiveRoomStrc* pRoom, int nMonsterId)
 {
     int nMonstersInChain;
 
@@ -568,7 +568,7 @@ void __stdcall MONSTERS_GetMinionSpawnInfo(D2UnitStrc* pMonster, int* pMonsterId
         return;
 
     case 228:
-        *pMonsterId = D2Common_11063(UNITS_GetRoom(pMonster), MONSTERS_ValidateMonsterIdInline(MONSTER_MUMMY1));
+        *pMonsterId = MONSTERS_GetMonsterIdForLevel(UNITS_GetRoom(pMonster), MONSTERS_ValidateMonsterIdInline(MONSTER_MUMMY1));
         *pX = CLIENTS_GetUnitX(pMonster);
         *pY = CLIENTS_GetUnitY(pMonster) + 2;
         *pSpawnMode = 1;

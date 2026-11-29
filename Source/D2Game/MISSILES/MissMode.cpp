@@ -215,7 +215,7 @@ int __fastcall MISSMODE_SrvHit44_ExplodingJavelin(D2GameStrc* pGame, D2UnitStrc*
 int __fastcall MISSMODE_CreatePantherPotGreenSubmissiles(D2GameStrc* pGame, D2UnitStrc* pOwner, D2UnitStrc* pOrigin, int nMissileId, int nSkillId, int nSkillLevel, int nStep); // 0x005AB700
 
 
-void __stdcall D2COMMON_10476(D2StatListStrc* pStatList, int nExpireFrame);                                 // 0x006260B0
+void __stdcall STATLIST_SetListExpireFrame(D2StatListStrc* pStatList, int nExpireFrame);                                 // 0x006260B0
 
 
 
@@ -284,7 +284,7 @@ static int __stdcall MISSMODE_CheckDistanceAndLineOfSight(int nMaxDistanceSq, in
 void __fastcall SEED_InitSeed(D2SeedStrc*, int); // 0x00650E40
 
 
-int __stdcall D2Common_10229(D2DynamicPathStrc* pDynamicPath, D2UnitStrc* pUnit, D2ActiveRoomStrc* pRoom, int nX, int nY); // 0x00650BE0
+int __stdcall PATH_PlaceUnitAtDestination(D2DynamicPathStrc* pDynamicPath, D2UnitStrc* pUnit, D2ActiveRoomStrc* pRoom, int nX, int nY); // 0x00650BE0
 
 void __fastcall MISSMODE_CreateImmolationArrowHitSubmissiles(D2GameStrc*, D2UnitStrc*, int, int, int); // 0x005A9530
 
@@ -324,7 +324,7 @@ extern D2MissileUnitFindTableStrc gtMissileCollisionModes[]; // 0x0073C720
 
 unsigned short __stdcall COLLISION_CheckMaskWithSize(D2ActiveRoomStrc*, int, int, int, int); // 0x0064D9B0
 
-D2UnitStrc* __stdcall D2Common_10407(D2ActiveRoomStrc*, int, int, void*, void*, int); // 0x00641CB0
+D2UnitStrc* __stdcall DRLG_FindUnitAtPoint(D2ActiveRoomStrc*, int, int, void*, void*, int); // 0x00641CB0
 
 void __fastcall MISSMODE_CreatePlagueJavelin_PoisonJavelin_PoisonTrapHitSubmissiles(D2GameStrc* pGame, D2UnitStrc* pOrigin, int nMissileId, int nRange, int nLoops); // 0x005A9720
 
@@ -1264,7 +1264,7 @@ static void MISSMODE_PlacePathAtOwner(D2GameStrc* pGame, D2UnitStrc* pMissile)
     D2DynamicPathStrc* pPath = pMissile->pDynamicPath;
     if (pOwner && pPath)
     {
-        D2Common_10229(pPath, pMissile, UNITS_GetRoom(pOwner), UNITS_GetXPositionInline(pOwner), UNITS_GetYPositionInline(pOwner));
+        PATH_PlaceUnitAtDestination(pPath, pMissile, UNITS_GetRoom(pOwner), UNITS_GetXPositionInline(pOwner), UNITS_GetYPositionInline(pOwner));
     }
 }
 
@@ -1865,7 +1865,7 @@ int __fastcall MISSMODE_SrvHit16_SpiderGoo_VinesTrail_VinesWither(D2GameStrc* pG
 
     SKILLS_ApplyAuraStatsToStatList(pUnit, pStatList, pSkillsTxtRecord, nSkillId, nLevel);
     STATES_ToggleGfxStateFlag(pUnit, pSkillsTxtRecord->wAuraTargetState, 1);
-    D2COMMON_10476(pStatList, nLength + pGame->dwGameFrame);
+    STATLIST_SetListExpireFrame(pStatList, nLength + pGame->dwGameFrame);
     EVENT_SetEvent(pGame, pUnit, EVENTTYPE_REMOVESTATE, nLength + pGame->dwGameFrame, 0, 0);
     return 0;
 }
@@ -1941,7 +1941,7 @@ int __fastcall MISSMODE_SrvHit19_FingerMageSpider(D2GameStrc* pGame, D2UnitStrc*
 
     SKILLS_ApplyAuraStatsToStatList(pUnit, pStatList, pSkillsTxtRecord, nSkillId, nLevel);
     STATES_ToggleGfxStateFlag(pUnit, pSkillsTxtRecord->wAuraTargetState, 1);
-    D2COMMON_10476(pStatList, nTimeout);
+    STATLIST_SetListExpireFrame(pStatList, nTimeout);
     EVENT_SetEvent(pGame, pUnit, EVENTTYPE_REMOVESTATE, nTimeout, 0, 0);
     return 3;
 }
@@ -2111,7 +2111,7 @@ static void __stdcall MISSMODE_SetGuidedMissileTarget(D2UnitStrc* pTarget, D2Uni
 
     if (nDistance < 25)
     {
-        D2Common_10142(pPath, pMissile, 0);
+        PATH_CalculatePath(pPath, pMissile, 0);
     }
 }
 
@@ -2731,7 +2731,7 @@ void __fastcall MISSMODE_CatapultChargedBall_LightningTrailingJavelin_Submissile
     SEED_InitLowSeed(&pMissile->pSeed, D2COMMON_10175_PathGetFirstPointX(pPath));
     PATH_SetType(pPath, PATHTYPE_CHARGEDBOLT);
     PATH_SetNewDistance(pPath, nRange);
-    D2Common_10142(pPath, pMissile, 0);
+    PATH_CalculatePath(pPath, pMissile, 0);
 }
 
 // 0x005AC0A0
@@ -4485,7 +4485,7 @@ int __fastcall MISSMODE_HandleMissileCollision(D2GameStrc* pGame, D2UnitStrc* pM
                 nCollision = COLLISION_CheckMaskWithSize(pRoom, nX, nY, nSize, gtMissileCollisionModes[nMode].nCollisionMask);
                 if (nCollision)
                 {
-                    D2UnitStrc* pTarget = D2Common_10407(pRoom, nX, nY, gtMissileCollisionModes[nMode].pfUnitFindCallback, &tFindArg, nSize);
+                    D2UnitStrc* pTarget = DRLG_FindUnitAtPoint(pRoom, nX, nY, gtMissileCollisionModes[nMode].pfUnitFindCallback, &tFindArg, nSize);
                     if (pTarget) return MISSMODE_SrvDmgHitHandler(pGame, pMissile, pTarget, 0);
                     if (nCollision & 4)
                     {
@@ -4621,7 +4621,7 @@ int __fastcall MISSMODE_SrvDo07_GuidedArrow_BoneSpirit(D2GameStrc* pGame, D2Unit
             const int nDistance = DRLG_UnitEdgeDistance(pMissile, pTarget);
             if (nDistance > 3 && nDistance < 25)
             {
-                D2Common_10142(pPath, pMissile, 0);
+                PATH_CalculatePath(pPath, pMissile, 0);
             }
         }
     }
@@ -4783,7 +4783,7 @@ int __fastcall MISSMODE_SrvDo11_FingerMageSpider(D2GameStrc* pGame, D2UnitStrc* 
             }
 
             PATH_SetTargetPos(pMissile->pDynamicPath, nX + CLIENTS_GetUnitX(pMissile), nY + CLIENTS_GetUnitY(pMissile));
-            D2Common_10142(pMissile->pDynamicPath, pMissile, 0);
+            PATH_CalculatePath(pMissile->pDynamicPath, pMissile, 0);
         }
     }
 
@@ -4948,7 +4948,7 @@ int __fastcall MISSMODE_SrvDo16_FrozenOrbNova(D2GameStrc* pGame, D2UnitStrc* pMi
         nNewX = (nNegY + nNewX) / 2;
         nNewY = (nOldX + nNewY) / 2;
         PATH_SetTargetPos(pMissile->pDynamicPath, CLIENTS_GetUnitX(pMissile) + nNewX, CLIENTS_GetUnitY(pMissile) + nNewY);
-        D2Common_10142(pMissile->pDynamicPath, pMissile, 0);
+        PATH_CalculatePath(pMissile->pDynamicPath, pMissile, 0);
         MISSILE_SetTargetX(pMissile, nNewX);
         MISSILE_SetTargetY(pMissile, nNewY);
     }
@@ -5569,7 +5569,7 @@ int __fastcall MISSMODE_SrvDo35_RoyalStrikeChaosIce(D2GameStrc* pGame, D2UnitStr
     }
 
     PATH_SetTargetPos(pMissile->pDynamicPath, nNextOffsetX + CLIENTS_GetUnitX(pMissile), nNextOffsetY + CLIENTS_GetUnitY(pMissile));
-    D2Common_10142(pMissile->pDynamicPath, pMissile, 0);
+    PATH_CalculatePath(pMissile->pDynamicPath, pMissile, 0);
 
     MISSILE_SetTargetX(pMissile, SEED_GetLowSeed(pSeed));
     const unsigned short nPackedOffsetX = (unsigned short)nNextOffsetX;

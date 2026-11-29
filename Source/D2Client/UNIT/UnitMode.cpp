@@ -164,7 +164,7 @@ int __fastcall UNITMODE_SetPathTargetPos(D2UnitStrc* pUnit, int nX, int nY)
 {
     D2DynamicPathStrc* pPath = pUnit->pDynamicPath;
     PATH_SetTargetPos(pPath, nX, nY);
-    return D2Common_10142(pPath, pUnit, UNITS_GetFlag21Inl(pUnit));
+    return PATH_CalculatePath(pPath, pUnit, UNITS_GetFlag21Inl(pUnit));
 }
 
 // 0x004804D0
@@ -320,7 +320,7 @@ int __fastcall UNITMODE_SetPathTargetUnit(D2UnitStrc* pUnit, int nUnitType, int 
     {
         return 0;
     }
-    return D2Common_10142(pPath, pUnit, 0);
+    return PATH_CalculatePath(pPath, pUnit, 0);
 }
 
 

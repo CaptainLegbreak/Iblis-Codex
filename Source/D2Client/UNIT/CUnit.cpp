@@ -119,7 +119,7 @@ struct D2GfxLightStrc;
 
 void __fastcall DLIGHTMAP_ReleaseLight(D2GfxLightStrc* pLight);                                   // 0x004743D0
 
-D2GfxLightStrc* __stdcall D2Common_10958(D2UnitStrc* pUnit, void* pValue);                                         // 0x00643A00
+D2GfxLightStrc* __stdcall SKILLS_SwapSkillListLight(D2UnitStrc* pUnit, void* pValue);                                         // 0x00643A00
 
 
 
@@ -264,7 +264,7 @@ struct D2PresetUnitStrc;
 
 
 
-void __stdcall D2Common_10216(D2DynamicPathStrc* pPath, int nX, int nY, int bSetBothDirections); // 0x00649EF0
+void __stdcall PATH_SetDirectionToPoint(D2DynamicPathStrc* pPath, int nX, int nY, int bSetBothDirections); // 0x00649EF0
 
 
 int __stdcall ENVIRONMENT_GetPeriodOfDayFromAct(D2DrlgActStrc* pAct, int* pBaseTime); // 0x0061C100
@@ -288,7 +288,7 @@ int __stdcall UNITS_GetUnitSizeX(D2UnitStrc* pUnit); // 0x00620510
 D2ActiveRoomStrc* __stdcall COLLISION_GetFreeCoordinates(D2ActiveRoomStrc* pRoom, D2CoordStrc* pSpawnPoint, int nUnitSize, unsigned int nMask, int bAllowNeighboringRooms); // 0x0064E7B0
 
 
-int __stdcall D2Common_11020(D2UnitStrc* pUnit); // 0x00645630
+int __stdcall SKILLS_IsSoftCorpse(D2UnitStrc* pUnit); // 0x00645630
 
 int __fastcall SOUNDINST_PlaySound(int nSoundId, D2UnitStrc* pUnit, int nDelay, int nArg3, int nArg4); // 0x004B9A00
 
@@ -824,7 +824,7 @@ void __fastcall SCMD_HandleMonsterModeChange(D2UnitStrc* pUnit, unsigned char nO
             {
                 DUNGEON_DecreaseAlliedCountOfRoom(pRoom);
             }
-            D2Common_10214(pUnit);
+            PATH_RefreshCollisionPattern(pUnit);
         }
     }
 }
@@ -1157,7 +1157,7 @@ static int __stdcall CUNIT_GetUnitSelectRect(D2UnitStrc* pUnit, int nMode, D2Rec
 // 0x00464210
 int __fastcall CUNIT_SelectProcCorpse(D2UnitStrc* pPlayer, D2UnitStrc* pTarget)
 {
-    return D2COMMON_11021(pTarget);
+    return SKILLS_IsUsableCorpse(pTarget);
 }
 
 // 0x00464220
@@ -1188,20 +1188,20 @@ int __fastcall CUNIT_SelectProcConvertTarget(D2UnitStrc* pPlayer, D2UnitStrc* pT
 // 0x00464280
 int __fastcall CUNIT_SkillSelectProc4(D2UnitStrc* pPlayer, D2UnitStrc* pTarget)
 {
-    return D2COMMON_11018(pTarget);
+    return SKILLS_IsSelectableSoftCorpse(pTarget);
 }
 
 // 0x00464290
 int __fastcall CUNIT_SelectProcSoftCorpse(D2UnitStrc* pPlayer, D2UnitStrc* pTarget)
 {
-    return D2Common_11020(pTarget);
+    return SKILLS_IsSoftCorpse(pTarget);
 }
 
 
 // 0x004642A0
 int __fastcall CUNIT_SkillSelectProc5(D2UnitStrc* pPlayer, D2UnitStrc* pTarget)
 {
-    return D2COMMON_11019(pTarget);
+    return SKILLS_IsFindItemCorpse(pTarget);
 }
 
 inline D2SkillsTxt* DATATBLS_GetSkillsTxtRecord_Inl(int nSkillId)
@@ -1270,7 +1270,7 @@ void __fastcall CUNIT_TurnTowardPlayer(D2UnitStrc* pUnit)
     D2UnitStrc* pPlayer = gpPlayerUnit;
     D2_ASSERT(pPath, 0x7F3);
     UNITS_ChangeAnimMode(pUnit, 1);
-    D2Common_10216(pPath, UNITS_GetXPositionInline(pPlayer), UNITS_GetYPositionInline(pPlayer), 0);
+    PATH_SetDirectionToPoint(pPath, UNITS_GetXPositionInline(pPlayer), UNITS_GetYPositionInline(pPlayer), 0);
 }
 
 // 0x004644E0
@@ -1281,7 +1281,7 @@ void __fastcall CUNIT_PlayerFaceUnit(D2UnitStrc* pUnit)
     {
         D2DynamicPathStrc* pPath = pPlayer->pDynamicPath;
         D2_ASSERT(pPath, 0x802);
-        D2Common_10216(pPath, UNITS_GetXPositionInline(pUnit), UNITS_GetYPositionInline(pUnit), 0);
+        PATH_SetDirectionToPoint(pPath, UNITS_GetXPositionInline(pUnit), UNITS_GetYPositionInline(pUnit), 0);
     }
 }
 
@@ -1915,7 +1915,7 @@ void __fastcall CUNIT_SyncFromServerUnit(D2UnitStrc* pUnit)
         if (!COLLISION_GetRoomBySubTileCoordinates(pRoom, nX, nY))
             return;
 
-        D2Common_10231(pDst, pUnit, pRoom, nX, nY);
+        PATH_ForceTeleportUnit(pDst, pUnit, pRoom, nX, nY);
     }
 
     pDst->dwPrecisionX = pSrc->dwPrecisionX;
@@ -2179,14 +2179,14 @@ void __fastcall CUNIT_SetUnitPosition(D2UnitStrc* pUnit, int nX, int nY, int bFl
             }
         }
     }
-    if (!D2Common_10229(pDynamicPath, pUnit, pRoom, nX, nY))
+    if (!PATH_PlaceUnitAtDestination(pDynamicPath, pUnit, pRoom, nX, nY))
     {
         D2CoordStrc tCoord;
         tCoord.nX = nX;
         tCoord.nY = nY;
         const int nUnitSize = UNITS_GetUnitSizeX(pUnit);
         COLLISION_GetFreeCoordinates(pRoom, &tCoord, nUnitSize, 0x1C09, 1);
-        D2_ASSERT(D2Common_10231(pDynamicPath, pUnit, pRoom, tCoord.nX, tCoord.nY), 0x1A9);
+        D2_ASSERT(PATH_ForceTeleportUnit(pDynamicPath, pUnit, pRoom, tCoord.nX, tCoord.nY), 0x1A9);
     }
     AUTOMAP_SkipAutomapReveal();
     if (pUnit == pPlayer)
@@ -2264,7 +2264,7 @@ static void CUNIT_FreeUnit(D2UnitStrc* pUnit)
         pUnit->pLight = 0;
     }
 
-    D2GfxLightStrc* pRoomLight = D2Common_10958(pUnit, 0);
+    D2GfxLightStrc* pRoomLight = SKILLS_SwapSkillListLight(pUnit, 0);
     if (pRoomLight)
     {
         DLIGHTMAP_ReleaseLight(pRoomLight);
@@ -2417,7 +2417,7 @@ void __fastcall CUNIT_SetPathTargetToTargetUnit(D2UnitStrc* pUnit, int nArg)
     {
         D2DynamicPathStrc* pPath = pUnit->pDynamicPath;
         D2_ASSERT(pPath, 0x7E2);
-        D2Common_10216(pPath, CLIENTS_GetUnitX(pTarget), CLIENTS_GetUnitY(pTarget), nArg);
+        PATH_SetDirectionToPoint(pPath, CLIENTS_GetUnitX(pTarget), CLIENTS_GetUnitY(pTarget), nArg);
     }
 }
 

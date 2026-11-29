@@ -123,7 +123,7 @@ void __fastcall PLRMODE_StartXY_Neutral(D2GameStrc* pGame, D2UnitStrc* pPlayer, 
 int __stdcall D2COMMON_11079_Return0(D2UnitStrc* pUnit, D2UnitStrc* pItem); // 0x0062A360
 
 
-void __stdcall sub_0063BE30(D2InventoryStrc* pInventory, int nBodyLoc); // 0x0063BE30
+void __stdcall INVENTORY_OnBodyLocChanged(D2InventoryStrc* pInventory, int nBodyLoc); // 0x0063BE30
 
 int __stdcall ITEMS_GetItemType(D2UnitStrc* pItem); // 0x0062B400
 
@@ -637,7 +637,7 @@ static void __stdcall PLRMODE_StartMovement(D2GameStrc* ptGame, D2UnitStrc* pPla
         break;
     }
 
-    D2Common_10142(pPath, pPlayer, 0);
+    PATH_CalculatePath(pPath, pPlayer, 0);
     UNITS_SetUsedSkill(pPlayer, 0);
 
     if (!PATH_GetNumberOfPathPoints(pPath))
@@ -804,7 +804,7 @@ static void __stdcall PLRMODE_RemoveEquippedItemForCorpse(D2GameStrc* pGame, int
     D2_ASSERT(hRemove, 0x25D);
     D2_ASSERT(hItem == hRemove, 0x25E);
 
-    sub_0063BE30(pInventory, nBodyloc);
+    INVENTORY_OnBodyLocChanged(pInventory, nBodyloc);
 
     if (ITEMS_GetItemType(hItem) == ITEMTYPE_BELT)
     {

@@ -241,7 +241,7 @@ int __stdcall SKILLS_GetParam1(D2SkillStrc* pSkill); // 0x006444A0
 
 int __stdcall MONSTERS_IsBoss(D2MonStatsTxt* pMonStatsTxtRecord, D2UnitStrc* pMonster); // 0x0063E9F0
 
-extern "C" int __fastcall MONSTERUNIQUE_CheckMonTypeFlag(D2UnitStrc* pUnit, unsigned short wMask); // 0x005A0180
+int __fastcall MONSTERUNIQUE_CheckMonTypeFlag(D2UnitStrc* pUnit, int nFlag); // 0x005A0180
 
 
 D2LevelsTxt* __stdcall DATATBLS_GetLevelsTxtRecord(int nLevelId); // 0x0061DB70
@@ -696,7 +696,7 @@ int __fastcall SKILLS_SrvDo137_FenrisRage(D2GameStrc* pGame, D2UnitStrc* pUnit, 
         return 0;
     }
 
-    if (!D2COMMON_11018(pTarget))
+    if (!SKILLS_IsSelectableSoftCorpse(pTarget))
     {
         return 0;
     }
@@ -1802,7 +1802,7 @@ void __fastcall SKILLS_MissileInit_SeededChargedBolt(D2UnitStrc* pMissile, int n
     SEED_InitLowSeed(&pMissile->pSeed, nLowSeed);
     PATH_SetType(pPath, PATHTYPE_CHARGEDBOLT);
     PATH_SetNewDistance(pPath, nTotalFrames);
-    D2Common_10142(pPath, pMissile, 0);
+    PATH_CalculatePath(pPath, pMissile, 0);
 }
 
 // 0x005D4150

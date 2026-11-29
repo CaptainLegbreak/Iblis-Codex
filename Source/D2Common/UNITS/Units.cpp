@@ -257,7 +257,7 @@ extern unsigned int gdwNoBlockItemCodes[]; // 0x00744580
 
 extern unsigned int gnNoBlockItemCodeCount; // 0x00744584
 
-unsigned int __stdcall D2Common_11069(D2UnitStrc* pMonster, unsigned int nIndex, unsigned int nComponent); // 0x00664860
+unsigned int __stdcall MONSTERS_GetComponentCode(D2UnitStrc* pMonster, unsigned int nIndex, unsigned int nComponent); // 0x00664860
 
 int __stdcall UNITS_GetMeleeRange(D2UnitStrc* pUnit); // 0x00622870
 
@@ -298,7 +298,7 @@ void __stdcall UNITS_MergeDualWieldWeaponStatLists(D2UnitStrc* pUnit, int bSet);
 
 
 
-unsigned int __stdcall D2Common_11043(D2UnitStrc* pUnit); // 0x00646170
+unsigned int __stdcall SKILLS_GetShapeshiftedAttackRate(D2UnitStrc* pUnit); // 0x00646170
 
 void __stdcall STATLIST_SetStat(D2StatListStrc* pStatList, int nStatId, int nValue, int nLayer); // 0x00627150
 
@@ -396,7 +396,7 @@ int __stdcall PATH_IsCurrentRoomInvalid(D2DynamicPathStrc* pPath); // 0x00648B30
 
 extern "C" void __stdcall PATH_SetCurrentRoomInvalid(D2DynamicPathStrc* pDynamicPath, int bInvalid); // 0x00648B40
 
-void __stdcall D2Common_10216(D2DynamicPathStrc* pPath, int nX, int nY, int bSetBothDirections); // 0x00649EF0
+void __stdcall PATH_SetDirectionToPoint(D2DynamicPathStrc* pPath, int nX, int nY, int bSetBothDirections); // 0x00649EF0
 
 enum
 {
@@ -1989,7 +1989,7 @@ void __stdcall UNITS_UpdateDirectionAndSpeed(D2UnitStrc* pUnit, int nX, int nY)
 {
     if (pUnit->pDynamicPath)
     {
-        D2Common_10216(pUnit->pDynamicPath, nX, nY, 0);
+        PATH_SetDirectionToPoint(pUnit->pDynamicPath, nX, nY, 0);
     }
 }
 
@@ -2465,7 +2465,7 @@ inline unsigned char MONSTERS_GetComponentInline(D2UnitStrc* pUnit, int nCompone
 }
 
 // 0x00623990
-D2UnitStrc* __stdcall D2Common_10434(D2UnitStrc* pUnit, int a2)
+D2UnitStrc* __stdcall UNITS_GetWeaponForSkill(D2UnitStrc* pUnit, int a2)
 {
     D2UnitStrc* pItem;
     int nBodyLoc;
@@ -2626,7 +2626,7 @@ int __fastcall UNITS_CanMonsterBlock(D2UnitStrc* pUnit)
         break;
     }
 
-    const unsigned int dwCode = D2Common_11069(pUnit, COMPOSIT_RIGHTHAND, MONSTERS_GetComponentInline(pUnit, COMPOSIT_RIGHTHAND));
+    const unsigned int dwCode = MONSTERS_GetComponentCode(pUnit, COMPOSIT_RIGHTHAND, MONSTERS_GetComponentInline(pUnit, COMPOSIT_RIGHTHAND));
     if (!dwCode)
     {
         return 0;
@@ -2976,7 +2976,7 @@ int __stdcall UNITS_IsInMeleeRange(D2UnitStrc* pUnit1, D2UnitStrc* pUnit2, int n
             case MONSTER_TENTACLE1:
             case MONSTER_TENTACLEHEAD1:
             {
-                const int nDistance = D2Common_10399(pUnit1, pUnit2);
+                const int nDistance = UNITS_GetDistanceToOtherUnit(pUnit1, pUnit2);
                 if (UNITS_GetMeleeRange(pUnit1) + 8 > nDistance)
                 {
                     return 1;
@@ -2987,7 +2987,7 @@ int __stdcall UNITS_IsInMeleeRange(D2UnitStrc* pUnit1, D2UnitStrc* pUnit2, int n
         }
 
         const int nRange = UNITS_GetMeleeRange(pUnit1) + nRangeBonus + 1;
-        const int nDistance = D2Common_10399(pUnit1, pUnit2);
+        const int nDistance = UNITS_GetDistanceToOtherUnit(pUnit1, pUnit2);
         if (nDistance > 0 && nRange < nDistance)
         {
             return 0;
@@ -3063,7 +3063,7 @@ int __fastcall UNITS_GetHitClass(D2UnitStrc* pUnit)
     {
         if (pUnit->dwUnitType == UNIT_PLAYER)
         {
-            if (D2UnitStrc* pItem = D2Common_10434(pUnit, 0))
+            if (D2UnitStrc* pItem = UNITS_GetWeaponForSkill(pUnit, 0))
                 return ITEMS_GetHitClassFromItem(pItem);
             else
                 return 1;
@@ -3080,7 +3080,7 @@ int __fastcall UNITS_GetHitClass(D2UnitStrc* pUnit)
 // 0x00623C60
 int __fastcall UNITS_GetWeaponClass(D2UnitStrc* pUnit)
 {
-    if (D2UnitStrc* pItem = D2Common_10434(pUnit, 1))
+    if (D2UnitStrc* pItem = UNITS_GetWeaponForSkill(pUnit, 1))
         return ITEMS_GetWeaponClassId(pItem);
     return 0;
 }
@@ -3092,7 +3092,7 @@ void __stdcall UNITS_MergeDualWieldWeaponStatLists(D2UnitStrc* pUnit, int a2)
     {
         return;
     }
-    D2UnitStrc* pWeapon = D2Common_10434(pUnit, a2);
+    D2UnitStrc* pWeapon = UNITS_GetWeaponForSkill(pUnit, a2);
     D2UnitStrc* pPrimaryWeapon = INVENTORY_GetLeftHandWeapon(pUnit->pInventory);
     if (!pWeapon)
     {
@@ -3554,7 +3554,7 @@ int __stdcall UNITS_GetFrameBonus(D2UnitStrc* pUnit)
     case 7:
     case 8:
     {
-        D2UnitStrc* pWeapon = D2Common_10434(pUnit, 1);
+        D2UnitStrc* pWeapon = UNITS_GetWeaponForSkill(pUnit, 1);
         unsigned short nWeaponClass = 0;
         if (pWeapon)
             nWeaponClass = ITEMS_GetWeaponClassId(pWeapon);
@@ -3564,7 +3564,7 @@ int __stdcall UNITS_GetFrameBonus(D2UnitStrc* pUnit)
     case 16:
         if (UNITS_CanDualWield(pUnit))
         {
-            D2UnitStrc* pWeapon = D2Common_10434(pUnit, 1);
+            D2UnitStrc* pWeapon = UNITS_GetWeaponForSkill(pUnit, 1);
             unsigned short nWeaponClass = 0;
             if (pWeapon)
                 nWeaponClass = ITEMS_GetWeaponClassId(pWeapon);
@@ -3888,7 +3888,7 @@ void __stdcall UnitUpdateAnimRateAndVel(D2UnitStrc* pUnit, const char* szFile, i
         unsigned int nBaseSpeed = 0;
         if (STATES_CheckStateMaskOnUnit(pUnit, 0x26))
         {
-            nBaseSpeed = D2Common_11043(pUnit);
+            nBaseSpeed = SKILLS_GetShapeshiftedAttackRate(pUnit);
         }
 
         if (!nBaseSpeed)
@@ -4088,7 +4088,7 @@ int __stdcall UNITS_IsObjectInInteractRange(D2UnitStrc* pUnit, D2UnitStrc* pObje
         return 0;
     }
 
-    if ((unsigned int)D2Common_10399(pUnit, pObject) <= 0)
+    if ((unsigned int)UNITS_GetDistanceToOtherUnit(pUnit, pObject) <= 0)
     {
         return 1;
     }

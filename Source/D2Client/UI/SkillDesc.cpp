@@ -1971,8 +1971,8 @@ static int __stdcall SKILLDESC_GetWeaponDamage(int* pMinDamage, int* pMaxDamage,
         DATATBLS_GetItemsTxtRecord(!pItem ? -1 : pItem->dwClassId);
         if (bStatBonus)
         {
-            nMin = D2Common_11248(pUnit, pItem, 0x15);
-            nMax = D2Common_11248(pUnit, pItem, 0x16);
+            nMin = STATLIST_GetUnitStat(pUnit, pItem, 0x15);
+            nMax = STATLIST_GetUnitStat(pUnit, pItem, 0x16);
         }
         else if (INVENTORY_GetWieldType(pUnit, pInventory) != 2)
         {
@@ -3318,7 +3318,7 @@ void __fastcall SKILLDESC_DrawMasteryWeaponDamage(D2UnitStrc* pUnit, D2SkillStrc
     nColor = SKILLDESC_GetETypeColor(pSkillsTxt->nEType);
     SKILLDESC_AddScaledWeaponDamage(pUnit, &nMin, &nMax, &nColor, pSkillsTxt->nSrcDam, pSkill, 0);
 
-    if (D2Common_10434(pUnit, 1))
+    if (UNITS_GetWeaponForSkill(pUnit, 1))
     {
         if (INVENTORY_GetWieldType(pUnit, pUnit->pInventory) == 2)
         {
@@ -4473,7 +4473,7 @@ void __fastcall SKILLDESC_MissileInit(D2UnitStrc* pMissile, int nSeed)
     SEED_InitLowSeed(&pMissile->pSeed, nSeed);
     PATH_SetType(pDynamicPath, 10);
     PATH_SetNewDistance(pDynamicPath, nFrames);
-    D2Common_10142(pDynamicPath, pMissile, 0);
+    PATH_CalculatePath(pDynamicPath, pMissile, 0);
 }
 
 
@@ -4654,7 +4654,7 @@ int __fastcall SKILLDESC_CltDoChargedMissile(D2UnitStrc* pUnit, int nSkillId, in
             return 0;
         }
 
-        D2Common_10216(pUnit->pDynamicPath, CLIENTS_GetUnitX(pNext), CLIENTS_GetUnitY(pNext), 0);
+        PATH_SetDirectionToPoint(pUnit->pDynamicPath, CLIENTS_GetUnitX(pNext), CLIENTS_GetUnitY(pNext), 0);
         int nUnitType = -1;
         if (pNext)
         {
