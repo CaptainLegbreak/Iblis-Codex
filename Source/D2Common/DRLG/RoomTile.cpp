@@ -16,6 +16,8 @@
 #include "FogApi.h"
 #include "D2CMPApi.h"
 #include "D2ClientApi.h"
+#include "D2LanguageNames.h"
+// build: symbol _gaszLanguageNames 0x007498F4
 
 #pragma function(memset)
 

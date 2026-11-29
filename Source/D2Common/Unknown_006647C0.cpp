@@ -5,6 +5,8 @@
 #include "D2Txt.h"
 #include "D2CommonApi.h"
 #include "D2ClientApi.h"
+#include "D2LanguageNames.h"
+// build: symbol _gaszLanguageNames 0x007488C0
 
 
 enum

@@ -11,6 +11,8 @@
 #include "D2CommonInternal.h"
 #include "D2Path.h"
 #include "FogApi.h"
+#include "D2LanguageNames.h"
+// build: symbol _gaszLanguageNames 0x00749CB4
 
 struct D2DrlgStrc;
 

@@ -3,6 +3,8 @@
 #include "D2Drlg.h"
 #include "D2DrlgMaps.h"
 #include "D2LevelTxt.h"
+#include "D2LanguageNames.h"
+// build: symbol _gaszLanguageNames 0x0074996C
 
 struct D2DrlgCoordStrc;
 

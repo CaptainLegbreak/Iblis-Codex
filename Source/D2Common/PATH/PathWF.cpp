@@ -6,6 +6,8 @@
 #include "D2DrlgPresets.h"
 #include "D2PathFoWallContext.h"
 #include "FogApi.h"
+#include "D2LanguageNames.h"
+// build: symbol _gaszLanguageNames 0x00749B34
 
 struct D2DynamicPathStrc;
 

@@ -1,6 +1,8 @@
 #include "D2Drlg.h"
 #include "D2DrlgMaps.h"
 #include "FogApi.h"
+#include "D2LanguageNames.h"
+// build: symbol _gaszLanguageNames 0x00749BC4
 
 struct D2PoolSystemStrc;
 struct D2DrlgCoordStrc;
@@ -312,4 +314,3 @@ void __fastcall DRLGVER_GetCoordDiff(D2DrlgVertexStrc* pVertex, int* pDirectionX
     }
 }
 
-#include "gen/data/Source/D2Common/DRLG/DrlgVer.inc"

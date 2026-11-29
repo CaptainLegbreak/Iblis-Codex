@@ -1992,4 +1992,7 @@ void __stdcall DATATBLS_AddOrChangeRunesTxtRecord(int nRecordId, D2RunesTxt* pRe
     sgtRuneWordsTblDesc.pRunesTxt[nRecordId] = *pRecord;
 }
 
-#include "gen/data/Source/D2Common/DATATBLS/ItemTbls.inc"
+// Included here and not with the other headers: its names ahead of the unit's code change 0x00633F40
+// (docs/declaration-order.md).
+#include "D2LanguageNames.h"
+// build: symbol _gaszLanguageNames 0x00744724

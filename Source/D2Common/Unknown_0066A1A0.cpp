@@ -1,6 +1,8 @@
 #include "D2DataTbls.h"
 #include "D2TxtItems.h"
 #include "FogApi.h"
+#include "D2LanguageNames.h"
+// build: symbol _gaszLanguageNames 0x00749708
 
 extern D2CubeMainTxt* gpCubeMainTxt; // 0x0096D628
 void __stdcall DATATBLS_UnloadBin(void* pBinFile);                                                               // 0x006125C0
@@ -44,4 +46,3 @@ void __fastcall sub_0066A270_Nop(void* hArchive)
 // build: symbol ?D2COMMON_10916_Return@* 0x0066A280
 void __fastcall D2COMMON_10916_Return(); // 0x0066A280
 
-#include "gen/data/Source/D2Common/Unknown_0066A1A0.inc"

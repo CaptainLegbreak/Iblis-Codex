@@ -1184,6 +1184,10 @@ void __fastcall DRLGOUTPLACE_SetAct1OutdoorFlags(D2DrlgLevelStrc* pLevel, int nI
     }
 }
 
+// Included here and not with the other headers: its names ahead of the unit's code change 0x00677880
+// (docs/declaration-order.md).
+#include "D2LanguageNames.h"
+// build: symbol _gaszLanguageNames 0x007499E4
 #include "gen/data/Source/D2Common/DRLG/OutPlace.inc"
 
 typedef int (__fastcall* DRLGLINKFN)(D2DrlgLevelLinkDataStrc* pLevelLinkData);

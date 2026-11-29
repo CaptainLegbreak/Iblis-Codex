@@ -7,6 +7,8 @@
 #include "D2DataTbls.h"
 #include "FogApi.h"
 #include "D2CommonApi.h"
+#include "D2LanguageNames.h"
+// build: symbol _gaszLanguageNames 0x007443A8
 
 struct D2PoolSystemStrc;
 struct D2DrlgActStrc;

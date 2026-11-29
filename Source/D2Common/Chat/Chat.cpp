@@ -1,4 +1,6 @@
 #include "D2LangApi.h"
+#include "D2LanguageNames.h"
+// build: symbol _gaszLanguageNames 0x007465E8
 #pragma intrinsic(strlen, strcpy)
 
 struct D2PoolSystemStrc;
@@ -94,4 +96,3 @@ void __stdcall CHAT_SetLangIdInHoverMsg(D2HoverTextStrc* pHoverMsg, unsigned cha
     pHoverMsg->nLangId = nLangId;
 }
 
-#include "gen/data/Source/D2Common/Chat/Chat.inc"

@@ -37,6 +37,8 @@
 #include "StormApi.h"
 #include "D2CommonApi.h"
 #include "D2ClientApi.h"
+#include "D2LanguageNames.h"
+// build: symbol _gaszLanguageNames 0x00744508
 
 #define FP16_SHIFT 16
 
