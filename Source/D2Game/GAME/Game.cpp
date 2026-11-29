@@ -2501,7 +2501,7 @@ static void __stdcall GAME_SendSaveFilePart(D2GameStrc* pGame, D2ClientStrc* pCl
         ++pClient->nSaveHeaderSendFailures;
     }
 
-    sub_0040B480(pClient->pGame->pMemoryPool, pPacket, ".\\GAME\\Game.cpp", 0x92A, 0);
+    FOG_FreePool(pClient->pGame->pMemoryPool, pPacket, ".\\GAME\\Game.cpp", 0x92A, 0);
 
     if (pClient->nSaveHeaderSendFailures >= 3)
     {

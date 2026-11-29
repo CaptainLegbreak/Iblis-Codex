@@ -1804,7 +1804,7 @@ static int __stdcall SKILLS_ApplySandLeaperKnockback(D2GameStrc* pGame, int nX, 
     PATH_RecacheRoomIfNeeded(pPath);
     PATH_SetNewDistance(pPath, 5);
     PATH_SetStepNum(pPath, 1);
-    PATH_SetTargetUnit(pPath, 0);
+    PATH_SetPathTarget(pPath, 0);
 
     nX = 3 * nX - 2 * CLIENTS_GetUnitX(pTarget);
     nY = 3 * nY - 2 * CLIENTS_GetUnitY(pTarget);

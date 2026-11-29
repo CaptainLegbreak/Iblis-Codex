@@ -2996,10 +2996,10 @@ D2UnitStrc* __fastcall D2GAME_CreateItemEx(D2GameStrc* pGame, D2ItemDropStrc* pI
 
     if (pItemDrop->bForce)
     {
-        ITEMS_SetItemFlag(pItem, 0x10, sub_006287A0_TestFlags(pItemDrop->dwFlags1, 0x10));
-        ITEMS_SetItemFlag(pItem, 0x1000, sub_006287A0_TestFlags(pItemDrop->dwFlags1, 0x1000));
+        ITEMS_SetItemFlag(pItem, 0x10, ITEMS_CheckIfFlagIsSet(pItemDrop->dwFlags1, 0x10));
+        ITEMS_SetItemFlag(pItem, 0x1000, ITEMS_CheckIfFlagIsSet(pItemDrop->dwFlags1, 0x1000));
 
-        if (!ITEMS_GetItemFormat(pItem) && !ITEMSIsA(pItem, 3) && sub_006287A0_TestFlags(pItemDrop->dwFlags1, 0x800) && !sub_006287A0_TestFlags(ITEMS_GetItemFlags(pItem), 0x800))
+        if (!ITEMS_GetItemFormat(pItem) && !ITEMSIsA(pItem, 3) && ITEMS_CheckIfFlagIsSet(pItemDrop->dwFlags1, 0x800) && !ITEMS_CheckIfFlagIsSet(ITEMS_GetItemFlags(pItem), 0x800))
         {
             if (ITEMS_GetMaxSockets(pItem))
             {
@@ -3011,9 +3011,9 @@ D2UnitStrc* __fastcall D2GAME_CreateItemEx(D2GameStrc* pGame, D2ItemDropStrc* pI
             }
         }
 
-        ITEMS_SetItemFlag(pItem, 0x800, sub_006287A0_TestFlags(pItemDrop->dwFlags1, 0x800));
-        ITEMS_SetItemFlag(pItem, 0x100, sub_006287A0_TestFlags(pItemDrop->dwFlags1, 0x100));
-        ITEMS_SetItemFlag(pItem, 0x20000, sub_006287A0_TestFlags(pItemDrop->dwFlags1, 0x20000));
+        ITEMS_SetItemFlag(pItem, 0x800, ITEMS_CheckIfFlagIsSet(pItemDrop->dwFlags1, 0x800));
+        ITEMS_SetItemFlag(pItem, 0x100, ITEMS_CheckIfFlagIsSet(pItemDrop->dwFlags1, 0x100));
+        ITEMS_SetItemFlag(pItem, 0x20000, ITEMS_CheckIfFlagIsSet(pItemDrop->dwFlags1, 0x20000));
 
         if (ITEMS_GetItemType(pItem) == ITEMTYPE_GOLD)
         {
@@ -3036,7 +3036,7 @@ D2UnitStrc* __fastcall D2GAME_CreateItemEx(D2GameStrc* pGame, D2ItemDropStrc* pI
         {
             ITEMS_SetEarName(pItem, pItemDrop->szName);
             ITEMS_SetEarLevel(pItem, *(unsigned char*)&pItemDrop->eEarLvl);
-            ITEMS_SetItemFlag(pItem, 0x8000, sub_006287A0_TestFlags(pItemDrop->dwFlags1, 0x8000));
+            ITEMS_SetItemFlag(pItem, 0x8000, ITEMS_CheckIfFlagIsSet(pItemDrop->dwFlags1, 0x8000));
         }
         else
         {
@@ -3064,7 +3064,7 @@ D2UnitStrc* __fastcall D2GAME_CreateItemEx(D2GameStrc* pGame, D2ItemDropStrc* pI
         }
     }
 
-    if (sub_006287A0_TestFlags(ITEMS_GetItemFlags(pItem), 0x1000000))
+    if (ITEMS_CheckIfFlagIsSet(ITEMS_GetItemFlags(pItem), 0x1000000))
     {
         if (pItemDrop->bForce)
         {
