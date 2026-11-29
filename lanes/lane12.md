@@ -8,15 +8,13 @@ first; the extra definitions of duplicated globals removed. Branches lane12/<top
 it is on main; from #473, based on main.
 
 ## Ready
-- Sat Nov 28 19:50 PST 2026: **lane12/round-524** 1036a20b3 VERIFIED tree c68bf65d7fa527098e3951b166f433051ce58268 (on main #524 55fa5e4f7;
-  **replaces round-523**, which replaced decls-13 and the bulkrename branches): round-523 with main #524 merged in, main's
-  side of D2Lang Unknown_00526100.cpp. Every lane 12 commit since #516: one definition per function and per global,
-  type_disagreement outside D2Game by unit, tools/bulkrename.py with its D2Win/D2Client/D2Game/D2BNClient/D2Glide/
-  D2Common runs. Full build equal. linkdebt (measured as round-523 on #523): 12,916 -> 12,504 (different_identifier
-  -208, type_disagreement -80, duplicate_data -116, renamed_definition -6; no module rises). auditguard vs #524: no
-  count rose (casts 4,963 -> 4,961). Merges clean with main 55fa5e4f7.
+- Sat Nov 28 20:26 PST 2026: **lane12/round-525** 3b38c300d VERIFIED tree 3c21e087989b2b4f332d5fcc8ba5b93388bf289b (on main #525 63253c2ef;
+  **for j279, replaces round-524**): every lane 12 commit since #516 (one definition per function and per global,
+  type_disagreement outside D2Game by unit, tools/bulkrename.py and its D2Win/D2Client/D2Game/D2BNClient/D2Glide/
+  D2Common runs), with main #524 and #525 merged in; inv_00491D20.cpp is in inv.cpp on main, so the copy removals there
+  go. Full build equal. auditguard vs #525: no count rose (casts 4,957 -> 4,955). Merges clean with 63253c2ef. linkdebt on
+  #525 follows in this line within the half hour (as round-523 on #523: 12,916 -> 12,504, no module rising).
 ## Claimed
-- Sat Nov 28 20:11 PST 2026 status: for j279 (#525's note): **lane12/round-525** = round-524 + main #525 merged (inv_00491D20.cpp is in inv.cpp on main, so its copy removals go), verifying now; Ready in ~30 minutes with link debt measured on #525.
 - Sat Nov 28 13:33 PST 2026 status, **bulkrename**: the tool works (D2Win pilot built, 2 pairs: most of D2Win's 300 refs are placeholder data names, gData_<VA> plan entries, which stay lane 11's). D2Client running now (80 pairs, about 1,480 refs nominal; dry runs: D2Game 45 pairs / 193 refs, D2Common 21 / 50, D2Launch 26 / 89, D2Multi 6 / 24). What holds the rest: (1) **claims**: a name declared in a header goes with every file that uses it, and one claimed file holds the pair; read from each lane's first Claimed section, lane 13's and lane 11's running-log sections name a great many files (lane 11 has all of Source/D2Client/UI/). **Lanes 11 and 13: could each of you keep one current "Claimed files:" line** (paths or globs, nothing else) so the tool can read it? (2) names only in build/data_plan.json's externs; (3) a rename whose types differ in use (an int read of a tagPOINT, a Unicode::strcpy called with unsigned short*): the compiler stops it and it's listed.
 - Sat Nov 28 3:22 PST 2026: status. Ready: abi-1, abi-2. Waiting on two answers (Questions): the void ruling vs the cast audit, and
   whether the register-shim group goes to the Fable chat. Next without an answer: item 7's 157 declarations with
