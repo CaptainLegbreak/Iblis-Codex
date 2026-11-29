@@ -82,12 +82,6 @@ struct D2ShrineTableStrc;
 
 struct D2CurseStrc;
 
-struct D2SkillContext00583BF0Strc;
-
-struct D2Event00583BF0Strc;
-
-struct D2EventState00583BF0Strc;
-
 struct D2TimerArg2Strc;
 
 struct D2ObeliskPowerUpStrc;
@@ -231,7 +225,7 @@ struct D2ShrineTableStrc
     int nStateId;
 };
 
-extern const D2ShrineTableStrc sgcptShrineChart[]; // 0x006E1850
+extern const D2ShrineTableStrc sgcptShrineChart[24]; // 0x006E1850
 
 D2UnitStrc* __stdcall INVENTORY_GetLeftHandWeapon(D2InventoryStrc* pInventory); // 0x0063BEF0
 
@@ -250,28 +244,6 @@ D2StatListStrc* __fastcall OBJMODE_ApplyShrineCurse(D2UnitStrc* pUnit, D2UnitStr
 
 
 static int __stdcall OBJMODE_CalculateShrineStatBonus(int nStatId, int nValue, D2UnitStrc* pUnit); // 0x00583840
-
-struct D2SkillContext00583BF0Strc
-{
-    unsigned char unk_00[4];
-    D2UnitStrc* pUnit;
-    D2UnitStrc* pTarget;
-};
-
-struct D2Event00583BF0Strc
-{
-    unsigned char nType;
-    unsigned char unk_01[0x0B];
-    int nDuration;
-};
-
-struct D2EventState00583BF0Strc
-{
-    int nState;
-    int unk_04[2];
-};
-
-extern D2EventState00583BF0Strc gaShrineSkillBoostStates[]; // 0x006E1858
 
 
 int __fastcall OBJECTS_OperateFunction07_ExplodingBarrel(D2ObjOperateFnStrc* pOp); // 0x00584330
@@ -354,7 +326,7 @@ extern const int gnChestActLevelIds[10]; // 0x006E1988
 D2ObjectControlStrc* __fastcall OBJRGN_GetObjectControlFromGame(D2GameStrc* pGame, D2ActiveRoomStrc* pRoom); // 0x00546FA0
 
 
-void __fastcall D2GAME_SHRINES_SkillBoost(D2SkillContext00583BF0Strc* pContext, D2Event00583BF0Strc* pEvent);
+void __fastcall D2GAME_SHRINES_SkillBoost(D2ObjOperateFnStrc* pOp, D2ShrinesTxt* ptShrineData);
 
 
 struct D2SkillStrc;
@@ -474,18 +446,6 @@ int __stdcall SKILLS_GetSkillMode(D2SkillStrc* pSkill); // 0x00644360
 typedef void (__fastcall* MissileInitFunc)(D2UnitStrc*, int);
 
 
-struct D2SfxStrc
-{
-    D2GameStrc* pGame;
-    D2UnitStrc* pObject;
-    D2UnitStrc* pOwner;
-};
-
-struct D2SfxArgStrc
-{
-    int unk, nDamagePct, nRadius;
-};
-
 
 void __stdcall UNITFINDS_InitializeUnitFindData(D2PoolSystemStrc* pMemPool, D2UnitFindDataStrc* pFind, D2ActiveRoomStrc* pRoom, int nX, int nY, int nSize, void* pfnTest, D2UnitFindArgStrc* pArg); // 0x0065A950
 
@@ -524,7 +484,7 @@ D2UnitStrc* __fastcall OBJMODE_DropItemWithCodeAndQuality(D2GameStrc* pGame, D2U
 
 int __fastcall OBJECTS_OperateFunction27_TeleportPad(D2ObjOperateFnStrc* pOp, int nOperate);
 
-void __fastcall D2GAME_SHRINES_Gem(D2ObjOperateFnStrc* pOp, int nOperate);
+void __fastcall D2GAME_SHRINES_Gem(D2ObjOperateFnStrc* pOp, D2ShrinesTxt* ptShrineData);
 
 void __fastcall D2GAME_SHRINES_CombatBoost(D2ObjOperateFnStrc* pOp, D2ShrinesTxt* pShrinesTxtRecord); // 0x005839B0
 
@@ -3604,20 +3564,20 @@ void __fastcall OBJMODE_RemoveStaminaShrine(D2UnitStrc* pUnit, int nState, D2Sta
 }
 
 // 0x00583BF0
-void __fastcall D2GAME_SHRINES_SkillBoost(D2SkillContext00583BF0Strc* pContext, D2Event00583BF0Strc* pEvent)
+void __fastcall D2GAME_SHRINES_SkillBoost(D2ObjOperateFnStrc* pOp, D2ShrinesTxt* ptShrineData)
 {
     D2CurseStrc tCurse = {};
-    tCurse.pUnit = pContext->pUnit;
-    tCurse.pTarget = pContext->pTarget;
+    tCurse.pUnit = pOp->hObject;
+    tCurse.pTarget = pOp->hPlayer;
     tCurse.nSkill = 0;
     tCurse.nSkillLevel = 0;
-    tCurse.nDuration = pEvent->nDuration;
+    tCurse.nDuration = ptShrineData->dwDurationInFrames;
     tCurse.nStat = 11;
     tCurse.nStatValue = 0;
-    tCurse.nState = gaShrineSkillBoostStates[pEvent->nType].nState;
+    tCurse.nState = sgcptShrineChart[ptShrineData->bCode].nStateId;
     tCurse.pStateRemoveCallback = OBJMODE_RemoveSkillShrine;
     SKILLS_ApplyStateEffect(&tCurse);
-    SKILLS_RefreshPassivesAndPetLimits(pContext->pTarget);
+    SKILLS_RefreshPassivesAndPetLimits(pOp->hPlayer);
 }
 
 // 0x00583A70
@@ -3635,7 +3595,7 @@ void __fastcall D2GAME_SHRINES_Stamina(D2ObjOperateFnStrc* pOp, D2ShrinesTxt* pt
 }
 
 // 0x00582C40
-void __fastcall D2GAME_SHRINES_Gem(D2ObjOperateFnStrc* pOp, int nOperate)
+void __fastcall D2GAME_SHRINES_Gem(D2ObjOperateFnStrc* pOp, D2ShrinesTxt* ptShrineData)
 {
     D2InventoryStrc* pInventory = pOp->hPlayer->pInventory;
     D2UnitStrc* pItem = INVENTORY_GetBackPackItemByType(pInventory, ITEMTYPE_GEM, 0);
@@ -3689,19 +3649,19 @@ void __fastcall D2GAME_SHRINES_Gem(D2ObjOperateFnStrc* pOp, int nOperate)
 }
 
 // 0x00582DA0
-void __fastcall D2GAME_SHRINES_Storm(D2SfxStrc* pSfx, D2SfxArgStrc* pArgs)
+void __fastcall D2GAME_SHRINES_Storm(D2ObjOperateFnStrc* pOp, D2ShrinesTxt* ptShrineData)
 {
-    D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pSfx->pObject);
-    int nX = CLIENTS_GetUnitX_Local(pSfx->pObject);
-    int nY = CLIENTS_GetUnitY_Local(pSfx->pObject);
+    D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pOp->hObject);
+    int nX = CLIENTS_GetUnitX_Local(pOp->hObject);
+    int nY = CLIENTS_GetUnitY_Local(pOp->hObject);
     D2UnitFindArgStrc arg;
     memset(&arg, 0, sizeof(arg));
     arg.nFlags = 0x583;
     arg.nX = nX;
     arg.nY = nY;
-    arg.nSize = pArgs->nRadius;
+    arg.nSize = ptShrineData->dwArg1;
     D2UnitFindDataStrc data;
-    UNITFINDS_InitializeUnitFindData(pSfx->pGame->pMemoryPool, &data, pRoom, nX, nY, pArgs->nRadius, (void*)OBJMODE_IsLivingPlayerOrMonster, &arg);
+    UNITFINDS_InitializeUnitFindData(pOp->pGame->pMemoryPool, &data, pRoom, nX, nY, ptShrineData->dwArg1, (void*)OBJMODE_IsLivingPlayerOrMonster, &arg);
     UNITFINDS_FindAllMatchingUnitsInNeighboredRooms(&data);
     for (int i = 0; i < data.nIndex; ++i)
     {
@@ -3709,7 +3669,7 @@ void __fastcall D2GAME_SHRINES_Storm(D2SfxStrc* pSfx, D2SfxArgStrc* pArgs)
         if (pUnit && (pUnit->dwUnitType == UNIT_MONSTER || pUnit->dwUnitType == UNIT_PLAYER) && !SUNIT_IsDead(pUnit))
         {
             int nLife = STATLIST_UnitGetStatValue(pUnit, STAT_HITPOINTS, 0) >> 8;
-            STATLIST_AddUnitStat(pUnit, STAT_HITPOINTS, (pArgs->nDamagePct * nLife / -100) << 8, 0);
+            STATLIST_AddUnitStat(pUnit, STAT_HITPOINTS, (ptShrineData->dwArg0 * nLife / -100) << 8, 0);
         }
     }
     UNITFINDS_FreeUnitFindData(&data);
@@ -3720,17 +3680,17 @@ void __fastcall D2GAME_SHRINES_Storm(D2SfxStrc* pSfx, D2SfxArgStrc* pArgs)
             D2MissileStrc missile;
             memset(&missile, 0, sizeof(missile));
             missile.dwFlags = 3;
-            missile.nX = CLIENTS_GetUnitX_Local(pSfx->pObject);
-            missile.nY = CLIENTS_GetUnitY_Local(pSfx->pObject);
+            missile.nX = CLIENTS_GetUnitX_Local(pOp->hObject);
+            missile.nY = CLIENTS_GetUnitY_Local(pOp->hObject);
             missile.nTargetX = (i & 1) ? 5 * i : -5 * i;
             missile.nTargetY = (j & 1) ? 5 * j : -5 * j;
-            missile.pOwner = pSfx->pOwner;
+            missile.pOwner = pOp->hPlayer;
             missile.nMissile = MISSILE_FIREBALL;
-            int nSkillLevel = STATLIST_UnitGetStatValue(pSfx->pOwner, STAT_LEVEL, 0) / 5;
+            int nSkillLevel = STATLIST_UnitGetStatValue(pOp->hPlayer, STAT_LEVEL, 0) / 5;
             if (nSkillLevel < 1) nSkillLevel = 1;
             else if (nSkillLevel > 8) nSkillLevel = 8;
             missile.nSkillLevel = nSkillLevel;
-            MISSILES_CreateMissileFromParams(pSfx->pGame, &missile);
+            MISSILES_CreateMissileFromParams(pOp->pGame, &missile);
         }
     }
 }
@@ -3976,5 +3936,32 @@ static int __stdcall OBJMODE_CalculateShrineStatBonus(int nStatId, int nValue, D
 
     return nValue * nStatValue / 100;
 }
+
+extern const D2ShrineTableStrc sgcptShrineChart[24] = { // 0x006E1850
+    { 0, -1, 0 },
+    { &D2GAME_SHRINES_Refill, -1, 0 },
+    { &D2GAME_SHRINES_Health, -1, 0 },
+    { &D2GAME_SHRINES_FillMana, -1, 0 },
+    { &D2GAME_SHRINES_ExchangeHealth, -1, 0 },
+    { &D2GAME_SHRINES_ExchangeMana, -1, 0 },
+    { &D2GAME_SHRINES_DefensiveBoost, 171, 128 },
+    { &D2GAME_SHRINES_CombatBoost, -1, 129 },
+    { &D2GAME_SHRINES_DefensiveBoost, 39, 131 },
+    { &D2GAME_SHRINES_DefensiveBoost, 43, 132 },
+    { &D2GAME_SHRINES_DefensiveBoost, 41, 130 },
+    { &D2GAME_SHRINES_DefensiveBoost, 45, 133 },
+    { &D2GAME_SHRINES_SkillBoost, 11, 134 },
+    { &D2GAME_SHRINES_DefensiveBoost, 27, 135 },
+    { &D2GAME_SHRINES_Stamina, 162, 136 },
+    { &D2GAME_SHRINES_DefensiveBoost, 85, 137 },
+    { &D2GAME_SHRINES_Enirhs, -1, 0 },
+    { &D2GAME_SHRINES_Portal, -1, 0 },
+    { &D2GAME_SHRINES_Gem, -1, 0 },
+    { &D2GAME_SHRINES_Storm, -1, 0 },
+    { &D2GAME_SHRINES_Monster, -1, 0 },
+    { &D2GAME_SHRINES_Exploding, -1, 0 },
+    { &D2GAME_SHRINES_Poison, -1, 0 },
+    { 0, -1, 0 }
+};
 
 #include "gen/data/Source/D2Game/OBJECTS/ObjMode.inc"
