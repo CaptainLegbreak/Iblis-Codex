@@ -1764,7 +1764,7 @@ int __fastcall SKILLDESC_CltStartSetTargetParams(D2UnitStrc* pUnit, int nSkillId
     }
 
 // build: symbol ?CUNIT_GetPlayerUnit@* 0x00463DD0
-    if (pUnit == CUNIT_GetPlayerUnit() && !D2COMMON_11021(pTarget))
+    if (pUnit == CUNIT_GetPlayerUnit() && !SKILLS_IsUsableCorpse(pTarget))
     {
         return 0;
     }

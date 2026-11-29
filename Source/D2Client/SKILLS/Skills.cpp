@@ -1250,7 +1250,7 @@ static int __stdcall SKILLS_StartClientSkill(int nOwnerGUID, int nSkillLevel, D2
             return 0;
         }
 
-        if (!D2Common_11026(nX, nY, pUnit, nCollisionMask))
+        if (!SKILLS_TestLineToUnit(nX, nY, pUnit, nCollisionMask))
         {
             return 0;
         }
@@ -2580,7 +2580,7 @@ int __fastcall SKILLS_TestTarget11019(D2UnitStrc* pUnit, int nSkillId, int nSkil
         return 0;
     }
 
-    return D2COMMON_11019(pTarget) != 0;
+    return SKILLS_IsFindItemCorpse(pTarget) != 0;
 }
 
 // 0x004C7F00

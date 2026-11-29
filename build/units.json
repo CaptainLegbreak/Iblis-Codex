@@ -67509,7 +67509,7 @@
     {
      "va": "0x00645460",
      "length": 92,
-     "name": "D2Common_11016"
+     "name": "SKILLS_GetSkillRange"
     },
     {
      "va": "0x006454C0",
@@ -67529,7 +67529,7 @@
     {
      "va": "0x006455E0",
      "length": 66,
-     "name": "D2COMMON_11019"
+     "name": "SKILLS_IsFindItemCorpse"
     },
     {
      "va": "0x00645630",
@@ -67539,7 +67539,7 @@
     {
      "va": "0x00645680",
      "length": 66,
-     "name": "D2COMMON_11021"
+     "name": "SKILLS_IsUsableCorpse"
     },
     {
      "va": "0x006456D0",
@@ -67564,7 +67564,7 @@
     {
      "va": "0x00645950",
      "length": 158,
-     "name": "D2Common_11026"
+     "name": "SKILLS_TestLineToUnit"
     },
     {
      "va": "0x006459F0",

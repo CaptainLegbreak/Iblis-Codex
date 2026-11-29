@@ -2210,7 +2210,7 @@ void __stdcall SKILLS_AdvanceSkillSeed(D2UnitStrc* pUnit, int bByUnitId, int nSk
 }
 
 // 0x00645460
-int __stdcall D2Common_11016(D2UnitStrc* pUnit, D2SkillStrc* pSkill)
+int __stdcall SKILLS_GetSkillRange(D2UnitStrc* pUnit, D2SkillStrc* pSkill)
 {
     if (!pSkill)
     {
@@ -2311,7 +2311,7 @@ int __stdcall SKILLS_IsSelectableSoftCorpse(D2UnitStrc* pUnit)
 }
 
 // 0x006455E0
-int __stdcall D2COMMON_11019(D2UnitStrc* pUnit)
+int __stdcall SKILLS_IsFindItemCorpse(D2UnitStrc* pUnit)
 {
     const int nUnitType = pUnit ? pUnit->dwUnitType : UNIT_INVALID;
     const int bCorpseSelectable = (nUnitType == UNIT_MONSTER && pUnit->dwAnimMode == MONMODE_DEAD && !STATES_CheckStateMaskUdeadOnUnit(pUnit)) ? MONSTERREGION_CheckMonStats2Flag(pUnit->dwClassId, MONSTATS2FLAGINDEX_CORPSESEL) : 0;
@@ -3189,7 +3189,7 @@ int __stdcall D2Common_11020(D2UnitStrc* pUnit)
 }
 
 // 0x00645680
-int __stdcall D2COMMON_11021(D2UnitStrc* pUnit)
+int __stdcall SKILLS_IsUsableCorpse(D2UnitStrc* pUnit)
 {
     const int nUnitType = pUnit ? pUnit->dwUnitType : UNIT_INVALID;
     const int bCorpseSelectable = (nUnitType == UNIT_MONSTER && pUnit->dwAnimMode == MONMODE_DEAD && !STATES_CheckStateMaskUdeadOnUnit(pUnit)) ? MONSTERREGION_CheckMonStats2Flag(pUnit->dwClassId, MONSTATS2FLAGINDEX_CORPSESEL) : 0;
@@ -4017,7 +4017,7 @@ int __stdcall SKILLS_TestLine(int nX1, int nY1, int nX2, int nY2, D2ActiveRoomSt
 }
 
 // 0x00645950
-int __stdcall D2Common_11026(int nX, int nY, D2UnitStrc* pUnit, int nColMask)
+int __stdcall SKILLS_TestLineToUnit(int nX, int nY, D2UnitStrc* pUnit, int nColMask)
 {
     int nUnitY = UNITS_GetYPositionInl(pUnit);
     int nUnitX = UNITS_GetXPositionInl(pUnit);

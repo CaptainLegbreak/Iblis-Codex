@@ -218,7 +218,7 @@ unsigned int __stdcall UNITS_SetNameInPlayerData(D2UnitStrc* ptUnit, char* szNam
 D2BooksTxt* __stdcall DATATBLS_GetBooksTxtRecord(int nIndex); // 0x006374B0
 void __stdcall ITEMS_AssignRarePrefix(D2UnitStrc* pItem, unsigned short nPrefix); // 0x00628010
 int __stdcall MONSTERS_IsDemon(D2UnitStrc* pMonster); // 0x0063E940
-int __stdcall D2Common_11026(int nX, int nY, D2UnitStrc* pUnit, int nColMask); // 0x00645950
+int __stdcall SKILLS_TestLineToUnit(int nX, int nY, D2UnitStrc* pUnit, int nColMask); // 0x00645950
 void __cdecl sub_006115F0_Empty(); // 0x006115F0
 void __cdecl PROFCORE_CloseLog(); // 0x00611600
 int __stdcall ENVIRONMENT_GetIntensityFromAct(D2DrlgActStrc* pAct); // 0x0061C0E0
@@ -293,7 +293,7 @@ void __stdcall UNITS_StopSequence(D2UnitStrc* pUnit); // 0x00623E00
 void __stdcall UNITS_SetShrineTxtRecordInObjectData(D2UnitStrc* pUnit, D2ShrinesTxt* pShrinesTxtRecord); // 0x00621BB0
 void __stdcall UNITS_AllocPlayerData(D2UnitStrc* ptUnit); // 0x00621F90
 void __stdcall SKILLS_InitSkillList(D2UnitStrc* pUnit); // 0x00647EE0
-int __stdcall D2Common_11016(D2UnitStrc* pUnit, D2SkillStrc* pSkill); // 0x00645460
+int __stdcall SKILLS_GetSkillRange(D2UnitStrc* pUnit, D2SkillStrc* pSkill); // 0x00645460
 void __stdcall DUNGEON_InitRoomTileAnimation(D2DrlgActStrc* pAct, D2ActiveRoomStrc* pRoom1, D2ActiveRoomStrc* pRoom2); // 0x0061AF10
 void __stdcall UNITS_GetRunAndWalkSpeedForPlayer(int nUnused, int nCharId, int* pWalkSpeed, int* pRunSpeed); // 0x00620E40
 int __stdcall UNITS_IsInMovingModeEx(D2UnitStrc* pUnit); // 0x00622DC0
@@ -410,7 +410,7 @@ int __stdcall MONSTERS_GetHirelingExpForNextLevel(int nLevel, int nExpPerLevel);
 D2MapAIStrc* __fastcall DRLGPRESET_CreateCopyOfMapAI(D2PoolSystemStrc* pMemPool, D2MapAIStrc* pMapAI); // 0x006660B0
 int __stdcall STATLIST_GetSkillLevel(D2StatListStrc* pStatList); // 0x00626100
 int __stdcall UNITS_IsInMovingMode(D2UnitStrc* hUnit); // 0x00622D00
-int __stdcall D2COMMON_11021(D2UnitStrc* pUnit); // 0x00645680
+int __stdcall SKILLS_IsUsableCorpse(D2UnitStrc* pUnit); // 0x00645680
 void __stdcall STATLIST_SetExpireFrame(D2StatListStrc* pStatList, int nExpireFrame); // 0x00625310
 unsigned char __stdcall ITEMS_GetStorePage(D2UnitStrc* pItem); // 0x0062E880
 int __stdcall UNITS_TestCollisionByCoordinates(D2UnitStrc* pUnit, int nX, int nY, int nCollisionMask); // 0x006229F0

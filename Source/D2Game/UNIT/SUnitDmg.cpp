@@ -3181,7 +3181,7 @@ int __fastcall SUNITDMG_SetMissileDamageFlagsForNearbyUnits(D2GameStrc* pGame, D
     {
         if ((pOwnerOwner != unitFindData.pUnitsArray[i] || bIncludeOwnersOwner) && (pOwner != unitFindData.pUnitsArray[i] || bIncludeOwner)
             && SUNIT_AreUnitsHostile(pGame, pOwner, unitFindData.pUnitsArray[i])
-            && D2Common_11026(nX, nY, unitFindData.pUnitsArray[i], 0x805))
+            && SKILLS_TestLineToUnit(nX, nY, unitFindData.pUnitsArray[i], 0x805))
         {
             damage = *pDamage;
             if (pfCallback)

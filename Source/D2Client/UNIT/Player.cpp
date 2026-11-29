@@ -1213,7 +1213,7 @@ static void __stdcall PLAYER_UseSkillOnTarget(int nArg1, int nArg2, D2PlayerCmdS
     if (!PLAYER_CheckCommandSkill(pCmd, 0))
         return;
 
-    const int nResult = D2Common_11016(pCmd->pPlayer, pCmd->pSkill);
+    const int nResult = SKILLS_GetSkillRange(pCmd->pPlayer, pCmd->pSkill);
     D2UnitStrc* pUnit = CUNIT_FindClientUnit(nArg2, nArg1);
     if (!pUnit)
         return;
@@ -1498,7 +1498,7 @@ int __stdcall PLAYER_IsPendingMode(int nValue1, int nValue2)
 // 0x004621D0
 static int PLAYER_PrepareCommand(D2PlayerCmdStrc* pCmd)
 {
-    const int nResult = D2Common_11016(pCmd->pPlayer, pCmd->pSkill);
+    const int nResult = SKILLS_GetSkillRange(pCmd->pPlayer, pCmd->pSkill);
     if (pCmd->pSkill && (pCmd->dwFlags & 2) && nResult != 1)
     {
         D2SkillsTxt* pSkillsTxt = SKILLS_GetSkillsTxtRecordFromSkill(pCmd->pSkill);
@@ -1695,7 +1695,7 @@ static void PLAYER_ExecuteCommand(D2PlayerCmdStrc* pCmd)
     D2UnitStrc* pTarget = pCmd->pTarget;
     D2SkillStrc** ppSkill = &pCmd->pSkill;
     int bAuraTarget = 0;
-    const int nResult = D2Common_11016(pPlayer, *ppSkill);
+    const int nResult = SKILLS_GetSkillRange(pPlayer, *ppSkill);
     D2SkillsTxt* pSkillsTxt = 0;
     if (*ppSkill)
     {
