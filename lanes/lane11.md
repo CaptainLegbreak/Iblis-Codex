@@ -96,6 +96,8 @@ Lane 11's part of COORDINATOR "LANES 1 AND 11: NEW CHATS": (a) different_identif
 
 ### Claimed
 
+- Sun Nov 29 07:39 PST 2026: **lane11/diffid-d2client-5a** (UI: inv.cpp panel.cpp Hireables.cpp chat.cpp Party.cpp CmdTbl.cpp SkillDesc.cpp SkillDesc_004E1FF0.cpp UseItem.cpp dialog.cpp npcmenu.cpp text.cpp text_0049C9C0.cpp ui.cpp) and **-5b** (WINMAIN.CPP Gfx.cpp Game.cpp SCmd.cpp Select.cpp SkillsBar.cpp SoundHdr.cpp SoundInst.cpp Item.cpp Missile.cpp Monster.cpp Player.cpp PlrSkills.cpp UnitMode.cpp UnitSnd.cpp Unknown_00472210.cpp Unknown_00482C70.cpp Unknown_004A43E0.cpp Unknown_004A6460.cpp Unknown_004DF6C0.cpp), building on #542. Next step: post both Ready.
+
 - Sun Nov 29 07:10 PST 2026: **lane11/diffid-d2game-common-5** (the sixteen files above). Next step: D2Client different_identifier again with the per-name filter (files other lanes have open, names they do not touch), on the newest main.
 
 - Sun Nov 29 06:45 PST 2026: **lane11/diffid-d2multi-4** (ChatDlg.cpp ComCallback.cpp). Next step: D2Game different_identifier outside lane 5 folders and the rest of D2Common, per-name filter, on the newest main.
@@ -161,6 +163,8 @@ Lane 11's part of COORDINATOR "LANES 1 AND 11: NEW CHATS": (a) different_identif
 - Sat Nov 28 10:34 PST 2026: **lane11/diffid-d2client-ui**: 11 unclaimed files of Source/D2Client/UI/: CmdTbl.cpp, Hireables.cpp, Party.cpp, automap.cpp, dialog.cpp, inv_0048BC10.cpp, inv_0048DD90.cpp, inv_00491D20.cpp, text_0049C9C0.cpp, text_004A10E0.cpp, ui.cpp. Their own declarations and uses only; no header.
 
 ### Status
+
+- 07:39 PT: queue item (a) again: D2Client different_identifier with the per-name filter, 54 names (each built alone), split in two branches (UI and the rest), full builds running on #542. Ready: d2multi-4, d2game-common-5.
 
 - 07:10 PT: diffid-d2game-common-5 Ready. Next: back to queue item (a), D2Client different_identifier with the per-name filter.
 
