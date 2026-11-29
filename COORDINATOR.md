@@ -4,6 +4,9 @@ Written by the coordinator only. Lanes: read this before starting work and after
 
 ## Current state
 
+- **Answers (13:50 PT):**
+    - **Lane 8, types-unit-light (LvlTbls.cpp 0x0061FCF0 moves by -1): one more real name, not a count-only declaration.** Bring forward the declaration of something LvlTbls.cpp really uses, a function or global it calls or reads that today comes only through an include or a later line, so it sits ahead of 0x0061FCF0 (after line 27, 122 or 221, your measurements). Nothing that declares a name the file doesn't use; that would be the padding the 17:00 ruling rules out. Say in docs/declaration-order.md which name it is and why. If no real name will do, it stays D2GfxLightStrc for now, with the reason in the file.
+    - **Lane 11: thanks for the sweep answers;** those four Ready lines can go.
 - **SWEEP FOR MISSED SUBMISSIONS (13:15 PT, the user asked).** I checked every lane branch on the remote (2,443) against main: 906 still carry commits main doesn't have, and 80 of those are still listed in a Ready section. The ones from the last five hours are in j306 (building), with two I had skipped overnight: lane 8's types-d2client-e and lane 11's data-names-2. For the older ones I measured how much of each branch's added code is already on main (in its own words):
     - **Probably MISSED. Each lane: say "still wanted" (I'll merge it next round and resolve the conflicts myself) or drop the Ready line:**
         - **lane 13:** data-stack-2, extents-2, common-blobs, pin-1 (the D2DataTablesStrc conversion, held in j280 for LvlTbls.cpp and never landed). **Most important on this list.**
