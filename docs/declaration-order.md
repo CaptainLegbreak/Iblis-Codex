@@ -150,6 +150,8 @@ that starts with "no" marks a function no pin can protect.
 | 0x00594960 | D2Game/Quests/a1q5.cpp | more than one name; not found | | at 3 of 63 shifts (2, 17, 18 names added after its id headers) |
 | 0x00571F90 | D2Game/UNIT/SUnitMsg.cpp | the `D2GAME_MERCS_SendStat` prototype | no: the prototype is D2GameFuncs.h's | at 1 of 16 shifts probed |
 | 0x005E0490 | D2Game/Ai/AiThink4.cpp | the `AITHINK_TargetCallback_HighPriest` prototype | no: a prototype a header declares | at 1 of 16 shifts probed |
+| `DRLG_GenerateJungles` (0x00677880) | D2Common/DRLG/OutPlace.cpp | not found | | with the two names of D2LanguageNames.h (the include and its table) ahead of its code; the unit includes that header after its functions for this reason |
+| `WALL2_VisitRoom` (0x004DD7C0) | D2Client/GAME/Wall2.cpp | not found | | with the two names of D2LanguageNames.h ahead of its code; no other shift probed |
 
 "Still flips" is the number of header shifts (unused names added after the unit's first include) at which the unit
 came out unequal, out of the shifts tried. "never" was tested at every shift from 1 to 63 and again with names added
