@@ -84,7 +84,7 @@ typedef int (__fastcall* AURACALLBACK)(D2AuraCallbackStrc* pAuraCallback, D2Unit
 
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
 
-extern unsigned int gdwBitMasks[]; // 0x006CE268
+extern const unsigned int gdwBitMasks[]; // 0x006CE268
 
 extern D2DataTablesStrc* sgptDataTables; // 0x00744304
 

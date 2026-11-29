@@ -37,7 +37,7 @@ typedef void (__fastcall* MonEventFunc)(D2GameStrc* pGame, D2UnitStrc* pUnit, in
 
 extern D2DataTablesStrc* sgptDataTables;                                                                    // 0x00744304
 
-extern unsigned int gdwBitMasks[];                                                                          // 0x006CE268
+extern const unsigned int gdwBitMasks[];                                                                          // 0x006CE268
 
 extern MonEventFunc const gpMonsterEventFunctions[16];                                                            // 0x006E2490
 

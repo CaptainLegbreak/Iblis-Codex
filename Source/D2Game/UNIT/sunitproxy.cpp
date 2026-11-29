@@ -122,7 +122,7 @@ static void SUNITPROXY_InitializeItemCache(D2GameStrc* pGame, D2UnitProxyStrc* p
 
 extern D2DataTablesStrc* sgptDataTables; // 0x00744304
 
-extern unsigned int gdwBitMasks[]; // 0x006CE268
+extern const unsigned int gdwBitMasks[]; // 0x006CE268
 
 extern int gnNpcConfigCount; // 0x00731184
 extern D2NpcConfigStrc gaNpcConfig[]; // 0x00731188
