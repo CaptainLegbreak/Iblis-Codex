@@ -68,7 +68,7 @@ extern int gnShrineHandlerCount;                                                
 
 D2GfxLightStrc* __fastcall DLIGHTMAP_MakeLightEntry(D2UnitStrc* pUnit, int nArg1, int nArg2, int nArg3, int nArg4, int nArg5, int nArg6); // 0x00474160
 
-void __fastcall sub_00474290(D2GfxLightStrc* pLight, int nRadius);                           // 0x00474290
+void __fastcall DLIGHTMAP_SetLightSize(D2GfxLightStrc* pLight, int nRadius);                           // 0x00474290
 
 int __fastcall SOUNDINST_PlaySound(int nSoundId, D2UnitStrc* pUnit, int nDelay, int nArg3, int nArg4); // 0x004B9A00
 
@@ -226,7 +226,7 @@ static void __stdcall OBJECT_UpdateObjectLight(D2UnitStrc* pUnit, unsigned short
             return;
     }
 
-    sub_00474290(pLight, nDiameter >> 1);
+    DLIGHTMAP_SetLightSize(pLight, nDiameter >> 1);
 }
 
 // 0x004BC5E0

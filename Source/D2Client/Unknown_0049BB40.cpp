@@ -23,7 +23,7 @@ extern int gnWaypointSelected; // 0x007BF06D
 D2BitBufferStrc* __cdecl MONSTER_GetQuestFlags(); // 0x004B32D0
 void __cdecl WARDENCLIENT_BuildWaypointList(); // 0x0049C7F0
 void __cdecl GAME_ResetMouseState(); // 0x0044DA40
-int __fastcall sub_004B9A00(int nSoundId, D2UnitStrc* pUnit, int nArg2, int nArg3, int nArg4); // 0x004B9A00
+int __fastcall SOUNDINST_PlaySound(int nSoundId, D2UnitStrc* pUnit, int nArg2, int nArg3, int nArg4); // 0x004B9A00
 #include "D2WaypointLayout.h"
 #include "D2Packets.h"
 extern D2WaypointLayoutStrc gaLayouts[9]; // 0x007224E8
@@ -522,7 +522,7 @@ void __stdcall TEXT_WaypointMouseDown(SMSGHANDLER_PARAMS* pMsg)
     if (nTab != -1)
     {
         if (nTab != gnWaypointAct)
-            sub_004B9A00(6, 0, 0, 0, 0);
+            SOUNDINST_PlaySound(6, 0, 0, 0, 0);
         TEXT_SetWaypointAct(nTab);
         WARDENCLIENT_BuildWaypointList();
         pMsg->bReturn = 1;
@@ -534,13 +534,13 @@ void __stdcall TEXT_WaypointMouseDown(SMSGHANDLER_PARAMS* pMsg)
     if (nX >= 0x111 && nX <= 0x111 + 0x23 && nY >= 0x183 && nY <= 0x183 + 0x21)
     {
         gbWaypointClosePressed = true;
-        sub_004B9A00(4, 0, 0, 0, 0);
+        SOUNDINST_PlaySound(4, 0, 0, 0, 0);
     }
     else
     {
         gnWaypointSelected = sub_0049C510_GetWaypointRowAtPoint(nX, nY);
         if (gnWaypointSelected != -1)
-            sub_004B9A00(4, 0, 0, 0, 0);
+            SOUNDINST_PlaySound(4, 0, 0, 0, 0);
     }
 
     if ((unsigned short)pMsg->lParam > gnScreenWidth || (unsigned short)((unsigned int)pMsg->lParam >> 16) > gnScreenHeight - 0x31)
