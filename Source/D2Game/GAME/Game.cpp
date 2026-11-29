@@ -985,7 +985,7 @@ int __cdecl GAME_DefaultUnusedCallback50()
     return 0;
 }
 
-void __stdcall SMemZero(void* pDest, unsigned int nSize);                                                   // 0x0041D300
+extern "C" void __stdcall SMemZero(void* pDest, unsigned int nSize);                                                   // 0x0041D300
 
 // 0x0052BF80
 void __fastcall GAME_ZeroBlock8(void* pData)

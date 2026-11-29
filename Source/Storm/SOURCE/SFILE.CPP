@@ -429,7 +429,7 @@ struct HANDLER
 
 int __stdcall SFileGetFileSize(void* hFile, unsigned int* pnSizeHigh); // 0x00416370
 
-void __stdcall SMemZero(void* pDest, unsigned int nSize); // 0x0041D300
+extern "C" void __stdcall SMemZero(void* pDest, unsigned int nSize); // 0x0041D300
 
 struct D2StormOverlappedStrc;
 

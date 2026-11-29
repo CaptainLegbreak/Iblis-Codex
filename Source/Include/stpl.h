@@ -89,7 +89,7 @@ struct TSLink
     }
     T* Next()
     {
-        return (int)m_next <= 0 ? 0 : m_next;
+        return (int)m_next > 0 ? m_next : 0;
     }
     T* Prev()
     {
