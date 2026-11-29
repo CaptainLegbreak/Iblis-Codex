@@ -73,10 +73,6 @@ struct D2MissilesTxt;
 
 struct D2MonGfxCacheStrc;
 
-struct PartialTableRecord;
-
-struct PartialTableView;
-
 struct D2CofLayerStrc;
 
 struct D2CofDataStrc;
@@ -178,32 +174,6 @@ int __fastcall sub_004648F0_GetPathValue(D2UnitStrc* pUnit); // 0x004648F0
 void __stdcall sub_006488A0_SetDirection(D2DynamicPathStrc* pPath, int nDirection); // 0x006488A0
 
 extern unsigned int gdwBitMasks[]; // 0x006CE268
-
-
-struct PartialTableRecord
-{
-    char opaque[12];
-};
-
-struct PartialTableView
-{
-    char unknown_00[0xC34];
-    int count;
-    char unknown_C38[4];
-    PartialTableRecord* records;
-};
-
-extern "C" PartialTableView* gTableView_00744304;
-
-typedef char check_PartialTableRecord_size[sizeof(PartialTableRecord) == 12 ? 1 : -1];
-
-typedef char check_PartialTableView_size[sizeof(PartialTableView) == 0xC40 ? 1 : -1];
-
-typedef char check_PartialTableView_count[offsetof(PartialTableView, count) == 0xC34 ? 1 : -1];
-
-typedef char check_PartialTableView_records[offsetof(PartialTableView, records) == 0xC3C ? 1 : -1];
-
-
 
 
 extern "C" unsigned int __stdcall ITEMS_CheckItemFlag(D2UnitStrc* pUnit, unsigned int dwMask, unsigned int dwUnused3, unsigned int dwUnused4); // 0x006280A0
@@ -1550,25 +1520,6 @@ int __fastcall GFXUTIL_UnitSupportsMode(D2UnitStrc* pUnit, int nMode)
     return 0;
 }
 
-void __fastcall sub_004DB2E0_GetUnitDirection(D2UnitStrc* pUnit, int nUnitType, int nClassId, int nMode, unsigned int* pDirection, int* pIndex, int* pDirCount, int nSrcDirCount, int bSet)
-{
-    if (*pDirection >= 64)
-    {
-        *pDirCount = 1;
-        *pIndex = 0;
-        return;
-    }
-
-    *pDirCount = GFXUTIL_GetUnitModeDirections(pUnit, nMode, nClassId, nUnitType);
-    if (bSet)
-    {
-        GFXUTIL_ConvertDirection(nSrcDirCount, *pDirCount, pDirection);
-        GFXUTIL_SetDeathDirection(*pDirection, bSet, pUnit, *pDirCount, nSrcDirCount);
-    }
-
-    *pIndex = CelGameDirToNormalDir(*pDirection, nSrcDirCount);
-}
-
 // 0x004DB090
 int __fastcall GFXUTIL_GetCofLayerShadow(void* pCof, int nComponent)
 {
@@ -1621,20 +1572,6 @@ unsigned char* __fastcall GFXUTIL_GetLayerOrder(D2CellBlockStrc* pBlock, int nX,
     }
 
     return &pBlock->pData[(pBlock->nWidth * nX + nY + 9) * pBlock->nCount + pBlock->nWidth];
-}
-
-extern "C" int __fastcall sub_004DB180_range(const int* record)
-{
-    if (record && *record >= 0 && *record <= 2)
-        return 1;
-    return 0;
-}
-
-extern "C" PartialTableRecord* __fastcall sub_004E4640_boundedTable(int index)
-{
-    if (index >= 0 && index < gTableView_00744304->count)
-        return &gTableView_00744304->records[index];
-    return gTableView_00744304->records;
 }
 
 // 0x004DB140

@@ -1191,40 +1191,4 @@ void __fastcall GFX_ResetMonsterModeGfx(D2UnitStrc* pUnit)
 }
 
 
-void __fastcall sub_00470B70_ResetMonsterMode(D2UnitStrc* pUnit)
-{
-    int nType;
-    int nAnimMode;
-    int nClass;
-
-    int nTypeValue = 6;
-    if (pUnit)
-    {
-        nTypeValue = pUnit->dwUnitType;
-    }
-
-    nType = nTypeValue;
-    const int nClassValue = !pUnit ? -1 : pUnit->dwClassId;
-    nClass = nClassValue;
-    nAnimMode = UNITS_GetAnimOrSeqMode(pUnit);
-    D2COMMON_11013_ConvertMode(pUnit, &nType, &nClass, &nAnimMode, ".\\ENGINE\\Gfx.cpp", 0x1072);
-    switch (nType)
-    {
-    case 1:
-        if (nClass < sgptDataTables->nMonStatsTxtRecordCount)
-        {
-            gpPoolBlock[nClass].nModeFlags[nAnimMode] = 0;
-            gpPoolBlock[nClass].aPending[nAnimMode] = 0;
-            int bAsync = 1;
-            if (!UNITS_GetRoom(pUnit) || WINDOW_GetState() || UI_IsLoadingScreenActive())
-            {
-                bAsync = 0;
-            }
-            GFX_PreloadMonsterModes(bAsync, pUnit);
-        }
-        break;
-    }
-}
-
-
 #include "gen/data/Source/D2Client/ENGINE/Gfx_0046DB90.inc"
