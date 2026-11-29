@@ -220,7 +220,6 @@ void __stdcall DUNGEON_GetAdjacentRoomsListFromRoom(D2ActiveRoomStrc* pRoom, D2A
 
 int __fastcall SKILLS_CanScanUnit(D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nFlags); // 0x004C5960
 
-static int sub_004C5BD0_IsPointNearRoom(D2ActiveRoomStrc* pRoom, int nX, int nY, int nRadius); // 0x004C5BD0
 
 typedef int (__fastcall* CLIENTSKILLDOFN)(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel);
 
@@ -896,22 +895,7 @@ int __fastcall sub_U04_Emit_00641930(D2ActiveRoomStrc** ppRooms, int nCount, int
     return -1;
 }
 
-static int sub_004C5BD0_IsPointNearRoom(D2ActiveRoomStrc* pRoom, int nX, int nY, int nRadius)
-{
-    D2DrlgCoordsStrc tCoords;
-    DUNGEON_GetRoomCoordinates(pRoom, &tCoords);
-    if (nX + nRadius >= tCoords.nSubtileX)
-    {
-        return U04_IsNearRoomY(&tCoords, nY, nRadius);
-    }
 
-    if (nX - nRadius <= tCoords.nSubtileWidth + tCoords.nSubtileX)
-    {
-        return U04_IsNearRoomY(&tCoords, nY, nRadius);
-    }
-
-    return 0;
-}
 
 static inline int UNITS_GetXPositionInline(D2UnitStrc* pUnit)
 {
@@ -986,7 +970,7 @@ void __fastcall SKILLS_ScanArea(D2UnitStrc* pUnit, int nX, int nY, int nRange, i
             continue;
         }
 
-        if (!sub_004C5BD0_IsPointNearRoom(ppRoomList[i], nX, nY, nRange))
+        if (!SKILLS_IsPointNearRoom(ppRoomList[i], nX, nY, nRange))
         {
             continue;
         }

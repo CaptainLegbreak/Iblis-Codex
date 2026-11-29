@@ -2577,26 +2577,8 @@ void __fastcall MONSTER_InitHireling(D2UnitStrc* pUnit, D2HirelingInfoStrc* pInf
     ITEM_RefreshUnitEquipment(pUnit);
 }
 
-void __fastcall CUNIT_SetOverlayWithSound(D2UnitStrc* pUnit, int nOverlay, int nArg)
-{
-    if (!pUnit)
-        return;
+void __fastcall CUNIT_SetOverlayWithSound(D2UnitStrc* pUnit, int nOverlay, int nArg);
 
-    if (nArg > 0)
-        GFX_AddUnitOverlay(pUnit, nOverlay, 1, 0, nArg, 0, 0, 0);
-    else
-        GFX_AddUnitOverlay(pUnit, nOverlay, 2, 0, 0, 0, 0, 0);
-
-    switch (nOverlay)
-    {
-    case 0x97:
-        SOUNDINST_PlaySound(0x18C, pUnit, 0, 0, 0);
-        break;
-    case 0x98:
-        SOUNDINST_PlaySound(0x18D, pUnit, 0, 0, 0);
-        break;
-    }
-}
 
 static inline int sub_n5b_Distance(int nDelta)
 {

@@ -1000,7 +1000,6 @@ static int gbNpcTradeClicked; // 0x007BCBEC
 
 static int INV_CanSocketInto(D2UnitStrc* pItem, D2UnitStrc* pSocketable); // 0x004843E0
 
-static void __stdcall sub_00486BD0_GetItemCell(unsigned int nX, unsigned int nY, int* pOutX, int* pOutY, D2UnitStrc* pItem, D2InventoryGridInfoStrc* pGrid); // 0x00486BD0
 
 static int __stdcall INV_ClickInvGrid(D2UnitStrc* pUnit, D2InventoryStrc* pInventory, unsigned int nX, unsigned int nY, int nFlags, D2InventoryGridInfoStrc* pGrid, unsigned char nPage);
 
@@ -7712,47 +7711,6 @@ void __cdecl INV_DrawTransmogrifyTooltip()
     }
 }
 
-static void __stdcall sub_00486BD0_GetItemCell(unsigned int nX, unsigned int nY, int* pOutX, int* pOutY, D2UnitStrc* pItem, D2InventoryGridInfoStrc* pGrid)
-{
-    D2_ASSERT(pItem, 0x14E8);
-    int nCellX = (nX - pGrid->nGridLeft) / pGrid->nGridBoxWidth;
-    int nCellY = (nY - pGrid->nGridTop) / pGrid->nGridBoxHeight;
-    unsigned char nWidth;
-    unsigned char nHeight;
-    unsigned int nPixelWidth;
-    unsigned int nPixelHeight;
-    ITEMS_GetDimensions(pItem, &nWidth, &nHeight, "d:\\diablo2\\Diablo2\\Source\\D2Common/CmnItems.h", 0x6DC);
-    GFXUTIL_GetUnitCelSize(pItem, 0, 0, &nPixelWidth, &nPixelHeight);
-    if (nWidth % 2 == 0)
-    {
-        nCellX = ((nPixelWidth >> 2) - pGrid->nGridLeft + nX) / pGrid->nGridBoxWidth;
-    }
-    if (nWidth == pGrid->nGridX)
-    {
-        nCellX = pGrid->nGridX / 2;
-    }
-    if (nHeight % 2 == 0)
-    {
-        nCellY = ((nPixelHeight >> 2) - pGrid->nGridTop + nY) / pGrid->nGridBoxHeight;
-    }
-    if (nHeight == pGrid->nGridY)
-    {
-        nCellY = pGrid->nGridY / 2;
-    }
-    *pOutX = nCellX;
-    *pOutY = nCellY;
-    if (nWidth > 1)
-    {
-        const int n = *pOutX - nWidth / 2;
-        *pOutX = n < 0 ? 0 : n;
-    }
-    if (nHeight > 1)
-    {
-        const int n = *pOutY - nHeight / 2;
-        *pOutY = n < 0 ? 0 : n;
-    }
-}
-
 // 0x0048FFE0
 static int __stdcall INV_ClickInvGrid(D2UnitStrc* pUnit, D2InventoryStrc* pInventory, unsigned int nX, unsigned int nY, int nFlags, D2InventoryGridInfoStrc* pGrid, unsigned char nPage)
 {
@@ -7962,7 +7920,7 @@ LBL_DONE:
 
             int nCellX;
             int nCellY;
-            sub_00486BD0_GetItemCell(nX, nY, &nCellX, &nCellY, pCursorItem, pGrid);
+            INV_GetPlacementCell(pCursorItem, pGrid, nX, nY, &nCellX, &nCellY);
             D2UnitStrc* pExchange;
             unsigned int nExchangeCount;
             if (INVENTORY_CanItemBePlaced(pInventory, pCursorItem, nCellX, nCellY, nRecord, &pExchange, &nExchangeCount, nPage)
