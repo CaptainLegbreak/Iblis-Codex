@@ -68,7 +68,7 @@ struct D2ClientPacket6Strc;
 
 struct D2SaveChunkPacketStrc;
 
-struct D2ErrorPacketStrc;
+struct D2GSPacketSrvB4;
 
 struct D2PlayerDataStrc;
 
@@ -192,13 +192,7 @@ struct D2SaveChunkPacketStrc
 };
 #pragma pack(pop)
 
-#pragma pack(push, 1)
-struct D2ErrorPacketStrc
-{
-    unsigned char f_0;
-    int nCode;
-};
-#pragma pack(pop)
+#include "D2GSPacketSrvB4.h"
 
 
 
@@ -697,7 +691,7 @@ static void SCMD_RefreshUnitItems(D2UnitStrc* pUnit); // 0x0045D3B0
 
 static unsigned int gnSaveBufferSize; // 0x007A5228
 
-static void SCMD_HandleServerError(D2ErrorPacketStrc* pPacket); // 0x0045C6D0
+static void SCMD_HandleServerError(D2GSPacketSrvB4* pPacket); // 0x0045C6D0
 
 
 int gdwUnloadCompleteTick; // 0x007A0524
@@ -960,9 +954,9 @@ static void SCMD_ReceiveSaveChunk(D2SaveChunkPacketStrc* pPacket)
 }
 
 // 0x0045C6D0
-static void SCMD_HandleServerError(D2ErrorPacketStrc* pPacket)
+static void SCMD_HandleServerError(D2GSPacketSrvB4* pPacket)
 {
-    switch (pPacket->nCode)
+    switch (pPacket->nErrorCode)
     {
     case 1: GAME_ShowLoadingMessage(0); return;
     case 2: GAME_ShowLoadingMessage(1); return;
@@ -1011,7 +1005,7 @@ void __fastcall SCMD_HandleSystemPacket(unsigned char* pPacket, int nSize)
         SCMD_ReceiveSaveChunk((D2SaveChunkPacketStrc*)pPacket);
         return;
     case 0xB4:
-        SCMD_HandleServerError((D2ErrorPacketStrc*)pPacket);
+        SCMD_HandleServerError((D2GSPacketSrvB4*)pPacket);
         return;
     }
 }
