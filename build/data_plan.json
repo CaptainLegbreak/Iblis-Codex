@@ -1341,7 +1341,7 @@
    "definitions": 0,
    "lang": "cpp",
    "state": "sourced",
-   "sourced": 4
+   "sourced": 3
   },
   "Source/D2Lang/Unknown_00526490.cpp": {
    "bytes": 0,
@@ -1371,7 +1371,8 @@
    "fn_types": {},
    "include": "gen/data/Source/SRP/SRP.inc",
    "lang": "cpp",
-   "state": "included"
+   "state": "included",
+   "sourced": 1
   },
   "Source/D2Game/ITEMS/ItemMode.cpp": {
    "bytes": 92,
@@ -80288,7 +80289,7 @@
    "cname": "gData_00730AA0",
    "declared": false,
    "decorated": null,
-   "file": "Source/D2Lang/Unknown_00526100.cpp",
+   "file": "Source/SRP/SRP.cpp",
    "form": "bytes",
    "fwd": "extern \"C\" struct d2data_00730AA0_t gData_00730AA0; // 0x00730AA0",
    "head": "extern \"C\" struct d2data_00730AA0_t gData_00730AA0 = ",

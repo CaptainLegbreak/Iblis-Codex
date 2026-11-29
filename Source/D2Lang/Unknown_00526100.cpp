@@ -216,20 +216,3 @@ D2UtfConvertSpecStrc gaUtf8ConvertTable[7] = { // 0x007309B8
     { 0 }
 };
 
-extern "C" const char* gData_00730AA0[15] = { // 0x00730AA0
-    "English",
-    "Spanish",
-    "German",
-    "French",
-    "Portuguese",
-    "Italian",
-    "Japanese",
-    "Korean",
-    "Simplified Chinese",
-    "Traditional Chinese",
-    "Polish",
-    "Russian",
-    "English with Korean Chat",
-    "Unknown",
-    "14"
-};
