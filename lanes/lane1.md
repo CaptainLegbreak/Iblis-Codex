@@ -10,6 +10,7 @@ New chat for lane 1 (COORDINATOR.md "LANES 1 AND 11: NEW CHATS", 10:10 PT). Queu
 
 ### Claimed
 
+- Sat Nov 28 17:10 PST 2026 (the 11-24 chat): lane1/missiles-names-b: Include/D2Txt.h's D2MissilesTxt nCanDestroy/nRandFrames/nOffsetX/wYoffset/nOffsetY take missiles.txt's column names; their uses in D2Client/UNIT/Missile.cpp (5 lines) and Unknown_004DC7B0.cpp (1 line). **Lane 4:** one line in your Unknown_004DC7B0.cpp; no open branch of yours touches it.
 - Sat Nov 28 16:10 PST 2026 (the 11-24 chat): lane1/sunitdmg-fields ((c), the FIELD/BYTEFIELD reads lane 5 listed as left): D2Game/UNIT/SUnitDmg.cpp's resistance and total-damage functions (0x0057BDD0-0x0057C1E0) and the Context record above them. No header touched.
 - Sat Nov 28 15:35 PST 2026 (the 11-24 chat): lane1/inventory-fields ((c), raw offsets behind D2Common.h's FIELD macro): D2Common/INVENTORY/Inventory.cpp's item-graphics island (0x0063D690-0x0063E0xx and its inline helpers near the end, plus their prototypes at the top). **Lane 5:** not your D2BeltsTxtLayout lines; no struct definition touched.
 - Sat Nov 28 15:20 PST 2026 (the 11-24 chat): lane1/dupdata-1 (SHARED BACKLOG 4, duplicate_data): one line each in Fog/Src/Safesock.cpp, D2DDraw/Src/ddCore.cpp, D2Game/GAME/Game.cpp (GAME_GetFrameRate).
