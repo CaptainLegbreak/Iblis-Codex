@@ -887,7 +887,7 @@ struct TMESSAGESOURCE {
     void __thiscall Clear();
 };
 
-extern const char gszTMESSAGESOURCE[]; // 0x0072F9FC
+extern const char gszRecordType[]; // 0x0072F9FC
 
 // 0x005176F8
 void __thiscall TMESSAGESOURCE::Clear()
@@ -896,7 +896,7 @@ void __thiscall TMESSAGESOURCE::Clear()
         TMESSAGESOURCE* pNode = nHead > 0 ? (TMESSAGESOURCE*)nHead : 0;
         if (!pNode) return;
         pNode->sub_005176B4_Destroy(0);
-        SMemFree(pNode, gszTMESSAGESOURCE, -2, 0);
+        SMemFree(pNode, gszRecordType, -2, 0);
     }
 }
 
@@ -1077,8 +1077,7 @@ extern const char* gpReference = "Blizzard Entertainment, Inc."; // 0x0072F9F0
 
 extern "C" const char* gData_0072F9F4[2] = { "~Nh", 0 }; // 0x0072F9F4
 
-extern "C" const char gData_0072F9FC[24] = ".?AUTMESSAGESOURCE@@"; // 0x0072F9FC
-#pragma comment(linker, "/alternatename:?gszRecordType@@3QBDB=_gData_0072F9FC")
+extern const char gszRecordType[24] = ".?AUTMESSAGESOURCE@@"; // 0x0072F9FC
 
 extern "C" const char* gData_0072FA20[32] = { // 0x0072FA20
     "English",

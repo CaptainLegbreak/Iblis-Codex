@@ -883,8 +883,7 @@ int __fastcall CodecDecodeDccData(unsigned char* pData, D2PoolSystemStrc* pMemPo
     return (int)pResult;
 }
 
-extern "C" const int gData_006E5F70[16] = { 0, 1, 2, 4, 6, 8, 10, 12, 14, 16, 20, 24, 26, 28, 30, 32 }; // 0x006E5F70
-#pragma comment(linker, "/alternatename:?ganDccFieldWidths@@3QBHB=_gData_006E5F70")
+extern const int ganDccFieldWidths[16] = { 0, 1, 2, 4, 6, 8, 10, 12, 14, 16, 20, 24, 26, 28, 30, 32 }; // 0x006E5F70
 
 extern "C" const unsigned int gData_006E5FB0[32] = { // 0x006E5FB0
     0x00000001, 0x00000002, 0x00000004, 0x00000008, 0x00000010, 0x00000020, 0x00000040, 0x00000080,

@@ -680,5 +680,4 @@ void __fastcall D3DFLOORCACHE_InvalidateTileCaches(D2TileLibraryEntryStrc* pTile
     }
 }
 
-extern "C" const char gData_006FC3E4[24] = ".\\Src\\d3dFloorCache.cpp"; // 0x006FC3E4
-#pragma comment(linker, "/alternatename:?gszFloorPoolSourceFile@@3QBDB=_gData_006FC3E4")
+extern const char gszFloorPoolSourceFile[24] = ".\\Src\\d3dFloorCache.cpp"; // 0x006FC3E4
