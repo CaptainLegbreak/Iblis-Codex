@@ -94,7 +94,7 @@ void __fastcall sub_006C8DA0_DrawLine(D2CoordPairStrc* pFrom, D2CoordPairStrc* p
 }
 
 // 0x006C93A0
-int __fastcall sub_006C93A0_DrawLitTile(D2TileLibraryEntryStrc* pTile, int nX, int nY, unsigned char* pLight, int nHalf, int nArg)
+int __fastcall GDI_TileDrawTrans(D2TileLibraryEntryStrc* pTile, int nX, int nY, unsigned char* pLight, int nHalf, int nArg)
 {
     int bResult = 0;
     if (D2CMPTileValidate(pTile, 1, 0))
@@ -136,7 +136,7 @@ int __fastcall sub_006C93A0_DrawLitTile(D2TileLibraryEntryStrc* pTile, int nX, i
 }
 
 // 0x006C94B0
-int __fastcall sub_006C94B0_DrawTile(D2TileLibraryEntryStrc* pTile, int nX, int nY, unsigned char* pLight, int nHalf)
+int __fastcall GDI_TileDrawLit(D2TileLibraryEntryStrc* pTile, int nX, int nY, unsigned char* pLight, int nHalf)
 {
     int bResult = 0;
     if (D2CMPTileValidate(pTile, 1, 0))
