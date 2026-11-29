@@ -163,7 +163,7 @@ void __stdcall SErrSetLastError(unsigned int dwErrCode); // 0x0041C340
 extern "C" const char gszDelete[]; // 0x006CC824
 extern "C" const char gszEmptyAssertText; // 0x006CC837
 extern const char gszEmptyString[]; // 0x006CC837
-extern const char* gszErrorDefaults_006FCC24[]; // 0x006FCC24
+extern "C" const char* const gszErrorDefaults_006FCC24[3]; // 0x006FCC24
 extern const char gszSCmdFile_006FCC30[]; // 0x006FCC30
 extern "C" const char gszCmdWhitespace_006FCC4C[];                                                         // 0x006FCC4C
 extern const char gszPercentS_006FFC58[]; // 0x006FFC58
@@ -867,12 +867,10 @@ int __stdcall SCmdProcessCommandLine(OptionCallbackToken extra, D2ErrorCallback 
     return SCmdProcess(GetCommandLineA(), 1, extra, error);
 }
 
-extern "C" const char* const gData_006FCC24[3] = { // 0x006FCC24
+extern "C" const char* const gszErrorDefaults_006FCC24[3] = { // 0x006FCC24
     "Invalid argument: %s",
     "The syntax of the command is incorrect.",
     "Unable to open response file: %s"
 };
-#pragma comment(linker, "/alternatename:?gszErrorDefaults_006FCC24@@3PAPBDA=_gData_006FCC24")
 
-extern "C" const char gData_006FCC4C[12] = " ,;\"\t\n\r\x1A"; // 0x006FCC4C
-#pragma comment(linker, "/alternatename:_gszCmdWhitespace_006FCC4C=_gData_006FCC4C")
+extern "C" const char gszCmdWhitespace_006FCC4C[12] = " ,;\"\t\n\r\x1A"; // 0x006FCC4C
