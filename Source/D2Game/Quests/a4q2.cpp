@@ -304,7 +304,7 @@ static void ACT4Q2_SpawnPortalToHarrogath(D2QuestArgStrc* pQuestArg, D2Act4Quest
     pPortal->dwFlags |= 0x3000000;
 }
 
-static D2BitBufferStrc* GetQuestFlags(D2GameStrc* pGame, D2UnitStrc* pPlayer)
+static inline D2BitBufferStrc* GetQuestFlags(D2GameStrc* pGame, D2UnitStrc* pPlayer)
 {
     return UNITS_GetPlayerData(pPlayer)->pQuestData[pGame->nDifficulty];
 }
@@ -477,7 +477,7 @@ int __fastcall ACT4Q2_UnitIterate_AttachCompletionSound(D2GameStrc* pGame, D2Uni
 }
 
 // 0x005B4A30
-static void ACT4Q2_WarpPlayerToFortress(D2GameStrc* pGame, D2UnitStrc* pPlayer)
+static inline void ACT4Q2_WarpPlayerToFortress(D2GameStrc* pGame, D2UnitStrc* pPlayer)
 {
     LEVEL_WarpUnit(pGame, pPlayer, 103, 0);
     D2ClientStrc* pClient = UnitGetClient(pPlayer, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a4q2.cpp", 440);
@@ -1277,7 +1277,7 @@ int __fastcall OBJECTS_OperateFunction73_LastLastPortal(D2ObjOperateFnStrc* pOp,
     return 0;
 }
 
-static int GetAnimMode(D2UnitStrc* pUnit)
+static inline int GetAnimMode(D2UnitStrc* pUnit)
 {
     return pUnit ? pUnit->dwAnimMode : 0;
 }

@@ -2545,7 +2545,7 @@ static void __stdcall PLRTRADE_AddItemTrade(D2GameStrc* pGame, int nItemGUID1, i
 }
 
 // 0x005673A0
-static void PLRTRADE_WalkItemTrade(D2UnitStrc* pPlayer)
+static inline void PLRTRADE_WalkItemTrade(D2UnitStrc* pPlayer)
 {
     D2PlayerDataStrc* pPlayerData = UNITS_GetPlayerData(pPlayer);
     if (pPlayerData && pPlayerData->hTrade)

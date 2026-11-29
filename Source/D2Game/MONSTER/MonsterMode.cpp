@@ -374,7 +374,7 @@ extern "C" __declspec(dllexport) unsigned int __fastcall MONSTERMODE_GetAiParamF
 }
 
 // 0x005A61B0
-static void __stdcall MONSTERMODE_TakeVelocityParams(D2AiParamStrc* pRecord, int* pValueA, int* pValueB, unsigned char* pValueC)
+static inline void __stdcall MONSTERMODE_TakeVelocityParams(D2AiParamStrc* pRecord, int* pValueA, int* pValueB, unsigned char* pValueC)
 {
     if (pRecord->nPathTypeOverride)
     {

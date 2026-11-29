@@ -1258,7 +1258,7 @@ void __fastcall SKILLS_ApplyWeaponBonusToMissile(D2UnitStrc* pUnit, D2UnitStrc* 
 struct D2ClientStrc;
 
 // 0x0056C670
-static D2UnitStrc* __stdcall SKILLS_GetOtherHandItem(D2InventoryStrc* pInventory, int nBodyLoc)
+static inline D2UnitStrc* __stdcall SKILLS_GetOtherHandItem(D2InventoryStrc* pInventory, int nBodyLoc)
 {
     if (nBodyLoc == BODYLOC_LARM)
     {
@@ -2581,7 +2581,7 @@ void __fastcall SKILLS_EventCallback_ItemAura(D2GameStrc* pGame, D2UnitStrc* pUn
     SKILLS_SchedulePeriodicStat(pGame, pUnit, nEventCustomId, nSkillId, nAura, 0);
 }
 
-static D2MonStatsTxt* MONSTERMODE_GetMonStatsTxtRecord(int nMonsterId)
+static inline D2MonStatsTxt* MONSTERMODE_GetMonStatsTxtRecord(int nMonsterId)
 {
     if (nMonsterId >= 0 && nMonsterId < sgptDataTables->nMonStatsTxtRecordCount)
     {

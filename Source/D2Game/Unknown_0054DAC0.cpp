@@ -370,9 +370,8 @@ static D2UnitStrc* __stdcall MONSTERREGION_SpawnGroupAtPoint(D2GameStrc* pGame, 
     return pMonster;
 }
 
-// noinline: D2GAME_PopulateRoom (0x0054EC90) calls MONSTERREGION_SpawnMonsterAtFreePosition (0x0054E190); the image calls it out of line there.
 // 0x0054E190
-static __declspec(noinline) int __stdcall MONSTERREGION_SpawnMonsterAtFreePosition(D2GameStrc* pGame, D2ActiveRoomStrc* pRoom, int nClassId, D2UnkMonCreateStrc2* pCreate)
+static int __stdcall MONSTERREGION_SpawnMonsterAtFreePosition(D2GameStrc* pGame, D2ActiveRoomStrc* pRoom, int nClassId, D2UnkMonCreateStrc2* pCreate)
 {
     int nX;
     int nY;
@@ -763,9 +762,8 @@ static inline D2MonStatsTxt* GetMonStatsRecord(D2DataTablesStrc* pDataTables, in
     return pRecord;
 }
 
-// noinline: D2GAME_PopulateRoom (0x0054EC90) calls MONSTERREGION_IsSpecialBaseMonster (0x0054EC40); the image calls it out of line there.
 // 0x0054EC40
-__declspec(noinline) int __fastcall MONSTERREGION_IsSpecialBaseMonster(int nClassId)
+int __fastcall MONSTERREGION_IsSpecialBaseMonster(int nClassId)
 {
     D2DataTablesStrc* pDataTables = sgptDataTables;
     if (nClassId < 0)

@@ -282,7 +282,7 @@ struct D2StaticPathStrc;
 
 
 
-static void __fastcall SUNITEVENT_FreeEvent(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitEventStrc* pUnitEvent)
+static inline void __fastcall SUNITEVENT_FreeEvent(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitEventStrc* pUnitEvent)
 {
     D2UnitEventStrc* pNext = pUnitEvent->pNext;
     if (pUnitEvent->pPrevious)

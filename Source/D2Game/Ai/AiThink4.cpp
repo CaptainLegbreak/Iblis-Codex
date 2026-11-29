@@ -991,7 +991,7 @@ enum D2C_M422FingerMageAi
 
 extern D2CoordStrc gaHighPriestSkillOffsets[]; // 0x006E337C
 
-static D2AiControlStrc* AIGENERAL_GetAiControlFromUnitInline(D2UnitStrc* pUnit)
+static inline D2AiControlStrc* AIGENERAL_GetAiControlFromUnitInline(D2UnitStrc* pUnit)
 {
     if (pUnit && pUnit->dwUnitType == UNIT_MONSTER && pUnit->pMonsterData)
     {
@@ -1017,7 +1017,7 @@ inline short AI_GetParamValue_005E17E0(D2GameStrc* pGame, D2MonStatsTxt* pMonSta
 }
 
 
-static D2SkillsTxt* AITHINK_GetSkillsTxtRecordInline(int nSkillId)
+static inline D2SkillsTxt* AITHINK_GetSkillsTxtRecordInline(int nSkillId)
 {
     if (nSkillId >= 0 && nSkillId < sgptDataTables->nSkillsTxtRecordCount)
     {
@@ -1026,7 +1026,7 @@ static D2SkillsTxt* AITHINK_GetSkillsTxtRecordInline(int nSkillId)
     return 0;
 }
 
-static D2MonStatsTxt* AITHINK_GetMonStatsTxtRecordInline(int nMonsterId)
+static inline D2MonStatsTxt* AITHINK_GetMonStatsTxtRecordInline(int nMonsterId)
 {
     if (nMonsterId >= 0 && nMonsterId < sgptDataTables->nMonStatsTxtRecordCount)
     {
@@ -1279,7 +1279,7 @@ void __fastcall AITHINK_Fn085_HighPriest(D2GameStrc* pGame, D2UnitStrc* pUnit, D
     AITACTICS_WalkCloseToUnit(pGame, pUnit, 12);
 }
 
-static short AITHINK_GetParam_Desert(D2GameStrc* pGame, D2MonStatsTxt* pMonStatsTxt, int nParamId)
+static inline short AITHINK_GetParam_Desert(D2GameStrc* pGame, D2MonStatsTxt* pMonStatsTxt, int nParamId)
 {
     return pMonStatsTxt->wAiParam[nParamId][pGame->nDifficulty];
 }
@@ -2204,12 +2204,12 @@ void __fastcall AITHINK_Fn119_SuccubusWitch(D2GameStrc* pGame, D2UnitStrc* pUnit
     }
 }
 
-static int AI_RollPercentage(D2UnitStrc* pUnit)
+static inline int AI_RollPercentage(D2UnitStrc* pUnit)
 {
     return (unsigned int)SEED_RollRandomNumber(&pUnit->pSeed) % 100;
 }
 
-static int AI_RollPercentage_005EFE20(D2UnitStrc* pUnit)
+static inline int AI_RollPercentage_005EFE20(D2UnitStrc* pUnit)
 {
     const unsigned __int64 lSeed = pUnit->pSeed.nHighSeed + 0x6AC690C5i64 * pUnit->pSeed.nLowSeed;
     pUnit->pSeed.nHighSeed = (unsigned int)(lSeed >> 32);
@@ -2225,7 +2225,7 @@ static __forceinline int AI_RollPercentage_005F0CD0(D2SeedStrc* pSeed)
     return (unsigned int)lSeed % 100;
 }
 
-static int AI_RollPercentage_005E2610(D2UnitStrc* pUnit)
+static inline int AI_RollPercentage_005E2610(D2UnitStrc* pUnit)
 {
     const unsigned __int64 lSeed = pUnit->pSeed.nHighSeed + 0x6AC690C5i64 * pUnit->pSeed.nLowSeed;
     pUnit->pSeed.nHighSeed = (unsigned int)(lSeed >> 32);
@@ -2649,7 +2649,7 @@ void __fastcall AITHINK_Fn122_Imp(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTick
     AITACTICS_IdleInNeutralMode(pGame, pUnit, 10);
 }
 
-static int AI_RollPercentage_005E0C80(D2UnitStrc* pUnit)
+static inline int AI_RollPercentage_005E0C80(D2UnitStrc* pUnit)
 {
     return SEED_RollRandomNumber_005E0C80(&pUnit->pSeed) % 100;
 }
@@ -3161,9 +3161,8 @@ int __fastcall D2GAME_AI_PetMove(D2GameStrc* pGame, D2UnitStrc* pOwner, D2UnitSt
     return 0;
 }
 
-// noinline: AITHINK_Fn110_Vines (0x005EC6C0) and AITHINK_Fn108_Fenris (0x005ED2A0) call AITHINK_TryPetFollowOwner (0x005E45D0); the image calls it out of line there.
 // 0x005E45D0
-__declspec(noinline) int __fastcall AITHINK_TryPetFollowOwner(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, D2UnitStrc* pOwner, int bCombat, D2AiTickParamStrc* pAiTickParam, int bSkipIdle, int nRange)
+int __fastcall AITHINK_TryPetFollowOwner(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, D2UnitStrc* pOwner, int bCombat, D2AiTickParamStrc* pAiTickParam, int bSkipIdle, int nRange)
 {
     D2DynamicPathStrc* pPath = pOwner->pDynamicPath;
     int nDistance = AIUTIL_GetDistanceToCoordinates_FullUnitSize(pUnit, pOwner);
@@ -9493,7 +9492,7 @@ int __fastcall AITHINK_BaalThroneCheckAiParamFlag(D2AiTickParamStrc* pAiTickPara
 }
 
 // 0x005EF1F0
-void __fastcall AITHINK_BaalThroneSetAiParamFlag(D2AiTickParamStrc* pAiTickParam, int nFlag, int bSet)
+inline void __fastcall AITHINK_BaalThroneSetAiParamFlag(D2AiTickParamStrc* pAiTickParam, int nFlag, int bSet)
 {
     if (bSet)
     {

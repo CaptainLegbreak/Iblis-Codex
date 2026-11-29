@@ -90,7 +90,7 @@ void __fastcall PARTY_LeaveParty(D2GameStrc* pGame, D2UnitStrc* pUnit);
 
 int __fastcall PARTY_ShareGoldDrop(D2GameStrc* pGame, D2UnitStrc* pUnit, int nGoldValue);
 
-static D2PartyStrc* PARTY_FindParty_Inlined(D2GameStrc* pGame, short nPartyId)
+static inline D2PartyStrc* PARTY_FindParty_Inlined(D2GameStrc* pGame, short nPartyId)
 {
     D2_ASSERT(pGame->hParty, 210);
 
@@ -408,7 +408,7 @@ void __fastcall PARTY_IteratePartyMembersInSameLevel(D2GameStrc* pGame, D2UnitSt
 }
 
 // 0x00540650
-static void __stdcall PARTY_CalculatePickAndDrop(int* pGoldToPick, int* pGoldToDrop, D2UnitStrc* pUnit, int nValue)
+static inline void __stdcall PARTY_CalculatePickAndDrop(int* pGoldToPick, int* pGoldToDrop, D2UnitStrc* pUnit, int nValue)
 {
     const int nGoldLimit = UNITS_GetInventoryGoldLimit(pUnit);
     const int nGold = STATLIST_UnitGetStatValue(pUnit, STAT_GOLD, 0);
@@ -476,7 +476,7 @@ unsigned short __fastcall PARTY_GetPartyIdForUnitOwner(D2GameStrc* ptGame, D2Uni
     return D2PartyIdNone;
 }
 
-static D2PartyStrc* sub_M08_FindPartyById(D2PartyControlStrc* pPartyControl, short nPartyId)
+static inline D2PartyStrc* sub_M08_FindPartyById(D2PartyControlStrc* pPartyControl, short nPartyId)
 {
     for (D2PartyStrc* pParty = pPartyControl->pParties; pParty; pParty = pParty->pNext)
     {

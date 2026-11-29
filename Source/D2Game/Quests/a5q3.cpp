@@ -896,7 +896,7 @@ int __fastcall ACT5Q3_IsDrehyaNotRescued(D2GameStrc* pGame)
     return ((D2Act5Quest3Strc*)pQuestData->pQuestDataEx)->nDrehyaState == 0;
 }
 
-static int __fastcall OBJMODE_GetSuperUniqueId(unsigned int nIndex)
+static inline int __fastcall OBJMODE_GetSuperUniqueId(unsigned int nIndex)
 {
     if (nIndex <= 65)
     {
