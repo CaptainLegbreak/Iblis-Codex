@@ -4,6 +4,7 @@
 #include "D2CmpCelFile.h"
 
 #include "D2CmpCache.h"
+#include "D2CmpSpriteFile.h"
 
 #include "D2GameTypes.h"
 
@@ -666,17 +667,18 @@ static inline int DccTestBit(const unsigned int* pBits, int nBit)
     return pBits[nBit >> 5] & gdwBitMasks_006CE268[nBit & 0x1F];
 }
 
-static inline const D2DccFileStrc* DccGetFile(unsigned int dwFile)
+// CodecDecodeDccData takes the sprite file as an unsigned int.
+static inline const D2CmpSpriteFileStrc* DccGetFile(unsigned int dwFile)
 {
-    return (const D2DccFileStrc*)dwFile;
+    return (const D2CmpSpriteFileStrc*)dwFile;
 }
 
-static inline void DccCopyHeader(D2DccHeaderStrc* pHeader, const D2DccFileStrc* pFile)
+static inline void DccCopyHeader(D2DccHeaderStrc* pHeader, const D2CmpSpriteFileStrc* pFile)
 {
-    pHeader->n04 = pFile->n04;
-    pHeader->n14 = pFile->n14;
-    pHeader->nFrames = pFile->nFrames;
-    pHeader->n08 = pFile->n08;
+    pHeader->n04 = pFile->dwVersion;
+    pHeader->n14 = pFile->nDirections;
+    pHeader->nFrames = pFile->nFramesPerDirection;
+    pHeader->n08 = pFile->dwCompression;
 }
 
 // build: symbol ?BitBufferInit@* 0x0060B140
@@ -689,7 +691,7 @@ static inline void __stdcall BitBufferInit(int nSize, unsigned int* pBuffer, D2C
 }
 
 // 0x0060BFF0
-int __fastcall CodecDecodeDccData(unsigned char* pData, D2PoolSystemStrc* pMemPool, int nSize, unsigned int dwFile, D2DccOutTableStrc* pTable, int nFirstDir, int nDirs, int* pnOutSize, const char* szFile)
+int __fastcall CodecDecodeDccData(unsigned char* pData, D2PoolSystemStrc* pMemPool, int nSize, unsigned int dwFile, D2CmpDC6HeaderStrc* pTable, int nFirstDir, int nDirs, int* pnOutSize, const char* szFile)
 {
     D2CmpBitCursorStrc tCursor;
     D2CmpBitCursorStrc tEqual;
@@ -713,8 +715,8 @@ int __fastcall CodecDecodeDccData(unsigned char* pData, D2PoolSystemStrc* pMemPo
     const int nEnd = nFirstDir + nDirs;
     for (int i = nFirstDir; i < nEnd; ++i)
     {
-        const int nDirSize = *(int*)(pData - DccGetFile(dwFile)->dwDirOffsets[nFirstDir] + DccGetFile(dwFile)->dwDirOffsets[i]);
-        pTable->dwDirOffsets[i] = *pnOutSize;
+        const int nDirSize = *(int*)(pData - DccGetFile(dwFile)->aOffsets[nFirstDir] + DccGetFile(dwFile)->aOffsets[i]);
+        pTable->aOffsets[i] = *pnOutSize;
         *pnOutSize += nDirSize;
     }
 
