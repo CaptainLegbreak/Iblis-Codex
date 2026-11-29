@@ -1194,7 +1194,7 @@ void __fastcall INV_PlayCinematic(int nIndex)
     }
 
     PLAYER_SetCinematicExpansion(bExpansion);
-    if (ARCHIVE_LoadVideoArchives(bExpansion ? (void*)sub_00460500_RunPopup : (void*)sub_00460680_RunOkCancel, 0, bExpansion))
+    if (ARCHIVE_LoadVideoArchives(bExpansion ? (void*)UI_RunPopup : (void*)UI_RunOkCancel, 0, bExpansion))
     {
         bLoaded = 1;
         if (gaAuxLevelEntries[nIndex].bLocalized)
@@ -1232,7 +1232,7 @@ void __fastcall INV_PlayCinematic(int nIndex)
             D2WIN_EndCutscene(D2GFX_GetResolutionMode());
 
         PLAYER_SetCinematicExpansion(1);
-        if (ARCHIVE_LoadVideoArchives((void*)sub_00460500_RunPopup, 0, 1))
+        if (ARCHIVE_LoadVideoArchives((void*)UI_RunPopup, 0, 1))
         {
             nIndex = 6;
             if (gbCinematicWide)
@@ -1280,7 +1280,7 @@ lMissing:
     }
 
     ARCHIVE_UnloadExpansionArchives();
-    ARCHIVE_LoadExpansionArchives(sub_00460500_RunPopup, sub_004605A0_RunPopup, 0, gpClientConfig);
+    ARCHIVE_LoadExpansionArchives(UI_RunPopup, UI_RunPopup2, 0, gpClientConfig);
     gbCinematicBusy = 0;
 }
 

@@ -85,7 +85,7 @@ extern D2UiCelFileStrc gaPanelCels[7]; // 0x00724BF0
 
 
 // 0x004AA900
-int __cdecl sub_004AA900_IsStateOrValue()
+int __cdecl SKILLTREE_IsSkillPointsHighlighted()
 {
 // build: symbol ?CUNIT_GetPlayerUnit@* 0x00463DD0
     D2UnitStrc* pPlayer = CUNIT_GetPlayerUnit();
@@ -97,7 +97,7 @@ int __cdecl sub_004AA900_IsStateOrValue()
 }
 
 // 0x004AA920
-void __cdecl sub_004AA920_LoadPanelCel()
+void __cdecl SKILLTREE_LoadPanelCel()
 {
     char* szPath = gaPanelCels[gnCharClass].szPath;
     D2_ASSERT(szPath, 136);
@@ -105,7 +105,7 @@ void __cdecl sub_004AA920_LoadPanelCel()
 }
 
 // 0x004AA980
-void __cdecl sub_004AA980_FreePanelCel()
+void __cdecl SKILLTREE_FreePanelCel()
 {
     if (gaPanelCels[gnCharClass].pCelFile)
     {
@@ -147,7 +147,7 @@ static inline int SKILLTREE_GetSkillColumnX(unsigned char nColumn)
 void __stdcall TEXTURE_CelDraw(D2GfxDataStrc* pData, int nXPos, int nYPos, unsigned int dwGamma, int eDrawMode, unsigned char* pPalette); // 0x004F6480
 
 // 0x004AAAE0
-void __stdcall sub_004AAAE0_DrawPagedPanel(void* pCellFile, int nPage)
+void __stdcall SKILLTREE_DrawPagedPanel(void* pCellFile, int nPage)
 {
     D2GfxDataStrc tContext;
     memset(&tContext, 0, sizeof(tContext));
@@ -255,7 +255,7 @@ void __cdecl SKILLTREE_DrawTexts()
 unsigned char gbColor; // 0x007C0C50
 
 // 0x004AB2F0
-void __cdecl sub_004AB2F0_SetBlackColor()
+void __cdecl SKILLTREE_SetBlackColor()
 {
     gbColor = PALETTE_FindPaletteIndex(0, 0, 0);
 }
@@ -352,7 +352,7 @@ Done:
 }
 
 // 0x004AB530
-void __cdecl sub_004AB530_DrawTabCel()
+void __cdecl SKILLTREE_DrawTabCel()
 {
 // build: symbol ?gaSkillTabX@* 0x00724CE4
     int nX = gaSkillTabX[gnCharClass][gnSkillPage];
@@ -676,7 +676,7 @@ void __stdcall SKILLTREE_OnLButtonUp(SMSGHANDLER_PARAMS* pMsg)
                                 if (pSkill)
                                     nLevel = SKILLS_GetSkillLevel(pPlayer, pSkill, 0);
 
-                                if (nLevel <= SPELLSEL_GetSkillMaxLevel(pSkillsTxt->nSkillId) && !sub_004AA900_IsStateOrValue())
+                                if (nLevel <= SPELLSEL_GetSkillMaxLevel(pSkillsTxt->nSkillId) && !SKILLTREE_IsSkillPointsHighlighted())
                                 {
                                     MSG_SendWord(0x3B, nSkillId);
                                     gbSkillPointsHighlight = 0;
@@ -803,7 +803,7 @@ static void __stdcall SKILLTREE_DrawSkillIcon(int nSkillId, D2SkillsTxt* pSkills
 }
 
 // 0x004ABF10
-void __cdecl sub_004ABF10_ClearSkillStates()
+void __cdecl SKILLTREE_ClearSkillStates()
 {
     D2UnitStrc* pPlayer = CUNIT_GetPlayerUnit();
     if (pPlayer)
@@ -993,12 +993,12 @@ void __cdecl SKILLTREE_Refresh(); // 0x004AC200
 int gnGlobal_007C0C40; // 0x007C0C40
 
 // 0x004AC690
-void __cdecl sub_004AC690_DrawSkillPanel()
+void __cdecl SKILLTREE_DrawPanel()
 {
     D2UnitStrc* pPlayer = CUNIT_GetPlayerUnit();
     D2Win_10127_SetFont(1);
     gbSkillPanelDrawn = 1;
-    sub_004AAAE0_DrawPagedPanel(gaPanelCels[gnCharClass].pCelFile, gnSkillPage);
+    SKILLTREE_DrawPagedPanel(gaPanelCels[gnCharClass].pCelFile, gnSkillPage);
     SKILLTREE_DrawTexts();
     if (STATLIST_GetUnitBaseStat(pPlayer, STAT_SKILLPTS, 0) > 0)
     {
@@ -1012,7 +1012,7 @@ void __cdecl sub_004AC690_DrawSkillPanel()
         gbInSkillPanelDraw = 0;
         SKILLTREE_Draw();
     }
-    sub_004AB530_DrawTabCel();
+    SKILLTREE_DrawTabCel();
     SKILLTREE_DrawTabHint();
     SKILLTREE_DrawTabHoverText(gnSkillPage);
 }

@@ -307,7 +307,7 @@ void __fastcall ESCMENU_PositionalBiasOption(D2MenuItemStrc* pItem, int nArg)
 // 0x0047CED0
 void __fastcall ESCMENU_SoundMode2Option(D2MenuItemStrc* pItem, int nArg)
 {
-    pItem->dwMoveCount = sub_004DF9B0_IsSoundMode2();
+    pItem->dwMoveCount = SOUNDINST_IsSoundMode2();
 }
 
 // 0x0047CEE0
@@ -324,15 +324,15 @@ void __fastcall ESCMENU_NpcSpeechSelect(D2MenuItemStrc* pItem, SMSGHANDLER_PARAM
     switch (pItem->dwMoveCount)
     {
     case 0:
-        sub_004E0690_SetSoundTableFlag(1);
+        SOUNDINST_SetNpcSpeechAudio(1);
         TEXT_SaveTextDisplaySetting(0);
         break;
     case 1:
-        sub_004E0690_SetSoundTableFlag(0);
+        SOUNDINST_SetNpcSpeechAudio(0);
         TEXT_SaveTextDisplaySetting(1);
         break;
     case 2:
-        sub_004E0690_SetSoundTableFlag(1);
+        SOUNDINST_SetNpcSpeechAudio(1);
         TEXT_SaveTextDisplaySetting(1);
         break;
     }
@@ -649,13 +649,13 @@ int __fastcall sub_0047CD90_IsSoundEnabled()
 // 0x0047CE30
 int __fastcall ESCMENU_Is3DSoundEnabled()
 {
-    return sub_004DF940_IsPositionalSoundEnabled();
+    return SOUNDINST_IsPositionalSoundEnabled();
 }
 
 // 0x0047CE40
 void __fastcall ESCMENU_3DSoundSelect(D2MenuItemStrc* pItem, SMSGHANDLER_PARAMS* pMsg)
 {
-    sub_004E00D0_ToggleSoundMode01();
+    SOUNDINST_ToggleSoundMode01();
 }
 
 // 0x0047CE60
@@ -667,13 +667,13 @@ int __fastcall ESCMENU_Is3DBiasEnabled()
 // 0x0047CEB0
 int __fastcall ESCMENU_IsEAXEnabled()
 {
-    return sub_004DF960_IsEaxEnabled();
+    return SOUNDINST_IsEaxEnabled();
 }
 
 // 0x0047CEC0
 void __fastcall ESCMENU_EAXSelect(D2MenuItemStrc* pItem, SMSGHANDLER_PARAMS* pMsg)
 {
-    sub_004E0140_ToggleSoundMode12();
+    SOUNDINST_ToggleSoundMode12();
 }
 
 // 0x0047D040

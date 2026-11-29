@@ -110,7 +110,7 @@ void __fastcall SOUNDINST_ReleaseSlotObject(D2SlotStrc* pSlot)
 }
 
 // 0x004DF7B0
-inline void __fastcall sub_004DF7B0_StopSlot(D2SlotStrc* pSlot)
+inline void __fastcall SOUNDINST_StopSlot(D2SlotStrc* pSlot)
 {
     if (pSlot->pSound)
     {
@@ -133,7 +133,7 @@ inline void __fastcall sub_004DF7B0_StopSlot(D2SlotStrc* pSlot)
 }
 
 // 0x004DF800
-void __cdecl sub_004DF800_StopAllSlots()
+void __cdecl SOUNDINST_StopAllSlots()
 {
 // build: symbol ?D2SOUND_GetDirectSound@* 0x00513B50
     if (!D2SOUND_GetDirectSound())
@@ -145,14 +145,14 @@ void __cdecl sub_004DF800_StopAllSlots()
     D2SOUNDSMP_SetMasterVolume(0);
     for (int i = 0; i < 16; ++i)
     {
-        sub_004DF7B0_StopSlot(&gaSlots[i]);
+        SOUNDINST_StopSlot(&gaSlots[i]);
     }
 
     D2SOUNDSMP_SetMasterVolume(0xFF);
 }
 
 // 0x004DF870
-int __cdecl sub_004DF870_IsSoundSystemInit()
+int __cdecl SOUNDINST_IsSoundSystemInit2()
 {
     return gbSoundSystemInit;
 }
@@ -164,7 +164,7 @@ int __cdecl SOUNDINST_IsSoundSystemInit()
 }
 
 // 0x004DF890
-void __cdecl sub_004DF890_ReleaseFinishedSlots()
+void __cdecl SOUNDINST_ReleaseFinishedSlots()
 {
     for (int i = 0; i < 16; ++i)
     {
@@ -173,7 +173,7 @@ void __cdecl sub_004DF890_ReleaseFinishedSlots()
         {
             if (D2SOUNDSMP_IsSoundStreaming(pSlot->pSound))
             {
-                sub_004DF7B0_StopSlot(pSlot);
+                SOUNDINST_StopSlot(pSlot);
             }
 
             if (pSlot->pObject)
@@ -210,7 +210,7 @@ void __cdecl sub_004DF930_Nop()
 }
 
 // 0x004DF940
-int __cdecl sub_004DF940_IsPositionalSoundEnabled()
+int __cdecl SOUNDINST_IsPositionalSoundEnabled()
 {
     if (!gbSoundSystemInit)
     {
@@ -221,7 +221,7 @@ int __cdecl sub_004DF940_IsPositionalSoundEnabled()
 }
 
 // 0x004DF960
-int __cdecl sub_004DF960_IsEaxEnabled()
+int __cdecl SOUNDINST_IsEaxEnabled()
 {
     if (!gbSoundSystemInit)
     {
@@ -248,7 +248,7 @@ int __cdecl SOUNDINST_IsSoundMode1Or2()
 }
 
 // 0x004DF9B0
-int __cdecl sub_004DF9B0_IsSoundMode2()
+int __cdecl SOUNDINST_IsSoundMode2()
 {
     if (!gbSoundSystemInit)
     {
@@ -298,7 +298,7 @@ void __cdecl SOUNDINST_ShutdownSound()
 {
     if (gbSoundSystemInit)
     {
-        sub_004DF800_StopAllSlots();
+        SOUNDINST_StopAllSlots();
         for (int i = 0; i < 16; ++i)
         {
             D2SOUNDSMP_DestroySound(gaSlots[i].pSound);
@@ -480,7 +480,7 @@ inline int __fastcall SOUNDINST_SetSoundMode(int nMode)
 }
 
 // 0x004E0050
-void __fastcall sub_004E0050_RestartSound(int nArg)
+void __fastcall SOUNDINST_RestartSound(int nArg)
 {
     gnSoundRestartArg = nArg;
     if (!SOUNDINST_SetSoundMode(D2SOUND_GetSoundMixerOption()))
@@ -488,13 +488,13 @@ void __fastcall sub_004E0050_RestartSound(int nArg)
 }
 
 // 0x004E00C0
-void __cdecl sub_004E00C0_CloseSoundChannels()
+void __cdecl SOUNDINST_CloseSoundChannels()
 {
     SOUNDINST_ShutdownSound();
 }
 
 // 0x004E00D0
-int __cdecl sub_004E00D0_ToggleSoundMode01()
+int __cdecl SOUNDINST_ToggleSoundMode01()
 {
     if (!gbSoundSystemInit || gnSoundModeSwitchLock)
         return 0;
@@ -518,7 +518,7 @@ int __cdecl sub_004E00D0_ToggleSoundMode01()
 }
 
 // 0x004E0140
-int __cdecl sub_004E0140_ToggleSoundMode12()
+int __cdecl SOUNDINST_ToggleSoundMode12()
 {
     if (!gbSoundSystemInit || gnSoundModeSwitchLock)
         return 0;
@@ -752,7 +752,7 @@ int __fastcall SOUNDINST_PickNpcSound(D2UnitStrc* pUnit, int nType)
 }
 
 // 0x004E0650
-int __fastcall sub_004E0650_GetStringSound(unsigned short nStringId)
+int __fastcall SOUNDINST_GetStringSound(unsigned short nStringId)
 {
     if (gbNpcSpeechAudio)
     {
@@ -781,7 +781,7 @@ int __cdecl MONSTER_GetNpcSpeechAudio()
 }
 
 // 0x004E0690
-void __fastcall sub_004E0690_SetSoundTableFlag(int nValue)
+void __fastcall SOUNDINST_SetNpcSpeechAudio(int nValue)
 {
 // build: symbol ?gbNpcSpeechAudio@* 0x0072AE24
     gbNpcSpeechAudio = nValue;

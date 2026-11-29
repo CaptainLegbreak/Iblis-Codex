@@ -45,7 +45,7 @@ extern "C" const char gHelpBorderFile[];
 extern "C" const char gWhiteBulletFile[];
 extern "C" const char gYellowBulletFile[];
 int __fastcall SEED_RollInRange(D2SeedStrc* pSeed, int nOffset, int nRange); // 0x00472280
-void __cdecl sub_00472400_ResetPhaseState(); // 0x00472400
+void __cdecl GFX_ResetPhaseState(); // 0x00472400
 
 inline unsigned __int64 SEED_RollRandomNumberInline_00472210(D2SeedStrc* pSeed)
 {
@@ -253,7 +253,7 @@ static void __stdcall GFX_SetSplash(int bForce, int bValue); // 0x00472590
 void __cdecl GFX_ToggleWeather(); // 0x00473DC0
 
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(char* szBuffer, const char* szFormat, ...);          // 0x006CC468
-void __cdecl sub_00472610_InitWindAngle();                                                                  // 0x00472610
+void __cdecl GFX_InitWindAngle();                                                                  // 0x00472610
 
 extern "C" const char gszDataGlobal[];                                                                  // 0x006D4118
 
@@ -263,7 +263,7 @@ struct D2CelFileStrc;
 
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(char* szBuffer, const char* szFormat, ...);          // 0x006CC468
 int __stdcall GFX_RollAct5Weather(int nArg);                                                                       // 0x004726F0
-void __cdecl sub_00472610_InitWindAngle();                                                                  // 0x00472610
+void __cdecl GFX_InitWindAngle();                                                                  // 0x00472610
 
 extern "C" const char gszDataGlobal[];                                                                  // 0x006D4118
 int gbWeatherResetDone;                                                                            // 0x007A8A30
@@ -319,7 +319,7 @@ inline float __cdecl sub_00472310_AbsFloat(float fValue)
 }
 
 // 0x00472320
-void __cdecl sub_00472320_InitWeather()
+void __cdecl GFX_InitWeather()
 {
     gpWeatherParticles = DATAARRAYS_Create("Environment Particles", 0x100, 0x28);
     DATAARRAYS_Initialize(gpWeatherParticles);
@@ -341,7 +341,7 @@ void __cdecl sub_00472320_InitWeather()
 }
 
 // 0x004723C0
-void __cdecl sub_004723C0_FreeWeather()
+void __cdecl GFX_FreeWeather()
 {
     DATAARRAYS_Destroy(gpWeatherParticles);
     DATAARRAYS_Destroy(gpWeatherSplashes);
@@ -355,7 +355,7 @@ int __cdecl GFX_GetWeatherPhase()
 }
 
 // 0x00472400
-void __cdecl sub_00472400_ResetPhaseState()
+void __cdecl GFX_ResetPhaseState()
 {
     int nLevelId = DUNGEON_GetLevelIdFromRoom(CUNIT_GetPlayerRoom());
 // build: symbol ?CUNIT_GetPlayerUnit2@* 0x00463DE0
@@ -436,7 +436,7 @@ static inline void __stdcall GFX_SetSplash(int bForce, int bValue)
 }
 
 // 0x00472610
-void __cdecl sub_00472610_InitWindAngle()
+void __cdecl GFX_InitWindAngle()
 {
 // build: symbol ?CUNIT_GetPlayerUnit@* 0x00463DD0
     D2UnitStrc* pPlayer = CUNIT_GetPlayerUnit();
@@ -514,7 +514,7 @@ static int __stdcall GFX_RollAct5Weather(int bForce)
 
     gbPhaseActive = bFlag;
     if (bFlag)
-        sub_00473D00_SetPhase(2);
+        GFX_SetWeatherPhase(2);
     GFX_SetSplash(bForce, 1);
     return 0;
 }
@@ -525,7 +525,7 @@ void __fastcall GFX_InitLevelWeather(int nLevelId)
     GFX_RollAct5Weather(1);
     if (!gbWeatherResetDone)
     {
-        sub_00472610_InitWindAngle();
+        GFX_InitWindAngle();
         gbWeatherResetDone = 1;
     }
 
@@ -592,7 +592,7 @@ void __fastcall GFX_InitLevelWeather(int nLevelId)
 }
 
 // 0x00472BD0
-void __cdecl sub_00472BD0_FreeWeatherCels()
+void __cdecl GFX_FreeWeatherCels()
 {
     for (int i = 0; i < 4; ++i)
     {
@@ -624,7 +624,7 @@ void __fastcall GFX_OnPlayerMoved(int nArg)
 }
 
 // 0x00472C50
-void __fastcall sub_00472C50_StartLightning(int nArg)
+void __fastcall GFX_StartLightning(int nArg)
 {
     if (!gbLightningEnabled)
     {
@@ -692,7 +692,7 @@ void __fastcall GFX_StepBubbles(int nUnused)
 }
 
 // 0x00472DA0
-void __fastcall sub_00472DA0_CreateSplash(int nX, int nY, int nFixX, int nFixY)
+void __fastcall GFX_CreateSplash(int nX, int nY, int nFixX, int nFixY)
 {
     D2UnitStrc* pPlayer = CUNIT_GetPlayerUnit();
     D2_ASSERT(pPlayer, 0x2D2);
@@ -728,7 +728,7 @@ void __fastcall sub_00472DA0_CreateSplash(int nX, int nY, int nFixX, int nFixY)
 }
 
 // 0x00472EC0
-void __fastcall sub_00472EC0_CreateBubble(int nX, int nY, int nFixX, int nFixY)
+void __fastcall GFX_CreateBubble(int nX, int nY, int nFixX, int nFixY)
 {
     D2UnitStrc* pPlayer = CUNIT_GetPlayerUnit();
     D2_ASSERT(pPlayer, 0x2FC);
@@ -1046,7 +1046,7 @@ static inline void GFX_GetLevelWeather(int* pRain, int* pMud)
 }
 
 // 0x00473770
-int __cdecl sub_00473770_IsMudLevel()
+int __cdecl GFX_IsMudLevel()
 {
     D2UnitStrc* pUnit = CUNIT_GetPlayerUnit2();
     int bMud = 0;
@@ -1118,7 +1118,7 @@ static void GFX_StepWind(D2SeedStrc* pSeed)
 }
 
 // 0x00473910
-void __cdecl sub_00473910_UpdateWeather()
+void __cdecl GFX_StepWeather()
 {
     D2UnitStrc* pUnit = CUNIT_GetPlayerUnit2();
     int bRain = 0;
@@ -1244,7 +1244,7 @@ void __fastcall GFX_DrawWeatherSplashes(D2DataArrayStrc* pWeather, D2WeatherLaye
 }
 
 // 0x00473C00
-void __cdecl sub_00473C00_DrawWeatherLayers()
+void __cdecl GFX_DrawWeatherLayers()
 {
     if (gpWeatherSplashes->nUsed)
     {
@@ -1257,7 +1257,7 @@ void __cdecl sub_00473C00_DrawWeatherLayers()
 }
 
 // 0x00473C40
-int __cdecl sub_00473C40_IsRainLevel()
+int __cdecl GFX_IsRainLevel()
 {
     if (gbWeatherSplash)
     {
@@ -1275,7 +1275,7 @@ int __cdecl sub_00473C40_IsRainLevel()
 }
 
 // 0x00473C80
-float __cdecl sub_00473C80_GetPhaseLevel()
+float __cdecl GFX_GetWeatherPhaseLevel()
 {
 // build: symbol ?gfPhaseLevel@* 0x007A89A0
     return gfPhaseLevel;
@@ -1318,7 +1318,7 @@ void __cdecl sub_00473CF0_Nop()
 }
 
 // 0x00473D00
-void __fastcall sub_00473D00_SetPhase(int nPhase)
+void __fastcall GFX_SetWeatherPhase(int nPhase)
 {
     D2_ASSERT(nPhase >= 0 && nPhase <= 3, 0x12A);
 
@@ -1348,7 +1348,7 @@ void __fastcall sub_00473D00_SetPhase(int nPhase)
         break;
 
     case 2:
-        sub_00472400_ResetPhaseState();
+        GFX_ResetPhaseState();
         break;
 
     case 3:
@@ -1386,7 +1386,7 @@ void __stdcall GFX_StepWeatherPhase(D2SeedStrc* pSeed)
         {
             gnPhase = 2;
             D2_ASSERT(CUNIT_GetPlayerUnit(), 0x137);
-            sub_00472400_ResetPhaseState();
+            GFX_ResetPhaseState();
         }
         return;
     }
@@ -1399,7 +1399,7 @@ void __stdcall GFX_StepWeatherPhase(D2SeedStrc* pSeed)
         }
         gnPhaseTotal = SEED_RollInRange(pSeed, gaWeatherPhaseOffset[nPhase], gaWeatherPhaseRange[nPhase]);
         gnPhaseLeft = gnPhaseTotal;
-        sub_00473D00_SetPhase(nPhase);
+        GFX_SetWeatherPhase(nPhase);
     }
     --gnPhaseLeft;
     if (nPhase == 1)

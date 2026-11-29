@@ -54,7 +54,7 @@ int __fastcall SKILLS_NeedTarget(D2UnitStrc* pUnit, int nSkillId, int nSkillLeve
 }
 
 // 0x004E1C80
-void __fastcall sub_004E1C80_CltMissileInitDiabWall(D2UnitStrc* pMissile, int nInitSeed)
+void __fastcall MISSILE_CltInitDiabWall(D2UnitStrc* pMissile, int nInitSeed)
 {
     if (pMissile)
     {

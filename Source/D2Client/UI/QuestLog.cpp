@@ -1137,7 +1137,7 @@ void __fastcall TEXT_HandleQuestEvent(int nArg, D2GSPacketSrv5D* pPacket)
                 if (pPacket->nQuestId == 23)
                 {
                     short nDelay = pPacket->nParam;
-                    sub_0046BFD0_StartTimer(nDelay < 1 ? 1 : nDelay);
+                    VIEW_StartTimerDelay(nDelay < 1 ? 1 : nDelay);
                     return;
                 }
             }
