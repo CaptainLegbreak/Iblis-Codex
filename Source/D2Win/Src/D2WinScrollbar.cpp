@@ -16,6 +16,7 @@
 #include "D2StormTypes.h"
 #include "D2WinPopup.h"
 #include "FogApi.h"
+#include "D2GfxApi.h"
 
 #define WM_LBUTTONDOWN 0x201
 
@@ -51,8 +52,6 @@ extern "C" void* __cdecl memset(void* destination, int value, unsigned int size)
 
 int __stdcall SCROLLBAR_HandleMouseDown(SMSGHANDLER_PARAMS* pMsg); // 0x00508120
 
-void __stdcall TEXTURE_CelDraw(D2GfxDataStrc* pData, int nXPos, int nYPos, unsigned int dwGamma, int eDrawMode, unsigned char* pPalette); // 0x004F6480
-
 enum D2C_WinControlTypes
 {
     D2WIN_SCROLLBAR = 5,
@@ -64,8 +63,6 @@ enum D2C_WinControlTypes
 int __stdcall CONTROL_AppendToList(D2WinControlStrc* pControl); // 0x004F9210
 
 int __stdcall CONTROL_RemoveFromList(D2WinControlStrc* pControl); // 0x004F9310
-
-int __fastcall POPUP_UpdateHoveredLine(D2WinControlStrc* pControl); // 0x00508710
 
 
 extern D2WinPopUpStrc* gpPopUp; // 0x0087E974
