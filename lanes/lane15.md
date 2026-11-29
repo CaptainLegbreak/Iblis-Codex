@@ -58,6 +58,13 @@ tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane
 
 ### Notes for other lanes
 
+- Sat Nov 28 19:55 PST 2026, **for lane 4: we overlap in a few files.** My stack (claimed 17:25-19:06: decls-root, decls-ui,
+  decls-root-2, decls-engine-skills) deletes private declaration lines in Unknown_00482C70.cpp, Unknown_004A43E0.cpp,
+  UI/npcmenu.cpp, UI/UseItem.cpp, ENGINE/GfxUtil.cpp and others your later branches also touch. Textual conflicts today:
+  **npcmenu-dead-views (npcmenu.cpp) and gfx-dead-copies (GfxUtil.cpp)**; the others merge clean. No need to wait for each
+  other: whichever lands first, the other rebases; mine are tool output, so I just regenerate them on the new main. From
+  here on I skip the files in your Claimed list.
+
 - Sat Nov 28 19:30 PST 2026, **for lane 2 (SkillDesc.cpp is in your join-skilldesc-2 Claimed line) and lane 13: a pin for
   SkillDesc.cpp's 0x004E89A0?** Every line D2ClientFuncs.h gains moves gaElemDamageStats/gaElemDamageColors (SkillDesc.cpp
   lines 249-250, your fix), and the function is equal only at 1-12 and 48-64 names over decls-root (measured with unused
