@@ -1,4 +1,5 @@
 #include "D2Sound.h"
+#include "D2SoundTypes.h"
 #include "D2GlideApi.h"
 
 extern "C" int __cdecl strcmp(const char* szLeft, const char* szRight);
@@ -31,7 +32,7 @@ int __stdcall D2SOUND_EnumCallback(void* pGuid, const char* szDescription, const
     return 1;
 }
 
-extern int gpDirectSound; // 0x00881768
+extern D2DirectSoundStrc* gpDirectSound; // 0x00881768
 
 extern int gb3DSound; // 0x0088176C
 
@@ -47,22 +48,22 @@ int __cdecl D2SOUND_IsExpansion()
     return gfSoundExpansion;
 }
 
-extern D2ComObjectStrc* gpSoundObject_008816D8; // 0x008816D8
-extern D2ComObjectStrc* gpSoundObject; // 0x00881740
-extern D2ComObjectStrc* gpEaxBuffer; // 0x00881744
+extern D2KsPropertySetStrc* gpPropertySet_008816D8; // 0x008816D8
+extern D2DSound3DBufferStrc* gp3DBuffer; // 0x00881740
+extern D2DSoundBufferStrc* gpEaxBuffer; // 0x00881744
 
 // 0x00513AF0
 void __cdecl D2SOUND_ReleaseSoundObjects()
 {
-    if (gpSoundObject_008816D8)
+    if (gpPropertySet_008816D8)
     {
-        gpSoundObject_008816D8->Release();
-        gpSoundObject_008816D8 = 0;
+        gpPropertySet_008816D8->Release();
+        gpPropertySet_008816D8 = 0;
     }
-    if (gpSoundObject)
+    if (gp3DBuffer)
     {
-        gpSoundObject->Release();
-        gpSoundObject = 0;
+        gp3DBuffer->Release();
+        gp3DBuffer = 0;
     }
     if (gpEaxBuffer)
     {
@@ -72,7 +73,7 @@ void __cdecl D2SOUND_ReleaseSoundObjects()
 }
 
 // 0x00513B50
-int __cdecl D2SOUND_GetDirectSound()
+D2DirectSoundStrc* __cdecl D2SOUND_GetDirectSound()
 {
     return gpDirectSound;
 }

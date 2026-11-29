@@ -51,7 +51,7 @@ struct D2WaveStrc;
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
 
-int __cdecl D2SOUND_GetDirectSound(); // 0x00513B50
+D2DirectSoundStrc* __cdecl D2SOUND_GetDirectSound(); // 0x00513B50
 
 
 
@@ -63,11 +63,11 @@ int __fastcall D2SOUNDSMP_GetSoundPlayingFlag(D2SoundStrc* pSound); // 0x0051571
 
 extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(D2CriticalSectionStrc* pLock); // 0x006CC210
 
-extern D2ComObjectStrc* gpSoundObject; // 0x00881748
+extern D2DSoundBufferStrc* gpSoundObject; // 0x00881748
 
 extern D2CriticalSectionStrc gtSoundLock; // 0x0088174C
 
-extern D2ComObjectStrc* gpDirectSound; // 0x00881768
+extern D2DirectSoundStrc* gpDirectSound; // 0x00881768
 
 extern int gbSoundLockInit; // 0x0088177C
 

@@ -407,7 +407,8 @@ int __cdecl D2GFX_IsHardwareRenderMode(); // 0x004F51C0
 int __cdecl sub_004F51D0_IsPerspective(); // 0x004F51D0
 int __cdecl SCALE_GetFactor(); // 0x004F65E0
 int __cdecl D2Win_10003(); // 0x004F9050
-int __cdecl D2SOUND_GetDirectSound(); // 0x00513B50
+struct D2DirectSoundStrc;
+D2DirectSoundStrc* __cdecl D2SOUND_GetDirectSound(); // 0x00513B50
 int __cdecl D2SOUND_IsPositionalSoundEnabled(); // 0x00513B60
 int __cdecl D2SOUND_GetSoundMixerOption(); // 0x00514C90
 int __cdecl D2SOUND_GetOptionsMusicOption(); // 0x00514D80

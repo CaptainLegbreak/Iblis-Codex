@@ -28,23 +28,15 @@ struct D2SoundChannelEntryStrc;
 
 struct D2WaveFormatStrc;
 
-struct D2SoundSampleStrc;
-
-struct D2SoundViewStrc;
-
 struct D2StoredUnitRecordStrc;
 
 struct ROSTER_SetCtrlState;
-
-struct D2SoundObjStrc_00515A30;
 
 struct D2ClientStrc;
 
 struct D2LinkStrc_004CA990;
 
 struct D2OwnerStrc_004CA990;
-
-struct D2SoundFadeStrc;
 
 struct D2CriticalSectionStrc;
 
@@ -82,11 +74,11 @@ extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(D2CriticalS
 
 
 
-extern D2ComObjectStrc* gpSoundObject_008816D8; // 0x008816D8
+extern D2KsPropertySetStrc* gpPropertySet_008816D8; // 0x008816D8
 
-extern D2ComObjectStrc* gpSoundObject; // 0x00881740
+extern D2DSound3DBufferStrc* gp3DBuffer; // 0x00881740
 
-extern D2ComObjectStrc* gpEaxBuffer; // 0x00881744
+extern D2DSoundBufferStrc* gpEaxBuffer; // 0x00881744
 
 extern D2SoundStrc* gpSoundChannel; // 0x00881794
 
@@ -104,20 +96,8 @@ extern int gbWaveSlotsInit; // 0x008817FC
 
 D2SoundNodeStrc* gpSoundList; // 0x00881808
 
-struct D2SoundSampleStrc
-{
-    char unk0x00[0x48];
-    void* hSample;
-};
-
 
 D2CriticalSectionStrc gtSoundLock; // 0x0088174C
-
-struct D2SoundViewStrc
-{
-    char unk0x00[0x38];
-    int nField38;
-};
 
 struct D2StoredUnitRecordStrc
 {
@@ -129,13 +109,6 @@ struct ROSTER_SetCtrlState
 {
     char unk0x00[0x5C];
     int nState;
-};
-
-struct D2SoundObjStrc_00515A30
-{
-    char unk0x00[0x40];
-    int nValue40;
-    int nValue44;
 };
 
 struct D2ClientStrc
@@ -161,8 +134,6 @@ typedef char check_size_entry[(sizeof(D2StoredUnitRecordStrc) == 0x67) ? 1 : -1]
 
 typedef char check_size_ctrl[(sizeof(ROSTER_SetCtrlState) == 0x60) ? 1 : -1];
 
-typedef char check_size_sound[(sizeof(D2SoundObjStrc_00515A30) == 0x48) ? 1 : -1];
-
 typedef char check_size_client[(sizeof(D2ClientStrc) == 0x3D8) ? 1 : -1];
 
 typedef char check_size_owner[(sizeof(D2OwnerStrc_004CA990) == 0x7C) ? 1 : -1];
@@ -174,18 +145,6 @@ extern "C" __declspec(dllimport) void* __stdcall CreateEventA(void* pAttributes,
 extern "C" __declspec(dllimport) void* __stdcall CreateThread(void* pAttributes, unsigned long nStackSize, unsigned long (__stdcall* pfnStart)(void*), void* pParameter, unsigned long nFlags, unsigned long* pThreadId); // 0x006CC250
 
 extern "C" double __cdecl log10(double x); // 0x00687EA0
-
-struct D2SoundFadeStrc
-{
-    char unk0x00[0x38];
-    int nCurrent;
-    char unk0x3C[0x10];
-    int f_4C;
-    int nFadeStart;
-    int f_54;
-    unsigned int dwFadeStartTick;
-    unsigned int dwFadeEndTick;
-};
 
 
 void* ghSoundEvent; // 0x0088180C
@@ -538,10 +497,10 @@ void __fastcall D2SOUNDSMP_SetSoundVolume(D2SoundStrc* pSound, int nVolume)
 }
 
 // 0x00515860
-int __fastcall D2SOUNDSMP_GetSoundVolume(D2SoundViewStrc* pSound)
+int __fastcall D2SOUNDSMP_GetSoundVolume(D2SoundStrc* pSound)
 {
     D2_ASSERT(pSound, 0x2E4);
-    return pSound->nField38;
+    return pSound->nVolume;
 }
 
 // 0x00515890
@@ -568,15 +527,15 @@ void __fastcall D2SOUNDSMP_SetSoundPosition(D2SoundStrc* pSound, float x, float 
 }
 
 // 0x005159B0
-unsigned int __fastcall D2SOUNDSMP_GetStreamPosition(D2SoundSampleStrc* pSound)
+unsigned int __fastcall D2SOUNDSMP_GetStreamPosition(D2SoundStrc* pSound)
 {
     D2_ASSERT(pSound, 784);
     EnterCriticalSection(&gtSoundLock);
-    if (pSound->hSample)
+    if (pSound->hStream)
     {
         unsigned int nValueA;
         unsigned int nValueB;
-        if (sub_00418140(pSound->hSample, &nValueA, &nValueB))
+        if (sub_00418140(pSound->hStream, &nValueA, &nValueB))
         {
             LeaveCriticalSection(&gtSoundLock);
             return nValueA >> 2;
@@ -589,17 +548,17 @@ unsigned int __fastcall D2SOUNDSMP_GetStreamPosition(D2SoundSampleStrc* pSound)
 }
 
 // 0x00515A30
-extern "C" void __fastcall D2SOUND_SetSoundNoLoop(D2SoundObjStrc_00515A30* pSound, int nValue)
+extern "C" void __fastcall D2SOUND_SetSoundNoLoop(D2SoundStrc* pSound, int nValue)
 {
     D2_ASSERT(pSound, 815);
-    pSound->nValue40 = nValue;
+    pSound->bNoLoop = nValue;
 }
 
 // 0x00515A60
-extern "C" void __fastcall D2SOUND_SetSoundLoopStart(D2SoundObjStrc_00515A30* pSound, int nValue)
+extern "C" void __fastcall D2SOUND_SetSoundLoopStart(D2SoundStrc* pSound, int nValue)
 {
     D2_ASSERT(pSound, 826);
-    pSound->nValue44 = nValue;
+    pSound->nMinDataSize = nValue;
 }
 
 // 0x00515A90
@@ -649,18 +608,18 @@ int __fastcall D2SOUNDSMP_IsSoundStreaming(D2SoundStrc* pSound)
 }
 
 // 0x00515C60
-void __fastcall D2SOUNDSMP_StartSoundFade(D2SoundFadeStrc* pFade, int nTarget, int nDuration)
+void __fastcall D2SOUNDSMP_StartSoundFade(D2SoundStrc* pFade, int nTarget, int nDuration)
 {
     D2_ASSERT(pFade, 0x39E);
     if (D2SOUND_GetDirectSound())
     {
         EnterCriticalSection(&gtSoundLock);
-        pFade->f_4C = 1;
-        pFade->nFadeStart = pFade->nCurrent;
-        pFade->f_54 = nTarget;
+        pFade->bFading = 1;
+        pFade->nFadeFrom = pFade->nVolume;
+        pFade->nFadeTo = nTarget;
         const unsigned int dwTick = GetTickCount();
-        pFade->dwFadeStartTick = dwTick;
-        pFade->dwFadeEndTick = dwTick + nDuration;
+        pFade->nFadeStart = dwTick;
+        pFade->nFadeEnd = dwTick + nDuration;
         LeaveCriticalSection(&gtSoundLock);
     }
 }
