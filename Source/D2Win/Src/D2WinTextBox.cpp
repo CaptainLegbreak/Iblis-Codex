@@ -164,7 +164,6 @@ void __fastcall SKILLDESC_BuildItemPropText(D2UnitStrc* pItem, int nArg, int nAr
 
 int __stdcall PALETTE_LoadPaletteFiles(const char* szDatFileName, const char* szPL2FileName); // 0x004FB1E0
 
-void __fastcall D2Win_10051(D2WinControlStrc* pControl, const Unicode* pText, int nA, int nB, int nC); // 0x004FC9B0
 
 
 Unicode* __fastcall sub_00526700(Unicode* pDest, const Unicode* pSource); // 0x00526700
@@ -1549,7 +1548,7 @@ void __fastcall D2Win_10045(D2WinControlStrc* pControl, const char* szText)
     D2_ASSERT(pControl, 0x109);
     Unicode wszText[1024];
     sub_00526F20_ToUnicode(wszText, szText, 1024);
-    D2Win_10051(pControl, wszText, 4, 0, 0);
+    D2Win_10051(static_cast<D2WinTextBoxStrc*>(pControl), wszText, 4, 0, 0);
 }
 
 // 0x004FCFF0
@@ -1561,13 +1560,13 @@ void __fastcall D2Win_10046(D2WinControlStrc* pTextBox, const char* szText, int 
 
     D2_ASSERT(pTextBox, 0x11E);
     sub_00526E40_Utf8ToUnicode(wszText, szText, 1024);
-    D2Win_10051(pTextBox, wszText, nColor, 0, 0);
+    D2Win_10051(static_cast<D2WinTextBoxStrc*>(pTextBox), wszText, nColor, 0, 0);
 }
 
 // 0x004FD060
 void __fastcall D2Win_10044(D2WinControlStrc* pControl, const Unicode* pText)
 {
-    D2Win_10051(pControl, pText, 4, 0, 0);
+    D2Win_10051(static_cast<D2WinTextBoxStrc*>(pControl), pText, 4, 0, 0);
 }
 
 // build: symbol ?IMAGE_DrawTiled@* 0x004FD340
