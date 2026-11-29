@@ -5388,7 +5388,7 @@ void __cdecl MAINMENUS_CreateRealmCharacter()
         if (MCPCONNECT_QueryAddress())
         {
             gpLaunchRecord->nLevel = 1;
-            SMemCopy(gpLaunchRecord->szText0x3A1, gabDefault, 0x10);
+            SMemCopy(gpLaunchRecord->nComponents, gabDefault, 0x10);
             SMemZero(gpLaunchRecord->nComponentColors, 0x10);
             gpLaunchRecord->nByte3C2 = (gpLaunchRecord->wFlags1EF >> 6) & 1;
             gpLaunchRecord->wFlags3CB = gpLaunchRecord->wFlags1EF;
@@ -5682,7 +5682,7 @@ void __cdecl MAINMENUS_CreateCharacter()
         AUTOMAP_InitCharSaveHeader(gpLaunchRecord->szCharName, gpLaunchRecord->nMode, gpLaunchRecord->aDataED, gpLaunchRecord->wFlags1EF);
         CHATDLG_WriteSaveHeader((gpLaunchRecord->szPassword + 0x18));
         gpLaunchRecord->nLevel = 1;
-        SMemCopy(gpLaunchRecord->szText0x3A1, gabDefault, 0x10);
+        SMemCopy(gpLaunchRecord->nComponents, gabDefault, 0x10);
         SMemZero(gpLaunchRecord->nComponentColors, 0x10);
         gpLaunchRecord->nByte3C2 = (gpLaunchRecord->wFlags1EF >> 6) & 1;
         gpLaunchRecord->wFlags3CB = gpLaunchRecord->wFlags1EF;

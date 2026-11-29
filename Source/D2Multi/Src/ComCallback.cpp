@@ -274,9 +274,9 @@ int __fastcall CHATDLG_ShowChannelText(Unicode* pText);                         
 void __fastcall COMCALLBACK_SetNamedValue(const char* szName, const char* szValue);                        // 0x00447400
 
 
-void __stdcall D2COMP_SetCharInfo(D2CompositeStrc* pComposite, Unicode* wszName, Unicode* wszAccount, Unicode* wszS97, Unicode* wszRealm, int nLevel, unsigned int dwCode); // 0x00504270
+void __stdcall D2COMP_SetCharInfo(D2CompositeUnitStrc* hCompositeUnit, const Unicode* pAccountName, const Unicode* pCharName, const Unicode* pGuildTag, const Unicode* pRealmName, int nCharLevel, int dwProductCode); // 0x00504270
 
-D2CompositeStrc* __stdcall D2COMP_CreateCompositeUnit(int nA, int nMode, unsigned char* pComponents, unsigned char* pColors); // 0x005066C0
+D2CompositeUnitStrc* __stdcall D2COMP_CreateCompositeUnit(unsigned int nUnitIndex, unsigned int nMode, unsigned char* pComponents, const unsigned char* pComponentColors); // 0x005066C0
 
 char gszChannelName[256]; // 0x00798D30
 
@@ -307,7 +307,7 @@ static void __stdcall COMCALLBACK_UpdateUser(D2MultiChannelUserStrc* pUser, cons
 struct D2ChannelEntryStrc;
 
 D2MultiChannelUserStrc* __stdcall COMCALLBACK_AddChannelUser(const char* szName, const unsigned char* pStat, unsigned int nFlags); // 0x00449050
-int __stdcall D2Win_10142_CompUnitDestroy(D2CompositeStrc* pComposite, int nFlag); // 0x005041B0
+void __stdcall D2Win_10142_CompUnitDestroy(D2CompositeUnitStrc* pCompositeUnit, int bUnlink); // 0x005041B0
 
 extern D2WinControlStrc* gapChatButtons[11]; // 0x0077AD78
 
@@ -409,7 +409,7 @@ int __stdcall SRegSaveValue(const char* szKeyName, const char* szValueName, unsi
 int __stdcall SMsgDispatchMessage(void* hWnd, unsigned int uMessage, unsigned int wParam, int lParam, int* pUseResult, int* pResult); // 0x00420B00
 
 
-unsigned int __stdcall D2COMP_GetFlags(D2CompositeStrc* pComposite); // 0x00505330
+unsigned int __stdcall D2COMP_GetFlags(D2CompositeUnitStrc* pComposite); // 0x00505330
 
 void __cdecl CHATDLG_UpdateLevelControls(); // 0x004451C0
 
@@ -1624,7 +1624,7 @@ void __cdecl COMCALLBACK_RefreshChatButtons()
     unsigned int nFlags = 0;
     if (gpSelectedChannelUser && gpSelectedChannelUser->pComposite)
     {
-        const unsigned int nComposite = D2COMP_GetFlags((D2CompositeUnitStrc*)gpSelectedChannelUser->pComposite);
+        const unsigned int nComposite = D2COMP_GetFlags(gpSelectedChannelUser->pComposite);
         nFlags = gdwBitMasks[9] & nComposite;
     }
 
@@ -1897,9 +1897,9 @@ void __cdecl COMCALLBACK_ClearSelectedUser()
 {
     if (gpSelectedChannelUser)
     {
-        D2_ASSERT((D2CompositeUnitStrc*)gpSelectedChannelUser->pComposite, 0x85A);
-        const unsigned int nFlags = D2COMP_GetFlags((D2CompositeUnitStrc*)gpSelectedChannelUser->pComposite);
-        D2COMP_SetFlags((D2CompositeUnitStrc*)gpSelectedChannelUser->pComposite, nFlags & gdwInvBitMasks[10]);
+        D2_ASSERT(gpSelectedChannelUser->pComposite, 0x85A);
+        const unsigned int nFlags = D2COMP_GetFlags(gpSelectedChannelUser->pComposite);
+        D2COMP_SetFlags(gpSelectedChannelUser->pComposite, nFlags & gdwInvBitMasks[10]);
         gpSelectedChannelUser = 0;
 // build: symbol ?gnSelectedLine@* 0x0070EC1C
         gnSelectedLine = -1;
@@ -2316,8 +2316,8 @@ found:
             if (n == nLine)
             {
                 D2_ASSERT(pUser->pComposite,0x135);
-                const unsigned int nFlags = D2COMP_GetFlags((D2CompositeUnitStrc*)pUser->pComposite);
-                D2COMP_SetFlags((D2CompositeUnitStrc*)pUser->pComposite, gdwBitMasks[10] | nFlags);
+                const unsigned int nFlags = D2COMP_GetFlags(pUser->pComposite);
+                D2COMP_SetFlags(pUser->pComposite, gdwBitMasks[10] | nFlags);
                 gpSelectedChannelUser = pUser;
                 gnSelectedLine = nLine;
                 gdwSelectionTick = nTick;
