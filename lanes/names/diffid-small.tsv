@@ -1,0 +1,52 @@
+D2Gdi	gabGamePalette_007C8CC8	gatGamePalette	renamed
+D2Gdi	gbSurfaceActive_007C9140	ghRenderWindow	left: a unit fails
+D2Gdi	gnBufferHeight_007C913C	gnRenderHeight	left: a unit fails
+D2Gdi	gnBufferWidth_007C9138	gnRenderWidth	left: a unit fails
+D2Gdi	gnHeight_007C913C	gnRenderHeight	left: a unit fails
+D2Gdi	gnStride_007C9138	gnRenderWidth	left: a unit fails
+D2Gdi	gnValue_007C9138	gnRenderWidth	renamed
+D2Gdi	gnValue_007C913C	gnRenderHeight	renamed
+D2Gdi	gnValue_007C9140	ghRenderWindow	left: a unit fails
+D2Gdi	gnValue_007C9144	gbRenderPaused	renamed
+D2Gdi	gnValue_007C9154	gpSurfaceBits	left: a unit fails
+D2Gdi	gnWideWidth_0098A16C	gnModeWidth	renamed
+D2Gdi	gnWidth_007C9138	gnRenderWidth	renamed
+D2Gdi	gpArg1_007C9148	gpGfxSettings	renamed
+D2Gdi	gpArg2_007C914C	gpTileDrawFunctions	left: a unit fails
+D2Gdi	gpBufferFuncs_007C914C	gpTileDrawFunctions	left: a unit fails
+D2Gdi	gpBuffer_007C9154	gpSurfaceBits	left: a unit fails
+D2Gdi	gpCallbacks_007C914C	gpTileDrawFunctions	left: a unit fails
+D2Gdi	gpDrawTable_007C914C	gpTileDrawFunctions	left: a unit fails
+D2Gdi	gpPixels_007C9154	gpSurfaceBits	left: a unit fails
+D2Gdi	gpScreenBuffer_007C9154	gpSurfaceBits	left: a unit fails
+D2Gdi	gpSurfaceBits_007C9154	gpSurfaceBits	left: a unit fails
+D2Gdi	gpTileDrawFunctions_007C914C	gpTileDrawFunctions	left: a unit fails
+D2Gdi	sub_006C82D0_Apply	GDICORE_SetResolution	left: a unit fails
+D2Gdi	sub_006C8930_Init	GDICORE_CreateGraphicFont	left: a unit fails
+D2BNClient	gdwGlobal_00881C50	gnPercent	left: a unit fails
+D2BNClient	gdwGlobal_00882750	gpClhFileData	left: a unit fails
+D2BNClient	gpCacheTable_00881888	gpCacheCryptTable	left: a unit fails
+D2BNClient	gpMessQueueHead_00882020	gpMessageHead	left: a unit fails
+D2BNClient	sub_00413020_Alloc	SMemAlloc	left: a unit fails
+D2BNClient	sub_00518C70_LogIndent	BNDOWNLOAD_ConfigureLog	left: a unit fails
+D2BNClient	sub_00519DB0_HandOnDownload	CACHE_WriteCachedFile	left: a unit fails
+D2BNClient	sub_0051B060_SetAdText	BNSEND_SendDisplayAd	left: a unit fails
+D2BNClient	sub_0051E370_SetText	BNDOWNLOAD_SetDownloadText	left: a unit fails
+D2BNClient	sub_00520210_PostData	BNMESSQUEUE_QueueMessage	left: a unit fails
+D2BNClient	sub_005202F0_PostText	BNMESSQUEUE_QueueText	left: a unit fails
+D2BNClient	sub_00520AD0_SetDisconnected	BNDOWNLOAD_SetDisconnected	renamed
+D2BNClient	sub_00520C00_ClearReply	BNDOWNLOAD_ClearReply	left: a unit fails
+D2BNClient	sub_005223A0	BNDOWNLOAD_SendAccountUpgrade	left: a unit fails
+Storm	gszFormatName	gszStringFormat	renamed
+Storm	gszPercentS_006FFC58	gszStringFormat	renamed
+Storm	sub_00424B00_Square	Square	renamed
+D2DDraw	gabGamePalette_007C8CC8	gatGamePalette	left: a unit fails
+D2DDraw	gbSurfaceActive_007C9140	ghRenderWindow	left: a unit fails
+D2DDraw	ghDDrawWindow_007C9140	ghRenderWindow	left: a unit fails
+D2DDraw	gpRemapSource_008816B0	gpDDrawSmackBuffer	left: a unit fails
+D2DDraw	gpScreenBuffer_007C9154	gpSurfaceBits	renamed
+D2DDraw	gpShadowTable_007C9150	gpGfxPaletteView	left: a unit fails
+D2DDraw	gpTileDrawFunctions_007C914C	gpTileDrawFunctions	renamed
+D2Lang	sub_00517079	ARCHIVE_AllocateBufferAndReadFile	left: a unit fails
+D2Lang	sub_00517079_LoadFile	ARCHIVE_AllocateBufferAndReadFile	left: a unit fails
+D2Lang	sub_00525150	STRTABLE_GetLanguage	renamed
