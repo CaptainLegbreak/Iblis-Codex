@@ -51,7 +51,7 @@ Lane 2, one day: placeholder function names in D2Client (`sub_<VA>_<Verb>`). Eac
 
 ### Claimed
 
-- (Fable work) `lane2/leftovers-b`: D2Client/UNIT/UnitSnd.cpp, four lines of D2ClientFuncs.h, UNIT/Item.cpp's last function, Unknown_004DF6C0.cpp, three lines of Sound/SoundHdr.cpp. `lane2/join-skilldesc-2`: D2Client/UI/SkillDesc.cpp, Unknown_004EDCA0.cpp, Unknown_004E89A0.cpp, one line of D2Client.h. `lane2/joins-datatbls`: D2Common/DATATBLS/MissileTbls.cpp, MissileTbls_00663270.cpp, ItemTbls.cpp, ItemTbls_00633730.cpp, ItemTbls_00634DC0.cpp. D2Client/GAME/Game_0044D080.cpp with Game.cpp's 0x0044E460 and 0x0044E4F0 (in progress).
+- Sun Nov 29 10:51 PST 2026: `lane2/join-skilldesc-4f30a0`: D2Client/UI/SkillDesc_004F30A0.cpp (deleted) and an inserted block in UI/SkillDesc.cpp ahead of 0x004F30A0. **Lane 11:** your diffid-d2client-6 also edits SkillDesc.cpp; mine only inserts a block and the three functions, so the overlap should be mechanical (the coordinator resolves those now). `lane2/forceinline-rolls`: D2Game/Unknown_005EFB80.cpp.
 
 ### Closing note (kept current; Sat Nov 28 22:52 PST 2026)
 
@@ -65,6 +65,7 @@ Lane 2, one day: placeholder function names in D2Client (`sub_<VA>_<Verb>`). Eac
 
 ### Status
 
+- Sun Nov 29 10:51 PST 2026: emit-ob1-2 merged in #548 (line dropped). Piece files again: SkillDesc_004F30A0.cpp (3 functions) joins SkillDesc.cpp with every function equal; full build running. My earlier claim lines (leftovers-b, join-skilldesc-2) were long merged; replaced. Next pieces to try: D2Launch CharSel_0042E600.cpp and CharSel_0042FFE0.cpp (1 and 2 functions, no reason written in their headers).
 - Sun Nov 29 10:46 PST 2026: `__forceinline` row paused with a counterexample to my own rule (note under What I learned): the remaining ones need a third factor I haven't found. Ready: emit-ob1-2, forceinline-rolls. Next: lanes/backlog.md again for an unclaimed hard row.
 - Sun Nov 29 10:43 PST 2026: forceinline-rolls Ready (five `__forceinline` in one D2Game file, VERIFIED 2380f23fd). Same idea tried in AiThink4.cpp and Task.cpp and left: there the general helper is expanded but the compiler's register or store order differs (AiThink4 0x005EB970 comes out 68 bytes shorter; Task.cpp's QueueGame 69). Rule refined under What I learned.
 - Sun Nov 29 09:58 PST 2026: gfx-text-544 merged in #546 (thanks), line dropped. emit-ob1-2 Ready. `__forceinline` row: a pass is listing, for each one still in D2Client and D2Game, which callers call it when it is plain `inline`; then I take them one at a time.
