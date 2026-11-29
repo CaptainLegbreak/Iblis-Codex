@@ -27,8 +27,6 @@ extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(D2CriticalS
 
 extern "C" __declspec(dllimport) void __stdcall OutputDebugStringA(const char* szText); // 0x006CC200
 
-void __stdcall SMemFill(void* pLocation, unsigned int nLength, unsigned char nFillWith); // 0x0041D2C0
-
 extern "C" __declspec(dllimport) void* __stdcall VirtualAlloc(void* pAddress, size_t nSize, unsigned long dwAllocationType, unsigned long dwProtect); // 0x006CC21C
 
 extern "C" __declspec(dllimport) int __stdcall VirtualFree(void* pAddress, size_t nSize, unsigned long dwFreeType); // 0x006CC220
@@ -50,8 +48,6 @@ extern "C" __declspec(dllimport) void* __stdcall CreateFileA(const char* szFileN
 void __stdcall SLogClose(void* hLog);                                                                       // 0x0041FD00
 
 void __cdecl SLogFlushAll();                                                                                // 0x0041FFF0
-
-void __stdcall SErrReportResourceLeak(const char* szName);                                           // 0x0041D1E0
 
 static unsigned long gnSLogLastHandle; // 0x00779230
 
