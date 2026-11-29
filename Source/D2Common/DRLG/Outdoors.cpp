@@ -56,8 +56,6 @@ struct D2DrlgOutdoorInfoStrc;
 
 union D2SeedStrc;
 
-struct D2LvlPrestRecordStrc;
-
 struct D2DrlgCoordsStrc;
 
 struct D2DrlgVertexStrc;
@@ -67,15 +65,6 @@ struct D2DrlgGridStrc;
 struct D2DrlgLevelStrc;
 
 struct D2CoordStrc;
-
-struct D2LvlPrestRecordStrc
-{
-    int nDef;
-    char pad_04[60];
-    int nFiles;
-};
-
-extern D2LvlPrestRecordStrc* __stdcall sub_0061F0B0(int nPresetId); // 0x0061F0B0
 
 extern void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
 
@@ -145,12 +134,12 @@ static int __cdecl DRLGOUTDOORS_PickNextPresetFile(D2DrlgLevelStrc* pLevel, int 
     }
     if (!pFile)
     {
-        D2LvlPrestRecordStrc* pRecord = sub_0061F0B0(nPresetId);
+        D2LvlPrestTxt* pRecord = DATATBLS_GetLvlPrestTxtRecord(nPresetId);
         pFile = (D2DrlgBuildStrc*)FOG_AllocPool(pMemPool, sizeof(D2DrlgBuildStrc), ".\\DRLG\\Outdoors.cpp", 249, 0);
         memset(pFile, 0, sizeof(D2DrlgBuildStrc));
-        pFile->nPreset = pRecord->nDef;
-        pFile->nDivisor = pRecord->nFiles;
-        pFile->nRand = sub_0045C3E0_RollLimited(&pLevel->pSeed, pRecord->nFiles);
+        pFile->nPreset = pRecord->dwDef;
+        pFile->nDivisor = pRecord->dwFiles;
+        pFile->nRand = sub_0045C3E0_RollLimited(&pLevel->pSeed, pRecord->dwFiles);
         pFile->pNext = pLevel->pBuild;
         pLevel->pBuild = pFile;
     }
@@ -311,7 +300,7 @@ static inline unsigned int ITEMS_RollLimitedRandomNumber(D2SeedStrc* pSeed, int 
 // 0x00674920
 int __fastcall DRLGOUTDOORS_SpawnRandomOutdoorDS1(D2DrlgLevelStrc* pLevel, int nLvlPrestId, int nRand)
 {
-    sub_0061F0B0(nLvlPrestId);
+    DATATBLS_GetLvlPrestTxtRecord(nLvlPrestId);
     D2DrlgOutdoorInfoStrc* pOutdoors = pLevel->pOutdoors;
     const int width = pOutdoors->nGridWidth - BORDER;
     const int count = width * (pOutdoors->nGridHeight - BORDER);
