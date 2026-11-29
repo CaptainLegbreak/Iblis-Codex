@@ -19,7 +19,6 @@ enum
     QUESTSTATEFLAG_A2Q8 = 31,
 };
 
-bool __fastcall ACT2Q8_StatusFilterCallback(D2QuestDataStrc* pQuest, D2UnitStrc* pPlayer, D2BitBufferStrc* pGlobalFlags, D2BitBufferStrc* pFlags, unsigned char* pStatus); // 0x0059E4A0
 
 
 enum
@@ -142,7 +141,7 @@ void __fastcall ACT2Q8_InitQuestData(D2QuestDataStrc* pQuestData)
     pQuestDataEx->unused0x00 = 0;
     pQuestDataEx->unused0x01 = 0;
     pQuestData->eFilter = QUESTSTATEFLAG_A2Q8;
-    pQuestData->pfStatusFilter = ACT2Q8_StatusFilterCallback;
+    pQuestData->pfStatusFilter = ACT3Q7_StatusFilterCallback;
     pQuestData->pfActiveFilter = ACT2Q8_ActiveFilterCallback;
 }
 
