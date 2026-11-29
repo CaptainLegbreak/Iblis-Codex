@@ -79,7 +79,7 @@ void* gpSpriteOutlineBuffer; // 0x00970F38
 
 struct D2CelStrc;
 
-extern D2PaletteTableStrc* gpGlideState_007C9150; // 0x007C9150
+extern D2PaletteTableStrc* gpGfxPaletteView; // 0x007C9150
 
 struct D2TexturePoolEntryStrc
 {
@@ -390,7 +390,7 @@ static int __stdcall D3DSPRITE_UploadTexture(D2SpriteInfoStrc* ptInfo, int nMode
         CelDraw(ptInfo->pContext, -ptInfo->nOffsetX, ptInfo->nTexHeight - ptInfo->nOffsetY - 1, 0, 0, pBuffer,
             ptInfo->nTexHeight, ptInfo->nTexWidth, 0, 0, nArg3);
         unsigned char* pPixel = gpBuffer_00970F34;
-        unsigned char* pRemap = gpGlideState_007C9150->pRemap;
+        unsigned char* pRemap = gpGfxPaletteView->pRemap;
         for (int i = 0; i < ptInfo->nTexSize; ++i)
         {
             if (*pPixel)
@@ -587,7 +587,7 @@ static int __stdcall D3DSPRITE_DrawSpriteQuad(D2SpriteInfoStrc* pSprite, int nX,
     }
     else
     {
-        pVertices->dwColor = (((unsigned int)nAlpha << 8 | gpGlideState_007C9150->pStandardColorsPalette[nPaletteIndex * 3]) << 8 | gpGlideState_007C9150->pStandardColorsPalette[nPaletteIndex * 3 + 1]) << 8 | gpGlideState_007C9150->pStandardColorsPalette[nPaletteIndex * 3 + 2];
+        pVertices->dwColor = (((unsigned int)nAlpha << 8 | gpGfxPaletteView->pStandardColorsPalette[nPaletteIndex * 3]) << 8 | gpGfxPaletteView->pStandardColorsPalette[nPaletteIndex * 3 + 1]) << 8 | gpGfxPaletteView->pStandardColorsPalette[nPaletteIndex * 3 + 2];
     }
 
     pVertices[1].dwColor = pVertices[0].dwColor;

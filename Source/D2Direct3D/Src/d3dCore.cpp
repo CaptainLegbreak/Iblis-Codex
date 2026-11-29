@@ -307,9 +307,9 @@ struct Device
 
 struct WindowOptions { char unk00[16]; int flag; };
 
-extern int gnInitialized; // 0x00970E40
+extern int gbVideoUp; // 0x00970E40
 
-extern int gnState; // 0x00970E44
+extern int gnVideoState; // 0x00970E44
 
 extern int gnModeFlag; // 0x00970E8C
 
@@ -323,7 +323,7 @@ extern unsigned long gnHeight; // 0x007C913C
 
 extern void* ghWindow; // 0x007C9140
 
-extern int gnWindowed; // 0x007C9144
+extern int gbRenderPaused; // 0x007C9144
 
 extern WindowOptions* gpOptions; // 0x007C9148
 
@@ -2123,7 +2123,7 @@ int __fastcall D3DCORE_LoadVideoConfiguration(void* window) {
 // 0x006B4FD0
 static int D3DCORE_InitFullscreen(void* window,int mode)
 {
-    if(gnInitialized) { FOG_DisplayHalt("",sub_00408090(),0x50F); exit(-1); }
+    if(gbVideoUp) { FOG_DisplayHalt("",sub_00408090(),0x50F); exit(-1); }
     long error;
     const char* msg;
     ghWindow=window;
@@ -2133,7 +2133,7 @@ static int D3DCORE_InitFullscreen(void* window,int mode)
     error=gpDraw->SetDisplayMode(gnWidth,gnHeight,32,0,0);
     if(error) { D3DCORE_LogDDrawError("SetDisplayMode failed!",error); return 0; }
     MoveWindow(window,0,0,gnWidth,gnHeight,1);
-    gnInitialized=1; gnState=0;
+    gbVideoUp=1; gnVideoState=0;
     SurfaceDesc desc;
     desc.size=sizeof(desc);
     memset((char*)&desc+4,0,sizeof(desc)-4);
@@ -2231,7 +2231,7 @@ int __cdecl D3DCORE_Close()
 // 0x006B55E0
 int __fastcall D3DCORE_CreateSurface(void* window,int mode)
 {
-    if (gnInitialized)
+    if (gbVideoUp)
         return 1;
 
     if (!D3DCORE_InitFullscreen(window, mode))
@@ -2265,7 +2265,7 @@ void __fastcall D3DCORE_PauseSurface(void* window, int mode, int paused)
 // 0x006B56C0
 void __fastcall D3DCORE_OpenSmackCutscene(int a, int b, int c)
 {
-    if (!gnWindowed)
+    if (!gbRenderPaused)
     {
         gbD3DBusy = 1;
         D3DCORE_Flush();
@@ -2314,7 +2314,7 @@ int __cdecl D3DCORE_EndDraw()
 // 0x006B5830
 int __fastcall D3DCORE_ChangeRes(void* window,int mode)
 {
-    if (gnWindowed)
+    if (gbRenderPaused)
         return 1;
 
     D3DCORE_ReleaseResources();
@@ -2668,13 +2668,13 @@ struct BufferPool { unsigned int count; char unknown[24]; };
 extern unsigned int gRenderFlags; // 0x0096F3A8
 int gnFloorTextureWidth; // 0x0096F4DC
 int gnFloorTextureHeight; // 0x009702B8
-extern int gUsePreferredMemory; // 0x00970E4C
+extern int gnDeviceTextureFlag; // 0x00970E4C
 int gnBytesPerPixel; // 0x00970E80
 extern unsigned int gPrimaryBudget; // 0x007C90C8
-extern unsigned int gSecondaryBudget; // 0x007C90D4
-extern unsigned int gLargeBudget; // 0x007C90E0
-extern unsigned int gMediumBudget; // 0x007C90E4
-extern unsigned int gSmallBudget; // 0x007C90E8
+extern unsigned int gnTileCacheSize; // 0x007C90D4
+extern unsigned int gnTexCacheSize1; // 0x007C90E0
+extern unsigned int gnTexCacheSize2; // 0x007C90E4
+extern unsigned int gnTexCacheSize3; // 0x007C90E8
 extern BufferPool gTilePool; // 0x0096FC9C
 extern BufferPool gAuxiliaryPool; // 0x0096FC80
 BufferPool gLargePool; // 0x00970EC8
@@ -2701,9 +2701,9 @@ void __cdecl D3DCORE_InitBufferPools()
 {
  unsigned int memory;
  gnBytesPerPixel=2;
- gUsePreferredMemory=0;
+ gnDeviceTextureFlag=0;
  if((gRenderFlags&gdwBitMasks[1]) && gnLocalFree<0xD00000) {
-  gUsePreferredMemory=1;
+  gnDeviceTextureFlag=1;
   if(gnAgpFree>=0x2000000)gnAgpFree=0x2000000;
   memory=gnLocalFree;
   if(memory<=gnAgpFree)memory=gnAgpFree;
@@ -2723,24 +2723,24 @@ void __cdecl D3DCORE_InitBufferPools()
   gPrimaryBudget=primary;
   primary+=(unsigned int)current;
   current=D3DFLOORCACHE_FloorCacheInit(&gTilePool,current,(char*)primary,tileSize);
-  gSecondaryBudget=secondary;
+  gnTileCacheSize=secondary;
   secondary+=(unsigned int)current;
   current=D3DSUBTILECACHE_SubtileCacheInit(&gAuxiliaryPool,current,(char*)secondary,2048);
   start=current;remaining=memory-(unsigned int)current;
   current=D3DTEXTURECACHE_InitPool(&gLargePool,current,current+remaining*20/100,256,256);
-  gLargeBudget=gLargePool.count*gnBytesPerPixel*65536;
+  gnTexCacheSize1=gLargePool.count*gnBytesPerPixel*65536;
   current=D3DTEXTURECACHE_InitPool(&gMediumPool,current,start+remaining*75/100,128,128);
  } else {
-  gPrimaryBudget=0;gSecondaryBudget=0;
+  gPrimaryBudget=0;gnTileCacheSize=0;
   current=D3DSMACK_CreateSmackSurfaces(current);
   start=current;remaining=memory-(unsigned int)current;
   current=D3DTEXTURECACHE_InitPool(&gLargePool,current,current+remaining*70/100,256,256);
-  gLargeBudget=gLargePool.count*gnBytesPerPixel*65536;
+  gnTexCacheSize1=gLargePool.count*gnBytesPerPixel*65536;
   current=D3DTEXTURECACHE_InitPool(&gMediumPool,current,start+remaining*80/100,128,128);
  }
- gMediumBudget=gMediumPool.count*gnBytesPerPixel*16384;
+ gnTexCacheSize2=gMediumPool.count*gnBytesPerPixel*16384;
  D3DTEXTURECACHE_InitPool(&gSmallPool,current,(char*)memory,32,32);
- gSmallBudget=gSmallPool.count*gnBytesPerPixel*1024;
+ gnTexCacheSize3=gSmallPool.count*gnBytesPerPixel*1024;
  D3DSPRITE_InitSprites();
  TileSetHardwareFreeCallback((void*)D3DFLOORCACHE_InvalidateTileCaches);
 }
