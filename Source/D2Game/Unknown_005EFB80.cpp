@@ -113,15 +113,6 @@ enum
     MONTYPEFLAG_CHAMPION = 0x04,
 };
 
-struct D2FallenShamanAiCallbackArgStrc
-{
-    D2UnitStrc* pTarget;
-    int nCounter;
-    int nDistance;
-    int nMaxDistance;
-    int unk0x10[6];
-};
-
 
 int __fastcall MONSTERUNIQUE_CheckMonTypeFlag(D2UnitStrc* pUnit, int nFlag); // 0x005A0180
 
@@ -644,14 +635,6 @@ typedef void (__fastcall* PetIterateCallback)(D2GameStrc*, D2UnitStrc*, D2UnitSt
 void __stdcall INVENTORY_GetDirectionDelta(unsigned char, unsigned int*, unsigned int*); // 0x0063E7E0
 
 int __fastcall OBJECTS_RollRandomNumber(D2SeedStrc* pSeed, int nMin, int nMax);                                       // 0x004BC500
-
-struct D2VileMotherAiCallbackArgStrc
-{
-    int nLastInClass;
-    int nMaxDistance;
-    int nCounter;
-    int unk0x0C[7];
-};
 
 enum D2C_VileMotherAIParams
 {

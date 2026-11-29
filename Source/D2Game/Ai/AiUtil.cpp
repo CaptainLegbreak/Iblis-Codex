@@ -48,6 +48,7 @@ struct D2MonStatsTxt;
 #include "D2CommonApi.h"
 #include "D2CommonApi3.h"
 #include "D2ClientApi.h"
+#include "D2AiCallbackArgs.h"
 
 int __stdcall PATH_GetXPosition(D2DynamicPathStrc* pPath); // 0x006488C0
 
@@ -87,13 +88,6 @@ int __fastcall sub_00451F30_TestUnitFlag(D2UnitStrc* pUnit, int nFlag); // 0x004
 int __stdcall STATES_CheckState(D2UnitStrc* pUnit, int nState); // 0x00639DF0
 
 int __fastcall AIUTIL_GetThreat(D2UnitStrc* pUnit); // 0x005DC920
-
-struct D2AiCallback11ArgStrc
-{
-    D2UnitStrc* pTarget;
-    int nDistance;
-    D2UnitStrc* pExcludedUnit;
-};
 
 
 struct D2UbersAiCallbackArgStrc
@@ -151,14 +145,6 @@ enum D2C_J07AiConstants
     TRAPMISSILE_AI_PARAM_DISTANCE = 0,
     TRAPMISSILE_AI_PARAM_NUM_TO_SHOOT = 1,
     TRAPMISSILE_AI_PARAM_DELAY = 2,
-};
-
-struct D2FallenShamanAiCallbackArgStrc
-{
-    D2UnitStrc* pTarget;
-    int nCounter;
-    int nDistance;
-    int nMaxDistance;
 };
 
 extern unsigned int gdwBitMasks[]; // 0x006CE268
@@ -232,13 +218,6 @@ enum D2C_F41AiUtilConstants
 };
 
 typedef void (__fastcall* StatListRemoveCallback)(D2UnitStrc* pUnit, int nState, D2StatListStrc* pStatList);
-
-struct D2VileMotherAiCallbackArgStrc
-{
-    int nLastInClass;
-    int nMaxDistance;
-    int nCounter;
-};
 
 struct D2PartyCallbackArgStrc
 {

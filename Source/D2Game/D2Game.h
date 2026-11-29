@@ -562,7 +562,6 @@ void __stdcall PATH_SetUnitCollisionPattern(D2UnitStrc* pUnit, int nCollisionPat
 #define BITARRAY_CHECK(pBytes, nBit) ((pBytes)[(nBit) >> 3] & gdwBitMasks[(nBit) & 7])
 #define BODYLOC_LARM 5
 #define BODYLOC_RARM 4
-#define BYTEFIELD(p,offset) (*(unsigned char*)((char*)(p)+(offset)))
 #define CLIENTSTATE_INGAME 4
 #define COLLIDE_MASK_MONSTER_PATH 0x3C01
 #define COLLIDE_MASK_PLACEMENT 0x3F11

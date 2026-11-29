@@ -7,7 +7,6 @@
 #include "D2ItemsWorld.h"
 #include "FogApi.h"
 #include "D2CommonApi2.h"
-struct D2MonPresetStrc { short nMonsterId; unsigned char nUnk02; unsigned char nCount; unsigned char nComponents[3][16]; };
 extern "C" const char gszEmptyAssertText; // 0x006CC837
 extern "C" __declspec(noreturn) void __cdecl exit(int); // 0x00681E09
 #define D2_ASSERT(expr,line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
@@ -29,28 +28,28 @@ static inline unsigned int RollLimited(D2SeedStrc* pSeed, int nMax)
  return RollRandom(pSeed) & (nMax - 1);
 }
 // 0x005BDB20
-void __stdcall MONSTERCHOOSE_GenerateComponentVariants(D2SeedStrc* pSeed, D2MonPresetStrc* pPreset, int nCount)
+void __stdcall MONSTERCHOOSE_GenerateComponentVariants(D2SeedStrc* pSeed, D2MonRegDataStrc* pMonRegData, int nCount)
 {
  D2_ASSERT(pSeed, 0xa0);
- D2_ASSERT(pPreset, 0xa1);
- D2MonStats2Txt* pMonStats2Txt = UNITS_GetMonStats2TxtRecordFromMonsterId(pPreset->nMonsterId);
+ D2_ASSERT(pMonRegData, 0xa1);
+ D2MonStats2Txt* pMonStats2Txt = UNITS_GetMonStats2TxtRecordFromMonsterId(pMonRegData->nMonHcIdx);
  if (!pMonStats2Txt) return;
- const int nRemaining = (1 << pMonStats2Txt->nExtraComponentChoices) - pPreset->nCount;
+ const int nRemaining = (1 << pMonStats2Txt->nExtraComponentChoices) - pMonRegData->nComponentVariantsMax;
  if (nCount > nRemaining) nCount = nRemaining;
  if (nCount <= 0) return;
- if (pPreset->nCount + nCount > 3) nCount = 3 - pPreset->nCount;
+ if (pMonRegData->nComponentVariantsMax + nCount > 3) nCount = 3 - pMonRegData->nComponentVariantsMax;
  if (nCount <= 0) return;
  unsigned char* pComponentCount = pMonStats2Txt->nComponentChoiceCounts;
- unsigned char* pNewComponents = pPreset->nComponents[pPreset->nCount];
- unsigned char* pBaseComponents = pPreset->nComponents[0];
- if (!pPreset->nCount)
+ unsigned char* pNewComponents = pMonRegData->nComponentVariants[pMonRegData->nComponentVariantsMax];
+ unsigned char* pBaseComponents = pMonRegData->nComponentVariants[0];
+ if (!pMonRegData->nComponentVariantsMax)
  {
   for (int i=0; i<16; ++i)
   {
    if (pComponentCount[i] <= 1) pBaseComponents[i] = 0;
    else pBaseComponents[i] = (unsigned char)SEED_RollLimitedRandomNumber(pSeed, pComponentCount[i]);
   }
-  ++pPreset->nCount;
+  ++pMonRegData->nComponentVariantsMax;
   --nCount;
   pNewComponents += 16;
  }
@@ -85,16 +84,16 @@ void __stdcall MONSTERCHOOSE_GenerateComponentVariants(D2SeedStrc* pSeed, D2MonP
    pNewComponents[nFirstIndex] = (unsigned char)RollLimited(pSeed, pComponentCount[nFirstIndex]);
    if (nFirst != nSecond) pNewComponents[nSecond] = (unsigned char)RollLimited(pSeed, pComponentCount[nSecond]);
    bDuplicate=0;
-   for (int j=0; j<pPreset->nCount; ++j)
+   for (int j=0; j<pMonRegData->nComponentVariantsMax; ++j)
    {
-    if (!memcmp(pNewComponents, pPreset->nComponents[j], 16))
+    if (!memcmp(pNewComponents, pMonRegData->nComponentVariants[j], 16))
     {
      --nTries;
      bDuplicate=1;
     }
    }
   } while (bDuplicate && nTries);
-  ++pPreset->nCount;
+  ++pMonRegData->nComponentVariantsMax;
   pNewComponents += 16;
  } while (--nLeft);
  }

@@ -3146,7 +3146,7 @@ void __fastcall DATATBLS_UnloadMonPresetTxt()
 }
 
 // 0x00659B40
-void* __stdcall DATATBLS_GetMonPresetTxtActSection(int nAct, int* pRecordCount)
+D2MonPresetTxt* __stdcall DATATBLS_GetMonPresetTxtActSection(int nAct, int* pRecordCount)
 {
     if (pRecordCount)
     {

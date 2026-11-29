@@ -2309,7 +2309,7 @@ void __stdcall STATLIST_AllocStatListEx(D2UnitStrc* pUnit, int nFlags, void* pCa
 }
 
 // 0x00626E10
-void __stdcall D2COMMON_10475_PostStatToStatList(D2UnitStrc* pUnit, D2StatListExStrc* pStatList, int bResetFlag)
+void __stdcall D2COMMON_10475_PostStatToStatList(D2UnitStrc* pUnit, D2StatListStrc* pStatList, int bResetFlag)
 {
     D2StatListExStrc* pStatListEx = pUnit->pStatListEx;
     if (!pStatListEx || !(pStatListEx->dwFlags & 0x80000000))
@@ -2348,12 +2348,12 @@ void __stdcall D2COMMON_10475_PostStatToStatList(D2UnitStrc* pUnit, D2StatListEx
 
     D2UnitStrc* pOwner = 0;
     if (STATLIST_IsExtended(pStatList))
-        pOwner = pStatList->pOwner;
+        pOwner = ((D2StatListExStrc*)pStatList)->pOwner;
 
     if (STATLIST_IsExtended(pStatList) && (pStatList->dwFlags & 0x20000000))
     {
         int aStats[16];
-        D2StatsArrayStrc* pStatsArray = STATLIST_GetStatsArray(pStatList);
+        D2StatsArrayStrc* pStatsArray = STATLIST_GetStatsArray((D2StatListExStrc*)pStatList);
         D2StatStrc* pStat = pStatsArray->pStat;
         D2StatStrc* pEnd = &pStat[pStatsArray->nStatCount];
         int nCount = 0;
@@ -2375,7 +2375,7 @@ void __stdcall D2COMMON_10475_PostStatToStatList(D2UnitStrc* pUnit, D2StatListEx
     }
 
     const unsigned int dwListFlags = pStatList->dwFlags;
-    D2StatsArrayStrc* pStatsArray = (dwListFlags & 0x80000000) ? &pStatList->FullStats : &pStatList->Stats;
+    D2StatsArrayStrc* pStatsArray = (dwListFlags & 0x80000000) ? &((D2StatListExStrc*)pStatList)->FullStats : &pStatList->Stats;
     D2StatStrc* pStat = pStatsArray->pStat;
     D2StatStrc* pEnd = &pStat[pStatsArray->nStatCount];
     if (bResetFlag)

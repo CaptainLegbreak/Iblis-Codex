@@ -461,7 +461,6 @@ extern int gnArrowQuiverItemId; // 0x00883EA0
 
 #define UNIT_MONSTER 1
 
-#define NPCREC_FIELD(type, cursor, offset) (*(type*)((cursor) + (offset) - 0x2C))
 
 extern "C" const char szSUnitProxyCppFile[]; // 0x006E0A30
 

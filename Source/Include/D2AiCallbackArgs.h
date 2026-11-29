@@ -6,6 +6,31 @@
 
 struct D2UnitStrc;
 
+struct D2AiCallback11ArgStrc
+{
+    D2UnitStrc* pTarget;
+    int nDistance;
+    D2UnitStrc* pExcludedUnit;
+    int unused0x0C[7];
+};
+
+struct D2FallenShamanAiCallbackArgStrc
+{
+    D2UnitStrc* pTarget;
+    int nCounter;
+    int nDistance;
+    int nMaxDistance;
+    int unused0x10[6];
+};
+
+struct D2VileMotherAiCallbackArgStrc
+{
+    int nLastInClass;
+    int nMaxDistance;
+    int nCounter;
+    int unused0x0C[7];
+};
+
 struct D2PantherAiCallbackArgStrc
 {
     D2UnitStrc* pTarget;
