@@ -119,7 +119,7 @@ struct D2GfxLightStrc;
 
 void __fastcall DLIGHTMAP_ReleaseLight(D2GfxLightStrc* pLight);                                   // 0x004743D0
 
-D2GfxLightStrc* __stdcall D2Common_10958(D2UnitStrc* pUnit, void* pValue);                                         // 0x00643A00
+D2GfxLightStrc* __stdcall SKILLS_SwapSkillListLight(D2UnitStrc* pUnit, void* pValue);                                         // 0x00643A00
 
 
 
@@ -1188,7 +1188,7 @@ int __fastcall CUNIT_SelectProcConvertTarget(D2UnitStrc* pPlayer, D2UnitStrc* pT
 // 0x00464280
 int __fastcall CUNIT_SkillSelectProc4(D2UnitStrc* pPlayer, D2UnitStrc* pTarget)
 {
-    return D2COMMON_11018(pTarget);
+    return SKILLS_IsSelectableSoftCorpse(pTarget);
 }
 
 // 0x00464290
@@ -2264,7 +2264,7 @@ static void CUNIT_FreeUnit(D2UnitStrc* pUnit)
         pUnit->pLight = 0;
     }
 
-    D2GfxLightStrc* pRoomLight = D2Common_10958(pUnit, 0);
+    D2GfxLightStrc* pRoomLight = SKILLS_SwapSkillListLight(pUnit, 0);
     if (pRoomLight)
     {
         DLIGHTMAP_ReleaseLight(pRoomLight);

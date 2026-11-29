@@ -316,7 +316,7 @@ int __fastcall SKILLS_SrvSt33_FindPotion_GrimWard(D2GameStrc* pGame, D2UnitStrc*
         return 0;
     }
 
-    int nResult = D2COMMON_11018(pTarget);
+    int nResult = SKILLS_IsSelectableSoftCorpse(pTarget);
     if (!nResult || !STATES_CheckState(pTarget, STATE_CORPSE_NOSELECT))
     {
         return nResult;
@@ -378,7 +378,7 @@ D2UnitStrc* __fastcall OBJMODE_DropItemWithCodeAndQuality(D2GameStrc* pGame, D2U
 
 static inline int SKILLS_IsUnlootedCorpse(D2UnitStrc* pTarget)
 {
-    return pTarget && D2COMMON_11018(pTarget) && !STATES_CheckState(pTarget, STATE_CORPSE_NOSELECT);
+    return pTarget && SKILLS_IsSelectableSoftCorpse(pTarget) && !STATES_CheckState(pTarget, STATE_CORPSE_NOSELECT);
 }
 
 // 0x005D81C0
@@ -754,7 +754,7 @@ int __fastcall SKILLS_SrvDo075_GrimWard(D2GameStrc* pGame, D2UnitStrc* pUnit, in
         return 0;
     }
 
-    if (!D2COMMON_11018(pTarget))
+    if (!SKILLS_IsSelectableSoftCorpse(pTarget))
     {
         return 0;
     }

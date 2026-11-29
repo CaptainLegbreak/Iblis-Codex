@@ -481,7 +481,7 @@ void __fastcall SKILLS_AttachMissileLight(D2UnitStrc* pUnit, int nMissileId)
     {
         D2GfxLightStrc* pLight = DLIGHTMAP_MakeLightEntry(pUnit, 1, 1, 0xFF, pMissilesTxt->nRGB[0], pMissilesTxt->nRGB[1], pMissilesTxt->nRGB[2]);
         sub_00474290(pLight, pMissilesTxt->nLight);
-        void* pOld = D2Common_10958(pUnit, pLight);
+        void* pOld = SKILLS_SwapSkillListLight(pUnit, pLight);
         if (pOld)
             DLIGHTMAP_ReleaseLight(pOld);
     }
@@ -1608,7 +1608,7 @@ int __fastcall SKILLS_DoClientSkill(D2UnitStrc* unit,int skillId,int skillLevel,
   if(unit)unit->dwFlags|=0x40;
   result=1;
  }
- void* resource=D2Common_10958(unit,0);
+ void* resource=SKILLS_SwapSkillListLight(unit,0);
  if(resource)DLIGHTMAP_ReleaseLight(resource);
  if(!result)return 0;
  if(skill->wDoSound>0)sub_004B9A00(skill->wDoSound,unit,0,0,0);
@@ -2454,7 +2454,7 @@ int __fastcall SKILLS_TestTarget11018(D2UnitStrc* pUnit, int nSkillId, int nSkil
         return 0;
     }
 
-    return D2COMMON_11018(pTarget) != 0;
+    return SKILLS_IsSelectableSoftCorpse(pTarget) != 0;
 }
 
 // 0x004C7CB0

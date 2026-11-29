@@ -81,7 +81,7 @@ extern void* gpGlobal_007A0634; // 0x007A0634
 extern int gbPlayerCommandPending; // 0x007A5264
 
 
-D2GfxLightStrc* __stdcall D2Common_10958(D2UnitStrc* pUnit, void* pValue); // 0x00643A00
+D2GfxLightStrc* __stdcall SKILLS_SwapSkillListLight(D2UnitStrc* pUnit, void* pValue); // 0x00643A00
 
 void __fastcall DLIGHTMAP_ReleaseLight(D2GfxLightStrc* pLight); // 0x004743D0
 
@@ -704,7 +704,7 @@ static void PLAYER_PlaceOnFreeCoords(D2UnitStrc* pUnit)
 // 0x00460FF0
 static inline void PLAYER_ReleaseRoomLight(D2UnitStrc* pUnit)
 {
-    D2GfxLightStrc* pLight = D2Common_10958(pUnit, 0);
+    D2GfxLightStrc* pLight = SKILLS_SwapSkillListLight(pUnit, 0);
     if (pLight)
         DLIGHTMAP_ReleaseLight(pLight);
 }
@@ -2145,7 +2145,7 @@ struct D2DynamicPathStrc;
 struct D2RoomStrc;
 void __stdcall D2Common_10230(D2DynamicPathStrc* pPath, D2UnitStrc* pUnit, int nArg1, int nArg2, int nArg3); // 0x00650C60
 void __stdcall INVENTORY_GetItemSaveGfxInfo(D2UnitStrc* pUnit, unsigned char* pTableA, unsigned char* pTableB); // 0x0063E510
-D2UnitStrc* __stdcall D2Common_10958(D2UnitStrc*, int); // 0x00643A00
+D2UnitStrc* __stdcall SKILLS_SwapSkillListLight(D2UnitStrc*, int); // 0x00643A00
 struct D2InventoryStrc;
 extern D2PlayerModeInfoStrc gaPlayerModeInfo[];                                                    // 0x00711E00
 extern "C" int __fastcall UNITMODE_UpdateUnitPath(D2UnitStrc* unit); // 0x004807C0
@@ -2252,7 +2252,7 @@ static void PLAYER_UpdateStoredUnit(D2UnitStrc* unit)
     }
     args[0] = D2COMMON_10175_PathGetFirstPointX(path);
     args[1] = D2COMMON_10176_PathGetFirstPointY(path);
-    D2UnitStrc* related = D2Common_10958(unit, 0);
+    D2UnitStrc* related = SKILLS_SwapSkillListLight(unit, 0);
     if (related)
         DLIGHTMAP_ReleaseLight((D2GfxLightStrc*)related);
     int const tArg1 = unit == CUNIT_GetPlayerUnit();
@@ -2307,7 +2307,7 @@ static inline int PLAYER_GetPlayerMode(D2UnitStrc* pUnit)
 
 static inline int PLAYER_QueueMoveInline(int nCommand, D2UnitStrc* pUnit, D2UnitTargetStrc* pTarget, int bForce)
 {
-    void* pResource = D2Common_10958(pUnit, 0);
+    void* pResource = SKILLS_SwapSkillListLight(pUnit, 0);
     if (pResource) DLIGHTMAP_ReleaseLight((D2GfxLightStrc*)pResource);
     D2UnitStrc* pPlayer = CUNIT_GetPlayerUnit();
     if (nCommand != 19)

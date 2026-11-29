@@ -1202,7 +1202,7 @@ int __fastcall SKILLSMON_StoreTargetInfo(D2UnitStrc* pUnit, int nSkillId, int nS
     if (pSkill)
     {
         D2UnitStrc* pTarget = CUNIT_GetPathTargetUnit(pUnit);
-        if (pTarget && D2COMMON_11018(pTarget))
+        if (pTarget && SKILLS_IsSelectableSoftCorpse(pTarget))
         {
             SKILLS_SetParam1(pSkill, CLIENTS_GetUnitX(pTarget));
             SKILLS_SetParam2(pSkill, CLIENTS_GetUnitY(pTarget));
