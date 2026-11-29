@@ -2832,43 +2832,43 @@ int D2BigPairStrc::BNSEND_CompareServerProof(const D2BigLoginRecordStrc* pRecord
     return memcmp(abProof, pServerProof, sizeof(abProof)) == 0;
 }
 
-extern "C" void __cdecl BNDOWNLOAD_HandleChatEvent(); // 0x00520660
-extern "C" void __cdecl BNDOWNLOAD_HandleCreateAccount(); // 0x00520C50
-extern "C" void __cdecl BNDOWNLOAD_HandleCreateAccountEx(); // 0x00520C60
-extern "C" void __cdecl BNDOWNLOAD_HandleChangePassword(); // 0x00520C80
-extern "C" void __cdecl BNDOWNLOAD_HandleClientId(); // 0x00520CB0
-extern "C" void __cdecl BNDOWNLOAD_HandleLogonChallenge(); // 0x00520D50
-extern "C" void __cdecl BNDOWNLOAD_HandleStartAdvex(); // 0x00520D60
-extern "C" void __cdecl BNDOWNLOAD_HandleLogonChallengeEx(); // 0x00520D70
-extern "C" void __cdecl BNDOWNLOAD_HandleLogonResponse(); // 0x00520DA0
+int __fastcall BNDOWNLOAD_HandleChatEvent(const void*, unsigned int); // 0x00520660
+int __fastcall BNDOWNLOAD_HandleCreateAccount(const int*, unsigned int); // 0x00520C50
+int __fastcall BNDOWNLOAD_HandleCreateAccountEx(const int*, unsigned int); // 0x00520C60
+int __fastcall BNDOWNLOAD_HandleChangePassword(const int*, unsigned int); // 0x00520C80
+int __fastcall BNDOWNLOAD_HandleClientId(const D2BnClientIdReplyStrc*, unsigned int); // 0x00520CB0
+int __fastcall BNDOWNLOAD_HandleLogonChallenge(const int*, unsigned int); // 0x00520D50
+int __fastcall BNDOWNLOAD_HandleStartAdvex(const int*, unsigned int); // 0x00520D60
+int __fastcall BNDOWNLOAD_HandleLogonChallengeEx(const int*, unsigned int); // 0x00520D70
+int __fastcall BNDOWNLOAD_HandleLogonResponse(const int*, unsigned int); // 0x00520DA0
 extern "C" void __cdecl BNDOWNLOAD_HandleStatus(); // 0x00520DC0
 extern "C" void __cdecl BNDOWNLOAD_HandleReportVersion(); // 0x00520E50
-extern "C" void __cdecl BNDOWNLOAD_HandleStartVersioning(); // 0x00520F60
-extern "C" void __cdecl BNDOWNLOAD_HandlePing(); // 0x00520FC0
+int __fastcall BNDOWNLOAD_HandleStartVersioning(const D2BnStartVersioningStrc*, unsigned int); // 0x00520F60
+int __fastcall BNDOWNLOAD_HandlePing(const void*, unsigned int); // 0x00520FC0
 extern "C" void __cdecl BNDOWNLOAD_HandleCdKeyReply(); // 0x00520FE0
-extern "C" void __cdecl BNDOWNLOAD_HandleServerList(); // 0x005210A0
-extern "C" void __cdecl BNDOWNLOAD_HandleGetChannelList(); // 0x005210C0
-extern "C" void __cdecl BNDOWNLOAD_HandleGetAdvListEx(); // 0x005210D0
-extern "C" void __cdecl BNDOWNLOAD_HandleEnterChat(); // 0x005210F0
-extern "C" void __cdecl BNDOWNLOAD_HandleGetFileTime(); // 0x00521110
-extern "C" void __cdecl BNDOWNLOAD_HandleCheckAd(); // 0x00521150
-extern "C" void __cdecl BNDOWNLOAD_HandleQueryRealms(); // 0x005211D0
-extern "C" void __cdecl BNDOWNLOAD_HandleQueryAdUrl(); // 0x005211E0
-extern "C" void __cdecl BNDOWNLOAD_HandleLogonRealmEx(); // 0x005211F0
-extern "C" void __cdecl BNDOWNLOAD_HandleReadUserData(); // 0x00521200
-extern "C" void __cdecl BNDOWNLOAD_HandleNewsInfo(); // 0x00521210
-extern "C" void __cdecl BNDOWNLOAD_HandleAuthInfo(); // 0x00521220
-extern "C" void __cdecl BNDOWNLOAD_HandleAuthCheck(); // 0x005212D0
-extern "C" void __cdecl BNDOWNLOAD_HandleAuthAccountCreate(); // 0x005215B0
-extern "C" void __cdecl BNDOWNLOAD_HandleAuthAccountLogon(); // 0x005216B0
-extern "C" void __cdecl BNDOWNLOAD_HandleAuthAccountLogonProof(); // 0x00521760
-extern "C" void __cdecl BNDOWNLOAD_HandleAuthAccountChange(); // 0x00521800
-extern "C" void __cdecl BNDOWNLOAD_HandleAuthAccountChangeProof(); // 0x005218A0
-extern "C" void __cdecl BNDOWNLOAD_HandleAuthAccountUpgrade(); // 0x00521950
-extern "C" void __cdecl BNDOWNLOAD_HandleAuthAccountUpgradeProof(); // 0x005219B0
-extern "C" void __cdecl BNDOWNLOAD_HandleSetEmail(); // 0x00521AB0
-extern "C" void __cdecl BNDOWNLOAD_HandleOptionalWork(); // 0x00521AC0
-extern "C" void __cdecl BNDOWNLOAD_HandleRequiredWork(); // 0x00521AE0
+int __fastcall BNDOWNLOAD_HandleServerList(const void*, unsigned int); // 0x005210A0
+int __fastcall BNDOWNLOAD_HandleGetChannelList(const void*, unsigned int); // 0x005210C0
+int __fastcall BNDOWNLOAD_HandleGetAdvListEx(const void*, unsigned int); // 0x005210D0
+int __fastcall BNDOWNLOAD_HandleEnterChat(const void*, unsigned int); // 0x005210F0
+int __fastcall BNDOWNLOAD_HandleGetFileTime(const void*, unsigned int); // 0x00521110
+int __fastcall BNDOWNLOAD_HandleCheckAd(const D2BnCheckAdReplyStrc*, unsigned int); // 0x00521150
+int __fastcall BNDOWNLOAD_HandleQueryRealms(const void*, unsigned int); // 0x005211D0
+int __fastcall BNDOWNLOAD_HandleQueryAdUrl(const void*, unsigned int); // 0x005211E0
+int __fastcall BNDOWNLOAD_HandleLogonRealmEx(const void*, unsigned int); // 0x005211F0
+int __fastcall BNDOWNLOAD_HandleReadUserData(const void*, unsigned int); // 0x00521200
+int __fastcall BNDOWNLOAD_HandleNewsInfo(const void*, unsigned int); // 0x00521210
+int __fastcall BNDOWNLOAD_HandleAuthInfo(const unsigned char*, unsigned int); // 0x00521220
+int __fastcall BNDOWNLOAD_HandleAuthCheck(const unsigned char*, unsigned int); // 0x005212D0
+int __fastcall BNDOWNLOAD_HandleAuthAccountCreate(const void*, unsigned int); // 0x005215B0
+int __fastcall BNDOWNLOAD_HandleAuthAccountLogon(const void*, unsigned int); // 0x005216B0
+int __fastcall BNDOWNLOAD_HandleAuthAccountLogonProof(const void*, unsigned int); // 0x00521760
+int __fastcall BNDOWNLOAD_HandleAuthAccountChange(const void*, unsigned int); // 0x00521800
+int __fastcall BNDOWNLOAD_HandleAuthAccountChangeProof(const void*, unsigned int); // 0x005218A0
+int __fastcall BNDOWNLOAD_HandleAuthAccountUpgrade(const void*, unsigned int); // 0x00521950
+int __fastcall BNDOWNLOAD_HandleAuthAccountUpgradeProof(const void*, unsigned int); // 0x005219B0
+int __fastcall BNDOWNLOAD_HandleSetEmail(const void*, unsigned int); // 0x00521AB0
+int __fastcall BNDOWNLOAD_HandleOptionalWork(const void*, unsigned int); // 0x00521AC0
+int __fastcall BNDOWNLOAD_HandleRequiredWork(const void*, unsigned int); // 0x00521AE0
 extern "C" void __cdecl sub_00520C40_AlwaysOne(); // 0x00520C40
 extern "C" void __cdecl sub_005210E0_AlwaysOne(); // 0x005210E0
 
