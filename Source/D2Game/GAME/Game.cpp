@@ -695,7 +695,7 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volati
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);  // 0x006CC204
 
-int __stdcall sub_0052B330(unsigned char,int,void*,int);  // 0x0052B330
+int __stdcall SERVER_SendPacketToClient(unsigned char,int,void*,int);  // 0x0052B330
 
 
 extern "C" int __cdecl strncmp(const char*,const char*,unsigned int);
@@ -1528,19 +1528,19 @@ void __fastcall GAME_ProcessAdminMessage(void* pData,int nSize) {
   CLIENT_ObjectCall_6BED90(client,(int)received,16);
   InterlockedIncrement(&gnAdminConnectionCount);
   response.command=REPLY_FA;
-  sub_0052B330(2,client,&response,16);
+  SERVER_SendPacketToClient(2,client,&response,16);
   break;
  case 0xFB:
   CLIENT_ObjectCall_6BED90(client,(int)received,16);
   response.command=REPLY_FB;
-  sub_0052B330(2,client,&response,16);
+  SERVER_SendPacketToClient(2,client,&response,16);
   D2NET_10016(client);
   InterlockedDecrement(&gnAdminConnectionCount);
   break;
  case 0xFC:
   CLIENT_ObjectCall_6BED90(client,(int)received,16);
   response.command=REPLY_FC;
-  sub_0052B330(2,client,&response,16);
+  SERVER_SendPacketToClient(2,client,&response,16);
   break;
  case 1:
  case 0xFD:
@@ -1573,7 +1573,7 @@ void __fastcall GAME_ProcessAdminMessage(void* pData,int nSize) {
    case 1: packetSize=0x165; break;
    default: packetSize=0xBD; break;
    }
-   sub_0052B330(2,client,&reply,packetSize);
+   SERVER_SendPacketToClient(2,client,&reply,packetSize);
   }
   break;
  }
@@ -2491,7 +2491,7 @@ static void __stdcall GAME_SendSaveFilePart(D2GameStrc* pGame, D2ClientStrc* pCl
         *pPacketData++ = *pData++;
     }
 
-    if (sub_0052B330(0, pClient->dwClientId, pPacket, nDataSize + 0x7))
+    if (SERVER_SendPacketToClient(0, pClient->dwClientId, pPacket, nDataSize + 0x7))
     {
         pClient->nSaveHeaderDataSentBytes += nDataSize;
 
@@ -2547,7 +2547,7 @@ static void __stdcall GAME_SendClientPackets(D2GameStrc* ptGame, int bSyncPlayer
             break;
         }
 
-        if ((unsigned int)sub_0052B330(1, ptClient->dwClientId, pPacketData->packetData, pPacketData->nPacketSize) > 0)
+        if ((unsigned int)SERVER_SendPacketToClient(1, ptClient->dwClientId, pPacketData->packetData, pPacketData->nPacketSize) > 0)
         {
             ++nCounter;
             pPacketData->nPacketSize = 0;

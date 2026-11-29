@@ -309,7 +309,7 @@ void __fastcall AITHINK_ExecuteAiFn(D2GameStrc* pGame, D2UnitStrc* hUnit, D2AiCo
 struct D2DoorObjectAiCallbackArgStrc;
 
 
-unsigned short __stdcall D2Common_10201(D2DynamicPathStrc* pDynamicPath); // 0x00648EB0
+unsigned short __stdcall PATH_GetCollidedWithMask(D2DynamicPathStrc* pDynamicPath); // 0x00648EB0
 
 #define MONSTATSFLAGINDEX_OPENDOORS 3
 
@@ -322,7 +322,7 @@ extern unsigned int gdwBitMasks[]; // 0x006CE268
 // 0x005B0F50
 int __fastcall AITHINK_TryOpenNearbyDoor(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam)
 {
-    if (BITARRAY_CHECK(pAiTickParam->pMonstatsTxt->nMonStatsFlags, MONSTATSFLAGINDEX_OPENDOORS) && D2Common_10201(pUnit->pDynamicPath) & 0x800)
+    if (BITARRAY_CHECK(pAiTickParam->pMonstatsTxt->nMonStatsFlags, MONSTATSFLAGINDEX_OPENDOORS) && PATH_GetCollidedWithMask(pUnit->pDynamicPath) & 0x800)
     {
         D2DoorObjectAiCallbackArgStrc arg;
         arg.pDoor = 0;
