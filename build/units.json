@@ -63786,7 +63786,7 @@
     {
      "va": "0x00624B90",
      "length": 53,
-     "name": "?sub_00624B90_FindStatIndex@@YAHPAUD2StatsArrayStrc@@H@Z"
+     "name": "?STATLIST_FindStatIndex@@YAHPAUD2StatsArrayStrc@@H@Z"
     }
    ]
   },
@@ -64002,12 +64002,12 @@
     {
      "va": "0x00625870",
      "length": 96,
-     "name": "?D2Common_10512@@YGXPAUD2UnitStrc@@0HP6IX0HH0@Z@Z"
+     "name": "?STATLIST_ReportUnmodifiedStat@@YGXPAUD2UnitStrc@@0HP6IX0HH0@Z@Z"
     },
     {
      "va": "0x006258D0",
      "length": 132,
-     "name": "?D2Common_10513@@YGXPAUD2UnitStrc@@0P6IX0HH0@Z@Z"
+     "name": "?STATLIST_ReportModifiedStats@@YGXPAUD2UnitStrc@@0P6IX0HH0@Z@Z"
     },
     {
      "va": "0x00625960",
@@ -64287,12 +64287,12 @@
     {
      "va": "0x00627540",
      "length": 105,
-     "name": "D2Common_10469"
+     "name": "STATLIST_RemoveStatListsOnDeath"
     },
     {
      "va": "0x006276C0",
      "length": 283,
-     "name": "?D2Common_10525@@YGXPAUD2UnitStrc@@0@Z"
+     "name": "?STATLIST_UpdateOpStatsFromUnit@@YGXPAUD2UnitStrc@@0@Z"
     },
     {
      "va": "0x006277E0",
@@ -64317,7 +64317,7 @@
     {
      "va": "0x00627860",
      "length": 174,
-     "name": "?D2Common_11274@@YGHPAUD2UnitStrc@@0@Z"
+     "name": "?STATLIST_ApplyDamageRelatedStats@@YGHPAUD2UnitStrc@@0@Z"
     },
     {
      "va": "0x00627910",
@@ -64327,12 +64327,12 @@
     {
      "va": "0x006279A0",
      "length": 148,
-     "name": "D2Common_10574"
+     "name": "STATLIST_SetStateListSetFlag"
     },
     {
      "va": "0x00627A40",
      "length": 176,
-     "name": "?D2Common_11275@@YGHPAUD2UnitStrc@@0@Z"
+     "name": "?STATLIST_RemoveDamageRelatedStats@@YGHPAUD2UnitStrc@@0@Z"
     },
     {
      "va": "0x00627AF0",

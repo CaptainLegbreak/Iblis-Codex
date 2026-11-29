@@ -216,8 +216,8 @@ void __stdcall STATLIST_AllocStatListEx(D2UnitStrc* pUnit, int nFlags, void* pCa
 void __stdcall STATLIST_DeactivateTemporaryStates(D2UnitStrc* pUnit); // 0x006272E0
 void __stdcall STATLIST_RemoveAllStatsFromOverlay(D2UnitStrc* pUnit); // 0x00627410
 void __stdcall STATLIST_UpdateStatListsExpiration(D2UnitStrc* pUnit, int nFrame); // 0x00627460
-void __stdcall D2Common_10469(D2UnitStrc* pUnit); // 0x00627540
-void __stdcall D2Common_10525(D2UnitStrc* pUnit1, D2UnitStrc* pUnit2); // 0x006276C0
+void __stdcall STATLIST_RemoveStatListsOnDeath(D2UnitStrc* pUnit); // 0x00627540
+void __stdcall STATLIST_UpdateOpStatsFromUnit(D2UnitStrc* pUnit1, D2UnitStrc* pUnit2); // 0x006276C0
 void __stdcall STATLIST_MergeStatLists(D2UnitStrc* pTarget, D2UnitStrc* pUnit, int bType); // 0x00627910
 void __stdcall ITEMS_AllocItemData(D2PoolSystemStrc* pMemPool, D2UnitStrc* pItem); // 0x00627C90
 void __stdcall ITEMS_FreeItemData(D2PoolSystemStrc* pMemPool, D2UnitStrc* pItem); // 0x00627D00
