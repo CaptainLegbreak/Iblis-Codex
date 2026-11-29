@@ -148,7 +148,7 @@ void __fastcall D2Win_10176_StartPaletteFlash(int bTimed)
 }
 
 // 0x004FB180
-unsigned char __stdcall PALETTE_FindPaletteIndex(unsigned char nRed, unsigned char nGreen, unsigned char nBlue)
+inline unsigned char __stdcall PALETTE_FindPaletteIndex(unsigned char nRed, unsigned char nGreen, unsigned char nBlue)
 {
     return GetClosestColor((const unsigned char*)gatRGBAPalette, 0x100, nRed, nGreen, nBlue);
 }
