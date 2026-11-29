@@ -35,6 +35,10 @@ tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane
   headers already declare; no header changes. Game.exe identical. Audit guard: no count rose. Linkdebt: 8,033 -> 8,033.
 ### Claimed
 
+- Sun Nov 29 13:17:14 PST 2026: **lane15/movers-2** (3ce4a2364 on 3a330f80f, full build running): the units that move when all their copies go,
+  done one copy at a time on the unit itself: Fog Src/ErrorManager.cpp (5 of 8 groups), D2Game PLAYER Player.cpp, PlrMsg.cpp,
+  PlrSave2.cpp with 48 D2GameFuncs.h lines (exactly 192 names). Next: D2Common DRLG/OutPlace.cpp the same way; D2Client
+  text_0049C9C0.cpp and Unknown_004BBE10.cpp keep every copy (each one alone moves them or fails to build).
 - Sun Nov 29 11:25:13 PST 2026: building on 23ffdf83f, each one commit per folder or module, only files no open branch touches:
   **lane15/client-free** (D2Client UI, UNIT, GAME, root Unknown_ files and the rest: 66 files main has freed) and
   **lane15/modules-free** (Fog, Storm, D2Win, D2Glide, D2BNClient, D2Lang, D2CMP, D2Gdi, D2Launch, D2Net, D2Sound and the
