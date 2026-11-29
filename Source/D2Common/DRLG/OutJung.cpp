@@ -94,7 +94,9 @@ void __fastcall DRLGOUTJUNG_BuildJungle(D2DrlgLevelStrc* ptDrlgLevel)
     }
 }
 
-#include "gen/data/Source/D2Common/DRLG/OutJung.inc"
+extern const int gnJungleFiles[18] = { 0, 1, 2, 1, 0, 2, 0, 2, 1, 1, 2, 0, 2, 0, 1, 2, 1, 0 }; // 0x006F2328
+
+extern const int gnJungleDefOffsets[3] = { 0, 10, 20 }; // 0x006F2370
 
 // 0x0067EAD0
 void __fastcall DRLGOUTJUNG_BuildLowerKurast(D2DrlgLevelStrc* pLevel)
