@@ -360,7 +360,7 @@ extern D2CoordStrc gtOffsetLArmTab; // 0x00722108
 
 extern D2CelFileStrc* gpTradePanelCel; // 0x007BCB04
 
-extern unsigned char gnSelectedTab; // 0x007BCC04
+extern "C" unsigned char gnSelectedTab; // 0x007BCC04
 
 extern int gdwNpcPanelDelayTick; // 0x007BCC08
 
@@ -508,7 +508,7 @@ static int gnInvMouseY; // 0x007BCBD8
 
 extern int gnInvPanelMode; // 0x007BCBF0
 
-extern int gbTradeAcceptButtonDown; // 0x007BCE20
+extern "C" int gbTradeAcceptButtonDown; // 0x007BCE20
 
 extern int gbTradeCancelButtonDown; // 0x007BCE24
 
@@ -516,7 +516,7 @@ extern int gbInvGoldButtonDown; // 0x007BCE30
 
 extern int gbPanelButtonDown; // 0x007BCE90
 
-extern int gbPanelButtonClicked; // 0x007BCE9C
+extern "C" int gbPanelButtonClicked; // 0x007BCE9C
 
 unsigned char __cdecl GAME_GetDifficulty(); // 0x0044DCD0
 
