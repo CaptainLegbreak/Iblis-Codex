@@ -1,0 +1,3 @@
+0x006BA420	D3DTEXTURECACHE_InitPool	creates a texture pool's entries and textures within a memory budget, returns the new budget base
+0x006BA660	D3DTEXTURECACHE_UnlinkInUse	takes an entry out of the pool's in-use list
+0x006BB870	D3DFLOORCACHE_BindFloorTileTexture	binds a floor tile's texture (as GLIDE_BindTileTexture)
