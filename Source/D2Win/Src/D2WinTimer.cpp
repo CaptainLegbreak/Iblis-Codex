@@ -68,8 +68,8 @@ void __fastcall TIMER_Destroy(void* pArg)
 // 0x004FD830
 void __fastcall TIMER_DisableSpaceKey(D2WinTimerStrc* ptTimerData)
 {
-    D2_ASSERT(ptTimerData->controlHeader.eType == D2WIN_TIMER, 0x3B);
-    ptTimerData->controlHeader.pfHandleVirtualKeyInput = 0;
+    D2_ASSERT(ptTimerData->eType == D2WIN_TIMER, 0x3B);
+    ptTimerData->pfHandleVirtualKeyInput = 0;
 }
 
 extern unsigned int gdwTimeoutTickCount; // 0x00841B74
@@ -79,9 +79,9 @@ int __fastcall TIMER_UpdateDefault(D2WinControlStrc* pControl)
 {
     D2WinTimerStrc* pTimer = (D2WinTimerStrc*)pControl;
 
-    D2_ASSERT(pTimer->controlHeader.eType == D2WIN_TIMER, 0x52);
+    D2_ASSERT(pTimer->eType == D2WIN_TIMER, 0x52);
 
-    if (!(pTimer->controlHeader.dwFlags & gdwBitMasks_006CE268[2]) || !(pTimer->controlHeader.dwFlags & gdwBitMasks_006CE268[0]))
+    if (!(pTimer->dwFlags & gdwBitMasks_006CE268[2]) || !(pTimer->dwFlags & gdwBitMasks_006CE268[0]))
     {
         return 0;
     }
@@ -96,9 +96,9 @@ int __fastcall TIMER_UpdateDefault(D2WinControlStrc* pControl)
     SMSGHANDLER_PARAMS tMsg;
     tMsg.hWnd = pTimer;
 
-    if (pTimer->controlHeader.field_34)
+    if (pTimer->field_34)
     {
-        pTimer->controlHeader.field_34(&tMsg);
+        pTimer->field_34(&tMsg);
     }
 
     return 1;
@@ -109,9 +109,9 @@ int __fastcall TIMER_UpdateRepeating(D2WinControlStrc* pControl)
 {
     D2WinTimerStrc* pTimer = (D2WinTimerStrc*)pControl;
 
-    D2_ASSERT(pTimer->controlHeader.eType == D2WIN_TIMER, 0x6A);
+    D2_ASSERT(pTimer->eType == D2WIN_TIMER, 0x6A);
 
-    if (!(pTimer->controlHeader.dwFlags & gdwBitMasks_006CE268[2]) || !(pTimer->controlHeader.dwFlags & gdwBitMasks_006CE268[0]))
+    if (!(pTimer->dwFlags & gdwBitMasks_006CE268[2]) || !(pTimer->dwFlags & gdwBitMasks_006CE268[0]))
     {
         return 0;
     }
@@ -125,9 +125,9 @@ int __fastcall TIMER_UpdateRepeating(D2WinControlStrc* pControl)
     SMSGHANDLER_PARAMS tMsg;
     tMsg.hWnd = pTimer;
 
-    if (pTimer->controlHeader.field_34)
+    if (pTimer->field_34)
     {
-        pTimer->controlHeader.field_34(&tMsg);
+        pTimer->field_34(&tMsg);
     }
 
     gdwTimeoutTickCount = dwTickCount + pTimer->nTimeout;
@@ -151,24 +151,24 @@ D2WinTimerStrc* __fastcall TIMER_Create(unsigned int nTimeout, D2WinMsgHandler p
 {
     D2WinTimerStrc* pTimer = (D2WinTimerStrc*)FOG_Alloc(sizeof(D2WinTimerStrc), ".\\Src\\D2WinTimer.cpp", 0x1C, 0);
     memset(pTimer, 0, sizeof(D2WinTimerStrc));
-    pTimer->controlHeader.eType = D2WIN_TIMER;
-    pTimer->controlHeader.dwFlags |= gdwBitMasks_006CE268[0];
-    pTimer->controlHeader.dwFlags |= gdwBitMasks_006CE268[2];
+    pTimer->eType = D2WIN_TIMER;
+    pTimer->dwFlags |= gdwBitMasks_006CE268[0];
+    pTimer->dwFlags |= gdwBitMasks_006CE268[2];
     pTimer->nTimeout = nTimeout;
     pTimer->dwTickCount = GetTickCount();
-    pTimer->controlHeader.pfInitialize = TIMER_UpdateDefault;
-    pTimer->controlHeader.pNext = 0;
-    pTimer->controlHeader.field_34 = pfCallback;
-    pTimer->controlHeader.pfHandleVirtualKeyInput = TIMER_HandleVirtualKeyInput;
-    CONTROL_AppendToList(&pTimer->controlHeader);
+    pTimer->pfInitialize = TIMER_UpdateDefault;
+    pTimer->pNext = 0;
+    pTimer->field_34 = pfCallback;
+    pTimer->pfHandleVirtualKeyInput = TIMER_HandleVirtualKeyInput;
+    CONTROL_AppendToList(pTimer);
     return pTimer;
 }
 
 // 0x004FDA50
 void __fastcall TIMER_SetRepeating(D2WinTimerStrc* ptTimerData)
 {
-    D2_ASSERT(ptTimerData->controlHeader.eType == D2WIN_TIMER, 0x45);
-    ptTimerData->controlHeader.pfInitialize = TIMER_UpdateRepeating;
+    D2_ASSERT(ptTimerData->eType == D2WIN_TIMER, 0x45);
+    ptTimerData->pfInitialize = TIMER_UpdateRepeating;
 }
 
 extern "C" const char* gData_0072DED0[15] = { // 0x0072DED0

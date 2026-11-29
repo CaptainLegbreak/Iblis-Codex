@@ -216,7 +216,7 @@ extern "C" __declspec(dllimport) void* __stdcall SetClipboardData(unsigned int u
 static int EDITBOX_HasSelection(D2WinEditBoxStrc* pEditBox)
 {
     D2_ASSERT(pEditBox, 0x198);
-    D2_ASSERT(pEditBox->controlHeader.eType == 1, 0x19A);
+    D2_ASSERT(pEditBox->eType == 1, 0x19A);
     if (pEditBox->nSelectionStart != -1 && pEditBox->nSelectionStart != pEditBox->nSelectionEnd)
         return 1;
     return 0;
@@ -227,7 +227,7 @@ static int EDITBOX_HasSelection(D2WinEditBoxStrc* pEditBox)
 __declspec(noinline) void __fastcall EDITBOX_ClearSelection(D2WinEditBoxStrc* ptEditData)
 {
     D2_ASSERT(ptEditData, 0x1A4);
-    D2_ASSERT(ptEditData->controlHeader.eType == D2WIN_EDITBOX, 0x1A6);
+    D2_ASSERT(ptEditData->eType == D2WIN_EDITBOX, 0x1A6);
     ptEditData->nSelectionStart = -1;
     ptEditData->nSelectionEnd = 0;
 }
@@ -238,10 +238,10 @@ __declspec(noinline) void __fastcall EDITBOX_ClearSelection(D2WinEditBoxStrc* pt
 static int __stdcall EDITBOX_GetTextHeight(const Unicode* wszText, D2WinEditBoxStrc* ptEditData)
 {
     D2_ASSERT(ptEditData, 0x5EA);
-    D2_ASSERT(ptEditData->controlHeader.eType == 1, 0x5EC);
+    D2_ASSERT(ptEditData->eType == 1, 0x5EC);
     Unicode wszDash[2];
     D2Win_10127_SetFont(ptEditData->eFont);
-    const int nStartY = D2Win_10125() + (ptEditData->nTextInsetY - ptEditData->controlHeader.nHeight) + ptEditData->controlHeader.nImageY;
+    const int nStartY = D2Win_10125() + (ptEditData->nTextInsetY - ptEditData->nHeight) + ptEditData->nImageY;
     char szDash[] = "_";
     wszDash[0].wChar = 0;
     wszDash[1].wChar = 0;
@@ -258,7 +258,7 @@ static int __stdcall EDITBOX_GetTextHeight(const Unicode* wszText, D2WinEditBoxS
     const char* pChar = szText;
     int nY = nStartY;
     const int nLineHeight = D2Win_10125();
-    const int nMaxWidth = ptEditData->controlHeader.nWidth - 2 * ptEditData->nTextInsetX;
+    const int nMaxWidth = ptEditData->nWidth - 2 * ptEditData->nTextInsetX;
     while (*pChar)
     {
         int nPos = pChar - pLine;
@@ -316,7 +316,7 @@ static int __stdcall EDITBOX_GetTextHeight(const Unicode* wszText, D2WinEditBoxS
 static void __stdcall EDITBOX_GetCaretPosition(int* pX, int* pY, D2WinEditBoxStrc* ptEditData)
 {
     D2_ASSERT(ptEditData, 0x648);
-    D2_ASSERT(ptEditData->controlHeader.eType == 1, 0x64A);
+    D2_ASSERT(ptEditData->eType == 1, 0x64A);
     Unicode wszCopy[300];
     for (int i = 0; i < 300; ++i)
     {
@@ -324,8 +324,8 @@ static void __stdcall EDITBOX_GetCaretPosition(int* pX, int* pY, D2WinEditBoxStr
     }
     Unicode wszDash[2];
     D2Win_10127_SetFont(ptEditData->eFont);
-    const int nStartX = ptEditData->controlHeader.nImageX + ptEditData->nTextInsetX;
-    const int nStartY = D2Win_10125() + (ptEditData->nTextInsetY - ptEditData->controlHeader.nHeight) + ptEditData->controlHeader.nImageY;
+    const int nStartX = ptEditData->nImageX + ptEditData->nTextInsetX;
+    const int nStartY = D2Win_10125() + (ptEditData->nTextInsetY - ptEditData->nHeight) + ptEditData->nImageY;
     sub_005267E0(wszCopy, (Unicode*)ptEditData->wszText);
     char szDash[] = "_";
     wszDash[0].wChar = 0;
@@ -343,8 +343,8 @@ static void __stdcall EDITBOX_GetCaretPosition(int* pX, int* pY, D2WinEditBoxStr
     const char* pChar = szText;
     int nY = nStartY;
     const int nLineHeight = D2Win_10125();
-    const int nMaxWidth = ptEditData->controlHeader.nWidth - 2 * ptEditData->nTextInsetX;
-    const int nMaxHeight = ptEditData->controlHeader.nHeight - 2 * ptEditData->nTextInsetY;
+    const int nMaxWidth = ptEditData->nWidth - 2 * ptEditData->nTextInsetX;
+    const int nMaxHeight = ptEditData->nHeight - 2 * ptEditData->nTextInsetY;
     *pX = -1;
     *pY = -1;
     while (*pChar)
@@ -424,10 +424,10 @@ static void __stdcall EDITBOX_GetCaretPosition(int* pX, int* pY, D2WinEditBoxStr
     }
     if (*pX != -1)
     {
-        *pX = *pX - ptEditData->controlHeader.nImageX - 1;
-        *pY += ptEditData->controlHeader.nHeight - ptEditData->controlHeader.nImageY - 1;
-        *pX = D2WIN_MIN(D2WIN_MAX(*pX, ptEditData->nTextInsetX), ptEditData->controlHeader.nWidth - ptEditData->nTextInsetX - 1);
-        *pY = D2WIN_MIN(D2WIN_MAX(*pY, ptEditData->nTextInsetY), ptEditData->controlHeader.nHeight - ptEditData->nTextInsetY - 1);
+        *pX = *pX - ptEditData->nImageX - 1;
+        *pY += ptEditData->nHeight - ptEditData->nImageY - 1;
+        *pX = D2WIN_MIN(D2WIN_MAX(*pX, ptEditData->nTextInsetX), ptEditData->nWidth - ptEditData->nTextInsetX - 1);
+        *pY = D2WIN_MIN(D2WIN_MAX(*pY, ptEditData->nTextInsetY), ptEditData->nHeight - ptEditData->nTextInsetY - 1);
     }
 }
 
@@ -440,10 +440,10 @@ int __stdcall EDITBOX_HandleMultiLineMouseDown(SMSGHANDLER_PARAMS* pMsg)
     D2WinEditBoxStrc* pEditBox = (D2WinEditBoxStrc*)pMsg->hWnd;
 
     D2_ASSERT(pEditBox, 0x7E5);
-    D2_ASSERT(pEditBox->controlHeader.eType == D2WIN_EDITBOX, 0x7E6);
+    D2_ASSERT(pEditBox->eType == D2WIN_EDITBOX, 0x7E6);
 
-    const int nX = gtMousePosition.x - pEditBox->nTextInsetX - pEditBox->controlHeader.nImageX;
-    const int nY = gtMousePosition.y + pEditBox->controlHeader.nHeight - pEditBox->nTextInsetY - pEditBox->controlHeader.nImageY;
+    const int nX = gtMousePosition.x - pEditBox->nTextInsetX - pEditBox->nImageX;
+    const int nY = gtMousePosition.y + pEditBox->nHeight - pEditBox->nTextInsetY - pEditBox->nImageY;
     return EDITBOX_PlaceMultiLineCaret(pMsg, nX, nY);
 }
 
@@ -452,8 +452,8 @@ int __fastcall EDITBOX_HandleKeyDown(D2WinEditBoxStrc* ptEditData, char nKey)
 {
     Unicode* pChar;
     D2_ASSERT(ptEditData, 0x300);
-    D2_ASSERT(ptEditData->controlHeader.eType == 1, 0x302);
-    if (!(ptEditData->controlHeader.dwFlags & gdwBitMasks[2]) || !(ptEditData->controlHeader.dwFlags & gdwBitMasks[0]))
+    D2_ASSERT(ptEditData->eType == 1, 0x302);
+    if (!(ptEditData->dwFlags & gdwBitMasks[2]) || !(ptEditData->dwFlags & gdwBitMasks[0]))
     {
         return 0;
     }
@@ -656,7 +656,7 @@ int __fastcall EDITBOX_HandleKeyDown(D2WinEditBoxStrc* ptEditData, char nKey)
                 {
                     break;
                 }
-                if ((pFocus->controlHeader.dwFlags & gdwBitMasks[2]) && (pFocus->controlHeader.dwFlags & gdwBitMasks[0]))
+                if ((pFocus->dwFlags & gdwBitMasks[2]) && (pFocus->dwFlags & gdwBitMasks[0]))
                 {
                     break;
                 }
@@ -677,7 +677,7 @@ int __fastcall EDITBOX_HandleKeyDown(D2WinEditBoxStrc* ptEditData, char nKey)
                 {
                     break;
                 }
-                if ((pFocus->controlHeader.dwFlags & gdwBitMasks[2]) && (pFocus->controlHeader.dwFlags & gdwBitMasks[0]))
+                if ((pFocus->dwFlags & gdwBitMasks[2]) && (pFocus->dwFlags & gdwBitMasks[0]))
                 {
                     break;
                 }
@@ -711,9 +711,9 @@ int __stdcall EDITBOX_PlaceMultiLineCaret(SMSGHANDLER_PARAMS* pMsg, int nX, int 
     D2WinEditBoxStrc* ptEditData = (D2WinEditBoxStrc*)pMsg->hWnd;
 
     D2_ASSERT(ptEditData, 0x74E);
-    D2_ASSERT(ptEditData->controlHeader.eType == 1, 0x74F);
+    D2_ASSERT(ptEditData->eType == 1, 0x74F);
 
-    if (!(ptEditData->controlHeader.dwFlags & gdwBitMasks[2]) || !(ptEditData->controlHeader.dwFlags & gdwBitMasks[0]))
+    if (!(ptEditData->dwFlags & gdwBitMasks[2]) || !(ptEditData->dwFlags & gdwBitMasks[0]))
     {
         return 0;
     }
@@ -721,12 +721,12 @@ int __stdcall EDITBOX_PlaceMultiLineCaret(SMSGHANDLER_PARAMS* pMsg, int nX, int 
     CONTROL_SetFocusedEditBox(ptEditData);
     if (ptEditData->bMouseSelecting)
     {
-        nX = D2WIN_MIN(D2WIN_MAX(nX, ptEditData->nTextInsetX), ptEditData->controlHeader.nWidth - ptEditData->nTextInsetX - 1);
-        nY = D2WIN_MIN(D2WIN_MAX(nY, ptEditData->nTextInsetY), ptEditData->controlHeader.nHeight - ptEditData->nTextInsetY - 1);
+        nX = D2WIN_MIN(D2WIN_MAX(nX, ptEditData->nTextInsetX), ptEditData->nWidth - ptEditData->nTextInsetX - 1);
+        nY = D2WIN_MIN(D2WIN_MAX(nY, ptEditData->nTextInsetY), ptEditData->nHeight - ptEditData->nTextInsetY - 1);
     }
 
-    if (nX >= -ptEditData->nTextInsetX && nX < ptEditData->controlHeader.nWidth - ptEditData->nTextInsetX
-        && nY >= -ptEditData->nTextInsetY && nY < ptEditData->controlHeader.nHeight - ptEditData->nTextInsetY)
+    if (nX >= -ptEditData->nTextInsetX && nX < ptEditData->nWidth - ptEditData->nTextInsetX
+        && nY >= -ptEditData->nTextInsetY && nY < ptEditData->nHeight - ptEditData->nTextInsetY)
     {
         D2Win_10127_SetFont(ptEditData->eFont);
         char szDash[] = "_";
@@ -739,7 +739,7 @@ int __stdcall EDITBOX_PlaceMultiLineCaret(SMSGHANDLER_PARAMS* pMsg, int nX, int 
         const char* pChar = szText;
         int nLineY = 0;
         int nLineHeight = D2Win_10125();
-        const int nMaxWidth = ptEditData->controlHeader.nWidth - 2 * ptEditData->nTextInsetX;
+        const int nMaxWidth = ptEditData->nWidth - 2 * ptEditData->nTextInsetX;
         int bFound = 0;
         int nOldCaret = -1;
         while (*pChar)
@@ -828,9 +828,9 @@ int __stdcall EDITBOX_PlaceMultiLineCaret(SMSGHANDLER_PARAMS* pMsg, int nX, int 
         ptEditData->bMouseSelecting = 1;
     }
 
-    if (ptEditData->controlHeader.field_34)
+    if (ptEditData->field_34)
     {
-        return ptEditData->controlHeader.field_34(pMsg);
+        return ptEditData->field_34(pMsg);
     }
 
     return 0;
@@ -846,7 +846,7 @@ int __stdcall D2Win_10078_IsNumber(void* unused1,void* unused2,const Character* 
 static void EDITBOX_UpdateVisibleChars(D2WinEditBoxStrc* pEditBox)
 {
     D2Win_10127_SetFont(pEditBox->eFont);
-    int nAvail = pEditBox->controlHeader.nWidth - 2 * pEditBox->nTextInsetX;
+    int nAvail = pEditBox->nWidth - 2 * pEditBox->nTextInsetX;
     const int nLength = UNICODE_StrLen((Unicode*)pEditBox->wszText);
     Unicode wszText[300];
     for (int i = 0; i < 300; ++i)
@@ -954,7 +954,7 @@ static void EDITBOX_UpdateVisibleChars(D2WinEditBoxStrc* pEditBox)
 static void EDITBOX_DeleteSelection(D2WinEditBoxStrc* pEditBox)
 {
     D2_ASSERT(pEditBox, 0x1C2);
-    D2_ASSERT(pEditBox->controlHeader.eType == 1, 0x1C4);
+    D2_ASSERT(pEditBox->eType == 1, 0x1C4);
     Unicode wszHead[256];
     Unicode wszTail[256];
     for (int i = 0; i < 256; ++i)
@@ -995,29 +995,29 @@ D2WinEditBoxStrc* __fastcall D2Win_10070_EDITBOX_Create(int nX, int nY, int nWid
 {
     D2WinEditBoxStrc* pEditBox = (D2WinEditBoxStrc*)FOG_Alloc(sizeof(D2WinEditBoxStrc), ".\\Src\\D2WinEditBox.cpp", 0x39, 0);
     memset(pEditBox, 0, sizeof(D2WinEditBoxStrc));
-    pEditBox->controlHeader.eType = 1;
-    pEditBox->controlHeader.dwFlags |= gdwBitMasks[0];
-    pEditBox->controlHeader.dwFlags |= gdwBitMasks[2];
-    pEditBox->controlHeader.pCellFile = pCellFile;
-    pEditBox->controlHeader.nImageX = nX;
-    pEditBox->controlHeader.nWidth = nWidth;
-    pEditBox->controlHeader.nHeight = nHeight;
+    pEditBox->eType = 1;
+    pEditBox->dwFlags |= gdwBitMasks[0];
+    pEditBox->dwFlags |= gdwBitMasks[2];
+    pEditBox->pCellFile = pCellFile;
+    pEditBox->nImageX = nX;
+    pEditBox->nWidth = nWidth;
+    pEditBox->nHeight = nHeight;
     pEditBox->nTextInsetX = nTextInsetX;
     pEditBox->nTextInsetY = nTextInsetY;
     pEditBox->nMaxLength = 256;
-    pEditBox->controlHeader.nImageY = nY;
+    pEditBox->nImageY = nY;
     pEditBox->nFirstVisibleChar = 0;
     pEditBox->nLastVisibleChar = 0;
     pEditBox->nSelectionStart = -1;
-    pEditBox->controlHeader.pfDraw = (D2WinControlFn)((nEditBoxFlags & 8) ? EDITBOX_DrawMultiLine : EDITBOX_DrawSingleLine);
-    pEditBox->controlHeader.pfHandleMouseDown = (nEditBoxFlags & 8) ? EDITBOX_HandleMultiLineMouseDown : EDITBOX_HandleSingleLineMouseDown;
-    pEditBox->controlHeader.pfHandleMouseUp = EDITBOX_HandleMouseUp;
-    pEditBox->controlHeader.pfHandleCharInput = 0;
-    pEditBox->controlHeader.pfHandleVirtualKeyInput = 0;
+    pEditBox->pfDraw = (D2WinControlFn)((nEditBoxFlags & 8) ? EDITBOX_DrawMultiLine : EDITBOX_DrawSingleLine);
+    pEditBox->pfHandleMouseDown = (nEditBoxFlags & 8) ? EDITBOX_HandleMultiLineMouseDown : EDITBOX_HandleSingleLineMouseDown;
+    pEditBox->pfHandleMouseUp = EDITBOX_HandleMouseUp;
+    pEditBox->pfHandleCharInput = 0;
+    pEditBox->pfHandleVirtualKeyInput = 0;
     pEditBox->pfFilter = 0;
-    pEditBox->controlHeader.field_34 = pfnOnClick;
+    pEditBox->field_34 = pfnOnClick;
     pEditBox->pfOnEnter = (void*)pfnOnEnter;
-    pEditBox->controlHeader.pNext = 0;
+    pEditBox->D2WinControlStrc::pNext = 0; // the base control's list link; D2WinEditBoxStrc has its own pNext
     pEditBox->wszText[0] = 0;
     pEditBox->nCaretPosition = 0;
     pEditBox->dwEditBoxFlags = nEditBoxFlags;
@@ -1033,7 +1033,7 @@ D2WinEditBoxStrc* __fastcall D2Win_10070_EDITBOX_Create(int nX, int nY, int nWid
     }
     pEditBox->pNext = 0;
     pEditBox->pPrevious = 0;
-    CONTROL_AppendToList(&pEditBox->controlHeader);
+    CONTROL_AppendToList(pEditBox);
     return pEditBox;
 }
 
@@ -1041,15 +1041,15 @@ D2WinEditBoxStrc* __fastcall D2Win_10070_EDITBOX_Create(int nX, int nY, int nWid
 int __fastcall D2Win_10071_EDITBOX_Destroy(D2WinEditBoxStrc* ptEditData)
 {
     D2_ASSERT(ptEditData, 0x6E);
-    D2_ASSERT(ptEditData->controlHeader.eType == D2WIN_EDITBOX, 0x70);
-    return CONTROL_RemoveFromList(&ptEditData->controlHeader);
+    D2_ASSERT(ptEditData->eType == D2WIN_EDITBOX, 0x70);
+    return CONTROL_RemoveFromList(ptEditData);
 }
 
 // 0x004FDAD0
 void __fastcall EDITBOX_SetKeyFilter(D2WinEditBoxStrc* ptEditData, void* pfKeyFilter)
 {
     D2_ASSERT(ptEditData, 0x79);
-    D2_ASSERT(ptEditData->controlHeader.eType == D2WIN_EDITBOX, 0x7B);
+    D2_ASSERT(ptEditData->eType == D2WIN_EDITBOX, 0x7B);
     ptEditData->pfFilter = pfKeyFilter;
 }
 
@@ -1057,7 +1057,7 @@ void __fastcall EDITBOX_SetKeyFilter(D2WinEditBoxStrc* ptEditData, void* pfKeyFi
 void __fastcall EDITBOX_SetChangeCallback(D2WinEditBoxStrc* ptEditData, void* pfOnChange)
 {
     D2_ASSERT(ptEditData, 0x86);
-    D2_ASSERT(ptEditData->controlHeader.eType == D2WIN_EDITBOX, 0x88);
+    D2_ASSERT(ptEditData->eType == D2WIN_EDITBOX, 0x88);
     ptEditData->pfOnChange = pfOnChange;
 }
 
@@ -1116,9 +1116,9 @@ int __stdcall EDITBOX_HandleSingleLineMouseDown(SMSGHANDLER_PARAMS* pMsg)
     D2WinEditBoxStrc* ptEditData = (D2WinEditBoxStrc*)pMsg->hWnd;
 
     D2_ASSERT(ptEditData, 0x6D0);
-    D2_ASSERT(ptEditData->controlHeader.eType == 1, 0x6D1);
+    D2_ASSERT(ptEditData->eType == 1, 0x6D1);
 
-    if (!(ptEditData->controlHeader.dwFlags & gdwBitMasks[2]) || !(ptEditData->controlHeader.dwFlags & gdwBitMasks[0]))
+    if (!(ptEditData->dwFlags & gdwBitMasks[2]) || !(ptEditData->dwFlags & gdwBitMasks[0]))
     {
         return 0;
     }
@@ -1126,10 +1126,10 @@ int __stdcall EDITBOX_HandleSingleLineMouseDown(SMSGHANDLER_PARAMS* pMsg)
     int nX = gtMousePosition.x;
     int nY = gtMousePosition.y;
     CONTROL_SetFocusedEditBox(ptEditData);
-    nX -= ptEditData->controlHeader.nImageX + ptEditData->nTextInsetX;
-    nY += ptEditData->controlHeader.nHeight - ptEditData->nTextInsetY - ptEditData->controlHeader.nImageY;
-    const int nRight = ptEditData->controlHeader.nWidth - ptEditData->nTextInsetX;
-    const int bInside = nX >= -ptEditData->nTextInsetX && nX < nRight && nY > -ptEditData->nTextInsetY && nY < ptEditData->controlHeader.nHeight - ptEditData->nTextInsetY;
+    nX -= ptEditData->nImageX + ptEditData->nTextInsetX;
+    nY += ptEditData->nHeight - ptEditData->nTextInsetY - ptEditData->nImageY;
+    const int nRight = ptEditData->nWidth - ptEditData->nTextInsetX;
+    const int bInside = nX >= -ptEditData->nTextInsetX && nX < nRight && nY > -ptEditData->nTextInsetY && nY < ptEditData->nHeight - ptEditData->nTextInsetY;
 
     const unsigned long dwTick = GetTickCount();
     if (bInside && !ptEditData->bMouseSelecting && ptEditData == gpLastClickedEditBox && dwTick - gdwEditBoxLastClickTick < 300)
@@ -1190,9 +1190,9 @@ int __stdcall EDITBOX_HandleSingleLineMouseDown(SMSGHANDLER_PARAMS* pMsg)
 
     gpLastClickedEditBox = ptEditData;
     gdwEditBoxLastClickTick = dwTick;
-    if (ptEditData->controlHeader.field_34)
+    if (ptEditData->field_34)
     {
-        return ptEditData->controlHeader.field_34(pMsg);
+        return ptEditData->field_34(pMsg);
     }
 
     return 0;
@@ -1202,7 +1202,7 @@ int __stdcall EDITBOX_HandleSingleLineMouseDown(SMSGHANDLER_PARAMS* pMsg)
 int __fastcall D2Win_10082(D2WinEditBoxStrc* pEditBox)
 {
     D2_ASSERT(pEditBox, 0x1B3);
-    D2_ASSERT(pEditBox->controlHeader.eType == D2WIN_EDITBOX, 0x1B5);
+    D2_ASSERT(pEditBox->eType == D2WIN_EDITBOX, 0x1B5);
     pEditBox->nSelectionStart = 0;
     pEditBox->nSelectionEnd = UNICODE_StrLen((Unicode*)pEditBox->wszText);
     return pEditBox->nSelectionEnd;
@@ -1212,8 +1212,8 @@ int __fastcall D2Win_10082(D2WinEditBoxStrc* pEditBox)
 int __fastcall D2Win_10074(D2WinEditBoxStrc* pEditBox, char nChar)
 {
     D2_ASSERT(pEditBox, 0x1F6);
-    D2_ASSERT(pEditBox->controlHeader.eType == 1, 0x1F8);
-    if (!(pEditBox->controlHeader.dwFlags & gdwBitMasks[2]) || !(pEditBox->controlHeader.dwFlags & gdwBitMasks[0]))
+    D2_ASSERT(pEditBox->eType == 1, 0x1F8);
+    if (!(pEditBox->dwFlags & gdwBitMasks[2]) || !(pEditBox->dwFlags & gdwBitMasks[0]))
     {
         return 0;
     }
@@ -1376,7 +1376,7 @@ int __fastcall D2Win_10074(D2WinEditBoxStrc* pEditBox, char nChar)
         }
         break;
     }
-    const int nMaxHeight = pEditBox->controlHeader.nHeight - 2 * pEditBox->nTextInsetY;
+    const int nMaxHeight = pEditBox->nHeight - 2 * pEditBox->nTextInsetY;
     if ((pEditBox->dwEditBoxFlags & 8) && EDITBOX_GetTextHeight(wszText, pEditBox) >= nMaxHeight)
     {
         return 1;
@@ -1395,7 +1395,7 @@ int __fastcall D2Win_10074(D2WinEditBoxStrc* pEditBox, char nChar)
 void __fastcall EDITBOX_SetMaxLength(D2WinEditBoxStrc* pEditBox, int nMaxLength)
 {
     D2_ASSERT(pEditBox, 0x445);
-    D2_ASSERT(pEditBox->controlHeader.eType == D2WIN_EDITBOX, 0x448);
+    D2_ASSERT(pEditBox->eType == D2WIN_EDITBOX, 0x448);
     pEditBox->nMaxLength = nMaxLength;
 }
 
@@ -1403,7 +1403,7 @@ void __fastcall EDITBOX_SetMaxLength(D2WinEditBoxStrc* pEditBox, int nMaxLength)
 int __fastcall EDITBOX_SetText(D2WinEditBoxStrc* pEditBox, const Unicode* pText)
 {
     D2_ASSERT(pEditBox, 0x45E);
-    D2_ASSERT(pEditBox->controlHeader.eType == 1, 0x460);
+    D2_ASSERT(pEditBox->eType == 1, 0x460);
     const int nLength = UNICODE_StrLen(pText);
     if (nLength)
     {
@@ -1426,9 +1426,9 @@ int __fastcall EDITBOX_SetText(D2WinEditBoxStrc* pEditBox, const Unicode* pText)
 int __fastcall EDITBOX_DrawMultiLine(D2WinEditBoxStrc* pEditBox)
 {
     D2_ASSERT(pEditBox, 0x510);
-    D2_ASSERT(pEditBox->controlHeader.eType == 1, 0x512);
+    D2_ASSERT(pEditBox->eType == 1, 0x512);
 
-    if (pEditBox->controlHeader.dwFlags & gdwBitMasks[2] && pEditBox->controlHeader.dwFlags & gdwBitMasks[0])
+    if (pEditBox->dwFlags & gdwBitMasks[2] && pEditBox->dwFlags & gdwBitMasks[0])
     {
 // build: symbol ?D2Win_IsMouseButtonPressed@* 0x004FA460
         if (!D2Win_IsMouseButtonPressed())
@@ -1446,8 +1446,8 @@ int __fastcall EDITBOX_DrawMultiLine(D2WinEditBoxStrc* pEditBox)
 
         UnicodeChar wszText[300];
         D2Win_10127_SetFont(pEditBox->eFont);
-        const int nX = pEditBox->controlHeader.nImageX + pEditBox->nTextInsetX;
-        const int nYStart = D2Win_10125() + pEditBox->controlHeader.nImageY - pEditBox->controlHeader.nHeight + pEditBox->nTextInsetY;
+        const int nX = pEditBox->nImageX + pEditBox->nTextInsetX;
+        const int nYStart = D2Win_10125() + pEditBox->nImageY - pEditBox->nHeight + pEditBox->nTextInsetY;
         sub_005267E0(wszText, (Unicode*)pEditBox->wszText);
         int nY = nYStart;
         const unsigned char nShade = D2Win_10034_MixRGB(0x40, 0x40, 0x40);
@@ -1471,8 +1471,8 @@ int __fastcall EDITBOX_DrawMultiLine(D2WinEditBoxStrc* pEditBox)
         char* pLineStart = szText;
         char* pCur = szText;
         const int nLineHeight = D2Win_10125();
-        const int nMaxWidth = pEditBox->controlHeader.nWidth - 2 * pEditBox->nTextInsetX;
-        const int nMaxHeight = pEditBox->controlHeader.nHeight - 2 * pEditBox->nTextInsetY;
+        const int nMaxWidth = pEditBox->nWidth - 2 * pEditBox->nTextInsetX;
+        const int nMaxHeight = pEditBox->nHeight - 2 * pEditBox->nTextInsetY;
 
         if (!szText[0] && bBlink)
         {
@@ -1597,9 +1597,9 @@ int __fastcall EDITBOX_DrawMultiLine(D2WinEditBoxStrc* pEditBox)
 int __fastcall EDITBOX_DrawSingleLine(D2WinEditBoxStrc* pEditBox)
 {
     D2_ASSERT(pEditBox, 0x49C);
-    D2_ASSERT(pEditBox->controlHeader.eType == 1, 0x49E);
+    D2_ASSERT(pEditBox->eType == 1, 0x49E);
 
-    if (pEditBox->controlHeader.dwFlags & gdwBitMasks[2] && pEditBox->controlHeader.dwFlags & gdwBitMasks[0])
+    if (pEditBox->dwFlags & gdwBitMasks[2] && pEditBox->dwFlags & gdwBitMasks[0])
     {
         if (!D2Win_IsMouseButtonPressed())
         {
@@ -1615,19 +1615,19 @@ int __fastcall EDITBOX_DrawSingleLine(D2WinEditBoxStrc* pEditBox)
         }
 
         UnicodeChar wszText[300];
-        if (pEditBox->controlHeader.pCellFile)
+        if (pEditBox->pCellFile)
         {
             D2GfxDataStrc tContext;
             memset(&tContext, 0, sizeof(tContext));
-            tContext.pCelFile = pEditBox->controlHeader.pCellFile;
+            tContext.pCelFile = pEditBox->pCellFile;
             tContext.nDirection = 0;
             tContext.nFrame = 0;
-            sub_004F6480(&tContext, pEditBox->controlHeader.nImageX, pEditBox->controlHeader.nImageY - 1, -1, 5, 0);
+            sub_004F6480(&tContext, pEditBox->nImageX, pEditBox->nImageY - 1, -1, 5, 0);
         }
 
         D2Win_10127_SetFont(pEditBox->eFont);
-        int nX = pEditBox->nTextInsetX + pEditBox->controlHeader.nImageX;
-        const int nY = pEditBox->nTextInsetY - pEditBox->controlHeader.nHeight + pEditBox->controlHeader.nImageY + 16;
+        int nX = pEditBox->nTextInsetX + pEditBox->nImageX;
+        const int nY = pEditBox->nTextInsetY - pEditBox->nHeight + pEditBox->nImageY + 16;
         sub_00526790(wszText, (Unicode*)&pEditBox->wszText[pEditBox->nFirstVisibleChar], pEditBox->nLastVisibleChar - pEditBox->nFirstVisibleChar + 1);
         const int nLength = UNICODE_StrLen(wszText);
         if (pEditBox->dwEditBoxFlags & 1)
@@ -1692,7 +1692,7 @@ int __fastcall EDITBOX_DrawSingleLine(D2WinEditBoxStrc* pEditBox)
 const Unicode* __fastcall D2Win_10077_EDITBOX_GetText(D2WinEditBoxStrc* pEditBox)
 {
     D2_ASSERT(pEditBox, 0x47E);
-    D2_ASSERT(pEditBox->controlHeader.eType == D2WIN_EDITBOX, 0x480);
+    D2_ASSERT(pEditBox->eType == D2WIN_EDITBOX, 0x480);
     return (Unicode*)pEditBox->wszText;
 }
 
@@ -1700,9 +1700,9 @@ const Unicode* __fastcall D2Win_10077_EDITBOX_GetText(D2WinEditBoxStrc* pEditBox
 void __fastcall D2Win_10080_EDITBOX_SetNextEditBox(D2WinEditBoxStrc* pEditBox, D2WinEditBoxStrc* hNext)
 {
     D2_ASSERT(pEditBox, 0x48A);
-    D2_ASSERT(pEditBox->controlHeader.eType == D2WIN_EDITBOX, 0x48C);
+    D2_ASSERT(pEditBox->eType == D2WIN_EDITBOX, 0x48C);
     D2_ASSERT(hNext, 0x48E);
-    D2_ASSERT(hNext->controlHeader.eType == D2WIN_EDITBOX, 0x490);
+    D2_ASSERT(hNext->eType == D2WIN_EDITBOX, 0x490);
     pEditBox->pNext = hNext;
     hNext->pPrevious = pEditBox;
 }
@@ -1712,7 +1712,7 @@ int __stdcall EDITBOX_HandleMouseUp(SMSGHANDLER_PARAMS* pMsg)
 {
     D2WinEditBoxStrc* pEditBox = (D2WinEditBoxStrc*)pMsg->hWnd;
     D2_ASSERT(pEditBox, 0x739);
-    D2_ASSERT(pEditBox->controlHeader.eType == 1, 0x73A);
+    D2_ASSERT(pEditBox->eType == 1, 0x73A);
     if (pEditBox->bMouseSelecting)
     {
         pEditBox->bMouseSelecting = 0;
