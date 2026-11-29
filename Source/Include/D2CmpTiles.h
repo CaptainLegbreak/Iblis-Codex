@@ -9,7 +9,6 @@ struct D2CmpTileNodeStrc;
 struct D2CmpTileListStrc;
 struct D2CmpGfxHashStrc;
 struct D2PoolSystemStrc;
-struct D2Dc6FrameStrc;
 
 struct D2CmpTileNodeStrc
 {
@@ -41,22 +40,6 @@ struct D2CmpGfxHashStrc
     void GfxHashDumpStats(); // 0x0060AB70
 };
 
-struct D2Dc6FrameStrc
-{
-    int nFlip; // 0x00
-    int nWidth; // 0x04
-    int nHeight; // 0x08
-    int nXOffset; // 0x0C
-    int nYOffset; // 0x10
-    int nExtraLength; // 0x14
-    int nNextBlock; // 0x18
-    int nLength; // 0x1C
-    unsigned char abData[1]; // 0x20
-    unsigned char pad0x21; // 0x21
-    unsigned short pad0x22; // 0x22
-};
-
 D2_CHECK_SIZE(D2CmpTileNodeStrc, 0x14);
 D2_CHECK_SIZE(D2CmpTileListStrc, 0x10);
 D2_CHECK_SIZE(D2CmpGfxHashStrc, 0x10000);
-D2_CHECK_SIZE(D2Dc6FrameStrc, 0x24);
