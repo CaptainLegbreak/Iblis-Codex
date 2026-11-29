@@ -751,14 +751,6 @@ static unsigned int BNDOWNLOAD_CountTerminatedBytes(unsigned int maxLength, unsi
     return 0;
 }
 
-// 0x00528890
-int D2BigPairStrc::BNSEND_CompareServerProof(const D2BigLoginRecordStrc* pRecord, const unsigned char* pServerProof)
-{
-    unsigned char abProof[0x14];
-    pState->sub_00528480_HashThreeBlocks(pRecord->abPublic, pRecord->abProof, pRecord->abKey, abProof);
-    return memcmp(abProof, pServerProof, sizeof(abProof)) == 0;
-}
-
 int __fastcall BNDOWNLOAD_HandleChatEvent(const void*, unsigned int); // 0x00520660
 int __fastcall BNDOWNLOAD_HandleCreateAccount(const int*, unsigned int); // 0x00520C50
 int __fastcall BNDOWNLOAD_HandleCreateAccountEx(const int*, unsigned int); // 0x00520C60

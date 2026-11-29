@@ -36170,11 +36170,6 @@
      "length": 43
     },
     {
-     "va": "0x00528890",
-     "length": 210,
-     "name": "BNSEND_CompareServerProof"
-    },
-    {
      "va": "0x006CAEF0",
      "length": 22,
      "name": "?BNSEND_InitializeBigPair@@YAXXZ"
@@ -37779,6 +37774,11 @@
      "va": "0x00528760",
      "length": 290,
      "name": "sub_00528760_ComputeLoginProof"
+    },
+    {
+     "va": "0x00528890",
+     "length": 210,
+     "name": "BNSEND_CompareServerProof"
     }
    ]
   },
