@@ -208,7 +208,7 @@ void __fastcall WALL2_PrepareWallCells(D2ViewStrc* pCtx, int nValue)
 }
 
 // 0x004DCF10
-extern "C" __declspec(dllexport) void __fastcall WALL2_ResetViewCells(D2ViewStrc* pObj) {
+extern "C" void __fastcall WALL2_ResetViewCells(D2ViewStrc* pObj) {
     pObj->tGrid.nSize = 0;
     pObj->tGrid.nNodeCount = 0;
     pObj->tGrid.dwFlags = 0;
