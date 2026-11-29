@@ -112,7 +112,7 @@ int __fastcall SKILLDESC_AddSetPropText(D2UnitStrc* pItem, int nArg1, int nArg2,
 
 
 
-void __fastcall sub_00467430(D2RectStrc* pRect); // 0x00467430
+void __fastcall SELECT_SetSelectionRect(D2RectStrc* pRect); // 0x00467430
 
 D2TextBoxStrc* __fastcall TEXT_CreateTextBox(const Unicode* wszText, int nMode); // 0x004A05E0
 
@@ -828,7 +828,7 @@ void __cdecl WARDENCLIENT_ResetWarden()
 // 0x004803C0
 int __fastcall WARDENCLIENT_InitWarden(int nValue)
 {
-    sub_00480340();
+    WARDENCLIENT_ResetWarden();
     gnWardenIfaceValue = nValue;
 // build: symbol ?BNCLIENT_GetInterfaceTable@* 0x00518C10
     gpService = BNCLIENT_GetInterfaceTable();
@@ -888,7 +888,7 @@ void __fastcall WARDENCLIENT_OpenTextPanel(unsigned short nStringId, int bSide, 
     }
     tRect.nLeft = gnTextLeft - 10;
     tRect.nRight = gnTextLeft + 0x14F;
-    sub_00467430(&tRect);
+    SELECT_SetSelectionRect(&tRect);
     SELECT_ClearSelection();
 
     gtTextState.wTextStringId = nStringId;
