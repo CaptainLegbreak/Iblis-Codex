@@ -77,7 +77,7 @@ void __fastcall TIMER_DisableSpaceKey(D2WinTimerStrc* ptTimerData); // 0x004FD83
 void __fastcall TIMER_SetRepeating(D2WinTimerStrc* ptTimerData); // 0x004FDA50
 void __fastcall EDITBOX_SetKeyFilter(D2WinEditBoxStrc* ptEditData, void* pfKeyFilter); // 0x004FDAD0
 void __fastcall EDITBOX_SetChangeCallback(D2WinEditBoxStrc* ptEditData, void* pfOnChange); // 0x004FDB00
-int __stdcall D2Win_10078_IsNumber(void* unused1,void* unused2,const Character* text); // 0x004FE770
+int __stdcall D2Win_10078_IsNumber(D2WinControlStrc* pControl, int nUnused, const char* pChar); // 0x004FE770
 int __fastcall EDITBOX_SetAnsiText(D2WinControlStrc* pControl, const char* szText); // 0x004FFE10
 extern "C" int __fastcall IMAGE_GetAnimType(D2WinAnimImageStrc* ptAnim); // 0x00500310
 int __fastcall IMAGE_StartAnim(D2WinAnimImageStrc* ptAnim); // 0x00500340
