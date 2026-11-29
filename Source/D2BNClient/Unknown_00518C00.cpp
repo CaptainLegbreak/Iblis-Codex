@@ -80,7 +80,7 @@ int __cdecl sub_0051BEC0_IsExpansion()
 }
 
 extern "C" void __cdecl BNDOWNLOAD_ConfigureLog(); // 0x00518C70
-extern "C" void __cdecl sub_00519DB0_HandOnDownload(); // 0x00519DB0
+extern "C" void __cdecl CACHE_WriteCachedFile(); // 0x00519DB0
 extern "C" void __cdecl BNSEND_GetGatewayAccess(); // 0x0051C180
 int __cdecl BNDOWNLOAD_IsReady(); // 0x0051CA30
 extern "C" int __fastcall BNSEND_LoadBNetNews(int (__fastcall* pfnMessage)(unsigned int nStamp, const char* szText), int (__cdecl* pfnRefresh)()); // 0x0051DBF0
@@ -202,7 +202,7 @@ extern "C" struct d2data_0072FAA0_t gData_0072FAA0 = { // 0x0072FAA0
     &BNSEND_LeaveGame,
     &CACHE_FreeCachedFile,
     &CACHE_LoadCachedFile,
-    &sub_00519DB0_HandOnDownload,
+    &CACHE_WriteCachedFile,
     { 0 }
 };
 #pragma comment(linker, "/alternatename:?gtBnClientInterface@@3UBnClientInterface@@A=_gData_0072FAA0")

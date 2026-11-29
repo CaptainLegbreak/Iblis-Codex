@@ -29,8 +29,8 @@ void __fastcall sub_006C8A60_Draw(int nX1, int nY1, int nX2, int nY2, unsigned c
     if (nX1 == nX2)
         return;
 
-    nY1 = sub_006C8A60_Clip(nY1, gnHeight_007C913C);
-    nY2 = sub_006C8A60_Clip(nY2, gnHeight_007C913C);
+    nY1 = sub_006C8A60_Clip(nY1, gnRenderHeight);
+    nY2 = sub_006C8A60_Clip(nY2, gnRenderHeight);
     if (nY2 == nY1)
         return;
 
@@ -79,7 +79,7 @@ void __fastcall sub_006C8A60_Draw(int nX1, int nY1, int nX2, int nY2, unsigned c
 }
 
 extern int gnRenderWidth; // 0x007C9138
-extern int gnHeight_007C913C; // 0x007C913C
+extern int gnRenderHeight; // 0x007C913C
 extern unsigned char* gpBuffer_007C9154; // 0x007C9154
 
 // 0x006C8C00
@@ -102,7 +102,7 @@ void __fastcall GDICORE_DrawAlpha(int nArg1, int nArg2, int a, int b, int c, uns
 // 0x006C8C50
 void __fastcall sub_006C8C50_SetPixel(int nX, int nY, unsigned char nValue)
 {
-    if (nX >= 0 && nX < gnRenderWidth && nY >= 0 && nY < gnHeight_007C913C)
+    if (nX >= 0 && nX < gnRenderWidth && nY >= 0 && nY < gnRenderHeight)
         gpBuffer_007C9154[gnRenderWidth * nY + nX] = nValue;
 }
 
@@ -514,7 +514,7 @@ struct D2DrawTable006C95D0Strc
     unsigned char unk_00[0x0C];
     void (__fastcall* pfDraw)(void* a, int nX, int nY, void* b);
 };
-extern D2DrawTable006C95D0Strc* gpDrawTable_007C914C; // 0x007C914C
+extern D2DrawTable006C95D0Strc* gpTileDrawFunctions; // 0x007C914C
 int __stdcall D2CMPTileValidate(void* a, int n1, int n0); // 0x005FDEA0
 
 // 0x006C95D0
@@ -533,7 +533,7 @@ void __fastcall sub_006C95D0_DrawShifted(void* a, void* b, int nX, int nY, int n
             nX += gnRenderWidth / 4;
             break;
         }
-        gpDrawTable_007C914C->pfDraw(a, nX, nY, b);
+        gpTileDrawFunctions->pfDraw(a, nX, nY, b);
     }
 }
 

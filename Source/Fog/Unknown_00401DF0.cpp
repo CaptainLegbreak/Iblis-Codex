@@ -100,7 +100,7 @@ extern "C" unsigned int __cdecl strlen(const char* szString);
 
 typedef void (__fastcall* D2CrashPrintFn)(void* pContext, const char* szText);
 
-extern unsigned long gdwMainThreadId_00992B1C;                                                              // 0x00992B1C
+extern unsigned long gdwMainThreadId;                                                              // 0x00992B1C
 
 extern "C" const char gszNewline[];                                                                // 0x006FFCB0
 
@@ -340,7 +340,7 @@ void __fastcall ERRORMANAGER_PrintFrames(unsigned long dwThreadId, D2StackFrameS
     char szLine[0x400];
     if (bHeader)
     {
-        if (gdwMainThreadId_00992B1C == dwThreadId)
+        if (gdwMainThreadId == dwThreadId)
         {
             strncpy_s(szName, 0x80, "Main Thread", (unsigned int)-1);
         }
