@@ -155,7 +155,7 @@ extern struct D2TimedHintNodeStrc;
 
 void __fastcall D2SOUNDUTIL_ListAddHead(D2TimedHintNodeStrc** ppList, D2TimedHintEntryStrc* pEntry); // 0x00516950
 
-void __fastcall ITEM_ShowTimedHint(int nStringId, int nDelayA, int nDelayC, unsigned int nIndex, int nArgE, int nDelayF, int nArgG); // 0x004DCD40
+void __fastcall ITEM_ShowTimedHint(int nSoundId, int nDelayA, int nDelayC, unsigned int nIndex, int nArgE, int nDelayF, int nArgG); // 0x004DCD40
 
 unsigned int gnLastRequestTick;        // 0x007C88C4
 

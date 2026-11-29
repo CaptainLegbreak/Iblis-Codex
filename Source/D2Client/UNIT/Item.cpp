@@ -128,7 +128,7 @@ struct D2PanelGfxStrc
 struct D2TimedHintStrc
 {
     int bActive;
-    void* pOwner;
+    int nSoundId;
     int nEndTickA;
     int bActive2;
     int nArgE;

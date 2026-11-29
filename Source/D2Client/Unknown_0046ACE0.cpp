@@ -49,7 +49,7 @@ D2UnitStrc* __fastcall MISSILE_SubmitMissileRequest(D2UnitStrc* pUnit, int nRequ
 
 
 int __fastcall SOUNDINST_PlaySound(int nSoundId, D2UnitStrc* pUnit, int nArg2, int nArg3, int nArg4); // 0x004B9A00
-void __fastcall ITEM_ShowTimedHint(void* pOwner, int nDelayA, int nDelayC, unsigned int nIndex, int nArgE, int nDelayF, int nArgG); // 0x004DCD40
+void __fastcall ITEM_ShowTimedHint(int nSoundId, int nDelayA, int nDelayC, unsigned int nIndex, int nArgE, int nDelayF, int nArgG); // 0x004DCD40
 int gbPulseDone; // 0x007A745C
 
 // build: symbol ?gnPulseTick@* 0x007129CC
@@ -323,7 +323,7 @@ void __fastcall VIEW_SpawnMissileNearObject(D2UnitStrc* unit)
  D2UnitStrc* object=UNITFINDS_FindUnitInNeighboredRooms(UNITS_GetRoom(unit),2,0x182);
  int x,y;
  if(object) {
-  ITEM_ShowTimedHint((void*)0x124F,0,0x15E,0,0,0,0);
+  ITEM_ShowTimedHint(0x124F,0,0x15E,0,0,0,0);
   x=CLIENTS_GetUnitXInline(object);
   y=CLIENTS_GetUnitYInline(object);
  } else {
@@ -393,7 +393,7 @@ void __fastcall VIEW_SpawnAndarielDeath(D2UnitStrc* pUnit)
 // 0x0046BC10
 void __fastcall VIEW_SpawnIzualDeath(D2UnitStrc* pUnit)
 {
-    ITEM_ShowTimedHint((void*)0x1253, 0, 0xFA, 0, 0, 0, 0);
+    ITEM_ShowTimedHint(0x1253, 0, 0xFA, 0, 0, 0, 0);
     D2MissileStrc tMissileParams;
     memset(&tMissileParams, 0, sizeof(tMissileParams));
     tMissileParams.nMissile = MISSILE_IZUAL_CONTROL;
@@ -731,7 +731,7 @@ void __cdecl VIEW_EventObject98Request()
     if (!pObject)
         return;
 
-    ITEM_ShowTimedHint((void*)0x1252, 0, 0x2D5, 1, 0, 0, 0);
+    ITEM_ShowTimedHint(0x1252, 0, 0x2D5, 1, 0, 0, 0);
     const int nX = CLIENTS_GetUnitX(pObject);
     const int nY = CLIENTS_GetUnitY(pObject);
     D2UnitStrc* pMissile = MISSILE_SubmitMissileRequest(pPlayer, 0x152, nX, nY, 0, 1);
@@ -783,7 +783,7 @@ void __cdecl VIEW_EventObject178Request()
     if (!pObject)
         return;
 
-    ITEM_ShowTimedHint((void*)0x1251, 0, 0x15E, 0, 0, 0, 0);
+    ITEM_ShowTimedHint(0x1251, 0, 0x15E, 0, 0, 0, 0);
     SOUNDINST_PlaySound(0x23, pObject, 0, 0, 0);
     const int nX = CLIENTS_GetUnitX(pObject);
     const int nY = CLIENTS_GetUnitY(pObject);
