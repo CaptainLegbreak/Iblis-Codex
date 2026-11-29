@@ -984,7 +984,7 @@ D2MenuListStrc* gpMenuList; // 0x007795C0
 
 int __stdcall MAINMENUS_PollCharLogon(int nArg); // 0x00432FE0
 
-int __cdecl sub_0043BF60_ConnectToBattleNet(); // 0x0043BF60
+int __cdecl CHARSEL_ConnectToBattleNet(); // 0x0043BF60
 
 
 
@@ -4660,7 +4660,7 @@ int __fastcall MAINMENUS_JoinGame(const char* szGameName, unsigned short wFlags,
         if (!gpFuncTable->pfnIsSocketConnected())
         {
             CHARSEL_CreateBaseScreen();
-            if (!sub_0043BF60_ConnectToBattleNet())
+            if (!CHARSEL_ConnectToBattleNet())
                 return 0;
             if (!CHARSEL_Connect(gpLaunchRecord, 0, 0))
                 return 0;
@@ -5004,7 +5004,7 @@ void __cdecl MAINMENUS_ShowLoginScreen()
     if (bConnected)
         CHARSEL_DisconnectBattleNet();
     MAINMENUS_ShowMainMenu();
-    if (!sub_0043BF60_ConnectToBattleNet())
+    if (!CHARSEL_ConnectToBattleNet())
         return;
 create:
     gpAccountEdit = 0;
@@ -5785,7 +5785,7 @@ int __stdcall MAINMENUS_OnCharCreateOk(int nUnused)
     return 1;
 }
 
-int __cdecl sub_0043B830_IsCancelled(); // 0x0043B830
+int __cdecl CHARSEL_IsCancelled(); // 0x0043B830
 
 int gnStatusDots; // 0x007799B4
 

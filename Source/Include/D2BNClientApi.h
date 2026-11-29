@@ -3,7 +3,7 @@
 
 struct D2FileTimeStrc;
 
-void __cdecl sub_00518C20_DeleteQueueLock(); // 0x00518C20
+void __cdecl BNCLIENT_DeleteQueueLock(); // 0x00518C20
 int __cdecl BNSEND_SendCrashDump(); // 0x0051BCF0
 int __fastcall BNSEND_SendPacket(unsigned char nId, const void* pData, unsigned int nSize); // 0x0051C5C0
 extern "C" int __cdecl BNDOWNLOAD_HasPendingDownloads(); // 0x0051E5E0

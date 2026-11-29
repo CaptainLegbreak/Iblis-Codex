@@ -8840,7 +8840,7 @@
     {
      "va": "0x0043B830",
      "length": 6,
-     "name": "sub_0043B830_IsCancelled"
+     "name": "CHARSEL_IsCancelled"
     },
     {
      "va": "0x0043B840",
@@ -35002,7 +35002,7 @@
     {
      "va": "0x00518C20",
      "length": 5,
-     "name": "?sub_00518C20_DeleteQueueLock@@YAXXZ"
+     "name": "?BNCLIENT_DeleteQueueLock@@YAXXZ"
     }
    ]
   },
@@ -35453,7 +35453,7 @@
     {
      "va": "0x00518C00",
      "length": 11,
-     "name": "?sub_00518C00_GetInterface@@YAPAUBnClientInterface@@XZ"
+     "name": "?BNCLIENT_GetInterface@@YAPAUBnClientInterface@@XZ"
     },
     {
      "va": "0x0051A480",
@@ -35484,7 +35484,7 @@
     {
      "va": "0x00518E60",
      "length": 87,
-     "name": "?sub_00518E60_DecryptBlock@@YAXPAIII@Z"
+     "name": "?CACHE_DecryptBlock@@YAXPAIII@Z"
     },
     {
      "va": "0x00518EC0",
@@ -35507,7 +35507,7 @@
     {
      "va": "0x005191D0",
      "length": 80,
-     "name": "?sub_005191D0_DeleteHashEntries@@YAXPBD@Z"
+     "name": "?CACHE_DeleteHashEntries@@YAXPBD@Z"
     },
     {
      "va": "0x00519220",
@@ -36017,7 +36017,7 @@
     {
      "va": "0x00520650",
      "length": 6,
-     "name": "sub_00520650_GetInfoText"
+     "name": "BNSEND_GetInfoText"
     }
    ]
   },
@@ -36028,12 +36028,12 @@
     {
      "va": "0x00521B50",
      "length": 51,
-     "name": "?sub_00521B50_ReseedLogin@@YAXXZ"
+     "name": "?BNSEND_ReseedLogin@@YAXXZ"
     },
     {
      "va": "0x00521B90",
      "length": 10,
-     "name": "?sub_00521B90_ClearSrpState@@YAXXZ"
+     "name": "?BNSEND_ClearSrpState@@YAXXZ"
     },
     {
      "va": "0x00521BA0",

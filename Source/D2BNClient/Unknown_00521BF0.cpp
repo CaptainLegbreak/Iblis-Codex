@@ -92,14 +92,14 @@ extern const unsigned char gabSrpData2[]; // 0x0073016C
 extern int gnSrpSize2; // 0x0073018C
 
 // 0x00521B50
-void __cdecl sub_00521B50_ReseedLogin()
+void __cdecl BNSEND_ReseedLogin()
 {
     gtBigPair.SetModulus(gnSrpSize1, gabSrpData1, gnSrpSize2, gabSrpData2);
     gtBigPair.SeedPairRandom(GetTickCount());
 }
 
 // 0x00521B90
-void __cdecl sub_00521B90_ClearSrpState()
+void __cdecl BNSEND_ClearSrpState()
 {
     gtBigPair.ReleaseState();
 }

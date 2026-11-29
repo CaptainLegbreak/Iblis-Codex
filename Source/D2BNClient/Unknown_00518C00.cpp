@@ -55,7 +55,7 @@ extern "C" __declspec(dllimport) int __stdcall SystemTimeToFileTime(const D2Syst
 int gnLogonType; // 0x008818C0
 
 // 0x00518C00
-BnClientInterface* __cdecl sub_00518C00_GetInterface()
+BnClientInterface* __cdecl BNCLIENT_GetInterface()
 {
     BNMESSQUEUE_InitMessageQueue();
     return &gtBnClientInterface;
@@ -87,7 +87,7 @@ extern "C" int __fastcall BNSEND_LoadBNetNews(int (__fastcall* pfnMessage)(unsig
 int __fastcall BNDOWNLOAD_RequestNamedFile(const char* szText, int nLen); // 0x00520020
 unsigned int __fastcall BNMESSQUEUE_TakeMessage(int* pId, void* pBuffer); // 0x005203B0
 int __fastcall BNMESSQUEUE_TakeState(D2BnStateStrc* pState); // 0x00520580
-void* __cdecl sub_00520650_GetInfoText(); // 0x00520650
+void* __cdecl BNSEND_GetInfoText(); // 0x00520650
 
 #pragma pack(push, 1)
 struct d2data_0072FAA0_t
@@ -156,7 +156,7 @@ extern "C" struct d2data_0072FAA0_t gData_0072FAA0 = { // 0x0072FAA0
     &BNSEND_GetLogonResult,
     &sub_0051C470_CloseBNetConnection,
     &BNSEND_ChatCommand,
-    &sub_00520650_GetInfoText,
+    &BNSEND_GetInfoText,
     &BNSEND_JoinChannel,
     &BNSEND_GetChannelList,
     &BNMESSQUEUE_TakeMessage,

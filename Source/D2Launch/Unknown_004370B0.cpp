@@ -29,7 +29,7 @@ void __cdecl MAINMENUS_UpdatePasswordOk(); // 0x004371E0
 
 void __cdecl MAINMENUS_CreatePasswordScreen(); // 0x004372B0
 
-int __cdecl sub_0043B830_IsCancelled(); // 0x0043B830
+int __cdecl CHARSEL_IsCancelled(); // 0x0043B830
 
 
 void __cdecl MAINMENUS_DestroyControls(); // 0x0042F3F0
@@ -498,7 +498,7 @@ int __stdcall MAINMENUS_UpdateConnectStatus(int nArg)
         D2Win_StopMessageLoop();
     }
 
-    if (sub_0043B830_IsCancelled())
+    if (CHARSEL_IsCancelled())
     {
         gpFuncTable->pfnCloseBNetConnection();
         D2Win_StopMessageLoop();
