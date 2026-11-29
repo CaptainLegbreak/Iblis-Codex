@@ -99,7 +99,7 @@ int __fastcall D3DTEXTURECACHE_InitPool(D2TexPoolStrc* pPool, int nBase, int nLi
 			pEntry->pPrev = &pPool->pEntries[i - 1];
 		}
 
-		if (!sub_006B58A0_CreateTexture(&pEntry->pTexture, &pEntry->pSurface, nWidth, nHeight))
+		if (!D3DCORE_CreateDeviceTexture(&pEntry->pSurface, &pEntry->pTexture, nWidth, nHeight))
 		{
 			if (pEntry->pPrev)
 			{
@@ -354,15 +354,15 @@ void __fastcall sub_006BA830_Destroy(D2TexPoolStrc* pPool, int bReleaseAll)
 	for (int i = 0; i <= pPool->nCapacity - 1; ++i)
 	{
 		D2TexPoolEntryStrc* pEntry = &pPool->pEntries[i];
-		if (pEntry->pSurface)
-		{
-			pEntry->pSurface->lpVtbl->Release(pEntry->pSurface);
-			pEntry->pSurface = 0;
-		}
 		if (pEntry->pTexture)
 		{
 			pEntry->pTexture->lpVtbl->Release(pEntry->pTexture);
 			pEntry->pTexture = 0;
+		}
+		if (pEntry->pSurface)
+		{
+			pEntry->pSurface->lpVtbl->Release(pEntry->pSurface);
+			pEntry->pSurface = 0;
 		}
 	}
 
