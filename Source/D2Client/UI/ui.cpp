@@ -3027,7 +3027,7 @@ void __cdecl UI_ShutdownUI()
     QUESTLOG_FreeQuestPanel();
     INV_FreeNpcCels();
     DIALOG_FreeDialogs();
-    sub_004BE060_FreeSliderCel();
+    LISTBOX_FreeSliderCel();
     if (gpPentspinCel)
     {
         ARCHIVE_FreeClientCellFile(gpPentspinCel);

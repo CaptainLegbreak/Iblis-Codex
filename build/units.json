@@ -25753,7 +25753,7 @@
     {
      "va": "0x004BE060",
      "length": 26,
-     "name": "?sub_004BE060_FreeSliderCel@@YAXXZ"
+     "name": "?LISTBOX_FreeSliderCel@@YAXXZ"
     },
     {
      "va": "0x004BE080",
@@ -25768,17 +25768,17 @@
     {
      "va": "0x004BE0A0",
      "length": 8,
-     "name": "?sub_004BE0A0_GetLineCount@ListBoxImplementation@@UAEHXZ"
+     "name": "?GetLineCount@ListBoxImplementation@@UAEHXZ"
     },
     {
      "va": "0x004BE0B0",
      "length": 88,
-     "name": "?sub_004BE0B0_Clear@ListBoxImplementation@@UAEXXZ"
+     "name": "?Clear@ListBoxImplementation@@UAEXXZ"
     },
     {
      "va": "0x004BE110",
      "length": 560,
-     "name": "?sub_004BE110_UpdateScrollBar@ListBoxImplementation@@QAEXXZ"
+     "name": "?UpdateScrollBar@ListBoxImplementation@@QAEXXZ"
     },
     {
      "va": "0x004BE340",
@@ -25793,7 +25793,7 @@
     {
      "va": "0x004BE500",
      "length": 536,
-     "name": "?sub_004BE500_AddLine@ListBoxImplementation@@QAEXPBUUnicode@@00000HHHH@Z"
+     "name": "?AddLine@ListBoxImplementation@@QAEXPBUUnicode@@00000HHHH@Z"
     },
     {
      "va": "0x004BE720",
@@ -25803,7 +25803,7 @@
     {
      "va": "0x004BE810",
      "length": 78,
-     "name": "sub_004BE810_HitTestRect"
+     "name": "HitTestRect"
     },
     {
      "va": "0x004BE860",
@@ -25813,7 +25813,7 @@
     {
      "va": "0x004BE8D0",
      "length": 50,
-     "name": "?sub_004BE8D0_ClampTopToSelection@ListBoxImplementation@@QAEXXZ"
+     "name": "?ClampTopToSelection@ListBoxImplementation@@QAEXXZ"
     },
     {
      "va": "0x004BE910",
@@ -25838,7 +25838,7 @@
     {
      "va": "0x004BEA50",
      "length": 275,
-     "name": "?sub_004BEA50_HitTestEntry@ListBoxImplementation@@QAEHPAUSMSGHANDLER_PARAMS@@@Z"
+     "name": "?HitTestEntry@ListBoxImplementation@@QAEHPAUSMSGHANDLER_PARAMS@@@Z"
     },
     {
      "va": "0x004BEB70",
@@ -25923,22 +25923,22 @@
     {
      "va": "0x004BEDE0",
      "length": 14,
-     "name": "sub_004BEDE0_ForwardSlot3C"
+     "name": "AddLine"
     },
     {
      "va": "0x004BEDF0",
      "length": 12,
-     "name": "sub_004BEDF0_ForwardGetEntryData"
+     "name": "GetListEntryData"
     },
     {
      "va": "0x004BEE00",
      "length": 10,
-     "name": "?sub_004BEE00_Slot14@ListBoxWrapper@@UAEHXZ"
+     "name": "?GetLineCount@ListBoxWrapper@@UAEHXZ"
     },
     {
      "va": "0x004BEE10",
      "length": 10,
-     "name": "?sub_004BEE10_Slot15@ListBoxWrapper@@UAEXXZ"
+     "name": "?Clear@ListBoxWrapper@@UAEXXZ"
     },
     {
      "va": "0x004BEE20",
