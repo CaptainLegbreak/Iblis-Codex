@@ -452,7 +452,7 @@ static int ESCMENU_FindOptionAtY(int nY)
 static int gnOptionSelected; // 0x007BC938
 
 // 0x0047D5B0
-static void ESCMENU_SelectOptionAtY(int nY)
+static inline void ESCMENU_SelectOptionAtY(int nY)
 {
     const int nIndex = ESCMENU_FindOptionAtY(nY);
     if (nIndex != -1)
@@ -775,7 +775,7 @@ int __cdecl ESCMENU_PerspectiveEnabled()
 }
 
 // 0x0047D130
-void __fastcall ESCMENU_PerspectiveChanged(D2OptionEntryStrc* pEntry, SMSGHANDLER_PARAMS* pMsg)
+inline void __fastcall ESCMENU_PerspectiveChanged(D2OptionEntryStrc* pEntry, SMSGHANDLER_PARAMS* pMsg)
 {
     SRegSaveValue("Diablo II", "Perspective", 0, pEntry->nValue);
     D2GFX_SetPerspective(pEntry->nValue);
@@ -805,7 +805,7 @@ int __cdecl ESCMENU_GammaEnabled()
 }
 
 // 0x0047D200
-void __fastcall ESCMENU_GammaSelect(D2MenuItemStrc* pItem, SMSGHANDLER_PARAMS* pMsg)
+inline void __fastcall ESCMENU_GammaSelect(D2MenuItemStrc* pItem, SMSGHANDLER_PARAMS* pMsg)
 {
     const unsigned int nGamma = ESCMENU_SliderToValue(pItem, 0x37, 0xFF);
     SRegSaveValue("Diablo II", "Gamma", 0, nGamma);
@@ -825,7 +825,7 @@ void __fastcall ESCMENU_GammaOption(D2MenuItemStrc* pItem, int nArg)
 }
 
 // 0x0047D2B0
-void __fastcall ESCMENU_ContrastSelect(D2MenuItemStrc* pItem, SMSGHANDLER_PARAMS* pMsg)
+inline void __fastcall ESCMENU_ContrastSelect(D2MenuItemStrc* pItem, SMSGHANDLER_PARAMS* pMsg)
 {
     SRegSaveValue("Diablo II", "Contrast", 0, ESCMENU_SliderToValue(pItem, 0, 100));
     D2GFX_SetOption(0x0B, pItem->dwMoveCount);

@@ -126,7 +126,7 @@ struct ListBoxView
 // build: symbol ??0D2ListBoxLineStrc@@QAE@XZ 0x004BEE30
 // build: symbol ??3UIWidget@@SAXPAX@Z 0x004053F0
 // 0x004BE080
-UIWidget::~UIWidget()
+inline UIWidget::~UIWidget()
 {
 }
 
@@ -279,7 +279,7 @@ void __cdecl sub_004BE060_FreeSliderCel()
 
 
 // 0x004BE090
-ListBoxImplementation::~ListBoxImplementation()
+inline ListBoxImplementation::~ListBoxImplementation()
 {
 }
 
@@ -508,7 +508,7 @@ void ListBoxImplementation::sub_004BE500_AddLine(const Unicode* wszText0, const 
 }
 
 // 0x004BE720
-int ListBoxImplementation::HitTestScrollUp(SMSGHANDLER_PARAMS* pMsg)
+inline int ListBoxImplementation::HitTestScrollUp(SMSGHANDLER_PARAMS* pMsg)
 {
     const int nMouseX = pMsg->nXpos;
     const int nMouseY = pMsg->nYpos;
@@ -520,7 +520,7 @@ int ListBoxImplementation::HitTestScrollUp(SMSGHANDLER_PARAMS* pMsg)
 }
 
 // 0x004BE810
-int ListBoxImplementation::sub_004BE810_HitTestRect(SMSGHANDLER_PARAMS* pMsg)
+inline int ListBoxImplementation::sub_004BE810_HitTestRect(SMSGHANDLER_PARAMS* pMsg)
 {
     const int nMouseX = pMsg->nXpos;
     const int nMouseY = pMsg->nYpos;

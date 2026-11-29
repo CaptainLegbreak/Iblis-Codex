@@ -178,7 +178,7 @@ int __cdecl DLIGHTMAP_GetSoundTick()
 }
 
 // 0x00481860
-D2SoundsTxt* __fastcall SOUNDHDR_GetSoundRecord(int nIndex)
+inline D2SoundsTxt* __fastcall SOUNDHDR_GetSoundRecord(int nIndex)
 {
     if (sgptSoundHeaderTable && nIndex >= 0 && nIndex < gnClientSoundsTxtRecordCount)
         return &sgptSoundHeaderTable[nIndex];

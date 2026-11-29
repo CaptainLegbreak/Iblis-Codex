@@ -119,13 +119,13 @@ void __fastcall sub_004B9330_ForwardByte(const unsigned char* pPacket)
 }
 
 // 0x004B9340
-float __fastcall sub_004B9340_MaxFloat(float fA, float fB)
+inline float __fastcall sub_004B9340_MaxFloat(float fA, float fB)
 {
     return fA > fB ? fA : fB;
 }
 
 // 0x004B9370
-float __fastcall sub_004B9370_MinFloat(float fA, float fB)
+inline float __fastcall sub_004B9370_MinFloat(float fA, float fB)
 {
     return fA < fB ? fA : fB;
 }

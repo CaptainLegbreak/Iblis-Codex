@@ -725,7 +725,7 @@ static void __stdcall ITEM_AttachItem(int nComponent, D2UnitStrc* pUnit, D2UnitS
 }
 
 // 0x004C12F0
-static void __stdcall ITEM_ReattachItemComponent(int nMode, int nComponent, D2UnitStrc* pUnit, D2UnitStrc* pItem)
+static inline void __stdcall ITEM_ReattachItemComponent(int nMode, int nComponent, D2UnitStrc* pUnit, D2UnitStrc* pItem)
 {
     if (!pUnit || !pItem)
         return;
@@ -874,7 +874,7 @@ static void ITEM_RefreshEquippedItems(D2UnitStrc* pUnit)
 }
 
 // 0x004C16C0
-static void ITEM_RefreshUnitItems(D2UnitStrc* pUnit)
+static inline void ITEM_RefreshUnitItems(D2UnitStrc* pUnit)
 {
     ITEM_RefreshEquippedItems(pUnit);
 }
@@ -1126,7 +1126,7 @@ void __fastcall ITEM_RefreshUnitItemsFromPacket(D2GSPacketSrv47* pPacket, int nA
 }
 
 // 0x004C1BE0
-static void sub_004C1BE0_RefreshUnitItems(D2UnitStrc* pUnit)
+static inline void sub_004C1BE0_RefreshUnitItems(D2UnitStrc* pUnit)
 {
     ITEM_RefreshEquippedItems(pUnit);
 }
@@ -1546,7 +1546,7 @@ int __cdecl sub_004C2530_Return0()
 
 
 // 0x004C2540
-static void __stdcall ITEM_PlaceItem(D2UnitStrc* pItem, unsigned short nX, unsigned short nY, int nMode, int bFindRoom, unsigned char nPage)
+static inline void __stdcall ITEM_PlaceItem(D2UnitStrc* pItem, unsigned short nX, unsigned short nY, int nMode, int bFindRoom, unsigned char nPage)
 {
     D2_ASSERT(pItem, 0xAC);
 

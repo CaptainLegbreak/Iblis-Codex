@@ -331,7 +331,7 @@ float __stdcall sub_004722F0_AbsFloatStd(float fValue)
 }
 
 // 0x00472310
-float __cdecl sub_00472310_AbsFloat(float fValue)
+inline float __cdecl sub_00472310_AbsFloat(float fValue)
 {
     return (float)fabs(fValue);
 }
@@ -439,7 +439,7 @@ void __cdecl GFX_ResetWeather()
 }
 
 // 0x00472590
-static void __stdcall GFX_SetSplash(int bForce, int bValue)
+static inline void __stdcall GFX_SetSplash(int bForce, int bValue)
 {
     if (gbLightningEnabled && bValue)
         gbLightningEnabled = 0;

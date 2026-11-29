@@ -243,7 +243,7 @@ void __cdecl sub_K04_EmitFillRecord(int n0, int n1, int n2, int n3, int n4, int 
     sub_K04_EmitUse(&tRecord);
 }
 
-static void sub_L04_InitSlot(D2RosterSlotStrc* pSlot, int bFlag, int nX, int nY, void* pCellFile, int nFrame, int nType, int nState)
+static inline void sub_L04_InitSlot(D2RosterSlotStrc* pSlot, int bFlag, int nX, int nY, void* pCellFile, int nFrame, int nType, int nState)
 {
     pSlot->bFlag = bFlag;
     pSlot->nX = nX;
