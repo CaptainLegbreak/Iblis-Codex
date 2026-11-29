@@ -135,7 +135,7 @@ struct D2AnimUnkStrc
 
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
 
-extern unsigned int gdwBitMasks[]; // 0x006CE268
+extern const unsigned int gdwBitMasks[]; // 0x006CE268
 
 extern D2AnimUnkStrc gaPlayerModesAnimModulators[]; // 0x006E8A00
 

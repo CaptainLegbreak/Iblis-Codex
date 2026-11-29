@@ -40,7 +40,7 @@ struct D2ModeTypeTxt {char pad[0x20]; unsigned int token;};
 
 
 extern D2DataTablesStrc* sgptDataTables; // 0x00744304
-extern unsigned int gdwBitMasks[]; // 0x006CE268
+extern const unsigned int gdwBitMasks[]; // 0x006CE268
 D2MonStats2Txt* __fastcall UNITS_GetMonStats2TxtRecordFromMonsterId(int nMonsterId); // 0x00451FE0
 extern D2CompositStrc gaCompositPlayerModes[]; // 0x00745900
 extern unsigned int gnCompositPlayerModeCount; // 0x00745910

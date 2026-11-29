@@ -64,7 +64,7 @@ void* __fastcall FOG_ReallocPool(D2PoolSystemStrc* pMemPool, void* pMemory, int 
 
 extern "C" const char gszFileModeWb[]; // 0x006D69E0
 
-extern unsigned int gdwBitMasks[]; // 0x006CE268
+extern const unsigned int gdwBitMasks[]; // 0x006CE268
 
 
 struct D2CompCodeTxt

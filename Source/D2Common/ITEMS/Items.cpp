@@ -512,7 +512,7 @@ static void __stdcall ITEMS_GetBonusStatFromSockets(int nStatId, int* pValue, D2
 void __stdcall STATLIST_ToggleState(D2UnitStrc* pUnit, int nState, int bSet); // 0x00625A70
 
 
-extern unsigned int gdwInvBitMasks[]; // 0x006CE2E8
+extern const unsigned int gdwInvBitMasks[]; // 0x006CE2E8
 
 #define STATEMASK_ACTIVE 5
 
