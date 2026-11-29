@@ -109,8 +109,8 @@ struct RSA
 
     RSA();                                                                                                  // 0x0041D4D0
     ~RSA();                                                                                                 // 0x0041D530
-    void Prepare(const void* pExponent, unsigned int nExponentSize, const void* pModulus, int nModulusSize); // 0x00426070
-    void Process(unsigned char* pData, unsigned int nSize);                                    // 0x004260A0
+    void Prepare(const void* pExponent, unsigned int nExponentSize, const void* pModulus, unsigned int nModulusSize); // 0x00426070
+    void Process(void* pBuffer, unsigned int nSize);                                          // 0x004260A0
 };
 
 }

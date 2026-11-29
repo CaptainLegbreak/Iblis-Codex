@@ -157,7 +157,7 @@ extern "C" unsigned long __cdecl strtoul(const char* szString, char** ppEnd, int
 extern "C" int __stdcall SMemFree(void* pMemory, const char* szFile, int nLine, unsigned int dwFlags); // 0x00412650
 extern "C" void* __stdcall SMemAlloc(unsigned int nSize, const char* szFile, int nLine, unsigned int dwFlags); // 0x00413020
 void __stdcall SMemZero(void* pDst, unsigned int nSize); // 0x0041D300
-void* __cdecl StormGetInstance(); // 0x0041BEF0
+void* __fastcall StormGetInstance(); // 0x0041BEF0
 void __stdcall SErrSetLastError(unsigned int dwErrCode); // 0x0041C340
 
 extern "C" const char gszDelete[]; // 0x006CC824
@@ -166,8 +166,8 @@ extern const char gszEmptyString[]; // 0x006CC837
 extern "C" const char* const gszErrorDefaults_006FCC24[3]; // 0x006FCC24
 extern const char gszSCmdFile_006FCC30[]; // 0x006FCC30
 extern "C" const char gszCmdWhitespace_006FCC4C[];                                                         // 0x006FCC4C
-extern const char gszPercentS_006FFC58[]; // 0x006FFC58
-extern const char gszNewline[]; // 0x006FFCB0
+extern "C" const char gszStringFormat[]; // 0x006FFC58
+extern "C" const char gszNewline[]; // 0x006FFCB0
 
 // build: symbol ??__EgOptionList_0074C48C@@YAXXZ 0x006CB030
 // build: symbol ??__FgOptionList_0074C48C@@YAXXZ 0x006CB4F0
@@ -337,7 +337,7 @@ static void __stdcall GenerateError(D2ErrorCallback callback, unsigned int error
     LoadStringA(StormGetInstance(), resource, format, 256);
     if (!format[0])
         SStrCopy(format, gszErrorDefaults_006FCC24[index], 256);
-    if (strstr(format, gszPercentS_006FFC58))
+    if (strstr(format, gszStringFormat))
         wsprintfA(message, format, context);
     else
         SStrCopy(message, format, 256);

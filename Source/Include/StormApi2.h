@@ -48,7 +48,7 @@ void __stdcall SBigShl(D2StormBigStrc* pResult, D2StormBigStrc* pA, unsigned int
 void __stdcall SBigSub(D2StormBigStrc* pResult, D2StormBigStrc* pA, D2StormBigStrc* pB); // 0x00423AC0
 void __stdcall SBigDiv(D2StormBigStrc* pResult, D2StormBigStrc* pA, D2StormBigStrc* pB); // 0x00424E70
 void __stdcall SBigMod(D2StormBigStrc* pResult, D2StormBigStrc* pA, D2StormBigStrc* pB); // 0x00424ED0
-int __stdcall SBigMul(D2StormBigStrc* pResult, D2StormBigStrc* pA, D2StormBigStrc* pB); // 0x00424F10
+void __stdcall SBigMul(D2StormBigStrc* pResult, D2StormBigStrc* pA, D2StormBigStrc* pB); // 0x00424F10
 int __stdcall SBigIsPrime(D2StormBigStrc* pBig); // 0x004255C0
 int __stdcall SEvtPopState(unsigned int nType, unsigned int nSubType); // 0x004269C0
 void __cdecl sub_0042B9D0_Nop(); // 0x0042B9D0

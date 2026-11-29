@@ -37,12 +37,12 @@ extern "C" __declspec(dllimport) int __stdcall PeekMessageA(D2WinMsgStrc* pMsg, 
 extern "C" __declspec(dllimport) int __stdcall TranslateMessage(const D2WinMsgStrc* pMsg);                  // 0x006CC47C
 
 int __stdcall SEvtBreakHandlerChain(void* pData); // 0x00426E80
-int __stdcall SEvtDispatch(unsigned int nType, void* hWnd, unsigned int nId, SMSGHANDLER_PARAMS* pParams); // 0x00426F90
+int __stdcall SEvtDispatch(unsigned int nType, unsigned int nSubType, unsigned int nId, void* pData); // 0x00426F90
 int __stdcall SEvtPushState(unsigned int nType, unsigned int nSubtype); // 0x00426370
-int __stdcall SEvtRegisterHandler(unsigned int nType, HWND__* hWnd, unsigned int nId, int nFlags, SMSGHANDLER pHandler); // 0x00426420
-int __stdcall SEvtUnregisterHandler(unsigned int nType, HWND__* hWnd, unsigned int nId, SMSGHANDLER pHandler); // 0x00426720
-int __stdcall SEvtUnregisterType(unsigned int nType, void* hWnd); // 0x00426810
-int __stdcall SEvtPopState(unsigned long dwId, void* pContext); // 0x004269C0
+int __stdcall SEvtRegisterHandler(unsigned int nType, unsigned int nSubType, unsigned int nId, unsigned int dwFlags, SEVTHANDLER pfnHandler); // 0x00426420
+int __stdcall SEvtUnregisterHandler(unsigned int nType, unsigned int nSubType, unsigned int nId, void* pfnHandler); // 0x00426720
+int __stdcall SEvtUnregisterType(unsigned int nType, unsigned int nSubType); // 0x00426810
+int __stdcall SEvtPopState(unsigned int nType, unsigned int nSubType); // 0x004269C0
 
 int __stdcall SMsgRegisterCommand(HWND__* hWnd, unsigned int nId, SMSGHANDLER pHandler);
 int __stdcall SMsgRegisterKeyDown(HWND__* hWnd, unsigned int nId, SMSGHANDLER pHandler);
@@ -271,10 +271,10 @@ void* __cdecl SMsgGetDefaultWindow()
 // 0x00420320
 int __stdcall SMsgPopRegisterState(void* pContext)
 {
-    SEvtPopState(0x534D5348, pContext);
-    SEvtPopState(0x534D5349, pContext);
-    SEvtPopState(0x534D534A, pContext);
-    SEvtPopState(0x534D5347, pContext);
+    SEvtPopState(0x534D5348, (unsigned int)pContext);
+    SEvtPopState(0x534D5349, (unsigned int)pContext);
+    SEvtPopState(0x534D534A, (unsigned int)pContext);
+    SEvtPopState(0x534D5347, (unsigned int)pContext);
     return 1;
 }
 
@@ -323,10 +323,10 @@ static void DeleteWindow(void* hWnd)
     WNDREC* pRec = FindWindow(hWnd);
     if (pRec)
     {
-        SEvtUnregisterType(0x534D5347, hWnd);
-        SEvtUnregisterType(0x534D5348, hWnd);
-        SEvtUnregisterType(0x534D534A, hWnd);
-        SEvtUnregisterType(0x534D5349, hWnd);
+        SEvtUnregisterType(0x534D5347, (unsigned int)hWnd);
+        SEvtUnregisterType(0x534D5348, (unsigned int)hWnd);
+        SEvtUnregisterType(0x534D534A, (unsigned int)hWnd);
+        SEvtUnregisterType(0x534D5349, (unsigned int)hWnd);
         gWndRecList_00708860.DeleteNode(pRec);
     }
 }
@@ -341,7 +341,7 @@ static int __stdcall InternalRegister(unsigned int nType, HWND__* hWnd, unsigned
     {
         AddWindow(hWnd);
     }
-    return nValid ? SEvtRegisterHandler(nType, hWnd, nId, 0, pHandler) : 0;
+    return nValid ? SEvtRegisterHandler(nType, (unsigned int)hWnd, nId, 0, (SEVTHANDLER)pHandler) : 0;
 }
 
 // 0x00420AB0
@@ -351,7 +351,7 @@ static int __stdcall InternalUnregister(unsigned int nType, HWND__* hWnd, unsign
     {
         AddWindow(hWnd);
     }
-    return SEvtUnregisterHandler(nType, hWnd, nId, pHandler);
+    return SEvtUnregisterHandler(nType, (unsigned int)hWnd, nId, pHandler);
 }
 
 // 0x00420AE0
@@ -393,18 +393,18 @@ int __stdcall SMsgDispatchMessage(void* hWnd, unsigned int uMsg, unsigned int wP
     void* hTarget = hWnd;
     for (;;)
     {
-        SEvtDispatch(0x534D5347, hTarget, uMsg, &tParams);
+        SEvtDispatch(0x534D5347, (unsigned int)hTarget, uMsg, &tParams);
         if (uMsg == 0x111)
         {
-            SEvtDispatch(0x534D5348, hTarget, (unsigned short)wParam, &tParams);
+            SEvtDispatch(0x534D5348, (unsigned int)hTarget, (unsigned short)wParam, &tParams);
         }
         else if (uMsg == 0x100)
         {
-            SEvtDispatch(0x534D5349, hTarget, wParam, &tParams);
+            SEvtDispatch(0x534D5349, (unsigned int)hTarget, wParam, &tParams);
         }
         else if (uMsg == 0x101)
         {
-            SEvtDispatch(0x534D534A, hTarget, wParam, &tParams);
+            SEvtDispatch(0x534D534A, (unsigned int)hTarget, wParam, &tParams);
         }
         if (!hTarget || hTarget != gdwGlobal_007792F4)
         {

@@ -46,7 +46,7 @@ void __cdecl StormInitialize()
 }
 
 // 0x0041BEF0
-void* __cdecl StormGetInstance()
+void* __fastcall StormGetInstance()
 {
     return GetModuleHandleA(0);
 }
