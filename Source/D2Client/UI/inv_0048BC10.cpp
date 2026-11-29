@@ -99,7 +99,7 @@ int __cdecl HIREABLES_AreBeltRowsShown(); // 0x004979E0
 
 int __fastcall AUTOMAP_IsCursorOverMiniPanelButton(SMSGHANDLER_PARAMS* pMsg); // 0x00498DC0
 
-void __fastcall TEXT_OpenTextData(D2UnitStrc* pUnit, D2ClientTextDataStrc* pTextData); // 0x0049FF90
+void __fastcall TEXT_OpenTextData(D2UnitStrc* pUnit, D2ItemsTxt* pTextData); // 0x0049FF90
 
 int __fastcall NPCMENU_GetInteractNpcId(int* pUnitId); // 0x004B3230
 
@@ -451,7 +451,6 @@ void __stdcall INV_AppendDefense(D2UnitStrc* pUnit, D2UnitStrc* pItem, Unicode* 
 
 static void INV_AppendBookCharges(Unicode* pText); // 0x004865D0
 
-struct D2ClientTextDataStrc;
 
 struct D2InventoryStrc;
 

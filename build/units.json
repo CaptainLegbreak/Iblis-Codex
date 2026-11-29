@@ -21668,7 +21668,7 @@
     {
      "va": "0x0049FF90",
      "length": 109,
-     "name": "?TEXT_OpenTextData@@YIXPAUD2UnitStrc@@PAUD2ClientTextDataStrc@@@Z"
+     "name": "?TEXT_OpenTextData@@YIXPAUD2UnitStrc@@PAUD2ItemsTxt@@@Z"
     },
     {
      "va": "0x004A0000",

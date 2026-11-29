@@ -882,7 +882,7 @@ extern int gbTextBoxDone; // 0x007BF1BC
 extern int gnTextActive; // 0x007BF1C0
 extern int gbTextBoxShown; // 0x007BF1C8
 extern unsigned short gwTextStringId; // 0x007BF212
-extern D2ClientTextDataStrc* gpTextData; // 0x007BF228
+extern D2ItemsTxt* gpTextData; // 0x007BF228
 extern unsigned long gnStartTick; // 0x007BF22C
 extern int gbTextSound; // 0x007BF230
 extern unsigned char gbTextHoverSet; // 0x007BF23A
@@ -932,7 +932,7 @@ void __stdcall INV_DrawItemSockets(D2UnitStrc* item, D2InventoryGridInfoStrc* gr
 void __stdcall INV_DrawUnitInventory(D2UnitStrc* pUnit); // 0x00483FF0
 void __cdecl INV_SetupPanelButtons(); // 0x00487ED0
 void __stdcall INV_DrawRecipeScroll(); // 0x0048BC10
-void __fastcall TEXT_OpenTextData(D2UnitStrc* pUnit, D2ClientTextDataStrc* pTextData); // 0x0049FF90
+void __fastcall TEXT_OpenTextData(D2UnitStrc* pUnit, D2ItemsTxt* pTextData); // 0x0049FF90
 int __fastcall NPCMENU_HandleTradeClick(D2UnitStrc* pPlayer, D2UnitStrc* pItem, int nMode, int nX, int nY, int nArg, int bCheckTick, int bRepairAll); // 0x004B3870
 extern "C" void __cdecl sub_004B90B0_SendState(); // 0x004B90B0
 extern char gszClientCharName[16]; // 0x007A05C4

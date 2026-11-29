@@ -61,7 +61,6 @@ struct D2CommonChatIgnoreListStrc;
 struct D2TextBoxStrc;
 
 
-struct D2ClientTextDataStrc;
 
 struct D2UnitStrc;
 
@@ -2956,7 +2955,7 @@ void __cdecl TEXT_DispatchTextData()
     if (!gtTextState.pTextData)
         return;
 
-    const int nTag = gtTextState.pTextData->dwTag;
+    const int nTag = gtTextState.pTextData->dwCode;
     if (nTag == 0x20736B62)
     {
         TEXT_OpenTextPanel(0);
@@ -2988,12 +2987,12 @@ extern "C" void __fastcall TEXT_AcceptWordPacket(const PacketWords* packet)
 }
 
 // 0x0049FF90
-void __fastcall TEXT_OpenTextData(D2UnitStrc* pUnit, D2ClientTextDataStrc* pTextData)
+void __fastcall TEXT_OpenTextData(D2UnitStrc* pUnit, D2ItemsTxt* pTextData)
 {
     gtTextState.pTextData = pTextData;
     UI_SetUIVar(0x10, 2, 0);
     GAME_ResetMouseState();
-    if (gtTextState.pTextData->dwTag == 0x20646B62)
+    if (gtTextState.pTextData->dwCode == 0x20646B62)
     {
         gbTextDataOpen = 1;
         MSG_SendDword(0x3E, !pUnit ? -1 : pUnit->dwUnitId);
