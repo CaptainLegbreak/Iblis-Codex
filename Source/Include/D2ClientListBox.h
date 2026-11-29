@@ -51,17 +51,17 @@ public:
     int GetListEntryData(int nIndex);
 
     D2ListBoxLineStrc aLines[0x80];
-    int f_180708;
-    int f_18070C;
+    int nRectX;
+    int nRectY;
     int nRectWidth;
     int nRectHeight;
     int nLineHeight;
-    int f_18071C;
+    int bMouseDown;
     int bTopPressed;
     int bBottomPressed;
     int bRowsPressed;
     int nPressY;
-    int f_180730;
+    int nTopIndex;
     int nCallbackRow;
     int nSelectedIndex;
     int nTextCount;
@@ -69,9 +69,9 @@ public:
     int nArg18;
     unsigned short nEntryCount;
     void (__cdecl* pfnCallback)();
-    int f_18074E;
-    int unk0x180752;
-    int unk0x180756;
+    int nVisibleRows;
+    int nThumbStart;
+    int nThumbEnd;
     D2ListScrollStrc tBar;
     int nScrollStep;
     int nArg10;
