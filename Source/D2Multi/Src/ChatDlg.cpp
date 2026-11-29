@@ -4200,7 +4200,7 @@ int __fastcall CHATDLG_RunChat(D2ConfigStrc* pInfo)
     D2SOUNDFAST_InitWaveSlots();
     D2SOUNDFAST_PreloadWave("data\\global\\sfx\\cursor\\button.wav");
     if (D2SOUND_GetOptionsMusicOption())
-        D2SOUND_10034(1);
+        D2SOUND_SetStreamChannelValue(1);
     gbCheck = gpCharInfo->nStartMode == 4;
     CONTROL_SetEnabled(gapChatDlgControls[CHATINIT_CONTROL_C], gbCheck == 0);
     if (CHATDLG_ConnectRealm())

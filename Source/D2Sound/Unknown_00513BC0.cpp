@@ -707,7 +707,7 @@ void __cdecl D2SOUND_ClearChannelTable()
 }
 
 // 0x005148F0
-void __fastcall D2SOUND_10034(int nValue)
+void __fastcall D2SOUND_SetStreamChannelValue(int nValue)
 {
     if (nValue && !gnChannelValue)
     {

@@ -422,7 +422,7 @@ int __stdcall BUTTON_HandleMouseDown(SMSGHANDLER_PARAMS* pMsg)
         pButton->bIsCallbackPending = 1;
     }
     if (!(pButton->dwButtonFlags & 4))
-        D2SOUND_10039("data\\global\\sfx\\cursor\\button.wav");
+        D2SOUNDFAST_PlayWave("data\\global\\sfx\\cursor\\button.wav");
     if ((pButton->dwButtonFlags & 3) && pButton->field_34)
     {
         D2_ASSERT(gnWinCallbackDepth > 0, 0x221);
