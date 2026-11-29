@@ -45,38 +45,7 @@ extern void* gpListBoxSliderCel; // 0x007C546C
 
 #pragma pack(push, 2)
 
-class UIWidget
-{
-public:
-    virtual ~UIWidget() = 0;
-    virtual void Draw() = 0;
-    virtual int OnMouseWheel(SMSGHANDLER_PARAMS* pMsg) = 0;
-    virtual int OnLButtonDown(SMSGHANDLER_PARAMS* pMsg) = 0;
-    virtual int OnLButtonUp(SMSGHANDLER_PARAMS* pMsg) = 0;
-    virtual int MsgSlot05(SMSGHANDLER_PARAMS* pMsg) = 0;
-    virtual int OnKeyDown(SMSGHANDLER_PARAMS* pMsg) = 0;
-    virtual int MsgSlot07(SMSGHANDLER_PARAMS* pMsg) = 0;
-    virtual int MsgSlot08(SMSGHANDLER_PARAMS* pMsg) = 0;
-    virtual int OnKeyRight(SMSGHANDLER_PARAMS* pMsg) = 0;
-    virtual int OnKeyLeft(SMSGHANDLER_PARAMS* pMsg) = 0;
-    virtual int GetValue() = 0;
-
-    static void* operator new(unsigned int nSize)
-    {
-// build: symbol ?gszNew@* 0x006CC82C
-        return SMemAlloc(nSize, gszNew, -1, 0);
-    }
-
-    static void operator delete(void* pMemory)
-    {
-        if (pMemory)
-        {
-            SMemFree(pMemory, "delete", -1, 0);
-        }
-    }
-
-    int unk0x04;
-};
+#include "D2ClientUiWidget.h"
 
 struct ListBoxView
 {
@@ -127,80 +96,7 @@ inline UIWidget::~UIWidget()
 // build: symbol ??_GListBoxImplementation@@UAEPAXI@Z 0x004BF8C0
 // build: symbol ??_GListBoxWrapper@@UAEPAXI@Z 0x004BED10
 
-
-struct D2ListScrollStrc
-{
-    int nX;
-    int nY;
-    int nRows;
-
-    int DrawRows(D2GfxDataStrc* pContext);
-};
-
-// 0x004BF8C0
-class ListBoxImplementation : public UIWidget
-{
-public:
-    ListBoxImplementation(int nX, int nY, int nWidth, int nHeight, int nArg10, int nArg14, int nArg18,
-        int nCallback, bool bLargeFont);
-
-    virtual ~ListBoxImplementation();
-    virtual void Draw();
-    virtual int OnMouseWheel(SMSGHANDLER_PARAMS* pMsg);
-    virtual int OnLButtonDown(SMSGHANDLER_PARAMS* pMsg);
-    virtual int OnLButtonUp(SMSGHANDLER_PARAMS* pMsg);
-    virtual int MsgSlot05(SMSGHANDLER_PARAMS* pMsg);
-    virtual int OnKeyDown(SMSGHANDLER_PARAMS* pMsg);
-    virtual int MsgSlot07(SMSGHANDLER_PARAMS* pMsg);
-    virtual int MsgSlot08(SMSGHANDLER_PARAMS* pMsg);
-    virtual int OnKeyRight(SMSGHANDLER_PARAMS* pMsg);
-    virtual int OnKeyLeft(SMSGHANDLER_PARAMS* pMsg);
-    virtual int GetValue();
-    virtual void sub_004BE110_UpdateScrollBar();
-    virtual int sub_004BE0A0_GetLineCount();
-    virtual void sub_004BE0B0_Clear();
-    virtual void sub_004BE500_AddLine(const Unicode* wszText0, const Unicode* wszText1, const Unicode* wszText2,
-        const Unicode* wszText3, const Unicode* wszText4, const Unicode* wszText5, int nEntryData, int nColor,
-        int bUseDefault, int nFont);
-
-    void DrawClippedText(const Unicode* wszSource, int nX, int nY, int nColor);
-    int HitTestScrollDown(SMSGHANDLER_PARAMS* pMsg); // 0x004BE770
-    int HitTestScrollTrack(SMSGHANDLER_PARAMS* pMsg); // 0x004BE7C0
-    int HitTestScrollUp(SMSGHANDLER_PARAMS* pMsg);
-    int sub_004BE810_HitTestRect(SMSGHANDLER_PARAMS* pMsg);
-    void sub_004BE8D0_ClampTopToSelection();
-    int ClickScrollTrack(SMSGHANDLER_PARAMS* pMsg); // 0x004BF2F0
-    int sub_004BEA50_HitTestEntry(SMSGHANDLER_PARAMS* pMsg);
-    int GetListEntryData(int nIndex);
-
-    D2ListBoxLineStrc aLines[0x80];
-    int f_180708;
-    int f_18070C;
-    int nRectWidth;
-    int nRectHeight;
-    int nLineHeight;
-    int f_18071C;
-    int bTopPressed;
-    int bBottomPressed;
-    int bRowsPressed;
-    int nPressY;
-    int f_180730;
-    int nCallbackRow;
-    int nSelectedIndex;
-    int nTextCount;
-    int nArg14;
-    int nArg18;
-    unsigned short nEntryCount;
-    void (__cdecl* pfnCallback)();
-    int f_18074E;
-    int unk0x180752;
-    int unk0x180756;
-    D2ListScrollStrc tBar;
-    int nScrollStep;
-    int nArg10;
-    unsigned int nRepeatTicks;
-    int nState;
-};
+#include "D2ClientListBox.h"
 
 // 0x004BED10
 class ListBoxWrapper : public UIWidget
