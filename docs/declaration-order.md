@@ -106,6 +106,11 @@ To find what a function depends on, and the range:
   last include so that nothing else moves, for k from 0 to 63. The equal ones are the range.
 - Repeat until the unit is immune. A function usually depends on more than one name, and the strings it passes
   are the first suspects.
+- When the 63 shifts are clean, add names before each of the unit's includes in turn as well (a real header
+  change moves only what comes after it). A unit is immune when that is clean too.
+- The halving only works while one name is left. With two or more out of place the flips are not in one stretch
+  of positions, and the search can point at a name that does not matter (in inv.cpp it pointed at
+  `gszEmptyAssertText`, which is equal at every count).
 
 `python tools/namecount.py --unpinned` lists every symbol of the table below that a header can still move, and
 exits with status 1 if there is one. `--known` shows each pin and whether its count is still inside its range.
@@ -130,28 +135,37 @@ The Pinned column is what `tools/namecount.py --unpinned` checks. `` `name` N of
 above its unit's includes with N names ahead of it, and its function was measured equal from LO to HI names. A cell
 that starts with "no" marks a function no pin can protect.
 
-| Function | Unit | Depends on | Pinned |
-|---|---|---|---|
-| `UNITSND_GetHitSounds` (0x004CA560) | D2Client/UNIT/UnitSnd.cpp | `gszEmptyAssertText` | `gszEmptyAssertText` 48 of 34-55 |
-| `CHARSEL_Redraw` (0x00439210) | D2Launch/Src/CharSel.cpp | `gszLevelFormat`, `gszEmptyAssertText`, `gszNameTagFormat` | `gszLevelFormat` 26 of 16-33; `gszEmptyAssertText` 43 of 34-58; `gszNameTagFormat` 56 of 51-58 |
-| `INV_DrawItemTooltip` (0x0048DD90) | D2Client/UI/inv_0048DD90.cpp | `gszEmptyAssertText`, `NPCMENU_ClearUnicode` (its prototype) | `gszEmptyAssertText` 17 of 17-33; `NPCMENU_ClearUnicode` 33 of 33-76 |
-| 0x0048BC10 | D2Client/UI/inv_0048BC10.cpp | `gwszRecipeScrollText` | no: it also depends on the count ahead of its own string literals |
-| 0x00488100 | D2Client/UI/inv.cpp | `szFmtD_006D57BC` | |
-| 0x00488B00 | D2Client/UI/inv.cpp | not found yet | |
-| 0x006571A0 | D2Common/DATATBLS/MonsterTbls.cpp | `gszTxtField_mS1`, `sgtDataTables` | no: it also depends on the `sub_00555C90_GetItemTypesTxtRecord` prototype, which D2Common.h declares again after any pin |
-| `DATATBLS_LoadRareSuffix_PrefixTxt` (0x00633F40) | D2Common/DATATBLS/ItemTbls.cpp | `sgtRareItemModsDataTblDesc` | no: it depends on the count ahead of its own string literals; 14 of the 64 counts are equal, so a cast removed from an earlier function in the file can flip it |
-| `DATATBLS_LoadMissilesTxt` (0x00661B20) | D2Common/DATATBLS/MissileTbls.cpp | `gszTxtField_Missile` (the first of its 150 field-name strings) and at least one more name | |
-| 0x0065ADC0, 0x0065B1B0 | D2Common/DATATBLS/TokTbls.cpp | | no: both depend on the count ahead of their own string literals |
-| 0x0061FCF0 | D2Common/DATATBLS/LvlTbls.cpp | `gszEmptyAssertText`, `gaAutomapIndex` | |
-| 0x00594960 | D2Game/Quests/a1q5.cpp | a name declared by the id headers under D2GameFuncs.h, not found yet | |
+| Function | Unit | Depends on | Pinned | Still flips |
+|---|---|---|---|---|
+| `UNITSND_GetHitSounds` (0x004CA560) | D2Client/UNIT/UnitSnd.cpp | `gszEmptyAssertText` | `gszEmptyAssertText` 48 of 34-55 | never |
+| `CHARSEL_Redraw` (0x00439210) | D2Launch/Src/CharSel.cpp | `gszLevelFormat`, `gszEmptyAssertText`, `gszNameTagFormat` | `gszLevelFormat` 26 of 16-33; `gszEmptyAssertText` 43 of 34-58; `gszNameTagFormat` 56 of 51-58 | never |
+| `INV_DrawItemTooltip` (0x0048DD90) | D2Client/UI/inv_0048DD90.cpp | `gszEmptyAssertText`, `NPCMENU_ClearUnicode` (its prototype) | `gszEmptyAssertText` 17 of 17-33; `NPCMENU_ClearUnicode` 33 of 33-76 | never |
+| 0x0048BC10 | D2Client/UI/inv_0048BC10.cpp | `gwszRecipeScrollText` and its own string literals | no: the literals cannot be pinned. `gwszRecipeScrollText` 16 of 0-33 is pinned all the same, because it cuts the flips | at 3 of 63 shifts (36 before the pin) |
+| 0x00488100, 0x00488B00 | D2Client/UI/inv.cpp | `szFmtD_006D57BC` for the first; more than one name each, not all found | | at 10 of 16 shifts probed |
+| 0x006571A0 | D2Common/DATATBLS/MonsterTbls.cpp | `gszTxtField_mS1`, `sgtDataTables`, the `sub_00555C90_GetItemTypesTxtRecord` prototype | no: the prototype is D2Common.h's, and pinning it above the includes did not hold | at 3 of 16 shifts probed |
+| `DATATBLS_LoadRareSuffix_PrefixTxt` (0x00633F40) | D2Common/DATATBLS/ItemTbls.cpp | `sgtRareItemModsDataTblDesc` and its own string literals | no: the literals cannot be pinned. A cast removed from an earlier function in the file can flip it too | at 7 of 9 shifts probed |
+| `DATATBLS_LoadMissilesTxt` (0x00661B20) | D2Common/DATATBLS/MissileTbls.cpp | `gszTxtField_Missile` (the first of its 150 field-name strings) and at least one more name | | at 8 of 9 shifts probed; with the string block above the includes, 3 of 9 |
+| 0x0065ADC0, 0x0065B1B0 | D2Common/DATATBLS/TokTbls.cpp | their own string literals | no: the literals cannot be pinned | at 12 of 16 shifts probed |
+| 0x0061FCF0 | D2Common/DATATBLS/LvlTbls.cpp | `gszEmptyAssertText`, `gaAutomapIndex` and its own string literals | no: the literals cannot be pinned, and pinning the two names made it flip more often | at 22 of 63 shifts |
+| 0x00594960 | D2Game/Quests/a1q5.cpp | more than one name; not found | | at 3 of 63 shifts (2, 17, 18 names added after its id headers) |
+| 0x00571F90 | D2Game/UNIT/SUnitMsg.cpp | the `D2GAME_MERCS_SendStat` prototype | no: the prototype is D2GameFuncs.h's | at 1 of 16 shifts probed |
+| 0x005E0490 | D2Game/Ai/AiThink4.cpp | the `AITHINK_TargetCallback_HighPriest` prototype | no: a prototype a header declares | at 1 of 16 shifts probed |
+
+"Still flips" is the number of header shifts (unused names added after the unit's first include) at which the unit
+came out unequal, out of the shifts tried. "never" was tested at every shift from 1 to 63 and again with names added
+before each of the unit's includes in turn. A header change that adds or removes a multiple of 64 names moves
+nothing in any of these.
 
 ### What cannot be pinned
 
 - **A function that depends on its own string literals or local tables.** Those get their place where the function
   is defined, below every header, so they move with every header change. Pinning the function's other names does
   not make it immune.
-- **A prototype a header declares.** A prototype counts again at every redeclaration, and the last one before the
-  function decides. Pinned above the includes, it is declared again by the header and moves with it. A prototype
-  only the unit declares can be pinned (`NPCMENU_ClearUnicode` above).
+- **A prototype a header declares.** Pinned above the includes it did not hold (measured on MonsterTbls.cpp). A
+  prototype counts again at every redeclaration, so the header's copy, which moves, is the likely reason. A
+  prototype only the unit declares can be pinned (`NPCMENU_ClearUnicode` above).
+- **A function that depends on several names at once, some of them out of reach.** Pinning only the ones in reach
+  can make it flip more often, not less (LvlTbls.cpp) or far less often (inv_0048BC10.cpp). Count the flips over
+  all 63 shifts before and after, and keep the pin only if the count goes down.
 
 For the units of such functions the multiple-of-64 rule is still the only protection.
