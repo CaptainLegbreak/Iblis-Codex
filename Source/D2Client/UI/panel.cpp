@@ -36,9 +36,8 @@ struct D2TextPanelLineStrc;
 
 struct D2TextPanelStrc;
 
-struct D2UiRectStrc;
 
-struct D2UiRecordStrc;
+#include "D2TxtItems.h"
 
 struct D2Block1;
 
@@ -132,9 +131,9 @@ extern "C" void __stdcall BITMANIP_Write(BitStreamContext* stream, unsigned int 
 
 extern "C" __declspec(dllimport) short __stdcall GetKeyState(int nVirtKey); // 0x006CC45C
 
-void __stdcall DATATBLS_GetBeltsTxtRecord(int nIndex, int nRow, D2UiRecordStrc* pRecord); // 0x00660CB0
+void __stdcall DATATBLS_GetBeltsTxtRecord(int nIndex, int nRow, D2BeltsTxt* pRecord); // 0x00660CB0
 
-void __stdcall DATATBLS_GetInvRectFromBeltsTxt(int nIndex, int bHigherRes, D2UiRectStrc* pInvRect, int nBoxId); // 0x00660D10
+void __stdcall DATATBLS_GetInvRectFromBeltsTxt(int nIndex, int bHigherRes, D2InvRectStrc* pInvRect, int nBoxId); // 0x00660D10
 
 
 
@@ -834,13 +833,13 @@ int __fastcall AUTOMAP_IsCursorOverMiniPanelButton(SMSGHANDLER_PARAMS* pMsg)
 {
     const int nX = pMsg->nXpos;
     const int nY = pMsg->nYpos;
-    D2UiRecordStrc tRecord;
+    D2BeltsTxt tRecord;
 // build: symbol ?gnUiRecordIndex@* 0x00722354
     DATATBLS_GetBeltsTxtRecord(gnUiRecordIndex, gnBeltUiRecordRow, &tRecord);
     if (gbUiRecordMode)
     {
-        const D2UiRectStrc* pRect = &tRecord.aRects[tRecord.nBoxes - 4];
-        if (nX >= pRect->nLeft && nX <= tRecord.aRects[3].nRight && nY >= pRect->nTop && nY <= tRecord.aRects[3].nBottom)
+        const D2InvRectStrc* pRect = &tRecord.beltBoxes[tRecord.nBoxes - 4];
+        if (nX >= pRect->nLeft && nX <= tRecord.beltBoxes[3].nRight && nY >= pRect->nTop && nY <= tRecord.beltBoxes[3].nBottom)
         {
             return 1;
         }
@@ -963,7 +962,7 @@ static inline void __stdcall PANEL_DrawBeltBoxFrame(int nBox, int nColor)
     if (nColor == 2)
         return;
 
-    D2UiRectStrc tRect;
+    D2InvRectStrc tRect;
 // build: symbol ?gnUiRecordIndex@* 0x00722354
     DATATBLS_GetInvRectFromBeltsTxt(gnUiRecordIndex, gnBeltUiRecordRow, &tRect, nBox);
     AUTOMAP_DrawFramedBox(tRect.nLeft, tRect.nTop, 0x1D, 0x1D, gabBeltColors[nColor], 0);
@@ -976,7 +975,7 @@ static void __cdecl PANEL_DrawCursorBeltBox(D2InventoryStrc* pInventory)
     if (!pItem || !gnBeltHover)
         return;
 
-    D2UiRecordStrc tRecord;
+    D2BeltsTxt tRecord;
     DATATBLS_GetBeltsTxtRecord(gnUiRecordIndex, gnBeltUiRecordRow, &tRecord);
 // build: symbol ?gnBeltBox@* 0x0072235C
     if (gnBeltBox < 0 || gnBeltBox >= tRecord.nBoxes)
@@ -1407,12 +1406,12 @@ void __cdecl PANEL_DrawBorderFrameRight()
 // 0x004987E0
 static int __stdcall PANEL_GetBeltBoxAt(int nY, int nX)
 {
-    D2UiRecordStrc tRecord;
+    D2BeltsTxt tRecord;
     int nResult = -1;
     DATATBLS_GetBeltsTxtRecord(gnUiRecordIndex, gnBeltUiRecordRow, &tRecord);
     for (int i = 0; i < tRecord.nBoxes; ++i)
     {
-        D2UiRectStrc tRect;
+        D2InvRectStrc tRect;
         DATATBLS_GetInvRectFromBeltsTxt(gnUiRecordIndex, gnBeltUiRecordRow, &tRect, i);
         if (nX >= tRect.nLeft && nX <= tRect.nRight && nY >= tRect.nTop && nY <= tRect.nBottom)
         {
@@ -1501,7 +1500,7 @@ static void PANEL_HoverBeltBox(int nX, D2InventoryStrc* pInventory, int nY)
             return;
         }
 
-        D2UiRectStrc tRect;
+        D2InvRectStrc tRect;
         const int nBoxId = CLIENTS_GetUnitX(pItem);
         DATATBLS_GetInvRectFromBeltsTxt(gnUiRecordIndex, gnBeltUiRecordRow, &tRect, nBoxId);
         gpBeltItemA = pItem;
@@ -1829,7 +1828,7 @@ void __cdecl PANEL_DrawBelt()
         }
     }
 
-    D2UiRecordStrc tRecord;
+    D2BeltsTxt tRecord;
     DATATBLS_GetBeltsTxtRecord(gnUiRecordIndex, gnBeltUiRecordRow, &tRecord);
     for (int nSlot = 0; nSlot < tRecord.nBoxes; ++nSlot)
     {
@@ -1868,7 +1867,7 @@ void __cdecl PANEL_DrawBelt()
             PANEL_DrawBeltBoxFrame(nBox, 0);
         }
 
-        D2UiRectStrc tRect;
+        D2InvRectStrc tRect;
         DATATBLS_GetInvRectFromBeltsTxt(gnUiRecordIndex, gnBeltUiRecordRow, &tRect, nBox);
         GFX_DrawItemCel(pItem, tRect.nLeft, tRect.nTop);
 // build: symbol ?gaBeltKeys@* 0x00722404
