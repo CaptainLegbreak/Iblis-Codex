@@ -304,7 +304,7 @@ enum
 
 
 // 0x0061DB70
-D2LevelsTxt* __stdcall DATATBLS_GetLevelsTxtRecord(int nLevelId)
+inline D2LevelsTxt* __stdcall DATATBLS_GetLevelsTxtRecord(int nLevelId)
 {
     if (nLevelId > 0 && nLevelId < sgptDataTables->nLevelsTxtRecordCount)
     {
@@ -580,7 +580,7 @@ void __fastcall DATATBLS_UnloadLevelTypesTxt()
 }
 
 // 0x0061EAA0
-D2LvlTypesTxt* __stdcall DATATBLS_GetLevelTypesTxtRecord(int nLevelType)
+inline D2LvlTypesTxt* __stdcall DATATBLS_GetLevelTypesTxtRecord(int nLevelType)
 {
     LVL_ASSERT(gpLvlTypesTxt, 593);
     return &gpLvlTypesTxt[nLevelType];

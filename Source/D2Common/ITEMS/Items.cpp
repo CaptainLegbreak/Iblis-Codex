@@ -830,9 +830,8 @@ void __stdcall ITEMS_AssignRareSuffix(D2UnitStrc* pItem, unsigned short nSuffix)
     }
 }
 
-// Kept noinline: ITEMS_CalculateTransactionCost (0x0062EFB0) calls it twice out of line in the image, and inlining it here changes that caller.
 // 0x006280A0
-__declspec(noinline) int __stdcall ITEMS_CheckItemFlag(D2UnitStrc* pItem, unsigned int dwFlag, int nLine, const char* szFile)
+int __stdcall ITEMS_CheckItemFlag(D2UnitStrc* pItem, unsigned int dwFlag, int nLine, const char* szFile)
 {
     if (pItem && pItem->dwUnitType == UNIT_ITEM && pItem->pItemData)
     {
@@ -1320,7 +1319,7 @@ unsigned int __stdcall ITEMS_GetNormalCode(D2UnitStrc* hItem)
 }
 
 // 0x00628830
-static int __fastcall ITEMS_ApplyAffixLevelRequirement(int required, D2MagicAffixTxt* record, D2UnitStrc* player)
+static inline int __fastcall ITEMS_ApplyAffixLevelRequirement(int required, D2MagicAffixTxt* record, D2UnitStrc* player)
 {
     if (!record)
         return required;
@@ -1539,7 +1538,7 @@ int __stdcall ITEMS_ComparePotionTypes(D2UnitStrc* pItem1, D2UnitStrc* pItem2)
     return 0;
 }
 
-static D2SkillsTxt* SKILLS_GetSkillsTxtRecord_Inl(int nSkillId)
+static inline D2SkillsTxt* SKILLS_GetSkillsTxtRecord_Inl(int nSkillId)
 {
     if (nSkillId >= 0 && nSkillId < sgptDataTables->nSkillsTxtRecordCount)
     {
@@ -1923,7 +1922,7 @@ int __stdcall ITEMS_IsMagSetRarUniCrfOrTmp(D2UnitStrc* pItem)
 }
 
 // 0x0062BBD0
-int __stdcall ITEMS_GetStaffMods(D2UnitStrc* pItem)
+inline int __stdcall ITEMS_GetStaffMods(D2UnitStrc* pItem)
 {
     if (pItem && pItem->dwUnitType == UNIT_ITEM)
     {
@@ -1983,7 +1982,7 @@ short __stdcall ITEMS_GetDexBonus(D2UnitStrc* pItem)
 }
 
 // 0x006298E0
-int __stdcall ITEMS_CheckIfSocketableByItemId(int nItemId)
+inline int __stdcall ITEMS_CheckIfSocketableByItemId(int nItemId)
 {
     D2ItemsTxt* pItemsTxtRecord = DATATBLS_GetItemsTxtRecord(nItemId);
     if (!pItemsTxtRecord)
@@ -2021,7 +2020,7 @@ int __stdcall ITEMS_HasDurability(D2UnitStrc* pItem)
 }
 
 // 0x00629990
-unsigned char __stdcall ITEMS_GetAllowedGemSocketsFromItemId(int nItemId)
+inline unsigned char __stdcall ITEMS_GetAllowedGemSocketsFromItemId(int nItemId)
 {
     D2ItemsTxt* pItemsTxtRecord = DATATBLS_GetItemsTxtRecord(nItemId);
     if (!pItemsTxtRecord)
@@ -2644,7 +2643,7 @@ int __stdcall ITEMS_Is1Or2Handed(D2UnitStrc* hPlayer, D2UnitStrc* hItem)
 }
 
 // 0x0062A250
-static unsigned char ITEMS_PackTransformColor(int nTransform, int nColor)
+static inline unsigned char ITEMS_PackTransformColor(int nTransform, int nColor)
 {
     if (nTransform <= 0 || nTransform >= 9 || nColor < 0 || nColor >= 0x15)
     {
@@ -3401,9 +3400,8 @@ static int __stdcall ITEMS_DecodeItemBitstreamCompact(D2UnitStrc* pItem, D2BitBu
     return 1;
 }
 
-// Kept noinline: a static whose callers here pass its arguments in registers (the #368 case).
 // 0x0062AC80
-static __declspec(noinline) void __stdcall ITEMS_ReadStatFromItemBitstream(D2BitBufferStrc* pBuffer, D2StatListStrc* pStatList, D2ItemStatCostTxt* pItemStatCostTxtRecord, int nStatId, unsigned int dwVersion, int n109)
+static void __stdcall ITEMS_ReadStatFromItemBitstream(D2BitBufferStrc* pBuffer, D2StatListStrc* pStatList, D2ItemStatCostTxt* pItemStatCostTxtRecord, int nStatId, unsigned int dwVersion, int n109)
 {
     int nParamBits = (&pItemStatCostTxtRecord->nSaveParamBits)[n109];
     int nSaveBits = (&pItemStatCostTxtRecord->nSaveBits)[n109];
@@ -3539,7 +3537,7 @@ void __stdcall sub_0062BCB0_AddSockets(D2UnitStrc* item, int sockets) {
     }
 }
 
-static void ITEMS_GetDimensionsInl(D2UnitStrc* pItem, unsigned char* pWidth, unsigned char* pHeight)
+static inline void ITEMS_GetDimensionsInl(D2UnitStrc* pItem, unsigned char* pWidth, unsigned char* pHeight)
 {
     *pWidth = 0;
     *pHeight = 0;
@@ -3555,7 +3553,7 @@ static void ITEMS_GetDimensionsInl(D2UnitStrc* pItem, unsigned char* pWidth, uns
     }
 }
 
-static void ITEMS_SetOrRemoveFlagInl(unsigned int* pFlags, unsigned int nFlag, int bSet)
+static inline void ITEMS_SetOrRemoveFlagInl(unsigned int* pFlags, unsigned int nFlag, int bSet)
 {
     if (bSet)
     {
@@ -3567,7 +3565,7 @@ static void ITEMS_SetOrRemoveFlagInl(unsigned int* pFlags, unsigned int nFlag, i
     }
 }
 
-static void ITEMS_SetItemFlagInl(D2UnitStrc* pItem, unsigned int dwFlag, int bSet)
+static inline void ITEMS_SetItemFlagInl(D2UnitStrc* pItem, unsigned int dwFlag, int bSet)
 {
     if (pItem && pItem->dwUnitType == UNIT_ITEM && pItem->pItemData)
     {
@@ -3661,7 +3659,7 @@ int __stdcall ITEMS_GetCompactItemDataFromBitstream(unsigned char* pBitstream, u
     return 1;
 }
 
-static int ITEMS_IsMagSetRarUniCrfOrTmp_Inline(D2UnitStrc* pItem)
+static inline int ITEMS_IsMagSetRarUniCrfOrTmp_Inline(D2UnitStrc* pItem)
 {
     const int nType = pItem ? pItem->dwUnitType : UNIT_INVALID;
     if (nType == 4 && pItem->pItemData)
@@ -3791,9 +3789,8 @@ const D2RunesTxt* __stdcall ITEMS_GetRunesTxtRecordFromItem(D2UnitStrc* pItem)
     return 0;
 }
 
-// Kept noinline: a static whose callers here pass its arguments in registers (the #368 case).
 // 0x0062AF50
-static __declspec(noinline) void __stdcall ITEMS_WriteBitsToBitstream(D2BitBufferStrc* pBuffer, unsigned int nData, int nBits)
+static void __stdcall ITEMS_WriteBitsToBitstream(D2BitBufferStrc* pBuffer, unsigned int nData, int nBits)
 {
     if (nBits != 32)
     {
@@ -7384,9 +7381,8 @@ void __stdcall STATES_ToggleState(D2UnitStrc* pUnit, int nState, int bSet)
     }
 }
 
-// Kept noinline: ITEMS_GetColor (0x0062C100) calls it once out of line in the image, and inlining it here changes that caller.
 // 0x00639DF0
-__declspec(noinline) int __stdcall STATES_CheckState(D2UnitStrc* pUnit, int nState)
+int __stdcall STATES_CheckState(D2UnitStrc* pUnit, int nState)
 {
     if (pUnit)
     {

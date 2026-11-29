@@ -24,7 +24,7 @@ extern const char gPathStepY[4]; // 0x006F2850
 extern const char gPathStepX[4]; // 0x006F2854
 
 // 0x00681490
-static D2DrlgPathNodeStrc* DRLGOUTDOORS_AllocPathNode(D2DrlgPathSearchStrc* pSearch)
+static inline D2DrlgPathNodeStrc* DRLGOUTDOORS_AllocPathNode(D2DrlgPathSearchStrc* pSearch)
 {
     if (pSearch->nNodes == 900)
     {
@@ -57,13 +57,13 @@ static int __stdcall DRLGOUTDOORS_EstimateCost(int nX1, int nY1, int nX2, int nY
 }
 
 // 0x00681510
-static int __stdcall DRLGOUTDOORS_GetStepCost(D2DrlgPathNodeStrc* pNode, int nX, int nY)
+static inline int __stdcall DRLGOUTDOORS_GetStepCost(D2DrlgPathNodeStrc* pNode, int nX, int nY)
 {
     return (pNode->nX == nX || pNode->nY == nY) ? 2 : 3;
 }
 
 // 0x00681540
-static const unsigned char* __stdcall DRLGOUTDOORS_GetTurnTable(unsigned char nDirection, unsigned char nBase)
+static inline const unsigned char* __stdcall DRLGOUTDOORS_GetTurnTable(unsigned char nDirection, unsigned char nBase)
 {
     return gPathTurns[(unsigned char)(nDirection - nBase) & 3];
 }

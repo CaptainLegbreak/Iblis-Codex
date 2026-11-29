@@ -28,7 +28,7 @@ int __fastcall DRLGOUTDOORS_TestGridCellSpawnValid(D2DrlgLevelStrc* pLevel, int 
 void __stdcall DRLGOUTDOORS_SetRoadEnds(D2DrlgLevelStrc* pLevel); // 0x00681000
 
 // 0x006808F0
-static int DRLGOUTDOORS_GetPatternCode(int pFlags[3][3])
+static inline int DRLGOUTDOORS_GetPatternCode(int pFlags[3][3])
 {
     if (!pFlags[1][1])
     {
@@ -55,7 +55,7 @@ static int DRLGOUTDOORS_GetPatternCode(int pFlags[3][3])
 }
 
 // 0x00680950
-static void __stdcall DRLGOUTDOORS_ShiftNeighbours(D2DrlgGridStrc* pGrid, int pFlags[3][3], int nX, int nY)
+static inline void __stdcall DRLGOUTDOORS_ShiftNeighbours(D2DrlgGridStrc* pGrid, int pFlags[3][3], int nX, int nY)
 {
     pFlags[0][0] = pFlags[0][1];
     pFlags[0][1] = pFlags[0][2];

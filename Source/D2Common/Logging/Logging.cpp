@@ -77,13 +77,13 @@ _iobuf* __cdecl LOGGING_GetLogFile()
 }
 
 // 0x00624720
-static _iobuf* LOGGING_OpenLogFile(const char* szFileName)
+static inline _iobuf* LOGGING_OpenLogFile(const char* szFileName)
 {
     return fopen(szFileName, "wt");
 }
 
 // 0x00624730
-static void LOGGING_CloseLogFile(_iobuf* pFile)
+static inline void LOGGING_CloseLogFile(_iobuf* pFile)
 {
     fclose(pFile);
 }
@@ -199,7 +199,7 @@ int __fastcall LOGGING_OpenLog(const char* szFileName)
 }
 
 // 0x00624B20
-void __cdecl LOGGING_CloseLog()
+inline void __cdecl LOGGING_CloseLog()
 {
     if (gpLogFile)
     {

@@ -45,7 +45,7 @@ D2TextHeaderStrc* __stdcall TEXT_AllocTextHeader(D2PoolSystemStrc* pMemPool)
 }
 
 // 0x00661270
-static void TEXT_FreeTextNodes(D2TextHeaderStrc* pTextHeader)
+static inline void TEXT_FreeTextNodes(D2TextHeaderStrc* pTextHeader)
 {
     D2TextNodeStrc* pNode = pTextHeader->pNode;
     while (pNode)
@@ -66,7 +66,7 @@ void __stdcall TEXT_FreeTextHeader(D2TextHeaderStrc* pTextHeader)
 }
 
 // 0x006612F0
-void __stdcall TEXT_AddNodeToTextList(D2TextHeaderStrc* pTextHeader, short nStringId, int nMenu)
+inline void __stdcall TEXT_AddNodeToTextList(D2TextHeaderStrc* pTextHeader, short nStringId, int nMenu)
 {
     D2TextNodeStrc* pNext = pTextHeader->pNode;
     D2TextNodeStrc* pNode = (D2TextNodeStrc*)FOG_AllocPool(pTextHeader->pMemPool, sizeof(D2TextNodeStrc), ".\\Text\\Text.cpp", 90, 0);
