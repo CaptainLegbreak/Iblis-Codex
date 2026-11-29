@@ -1810,7 +1810,7 @@ extern D2CharFieldStrc gaCharFields[18]; // 0x00724928
 
 extern D2HoverBoxStrc gaHoverBoxes[2]; // 0x006DA430
 
-void* __cdecl GAME_GetBuySellButtonCells(); // 0x00454600
+D2CelFileStrc* __cdecl GAME_GetBuySellButtonCells(); // 0x00454600
 
 
 
