@@ -14565,7 +14565,7 @@
     {
      "va": "0x004535F0",
      "length": 69,
-     "name": "?UI_SetSlotClass@@YGXPAUD2SlotOwnerStrc@@GHHH@Z"
+     "name": "?UI_SetSlotClass@@YGXPBUD2PanelHotkeysStrc@@GHHH@Z"
     },
     {
      "va": "0x00453640",
