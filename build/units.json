@@ -24200,7 +24200,7 @@
     {
      "va": "0x004B3380",
      "length": 237,
-     "name": "?NPCMENU_OnNpcWantsInteract@@YIXPAUD2PacketRecord6Strc@@@Z"
+     "name": "?NPCMENU_OnNpcWantsInteract@@YIXPAUD2GSPacketSrv8A@@@Z"
     },
     {
      "va": "0x004B3470",
@@ -24220,7 +24220,7 @@
     {
      "va": "0x004B3510",
      "length": 79,
-     "name": "?NPCMENU_FlagNpcEntries@@YIXPAUD2NpcMonListPacketStrc@@@Z"
+     "name": "?NPCMENU_FlagNpcEntries@@YIXPAUD2GSPacketSrv91@@@Z"
     },
     {
      "va": "0x004B3560",
