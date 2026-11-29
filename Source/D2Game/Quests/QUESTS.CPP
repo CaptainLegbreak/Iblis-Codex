@@ -128,18 +128,7 @@ struct D2QuestChainStrc
 extern D2DataTablesStrc* sgptDataTables; // 0x00744304
 
 
-struct D2QuestInfoStrc
-{
-    D2QuestDataStrc* pLastQuest;
-    int bExecuting;
-    int bPickedSet;
-    D2BitBufferStrc* pQuestFlags;
-    D2QuestTimerStrc* pTimer;
-    unsigned int dwTick;
-    D2SeedStrc pSeed;
-    unsigned char unk0x20;
-    unsigned char unk_21[0x3];
-};
+#include "D2QuestInfo.h"
 
 extern "C" const char gszEmptyAssertText; // 0x006CC837
 
@@ -690,7 +679,7 @@ void __fastcall QUESTS_ParseKill(D2GameStrc* pGame, D2UnitStrc* pDefender, D2Uni
     }
     if (pGame->nGameType == 3 && !pAttacker)
     {
-        D2ClientStrc* pClient = sub_00539070_GetClientList(pGame);
+        D2ClientStrc* pClient = CLIENTS_GetFirstClient(pGame);
         if (pClient)
         {
             pAttacker = CLIENTS_GetPlayerFromClient(pClient, 0);
@@ -1982,7 +1971,7 @@ static inline int QUESTS_GetUnitTypeInline(D2UnitStrc* pUnit)
 // 0x00545760
 void __fastcall QUESTS_TriggerFX(D2GameStrc* pGame, unsigned char nEvent)
 {
-    pGame->pQuestControl->unk0x20 = nEvent;
+    pGame->pQuestControl->nEvent = nEvent;
     SUNIT_IterateUnitsOfType(pGame, 0, 0, QUESTS_FXIterate);
 }
 
@@ -1991,7 +1980,7 @@ int __fastcall QUESTS_FXIterate(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pArg
 {
     D2GSPacketSrv89 packet89;
     packet89.nHeader = 0x89;
-    packet89.nEvent = pGame->pQuestControl->unk0x20;
+    packet89.nEvent = pGame->pQuestControl->nEvent;
     D2BitBufferStrc* pQuestFlags = UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty];
     D2GAME_SendPacket0x28(UnitGetClient(pUnit, gszQuestsSourceFile, 3239), QUEST_FLAGS_PACKET, QUEST_FLAGS_KIND, 0, pQuestFlags, 0);
     D2GAME_PACKETS_SendPacket0x89(UnitGetClient(pUnit, gszQuestsSourceFile, 3342), &packet89);

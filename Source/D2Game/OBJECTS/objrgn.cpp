@@ -360,9 +360,7 @@ extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void); // 0
 extern "C" void _ReadWriteBarrier(void);
 
 
-void __fastcall CLIENTS_GetGuildEmblem(D2ClientStrc*, unsigned char*, unsigned char*, unsigned char*); // 0x00539190
-
-
+void __fastcall CLIENTS_GetGuildEmblem(D2ClientStrc* pClient, unsigned char* pBgColor, unsigned char* pFgColor, unsigned char* pEmblem); // 0x00539190
 extern int gdwGlobal_00882D14; // 0x00882D14
 
 
@@ -523,18 +521,7 @@ enum D2C_MonStatsTxtFlagIndices
 };
 
 
-struct D2QuestInfoStrc
-{
-    D2QuestDataStrc* pLastQuest;
-    int bExecuting;
-    int bPickedSet;
-    D2BitBufferStrc* pQuestFlags;
-    D2QuestTimerStrc* pTimer;
-    unsigned int dwTick;
-    D2SeedStrc pSeed;
-    unsigned char unk0x20;
-    unsigned char unk_21[0x3];
-};
+#include "D2QuestInfo.h"
 
 
 extern "C" const char gszQuestsSourceFile[]; // 0x006E0BE4
@@ -638,13 +625,13 @@ D2ObjectRegionStrc* __fastcall OBJRGN_GetObjectRegionForLevel(D2GameStrc* pGame,
 }
 
 // 0x00546FA0
-__declspec(dllexport) D2ObjectControlStrc* __fastcall OBJRGN_GetObjectControlFromGame(D2GameStrc* pGame, D2ActiveRoomStrc* pRoom)
+D2ObjectControlStrc* __fastcall OBJRGN_GetObjectControlFromGame(D2GameStrc* pGame, D2ActiveRoomStrc* pRoom)
 {
     return pGame->pObjectControl;
 }
 
 // 0x00546FB0
-extern "C" __declspec(dllexport) D2ShrineDataStrc* __fastcall OBJRGN_GetShrineDataFromGame(D2GameStrc* pGame)
+D2ShrineDataStrc* __fastcall OBJRGN_GetShrineDataFromGame(D2GameStrc* pGame)
 {
     return (D2ShrineDataStrc*)pGame->pObjectControl->nShrineCounts;
 }
@@ -1025,7 +1012,7 @@ struct D2MonRegDataStrc;
 
 
 // 0x00547390
-extern "C" __declspec(dllexport) void __fastcall OBJRGN_IncreaseHealingShrineCount(D2GameStrc* pGame, int nLevelId)
+void __fastcall OBJRGN_IncreaseHealingShrineCount(D2GameStrc* pGame, int nLevelId)
 {
     ++pGame->pObjectControl->pObjectRegion[nLevelId]->nHealingShrines;
 }

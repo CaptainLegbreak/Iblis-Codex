@@ -129,3 +129,7 @@ int __stdcall EDITBOX_PlaceMultiLineCaret(SMSGHANDLER_PARAMS* pMsg, int nX, int 
 int __stdcall FONT_GetFontHeight(); // 0x00501A40
 int __stdcall SMACK_DeleteFile(D2WinSmackStrc* pSmack); // 0x00506990
 int __fastcall POPUP_Draw(D2WinControlStrc* pControl); // 0x005087A0
+extern unsigned char gabDarkenPalette[256]; // 0x0081E468
+extern unsigned char gabRedPaletteMap[256]; // 0x0081E568
+extern unsigned char gabLuminancePalette[65536]; // 0x00821B68
+extern unsigned char gabDarkBlendPalette[65536]; // 0x00831B68

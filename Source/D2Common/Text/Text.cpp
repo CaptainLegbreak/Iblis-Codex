@@ -29,7 +29,7 @@ struct D2TextHeaderStrc
 };
 
 void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
-void __fastcall sub_0040B480(D2PoolSystemStrc* pMemPool, void* pMemory, const char* szFile, int nLine, int n0); // 0x0040B480
+int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char* szFile, int nLine, int n0); // 0x0040B480
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);
 extern "C" const char gszEmptyAssertText; // 0x006CC837
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
@@ -51,7 +51,7 @@ static inline void TEXT_FreeTextNodes(D2TextHeaderStrc* pTextHeader)
     while (pNode)
     {
         D2TextNodeStrc* pNext = pNode->pNext;
-        sub_0040B480(pTextHeader->pMemPool, pNode, ".\\Text\\Text.cpp", 60, 0);
+        FOG_FreePool(pTextHeader->pMemPool, pNode, ".\\Text\\Text.cpp", 60, 0);
         pNode = pNext;
     }
 
@@ -62,7 +62,7 @@ static inline void TEXT_FreeTextNodes(D2TextHeaderStrc* pTextHeader)
 void __stdcall TEXT_FreeTextHeader(D2TextHeaderStrc* pTextHeader)
 {
     TEXT_FreeTextNodes(pTextHeader);
-    sub_0040B480(pTextHeader->pMemPool, pTextHeader, ".\\Text\\Text.cpp", 76, 0);
+    FOG_FreePool(pTextHeader->pMemPool, pTextHeader, ".\\Text\\Text.cpp", 76, 0);
 }
 
 // 0x006612F0
@@ -96,7 +96,7 @@ void __stdcall TEXT_RemoveNodeFromTextList(D2TextHeaderStrc* pTextHeader, short 
                 pTextHeader->pNode = pNode->pNext;
             }
 
-            sub_0040B480(pTextHeader->pMemPool, pNode, ".\\Text\\Text.cpp", 123, 0);
+            FOG_FreePool(pTextHeader->pMemPool, pNode, ".\\Text\\Text.cpp", 123, 0);
             --pTextHeader->nCount;
             return;
         }
@@ -318,6 +318,6 @@ void __stdcall TEXT_SortTextNodeListByStringId(D2TextHeaderStrc* pTextHead)
         pNode = pNode->pNext;
     }
 
-    sub_0040B480(pTextHead->pMemPool, pNodeList, ".\\Text\\Text.cpp", 382, 0);
+    FOG_FreePool(pTextHead->pMemPool, pNodeList, ".\\Text\\Text.cpp", 382, 0);
 }
 

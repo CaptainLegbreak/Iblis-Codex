@@ -22,8 +22,6 @@ extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(D2Critical
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void* hHandle, unsigned long dwMilliseconds); // 0x006CC230
 
 
-int __fastcall NET_FreePacketList(D2CriticalSectionStrc* pCriticalSection, D2NetPacketRecStrc** ppPacketList); // 0x0052B8B0
-
 extern D2PacketBufferStrc* gpPacketBuffer; // 0x00882B34
 
 extern D2NetPacketRecStrc* gpSystemPacketList; // 0x00882CDC
@@ -31,10 +29,6 @@ extern D2NetPacketRecStrc* gpSystemPacketList; // 0x00882CDC
 extern D2NetPacketRecStrc* gpGamePacketList; // 0x00882CE4
 
 extern int gbConnectFinished; // 0x00882D00
-
-int __fastcall NET_DequeueFirstPacketFromList(D2CriticalSectionStrc* pCriticalSection, D2NetPacketRecStrc** ppPacketList, unsigned char* pBuffer, unsigned int nBufferSize); // 0x0052B820
-
-int __fastcall SERVER_EnqueueLocalClientPacket(const unsigned char* pBuffer, unsigned short nSize); // 0x0052B690
 
 extern "C" int __stdcall send(unsigned int nSocket, const char* pBuffer, int nLength, int nFlags); // 0x006B017A
 
@@ -52,25 +46,9 @@ extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(D2Crit
 
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
 
-void __fastcall SERVER_SendConnectionInfo(); // 0x0052B780
-
 extern void* ghClientConnectToHostThreadHandle; // 0x00882CE0
 
 extern unsigned long gdwThreadId; // 0x00882B30
-
-int __stdcall FOG_SetServerValue(void* pObject, int nArg1, int nArg2); // 0x006BE390
-
-int __fastcall FOG_AddAddressMask(void* pObject, int nArg1, int nArg2); // 0x006BF610
-
-int __stdcall FOG_ShutdownServer(void* pObject, const unsigned char* pData, int nSize); // 0x006C0170
-
-int __stdcall FOG_PopQueuedMessage(void* pObject, int nMode, int nArg1, int nArg2); // 0x006BEAD0
-
-int __stdcall FOG_GetClientIPString(void* pObject, int nArg1, int nArg2, int nArg3); // 0x006BED90
-
-int __stdcall FOG_GetClientAddress(void* pObject, int nArg1); // 0x006BEE20
-
-int __stdcall FOG_GetClientSocket(void* pObject, int nArg1); // 0x006BEF40
 
 static inline void CLIENT_StartConnectThread(const char* szIpAddress); // 0x0052A730
 
@@ -85,8 +63,6 @@ extern "C" void* __cdecl memmove(void* pDest, const void* pSource, size_t nSize)
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(void); // 0x006CC260
 
 int __fastcall FOG_BuildHuffmanCodes(unsigned char* pData); // 0x0040ADB0
-
-int __fastcall SERVER_GetServerPacketSize(D2PacketBufferStrc* pBuffer, int nBufferSize, int* pSize); // 0x0052B920
 
 extern "C" __declspec(dllimport) void __stdcall OutputDebugStringA(const char* szText); // 0x006CC200
 

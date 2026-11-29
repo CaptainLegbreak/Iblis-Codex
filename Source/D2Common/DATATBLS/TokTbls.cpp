@@ -40,7 +40,7 @@ D2PlrModeDataTbl gPlrModeDataTables;                                            
 
 D2TokRecord* gpArmTypeTxt;                                                                                  // 0x0096D4E8
 
-void __fastcall sub_0040B480(D2PoolSystemStrc* pMemPool, void* pMemory, const char* szFile, int nLine, int n0); // 0x0040B480
+int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char* szFile, int nLine, int n0); // 0x0040B480
 
 #define TOK_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt(&gszEmptyAssertText, sub_00408090(), line); exit(-1); }
 
@@ -172,7 +172,7 @@ void __fastcall DATATBLS_UnloadPlrMode_Type_MonMode_ObjMode_Type_Composit_Armtyp
 {
     if (gPlrModeDataTables.pPlrModeTypeTxt)
     {
-        sub_0040B480(0, gPlrModeDataTables.pPlrModeTypeTxt, ".\\DATATBLS\\TokTbls.cpp", 214, 0);
+        FOG_FreePool(0, gPlrModeDataTables.pPlrModeTypeTxt, ".\\DATATBLS\\TokTbls.cpp", 214, 0);
     }
     gPlrModeDataTables.pPlrModeTypeTxt = 0;
 
@@ -184,7 +184,7 @@ void __fastcall DATATBLS_UnloadPlrMode_Type_MonMode_ObjMode_Type_Composit_Armtyp
 
     if (gObjModeDataTables.pObjModeTypeTxt)
     {
-        sub_0040B480(0, gObjModeDataTables.pObjModeTypeTxt, ".\\DATATBLS\\TokTbls.cpp", 226, 0);
+        FOG_FreePool(0, gObjModeDataTables.pObjModeTypeTxt, ".\\DATATBLS\\TokTbls.cpp", 226, 0);
     }
     gObjModeDataTables.pObjModeTypeTxt = 0;
 

@@ -30,10 +30,6 @@
 
 #define D2_MAX(a,b) ((a) > (b) ? (a) : (b))
 
-struct Obj00648690;
-
-struct Obj006487D0;
-
 union D2SeedStrc;
 
 struct D2PathPointStrc;
@@ -80,9 +76,9 @@ void __stdcall SKILLS_SetParam4(D2SkillStrc* pSkill, int nValue); // 0x00644620
 void __stdcall SKILLS_SetFlags(D2SkillStrc* pSkill, int nFlags); // 0x00644660
 
 
-extern "C" void __stdcall PATH_SetVelocity(Obj00648690* pObj, int nValue, int nUnused3, int nUnused4); // 0x00648690
+void __stdcall PATH_SetVelocity(D2DynamicPathStrc* pDynamicPath, int nVelocity, const char* szFile, int nLine); // 0x00648690
 
-extern "C" unsigned int __stdcall PATH_GetPathPoints(Obj006487D0* pObj, unsigned int** ppOut); // 0x006487D0
+int __stdcall PATH_GetPathPoints(D2DynamicPathStrc* pDynamicPath, D2PathPointStrc** ppPathPoints); // 0x006487D0
 
 void __stdcall PATH_SetMoveTestCollisionMask(D2DynamicPathStrc* pPath, int nMask); // 0x00648CE0
 
@@ -1051,11 +1047,11 @@ int __fastcall SKILLS_SrvSt38_Whirlwind(D2GameStrc* pGame, D2UnitStrc* pUnit, in
             return 0;
         }
 
-        PATH_SetVelocity((Obj00648690*)pPath, SKILLS_GetBaseWalkVelocity(pUnit), (int)".\\SKILLS\\SkillBar.cpp", 985);
+        PATH_SetVelocity(pPath, SKILLS_GetBaseWalkVelocity(pUnit), ".\\SKILLS\\SkillBar.cpp", 985);
         PATH_SetMoveTestCollisionMask(pPath, 0x401);
 
         D2PathPointStrc* ppPathPoints;
-        const int nPathPoints = PATH_GetPathPoints((Obj006487D0*)pPath, (unsigned int**)&ppPathPoints);
+        const int nPathPoints = PATH_GetPathPoints(pPath, &ppPathPoints);
         if (nPathPoints <= 0)
         {
             SUNITMSG_QueueSkillStop(pUnit, nSkillId);
@@ -2174,7 +2170,7 @@ int __fastcall SKILLS_SrvDo078_LeapAttack(D2GameStrc* pGame, D2UnitStrc* pUnit, 
 }
 
 // 0x005DA8B0
-int __fastcall SKILLS_SrvSt65_Throw_LeftHandThrow(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
+int __fastcall SKILLS_SrvSt04_Throw_LeftHandThrow(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
 {
     if (!SKILLS_CanUseWeaponAmmo(pUnit))
     {

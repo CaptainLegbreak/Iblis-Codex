@@ -75,13 +75,7 @@ struct D2NpcTradeStrc
     unsigned int dwTick;
 };
 
-struct D2NpcControlStrc
-{
-    int nArraySize;
-    D2NpcRecordStrc* pFirstRecord;
-    D2SeedStrc pSeed;
-    int nNpcCount;
-};
+#include "D2NpcControl.h"
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(); // 0x006CC260
 
@@ -92,7 +86,7 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(); // 0x00
 D2UnitStrc* __fastcall SUNIT_GetServerUnit(D2GameStrc* ptGame, int nUnitType, int nUnitGUID); // 0x00552F60
 
 
-extern "C" D2MonsterInteractStrc* __fastcall MONSTER_GetMonInteract(D2UnitStrc* pUnit); // 0x00535E80
+D2MonsterInteractStrc* __fastcall MONSTER_GetMonInteract(D2UnitStrc* pUnit); // 0x00535E80
 
 
 char __stdcall ITEMS_GetInventoryPage(D2UnitStrc* pItem); // 0x00628250
@@ -251,7 +245,7 @@ void __fastcall SUNITPROXY_InitializeNpcControl(D2GameStrc* pGame)
             pNpc->bTrader = gaNpcConfig[nConfig].bTrader;
             pNpc->bRepair = 0;
             pNpc->bVendor = 0;
-            pNpc->bForceVendor = gaNpcConfig[nConfig].unknown06;
+            pNpc->bForceVendor = gaNpcConfig[nConfig].bForceVendor;
             pNpc->bRefreshInventory = 0;
             if (pNpc->bTrader == 1)
             {

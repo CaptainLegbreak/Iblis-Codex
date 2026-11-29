@@ -66,8 +66,6 @@ struct D2ModeChangeStrc;
 
 struct D2MonModeCallbackTableStrc;
 
-struct D2Field14Strc;
-
 struct D2MonStats2Txt;
 
 struct D2MonModeInfoTableStrc;
@@ -102,12 +100,6 @@ extern const D2MonModeCallbackTableStrc gShadowMasterWarrior_Skill4_Callbacks; /
 
 int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char* szFile, int nLine, int n0); // 0x0040B480
 
-
-struct D2Field14Strc
-{
-    char unk0x00[0x14];
-    int nField14;
-};
 
 extern "C" const char gszEmptyAssertText; // 0x006CC837
 
@@ -256,7 +248,7 @@ void __fastcall MONSTERMODE_TryDropTreasure(D2GameStrc*, D2ModeChangeStrc*, int)
 
 void __fastcall MONSTERREGION_RecordMonsterKill(D2MonsterRegionStrc** ppMonsterRegion, D2UnitStrc* pUnit); // 0x00547E50
 
-void __stdcall DUNGEON_SaveKilledUnitGUID(D2ActiveRoomStrc*, int); // 0x0061AFA0
+void __stdcall DUNGEON_SaveKilledUnitGUID(D2ActiveRoomStrc* pRoom, int nUnitGUID); // 0x0061AFA0
 
 
 
@@ -400,9 +392,9 @@ struct D2GameStrc;
 struct D2UnitStrc;
 
 // 0x005A6250
-int* __fastcall MONSTERMODE_GetTargetTimerPtr(D2Field14Strc* pRecord)
+int* __fastcall MONSTERMODE_GetTargetTimerPtr(D2AiParamStrc* pAiParam)
 {
-    return &pRecord->nField14;
+    return &pAiParam->nTargetTimer;
 }
 
 #define AIPARAM_MAX_STEPS 77
@@ -1105,27 +1097,17 @@ void __fastcall D2GAME_MONSTERMODE_ResetVelocityParams(D2UnitStrc* pUnit)
 
 
 // 0x005A6220
-int __fastcall sub_005A6220_GetField10(FieldStrc_005A6220* pObject)
+int __fastcall MONSTERMODE_GetVelocityPercent(D2AiParamStrc* pAiParam)
 {
-    return pObject->unk0x10;
+    return pAiParam->nVelocityPercent;
 }
 
-struct D2UnkFieldsStrc;
-
-struct D2UnkFieldsStrc
-{
-    char pad0x00[0x18];
-    int nUnk0x18;
-    int nUnk0x1C;
-    unsigned char nUnk0x20;
-};
-
 // 0x005A6230
-void __fastcall MONSTERMODE_GetVelocityParams(D2UnkFieldsStrc* pFields, int* pUnk0x18, int* pUnk0x1C, unsigned char* pUnk0x20)
+void __fastcall MONSTERMODE_GetVelocityParams(D2AiParamStrc* pAiParam, int* pPathTypeOverride, int* pVelocityPercentOverride, unsigned char* pNewDistOverride)
 {
-    *pUnk0x18 = pFields->nUnk0x18;
-    *pUnk0x1C = pFields->nUnk0x1C;
-    *pUnk0x20 = pFields->nUnk0x20;
+    *pPathTypeOverride = pAiParam->nPathTypeOverride;
+    *pVelocityPercentOverride = pAiParam->nVelocityPercentOverride;
+    *pNewDistOverride = pAiParam->nNewDistOverride;
 }
 
 static inline int HasCorpseExplosion(D2MonStatsTxt* pRecord)

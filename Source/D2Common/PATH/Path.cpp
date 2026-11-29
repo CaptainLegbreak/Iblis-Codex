@@ -241,7 +241,7 @@ inline unsigned int PATH_InlineGetUnitY(D2UnitStrc* pUnit)
     return pUnit->pDynamicPath ? PATH_GetYPosition(pUnit->pDynamicPath) : 0;
 }
 
-void __fastcall sub_0040B480(D2PoolSystemStrc* pMemPool, void* pMemory, const char* szFile, int nLine, int n0); // 0x0040B480
+int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char* szFile, int nLine, int n0); // 0x0040B480
 
 
 
@@ -636,7 +636,7 @@ inline int UNIT_HasFlagEx(D2UnitStrc* pUnit, unsigned int nFlag)
 // 0x00648460
 void __stdcall PATH_FreeDynamicPath(D2PoolSystemStrc* pMemPool, D2DynamicPathStrc* pDynamicPath)
 {
-    sub_0040B480(pMemPool, pDynamicPath, ".\\PATH\\Path.cpp", 985, 0);
+    FOG_FreePool(pMemPool, pDynamicPath, ".\\PATH\\Path.cpp", 985, 0);
 }
 
 // 0x00648480
@@ -1977,7 +1977,7 @@ void __stdcall PATH_SetUnitAliveCollision(D2UnitStrc* pUnit, int bSkip)
 }
 
 // 0x006492A0
-extern "C" __declspec(dllexport) int __stdcall PATH_ComputeSquaredDistance(int nX1, int nY1, int nX2, int nY2) {
+int __stdcall PATH_ComputeSquaredDistance(int nX1, int nY1, int nX2, int nY2) {
     int nDX = nX2 - nX1;
     int nDY = nY2 - nY1;
     return nDX * nDX + nDY * nDY;

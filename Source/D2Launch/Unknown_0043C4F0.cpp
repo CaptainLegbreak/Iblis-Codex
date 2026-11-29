@@ -9,9 +9,6 @@
 #include "D2Unicode.h"
 #include "D2LaunchRequest.h"
 
-int __fastcall MAINMENUS_ReadPaletteFiles(const char* szFile1, const char* szFile2);                          // 0x0042F2E0
-extern "C" void __cdecl MAINMENUS_ConfigureLanguageLayout(); // 0x00432EF0
-
 // build: symbol ?MAINMENUS_ShowConnectingPopup@* 0x0042F6E0
 // build: symbol ?gszOldPassword@* 0x00779550
 

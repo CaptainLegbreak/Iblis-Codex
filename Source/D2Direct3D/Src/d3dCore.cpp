@@ -321,7 +321,7 @@ extern unsigned long gnWidth; // 0x007C9138
 
 extern unsigned long gnHeight; // 0x007C913C
 
-extern void* ghWindow; // 0x007C9140
+extern void* ghRenderWindow; // 0x007C9140
 
 extern int gbRenderPaused; // 0x007C9144
 
@@ -2126,7 +2126,7 @@ static int D3DCORE_InitFullscreen(void* window,int mode)
     if(gbVideoUp) { FOG_DisplayHalt("",sub_00408090(),0x50F); exit(-1); }
     long error;
     const char* msg;
-    ghWindow=window;
+    ghRenderWindow=window;
     if(mode==0) { gnWidth=640; gnHeight=480; } else { gnWidth=800; gnHeight=600; }
     switch(mode) { case 0: case 2: gnModeFlag=1; break; default: gnModeFlag=0; break; }
     DD_CHECK(gpDraw->SetCooperativeLevel(window,0x411),"SetCooperativeLevel failed!");
@@ -2190,7 +2190,7 @@ static int D3DCORE_InitFullscreen(void* window,int mode)
 D3DFail:
     D3DCORE_ShowD3DError(msg,error);
 Fail:
-    D3DCORE_ReleaseResources(); ghWindow=0; return 0;
+    D3DCORE_ReleaseResources(); ghRenderWindow=0; return 0;
 }
 
 // 0x006B5520
@@ -2318,7 +2318,7 @@ int __fastcall D3DCORE_ChangeRes(void* window,int mode)
         return 1;
 
     D3DCORE_ReleaseResources();
-    ghWindow = 0;
+    ghRenderWindow = 0;
     if (!D3DCORE_InitFullscreen(window, mode))
         return 0;
 

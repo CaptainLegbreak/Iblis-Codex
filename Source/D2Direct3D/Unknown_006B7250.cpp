@@ -49,7 +49,7 @@ extern void* gapFontGlyphA_00971150[]; // 0x00971150
 extern D2D3DTextureStrc* gapFontGlyphB_009712D0[]; // 0x009712D0
 void __fastcall D3DCORE_LogDDrawError(const char* szWhere, int hResult); // 0x006B20E0
 int __fastcall D3DCORE_CreateMemoryTexture(D2DDSurfaceStrc** ppSurface, D2D3DTextureStrc** ppTexture, int nWidth, int nHeight); // 0x006B3730
-int __fastcall sub_006B58A0_CreateGlyphTexture(void** ppGlyphA, D2D3DTextureStrc** ppGlyphB, int nWidth, int nHeight); // 0x006B58A0
+int __fastcall D3DCORE_CreateDeviceTexture(void** ppGlyphA, D2D3DTextureStrc** ppGlyphB, int nWidth, int nHeight); // 0x006B58A0
 void __fastcall D3DCORE_CopySurface(void* pGlyphA, D2DDSurfaceStrc* pSurface, int nHeight); // 0x006B38A0
 
 void __cdecl D3D_CreateFontTextures(); // 0x006B72A0
@@ -156,7 +156,7 @@ void __cdecl D3D_CreateFontTextures()
             D3DCORE_LogDDrawError("Failed to unlock memory surface", hResult);
         }
 
-        D2_ASSERT(sub_006B58A0_CreateGlyphTexture(&gapFontGlyphA_00971150[nChar - ' '], &gapFontGlyphB_009712D0[nChar - ' '], 8, 16), 0xBF);
+        D2_ASSERT(D3DCORE_CreateDeviceTexture(&gapFontGlyphA_00971150[nChar - ' '], &gapFontGlyphB_009712D0[nChar - ' '], 8, 16), 0xBF);
         if (gdwRenderFlags & gdwBitMasks[10])
         {
             D3DCORE_CopySurface(gapFontGlyphA_00971150[nChar - ' '], pSurface, 16);
@@ -397,8 +397,8 @@ void __fastcall D3D_DrawBoxAlpha(int left, int top, int right, int bottom, unsig
     right = ClampCoordinate(right, gnWidth_007C9138);
     if (left == right)
         return;
-    top = ClampCoordinate(top, gnHeight_007C913C);
-    bottom = ClampCoordinate(bottom, gnHeight_007C913C);
+    top = ClampCoordinate(top, gnRenderHeight);
+    bottom = ClampCoordinate(bottom, gnRenderHeight);
     if (bottom == top)
         return;
     if (bottom <= top)
@@ -519,8 +519,8 @@ void __fastcall D3D_UtilRect(D2RectStrc* rect,int color) {
     int left=MIN(MAX(rect->nLeft,0),gnWidth_007C9138-1);
     int right=MIN(MAX(rect->nRight,0),gnWidth_007C9138-1);
     if (left==right) return;
-    int top=MIN(MAX(rect->nTop,0),gnHeight_007C913C-1);
-    int bottom=MIN(MAX(rect->nBottom,0),gnHeight_007C913C-1);
+    int top=MIN(MAX(rect->nTop,0),gnRenderHeight-1);
+    int bottom=MIN(MAX(rect->nBottom,0),gnRenderHeight-1);
     if (top==bottom) return;
     ASSERT(bottom>top,252);
     D3D_DrawLine(left,top,right,top,color,255);
@@ -561,6 +561,6 @@ void __fastcall D3D_ClearScreen(int){
     tRect.x1 = 0;
     tRect.y1 = 0;
     tRect.x2 = gnWidth_007C9138;
-    tRect.y2 = gnHeight_007C913C;
+    tRect.y2 = gnRenderHeight;
     gpViewport->lpVtbl->Clear(gpViewport, 1, &tRect, 1, 0xFF000000, 0.0f, 0);
 }

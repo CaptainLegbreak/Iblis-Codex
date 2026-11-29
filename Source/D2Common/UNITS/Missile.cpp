@@ -28,7 +28,7 @@ extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);    
 
 void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0);    // 0x0040B430
 
-void __fastcall sub_0040B480(D2PoolSystemStrc* pMemPool, void* pMemory, const char* szFile, int nLine, int n0); // 0x0040B480
+int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char* szFile, int nLine, int n0); // 0x0040B480
 
 extern unsigned int gdwBitMasks[]; // 0x006CE268
 
@@ -130,7 +130,7 @@ void __stdcall MISSILE_FreeMissileData(D2UnitStrc* pMissile)
 {
     if (pMissile && pMissile->dwUnitType == UNIT_MISSILE && pMissile->pMissileData)
     {
-        sub_0040B480(pMissile->pMemoryPool, pMissile->pMissileData, ".\\UNITS\\Missile.cpp", 62, 0);
+        FOG_FreePool(pMissile->pMemoryPool, pMissile->pMissileData, ".\\UNITS\\Missile.cpp", 62, 0);
         pMissile->pMissileData = 0;
     }
 }

@@ -137,19 +137,19 @@ struct D2DataTablesStrc
     unsigned int* fStateMasks[40]; // 0xCC
     short* pProgressiveStates; // 0x16C
     short nProgressiveStates; // 0x170
-    unsigned char unk0x172[0x2]; // 0x172
+    unsigned char pad0x172[2]; // 0x172
     short* pCurseStates; // 0x174
     short nCurseStates; // 0x178
-    unsigned char unk0x17A[0x2]; // 0x17A
+    unsigned char pad0x17A[2]; // 0x17A
     short* pTransformStates; // 0x17C
     short nTransformStates; // 0x180
-    unsigned char unk0x182[0x2]; // 0x182
+    unsigned char pad0x182[2]; // 0x182
     short* pActionStates; // 0x184
     short nActionStates; // 0x188
-    unsigned char unk0x18A[0x2]; // 0x18A
+    unsigned char pad0x18A[2]; // 0x18A
     short* pColourStates; // 0x18C
     short nColourStates; // 0x190
-    unsigned char unk0x192[0x2]; // 0x192
+    unsigned char pad0x192[2]; // 0x192
     void* pSoundsTxtCodes; // 0x194
     D2TxtLinkStrc* pSoundsLinker; // 0x198
     int nSoundsTxtCodes; // 0x19C

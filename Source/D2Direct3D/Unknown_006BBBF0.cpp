@@ -20,11 +20,11 @@ extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(D2CriticalS
 extern "C" __declspec(dllimport) void __stdcall BinkNextFrame(D2BinkStrc* pBink); // 0x006CC5BC
 extern "C" __declspec(dllimport) int __stdcall BinkCopyToBuffer(D2BinkStrc* pBink, void* pDest, int nDestPitch, unsigned int nDestHeight, unsigned int nDestX, unsigned int nDestY, unsigned int nFlags); // 0x006CC5C0
 extern "C" __declspec(dllimport) int __stdcall BinkDoFrame(D2BinkStrc* pBink); // 0x006CC5C4
-extern D2DDSurfaceStrc* gpSurface_00970E68; // 0x00970E68
+extern D2DDSurfaceStrc* gpPrimarySurface; // 0x00970E68
 extern unsigned int gnBinkX; // 0x00989C0C
 extern D2BinkStrc* gpBink; // 0x00989C10
 extern int gbBinkDone; // 0x00989C1C
-extern int gbSurfaceActive_007C9140; // 0x007C9140
+extern int ghRenderWindow; // 0x007C9140
 
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* hObject); // 0x006CC134
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds); // 0x006CC258
@@ -50,16 +50,16 @@ unsigned int gnBinkFlags; // 0x00989C18
 // 0x006BBBF0
 void __cdecl D3D_RenderVideoFrame()
 {
-    if (!gbSurfaceActive_007C9140)
+    if (!ghRenderWindow)
         return;
     D2DDSurfaceDesc2Strc ddsd = { sizeof(D2DDSurfaceDesc2Strc) };
     BinkDoFrame(gpBink);
     D2_ASSERT(gpRenderCriticalSection, 0x3D);
     EnterCriticalSection(gpRenderCriticalSection);
-    if (gpSurface_00970E68->lpVtbl->Lock(gpSurface_00970E68, 0, &ddsd, 0x21, 0) == 0)
+    if (gpPrimarySurface->lpVtbl->Lock(gpPrimarySurface, 0, &ddsd, 0x21, 0) == 0)
     {
         BinkCopyToBuffer(gpBink, ddsd.lpSurface, ddsd.lPitch, gpBink->nHeight, gnBinkX, gnBinkY, gnBinkFlags);
-        gpSurface_00970E68->lpVtbl->Unlock(gpSurface_00970E68, 0);
+        gpPrimarySurface->lpVtbl->Unlock(gpPrimarySurface, 0);
     }
     LeaveCriticalSection(gpRenderCriticalSection);
     if (gpBink->nFrameNum == gpBink->nFrames)
@@ -95,7 +95,7 @@ void __fastcall sub_006BBCE0_Run(const char* szFile, int nMode, void (__cdecl* p
         return;
     }
 
-    gnBinkFlags = BinkDDSurfaceType(gpSurface_00970E68);
+    gnBinkFlags = BinkDDSurfaceType(gpPrimarySurface);
     BinkSetSoundSystem(BinkOpenDirectSound, 0);
     int nScope = 4;
     if (FOG_UseDirect())

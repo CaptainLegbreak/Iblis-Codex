@@ -162,8 +162,8 @@ struct D2NpcConfigStrc
     int nClassId; // 0x00
     unsigned char bTrader; // 0x04
     unsigned char nAct; // 0x05
-    unsigned char unknown06; // 0x06
-    unsigned char unknown07; // 0x07
+    unsigned char bForceVendor; // 0x06
+    unsigned char pad0x07; // 0x07
 };
 
 struct D2NpcConfigTableStrc

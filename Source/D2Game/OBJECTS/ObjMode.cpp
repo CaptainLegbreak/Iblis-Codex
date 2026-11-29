@@ -61,10 +61,6 @@ struct D2ObjectDataStrc;
 
 struct D2DrlgCoordsStrc;
 
-struct D2ContextDataStrc;
-
-struct D2ContextStrc;
-
 struct D2MonStats2Txt;
 
 
@@ -154,19 +150,7 @@ int __stdcall UNITS_GetUnitSizeY(D2UnitStrc* pUnit); // 0x006205A0
 D2ActiveRoomStrc* __fastcall D2GAME_GetFreeSpaceEx(D2ActiveRoomStrc* pRoom, D2CoordStrc* pCoords, D2CoordStrc* pReturnCoords, int nUnitSize, unsigned char bAllowNeighborRooms); // 0x00555DA0
 
 
-struct D2ContextDataStrc
-{
-    unsigned char padding[16];
-    unsigned int state;
-};
-
-struct D2ContextStrc
-{
-    int unknown;
-    D2ContextDataStrc* data;
-};
-
-int __fastcall sub_00581F60_HandleState(D2ContextStrc* context, void* argument); // 0x00581F60
+int __fastcall sub_00581F60_HandleState(D2ObjOperateFnStrc* pOp, int nOperate); // 0x00581F60
 
 int __stdcall MONSTERS_IsDead(D2UnitStrc* pMonster); // 0x0063EA40
 
@@ -175,7 +159,7 @@ int __fastcall MONSTERUNIQUE_TestMonModeFlag(int nMonsterId, int nMode); // 0x00
 
 D2MonStats2Txt* __fastcall UNITS_GetMonStats2TxtRecordFromMonsterId(int nMonsterId); // 0x00451FE0
 
-extern "C" D2MonStatsTxt* __fastcall MONSTER_GetMonStatsTxtFromUnit(D2UnitStrc* pUnit); // 0x0055B7E0
+D2MonStatsTxt* __fastcall MONSTER_GetMonStatsTxtFromUnit(D2UnitStrc* pUnit); // 0x0055B7E0
 
 int __stdcall MONSTERS_IsBoss(D2MonStatsTxt* pMonStatsTxtRecord, D2UnitStrc* pMonster); // 0x0063E9F0
 
@@ -347,8 +331,7 @@ void __fastcall sub_0053D960_SendPacket0x63(D2ClientStrc* pClient, D2GSPacketSrv
 void __fastcall QUESTS_HellPortalActChange(D2GameStrc* pGame, D2UnitStrc* pPlayer, int nLevelId, D2UnitStrc* pObject); // 0x00546AC0
 
 
-extern "C" int __stdcall SUNIT_GetInteractInfo(D2UnitStrc* pUnit, int* pUnitType, int* pUnitGUID);                     // 0x00554100
-
+int __stdcall SUNIT_GetInteractInfo(D2UnitStrc* pUnit, int* pUnitType, int* pUnitGUID);                     // 0x00554100
 int __fastcall ITEMS_GetHealthPotionDropCode(D2UnitStrc* pUnit); // 0x00558450
 
 int __fastcall ITEMS_GetManaPotionDropCode(D2UnitStrc* pUnit); // 0x005584C0
@@ -1806,13 +1789,13 @@ int __fastcall OBJECTS_OperateFunction61_HarrogathMainGate(D2ObjOperateFnStrc* p
 }
 
 // 0x00582180
-int __fastcall OBJECTS_OperateFunction50_Stair(D2ContextStrc* context, void* argument)
+int __fastcall OBJECTS_OperateFunction50_Stair(D2ObjOperateFnStrc* pOp, int nOperate)
 {
-    if (context->data)
+    if (pOp->hObject)
     {
-        unsigned int state = context->data->state;
-        if ((short)state && (short)state == 2)
-            return sub_00581F60_HandleState(context, argument);
+        unsigned int nMode = pOp->hObject->dwAnimMode;
+        if ((short)nMode && (short)nMode == 2)
+            return sub_00581F60_HandleState(pOp, nOperate);
     }
     return 0;
 }

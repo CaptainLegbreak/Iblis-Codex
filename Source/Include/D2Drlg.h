@@ -212,8 +212,7 @@ struct D2DrlgStrc
     D2PoolSystemStrc* pMempool; // 0x478
     D2DrlgLevelStrc* pLevel; // 0x47C
     unsigned char nAct; // 0x480
-    unsigned char pad0x481; // 0x481
-    unsigned short pad0x482; // 0x482
+    unsigned char pad0x481[3]; // 0x481
     int nBossTombLevel; // 0x484
     void (__stdcall* pfTownAutomap)(int, int, int, int); // 0x488
 };
@@ -225,7 +224,8 @@ struct D2ActiveRoomStrc
     D2DrlgRoomTilesStrc* pRoomTiles; // 0x08
     int nTileCount; // 0x0C
     D2DrlgRoomStrc* pDrlgRoom; // 0x10
-    int nCurrentDeathIndex; // 0x14
+    unsigned char nCurrentDeathIndex; // 0x14
+    unsigned char pad0x15[3]; // 0x15
     D2DrlgDeleteStrc* pDrlgDelete; // 0x18
     D2UnitStrc* pUnitUpdate; // 0x1C
     D2RoomCollisionGridStrc* pCollisionGrid; // 0x20

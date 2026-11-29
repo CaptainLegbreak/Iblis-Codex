@@ -596,8 +596,8 @@ unsigned short __fastcall ITEMS_RollMagicAffixes(D2UnitStrc* pItem, int bRequire
     return ITEMS_RollMagicAffixesOld(pItem, bRequireSpawnableAffix, bForceAffixRoll, bAssignProperties, bPrefix, nPreferredAffixIndex);
 }
 
-// build: symbol ?ITEMS_RollMagicAffixes@@YIFPAUD2UnitStrc@@HHHHHH@Z 0x005C1940
-short __fastcall ITEMS_RollMagicAffixes(D2UnitStrc* pItem, int bRequireSpawnableAffix, int bForceAffixRoll, int bAssignProperties, int bPrefixes, int nPreferredAffixIndex, int nAutoMagicGroup)
+// 0x005C1940
+short __fastcall ITEMS_RollMagicAffixesWithGroup(D2UnitStrc* pItem, int bRequireSpawnableAffix, int bForceAffixRoll, int bAssignProperties, int bPrefixes, int nPreferredAffixIndex, int nAutoMagicGroup)
 {
     if (ITEMS_GetItemFormat(pItem) >= 1u)
     {

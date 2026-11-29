@@ -352,7 +352,7 @@ struct SwapEntry;
 D2SkillsTxt* __fastcall SCMD_GetSkillsTxtRecord(int); // 0x0045C4B0
 
 
-extern "C" D2MonStatsTxt* __fastcall MONSTER_GetMonStatsTxtFromUnit(D2UnitStrc*); // 0x0055B7E0
+D2MonStatsTxt* __fastcall MONSTER_GetMonStatsTxtFromUnit(D2UnitStrc* pUnit); // 0x0055B7E0
 
 void __fastcall SKILLS_UpdatePetLimitForSkill(D2GameStrc*, D2UnitStrc*, int); // 0x0056BD90
 
@@ -427,9 +427,7 @@ int __stdcall INVENTORY_IsItemBodyLocFree(D2InventoryStrc*, D2UnitStrc*, int, in
 
 int __stdcall INVENTORY_PlaceItemAtFreePosition(D2InventoryStrc*, D2UnitStrc*, int, int, int, const char*, int); // 0x0063B950
 
-unsigned char __fastcall CLIENTS_GetWeaponSwitch(D2ClientStrc*); // 0x00539220
-
-
+unsigned char __fastcall CLIENTS_GetWeaponSwitch(D2ClientStrc* pClient); // 0x00539220
 void __fastcall SUNITMSG_QueueSkillSelection(D2UnitStrc* pUnit, int bLeftSkill, short nSkillId, int nOwnerGUID); // 0x00571C60
 
 void __stdcall UNITS_InitSwitchRightSkill(D2UnitStrc*); // 0x00622F80
@@ -4911,7 +4909,7 @@ int __fastcall ITEMMODE_SwapWeaponSets(D2GameStrc* ptGame, D2UnitStrc* hUnit, in
     D2SkillStrc* rightSkill = SKILLS_GetSkillById(hUnit, rightId, rightOwner);
     D2ClientStrc* hClient = UnitGetClient(hUnit, ".\\ITEMS\\ItemMode.cpp", 0xE93);
     D2_ASSERT(hClient, 0xE94);
-    sub_00539230_SetWeaponSwitch(hClient, !CLIENTS_GetWeaponSwitch(hClient));
+    CLIENTS_SetWeaponSwitch(hClient, !CLIENTS_GetWeaponSwitch(hClient));
     D2GAME_PACKETS_SendPacket0x97(UnitGetClient(hUnit, ".\\ITEMS\\ItemMode.cpp", 0xE98));
     if (SkillUsable(hUnit, leftSkill)) {
         D2GAME_AssignSkill(hUnit, 1, leftId, leftOwner);
