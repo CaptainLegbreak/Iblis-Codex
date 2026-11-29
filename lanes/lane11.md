@@ -6,6 +6,8 @@ Lane 11's part of COORDINATOR "LANES 1 AND 11: NEW CHATS": (a) different_identif
 
 ### Ready
 
+- **lane11/diffid-d2win 66acf29e1, on main #522** (SHARED BACKLOG item 2, D2Win). The placeholder spellings in seven D2Win files' declarations and uses, and in D2Win.h, take their definitions' names. tools/namecount.py --diff origin/main: no unit moves. They are renamed in place, no declaration dropped. Rows and results: lanes/names/diffid-d2win.tsv. Link debt (fresh compile, main #522 -> branch): 12,960 -> 12,938; D2Win different_identifier 161 -> 135, type_disagreement +4; no module rose. Audit guard: no count rose. Full build: VERIFIED tree 101ccea6bc4b77b1d33bcb03caf8704e8de8a331, Game.exe identical, 14,927 / 14,927 placed, borrowed code 0, borrowed data 256 B (main's), 0 not all equal.
+
 - **lane11/diffid-d2game-2 53182f950, on main #521** (SHARED BACKLOG item 2, D2Game: lane 11's folders under the 16:25 split; replaces diffid-d2game). The placeholder spellings in AiBaal.cpp's, AiThink4.cpp's, Missiles.cpp's, Unknown_005FD470.cpp's and Unknown_005FD850.cpp's own declarations and uses take their definitions' names. They are renamed in place, no header and no declaration dropped. Lane 5's folders and claimed files are left out. Rows and results: lanes/names/diffid-d2game-2.tsv. Link debt (fresh compile, main #521 -> branch): 13,044 -> 13,027; D2Game different_identifier 668 -> 643, type_disagreement +8; no module rose. Audit guard: no count rose. Full build: VERIFIED tree ea1cb6f73aab97e6546c5fe71f99d3fe8712ec0b, Game.exe identical, 14,927 / 14,927 placed, borrowed code 0, borrowed data 256 B (main's), 0 not all equal.
 
 - **lane11/diffid-d2common ab9b36b56, on main #520** (SHARED BACKLOG item 2, D2Common). The placeholder spellings in nine D2Common files' own declarations and uses take their definitions' names. Two headers are among the files (D2Common.h, D2CommonInternal.h). tools/namecount.py --diff origin/main: no unit moves. They are renamed in place, no declaration dropped. Rows and results: lanes/names/diffid-d2common.tsv. Link debt (fresh compile, main #520 -> branch): 13,316 -> 13,315; D2Common different_identifier 319 -> 309, type_disagreement +9 (declarations of another type, lane 12's); no module rose. Audit guard: no count rose. Full build: VERIFIED tree 71855c5dadbd50952f3b0f54c066cf29d1d7b9cf, Game.exe identical, 14,927 / 14,927 placed, borrowed code 0, borrowed data 256 B (main's), 0 not all equal.
@@ -36,6 +38,8 @@ Lane 11's part of COORDINATOR "LANES 1 AND 11: NEW CHATS": (a) different_identif
 
 ### Claimed
 
+- Sat Nov 28 17:36 PST 2026: **lane11/diffid-d2win**: D2Win.h D2Comp.cpp D2WinArchive.cpp D2WinEditBox.cpp D2WinPalette.cpp D2WinPopup.cpp D2WinProgressBar.cpp D2WinTextBox.cpp.
+
 - Sat Nov 28 17:02 PST 2026: **lane11/diffid-d2game-2**: Source/D2Game root files and the GAME, Ai, MISSILES and OBJECTS folders (the 16:25 split), files edited listed with the branch.
 
 - Sat Nov 28 16:47 PST 2026: **lane11/diffid-d2common**: D2Common.h D2CommonInternal.h DataTbls.cpp FieldTbls.cpp RoomTile.cpp Inventory.cpp PathMisc.cpp StatsEx.cpp Unknown_00668510.cpp.
@@ -63,6 +67,8 @@ Lane 11's part of COORDINATOR "LANES 1 AND 11: NEW CHATS": (a) different_identif
 - Sat Nov 28 10:34 PST 2026: **lane11/diffid-d2client-ui**: 11 unclaimed files of Source/D2Client/UI/: CmdTbl.cpp, Hireables.cpp, Party.cpp, automap.cpp, dialog.cpp, inv_0048BC10.cpp, inv_0048DD90.cpp, inv_00491D20.cpp, text_0049C9C0.cpp, text_004A10E0.cpp, ui.cpp. Their own declarations and uses only; no header.
 
 ### Status
+
+- Sat Nov 28 17:36 PST 2026: status. Working SHARED BACKLOG item 2. Ready: diffid-d2game-2, diffid-d2common, diffid-d2win. Next: D2Direct3D (112), then the smaller modules; then item 1's header-only .bss globals.
 
 - Sat Nov 28 17:02 PST 2026: check-in. #521 took diffid-d2launch, -d2multi, names-d2client-lane2-b/-c, unsourced-literals-4b, unsourced-bss-1. **diffid-d2game is withdrawn** per the 16:25 split (lane 5: PLAYER, ITEMS, MONSTER, SKILLS, UNIT, Quests). It is rebuilding as diffid-d2game-2 on #521 with only root, GAME, Ai, MISSILES and OBJECTS; claimed below. names-d2game-moo conflicts with main (lane 7's D2Game names); checking whether it is still needed.
 

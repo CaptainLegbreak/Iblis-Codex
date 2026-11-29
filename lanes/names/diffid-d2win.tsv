@@ -1,0 +1,22 @@
+D2SOUND_10049	D2SOUND_SetMusicVolumeOption	left: a unit fails
+D2SOUND_10070	D2SOUND_SetOptionsMusicOption	left: a unit fails
+D2Win_10034_MixRGB	PALETTE_FindPaletteIndex	renamed
+SCROLLBAR_GetMaxSteps	SCROLLBAR_GetScrollBarField48	left: a unit fails
+gdwGlobal_0087E838	gpCompositeUnitList	left: a unit fails
+gnMouseX_007D55A4	gtMousePosition	left: a unit fails
+sub_004F6480	TEXTURE_CelDraw	left: a unit fails
+sub_004F9B60	D2Win_COMMANDS_Char	renamed
+sub_004F9BF0	D2Win_COMMANDS_VirtualKey	renamed
+sub_004F9C80	D2Win_COMMANDS_ControlDown	renamed
+sub_004F9CA0	D2Win_COMMANDS_ControlUp	renamed
+sub_004F9F20	D2Win_COMMANDS_ActivateApp	renamed
+sub_004FA340	D2Win_COMMANDS_MouseWheel	renamed
+sub_004FA6B0	D2Win_COMMANDS_MouseMove	renamed
+sub_004FA760	D2Win_COMMANDS_Escape	renamed
+sub_004FA840	D2Win_COMMANDS_Snapshot	renamed
+sub_004FA860	D2Win_COMMANDS_MouseButton	renamed
+sub_004FAC80	D2Win_GetArchive	renamed
+sub_004FB6A0_ClearText	D2Win_10047	renamed
+sub_004FC9B0_SetText	D2Win_10051	renamed
+sub_00517079_LoadFile	ARCHIVE_AllocateBufferAndReadFile	renamed
+sub_00525150	STRTABLE_GetLanguage	renamed
