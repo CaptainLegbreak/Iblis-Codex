@@ -37,7 +37,7 @@
 #include "D2CMPApi.h"
 #include "D2HellApi.h"
 
-#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt(&gszEmptyAssertText, sub_00408090(), line); exit(-1); }
+#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt(&gszEmptyAssertText, FOG_GetReturnAddress(), line); exit(-1); }
 
 #define COF_PAD 0x20
 
@@ -1901,7 +1901,7 @@ const char* __stdcall D2Win_10160_GetPlayerTitle(int nClass, int nTitle, int bEx
 // 0x00505810
 int __fastcall D2COMP_DrawCompositeLabel(D2CompositeUnitStrc* unit)
 {
- if(!unit){FOG_DisplayHalt(&gszEmptyAssertText,sub_00408090(),1723);exit(-1);}
+ if(!unit){FOG_DisplayHalt(&gszEmptyAssertText,FOG_GetReturnAddress(),1723);exit(-1);}
  if(!(unit->dwFlags & gdwBitMasks[1]))return 0;
  int y=unit->nY+6;
  Unicode text[256];

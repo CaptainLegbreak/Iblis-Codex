@@ -2092,7 +2092,7 @@ static int __stdcall D3DCORE_DetectDirect3D(HINSTANCE hInstance)
 int __fastcall D3DCORE_LoadVideoConfiguration(void* window) {
 // build: symbol ?FOG_GetSystemInfo@* 0x00407360
     D2FogSystemInfoStrc* info=FOG_GetSystemInfo();
-    if (!info) { FOG_DisplayHalt("",sub_00408090(),1032); exit(-1); }
+    if (!info) { FOG_DisplayHalt("",FOG_GetReturnAddress(),1032); exit(-1); }
     if (info->nOsKind==1) return 0;
     D2VideoKeyStrc key=gtVideoKey;
     if (gbSeen && !gbConfigured) {
@@ -2123,7 +2123,7 @@ int __fastcall D3DCORE_LoadVideoConfiguration(void* window) {
 // 0x006B4FD0
 static int D3DCORE_InitFullscreen(void* window,int mode)
 {
-    if(gbVideoUp) { FOG_DisplayHalt("",sub_00408090(),0x50F); exit(-1); }
+    if(gbVideoUp) { FOG_DisplayHalt("",FOG_GetReturnAddress(),0x50F); exit(-1); }
     long error;
     const char* msg;
     ghRenderWindow=window;
@@ -2248,7 +2248,7 @@ int __fastcall D3DCORE_CreateSurface(void* window,int mode)
 // 0x006B5630
 void __fastcall D3DCORE_PauseSurface(void* window, int mode, int paused)
 {
-    if (!gpRenderCriticalSection) { FOG_DisplayHalt("", sub_00408090(), 0x7b0); exit(-1); }
+    if (!gpRenderCriticalSection) { FOG_DisplayHalt("", FOG_GetReturnAddress(), 0x7b0); exit(-1); }
     EnterCriticalSection(gpRenderCriticalSection);
     if (paused) {
         gbRenderPaused = 1;
@@ -2286,7 +2286,7 @@ void __fastcall D3DCORE_OpenSmackCutscene(int a, int b, int c)
 int __fastcall D3DCORE_StartDraw(int clear, int unused, int unusedA, int unusedB)
 {
     if (gbRenderPaused) return 0;
-    if (!gpRenderCriticalSection) { FOG_DisplayHalt("", sub_00408090(), 0x842); exit(-1); }
+    if (!gpRenderCriticalSection) { FOG_DisplayHalt("", FOG_GetReturnAddress(), 0x842); exit(-1); }
     EnterCriticalSection(gpRenderCriticalSection);
     if (clear) D3D_ClearScreen(0);
     gnColorCombineMode = 0;

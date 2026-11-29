@@ -27,7 +27,7 @@ extern const int gaElemDamageColors[4]; // 0x006DBEE4
 #include "D2WinApi2.h"
 #include "D2CommonApi.h"
 
-#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
+#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
 
 struct Unicode;

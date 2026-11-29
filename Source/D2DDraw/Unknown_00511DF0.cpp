@@ -222,7 +222,7 @@ void __fastcall DDRAW_CelDrawShadow(D2CmpCelContextStrc* pContext, int nX, int n
 }
 
 extern "C" const char gszEmptyAssertText;                                                                   // 0x006CC837
-#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
+#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);                               // 0x00681EF0
 #pragma function(memset)
@@ -401,7 +401,7 @@ void __fastcall DDRAW_UtilFilledRect(tagRECT* pRect, unsigned char nColor)
     }
 }
 
-#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
+#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
 static void __stdcall sub_00512A50_DrawLine(const D2CoordPairStrc* pFrom, const D2CoordPairStrc* pTo, unsigned char nColor); // 0x00512A50
 
@@ -525,7 +525,7 @@ static void __stdcall sub_00512A50_DrawLine(const D2CoordPairStrc* pFrom, const 
     }
 }
 
-#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
+#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
 // 0x00512CE0
 void __fastcall DDRAW_UtilRect(tagRECT* pRect, int nColor)

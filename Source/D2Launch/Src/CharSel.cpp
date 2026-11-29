@@ -412,7 +412,7 @@ extern D2WinControlStrc* gpWaitText_0077BD9C;                                   
 
 extern int gdwGlobal_00798CC0;                                                                              // 0x00798CC0
 
-#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt(&gszEmptyAssertText, sub_00408090(), line); exit(-1); }
+#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt(&gszEmptyAssertText, FOG_GetReturnAddress(), line); exit(-1); }
 
 struct D2WinTimerStrc;
 
@@ -1235,7 +1235,7 @@ void __cdecl CHARSEL_RefreshCharList()
                 sub_004FC9B0_SetText(gapRowControls[row],D2LANG_GetStringFromTblIndex(0x2B3B),1,0,0);
                 goto VISIBLE_END;
             }
-            if(entry->nState!=0) {FOG_DisplayHalt(&gszEmptyAssertText,sub_00408090(),0x3B0);exit(-1);}
+            if(entry->nState!=0) {FOG_DisplayHalt(&gszEmptyAssertText,FOG_GetReturnAddress(),0x3B0);exit(-1);}
             char text[100];text[0]=0;
             Unicode className[100];
             const int bExpansion=entry->wFlags&32;
@@ -1623,7 +1623,7 @@ BUILD_MODEL:
         gpCurrentCharEntry->aFlags[1]=1;
         gpCurrentCharEntry->pAnim=D2COMP_CreateCompositeUnit(7,5,gpCurrentCharEntry->aFlags,gpCurrentCharEntry->aColors);
     }
-    if(!gpCurrentCharEntry->pAnim) {FOG_DisplayHalt(&gszEmptyAssertText,sub_00408090(),0x619);exit(-1);}
+    if(!gpCurrentCharEntry->pAnim) {FOG_DisplayHalt(&gszEmptyAssertText,FOG_GetReturnAddress(),0x619);exit(-1);}
     sub_005051A0_SetAnimField(gpCurrentCharEntry->pAnim,0);
     sub_00505260_SetAnimField(gpCurrentCharEntry->pAnim,0);
     sub_005042F0_SetAnimMode(gpCurrentCharEntry->pAnim,5);

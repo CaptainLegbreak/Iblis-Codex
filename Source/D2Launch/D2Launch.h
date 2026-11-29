@@ -98,7 +98,7 @@ extern "C" const char gszSaveMask[]; // 0x006D41D4
 extern "C" const char gszSavePathFormat_006D4230[]; // 0x006D4230
 extern "C" const char gszStringFormat[]; // 0x006FFC58
 extern "C" const char gszDataGlobal[]; // 0x006D4118
-extern "C" const char* __cdecl sub_00408090(); // 0x00408090
+extern "C" const char* __cdecl FOG_GetReturnAddress(); // 0x00408090
 extern "C" const unsigned char gabDefault[]; // 0x006D4D88
 extern "C" int __cdecl sprintf(char* szDest, const char* szFormat, ...); // 0x006823FD
 extern "C" int __cdecl sscanf(const char* szSource, const char* szFormat, ...); // 0x00684BD5
@@ -208,7 +208,7 @@ void __stdcall WINDOW_OpenSmackCutscene(const char* szFile, int nResolution, voi
 void __stdcall sub_004FA450_SetActive(D2WinControlStrc* pControl); // 0x004FA450
 void __stdcall CLIENT_Initialize(int nArg, const char* szAddress); // 0x0052A750
 
-#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
+#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
 struct D2CharSelCacheStrc
 {

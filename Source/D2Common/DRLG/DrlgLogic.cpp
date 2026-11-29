@@ -542,7 +542,7 @@ static inline D2RoomCoordListStrc* DRLGLOGIC_GetRoomCoordListAtTile(D2DrlgRoomSt
 {
     if (!pDrlgRoom->pLogicalRoomInfo)
     {
-        FOG_DisplayHalt("", sub_00408090(), 668);
+        FOG_DisplayHalt("", FOG_GetReturnAddress(), 668);
         exit(-1);
     }
 
@@ -585,7 +585,7 @@ D2RoomCoordListStrc* __fastcall DRLGLOGIC_GetRoomCoordList(D2DrlgRoomStrc* pDrlg
 {
     if (!pDrlgRoom->pLogicalRoomInfo)
     {
-        FOG_DisplayHalt("", sub_00408090(), 717);
+        FOG_DisplayHalt("", FOG_GetReturnAddress(), 717);
         exit(-1);
     }
 

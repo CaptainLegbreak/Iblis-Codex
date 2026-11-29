@@ -377,7 +377,7 @@ inline int* __fastcall DRLGWARP_GetWarpIdArrayFromLevelId(D2DrlgStrc* pDrlg, int
     {
         if (!pDrlgWarp->nLevel)
         {
-            FOG_DisplayHalt("", sub_00408090(), 418);
+            FOG_DisplayHalt("", FOG_GetReturnAddress(), 418);
             exit(-1);
         }
 

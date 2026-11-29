@@ -6,7 +6,7 @@
 
 extern "C" int __stdcall WSAStartup(unsigned short wVersionRequested, D2WSADataStrc* pData); // 0x006B0132
 
-#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
+#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
 struct D2CriticalSectionStrc;
 
@@ -524,7 +524,7 @@ int __fastcall QSERVERNT_ServiceSlot(D2QueueServerStrc* pServer, int nSlot, unsi
             else if (bWrite)
                 pOwner = (D2QClientStrc*)((char*)pOverlapped - 0x5C);
             if (pClient != pOwner)
-                sub_006BE2F0_Nop("", "GQCS1b nClientId %d does not match overlapped ptClient 0x%08X %d", nKey, pClient, nFlags);
+                FOG_TraceErrorLog("", "GQCS1b nClientId %d does not match overlapped ptClient 0x%08X %d", nKey, pClient, nFlags);
         }
 
         {
@@ -533,7 +533,7 @@ int __fastcall QSERVERNT_ServiceSlot(D2QueueServerStrc* pServer, int nSlot, unsi
             {
                 if (!nBytes)
                 {
-                    sub_006BE300_Nop("QSRV", "[NTRdQ]          0 bytes on client %d refcount=%d %s", pClient->nId, pClient->nRefCount,
+                    FOG_TraceLog("QSRV", "[NTRdQ]          0 bytes on client %d refcount=%d %s", pClient->nId, pClient->nRefCount,
                                      bRead ? "READ" : (bWrite ? "WRITE" : "*UNKNOWN*"));
                     if (pClient->hSocket != (void*)-1)
                         QSrvCloseRemoteConnection(pServer, pClient->nId, ".\\Src\\QServer\\QServerNT.cpp", 0x35D);
@@ -571,8 +571,8 @@ int __fastcall QSERVERNT_ServiceSlot(D2QueueServerStrc* pServer, int nSlot, unsi
                 }
                 else
                 {
-                    sub_006BE300_Nop("QSRV", "WARNING: IO Completion on unknown overlapped structure.");
-                    sub_006BE300_Nop("QSRV", "  IOCP = 0x%08X/0x%08X, ptClient = 0x%08X/0x%08X.",
+                    FOG_TraceLog("QSRV", "WARNING: IO Completion on unknown overlapped structure.");
+                    FOG_TraceLog("QSRV", "  IOCP = 0x%08X/0x%08X, ptClient = 0x%08X/0x%08X.",
                                      (char*)pOverlapped - 0x44, pOverlapped, pClient, &pClient->tRead);
                 }
             }
@@ -580,7 +580,7 @@ int __fastcall QSERVERNT_ServiceSlot(D2QueueServerStrc* pServer, int nSlot, unsi
             {
                 if (pOverlapped && pClient)
                 {
-                    sub_006BE300_Nop("QSRV", "[NTRdQ]          I/O err %d on client %d refcount=%d", nError, pClient->nId, pClient->nRefCount);
+                    FOG_TraceLog("QSRV", "[NTRdQ]          I/O err %d on client %d refcount=%d", nError, pClient->nId, pClient->nRefCount);
                     QSrvCloseRemoteConnection(pServer, pClient->nId, ".\\Src\\QServer\\QServerNT.cpp", 0x3BD);
                     QSERVER_ReleaseClient(pServer, pClient);
                 }
@@ -588,7 +588,7 @@ int __fastcall QSERVERNT_ServiceSlot(D2QueueServerStrc* pServer, int nSlot, unsi
                 {
                     if (nError == 0x102)
                         break;
-                    FOG_DisplayHalt("", sub_00408090(), 0x3C8);
+                    FOG_DisplayHalt("", FOG_GetReturnAddress(), 0x3C8);
                     exit(-1);
                 }
             }
@@ -622,7 +622,7 @@ unsigned long __stdcall QSERVERNT_ReleaseSlot(void* pParam)
     FOG_Free(pReq, ".\\Src\\QServer\\QServerNT.cpp", 686, 0);
     if (!pServer->bInitialized)
     {
-        FOG_DisplayHalt("", sub_00408090(), 687);
+        FOG_DisplayHalt("", FOG_GetReturnAddress(), 687);
         exit(-1);
     }
     while (!pServer->nSlots[nSlot])

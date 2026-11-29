@@ -43,7 +43,7 @@ extern "C" const char gszQServerNTFile[]; // 0x006FC8A0
 extern "C" const char gszSpace[]; // 0x006FFC44
 extern "C" const char gszStringFormat[]; // 0x006FFC58
 extern "C" const char gszUnknown[]; // 0x006CD5FC
-extern "C" const char* __cdecl sub_00408090(); // 0x00408090
+extern "C" const char* __cdecl FOG_GetReturnAddress(); // 0x00408090
 extern "C" const unsigned char gaASTOperatorPrecedence[]; // 0x006FC874
 extern "C" int __cdecl _stricmp(const char* szString1, const char* szString2); // 0x006841E9
 extern "C" int __cdecl fclose(_iobuf* pFile); // 0x00681FDC
@@ -96,7 +96,7 @@ void* __fastcall ERRORMANAGER_PoolReallocLarge(D2PoolSystemStrc* pSystem, void* 
 #define QS_IS_READ(f) (((f) & 1) == 1)
 #define QS_IS_WRITE(f) (((f) & 3) == 2)
 // build: symbol ?FOG_DisplayHalt@* 0x00408A60
-#define S_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
+#define S_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 #define _INTSIZEOF(n) ((sizeof(n) + sizeof(int) - 1) & ~(sizeof(int) - 1))
 
 // the default of a switch whose every value is a listed case: the compiler is told it cannot be reached
@@ -522,7 +522,7 @@ void __cdecl LOGMANAGER_LogWritePrefixedNoNewline(const char* szPrefix, const ch
 int __cdecl SYSTEM_IsPlatformNT(); // 0x00410960
 void __fastcall STRING_ToLowerN(char* szString, int nLength); // 0x004113C0
 char* __fastcall STRING_Escape(char* szDst, const char* szSrc, int nSize, char cQuote); // 0x004113E0
-void __cdecl sub_006BE2F0_Nop(const char* szTag, const char* szFormat, ...); // 0x006BE2F0
+void __cdecl FOG_TraceErrorLog(const char* szTag, const char* szFormat, ...); // 0x006BE2F0
 D2QClientStrc* __fastcall QSERVER_FindClient(D2QueueServerStrc* pTable, unsigned int nKey); // 0x006BE540
 D2QClientStrc* __fastcall QSERVER_FindNodeInAnyBucket(D2QueueServerStrc* pTable, int nSocket); // 0x006BE5B0
 long __fastcall QSERVER_AddReference(D2QueueServerStrc* pServer, D2QClientStrc* pClient); // 0x006BE640

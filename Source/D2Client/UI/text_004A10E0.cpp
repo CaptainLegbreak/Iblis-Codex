@@ -111,7 +111,7 @@ void __fastcall TEXT_ShowNpcMessage(D2UnitStrc* pUnit, unsigned short nMessage, 
         gpTextBox = TEXT_CreateTextBox(D2LANG_GetStringFromTblIndex(nMessage), 2);
         if (!gpTextBox)
         {
-            FOG_DisplayHalt("", sub_00408090(), 0x1024);
+            FOG_DisplayHalt("", FOG_GetReturnAddress(), 0x1024);
             exit(-1);
         }
         D2Win_10127_SetFont(nPreviousFont);

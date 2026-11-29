@@ -15,7 +15,7 @@
 #include "D2CommonApi2.h"
 #include "FogApi2.h"
 
-#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
+#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 struct CellResource;
 union D2SeedStrc;
 struct D2WeatherSplashStrc;
@@ -162,7 +162,7 @@ int __cdecl sub_M112_Emit_00473720()
 
 int gbPhaseBusy; // 0x007A8A20
 
-#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
+#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 #define M341_ROLL_SEED_LOW(pSeed, nOut)                                                                     \
     {                                                                                                       \
         const unsigned __int64 lSeed = (pSeed)->nHighSeed + 0x6AC690C5i64 * (pSeed)->nLowSeed;              \
@@ -217,7 +217,7 @@ static void GFX_InitParticle(D2SeedStrc* pSeed); // 0x00473090
 
 extern "C" const char gszEmptyAssertText;                                                                   // 0x006CC837
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode);                                               // 0x00681E09
-#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
+#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
 int __fastcall SEED_RollInRange(D2SeedStrc* pSeed, int nOffset, int nRange);                                 // 0x00472280
 void __fastcall GFX_StepSplashes(int nUnused);                                                     // 0x00472C80

@@ -27,7 +27,7 @@
 #include "D2LanguageNames.h"
 // build: symbol _gaszLanguageNames 0x007459D4
 struct D2PoolSystemStrc;
-extern "C" const char* __cdecl sub_00408090(); // 0x00408090
+extern "C" const char* __cdecl FOG_GetReturnAddress(); // 0x00408090
 extern "C" void __cdecl FOG_DisplayHalt(const char* szText, const char* szFile, int nLine); // 0x00408A60
 
 static void DATATBLS_MakeCode(const char* szText, char* szCode);
@@ -502,7 +502,7 @@ void* gpObjgroupTxt; // 0x0096D478
 D2ShrinesTxt* gpShrinesTxt; // 0x0096D468
 
 
-#define TC_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
+#define TC_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
 struct D2UniqueNameTablesStrc;
 
@@ -581,7 +581,7 @@ extern "C" const char gszTxtField_end[]; // 0x006D9060
 int gnTreasureClassItemTypes; // 0x0096D4B0
 
 
-#define MON_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
+#define MON_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
 struct D2MonItemPercentDataTbl;
 
@@ -3287,7 +3287,7 @@ void __fastcall DATATBLS_LoadMonEquipTxt(void* archive)
  {gszTxtField_end,0,0,0,0}};
  sgtDataTables.pMonEquipTxt=(D2MonEquipTxt*)DATATBLS_CompileTxt(archive,gszField_monequip,fields,&sgtDataTables.nMonEquipTxtRecordCount,sizeof(D2MonEquipTxt));
  if(sgtDataTables.nMonEquipTxtRecordCount>=32767){
-  FOG_DisplayHalt("",sub_00408090(),3356);exit(-1);
+  FOG_DisplayHalt("",FOG_GetReturnAddress(),3356);exit(-1);
  }
  for(int i=0;i<sgptDataTables->nMonStatsTxtRecordCount;++i)sgtDataTables.pMonStatsTxt[i].nMonEquipTxtRecordId=-1;
  for(int i=0;i<sgtDataTables.nMonEquipTxtRecordCount;++i){

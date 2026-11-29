@@ -261,7 +261,7 @@ extern void __fastcall DEBUG_Stub9(Game*,Unit*,Unit*,int,int,int,int,const char*
 extern void __fastcall DEBUG_ReportAbsorb(Game*,Unit*,Unit*,int,const char*); // 0x005347E0
 extern void __fastcall EVENT_FreeEventQueue(D2GameStrc*); // 0x00541400
 extern void __fastcall sub_00553970_SetTimer(D2UnitStrc*, D2EventTimerStrc*); // 0x00553970
-extern void* __fastcall sub_0040B430_Alloc(void*, unsigned int, const char*, int, int); // 0x0040B430
+void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
 int __cdecl FOG_GetMemoryUsage(D2PoolSystemStrc* pSystem); // 0x0040A040
 int __cdecl DATATBLS_GetShrinesTxtRecordCount(); // 0x00641500
 int __fastcall ACT1Q2_UnitIterate_UpdateQuestStateFlags(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData); // 0x00590890

@@ -113,7 +113,7 @@ D2DrlgRoomStrc* __fastcall DRLGMAZE_GetFreeLocationForRoomNorth(D2DrlgLevelStrc*
 
 void __fastcall DRLGMAZE_PlaceSummonerPreset(D2DrlgLevelStrc* pLevel);
 
-#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
+#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
 int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char* szFile, int nLine, int n0); // 0x0040B480
 
@@ -279,13 +279,13 @@ static int DRLGMAZE_HasSingleRoomForDifficulty(D2DrlgLevelStrc* pLevel)
 {
     if (!pLevel)
     {
-        FOG_DisplayHalt("", sub_00408090(), 28);
+        FOG_DisplayHalt("", FOG_GetReturnAddress(), 28);
         exit(-1);
     }
 
     if (!pLevel->pMaze)
     {
-        FOG_DisplayHalt("", sub_00408090(), 30);
+        FOG_DisplayHalt("", FOG_GetReturnAddress(), 30);
         exit(-1);
     }
 
@@ -528,7 +528,7 @@ static D2DrlgRoomStrc* __stdcall sSetChamberPreset(int bResetFlag, D2DrlgRoomStr
         break;
 
     default:
-        FOG_DisplayHalt("", sub_00408090(), 352);
+        FOG_DisplayHalt("", FOG_GetReturnAddress(), 352);
         exit(-1);
     }
 

@@ -978,14 +978,14 @@ void __fastcall DRLG_UpdateRoomExCoordinates(D2DrlgLevelStrc* pLevel)
 
     if (!pLevel)
     {
-        FOG_DisplayHalt("", sub_00408090(), 739);
+        FOG_DisplayHalt("", FOG_GetReturnAddress(), 739);
         exit(-1);
     }
 
     D2DrlgRoomStrc* pDrlgRoom = pLevel->ptRoomFirst;
     if (!pDrlgRoom)
     {
-        FOG_DisplayHalt("", sub_00408090(), 740);
+        FOG_DisplayHalt("", FOG_GetReturnAddress(), 740);
         exit(-1);
     }
 
@@ -995,13 +995,13 @@ void __fastcall DRLG_UpdateRoomExCoordinates(D2DrlgLevelStrc* pLevel)
 
     if (pLevel->nWidth < nTileX[1] - nTileX[0])
     {
-        FOG_DisplayHalt("", sub_00408090(), 747);
+        FOG_DisplayHalt("", FOG_GetReturnAddress(), 747);
         exit(-1);
     }
 
     if (pLevel->nHeight < nTileY[1] - nTileY[0])
     {
-        FOG_DisplayHalt("", sub_00408090(), 748);
+        FOG_DisplayHalt("", FOG_GetReturnAddress(), 748);
         exit(-1);
     }
 

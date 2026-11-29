@@ -40,7 +40,7 @@ inline void* __cdecl operator new(unsigned int nSize, void* pWhere) throw()
 
 #pragma intrinsic(_ReadWriteBarrier)
 
-#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
+#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
 #define MAX_MSG_SIZE 516
 
@@ -221,7 +221,6 @@ extern "C" void* __cdecl memset(void* pDest, int nValue, unsigned int nSize); //
 
 extern UnitDescriptionFunction gpfnGetDescription[5]; // 0x0073107C
 
-void* __fastcall sub_0040B430(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
 
 extern D2DataTablesStrc* sgptDataTables; // 0x00744304
 
@@ -1212,7 +1211,7 @@ void __fastcall GAME_SynchronizePlayerWithClients(D2GameStrc* pGame, D2ClientStr
     D2UnitStrc* hNewUnit = CLIENTS_GetPlayerFromClient(pClient, 0);
     if (!hNewUnit)
     {
-        FOG_DisplayHalt("", sub_00408090(), 0x5A1);
+        FOG_DisplayHalt("", FOG_GetReturnAddress(), 0x5A1);
         exit(-1);
     }
     for (D2ClientStrc* pOtherClient = pGame->pClientList; pOtherClient; pOtherClient = pOtherClient->pNext)
@@ -2478,7 +2477,7 @@ static void __stdcall GAME_SendSaveFilePart(D2GameStrc* pGame, D2ClientStrc* pCl
         nDataSize = 255;
     }
 
-    D2SavePartPacketStrc* pPacket = (D2SavePartPacketStrc*)sub_0040B430(pClient->pGame->pMemoryPool, sizeof(D2SavePartPacketStrc), ".\\GAME\\Game.cpp", 0x904, 0);
+    D2SavePartPacketStrc* pPacket = (D2SavePartPacketStrc*)FOG_AllocPool(pClient->pGame->pMemoryPool, sizeof(D2SavePartPacketStrc), ".\\GAME\\Game.cpp", 0x904, 0);
     pPacket->nHeader = 0xB3;
     pPacket->nPartDataSize = nDataSize;
     pPacket->bFirstPart = pClient->nSaveHeaderDataSentBytes == 0;
@@ -3294,7 +3293,7 @@ static void __stdcall GAME_AddUnitDescription(int bCount, int nClassId, D2UnitDe
     }
     while (pList);
 
-    D2UnitDescriptionListStrc* pNew = (D2UnitDescriptionListStrc*)sub_0040B430(0, sizeof(D2UnitDescriptionListStrc), ".\\GAME\\Game.cpp", 0x13AF, 0);
+    D2UnitDescriptionListStrc* pNew = (D2UnitDescriptionListStrc*)FOG_AllocPool(0, sizeof(D2UnitDescriptionListStrc), ".\\GAME\\Game.cpp", 0x13AF, 0);
     if (pNew)
     {
         memset(pNew, 0, sizeof(D2UnitDescriptionListStrc));

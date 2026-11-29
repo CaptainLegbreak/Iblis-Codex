@@ -10,7 +10,7 @@ extern "C" const char gszEmptyAssertText;                                       
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode);                                                // 0x00681E09
 extern int gnCubeMainTxtRecordCount; // 0x0096D62C
 
-#define CUBE_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
+#define CUBE_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
 // 0x0066A1A0
 void __fastcall DATATBLS_UnloadCubeMainTxt()

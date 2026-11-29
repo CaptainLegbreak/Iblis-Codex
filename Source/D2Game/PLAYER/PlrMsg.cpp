@@ -42,7 +42,7 @@ struct D2InventoryStrc;
 
 #define QFLAG_UPDATEQUESTLOG 12
 
-#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
+#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
 #define D2_MAX(a, b) ((a) > (b) ? (a) : (b))
 
@@ -4997,7 +4997,7 @@ int __fastcall D2GAME_PACKET_Handler(D2GameStrc* pGame,D2UnitStrc* pUnit,unsigne
         if (pGame->nSyncTimer > 1) pGame->nSyncTimer = SYSTEM_GetSyncTime();
         if (IsBadCodePtr((void*)sgcptIncomingMessageChart[nHeader].pfCallback))
         {
-            FOG_DisplayHalt("",sub_00408090(),6564);
+            FOG_DisplayHalt("",FOG_GetReturnAddress(),6564);
             exit(-1);
         }
         return sgcptIncomingMessageChart[nHeader].pfCallback(pGame,pUnit,pPacket,nSize);

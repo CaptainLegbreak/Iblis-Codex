@@ -9,7 +9,7 @@
 #include "D2HellApi.h"
 #include "D2WinApi2.h"
 
-#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
+#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
 struct D2BinFileStrc;
 
@@ -500,7 +500,7 @@ void __fastcall SOUNDHDR_ReleaseCacheEntry(int nIndex)
         return;
     if (SoundChannelFind(nIndex))
     {
-        FOG_DisplayHalt("", sub_00408090(), 0x259);
+        FOG_DisplayHalt("", FOG_GetReturnAddress(), 0x259);
         exit(-1);
     }
     gdwCacheUsed -= pEntry->nSize;
