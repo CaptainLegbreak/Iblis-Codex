@@ -542,3 +542,15 @@ extern void* ghLogThread; // 0x0075D2E8
 extern int gbLogInitialized; // 0x0075D2EC
 extern char gaszLogFilePaths[20][0x104]; // 0x0075D340
 extern unsigned long gnLogThreadId; // 0x0075E834
+struct D2MiniDumpRequestStrc;
+bool __cdecl ERRORMANAGER_LoadDbgHelp(); // 0x00401B00
+unsigned long __stdcall LOGMANAGER_DbgHelpThreadProc(void* pParam); // 0x004027C0
+int __cdecl ERRORMANAGER_CompareUInt(const void* p1, const void* p2); // 0x00402C10
+bool __fastcall ERRORMANAGER_CreateProcessUtf8(const char* szApplicationName, const char* szCommandLine); // 0x00404210
+bool __stdcall ERRORMANAGER_FileExistsUtf8(const char* szPath); // 0x00404330
+BOOLEAN __stdcall AUTOMAP_IsDebugDirectorySizeValid(unsigned int nValue); // 0x00404850
+bool __stdcall ERRORMANAGER_EnumModulesPsapi(void* pContext); // 0x00404C60
+extern void* gpfnSymCleanup; // 0x0098A6B8
+extern D2MiniDumpRequestStrc* gpMiniDumpRequest; // 0x0098A6E4
+extern char gszLogDirectory[0x400]; // 0x00992708
+extern void* gahPsapiModules[0x400]; // 0x00992B20

@@ -92,8 +92,6 @@ static inline bool ERRORMANAGER_IsNtHeaderValid(const D2ImageNtHeadersStrc* pNt)
 
 bool ERRORMANAGER_GetDebugDirectory(unsigned long* pSize, unsigned long* pRva, const D2ImageOptionalHeaderStrc* pHeader); // 0x004047D0
 
-BOOLEAN __stdcall AUTOMAP_IsDebugDirectorySizeValid(unsigned int nValue); // 0x00404850
-
 // 0x00404860
 static void ERRORMANAGER_SetNb10Info(D2CrashModuleStrc* pModule, const D2CvNb10Strc* pCv)
 {
@@ -203,8 +201,6 @@ static bool __stdcall ERRORMANAGER_VisitModule(void* pContext, const D2ImageDosH
 
 
 
-
-extern void* gahPsapiModules[0x400]; // 0x00992B20
 
 // build: symbol ?ERRORMANAGER_EnumModulesPsapi@* 0x00404C60
 bool __stdcall ERRORMANAGER_EnumModulesPsapi(void* pContext)
