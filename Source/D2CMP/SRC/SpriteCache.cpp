@@ -919,7 +919,7 @@ static inline void D2CMPSpriteCachePushFree(D2SpriteCacheStrc* pCache, D2SpriteC
 }
 
 // 0x005FF0F0
-static D2SpriteCacheNodeStrc* __stdcall D2CMPSpriteCachePopHead(int bLocked, D2SpriteCacheStrc* pCache)
+static inline D2SpriteCacheNodeStrc* __stdcall D2CMPSpriteCachePopHead(int bLocked, D2SpriteCacheStrc* pCache)
 {
     D2SpriteCacheNodeStrc* pNode = 0;
     if (bLocked)

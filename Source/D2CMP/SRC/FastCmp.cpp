@@ -304,13 +304,13 @@ static void sub_00604DF0_RgbToHsl(const unsigned char* pRgb, D2HslStrc* pHsl)
 }
 
 // 0x00604DB0
-double __stdcall PaletteMaxComponent(double a, double b)
+inline double __stdcall PaletteMaxComponent(double a, double b)
 {
     return a > b ? a : b;
 }
 
 // 0x00604DD0
-double __stdcall PaletteMinComponent(double a, double b)
+inline double __stdcall PaletteMinComponent(double a, double b)
 {
     return a < b ? a : b;
 }
