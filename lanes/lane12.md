@@ -217,6 +217,7 @@ it is on main; from #473, based on main.
   (unsigned short)nLayerArg;`) if that keeps its bytes. I won't do either without a ruling.
 
 ## Notes for other lanes
+- Sun Nov 29 3:14 PST 2026, **for lanes 8 and 1 (type_disagreement): renames bulkrename put back because a type differs in use.** Each is a reference whose definition's name is known, but whose declared type the unit uses differently; renaming needs the use typed first. Module, file, old name, the compiler's complaint with the definition's prototype:
 - Sat Nov 28 15:24 PST 2026, **for lane 2 (the coordinator's 15:05 ruling: the register-shim group is yours; I write only in this file,
   so it is here rather than in lanes/lane2.md's Questions).** Calls written so the caller leaves a register alone,
   which a single declaration can't reproduce (with one declaration the compiler loads it and the caller's bytes change):
