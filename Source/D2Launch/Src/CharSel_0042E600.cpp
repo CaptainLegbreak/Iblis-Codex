@@ -50,7 +50,7 @@ extern int gnSelectionB; // 0x0070CC08
 extern "C" int __cdecl strcmp(const char* sz1, const char* sz2);
 int __fastcall MAINMENUS_ShowOptionDescription(unsigned int nArg, int nMode, int nStringId1, int nStringId2); // 0x004307A0
 void __fastcall CHARSEL_JoinSelectedWithDifficulty(SMSGHANDLER_PARAMS* pMsg, int nMode); // 0x00439AF0
-void __fastcall sub_004FC660_SetValue(D2WinControlStrc* pControl, int nValue); // 0x004FC660
+void __fastcall D2Win_10193(D2WinControlStrc* pControl, int nValue); // 0x004FC660
 extern D2WinControlStrc* gpControl_007795E0; // 0x007795E0
 extern D2WinControlStrc* gpControl_007795E4; // 0x007795E4
 extern void** gppSlots; // 0x00779988
@@ -88,7 +88,7 @@ void __fastcall MAINMENUS_ShowText(const Unicode* pText, D2LaunchDoneFn pfnDone)
 extern int gnBusy; // 0x00779DAC
 extern "C" unsigned int __cdecl strlen(const char* sz);
 #include "D2LaunchCharEntry.h"
-int __stdcall sub_005041B0_Destroy(D2CelFileStrc* pCellFile, int nFlag); // 0x005041B0
+int __stdcall D2Win_10142_CompUnitDestroy(D2CelFileStrc* pCellFile, int nFlag); // 0x005041B0
 extern D2LaunchCharEntryStrc* gpCharEntry_00779DC0; // 0x00779DC0
 struct D2WinTextBoxStrc;
 struct D2WinButtonStrc;
