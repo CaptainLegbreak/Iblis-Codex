@@ -25,7 +25,6 @@
 
 #include "D2TxtTables.h"
 #include "D2DrlgDelete.h"
-#include "D2CommonLevelNode.h"
 #include "FogApi.h"
 #include "D2LangApi.h"
 #include "D2ClientApi.h"
@@ -144,8 +143,6 @@ enum { ROOM_SLOT = 0 };
 
 struct D2CoordStrc;
 
-struct D2CommonLevelNodeStrc;
-
 typedef tagRECT RECT;
 
 
@@ -153,11 +150,11 @@ typedef int (__stdcall* FARPROC)();
 
 typedef int (__stdcall* ROOMCALLBACKFN)(D2ActiveRoomStrc* pRoom, void* pArgs);
 
-typedef void (__fastcall* LEVELNODEFN)(D2CommonLevelNodeStrc* pNode);
+typedef void (__fastcall* ROOMEXSTATUSFN)(D2DrlgRoomStrc* pDrlgRoom);
 
 extern "C" __declspec(dllimport) int __stdcall IsBadCodePtr(FARPROC lpfn); // 0x006CC34C
 
-extern const LEVELNODEFN gpfnRoomExSetStatus[]; // 0x00744384
+extern const ROOMEXSTATUSFN gpfnRoomExSetStatus[]; // 0x00744384
 
 void __fastcall DUNGEON_FreeRoom(D2PoolSystemStrc* pMemPool, D2ActiveRoomStrc* pRoom); // 0x0061A840
 

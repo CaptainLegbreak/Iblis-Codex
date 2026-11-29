@@ -106811,13 +106811,13 @@
    "fill": 4,
    "form": "declared",
    "fwd": null,
-   "head": "extern LEVELNODEFN gpfnRoomExSetStatus[4] = ",
+   "head": "extern ROOMEXSTATUSFN gpfnRoomExSetStatus[4] = ",
    "model": {
     "elem": {
      "fn": true,
      "k": "ptr",
      "size": 4,
-     "spell": "LEVELNODEFN"
+     "spell": "ROOMEXSTATUSFN"
     },
     "k": "arr",
     "n": 4,
@@ -106863,7 +106863,7 @@
    "stars": 0,
    "struct": null,
    "tail": "; // 0x00744384",
-   "type": "LEVELNODEFN",
+   "type": "ROOMEXSTATUSFN",
    "va": "0x00744384"
   },
   {
