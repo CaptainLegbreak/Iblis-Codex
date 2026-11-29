@@ -575,7 +575,7 @@ D2ComObjectStrc* gpDirectDraw4_00970E60; // 0x00970E60
 
 int __cdecl D3DCORE_InitCutsceneMode(); // 0x006B3420
 
-extern unsigned int gnRenderFlags_0096F3A8; // 0x0096F3A8
+extern unsigned long gdwRenderFlags; // 0x0096F3A8
 
 
 
@@ -1425,7 +1425,7 @@ int __cdecl D3DCORE_BeginCutScene()
         return 0;
     }
 
-    if (!(gnRenderFlags_0096F3A8 & gdwBitMasks[7]) && !(gnRenderFlags_0096F3A8 & gdwBitMasks[8]))
+    if (!(gdwRenderFlags & gdwBitMasks[7]) && !(gdwRenderFlags & gdwBitMasks[8]))
     {
         return 1;
     }

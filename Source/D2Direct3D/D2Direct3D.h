@@ -24,7 +24,7 @@ extern int gnHeight_007C913C; // 0x007C913C
 extern int gnRenderHeight; // 0x007C913C
 extern int gnRenderWidth; // 0x007C9138
 extern int gnWidth_007C9138; // 0x007C9138
-extern unsigned int gnRenderFlags_0096F3A8; // 0x0096F3A8
+extern unsigned long gdwRenderFlags; // 0x0096F3A8
 extern void* gapGlyphTextures_009712D0[]; // 0x009712D0
 extern void* ghRenderWindow; // 0x007C9140
 int __fastcall sub_006B58A0_CreateTexture(D2D3DObjStrc** ppTexture, D2D3DObjStrc** ppSurface, int nWidth, int nHeight); // 0x006B58A0
