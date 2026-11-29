@@ -1621,7 +1621,7 @@ void __cdecl COMCALLBACK_RefreshChatButtons()
     unsigned int nFlags = 0;
     if (gpSelectedChannelUser && gpSelectedChannelUser->pComposite)
     {
-        const unsigned int nComposite = D2Win_10155((D2CompositeUnitStrc*)gpSelectedChannelUser->pComposite);
+        const unsigned int nComposite = D2COMP_GetFlags((D2CompositeUnitStrc*)gpSelectedChannelUser->pComposite);
         nFlags = gdwBitMasks[9] & nComposite;
     }
 
@@ -1827,7 +1827,7 @@ void __cdecl COMCALLBACK_RefreshChannelList()
         D2ChannelFlagsStrc tFlags;
         if (n >= gnChannelScroll && n < gnChannelScroll + 11)
         {
-            D2Win_10152(pUser->pComposite, nY);
+            D2COMP_SetX(pUser->pComposite, nY);
             nState = 0xF;
             CHAN_SETBIT(nState, 11, pUser->tFlags90.dwFlags & 9);
             const unsigned short wFlags = pUser->wFlags8A;
@@ -1865,7 +1865,7 @@ void __cdecl COMCALLBACK_RefreshChannelList()
             CHAN_SETBIT(nState, 9, tFlags.dwFlags & 0x20);
             CHAN_SETBIT(nState, 10, pUser == (D2ChatChannelMemberStrc*)gpSelectedChannelUser);
         }
-        D2Win_10156(pUser->pComposite, nState);
+        D2COMP_SetFlags(pUser->pComposite, nState);
         n++;
         pUser = pUser->pNext;
     } while (pUser);
@@ -1895,8 +1895,8 @@ void __cdecl COMCALLBACK_ClearSelectedUser()
     if (gpSelectedChannelUser)
     {
         D2_ASSERT((D2CompositeUnitStrc*)gpSelectedChannelUser->pComposite, 0x85A);
-        const unsigned int nFlags = D2Win_10155((D2CompositeUnitStrc*)gpSelectedChannelUser->pComposite);
-        D2Win_10156((D2CompositeUnitStrc*)gpSelectedChannelUser->pComposite, nFlags & gdwInvBitMasks[10]);
+        const unsigned int nFlags = D2COMP_GetFlags((D2CompositeUnitStrc*)gpSelectedChannelUser->pComposite);
+        D2COMP_SetFlags((D2CompositeUnitStrc*)gpSelectedChannelUser->pComposite, nFlags & gdwInvBitMasks[10]);
         gpSelectedChannelUser = 0;
 // build: symbol ?gnSelectedLine@* 0x0070EC1C
         gnSelectedLine = -1;
@@ -2313,8 +2313,8 @@ found:
             if (n == nLine)
             {
                 D2_ASSERT(pUser->pComposite,0x135);
-                const unsigned int nFlags = D2Win_10155((D2CompositeUnitStrc*)pUser->pComposite);
-                D2Win_10156((D2CompositeUnitStrc*)pUser->pComposite, gdwBitMasks[10] | nFlags);
+                const unsigned int nFlags = D2COMP_GetFlags((D2CompositeUnitStrc*)pUser->pComposite);
+                D2COMP_SetFlags((D2CompositeUnitStrc*)pUser->pComposite, gdwBitMasks[10] | nFlags);
                 gpSelectedChannelUser = pUser;
                 gnSelectedLine = nLine;
                 gdwSelectionTick = nTick;
@@ -2470,7 +2470,7 @@ D2MultiChannelUserStrc* __stdcall COMCALLBACK_AddChannelUser(const char* szName,
         gbRandSeeded = 1;
     }
 
-    const int nFrames = D2Win_10169(pUser->pComposite) << 8;
+    const int nFrames = D2COMP_GetFrameCount(pUser->pComposite) << 8;
     sub_00505260(pUser->pComposite, rand() % nFrames);
     COMCALLBACK_UpdateUserText(pUser);
 
