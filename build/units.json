@@ -786,7 +786,7 @@
     {
      "va": "0x00405EF0",
      "length": 6,
-     "name": "sub_00405EF0_AllowExpansion"
+     "name": "MAIN_AllowExpansion"
     },
     {
      "va": "0x00405F00",
@@ -862,12 +862,12 @@
     {
      "va": "0x00405430",
      "length": 29,
-     "name": "?sub_00405430_GetIniPath@@YAXPAD@Z"
+     "name": "?MAIN_GetIniPath@@YAXPAD@Z"
     },
     {
      "va": "0x00405450",
      "length": 256,
-     "name": "?sub_00405450_LoadIniSettings@@YGXPAD@Z"
+     "name": "?MAIN_LoadIniSettings@@YGXPAD@Z"
     },
     {
      "va": "0x00405550",
@@ -892,12 +892,12 @@
     {
      "va": "0x00405710",
      "length": 387,
-     "name": "?sub_00405710_ParseCmdArgument@@YIHPADPBD0@Z"
+     "name": "?MAIN_ParseCmdArgument@@YIHPADPBD0@Z"
     },
     {
      "va": "0x004058A0",
      "length": 242,
-     "name": "?sub_004058A0_ParseCmdArgs@@YGXPAUD2ConfigStrc@@PBD@Z"
+     "name": "?MAIN_ParseCmdArgs@@YGXPAUD2ConfigStrc@@PBD@Z"
     },
     {
      "va": "0x004059A0",
@@ -928,7 +928,7 @@
     {
      "va": "0x00405A70",
      "length": 437,
-     "name": "?sub_00405A70_WriteSurveyLocale@@YGXXZ"
+     "name": "?MAIN_WriteSurveyLocale@@YGXXZ"
     }
    ]
   },
@@ -1411,7 +1411,7 @@
     "/MT",
     "/O2",
     "/Oy-",
-    "/Ob2",
+    "/Ob1",
     "/Gd",
     "/EHsc"
    ],
@@ -1440,7 +1440,7 @@
     "/MT",
     "/O2",
     "/Oy-",
-    "/Ob2",
+    "/Ob1",
     "/Gd",
     "/EHsc"
    ],
@@ -1478,7 +1478,7 @@
     "/MT",
     "/O2",
     "/Oy-",
-    "/Ob2",
+    "/Ob1",
     "/Gd",
     "/EHsc"
    ],
@@ -1507,7 +1507,7 @@
     "/MT",
     "/O2",
     "/Oy-",
-    "/Ob2",
+    "/Ob1",
     "/Gd",
     "/EHsc"
    ],
@@ -1552,7 +1552,7 @@
     "/MT",
     "/O2",
     "/Oy-",
-    "/Ob2",
+    "/Ob1",
     "/Gd",
     "/EHsc"
    ],
@@ -2099,7 +2099,7 @@
     "/MT",
     "/O2",
     "/Oy",
-    "/Ob2",
+    "/Ob1",
     "/Gd",
     "/EHa"
    ]
@@ -2531,6 +2531,20 @@
      "va": "0x004049A0",
      "length": 265
     }
+   ],
+   "flags": [
+    "/nologo",
+    "/c",
+    "/TP",
+    "/Zl",
+    "/Z7",
+    "/Gy",
+    "/MT",
+    "/O2",
+    "/Oy-",
+    "/Ob2",
+    "/Gd",
+    "/EHa"
    ]
   },
   {
@@ -2552,7 +2566,7 @@
     "/MT",
     "/O2",
     "/Oy-",
-    "/Ob2",
+    "/Ob1",
     "/Gd",
     "/Oy",
     "/EHa"
@@ -3539,7 +3553,7 @@
     "/MT",
     "/O2",
     "/Oy",
-    "/Ob2",
+    "/Ob1",
     "/Gd"
    ]
   },
@@ -33837,7 +33851,7 @@
     {
      "va": "0x00511FB0",
      "length": 232,
-     "name": "?sub_00511FB0_DrawImage@@YIHPAXHHIH0@Z"
+     "name": "?DDRAW_CelDraw@@YIHPAXHHIH0@Z"
     },
     {
      "va": "0x005120A0",
@@ -33863,7 +33877,7 @@
     {
      "va": "0x005123B0",
      "length": 92,
-     "name": "?sub_005123B0_DDrawDebugFillBackBuffer@@YIXHH@Z"
+     "name": "?DDRAW_DebugFillBackBuffer@@YIXHH@Z"
     },
     {
      "va": "0x00512410",
@@ -33873,7 +33887,7 @@
     {
      "va": "0x00512710",
      "length": 408,
-     "name": "?sub_00512710_DDrawDrawBox@@YIXHHHHIH@Z"
+     "name": "?DDRAW_DrawBox@@YIXHHHHIH@Z"
     },
     {
      "va": "0x00512930",
@@ -33890,7 +33904,7 @@
     {
      "va": "0x00512D90",
      "length": 232,
-     "name": "?sub_00512D90_DDrawUtilFilledRect@@YIXPAUtagRECT@@E@Z"
+     "name": "?DDRAW_UtilFilledRect@@YIXPAUtagRECT@@E@Z"
     }
    ]
   },
@@ -34817,7 +34831,7 @@
     "/MT",
     "/O2",
     "/Oy-",
-    "/Ob2",
+    "/Ob1",
     "/Gd"
    ]
   },
@@ -34844,7 +34858,7 @@
     "/MT",
     "/O2",
     "/Oy-",
-    "/Ob2",
+    "/Ob1",
     "/Gd"
    ]
   },
@@ -35444,7 +35458,7 @@
     {
      "va": "0x0051A480",
      "length": 1,
-     "name": "?sub_0051A480_DebugLog@@YAXPBDZZ"
+     "name": "?BNCLIENT_DebugLog@@YAXPBDZZ"
     },
     {
      "va": "0x0051A550",
@@ -35454,7 +35468,7 @@
     {
      "va": "0x0051BEC0",
      "length": 5,
-     "name": "?sub_0051BEC0_IsExpansion@@YAHXZ"
+     "name": "?BNCLIENT_IsExpansion@@YAHXZ"
     }
    ]
   },
@@ -35465,7 +35479,7 @@
     {
      "va": "0x00518DE0",
      "length": 115,
-     "name": "?sub_00518DE0_Crc32@@YAIPBXI@Z"
+     "name": "?CACHE_Crc32@@YAIPBXI@Z"
     },
     {
      "va": "0x00518E60",
@@ -35479,12 +35493,12 @@
     {
      "va": "0x00518F30",
      "length": 100,
-     "name": "?sub_00518F30_GetCacheFileTime@@YAPA_KI@Z"
+     "name": "?CACHE_GetCacheFileTime@@YAPA_KI@Z"
     },
     {
      "va": "0x00518FA0",
      "length": 91,
-     "name": "?sub_00518FA0_HashString@@YGIIPBD@Z"
+     "name": "?CACHE_HashString@@YGIIPBD@Z"
     },
     {
      "va": "0x00519110",
@@ -36211,7 +36225,7 @@
     {
      "va": "0x0051D2F0",
      "length": 57,
-     "name": "sub_0051D2F0_CalcChunkSize"
+     "name": "CalcChunkSize"
     },
     {
      "va": "0x0051D330",
@@ -36245,7 +36259,7 @@
     {
      "va": "0x0051D5D0",
      "length": 154,
-     "name": "?sub_0051D5D0_ReallocData@D2StormArray408Strc@@QAEXI@Z"
+     "name": "?ReallocData@D2StormArray408Strc@@QAEXI@Z"
     },
     {
      "va": "0x0051D670",
@@ -38810,7 +38824,7 @@
     {
      "va": "0x0052B570",
      "length": 33,
-     "name": "D2NET_10016"
+     "name": "SERVER_CloseClientConnection"
     },
     {
      "va": "0x0052B5A0",
@@ -38962,7 +38976,7 @@
     {
      "va": "0x0052B910",
      "length": 5,
-     "name": "sub_0052B910_GetLastError"
+     "name": "NET_GetLastError"
     }
    ]
   },
@@ -59173,6 +59187,11 @@
      "name": "??1?$TSGrowableArray@UCELLIST@@U?$TSCD@UCELLIST@@@@@@QAE@XZ"
     },
     {
+     "va": "0x00603280",
+     "length": 57,
+     "name": "?GenerateHandle@?$TSExportTableSimple@UCELLIST@@PAUHCELLIST__@@$0A@@@QAEPAUHCELLIST__@@XZ"
+    },
+    {
      "va": "0x006032C0",
      "length": 59,
      "name": "??1?$TSHashObjectChunk@UCELLIST@@VHASHKEY_NONE@@@@QAE@XZ"
@@ -59616,17 +59635,6 @@
      "va": "0x006CB4C0",
      "length": 21,
      "name": "??__FgCelListTable@@YAXXZ"
-    }
-   ]
-  },
-  {
-   "file": "Source/D2CMP/SRC/CelCmp_00603280.cpp",
-   "rank": 0,
-   "functions": [
-    {
-     "va": "0x00603280",
-     "length": 57,
-     "name": "?GenerateHandle@?$TSExportTableSimple@UCELLIST@@PAUHCELLIST__@@$0A@@@QAEPAUHCELLIST__@@XZ"
     }
    ]
   },
@@ -75526,7 +75534,7 @@
     {
      "va": "0x006C9270",
      "length": 7,
-     "name": "?sub_006C9270_Apply@@YIXH@Z"
+     "name": "?GDI_ClearScreen@@YIXH@Z"
     },
     {
      "va": "0x006C9280",
@@ -75544,7 +75552,7 @@
     {
      "va": "0x006C95D0",
      "length": 101,
-     "name": "?sub_006C95D0_DrawShifted@@YIXPAX0HHHHHHH@Z"
+     "name": "?GDI_FloorTileDraw@@YIXPAX0HHHHHHH@Z"
     }
    ]
   },

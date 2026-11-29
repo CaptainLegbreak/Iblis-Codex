@@ -765,20 +765,20 @@ BOOLEAN __stdcall AUTOMAP_IsDebugDirectorySizeValid(unsigned int nValue)
 }
 
 // 0x00404860
-static void ERRORMANAGER_SetNb10Info(D2CrashModuleStrc* pModule, const D2CvNb10Strc* pCv)
+static inline void ERRORMANAGER_SetNb10Info(D2CrashModuleStrc* pModule, const D2CvNb10Strc* pCv)
 {
     pModule->nTimeStamp = pCv->dwSignature;
     memset(&pModule->tGuid, 0, sizeof(pModule->tGuid));
 }
 
 // 0x00404890
-static void ERRORMANAGER_CopyRsdsGuid(D2CrashModuleStrc* pModule, const D2CvRsdsStrc* pCv)
+static inline void ERRORMANAGER_CopyRsdsGuid(D2CrashModuleStrc* pModule, const D2CvRsdsStrc* pCv)
 {
     pModule->tGuid = pCv->tGuid;
 }
 
 // 0x004048C0
-static bool ERRORMANAGER_ReadCodeView(const unsigned long* pCv, D2CrashModuleStrc* pModule, unsigned int nSize)
+static inline bool ERRORMANAGER_ReadCodeView(const unsigned long* pCv, D2CrashModuleStrc* pModule, unsigned int nSize)
 {
     if (nSize < 4)
     {

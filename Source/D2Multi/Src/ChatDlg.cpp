@@ -73,15 +73,15 @@ struct SMSGHANDLER_PARAMS;
 
 D2CelFileStrc* __fastcall ARCHIVE_LoadCellFile(const char* szFile, int nType); // 0x004FA9B0
 
-void __stdcall sub_00504D30(D2CelFileStrc* pCellFileA, D2CelFileStrc* pCellFileB); // 0x00504D30
+void __stdcall D2COMP_SetSquelchCelFiles(D2CelFileStrc* pCellFileA, D2CelFileStrc* pCellFileB); // 0x00504D30
 
-int __stdcall sub_005041B0_Destroy(D2CelFileStrc* pCellFile, int nFlag); // 0x005041B0
+int __stdcall D2Win_10142_CompUnitDestroy(D2CelFileStrc* pCellFile, int nFlag); // 0x005041B0
 
 int __stdcall CONTROL_SetFocusedEditBox(D2WinEditBoxStrc* pEditBox); // 0x004F91C0
 
-void __fastcall sub_004FDAD0_SetKeyCallback(D2WinControlStrc* pControl, int (__stdcall* pfnCallback)(D2WinControlStrc*, int, const char*)); // 0x004FDAD0
+void __fastcall EDITBOX_SetKeyFilter(D2WinControlStrc* pControl, int (__stdcall* pfnCallback)(D2WinControlStrc*, int, const char*)); // 0x004FDAD0
 
-void __fastcall sub_004FDB00_SetEnterCallback(D2WinControlStrc* pControl, int (__stdcall* pfnCallback)(int)); // 0x004FDB00
+void __fastcall EDITBOX_SetChangeCallback(D2WinControlStrc* pControl, int (__stdcall* pfnCallback)(int)); // 0x004FDB00
 
 void __cdecl CHATDLG_ResetChatControls(); // 0x0043E130
 
@@ -355,7 +355,7 @@ extern unsigned char gnSelectModeB; // 0x0070CD63
 extern unsigned char gnSelectModeA; // 0x0070CD62
 
 
-void __fastcall sub_004FCC40_AddLine(D2WinControlStrc* pControl, const Unicode* pText, int nColor, int nA, int nB); // 0x004FCC40
+void __fastcall D2Win_10198(D2WinControlStrc* pControl, const Unicode* pText, int nColor, int nA, int nB); // 0x004FCC40
 
 extern "C" const char gszDash[]; // 0x006CCA2C
 
@@ -402,17 +402,17 @@ struct UnicodeChar;
 
 int __stdcall CONTROL_SetActiveList(D2WinControlStrc* pControl, int nArg); // 0x004FA470
 
-void __fastcall sub_004FC720(D2WinControlStrc* pList, int nValue); // 0x004FC720
+void __fastcall D2Win_10204(D2WinControlStrc* pList, int nValue); // 0x004FC720
 
-void __fastcall sub_004FB740(D2WinControlStrc* pList, int nA, int nB); // 0x004FB740
+void __fastcall TEXTBOX_SetLineGaps(D2WinControlStrc* pList, int nA, int nB); // 0x004FB740
 
-void __fastcall sub_004FBCD0(D2WinControlStrc* pList, int nColumn, int nValue); // 0x004FBCD0
+void __fastcall D2Win_10060(D2WinControlStrc* pList, int nColumn, int nValue); // 0x004FBCD0
 
 void __cdecl CHATDLG_ClearLadderList(); // 0x0043F0E0
 
-void __fastcall sub_004FD830(D2WinControlStrc* pControl); // 0x004FD830
+void __fastcall TIMER_DisableSpaceKey(D2WinControlStrc* pControl); // 0x004FD830
 
-void __fastcall sub_004FDA50(D2WinControlStrc* pControl); // 0x004FDA50
+void __fastcall TIMER_SetRepeating(D2WinControlStrc* pControl); // 0x004FDA50
 
 void __fastcall CHATDLG_FillLadderList(int nA, int nB); // 0x004403F0
 
@@ -443,7 +443,7 @@ void __cdecl CHATDLG_ReleaseClassButtons();                                     
 extern "C" char* __cdecl strncpy(char* szDest, const char* szSource, unsigned int nCount);                  // 0x00687330
 
 
-const Unicode* __fastcall sub_004FDD90_GetEditText(D2WinControlStrc* pControl);                             // 0x004FDD90
+const Unicode* __fastcall D2Win_10077_EDITBOX_GetText(D2WinControlStrc* pControl);                             // 0x004FDD90
 
 
 void __cdecl CHATDLG_CreateClassScreen();                                                              // 0x004406F0
@@ -464,7 +464,7 @@ extern "C" char* __cdecl strcat(char* szDest, const char* szSource);
 
 void __fastcall CHATDLG_CopyName(char* szName);                                                   // 0x00443F50
 
-void __fastcall sub_004FB870_InsertRow(D2WinControlStrc* pControl, int nRow);                                // 0x004FB870
+void __fastcall D2Win_10197(D2WinControlStrc* pControl, int nRow);                                // 0x004FB870
 
 int __fastcall D2Win_10188(D2WinTextBoxStrc* pTextBox, int nLineNum, int nColor); // 0x004FBDE0
 
@@ -562,7 +562,7 @@ void __fastcall GAME_SetMcpChatCallback(void (__fastcall* pfnCallback)(void* pAr
 
 int __cdecl CHATDLG_ConnectRealm(); // 0x00441A90
 
-void __stdcall sub_004FA590_RunLoop(D2LaunchCallback pfnCallback); // 0x004FA590
+void __stdcall D2Win_RunMessageLoop(D2LaunchCallback pfnCallback); // 0x004FA590
 
 void __cdecl COMCALLBACK_ClearChannel(); // 0x004495A0
 
@@ -572,9 +572,9 @@ void __cdecl CHATDLG_FreeNameList(); // 0x0043F800
 
 void __cdecl CHATDLG_FreeCellFiles(); // 0x0043D510
 
-void* __stdcall sub_005066C0(int nA, int nMode, char* szA, char* szB); // 0x005066C0
+void* __stdcall D2COMP_CreateCompositeUnit(int nA, int nMode, char* szA, char* szB); // 0x005066C0
 
-void __stdcall sub_005052B0(void* pObject, int nValue); // 0x005052B0
+void __stdcall D2COMP_SetX(void* pObject, int nValue); // 0x005052B0
 
 void __fastcall CHATDLG_SetPlayerName(void* pArg); // 0x00440D10
 
@@ -655,7 +655,7 @@ struct D2LaunchGameRecStrc;
 
 struct D2GameDetailsStrc;
 
-const Unicode* __fastcall sub_004FBB30_GetText(D2WinControlStrc* pControl); // 0x004FBB30
+const Unicode* __fastcall D2Win_10048(D2WinControlStrc* pControl); // 0x004FBB30
 
 
 
@@ -779,9 +779,9 @@ extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, size_t nSize);    
 
 int __stdcall CHATDLG_OnRealmConnectCancel(int nArg);                                                                       // 0x0043D9A0
 
-int __stdcall sub_0043DBC0(int nArg);                                                                       // 0x0043DBC0
+int __stdcall CHATDLG_OnWaitTick(int nArg);                                                                       // 0x0043DBC0
 
-int __stdcall sub_0043DBF0(int nArg);                                                                       // 0x0043DBF0
+int __stdcall CHATDLG_OnReceiveTick(int nArg);                                                                       // 0x0043DBF0
 
 
 int __stdcall CHATDLG_RequestCharLogon(const char* szName);                                                    // 0x00449E10
@@ -1072,7 +1072,7 @@ void __cdecl CHATDLG_LoadFrontEndCels()
     gpSquelchAuraCelFile = ARCHIVE_LoadCellFile(szPath, 0);
     wsprintfA(szPath, "%s\\UncompOverlays\\SelectAura", gszDataGlobal);
     gpSelectAuraCelFile = ARCHIVE_LoadCellFile(szPath, 0);
-    sub_00504D30(gpSquelchAuraCelFile, gpSelectAuraCelFile);
+    D2COMP_SetSquelchCelFiles(gpSquelchAuraCelFile, gpSelectAuraCelFile);
 }
 
 D2CelFileStrc* gpChatBackground; // 0x0077BC04
@@ -1651,7 +1651,7 @@ int __stdcall CHATDLG_OnWaitTick(SMSGHANDLER_PARAMS* pMsg)
 // 0x0043DBF0
 int __stdcall CHATDLG_OnReceiveTick(SMSGHANDLER_PARAMS* pMsg)
 {
-    sub_00449B70_Receive();
+    WINMAIN_PollMcpConnection();
 // build: symbol ?MCPCONNECT_QueryAddress@* 0x00449B30
     if (GAME_IsMcpCharLogonReceived() || !MCPCONNECT_QueryAddress() || gfRealmConnectCancelled)
     {
@@ -1684,10 +1684,10 @@ static void __cdecl CHATDLG_CreateChatCellFile(D2ConfigStrc* pInfo)
 // build: symbol ?FOG_IsExpansion@* 0x00408F20
     if ((wFlags & 4) && !(wFlags & 8) && (FOG_IsExpansion() || pInfo->nClass < 5))
         nMode = 1;
-    gpChatCellFile = (D2CelFileStrc*)sub_005066C0(pInfo->nClass, nMode, pInfo->szText0x3A1, (char*)pInfo->nComponentColors);
+    gpChatCellFile = (D2CelFileStrc*)D2COMP_CreateCompositeUnit(pInfo->nClass, nMode, pInfo->szText0x3A1, (char*)pInfo->nComponentColors);
     if (gpChatCellFile)
     {
-        sub_005052B0(gpChatCellFile, 0x42);
+        D2COMP_SetX(gpChatCellFile, 0x42);
         sub_005052F0(gpChatCellFile, 0x23B);
         sub_005051A0(gpChatCellFile, 0);
         sub_00505260(gpChatCellFile, 0);
@@ -2098,7 +2098,7 @@ void __cdecl CHATDLG_UpdateOkEnabled()
 {
     char szText[0x20];
 
-    const Unicode* pText = sub_004FDD90_GetEditText(gpChannelNameEdit);
+    const Unicode* pText = D2Win_10077_EDITBOX_GetText(gpChannelNameEdit);
     int bEnable = 0;
     if (pText)
     {
@@ -2441,7 +2441,7 @@ void __cdecl CHATDLG_ClearLadderList()
     Unicode wszText[2] = { Unicode(0), Unicode(0) };
     sprintf(szText, gszDash);
     Unicode::win2Unicode(wszText, szText, 2);
-    sub_004FCC40_AddLine(gbSelectActive, wszText, gnColor, 4, 0);
+    D2Win_10198(gbSelectActive, wszText, gnColor, 4, 0);
     TEXTBOX_SetCurrentLine(static_cast<D2WinTextBoxStrc*>(gbSelectActive), 0);
     gnSelection = -2;
 }
@@ -2790,7 +2790,7 @@ static inline void CHATDLG_SaveDefaultChannel(const char* szChannel)
 
 void __cdecl CHATDLG_DestroyDialogControls();                                                                // 0x0043DB20
 
-extern int gdwGlobal_00798CC0;                                                                              // 0x00798CC0
+extern int gfGameListControlsCreated;                                                                              // 0x00798CC0
 
 void __cdecl CHATDLG_DestroyDialogControls(); // 0x0043DB20
 
@@ -2807,7 +2807,7 @@ void __cdecl CHATDLG_ResetLaunchState()
     gbSelectActive = 0;
     CONTROL_Destroy(&gpWaitText_0077BD9C);
     CONTROL_Destroy(&gpControl_0077BD90);
-    if (gdwGlobal_00798CC0 == 1)
+    if (gfGameListControlsCreated == 1)
         CHATDLG_DestroyGameListControls();
 // build: symbol ?gnChatLaunchMode@* 0x0077BBE4
     if (gnChatLaunchMode == 3)
@@ -2850,7 +2850,7 @@ int __stdcall CHATDLG_ChatEditKeyCallback(void* pArg, int nCursor, const char* p
         char szLeft[0x100];
         char szRight[0x100];
 
-        const Unicode* pEditText = sub_004FDD90_GetEditText(gpChatEdit);
+        const Unicode* pEditText = D2Win_10077_EDITBOX_GetText(gpChatEdit);
         if (pEditText && gpSelectedChannelUser)
         {
             COMCALLBACK_CopyNamePrefix(gpSelectedChannelUser->szName, szName);
@@ -2931,7 +2931,7 @@ void __cdecl CHATDLG_CreateChatScreen()
     CHATDLG_ResetChatControls();
 
     if (gpChatCellFile)
-        sub_005041B0_Destroy(gpChatCellFile, 1);
+        D2Win_10142_CompUnitDestroy(gpChatCellFile, 1);
     gpChatCellFile = 0;
 
     BACKGROUND_SetCellFile(gpChatBackground);
@@ -2948,8 +2948,8 @@ void __cdecl CHATDLG_CreateChatScreen()
     CONTROL_SetEnabled(gapChatDlgControls[CHATINIT_CONTROL_7], 1);
 
     gpChatEdit = CONTROL_Create(&gtChatEditInit);
-    sub_004FDAD0_SetKeyCallback(gpChatEdit, sub_0043F9B0_EditKey);
-    sub_004FDB00_SetEnterCallback(gpChatEdit, CHATDLG_OnChatEditEnter);
+    EDITBOX_SetKeyFilter(gpChatEdit, sub_0043F9B0_EditKey);
+    EDITBOX_SetChangeCallback(gpChatEdit, CHATDLG_OnChatEditEnter);
     CONTROL_SetFocusedEditBox(static_cast<D2WinEditBoxStrc*>(gpChatEdit));
     sub_004FDD50_SetMaxLength(gpChatEdit, 0xC8);
     COMCALLBACK_RefreshChatButtons();
@@ -3228,7 +3228,7 @@ void __fastcall CHATDLG_FillLadderList(int nStart, int nCount, int nNameLength, 
         const int nLevel = (dwFlags >> 16) & 0xFF;
         const int nColor = !strcmp(pEntry->szName, gszSelectName) ? 0 : ((dwFlags & 0x10) ? 5 : 4);
 
-        sub_004FB870_InsertRow(gbSelectActive, i);
+        D2Win_10197(gbSelectActive, i);
         D2Win_10188(static_cast<D2WinTextBoxStrc*>(gbSelectActive), i, nColor);
 
         _itoa(i + 1, szNumber, 10);
@@ -3271,21 +3271,21 @@ void __cdecl CHATDLG_CreateClassScreen()
     pControl = CHATDLG_CreateControl(0x6A);
     TEXTBOX_AddText(pControl, D2LANG_GetStringFromTblIndex(0xFD9));
     gbSelectActive = CHATDLG_CreateControl(0x6C);
-    sub_004FC720(gbSelectActive, 0x10);
+    D2Win_10204(gbSelectActive, 0x10);
     sub_004FBC20(gbSelectActive, 5);
-    sub_004FB740(gbSelectActive, 0, -6);
+    TEXTBOX_SetLineGaps(gbSelectActive, 0, -6);
     sub_004FBC80(gbSelectActive, 0, 0);
-    sub_004FBCD0(gbSelectActive, 0, 0x10);
+    D2Win_10060(gbSelectActive, 0, 0x10);
     sub_004FBC80(gbSelectActive, 1, 0x23);
     sub_004FBC80(gbSelectActive, 2, 0xA5);
     sub_004FBC80(gbSelectActive, 3, 0xC3);
-    sub_004FBCD0(gbSelectActive, 3, 0x10);
+    D2Win_10060(gbSelectActive, 3, 0x10);
     sub_004FBC80(gbSelectActive, 4, 0xDC);
-    sub_004FBCD0(gbSelectActive, 4, 0x10);
+    D2Win_10060(gbSelectActive, 4, 0x10);
     CHATDLG_ClearLadderList();
     pControl = CHATDLG_CreateControl(0x80);
-    sub_004FD830(pControl);
-    sub_004FDA50(pControl);
+    TIMER_DisableSpaceKey(pControl);
+    TIMER_SetRepeating(pControl);
     gszSelectName[0] = 0;
 }
 
@@ -3445,7 +3445,7 @@ int __fastcall MAINMENUS_RequestProfile(int nA, int nB, int nC, int nD)
     gpLaunchFuncs->pfnBattleRequestReadUserData(nA, 3, 1, &gKey_0070CD54);
     gbFlag_0077ADA4 = 0;
     CHATDLG_ShowTimedMessage(D2LANG_GetStringFromTblIndex(0x147B), CHATDLG_SetUserDataFlag);
-    sub_004FA590_RunLoop(CHATDLG_GetUserDataReply);
+    D2Win_RunMessageLoop(CHATDLG_GetUserDataReply);
     CHATDLG_DestroyPopupControls();
     return gbFlag_0077ADA4 == 0;
 }
@@ -3606,8 +3606,8 @@ void __cdecl CHATDLG_CreateGatewayControls()
 
     gpChannelNameEdit = CONTROL_Create(&gtChannelNameEditInit);
     sub_004FDD50_SetMaxLength(gpChannelNameEdit, 0x20);
-    sub_004FDAD0_SetKeyCallback(gpChannelNameEdit, (int (__stdcall *)(D2WinControlStrc *,int,const char *))CHATDLG_ClearSelection);
-    sub_004FDB00_SetEnterCallback(gpChannelNameEdit, (int (__stdcall *)(int))CHATDLG_OnEditChange);
+    EDITBOX_SetKeyFilter(gpChannelNameEdit, (int (__stdcall *)(D2WinControlStrc *,int,const char *))CHATDLG_ClearSelection);
+    EDITBOX_SetChangeCallback(gpChannelNameEdit, (int (__stdcall *)(int))CHATDLG_OnEditChange);
 
     gpChannelListBox = CONTROL_Create(&gtChannelListInit);
 
@@ -3670,7 +3670,7 @@ unsigned long gdwChannelListLastClickTick; // 0x0077BDA8
 static __forceinline int DoubleClick()
 {
     int aText[0x40];
-    const Unicode* pEditText = sub_004FDD90_GetEditText(gpChannelNameEdit);
+    const Unicode* pEditText = D2Win_10077_EDITBOX_GetText(gpChannelNameEdit);
     if (!pEditText)
     {
         return 0;
@@ -3690,7 +3690,7 @@ int __stdcall CHATDLG_UseEditText(int nArg)
     if (!CONTROL_IsEnabled(gpChannelOkButton))
         return 0;
 
-    const Unicode* pText = sub_004FDD90_GetEditText(gpChannelNameEdit);
+    const Unicode* pText = D2Win_10077_EDITBOX_GetText(gpChannelNameEdit);
     if (pText)
     {
         UNICODE_ToAscii(szText, pText, 0x100);
@@ -3750,7 +3750,7 @@ int __stdcall CHATDLG_ListClick(D2ListMessage00441320Strc* pMsg)
         break;
     }
 
-    const Unicode* pText = sub_004FBB30_GetText(gpChannelListBox);
+    const Unicode* pText = D2Win_10048(gpChannelListBox);
     if (!pText)
     {
         return 0;
@@ -3832,7 +3832,7 @@ int __stdcall CHATDLG_OnTick(int nUnused)
     int bPending;
     do
     {
-        bPending = COMCALLBACK_PumpMessages() | sub_00449B70_Receive();
+        bPending = COMCALLBACK_PumpMessages() | WINMAIN_PollMcpConnection();
 
         switch (gnChatLaunchMode)
         {
@@ -4069,7 +4069,7 @@ int __cdecl CHATDLG_ConnectRealm()
     if (pPayload->nSize <= 8)
         return 0;
     CHATDLG_StartThread(&pPayload->tRecord);
-    sub_004FA590_RunLoop(sub_0043DBC0);
+    D2Win_RunMessageLoop(CHATDLG_OnWaitTick);
 // build: symbol ?CHATDLG_DestroyPopupControls@* 0x0043EA20
     CHATDLG_DestroyPopupControls();
 // build: symbol ?GAME_GetConnectError@* 0x00449C00
@@ -4079,7 +4079,7 @@ int __cdecl CHATDLG_ConnectRealm()
         return 0;
     }
     CHATDLG_RequestCharLogon(gpCharInfo->szCharName);
-    sub_004FA590_RunLoop(sub_0043DBF0);
+    D2Win_RunMessageLoop(CHATDLG_OnReceiveTick);
     CHATDLG_DestroyPopupControls();
     return GAME_GetConnectError() == 0;
 }
@@ -4126,8 +4126,8 @@ int __fastcall CHATDLG_RunChat(D2ConfigStrc* pInfo)
     if (gpCharInfo->szRealm0x361[0])
     {
         gpChatEdit = CONTROL_Create(&gtChatEditInit);
-        sub_004FDAD0_SetKeyCallback(gpChatEdit, sub_0043F9B0_EditKey);
-        sub_004FDB00_SetEnterCallback(gpChatEdit, CHATDLG_OnChatEditEnter);
+        EDITBOX_SetKeyFilter(gpChatEdit, sub_0043F9B0_EditKey);
+        EDITBOX_SetChangeCallback(gpChatEdit, CHATDLG_OnChatEditEnter);
         CONTROL_SetFocusedEditBox(static_cast<D2WinEditBoxStrc*>(gpChatEdit));
         sub_004FDD50_SetMaxLength(gpChatEdit, 200);
         COMCALLBACK_RefreshChatButtons();
@@ -4197,7 +4197,7 @@ int __fastcall CHATDLG_RunChat(D2ConfigStrc* pInfo)
         if (!gpCharInfo->szRealm0x361[0])
 // build: symbol ?CHATDLG_PostClearMessage@* 0x0043E570
             gpLaunchFuncs->pfnLoadBNetNews(CHATDLG_OnChatTime, (void (__cdecl*)())CHATDLG_PostClearMessage);
-        sub_004FA590_RunLoop(CHATDLG_OnTick);
+        D2Win_RunMessageLoop(CHATDLG_OnTick);
 // build: symbol ?GAME_IsMcpCreateQueued@* 0x00449E40
         if (GAME_IsMcpCreateQueued())
         {
@@ -4622,7 +4622,7 @@ void __fastcall CHATDLG_HandleGameListReply(D2LaunchReplyStrc* pReply)
 }
 
 
-int __fastcall sub_004FBD20_GetLastRow(D2WinControlStrc* pControl); // 0x004FBD20
+int __fastcall D2Win_10061(D2WinControlStrc* pControl); // 0x004FBD20
 
 int __fastcall D2Win_10057(D2WinControlStrc* pControl, const char* szText, int nLineNum, int nColumn); // 0x004FCD40
 
@@ -4645,7 +4645,7 @@ void __cdecl CHATDLG_FillGameListControl()
     if (!gpGameList)
         return;
 
-    const Unicode* pSel = sub_004FBB30_GetText(gpGameList);
+    const Unicode* pSel = D2Win_10048(gpGameList);
     int bHaveSel = 0;
     if (pSel)
     {
@@ -4665,7 +4665,7 @@ void __cdecl CHATDLG_FillGameListControl()
     for (int i = 0; i < gnLastGameCount; ++i)
     {
         TEXTBOX_AddAnsiText(gpGameList, gaGames[i].szName);
-        int nRow = sub_004FBD20_GetLastRow(gpGameList);
+        int nRow = D2Win_10061(gpGameList);
         if (!bNoNumbers)
         {
             _itoa(*(unsigned short*)gaGames[i].wValue0x31, szNumber, 10);
@@ -4752,7 +4752,7 @@ static int __stdcall CHATDLG_OnGameListEvent(SMSGHANDLER_PARAMS* pMsg)
 
         if (MCPCONNECT_QueryAddress())
         {
-            const Unicode* pText = sub_004FBB30_GetText(gpGameList);
+            const Unicode* pText = D2Win_10048(gpGameList);
             if (pText)
             {
                 char szText[0x100];
@@ -4880,7 +4880,7 @@ void __cdecl CHATDLG_DestroyJoinControls()
     CONTROL_Destroy(&gpJoinName);
     CONTROL_Destroy(&gpJoinPassword);
     CONTROL_Destroy(&gpGameList);
-    CONTROL_Destroy(&gpControl_00798BC4);
+    CONTROL_Destroy(&gpGameInfoText);
     CONTROL_Destroy(&gpJoinButton);
     CONTROL_Destroy(&gpControl_00798BD0);
     CONTROL_Destroy(&gpJoinGameTitle);
@@ -4941,7 +4941,7 @@ void __cdecl CHATDLG_DestroyCreateControls()
     CONTROL_Destroy(&gpMaxPlayersBoxImage);
     CONTROL_Destroy(&gpControl_00798C10);
     sub_004FA450_SetActive(gapChatDlgControls[CHATINIT_QUITBUTTON]);
-    sub_0043D990();
+    CHATDLG_ActivateChatEdit();
 }
 
 
@@ -4959,7 +4959,7 @@ extern D2WinControlStrc* gpEditBox_00798C3C; // 0x00798C3C
 int __cdecl CHATDLG_GetMaxPlayers()
 {
     char szText[5];
-    const Unicode* pText = sub_004FDD90_GetEditText(gpMaxPlayerControl);
+    const Unicode* pText = D2Win_10077_EDITBOX_GetText(gpMaxPlayerControl);
     UNICODE_ToUtf8(szText, pText, 5);
     return atoi(szText);
 }
@@ -4968,7 +4968,7 @@ int __cdecl CHATDLG_GetMaxPlayers()
 int __cdecl CHATDLG_GetLevelRange()
 {
     char szText[5];
-    const Unicode* pText = sub_004FDD90_GetEditText(gpEditBox_00798C3C);
+    const Unicode* pText = D2Win_10077_EDITBOX_GetText(gpEditBox_00798C3C);
     UNICODE_ToUtf8(szText, pText, 5);
     return atoi(szText);
 }
@@ -4977,7 +4977,7 @@ int __cdecl CHATDLG_GetLevelRange()
 int __stdcall CHATDLG_IncrementMaxPlayers(int nArg)
 {
     char szText[5];
-    const Unicode* pText = sub_004FDD90_GetEditText(gpMaxPlayerControl);
+    const Unicode* pText = D2Win_10077_EDITBOX_GetText(gpMaxPlayerControl);
     UNICODE_ToUtf8(szText, pText, 5);
     int nValue = atoi(szText);
     if (nValue < 8)
@@ -4992,7 +4992,7 @@ int __stdcall CHATDLG_IncrementMaxPlayers(int nArg)
 int __stdcall CHATDLG_DecrementMaxPlayers(int nArg)
 {
     char szText[5];
-    const Unicode* pText = sub_004FDD90_GetEditText(gpMaxPlayerControl);
+    const Unicode* pText = D2Win_10077_EDITBOX_GetText(gpMaxPlayerControl);
     UNICODE_ToUtf8(szText, pText, 5);
     int nValue = atoi(szText);
     if (nValue > 1)
@@ -5006,7 +5006,7 @@ int __stdcall CHATDLG_DecrementMaxPlayers(int nArg)
 int __stdcall CHATDLG_IncrementLevelRange(int nArg)
 {
     char szText[5];
-    const Unicode* pText = sub_004FDD90_GetEditText(gpEditBox_00798C3C);
+    const Unicode* pText = D2Win_10077_EDITBOX_GetText(gpEditBox_00798C3C);
     UNICODE_ToUtf8(szText, pText, 5);
     int nValue = atoi(szText);
     if (nValue < 0x63)
@@ -5020,7 +5020,7 @@ int __stdcall CHATDLG_IncrementLevelRange(int nArg)
 int __stdcall CHATDLG_DecrementLevelRange(int nArg)
 {
     char szText[5];
-    const Unicode* pText = sub_004FDD90_GetEditText(gpEditBox_00798C3C);
+    const Unicode* pText = D2Win_10077_EDITBOX_GetText(gpEditBox_00798C3C);
     UNICODE_ToUtf8(szText, pText, 5);
     int nValue = atoi(szText);
     if (nValue > 0)
@@ -5081,7 +5081,7 @@ void __cdecl CHATDLG_UpdateCreateButton()
     int bPlayers = 0;
     int bLevel = 0;
 
-    const Unicode* pText = sub_004FDD90_GetEditText(gpCreateName);
+    const Unicode* pText = D2Win_10077_EDITBOX_GetText(gpCreateName);
     if (pText)
     {
         UNICODE_ToAscii(szText, pText, 0x10);
@@ -5092,7 +5092,7 @@ void __cdecl CHATDLG_UpdateCreateButton()
 
     if (MCPCONNECT_QueryAddress())
     {
-        pText = sub_004FDD90_GetEditText(gpMaxPlayerControl);
+        pText = D2Win_10077_EDITBOX_GetText(gpMaxPlayerControl);
         if (pText)
         {
             UNICODE_ToAscii(szText, pText, 3);
@@ -5112,7 +5112,7 @@ void __cdecl CHATDLG_UpdateCreateButton()
 
         if (sub_00500960_IsPressed(gpLevelDiffCheck))
         {
-            pText = sub_004FDD90_GetEditText(gpEditBox_00798C3C);
+            pText = D2Win_10077_EDITBOX_GetText(gpEditBox_00798C3C);
             UNICODE_ToAscii(szText, pText, 3);
             if (strlen(szText) && atoi(szText) >= 0)
                 bLevel = 1;
@@ -5141,7 +5141,7 @@ void __cdecl CHATDLG_UpdateJoinButtonState()
 {
     char szText[0x100];
 
-    const Unicode* pText = sub_004FDD90_GetEditText(gpJoinName);
+    const Unicode* pText = D2Win_10077_EDITBOX_GetText(gpJoinName);
     int bEnable = 0;
     if (pText)
     {
@@ -5269,8 +5269,8 @@ int __stdcall CHATDLG_JoinByName(int nArg)
     if (!CONTROL_IsEnabled(gpJoinButton))
         return 0;
 
-    const Unicode* pName = sub_004FDD90_GetEditText(gpJoinName);
-    const Unicode* pPassword = sub_004FDD90_GetEditText(gpJoinPassword);
+    const Unicode* pName = D2Win_10077_EDITBOX_GetText(gpJoinName);
+    const Unicode* pPassword = D2Win_10077_EDITBOX_GetText(gpJoinPassword);
     if (pName)
     {
         UNICODE_ToAscii(szName, pName, 0x100);
@@ -5465,7 +5465,7 @@ void __cdecl CHATDLG_DestroyProfileControls()
         CONTROL_Destroy(&gpControl_00798CA8);
     }
     sub_004FA450_SetActive(gapChatDlgControls[CHATINIT_QUITBUTTON]);
-    sub_0043D990();
+    CHATDLG_ActivateChatEdit();
 }
 
 // 0x00443EF0
@@ -5559,9 +5559,9 @@ int __stdcall CHARSEL_SubmitProfile(int nArg)
         char szB[0x28 + 1];
         char szC[0xC8 + 1];
 
-        const Unicode* pTextA = sub_004FDD90_GetEditText(gpSubmitEditA);
-        const Unicode* pTextB = sub_004FDD90_GetEditText(gpSubmitEditB);
-        const Unicode* pTextC = sub_004FDD90_GetEditText(gpSubmitEditC);
+        const Unicode* pTextA = D2Win_10077_EDITBOX_GetText(gpSubmitEditA);
+        const Unicode* pTextB = D2Win_10077_EDITBOX_GetText(gpSubmitEditB);
+        const Unicode* pTextC = D2Win_10077_EDITBOX_GetText(gpSubmitEditC);
 // build: symbol ?gpCharInfo@* 0x0077BBD8
         char* szName = gpCharInfo->szAccount;
         UNICODE_ToAscii(szA, pTextA, 0x8);
@@ -5881,7 +5881,7 @@ void __cdecl CHATDLG_UpdateLevelControls()
 
 int __fastcall EDITBOX_SetAnsiText(D2WinControlStrc* pControl, const char* szText); // 0x004FFE10
 
-extern const char gszFormatInt_006D57BC[]; // 0x006D57BC
+extern const char gszFormatD[]; // 0x006D57BC
 
 D2WinControlStrc* gpLevelDiffCheck; // 0x00798C40
 
@@ -5901,7 +5901,7 @@ void __cdecl CHATDLG_LoadLevelRestriction()
         CHATDLG_UpdateLevelControls();
         return;
     }
-    SStrPrintf(szText, 4, gszFormatInt_006D57BC, nValue);
+    SStrPrintf(szText, 4, gszFormatD, nValue);
     EDITBOX_SetAnsiText((D2WinEditBoxStrc*)gpEditBox_00798C3C, szText);
     BUTTON_SetIsPressed(static_cast<D2WinButtonStrc*>(gpLevelDiffCheck), 1);
     CHATDLG_UpdateLevelControls();
@@ -6112,7 +6112,7 @@ void __fastcall CHATDLG_ShowUserInfoDialog(const char* szUser, const char* szTex
         gpSelectButton = CONTROL_Create(&gtSelectButtonInit);
     }
     CHATDLG_CreateProfileControls();
-    sub_0043D990();
+    CHATDLG_ActivateChatEdit();
     CHATDLG_SetPendingName(nA, nB, szText);
 }
 
@@ -6174,11 +6174,11 @@ void __cdecl CHATDLG_CreateJoinScreen()
     sub_004FA450_SetActive(gpControl_00798BD0);
     gpJoinName = CONTROL_Create(&gtJoinNameInit);
     sub_004FDD50_SetMaxLength(gpJoinName, 0x10);
-    sub_004FDAD0_SetKeyCallback(gpJoinName, CHATDLG_JoinNameKey);
-    sub_004FDB00_SetEnterCallback(gpJoinName, CHATDLG_JoinNameEnter);
+    EDITBOX_SetKeyFilter(gpJoinName, CHATDLG_JoinNameKey);
+    EDITBOX_SetChangeCallback(gpJoinName, CHATDLG_JoinNameEnter);
     gpJoinPassword = CONTROL_Create(&gtJoinPasswordInit);
     sub_004FDD50_SetMaxLength(gpJoinPassword, 0x10);
-    sub_004FDAD0_SetKeyCallback(gpJoinPassword, (int (__stdcall*)(D2WinControlStrc*, int, const char*))CHATDLG_IsPrintableChar);
+    EDITBOX_SetKeyFilter(gpJoinPassword, (int (__stdcall*)(D2WinControlStrc*, int, const char*))CHATDLG_IsPrintableChar);
     sub_004FDDD0_LinkTab(gpJoinName, gpJoinPassword);
     sub_004FDDD0_LinkTab(gpJoinPassword, gpJoinName);
 // build: symbol ?gpGameList@* 0x00798BC0
@@ -6188,7 +6188,7 @@ void __cdecl CHATDLG_CreateJoinScreen()
         sub_004FBC20(gpGameList, 2);
         sub_004FBC80(gpGameList, 1, 0x87);
     }
-    gpControl_00798BC4 = CONTROL_Create(&gtGameInfoTextInit);
+    gpGameInfoText = CONTROL_Create(&gtGameInfoTextInit);
     const unsigned long dwElapsed = GetTickCount() - gdwLastRefresh;
     if (dwElapsed >= 0x1388)
     {
@@ -6211,7 +6211,7 @@ int __stdcall COMCALLBACK_OnChatPanelClick(int nArg); // 0x00446950
 int __stdcall COMCALLBACK_SendEmoteLine(int nUnused); // 0x00446970
 int __stdcall COMCALLBACK_SquelchSelectedUser(int nUnused); // 0x00448E30
 int __stdcall COMCALLBACK_UnsquelchSelectedUser(int nUnused); // 0x00448F60
-extern "C" void __cdecl sub_00441320(); // 0x00441320
+extern "C" void __cdecl CHATDLG_ListClick(); // 0x00441320
 int __stdcall COMCALLBACK_OpenJoinScreen(int nArg); // 0x00446780
 int __stdcall COMCALLBACK_OpenCreateScreen(int nArg); // 0x004467D0
 int __stdcall COMCALLBACK_OnActivate(SMSGHANDLER_PARAMS* pMsg); // 0x00447A90
@@ -7234,7 +7234,7 @@ extern "C" struct d2data_0070D990_t gData_0070D990 = { // 0x0070D990
 extern "C" struct d2data_0070D9F0_t gData_0070D9F0 = { // 0x0070D9F0
     { 0x04, 0x00, 0x00, 0x00, 0xB0, 0x01, 0x00, 0x00, 0x8D, 0x01, 0x00, 0x00, 0x41, 0x01, 0x00, 0x00, 0xC8 },
     &gpBnetJoinGameScrollBarsCelFile,
-    &sub_00441320,
+    &CHATDLG_ListClick,
     &gData_0070CDD0,
     &gData_0070CD84,
     { 0x05, 0x00, 0x00, 0x00 }

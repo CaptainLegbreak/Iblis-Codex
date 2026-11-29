@@ -317,9 +317,8 @@ void __stdcall TileAddAddSubTile(D2CmpTileStrc* pTile, unsigned char* pPixels, i
         pTile->nMinY = nY - 0x20;
 }
 
-// Kept noinline: a static that takes its arguments in registers; TileExtractFloorSubTile (0x609980) calls it out of line in the image (the #368 case).
 // 0x00609940
-static __declspec(noinline) int __stdcall TileHasNonKeyPixel(D2CmpColorStrc tColor, const unsigned char* pData)
+static int __stdcall TileHasNonKeyPixel(D2CmpColorStrc tColor, const unsigned char* pData)
 {
     for (int i = 0; i < 0x200; i++)
     {
@@ -416,7 +415,7 @@ void __stdcall TileAddAddFloorTile(D2CmpTileStrc* pTile, const unsigned char* pP
 }
 
 // 0x00609BF0
-static void TileCopySubTile(D2CmpSubTileRecordStrc* pSub, D2CmpTileNodeStrc* pNode)
+static inline void TileCopySubTile(D2CmpSubTileRecordStrc* pSub, D2CmpTileNodeStrc* pNode)
 {
     pSub->nX = pNode->nX;
     pSub->nY = pNode->nY;

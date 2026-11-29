@@ -22,20 +22,20 @@ bool __fastcall FAULT_RunSurvey(const char* szExePath) {
  return true;
 }
 
-int __fastcall sub_00517AD6_Check(void* pContext); // 0x00517AD6
-bool __fastcall sub_00517C30_Read(void* pContext, char* pBuffer, int nSize); // 0x00517C30
+int __fastcall FAULT_VerifyFileTrust(const char* szPath); // 0x00517AD6
+bool __fastcall FAULT_GetSignerOrganization(const char* szFilePath, char* szName, int nNameSize); // 0x00517C30
 int __cdecl sub_00686040_Compare(const void* pA, const void* pB, unsigned int nSize); // 0x00686040
 extern const char* gpReference; // 0x0072F9F0
 
 // 0x00516DE1
-bool __fastcall FAULT_CanRunSurvey(void* pContext)
+bool __fastcall FAULT_CanRunSurvey(const char* szExePath)
 {
     char szBuffer[0x200];
-    if (sub_00517AD6_Check(pContext))
+    if (FAULT_VerifyFileTrust(szExePath))
     {
         return false;
     }
-    bool bResult = sub_00517C30_Read(pContext, szBuffer, sizeof(szBuffer));
+    bool bResult = FAULT_GetSignerOrganization(szExePath, szBuffer, sizeof(szBuffer));
     if (bResult)
     {
         bResult = sub_00686040_Compare(szBuffer, gpReference, sizeof(szBuffer)) == 0;

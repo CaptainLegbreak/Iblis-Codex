@@ -901,7 +901,7 @@ D2CelFileStrc* gpMiniConvertCel; // 0x007BCC28
 
 D2CelFileStrc* gpShopInvChar6TabCel; // 0x007BCC38
 
-void* gapHirelingIcons[7]; // 0x007BEEB0
+D2CelFileStrc* gapHirelingIcons[7]; // 0x007BEEB0
 
 extern unsigned int gButtonA; // 0x007BCE30
 

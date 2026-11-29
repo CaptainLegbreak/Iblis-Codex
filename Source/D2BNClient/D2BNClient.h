@@ -67,7 +67,7 @@ int __stdcall SFileOpenFileEx(void* hMpq, const char* szFileName, unsigned int d
 int __stdcall SLogCreate(const char* szFileName, unsigned long dwFlags, void** phLog); // 0x0041FD40
 int __stdcall SRegLoadData(const char* szKeyName, const char* szValueName, unsigned int nFlags, void* pBuffer, unsigned int nBufferSize, unsigned int* pnBytesRead); // 0x00414DE0
 unsigned int __stdcall SStrPack(char* dest, const char* source, unsigned int limit); // 0x00413800
-void __cdecl sub_00518C70_LogIndent(int nChannel, int nDelta); // 0x00518C70
+int __cdecl BNDOWNLOAD_ConfigureLog(int nMode, int nValue); // 0x00518C70
 void __cdecl sub_00520AD0_SetDisconnected(); // 0x00520AD0
 void __fastcall FOG_SOCKET_Destroy(FSafeSock* pSafeSock); // 0x0040DBD0
 void __fastcall BNDOWNLOAD_HashBuffer(unsigned char* pDigest, const void* pData, unsigned int nLength); // 0x005209D0
@@ -151,7 +151,7 @@ typedef unsigned int size_t;
 struct D2CDKeyInfoStrc;
 void __fastcall sub_00518BC0_Field00(void* pArg); // 0x00518BC0
 void __cdecl BNDOWNLOAD_LogPrintf(const char* szFormat, ...); // 0x00518D40
-void __cdecl sub_00519000_InitCryptTable(); // 0x00519000
+void __cdecl CACHE_InitCryptTable(); // 0x00519000
 void __cdecl CACHE_FreeCache(); // 0x00519300
 int __fastcall CACHE_FreeCachedFile(void* pData, unsigned int nSize); // 0x005193C0
 int __fastcall CACHE_LoadCachedFile(const char* szName,D2FileTimeStrc* time,void** data,unsigned int* size); // 0x00519920
@@ -177,7 +177,7 @@ int __fastcall BNSEND_GetReadUserDataReply(unsigned int nKeys, unsigned int nCoo
 int __fastcall BNSEND_SetEmail(const char* szEmail); // 0x0051BA00
 int __fastcall BNSEND_ResetPassword(const char* szAccountName, const char* szEmail); // 0x0051BAA0
 int __fastcall BNSEND_ChangeEmail(const char* first,const char* second,const char* third); // 0x0051BB90
-int __cdecl sub_0051BEC0_IsExpansion(); // 0x0051BEC0
+int __cdecl BNCLIENT_IsExpansion(); // 0x0051BEC0
 void __fastcall BNSEND_GetDnsPending(int* pState); // 0x0051C210
 int __fastcall BNSEND_Logon(const char* szName, const char* szPassword); // 0x0051C240
 int __cdecl BNSEND_GetLogonResult(); // 0x0051C290

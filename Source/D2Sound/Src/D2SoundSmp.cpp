@@ -535,7 +535,7 @@ unsigned int __fastcall D2SOUNDSMP_GetStreamPosition(D2SoundStrc* pSound)
     {
         unsigned int nValueA;
         unsigned int nValueB;
-        if (sub_00418140(pSound->hStream, &nValueA, &nValueB))
+        if (SFileDdaGetPos(pSound->hStream, &nValueA, &nValueB))
         {
             LeaveCriticalSection(&gtSoundLock);
             return nValueA >> 2;
@@ -908,7 +908,7 @@ unsigned long __stdcall D2SOUNDSMP_SoundThreadProc(void* pParameter)
             {
                 unsigned int nValueA;
                 unsigned int nValueB;
-                if (!sub_00418140(pSound->hStream, &nValueA, &nValueB))
+                if (!SFileDdaGetPos(pSound->hStream, &nValueA, &nValueB))
                 {
                     sub_00515EE0_StopSoundInline(pSound);
                 }

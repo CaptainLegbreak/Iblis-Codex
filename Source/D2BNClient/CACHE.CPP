@@ -118,7 +118,7 @@ extern "C" __declspec(dllimport) int __stdcall SystemTimeToFileTime(const D2Syst
 static void CACHE_GetCacheFilePath(char* szPath); // 0x00519220
 
 // 0x00518DE0
-static inline unsigned int sub_00518DE0_Crc32(const void* pData, unsigned int nSize)
+static inline unsigned int CACHE_Crc32(const void* pData, unsigned int nSize)
 {
     VALIDATEBEGIN;
     VALIDATE(pData || !nSize);
@@ -168,7 +168,7 @@ static void sub_00518EC0_EncryptBlock(unsigned int* pData, unsigned int nLength,
 }
 
 // 0x00518F30
-static D2FileTimeStrc* sub_00518F30_GetCacheFileTime(unsigned int nSeconds)
+static D2FileTimeStrc* CACHE_GetCacheFileTime(unsigned int nSeconds)
 {
     if (nSeconds != gnCacheTimeSeconds || GetTickCount() != gdwCacheTimeTick)
     {
@@ -183,7 +183,7 @@ static D2FileTimeStrc* sub_00518F30_GetCacheFileTime(unsigned int nSeconds)
 }
 
 // 0x00518FA0
-static unsigned int __stdcall sub_00518FA0_HashString(unsigned int nHashType, const char* szString)
+static unsigned int __stdcall CACHE_HashString(unsigned int nHashType, const char* szString)
 {
     unsigned int dwSeed1 = 0x7FED7FED;
     unsigned int dwSeed2 = 0xEEEEEEEE;
@@ -199,9 +199,9 @@ static unsigned int __stdcall sub_00518FA0_HashString(unsigned int nHashType, co
 // 0x00519110
 static int __stdcall CACHE_FindHashEntry(const char* szName, unsigned int dwLocale)
 {
-    unsigned int dwHash = sub_00518FA0_HashString(0, szName);
-    unsigned int dwNameA = sub_00518FA0_HashString(1, szName);
-    unsigned int dwNameB = sub_00518FA0_HashString(2, szName);
+    unsigned int dwHash = CACHE_HashString(0, szName);
+    unsigned int dwNameA = CACHE_HashString(1, szName);
+    unsigned int dwNameB = CACHE_HashString(2, szName);
     unsigned int nSize = gpCacheHeader->nHashTableSize;
     unsigned int dwIndex = dwHash & (nSize - 1);
     D2CacheHashEntryStrc* pTable = gpCacheHashTable;
@@ -345,7 +345,7 @@ int __cdecl CACHE_LoadCache()
     }
 
     gpCacheCryptTable = (unsigned int*)SMemAlloc(0x1400, ".\\CACHE.CPP", 0x193, 0);
-    sub_00519000_InitCryptTable();
+    CACHE_InitCryptTable();
     gpCacheHeader = (D2CacheHeaderStrc*)SMemAlloc(sizeof(D2CacheHeaderStrc), ".\\CACHE.CPP", 0x197, 8);
     nFileSize = GetFileSize(ghCacheFile, 0);
     if (nFileSize && nFileSize <= 0xA00000)
@@ -426,13 +426,13 @@ int __cdecl CACHE_LoadCache()
             goto error;
         }
 
-        if (gpCacheHeader->dwHashCrc != sub_00518DE0_Crc32(gpCacheHashTable, nHashSize))
+        if (gpCacheHeader->dwHashCrc != CACHE_Crc32(gpCacheHashTable, nHashSize))
         {
             nError = 9;
             goto error;
         }
 
-        sub_00518E60_DecryptBlock((unsigned int*)gpCacheHashTable, nHashSize, sub_00518FA0_HashString(3, "(hash table)"));
+        sub_00518E60_DecryptBlock((unsigned int*)gpCacheHashTable, nHashSize, CACHE_HashString(3, "(hash table)"));
 
         nBlockSize = gpCacheHeader->nBlockTableSize;
         if (nBlockSize < 0x400)
@@ -455,13 +455,13 @@ int __cdecl CACHE_LoadCache()
             goto error;
         }
 
-        if (gpCacheHeader->dwBlockCrc != sub_00518DE0_Crc32(gpCacheBlockTable, nBlockSize))
+        if (gpCacheHeader->dwBlockCrc != CACHE_Crc32(gpCacheBlockTable, nBlockSize))
         {
             nError = 12;
             goto error;
         }
 
-        sub_00518E60_DecryptBlock((unsigned int*)gpCacheBlockTable, nBlockSize, sub_00518FA0_HashString(3, "(block table)"));
+        sub_00518E60_DecryptBlock((unsigned int*)gpCacheBlockTable, nBlockSize, CACHE_HashString(3, "(block table)"));
         goto loaded;
 
 error:
@@ -543,18 +543,18 @@ static __forceinline int sub_00519920_ReadEntry(const char* szName,D2FileTimeStr
  ReadFile(ghCacheFile,(char*)&header+4,sizeof(header)-4,&count,0);
  if(count!=sizeof(header)-4){*pArchiveError=4;return 0;}
  unsigned int stored=header.dwCrc;header.dwCrc=0;
- unsigned int crc=sub_00518DE0_Crc32(&header,sizeof(header));
+ unsigned int crc=CACHE_Crc32(&header,sizeof(header));
  if(stored!=crc){*pFileError=1;return 0;}header.dwCrc=stored;
  }
  if(_stricmp(szName,header.szName)){*pFileError=2;return 0;}
- tCreated=(D2FileTimeStrc*)sub_00518F30_GetCacheFileTime(0);
+ tCreated=(D2FileTimeStrc*)CACHE_GetCacheFileTime(0);
  if(CompareFileTime(tCreated,&header.tExpiry)>0){*pFileError=3;return 0;}
  if(gpCacheBlockTable[block].dwDataSize>0x1000000){*pArchiveError=5;return 0;}
  if(time)*time=header.tFileTime;
- header.tLastAccess=*(D2FileTimeStrc*)sub_00518F30_GetCacheFileTime(0);
+ header.tLastAccess=*(D2FileTimeStrc*)CACHE_GetCacheFileTime(0);
  SetFilePointer(ghCacheFile,gpCacheBlockTable[block].dwOffset,0,0);
  header.dwCrc=0;
- header.dwCrc=sub_00518DE0_Crc32(&header,sizeof(header));
+ header.dwCrc=CACHE_Crc32(&header,sizeof(header));
  {unsigned int writeSize=header.dwSize;if(writeSize>sizeof(header))writeSize=sizeof(header);
  unsigned long written;
  WriteFile(ghCacheFile,&header,writeSize,&written,0);
@@ -563,7 +563,7 @@ static __forceinline int sub_00519920_ReadEntry(const char* szName,D2FileTimeStr
  SetFilePointer(ghCacheFile,gpCacheBlockTable[block].dwOffset+header.dwSize,0,0);
  ReadFile(ghCacheFile,*data,gpCacheBlockTable[block].dwDataSize,(unsigned long*)size,0);
  if(*size!=gpCacheBlockTable[block].dwDataSize){*pArchiveError=7;return 0;}
- if(header.dwDataCrc!=sub_00518DE0_Crc32(*data,*size)){*pFileError=4;return 0;}
+ if(header.dwDataCrc!=CACHE_Crc32(*data,*size)){*pFileError=4;return 0;}
  return 1;
 }
 
@@ -634,7 +634,7 @@ int __fastcall CACHE_WriteCachedFile(const char* szName, const void* pData, unsi
                 break;
             }
 
-            if (CompareFileTime(sub_00518F30_GetCacheFileTime(0), &tOld.tStale) > 0)
+            if (CompareFileTime(CACHE_GetCacheFileTime(0), &tOld.tStale) > 0)
             {
                 break;
             }
@@ -667,9 +667,9 @@ int __fastcall CACHE_WriteCachedFile(const char* szName, const void* pData, unsi
     }
 
     {
-        const unsigned int dwIndex = sub_00518FA0_HashString(0, szName);
-        const unsigned int dwNameA = sub_00518FA0_HashString(1, szName);
-        const unsigned int dwNameB = sub_00518FA0_HashString(2, szName);
+        const unsigned int dwIndex = CACHE_HashString(0, szName);
+        const unsigned int dwNameA = CACHE_HashString(1, szName);
+        const unsigned int dwNameB = CACHE_HashString(2, szName);
         unsigned int nSlot = dwIndex & (gpCacheHeader->nHashTableSize - 1);
         const unsigned int nStart = nSlot;
         D2CacheHashEntryStrc* pTable = gpCacheHashTable;
@@ -705,22 +705,22 @@ int __fastcall CACHE_WriteCachedFile(const char* szName, const void* pData, unsi
     memset(&tRecord, 0, sizeof(tRecord));
     tRecord.dwSize = 0x144;
 
-    const D2FileTimeStrc* pTime1 = sub_00518F30_GetCacheFileTime(0);
+    const D2FileTimeStrc* pTime1 = CACHE_GetCacheFileTime(0);
     tRecord.tCreated.dwLowDateTime = pTime1->dwLowDateTime;
     tRecord.tCreated.dwHighDateTime = pTime1->dwHighDateTime;
     tRecord.tFileTime.dwLowDateTime = pFileTime->dwLowDateTime;
     tRecord.tFileTime.dwHighDateTime = pFileTime->dwHighDateTime;
-    const D2FileTimeStrc* pTime2 = sub_00518F30_GetCacheFileTime(nSeconds1);
+    const D2FileTimeStrc* pTime2 = CACHE_GetCacheFileTime(nSeconds1);
     tRecord.tStale.dwLowDateTime = pTime2->dwLowDateTime;
     tRecord.tStale.dwHighDateTime = pTime2->dwHighDateTime;
-    const D2FileTimeStrc* pTime3 = sub_00518F30_GetCacheFileTime(nSeconds2);
+    const D2FileTimeStrc* pTime3 = CACHE_GetCacheFileTime(nSeconds2);
     tRecord.tExpiry.dwLowDateTime = pTime3->dwLowDateTime;
     tRecord.tExpiry.dwHighDateTime = pTime3->dwHighDateTime;
-    const D2FileTimeStrc* pTime4 = sub_00518F30_GetCacheFileTime(0);
+    const D2FileTimeStrc* pTime4 = CACHE_GetCacheFileTime(0);
     tRecord.tLastAccess.dwLowDateTime = pTime4->dwLowDateTime;
     tRecord.tLastAccess.dwHighDateTime = pTime4->dwHighDateTime;
     strcpy(tRecord.szName, szName);
-    tRecord.dwDataCrc = sub_00518DE0_Crc32(pData, nSize);
+    tRecord.dwDataCrc = CACHE_Crc32(pData, nSize);
     {
         unsigned int nLeft = sizeof(tRecord);
         const unsigned char* pBytes = (const unsigned char*)&tRecord;
@@ -761,8 +761,8 @@ int __fastcall CACHE_WriteCachedFile(const char* szName, const void* pData, unsi
         unsigned int* pBuffer = (unsigned int*)SMemAlloc(nHashBytes > nBlockBytes ? nHashBytes : nBlockBytes, ".\\CACHE.CPP", 0x391, 0);
         SetFilePointer(ghCacheFile, gpCacheHeader->dwHashOffset, 0, 0);
         memcpy(pBuffer, gpCacheHashTable, nHashBytes);
-        sub_00518EC0_EncryptBlock(pBuffer, nHashBytes, sub_00518FA0_HashString(3, "(hash table)"));
-        gpCacheHeader->dwHashCrc = sub_00518DE0_Crc32(pBuffer, nHashBytes);
+        sub_00518EC0_EncryptBlock(pBuffer, nHashBytes, CACHE_HashString(3, "(hash table)"));
+        gpCacheHeader->dwHashCrc = CACHE_Crc32(pBuffer, nHashBytes);
         WriteFile(ghCacheFile, pBuffer, nHashBytes, &nCount, 0);
         if (nCount != nHashBytes)
         {
@@ -773,8 +773,8 @@ int __fastcall CACHE_WriteCachedFile(const char* szName, const void* pData, unsi
 
         SetFilePointer(ghCacheFile, gpCacheHeader->dwBlockOffset, 0, 0);
         memcpy(pBuffer, gpCacheBlockTable, nBlockBytes);
-        sub_00518EC0_EncryptBlock(pBuffer, nBlockBytes, sub_00518FA0_HashString(3, "(block table)"));
-        gpCacheHeader->dwBlockCrc = sub_00518DE0_Crc32(pBuffer, nBlockBytes);
+        sub_00518EC0_EncryptBlock(pBuffer, nBlockBytes, CACHE_HashString(3, "(block table)"));
+        gpCacheHeader->dwBlockCrc = CACHE_Crc32(pBuffer, nBlockBytes);
         WriteFile(ghCacheFile, pBuffer, nBlockBytes, &nCount, 0);
         SMemFree(pBuffer, ".\\CACHE.CPP", 0x3AB, 0);
         if (nCount != nBlockBytes)

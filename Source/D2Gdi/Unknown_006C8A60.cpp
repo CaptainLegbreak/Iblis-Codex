@@ -19,7 +19,7 @@ static inline int sub_006C8A60_Clip(int nValue, int nSize)
 }
 
 // 0x006C8A60
-void __fastcall sub_006C8A60_Draw(int nX1, int nY1, int nX2, int nY2, unsigned char nColor, int nLevel)
+void __fastcall GDI_DrawBox(int nX1, int nY1, int nX2, int nY2, unsigned char nColor, int nLevel)
 {
     int nMode;
     unsigned char* pTable = (unsigned char*)GDICORE_GetSetting(nLevel, &nMode);
@@ -96,7 +96,7 @@ void __fastcall GDICORE_DrawAlpha(int nArg1, int nArg2, int a, int b, int c, uns
         nLevel = 0;
     else
         return;
-    sub_006C8A60_Draw(nArg1, nArg2, a, b, c, nLevel);
+    GDI_DrawBox(nArg1, nArg2, a, b, c, nLevel);
 }
 
 // 0x006C8C50
@@ -112,7 +112,7 @@ extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
 extern int gnRenderHeight; // 0x007C913C
 
-void __fastcall sub_006C90E0_GdiUtilFilledRect(tagRECT* pRect, unsigned char nColor); // 0x006C90E0
+void __fastcall GDI_UtilFilledRect(tagRECT* pRect, unsigned char nColor); // 0x006C90E0
 void __stdcall sub_006C9220_ClearBuffer(int bPartial); // 0x006C9220
 
 int gnRenderHeight; // 0x007C913C
@@ -125,7 +125,7 @@ static inline void __fastcall GDI_PutPixel(int nX, int nY, unsigned char nColor)
 }
 
 // 0x006C8C80
-void __fastcall sub_006C8C80_GdiDrawLine(int nX1, int nY1, int nX2, int nY2, unsigned char nColor, int nUnused)
+void __fastcall GDI_DrawLine(int nX1, int nY1, int nX2, int nY2, unsigned char nColor, int nUnused)
 {
     int nX = nX1;
     int nY = nY1;
@@ -190,7 +190,7 @@ void __fastcall sub_006C8C80_GdiDrawLine(int nX1, int nY1, int nX2, int nY2, uns
 }
 
 // 0x006C90E0
-void __fastcall sub_006C90E0_FillRect(tagRECT* pRect, int nColor)
+void __fastcall GDI_UtilFilledRect(tagRECT* pRect, int nColor)
 {
     D2_ASSERT(pRect->left <= pRect->right, 0x15E);
     D2_ASSERT(pRect->top <= pRect->bottom, 0x15F);
@@ -261,14 +261,14 @@ void __fastcall sub_006C90E0_FillRect(tagRECT* pRect, int nColor)
 }
 
 // 0x006C91D0
-void __fastcall sub_006C91D0_GdiUtilPoint(tagPOINT* pPoint, unsigned char nSize, unsigned char nPaletteIndex)
+void __fastcall GDI_UtilPoint(tagPOINT* pPoint, unsigned char nSize, unsigned char nPaletteIndex)
 {
     if (nSize)
     {
         --nSize;
         tagRECT tRect;
         SetRect(&tRect, pPoint->x - nSize, pPoint->y - nSize, pPoint->x + nSize + 1, pPoint->y + nSize + 1);
-        sub_006C90E0_GdiUtilFilledRect(&tRect, nPaletteIndex);
+        GDI_UtilFilledRect(&tRect, nPaletteIndex);
     }
 }
 
@@ -286,7 +286,7 @@ void __stdcall sub_006C9220_ClearBuffer(int bPartial)
 }
 
 // 0x006C9270
-void __fastcall sub_006C9270_Apply(int enabled)
+void __fastcall GDI_ClearScreen(int enabled)
 {
     sub_006C9220_ClearBuffer(enabled);
 }
@@ -304,7 +304,7 @@ extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 static void __stdcall sub_006C8DA0_DrawLine(const D2CoordPairStrc* pFrom, const D2CoordPairStrc* pTo, unsigned char nColor); // 0x006C8DA0
 
 // 0x006C8F70
-void __fastcall sub_006C8F70_RectDiamond(tagRECT* pRect, int nValue)
+void __fastcall GDI_UtilDiamond(tagRECT* pRect, int nValue)
 {
     D2_ASSERT(pRect->left <= pRect->right, 0x126);
     int nBottom = pRect->bottom;
@@ -431,7 +431,7 @@ extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
 
 // 0x006C9030
-void __fastcall sub_006C9030_DrawRect(tagRECT* pRect, int nColor)
+void __fastcall GDI_UtilRect(tagRECT* pRect, int nColor)
 {
     const int nLeft = pRect->left;
     D2_ASSERT(nLeft <= pRect->right, 0x142);
@@ -464,7 +464,7 @@ extern unsigned char* gpSurfaceBits_007C9154;                                   
 extern int gnRenderHeight; // 0x007C913C
 
 // 0x006C9290
-int __fastcall sub_006C9290_DrawWallTile(D2TileLibraryEntryStrc* pTile, int nPosX, int nPosY, void* pLight, int nScreenPanels)
+int __fastcall GDI_ShadowTileDraw(D2TileLibraryEntryStrc* pTile, int nPosX, int nPosY, void* pLight, int nScreenPanels)
 {
     int bDrawn = 0;
 
@@ -518,7 +518,7 @@ extern D2DrawTable006C95D0Strc* gpTileDrawFunctions; // 0x007C914C
 int __stdcall D2CMPTileValidate(void* a, int n1, int n0); // 0x005FDEA0
 
 // 0x006C95D0
-void __fastcall sub_006C95D0_DrawShifted(void* a, void* b, int nX, int nY, int nUnused1, int nUnused2, int nUnused3, int nMode, int nUnused4)
+void __fastcall GDI_FloorTileDraw(void* a, void* b, int nX, int nY, int nUnused1, int nUnused2, int nUnused3, int nMode, int nUnused4)
 {
     if (D2CMPTileValidate(a, 1, 0))
     {

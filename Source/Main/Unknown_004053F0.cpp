@@ -36,8 +36,8 @@ extern "C" int __cdecl atoi(const char* szString); // 0x00681EBB
 
 
 extern D2CmdArgStrc gaCmdArguments[58]; // 0x00705040
-void __stdcall sub_00405450_LoadIniSettings(char* pSettings); // 0x00405450
-int __fastcall sub_00405710_ParseCmdArgument(char* szCommandNameTestBuf, const char* pszCommand, char* szCommandValueBuf); // 0x00405710
+void __stdcall MAIN_LoadIniSettings(char* pSettings); // 0x00405450
+int __fastcall MAIN_ParseCmdArgument(char* szCommandNameTestBuf, const char* pszCommand, char* szCommandValueBuf); // 0x00405710
 
 void __cdecl operator delete(void* pMemory);
 void* __cdecl operator new(size_t nSize);
@@ -58,17 +58,17 @@ void* __cdecl operator new(size_t nSize)
 }
 
 // 0x00405430
-static inline void sub_00405430_GetIniPath(char* szPath)
+static inline void MAIN_GetIniPath(char* szPath)
 {
     ERRORMANAGER_GetModuleDirectory(szPath, 0x104);
     SStrPack(szPath, "D2.ini", 0x104);
 }
 
 // 0x00405450
-void __stdcall sub_00405450_LoadIniSettings(char* pSettings)
+void __stdcall MAIN_LoadIniSettings(char* pSettings)
 {
     char szIni[0x104];
-    sub_00405430_GetIniPath(szIni);
+    MAIN_GetIniPath(szIni);
     for (int i = 0; i < sizeof(gaCmdArguments) / sizeof(gaCmdArguments[0]); i++)
     {
         char* pDest = pSettings + gaCmdArguments[i].nIndex;
@@ -223,7 +223,7 @@ static void ParseCmdValue(char* s)
 }
 
 // 0x00405710
-int __fastcall sub_00405710_ParseCmdArgument(char* szCommandNameTestBuf, const char* pszCommand, char* szCommandValueBuf)
+int __fastcall MAIN_ParseCmdArgument(char* szCommandNameTestBuf, const char* pszCommand, char* szCommandValueBuf)
 {
     char szCommand[0x100];
     const int nRemainingLen = strlen(pszCommand);
@@ -262,7 +262,7 @@ int __fastcall sub_00405710_ParseCmdArgument(char* szCommandNameTestBuf, const c
 }
 
 // 0x004058A0
-static void __stdcall sub_004058A0_ParseCmdArgs(D2ConfigStrc* pCfg, const char* argv)
+static void __stdcall MAIN_ParseCmdArgs(D2ConfigStrc* pCfg, const char* argv)
 {
     char szCommandNameTestBuf[0x100];
     char szCommandValueBuf[0x100];
@@ -278,7 +278,7 @@ static void __stdcall sub_004058A0_ParseCmdArgs(D2ConfigStrc* pCfg, const char* 
 
         if (nCharIndex < nArgvLength)
         {
-            const int nCommandIndex = sub_00405710_ParseCmdArgument(szCommandNameTestBuf, &argv[nCharIndex], szCommandValueBuf);
+            const int nCommandIndex = MAIN_ParseCmdArgument(szCommandNameTestBuf, &argv[nCharIndex], szCommandValueBuf);
             if (nCommandIndex != -1)
             {
                 void* pCfgMember = (char*)pCfg + gaCmdArguments[nCommandIndex].nIndex;
@@ -304,7 +304,7 @@ static void __stdcall sub_004058A0_ParseCmdArgs(D2ConfigStrc* pCfg, const char* 
 void __fastcall ParseCmdLine(D2ConfigStrc* pCfg, const char* argv)
 {
     memset(pCfg, 0, 0x3CD);
-    sub_00405450_LoadIniSettings((char*)pCfg);
+    MAIN_LoadIniSettings((char*)pCfg);
     IGNORELIST_CreateIgnoreList();
-    sub_004058A0_ParseCmdArgs(pCfg, argv);
+    MAIN_ParseCmdArgs(pCfg, argv);
 }

@@ -149,7 +149,7 @@ int __stdcall UNITS_GetClientCoordX(D2UnitStrc* ptUnit); // 0x00620650
 int __stdcall UNITS_GetClientCoordY(D2UnitStrc* ptUnit); // 0x006206B0
 void __stdcall UNITS_SetAnimData(D2UnitStrc* ptUnit, int nUnitType, int nClassId, int nMode); // 0x00620F00
 int __stdcall UNITS_IsCurrentRoomInvalid(D2UnitStrc* ptUnit); // 0x00620F50
-int __stdcall UNITS_GetInventoryRecordId(D2UnitStrc* hUnit, int nInvPage, int bLoD); // 0x00621050
+int __stdcall UNITS_GetInventoryRecordId(D2UnitStrc* hUnit, unsigned char nInvPage, int bLoD); // 0x00621050
 D2GfxLightStrc* __stdcall UNITS_ResetLightMap(D2UnitStrc* ptUnit); // 0x00621150
 int __stdcall UNITS_GetAnimOrSeqMode(D2UnitStrc* pUnit); // 0x00621190
 void __stdcall UNITS_InitializeSequence(D2UnitStrc* pUnit); // 0x00621260
@@ -251,7 +251,7 @@ int __stdcall ITEMS_GetSpawnStack(D2UnitStrc* pItem); // 0x00629660
 int __stdcall ITEMS_GetMinStack(D2UnitStrc* pItem); // 0x006296F0
 unsigned char __stdcall ITEMS_GetQtyWarnCount(D2UnitStrc* hItem); // 0x00629800
 int __stdcall ITEMS_CheckIfSocketable(D2UnitStrc* pItem); // 0x00629900
-int __stdcall ITEMS_GetSockets(D2UnitStrc* hItem); // 0x006299B0
+unsigned char __stdcall ITEMS_GetSockets(D2UnitStrc* hItem); // 0x006299B0
 int __stdcall ITEMS_CheckItemTypeIdByItemId(int nItemId, int nItemType); // 0x00629A90
 int __stdcall ITEMS_CheckType(int nItemType1, int nItemType2); // 0x00629B50
 int __stdcall ITEMS_CheckBitField1Flag1(int nItemId); // 0x00629C80

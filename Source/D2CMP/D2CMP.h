@@ -419,9 +419,9 @@ struct D2StormArray408Strc
     unsigned int m_chunk;
 
     D2StormArray408Strc* sub_0051D2C0_InitBase();
-    unsigned int sub_0051D2F0_CalcChunkSize(unsigned int nCount);
+    unsigned int CalcChunkSize(unsigned int nCount);
     void sub_0051D570_FreeData();
-    void sub_0051D5D0_ReallocData(unsigned int nCount);
+    void ReallocData(unsigned int nCount);
     void sub_0051D670_FreeData();
     D2StormArray408Strc* sub_0051D690_Init();
     void sub_0051D6A0_Clear();

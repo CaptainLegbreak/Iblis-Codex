@@ -133,7 +133,7 @@ void __fastcall D3DTEXTURECACHE_SetTexturePalette(D2TextureSetStrc* textures, vo
 }
 
 // 0x006BA5C0
-static void D3DTEXTURECACHE_Append(D2TexPoolStrc* pList, D2TexPoolEntryStrc* pNode)
+static inline void D3DTEXTURECACHE_Append(D2TexPoolStrc* pList, D2TexPoolEntryStrc* pNode)
 {
     if (!pList->pInUseFirst)
     {
@@ -147,7 +147,7 @@ static void D3DTEXTURECACHE_Append(D2TexPoolStrc* pList, D2TexPoolEntryStrc* pNo
 }
 
 // 0x006BA5E0
-static void D3DTEXTURECACHE_AppendSpare(D2TexPoolStrc* pPool, D2TexPoolEntryStrc* pEntry)
+static inline void D3DTEXTURECACHE_AppendSpare(D2TexPoolStrc* pPool, D2TexPoolEntryStrc* pEntry)
 {
 	if (!pPool->pSpareFirst)
 	{
@@ -163,7 +163,7 @@ static void D3DTEXTURECACHE_AppendSpare(D2TexPoolStrc* pPool, D2TexPoolEntryStrc
 }
 
 // 0x006BA600
-static D2TexPoolEntryStrc* D3DTEXTURECACHE_PopInUse(D2TexPoolStrc* pPool)
+static inline D2TexPoolEntryStrc* D3DTEXTURECACHE_PopInUse(D2TexPoolStrc* pPool)
 {
 	D2TexPoolEntryStrc* pEntry = pPool->pInUseFirst;
 	if (!pEntry)
@@ -186,7 +186,7 @@ static D2TexPoolEntryStrc* D3DTEXTURECACHE_PopInUse(D2TexPoolStrc* pPool)
 }
 
 // 0x006BA630
-static D2TexPoolEntryStrc* D3DTEXTURECACHE_PopSpare(D2TexPoolStrc* pPool)
+static inline D2TexPoolEntryStrc* D3DTEXTURECACHE_PopSpare(D2TexPoolStrc* pPool)
 {
 	D2TexPoolEntryStrc* pEntry = pPool->pSpareFirst;
 	if (!pEntry)
@@ -321,7 +321,7 @@ void __fastcall D3DTEXTURECACHE_MoveFreeNode(D2List006BA7C0Strc* pList)
     }
 }
 
-void __fastcall sub_006BA7C0_ReleaseOldest(D2TexPoolStrc* pPool)
+inline void __fastcall sub_006BA7C0_ReleaseOldest(D2TexPoolStrc* pPool)
 {
 	if (pPool->nInUse)
 	{

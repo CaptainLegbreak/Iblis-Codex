@@ -60,7 +60,7 @@ void __cdecl sub_00405A60_Nop()
 }
 
 // 0x00405A70
-void __stdcall sub_00405A70_WriteSurveyLocale()
+void __stdcall MAIN_WriteSurveyLocale()
 {
     unsigned int nLanguage;
     char szPath[0x104];
