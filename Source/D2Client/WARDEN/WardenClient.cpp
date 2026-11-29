@@ -198,7 +198,9 @@ extern D2TextBoxStrc* gpTextBox; // 0x007BF0A4
 
 extern int gnGlobal_007BEEE8; // 0x007BEEE8
 
-int __fastcall MSG_SendWardenPacket(const void* pData, int nSize); // 0x00478830
+void __fastcall MSG_SendWardenPacket(const void* pData, unsigned int nLength); // 0x00478830
+// MSG_SendWardenPacket is void, but WARDENCLIENT_SendWardenPacket returns the eax it leaves (a tail call).
+typedef int (__fastcall* D2WardenSendResultFn)(const void* pData, unsigned int nLength);
 
 
 struct D2Warden47F930Strc
@@ -675,7 +677,7 @@ int __stdcall WARDENCLIENT_CallServiceWithTime(const char* szName, int nArg2, in
 // 0x00480000
 int WardenClient::WARDENCLIENT_SendWardenPacket(const void* pData, int nSize)
 {
-    return MSG_SendWardenPacket(pData, nSize);
+    return ((D2WardenSendResultFn)&MSG_SendWardenPacket)(pData, nSize);
 }
 
 // 0x00480020
