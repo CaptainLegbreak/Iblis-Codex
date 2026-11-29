@@ -1,0 +1,19 @@
+0x0052A240	BIGNUM_FromUnsigned	SBigNew + SBigFromUnsigned
+0x0052A270	BIGNUM_FromBinary	SBigNew + SBigFromBinary
+0x0052A2A0	BIGNUM_ToBinary	SBigToBinaryBuffer, zero-fills the rest of the buffer
+0x0052A2E0	BIGNUM_Compare	SBigCompare
+0x0052A2F0	BIGNUM_CompareUnsigned	SBigCompare against an unsigned value
+0x0052A330	BIGNUM_Shl	SBigShl
+0x0052A350	BIGNUM_Add	SBigAdd
+0x0052A370	BIGNUM_AddUnsigned	SBigAdd of an unsigned value
+0x0052A3B0	BIGNUM_Sub	SBigSub
+0x0052A3D0	BIGNUM_SubUnsigned	SBigSub of an unsigned value
+0x0052A410	BIGNUM_Mul	SBigMul
+0x0052A430	BIGNUM_MulUnsigned	SBigMul by an unsigned value
+0x0052A470	BIGNUM_DivUnsigned	SBigDiv by an unsigned value
+0x0052A4B0	BIGNUM_Mod	SBigMod
+0x0052A4D0	BIGNUM_ModUnsigned	SBigMod by an unsigned value, result as an unsigned int
+0x0052A560	BIGNUM_MulMod	SBigMul then SBigMod
+0x0052A590	BIGNUM_PowMod	SBigPowMod
+0x0052A5B0	BIGNUM_PowModUnsigned	SBigPowMod with an unsigned exponent
+0x0052A5F0	BIGNUM_IsPrime	SBigIsPrime

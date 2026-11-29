@@ -1,0 +1,8 @@
+0x0044AB70	WINMAIN_IgnoreMcpPacket	gpfnMcpPacketHandlers slot 0: returns 1
+0x0044AB80	WINMAIN_HandleMcpConnectResult	gpfnConnectPacketHandlers 0x1B: stores the result, sets ghConnectEvent
+0x0044ABA0	WINMAIN_HandleMcpCharCreate	0x02 reply: result, CHATDLG_SetCharCreateReceived
+0x0044ABC0	WINMAIN_HandleMcpCharLogon	0x07 reply: result, CHATDLG_SetCharLogonReceived
+0x0044ABE0	WINMAIN_HandleMcpCreateGame	0x03 reply: result and game token for the pending request
+0x0044AC20	WINMAIN_HandleMcpJoinGame	0x04 reply: game token, hash and server address
+0x0044AE30	WINMAIN_HandleMcpCharDelete	0x0A reply: result, CHATDLG_SetCharDeleteReceived
+0x0044AE60	WINMAIN_HandleMcpCharUpgrade	0x18 reply: result, CHATDLG_SetCharUpgradeReceived

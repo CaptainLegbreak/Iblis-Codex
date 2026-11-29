@@ -1,0 +1,7 @@
+0x00526100	UNICODE_Utf8ToUnicodeChar	decodes one UTF-8 sequence into a Unicode char (gaUtf8ConvertTable)
+0x00526190	UNICODE_UnicodeCharToUtf8	encodes one Unicode char as UTF-8
+0x00526200	UNICODE_Utf8CharLength	length of the UTF-8 sequence at the pointer, -1 when malformed
+0x005262F0	UNICODE_UnicodeCharUtf8Length	UTF-8 length of one Unicode char
+0x00526430	UNICODE_GetUtf8Length	UTF-8 length of a Unicode string (up to nCount chars)
+0x00526820	UNICODE_StrStrI	case-insensitive Unicode strstr (gawToUpperTable)
+0x005271A0	UNICODE_EndsWithCharOf	true when the text's last char is one of szChars (possessive "s"/"sz" check)
