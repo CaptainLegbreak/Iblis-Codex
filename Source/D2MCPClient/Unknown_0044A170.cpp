@@ -1030,7 +1030,7 @@ D2McpPacketHandler gpfnMcpPacketHandlers[26] = { // 0x0070ED00
     (D2McpPacketHandler)&WINMAIN_HandleMcpPacket0E,
     (D2McpPacketHandler)&WINMAIN_HandleMcpPacket0F,
     (D2McpPacketHandler)&WINMAIN_HandleMcpServerAddress,
-    (D2McpPacketHandler)&sub_0044AFC0_ReceiveChunk,
+    (D2McpPacketHandler)&WINMAIN_HandleMcpChunk,
     (D2McpPacketHandler)&WINMAIN_HandleMcpMotd,
     0,
     (D2McpPacketHandler)&WINMAIN_HandleMcpCreateQueue,
