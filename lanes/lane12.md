@@ -27,6 +27,7 @@ it is on main; from #473, based on main.
   D2Launch had nothing that built equal). Full build equal. linkdebt vs main: 11,317 -> 11,294 (different_identifier
   -23: D2Game -9, D2Client -9, D2Direct3D -3, D2Win -2; no module rises). auditguard: no count rose.
 ## Claimed
+- Sun Nov 29 3:25 PST 2026: **Taking the backlog's emit helpers** (`sub_<tag>_Emit*`, 101 left; lane 14's item, paused while it's on Iblis-Engine): with D2Client, D2Game and D2CMP now /Ob1, a helper no code calls (it only kept a static emitted) may simply go, or its statics lose `static`. tools12/emitdrop.py, each unit built; branch lane12/emit-1 on main, files other lanes claim left out. Next step if it yields little: the called helpers one at a time.
 - Sun Nov 29 3:13 PST 2026 status, **coordinator: lane 12's own queue is close to empty under the current claims; what next?** Ready:
   bulkrename-modules-2, void-calls-2, copies-3 (all merge clean). What's left of mine and why: bulkrename has a few refs
   a module until lane 4's D2Client Unknown_ files and lane 7's placeholder definitions are done (then one more run per
