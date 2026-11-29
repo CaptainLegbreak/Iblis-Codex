@@ -1004,4 +1004,8 @@ void __fastcall DRLGOUTPLACE_PlaceAct1245OutdoorBorders(D2DrlgLevelStrc* pLevel)
     DRLGOUTPLACE_SetBlankBorderGridCells(pLevel);
 }
 
-#include "gen/data/Source/D2Common/DRLG/Outdoors.inc"
+extern const signed char gnRandomOutdoorDs1OffsetY[8] = { 0, -1, 1, 0, -1, 1, -1, 1 }; // 0x006F060C
+
+extern const signed char gnRandomOutdoorDs1OffsetX[8] = { -1, 0, 0, 1, -1, 1, 1, -1 }; // 0x006F0614
+
+extern "C" const int gdwAct12ShrineFlags[4] = { 0x1000, 0x2000, 0x4000, 0x8000 }; // 0x006F061C

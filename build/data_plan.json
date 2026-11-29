@@ -3011,13 +3011,11 @@
    "state": "included"
   },
   "Source/D2Common/DRLG/Outdoors.cpp": {
-   "bytes": 20,
-   "definitions": 3,
-   "externs": [],
-   "fn_types": {},
-   "include": "gen/data/Source/D2Common/DRLG/Outdoors.inc",
+   "bytes": 0,
+   "definitions": 0,
    "lang": "cpp",
-   "state": "included"
+   "state": "sourced",
+   "sourced": 3
   },
   "Source/D2Common/PATH/PathMisc.cpp": {
    "bytes": 576,
@@ -3690,7 +3688,7 @@
    "sourced": 1
   },
   "Source/D2Common/DRLG/OutPlace.cpp": {
-   "bytes": 3452,
+   "bytes": 3440,
    "definitions": 19,
    "externs": [
     "extern \"C\" void __cdecl sub_006760F0(); // 0x006760F0",
@@ -136709,7 +136707,8 @@
    "struct": null,
    "tail": "; // 0x006F060C",
    "type": "signed char",
-   "va": "0x006F060C"
+   "va": "0x006F060C",
+   "sourced": true
   },
   {
    "alias": false,
@@ -136739,24 +136738,40 @@
    "struct": null,
    "tail": "; // 0x006F0614",
    "type": "signed char",
-   "va": "0x006F0614"
+   "va": "0x006F0614",
+   "sourced": true
   },
   {
    "alias": false,
-   "cname": "gData_006F061C",
+   "cname": null,
    "declared": true,
-   "decorated": "_gdwAct12ShrineFlags",
+   "decorated": null,
    "file": "Source/D2Common/DRLG/Outdoors.cpp",
-   "form": "bytes",
-   "fwd": "extern \"C\" const struct d2data_006F061C_t gData_006F061C; // 0x006F061C",
-   "head": "extern \"C\" const struct d2data_006F061C_t gData_006F061C = ",
+   "form": "declared",
+   "fwd": null,
+   "head": "extern \"C\" const int gdwAct12ShrineFlags[4] = ",
    "name": "gdwAct12ShrineFlags",
    "pointers": [],
    "region": "rdata",
-   "size": 4,
-   "struct": "#pragma pack(push, 1)\nstruct d2data_006F061C_t\n{\n    unsigned char b0[4];\n};\n#pragma pack(pop)",
-   "tail": "; // 0x006F061C\n#pragma comment(linker, \"/alternatename:_gdwAct12ShrineFlags=_gData_006F061C\")",
-   "va": "0x006F061C"
+   "size": 16,
+   "struct": null,
+   "tail": "; // 0x006F061C",
+   "va": "0x006F061C",
+   "type": "int",
+   "stars": 0,
+   "fill": 4,
+   "model": {
+    "k": "arr",
+    "n": 4,
+    "size": 16,
+    "elem": {
+     "k": "prim",
+     "kind": "s",
+     "name": "int",
+     "size": 4
+    }
+   },
+   "sourced": true
   },
   {
    "alias": false,
@@ -136918,20 +136933,20 @@
   },
   {
    "alias": false,
-   "cname": "gData_006F0620",
+   "cname": "gData_006F062C",
    "declared": false,
    "decorated": null,
    "file": "Source/D2Common/DRLG/OutPlace.cpp",
    "form": "bytes",
-   "fwd": "extern \"C\" const struct d2data_006F0620_t gData_006F0620; // 0x006F0620",
-   "head": "extern \"C\" const struct d2data_006F0620_t gData_006F0620 = ",
-   "name": "gData_006F0620",
+   "fwd": "extern \"C\" const struct d2data_006F062C_t gData_006F062C; // 0x006F062C",
+   "head": "extern \"C\" const struct d2data_006F062C_t gData_006F062C = ",
+   "name": "gData_006F062C",
    "pointers": [],
    "region": "rdata",
-   "size": 16,
-   "struct": "#pragma pack(push, 1)\nstruct d2data_006F0620_t\n{\n    unsigned char b0[16];\n};\n#pragma pack(pop)",
-   "tail": "; // 0x006F0620",
-   "va": "0x006F0620"
+   "size": 4,
+   "struct": "#pragma pack(push, 1)\nstruct d2data_006F062C_t\n{\n    unsigned char b0[4];\n};\n#pragma pack(pop)",
+   "tail": "; // 0x006F062C",
+   "va": "0x006F062C"
   },
   {
    "alias": true,
