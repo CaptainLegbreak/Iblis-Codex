@@ -260,7 +260,7 @@ Placed:
     for(int i=0;i<gnItemLabelCount;++i)
     {
         D2ItemLabelStrc* pLabel=&gaItemLabels[i];
-        D2Win_10132(pLabel->wszText,pLabel->nLeft,pLabel->nBottom,pLabel->nFillColor,pLabel->nDrawMode,pLabel->nTextColor);
+        FONT_DrawTextWithBox(pLabel->wszText,pLabel->nLeft,pLabel->nBottom,pLabel->nFillColor,pLabel->nDrawMode,pLabel->nTextColor);
     }
     if(!bSelected)
     {

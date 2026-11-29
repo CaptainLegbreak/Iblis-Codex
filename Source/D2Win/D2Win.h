@@ -126,6 +126,6 @@ int __fastcall D2Win_10053(D2WinTextBoxStrc* pTextBox, int nLine); // 0x004FBA30
 int __fastcall D2Win_10055(D2WinTextBoxStrc* pTextBox); // 0x004FBAB0
 void __fastcall EDITBOX_ClearSelection(D2WinEditBoxStrc* pEditBox); // 0x004FDCC0
 int __stdcall EDITBOX_PlaceMultiLineCaret(SMSGHANDLER_PARAMS* pMsg, int nX, int nY); // 0x004FE3B0
-int __stdcall D2Win_10125(); // 0x00501A40
+int __stdcall FONT_GetFontHeight(); // 0x00501A40
 int __stdcall SMACK_DeleteFile(D2WinSmackStrc* pSmack); // 0x00506990
 int __fastcall POPUP_Draw(D2WinControlStrc* pControl); // 0x005087A0

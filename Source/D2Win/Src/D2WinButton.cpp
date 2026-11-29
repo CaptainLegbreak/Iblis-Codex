@@ -90,7 +90,7 @@ static inline int BUTTON_IsPointInside(D2WinButtonStrc* pButton, int nX, int nY)
 static void __stdcall BUTTON_DrawText(int nOffsetY, D2WinButtonStrc* pButton)
 {
     D2Win_10127_SetFont(pButton->eFont);
-    const int nTextHeight = D2Win_10125();
+    const int nTextHeight = FONT_GetFontHeight();
     int nOffsetX = (pButton->nWidth - D2Win_10121_GetTextWidth((const Unicode*)pButton->wszText)) / 2;
     if (nOffsetX < 0)
     {

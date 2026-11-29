@@ -2862,11 +2862,11 @@ void __cdecl GAME_DrawLoadingText()
         for (unsigned int i = 0; i < nLines; ++i)
         {
             const int nX = (gnAutomapWidth - D2Win_10121_GetTextWidth(pLine->wszLine)) >> 1;
-            D2Win_10117_DrawText(pLine->wszLine, nX, 2 * (D2Win_10125() * i) + 0xC8, 0, 0);
+            D2Win_10117_DrawText(pLine->wszLine, nX, 2 * (FONT_GetFontHeight() * i) + 0xC8, 0, 0);
             pLine = pLine->pNextLine;
         }
-// build: symbol ?D2Win_10200@* 0x005028A0
-        D2Win_10200(pLines);
+// build: symbol ?FONT_FreeSplitText@* 0x005028A0
+        FONT_FreeSplitText(pLines);
     }
     D2Win_UpdateAndDraw();
     D2GFX_EndScene();
@@ -5398,7 +5398,7 @@ void __cdecl GAME_DrawPopUpText()
     if (!UNICODE_StrLen(gwszPopUpText))
         return;
     const int nWidth = D2Win_10121_GetTextWidth(gwszPopUpText) + 8;
-    const int nHeight = D2Win_10125() + 7;
+    const int nHeight = FONT_GetFontHeight() + 7;
     int nX = gnPopUpTextX - (nWidth >> 1);
     int nY = gnPopUpTextY + 2;
     if (nX < 0)

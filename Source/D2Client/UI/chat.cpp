@@ -921,7 +921,7 @@ void __cdecl CHAT_DrawImeCandidates()
         }
 
         int nIndex = 0;
-        const int nLineHeight = D2Win_10125();
+        const int nLineHeight = FONT_GetFontHeight();
         for (int i = nFirst; i < nLast; i++)
         {
             const char* szCandidate = (const char*)pList + pList->dwOffset[i];
@@ -1070,8 +1070,8 @@ void __cdecl CHAT_DrawChatPanel()
             nLine += 1;
             pLine = pNext;
         }
-// build: symbol ?D2Win_10200@* 0x005028A0
-        D2Win_10200(pLines);
+// build: symbol ?FONT_FreeSplitText@* 0x005028A0
+        FONT_FreeSplitText(pLines);
 
         if (nLine > 0)
         {
@@ -1897,7 +1897,7 @@ void __stdcall CHAT_OnChatChar(SMSGHANDLER_PARAMS* pMsg)
     }
     default:
     {
-        if (!gbChatInputOpen && !D2Win_10128(pMsg->wParam))
+        if (!gbChatInputOpen && !FONT_IsCharValid(pMsg->wParam))
             break;
         if (gnChatCaret >= 0xFF || nLength >= 0xFF)
             break;
@@ -1911,8 +1911,8 @@ void __stdcall CHAT_OnChatChar(SMSGHANDLER_PARAMS* pMsg)
             nWidth = D2Win_10121_GetTextWidth(pLine->wszLine);
             pLine = pNext;
         }
-// build: symbol ?D2Win_10200@* 0x005028A0
-        D2Win_10200(pLines);
+// build: symbol ?FONT_FreeSplitText@* 0x005028A0
+        FONT_FreeSplitText(pLines);
         if (nLines <= 3 && (nLines != 3 || nWidth <= gnScreenWidth - 0x113))
         {
             gwszChatLine_007BB638[nLength].wChar = pMsg->wParam;
@@ -1924,7 +1924,7 @@ void __stdcall CHAT_OnChatChar(SMSGHANDLER_PARAMS* pMsg)
                 nWidth = D2Win_10121_GetTextWidth(pLine->wszLine);
                 pLine = pNext;
             }
-            D2Win_10200(pLines);
+            FONT_FreeSplitText(pLines);
             if (nLines != 3 || nWidth < gnScreenWidth - 0x113)
                 ++gnChatCaret;
         }

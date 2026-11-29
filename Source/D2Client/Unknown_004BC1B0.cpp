@@ -409,13 +409,13 @@ void ListBoxImplementation::DrawClippedText(const Unicode* wszSource, int nX, in
 {
     Unicode wszText[1024];
     sub_005267E0(wszText, wszSource);
-    if (D2Win_10123(wszText, UNICODE_StrLen(wszText)) < nRectWidth - 0x32)
+    if (FONT_GetPartialTextWidthNoColor(wszText, UNICODE_StrLen(wszText)) < nRectWidth - 0x32)
     {
         D2Win_10117_DrawText(wszText, nX, nY, nColor, 0);
         return;
     }
 
-    while (D2Win_10123(wszText, UNICODE_StrLen(wszText)) > nRectWidth - 0x32)
+    while (FONT_GetPartialTextWidthNoColor(wszText, UNICODE_StrLen(wszText)) > nRectWidth - 0x32)
     {
         wszText[UNICODE_StrLen(wszText) - 1].wChar = 0;
     }

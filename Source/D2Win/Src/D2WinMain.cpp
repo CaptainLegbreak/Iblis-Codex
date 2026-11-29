@@ -339,7 +339,7 @@ void __fastcall ANIMIMAGE_Destroy(void* pArg);                                  
 
 int __fastcall BUTTON_Destroy(D2WinControlStrc* pControl);                                                  // 0x00500930
 
-void __stdcall D2Win_10116(); // 0x005015F0
+void __stdcall FONT_UnloadFonts(); // 0x005015F0
 
 void __fastcall D2Win_10115_FONT();                                                                         // 0x00502C60
 
@@ -1795,7 +1795,7 @@ int __fastcall D2Win_10016()
     gnWinCallbackDepth = 0;
     CONTROL_FreeDeadList();
     LIST_UnloadPentspinCellfile();
-    D2Win_10116();
+    FONT_UnloadFonts();
     WREGISTER_UnregisterCommands(WINDOW_GetWindow(), gatCommandRegister, 0x21);
     return 1;
 }

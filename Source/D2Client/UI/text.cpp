@@ -1510,7 +1510,7 @@ static int TEXT_UpdateScrollText(D2TextBoxStrc* pRec)
         {
             int nY = TEXT_CalcTextOffsetInline(nLastPos + 0x400);
             int nSkip = nY - 0x5E;
-            int nHeight = D2Win_10125();
+            int nHeight = FONT_GetFontHeight();
             if (nSkip < nHeight)
             {
 
@@ -1771,7 +1771,7 @@ void __cdecl TEXT_DrawMessageList()
                     do
                     {
                         pNextLine = pTextLine->pNextLine;
-                        nWidth = D2Win_10123(pTextLine->wszLine, UNICODE_StrLen(pTextLine->wszLine));
+                        nWidth = FONT_GetPartialTextWidthNoColor(pTextLine->wszLine, UNICODE_StrLen(pTextLine->wszLine));
                         if (nWidth)
                         {
                             AUTOMAP_DrawFramedBox(nX - 5, nY - 0xE, nWidth + 0xA, 0x10, 0, 1);
@@ -1788,7 +1788,7 @@ void __cdecl TEXT_DrawMessageList()
             }
             else
             {
-                nWidth = D2Win_10123(pNode->pLines[i], UNICODE_StrLen(pNode->pLines[i]));
+                nWidth = FONT_GetPartialTextWidthNoColor(pNode->pLines[i], UNICODE_StrLen(pNode->pLines[i]));
                 if (nWidth)
                 {
                     AUTOMAP_DrawFramedBox(nX - 4, 15 * nLine + nBaseY - 0xE, nWidth + 8, 0x10, 0, 1);
@@ -1863,7 +1863,7 @@ void __cdecl TEXT_DrawOverheadTextList()
                 if (pNode->pLines[i])
                 {
                     AUTOMAP_DrawFramedBox(nX - 5, gnScreenHeight - 25 * nBoxRow - i * 25 / 2 - 0x81,
-                                               D2Win_10123(pNode->pLines[i], UNICODE_StrLen(pNode->pLines[i])) + 10, 0x10, 0, 1);
+                                               FONT_GetPartialTextWidthNoColor(pNode->pLines[i], UNICODE_StrLen(pNode->pLines[i])) + 10, 0x10, 0, 1);
                     D2Win_10117_DrawText(pNode->pLines[i], nX, gnScreenHeight + 25 * nTextRow - i * 25 / 2 - 0x73, pNode->nColor, 0);
                 }
             }
@@ -1959,7 +1959,7 @@ void __fastcall sub_0049E5C0_PrintWrappedLine(const Unicode* wszText, char nColo
     pNode->nLines = 0;
     while (nCount > 0)
     {
-        while (D2Win_10123(&wszText[nStart], nCount) > gnScreenWidth - 0x46)
+        while (FONT_GetPartialTextWidthNoColor(&wszText[nStart], nCount) > gnScreenWidth - 0x46)
         {
             nCount--;
             if (nCount <= 0)
@@ -2271,7 +2271,7 @@ void __fastcall TEXT_PrintPartyText(const Unicode* wszText, char nColor)
     pNode->nLines = 0;
     for (;;)
     {
-        while (nCount > 0 && D2Win_10123(&wszText[nStart], nCount) > gnScreenWidth - 0x46)
+        while (nCount > 0 && FONT_GetPartialTextWidthNoColor(&wszText[nStart], nCount) > gnScreenWidth - 0x46)
             nCount--;
 
         if (nStart + nCount != nTotal)
