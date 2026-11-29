@@ -10,6 +10,8 @@
 #include "D2LevelTxt.h"
 #include "FogApi.h"
 #include "D2ClientApi.h"
+#include "D2LanguageNames.h"
+// build: symbol _gaszLanguageNames 0x00749930
 
 struct D2PoolSystemStrc;
 extern "C" const char gszEmptyAssertText;                                                     // 0x006CC837

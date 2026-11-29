@@ -46,6 +46,8 @@
 #include "D2DrlgRooms.h"
 #include "D2DrlgOutdoor.h"
 #include "D2CommonApi.h"
+#include "D2LanguageNames.h"
+// build: symbol _gaszLanguageNames 0x007499A8
 
 #define D2_ABS(x) ((x) < 0 ? -(x) : (x))
 

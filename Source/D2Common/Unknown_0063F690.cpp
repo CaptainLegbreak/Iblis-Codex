@@ -3,6 +3,8 @@
 #include "D2Txt.h"
 #include "D2Records.h"
 #include "FogApi.h"
+#include "D2LanguageNames.h"
+// build: symbol _gaszLanguageNames 0x00745684
 struct D2TxtLinkStrc;
 
 
@@ -222,4 +224,3 @@ void __fastcall DATATBLS_UnloadObjGroupTxt()
     gnObjgroupTxtRecordCount = 0;
 }
 
-#include "gen/data/Source/D2Common/Unknown_0063F690.inc"

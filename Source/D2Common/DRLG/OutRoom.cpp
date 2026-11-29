@@ -9,6 +9,8 @@
 #include "D2DrlgTiles.h"
 #include "D2DrlgPresets.h"
 #include "D2CommonApi.h"
+#include "D2LanguageNames.h"
+// build: symbol _gaszLanguageNames 0x00749C00
 
 struct D2PoolSystemStrc;
 struct D2DrlgOutdoorTileCtxStrc

@@ -4,6 +4,8 @@
 #include "D2LevelTxt.h"
 #include "D2Records.h"
 #include "D2DataTbls.h"
+#include "D2LanguageNames.h"
+// build: symbol _gaszLanguageNames 0x00749690
 
 extern D2DataTablesStrc sgtDataTables; // 0x0096BC30
 

@@ -40,6 +40,8 @@
 #include "D2NetApi.h"
 #include "D2MCPClientApi.h"
 #include "D2MultiApi.h"
+#include "D2LanguageNames.h"
+// build: symbol _gaszLanguageNames 0x00708970
 
 int __stdcall MAINMENUS_AskEmailRegistration(int nArg); // 0x00436C90
 

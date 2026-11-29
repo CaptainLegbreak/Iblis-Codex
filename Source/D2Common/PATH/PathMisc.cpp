@@ -10,6 +10,8 @@
 
 #include "D2PathFind.h"
 #include "FogApi.h"
+#include "D2LanguageNames.h"
+// build: symbol _gaszLanguageNames 0x00749A5C
 
 #define D2_ABS(x) ((x) < 0 ? -(x) : (x))
 

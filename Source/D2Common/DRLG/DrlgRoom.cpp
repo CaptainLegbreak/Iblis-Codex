@@ -15,6 +15,8 @@
 
 #include "D2DrlgTiles.h"
 #include "FogApi.h"
+#include "D2LanguageNames.h"
+// build: symbol _gaszLanguageNames 0x00749840
 
 struct D2PoolSystemStrc;
 struct D2DrlgVertexStrc;

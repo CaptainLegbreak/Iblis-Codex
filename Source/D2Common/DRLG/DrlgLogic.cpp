@@ -7,6 +7,8 @@
 #include "D2Common.h"
 #include "D2CommonInternal.h"
 #include "FogApi.h"
+#include "D2LanguageNames.h"
+// build: symbol _gaszLanguageNames 0x0074987C
 
 #pragma function(memset)
 

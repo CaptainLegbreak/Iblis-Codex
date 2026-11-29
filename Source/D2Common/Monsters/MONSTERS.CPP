@@ -27,6 +27,8 @@
 #include "FogApi.h"
 #include "D2CommonApi.h"
 #include "D2ClientApi.h"
+#include "D2LanguageNames.h"
+// build: symbol _gaszLanguageNames 0x00745648
 
 #define CHECK(p,line) if (!(p)) { FOG_DisplayHalt("",sub_00408090(),line); sub_00681E09(-1); }
 
