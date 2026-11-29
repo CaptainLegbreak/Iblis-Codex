@@ -2,8 +2,7 @@
 
 #include "D2GfxTypes.h"
 #include "D2D3DTypes.h"
-
-struct D2CriticalSectionStrc;
+#include "D2SysTypes.h"
 
 extern "C" __declspec(dllimport) unsigned int __stdcall SmackDoFrame(D2SmackStrc* smack); // 0x006CC5FC
 extern "C" __declspec(dllimport) unsigned int __stdcall SmackWait(D2SmackStrc* smack); // 0x006CC5F8
@@ -50,8 +49,6 @@ extern const char gszEmptyString[]; // 0x006CC837
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
 #define LRU_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
 #define RELEASE(p) if (p) { p->lpVtbl->Release(p); p = 0; }
-
-struct D2CriticalSectionStrc { void* pDebugInfo; long nLockCount; long nRecursionCount; void* hOwningThread; void* hLockSemaphore; unsigned long nSpinCount; };
 
 struct D2RectStrc
 {
