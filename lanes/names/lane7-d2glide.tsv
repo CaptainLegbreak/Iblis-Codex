@@ -1,0 +1,24 @@
+0x0050BD30	GLIDE_DrawPointCross	draws a small cross at a point (debug)
+0x0050BD80	GLIDE_DebugDrawLights	debug draw of the light grid
+0x0050BE20	GLIDE_DebugRefresh	debug overlay refresh
+0x0050BF40	GLIDE_GetBlendedShadows	returns gpGfxSettings->bBlendedShadows
+0x0050BF50	GLIDE_DrawBox	gtGlideGraphicsInterface pfDrawBox
+0x0050C0F0	GLIDE_DrawBoxAlpha	gtGlideGraphicsInterface pfDrawBoxAlpha
+0x0050C270	GLIDE_DrawLine	gtGlideGraphicsInterface pfDrawLine
+0x0050C5E0	GLIDE_UtilFilledRect	gtGlideGraphicsInterface pfUtilFilledRect
+0x0050C680	GLIDE_ClearScreen	gtGlideGraphicsInterface pfClearScreen
+0x0050C690	GLIDE_GetDrawRect	fills the tile draw rect (and perspective offset) for the screen panels
+0x0050C760	GLIDE_InitVertices	initialises the Glide vertex arrays
+0x0050C890	GLIDE_TileDrawShaded	tile draw with per-vertex shading
+0x0050CA00	GLIDE_ShadowTileDrawPerspective	shadow tile, perspective path
+0x0050CD40	GLIDE_ShadowTileDraw	gtGlideGraphicsInterface pfShadowTileDraw
+0x0050CDD0	GLIDE_TileDrawFlat	tile draw, flat path
+0x0050CF70	GLIDE_TileDrawPerspective	tile draw, perspective path
+0x0050D410	GLIDE_TileDrawAlpha	tile draw with alpha
+0x0050D490	GLIDE_TileDrawTrans	gtGlideGraphicsInterface pfTileDrawTrans
+0x0050D4C0	GLIDE_TileDrawLit	gtGlideGraphicsInterface pfTileDrawLit
+0x0050D540	GLIDE_InitTileVertices	builds gatGlideTileVertices' 6x6 texture coordinates and gapGlideTileStrips (called from glCore init)
+0x0050D6A0	GLIDE_FloorTileDraw	gtGlideGraphicsInterface pfFloorTileDraw
+0x0050F910	GLIDE_DecodeTileRuns	decodes a tile's RLE runs
+0x0050FBD0	GLIDE_BindTileTexture	binds a tile's texture
+0x0050FDF0	GLIDE_PlayVideoFile	plays a Smacker video file (called from glCore's cutscene path)
