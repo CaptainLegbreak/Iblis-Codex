@@ -226,7 +226,7 @@ void __fastcall D3DFLOORCACHE_SetFloorCachePalette(D2FloorSetStrc* textures, voi
 }
 
 // 0x006BB150
-static void D3DFLOORCACHE_FloorCacheAppendUsed(D2FloorPoolStrc* pPool, D2FloorPoolEntryStrc* pEntry)
+static inline void D3DFLOORCACHE_FloorCacheAppendUsed(D2FloorPoolStrc* pPool, D2FloorPoolEntryStrc* pEntry)
 {
 	if (!pPool->pInUseFirst)
 	{
@@ -242,7 +242,7 @@ static void D3DFLOORCACHE_FloorCacheAppendUsed(D2FloorPoolStrc* pPool, D2FloorPo
 }
 
 // 0x006BB170
-static void D3DFLOORCACHE_FloorCacheAppendFree(D2FloorPoolStrc* pPool, D2FloorPoolEntryStrc* pEntry)
+static inline void D3DFLOORCACHE_FloorCacheAppendFree(D2FloorPoolStrc* pPool, D2FloorPoolEntryStrc* pEntry)
 {
 	if (!pPool->pSpareFirst)
 	{
@@ -258,7 +258,7 @@ static void D3DFLOORCACHE_FloorCacheAppendFree(D2FloorPoolStrc* pPool, D2FloorPo
 }
 
 // 0x006BB190
-static D2FloorPoolEntryStrc* D3DFLOORCACHE_FloorCachePopUsed(D2FloorPoolStrc* pPool)
+static inline D2FloorPoolEntryStrc* D3DFLOORCACHE_FloorCachePopUsed(D2FloorPoolStrc* pPool)
 {
 	D2FloorPoolEntryStrc* pEntry = pPool->pInUseFirst;
 	if (!pEntry)
@@ -281,7 +281,7 @@ static D2FloorPoolEntryStrc* D3DFLOORCACHE_FloorCachePopUsed(D2FloorPoolStrc* pP
 }
 
 // 0x006BB1C0
-static D2FloorPoolEntryStrc* D3DFLOORCACHE_FloorCachePopFree(D2FloorPoolStrc* pPool)
+static inline D2FloorPoolEntryStrc* D3DFLOORCACHE_FloorCachePopFree(D2FloorPoolStrc* pPool)
 {
 	D2FloorPoolEntryStrc* pEntry = pPool->pSpareFirst;
 	if (!pEntry)
@@ -343,7 +343,7 @@ D2FloorPoolEntryStrc* __fastcall D3DFLOORCACHE_FloorCacheUnlink(D2FloorPoolStrc*
 }
 
 // 0x006BB270
-static int D3DFLOORCACHE_FloorCacheAlloc(D2FloorPoolStrc* pPool)
+static inline int D3DFLOORCACHE_FloorCacheAlloc(D2FloorPoolStrc* pPool)
 {
 	if (pPool->nInUse == pPool->nCapacity)
 	{
@@ -369,7 +369,7 @@ void __fastcall D3DFLOORCACHE_FloorCacheTouch(D2FloorPoolStrc* pList, int nIndex
 }
 
 // 0x006BB330
-void __fastcall D3DFLOORCACHE_FloorCacheEvict(D2FloorPoolStrc* pPool)
+inline void __fastcall D3DFLOORCACHE_FloorCacheEvict(D2FloorPoolStrc* pPool)
 {
 	if (pPool->nInUse)
 	{

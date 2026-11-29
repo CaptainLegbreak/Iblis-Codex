@@ -114,7 +114,7 @@ void __fastcall D3DSUBTILECACHE_SetSubtileCachePalette(D2SubtileSetStrc* texture
 }
 
 // 0x006BAB30
-static void D3DSUBTILECACHE_SubtileCacheAppendUsed(D2SubtilePoolStrc* pList, D2SubtilePoolEntryStrc* pNode)
+static inline void D3DSUBTILECACHE_SubtileCacheAppendUsed(D2SubtilePoolStrc* pList, D2SubtilePoolEntryStrc* pNode)
 {
     if (!pList->pInUseFirst)
     {
@@ -128,7 +128,7 @@ static void D3DSUBTILECACHE_SubtileCacheAppendUsed(D2SubtilePoolStrc* pList, D2S
 }
 
 // 0x006BAB50
-static void D3DSUBTILECACHE_SubtileCacheAppendFree(D2SubtilePoolStrc* pPool, D2SubtilePoolEntryStrc* pEntry)
+static inline void D3DSUBTILECACHE_SubtileCacheAppendFree(D2SubtilePoolStrc* pPool, D2SubtilePoolEntryStrc* pEntry)
 {
 	if (!pPool->pSpareFirst)
 	{
@@ -144,7 +144,7 @@ static void D3DSUBTILECACHE_SubtileCacheAppendFree(D2SubtilePoolStrc* pPool, D2S
 }
 
 // 0x006BAB70
-static D2SubtilePoolEntryStrc* D3DSUBTILECACHE_SubtileCachePopUsed(D2SubtilePoolStrc* pPool)
+static inline D2SubtilePoolEntryStrc* D3DSUBTILECACHE_SubtileCachePopUsed(D2SubtilePoolStrc* pPool)
 {
 	D2SubtilePoolEntryStrc* pEntry = pPool->pInUseFirst;
 	if (!pEntry)
@@ -167,7 +167,7 @@ static D2SubtilePoolEntryStrc* D3DSUBTILECACHE_SubtileCachePopUsed(D2SubtilePool
 }
 
 // 0x006BABA0
-static D2SubtilePoolEntryStrc* D3DSUBTILECACHE_SubtileCachePopFree(D2SubtilePoolStrc* pPool)
+static inline D2SubtilePoolEntryStrc* D3DSUBTILECACHE_SubtileCachePopFree(D2SubtilePoolStrc* pPool)
 {
 	D2SubtilePoolEntryStrc* pEntry = pPool->pSpareFirst;
 	if (!pEntry)
@@ -336,7 +336,7 @@ void __fastcall D3DSUBTILECACHE_SubtileCacheRelease(D2SubtilePoolStrc* pList, in
     }
 }
 
-void __fastcall sub_006BAD10_ReleaseOldest(D2SubtilePoolStrc* pPool)
+inline void __fastcall sub_006BAD10_ReleaseOldest(D2SubtilePoolStrc* pPool)
 {
 	if (pPool->nInUse)
 	{
