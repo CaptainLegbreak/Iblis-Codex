@@ -13,7 +13,12 @@ own). tools/genheaders.py for the other modules' symbols; every touched unit bui
 tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane15/<topic>, newest main.
 
 ### Ready
-#- Sun Nov 29 02:39 PST 2026: **lane15/fog-root** (26b341f63, VERIFIED tree c9945beaf937cc8fee37a7c9e6c1d2eaf01a89e6, **stacked on fog-src**;
+#- Sun Nov 29 03:19 PST 2026: **lane15/storm-source** (b2563dbb2, VERIFIED tree 0b018151b664154736c617ae744e4fc845ec7dc1, on main 56d3ccf83 = #534;
+  merge-tree clean on #534; independent). Storm's SOURCE files: their private copies of Storm's own symbols go where Storm.h
+  has the address, with 21 new Storm.h prototypes, exactly 64 names, so no includer moves mod 64 (SFILE.CPP flips with all
+  36 lines, 110 names; the other 15 copies wait). stpl.h's SMemReAlloc/SMemFree take their definitions' parameter names.
+  Game.exe identical. Audit guard: no count rose. Linkdebt vs #534: 10,568 -> 10,568, no module changed.
+- Sun Nov 29 02:39 PST 2026: **lane15/fog-root** (26b341f63, VERIFIED tree c9945beaf937cc8fee37a7c9e6c1d2eaf01a89e6, **stacked on fog-src**;
   merge-tree clean on #533). Nine of Fog's Unknown_ files: 16 private copies of Fog's own symbols go (11 new Fog.h
   prototypes). Game.exe identical. Audit guard vs #532: no count rose. Linkdebt: 10,927 -> 10,927 over fog-src, no module changed.
 - Sun Nov 29 02:34 PST 2026: **lane15/fog-src** (792df942b, VERIFIED tree 39947d07cb938dc78ea97c9f4ff7760f3e16b8d6, on main b7e9f2022 = #532;
@@ -57,7 +62,7 @@ tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane
 - Sun Nov 29 02:40 PST 2026: **lane15/bnclient-decls** (building, on #533): declaration lines in Source/D2BNClient's BNNews.cpp, BNetGW.cpp,
   BnMessQueue.cpp, CACHE.CPP, grid.cpp and its four Unknown_ files (BnDownload.cpp and BnSend.cpp are in lane7/def-name-calls:
   skipped); lines appended at the end of D2BNClient.h.
-- Sun Nov 29 02:35 PST 2026: **lane15/storm-source** (verifying, on #534): declaration lines in Source/Storm/SOURCE/*.CPP (no open branch
+- Sun Nov 29 02:35 PST 2026: **lane15/storm-source** (Ready, on #534): declaration lines in Source/Storm/SOURCE/*.CPP (no open branch
   touches them); lines appended at the end of Storm.h. Next step after it: D2BNClient, then D2Glide.
 - Sun Nov 29 02:03 PST 2026: **Taking Fog private prototypes** (no lane owns private prototypes outside D2Client, D2Game and D2Common; Fog has
   952 in 31 files and one open branch, lane11/dup-data-1 on Src/AsyncData.cpp, which I skip). **lane15/fog-src** (Ready), then **lane15/fog-root** (Ready, on it: nine
