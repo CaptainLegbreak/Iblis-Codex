@@ -477,11 +477,11 @@ static int __stdcall GFX_RollAct5Weather(int bForce)
     if (DRLG_GetActNoFromLevelId(nLevelId) != 4)
     {
         GFX_SetSplash(0, 0);
-        sub_00472610();
+        GFX_InitWindAngle();
         return 0;
     }
 
-    sub_00472610();
+    GFX_InitWindAngle();
     int bFlag = 0;
     int nChance = 0;
     switch (nLevelId)

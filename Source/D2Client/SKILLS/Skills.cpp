@@ -150,7 +150,7 @@ typedef void (__fastcall* StatListRemoveCallback)(D2UnitStrc* pUnit, int nState,
 
 D2GfxLightStrc* __fastcall DLIGHTMAP_MakeLightEntry(D2UnitStrc* pUnit, int nArg1, int nArg2, int nArg3, int nArg4, int nArg5, int nArg6); // 0x00474160
 
-void __fastcall sub_00474290(D2GfxLightStrc* pLight, int nRadius); // 0x00474290
+void __fastcall DLIGHTMAP_SetLightSize(D2GfxLightStrc* pLight, int nRadius); // 0x00474290
 
 void __fastcall DLIGHTMAP_ReleaseLight(void* pResource); // 0x004743D0
 
@@ -455,7 +455,7 @@ void __stdcall SKILLS_SetSpeedToTarget(D2UnitStrc* pMissile, D2UnitStrc* pUnit)
     int nTargetY;
     if (ITEM_GetTargetPosition(pUnit, &nTargetX, &nTargetY))
     {
-        int nDistance = UNITS_GetDistanceToCoordinates(pUnit, nTargetX, nTargetY);
+        int nDistance = DRLG_GetDistanceToXY(pUnit, nTargetX, nTargetY);
         if (nDistance < 1)
         {
             nDistance = 1;
@@ -480,7 +480,7 @@ void __fastcall SKILLS_AttachMissileLight(D2UnitStrc* pUnit, int nMissileId)
     if (pMissilesTxt->nLight)
     {
         D2GfxLightStrc* pLight = DLIGHTMAP_MakeLightEntry(pUnit, 1, 1, 0xFF, pMissilesTxt->nRGB[0], pMissilesTxt->nRGB[1], pMissilesTxt->nRGB[2]);
-        sub_00474290(pLight, pMissilesTxt->nLight);
+        DLIGHTMAP_SetLightSize(pLight, pMissilesTxt->nLight);
         void* pOld = SKILLS_SwapSkillListLight(pUnit, pLight);
         if (pOld)
             DLIGHTMAP_ReleaseLight(pOld);
@@ -2422,7 +2422,7 @@ void __fastcall SKILLS_ApplyClientSkillCalc(D2UnitStrc* pUnit, int nValue)
 
 extern void* gpfnClientStateEvents[2]; // 0x00727DB4
 
-int __fastcall sub_004DC110(void* pArg1, int nArg2, int nArg3, int nArg4, void* pfnCallback, int nArg6, int nArg7); // 0x004DC110
+int __fastcall CUNITEVENT_AddCltUnitEvent(void* pArg1, int nArg2, int nArg3, int nArg4, void* pfnCallback, int nArg6, int nArg7); // 0x004DC110
 
 // 0x004C7C40
 int __fastcall SKILLS_CallClientStateEvent(void* pArg1, int nArg2, int nArg3, int nArg4, unsigned int nIndex, int nArg6, int nArg7)
@@ -2432,7 +2432,7 @@ int __fastcall SKILLS_CallClientStateEvent(void* pArg1, int nArg2, int nArg3, in
         void* pfnCallback = gpfnClientStateEvents[nIndex];
         if (pfnCallback)
         {
-            return sub_004DC110(pArg1, nArg2, nArg3, nArg4, pfnCallback, nArg6, nArg7);
+            return CUNITEVENT_AddCltUnitEvent(pArg1, nArg2, nArg3, nArg4, pfnCallback, nArg6, nArg7);
         }
     }
 
