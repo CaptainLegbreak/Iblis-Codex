@@ -28,7 +28,7 @@ extern "C" const char gszFormatD[];                                             
 extern int gnSkillPage;                                                                               // 0x00724BEC
 extern int gnTabSelection;                                                                         // 0x00724CE0
 int gbSkillTabPressed; // 0x007C0C38
-extern "C" int gbSkillPointsHighlight;                                                                            // 0x007C0C3C
+extern "C" { int gbSkillPointsHighlight; }                                                                            // 0x007C0C3C
 int gbInSkillPanelDraw; // 0x007C0C44
 int gbSkillPanelDrawn; // 0x007C0C4C
 int gaSkillButtonFrame[128];                                                                             // 0x007C0838

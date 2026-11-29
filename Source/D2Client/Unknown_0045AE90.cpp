@@ -16,7 +16,7 @@
 #include "D2TxtTables.h"
 
 
-extern int gnPanelSlideMode; // 0x007A5210
+int gnPanelSlideMode; // 0x007A5210
 
 struct D2UnitStrc;
 

@@ -17074,26 +17074,6 @@
    ]
   },
   {
-   "file": "Source/D2Client/Unknown_00463720.cpp",
-   "rank": 0,
-   "functions": [
-    {
-     "va": "0x00463720",
-     "length": 22,
-     "name": "?ITEMS_CheckUnitFlagEx@@YIHPAUD2UnitStrc@@I@Z"
-    },
-    {
-     "va": "0x00463740",
-     "length": 170
-    },
-    {
-     "va": "0x00463810",
-     "length": 23,
-     "name": "?sub_00463810_GetMonsterName@@YIPBUUnicode@@PAUD2UnitStrc@@@Z"
-    }
-   ]
-  },
-  {
    "file": "Source/D2Client/Unknown_00463BC0.cpp",
    "rank": 0,
    "functions": [
@@ -17109,9 +17089,23 @@
    "rank": 0,
    "functions": [
     {
+     "va": "0x00463720",
+     "length": 22,
+     "name": "?ITEMS_CheckUnitFlagEx@@YIHPAUD2UnitStrc@@I@Z"
+    },
+    {
+     "va": "0x00463740",
+     "length": 170
+    },
+    {
      "va": "0x004637F0",
      "length": 23,
      "name": "?CUNIT_GetMonsterComponents@@YIPAEPAUD2UnitStrc@@@Z"
+    },
+    {
+     "va": "0x00463810",
+     "length": 23,
+     "name": "?sub_00463810_GetMonsterName@@YIPBUUnicode@@PAUD2UnitStrc@@@Z"
     },
     {
      "va": "0x00463860",
@@ -17714,17 +17708,6 @@
    ]
   },
   {
-   "file": "Source/D2Client/Unknown_00467DF0.cpp",
-   "rank": 0,
-   "functions": [
-    {
-     "va": "0x00468B20",
-     "length": 99,
-     "name": "?sub_00468B20_HandleHotkey@@YAXH@Z"
-    }
-   ]
-  },
-  {
    "file": "Source/D2Client/ENGINE/Cursor.cpp",
    "rank": 0,
    "functions": [
@@ -17949,6 +17932,11 @@
      "va": "0x00468B00",
      "length": 22,
      "name": "?CMDTBL_SetUIVar3@@YAXXZ"
+    },
+    {
+     "va": "0x00468B20",
+     "length": 99,
+     "name": "?sub_00468B20_HandleHotkey@@YAXH@Z"
     },
     {
      "va": "0x00468B90",
@@ -28808,17 +28796,17 @@
     {
      "va": "0x004E0A30",
      "length": 15,
-     "name": "?sub_004E0A30_CltDoClearSeqSpeed@@YIHPAUD2UnitStrc@@HH@Z"
+     "name": "?SKILLS_CltDoClearSeqSpeed@@YIHPAUD2UnitStrc@@HH@Z"
     },
     {
      "va": "0x004E14D0",
      "length": 327,
-     "name": "?sub_004E14D0_CreateSkillMissile@@YGPAUD2UnitStrc@@PBHHHHHPAU1@H@Z"
+     "name": "?SKILLS_CltCreateSkillMissile@@YGPAUD2UnitStrc@@PBHHHHHPAU1@H@Z"
     },
     {
      "va": "0x004E1620",
      "length": 248,
-     "name": "?sub_004E1620_SkillCltDoMissilePair@@YIHPAUD2UnitStrc@@HH@Z"
+     "name": "?SKILLS_CltDoMissilePair@@YIHPAUD2UnitStrc@@HH@Z"
     },
     {
      "va": "0x004E1770",
@@ -28827,12 +28815,12 @@
     {
      "va": "0x004E1970",
      "length": 170,
-     "name": "?sub_004E1970_SetInfernoFrames@@YIXPAUD2SkillsTxt@@PAUD2UnitStrc@@@Z"
+     "name": "?SKILLS_SetInfernoFrames@@YIXPAUD2SkillsTxt@@PAUD2UnitStrc@@@Z"
     },
     {
      "va": "0x004E1A20",
      "length": 238,
-     "name": "?sub_004E1A20_SkillCltDoChargedMissile@@YIHPAUD2UnitStrc@@HH@Z"
+     "name": "?SKILLS_CltDoChargedMissile@@YIHPAUD2UnitStrc@@HH@Z"
     },
     {
      "va": "0x004E3170",
@@ -30241,12 +30229,12 @@
     {
      "va": "0x004F03C0",
      "length": 112,
-     "name": "?sub_004F03C0_CltMissileRequest@@YIHPAUD2UnitStrc@@HH@Z"
+     "name": "?SKILLSEMON_CltMissileRequest@@YIHPAUD2UnitStrc@@HH@Z"
     },
     {
      "va": "0x004F0430",
      "length": 180,
-     "name": "?sub_004F0430_CreateTargetMissile@@YIHPAUD2UnitStrc@@HH@Z"
+     "name": "?SKILLSEMON_CreateTargetMissile@@YIHPAUD2UnitStrc@@HH@Z"
     },
     {
      "va": "0x004F04F0",
@@ -30265,7 +30253,7 @@
     {
      "va": "0x004F0EF0",
      "length": 32,
-     "name": "?sub_004F0EF0_UpdateRiderPath@@YIHPAUD2UnitStrc@@HH@Z"
+     "name": "?SKILLSEMON_UpdateRiderPath@@YIHPAUD2UnitStrc@@HH@Z"
     },
     {
      "va": "0x004F0F30",
@@ -30274,7 +30262,7 @@
     {
      "va": "0x004F26D0",
      "length": 67,
-     "name": "?sub_004F26D0_ApplyCltCalc@@YIHPAUD2UnitStrc@@HH@Z"
+     "name": "?SKILLSEMON_ApplyCltCalc@@YIHPAUD2UnitStrc@@HH@Z"
     }
    ]
   },
@@ -62182,17 +62170,17 @@
     {
      "va": "0x0061A460",
      "length": 99,
-     "name": "D2Common_10073"
+     "name": "DUNGEON_AreNearRoomsPopulated"
     },
     {
      "va": "0x0061A4D0",
      "length": 51,
-     "name": "D2Common_10074"
+     "name": "DUNGEON_AreRoomUnitsActive"
     },
     {
      "va": "0x0061A510",
      "length": 63,
-     "name": "D2Common_10075"
+     "name": "DUNGEON_SetRoomUnitsActive"
     },
     {
      "va": "0x0061A550",
@@ -62242,7 +62230,7 @@
     {
      "va": "0x0061A9F0",
      "length": 47,
-     "name": "D2Common_10077"
+     "name": "DUNGEON_UpdateLevelActivityOnRoomChange"
     },
     {
      "va": "0x0061AA20",
@@ -62302,7 +62290,7 @@
     {
      "va": "0x0061ABB0",
      "length": 53,
-     "name": "D2Common_10087"
+     "name": "DUNGEON_CheckMazeRoomOutdoorFlag"
     },
     {
      "va": "0x0061ABF0",

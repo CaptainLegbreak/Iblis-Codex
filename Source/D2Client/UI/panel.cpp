@@ -78,9 +78,9 @@ D2OrbSmoothStrc gaOrbSmooth[3]; // 0x007BEF30
 
 static int gbControlPanelClicked;        // 0x007BEFA4
 
-extern int gbLeftSkillButtonDown; // 0x007BEF84
+int gbLeftSkillButtonDown; // 0x007BEF84
 
-extern int gbRightSkillButtonDown; // 0x007BEF88
+int gbRightSkillButtonDown; // 0x007BEF88
 
 extern int gdwShowHpText; // 0x007BEFDC
 

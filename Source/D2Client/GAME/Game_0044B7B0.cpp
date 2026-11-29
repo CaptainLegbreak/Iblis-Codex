@@ -347,7 +347,6 @@ struct OptionInfoStrc;
 int __stdcall SCmdRegisterArgument(unsigned int dwFlags, unsigned int dwId, const char* szName, void* pVariable, unsigned int nBytes, int nSetValue, int nSetMask, int (__stdcall * pfnCallback)(OptionInfoStrc* pInfo, const char* szString)); // 0x006C4580
 
 
-struct D2ChatMessageStrc { D2WinControlStrc* pControl; unsigned int nMessage; };
 
 struct Unicode;
 

@@ -3,33 +3,11 @@
 #include "D2Win32OsVersion.h"
 #include "FogApi.h"
 #include "StormApi.h"
+#include "CrashyReport.h"
 struct _iobuf;
 
 extern "C" int __cdecl fclose(_iobuf* pFile);                                                               // 0x00681FDC
 
-namespace crashy
-{
-class Report
-{
-public:
-    Report();
-    virtual ~Report();
-    bool Close(); // 0x004011F0
-    bool IsOpen(); // 0x00401210
-    int sub_00401380(const char* szFormat, ...);
-    char* GetLine(int nIndex); // 0x004072A0
-    int Printf(const char* szFormat, ...);
-    char* sub_00407270_GetText08();
-    char* sub_00407280_GetText408();
-    int GetLineCount(); // 0x00407290
-
-    _iobuf* m_pFile;
-    char m_szText08[0x400];
-    char m_szText408[0x400];
-    int m_nLineCount;
-    char m_aszLines[1][0x400];
-};
-}
 
 typedef char* va_list;
 

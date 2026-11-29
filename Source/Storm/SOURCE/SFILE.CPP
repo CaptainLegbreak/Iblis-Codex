@@ -7,6 +7,7 @@
 #include "D2StormBitOutput.h"
 #include "D2Win32SystemInfo.h"
 #include "StormApi.h"
+#include "CCritSect.h"
 
 struct D2FileStrc;
 
@@ -114,21 +115,7 @@ struct D2StormBufferInfoStrc
     unsigned int nInSize;
 };
 
-extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(D2CriticalSectionStrc* pLock); // 0x006CC214
-
-extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(D2CriticalSectionStrc* pLock); // 0x006CC218
-
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(); // 0x006CC260
-
-extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(D2CriticalSectionStrc* pLock); // 0x006CC1FC
-extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(D2CriticalSectionStrc* pLock); // 0x006CC210
-
-// A critical section for the whole run: initialized before main, deleted at exit.
-struct CCritSect : D2CriticalSectionStrc
-{
-    CCritSect() { InitializeCriticalSection(this); }
-    ~CCritSect() { DeleteCriticalSection(this); }
-};
 
 // build: symbol ??__EgBasePathLock_00779068@@YAXXZ 0x006CA7F0
 // build: symbol ??__FgBasePathLock_00779068@@YAXXZ 0x006CB0A0
@@ -624,11 +611,11 @@ void __stdcall SFileEnableSeekOptimization(int nValue)
 // 0x004160A0
 int __stdcall SFileGetBasePath(char* szBuffer, unsigned int nBufferSize)
 {
-    EnterCriticalSection(&gBasePathLock_00779068);
+    gBasePathLock_00779068.Enter();
     if (!gszBasePath_00778F28[0])
         InitBasePath();
     SStrCopy(szBuffer, gszBasePath_00778F28, nBufferSize);
-    LeaveCriticalSection(&gBasePathLock_00779068);
+    gBasePathLock_00779068.Leave();
     return 1;
 }
 
@@ -833,7 +820,7 @@ static int __stdcall FindHashEntry(unsigned short wLocale, unsigned char nPlatfo
 // 0x004157C0
 static void FillStreamBuffer(REQUEST* pRequest)
 {
-    EnterCriticalSection(&gBasePathLock_00779068);
+    gBasePathLock_00779068.Enter();
     // a whole chunk fits in the sound buffer
     SASSERT(pRequest->stream->soundbuffersize - pRequest->soundbufferoffset >= gnStreamChunk_00779038);
     unsigned long nLocked;
@@ -841,7 +828,7 @@ static void FillStreamBuffer(REQUEST* pRequest)
     if (pRequest->pBuffer->Lock(pRequest->soundbufferoffset, gnStreamChunk_00779038, (void**)ppDest, &nLocked, 0, 0, 0) < 0
         || nLocked != gnStreamChunk_00779038)
     {
-        LeaveCriticalSection(&gBasePathLock_00779068);
+        gBasePathLock_00779068.Leave();
         return;
     }
 
@@ -868,7 +855,7 @@ static void FillStreamBuffer(REQUEST* pRequest)
             pRequest->stream->fillstatus = 2;
         }
     }
-    LeaveCriticalSection(&gBasePathLock_00779068);
+    gBasePathLock_00779068.Leave();
 }
 
 // 0x00415940
@@ -1078,7 +1065,7 @@ unsigned long __stdcall CdThreadProc(void* pParam)
         int nWait = 0;
         if (gnReadRate_0077904C)
             nWait = gnReadUnit_00708348 * 1000 / gnReadRate_0077904C;
-        EnterCriticalSection(&gBasePathLock_00779068);
+        gBasePathLock_00779068.Enter();
         EVENTREC* pHead = gEventList_00708378.Head();
         for (EVENTREC* pNode = pHead; (int)pNode > 0; )
         {
@@ -1096,7 +1083,7 @@ unsigned long __stdcall CdThreadProc(void* pParam)
             REQUEST* pNext = pDue;
             if (!pNext || nNow - nLastTime < nWait)
             {
-                LeaveCriticalSection(&gBasePathLock_00779068);
+                gBasePathLock_00779068.Leave();
                 WaitForSingleObject(ghStormEvent_00779054, pNext ? nWait - nNow + nLastTime : 0xFA);
                 continue;
             }
@@ -1107,7 +1094,7 @@ unsigned long __stdcall CdThreadProc(void* pParam)
         pLastArchive = pRequest->pFile->archive;
         nLastOffset = pRequest->nFileOffset;
         pRequest->m_link.Unlink();
-        LeaveCriticalSection(&gBasePathLock_00779068);
+        gBasePathLock_00779068.Leave();
         unsigned char* pDest = gpCurrentRequest_0077902C->pDest;
         if (gpCurrentRequest_0077902C->pBuffer)
             pDest = gpStreamBuffer_00779050;
@@ -1152,7 +1139,7 @@ unsigned long __stdcall CdThreadProc(void* pParam)
             gpCurrentRequest_0077902C->pCallback->pfnDone(gpCurrentRequest_0077902C->nDestSize, gpCurrentRequest_0077902C->nRead + gpCurrentRequest_0077902C->pDest - gpCurrentRequest_0077902C->nDestSize, gpCurrentRequest_0077902C->pCallback);
         }
         void* hEvent = gpCurrentRequest_0077902C->hEvent;
-        EnterCriticalSection(&gBasePathLock_00779068);
+        gBasePathLock_00779068.Enter();
         if (gpCurrentRequest_0077902C->bDelete)
         {
             REQUEST* pDone = gpCurrentRequest_0077902C;
@@ -1160,7 +1147,7 @@ unsigned long __stdcall CdThreadProc(void* pParam)
             SMemFree(pDone, "delete", -1, 0);
         }
         gpCurrentRequest_0077902C = 0;
-        LeaveCriticalSection(&gBasePathLock_00779068);
+        gBasePathLock_00779068.Leave();
         if (hEvent)
             SetEvent(hEvent);
     }
@@ -1236,9 +1223,9 @@ int __fastcall s_OpenArchive(ARCHIVEREC* pArchive, unsigned int nFlags, int bKee
         return 0;
     }
     *phArchive = pArchive;
-    LeaveCriticalSection(&gBasePathLock_00779068);
+    gBasePathLock_00779068.Leave();
     ReadAdditionalAttributes(pArchive, pArchive->pBlockTable, pArchive->pHeader->nBlockEntries);
-    EnterCriticalSection(&gBasePathLock_00779068);
+    gBasePathLock_00779068.Enter();
     return 1;
 }
 
@@ -1366,14 +1353,14 @@ static int GetFileRec(void* hFile, FILEREC** ppRec)
 int __stdcall AdjustArchiveRefs(void* hArchive, int bRelease)
 {
     ARCHIVEREC* pRec;
-    EnterCriticalSection(&gBasePathLock_00779068);
+    gBasePathLock_00779068.Enter();
     if (!GetArchiveRec(hArchive, &pRec))
     {
-        LeaveCriticalSection(&gBasePathLock_00779068);
+        gBasePathLock_00779068.Leave();
         return 0;
     }
     pRec->nRefs += bRelease ? -1 : 1;
-    LeaveCriticalSection(&gBasePathLock_00779068);
+    gBasePathLock_00779068.Leave();
     return 1;
 }
 
@@ -1384,58 +1371,58 @@ int __stdcall SFileGetArchiveInfo(void* hArchive, int* pnInfo, int* pbKind3)
         *pnInfo = 0;
     if (pbKind3)
         *pbKind3 = 0;
-    EnterCriticalSection(&gBasePathLock_00779068);
+    gBasePathLock_00779068.Enter();
     ARCHIVEREC* pRec;
     if (!GetArchiveRec(hArchive, &pRec))
     {
-        LeaveCriticalSection(&gBasePathLock_00779068);
+        gBasePathLock_00779068.Leave();
         return 0;
     }
     if (pnInfo)
         *pnInfo = pRec->nInfo;
     if (pbKind3)
         *pbKind3 = pRec->nKind == 3;
-    LeaveCriticalSection(&gBasePathLock_00779068);
+    gBasePathLock_00779068.Leave();
     return 1;
 }
 
 // 0x00416160
 int __stdcall sub_00416160_GetFileSubValue(void* hFile)
 {
-    EnterCriticalSection(&gBasePathLock_00779068);
+    gBasePathLock_00779068.Enter();
     FILEREC* pRec;
     if (!GetFileRec(hFile, &pRec))
     {
-        LeaveCriticalSection(&gBasePathLock_00779068);
+        gBasePathLock_00779068.Leave();
         return 0;
     }
     if (pRec->nKind != -1)
     {
-        LeaveCriticalSection(&gBasePathLock_00779068);
+        gBasePathLock_00779068.Leave();
         return 0;
     }
     const int nValue = pRec->pBlock->nCrc;
-    LeaveCriticalSection(&gBasePathLock_00779068);
+    gBasePathLock_00779068.Leave();
     return nValue;
 }
 
 // 0x004161C0
 int __stdcall sub_004161C0_GetFileSubQuad(void* hFile, D2StormQuadStrc* pQuad)
 {
-    EnterCriticalSection(&gBasePathLock_00779068);
+    gBasePathLock_00779068.Enter();
     FILEREC* pRec;
     if (!GetFileRec(hFile, &pRec))
     {
-        LeaveCriticalSection(&gBasePathLock_00779068);
+        gBasePathLock_00779068.Leave();
         return 0;
     }
     if (pRec->nKind != -1)
     {
-        LeaveCriticalSection(&gBasePathLock_00779068);
+        gBasePathLock_00779068.Leave();
         return 0;
     }
     *pQuad = *(D2StormQuadStrc*)pRec->pBlock->aMd5;
-    LeaveCriticalSection(&gBasePathLock_00779068);
+    gBasePathLock_00779068.Leave();
     return 1;
 }
 
@@ -1445,11 +1432,11 @@ int __stdcall SFileGetFileCompressedSize(void* hFile, int* pnSizeHigh)
     int nResult = 0;
     if (pnSizeHigh)
         *pnSizeHigh = 0;
-    EnterCriticalSection(&gBasePathLock_00779068);
+    gBasePathLock_00779068.Enter();
     FILEREC* pRec;
     if (GetFileRec(hFile, &pRec) && pRec->nKind == -1)
         nResult = pRec->pBlock->nPackedSize;
-    LeaveCriticalSection(&gBasePathLock_00779068);
+    gBasePathLock_00779068.Leave();
     return nResult;
 }
 
@@ -1460,11 +1447,11 @@ int __stdcall SFileDdaGetVolume(void* hFile, int* pnVolume, int* pnPan)
         *pnVolume = 0;
     if (pnPan)
         *pnPan = 0;
-    EnterCriticalSection(&gBasePathLock_00779068);
+    gBasePathLock_00779068.Enter();
     FILEREC* pRec;
     if (!GetFileRec(hFile, &pRec))
     {
-        LeaveCriticalSection(&gBasePathLock_00779068);
+        gBasePathLock_00779068.Leave();
         return 0;
     }
     AUDIOSTREAM* pNode;
@@ -1476,7 +1463,7 @@ int __stdcall SFileDdaGetVolume(void* hFile, int* pnVolume, int* pnPan)
     if (!pNode)
     {
         SErrSetLastError(0x85100072);
-        LeaveCriticalSection(&gBasePathLock_00779068);
+        gBasePathLock_00779068.Leave();
         return 0;
     }
     if (pNode->nVolume == 0x7FFFFFFF)
@@ -1487,18 +1474,18 @@ int __stdcall SFileDdaGetVolume(void* hFile, int* pnVolume, int* pnPan)
         *pnVolume = pNode->nVolume;
     if (pnPan)
         *pnPan = pNode->nPan;
-    LeaveCriticalSection(&gBasePathLock_00779068);
+    gBasePathLock_00779068.Leave();
     return 1;
 }
 
 // 0x004182D0
 int __stdcall SFileDdaSetVolume(void* hFile, int nVolume, int nPan)
 {
-    EnterCriticalSection(&gBasePathLock_00779068);
+    gBasePathLock_00779068.Enter();
     FILEREC* pRec;
     if (!GetFileRec(hFile, &pRec))
     {
-        LeaveCriticalSection(&gBasePathLock_00779068);
+        gBasePathLock_00779068.Leave();
         return 0;
     }
     AUDIOSTREAM* pNode;
@@ -1509,7 +1496,7 @@ int __stdcall SFileDdaSetVolume(void* hFile, int nVolume, int nPan)
     }
     if (!pNode)
     {
-        LeaveCriticalSection(&gBasePathLock_00779068);
+        gBasePathLock_00779068.Leave();
         SErrSetLastError(0x85100072);
         return 0;
     }
@@ -1523,7 +1510,7 @@ int __stdcall SFileDdaSetVolume(void* hFile, int nVolume, int nPan)
         pNode->nPan = nPan;
         pNode->pBuffer->SetPan(nPan);
     }
-    LeaveCriticalSection(&gBasePathLock_00779068);
+    gBasePathLock_00779068.Leave();
     return 1;
 }
 
@@ -1537,15 +1524,15 @@ int __stdcall SFileGetArchiveName(void* hArchive, char* szBuffer, unsigned int n
         SErrSetLastError(0x57);
         return 0;
     }
-    EnterCriticalSection(&gBasePathLock_00779068);
+    gBasePathLock_00779068.Enter();
     ARCHIVEREC* pRec;
     if (!GetArchiveRec(hArchive, &pRec))
     {
-        LeaveCriticalSection(&gBasePathLock_00779068);
+        gBasePathLock_00779068.Leave();
         return 0;
     }
     SStrCopy(szBuffer, pRec->szFileName, nBufferSize);
-    LeaveCriticalSection(&gBasePathLock_00779068);
+    gBasePathLock_00779068.Leave();
     return 1;
 }
 
@@ -1557,14 +1544,14 @@ int __stdcall SFileGetFileArchive(void* hFile, int* pValue)
         SErrSetLastError(0x57);
         return 0;
     }
-    EnterCriticalSection(&gBasePathLock_00779068);
+    gBasePathLock_00779068.Enter();
     FILEREC* pRec;
     if (!GetFileRec(hFile, &pRec)) {
-        LeaveCriticalSection(&gBasePathLock_00779068);
+        gBasePathLock_00779068.Leave();
         return 0;
     }
     *pValue = pRec->nValue;
-    LeaveCriticalSection(&gBasePathLock_00779068);
+    gBasePathLock_00779068.Leave();
     return 1;
 }
 
@@ -1578,15 +1565,15 @@ int __stdcall CopyFileRecName(void* hFile, char* szBuffer, unsigned int nSize)
         SErrSetLastError(0x57);
         return 0;
     }
-    EnterCriticalSection(&gBasePathLock_00779068);
+    gBasePathLock_00779068.Enter();
     FILEREC* pRec;
     if (!GetFileRec(hFile, &pRec))
     {
-        LeaveCriticalSection(&gBasePathLock_00779068);
+        gBasePathLock_00779068.Leave();
         return 0;
     }
     SStrCopy(szBuffer, pRec->szName, nSize);
-    LeaveCriticalSection(&gBasePathLock_00779068);
+    gBasePathLock_00779068.Leave();
     return 1;
 }
 
@@ -1596,14 +1583,14 @@ int __stdcall SFileGetFileName(void* hFile, char* dest, unsigned int size)
  if (dest)
   *dest = 0;
  if (!dest) { SErrSetLastError(0x57); return 0; }
- EnterCriticalSection(&gBasePathLock_00779068);
+ gBasePathLock_00779068.Enter();
  FILEREC* rec;
  if (!GetFileRec(hFile, &rec)) {
-  LeaveCriticalSection(&gBasePathLock_00779068);
+  gBasePathLock_00779068.Leave();
   return 0;
  }
  SStrCopy(dest, rec->fullName ? rec->fullName : rec->name, size);
- LeaveCriticalSection(&gBasePathLock_00779068);
+ gBasePathLock_00779068.Leave();
  return 1;
 }
 
@@ -1614,22 +1601,22 @@ int __stdcall SFileGetFileTime(void* hFile, D2FileTimeStrc* pFileTime)
     VALIDATE(pFileTime);
     VALIDATEEND;
 
-    EnterCriticalSection(&gBasePathLock_00779068);
+    gBasePathLock_00779068.Enter();
     FILEREC* pRec;
     if (!GetFileRec(hFile, &pRec))
     {
-        LeaveCriticalSection(&gBasePathLock_00779068);
+        gBasePathLock_00779068.Leave();
         return 0;
     }
 
     if (pRec->nKind != -1)
     {
-        LeaveCriticalSection(&gBasePathLock_00779068);
+        gBasePathLock_00779068.Leave();
         return GetFileTime((void*)pRec->nKind, 0, 0, pFileTime);
     }
 
     *pFileTime = pRec->pBlock->tFileTime;
-    LeaveCriticalSection(&gBasePathLock_00779068);
+    gBasePathLock_00779068.Leave();
     return nValid ? 1 : 0;
 }
 
@@ -1653,11 +1640,11 @@ int __stdcall SFileSetBasePath(const char* szPath)
             return 0;
         }
 
-        EnterCriticalSection(&gBasePathLock_00779068);
+        gBasePathLock_00779068.Enter();
         SStrCopy(gszBasePath_00778F28, szPath, 0x104);
         if (!bBackslash)
             SStrPack(gszBasePath_00778F28, "\\", 0x104);
-        LeaveCriticalSection(&gBasePathLock_00779068);
+        gBasePathLock_00779068.Leave();
     }
 
     return nValid ? 1 : 0;
@@ -1692,17 +1679,17 @@ unsigned long __stdcall SFileSetFilePointer(void* hFile, long nDistance, long* p
         return (unsigned long)-1;
     }
 
-    EnterCriticalSection(&gBasePathLock_00779068);
+    gBasePathLock_00779068.Enter();
     FILEREC* pRec;
     if (!GetFileRec(hFile, &pRec))
     {
-        LeaveCriticalSection(&gBasePathLock_00779068);
+        gBasePathLock_00779068.Leave();
         return (unsigned long)-1;
     }
 
     if (pRec->nKind != -1)
     {
-        LeaveCriticalSection(&gBasePathLock_00779068);
+        gBasePathLock_00779068.Leave();
         return SetFilePointer((void*)pRec->nKind, nDistance, 0, dwMoveMethod);
     }
 
@@ -1738,7 +1725,7 @@ unsigned long __stdcall SFileSetFilePointer(void* hFile, long nDistance, long* p
     pRec->nCachePos = 0;
     pRec->nCacheSize = 0;
     const unsigned long nResult = pRec->nPosition;
-    LeaveCriticalSection(&gBasePathLock_00779068);
+    gBasePathLock_00779068.Leave();
     return nResult;
 }
 
@@ -2663,10 +2650,10 @@ int __stdcall SFileFileExistsEx(void* hArchive, const char* szFileName, int nFla
     VALIDATE(szFileName);
     VALIDATE(*szFileName);
     VALIDATEEND;
-    EnterCriticalSection(&gBasePathLock_00779068);
+    gBasePathLock_00779068.Enter();
     InitCryptTable();
     int nResult = GetFileBlockEntry(hArchive, szFileName, nFlags, 0, 0, 0);
-    LeaveCriticalSection(&gBasePathLock_00779068);
+    gBasePathLock_00779068.Leave();
     return nResult;
 }
 
@@ -2713,23 +2700,23 @@ int __stdcall SFileGetFileSize(void* hFile, unsigned int* pdwFileSizeHigh)
         *pdwFileSizeHigh = 0;
     }
 
-    EnterCriticalSection(&gBasePathLock_00779068);
+    gBasePathLock_00779068.Enter();
 
     FILEREC* pRec;
     if (!GetFileRec(hFile, &pRec))
     {
-        LeaveCriticalSection(&gBasePathLock_00779068);
+        gBasePathLock_00779068.Leave();
         return -1;
     }
 
     if (pRec->hFile != (void*)-1)
     {
-        LeaveCriticalSection(&gBasePathLock_00779068);
+        gBasePathLock_00779068.Leave();
         return GetFileSize(pRec->hFile, (unsigned long*)pdwFileSizeHigh);
     }
 
     const int nFileSize = pRec->pBlock->nFileSize;
-    LeaveCriticalSection(&gBasePathLock_00779068);
+    gBasePathLock_00779068.Leave();
     return nFileSize;
 }
 
@@ -2826,12 +2813,12 @@ int __stdcall SFileDdaBeginEx(void* hFile, unsigned int nBufferSize, unsigned in
     VALIDATEEND;
     if (!gpDirectSound_00778F20) { SErrSetLastError(0x85100071); return 0; }
     FILEREC* pFile;
-    EnterCriticalSection(&gBasePathLock_00779068);
-    if (!GetFileRec(hFile, &pFile)) { LeaveCriticalSection(&gBasePathLock_00779068); return 0; }
+    gBasePathLock_00779068.Enter();
+    if (!GetFileRec(hFile, &pFile)) { gBasePathLock_00779068.Leave(); return 0; }
     if (pFile->bDdaActive) SFileDdaEnd(hFile);
     if (!((gnStormDirectFlags_00779058 | nFlags) & 1) && (pFile->nKind != -1 || !pFile->archive)) {
         SErrSetLastError(0x8510006f);
-        LeaveCriticalSection(&gBasePathLock_00779068);
+        gBasePathLock_00779068.Leave();
         return 0;
     }
     if (!gnBlock_007790A0) gnBlock_007790A0 = 0x4000;
@@ -2840,7 +2827,7 @@ int __stdcall SFileDdaBeginEx(void* hFile, unsigned int nBufferSize, unsigned in
     if (pFile->archive) {
         if (pFile->archive->nKind == 0 || pFile->archive->nKind == 1) pFile->archive->nKind = 2;
     }
-    LeaveCriticalSection(&gBasePathLock_00779068);
+    gBasePathLock_00779068.Leave();
     unsigned int remainder = (gnStreamChunk_00779038 - 1) & nBufferSize;
     if (remainder) nBufferSize += gnStreamChunk_00779038 - remainder;
     if (nBufferSize < 2 * gnStreamChunk_00779038) nBufferSize = 2 * gnStreamChunk_00779038;
@@ -2881,7 +2868,7 @@ int __stdcall SFileDdaBeginEx(void* hFile, unsigned int nBufferSize, unsigned in
         }
         if (nVolume && nVolume != 0x7fffffff) pBuffer->SetVolume(nVolume);
         if (nPan && nPan != 0x7fffffff) pBuffer->SetPan(nPan);
-        EnterCriticalSection(&gBasePathLock_00779068);
+        gBasePathLock_00779068.Enter();
         AUDIOSTREAM* node = gDdaList_00708384.NewNode(2, 0, 0);
         node->pFile = pFile;
         node->soundbuffersize = nBufferSize;
@@ -2902,7 +2889,7 @@ int __stdcall SFileDdaBeginEx(void* hFile, unsigned int nBufferSize, unsigned in
         ++pFile->nRefCount;
         pBuffer->SetCurrentPosition(0);
         pFile->bDdaActive = 1;
-        LeaveCriticalSection(&gBasePathLock_00779068);
+        gBasePathLock_00779068.Leave();
         StartCdThread();
         SetEvent(ghStormEvent_00779054);
         return 1;
@@ -2915,9 +2902,9 @@ invalid:
 // 0x00419F30
 int __cdecl SFileDdaDestroy()
 {
-    EnterCriticalSection(&gBasePathLock_00779068);
+    gBasePathLock_00779068.Enter();
     gbStreamsPaused_00779044 = 1;
-    LeaveCriticalSection(&gBasePathLock_00779068);
+    gBasePathLock_00779068.Leave();
 
     while (ghStormThread_00779034 && (gpCurrentRequest_0077902C || gRequestList_00708360.Head()))
     {
@@ -2925,7 +2912,7 @@ int __cdecl SFileDdaDestroy()
             break;
     }
 
-    EnterCriticalSection(&gBasePathLock_00779068);
+    gBasePathLock_00779068.Enter();
     AUDIOSTREAM* pStream = gDdaList_00708384.m_terminator.m_next;
     if ((int)pStream > 0)
     {
@@ -2940,7 +2927,7 @@ int __cdecl SFileDdaDestroy()
     }
     gpDirectSound_00778F20 = 0;
     gbStreamsPaused_00779044 = 0;
-    LeaveCriticalSection(&gBasePathLock_00779068);
+    gBasePathLock_00779068.Leave();
     return 1;
 }
 
@@ -3046,14 +3033,14 @@ static void MarkRequestPriority(int nValue, void* pBuffer)
 {
     if (!pBuffer)
         return;
-    EnterCriticalSection(&gBasePathLock_00779068);
+    gBasePathLock_00779068.Enter();
     REQUEST* pHead = gRequestList_00708360.Head();
     for (REQUEST* p = pHead; (int)p > 0; p = p->m_link.m_next)
     {
         if ((void*)p->nDestSize == pBuffer)
             p->nArg9 = nValue;
     }
-    LeaveCriticalSection(&gBasePathLock_00779068);
+    gBasePathLock_00779068.Leave();
 }
 
 // 0x0041A300
@@ -3061,7 +3048,7 @@ int __stdcall CancelRequest(void* pBuffer, void* pOther)
 {
     if (!pBuffer && !pOther)
         return 0;
-    EnterCriticalSection(&gBasePathLock_00779068);
+    gBasePathLock_00779068.Enter();
     int bResult = 0;
     REQUEST* pHead = gRequestList_00708360.Head();
     REQUEST* pRequest = pHead;
@@ -3085,7 +3072,7 @@ int __stdcall CancelRequest(void* pBuffer, void* pOther)
             pRequest = gRequestList_00708360.Link(pRequest)->m_next;
         }
     }
-    LeaveCriticalSection(&gBasePathLock_00779068);
+    gBasePathLock_00779068.Leave();
     return bResult;
 }
 
@@ -3123,11 +3110,11 @@ int __stdcall SFileCancelRequestEx(void* pBuffer)
 // 0x0041A990
 int __stdcall SFileDdaEnd(void* hFile)
 {
-    EnterCriticalSection(&gBasePathLock_00779068);
+    gBasePathLock_00779068.Enter();
     FILEREC* pFile;
     if (!GetFileRec(hFile, &pFile))
     {
-        LeaveCriticalSection(&gBasePathLock_00779068);
+        gBasePathLock_00779068.Leave();
         return 0;
     }
     AUDIOSTREAM* pStream = gDdaList_00708384.m_terminator.m_next;
@@ -3149,7 +3136,7 @@ int __stdcall SFileDdaEnd(void* hFile)
         } while (pStream);
     }
     pFile->bDdaActive = 0;
-    LeaveCriticalSection(&gBasePathLock_00779068);
+    gBasePathLock_00779068.Leave();
     return 1;
 }
 
@@ -3173,7 +3160,7 @@ static REQUEST* __stdcall IssueRequest(FILEREC* pFile, unsigned int nPosition, v
     VALIDATEBEGIN;
     VALIDATE(pDest || pBuffer);
     VALIDATEEND;
-    EnterCriticalSection(&gBasePathLock_00779068);
+    gBasePathLock_00779068.Enter();
     REQUEST* pRequest = gRequestList_00708360.NewNode(2, 0, 0);
     pRequest->nUser = nUser;
     pRequest->pFile = pFile;
@@ -3194,7 +3181,7 @@ static REQUEST* __stdcall IssueRequest(FILEREC* pFile, unsigned int nPosition, v
     pFile->nRequests += 1;
     if (pStream)
         pStream->nRefs += 1;
-    LeaveCriticalSection(&gBasePathLock_00779068);
+    gBasePathLock_00779068.Leave();
     if (bSignal)
         SetEvent(ghStormEvent_00779054);
     return pRequest;
@@ -3217,24 +3204,24 @@ int __stdcall SFileReadFileEx2(void* hFile, unsigned char* buffer, unsigned int 
     VALIDATEBEGIN;
     VALIDATE(buffer);
     VALIDATEEND;
-    EnterCriticalSection(&gBasePathLock_00779068);
+    gBasePathLock_00779068.Enter();
     FILEREC* file;
     if (!GetFileRec(hFile, &file))
     {
-        LeaveCriticalSection(&gBasePathLock_00779068);
+        gBasePathLock_00779068.Leave();
         return 0;
     }
     if (!size)
     {
         if (overlap && overlap->hEvent)
             SetEvent(overlap->hEvent);
-        LeaveCriticalSection(&gBasePathLock_00779068);
+        gBasePathLock_00779068.Leave();
         return 1;
     }
     if (file->hFile != INVALID_FILE_HANDLE && !overlap)
     {
         int result = ReadFileRec(buffer, size, read, file, -1);
-        LeaveCriticalSection(&gBasePathLock_00779068);
+        gBasePathLock_00779068.Leave();
         return result;
     }
     if (file->pBuffer && file->nCachePos < file->nCacheSize && !overlap)
@@ -3251,7 +3238,7 @@ int __stdcall SFileReadFileEx2(void* hFile, unsigned char* buffer, unsigned int 
         {
             if (file->bCrc && file->nCrcState == 4 && file->nCrc != file->pBlock->nCrc)
                 SErrDisplayError(0x85100083, file->szName, -4, 0, 0, 1);
-            LeaveCriticalSection(&gBasePathLock_00779068);
+            gBasePathLock_00779068.Leave();
             return 1;
         }
     }
@@ -3270,7 +3257,7 @@ int __stdcall SFileReadFileEx2(void* hFile, unsigned char* buffer, unsigned int 
     {
         if (overlap && overlap->hEvent)
             SetEvent(overlap->hEvent);
-        LeaveCriticalSection(&gBasePathLock_00779068);
+        gBasePathLock_00779068.Leave();
         return 1;
     }
     unsigned int pos = overlap ? overlap->nOffset : file->nPosition;
@@ -3302,11 +3289,11 @@ int __stdcall SFileReadFileEx2(void* hFile, unsigned char* buffer, unsigned int 
             if (!last)
                 total += n;
         }
-        LeaveCriticalSection(&gBasePathLock_00779068);
+        gBasePathLock_00779068.Leave();
         if (overlap)
             return 1;
         WaitForSingleObject(event, -1);
-        EnterCriticalSection(&gBasePathLock_00779068);
+        gBasePathLock_00779068.Enter();
         CloseHandle(event);
         total += request->nRead;
         request->~REQUEST();
@@ -3327,11 +3314,11 @@ int __stdcall SFileReadFileEx2(void* hFile, unsigned char* buffer, unsigned int 
     {
         if (file->bCrc && file->nCrcState == 4 && file->nCrc != file->pBlock->nCrc)
             SErrDisplayError(0x85100083, file->szName, -4, 0, 0, 1);
-        LeaveCriticalSection(&gBasePathLock_00779068);
+        gBasePathLock_00779068.Leave();
         return nValid ? 1 : 0;
     }
     SErrSetLastError(0x26);
-    LeaveCriticalSection(&gBasePathLock_00779068);
+    gBasePathLock_00779068.Leave();
     return 0;
 }
 
@@ -3731,7 +3718,7 @@ struct D2StormExplodeParamStrc
 // 0x00415240
 int __stdcall DecompressLzw(char* pDest, const char* pSource, unsigned int nSourceSize)
 {
-    EnterCriticalSection(&gStormExplodeLock);
+    gStormExplodeLock.Enter();
     if (!gpStormExplodeWork)
         gpStormExplodeWork = (char*)SMemAlloc(0x3134, ".\\SOURCE\\SFILE.CPP", 0x2C9, 0);
     D2StormExplodeParamStrc tParam;
@@ -3741,7 +3728,7 @@ int __stdcall DecompressLzw(char* pDest, const char* pSource, unsigned int nSour
     tParam.nDestPos = 0;
     tParam.nSourceSize = nSourceSize;
     sub_006B01B0_Explode(DecompressLzw_BufferRead, DecompressLzw_BufferWrite, gpStormExplodeWork, &tParam);
-    LeaveCriticalSection(&gStormExplodeLock);
+    gStormExplodeLock.Leave();
     return 1;
 }
 
@@ -3791,7 +3778,7 @@ int __stdcall SFileDdaGetPos(void* hFile, unsigned int* pnPlayed, unsigned int* 
     int bResult = 0;
     unsigned int nSize = 0;
     unsigned int nPlayed = 0;
-    EnterCriticalSection(&gBasePathLock_00779068);
+    gBasePathLock_00779068.Enter();
     FILEREC* pRec;
     if (GetFileRec(hFile, &pRec))
     {
@@ -3828,7 +3815,7 @@ int __stdcall SFileDdaGetPos(void* hFile, unsigned int* pnPlayed, unsigned int* 
         *pnPlayed = nPlayed;
     if (pnSize)
         *pnSize = nSize;
-    LeaveCriticalSection(&gBasePathLock_00779068);
+    gBasePathLock_00779068.Leave();
     return bResult;
 }
 
@@ -3894,7 +3881,7 @@ int __stdcall SFileAuthenticateArchiveEx(void* hArchive, unsigned int* pnResult,
     }
     D2StormHashBufferStrc* pHash = 0;
     SSignatureVerifyStream_Begin(&pHash, nArg4, nArg6);
-    EnterCriticalSection(&gBasePathLock_00779068);
+    gBasePathLock_00779068.Enter();
     char* pBuffer = (char*)SMemAlloc(0x10000, ".\\SOURCE\\SFILE.CPP", 0xB33, 0);
     unsigned long nPosition = SetFilePointer(pArchive->hFile, 0, 0, 1);
     if (nPosition != (unsigned long)-1 && SetFilePointer(pArchive->hFile, pArchive->nArchiveOffset, 0, 0) != (unsigned long)-1)
@@ -3915,7 +3902,7 @@ int __stdcall SFileAuthenticateArchiveEx(void* hArchive, unsigned int* pnResult,
     }
 done:
     SMemFree(pBuffer, ".\\SOURCE\\SFILE.CPP", 0xB59, 0);
-    LeaveCriticalSection(&gBasePathLock_00779068);
+    gBasePathLock_00779068.Leave();
     unsigned int nResult = SSignatureVerifyStream_Finish(pHash, (const void*)nArg3, (const void*)nArg5) ? 5 : 1;
     *pnResult = nResult;
     return nResult == 5;
@@ -3928,11 +3915,11 @@ unsigned int __stdcall CalcFileCrc(const char* szFileName)
     VALIDATE(szFileName);
     VALIDATE(*szFileName);
     VALIDATEEND;
-    EnterCriticalSection(&gBasePathLock_00779068);
+    gBasePathLock_00779068.Enter();
     void* hFile = CreateFileA(szFileName, 0x80000000, 1, 0, 3, 0x8000000, 0);
     if (hFile == (void*)-1)
     {
-        LeaveCriticalSection(&gBasePathLock_00779068);
+        gBasePathLock_00779068.Leave();
         return 0;
     }
     unsigned int nCrc = 0;
@@ -3953,7 +3940,7 @@ unsigned int __stdcall CalcFileCrc(const char* szFileName)
                     SMemFree(pBuffer, ".\\SOURCE\\SFILE.CPP", 0xB8D, 0);
                 }
                 CloseHandle(hFile);
-                LeaveCriticalSection(&gBasePathLock_00779068);
+                gBasePathLock_00779068.Leave();
                 return 0;
             }
             CrcBuffer(pBuffer, nChunk, &nCrc, 2);
@@ -3966,7 +3953,7 @@ unsigned int __stdcall CalcFileCrc(const char* szFileName)
         }
     }
     CloseHandle(hFile);
-    LeaveCriticalSection(&gBasePathLock_00779068);
+    gBasePathLock_00779068.Leave();
     return nCrc;
 }
 
@@ -4005,11 +3992,11 @@ void __fastcall sub_M126_Emit_00419760(int a, FILEREC* pFile, int nUnused)
 // 0x00419A80
 int __stdcall SFileCloseArchive(void* hArchive)
 {
-    EnterCriticalSection(&gBasePathLock_00779068);
+    gBasePathLock_00779068.Enter();
     ARCHIVEREC* pRec;
     if (!GetArchiveRec(hArchive, &pRec))
     {
-        LeaveCriticalSection(&gBasePathLock_00779068);
+        gBasePathLock_00779068.Leave();
         return 0;
     }
     ARCHIVEREC* pHandle = (ARCHIVEREC*)hArchive;
@@ -4031,24 +4018,24 @@ int __stdcall SFileCloseArchive(void* hArchive)
     gArchiveList_00708354.UnlinkNode(pRec);
     if (pRec && !--pRec->nRefCount)
         delete pRec;
-    LeaveCriticalSection(&gBasePathLock_00779068);
+    gBasePathLock_00779068.Leave();
     return 1;
 }
 
 // 0x004198D0
 int __stdcall SFileCloseFile(void* hFile)
 {
-    EnterCriticalSection(&gBasePathLock_00779068);
+    gBasePathLock_00779068.Enter();
     FILEREC* pRec;
     if (!GetFileRec(hFile, &pRec))
     {
-        LeaveCriticalSection(&gBasePathLock_00779068);
+        gBasePathLock_00779068.Leave();
         return 0;
     }
     gFileList_0070836C.UnlinkNode(pRec);
     if (pRec && !--pRec->nRefCount)
         delete pRec;
-    LeaveCriticalSection(&gBasePathLock_00779068);
+    gBasePathLock_00779068.Leave();
     return 1;
 }
 
@@ -4074,7 +4061,7 @@ int __stdcall SFileOpenArchive(const char* szMpqName, int nPriority, unsigned in
     VALIDATE(*szMpqName);
     VALIDATEEND;
 
-    EnterCriticalSection(&gBasePathLock_00779068);
+    gBasePathLock_00779068.Enter();
     InitCryptTable();
 
     char szPath[0x104];
@@ -4092,14 +4079,14 @@ int __stdcall SFileOpenArchive(const char* szMpqName, int nPriority, unsigned in
     if ((dwFlags & 1) && !nVolume)
     {
         SErrSetLastError(0xF);
-        LeaveCriticalSection(&gBasePathLock_00779068);
+        gBasePathLock_00779068.Leave();
         return 0;
     }
 
     hFile = CreateFileA(szPath, 0x80000000, 1, 0, 3, 0, 0);
     if (hFile == (void*)-1)
     {
-        LeaveCriticalSection(&gBasePathLock_00779068);
+        gBasePathLock_00779068.Leave();
         return 0;
     }
 
@@ -4119,7 +4106,7 @@ int __stdcall SFileOpenArchive(const char* szMpqName, int nPriority, unsigned in
     pArchive->nArchiveLimit = GetFileSize(hFile, 0);
     pArchive->nRefs = 0;
     const int nResult = s_OpenArchive(pArchive, dwFlags, nVolume, phMpq);
-    LeaveCriticalSection(&gBasePathLock_00779068);
+    gBasePathLock_00779068.Leave();
     return nResult;
 }
 
@@ -4160,13 +4147,13 @@ int __stdcall SFileOpenPathAsArchive(void* hArchive, const char* szPrefix, int n
     VALIDATE(szPrefix);
     VALIDATE(*szPrefix);
     VALIDATEEND;
-    EnterCriticalSection(&gBasePathLock_00779068);
+    gBasePathLock_00779068.Enter();
     InitCryptTable();
     ARCHIVEREC* pParent = (ARCHIVEREC*)hArchive;
     if (!pParent)
     {
         SErrSetLastError(0x57);
-        LeaveCriticalSection(&gBasePathLock_00779068);
+        gBasePathLock_00779068.Leave();
         return 0;
     }
     ARCHIVEREC* pArchive = gArchiveList_00708354.NewNode(0, 0, 0);
@@ -4194,7 +4181,7 @@ int __stdcall SFileOpenPathAsArchive(void* hArchive, const char* szPrefix, int n
     pPrevLink->m_next = pArchive;
     pExistingLink->m_prevlink = &pArchive->m_link;
     *phArchive = pArchive;
-    LeaveCriticalSection(&gBasePathLock_00779068);
+    gBasePathLock_00779068.Leave();
     return 1;
 }
 
@@ -4210,7 +4197,7 @@ int __stdcall SFileOpenFileEx(void* hMpq, const char* szFileName, unsigned int d
     VALIDATE(*szFileName);
     VALIDATEEND;
 
-    EnterCriticalSection(&gBasePathLock_00779068);
+    gBasePathLock_00779068.Enter();
     InitCryptTable();
 
     D2StormBlockStrc* pBlock;
@@ -4274,7 +4261,7 @@ int __stdcall SFileOpenFileEx(void* hMpq, const char* szFileName, unsigned int d
         }
     }
 
-    LeaveCriticalSection(&gBasePathLock_00779068);
+    gBasePathLock_00779068.Leave();
     if (nResult && gpfnOpenFileCallback_00779060)
         gpfnOpenFileCallback_00779060(szFileName, gpOpenFileCallbackParam_00779064);
 
@@ -4287,13 +4274,13 @@ int __stdcall SFileOpenFileAsArchive(unsigned int hMpq, const char* szName, int 
     void* hFile;
     if (!SFileOpenFileEx((void*)hMpq, szName, GetDefaultOpenFlags(), &hFile))
         return 0;
-    EnterCriticalSection(&gBasePathLock_00779068);
+    gBasePathLock_00779068.Enter();
     FILEREC* pFile;
     GetFileRec(hFile, &pFile);
     if (pFile->hFile != INVALID_FILE_HANDLE)
     {
         SFileCloseFile(hFile);
-        LeaveCriticalSection(&gBasePathLock_00779068);
+        gBasePathLock_00779068.Leave();
         char szPath[0x104];
         FindDiskFile(GetDefaultOpenFlags(), szName, szPath);
         return SFileOpenArchive(szName, nPriority, nFlags, phArchive);
@@ -4313,12 +4300,12 @@ int __stdcall SFileOpenFileAsArchive(unsigned int hMpq, const char* szName, int 
         pArchive->nArchiveOffset = pFile->pBlock->nOffset;
         pArchive->nArchiveLimit = pFile->pBlock->nFileSize + pFile->pBlock->nOffset;
         s_OpenArchive(pArchive, nFlags, pArchive->nMode, phArchive);
-        LeaveCriticalSection(&gBasePathLock_00779068);
+        gBasePathLock_00779068.Leave();
         return 1;
     }
     SFileCloseFile(hFile);
     SErrSetLastError(0x3EE);
-    LeaveCriticalSection(&gBasePathLock_00779068);
+    gBasePathLock_00779068.Leave();
     return 0;
 }
 

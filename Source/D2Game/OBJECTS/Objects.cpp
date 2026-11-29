@@ -840,7 +840,7 @@ static int __stdcall OBJECTS_CanPopulateRoom(D2GameStrc* pGame, D2LevelsTxt* pLe
         return 0;
     }
 
-    if (D2Common_10087(pRoom))
+    if (DUNGEON_CheckMazeRoomOutdoorFlag(pRoom))
     {
         return 0;
     }

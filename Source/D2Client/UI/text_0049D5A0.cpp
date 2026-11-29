@@ -35,7 +35,7 @@ extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);     
 
 void __fastcall UI_DrawRectangleBorder(D2RectStrc* pRect);                                               // 0x00452E50
 void __fastcall AUTOMAP_DrawFramedBox(int nX, int nY, int nWidth, int nHeight, int nArg5, int nArg6); // 0x0046EFD0
-extern int gnGlobal_007BF264;                                                                               // 0x007BF264
+int gnGlobal_007BF264;                                                                               // 0x007BF264
 
 // 0x0049D590
 static unsigned int __fastcall TEXT_CalcTextOffset(unsigned int nValue)

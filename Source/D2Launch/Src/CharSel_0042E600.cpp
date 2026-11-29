@@ -135,8 +135,8 @@ Unicode::Unicode(unsigned short wValue)
 {
     wChar = wValue;
 }
-int __stdcall MAINMENUS_IsRestrictedChar(void* pControl, int nUnused, const char* pChar); // 0x0042FDE0
-int __stdcall MAINMENUS_FilterLoginChar(void* pControl, int nUnused, const char* pChar); // 0x0042FE70
+int __stdcall MAINMENUS_IsRestrictedChar(D2WinControlStrc* pControl, int nUnused, const char* pChar); // 0x0042FDE0
+int __stdcall MAINMENUS_FilterLoginChar(D2WinControlStrc* pControl, int nUnused, const char* pChar); // 0x0042FE70
 int __stdcall sub_00430120_OnToggle(SMSGHANDLER_PARAMS* pMsg); // 0x00430120
 int __stdcall sub_00430160_OnToggle(SMSGHANDLER_PARAMS* pMsg); // 0x00430160
 bool __stdcall MAINMENUS_IsLineBreak(Unicode wc); // 0x004303E0

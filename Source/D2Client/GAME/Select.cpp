@@ -761,7 +761,7 @@ void __fastcall SELECT_RefreshHoverUnit(D2UnitStrc* pUnit)
 
 extern int gaUnitHoverPriority[];                                                                  // 0x00711F98
 
-extern D2ActiveRoomStrc* gpHoverRoom;                                                             // 0x007A6AA4
+D2ActiveRoomStrc* gpHoverRoom;                                                             // 0x007A6AA4
 
 D2UnitStrc* __cdecl SELECT_GetSelectedUnit();                                                            // 0x00467A10
 

@@ -888,7 +888,7 @@ int __stdcall DUNGEON_GetRoomStatusFlags(D2ActiveRoomStrc* pRoom)
 }
 
 // 0x0061A460
-int __stdcall D2Common_10073(D2ActiveRoomStrc* pRoom)
+int __stdcall DUNGEON_AreNearRoomsPopulated(D2ActiveRoomStrc* pRoom)
 {
     D2_ASSERT(pRoom, 1007);
 
@@ -909,7 +909,7 @@ int __stdcall D2Common_10073(D2ActiveRoomStrc* pRoom)
 }
 
 // 0x0061A4D0
-int __stdcall D2Common_10074(D2ActiveRoomStrc* pRoom)
+int __stdcall DUNGEON_AreRoomUnitsActive(D2ActiveRoomStrc* pRoom)
 {
     D2_ASSERT(pRoom, 1071);
 
@@ -917,7 +917,7 @@ int __stdcall D2Common_10074(D2ActiveRoomStrc* pRoom)
 }
 
 // 0x0061A510
-void __stdcall D2Common_10075(D2ActiveRoomStrc* pRoom, int bSet)
+void __stdcall DUNGEON_SetRoomUnitsActive(D2ActiveRoomStrc* pRoom, int bSet)
 {
     D2_ASSERT(pRoom, 1080);
 
@@ -1135,7 +1135,7 @@ void __stdcall DUNGEON_RemoveRoomFromAct(D2DrlgActStrc* pAct, D2ActiveRoomStrc* 
 }
 
 // 0x0061A9F0
-void __stdcall D2Common_10077(D2ActiveRoomStrc* pRoom1, D2ActiveRoomStrc* pRoom2)
+void __stdcall DUNGEON_UpdateLevelActivityOnRoomChange(D2ActiveRoomStrc* pRoom1, D2ActiveRoomStrc* pRoom2)
 {
     D2DrlgRoomStrc* pDrlgRoom1 = pRoom1 ? pRoom1->pDrlgRoom : 0;
     D2DrlgRoomStrc* pDrlgRoom2 = pRoom2 ? pRoom2->pDrlgRoom : 0;
@@ -1228,7 +1228,7 @@ int __stdcall DUNGEON_GetTownLevelIdFromActNo(unsigned char nAct)
 }
 
 // 0x0061ABB0
-int __stdcall D2Common_10087(D2ActiveRoomStrc* ptRoom)
+int __stdcall DUNGEON_CheckMazeRoomOutdoorFlag(D2ActiveRoomStrc* ptRoom)
 {
     D2_ASSERT(ptRoom, 1445);
 

@@ -262,13 +262,13 @@ extern D2GlideFloorCacheStrc gtGlideFloorCache; // 0x0087EB68
 
 extern unsigned int gnFloorCacheSize_007C90C8; // 0x007C90C8
 
-extern unsigned int gnTileCacheSize; // 0x007C90D4
+unsigned int gnTileCacheSize; // 0x007C90D4
 
-extern unsigned int gnTexCacheSize1; // 0x007C90E0
+unsigned int gnTexCacheSize1; // 0x007C90E0
 
-extern unsigned int gnTexCacheSize2; // 0x007C90E4
+unsigned int gnTexCacheSize2; // 0x007C90E4
 
-extern unsigned int gnTexCacheSize3; // 0x007C90E8
+unsigned int gnTexCacheSize3; // 0x007C90E8
 
 extern const char gszInsufficientTextureMemory[]; // 0x006DD480
 

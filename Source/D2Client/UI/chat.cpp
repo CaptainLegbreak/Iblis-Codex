@@ -1439,7 +1439,7 @@ void __fastcall TEXT_PrintChatLine(const Unicode* pText, char nColor);          
 D2SplittedTextStrc* __fastcall D2WINFONT_SplitText(Unicode* pText, unsigned int* pLineCount, int nWidth);    // 0x00502970
 
 
-extern unsigned short gwChatHistoryCount;                                                          // 0x007BB5E4
+unsigned short gwChatHistoryCount;                                                          // 0x007BB5E4
 
 extern Unicode gawszChatHistory_007BB840[8][257];                                                           // 0x007BB840
 

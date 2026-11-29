@@ -308,9 +308,9 @@ void __stdcall DUNGEON_FreeAct(D2DrlgActStrc* ptAct); // 0x0061AFD0
 int __stdcall DUNGEON_TestRoomCanUnTile(D2DrlgActStrc* pAct, D2ActiveRoomStrc* pRoom); // 0x0061A3F0
 int __stdcall D2Common_10081_GetTileCountFromRoom(D2ActiveRoomStrc* pRoom); // 0x0061A790
 void __stdcall DUNGEON_RemoveRoomFromAct(D2DrlgActStrc* pAct, D2ActiveRoomStrc* pRoom); // 0x0061A910
-int __stdcall D2Common_10073(D2ActiveRoomStrc* pRoom); // 0x0061A460
-int __stdcall D2Common_10074(D2ActiveRoomStrc* pRoom); // 0x0061A4D0
-void __stdcall D2Common_10075(D2ActiveRoomStrc* pRoom, int bSet); // 0x0061A510
+int __stdcall DUNGEON_AreNearRoomsPopulated(D2ActiveRoomStrc* pRoom); // 0x0061A460
+int __stdcall DUNGEON_AreRoomUnitsActive(D2ActiveRoomStrc* pRoom); // 0x0061A4D0
+void __stdcall DUNGEON_SetRoomUnitsActive(D2ActiveRoomStrc* pRoom, int bSet); // 0x0061A510
 int __stdcall ENVIRONMENT_UpdateCycleIndex(D2DrlgActStrc* pAct, int nActNo); // 0x0061C040
 void __stdcall ITEMS_GetAllowedBodyLocations(D2UnitStrc* pItem, unsigned char* pBodyLoc1, unsigned char* pBodyLoc2); // 0x0062EA80
 void __stdcall sub_0062BCB0_AddSockets(D2UnitStrc* item, int sockets); // 0x0062BCB0
@@ -382,7 +382,7 @@ unsigned int __stdcall ITEMS_GetSetItemsMask(D2UnitStrc* pPlayer, D2UnitStrc* pS
 int __stdcall ITEMS_GetNoOfSetItemsFromItem(D2UnitStrc* pItem); // 0x0062B3A0
 void __stdcall COLLISION_ResetMask(D2ActiveRoomStrc* pRoom, int nX, int nY, unsigned short nMask); // 0x0064CBE0
 void __stdcall DUNGEON_ChangeClientRoom(D2ActiveRoomStrc* pRoom1, D2ActiveRoomStrc* pRoom2); // 0x0061A110
-void __stdcall D2Common_10077(D2ActiveRoomStrc* pRoom1, D2ActiveRoomStrc* pRoom2); // 0x0061A9F0
+void __stdcall DUNGEON_UpdateLevelActivityOnRoomChange(D2ActiveRoomStrc* pRoom1, D2ActiveRoomStrc* pRoom2); // 0x0061A9F0
 int __stdcall INVENTORY_FreeCorpse(D2InventoryStrc* pInventory, unsigned int nUnitId, unsigned int bWasCounted); // 0x0063D4E0
 int __fastcall DATATBLS_GetClassFromCharTemplateTxtRecord(int nTemplate, int nLevel); // 0x006657C0
 int __stdcall DATATBLS_MapOldItemIndexToCurrent(int nItemId); // 0x006335A0

@@ -1,13 +1,6 @@
 #include "SRP.h"
 #include "StormApi2.h"
 
-struct FindSignatureTag
-{
-    unsigned int state[5];
-    unsigned int count[2];
-    unsigned char buffer[64];
-};
-
 extern "C" unsigned int __cdecl _rotl(unsigned int nValue, int nShift);
 
 #define rol(value, bits) _rotl(value, bits)
@@ -28,7 +21,7 @@ extern "C" unsigned int __cdecl _rotl(unsigned int nValue, int nShift);
 
 #include "D2Sha1Context.h"
 
-void __fastcall sub_00529F80_SHA1Update(FindSignatureTag* context, unsigned char* data, unsigned int len); // 0x00529F80
+void __fastcall sub_00529F80_SHA1Update(D2SrpSha1ContextStrc* context, unsigned char* data, unsigned int len); // 0x00529F80
 
 void __fastcall sub_0052A040_Sha1Final(unsigned char* pDigest, D2SrpSha1ContextStrc* pContext);            // 0x0052A040
 
@@ -76,33 +69,33 @@ static void sub_00528C90_SHA1Transform(unsigned int state[5], unsigned char buff
 }
 
 // 0x00529F80
-void __fastcall sub_00529F80_SHA1Update(FindSignatureTag* context, unsigned char* data, unsigned int len)
+void __fastcall sub_00529F80_SHA1Update(D2SrpSha1ContextStrc* context, unsigned char* data, unsigned int len)
 {
     unsigned int i, j;
-    j = (context->count[0] >> 3) & 63;
-    if ((context->count[0] += len << 3) < (len << 3)) context->count[1]++;
-    context->count[1] += (len >> 29);
+    j = (context->aCount[0] >> 3) & 63;
+    if ((context->aCount[0] += len << 3) < (len << 3)) context->aCount[1]++;
+    context->aCount[1] += (len >> 29);
     if ((j + len) > 63) {
-        memcpy(&context->buffer[j], data, (i = 64 - j));
-        sub_00528C90_SHA1Transform(context->state, context->buffer);
+        memcpy(&context->aBuffer[j], data, (i = 64 - j));
+        sub_00528C90_SHA1Transform(context->aState, context->aBuffer);
         for ( ; i + 63 < len; i += 64) {
-            sub_00528C90_SHA1Transform(context->state, &data[i]);
+            sub_00528C90_SHA1Transform(context->aState, &data[i]);
         }
         j = 0;
     }
     else i = 0;
-    memcpy(&context->buffer[j], &data[i], len - i);
+    memcpy(&context->aBuffer[j], &data[i], len - i);
 }
 
 // 0x00529F50
-void __fastcall sub_00529F50_Sha1Init(FindSignatureTag* context)
+void __fastcall sub_00529F50_Sha1Init(D2SrpSha1ContextStrc* context)
 {
-    context->state[0] = 0x67452301;
-    context->state[1] = 0xEFCDAB89;
-    context->state[2] = 0x98BADCFE;
-    context->state[3] = 0x10325476;
-    context->state[4] = 0xC3D2E1F0;
-    context->count[0] = context->count[1] = 0;
+    context->aState[0] = 0x67452301;
+    context->aState[1] = 0xEFCDAB89;
+    context->aState[2] = 0x98BADCFE;
+    context->aState[3] = 0x10325476;
+    context->aState[4] = 0xC3D2E1F0;
+    context->aCount[0] = context->aCount[1] = 0;
 }
 
 // 0x0052A120
@@ -112,7 +105,7 @@ unsigned char* __fastcall SHA_Interleave(unsigned char* key, const unsigned char
     unsigned int klen;
     unsigned char* hbuf;
     unsigned char hout[20];
-    FindSignatureTag ctxt;
+    D2SrpSha1ContextStrc ctxt;
 
     do
     {
@@ -136,7 +129,7 @@ unsigned char* __fastcall SHA_Interleave(unsigned char* key, const unsigned char
         hbuf[i] = sk[i * 2];
     sub_00529F50_Sha1Init(&ctxt);
     sub_00529F80_SHA1Update(&ctxt, hbuf, klen);
-    sub_0052A040_Sha1Final(hout, (D2SrpSha1ContextStrc*)&ctxt);
+    sub_0052A040_Sha1Final(hout, &ctxt);
     for (i = 0; i < sizeof(hout); ++i)
         key[i * 2] = hout[i];
 
@@ -144,7 +137,7 @@ unsigned char* __fastcall SHA_Interleave(unsigned char* key, const unsigned char
         hbuf[i] = sk[i * 2 + 1];
     sub_00529F50_Sha1Init(&ctxt);
     sub_00529F80_SHA1Update(&ctxt, hbuf, klen);
-    sub_0052A040_Sha1Final(hout, (D2SrpSha1ContextStrc*)&ctxt);
+    sub_0052A040_Sha1Final(hout, &ctxt);
     for (i = 0; i < sizeof(hout); ++i)
         key[i * 2 + 1] = hout[i];
 
@@ -165,12 +158,12 @@ void __fastcall sub_0052A040_Sha1Final(unsigned char* pDigest, D2SrpSha1ContextS
     {
         abFinalCount[i] = (unsigned char)((pContext->aCount[(i >= 4 ? 0 : 1)] >> ((3 - (i & 3)) * 8)) & 255);
     }
-    sub_00529F80_SHA1Update((FindSignatureTag*)pContext, (unsigned char*)gabSha1Pad80, 1);
+    sub_00529F80_SHA1Update(pContext, (unsigned char*)gabSha1Pad80, 1);
     while ((pContext->aCount[0] & 504) != 448)
     {
-        sub_00529F80_SHA1Update((FindSignatureTag*)pContext, (unsigned char*)gabSha1Pad00, 1);
+        sub_00529F80_SHA1Update(pContext, (unsigned char*)gabSha1Pad00, 1);
     }
-    sub_00529F80_SHA1Update((FindSignatureTag*)pContext, abFinalCount, 8);
+    sub_00529F80_SHA1Update(pContext, abFinalCount, 8);
     for (i = 0; i < 20; i++)
     {
         pDigest[i] = (unsigned char)((pContext->aState[i >> 2] >> ((3 - (i & 3)) * 8)) & 255);

@@ -188,9 +188,9 @@ static int gbSlotClicked; // 0x007BC97C
 
 extern int gdwGlobal_007BC974; // 0x007BC974
 
-extern int gbAnyLeftPanelOpen; // 0x007BC968
+int gbAnyLeftPanelOpen; // 0x007BC968
 
-extern int gbAnyPanelOpen; // 0x007BC96C
+int gbAnyPanelOpen; // 0x007BC96C
 
 void __fastcall WINMAIN_SetExitApplication(int nValue); // 0x0044B880
 
@@ -216,7 +216,7 @@ extern D2CelFileStrc* gpSliderKnob_007BC958; // 0x007BC958
 
 void __fastcall AUTOMAP_DrawFramedBox(int nX, int nY, int nWidth, int nHeight, int nArg5, int nArg6); // 0x0046EFD0
 
-extern void* gpSlotCells; // 0x007BC964
+void* gpSlotCells; // 0x007BC964
 
 
 
@@ -245,11 +245,11 @@ extern "C" int __cdecl strcmp(const char* a, const char* b);
 
 
 
-extern int gnOptionArrowFrame; // 0x007BC944
+int gnOptionArrowFrame; // 0x007BC944
 
-extern int gnOptionLastX; // 0x007BC980
+int gnOptionLastX; // 0x007BC980
 
-extern int gnOptionLastY; // 0x007BC984
+int gnOptionLastY; // 0x007BC984
 
 static int gbOptionPressed; // 0x007BC948
 
@@ -630,11 +630,11 @@ D2CelFileStrc* __cdecl UI_GetPentspinCel(); // 0x00453AA0
 
 D2CelStrc* __stdcall CelGetHandle(D2GfxDataStrc* pContext); // 0x00601840
 
-extern D2CelFileStrc* gpSliderDisabledCel; // 0x007BC950
+D2CelFileStrc* gpSliderDisabledCel; // 0x007BC950
 
-extern D2CelFileStrc* gpSliderEnabledCel; // 0x007BC954
+D2CelFileStrc* gpSliderEnabledCel; // 0x007BC954
 
-extern D2CelFileStrc* gpSliderKnobCel; // 0x007BC958
+D2CelFileStrc* gpSliderKnobCel; // 0x007BC958
 
 struct D2StoredUnitRecordStrc;
 
@@ -653,7 +653,7 @@ void __stdcall MINIPANEL_DrawSlots(int bDraw); // 0x0047E9A0
 
 
 
-extern void* gpMiniPanelCel; // 0x007BC960
+void* gpMiniPanelCel; // 0x007BC960
 
 extern int gbSlotBarBlocked; // 0x007BC970
 
