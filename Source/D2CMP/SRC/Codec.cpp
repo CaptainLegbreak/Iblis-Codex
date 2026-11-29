@@ -36,7 +36,6 @@ struct D2SpritePixelsStrc;
 
 struct D2CmpTileFileHeaderStrc;
 
-struct D2CmpTileHeaderTargetStrc;
 
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
 
@@ -58,19 +57,6 @@ struct D2CmpTileFileHeaderStrc
 };
 
 #pragma pack(pop)
-
-struct D2CmpTileHeaderTargetStrc
-{
-    unsigned char bFlags;
-    char pad0x01[3];
-    int nByte1;
-    int nDword7;
-    int nZero0C;
-    int f_10;
-    int nCount;
-    int nDword3;
-    unsigned int adwData[33];
-};
 
 
 static int CodecDccNextCell(D2DccDirStrc* pDir, D2DccIterStrc* pIt); // 0x0060B2B0
@@ -520,7 +506,7 @@ int __fastcall CodecEncodeSprite(D2SpritePixelsStrc* sprite,D2CelStrc* cel,unsig
 }
 
 // 0x0060BF20
-int __fastcall CodecLoadTileHeader(const char* szFile, D2CmpTileHeaderTargetStrc* pTarget)
+int __fastcall CodecLoadTileHeader(const char* szFile, D2CmpSpriteFileStrc* pTarget)
 {
     void* hFile;
     FOG_FOpenFile(szFile, &hFile);
@@ -534,18 +520,18 @@ int __fastcall CodecLoadTileHeader(const char* szFile, D2CmpTileHeaderTargetStrc
     int bLoaded = 0;
     if (FOG_FReadFile(hFile, &tHeader, sizeof(tHeader), &nRead, 0, 0, 0) && nRead == sizeof(tHeader) && tHeader.nType == 't')
     {
-        pTarget->nByte1 = tHeader.nByte1;
-        pTarget->nDword7 = tHeader.nDword7;
-        pTarget->nZero0C = 0;
-        pTarget->nCount = tHeader.nCount;
-        pTarget->nDword3 = tHeader.nDword3;
+        pTarget->dwVersion = tHeader.nByte1;
+        pTarget->dwCompression = tHeader.nDword7;
+        pTarget->dwFormat = 0;
+        pTarget->nDirections = tHeader.nCount;
+        pTarget->nFramesPerDirection = tHeader.nDword3;
         if (tHeader.nCount > 32)
         {
             tHeader.nCount = 32;
         }
 
         const int nSize = tHeader.nCount * sizeof(unsigned int);
-        if (FOG_FReadFile(hFile, pTarget->adwData, nSize, &nRead, 0, 0, 0) && nRead == nSize)
+        if (FOG_FReadFile(hFile, pTarget->aOffsets, nSize, &nRead, 0, 0, 0) && nRead == nSize)
         {
             bLoaded = 1;
         }
@@ -557,9 +543,9 @@ int __fastcall CodecLoadTileHeader(const char* szFile, D2CmpTileHeaderTargetStrc
         return 0;
     }
 
-    pTarget->adwData[tHeader.nCount] = FOG_FGetFileSize(hFile, 0);
+    pTarget->aOffsets[tHeader.nCount] = FOG_FGetFileSize(hFile, 0);
     FOG_FCloseFile(hFile);
-    pTarget->bFlags |= 2;
+    pTarget->nFlags |= 2;
     return 1;
 }
 
