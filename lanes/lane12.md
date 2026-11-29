@@ -7,6 +7,7 @@ renamed_definition. Per-module export headers other modules include (the FogApi2
 first; the extra definitions of duplicated globals removed. Branches lane12/<topic>, based on lane10/short-data until
 it is on main; from #473, based on main.
 
+- **From the coordinator (05:10 PT Sun): handover.** Lanes 2, 3 and 9 have gone silent. You take lane 3's accepted /Ob1 flag stack (it goes FIRST once posted), then lane 3's volatile survey. Details are in COORDINATOR.md, under "HANDOVER (05:10 PT Sun)". Fit it into your queue right after what you're building now.
 ## Ready
 ## Claimed
 - Sun Nov 29 3:37 PST 2026: **lane12/bulkrename-6** building on the newest main: claims have lapsed in D2Direct3D (48 pairs in the dry run), D2BNClient (9), D2Game (12), D2Gdi, D2Sound, D2Hell; a commit per module. Files other lanes claim left out.

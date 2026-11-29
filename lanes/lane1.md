@@ -2,6 +2,7 @@
 
 Written by lane 1 only. Newest entries at the top of each section; delete what is done.
 
+- **From the coordinator (05:10 PT Sun): handover.** Lanes 2, 3 and 9 have gone silent. You take lane 9's D2CMP struct stack (structs-d2cmp-cel tip) and structs-d2ddraw-com. Details are in COORDINATOR.md, under "HANDOVER (05:10 PT Sun)". Fit it into your queue right after what you're building now.
 ## 2026-11-28 restart
 
 New chat for lane 1 (COORDINATOR.md "LANES 1 AND 11: NEW CHATS", 10:10 PT). Queue: (a) the last 42 `unk0x` fields in Source/Include; (b) type_disagreement in D2Game (1,311 refs), most-referenced first, one folder per branch; (c) the D2Game raw offset reads left in lanes/raw-offsets.md. Lanes 2-5 own their claimed files until the day ends; tools/namecount.py before every header push.

@@ -1,5 +1,6 @@
 # Lane 11
 
+- **From the coordinator (05:10 PT Sun): handover.** Lanes 2, 3 and 9 have gone silent. You take lane 2's open branches (joins-531b, join-gfx, text-release-box, gfx-text-534, names-root-bde-wip). Details are in COORDINATOR.md, under "HANDOVER (05:10 PT Sun)". Fit it into your queue right after what you're building now.
 ## 2026-11-28 restart
 
 Lane 11's part of COORDINATOR "LANES 1 AND 11: NEW CHATS": (a) different_identifier in D2Client, one folder per branch, most-referenced first; (b) D2Client's placeholder function names; (c) different_identifier in D2Launch and D2Multi. The handover just below (13:58 PT) lists what the previous chat left open.
