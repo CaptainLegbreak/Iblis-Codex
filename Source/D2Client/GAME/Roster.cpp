@@ -84,16 +84,7 @@ D2StoredUnitRecordStrc* __cdecl ROSTER_LeaveParty();                            
 
 
 
-struct D2SoundObjStrc_00515A30
-{
-    char unk0x00[0x40];
-    int nValue40;
-    int nValue44;
-};
-
 typedef char check_ptr_width[(sizeof(void*) == 4) ? 1 : -1];
-
-typedef char check_size_sound[(sizeof(D2SoundObjStrc_00515A30) == 0x48) ? 1 : -1];
 
 #pragma intrinsic(memset)
 
@@ -1390,20 +1381,6 @@ int __fastcall ROSTER_GetOtherPartyLife(int nUnitId)
     if (nUnitId != (!pPlayer ? -1 : pPlayer->dwUnitId) && pRec)
         return pRec->dwPartyLife;
     return 0;
-}
-
-// build: symbol @D2SOUND_SetSoundNoLoop@* 0x00515A30
-extern "C" void __fastcall D2SOUND_SetSoundNoLoop(D2SoundObjStrc_00515A30* pSound, int nValue)
-{
-    D2_ASSERT(pSound, 815);
-    pSound->nValue40 = nValue;
-}
-
-// build: symbol @D2SOUND_SetSoundLoopStart@* 0x00515A60
-extern "C" void __fastcall D2SOUND_SetSoundLoopStart(D2SoundObjStrc_00515A30* pSound, int nValue)
-{
-    D2_ASSERT(pSound, 826);
-    pSound->nValue44 = nValue;
 }
 
 
