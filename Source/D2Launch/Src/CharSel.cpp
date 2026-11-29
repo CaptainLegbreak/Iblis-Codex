@@ -910,7 +910,7 @@ void __cdecl CHARSEL_FreeCache()
 void __cdecl CHARSEL_CreateCharInfoControls()
 {
     gpControl_007799EC = MAINMENUS_CreateFromTemplate(0x6D);
-    D2Win_10033(gpControl_007799EC, 1);
+    CONTROL_SetActiveList(gpControl_007799EC, 1);
     D2Win_10030_CONTROL_ToggleFourthFlag(gpControl_007799EC, 1);
     gpControl_00779C7C = MAINMENUS_CreateFromTemplate(0x6E);
     D2Win_10030_CONTROL_ToggleFourthFlag(gpControl_00779C7C, 1);
@@ -1743,7 +1743,7 @@ void __fastcall CHARSEL_PickClass(int nClass, int bExpansion)
 {
     MAINMENUS_DestroyControls();
     D2WinControlStrc* pControl = MAINMENUS_CreateFromTemplate(0xAC);
-    D2Win_10033(pControl, 1);
+    CONTROL_SetActiveList(pControl, 1);
     D2Win_10030_CONTROL_ToggleFourthFlag(pControl, 1);
     pControl = MAINMENUS_CreateFromTemplate(0xAB);
     sub_004FC9B0_SetText(pControl, D2LANG_GetStringFromTblIndex(0x2723), 7, 0, 0);
@@ -1906,7 +1906,7 @@ int __stdcall CHARSEL_CreateExpansionControls(SMSGHANDLER_PARAMS* pMsg)
     {
         MAINMENUS_DestroyControls();
         D2WinControlStrc* pControl = MAINMENUS_CreateFromTemplate(0xDA);
-        D2Win_10033(pControl, 1);
+        CONTROL_SetActiveList(pControl, 1);
         D2Win_10030_CONTROL_ToggleFourthFlag(pControl, 1);
         D2WinControlStrc* pControl2 = MAINMENUS_CreateFromTemplate(0xDB);
         D2Win_10030_CONTROL_ToggleFourthFlag(pControl2, 1);
@@ -1934,7 +1934,7 @@ void __cdecl sub_00439CC0_CreateControls()
 {
     MAINMENUS_DestroyControls();
     D2WinControlStrc* pControl = MAINMENUS_CreateFromTemplate(0xD6);
-    D2Win_10033(pControl, 1);
+    CONTROL_SetActiveList(pControl, 1);
     D2Win_10030_CONTROL_ToggleFourthFlag(pControl, 1);
     D2WinControlStrc* pControl2 = MAINMENUS_CreateFromTemplate(0xD7);
     D2Win_10030_CONTROL_ToggleFourthFlag(pControl2, 1);
@@ -2414,7 +2414,7 @@ void __cdecl CHARSEL_CreateCharListControls()
         {
 // build: symbol ?MAINMENUS_CreateFromTemplate@* 0x0042F3A0
             gpControl_007799EC = MAINMENUS_CreateFromTemplate(0x73);
-            D2Win_10033(gpControl_007799EC, 1);
+            CONTROL_SetActiveList(gpControl_007799EC, 1);
             D2Win_10030_CONTROL_ToggleFourthFlag(gpControl_007799EC, 1);
             gpControl_00779C7C = MAINMENUS_CreateFromTemplate(0x74);
             D2Win_10030_CONTROL_ToggleFourthFlag(gpControl_00779C7C, 1);

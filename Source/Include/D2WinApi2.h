@@ -11,10 +11,10 @@ struct Unicode;
 
 void __fastcall WINDOW_SetScreenBuffer(unsigned char* pBuffer, int nWidth, int nHeight, int nArg4); // 0x004F8DE0
 void __cdecl WINDOW_LoadGammaSettings(); // 0x004F8EA0
-int __cdecl D2Win_10003(); // 0x004F9050
-void __stdcall D2Win_10004(int nResolution); // 0x004F9060
+int __cdecl D2WIN_PlayCutscene(); // 0x004F9050
+void __stdcall D2WIN_EndCutscene(int nResolution); // 0x004F9060
 void __fastcall CONTROL_SetEnabled(D2WinControlStrc* pControl, int nFlags); // 0x004F96F0
-void __stdcall D2Win_10029(int bDrawCursor); // 0x004FA410
+void __stdcall D2WIN_SetDrawCursor(int bDrawCursor); // 0x004FA410
 void __stdcall D2Win_10030_CONTROL_ToggleFourthFlag(D2WinControlStrc* pControl, int bSet); // 0x004FA420
 void __cdecl ARCHIVE_UnloadExpansionArchives(); // 0x004FAD70
 int __fastcall D2Win_10051(D2WinTextBoxStrc* ptTextData, const Unicode* wszText, int nColor, char bIsWrapped, int nIndent); // 0x004FC9B0

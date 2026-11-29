@@ -86,7 +86,7 @@ const char* __cdecl EDITBOX_GetClipboardText(); // 0x004FDB40
 
 int __fastcall EDITBOX_SetClipboardText(const char* szText); // 0x004FDBB0
 
-int __fastcall D2Win_10082(D2WinEditBoxStrc* pEditBox); // 0x004FDD00
+int __fastcall EDITBOX_SelectAll(D2WinEditBoxStrc* pEditBox); // 0x004FDD00
 
 unsigned int __fastcall FONT_IsCharValid(unsigned char nChar); // 0x00502550
 
@@ -683,7 +683,7 @@ int __fastcall EDITBOX_HandleKeyDown(D2WinEditBoxStrc* ptEditData, char nKey)
             while (pFocus);
         }
         CONTROL_SetFocusedEditBox(pFocus);
-        D2Win_10082(pFocus);
+        EDITBOX_SelectAll(pFocus);
         return 1;
     }
     case 112:
@@ -1131,7 +1131,7 @@ int __stdcall EDITBOX_HandleSingleLineMouseDown(SMSGHANDLER_PARAMS* pMsg)
     const unsigned long dwTick = GetTickCount();
     if (bInside && !ptEditData->bMouseSelecting && ptEditData == gpLastClickedEditBox && dwTick - gdwEditBoxLastClickTick < 300)
     {
-        D2Win_10082(ptEditData);
+        EDITBOX_SelectAll(ptEditData);
     }
     else
     {
@@ -1196,7 +1196,7 @@ int __stdcall EDITBOX_HandleSingleLineMouseDown(SMSGHANDLER_PARAMS* pMsg)
 }
 
 // 0x004FDD00
-int __fastcall D2Win_10082(D2WinEditBoxStrc* pEditBox)
+int __fastcall EDITBOX_SelectAll(D2WinEditBoxStrc* pEditBox)
 {
     D2_ASSERT(pEditBox, 0x1B3);
     D2_ASSERT(pEditBox->controlHeader.eType == D2WIN_EDITBOX, 0x1B5);
@@ -1206,7 +1206,7 @@ int __fastcall D2Win_10082(D2WinEditBoxStrc* pEditBox)
 }
 
 // 0x004FEAE0
-int __fastcall D2Win_10074(D2WinEditBoxStrc* pEditBox, char nChar)
+int __fastcall EDITBOX_HandleChar(D2WinEditBoxStrc* pEditBox, char nChar)
 {
     D2_ASSERT(pEditBox, 0x1F6);
     D2_ASSERT(pEditBox->controlHeader.eType == 1, 0x1F8);
@@ -1344,7 +1344,7 @@ int __fastcall D2Win_10074(D2WinEditBoxStrc* pEditBox, char nChar)
         }
         break;
     case 1:
-        D2Win_10082(pEditBox);
+        EDITBOX_SelectAll(pEditBox);
         break;
     default:
         if (nLength >= pEditBox->nMaxLength - 1)

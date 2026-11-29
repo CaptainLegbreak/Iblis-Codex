@@ -288,7 +288,7 @@ extern unsigned long gdwPaletteFlashTick; // 0x00841B6C
 void __fastcall SKILLDESC_BuildSocketFillerText(D2UnitStrc* pItem, Unicode* pBuffer, int nSize); // 0x004E6850
 
 // 0x004FB480
-int __fastcall D2Win_10177(unsigned char nAct)
+int __fastcall PALETTE_LoadActPalette(unsigned char nAct)
 {
     int nActNo = nAct + 1;
     if (nActNo < 1 || nActNo > 5)
@@ -305,7 +305,7 @@ int __fastcall D2Win_10177(unsigned char nAct)
 }
 
 // 0x004FB500
-int __stdcall D2Win_10028(const char* pszPalDatFilename, const char* pszPalPL2Filename)
+int __stdcall PALETTE_LoadPalettes(const char* pszPalDatFilename, const char* pszPalPL2Filename)
 {
     if (!pszPalDatFilename)
     {
