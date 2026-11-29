@@ -75,13 +75,7 @@ struct D2NpcTradeStrc
     unsigned int dwTick;
 };
 
-struct D2NpcControlStrc
-{
-    int nArraySize;
-    D2NpcRecordStrc* pFirstRecord;
-    D2SeedStrc pSeed;
-    int nNpcCount;
-};
+#include "D2NpcControl.h"
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(); // 0x006CC260
 

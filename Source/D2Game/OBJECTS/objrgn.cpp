@@ -521,18 +521,7 @@ enum D2C_MonStatsTxtFlagIndices
 };
 
 
-struct D2QuestInfoStrc
-{
-    D2QuestDataStrc* pLastQuest;
-    int bExecuting;
-    int bPickedSet;
-    D2BitBufferStrc* pQuestFlags;
-    D2QuestTimerStrc* pTimer;
-    unsigned int dwTick;
-    D2SeedStrc pSeed;
-    unsigned char unk0x20;
-    unsigned char unk_21[0x3];
-};
+#include "D2QuestInfo.h"
 
 
 extern "C" const char gszQuestsSourceFile[]; // 0x006E0BE4
