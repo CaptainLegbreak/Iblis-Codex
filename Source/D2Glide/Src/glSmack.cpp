@@ -13,17 +13,9 @@ extern D2GrTexInfoStrc gtGlideTileTexInfo; // 0x0072F6A8
 
 extern D2GrTexInfoStrc gtGlideFloorTexInfo; // 0x0072F6BC
 
-extern unsigned char* gpGlideSmackBufferB; // 0x00880B70
-
-extern unsigned char* gpGlideSmackBufferC; // 0x00880B74
-
 D2GlideSpriteVertexStrc gaGlideSmackVertices[4];                                                         // 0x00880B78
 
 unsigned char* sgbSmack8BitBuffer; // 0x00880BF0
-
-extern unsigned char* gpGlideTileDecodeBuffer; // 0x00880BFC
-
-extern unsigned char* gpGlideFloorDecodeBuffer; // 0x00880C00
 
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
 
@@ -39,8 +31,6 @@ void __fastcall GLSMACK_SetSmackPalette(D2RgbColorStrc* pColors); // 0x0050E070
 void __cdecl GLSMACK_UploadSmackTextures(); // 0x0050E330
 
 int __stdcall SBmpDecodeImage(int nMode, void* pData, int nSize, tagPALETTEENTRY* pPalette, unsigned char* pDest, int nDestSize, int* pWidth, int* pHeight, int* pDepth); // 0x006C6A80
-
-extern int gbRenderPaused; // 0x007C9144
 
 extern "C" __declspec(dllimport) int __stdcall SmackWait(D2SmackStrc* hSmack);                             // 0x006CC5F8
 
@@ -61,10 +51,6 @@ void (__stdcall* gpfnGrTexSource)(int nTmu, int nStartAddress, int nEvenOdd, D2G
 extern void (__stdcall* gpfnGrDrawVertexArrayContiguous)(int nMode, int nCount, void* pVertices, int nStride); // 0x0087EAC4
 
 int gnGlideSmackTmu;                                                                               // 0x00880BF4
-
-extern int gnGlideSmackTexAddrA;                                                                   // 0x00880BE8
-
-extern int gnGlideSmackTexAddrB;                                                                   // 0x00880BEC
 
 extern D2GrTexInfoStrc gtGlideSmackTexInfoA;                                                        // 0x0072F680
 

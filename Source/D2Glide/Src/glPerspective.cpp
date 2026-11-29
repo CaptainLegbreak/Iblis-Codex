@@ -8,12 +8,6 @@
 
 extern int* gpnPerspectiveTable; // 0x00880B6C
 
-extern int gnProjectOriginX; // 0x00880B60
-
-extern int gnGlideSpriteScale; // 0x00880B64
-
-extern int gnProjectOriginY; // 0x00880B68
-
 // 0x0050DC80
 void __cdecl GLPERSPECTIVE_AllocPerspectiveTable()
 {
@@ -41,10 +35,6 @@ void __cdecl GLPERSPECTIVE_FillPerspectiveTable()
     }
     gnGlideSpriteScale = 0x100;
 }
-
-extern int gnProjectOriginX; // 0x00880B60
-
-extern int gnProjectOriginY; // 0x00880B68
 
 // 0x0050DD50
 void __fastcall GLPERSPECTIVE_SetProjectOrigin(int nX, int nY)
