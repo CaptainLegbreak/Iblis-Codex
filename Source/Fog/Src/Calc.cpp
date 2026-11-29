@@ -87,7 +87,7 @@ struct D2CalcStackStrc
 };
 
 // 0x006C0B80
-static void DATATBLS_CalcPush(D2CalcStackStrc* pStack, int nValue)
+static inline void DATATBLS_CalcPush(D2CalcStackStrc* pStack, int nValue)
 {
     if (pStack->nCount < 64)
     {
@@ -97,7 +97,7 @@ static void DATATBLS_CalcPush(D2CalcStackStrc* pStack, int nValue)
 }
 
 // 0x006C0BA0
-static int __fastcall DATATBLS_CalcPop(D2CalcStackStrc* pStack)
+static inline int __fastcall DATATBLS_CalcPop(D2CalcStackStrc* pStack)
 {
     if (pStack->nCount <= 0)
     {
@@ -441,7 +441,7 @@ static int __stdcall DATATBLS_GetOperandCount(
 }
 
 // 0x006C1800
-static int DATATABLS_CheckPrecendence(unsigned char nPreviousCalcType, unsigned char nNewCalcType)
+static inline int DATATABLS_CheckPrecendence(unsigned char nPreviousCalcType, unsigned char nNewCalcType)
 {
     if (nPreviousCalcType == 1 || nNewCalcType == 1 || nPreviousCalcType >= 23)
     {

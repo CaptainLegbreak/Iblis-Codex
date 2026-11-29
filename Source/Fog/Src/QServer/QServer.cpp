@@ -990,7 +990,7 @@ int __stdcall sub_Emit_006BF500(D2QueueServerStrc* pServer, unsigned int nKey, c
 }
 
 // 0x006BF520
-static void QSERVER_StartServer(D2QueueServerStrc* pServer, int nValue)
+static inline void QSERVER_StartServer(D2QueueServerStrc* pServer, int nValue)
 {
     D2WSADataStrc tWsaData;
     if (WSAStartup(0x101, &tWsaData))

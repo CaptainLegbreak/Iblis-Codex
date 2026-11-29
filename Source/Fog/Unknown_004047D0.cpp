@@ -10,7 +10,7 @@ bool ERRORMANAGER_ReadNb10(D2CrashModuleStrc* pModule, const D2CvNb10Strc* pCv);
 bool ERRORMANAGER_ReadRsds(const D2CvRsdsStrc* pCv, D2CrashModuleStrc* pModule); // 0x00404FF0
 
 // build: symbol ?ERRORMANAGER_GetImageKind@* 0x00404730
-static int ERRORMANAGER_GetImageKind(const D2ImageOptionalHeaderStrc* pHeader)
+static inline int ERRORMANAGER_GetImageKind(const D2ImageOptionalHeaderStrc* pHeader)
 {
     if (pHeader->Magic == 0x10B)
     {
@@ -89,7 +89,7 @@ static bool ERRORMANAGER_GetDebugDirectory(const D2ImageOptionalHeaderStrc* pHea
     return pHeader->NumberOfRvaAndSizes > 6 && GetDebugDirectoryEntry(&pHeader->DataDirectory[6], pRva, pSize);
 }
 
-BOOLEAN __stdcall AUTOMAP_IsDebugDirectorySizeValid(unsigned int nValue)
+inline BOOLEAN __stdcall AUTOMAP_IsDebugDirectorySizeValid(unsigned int nValue)
 {
     return nValue >= 0x1C;
 }
