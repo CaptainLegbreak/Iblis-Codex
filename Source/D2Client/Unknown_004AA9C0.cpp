@@ -144,7 +144,7 @@ static inline int SKILLTREE_GetSkillColumnX(unsigned char nColumn)
     return 0;
 }
 
-int __stdcall sub_004F6480(D2GfxDataStrc* pContext, int nX, int nY, int nGamma, int nDrawMode, int nPalette); // 0x004F6480
+void __stdcall TEXTURE_CelDraw(D2GfxDataStrc* pData, int nXPos, int nYPos, unsigned int dwGamma, int eDrawMode, unsigned char* pPalette); // 0x004F6480
 
 // 0x004AAAE0
 void __stdcall sub_004AAAE0_DrawPagedPanel(void* pCellFile, int nPage)
@@ -154,21 +154,21 @@ void __stdcall sub_004AAAE0_DrawPagedPanel(void* pCellFile, int nPage)
     tContext.pCelFile = pCellFile;
     tContext.nDirection = 0;
     tContext.nFrame = 0;
-    sub_004F6480(&tContext, gnScreenWidth - gnPanelOffsetX - 320, gnScreenHeight + gnPanelOffsetY - 224, -1, 5, 0);
+    TEXTURE_CelDraw(&tContext, gnScreenWidth - gnPanelOffsetX - 320, gnScreenHeight + gnPanelOffsetY - 224, -1, 5, 0);
     tContext.nFrame = 1;
-    sub_004F6480(&tContext, gnScreenWidth - gnPanelOffsetX - 64, gnScreenHeight + gnPanelOffsetY - 224, -1, 5, 0);
+    TEXTURE_CelDraw(&tContext, gnScreenWidth - gnPanelOffsetX - 64, gnScreenHeight + gnPanelOffsetY - 224, -1, 5, 0);
     tContext.nFrame = 2;
-    sub_004F6480(&tContext, gnScreenWidth - gnPanelOffsetX - 320, gnScreenHeight + gnPanelOffsetY - 48, -1, 5, 0);
+    TEXTURE_CelDraw(&tContext, gnScreenWidth - gnPanelOffsetX - 320, gnScreenHeight + gnPanelOffsetY - 48, -1, 5, 0);
     tContext.nFrame = 3;
-    sub_004F6480(&tContext, gnScreenWidth - gnPanelOffsetX - 64, gnScreenHeight + gnPanelOffsetY - 48, -1, 5, 0);
+    TEXTURE_CelDraw(&tContext, gnScreenWidth - gnPanelOffsetX - 64, gnScreenHeight + gnPanelOffsetY - 48, -1, 5, 0);
     tContext.nFrame = 4 * nPage;
-    sub_004F6480(&tContext, gnScreenWidth - gnPanelOffsetX - 320, gnScreenHeight + gnPanelOffsetY - 224, -1, 5, 0);
+    TEXTURE_CelDraw(&tContext, gnScreenWidth - gnPanelOffsetX - 320, gnScreenHeight + gnPanelOffsetY - 224, -1, 5, 0);
     tContext.nFrame = 4 * nPage + 1;
-    sub_004F6480(&tContext, gnScreenWidth - gnPanelOffsetX - 64, gnScreenHeight + gnPanelOffsetY - 224, -1, 5, 0);
+    TEXTURE_CelDraw(&tContext, gnScreenWidth - gnPanelOffsetX - 64, gnScreenHeight + gnPanelOffsetY - 224, -1, 5, 0);
     tContext.nFrame = 4 * nPage + 2;
-    sub_004F6480(&tContext, gnScreenWidth - gnPanelOffsetX - 320, gnScreenHeight + gnPanelOffsetY - 48, -1, 5, 0);
+    TEXTURE_CelDraw(&tContext, gnScreenWidth - gnPanelOffsetX - 320, gnScreenHeight + gnPanelOffsetY - 48, -1, 5, 0);
     tContext.nFrame = 4 * nPage + 3;
-    sub_004F6480(&tContext, gnScreenWidth - gnPanelOffsetX - 64, gnScreenHeight + gnPanelOffsetY - 48, -1, 5, 0);
+    TEXTURE_CelDraw(&tContext, gnScreenWidth - gnPanelOffsetX - 64, gnScreenHeight + gnPanelOffsetY - 48, -1, 5, 0);
 }
 
 #define TEXT(y, id) SKILLTREE_DrawText(D2LANG_GetStringFromTblIndex(id), y)
@@ -375,7 +375,7 @@ void __cdecl sub_004AB530_DrawTabCel()
     tContext.pCelFile = sub_00454600();
     tContext.nFrame = (gbSkillTabPressed != 0) + 10;
     tContext.nDirection = 0;
-    sub_004F6480(&tContext, nX, gnScreenHeight + gnPanelOffsetY - 63, -1, 5, 0);
+    TEXTURE_CelDraw(&tContext, nX, gnScreenHeight + gnPanelOffsetY - 63, -1, 5, 0);
 }
 
 // 0x004AB5F0
