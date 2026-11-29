@@ -1202,6 +1202,112 @@ unsigned char gnRoomColorIntensity; // 0x007C8A6E
 
 unsigned char gnRoomColorRed; // 0x007C8A6F
 
+void __stdcall D2GFX_FloorTileDraw(D2TileLibraryEntryStrc* pInfo, D2GridCellStrc* pCells, int nX, int nY, int nSubX, int nSubY, int nAlpha, int nMode, int nArg); // 0x004F68E0
+
+// 0x004DEA70
+void __fastcall DFLOOR_UpdateFloorView(D2ViewStrc* pView)
+{
+    const unsigned int nTick = GetTickCount();
+    const int nDetail = DLIGHTMAP_GetRenderMode();
+    const int bPerspective = D2GFX_CheckPerspective();
+    const int nCorners = D2GFX_CheckLowQuality();
+    const int nOffX = 0x50 - pView->nPosX;
+    const int nOffY = -0x50 - pView->nPosY;
+    const unsigned int nCount = pView->tGrid.nSize * pView->tGrid.nSize;
+    const int nMode = UI_GetPanelSlideMode();
+    D2GridCellStrc tLarge[8 * 8];
+    D2GridCellStrc tSmall[6 * 6];
+
+    for (unsigned int nLayer = 1; nLayer <= 4; ++nLayer)
+    {
+        const unsigned int nMask = nLayer << 14;
+        D2ViewCellStrc* pCell = pView->tGrid.pCells;
+        unsigned int nLeft = nCount;
+        while (nLeft--)
+        {
+            for (D2ViewNodeStrc* pNode = pCell->pRoofList; pNode; pNode = pNode->pNext)
+            {
+                D2DrlgTileDataStrc* pObj = pNode->pTileData;
+                const unsigned int dwFlags = pObj->dwFlags;
+                if ((dwFlags & nMask) != nMask)
+                {
+                    continue;
+                }
+
+                const unsigned int dwLightFlags = pObj->dwPopFlags;
+                if (dwLightFlags & 2)
+                {
+                    if (!(nDetail < 4))
+                    {
+                        if (nTick >= pObj->nPopTick)
+                        {
+                            const unsigned char nAlphaTo = pObj->nBlue;
+                            pObj->nRed = nAlphaTo;
+                            pObj->dwPopFlags = dwLightFlags & ~2u;
+                        }
+                        else
+                        {
+                            pObj->nRed = pObj->nGreen + (pObj->nBlue - pObj->nGreen) * (int)(nTick - pObj->nPopTick + 500) / 500;
+                        }
+                    }
+                    else
+                    {
+                        const unsigned char nAlphaTo = pObj->nBlue;
+                        pObj->dwPopFlags = dwLightFlags & ~2u;
+                        pObj->nRed = nAlphaTo;
+                    }
+
+                    if (pObj->nRed == 0)
+                    {
+                        pObj->dwFlags = dwFlags | 0x400;
+                    }
+                    else
+                    {
+                        pObj->dwFlags = dwFlags & ~0x400u;
+                    }
+                }
+
+                if (pObj->dwFlags & 0x408)
+                {
+                    continue;
+                }
+
+                D2TileLibraryEntryStrc* pInfo = pObj->pTile;
+                const int nX = pObj->nWidth + nOffX;
+                const int nY = pObj->nHeight - pInfo->nRoofHeight + nOffY;
+                tagRECT* ptRect = &pView->tClipRect;
+                D2_ASSERT(ptRect, 0x76);
+                if (nX < ptRect->left || nX >= ptRect->right || nY < ptRect->top || nY >= ptRect->bottom)
+                {
+                    continue;
+                }
+
+                const int nSubX = pNode->nX >> 3;
+                const int nSubY = pNode->nY >> 3;
+                if (DLIGHTMAP_GetRenderMode() < 4)
+                {
+                    WALL2_BuildLargeGrid(nSubX, nSubY, pInfo->nRoofHeight, tLarge);
+                    D2GFX_FloorTileDraw(pObj->pTile, tLarge, nX, nY, nSubX, nSubY, pObj->nRed, nMode, 0);
+                }
+                else
+                {
+                    if (bPerspective)
+                    {
+                        WALL2_FillCellLights(tSmall, nSubX, nSubY, pInfo->nRoofHeight, nMode, nCorners);
+                    }
+                    else
+                    {
+                        WALL2_FillGridLight(tSmall, nX, nY, nSubX, nSubY, pInfo->nRoofHeight, nMode, nCorners);
+                    }
+                    D2GFX_FloorTileDraw(pObj->pTile, tSmall, nX, nY, nSubX, nSubY, pObj->nRed, nMode, 0);
+                }
+                pObj->dwFlags |= 0x20000;
+            }
+            ++pCell;
+        }
+    }
+}
+
 // 0x004DED10
 void __fastcall WALL2_UpdateView(void* pArg)
 {
