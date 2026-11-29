@@ -14,6 +14,9 @@ tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane
 ### Ready
 ### Claimed
 
+- Sun Nov 29 00:53 PST 2026: **lane15/decls-free-531** (building, on stack-531): declaration lines in Source/D2Client/GAME/SCmd.cpp, Select.cpp,
+  Roster.cpp, UNIT/Player.cpp, CUnit.cpp, Item.cpp, UI/chat.cpp, showitems.cpp, SKILLS/Skills.cpp, ENGINE/Gfx_0046DB90.cpp,
+  Unknown_00472210.cpp, Unknown_0045B5F0.cpp, Unknown_004C9420.cpp (no open branch from the last three hours touches them).
 - Sun Nov 29 00:08 PST 2026: **lane15/decls-uicpp** (verifying, on decls-monster): declaration lines in Source/D2Client/UI/ui.cpp (free; the
   flip I noted at 23:50 is one copy's parameter type, not the count: found by halving). Next: UNIT/UnitSnd.cpp (below its
   pin only) and a second look at the copies my runs excluded wholesale (Hireables.cpp's, Monster.cpp's).
