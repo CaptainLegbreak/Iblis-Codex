@@ -20,12 +20,12 @@ struct D2SrpSeedRecordStrc
 extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize);
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);
 
-void __fastcall BIGNUM_PowMod(void* hResult, void* hArg1, void* hArg2, void* hArg3); // 0x0052A590
+void __fastcall BIGNUM_PowMod(D2StormBigStrc* hResult, D2StormBigStrc* hArg1, D2StormBigStrc* hArg2, D2StormBigStrc* hArg3); // 0x0052A590
 extern const char* gpszSrpSeparator; // 0x00730ADC
-int __fastcall BIGNUM_Compare(void* hLeft, void* hRight); // 0x0052A2E0
-int __fastcall BIGNUM_Add(void* hResult, void* hLeft, void* hRight); // 0x0052A350
-int __fastcall BIGNUM_Sub(void* hResult, void* hLeft, void* hRight); // 0x0052A3B0
-void __fastcall BIGNUM_MulUnsigned(void* hResult, void* hLeft, unsigned int nValue); // 0x0052A430
+int __fastcall BIGNUM_Compare(D2StormBigStrc* hLeft, D2StormBigStrc* hRight); // 0x0052A2E0
+void __fastcall BIGNUM_Add(D2StormBigStrc* hResult, D2StormBigStrc* hLeft, D2StormBigStrc* hRight); // 0x0052A350
+void __fastcall BIGNUM_Sub(D2StormBigStrc* hResult, D2StormBigStrc* hLeft, D2StormBigStrc* hRight); // 0x0052A3B0
+void __fastcall BIGNUM_MulUnsigned(D2StormBigStrc* hResult, D2StormBigStrc* hLeft, unsigned int nValue); // 0x0052A430
 
 // 0x00527DB0
 // build: symbol ?BNDOWNLOAD_GetTime@* 0x00521B40
@@ -118,7 +118,7 @@ void D2BigPairStrc::sub_00527E70_RandomBytes(unsigned char* pBuffer, unsigned in
 }
 
 // 0x00527F40
-void D2BigPowModStrc::sub_00527F40_ComputePrivateKey(const unsigned char* pSalt, const char* szName, const char* szPassword, void** phResult)
+void D2BigPowModStrc::sub_00527F40_ComputePrivateKey(const unsigned char* pSalt, const char* szName, const char* szPassword, D2StormBigStrc** phResult)
 {
     D2SrpSha1ContextStrc tContext;
     unsigned char abDigest[0x14];
@@ -177,9 +177,9 @@ void D2BigPairStrc::sub_005286D0_InitLogin(D2BigLoginRecordStrc* pRecord, const 
     SStrCopy(pRecord->szName, szName, 0x7FFFFFFF);
     SStrCopy(pRecord->szPassword, szPassword, 0x7FFFFFFF);
     sub_00527E70_RandomBytes(pRecord->abPrivate, 0x20);
-    void* hPrivate = BIGNUM_FromBinary(pRecord->abPrivate, 0x20);
+    D2StormBigStrc* hPrivate = BIGNUM_FromBinary(pRecord->abPrivate, 0x20);
 // build: symbol ?BIGNUM_FromUnsigned@* 0x0052A240
-    void* hPublic = BIGNUM_FromUnsigned(0);
+    D2StormBigStrc* hPublic = BIGNUM_FromUnsigned(0);
     BIGNUM_PowMod(hPublic, pState->hBase, hPrivate, pState->hModulus);
     GAME_DeleteBigNum(hPrivate);
     BIGNUM_ToBinary(hPublic, pRecord->abPublic, 0x20);
@@ -189,7 +189,7 @@ void D2BigPairStrc::sub_005286D0_InitLogin(D2BigLoginRecordStrc* pRecord, const 
 #include "gen/data/Source/Bnclient/Unknown_00527BE0.inc"
 
 // 0x005280C0
-int D2BigPowModStrc::sub_005280C0_ComputeSessionKey(void* const& hSecret, void* const& hPublic, void* const& hExp, void* const& hKey)
+int D2BigPowModStrc::sub_005280C0_ComputeSessionKey(D2StormBigStrc* const& hSecret, D2StormBigStrc* const& hPublic, D2StormBigStrc* const& hExp, D2StormBigStrc* const& hKey)
 {
     if (BIGNUM_Compare(hPublic, hModulus) < 0)
     {
@@ -200,11 +200,11 @@ int D2BigPowModStrc::sub_005280C0_ComputeSessionKey(void* const& hSecret, void* 
             sub_00528030_HashToUInt(hPublic, &nScrambler);
             if (nScrambler)
             {
-                void* hPower = BIGNUM_FromUnsigned(0);
-                void* hResult = hPower;
+                D2StormBigStrc* hPower = BIGNUM_FromUnsigned(0);
+                D2StormBigStrc* hResult = hPower;
                 sub_00528010_PowMod(hExp, hResult);
-                void* hBase = BIGNUM_FromUnsigned(0);
-                void* hTemp = BIGNUM_FromUnsigned(0);
+                D2StormBigStrc* hBase = BIGNUM_FromUnsigned(0);
+                D2StormBigStrc* hTemp = BIGNUM_FromUnsigned(0);
                 if (BIGNUM_Compare(hPublic, hPower) < 0)
                 {
                     BIGNUM_Add(hTemp, hPublic, hModulus);
