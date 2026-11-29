@@ -6239,15 +6239,6 @@ struct d2data_0070CE00_t
 #pragma pack(pop)
 
 #pragma pack(push, 1)
-struct d2data_0070D3C0_t
-{
-    unsigned char b0[40];
-    const void* p1;
-    unsigned char b2[4];
-};
-#pragma pack(pop)
-
-#pragma pack(push, 1)
 struct d2data_0070D7E0_t
 {
     unsigned char b0[28];
@@ -6831,48 +6822,11 @@ struct d2data_0070E980_t
 #pragma pack(pop)
 
 #pragma pack(push, 1)
-struct d2data_0070EAA0_t
-{
-    unsigned char b0[40];
-    const void* p1;
-    unsigned char b2[4];
-};
-#pragma pack(pop)
-
-#pragma pack(push, 1)
-struct d2data_0070EAD0_t
-{
-    unsigned char b0[40];
-    const void* p1;
-    unsigned char b2[4];
-};
-#pragma pack(pop)
-
-#pragma pack(push, 1)
 struct d2data_0070EB00_t
 {
     unsigned char b0[40];
     const void* p1;
     unsigned char b2[4];
-};
-#pragma pack(pop)
-
-#pragma pack(push, 1)
-struct d2data_0070EB30_t
-{
-    unsigned char b0[28];
-    const void* p1;
-    int (__stdcall* p2)(int nArg);
-    unsigned char b3[12];
-};
-#pragma pack(pop)
-
-#pragma pack(push, 1)
-struct d2data_0070EB60_t
-{
-    unsigned char b0[32];
-    int (__stdcall* p1)(int nArg);
-    unsigned char b2[12];
 };
 #pragma pack(pop)
 
@@ -6882,7 +6836,7 @@ extern "C" const char gszData_006D556C[4]; // 0x006D556C
 extern "C" const char gszData_006D5570[4]; // 0x006D5570
 extern "C" const char gszData_006D5574[4]; // 0x006D5574
 
-extern "C" const char* const gData_006D5524[7] = { // 0x006D5524
+extern "C" const char* const gaszClassNames[7] = { // 0x006D5524
     gszData_006D5564,
     gszData_006D5568,
     gszData_006D556C,
@@ -6891,7 +6845,6 @@ extern "C" const char* const gData_006D5524[7] = { // 0x006D5524
     "dru",
     "asn"
 };
-#pragma comment(linker, "/alternatename:_gaszClassNames=_gData_006D5524")
 
 extern "C" const char gszData_006D5564[4] = "ama"; // 0x006D5564
 
@@ -6903,38 +6856,27 @@ extern "C" const char gszData_006D5570[4] = "pal"; // 0x006D5570
 
 extern "C" const char gszData_006D5574[4] = "bar"; // 0x006D5574
 
-extern "C" const char gData_006D55EC[12] = "/w *%s %s"; // 0x006D55EC
-#pragma comment(linker, "/alternatename:_gszReplyFormat=_gData_006D55EC")
+extern "C" const char gszReplyFormat[12] = "/w *%s %s"; // 0x006D55EC
 
-extern "C" const char gData_006D55F8[32] = "Correct usage is: %s (message)"; // 0x006D55F8
-#pragma comment(linker, "/alternatename:_gszCorrectUsage=_gData_006D55F8")
+extern "C" const char gszCorrectUsage[32] = "Correct usage is: %s (message)"; // 0x006D55F8
 
-extern "C" const char gData_006D5618[4] = "%s "; // 0x006D5618
-#pragma comment(linker, "/alternatename:_gszCommandSpace=_gData_006D5618")
+extern "C" const char gszCommandSpace[4] = "%s "; // 0x006D5618
 
-extern "C" const char gData_006D561C[20] = "Nobody to reply to!"; // 0x006D561C
-#pragma comment(linker, "/alternatename:_gszNobodyToReply=_gData_006D561C")
+extern "C" const char gszNobodyToReply[20] = "Nobody to reply to!"; // 0x006D561C
 
-extern "C" const char gData_006D5630[8] = "/home"; // 0x006D5630
-#pragma comment(linker, "/alternatename:_gszCmdHome=_gData_006D5630")
+extern "C" const char gszCmdHome[8] = "/home"; // 0x006D5630
 
-extern "C" const char gData_006D5638[8] = "/home "; // 0x006D5638
-#pragma comment(linker, "/alternatename:_gszCmdHomeSpace=_gData_006D5638")
+extern "C" const char gszCmdHomeSpace[8] = "/home "; // 0x006D5638
 
-extern "C" const char gData_006D5640[20] = "/defaultchannel "; // 0x006D5640
-#pragma comment(linker, "/alternatename:_gszCmdDefaultChannel=_gData_006D5640")
+extern "C" const char gszCmdDefaultChannel[20] = "/defaultchannel "; // 0x006D5640
 
-extern "C" const char gData_006D5654[16] = "/homechannel "; // 0x006D5654
-#pragma comment(linker, "/alternatename:_gszCmdHomeChannel=_gData_006D5654")
+extern "C" const char gszCmdHomeChannel[16] = "/homechannel "; // 0x006D5654
 
-extern "C" const char gData_006D56C0[12] = "/d2notify"; // 0x006D56C0
-#pragma comment(linker, "/alternatename:_gszCmdD2Notify=_gData_006D56C0")
+extern "C" const char gszCmdD2Notify[12] = "/d2notify"; // 0x006D56C0
 
-extern "C" const char gData_006D56CC[8] = "/reply"; // 0x006D56CC
-#pragma comment(linker, "/alternatename:_gszCmdReply=_gData_006D56CC")
+extern "C" const char gszCmdReply[8] = "/reply"; // 0x006D56CC
 
-extern "C" const char gData_006D56D4[4] = "/r"; // 0x006D56D4
-#pragma comment(linker, "/alternatename:_gszCmdR=_gData_006D56D4")
+extern "C" const char gszCmdR[4] = "/r"; // 0x006D56D4
 
 extern "C" const char* gData_0070CD18[15] = { // 0x0070CD18
     "English",
@@ -6975,7 +6917,7 @@ int gnHistoryIndex = -1; // 0x0070CD74
 
 extern "C" unsigned char gData_0070CD78[4] = { 0xFF, 0xFF, 0xFF, 0xFF }; // 0x0070CD78
 
-int gnSelectIdA_0070CD7C = -1; // 0x0070CD7C
+int gnSelectIdA = -1; // 0x0070CD7C
 
 int gnSelectIdB = -1; // 0x0070CD80
 
@@ -7022,7 +6964,7 @@ extern "C" struct d2data_0070CE00_t gData_0070CE00 = { // 0x0070CE00
     { 0x03, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00 }
 };
 
-extern "C" D2WinControlInitStrc gData_0070CE50[17] = { // 0x0070CE50
+D2WinControlInitStrc gatChatControlInits[17] = { // 0x0070CE50
     { 6, 27, 470, 80, 20, 0, 5305, &gpChatLeftButtonsCelFile, (int)(unsigned int)&CHARSEL_SendChatLine, 0, 0, 0 },
     { 6, 107, 470, 80, 20, 0, 5306, &gpChatLeftButtonsCelFile, (int)(unsigned int)&COMCALLBACK_SendChatLine, 0, 0, 0 },
     { 6, 187, 470, 80, 20, 0, 5308, &gpChatLeftButtonsCelFile, (int)(unsigned int)&COMCALLBACK_OnChatPanelClick, 0, 0, 0 },
@@ -7041,7 +6983,6 @@ extern "C" D2WinControlInitStrc gData_0070CE50[17] = { // 0x0070CE50
     { 2, 145, 69, 510, 60, 0, 0, 0, 0, 0, 0, 0 },
     { 9, 145, 69, 510, 60, 0, 0, 0, (int)(unsigned int)&CHATDLG_OpenAdUrl, 0, 0, 0 }
 };
-#pragma comment(linker, "/alternatename:?gatChatControlInits@@3PAUD2WinControlInitStrc@@A=_gData_0070CE50")
 
 D2WinControlInitStrc gatControlInits[2] = { // 0x0070D180
     { 6, 27, 480, 120, 20, 13, 11126, &gpChatRightTopButtonsCelFile, (int)(unsigned int)&CHATDLG_UseRegistryChannel, 0, 0, 0 },
@@ -7080,12 +7021,7 @@ D2WinControlInitStrc gtGemButtonInit = { // 0x0070D390
     (int)(unsigned int)&CHATDLG_OnToggleButton, 0, 0, 4
 };
 
-extern "C" struct d2data_0070D3C0_t gData_0070D3C0 = { // 0x0070D3C0
-    { 0x04, 0x00, 0x00, 0x00, 0xB6, 0x01, 0x00, 0x00, 0x2C, 0x01, 0x00, 0x00, 0x46, 0x01, 0x00, 0x00, 0x96 },
-    &gData_0070CD94,
-    { 0x02, 0x00, 0x00, 0x00 }
-};
-#pragma comment(linker, "/alternatename:?gtWaitInit@@3UD2WinControlInitStrc@@A=_gData_0070D3C0")
+D2WinControlInitStrc gtWaitInit = { 4, 438, 300, 326, 150, 0, 0, 0, 0, 0, (int)&gData_0070CD94, 2 }; // 0x0070D3C0
 
 D2WinControlInitStrc gtControlInit_0070D3F0 = { // 0x0070D3F0
     7, 438, 240, 326,
@@ -7711,31 +7647,15 @@ D2WinControlInitStrc gtControlInit_0070EA70 = { // 0x0070EA70
     (int)(unsigned int)&CHATDLG_OnProfileClose, 0, 0, 0
 };
 
-extern "C" struct d2data_0070EAA0_t gData_0070EAA0 = { // 0x0070EAA0
-    { 0x04, 0x00, 0x00, 0x00, 0xF0, 0x01, 0x00, 0x00, 0x79, 0x00, 0x00, 0x00, 0xC8, 0x00, 0x00, 0x00, 0x16 },
-    &gData_0070CD94,
-    { 0x02, 0x00, 0x00, 0x00 }
-};
-#pragma comment(linker, "/alternatename:?gtPanelTitleInit@@3UD2WinControlInitStrc@@A=_gData_0070EAA0")
+D2WinControlInitStrc gtPanelTitleInit = { 4, 496, 121, 200, 22, 0, 0, 0, 0, 0, (int)&gData_0070CD94, 2 }; // 0x0070EAA0
 
-extern "C" struct d2data_0070EAD0_t gData_0070EAD0 = { { 0x04, 0x00, 0x00, 0x00, 0xAB, 0x01, 0x00, 0x00, 0xEA, 0x00, 0x00, 0x00, 0x2C, 0x01, 0x00, 0x00, 0x64 }, &gData_0070CD9C, { 0 } }; // 0x0070EAD0
-#pragma comment(linker, "/alternatename:?gtPanelTextInit@@3UD2WinControlInitStrc@@A=_gData_0070EAD0")
+D2WinControlInitStrc gtPanelTextInit = { 4, 427, 234, 300, 100, 0, 0, 0, 0, 0, (int)&gData_0070CD9C, 0 }; // 0x0070EAD0
 
 extern "C" struct d2data_0070EB00_t gData_0070EB00 = { { 0x04, 0x00, 0x00, 0x00, 0xAB, 0x01, 0x00, 0x00, 0xF3, 0x00, 0x00, 0x00, 0x2C, 0x01, 0x00, 0x00, 0x46 }, &gData_0070CD9C, { 0 } }; // 0x0070EB00
 
-extern "C" struct d2data_0070EB30_t gData_0070EB30 = { // 0x0070EB30
-    {
-        0x06, 0x00, 0x00, 0x00, 0xB1, 0x01, 0x00, 0x00, 0xB1, 0x01, 0x00, 0x00, 0x60, 0x00, 0x00, 0x00,
-        0x20, 0x00, 0x00, 0x00, 0x0D, 0x00, 0x00, 0x00, 0xEF, 0x13, 0x00, 0x00
-    },
-    &gpBnetCancelButtonBlankCelFileB,
-    &CHATDLG_OnCreateCancel,
-    { 0 }
-};
-#pragma comment(linker, "/alternatename:?gtPanelCancelButtonInit@@3UD2WinControlInitStrc@@A=_gData_0070EB30")
+D2WinControlInitStrc gtPanelCancelButtonInit = { 6, 433, 433, 96, 32, 13, 5103, &gpBnetCancelButtonBlankCelFileB, (int)(unsigned int)&CHATDLG_OnCreateCancel, 0, 0, 0 }; // 0x0070EB30
 
-extern "C" struct d2data_0070EB60_t gData_0070EB60 = { { 0x08, 0x00, 0x00, 0x00, 0x02 }, &CHATDLG_ResetBuildPanel, { 0 } }; // 0x0070EB60
-#pragma comment(linker, "/alternatename:?gtResetBuildPanelTimerInit@@3UD2WinControlInitStrc@@A=_gData_0070EB60")
+D2WinControlInitStrc gtResetBuildPanelTimerInit = { 8, 2, 0, 0, 0, 0, 0, 0, (int)(unsigned int)&CHATDLG_ResetBuildPanel, 0, 0, 0 }; // 0x0070EB60
 
 int gnChannelListLastSelection = -2; // 0x0070EB90
 
