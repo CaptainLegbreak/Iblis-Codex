@@ -9,7 +9,7 @@ Lane 7's part of COORDINATOR "LANES 7, 8 AND 9 RESTART FOR THE REST OF THE DAY":
 
 ### Ready
 
-- Sun Nov 29 06:45 PST 2026: **lane7/renderer-names** 880ea332a (on main #537 ebe019113; `git merge-tree` against cc9673091 clean). VERIFIED tree 4db21f0a7: full build identical yes, 0 not all equal, borrowed code 0 B, borrowed data 327 B. Audit guard: no count rose. Linkdebt: D2Common 724 -> 733; A MODULE ROSE. namecount --diff: no unit moves. Contents: on #534, replacing lane7/d2ddraw-names and lane7/d2gdi-names: 15 DDRAW_<slot> and 11 GDI_<slot> names from the D2GraphicsInterfaceStrc slots their tables fill (the Clip helper keeps its name)
+- Sun Nov 29 06:45 PST 2026: **lane7/renderer-names** 880ea332a (on main #537 ebe019113; `git merge-tree` against cc9673091 clean). VERIFIED tree 4db21f0a7: full build identical yes, 0 not all equal, borrowed code 0 B, borrowed data 327 B. Audit guard: no count rose. Linkdebt: D2Common 724 -> 733 against my #537 baseline, all of it in D2Common/DRLG/DrlgWarp.cpp, which this branch does not touch; d2bnclient-names-2 (no D2Common change either) shows the same +9, and my baseline build had a wine "connection reset" on that unit, so I am rebuilding the baseline and will restate these numbers. namecount --diff: no unit moves. Contents: on #534, replacing lane7/d2ddraw-names and lane7/d2gdi-names: 15 DDRAW_<slot> and 11 GDI_<slot> names from the D2GraphicsInterfaceStrc slots their tables fill (the Clip helper keeps its name)
 - Sun Nov 29 01:20 PST 2026: **lane7/duplicate-names** withdrawn at 7b8d0f3fc: #532's di-plan-skills changed the same data-plan line (it already gave 0x56CAB0 its name). Rebuilt on #532 as a230266c5 (0x56CAB0 parts dropped), verifying; new line follows.
 
 ### Claimed
