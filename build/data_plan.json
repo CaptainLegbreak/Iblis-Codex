@@ -2345,27 +2345,27 @@
     "void __fastcall SKILLS_EventCallback_ActiveState(D2GameStrc*, D2UnitStrc*, int, int); // 0x0056D790",
     "void __fastcall SKILLS_EventCallback_PeriodicSkillAura(D2GameStrc*, D2UnitStrc*, int, int); // 0x0056FCB0",
     "void __fastcall SKILLS_EventCallback_ItemAura(D2GameStrc*, D2UnitStrc*, int, int); // 0x0056FE40",
-    "extern \"C\" void __cdecl sub_005A7EF0(); // 0x005A7EF0",
+    "void __fastcall MONSTERMODE_EventUpdateStatListExpirations(D2GameStrc* pGame, D2UnitStrc* pUnit, int nEventCustomId, int nEventCustomParam); // 0x005A7EF0",
     "void __fastcall AITHINK_ExecuteMonsterAiTick(D2GameStrc*, D2UnitStrc*, int, int); // 0x005B1740",
-    "extern \"C\" void __cdecl sub_005A6DE0(); // 0x005A6DE0",
-    "extern \"C\" void __cdecl sub_005A72B0(); // 0x005A72B0",
-    "extern \"C\" void __cdecl sub_005A7350(); // 0x005A7350",
-    "extern \"C\" void __cdecl sub_005A7490(); // 0x005A7490",
-    "extern \"C\" void __cdecl sub_005A74A0(); // 0x005A74A0",
-    "extern \"C\" void __cdecl sub_005A74E0(); // 0x005A74E0",
-    "extern \"C\" void __cdecl sub_005A7520(); // 0x005A7520",
-    "extern \"C\" void __cdecl sub_005A7550(); // 0x005A7550",
-    "extern \"C\" void __cdecl sub_005A7580(); // 0x005A7580",
-    "extern \"C\" void __cdecl sub_005A77C0(); // 0x005A77C0",
-    "extern \"C\" void __cdecl sub_005A7870(); // 0x005A7870",
-    "extern \"C\" void __cdecl sub_005A8030(); // 0x005A8030",
-    "extern \"C\" void __cdecl sub_005A8330(); // 0x005A8330",
-    "extern \"C\" void __cdecl sub_005A83E0(); // 0x005A83E0",
-    "extern \"C\" void __cdecl sub_005A8490(); // 0x005A8490",
-    "extern \"C\" void __cdecl sub_005A84F0(); // 0x005A84F0",
-    "extern \"C\" void __cdecl sub_005A8520(); // 0x005A8520",
-    "extern \"C\" void __cdecl sub_005A8630(); // 0x005A8630",
-    "extern \"C\" void __cdecl sub_005A8670(); // 0x005A8670",
+    "int __fastcall D2GAME_RemoveModeChangeEventCallback(D2GameStrc* pGame, D2UnitStrc* pMonster); // 0x005A6DE0",
+    "void __fastcall MONSTERMODE_EndDeath(D2GameStrc* pGame, D2UnitStrc* pAttacker); // 0x005A72B0",
+    "int __fastcall MONSTERMODE_UpdateDeath(D2GameStrc* pGame, D2UnitStrc* pUnit); // 0x005A7350",
+    "int __fastcall MONSTERMODE_StartSkill3(D2GameStrc* pGame, D2ModeChangeStrc* pModeChange); // 0x005A7490",
+    "int __fastcall MONSTERMODE_UpdateSkill3(D2GameStrc* pGame, D2UnitStrc* pUnit); // 0x005A74A0",
+    "int __fastcall MONSTERMODE_StartSkill4(D2GameStrc* pGame, D2ModeChangeStrc* pModeChange); // 0x005A74E0",
+    "int __fastcall MONSTERMODE_StartWalk(D2GameStrc* pGame, D2ModeChangeStrc* pModeChange); // 0x005A7520",
+    "int __fastcall MONSTERMODE_StartRun(D2GameStrc* pGame, D2ModeChangeStrc* pModeChange); // 0x005A7550",
+    "int __fastcall MONSTERMODE_StartGetHit(D2GameStrc* pGame, D2ModeChangeStrc* pModeChange); // 0x005A7580",
+    "int __fastcall MONSTERMODE_StartBlock(D2GameStrc* pGame, D2ModeChangeStrc* pModeChange); // 0x005A77C0",
+    "int __fastcall MONSTERMODE_StartSequence(D2GameStrc* pGame, D2ModeChangeStrc* pModeChange); // 0x005A7870",
+    "void __fastcall MONSTERMODE_HandleEndAnimation(D2GameStrc* pGame, D2UnitStrc* pUnit); // 0x005A8030",
+    "void __fastcall MONSTERMODE_EndTrappedSoulAttack(D2GameStrc* pGame, D2UnitStrc* pUnit); // 0x005A8330",
+    "void __fastcall MONSTERMODE_EndTrappedSoulSkill(D2GameStrc* pGame, D2UnitStrc* pUnit); // 0x005A83E0",
+    "int __fastcall MONSTERMODE_UpdateWalk(D2GameStrc* pGame, D2UnitStrc* pUnit); // 0x005A8490",
+    "int __fastcall MONSTERMODE_UpdateRun(D2GameStrc* pGame, D2UnitStrc* pUnit); // 0x005A84F0",
+    "void __fastcall MONSTERMODE_EndKnockback(D2GameStrc* pGame, D2UnitStrc* pUnit); // 0x005A8520",
+    "int __fastcall MONSTERMODE_UpdateKnockback(D2GameStrc* pGame, D2UnitStrc* pUnit); // 0x005A8630",
+    "int __fastcall MONSTERMODE_UpdateSequence(D2GameStrc* pGame, D2UnitStrc* pUnit); // 0x005A8670",
     "void __fastcall MONSTERUNIQUE_EventExecuteUModCallbacks(D2GameStrc*, D2UnitStrc*, int, int); // 0x005A4370"
    ],
    "fn_types": {},
@@ -94862,7 +94862,7 @@
      48,
      "0x005A7EF0",
      "queue_function",
-     "sub_005A7EF0",
+     "MONSTERMODE_EventUpdateStatListExpirations",
      0,
      "func"
     ]
@@ -95527,7 +95527,7 @@
      4,
      "0x005A7350",
      "queue_function",
-     "sub_005A7350",
+     "MONSTERMODE_UpdateDeath",
      0,
      "func"
     ],
@@ -95535,7 +95535,7 @@
      8,
      "0x005A72B0",
      "queue_function",
-     "sub_005A72B0",
+     "MONSTERMODE_EndDeath",
      0,
      "func"
     ],
@@ -95551,7 +95551,7 @@
      20,
      "0x005A6DE0",
      "queue_function",
-     "sub_005A6DE0",
+     "D2GAME_RemoveModeChangeEventCallback",
      0,
      "func"
     ],
@@ -95559,7 +95559,7 @@
      32,
      "0x005A7520",
      "queue_function",
-     "sub_005A7520",
+     "MONSTERMODE_StartWalk",
      0,
      "func"
     ],
@@ -95567,7 +95567,7 @@
      36,
      "0x005A8490",
      "queue_function",
-     "sub_005A8490",
+     "MONSTERMODE_UpdateWalk",
      0,
      "func"
     ],
@@ -95575,7 +95575,7 @@
      48,
      "0x005A7580",
      "queue_function",
-     "sub_005A7580",
+     "MONSTERMODE_StartGetHit",
      0,
      "func"
     ],
@@ -95583,7 +95583,7 @@
      52,
      "0x005A6DE0",
      "queue_function",
-     "sub_005A6DE0",
+     "D2GAME_RemoveModeChangeEventCallback",
      0,
      "func"
     ],
@@ -95591,7 +95591,7 @@
      56,
      "0x005A8030",
      "source",
-     "sub_005A8030",
+     "MONSTERMODE_HandleEndAnimation",
      0,
      "func"
     ],
@@ -95615,7 +95615,7 @@
      72,
      "0x005A8030",
      "source",
-     "sub_005A8030",
+     "MONSTERMODE_HandleEndAnimation",
      0,
      "func"
     ],
@@ -95639,7 +95639,7 @@
      88,
      "0x005A8030",
      "source",
-     "sub_005A8030",
+     "MONSTERMODE_HandleEndAnimation",
      0,
      "func"
     ],
@@ -95647,7 +95647,7 @@
      96,
      "0x005A77C0",
      "queue_function",
-     "sub_005A77C0",
+     "MONSTERMODE_StartBlock",
      0,
      "func"
     ],
@@ -95655,7 +95655,7 @@
      100,
      "0x005A6DE0",
      "queue_function",
-     "sub_005A6DE0",
+     "D2GAME_RemoveModeChangeEventCallback",
      0,
      "func"
     ],
@@ -95663,7 +95663,7 @@
      104,
      "0x005A8030",
      "source",
-     "sub_005A8030",
+     "MONSTERMODE_HandleEndAnimation",
      0,
      "func"
     ],
@@ -95687,7 +95687,7 @@
      120,
      "0x005A8030",
      "source",
-     "sub_005A8030",
+     "MONSTERMODE_HandleEndAnimation",
      0,
      "func"
     ],
@@ -95711,7 +95711,7 @@
      136,
      "0x005A8030",
      "source",
-     "sub_005A8030",
+     "MONSTERMODE_HandleEndAnimation",
      0,
      "func"
     ],
@@ -95735,7 +95735,7 @@
      152,
      "0x005A8030",
      "source",
-     "sub_005A8030",
+     "MONSTERMODE_HandleEndAnimation",
      0,
      "func"
     ],
@@ -95743,7 +95743,7 @@
      160,
      "0x005A7490",
      "queue_function",
-     "sub_005A7490",
+     "MONSTERMODE_StartSkill3",
      0,
      "func"
     ],
@@ -95751,7 +95751,7 @@
      164,
      "0x005A74A0",
      "queue_function",
-     "sub_005A74A0",
+     "MONSTERMODE_UpdateSkill3",
      0,
      "func"
     ],
@@ -95767,7 +95767,7 @@
      176,
      "0x005A74E0",
      "queue_function",
-     "sub_005A74E0",
+     "MONSTERMODE_StartSkill4",
      0,
      "func"
     ],
@@ -95775,7 +95775,7 @@
      180,
      "0x005A6DE0",
      "queue_function",
-     "sub_005A6DE0",
+     "D2GAME_RemoveModeChangeEventCallback",
      0,
      "func"
     ],
@@ -95791,7 +95791,7 @@
      196,
      "0x005A6DE0",
      "queue_function",
-     "sub_005A6DE0",
+     "D2GAME_RemoveModeChangeEventCallback",
      0,
      "func"
     ],
@@ -95807,7 +95807,7 @@
      212,
      "0x005A8630",
      "queue_function",
-     "sub_005A8630",
+     "MONSTERMODE_UpdateKnockback",
      0,
      "func"
     ],
@@ -95815,7 +95815,7 @@
      216,
      "0x005A8520",
      "queue_function",
-     "sub_005A8520",
+     "MONSTERMODE_EndKnockback",
      0,
      "func"
     ],
@@ -95823,7 +95823,7 @@
      224,
      "0x005A7870",
      "queue_function",
-     "sub_005A7870",
+     "MONSTERMODE_StartSequence",
      0,
      "func"
     ],
@@ -95831,7 +95831,7 @@
      228,
      "0x005A8670",
      "queue_function",
-     "sub_005A8670",
+     "MONSTERMODE_UpdateSequence",
      0,
      "func"
     ],
@@ -95839,7 +95839,7 @@
      232,
      "0x005A8030",
      "source",
-     "sub_005A8030",
+     "MONSTERMODE_HandleEndAnimation",
      0,
      "func"
     ],
@@ -95847,7 +95847,7 @@
      240,
      "0x005A7550",
      "queue_function",
-     "sub_005A7550",
+     "MONSTERMODE_StartRun",
      0,
      "func"
     ],
@@ -95855,7 +95855,7 @@
      244,
      "0x005A84F0",
      "queue_function",
-     "sub_005A84F0",
+     "MONSTERMODE_UpdateRun",
      0,
      "func"
     ]
@@ -95943,7 +95943,7 @@
      8,
      "0x005A8030",
      "source",
-     "sub_005A8030",
+     "MONSTERMODE_HandleEndAnimation",
      0,
      "func"
     ]
@@ -96031,7 +96031,7 @@
      8,
      "0x005A8030",
      "source",
-     "sub_005A8030",
+     "MONSTERMODE_HandleEndAnimation",
      0,
      "func"
     ]
@@ -96119,7 +96119,7 @@
      8,
      "0x005A8330",
      "queue_function",
-     "sub_005A8330",
+     "MONSTERMODE_EndTrappedSoulAttack",
      0,
      "func"
     ]
@@ -96207,7 +96207,7 @@
      8,
      "0x005A83E0",
      "queue_function",
-     "sub_005A83E0",
+     "MONSTERMODE_EndTrappedSoulSkill",
      0,
      "func"
     ]
@@ -96295,7 +96295,7 @@
      8,
      "0x005A8030",
      "source",
-     "sub_005A8030",
+     "MONSTERMODE_HandleEndAnimation",
      0,
      "func"
     ]
