@@ -48,7 +48,6 @@ struct D2GameStrc;
 
 struct D2RunesTxt;
 
-struct D2CinematicPacketStrc;
 
 struct D2GSPacketSrv45;
 
@@ -2241,7 +2240,7 @@ void __fastcall SCMD_HandleTownPortalState(const D2GSPacketSrv60* pPacket)
 // 0x0045E660
 void __fastcall SCMD_HandlePlayCinematic(const D2GSPacketSrv61* pPacket)
 {
-    sub_004B9320_PlayCinematicFromPacket((const D2CinematicPacketStrc*)pPacket);
+    sub_004B9320_PlayCinematicFromPacket(pPacket);
 // build: symbol ?MINIPANEL_LoadResolution@* 0x0047F1D0
     MINIPANEL_LoadResolution();
 }

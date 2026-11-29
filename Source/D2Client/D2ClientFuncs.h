@@ -33,7 +33,7 @@ struct D2SoundEnvironTxtStrc;
 struct D2UnitTargetStrc;
 struct D2MissilesTxt;
 struct D2UnitStrc;
-struct D2CinematicPacketStrc;
+struct D2GSPacketSrv61;
 struct D2GSPacketSrv98;
 struct D2GSPacketSrv42;
 struct D2GSPacketSrv5E;
@@ -705,7 +705,7 @@ void __cdecl sub_004B8CB0_BeginTradeWait(); // 0x004B8CB0
 void __fastcall MONSTER_SendGoldRequest(unsigned long nGold); // 0x004B9110
 void __cdecl sub_004B91F0_CloseWait(); // 0x004B91F0
 void __fastcall sub_004B92B0_StorePacketText(const D2GSPacketSrv5E* pPacket); // 0x004B92B0
-void __fastcall sub_004B9320_PlayCinematicFromPacket(const D2CinematicPacketStrc* pPacket); // 0x004B9320
+void __fastcall sub_004B9320_PlayCinematicFromPacket(const D2GSPacketSrv61* pPacket); // 0x004B9320
 float __fastcall sub_004B93A0_ClampFloat(float fValue, float fMin, float fMax); // 0x004B93A0
 void __fastcall SOUNDINST_SetValue(int nKey, int nValue); // 0x004B9B50
 int __cdecl SOUNDINST_IsSongPlaying(); // 0x004B9C60
