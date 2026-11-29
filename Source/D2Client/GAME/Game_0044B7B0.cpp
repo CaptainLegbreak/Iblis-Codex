@@ -256,7 +256,6 @@ struct Auxiliary;
 
 struct Allocation;
 
-struct UnitPrefix;
 
 
 
@@ -274,9 +273,7 @@ extern unsigned long gdwTickCount_007A048C; // 0x007A048C
 
 extern unsigned int gnTickCounter_007A0498; // 0x007A0498
 
-struct UnitPrefix { unsigned int prefix0; unsigned int prefix4; unsigned int prefix8; unsigned int identifier; };
 
-typedef char check_UnitPrefix_identifier[OFFSET(UnitPrefix,identifier)==12?1:-1];
 
 
 
