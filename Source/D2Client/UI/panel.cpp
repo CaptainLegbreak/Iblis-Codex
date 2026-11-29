@@ -849,7 +849,7 @@ void __stdcall INV_DrawWarningIcon(int nFrame)
         }
         nY += 0x1E;
     }
-    sub_004F6480(&tContext, nX, nY, -1, 5, 0);
+    TEXTURE_CelDraw(&tContext, nX, nY, -1, 5, 0);
 }
 
 // 0x00498D50
