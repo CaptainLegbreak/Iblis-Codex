@@ -24,16 +24,12 @@ struct D2RosterCorpseStrc;
 extern D2RosterPetStrc* gpRosterPets; // 0x007BB5BC
 
 
-
-
 D2StoredUnitRecordStrc* __stdcall GFX_SortRosterByName(D2StoredUnitRecordStrc* pList); // 0x004795F0
 
 extern "C" const char gszEmptyAssertText; // 0x006CC837
 
 
-
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
-
 
 
 void __fastcall MSG_SendPartyCommand(int nCommand, int nUnitId); // 0x00478780
@@ -41,11 +37,9 @@ void __fastcall MSG_SendPartyCommand(int nCommand, int nUnitId); // 0x00478780
 void __cdecl ROSTER_RebuildRosterOrder(); // 0x00479AB0
 
 
-
 struct D2PlayerDataStrc;
 
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
-
 
 
 void __fastcall MSG_SendPvpCommand(int nCommand, int nUnitId, int bSet); // 0x00478740
@@ -59,9 +53,6 @@ void __cdecl ROSTER_FreeRosterGroups(); // 0x004797C0
 void __cdecl ROSTER_SortGroupMembers(); // 0x004799C0
 
 void __cdecl ROSTER_JoinRosterGroups(); // 0x00479A00
-
-
-
 
 
 static D2StoredUnitRecordStrc* gpStoredUnits; // 0x007BB5C0
@@ -83,17 +74,7 @@ void __cdecl ROSTER_BuildRosterGroups();                                        
 D2StoredUnitRecordStrc* __cdecl ROSTER_LeaveParty();                                                  // 0x00479F60
 
 
-
-struct D2SoundObjStrc_00515A30
-{
-    char unk0x00[0x40];
-    int nValue40;
-    int nValue44;
-};
-
 typedef char check_ptr_width[(sizeof(void*) == 4) ? 1 : -1];
-
-typedef char check_size_sound[(sizeof(D2SoundObjStrc_00515A30) == 0x48) ? 1 : -1];
 
 #pragma intrinsic(memset)
 
@@ -119,31 +100,13 @@ void __fastcall PLAYERLIST_FreeRosterInfoList(D2RosterInfoStrc** pList);        
 unsigned short __fastcall CUNIT_GetPlayerPartyId(D2UnitStrc* pUnit);                           // 0x00465400
 
 
-
-
 static void ROSTER_ToggleRelationFlag(D2StoredUnitRecordStrc* pEntry, unsigned short nFlag); // 0x00479D30
-
-
-
-
-
-
-
 
 
 char* __fastcall ROSTER_GetNameEx(int nUnitId); // 0x0047A1F0
 
 
-
-
-
-
-
-
-
-
 int __fastcall ROSTER_IsSameParty(int nUnitId1, int nUnitId2); // 0x0047A520
-
 
 
 static void ROSTER_MoveGroupMembers(D2RosterGroupStrc* pGroup); // 0x00479800
@@ -166,12 +129,6 @@ static void __stdcall ROSTER_FillRosterUnit(int nUnitId, int nClassId, unsigned 
 static D2StoredUnitRecordStrc* ROSTER_SortRosterByKills(D2StoredUnitRecordStrc* pList); // 0x004796D0
 
 void __cdecl ROSTER_SortMainListByKills(); // 0x00479740
-
-
-
-
-
-
 
 
 // 0x004792C0
@@ -1391,12 +1348,6 @@ int __fastcall ROSTER_GetOtherPartyLife(int nUnitId)
         return pRec->dwPartyLife;
     return 0;
 }
-
-// build: symbol @D2SOUND_SetSoundNoLoop@* 0x00515A30
-extern "C" void __fastcall D2SOUND_SetSoundNoLoop(D2SoundObjStrc_00515A30* pSound, int nValue); // 0x00515A30
-
-// build: symbol @D2SOUND_SetSoundLoopStart@* 0x00515A60
-extern "C" void __fastcall D2SOUND_SetSoundLoopStart(D2SoundObjStrc_00515A30* pSound, int nValue); // 0x00515A60
 
 
 #include "gen/data/Source/D2Client/GAME/Roster.inc"
