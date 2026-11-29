@@ -231,7 +231,7 @@ void __fastcall D3DSMACK_PlaySmacker(D2SmackRecordStrc* video)
                     if (!ghDDrawWindow_007C9140)
                         return;
                     SmackDoFrame(smack);
-                    sub_006B9F00_PresentFrame();
+                    D3DSMACK_UploadSmackFrameBuffer();
                     if (smack->nFrameNum == smack->nFrames)
                         D3DSMACK_CloseSmacker(video);
                     else

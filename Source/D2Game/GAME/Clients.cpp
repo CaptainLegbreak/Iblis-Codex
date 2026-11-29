@@ -127,7 +127,7 @@ struct D2ClientUnitUpdateSortStrc
     int nNextIndex;
 };
 
-D2ActiveRoomStrc* __fastcall SUNIT_GetRoom(D2GameStrc* pGame, D2UnitStrc* pUnit); // 0x005545C0
+D2ActiveRoomStrc* __fastcall SUNIT_GetValidNextRoom(D2GameStrc* pGame, D2UnitStrc* pUnit); // 0x005545C0
 
 
 void __fastcall PLAYER_PlaceCorpse(D2GameStrc* pGame, D2ActiveRoomStrc* pRoom, int nPlayerGUID, D2CoordStrc* pCoord); // 0x005352C0
@@ -446,7 +446,7 @@ enum
 
 extern "C" const char szSUnitProxyCppFile[];                                                                // 0x006E0A30
 
-void* __fastcall sub_0040B430(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0);   // 0x0040B430
+void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
 
 
 
@@ -994,7 +994,7 @@ void __fastcall CLIENTS_SendUnitIfOutsideAdjacentRooms(D2ClientStrc* pClient, D2
     D2GameStrc* pGame = pClient->pGame;
     if (pUnit == CLIENTS_GetPlayerFromClient(pClient, 0))
         return;
-    D2ActiveRoomStrc* pUnitRoom = SUNIT_GetRoom(pGame, pUnit);
+    D2ActiveRoomStrc* pUnitRoom = SUNIT_GetValidNextRoom(pGame, pUnit);
     if (!pUnitRoom)
         return;
     D2ActiveRoomStrc* pClientRoom = pClient->hRoom;
@@ -1459,7 +1459,7 @@ int __fastcall CLIENTS_AttachSaveFile(int nClientId, const void* pSaveData, int 
         void* pDestination = 0;
         if (!ptClient->nSaveHeaderSize)
         {
-            ptClient->pSaveHeader = (D2SaveHeaderStrc*)sub_0040B430(ptClient->pGame->pMemoryPool, nTotalSize, ".\\GAME\\Clients.cpp", 2858, 0);
+            ptClient->pSaveHeader = (D2SaveHeaderStrc*)FOG_AllocPool(ptClient->pGame->pMemoryPool, nTotalSize, ".\\GAME\\Clients.cpp", 2858, 0);
             pDestination = ptClient->pSaveHeader;
         }
         else
@@ -1865,7 +1865,7 @@ void __fastcall CLIENTS_CopySaveDataToClient(D2ClientStrc* ptClient, const void*
             FOG_FreeServerMemory(ptClient->pGame->pMemoryPool, ptClient->pSaveHeader, ".\\GAME\\Clients.cpp", 2926, 0);
         }
 
-        ptClient->pSaveHeader = (D2SaveHeaderStrc*)sub_0040B430(ptClient->pGame->pMemoryPool, nSize, ".\\GAME\\Clients.cpp", 2928, 0);
+        ptClient->pSaveHeader = (D2SaveHeaderStrc*)FOG_AllocPool(ptClient->pGame->pMemoryPool, nSize, ".\\GAME\\Clients.cpp", 2928, 0);
         ptClient->nSaveHeaderSize = nSize;
     }
 
