@@ -13,7 +13,7 @@
 
 #pragma function(memset)
 
-#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
+#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
 class D2DialogWidget;
 
@@ -368,7 +368,7 @@ static void __stdcall DIALOG_LButtonDownMsg(SMSGHANDLER_PARAMS* pMsg)
                 SMsgBreakHandlerChain(pMsg);
                 return;
             }
-            FOG_DisplayHalt("", sub_00408090(), 0x1AA);
+            FOG_DisplayHalt("", FOG_GetReturnAddress(), 0x1AA);
             exit(-1);
         }
     }
@@ -855,7 +855,7 @@ void __fastcall DIALOG_DestroyDialog(void* pRes)
     }
     else
     {
-        FOG_DisplayHalt("", sub_00408090(), 0x436);
+        FOG_DisplayHalt("", FOG_GetReturnAddress(), 0x436);
         exit(-1);
     }
 }

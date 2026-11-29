@@ -34,7 +34,7 @@
 #include "D2WinApi2.h"
 #include "D2ClientView.h"
 
-#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
+#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
 struct D2StaticPathStrc;
 
@@ -243,7 +243,7 @@ static int gnBaseGuard; // 0x007B9574
 
 static void VIEW_DrawSummitBackdrop(D2UnitStrc* pPlayer); // 0x00476460
 
-#define SYN_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
+#define SYN_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
 int gdwLightTick;        // 0x007B9530
 

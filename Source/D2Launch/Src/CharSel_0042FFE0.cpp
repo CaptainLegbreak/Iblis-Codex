@@ -30,7 +30,7 @@ extern int gfConnectCancelled;                                                  
 extern D2CharSelCacheStrc* gpCharSelCache;                                                         // 0x00779DE8
 extern D2WinControlStrc* gpControl_0077BD90;                                                                       // 0x0077BD90
 extern D2WinControlStrc* gpWaitText_0077BD9C;                                                               // 0x0077BD9C
-#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt(&gszEmptyAssertText, sub_00408090(), line); exit(-1); }
+#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt(&gszEmptyAssertText, FOG_GetReturnAddress(), line); exit(-1); }
 struct Unicode;
 struct D2WinTextBoxStrc;
 struct D2WinTimerStrc;

@@ -204,7 +204,7 @@
   ["0x00408060", 1, "verified", "?sub_00408060_Empty@@YAXXZ"],
   ["0x00408070", 1, "verified", "?sub_00408070_Empty@@YAXXZ"],
   ["0x00408080", 1, "verified", "?sub_00408080_Empty@@YAXXZ"],
-  ["0x00408090", 4, "verified", "_sub_00408090"],
+  ["0x00408090", 4, "verified", "_FOG_GetReturnAddress"],
   ["0x004080A0", 3, "verified", "sub_004080A0"],
   ["0x004080B0", 237, "verified", "?ERRORMANAGER_DebugPrintV@@YGXIPBDPAD@Z"],
   ["0x004081A0", 113, "verified", "ERRORMANAGER_DebugPrintf"],

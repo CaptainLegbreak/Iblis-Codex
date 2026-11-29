@@ -37,7 +37,7 @@
 
 #pragma function(memset)
 
-#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
+#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
 #define UNIT_PLAYER 0
 
@@ -2333,7 +2333,7 @@ static int __stdcall PLRSAVE_ReadLegacyMerc(D2GameStrc* pGame, D2UnitStrc* pPlay
                 D2HirelingTxt* pMercStats = DATATBLS_GetHirelingTxtRecordFromIdAndLevel(pGame->bExpansion, pMercSave->wHirelingId, nLevel);
                 if (!pMercStats)
                 {
-                    FOG_DisplayHalt("", sub_00408090(), 0x1660);
+                    FOG_DisplayHalt("", FOG_GetReturnAddress(), 0x1660);
                     exit(-1);
                 }
                 const int nNextLevel = nLevel + 1;

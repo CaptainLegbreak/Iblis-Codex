@@ -333,7 +333,7 @@ int __stdcall ITEMS_HasUsedCharges(D2UnitStrc* pItem, int* pHasChargedSkills); /
 
 int __stdcall ITEMS_IsRepairable(D2UnitStrc* pItem); // 0x0062E660
 
-#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
+#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
 #include "D2NpcTxt.h"
 
@@ -3374,7 +3374,7 @@ static int __stdcall ITEMS_DecodeItemBitstreamCompact(D2UnitStrc* pItem, D2BitBu
             D2ItemStatCostTxt* pRecord = DATATBLS_GetItemStatCostTxtRecord(356);
             if (!pRecord)
             {
-                FOG_DisplayHalt("", sub_00408090(), 0x1607);
+                FOG_DisplayHalt("", FOG_GetReturnAddress(), 0x1607);
                 exit(-1);
             }
             const int nValue = ITEMS_ReadQuestItemDifficultyForceInl(pBuffer, pRecord);

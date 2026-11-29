@@ -46,8 +46,8 @@ extern unsigned int gdwBitMasks_006CE268[]; // 0x006CE268
 extern const char gszEmptyString[]; // 0x006CC837
 
 // build: symbol ?FOG_DisplayHalt@* 0x00408A60
-#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
-#define LRU_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
+#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
+#define LRU_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 #define RELEASE(p) if (p) { p->lpVtbl->Release(p); p = 0; }
 
 struct D2RectStrc

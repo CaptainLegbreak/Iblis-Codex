@@ -543,20 +543,20 @@ int __fastcall DRLGROOM_GetWarpDestinationLevel(D2DrlgRoomStrc* pDrlgRoom, int n
     D2ActiveRoomStrc* pRoom = DRLGWARP_GetDestinationRoom(pDrlgRoom, nSourceLevel, &nDestinationLevel, &pLvlWarpTxtRecord);
     if (!pRoom)
     {
-        FOG_DisplayHalt("", sub_00408090(), 604);
+        FOG_DisplayHalt("", FOG_GetReturnAddress(), 604);
         exit(-1);
     }
 
     pDrlgRoom = DUNGEON_GetRoomExFromRoom(pRoom);
     if (!pDrlgRoom)
     {
-        FOG_DisplayHalt("", sub_00408090(), 606);
+        FOG_DisplayHalt("", FOG_GetReturnAddress(), 606);
         exit(-1);
     }
 
     if (!pDrlgRoom->ptDrlgLevel)
     {
-        FOG_DisplayHalt("", sub_00408090(), 607);
+        FOG_DisplayHalt("", FOG_GetReturnAddress(), 607);
         exit(-1);
     }
 
@@ -568,7 +568,7 @@ int __fastcall DRLGROOM_GetLevelIdFromPopulatedRoom(D2DrlgRoomStrc* pDrlgRoom)
 {
     if (!pDrlgRoom)
     {
-        FOG_DisplayHalt("", sub_00408090(), 619);
+        FOG_DisplayHalt("", FOG_GetReturnAddress(), 619);
         exit(-1);
     }
 
@@ -720,7 +720,7 @@ static void __stdcall DRLGROOM_AddNearRoom(D2PoolSystemStrc* pMemPool, D2DrlgRoo
     pDrlgRoom1->ppRoomsNear = (D2DrlgRoomStrc**)FOG_ReallocPool(pMemPool, pDrlgRoom1->ppRoomsNear, sizeof(D2DrlgRoomStrc*) * pDrlgRoom1->nRoomsNear, ".\\DRLG\\DrlgRoom.cpp", 788, 0);
     if (!pDrlgRoom1->ppRoomsNear)
     {
-        FOG_DisplayHalt("", sub_00408090(), 789);
+        FOG_DisplayHalt("", FOG_GetReturnAddress(), 789);
         exit(-1);
     }
 
@@ -769,7 +769,7 @@ static void __stdcall DRLGROOM_LinkRoomToWarpDestination(D2PoolSystemStrc* pMemP
 {
     if (!pDrlgRoom || nWarpId >= 8)
     {
-        FOG_DisplayHalt("", sub_00408090(), 848);
+        FOG_DisplayHalt("", FOG_GetReturnAddress(), 848);
         exit(-1);
     }
 
@@ -945,7 +945,7 @@ int __fastcall DRLGROOM_HasWaypoint(D2DrlgRoomStrc* ptRoom)
 {
     if (!ptRoom)
     {
-        FOG_DisplayHalt("", sub_00408090(), 630);
+        FOG_DisplayHalt("", FOG_GetReturnAddress(), 630);
         exit(-1);
     }
 
@@ -1061,7 +1061,7 @@ int* __fastcall DRLGROOM_GetVisArrayFromLevelId(D2DrlgStrc* pDrlg, int nLevelId)
     {
         if (!pDrlgWarp->nLevel)
         {
-            FOG_DisplayHalt("", sub_00408090(), 1040);
+            FOG_DisplayHalt("", FOG_GetReturnAddress(), 1040);
             exit(-1);
         }
 
@@ -1085,19 +1085,19 @@ D2DrlgStrc* __fastcall DRLGROOM_GetDrlgFromRoomEx(D2DrlgRoomStrc* pRoom)
 {
     if (!pRoom)
     {
-        FOG_DisplayHalt("", sub_00408090(), 1067);
+        FOG_DisplayHalt("", FOG_GetReturnAddress(), 1067);
         exit(-1);
     }
 
     if (!pRoom->ptDrlgLevel)
     {
-        FOG_DisplayHalt("", sub_00408090(), 1068);
+        FOG_DisplayHalt("", FOG_GetReturnAddress(), 1068);
         exit(-1);
     }
 
     if (!pRoom->ptDrlgLevel->pDrlg)
     {
-        FOG_DisplayHalt("", sub_00408090(), 1069);
+        FOG_DisplayHalt("", FOG_GetReturnAddress(), 1069);
         exit(-1);
     }
 

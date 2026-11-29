@@ -24,9 +24,9 @@
 #include <D2UnitData.h>
 #include "D2CommonApi2.h"
 
-#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
+#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
-#define CHECK(c,line) if(!(c)) { FOG_DisplayHalt("",sub_00408090(),line); exit(-1); }
+#define CHECK(c,line) if(!(c)) { FOG_DisplayHalt("",FOG_GetReturnAddress(),line); exit(-1); }
 
 struct D2StaticPathStrc;
 
@@ -2668,7 +2668,7 @@ static __forceinline int NPC_FindIndex_Inline(D2UnitStrc* pNpc)
 // 0x004B4830
 void __cdecl NPCMENU_BuildNpcMenu()
 {
-    if(gtNpcMenu.pMainMenuDialog){FOG_DisplayHalt("",sub_00408090(),0xC74);exit(-1);}
+    if(gtNpcMenu.pMainMenuDialog){FOG_DisplayHalt("",FOG_GetReturnAddress(),0xC74);exit(-1);}
     if(!NPC_GetInteractUnit_Inline())
     {
         gtNpcMenu.nMenuState=0;
@@ -3069,7 +3069,7 @@ void __cdecl NPCMENU_OnTransactionResult()
  ROSTER_SetCtrlState(gtNpcMenu.pSubMenuDialog,1);
  DIALOG_AddTextLine(gtNpcMenu.pSubMenuDialog,D2LANG_GetStringFromTblIndex(text),0x15,0,1,1,0,0);
  DIALOG_AddTextLine(gtNpcMenu.pSubMenuDialog,D2LANG_GetStringFromTblIndex(0xd4b),0xf,0,0,1,NPCMENU_NpcMenuReturn,1);
- } else { FOG_DisplayHalt("",sub_00408090(),0x13ad);exit(-1); }
+ } else { FOG_DisplayHalt("",FOG_GetReturnAddress(),0x13ad);exit(-1); }
 }
 
 static __forceinline void sub_004B5640_RefreshNpcMenu()

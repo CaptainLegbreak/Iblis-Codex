@@ -5,7 +5,7 @@
 // build: symbol _gaszLanguageNames 0x00748A58
 #pragma function(memset)
 
-#define ARENA_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
+#define ARENA_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
 struct D2TxtLinkStrc;
 struct D2BinFieldStrc;

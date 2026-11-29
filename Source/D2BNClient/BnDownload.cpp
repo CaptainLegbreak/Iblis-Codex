@@ -24,7 +24,7 @@
 
 static int BNDOWNLOAD_CheckStringBlock(const char* pBuffer, unsigned int nPos, unsigned int nCount, unsigned int nSize); // 0x00520A80
 
-#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
+#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
 struct D2CriticalSectionStrc;
 
@@ -395,7 +395,7 @@ extern "C" int __cdecl rand(); // 0x00687461
 
 extern "C" void __cdecl srand(unsigned int nSeed); // 0x00687454
 
-#define CHECK(p,line) if(!(p)){FOG_DisplayHalt("",sub_00408090(),line);exit(-1);}
+#define CHECK(p,line) if(!(p)){FOG_DisplayHalt("",FOG_GetReturnAddress(),line);exit(-1);}
 
 struct D2BigPowModStrc;
 

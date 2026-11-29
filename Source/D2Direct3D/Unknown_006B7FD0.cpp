@@ -96,7 +96,7 @@ void __cdecl sub_00681E09_Exit(int); // 0x00681E09
 void __fastcall sub_006B9780_SetColor(D2TLVertexStrc*,unsigned int,unsigned char); // 0x006B9780
 void __fastcall D3DFLOORCACHE_BindTileTexture(D2TileBlockStrc*); // 0x006BBA00
 #define D3D_VERTEX_IN_RECT(v, r) ((v).fX >= (r).nLeft && (v).fX < (r).nRight && (v).fY >= (r).nTop && (v).fY < (r).nBottom)
-#define D2ASSERT(c,l) if(!(c)) { FOG_DisplayHalt("",sub_00408090(),l); sub_00681E09_Exit(-1); }
+#define D2ASSERT(c,l) if(!(c)) { FOG_DisplayHalt("",FOG_GetReturnAddress(),l); sub_00681E09_Exit(-1); }
 static int __stdcall D3D_DrawTransparentWallTile(D2TileStrc* pTile, unsigned char nAlpha, int nPosX, int nPosY, unsigned int* pLight, int nScreenPanels); // 0x006B8DF0
 
 extern unsigned char gabMultiplyTable[][256]; // 0x00971740

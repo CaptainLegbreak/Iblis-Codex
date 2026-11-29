@@ -29,7 +29,7 @@
 
 #define MONSTATSFLAGINDEX_BOSS 6
 
-#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
+#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
 #define UNITFLAG_INITSEEDSET 0x00000010
 
@@ -1022,7 +1022,7 @@ static int __stdcall ITEMMODE_UpdateBookScrollSkillQuantity(int bAddQuantity, D2
                 }
                 else
                 {
-                    FOG_DisplayHalt("", sub_00408090(), 0x230);
+                    FOG_DisplayHalt("", FOG_GetReturnAddress(), 0x230);
                     exit(-1);
                 }
             }
@@ -2963,7 +2963,7 @@ static void __stdcall ITEMMODE_DecrementBookScrollSkillQuantity(D2UnitStrc* pUni
     }
     else
     {
-        FOG_DisplayHalt("", sub_00408090(), 0xFC4);
+        FOG_DisplayHalt("", FOG_GetReturnAddress(), 0xFC4);
         exit(-1);
     }
 }
@@ -3600,7 +3600,7 @@ int __fastcall ITEMMODE_AddScrollToBook(D2GameStrc* ptGame, D2UnitStrc* hUnit, i
         return 1;
     }
 
-    FOG_DisplayHalt("", sub_00408090(), 0x149C);
+    FOG_DisplayHalt("", FOG_GetReturnAddress(), 0x149C);
     exit(-1);
 }
 

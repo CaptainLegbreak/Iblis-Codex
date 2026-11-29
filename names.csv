@@ -198,7 +198,7 @@ address,name,source,alias
 0x00408060,sub_00408060_Empty,placeholder,
 0x00408070,sub_00408070_Empty,placeholder,
 0x00408080,sub_00408080_Empty,placeholder,
-0x00408090,sub_00408090,placeholder,
+0x00408090,FOG_GetReturnAddress,inferred,
 0x004080A0,sub_004080A0,placeholder,
 0x004080B0,ERRORMANAGER_DebugPrintV,inferred,
 0x004081A0,ERRORMANAGER_DebugPrintf,inferred,

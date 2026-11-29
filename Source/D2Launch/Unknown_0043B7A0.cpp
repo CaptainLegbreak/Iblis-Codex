@@ -41,7 +41,7 @@ int __stdcall D2Win_RunMessageLoop(D2LaunchCallback pfnCallback);               
 D2ComInterfaceStrc* __cdecl sub_00518C00();                                                           // 0x00518C00
 
 
-#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
+#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
 
 

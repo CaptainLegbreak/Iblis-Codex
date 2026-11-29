@@ -40,7 +40,7 @@ inline void* __cdecl operator new(unsigned int nSize, void* pWhere) throw()
 
 #pragma intrinsic(_ReadWriteBarrier)
 
-#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
+#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
 #define MAX_MSG_SIZE 516
 
@@ -1212,7 +1212,7 @@ void __fastcall GAME_SynchronizePlayerWithClients(D2GameStrc* pGame, D2ClientStr
     D2UnitStrc* hNewUnit = CLIENTS_GetPlayerFromClient(pClient, 0);
     if (!hNewUnit)
     {
-        FOG_DisplayHalt("", sub_00408090(), 0x5A1);
+        FOG_DisplayHalt("", FOG_GetReturnAddress(), 0x5A1);
         exit(-1);
     }
     for (D2ClientStrc* pOtherClient = pGame->pClientList; pOtherClient; pOtherClient = pOtherClient->pNext)

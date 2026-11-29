@@ -3526,7 +3526,7 @@
     {
      "va": "0x00408090",
      "length": 4,
-     "name": "_sub_00408090"
+     "name": "_FOG_GetReturnAddress"
     }
    ],
    "flags": [

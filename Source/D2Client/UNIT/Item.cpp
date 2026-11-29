@@ -22,7 +22,7 @@
 #include "D2CommonApi2.h"
 #include "D2CommonApi3.h"
 
-#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt(&gszEmptyAssertText, sub_00408090(), line); exit(-1); }
+#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt(&gszEmptyAssertText, FOG_GetReturnAddress(), line); exit(-1); }
 
 #define ITEMQUAL_SET 5
 
@@ -310,7 +310,7 @@ void __fastcall sub_004B2A60_FinishPendingAction(int nUnitId); // 0x004B2A60
 
 #define D2_MIN(a, b) ((a) < (b) ? (a) : (b))
 
-#define D2_ASSERT_LINE(expr, line) if (!(expr)) { FOG_DisplayHalt(&gszEmptyAssertText, sub_00408090(), line); exit(-1); }
+#define D2_ASSERT_LINE(expr, line) if (!(expr)) { FOG_DisplayHalt(&gszEmptyAssertText, FOG_GetReturnAddress(), line); exit(-1); }
 
 static void __stdcall ITEM_ApplyItemStats(D2UnitStrc* pItem, D2UnitStrc* pUnit, int bForce); // 0x004C0D20
 

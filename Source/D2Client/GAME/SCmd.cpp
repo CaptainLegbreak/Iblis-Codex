@@ -36,7 +36,7 @@
 
 struct D2ActiveRoomStrc;
 
-#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
+#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
 #define SKILLSFLAGINDEX_PROGRESSIVE 2
 
@@ -1141,7 +1141,7 @@ int __cdecl SCMD_GetPlayerActNo()
     D2ActiveRoomStrc* pRoom = CUNIT_GetPlayerRoom();
     if (pRoom)
         return DRLG_GetActNoFromLevelId(DUNGEON_GetLevelIdFromRoom(pRoom));
-    FOG_DisplayHalt("", sub_00408090(), 0x527);
+    FOG_DisplayHalt("", FOG_GetReturnAddress(), 0x527);
     exit(-1);
 }
 
@@ -1151,7 +1151,7 @@ int __fastcall SCMD_GetUnitActNo(D2UnitStrc* pUnit)
     D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pUnit);
     if (pRoom)
         return DRLG_GetActNoFromLevelId(DUNGEON_GetLevelIdFromRoom(pRoom));
-    FOG_DisplayHalt("", sub_00408090(), 0x538);
+    FOG_DisplayHalt("", FOG_GetReturnAddress(), 0x538);
     exit(-1);
 }
 
@@ -1176,7 +1176,7 @@ void __fastcall SCMD_HandleLoadComplete(void* pPacket)
     }
     else
     {
-        FOG_DisplayHalt("", sub_00408090(), 0x527);
+        FOG_DisplayHalt("", FOG_GetReturnAddress(), 0x527);
         exit(-1);
     }
 }
@@ -1212,7 +1212,7 @@ void __fastcall SCMD_HandleSetClientInSight(D2GSPacketSrv07* pPacket)
     unsigned short nY = pPacket->nY;
     if (!gpDrlgAct_007A0634)
     {
-        FOG_DisplayHalt("", sub_00408090(), 0x58A);
+        FOG_DisplayHalt("", FOG_GetReturnAddress(), 0x58A);
         exit(-1);
     }
     D2UnitStrc* pPlayer = CUNIT_GetPlayerUnit();
@@ -1227,7 +1227,7 @@ void __fastcall SCMD_HandleUnsetClientInSight(D2GSPacketSrv08* pPacket)
     unsigned short nY = pPacket->nY;
     if (!gpDrlgAct_007A0634)
     {
-        FOG_DisplayHalt("", sub_00408090(), 0x59E);
+        FOG_DisplayHalt("", FOG_GetReturnAddress(), 0x59E);
         exit(-1);
     }
     D2UnitStrc* pPlayer = CUNIT_GetPlayerUnit();
@@ -2800,7 +2800,7 @@ void __fastcall SCMD_HandleItemActionWorld(const D2GSPacketSrv9C* pPacket)
     case 0x15:
     case 0x16:
     case 0x17:
-        FOG_DisplayHalt("", sub_00408090(), 0xF6D);
+        FOG_DisplayHalt("", FOG_GetReturnAddress(), 0xF6D);
         exit(-1);
     case 0:
         ITEM_HandleAddToGround(pCopy);
@@ -2862,7 +2862,7 @@ void __fastcall SCMD_HandleItemActionOwned(const D2GSPacketSrv9D* pPacket)
     case 0xF:
     case 0x10:
     case 0x12:
-        FOG_DisplayHalt("", sub_00408090(), 0xFB7);
+        FOG_DisplayHalt("", FOG_GetReturnAddress(), 0xFB7);
         exit(-1);
     case 5:
         ITEM_HandleItemFromStorage(pCopy);

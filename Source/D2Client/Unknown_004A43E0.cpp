@@ -203,7 +203,7 @@ extern D2TextBoxStrc* gpTextBox; // 0x007BF0A4
 
 
 
-#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
+#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
 struct D2RectStrc;
 
