@@ -150,7 +150,7 @@ struct D2DDrawSurfaceStrc
 
 struct D2DDSurfaceVtbl
 {
-    void* QueryInterface; // 0x00
+    long (__stdcall* QueryInterface)(D2DDSurfaceStrc* pThis, const void* pIid, void** ppOut); // 0x00
     void* AddRef; // 0x04
     unsigned long (__stdcall* Release)(D2DDSurfaceStrc* pThis); // 0x08
     void* AddAttachedSurface; // 0x0C
