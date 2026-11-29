@@ -13,24 +13,7 @@
 // build: symbol _gaszLanguageNames 0x00749C00
 
 struct D2PoolSystemStrc;
-struct D2DrlgOutdoorTileCtxStrc
-{
-    struct D2DrlgRoomStrc* pRoom;
-    D2DrlgGridStrc* pGrid00;
-    int unk0x08;
-    int unk0x0C;
-    int unk0x10;
-    D2DrlgGridStrc* pGrid14;
-    int unk0x18;
-    int unk0x1C;
-    int unk0x20;
-    D2DrlgGridStrc* pGrid28;
-    int n28;
-    int n2C;
-    int n30;
-    int n34;
-    int n38;
-};
+#include "D2DrlgOutdoor.h"
 
 void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0);    // 0x0040B430
 
@@ -52,7 +35,7 @@ extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);
 
 void __fastcall DRLG_OUTDOORS_GenerateDirtPath(D2DrlgLevelStrc* pLevel, D2DrlgRoomStrc* pRoom);                                // 0x00680C80
 
-void __fastcall DRLGTILESUB_SubstWaypointShrine(D2DrlgOutdoorTileCtxStrc* pCtx);                                                // 0x006707A0
+void __fastcall DRLGTILESUB_SubstWaypointShrine(D2UnkOutdoorStrc2* pOutdoor);                                                // 0x006707A0
 
 
 
@@ -92,34 +75,34 @@ void __fastcall DRLGOUTROOM_InitOutdoorRoomGrids(D2DrlgRoomStrc* pRoom)
 
     DRLGROOMTILE_AllocTileGrid(pRoom);
 
-    D2DrlgOutdoorTileCtxStrc tCtx;
+    D2UnkOutdoorStrc2 tCtx;
     memset(&tCtx, 0, sizeof(tCtx));
-    tCtx.pRoom = pRoom;
-    tCtx.pGrid00 = &pOutdoor->pTileTypeGrid;
-    tCtx.pGrid14 = &pOutdoor->tGrid14;
-    tCtx.pGrid28 = &pOutdoor->tGrid28;
-    tCtx.n28 = 0;
-    tCtx.n2C = 1;
+    tCtx.pDrlgRoom = pRoom;
+    tCtx.pOutdoorRooms[0] = pOutdoor;
+    tCtx.pWallsGrids[0] = &pOutdoor->tGrid14;
+    tCtx.pFloorGrid = &pOutdoor->tGrid28;
+    tCtx.field_28 = 0;
+    tCtx.nLayers = 1;
 
     if (nSubType1)
     {
-        tCtx.n30 = pLevelDef->dwSubWaypoint;
-        tCtx.n34 = 0;
-        tCtx.n38 = nSubType1;
+        tCtx.nSubWaypoint_Shrine = pLevelDef->dwSubWaypoint;
+        tCtx.nSubTheme = 0;
+        tCtx.nSubThemePicked = nSubType1;
         DRLGTILESUB_SubstWaypointShrine(&tCtx);
     }
 
     if (nSubType2)
     {
-        tCtx.n30 = pLevelDef->dwSubShrine;
-        tCtx.n34 = 0;
-        tCtx.n38 = nSubType2;
+        tCtx.nSubWaypoint_Shrine = pLevelDef->dwSubShrine;
+        tCtx.nSubTheme = 0;
+        tCtx.nSubThemePicked = nSubType2;
         DRLGTILESUB_SubstWaypointShrine(&tCtx);
     }
 
-    tCtx.n30 = pOutdoor->nTileInfo64;
-    tCtx.n34 = pOutdoor->nTileInfo68;
-    tCtx.n38 = pOutdoor->nTileInfo6C;
+    tCtx.nSubWaypoint_Shrine = pOutdoor->nTileInfo64;
+    tCtx.nSubTheme = pOutdoor->nTileInfo68;
+    tCtx.nSubThemePicked = pOutdoor->nTileInfo6C;
     DRLGTILESUB_SubstWaypointShrine(&tCtx);
 
     switch (pLevel->nLevelType)
