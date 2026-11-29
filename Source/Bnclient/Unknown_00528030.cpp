@@ -4,7 +4,7 @@
 unsigned char* __fastcall SHA_Interleave(unsigned char* pDest, const unsigned char* pData, unsigned int nSize); // 0x0052A120
 
 // 0x00528030
-void D2BigPowModStrc::sub_00528030_HashToUInt(void* const& hBig, unsigned int* pValue)
+void D2BigPowModStrc::sub_00528030_HashToUInt(D2StormBigStrc* const& hBig, unsigned int* pValue)
 {
     unsigned char abBuffer[0x20];
     D2SrpSha1ContextStrc tContext;
@@ -36,20 +36,20 @@ int D2BigPairStrc::sub_00528760_ComputeLoginProof(D2BigLoginRecordStrc* pRecord,
 {
     unsigned char abKey[0x20];
 // build: symbol ?BIGNUM_FromBinary@* 0x0052A270
-    void* hPublic = BIGNUM_FromBinary(pServerPublic, 0x20);
-    void* hPublicRef = hPublic;
+    D2StormBigStrc* hPublic = BIGNUM_FromBinary(pServerPublic, 0x20);
+    D2StormBigStrc* hPublicRef = hPublic;
 // build: symbol ?BIGNUM_CompareUnsigned@* 0x0052A2F0
     if (BIGNUM_CompareUnsigned(hPublic, 0) != 1)
     {
         GAME_DeleteBigNum(hPublic);
         return 0;
     }
-    void* hExp;
+    D2StormBigStrc* hExp;
     pState->sub_00527F40_ComputePrivateKey(pSalt, pRecord->szName, pRecord->szPassword, &hExp);
 // build: symbol ?BIGNUM_FromUnsigned@* 0x0052A240
-    void* hKey = BIGNUM_FromUnsigned(0);
-    void* hKeyRef = hKey;
-    void* hSecret = BIGNUM_FromBinary(pRecord->abPrivate, 0x20);
+    D2StormBigStrc* hKey = BIGNUM_FromUnsigned(0);
+    D2StormBigStrc* hKeyRef = hKey;
+    D2StormBigStrc* hSecret = BIGNUM_FromBinary(pRecord->abPrivate, 0x20);
     const int nResult = pState->sub_005280C0_ComputeSessionKey(hSecret, hPublicRef, hExp, hKeyRef);
     GAME_DeleteBigNum(hSecret);
     GAME_DeleteBigNum(hPublicRef);

@@ -10,6 +10,7 @@ struct D2BnHashCtxStrc;
 struct D2IdeaKeyScheduleStrc;
 struct D2BigPowModStrc;
 struct D2IdeaUserKeyStrc;
+struct D2StormBigStrc;
 
 struct D2SrpDigestStrc
 {
@@ -52,8 +53,8 @@ struct D2IdeaKeyScheduleStrc
 struct D2BigPowModStrc
 {
     int bValid; // 0x00
-    void* hBase; // 0x04
-    void* hModulus; // 0x08
+    D2StormBigStrc* hBase; // 0x04
+    D2StormBigStrc* hModulus; // 0x08
     D2SrpDigestStrc tDigest; // 0x0C
     D2SrpDigestStrc tSavedDigest; // 0x20
     union
@@ -69,11 +70,11 @@ struct D2BigPowModStrc
     D2BigPowModStrc(); // 0x00527DC0
     static void operator delete(void* pMemory);
     void sub_00527DD0_InitRandom(unsigned int nSeed); // 0x00527DD0
-    void sub_00527F40_ComputePrivateKey(const unsigned char* pSalt, const char* szName, const char* szPassword, void** phResult); // 0x00527F40
-    void sub_00528010_PowMod(void* const& hExp, void* const& hResult); // 0x00528010
-    void sub_00528030_HashToUInt(void* const& hBig, unsigned int* pValue); // 0x00528030
-    int sub_005280C0_ComputeSessionKey(void* const& hSecret, void* const& hPublic, void* const& hExp, void* const& hKey); // 0x005280C0
-    int ComputeServerKey(void* const& hClientPublic, void* const& hServerPublic, void* const& hSecret, void* const& hVerifier, void* const& hKey); // 0x005281D0
+    void sub_00527F40_ComputePrivateKey(const unsigned char* pSalt, const char* szName, const char* szPassword, D2StormBigStrc** phResult); // 0x00527F40
+    void sub_00528010_PowMod(D2StormBigStrc* const& hExp, D2StormBigStrc* const& hResult); // 0x00528010
+    void sub_00528030_HashToUInt(D2StormBigStrc* const& hBig, unsigned int* pValue); // 0x00528030
+    int sub_005280C0_ComputeSessionKey(D2StormBigStrc* const& hSecret, D2StormBigStrc* const& hPublic, D2StormBigStrc* const& hExp, D2StormBigStrc* const& hKey); // 0x005280C0
+    int ComputeServerKey(D2StormBigStrc* const& hClientPublic, D2StormBigStrc* const& hServerPublic, D2StormBigStrc* const& hSecret, D2StormBigStrc* const& hVerifier, D2StormBigStrc* const& hKey); // 0x005281D0
     void sub_005282A0_ComputeProof(const char* szName, const unsigned char* pSalt, const unsigned char* pClientPublic, const unsigned char* pServerPublic, const unsigned char* pKey, unsigned char* pProof); // 0x005282A0
     void sub_00528480_HashThreeBlocks(const unsigned char* pFirst, const unsigned char* pSecond, const unsigned char* pThird, unsigned char* pDigest); // 0x00528480
 };
