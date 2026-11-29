@@ -79,7 +79,7 @@ void __fastcall CURSOR_ResetCursorState(int nArg, int nArg2); // 0x00468040
 
 void __fastcall CURSOR_SetCursorItemState(D2UnitStrc* pItem); // 0x00468070
 
-int __cdecl CURSOR_GetCursorItem(); // 0x004680A0
+D2UnitStrc* __cdecl CURSOR_GetCursorItem(); // 0x004680A0
 
 int __cdecl sub_00468730(); // 0x00468730
 
@@ -121,7 +121,7 @@ void __fastcall GFXUTIL_GetUnitCelSize(D2UnitStrc* pUnit, int nArg2, int nArg3, 
 
 void __fastcall D2Win_10129_DrawFramedText(const Unicode* wszText, int nX, int nY, int nTextColor, int nAlign); // 0x00502280
 
-int __stdcall UNITS_GetInventoryRecordId(D2UnitStrc* hUnit, int nInvPage, int bLoD); // 0x00621050
+int __stdcall UNITS_GetInventoryRecordId(D2UnitStrc* hUnit, unsigned char nInvPage, int bLoD); // 0x00621050
 
 void __stdcall INV_DrawItemSockets(D2UnitStrc* pItem, D2InventoryGridInfoStrc* pGrid, int nX, int nY); // 0x00483E40
 

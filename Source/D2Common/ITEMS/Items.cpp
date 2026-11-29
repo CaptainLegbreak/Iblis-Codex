@@ -399,7 +399,7 @@ struct D2TimeModStrc
 #define ITEMS_QUALITY_INLINE(p) (((p) && (p)->dwUnitType == UNIT_ITEM && (p)->pItemData) ? (p)->pItemData->dwQualityNo : ITEMQUAL_NORMAL)
 
 
-int __stdcall ITEMS_GetSockets(D2UnitStrc* pItem); // 0x006299B0
+unsigned char __stdcall ITEMS_GetSockets(D2UnitStrc* pItem); // 0x006299B0
 
 #define IFLAG_COMPACTSAVE 0x200000
 
@@ -2053,7 +2053,7 @@ unsigned char __stdcall ITEMS_GetMaxSockets(D2UnitStrc* pItem)
 }
 
 // 0x006299B0
-int __stdcall ITEMS_GetSockets(D2UnitStrc* hItem)
+unsigned char __stdcall ITEMS_GetSockets(D2UnitStrc* hItem)
 {
     D2_ASSERT(hItem, 0xEA6);
     D2_ASSERT(hItem->dwUnitType == UNIT_ITEM, 0xEA7);
