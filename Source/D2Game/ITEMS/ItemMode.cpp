@@ -2835,7 +2835,7 @@ int __fastcall ITEMMODE_EquipCursorItem(D2GameStrc* ptGame, D2UnitStrc* hUnit, i
         }
     }
 
-    if (sub_0063BDB0(pInventory, pItem, nBodyLoc))
+    if (INVENTORY_PlaceItemInBodyLoc(pInventory, pItem, nBodyLoc))
     {
         int nPage = 3;
         if (bIsSwitchWeapon)
@@ -4812,7 +4812,7 @@ int __fastcall ITEMMODE_ReplaceHandItemsWithCursorItem(D2GameStrc* ptGame, D2Uni
     if (ITEMS_CheckItemFlag(pEquipped, 0x4000, 0xDBE, ".\\ITEMS\\ItemMode.cpp"))
         ITEMS_SetItemFlag(pEquipped, 0x4000, 0);
     INVENTORY_AddItemToTradeInventory(pInventory, pEquipped);
-    if (sub_0063BDB0(pInventory, pItem, nBodyLoc))
+    if (INVENTORY_PlaceItemInBodyLoc(pInventory, pItem, nBodyLoc))
     {
         if (INVENTORY_PlaceItemInSocket(pInventory, pItem, 3))
         {
@@ -5494,7 +5494,7 @@ int __fastcall ITEMMODE_EquipStoredItem(D2GameStrc* ptGame, D2UnitStrc* pUnit, i
     INVENTORY_Return(".\\ITEMS\\ItemMode.cpp", 0x1515, pInventory, CLIENTS_GetUnitX(hGridItem), CLIENTS_GetUnitY(hGridItem), nInventoryRecordId, 0, 0);
     ITEMS_SetInvPage(hGridItem, 0xFF);
 
-    if (sub_0063BDB0(pInventory, hGridItem, nBodyLoc))
+    if (INVENTORY_PlaceItemInBodyLoc(pInventory, hGridItem, nBodyLoc))
     {
         if (INVENTORY_PlaceItemInSocket(pInventory, hGridItem, 3))
         {

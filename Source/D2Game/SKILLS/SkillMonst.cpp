@@ -864,7 +864,7 @@ int __fastcall SKILLS_SrvDo089_Jump(D2GameStrc* pGame, D2UnitStrc* pUnit, int nS
                     const int nTargetY = 3 * nY - 2 * CLIENTS_GetUnitY(pTarget);
                     PATH_SetTargetPos(pPath, nTargetX, nTargetY);
                     PATH_SetType(pPath, PATHTYPE_KNOCKBACK_SERVER);
-                    D2COMMON_10190_PATH_SetDistance(pPath, 5);
+                    PATH_SetDist(pPath, 5);
                     D2Common_10142(pPath, pUnit, 0);
                 }
             }

@@ -637,7 +637,7 @@ static void __stdcall PLRMODE_StartMovement(D2GameStrc* ptGame, D2UnitStrc* pPla
 
     case 19:
         PATH_SetType(pPath, 8);
-        D2COMMON_10190_PATH_SetDistance(pPath, 5);
+        PATH_SetDist(pPath, 5);
         break;
     }
 

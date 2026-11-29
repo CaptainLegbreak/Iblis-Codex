@@ -1816,7 +1816,7 @@ static int __stdcall SKILLS_ApplySandLeaperKnockback(D2GameStrc* pGame, int nX, 
 
     PATH_SetTargetPos(pPath, nX, nY);
     PATH_SetType(pPath, 8);
-    D2COMMON_10190_PATH_SetDistance(pPath, 5);
+    PATH_SetDist(pPath, 5);
     D2Common_10142(pPath, pUnit, 0);
     return 1;
 }
