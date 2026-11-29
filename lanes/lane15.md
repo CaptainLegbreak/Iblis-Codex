@@ -13,6 +13,17 @@ own). tools/genheaders.py for the other modules' symbols; every touched unit bui
 tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane15/<topic>, newest main.
 
 ### Ready
+- Sun Nov 29 07:36:59 PST 2026: **lane15/small-decls-2** (5d9e3823f, VERIFIED tree a94e9cefdd37b326f4e02426b5cc037df98e9915, on main e2d5a694f =
+  #541; merge-tree clean on #542 a75d7c111; independent). D2Lang StrTable/strtable.cpp, D2Sound Src/D2SoundFast.cpp and
+  Unknown_00513A20.cpp, D2Glide Src/glCore.cpp and glVertex.cpp drop 42 private copies; lines appended to D2Lang.h (3),
+  D2Sound.h (15), D2Glide.h (14), D2DDrawApi.h (1), D2GameApi.h (1). Game.exe identical. Audit guard vs #541: no count
+  rose. Linkdebt vs a #541 build: 9,171 -> 9,171.
+- Sun Nov 29 07:36:59 PST 2026: **lane15/d2game-rest** (53844afb4, VERIFIED tree a358ebc7151881780fe75d14a500fc20cea3159a, on main e2d5a694f = #541;
+  merge-tree clean on #542; independent). D2Game PLAYER/PartyScreen.cpp, SKILLS/SkillAma.cpp and Unknown_00570420,
+  00596BB0, 0059F440, 005D1080, 005FD850 drop 25 private copies; 11 lines appended to D2GameFuncs.h, exactly 42 names with
+  no new forward declaration (with d2game-quests' 22 in #541, D2GameFuncs.h has grown by 64 since #540); three D2Game.h
+  lines take their definitions' prototypes (SUNIT_GetTargetUnit, D2GAME_GetSummonIdFromSkill, D2GAME_BOSSES_AssignUMod).
+  Game.exe identical. Audit guard vs #541: no count rose. Linkdebt vs a #541 build: 9,171 -> 9,168 (D2Game 1,072 -> 1,069).
 - Sun Nov 29 07:16:00 PST 2026: **lane15/d2common-free** (bf270c5ef, VERIFIED tree b8145eb57041ddd012ef5fc8a44854fe8d2fca86, on main cc9673091 =
   #540; merge-tree clean on #541 e2d5a694f; independent). D2Common's COLLISN/Collisn.cpp, DATATBLS/HoradricCube.cpp,
   DRLG/OutJung.cpp, ENVIRONMENT/Env.cpp, UNITS/UnitRoom.cpp, Unknown_0063F690.cpp and Unknown_00681000.cpp drop their private
@@ -107,11 +118,11 @@ tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane
   disagreements whose callers' bytes depend on the narrow type.
 ### Claimed
 
-- Sun Nov 29 07:21:16 PST 2026: **lane15/small-decls-2** (5d9e3823f on #541, full build running): D2Lang StrTable/strtable.cpp, D2Sound
+- Sun Nov 29 07:21:16 PST 2026: **lane15/small-decls-2** (Ready, 5d9e3823f): D2Lang StrTable/strtable.cpp, D2Sound
   Src/D2SoundFast.cpp and Unknown_00513A20.cpp, D2Glide Src/glCore.cpp and glVertex.cpp (freed since glide-decls); lines
   appended to D2Lang.h, D2Sound.h, D2Glide.h, D2DDrawApi.h, D2GameApi.h. Next: post it and d2game-rest; then D2DDraw once
   lane 9's structs-d2ddraw-com lands.
-- Sun Nov 29 06:58:00 PST 2026: **lane15/d2game-rest** (53844afb4, on #541, VERIFIED and pushed; linkdebt baseline for #541 building): D2Game PLAYER/PartyScreen.cpp, SKILLS/SkillAma.cpp, Unknown_00570420/00596BB0/0059F440/005D1080/005FD850.cpp;
+- Sun Nov 29 06:58:00 PST 2026: **lane15/d2game-rest** (Ready, 53844afb4): D2Game PLAYER/PartyScreen.cpp, SKILLS/SkillAma.cpp, Unknown_00570420/00596BB0/0059F440/005D1080/005FD850.cpp;
   11 lines (exactly 42 names) appended to D2GameFuncs.h, so the two branches add 64; three D2Game.h lines take their
   definitions' prototypes. Next: post both, then a fresh busy list for whatever has been freed.
 - Sun Nov 29 06:42:46 PST 2026: **lane15/d2common-free** (Ready, bf270c5ef): D2Common COLLISN/Collisn.cpp,
