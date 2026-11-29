@@ -3426,7 +3426,7 @@ void __fastcall INVENTORY_InitializeComponentArray()
 // 0x0063D900
 static s32 __cdecl INVENTORY_FindComponentArrayIndex(u32 second, u32 first)
 {
-    sub_0063D710_InitCodes();
+    INVENTORY_InitializeComponentArray();
     for (u32 index = 1; index < 0xFF; ++index)
     {
         const u32 code = gTable_0096CC68[index].code;
@@ -3606,7 +3606,7 @@ static int INVENTORY_CanItemsBeWieldedTogether(D2UnitStrc* pUnit, D2UnitStrc* pI
 
         if (pUnit->dwUnitType == UNIT_MONSTER)
         {
-            switch (MONSTERS_GetBaseIdFromMonsterId(pUnit->dwClassId))
+            switch (CUNIT_ValidateMonsterId(pUnit->dwClassId))
             {
             case MONSTER_SHADOWWARRIOR:
             case MONSTER_SHADOWMASTER:

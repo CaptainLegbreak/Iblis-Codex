@@ -6379,7 +6379,7 @@ int __stdcall ITEMS_CheckRequirements(D2UnitStrc* pItem, D2UnitStrc* pUnit, int 
             return 0;
         }
 
-        const int nClass = sub_0062C0B0_GetItemTypeClass(pItem);
+        const int nClass = ITEMS_GetClassOfClassSpecificItem(pItem);
         if (nClass == PCLASS_INVALID)
         {
             return 1;
@@ -6393,7 +6393,7 @@ int __stdcall ITEMS_CheckRequirements(D2UnitStrc* pItem, D2UnitStrc* pUnit, int 
         const int nUnitType = pUnit->dwUnitType;
         if (pUnit->dwUnitType == UNIT_MONSTER && nClass == PCLASS_BARBARIAN)
         {
-            const int nMonsterId = MONSTERS_GetBaseIdFromMonsterId(pUnit->dwClassId);
+            const int nMonsterId = CUNIT_ValidateMonsterId(pUnit->dwClassId);
             if (nMonsterId >= MONSTER_ACT5HIRE1 && nMonsterId <= MONSTER_ACT5HIRE2)
             {
                 return 1;

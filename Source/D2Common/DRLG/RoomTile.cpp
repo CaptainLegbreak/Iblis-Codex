@@ -435,7 +435,7 @@ static inline void __stdcall DRLGROOMTILE_InitializeTileDataFlags(unsigned int n
         pTileData->dwFlags |= 0x2000;
     }
 
-    const unsigned int nFlags = D2CMP_10079_GetTileFlags(pTileData->pTile);
+    const unsigned int nFlags = TileGetFlags(pTileData->pTile);
     if (nFlags & 1)
     {
         pTileData->dwFlags |= 4;
