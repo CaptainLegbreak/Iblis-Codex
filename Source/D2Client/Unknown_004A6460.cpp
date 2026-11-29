@@ -60,7 +60,6 @@ struct D2CommonChatIgnoreListStrc;
 struct D2TextBoxStrc;
 
 
-struct D2ClientTextDataStrc;
 
 struct D2UnitStrc;
 

@@ -1606,7 +1606,7 @@ struct D2MercStatLineStrc
 struct D2MonAnimRecStrc
 {
     int nType;
-    int unk0x04;
+    int nMode;
     int nAction;
 };
 

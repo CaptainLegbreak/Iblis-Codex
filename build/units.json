@@ -21663,12 +21663,12 @@
     {
      "va": "0x0049FF60",
      "length": 43,
-     "name": "@TEXT_AcceptWordPacket@4"
+     "name": "?TEXT_AcceptWordPacket@@YIXPAUD2GSPacketSrv50@@@Z"
     },
     {
      "va": "0x0049FF90",
      "length": 109,
-     "name": "?TEXT_OpenTextData@@YIXPAUD2UnitStrc@@PAUD2ClientTextDataStrc@@@Z"
+     "name": "?TEXT_OpenTextData@@YIXPAUD2UnitStrc@@PAUD2ItemsTxt@@@Z"
     },
     {
      "va": "0x004A0000",
@@ -23171,7 +23171,7 @@
     {
      "va": "0x004A28A0",
      "length": 38,
-     "name": "@QUESTLOG_AcceptShortPacket@4"
+     "name": "?QUESTLOG_AcceptShortPacket@@YIXPAUD2GSPacketSrv50@@@Z"
     },
     {
      "va": "0x004A28D0",
@@ -23556,7 +23556,7 @@
     {
      "va": "0x004B1280",
      "length": 280,
-     "name": "?MONSTER_HandleSequenceStop@@YIHPAUD2UnitStrc@@PAUD2SeqModeStrc@@@Z"
+     "name": "?MONSTER_HandleSequenceStop@@YIHPAUD2UnitStrc@@PAUD2MonAnimRecStrc@@@Z"
     },
     {
      "va": "0x004B13A0",

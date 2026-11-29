@@ -1861,7 +1861,6 @@ static int INV_IsInSidePanelRect(int nX, int nY)
     return 0;
 }
 
-struct D2ClientTextDataStrc;
 
 // 0x00483C50
 static void __stdcall INV_DrawCursorPlacement(D2InventoryStrc* pInventory, D2InventoryGridInfoStrc* pGrid, int nRecord, unsigned char nPage, D2UnitStrc* pCursorItem)

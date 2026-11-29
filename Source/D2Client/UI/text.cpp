@@ -61,7 +61,6 @@ struct D2CommonChatIgnoreListStrc;
 struct D2TextBoxStrc;
 
 
-struct D2ClientTextDataStrc;
 
 struct D2UnitStrc;
 
@@ -70,10 +69,6 @@ struct D2CommonIgnoreListStrc;
 struct D2SplittedTextStrc;
 
 struct SMSGHANDLER_PARAMS;
-
-struct PacketWords;
-
-struct HashState;
 
 class ListBoxImplementation;
 
@@ -236,51 +231,6 @@ void __stdcall TEXT_OpenTextPanel(int bFlag); // 0x0049FBA0
 
 
 
-#pragma pack(push, 1)
-
-struct PacketWords
-{
-    char prefix[1];
-    unsigned short kind;
-    unsigned short wSlots[6];
-};
-
-#pragma pack(pop)
-
-struct HashState
-{
-    unsigned int a;
-    unsigned int b;
-    unsigned int c;
-    unsigned int d;
-    unsigned int e;
-    unsigned int lowCount;
-    unsigned int highCount;
-    char block[0x40];
-};
-
-typedef char PacketWords_kind[OFFSET(PacketWords,kind)==0x1?1:-1];
-
-typedef char PacketWords_wSlots[OFFSET(PacketWords,wSlots)==0x3?1:-1];
-
-typedef char HashState_a[OFFSET(HashState,a)==0x0?1:-1];
-
-typedef char HashState_b[OFFSET(HashState,b)==0x4?1:-1];
-
-typedef char HashState_c[OFFSET(HashState,c)==0x8?1:-1];
-
-typedef char HashState_d[OFFSET(HashState,d)==0xC?1:-1];
-
-typedef char HashState_e[OFFSET(HashState,e)==0x10?1:-1];
-
-typedef char HashState_lowCount[OFFSET(HashState,lowCount)==0x14?1:-1];
-
-typedef char HashState_highCount[OFFSET(HashState,highCount)==0x18?1:-1];
-
-typedef char PacketWords_size[sizeof(PacketWords)==0xF?1:-1];
-
-typedef char HashState_size[sizeof(HashState)==0x5C?1:-1];
-
 // build: symbol _sgptSoundHeaderTable 0x007BC9A0
 
 extern "C" int gRecordCount_007BC9A4;
@@ -288,8 +238,6 @@ extern "C" int gRecordCount_007BC9A4;
 extern int gbTextDataOpen; // 0x007BF254
 
 
-
-extern "C" HashState gatBnHashCtx[];
 
 static bool TEXT_ConvertHoverText(int nLangId, Unicode* wszText, const char* szText); // 0x0049E280
 
@@ -2947,7 +2895,7 @@ void __cdecl TEXT_DispatchTextData()
     if (!gtTextState.pTextData)
         return;
 
-    const int nTag = gtTextState.pTextData->dwTag;
+    const int nTag = gtTextState.pTextData->dwCode;
     if (nTag == 0x20736B62)
     {
         TEXT_OpenTextPanel(0);
@@ -2969,22 +2917,22 @@ void __cdecl TEXT_DispatchTextData()
 }
 
 // 0x0049FF60
-extern "C" void __fastcall TEXT_AcceptWordPacket(const PacketWords* packet)
+void __fastcall TEXT_AcceptWordPacket(D2GSPacketSrv50* pPacket)
 {
-    if (packet->kind == 4)
+    if (pPacket->nQuestId == 4)
     {
-        memcpy(gawScrollSlots, packet->wSlots, sizeof(gawScrollSlots));
+        memcpy(gawScrollSlots, pPacket->nParams, sizeof(gawScrollSlots));
         gbTextDataOpen = 0;
     }
 }
 
 // 0x0049FF90
-void __fastcall TEXT_OpenTextData(D2UnitStrc* pUnit, D2ClientTextDataStrc* pTextData)
+void __fastcall TEXT_OpenTextData(D2UnitStrc* pUnit, D2ItemsTxt* pTextData)
 {
     gtTextState.pTextData = pTextData;
     UI_SetUIVar(0x10, 2, 0);
     GAME_ResetMouseState();
-    if (gtTextState.pTextData->dwTag == 0x20646B62)
+    if (gtTextState.pTextData->dwCode == 0x20646B62)
     {
         gbTextDataOpen = 1;
         MSG_SendDword(0x3E, !pUnit ? -1 : pUnit->dwUnitId);

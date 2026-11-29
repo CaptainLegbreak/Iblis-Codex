@@ -6,7 +6,7 @@
 #include "D2Client.h"
 
 struct D2TextNodeStrc;
-struct D2ClientTextDataStrc;
+struct D2ItemsTxt;
 
 #pragma pack(push, 1)
 // A list of text nodes as the panel block keeps it: the first node and the count, six bytes.
@@ -31,7 +31,7 @@ struct D2ClientTextStateStrc
     unsigned short wTextStringId; // 0x2E
     D2RectStrc tHoverOffset; // 0x30
     int nHoverRectCount; // 0x40
-    D2ClientTextDataStrc* pTextData; // 0x44
+    D2ItemsTxt* pTextData; // 0x44
     unsigned long nStartTick; // 0x48
     int bTextSound; // 0x4C
     unsigned short wTextPanelClassId; // 0x50
