@@ -1789,11 +1789,11 @@ int __fastcall MONSTERMODE_StartKnockback(D2GameStrc* pGame, D2ModeChangeStrc* p
 
         if (nBaseId != MONSTER_SANDLEAPER1)
         {
-            D2COMMON_10190_PATH_SetDistance(pPath, 5);
+            PATH_SetDist(pPath, 5);
         }
         else
         {
-            D2COMMON_10190_PATH_SetDistance(pPath, 10);
+            PATH_SetDist(pPath, 10);
         }
         D2Common_10142(pPath, pUnit, 0);
         SUNIT_SetCombatMode(pGame, pUnit, 13);
