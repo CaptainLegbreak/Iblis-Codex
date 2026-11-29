@@ -1144,7 +1144,7 @@ D2PacketListStrc* __fastcall CUNIT_GetPacketList(D2UnitStrc* pUnit); // 0x004647
 
 
 
-int __fastcall sub_004B9A00(int nSoundId, int nArg1, int nArg2, int nArg3, int nArg4); // 0x004B9A00
+int __fastcall SOUNDINST_PlaySound(int nSoundId, D2UnitStrc* pUnit, int nDelay, int nArg3, int nArg4); // 0x004B9A00
 
 
 void __fastcall DLIGHTMAP_ResetLightSize(D2GfxLightStrc* pLight, int nRadius); // 0x004742D0
@@ -1312,7 +1312,6 @@ extern "C" const char gszAutomapFile[]; // 0x006D66F0
 
 Unicode* __fastcall sub_005267E0(Unicode* pDst, const Unicode* pSrc); // 0x005267E0
 
-Unicode* __fastcall sub_00526700(Unicode* pDest, const Unicode* pSource); // 0x00526700
 
 int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
 
@@ -3401,7 +3400,7 @@ void __cdecl AUTOMAP_DrawGameInfoLines()
         sprintf(szText, gszStringFormat, szFirst);
         sub_00526320_ToUnicode(wszName, szText, 25);
         sub_005267E0(wszLine, D2LANG_GetStringFromTblIndex(0x1055));
-        sub_00526700(wszLine, wszName);
+        Unicode::strcat(wszLine, wszName);
         D2Win_10117_DrawText(wszLine, gnAutomapWidth - D2Win_10121_GetTextWidth(wszLine) - 0x10, gnAutomapTextY, 4, 0);
         gnAutomapTextY += 0x10;
     }
@@ -3411,7 +3410,7 @@ void __cdecl AUTOMAP_DrawGameInfoLines()
     sprintf(szText, gszStringFormat, szThird);
     sub_00526320_ToUnicode(wszName, szText, 25);
     sub_005267E0(wszLine, D2LANG_GetStringFromTblIndex(0x1056));
-    sub_00526700(wszLine, wszName);
+    Unicode::strcat(wszLine, wszName);
     D2Win_10117_DrawText(wszLine, gnAutomapWidth - D2Win_10121_GetTextWidth(wszLine) - 0x10, gnAutomapTextY, 4, 0);
     gnAutomapTextY += 0x10;
 }

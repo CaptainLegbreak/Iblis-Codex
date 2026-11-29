@@ -2,7 +2,7 @@
 """Rename the references a module spells differently from their definitions, in bulk.
 
   python tools/bulkrename.py --module D2Win [--debt out/ordinary/LINK_DEBT.json] [--board ../coord/lanes]
-                             [--lane lane12] [--active 1,2,3,4,5,6,7,8,9,11,13,14] [--skip FILE] [--dry-run] [-j 2]
+                             [--files REGEX] [--lane lane12] [--active 1,2,3,4,5,6,7,8,9,11,13,14] [--skip FILE] [--dry-run] [-j 2]
 
 It reads tools/linkdebt.py's LINK_DEBT.json (run `python tools/linkdebt.py` first) and takes the module's
 different_identifier references: the reference names a declaration, the link binds it by address to a definition
@@ -264,7 +264,8 @@ def main():
     dry = "--dry-run" in a
 
     d = json.load(open(debt))
-    items = [x for x in d["items"] if x["module"] == mod]
+    only = opt(a, "--files")                    # a regular expression: only references from, and edits in, these files
+    items = [x for x in d["items"] if x["module"] == mod and (not only or re.search(only, x["unit"]))]
     files = tree_files()
     mfiles = [f for f in files if module_of(f) == mod]
     decl = declarations(files)
@@ -320,6 +321,15 @@ def main():
             if rx.search(t):
                 touch[o].add(f)
     in_header = {o for o in pairs if any(f.lower().endswith((".h", ".hpp", ".inl")) for f, _ in decl.get(o, ()))}
+    if only:
+        for o in list(pairs):
+            out = sorted(f for f in touch[o] if not re.search(only, f))
+            if o in in_header and out:
+                left["declared in a header used outside --files"].append((refs_of[o], "", o, pairs[o][0]))
+                del pairs[o]; continue
+            touch[o] -= set(out)
+            if not touch[o]:
+                del pairs[o]
     for o in list(pairs):
         cf = sorted(f for f in touch[o] if claimed(f))
         if not cf:

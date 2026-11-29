@@ -160,7 +160,7 @@ void __stdcall DATATBLS_GetInvRectFromBeltsTxt(int nIndex, int bHigherRes, D2UiR
 
 
 
-int __fastcall sub_004B9A00(int nSoundId, int nArg1, int nArg2, int nArg3, int nArg4); // 0x004B9A00
+int __fastcall SOUNDINST_PlaySound(int nSoundId, D2UnitStrc* pUnit, int nDelay, int nArg3, int nArg4); // 0x004B9A00
 
 
 
@@ -220,7 +220,6 @@ extern unsigned char gnBoxColor; // 0x007BF034
 void __fastcall AUTOMAP_DrawFramedBox(int nX, int nY, int nWidth, int nHeight, int nArg5, int nArg6); // 0x0046EFD0
 
 
-Unicode* __fastcall sub_00526700(Unicode* pDest, const Unicode* pSource); // 0x00526700
 
 unsigned char gabBeltHotkey[4]; // 0x007BEFB0
 
@@ -329,7 +328,7 @@ int __fastcall GAME_GetUnitClassId(D2UnitStrc* pUnit); // 0x00451F60
 
 void __stdcall INV_DrawWarningIcon(int nFrame); // 0x00497C50
 
-unsigned char __stdcall ITEMS_GetInvPage(D2UnitStrc* pItem); // 0x00628250
+char __stdcall ITEMS_GetInventoryPage(D2UnitStrc* pItem); // 0x00628250
 
 
 
@@ -676,13 +675,13 @@ void __cdecl INV_DrawKeyBindingPopup()
     {
         memset(wszKey, 0, sizeof(wszKeyBuf));
         sub_005269D0_FormatText(30, wszKey, D2LANG_GetStringFromTblIndex(0x1052), CMDTBL_GetKeyName(0x23, 1));
-        sub_00526700(wszText, wszKey);
+        Unicode::strcat(wszText, wszKey);
     }
     if (CUNIT_GetHotkeyBinding(0x23, 0) != 0xFFFF)
     {
         memset(wszKey, 0, sizeof(wszKeyBuf));
         sub_005269D0_FormatText(30, wszKey, D2LANG_GetStringFromTblIndex(0x1052), CMDTBL_GetKeyName(0x23, 0));
-        sub_00526700(wszText, wszKey);
+        Unicode::strcat(wszText, wszKey);
     }
     D2Win_10129_DrawFramedText(wszText, gnScreenWidth / 2 - 0x91, gnScreenHeight - 0x17, 0, 1);
 }
@@ -1084,7 +1083,7 @@ void __cdecl PANEL_DrawBeltItemHoverText()
     }
 
     sub_005267E0(wszText, INV_PrefixColorCode(wszProps, 3));
-    sub_00526700(wszText, INV_PrefixColorCode(wszName, 0));
+    Unicode::strcat(wszText, INV_PrefixColorCode(wszName, 0));
 // build: symbol ?gnBeltRectX@* 0x00722360
 // build: symbol ?gnBeltRectY@* 0x00722364
     if (gnBeltRectX < 0 || gnBeltRectY < 0)
@@ -1099,8 +1098,8 @@ void __cdecl PANEL_DrawBeltItemHoverText()
         int nUnused;
         if (NPCMENU_GetTradeCostText(gpBeltItemA, 1, &nUnused, wszSocket, 0x40) && wszSocket[0].wChar)
         {
-            sub_00526700(wszText, D2LANG_GetStringFromTblIndex(0xF9E));
-            sub_00526700(wszText, wszSocket);
+            Unicode::strcat(wszText, D2LANG_GetStringFromTblIndex(0xF9E));
+            Unicode::strcat(wszText, wszSocket);
         }
     }
 
@@ -1204,7 +1203,7 @@ void __cdecl PANEL_DrawQuantityWarningIcons()
                 for (D2UnitStrc* pNode = INVENTORY_GetFirstItem(pInventory); pNode; pNode = INVENTORY_GetNextItem(pNode))
                 {
                     D2UnitStrc* pInvItem = INVENTORY_UnitIsItem(pNode);
-                    if (pInvItem != pItem && !ITEMS_GetInvPage(pInvItem)
+                    if (pInvItem != pItem && !ITEMS_GetInventoryPage(pInvItem)
                         && DATATBLS_GetItemsTxtRecord(!pInvItem ? -1 : pInvItem->dwClassId)->dwCode == pItemsTxtRecord->dwCode)
                     {
                         nQuantity += STATLIST_UnitGetStatValue(pInvItem, STAT_QUANTITY, 0);
@@ -1298,7 +1297,7 @@ void __cdecl PANEL_DrawLifeManaText()
             nLife = 1;
 
         sub_005269D0_FormatText(100, wszLifeText, D2LANG_GetStringFromTblIndex(0x1045), nLife, nMaxLife);
-        sub_00526700(wszLife, wszLifeText);
+        Unicode::strcat(wszLife, wszLifeText);
         const int nHalfWidth = D2Win_10121_GetTextWidth(wszLife) / 2;
         D2Win_10117_DrawText(wszLife, 0x41 - nHalfWidth, gnScreenHeight - 0x5F, 0, 0);
     }
@@ -1308,7 +1307,7 @@ void __cdecl PANEL_DrawLifeManaText()
     {
         const int nMana = PANEL_GetSmoothedOrbValue(8) >> 8;
         sub_005269D0_FormatText(100, wszManaText, D2LANG_GetStringFromTblIndex(0x1046), nMana, STATLIST_GetMaxManaFromUnit(pPlayer) >> 8);
-        sub_00526700(wszMana, wszManaText);
+        Unicode::strcat(wszMana, wszManaText);
         const int nHalfWidth = D2Win_10121_GetTextWidth(wszMana) / 2;
         D2Win_10117_DrawText(wszMana, gnScreenWidth - nHalfWidth - 0x50, gnScreenHeight - 0x5F, 0, 0);
     }
@@ -1528,7 +1527,7 @@ static void __stdcall PANEL_ClickBeltBox(D2InventoryStrc* pInventory, int nX, in
             MSG_SendTwoDwords(0x23, pCursorItem->dwUnitId, (unsigned short)nBox);
             ITEM_SetUninterruptableState(pCursorItem);
         }
-        sub_004B9A00(ITEM_GetDropSound(pCursorItem), 0, 0, 0, 0);
+        SOUNDINST_PlaySound(ITEM_GetDropSound(pCursorItem), 0, 0, 0, 0);
         return;
     }
 
@@ -1648,12 +1647,12 @@ static void __stdcall PANEL_UseBeltSlot(int nSlot, D2UnitStrc* pPlayer, D2Invent
             return;
         }
 
-        sub_004B9A00(ITEM_GetItemUseSound(pItem), 0, 0, 0, 0);
+        SOUNDINST_PlaySound(ITEM_GetItemUseSound(pItem), 0, 0, 0, 0);
         gnBeltHover = 0;
         return;
     }
 
-    sub_004B9A00(ITEM_GetItemUseSound(pItem), 0, 0, 0, 0);
+    SOUNDINST_PlaySound(ITEM_GetItemUseSound(pItem), 0, 0, 0, 0);
     gnBeltHover = 0;
 }
 
