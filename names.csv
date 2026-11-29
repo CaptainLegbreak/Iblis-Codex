@@ -9459,7 +9459,7 @@ address,name,source,alias
 0x0058ED10,AIGENERAL_FreeCurrentAiCommand,d2moo,
 0x0058ED80,AIGENERAL_FreeAiControlCommands,inferred,
 0x0058EDE0,AIGENERAL_FreeAllAiCommands,d2moo,
-0x0058EE80,sub_0058EE80,placeholder,
+0x0058EE80,AIGENERAL_GetCurrentAiCommandFromUnit,d2moo,
 0x0058EEA0,AIGENERAL_StepCurrentAiCommand,inferred,
 0x0058EEF0,AIGENERAL_GetAiCommandFromParam,d2moo,
 0x0058EF40,AIGENERAL_CopyAiCommand,d2moo,

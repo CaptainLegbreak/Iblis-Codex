@@ -426,8 +426,6 @@ enum D2C_M230FallenAi
 
 void __fastcall SUNIT_AttachSound(D2UnitStrc* pUnit, int nUpdateType, D2UnitStrc* pUpdateUnit); // 0x00553380
 
-extern "C" D2AiCmdStrc* __fastcall sub_0058EE80(D2UnitStrc* pUnit); // 0x0058EE80
-
 
 enum D2C_M197ZakarumPriestAi
 {
@@ -1602,7 +1600,7 @@ void __fastcall AITHINK_Fn096_FetishBlowgun(D2GameStrc* pGame, D2UnitStrc* pUnit
     D2MonStatsTxt* pMonStatsTxt = pAiTickParam->pMonstatsTxt;
     D2SeedStrc* pSeed = &pUnit->pSeed;
 
-    D2AiCmdStrc* pCurrentAiCmd = (D2AiCmdStrc*)sub_0058EE80(pUnit);
+    D2AiCmdStrc* pCurrentAiCmd = AIGENERAL_GetCurrentAiCommandFromUnit(pUnit);
     if (pCurrentAiCmd)
     {
         if (pCurrentAiCmd->nCmdParam[0] == 1)

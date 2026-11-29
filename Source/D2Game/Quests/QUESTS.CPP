@@ -690,7 +690,7 @@ void __fastcall QUESTS_ParseKill(D2GameStrc* pGame, D2UnitStrc* pDefender, D2Uni
     }
     if (pGame->nGameType == 3 && !pAttacker)
     {
-        D2ClientStrc* pClient = sub_00539070_GetClientList(pGame);
+        D2ClientStrc* pClient = CLIENTS_GetFirstClient(pGame);
         if (pClient)
         {
             pAttacker = CLIENTS_GetPlayerFromClient(pClient, 0);
