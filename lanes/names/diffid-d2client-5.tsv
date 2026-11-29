@@ -1,0 +1,190 @@
+va	old_name	new_name	refs	result
+0x004F6480	sub_004F6480	TEXTURE_CelDraw	113	left: changes the unit's bytes or needs a header
+0x004B9A00	sub_004B9A00	SOUNDINST_PlaySound	79	left: changes the unit's bytes or needs a header
+0x007A6F90	gtHotkeys_007A6F90	gaHotkeys	45	left: changes the unit's bytes or needs a header
+0x004FB180	D2Win_10034_MixRGB	PALETTE_FindPaletteIndex	36	renamed
+0x006287A0	sub_006287A0_TestFlags	ITEMS_CheckIfFlagIsSet	26	left: changes the unit's bytes or needs a header
+0x00648AD0	D2COMMON_10170_PathSetTargetPos	PATH_SetTargetPos	23	left: changes the unit's bytes or needs a header
+0x0064A280	sub_0064A280	MISSILE_GetSkill	23	left: changes the unit's bytes or needs a header
+0x0064A210	sub_0064A210	MISSILE_GetLevel	22	left: changes the unit's bytes or needs a header
+0x0065C270	sub_0065C270_2	DATATBLS_GetInventoryComponentGrid	20	renamed
+0x00480C10	sub_00480C10_UnitEvent	UNITMODE_DispatchUnitCommand	19	left: changes the unit's bytes or needs a header
+0x004F51D0	sub_004F51D0_IsPerspective	D2GFX_CheckPerspective	19	left: changes the unit's bytes or needs a header
+0x007A0634	gpGlobal_007A0634	gpAct	14	left: changes the unit's bytes or needs a header
+0x004AE110	sub_004AE110_GetAiTimer	MONSTER_GetMonInteractPtr	14	left: changes the unit's bytes or needs a header
+0x007A0634	gpDrlgAct_007A0634	gpAct	13	left: changes the unit's bytes or needs a header
+0x00611560	sub_00611560_GetSquelchList	IGNORELIST_GetOrCreateIgnoreList	12	left: changes the unit's bytes or needs a header
+0x0065C180	sub_0065C180_2	DATATBLS_GetInventoryRect	10	renamed
+0x0065C1F0	sub_0065C1F0_2	DATATBLS_GetInventoryGridInfo	10	renamed
+0x00628250	ITEMS_GetInvPage	ITEMS_GetInventoryPage	10	left: changes the unit's bytes or needs a header
+0x004C5470	sub_004C5470_CreateMissileToTarget	AUTOMAP_RequestAtNearTarget	9	left: changes the unit's bytes or needs a header
+0x00477EE0	sub_00477EE0	INV_SendLeaveGame	8	left: changes the unit's bytes or needs a header
+0x006417F0	UNITS_GetDistanceToCoordinates	DRLG_GetDistanceToXY	8	renamed
+0x00648B90	PATH_SetTargetUnit	PATH_SetPathTarget	8	renamed
+0x006D4118	gszDataGlobalPath	gszDataGlobal	8	renamed
+0x004BA790	sub_004BA790_ReleaseUnitSfx	SOUNDINST_UpdateUnitHint	8	renamed
+0x00454600	sub_00454600	GAME_GetBuySellButtonCells	7	left: changes the unit's bytes or needs a header
+0x004FB480	sub_004FB480_SetActA	PALETTE_LoadActPalette	6	left: changes the unit's bytes or needs a header
+0x00649190	sub_00649190_SetPathMode	PATH_SetUnitCollisionPattern	6	left: changes the unit's bytes or needs a header
+0x004DB040	sub_004DB040_GetLayerHeader	GFXUTIL_identity	6	left: changes the unit's bytes or needs a header
+0x0046E100	sub_0046E100	GFX_HasOverlay	5	left: changes the unit's bytes or needs a header
+0x00420290	sub_00420290_QueueMessage	SMsgBreakHandlerChain	5	left: changes the unit's bytes or needs a header
+0x004C5EB0	sub_004C5EB0_FindDestination	SKILLS_ScanFindUnit	4	renamed
+0x007A0818	gFirstRecordBlock_007A0818	gtMsgRecordChunkFirst	4	left: changes the unit's bytes or needs a header
+0x0044CE60	sub_0044CE60_GetPing	GAME_GetPing	4	left: changes the unit's bytes or needs a header
+0x007C02C4	gwGlobal_007C02C4	gnMessage	4	left: changes the unit's bytes or needs a header
+0x007BEFAC	gpBeltItemB_007BEFAC	gpBeltItemB	4	left: changes the unit's bytes or needs a header
+0x00624390	sub_00624390	UNITS_SetAnimStartFrame	4	renamed
+0x004C52E0	sub_004C52E0	ITEM_GetTargetPosition	3	left: changes the unit's bytes or needs a header
+0x006488A0	sub_006488A0_SetDirection	PATH_SetDirection	3	renamed
+0x004DBEA0	sub_004DBEA0	GFXUTIL_GetUnitCelSize	3	renamed
+0x0048B0A0	sub_0048B0A0	INV_DrawMercEmptyBodyLocs	3	left: changes the unit's bytes or needs a header
+0x0062C0B0	sub_0062C0B0_GetItemTypeClass	ITEMS_GetClassOfClassSpecificItem	3	renamed
+0x004DA0B0	sub_004DA0B0_GetUnitGfxOffsetX	PARTICLE_GetGfxOffsetX	3	left: changes the unit's bytes or needs a header
+0x0046E570	sub_0046E570_GetGfxEntry	GFX_GetNodeValue	3	left: changes the unit's bytes or needs a header
+0x00465420	sub_00465420_FindRoomAt	CUNIT_FindRoomBySubtile	3	left: changes the unit's bytes or needs a header
+0x00451E10	sub_00451E10_RegisterHandlerTable	AUTOMAP_UnregisterHandlerTable	3	renamed
+0x00410A80	sub_00410A80_GetTime	SYSTEM_GetSyncTime	3	left: changes the unit's bytes or needs a header
+0x004B9610	sub_004B9610_FindHint	SOUNDINST_FindSoundHandle	3	left: changes the unit's bytes or needs a header
+0x007BB5F4	gpChatBuffer_007BB5F4	gpImeCandidateList	3	renamed
+0x007BF250	gdwGlobal_007BF250	gpTextHeader	3	left: changes the unit's bytes or needs a header
+0x004B32E0	sub_004B32E0_GetQuestHistory	MONSTER_GetGameQuestFlags	3	left: changes the unit's bytes or needs a header
+0x004E4120	sub_004E4120	SKILLDESC_RandomSpread	3	left: changes the unit's bytes or needs a header
+0x007A0498	gnTickCounter_007A0498	gnTickCounter	2	left: changes the unit's bytes or needs a header
+0x007A0634	gContext	gpAct	2	left: changes the unit's bytes or needs a header
+0x007A0480	gaClientState_007A0480	gnClientState	2	left: changes the unit's bytes or needs a header
+0x00476070	sub_00476070_GetViewRect	VIEW_GetViewRect	2	renamed
+0x00474290	sub_00474290	DLIGHTMAP_SetLightSize	2	renamed
+0x00727DB0	gnClientDoCount	gnClientSkillDoFuncs	2	renamed
+0x004FAC80	sub_004FAC80	D2Win_GetArchive	2	renamed
+0x007B954C	gppRampTable_007B954C	gppRampTable	2	left: changes the unit's bytes or needs a header
+0x007B9554	gpCel_007B9554	gpSummitCel	2	left: changes the unit's bytes or needs a header
+0x007B9558	gpCel_007B9558	gpCloudCel	2	left: changes the unit's bytes or needs a header
+0x007B9530	gdwLightTick_007B9530	gdwLightTick	2	left: changes the unit's bytes or needs a header
+0x0047AA20	sub_0047AA20_GetClassOverride	DLIGHTMAP_GetCTemp	2	left: changes the unit's bytes or needs a header
+0x00621050	sub_00621050	UNITS_GetInventoryRecordId	2	renamed
+0x004CBDE0	sub_004CBDE0_PetCommand	UNITSND_PlayEventSound	2	left: changes the unit's bytes or needs a header
+0x004A3E40	sub_004A3E40	TEXT_QuestLButtonDownMsg	2	left: no .cpp use
+0x004BDFD0	sub_004BDFD0_GetObjectText	OBJECT_GetObjectOwner	2	left: changes the unit's bytes or needs a header
+0x00648C10	PATH_GetFootprintCollisionMask	PATH_GetFootprintCollisionMaskExported	2	renamed
+0x00464A30	sub_00464A30_GetWarpName	CUNIT_GetTileLevelWarpName	2	left: changes the unit's bytes or needs a header
+0x007BC850	gwGlobal_007BC850	gwszImeComposition	2	left: changes the unit's bytes or needs a header
+0x007BB5F8	gwGlobal_007BB5F8	gwszImeResult	2	left: changes the unit's bytes or needs a header
+0x00517079	sub_00517079	ARCHIVE_AllocateBufferAndReadFile	2	renamed
+0x007BEF30	gabGlobal_007BEF30	gaOrbSmooth	2	left: changes the unit's bytes or needs a header
+0x004150E0	sub_004150E0_SaveValue	SRegSaveValue	2	renamed
+0x004807C0	sub_004807C0	UNITMODE_UpdateUnitPath	2	left: changes the unit's bytes or needs a header
+0x00648E40	D2COMMON_10190_PATH_SetDistance	PATH_SetDist	2	left: changes the unit's bytes or needs a header
+0x0063BDB0	sub_0063BDB0	INVENTORY_PlaceItemInBodyLoc	2	left: changes the unit's bytes or needs a header
+0x00468010	sub_00468010	CURSOR_SetState	2	renamed
+0x0044DA90	sub_0044DA90_GetTick	GAME_GetTickCounter	2	left: changes the unit's bytes or needs a header
+0x007A048C	gdwTickCount_007A048C	gdwTickCount	1	left: changes the unit's bytes or needs a header
+0x004646A0	sub_004646A0_GetAuxiliary	CUNIT_GetPlayerRoom	1	left: changes the unit's bytes or needs a header
+0x007A060E	gDeferred	gbEnvironmentPending	1	renamed
+0x007A05F4	gdwGlobal_007A05F4	gpComInterface	1	left: changes the unit's bytes or needs a header
+0x007A0488	gdwGlobal_007A0488	gpMemPool	1	left: changes the unit's bytes or needs a header
+0x007A0522	gnClass	gnCharClass	1	renamed
+0x007A060C	gnDifficulty	gnClientDifficulty	1	renamed
+0x007A04A0	gdwLastCheck_007A04A0	gdwLastPingTick	1	left: changes the unit's bytes or needs a header
+0x00480340	sub_00480340	WARDENCLIENT_ResetWarden	1	left: changes the unit's bytes or needs a header
+0x004F4170	sub_004F4170	SKILLS_StartMultiTarget	1	left: no .cpp use
+0x004F42E0	sub_004F42E0	SKILLS_StartMeleeTarget	1	left: no .cpp use
+0x004E2320	sub_004E2320	SKILLSMON_StartSkillRollParam	1	left: no .cpp use
+0x004E1120	sub_004E1120	SKILLS_CltCreateTargetMissile	1	left: no .cpp use
+0x004F0050	sub_004F0050	SKILLDESC_CltDoLaunchMissileAtTarget	1	left: no .cpp use
+0x004F0830	sub_004F0830	SKILLSMON_CreateTimedMissileLine	1	left: no .cpp use
+0x004C97C0	sub_004C97C0	SKILLS_SpawnScatterMissiles	1	left: no .cpp use
+0x004F0F30	sub_004F0F30	SKILLSEMON_CltSkillMonMissile	1	left: no .cpp use
+0x00727BA8	gaClientDo	gpfnClientSkillDoFuncs	1	renamed
+0x00627150	STATLIST_SetStat	STATLIST_SetStatIfListIsValid	1	renamed
+0x004DC110	sub_004DC110	CUNITEVENT_AddCltUnitEvent	1	renamed
+0x004FA550	sub_004FA550	D2WIN_Shutdown	1	renamed
+0x0044D540	sub_0044D540_GetClientInterface	GAME_GetComInterface	1	renamed
+0x0063B9D0	sub_0063B9D0	INVENTORY_CanItemBePlaced	1	renamed
+0x007BCBF4	gpOwnerSource_007BCBF4	gpHoverItem	1	renamed
+0x007BCC50	gSelectionState	gbCubeItemClicked	1	left: changes the unit's bytes or needs a header
+0x007BCE30	gButtonA	gbInvGoldButtonDown	1	left: changes the unit's bytes or needs a header
+0x007BCE34	gButtonB	gbStashGoldButtonDown	1	left: changes the unit's bytes or needs a header
+0x007BCE38	gPressedFrame	gbStashButtonDown	1	left: changes the unit's bytes or needs a header
+0x007BCE3C	gButtonLatch	gbStashButtonClicked	1	left: changes the unit's bytes or needs a header
+0x0049EB10	sub_0049EB10_PostRecord	TEXT_HandleEventMessage	1	renamed
+0x0049FF90	sub_0049FF90_Close	TEXT_OpenTextData	1	renamed
+0x007BC9D4	gbFlag_007BC9D4	gbCinematicStop	1	left: changes the unit's bytes or needs a header
+0x007BC9D8	gbFlag_007BC9D8	gbCinematicChain	1	left: changes the unit's bytes or needs a header
+0x00491D20	sub_00491D20	INV_HandleNpcClick	1	left: no .cpp use
+0x00488B00	sub_00488B00	INV_NpcPanelButtonUpMsg	1	left: no .cpp use
+0x00492310	sub_00492310	INV_OnStashButtonUp	1	left: no .cpp use
+0x004ABC30	sub_004ABC30	SKILLTREE_OnLButtonUp	1	left: no .cpp use
+0x004A66E0	sub_004A66E0	TEXT_StatButtonDownMsg	1	left: no .cpp use
+0x004A6790	sub_004A6790	TEXT_SkillButtonDownMsg	1	left: no .cpp use
+0x0049BDD0	sub_0049BDD0	PARTY_OnRosterClick	1	left: no .cpp use
+0x0047A1F0	sub_0047A1F0	ROSTER_GetNameEx	1	left: changes the unit's bytes or needs a header
+0x007A2878	gdwGlobal_007A2878	gpPentspinCel	1	left: changes the unit's bytes or needs a header
+0x007A2880	gdwGlobal_007A2880	gpFocus16Cel	1	left: changes the unit's bytes or needs a header
+0x00472890	sub_00472890	GFX_InitLevelWeather	1	renamed
+0x0045F190	sub_0045F190	SCMD_HandleAssignMonster	1	left: no .cpp use
+0x0049EB10	sub_0049EB10	TEXT_HandleEventMessage	1	renamed
+0x004B8CF0	sub_004B8CF0	MONSTER_HandleTradePacket	1	renamed
+0x004B90D0	sub_004B90D0	MONSTER_SetValue	1	renamed
+0x0046C140	sub_0046C140_CheckMonStats2ModeFlag	MONSTERUNIQUE_TestMonModeFlag	1	renamed
+0x00517079	sub_00517079_LoadFile	ARCHIVE_AllocateBufferAndReadFile	1	left: changes the unit's bytes or needs a header
+0x007BB5BC	gpNodeList_007BB5BC	gpRosterPets	1	left: changes the unit's bytes or needs a header
+0x0046F060	sub_0046F060	GFX_GetGfxMotion	1	left: changes the unit's bytes or needs a header
+0x004648F0	sub_004648F0_GetPathValue	CUNIT_GetPathTargetUnit	1	left: changes the unit's bytes or needs a header
+0x007B0E68	gdwLightGrid_007B0E68	gaLightGrid	1	left: changes the unit's bytes or needs a header
+0x007A8A50	gdwLightMap_007A8A50	gadwLightMapRows	1	left: changes the unit's bytes or needs a header
+0x007BB384	gpBloodRemap_007BB384	gpBloodRemap	1	left: changes the unit's bytes or needs a header
+0x00712EFC	gtClientFlagsLow_00712EFC	gdwClientFlags	1	left: changes the unit's bytes or needs a header
+0x00712EFC	gtClientFlags_00712EFC	gdwClientFlags	1	left: changes the unit's bytes or needs a header
+0x0047CD80	sub_0047CD80	ESCMENU_IsSoundEnabled	1	left: no .cpp use
+0x00480420	sub_00480420_ValidatePath	GFX_RefreshPathTarget	1	left: changes the unit's bytes or needs a header
+0x0044DB10	sub_0044DB10_GetFrame	GAME_GetPathFrame	1	left: changes the unit's bytes or needs a header
+0x00650840	sub_00650840_UpdatePath	D2Common_10226	1	left: changes the unit's bytes or needs a header
+0x007BC99C	gdwGlobal_007BC99C	gpSongTable	1	left: changes the unit's bytes or needs a header
+0x004DF9D0	sub_004DF9D0_CheckCacheEntry	SoundChannelFind	1	left: changes the unit's bytes or needs a header
+0x007BF1B0	gData_007BF1B0	gpListDialog	1	left: changes the unit's bytes or needs a header
+0x00467430	sub_00467430	SELECT_SetSelectionRect	1	left: changes the unit's bytes or needs a header
+0x0047A210	sub_0047A210	ROSTER_GetUnitName	1	renamed
+0x007BF1D0	gtTextRect_007BF1D0	gnTextBoxX	1	left: changes the unit's bytes or needs a header
+0x007C02C8	gdwMessageTick_007C02C8	gdwMessageTick	1	left: changes the unit's bytes or needs a header
+0x00722310	gnGlobal_00722310	gdwHelpMenu	1	left: changes the unit's bytes or needs a header
+0x00420290	sub_00420290_HandleMsg	SMsgBreakHandlerChain	1	left: changes the unit's bytes or needs a header
+0x007BEF10	gpCellFile_007BEF10	gpPopBeltCel	1	renamed
+0x004B9A00	sub_004B9A00_Sound	SOUNDINST_PlaySound	1	renamed
+0x00502280	sub_00502280_SetTooltip	D2Win_10129_DrawFramedText	1	renamed
+0x007BF024	gdwGlobal_007BF024	gpInvGoldBtnCel	1	left: changes the unit's bytes or needs a header
+0x00454600	sub_00454600_GetCloseButtonCell	GAME_GetBuySellButtonCells	1	renamed
+0x004A2970	sub_004A2970	QUESTLOG_IsMouseOnQuestButton	1	left: changes the unit's bytes or needs a header
+0x007C0C5C	gpEventUnit_007C0C5C	gpEventUnit	1	left: changes the unit's bytes or needs a header
+0x00725494	gnHirelingName_00725494	gnHirelingName	1	left: changes the unit's bytes or needs a header
+0x004B9A00	sub_004B9A00_Notify	SOUNDINST_PlaySound	1	renamed
+0x00478600	sub_00478600_SendPacket	MSG_SendShorts	1	left: changes the unit's bytes or needs a header
+0x004DFA40	sub_004DFA40_IsSoundPlaying	SOUNDINST_IsSlotPlaying	1	renamed
+0x004DF900	sub_004DF900_GetSoundPosition	SOUNDINST_GetSlotSampleCount	1	renamed
+0x004E01B0	sub_004E01B0	SOUNDINST_PlaySlotSound	1	renamed
+0x004DFC20	sub_004DFC20	SOUNDINST_UpdateSoundSlot	1	renamed
+0x0063B9D0	sub_0063B9D0_PlaceItemAt	INVENTORY_CanItemBePlaced	1	left: changes the unit's bytes or needs a header
+0x004D47F0	sub_004D47F0	MISSILE_CltDoPeriodicRetarget	1	left: no .cpp use
+0x004D48B0	sub_004D48B0	MISSILE_CltDoDelayedSpawn	1	left: no .cpp use
+0x004D4BB0	sub_004D4BB0	MISSILE_CltDoObjectSpawn	1	left: no .cpp use
+0x004D4DC0	sub_004D4DC0	MISSILE_CltDoPickSubMissile	1	left: no .cpp use
+0x004D4F20	sub_004D4F20	MISSILE_CltDoSubMissileTimers	1	left: no .cpp use
+0x004D6820	sub_004D6820	MISSILE_CltDoSpreadSpawn	1	left: no .cpp use
+0x004D66E0	sub_004D66E0	MISSILE_CltDoFallingSpawn	1	left: no .cpp use
+0x004D5C10	sub_004D5C10	MISSILE_CltDoVolcano	1	left: no .cpp use
+0x004D6130	sub_004D6130	MISSILE_CltDoRandomSubMissile3	1	left: no .cpp use
+0x004D63E0	sub_004D63E0	MISSILE_CltDoZigZag	1	left: no .cpp use
+0x004D7880	sub_004D7880	MISSILE_CltDoRotateTarget	1	left: no .cpp use
+0x004D7E00	sub_004D7E00	MISSILE_CltDoStateTarget	1	left: no .cpp use
+0x004D2610	sub_004D2610	MISSILE_CltDoBaalStorm	1	left: no .cpp use
+0x004CF800	sub_004CF800	MISSILE_CltHitChain	1	left: no .cpp use
+0x004D1BD0	sub_004D1BD0	MISSILE_CltHitScatterNoUnit	1	left: no .cpp use
+0x00650840	sub_00650840	D2Common_10226	1	renamed
+0x00480C10	sub_00480C10_DispatchUnitEvent	UNITMODE_DispatchUnitCommand	1	renamed
+0x007C89E4	gnGlobal_007C89E4	gtTimedHint	1	left: changes the unit's bytes or needs a header
+0x00514C90	sub_00514C90_GetSoundMode	D2SOUND_GetSoundMixerOption	1	renamed
+0x00648810	PATH_GetDirection	PATH_GetNewDirection	1	left: changes the unit's bytes or needs a header
+0x006DBD90	gaSetPartialCounts_006DBD90	gaSetMaskToBonusMappingTable	1	left: changes the unit's bytes or needs a header
+0x004EA4A0	sub_004EA4A0	SKILLDESC_ThrowDamageCallback	1	left: changes the unit's bytes or needs a header
+0x004521C0	sub_004521C0_SetTextColor	INV_PrefixColorCode	1	left: changes the unit's bytes or needs a header
+0x004F90A0	sub_004F90A0	D2WIN_SetResolution	1	left: changes the unit's bytes or needs a header
