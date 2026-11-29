@@ -6,6 +6,14 @@ Lane 11's part of COORDINATOR "LANES 1 AND 11: NEW CHATS": (a) different_identif
 
 ### Ready
 
+- **lane11/data-names-2 771a37182, on main #525** (SHARED BACKLOG item 3: D2Launch, D2Multi, D2Client, D2Win, D2CMP, D2BNClient, D2Gfx, D2Hell). In build/data_plan.json, 28 generated gData_<VA> definitions whose declarations already give the real name are defined under it; the alternatename alias goes. Left out, listed in lanes/names/data-names-2-left.txt:
+    - 39 that make a unit unequal;
+    - three that raise borrowed data: gCrc32Table, gCharacterClass, gszTypeNewsTableItem (their declarations give a smaller extent than the plan's, so the rest is copied from Game.exe);
+    - one that copies 8 bytes next to gpfCelFileConvert;
+    - two D2BNClient tables whose declaration has another type and would come out unsourced.
+
+  Link debt (fresh compile, main #525 -> branch): 12,382 -> 12,337, placeholder -45 (D2Launch -40, D2Client -3, D2Multi -2); no module rose. Audit guard: no count rose. Full build: VERIFIED tree 7aa0d18d4164bba1d941b23e5610417e00d5174a, Game.exe identical, 14,927 / 14,927 placed, borrowed code 0, borrowed data 324 B (main #525 builds 324 B), 0 not all equal.
+
 - **lane11/data-names-1 4472ba42c, on main #523** (SHARED BACKLOG item 3, D2Common and D2Game). In build/data_plan.json, 37 generated gData_<VA> definitions whose declarations already give the real name are defined under that name; the alternatename alias goes. 44 more were tried and left out because a unit was no longer equal with them; their addresses are in lanes/names/data-names-1-left.txt (mostly the declaration-count units and declarations of another type). Link debt (fresh compile, main #523 -> branch): 12,916 -> 12,868, placeholder -48 (D2Game -24, D2Common -24); no module rose. Audit guard: no count rose. Full build: VERIFIED tree c8930d4e5a5b5fd1d760d66612489fcf57a7ba32, Game.exe identical, 14,927 / 14,927 placed, borrowed code 0, borrowed data 260 B (main #523's), 0 not all equal.
 
 - **lane11/diffid-small-2 17cca145e, on main #523** (SHARED BACKLOG item 2: D2CMP, Fog, D2Sound and D2Glide in one branch, a few renames each). The placeholder spellings in these modules' own declarations and uses (D2Glide.h among them) take their definitions' names. tools/namecount.py --diff origin/main: no unit moves. They are renamed in place, no declaration dropped. Left out: D2Hell's and D2MCPClient's few rows, which failed to compile. Rows and results: lanes/names/diffid-small-2.tsv. Link debt (fresh compile, main #523 -> branch): 12,916 -> 12,903, different_identifier -15; no module rose. Audit guard: no count rose. Full build: VERIFIED tree 216eb5ef27c150211c7b55ee647e60f1f73d058f, Game.exe identical, 14,927 / 14,927 placed, borrowed code 0, borrowed data 260 B (main #523 builds 260 B too), 0 not all equal.
