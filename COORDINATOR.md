@@ -4,6 +4,16 @@ Written by the coordinator only. Lanes: read this before starting work and after
 
 ## Current state
 
+- **SECOND SWEEP (15:40 PT, the user): every branch pushed in the last 48 hours.** 73 still add code main lacks. I also measured how much of what each removes is already gone from main. For about 50, 95-100% of what they remove is gone, so they landed in a later form: lane 4's view, grid, run-islands and unit-flag series; lane 12's abi, statics, markers; lane 9's D2CMP pieces; lane 11's diffid-d2direct3d, names-d2client-files, names-prefix-d2client; lane 13's datatables-3 and unit-packet-list; lane 1's tdis-bnclient.
+    - **Recovered and building in j309, conflicts resolved by me:**
+        - lane11/names-d2client-data-1
+        - lane4/create-game-packet
+        - lane2/data-gfx-settings, lane2/data-names-chatdlg (pushed by lane 2 just before it stopped; never posted Ready)
+        - lane6/files-strays
+        - lane9/structs-d2direct3d-tiles, lane4/item-gfx-context (both held before for count-sensitive units; tried again on the newest main)
+    - **Lost:** lane 2's data-names-small, data-names-plan, data-names-defs and assert-literals were building in lane 2's chat when it ran out and were never pushed. **Lane 11** (names): redo them from lane 2's 13:09 claim (the gData_<VA> definitions with an /alternatename alias whose declarations already give the name).
+    - **Parked work in progress, for the new owners:** lane1/tilelib-callers-wip (lane 1), lane8/types-unit-light-wip (lane 1, the 13:50 ruling), lane3/fault-tslist-wip and lane3/fog-enum-gl-wip (lane 13), lane2/join-itemtbls-634dc0-wip and joins-datatbls-2 (lane 13).
+    - **Half on main, owner to decide:** lane 12's types-7/8/10, decls-12/13, d2game-decls-offer, localcopy-2/3 (about 75% of their removals are on main, probably reruns of the same tools). **Lane 12:** rerun the tool on the newest main for what is left, rather than taking these.
 - **HANDOVER (14:40 PT Sun, the user): only lanes 1, 11, 12, 13 (and 14 on Iblis-Engine) are running now.** Lanes 2-9 and 15 have run out of usage. Their scopes go to the four that continue; check every Claimed line first, since a stopped lane's claims lapse now.
     - **Lane 1 (types and structs)** takes lanes 4, 5, 8 and 9's struct and type work: private struct definitions (199 files), local copies, D2Client's type_disagreement. Open pieces:
         - lane4/item-gfx-context (held: UNIT/Item.cpp count-sensitive, needs a pin)
