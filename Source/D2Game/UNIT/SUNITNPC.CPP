@@ -2137,7 +2137,7 @@ int __fastcall D2GAME_NPC_RemoveStates(D2UnitStrc* pUnit)
             D2StatListStrc* pStatList = STATLIST_GetStatListFromUnitAndState(pUnit, nState);
             if (pStatList)
             {
-                D2Common_10474(pUnit, pStatList);
+                STATLIST_ExpireUnitStatList(pUnit, pStatList);
                 STATLIST_FreeStatList(pStatList);
                 bStateRemoved = 1;
             }
@@ -2166,7 +2166,7 @@ void __fastcall SUNITNPC_PetIterate_Heal(D2GameStrc* pGame, D2UnitStrc* pOwner, 
     D2StatListStrc* pStatListPoison = STATLIST_GetStatListFromUnitAndState(pUnit, STATE_POISON);
     if (pStatListPoison)
     {
-        D2Common_10474(pUnit, pStatListPoison);
+        STATLIST_ExpireUnitStatList(pUnit, pStatListPoison);
         STATLIST_FreeStatList(pStatListPoison);
         *(unsigned char*)pPlaySoundArg = 1;
     }
@@ -2174,7 +2174,7 @@ void __fastcall SUNITNPC_PetIterate_Heal(D2GameStrc* pGame, D2UnitStrc* pOwner, 
     D2StatListStrc* pStatListFreeze = STATLIST_GetStatListFromUnitAndState(pUnit, STATE_FREEZE);
     if (pStatListFreeze)
     {
-        D2Common_10474(pUnit, pStatListFreeze);
+        STATLIST_ExpireUnitStatList(pUnit, pStatListFreeze);
         STATLIST_FreeStatList(pStatListFreeze);
         *(unsigned char*)pPlaySoundArg = 1;
     }
@@ -2217,7 +2217,7 @@ void __fastcall D2GAME_NPC_HealPlayer(D2GameStrc* pGame, D2UnitStrc* pUnit, D2Un
     D2StatListStrc* pStatListPoison = STATLIST_GetStatListFromUnitAndState(pUnit, STATE_POISON);
     if (pStatListPoison)
     {
-        D2Common_10474(pUnit, pStatListPoison);
+        STATLIST_ExpireUnitStatList(pUnit, pStatListPoison);
         STATLIST_FreeStatList(pStatListPoison);
         bPlaySound = 1;
     }
@@ -2225,7 +2225,7 @@ void __fastcall D2GAME_NPC_HealPlayer(D2GameStrc* pGame, D2UnitStrc* pUnit, D2Un
     D2StatListStrc* pStatListFreeze = STATLIST_GetStatListFromUnitAndState(pUnit, STATE_FREEZE);
     if (pStatListFreeze)
     {
-        D2Common_10474(pUnit, pStatListFreeze);
+        STATLIST_ExpireUnitStatList(pUnit, pStatListFreeze);
         STATLIST_FreeStatList(pStatListFreeze);
         bPlaySound = 1;
     }

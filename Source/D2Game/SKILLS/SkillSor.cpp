@@ -1344,7 +1344,7 @@ int __fastcall SKILLS_EventFunc24_EnergyShield(D2GameStrc* pGame, int nEvent, D2
         D2StatListStrc* pStatList = STATLIST_GetStatListFromUnitAndState(pAttacker, pSkillsTxtRecord->nAuraState);
         if (pStatList)
         {
-            D2Common_10474(pAttacker, pStatList);
+            STATLIST_ExpireUnitStatList(pAttacker, pStatList);
             STATLIST_FreeStatList(pStatList);
             return 1;
         }

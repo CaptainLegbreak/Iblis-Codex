@@ -529,7 +529,7 @@ static D2StatListStrc* __stdcall SKILLS_GetOrRemoveStateStatList(D2UnitStrc* pUn
 
     if (pStatList)
     {
-        D2Common_10474(pUnit, pStatList);
+        STATLIST_ExpireUnitStatList(pUnit, pStatList);
         STATLIST_FreeStatList(pStatList);
     }
 
@@ -2808,7 +2808,7 @@ void __stdcall SKILLS_RefreshSkill(D2UnitStrc* pUnit, int nSkillId)
         D2StatListStrc* pOldStatList = STATLIST_GetStatListFromUnitAndState(pUnit, nPassiveState);
         if (pOldStatList)
         {
-            D2Common_10474(pUnit, pOldStatList);
+            STATLIST_ExpireUnitStatList(pUnit, pOldStatList);
             STATLIST_FreeStatList(pOldStatList);
         }
         return;
@@ -2820,7 +2820,7 @@ void __stdcall SKILLS_RefreshSkill(D2UnitStrc* pUnit, int nSkillId)
         D2StatListStrc* pOldStatList = STATLIST_GetStatListFromUnitAndState(pUnit, tArg3);
         if (pOldStatList)
         {
-            D2Common_10474(pUnit, pOldStatList);
+            STATLIST_ExpireUnitStatList(pUnit, pOldStatList);
             STATLIST_FreeStatList(pOldStatList);
         }
         return;
@@ -4359,7 +4359,7 @@ int __stdcall SKILLS_RemoveTransformStatesFromShapeshiftedUnit(D2UnitStrc* pUnit
             D2StatListStrc* pStatList = STATLIST_GetStatListFromUnitAndState(pUnit, nState);
             if (pStatList)
             {
-                D2Common_10474(pUnit, pStatList);
+                STATLIST_ExpireUnitStatList(pUnit, pStatList);
                 STATLIST_FreeStatList(pStatList);
             }
 
