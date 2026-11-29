@@ -940,9 +940,9 @@ void __fastcall AITACTICS_AddMessage(D2GameStrc* pGame, D2UnitStrc* pUnit, D2Uni
         const int nUnitGUID = !pUnit ? -1 : pUnit->dwUnitId;
         memcpy(&packet27.dwUnitGUID, &nUnitGUID, sizeof(nUnitGUID));
         packet27.nUnitType = UNIT_MONSTER;
-        packet27.nCount = 1;
-        packet27.pMessages[0].nMenu = 3;
-        packet27.pMessages[0].nStringId = wMessage;
+        packet27.tMessageList.bCount = 1;
+        packet27.tMessageList.pMessages[0].nMenu = 3;
+        packet27.tMessageList.pMessages[0].nStringId = wMessage;
         D2GAME_PACKETS_SendPacket0x27(pClient, &packet27);
     }
     else

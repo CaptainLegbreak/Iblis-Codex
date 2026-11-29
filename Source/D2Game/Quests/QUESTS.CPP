@@ -152,17 +152,7 @@ int __fastcall MONSTERUNIQUE_CheckMonTypeFlag(D2UnitStrc* pUnit, int nFlag); // 
 
 
 
-#pragma pack(push, 1)
-
-struct D2GSPacketSrv27
-{
-    unsigned char nHeader;
-    unsigned char nUnitType;
-    int dwUnitGUID;
-    D2MessageListStrc tMessageList;
-};
-
-#pragma pack(pop)
+#include "D2GSPacketSrv27.h"
 
 
 
@@ -2003,7 +1993,8 @@ void __fastcall QUESTS_NPCActivateSpeeches(D2GameStrc* pGame, D2UnitStrc* pPlaye
 
     D2GSPacketSrv27 tPacket27;
     tPacket27.nHeader = 0x27;
-    tPacket27.dwUnitGUID = QUESTS_GetUnitGUIDInline(pTarget);
+    const int nTargetGUID = QUESTS_GetUnitGUIDInline(pTarget);
+    memcpy(&tPacket27.dwUnitGUID, &nTargetGUID, sizeof(nTargetGUID));
     tPacket27.nUnitType = QUESTS_GetUnitTypeInline(pTarget);
     TEXT_CreateMessageListFromTextHeader(pTextHeader, &tPacket27.tMessageList);
     D2GAME_PACKETS_SendPacket0x27(pClient, &tPacket27);

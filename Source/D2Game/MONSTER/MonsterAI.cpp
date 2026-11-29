@@ -115,13 +115,7 @@ int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char*
 
 void __fastcall SUNITPROXY_FreeNpcGamble(D2GameStrc* pGame, D2UnitStrc* pNpc, D2UnitStrc* pPlayer); // 0x00537190
 
-struct D2GSPacketSrv27
-{
-    unsigned char nHeader;
-    unsigned char nUnitType;
-    D2PackedGuidStrc dwUnitGUID;
-    D2MessageListStrc messageList;
-};
+#include "D2GSPacketSrv27.h"
 
 extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize); // 0x00681CE0
 
@@ -376,7 +370,7 @@ static int __stdcall MONSTERAI_TryStartNpcInteraction(D2GameStrc* pGame, D2Monst
     else
         nValue = pTarget->dwUnitType;
     packet27.nUnitType = nValue;
-    TEXT_CreateMessageListFromTextHeader(pTextHeader, &packet27.messageList);
+    TEXT_CreateMessageListFromTextHeader(pTextHeader, &packet27.tMessageList);
     D2GAME_PACKETS_SendPacket0x27(pClient, &packet27);
     TEXT_FreeTextHeader(pTextHeader);
 
