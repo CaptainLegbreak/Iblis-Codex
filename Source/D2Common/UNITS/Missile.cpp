@@ -1109,7 +1109,7 @@ int __stdcall MISSILE_GetElementalLength(D2UnitStrc* pMissile, D2UnitStrc* pOwne
     return pRecord->nElementLength + nBonus;
 }
 
-static int GAME_GetUnitTypeOrInvalid(D2UnitStrc* pUnit)
+static inline int GAME_GetUnitTypeOrInvalid(D2UnitStrc* pUnit)
 {
     int nType = 6;
     if (pUnit)
@@ -1119,7 +1119,7 @@ static int GAME_GetUnitTypeOrInvalid(D2UnitStrc* pUnit)
     return nType;
 }
 
-static unsigned int MISSILE_GetLevelInline(D2UnitStrc* pMissile)
+static inline unsigned int MISSILE_GetLevelInline(D2UnitStrc* pMissile)
 {
     D2MissileDataStrc* pMissileData = GAME_GetUnitTypeOrInvalid(pMissile) == 3 ? pMissile->pMissileData : 0;
     if (!pMissileData)

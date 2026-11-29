@@ -656,8 +656,7 @@ extern const char gszField_monster[]; // 0x006ED574
 extern const char gszField_monequip[]; // 0x006ED57C
 
 
-// Kept noinline: a static whose callers here pass its arguments in registers (the #368 case).
-static int __declspec(noinline) DATATBLS_GetNextIntToken(char** ppString, char chSeparator);
+static int DATATBLS_GetNextIntToken(char** ppString, char chSeparator);
 
 struct D2TCExRecordArgStrc
 {
@@ -1527,7 +1526,7 @@ void __cdecl DATATBLS_CreateItemTypeTreasureClasses()
 }
 
 // 0x006543C0
-static char* DATATBLS_StripQuotes(char* szText)
+static inline char* DATATBLS_StripQuotes(char* szText)
 {
     if (*szText == '"')
         ++szText;
@@ -1540,7 +1539,7 @@ static char* DATATBLS_StripQuotes(char* szText)
 }
 
 // 0x006543F0
-static char* DATATBLS_GetNextStringToken(char** ppString, char chSeparator)
+static inline char* DATATBLS_GetNextStringToken(char** ppString, char chSeparator)
 {
     char* szToken = *ppString;
     *ppString = strchr(szToken, chSeparator);
@@ -2467,7 +2466,7 @@ D2MonSoundsTxt* __stdcall DATATBLS_GetMonSoundsTxtRecordFromMonsterId(int nMonst
     return 0;
 }
 
-static void DATATBLS_MakeCompCode(const char* szText, char* szCode)
+static inline void DATATBLS_MakeCompCode(const char* szText, char* szCode)
 {
     if (!szText[0])
     {

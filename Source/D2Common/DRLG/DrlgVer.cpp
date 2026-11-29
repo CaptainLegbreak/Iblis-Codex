@@ -36,7 +36,7 @@ void __fastcall DRLGVER_ReverseVertexList(D2DrlgVertexStrc** ppVertex);
 void __fastcall DRLGVER_GetCoordDiff(D2DrlgVertexStrc* pVertex, int* pDirectionX, int* pDirectionY);
 
 // build: symbol ?DRLGVER_AllocVertex@@YIPAUD2DrlgVertexStrc@@PAXE@Z 0x0067CDD0
-D2DrlgVertexStrc* __fastcall DRLGVER_AllocVertex(D2PoolSystemStrc* pMemPool, unsigned char nDirection)
+inline D2DrlgVertexStrc* __fastcall DRLGVER_AllocVertex(D2PoolSystemStrc* pMemPool, unsigned char nDirection)
 {
     D2DrlgVertexStrc* pVertex = (D2DrlgVertexStrc*)FOG_AllocPool(pMemPool, sizeof(D2DrlgVertexStrc), ".\\DRLG\\DrlgVer.cpp", 19, 0);
     memset(pVertex, 0, sizeof(D2DrlgVertexStrc));
@@ -45,7 +45,7 @@ D2DrlgVertexStrc* __fastcall DRLGVER_AllocVertex(D2PoolSystemStrc* pMemPool, uns
 }
 
 // 0x0067CE00
-static void __stdcall DRLGVER_MarkVertex(D2DrlgVertexStrc* pVertex, int bInit)
+static inline void __stdcall DRLGVER_MarkVertex(D2DrlgVertexStrc* pVertex, int bInit)
 {
     pVertex->dwFlags |= 1;
     if (bInit)
@@ -187,7 +187,7 @@ next:
 }
 
 // 0x0067D030
-static void __fastcall DRLGVER_MakeVerticesRelative(D2DrlgCoordStrc* pCoords, D2DrlgVertexStrc* pFirst)
+static inline void __fastcall DRLGVER_MakeVerticesRelative(D2DrlgCoordStrc* pCoords, D2DrlgVertexStrc* pFirst)
 {
     D2DrlgVertexStrc* pVertex = pFirst;
     do

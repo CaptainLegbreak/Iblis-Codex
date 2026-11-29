@@ -1365,7 +1365,7 @@ static int __stdcall SKILLS_GetBonusSkillLevel(D2UnitStrc* pUnit, D2SkillStrc* p
 
 // @ref 0x00644180
 // 0x006442A0
-int __stdcall SKILLS_GetSkillLevel(D2UnitStrc* pUnit, D2SkillStrc* pSkill, int bBonus)
+inline int __stdcall SKILLS_GetSkillLevel(D2UnitStrc* pUnit, D2SkillStrc* pSkill, int bBonus)
 {
     int nSkillLevel = 0;
     int nMaxLevel = 0;
@@ -2059,7 +2059,7 @@ int __stdcall sub_00645030_AlwaysZero(int nUnused)
 }
 
 // 0x00645040
-int __stdcall SKILLS_GetClassIdFromSkillId(int nSkillId)
+inline int __stdcall SKILLS_GetClassIdFromSkillId(int nSkillId)
 {
     D2SkillsTxt* pSkillsTxtRecord = DATATBLS_GetSkillsTxtRecord(nSkillId);
 
@@ -2097,7 +2097,7 @@ void __stdcall SKILLS_SetQuantity(D2SkillStrc* ptSkill, int nValue)
 }
 
 // 0x00645160
-static int __stdcall SKILLS_ConvertShapeshiftMonMode(int nMode, int nClass)
+static inline int __stdcall SKILLS_ConvertShapeshiftMonMode(int nMode, int nClass)
 {
     return (nClass == 6 && nMode == 4) ? 12 : gnShapeshiftMonModes[nMode];
 }

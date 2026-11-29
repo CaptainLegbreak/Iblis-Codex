@@ -790,7 +790,7 @@ D2ActiveRoomStrc* __stdcall DUNGEON_GetRoomFromAct(D2DrlgActStrc* pAct)
 }
 
 // 0x0061A1B0
-int __stdcall DUNGEON_GetLevelIdFromRoom(D2ActiveRoomStrc* pRoom)
+inline int __stdcall DUNGEON_GetLevelIdFromRoom(D2ActiveRoomStrc* pRoom)
 {
     if (!pRoom)
     {
@@ -932,7 +932,7 @@ void __stdcall DUNGEON_SetRoomUnitsActive(D2ActiveRoomStrc* pRoom, int bSet)
 }
 
 // 0x0061A550
-static int DUNGEON_ValidateRoomClients(D2ActiveRoomStrc* pRoom)
+static inline int DUNGEON_ValidateRoomClients(D2ActiveRoomStrc* pRoom)
 {
     for (unsigned int i = 0; i < pRoom->nNumClients; ++i)
     {

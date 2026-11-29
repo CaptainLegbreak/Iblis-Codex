@@ -149,7 +149,7 @@ static int DRLGACTIVATE_RoomEx_EnsureHasRoom(D2PoolSystemStrc* pMemPool, D2DrlgR
 }
 
 // 0x0061B1D0
-static void DRLGACTIVATE_RoomExStatusUnlink(D2DrlgRoomStrc* pDrlgRoom)
+static inline void DRLGACTIVATE_RoomExStatusUnlink(D2DrlgRoomStrc* pDrlgRoom)
 {
     if (pDrlgRoom->pStatusPrev && pDrlgRoom->pStatusNext)
     {
@@ -179,19 +179,19 @@ static void DRLGACTIVATE_ForceRoomExStatusImpl(D2DrlgRoomStrc* pDrlgRoom, unsign
 }
 
 // 0x0061B290
-static void DRLGACTIVATE_ForceRoomExStatus_ClientInRoom(D2DrlgRoomStrc* pDrlgRoom)
+static inline void DRLGACTIVATE_ForceRoomExStatus_ClientInRoom(D2DrlgRoomStrc* pDrlgRoom)
 {
     DRLGACTIVATE_ForceRoomExStatusImpl(pDrlgRoom, 0);
 }
 
 // 0x0061B2A0
-static void DRLGACTIVATE_ForceRoomExStatus_ClientInSight(D2DrlgRoomStrc* pDrlgRoom)
+static inline void DRLGACTIVATE_ForceRoomExStatus_ClientInSight(D2DrlgRoomStrc* pDrlgRoom)
 {
     DRLGACTIVATE_ForceRoomExStatusImpl(pDrlgRoom, 1);
 }
 
 // 0x0061B2B0
-static void DRLGACTIVATE_ForceRoomExStatus_Untile(D2DrlgRoomStrc* pDrlgRoom)
+static inline void DRLGACTIVATE_ForceRoomExStatus_Untile(D2DrlgRoomStrc* pDrlgRoom)
 {
     DRLGACTIVATE_ForceRoomExStatusImpl(pDrlgRoom, 3);
 }
@@ -242,7 +242,7 @@ static inline void DRLGACTIVATE_SetStatusIfUnreferenced(D2DrlgRoomStrc* pDrlgRoo
     }
 }
 
-static bool RoomExHasRefCount(D2DrlgRoomStrc* pDrlgRoom, int nMaxStatus)
+static inline bool RoomExHasRefCount(D2DrlgRoomStrc* pDrlgRoom, int nMaxStatus)
 {
     for (int i = 0; i <= nMaxStatus; i++)
     {
@@ -649,7 +649,7 @@ unsigned char __fastcall DRLGACTIVATE_GetRoomStatusFlags(D2DrlgRoomStrc* pDrlgRo
 }
 
 // 0x0061BAF0
-static void DRLGACTIVATE_ForceRoomExStatus_ClientOutOfSight(D2DrlgRoomStrc* pDrlgRoom)
+static inline void DRLGACTIVATE_ForceRoomExStatus_ClientOutOfSight(D2DrlgRoomStrc* pDrlgRoom)
 {
     DRLGACTIVATE_ForceRoomExStatusImpl(pDrlgRoom, 2);
     if (pDrlgRoom->wRoomsInList[1])

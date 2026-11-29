@@ -101,7 +101,7 @@ void __fastcall DATATBLS_UnloadBeltsTxt()
 }
 
 // 0x00660C70
-static D2BeltsTxt* DATATBLS_GetBeltsTxtRecordFromIndex(int nIndex)
+static inline D2BeltsTxt* DATATBLS_GetBeltsTxtRecordFromIndex(int nIndex)
 {
     BELTS_ASSERT(sgptBeltInitStats, 121);
     D2BeltsTxt* pBeltsTxtRecord = &sgptBeltInitStats[nIndex];

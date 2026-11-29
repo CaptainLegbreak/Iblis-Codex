@@ -246,7 +246,7 @@ int __fastcall DRLGLOGIC_SetTileCoordList(D2DrlgRoomStrc* pDrlgRoom, D2DrlgTileD
 }
 
 // 0x0066C660
-D2DrlgLogicalRoomInfoStrc* __fastcall DRLGLOGIC_AllocLogicalRoomInfo(D2PoolSystemStrc* pMemPool, int nUnused, D2DrlgRoomStrc* pDrlgRoom)
+inline D2DrlgLogicalRoomInfoStrc* __fastcall DRLGLOGIC_AllocLogicalRoomInfo(D2PoolSystemStrc* pMemPool, int nUnused, D2DrlgRoomStrc* pDrlgRoom)
 {
     D2DrlgLogicalRoomInfoStrc* pLogicalRoomInfo = (D2DrlgLogicalRoomInfoStrc*)FOG_AllocPool(pMemPool, sizeof(D2DrlgLogicalRoomInfoStrc), ".\\DRLG\\DrlgLogic.cpp", 223, 0);
     memset(pLogicalRoomInfo, 0, sizeof(D2DrlgLogicalRoomInfoStrc));
@@ -255,7 +255,7 @@ D2DrlgLogicalRoomInfoStrc* __fastcall DRLGLOGIC_AllocLogicalRoomInfo(D2PoolSyste
 }
 
 // 0x0066C6A0
-static void DRLGLOGIC_AllocCoordListArray(D2PoolSystemStrc* pMemPool, D2DrlgLogicalRoomInfoStrc* pLogicalRoomInfo, int nLists)
+static inline void DRLGLOGIC_AllocCoordListArray(D2PoolSystemStrc* pMemPool, D2DrlgLogicalRoomInfoStrc* pLogicalRoomInfo, int nLists)
 {
     pLogicalRoomInfo->nLists = nLists;
     pLogicalRoomInfo->pCoordList = (D2RoomCoordListStrc*)FOG_AllocPool(pMemPool, sizeof(D2RoomCoordListStrc) * nLists, ".\\DRLG\\DrlgLogic.cpp", 233, 0);
@@ -340,7 +340,7 @@ static void __stdcall DRLGLOGIC_MarkWallTilesInGrid(D2DrlgRoomStrc* pDrlgRoom, D
 }
 
 // 0x0066C840
-int __fastcall DRLG_CheckLayer1ButNotWallObject(D2DrlgTileDataStrc* pTileData)
+inline int __fastcall DRLG_CheckLayer1ButNotWallObject(D2DrlgTileDataStrc* pTileData)
 {
     if ((pTileData->dwFlags & 0x1C000) != 0x4000)
     {
@@ -536,7 +536,7 @@ void __fastcall DRLGLOGIC_AllocCoordLists(D2DrlgRoomStrc* pDrlgRoom)
 }
 
 // 0x0066CDA0
-static D2RoomCoordListStrc* DRLGLOGIC_GetRoomCoordListAtTile(D2DrlgRoomStrc* pDrlgRoom, int nX, int nY)
+static inline D2RoomCoordListStrc* DRLGLOGIC_GetRoomCoordListAtTile(D2DrlgRoomStrc* pDrlgRoom, int nX, int nY)
 {
     if (!pDrlgRoom->pLogicalRoomInfo)
     {
@@ -555,7 +555,7 @@ static D2RoomCoordListStrc* DRLGLOGIC_GetRoomCoordListAtTile(D2DrlgRoomStrc* pDr
 }
 
 // 0x0066CDE0
-static int DRLGLOGIC_GetCoordListIndexAtTile(D2DrlgRoomStrc* pDrlgRoom, int nX, int nY)
+static inline int DRLGLOGIC_GetCoordListIndexAtTile(D2DrlgRoomStrc* pDrlgRoom, int nX, int nY)
 {
     D2RoomCoordListStrc* pRoomCoordList = DRLGLOGIC_GetRoomCoordListAtTile(pDrlgRoom, nX, nY);
     if (pRoomCoordList)
