@@ -43,7 +43,7 @@ int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
 extern D2ConfigStrc* gpLaunchRecord; // 0x007795D4
 
 
-int __fastcall D2Win_10051(D2WinTextBoxStrc* ptTextData, const Unicode* wszText, int nColor, char bIsWrapped, int nIndent); // 0x004FC9B0
+int __fastcall TEXTBOX_AddLine(D2WinTextBoxStrc* ptTextData, const Unicode* wszText, int nColor, char bIsWrapped, int nIndent); // 0x004FC9B0
 
 void __fastcall MAINMENUS_ShowText(const Unicode* pText, D2LaunchDoneFn pfnDone); // 0x00433450
 
@@ -177,7 +177,7 @@ void __cdecl MAINMENUS_UpdateStatus()
     const unsigned long nCounter = (GetTickCount() - gdwStatusStart) / 250 % 20 + 1;
     sprintf(szText, "%.*s", nCounter, "....................");
     sub_004FB6A0_ClearText(gpCounterText);
-    D2Win_10045(gpCounterText, szText);
+    TEXTBOX_AddAnsiText(gpCounterText, szText);
 }
 
 // 0x00436C10
@@ -309,9 +309,9 @@ void __cdecl MAINMENUS_CreateEmailScreen()
     }
     CHARSEL_CreateBaseScreen();
     D2WinControlStrc* pControl = MAINMENUS_CreateControl(0x12B);
-    D2Win_10051(static_cast<D2WinTextBoxStrc*>(pControl), D2LANG_GetStringFromTblIndex(0x2B6A), 0x0, 0x0, 0x0);
+    TEXTBOX_AddLine(static_cast<D2WinTextBoxStrc*>(pControl), D2LANG_GetStringFromTblIndex(0x2B6A), 0x0, 0x0, 0x0);
     pControl = MAINMENUS_CreateControl(0x12E);
-    D2Win_10051(static_cast<D2WinTextBoxStrc*>(pControl), D2LANG_GetStringFromTblIndex(0x2B5F), 0x0, 0x0, 0x0);
+    TEXTBOX_AddLine(static_cast<D2WinTextBoxStrc*>(pControl), D2LANG_GetStringFromTblIndex(0x2B5F), 0x0, 0x0, 0x0);
     MAINMENUS_CreateControl(0x12F);
     pControl = MAINMENUS_CreateControl(0x130);
     sub_004FD060_SetText(pControl, D2LANG_GetStringFromTblIndex(0x1468));
@@ -350,13 +350,13 @@ void __cdecl MAINMENUS_CreateInfoScreen()
     }
     CHARSEL_CreateBaseScreen();
     D2WinControlStrc* pControl = MAINMENUS_CreateControl(0x135);
-    D2Win_10051(static_cast<D2WinTextBoxStrc*>(pControl), D2LANG_GetStringFromTblIndex(0x2B65), 0x0, 0x0, 0x0);
+    TEXTBOX_AddLine(static_cast<D2WinTextBoxStrc*>(pControl), D2LANG_GetStringFromTblIndex(0x2B65), 0x0, 0x0, 0x0);
     pControl = MAINMENUS_CreateControl(0x136);
-    D2Win_10051(static_cast<D2WinTextBoxStrc*>(pControl), D2LANG_GetStringFromTblIndex(0x2B66), 0x0, 0x0, 0x0);
+    TEXTBOX_AddLine(static_cast<D2WinTextBoxStrc*>(pControl), D2LANG_GetStringFromTblIndex(0x2B66), 0x0, 0x0, 0x0);
     pControl = MAINMENUS_CreateControl(0x137);
-    D2Win_10051(static_cast<D2WinTextBoxStrc*>(pControl), D2LANG_GetStringFromTblIndex(0x2B67), 0x0, 0x0, 0x0);
+    TEXTBOX_AddLine(static_cast<D2WinTextBoxStrc*>(pControl), D2LANG_GetStringFromTblIndex(0x2B67), 0x0, 0x0, 0x0);
     pControl = MAINMENUS_CreateControl(0x138);
-    D2Win_10051(static_cast<D2WinTextBoxStrc*>(pControl), D2LANG_GetStringFromTblIndex(0x2B68), 0x0, 0x0, 0x0);
+    TEXTBOX_AddLine(static_cast<D2WinTextBoxStrc*>(pControl), D2LANG_GetStringFromTblIndex(0x2B68), 0x0, 0x0, 0x0);
     MAINMENUS_CreateControl(0x139);
     MAINMENUS_CreateControl(0x13A);
     MAINMENUS_CreateControl(0x13B);
@@ -433,9 +433,9 @@ void __cdecl MAINMENUS_CreatePasswordScreen()
     }
     CHARSEL_CreateBaseScreen();
     D2WinControlStrc* pControl = MAINMENUS_CreateControl(0x13D);
-    D2Win_10051(static_cast<D2WinTextBoxStrc*>(pControl), D2LANG_GetStringFromTblIndex(0x2B6C), 0x0, 0x0, 0x0);
+    TEXTBOX_AddLine(static_cast<D2WinTextBoxStrc*>(pControl), D2LANG_GetStringFromTblIndex(0x2B6C), 0x0, 0x0, 0x0);
     pControl = MAINMENUS_CreateControl(0x13E);
-    D2Win_10051(static_cast<D2WinTextBoxStrc*>(pControl), D2LANG_GetStringFromTblIndex(0x2B70), 0x0, 0x0, 0x0);
+    TEXTBOX_AddLine(static_cast<D2WinTextBoxStrc*>(pControl), D2LANG_GetStringFromTblIndex(0x2B70), 0x0, 0x0, 0x0);
     MAINMENUS_CreateControl(0x13F);
     pControl = MAINMENUS_CreateControl(0x140);
     sub_004FD060_SetText(pControl, D2LANG_GetStringFromTblIndex(0x1468));
@@ -520,7 +520,7 @@ void __cdecl MAINMENUS_CreateStatusScreen()
     D2Win_10030_CONTROL_ToggleFourthFlag(pOther, 0x1);
     D2WinControlStrc* pText = MAINMENUS_CreateFromTemplate(0xE4);
     D2Win_10030_CONTROL_ToggleFourthFlag(pText, 0x1);
-    D2Win_10051(static_cast<D2WinTextBoxStrc*>(pText), D2LANG_GetStringFromTblIndex(0x1433), 0x0, 0x0, 0x0);
+    TEXTBOX_AddLine(static_cast<D2WinTextBoxStrc*>(pText), D2LANG_GetStringFromTblIndex(0x1433), 0x0, 0x0, 0x0);
     gpStatusText = MAINMENUS_CreateFromTemplate(0xE5);
     D2Win_10030_CONTROL_ToggleFourthFlag(gpStatusText, 0x1);
     gpCounterText = MAINMENUS_CreateFromTemplate(0xE6);

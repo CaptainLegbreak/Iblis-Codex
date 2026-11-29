@@ -92,8 +92,8 @@ int __cdecl sub_00449B70_Receive(); // 0x00449B70
 int __cdecl GAME_GetMcpGameToken(); // 0x00449BE0
 int __cdecl GAME_GetConnectError(); // 0x00449C00
 int __cdecl GAME_IsMcpCreateQueued(); // 0x00449E40
-int __fastcall D2Win_10053(D2WinTextBoxStrc* pTextBox, int nLine); // 0x004FBA30
-int __fastcall D2Win_10055(D2WinTextBoxStrc* pTextBox); // 0x004FBAB0
+int __fastcall TEXTBOX_SetCurrentLine(D2WinTextBoxStrc* pTextBox, int nLine); // 0x004FBA30
+int __fastcall TEXTBOX_GetVisibleLineCount(D2WinTextBoxStrc* pTextBox); // 0x004FBAB0
 int __fastcall EDITBOX_SelectAll(D2WinEditBoxStrc* pEditBox); // 0x004FDD00
 int __fastcall WINMAIN_SendMcpJoinGame(const char* szName, const char* szRealm, unsigned short wRequestId); // 0x0044A4E0
 int __fastcall sub_004F9710_TestFlag(D2WinControlStrc* pControl); // 0x004F9710
@@ -126,7 +126,7 @@ void __cdecl CHATDLG_UpdateJoinButtonState(); // 0x004437E0
 void __cdecl sub_00444020(); // 0x00444020
 void __cdecl CHARSEL_RequestGameList(); // 0x00445020
 void __cdecl COMCALLBACK_RefreshChannelList(); // 0x00447BB0
-void __fastcall D2Win_10046(D2WinControlStrc* pTextBox, const char* szText, int nArg); // 0x004FCFF0
+void __fastcall TEXTBOX_AddUtf8TextColored(D2WinControlStrc* pTextBox, const char* szText, int nArg); // 0x004FCFF0
 int __fastcall MAINMENUS_JoinGame(const char* szGameName, unsigned short wFlags, char nMode, const char* szPassword); // 0x00434A00
 void __fastcall sub_0044B210_SetHandlers(void (__fastcall* pfnA)(int, int), void (__cdecl* pfnB)()); // 0x0044B210
 void __fastcall CONTROL_SetEnabled(D2WinControlStrc* pControl, int nFlags); // 0x004F96F0

@@ -53,11 +53,11 @@ unsigned char __stdcall PALETTE_FindPaletteIndex(unsigned char nRed, unsigned ch
 int __fastcall PALETTE_LoadActPalette(unsigned char nAct); // 0x004FB480
 int __stdcall PALETTE_LoadPalettes(const char* pszPalDatFilename, const char* pszPalPL2Filename); // 0x004FB500
 void __fastcall TEXTBOX_SetSmallGap(int nValue); // 0x004FB590
-int __fastcall D2Win_10047(D2WinTextBoxStrc* ptTextData); // 0x004FB6A0
-int __fastcall D2Win_10062(D2WinTextBoxStrc* ptTextData, int nWrappedLineGap, int nLineGap); // 0x004FB740
+int __fastcall TEXTBOX_ClearLines(D2WinTextBoxStrc* ptTextData); // 0x004FB6A0
+int __fastcall TEXTBOX_SetLineGaps(D2WinTextBoxStrc* ptTextData, int nWrappedLineGap, int nLineGap); // 0x004FB740
 void __fastcall D2Win_10197(D2WinTextBoxStrc* pTextBox, int nLineNum); // 0x004FB870
 int __fastcall D2Win_10052_TEXTBOX_GetNumLines(D2WinTextBoxStrc* ptTextData); // 0x004FB910
-int __fastcall D2Win_10054(D2WinTextBoxStrc* ptTextData); // 0x004FB950
+int __fastcall TEXTBOX_GetCurrentLine(D2WinTextBoxStrc* ptTextData); // 0x004FB950
 int __fastcall D2Win_10049(D2WinTextBoxStrc* ptTextData); // 0x004FB990
 void __fastcall D2Win_10050_TEXTBOX_SetLine(D2WinTextBoxStrc* ptTextData, int nLine); // 0x004FB9D0
 void* __fastcall D2Win_10048(D2WinControl004FBB30Strc* pControl); // 0x004FBB30
@@ -69,8 +69,8 @@ int __fastcall D2Win_10193(D2WinTextBoxStrc* ptTextData, int nCurrentStep); // 0
 int __fastcall D2Win_10194(D2WinTextBoxStrc* ptTextData, D2WinTextBoxStrc* pLinkedTextBox); // 0x004FC6A0
 void __fastcall D2Win_10204(D2WinTextBoxStrc* ptTextData, int nPosition); // 0x004FC720
 int __fastcall D2Win_10057(D2WinControlStrc* pControl, const char* szText, int nLineNum, int nColumn); // 0x004FCD40
-void __fastcall D2Win_10045(D2WinControlStrc* pControl, const char* szText); // 0x004FCF80
-void __fastcall D2Win_10046(D2WinControlStrc* pTextBox, const char* szText, int nColor); // 0x004FCFF0
+void __fastcall TEXTBOX_AddAnsiText(D2WinControlStrc* pControl, const char* szText); // 0x004FCF80
+void __fastcall TEXTBOX_AddUtf8TextColored(D2WinControlStrc* pTextBox, const char* szText, int nColor); // 0x004FCFF0
 int __stdcall IMAGE_SetCoordinates(D2WinImageStrc* ptImageData, int nX, int nY); // 0x004FD0B0
 int __stdcall IMAGE_SetFrame(D2WinControl004FD110Strc* pControl, int nFrame); // 0x004FD110
 int __stdcall IMAGE_ForceNormalDrawMode(D2WinImageStrc* ptImageData, int nUnused); // 0x004FD170
@@ -80,7 +80,7 @@ void __fastcall TIMER_SetRepeating(D2WinTimerStrc* ptTimerData); // 0x004FDA50
 void __fastcall EDITBOX_SetKeyFilter(D2WinEditBoxStrc* ptEditData, void* pfKeyFilter); // 0x004FDAD0
 void __fastcall EDITBOX_SetChangeCallback(D2WinEditBoxStrc* ptEditData, void* pfOnChange); // 0x004FDB00
 int __stdcall D2Win_10078_IsNumber(void* unused1,void* unused2,const Character* text); // 0x004FE770
-int __fastcall D2Win_10076(D2WinControlStrc* pControl, const char* szText); // 0x004FFE10
+int __fastcall EDITBOX_SetAnsiText(D2WinControlStrc* pControl, const char* szText); // 0x004FFE10
 extern "C" int __fastcall IMAGE_GetAnimType(D2WinAnimImageStrc* ptAnim); // 0x00500310
 int __fastcall IMAGE_StartAnim(D2WinAnimImageStrc* ptAnim); // 0x00500340
 int __stdcall ANIMIMAGE_SetIsRunning(D2WinAnimImageStrc* ptAnim, int bIsRunning); // 0x00500810

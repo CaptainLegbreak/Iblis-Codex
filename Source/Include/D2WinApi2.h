@@ -17,9 +17,9 @@ void __fastcall CONTROL_SetEnabled(D2WinControlStrc* pControl, int nFlags); // 0
 void __stdcall D2WIN_SetDrawCursor(int bDrawCursor); // 0x004FA410
 void __stdcall D2Win_10030_CONTROL_ToggleFourthFlag(D2WinControlStrc* pControl, int bSet); // 0x004FA420
 void __cdecl ARCHIVE_UnloadExpansionArchives(); // 0x004FAD70
-int __fastcall D2Win_10051(D2WinTextBoxStrc* ptTextData, const Unicode* wszText, int nColor, char bIsWrapped, int nIndent); // 0x004FC9B0
+int __fastcall TEXTBOX_AddLine(D2WinTextBoxStrc* ptTextData, const Unicode* wszText, int nColor, char bIsWrapped, int nIndent); // 0x004FC9B0
 int __fastcall D2Win_10058(D2WinControlStrc* pControl, const Unicode* pText, int nLineNum, int nColumn); // 0x004FCD90
-void __fastcall D2Win_10044(D2WinControlStrc* pControl, const Unicode* pText); // 0x004FD060
+void __fastcall TEXTBOX_AddText(D2WinControlStrc* pControl, const Unicode* pText); // 0x004FD060
 const Unicode* __fastcall D2Win_10077_EDITBOX_GetText(D2WinEditBoxStrc* pEditBox); // 0x004FDD90
 int __fastcall EDITBOX_SetText(D2WinEditBoxStrc* pEditBox, const Unicode* pText); // 0x004FF5A0
 int __fastcall FONT_GetPartialTextWidthNoColor(const Unicode* wszText, int nTextLength); // 0x00501730

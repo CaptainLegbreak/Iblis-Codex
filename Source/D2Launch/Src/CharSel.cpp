@@ -422,7 +422,7 @@ void __cdecl CHARSEL_CreateCharListControls(); // 0x0043A800
 
 void __cdecl CHARSEL_FreeCharList(); // 0x00438EA0
 
-void __fastcall D2Win_10046(D2WinControlStrc* pTextBox, const char* szText, int nColor); // 0x004FCFF0
+void __fastcall TEXTBOX_AddUtf8TextColored(D2WinControlStrc* pTextBox, const char* szText, int nColor); // 0x004FCFF0
 
 void __cdecl CHARSEL_ShowMessage(); // 0x0043A5D0
 
@@ -438,7 +438,7 @@ int gdwGlobal_00779DB8; // 0x00779DB8
 
 void __cdecl CHARSEL_InitCharList(); // 0x0043AE30
 
-int __fastcall D2Win_10051(D2WinControlStrc* pTextBox, const Unicode* wszText, int nColor, char bIsWrapped, int nIndent); // 0x004FC9B0
+int __fastcall TEXTBOX_AddLine(D2WinControlStrc* pTextBox, const Unicode* wszText, int nColor, char bIsWrapped, int nIndent); // 0x004FC9B0
 
 extern D2CelFileStrc* gpCharSelectBckgCelFile; // 0x00779768
 
@@ -491,7 +491,7 @@ int __fastcall sub_004FBD20_GetLastRow(D2WinControlStrc* pControl); // 0x004FBD2
 
 void __fastcall sub_004FB9D0_Select(D2WinControlStrc* pControl, int nLine); // 0x004FB9D0
 
-int __fastcall D2Win_10053(D2WinTextBoxStrc* ptTextData, int nLine); // 0x004FBA30
+int __fastcall TEXTBOX_SetCurrentLine(D2WinTextBoxStrc* ptTextData, int nLine); // 0x004FBA30
 
 int __fastcall sub_00500960_IsPressed(D2WinControlStrc* pButton); // 0x00500960
 
@@ -1055,7 +1055,7 @@ void __cdecl CHARSEL_UpdateCharList()
 
             if (pEntry->nState == 2)
             {
-                D2Win_10051(gapRowControls[nRow], D2LANG_GetStringFromTblIndex(0x2B3B), 1, 0, 0);
+                TEXTBOX_AddLine(gapRowControls[nRow], D2LANG_GetStringFromTblIndex(0x2B3B), 1, 0, 0);
             }
             else if (!pEntry->nState)
             {
@@ -1080,7 +1080,7 @@ void __cdecl CHARSEL_UpdateCharList()
                     {
                         nColor = 4;
                     }
-                    D2Win_10046(gapRowControls[nRow], szTitle, nColor);
+                    TEXTBOX_AddUtf8TextColored(gapRowControls[nRow], szTitle, nColor);
                 }
 
                 strcat(szName, pEntry->szName);
@@ -1088,7 +1088,7 @@ void __cdecl CHARSEL_UpdateCharList()
                 {
                     sprintf(&szName[strlen(szName)], " {%s}", pEntry->szCode32A);
                 }
-                D2Win_10046(gapRowControls[nRow], szName, bHardcore ? 1 : 4);
+                TEXTBOX_AddUtf8TextColored(gapRowControls[nRow], szName, bHardcore ? 1 : 4);
 
                 CHARSEL_GetClassName(wszClass, pEntry->nType);
 
@@ -1113,15 +1113,15 @@ void __cdecl CHARSEL_UpdateCharList()
                 sub_005267E0(wszText, D2LANG_GetStringFromTblIndex(0xFD9));
                 sub_00526700(wszText, wszLevel);
                 sub_00526700(wszText, wszClass);
-                D2Win_10051(gapRowControls[nRow], wszText, 0, 0, 0);
+                TEXTBOX_AddLine(gapRowControls[nRow], wszText, 0, 0, 0);
 
                 if (pEntry->wFlags & 0x20)
                 {
-                    D2Win_10051(gapRowControls[nRow], D2LANG_GetStringFromTblIndex(0x58CB), 2, 0, 0);
+                    TEXTBOX_AddLine(gapRowControls[nRow], D2LANG_GetStringFromTblIndex(0x58CB), 2, 0, 0);
                 }
                 if (pEntry->nByte32E)
                 {
-                    D2Win_10051(gapRowControls[nRow], D2LANG_GetStringFromTblIndex(0x2AAF), 4, 0, 0);
+                    TEXTBOX_AddLine(gapRowControls[nRow], D2LANG_GetStringFromTblIndex(0x2AAF), 4, 0, 0);
                 }
 
                 const unsigned int nExpireTime = pEntry->nExpireTime;
@@ -1149,7 +1149,7 @@ void __cdecl CHARSEL_UpdateCharList()
                         }
                     }
                     sub_005269D0_FormatText(100, wszText, D2LANG_GetStringFromTblIndex(nString), nDays);
-                    D2Win_10051(gapRowControls[nRow], wszText, nColor, 0, 0);
+                    TEXTBOX_AddLine(gapRowControls[nRow], wszText, nColor, 0, 0);
                 }
             }
 
@@ -1249,7 +1249,7 @@ void __cdecl CHARSEL_RefreshCharList()
                 char* end=text+length;
                 sprintf(end,gszTagFormat,entry->szCode32A);
             }
-            D2Win_10046(gapRowControls[row],text,hardcore?1:4);
+            TEXTBOX_AddUtf8TextColored(gapRowControls[row],text,hardcore?1:4);
             CHARSEL_GetClassName(className,entry->nType);
             Unicode description[100];
             Unicode level[10];
@@ -1641,8 +1641,8 @@ BUILD_MODEL:
     sub_004FB6A0_ClearText(gpCharNameText);
     if(strlen(gpCurrentCharEntry->szCode32A)) {
         sprintf(text,gszNameTagFormat,gpCurrentCharEntry->szName,gpCurrentCharEntry->szCode32A);
-        D2Win_10046(gpCharNameText,text,0);
-    } else D2Win_10046(gpCharNameText,gpCurrentCharEntry->szName,0);
+        TEXTBOX_AddUtf8TextColored(gpCharNameText,text,0);
+    } else TEXTBOX_AddUtf8TextColored(gpCharNameText,gpCurrentCharEntry->szName,0);
     sub_004FB6A0_ClearText(gpCharDescriptionText);
     CHARSEL_GetClassName(className,gpCurrentCharEntry->nType);
     Unicode description[100];
@@ -2351,12 +2351,12 @@ void __cdecl CHARSEL_CreateCharListControls()
         }
 
         sub_004FC9B0_SetText(gpControl_00779C7C, D2LANG_GetStringFromTblIndex(0x2B31), 0, 0, 0);
-        D2Win_10062((D2WinTextBoxStrc*)gpControl_00779D9C, -6, 0);
+        TEXTBOX_SetLineGaps((D2WinTextBoxStrc*)gpControl_00779D9C, -6, 0);
         for (int i = 0; ; ++i)
         {
             char* szName = i < GAME_GetSlotNameCount() ? MAINMENUS_GetSlotName(i) : 0;
             if (!szName) { break; }
-            D2Win_10045(gpNameControl, szName);
+            TEXTBOX_AddAnsiText(gpNameControl, szName);
             if (!SStrCmpI(gszPreferredRealm, szName, 0x7FFFFFFF))
             {
                 D2Win_10050_TEXTBOX_SetLine((D2WinTextBoxStrc*)gpNameControl, i);
@@ -2580,8 +2580,8 @@ void __fastcall CHARSEL_UseName(char* szName)
     gbFlag_00779DD8 = 0;
     if (gnLaunchMode == 1)
     {
-        D2Win_10047((D2WinTextBoxStrc*)gpControl_00779D8C);
-        D2Win_10046(gpControl_00779D8C, szName, 0);
+        TEXTBOX_ClearLines((D2WinTextBoxStrc*)gpControl_00779D8C);
+        TEXTBOX_AddUtf8TextColored(gpControl_00779D8C, szName, 0);
         CHARSEL_RequestCharList(szName);
     }
     else if (gnLaunchMode == 0 || gnLaunchMode == 3 || gnLaunchMode == 2)
@@ -2634,7 +2634,7 @@ void __cdecl CHARSEL_InitCharList()
         {
             gapRowControlsX[i] = MAINMENUS_CreateControl(i + 0x8C);
 // build: symbol ?gszSpace@* 0x006FFC44
-            D2Win_10045((D2WinControlStrc*)gapRowControlsX[i], gszSpace);
+            TEXTBOX_AddAnsiText((D2WinControlStrc*)gapRowControlsX[i], gszSpace);
         }
         TEXTBOX_SetSmallGap(1);
         gapRowControls[i] = MAINMENUS_CreateControl(i + 0x84);

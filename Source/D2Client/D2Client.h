@@ -692,7 +692,7 @@ void __cdecl LOG_11100(int nThreadId, int nLogLevel, int nComponent, int nSubsys
 void __fastcall ARCHIVE_CloseFile(void* hArchive, void* hFile); // 0x00516E84
 void __fastcall ARCHIVE_ReadFileToBuffer(void* hArchive, void* hFile, void* pBuffer, unsigned int dwBytesToRead); // 0x00516F85
 void __fastcall D2SOUND_SetStreamChannelValue(int nArg); // 0x005148F0
-void __fastcall D2Win_10045(D2WinControlStrc* pControl, const char* szText); // 0x004FCF80
+void __fastcall TEXTBOX_AddAnsiText(D2WinControlStrc* pControl, const char* szText); // 0x004FCF80
 void __fastcall FOG_GetInstallPath(char* szPath, int nBufferSize); // 0x00406BA0
 int __fastcall FOG_FCloseFile(void* pArg); // 0x004068F0
 void __fastcall FOG_AsyncDataFree(AsyncData* ptAsyncData); // 0x0040AB00

@@ -721,18 +721,18 @@ void __cdecl COMCALLBACK_BuildCreateScreen()
     gpCharInfo->nByte210 = 0;
     gpPanelBackground = CONTROL_Create(&gtCreateGameBckgImageInit);
     gpPanelTitle = CONTROL_Create(&gtCreateGameTitleInit);
-    D2Win_10044(gpPanelTitle, D2LANG_GetStringFromTblIndex(0x141E));
+    TEXTBOX_AddText(gpPanelTitle, D2LANG_GetStringFromTblIndex(0x141E));
     gpPanelText = CONTROL_Create(&gtCreateNameLabelInit);
-    D2Win_10044(gpPanelText, D2LANG_GetStringFromTblIndex(0x149A));
+    TEXTBOX_AddText(gpPanelText, D2LANG_GetStringFromTblIndex(0x149A));
     gpCreatePasswordLabel = CONTROL_Create(&gtCreatePasswordLabelInit);
-    D2Win_10044(gpCreatePasswordLabel, D2LANG_GetStringFromTblIndex(0x1488));
+    TEXTBOX_AddText(gpCreatePasswordLabel, D2LANG_GetStringFromTblIndex(0x1488));
     gpCreateDescLabel = CONTROL_Create(&gtCreateDescLabelInit);
-    D2Win_10044(gpCreateDescLabel, D2LANG_GetStringFromTblIndex(0x1489));
+    TEXTBOX_AddText(gpCreateDescLabel, D2LANG_GetStringFromTblIndex(0x1489));
 // build: symbol ?MCPCONNECT_QueryAddress@* 0x00449B30
     if (MCPCONNECT_QueryAddress())
     {
         gpMaxPlayersLabel = CONTROL_Create(&gtMaxPlayersLabelInit);
-        D2Win_10044(gpMaxPlayersLabel, D2LANG_GetStringFromTblIndex(0x148A));
+        TEXTBOX_AddText(gpMaxPlayersLabel, D2LANG_GetStringFromTblIndex(0x148A));
     }
     gpCreateButton = CONTROL_Create(&gtCreateButtonInit);
     gpPanelCancelButton = CONTROL_Create(&gtControlInit_0070E110);

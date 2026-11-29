@@ -58,7 +58,7 @@ extern char* gpszName; // 0x00779DB0
 extern "C" void* __cdecl memset(void* pDest, int nValue, unsigned int nSize);
 void __cdecl CHARSEL_InitCharList(); // 0x0043AE30
 void __fastcall CHARSEL_UseName(char* szName); // 0x0043ADB0
-int __fastcall D2Win_10051(D2WinControlStrc* pTextBox, const Unicode* wszText, int nColor, char bIsWrapped, int nIndent); // 0x004FC9B0
+int __fastcall TEXTBOX_AddLine(D2WinControlStrc* pTextBox, const Unicode* wszText, int nColor, char bIsWrapped, int nIndent); // 0x004FC9B0
 extern D2CelFileStrc* gpCharSelectBckgCelFile; // 0x00779768
 extern int gnTopRow; // 0x00779DC8
 void __cdecl MAINMENUS_UpdateProgress(); // 0x0042F990
@@ -187,7 +187,7 @@ void __cdecl CHARSEL_InitCharSelectScreen()
         MAINMENUS_CreateControl(0x65);
         gpControl_00779D98 = MAINMENUS_CreateControl(0x67);
         gpControl_00779D8C = MAINMENUS_CreateControl(0x68);
-        D2Win_10051(MAINMENUS_CreateControl(0x66), D2LANG_GetStringFromTblIndex(0x2B32), 4, 0, 0);
+        TEXTBOX_AddLine(MAINMENUS_CreateControl(0x66), D2LANG_GetStringFromTblIndex(0x2B32), 4, 0, 0);
 
         int nFound = 0;
         if (SRegLoadString("Diablo II", "Preferred Realm", 0, gszPreferredRealm, 0x100))

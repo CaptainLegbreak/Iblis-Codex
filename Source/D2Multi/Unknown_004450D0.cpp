@@ -28,7 +28,7 @@ static void CHATDLG_ShowGameInfo(int nIndex)
         sub_004FCF80_SetTextA(gpGameInfoText, &pGame->szName[0x10]);
         sub_004FCF80_SetTextA(gpGameInfoText, "");
     }
-    D2Win_10053(static_cast<D2WinTextBoxStrc*>(gpGameInfoText), 0);
+    TEXTBOX_SetCurrentLine(static_cast<D2WinTextBoxStrc*>(gpGameInfoText), 0);
     if (pGame->szName)
     {
         sub_004FFE10_SetTextA(gpJoinName, pGame->szName);

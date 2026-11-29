@@ -31574,12 +31574,12 @@
     {
      "va": "0x004FB6A0",
      "length": 158,
-     "name": "?D2Win_10047@@YIHPAUD2WinTextBoxStrc@@@Z"
+     "name": "?TEXTBOX_ClearLines@@YIHPAUD2WinTextBoxStrc@@@Z"
     },
     {
      "va": "0x004FB740",
      "length": 74,
-     "name": "D2Win_10062"
+     "name": "TEXTBOX_SetLineGaps"
     },
     {
      "va": "0x004FB790",
@@ -31599,7 +31599,7 @@
     {
      "va": "0x004FB950",
      "length": 51,
-     "name": "?D2Win_10054@@YIHPAUD2WinTextBoxStrc@@@Z"
+     "name": "?TEXTBOX_GetCurrentLine@@YIHPAUD2WinTextBoxStrc@@@Z"
     },
     {
      "va": "0x004FB990",
@@ -31614,12 +31614,12 @@
     {
      "va": "0x004FBA30",
      "length": 116,
-     "name": "?D2Win_10053@@YIHPAUD2WinTextBoxStrc@@H@Z"
+     "name": "?TEXTBOX_SetCurrentLine@@YIHPAUD2WinTextBoxStrc@@H@Z"
     },
     {
      "va": "0x004FBAB0",
      "length": 117,
-     "name": "?D2Win_10055@@YIHPAUD2WinTextBoxStrc@@@Z"
+     "name": "?TEXTBOX_GetVisibleLineCount@@YIHPAUD2WinTextBoxStrc@@@Z"
     },
     {
      "va": "0x004FBB30",
@@ -31765,22 +31765,22 @@
     {
      "va": "0x004FCF80",
      "length": 104,
-     "name": "?D2Win_10045@@YIXPAUD2WinControlStrc@@PBD@Z"
+     "name": "?TEXTBOX_AddAnsiText@@YIXPAUD2WinControlStrc@@PBD@Z"
     },
     {
      "va": "0x004FCFF0",
      "length": 108,
-     "name": "?D2Win_10046@@YIXPAUD2WinControlStrc@@PBDH@Z"
+     "name": "?TEXTBOX_AddUtf8TextColored@@YIXPAUD2WinControlStrc@@PBDH@Z"
     },
     {
      "va": "0x004FD060",
      "length": 12,
-     "name": "?D2Win_10044@@YIXPAUD2WinControlStrc@@PBUUnicode@@@Z"
+     "name": "?TEXTBOX_AddText@@YIXPAUD2WinControlStrc@@PBUUnicode@@@Z"
     },
     {
      "va": "0x004FFE10",
      "length": 63,
-     "name": "?D2Win_10076@@YIHPAUD2WinControlStrc@@PBD@Z"
+     "name": "?EDITBOX_SetAnsiText@@YIHPAUD2WinControlStrc@@PBD@Z"
     }
    ]
   },

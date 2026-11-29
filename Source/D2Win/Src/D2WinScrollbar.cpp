@@ -123,7 +123,7 @@ int __fastcall SCROLLBAR_HandleMouseWheel(SMSGHANDLER_PARAMS* pMsg, D2WinScrollB
 
         if (ptScrollbarData->pTextBox)
         {
-            D2Win_10053(ptScrollbarData->pTextBox, ptScrollbarData->nCurrentStep);
+            TEXTBOX_SetCurrentLine(ptScrollbarData->pTextBox, ptScrollbarData->nCurrentStep);
         }
 
         if (ptScrollbarData->field_5C)
@@ -301,7 +301,7 @@ int __stdcall SCROLLBAR_HandleMouseDown(SMSGHANDLER_PARAMS* pMsg)
 
     if (ptScrollbarData->pTextBox && pMsg->uMessage == WM_LBUTTONDOWN)
     {
-        D2Win_10053(ptScrollbarData->pTextBox, ptScrollbarData->nCurrentStep);
+        TEXTBOX_SetCurrentLine(ptScrollbarData->pTextBox, ptScrollbarData->nCurrentStep);
     }
 
     if (ptScrollbarData->field_5C)

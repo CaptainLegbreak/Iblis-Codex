@@ -122,8 +122,8 @@ void* __stdcall D2Win_GetArchive(); // 0x004FAC80
 void __cdecl ARCHIVE_UnloadExpansionArchives(); // 0x004FAD70
 unsigned char* __fastcall D2Win_10175_GetPL2Shift(int nIndex); // 0x004FB0C0
 void __stdcall D2Win_10179_UpdatePaletteFlash(); // 0x004FB0D0
-int __fastcall D2Win_10053(D2WinTextBoxStrc* pTextBox, int nLine); // 0x004FBA30
-int __fastcall D2Win_10055(D2WinTextBoxStrc* pTextBox); // 0x004FBAB0
+int __fastcall TEXTBOX_SetCurrentLine(D2WinTextBoxStrc* pTextBox, int nLine); // 0x004FBA30
+int __fastcall TEXTBOX_GetVisibleLineCount(D2WinTextBoxStrc* pTextBox); // 0x004FBAB0
 void __fastcall EDITBOX_ClearSelection(D2WinEditBoxStrc* pEditBox); // 0x004FDCC0
 int __stdcall EDITBOX_PlaceMultiLineCaret(SMSGHANDLER_PARAMS* pMsg, int nX, int nY); // 0x004FE3B0
 int __stdcall FONT_GetFontHeight(); // 0x00501A40
