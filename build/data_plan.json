@@ -1673,8 +1673,8 @@
    "state": "included"
   },
   "Source/D2Game/SKILLS/Skills.cpp": {
-   "bytes": 1676,
-   "definitions": 12,
+   "bytes": 1568,
+   "definitions": 11,
    "externs": [
     "int __fastcall SKILLS_SrvSt05_Jab(D2GameStrc*, D2UnitStrc*, int, int); // 0x005DA8F0",
     "int __fastcall SKILLS_SrvSt06_PowerStrike_ChargedStrike(D2GameStrc*, D2UnitStrc*, int, int); // 0x005DA940",
@@ -4518,6 +4518,13 @@
    "sourced": 1
   },
   "Source/D2Game/Quests/a3q7.cpp": {
+   "bytes": 0,
+   "definitions": 0,
+   "lang": "cpp",
+   "state": "sourced",
+   "sourced": 1
+  },
+  "Source/D2Game/PLAYER/PlrSave2.cpp": {
    "bytes": 0,
    "definitions": 0,
    "lang": "cpp",
@@ -85731,20 +85738,35 @@
   },
   {
    "alias": false,
-   "cname": "gData_006E1208",
+   "cname": null,
    "declared": true,
-   "decorated": "?gnPlrSave2ErrorRemap@@3QBHB",
-   "file": "Source/D2Game/SKILLS/Skills.cpp",
-   "form": "bytes",
-   "fwd": "extern \"C\" const struct d2data_006E1208_t gData_006E1208; // 0x006E1208",
-   "head": "extern \"C\" const struct d2data_006E1208_t gData_006E1208 = ",
+   "decorated": null,
+   "file": "Source/D2Game/PLAYER/PlrSave2.cpp",
+   "form": "declared",
+   "fwd": null,
+   "head": "extern const int gnPlrSave2ErrorRemap[27] = ",
    "name": "gnPlrSave2ErrorRemap",
    "pointers": [],
    "region": "rdata",
    "size": 108,
-   "struct": "#pragma pack(push, 1)\nstruct d2data_006E1208_t\n{\n    unsigned char b0[108];\n};\n#pragma pack(pop)",
-   "tail": "; // 0x006E1208\n#pragma comment(linker, \"/alternatename:?gnPlrSave2ErrorRemap@@3QBHB=_gData_006E1208\")",
-   "va": "0x006E1208"
+   "struct": null,
+   "tail": "; // 0x006E1208",
+   "va": "0x006E1208",
+   "type": "int",
+   "stars": 0,
+   "fill": 27,
+   "model": {
+    "k": "arr",
+    "n": 27,
+    "size": 108,
+    "elem": {
+     "k": "prim",
+     "kind": "s",
+     "name": "int",
+     "size": 4
+    }
+   },
+   "sourced": true
   },
   {
    "alias": false,
