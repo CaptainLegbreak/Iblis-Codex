@@ -162,7 +162,7 @@ extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
 
-void* __fastcall sub_0040B430(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
+void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
 
 extern D2DataTablesStrc* sgptDataTables; // 0x00744304
 
@@ -609,7 +609,7 @@ void __stdcall ITEMS_AllocItemData(D2PoolSystemStrc* pMemPool, D2UnitStrc* pItem
 {
     if (pItem && pItem->dwUnitType == UNIT_ITEM)
     {
-        D2ItemDataStrc* pItemData = (D2ItemDataStrc*)sub_0040B430(pMemPool, sizeof(D2ItemDataStrc), ".\\ITEMS\\Items.cpp", 210, 0);
+        D2ItemDataStrc* pItemData = (D2ItemDataStrc*)FOG_AllocPool(pMemPool, sizeof(D2ItemDataStrc), ".\\ITEMS\\Items.cpp", 210, 0);
         D2_ASSERT(pItemData, 213);
         memset(pItemData, 0, sizeof(D2ItemDataStrc));
         pItemData->dwOwnerGUID = -1;

@@ -95,7 +95,6 @@ extern "C" __declspec(dllimport) int __cdecl wsprintfA(char* szDst, const char* 
 
 int __fastcall DRLGROOM_AreXYInsideCoordinates(D2DrlgCoordStrc* pDrlgCoord, int nX, int nY); // 0x0066B980
 
-extern "C" void* __fastcall sub_0040B430_Allocate(void*, unsigned, const char*, int, int); // 0x0040B430
 
 int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char* szFile, int nLine, int n0); // 0x0040B480
 
@@ -697,7 +696,7 @@ static void __stdcall DRLG_FreeLevel(D2PoolSystemStrc* pMemPool, int bAlloc, D2D
         if (!pLevel->pPresetMaps)
         {
             if (pLevel->nRooms)
-                pLevel->pPresetMaps = (int*)sub_0040B430_Allocate(pMemPool, 4 * pLevel->nRooms, ".\\DRLG\\Drlg.cpp", 124, 0);
+                pLevel->pPresetMaps = (int*)FOG_AllocPool(pMemPool, 4 * pLevel->nRooms, ".\\DRLG\\Drlg.cpp", 124, 0);
             else
                 pLevel->nRooms = 0;
             memset(pLevel->pPresetMaps, 0, 4 * pLevel->nRooms);

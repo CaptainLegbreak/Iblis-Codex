@@ -180,7 +180,6 @@ struct D2SkillCalcStrc
     int nSkillLevel;
 };
 
-void* __fastcall sub_0040B430(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
 
 
 D2PoolSystemStrc* __fastcall GFXUTIL_GetNextRosterInfo(D2UnitStrc* pUnit); // 0x004DC0B0
@@ -735,7 +734,7 @@ int __stdcall SKILLS_GetRange(D2SkillStrc* pSkill)
 // 0x006438B0
 D2SkillListStrc* __stdcall SKILLS_AllocSkillList(D2PoolSystemStrc* pMemPool)
 {
-    D2SkillListStrc* pSkillList = (D2SkillListStrc*)sub_0040B430(pMemPool, sizeof(D2SkillListStrc), ".\\SKILLS\\Skills.cpp", 895, 0);
+    D2SkillListStrc* pSkillList = (D2SkillListStrc*)FOG_AllocPool(pMemPool, sizeof(D2SkillListStrc), ".\\SKILLS\\Skills.cpp", 895, 0);
     memset(pSkillList, 0x00, sizeof(D2SkillListStrc));
     pSkillList->pMemPool = pMemPool;
     return pSkillList;
@@ -3813,7 +3812,7 @@ D2SkillStrc* __stdcall SKILLS_AddSkill(D2UnitStrc* pUnit, int nSkillId)
             return 0;
         }
 
-        pSkill = (D2SkillStrc*)sub_0040B430(pSkillList->pMemPool, sizeof(D2SkillStrc), ".\\SKILLS\\Skills.cpp", 1337, 0);
+        pSkill = (D2SkillStrc*)FOG_AllocPool(pSkillList->pMemPool, sizeof(D2SkillStrc), ".\\SKILLS\\Skills.cpp", 1337, 0);
         memset(pSkill, 0x00, sizeof(D2SkillStrc));
         pSkill->pSkillsTxt = pSkillsTxtRecord;
 
