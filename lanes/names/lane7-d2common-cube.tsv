@@ -1,0 +1,5 @@
+0x00668590	DATATBLS_NextSetToken	strcspn tokenizer: cuts the next token at any char of the set
+0x006685C0	DATATBLS_NextSetTokenInt	the same, returning atoi of the token
+0x00668600	DATATBLS_CubeMainInputParser	parses one cubemain.txt input column into a D2CubeInputItem
+0x00669080	DATATBLS_CubeMainInputLinker	txt linker for the input columns (pairs with DATATBLS_CubeMainOutputLinker)
+0x00668A90	DATATBLS_CubeMainOutputParser	parses one cubemain.txt output column into a D2CubeOutputItem
