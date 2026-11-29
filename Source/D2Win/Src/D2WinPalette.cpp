@@ -173,7 +173,7 @@ void __fastcall D2Win_10178_CopyGammaTable(unsigned char (*pRows)[0x100])
 int __stdcall PALETTE_LoadPaletteFiles(const char* szDatFileName, const char* szPL2FileName)
 {
     tagPALETTEENTRY tPalette[256];
-    unsigned char* pDat = (unsigned char*)sub_00517079_LoadFile(D2Win_GetArchive(), szDatFileName, 0, gszD2WinPaletteSourceFile, 99);
+    unsigned char* pDat = (unsigned char*)ARCHIVE_AllocateBufferAndReadFile(D2Win_GetArchive(), szDatFileName, 0, gszD2WinPaletteSourceFile, 99);
     unsigned char* pColor = pDat;
     for (unsigned int i = 0; i < 256; ++i)
     {
@@ -183,7 +183,7 @@ int __stdcall PALETTE_LoadPaletteFiles(const char* szDatFileName, const char* sz
         tPalette[i].peFlags = 0;
     }
 
-    unsigned char* pTables = (unsigned char*)sub_00517079_LoadFile(D2Win_GetArchive(), szPL2FileName, 0, gszD2WinPaletteSourceFile, 114);
+    unsigned char* pTables = (unsigned char*)ARCHIVE_AllocateBufferAndReadFile(D2Win_GetArchive(), szPL2FileName, 0, gszD2WinPaletteSourceFile, 114);
     memcpy(gatRGBAPalette, pTables, sizeof(gatRGBAPalette));
     memcpy(gatTransPalette, pTables + 0x3500, sizeof(gatTransPalette));
     memcpy(gatShadowsLightGammaPalette, pTables + 0x400, sizeof(gatShadowsLightGammaPalette));

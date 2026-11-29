@@ -1447,7 +1447,7 @@ int __fastcall EDITBOX_DrawMultiLine(D2WinEditBoxStrc* pEditBox)
         const int nYStart = D2Win_10125() + pEditBox->controlHeader.nImageY - pEditBox->controlHeader.nHeight + pEditBox->nTextInsetY;
         sub_005267E0(wszText, (Unicode*)pEditBox->wszText);
         int nY = nYStart;
-        const unsigned char nShade = D2Win_10034_MixRGB(0x40, 0x40, 0x40);
+        const unsigned char nShade = PALETTE_FindPaletteIndex(0x40, 0x40, 0x40);
 
         char szCaret[] = "_";
         UnicodeChar wszCaret[2];
@@ -1643,7 +1643,7 @@ int __fastcall EDITBOX_DrawSingleLine(D2WinEditBoxStrc* pEditBox)
 
         if (EDITBOX_HasSelection(pEditBox))
         {
-            const unsigned char nShade = D2Win_10034_MixRGB(0x40, 0x40, 0x40);
+            const unsigned char nShade = PALETTE_FindPaletteIndex(0x40, 0x40, 0x40);
             UnicodeChar wszHead[256];
             UnicodeChar wszSelected[256];
             UnicodeChar wszTail[256];
