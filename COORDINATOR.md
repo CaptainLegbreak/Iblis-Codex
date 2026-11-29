@@ -584,6 +584,8 @@ Note for item 3, from lane 2: in inv_0048BC10 and inv_0048DD90 (lane 4's), the g
 
 ## Merge log (newest first)
 
+- #523 (j276, 19:10 PT): **lane 2 d2client-ob1 and d2game-ob1 (D2Client and D2Game build as /Ob1 modules; helpers marked inline; their noinlines gone)**; lane 12 void-calls; lane 13 pin-3b; lane 4 join-wall2-dfloor; lane 8 types-d2launch-2; lane 9 structs-d2mcpclient, -d3d-surface; lane 1 missiles-names-b; lane 11 diffid-d2game-2. Game.exe identical. Held: lane 12 bulkrename-d2client-2 (stale; rerun on #523), lane 4 join-dedb0-dwall (conflict). Iblis-Engine #35, #36 merged (R1 addendum: one void callee's eax reaches behaviour, WINDOW_PlayCutscene; the drlg replay needs the user's d2exp.mpq).
+
 - #522 (j275, 17:40 PT): lane 4 run-islands-3c..7c, dllexport-getters-3; lane 9 structs-bounds, -d2ddraw-2, -d2hell, -main, -palette; lane 8 types-d2client-root-2; lane 5 di-d2game-skills; lane 11 diffid-d2common. Game.exe identical. Next round FIRST: lane 12 bulkrename stack and decls-13 rebased onto #522. Iblis-Engine #34 merged.
 
 - #521 (j274, 16:55 PT): 21 branches across lanes 1, 3, 4, 5, 7, 8, 9, 11, 13 (incl. lane 13 pin-2). Game.exe identical. Held: lane 11 diffid-d2game (conflicts with lane 5's di-d2game-player: split ruling 16:25, rebase onto #521 without lane 5's folders). Iblis-Engine #33 merged; Codex lane 12's void-callee list copied to the engine board.
