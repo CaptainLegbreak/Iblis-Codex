@@ -12,8 +12,6 @@ struct D2TileLightStrc;
 extern unsigned char* gpSurfaceBits_007C9154; // 0x007C9154
 
 
-extern int gnRenderHeight; // 0x007C913C
-
 // 0x006C8DA0
 void __fastcall sub_006C8DA0_DrawLine(D2CoordPairStrc* pFrom, D2CoordPairStrc* pTo, unsigned char nColor)
 {
