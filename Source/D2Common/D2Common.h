@@ -34,7 +34,6 @@ D2LvlMazeTxt* __fastcall DATATBLS_GetLvlMazeTxtRecordFromLevelId(int nLevelId); 
 D2LvlTypesTxt* __stdcall DATATBLS_GetLevelTypesTxtRecord(int nLevelType); // 0x0061EAA0
 D2LvlWarpTxt* __fastcall DATATBLS_GetLvlWarpTxtRecordFromLevelIdAndDirection(int nLevelId, char szDirection); // 0x0061F310
 D2SetsTxt* __fastcall DATATBLS_GetSetsTxtRecord(int nSetId); // 0x00483410
-D2SkillDescTxt* __fastcall sub_004A89D0(int nSkillId); // 0x004A89D0
 D2SkillStrc* __fastcall SKILLS_GetSkill(D2UnitStrc* pUnit, int nSkillId, int nOwnerGUID); // 0x006439B0
 D2TxtLinkStrc* __stdcall FOG_AllocLinker(const char* szFile, int nLine); // 0x006BD040
 D2TxtLinkStrc* __stdcall FOG_AllocLinker(const char* szFile, int nLine); // 0x006BD040
@@ -69,21 +68,6 @@ extern "C" int __cdecl _stricmp(const char* szString1, const char* szString2); /
 extern "C" int __cdecl atoi(const char* szString); // 0x00681EBB
 extern "C" int __cdecl fflush(_iobuf* pFile); // 0x00688927
 int __fastcall DATATBLS_ApplyRatio(int nValue, int nMultiplier, int nDivisor); // 0x00483360
-extern "C" int __stdcall sub_006289C0_IsWeapon(Unit*); // 0x006289C0
-extern "C" int __stdcall sub_00629BB0_IsItemType(Unit*, int); // 0x00629BB0
-extern "C" int __stdcall sub_0062BA80_UsesThrowDamage(Unit*); // 0x0062BA80
-extern "C" int __stdcall sub_0063D340_GetWeaponMode(Unit*, void*); // 0x0063D340
-extern "C" int __stdcall sub_0063EE90_UsesDexterity(Unit*); // 0x0063EE90
-extern "C" int __stdcall sub_00644D50_GetSkillElementMin(Unit*, int, int, int); // 0x00644D50
-extern "C" int __stdcall sub_00644E40_GetSkillElementMax(Unit*, int, int, int); // 0x00644E40
-extern "C" int __stdcall sub_00644F20_GetSkillElementLength(Unit*, int, int, int); // 0x00644F20
-extern "C" int __stdcall sub_00645830_GetItemBonus(Unit*, Unit*, int, int); // 0x00645830
-extern "C" int __stdcall sub_00647BC0_GetSkillPhysicalMin(Unit*, int, int, int); // 0x00647BC0
-extern "C" int __stdcall sub_00647D00_GetSkillPhysicalMax(Unit*, int, int, int); // 0x00647D00
-extern "C" int __stdcall sub_0064AF20_GetMissilePhysicalMin(Unit*, Unit*, int, int); // 0x0064AF20
-extern "C" int __stdcall sub_0064AFF0_GetMissilePhysicalMax(Unit*, Unit*, int, int); // 0x0064AFF0
-extern "C" int __stdcall sub_0064B100_GetMissileElementMin(Unit*, Unit*, int, int); // 0x0064B100
-extern "C" int __stdcall sub_0064B1D0_GetMissileElementMax(Unit*, Unit*, int, int); // 0x0064B1D0
 extern "C" unsigned char gVar_006CE268; // 0x006CE268
 extern "C" unsigned char gdwBitMask6; // 0x006CE280
 extern "C" unsigned char gdwBitMask7; // 0x006CE284
