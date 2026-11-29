@@ -10,7 +10,6 @@
 extern "C" const char gszEmptyAssertText;                                                                   // 0x006CC837
 
 
-
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode);                                               // 0x00681E09
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
@@ -20,43 +19,7 @@ extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);    
 extern D2DataTablesStrc* sgptDataTables;                                                                    // 0x00744304
 
 
-
 D2TokRecord* __stdcall DATATBLS_GetMonModeTxtRecord(unsigned int nIndex, int bGetMode);                     // 0x0065B500
-
-
-
-
-
-struct B28Waypoint;
-
-extern "C" int __stdcall sub_004FB180_Palette(unsigned char red, unsigned char green, unsigned char blue);
-
-extern "C" B28Waypoint* __stdcall WAYPOINTS_AllocWaypointData(void* pool); // 0x00660F30
-
-extern "C" void __fastcall sub_004786D0_SendPacket(unsigned char command, unsigned int arg1, unsigned int arg2, unsigned int arg3);
-
-extern "C" void __fastcall ARCHIVE_FreeCellFile(void* archive); // 0x004FAAE0
-
-extern "C" void* __fastcall sub_0040B380_Alloc(int size, const char* file, int line, int flags);
-
-extern "C" void* __fastcall sub_0040B430_AllocPool(void* pool, int size, const char* file, int line, int flags);
-
-extern "C" const char szB28SoundSource[];
-
-extern "C" const char szB28AiSource[];
-
-extern "C" unsigned char gB28Palette;
-
-extern "C" B28Waypoint* gB28Waypoint;
-
-extern "C" unsigned char gB28WaypointFlag;
-
-extern "C" unsigned int gB28SubmitItem;
-
-extern "C" unsigned int gB28SubmitFlag;
-
-extern "C" void* gB28Archive;
-
 
 
 // 0x004DA000
@@ -90,25 +53,6 @@ void __stdcall PARTICLE_FreeGfxMotion(D2UnitStrc* pUnit)
     }
 }
 
-extern "C" void __cdecl sub_00497250_SetPalette()
-{
-    gB28Palette = (unsigned char)sub_004FB180_Palette(255, 0, 0);
-}
-
-// build: symbol _TEXT_InitWaypointData 0x0049C6A0
-extern "C" void __cdecl TEXT_InitWaypointData()
-{
-    gB28Waypoint = WAYPOINTS_AllocWaypointData(0);
-    gB28WaypointFlag = 0;
-}
-
-// build: symbol @NPCMENU_SendNpcAction@* 0x004B2370
-extern "C" void __fastcall NPCMENU_SendNpcAction(unsigned int value)
-{
-    gB28SubmitFlag = 0;
-    sub_004786D0_SendPacket(0x38, 0, gB28SubmitItem, value);
-}
-
 // 0x004DA0B0
 extern "C" int __stdcall PARTICLE_GetGfxOffsetX(D2UnitStrc* pUnit)
 {
@@ -140,11 +84,4 @@ int __stdcall PARTICLE_GetGfxClientZ(D2UnitStrc* pUnit)
         return pMotion->nClientZ;
     }
     return 0;
-}
-
-// build: symbol _LIST_UnloadPentspinCellfile 0x00507140
-extern "C" void __cdecl LIST_UnloadPentspinCellfile()
-{
-    ARCHIVE_FreeCellFile(gB28Archive);
-    gB28Archive = 0;
 }
