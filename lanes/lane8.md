@@ -11,6 +11,7 @@ most-referenced first; one folder per branch. Skipping what lane 12's tool lists
 disagreements; lane 1 keeps D2Game's.
 
 ### Ready
+- Sat Nov 28 17:25 PT: **lane8/types-d2client-root-2** c2aa0b625 (on main #520 a5fb578a): Unknown_004B8720.cpp's ROSTER_SetCtrlState declaration takes D2ClientDialogStrc*, the type the definition has since #520; its two calls pass the trade dialogs. Full build identical, VERIFIED tree bbb16e44e4f2d135f3c98501c3244fc0b25c2559. linkdebt vs #520: 13,316 -> 13,314 (type_disagreement 3,180 -> 3,178; D2Client 5,219 -> 5,217; no module rises). auditguard: no count rose.
 - Sat Nov 28 15:55 PT: **lane8/types-launch-multi** 2f678134b (on main #518 5ac5aafd, merge-tree clean with #519): D2Multi ChatDlg.cpp only (the name is older than the split; the D2Launch half is types-d2launch). CHATDLG_IsPrintableChar (0x443600) is defined (D2WinControlStrc*, int, const char*), the EDITBOX key-callback type its callers pass, in place of (int, int, const char*); both D2Multi units equal. Full build identical, VERIFIED tree 67b178d139917b93b76d85737a3f6dff0cc44815. linkdebt vs #518: 13,642 -> 13,641 (type_disagreement 3,272 -> 3,271; D2Multi 940 -> 939; no module rises). auditguard vs #518: no count rose.
 
 ### Claimed
