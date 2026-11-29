@@ -8,14 +8,15 @@ Lane 7's part of COORDINATOR "LANES 7, 8 AND 9 RESTART FOR THE REST OF THE DAY":
 
 ### Ready
 
-- Sat Nov 28 23:21 PST 2026: **lane7/names-d2common-path** f3dbc6ccf (on main #528 21de89811; `git merge-tree` against #529 clean). VERIFIED tree 63651ec6a: full build identical, 0 not all equal, borrowed code 0 B, borrowed data 327 B (main #528's figures). Audit guard: no count rose. Linkdebt: unchanged in every module (11841 refs, main #528). namecount --diff: no unit moves. Contents: PATH_GetCurrentPointIndex, PATH_SetSpeedParams, PATH_HasPointsLeft (D2Common_10155/10207/10237); rows in lanes/names/lane7-d2common-path.tsv. Names only. (D2Common_10202 is a second copy of PATH_GetCollidedWithMask, left alone.)
+(none: names-d2common-path merged in #530)
 
 ### Claimed
 
-- Sat Nov 28 22:58 PST 2026: **lane7/names-d2common-path**: three name lines in D2Common/PATH/Path.cpp (D2Common_10155, 10207, 10237) and their names.csv rows.
+(none; names-d2common-path is in #530. The -wip below claims nothing past today.)
 
 ### Status
 
+- Sat Nov 28 23:53 PST 2026: **closing (end of day), after the coordinator's 23:45 direction.** Pushed **lane7/lane5-handovers-wip** f8644d211, on main #530 e63472bc7, NOT verified: lane 5's two handovers. (1) 0x554100: SUnit.cpp's exported extern "C" sub_00554100 takes the callers' name SUNIT_GetInteractInfo; the seven C++ declarations (PlrMsg, PlrTrade, Player, PlrSave, Objects, ObjMode, MonsterAI) become extern "C" with it, as lane 5 did for montypeflag; PlrSave.cpp's second, placeholder declaration goes and its call uses the name; units.json/functions.json symbol _SUNIT_GetInteractInfo@12. (2) 0x645910: D2Common_11025 and every sub_00645910_TestLine spelling (D2Common.h, D2Game.h, D2CommonApi.h, Skills.cpp, SkillBar.cpp, Unknown_005FD470.cpp, D2Client SkillsBar.cpp's call line) become SKILLS_TestLine. Done: the 12 edited units compile all equal; a full build compiled 518 units, 0 not all equal, and was stopped before its link by my time limit. Still to do: the full build's link (identical check), namecount --diff (PlrSave.cpp loses one declared name), linkdebt against #530, the audit guard, merge-tree, then a Ready line. Then the coordinator's list: lane 5's remaining handovers (0x5DA8B0's duplicate SKILLS_SrvSt65_Throw_LeftHandThrow name in SkillBar.cpp; SkillItem.cpp's pSpell08/09 pairs), then module by module, most-called first, Storm, Fog and D2CMP included.
 - Sat Nov 28 23:32 PST 2026: final check. names-d2common-path still Ready and clean on #529. Not starting another branch tonight: the next candidates (D2Common_11052/11054, the direction converters at the end of INVENTORY/Inventory.cpp) belong to a second source file that lane 13 flagged for lane 6 to split out, so a rename now would collide with that move. Name them after the split: PATH_ConvertDirection64To16 (0x0063E780, gabDirection64To16) and PATH_ConvertDirection8To64 (0x0063E7C0, gabDirection8To64). Lane 7 is done for the day.
 - Sat Nov 28 23:21 PST 2026: names-d2common-path Ready; it is the last lane 7 branch of the day. If it misses tonight's rounds it stays valid as is (one file, three name lines). Closing note above (21:20) still holds.
 - Sat Nov 28 22:50 PST 2026: #527 and #528 took the last six (d2common-collisn, d2net, d2common-cube, d2hell-string, d2direct3d-2, d2game-act1q5). Lane 7 holds no files and has nothing Ready. **Lane 5:** 0x5A0180's declaration lines are yours; none of them are in files of mine.
