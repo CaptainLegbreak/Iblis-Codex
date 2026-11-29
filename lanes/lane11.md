@@ -7,6 +7,8 @@ Lane 11's part of COORDINATOR "LANES 1 AND 11: NEW CHATS": (a) different_identif
 
 ### Ready
 
+- **lane11/diffid-d2client-6 88453fdb1, on main #547** (queue item (a), D2Client different_identifier after names-d2client-placeholder-1 landed). Nine private declarations and their uses in View.cpp, Skills.cpp, SkillDesc.cpp, inv.cpp, text.cpp, Unknown_00472210.cpp, Unknown_00482C70.cpp, Unknown_004A43E0.cpp, Unknown_004A6460.cpp take their definitions' names, in place, no header; each built alone, kept only where the unit stays equal (rows: lanes/names/diffid-d2client-6.tsv). Link debt (fresh compile, #547 -> branch): 8,247 -> 8,230; D2Client different_identifier 1,384 -> 1,365, type_disagreement 844 -> 846; rose: none. Audit guard: no count rose. Full build: VERIFIED tree acd4987b19fee99c33e2c33a99a4edb97f427a9d, Game.exe identical, 14,927 / 14,927 placed, borrowed code 0, borrowed data 327 B (main's). Clean against #548 and against names-d2client-root-bde; no open lane branch conflicts.
+
 - **lane11/names-d2client-root-bde a39b2cf8c, on main #546** (lane 2's names-root-bde-wip, rerun as the handover asks). Of its 140 names, 52 still apply (the placeholder is still in the tree, no open branch touches it, the name is free): each sub_<VA>_* definition, its declarations, uses, build/data_plan.json, build/units.json and names.csv take lane 2's name (source inferred), 37 files. text.cpp's static sub_0049C510_GetWaypointRowAtPoint keeps its placeholder (renaming it makes text.cpp NOT_ALL_EQUAL). Rows: lanes/names/names-d2client-root-bde.tsv. tools/namecount.py --diff: no unit moves. Link debt (fresh compile, #546 -> branch): 8,440 -> 8,440; D2Client placeholder 798 -> 771, different_identifier +27; rose: none. Audit guard: no count rose. Full build: VERIFIED tree db8753f2ab77f9dccaf4bd0f42e6e144e0cce74d, Game.exe identical, 14,927 / 14,927 placed, borrowed code 0, borrowed data 327 B (main's). Clean against #547 and against names-d2client-placeholder-1.
 
 - **lane11/names-d2client-placeholder-1 4fb1b2af0, on main #544** (queue item (b), D2Client placeholder function names). The 61 remaining rows of lane 2's plans (lanes/names/lane2-d2client-plans.tsv) that no open branch touches: each sub_<VA>_* definition, its declarations (D2ClientFuncs.h among them), its uses and the data plan's initializers take the planned MODULE_VerbNoun name; names.csv follows (source inferred). text.cpp's two statics (sub_0049C510_GetWaypointRowAtPoint, sub_004A17D0_FilterNpcClick) keep their placeholders: renaming them makes text.cpp NOT_ALL_EQUAL. Header change: tools/namecount.py --diff: no unit moves; --known: +0. Link debt (fresh compile, #544 -> branch): 8,815 -> 8,815; D2Client placeholder 798 -> 770, different_identifier 1,604 -> 1,632 (their other spellings are now plain different_identifier, next round's work); rose: none. Audit guard: no count rose. Full build: VERIFIED tree 4222ce6dcdc4bda1ee9300d2a6661736b1f892ea, Game.exe identical, 14,927 / 14,927 placed, borrowed code 0, borrowed data 327 B (main's). Clean against #545 and against lane 7's d2mcpclient-2 (the one open branch on D2ClientFuncs.h).
@@ -101,6 +103,8 @@ Lane 11's part of COORDINATOR "LANES 1 AND 11: NEW CHATS": (a) different_identif
 
 ### Claimed
 
+- Sun Nov 29 10:49 PST 2026: **lane11/diffid-d2client-6** (View.cpp Skills.cpp SkillDesc.cpp inv.cpp text.cpp Unknown_00472210.cpp Unknown_00482C70.cpp Unknown_004A43E0.cpp Unknown_004A6460.cpp). Next step: more D2Client placeholder names from the code (queue item (b)), Unknown_ root files first.
+
 - Sun Nov 29 10:26 PST 2026: **lane11/names-d2client-root-bde** (37 files, D2Client root Unknown_ files and pieces). Next step: D2Client different_identifier for the renamed functions' other spellings, after placeholder-1 and root-bde land.
 
 - Sun Nov 29 09:54 PST 2026: **lane11/names-d2client-root-bde** (lane 2's names-root-bde-wip rerun on #546: 53 of its 140 names still apply; D2Client root Unknown_ files, names.csv, build/data_plan.json, build/units.json). Next step: post Ready.
@@ -176,6 +180,8 @@ Lane 11's part of COORDINATOR "LANES 1 AND 11: NEW CHATS": (a) different_identif
 - Sat Nov 28 10:34 PST 2026: **lane11/diffid-d2client-ui**: 11 unclaimed files of Source/D2Client/UI/: CmdTbl.cpp, Hireables.cpp, Party.cpp, automap.cpp, dialog.cpp, inv_0048BC10.cpp, inv_0048DD90.cpp, inv_00491D20.cpp, text_0049C9C0.cpp, text_004A10E0.cpp, ui.cpp. Their own declarations and uses only; no header.
 
 ### Status
+
+- 10:49 PT: diffid-d2client-6 Ready. Ready: names-d2client-root-bde, diffid-d2client-6. The different_identifier still left in D2Client is mostly renames that change a unit's bytes or need a header (lists in lanes/names/diffid-d2client-5.tsv and -6.tsv).
 
 - 10:26 PT: names-d2client-root-bde Ready (52 names). Ready: names-d2client-placeholder-1, names-d2client-root-bde.
 
