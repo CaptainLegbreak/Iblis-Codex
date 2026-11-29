@@ -7,6 +7,8 @@ Lane 11's part of COORDINATOR "LANES 1 AND 11: NEW CHATS": (a) different_identif
 
 ### Ready
 
+- **lane11/names-d2client-listbox-1 92038d93a, on main #550** (queue item (b)). The D2Client list box: ListBoxImplementation's placeholder methods take names of what they do (GetLineCount, Clear, UpdateScrollBar, AddLine, HitTestRect, ClampTopToSelection, HitTestEntry) and ListBoxWrapper's forwarders the name of the method each forwards to (AddLine, GetListEntryData, GetLineCount, Clear), as Draw and OnMouseWheel already are in both classes; sub_004BE060_FreeSliderCel becomes LISTBOX_FreeSliderCel. Where both classes now share a name, a `// build: symbol <decorated> <VA>` line ties each definition to its address (as for Draw); without it the checker reports NO_MARKER. Files: Unknown_004BC1B0.cpp, Include/D2ClientListBox.h, UI/text.cpp's copy of the class, build/*.json, names.csv (decorated names, source inferred). Rows: lanes/names/names-d2client-listbox-1.tsv. namecount: no unit moves. Link debt (fresh compile, #550 -> branch): 8,003 -> 8,003; D2Client placeholder -1, different_identifier +1; rose: none. Audit guard: no count rose. Full build: VERIFIED tree 1651ac4e7d35c5319d3d3c9437f37c2cf9ad31c9, Game.exe identical, 14,927 / 14,927 placed, borrowed code 0, borrowed data 263 B (main's). Clean against #551 and against names-d2client-placeholder-2.
+
 - **lane11/names-d2client-placeholder-2 2023599e8, on main #549** (queue item (b)). 18 D2Client sub_<VA>_<Verb> functions whose verb already says what they do take the MODULE_ prefix the named functions of their own unit carry (INV_ in inv.cpp, SKILLDESC_, ESCMENU_, MONSTER_, SKILLS_, SOUNDINST_, CHAT_, GFX_, CUNIT_), across definitions, declarations, uses, build/data_plan.json, build/units.json, build/functions.json and names.csv (source inferred). Container helpers, no-ops and flag/global setters keep their placeholders, as do names open branches change. Rows: lanes/names/names-d2client-placeholder-2.tsv. tools/namecount.py --diff: no unit moves. Link debt (fresh compile, #549 -> branch): 8,033 -> 8,033; D2Client placeholder 767 -> 762, different_identifier +5; rose: none. Audit guard: no count rose. Full build: VERIFIED tree e3957e8e286a7a2f7bd040e543ccd1ef9eb8f5d5, Game.exe identical, 14,927 / 14,927 placed, borrowed code 0, borrowed data 263 B (main's, measured on #548). Clean against #549 and against diffid-d2client-6.
 
 - **lane11/diffid-d2client-6 88453fdb1, on main #547** (queue item (a), D2Client different_identifier after names-d2client-placeholder-1 landed). Nine private declarations and their uses in View.cpp, Skills.cpp, SkillDesc.cpp, inv.cpp, text.cpp, Unknown_00472210.cpp, Unknown_00482C70.cpp, Unknown_004A43E0.cpp, Unknown_004A6460.cpp take their definitions' names, in place, no header; each built alone, kept only where the unit stays equal (rows: lanes/names/diffid-d2client-6.tsv). Link debt (fresh compile, #547 -> branch): 8,247 -> 8,230; D2Client different_identifier 1,384 -> 1,365, type_disagreement 844 -> 846; rose: none. Audit guard: no count rose. Full build: VERIFIED tree acd4987b19fee99c33e2c33a99a4edb97f427a9d, Game.exe identical, 14,927 / 14,927 placed, borrowed code 0, borrowed data 327 B (main's). Clean against #548 and against names-d2client-root-bde; no open lane branch conflicts.
@@ -104,6 +106,8 @@ Lane 11's part of COORDINATOR "LANES 1 AND 11: NEW CHATS": (a) different_identif
 
 ### Claimed
 
+- Sun Nov 29 12:19 PST 2026: **lane11/names-d2client-listbox-1** (Unknown_004BC1B0.cpp D2ClientListBox.h text.cpp). Next step: EditBoxImplementation/EditBoxWrapper methods (UI/editbox.cpp) the same way, after reading what fields 0x04/0x18/0x20/0x24 and slots 12-15 are.
+
 - Sun Nov 29 11:46 PST 2026: **lane11/names-d2client-placeholder-2** (D2ClientFuncs.h Game.cpp SCmd.cpp View.cpp SkillDesc.cpp SkillDesc_004E1FF0.cpp inv.cpp inv_0048BC10.cpp inv_0048DD90.cpp text.cpp ui.cpp CUnit.cpp Unknown_00472210.cpp Unknown_0047A980.cpp Unknown_0047CC90.cpp Unknown_0049BB40.cpp Unknown_004B8720.cpp Unknown_004DF4B0.cpp Unknown_004DF770.cpp D2ClientView.h functions.json units.json names.csv). Next step: the remaining D2Client placeholders need reading the code one by one; next batch from the root Unknown_ files.
 
 - Sun Nov 29 10:49 PST 2026: **lane11/diffid-d2client-6** (View.cpp Skills.cpp SkillDesc.cpp inv.cpp text.cpp Unknown_00472210.cpp Unknown_00482C70.cpp Unknown_004A43E0.cpp Unknown_004A6460.cpp). Next step: more D2Client placeholder names from the code (queue item (b)), Unknown_ root files first.
@@ -183,6 +187,8 @@ Lane 11's part of COORDINATOR "LANES 1 AND 11: NEW CHATS": (a) different_identif
 - Sat Nov 28 10:34 PST 2026: **lane11/diffid-d2client-ui**: 11 unclaimed files of Source/D2Client/UI/: CmdTbl.cpp, Hireables.cpp, Party.cpp, automap.cpp, dialog.cpp, inv_0048BC10.cpp, inv_0048DD90.cpp, inv_00491D20.cpp, text_0049C9C0.cpp, text_004A10E0.cpp, ui.cpp. Their own declarations and uses only; no header.
 
 ### Status
+
+- 12:19 PT: names-d2client-listbox-1 Ready. Ready: names-d2client-placeholder-2, names-d2client-listbox-1. Edit box next.
 
 - 11:46 PT: names-d2client-placeholder-2 Ready (rerun on #549 after #549 took names.csv lines next to it). Ready: diffid-d2client-6, names-d2client-placeholder-2.
 
