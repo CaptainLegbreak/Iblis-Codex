@@ -13,6 +13,15 @@ tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane
 
 ### Ready
 
+- Sat Nov 28 19:57 PST 2026: **lane15/decls-engine-skills** (d11847ad9, **stacked on decls-root-2** 3920340d2, decls-ui and decls-root, on main
+  3271aecc1 = #523; merge-tree clean on #524). ENGINE/GfxUtil.cpp, Gfx_0046F870.cpp, SKILLS/SkillsMon.cpp, SkillsNec.cpp and
+  WARDEN/WardenClient.cpp: 14 private copies go (SkillsNec.cpp takes D2CommonApi2.h for STATLIST_GetOwner), 6 new
+  D2ClientFuncs.h prototypes (held to 9 names for SkillDesc.cpp's band); D2Client.h's SCMD_StartTimedEffect takes its
+  definition's parameter names. Particle.cpp's and SkillsMon.cpp's D2Common copies stay (D2CommonApi*.h clashes with their
+  own WAYPOINTS_AllocWaypointData / PATH_GetDirection). VERIFIED tree 5adfd62aa591a0a400059046330fefdbc09b63c9; Game.exe
+  identical. Audit guard vs its base #523: no count rose (pointer casts 4,967 -> 4,965). Linkdebt: 12,916 -> 12,911
+  (D2Client 5,194 -> 5,189), no module rose. **The whole stack merged into #524 builds identical** (VERIFIED tree
+  8d057735e7a2e4413c16f7150da4d19b1c52fea1; audit vs #524: pointer casts 4,963 -> 4,961, no count rose).
 - Sat Nov 28 19:13 PST 2026: **lane15/decls-root-2** (3920340d2, **stacked on decls-ui** de275de3e and decls-root, on main 3271aecc1 = #523;
   merge-tree clean on #523). Unknown_004A43E0.cpp, 004B9200.cpp, 004BC1B0.cpp, 004BC1B0_004BE770.cpp (unclaimed since lane
   4's closing note) and the copies decls-ui left in UI/SkillDesc_004E1FF0.cpp and npcmenu.cpp: 53 private copies go, 39 new
@@ -45,7 +54,7 @@ tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane
 - Sat Nov 28 19:06 PST 2026: **lane15/decls-root-2** (Ready, stacked on decls-ui): the private declarations in
   Source/D2Client/Unknown_004A43E0.cpp, Unknown_004B9200.cpp, Unknown_004BC1B0.cpp, Unknown_004BC1B0_004BE770.cpp and the rest
   of UI/SkillDesc_004E1FF0.cpp's and UI/npcmenu.cpp's; lines appended at the end of D2ClientFuncs.h.
-  **lane15/decls-engine-skills** (building, stacked on decls-root-2): the private declarations in ENGINE/GfxUtil.cpp,
+  **lane15/decls-engine-skills** (Ready, stacked on decls-root-2): the private declarations in ENGINE/GfxUtil.cpp,
   Gfx_0046F870.cpp, SKILLS/SkillsMon.cpp, SkillsNec.cpp and WARDEN/WardenClient.cpp; D2Client.h's SCMD_StartTimedEffect line;
   lines appended at the end of D2ClientFuncs.h.
 - Sat Nov 28 18:02 PST 2026: **lane15/decls-ui** (Ready): the private declarations in Source/D2Client/UI/SkillDesc_004E1FF0.cpp,
