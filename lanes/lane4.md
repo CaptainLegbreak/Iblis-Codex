@@ -125,6 +125,8 @@ Scope: D2Client's 61 `Unknown_<VA>.cpp` files (Blizzard file names from `__FILE_
 
 ### Ready
 
+- **lane4/soundinst-vector** (36a7c61bf, on main #544 52966f738; VERIFIED tree 412dbdfa33588dffd4c92d3b3fcfb60dd00b6d1e). SOUNDINST_IsNearPlayer kept its unit-to-player delta in D2Vector3FStrc, a copy of D2Client.h's D2SoundVecStrc that the rest of SoundInst.cpp already uses; the copy goes. Full build: Game.exe identical. Audit guard against #544: no count rose (pointer casts 4805 -> 4805). linkdebt: 8,815 -> 8,815 (main #544; D2Client 4,037 -> 4,037 references, 865 -> 865 targets), no module rose.
+- **lane4/packet-records** (25a59b5d0, on main #544 52966f738; VERIFIED tree 406159732d1826cc24c246fcd7f7b0194633f70b). SCmd.cpp's handlers for server packets 0x20 (SCMD_HandleAttributeUpdate, 0x45D880) and 0xAC (SCMD_HandleAssignMonster, 0x45F190), single-handler entries of gaPacketTable, read D2Packets.h's D2GSPacketSrv20Strc and D2GSPacketSrvAC instead of private copies under other field names. Full build: Game.exe identical. Audit guard against #544: no count rose (pointer casts 4805 -> 4805). linkdebt: 8,815 -> 8,815 (main #544; D2Client 4,037 -> 4,037 references, 865 -> 865 targets), no module rose.
 
 ### Claimed
 
