@@ -63,7 +63,7 @@ void __fastcall D2Win_10045(D2WinControlStrc* pControl, const char* szText); // 
 void __fastcall CHARSEL_SetFlagBit2(int bSet); // 0x0043C6A0
 void __fastcall sub_004F9740_SetControlState(D2WinControlStrc* pControl, int bSet); // 0x004F9740
 void __fastcall sub_004FCF80_SetTextA(D2WinControlStrc* pControl, const char* szText); // 0x004FCF80
-void __fastcall D2SOUND_10034(int nValue); // 0x005148F0
+void __fastcall D2SOUND_SetStreamChannelValue(int nValue); // 0x005148F0
 void __stdcall D2Win_10004(int nResolution); // 0x004F9060
 void __stdcall D2Win_10029(int bDrawCursor); // 0x004FA410
 void __stdcall WINDOW_OpenSmackCutscene(const char* szFile, int nResolution, void* pfFrame); // 0x004F5D90
@@ -180,7 +180,7 @@ void __cdecl CHATDLG_DestroyProfileControls(); // 0x00443E10
 void __cdecl D2SOUND_StopChannel(); // 0x00514930
 void __cdecl D2SOUNDFAST_FadeOutWaves(); // 0x00515020
 void __cdecl CLIENT_Release(); // 0x0052A7E0
-void __fastcall D2SOUND_10034(int nArg); // 0x005148F0
+void __fastcall D2SOUND_SetStreamChannelValue(int nArg); // 0x005148F0
 int __fastcall FOG_GetSavePath(char* szPath, int nSize); // 0x00407050
 void __fastcall sub_0040B3C0(void* pMemory, const char* szFile, int nLine, int n0); // 0x0040B3C0
 void __fastcall MAINMENUS_ShowTextBox(const Unicode* pText, void (__cdecl* pfnDone)()); // 0x00433460

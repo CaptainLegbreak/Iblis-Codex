@@ -12,7 +12,7 @@ void __fastcall D2SOUND_SetEaxEnvironment(D2EaxEnvironmentStrc* pEnvironment); /
 void __cdecl D2SOUND_CloseSoundSystem(); // 0x00514060
 void __fastcall D2SOUND_InitSound(int nArg1, int nArg2); // 0x00514530
 int __cdecl D2SOUND_IsStreamChannelPlaying(); // 0x00514840
-void __fastcall D2SOUND_10034(int nValue); // 0x005148F0
+void __fastcall D2SOUND_SetStreamChannelValue(int nValue); // 0x005148F0
 void __cdecl D2SOUND_StopChannel(); // 0x00514930
 void __cdecl D2SOUND_FadeOutStreamChannel(); // 0x00514960
 int __fastcall D2SOUND_SetSoundMixerOption(int nValue); // 0x00514CA0
@@ -28,7 +28,7 @@ int __cdecl D2SOUND_GetOptionsMusicOption(); // 0x00514D80
 int __fastcall D2SOUND_SetOptionsMusicOption(int nValue); // 0x00514D90
 void __cdecl D2SOUNDFAST_InitWaveSlots(); // 0x00514DB0
 void __fastcall D2SOUNDFAST_PreloadWave(const char* szName); // 0x00514E10
-void __fastcall D2SOUND_10039(const char* szName); // 0x00514EC0
+void __fastcall D2SOUNDFAST_PlayWave(const char* szName); // 0x00514EC0
 int __cdecl D2SOUNDFAST_IsAnyWavePlaying(); // 0x00514FB0
 int __cdecl D2SOUNDFAST_AreWaveSlotsInitialized(); // 0x00515060
 void __cdecl D2SOUNDFAST_FreeWaveSlots(); // 0x00515070

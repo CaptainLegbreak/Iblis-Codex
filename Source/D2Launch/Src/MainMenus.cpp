@@ -1835,7 +1835,7 @@ void __cdecl MAINMENUS_CreateVideoScreen()
     D2Win_10029(0);
 // build: symbol ?D2SOUND_GetOptionsMusicOption@* 0x00514D80
     if (D2SOUND_GetOptionsMusicOption())
-        D2SOUND_10034(1);
+        D2SOUND_SetStreamChannelValue(1);
 }
 
 // 0x0042FCE0
@@ -4018,7 +4018,7 @@ void __cdecl MAINMENUS_ShowMainMenu()
     sub_004FCFF0_SetTextA(pText, szVersion, 0);
 // build: symbol ?D2SOUND_GetOptionsMusicOption@* 0x00514D80
     if (D2SOUND_GetOptionsMusicOption())
-        D2SOUND_10034(1);
+        D2SOUND_SetStreamChannelValue(1);
 }
 
 // 0x00433810
@@ -4167,13 +4167,13 @@ int __stdcall MAINMENUS_SelectCharacterClass(D2MenuCallbackArgStrc* pArg)
         D2SOUNDFAST_FadeOutWaves();
         switch (nPreviousClass)
         {
-        case 0: D2SOUND_10039("data\\global\\sfx\\cursor\\intro\\amazon deselect.wav"); break;
-        case 4: D2SOUND_10039("data\\global\\sfx\\cursor\\intro\\barbarian deselect.wav"); break;
-        case 3: D2SOUND_10039("data\\global\\sfx\\cursor\\intro\\paladin deselect.wav"); break;
-        case 2: D2SOUND_10039("data\\global\\sfx\\cursor\\intro\\necromancer deselect.wav"); break;
-        case 1: D2SOUND_10039("data\\global\\sfx\\cursor\\intro\\sorceress deselect.wav"); break;
-        case 5: D2SOUND_10039("data\\global\\sfx\\cursor\\intro\\druid deselect.wav"); break;
-        case 6: D2SOUND_10039("data\\global\\sfx\\cursor\\intro\\assassin deselect.wav"); break;
+        case 0: D2SOUNDFAST_PlayWave("data\\global\\sfx\\cursor\\intro\\amazon deselect.wav"); break;
+        case 4: D2SOUNDFAST_PlayWave("data\\global\\sfx\\cursor\\intro\\barbarian deselect.wav"); break;
+        case 3: D2SOUNDFAST_PlayWave("data\\global\\sfx\\cursor\\intro\\paladin deselect.wav"); break;
+        case 2: D2SOUNDFAST_PlayWave("data\\global\\sfx\\cursor\\intro\\necromancer deselect.wav"); break;
+        case 1: D2SOUNDFAST_PlayWave("data\\global\\sfx\\cursor\\intro\\sorceress deselect.wav"); break;
+        case 5: D2SOUNDFAST_PlayWave("data\\global\\sfx\\cursor\\intro\\druid deselect.wav"); break;
+        case 6: D2SOUNDFAST_PlayWave("data\\global\\sfx\\cursor\\intro\\assassin deselect.wav"); break;
         }
     }
     if (pArg->pControl == gapClassImages[0])
@@ -4215,13 +4215,13 @@ int __stdcall MAINMENUS_SelectCharacterClass(D2MenuCallbackArgStrc* pArg)
     {
         switch (nClass)
         {
-        case 0: D2SOUND_10039("data\\global\\sfx\\cursor\\intro\\amazon select.wav"); break;
-        case 4: D2SOUND_10039("data\\global\\sfx\\cursor\\intro\\barbarian select.wav"); break;
-        case 3: D2SOUND_10039("data\\global\\sfx\\cursor\\intro\\paladin select.wav"); break;
-        case 2: D2SOUND_10039("data\\global\\sfx\\cursor\\intro\\necromancer select.wav"); break;
-        case 1: D2SOUND_10039("data\\global\\sfx\\cursor\\intro\\sorceress select.wav"); break;
-        case 6: D2SOUND_10039("data\\global\\sfx\\cursor\\intro\\assassin select.wav"); break;
-        case 5: D2SOUND_10039("data\\global\\sfx\\cursor\\intro\\druid select.wav"); break;
+        case 0: D2SOUNDFAST_PlayWave("data\\global\\sfx\\cursor\\intro\\amazon select.wav"); break;
+        case 4: D2SOUNDFAST_PlayWave("data\\global\\sfx\\cursor\\intro\\barbarian select.wav"); break;
+        case 3: D2SOUNDFAST_PlayWave("data\\global\\sfx\\cursor\\intro\\paladin select.wav"); break;
+        case 2: D2SOUNDFAST_PlayWave("data\\global\\sfx\\cursor\\intro\\necromancer select.wav"); break;
+        case 1: D2SOUNDFAST_PlayWave("data\\global\\sfx\\cursor\\intro\\sorceress select.wav"); break;
+        case 6: D2SOUNDFAST_PlayWave("data\\global\\sfx\\cursor\\intro\\assassin select.wav"); break;
+        case 5: D2SOUNDFAST_PlayWave("data\\global\\sfx\\cursor\\intro\\druid select.wav"); break;
         }
         gnTextSentinel = nClass;
     }
@@ -4479,7 +4479,7 @@ int __stdcall MAINMENUS_ReloadAndLeave(int nArg)
     ARCHIVE_LoadExpansionArchives(MAINMENUS_PromptPlayDisc, MAINMENUS_PromptExpansionDisc, 0, gpConfig_007795D4);
 // build: symbol ?D2SOUND_GetOptionsMusicOption@* 0x00514D80
     if (D2SOUND_GetOptionsMusicOption())
-        D2SOUND_10034(1);
+        D2SOUND_SetStreamChannelValue(1);
     MAINMENUS_ShowMainMenu();
     return 1;
 }
@@ -4546,7 +4546,7 @@ int __stdcall MAINMENUS_ResetAndLeave(int nArg)
 // build: symbol ?MAINMENUS_Reset@* 0x0042F480
     MAINMENUS_Reset();
     if (D2SOUND_GetOptionsMusicOption())
-        D2SOUND_10034(1);
+        D2SOUND_SetStreamChannelValue(1);
     MAINMENUS_ShowMainMenu();
     return 1;
 }
@@ -5126,7 +5126,7 @@ create:
         D2Win_10044(pControl, D2LANG_GetStringFromTblIndex(0x2B62));
     }
     if (D2SOUND_GetOptionsMusicOption())
-        D2SOUND_10034(1);
+        D2SOUND_SetStreamChannelValue(1);
 }
 
 // 0x00435580

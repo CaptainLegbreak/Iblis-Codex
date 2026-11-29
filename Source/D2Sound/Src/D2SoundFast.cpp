@@ -177,7 +177,7 @@ void __fastcall D2SOUNDFAST_PreloadWave(const char* szName)
 }
 
 // 0x00514EC0
-void __fastcall D2SOUND_10039(const char* szName)
+void __fastcall D2SOUNDFAST_PlayWave(const char* szName)
 {
     if (!gbWaveSlotsInit)
         return;
