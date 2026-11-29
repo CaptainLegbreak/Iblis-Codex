@@ -24,9 +24,11 @@ tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane
   extern "C"), and copies whose header line clashes. Game.exe identical. Audit guard vs #528: no count rose. Linkdebt vs
   #528: 11,841 -> 11,828 (D2Client 4,769 -> 4,756; the five open branches together), no module rose.### Claimed
 
+- Sun Nov 29 00:08 PST 2026: **lane15/decls-uicpp** (verifying, on decls-monster): declaration lines in Source/D2Client/UI/ui.cpp (free; the
+  flip I noted at 23:50 is one copy's parameter type, not the count: found by halving). Next: UNIT/UnitSnd.cpp (below its
+  pin only) and a second look at the copies my runs excluded wholesale (Hireables.cpp's, Monster.cpp's).
 - Sat Nov 28 23:40 PST 2026: **lane15/decls-monster** (Ready, on decls-last): declaration lines in Source/D2Client/UNIT/Monster.cpp.
-  ui.cpp and npcmenu.cpp released: tried, nothing could go (ui.cpp's 0x00454AD0 flips when its own copies drop: a
-  count-sensitive unit, not measured; npcmenu.cpp's are all excluded for clashes).
+  npcmenu.cpp released (its copies all clash).
 - Sat Nov 28 23:03 PST 2026: **lane15/decls-last** (Ready, on decls-small): declaration lines in Source/D2Client/ENGINE/Gfx.cpp,
   GAME/Game_0044B7B0.cpp and UI/panel.cpp (no open branch touches them now; lane4/dead-copies, 3 hours old, is superseded by
   dead-copies-b on main). Lane 4: say if you still want them.
