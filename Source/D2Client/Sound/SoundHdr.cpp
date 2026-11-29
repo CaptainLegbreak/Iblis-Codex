@@ -160,7 +160,7 @@ int __cdecl sub_00481810()
 }
 
 // 0x00481820
-int __cdecl DLIGHTMAP_GetSoundTick()
+unsigned int __cdecl DLIGHTMAP_GetSoundTick()
 {
     return gdwSoundTick;
 }

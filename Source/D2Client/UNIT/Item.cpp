@@ -163,7 +163,7 @@ int __cdecl SOUNDHDR_GetSongMin(); // 0x004817F0
 
 int __cdecl sub_00481810(); // 0x00481810
 
-int __cdecl DLIGHTMAP_GetSoundTick(); // 0x00481820
+unsigned int __cdecl DLIGHTMAP_GetSoundTick(); // 0x00481820
 
 D2SoundsTxt* __fastcall SOUNDHDR_GetSoundRecord(int nId); // 0x00481860
 

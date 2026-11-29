@@ -58,7 +58,7 @@ enum
 extern "C" __declspec(dllimport) int __stdcall IsBadCodePtr(FARPROC lpfn);                                  // 0x006CC34C
 
 
-int __cdecl GAME_GetTickCounter(); // 0x0044DA90
+unsigned int __cdecl GAME_GetTickCounter(); // 0x0044DA90
 
 
 

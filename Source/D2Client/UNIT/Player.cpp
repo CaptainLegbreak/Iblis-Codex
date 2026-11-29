@@ -139,7 +139,7 @@ extern void* gpDrlgAct_007A0634;                                                
 unsigned int gdwLastClampTick; // 0x007A5268
 
 
-int __cdecl GAME_GetTickCounter(); // 0x0044DA90
+unsigned int __cdecl GAME_GetTickCounter(); // 0x0044DA90
 
 
 unsigned int __cdecl GAME_GetInteractDeadline(); // 0x0044DAC0

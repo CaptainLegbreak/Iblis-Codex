@@ -27,7 +27,7 @@ typedef char check_pointer_width[sizeof(void*)==4?1:-1];
 typedef char check_scalar_width[sizeof(unsigned int)==4?1:-1];
 
 
-int __cdecl GAME_GetTickCounter(); // 0x0044DA90
+unsigned int __cdecl GAME_GetTickCounter(); // 0x0044DA90
 
 
 // 0x004D9FC0

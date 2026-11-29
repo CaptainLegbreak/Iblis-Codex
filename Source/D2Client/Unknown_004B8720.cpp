@@ -42,7 +42,7 @@ extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 int __cdecl MONSTER_OnClose2(); // 0x004B8BA0
 
 
-int __cdecl DLIGHTMAP_GetSoundTick(); // 0x00481820
+unsigned int __cdecl DLIGHTMAP_GetSoundTick(); // 0x00481820
 extern D2TimedHintNodeStrc* gpClientSoundList; // 0x007C5458
 
 D2ClientDialogStrc* gpTradeRequestDialog; // 0x007C0E64

@@ -31,7 +31,7 @@ void* __fastcall SOUNDINST_FindSoundHandle(int nId);                            
 int __fastcall sub_004B9A00(int nSoundId, D2UnitStrc* pUnit, int nArg2, int nArg3, int nArg4);           // 0x004B9A00
 int __fastcall SOUNDINST_GetPosition(void* pEntry);                                                      // 0x004B9D50
 
-int __cdecl DLIGHTMAP_GetSoundTick(); // 0x00481820
+unsigned int __cdecl DLIGHTMAP_GetSoundTick(); // 0x00481820
 
 extern "C" void* __cdecl sub_00481810_GetTokenData(); // 0x00481810
 
