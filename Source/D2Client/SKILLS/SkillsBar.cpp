@@ -37,8 +37,6 @@ enum D2C_SkillsTxtFlagIndices
     SKILLSFLAGINDEX_INTOWN = 8,
 };
 
-extern D2DataTablesStrc* sgptDataTables; // 0x00744304
-
 extern unsigned int gdwBitMasks[]; // 0x006CE268
 
 
@@ -72,14 +70,8 @@ void __stdcall PATH_SetVelocity(D2DynamicPathStrc* pDynamicPath, int nVelocity, 
 
 D2MonStatsTxt* __fastcall DATATBLS_GetMonStatsTxtRecord(int nMonsterId); // 0x00451F80
 
-extern "C" D2CharStatsTxt* __fastcall INV_GetCharStatsTxtRecord(int nClass); // 0x004833E0
 
 
-
-
-void __stdcall PATH_SetPathTarget(D2DynamicPathStrc* pPath, D2UnitStrc* pTargetUnit); // 0x00648B90
-
-D2ActiveRoomStrc* __fastcall COLLISION_GetRoomBySubTileCoordinates(D2ActiveRoomStrc* pRoom, int nSubtileX, int nSubtileY); // 0x00463740
 
 
 void __stdcall PATH_SetUnitDeadCollision(D2UnitStrc* pUnit, int nArg); // 0x00649F70
@@ -130,14 +122,6 @@ inline int UNITS_GetYInline(D2UnitStrc* pUnit)
         return pUnit->pDynamicPath ? PATH_GetYPosition(pUnit->pDynamicPath) : 0;
     }
 }
-
-void __stdcall PATH_SetDirection(D2DynamicPathStrc* pDynamicPath, unsigned char nDirection); // 0x006488A0
-
-extern "C" int __cdecl PLAYER_GetScreenOffsetX(); // 0x0045AFC0
-
-extern "C" int __cdecl PLAYER_GetScreenOffsetY(); // 0x0045AFD0
-
-int __fastcall GFX_DrawUnit(D2UnitStrc* pUnit, unsigned int dwColor, int nX, int nY, int nArg, int bOverlay); // 0x00471EC0
 
 
 struct D2LobBracketStrc

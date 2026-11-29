@@ -34,8 +34,6 @@ struct D2UnitStrc;
 
 
 
-extern D2DrlgActStrc* gpAct; // 0x007A0634
-
 struct D2ActiveRoomStrc;
 
 // 0x0045AD60

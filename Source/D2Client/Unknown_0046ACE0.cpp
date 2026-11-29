@@ -62,7 +62,6 @@ extern "C" const char gszEmptyAssertText; // 0x006CC837
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 void __stdcall VIEW_CreateDenOfEvilLight(D2ActiveRoomStrc* pRoom); // 0x0046AF70
 void __cdecl VIEW_UpdateTimedBox(); // 0x0046AD10
-extern D2DrlgActStrc* gpAct; // 0x007A0634
 extern D2ClientTimedBoxStrc gtTimedBox; // 0x007A742C
 
 

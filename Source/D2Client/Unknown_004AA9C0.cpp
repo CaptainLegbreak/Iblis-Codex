@@ -144,8 +144,6 @@ static inline int SKILLTREE_GetSkillColumnX(unsigned char nColumn)
     return 0;
 }
 
-void __stdcall TEXTURE_CelDraw(D2GfxDataStrc* pData, int nXPos, int nYPos, unsigned int dwGamma, int eDrawMode, unsigned char* pPalette); // 0x004F6480
-
 // 0x004AAAE0
 void __stdcall SKILLTREE_DrawPagedPanel(void* pCellFile, int nPage)
 {

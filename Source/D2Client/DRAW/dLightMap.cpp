@@ -8,6 +8,7 @@
 #include "FogApi.h"
 #include "D2CommonApi.h"
 #include "D2GfxApi.h"
+#include "D2CommonApi2.h"
 
 #pragma intrinsic(abs)
 
@@ -88,8 +89,6 @@ extern unsigned int gdwLightMap_007A8A50[]; // 0x007A8A50
 
 extern unsigned int gdwLightGrid_007B0E68[]; // 0x007B0E68
 
-extern D2DrlgActStrc* gpAct; // 0x007A0634
-
 extern void* gppRampTable; // 0x007B954C
 
 extern int gpBloodRemap; // 0x007BB384
@@ -103,8 +102,6 @@ extern int gnSongMin; // 0x007BC9B0
 extern int gnSongMax; // 0x007BC9B4
 
 extern int gpSongTable; // 0x007BC99C
-
-extern void* gpInvGoldBtnCel; // 0x007BF024
 
 
 unsigned int gadwReciprocals[0x100]; // 0x007B0A68
@@ -142,10 +139,6 @@ static void __stdcall DLIGHTMAP_SetupStepDirection(int nX, int nY, D2R01LightStr
 
 static void DLIGHTMAP_BlendLightCell(int nCol, int nRow); // 0x00474C00
 
-
-unsigned int __stdcall UNITS_GetPrecisionX(D2UnitStrc* ptUnit); // 0x006203B0
-
-int __stdcall UNITS_GetPrecisionY(D2UnitStrc* ptUnit); // 0x00620410
 
 int gnLightsAllocated; // 0x007B566C
 
@@ -471,8 +464,6 @@ struct D2ClientTimedBoxStrc;
 
 
 
-
-extern D2DrlgActStrc* gpAct; // 0x007A0634
 
 
 // 0x00474550
