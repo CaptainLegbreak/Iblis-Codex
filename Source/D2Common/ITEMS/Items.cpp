@@ -335,18 +335,7 @@ int __stdcall ITEMS_IsRepairable(D2UnitStrc* pItem); // 0x0062E660
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt(&gszEmptyAssertText, sub_00408090(), line); exit(-1); }
 
-struct D2NpcTxt
-{
-    int dwNpc;
-    int dwSellMult;
-    int dwBuyMult;
-    int dwRepMult;
-    int dwQuestFlag[3];
-    int dwQuestSellMult[3];
-    int dwQuestBuyMult[3];
-    int dwQuestRepMult[3];
-    int nMaxBuy[3];
-};
+#include "D2NpcTxt.h"
 
 
 unsigned short __stdcall ITEMS_GetAutoAffix(D2UnitStrc* pItem);                                             // 0x00627F20

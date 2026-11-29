@@ -24,12 +24,7 @@
 // build: symbol _gaszLanguageNames 0x00748A98
 
 struct D2PoolSystemStrc;
-struct D2MonPresetTxt
-{
-    unsigned char nAct;
-    unsigned char nPlace;
-    unsigned short wPlace;
-};
+#include "D2MonPresetTxt.h"
 
 
 struct D2ItemsTxt;
@@ -525,7 +520,7 @@ void __fastcall DRLGPRESET_ParseDS1File(D2DrlgFileStrc* pDrlgFile, void* hArchiv
                     D2MonPresetTxt* pMonPreset = DATATBLS_GetMonPresetTxtActSection(nAct, &nRecords);
                     if (pMonPreset && nIndex < nRecords)
                     {
-                        unsigned char nPlace = pMonPreset[nIndex].nPlace;
+                        unsigned char nPlace = pMonPreset[nIndex].nType;
                         nIndex = pMonPreset[nIndex].wPlace;
                         switch (nPlace)
                         {

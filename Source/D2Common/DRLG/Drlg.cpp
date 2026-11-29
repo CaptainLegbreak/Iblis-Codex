@@ -31,16 +31,9 @@
 struct D2PoolSystemStrc;
 unsigned __int64 SEED_RollRandomNumber(D2SeedStrc* pSeed);
 
-struct D2ObjGroupTxt
-{
-    char unk0x00[0x34];
-};
+#include "D2ObjGroupTxt.h"
 
-struct D2LvlTypesTxt
-{
-    char szFile[32][60];
-    unsigned char nAct;
-};
+#include "D2LvlTypesTxt.h"
 
 extern "C" const char gszEmptyAssertText;                                                                   // 0x006CC837
 
