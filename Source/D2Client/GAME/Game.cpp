@@ -1604,6 +1604,8 @@ void __stdcall GAME_SetGlobalAct(int nAct); // 0x0052DFA0
 extern "C" char* __cdecl strncpy(char* szDest, const char* szSource, unsigned int nCount); // 0x00687330
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void* hHandle, unsigned long dwMilliseconds); // 0x006CC230
 void __cdecl WINMAIN_DrainPacketQueues(); // 0x0044C6E0
+
+void __fastcall SCMD_ProcessPackets(unsigned char* pPacket, int nLength); // 0x0045F7B0
 int __fastcall sub_0044CCA0(unsigned int nFrames, unsigned int nRemainder, int nRate);
 void __cdecl GAME_CheckConnectionTimeouts(); // 0x0044EEC0
 void __cdecl RECORD_ReplayRecords(); // 0x004519C0
@@ -2663,6 +2665,28 @@ void __cdecl GAME_CloseAllPanels()
         AUTOMAP_ResetBaseOffset(0);
         UI_CloseUIVars(1, 0);
     }
+}
+
+// 0x0044C6E0
+void __cdecl WINMAIN_DrainPacketQueues()
+{
+    unsigned char pBuffer[0x200];
+    int nLength;
+    do
+    {
+        nLength = CLIENT_DequeueSystemPacket(pBuffer, sizeof(pBuffer));
+        SCMD_HandleSystemPacket(pBuffer, nLength);
+        Sleep(0);
+    }
+    while (nLength != -1);
+
+    do
+    {
+        nLength = CLIENT_DequeueGamePacket(pBuffer, sizeof(pBuffer));
+        SCMD_ProcessPackets(pBuffer, nLength);
+        Sleep(0);
+    }
+    while (nLength != -1);
 }
 
 // 0x0044C750

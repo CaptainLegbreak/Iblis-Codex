@@ -22,7 +22,7 @@
 #include "D2WinTypes.h"
 
 #include "D2Unicode.h"
-#include "D2WinPalette.h"
+#include "D2Palette256.h"
 #include "FogApi.h"
 #include "D2CommonApi.h"
 #include "D2LangApi.h"
@@ -99,8 +99,6 @@ struct Unicode;
 struct D2WinImageClickRectStrc;
 
 struct D2WinImageStrc;
-
-struct D2CropRectStrc;
 
 struct D2GfxDataStrc;
 

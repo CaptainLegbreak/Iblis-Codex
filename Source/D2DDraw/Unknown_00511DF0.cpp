@@ -2,31 +2,17 @@
 #include "D2CelContext.h"
 #include "D2CmpTypes.h"
 #include "D2Win32Base.h"
+#include "D2CoordPair.h"
+#include "D2CelClip.h"
 #include "FogApi.h"
 #include "D2CMPApi.h"
 #include "D2GlideApi.h"
 
 struct D2CelStrc;
-struct D2DDrawClipRectStrc;
-struct D2DDrawCelClipStrc;
 
 extern int gnDDrawClipLeft; // 0x0088129C
 
-struct D2DDrawClipRectStrc
-{
-    int nLeft;
-    int nRight;
-    int nTop;
-    int nBottom;
-};
 
-struct D2DDrawCelClipStrc
-{
-    int nLeft;
-    int nRight;
-    int nFirstRow;
-    int nRows;
-};
 
 int __stdcall D2CMPSpriteValidate(D2GfxDataStrc* pContext, int nArg2, int nArg3); // 0x006001F0
 
@@ -76,7 +62,7 @@ static int __stdcall sub_00511E10_IsCelOffScreen(D2CelStrc* pCel, int nX, int nY
 }
 
 // 0x00511E80
-static int __fastcall sub_00511E80_ClipCel(D2CelStrc* pCel, int nY, int nX, D2DDrawCelClipStrc* pOut, const D2DDrawClipRectStrc* pClip)
+static int __fastcall sub_00511E80_ClipCel(D2CelStrc* pCel, int nY, int nX, D2CelClipStrc* pOut, const D2BoundsStrc* pClip)
 {
     int nWidth = CelGetWidth(pCel);
     int nHeight = CelGetHeight(pCel);
@@ -117,9 +103,9 @@ static int __fastcall sub_00511E80_ClipCel(D2CelStrc* pCel, int nY, int nX, D2DD
 }
 
 // 0x00512250
-void __fastcall sub_00512250_DrawCel(D2GfxDataStrc* pContext, int nX, int nY, const D2DDrawClipRectStrc* pClip, int nDrawMode)
+void __fastcall sub_00512250_DrawCel(D2GfxDataStrc* pContext, int nX, int nY, const D2BoundsStrc* pClip, int nDrawMode)
 {
-    D2DDrawCelClipStrc tOut;
+    D2CelClipStrc tOut;
     tOut.nLeft = 0;
     tOut.nRight = 0;
     tOut.nFirstRow = 0;
@@ -417,7 +403,6 @@ void __fastcall sub_00512D90_DDrawUtilFilledRect(tagRECT* pRect, unsigned char n
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
 
-struct D2CoordPairStrc { int nX; int nY; };
 static void __stdcall sub_00512A50_DrawLine(const D2CoordPairStrc* pFrom, const D2CoordPairStrc* pTo, unsigned char nColor); // 0x00512A50
 
 // 0x00512C20

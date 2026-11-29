@@ -90,7 +90,7 @@ extern void* gpItemsCalcFunctions[]; // 0x0074463C
 
 extern int gnItemsCalcFunctions; // 0x0074465C
 
-int __fastcall ITEMMODS_GetCalcParamValue_Return0(int nParam, void* pUserData); // 0x00627B40
+int __fastcall STATLIST_ReturnZero(int nParam, void* pUserData); // 0x00627B40
 
 
 
@@ -3031,7 +3031,7 @@ int __stdcall ITEMMODS_EvaluateItemFormula(D2UnitStrc* pUnit, D2UnitStrc* pItem,
     D2ItemCalcStrc pItemCalc;
     pItemCalc.pUnit = pUnit;
     pItemCalc.pItem = pItem;
-    return DATATBLS_CalcEvaluateExpression(&sgptDataTables->pItemsCode[nCalc], sgptDataTables->nItemsCodeSize - nCalc, ITEMMODS_GetCalcParamValue_Return0, gpItemsCalcFunctions, gnItemsCalcFunctions, &pItemCalc);
+    return DATATBLS_CalcEvaluateExpression(&sgptDataTables->pItemsCode[nCalc], sgptDataTables->nItemsCodeSize - nCalc, STATLIST_ReturnZero, gpItemsCalcFunctions, gnItemsCalcFunctions, &pItemCalc);
 }
 
 #include "gen/data/Source/D2Common/Stats/StatsEx.inc"

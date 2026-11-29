@@ -9241,6 +9241,11 @@
      "name": "?GAME_CloseAllPanels@@YAXXZ"
     },
     {
+     "va": "0x0044C6E0",
+     "length": 111,
+     "name": "?WINMAIN_DrainPacketQueues@@YAXXZ"
+    },
+    {
      "va": "0x0044C750",
      "length": 63,
      "name": "?GAME_InitRooms@@YAXXZ"
@@ -12870,11 +12875,6 @@
      "name": "?WINMAIN_LauncherRun@@YGHPAXPAUD2ClientCharRecordStrc@@@Z"
     },
     {
-     "va": "0x0044C6E0",
-     "length": 111,
-     "name": "?WINMAIN_DrainPacketQueues@@YAXXZ"
-    },
-    {
      "va": "0x006CA9A0",
      "length": 11
     },
@@ -13294,21 +13294,6 @@
      "name": "?VIEW_GetPlayerInteractState@@YIHPAUD2UnitStrc@@@Z"
     },
     {
-     "va": "0x004804D0",
-     "length": 12,
-     "name": "?VIEW_GetPingScaled@@YAIXZ"
-    },
-    {
-     "va": "0x004879D0",
-     "length": 64,
-     "name": "?VIEW_ResetSelectionForUnit@@YIXPAUD2UnitStrc@@@Z"
-    },
-    {
-     "va": "0x00487CA0",
-     "length": 27,
-     "name": "?VIEW_SetNpcMenuMode@@YAHXZ"
-    },
-    {
      "va": "0x004D1640",
      "length": 118,
      "name": "?VIEW_SpawnDirectionalMissile@@YIPAUD2UnitStrc@@PAU1@H@Z"
@@ -13328,11 +13313,6 @@
      "va": "0x004521C0",
      "length": 176,
      "name": "?INV_PrefixColorCode@@YIPAUUnicode@@PAU1@H@Z"
-    },
-    {
-     "va": "0x00454970",
-     "length": 9,
-     "name": "_INV_GetScreenHeightMinusPanel"
     },
     {
      "va": "0x00477CA0",
@@ -13634,6 +13614,11 @@
      "name": "?INV_IsOverGoldButton@@YAHHH@Z"
     },
     {
+     "va": "0x00486E00",
+     "length": 3,
+     "name": "sub_00486E00_Return0"
+    },
+    {
      "va": "0x00486E10",
      "length": 69,
      "name": "?INV_IsInNpcPanelRect@@YIHHH@Z"
@@ -13671,6 +13656,11 @@
      "va": "0x00487990",
      "length": 56,
      "name": "?INV_ResetHover@@YAXXZ"
+    },
+    {
+     "va": "0x004879D0",
+     "length": 64,
+     "name": "?VIEW_ResetSelectionForUnit@@YIXPAUD2UnitStrc@@@Z"
     },
     {
      "va": "0x00487A10",
@@ -13711,6 +13701,11 @@
      "va": "0x00487C60",
      "length": 51,
      "name": "?INV_AdvancePendingNpcState@@YAXXZ"
+    },
+    {
+     "va": "0x00487CA0",
+     "length": 27,
+     "name": "?VIEW_SetNpcMenuMode@@YAHXZ"
     },
     {
      "va": "0x00487CC0",
@@ -13921,6 +13916,11 @@
      "va": "0x00489AC0",
      "length": 516,
      "name": "?INV_StashClickMsg@@YGXPAUSMSGHANDLER_PARAMS@@@Z"
+    },
+    {
+     "va": "0x00489CD0",
+     "length": 3,
+     "name": "sub_00489CD0_Nop"
     },
     {
      "va": "0x00489CE0",
@@ -14206,11 +14206,6 @@
      "va": "0x004927C0",
      "length": 550,
      "name": "?INV_CubeButtonUpMsg@@YGXPAUSMSGHANDLER_PARAMS@@@Z"
-    },
-    {
-     "va": "0x00497C50",
-     "length": 157,
-     "name": "INV_DrawWarningIcon"
     },
     {
      "va": "0x00498A20",
@@ -14781,6 +14776,11 @@
      "va": "0x00454880",
      "length": 226,
      "name": "?UI_GetHoverRect@@YIHPAUD2RectStrc@@@Z"
+    },
+    {
+     "va": "0x00454970",
+     "length": 9,
+     "name": "_INV_GetScreenHeightMinusPanel"
     },
     {
      "va": "0x00454980",
@@ -18941,11 +18941,6 @@
      "name": "GFXUTIL_CltDoResetActionFrame2"
     },
     {
-     "va": "0x004E24D0",
-     "length": 86,
-     "name": "GFXUTIL_CltDoMissileA"
-    },
-    {
      "va": "0x004E3330",
      "length": 22,
      "name": "GFXUTIL_CltDoTest"
@@ -19545,19 +19540,9 @@
      "name": "?sub_00475DE0_FreeIfSet@@YIXPAX@Z"
     },
     {
-     "va": "0x00486E00",
-     "length": 3,
-     "name": "sub_00486E00_Return0"
-    },
-    {
      "va": "0x00489870",
      "length": 6,
      "name": "DLIGHTMAP_GetNpcButtonHandled"
-    },
-    {
-     "va": "0x00489CD0",
-     "length": 3,
-     "name": "sub_00489CD0_Nop"
     },
     {
      "va": "0x0048BDF0",
@@ -21164,6 +21149,11 @@
      "name": "?UNITMODE_SetPathTargetPos@@YIHPAUD2UnitStrc@@HH@Z"
     },
     {
+     "va": "0x004804D0",
+     "length": 12,
+     "name": "?VIEW_GetPingScaled@@YAIXZ"
+    },
+    {
      "va": "0x004804E0",
      "length": 657,
      "name": "?UNITMODE_SetPosition@@YIXPAUD2UnitStrc@@GGHHH@Z"
@@ -22702,6 +22692,11 @@
     {
      "va": "0x00497A40",
      "length": 524
+    },
+    {
+     "va": "0x00497C50",
+     "length": 157,
+     "name": "INV_DrawWarningIcon"
     },
     {
      "va": "0x00497CF0",
@@ -29085,6 +29080,11 @@
      "va": "0x004E2410",
      "length": 190,
      "name": "SKILLSMON_RepeatOnTarget"
+    },
+    {
+     "va": "0x004E24D0",
+     "length": 86,
+     "name": "GFXUTIL_CltDoMissileA"
     },
     {
      "va": "0x004E2530",

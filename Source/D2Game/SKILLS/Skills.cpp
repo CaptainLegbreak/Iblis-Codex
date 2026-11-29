@@ -177,7 +177,7 @@ extern const int gnMissilePatternXOffsets[8]; // 0x006E14A8
 
 extern const int gnMissilePatternYOffsets[8]; // 0x006E1488
 
-void __fastcall FOG_FreeServerMemory(D2PoolSystemStrc* pMemPool, void* pMemory, const char* szFile, int nLine, int n0); // 0x0040B480
+int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char* szFile, int nLine, int n0); // 0x0040B480
 
 
 void __fastcall SUNIT_RewindAnimationByPercentage(D2GameStrc* pGame, D2UnitStrc* pUnit, int nArg); // 0x00553B10
@@ -186,7 +186,7 @@ int __fastcall AIUTIL_CanUnitSwitchAi(D2UnitStrc* pUnit, int nArg); // 0x005DD48
 
 void __stdcall D2COMMON_10475_PostStatToStatList(D2UnitStrc* pUnit, D2StatListStrc* pStatList, int bResetFlag); // 0x00626E10
 
-void __stdcall STATLIST_SetStat(D2StatListStrc* pStatList, int nStatId, int nValue, int nLayer); // 0x00627150
+void __stdcall STATLIST_SetStatIfListIsValid(D2StatListStrc* pStatList, int nStatId, int nValue, int nLayer); // 0x00627150
 
 
 void __fastcall AIGENERAL_DetachOwnedMinions(D2UnitStrc* pUnit); // 0x0058F260
@@ -245,7 +245,7 @@ typedef void (__fastcall* StatListRemoveCallback)(D2UnitStrc* pUnit, int nState,
 
 void __stdcall STATLIST_SetStatRemoveCallback(D2StatListStrc* pStatList, StatListRemoveCallback pfStatRemove); // 0x00625CE0
 
-void __stdcall D2COMMON_10476(D2StatListStrc* pStatList, int nExpireFrame); // 0x006260B0
+void __stdcall STATLIST_SetListExpireFrame(D2StatListStrc* pStatList, int nExpireFrame); // 0x006260B0
 
 static void __stdcall D2GAME_SKILLS_SetDelay(D2GameStrc* pGame, D2UnitStrc* pUnit, int nDelay); // 0x0056EF90
 
@@ -1099,7 +1099,7 @@ D2UnitFindDataStrc* __fastcall SKILLS_AllocUnitSearch(D2GameStrc* pGame, D2UnitS
 void __fastcall SKILLS_FreeUnitSearch(D2GameStrc* pGame, D2UnitFindDataStrc* pUnitFindData)
 {
     UNITFINDS_FreeUnitFindData(pUnitFindData);
-    FOG_FreeServerMemory(pGame->pMemoryPool, pUnitFindData, ".\\SKILLS\\Skills.cpp", 0x465, 0);
+    FOG_FreePool(pGame->pMemoryPool, pUnitFindData, ".\\SKILLS\\Skills.cpp", 0x465, 0);
 }
 
 // 0x0056C2D0
@@ -1578,7 +1578,7 @@ static void __stdcall D2GAME_SKILLS_SetDelay(D2GameStrc* pGame, D2UnitStrc* pUni
             STATES_ToggleState(pUnit, 0x79, 1);
         }
 
-        D2COMMON_10476(pStatList, nExpireFrame);
+        STATLIST_SetListExpireFrame(pStatList, nExpireFrame);
         EVENT_SetEvent(pGame, pUnit, 12, nExpireFrame, 0, 0);
     }
 }
@@ -2625,8 +2625,8 @@ static void __stdcall SKILLS_StartAssignedAura(D2GameStrc* pGame, D2UnitStrc* pU
                             STATLIST_SetSkillId(pStatList, nSkillId);
                             STATLIST_SetSkillLevel(pStatList, nSkillLevel);
                             D2COMMON_10475_PostStatToStatList(pUnit, pStatList, 1);
-                            STATLIST_SetStat(pStatList, STAT_MODIFIERLIST_SKILL, nSkillId, 0);
-                            STATLIST_SetStat(pStatList, STAT_MODIFIERLIST_LEVEL, nSkillLevel, 0);
+                            STATLIST_SetStatIfListIsValid(pStatList, STAT_MODIFIERLIST_SKILL, nSkillId, 0);
+                            STATLIST_SetStatIfListIsValid(pStatList, STAT_MODIFIERLIST_LEVEL, nSkillLevel, 0);
                         }
                     }
 
@@ -3390,7 +3390,7 @@ D2StatListStrc* __fastcall SKILLS_ApplyStateEffect(D2CurseStrc* pCurse)
     STATLIST_SetSkillId(pStatList, pCurse->nSkill);
     STATLIST_SetSkillLevel(pStatList, pCurse->nSkillLevel);
     if (pCurse->nStat != -1)
-        STATLIST_SetStat(pStatList, pCurse->nStat, pCurse->nStatValue, 0);
+        STATLIST_SetStatIfListIsValid(pStatList, pCurse->nStat, pCurse->nStatValue, 0);
     D2COMMON_10475_PostStatToStatList(pTarget, pStatList, 1);
     if (!pCurse->pStateRemoveCallback)
     {
@@ -3621,7 +3621,7 @@ void __fastcall SKILLS_StunMonster(D2GameStrc* pGame, D2UnitStrc* pUnused, D2Uni
         else
         {
             nFrame += nDelay;
-            D2COMMON_10476(pStatList, nFrame);
+            STATLIST_SetListExpireFrame(pStatList, nFrame);
             EVENT_SetEvent(pGame, pUnit, EVENTTYPE_REMOVESTATE, nFrame, 0, 0);
         }
 
@@ -3891,7 +3891,7 @@ void __fastcall SKILLS_ApplyAttackRateModifier(D2UnitStrc* pUnit, int nAttackRat
     if (pStatList)
     {
         D2COMMON_10475_PostStatToStatList(pUnit, pStatList, 1);
-        STATLIST_SetStat(pStatList, STAT_ATTACKRATE, nAttackRate, 0);
+        STATLIST_SetStatIfListIsValid(pStatList, STAT_ATTACKRATE, nAttackRate, 0);
         UnitUpdateAnimRateAndVel(pUnit, ".\\SKILLS\\Skills.cpp", 0x12AB);
     }
 }

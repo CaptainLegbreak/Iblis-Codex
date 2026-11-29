@@ -3,6 +3,8 @@
 #include "D2Win32StartupInfo.h"
 #include "D2StormLink.h"
 #include "D2SysTypes.h"
+#include "D2Win32Base.h"
+#include "D2Win32Guid.h"
 #include "StormApi2.h"
 #include "D2ClientApi.h"
 
@@ -205,7 +207,6 @@ extern "C" void __fastcall __security_check_cookie(unsigned int cookie); // 0x00
 
 struct CERT_CONTEXT;
 
-struct GUID;
 
 struct TRUSTFILEINFO;
 
@@ -217,7 +218,6 @@ struct CRYPT_ALGORITHM_IDENTIFIER;
 
 struct CRYPT_BIT_BLOB;
 
-struct FILETIME;
 
 struct CERT_PUBLIC_KEY_INFO;
 
@@ -243,7 +243,6 @@ typedef void* HANDLE;
 
 typedef void* HWND;
 
-struct GUID { unsigned long Data1; unsigned short Data2; unsigned short Data3; unsigned char Data4[8]; };
 
 extern "C" __declspec(dllimport) int __stdcall MultiByteToWideChar(unsigned int CodePage, DWORD dwFlags, const char* lpMultiByteStr, int cbMultiByte, wchar_t* lpWideCharStr, int cchWideChar); // 0x006CC29C
 
@@ -260,7 +259,7 @@ struct TRUSTFILEINFO
     DWORD cbStruct;
     const wchar_t* pcwszFilePath;
     HANDLE hFile;
-    GUID* pgKnownSubject;
+    D2GuidStrc* pgKnownSubject;
 };
 
 struct TRUSTDATA
@@ -279,7 +278,7 @@ struct TRUSTDATA
     DWORD dwUIContext;
 };
 
-extern "C" LONG __stdcall BNCLIENT_WinVerifyTrust(HWND hWnd, GUID* pgActionID, void* pWVTData); // 0x006B00F6
+extern "C" LONG __stdcall BNCLIENT_WinVerifyTrust(HWND hWnd, D2GuidStrc* pgActionID, void* pWVTData); // 0x006B00F6
 
 typedef void* HCERTSTORE;
 
@@ -291,7 +290,6 @@ struct CRYPT_ALGORITHM_IDENTIFIER { char* pszObjId; CRYPT_INTEGER_BLOB Parameter
 
 struct CRYPT_BIT_BLOB { DWORD cbData; unsigned char* pbData; DWORD cUnusedBits; };
 
-struct FILETIME { DWORD dwLowDateTime; DWORD dwHighDateTime; };
 
 struct CERT_PUBLIC_KEY_INFO { CRYPT_ALGORITHM_IDENTIFIER Algorithm; CRYPT_BIT_BLOB PublicKey; };
 
@@ -301,8 +299,8 @@ struct CERT_INFO
     CRYPT_INTEGER_BLOB SerialNumber;
     CRYPT_ALGORITHM_IDENTIFIER SignatureAlgorithm;
     CRYPT_INTEGER_BLOB Issuer;
-    FILETIME NotBefore;
-    FILETIME NotAfter;
+    D2FileTimeStrc NotBefore;
+    D2FileTimeStrc NotAfter;
     CRYPT_INTEGER_BLOB Subject;
     CERT_PUBLIC_KEY_INFO SubjectPublicKeyInfo;
     CRYPT_BIT_BLOB IssuerUniqueId;
@@ -531,7 +529,7 @@ int __fastcall sub_00517AD6_VerifyFileTrust(const char* szPath)
     tFile.hFile = 0;
     tFile.pgKnownSubject = 0;
 
-    GUID tAction = { 0x00AAC56B, 0xCD44, 0x11D0, { 0x8C, 0xC2, 0x00, 0xC0, 0x4F, 0xC2, 0x95, 0xEE } };
+    D2GuidStrc tAction = { 0x00AAC56B, 0xCD44, 0x11D0, { 0x8C, 0xC2, 0x00, 0xC0, 0x4F, 0xC2, 0x95, 0xEE } };
 
     TRUSTDATA tData;
     memset(&tData, 0, sizeof(tData));

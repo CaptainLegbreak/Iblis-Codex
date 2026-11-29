@@ -125,7 +125,7 @@ void __fastcall SUNITDMG_AllocCombat(D2GameStrc* pGame, D2UnitStrc* pAttacker, D
 
 
 
-void __stdcall STATLIST_SetStat(D2StatListStrc* pStatList, int nStatId, int nValue, unsigned short nLayer); // 0x00627150
+void __stdcall STATLIST_SetStatIfListIsValid(D2StatListStrc* pStatList, int nStatId, int nValue, int nLayer); // 0x00627150
 
 int __stdcall INVENTORY_GetEquippedShield(D2InventoryStrc* pInventory, D2UnitStrc** ppItem); // 0x0063C8F0
 
@@ -135,7 +135,7 @@ void __fastcall SKILLS_StatRemoveCallback_Conversion(D2UnitStrc*,int,D2StatListS
 
 void __stdcall D2COMMON_10475_PostStatToStatList(D2UnitStrc*, D2StatListStrc*, int); // 0x00626E10
 
-void __stdcall D2COMMON_10476(D2StatListStrc*, int); // 0x006260B0
+void __stdcall STATLIST_SetListExpireFrame(D2StatListStrc* pStatList, int nExpireFrame); // 0x006260B0
 
 
 enum D2C_J10SkillPalConstants
@@ -188,7 +188,7 @@ int __stdcall PLRSAVE_ShortenPoisonAndCurses(D2GameStrc* pGame, D2UnitStrc* pUni
 
 extern D2UnitStrc* __fastcall PLAYER_GetWeaponForSkill(D2UnitStrc*); // 0x00535BC0
 
-extern int __stdcall sub_00646CA0_EvaluateFormula(D2UnitStrc*,unsigned int,int,int); // 0x00646CA0
+int __stdcall SKILLS_EvaluateSkillFormula(D2UnitStrc* pUnit, unsigned int nCalc, int nSkillId, int nSkillLevel); // 0x00646CA0
 
 
 void __fastcall SUNITDMG_AllocCombat(D2GameStrc* pGame, D2UnitStrc* pAttacker, D2UnitStrc* pDefender, D2DamageStrc* pDamage, unsigned char nSrcDam); // 0x0057DBF0
@@ -459,7 +459,7 @@ void __fastcall SKILLS_CurseStateCallback_BasicAura(D2UnitStrc* pUnit, int nStat
 }
 
 
-int __stdcall D2COMMON_10473(D2StatListStrc* pStatList); // 0x00626090
+int __stdcall STATLIST_GetListExpireFrame(D2StatListStrc* pStatList); // 0x00626090
 
 // 0x005CEC90
 int __stdcall PLRSAVE_ShortenPoisonAndCurses(D2GameStrc* pGame, D2UnitStrc* pUnit, int nPercent)
@@ -471,9 +471,9 @@ int __stdcall PLRSAVE_ShortenPoisonAndCurses(D2GameStrc* pGame, D2UnitStrc* pUni
         if (pPoisonStatList)
         {
             const int nFrame = pGame->dwGameFrame;
-            const int nRemaining = D2COMMON_10473(pPoisonStatList) - nFrame;
+            const int nRemaining = STATLIST_GetListExpireFrame(pPoisonStatList) - nFrame;
             const int nExpireFrame = DATATBLS_ApplyRatio(nRemaining, nPercent, 100) + nFrame;
-            D2COMMON_10476(pPoisonStatList, nExpireFrame);
+            STATLIST_SetListExpireFrame(pPoisonStatList, nExpireFrame);
             EVENT_SetEvent(pGame, pUnit, EVENTTYPE_REMOVESTATE, nExpireFrame, 0, 0);
             bPoisonedOrCursed = 1;
         }
@@ -490,9 +490,9 @@ int __stdcall PLRSAVE_ShortenPoisonAndCurses(D2GameStrc* pGame, D2UnitStrc* pUni
                 if (STATES_CheckStateMaskCurableByStateId(nCurseStateId))
                 {
                     const int nFrame = pGame->dwGameFrame;
-                    const int nRemaining = D2COMMON_10473(pCurseStatList) - nFrame;
+                    const int nRemaining = STATLIST_GetListExpireFrame(pCurseStatList) - nFrame;
                     const int nExpireFrame = DATATBLS_ApplyRatio(nRemaining, nPercent, 100) + nFrame;
-                    D2COMMON_10476(pCurseStatList, nExpireFrame);
+                    STATLIST_SetListExpireFrame(pCurseStatList, nExpireFrame);
                     EVENT_SetEvent(pGame, pUnit, EVENTTYPE_REMOVESTATE, nExpireFrame, 0, 0);
                 }
                 bPoisonedOrCursed = 1;
@@ -554,8 +554,8 @@ int __fastcall SKILLS_AuraCallback_BasicAura(D2AuraCallbackStrc* pAuraCallback, 
                 break;
             }
             }
-            STATLIST_SetStat(pStatList, nStat, nValue, 0);
-            if (nStat == 68) STATLIST_SetStat(pStatList, STAT_OTHER_ANIMRATE, nValue, 0);
+            STATLIST_SetStatIfListIsValid(pStatList, nStat, nValue, 0);
+            if (nStat == 68) STATLIST_SetStatIfListIsValid(pStatList, STAT_OTHER_ANIMRATE, nValue, 0);
             ++pArgs->nAffectedUnits;
         }
         else
@@ -576,8 +576,8 @@ int __fastcall SKILLS_AuraCallback_BasicAura(D2AuraCallbackStrc* pAuraCallback, 
         }
     }
     UnitUpdateAnimRateAndVel(pUnit, ".\\SKILLS\\SkilPal.cpp", 413);
-    STATLIST_SetStat(pStatList, STAT_MODIFIERLIST_SKILL, pArgs->nSkillId, 0);
-    STATLIST_SetStat(pStatList, STAT_MODIFIERLIST_LEVEL, pArgs->nSkillLevel, 0);
+    STATLIST_SetStatIfListIsValid(pStatList, STAT_MODIFIERLIST_SKILL, pArgs->nSkillId, 0);
+    STATLIST_SetStatIfListIsValid(pStatList, STAT_MODIFIERLIST_LEVEL, pArgs->nSkillLevel, 0);
     if (pArgs->nPassiveState > 0)
     {
         D2StatListStrc* pPassive = STATLIST_GetStatListFromUnitAndState(pUnit, pArgs->nPassiveState);
@@ -643,7 +643,7 @@ int __fastcall SKILLS_SrvDo065_BasicAura(D2GameStrc* pGame, D2UnitStrc* pUnit, i
                 const int nValue = SKILLS_EvaluateSkillFormula(pUnit, pSkillsTxtRecord->dwPassiveCalc[i], nSkillId, nSkillLevel);
                 if (nValue && nStat > 0 && nStat < sgptDataTables->nItemStatCostTxtRecordCount)
                 {
-                    STATLIST_SetStat(args.pStatList, nStat, nValue, 0);
+                    STATLIST_SetStatIfListIsValid(args.pStatList, nStat, nValue, 0);
                 }
             }
         }
@@ -1121,21 +1121,21 @@ int __fastcall SKILLS_SrvSt35_Vengeance(D2GameStrc* pGame,D2UnitStrc* pUnit,int 
         damage.wResultFlags|=pRecord->wResultFlags;
         damage.dwHitFlags=pRecord->dwHitFlags|1;
         const int nDamage=SKILLS_RollWeaponPhysicalDamage(pUnit);
-        int nPercent=sub_00646CA0_EvaluateFormula(pUnit,pRecord->dwCalc[0],nSkillId,nSkillLevel);
+        int nPercent=SKILLS_EvaluateSkillFormula(pUnit,pRecord->dwCalc[0],nSkillId,nSkillLevel);
         if (nPercent)
         {
             const int nMastery=STATLIST_UnitGetStatValue(pUnit,329,0);
             if (nMastery) nPercent+=DATATBLS_ApplyRatio(nPercent,nMastery,100);
         }
         damage.dwFireDamage+=DATATBLS_ApplyRatio(nDamage,nPercent,100);
-        nPercent=sub_00646CA0_EvaluateFormula(pUnit,pRecord->dwCalc[1],nSkillId,nSkillLevel);
+        nPercent=SKILLS_EvaluateSkillFormula(pUnit,pRecord->dwCalc[1],nSkillId,nSkillLevel);
         if (nPercent)
         {
             const int nMastery=STATLIST_UnitGetStatValue(pUnit,331,0);
             if (nMastery) nPercent+=DATATBLS_ApplyRatio(nPercent,nMastery,100);
         }
         damage.dwColdDamage+=DATATBLS_ApplyRatio(nDamage,nPercent,100);
-        nPercent=sub_00646CA0_EvaluateFormula(pUnit,pRecord->dwCalc[2],nSkillId,nSkillLevel);
+        nPercent=SKILLS_EvaluateSkillFormula(pUnit,pRecord->dwCalc[2],nSkillId,nSkillLevel);
         if (nPercent)
         {
             const int nMastery=STATLIST_UnitGetStatValue(pUnit,330,0);
@@ -1319,7 +1319,7 @@ Drain:
   D2COMMON_10475_PostStatToStatList(pTarget, pStatList, 1);
   STATES_ToggleState(pTarget, pSkillsTxtRecord->wAuraTargetState, 1);
  }
- D2COMMON_10476(pStatList, nExpireFrame);
+ STATLIST_SetListExpireFrame(pStatList, nExpireFrame);
  EVENT_SetEvent(pGame, pTarget, 12, nExpireFrame, 0, 0);
  SKILLS_ClearMonsterMinionOwnership(pTarget);
  SUNIT_SetAlignment(pTarget, 2, 1);

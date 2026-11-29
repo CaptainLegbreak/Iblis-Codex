@@ -1,6 +1,6 @@
 #pragma once
-// A cel clipped to a D2CropRectStrc, as the renderers' clip step returns it: the visible columns, then the rows to
-// skip and the rows to draw.
+// A cel clipped to a D2BoundsStrc (D2GfxTypes.h), as the renderers' clip step returns it: the visible columns,
+// then the rows to skip and the rows to draw.
 
 struct D2CelClipStrc
 {

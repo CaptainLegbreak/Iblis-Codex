@@ -1075,39 +1075,6 @@ int __fastcall VIEW_GetPlayerInteractState(D2UnitStrc* pUnit)
     return 0;
 }
 
-// 0x004804D0
-unsigned int __cdecl VIEW_GetPingScaled()
-{
-    return (sub_0044CE60_GetPing() + 0x32) >> 7;
-}
-
-// 0x004879D0
-void __fastcall VIEW_ResetSelectionForUnit(D2UnitStrc* pUnit)
-{
-    if (gpHoverItem == pUnit)
-    {
-        gnHoverTopX = -1;
-        gnHoverTopY = -1;
-        gnHoverBottomX = -1;
-        gnHoverBottomY = -1;
-        gnHoverCellX = -1;
-        gnHoverCellY = -1;
-        gbHoverInGrid = 0;
-        gbHoverInBodyLoc = 0;
-        gpHoverItem = 0;
-        gpLastHoverItem = 0;
-    }
-}
-
-// 0x00487CA0
-int __cdecl VIEW_SetNpcMenuMode()
-{
-    if (gnInvPanelMode == 6)
-        return 0;
-    gnInvPanelMode = 6;
-    return 1;
-}
-
 void __cdecl PANEL_SetBlackColour(); // 0x00499E30
 
 void __fastcall AUTOMAP_DrawFramedBox(int nX, int nY, int nWidth, int nHeight, int nArg5, int nArg6); // 0x0046EFD0

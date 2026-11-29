@@ -97,8 +97,6 @@ void* __stdcall sub_004FAC80(); // 0x004FAC80
 #define DRAWMODE_BURN 4
 #define DRAWMODE_TRANS50 1
 
-#include "D2CropRect.h"
-
 #include "D2TileLibraryBlock.h"
 
 struct D2WinAccountListDataStrc
