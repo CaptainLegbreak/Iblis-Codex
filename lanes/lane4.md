@@ -8,6 +8,7 @@ Scope: D2Client's 61 `Unknown_<VA>.cpp` files (Blizzard file names from `__FILE_
 
 ### Status
 
+- Sat Nov 28 18:51:58 PST 2026: building two more on #523: **lane4/key-config-entry** (30dbdb44c: Unknown_004A6260.cpp kept a byte view of the key-config command list entry and read its id through an int cast; it and Unknown_004A43E0.cpp now share D2ClientKeyConfig.h's definition; 7 units equal) and **lane4/warden-module-dtor** (df2d651c9: Unknown_004DF4B0.cpp defined 0x4E06A0 as a free function over a three-field view of WardenModule, so WardenClient.cpp's and automap.cpp's ~WardenModule calls bound by address; it is now the destructor, reading the image's import table through WardenHeaderStrc/WardenImportStrc, moved from the loader into D2ClientWardenModule.h; 4 units equal). Claimed list cleaned up.
 - Sat Nov 28 18:42:47 PST 2026: **join-dedb0-dwall-2 Ready** (a1e49d266, clean on #523; full build identical, audit guard no count rose, linkdebt -2). It is lane 4's only open branch.
 - Sat Nov 28 18:26:04 PST 2026: check-in, main still #523. Open: join-dedb0-dwall-2 (a1e49d266, clean on #523); its full build is running after a #523 baseline, Ready line when it passes. Nothing else open; the closing note is current.
 - Sat Nov 28 18:19:48 PST 2026: #523 took join-wall2-dfloor (Ready line dropped). **Withdrawn: join-dedb0-dwall** — lane 3's /Ob1 change in #523 also edited dWall.cpp (its WALL2_GetLightOffsets copy is now `static inline`), which the branch deletes. Redone on #523 as **lane4/join-dedb0-dwall-2** (same join; Unknown_004DEDB0.cpp equal under /Ob1); full build running after a #523 baseline.
@@ -98,16 +99,11 @@ Scope: D2Client's 61 `Unknown_<VA>.cpp` files (Blizzard file names from `__FILE_
 
 ### Claimed
 
-- run-islands-6/7: UI/inv.cpp (four functions in, two out), UI/panel.cpp, UI/ui.cpp, DRAW/dLightMap.cpp, GAME/View.cpp.
-- run-islands-3/4/5: SKILLS/SkillsMon.cpp, ENGINE/GfxUtil.cpp, UNIT/UnitMode.cpp, CORE/WINMAIN.CPP, UI/inv.cpp's INV_IsRightClickConsumed (one function out).
-- warden-loader, unit-flag-views-2: Unknown_004DF1C0.cpp, GAME/Roster.cpp, Unknown_00451E70.cpp, UNIT/Object.cpp, UI/Party.cpp, UI/Hireables.cpp, Unknown_0049AF60.cpp (prototype lines), GAME/Game_0044B7B0.cpp.
-- run-islands-2: GAME/View.cpp, GAME/Msg.cpp, GAME/Roster.cpp, Unknown_0047CC90.cpp (one function each moved), UI/text.cpp.
-- placements: UNIT/Player.cpp (0x463830), DRAW/dLightMap.cpp (0x474390), ENGINE/Gfx.cpp, UI/CmdTbl.cpp, and their build/units.json entries.
-- joins: Unknown_00463720.cpp, Unknown_00463BC0.cpp and Unknown_00467DF0.cpp into UNIT/CUnit.cpp and UI/CmdTbl.cpp; build/units.json's entries for them; DRAW/dWall.cpp (light-offsets).
-- lane4/client-copies, client-views, textbox-piece-2: UNIT/CUnit.cpp, GAME/SCmd.cpp, Unknown_00463720.cpp, GAME/Game.cpp, GAME/Game_0044B7B0.cpp, GAME/Record.cpp, Unknown_004D1300.cpp, UNIT/Player.cpp, UI/inv_00491D20.cpp, UI/text_004A10E0.cpp, new Include/D2ClientUnitSpawn.h.
-- lane4/warden-module, dead-structs-7, automap-room: WARDEN/WardenClient.cpp, UI/automap.cpp, UI/text.cpp, UNIT/UnitMode.cpp, SKILLS/Skills.cpp's prototypes, D2Client.h's D2ClientSkillArgsStrc and D2TileRectStrc lines, new Include/D2ClientWardenModule.h.
-- lane4/overlay-record: ENGINE/Gfx.cpp, ENGINE/GfxUtil.cpp, GAME/RosterPets.cpp, GAME/SCmd.cpp, GAME/View.cpp, UI/automap.cpp, UNIT/CUnit.cpp, UNIT/Monster.cpp, UNIT/PlayerList.cpp, new Include/D2ClientOverlay.h, D2ClientRoster.h, D2ClientHireling.h.
-- Joins with an object-map clear lead and no language-table copy of their own (one branch each, lane4/join-<owner>-<va>): Unknown_004D1300.cpp -> UNIT/Missile.cpp; Unknown_004EDCA0.cpp and Unknown_004E89A0.cpp -> UI/SkillDesc.cpp; Unknown_004B5810.cpp -> UI/npcmenu.cpp; Unknown_004BC1B0_004BE770.cpp -> Unknown_004BC1B0.cpp; Unknown_004A6260.cpp -> Unknown_004A43E0.cpp; Unknown_004C51D0.cpp -> SKILLS/Skills.cpp; Unknown_004ADD90.cpp -> UNIT/MonUnique.cpp; Unknown_004EDA80.cpp -> SKILLS/SkillsEMon.cpp; Unknown_004E1770.cpp -> Unknown_004DF4B0.cpp. Private structs: packet records with a D2Packets.h copy in UNIT/Item.cpp, UNIT/Object.cpp, Unknown_004B9200.cpp, UI/text.cpp, GAME/SCmd.cpp, UNIT/Monster.cpp, UI/npcmenu.cpp, UI/UseItem.cpp, Unknown_0049BB40/004B8720.cpp, D2ClientFuncs.h's packet prototypes; DRAW/dLightMap.cpp's light grid; D2MissileStrc in UNIT/Missile.cpp, UI/SkillDesc.cpp, SKILLS/SkillsMon.cpp; ENGINE/Gfx.cpp's D2OverlayTxt and Include/D2TxtTables.h's wVersion type; Include/D2WardenRC4.h; Include/D2Packets.h's D2GSPacketSrv5D, UI/QuestLog.cpp, D2Game Quests/QUESTS.CPP and a5q3.cpp (one line each); SKILLS/SkillsNec.cpp; Include/D2ClientView.h with GAME/View.cpp, GAME/Wall2.cpp, DRAW/dFloor.cpp, Unknown_0045AE90/004DEDB0/004DF1C0.cpp and D2Client.h's WALL2_VisitRoom prototype; GAME/Game.cpp's Warden copies; unused struct definitions in GfxUtil.cpp, Particle.cpp, inv.cpp, text.cpp, WardenClient.cpp, Unknown_0044B400/0044BA20/0047CC90/00482C70/004A43E0/004A6460.cpp. Lane 2: these owner files get the placeholder's functions; I keep their names as they are.
+- lane4/key-config-entry: Unknown_004A43E0.cpp, Unknown_004A6260.cpp, Include/D2ClientKeyConfig.h.
+- lane4/warden-module-dtor: Unknown_004DF4B0.cpp, Unknown_004DF1C0.cpp, Include/D2ClientWardenModule.h, UI/automap.cpp and WARDEN/WardenClient.cpp (one build: symbol line each), build/units.json's 0x4E06A0 entry.
+- lane4/join-dedb0-dwall-2: Unknown_004DEDB0.cpp, DRAW/dWall.cpp.
+
+(Everything claimed earlier today is on main.)
 
 ### Notes for other lanes
 
