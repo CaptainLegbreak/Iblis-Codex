@@ -347,7 +347,7 @@ static D2UnitStrc* __stdcall PLAYER_CreateStartItemStack(D2GameStrc* pGame, int 
         D2StatListStrc* pStatList = STATLIST_GetStatListFromUnitStateAndFlag(pItem, 0, 0x40);
         if (pStatList)
         {
-            D2Common_10474(pItem, pStatList);
+            STATLIST_ExpireUnitStatList(pItem, pStatList);
             STATLIST_FreeStatList(pStatList);
         }
         if (!nCount && pCharStatsTxt->wStartSkill >= 0 && pCharStatsTxt->wStartSkill < sgptDataTables->nSkillsTxtRecordCount)

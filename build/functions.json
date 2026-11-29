@@ -12806,7 +12806,7 @@
   ["0x00627540", 105, "verified", "STATLIST_RemoveStatListsOnDeath"],
   ["0x006275B0", 264, "verified", "?STATLIST_ClampStaminaManaHP@@YGXPAUD2UnitStrc@@@Z"],
   ["0x006276C0", 283, "verified", "?STATLIST_UpdateOpStatsFromUnit@@YGXPAUD2UnitStrc@@0@Z"],
-  ["0x006277E0", 16, "verified", "D2Common_10474"],
+  ["0x006277E0", 16, "verified", "STATLIST_ExpireUnitStatList"],
   ["0x006277F0", 27, "verified", "STATLIST_ExpireUnitStatlist"],
   ["0x00627810", 26, "verified", "D2Common_10531_SetStatInStatListLayer0"],
   ["0x00627830", 43, "verified", "STATLIST_GetStatAccumulated"],

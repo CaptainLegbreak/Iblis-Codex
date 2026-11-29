@@ -12500,7 +12500,7 @@ address,name,source,alias
 0x00627540,STATLIST_RemoveStatListsOnDeath,inferred,
 0x006275B0,STATLIST_ClampStaminaManaHP,d2moo,
 0x006276C0,STATLIST_UpdateOpStatsFromUnit,inferred,
-0x006277E0,D2Common_10474,placeholder,
+0x006277E0,STATLIST_ExpireUnitStatList,inferred,
 0x006277F0,STATLIST_ExpireUnitStatlist,d2moo,
 0x00627810,D2Common_10531_SetStatInStatListLayer0,d2moo,
 0x00627830,STATLIST_GetStatAccumulated,inferred,

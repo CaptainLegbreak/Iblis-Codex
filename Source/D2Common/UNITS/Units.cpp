@@ -2075,7 +2075,7 @@ void __stdcall UNITS_StoreOwner(D2UnitStrc* pUnit, D2UnitStrc* pOwner)
                 pStatList = STATLIST_GetStatListFromUnitAndState(pUnit, STATE_SOURCEUNIT);
                 if (pStatList)
                 {
-                    D2Common_10474(pUnit, pStatList);
+                    STATLIST_ExpireUnitStatList(pUnit, pStatList);
                     STATLIST_FreeStatList(pStatList);
                 }
             }

@@ -125,7 +125,7 @@ int __stdcall STATLIST_UnitGetStatValue(D2UnitStrc* pUnit, int nStatId, unsigned
 
 void __stdcall STATLIST_SetUnitStat(D2UnitStrc* pUnit, int nStatId, int nValue, int nLayer); // 0x00627260
 
-void __stdcall D2Common_10474(D2UnitStrc* pUnused, D2StatListStrc* pStatList); // 0x006277E0
+void __stdcall STATLIST_ExpireUnitStatList(D2UnitStrc* pUnused, D2StatListStrc* pStatList); // 0x006277E0
 
 void __stdcall STATLIST_FreeStatList(D2StatListStrc* pStatList); // 0x00626CD0
 
@@ -970,7 +970,7 @@ void __fastcall SKILLITEM_DeactivateAura(D2GameStrc* pGame, D2UnitStrc* pUnit, i
     D2StatListStrc* pStatList = STATLIST_GetStatListFromUnitAndState(pUnit, pSkillsTxtRecord->nAuraState);
     if (pStatList)
     {
-        D2Common_10474(pUnit, pStatList);
+        STATLIST_ExpireUnitStatList(pUnit, pStatList);
         STATLIST_FreeStatList(pStatList);
     }
 
@@ -2115,7 +2115,7 @@ int __fastcall SKILLITEM_pSpell06_AntidoteThawingPotion(D2GameStrc* pGame, D2Uni
             D2StatListStrc* pStatList = STATLIST_GetStatListFromUnitAndState(pUnit, nCurseState);
             if (pStatList)
             {
-                D2Common_10474(pUnit, pStatList);
+                STATLIST_ExpireUnitStatList(pUnit, pStatList);
                 STATLIST_FreeStatList(pStatList);
             }
 

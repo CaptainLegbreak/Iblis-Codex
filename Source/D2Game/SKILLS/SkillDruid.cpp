@@ -1503,7 +1503,7 @@ int __fastcall SKILLS_SrvDo145_PeriodicAreaDamage(D2GameStrc* pGame, D2UnitStrc*
             D2StatListStrc* pStatList = STATLIST_GetStatListFromUnitAndState(pUnit, pSkillsTxtRecord->nAuraState);
             if (pStatList)
             {
-                D2Common_10474(pUnit, pStatList);
+                STATLIST_ExpireUnitStatList(pUnit, pStatList);
                 STATLIST_FreeStatList(pStatList);
             }
 
@@ -1566,7 +1566,7 @@ int __fastcall SKILLS_SrvDo146_PeriodicRandomMissile(D2GameStrc* pGame, D2UnitSt
             D2StatListStrc* pList = STATLIST_GetStatListFromUnitAndState(pUnit, pRecord->nAuraState);
             if (pList)
             {
-                D2Common_10474(pUnit, pList);
+                STATLIST_ExpireUnitStatList(pUnit, pList);
                 STATLIST_FreeStatList(pList);
             }
             STATES_ToggleState(pUnit, pRecord->nAuraState, 0);
@@ -1699,7 +1699,7 @@ int __fastcall SKILLS_EventFunc25_AbsorbElementalDamage(D2GameStrc* pGame, int n
     else
     {
         STATES_ToggleState(pAttacker, pSkillsTxtRecord->nAuraState, 0);
-        D2Common_10474(pAttacker, pStatList);
+        STATLIST_ExpireUnitStatList(pAttacker, pStatList);
         STATLIST_FreeStatList(pStatList);
     }
 

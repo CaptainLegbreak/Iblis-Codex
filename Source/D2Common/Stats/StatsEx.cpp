@@ -2761,7 +2761,7 @@ void __stdcall STATLIST_UpdateOpStatsFromUnit(D2UnitStrc* pUnit1, D2UnitStrc* pU
 }
 
 // 0x006277E0
-void __stdcall D2Common_10474(D2UnitStrc* pUnused, D2StatListStrc* pStatList)
+void __stdcall STATLIST_ExpireUnitStatList(D2UnitStrc* pUnused, D2StatListStrc* pStatList)
 {
     D2Common_ExpireStatList(pStatList);
 }

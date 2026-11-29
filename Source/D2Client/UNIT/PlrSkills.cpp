@@ -1340,7 +1340,7 @@ void __fastcall PLRSKILLS_EndState(D2UnitStrc* pUnit, int nState)
         D2StatListStrc* pStatList = STATLIST_GetStatListFromUnitAndState(pUnit, nState);
         if (pStatList && nState == STATLIST_GetState(pStatList))
         {
-            D2Common_10474(pUnit, pStatList);
+            STATLIST_ExpireUnitStatList(pUnit, pStatList);
             STATLIST_FreeStatList(pStatList);
         }
         if (pTxt->wOffSound >= 0)

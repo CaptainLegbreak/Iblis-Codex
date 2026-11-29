@@ -1864,7 +1864,7 @@ int __fastcall SKILLS_RemoveStatesInGroup(D2UnitStrc* pUnit, int nStateId, int b
                 D2StatListStrc* pStatList = STATLIST_GetStatListFromUnitAndState(pUnit, i);
                 if (pStatList)
                 {
-                    D2Common_10474(pUnit, pStatList);
+                    STATLIST_ExpireUnitStatList(pUnit, pStatList);
                     STATLIST_FreeStatList(pStatList);
                 }
             }
@@ -3602,7 +3602,7 @@ D2StatListStrc* __fastcall SKILLS_ApplyStateEffect(D2CurseStrc* pCurse)
             if (pCurse->nSkillLevel < nSkillLevel)
                 return 0;
         }
-        D2Common_10474(pTarget, pStatList);
+        STATLIST_ExpireUnitStatList(pTarget, pStatList);
         STATLIST_FreeStatList(pStatList);
     }
     UNITROOM_RefreshUnit(pTarget);
@@ -3768,7 +3768,7 @@ void __fastcall D2GAME_AssignSkill(D2UnitStrc* pUnit, int bLeftSkill, int nSkill
                     D2StatListStrc* pStatList = STATLIST_GetStatListFromUnitAndState(pUnit, pRightSkillsTxtRecord->nAuraState);
                     if (pStatList)
                     {
-                        D2Common_10474(pUnit, pStatList);
+                        STATLIST_ExpireUnitStatList(pUnit, pStatList);
                         STATLIST_FreeStatList(pStatList);
                     }
 

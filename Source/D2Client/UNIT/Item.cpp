@@ -1396,7 +1396,7 @@ void __fastcall ITEM_ClearUninterruptableState(D2UnitStrc* hItem)
     if (pStatList)
     {
         STATES_ToggleState(hItem, 0x36, 0);
-        D2Common_10474(hItem, pStatList);
+        STATLIST_ExpireUnitStatList(hItem, pStatList);
         STATLIST_FreeStatList(pStatList);
         UnitUpdateAnimRateAndVel(hItem, ".\\UNIT\\Item.cpp", 0xCCA);
     }

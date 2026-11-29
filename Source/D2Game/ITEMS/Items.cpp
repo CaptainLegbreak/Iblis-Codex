@@ -3831,7 +3831,7 @@ void __fastcall ITEMS_DestroyRunewordStatList(D2GameStrc* pGame, D2UnitStrc* pIt
     D2StatListStrc* pStatList = STATLIST_GetStatListFromUnitStateOrFlag(pItem, STATE_RUNEWORD, 0x40);
     if (pStatList)
     {
-        D2Common_10474(pItem, pStatList);
+        STATLIST_ExpireUnitStatList(pItem, pStatList);
         STATLIST_FreeStatList(pStatList);
     }
 }

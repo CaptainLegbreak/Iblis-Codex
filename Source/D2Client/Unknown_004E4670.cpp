@@ -1439,7 +1439,7 @@ void __fastcall TEXT_BuildItemPropTextB(D2UnitStrc* pItem, int nArg, int nArg2, 
     D2StatListStrc* pStatList = STATLIST_GetStatListFromUnitStateOrFlag(pItem, 0, 0x40);
     if (pStatList)
     {
-        D2Common_10474(pItem, pStatList);
+        STATLIST_ExpireUnitStatList(pItem, pStatList);
         STATLIST_FreeStatList(pStatList);
     }
 
@@ -1458,7 +1458,7 @@ void __fastcall SKILLDESC_BuildItemPropText(D2UnitStrc* pItem, int nArg, int nAr
     D2StatListStrc* pStatList = STATLIST_GetStatListFromUnitStateOrFlag(pItem, 0, 0x40);
     if (pStatList)
     {
-        D2Common_10474(pItem, pStatList);
+        STATLIST_ExpireUnitStatList(pItem, pStatList);
         STATLIST_FreeStatList(pStatList);
     }
 

@@ -881,7 +881,7 @@ static inline void SKILLS_RemoveBloodManaState(D2UnitStrc* pUnit)
     D2StatListStrc* pStatList = STATLIST_GetStatListFromUnitAndState(pUnit, STATE_BLOOD_MANA);
     if (pStatList)
     {
-        D2Common_10474(pUnit, pStatList);
+        STATLIST_ExpireUnitStatList(pUnit, pStatList);
         STATLIST_FreeStatList(pStatList);
     }
 }
@@ -2235,7 +2235,7 @@ void __fastcall SKILLS_ReleaseProgressiveCharges(D2GameStrc* pGame, D2UnitStrc* 
                 SUNITMSG_QueueSkillEvent(pUnit, pTarget, (short)nSkill, (short)nLevel, nSeed, 0, (unsigned char)(nCharges + 1));
             }
         }
-        D2Common_10474(pUnit, pStatList);
+        STATLIST_ExpireUnitStatList(pUnit, pStatList);
         STATLIST_FreeStatList(pStatList);
     }
     STATES_UpdatePgsvFlags(pUnit);
@@ -2887,7 +2887,7 @@ void __fastcall SKILLS_RemoveStatesOnHit(D2UnitStrc* pDefender)
                     D2StatListStrc* pStatList = STATLIST_GetStatListFromUnitAndState(pDefender, nStateId);
                     if (pStatList)
                     {
-                        D2Common_10474(pDefender, pStatList);
+                        STATLIST_ExpireUnitStatList(pDefender, pStatList);
                         STATLIST_FreeStatList(pStatList);
                     }
 
@@ -3504,13 +3504,13 @@ void __fastcall SKILLS_StatRemoveCallback_MindBlast(D2UnitStrc* pUnit, int nStat
         STATLIST_SetUnitStat(pUnit, 12, nLevel, 0);
         STATLIST_SetUnitStat(pUnit, 6, nHp << 8, 0);
         STATLIST_SetUnitStat(pUnit, 7, nConversionMaxHp << 8, 0);
-        D2Common_10474(pUnit, pStatList);
+        STATLIST_ExpireUnitStatList(pUnit, pStatList);
         STATLIST_FreeStatList(pStatList);
     }
 
     for (D2StatListStrc* pList = STATLIST_GetStatListFromUnitAndFlag(pUnit, 8); pList; pList = STATLIST_GetStatListFromUnitAndFlag(pUnit, 8))
     {
-        D2Common_10474(pUnit, pList);
+        STATLIST_ExpireUnitStatList(pUnit, pList);
         STATLIST_FreeStatList(pList);
     }
 }
@@ -3550,7 +3550,7 @@ static int __stdcall SKILLS_ApplyMindBlastConversion(D2GameStrc* pGame, D2UnitSt
 
     for (D2StatListStrc* i = STATLIST_GetStatListFromUnitAndFlag(pUnit, 8); i; i = STATLIST_GetStatListFromUnitAndFlag(pUnit, 8))
     {
-        D2Common_10474(pUnit, i);
+        STATLIST_ExpireUnitStatList(pUnit, i);
         STATLIST_FreeStatList(i);
     }
 
