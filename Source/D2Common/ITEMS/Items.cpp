@@ -415,13 +415,6 @@ void __stdcall ITEMS_SerializeItemComplete(D2UnitStrc* pItem, D2BitBufferStrc* p
 
 static void __stdcall ITEMS_WriteBitsToBitstream(D2BitBufferStrc* pBuffer, unsigned int nData, int nBits); // 0x0062AF50
 
-unsigned short __stdcall ITEMS_GetRarePrefixId(D2UnitStrc* pItem);                                          // 0x00627FE0
-
-unsigned short __stdcall ITEMS_GetRareSuffixId(D2UnitStrc* pItem);                                          // 0x00628040
-
-static int __stdcall sub_0062A900_GetSocketedItemCount(D2UnitStrc* pItem);                                  // 0x0062A900
-
-
 unsigned char __stdcall ITEMS_GetVarInvGfxCount(D2UnitStrc* pItem);                                       // 0x0062E8D0
 
 
@@ -6755,49 +6748,6 @@ static inline unsigned short ITEMS_GetRunewordStringIdInl(D2UnitStrc* pItem)
     const D2RunesTxt* pRunesTxtRecord = ITEMS_GetRunesTxtRecordFromItem(pItem);
     return pRunesTxtRecord ? pRunesTxtRecord->wStringId : 0xFFFF;
 }
-
-unsigned short __stdcall ITEMS_GetRarePrefixId(D2UnitStrc* pItem)
-{
-    if (pItem && pItem->dwUnitType == UNIT_ITEM && pItem->pItemData)
-    {
-        return pItem->pItemData->wRarePrefix;
-    }
-    return 0;
-}
-
-unsigned short __stdcall ITEMS_GetRareSuffixId(D2UnitStrc* pItem)
-{
-    if (pItem && pItem->dwUnitType == UNIT_ITEM && pItem->pItemData)
-    {
-        return pItem->pItemData->wRareSuffix;
-    }
-    return 0;
-}
-
-static int __stdcall sub_0062A900_GetSocketedItemCount(D2UnitStrc* pItem)
-{
-    int nCount = 0;
-
-    if (!pItem || pItem->dwUnitType != UNIT_ITEM)
-    {
-        return 0;
-    }
-
-    D2InventoryStrc* pInventory = pItem->pInventory;
-    D2ItemsTxt* pItemsTxtRecord = DATATBLS_GetItemsTxtRecord(pItem->dwClassId);
-    if (!pItemsTxtRecord || !pItemsTxtRecord->nHasInv || !pInventory)
-    {
-        return 0;
-    }
-
-    for (D2UnitStrc* pChild = INVENTORY_GetFirstItem(pInventory); pChild; pChild = INVENTORY_GetNextItem(pChild))
-    {
-        ++nCount;
-    }
-
-    return nCount;
-}
-
 static inline void ITEMS_WriteBitsCallInl(D2BitBufferStrc* pBuffer, unsigned int nData, int nBits)
 {
     ITEMS_WriteBitsToBitstream(pBuffer, nData, nBits);
@@ -6843,7 +6793,7 @@ static void __stdcall ITEMS_SerializeItemComplete(D2UnitStrc* pItem, D2BitBuffer
     }
 
     ITEMS_WriteBitsInl(32, ITEMS_GetBaseCode(pItem), pBuffer);
-    ITEMS_WriteBitsInl(3, sub_0062A900_GetSocketedItemCount(pItem), pBuffer);
+    ITEMS_WriteBitsInl(3, ITEMS_GetSocketedItemCount(pItem), pBuffer);
 
     if (bServer)
     {
@@ -6889,8 +6839,8 @@ static void __stdcall ITEMS_SerializeItemComplete(D2UnitStrc* pItem, D2BitBuffer
     case ITEMQUAL_CRAFT:
         if (bServer || ITEMS_GetItemFlags(pItem) & IFLAG_IDENTIFIED)
         {
-            ITEMS_WriteBitsInl(8, ITEMS_GetRarePrefixId(pItem), pBuffer);
-            ITEMS_WriteBitsInl(8, ITEMS_GetRareSuffixId(pItem), pBuffer);
+            ITEMS_WriteBitsInl(8, ITEMS_GetRarePrefixIndex(pItem), pBuffer);
+            ITEMS_WriteBitsInl(8, ITEMS_GetRareSuffixIndex(pItem), pBuffer);
         }
 
         for (int i = 0; i < 3; ++i)
@@ -6927,8 +6877,8 @@ static void __stdcall ITEMS_SerializeItemComplete(D2UnitStrc* pItem, D2BitBuffer
     case ITEMQUAL_TEMPERED:
         if (bServer || ITEMS_GetItemFlags(pItem) & IFLAG_IDENTIFIED)
         {
-            ITEMS_WriteBitsInl(8, ITEMS_GetRarePrefixId(pItem), pBuffer);
-            ITEMS_WriteBitsInl(8, ITEMS_GetRareSuffixId(pItem), pBuffer);
+            ITEMS_WriteBitsInl(8, ITEMS_GetRarePrefixIndex(pItem), pBuffer);
+            ITEMS_WriteBitsInl(8, ITEMS_GetRareSuffixIndex(pItem), pBuffer);
         }
         break;
 
