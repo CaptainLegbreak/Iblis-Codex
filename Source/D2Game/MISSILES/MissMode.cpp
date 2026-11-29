@@ -284,7 +284,7 @@ static int __stdcall MISSMODE_CheckDistanceAndLineOfSight(int nMaxDistanceSq, in
 void __fastcall SEED_InitSeed(D2SeedStrc*, int); // 0x00650E40
 
 
-int __stdcall D2Common_10229(D2DynamicPathStrc* pDynamicPath, D2UnitStrc* pUnit, D2ActiveRoomStrc* pRoom, int nX, int nY); // 0x00650BE0
+int __stdcall PATH_PlaceUnitAtDestination(D2DynamicPathStrc* pDynamicPath, D2UnitStrc* pUnit, D2ActiveRoomStrc* pRoom, int nX, int nY); // 0x00650BE0
 
 void __fastcall MISSMODE_CreateImmolationArrowHitSubmissiles(D2GameStrc*, D2UnitStrc*, int, int, int); // 0x005A9530
 
@@ -1264,7 +1264,7 @@ static void MISSMODE_PlacePathAtOwner(D2GameStrc* pGame, D2UnitStrc* pMissile)
     D2DynamicPathStrc* pPath = pMissile->pDynamicPath;
     if (pOwner && pPath)
     {
-        D2Common_10229(pPath, pMissile, UNITS_GetRoom(pOwner), UNITS_GetXPositionInline(pOwner), UNITS_GetYPositionInline(pOwner));
+        PATH_PlaceUnitAtDestination(pPath, pMissile, UNITS_GetRoom(pOwner), UNITS_GetXPositionInline(pOwner), UNITS_GetYPositionInline(pOwner));
     }
 }
 

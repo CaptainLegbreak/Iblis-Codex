@@ -177,7 +177,7 @@ void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char
 
 int __stdcall D2Common_11281_CollisionPatternFromSize(D2UnitStrc* pUnit, int nSize); // 0x00648580
 
-int __stdcall D2Common_10227(D2UnitStrc* pUnit); // 0x00650540
+int __stdcall PATH_IsAtTarget(D2UnitStrc* pUnit); // 0x00650540
 
 extern int gaOffsetForPathType[]; // 0x006EB648
 
@@ -1763,9 +1763,9 @@ void __stdcall D2Common_10213(D2UnitStrc* pUnit)
         if ((int)ptPath->nStepCounter > 1)
         {
             ptPath->nStepCounter = 0;
-            if (!D2Common_10227(pUnit))
+            if (!PATH_IsAtTarget(pUnit))
             {
-                if (D2Common_10236(pUnit, PATH_GetTargetUnit(pUnit->pDynamicPath) != 0))
+                if (PATH_RestartPathToTarget(pUnit, PATH_GetTargetUnit(pUnit->pDynamicPath) != 0))
                 {
                     UNITS_ChangeAnimMode(pUnit, 2);
                 }
