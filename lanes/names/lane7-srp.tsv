@@ -1,0 +1,11 @@
+0x005281D0	ComputeServerKey	D2BigPowModStrc method: server-side SRP session key from the client public value, verifier and scrambler
+0x005284F0	SRP_IsStateValid	pState->bValid != 0
+0x00528550	ReadBoth	D2BigPairStrc method: writes the state's base and modulus as binary
+0x00528970	SRP_FillRecord	copies name and three 32-byte blobs into a record, true when the third is non-zero
+0x005289F0	ComputeServerPublic	D2BigPairStrc method: B = g^b + v mod N into the server record
+0x00528AC0	VerifyClientProof	D2BigPairStrc method: computes the session key and compares the client proof
+0x00528C60	ComputeServerProof	D2BigPairStrc method: hashes A, M1 and K into the server proof
+0x00528C90	SHA_Transform	SHA-1 block transform
+0x00529F50	SHA_Init	SHA-1 context init
+0x00529F80	SHA_Update	SHA-1 update
+0x0052A040	SHA_Final	SHA-1 final digest
