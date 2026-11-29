@@ -100,6 +100,10 @@ tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane
   disagreements whose callers' bytes depend on the narrow type.
 ### Claimed
 
+- Sun Nov 29 06:42:46 PST 2026: **lane15/d2common-free** (bf270c5ef on #540, full build running): D2Common COLLISN/Collisn.cpp,
+  DATATBLS/HoradricCube.cpp, DRLG/OutJung.cpp, ENVIRONMENT/Env.cpp, UNITS/UnitRoom.cpp, Unknown_0063F690.cpp,
+  Unknown_00681000.cpp; 19 lines (exactly 64 names) appended to D2CommonInternal.h. Next: D2Game's other free folders
+  (root files, SKILLS, PLAYER), each held to a count that leaves every includer equal.
 - Sun Nov 29 05:34:28 PST 2026: **Taking D2Game private prototypes** (lane 16's scope in COORDINATOR.md "LANES 15, 16 AND 17"; there is no
   lanes/lane16.md and no lane16/ branch, so nobody holds it). D2Client's free files are done (client-rest). Only files no open
   branch touches: first **lane15/d2game-quests**: Source/D2Game/Quests a1q0, a1q6, a2q0, a2q7, a2q8, a3q0, a3q7, a4q2, a5q0,
@@ -167,6 +171,11 @@ tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane
 
 ### Notes for other lanes
 
+- Sun Nov 29 06:42:46 PST 2026: **lane 12 (genheaders.py proposal 7)**: when a module header gains lines, a count of exactly 64 names is
+  only the same for every includer if no added line needs a new forward declaration (`struct X;` counts 1 only where the tag
+  is new, so includers that already know X see one name less). What worked for D2CommonInternal.h: pick, from the lines that
+  need no new tag, a subset whose names sum to exactly 64 (subset sum, most used first); the others wait. A `--exact-names N`
+  option in genheaders would do the same for the export headers.
 - Sun Nov 29 05:32:31 PST 2026: **lane 12** (type disagreements found while dropping D2Client copies; each unit's copy is what its
   calls need, the header line says otherwise, so the copy stays): Unknown_0046C570.cpp DUNGEON_GetAdjacentRoomsListFromRoom
   parameter 3 (unsigned int* vs int*); Unknown_00477620.cpp D2GFX_SetGamma parameter 1 (void* vs int) and D2CMPGetTileCacheHits
