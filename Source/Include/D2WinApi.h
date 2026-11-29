@@ -108,3 +108,5 @@ D2CompositeUnitStrc* __stdcall D2COMP_CreateCompositeUnit(unsigned int nUnitInde
 const char* __stdcall D2COMP_GetCharTitle(int nClass, int nLevel, int bExpansion, int bSoftCore); // 0x005068A0
 
 int __stdcall D2Win_RunMessageLoop(int (__stdcall* pCallback)(int)); // 0x004FA590
+
+int __stdcall D2Win_RunMessageLoop(int (__stdcall* pCallback)(int)); // 0x004FA590
