@@ -272,7 +272,7 @@ void __stdcall D2NET_10016(int nClientId)
 }
 
 // 0x0052B5A0
-void __stdcall D2NET_10018(int nClientId)
+void __stdcall SERVER_SetAddressCallback(int nClientId)
 {
     if (!gpServer)
     {
@@ -328,7 +328,7 @@ int __fastcall SERVER_EnqueueLocalClientPacket(const unsigned char* pBuffer, uns
 }
 
 // 0x0052B6D0
-int __stdcall D2NET_10022(int dwMilliseconds)
+int __stdcall SERVER_WaitForMessages(int dwMilliseconds)
 {
     return FOG_WaitForMessages(gpServer, dwMilliseconds);
 }

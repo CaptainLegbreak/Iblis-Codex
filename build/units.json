@@ -39016,7 +39016,7 @@
     {
      "va": "0x0052B5A0",
      "length": 26,
-     "name": "D2NET_10018"
+     "name": "SERVER_SetAddressCallback"
     },
     {
      "va": "0x0052B5C0",
@@ -39046,7 +39046,7 @@
     {
      "va": "0x0052B6D0",
      "length": 23,
-     "name": "D2NET_10022"
+     "name": "SERVER_WaitForMessages"
     },
     {
      "va": "0x0052B6F0",
