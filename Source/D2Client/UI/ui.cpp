@@ -28,6 +28,7 @@
 #include "D2WinApi2.h"
 #include "D2LaunchApi.h"
 #include "D2TxtTables.h"
+#include "D2GfxApi.h"
 
 struct D2CelFileStrc;
 
@@ -68,34 +69,20 @@ struct D2ImmunityTextStrc;
 
 extern int gbPlaybackRequested; // 0x007A277C
 
-extern int gnRecordPos; // 0x007A2784
-
-extern int gbRecordPlaying; // 0x007A2788
-
 extern int gdwGlobal_007A2878; // 0x007A2878
 
 extern int gdwGlobal_007A2880; // 0x007A2880
 
 int gnLoadingAct; // 0x007A288C
 
-extern int gbAutomapLeft; // 0x007A51E0
-
 extern int gbAutomapPartyNames; // 0x007113E8
 
 extern int gnAutomapMode; // 0x007A5150
 
-extern int gnAutomapOriginX; // 0x007A520C
-
-extern int gnAutomapOriginY; // 0x007A5208
-
-
-extern int gnCofMemoryUsed; // 0x007A8918
 
 D2CelFileStrc* gpBoxPiecesCel; // 0x007A2798
 
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
-
-void __stdcall TEXTURE_CelDraw(D2GfxDataStrc* pData, int nXPos, int nYPos, unsigned int dwGamma, int eDrawMode, unsigned char* pPalette); // 0x004F6480
 
 struct D2SlotStrc
 {
@@ -131,27 +118,13 @@ struct D2PanelHotkeysStrc
     D2MsgHandlerEntryStrc* f_20;
 };
 
-void* __cdecl WINDOW_GetWindow(); // 0x004F59A0
-
 void __fastcall SCMD_RegisterMsgHandlers(void* hWnd, D2MsgHandlerEntryStrc* pTable, unsigned int nCount); // 0x00451DB0
 
 void __fastcall AUTOMAP_UnregisterHandlerTable(void* hWnd, D2MsgHandlerEntryStrc* pTable, unsigned int nCount); // 0x00451E10
 
-void __cdecl CHAT_InitChatIme(); // 0x0047B090
-
-void __cdecl sub_0047B4D0_Nop(); // 0x0047B4D0
 
 
 
-
-void __cdecl TEXT_ResetNpcPanel(); // 0x00491940
-
-
-void __cdecl INV_ClearPanelPage(); // 0x0048A680
-
-void __cdecl INV_LoadStashPanelCels(); // 0x00489E50
-
-void __cdecl INV_LoadCubePanelCel(); // 0x0048A4B0
 
 
 
@@ -222,8 +195,6 @@ extern const D2PanelHotkeysStrc gtBeltRowsHotkeys; // 0x006D62A0
 
 
 
-void __fastcall ARCHIVE_FreeClientCellFile(void* pCel); // 0x00478A00
-
 void __fastcall TEXT_DrawCenteredText(int nLeft, int nY, int nRight, const Unicode* wszText, int nColor); // 0x004A7080
 
 
@@ -242,11 +213,7 @@ extern void* gpOkCancelButtonCel; // 0x007A5240
 
 extern void* gpPopupOkCelB; // 0x007A5244
 
-extern int gnViewEffectMagnitude; // 0x007B9534
-
 extern D2RosterPetStrc* gpRosterPets; // 0x007BB5BC
-
-extern "C" void __cdecl INV_ReturnToStashState(); // 0x00489880
 
 extern "C" void __cdecl INV_ClearGoldDialogFlag(); // 0x004A7A80
 
@@ -310,8 +277,6 @@ void __fastcall GAME_SetHoverLine(const Unicode* pText, int nColor); // 0x004525
 
 
 
-extern D2DataTablesStrc* sgptDataTables; // 0x00744304
-
 extern const D2ImmunityTextStrc gaImmunityTexts[6]; // 0x006D6418
 
 extern Unicode gwszHoverText[]; // 0x007A2A78
@@ -363,8 +328,6 @@ extern "C" const char gszFormatD[]; // 0x006D57BC
 
 
 
-int __fastcall ROSTER_GetKillCount(D2StoredUnitRecordStrc* pRecord); // 0x00479B80
-
 
 extern "C" __declspec(dllimport) int __stdcall SetRect(tagRECT* lprc, int xLeft, int yTop, int xRight, int yBottom); // 0x006CC498
 
@@ -373,10 +336,6 @@ extern "C" int __cdecl sprintf(char* szDest, const char* szFormat, ...);        
 extern "C" unsigned int __cdecl strlen(const char* szString);
 
 
-extern "C" int __cdecl PLAYER_GetScreenOffsetX();                                                          // 0x0045AFC0
-
-extern "C" int __cdecl PLAYER_GetScreenOffsetY();                                                      // 0x0045AFD0
-
 const Unicode* __fastcall UI_GetLevelName(int nLevelId); // 0x00453E70
 
 int __fastcall sub_00451F30_TestUnitFlag(D2UnitStrc* pUnit, int nFlag);                                     // 0x00451F30
@@ -384,13 +343,9 @@ int __fastcall sub_00451F30_TestUnitFlag(D2UnitStrc* pUnit, int nFlag);         
 void __fastcall UI_DrawUnitHoverName(D2UnitStrc* pUnit);                                          // 0x00454AD0
 
 
-void __fastcall VIEW_GetViewRect(D2ViewStrc* pView, int* pLeft, int* pTop, int* pRight, int* pBottom); // 0x00476070
 
 
 
-
-
-const char* __fastcall ROSTER_GetPortalOwnerName(int nUnitId);                                              // 0x0047A290
 
 
 const Unicode* __fastcall D2LANG_GetStringByReferenceString(const char* szKey);                                       // 0x00524E20
@@ -402,18 +357,12 @@ void __fastcall sub_005272B0_FormatText(Unicode* pDst, const Unicode* pText, con
 
 
 
-extern D2ViewStrc* gpClientView;                                                                         // 0x007A0640
-
 // The state of each UI variable, by UIVAR index.
 #define UIVAR_PANEL 0x0A
 #define UIVAR_MINIPANEL 0x15
 int gaUIVarStates[0x26]; // 0x007A27C0
 
 extern Unicode gwszPopUpText[80];                                                                       // 0x007A2C80
-
-extern int gnPopUpTextX;                                                                              // 0x007A2D20
-
-extern int gnPopUpTextY;                                                                              // 0x007A2D24
 
 extern int gnPopUpTextMode;                                                                              // 0x007A2D28
 
@@ -443,14 +392,6 @@ struct D2Block0xA0Strc
 
 
 
-void __cdecl CHAT_CloseChatInput(); // 0x0047B2E0
-
-void __cdecl sub_0047B4E0_Nop(); // 0x0047B4E0
-
-
-void __cdecl INV_CloseStashPanel(); // 0x00489EE0
-
-void __cdecl INV_ShutdownCubePanel(); // 0x0048A500
 
 
 
@@ -467,10 +408,6 @@ extern "C" void __cdecl QUESTLOG_ResetQuestButtonState(); // 0x004A3000
 
 
 
-void __stdcall D2GFX_DrawBox(int nXStart, int nYStart, int nXEnd, int nYEnd, unsigned int dwColor, int eDrawMode); // 0x004F6300
-
-int __cdecl DLIGHTMAP_GetProgress(); // 0x00478150
-
 void __fastcall AUTOMAP_DrawFramedBox(int nX, int nY, int nWidth, int nHeight, int nArg5, int nArg6); // 0x0046EFD0
 
 void __cdecl GAME_ResetMouseState(); // 0x0044DA40
@@ -484,17 +421,9 @@ void __cdecl GAME_ResetMouseState(); // 0x0044DA40
 
 
 
-int __stdcall D2GFX_GetResolutionMode(); // 0x004F5160
-
-void __fastcall D2Win_10129_DrawFramedText(const Unicode* wszText, int nX, int nY, int nTextColor, int nAlign); // 0x00502280
-
-D2UnitStrc* __cdecl SELECT_GetSelectedUnit(); // 0x00467A10
-
 void __fastcall UI_DrawUnitHover(D2UnitStrc* pUnit); // 0x00454F30
 
 
-
-void __cdecl ESCMENU_DrawOptions(); // 0x0047E3D0
 
 
 void __cdecl UI_DrawPetHover(); // 0x00452D20
@@ -502,20 +431,6 @@ void __cdecl UI_DrawPetHover(); // 0x00452D20
 
 void __cdecl PANEL_DrawQuantityWarningIcons(); // 0x00497E00
 
-void __cdecl PLAYER_DrawAutomap(); // 0x0045AD60
-
-void __cdecl GAME_DrawLevelLoadingScreen(); // 0x00455510
-
-void __cdecl HIREABLES_UpdateHirelingPanel(); // 0x00493340
-
-void __cdecl HIREABLES_DrawPetIcons(); // 0x00494020
-
-void __cdecl INV_DrawMercPanel(); // 0x004929F0
-
-void __stdcall INV_DrawRecipeScroll(); // 0x0048BC10
-
-
-void __cdecl INV_DrawInventoryPanel(); // 0x0048EDF0
 
 
 
@@ -527,17 +442,11 @@ void __cdecl TEXT_DispatchTextData(); // 0x0049FF10
 
 void __cdecl TEXT_DrawWaypointPanel(); // 0x0049C9C0
 
-void __cdecl HIREABLES_LoadHelpCels(); // 0x00494320
-
-void __cdecl HIREABLES_DrawHelpShade(); // 0x00494EB0
-
 void __cdecl PANEL_DrawControlPanel(); // 0x00499450
 
 
 void __cdecl PANEL_SetBeltExpandedMode(); // 0x00498E90
 
-
-void __cdecl VIEW_DrawHelpButtons(); // 0x00495180
 
 
 
@@ -545,12 +454,6 @@ void __cdecl VIEW_DrawHelpButtons(); // 0x00495180
 
 
 void __cdecl PANEL_DrawLifeManaText(); // 0x00498120
-
-void __cdecl MINIPANEL_UpdateSlotBar(); // 0x0047F710
-
-void __cdecl CHAT_DrawChatPanel(); // 0x0047B720
-
-void __cdecl INV_DrawHelpScreen(); // 0x004966C0
 
 
 
@@ -565,8 +468,6 @@ void __cdecl UI_DrawHoverName(); // 0x004554B0
 void __cdecl UI_DrawStoredUnitNumber(); // 0x00453B30
 
 void __cdecl UI_DrawDeathScreen(); // 0x00453100
-
-void __cdecl VIEW_DrawCountdown(); // 0x0046C130
 
 D2CelFileStrc* gpLoadingScreen; // 0x007A2888
 
@@ -585,10 +486,6 @@ unsigned short gwDialogAmountHigh; // 0x007A2A6A
 
 int gnGoldPanelMode; // 0x007A279C
 
-int __cdecl WINMAIN_IsHardcore();                                                                      // 0x0044B850
-
-
-D2CelFileStrc* __fastcall ARCHIVE_LoadClientCellFile(const char* szFile, int nType);                             // 0x004788B0
 
 void __cdecl UNICODE_Sprintf(int nBufferSize, Unicode* pDst, const Unicode* pFormat, ...);                  // 0x005269D0
 
@@ -616,60 +513,24 @@ static inline int SetHoverPositionFromUnit(D2UnitStrc* pUnit);
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount();                                    // 0x006CC260
 
-void __cdecl WINMAIN_SetCharDiedFlag();                                                                                // 0x0044B860
-
-void __fastcall WINMAIN_SetExitApplication(int nValue);                                                          // 0x0044B880
-
 
 void __fastcall UI_SetPanelHandlers(int nUIVar);                                                         // 0x00455720
 
-void __fastcall CURSOR_SetCursorPosition(int nA, int nB);                                                               // 0x00468770
-
-
-void __cdecl CHAT_ClearChatLine();                                                                                // 0x0047BDC0
 
 
 extern const int gaUIVarDefaults[];                                                                // 0x006D6378
-
-extern int gbGameServerReady;                                                                              // 0x007A0618
 
 
 
 void __fastcall AUTOMAP_UnregisterHandlerTable(void* hWnd, D2MsgHandlerEntryStrc* pTable, unsigned int nCount); // 0x00451E10
 
 
-void __cdecl AUTOMAP_FreeAutomap(); // 0x0045A5C0
 
 
-
-
-void __cdecl CMDTBL_DisableHotkeyHandlers(); // 0x0046ACB0
 
 void __fastcall sub_00472890(D2DrlgActStrc* pAct); // 0x00472890
 
-void __cdecl ESCMENU_FreeOptionMenus(); // 0x0047DFD0
 
-void __cdecl ESCMENU_LoadAlwaysRun(); // 0x0047E720
-
-void __cdecl ESCMENU_SaveAlwaysRun(); // 0x0047E750
-
-void __cdecl MINIPANEL_SaveMiniPanel(); // 0x0047F130
-
-
-void __cdecl INV_FreeInvPanelCels(); // 0x00486980
-
-void __cdecl INV_FreeNpcCels(); // 0x004892F0
-
-void __cdecl INV_FreeHoradricCel(); // 0x0048A600
-
-void __cdecl HIREABLES_FreeHirelingIcons(); // 0x00492EC0
-
-void __cdecl VIEW_ResetLifeColors(); // 0x00492F90
-
-
-void __cdecl HIREABLES_FreeHelpCels(); // 0x00494EE0
-
-void __cdecl HIREABLES_FreePanelCels(); // 0x00496990
 
 void __cdecl PANEL_ClearPair(); // 0x00498E80
 
@@ -796,8 +657,6 @@ struct D2UiControlCStrc : D2UiControlBaseStrc
 
 
 
-void __fastcall CUNIT_DisableGoldButton(int nMode);                                                                    // 0x004898A0
-
 D2ClientDialogStrc* __fastcall DIALOG_CreateDialogFromFile(int nX, int nY, int (__cdecl* pfnCallback)(), int nArg4, int nArg5, int nArg6); // 0x004B7CD0
 
 void __fastcall ROSTER_SetCtrlState(D2ClientDialogStrc* pDialog, int nValue);                                                     // 0x004B8370
@@ -805,8 +664,6 @@ void __fastcall ROSTER_SetCtrlState(D2ClientDialogStrc* pDialog, int nValue);   
 void __fastcall DIALOG_AddTextLine(D2ClientDialogStrc* pDialog, const Unicode* wszText, int nHeight, int nArg4, int nType, int nFont, int (__cdecl* pfnCallback)(), int bEnabled); // 0x004B85F0
 
 void __fastcall DIALOG_AddWidget(D2ClientDialogStrc* pDialog, void* pWidget, int nArg8, int nArgC); // 0x004B7C00
-
-extern "C" void __cdecl sub_004B90B0_SendState(); // 0x004B90B0
 
 int __cdecl UI_GoldPanelCloseCallback();                                                                                 // 0x00453FC0
 
@@ -831,8 +688,6 @@ extern "C" __declspec(dllimport) __declspec(noalias) int __stdcall GetWindowRect
 extern "C" __declspec(dllimport) int __stdcall GetSystemMetrics(int nIndex);
 
 extern "C" __declspec(dllimport) int __stdcall SetCursorPos(int nX, int nY);
-
-int __stdcall WINDOW_IsFullScreen(); // 0x004F5A30
 
 void* __cdecl sub_004F59A0_GetWindow(); // 0x004F59A0
 
@@ -1285,8 +1140,6 @@ struct D2StatListStrc;
 
 struct D2StatesTxt;
 
-extern "C" D2StatesTxt* __fastcall GAME_GetStatesTxtRecord(int nStateId); // 0x00452040
-
 
 
 
@@ -1297,8 +1150,6 @@ extern int gnProgressiveStatesBottomWide; // 0x007111CC
 extern int gnProgressiveStatesRight; // 0x007111D0
 
 extern int gnProgressiveStatesBottom; // 0x007111D4
-
-extern D2DrlgActStrc* gpAct; // 0x007A0634
 
 // 0x00453470
 void __cdecl UI_DrawProgressiveStates()
@@ -2170,22 +2021,6 @@ static __forceinline int SetHoverPositionFromUnit(D2UnitStrc* pUnit)
 }
 
 int gnHoverTextColor; // 0x007A2F30
-
-void __cdecl AUTOMAP_InitAutomap(); // 0x0045A4C0
-
-void __cdecl CMDTBL_EnableHotkeyHandlers(); // 0x0046AC70
-
-void __cdecl ESCMENU_LoadOptionMenus(); // 0x0047DD70
-
-void __cdecl MINIPANEL_LoadMiniPanel(); // 0x0047F0C0
-
-void __cdecl INV_LoadInvPanelCels(); // 0x004868B0
-
-void __cdecl INV_LoadShopPanelCels(); // 0x00489220
-
-void __cdecl HIREABLES_LoadHirelingIcons(); // 0x00492C20
-
-void __cdecl INV_LoadPanelCels(); // 0x004967F0
 
 void __cdecl TEXT_InitWaypointData(); // 0x0049C6A0
 
@@ -3455,8 +3290,6 @@ done:
 
 
 
-extern int gbAutomapLeftPrev; // 0x007A51E4
-
 int gbAutomapLeftSaved; // 0x007A51E8
 
 
@@ -3469,8 +3302,6 @@ int gbAutomapLeftSaved; // 0x007A51E8
 
 
 
-
-void __fastcall CURSOR_SetCursorPosition(int nX, int nY); // 0x00468770
 
 
 // 0x0046F980
