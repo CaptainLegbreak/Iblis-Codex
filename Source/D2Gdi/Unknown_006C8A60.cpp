@@ -509,18 +509,13 @@ void __cdecl sub_006C95C0_Nop()
 {
 }
 
-struct D2DrawTable006C95D0Strc
-{
-    unsigned char unk_00[0x0C];
-    void (__fastcall* pfDraw)(void* a, int nX, int nY, void* b);
-};
-extern D2DrawTable006C95D0Strc* gpTileDrawFunctions; // 0x007C914C
+extern D2TileDrawFunctionsStrc* gpTileDrawFunctions; // 0x007C914C
 int __stdcall D2CMPTileValidate(void* a, int n1, int n0); // 0x005FDEA0
 
 // 0x006C95D0
-void __fastcall GDI_FloorTileDraw(void* a, void* b, int nX, int nY, int nUnused1, int nUnused2, int nUnused3, int nMode, int nUnused4)
+void __fastcall GDI_FloorTileDraw(D2TileLibraryEntryStrc* pTile, D2GfxLightExStrc* pLight, int nX, int nY, int nUnused1, int nUnused2, int nUnused3, int nMode, int nUnused4)
 {
-    if (D2CMPTileValidate(a, 1, 0))
+    if (D2CMPTileValidate(pTile, 1, 0))
     {
         nX -= 80;
         switch (nMode)
@@ -533,7 +528,7 @@ void __fastcall GDI_FloorTileDraw(void* a, void* b, int nX, int nY, int nUnused1
             nX += gnRenderWidth / 4;
             break;
         }
-        gpTileDrawFunctions->pfDraw(a, nX, nY, b);
+        gpTileDrawFunctions->pfDrawFloorTile(pTile, nX, nY, pLight);
     }
 }
 

@@ -600,7 +600,7 @@ int gbD3DBusy; // 0x00970E50
 
 int gnDeviceTextureFlag; // 0x00970E4C
 
-int gpTileDrawFunctions; // 0x007C914C
+D2TileDrawFunctionsStrc* gpTileDrawFunctions; // 0x007C914C
 
 int gbD3DInitialized; // 0x00970E48
 
@@ -2366,15 +2366,15 @@ void __cdecl D3DCORE_CloseAtExit()
 }
 
 // 0x006B59A0
-int __fastcall D3DCORE_Init(int nArg1, int nArg2)
+int __fastcall D3DCORE_Init(D2GfxSettingsStrc* pSettings, D2TileDrawFunctionsStrc* pHelpers)
 {
     D2ComObjectStrc* pDirectDraw = 0;
     char tIdentifier[0x850];
 
     D2_ASSERT(!gbD3DInitialized, 0x687);
 
-    gnD3DArg1_007C9148 = nArg1;
-    gpTileDrawFunctions = nArg2;
+    gpGfxSettings = pSettings;
+    gpTileDrawFunctions = pHelpers;
 
     int hResult;
     if (gdwRenderFlags & gdwBitMasks[0])
