@@ -52,8 +52,6 @@ struct D2SkillsTxt;
 struct D2StringRefStrc;
 
 
-extern D2DataTablesStrc* sgptDataTables; // 0x00744304
-
 static inline void PLAYER_ReleaseRoomLight(D2UnitStrc* pUnit); // 0x00460FF0
 
 extern unsigned int gdwBitMasks[]; // 0x006CE268
@@ -72,27 +70,11 @@ extern unsigned int gdwBitMasks[]; // 0x006CE268
 
 
 
-D2PacketListStrc* __fastcall CUNIT_GetPacketList(D2UnitStrc* pUnit); // 0x00464770
-
-void __fastcall CUNIT_SetPacketList(void* pArg, D2PacketListStrc* pBuffer); // 0x004647A0
-
 
 D2ActiveRoomStrc* __stdcall UNITS_GetRoom(D2UnitStrc* pUnit); // 0x00620BB0
 
-int __stdcall PATH_GetXPosition(D2DynamicPathStrc* pDynamicPath); // 0x006488C0
-
 extern void* gpGlobal_007A0634; // 0x007A0634
 
-extern D2ViewStrc* gpClientView; // 0x007A0640
-
-
-extern int gnAutomapTextY; // 0x007A51BC
-
-extern int gnAutomapOriginY; // 0x007A5208
-
-extern int gnAutomapOriginX; // 0x007A520C
-
-extern int gnPanelSlideMode; // 0x007A5210
 
 
 
@@ -116,21 +98,13 @@ void __fastcall PLAYER_HandleStatChanged(D2GameStrc* pGame, D2UnitStrc* pOwner, 
 void __cdecl PLAYER_RefreshAdjacentPlayers(); // 0x004608C0
 
 
-void __fastcall GFX_AddAiTargetUnit(D2UnitStrc* pUnit); // 0x0046C6E0
-
 D2GfxLightStrc* __fastcall DLIGHTMAP_MakeLightEntry(D2UnitStrc* pUnit, int nArg1, int nArg2, int nArg3, int nArg4, int nArg5, int nArg6); // 0x00474160
 
 int __fastcall DLIGHTMAP_GetLightSize(D2GfxLightStrc* pLight); // 0x00474350
 
-int __stdcall DUNGEON_IsRoomInTown(D2ActiveRoomStrc* pRoom); // 0x0061AB00
-
-void __stdcall UNITS_AllocPlayerData(D2UnitStrc* pUnit); // 0x00621F90
-
 int __stdcall UNITS_ChangeAnimMode(D2UnitStrc* pUnit, int nMode); // 0x00624690
 
 void __stdcall STATLIST_AllocStatListEx(D2UnitStrc* pUnit, int nFlags, void* pCallbackFunc, void* pGame); // 0x00626D40
-
-void __stdcall STATLIST_SetUnitStat(D2UnitStrc* pUnit, int nStatId, int nValue, int nLayer); // 0x00627260
 
 D2InventoryStrc* __stdcall INVENTORY_AllocInventory(D2PoolSystemStrc* pMemPool, D2UnitStrc* pOwner); // 0x0063ABD0
 
@@ -148,8 +122,6 @@ extern int gnStringCount; // 0x00711EF0
 
 extern D2StringRefStrc gaStringRefs[]; // 0x00711DDC
 
-
-extern "C" int __fastcall PLRSKILLS_GetSkillUseState(D2UnitStrc* unit,D2SkillStrc* skill); // 0x004D9FC0
 
 D2SkillsTxt* __fastcall SKILLS_GetSkillsTxtRecordFromSkill(D2SkillStrc* pSkill); // 0x00644140
 
@@ -184,14 +156,10 @@ int __fastcall CUNIT_CanUseSkill(D2UnitStrc* pUnit, int nArg); // 0x00464600
 
 
 
-D2UnitStrc* __cdecl SELECT_GetSelectedUnit();                                                             // 0x00467A10
-
 
 D2UnitStrc* __fastcall SELECT_GetSkillTarget(D2SkillStrc* pSkill, D2UnitStrc* pUnit, int* pnX, int* pnY, unsigned char nFlags, int bArg); // 0x00467880
 
 
-
-extern "C" int __cdecl INV_GetScreenHeightMinusPanel(); // 0x00454970
 
 
 
@@ -221,17 +189,9 @@ void __fastcall VIEW_SetPetEntryValue(D2UnitStrc* pOwner, D2UnitStrc* pRecord, i
 
 
 
-void __fastcall UNITMODE_DoUnitAction(int nMode, D2UnitStrc* pUnit, int nArg1, int nArg2, int nArg3);                // 0x00481030
 
-
-
-int __fastcall SKILLS_DoUsedSkill(D2UnitStrc* pUnit); // 0x004C68F0
 
 int __stdcall DUNGEON_GetLevelIdFromRoom(D2ActiveRoomStrc* pRoom);                                          // 0x0061A1B0
-
-int __stdcall DUNGEON_CheckLOSDraw(D2ActiveRoomStrc* pRoom);                                                        // 0x0061AA40
-
-void __stdcall DUNGEON_UpdatePops(D2ActiveRoomStrc* pRoom, int nX, int nY, int bChanged);              // 0x0061ACD0
 
 int __stdcall DUNGEON_GetPortalFlagFromLevelId(int nLevelId);                                               // 0x0061AE30
 
@@ -243,29 +203,13 @@ D2SkillStrc* __stdcall UNITS_GetRightSkill(D2UnitStrc* pUnit);                  
 
 void __stdcall UNITS_GetRunAndWalkSpeedForPlayer(D2UnitStrc* pUnit, int nClassId, int* pSpeed, int* pBase);        // 0x00620E40
 
-D2SkillStrc* __stdcall UNITS_GetUsedSkill(D2UnitStrc* pUnit);                                               // 0x00620250
-
 int __stdcall UNITS_GetUnitSizeX(D2UnitStrc* pUnit);                                                        // 0x00620510
 
 int __stdcall UNITS_IsCurrentRoomInvalid(D2UnitStrc* pUnit);                                                // 0x00620F50
 
 void __stdcall UNITS_FreePlayerData(D2PoolSystemStrc* pMemPool, D2UnitStrc* pPlayer);                                   // 0x00622060
 
-void __stdcall UNITS_SetPlayerPortalFlags(D2UnitStrc* pUnit, int nPortalFlags);                             // 0x006221E0
-
 int __stdcall UNITS_GetPlayerPortalFlags(D2UnitStrc* pUnit);                                                // 0x00622230
-
-int __stdcall UNITS_TestCollisionBetweenInteractingUnits(D2UnitStrc* pUnit1, D2UnitStrc* pUnit2, unsigned int nCollisionMask); // 0x00622B50
-
-int __stdcall UNITS_IsInMeleeRange(D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nRangeBonus);                // 0x00622C40
-
-int __stdcall UNITS_IsInMovingModeEx(D2UnitStrc* pUnit);                                                    // 0x00622DC0
-
-int __stdcall STATES_CheckState(D2UnitStrc* pUnit, int nState);                                             // 0x00639DF0
-
-int __stdcall STATLIST_UnitGetStatValue(D2UnitStrc* pUnit, int nStatId, unsigned short nLayer);             // 0x00625480
-
-int __stdcall UNITS_IsObjectInInteractRange(D2UnitStrc* pUnit, D2UnitStrc* pObject);                        // 0x00623660
 
 void __stdcall PATH_ClearPathingFlagAndPoints(D2DynamicPathStrc* pDynamicPath);                                             // 0x00648730
 
@@ -290,12 +234,6 @@ void __stdcall UNITROOM_RemoveUnitFromRoom(D2UnitStrc* pUnit);                  
 unsigned short __stdcall COLLISION_CheckMaskWithPattern(D2ActiveRoomStrc* pRoom, int nX, int nY, int nCollisionPattern, unsigned short nMask); // 0x0064D870
 
 D2ActiveRoomStrc* __stdcall COLLISION_GetFreeCoordinates(D2ActiveRoomStrc* pRoom, D2CoordStrc* pSpawnPoint, int nUnitSize, unsigned int nMask, int bAllowNeighboringRooms); // 0x0064E7B0
-
-D2SkillsTxt* __fastcall SCMD_GetSkillsTxtRecord(int nSkillId); // 0x0045C4B0
-
-void __fastcall AUTOMAP_SetUnitLightRadius(D2UnitStrc* pUnit, int nValue); // 0x00460930
-
-void __fastcall AUTOMAP_SetUnitLightColor(D2UnitStrc* pUnit, int nValue); // 0x004609A0
 
 D2UnitStrc* __stdcall STATLIST_GetOwner(D2UnitStrc* pUnit, int* pStatNotDynamic); // 0x00625820
 
@@ -336,10 +274,6 @@ void __cdecl GAME_ResetMouseState(); // 0x0044DA40
 
 
 
-void __fastcall UNITMODE_InteractWithUnit(unsigned short, int); // 0x00480930
-
-
-void __fastcall UNITMODE_MoveToPosition(D2UnitStrc*, int, int, int); // 0x00480EF0
 
 int __fastcall SKILLS_StartSkillOnUnit(D2UnitStrc*, D2SkillRefStrc*); // 0x004C6EB0
 
@@ -347,8 +281,6 @@ int __fastcall SKILLS_StartSkillAtPos(D2UnitStrc*, D2SkillRefStrc*); // 0x004C6F
 
 
 void __stdcall UNITS_SetUsedSkill(D2UnitStrc*, D2SkillStrc*); // 0x00620210
-
-int __stdcall STATES_IsUnitShapeShifted(D2UnitStrc*); // 0x0063A400
 
 int __stdcall INVENTORY_GetEquippedShield(D2InventoryStrc*, D2UnitStrc**); // 0x0063C8F0
 
@@ -2217,8 +2149,6 @@ D2UnitStrc* __stdcall D2Common_10958(D2UnitStrc*, int); // 0x00643A00
 struct D2InventoryStrc;
 extern D2PlayerModeInfoStrc gaPlayerModeInfo[];                                                    // 0x00711E00
 extern "C" int __fastcall UNITMODE_UpdateUnitPath(D2UnitStrc* unit); // 0x004807C0
-void __stdcall UNITS_SetCurrentRoomInvalid(D2UnitStrc* pUnit, int a2);                                      // 0x00620FA0
-void __stdcall UNITS_StopSequence(D2UnitStrc* pUnit);                                                       // 0x00623E00
 enum D2PlayerModes
 {
     PLAYER_MODE_WALK = 2,

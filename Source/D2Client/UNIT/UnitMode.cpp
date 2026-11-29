@@ -154,8 +154,6 @@ __forceinline int CLIENT_GetAnimModeInline(D2UnitStrc* pUnit)
     return 0;
 }
 
-void __stdcall PATH_SetTargetPos(D2DynamicPathStrc* pDynamicPath, unsigned short nX, unsigned short nY); // 0x00648AD0
-
 inline int UNITS_GetFlag21Inl(D2UnitStrc* pUnit)
 {
     return (pUnit->dwFlags >> 21) & 1;

@@ -8,6 +8,7 @@
 #include "FogApi.h"
 #include "StormApi.h"
 #include "D2CommonApi2.h"
+#include "D2GfxApi.h"
 
 #define gpMsgRecordChunkHead_007A2760 (gtMsgRecordChunkFirst.pNext)
 #define FILE_ATTRIBUTE_NORMAL 0x00000080
@@ -64,8 +65,6 @@ D2RecordHeaderStrc sgtReadFileHeader; // 0x007A2768
 extern int gnRecordPos; // 0x007A2784
 extern int gbRecordPlaying; // 0x007A2788
 
-
-void* __cdecl WINDOW_GetWindow(); // 0x004F59A0
 
 int gbPlaybackRequested;                                                                                     // 0x007A277C
 int gnRecordPos; // 0x007A2784

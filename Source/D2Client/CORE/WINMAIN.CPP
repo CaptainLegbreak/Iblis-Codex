@@ -14,6 +14,8 @@
 #include "D2MCPClientApi.h"
 #include "D2MCPClientApi2.h"
 #include "D2McpInfo.h"
+#include "D2GameApi.h"
+#include "D2ClientApi.h"
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
 
@@ -1490,33 +1492,19 @@ extern "C" unsigned long __cdecl strtoul(const char* szString, char** ppEnd, int
 extern "C" char* __cdecl strcpy(char* szDst, const char* szSrc);
 
 
-void __fastcall GAME_CalcCdKeyChecksum(char* szKey, unsigned int* pChecksum); // 0x00449890
-
 int __stdcall SCmdRegisterArgList(const D2CmdArgStrc* pArgList, unsigned int nCount); // 0x006C4E50
 
 int __stdcall SCmdProcess(const char* szCmdLine, int bSkipProgName, int (__stdcall* pfnExtra)(const char*), int (__stdcall* pfnError)(const char*)); // 0x006C4FB0
 
-int __fastcall GAME_RunInitHandlers(void* pArg); // 0x0044D9F0
-
 int __stdcall WINMAIN_HandleExtraArgument(const char* szArgument); // 0x0044B5C0
 
 int __stdcall WINMAIN_HandleArgumentError(const char* szArgument); // 0x0044B5D0
-
-void __fastcall GAME_ShowLoadingMessage(int nError); // 0x0044E380
-
-void __fastcall SCMD_HandleSystemPacket(unsigned char* pPacket, int nLength); // 0x0045C850
-
-void __fastcall SCMD_ProcessPackets(unsigned char* pPacket, int nLength); // 0x0045F7B0
-
-extern void* gpMcpConnection; // 0x00798FB4
 
 extern const char* gaszLaunchModeNames[7]; // 0x0070EE70
 
 extern const D2CmdArgStrc gaCommandLineArgs[8]; // 0x006D5BE8
 
 extern int (__cdecl* const gpfnLaunchInit[1])(); // 0x006D5BE0
-
-extern char gszClientCharName[]; // 0x007A05C4
 
 
 
@@ -1530,18 +1518,7 @@ extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
 extern "C" unsigned int __cdecl strlen(const char* pString);
 
-extern unsigned short gwMcpRequestId; // 0x00798F8C
-
-
-
-
 void __fastcall sub_00526F20_ToUnicode(Unicode* pDst, const char* szSrc, int nMaxLength); // 0x00526F20
-
-extern int gnMcpGameToken; // 0x00798FB0
-
-extern int gdwMcpGameHash; // 0x00798F88
-
-extern char gszMcpGameServerIP[]; // 0x007992CC
 
 extern D2McpInfoStrc gtMcpInfo; // 0x0079910C
 
@@ -1576,17 +1553,7 @@ typedef void (__fastcall* D2McpCallback)(int nId, unsigned int nSize, const unsi
 
 int __stdcall WINMAIN_LauncherRun(void* hInstance, D2ClientCharRecordStrc* pRecord);                   // 0x0044B8A0
 
-void __cdecl RECORD_ToggleRecordPlayback();                                                                    // 0x004519A0
-
-void __cdecl RECORD_StartPlayback();                                                                  // 0x004518E0
-
 int __fastcall SCMD_RunMessageLoop(int (__stdcall* pfnIdle)(int));                                     // 0x00451BB0
-
-void __stdcall GAME_InitGameDataTable(D2GameDataTableStrc* pGameDataTbl, void* pGameList);                  // 0x0052C0A0
-
-int __stdcall WINMAIN_PollSystemPackets(int nUnused);                                                  // 0x0044BAD0
-
-int __stdcall WINMAIN_PumpSystemPackets(int nUnused);                                                  // 0x0044BD20
 
 int __cdecl WINMAIN_PopStateValue();                                                                        // 0x0044B480
 
@@ -1616,20 +1583,6 @@ struct D2McpCreateGameStrc;
 extern int gnGlobal_00798FB0; // 0x00798FB0
 
 
-extern int gnRecordPos;                                                                              // 0x007A2784
-
-
-void __cdecl RECORD_LoadRecordFile();                                                                 // 0x00451710
-
-int __fastcall WINMAIN_SendMcpJoinGame(const char* szName, const char* szRealm, unsigned short wRequestId); // 0x0044A4E0
-
-int __fastcall sub_0044A680_SendPacket08(const char* szText, unsigned short wRequestId); // 0x0044A680
-
-int __fastcall sub_0044A710_SendPacket09(const char* szText, unsigned short wRequestId); // 0x0044A710
-
-int __fastcall sub_0044A870_SendPacket0B(const char* szText1, const char* szText2); // 0x0044A870
-
-int __fastcall sub_0044A900_SendPacket0C(const char* szText); // 0x0044A900
 
 // 0x00449920
 int __fastcall WINMAIN_DecodeCdKey(const char* szCdKey, unsigned int* pProduct, unsigned int* pValue)
@@ -1711,17 +1664,6 @@ typedef void (__cdecl* CompletionCallback)();
 extern PacketCallback gpfnChunkCallback; // 0x00799300
 
 extern CompletionCallback gpfnChunkComplete; // 0x00799304
-
-
-
-extern unsigned char gabChunkBuffer[]; // 0x00799318
-
-
-
-
-
-
-
 
 
 
@@ -1872,8 +1814,6 @@ void __stdcall DATATBLS_LoadAllTxts(void* pArg, int bArg); // 0x00619300
 
 void __cdecl GAME_FreeLngModule(); // 0x00451290
 
-
-extern "C" int __cdecl GAME_ShutdownIfActive(); // 0x0044BB80
 
 extern void* ghLaunchInstance; // 0x007A043C
 
@@ -2065,7 +2005,5 @@ int __stdcall WINMAIN_LauncherRun(void* hInstance, D2ConfigStrc* pRecord)
 
 
 
-
-void __cdecl RECORD_StartPlayback(); // 0x004518E0
 
 #include "gen/data/Source/D2Client/CORE/WINMAIN.inc"

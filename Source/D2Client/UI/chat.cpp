@@ -248,11 +248,7 @@ int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
 
 int gnLanguageId;        // 0x007BB5DC
 
-extern int gnChatHistoryCursor; // 0x007BB5D8
-
 unsigned int gnChatCaret; // 0x007BB5E8
-
-extern int gnChatDrawCount; // 0x007BB5EC
 
 // build: symbol ??__EgwszChatLine_007BB638@@YAXXZ 0x006CAAF0
 Unicode gwszChatLine_007BB638[0x101]; // 0x007BB638
@@ -409,8 +405,6 @@ void __stdcall CHAT_OnImeComposition(SMSGHANDLER_PARAMS* pMsg)
     SMsgBreakHandlerChain(pMsg);
 }
 
-
-int __stdcall SMsgBreakHandlerChain(SMSGHANDLER_PARAMS* pMsg); // 0x00420290
 
 extern int gnLanguageId; // 0x007BB5DC
 
@@ -792,8 +786,6 @@ static void CHAT_DrawBlinkingCaret(int nY, int nColor, int nX)
 
 
 
-int __cdecl SOUNDINST_IsSoundMode1Or2(); // 0x004DF980
-
 void __fastcall VIEW_SetGamma(void* pArg); // 0x004776C0
 
 
@@ -801,16 +793,12 @@ void __fastcall VIEW_SetGamma(void* pArg); // 0x004776C0
 
 
 
-void __fastcall AUTOMAP_SetAutomapMode(int nMode); // 0x0045A720
-
 
 
 
 
 
 int __fastcall SOUNDINST_PlaySound(int nSoundId, D2UnitStrc* pUnit, int nDelay, int nArg3, int nArg4); // 0x004B9A00
-
-extern D2ViewStrc* gpClientView; // 0x007A0640
 
 
 
@@ -822,8 +810,6 @@ extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
 
 
-
-void __fastcall ARCHIVE_FreeClientCellFile(void* pCel); // 0x00478A00
 
 
 extern "C" __declspec(dllimport) void __stdcall OutputDebugStringA(const char* szText); // 0x006CC200
@@ -843,14 +829,6 @@ extern "C" __declspec(dllimport) void __stdcall OutputDebugStringA(const char* s
 void __cdecl GAME_ResetMouseState(); // 0x0044DA40
 
 
-
-extern int gdwGlobal_007BC974; // 0x007BC974
-
-extern int gbAnyLeftPanelOpen; // 0x007BC968
-
-extern int gbAnyPanelOpen; // 0x007BC96C
-
-void __fastcall WINMAIN_SetExitApplication(int nValue); // 0x0044B880
 
 
 
@@ -873,8 +851,6 @@ extern D2CelFileStrc* gpSliderEnabledCell_007BC954; // 0x007BC954
 extern D2CelFileStrc* gpSliderKnob_007BC958; // 0x007BC958
 
 void __fastcall AUTOMAP_DrawFramedBox(int nX, int nY, int nWidth, int nHeight, int nArg5, int nArg6); // 0x0046EFD0
-
-extern void* gpSlotCells; // 0x007BC964
 
 
 
@@ -1191,12 +1167,6 @@ extern "C" int __cdecl strcmp(const char* a, const char* b);
 
 
 
-extern int gnOptionArrowFrame; // 0x007BC944
-
-extern int gnOptionLastX; // 0x007BC980
-
-extern int gnOptionLastY; // 0x007BC984
-
 
 
 
@@ -1371,13 +1341,6 @@ struct D2OptionEntryStrc;
 
 struct D2EscMenuUIStateStrc;
 
-void __stdcall TEXTURE_CelDraw(D2GfxDataStrc* pData, int nXPos, int nYPos, unsigned int dwGamma, int eDrawMode, unsigned char* pPalette); // 0x004F6480
-
-
-
-
-
-
 extern D2OptionHeaderStrc gtMainOptionHeader; // 0x00713044
 
 extern D2EscMenuUIStateStrc gaEscMenuUIState[38]; // 0x00713058
@@ -1492,18 +1455,8 @@ static void CHAT_PushChatHistory(const Unicode* pText)
 extern "C" char* __cdecl strncpy(char* szDest, const char* szSource, unsigned int nCount); // 0x00687330
 
 
-extern "C" const char* __fastcall ROSTER_GetEntryName(D2StoredUnitRecordStrc* pEntry); // 0x004795C0
-
-
-D2CelFileStrc* __fastcall ARCHIVE_LoadClientCellFile(const char* szFile, int nType); // 0x004788B0
 
 D2CelFileStrc* __cdecl UI_GetPentspinCel(); // 0x00453AA0
-
-extern D2CelFileStrc* gpSliderDisabledCel; // 0x007BC950
-
-extern D2CelFileStrc* gpSliderEnabledCel; // 0x007BC954
-
-extern D2CelFileStrc* gpSliderKnobCel; // 0x007BC958
 
 struct D2StoredUnitRecordStrc;
 
@@ -1572,11 +1525,7 @@ const Unicode* __fastcall CMDTBL_GetKeyText(int nKey, int nArg2); // 0x00469DE0
 
 
 
-void __stdcall MINIPANEL_DrawSlots(int bDraw); // 0x0047E9A0
 
-
-
-extern void* gpMiniPanelCel; // 0x007BC960
 
 
 

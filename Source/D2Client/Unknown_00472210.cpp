@@ -13,6 +13,7 @@
 #include "D2GfxApi.h"
 #include "D2CMPApi.h"
 #include "D2CommonApi2.h"
+#include "FogApi2.h"
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
 struct CellResource;
@@ -24,9 +25,6 @@ extern "C" double __cdecl fabs(double x);
 
 static int __stdcall GFX_RollAct5Weather(int bForce); // 0x004726F0
 
-D2DataArrayStrc* __fastcall DATAARRAYS_Create(const char* szName, int nCount, int nRecordSize); // 0x006BCA10
-void __fastcall DATAARRAYS_Destroy(void* pBlock); // 0x006BCA90
-void __fastcall DATAARRAYS_Initialize(D2DataArrayStrc* pArray); // 0x006BCCC0
 int __stdcall GFX_RollAct5Weather(int nArg); // 0x004726F0
 extern "C" const char gszEmptyAssertText; // 0x006CC837
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
@@ -48,8 +46,6 @@ extern "C" const char gWhiteBulletFile[];
 extern "C" const char gYellowBulletFile[];
 int __fastcall SEED_RollInRange(D2SeedStrc* pSeed, int nOffset, int nRange); // 0x00472280
 void __cdecl sub_00472400_ResetPhaseState(); // 0x00472400
-extern unsigned int gnPhaseMax; // 0x007A89C0
-extern int gnPhase; // 0x007A8A24
 
 inline unsigned __int64 SEED_RollRandomNumberInline_00472210(D2SeedStrc* pSeed)
 {
@@ -101,8 +97,6 @@ struct D2WeatherLayerStateStrc
     D2CelFileStrc* apCelFiles[4];
 };
 
-void __fastcall ARCHIVE_FreeClientCellFile(void* pCel); // 0x00478A00
-
 static int gbWeatherSplash; // 0x007A8A14
 
 static int gbSnowWeather; // 0x007A8A18
@@ -141,16 +135,10 @@ unsigned char gabPeriodLightColors[12]; // 0x007A898C
 static void __stdcall GFX_GetPeriodLight(unsigned char* pOut2, int nValue, unsigned char* pOut1); // 0x00472FB0
 
 
-extern unsigned int gnPhaseTotal; // 0x007A8A38
-
-extern unsigned int gnPhaseLeft; // 0x007A8A3C
-
 struct D2ActiveRoomStrc;
 
 struct D2GfxLightStrc;
 
-
-unsigned int __fastcall DATAARRAYS_AllocateHandle(D2DataArrayStrc* pArray);                                             // 0x006BCB40
 
 static inline unsigned __int64 sub_U01_RollSeedInline(D2SeedStrc* pSeed)
 {
@@ -193,8 +181,6 @@ extern "C" const char gszEmptyAssertText; // 0x006CC837
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode);
 
 int __fastcall SEED_RollInRange(D2SeedStrc* pSeed, int nOffset, int nRange); // 0x00472280
-unsigned int __fastcall DATAARRAYS_AllocateHandle(D2DataArrayStrc* pArray); // 0x006BCB40
-
 struct D2WeatherLineStrc
 {
     int nX1;
@@ -207,7 +193,6 @@ void __fastcall GFX_DrawWeatherSplashes(D2DataArrayStrc* pWeather, D2WeatherLaye
 int __fastcall sub_004B9A00(int nSoundId, int nArg1, int nArg2, int nArg3, int nArg4);
 extern "C" void __cdecl GFX_DrawPanelShade(); // 0x004736C0
 void __cdecl GFX_DrawWeatherParticles(); // 0x00473470
-extern unsigned int gnDisplayFps; // 0x007BB390
 
 extern "C" double __cdecl fabs(double x);
 void __fastcall GFX_StepSplashes(int nUnused); // 0x00472C80
@@ -235,7 +220,6 @@ extern "C" __declspec(noreturn) void __cdecl exit(int nCode);                   
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
 
 int __fastcall SEED_RollInRange(D2SeedStrc* pSeed, int nOffset, int nRange);                                 // 0x00472280
-unsigned int __fastcall DATAARRAYS_AllocateHandle(D2DataArrayStrc* pArray);                                             // 0x006BCB40
 void __fastcall GFX_StepSplashes(int nUnused);                                                     // 0x00472C80
 void __fastcall GFX_StepBubbles(int nUnused);                                                      // 0x00472D10
 void __stdcall GFX_StepWeatherPhase(D2SeedStrc* pSeed);                                                   // 0x00473E50
@@ -249,7 +233,6 @@ static void GFX_InitParticle(D2SeedStrc* pSeed); // 0x00473090
 void __stdcall GFX_StepParticles(D2SeedStrc* pSeed);                                              // 0x004732C0
 
 int __fastcall SEED_RollInRange(D2SeedStrc* pSeed, int nOffset, int nRange);                                 // 0x00472280
-unsigned int __fastcall DATAARRAYS_AllocateHandle(D2DataArrayStrc* pArray);                                             // 0x006BCB40
 void __fastcall GFX_StepSplashes(int nUnused);                                                     // 0x00472C80
 void __fastcall GFX_StepBubbles(int nUnused);                                                      // 0x00472D10
 void __stdcall GFX_StepWeatherPhase(D2SeedStrc* pSeed);                                                   // 0x00473E50
@@ -270,7 +253,6 @@ static void __stdcall GFX_SetSplash(int bForce, int bValue); // 0x00472590
 void __cdecl GFX_ToggleWeather(); // 0x00473DC0
 
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(char* szBuffer, const char* szFormat, ...);          // 0x006CC468
-D2CelFileStrc* __fastcall ARCHIVE_LoadCellFileWithFileSize(const char* szFile, unsigned int* pFileSize, int nType); // 0x00478950
 void __cdecl sub_00472610_InitWindAngle();                                                                  // 0x00472610
 
 extern "C" const char gszDataGlobalPath[];                                                                  // 0x006D4118
@@ -280,7 +262,6 @@ void __fastcall GFX_InitLevelWeather(int nLevelId); // 0x00472890
 struct D2CelFileStrc;
 
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(char* szBuffer, const char* szFormat, ...);          // 0x006CC468
-D2CelFileStrc* __fastcall ARCHIVE_LoadCellFileWithFileSize(const char* szFile, unsigned int* pFileSize, int nType); // 0x00478950
 int __stdcall GFX_RollAct5Weather(int nArg);                                                                       // 0x004726F0
 void __cdecl sub_00472610_InitWindAngle();                                                                  // 0x00472610
 
