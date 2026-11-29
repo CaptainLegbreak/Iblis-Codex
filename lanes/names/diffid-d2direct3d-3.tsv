@@ -1,0 +1,62 @@
+gAuxiliaryPool	gtSubtileCache	left: a unit fails
+gBlockCache_0096FC80	gtSubtileCache	left: a unit fails
+gDeviceGuid_0096F3AC	gtDeviceGuid	left: a unit fails
+gGammaRamp	gabGammaRamp	left: a unit fails
+gGridBuffer	gpGridBuffer	left: a unit fails
+gLargeBudget	gnTexCacheSize1	renamed
+gMediumBudget	gnTexCacheSize2	renamed
+gPrimaryBudget	gnFloorCacheSize	left: a unit fails
+gRenderFlags	gdwRenderFlags	left: a unit fails
+gSecondaryBudget	gnTileCacheSize	renamed
+gSmallBudget	gnTexCacheSize3	renamed
+gSubtileCache_0096FC80	gtSubtileCache	left: a unit fails
+gTextureCache_00970EC8	gLargePool	left: a unit fails
+gTextureCache_00970EE4	gMediumPool	left: a unit fails
+gTextureCache_00970F00	gSmallPool	left: a unit fails
+gUsePreferredMemory	gnDeviceTextureFlag	renamed
+gaGridIndices	gIndexStrips	left: a unit fails
+gaIndices	gaPerspectiveIndices	renamed
+gapFontGlyphB_009712D0	gapGlyphTextures	left: a unit fails
+gapGlyphTextures_009712D0	gapGlyphTextures	left: a unit fails
+gapSurfaces_00970F24	gpSpriteTexture32	left: a unit fails
+gbSurfaceActive_007C9140	ghRenderWindow	left: a unit fails
+gdwRenderFlags_0096F3A8	gdwRenderFlags	left: a unit fails
+ghDDrawWindow_007C9140	ghRenderWindow	left: a unit fails
+ghWindow	ghRenderWindow	left: a unit fails
+gnCapabilities_0096F3A8	gdwRenderFlags	left: a unit fails
+gnD3DArg1_007C9148	gpGfxSettings	left: a unit fails
+gnDeviceFlags_0096F3A8	gdwRenderFlags	left: a unit fails
+gnFlags	gdwRenderFlags	left: a unit fails
+gnHeight	gnRenderHeight	left: a unit fails
+gnHeight_007C913C	gnRenderHeight	left: a unit fails
+gnInitialized	gbVideoUp	renamed
+gnRenderFlags_0096F3A8	gdwRenderFlags	left: a unit fails
+gnState	gnVideoState	renamed
+gnWidth	gnRenderWidth	left: a unit fails
+gnWidth_007C9138	gnRenderWidth	left: a unit fails
+gnWindowed	gbRenderPaused	renamed
+gn_007C9140	ghRenderWindow	left: a unit fails
+gpBack	gpRenderSurface	left: a unit fails
+gpBuffer_00970F34	gpSpriteBuffer	left: a unit fails
+gpBuffer_00970F38	gpSpriteOutlineBuffer	left: a unit fails
+gpDevice_00970E68	gpPrimarySurface	left: a unit fails
+gpGamma	gpGammaControl	left: a unit fails
+gpGlideState_007C9150	gpGfxPaletteView	renamed
+gpMemoryTexture_00989C04	gpMemoryTexture32	left: a unit fails
+gpOptions	gpGfxSettings	left: a unit fails
+gpPrimary	gpPrimarySurface	left: a unit fails
+gpPrimarySurface_00970E68	gpPrimarySurface	left: a unit fails
+gpRenderSurface_00970E6C	gpRenderSurface	left: a unit fails
+gpRendererSettings_007C9148	gpGfxSettings	left: a unit fails
+gpSpriteObject_00970F3C	gpVertexBuffer	left: a unit fails
+gpSurface_00970E68	gpPrimarySurface	left: a unit fails
+gpSurface_00970E6C	gpRenderSurface	left: a unit fails
+gpSurface_00989C00	gpMemorySurface32	left: a unit fails
+gpView	gpViewport	left: a unit fails
+gtTextureCache1	gLargePool	left: a unit fails
+gtTextureCache2	gMediumPool	left: a unit fails
+gtTextureCache3	gSmallPool	left: a unit fails
+sub_00601B10_GetCelTextureSlots	CelGetHardwareData	left: a unit fails
+sub_006B58A0_CreateGlyphTexture	D3DCORE_CreateDeviceTexture	left: a unit fails
+sub_006B58A0_CreateTexture	D3DCORE_CreateDeviceTexture	left: a unit fails
+sub_006B9F00_PresentFrame	D3DSMACK_UploadSmackFrameBuffer	left: a unit fails
