@@ -465,15 +465,6 @@ struct D2InventoryStrc;
 
 struct D2UnitStrc;
 
-int __cdecl INV_GetPanelX()
-{
-    if (!GAME_IsExpansion())
-    {
-        return gnPanelOffsetX + 0x113;
-    }
-    return gnPanelOffsetX + 0x110;
-}
-
 static int INV_IsOverGoldButton(int nX, int nY); // 0x00486DA0
 
 int __fastcall INV_IsInNpcPanelRect(int nX, int nY)
@@ -582,18 +573,6 @@ static void __stdcall INV_DrawCursorPlacement(D2InventoryStrc* pInventory, D2Inv
     unsigned char nOtherHeight;
     ITEMS_GetDimensions(pOther, &nOtherWidth, &nOtherHeight, gszCmnItemsH, 0x6DC);
     INV_DrawGridCells(pGrid, CLIENTS_GetUnitX(pOther), 3, nOtherWidth, nOtherHeight, CLIENTS_GetUnitY(pOther));
-}
-
-int __cdecl INV_ResetNpcButtons()
-{
-    gaNpcButtons[0].bActive = 0;
-    gaNpcButtons[1].bActive = 0;
-    gaNpcButtons[2].bActive = 0;
-    gaNpcButtons[3].bActive = 0;
-    gnInvPanelMode = 1;
-    D2InventoryStrc* pInventory = CUNIT_GetPlayerUnit()->pInventory;
-    CURSOR_SetCursorItemState(INVENTORY_GetCursorItem(pInventory));
-    return 1;
 }
 
 void __cdecl INV_RestoreSelectedShopButton(); // 0x00488F10
