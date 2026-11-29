@@ -147,7 +147,7 @@ struct D2DrlgOutdoorRoomStrc;
 
 static int __stdcall DRLGTILESUB_TestReplaceSubPreset(int nX, int nY, D2DrlgSubstGroupStrc* pSubstGroup, D2LvlSubTxt* pLvlSubTxtRecord, D2UnkOutdoorStrc* pOutdoor); // 0x0066F3B0
 
-extern int __fastcall sub_0045C3E0_RollLimited(D2SeedStrc* pSeed, int nLimit); // 0x0045C3E0
+unsigned int __fastcall ITEMS_RollLimitedRandomNumber(D2SeedStrc* pSeed, int nMax); // 0x0045C3E0
 
 static int __stdcall DRLGTILESUB_GetFloorGridEntry(D2LvlSubTxt* pLvlSubTxtRecord, int nX, int nY); // 0x0066F350
 
@@ -395,7 +395,7 @@ static void __stdcall DRLGTILESUB_ApplySecondaryGroups(D2UnkOutdoorStrc* pOutdoo
         if (pOutdoor->field_14 == -1)
             pOutdoor->field_14 = 62;
         if (!pRecord->dwBordType)
-            nStart = sub_0045C3E0_RollLimited(&pLevel->pSeed, nGroups);
+            nStart = ITEMS_RollLimitedRandomNumber(&pLevel->pSeed, nGroups);
         for (int i = 0; i < nGroups; ++i)
         {
             if (DRLGTILESUB_ApplySubstGroup(pOutdoor, pRecord, &pFile->pSubstGroups[(nStart + i) % nGroups])
