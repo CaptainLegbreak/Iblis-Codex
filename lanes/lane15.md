@@ -83,6 +83,11 @@ tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane
   disagreements whose callers' bytes depend on the narrow type.
 ### Claimed
 
+- Sun Nov 29 04:41:21 PST 2026: **lane15/decls-stack-536** (b6215feaa, full build running): the held stack-531, decls-ui-rest and decls-recover
+  (five commits) cherry-picked onto #536 82a6703d3 with no conflict, for the j288 hold on D2Client/UI/inv.cpp. inv.cpp builds
+  equal with it alone on #536 and with lane1/txt-shared-2, lane7/d2common-stats-2 and lane2/joins-531b merged on top; the
+  stack moves inv.cpp's count by a multiple of 64 (tools/namecount.py --diff does not list it). Next: post it with VERIFIED,
+  replacing the three old Ready lines.
 - Sun Nov 29 04:19:57 PST 2026: **lane15/storm-small** (Ready, 34a2e2b2a): Storm's
   Unknown_0041E9C0.cpp and Unknown_00425720.cpp drop four copies; Storm.h gains SBigFromBinary (4 names). SMSG.CPP's six
   SEvt copies wait: they need 21 more Storm.h names and SFILE.CPP's SFileReadFileEx2 (0x41AAD0) is equal only from -17 to
