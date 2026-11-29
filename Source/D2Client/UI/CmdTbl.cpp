@@ -1287,16 +1287,10 @@ D2HotkeyStrc gaHotkeysSaved[NUM_HOTKEYS]; // 0x007A6B18
 
 #define HOTKEY_COMMAND_LIMIT 0x38
 
-struct D2KeyBindingStrc;
 
 int __fastcall CMDTBL_IsValidKey(unsigned short nKey); // 0x00469AE0
 
 
-#pragma pack(push, 1)
-
-struct D2KeyBindingStrc { int nAction; unsigned short nKey; char unk_06[4]; };
-
-#pragma pack(pop)
 
 extern int gnHotkeyMode; // 0x007A7418
 
@@ -2508,7 +2502,7 @@ void __cdecl CMDTBL_SaveAndBindHotkeys()
     CMDTBL_BindMouseHotkeys();
 }
 
-D2KeyBindingStrc gaHotkeys[114]; // 0x007A6F90
+D2HotkeyStrc gtHotkeys_007A6F90[NUM_HOTKEYS]; // 0x007A6F90
 
 // 0x00469D50
 void __cdecl CMDTBL_RestoreHotkeys()
@@ -2916,15 +2910,15 @@ void __stdcall CMDTBL_DispatchHotkey(SMSGHANDLER_PARAMS* pMsg)
     int nKey = pMsg->wParam;
     for (int i = 0; i < 114; ++i)
     {
-        if (gaHotkeys[i].nKey != nKey)
+        if (gtHotkeys_007A6F90[i].nKey != nKey)
             continue;
-        int nAction = gaHotkeys[i].nAction;
+        int nAction = gtHotkeys_007A6F90[i].nCommand;
         if (nAction != 0xFFFF && nAction < 0x39 && nAction <= 0xDF && gaHotkeyCommands[nAction].pfnUnk0x04)
         {
-            if (gnHotkeyMode == 2 && !gaHotkeyCommands[gaHotkeys[i].nAction].nModeFlag)
+            if (gnHotkeyMode == 2 && !gaHotkeyCommands[gtHotkeys_007A6F90[i].nCommand].nModeFlag)
                 return;
-            D2_ASSERT(!IsBadCodePtr((FARPROC)gaHotkeyCommands[gaHotkeys[i].nAction].pfnUnk0x04), 0x81C);
-            gaHotkeyCommands[gaHotkeys[i].nAction].pfnUnk0x04();
+            D2_ASSERT(!IsBadCodePtr((FARPROC)gaHotkeyCommands[gtHotkeys_007A6F90[i].nCommand].pfnUnk0x04), 0x81C);
+            gaHotkeyCommands[gtHotkeys_007A6F90[i].nCommand].pfnUnk0x04();
             pMsg->bReturn = 1;
             pMsg->lResult = 0;
             SMsgBreakHandlerChain(pMsg);
