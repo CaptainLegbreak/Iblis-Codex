@@ -1005,7 +1005,7 @@ void __fastcall UNITSND_PlayEventSound(int nUnitId, unsigned char nUnitType, uns
         sub_004B9A00(0xA4B, pUnit, 0, 0, 0);
         return;
     case 92:
-        sub_004DCE10_UpdateTimedHint(0x19, 1);
+        SOUNDHDR_UpdateTimedHint(0x19, 1);
         return;
     case 91:
         sub_004B9A00(8, CUNIT_GetPlayerUnit(), 0, 0, 0);

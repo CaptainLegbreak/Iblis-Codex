@@ -380,7 +380,7 @@ LNotHandled:
                                 if (pSkill)
                                     nLevel = SKILLS_GetSkillLevel(pPlayer, pSkill, 0);
 
-                                if (nLevel <= SPELLSEL_GetSkillMaxLevel(pSkillsTxt->nSkillId) && !sub_004AA900_IsStateOrValue())
+                                if (nLevel <= SPELLSEL_GetSkillMaxLevel(pSkillsTxt->nSkillId) && !SKILLTREE_IsSkillPointsHighlighted())
                                 {
                                     MSG_SendWord(0x3B, nSkillId);
                                     gbSkillPointsHighlight = 0;

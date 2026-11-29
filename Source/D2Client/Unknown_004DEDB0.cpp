@@ -186,7 +186,7 @@ void __stdcall DWALL_DrawCellTiles(D2ViewCellStrc* pCell, int nPass, D2ViewStrc*
 }
 
 // 0x004DF480
-void __fastcall sub_004DF480_UpdateAllTileLights(D2ViewStrc* pCtx)
+void __fastcall WALL2_UpdateAllTileLights(D2ViewStrc* pCtx)
 {
     int nCount = pCtx->tGrid.nSize * pCtx->tGrid.nSize;
     D2ViewCellStrc* pEntry = pCtx->tGrid.pCells;

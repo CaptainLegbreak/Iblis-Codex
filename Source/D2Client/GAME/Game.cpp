@@ -2722,13 +2722,13 @@ int __cdecl GAME_IsCinematicExit()
 // 0x0044C880
 void __cdecl GAME_FreeWeather()
 {
-    sub_00472BD0_FreeWeatherCels();
+    GFX_FreeWeatherCels();
 }
 
 // 0x0044C890
 void __cdecl GAME_ReleaseGameState()
 {
-    sub_00472BD0_FreeWeatherCels();
+    GFX_FreeWeatherCels();
     PALSHIFT_FreePalShifts();
     CUNIT_FreeAllUnits();
     if (gpAct)
@@ -2742,7 +2742,7 @@ void __cdecl GAME_ReleaseGameState()
     UI_ShutdownUI();
     sub_00473CF0_Nop();
     DLIGHTMAP_FreeAllLights();
-    sub_004723C0_FreeWeather();
+    GFX_FreeWeather();
     FOG_DestroyMemoryPoolSystem(gpMemPool);
     memset(gaClientState_007A0480, 0, sizeof(gaClientState_007A0480));
     FOG_Free(gpAutomapRecord, ".\\GAME\\Game.cpp", 0x599, 0);
@@ -4065,7 +4065,7 @@ void __cdecl GAME_InitGameState()
     gpAutomapRecord = (D2AutomapRecordStrc*)FOG_Alloc(8, ".\\GAME\\Game.cpp", 0x546, 0);
     CUNIT_ClearUnitTables();
     DLIGHTMAP_ClearLightGrid();
-    sub_00472320_InitWeather();
+    GFX_InitWeather();
     CHAT_ResetChatHistory();
     gbCinematicExit = 0;
     gbPositionalSound = 0;

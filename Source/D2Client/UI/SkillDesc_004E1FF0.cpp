@@ -482,7 +482,7 @@ D2UnitStrc* __fastcall SKILLDESC_CltDoRandomMissile(D2UnitStrc* pUnit, int nSkil
 
     D2UnitStrc* pMissile = MISSILE_CreateClientMissile(&tMissileParams);
     if (pMissile)
-        sub_004E3170_SetMissileFrames(pMissile, nRange);
+        SKILLS_SetMissileFrames(pMissile, nRange);
 
     if (STATES_CheckState(pUnit, STATE_INFERNO))
     {
@@ -1475,7 +1475,7 @@ int __fastcall SKILLDESC_CltDoMissileLine(D2UnitStrc* pUnit, int nSkillId, int n
     int nStepY = nY - CLIENTS_GetUnitY(pUnit);
 // build: symbol ?SKILLS_ScaleUpDirection@* 0x004C5390
     SKILLS_ScaleUpDirection(&nStepX, &nStepY);
-    sub_004C53D0_ScaleDownDirection(&nStepX, &nStepY);
+    SKILLS_ScaleDownDirection(&nStepX, &nStepY);
     nX += -(nStepX * nCount / 2);
     nY += -(nStepY * nCount / 2);
     const int nRange = SKILLS_EvaluateSkillFormula(pUnit, pSkillsTxtRecord->dwCalc[1], nSkillId, nSkillLevel);
@@ -1496,7 +1496,7 @@ int __fastcall SKILLDESC_CltDoMissileLine(D2UnitStrc* pUnit, int nSkillId, int n
         D2UnitStrc* pMissile = MISSILE_CreateClientMissile(&tMissileParams);
         if (pMissile)
         {
-            sub_004E3170_SetMissileFrames(pMissile, MISSILE_GetTotalFrames(pMissile));
+            SKILLS_SetMissileFrames(pMissile, MISSILE_GetTotalFrames(pMissile));
         }
 
         nX += nStepX;

@@ -152,7 +152,7 @@ public:
     virtual void Draw(); virtual void Slot02(); virtual void Slot03(); virtual void Slot04(); virtual void Slot05();
     virtual void Slot06(); virtual void Slot07(); virtual void Slot08(); virtual void Slot09(); virtual void Slot10();
     virtual int GetCount();
-    virtual void sub_004BBFB0_GetRepeatStep();
+    virtual void EDITBOX_GetRepeatStep();
     virtual unsigned int GetAt(int nIndex);
 };
 
@@ -3686,7 +3686,7 @@ void __fastcall NPCMENU_NpcInteractPacket(unsigned char nUnitType, int nUnitId, 
 struct D2TextHeaderStrc;
 
 // 0x004B6C70
-int __cdecl sub_004B6C70_OpenNpcMenu()
+int __cdecl NPCMENU_OpenMainPanel()
 {
     if (!NPC_GET_INTERACT_UNIT())
     {
@@ -3735,7 +3735,7 @@ int __cdecl NPCMENU_OpenConfirm()
 }
 
 // 0x004B6DA0
-int __cdecl sub_004B6DA0_InitHandler()
+int __cdecl NPCMENU_InitNpcIndex()
 {
     gaNpcIndex[0].nCount = 4;
     gaNpcIndex[0].apfHandlers[2] = NPCMENU_OpenConfirm;

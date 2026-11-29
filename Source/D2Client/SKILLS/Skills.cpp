@@ -356,7 +356,7 @@ int __fastcall MISSILE_GetMaximum(int nA, int nB, int nUnused1, int nUnused2); /
 int __stdcall sub_00648390_AlwaysZero(int nUnused1, int nUnused2); // 0x00648390
 
 // 0x004C51D0
-int __cdecl sub_004C51D0_GetStatesTxtRecordCount()
+int __cdecl SKILLS_GetStatesTxtRecordCount()
 {
     return sgptDataTables->nStatesTxtRecordCount;
 }
@@ -389,7 +389,7 @@ inline D2SkillsTxt* SKILLS_GetSkillsTxtRecord(int nSkillId)
 }
 
 // 0x004C53D0
-void __fastcall sub_004C53D0_ScaleDownDirection(int* pX, int* pY)
+void __fastcall SKILLS_ScaleDownDirection(int* pX, int* pY)
 {
     int nY = *pY;
     int nX = -*pX;
@@ -2719,7 +2719,7 @@ inline int UNITS_GetYInline(D2UnitStrc* pUnit)
     }
 }
 
-static inline D2UnitStrc* sub_004C9D50_FindDestinationById(D2UnitStrc* pUnit, int nUnitId)
+static inline D2UnitStrc* SKILLS_FindDestinationById(D2UnitStrc* pUnit, int nUnitId)
 {
     return sub_004C5EB0_FindDestination(pUnit, 0, 0, 3, 3, nUnitId, 0);
 }

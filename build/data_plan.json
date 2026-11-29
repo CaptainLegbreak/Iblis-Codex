@@ -436,7 +436,7 @@
     "extern \"C\" void __cdecl SKILLDESC_CltStartMissileC(); // 0x004F3810",
     "extern \"C\" void __cdecl SKILLS_SetTargetPosParams(); // 0x004F3870",
     "extern \"C\" void __cdecl SKILLDESC_CltStartSetTargetParams(); // 0x004F39A0",
-    "extern \"C\" void __cdecl sub_004F3EB0_CheckTargetRoom(); // 0x004F3EB0",
+    "extern \"C\" void __cdecl SKILLSMON_CheckTargetRoom2(); // 0x004F3EB0",
     "extern \"C\" void __cdecl SKILLSNEC_CheckNecromancerSkill(); // 0x004F3F50",
     "extern \"C\" void __cdecl PLRSKILLS_MissileByOverlay(); // 0x004F4000",
     "extern \"C\" void __cdecl SKILLS_CanThrowCheck(); // 0x004F4140",
@@ -801,7 +801,7 @@
     "extern \"C\" void __cdecl TEXT_RegisterPressMsgHandler(); // 0x004A6000",
     "extern \"C\" void __cdecl TEXT_WheelCaptureMsg(); // 0x004A6310",
     "extern \"C\" void __cdecl TEXT_ButtonCaptureMsg(); // 0x004A6350",
-    "extern \"C\" void __cdecl sub_004A63B0_WheelMsgHandler(); // 0x004A63B0"
+    "extern \"C\" void __cdecl TEXT_WheelMsgHandler(); // 0x004A63B0"
    ],
    "fn_types": {},
    "include": "gen/data/Source/D2Client/UI/text.inc",
@@ -3450,7 +3450,7 @@
     "extern \"C\" void __cdecl TEXT_KeyDownMsg(); // 0x004A18C0",
     "extern \"C\" void __cdecl TEXT_WheelCaptureMsg(); // 0x004A6310",
     "extern \"C\" void __cdecl TEXT_ButtonCaptureMsg(); // 0x004A6350",
-    "extern \"C\" void __cdecl sub_004A63B0_WheelMsgHandler(); // 0x004A63B0"
+    "extern \"C\" void __cdecl TEXT_WheelMsgHandler(); // 0x004A63B0"
    ],
    "fn_types": {},
    "include": "gen/data/Source/D2Client/Unknown_004A43E0.inc",
@@ -3488,7 +3488,7 @@
     "extern \"C\" void __cdecl TEXT_RegisterPressMsgHandler(); // 0x004A6000",
     "extern \"C\" void __cdecl TEXT_WheelCaptureMsg(); // 0x004A6310",
     "extern \"C\" void __cdecl TEXT_ButtonCaptureMsg(); // 0x004A6350",
-    "extern \"C\" void __cdecl sub_004A63B0_WheelMsgHandler(); // 0x004A63B0"
+    "extern \"C\" void __cdecl TEXT_WheelMsgHandler(); // 0x004A63B0"
    ],
    "fn_types": {},
    "include": "gen/data/Source/D2Client/Unknown_004A6460.inc",
@@ -45789,7 +45789,7 @@
      4,
      "0x00490FC0",
      "names.json",
-     "sub_00490FC0_ClickBodyLoc",
+     "INV_ClickBodyLoc",
      0,
      "func"
     ],
@@ -45797,7 +45797,7 @@
      8,
      "0x00490FC0",
      "names.json",
-     "sub_00490FC0_ClickBodyLoc",
+     "INV_ClickBodyLoc",
      0,
      "func"
     ],
@@ -45805,7 +45805,7 @@
      12,
      "0x00490FC0",
      "names.json",
-     "sub_00490FC0_ClickBodyLoc",
+     "INV_ClickBodyLoc",
      0,
      "func"
     ],
@@ -45813,7 +45813,7 @@
      16,
      "0x00490780",
      "names.json",
-     "sub_00490780_ClickRightArm",
+     "INV_ClickRightArm",
      0,
      "func"
     ],
@@ -45821,7 +45821,7 @@
      20,
      "0x00490BA0",
      "names.json",
-     "sub_00490BA0_ClickLeftArm",
+     "INV_ClickLeftArm",
      0,
      "func"
     ],
@@ -45829,7 +45829,7 @@
      24,
      "0x00490FC0",
      "names.json",
-     "sub_00490FC0_ClickBodyLoc",
+     "INV_ClickBodyLoc",
      0,
      "func"
     ],
@@ -45837,7 +45837,7 @@
      28,
      "0x00490FC0",
      "names.json",
-     "sub_00490FC0_ClickBodyLoc",
+     "INV_ClickBodyLoc",
      0,
      "func"
     ],
@@ -45845,7 +45845,7 @@
      32,
      "0x00490FC0",
      "names.json",
-     "sub_00490FC0_ClickBodyLoc",
+     "INV_ClickBodyLoc",
      0,
      "func"
     ],
@@ -45853,7 +45853,7 @@
      36,
      "0x00490FC0",
      "names.json",
-     "sub_00490FC0_ClickBodyLoc",
+     "INV_ClickBodyLoc",
      0,
      "func"
     ],
@@ -45861,7 +45861,7 @@
      40,
      "0x00490FC0",
      "names.json",
-     "sub_00490FC0_ClickBodyLoc",
+     "INV_ClickBodyLoc",
      0,
      "func"
     ]
@@ -48969,7 +48969,7 @@
      8,
      "0x004A63B0",
      "names.json",
-     "sub_004A63B0_WheelMsgHandler",
+     "TEXT_WheelMsgHandler",
      0,
      "func"
     ]
@@ -50201,7 +50201,7 @@
      18,
      "0x004B6C70",
      "owner",
-     "sub_004B6C70_OpenNpcMenu",
+     "NPCMENU_OpenMainPanel",
      0,
      "func"
     ],
@@ -50217,7 +50217,7 @@
      57,
      "0x004B6C70",
      "names.json",
-     "sub_004B6C70_OpenNpcMenu",
+     "NPCMENU_OpenMainPanel",
      0,
      "func"
     ],
@@ -50225,7 +50225,7 @@
      96,
      "0x004B6C70",
      "names.json",
-     "sub_004B6C70_OpenNpcMenu",
+     "NPCMENU_OpenMainPanel",
      0,
      "func"
     ],
@@ -50233,7 +50233,7 @@
      135,
      "0x004B6C70",
      "names.json",
-     "sub_004B6C70_OpenNpcMenu",
+     "NPCMENU_OpenMainPanel",
      0,
      "func"
     ],
@@ -50249,7 +50249,7 @@
      174,
      "0x004B6C70",
      "names.json",
-     "sub_004B6C70_OpenNpcMenu",
+     "NPCMENU_OpenMainPanel",
      0,
      "func"
     ],
@@ -50265,7 +50265,7 @@
      213,
      "0x004B6C70",
      "names.json",
-     "sub_004B6C70_OpenNpcMenu",
+     "NPCMENU_OpenMainPanel",
      0,
      "func"
     ],
@@ -50289,7 +50289,7 @@
      252,
      "0x004B6C70",
      "names.json",
-     "sub_004B6C70_OpenNpcMenu",
+     "NPCMENU_OpenMainPanel",
      0,
      "func"
     ],
@@ -50297,7 +50297,7 @@
      291,
      "0x004B6C70",
      "names.json",
-     "sub_004B6C70_OpenNpcMenu",
+     "NPCMENU_OpenMainPanel",
      0,
      "func"
     ],
@@ -50321,7 +50321,7 @@
      330,
      "0x004B6C70",
      "names.json",
-     "sub_004B6C70_OpenNpcMenu",
+     "NPCMENU_OpenMainPanel",
      0,
      "func"
     ],
@@ -50337,7 +50337,7 @@
      369,
      "0x004B6C70",
      "names.json",
-     "sub_004B6C70_OpenNpcMenu",
+     "NPCMENU_OpenMainPanel",
      0,
      "func"
     ],
@@ -50345,7 +50345,7 @@
      408,
      "0x004B6C70",
      "names.json",
-     "sub_004B6C70_OpenNpcMenu",
+     "NPCMENU_OpenMainPanel",
      0,
      "func"
     ],
@@ -50361,7 +50361,7 @@
      447,
      "0x004B6C70",
      "names.json",
-     "sub_004B6C70_OpenNpcMenu",
+     "NPCMENU_OpenMainPanel",
      0,
      "func"
     ],
@@ -50369,7 +50369,7 @@
      486,
      "0x004B6C70",
      "names.json",
-     "sub_004B6C70_OpenNpcMenu",
+     "NPCMENU_OpenMainPanel",
      0,
      "func"
     ],
@@ -50385,7 +50385,7 @@
      525,
      "0x004B6C70",
      "names.json",
-     "sub_004B6C70_OpenNpcMenu",
+     "NPCMENU_OpenMainPanel",
      0,
      "func"
     ],
@@ -50393,7 +50393,7 @@
      564,
      "0x004B6C70",
      "names.json",
-     "sub_004B6C70_OpenNpcMenu",
+     "NPCMENU_OpenMainPanel",
      0,
      "func"
     ],
@@ -50409,7 +50409,7 @@
      603,
      "0x004B6C70",
      "names.json",
-     "sub_004B6C70_OpenNpcMenu",
+     "NPCMENU_OpenMainPanel",
      0,
      "func"
     ],
@@ -50417,7 +50417,7 @@
      642,
      "0x004B6C70",
      "names.json",
-     "sub_004B6C70_OpenNpcMenu",
+     "NPCMENU_OpenMainPanel",
      0,
      "func"
     ],
@@ -50433,7 +50433,7 @@
      681,
      "0x004B6C70",
      "names.json",
-     "sub_004B6C70_OpenNpcMenu",
+     "NPCMENU_OpenMainPanel",
      0,
      "func"
     ],
@@ -50449,7 +50449,7 @@
      720,
      "0x004B6C70",
      "names.json",
-     "sub_004B6C70_OpenNpcMenu",
+     "NPCMENU_OpenMainPanel",
      0,
      "func"
     ],
@@ -50465,7 +50465,7 @@
      759,
      "0x004B6C70",
      "names.json",
-     "sub_004B6C70_OpenNpcMenu",
+     "NPCMENU_OpenMainPanel",
      0,
      "func"
     ],
@@ -50481,7 +50481,7 @@
      798,
      "0x004B6C70",
      "names.json",
-     "sub_004B6C70_OpenNpcMenu",
+     "NPCMENU_OpenMainPanel",
      0,
      "func"
     ],
@@ -50489,7 +50489,7 @@
      837,
      "0x004B6C70",
      "names.json",
-     "sub_004B6C70_OpenNpcMenu",
+     "NPCMENU_OpenMainPanel",
      0,
      "func"
     ],
@@ -50521,7 +50521,7 @@
      954,
      "0x004B6C70",
      "names.json",
-     "sub_004B6C70_OpenNpcMenu",
+     "NPCMENU_OpenMainPanel",
      0,
      "func"
     ],
@@ -50545,7 +50545,7 @@
      993,
      "0x004B6C70",
      "names.json",
-     "sub_004B6C70_OpenNpcMenu",
+     "NPCMENU_OpenMainPanel",
      0,
      "func"
     ],
@@ -50561,7 +50561,7 @@
      1032,
      "0x004B6C70",
      "names.json",
-     "sub_004B6C70_OpenNpcMenu",
+     "NPCMENU_OpenMainPanel",
      0,
      "func"
     ],
@@ -50585,7 +50585,7 @@
      1071,
      "0x004B6C70",
      "names.json",
-     "sub_004B6C70_OpenNpcMenu",
+     "NPCMENU_OpenMainPanel",
      0,
      "func"
     ],
@@ -50601,7 +50601,7 @@
      1110,
      "0x004B6C70",
      "names.json",
-     "sub_004B6C70_OpenNpcMenu",
+     "NPCMENU_OpenMainPanel",
      0,
      "func"
     ],
@@ -50609,7 +50609,7 @@
      1149,
      "0x004B6C70",
      "names.json",
-     "sub_004B6C70_OpenNpcMenu",
+     "NPCMENU_OpenMainPanel",
      0,
      "func"
     ],
@@ -50617,7 +50617,7 @@
      1188,
      "0x004B6C70",
      "names.json",
-     "sub_004B6C70_OpenNpcMenu",
+     "NPCMENU_OpenMainPanel",
      0,
      "func"
     ],
@@ -50633,7 +50633,7 @@
      1227,
      "0x004B6C70",
      "names.json",
-     "sub_004B6C70_OpenNpcMenu",
+     "NPCMENU_OpenMainPanel",
      0,
      "func"
     ],
@@ -50641,7 +50641,7 @@
      1266,
      "0x004B6C70",
      "names.json",
-     "sub_004B6C70_OpenNpcMenu",
+     "NPCMENU_OpenMainPanel",
      0,
      "func"
     ],
@@ -50649,7 +50649,7 @@
      1305,
      "0x004B6C70",
      "names.json",
-     "sub_004B6C70_OpenNpcMenu",
+     "NPCMENU_OpenMainPanel",
      0,
      "func"
     ],
@@ -50657,7 +50657,7 @@
      1344,
      "0x004B6C70",
      "names.json",
-     "sub_004B6C70_OpenNpcMenu",
+     "NPCMENU_OpenMainPanel",
      0,
      "func"
     ],
@@ -50665,7 +50665,7 @@
      1383,
      "0x004B6C70",
      "names.json",
-     "sub_004B6C70_OpenNpcMenu",
+     "NPCMENU_OpenMainPanel",
      0,
      "func"
     ],
@@ -50673,7 +50673,7 @@
      1422,
      "0x004B6C70",
      "names.json",
-     "sub_004B6C70_OpenNpcMenu",
+     "NPCMENU_OpenMainPanel",
      0,
      "func"
     ],
@@ -50681,7 +50681,7 @@
      1461,
      "0x004B6C70",
      "names.json",
-     "sub_004B6C70_OpenNpcMenu",
+     "NPCMENU_OpenMainPanel",
      0,
      "func"
     ],
@@ -50689,7 +50689,7 @@
      1500,
      "0x004B6C70",
      "names.json",
-     "sub_004B6C70_OpenNpcMenu",
+     "NPCMENU_OpenMainPanel",
      0,
      "func"
     ],
@@ -50705,7 +50705,7 @@
      1539,
      "0x004B6C70",
      "names.json",
-     "sub_004B6C70_OpenNpcMenu",
+     "NPCMENU_OpenMainPanel",
      0,
      "func"
     ],
@@ -50721,7 +50721,7 @@
      1578,
      "0x004B6C70",
      "names.json",
-     "sub_004B6C70_OpenNpcMenu",
+     "NPCMENU_OpenMainPanel",
      0,
      "func"
     ],
@@ -50737,7 +50737,7 @@
      1617,
      "0x004B6C70",
      "names.json",
-     "sub_004B6C70_OpenNpcMenu",
+     "NPCMENU_OpenMainPanel",
      0,
      "func"
     ],
@@ -50761,7 +50761,7 @@
      1656,
      "0x004B6C70",
      "names.json",
-     "sub_004B6C70_OpenNpcMenu",
+     "NPCMENU_OpenMainPanel",
      0,
      "func"
     ],
@@ -50777,7 +50777,7 @@
      1695,
      "0x004B6C70",
      "names.json",
-     "sub_004B6C70_OpenNpcMenu",
+     "NPCMENU_OpenMainPanel",
      0,
      "func"
     ],
@@ -50785,7 +50785,7 @@
      1734,
      "0x004B6C70",
      "names.json",
-     "sub_004B6C70_OpenNpcMenu",
+     "NPCMENU_OpenMainPanel",
      0,
      "func"
     ],
@@ -50793,7 +50793,7 @@
      1773,
      "0x004B6C70",
      "names.json",
-     "sub_004B6C70_OpenNpcMenu",
+     "NPCMENU_OpenMainPanel",
      0,
      "func"
     ],
@@ -50801,7 +50801,7 @@
      1812,
      "0x004B6C70",
      "names.json",
-     "sub_004B6C70_OpenNpcMenu",
+     "NPCMENU_OpenMainPanel",
      0,
      "func"
     ],
@@ -50809,7 +50809,7 @@
      1851,
      "0x004B6C70",
      "names.json",
-     "sub_004B6C70_OpenNpcMenu",
+     "NPCMENU_OpenMainPanel",
      0,
      "func"
     ]
@@ -52206,7 +52206,7 @@
      96,
      "0x004B6DA0",
      "names.json",
-     "sub_004B6DA0_InitHandler",
+     "NPCMENU_InitNpcIndex",
      0,
      "func"
     ],
@@ -55028,7 +55028,7 @@
      88,
      "0x004F3EB0",
      "names.json",
-     "sub_004F3EB0_CheckTargetRoom",
+     "SKILLSMON_CheckTargetRoom2",
      0,
      "func"
     ],

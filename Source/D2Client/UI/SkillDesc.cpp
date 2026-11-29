@@ -820,7 +820,7 @@ int __fastcall SKILLDESC_MissileAtTargetUnit(D2UnitStrc* pUnit, int nSkillId, in
             GFXUTIL_SetMotionVectorB(pMissile, 0, 0, -0x28, 1);
         }
 
-        sub_00472C50_StartLightning(0);
+        GFX_StartLightning(0);
         const short nOverlay = pSkillsTxtRecord->wPrgOverlay;
         if (nOverlay > 0)
         {
@@ -866,7 +866,7 @@ int __cdecl SKILLDESC_IsOutsideDayCycle()
 // 0x004E42E0
 void __fastcall SKILLDESC_UpdateEnvironSounds(unsigned int dwTick)
 {
-    if (!sub_004DF870_IsSoundSystemInit())
+    if (!SOUNDINST_IsSoundSystemInit2())
         return;
     const int nLevelId = UNITMODE_GetPlayerLevelId();
     if (!nLevelId)

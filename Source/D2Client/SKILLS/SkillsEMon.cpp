@@ -178,7 +178,7 @@ static int __stdcall SKILLSEMON_CreateMissileRequest(D2UnitStrc* pUnit, int nMis
 }
 
 // 0x004F0650
-int __fastcall sub_004F0650_CltSkillMissileFan(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
+int __fastcall SKILLSEMON_CltMissileFan(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
 {
     D2SkillsTxt* pSkillsTxtRecord = SKILLS_GetSkillsTxtRecordInline(nSkillId);
     if (!pSkillsTxtRecord)
