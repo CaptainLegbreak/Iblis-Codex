@@ -18,7 +18,7 @@ extern D2LangByteRangeStrc* gpLeadByteRanges; // 0x00882B28
 int __cdecl BNSEND_SendCrashDump(); // 0x0051BCF0
 int __cdecl UNISYS_CompareKey(const void* pLeft, const void* pRight); // 0x00527AE0
 int __fastcall BNSEND_SendPacket(unsigned char nId, const void* pData, unsigned int nSize); // 0x0051C5C0
-int __fastcall sub_0051E370_SetText(const char* szText, int nLength); // 0x0051E370
+int __fastcall BNDOWNLOAD_SetDownloadText(const void* pSource, unsigned int nSize); // 0x0051E370
 void __fastcall BNDOWNLOAD_RequestDownload(int nType, int nSubType, unsigned int nArg1, unsigned int nArg2, const D2FileTimeStrc* pFileTime, const char* szFile, const char* szLink); // 0x0051F910
 int __fastcall BNMESSQUEUE_SetState(int nState); // 0x00520520
 int __fastcall BNMESSQUEUE_SetStateArg(void* pArg); // 0x00520550

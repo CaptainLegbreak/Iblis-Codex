@@ -35458,7 +35458,7 @@
     {
      "va": "0x0051A480",
      "length": 1,
-     "name": "?sub_0051A480_DebugLog@@YAXPBDZZ"
+     "name": "?BNCLIENT_DebugLog@@YAXPBDZZ"
     },
     {
      "va": "0x0051A550",
@@ -35468,7 +35468,7 @@
     {
      "va": "0x0051BEC0",
      "length": 5,
-     "name": "?sub_0051BEC0_IsExpansion@@YAHXZ"
+     "name": "?BNCLIENT_IsExpansion@@YAHXZ"
     }
    ]
   },
@@ -35479,7 +35479,7 @@
     {
      "va": "0x00518DE0",
      "length": 115,
-     "name": "?sub_00518DE0_Crc32@@YAIPBXI@Z"
+     "name": "?CACHE_Crc32@@YAIPBXI@Z"
     },
     {
      "va": "0x00518E60",
@@ -35493,12 +35493,12 @@
     {
      "va": "0x00518F30",
      "length": 100,
-     "name": "?sub_00518F30_GetCacheFileTime@@YAPA_KI@Z"
+     "name": "?CACHE_GetCacheFileTime@@YAPA_KI@Z"
     },
     {
      "va": "0x00518FA0",
      "length": 91,
-     "name": "?sub_00518FA0_HashString@@YGIIPBD@Z"
+     "name": "?CACHE_HashString@@YGIIPBD@Z"
     },
     {
      "va": "0x00519110",
@@ -36225,7 +36225,7 @@
     {
      "va": "0x0051D2F0",
      "length": 57,
-     "name": "sub_0051D2F0_CalcChunkSize"
+     "name": "CalcChunkSize"
     },
     {
      "va": "0x0051D330",
@@ -36259,7 +36259,7 @@
     {
      "va": "0x0051D5D0",
      "length": 154,
-     "name": "?sub_0051D5D0_ReallocData@D2StormArray408Strc@@QAEXI@Z"
+     "name": "?ReallocData@D2StormArray408Strc@@QAEXI@Z"
     },
     {
      "va": "0x0051D670",

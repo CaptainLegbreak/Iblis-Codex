@@ -2373,10 +2373,10 @@ inline void D2StormArray408Strc::ReserveInline(unsigned int nCount, int bRound)
     {
         if (bRound)
         {
-            unsigned int nChunk = m_chunk ? m_chunk : sub_0051D2F0_CalcChunkSize(nCount);
+            unsigned int nChunk = m_chunk ? m_chunk : CalcChunkSize(nCount);
             nCount = RoundUpInline(nCount, nChunk);
         }
-        sub_0051D5D0_ReallocData(nCount);
+        ReallocData(nCount);
     }
 }
 

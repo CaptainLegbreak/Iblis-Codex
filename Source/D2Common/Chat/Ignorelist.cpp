@@ -540,9 +540,9 @@ struct D2StormArray408Strc
     unsigned int m_chunk;
 
     D2StormArray408Strc* sub_0051D2C0_InitBase();
-    unsigned int sub_0051D2F0_CalcChunkSize(unsigned int nCount);
+    unsigned int CalcChunkSize(unsigned int nCount);
     void sub_0051D570_FreeData();
-    void sub_0051D5D0_ReallocData(unsigned int nCount);
+    void ReallocData(unsigned int nCount);
     void sub_0051D670_FreeData();
     D2StormArray408Strc* sub_0051D690_Init();
     D2StormArray408Strc* sub_006100A0_Init();
@@ -1952,10 +1952,10 @@ inline void D2StormArray408Strc::ReserveInline(unsigned int nCount, int bRound)
     {
         if (bRound)
         {
-            unsigned int nChunk = m_chunk ? m_chunk : sub_0051D2F0_CalcChunkSize(nCount);
+            unsigned int nChunk = m_chunk ? m_chunk : CalcChunkSize(nCount);
             nCount = RoundUpInline(nCount, nChunk);
         }
-        sub_0051D5D0_ReallocData(nCount);
+        ReallocData(nCount);
     }
 }
 

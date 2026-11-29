@@ -150,7 +150,7 @@ extern "C" char* __cdecl strrchr(const char* szString, int nChar); // 0x00682990
 extern "C" int __cdecl _stricmp(const char* szString1, const char* szString2); // 0x006841E9
 
 
-void __cdecl sub_0051A480_DebugLog(const char* szFormat, ...); // 0x0051A480
+void __cdecl BNCLIENT_DebugLog(const char* szFormat, ...); // 0x0051A480
 
 unsigned int __stdcall SStrLen(const char* szString); // 0x00413750
 
@@ -522,7 +522,7 @@ unsigned int __fastcall BNDOWNLOAD_GetKeyBit(const unsigned int* pKey, unsigned 
 void __fastcall BNDOWNLOAD_SetKeyBit(unsigned int* pKey, unsigned int nIndex, unsigned char nValue); // 0x005225A0
 
 extern unsigned int* gpCacheCryptTable; // 0x00881888
-unsigned int __stdcall sub_00518FA0_HashString(unsigned int nHashType, const char* szString); // 0x00518FA0
+unsigned int __stdcall CACHE_HashString(unsigned int nHashType, const char* szString); // 0x00518FA0
 
 
 // 0x00518BA0
@@ -573,7 +573,7 @@ void __cdecl BNDOWNLOAD_LogPrintf(const char* szFormat, ...)
 }
 
 // 0x00519000
-void __cdecl sub_00519000_InitCryptTable()
+void __cdecl CACHE_InitCryptTable()
 {
     unsigned int* pTable = gpCacheCryptTable;
     if (!pTable)
@@ -967,7 +967,7 @@ static int __stdcall BNDOWNLOAD_RecvToBuffer(unsigned int nSocket, const char* s
         {
             SMemFree(*ppBuffer, gszBnDownloadFile, 0x38F, 0);
             *ppBuffer = 0;
-            sub_0051A480_DebugLog("<ERROR: Failed to recv file  %s in DOWNLOADTOANY, filebytes = %ld, currpos = %ld, bytes = %d", szFile, nSize, nRead, nResult);
+            BNCLIENT_DebugLog("<ERROR: Failed to recv file  %s in DOWNLOADTOANY, filebytes = %ld, currpos = %ld, bytes = %d", szFile, nSize, nRead, nResult);
             return 0;
         }
 
@@ -1231,7 +1231,7 @@ unsigned int __stdcall BNDOWNLOAD_DownloadThread(void* pArg)
         {
             if (gbStopDownload || pRecord->nType != 0x80000002)
             {
-                sub_0051A480_DebugLog("Canceled download.");
+                BNCLIENT_DebugLog("Canceled download.");
                 break;
             }
 
@@ -1243,7 +1243,7 @@ unsigned int __stdcall BNDOWNLOAD_DownloadThread(void* pArg)
                 goto next;
             }
 
-            sub_0051A480_DebugLog("WARNING: Failed to connect to download port. Retrying...");
+            BNCLIENT_DebugLog("WARNING: Failed to connect to download port. Retrying...");
             Sleep(1000);
             if (szHost[0])
             {
@@ -1268,14 +1268,14 @@ unsigned int __stdcall BNDOWNLOAD_DownloadThread(void* pArg)
         nCommand = 2;
         if (send(nSocket, &nCommand, 1, 0) != 1)
         {
-            sub_0051A480_DebugLog("ERROR: Failed send to BNET for download.");
+            BNCLIENT_DebugLog("ERROR: Failed send to BNET for download.");
             break;
         }
 
         tRecord = *pRecord;
         if (send(nSocket, (const char*)&tRecord, pRecord->nSize, 0) != pRecord->nSize)
         {
-            sub_0051A480_DebugLog("ERROR: Failed send to BNET for download.");
+            BNCLIENT_DebugLog("ERROR: Failed send to BNET for download.");
             break;
         }
 
@@ -1285,7 +1285,7 @@ unsigned int __stdcall BNDOWNLOAD_DownloadThread(void* pArg)
             const int nResult = recv(nSocket, (char*)&nSize + nRead, 4 - nRead, 0);
             if (nResult == -1 || nResult <= 0)
             {
-                sub_0051A480_DebugLog("ERROR: Failed send to BNET for download.");
+                BNCLIENT_DebugLog("ERROR: Failed send to BNET for download.");
                 goto done;
             }
             nRead += nResult;
@@ -1298,13 +1298,13 @@ unsigned int __stdcall BNDOWNLOAD_DownloadThread(void* pArg)
 
         if (!BNDOWNLOAD_RecvAll(nSocket, (char*)pReply + 4, nSize - 4))
         {
-            sub_0051A480_DebugLog("ERROR: Failed recv from BNET for download.");
+            BNCLIENT_DebugLog("ERROR: Failed recv from BNET for download.");
             break;
         }
 
         if (gbStopDownload)
         {
-            sub_0051A480_DebugLog("Canceled download(2).");
+            BNCLIENT_DebugLog("Canceled download(2).");
             break;
         }
 
@@ -1322,7 +1322,7 @@ unsigned int __stdcall BNDOWNLOAD_DownloadThread(void* pArg)
 
             if (gbStopDownload)
             {
-                sub_0051A480_DebugLog("Canceled download(3).");
+                BNCLIENT_DebugLog("Canceled download(3).");
                 break;
             }
         }
@@ -1333,14 +1333,14 @@ unsigned int __stdcall BNDOWNLOAD_DownloadThread(void* pArg)
             {
                 if (gbStopDownload)
                 {
-                    sub_0051A480_DebugLog("ERROR: Cancelled download.");
+                    BNCLIENT_DebugLog("ERROR: Cancelled download.");
                     break;
                 }
 
                 FOG_SOCKET_CloseSocket(nSocket);
                 SMemFree(pReply, gszBnDownloadFile, 817, 0);
                 pReply = 0;
-                sub_0051A480_DebugLog("WARNING: Failed to save to disk.");
+                BNCLIENT_DebugLog("WARNING: Failed to save to disk.");
                 goto next;
             }
         }
@@ -1350,14 +1350,14 @@ unsigned int __stdcall BNDOWNLOAD_DownloadThread(void* pArg)
             {
                 if (gbStopDownload)
                 {
-                    sub_0051A480_DebugLog("ERROR: Cancelled download(2).");
+                    BNCLIENT_DebugLog("ERROR: Cancelled download(2).");
                     break;
                 }
 
                 FOG_SOCKET_CloseSocket(nSocket);
                 SMemFree(pReply, gszBnDownloadFile, 844, 0);
                 pReply = 0;
-                sub_0051A480_DebugLog("ERROR: Failed to copy file.");
+                BNCLIENT_DebugLog("ERROR: Failed to copy file.");
                 goto next;
             }
         }
@@ -1368,7 +1368,7 @@ unsigned int __stdcall BNDOWNLOAD_DownloadThread(void* pArg)
 next:
         if (bRetryFailed)
         {
-            sub_0051A480_DebugLog("ERROR: Failed recv from BNET for download.");
+            BNCLIENT_DebugLog("ERROR: Failed recv from BNET for download.");
             break;
         }
 
@@ -1529,7 +1529,7 @@ void __fastcall BNDOWNLOAD_HandleDownloadEvent(int nType, int nSubType, unsigned
         break;
     }
     case 0x80000001:
-        sub_0051A480_DebugLog("Processing Version file");
+        BNCLIENT_DebugLog("Processing Version file");
         strcpy(gszDownloadArchive, szText1);
         break;
     case 0x80000005:
@@ -1544,7 +1544,7 @@ void __fastcall BNDOWNLOAD_HandleDownloadEvent(int nType, int nSubType, unsigned
         void* hFile = 0;
         void* hDll = 0;
         char szDll[0x104] = { 0 };
-        sub_0051A480_DebugLog("Processing ExtraWork file");
+        BNCLIENT_DebugLog("Processing ExtraWork file");
         if (!SFileOpenArchive(szText1, 0, 0, &hArchive))
             break;
 
@@ -1552,11 +1552,11 @@ void __fastcall BNDOWNLOAD_HandleDownloadEvent(int nType, int nSubType, unsigned
         SFileAuthenticateArchive(hArchive, &nAuth);
         if (nAuth && nAuth < 5)
         {
-            sub_0051A480_DebugLog("<ERROR: Failed ExtraWork archive authentication!>");
+            BNCLIENT_DebugLog("<ERROR: Failed ExtraWork archive authentication!>");
         }
         else if (!BNDOWNLOAD_ExtractArchiveDll(hArchive, szDll, szText1))
         {
-            sub_0051A480_DebugLog("<ERROR: Failed to extract ExtraWork DLL!>");
+            BNCLIENT_DebugLog("<ERROR: Failed to extract ExtraWork DLL!>");
         }
         else
         {
@@ -1565,15 +1565,15 @@ void __fastcall BNDOWNLOAD_HandleDownloadEvent(int nType, int nSubType, unsigned
             unsigned char nLocale;
             int nRead;
             if (!hDll)
-                sub_0051A480_DebugLog("<ERROR: Failed to load ExtraWork DLL!>");
+                BNCLIENT_DebugLog("<ERROR: Failed to load ExtraWork DLL!>");
             else if (!(pfnExtraWork = (D2ExtraWorkFn)GetProcAddress(hDll, "ExtraWork")))
-                sub_0051A480_DebugLog("<ERROR: Failed to get address of ExtraWork function!>");
+                BNCLIENT_DebugLog("<ERROR: Failed to get address of ExtraWork function!>");
             else if (!SFileOpenFile("data\\local\\use", &hFile))
-                sub_0051A480_DebugLog("<ERROR: Failed to open game locale file!>");
+                BNCLIENT_DebugLog("<ERROR: Failed to open game locale file!>");
             else if (!SFileReadFile(hFile, &nLocale, 1, &nRead, 0))
-                sub_0051A480_DebugLog("<ERROR: Failed to read game locale file!>");
+                BNCLIENT_DebugLog("<ERROR: Failed to read game locale file!>");
             else if (nRead != 1)
-                sub_0051A480_DebugLog("<ERROR: Failed to read game locale file!>");
+                BNCLIENT_DebugLog("<ERROR: Failed to read game locale file!>");
             else
             {
                 SFileCloseFile(hFile);
@@ -1585,7 +1585,7 @@ void __fastcall BNDOWNLOAD_HandleDownloadEvent(int nType, int nSubType, unsigned
                 if (pfnExtraWork(&packet))
                     BNSEND_SendPacket(0x4B, &packet, packet.wSize + 4);
                 else
-                    sub_0051A480_DebugLog("<ERROR: ExtraWork DLL indicated failure!>");
+                    BNCLIENT_DebugLog("<ERROR: ExtraWork DLL indicated failure!>");
             }
         }
         if (hDll)
@@ -1601,7 +1601,7 @@ void __fastcall BNDOWNLOAD_HandleDownloadEvent(int nType, int nSubType, unsigned
     }
     case 0x80000004:
     {
-        sub_0051A480_DebugLog("Processing Bnserver.ini file");
+        BNCLIENT_DebugLog("Processing Bnserver.ini file");
         unsigned int nLength = SStrLen((const char*)pData);
         char* szText = (char*)SMemAlloc(nLength + 1, gszBnDownloadFile, 0x23F, 0);
         SStrCopy(szText, (const char*)pData, nLength + 1);
@@ -2241,7 +2241,7 @@ int __fastcall BNDOWNLOAD_HandleAuthCheck(const unsigned char* pData, unsigned i
 {
     if (!BNAUTH_IsValidAuthCheck(pData, nSize))
     {
-        sub_0051A480_DebugLog("INVALID: AuthCheck");
+        BNCLIENT_DebugLog("INVALID: AuthCheck");
         return 0;
     }
 
@@ -2277,40 +2277,40 @@ int __fastcall BNDOWNLOAD_HandleAuthCheck(const unsigned char* pData, unsigned i
         tFileTime.dwHighDateTime = 0;
         BNDOWNLOAD_RequestDownload(0x80000002, 2, 0, 0, &tFileTime, szPatches, 0);
         gnGlobal_008823EC = 0;
-        sub_0051A480_DebugLog("Downloading Upgrade");
+        BNCLIENT_DebugLog("Downloading Upgrade");
         break;
     }
     case 0:
         gnReplyReady = 1;
         gnGlobal_008823EC = 1;
-        sub_0051A480_DebugLog("User has latest version and a valid cdkey");
+        BNCLIENT_DebugLog("User has latest version and a valid cdkey");
         break;
     case 0x101:
         BNMESSQUEUE_SetError(1);
         gnGlobal_008823EC = 0;
-        sub_0051A480_DebugLog("User has unknown version");
+        BNCLIENT_DebugLog("User has unknown version");
         break;
     case 0x102:
         BNMESSQUEUE_SetError(1);
         gnGlobal_008823EC = 0;
-        sub_0051A480_DebugLog("User must revert to an older version");
+        BNCLIENT_DebugLog("User must revert to an older version");
         break;
     case 0x200:
     {
         BNMESSQUEUE_SetState(((nResult >> 4) & 0xF) ? 7 : 3);
-        sub_0051A480_DebugLog("User has an invalid cdkey (%ld)", (nResult >> 4) & 0xF);
+        BNCLIENT_DebugLog("User has an invalid cdkey (%ld)", (nResult >> 4) & 0xF);
         break;
     }
     case 0x203:
     {
         BNMESSQUEUE_SetState(((nResult >> 4) & 0xF) ? 9 : 5);
-        sub_0051A480_DebugLog("CD Key is for another product (%ld)", (nResult >> 4) & 0xF);
+        BNCLIENT_DebugLog("CD Key is for another product (%ld)", (nResult >> 4) & 0xF);
         break;
     }
     case 0x202:
     {
         BNMESSQUEUE_SetState(((nResult >> 4) & 0xF) ? 8 : 4);
-        sub_0051A480_DebugLog("CD Key is disabled (%ld)", (nResult >> 4) & 0xF);
+        BNCLIENT_DebugLog("CD Key is disabled (%ld)", (nResult >> 4) & 0xF);
         break;
     }
     case 0x201:
@@ -2318,7 +2318,7 @@ int __fastcall BNDOWNLOAD_HandleAuthCheck(const unsigned char* pData, unsigned i
         BNMESSQUEUE_SetState(((nResult >> 4) & 0xF) ? 10 : 6);
         SStrCopy(gszReplyText, szInfo, 0x100);
         BNMESSQUEUE_SetStateArg(gszReplyText);
-        sub_0051A480_DebugLog("CD Key is in use by %s (%ld)", gszReplyText, (nResult >> 4) & 0xF);
+        BNCLIENT_DebugLog("CD Key is in use by %s (%ld)", gszReplyText, (nResult >> 4) & 0xF);
         break;
     }
     }
@@ -2330,46 +2330,46 @@ int __fastcall BNDOWNLOAD_HandleAuthAccountCreate(const void* pData, unsigned in
 {
     if (nSize < 4)
     {
-        sub_0051A480_DebugLog("INVALID: AuthAccountCreate");
+        BNCLIENT_DebugLog("INVALID: AuthAccountCreate");
         return 0;
     }
     switch (*(const int*)pData)
     {
     case 0:
         gnCreateAccountResult = 0;
-        sub_0051A480_DebugLog("Account created");
+        BNCLIENT_DebugLog("Account created");
         break;
     case 4:
         gnCreateAccountResult = 4;
-        sub_0051A480_DebugLog("Create failed: Name is in use");
+        BNCLIENT_DebugLog("Create failed: Name is in use");
         break;
     case 7:
         gnCreateAccountResult = 1;
-        sub_0051A480_DebugLog("Create failed: Name blank");
+        BNCLIENT_DebugLog("Create failed: Name blank");
         break;
     case 8:
         gnCreateAccountResult = 2;
-        sub_0051A480_DebugLog("Create failed: Name contains bad characters");
+        BNCLIENT_DebugLog("Create failed: Name contains bad characters");
         break;
     case 9:
         gnCreateAccountResult = 3;
-        sub_0051A480_DebugLog("Create failed: Name contains bad words");
+        BNCLIENT_DebugLog("Create failed: Name contains bad words");
         break;
     case 10:
         gnCreateAccountResult = 6;
-        sub_0051A480_DebugLog("Create failed: Name doesn't have alpha characters");
+        BNCLIENT_DebugLog("Create failed: Name doesn't have alpha characters");
         break;
     case 11:
         gnCreateAccountResult = 7;
-        sub_0051A480_DebugLog("Create failed: Name contains adjacent punctuation");
+        BNCLIENT_DebugLog("Create failed: Name contains adjacent punctuation");
         break;
     case 12:
         gnCreateAccountResult = 8;
-        sub_0051A480_DebugLog("Create failed: Name contains too much punctuation");
+        BNCLIENT_DebugLog("Create failed: Name contains too much punctuation");
         break;
     default:
         gnCreateAccountResult = 4;
-        sub_0051A480_DebugLog("Create failed: unknown result");
+        BNCLIENT_DebugLog("Create failed: unknown result");
         break;
     }
     gdwGlobal_008823F0 = 1;
@@ -2381,22 +2381,22 @@ int __fastcall BNDOWNLOAD_HandleAuthAccountLogon(const void* pData, unsigned int
 {
     if (nSize < 0x44)
     {
-        sub_0051A480_DebugLog("INVALID: AuthAccountLogon");
+        BNCLIENT_DebugLog("INVALID: AuthAccountLogon");
         return 0;
     }
 
     switch (*(const int*)pData)
     {
     case 0:
-        sub_0051A480_DebugLog("Logon requires proof");
+        BNCLIENT_DebugLog("Logon requires proof");
         return BNSEND_SendAccountLogonProof((const unsigned char*)pData + 4, (const unsigned char*)pData + 0x24);
     case 1:
-        sub_0051A480_DebugLog("Logon failed: Account unknown");
+        BNCLIENT_DebugLog("Logon failed: Account unknown");
         BNMESSQUEUE_SetError(0x0D);
         gnLastStatus = 1;
         return 1;
     case 5:
-        sub_0051A480_DebugLog("Logon requires upgrade");
+        BNCLIENT_DebugLog("Logon requires upgrade");
         if (!BNDOWNLOAD_SendAccountUpgrade(1))
         {
             BNMESSQUEUE_SetError(0x12);
@@ -2404,7 +2404,7 @@ int __fastcall BNDOWNLOAD_HandleAuthAccountLogon(const void* pData, unsigned int
         }
         return 1;
     default:
-        sub_0051A480_DebugLog("Logon failed: Unknown result");
+        BNCLIENT_DebugLog("Logon failed: Unknown result");
         BNMESSQUEUE_SetError(0x12);
         return 0;
     }
@@ -2415,7 +2415,7 @@ int __fastcall BNDOWNLOAD_HandleAuthAccountLogonProof(const void* pData, unsigne
 {
     if (nSize < 0x18)
     {
-        sub_0051A480_DebugLog("INVALID: AuthAccountLogonProof");
+        BNCLIENT_DebugLog("INVALID: AuthAccountLogonProof");
         return 0;
     }
     switch (*(const int*)pData)
@@ -2423,20 +2423,20 @@ int __fastcall BNDOWNLOAD_HandleAuthAccountLogonProof(const void* pData, unsigne
     case 0:
         if (BNSEND_CheckServerProof((const unsigned char*)pData + 4))
         {
-            sub_0051A480_DebugLog("Logon Proof success");
+            BNCLIENT_DebugLog("Logon Proof success");
             gnLastStatus = 0;
             return 1;
         }
-        sub_0051A480_DebugLog("Logon Proof failed: Server didn't know our password but told us it did!");
+        BNCLIENT_DebugLog("Logon Proof failed: Server didn't know our password but told us it did!");
         BNMESSQUEUE_SetError(0x12);
         return 0;
     case 2:
-        sub_0051A480_DebugLog("Logon Proof failed: Invalid password");
+        BNCLIENT_DebugLog("Logon Proof failed: Invalid password");
         BNMESSQUEUE_SetError(0x0E);
         gnLastStatus = 2;
         return 1;
     default:
-        sub_0051A480_DebugLog("Logon Proof failed: Unknown result");
+        BNCLIENT_DebugLog("Logon Proof failed: Unknown result");
         BNMESSQUEUE_SetError(0x12);
         return 0;
     }
@@ -2447,23 +2447,23 @@ int __fastcall BNDOWNLOAD_HandleAuthAccountChange(const void* pData, unsigned in
 {
     if (nSize < 0x44)
     {
-        sub_0051A480_DebugLog("INVALID: AuthAccountChange");
+        BNCLIENT_DebugLog("INVALID: AuthAccountChange");
         return 0;
     }
     switch (*(const int*)pData)
     {
     case 0:
-        sub_0051A480_DebugLog("Change requires proof");
+        BNCLIENT_DebugLog("Change requires proof");
         return BNSEND_SendAccountChangeProof((const unsigned char*)pData + 4, (const unsigned char*)pData + 0x24);
     case 1:
-        sub_0051A480_DebugLog("Change failed: Account unknown");
+        BNCLIENT_DebugLog("Change failed: Account unknown");
         BNMESSQUEUE_SetError(0x0D);
         return 1;
     case 5:
-        sub_0051A480_DebugLog("Change requires upgrade");
+        BNCLIENT_DebugLog("Change requires upgrade");
         return BNDOWNLOAD_SendAccountUpgrade(0);
     default:
-        sub_0051A480_DebugLog("Change failed: Unknown result");
+        BNCLIENT_DebugLog("Change failed: Unknown result");
         BNMESSQUEUE_SetError(0x12);
         return 0;
     }
@@ -2474,7 +2474,7 @@ int __fastcall BNDOWNLOAD_HandleAuthAccountChangeProof(const void* pData, unsign
 {
     if (nSize < 0x18)
     {
-        sub_0051A480_DebugLog("INVALID: AuthAccountChangeProof");
+        BNCLIENT_DebugLog("INVALID: AuthAccountChangeProof");
         return 0;
     }
     const int nResult = *(const int*)pData;
@@ -2484,20 +2484,20 @@ int __fastcall BNDOWNLOAD_HandleAuthAccountChangeProof(const void* pData, unsign
     case 0:
         if (BNSEND_CheckServerProof((const unsigned char*)pData + 4))
         {
-            sub_0051A480_DebugLog("Change Proof success");
+            BNCLIENT_DebugLog("Change Proof success");
             gdwGlobal_008823FC = 1;
             return 1;
         }
-        sub_0051A480_DebugLog("Change Proof failed: Server didn't know our password but told us it did!");
+        BNCLIENT_DebugLog("Change Proof failed: Server didn't know our password but told us it did!");
         BNMESSQUEUE_SetError(0x12);
         return 0;
     case 2:
-        sub_0051A480_DebugLog("Change Proof failed: Invalid password");
+        BNCLIENT_DebugLog("Change Proof failed: Invalid password");
         gdwGlobal_008823FC = 1;
         BNMESSQUEUE_SetError(0x0E);
         return 1;
     default:
-        sub_0051A480_DebugLog("Change Proof failed: Unknown result");
+        BNCLIENT_DebugLog("Change Proof failed: Unknown result");
         BNMESSQUEUE_SetError(0x12);
         return 0;
     }
@@ -2508,18 +2508,18 @@ int __fastcall BNDOWNLOAD_HandleAuthAccountUpgrade(const void* pData, unsigned i
 {
     if (nSize < 8)
     {
-        sub_0051A480_DebugLog("INVALID: AuthAccountUpgrade");
+        BNCLIENT_DebugLog("INVALID: AuthAccountUpgrade");
         return 0;
     }
     const D2BnTokenReplyStrc* pReply = (const D2BnTokenReplyStrc*)pData;
     const unsigned int nToken = pReply->nToken;
     if (pReply->nResult)
     {
-        sub_0051A480_DebugLog("Upgrade Failed: Unknown result");
+        BNCLIENT_DebugLog("Upgrade Failed: Unknown result");
         BNMESSQUEUE_SetError(0x12);
         return 0;
     }
-    sub_0051A480_DebugLog("Upgrade requires proof");
+    BNCLIENT_DebugLog("Upgrade requires proof");
     BNSEND_SendAccountUpgradeProof(nToken);
     return 1;
 }
@@ -2529,7 +2529,7 @@ int __fastcall BNDOWNLOAD_HandleAuthAccountUpgradeProof(const void* pData, unsig
 {
     if (nSize < 4)
     {
-        sub_0051A480_DebugLog("INVALID: AuthAccountUpgradeProof");
+        BNCLIENT_DebugLog("INVALID: AuthAccountUpgradeProof");
         return 0;
     }
     switch (*(const int*)pData)
@@ -2537,10 +2537,10 @@ int __fastcall BNDOWNLOAD_HandleAuthAccountUpgradeProof(const void* pData, unsig
     case 0:
         if (GAME_GetLoginRetryCount())
         {
-            sub_0051A480_DebugLog("Upgrade Proof success, logging in");
+            BNCLIENT_DebugLog("Upgrade Proof success, logging in");
             return BNDOWNLOAD_ResendAccountLogon();
         }
-        sub_0051A480_DebugLog("Upgrade Proof success, password changed");
+        BNCLIENT_DebugLog("Upgrade Proof success, password changed");
         BNSEND_ClearPassword();
         gnChangePasswordResult = 0;
         gdwGlobal_008823FC = 1;
@@ -2548,20 +2548,20 @@ int __fastcall BNDOWNLOAD_HandleAuthAccountUpgradeProof(const void* pData, unsig
     case 2:
         if (GAME_GetLoginRetryCount())
         {
-            sub_0051A480_DebugLog("Upgrade Proof Failed: Invalid password during logon");
+            BNCLIENT_DebugLog("Upgrade Proof Failed: Invalid password during logon");
             BNSEND_ClearPassword();
             gnLastStatus = 2;
             BNMESSQUEUE_SetError(0x0E);
             return 1;
         }
-        sub_0051A480_DebugLog("Upgrade Proof Failed: Invalid password during change");
+        BNCLIENT_DebugLog("Upgrade Proof Failed: Invalid password during change");
         BNSEND_ClearPassword();
         gnChangePasswordResult = 2;
         gdwGlobal_008823FC = 1;
         BNMESSQUEUE_SetError(0x0E);
         return 1;
     default:
-        sub_0051A480_DebugLog("Upgrade Proof failed: Unknown Result");
+        BNCLIENT_DebugLog("Upgrade Proof failed: Unknown Result");
         BNMESSQUEUE_SetError(0x12);
         return 0;
     }
@@ -2654,7 +2654,7 @@ struct D2CDKeyInfoStrc
     unsigned int dwHash[5];
 };
 
-int __cdecl sub_0051BEC0_IsExpansion(); // 0x0051BEC0
+int __cdecl BNCLIENT_IsExpansion(); // 0x0051BEC0
 
 int __fastcall BNSEND_BuildCDKeyInfoForSlot(D2CDKeyInfoStrc* pInfo, unsigned int dwClientToken, int nSlot); // 0x0051E340
 
@@ -2668,7 +2668,7 @@ const char* __cdecl GAME_GetExeInfo(); // 0x00523AA0
 
 unsigned int gdwBnClientToken; // 0x00882530
 
-int __cdecl sub_00521DC0_SendAuthCheck(); // 0x00521DC0
+int __cdecl BNSEND_SubmitAuthCheck(); // 0x00521DC0
 
 int gnLastStatus = 255; // 0x0072FFA8
 
