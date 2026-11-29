@@ -186,7 +186,7 @@ static void __stdcall D3DSPRITE_DrawTexturedQuad(int nOffsetX, int nOffsetY, uns
 
 extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize);
 
-void __fastcall sub_006B9860_Project(int nX, int nY, int nZ, int* pScreenX, int* pScreenY);                  // 0x006B9860
+void __fastcall D3D_PerspectiveTransform(int nX, int nY, int nZ, int* pScreenX, int* pScreenY);                  // 0x006B9860
 
 extern int gnRenderHeight; // 0x007C913C
 
@@ -473,7 +473,8 @@ static void __stdcall D3DSPRITE_DrawTexturedQuad(int nOffsetX, int nOffsetY, uns
     float fU1 = pQuad->fU1;
     float fV0 = pQuad->fV0;
     float fV1 = pQuad->fV1;
-    int bPerspective = sub_006B9830_GetPerspective();
+// build: symbol ?D3D_IsPerspectiveEnabled@* 0x006B9830
+    int bPerspective = D3D_IsPerspectiveEnabled();
 
     D2QuadRectStrc tRect;
     tRect.nHeight = pQuad->nHeight >> 1;
@@ -553,7 +554,7 @@ static int __stdcall D3DSPRITE_DrawSpriteQuad(D2SpriteInfoStrc* pSprite, int nX,
     float fV0 = pSprite->fV0;
     float fV1 = pSprite->fV1;
 
-    int bPerspective = sub_006B9830_GetPerspective();
+    int bPerspective = D3D_IsPerspectiveEnabled();
     tRect.nWidth = pSprite->nTexWidth;
     tRect.nHeight = pSprite->nTexHeight;
     tRect.nY = pSprite->nOffsetY - tRect.nHeight;
@@ -694,7 +695,7 @@ int __fastcall D3DSPRITE_DrawFlatSprite(D2GfxDataStrc* pData, int nX, int nY, un
 	const int nWidth = tInfo.nTexWidth << 11;
 	const int nTopY = nY - nHeight;
 
-	sub_006B9860_Project(nX - nHeight, nTopY, 0, &nScreenX, &nScreenY);
+	D3D_PerspectiveTransform(nX - nHeight, nTopY, 0, &nScreenX, &nScreenY);
 	pVertices[0].fX = (float)nScreenX;
 	pVertices[0].fY = (float)nScreenY;
 	pVertices[0].fZ = 0.5f;
@@ -702,7 +703,7 @@ int __fastcall D3DSPRITE_DrawFlatSprite(D2GfxDataStrc* pData, int nX, int nY, un
 	pVertices[0].fU = tInfo.fU0;
 	pVertices[0].fV = tInfo.fV0;
 
-	sub_006B9860_Project(nX, nY, 0, &nScreenX, &nScreenY);
+	D3D_PerspectiveTransform(nX, nY, 0, &nScreenX, &nScreenY);
 	pVertices[1].fX = (float)nScreenX;
 	pVertices[1].fY = (float)nScreenY;
 	pVertices[1].fZ = 0.5f;
@@ -710,7 +711,7 @@ int __fastcall D3DSPRITE_DrawFlatSprite(D2GfxDataStrc* pData, int nX, int nY, un
 	pVertices[1].fU = tInfo.fU0;
 	pVertices[1].fV = tInfo.fV1;
 
-	sub_006B9860_Project(nX + nWidth, nY - nWidth, 0, &nScreenX, &nScreenY);
+	D3D_PerspectiveTransform(nX + nWidth, nY - nWidth, 0, &nScreenX, &nScreenY);
 	pVertices[2].fX = (float)nScreenX;
 	pVertices[2].fY = (float)nScreenY;
 	pVertices[2].fZ = 0.5f;
@@ -718,7 +719,7 @@ int __fastcall D3DSPRITE_DrawFlatSprite(D2GfxDataStrc* pData, int nX, int nY, un
 	pVertices[2].fU = tInfo.fU1;
 	pVertices[2].fV = tInfo.fV1;
 
-	sub_006B9860_Project(nX + nWidth - nHeight, nTopY - nWidth, 0, &nScreenX, &nScreenY);
+	D3D_PerspectiveTransform(nX + nWidth - nHeight, nTopY - nWidth, 0, &nScreenX, &nScreenY);
 	pVertices[3].fX = (float)nScreenX;
 	pVertices[3].fY = (float)nScreenY;
 	pVertices[3].fZ = 0.5f;
@@ -1032,7 +1033,8 @@ void __fastcall D3DSPRITE_DrawSpriteShadow(D2GfxDataStrc* pContext, int nX, int 
     }
 
     D3DCORE_SetColorCombineMode(1);
-    if (sub_006B77A0_GetBlendedShadows())
+// build: symbol ?D3D_GetBlendedShadows@* 0x006B77A0
+    if (D3D_GetBlendedShadows())
     {
         D3DCORE_SetAlphaBlendMode(4);
         nAlpha = 192;

@@ -14927,7 +14927,7 @@
   ["0x006B74F0", 63, "verified"],
   ["0x006B7530", 249, "verified"],
   ["0x006B7630", 129, "verified"],
-  ["0x006B76C0", 3, "verified", "sub_006B76C0_Nop"],
+  ["0x006B76C0", 3, "verified", "D3D_DebugDraw"],
   ["0x006B76D0", 195, "verified"],
   ["0x006B77A0", 9, "verified"],
   ["0x006B77B0", 464, "verified"],

@@ -74097,7 +74097,7 @@
     {
      "va": "0x006B7250",
      "length": 68,
-     "name": "?sub_006B7250_ReleaseAll@@YAXXZ"
+     "name": "?D3D_ReleaseFontTextures@@YAXXZ"
     },
     {
      "va": "0x006B72A0",
@@ -74114,7 +74114,7 @@
     {
      "va": "0x006B77A0",
      "length": 9,
-     "name": "?sub_006B77A0_GetBlendedShadows@@YAHXZ"
+     "name": "?D3D_GetBlendedShadows@@YAHXZ"
     },
     {
      "va": "0x006B77B0",
@@ -74139,17 +74139,17 @@
     {
      "va": "0x006B7ED0",
      "length": 76,
-     "name": "?sub_006B7ED0_CallRect@@YIHPAUD2RectStrc@@H@Z"
+     "name": "?D3D_UtilFilledRect@@YIHPAUD2RectStrc@@H@Z"
     },
     {
      "va": "0x006B7F20",
      "length": 80,
-     "name": "?sub_006B7F20_CallSquare@@YIXPAUD2Point006B7F20Strc@@EH@Z"
+     "name": "?D3D_UtilPoint@@YIXPAUD2Point006B7F20Strc@@EH@Z"
     },
     {
      "va": "0x006B7F70",
      "length": 90,
-     "name": "?sub_006B7F70_ClearTarget@@YAXXZ"
+     "name": "?D3D_ClearScreen@@YAXXZ"
     },
     {
      "va": "0x006B80A0",
@@ -74158,7 +74158,7 @@
     {
      "va": "0x006B9150",
      "length": 28,
-     "name": "?sub_006B9150_ReleaseResource@@YAXXZ"
+     "name": "?D3D_ReleaseGridBuffer@@YAXXZ"
     },
     {
      "va": "0x006B96C0",
@@ -74168,7 +74168,7 @@
     {
      "va": "0x006B9710",
      "length": 27,
-     "name": "?sub_006B9710_SetColorComponents@@YIXEEE@Z"
+     "name": "?D3D_SetAmbientColor@@YIXEEE@Z"
     },
     {
      "va": "0x006B9730",
@@ -74187,12 +74187,12 @@
     {
      "va": "0x006B9830",
      "length": 17,
-     "name": "?sub_006B9830_GetPerspective@@YAHXZ"
+     "name": "?D3D_IsPerspectiveEnabled@@YAHXZ"
     },
     {
      "va": "0x006B9850",
      "length": 13,
-     "name": "?sub_006B9850_SetOrigin@@YIXHH@Z"
+     "name": "?D3D_UpdatePerspective@@YIXHH@Z"
     },
     {
      "va": "0x006B9860",
@@ -74201,7 +74201,7 @@
     {
      "va": "0x006B9A00",
      "length": 11,
-     "name": "?sub_006B9A00_ResetScale@@YAXXZ"
+     "name": "?D3D_PerspectiveClearScale@@YAXXZ"
     }
    ]
   },
@@ -74274,7 +74274,7 @@
     {
      "va": "0x006B76C0",
      "length": 3,
-     "name": "sub_006B76C0_Nop"
+     "name": "D3D_DebugDraw"
     }
    ]
   },

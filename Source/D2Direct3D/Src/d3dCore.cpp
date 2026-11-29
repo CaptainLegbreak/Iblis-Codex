@@ -403,7 +403,7 @@ void __cdecl D3DCORE_ReleaseResources(); // 0x006B3320
 void __cdecl D3DCORE_InitBufferPools(); // 0x006B3080
 
 
-void __cdecl sub_006B8F10_CreateGridVertexBuffer(); // 0x006B8F10
+void __cdecl D3D_CreateGridVertexBuffer(); // 0x006B8F10
 
 
 static int D3DCORE_InitFullscreen(void*,int); // 0x006B4FD0
@@ -460,7 +460,7 @@ int __stdcall sub_006B1350_DirectDrawCreate(D2GuidStrc* pGuid, D2ComObjectStrc**
 
 void __cdecl D3DCORE_CloseAtExit(); // 0x006B5990
 
-void __cdecl sub_006B80A0_InitializeDrawingGeometry(); // 0x006B80A0
+void __cdecl D3D_InitDrawingGeometry(); // 0x006B80A0
 
 void __cdecl sub_006B96C0_BuildScaleTable(); // 0x006B96C0
 
@@ -529,15 +529,15 @@ int gnFilterMode; // 0x00970E5C
 
 int gnAlphaBlendMode; // 0x00970E58
 
-void __fastcall sub_006B7F70_ClearTarget(int); // 0x006B7F70
+void __fastcall D3D_ClearScreen(int); // 0x006B7F70
 
-void __fastcall sub_006B9710_SetColorComponents(int, int, int); // 0x006B9710
+void __fastcall D3D_SetAmbientColor(int, int, int); // 0x006B9710
 
 extern D2ComObjectStrc* gpInterface_00970E78; // 0x00970E78
 
 void __cdecl D3DCORE_ReleaseRenderer(); // 0x006B32B0
 
-void __cdecl sub_006B9150_ReleaseResource(); // 0x006B9150
+void __cdecl D3D_ReleaseGridBuffer(); // 0x006B9150
 
 
 unsigned int gadwColors[256]; // 0x009702C0
@@ -1390,7 +1390,7 @@ void __cdecl D3DCORE_ReleaseResources()
         return;
     }
 
-    sub_006B9150_ReleaseResource();
+    D3D_ReleaseGridBuffer();
     D3DFLOORCACHE_ReleaseTileSurfaces();
     D3DCORE_ReleaseRenderer();
 
@@ -2185,7 +2185,7 @@ static int D3DCORE_InitFullscreen(void* window,int mode)
     gpDevice->SetTextureStageState(0,3,0);
     gpDevice->SetTextureStageState(0,5,2);
     gpDevice->SetTextureStageState(0,6,0);
-    D3DCORE_InitBufferPools(); D3DFLOORCACHE_CreateTileSurfaces(); sub_006B8F10_CreateGridVertexBuffer();
+    D3DCORE_InitBufferPools(); D3DFLOORCACHE_CreateTileSurfaces(); D3D_CreateGridVertexBuffer();
     return 1;
 D3DFail:
     D3DCORE_ShowD3DError(msg,error);
@@ -2288,11 +2288,11 @@ int __fastcall D3DCORE_StartDraw(int clear, int unused, int unusedA, int unusedB
     if (gbRenderPaused) return 0;
     if (!gpRenderCriticalSection) { FOG_DisplayHalt("", sub_00408090(), 0x842); exit(-1); }
     EnterCriticalSection(gpRenderCriticalSection);
-    if (clear) sub_006B7F70_ClearTarget(0);
+    if (clear) D3D_ClearScreen(0);
     gnColorCombineMode = 0;
     gnAlphaBlendMode = 0;
     gnFilterMode = 0;
-    sub_006B9710_SetColorComponents(255, 255, 255);
+    D3D_SetAmbientColor(255, 255, 255);
     long result = gpDevice_00970E78->lpVtbl->BeginScene(gpDevice_00970E78);
     if (result) D3DCORE_ShowD3DError("BeginScene failed!", result);
     return 1;
@@ -2419,7 +2419,7 @@ int __fastcall D3DCORE_Init(int nArg1, int nArg2)
     gbD3DInitialized = 1;
     sub_006B96C0_BuildScaleTable();
     sub_006B97D0_BuildScaleTable();
-    sub_006B80A0_InitializeDrawingGeometry();
+    D3D_InitDrawingGeometry();
     D3DSMACK_SmackInit();
     gpRenderCriticalSection = (D2CriticalSectionStrc*)FOG_Alloc(0x18, gszD3DCoreFile, 0x6EA, 0);
     InitializeCriticalSection(gpRenderCriticalSection);
@@ -2680,13 +2680,13 @@ extern BufferPool gAuxiliaryPool; // 0x0096FC80
 BufferPool gLargePool; // 0x00970EC8
 BufferPool gMediumPool; // 0x00970EE4
 BufferPool gSmallPool; // 0x00970F00
-char* __fastcall sub_006B76D0_InitVertices(char*); // 0x006B76D0
+char* __fastcall D3D_InitVertices(char*); // 0x006B76D0
 char* __fastcall D3DFLOORCACHE_FloorCacheInit(BufferPool*,char*,char*,unsigned int); // 0x006BAFC0
 char* __fastcall D3DSUBTILECACHE_SubtileCacheInit(BufferPool*,char*,char*,unsigned int); // 0x006BA9A0
 char* __fastcall sub_006BA420_Init(BufferPool*,char*,char*,unsigned int,unsigned int); // 0x006BA420
 void __stdcall TileSetHardwareFreeCallback(void*); // 0x00604A30
 extern D2ComObjectStrc* gpInterface_00970E78; // 0x00970E78
-void __cdecl sub_006B9150_ReleaseResource(); // 0x006B9150
+void __cdecl D3D_ReleaseGridBuffer(); // 0x006B9150
 int gbVideoUp; // 0x00970E40
 int gnVideoState; // 0x00970E44
 D2ComObjectStrc* gpPrimarySurface; // 0x00970E68
@@ -2719,7 +2719,7 @@ void __cdecl D3DCORE_InitBufferPools()
   unsigned int tileSize=2*width*height;
   unsigned int primary=memory/2<0x600000?memory/2:0x600000;
   unsigned int secondary=memory/8<0x300000?memory/8:0x300000;
-  current=sub_006B76D0_InitVertices(current);
+  current=D3D_InitVertices(current);
   gPrimaryBudget=primary;
   primary+=(unsigned int)current;
   current=D3DFLOORCACHE_FloorCacheInit(&gTilePool,current,(char*)primary,tileSize);
@@ -2750,7 +2750,8 @@ void __cdecl D3DCORE_ReleaseRenderer()
 {
     if (gnModeFlag)
     {
-        sub_006B7250_ReleaseAll();
+// build: symbol ?D3D_ReleaseFontTextures@* 0x006B7250
+        D3D_ReleaseFontTextures();
         D3DFLOORCACHE_FloorCacheDestroy(&gTextureCache, 1);
         D3DSUBTILECACHE_SubtileCacheDestroy(&gtSubtileCache, 1);
     }
@@ -2777,23 +2778,23 @@ extern "C" void __cdecl D3DSPRITE_DrawFlatSprite(); // 0x006B6730
 extern "C" void __cdecl D3DSPRITE_DrawSpriteClipped(); // 0x006B6EE0
 extern "C" void __cdecl D3DSPRITE_DrawSpriteRows(); // 0x006B6C90
 void __fastcall D3DSPRITE_DrawSpriteShadow(D2GfxDataStrc*, int, int); // 0x006B7000
-void __fastcall sub_006B7630_DrawTextV(int, int, const char*, char*); // 0x006B7630
-extern "C" void __cdecl sub_006B76C0_Nop(); // 0x006B76C0
-extern "C" void __cdecl sub_006B77B0_Call(); // 0x006B77B0
-extern "C" void __cdecl sub_006B7980_DrawRectangle(); // 0x006B7980
-extern "C" void __cdecl sub_006B7B30_DrawLine(); // 0x006B7B30
-extern "C" void __cdecl sub_006B7C90_DrawDiamond(); // 0x006B7C90
-extern "C" void __cdecl sub_006B7D80_DrawRectangle(); // 0x006B7D80
-extern "C" void __cdecl sub_006B7ED0_CallRect(); // 0x006B7ED0
-extern "C" void __cdecl sub_006B7F20_CallSquare(); // 0x006B7F20
-extern "C" void __cdecl sub_006B86F0_DrawShadow(); // 0x006B86F0
-extern "C" void __cdecl sub_006B8E60_DrawRelay(); // 0x006B8E60
-extern "C" void __cdecl sub_006B8E90_DrawWallTile(); // 0x006B8E90
-extern "C" void __cdecl sub_006B9170_DrawGrid(); // 0x006B9170
-void __fastcall sub_006B9850_SetOrigin(int, int); // 0x006B9850
-void __fastcall sub_006B9860_Project(int, int, int, int*, int*); // 0x006B9860
-void __fastcall sub_006B9910_ProjectPoint(int, int, int, int*, int*, int); // 0x006B9910
-extern "C" void __cdecl sub_006B9A00_ResetScale(); // 0x006B9A00
+void __fastcall D3D_OutputString(int, int, const char*, char*); // 0x006B7630
+extern "C" void __cdecl D3D_DebugDraw(); // 0x006B76C0
+extern "C" void __cdecl D3D_DrawBox(); // 0x006B77B0
+extern "C" void __cdecl D3D_DrawBoxAlpha(); // 0x006B7980
+extern "C" void __cdecl D3D_DrawLine(); // 0x006B7B30
+extern "C" void __cdecl D3D_UtilDiamond(); // 0x006B7C90
+extern "C" void __cdecl D3D_UtilRect(); // 0x006B7D80
+extern "C" void __cdecl D3D_UtilFilledRect(); // 0x006B7ED0
+extern "C" void __cdecl D3D_UtilPoint(); // 0x006B7F20
+extern "C" void __cdecl D3D_ShadowTileDraw(); // 0x006B86F0
+extern "C" void __cdecl D3D_TileDrawTrans(); // 0x006B8E60
+extern "C" void __cdecl D3D_TileDrawLit(); // 0x006B8E90
+extern "C" void __cdecl D3D_FloorTileDraw(); // 0x006B9170
+void __fastcall D3D_UpdatePerspective(int, int); // 0x006B9850
+void __fastcall D3D_PerspectiveTransform(int, int, int, int*, int*); // 0x006B9860
+void __fastcall D3D_PerspectiveTransformScale(int, int, int, int*, int*, int); // 0x006B9910
+extern "C" void __cdecl D3D_PerspectiveClearScale(); // 0x006B9A00
 extern "C" void __cdecl D3DSPRITE_CelDraw(); // 0x006B6B40
 extern "C" void __cdecl D3DSPRITE_CelDrawColor(); // 0x006B6BF0
 
