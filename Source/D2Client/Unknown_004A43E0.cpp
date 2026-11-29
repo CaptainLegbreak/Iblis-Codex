@@ -276,7 +276,7 @@ extern D2CelFileStrc* gpScroin2_007BF270; // 0x007BF270
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(char* szDest, const char* szFormat, ...); // 0x006CC468
 
 
-int __cdecl sub_00525150();
+int __cdecl STRTABLE_GetLanguage();
 
 #define UNIT_PLAYER 0
 

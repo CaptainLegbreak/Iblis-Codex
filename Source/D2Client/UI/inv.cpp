@@ -517,7 +517,7 @@ extern "C" size_t __cdecl strlen(const char* szString);
 
 void __fastcall PLAYER_SetPanelSlide(int nMode); // 0x0045AEA0
 
-Unicode* __fastcall sub_00526940_UnicodeStrStr(const Unicode* pString, const Unicode* pPattern); // 0x00526940
+Unicode* __fastcall UNICODE_FindSubstring(const Unicode* pString, const Unicode* pPattern); // 0x00526940
 
 
 
@@ -6827,12 +6827,12 @@ void __fastcall INV_CutBracketToken(Unicode* pString, const Unicode* pToken)
     {
         wszText[i].wChar = 0;
     }
-    Unicode* pFound = sub_00526940_UnicodeStrStr(pString, pToken);
+    Unicode* pFound = UNICODE_FindSubstring(pString, pToken);
     if (pFound)
     {
         pFound += 4;
         const int nLength = UNICODE_StrLen(pFound);
-        Unicode::strncpy(wszText, pFound, nLength - UNICODE_StrLen(sub_00526940_UnicodeStrStr(pFound, wszOpen)));
+        Unicode::strncpy(wszText, pFound, nLength - UNICODE_StrLen(UNICODE_FindSubstring(pFound, wszOpen)));
         sub_005267E0(pString, wszText);
     }
 }

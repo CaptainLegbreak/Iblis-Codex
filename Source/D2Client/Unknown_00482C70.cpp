@@ -339,7 +339,7 @@ extern int gbGoldButtonDown_007BCE30; // 0x007BCE30
 
 extern int gbGoldButtonDown_007BCE34; // 0x007BCE34
 
-extern "C" const char szFmtD_006D57BC[]; // 0x006D57BC
+extern "C" const char gszFormatD[]; // 0x006D57BC
 
 static int __stdcall INV_IsMouseInBox(int nLeft, int nBottom, int nWidth, int nHeight); // 0x00486820
 
@@ -350,7 +350,7 @@ extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 
 extern "C" size_t __cdecl strlen(const char* szString);
 
 
-Unicode* __fastcall sub_00526940_UnicodeStrStr(const Unicode* pString, const Unicode* pPattern); // 0x00526940
+Unicode* __fastcall UNICODE_FindSubstring(const Unicode* pString, const Unicode* pPattern); // 0x00526940
 
 
 

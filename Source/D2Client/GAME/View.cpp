@@ -257,13 +257,13 @@ void __cdecl VIEW_DrawStarfield();                                              
 
 
 
-void __fastcall sub_004DF1C0(D2ViewStrc* pView);                                                             // 0x004DF1C0
+void __fastcall WALL2_UpdateFadingTileLights(D2ViewStrc* pView);                                                             // 0x004DF1C0
 
 
 
 extern const unsigned int gdwBitMasks[32];                                                                   // 0x006CE268
 
-void __cdecl sub_00473910();
+void __cdecl GFX_StepWeather();
 
 static D2RosterPetStrc* gpRosterPets; // 0x007BB5BC
 
@@ -503,7 +503,7 @@ void __fastcall VIEW_PrepareSceneLighting(D2ViewStrc* pView)
     {
         pView->sub_004DF510_DrawCellNodes();
     }
-    sub_004DF1C0(pView);
+    WALL2_UpdateFadingTileLights(pView);
     if (pView->tGrid.dwFlags & gdwBitMasks[1])
     {
         DFLOOR_UpdateFloorView(pView);
@@ -513,7 +513,7 @@ void __fastcall VIEW_PrepareSceneLighting(D2ViewStrc* pView)
         DLIGHTMAP_DebugDrawLights();
     }
     SCALE_SetDefaultFactor();
-    sub_00473910();
+    GFX_StepWeather();
     GFXUTIL_DrawFadeBox();
 }
 
