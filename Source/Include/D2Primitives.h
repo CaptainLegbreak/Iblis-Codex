@@ -15,6 +15,8 @@ struct D2BitBufferStrc
     int nPos; // 0x08
     int nPosBits; // 0x0C
     int bFull; // 0x10
+
+    void SCMD_WriteBitBufferBool(int bValue); // 0x0053E2C0
 };
 
 struct D2BoundingBoxStrc
