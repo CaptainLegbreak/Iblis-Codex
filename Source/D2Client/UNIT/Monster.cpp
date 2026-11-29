@@ -136,10 +136,6 @@ void __stdcall UNITROOM_RemoveUnitFromRoom(D2UnitStrc* pUnit); // 0x0064C370
 extern unsigned int gdwBitMasks[]; // 0x006CE268
 
 
-void __fastcall UNITMODE_RecacheUnitPath(D2UnitStrc* pUnit); // 0x00480490
-
-
-D2UnitStrc* __fastcall MISSILE_CreateClientMissile(D2MissileStrc* pMissileParams); // 0x004CD540
 
 int __stdcall STATES_CheckState(D2UnitStrc* pUnit, int nState); // 0x00639DF0
 
@@ -171,8 +167,6 @@ D2MonStatsTxt* __fastcall DATATBLS_GetMonStatsTxtRecord(int nMonsterId); // 0x00
 
 unsigned int __fastcall SEED_RollLimitedRandomNumber(D2SeedStrc* pSeed, int nMax); // 0x0045C390
 
-int __fastcall ITEMS_CheckUnitFlagEx(D2UnitStrc* pUnit, unsigned int dwMask); // 0x00463720
-
 
 
 
@@ -180,8 +174,6 @@ int __fastcall ITEMS_CheckUnitFlagEx(D2UnitStrc* pUnit, unsigned int dwMask); //
 
 
 void __stdcall MONSTER_SpawnQuillRatMissiles(D2UnitStrc* pUnit, int nMissile, int nX, int nY); // 0x004AF1B0
-
-int __fastcall SKILLS_DoUsedSkill(D2UnitStrc* pUnit); // 0x004C68F0
 
 
 
@@ -234,10 +226,6 @@ int __stdcall STATLIST_UnitGetItemStatOrSkillStatValue(D2UnitStrc* pUnit, int nS
 
 
 extern int gdwGlobal_007C0E54; // 0x007C0E54
-
-extern int gdwSecondaryTradeGold; // 0x007C0E78
-
-extern int gdwPrimaryTradeGold; // 0x007C0E68
 
 
 
@@ -371,18 +359,6 @@ extern D2MonCmdRecordStrc gaMonCmdRecords[];                                    
 
 void __cdecl GAME_ResetMouseState(); // 0x0044DA40
 
-extern "C" void __fastcall AUTOMAP_SetUnitFlag(D2UnitStrc* pUnit, unsigned int dwMask, int bSet); // 0x00457460
-
-
-
-
-
-void __fastcall CUNIT_SetDrawDelay(D2UnitStrc* pUnit);                                               // 0x00464C90
-
-
-
-
-D2UnitStrc* __cdecl SELECT_GetSelectedUnit();                                                             // 0x00467A10
 
 
 
@@ -390,7 +366,11 @@ D2UnitStrc* __cdecl SELECT_GetSelectedUnit();                                   
 
 
 
-void __fastcall UNITMODE_SetUnitModeNoOverlay(D2UnitStrc* pUnit, int nMode);                            // 0x00480EC0
+
+
+
+
+
 
 void __fastcall sub_004AC840(D2UnitStrc* pUnit, int nFlag);                                                 // 0x004AC840
 
@@ -2737,8 +2717,6 @@ static inline D2MonStats2Txt* sub_n5b_GetMonStats2TxtRecord(int nMonsterId)
     }
     return 0;
 }
-
-int __fastcall CUNIT_GetMonsterBaseId(D2UnitStrc* pUnit); // 0x00463860
 
 static __forceinline void sub_b1_WalkTo(D2UnitStrc* pUnit, D2MonCommandStrc* pCommand, int nMode)
 {

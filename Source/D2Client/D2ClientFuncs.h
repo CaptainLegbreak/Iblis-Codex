@@ -1260,3 +1260,9 @@ extern void* gpPopBeltCel; // 0x007BEF10
 extern unsigned char gabSlots[6]; // 0x007BEFB4
 extern void* gpPartyBoxesCel; // 0x007BF020
 extern int gbSkillTabPressed; // 0x007C0C38
+void __fastcall CUNIT_SetDrawDelay(D2UnitStrc* pUnit); // 0x00464C90
+void __fastcall UNITMODE_RecacheUnitPath(D2UnitStrc* pUnit); // 0x00480490
+void __fastcall UNITMODE_SetUnitModeNoOverlay(D2UnitStrc* pUnit, int nMode); // 0x00480EC0
+int __fastcall SKILLS_DoUsedSkill(D2UnitStrc* pUnit); // 0x004C68F0
+extern unsigned long gdwPrimaryTradeGold; // 0x007C0E68
+extern unsigned long gdwSecondaryTradeGold; // 0x007C0E78
