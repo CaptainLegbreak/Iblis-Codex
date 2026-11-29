@@ -17,7 +17,6 @@
 #include "D2LRUNode.h"
 #include "D2StormListArray.h"
 #include "D2FindTileEntry.h"
-#include "D2CmpDC6CacheEntry.h"
 #include "D2WinTypes.h"
 #include "D2SpriteCache.h"
 #include "FogApi.h"
@@ -1225,7 +1224,6 @@ struct Config;
 
 struct D2CmpDC6HeaderStrc;
 
-struct D2CmpDC6CacheEntryStrc;
 
 
 typedef char* va_list;
@@ -1239,7 +1237,7 @@ extern "C" char* __cdecl strcat(char*,const char*);
 
 static void* __stdcall SPRITECACHE_FindDC6Frame(void* pData, D2GfxDataStrc* pContext, D2CmpDC6HeaderStrc* pHeader); // 0x005FEB80
 
-static void* SPRITECACHE_GetCachedDC6Frame(D2GfxDataStrc* pContext, D2CmpDC6CacheEntryStrc* pEntry); // 0x005FEC50
+static void* SPRITECACHE_GetCachedDC6Frame(D2GfxDataStrc* pContext, D2CmpSpriteEntryStrc* pEntry); // 0x005FEC50
 
 // 0x005FE210
 void __stdcall D2CMPBuildFileName(char* output,int allowCompressed,const char* format,va_list args)

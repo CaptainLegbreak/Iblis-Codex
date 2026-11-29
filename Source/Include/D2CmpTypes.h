@@ -60,6 +60,22 @@ struct D2CelStrc
     unsigned char data[1]; // 0x20
 };
 
+// A sprite entry's view of its DC6 frames (at 0x20 of D2CmpSpriteEntryStrc): the frames it loaded, their offsets
+// in the file and the asynchronous read that holds them.
+struct D2CmpDC6HeaderStrc
+{
+    unsigned char nFlags; // 0x00
+    unsigned char nFrames; // 0x01
+    unsigned char nFirstFrame; // 0x02
+    unsigned char nDirections; // 0x03
+    unsigned char nFramesPerDirection; // 0x04
+    unsigned char pad0x05; // 0x05
+    unsigned short pad0x06; // 0x06
+    int bFramesInitialized; // 0x08
+    int aOffsets[33]; // 0x0C
+    AsyncData* pAsync; // 0x90
+};
+
 struct D2CmpSpriteEntryStrc
 {
     int nType; // 0x00
@@ -70,16 +86,7 @@ struct D2CmpSpriteEntryStrc
     int nArg14; // 0x14
     int nArg18; // 0x18
     int nArg1C; // 0x1C
-    unsigned char nFlags; // 0x20
-    unsigned char nFrames; // 0x21
-    unsigned char nFirstFrame; // 0x22
-    unsigned char nDirections; // 0x23
-    unsigned char nFramesPerDirection; // 0x24
-    unsigned char pad0x25; // 0x25
-    unsigned short pad0x26; // 0x26
-    int bFramesInitialized; // 0x28
-    int aOffsets[33]; // 0x2C
-    AsyncData* pAsync; // 0xB0
+    D2CmpDC6HeaderStrc tHeader; // 0x20
     D2SpriteCacheNodeStrc* pHolder; // 0xB4
 };
 
@@ -100,23 +107,6 @@ struct D2CmpLoadDescStrc
     int nFirstFrame; // 0x0C
     int nFrames; // 0x10
     int unused0x14[2]; // 0x14
-};
-
-struct D2CmpDC6HeaderStrc
-{
-    unsigned char nFlags; // 0x00
-    unsigned char unused0x01; // 0x01
-    unsigned char unused0x02; // 0x02
-    unsigned char nDirections; // 0x03
-    unsigned char nFrames; // 0x04
-    unsigned char pad0x05; // 0x05
-    unsigned short pad0x06; // 0x06
-    int bFramesReady; // 0x08
-    int aOffsets[1]; // 0x0C
-    int unused0x10[2]; // 0x10
-    D2CelStrc* pFrames[1]; // 0x18
-    int unused0x1C[29]; // 0x1C
-    AsyncData* pAsync; // 0x90
 };
 
 struct D2CmpTileStrc

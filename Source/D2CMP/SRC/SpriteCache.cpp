@@ -694,18 +694,18 @@ static void __stdcall D2CMPSpriteInitFrames(D2CmpSpriteFileStrc* pFile, D2GfxDat
     D2_ASSERT(pContext, 0x50D);
     D2_ASSERT(pEntry, 0x50E);
     D2_ASSERT(!(pFile->dwFlags & 1), 0x50F);
-    D2_ASSERT(!pEntry->bFramesInitialized, 0x512);
+    D2_ASSERT(!pEntry->tHeader.bFramesInitialized, 0x512);
 
-    const int nSize = pEntry->nFrames * pEntry->nFramesPerDirection * sizeof(D2CelBlockStrc);
+    const int nSize = pEntry->tHeader.nFrames * pEntry->tHeader.nFramesPerDirection * sizeof(D2CelBlockStrc);
     D2CelBlockStrc* pCels = (D2CelBlockStrc*)FOG_AllocPool(gCmpTileCache.pMemPool, nSize, ".\\SRC\\SpriteCache.cpp", 0x517, 0);
     memset(pCels, 0, nSize);
 
-    char* pData = (char*)FOG_AsyncDataGetBuffer(pEntry->pAsync);
+    char* pData = (char*)FOG_AsyncDataGetBuffer(pEntry->tHeader.pAsync);
     D2_ASSERT(pData, 0x524);
 
-    int nOffset = pEntry->aOffsets[pEntry->nFirstFrame];
+    int nOffset = pEntry->tHeader.aOffsets[pEntry->tHeader.nFirstFrame];
     D2CelStrc* pFrame;
-    for (unsigned int i = 0; i < (unsigned int)(pEntry->nFrames * pEntry->nFramesPerDirection); ++i, nOffset += pFrame->nLength + pFrame->nDataSize + 0x23)
+    for (unsigned int i = 0; i < (unsigned int)(pEntry->tHeader.nFrames * pEntry->tHeader.nFramesPerDirection); ++i, nOffset += pFrame->nLength + pFrame->nDataSize + 0x23)
     {
         pFrame = (D2CelStrc*)(pData + nOffset);
         if (pFrame->bFlip != 0 || (unsigned int)pFrame->nWidth > 0x100 || (unsigned int)pFrame->nHeight > 0x100)
@@ -718,7 +718,7 @@ static void __stdcall D2CMPSpriteInitFrames(D2CmpSpriteFileStrc* pFile, D2GfxDat
         pFrame->pBlockPixelData = &pCels[i];
     }
 
-    pEntry->bFramesInitialized = 1;
+    pEntry->tHeader.bFramesInitialized = 1;
 }
 
 // 0x005FEE00
@@ -978,10 +978,10 @@ int __cdecl D2CMPSpriteNumAsyncLoads()
     for (D2SpriteCacheNodeStrc* pNode = gCmpTileCache.pHeadB; pNode; pNode = pNode->pNext)
     {
         D2CmpSpriteEntryStrc* pKey = pNode->pEntry;
-        if (pKey && !(pKey->nFlags & 1))
+        if (pKey && !(pKey->tHeader.nFlags & 1))
         {
-            D2_ASSERT(pKey->pAsync, 0xB5B);
-            if (!FOG_AsyncDataTestLoaded(pKey->pAsync))
+            D2_ASSERT(pKey->tHeader.pAsync, 0xB5B);
+            if (!FOG_AsyncDataTestLoaded(pKey->tHeader.pAsync))
             {
                 nCount += 1;
             }
@@ -997,10 +997,10 @@ int __stdcall D2CMPSpriteFindAsynchSiblings(int nKeyA, int nKeyB, int nKeyC)
     for (D2SpriteCacheNodeStrc* pNode = gCmpTileCache.pHeadB; pNode; pNode = pNode->pNext)
     {
         D2CmpSpriteEntryStrc* pKey = pNode->pEntry;
-        if (pKey && !(pKey->nFlags & 1) && pKey->nArg08 == nKeyC && pKey->nArg04 == nKeyB && pKey->nType == nKeyA)
+        if (pKey && !(pKey->tHeader.nFlags & 1) && pKey->nArg08 == nKeyC && pKey->nArg04 == nKeyB && pKey->nType == nKeyA)
         {
-            D2_ASSERT(pKey->pAsync, 0xB7B);
-            if (!FOG_AsyncDataTestLoaded(pKey->pAsync))
+            D2_ASSERT(pKey->tHeader.pAsync, 0xB7B);
+            if (!FOG_AsyncDataTestLoaded(pKey->tHeader.pAsync))
             {
                 return 1;
             }
@@ -1023,11 +1023,11 @@ void __cdecl D2CMPSpriteFreeAsyncLoads()
         D2CmpSpriteEntryStrc* pKey = pNode->pEntry;
         if (pKey)
         {
-            AsyncData* pAsyncData = pKey->pAsync;
+            AsyncData* pAsyncData = pKey->tHeader.pAsync;
             if (pAsyncData && !FOG_AsyncDataTestLoaded(pAsyncData))
             {
                 FOG_AsyncDataFree(pAsyncData);
-                pKey->pAsync = 0;
+                pKey->tHeader.pAsync = 0;
             }
         }
     }
@@ -1189,7 +1189,7 @@ static D2CelStrc* __stdcall SPRITECACHE_FindDC6Frame(void* pData, D2GfxDataStrc*
         return 0;
     if (!pHeader)
         return 0;
-    if ((unsigned int)pContext->nFrame >= pHeader->nFrames)
+    if ((unsigned int)pContext->nFrame >= pHeader->nFramesPerDirection)
         return 0;
 
     int nIndex;
@@ -1231,13 +1231,13 @@ static D2CelStrc* __stdcall SPRITECACHE_FindDC6Frame(void* pData, D2GfxDataStrc*
 // 0x005FEC50
 static D2CelStrc* SPRITECACHE_GetCachedDC6Frame(D2GfxDataStrc* pContext, D2CmpSpriteEntryStrc* pEntry)
 {
-    if (pEntry && pEntry->pAsync)
+    if (pEntry && pEntry->tHeader.pAsync)
     {
-        D2CmpDC6HeaderStrc* pHeader = (D2CmpDC6HeaderStrc*)&pEntry->nFlags;
+        D2CmpDC6HeaderStrc* pHeader = &pEntry->tHeader;
         void* pData = FOG_AsyncDataGetBuffer(pHeader->pAsync);
         if (pData)
         {
-            pContext->nFrames = pHeader->nFrames;
+            pContext->nFrames = pHeader->nFramesPerDirection;
             return SPRITECACHE_FindDC6Frame(pData, pContext, pHeader);
         }
 
@@ -1279,11 +1279,11 @@ static int __stdcall D2CMPSpriteLoadDc6Entry(D2CmpSpriteFileStrc* pFile, int nAr
     pRecord->pHolder = pHolder;
     if (pFile->dwFlags & 1)
     {
-        pEntry->nFlags |= 1;
+        pEntry->tHeader.nFlags |= 1;
         return 0;
     }
 
-    if (!pEntry->bFramesInitialized)
+    if (!pEntry->tHeader.bFramesInitialized)
         D2CMPSpriteInitFrames(pFile, pContext, pEntry);
 
     pContext->pCel = SPRITECACHE_GetCachedDC6Frame(pContext, pEntry);
@@ -1324,11 +1324,11 @@ static int __stdcall D2CMPSpriteLoadDc6CacheEntry(D2CmpSpriteFileStrc* pFile, in
             pRecord->pHolder = pHolder;
             if (pFile->dwFlags & 1)
             {
-                pEntry->nFlags |= 1;
+                pEntry->tHeader.nFlags |= 1;
                 return 0;
             }
 
-            pEntry->nFlags |= 2;
+            pEntry->tHeader.nFlags |= 2;
             return 1;
         }
 
@@ -1411,7 +1411,7 @@ static int __stdcall D2CMPSpriteReadFrames(D2GfxDataStrc* pContext, int nDirecti
         return 0;
     }
 
-    if (pEntry->pAsync)
+    if (pEntry->tHeader.pAsync)
     {
         return 0;
     }
@@ -1419,17 +1419,17 @@ static int __stdcall D2CMPSpriteReadFrames(D2GfxDataStrc* pContext, int nDirecti
     unsigned char nFrameCount = (unsigned char)nFrames;
     unsigned char nFirstFrame = (unsigned char)nDirection;
     nFirstFrame *= nFrameCount;
-    pEntry->nFrames = nFrameCount;
-    pEntry->nFirstFrame = nFirstFrame;
-    pEntry->nFramesPerDirection = (unsigned char)pFile->nFramesPerDirection;
-    pEntry->nDirections = (unsigned char)pFile->nDirections + 1;
+    pEntry->tHeader.nFrames = nFrameCount;
+    pEntry->tHeader.nFirstFrame = nFirstFrame;
+    pEntry->tHeader.nFramesPerDirection = (unsigned char)pFile->nFramesPerDirection;
+    pEntry->tHeader.nDirections = (unsigned char)pFile->nDirections + 1;
 
     const unsigned int nBase = pFile->aOffsets[nStart];
     for (unsigned int i = nStart; i <= (unsigned int)nEnd; ++i)
     {
         D2_ASSERT(i < 0x21, 0x34C);
-        pEntry->aOffsets[i] = pFile->aOffsets[i] - nBase;
-        D2_ASSERT(pEntry->aOffsets[i] >= 0, 0x34E);
+        pEntry->tHeader.aOffsets[i] = pFile->aOffsets[i] - nBase;
+        D2_ASSERT(pEntry->tHeader.aOffsets[i] >= 0, 0x34E);
     }
 
     if (pFile->dwFlags & 2)
@@ -1438,19 +1438,19 @@ static int __stdcall D2CMPSpriteReadFrames(D2GfxDataStrc* pContext, int nDirecti
         memset(&tDesc, 0, sizeof(tDesc));
         tDesc.pfnCallback = (void*)D2CMPSpriteAsyncLoadCallback;
         tDesc.pFile = pFile;
-        tDesc.pFlags = &pEntry->nFlags;
+        tDesc.pFlags = &pEntry->tHeader.nFlags;
         tDesc.nFirstFrame = nDirection * nFrames;
         tDesc.nFrames = nFrames;
-        pEntry->nFlags |= 4;
-        pEntry->pAsync = FOG_AsyncDataLoadFileEx(gCmpTileCache.pMemPool, szName, 0, pFile->aOffsets[nStart], nSize, 0, &tDesc, -2, gszSpriteCacheSourceFile, 0x369);
-        nSize = FOG_AsyncDataGetBufferSize(pEntry->pAsync);
+        pEntry->tHeader.nFlags |= 4;
+        pEntry->tHeader.pAsync = FOG_AsyncDataLoadFileEx(gCmpTileCache.pMemPool, szName, 0, pFile->aOffsets[nStart], nSize, 0, &tDesc, -2, gszSpriteCacheSourceFile, 0x369);
+        nSize = FOG_AsyncDataGetBufferSize(pEntry->tHeader.pAsync);
     }
     else
     {
-        pEntry->pAsync = FOG_AsyncDataLoadFileEx(gCmpTileCache.pMemPool, szName, 0, pFile->aOffsets[nStart], nSize, 0, 0, -2, gszSpriteCacheSourceFile, 0x379);
+        pEntry->tHeader.pAsync = FOG_AsyncDataLoadFileEx(gCmpTileCache.pMemPool, szName, 0, pFile->aOffsets[nStart], nSize, 0, 0, -2, gszSpriteCacheSourceFile, 0x379);
     }
 
-    D2_ASSERT(pEntry->pAsync, 0x37D);
+    D2_ASSERT(pEntry->tHeader.pAsync, 0x37D);
     return nSize;
 }
 
@@ -1477,19 +1477,19 @@ static int __stdcall D2CMPSpriteReadFramesAsync(D2CmpSpriteFileStrc* pFile, int 
 
     const int nSize = pFile->aOffsets[nEnd] - pFile->aOffsets[nStart];
     D2_ASSERT(nSize, 0x3A9);
-    D2_ASSERT(!pEntry->pAsync, 0x3AA);
+    D2_ASSERT(!pEntry->tHeader.pAsync, 0x3AA);
 
-    pEntry->nFrames = (unsigned char)nFrames;
-    pEntry->nFirstFrame = (unsigned char)(nDirection * nFrames);
-    pEntry->nFramesPerDirection = (unsigned char)pFile->nFramesPerDirection;
-    pEntry->nDirections = (unsigned char)pFile->nDirections + 1;
+    pEntry->tHeader.nFrames = (unsigned char)nFrames;
+    pEntry->tHeader.nFirstFrame = (unsigned char)(nDirection * nFrames);
+    pEntry->tHeader.nFramesPerDirection = (unsigned char)pFile->nFramesPerDirection;
+    pEntry->tHeader.nDirections = (unsigned char)pFile->nDirections + 1;
 
     const unsigned int nBase = pFile->aOffsets[nStart];
     for (unsigned int i = nStart; i <= nEnd; ++i)
     {
         D2_ASSERT(i < 0x21, 0x3C1);
         const int nOffset = pFile->aOffsets[i] - nBase;
-        pEntry->aOffsets[i] = nOffset;
+        pEntry->tHeader.aOffsets[i] = nOffset;
         D2_ASSERT(nOffset >= 0, 0x3C3);
     }
 
@@ -1499,18 +1499,18 @@ static int __stdcall D2CMPSpriteReadFramesAsync(D2CmpSpriteFileStrc* pFile, int 
         memset(&tDesc, 0, sizeof(tDesc));
         tDesc.pfnCallback = (void*)D2CMPSpriteAsyncLoadCallback;
         tDesc.pFile = pFile;
-        tDesc.pFlags = &pEntry->nFlags;
+        tDesc.pFlags = &pEntry->tHeader.nFlags;
         tDesc.nFirstFrame = nDirection * nFrames;
         tDesc.nFrames = nFrames;
-        pEntry->nFlags |= 4;
-        pEntry->pAsync = FOG_AsyncDataLoadFileEx(gCmpTileCache.pMemPool, szName, 1, pFile->aOffsets[nStart], nSize, 0, (int)&tDesc, -2, gszSpriteCacheSourceFile, 0x3DA);
+        pEntry->tHeader.nFlags |= 4;
+        pEntry->tHeader.pAsync = FOG_AsyncDataLoadFileEx(gCmpTileCache.pMemPool, szName, 1, pFile->aOffsets[nStart], nSize, 0, (int)&tDesc, -2, gszSpriteCacheSourceFile, 0x3DA);
     }
     else
     {
-        pEntry->pAsync = FOG_AsyncDataLoadFileEx(gCmpTileCache.pMemPool, szName, 1, pFile->aOffsets[nStart], nSize, 0, 0, -2, gszSpriteCacheSourceFile, 0x3E6);
+        pEntry->tHeader.pAsync = FOG_AsyncDataLoadFileEx(gCmpTileCache.pMemPool, szName, 1, pFile->aOffsets[nStart], nSize, 0, 0, -2, gszSpriteCacheSourceFile, 0x3E6);
     }
 
-    if (!pEntry->pAsync)
+    if (!pEntry->tHeader.pAsync)
     {
         return -1;
     }
@@ -1736,9 +1736,9 @@ int __stdcall D2CMPSpriteValidate(D2GfxDataStrc* context, int async, int flags)
     {
         if (node)
         {
-            if (!node->pInfo->pAsync)
+            if (!node->pInfo->tHeader.pAsync)
                 return 0;
-            loaded = FOG_AsyncDataTestLoaded(node->pInfo->pAsync);
+            loaded = FOG_AsyncDataTestLoaded(node->pInfo->tHeader.pAsync);
         }
         if (!node || !loaded)
         {
@@ -1761,12 +1761,12 @@ int __stdcall D2CMPSpriteValidate(D2GfxDataStrc* context, int async, int flags)
     if (node)
     {
         D2CmpSpriteEntryStrc* entry = node->pInfo;
-        if (!entry || (entry->nFlags & 1) || !entry->pAsync)
+        if (!entry || (entry->tHeader.nFlags & 1) || !entry->tHeader.pAsync)
             return 0;
         if (async)
-            return FOG_AsyncDataTestLoaded(entry->pAsync) != 0;
+            return FOG_AsyncDataTestLoaded(entry->tHeader.pAsync) != 0;
         D2CMPSpriteCacheTouch(&gCmpTileCache, node->pHolder);
-        if (entry->bFramesInitialized == 0)
+        if (entry->tHeader.bFramesInitialized == 0)
             D2CMPSpriteInitFrames((D2CmpSpriteFileStrc*)file, context, entry);
         context->pCel = SPRITECACHE_GetCachedDC6Frame(context, entry);
         if (!context->pCel)
@@ -1814,7 +1814,7 @@ int __stdcall D2CMPSpriteRequest(D2GfxDataStrc* context)
     D2CmpGfxHashEntryStrc* node = GfxHashFind(&gCmpBlockTableB, context, (int*)&index, &count, (D2CmpSpriteFileStrc*)file);
     if (node)
     {
-        if (*(unsigned char*)&node->pInfo->nFlags & 1)
+        if (*(unsigned char*)&node->pInfo->tHeader.nFlags & 1)
             context->dwFlags |= 4;
         return 1;
     }

@@ -231,17 +231,17 @@ void __fastcall GfxHashFreeEntry(D2CmpGfxHashStrc* pHash, int nUnused, D2PoolSys
     }
 
     D2CmpSpriteEntryStrc* pInfo = pEntry->pInfo;
-    AsyncData* pAsync = pInfo->pAsync;
+    AsyncData* pAsync = pInfo->tHeader.pAsync;
     if (pAsync)
     {
-        if (pInfo->bFramesInitialized)
+        if (pInfo->tHeader.bFramesInitialized)
         {
             PixelDataFreeCallback pfnFree = CelGetHardwareFreeCallback(pHash);
             char* pData = (char*)FOG_AsyncDataGetBuffer(pAsync);
             D2_ASSERT(pData, 0x5F);
             unsigned int nOffset = 0;
             pBlocks = ((D2CmpGfxFrameStrc*)pData)->pPixelData;
-            for (unsigned int i = 0; i < pInfo->nFramesPerDirection * (int)pInfo->nFrames;)
+            for (unsigned int i = 0; i < pInfo->tHeader.nFramesPerDirection * (int)pInfo->tHeader.nFrames;)
             {
                 D2CmpGfxFrameStrc* pFrame = (D2CmpGfxFrameStrc*)(nOffset + pData);
                 void* const tPPixelData = pFrame->pPixelData;
@@ -264,7 +264,7 @@ void __fastcall GfxHashFreeEntry(D2CmpGfxHashStrc* pHash, int nUnused, D2PoolSys
         }
 
         FOG_AsyncDataFree(pAsync);
-        pInfo->pAsync = 0;
+        pInfo->tHeader.pAsync = 0;
     }
 
     FOG_FreeServerMemory(pMemPool, pEntry, ".\\SRC\\GfxHash.cpp", 0x8E, 0);
