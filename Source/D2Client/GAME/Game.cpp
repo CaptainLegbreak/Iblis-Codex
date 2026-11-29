@@ -2367,6 +2367,14 @@ void __cdecl GAME_StartClick()
     }
 }
 
+// An inline test, as the image has GAME_GetClickFlagsInline expanded behind it in GAME_ResetLeftClick: written
+// out as `pPlayer && pPlayer->dwUnitType == UNIT_PLAYER` the call sits one condition deeper and the compiler
+// calls the helper instead of expanding it.
+static inline int GAME_IsPlayerUnit(D2UnitStrc* pUnit)
+{
+    return pUnit && pUnit->dwUnitType == UNIT_PLAYER;
+}
+
 // 0x0044C060
 void __cdecl GAME_ResetLeftClick()
 {
@@ -2378,19 +2386,8 @@ void __cdecl GAME_ResetLeftClick()
     if (gbPositionalSound)
     {
         D2UnitStrc* pPlayer = CUNIT_GetPlayerUnit();
-        if (pPlayer && pPlayer->dwUnitType == UNIT_PLAYER)
-        {
-            // Written out: the image computes the flags here, behind both tests of the player, where the compiler
-            // calls GAME_GetClickFlagsInline instead of expanding it.
-            int nFlags = 0;
-            if (gbRunKeyHeld)
-                nFlags = 8;
-            if (gbAlwaysRun)
-                nFlags |= 8;
-            if (gbStandStillHeld)
-                nFlags |= 4;
-            PLAYER_PlayerCommand(2, sub_00468730(), sub_00468740(), nFlags);
-        }
+        if (GAME_IsPlayerUnit(pPlayer))
+            PLAYER_PlayerCommand(2, sub_00468730(), sub_00468740(), GAME_GetClickFlagsInline());
     }
 }
 
