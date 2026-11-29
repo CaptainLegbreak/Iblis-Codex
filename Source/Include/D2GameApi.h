@@ -32,3 +32,5 @@ extern int gdwGlobal_00882D14; // 0x00882D14
 extern int gnGamesGUIDs[1024]; // 0x00882D38
 extern D2ServerCallbackFunctions* gpD2EventCallbackTable; // 0x00883D50
 extern int gbD2ServerCallbackFunctionsInitialized; // 0x00883D54
+void __fastcall QUESTS_ObjectEvents(D2GameStrc* pGame, D2UnitStrc* pUnit); // 0x005449E0
+int __stdcall OBJECTS_SpawnNothing(int nArg); // 0x00551FF0

@@ -25,11 +25,6 @@ struct D2StaticPathStrc;
 extern "C" const char gszEmptyAssertText; // 0x006CC837
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
-void __fastcall CUNIT_DrawAutomapDiamond(int nX, int nY, unsigned char nColor); // 0x0045B1A0
-extern int gnAutomapOriginY; // 0x007A5208
-extern int gnAutomapOriginX; // 0x007A520C
-
-void __stdcall AUTOMAP_DrawRoomCollision(D2ActiveRoomStrc* pRoom); // 0x0045B4F0
 void __stdcall sub_0045B5F0_DrawRoomTileDebug(D2ActiveRoomStrc* pRoom); // 0x0045B5F0
 
 extern "C" __declspec(dllimport) int __stdcall wvsprintfA(char* szDest, const char* szFormat, va_list args); // 0x006CC4AC

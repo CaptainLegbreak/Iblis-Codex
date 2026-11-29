@@ -32,8 +32,6 @@ extern "C" const char gszEmptyAssertText; // 0x006CC837
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
 
-void __fastcall MSG_SendPartyCommand(int nCommand, int nUnitId); // 0x00478780
-
 void __cdecl ROSTER_RebuildRosterOrder(); // 0x00479AB0
 
 
@@ -41,12 +39,6 @@ struct D2PlayerDataStrc;
 
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
 
-
-void __fastcall MSG_SendPvpCommand(int nCommand, int nUnitId, int bSet); // 0x00478740
-
-void __cdecl GFX_UpdatePetFlags(); // 0x00478FA0
-
-void __fastcall WARDENCLIENT_UpdateOwnerPetFlags(int nOwnerId); // 0x00479230
 
 void __cdecl ROSTER_FreeRosterGroups(); // 0x004797C0
 
@@ -94,8 +86,6 @@ struct Unicode
 
     int isWhitespace() const;
 };
-
-void __fastcall PLAYERLIST_FreeRosterInfoList(D2RosterInfoStrc** pList);                                  // 0x004DC2B0
 
 unsigned short __fastcall CUNIT_GetPlayerPartyId(D2UnitStrc* pUnit);                           // 0x00465400
 
