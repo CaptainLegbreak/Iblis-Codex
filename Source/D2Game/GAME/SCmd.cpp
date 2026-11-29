@@ -267,6 +267,7 @@ extern "C" char* __cdecl strcpy(char* pDst, const char* pSrc);
 
 #define ITEMACTION_ONGROUND 3
 
+
 // 0x0053B0E0
 void __fastcall SCMD_WriteVariableValue(D2BitBufferStrc* pBuffer, unsigned int nValue)
 {
@@ -2813,6 +2814,18 @@ void __fastcall D2GAME_PACKETS_SendPacket0xA9_StateOff(D2ClientStrc* pClient, un
     packetA9.nState = nState;
 
     D2GAME_PACKETS_SendPacket(pClient, &packetA9, sizeof(packetA9));
+}
+
+// The bit buffer as the one function below takes it: as its `this`.
+struct D2BitBufferWriterStrc : D2BitBufferStrc
+{
+    void WriteBool(int bValue);
+};
+
+// 0x0053E2C0
+void D2BitBufferWriterStrc::WriteBool(int bValue)
+{
+    BITMANIP_Write(this, bValue != 0, 1);
 }
 
 // 0x0053E2E0
