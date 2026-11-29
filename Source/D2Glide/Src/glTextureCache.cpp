@@ -73,9 +73,8 @@ int __fastcall GLTEXTURECACHE_TexCacheInit(D2GlideTexCacheStrc* pCache, unsigned
     return pCache->nCount * nBlockSize + nStart;
 }
 
-// Kept noinline: a static whose callers here pass its arguments in registers (the #368 case).
 // 0x0050EA40
-static __declspec(noinline) void GLTEXTURECACHE_TexCacheAppendUsed(D2GlideTexCacheEntryStrc* pEntry, D2GlideTexCacheStrc* pCache)
+static void GLTEXTURECACHE_TexCacheAppendUsed(D2GlideTexCacheEntryStrc* pEntry, D2GlideTexCacheStrc* pCache)
 {
     if (!pCache->pHead)
     {
@@ -153,7 +152,7 @@ static void GLTEXTURECACHE_TexCacheAppendFree(D2GlideTexCacheEntryStrc* pEntry, 
 }
 
 // 0x0050EA80
-static D2GlideTexCacheEntryStrc* GLTEXTURECACHE_TexCachePopUsed(D2GlideTexCacheStrc* pCache)
+static inline D2GlideTexCacheEntryStrc* GLTEXTURECACHE_TexCachePopUsed(D2GlideTexCacheStrc* pCache)
 {
     D2GlideTexCacheEntryStrc* pEntry = pCache->pHead;
     if (!pEntry)
@@ -185,7 +184,7 @@ static D2GlideTexCacheEntryStrc* GLTEXTURECACHE_TexCachePopFree(D2GlideTexCacheS
 }
 
 // 0x0050EC40
-void __fastcall GLTEXTURECACHE_TexCacheEvict(D2GlideTexCacheStrc* pCache)
+inline void __fastcall GLTEXTURECACHE_TexCacheEvict(D2GlideTexCacheStrc* pCache)
 {
     if (!pCache->nUsed)
         return;

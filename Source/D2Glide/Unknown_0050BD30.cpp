@@ -346,7 +346,7 @@ void __cdecl GLIDE_ClearScreen()
 }
 
 // 0x0050C690
-static void __stdcall GLIDE_GetDrawRect(int bPerspective, int nScreenPanels, tagRECT* pRect, int* pOffset)
+static inline void __stdcall GLIDE_GetDrawRect(int bPerspective, int nScreenPanels, tagRECT* pRect, int* pOffset)
 {
     D2_ASSERT(pRect, 0x54);
 
@@ -779,9 +779,8 @@ void __cdecl GLIDE_InitTileVertices()
 extern D2GfxSettingsStrc* gpGfxSettings; // 0x007C9148
 
 // The original calls this getter from 0x50CD40 instead of inlining it.
-// Kept noinline: GLIDE_ShadowTileDraw (0x0050CD40) calls it out of line in the image; without it the compiler inlines it there.
 // 0x0050BF40
-__declspec(noinline) int __cdecl GLIDE_GetBlendedShadows()
+int __cdecl GLIDE_GetBlendedShadows()
 {
     return gpGfxSettings->bBlendedShadows;
 }
