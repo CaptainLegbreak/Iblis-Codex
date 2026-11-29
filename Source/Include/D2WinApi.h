@@ -1,7 +1,6 @@
 #pragma once
 // D2Win's exports that the other modules call: controls, fonts, text and the window.
 
-struct Character;
 struct D2CelFileStrc;
 struct D2CompositeUnitStrc;
 struct D2WinAnimImageStrc;
@@ -14,6 +13,7 @@ struct D2WinTextBoxStrc;
 struct D2WinTimerStrc;
 struct Obj004FA490;
 struct tagRECT;
+struct Unicode;
 
 extern "C" void __cdecl sub_004F8DC0_InitLookupTable(); // 0x004F8DC0
 int __stdcall D2Win_InitializeSpriteCache(int bWindowed, int nResolution); // 0x004F8F10
@@ -58,7 +58,7 @@ int __fastcall D2Win_10052_TEXTBOX_GetNumLines(D2WinTextBoxStrc* ptTextData); //
 int __fastcall TEXTBOX_GetCurrentLine(D2WinTextBoxStrc* ptTextData); // 0x004FB950
 int __fastcall TEXTBOX_GetSelection(D2WinTextBoxStrc* ptTextData); // 0x004FB990
 void __fastcall D2Win_10050_TEXTBOX_SetLine(D2WinTextBoxStrc* ptTextData, int nLine); // 0x004FB9D0
-void* __fastcall TEXTBOX_GetSelectedText(D2WinTextBoxStrc* pTextBox); // 0x004FBB30
+const Unicode* __fastcall TEXTBOX_GetSelectedText(D2WinTextBoxStrc* pTextBox); // 0x004FBB30
 void __fastcall TEXTBOX_SetColumnAlign(D2WinTextBoxStrc* ptTextData, int nColumn, int nAlignFlags); // 0x004FBCD0
 int __fastcall TEXTBOX_GetLineCount(D2WinTextBoxStrc* ptTextData); // 0x004FBD20
 int __fastcall TEXTBOX_SetScrollMaxSteps(D2WinTextBoxStrc* ptTextData, int nMaxSteps); // 0x004FC5E0
@@ -75,8 +75,8 @@ int __stdcall IMAGE_ForceNormalDrawMode(D2WinImageStrc* ptImageData, int nUnused
 int __stdcall IMAGE_GetFrameCount(D2WinImageStrc* ptImageData); // 0x004FD1B0
 void __fastcall TIMER_DisableSpaceKey(D2WinTimerStrc* ptTimerData); // 0x004FD830
 void __fastcall TIMER_SetRepeating(D2WinTimerStrc* ptTimerData); // 0x004FDA50
-void __fastcall EDITBOX_SetKeyFilter(D2WinEditBoxStrc* ptEditData, void* pfKeyFilter); // 0x004FDAD0
-void __fastcall EDITBOX_SetChangeCallback(D2WinEditBoxStrc* ptEditData, void* pfOnChange); // 0x004FDB00
+void __fastcall EDITBOX_SetKeyFilter(D2WinEditBoxStrc* ptEditData, int (__stdcall* pfKeyFilter)(D2WinControlStrc* pControl, int nCaret, const char* pKey)); // 0x004FDAD0
+void __fastcall EDITBOX_SetChangeCallback(D2WinEditBoxStrc* ptEditData, int (__stdcall* pfOnChange)(int nArg)); // 0x004FDB00
 int __stdcall D2Win_10078_IsNumber(D2WinControlStrc* pControl, int nUnused, const char* pChar); // 0x004FE770
 int __fastcall EDITBOX_SetAnsiText(D2WinControlStrc* pControl, const char* szText); // 0x004FFE10
 extern "C" int __fastcall IMAGE_GetAnimType(D2WinAnimImageStrc* ptAnim); // 0x00500310

@@ -79,7 +79,7 @@ void __fastcall sub_004FC9B0_SetText(D2WinControlStrc* pControl, const Unicode* 
 
 int __stdcall IMAGE_GetFrameCount(D2WinControlStrc* pBar); // 0x004FD1B0
 
-const Unicode* __fastcall D2Win_10077_EDITBOX_GetText(D2WinControlStrc* pControl); // 0x004FDD90
+const Unicode* __fastcall D2Win_10077_EDITBOX_GetText(D2WinEditBoxStrc* pEditBox); // 0x004FDD90
 
 
 
@@ -478,9 +478,9 @@ void __fastcall CHATDLG_ShowUserInfoDialog(const char* szUser, const char* szTex
 
 int __fastcall CHATDLG_ShowWait(const Unicode* pText, D2LaunchCallback pfnDone); // 0x0043FB50
 
-void __fastcall EDITBOX_SetKeyFilter(D2WinControlStrc* pControl, int (__stdcall* pfnCallback)(D2WinControlStrc*, int, const char*)); // 0x004FDAD0
+void __fastcall EDITBOX_SetKeyFilter(D2WinEditBoxStrc* pEditBox, int (__stdcall* pfnCallback)(D2WinControlStrc*, int, const char*)); // 0x004FDAD0
 
-void __fastcall EDITBOX_SetChangeCallback(D2WinControlStrc* pControl, int (__stdcall* pfnCallback)(int)); // 0x004FDB00
+void __fastcall EDITBOX_SetChangeCallback(D2WinEditBoxStrc* pEditBox, int (__stdcall* pfnCallback)(int)); // 0x004FDB00
 
 int __stdcall CHATDLG_JoinNameKey(D2WinControlStrc* pControl, int nArg, const char* pChar);            // 0x004450A0
 
@@ -536,7 +536,7 @@ static inline int ProgressBarValue(int nPercent)
 static __forceinline int FilterNoSeparator(D2WinControlStrc* pControl)
 {
     char szText[0x20];
-    const Unicode* pText = D2Win_10077_EDITBOX_GetText(pControl);
+    const Unicode* pText = D2Win_10077_EDITBOX_GetText(static_cast<D2WinEditBoxStrc*>(pControl));
     UNICODE_ToUtf8(szText, pText, 0x20);
     for (int i = 0; szText[i]; i += 1)
     {
@@ -727,14 +727,14 @@ void __cdecl COMCALLBACK_BuildCreateScreen()
     CONTROL_SetEscapeButton(gpPanelCancelButton);
     gpCreateName = CONTROL_Create(&gtCreateNameInit);
     sub_004FDD50_SetMaxLength(gpCreateName, 0x10);
-    EDITBOX_SetKeyFilter(gpCreateName, CHATDLG_IsNameChar);
-    EDITBOX_SetChangeCallback(gpCreateName, CHATDLG_OnCreateNameEnter);
+    EDITBOX_SetKeyFilter(static_cast<D2WinEditBoxStrc*>(gpCreateName), CHATDLG_IsNameChar);
+    EDITBOX_SetChangeCallback(static_cast<D2WinEditBoxStrc*>(gpCreateName), CHATDLG_OnCreateNameEnter);
     gpCreatePassword = CONTROL_Create(&gtCreatePasswordInit);
     sub_004FDD50_SetMaxLength(gpCreatePassword, 0x10);
-    EDITBOX_SetKeyFilter(gpCreatePassword, CHATDLG_IsPrintableChar);
+    EDITBOX_SetKeyFilter(static_cast<D2WinEditBoxStrc*>(gpCreatePassword), CHATDLG_IsPrintableChar);
     gpCreateDesc = CONTROL_Create(&gtCreateDescInit);
     sub_004FDD50_SetMaxLength(gpCreateDesc, 0x20);
-    EDITBOX_SetKeyFilter(gpCreateDesc, sub_004435D0_IsTextChar);
+    EDITBOX_SetKeyFilter(static_cast<D2WinEditBoxStrc*>(gpCreateDesc), sub_004435D0_IsTextChar);
 // build: symbol ?gszLevelDiffText@* 0x0070EBD0
     sprintf(gszLevelDiffText, gszFormatD, 4);
 // build: symbol ?gszMaxPlayersText@* 0x0070EBD4
@@ -744,16 +744,16 @@ void __cdecl COMCALLBACK_BuildCreateScreen()
         gpMaxPlayerControl = CONTROL_Create(&gtMaxPlayersEditInit);
         sub_004FFE10_SetTextA(gpMaxPlayerControl, gszMaxPlayersText);
         sub_004FDD50_SetMaxLength(gpMaxPlayerControl, 3);
-        EDITBOX_SetKeyFilter(gpMaxPlayerControl, D2Win_10078_IsNumber);
-        EDITBOX_SetChangeCallback(gpMaxPlayerControl, CHATDLG_OnMaxPlayersEnter);
+        EDITBOX_SetKeyFilter(static_cast<D2WinEditBoxStrc*>(gpMaxPlayerControl), D2Win_10078_IsNumber);
+        EDITBOX_SetChangeCallback(static_cast<D2WinEditBoxStrc*>(gpMaxPlayerControl), CHATDLG_OnMaxPlayersEnter);
         gpLevelDiffCheck = (D2WinButtonStrc *)CONTROL_Create(&gtLevelDiffCheckInit);
         BUTTON_SetIsPressed(gpLevelDiffCheck, 1);
         gpLevelDiffBoxImage = CONTROL_Create(&gtLevelDiffBoxImageInit);
         gpLevelDiffEdit = CONTROL_Create(&gtLevelDiffEditInit);
         sub_004FFE10_SetTextA(gpLevelDiffEdit, gszLevelDiffText);
         sub_004FDD50_SetMaxLength(gpLevelDiffEdit, 3);
-        EDITBOX_SetKeyFilter(gpLevelDiffEdit, D2Win_10078_IsNumber);
-        EDITBOX_SetChangeCallback(gpLevelDiffEdit, CHATDLG_OnLevelDiffEnter);
+        EDITBOX_SetKeyFilter(static_cast<D2WinEditBoxStrc*>(gpLevelDiffEdit), D2Win_10078_IsNumber);
+        EDITBOX_SetChangeCallback(static_cast<D2WinEditBoxStrc*>(gpLevelDiffEdit), CHATDLG_OnLevelDiffEnter);
 // build: symbol ?CONTROL_SetEnabled@* 0x004F96F0
         CONTROL_SetEnabled(gpLevelDiffEdit, 0);
         gpLevelDiffLabel = CONTROL_Create(&gtLevelDiffLabelInit);
@@ -930,7 +930,7 @@ int __stdcall CHARSEL_SendChatLine(int nArg)
 {
     char szText[0x100];
 
-    const Unicode* pText = D2Win_10077_EDITBOX_GetText(gpChatEdit);
+    const Unicode* pText = D2Win_10077_EDITBOX_GetText(static_cast<D2WinEditBoxStrc*>(gpChatEdit));
     if (pText && UNICODE_StrLen(pText))
     {
         UNICODE_ToAscii(szText, pText, 0x100);
@@ -1611,7 +1611,7 @@ static int COMCALLBACK_DispatchMessage(D2LaunchMsgStrc* pMsg)
 // 0x004477A0
 void __cdecl COMCALLBACK_RefreshChatButtons()
 {
-    const Unicode* pText = D2Win_10077_EDITBOX_GetText(gpChatEdit);
+    const Unicode* pText = D2Win_10077_EDITBOX_GetText(static_cast<D2WinEditBoxStrc*>(gpChatEdit));
     int bHasText = 0;
     if (pText && UNICODE_StrLen(pText))
         bHasText = 1;
