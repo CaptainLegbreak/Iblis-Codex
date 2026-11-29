@@ -129,7 +129,7 @@ D2GfxLightStrc* __stdcall D2Common_10958(D2UnitStrc* pUnit, void* pValue); // 0x
 
 void __stdcall PATH_FreeDynamicPath(D2PoolSystemStrc* pMemPool, D2DynamicPathStrc* pDynamicPath); // 0x00648460
 
-void __stdcall D2Common_10228(D2UnitStrc* pUnit); // 0x00649F50
+void __stdcall PATH_RemoveCollisionFootprint(D2UnitStrc* pUnit); // 0x00649F50
 
 void __stdcall UNITROOM_RemoveUnitFromRoom(D2UnitStrc* pUnit); // 0x0064C370
 
@@ -1006,7 +1006,7 @@ void __fastcall MONSTER_FreeClientUnit(D2UnitStrc* pUnit)
 
     if (gpAct)
     {
-        D2Common_10228(pUnit);
+        PATH_RemoveCollisionFootprint(pUnit);
         UNITROOM_RemoveUnitFromRoom(pUnit);
         CUNIT_FreeLight(pUnit);
     }

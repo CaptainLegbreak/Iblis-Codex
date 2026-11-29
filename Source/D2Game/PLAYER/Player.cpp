@@ -573,7 +573,7 @@ void __fastcall D2GAME_SendPacket0x8E_CorpseAssign_ToAllPlayers(D2GameStrc* pGam
 #define COLLIDE_MASK_CORPSE 0x9C19
 
 
-void __stdcall D2Common_10231(D2DynamicPathStrc* pPath, D2UnitStrc* pUnit, D2ActiveRoomStrc* pRoom, int nX, int nY); // 0x00650C20
+void __stdcall PATH_ForceTeleportUnit(D2DynamicPathStrc* pPath, D2UnitStrc* pUnit, D2ActiveRoomStrc* pRoom, int nX, int nY); // 0x00650C20
 
 // 0x005352C0
 void __fastcall PLAYER_PlaceCorpse(D2GameStrc* pGame, D2ActiveRoomStrc* hRoom, int nPlayerGUID, D2CoordStrc* pCoord)
@@ -588,7 +588,7 @@ void __fastcall PLAYER_PlaceCorpse(D2GameStrc* pGame, D2ActiveRoomStrc* hRoom, i
         return;
     }
 
-    D2Common_10231(pPlayer->pDynamicPath, pPlayer, hRoom, pCoord->nX, pCoord->nY);
+    PATH_ForceTeleportUnit(pPlayer->pDynamicPath, pPlayer, hRoom, pCoord->nX, pCoord->nY);
     pPlayer->dwFlags |= UNITFLAG_TARGETABLE;
 
     UNITS_ChangeAnimMode(pPlayer, PLRMODE_DEAD);

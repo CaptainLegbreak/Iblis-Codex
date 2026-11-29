@@ -1158,7 +1158,7 @@ void __fastcall MISSILE_FreeMissileUnit(D2UnitStrc* pMissile)
     GFX_FreeGfxData(pMissile);
     if (gpAct)
     {
-        D2Common_10228(pMissile);
+        PATH_RemoveCollisionFootprint(pMissile);
         UNITROOM_RemoveUnitFromRoom(pMissile);
     }
     PATH_FreeDynamicPath(0, pMissile->pDynamicPath);

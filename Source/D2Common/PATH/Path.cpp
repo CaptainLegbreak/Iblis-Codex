@@ -734,7 +734,7 @@ void __stdcall PATH_SetVelocity(D2DynamicPathStrc* pDynamicPath, int nVelocity, 
 }
 
 // 0x00649F50
-inline void __stdcall D2Common_10228(D2UnitStrc* pUnit)
+inline void __stdcall PATH_RemoveCollisionFootprint(D2UnitStrc* pUnit)
 {
     if (pUnit->pDynamicPath)
     {
@@ -1187,7 +1187,7 @@ void __stdcall PATH_SetUnitDeadCollision(D2UnitStrc* pUnit, BOOL bForGameLogic)
     D2DynamicPathStrc* pPath = pUnit->pDynamicPath;
     if (bForGameLogic || pUnit->dwUnitType != UNIT_MONSTER)
     {
-        D2Common_10228(pUnit);
+        PATH_RemoveCollisionFootprint(pUnit);
         COLLISION_SetMaskWithSizeXY(pPath->pRoom, pPath->wPosX, pPath->wPosY, PATH_CORPSE_SIZE, PATH_CORPSE_SIZE, COLLIDE_CORPSE);
     }
     else
