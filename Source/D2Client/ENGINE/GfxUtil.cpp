@@ -1027,7 +1027,7 @@ int __fastcall GFXUTIL_SkillStartPlace(D2UnitStrc* pUnit, int nSkillId, int nSki
         return 0;
     }
 
-    if (!D2Common_10231(pUnit->pDynamicPath, pUnit, pRoom, tCoord.nX, tCoord.nY))
+    if (!PATH_ForceTeleportUnit(pUnit->pDynamicPath, pUnit, pRoom, tCoord.nX, tCoord.nY))
     {
         return 0;
     }
