@@ -76,6 +76,7 @@ Tested each unit with its module's default flags; listed are the functions that 
 
 ### Status
 
+- *00:15 UTC (11-29):* **lane 2: you were given the noinline row at 15:45 PT; I have been on it since 20:30 UTC, so here is the hand-over.** Merged or Ready from me: SoundInst.cpp 0x4B9590 (#517), CharSel.cpp, AiGeneral.cpp, MonsterTbls.cpp x2, Game.cpp (#517/#518), BnSend.cpp x3 (#519), the Glide floor and subtile caches (#520), and Ready: lane3/d3d-append (the three D3D caches: also part of your register-shim group, so merge-tree against it), button-hover, units-collision. Three rules found, all under Compiler notes: the for-step rule, callers that are another source file, and hand-written copies of a static's body. The survey of every remaining keyword (callee, its address, the callers that change without it) is appended below as "noinline survey". Tried and not equal: Preset.cpp, D2Comp.cpp x2, dLightMap.cpp, a3q3.cpp, ItemsMagic.cpp, D2WinFont.cpp, D2Sound GetChannelEntry (loop rule); StatsEx.cpp GetStatsArray, Inventory.cpp PlaceItemInBeltGrid, Tilecmp.cpp TileHasNonKeyPixel, Items.cpp ITEMS_CheckItemFlag with its five inline copies made calls (copy rule). The row is yours from here; I stop on noinline once my three Ready lines land. **Taking: Storm and Fog piece files and the `volatile` row.**
 - *00:08 UTC (11-29):* units-collision posted Ready. Open Ready lines: d3d-append, button-hover, units-collision (glide-append is in #520). Day's count on `noinline`: 106 this morning; these four and the merged ones bring it to 89 when all are in.
 - *23:54 UTC:* button-hover posted Ready. units-collision (Units.cpp: a noinline dummy callee with a made-up body replaced by a call of the real UNITS_TestCollision) is in its full build. Open Ready lines: glide-append, d3d-append, button-hover.
 - *23:39 UTC:* d3d-append posted Ready. button-hover (D2WinButton.cpp, one noinline by the same rule) is in its full build. Tried and not equal by this rule: StatsEx.cpp STATLIST_GetStatsArray (its three callers expand it once the copy is a call), Inventory.cpp INVENTORY_PlaceItemInBeltGrid.
@@ -288,3 +289,109 @@ Once the open branches land, about 190 Storm, 48 Fog and 42 D2CMP placeholders r
 - 0x4101C0, the log thread in Fog: it only matches if the dequeue is forced inline, and adding a forceinline isn't allowed; left in `Unknown_004101C0.cpp`.
 - SBig pieces still outside SBig.cpp: Shl, SubUInt, Sub, ToStr, Div, Gcd, PowMod, IsPrime and InvMod compile in SBig.cpp only as context; their own bodies differ there (several rank-1 copies need /GS-), so their pieces stay. The array-method pieces (Unknown_00421110, 004211C0, 004212F0, 00421EA0) are next.
 - 0x6BE190 (gamma table, asserts at lines 14-16) sits inside Excel.cpp's run, but its asserts say it comes from a short file of its own; left as a placeholder.
+
+
+### noinline survey (#516 plus lane 3's branches, 21:45 UTC 11-28)
+
+Each keyword removed alone and the unit rebuilt: the callers listed are the functions that change.
+
+| file | callee | address | callers that change | position |
+|---|---|---|---|---|
+| D2BNClient/BnDownload.cpp | BNDOWNLOAD_ConfigureLog | 0x00518C70 | 0x00520CB0 0x00520D70 | callee below all callers |
+| D2BNClient/BnDownload.cpp | BNDOWNLOAD_SetArchiveName | 0x0051EA80 | 0x00521220 | callee below all callers |
+| D2BNClient/BnDownload.cpp | BNDOWNLOAD_SetCheckRevisionValue | 0x0051E3B0 | 0x00520F60 0x00521220 | callee below all callers |
+| D2BNClient/BnSend.cpp | BNSEND_BuildCDKeyInfoForSlot | 0x0051E340 | 0x00521DC0 | callee below all callers |
+| D2BNClient/BnSend.cpp | BNSEND_DispatchPacket | 0x00521B00 | 0x0051C760 | callee above all callers |
+| D2BNClient/BnSend.cpp | BNSEND_FreeChannelList | 0x0051AC20 | 0x0051C470 | callee below all callers |
+| D2BNClient/BnSend.cpp | BNSEND_FreeGamesList | 0x0051B210 | 0x0051C470 | callee below all callers |
+| D2BNClient/BnSend.cpp | BNSEND_GetSockName | 0x0051C9E0 | 0x00521BF0 | callee below all callers |
+| D2BNClient/BnSend.cpp | BNSEND_SendLeaveChat | 0x0051AF20 | 0x0051C460 | callee below all callers |
+| D2CMP/SRC/CelCmp.cpp | CelGameDirToFileDir | 0x00600C90 | 0x006015D0 | callee below all callers |
+| D2CMP/SRC/Tilecmp.cpp | TileHasNonKeyPixel | 0x00609940 | 0x00609980 | callee below all callers |
+| D2Client/DRAW/dLightMap.cpp | DLIGHTMAP_ApproxDistance | 0x004740D0 | 0x004748D0 0x004755A0 | callee below all callers |
+| D2Client/ENGINE/Gfx.cpp | GFX_SetAiTimerClamped | 0x0046CBD0 | 0x0046D780 | callee below all callers |
+| D2Client/GAME/Game.cpp | GAME_PushRegisterState | 0x00451F10 | 0x0044F360 | callee above all callers |
+| D2Client/GAME/Game.cpp | GAME_RegisterWindowHandlers | 0x00451F20 | 0x0044D550 | callee above all callers |
+| D2Client/GAME/Roster.cpp | ROSTER_RebuildRosterOrder | 0x00479AB0 | 0x0047A850 0x0047A8B0 | callee below all callers |
+| D2Client/Sound/SoundInst.cpp | SOUNDINST_RefreshHint | 0x004BA760 | 0x004BA790 | callee below all callers |
+| D2Client/Sound/SoundInst.cpp | SOUNDINST_SetValue | 0x004B9B50 | 0x004B9EF0 0x004BAAB0 | callee below all callers |
+| D2Client/UI/CmdTbl.cpp | CMDTBL_CheckWheelKey | 0x00469420 | 0x00469C20 | callee below all callers |
+| D2Client/UI/SkillDesc.cpp | SKILLDESC_FormatSignedDecimal | 0x004E7430 | 0x004E7A90 0x004E7B90 0x004E85C0 | callee below all callers |
+| D2Client/UI/SkillDesc.cpp | SKILLDESC_FormatSignedInt | 0x004E73E0 | 0x004E7A90 0x004E7B90 | callee below all callers |
+| D2Client/UI/dialog.cpp | DIALOG_IsChatKey | 0x004B7970 | 0x004B7A90 | callee below all callers |
+| D2Client/UI/inv.cpp | INV_ClearButton | 0x00487EA0 | 0x00487ED0 | callee below all callers |
+| D2Client/UI/inv.cpp | INV_ResetHover | 0x00487990 | 0x004894D0 | callee below all callers |
+| D2Client/UI/inv_0048DD90.cpp | INV_IsInTradeGrid | ? | 0x00492310 |  |
+| D2Client/UI/inv_00491D20.cpp | INV_IsInNpcPanelRect | 0x00486E10 | 0x00491D20 | callee below all callers |
+| D2Client/UI/text.cpp | sub_0049D5A0_UpdateTextBox | ? | 0x004A0770 0x004A0E70 |  |
+| D2Client/UNIT/Monster.cpp | CUNIT_SetOverlayWithSound | ? | 0x004AFF60 |  |
+| D2Client/UNIT/Monster.cpp | MONSTER_RefreshMonsterMode | 0x004AE1D0 | 0x004AFF60 | callee below all callers |
+| D2Client/UNIT/UnitSnd.cpp | UNITSND_AddUnitSoundRefs | 0x004CC160 | 0x004CC410 | callee below all callers |
+| D2Client/UNIT/UnitSnd.cpp | UNITSND_GetTileMaterial | 0x004CAD60 | 0x004CADB0 | callee below all callers |
+| D2Client/UNIT/UnitSnd.cpp | UNITSND_ReadSoundTick | 0x004CAB30 | 0x004CB460 | callee below all callers |
+| D2Client/Unknown_004EDCA0.cpp | SKILLDESC_GetETypeDamageStr | 0x004E6F60 | 0x004EDCA0 | callee below all callers |
+| D2Common/DATATBLS/DataTbls.cpp | DATATBLS_GetMissileDebugName | 0x00612030 | 0x00612050 | callee below all callers |
+| D2Common/DATATBLS/MonsterTbls.cpp | DATATBLS_GetNextIntToken | 0x00654410 | 0x00654440 | callee below all callers |
+| D2Common/DRLG/Maze.cpp | DRLGMAZE_LinkMazeRooms | 0x00670880 | 0x00670F60 0x006714D0 0x00672810 0x00673320 0x00673B30 | callee below all callers |
+| D2Common/DRLG/Preset.cpp | SKILLDESC_ValidateMonsterId | ? | 0x00665950 |  |
+| D2Common/DRLG/RoomTile.cpp | DRLGROOMTILE_InitFloorTileData | 0x0066DEF0 | 0x0066E620 0x0066E940 0x0066E9B0 | callee below all callers |
+| D2Common/INVENTORY/Inventory.cpp | INVENTORY_CompareWithItemsParentInventory | 0x0063AD50 | 0x0063AD90 | callee below all callers |
+| D2Common/INVENTORY/Inventory.cpp | INVENTORY_GetItemFromBodyLoc | 0x0063BDE0 | 0x0063D2B0 | callee below all callers |
+| D2Common/INVENTORY/Inventory.cpp | INVENTORY_PlaceItemInBeltGrid | 0x0063C4C0 | 0x0063C4F0 | callee below all callers |
+| D2Common/ITEMS/ItemMods.cpp | ITEMMODS_AddValueStatEx | 0x0065D070 | 0x0065D950 | callee below all callers |
+| D2Common/ITEMS/Items.cpp | ITEMS_CheckItemFlag | 0x006280A0 | 0x0062EFB0 | callee below all callers |
+| D2Common/ITEMS/Items.cpp | ITEMS_ReadStatFromItemBitstream | 0x0062AC80 | 0x0062CBE0 | callee below all callers |
+| D2Common/ITEMS/Items.cpp | ITEMS_WriteBitsToBitstream | 0x0062AF50 | 0x0062FFF0 | callee below all callers |
+| D2Common/ITEMS/Items.cpp | STATES_CheckState | 0x00639DF0 | 0x0062C100 | callee above all callers |
+| D2Common/Stats/StatsEx.cpp | STATLIST_GetStatsArray | 0x00624F40 | 0x00626E10 0x00627860 0x00627A40 | callee below all callers |
+| D2Common/UNITS/Units.cpp | sub_00622920_TestCollision | ? | 0x00622AA0 |  |
+| D2Common/Unknown_00668510.cpp | sub_00668510_MakeCode | 0x00668510 | 0x00668600 0x00668A90 | callee below all callers |
+| D2Direct3D/Src/d3dFloorCache.cpp | sub_006BB150_AppendTail | ? | 0x006BB2D0 |  |
+| D2Direct3D/Src/d3dSubtileCache.cpp | sub_006BAB30_AppendTail | ? | 0x006BACB0 |  |
+| D2Direct3D/Src/d3dTextureCache.cpp | sub_006BA5C0_AppendTail | ? | 0x006BA760 |  |
+| D2Game/Ai/AiThink4.cpp | AITHINK_TryPetFollowOwner | 0x005E45D0 | 0x005EC6C0 0x005ECEE0 0x005ED2A0 | callee below all callers |
+| D2Game/GAME/Game.cpp | GAME_SendGameInit | 0x0052C260 | 0x0052FA50 | callee below all callers |
+| D2Game/ITEMS/ItemMode.cpp | ITEMMODE_IsSkillUsable | 0x0055C4D0 | 0x0055C560 | callee below all callers |
+| D2Game/ITEMS/ItemsMagic.cpp | ITEMS_AddPotentialMagicAffix | 0x005C0D00 | 0x005C1560 | callee below all callers |
+| D2Game/ITEMS/ItemsMagic.cpp | SKILLITEM_PercentWithMinimum | 0x005C0D40 | 0x005C2AF0 0x005C2D40 | callee below all callers |
+| D2Game/MONSTER/Monster.cpp | MONSTER_GetExperienceBonus | 0x00573910 | 0x00573930 | callee below all callers |
+| D2Game/MONSTER/Monster.cpp | MONSTER_GetHpBonus | 0x005738F0 | 0x00573930 | callee below all callers |
+| D2Game/MONSTER/MonsterUnique.cpp | D2GAME_BOSSES_AssignUMod | 0x005A4850 | 0x005A49B0 | callee below all callers |
+| D2Game/MONSTER/MonsterUnique.cpp | MONSTERUNIQUE_GetUModCount | 0x005A0260 | 0x005A48C0 | callee below all callers |
+| D2Game/PLAYER/PlrSave2.cpp | PLRSAVE2_WriteItemSection | 0x005697B0 | 0x005697F0 | callee below all callers |
+| D2Game/Quests/QUESTS.CPP | QUESTS_SendCurrentFlags | 0x00544520 | 0x00546270 | callee below all callers |
+| D2Game/Quests/a1q5.cpp | ACT1Q5_UpdateUnitGUIDLists | 0x00594740 | 0x00595010 | callee below all callers |
+| D2Game/Quests/a3q3.cpp | ACT3Q3_SpawnFetishBoss | 0x005B9930 | 0x005B9A30 | callee below all callers |
+| D2Game/Unknown_0054DAC0.cpp | MONSTERREGION_IsSpecialBaseMonster | 0x0054EC40 | 0x0054EC90 | callee below all callers |
+| D2Game/Unknown_0054DAC0.cpp | MONSTERREGION_SpawnMonsterAtFreePosition | 0x0054E190 | 0x0054EC90 | callee below all callers |
+| D2Gfx/SRC/Window.cpp | D2GFX_SetPalette | 0x004F63D0 | 0x004F5FA0 0x004F6080 | callee above all callers |
+| D2Glide/Src/glFloorCache.cpp | GLFLOORCACHE_FloorCacheAppendUsed | 0x0050F4D0 | 0x0050F670 | callee below all callers |
+| D2Glide/Src/glSubtileCache.cpp | GLSUBTILECACHE_TileCacheAppendUsed | 0x0050EF40 | 0x0050F0F0 | callee below all callers |
+| D2Glide/Src/glTextureCache.cpp | GLTEXTURECACHE_TexCacheAppendUsed | 0x0050EA40 | 0x0050EBE0 | callee below all callers |
+| D2Glide/Unknown_0050BD30.cpp | sub_0050BF40_GlideGetBlendedShadows | 0x007C9148 | 0x0050CD40 | callee above all callers |
+| D2Launch/Unknown_0043B7A0.cpp | CHARSEL_ReportStatus | 0x0043BF40 | 0x0043C180 | callee below all callers |
+| D2Multi/Src/ChatDlg.cpp | CHARSEL_CancelGameCreate | 0x0043F850 | 0x004438C0 | callee below all callers |
+| D2Multi/Src/ChatDlg.cpp | CHATDLG_CopyName | 0x00443F50 | 0x004403F0 | callee above all callers |
+| D2Multi/Src/ChatDlg.cpp | CHATDLG_DestroyGameListControls | 0x00444E20 | 0x0043F720 | callee above all callers |
+| D2Multi/Src/ChatDlg.cpp | CHATDLG_GetConnectStatus | 0x0043DC30 | 0x00445DF0 | callee below all callers |
+| D2Multi/Src/ChatDlg.cpp | CHATDLG_SendPendingText | 0x00442E00 | 0x00441500 | callee above all callers |
+| D2Multi/Src/ChatDlg.cpp | CHATDLG_SetMainControlState | 0x0043DAD0 | 0x004453B0 | callee below all callers |
+| D2Multi/Src/ChatDlg.cpp | CHATDLG_WriteUserData | 0x0043F5F0 | 0x00443F80 | callee below all callers |
+| D2Sound/Src/D2SoundSmp.cpp | D2SOUNDSMP_InitWaveFormat | 0x00516720 | 0x005153C0 | callee above all callers |
+| D2Sound/Unknown_00513BC0.cpp | D2SOUND_DestroyStreamChannel | 0x005147B0 | 0x00514060 | callee above all callers |
+| D2Sound/Unknown_00513BC0.cpp | D2SOUND_GetChannelEntry | 0x00514710 | 0x00514990 | callee below all callers |
+| D2Win/Src/D2Comp.cpp | D2COMP_LoadCofFile | 0x00503250 | 0x00503340 | callee below all callers |
+| D2Win/Src/D2Comp.cpp | D2COMP_SetupGfxData | 0x005038A0 | 0x00503A50 | callee below all callers |
+| D2Win/Src/D2WinButton.cpp | BUTTON_IsPointInside | 0x00500C20 | 0x00500DB0 | callee below all callers |
+| D2Win/Src/D2WinEditBox.cpp | EDITBOX_ClearSelection | 0x004FDCC0 | 0x004FE9F0 | callee below all callers |
+| D2Win/Src/D2WinFont.cpp | D2Win_AllocateSplitText | 0x005028E0 | 0x00502970 | callee below all callers |
+| Fog/Src/ErrorManager.cpp | ERRORMANAGER_DebugPrintV | 0x004080B0 | 0x004082C0 | callee below all callers |
+| Fog/Src/ErrorManager.cpp | ERRORMANAGER_GetCpuSignature | 0x0040E960 | 0x0040E980 0x0040EA00 | callee below all callers |
+| Fog/Src/ErrorManager.cpp | ERRORMANAGER_GetCurrentThreadId | 0x00401690 | 0x004082E0 | callee below all callers |
+| Fog/Src/ErrorManager.cpp | ERRORMANAGER_GetModuleDirectory | 0x00406B60 | 0x00408CE0 | callee below all callers |
+| Fog/Src/ErrorManager.cpp | ERRORMANAGER_ReportNestedError | 0x004088C0 | 0x00408900 | callee below all callers |
+| Fog/Src/ErrorManager.cpp | ERRORMANAGER_SetCrashHandler | 0x00403F60 | 0x00408CE0 | callee below all callers |
+| Fog/Src/ErrorManager.cpp | ERRORMANAGER_StartDbgHelpThread | 0x004016A0 | 0x00408CE0 | callee below all callers |
+| Fog/Src/ErrorManager.cpp | ERRORMANAGER_StrLCopy | 0x00404110 | 0x004040B0 | callee above all callers |
+| Fog/Src/ErrorManager.cpp | ERRORMANAGER_TerminateCurrentProcess | 0x004013C0 | 0x004082E0 | callee below all callers |
+| Fog/Src/ErrorManager.cpp | FOG_DisplayHalt | 0x00408A60 | 0x00406D30 0x00407050 0x00409370 0x00409490 0x004095E0 0x00409700 ... | between |
