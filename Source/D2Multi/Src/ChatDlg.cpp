@@ -748,7 +748,7 @@ void __fastcall CHATDLG_SelectEntry(const char* szName, int nValueA, int nValueB
 
 
 
-int __stdcall sub_004438C0_OnCancel(int nArg); // 0x004438C0
+int __stdcall CHATDLG_OnCreateCancel(int nArg); // 0x004438C0
 
 int __stdcall CHATDLG_SelectNormal(int nArg); // 0x00443C20
 
@@ -4730,7 +4730,7 @@ static void CHATDLG_ShowGameInfo(int nIndex)
     }
 }
 
-static int __stdcall sub_004450D0_OnGameListEvent(SMSGHANDLER_PARAMS* pMsg)
+static int __stdcall CHATDLG_OnGameListEvent(SMSGHANDLER_PARAMS* pMsg)
 {
 // build: symbol ?gpGameList@* 0x00798BC0
     const int nSelection = sub_004FB990_GetSelection(gpGameList);
@@ -5191,7 +5191,7 @@ int __stdcall CHATDLG_PollMcp(int nArg)
 }
 
 // 0x004438C0
-int __stdcall sub_004438C0_OnCancel(int nArg)
+int __stdcall CHATDLG_OnCreateCancel(int nArg)
 {
     CHATDLG_ResetControls();
 // build: symbol ?CHARSEL_CancelGameCreate@* 0x0043F850
@@ -5996,21 +5996,21 @@ int __stdcall CHATDLG_OnLevelRestrictToggle(int nArg)
 }
 
 // 0x004456A0
-int __stdcall sub_004456A0_OnEnter(int nArg)
+int __stdcall CHATDLG_OnCreateNameEnter(int nArg)
 {
     CHATDLG_UpdateCreateButton();
     return 1;
 }
 
 // 0x004456B0
-int __stdcall sub_004456B0_OnEnter(int nArg)
+int __stdcall CHATDLG_OnMaxPlayersEnter(int nArg)
 {
     CHATDLG_UpdateCreateButton();
     return 1;
 }
 
 // 0x004456C0
-int __stdcall sub_004456C0_OnEnter(int nArg)
+int __stdcall CHATDLG_OnLevelDiffEnter(int nArg)
 {
     CHATDLG_UpdateCreateButton();
     return 1;
@@ -7161,7 +7161,7 @@ D2WinControlInitStrc gtJoinPasswordInit = { // 0x0070D750
 D2WinControlInitStrc gtGameListInit = { // 0x0070D780
     4, 432, 393, 160,
     173, 0, 0, &gpBnetJoinGameScrollBarsCelFile,
-    (int)(unsigned int)&sub_004450D0_OnGameListEvent, (int)&gData_0070CDB8, (int)&gData_0070CD84, 5
+    (int)(unsigned int)&CHATDLG_OnGameListEvent, (int)&gData_0070CDB8, (int)&gData_0070CD84, 5
 };
 
 D2WinControlInitStrc gtJoinButtonInit = { // 0x0070D7B0
@@ -7730,7 +7730,7 @@ extern "C" struct d2data_0070EB30_t gData_0070EB30 = { // 0x0070EB30
         0x20, 0x00, 0x00, 0x00, 0x0D, 0x00, 0x00, 0x00, 0xEF, 0x13, 0x00, 0x00
     },
     &gpBnetCancelButtonBlankCelFileB,
-    &sub_004438C0_OnCancel,
+    &CHATDLG_OnCreateCancel,
     { 0 }
 };
 #pragma comment(linker, "/alternatename:?gtPanelCancelButtonInit@@3UD2WinControlInitStrc@@A=_gData_0070EB30")

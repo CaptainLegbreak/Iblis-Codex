@@ -12265,7 +12265,7 @@
     {
      "va": "0x004438C0",
      "length": 23,
-     "name": "?sub_004438C0_OnCancel@@YGHH@Z"
+     "name": "?CHATDLG_OnCreateCancel@@YGHH@Z"
     },
     {
      "va": "0x004438E0",
@@ -12382,17 +12382,17 @@
     {
      "va": "0x004456A0",
      "length": 13,
-     "name": "?sub_004456A0_OnEnter@@YGHH@Z"
+     "name": "?CHATDLG_OnCreateNameEnter@@YGHH@Z"
     },
     {
      "va": "0x004456B0",
      "length": 13,
-     "name": "?sub_004456B0_OnEnter@@YGHH@Z"
+     "name": "?CHATDLG_OnMaxPlayersEnter@@YGHH@Z"
     },
     {
      "va": "0x004456C0",
      "length": 13,
-     "name": "?sub_004456C0_OnEnter@@YGHH@Z"
+     "name": "?CHATDLG_OnLevelDiffEnter@@YGHH@Z"
     },
     {
      "va": "0x00445A80",
