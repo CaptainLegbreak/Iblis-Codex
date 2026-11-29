@@ -38684,7 +38684,7 @@
     {
      "va": "0x00564CA0",
      "length": 6,
-     "name": "_sub_00564CA0"
+     "name": "?sub_00564CA0@@YAHXZ"
     },
     {
      "va": "0x00604A30",
@@ -47015,7 +47015,7 @@
     {
      "va": "0x005C3400",
      "length": 20,
-     "name": "@SKILLS_IsDimVisionOrTerrorState@4"
+     "name": "?SKILLS_IsDimVisionOrTerrorState@@YIHH@Z"
     },
     {
      "va": "0x005C3420",
@@ -52150,7 +52150,7 @@
     {
      "va": "0x005A0160",
      "length": 21,
-     "name": "@MONSTERUNIQUE_SetNameSeed@8"
+     "name": "?MONSTERUNIQUE_SetNameSeed@@YIXPAUD2UnitStrc@@G@Z"
     },
     {
      "va": "0x005A0180",
@@ -52170,7 +52170,7 @@
     {
      "va": "0x005A0200",
      "length": 21,
-     "name": "@MONSTERUNIQUE_SetBossHcIdx@8"
+     "name": "?MONSTERUNIQUE_SetBossHcIdx@@YIXPAUD2UnitStrc@@G@Z"
     },
     {
      "va": "0x005A0220",
@@ -52644,7 +52644,7 @@
     {
      "va": "0x005A6190",
      "length": 23,
-     "name": "@MONSTERMODE_GetAiParamFromUnit@4"
+     "name": "?MONSTERMODE_GetAiParamFromUnit@@YIIPAUD2UnitStrc@@@Z"
     },
     {
      "va": "0x005A61B0",

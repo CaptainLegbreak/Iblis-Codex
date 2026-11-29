@@ -700,7 +700,7 @@ int __fastcall SKILLS_GetSkillValue(int nSkillId)
 }
 
 // 0x005C3400
-extern "C" __declspec(dllexport) int __fastcall SKILLS_IsDimVisionOrTerrorState(int nValue) {
+int __fastcall SKILLS_IsDimVisionOrTerrorState(int nValue) {
     if (nValue != 0x17) {
         return nValue == 0x38;
     }
