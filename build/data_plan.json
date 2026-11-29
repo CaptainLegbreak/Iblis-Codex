@@ -3609,13 +3609,11 @@
    "state": "included"
   },
   "Source/D2Common/PATH/PathWF.cpp": {
-   "bytes": 168,
-   "definitions": 3,
-   "externs": [],
-   "fn_types": {},
-   "include": "gen/data/Source/D2Common/PATH/PathWF.inc",
+   "bytes": 0,
+   "definitions": 0,
    "lang": "cpp",
-   "state": "included"
+   "state": "sourced",
+   "sourced": 2
   },
   "Source/D2Client/GAME/SCmd.cpp": {
    "bytes": 2164,
@@ -4954,20 +4952,35 @@
   },
   {
    "alias": false,
-   "cname": "gData_006F1E18",
-   "declared": false,
+   "cname": null,
+   "declared": true,
    "decorated": null,
    "file": "Source/D2Common/PATH/PathWF.cpp",
-   "form": "bytes",
-   "fwd": "extern \"C\" const struct d2data_006F1E18_t gData_006F1E18; // 0x006F1E18",
-   "head": "extern \"C\" const struct d2data_006F1E18_t gData_006F1E18 = ",
-   "name": "gData_006F1E18",
+   "form": "declared",
+   "fwd": null,
+   "head": "extern const int gnCellOffsetsToDirections[9] = ",
+   "name": "gnCellOffsetsToDirections",
    "pointers": [],
    "region": "rdata",
-   "size": 16,
-   "struct": "#pragma pack(push, 1)\nstruct d2data_006F1E18_t\n{\n    unsigned char b0[16];\n};\n#pragma pack(pop)",
+   "size": 36,
+   "struct": null,
    "tail": "; // 0x006F1E18",
-   "va": "0x006F1E18"
+   "va": "0x006F1E18",
+   "type": "int",
+   "stars": 0,
+   "fill": 9,
+   "model": {
+    "k": "arr",
+    "n": 9,
+    "size": 36,
+    "elem": {
+     "k": "prim",
+     "kind": "s",
+     "name": "int",
+     "size": 4
+    }
+   },
+   "sourced": true
   },
   {
    "alias": false,
@@ -116008,37 +116021,6 @@
    "cname": null,
    "declared": true,
    "decorated": null,
-   "file": "Source/D2Common/PATH/PathWF.cpp",
-   "fill": 6,
-   "form": "declared",
-   "fwd": null,
-   "head": "extern const int gaPathDeltaTable[6] = ",
-   "model": {
-    "elem": {
-     "k": "prim",
-     "kind": "s",
-     "name": "int",
-     "size": 4
-    },
-    "k": "arr",
-    "n": 6,
-    "size": 24
-   },
-   "name": "gaPathDeltaTable",
-   "pointers": [],
-   "region": "rdata",
-   "size": 24,
-   "stars": 0,
-   "struct": null,
-   "tail": "; // 0x006F1E28",
-   "type": "int",
-   "va": "0x006F1E28"
-  },
-  {
-   "alias": false,
-   "cname": null,
-   "declared": true,
-   "decorated": null,
    "file": "Source/D2Common/PATH/Path.cpp",
    "form": "declared",
    "fwd": null,
@@ -138058,7 +138040,8 @@
    "struct": null,
    "tail": "; // 0x006F1D98",
    "type": "D2CoordStrc",
-   "va": "0x006F1D98"
+   "va": "0x006F1D98",
+   "sourced": true
   },
   {
    "alias": false,
