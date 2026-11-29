@@ -151,7 +151,7 @@ int __fastcall sub_004648F0_GetPathValue(D2UnitStrc* pUnit); // 0x004648F0
 
 
 
-void __stdcall sub_006488A0_SetDirection(D2DynamicPathStrc* pPath, int nDirection); // 0x006488A0
+void __stdcall PATH_SetDirection(D2DynamicPathStrc* pDynamicPath, unsigned char nDirection); // 0x006488A0
 
 extern unsigned int gdwBitMasks[]; // 0x006CE268
 
@@ -634,7 +634,7 @@ unsigned char __fastcall GFXUTIL_GetGfxEntryByte(D2UnitStrc* pUnit, int nIndex)
 
 struct Unicode;
 
-void* __fastcall sub_0046E5A0_FindGfxNode(D2UnitStrc* pUnit, int nWeaponClassId, int nArg); // 0x0046E5A0
+D2GfxListNodeStrc* __fastcall GFXUTIL_FindGfxListNode(D2UnitStrc* pUnit, int nId, int nMode); // 0x0046E5A0
 
 
 int __fastcall GFXUTIL_GetCofLayerValue(const unsigned char* pData, int nCode); // 0x004DB0D0
@@ -685,7 +685,7 @@ int __fastcall GFXUTIL_UpdateUnitGfx(D2UnitStrc* pUnit, int nArg)
 
     int nWeaponClassId[2];
     const int nId = COMPOSIT_GetWeaponClassId(pUnit, pInventory, nWeaponClassId, -1, 1);
-    if (!sub_0046E5A0_FindGfxNode(pUnit, nId, -1) && !GFX_LoadUnitGfxNode(pUnit, nId, -1))
+    if (!GFXUTIL_FindGfxListNode(pUnit, nId, -1) && !GFX_LoadUnitGfxNode(pUnit, nId, -1))
     {
         return 0;
     }
@@ -1778,14 +1778,14 @@ static void __stdcall GFXUTIL_SetDeathDirection(unsigned int nDirection, int bSe
     case 0:
         if ((nMode == 0 || nMode == 17) && nDirCount != nSrcDirCount)
         {
-            sub_006488A0_SetDirection(pUnit->pDynamicPath, nDirection);
+            PATH_SetDirection(pUnit->pDynamicPath, nDirection);
         }
         break;
 
     case 1:
         if ((nMode == 0 || nMode == 12) && nDirCount != nSrcDirCount)
         {
-            sub_006488A0_SetDirection(pUnit->pDynamicPath, nDirection);
+            PATH_SetDirection(pUnit->pDynamicPath, nDirection);
         }
         break;
     }

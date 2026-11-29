@@ -48,7 +48,7 @@ D2GfxLightStrc* __fastcall DLIGHTMAP_MakeLightEntry(D2UnitStrc* pUnit, int nArg1
 void __fastcall sub_00474290(D2GfxLightStrc* pLight, int nRadius);                           // 0x00474290
 
 
-int __fastcall sub_004B9A00(int nSoundId, D2UnitStrc* pUnit, int nArg2, int nArg3, int nArg4);           // 0x004B9A00
+int __fastcall SOUNDINST_PlaySound(int nSoundId, D2UnitStrc* pUnit, int nDelay, int nArg3, int nArg4); // 0x004B9A00
 
 
 
@@ -95,7 +95,7 @@ void __stdcall PATH_SetVelocity(D2DynamicPathStrc* pDynamicPath, int nVelocity, 
 
 
 
-void __stdcall D2COMMON_10170_PathSetTargetPos(D2DynamicPathStrc* pPath, int nX, int nY);                   // 0x00648AD0
+void __stdcall PATH_SetTargetPos(D2DynamicPathStrc* pDynamicPath, unsigned short nX, unsigned short nY); // 0x00648AD0
 
 
 
@@ -762,7 +762,7 @@ D2UnitStrc* __fastcall SKILLSMON_UpdateSpiderLay(D2UnitStrc* pUnit)
             tParams.nSkillLevel = nSkillLevel;
             tParams.nMissile = MISSILE_SPIDERGOOLAY;
             pMissile = MISSILE_CreateClientMissile(&tParams);
-            sub_004B9A00(0x726, pUnit, 0, 0, 0);
+            SOUNDINST_PlaySound(0x726, pUnit, 0, 0, 0);
         }
     }
 
@@ -1183,7 +1183,7 @@ int __fastcall SKILLSMON_RequestAtSkillPos(D2UnitStrc* pUnit, int nSkillId, int 
         const short nSound = pSkillsTxtRecord->wPrgSound;
         if (nSound > 0)
         {
-            sub_004B9A00(nSound, pMissile, 0, 0, 0);
+            SOUNDINST_PlaySound(nSound, pMissile, 0, 0, 0);
         }
     }
 
@@ -1236,7 +1236,7 @@ int __fastcall SKILLSMON_MoveToSkillPos(D2UnitStrc* pUnit, int nSkillId, int nSk
         return 0;
     }
 
-    D2COMMON_10170_PathSetTargetPos(pUnit->pDynamicPath, nX, nY);
+    PATH_SetTargetPos(pUnit->pDynamicPath, nX, nY);
     const int nMissile = pSkillsTxtRecord->wCltMissileA;
     if (nMissile >= 0 && nMissile < sgptDataTables->nMissilesTxtRecordCount)
     {
@@ -1297,7 +1297,7 @@ int __fastcall SKILLSMON_StartStateList(D2UnitStrc* pUnit, int nSkillId, int nAr
         const short nSound = pSkillsTxtRecord->wPrgSound;
         if (nSound > 0)
         {
-            sub_004B9A00(nSound, 0, 0, 0, 0);
+            SOUNDINST_PlaySound(nSound, 0, 0, 0, 0);
         }
     }
 
@@ -1527,7 +1527,7 @@ int __fastcall SKILLSMON_CreateSkillMissiles(D2UnitStrc* pUnit, int nSkillId, in
 
         if (!CUNIT_GetPathTargetUnit(pUnit) && pSkillsTxt->wTgtSound > 0)
         {
-            sub_004B9A00(pSkillsTxt->wTgtSound, pMissile, 0, 0, 0);
+            SOUNDINST_PlaySound(pSkillsTxt->wTgtSound, pMissile, 0, 0, 0);
         }
     }
 
