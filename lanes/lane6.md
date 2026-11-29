@@ -8,11 +8,11 @@ Lane 6 restarts for the rest of the day (COORDINATOR.md, "LANE 6 RESTARTS FOR TH
 
 ### Ready
 
+- `lane6/split-d2hell` @ 18fb4405f (on #530): D2Hell's Unknown_00516D8B.cpp held two objects: Archive.cpp's run (0x00516E46-0x005173AC, with its own path string) sits between its first two functions and the rest. 0x00516D8B (RunSurvey) and 0x00516DE1 (Verify) stay in Unknown_00516D8B.cpp; 0x005173D3-0x00517C30 and the two static-init functions for gFaultHandlerList become Unknown_005173D3.cpp, with the declarations and data definitions they use; the data plan's six records follow their definitions. Both units equal and immune (1/13/29/45/61 pads). **VERIFIED tree 1c32b1f8054a1c2739122b9a3072a157aa1b1c48**, Game.exe identical; auditguard: no count rose; linkdebt: no module moves (11,348 both); merge-tree on #531 clean (#531's data_plan change doesn't touch these records). Placeholders +1 (one file was two objects).
 - `lane6/raw-offsets` @ e9eeae414 (on #530): two of lane 6's raw-offset lines read as members: D2Comp.cpp's layer loop walks D2CofDataStrc::pLayers (nComponent, szWeaponClass) instead of 9-byte steps from +0x1C; ChatDlg.cpp takes the launch interface from D2ConfigStrc::pComInterface instead of +0x225. **VERIFIED tree e4345431b277880a3c9bee9cfac0b6a717722446**, Game.exe identical; auditguard: no count rose (pointer casts 4896 -> 4893); linkdebt: no module moves (11,348 both); merge-tree on #530 clean (same tree). The rest of the 23 lines from #473 are gone on main, or walk variable-length data (ladder entries after a name, the .bin count word) where a member doesn't fit.
 
 ### Claimed
 
-- D2Hell: Unknown_00516D8B.cpp splits at Archive.cpp (0x00516D8B/0x00516DE1 stay; 0x005173D3 on, with the two static-init functions, become Unknown_005173D3.cpp): lane6/split-d2hell, full build running.
 
 ### Questions (parked items)
 
