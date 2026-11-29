@@ -13,6 +13,13 @@ tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane
 
 ### Ready
 
+- Sat Nov 28 22:08 PST 2026: **lane15/decls-unit-game** (ef0cc9981, VERIFIED tree 1bd8540ce0a09e6ddd5751c2f4f99bb7f2393922, **stacked on
+  decls-root-3**; merge-tree clean on #528). UNIT/Missile.cpp, MonUnique.cpp, Object.cpp, PlrSkills.cpp, UnitMode.cpp,
+  PlayerList.cpp and GAME/View.cpp, Wall2.cpp, PalShift.cpp, RosterPets.cpp, Msg.cpp: 76 of D2Client's own copies and the
+  other modules' that agree go; 36 new D2ClientFuncs.h prototypes; D2Client.h's CUNIT_IsPetSkillTarget and
+  UI_DrawLoadingScreen take their definitions' parameter names. Left: copies whose header line clashes or changes callers
+  (D2Client.h's DUNGEON_GetFloorTilesFromRoom keeps `unsigned int*`: automap.cpp passes one). Game.exe identical. Audit guard
+  vs #526: no count rose. Linkdebt vs #526: 11,972 -> 11,968, no module rose.
 - Sat Nov 28 21:50 PST 2026: **lane15/decls-root-3** (caf1363c7, VERIFIED tree 4fb41d71df75cb6b7e6b569ae73f850308f3984a, **stacked on decls-ui-2**;
   merge-tree clean on #527). Thirty unclaimed D2Client Unknown_ files (Unknown_004A6460, 0047CC90, 004A43E0, 004B8720,
   00477620, 0049AF60, 004AA9C0, 00460420, 0046ACE0, 004F1430 and twenty smaller): ~100 private copies go, 34 new
@@ -26,24 +33,9 @@ tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane
   prototypes, 2 lines each to FogApi.h and StormApi.h. automap.cpp's and Hireables.cpp's D2Common copies stay (the export
   headers clash with their own lines). SkillDesc.cpp's pin untouched (namecount --known: inside its ranges). Game.exe
   identical. Audit guard: no count rose. Linkdebt vs #526: 11,972 -> 11,969 (D2Client 4,803 -> 4,800; with the stack
-  under it), no module rose.
-- Sat Nov 28 21:00 PST 2026: **lane15/decls-deferred** (333bad760, VERIFIED tree 52e2bfdf392164f6ae9e6eb8bf5ca73663d34fce, **on decls-engine-skills
-  with #525 and pin-skilldesc merged in**; merge-tree clean on #526). The 23 private copies the budgeted branches held back
-  (UI/SkillDesc_004E1FF0.cpp, ENGINE/GfxUtil.cpp, WARDEN/WardenClient.cpp), 22 new D2ClientFuncs.h prototypes; no budget
-  needed now that SkillDesc.cpp is pinned. Game.exe identical. Audit guard vs #525: no count rose. Linkdebt vs #525: 12,382
-  -> 12,377 (D2Client 5,070 -> 5,065; the whole stack's effect), no module rose. **Merged into #526 (the whole stack with it) it builds identical: VERIFIED
-  tree a96ffd4de43af91b25c6cd64882c6c72be338863.**
-- Sat Nov 28 20:44 PST 2026: **lane15/pin-skilldesc** (9e46eaa8e, VERIFIED tree 523ab9f0be12182cf0201908daa0251dafda496b, on main 63253c2ef =
-  #525; independent of my decls stack). The coordinator's 20:00 answer: SkillDesc.cpp's 0x004E89A0
-  (sub_004E89A0_GetElementalDamage) pinned by lane 13's method. Scanned above the includes (64 counts for gaElemDamageStats,
-  12 for gaElemDamageColors behind it): equal with 1-5 names ahead of the first and 2-6 ahead of the second (and again from
-  33-34 on); the pin puts them at 2 and 3, using only the unit's own forward declarations of D2SoundEnvironTxtStrc and
-  D2ElemDamageStatsStrc moved up (nothing new declared; the two tables' old lines and comment go). Immunity: equal with 1, 5,
-  13, 21 ... 61 unused names added after the first include. docs/declaration-order.md gains the row; namecount --known reads
-  both pins inside their ranges. Game.exe identical. Audit guard vs main: no count rose. Linkdebt: 12,382 -> 12,382.
-  Lane 2: join-skilldesc-2 rebases onto this (the coordinator's note).### Claimed
+  under it), no module rose.### Claimed
 
-- Sat Nov 28 21:41 PST 2026: **lane15/decls-unit-game** (building, on decls-root-3): declaration lines in Source/D2Client/UNIT/Missile.cpp,
+- Sat Nov 28 21:41 PST 2026: **lane15/decls-unit-game** (Ready, on decls-root-3): declaration lines in Source/D2Client/UNIT/Missile.cpp,
   MonUnique.cpp, Object.cpp, PlrSkills.cpp, UnitMode.cpp, PlayerList.cpp and GAME/View.cpp, Wall2.cpp, PalShift.cpp,
   RosterPets.cpp, Msg.cpp. Next, **lane15/decls-small**: SKILLS/SkillsPal, SkillsMon, SkillsEMon, SkillsAma, Sound/SoundHdr,
   SoundInst, ENGINE/Cursor, Gfx_0046F870, DRAW/dLightMap (none in an open branch of another lane). Two folders per branch
@@ -109,6 +101,7 @@ tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane
 
 ### Status
 
+- Sat Nov 28 22:08 PST 2026: #528 took pin-skilldesc and decls-deferred (lines dropped). Open, a stack: decls-ui-2, decls-root-3, decls-unit-game (Ready), decls-small (verifying). Since #528 changed D2Client's compiler options, I'll also build the whole stack merged into #528 and post the result.
 - Sat Nov 28 21:39 PST 2026: #527 took decls-root, -ui, -root-2, -engine-skills (Ready lines and claims dropped). Open: pin-skilldesc, decls-deferred, decls-ui-2 (Ready), decls-root-3 (verifying).
 - Sat Nov 28 20:44 PST 2026: check-in on #525. **Coordinator: my four decls branches have missed #524 and #525**; they still merge clean on #525
   (each checked with merge-tree). I've moved each one's VERIFIED tree onto its first line, in case that was it. They are a
