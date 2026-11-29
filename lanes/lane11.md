@@ -8,6 +8,8 @@ Lane 11's part of COORDINATOR "LANES 1 AND 11: NEW CHATS": (a) different_identif
 
 ### Ready
 
+- **lane11/names-d2client-data-1 47a7228cf, on main #554** (queue item (b), the two biggest D2Client placeholder items). 0x0071146C was defined (data plan) and declared in D2Client.h, D2ClientApi.h and Storm.h as gnScreenWidth_0071146C while D2ClientFuncs.h and most units call it gnScreenWidth (323 refs bound by address); 0x007A521C was defined in automap.cpp as gnAutomapHeight_007A521C (dynamic initializer included) and declared as gnAutomapHeight in inv.cpp. Both take the plain name everywhere, data plan entry and the initializer's `??__E` marker included. 21 files. namecount: no unit moves. Link debt (fresh compile, #554 -> branch): **7,078 -> 6,694**; D2Client placeholder 617 -> 232, different_identifier +1; rose: none. Audit guard: no count rose. Full build: VERIFIED tree ddf90568ddd518bb25425907efbd5f7c2eea47b8, Game.exe identical, 14,927 / 14,927 placed, borrowed code 0, borrowed data 199 B (main's). Clean against #554.
+
 - **lane11/names-d2client-placeholder-3 f12cc237f, on main #553 (rerun: b52066fea conflicted with #553)** (queue item (b)). Unknown_004B9200.cpp's quest-intro routines take names from what they do: QUEST_ClearIntroFlags, QUEST_StoreIntroFlags (copies packet 0x5E's flags), QUEST_AreIntroFlagsReady, QUEST_HandleSpecialPacket (the switch over packet 0x50's quest id), QUEST_PlayCinematicFromPacket; Unknown_0045B5F0.cpp's debug routines become DEBUG_DrawRoomTiles, DEBUG_DrawLogicalRooms and DEBUG_DumpMemory (writes D2Mem.txt), the prefix DEBUG_GetUnitFromTypeAndGUID already has. Files: Unknown_004B9200.cpp, Unknown_0045B5F0.cpp, D2ClientFuncs.h, GAME/SCmd.cpp, build/*.json, names.csv (source inferred). Rows: lanes/names/names-d2client-placeholder-3.tsv. namecount: no unit moves. Link debt (fresh compile, #553 -> branch): 7,326 -> 7,326; D2Client placeholder 620 -> 619, different_identifier +1; rose: none. Audit guard: no count rose. Full build: VERIFIED tree e1910b366021d296224cbc5faf302a3a62a5f947, Game.exe identical, 14,927 / 14,927 placed, borrowed code 0, borrowed data 199 B (main's). Clean against #553.
 
 - **lane11/names-d2client-editbox-1 827e1992e, on main #551** (queue item (b)). The D2Client edit box: EditBoxImplementation's placeholder methods take names of what they do (SetNumeric sets bNumeric, SetValue writes an int as the text, SetText, GetText, SetTextWidth, SetAllowRepeat) and EditBoxWrapper's forwarders the name of the method each forwards to, as GetValue, Draw and the On* handlers already are; each definition gets a `// build: symbol` line since the classes now share the names. sub_004BB980_SetUnk04 and the wrapper's Slot12 stay (unk0x04 and the impl's Slot13 are not known yet). Files: UI/editbox.cpp, build/*.json, names.csv (decorated names, source inferred). Rows: lanes/names/names-d2client-editbox-1.tsv. namecount: no unit moves. Link debt (fresh compile, #551 -> branch): 7,638 -> 7,638, every category equal (the methods were only declared and called in editbox.cpp); rose: none. Audit guard: no count rose. Full build: VERIFIED tree 61f36d419a580a229bdc2a1323f1c12d14c95114, Game.exe identical, 14,927 / 14,927 placed, borrowed code 0, borrowed data 199 B (main #551's: lane 13's direction-file-data brought it down; this branch touches no data). Clean against #551 and against names-d2client-listbox-1.
@@ -105,6 +107,8 @@ Lane 11's part of COORDINATOR "LANES 1 AND 11: NEW CHATS": (a) different_identif
 
 ### Claimed
 
+- Sun Nov 29 15:06 PST 2026: **lane11/names-d2client-data-1** (D2Client.h D2ClientFuncs.h D2ClientApi.h Storm.h automap.cpp and 16 more using the two names). Next step: D2Client gData_<VA> definitions whose declarations already carry real names (gaButtons, gaQuestPos, gaAuxLevelEntries and the message-handler tables), lane11/names-d2client-data-2.
+
 - Sun Nov 29 13:36 PST 2026: **lane11/names-d2client-placeholder-3** (Unknown_004B9200.cpp Unknown_0045B5F0.cpp D2ClientFuncs.h SCmd.cpp). Next step: more D2Client placeholders from the code.
 
 - Sun Nov 29 12:40 PST 2026: **lane11/names-d2client-editbox-1** (UI/editbox.cpp). Next step: more D2Client placeholders from the code (Unknown_004B9200.cpp's packet handlers, Unknown_0045B5F0.cpp's debug drawing).
@@ -190,6 +194,8 @@ Lane 11's part of COORDINATOR "LANES 1 AND 11: NEW CHATS": (a) different_identif
 - Sat Nov 28 10:34 PST 2026: **lane11/diffid-d2client-ui**: 11 unclaimed files of Source/D2Client/UI/: CmdTbl.cpp, Hireables.cpp, Party.cpp, automap.cpp, dialog.cpp, inv_0048BC10.cpp, inv_0048DD90.cpp, inv_00491D20.cpp, text_0049C9C0.cpp, text_004A10E0.cpp, ui.cpp. Their own declarations and uses only; no header.
 
 ### Status
+
+- 15:06 PT: names-d2client-data-1 Ready: -384 refs (D2Client placeholder 617 -> 232) from two names. placeholder-3 is on main. Next: the gData_ tables.
 
 - 14:12 PT: names-d2client-placeholder-3 rerun on #553 (f12cc237f, force-pushed); editbox-1 is on main. Ready: names-d2client-placeholder-3. Next: more D2Client placeholders from the code.
 
