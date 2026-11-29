@@ -1584,7 +1584,6 @@ extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(voi
 void __cdecl WINMAIN_DrainPacketQueues(); // 0x0044C6E0
 
 void __fastcall SCMD_ProcessPackets(unsigned char* pPacket, int nLength); // 0x0045F7B0
-int __fastcall sub_0044CCA0(unsigned int nFrames, unsigned int nRemainder, int nRate);
 void __cdecl GAME_CheckConnectionTimeouts(); // 0x0044EEC0
 void __cdecl RECORD_ReplayRecords(); // 0x004519C0
 void __cdecl PLAYER_ClearCommandPending(); // 0x00462920
@@ -1644,22 +1643,6 @@ static inline int GetRoomBlankScreen(D2ActiveRoomStrc* pRoom)
     D2LevelsTxt* pTxt = DATATBLS_GetLevelsTxtRecord(DUNGEON_GetLevelIdFromRoom(pRoom));
     D2_ASSERT(pTxt, 1502);
     return pTxt->dwBlankScreen;
-}
-
-int __fastcall sub_0044CCA0(unsigned int nValue, unsigned int nUnused, int nLimit)
-{
-    int nCount = 0;
-    if (nLimit < 7)
-        nCount = 1;
-    if ((int)nValue > 1)
-        nCount++;
-    if ((int)nValue > 9)
-        nCount++;
-    if ((int)nValue > 0x13)
-        nCount++;
-    if ((int)nValue > 0x1D)
-        nCount++;
-    return nCount;
 }
 
 unsigned short __stdcall SFileGetLocale()
@@ -4929,7 +4912,7 @@ int __stdcall GAME_RunGameFrame(int nUnused)
                 const int nRate = gnFramesPerSecond;
                 const unsigned int nFrames = nElapsed / gdwFrameTime;
                 const unsigned int nRest = nElapsed % gdwFrameTime;
-                int nLimit = sub_0044CCA0(nFrames, nRest, nRate);
+                int nLimit = GAME_CountLevelThresholds(nFrames, nRest, nRate);
                 if (nRate > 28)
                 {
                     nLimit = 0;

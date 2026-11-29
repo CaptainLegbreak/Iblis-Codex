@@ -3635,26 +3635,6 @@ void __fastcall SKILLDESC_DrawDescWeaponAndElemDamage(D2UnitStrc* pUnit, D2Skill
     SKILLDESC_DrawTwoTexts(wszText1, wszText2, nLeft, nY, nRight, nColor, nElemColor);
 }
 
-static unsigned short sub_004E6F60_GetElemDamageText(int nElemType)
-{
-    switch (nElemType)
-    {
-    case 1:
-        return 0x10A1;
-    case 2:
-        return 0x10A3;
-    case 4:
-        return 0x10A2;
-    case 3:
-        return 0x10C3;
-    case 5:
-        return 0x10A4;
-    case 6:
-        return 0xDC4;
-    }
-    return 0;
-}
-
 // 0x004EC140
 static inline int __stdcall SKILLDESC_AddElemRange(Unicode* wszText, int nMin, unsigned short nString, int nMax, int nElemType)
 {
@@ -3662,7 +3642,7 @@ static inline int __stdcall SKILLDESC_AddElemRange(Unicode* wszText, int nMin, u
     char szNumber[32];
     if (!nString)
     {
-        nString = sub_004E6F60_GetElemDamageText(nElemType);
+        nString = SKILLDESC_GetETypeDamageStr(nElemType);
         if (!nString)
         {
             return 0;
@@ -3875,117 +3855,6 @@ static inline int IsSingleValue(int nMin, int nMax)
     return nMin == nMax;
 }
 
-static int __stdcall sub_004E73E0_FormatValue(Unicode* pDest, int bPlus, int nValue)
-{
-    char szText[32];
-    if (bPlus && nValue >= 0)
-    {
-// build: symbol ?gszFmtPlusD@* 0x006DBE90
-        wsprintfA(szText, gszFmtPlusD, nValue);
-    }
-    else
-    {
-        wsprintfA(szText, gszFormatD, nValue);
-    }
-    UNICODE_ToUnicode(pDest, szText, 32);
-    return 1;
-}
-
-static int __stdcall sub_004E7430_FormatDecimal(Unicode* pDest, int bPlus, int nWhole, int nFraction)
-{
-    char szText[32];
-    if (bPlus && nWhole >= 0)
-    {
-// build: symbol ?gszFmtPlusDecimal@* 0x006DBE9C
-        wsprintfA(szText, gszFmtPlusDecimal, nWhole, nFraction);
-    }
-    else
-    {
-// build: symbol ?gszFmtDecimal@* 0x006DBE94
-        wsprintfA(szText, gszFmtDecimal, nWhole, nFraction);
-    }
-    UNICODE_ToUnicode(pDest, szText, 32);
-    return 1;
-}
-
-static int __stdcall sub_004E7C30_AddValueTextAfter(unsigned short nString, int bPlus, int nValue, Unicode* wszText)
-{
-    Unicode wszNumber[32];
-    char szNumber[32];
-    if (!nValue)
-    {
-        return 0;
-    }
-
-    if (bPlus && nValue >= 0)
-    {
-        wsprintfA(szNumber, gszFmtPlusD, nValue);
-    }
-    else
-    {
-        wsprintfA(szNumber, gszFormatD, nValue);
-    }
-    UNICODE_ToUnicode(wszNumber, szNumber, 32);
-    sub_00526700(wszText, wszNumber);
-    sub_00526700(wszText, D2LANG_GetStringFromTblIndex(nString));
-    sub_00526700(wszText, D2LANG_GetStringFromTblIndex(0xF9E));
-    return 1;
-}
-
-static int __stdcall sub_004E7E70_AddValueTwoTexts(unsigned short nString1, unsigned short nString2, int bPlus, int nValue, Unicode* wszText)
-{
-    Unicode wszNumber[32];
-    char szNumber[32];
-    if (!nValue)
-    {
-        return 0;
-    }
-
-    if (bPlus && nValue >= 0)
-    {
-        wsprintfA(szNumber, gszFmtPlusD, nValue);
-    }
-    else
-    {
-        wsprintfA(szNumber, gszFormatD, nValue);
-    }
-    UNICODE_ToUnicode(wszNumber, szNumber, 32);
-    sub_00526700(wszText, D2LANG_GetStringFromTblIndex(nString1));
-    sub_00526700(wszText, wszNumber);
-    sub_00526700(wszText, D2LANG_GetStringFromTblIndex(nString2));
-    sub_00526700(wszText, D2LANG_GetStringFromTblIndex(0xF9E));
-    return 1;
-}
-
-static inline int __stdcall sub_004E80F0_AddRangeText(Unicode* wszText, int bSeparator, int nMin, int nMax, unsigned short nString, int bPlus)
-{
-    if (nMin == nMax)
-    {
-        return SKILLDESC_AppendLabelValue(wszText, nString, nMin, bPlus);
-    }
-
-    Unicode wszNumber[32];
-    char szNumber[32];
-    if (bPlus)
-    {
-// build: symbol ?gszFmtPlusRange@* 0x006DBEA4
-        wsprintfA(szNumber, gszFmtPlusRange, nMin, nMax);
-    }
-    else
-    {
-        wsprintfA(szNumber, gszFmtRange, nMin, nMax);
-    }
-    UNICODE_ToUnicode(wszNumber, szNumber, 32);
-    sub_00526700(wszText, D2LANG_GetStringFromTblIndex(nString));
-    if (bSeparator)
-    {
-        sub_00526700(wszText, D2LANG_GetStringFromTblIndex(0xF9B));
-    }
-    sub_00526700(wszText, wszNumber);
-    sub_00526700(wszText, D2LANG_GetStringFromTblIndex(0xF9E));
-    return 1;
-}
-
 // 0x004EC280
 static int __stdcall SKILLDESC_AddMissileElemDamage(D2UnitStrc* pUnit, Unicode* wszText, unsigned short nString, int nMissileId, int nSkillLevel)
 {
@@ -4018,7 +3887,7 @@ int __stdcall SKILLDESC_AddMonsterDamage(Unicode* wszText, D2SkillsTxt* pSkillsT
     const int nElemType = pSkillsTxt->nEType;
     Unicode wszNumber[32];
     char szNumber[32];
-    const unsigned short nString = sub_004E6F60_GetElemDamageText(nElemType);
+    const unsigned short nString = SKILLDESC_GetETypeDamageStr(nElemType);
     if (nString)
     {
         if ((nMin || nMax) && nMin != nMax)
@@ -5371,7 +5240,7 @@ static inline int SKILLDESC_AddToHit(Unicode* wszText, D2UnitStrc* pUnit, int nS
         return 0;
     }
 
-    return sub_004E7E70_AddValueTwoTexts(0x10A6, 0x10B3, 1, nToHit, wszText);
+    return SKILLDESC_AppendLabelValueLabel(0x10A6, 0x10B3, 1, wszText, nToHit);
 }
 
 
@@ -5454,7 +5323,7 @@ static int __stdcall SKILLDESC_AddDecimalLine(Unicode* wszText, unsigned short n
     }
 
     Unicode wszNumber[32];
-    sub_004E7430_FormatDecimal(wszNumber, bPlus, nWhole, nFraction);
+    SKILLDESC_FormatSignedDecimal(wszNumber, bPlus, nWhole, nFraction);
     sub_00526700(wszText, D2LANG_GetStringFromTblIndex(nStringBefore));
     sub_00526700(wszText, D2LANG_GetStringFromTblIndex(0xF9D));
     sub_00526700(wszText, D2LANG_GetStringFromTblIndex(0xF9B));
@@ -5480,7 +5349,7 @@ static int __stdcall SKILLDESC_AddValueOverTime(Unicode* wszText, unsigned short
     sub_00526700(wszText, D2LANG_GetStringFromTblIndex(nStringBefore));
     sub_00526700(wszText, D2LANG_GetStringFromTblIndex(0xF9D));
     sub_00526700(wszText, D2LANG_GetStringFromTblIndex(0xF9B));
-    sub_004E73E0_FormatValue(wszNumber, bPlus, nValue);
+    SKILLDESC_FormatSignedInt(wszNumber, bPlus, nValue);
     sub_00526700(wszText, wszNumber);
     sub_00526700(wszText, D2LANG_GetStringFromTblIndex(0xFA0));
     wsprintfA(szNumber, gszFormatD, nCount);
@@ -5527,7 +5396,7 @@ static int __stdcall SKILLDESC_AddValueAfterText(Unicode* wszText, unsigned shor
     }
 
     Unicode wszNumber[32];
-    sub_004E73E0_FormatValue(wszNumber, bPlus, nValue);
+    SKILLDESC_FormatSignedInt(wszNumber, bPlus, nValue);
     sub_00526700(wszText, D2LANG_GetStringFromTblIndex(nStringBefore));
     sub_00526700(wszText, D2LANG_GetStringFromTblIndex(0xF9D));
     sub_00526700(wszText, D2LANG_GetStringFromTblIndex(0xF9B));
@@ -5564,7 +5433,7 @@ static int SKILLDESC_AddNextLevelParam(int nSkillId, int nSkillLevel, Unicode* w
 {
     if (nSkillLevel > 1)
     {
-        sub_004E7C30_AddValueTextAfter(0x10D5, 0, SkillParam_0D0(nSkillId, nSkillLevel - 1), wszText);
+        SKILLDESC_AppendValueLabel(wszText, 0x10D5, SkillParam_0D0(nSkillId, nSkillLevel - 1), 0);
         sub_00526700(wszText, D2LANG_GetStringFromTblIndex(0x110D));
         sub_00526700(wszText, D2LANG_GetStringFromTblIndex(0xF9E));
     }
@@ -5585,11 +5454,11 @@ static int __stdcall SKILLDESC_AddSeconds(Unicode* wszText, int nFrames, unsigne
 
     if (nTenths)
     {
-        sub_004E7430_FormatDecimal(wszNumber, bPlus, nSeconds, nTenths);
+        SKILLDESC_FormatSignedDecimal(wszNumber, bPlus, nSeconds, nTenths);
     }
     else
     {
-        sub_004E73E0_FormatValue(wszNumber, bPlus, nSeconds);
+        SKILLDESC_FormatSignedInt(wszNumber, bPlus, nSeconds);
     }
     sub_00526700(wszText, D2LANG_GetStringFromTblIndex(nString));
     sub_00526700(wszText, wszNumber);
@@ -5980,7 +5849,7 @@ static int __stdcall SKILLDESC_AddAttackInfo(Unicode* wszText, int nSkillId, D2S
     int nMax = 0;
     int nType;
     SKILLDESC_GetElemDamage(pUnit, &nMin, &nMax, &nType, pSkillsTxt, nSkillLevel);
-    sub_004E80F0_AddRangeText(wszText, 0, nMin, nMax, 0x10A0, 0);
+    SKILLDESC_AppendLabelRange(0x10A0, wszText, 0, nMin, nMax, 0);
     return 1;
 }
 
