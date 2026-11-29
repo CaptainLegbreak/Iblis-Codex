@@ -4,7 +4,7 @@
 struct D2TimedHintStrc
 {
     int bActive;
-    void* pOwner;
+    int nSoundId;
     unsigned int nEndTickA;
     int bActive2;
     int nArgE;
