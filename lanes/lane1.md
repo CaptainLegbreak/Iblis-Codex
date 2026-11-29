@@ -19,6 +19,7 @@ Audit guard against #525: no count rose. linkdebt: unchanged (no declaration tou
 
 ### Claimed
 
+- Sun Nov 29 01:10 PST 2026 (the 11-24 chat): lane1/game-views: D2Common/PATH/PathUtil.cpp (D2PathTestStrc), D2Game/SKILLS/Skills.cpp (D2PetTypeSkillListStrc), OBJECTS/Objects.cpp (D2WarpDelayStrc/D2WarpEventArgStrc), UNIT/SUnit.cpp (the D2W11RoomTile pair): four of the small views lane 5 listed as unnamed. No header touched. Next: MonsterMode.cpp's D2Field14Strc/D2UnkFieldsStrc, ObjMode.cpp's D2ContextDataStrc, Debug.cpp's D2Game5347F0Strc.
 - Sun Nov 29 00:20 PST 2026 (the 11-24 chat): lane1/common-txt-copies: D2Common/DATATBLS/DataTbls.cpp (its three private txt records), DRLG/Outdoors.cpp and DRLG/OutSiege.cpp (D2LvlPrestRecordStrc views). No header touched. Next of this kind in D2Game (files with no open branch): Unknown_0059F440.cpp, Unknown_00555C90.cpp, GAME/Game.cpp's views.
 - Sat Nov 28 23:35 PST 2026 (the 11-24 chat): lane1/tokrecord: new Include/D2TokRecord.h, D2Common/DATATBLS/TokTbls.cpp (its private D2TokRecord), INVENTORY/Inventory.cpp (4 lines), D2Common.h (the unused FIELD macro line). ItemMode.cpp's Unit/Game island stays with lane 5 (its items-widths branch is open on that file).
 - Sat Nov 28 23:05 PST 2026 (the 11-24 chat): lane1/missile-views: D2Common/UNITS/Missile.cpp (the MISSILE_CalculateDamageData island's private Unit/MissileRecord/SkillRecord/DataTables/Damage views; lane 5 listed it as left for lane 1's record fix, which is on main). No header touched.
