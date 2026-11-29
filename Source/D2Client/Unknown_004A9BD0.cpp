@@ -26,18 +26,15 @@ extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 void __cdecl GAME_ResetMouseState(); // 0x0044DA40
 
 extern D2HotkeySlotTableStrc gtHotkeySlots_007C0300; // 0x007C0300
-extern int gbSkillSelectRight; // 0x007C07FC
 
 extern unsigned int gdwBitMasks[]; // 0x006CE268
 
 extern D2SkillIconStateStrc gtHotkeySlots; // 0x007C0300
 
-void __fastcall ARCHIVE_FreeClientCellFile(void* pCel); // 0x00478A00
 extern D2UiCelFileStrc gaPanelCels[7]; // 0x00724BF0
 extern D2NpcEntryStrc gaNpcEntries[]; // 0x00726850
 void __fastcall TEXT_DrawCenteredText(int nLeft, int nY, int nRight, const Unicode* wszText, int nColor); // 0x004A7080
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(); // 0x006CC260
-int __fastcall GAME_GetUnitClassId(D2UnitStrc* pUnit); // 0x00451F60
 
 
 #include "D2ClientNpcMenu.h"

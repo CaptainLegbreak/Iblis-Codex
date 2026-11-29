@@ -913,3 +913,39 @@ extern unsigned int gnNeutralDelay; // 0x007C88C0
 extern unsigned int gnLastRequestTick; // 0x007C88C4
 extern int gnLastRequestSound; // 0x007C88C8
 extern unsigned int gdwFadeTick; // 0x007C89CC
+struct D2CharStatsTxt;
+struct D2InventoryGridInfoStrc;
+int __cdecl WINMAIN_PopStateValue(); // 0x0044B480
+int __stdcall WINMAIN_HandleExtraArgument(const char* szArgument); // 0x0044B5C0
+int __stdcall WINMAIN_HandleArgumentError(const char* szArgument); // 0x0044B5D0
+void __cdecl RECORD_LoadRecordFile(); // 0x00451710
+int __fastcall GAME_GetUnitClassId(D2UnitStrc* pUnit); // 0x00451F60
+D2SkillsTxt* __fastcall SCMD_GetSkillsTxtRecord(int nSkillId); // 0x0045C4B0
+void __fastcall SCMD_ProcessPackets(unsigned char* pData, int nSize); // 0x0045F7B0
+D2UnitStrc* __cdecl SELECT_GetSelectedUnit(); // 0x00467A10
+void __cdecl sub_00477DD0(); // 0x00477DD0
+D2CelFileStrc* __fastcall ARCHIVE_LoadClientCellFile(const char* szFile, int nType); // 0x004788B0
+void __fastcall ARCHIVE_FreeClientCellFile(void* pCel); // 0x00478A00
+int __fastcall DATATBLS_ApplyRatio(int nValue, int nMultiplier, int nDivisor); // 0x00483360
+extern "C" D2CharStatsTxt* __fastcall INV_GetCharStatsTxtRecord(int nClass); // 0x004833E0
+void __stdcall INV_DrawItemSockets(D2UnitStrc* item, D2InventoryGridInfoStrc* grid, int x, int y); // 0x00483E40
+void __stdcall INV_DrawUnitInventory(D2UnitStrc* pUnit); // 0x00483FF0
+void __cdecl INV_SetupPanelButtons(); // 0x00487ED0
+void __stdcall INV_DrawRecipeScroll(); // 0x0048BC10
+void __fastcall TEXT_OpenTextData(D2UnitStrc* pUnit, D2ClientTextDataStrc* pTextData); // 0x0049FF90
+int __fastcall NPCMENU_HandleTradeClick(D2UnitStrc* pPlayer, D2UnitStrc* pItem, int nMode, int nX, int nY, int nArg, int bCheckTick, int bRepairAll); // 0x004B3870
+extern "C" void __cdecl sub_004B90B0_SendState(); // 0x004B90B0
+extern char gszClientCharName[16]; // 0x007A05C4
+extern int gbGameServerReady; // 0x007A0618
+extern int gbLeavingGame; // 0x007A0620
+extern int gnRecordPos; // 0x007A2784
+extern int gnBeltUiRecordRow; // 0x007A5218
+extern D2ClientCacheNodeStrc* gpCacheList; // 0x007BC9B8
+extern unsigned int gdwCacheUsed; // 0x007BC9D0
+extern unsigned char gabInvHighlightColors[5]; // 0x007BCAD8
+extern int gbHelpUiOpened; // 0x007BEF00
+extern void* gpBtnCel; // 0x007BEF7C
+extern int gbSkillSelectRight; // 0x007C07FC
+extern int gbInSkillPanelDraw; // 0x007C0C44
+extern int gbSkillPanelDrawn; // 0x007C0C4C
+extern int gbQuestIntroFlagsReady; // 0x007C0ECC
