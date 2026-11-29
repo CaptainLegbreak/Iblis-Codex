@@ -57,7 +57,7 @@ tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane
 - Sun Nov 29 02:40 PST 2026: **lane15/bnclient-decls** (building, on #533): declaration lines in Source/D2BNClient's BNNews.cpp, BNetGW.cpp,
   BnMessQueue.cpp, CACHE.CPP, grid.cpp and its four Unknown_ files (BnDownload.cpp and BnSend.cpp are in lane7/def-name-calls:
   skipped); lines appended at the end of D2BNClient.h.
-- Sun Nov 29 02:35 PST 2026: **lane15/storm-source** (building, on #533): declaration lines in Source/Storm/SOURCE/*.CPP (no open branch
+- Sun Nov 29 02:35 PST 2026: **lane15/storm-source** (verifying, on #534): declaration lines in Source/Storm/SOURCE/*.CPP (no open branch
   touches them); lines appended at the end of Storm.h. Next step after it: D2BNClient, then D2Glide.
 - Sun Nov 29 02:03 PST 2026: **Taking Fog private prototypes** (no lane owns private prototypes outside D2Client, D2Game and D2Common; Fog has
   952 in 31 files and one open branch, lane11/dup-data-1 on Src/AsyncData.cpp, which I skip). **lane15/fog-src** (Ready), then **lane15/fog-root** (Ready, on it: nine
@@ -131,6 +131,11 @@ tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane
 
 ### Status
 
+- Sun Nov 29 02:48 PST 2026: check-in on #534. **Coordinator: none of my Ready branches went into j285-j287 and none is listed as held.** All merge
+  clean on #534, in two independent stacks: D2Client (stack-531 -> decls-ui-rest -> decls-recover) and Fog (fog-src ->
+  fog-root). Each Ready line has "VERIFIED tree <hash>" on its first line. Building: lane15/storm-source (on #534) and
+  lane15/bnclient-decls (on #533). Both keep the new header lines at exact multiples of 64 names, since SFILE.CPP and
+  BNNews.cpp are count-sensitive (they flip with the full sets).
 - Sun Nov 29 00:52 PST 2026: #531 took decls-last and decls-monster (lines dropped). The rest of tonight's work is two commits on #531,
   verifying now as lane15/stack-531: ui.cpp (78 copies; the 24 held back are for GAME/Wall2.cpp's 0x004DD7C0, which depends
   on the count ahead of a string literal inside WALL2_PrepareWallCells, so it can't be pinned: found by moving 32 unused
