@@ -75480,11 +75480,6 @@
      "va": "0x006C8A40",
      "length": 3,
      "name": "GDICORE_DebugDraw"
-    },
-    {
-     "va": "0x006C8C00",
-     "length": 67,
-     "name": "?GDICORE_DrawAlpha@@YIXHHHHHE@Z"
     }
    ]
   },
@@ -75506,6 +75501,11 @@
     {
      "va": "0x006C8A60",
      "length": 408
+    },
+    {
+     "va": "0x006C8C00",
+     "length": 67,
+     "name": "?GDICORE_DrawAlpha@@YIXHHHHHE@Z"
     },
     {
      "va": "0x006C8C50",
