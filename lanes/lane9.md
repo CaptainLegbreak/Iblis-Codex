@@ -35,6 +35,7 @@ New chat (COORDINATOR.md, "LANES 7, 8 AND 9 RESTART FOR THE REST OF THE DAY", 12
 - Sat Nov 28 19:54 PST 2026: nothing claimed (all merged in #518-#524).
 
 ### Status
+- Sat Nov 28 20:54 PST 2026: main 993d0cd41. Nothing Ready, claimed or unpushed. Still blocked as the closing note says (d3dCore.cpp with lane 11, Fog Unknown_00404AB0.cpp with lane 3, no Unicode ruling, no stpl.h); checking every 30 minutes and starting the first item that frees.
 - Sat Nov 28 19:55 PST 2026: looked for free work in my scope after #524: d3dCore.cpp's GUID views were next, but lanes 11 and 7 hold that file; added to the closing note. Nothing else in scope is free.
 - Sat Nov 28 19:54 PST 2026: #524 took structs-d2bnclient-packets, -largeinteger-2, -fog-qserver, -d2cmp-2 and -d2launch-gw (lines dropped, claims released). Lane 9 has nothing Ready, building or claimed; the closing note lists what is left in the scope and what each item waits for.
 - Sat Nov 28 19:22 PST 2026: main still #523. Ready, all five merge clean onto #523: structs-d2bnclient-packets (on lane 1's tdis-d2bnclient-2), -largeinteger-2, -fog-qserver, -d2cmp-2, -d2launch-gw. Nothing building, nothing unpushed. The rest of my scope is blocked as the closing note says; checking the board every 30 minutes.
