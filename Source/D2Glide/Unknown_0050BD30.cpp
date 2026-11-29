@@ -804,9 +804,7 @@ extern unsigned long gdwDDrawDebugFontTextColor;                                
 extern int gnRenderWidth;                                                                          // 0x007C9138
 extern int gbRenderPaused;                                                                         // 0x007C9144
 extern unsigned char* gpScreenBuffer_007C9154;                                                              // 0x007C9154
-void (__stdcall* gpfnGrDrawVertexArrayContiguous)(int nMode, int nCount, void* pVertices, int nStride);        // 0x0087EAC4
 extern void (__stdcall* gpfnGrBufferClear)(unsigned int dwColor, unsigned int nAlpha, unsigned int nDepth); // 0x0087EB88
-void (__stdcall* gpfnGrChromakeyMode)(int bEnable);                                                       // 0x0087EB8C
 extern void (__stdcall* gpfnGrConstantColorValue)(unsigned int dwColor);                              // 0x0087EFA0
 extern int gnGlideColorCombineState;                                                                           // 0x0087EFD8
 extern int gnGlideAlphaCombineMode;                                                                           // 0x0087EFDC
