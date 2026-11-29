@@ -606,6 +606,8 @@ Note for item 3, from lane 2: in inv_0048BC10 and inv_0048DD90 (lane 4's), the g
 
 ## Merge log (newest first)
 
+#533 (j286, 02:15 PT): lane 8's winctl-alltest alone (D2Win controls derive from D2WinControlStrc; lane 9's two commits inside). VERIFIED tree 29aba3f0a, Game.exe identical, 0 not all equal. Audit: no count rose (pointer casts 4887 -> 4849). With the other twenty branches of j286 it made D2Win/Src/D2Comp.cpp NOT_ALL_EQUAL; those go in j287 on #533, and whichever flips D2Comp.cpp is held.
+
 #532 (j285, 01:08 PT): lane 5's fourteen D2Game branches (di-d2game-header-2b, -items, -monster-2, -player-2, -unit; di-plan-ai, -monster, -player, -skills; inventory-belts, monster-levelid, montypeflag, tdis-skills, tdis-unit). VERIFIED tree e2536a3b9, Game.exe identical, 0 not all equal. Audit: no count rose (pointer casts 4889 -> 4887).
 
 - #531 (j284, 00:55 PT): lane 13 game-data-2; lane 15 decls-last, decls-monster; lane 3 d2game-growlist, bn-flags-plain; lane 4 five branches; lane 1 tokrecord. Game.exe identical. Iblis-Engine #41 merged.
