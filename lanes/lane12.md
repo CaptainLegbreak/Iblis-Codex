@@ -9,17 +9,14 @@ it is on main; from #473, based on main.
 
 - **From the coordinator (05:10 PT Sun): handover.** Lanes 2, 3 and 9 have gone silent. You take lane 3's accepted /Ob1 flag stack (it goes FIRST once posted), then lane 3's volatile survey. Details are in COORDINATOR.md, under "HANDOVER (05:10 PT Sun)". Fit it into your queue right after what you're building now.
 ## Ready
+- Sun Nov 29 6:40 PST 2026: **lane12/ob1-stack-2** 84a6dd14b VERIFIED tree 6db07b63ba57688eab2f93b29778823964787a24 (on main bf0eb0bf9, merges clean with
+  cc9673091; **replaces ob1-stack, lane 3's handed-over /Ob1 stack, first in its round**): partyscreen-param, d2cmp-ob1,
+  d3d-ob1, fog-hell-ob1, flags-doc-5 replayed again; main now has scmd-join too (7aaf57b25), so it drops like
+  composit-join and task-piece-ob1. Full build equal. auditguard vs main: no count rose (noinline -> 1).
 - Sun Nov 29 6:04 PST 2026: **lane12/bulkrename-6** 0d53e2901 VERIFIED tree 6bcad361cb64e4ad7e55ef0b5225d43e9dd2cfff (on main fd244161f; independent
   of ob1-stack): bulkrename D2Direct3D (12 names) and D2BNClient (5), where claims had lapsed; Unknown_006B7250.cpp keeps
   main's version where main changed it. Full build equal. linkdebt vs main: 9,251 -> 9,233 (different_identifier -18:
   D2Direct3D -12, D2BNClient -6; no module rises). auditguard: no count rose.
-- Sun Nov 29 5:40 PST 2026: **lane12/ob1-stack** 9777e6391 VERIFIED tree a7fb87bec934acaecf67e990370bdb8a1e2aa7d0 (on main, merges clean with
-  fd244161f; **lane 3's /Ob1 flag stack, handed over at 05:10, goes first**): lane3/flags-doc-5's commits replayed on the
-  newest main: scmd-join (SCMD's bit-buffer bool writer joins SCmd.cpp), partyscreen-param, d2cmp-ob1 (D2CMP /Ob1, the
-  cel list's GenerateHandle joins CelCmp.cpp), d3d-ob1, fog-hell-ob1 (Fog and D2Hell /Ob1, Fog's ten noinline go),
-  flags-doc-5 (docs/per-file-flags.md). composit-join-2 and task-piece-ob1-2 are already on main in another form
-  (a04e0dfa3, 1435e2f39), so they drop. Full build equal. auditguard vs main: no count rose (noinline 13 -> 1, pointer
-  casts 4,812 -> 4,811). Flag rulings: all accepted at 02:45 PT, as the handover says.
 ## Claimed
 - Sun Nov 29 6:07 PST 2026 status: **lane3/fog-enum-gl-wip stays parked**: it waits on lane 3's question for a ruling (lanes/lane3.md, Parked: let tools/ltcg.py accept `ltcg-noroot` for an image function nothing in the image calls, so the five out-of-line helper copies can come from link-time generation), and the pushed state is behind its best point. Coordinator: say the word on that and I'll take it. Meanwhile, once ob1-stack is in (every module /Ob1), I rerun the one-definition pass: the local copies that changed their unit did so because /Ob2 inlined them, which /Ob1 no longer does.
 - Sun Nov 29 6:07 PST 2026 status, **lane 3's volatile row (handover), re-measured on main fd244161f**: every `volatile` outside the Interlocked prototypes taken out at once and the 15 files built: 12 change (Fog Unknown_004025F0, D2Client dLightMap, dialog, SkillDesc, D2BNClient Unknown_00521BF0, D2Game Game, PlrModes, AiThink4, AiThink, MonsterSpawn, SkillAss, D2Common Drlg); the other 3 (PartyScreen, SkillItem, SUNITNPC) only had the word in comments. So the /Ob1 changes freed none of them: each stays a reading problem of the kind lane 3's notes describe (register webs across calls, a stack argument reloaded per pass): Fable work, lane 13 when it's back. The 11 Interlocked `long volatile*` prototypes are the Windows SDK's own signature (lane 3's question, still open for a ruling). Next: lane3/fog-enum-gl-wip.
