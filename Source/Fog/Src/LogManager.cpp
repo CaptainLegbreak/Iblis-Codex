@@ -4,6 +4,7 @@
 #include "D2Win32Find.h"
 #include "D2StormLink.h"
 #include "stpl.h"
+#include "CCritSect.h"
 #include "FogApi.h"
 #include "StormApi.h"
 
@@ -35,9 +36,7 @@ extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(voi
 
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* hObject); // 0x006CC134
 
-extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(D2CriticalSectionStrc* pLock); // 0x006CC218
 
-extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(D2CriticalSectionStrc* pLock); // 0x006CC214
 
 extern "C" void* __cdecl memset(void* pDst, int nValue, size_t nSize); // 0x00681EF0
 
@@ -70,32 +69,11 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMillisecon
 extern int gbLogInitialized; // 0x0075D2EC
 
 
-extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(D2CriticalSectionStrc* pLock); // 0x006CC210
-extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(D2CriticalSectionStrc* pLock); // 0x006CC1FC
-
-// A critical section for the whole run: initialized before main, deleted at exit.
-struct CCritSect : D2CriticalSectionStrc
-{
-    CCritSect() { InitializeCriticalSection(this); }
-    ~CCritSect() { DeleteCriticalSection(this); }
-    void Enter();
-    void Leave();
-};
 
 // build: symbol ??0CCritSect@@QAE@XZ 0x0040EB50
 // build: symbol ??1CCritSect@@QAE@XZ 0x0040EB60
-
-// 0x0040EB70
-void CCritSect::Enter()
-{
-    EnterCriticalSection(this);
-}
-
-// 0x0040EB80
-void CCritSect::Leave()
-{
-    LeaveCriticalSection(this);
-}
+// build: symbol ?Enter@CCritSect@@QAEXXZ 0x0040EB70
+// build: symbol ?Leave@CCritSect@@QAEXXZ 0x0040EB80
 
 // build: symbol ??__EgtLogQueueLock@@YAXXZ 0x006CA700
 // build: symbol ??__FgtLogQueueLock@@YAXXZ 0x006CB070
@@ -385,7 +363,7 @@ void __fastcall LOGMANAGER_SetLogPrefix(const char* szName)
 long __fastcall LOGMANAGER_MeasureLogFile(const char* szName)
 {
     D2SystemTimeStrc tTime;
-    EnterCriticalSection(&gtLogLock);
+    gtLogLock.Enter();
     LOGMANAGER_CloseNamedLog(szName);
     long nSize = 0;
     _iobuf* pFile = LOGMANAGER_OpenDatedLogFile(szName, &tTime, "r", 0, 0, 0);
@@ -395,7 +373,7 @@ long __fastcall LOGMANAGER_MeasureLogFile(const char* szName)
         nSize = ftell(pFile);
         fclose(pFile);
     }
-    LeaveCriticalSection(&gtLogLock);
+    gtLogLock.Leave();
     return nSize;
 }
 
@@ -406,7 +384,7 @@ char* __fastcall LOGMANAGER_ReadLogRange(const char* szName, long nStart, long n
     long nLength = nEnd - nStart;
     char* pBuffer = (char*)FOG_Alloc(nLength + 1, ".\\Src\\LogManager.cpp", 0x10A, 0);
     memset(pBuffer, 0, nLength + 1);
-    EnterCriticalSection(&gtLogLock);
+    gtLogLock.Enter();
     LOGMANAGER_CloseNamedLog(szName);
     _iobuf* pFile = LOGMANAGER_OpenDatedLogFile(szName, &tTime, "r", 0, 0, 0);
     if (pFile)
@@ -415,7 +393,7 @@ char* __fastcall LOGMANAGER_ReadLogRange(const char* szName, long nStart, long n
             fread(pBuffer, 1, nLength, pFile);
         fclose(pFile);
     }
-    LeaveCriticalSection(&gtLogLock);
+    gtLogLock.Leave();
     return pBuffer;
 }
 
@@ -426,9 +404,9 @@ void __cdecl LOGMANAGER_CloseLogFilesNow()
     const unsigned long dwStart = GetTickCount();
     while (GetTickCount() - dwStart < 1000)
     {
-        EnterCriticalSection(&gtLogQueueLock);
+        gtLogQueueLock.Enter();
         LogManager::Message* pQueued = gtLogMsgQueue_0075E868.Head();
-        LeaveCriticalSection(&gtLogQueueLock);
+        gtLogQueueLock.Leave();
         if (!pQueued)
         {
             break;
@@ -437,14 +415,14 @@ void __cdecl LOGMANAGER_CloseLogFilesNow()
     }
     for (int i = 0; i < 20; i++)
     {
-        EnterCriticalSection(&gtLogLock);
+        gtLogLock.Enter();
 // build: symbol ?gapLogFiles@* 0x0075E790
         if (gapLogFiles[i])
         {
             fclose(gapLogFiles[i]);
             gapLogFiles[i] = 0;
         }
-        LeaveCriticalSection(&gtLogLock);
+        gtLogLock.Leave();
     }
 }
 
@@ -483,7 +461,7 @@ void __cdecl LOGMANAGER_ShutdownLogSystem()
     gbLogThreadStop = 1;
     WaitForSingleObject(ghLogThread, 30000);
     CloseHandle(ghLogThread);
-    EnterCriticalSection(&gtLogQueueLock);
+    gtLogQueueLock.Enter();
     gtLogMsgQueue_0075E868.Clear();
     gnLogQueued = 0;
     gnLogQueuedBytes = 0;
@@ -491,7 +469,7 @@ void __cdecl LOGMANAGER_ShutdownLogSystem()
     gnLogThreadId = 0;
     gbLogInitialized = 0;
     gbLogThreadStop = 0;
-    LeaveCriticalSection(&gtLogQueueLock);
+    gtLogQueueLock.Leave();
 }
 
 // 0x00410040
@@ -506,9 +484,9 @@ void __cdecl LOGMANAGER_LogMemoryDump(const char* szPrefix, const char* szTitle,
     nExtraBytes += SStrLen(szTitle) + 1;
     if (!bBadPointer)
         nExtraBytes += nSize;
-    EnterCriticalSection(&gtLogQueueLock);
+    gtLogQueueLock.Enter();
     LogManager::Message* pMessage = gtLogMsgQueue_0075E868.NewNode(0, nExtraBytes, 0);
-    LeaveCriticalSection(&gtLogQueueLock);
+    gtLogQueueLock.Leave();
     pMessage->nSize = nExtraBytes + 0x24;
     pMessage->nType = 2;
     pMessage->bTimeStamp = 1;
@@ -525,11 +503,11 @@ void __cdecl LOGMANAGER_LogMemoryDump(const char* szPrefix, const char* szTitle,
     pText += SStrCopy(pText, szTitle, 0x7FFFFFFF) + 1;
     if (!bBadPointer)
         memcpy(pText, (const void*)dwAddress, nSize);
-    EnterCriticalSection(&gtLogQueueLock);
+    gtLogQueueLock.Enter();
     gtLogMsgQueue_0075E868.LinkNode(pMessage, 2, 0);
     ++gnLogQueued;
     gnLogQueuedBytes += pMessage->nSize;
-    LeaveCriticalSection(&gtLogQueueLock);
+    gtLogQueueLock.Leave();
 }
 
 extern "C" int __cdecl _vsnprintf(char* szDest, size_t nCount, const char* szFormat, va_list args); // 0x00682F22
@@ -562,9 +540,9 @@ void __fastcall LOGMANAGER_WriteLogV(const char* szPrefix, int nArg2, int nArg3,
     unsigned int nExtraBytes = SStrLen(szPrefix) + 1;
     nExtraBytes += SStrLen(szBuffer) + 1;
 
-    EnterCriticalSection(&gtLogQueueLock);
+    gtLogQueueLock.Enter();
     LogManager::Message* pMessage = gtLogMsgQueue_0075E868.NewNode(0, nExtraBytes, 0);
-    LeaveCriticalSection(&gtLogQueueLock);
+    gtLogQueueLock.Leave();
 
     pMessage->nSize = nExtraBytes + 0x24;
     pMessage->nType = 1;
@@ -576,11 +554,11 @@ void __fastcall LOGMANAGER_WriteLogV(const char* szPrefix, int nArg2, int nArg3,
     pText += SStrLen(pText) + 1;
     SStrCopy(pText, szBuffer, nExtraBytes);
 
-    EnterCriticalSection(&gtLogQueueLock);
+    gtLogQueueLock.Enter();
     gtLogMsgQueue_0075E868.LinkNode(pMessage, 2, 0);
     ++gnLogQueued;
     gnLogQueuedBytes += pMessage->nSize;
-    LeaveCriticalSection(&gtLogQueueLock);
+    gtLogQueueLock.Leave();
 }
 
 extern "C" __declspec(dllimport) void* __stdcall CreateThread(void* pAttributes, unsigned long nStackSize, unsigned long (__stdcall* pfnStart)(void* pParam), void* pParam, unsigned long dwFlags, unsigned long* pnThreadId); // 0x006CC250
@@ -610,7 +588,7 @@ unsigned long __stdcall LOGMANAGER_LogThreadProc(void* pParam)
     unsigned long dwStopTime = 0;
     for (;;)
     {
-        EnterCriticalSection(&gtLogQueueLock);
+        gtLogQueueLock.Enter();
         LogManager::Message* pMessage = LOGMANAGER_QueueHead(&gtLogMsgQueue_0075E868);
         if (pMessage)
         {
@@ -618,7 +596,7 @@ unsigned long __stdcall LOGMANAGER_LogThreadProc(void* pParam)
             --gnLogQueued;
             gnLogQueuedBytes -= pMessage->nSize;
         }
-        LeaveCriticalSection(&gtLogQueueLock);
+        gtLogQueueLock.Leave();
 
 // build: symbol ?gbLogThreadStop@* 0x0075E830
         if (gbLogThreadStop)
@@ -636,7 +614,7 @@ unsigned long __stdcall LOGMANAGER_LogThreadProc(void* pParam)
         }
         else
         {
-            EnterCriticalSection(&gtLogLock);
+            gtLogLock.Enter();
             switch (pMessage->nType)
             {
             case 1:
@@ -646,17 +624,17 @@ unsigned long __stdcall LOGMANAGER_LogThreadProc(void* pParam)
                 LOGMANAGER_WriteDumpMessage(pMessage);
                 break;
             }
-            LeaveCriticalSection(&gtLogLock);
+            gtLogLock.Leave();
             delete pMessage;
         }
 
         if (!gbLogThreadStop)
         {
             Sleep(dwSleep);
-            EnterCriticalSection(&gtLogLock);
+            gtLogLock.Enter();
             LOGMANAGER_CloseStaleLogs();
             LOGMANAGER_SweepOldLogFiles();
-            LeaveCriticalSection(&gtLogLock);
+            gtLogLock.Leave();
         }
     }
 }
@@ -775,9 +753,9 @@ void __cdecl LOGMANAGER_SweepOldLogFiles()
         return;
     }
     gdwLastLogSweep = GetTickCount();
-    LeaveCriticalSection(&gtLogLock);
+    gtLogLock.Leave();
     LOGMANAGER_CloseLogFilesNow();
-    EnterCriticalSection(&gtLogLock);
+    gtLogLock.Enter();
     D2SystemTimeStrc tNow;
     GetLocalTime(&tNow);
     D2FileTimeStrc ftNow;

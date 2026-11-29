@@ -50,10 +50,6 @@ int __fastcall DLIGHTMAP_GetLightSize(D2GfxLightStrc* pLight); // 0x00474350
 
 
 
-void __fastcall VIEW_SpawnMissileAtObject173(D2UnitStrc* pUnit);                                                            // 0x0046B710
-
-void __fastcall VIEW_SpawnMissileNearObject(D2UnitStrc* pUnit);                                                            // 0x0046B850
-
 
 
 
@@ -96,8 +92,6 @@ struct D2HoverModeStrc
     unsigned short wStringId;
 };
 
-extern D2DataTablesStrc* sgptDataTables;                                                                    // 0x00744304
-
 // build: symbol ??__EgwszNameSeparator@@YAXXZ 0x006CAD00
 Unicode gwszNameSeparator[2]; // 0x007C0C58
 
@@ -107,9 +101,6 @@ int __fastcall SEED_RollLimitedRandomNumber(D2SeedStrc* pSeed, int nMax);       
 
 void __cdecl INV_FormatArgs(Unicode* pDest, const Unicode* pFormat, ...);                          // 0x0048BE80
 
-
-
-Unicode* __fastcall sub_00526320_ToUnicode(Unicode* pDest, const char* szSource, int nLength); // 0x00526320
 
 
 static inline D2MonsterDataStrc* CLIENT_GetMonsterData(D2UnitStrc* pUnit)
@@ -576,17 +567,7 @@ static inline unsigned char* MONSTERUNIQUE_GetUMods(D2UnitStrc* pUnit)
 
 D2UnitStrc* __fastcall MISSILE_SubmitMissileRequest(D2UnitStrc* pUnit, int nRequest, int nX, int nY, int nA, int nB); // 0x004CDB40
 
-int __fastcall sub_004B9A00(int nSoundId, D2UnitStrc* pUnit, int nArg2, int nArg3, int nArg4); // 0x004B9A00
-
-
-void __fastcall VIEW_SpawnMissileAtObject173(D2UnitStrc* pUnit);                                                            // 0x0046B710
-
-
-
-
-
-
-void __fastcall VIEW_SpawnMissileNearObject(D2UnitStrc* pUnit);                                                            // 0x0046B850
+int __fastcall SOUNDINST_PlaySound(int nSoundId, D2UnitStrc* pUnit, int nDelay, int nArg3, int nArg4); // 0x004B9A00
 
 
 
@@ -599,7 +580,11 @@ void __fastcall VIEW_SpawnMissileNearObject(D2UnitStrc* pUnit);                 
 
 
 
-extern D2DataTablesStrc* sgptDataTables; // 0x00744304
+
+
+
+
+
 
 static inline unsigned __int64 SEED_RollRandomNumberForceInline(D2SeedStrc* pSeed)
 {
@@ -608,8 +593,6 @@ static inline unsigned __int64 SEED_RollRandomNumberForceInline(D2SeedStrc* pSee
     pSeed->nLowSeed = (unsigned int)lSeed;
     return lSeed;
 }
-
-void __fastcall VIEW_SpawnAroundUnit(D2UnitStrc* pUnit, int nMonsterId, int nCount); // 0x0046C320
 
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
 
@@ -639,8 +622,6 @@ static inline int GetUnitPathY(D2UnitStrc* pUnit)
     }
 }
 
-D2UnitStrc* __fastcall MISSILE_CreateClientMissile(D2MissileStrc* pMissileParams); // 0x004CD540
-
 
 __forceinline D2MissilesTxt* SKILLS_GetMissilesTxtRecord(int nMissileId)
 {
@@ -652,7 +633,7 @@ __forceinline D2MissilesTxt* SKILLS_GetMissilesTxtRecord(int nMissileId)
     return 0;
 }
 
-extern "C" int __fastcall sub_004AC7E0(D2UnitStrc* pUnit, unsigned short wMask); // 0x004AC7E0
+int __fastcall MONUNIQUE_CheckMonTypeFlag(D2UnitStrc* pUnit, unsigned short nFlag); // 0x004AC7E0
 
 
 
@@ -700,7 +681,7 @@ void __fastcall NPCMENU_StateOverlayBurst(D2UnitStrc* pUnit, int nState, int bFl
     MISSILE_SubmitMissileRequest(pUnit, 0x52, nX + 1, nY - 1, 0, 1);
     MISSILE_SubmitMissileRequest(pUnit, 0x52, nX - 1, nY + 1, 0, 1);
     MISSILE_SubmitMissileRequest(pUnit, 0x52, nX - 1, nY - 1, 0, 1);
-    sub_004B9A00(0x99A, pUnit, 0, 0, 0);
+    SOUNDINST_PlaySound(0x99A, pUnit, 0, 0, 0);
 }
 
 // 0x004AD1A0
@@ -739,7 +720,7 @@ void __fastcall NPCMENU_StateOverlayCross(D2UnitStrc* pUnit, int nState, int bFl
     MISSILE_SubmitMissileRequest(pUnit, 0x52, nXPlus, bFlag, 0, 1);
     MISSILE_SubmitMissileRequest(pUnit, 0x52, nXMinus, nYPlus, 0, 1);
     MISSILE_SubmitMissileRequest(pUnit, 0x52, nXMinus, bFlag, 0, 1);
-    sub_004B9A00(0x99A, pUnit, 0, 0, 0);
+    SOUNDINST_PlaySound(0x99A, pUnit, 0, 0, 0);
 }
 
 // 0x004AD2F0
@@ -1024,7 +1005,7 @@ void __fastcall NPCMENU_StateMissileSplit(D2UnitStrc* pUnit, int nState, int bFl
         return;
     }
 
-    if (sub_004AC7E0(pOwner, 0x80))
+    if (MONUNIQUE_CheckMonTypeFlag(pOwner, 0x80))
     {
         return;
     }
@@ -1156,7 +1137,7 @@ void __fastcall NPCMENU_StateRequests(D2UnitStrc* pUnit)
     int nY = GetUnitPathY(pUnit);
     MISSILE_SubmitMissileRequest(pUnit, 0x75, nX, nY, 0, 1);
     MISSILE_SubmitMissileRequest(pUnit, 0x221, nX, nY, 0, 1);
-    sub_004B9A00(0x99A, pUnit, 0, 0, 0);
+    SOUNDINST_PlaySound(0x99A, pUnit, 0, 0, 0);
 }
 
 // 0x004ADD80

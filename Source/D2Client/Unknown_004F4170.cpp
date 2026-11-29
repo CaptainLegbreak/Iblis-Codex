@@ -9,8 +9,6 @@
 
 
 
-extern D2DataTablesStrc* sgptDataTables;                                                                    // 0x00744304
-
 D2UnitStrc* __fastcall SKILLS_ScanFindUnit(D2UnitStrc* pUnit, int nX, int nY, int nRange, int nArg5, int nUnitId, int* pCount); // 0x004C5EB0
 
 #define D2_MIN(a, b) ((a) < (b) ? (a) : (b))

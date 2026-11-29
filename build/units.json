@@ -68003,7 +68003,7 @@
     {
      "va": "0x006487C0",
      "length": 13,
-     "name": "D2Common_10155"
+     "name": "PATH_GetCurrentPointIndex"
     },
     {
      "va": "0x006487D0",
@@ -68283,7 +68283,7 @@
     {
      "va": "0x006490C0",
      "length": 22,
-     "name": "D2Common_10207"
+     "name": "PATH_SetSpeedParams"
     },
     {
      "va": "0x006490E0",
@@ -68328,7 +68328,7 @@
     {
      "va": "0x006492C0",
      "length": 40,
-     "name": "D2Common_10237"
+     "name": "PATH_HasPointsLeft"
     },
     {
      "va": "0x006492F0",

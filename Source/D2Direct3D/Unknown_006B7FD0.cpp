@@ -90,7 +90,7 @@ extern unsigned char gabMultiplyTable[256][256]; // 0x00971740
 struct D2TileBlockStrc { short x,y; unsigned char unk_04[16]; };
 struct D2TileStrc { unsigned int type; unsigned char unk_04[0x4c]; int count; D2TileBlockStrc* blocks; };
 extern int gaGeometry[10][6][3]; // 0x0074C100
-extern unsigned short gaIndices[22]; // 0x0074C0D0
+extern unsigned short gaPerspectiveIndices[22]; // 0x0074C0D0
 __declspec(noreturn) void __cdecl sub_00681E09_Exit(int);
 void __cdecl sub_00681E09_Exit(int); // 0x00681E09
 void __fastcall sub_006B9780_SetColor(D2TLVertexStrc*,unsigned int,unsigned char); // 0x006B9780
@@ -510,7 +510,7 @@ static int __stdcall sub_006B8950_Lit(int nScreenPanels, D2TileStrc* pTile, int 
                 }
             }
 
-            gpDrawDevice->vtable->DrawIndexedPrimitive(gpDrawDevice, 5, 0x1c4, gaPerspectiveVertices, 15, gaIndices, 22, 0x1c);
+            gpDrawDevice->vtable->DrawIndexedPrimitive(gpDrawDevice, 5, 0x1c4, gaPerspectiveVertices, 15, gaPerspectiveIndices, 22, 0x1c);
             nResult = 1;
         }
     }

@@ -291,7 +291,7 @@ int __fastcall AIUTIL_GetMonsterVision(D2UnitStrc* pUnit)
     return 0;
 }
 
-static __forceinline int MISSMODE_GetUnitX(D2UnitStrc* pUnit)
+static inline int MISSMODE_GetUnitX(D2UnitStrc* pUnit)
 {
     switch (pUnit->dwUnitType)
     {

@@ -1024,3 +1024,156 @@ extern int gnWeatherSoundId; // 0x007C8C8C
 extern int gnEnvironAmbientId; // 0x007C8C90
 extern unsigned int gnAmbientDelay; // 0x007C8C94
 extern unsigned int gnAmbientTick; // 0x007C8C98
+const char* __cdecl WINMAIN_GetGameName(); // 0x0044B7C0
+const char* __cdecl WINMAIN_GetGameDescription(); // 0x0044B7F0
+const char* __cdecl WINMAIN_GetGamePassword(); // 0x0044B820
+int __cdecl WINMAIN_IsHardcore(); // 0x0044B850
+void __fastcall GAME_SetRunKeyHeld(int nValue); // 0x0044BE60
+void __cdecl GAME_CloseAllPanels(); // 0x0044C6B0
+int __cdecl AUTOMAP_GetAutomapLeft(); // 0x00457770
+int __fastcall AUTOMAP_SaveAutomapLeft(int nValue); // 0x00457780
+int __cdecl UI_GetAutomapOffsetX(); // 0x0045AFA0
+int __cdecl UI_GetAutomapOffsetY(); // 0x0045AFB0
+void __stdcall AUTOMAP_DrawUnitTileRect(D2UnitStrc* pUnit); // 0x0045B1E0
+void __cdecl ARCHIVE_FilePrintf(void* hFile, const char* szFormat, ...); // 0x0045B960
+void __cdecl UI_DrawCenteredStrings(); // 0x0045FFC0
+void __stdcall VIEW_DrawPanelCels(int nFrame1, int nFrame2); // 0x00460060
+void __cdecl UI_DrawCenteredStringPair(); // 0x004600F0
+int __fastcall PLAYER_ApplyUnitCommand(int nCommand, D2UnitStrc* pUnit, D2UnitTargetStrc* pTarget, int bForce); // 0x00461250
+D2PacketListStrc* __fastcall CUNIT_GetPacketList(D2UnitStrc* pUnit); // 0x00464770
+void __cdecl GFX_FreeHashedFiles(); // 0x00470290
+int __fastcall ROSTERPETS_GetPetRelation(int nUnitId); // 0x00478D90
+int __fastcall ROSTERPETS_HasPets(D2UnitStrc* pOwner); // 0x00478F70
+extern "C" const char* __fastcall ROSTER_GetEntryName(D2StoredUnitRecordStrc* pEntry); // 0x004795C0
+int __fastcall ROSTER_GetClassId(D2StoredUnitRecordStrc* pEntry); // 0x00479BA0
+int __fastcall ROSTER_GetPartyFlags(D2StoredUnitRecordStrc* pEntry); // 0x00479D20
+void __fastcall ROSTER_GetPosition(D2StoredUnitRecordStrc* pEntry, int* pX, int* pY); // 0x0047A1B0
+int __fastcall ROSTER_GetLevelId(D2StoredUnitRecordStrc* pEntry); // 0x0047A1E0
+int __fastcall ROSTER_HasPartyMate(D2UnitStrc* pUnit); // 0x0047A2C0
+int __fastcall ROSTER_IsMaleClass(D2StoredUnitRecordStrc* pEntry); // 0x0047A670
+int __fastcall MINIPANEL_IsInMiniPanelRect(int nX, int nY); // 0x0047F190
+void __cdecl INV_ResetEquipSounds(); // 0x0048A730
+int __cdecl VIEW_IsPetIconVisible(); // 0x00492C10
+void __cdecl TEXT_ClearListFlags(); // 0x004A01E0
+extern "C" int __fastcall PLRSKILLS_GetSkillUseState(D2UnitStrc* unit,D2SkillStrc* skill); // 0x004D9FC0
+extern "C" int __fastcall SKILLDESC_RandomInRange(int nMin, int nMax); // 0x004E4100
+extern char gszRealm[32]; // 0x007A0500
+extern D2AutomapRecordStrc* gpAutomapRecord; // 0x007A0638
+extern int gaAutomapCellTable[0x800]; // 0x007A3150
+extern int gnPanelSlideMode; // 0x007A5210
+extern int gnPanelSlideOffsetX; // 0x007A5214
+extern int gnPacketRecordSize; // 0x007A5230
+extern D2WheelCallbackFn gpfnWheelUp; // 0x007A7404
+extern D2WheelCallbackFn gpfnWheelDown; // 0x007A7408
+extern unsigned char gnLifeColorHigh; // 0x007BEED0
+extern unsigned char gnLifeColorMid; // 0x007BEED1
+extern unsigned char gnLifeColorLow; // 0x007BEED2
+extern unsigned char gbLifeColorsInit; // 0x007BEED3
+extern int gnGlobal_007BEED4; // 0x007BEED4
+extern unsigned char gbOpenMercInvPending; // 0x007BEEE4
+extern unsigned char gnHelpShadeColor; // 0x007BEEF8
+extern int gdwGlobal_007BEEFC; // 0x007BEEFC
+extern int gnGlobal_007BEF04; // 0x007BEF04
+extern int gbHelpButtonVisible; // 0x007BEF08
+extern void* gpBorderFrameCel; // 0x007BEF18
+extern void* gpCtrlPnl7Cel; // 0x007BEF1C
+extern void* gp800CtrlPnl7Cel; // 0x007BEF74
+extern int gbBeltRowsShown; // 0x007BEFA0
+extern unsigned char gnTextColorA; // 0x007BEFBB
+extern unsigned char gnTextColorB; // 0x007BEFE4
+extern void* gpPanelQuadCel; // 0x007BF018
+extern void* gpPartyButtonsCel; // 0x007BF01C
+extern void* gpInvGoldBtnCel; // 0x007BF024
+extern void* gpPartyBarCel; // 0x007BF028
+extern int gbRosterMode; // 0x007BF038
+extern D2TextBoxStrc* gpMainTextBox; // 0x007BF1A8
+extern int gdwGlobal_007C0E5C; // 0x007C0E5C
+extern char gbTextOffsetInit; // 0x007C8C9C
+extern char gbSkillRefreshInit; // 0x007C8CA4
+struct D2PartyRowStrc;
+void __fastcall GAME_SetClientState(int nState); // 0x0044C930
+void __fastcall RECORD_RecordInputMessage(unsigned int uMessage, unsigned int wParam, int lParam); // 0x004514B0
+int __cdecl UI_IsGoldPanelOpen(); // 0x004549C0
+void __fastcall AUTOMAP_SetAutomapMode(int mode); // 0x0045A720
+int __fastcall GFX_DrawUnit(D2UnitStrc* pUnit, unsigned int dwColor, int nX, int nY, int nArg, int bOverlay); // 0x00471EC0
+void __fastcall SCMD_ReadGridCell(int nX, int nY, unsigned char* pValue0, unsigned char* pValue1, unsigned char* pValue2, unsigned char* pValue3); // 0x00475AA0
+void __fastcall INV_SetTradePanelOpen(int bOpen); // 0x00489360
+void __fastcall INV_UpdateTradeAcceptSound(int bFirst, int bSecond); // 0x004897E0
+void __cdecl INV_OpenStashPanel(); // 0x00489E00
+void __cdecl INV_ResetStashPanel(); // 0x00489F50
+void __cdecl INV_OpenCubePanel(); // 0x0048A460
+extern "C" void __cdecl INV_SetTradeFlag(); // 0x0048A6E0
+void __cdecl INV_ClearTradeFlag(); // 0x0048A6F0
+int __cdecl SOUNDINST_IsSoundMode1Or2(); // 0x004DF980
+extern void* ghAccelerators; // 0x007A0708
+extern int gnAutomapTextY; // 0x007A51BC
+extern unsigned int gdwLevelEventBits; // 0x007A7458
+extern int gdwGlobal_007BB388; // 0x007BB388
+extern unsigned int gnDisplayFps; // 0x007BB390
+extern unsigned int gdwFpsCounterTick; // 0x007BB394
+extern unsigned int gnFpsCounterFrames; // 0x007BB398
+extern unsigned int gnCacheStatsFrames; // 0x007BB39C
+extern unsigned int gdwCacheStatsStart; // 0x007BB3A0
+extern int gbCacheStats; // 0x007BB3A4
+extern int gbCacheStatsChecked; // 0x007BB3AC
+extern int gaSlotX[8]; // 0x007BC898
+extern int gaSlotY[8]; // 0x007BC8B8
+extern int gaSlotKind[8]; // 0x007BC8D8
+extern int gaSlotFrame[8]; // 0x007BC918
+extern int gbSlotBarBlocked; // 0x007BC970
+extern int gdwGlobal_007BC974; // 0x007BC974
+extern void* gpSkillPointsCel; // 0x007BEF20
+extern D2PartyRowStrc* gpRosterUnits; // 0x007BF014
+extern int gnTradePartnerUnitId; // 0x007C0E60
+struct D2PalShiftNodeStrc;
+int __cdecl GAME_GetPathFrame(); // 0x0044DB10
+extern "C" void __fastcall AUTOMAP_SetUnitFlag(D2UnitStrc* pUnit, unsigned int dwMask, int bSet); // 0x00457460
+int __fastcall DATATBLS_GetMonStatsTxtRecordCount(); // 0x0045C460
+void __fastcall PLAYER_UpdatePlayerMode(D2UnitStrc* pUnit); // 0x00463390
+void __fastcall SCMD_HandleMonsterModeChange(D2UnitStrc* pUnit, unsigned char nOldMode, unsigned char nNewMode); // 0x00463C00
+int __fastcall CUNIT_IsUnitDead(D2UnitStrc* pUnit); // 0x00464860
+D2UnitGfxDataStrc* __cdecl GFX_AllocGfxData(); // 0x0046EBB0
+void __fastcall GFX_ResetGfx(D2UnitStrc* pUnit); // 0x0046F000
+void __fastcall GFX_UpdateStateOverlays(D2UnitStrc* pUnit); // 0x00470C30
+int __cdecl sub_00473770_IsMudLevel(); // 0x00473770
+void __cdecl sub_00473910_UpdateWeather(); // 0x00473910
+void __cdecl sub_00473C00_DrawWeatherLayers(); // 0x00473C00
+void __cdecl DLIGHTMAP_DebugDrawLights(); // 0x00475B20
+void __cdecl INV_DrawCacheStats(); // 0x00477760
+void __fastcall UNITMODE_DoUnitAction(int nAction, D2UnitStrc* pPlayer, int nArg1, int nArg2, int nArg3); // 0x00481030
+void __cdecl HIREABLES_DrawKeyHelp(); // 0x00495030
+void __cdecl INV_DrawKeyBindingPopup(); // 0x00497300
+extern "C" void __fastcall WALL2_ResetViewCells(D2ViewStrc* pObj); // 0x004DCF10
+void __fastcall WALL2_PrepareWallCells(D2ViewStrc* pCtx, int nValue); // 0x004DDB70
+void __fastcall sub_004DDDF0_Nop(void* rows, void* data); // 0x004DDDF0
+D2UnitStrc* __fastcall SKILLSMON_UpdateSpiderLay(D2UnitStrc* pUnit); // 0x004E2D40
+void __fastcall SKILLDESC_CreateBlazeMissile(D2UnitStrc* pUnit); // 0x004E3AB0
+extern int gnAutomapOffsetX; // 0x007A5198
+extern int gbAutomapLeft; // 0x007A51E0
+extern int gbAutomapLeftPrev; // 0x007A51E4
+extern int gnAutomapOriginY; // 0x007A5208
+extern int gnAutomapOriginX; // 0x007A520C
+extern D2ClientTimedBoxStrc gtTimedBox; // 0x007A742C
+extern int gbPulseDone; // 0x007A745C
+extern unsigned char gabRowTable[49][0x100]; // 0x007B5C10
+extern int gnViewEffectMagnitude; // 0x007B9534
+extern D2PalShiftNodeStrc* gpPalShiftList; // 0x007B957C
+extern void* gpSlotCells; // 0x007BC964
+extern void* gpHelpBorderCel; // 0x007BEEEC
+extern void* gpHelpWhiteBulletCel; // 0x007BEEF0
+extern void* gpHelpYellowBulletCel; // 0x007BEEF4
+struct D2SlotStrc;
+int __cdecl GAME_GetFramesPerSecond(); // 0x0044DAE0
+int __fastcall SCMD_GetLevelLight(D2ActiveRoomStrc* pRoom, unsigned char* pRed, unsigned char* pGreen, unsigned char* pBlue); // 0x0046BDD0
+extern "C" void __cdecl SOUNDINST_ResetSoundState(); // 0x004B9D00
+int __fastcall SOUNDINST_ReadWaveFormat(D2SoundsTxt* pEntry); // 0x004DF630
+D2SlotStrc* __fastcall SoundChannelFind(int nOwner); // 0x004DF9D0
+extern "C" void __cdecl SKILLDESC_ResetEnvironSounds(); // 0x004E4280
+extern int gbChaosLightEvent; // 0x007A7460
+extern unsigned char** gppLerpRows; // 0x007B953C
+extern void* gpLerpTable16; // 0x007B9540
+extern void* gpLerpTable32; // 0x007B9544
+extern void* gpLerpTable40; // 0x007B9550
+extern int gdwGlobal_007BB38C; // 0x007BB38C
+extern int gnProgress; // 0x007BB3B4
+extern unsigned int gdwSoundTick; // 0x007BC9BC

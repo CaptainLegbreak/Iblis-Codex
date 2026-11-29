@@ -92,33 +92,19 @@ int __stdcall sub_004F6480(D2GfxDataStrc* pContext, int nX, int nY, int nGamma, 
 
 
 
-void __cdecl INV_DrawKeyBindingPopup(); // 0x00497300
 
 
 
-
-
-void __cdecl HIREABLES_DrawKeyHelp(); // 0x00495030
 
 extern void* gpOkCancelButtonCel; // 0x007A5240
 
 
 
-extern D2ClientTimedBoxStrc gtTimedBox; // 0x007A742C
-
-extern void* gpSlotCells; // 0x007BC964
-
-extern void* gpHelpBorderCel; // 0x007BEEEC
-
 extern int gbRunButtonDown; // 0x007BEFD8
 
 
 
-extern D2DataTablesStrc* sgptDataTables; // 0x00744304
-
 extern int gnGlobal_007B957C; // 0x007B957C
-
-extern void* gpHelpWhiteBulletCel; // 0x007BEEF0
 
 
 enum D2C_W10Constants
@@ -130,21 +116,11 @@ enum D2C_W10Constants
 
 extern "C" __declspec(dllimport) int __stdcall SetRect(tagRECT* lprc, int xLeft, int yTop, int xRight, int yBottom); // 0x006CC498
 
-extern int gnAutomapOriginX; // 0x007A520C
-
-extern int gnAutomapOriginY; // 0x007A5208
-
 extern D2TimedHintNodeStrc* gpClientSoundList; // 0x007C5458
 
-extern "C" int __cdecl PLAYER_GetScreenOffsetX(); // 0x0045AFC0
-
-extern "C" int __cdecl PLAYER_GetScreenOffsetY(); // 0x0045AFD0
 
 
 
-
-
-D2UnitStrc* __fastcall MISSILE_CreateClientMissile(D2MissileStrc* pMissileParams); // 0x004CD540
 
 void __fastcall ITEM_ShowTimedHint(void* pOwner, int nDelayA, int nDelayC, unsigned int nIndex, int nArgE, int nDelayF, int nArgG); // 0x004DCD40
 
@@ -156,29 +132,15 @@ void __cdecl VIEW_FreeCels(); // 0x00475EB0
 
 
 
-void __fastcall WALL2_PrepareWallCells(D2ViewStrc* pView, int nValue); // 0x004DDB70
-
 extern "C" int gnLightmapRenderMode; // 0x00712CCC
 
 int ghShakeSound; // 0x007B8D2C
 
-extern int gnViewEffectMagnitude; // 0x007B9534
-
 unsigned char** gppLerpRows;        // 0x007B953C
-
-extern int gbCacheStatsChecked; // 0x007BB3AC
-
-extern unsigned char gabBeltHotkey[]; // 0x007BEFB0
 
 extern int gnBeltHover; // 0x007BEF94
 
-extern D2UnitStrc* gpBeltItemA; // 0x007BEFA8
-
 static int gnPetIconPopupState; // 0x007BEECC
-
-extern unsigned char gnTextColorRed; // 0x007BEFBA
-
-extern unsigned char gabBeltColors[4]; // 0x007BEF6C
 
 extern int gnHoverTopX; // 0x00721E3C
 
@@ -192,12 +154,8 @@ extern int gnHoverCellX; // 0x00721E4C
 
 extern int gnHoverCellY; // 0x00721E50
 
-extern int gbHoverInGrid; // 0x007BCBE4
-
 extern int gbHoverInBodyLoc; // 0x007BCBE8
 
-
-extern D2UnitStrc* gpHoverItem; // 0x007BCBF4
 
 extern int gpLastHoverItem; // 0x007BCBF8
 
@@ -261,12 +219,6 @@ unsigned long gdwStarTick; // 0x007B57E0
 
 extern "C" char* __cdecl strcpy(char* szDst, const char* szSrc);
 
-D2CelFileStrc* __fastcall ARCHIVE_LoadClientCellFile(const char* szFile, int nType);                               // 0x004788B0
-
-extern int gbLeavingGame;                                                                               // 0x007A0620
-
-extern int gnAutomapWidth;                                                                          // 0x007A5220
-
 extern D2SeedStrc* gpSkySeed;                                                                       // 0x00712C50
 
 static int gnSummitScroll;                                                                          // 0x007B9568
@@ -293,10 +245,6 @@ static void VIEW_DrawSummitBackdrop(D2UnitStrc* pPlayer); // 0x00476460
 
 #define SYN_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
 
-void __fastcall sub_004DDDF0_Nop(void* rows, void* data); // 0x004DDDF0
-
-extern "C" void __fastcall WALL2_ResetViewCells(D2ViewStrc*); // 0x004DCF10
-
 int gdwLightTick;        // 0x007B9530
 
 struct D2TileLightCtxStrc;
@@ -307,18 +255,10 @@ struct D2TileLightCtxStrc;
 
 void __cdecl VIEW_DrawStarfield();                                                                   // 0x00476290
 
-void __fastcall ARCHIVE_FreeClientCellFile(void* pCel);                                                                    // 0x00478A00
 
-
-
-void __cdecl sub_00473C00_DrawWeatherLayers();                                                               // 0x00473C00
 
 void __fastcall sub_004DF1C0(D2ViewStrc* pView);                                                             // 0x004DF1C0
 
-
-void __cdecl DLIGHTMAP_DebugDrawLights();                                                                 // 0x00475B20
-
-void __cdecl sub_00473910_UpdateWeather();                                                                                 // 0x00473910
 
 
 extern const unsigned int gdwBitMasks[32];                                                                   // 0x006CE268
@@ -378,13 +318,7 @@ void __fastcall D2Win_10178_CopyGammaTable(unsigned char (*pRows)[0x100]); // 0x
 
 
 
-extern unsigned char gabRowTable[][0x100]; // 0x007B5C10
-
 extern unsigned char** gppRampTable_007B954C; // 0x007B954C
-
-unsigned char** __stdcall GFX_BuildLerpRowTable(unsigned int nCount, int nSteps); // 0x00475C40
-
-unsigned char** __stdcall SCMD_BuildRampTable(unsigned int nSize, int nSteps); // 0x00475D30
 
 // 0x00475C30
 void __fastcall VIEW_FreeIfSet(void* pMemory)
@@ -1032,8 +966,6 @@ void __fastcall VIEW_AdjustViewPos(int* pX, int* pY)
 extern "C" int __cdecl sprintf(char* szDest, const char* szFormat, ...);                                    // 0x006823FD
 
 
-void __cdecl INV_DrawCacheStats(); // 0x00477760
-
 int __cdecl GAME_GetPing(); // 0x0044CE60
 
 
@@ -1055,8 +987,6 @@ unsigned int gdwCacheStatsStart;        // 0x007BB3A0
 
 extern int gbCacheStats; // 0x007BB3A4
 
-extern int gbCacheStatsChecked; // 0x007BB3AC
-
 #define FRAME_INTERVAL 1000
 
 #define SCREEN_X 10
@@ -1074,8 +1004,6 @@ int __fastcall VIEW_GetPlayerInteractState(D2UnitStrc* pUnit)
     }
     return 0;
 }
-
-void __cdecl PANEL_SetBlackColour(); // 0x00499E30
 
 void __fastcall AUTOMAP_DrawFramedBox(int nX, int nY, int nWidth, int nHeight, int nArg5, int nArg6); // 0x0046EFD0
 

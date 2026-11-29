@@ -8,13 +8,13 @@
 #include "D2Win32Types.h"
 #include "FogApi.h"
 #include "D2ClientView.h"
-
-void __stdcall DUNGEON_GetRoomCoordinates(D2ActiveRoomStrc* pRoom, D2DrlgCoordsStrc* pCoords); // 0x00619730
+#include "D2CMPApi.h"
+#include "D2CommonApi.h"
+#include "D2CommonApi3.h"
+#include "D2CommonApi2.h"
+#include "D2GfxApi.h"
 
 void __stdcall D2Common_10052(D2ActiveRoomStrc* pRoom, Rectangle* pRect); // 0x00619C40
-
-D2UnitStrc* __stdcall DUNGEON_GetFirstUnitInRoom(D2ActiveRoomStrc* pRoom); // 0x00619EA0
-
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
 
@@ -42,12 +42,6 @@ extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 
 
 
 
-int __stdcall PATH_GetXPosition(D2DynamicPathStrc* hPath); // 0x006488C0
-
-int __stdcall PATH_GetYPosition(D2DynamicPathStrc* hPath); // 0x00648900
-
-D2ActiveRoomStrc* __stdcall UNITS_GetRoom(D2UnitStrc* pUnit); // 0x00620BB0
-
 static tagRECT s_tWallRect; // 0x007C8A14
 
 static int s_nPlayerX; // 0x007C8A08
@@ -65,20 +59,9 @@ extern unsigned int gdwBitMasks[]; // 0x006CE268
 
 
 
-extern int __fastcall CUNIT_IsUnitDead(D2UnitStrc*); // 0x00464860
-
-extern int __stdcall TileGetTotalHeight(D2TileLibraryEntryStrc*); // 0x00604CB0
-
 extern D2DrlgTileDataStrc* __stdcall DUNGEON_GetWallTilesFromRoom(D2ActiveRoomStrc*,unsigned int*); // 0x006196A0
 
 extern D2DrlgTileDataStrc* __stdcall DUNGEON_GetRoofTilesFromRoom(D2ActiveRoomStrc*,unsigned int*); // 0x006196E0
-
-extern int __stdcall UNITS_GetClientCoordX(D2UnitStrc*); // 0x00620650
-
-extern int __stdcall UNITS_GetClientCoordY(D2UnitStrc*); // 0x006206B0
-
-extern void __stdcall DUNGEON_ClientTileDrawPositionToGameCoords(int,int,int*,int*); // 0x00643340
-
 
 static void __stdcall WALL2_AddWall(D2ViewGridStrc* context,D2ViewCellStrc* cell,D2ActiveRoomStrc* room,D2DrlgTileDataStrc* tile); // 0x004DD180
 
@@ -151,8 +134,6 @@ extern void* gpGlobal_007A0634; // 0x007A0634
 unsigned char __stdcall ENVIRONMENT_GetIntensityFromAct(void* pAct); // 0x0061C0E0
 
 void __stdcall ENVIRONMENT_GetLightColorFromAct(void* pAct, unsigned char* pR, unsigned char* pG, unsigned char* pB); // 0x0061C0B0
-
-void __fastcall SCMD_ReadGridCell(int nX, int nY, unsigned char* pB0, unsigned char* pB1, unsigned char* pB2, unsigned char* pB3); // 0x00475AA0
 
 // 0x004DDB70
 void __fastcall WALL2_PrepareWallCells(D2ViewStrc* pCtx, int nValue)
@@ -768,21 +749,11 @@ struct D2FloorTileViewStrc
 
 
 
-int __cdecl sub_00473770_IsMudLevel(); // 0x00473770
-
 float __cdecl sub_00473C80_GetPhaseLevel(); // 0x00473C80
-
-int __stdcall D2GFX_GetResolutionMode(); // 0x004F5160
-
-int __stdcall D2GFX_CheckPerspective(); // 0x004F51D0
-
-int __cdecl D2GFX_CheckLowQuality(); // 0x004F5210
 
 D2DrlgTileDataStrc* __stdcall DUNGEON_GetFloorTilesFromRoom(D2ActiveRoomStrc* pRoom, int* pFloorCount); // 0x00619660
 
 void __stdcall DUNGEON_GetAdjacentRoomsListFromRoom(D2ActiveRoomStrc* ptRoom, D2ActiveRoomStrc*** pppRoomList, int* pNumRooms); // 0x00619790
-
-int __stdcall DUNGEON_GetLevelIdFromRoom(D2ActiveRoomStrc* pRoom); // 0x0061A1B0
 
 // 0x004DDFD0
 static void __stdcall WALL2_BuildSmallFlatGrid(D2GridCoordStrc tX, int nY, int bCorners, D2GridCellStrc* pCells, int nMode)
@@ -1063,8 +1034,6 @@ void __thiscall D2GridLightStrc::ApplyUnitLight(D2GridUnitStrc* pUnit, int nArg,
 }
 
 D2TileStrc* __stdcall DUNGEON_GetTileDataFromAct(void* pAct); // 0x00619720
-
-void __stdcall DUNGEON_GameSubtileToClientCoords(int* pX, int* pY); // 0x00643260
 
 // 0x004DE630
 void __thiscall D2FloorTileViewStrc::DrawTileAt(int nX, int nY)

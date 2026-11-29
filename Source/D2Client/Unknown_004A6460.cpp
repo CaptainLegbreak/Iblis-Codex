@@ -82,8 +82,6 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(); // 0x00
 void __fastcall AUTOMAP_DrawFramedBox(int nX, int nY, int nWidth, int nHeight, int nArg5, int nArg6); // 0x0046EFD0
 
 
-void __cdecl INV_SetupPanelButtons(); // 0x00487ED0
-
 
 extern int gbNpcTradeClicked; // 0x007BCBEC
 
@@ -156,14 +154,10 @@ int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
 
 
 
-void __fastcall ARCHIVE_FreeClientCellFile(void* pCel); // 0x00478A00
-
 
 
 void __cdecl GAME_ResetMouseState(); // 0x0044DA40
 
-
-void __stdcall TEXT_OpenTextPanel(int bFlag); // 0x0049FBA0
 
 
 
@@ -264,8 +258,6 @@ struct D2CelFileStrc;
 extern "C" int __cdecl sprintf(char* szDest, const char* szFormat, ...); // 0x006823FD
 
 
-D2CelFileStrc* __fastcall ARCHIVE_LoadClientCellFile(const char* szFile, int nType); // 0x004788B0
-
 extern D2ScrollPosStrc gaScrollPiecePos[5]; // 0x00722EB8
 
 extern D2ScrollPosStrc gaScrollFadePos[5]; // 0x00722EE0
@@ -310,8 +302,6 @@ struct D2MonStatsTxt;
 
 
 
-void __stdcall TEXT_LoadQuestPage(int nPage, int nArg); // 0x004A3220
-
 
 #pragma pack(push, 2)
 
@@ -325,8 +315,6 @@ void __stdcall TEXT_LoadQuestPage(int nPage, int nArg); // 0x004A3220
 
 
 
-
-void __fastcall TEXT_SetTextCallback(D2TextCallback pfnCallback, void* pContext); // 0x0049E7E0
 
 
 extern D2QuestSlotRectStrc gaQuestSlots[]; // 0x00723EB0
@@ -350,10 +338,6 @@ extern int gnAutomapHeight; // 0x007A521C
 
 #pragma pack(pop)
 
-
-extern "C" void __cdecl GAME_UnregisterMouseHandlers(); // 0x0044DCE0
-
-extern "C" void __cdecl GAME_RegisterMouseHandlers(); // 0x0044DD20
 
 
 
@@ -380,10 +364,6 @@ extern D2MsgHandlerEntryStrc gaKeyCaptureHandlers[]; // 0x00724738
 extern D2MsgHandlerEntryStrc gaKeyCaptureXButtonHandlers[]; // 0x00724780
 
 extern D2MsgHandlerEntryStrc gaKeyCaptureWheelHandlers[]; // 0x0072478C
-
-extern D2DataTablesStrc* sgptDataTables; // 0x00744304
-
-
 
 int __cdecl GAME_GetLadderFlag(); // 0x0044DCA0
 
@@ -475,18 +455,12 @@ int __fastcall sub_004B9A00(int nSoundId, int nArg1, int nArg2, int nArg3, int n
 
 
 
-extern "C" void __cdecl GAME_ConfigureEnvironmentOrDefer(); // 0x0044C820
 
 
 
 
 
 
-
-
-void __cdecl INV_StopCinematic(); // 0x00483300
-
-void __cdecl INV_ChainCinematic(); // 0x00483340
 
 
 
@@ -504,12 +478,6 @@ extern D2MsgHandlerEntryStrc gaDialogWheelHandlers[]; // 0x007273E4
 extern D2MsgHandlerEntryStrc gaDialogHandlers[]; // 0x007273F0
 
 extern const char* gaszDialogCels[]; // 0x007274AC
-
-extern void* gpWaypointBackgroundCel; // 0x007BF071
-
-extern void* gpWaypointActTabsCel; // 0x007BF075
-
-extern void* gpWaypointIconCel; // 0x007BF079
 
 #include "D2ClientNpcMenu.h"
 
@@ -532,8 +500,6 @@ static void __stdcall TEXT_ShowHoverText(const Unicode* wszText, D2UnitStrc* pUn
 
 
 
-
-extern "C" void __cdecl TEXT_FreeWaypointCels(); // 0x0049C650
 
 static int TEXT_DrawTextBoxAt(D2TextBoxStrc* pTextBox, D2RectStrc* pRect); // 0x0049D9A0
 
@@ -576,19 +542,13 @@ void __fastcall sub_00476070_GetViewRect(D2ViewStrc* pView, int* pLeft, int* pTo
 
 
 
-void __cdecl TEXT_DrawOverheadTextList(); // 0x0049DEE0
 
 
 
-
-
-extern "C" void __fastcall NPCMENU_ClearNpcInventoryAndSound(int nUnitId); // 0x004B3830
 
 void __fastcall DIALOG_DrawDialog(D2ClientDialogStrc* pDialog); // 0x004B8100
 
 extern D2RectStrc gtTextRect_007BF1D0; // 0x007BF1D0
-
-extern D2TextCallback gpfnTextCallback; // 0x007BF258
 
 
 
@@ -615,8 +575,6 @@ inline void* operator new(unsigned int, void* pWhere) { return pWhere; }
 
 
 
-void __fastcall UI_DrawRectangleBorder(D2RectStrc* pRect); // 0x00452E50
-
 const Unicode* __fastcall CMDTBL_GetKeyText(int nKey, int nArg2); // 0x00469DE0
 
 extern D2KeyConfigButtonStrc gaButtons_007246D8[3]; // 0x007246D8
@@ -637,11 +595,7 @@ extern void* gpHint_007BF202; // 0x007BF202
 
 extern void* gpHint_007BF24B; // 0x007BF24B
 
-extern D2TextCallback gpfnTextCallback; // 0x007BF258
-
 void __fastcall SELECT_SetSelectionRect(void* pRect); // 0x00467430
-
-void __fastcall NPCMENU_CancelNpcAndFlag(void* pHint); // 0x004B3D10
 
 struct D2MessageListStrc;
 
@@ -694,8 +648,6 @@ static int TEXT_AddToHitFactor(D2UnitStrc* pUnit, int nAttackRate); // 0x004A730
 
 static void TEXT_SetQuestPage(int nPageArg); // 0x004A2220
 
-
-void __stdcall TEXT_QuestLButtonDownMsg(SMSGHANDLER_PARAMS* pMsg); // 0x004A3E40
 
 
 void __stdcall TEXT_QuestLButtonUpMsg(SMSGHANDLER_PARAMS* pMsg); // 0x004A42A0
@@ -1854,13 +1806,9 @@ struct D2PointsTextStrc
 
 
 
-extern void* gpSkillPointsCel; // 0x007BEF20
-
 extern D2CharFieldStrc gaCharFields[18]; // 0x00724928
 
 extern D2HoverBoxStrc gaHoverBoxes[2]; // 0x006DA430
-
-int __fastcall GAME_GetUnitClassId(D2UnitStrc* pUnit); // 0x00451F60
 
 void* __cdecl GAME_GetBuySellButtonCells(); // 0x00454600
 

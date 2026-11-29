@@ -214,8 +214,6 @@ extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
 
 
-void __fastcall ARCHIVE_FreeClientCellFile(void* pCel);                                                                   // 0x00478A00
-
 struct SMSGHANDLER_PARAMS;
 
 // build: symbol ?OnKeyDown@ButtonImplementation@@UAEHPAUSMSGHANDLER_PARAMS@@@Z 0x004BAD40
@@ -362,8 +360,6 @@ void ButtonWrapper::sub_004BAF10_SetUnk24(int nValue)
     pImpl->sub_004BAC60_SetUnk24(nValue);
 }
 
-
-D2CelFileStrc* __fastcall ARCHIVE_LoadClientCellFile(const char* szFile, int nType); // 0x004788B0
 
 extern "C" D2CelStrc* __stdcall CelGetHandle(D2GfxDataStrc* pContext);                                        // 0x00601840
 

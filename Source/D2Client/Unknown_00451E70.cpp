@@ -14,6 +14,7 @@
 #include "FogApi.h"
 #include "StormApi.h"
 #include "D2GfxApi.h"
+#include "D2CommonApi.h"
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
 struct D2MsgHandlerEntryStrc;
@@ -38,8 +39,6 @@ void __fastcall SCMD_RegisterMsgHandlers(int hWnd, D2MsgHandlerEntryStrc* pTable
 
 
 
-
-extern D2DataTablesStrc* sgptDataTables; // 0x00744304
 
 Unicode* __fastcall sub_005267E0(Unicode* pDst, const Unicode* pSrc); // 0x005267E0
 
@@ -104,14 +103,10 @@ int __stdcall SMsgUnregisterKeyUp(void* hWnd, int nId, SMSGHANDLER pfnHandler); 
 
 int __stdcall SMsgUnregisterMessage(void* hWnd, int nId, SMSGHANDLER pfnHandler); // 0x00420CD0
 
-extern void* ghAccelerators; // 0x007A0708
-
 enum { USE_RESULT = 0 };
 
 
 
-
-void __fastcall RECORD_RecordInputMessage(unsigned int uMessage, unsigned int wParam, int lParam); // 0x004514B0
 
 // 0x00451A90
 void __stdcall SCMD_HandleQuitMessage(SMSGHANDLER_PARAMS* pMsg)

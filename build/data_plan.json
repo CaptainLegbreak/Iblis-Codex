@@ -2713,8 +2713,8 @@
    "state": "included"
   },
   "Source/D2Common/DRLG/DrlgActivate.cpp": {
-   "bytes": 96,
-   "definitions": 4,
+   "bytes": 32,
+   "definitions": 2,
    "externs": [],
    "fn_types": {},
    "include": "gen/data/Source/D2Common/DRLG/DrlgActivate.inc",
@@ -2758,13 +2758,14 @@
    "state": "included"
   },
   "Source/D2Common/ITEMS/Items.cpp": {
-   "bytes": 164,
-   "definitions": 8,
+   "bytes": 20,
+   "definitions": 1,
    "externs": [],
    "fn_types": {},
    "include": "gen/data/Source/D2Common/ITEMS/Items.inc",
    "lang": "cpp",
-   "state": "included"
+   "state": "included",
+   "sourced": 3
   },
   "Source/D2Common/DATATBLS/ItemTbls_00634DC0.cpp": {
    "bytes": 602,
@@ -106807,144 +106808,6 @@
   },
   {
    "alias": false,
-   "cname": "gData_00744348",
-   "declared": false,
-   "decorated": null,
-   "file": "Source/D2Common/DRLG/DrlgActivate.cpp",
-   "form": "bytes",
-   "name": "gData_00744348",
-   "pointers": [
-    [
-     0,
-     "0x006CC81C",
-     "literal",
-     null,
-     0,
-     "string"
-    ],
-    [
-     4,
-     "0x006CC814",
-     "literal",
-     null,
-     0,
-     "string"
-    ],
-    [
-     8,
-     "0x006CC80C",
-     "literal",
-     null,
-     0,
-     "string"
-    ],
-    [
-     12,
-     "0x006CC804",
-     "literal",
-     null,
-     0,
-     "string"
-    ],
-    [
-     16,
-     "0x006CC7F8",
-     "literal",
-     null,
-     0,
-     "string"
-    ],
-    [
-     20,
-     "0x006CC7F0",
-     "literal",
-     null,
-     0,
-     "string"
-    ],
-    [
-     24,
-     "0x006CC7E4",
-     "literal",
-     null,
-     0,
-     "string"
-    ],
-    [
-     28,
-     "0x006CC7DC",
-     "literal",
-     null,
-     0,
-     "string"
-    ],
-    [
-     32,
-     "0x006CC7C8",
-     "literal",
-     null,
-     0,
-     "string"
-    ],
-    [
-     36,
-     "0x006CC7B4",
-     "literal",
-     null,
-     0,
-     "string"
-    ],
-    [
-     40,
-     "0x006CC7AC",
-     "literal",
-     null,
-     0,
-     "string"
-    ],
-    [
-     44,
-     "0x006CC7A4",
-     "literal",
-     null,
-     0,
-     "string"
-    ],
-    [
-     48,
-     "0x006CC788",
-     "literal",
-     null,
-     0,
-     "string"
-    ],
-    [
-     52,
-     "0x006CC780",
-     "literal",
-     null,
-     0,
-     "string"
-    ],
-    [
-     56,
-     "0x006CC77C",
-     "literal",
-     null,
-     0,
-     "string"
-    ]
-   ],
-   "region": "data",
-   "size": 60,
-   "va": "0x00744348",
-   "fwd": "extern \"C\" struct d2data_00744348_t gData_00744348; // 0x00744348",
-   "struct": "#pragma pack(push, 1)\nstruct d2data_00744348_t\n{\n    const void* p0;\n    const void* p1;\n    const void* p2;\n    const void* p3;\n    const void* p4;\n    const void* p5;\n    const void* p6;\n    const void* p7;\n    const void* p8;\n    const void* p9;\n    const void* p10;\n    const void* p11;\n    const void* p12;\n    const void* p13;\n    const void* p14;\n};\n#pragma pack(pop)",
-   "head": "extern \"C\" struct d2data_00744348_t gData_00744348 = ",
-   "tail": "; // 0x00744348"
-  },
-  {
-   "alias": false,
    "cname": null,
    "declared": true,
    "decorated": null,
@@ -106952,7 +106815,7 @@
    "fill": 4,
    "form": "declared",
    "fwd": null,
-   "head": "extern const LEVELNODEFN gpfnRoomExSetStatus[4] = ",
+   "head": "extern LEVELNODEFN gpfnRoomExSetStatus[4] = ",
    "model": {
     "elem": {
      "fn": true,
@@ -107100,23 +106963,6 @@
    "tail": "; // 0x00744394",
    "type": "ROOMEXSTATUSFN",
    "va": "0x00744394"
-  },
-  {
-   "alias": false,
-   "cname": "gData_007443A4",
-   "declared": false,
-   "decorated": null,
-   "file": "Source/D2Common/DRLG/DrlgActivate.cpp",
-   "form": "bytes",
-   "fwd": "extern \"C\" struct d2data_007443A4_t gData_007443A4; // 0x007443A4",
-   "head": "extern \"C\" struct d2data_007443A4_t gData_007443A4 = ",
-   "name": "gData_007443A4",
-   "pointers": [],
-   "region": "data",
-   "size": 4,
-   "struct": "#pragma pack(push, 1)\nstruct d2data_007443A4_t\n{\n    unsigned char b0[4];\n};\n#pragma pack(pop)",
-   "tail": "; // 0x007443A4",
-   "va": "0x007443A4"
   },
   {
    "alias": false,
@@ -108790,82 +108636,7 @@
    "file": "Source/D2Common/ITEMS/Items.cpp",
    "form": "declared",
    "fwd": null,
-   "head": "extern unsigned int gnRejuvPotionCodeCount = ",
-   "model": {
-    "k": "prim",
-    "kind": "u",
-    "name": "unsigned int",
-    "size": 4
-   },
-   "name": "gnRejuvPotionCodeCount",
-   "pointers": [],
-   "region": "data",
-   "size": 4,
-   "stars": 0,
-   "struct": null,
-   "tail": "; // 0x00744668",
-   "type": "unsigned int",
-   "va": "0x00744668"
-  },
-  {
-   "alias": false,
-   "cname": null,
-   "declared": true,
-   "decorated": null,
-   "file": "Source/D2Common/ITEMS/Items.cpp",
-   "form": "declared",
-   "fwd": null,
-   "head": "extern unsigned int gnManaPotionCodeCount = ",
-   "model": {
-    "k": "prim",
-    "kind": "u",
-    "name": "unsigned int",
-    "size": 4
-   },
-   "name": "gnManaPotionCodeCount",
-   "pointers": [],
-   "region": "data",
-   "size": 4,
-   "stars": 0,
-   "struct": null,
-   "tail": "; // 0x00744680",
-   "type": "unsigned int",
-   "va": "0x00744680"
-  },
-  {
-   "alias": false,
-   "cname": null,
-   "declared": true,
-   "decorated": null,
-   "file": "Source/D2Common/ITEMS/Items.cpp",
-   "form": "declared",
-   "fwd": null,
-   "head": "extern unsigned int gnHealthPotionCodeCount = ",
-   "model": {
-    "k": "prim",
-    "kind": "u",
-    "name": "unsigned int",
-    "size": 4
-   },
-   "name": "gnHealthPotionCodeCount",
-   "pointers": [],
-   "region": "data",
-   "size": 4,
-   "stars": 0,
-   "struct": null,
-   "tail": "; // 0x00744698",
-   "type": "unsigned int",
-   "va": "0x00744698"
-  },
-  {
-   "alias": false,
-   "cname": null,
-   "declared": true,
-   "decorated": null,
-   "file": "Source/D2Common/ITEMS/Items.cpp",
-   "form": "declared",
-   "fwd": null,
-   "head": "extern char* gpszDefaultString = ",
+   "head": "char* gpszDefaultString = ",
    "model": {
     "fn": false,
     "k": "ptr",
@@ -108889,7 +108660,8 @@
    "struct": null,
    "tail": "; // 0x007446E4",
    "type": "char",
-   "va": "0x007446E4"
+   "va": "0x007446E4",
+   "sourced": true
   },
   {
    "alias": false,
@@ -108900,7 +108672,7 @@
    "fill": 8,
    "form": "declared",
    "fwd": null,
-   "head": "extern D2WeaponClassCodeStrc gWeaponClassTable[8] = ",
+   "head": "D2WeaponClassCodeStrc gWeaponClassTable[8] = ",
    "model": {
     "elem": {
      "k": "struct",
@@ -108941,7 +108713,8 @@
    "struct": null,
    "tail": "; // 0x007446A0",
    "type": "D2WeaponClassCodeStrc",
-   "va": "0x007446A0"
+   "va": "0x007446A0",
+   "sourced": true
   },
   {
    "alias": false,
@@ -108951,7 +108724,7 @@
    "file": "Source/D2Common/ITEMS/Items.cpp",
    "form": "declared",
    "fwd": null,
-   "head": "extern unsigned int gnWeaponClassTableCount = ",
+   "head": "unsigned int gnWeaponClassTableCount = ",
    "model": {
     "k": "prim",
     "kind": "u",
@@ -108966,7 +108739,8 @@
    "struct": null,
    "tail": "; // 0x007446E0",
    "type": "unsigned int",
-   "va": "0x007446E0"
+   "va": "0x007446E0",
+   "sourced": true
   },
   {
    "alias": true,
@@ -108997,144 +108771,6 @@
    "tail": "; // 0x006E90B8\n#pragma comment(linker, \"/alternatename:?gnItemSetStatesBySetIndex@@3PAHA=_gData_006E90B8\")",
    "type": "int",
    "va": "0x006E90B8"
-  },
-  {
-   "alias": false,
-   "cname": "gData_007446E8",
-   "declared": false,
-   "decorated": null,
-   "file": "Source/D2Common/ITEMS/Items.cpp",
-   "form": "bytes",
-   "name": "gData_007446E8",
-   "pointers": [
-    [
-     0,
-     "0x006CC81C",
-     "literal",
-     null,
-     0,
-     "string"
-    ],
-    [
-     4,
-     "0x006CC814",
-     "literal",
-     null,
-     0,
-     "string"
-    ],
-    [
-     8,
-     "0x006CC80C",
-     "literal",
-     null,
-     0,
-     "string"
-    ],
-    [
-     12,
-     "0x006CC804",
-     "literal",
-     null,
-     0,
-     "string"
-    ],
-    [
-     16,
-     "0x006CC7F8",
-     "literal",
-     null,
-     0,
-     "string"
-    ],
-    [
-     20,
-     "0x006CC7F0",
-     "literal",
-     null,
-     0,
-     "string"
-    ],
-    [
-     24,
-     "0x006CC7E4",
-     "literal",
-     null,
-     0,
-     "string"
-    ],
-    [
-     28,
-     "0x006CC7DC",
-     "literal",
-     null,
-     0,
-     "string"
-    ],
-    [
-     32,
-     "0x006CC7C8",
-     "literal",
-     null,
-     0,
-     "string"
-    ],
-    [
-     36,
-     "0x006CC7B4",
-     "literal",
-     null,
-     0,
-     "string"
-    ],
-    [
-     40,
-     "0x006CC7AC",
-     "literal",
-     null,
-     0,
-     "string"
-    ],
-    [
-     44,
-     "0x006CC7A4",
-     "literal",
-     null,
-     0,
-     "string"
-    ],
-    [
-     48,
-     "0x006CC788",
-     "literal",
-     null,
-     0,
-     "string"
-    ],
-    [
-     52,
-     "0x006CC780",
-     "literal",
-     null,
-     0,
-     "string"
-    ],
-    [
-     56,
-     "0x006CC77C",
-     "literal",
-     null,
-     0,
-     "string"
-    ]
-   ],
-   "region": "data",
-   "size": 60,
-   "va": "0x007446E8",
-   "fwd": "extern \"C\" struct d2data_007446E8_t gData_007446E8; // 0x007446E8",
-   "struct": "#pragma pack(push, 1)\nstruct d2data_007446E8_t\n{\n    const void* p0;\n    const void* p1;\n    const void* p2;\n    const void* p3;\n    const void* p4;\n    const void* p5;\n    const void* p6;\n    const void* p7;\n    const void* p8;\n    const void* p9;\n    const void* p10;\n    const void* p11;\n    const void* p12;\n    const void* p13;\n    const void* p14;\n};\n#pragma pack(pop)",
-   "head": "extern \"C\" struct d2data_007446E8_t gData_007446E8 = ",
-   "tail": "; // 0x007446E8"
   },
   {
    "alias": false,

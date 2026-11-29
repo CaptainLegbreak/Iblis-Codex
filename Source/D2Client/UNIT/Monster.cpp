@@ -363,7 +363,7 @@ static void MONSTER_HandleAttackEvent(D2UnitStrc* pUnit); // 0x004AF6A0
 
 int __fastcall UNITS_CanSwitchAI(int nMonsterId); // 0x00623470
 
-int __fastcall sub_004AC7E0(D2UnitStrc* pUnit, unsigned short wFlag); // 0x004AC7E0
+int __fastcall MONUNIQUE_CheckMonTypeFlag(D2UnitStrc* pUnit, unsigned short nFlag); // 0x004AC7E0
 
 extern D2MonCmdRecordStrc gaMonCmdRecords[];                                                        // 0x006DA4D8
 
@@ -399,7 +399,7 @@ void __fastcall sub_004AC840(D2UnitStrc* pUnit, int nFlag);                     
 
 void __fastcall MONSTER_SpawnBloodMissiles(D2UnitStrc* pUnit, int nArg1, int nArg2);                   // 0x004AF890
 
-int __fastcall sub_004B9A00(int nSoundId, D2UnitStrc* pUnit, int nArg1, int nArg2, int nArg3);          // 0x004B9A00
+int __fastcall SOUNDINST_PlaySound(int nSoundId, D2UnitStrc* pUnit, int nDelay, int nArg3, int nArg4); // 0x004B9A00
 
 
 void __fastcall SKILLS_StartSkillOnUnit(D2UnitStrc* pUnit, D2MonCommandStrc* pCommand);              // 0x004C6EB0
@@ -419,7 +419,7 @@ void __stdcall PATH_ClearPathingFlagAndPoints(D2DynamicPathStrc* pDynamicPath); 
 
 void __stdcall D2COMMON_10160_PathUpdateDirection(D2DynamicPathStrc* pDynamicPath, unsigned char bDir); // 0x00648820
 
-void __stdcall D2COMMON_10170_PathSetTargetPos(D2DynamicPathStrc* pPath, int nX, int nY);                   // 0x00648AD0
+void __stdcall PATH_SetTargetPos(D2DynamicPathStrc* pDynamicPath, unsigned short nX, unsigned short nY); // 0x00648AD0
 
 void __stdcall PATH_SetType(D2DynamicPathStrc* pPath, int nType);                                           // 0x00648CF0
 
@@ -467,7 +467,7 @@ static inline int sub_n5b_Distance(int nDelta);
 static inline int sub_n5b_IsTypeFlag1(D2UnitStrc* pUnit);
 static inline D2MonStatsTxt* sub_n5b_GetMonStatsTxtRecord(int nMonsterId);
 static inline D2MonStats2Txt* sub_n5b_GetMonStats2TxtRecord(int nMonsterId);
-static __forceinline void sub_b1_WalkTo(D2UnitStrc* pUnit, D2MonCommandStrc* pCommand, int nMode);
+static inline void sub_b1_WalkTo(D2UnitStrc* pUnit, D2MonCommandStrc* pCommand, int nMode);
 
 
 void __fastcall MONSTER_GetMonsterName(D2UnitStrc* pUnit, Unicode* wszName, int nLength, unsigned short nNameId); // 0x004ADEA0
@@ -2190,7 +2190,7 @@ void __fastcall MONSTER_HandleMonsterCommand(int nCommand, D2UnitStrc* pUnit, D2
         PATH_RecacheRoomIfNeeded(pPath);
         PATH_SetType(pPath, 0xB);
         D2COMMON_10190_PATH_SetDistance(pPath, (unsigned char)pCommand->nZero);
-        D2COMMON_10170_PathSetTargetPos(pPath, (unsigned short)pCommand->nX, (unsigned short)pCommand->nY);
+        PATH_SetTargetPos(pPath, (unsigned short)pCommand->nX, (unsigned short)pCommand->nY);
         D2Common_10142(pPath, pUnit, 0);
         UNITMODE_SetUnitMode(pUnit, 0xD);
         break;
@@ -2366,16 +2366,16 @@ void __fastcall MONSTER_HandleMonsterCommand(int nCommand, D2UnitStrc* pUnit, D2
             switch (INVENTORY_GetEightWayDirection(nDirection) % 4)
             {
             case 0:
-                sub_004B9A00(0x51C, pUnit, 0, 0, 0);
+                SOUNDINST_PlaySound(0x51C, pUnit, 0, 0, 0);
                 break;
             case 1:
-                sub_004B9A00(0x51F, pUnit, 0, 0, 0);
+                SOUNDINST_PlaySound(0x51F, pUnit, 0, 0, 0);
                 break;
             case 2:
-                sub_004B9A00(0x522, pUnit, 0, 0, 0);
+                SOUNDINST_PlaySound(0x522, pUnit, 0, 0, 0);
                 break;
             case 3:
-                sub_004B9A00(0x525, pUnit, 0, 0, 0);
+                SOUNDINST_PlaySound(0x525, pUnit, 0, 0, 0);
                 break;
             }
             UNITMODE_SetUnitMode(pUnit, 0);
@@ -2386,7 +2386,7 @@ void __fastcall MONSTER_HandleMonsterCommand(int nCommand, D2UnitStrc* pUnit, D2
 
         case MONSTER_SUICIDEMINION1:
             CUNIT_SetOverlayWithSound(pUnit, 0xCC, 0);
-            sub_004B9A00(0x973, pUnit, 0, 0, 0);
+            SOUNDINST_PlaySound(0x973, pUnit, 0, 0, 0);
             goto SET_NEUTRAL_MODE;
 
         case MONSTER_PLAGUEPOPPY:
@@ -2394,7 +2394,7 @@ void __fastcall MONSTER_HandleMonsterCommand(int nCommand, D2UnitStrc* pUnit, D2
         case MONSTER_VINECREATURE:
             MISSILE_SubmitMissileRequest(pUnit, 0x1D6, CLIENTS_GetUnitX(pUnit), CLIENTS_GetUnitY(pUnit), 0, 1);
             UNITMODE_SetUnitMode(pUnit, 0);
-            sub_004B9A00(0x316, pUnit, 0, 0, 0);
+            SOUNDINST_PlaySound(0x316, pUnit, 0, 0, 0);
             pUnit->dwFlags &= ~2;
             CUNIT_FreeLight(pUnit);
             break;
@@ -2694,10 +2694,10 @@ void __fastcall CUNIT_SetOverlayWithSound(D2UnitStrc* pUnit, int nOverlay, int n
     switch (nOverlay)
     {
     case 0x97:
-        sub_004B9A00(0x18C, pUnit, 0, 0, 0);
+        SOUNDINST_PlaySound(0x18C, pUnit, 0, 0, 0);
         break;
     case 0x98:
-        sub_004B9A00(0x18D, pUnit, 0, 0, 0);
+        SOUNDINST_PlaySound(0x18D, pUnit, 0, 0, 0);
         break;
     }
 }
@@ -2764,9 +2764,9 @@ int __fastcall MONSTER_IsConvertible(D2UnitStrc* pUnit)
         return 0;
     if (pUnit->dwUnitType == UNIT_MONSTER)
     {
-        if (sub_004AC7E0(pUnit, 8))
+        if (MONUNIQUE_CheckMonTypeFlag(pUnit, 8))
             return 0;
-        if (pUnit->dwUnitType == UNIT_MONSTER && sub_004AC7E0(pUnit, 2))
+        if (pUnit->dwUnitType == UNIT_MONSTER && MONUNIQUE_CheckMonTypeFlag(pUnit, 2))
             return 0;
     }
     return 1;

@@ -29,7 +29,6 @@ extern "C" __declspec(noreturn) void __cdecl exit(int nCode);                   
 
 
 extern "C" int __cdecl sprintf(char* szDest, const char* szFormat, ...);                                    // 0x006823FD
-D2CelFileStrc* __fastcall ARCHIVE_LoadClientCellFile(const char* szFile, int nType); // 0x004788B0
 D2BitBufferStrc* __cdecl MONSTER_GetQuestFlags();                                                           // 0x004B32D0
 Unicode* __fastcall sub_005267E0(Unicode* pDest, const Unicode* pSource);            // 0x005267E0
 int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
@@ -84,12 +83,6 @@ typedef void (__fastcall* UNITFN)(D2UnitStrc* pUnit);
 
 void __fastcall CUNIT_ForEachMonster(UNITFN pfnCallback); // 0x00464990
 
-extern "C" void __cdecl GAME_ConfigureEnvironmentOrDefer(); // 0x0044C820
-
-extern "C" void __cdecl INV_ChainCinematic(); // 0x00483340
-
-
-extern "C" void __cdecl INV_StopCinematic(); // 0x00483300
 
 
 
@@ -626,8 +619,6 @@ void __cdecl QUESTLOG_LoadQuestPanelCels()
     }
 }
 
-void __fastcall ARCHIVE_FreeClientCellFile(void* pCel); // 0x00478A00
-
 // 0x004A2550
 void __cdecl QUESTLOG_FreeQuestCels()
 {
@@ -755,8 +746,6 @@ static int __stdcall TEXT_GetQuestTabAtPoint(int nY, int nX)
     return -1;
 }
 
-
-void __fastcall TEXT_SetTextCallback(D2TextCallback pfnCallback, void* pContext); // 0x0049E7E0
 
 
 

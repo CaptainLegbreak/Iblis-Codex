@@ -46,8 +46,6 @@ extern D2LightOffsetsStrc gaLightOffsetsB[]; // 0x0072A9E8
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(); // 0x006CC260
 
-void __fastcall SCMD_ReadGridCell(int nX, int nY, unsigned char* pValue0, unsigned char* pValue1, unsigned char* pValue2, unsigned char* pValue3); // 0x00475AA0
-
 
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);
 
@@ -65,18 +63,11 @@ extern "C" __declspec(dllimport) int __stdcall FlushInstructionCache(void* hProc
 
 extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, size_t nSize); // 0x006829C0
 
-extern D2DataTablesStrc* sgptDataTables; // 0x00744304
-
 extern const unsigned char gaDirection64To4[64]; // 0x006DBA60
 
 extern const unsigned char gaDirection4[4]; // 0x006DBA58
 
 
-
-
-D2UnitStrc* __fastcall MISSILE_CreateClientMissile(D2MissileStrc* pMissileParams); // 0x004CD540
-
-void __stdcall PATH_SetDirection(D2DynamicPathStrc* pPath, int nDirection); // 0x006488A0
 
 
 // build: symbol ?WALL2_GetLightOffsets@* 0x004DEDB0

@@ -90,7 +90,7 @@ D2UnitStrc* gapServerUnitTable[6 * 0x80]; // 0x007A5270
 
 D2UnitStrc* gpPlayerUnit; // 0x007A6A70
 
-extern D2DrlgActStrc* gpGlobal_007A0634;                                                                             // 0x007A0634
+extern D2DrlgActStrc* gpAct; // 0x007A0634
 
 void __stdcall UNITROOM_RemoveUnitFromRoom(D2UnitStrc* pUnit);                                              // 0x0064C370
 
@@ -143,7 +143,7 @@ D2GfxLightStrc* __stdcall D2Common_10958(D2UnitStrc* pUnit, void* pValue);      
 void __fastcall SCMD_FreePacketBuffer(D2UnitStrc* pUnit); // 0x0045F9F0
 
 
-void __stdcall sub_006488A0_SetDirection(D2DynamicPathStrc* pPath, int nDirection);                         // 0x006488A0
+void __stdcall PATH_SetDirection(D2DynamicPathStrc* pDynamicPath, unsigned char nDirection); // 0x006488A0
 
 
 void __cdecl UI_LoadPlayerUI();                                                                   // 0x00453D90
@@ -196,7 +196,7 @@ int __fastcall INV_RollUnitValue(D2UnitStrc* pUnit, unsigned short nOffset); // 
 
 
 
-void __fastcall sub_004AC7A0(D2UnitStrc* pUnit, unsigned short wValue);                                     // 0x004AC7A0
+void __fastcall MONUNIQUE_SetBossHcIdx(D2UnitStrc* pUnit, unsigned short wSuperUniqueId); // 0x004AC7A0
 
 
 
@@ -287,7 +287,7 @@ struct D2ItemsTxt;
 struct D2PresetUnitStrc;
 
 
-extern D2DrlgActStrc* gpDrlgAct_007A0634; // 0x007A0634
+extern D2DrlgActStrc* gpAct; // 0x007A0634
 
 void __fastcall UNITMODE_UpdateUnit(D2UnitStrc* pUnit); // 0x00480810
 
@@ -332,7 +332,7 @@ void __fastcall GFX_OnPlayerMoved(int nArg); // 0x00472C20
 
 int __stdcall D2Common_11020(D2UnitStrc* pUnit); // 0x00645630
 
-int __fastcall sub_004B9A00(int nSoundId, D2UnitStrc* pUnit, int nArg2, int nArg3, int nArg4); // 0x004B9A00
+int __fastcall SOUNDINST_PlaySound(int nSoundId, D2UnitStrc* pUnit, int nDelay, int nArg3, int nArg4); // 0x004B9A00
 
 
 D2SkillStrc* __stdcall UNITS_GetLeftSkill(D2UnitStrc* pUnit); // 0x00620190
@@ -888,7 +888,7 @@ void __fastcall SCMD_HandleMonsterModeChange(D2UnitStrc* pUnit, unsigned char nO
 // 0x00463C60
 static inline void CUNIT_RemoveUnitFromRoom(D2UnitStrc* pUnit)
 {
-    if (gpGlobal_007A0634)
+    if (gpAct)
     {
         UNITROOM_RemoveUnitFromRoom(pUnit);
     }
@@ -1006,7 +1006,7 @@ inline void __fastcall CUNIT_SetPlayerUnit(D2UnitStrc* pUnit)
 
     if (pUnit)
     {
-        sub_006488A0_SetDirection(pUnit->pDynamicPath, 0);
+        PATH_SetDirection(pUnit->pDynamicPath, 0);
         gnCharClass = (unsigned char)CUNIT_GetUnitClassId(pUnit);
         GAME_SetStandStillHeld(0);
         UI_LoadPlayerUI();
@@ -1419,7 +1419,7 @@ D2ActiveRoomStrc* __cdecl CUNIT_GetPlayerRoom()
 // 0x004646C0
 void __cdecl CUNIT_UpdateObjectsForPeriod()
 {
-    const int nPeriod = ENVIRONMENT_GetPeriodOfDayFromAct(gpDrlgAct_007A0634, 0);
+    const int nPeriod = ENVIRONMENT_GetPeriodOfDayFromAct(gpAct, 0);
     if (nPeriod != gnPeriodOfDay)
     {
         gnPeriodOfDay = nPeriod;
@@ -1807,10 +1807,10 @@ static inline void CUNIT_PlayOverlaySound(D2UnitStrc* pUnit, int nOverlay)
     switch (nOverlay)
     {
     case 0x97:
-        sub_004B9A00(0x18C, pUnit, 0, 0, 0);
+        SOUNDINST_PlaySound(0x18C, pUnit, 0, 0, 0);
         break;
     case 0x98:
-        sub_004B9A00(0x18D, pUnit, 0, 0, 0);
+        SOUNDINST_PlaySound(0x18D, pUnit, 0, 0, 0);
         break;
     }
 }
@@ -2158,10 +2158,10 @@ D2ActiveRoomStrc* __fastcall CUNIT_FindRoomBySubtile(int nX, int nY)
         if (pFound)
             return pFound;
     }
-    D2ActiveRoomStrc* pFound = DUNGEON_FindRoomBySubtileCoordinates(gpGlobal_007A0634, nX, nY);
+    D2ActiveRoomStrc* pFound = DUNGEON_FindRoomBySubtileCoordinates(gpAct, nX, nY);
     if (pFound)
         return pFound;
-    SStrPrintf(szMessage, sizeof(szMessage), "Unable to find room for unit...  hControlUnit:%8x  hUnitRoom:%8x  ghAct:%8x  nX:%d  nY:%d", pPlayer, pRoom, gpGlobal_007A0634, nX, nY);
+    SStrPrintf(szMessage, sizeof(szMessage), "Unable to find room for unit...  hControlUnit:%8x  hUnitRoom:%8x  ghAct:%8x  nX:%d  nY:%d", pPlayer, pRoom, gpAct, nX, nY);
     D2_ASSERT(0, 0x13C);
 }
 
@@ -2992,7 +2992,7 @@ D2UnitStrc* __fastcall CUNIT_AddClientMonster(D2UnitSpawnStrc* pSpawn, void* pAr
 // build: symbol ?MONUNIQUE_CheckMonTypeFlag@* 0x004AC7E0
     if (MONUNIQUE_CheckMonTypeFlag(pUnit, 2))
     {
-        sub_004AC7A0(pUnit, nArg5);
+        MONUNIQUE_SetBossHcIdx(pUnit, nArg5);
     }
 
     MONSTER_SetOwnerGUID(pUnit, pSpawn->tExtra.nOwnerGUID);

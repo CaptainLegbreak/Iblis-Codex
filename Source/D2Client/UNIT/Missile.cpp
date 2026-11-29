@@ -25,6 +25,7 @@
 #include "D2CommonApi.h"
 #include "D2CommonApi2.h"
 #include "D2CommonApi3.h"
+#include "D2ClientApi.h"
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
 
@@ -78,15 +79,6 @@ extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 
 // whose stores it schedules freely (seven functions need that form with this pragma).
 #pragma function(memset)
 
-extern D2DataTablesStrc* sgptDataTables; // 0x00744304
-
-
-
-
-
-
-
-
 void __fastcall SCMD_SetLightColorBytes(D2GfxLightStrc* pLight, unsigned char nValue0, unsigned char nValue1, unsigned char nValue2); // 0x00474390
 
 
@@ -120,7 +112,7 @@ extern const int gaEffectRingOffsetY[16]; // 0x006DAF08
 extern const int gaEffectRingOffsetX[16]; // 0x006DAF48
 
 
-extern void* gpGlobal_007A0634; // 0x007A0634
+extern D2DrlgActStrc* gpAct; // 0x007A0634
 
 
 
@@ -132,7 +124,7 @@ void __fastcall DLIGHTMAP_FadeOutLight(D2GfxLightStrc* pLight); // 0x00474470
 
 
 
-int __fastcall sub_004B9A00(int nSoundId, D2UnitStrc* pUnit, int nArg2, int nArg3, int nArg4); // 0x004B9A00
+int __fastcall SOUNDINST_PlaySound(int nSoundId, D2UnitStrc* pUnit, int nDelay, int nArg3, int nArg4); // 0x004B9A00
 
 
 int __fastcall SOUNDINST_GetSoundIdByHandle(void* pKey); // 0x004B9CA0
@@ -157,8 +149,6 @@ unsigned int __fastcall SEED_RollLimitedRandomNumber(D2SeedStrc* pSeed, int nMax
 void __fastcall MISSILE_SpawnPeriodicMissile(D2UnitStrc* pOwner, D2UnitStrc* pMissile, int nMissile, int nFrame, int nCount); // 0x004CE850
 
 void __fastcall MISSILE_DispatchSubMissileSpawn(D2UnitStrc* pOwner, D2UnitStrc* pMissile, int nMissile, int nFrame); // 0x004CECC0
-
-int __fastcall CUNIT_IsPetSkillTarget(D2UnitStrc* unit, D2UnitStrc* target); // 0x00464EC0
 
 
 struct D2CltRateStrc
@@ -189,11 +179,7 @@ void __fastcall FOG_FreeServerMemory(D2PoolSystemStrc* pMemPool, void* pMemory, 
 
 int __stdcall ITEMS_CheckItemFlag(D2UnitStrc* pItem, unsigned int dwFlag, int nLine, const char* szFile); // 0x006280A0
 
-D2ActiveRoomStrc* __fastcall COLLISION_GetRoomBySubTileCoordinates(D2ActiveRoomStrc* pRoom, int nSubtileX, int nSubtileY); // 0x00463740
 
-
-
-unsigned char __stdcall PATH_GetDirection(D2DynamicPathStrc* pPath); // 0x006487F0
 
 void __fastcall MISSILE_SpawnRingAround(D2UnitStrc* pMissile, int nArg1, int nArg2, int nArg3, int nArg4); // 0x004CE140
 
@@ -218,22 +204,12 @@ extern D2CltMissileModeStrc gaCltMissileModes[]; // 0x0072A350
 
 
 
-int __cdecl GAME_GetPathFrame(); // 0x0044DB10
-
 void __stdcall sub_00650840(D2UnitStrc* pUnit, int nValue); // 0x00650840
 
-unsigned short __stdcall D2Common_10201(D2DynamicPathStrc* pDynamicPath); // 0x00648EB0
+unsigned short __stdcall PATH_GetCollidedWithMask(D2DynamicPathStrc* pDynamicPath); // 0x00648EB0
 
 
 D2UnitStrc* __stdcall D2Common_10407(D2ActiveRoomStrc* pRoom, int nX, int nY, D2UnitFindCallback pCallback, void* pArg, int nSize); // 0x00641CB0
-
-
-
-extern "C" int __cdecl PLAYER_GetScreenOffsetX(); // 0x0045AFC0
-
-extern "C" int __cdecl PLAYER_GetScreenOffsetY(); // 0x0045AFD0
-
-unsigned int __fastcall ITEMS_RollLimitedRandomNumber(D2SeedStrc* pSeed, int nMax); // 0x0045C3E0
 
 
 
@@ -295,9 +271,7 @@ void __fastcall MISSILE_SpawnFollowUp(D2UnitStrc* pUnit, int nArg1, int nArg2, i
 
 void __stdcall PATH_SetTargetUnit(D2DynamicPathStrc* pPath, D2UnitStrc* pTargetUnit); // 0x00648B90
 
-D2UnitStrc* __fastcall sub_004C5EB0_FindDestination(D2UnitStrc* pUnit, int nX, int nY, int nRange, int nArg5, int nUnitId, int nArg7); // 0x004C5EB0
-
-D2SkillsTxt* __fastcall SCMD_GetSkillsTxtRecord(int nSkillId); // 0x0045C4B0
+int __fastcall SKILLS_ScanFindUnit(D2UnitStrc* pUnit, int nX, int nY, int nRange, int nFlags, int nArg, int* pOut); // 0x004C5EB0
 
 
 void __fastcall MISSMODE_CatapultChargedBall_LightningTrailingJavelin_SubmissileInitFunc(D2UnitStrc* pMissile, int nUnused); // 0x004CCCC0
@@ -309,15 +283,9 @@ extern const int gaCltHitRingOffsetX[8];                                        
 
 
 
-void __fastcall SKILLDESC_InitCappedChargedPath(D2UnitStrc* pMissile);                                          // 0x004E2ED0
-
 struct D2MissileScanArgStrc;
 
 struct D2SpawnOffsetMissileView;
-
-int __stdcall PATH_GetXPosition(D2DynamicPathStrc* pPath); // 0x006488C0
-
-
 
 struct D2MissileScanArgStrc
 {
@@ -582,8 +550,6 @@ static int MISSILE_UseCharge(D2UnitStrc* pUnit); // 0x004CD310
 #define D2_ABS(x) ((x) < 0 ? -(x) : (x))
 
 
-int __fastcall DATATBLS_ApplyRatio(int nValue, int nMultiplier, int nDivisor);                              // 0x00483360
-
 
 void __fastcall SOUNDINST_StopSound(void* pUnitSfx);                                                                 // 0x004BA840
 
@@ -596,7 +562,7 @@ struct D2MissileScanStateStrc;
 
 static D2UnitStrc* __stdcall MISSILE_SpawnSubMissile(D2UnitStrc* pOwner, int nMissile, int nSpread, D2UnitStrc* pMissile); // 0x004CE530
 
-void __fastcall sub_004B9A00_PlayOverlay(int nOverlay, D2UnitStrc* pOwner, int nDelay, int nArg3, int nArg4); // 0x004B9A00
+int __fastcall SOUNDINST_PlaySound(int nSoundId, D2UnitStrc* pUnit, int nDelay, int nArg3, int nArg4); // 0x004B9A00
 
 void __fastcall MISSILE_SpawnScatterMissiles(D2UnitStrc* pOwner, D2UnitStrc* pUnit, int nSound, int nLevel); // 0x004CE650
 
@@ -629,9 +595,9 @@ struct D2CltSpreadStrc
 
 extern const D2CltSpreadStrc gaCltSpread[7];                                                       // 0x006DB7F0
 
-int __stdcall sub_0064A210_GetSkillLevel(D2UnitStrc* pUnit);                                                // 0x0064A210
+int __stdcall MISSILE_GetLevel(D2UnitStrc* pMissile); // 0x0064A210
 
-int __stdcall sub_0064A280_GetSkill(D2UnitStrc* pUnit);                                                     // 0x0064A280
+int __stdcall MISSILE_GetSkill(D2UnitStrc* pMissile); // 0x0064A280
 
 inline D2SkillsTxt* DATATBLS_GetSkillsTxtRecordLow(int nSkillId)
 {
@@ -899,7 +865,7 @@ static int MISSILE_SeekTarget(D2UnitStrc* pUnit)
     D2UnitStrc* pOwner = CUNIT_GetOwnerUnit(pUnit);
     if (!pOwner)
         return 1;
-    MISSILE_SteerMissile(sub_004C5EB0_FindDestination(pOwner, CLIENTS_GetUnitX(pUnit), CLIENTS_GetUnitY(pUnit), nRange, 3, -1, 0), pUnit);
+    MISSILE_SteerMissile(SKILLS_ScanFindUnit(pOwner, CLIENTS_GetUnitX(pUnit), CLIENTS_GetUnitY(pUnit), nRange, 3, -1, 0), pUnit);
     return 0;
 }
 
@@ -1138,7 +1104,7 @@ void __fastcall MISSILE_StatRemoveToggleStateOff(D2UnitStrc* pUnit, int nState, 
 #define D2_MIN(a, b) (((a) < (b)) ? (a) : (b))
 
 
-extern "C" int __stdcall sub_0064A300(D2UnitStrc* pUnit); // 0x0064A300
+int __stdcall MISSILE_GetTotalFrames(D2UnitStrc* pMissile); // 0x0064A300
 
 void __fastcall DLIGHTMAP_ResetLightSize(D2GfxLightStrc* pLight, int nSize); // 0x004742D0
 
@@ -1152,8 +1118,6 @@ struct D2GfxEntryStrc;
 void __fastcall MISSILE_CreateBurstAt(D2UnitStrc* pMissile, int nX, int nY, int nCount, int nMissile, int nSkill, int nLevel, int nPerStep, int nMult); // 0x004CED60
 
 
-
-D2UnitGfxDataStrc* __fastcall CUNIT_GetGfxData(D2UnitStrc* pUnit); // 0x00463E10
 
 
 
@@ -1183,7 +1147,7 @@ struct D2OwnerStrc_004CA990;
 
 #define COLLISION_MASK 0x45
 
-void __fastcall sub_00474290(D2GfxLightStrc* pLight, int nRadius);                           // 0x00474290
+void __fastcall DLIGHTMAP_SetLightSize(D2R01LightStrc* pLight, int nSize); // 0x00474290
 
 // 0x004CD170
 void __fastcall MISSILE_FreeMissileUnit(D2UnitStrc* pMissile)
@@ -1902,7 +1866,7 @@ int __fastcall MISSILE_CltDoEightWaySpawn(D2UnitStrc* pMissile)
         D2UnitStrc* pNew = MISSILE_SubmitOwnerRequest(pMissile, 0x1A1, nPosX, nPosY, sub_0064A280(pMissile), sub_0064A210(pMissile));
         if (pNew)
         {
-            int nFrames = sub_0064A300(pNew);
+            int nFrames = MISSILE_GetTotalFrames(pNew);
             nFrames -= SEED_RollLimitedRandomNumberInline(&pMissile->pSeed, nFrames / 2);
             MISSILE_SetTotalFrames(pNew, nFrames);
             D2DynamicPathStrc* pPath = pNew->pDynamicPath;
@@ -2378,7 +2342,7 @@ void __fastcall MISSILE_CltDoLightGrow(D2UnitStrc* pMissile)
             sub_004BA790_ReleaseUnitSfx(pHint, pMissile, 1);
 
         if (pMissilesTxtRecord->wProgSound > 0)
-            sub_004B9A00(pMissilesTxtRecord->wProgSound, pMissile, 0, 0, 0);
+            SOUNDINST_PlaySound(pMissilesTxtRecord->wProgSound, pMissile, 0, 0, 0);
     }
 
     MISSILE_CltDoCommon(pMissile);
@@ -3518,7 +3482,7 @@ void __fastcall MISSILE_CltDoProgSound(D2UnitStrc* pMissile)
         int nNewValue = GFXUTIL_GetMotionFirstParam(pMissile);
         if (nOldValue && nOldValue != nNewValue)
         {
-            sub_004B9A00(pMissilesTxtRecord->wProgSound, pMissile, 0, 0, 0);
+            SOUNDINST_PlaySound(pMissilesTxtRecord->wProgSound, pMissile, 0, 0, 0);
         }
 
         MISSILE_SetTargetX(pMissile, nNewValue);
@@ -3562,7 +3526,7 @@ void __fastcall MISSILE_CltDoTimedSound(D2UnitStrc* pMissile)
     }
     else if (nFrames == CLTDO_SOUND_FRAME)
     {
-        sub_004B9A00(CLTDO_SOUND_ID, 0, 0, 0, 0);
+        SOUNDINST_PlaySound(CLTDO_SOUND_ID, 0, 0, 0, 0);
     }
 
     MISSILE_CltDoCommon(pMissile);
@@ -4660,7 +4624,7 @@ void __fastcall MISSILE_CltDoTimedBurst(D2UnitStrc* pMissile)
             tParams.nSkillLevel = MISSILE_GetLevel(pMissile);
             D2UnitStrc* pNew = MISSILE_CreateClientMissile(&tParams);
             if (pNew && pMissilesTxtRecord->wProgSound > 0)
-                sub_004B9A00(pMissilesTxtRecord->wProgSound, pNew, 0, 0, 0);
+                SOUNDINST_PlaySound(pMissilesTxtRecord->wProgSound, pNew, 0, 0, 0);
         }
     }
 
@@ -5557,7 +5521,7 @@ void __fastcall MISSILE_CltDoCommon(D2UnitStrc* pMissile)
         const int nMissileMode = sub_00451F70_GetUnitMode(pMissile);
         if (!nMissileMode)
             return;
-        const unsigned short nCollisionFlags = D2Common_10201(pDynamicPath);
+        const unsigned short nCollisionFlags = PATH_GetCollidedWithMask(pDynamicPath);
         if (nCollisionFlags & 5)
         {
             MISSILE_CltMissileHit(pMissile, 0, 1);
@@ -6069,7 +6033,7 @@ D2UnitStrc* __fastcall MISSILE_CltMissileHit(D2UnitStrc* pMissile, D2UnitStrc* p
 
             const short nHitSound = pMissilesTxtRecord->wHitSound;
             if (nHitSound >= 0)
-                sub_004B9A00(nHitSound, pMissile, 0, 0, 0);
+                SOUNDINST_PlaySound(nHitSound, pMissile, 0, 0, 0);
 
             if ((short)pMissilesTxtRecord->wExplosionMissile >= 0 && nSubMissile != -1)
             {
@@ -6253,7 +6217,7 @@ D2UnitStrc* __fastcall MISSILE_CreateClientMissile(D2MissileStrc* pMissileParams
     if (pMissileParams->pOwner)
     {
         if (!COLLISION_GetRoomBySubTileCoordinates(UNITS_GetRoom(pMissileParams->pOwner), nX, nY)
-            && !DUNGEON_FindRoomBySubtileCoordinates(gpGlobal_007A0634, nX, nY))
+            && !DUNGEON_FindRoomBySubtileCoordinates(gpAct, nX, nY))
         {
             return 0;
         }
@@ -6262,7 +6226,7 @@ D2UnitStrc* __fastcall MISSILE_CreateClientMissile(D2MissileStrc* pMissileParams
     {
         D2UnitStrc* pPlayer = CUNIT_GetPlayerUnit();
         if (pPlayer && !COLLISION_GetRoomBySubTileCoordinates(UNITS_GetRoom(pPlayer), nX, nY)
-            && !DUNGEON_FindRoomBySubtileCoordinates(gpGlobal_007A0634, nX, nY))
+            && !DUNGEON_FindRoomBySubtileCoordinates(gpAct, nX, nY))
         {
             return 0;
         }
@@ -6497,7 +6461,7 @@ D2UnitStrc* __fastcall MISSILE_CreateClientMissile(D2MissileStrc* pMissileParams
         const int nSound = (short)pMissilesTxtRecord->wTravelSound;
         if (nSound)
         {
-            sub_004B9A00(nSound, pMissile, 0, 0, 0);
+            SOUNDINST_PlaySound(nSound, pMissile, 0, 0, 0);
             if (pMissileParams->pOwner)
             {
                 void* pUnitSfx = UNITSND_FindUnitSfxInRange(pMissileParams->pOwner, 0x13A);
@@ -6688,7 +6652,7 @@ void __fastcall MISSILE_SpawnPeriodicMissile(D2UnitStrc* pOwner, D2UnitStrc* pUn
 
     if (pMissilesTxtRecord->wProgSound > 0 && nFrame == 315)
     {
-        sub_004B9A00_PlayOverlay(pMissilesTxtRecord->wProgSound, pOwner, 0, 0, 0);
+        SOUNDINST_PlaySound(pMissilesTxtRecord->wProgSound, pOwner, 0, 0, 0);
     }
 
     if (nFrame % 2 != 0)
@@ -7304,8 +7268,8 @@ void __fastcall MISSILE_CltDoSpreadSpawn(D2UnitStrc* pMissile)
         {
             nY = UNITS_GetUnitYPosition(pMissile);
             nX = UNITS_GetUnitXPosition(pMissile);
-            int nSkillLevel = sub_0064A210_GetSkillLevel(pMissile);
-            int nSkill = sub_0064A280_GetSkill(pMissile);
+            int nSkillLevel = MISSILE_GetLevel(pMissile);
+            int nSkill = MISSILE_GetSkill(pMissile);
             if (pOwner)
             {
                 D2MissileStrc missileParams = {};
@@ -7336,8 +7300,8 @@ void __fastcall MISSILE_CltDoSpreadSpawn(D2UnitStrc* pMissile)
         missileParams.nY = UNITS_GetUnitYPosition(pMissile);
         missileParams.nTargetX = UNITS_GetUnitXPosition(pMissile) - 13;
         missileParams.nTargetY = UNITS_GetUnitYPosition(pMissile) + 3;
-        missileParams.nSkill = sub_0064A280_GetSkill(pMissile);
-        missileParams.nSkillLevel = sub_0064A210_GetSkillLevel(pMissile);
+        missileParams.nSkill = MISSILE_GetSkill(pMissile);
+        missileParams.nSkillLevel = MISSILE_GetLevel(pMissile);
         missileParams.nMissile = MISSILE_HORADRICLIGHTNING;
         pNew = MISSILE_CreateClientMissile(&missileParams);
         if (pNew)
@@ -7361,8 +7325,8 @@ void __fastcall MISSILE_CltDoSpreadSpawn(D2UnitStrc* pMissile)
         missileParams.nY = nY2;
         missileParams.nTargetX = nX2 + (int)(SEED_RollUnitSeedInline(pMissile) % 5) + 1;
         missileParams.nTargetY = nY2 + (int)(SEED_RollUnitSeedWideInline(pMissile) % 10) - 5;
-        missileParams.nSkill = sub_0064A280_GetSkill(pMissile);
-        missileParams.nSkillLevel = sub_0064A210_GetSkillLevel(pMissile);
+        missileParams.nSkill = MISSILE_GetSkill(pMissile);
+        missileParams.nSkillLevel = MISSILE_GetLevel(pMissile);
         missileParams.nMissile = MISSILE_DUST;
         pNew = MISSILE_CreateClientMissile(&missileParams);
         if (pNew)
@@ -7646,9 +7610,6 @@ struct D2UnitStrc;
 struct D2DataTablesStrc;
 
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
-
-extern D2DataTablesStrc* sgptDataTables; // 0x00744304
-
 
 D2UnitStrc* __fastcall MISSILE_CreateClientMissile(D2MissileStrc* pMissileParams); // 0x004CD540
 

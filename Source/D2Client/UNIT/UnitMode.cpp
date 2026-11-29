@@ -62,8 +62,6 @@ int __fastcall SKILLS_StartSkillOnUnit(D2UnitStrc* pUnit, D2ClientSkillArgsStrc*
 
 void __stdcall PATH_SetTargetUnit(D2DynamicPathStrc* pPath, D2UnitStrc* pTargetUnit); // 0x00648B90
 
-extern D2DataTablesStrc* sgptDataTables; // 0x00744304
-
 extern unsigned int gdwBitMasks[]; // 0x006CE268
 
 extern "C" const char gszEmptyAssertText; // 0x006CC837
@@ -117,26 +115,18 @@ extern "C" void __fastcall sub_00480420_ValidatePath(D2UnitStrc* unit);
 
 extern "C" int __stdcall sub_00639DF0_CheckState(D2UnitStrc* unit, int state);
 
-void __fastcall SKILLDESC_CreateBlazeMissile(D2UnitStrc* pUnit); // 0x004E3AB0
-
-D2UnitStrc* __fastcall SKILLSMON_UpdateSpiderLay(D2UnitStrc* pUnit); // 0x004E2D40
-
 extern "C" unsigned int __cdecl sub_0044DB10_GetFrame();
 
 extern "C" int __stdcall sub_00650840_UpdatePath(D2UnitStrc* unit, unsigned int frame);
 
 
 
-void __fastcall GFX_UpdateStateOverlays(D2UnitStrc* unit); // 0x00470C30
-
-void __fastcall PLAYER_UpdatePlayerMode(D2UnitStrc* unit); // 0x00463390
 
 
 
 
 
-
-void __fastcall sub_0045FA40_FreeUnit(D2UnitStrc* unit); // 0x0045FA40
+void __fastcall AUTOMAP_ProcessUnitPacketBuffer(D2UnitStrc* pUnit); // 0x0045FA40
 
 #define D2ABS(x) ((x) < 0 ? -(x) : (x))
 
@@ -144,8 +134,6 @@ void __fastcall AUTOMAP_UpdatePathAndMove(D2UnitStrc* pUnit, D2ActiveRoomStrc* p
 
 int __stdcall D2Common_10230(D2DynamicPathStrc* pPath, D2UnitStrc* pUnit, D2ActiveRoomStrc* pRoom, int nX, int nY); // 0x00650C60
 
-
-int __fastcall PLAYER_ApplyUnitCommand(int nCommand, D2UnitStrc* pUnit, D2UnitTargetStrc* pTarget, int nArg); // 0x00461250
 
 void __fastcall MONSTER_HandleMonsterCommand(int nCommand, D2UnitStrc* pUnit, D2UnitTargetStrc* pTarget); // 0x004AFF60
 
@@ -166,7 +154,7 @@ __forceinline int CLIENT_GetAnimModeInline(D2UnitStrc* pUnit)
     return 0;
 }
 
-void __stdcall D2COMMON_10170_PathSetTargetPos(D2DynamicPathStrc* pPath, int nX, int nY); // 0x00648AD0
+void __stdcall PATH_SetTargetPos(D2DynamicPathStrc* pDynamicPath, unsigned short nX, unsigned short nY); // 0x00648AD0
 
 inline int UNITS_GetFlag21Inl(D2UnitStrc* pUnit)
 {
@@ -177,7 +165,7 @@ inline int UNITS_GetFlag21Inl(D2UnitStrc* pUnit)
 int __fastcall UNITMODE_SetPathTargetPos(D2UnitStrc* pUnit, int nX, int nY)
 {
     D2DynamicPathStrc* pPath = pUnit->pDynamicPath;
-    D2COMMON_10170_PathSetTargetPos(pPath, nX, nY);
+    PATH_SetTargetPos(pPath, nX, nY);
     return D2Common_10142(pPath, pUnit, UNITS_GetFlag21Inl(pUnit));
 }
 
@@ -422,7 +410,7 @@ void __fastcall UNITMODE_UpdateUnit(D2UnitStrc* unit)
     }
     D2UnitStrc* found = server ? CUNIT_FindServerSideUnit(id, type) : CUNIT_FindClientUnit(id, type);
     if (found)
-        sub_0045FA40_FreeUnit(found);
+        AUTOMAP_ProcessUnitPacketBuffer(found);
 }
 
 // 0x00480930

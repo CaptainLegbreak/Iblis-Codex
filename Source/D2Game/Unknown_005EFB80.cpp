@@ -819,7 +819,7 @@ inline int CLIENTS_GetUnitYInline_005E17E0(D2UnitStrc* pUnit)
 }
 
 
-static __forceinline int MONSTERS_ValidateMonsterIdInline(int nMonsterId)
+static inline int MONSTERS_ValidateMonsterIdInline(int nMonsterId)
 {
     if (nMonsterId < 0 || nMonsterId >= sgptDataTables->nMonStatsTxtRecordCount)
     {
@@ -1364,7 +1364,7 @@ void __fastcall AITHINK_Fn002_Skeleton(D2GameStrc* pGame, D2UnitStrc* pUnit, D2A
     AITACTICS_IdleInNeutralMode(pGame, pUnit, AI_PARAM(pGame, pMonStatsTxt, SKELETON_AI_PARAM_STALL_TIME));
 }
 
-__forceinline D2SkillsTxt* SKILLS_GetSkillsTxtRecord(int nSkillId)
+inline D2SkillsTxt* SKILLS_GetSkillsTxtRecord(int nSkillId)
 {
     if (nSkillId >= 0 && nSkillId < sgptDataTables->nSkillsTxtRecordCount)
     {
