@@ -44,7 +44,7 @@ struct D2HirelingInfoStrc;
 struct D2ItemStatCostTxt;
 struct D2GSPacketSrv47;
 struct D2GSPacketSrv48;
-struct D2PacketRecord13Strc;
+struct D2GSPacketSrv40;
 struct D2GSPacketSrv5D;
 struct D2GSPacketSrv8A;
 struct D2GSPacketSrv58;
@@ -734,7 +734,7 @@ void __fastcall ITEM_RefreshUnitItemsFromRecord(D2GSPacketSrv48* pPacket); // 0x
 int __fastcall ITEM_GetItemUseSound(D2UnitStrc* pItem); // 0x004C1E20
 void __cdecl ITEM_ResetWeaponClasses(); // 0x004C1E30
 void __fastcall ITEM_UpdateItemStat(unsigned int nA, unsigned char nB, unsigned int nC, unsigned int nD, unsigned short nE); // 0x004C1F30
-void __fastcall ITEM_SetItemFlagFromPacket(D2PacketRecord13Strc* pPacket); // 0x004C2020
+void __fastcall ITEM_SetItemFlagFromPacket(D2GSPacketSrv40* pPacket); // 0x004C2020
 void __fastcall ITEM_ClearCursorItemFromPacket(D2GSPacketSrv42* pPacket); // 0x004C2050
 void __fastcall ITEM_HandleItemToCursor(D2GSPacketSrv9C* pPacket); // 0x004C20B0
 void __fastcall ITEM_SetUninterruptableState(D2UnitStrc* pUnit); // 0x004C21F0

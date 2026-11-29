@@ -337,23 +337,9 @@ int __fastcall MISSMODE_SrvDo07_GuidedArrow_BoneSpirit(D2GameStrc* pGame, D2Unit
 
 static void MISSMODE_PlacePathAtOwner(D2GameStrc* pGame, D2UnitStrc* pMissile);
 
-struct D2SummonArgs;
 
 
 unsigned int __fastcall ITEMS_RollLimitedRandomNumber(D2SeedStrc* pSeed, int nMax); // 0x0045C3E0
-
-struct D2SummonArgs
-{
-    int mode;
-    D2UnitStrc* owner;
-    int monsterId;
-    int unknown;
-    int variant;
-    int x;
-    int y;
-    int petType;
-    int flags;
-};
 
 
 int __stdcall MISSILE_GetSkill(D2UnitStrc* pMissile); // 0x0064A280
@@ -363,7 +349,7 @@ int __stdcall MISSILE_GetLevel(D2UnitStrc* pMissile); // 0x0064A210
 int __fastcall D2GAME_GetSummonIdFromSkill(D2UnitStrc*,int,int,int,int*,int,int); // 0x0056E620
 
 
-D2UnitStrc* __fastcall D2GAME_SummonPet(D2GameStrc*,D2SummonArgs*); // 0x0056D940
+D2UnitStrc* __fastcall D2GAME_SummonPet(D2GameStrc* pGame, D2SummonArgStrc* pSummonArg); // 0x0056D940
 
 
 void __fastcall AIGENERAL_AllocMinionList(D2GameStrc*,D2UnitStrc*,D2UnitStrc*); // 0x0058F100
@@ -384,7 +370,7 @@ void __fastcall OBJMODE_OpenTowerChest(D2ObjOperateFnStrc* pOp); // 0x00585E00
 D2ActiveRoomStrc* __fastcall D2GAME_GetFreeSpaceEx(D2ActiveRoomStrc* pRoom, D2CoordStrc* pCoords, D2CoordStrc* pReturnCoords, int nUnitSize, unsigned char bAllowNeighborRooms); // 0x00555DA0
 
 
-void __fastcall SKILLS_ApplyAreaEffectAtCoordinates(D2GameStrc* pGame, int nArg2, int nArg3, int nArg4, int nArg5, int nArg6, int nArg7, void* pArg8); // 0x0056DDE0
+void __fastcall SKILLS_ApplyAreaEffectAtCoordinates(D2GameStrc* pGame, unsigned int nFlags, int nX, int nY, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel, void* pfAreaEffect); // 0x0056DDE0
 
 int __fastcall MISSMODE_RadamentDeathAreaEffectCallback(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pCorpse, int nSkillLevel, int nUnused); // 0x005AD8F0
 
@@ -4181,21 +4167,6 @@ static void __fastcall MISSMODE_ApplyDamageFlagsAndTargetAc(D2GameStrc* pGame, D
     }
 }
 
-static int sub_005ADA80_GetPierceFlags_005B01F0(D2UnitStrc* pMissile)
-{
-    int nResult = 3;
-    D2MissilesTxt* pTxt = pMissile ? SKILLS_GetMissilesTxtRecord_005B01F0(pMissile->dwClassId) : 0;
-    if ((pTxt->nMissileFlags[0] & gdwBitMasks_006CE268[2]))
-    {
-        const int nPierce = STATLIST_UnitGetStatValue(pMissile, STAT_PIERCE_IDX, 0);
-        if (nPierce)
-        {
-            nResult = 2;
-            STATLIST_SetUnitStat(pMissile, STAT_PIERCE_IDX, nPierce - 1, 0);
-        }
-    }
-    return nResult;
-}
 
 // 0x005ADF10
 int __fastcall MISSMODE_SrvDmgHitHandler(D2GameStrc* pGame, D2UnitStrc* pMissile, D2UnitStrc* pUnit, int bForceCollision)
@@ -4356,7 +4327,7 @@ static inline int __fastcall MISSMODE_SrvDmgHitHandler_005B01F0(D2GameStrc* pGam
     if (pOwner && pUnit && (pTxt->nMissileFlags[0] & gdwBitMasks_006CE268[2])
         && (STATLIST_UnitGetStatValue(pOwner, STAT_SKILL_PIERCE, 0) || STATLIST_UnitGetItemStatOrSkillStatValue(pOwner, STAT_ITEM_PIERCE, 0)))
     {
-        nPierceFlags = sub_005ADA80_GetPierceFlags_005B01F0(pMissile);
+        nPierceFlags = MISSMODE_GetPierceFlags(pMissile);
     }
 
     if (pTxt->nCollideKill)
@@ -4845,10 +4816,10 @@ int __fastcall MISSMODE_SrvDo13_BoneWallMaker(D2GameStrc* game,D2UnitStrc* unit)
   if(petType>=sgptDataTables->nPetTypeTxtRecordCount) petType=0;
   D2UnitStrc* target=SUNIT_GetServerUnit(game,1,MISSILE_GetTargetX(unit));
   if(target) {
-   D2SummonArgs args;
+   D2SummonArgStrc args;
    memset(&args,0,sizeof(args));
-   args.mode=13;args.owner=owner;args.monsterId=monsterId;args.unknown=0;args.variant=variant;
-   args.x=CLIENTS_GetUnitX(unit);args.y=CLIENTS_GetUnitY(unit);args.petType=petType;
+   args.dwFlags=13;args.pOwner=owner;args.nHcIdx=monsterId;args.nAiSpecialState=0;args.nMonMode=variant;
+   args.pPosition.nX=CLIENTS_GetUnitX(unit);args.pPosition.nY=CLIENTS_GetUnitY(unit);args.nPetType=petType;
    D2UnitStrc* summoned=D2GAME_SummonPet(game,&args);
    if(summoned) {
     AIGENERAL_SetOwnerData(game,summoned,!target ? -1 : target->dwUnitId,1,0,0);
@@ -5835,11 +5806,11 @@ int __fastcall MISSMODE_SrvDo19_RadamentDeath(D2GameStrc* pGame, D2UnitStrc* pMi
     const int nCurrentFrame = MISSILE_GetCurrentFrame(pMissile);
     if (nCurrentFrame > 1 && nCurrentFrame < 25)
     {
-        SKILLS_ApplyAreaEffectAtCoordinates(pGame, 0x3002, MISSMODE_GetUnitX(pMissile), MISSMODE_GetUnitY(pMissile), (int)pMissile, 124, 1, (void*)MISSMODE_RadamentDeathAreaEffectCallback);
+        SKILLS_ApplyAreaEffectAtCoordinates(pGame, 0x3002, MISSMODE_GetUnitX(pMissile), MISSMODE_GetUnitY(pMissile), pMissile, 124, 1, (void*)MISSMODE_RadamentDeathAreaEffectCallback);
     }
     else if (nCurrentFrame == 1)
     {
-        SKILLS_ApplyAreaEffectAtCoordinates(pGame, 0x3002, MISSMODE_GetUnitX(pMissile), MISSMODE_GetUnitY(pMissile), (int)pMissile, 124, 1, (void*)MISSMODE_RadamentDeathAreaEffectCallbackFirstFrame);
+        SKILLS_ApplyAreaEffectAtCoordinates(pGame, 0x3002, MISSMODE_GetUnitX(pMissile), MISSMODE_GetUnitY(pMissile), pMissile, 124, 1, (void*)MISSMODE_RadamentDeathAreaEffectCallbackFirstFrame);
     }
 
     return MISSMODE_HandleMissileCollision(pGame, pMissile);

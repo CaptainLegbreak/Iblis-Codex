@@ -79,9 +79,9 @@ extern "C" int __stdcall WSACleanup(void); // 0x006B0138
 
 
 
-static void sub_006BF320_FreeChain(D2QueueServerStrc* pServer);
+static void QSERVER_FreePending(D2QueueServerStrc* pServer);
 
-static void sub_006BF0F0_FreeBuckets(D2QueueServerStrc* pServer);
+static void QSERVER_FreeRecords(D2QueueServerStrc* pServer);
 
 extern const char gszLogTag_006FC4A8[]; // 0x006FC4A8
 
@@ -1496,37 +1496,7 @@ static int QSERVER_SendToClientId(D2QueueServerStrc* pServer, unsigned int nKey,
     return QSERVER98_Send(pServer, pConnection, pData, nSize);
 }
 
-static void sub_006BF320_FreeChain(D2QueueServerStrc* pServer)
-{
-    EnterCriticalSection(&pServer->tLock);
-    D2QServerNodeStrc* pNode = pServer->pHead;
-    while (pNode)
-    {
-        D2QServerNodeStrc* pNext = pNode->pNext;
-        FOG_Free(pNode, ".\\Src\\QServer\\QServer.cpp", 0x9B0, 0);
-        pNode = pNext;
-    }
-    pServer->pHead = 0;
-    LeaveCriticalSection(&pServer->tLock);
-}
 
-static void sub_006BF0F0_FreeBuckets(D2QueueServerStrc* pServer)
-{
-    EnterCriticalSection(&pServer->tRecordLock);
-    for (unsigned int i = 0; i < pServer->nRecordBuckets; ++i)
-    {
-        D2QServerNodeStrc* pNode = pServer->ppRecords[i];
-        while (pNode)
-        {
-            D2QServerNodeStrc* pNext = pNode->pNext;
-            FOG_Free(pNode, ".\\Src\\QServer\\QServer.cpp", 0x8BE, 0);
-            pNode = pNext;
-        }
-        pServer->ppRecords[i] = 0;
-    }
-    pServer->nRecordCount = 0;
-    LeaveCriticalSection(&pServer->tRecordLock);
-}
 
 // 0x006C0170
 int __stdcall FOG_ShutdownServer(D2QueueServerStrc* pServer, char* pData, int nSize)
@@ -1545,8 +1515,8 @@ int __stdcall FOG_ShutdownServer(D2QueueServerStrc* pServer, char* pData, int nS
             QSERVER98_Stop(pServer);
     }
 
-    sub_006BF320_FreeChain(pServer);
-    sub_006BF0F0_FreeBuckets(pServer);
+    QSERVER_FreePending(pServer);
+    QSERVER_FreeRecords(pServer);
     QSERVER_FreeAllSlots(pServer);
 
     for (int i = 0; i < 4; ++i)

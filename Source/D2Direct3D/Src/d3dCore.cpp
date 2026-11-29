@@ -132,8 +132,6 @@ struct View;
 
 struct D2ComObject006B58A0Strc;
 
-struct Caps;
-
 struct Viewport;
 
 
@@ -146,8 +144,6 @@ struct D2ComObjectStrc;
 struct D2GuidStrc;
 
 struct D2CriticalSectionStrc;
-
-struct Caps { unsigned long flags, flags2, flags3, flags4; };
 
 struct Viewport { unsigned long size, x, y, width, height; float clipX, clipY, clipWidth, clipHeight, minZ, maxZ; };
 
@@ -174,7 +170,7 @@ struct Surface
     virtual void __stdcall Unused24() = 0;
     virtual void __stdcall Unused28() = 0;
     virtual long __stdcall Flip(Surface* pOverride, unsigned long dwFlags) = 0;
-    virtual long __stdcall GetAttachedSurface(Caps* pCaps, Surface** ppSurface) = 0;
+    virtual long __stdcall GetAttachedSurface(D2DDSCaps2Strc* pCaps, Surface** ppSurface) = 0;
 };
 
 struct Draw
@@ -202,7 +198,7 @@ struct Draw
     virtual long __stdcall SetCooperativeLevel(void* hWnd, unsigned long dwFlags) = 0;
     virtual long __stdcall SetDisplayMode(unsigned long nWidth, unsigned long nHeight, unsigned long nBpp, unsigned long nRefresh, unsigned long dwFlags) = 0;
     virtual void __stdcall Unused58() = 0;
-    virtual long __stdcall GetAvailableMemory(Caps* pCaps, unsigned long* pTotal, unsigned long* pFree) = 0;
+    virtual long __stdcall GetAvailableMemory(D2DDSCaps2Strc* pCaps, unsigned long* pTotal, unsigned long* pFree) = 0;
 };
 
 struct View
@@ -835,7 +831,6 @@ int __fastcall D3DCORE_LoadVideoConfiguration(void* window); // 0x006B4E80
 
 typedef unsigned int DWORD;
 struct DDCAPS { DWORD size,caps,caps2; DWORD rest0C[12]; DWORD videoTotal,videoFree; DWORD rest44[78]; };
-struct DDSCAPS2 { DWORD caps,caps2,caps3,caps4; };
 struct D3DDEVICEDESC { DWORD size,flags,colorModel,devCaps; DWORD rest10[29]; DWORD textureCaps,textureFilterCaps; DWORD rest8C[28]; };
 struct DDDEVICEIDENTIFIER { char driver[512]; char description[512]; unsigned __int64 driverVersion; DWORD vendor,device,subsys,revision; D2GuidStrc identifier; };
 struct D2DisplayMode006B42F0Strc { int flags,bpp,width,height,refresh; };
@@ -862,7 +857,7 @@ struct IDirectDraw4Vtbl {
  HRESULT (__stdcall* SetCooperativeLevel)(IDirectDraw4*,void*,DWORD);
  HRESULT (__stdcall* SetDisplayMode)(IDirectDraw4*,DWORD,DWORD,DWORD,DWORD,DWORD);
  void* method22;
- HRESULT (__stdcall* GetAvailableVidMem)(IDirectDraw4*,DDSCAPS2*,DWORD*,DWORD*);
+ HRESULT (__stdcall* GetAvailableVidMem)(IDirectDraw4*,D2DDSCaps2Strc*,DWORD*,DWORD*);
  void* methods24[3];
  HRESULT (__stdcall* GetDeviceIdentifier)(IDirectDraw4*,DDDEVICEIDENTIFIER*,DWORD);
 };
@@ -871,7 +866,7 @@ struct IDirectDrawSurface4Vtbl {
  void* methods00[2];
  DWORD (__stdcall* Release)(IDirectDrawSurface4*);
  void* methods03[9];
- HRESULT (__stdcall* GetAttachedSurface)(IDirectDrawSurface4*,DDSCAPS2*,IDirectDrawSurface4**);
+ HRESULT (__stdcall* GetAttachedSurface)(IDirectDrawSurface4*,D2DDSCaps2Strc*,IDirectDrawSurface4**);
 };
 struct IDirectDrawSurface4 { IDirectDrawSurface4Vtbl* vtbl; };
 struct IDirect3D3Vtbl {
@@ -1594,7 +1589,6 @@ void __fastcall D3DCORE_CopySurface(D2DDSurfaceStrc* pDst, D2DDSurfaceStrc* pSrc
     pDst->lpVtbl->Unlock(pDst, 0);
 }
 
-struct D2CapsStrc { unsigned int caps, caps2, caps3, caps4; };
 struct D2DeviceStrc;
 struct D2SurfaceStrc;
 struct D2DeviceStrc
@@ -1617,7 +1611,7 @@ struct D2SurfaceStrc
     virtual void __stdcall Unused24() = 0;
     virtual void __stdcall Unused28() = 0;
     virtual void __stdcall Unused2C() = 0;
-    virtual long __stdcall GetAttachedSurface(D2CapsStrc* pCaps, D2SurfaceStrc** ppSurface) = 0;
+    virtual long __stdcall GetAttachedSurface(D2DDSCaps2Strc* pCaps, D2SurfaceStrc** ppSurface) = 0;
 };
 struct D2DrawStrc
 {
@@ -1742,7 +1736,7 @@ int __stdcall D3DCORE_EnumerateDisplayMode(D2DDSurfaceDesc2Strc* mode,D2DisplayC
     D2SurfaceStrc* primary=0;
     D2SurfaceStrc* attached=0;
     D2DeviceStrc* device=0;
-    D2CapsStrc caps;
+    D2DDSCaps2Strc caps;
     D2DDSurfaceDesc2Strc desc;
     unsigned int flags=0;
     long result;
@@ -1773,7 +1767,7 @@ int __stdcall D3DCORE_EnumerateDisplayMode(D2DDSurfaceDesc2Strc* mode,D2DisplayC
         desc.dwSize=sizeof(desc); memset(&desc.dwFlags,0,sizeof(desc)-4); desc.dwFlags=0x21; desc.dwCaps=0x6218; desc.dwBackBufferCount=1;
         result=gpDraw_00970E60->CreateSurface(&desc,&primary,0);
         if(result) { D3DCORE_LogDDrawError(gszPrimary,result); goto cleanup; }
-        memset(&caps,0,sizeof(caps)); caps.caps=4;
+        memset(&caps,0,sizeof(caps)); caps.dwCaps=4;
         result=primary->GetAttachedSurface(&caps,&attached);
         if(result) { D3DCORE_LogDDrawError(gszAttached,result); goto cleanup; }
         gpD3D_00970E64->CreateDevice(gadwHalGuid,attached,&device,0);
@@ -1853,7 +1847,7 @@ int __stdcall D3DCORE_EnumerateD3DDevices(D2GuidStrc* guid,char* description,cha
   surface.dwFlags=0x21;surface.dwCaps=0x6218;surface.dwBackBufferCount=1;
   hr=gpIDirectDraw4_00970E60->vtbl->CreateSurface(gpIDirectDraw4_00970E60,&surface,&primary,0);
   if(hr) { D3DCORE_LogDDrawError(gszCreatePrimarySurfaceFailed,hr); goto Cleanup; }
-  DDSCAPS2 attachCaps;memset(&attachCaps,0,sizeof(attachCaps));attachCaps.caps=4;
+  D2DDSCaps2Strc attachCaps;memset(&attachCaps,0,sizeof(attachCaps));attachCaps.dwCaps=4;
   hr=primary->vtbl->GetAttachedSurface(primary,&attachCaps,&back);
   if(hr) { D3DCORE_LogDDrawError(gszGetBackbufferFailed,hr); goto Cleanup; }
   hr=gpIDirectDraw4_00970E60->vtbl->GetCaps(gpIDirectDraw4_00970E60,&caps,0);
@@ -1877,17 +1871,17 @@ int __stdcall D3DCORE_EnumerateD3DDevices(D2GuidStrc* guid,char* description,cha
   else LOGMANAGER_WriteLogLine(gszNoMipmapping);
   display->videoTotal=caps.videoTotal;display->videoFree=caps.videoFree;
   LOGMANAGER_WriteLogLine(gszVideoMemoryFormat,display->videoTotal/1048576.0f,display->videoFree/1048576.0f);
-  DDSCAPS2 memoryCaps;memset(&memoryCaps,0,sizeof(memoryCaps));memoryCaps.caps=0x5000;
+  D2DDSCaps2Strc memoryCaps;memset(&memoryCaps,0,sizeof(memoryCaps));memoryCaps.dwCaps=0x5000;
   hr=gpIDirectDraw4_00970E60->vtbl->GetAvailableVidMem(gpIDirectDraw4_00970E60,&memoryCaps,&display->textureTotal,&display->textureFree);
   if(hr) { D3DCORE_LogDDrawError(gszTextureMemoryFailed,hr); goto Cleanup; }
   LOGMANAGER_WriteLogLine(gszTextureMemoryFormat,display->textureTotal/1048576.0f,display->textureFree/1048576.0f);
-  memset(&memoryCaps,0,sizeof(memoryCaps));memoryCaps.caps=0x10005000;
+  memset(&memoryCaps,0,sizeof(memoryCaps));memoryCaps.dwCaps=0x10005000;
   hr=gpIDirectDraw4_00970E60->vtbl->GetAvailableVidMem(gpIDirectDraw4_00970E60,&memoryCaps,&display->localTotal,&display->localFree);
   if(hr) { D3DCORE_LogDDrawError(gszLocalMemoryFailed,hr); goto Cleanup; }
   LOGMANAGER_WriteLogLine(gszLocalMemoryFormat,display->localTotal/1048576.0f,display->localFree/1048576.0f);
   if((caps.caps2&0x200)&&(hardware.devCaps&0x1000)) {
    display->flags|=gdwBitMasks[1];
-   memset(&memoryCaps,0,sizeof(memoryCaps));memoryCaps.caps=0x20005000;
+   memset(&memoryCaps,0,sizeof(memoryCaps));memoryCaps.dwCaps=0x20005000;
    hr=gpIDirectDraw4_00970E60->vtbl->GetAvailableVidMem(gpIDirectDraw4_00970E60,&memoryCaps,&display->agpTotal,&display->agpFree);
    if(hr) D3DCORE_LogDDrawError(gszAgpMemoryFailed,hr);
    else LOGMANAGER_WriteLogLine(gszAgpMemoryFormat,display->agpTotal/1048576.0f,display->agpFree/1048576.0f);
@@ -2059,8 +2053,8 @@ static int D3DCORE_InitFullscreen(void* window,int mode)
     memset((char*)&desc+4,0,sizeof(desc)-4);
     desc.dwFlags=0x21; desc.dwCaps=0x6218; desc.dwBackBufferCount=1;
     DD_CHECK(gpDraw->CreateSurface(&desc,&gpPrimary,0),gSurfaceError);
-    Caps caps;
-    memset(&caps,0,sizeof(caps)); caps.flags=4;
+    D2DDSCaps2Strc caps;
+    memset(&caps,0,sizeof(caps)); caps.dwCaps=4;
     DD_CHECK(gpPrimary->GetAttachedSurface(&caps,&gpBack),gAttachedError);
     if(gdwRenderFlags & gdwBitMasks[4])
     {
@@ -2079,15 +2073,15 @@ static int D3DCORE_InitFullscreen(void* window,int mode)
     viewport.minZ=0.0f; viewport.maxZ=1.0f;
     D3D_CHECK(gpView->SetViewport(&viewport),gSetViewError);
     D3D_CHECK(gpDevice->SetCurrentViewport(gpView),gCurrentViewError);
-    memset(&caps,0,sizeof(caps)); caps.flags=0x5000;
+    memset(&caps,0,sizeof(caps)); caps.dwCaps=0x5000;
     error=gpDraw->GetAvailableMemory(&caps,&gnTextureTotal,&gnTextureFree);
     if(error) D3DCORE_LogDDrawError(gTextureError,error);
-    memset(&caps,0,sizeof(caps)); caps.flags=0x10005000;
+    memset(&caps,0,sizeof(caps)); caps.dwCaps=0x10005000;
     error=gpDraw->GetAvailableMemory(&caps,&gnLocalTotal,&gnLocalFree);
     if(error) D3DCORE_LogDDrawError(gLocalError,error);
     if(gdwRenderFlags & gdwBitMasks[1])
     {
-        memset(&caps,0,sizeof(caps)); caps.flags=0x20005000;
+        memset(&caps,0,sizeof(caps)); caps.dwCaps=0x20005000;
         error=gpDraw->GetAvailableMemory(&caps,&gnAgpTotal,&gnAgpFree);
         if(error) D3DCORE_LogDDrawError(gAgpError,error);
     }

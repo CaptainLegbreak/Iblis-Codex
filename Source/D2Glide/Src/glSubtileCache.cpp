@@ -80,27 +80,6 @@ static inline void GLSUBTILECACHE_TileCacheAppendUsed(D2GlideTileCacheStrc* pCac
     pCache->pTail = pEntry;
 }
 
-static D2GlideTileCacheEntryStrc* sub_0050EF80_TileCachePopUsed(D2GlideTileCacheStrc* pCache)
-{
-    D2GlideTileCacheEntryStrc* pEntry = pCache->pHead;
-    if (!pEntry)
-    {
-        return 0;
-    }
-
-    pCache->pHead = pEntry->pNext;
-    if (pCache->pHead)
-    {
-        pCache->pHead->pPrev = 0;
-    }
-    else
-    {
-        pCache->pTail = 0;
-    }
-    pEntry->pNext = 0;
-    pEntry->pPrev = 0;
-    return pEntry;
-}
 
 // 0x0050EF80
 static inline D2GlideTileCacheEntryStrc* sub_M117_TilePopHead(D2GlideTileCacheStrc* pCache)
@@ -144,7 +123,7 @@ static D2GlideTileCacheEntryStrc* GLSUBTILECACHE_TileCacheUnlink(int nIndex, D2G
     D2GlideTileCacheEntryStrc* pEntry = &pCache->pEntries[nIndex];
     if (pEntry == pNode)
     {
-        return sub_0050EF80_TileCachePopUsed(pCache);
+        return sub_M117_TilePopHead(pCache);
     }
 
     pNode = pCache->pTail;

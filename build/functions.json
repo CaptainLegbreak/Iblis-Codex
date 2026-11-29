@@ -10682,7 +10682,7 @@
   ["0x005B7D70", 287, "verified"],
   ["0x005B7E90", 250, "verified", "?ACT3Q1_InitQuestData@@YIXPAUD2QuestDataStrc@@@Z"],
   ["0x005B7F90", 68, "verified", "?ACT3Q2_UnitIterate_StatusCyclerEx@@YIHPAUD2GameStrc@@PAUD2UnitStrc@@PAX@Z"],
-  ["0x005B7FE0", 1, "verified", "?sub_005B7FE0_Nop@@YAXXZ"],
+  ["0x005B7FE0", 1, "verified", "?sub_005B7FE0_Nop@@YIXPAUD2QuestDataStrc@@PAUD2QuestArgStrc@@@Z"],
   ["0x005B7FF0", 39, "verified", "?ACT3Q2_Callback03_ChangedLevel@@YIXPAUD2QuestDataStrc@@PAUD2QuestArgStrc@@@Z"],
   ["0x005B8020", 60, "verified", "?ACT3Q2_Callback02_NpcDeactivate@@YIXPAUD2QuestDataStrc@@PAUD2QuestArgStrc@@@Z"],
   ["0x005B8060", 240, "verified", "ACT3Q2_Callback11_ScrollMessage"],

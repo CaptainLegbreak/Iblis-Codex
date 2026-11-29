@@ -223,9 +223,7 @@ int __fastcall TEXTBOX_AddLine(D2WinTextBoxStrc* ptTextData, const Unicode* wszT
 
 void __fastcall MAINMENUS_ShowText(const Unicode* pText, D2LaunchDoneFn pfnDone); // 0x00433450
 
-void __fastcall sub_0042E6B0(int nValue); // 0x0042E6B0
 
-void __fastcall sub_0042E6A0(void (__cdecl* pfnCallback)()); // 0x0042E6A0
 
 void __cdecl CHARSEL_SetCancelled(); // 0x0043B810
 
@@ -1000,7 +998,6 @@ static void MAINMENUS_SetModeFlags(char nMode); // 0x00431E70
 
 int __stdcall MAINMENUS_IsRestrictedChar(D2WinControlStrc* pControl, int nArg, const char* pChar); // 0x0042FDE0
 
-int __stdcall sub_0042FE60_KeyFilter(D2WinControlStrc* pControl, int nArg, const char* pChar); // 0x0042FE60
 
 int __stdcall MAINMENUS_OnLoginChanged(int nArg); // 0x00433BE0
 
@@ -3445,7 +3442,7 @@ int __stdcall MAINMENUS_OnWait(int nArg)
 {
     if (gfMenusDone)
         gnWaitDone = 1;
-    if (sub_00432400_GetStatus() != 3)
+    if (MAINMENUS_PollStatus() != 3)
         D2Win_StopMessageLoop();
     return 1;
 }
@@ -3498,7 +3495,7 @@ fail:
     if (!bFlag)
     {
         sub_004FA590_RunLoop(MAINMENUS_OnWait);
-        nResult = sub_00432400_GetStatus();
+        nResult = MAINMENUS_PollStatus();
         MAINMENUS_DestroyControls();
     }
     return nResult;
@@ -5033,7 +5030,7 @@ create:
     gpPasswordEdit = MAINMENUS_CreateControl(0x23);
     sub_004FDD50_SetMaxLength(gpPasswordEdit, 0xD);
     sub_004FDB00_SetEnterCallback(gpPasswordEdit, MAINMENUS_OnLoginChanged);
-    sub_004FDAD0_SetKeyCallback(gpPasswordEdit, sub_0042FE60_KeyFilter);
+    sub_004FDAD0_SetKeyCallback(gpPasswordEdit, sub_0042FE60_FilterChar);
     if (SRegLoadString("Diablo II", "Last BNet", 0, szAccount, 0x400))
     {
         EDITBOX_SetAnsiText(gpAccountEdit, szAccount);

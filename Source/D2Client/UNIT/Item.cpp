@@ -63,7 +63,7 @@ struct D2UniqueItemsTxt;
 
 struct D2SetItemsTxt;
 
-struct D2PacketRecord13Strc;
+struct D2GSPacketSrv40;
 
 struct D2CoordStrc;
 
@@ -203,17 +203,7 @@ D2SkillStrc* __stdcall UNITS_GetRightSkill(D2UnitStrc* pUnit); // 0x006201D0
 
 void __stdcall ITEMMODS_AssignProperty(int nType, D2UnitStrc* a2, D2UnitStrc* pItem, const void* pMods, int nPropSet, int nApplyType); // 0x0065FEC0
 
-#pragma pack(push, 1)
-
-struct D2PacketRecord13Strc
-{
-    unsigned char nHeader;
-    unsigned int nItemGUID;
-    unsigned int dwFlag;
-    unsigned int bSet;
-};
-
-#pragma pack(pop)
+#include "D2GSPacketSrv40.h"
 
 short gwRightHandWeaponClass;                                                                                    // 0x007C78A8
 
@@ -1311,9 +1301,9 @@ void __fastcall ITEM_UpdateItemStat(unsigned int nA, unsigned char nB, unsigned 
 }
 
 // 0x004C2020
-void __fastcall ITEM_SetItemFlagFromPacket(D2PacketRecord13Strc* pPacket)
+void __fastcall ITEM_SetItemFlagFromPacket(D2GSPacketSrv40* pPacket)
 {
-    D2UnitStrc* pItem = CUNIT_FindClientUnit(pPacket->nItemGUID, 4);
+    D2UnitStrc* pItem = CUNIT_FindClientUnit(pPacket->dwItemGUID, 4);
     if (pItem)
         ITEMS_SetItemFlag(pItem, pPacket->dwFlag, pPacket->bSet);
 }

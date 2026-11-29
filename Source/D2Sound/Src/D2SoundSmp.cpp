@@ -697,7 +697,7 @@ void __cdecl sub_00515ED0_Nop()
 }
 
 // 0x00515EE0
-void __fastcall D2SOUNDSMP_StopSound(D2SoundStrc* pSound)
+inline void __fastcall D2SOUNDSMP_StopSound(D2SoundStrc* pSound)
 {
     D2_ASSERT(pSound && pSound->pBuffer, 658);
     EnterCriticalSection(&gtSoundLock);
@@ -835,18 +835,6 @@ void __fastcall D2SOUNDSMP_ResetSound(D2SoundStrc* pSound)
     LeaveCriticalSection(&gtSoundLock);
 }
 
-static inline void sub_00515EE0_StopSoundInline(D2SoundStrc* pSound)
-{
-    D2_ASSERT(pSound->pBuffer, 658);
-    EnterCriticalSection(&gtSoundLock);
-    if (pSound->hStream)
-    {
-        D2SOUNDSMP_CloseSoundStream(pSound);
-    }
-    pSound->pBuffer->Stop();
-    pSound->bStreaming = 0;
-    LeaveCriticalSection(&gtSoundLock);
-}
 
 static inline void sub_AdvancePlayPositionInline(D2SoundStrc* pSound, unsigned long dwPlay, unsigned long nMask)
 {
@@ -898,7 +886,7 @@ unsigned long __stdcall D2SOUNDSMP_SoundThreadProc(void* pParameter)
                     D2SOUNDSMP_SetSoundVolume(pSound, pSound->nFadeTo);
                     if (!pSound->nFadeTo)
                     {
-                        sub_00515EE0_StopSoundInline(pSound);
+                        D2SOUNDSMP_StopSound(pSound);
                     }
                     pSound->bFading = 0;
                 }
@@ -910,7 +898,7 @@ unsigned long __stdcall D2SOUNDSMP_SoundThreadProc(void* pParameter)
                 unsigned int nValueB;
                 if (!SFileDdaGetPos(pSound->hStream, &nValueA, &nValueB))
                 {
-                    sub_00515EE0_StopSoundInline(pSound);
+                    D2SOUNDSMP_StopSound(pSound);
                 }
             }
             else if (pSound->bStreaming)
