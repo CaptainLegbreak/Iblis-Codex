@@ -57,20 +57,20 @@ int __cdecl WINMAIN_PollMcpConnection(); // 0x00449B70
 void __stdcall CHATDLG_SetCharLogonReceived(int nValue); // 0x00449C40
 void __stdcall CHATDLG_SetCharDeleteReceived(int nValue); // 0x00449C60
 void __stdcall CHATDLG_SetCharUpgradeReceived(int nValue); // 0x00449C80
-void __stdcall sub_00449C90_SetValue(int nValue); // 0x00449C90
-void __stdcall sub_00449CC0_SetValue(int nValue); // 0x00449CC0
+void __stdcall CHATDLG_SetMcpPacket0BReceived(int nValue); // 0x00449C90
+void __stdcall CHATDLG_SetMcpPacket0CReceived(int nValue); // 0x00449CC0
 void __stdcall CHATDLG_SetMcpTexts(int nResult, const char* szText1, const char* szText2); // 0x00449D10
-void __stdcall sub_00449D90_SetValue(int nValue); // 0x00449D90
-void __stdcall sub_00449DB0_SetValue(int nValue); // 0x00449DB0
-void __stdcall sub_00449DD0_SetValue(int nValue); // 0x00449DD0
-void __stdcall sub_00449E30_SetValue(int nValue); // 0x00449E30
-void __stdcall sub_00449E50_SetValue(int nValue); // 0x00449E50
+void __stdcall CHATDLG_SetMcpPacket0DReceived(int nValue); // 0x00449D90
+void __stdcall CHATDLG_SetMcpPacket0FReceived(int nValue); // 0x00449DB0
+void __stdcall CHATDLG_SetMcpServerAddressReceived(int nValue); // 0x00449DD0
+void __stdcall CHATDLG_SetMcpCharLevel(int nValue); // 0x00449E30
+void __stdcall CHATDLG_SetMcpCreateQueued(int nValue); // 0x00449E50
 void __stdcall MCPCONNECT_SetPacket(const char* pData, int nSize); // 0x00449E70
 int __fastcall WINMAIN_SendMcpJoinGame(const char* szName, const char* szRealm, unsigned short wRequestId); // 0x0044A4E0
-int __fastcall sub_0044A680_SendPacket08(const char* szText, unsigned short wRequestId); // 0x0044A680
-int __fastcall sub_0044A710_SendPacket09(const char* szText, unsigned short wRequestId); // 0x0044A710
-int __fastcall sub_0044A870_SendPacket0B(const char* szText1, const char* szText2); // 0x0044A870
-int __fastcall sub_0044A900_SendPacket0C(const char* szText); // 0x0044A900
+int __fastcall WINMAIN_SendMcpPacket08(const char* szText, unsigned short wRequestId); // 0x0044A680
+int __fastcall WINMAIN_SendMcpPacket09(const char* szText, unsigned short wRequestId); // 0x0044A710
+int __fastcall WINMAIN_SendMcpPacket0B(const char* szText1, const char* szText2); // 0x0044A870
+int __fastcall WINMAIN_SendMcpPacket0C(const char* szText); // 0x0044A900
 int __fastcall WINMAIN_SendMcpCharRank(const char* szName, int nB, int nC); // 0x0044AAE0
 void __fastcall GAME_SetMcpChatCallback(void (__fastcall* pfnCallback)(void* pArg)); // 0x0044B220
 int __stdcall WINMAIN_PollSystemPackets(int nUnused); // 0x0044BAD0
