@@ -1071,14 +1071,7 @@
    "definitions": 0,
    "lang": "cpp",
    "state": "sourced",
-   "sourced": 15
-  },
-  "Source/D2Win/Unknown_004F6F60.cpp": {
-   "bytes": 0,
-   "definitions": 0,
-   "lang": "cpp",
-   "state": "sourced",
-   "sourced": 1
+   "sourced": 16
   },
   "Source/D2Win/Src/D2WinMain.cpp": {
    "bytes": 396,
@@ -71675,7 +71668,7 @@
    "cname": null,
    "declared": true,
    "decorated": null,
-   "file": "Source/D2Win/Unknown_004F6F60.cpp",
+   "file": "Source/D2Gfx/SRC/Window.cpp",
    "form": "declared",
    "fwd": null,
    "head": "extern int gnViewMatrixAdjustDefault = ",

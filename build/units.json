@@ -31040,9 +31040,34 @@
      "name": "?CMNSUBTILE_DrawFloorTile@@YIXPAUD2TileLibraryEntryStrc@@HHPAUD2GfxLightExStrc@@@Z"
     },
     {
+     "va": "0x004F8DC0",
+     "length": 16,
+     "name": "_sub_004F8DC0_InitLookupTable"
+    },
+    {
+     "va": "0x004F8DD0",
+     "length": 1,
+     "name": "?sub_004F8DD0_Empty@@YAXXZ"
+    },
+    {
+     "va": "0x004F8DE0",
+     "length": 90,
+     "name": "?WINDOW_SetScreenBuffer@@YIXPAEHHH@Z"
+    },
+    {
      "va": "0x004F8E40",
      "length": 66,
      "name": "?CMNSUBTILE_SetPaletteTables@@YIXPAUD2PaletteTableStrc@@@Z"
+    },
+    {
+     "va": "0x004F8E90",
+     "length": 11,
+     "name": "?sub_004F8E90_SetDefaultPalettes@@YAXXZ"
+    },
+    {
+     "va": "0x004F8EA0",
+     "length": 104,
+     "name": "?WINDOW_LoadGammaSettings@@YAXXZ"
     },
     {
      "va": "0x006CADF0",
@@ -31088,37 +31113,6 @@
      "va": "0x0050BC90",
      "length": 145,
      "name": "?GLDEBUGFONT_DebugPrintf@@YIXHHPBDPAD@Z"
-    }
-   ]
-  },
-  {
-   "file": "Source/D2Win/Unknown_004F6F60.cpp",
-   "rank": 0,
-   "functions": [
-    {
-     "va": "0x004F8DC0",
-     "length": 16,
-     "name": "_sub_004F8DC0_InitLookupTable"
-    },
-    {
-     "va": "0x004F8DD0",
-     "length": 1,
-     "name": "?sub_004F8DD0_Empty@@YAXXZ"
-    },
-    {
-     "va": "0x004F8DE0",
-     "length": 90,
-     "name": "?WINDOW_SetScreenBuffer@@YIXPAEHHH@Z"
-    },
-    {
-     "va": "0x004F8E90",
-     "length": 11,
-     "name": "?sub_004F8E90_SetDefaultPalettes@@YAXXZ"
-    },
-    {
-     "va": "0x004F8EA0",
-     "length": 104,
-     "name": "?WINDOW_LoadGammaSettings@@YAXXZ"
     }
    ]
   },
