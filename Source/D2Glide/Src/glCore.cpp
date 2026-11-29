@@ -1201,7 +1201,7 @@ int __fastcall GLCORE_Init(D2GfxSettingsStrc* pSettings, D2TileDrawFunctionsStrc
     D2_ASSERT(!gbGlideInit, 0x2A6);
 
     gpGfxSettings = pSettings;
-    gpTileDrawFunctions_007C914C = pTileDrawFunctions;
+    gpTileDrawFunctions = pTileDrawFunctions;
     GLBLOCKS_InitBlockBuffers();
     GLPERSPECTIVE_AllocPerspectiveTable();
     GLVERTEX_AllocBlendTable();
