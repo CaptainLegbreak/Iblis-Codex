@@ -81,7 +81,7 @@ static inline D2LightOffsetsStrc* __stdcall WALL2_GetLightOffsets(D2TileLibraryE
 }
 
 // 0x004DF1C0
-void __fastcall sub_004DF1C0_UpdateFadingTileLights(D2ViewStrc* pCtx)
+void __fastcall WALL2_UpdateFadingTileLights(D2ViewStrc* pCtx)
 {
     int nCount = pCtx->tGrid.nSize * pCtx->tGrid.nSize;
     D2ViewCellStrc* pEntry = pCtx->tGrid.pCells;

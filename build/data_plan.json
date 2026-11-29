@@ -424,7 +424,7 @@
     "extern \"C\" void __cdecl SKILLDESC_CltDoSoundMissile(); // 0x004F0160",
     "extern \"C\" void __cdecl SKILLDESC_CltDoDirectionMissile(); // 0x004F01F0",
     "extern \"C\" void __cdecl SKILLSMON_RequestMissile(); // 0x004F0350",
-    "extern \"C\" void __cdecl sub_004F0650_CreateClientMissiles(); // 0x004F0650",
+    "extern \"C\" void __cdecl SKILLSEMON_CltMissileFan(); // 0x004F0650",
     "extern \"C\" void __cdecl SKILLSMON_StartTimedState(); // 0x004F0AB0",
     "extern \"C\" void __cdecl SKILLSMON_StoreTargetPos(); // 0x004F0C20",
     "extern \"C\" void __cdecl SKILLSMON_StoreTargetInfo(); // 0x004F0DD0",
@@ -792,7 +792,7 @@
     "extern \"C\" void __cdecl TEXT_RegisterPressMsgHandler(); // 0x004A6000",
     "extern \"C\" void __cdecl TEXT_WheelCaptureMsg(); // 0x004A6310",
     "extern \"C\" void __cdecl TEXT_ButtonCaptureMsg(); // 0x004A6350",
-    "extern \"C\" void __cdecl sub_004A63B0_WheelMsgHandler(); // 0x004A63B0"
+    "extern \"C\" void __cdecl TEXT_WheelMsgHandler(); // 0x004A63B0"
    ],
    "fn_types": {},
    "include": "gen/data/Source/D2Client/UI/text.inc",
@@ -3441,7 +3441,7 @@
     "extern \"C\" void __cdecl TEXT_KeyDownMsg(); // 0x004A18C0",
     "extern \"C\" void __cdecl TEXT_WheelCaptureMsg(); // 0x004A6310",
     "extern \"C\" void __cdecl TEXT_ButtonCaptureMsg(); // 0x004A6350",
-    "extern \"C\" void __cdecl sub_004A63B0_WheelMsgHandler(); // 0x004A63B0"
+    "extern \"C\" void __cdecl TEXT_WheelMsgHandler(); // 0x004A63B0"
    ],
    "fn_types": {},
    "include": "gen/data/Source/D2Client/Unknown_004A43E0.inc",
@@ -3479,7 +3479,7 @@
     "extern \"C\" void __cdecl TEXT_RegisterPressMsgHandler(); // 0x004A6000",
     "extern \"C\" void __cdecl TEXT_WheelCaptureMsg(); // 0x004A6310",
     "extern \"C\" void __cdecl TEXT_ButtonCaptureMsg(); // 0x004A6350",
-    "extern \"C\" void __cdecl sub_004A63B0_WheelMsgHandler(); // 0x004A63B0"
+    "extern \"C\" void __cdecl TEXT_WheelMsgHandler(); // 0x004A63B0"
    ],
    "fn_types": {},
    "include": "gen/data/Source/D2Client/Unknown_004A6460.inc",
@@ -48960,7 +48960,7 @@
      8,
      "0x004A63B0",
      "names.json",
-     "sub_004A63B0_WheelMsgHandler",
+     "TEXT_WheelMsgHandler",
      0,
      "func"
     ]
@@ -55235,7 +55235,7 @@
      196,
      "0x004F0650",
      "source",
-     "sub_004F0650_CreateClientMissiles",
+     "SKILLSEMON_CltMissileFan",
      0,
      "func"
     ],

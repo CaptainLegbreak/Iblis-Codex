@@ -749,7 +749,7 @@ struct D2FloorTileViewStrc
 
 
 
-float __cdecl sub_00473C80_GetPhaseLevel(); // 0x00473C80
+float __cdecl GFX_GetWeatherPhaseLevel(); // 0x00473C80
 
 D2DrlgTileDataStrc* __stdcall DUNGEON_GetFloorTilesFromRoom(D2ActiveRoomStrc* pRoom, int* pFloorCount); // 0x00619660
 
@@ -1075,7 +1075,7 @@ void __thiscall D2FloorTileViewStrc::UpdateView(void* pArgument)
     const unsigned int dwTick = GAME_GetTickCounter2();
     bTickFlag = 0;
     bMudFlag = 0;
-    nPhase = (int)(sub_00473C80_GetPhaseLevel() * 1000.0);
+    nPhase = (int)(GFX_GetWeatherPhaseLevel() * 1000.0);
 // build: symbol ?UI_GetPanelSlideMode@* 0x0045AE90
     const int nBorderType = UI_GetPanelSlideMode();
     nBorder = nBorderType;
@@ -1098,7 +1098,7 @@ void __thiscall D2FloorTileViewStrc::UpdateView(void* pArgument)
             bTickFlag = 1;
     }
 
-    if (sub_00473770_IsMudLevel() && dwTick > dwTickB + 0x19)
+    if (GFX_IsMudLevel() && dwTick > dwTickB + 0x19)
     {
         dwTickB = dwTick;
         bMudFlag = 1;

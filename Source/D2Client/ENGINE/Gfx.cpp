@@ -4638,7 +4638,7 @@ static inline void GFX_SetPhaseActive(int bValue)
 {
     gbPhaseActive = bValue;
     if (bValue)
-        sub_00473D00_SetPhase(2);
+        GFX_SetWeatherPhase(2);
 }
 
 // 0x00475B80

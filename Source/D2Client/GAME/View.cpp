@@ -494,11 +494,11 @@ void __fastcall VIEW_PrepareSceneLighting(D2ViewStrc* pView)
 
     if (pView->tGrid.dwFlags & gdwBitMasks[0])
     {
-        sub_004DF480_UpdateAllTileLights(pView);
+        WALL2_UpdateAllTileLights(pView);
     }
 // build: symbol ?WALL2_UpdateView@* 0x004DED10
     WALL2_UpdateView(pView);
-    sub_00473C00_DrawWeatherLayers();
+    GFX_DrawWeatherLayers();
     if (pView->tGrid.dwFlags & gdwBitMasks[3])
     {
         pView->sub_004DF510_DrawCellNodes();
