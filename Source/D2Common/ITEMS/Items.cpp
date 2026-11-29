@@ -3524,7 +3524,7 @@ static inline unsigned int GetQuality(D2UnitStrc* item) {
 }
 
 // 0x0062BCB0
-void __stdcall sub_0062BCB0_AddSockets(D2UnitStrc* item, int sockets) {
+void __stdcall ITEMS_AddSockets(D2UnitStrc* item, int sockets) {
     const int type = item ? item->dwUnitType : UNIT_INVALID;
     if (type != 4) return;
     int maximum = 6;
@@ -3589,7 +3589,7 @@ static inline void ITEMS_SetItemFlagInl(D2UnitStrc* pItem, unsigned int dwFlag, 
 }
 
 // 0x0062BE00
-void __stdcall ITEMS_AddSockets(D2UnitStrc* pItem, int nSockets)
+void __stdcall ITEMS_SetSockets(D2UnitStrc* pItem, int nSockets)
 {
     if (pItem && (!pItem ? 6 : pItem->dwUnitType) == 4)
     {
@@ -4960,7 +4960,7 @@ static int __stdcall ITEMS_DecodeItemBitstreamComplete(D2UnitStrc* pItem, D2BitB
     if (ITEMS_GetItemFlagsForceInl(pItem) & IFLAG_SOCKETED)
     {
         pItemStatCostTxtRecord = ITEMS_GetRecF3(194);
-        ITEMS_AddSockets(pItem, BITMANIP_ReadInl(pBuffer, (&pItemStatCostTxtRecord->nSaveBits)[b109]));
+        ITEMS_SetSockets(pItem, BITMANIP_ReadInl(pBuffer, (&pItemStatCostTxtRecord->nSaveBits)[b109]));
     }
 
     if (bCheckForHeader || ITEMS_GetItemFlagsForceInl(pItem) & IFLAG_IDENTIFIED)
