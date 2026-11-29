@@ -15,10 +15,8 @@ struct D2PartyRowStrc;
 struct D2WaypointMenuEntryStrc;
 
 
-extern D2PartyRowStrc* gpRosterUnits; // 0x007BF014
 extern int gnWaypointSelected; // 0x007BF06D
 
-D2BitBufferStrc* __cdecl MONSTER_GetQuestFlags(); // 0x004B32D0
 void __cdecl WARDENCLIENT_BuildWaypointList(); // 0x0049C7F0
 void __cdecl GAME_ResetMouseState(); // 0x0044DA40
 int __fastcall SOUNDINST_PlaySound(int nSoundId, D2UnitStrc* pUnit, int nArg2, int nArg3, int nArg4); // 0x004B9A00
@@ -199,14 +197,10 @@ static int sub_0049C510_GetWaypointRowAtPoint(int nX, int nY)
     return -1;
 }
 
-void __fastcall ARCHIVE_FreeClientCellFile(void* pCel); // 0x00478A00
-
 
 struct D2CelFileStrc;
 
 extern "C" int __cdecl sprintf(char* szDest, const char* szFormat, ...); // 0x006823FD
-
-D2CelFileStrc* __fastcall ARCHIVE_LoadClientCellFile(const char* szFile, int nType); // 0x004788B0
 
 
 void* gpWaypointBackgroundCel; // 0x007BF071

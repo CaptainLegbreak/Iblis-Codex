@@ -305,10 +305,6 @@ int __stdcall INVENTORY_PlaceItemAtFreePosition(D2InventoryStrc* pInventory, D2U
 
 int __stdcall INVENTORY_PlaceItemInFreeBeltSlot(D2InventoryStrc* pInventory, D2UnitStrc* pItem); // 0x0063C790
 
-
-int __fastcall ITEMMODE_CheckAndResolveBodySlotPair(D2UnitStrc*, D2UnitStrc*, D2UnitStrc**, D2UnitStrc**, int*); // 0x0055F2D0
-
-
 int __stdcall INVENTORY_PlaceItemInBodyLoc(D2InventoryStrc*, D2UnitStrc*, int); // 0x0063BDB0
 
 static int ITEMMODE_GetBookSkillId(D2UnitStrc* pItem); // 0x0055BFF0
@@ -3246,66 +3242,6 @@ static void __stdcall ITEMMODE_InitItemDropFromItem(int nId, D2GameStrc* pGame, 
 int __fastcall sub_0055E9A0_Return0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nItemGUID, int* pItemStatus){
     return 0;
 }
-
-int __fastcall ITEMMODE_CheckAndResolveBodySlotPair(D2UnitStrc* pUnit, D2UnitStrc* pItem, D2UnitStrc** ppPrimary, D2UnitStrc** ppOther, int* pBodyLoc)
-{
-    if (!pUnit || !pItem || GetUnitType(pItem) != 4) return 0;
-    D2UnitStrc* pPrimary = *ppPrimary;
-    if (pPrimary)
-    {
-        if (*ppOther) return 0;
-    }
-    else if (!*ppOther) return 1;
-    int nOpposite = ITEMMODE_GetOppositeBodyLoc(*pBodyLoc);
-    if (pPrimary)
-    {
-        *ppPrimary = *ppOther;
-        *ppOther = pPrimary;
-        *pBodyLoc = nOpposite;
-    }
-    switch (*pBodyLoc)
-    {
-    case 4: case 5: case 11: case 12:
-        if (ITEMS_GetAmmoType(pItem) > 0)
-        {
-            if (!*ppOther) return 1;
-            return ITEMSIsA(*ppOther, ITEMS_GetAmmoType(pItem)) != 0;
-        }
-        if (ITEMS_GetQuiverType(pItem))
-        {
-            if (!*ppOther) return 1;
-            if (ITEMS_GetAmmoType(*ppOther) <= 0) return 0;
-            return ITEMSIsA(pItem, ITEMS_GetAmmoType(*ppOther)) != 0;
-        }
-        if (ITEMS_GetAmmoType(*ppOther) > 0) return ITEMSIsA(pItem, ITEMS_GetAmmoType(*ppOther)) != 0;
-        if (ITEMS_GetQuiverType(*ppOther) > 0) return ITEMSIsA(pItem, ITEMS_GetQuiverType(*ppOther)) != 0;
-        if (ITEMS_CheckWeaponIfTwoHanded(pItem) && !ITEMS_Is1Or2Handed(pUnit, pItem)) return 0;
-        if (ITEMS_CheckWeaponIfTwoHanded(*ppOther) && !ITEMS_Is1Or2Handed(pUnit, *ppOther)) return 0;
-        {
-            int bItemWeapon = ITEMSIsA(pItem, 45);
-            int bOtherWeapon = ITEMSIsA(*ppOther, 45);
-            if (bItemWeapon)
-            {
-                if (bOtherWeapon)
-                {
-                    if (GetUnitType(pUnit) == 1) return 1;
-                    switch (pUnit->dwClassId)
-                    {
-                    case 4: return 1;
-                    case 6:
-                        if (ITEMSIsA(pItem, 67) && ITEMSIsA(*ppOther, 67)) return 1;
-                        return 0;
-                    default: return 0;
-                    }
-                }
-            }
-            else if (!bOtherWeapon) return 0;
-            return *ppPrimary == 0;
-        }
-    default: return *ppPrimary == 0;
-    }
-}
-
 // 0x0055E9B0
 int __fastcall ITEMMODE_PlaceCursorItemInBelt(D2GameStrc* ptGame, D2UnitStrc* hUnit, int nItemGUID, int nBeltSlot, int bFindFreeSlot, int* pItemStatus)
 {
@@ -5670,7 +5606,7 @@ int __fastcall ITEMMODE_RecoverCorpseItems(D2GameStrc* pGame, D2UnitStrc* pPlaye
                     D2UnitStrc* pOtherPlayerItem = ITEMMODE_GetOtherBodyLocItem(pPlayerInventory, i, pPlayerItem);
 
                     int bMoved = 0;
-                    if (!ITEMMODE_CheckAndResolveBodySlotPair(pPlayer, pCorpseItem, &pPlayerItem, &pOtherPlayerItem, &nBodyLoc))
+                    if (!ITEMMODE_ResolveBodySlotPair(pPlayer, pCorpseItem, &pPlayerItem, &pOtherPlayerItem, &nBodyLoc))
                     {
                         if (ITEMMODE_PlaceItemAtFreeInventoryPosition(pGame, 0, 0, ".\\ITEMS\\ItemMode.cpp", 0x176B, pPlayer, pCorpseItem))
                         {

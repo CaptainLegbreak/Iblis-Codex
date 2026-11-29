@@ -504,7 +504,7 @@ int __fastcall MAINMENUS_UpgradeCharacter(D2LaunchCharEntryStrc* pEntry, const c
 
 void __fastcall MAINMENUS_ShowExpansionMessage(const Unicode* pText, D2LaunchDoneFn pfnDone, int nArg); // 0x00435180
 
-int __stdcall sub_004370B0_ShowLoginScreen(int nArg); // 0x004370B0
+int __stdcall MAINMENUS_OnResetPasswordDone(int nArg); // 0x004370B0
 
 
 void __fastcall MAINMENUS_DeleteCharFiles(D2LaunchCharEntryStrc* pEntry, const char* szName); // 0x0043C750
@@ -2676,13 +2676,13 @@ int __stdcall CHARSEL_OnDownloadTick(SMSGHANDLER_PARAMS* pMsg); // 0x0043B850
 
 int __stdcall CHARSEL_OnLogonTick(SMSGHANDLER_PARAMS* pMsg); // 0x0043B890
 
-void __cdecl sub_0042F880_DestroyControls(); // 0x0042F880
+void __cdecl MAINMENUS_DestroyStatusScreen(); // 0x0042F880
 
 void __cdecl CHARSEL_CreateConnectScreen(); // 0x00436D50
 
 int __stdcall sub_00436E90_AlwaysOne(int nArg); // 0x00436E90
 
-int __cdecl sub_00436EA0_IsCancelled(); // 0x00436EA0
+int __cdecl MAINMENUS_IsConnectCancelled(); // 0x00436EA0
 
 int __stdcall CHARSEL_OnLogonTick(SMSGHANDLER_PARAMS* pMsg); // 0x0043B890
 
@@ -2697,9 +2697,9 @@ extern "C" __declspec(dllimport) int __stdcall TerminateProcess(void* hProcess, 
 
 void __cdecl MAINMENUS_ShowProgressScreen(); // 0x0042F890
 
-void __cdecl sub_0042FA20_ClearStopMainLoop(); // 0x0042FA20
+void __cdecl MAINMENUS_ClearStopMainLoop(); // 0x0042FA20
 
-int __stdcall sub_004374F0_UpdateStatusWait(int nArg); // 0x004374F0
+int __stdcall MAINMENUS_UpdateConnectStatus(int nArg); // 0x004374F0
 
 void __cdecl MAINMENUS_CreateStatusScreen(); // 0x00437550
 

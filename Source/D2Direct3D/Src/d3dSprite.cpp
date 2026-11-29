@@ -57,7 +57,7 @@ extern D2D3DObjStrc* gapSpriteTextures[3]; // 0x00970F1C
 
 extern D2D3DObjStrc* gapSpriteSurfaces[3]; // 0x00970F28
 
-extern D2D3DObjStrc* gpSpriteObject_00970F3C; // 0x00970F3C
+extern D2VertexBufferStrc* gpVertexBuffer; // 0x00970F3C
 
 int __stdcall D2CMPSpriteValidate(D2GfxDataStrc* pContext, int bAsync, int nFlags); // 0x006001F0
 
@@ -206,10 +206,10 @@ static int gnVertexBufferPos; // 0x00970F40
 // 0x006B5B10
 void __cdecl D3DSPRITE_ReleaseSprites()
 {
-    if (gpSpriteObject_00970F3C)
+    if (gpVertexBuffer)
     {
-        gpSpriteObject_00970F3C->lpVtbl->Release(gpSpriteObject_00970F3C);
-        gpSpriteObject_00970F3C = 0;
+        gpVertexBuffer->lpVtbl->Release(gpVertexBuffer);
+        gpVertexBuffer = 0;
     }
 
     if (gpSpriteBuffer)

@@ -1509,69 +1509,6 @@ int __fastcall D2GAME_NPC_BuyItemHandler(D2GameStrc* ptGame, D2UnitStrc* pPlayer
     D2GAME_SendPacket0x2A(UnitGetClient(pPlayer, ".\\UNIT\\SUNITNPC.CPP", 2380), 0x2A, 9, STATLIST_UnitGetStatValue(pPlayer, STAT_GOLD, 0), -1, 0);
     return 1;
 }
-
-D2UnitStrc* __fastcall sub_00577700_FindStack(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pItem, int* pFreeStackCount)
-{
-    *pFreeStackCount = 1;
-
-    D2InventoryStrc* pInventory = pUnit->pInventory;
-    if (!pInventory)
-    {
-        return 0;
-    }
-
-    if (!ITEMS_CheckIfStackable(pItem) || !ITEMS_GetAutoStack(pItem))
-    {
-        return 0;
-    }
-
-    D2UnitStrc* pStackItem = 0;
-    int nMaxStack = ITEMS_GetTotalMaxStack(pItem);
-    while (1)
-    {
-        pStackItem = INVENTORY_FindEquippedItemForStack(pInventory, pItem, pStackItem);
-        if (!pStackItem)
-        {
-            break;
-        }
-
-        if (ITEMS_AreStackablesEqual(pItem, pStackItem))
-        {
-            const int nQuantity = STATLIST_UnitGetStatValue(pStackItem, STAT_QUANTITY, 0);
-            nMaxStack = ITEMS_GetTotalMaxStack(pStackItem);
-            if (nQuantity < nMaxStack)
-            {
-                *pFreeStackCount = nMaxStack - nQuantity;
-                return pStackItem;
-            }
-        }
-    }
-
-    int nQuantity = 0;
-    while (1)
-    {
-        pStackItem = INVENTORY_FindBackPackItemForStack(pInventory, pItem, pStackItem);
-        if (!pStackItem)
-        {
-            break;
-        }
-
-        if (ITEMS_AreStackablesEqual(pItem, pStackItem))
-        {
-            nQuantity = STATLIST_UnitGetStatValue(pStackItem, STAT_QUANTITY, 0);
-            nMaxStack = ITEMS_GetTotalMaxStack(pStackItem);
-            if (nQuantity < nMaxStack)
-            {
-                *pFreeStackCount = nMaxStack - nQuantity;
-                return pStackItem;
-            }
-        }
-    }
-
-    *pFreeStackCount = nMaxStack;
-    return 0;
-}
-
 // 0x00577830
 int __fastcall SUNITNPC_BuyItem(D2GameStrc* ptGame,D2UnitStrc* pPlayer,D2UnitStrc* pNpc,int nItemGuid,int nItemMode,unsigned short nTransaction,int nQuotedCost,int bMultibuy)
 {
@@ -1631,7 +1568,7 @@ int __fastcall SUNITNPC_BuyItem(D2GameStrc* ptGame,D2UnitStrc* pPlayer,D2UnitStr
         nCost=ITEMS_GetTransactionCost(pPlayer,pItem,ptGame->nDifficulty,QUESTS_GetPlayerQuestRecord(ptGame,pPlayer),!pNpc ? -1:pNpc->dwClassId,0);
         STATLIST_SetUnitStat(pItem,STAT_QUANTITY,nOldQuantity,0);
         int nAffordable=(unsigned int)(nGold+nStashGold)/(unsigned int)nCost;
-        D2UnitStrc* pStack=sub_00577700_FindStack(ptGame,pPlayer,pItem,&nFree);
+        D2UnitStrc* pStack=SUNITNPC_FindStackForStorePurchase(ptGame,pPlayer,pItem,&nFree);
         int nCount=nFree<nAffordable ? nFree:nAffordable;
         if(pStack)
         {

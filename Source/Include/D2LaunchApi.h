@@ -15,7 +15,7 @@ void __cdecl MAINMENUS_ShowConnectingPopup(); // 0x0042F6E0
 void __cdecl MAINMENUS_ReturnToCharSelect(); // 0x0042FDD0
 int __stdcall MAINMENUS_FilterLoginChar(D2WinControlStrc* pControl, int nUnused, const char* pChar); // 0x0042FE70
 int __stdcall MAINMENUS_FilterRestrictedChar(D2WinControlStrc* pControl, int nUnused, const char* pChar); // 0x0042FEF0
-int __stdcall sub_0042FF00_FilterChar(D2WinControlStrc* pControl, int nUnused, const char* pChar); // 0x0042FF00
+int __stdcall MAINMENUS_FilterPasswordChar(D2WinControlStrc* pControl, int nUnused, const char* pChar); // 0x0042FF00
 void __cdecl MAINMENUS_CreateMultiplayerScreen(); // 0x004301A0
 char* __fastcall MAINMENUS_GetSlotName(int nIndex); // 0x00430B50
 int __cdecl MAINMENUS_HasSaveFiles(); // 0x00430BC0
@@ -29,7 +29,7 @@ void __cdecl MAINMENUS_UpdateEmailOk(); // 0x00436EB0
 int __stdcall MAINMENUS_OnEditChange(int nArg); // 0x00436F20
 void __cdecl MAINMENUS_CreateInfoScreen(); // 0x004370C0
 void __cdecl MAINMENUS_UpdatePasswordOk(); // 0x004371E0
-int __stdcall sub_004372A0_OnEnter(int nArg); // 0x004372A0
+int __stdcall MAINMENUS_OnChangePasswordEnter(int nArg); // 0x004372A0
 void __fastcall CHARSEL_PickClass(int nClass, int bExpansion); // 0x00439780
 void __cdecl CHARSEL_InitCharSelectScreen(); // 0x0043B080
 void __cdecl CHARSEL_SetCancelled(); // 0x0043B810

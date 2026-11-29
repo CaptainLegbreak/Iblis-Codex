@@ -830,24 +830,6 @@ static unsigned char PLRMSG_GetPotionLifePercent(D2UnitStrc* pUnit)
 	const int nClamped = nPercent > 100 ? 100 : nPercent;
 	return (unsigned char)nClamped;
 }
-
-static unsigned char sub_005485B0_GetPotionLifePercent(D2UnitStrc* pUnit)
-{
-    D2StatListStrc* pHealthPotStatList;
-    const int nHitpoints = STATLIST_UnitGetStatValue(pUnit, STAT_HITPOINTS, 0);
-    const int nShiftedMaxHp = STATLIST_GetMaxLifeFromUnit(pUnit) >> 8;
-    pHealthPotStatList = STATLIST_GetStatListFromUnitAndState(pUnit, STATE_HEALTHPOT);
-    if (pHealthPotStatList && nShiftedMaxHp)
-    {
-        D2GameStrc* pGame = SUNIT_GetGameFromUnit(pUnit);
-        const int nFrameDiff = STATLIST_GetListExpireFrame(pHealthPotStatList) - pGame->dwGameFrame;
-        const unsigned char nPotionLifePercent = 100 * ((nHitpoints + nFrameDiff * STATLIST_GetStatValue(pHealthPotStatList, STAT_HPREGEN, 0)) >> 8) / nShiftedMaxHp;
-        return nPotionLifePercent > 100 ? 100 : nPotionLifePercent;
-    }
-
-    return 0;
-}
-
 static inline D2CharStatsTxt* sub_00548640_GetCharStatsTxtRecord(int nClass)
 {
     if (nClass >= 0 && nClass < sgptDataTables->nCharStatsTxtRecordCount)
@@ -943,7 +925,7 @@ int __fastcall PLRMSG_SendPlayerStatUpdates(D2UnitStrc* pUnit, D2UnitStrc* pPlay
     const int nStamina = STATLIST_UnitGetStatValue(pUnit, STAT_STAMINA, 0) >> 8;
     const int nGold = STATLIST_UnitGetStatValue(pUnit, STAT_GOLD, 0);
     const int nExperience = STATLIST_UnitGetStatValue(pUnit, STAT_EXPERIENCE, 0);
-    const unsigned char nPotionLifePercent = sub_005485B0_GetPotionLifePercent(pUnit);
+    const unsigned char nPotionLifePercent = PLRMSG_GetPotionLifePercent(pUnit);
     const unsigned char nPotionManaPercent = PLRMSG_GetPotionManaPercent(pUnit);
 
     int bSent = 1;
