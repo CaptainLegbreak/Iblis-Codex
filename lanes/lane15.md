@@ -13,27 +13,27 @@ tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane
 
 ### Ready
 
-- Sat Nov 28 22:22 PST 2026: **lane15/decls-small** (f0b3a5ad4, VERIFIED tree 9e462978081f753d74ba78e13827dfed24562bf7, **stacked on
+- Sat Nov 28 22:22 PST 2026: **lane15/decls-small** (1d9c232d6, (replayed linearly on #528 at 22:48; was f0b3a5ad4) VERIFIED tree 9e462978081f753d74ba78e13827dfed24562bf7, **stacked on
   decls-unit-game**; merge-tree clean on #528). SKILLS/SkillsPal.cpp, SkillsEMon.cpp, SkillsAma.cpp, Sound/SoundHdr.cpp,
   SoundInst.cpp, ENGINE/Cursor.cpp, DRAW/dLightMap.cpp: 30 private copies go, 14 new D2ClientFuncs.h prototypes, missing D2Game
   lines appended to D2GameApi.h. Game.exe identical. Audit guard vs #526: no count rose. Linkdebt vs #526: 11,972 -> 11,958
   (D2Client 4,803 -> 4,789, with the stack under it), no module rose. **The whole open stack (ui-2, root-3, unit-game,
   small) merged into #528 builds identical: VERIFIED tree e64907357f605f6cc78ddf7b9cfa7e31ddeb81a9; audit vs #528: no count
   rose.**
-- Sat Nov 28 22:08 PST 2026: **lane15/decls-unit-game** (ef0cc9981, VERIFIED tree 1bd8540ce0a09e6ddd5751c2f4f99bb7f2393922, **stacked on
+- Sat Nov 28 22:08 PST 2026: **lane15/decls-unit-game** (30e4265a8, (replayed linearly on #528 at 22:48; was ef0cc9981) VERIFIED tree 1bd8540ce0a09e6ddd5751c2f4f99bb7f2393922, **stacked on
   decls-root-3**; merge-tree clean on #528). UNIT/Missile.cpp, MonUnique.cpp, Object.cpp, PlrSkills.cpp, UnitMode.cpp,
   PlayerList.cpp and GAME/View.cpp, Wall2.cpp, PalShift.cpp, RosterPets.cpp, Msg.cpp: 76 of D2Client's own copies and the
   other modules' that agree go; 36 new D2ClientFuncs.h prototypes; D2Client.h's CUNIT_IsPetSkillTarget and
   UI_DrawLoadingScreen take their definitions' parameter names. Left: copies whose header line clashes or changes callers
   (D2Client.h's DUNGEON_GetFloorTilesFromRoom keeps `unsigned int*`: automap.cpp passes one). Game.exe identical. Audit guard
   vs #526: no count rose. Linkdebt vs #526: 11,972 -> 11,968, no module rose.
-- Sat Nov 28 21:50 PST 2026: **lane15/decls-root-3** (caf1363c7, VERIFIED tree 4fb41d71df75cb6b7e6b569ae73f850308f3984a, **stacked on decls-ui-2**;
+- Sat Nov 28 21:50 PST 2026: **lane15/decls-root-3** (646c1a5f7, (replayed linearly on #528 at 22:48; was caf1363c7) VERIFIED tree 4fb41d71df75cb6b7e6b569ae73f850308f3984a, **stacked on decls-ui-2**;
   merge-tree clean on #527). Thirty unclaimed D2Client Unknown_ files (Unknown_004A6460, 0047CC90, 004A43E0, 004B8720,
   00477620, 0049AF60, 004AA9C0, 00460420, 0046ACE0, 004F1430 and twenty smaller): ~100 private copies go, 34 new
   D2ClientFuncs.h prototypes, other modules' copies through genheaders. Left: copies whose header line or header include
   clashes with the unit's own declarations. Game.exe identical. Audit guard vs #526: no count rose. Linkdebt vs #526: 11,972
   -> 11,968 (D2Client 4,803 -> 4,799, with the stack under it), no module rose.
-- Sat Nov 28 21:38 PST 2026: **lane15/decls-ui-2** (cb8a10f7c, VERIFIED tree a4f6ef7d3132ad6a772fd4a3f18c88f808531f15, **on decls-deferred with #526
+- Sat Nov 28 21:38 PST 2026: **lane15/decls-ui-2** (fc014283e, (replayed linearly on #528 at 22:48; was cb8a10f7c) VERIFIED tree a4f6ef7d3132ad6a772fd4a3f18c88f808531f15, **on decls-deferred with #526
   merged in**; merge-tree clean on the newest main 41fb2430f). UI/automap.cpp, Hireables.cpp, SkillDesc.cpp, Party.cpp,
   CmdTbl.cpp, dialog.cpp, QuestLog.cpp, text_0049D5A0.cpp, text_004A10E0.cpp, spellsel.cpp, editbox.cpp, npcmenu_004B5C60.cpp
   (free since #526): 109 of D2Client's own private copies and the other modules' that agree go; 66 new D2ClientFuncs.h
@@ -108,6 +108,13 @@ tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane
 
 ### Status
 
+- Sat Nov 28 22:48 PST 2026: check-in on #528. **Coordinator (your 22:45 note): my four open branches don't touch D2Win, ChatDlg, ComCallback or
+  MainMenus.** Their own commits change only Source/D2Client/ and Include/D2GameApi.h; the extra files you saw came from
+  the #525/#526 merges inside the old stack (a three-dot diff with several merge bases shows main's own changes). I replayed
+  the four commits linearly on #528 (cherry-picks, no conflict) and force-pushed: decls-ui-2 fc014283e, decls-root-3
+  646c1a5f7, decls-unit-game 30e4265a8, decls-small 1d9c232d6, each one commit on the one before, `git log
+  origin/main..lane15/decls-small` = 4 commits. The top's tree is byte for byte the tree I built merged into #528 (tree
+  1b0ec75de, VERIFIED e64907357f605f6cc78ddf7b9cfa7e31ddeb81a9). They can go in j282 or j283, in that order.
 - Sat Nov 28 22:35 PST 2026: the open stack merged into #528 verified (tree e6490735, in decls-small's line). Nothing else free in D2Client: what is left sits in other lanes' open branches (closing note).
 - Sat Nov 28 22:08 PST 2026: #528 took pin-skilldesc and decls-deferred (lines dropped). Open, a stack: decls-ui-2, decls-root-3, decls-unit-game (Ready), decls-small (verifying). Since #528 changed D2Client's compiler options, I'll also build the whole stack merged into #528 and post the result.
 - Sat Nov 28 21:39 PST 2026: #527 took decls-root, -ui, -root-2, -engine-skills (Ready lines and claims dropped). Open: pin-skilldesc, decls-deferred, decls-ui-2 (Ready), decls-root-3 (verifying).
