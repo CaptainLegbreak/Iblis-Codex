@@ -1681,18 +1681,9 @@
    "lang": "cpp",
    "state": "included"
   },
-  "Source/D2Game/Unknown_0056B180.cpp": {
-   "bytes": 108,
-   "definitions": 1,
-   "externs": [],
-   "fn_types": {},
-   "include": "gen/data/Source/D2Game/Unknown_0056B180.inc",
-   "lang": "cpp",
-   "state": "included"
-  },
   "Source/D2Game/SKILLS/Skills.cpp": {
-   "bytes": 1568,
-   "definitions": 11,
+   "bytes": 1676,
+   "definitions": 12,
    "externs": [
     "int __fastcall SKILLS_SrvSt05_Jab(D2GameStrc*, D2UnitStrc*, int, int); // 0x005DA8F0",
     "int __fastcall SKILLS_SrvSt06_PowerStrike_ChargedStrike(D2GameStrc*, D2UnitStrc*, int, int); // 0x005DA940",
@@ -87510,7 +87501,7 @@
    "cname": "gData_006E1208",
    "declared": true,
    "decorated": "?gnPlrSave2ErrorRemap@@3QBHB",
-   "file": "Source/D2Game/Unknown_0056B180.cpp",
+   "file": "Source/D2Game/SKILLS/Skills.cpp",
    "form": "bytes",
    "fwd": "extern \"C\" const struct d2data_006E1208_t gData_006E1208; // 0x006E1208",
    "head": "extern \"C\" const struct d2data_006E1208_t gData_006E1208 = ",
