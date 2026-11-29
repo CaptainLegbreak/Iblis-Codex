@@ -313,7 +313,7 @@ extern int gnVideoState; // 0x00970E44
 
 extern int gnModeFlag; // 0x00970E8C
 
-extern int gnFlags; // 0x0096F3A8
+extern unsigned long gdwRenderFlags; // 0x0096F3A8
 
 
 
@@ -321,7 +321,7 @@ extern unsigned long gnWidth; // 0x007C9138
 
 extern unsigned long gnHeight; // 0x007C913C
 
-extern void* ghWindow; // 0x007C9140
+extern void* ghRenderWindow; // 0x007C9140
 
 extern int gbRenderPaused; // 0x007C9144
 
@@ -341,7 +341,7 @@ extern Device* gpDevice; // 0x00970E78
 
 extern View* gpView; // 0x00970E7C
 
-extern unsigned char gGammaRamp[]; // 0x0096FCB8
+extern char gabGammaRamp[1536]; // 0x0096FCB8
 
 extern const Guid gGammaGuid; // 0x006FF7C8
 
@@ -476,7 +476,7 @@ extern "C" const char gszD3DCoreFile[]; // 0x006FC120
 
 extern int gnD3DArg1_007C9148; // 0x007C9148
 
-extern unsigned int gnDeviceFlags_0096F3A8; // 0x0096F3A8
+extern unsigned long gdwRenderFlags; // 0x0096F3A8
 
 extern D2GuidStrc gDeviceGuid_0096F3AC; // 0x0096F3AC
 
@@ -513,7 +513,7 @@ struct D2ComObject006B5550Strc
 
 extern int gbD3DInitialized; // 0x00970E48
 
-extern int gn_007C9140; // 0x007C9140
+extern void* ghRenderWindow; // 0x007C9140
 
 extern D2ComObject006B5550Strc* gpObject_00970E60; // 0x00970E60
 
@@ -583,7 +583,7 @@ extern char gabGammaRamp[1536]; // 0x0096FCB8
 
 typedef long (__stdcall* D2DDSetGammaRampFn)(D2ComObjectStrc* pThis, unsigned long dwFlags, void* pRamp);
 
-extern unsigned int gnCapabilities_0096F3A8;                                                                // 0x0096F3A8
+extern unsigned long gdwRenderFlags; // 0x0096F3A8
 
 
 
@@ -743,7 +743,7 @@ struct D2GammaControlVTableStrc
 struct D2GammaControlStrc { D2GammaControlVTableStrc* pVTable; };
 
 
-extern unsigned int gnCapabilities_0096F3A8; // 0x0096F3A8
+extern unsigned long gdwRenderFlags; // 0x0096F3A8
 
 extern int gnGammaScale; // 0x0074C020
 
@@ -1180,7 +1180,7 @@ void __fastcall D3DCORE_SetGlobalScale(int nValue)
 // 0x006B1C20
 unsigned int __cdecl D3DCORE_GetMaskedFlags()
 {
-    return gnDeviceFlags_0096F3A8 & gdwBitMasks[4];
+    return gdwRenderFlags & gdwBitMasks[4];
 }
 
 // 0x006B1C30
@@ -1458,11 +1458,11 @@ int __cdecl D3DCORE_InitCutsceneMode()
     gnRenderHeight = 480;
 
     unsigned int nBpp = 16;
-    if (gdwBitMasks[7] & gnCapabilities_0096F3A8)
+    if (gdwBitMasks[7] & gdwRenderFlags)
     {
         nBpp = 32;
     }
-    else if (gdwBitMasks[8] & gnCapabilities_0096F3A8)
+    else if (gdwBitMasks[8] & gdwRenderFlags)
     {
         nBpp = 24;
     }
@@ -1524,7 +1524,7 @@ struct D2GammaRampStrc
 void __fastcall D3DCORE_SetGamma(int nGamma)
 {
     D2GammaRampStrc ramp;
-    if (gnCapabilities_0096F3A8 & gdwBitMasks[4])
+    if (gdwRenderFlags & gdwBitMasks[4])
     {
         EXCEL_BuildGammaTable(nGamma, (unsigned short*)ramp.red, gnGammaScale, 2, 256, 65535);
         memcpy(ramp.green, ramp.red, sizeof(ramp.red));
@@ -2126,7 +2126,7 @@ static int D3DCORE_InitFullscreen(void* window,int mode)
     if(gbVideoUp) { FOG_DisplayHalt("",sub_00408090(),0x50F); exit(-1); }
     long error;
     const char* msg;
-    ghWindow=window;
+    ghRenderWindow=window;
     if(mode==0) { gnWidth=640; gnHeight=480; } else { gnWidth=800; gnHeight=600; }
     switch(mode) { case 0: case 2: gnModeFlag=1; break; default: gnModeFlag=0; break; }
     DD_CHECK(gpDraw->SetCooperativeLevel(window,0x411),"SetCooperativeLevel failed!");
@@ -2142,10 +2142,10 @@ static int D3DCORE_InitFullscreen(void* window,int mode)
     Caps caps;
     memset(&caps,0,sizeof(caps)); caps.flags=4;
     DD_CHECK(gpPrimary->GetAttachedSurface(&caps,&gpBack),gAttachedError);
-    if(gnFlags & gdwBitMasks[4])
+    if(gdwRenderFlags & gdwBitMasks[4])
     {
         DD_CHECK(gpPrimary->QueryInterface(&gGammaGuid,&gpGamma),gGammaInterfaceError);
-        DD_CHECK(gpGamma->GetGammaRamp(0,gGammaRamp),gGammaError);
+        DD_CHECK(gpGamma->GetGammaRamp(0,gabGammaRamp),gGammaError);
     }
     D3D_CHECK(gpD3D->CreateDevice(&gDeviceGuid,gpBack,&gpDevice,0),gDeviceError);
     D3D_CHECK(gpD3D->CreateViewport(&gpView,0),gCreateViewError);
@@ -2165,7 +2165,7 @@ static int D3DCORE_InitFullscreen(void* window,int mode)
     memset(&caps,0,sizeof(caps)); caps.flags=0x10005000;
     error=gpDraw->GetAvailableMemory(&caps,&gnLocalTotal,&gnLocalFree);
     if(error) D3DCORE_LogDDrawError(gLocalError,error);
-    if(gnFlags & gdwBitMasks[1])
+    if(gdwRenderFlags & gdwBitMasks[1])
     {
         memset(&caps,0,sizeof(caps)); caps.flags=0x20005000;
         error=gpDraw->GetAvailableMemory(&caps,&gnAgpTotal,&gnAgpFree);
@@ -2190,7 +2190,7 @@ static int D3DCORE_InitFullscreen(void* window,int mode)
 D3DFail:
     D3DCORE_ShowD3DError(msg,error);
 Fail:
-    D3DCORE_ReleaseResources(); ghWindow=0; return 0;
+    D3DCORE_ReleaseResources(); ghRenderWindow=0; return 0;
 }
 
 // 0x006B5520
@@ -2214,7 +2214,7 @@ int __cdecl D3DCORE_Close()
     {
         D3DSMACK_SmackFree();
         D3DCORE_ReleaseResources();
-        gn_007C9140 = 0;
+        ghRenderWindow = 0;
         RELEASE(gpObject_00970E64);
         RELEASE(gpObject_00970E60);
         if (gpRenderCriticalSection)
@@ -2253,7 +2253,7 @@ void __fastcall D3DCORE_PauseSurface(void* window, int mode, int paused)
     if (paused) {
         gbRenderPaused = 1;
         D3DCORE_ReleaseResources();
-        gn_007C9140 = 0;
+        ghRenderWindow = 0;
     }
     else {
         gbRenderPaused = 0;
@@ -2318,7 +2318,7 @@ int __fastcall D3DCORE_ChangeRes(void* window,int mode)
         return 1;
 
     D3DCORE_ReleaseResources();
-    ghWindow = 0;
+    ghRenderWindow = 0;
     if (!D3DCORE_InitFullscreen(window, mode))
         return 0;
 
@@ -2377,7 +2377,7 @@ int __fastcall D3DCORE_Init(int nArg1, int nArg2)
     gpTileDrawFunctions = nArg2;
 
     int hResult;
-    if (gnDeviceFlags_0096F3A8 & gdwBitMasks[0])
+    if (gdwRenderFlags & gdwBitMasks[0])
     {
         hResult = sub_006B1350_DirectDrawCreate(0, &pDirectDraw, 0);
     }
@@ -2665,7 +2665,7 @@ struct D2TileLibraryEntryStrc;
 struct D2ComObjectStrc;
 struct BufferPool;
 struct BufferPool { unsigned int count; char unknown[24]; };
-extern unsigned int gRenderFlags; // 0x0096F3A8
+extern unsigned long gdwRenderFlags; // 0x0096F3A8
 int gnFloorTextureWidth; // 0x0096F4DC
 int gnFloorTextureHeight; // 0x009702B8
 extern int gnDeviceTextureFlag; // 0x00970E4C
@@ -2702,7 +2702,7 @@ void __cdecl D3DCORE_InitBufferPools()
  unsigned int memory;
  gnBytesPerPixel=2;
  gnDeviceTextureFlag=0;
- if((gRenderFlags&gdwBitMasks[1]) && gnLocalFree<0xD00000) {
+ if((gdwRenderFlags&gdwBitMasks[1]) && gnLocalFree<0xD00000) {
   gnDeviceTextureFlag=1;
   if(gnAgpFree>=0x2000000)gnAgpFree=0x2000000;
   memory=gnLocalFree;
@@ -2714,7 +2714,7 @@ void __cdecl D3DCORE_InitBufferPools()
  char* current = 0;char* start;unsigned int remaining;
  if(gnModeFlag) {
   unsigned int width,height;
-  if(gRenderFlags&gdwBitMasks[6]){width=160;height=80;}else{width=256;height=128;}
+  if(gdwRenderFlags&gdwBitMasks[6]){width=160;height=80;}else{width=256;height=128;}
   gnFloorTextureHeight=height;gnFloorTextureWidth=width;
   unsigned int tileSize=2*width*height;
   unsigned int primary=memory/2<0x600000?memory/2:0x600000;

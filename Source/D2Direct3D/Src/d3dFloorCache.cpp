@@ -115,7 +115,7 @@ D2ComPtr006BB640Strc* gpMemoryTexture; // 0x00989BFC
 
 D2ComPtr006BB640Strc* gpMemoryTexture32; // 0x00989C04
 
-extern D2CacheListStrc gBlockCache_0096FC80; // 0x0096FC80
+extern D2CacheListStrc gtSubtileCache; // 0x0096FC80
 
 D2CacheListStrc gTileCache_0096FC9C; // 0x0096FC9C
 
@@ -675,7 +675,7 @@ void __fastcall D3DFLOORCACHE_InvalidateTileCaches(D2TileLibraryEntryStrc* pTile
     {
         if (pTile->pBlocks[i].nCacheIndex > 0)
         {
-            D3DSUBTILECACHE_SubtileCacheRelease(&gBlockCache_0096FC80, (short)(pTile->pBlocks[i].nCacheIndex - 1));
+            D3DSUBTILECACHE_SubtileCacheRelease(&gtSubtileCache, (short)(pTile->pBlocks[i].nCacheIndex - 1));
         }
     }
 }
