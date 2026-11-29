@@ -31,6 +31,11 @@ void __cdecl PROFCORE_CloseLog()
     LOGGING_CloseLog();
 }
 
+// 0x00611610
+void __stdcall sub_00611610(int nUnused1)
+{
+}
+
 // 0x00611620
 void __fastcall PROFCORE_CallProfHook(int nA, char* pBuffer, int nC)
 {
@@ -38,6 +43,11 @@ void __fastcall PROFCORE_CallProfHook(int nA, char* pBuffer, int nC)
     *pBuffer = 0;
     if (pfnHook)
         pfnHook(nA, pBuffer, nC);
+}
+
+// 0x00611640
+void __stdcall sub_00611640(int nUnused1)
+{
 }
 
 // 0x00611650
