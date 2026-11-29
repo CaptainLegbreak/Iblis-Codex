@@ -16407,9 +16407,29 @@
      "length": 89
     },
     {
+     "va": "0x0046DB90",
+     "length": 83,
+     "name": "?GFX_HashName@@YAIPBD@Z"
+    },
+    {
+     "va": "0x0046DBF0",
+     "length": 69,
+     "name": "?GFX_GetBaseName@@YIXPBDPAD@Z"
+    },
+    {
+     "va": "0x0046DC40",
+     "length": 121,
+     "name": "?GFX_FindHashedEntry@@YGPAUD2HashedFileEntryStrc@@PAUD2HashedFileStrc@@PBD@Z"
+    },
+    {
      "va": "0x0046DCC0",
      "length": 303,
      "name": "?GFX_LoadHashedEntry@@YGPAUD2HashedFileEntryStrc@@PAUD2HashedFileStrc@@PBD@Z"
+    },
+    {
+     "va": "0x0046DDF0",
+     "length": 252,
+     "name": "?GFX_LoadHashedFile@@YGXPAUD2HashedFileStrc@@PBD@Z"
     },
     {
      "va": "0x0046DEF0",
@@ -16449,6 +16469,35 @@
      "va": "0x0046E570",
      "length": 42,
      "name": "?GFX_GetNodeValue@@YIHPAUD2UnitStrc@@H@Z"
+    },
+    {
+     "va": "0x0046E610",
+     "length": 122,
+     "name": "?GFX_RemoveGfxNode@@YAHPAUD2UnitStrc@@PAUD2HashedFileEntryStrc@@@Z"
+    },
+    {
+     "va": "0x0046E690",
+     "length": 162,
+     "name": "?GFX_FindGfxNode@@YGHHPAPAUD2GfxListNodeStrc@@PAHPAUD2UnitStrc@@H@Z"
+    },
+    {
+     "va": "0x0046E740",
+     "length": 388
+    },
+    {
+     "va": "0x0046E8D0",
+     "length": 173,
+     "name": "?GFX_LoadMonsterGfx@@YAHPAUD2UnitStrc@@H@Z"
+    },
+    {
+     "va": "0x0046E980",
+     "length": 195,
+     "name": "?GFX_LoadObjectGfx@@YAHPAUD2UnitStrc@@H@Z"
+    },
+    {
+     "va": "0x0046EA50",
+     "length": 44,
+     "name": "?GFX_LoadGfxNodeSetByte@@YAHPAUD2UnitStrc@@H@Z"
     },
     {
      "va": "0x0046EA80",
@@ -16571,6 +16620,11 @@
      "name": "?GFX_ClearGfxBytes@@YIXPAUD2UnitStrc@@H@Z"
     },
     {
+     "va": "0x0046F310",
+     "length": 69,
+     "name": "?GFX_LoadGlobalHashedFile@@YIXE@Z"
+    },
+    {
      "va": "0x0046F360",
      "length": 1,
      "name": "?sub_0046F360_Empty@@YAXXZ"
@@ -16589,6 +16643,19 @@
      "va": "0x0046F440",
      "length": 69,
      "name": "?GFX_FreeActHashedFile@@YAXXZ"
+    },
+    {
+     "va": "0x0046F490",
+     "length": 433
+    },
+    {
+     "va": "0x0046F650",
+     "length": 529,
+     "name": "?GFX_LoadMonsterCof@@YGXPAUD2MonStatsTxt@@HHPAUD2MonCofInfoStrc@@@Z"
+    },
+    {
+     "va": "0x0046F870",
+     "length": 211
     },
     {
      "va": "0x0046F950",
@@ -16611,8 +16678,40 @@
      "name": "?GFX_GetMonGfxCache@@YIPAUD2MonGfxCacheStrc@@H@Z"
     },
     {
+     "va": "0x0046F9E0",
+     "length": 155,
+     "name": "?GFX_LoadMonsterModeGfx@@YAXPAUD2UnitStrc@@H@Z"
+    },
+    {
+     "va": "0x0046FA80",
+     "length": 218,
+     "name": "?GFX_LoadUnitGfxNode@@YIPAXPAUD2UnitStrc@@HH@Z"
+    },
+    {
+     "va": "0x0046FB60",
+     "length": 575
+    },
+    {
+     "va": "0x0046FDA0",
+     "length": 257
+    },
+    {
+     "va": "0x0046FEB0",
+     "length": 156,
+     "name": "?GFX_PreloadMonsterModes@@YGXHPAUD2UnitStrc@@@Z"
+    },
+    {
+     "va": "0x0046FF50",
+     "length": 228,
+     "name": "?GFX_PreloadPlayerMode@@YGXHPAUD2UnitStrc@@H@Z"
+    },
+    {
      "va": "0x00470040",
      "length": 43
+    },
+    {
+     "va": "0x00470070",
+     "length": 386
     },
     {
      "va": "0x00470200",
@@ -16625,9 +16724,19 @@
      "name": "?GFX_FreeHashedFiles@@YAXXZ"
     },
     {
+     "va": "0x00470350",
+     "length": 54,
+     "name": "?GFX_PreloadTick@@YIXH@Z"
+    },
+    {
      "va": "0x00470390",
      "length": 628,
      "name": "?GFX_AddUnitOverlay@@YIXPAUD2UnitStrc@@HHHHHHH@Z"
+    },
+    {
+     "va": "0x00470610",
+     "length": 193,
+     "name": "?GFX_RefreshUnitGfx@@YIXPAUD2UnitStrc@@H@Z"
     },
     {
      "va": "0x004706E0",
@@ -16638,6 +16747,19 @@
      "va": "0x00470860",
      "length": 315,
      "name": "?GFX_HitTestUnitGfx@@YIHPAUD2UnitStrc@@HHHH@Z"
+    },
+    {
+     "va": "0x004709A0",
+     "length": 357
+    },
+    {
+     "va": "0x00470B10",
+     "length": 87,
+     "name": "?GFX_PreloadForce@@YAXXZ"
+    },
+    {
+     "va": "0x00470B70",
+     "length": 192
     },
     {
      "va": "0x00470C30",
@@ -18899,140 +19021,6 @@
      "va": "0x004F34D0",
      "length": 86,
      "name": "GFXUTIL_CltDoMissileC"
-    }
-   ]
-  },
-  {
-   "file": "Source/D2Client/ENGINE/Gfx_0046DB90.cpp",
-   "rank": 0,
-   "functions": [
-    {
-     "va": "0x0046DB90",
-     "length": 83,
-     "name": "?GFX_HashName@@YAIPBD@Z"
-    },
-    {
-     "va": "0x0046DBF0",
-     "length": 69,
-     "name": "?GFX_GetBaseName@@YIXPADPBD@Z"
-    },
-    {
-     "va": "0x0046DC40",
-     "length": 121,
-     "name": "?GFX_FindHashedEntry@@YGPAUD2HashedFileEntryStrc@@PAUD2HashedFileStrc@@PBD@Z"
-    },
-    {
-     "va": "0x0046DDF0",
-     "length": 252,
-     "name": "?GFX_LoadHashedFile@@YGXPAUD2HashedFileStrc@@PBD@Z"
-    },
-    {
-     "va": "0x0046E610",
-     "length": 122,
-     "name": "?GFX_RemoveGfxNode@@YAHPAUD2UnitStrc@@PAUD2HashedFileEntryStrc@@@Z"
-    },
-    {
-     "va": "0x0046E690",
-     "length": 162,
-     "name": "?GFX_FindGfxNode@@YGHHPAPAUD2GfxListNodeStrc@@PAHPAUD2UnitStrc@@H@Z"
-    },
-    {
-     "va": "0x0046E740",
-     "length": 388
-    },
-    {
-     "va": "0x0046E8D0",
-     "length": 173,
-     "name": "?GFX_LoadMonsterGfx@@YAHPAUD2UnitStrc@@H@Z"
-    },
-    {
-     "va": "0x0046E980",
-     "length": 195,
-     "name": "?GFX_LoadObjectGfx@@YAHPAUD2UnitStrc@@H@Z"
-    },
-    {
-     "va": "0x0046EA50",
-     "length": 44,
-     "name": "?GFX_LoadGfxNodeSetByte@@YAHPAUD2UnitStrc@@H@Z"
-    },
-    {
-     "va": "0x0046F310",
-     "length": 69,
-     "name": "?GFX_LoadGlobalHashedFile@@YIXE@Z"
-    },
-    {
-     "va": "0x0046F490",
-     "length": 433
-    },
-    {
-     "va": "0x0046F650",
-     "length": 529,
-     "name": "?GFX_LoadMonsterCof@@YGXPAUD2MonStatsTxt@@HHPAUD2MonCofInfoStrc@@@Z"
-    },
-    {
-     "va": "0x0046F9E0",
-     "length": 155,
-     "name": "?GFX_LoadMonsterModeGfx@@YAXPAUD2UnitStrc@@H@Z"
-    },
-    {
-     "va": "0x0046FA80",
-     "length": 218,
-     "name": "?GFX_LoadUnitGfxNode@@YIPAXPAUD2UnitStrc@@HH@Z"
-    },
-    {
-     "va": "0x0046FB60",
-     "length": 575
-    },
-    {
-     "va": "0x0046FDA0",
-     "length": 257
-    },
-    {
-     "va": "0x0046FEB0",
-     "length": 156,
-     "name": "?GFX_PreloadMonsterModes@@YGXHPAUD2UnitStrc@@@Z"
-    },
-    {
-     "va": "0x0046FF50",
-     "length": 228,
-     "name": "?GFX_PreloadPlayerMode@@YGXHPAUD2UnitStrc@@H@Z"
-    },
-    {
-     "va": "0x00470070",
-     "length": 386
-    },
-    {
-     "va": "0x00470350",
-     "length": 54,
-     "name": "?GFX_PreloadTick@@YIXH@Z"
-    },
-    {
-     "va": "0x00470610",
-     "length": 193,
-     "name": "?GFX_RefreshUnitGfx@@YIXPAUD2UnitStrc@@H@Z"
-    },
-    {
-     "va": "0x00470B10",
-     "length": 87,
-     "name": "?GFX_PreloadForce@@YAXXZ"
-    },
-    {
-     "va": "0x00470B70",
-     "length": 192
-    }
-   ]
-  },
-  {
-   "file": "Source/D2Client/ENGINE/Gfx_0046F870.cpp",
-   "rank": 1,
-   "functions": [
-    {
-     "va": "0x0046F870",
-     "length": 211
-    },
-    {
-     "va": "0x004709A0",
-     "length": 357
     }
    ]
   },
