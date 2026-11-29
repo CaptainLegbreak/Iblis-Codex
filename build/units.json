@@ -18894,7 +18894,7 @@
     {
      "va": "0x004DBE20",
      "length": 122,
-     "name": "?GFXUTIL_GetOverlayFrameCount@@YIHPAUD2UnitStrc@@PAUD2OverlaySourceStrc@@@Z"
+     "name": "?GFXUTIL_GetOverlayFrameCount@@YIHPAUD2UnitStrc@@PAUD2UnitOverlayStrc@@@Z"
     },
     {
      "va": "0x004DBEA0",
