@@ -8,8 +8,6 @@ extern int gdwGlobal_0072F830;                                                  
 
 int gbSoundEnumDone;                                                                               // 0x00881780
 
-extern int gbCheckEmu10k1;                                                                         // 0x00881788
-
 int gbCheckCrlds3d;                                                                                // 0x0088178C
 
 // 0x00513A20
@@ -32,16 +30,6 @@ int __stdcall D2SOUND_EnumCallback(void* pGuid, const char* szDescription, const
     return 1;
 }
 
-extern D2DirectSoundStrc* gpDirectSound; // 0x00881768
-
-extern int gb3DSound; // 0x0088176C
-
-extern int gbEaxEnabled; // 0x00881770
-
-extern int gnEaxVersion; // 0x00881774
-
-extern int gbEaxRoomOff; // 0x00881778
-
 // 0x00513AE0
 int __cdecl D2SOUND_IsExpansion()
 {
@@ -49,8 +37,6 @@ int __cdecl D2SOUND_IsExpansion()
 }
 
 extern D2KsPropertySetStrc* gpPropertySet_008816D8; // 0x008816D8
-extern D2DSound3DBufferStrc* gp3DBuffer; // 0x00881740
-extern D2DSoundBufferStrc* gpEaxBuffer; // 0x00881744
 
 // 0x00513AF0
 void __cdecl D2SOUND_ReleaseSoundObjects()

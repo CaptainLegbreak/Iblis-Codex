@@ -25,10 +25,6 @@ struct D2SoundStrc;
 
 D2SoundStrc* gpSoundChannel;                                                                       // 0x00881794
 
-extern int gnMasterVolume;                                                                              // 0x008817B0
-
-extern int gnPositionalBias;                                                                              // 0x008817B8
-
 D2SoundStrc* gapWaveSlots[8]; // 0x008817DC
 
 int gbWaveSlotsInit; // 0x008817FC
@@ -51,25 +47,15 @@ struct D2WaveStrc;
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
 
-D2DirectSoundStrc* __cdecl D2SOUND_GetDirectSound(); // 0x00513B50
 
 
 
-
-
-int __fastcall D2SOUNDSMP_GetSoundPlayingFlag(D2SoundStrc* pSound); // 0x00515710
 
 
 
 extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(D2CriticalSectionStrc* pLock); // 0x006CC210
 
-extern D2DSoundBufferStrc* gpSoundObject; // 0x00881748
-
 extern D2CriticalSectionStrc gtSoundLock; // 0x0088174C
-
-extern D2DirectSoundStrc* gpDirectSound; // 0x00881768
-
-extern int gbSoundLockInit; // 0x0088177C
 
 D2CriticalSectionStrc gtWaveLock; // 0x008817C4
 
@@ -93,12 +79,6 @@ void* __fastcall D2SOUNDSMP_ReadWaveHeader(const void* pFile, unsigned int* pnSi
 extern D2SoundWaveStrc* gpSoundWaveList_00881800; // 0x00881800
 
 extern "C" int __cdecl strcmp(const char* szLeft, const char* szRight);
-
-int __fastcall D2SOUNDSMP_SetSoundData(D2SoundStrc* pSound, const void* pFile, unsigned int nSize); // 0x005155D0
-
-int __fastcall D2SOUNDSMP_PlaySound(D2SoundStrc* pSound); // 0x005156A0
-
-extern D2WaveStrc* gpWaveList; // 0x00881800
 
 int gnChannelValue; // 0x00881798
 
