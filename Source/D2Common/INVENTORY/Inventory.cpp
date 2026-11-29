@@ -303,15 +303,6 @@ D2UnitStrc* __stdcall INVENTORY_GetFirstItem(D2InventoryStrc* pInventory);
 
 
 
-struct D2BeltsTxtLayout
-{
-    unsigned char nIndex;
-    unsigned char pad0x01[3];
-    unsigned char nBoxes;
-    unsigned char pad0x05[3];
-    D2InvRectStrc beltBoxes[16];
-};
-
 void* __fastcall FOG_ReallocPool(D2PoolSystemStrc* pMemPool, void* pMemory, int nSize, const char* szFile, int nLine, int n0); // 0x0040B4B0
 
 #define BODYLOC_LAST (13 - 1)
@@ -2331,8 +2322,8 @@ BOOL __stdcall INVENTORY_GetFreeBeltSlot(D2InventoryStrc* pInventory, D2UnitStrc
         nBeltType = UNITS_GetBeltType(pBelt);
     }
 
-    D2BeltsTxtLayout tBeltsTxtRecord;
-    DATATBLS_GetBeltsTxtRecord(nBeltType, 0, (D2BeltsTxt*)&tBeltsTxtRecord);
+    D2BeltsTxt tBeltsTxtRecord;
+    DATATBLS_GetBeltsTxtRecord(nBeltType, 0, &tBeltsTxtRecord);
 
     D2InventoryGridStrc* pInventoryGrid = INVENTORY_GetGrid(pInventory, INVGRID_BELT, &gBeltInventoryGridInfo);
     if (pInventoryGrid)
