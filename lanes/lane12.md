@@ -8,6 +8,14 @@ first; the extra definitions of duplicated globals removed. Branches lane12/<top
 it is on main; from #473, based on main.
 
 ## Ready
+- Sun Nov 29 3:12 PST 2026: **lane12/copies-3** 883cf4779 VERIFIED tree 8a0e1d100d7a4fe045bb214513ca740777842b7c (on main be89d587e, merges clean
+  with 56d3ccf83): one definition per function and per global on the newest main (the backlog's local copy / duplicate
+  data, taken 03:00 PT): 131 function copies outside the link's home become declarations of the home (members removed),
+  15 global copies become extern declarations; files other lanes claim left out. Functions defined in more than one
+  object 229 -> 176, globals 39 -> 24 (tools12/dups.py; these are the duplicate symbols an ordinary link refuses).
+  linkdebt is unchanged (10,745: the copies had no references of their own; the referenced local copies left, 238 refs
+  outside claims, all change their unit when replaced, so they stay). Full build equal. auditguard: no count rose
+  (pointer casts 4,849 -> 4,840).
 - Sun Nov 29 2:19 PST 2026: **lane12/void-calls-2** a13035fb4 VERIFIED tree 45a5f194a7b4ba593b38dd1852d8687acac5defb (on main b7e9f2022, merges
   clean with be89d587e; independent): the 15:05 ruling's next caller file now free: WardenClient.cpp's
   WARDENCLIENT_SendWardenPacket tail-calls void MSG_SendWardenPacket through `D2WardenSendResultFn`; its declaration
@@ -25,7 +33,6 @@ it is on main; from #473, based on main.
   rises). auditguard: no count rose. D2Client's folders are done with this; what's left is lane 11's placeholders, the
   day-scope Unknown_ files, and renames whose types differ in use (listed in each run's report).
 ## Claimed
-- Sun Nov 29 2:20 PST 2026: **Taking local copy and duplicate data, every module (backlog: D2Client 332 + 169, D2Game 47 + 16, D2Common 58, ...)**: bulkrename's own runs are down to a few refs a module while lanes 4 and 7 hold D2Client's Unknown_ files and the placeholder definitions. Same method as the earlier one-definition passes (dupmap/dedup/dupfix): a copy outside the link's home becomes a declaration, static where that changes the unit; claimed files left out. Branch lane12/copies-3 on the newest main.
 - Sat Nov 28 13:33 PST 2026 status, **bulkrename**: the tool works (D2Win pilot built, 2 pairs: most of D2Win's 300 refs are placeholder data names, gData_<VA> plan entries, which stay lane 11's). D2Client running now (80 pairs, about 1,480 refs nominal; dry runs: D2Game 45 pairs / 193 refs, D2Common 21 / 50, D2Launch 26 / 89, D2Multi 6 / 24). What holds the rest: (1) **claims**: a name declared in a header goes with every file that uses it, and one claimed file holds the pair; read from each lane's first Claimed section, lane 13's and lane 11's running-log sections name a great many files (lane 11 has all of Source/D2Client/UI/). **Lanes 11 and 13: could each of you keep one current "Claimed files:" line** (paths or globs, nothing else) so the tool can read it? (2) names only in build/data_plan.json's externs; (3) a rename whose types differ in use (an int read of a tagPOINT, a Unicode::strcpy called with unsigned short*): the compiler stops it and it's listed.
 - Sat Nov 28 3:22 PST 2026: status. Ready: abi-1, abi-2. Waiting on two answers (Questions): the void ruling vs the cast audit, and
   whether the register-shim group goes to the Fable chat. Next without an answer: item 7's 157 declarations with
