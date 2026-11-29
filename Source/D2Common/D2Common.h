@@ -34,26 +34,17 @@ D2LvlMazeTxt* __fastcall DATATBLS_GetLvlMazeTxtRecordFromLevelId(int nLevelId); 
 D2LvlTypesTxt* __stdcall DATATBLS_GetLevelTypesTxtRecord(int nLevelType); // 0x0061EAA0
 D2LvlWarpTxt* __fastcall DATATBLS_GetLvlWarpTxtRecordFromLevelIdAndDirection(int nLevelId, char szDirection); // 0x0061F310
 D2SetsTxt* __fastcall DATATBLS_GetSetsTxtRecord(int nSetId); // 0x00483410
-D2SkillStrc* __fastcall SKILLS_GetSkill(D2UnitStrc* pUnit, int nSkillId, int nOwnerGUID); // 0x006439B0
-D2TxtLinkStrc* __stdcall FOG_AllocLinker(const char* szFile, int nLine); // 0x006BD040
-D2TxtLinkStrc* __stdcall FOG_AllocLinker(const char* szFile, int nLine); // 0x006BD040
 D2TxtLinkStrc* __stdcall FOG_AllocLinker(const char* szFile, int nLine); // 0x006BD040
 char* __stdcall SStrDup(const char* szString); // 0x00414310
 extern "C" SkillRecord* __fastcall sub_0045C4B0_GetSkillRecord(int); // 0x0045C4B0
-extern "C" Unit* __stdcall sub_00622830_GetWeapon(Unit*); // 0x00622830
-extern "C" Unit* __stdcall sub_00623990_GetWeaponSlot(Unit*, int); // 0x00623990
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(D2CriticalSectionStrc* pLock); // 0x006CC218
 extern "C" __declspec(dllimport) void __stdcall GetLocalTime(D2SystemTimeStrc* pSystemTime); // 0x006CC1D4
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(D2CriticalSectionStrc* pLock); // 0x006CC214
 extern "C" char* __cdecl fgets(char* szBuffer, int nCount, _iobuf* pFile); // 0x00688271
-extern "C" const char gszDrlgPresetSourceFile; // 0x006EE7C4
-extern "C" const char gszDrlgPresetSourceFile_006EE7C4[]; // 0x006EE7C4
-extern "C" const char gszDrlgRoomTileSourceFile; // 0x006EF540
 extern "C" const char gszExcelDirectory[]; // 0x006D8ED4
 extern "C" const char gszInventorySourceFile[]; // 0x006EA918
 extern "C" const char gszMonsterTblsSourceFile[]; // 0x006EBE70
 extern "C" const char gszNewline[]; // 0x006FFCB0
-extern "C" const char gszOutRoomSourceFile; // 0x006F1F68
 extern "C" const char gszPathFormat[]; // 0x006D4124
 extern "C" const char gszTxtField_Expansion[]; // 0x006DCF44
 extern "C" const char gszTxtField_code[]; // 0x006DCCE0
@@ -68,28 +59,12 @@ extern "C" int __cdecl _stricmp(const char* szString1, const char* szString2); /
 extern "C" int __cdecl atoi(const char* szString); // 0x00681EBB
 extern "C" int __cdecl fflush(_iobuf* pFile); // 0x00688927
 int __fastcall DATATBLS_ApplyRatio(int nValue, int nMultiplier, int nDivisor); // 0x00483360
-extern "C" unsigned char gVar_006CE268; // 0x006CE268
-extern "C" unsigned char gdwBitMask6; // 0x006CE280
 extern "C" unsigned char gdwBitMask7; // 0x006CE284
 extern "C" unsigned int __cdecl fwrite(const void* pBuffer, unsigned int nSize, unsigned int nCount, _iobuf* pFile); // 0x00684449
 extern "C" unsigned int __cdecl strcspn(const char* szString, const char* szSet); // 0x00688990
 extern "C" void __cdecl _chkstk(); // 0x006831B0
 extern "C" void __cdecl qsort(void* pBase, unsigned int nCount, unsigned int nSize, int (__cdecl* pfCompare)(const void*, const void*)); // 0x00685B50
-extern "C" void __stdcall sub_00622E90_EndWeapon(Unit*, int); // 0x00622E90
-extern "C" void __stdcall sub_00623C80_BeginWeapon(Unit*, int); // 0x00623C80
 extern D2DataTablesStrc* sgptDataTable; // 0x00744304
-extern D2TxtLinkStrc* gpSoundsLinker; // 0x0096BDC8
-extern D2TxtLinkStrc* gTxtLink_0096C7CC; // 0x0096C7CC
-extern D2TxtLinkStrc* gTxtLink_0096C800; // 0x0096C800
-extern D2TxtLinkStrc* gpItemStatCostLinker; // 0x0096C800
-extern D2TxtLinkStrc* gpItemTypesLinker; // 0x0096C824
-extern D2TxtLinkStrc* gpMonModeLinker; // 0x0096BC5C
-extern D2TxtLinkStrc* gpMonStatsLinker; // 0x0096C6AC
-extern D2TxtLinkStrc* gpMonTableLinker_96C7AC; // 0x0096C7AC
-extern D2TxtLinkStrc* gpPettypeLinker; // 0x0096C81C
-extern D2TxtLinkStrc* gpSetItemsLinker; // 0x0096C844
-extern D2TxtLinkStrc* gpTreasureClassExLinker; // 0x0096C5E8
-extern D2TxtLinkStrc* gpUniqueItemsLinker; // 0x0096C850
 extern const int gnIdaStarNeighborSequences[8][8]; // 0x006F17D8
 extern const int gnIdaStarNeighborRandOffsets[32]; // 0x006F18D8
 extern const int gaCollisionPatternsFromSize[4]; // 0x006EB3DC
@@ -115,7 +90,6 @@ extern const int gaBorderIndices[]; // 0x006F0FD0
 extern const int gaBorderIndicesByDelta[]; // 0x006F1088
 extern const int gaBorderLevelPrestIds[][4]; // 0x006F0630
 extern const int gnDirectionDiffTable[]; // 0x006EB548
-extern int gnHirelingTxtRecordCount; // 0x0096BDD4
 extern const int gnItemSetStatesBySetIndex[5]; // 0x006E90B8
 extern int gnObjectsTxtRecordCount; // 0x0096D474
 extern int gnShrinesTxtRecordCount; // 0x0096D46C
@@ -125,11 +99,7 @@ extern unsigned int gdwBitMasks_006CE268[]; // 0x006CE268
 extern void (__fastcall* gRoomExSetStatus[4])(D2DrlgRoomStrc*); // 0x00744384
 extern void (__fastcall* gRoomExUnsetStatus[4])(D2DrlgRoomStrc*); // 0x00744394
 extern void __fastcall DRLGOUTDOORS_SpawnOutdoorLevelPresetEx(D2DrlgLevelStrc* pLevel, int nX, int nY, int nPreset, int nFile, int nFlag); // 0x006743C0
-extern void* gpCharstatsTxt; // 0x0096C7F4
-extern void* gpPettypeTxt; // 0x0096C818
-extern void* gpSetItemsTxt; // 0x0096C848
 extern void* gpSkillsCalcFunctions[]; // 0x00745774
-extern void* gpUniqueItemsTxt; // 0x0096C854
 float __stdcall FOG_10083_Cos_LUT(int nAngle); // 0x0040B330
 float __stdcall FOG_10084_Sin_LUT(int nAngle); // 0x0040B350
 int __cdecl FOG_IsExpansion(); // 0x00408F20
@@ -154,17 +124,14 @@ int __stdcall TileGetStyle(D2TileLibraryEntryStrc* pTile); // 0x00604B90
 int __stdcall TileGetSequence(D2TileLibraryEntryStrc* pTile); // 0x00604C50
 int __stdcall ITEMSIsA(D2UnitStrc* pItem, int nItemType); // 0x00629BB0
 int __stdcall ITEMS_CanBeEquipped(D2UnitStrc* pItem); // 0x0062A4E0
-int __stdcall sub_0062C0B0_GetItemTypeClass(D2UnitStrc* pItem); // 0x0062C0B0
 int __stdcall SKILLS_TestLine(int nX1, int nY1, int nX2, int nY2, D2ActiveRoomStrc* pRoom, int nMask); // 0x00645910
 int __stdcall DRLGROOMTILE_FindTilePresetUnitIndex(int nLevelId, unsigned int nPackedTileInformation, int bIsRightWallWithDoor); // 0x0066D960
 int* __fastcall DATATBLS_GetPortalLevels(int* pnPortalLevels); // 0x0061DDF0
 unsigned char* __stdcall D2CMPPalShiftGetTransform(int nSet, int nIndex); // 0x00600C20
-unsigned int __stdcall D2CMP_10079_GetTileFlags(D2TileLibraryEntryStrc* pTile); // 0x00604BC0
 unsigned int __stdcall SStrHash(const char* szString, unsigned int nFlags, unsigned int nSeed); // 0x00413CE0
 unsigned int __stdcall SStrLen(const char* szString); // 0x00413750
 unsigned int __stdcall BITMANIP_Read(D2BitBufferStrc* pBuffer, int nBits); // 0x00411020
 unsigned int __stdcall SStrPack(char* dest, const char* source, unsigned int limit); // 0x00413800
-void __cdecl sub_0063D710_InitCodes(); // 0x0063D710
 void __fastcall DRLGACTIVATE_RoomExPropagateSetStatus(D2PoolSystemStrc* pMemPool, D2DrlgRoomStrc* pDrlgRoom, unsigned char nStatus); // 0x0061B390
 void __fastcall DRLGGRID_FillGrid(D2DrlgGridStrc* pGrid, int nWidth, int nHeight, int* pCellPos, int* pCellFlags); // 0x0067CBF0
 void __fastcall DRLGOUTDESR_InitAct2OutdoorLevel(D2DrlgLevelStrc* pLevel); // 0x0067F980
@@ -465,7 +432,6 @@ char* __fastcall DRLGPRESET_GetPickedLevelPrestFilePathFromRoomEx(D2DrlgRoomStrc
 int __fastcall DRLGPRESET_GetSizeX(int nLvlPrestId); // 0x00666FD0
 int __fastcall DRLGPRESET_GetSizeY(int nLvlPrestId); // 0x00666FE0
 void __fastcall DRLGPRESET_InitPresetRoomGrids(D2DrlgRoomStrc* pDrlgRoom); // 0x006667D0
-void __fastcall DRLGPRESET_LoadDrlgFile(D2DrlgFileStrc** ppDrlgFile, void* hArchive, const char* szFile); // 0x00665F40
 void __fastcall DRLGPRESET_UpdatePops(D2DrlgRoomStrc* pDrlgRoom, int nX, int nY, int bOtherRoom); // 0x006671E0
 void __fastcall DRLGROOMTILE_AllocTileData(D2DrlgRoomStrc* pDrlgRoom); // 0x0066EEE0
 void __fastcall DRLGROOMTILE_AllocTileGrid(D2DrlgRoomStrc* pDrlgRoom); // 0x0066EEA0
@@ -476,7 +442,6 @@ void __fastcall DRLGROOMTILE_InitRoomGrids(D2DrlgRoomStrc* pDrlgRoom); // 0x0066
 void __fastcall DRLGROOMTILE_LoadDT1FilesForRoom(D2DrlgRoomStrc* pDrlgRoom); // 0x0066F240
 void __fastcall DRLGROOMTILE_LoadInitRoomTiles(D2DrlgRoomStrc* pDrlgRoom, D2DrlgGridStrc* pGrid, D2DrlgGridStrc* pTileTypeGrid, int bCheckCoordinatesValidity, int bKillEdgeX, int bKillEdgeY); // 0x0066EC10
 void __fastcall DRLGROOM_AddRoomExToLevel(D2DrlgLevelStrc* pLevel, D2DrlgRoomStrc* pDrlgRoom); // 0x0066B970
-void __fastcall DRLGROOM_AllocDrlgOrthsForRooms(D2DrlgRoomStrc* pDrlgRoom1, D2DrlgRoomStrc* pDrlgRoom2, int nDirection); // 0x0066B5E0
 D2DrlgRoomStrc* __fastcall DRLGROOM_AllocRoomEx(D2DrlgLevelStrc* pLevel, int nType); // 0x0066B3E0
 int __fastcall DRLGROOM_GetNumberOfNearRooms(D2DrlgRoomStrc* pDrlgRoom); // 0x0066BCF0
 int __fastcall DRLGROOM_GetWarpDestinationLevel(D2DrlgRoomStrc* pDrlgRoom, int nSourceLevel); // 0x0066BAC0
@@ -487,7 +452,6 @@ int __fastcall DRLGWARP_GetWarpDestinationFromArray(D2DrlgLevelStrc* pLevel, uns
 int __stdcall DRLG_GetDistanceToXY(D2UnitStrc* pUnit, int nX, int nY); // 0x006417F0
 void __fastcall DRLG_GetMinAndMaxCoordinatesFromLevel(D2DrlgLevelStrc* pLevel, int* pTileMinX, int* pTileMinY, int* pTileMaxX, int* pTileMaxY); // 0x00642520
 D2DrlgRoomStrc* __fastcall DRLG_GetRoomExFromLevelAndCoordinates(D2DrlgLevelStrc* pLevel, int nX, int nY); // 0x00642630
-void __stdcall DRLG_InitLevel(D2DrlgLevelStrc* pLevel); // 0x006424A0
 int __fastcall DRLG_IsTownLevel(int nLevelId); // 0x006426A0
 void __stdcall DUNGEON_FreeDrlgDelete(D2ActiveRoomStrc* ptRoom); // 0x0061A2C0
 void __stdcall DUNGEON_GameTileToClientCoords(int* pX, int* pY); // 0x00643310
@@ -503,9 +467,7 @@ D2UnitStrc* __stdcall INVENTORY_UnitIsItem(D2UnitStrc* pItem); // 0x0063DFD0
 void __stdcall ITEMMODS_ApplyEthereality(D2UnitStrc* hItem); // 0x0065E4D0
 int __stdcall ITEMMODS_GetByTimeAdjustment(int nAmount, int nPeriodOfDay, int nBaseTime, int* pItemModPeriodOfDay, int* pItemModMin, int* pItemModMax); // 0x0065CA30
 void __fastcall ITEMMODS_UpdateFullSetBoni(D2UnitStrc* pUnit, D2UnitStrc* pItem, int nState); // 0x00660120
-int __stdcall ITEMSIsA(D2UnitStrc* pItem, int nItemType); // 0x00629BB0
 void __stdcall ITEMS_SetSockets(D2UnitStrc* pItem, int nSockets); // 0x0062BE00
-int __stdcall ITEMS_CanBeEquipped(D2UnitStrc* pItem); // 0x0062A4E0
 unsigned int __stdcall ITEMS_CheckIfStackable(D2UnitStrc* pItem); // 0x006289F0
 int __stdcall ITEMS_CheckIfThrowable(D2UnitStrc* pItem); // 0x0062BA80
 int __stdcall ITEMS_CheckItemTypeIdByItemId(int nItemId, int nItemType); // 0x00629A90
