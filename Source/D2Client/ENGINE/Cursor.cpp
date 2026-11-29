@@ -61,7 +61,7 @@ static unsigned short gwGlobal_007A6AE4; // 0x007A6AE4
 
 #define NUM_CURSOR_MSG_HANDLERS 3
 
-void __fastcall AUTOMAP_UnregisterHandlerTable(void* hWnd, D2MsgHandlerEntryStrc* pTable, int nCount); // 0x00451E10
+void __fastcall AUTOMAP_UnregisterHandlerTable(void* hWnd, D2MsgHandlerEntryStrc* pTable, unsigned int nCount); // 0x00451E10
 
 struct D2CelFileStrc;
 
