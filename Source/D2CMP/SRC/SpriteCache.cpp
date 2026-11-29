@@ -1873,7 +1873,7 @@ D2TileLibraryHashStrc* __fastcall TileProjectBuildFindTable(D2TileLibraryHeaderS
     return pHash;
 }
 
-void __fastcall CelRemapRlePixels(D2GfxCellStrc*, const unsigned char*); // 0x00606B00
+void __fastcall CelRemapRlePixels(D2CelStrc*, const unsigned char*); // 0x00606B00
 
 extern "C" const CELFILECELLOPFN gData_006E3698[226] = { // 0x006E3698
     (CELFILECELLOPFN)&CelRemapRlePixels, 0, 0, 0,
