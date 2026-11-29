@@ -593,7 +593,7 @@ extern void* gpHint_007BF202; // 0x007BF202
 
 extern void* gpHint_007BF24B; // 0x007BF24B
 
-void __fastcall SELECT_SetSelectionRect(void* pRect); // 0x00467430
+void __fastcall SELECT_SetSelectionRect(D2RectStrc* pRect); // 0x00467430
 
 struct D2MessageListStrc;
 

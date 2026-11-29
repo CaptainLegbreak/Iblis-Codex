@@ -763,7 +763,7 @@ static int TEXT_GetKeyConfigEntryState(int nIndex, int nFlag);
 
 extern D2TextCallback gpfnTextCallback; // 0x007BF258
 
-void __fastcall SELECT_SetSelectionRect(void* pRect); // 0x00467430
+void __fastcall SELECT_SetSelectionRect(D2RectStrc* pRect); // 0x00467430
 
 void __fastcall NPCMENU_CancelNpcAndFlag(void* pHint); // 0x004B3D10
 
