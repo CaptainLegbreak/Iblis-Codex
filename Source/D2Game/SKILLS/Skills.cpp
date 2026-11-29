@@ -3463,22 +3463,18 @@ void __fastcall SKILLS_ApplyAreaEffect(D2GameStrc* pGame, D2EffectStrc* pEffect)
     }
 }
 
-struct D2Unk0056DCC0Strc;
-
-void __fastcall SKILLS_ApplyAreaEffect(D2GameStrc* pGame, D2Unk0056DCC0Strc* pRecord); // 0x0056DCC0
-
 // 0x0056DDE0
-void __fastcall SKILLS_ApplyAreaEffectAtCoordinates(D2GameStrc* pGame, int nArg2, int nArg3, int nArg4, int nArg5, int nArg6, int nArg7, void* pArg8)
+void __fastcall SKILLS_ApplyAreaEffectAtCoordinates(D2GameStrc* pGame, unsigned int nFlags, int nX, int nY, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel, void* pfAreaEffect)
 {
-    D2Unk0056DCC0Strc record = {};
-    record.nUnk0x00 = nArg2;
-    record.f_C = nArg3;
-    record.f_10 = nArg4;
-    record.nUnk0x04 = nArg5;
-    record.nUnk0x08 = nArg6;
-    record.nUnk0x18 = nArg7;
-    record.pUnk0x20 = pArg8;
-    SKILLS_ApplyAreaEffect(pGame, &record);
+    D2EffectStrc tEffect = {};
+    tEffect.nFlags = nFlags;
+    tEffect.nX = nX;
+    tEffect.nY = nY;
+    tEffect.pUnit = pUnit;
+    tEffect.nSkillId = nSkillId;
+    tEffect.nSkillLevel = nSkillLevel;
+    tEffect.pfAreaEffect = pfAreaEffect;
+    SKILLS_ApplyAreaEffect(pGame, &tEffect);
 }
 
 // 0x0056DFA0

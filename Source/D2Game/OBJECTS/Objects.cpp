@@ -221,7 +221,7 @@ struct D2UnkPairStrc;
 
 struct D2PackedWordStrc;
 
-struct D2Unk0056DCC0Strc;
+struct D2EffectStrc;
 
 typedef void (__fastcall* D2ObjInitFn)(D2ObjInitFnStrc* pOp);
 
@@ -266,7 +266,7 @@ void __fastcall D2GAME_PACKETS_SendPacketSize06(D2ClientStrc* pClient, unsigned 
 void __fastcall SCMD_Send0x75_PartyRosterUpdate(D2UnitStrc* pUnit, int nArg); // 0x0053DA90
 
 
-void __fastcall SKILLS_ApplyAreaEffect(D2GameStrc* pGame, D2Unk0056DCC0Strc* pRecord); // 0x0056DCC0
+void __fastcall SKILLS_ApplyAreaEffect(D2GameStrc* pGame, D2EffectStrc* pEffect); // 0x0056DCC0
 
 
 
