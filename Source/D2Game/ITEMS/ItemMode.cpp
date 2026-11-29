@@ -261,7 +261,7 @@ void __stdcall UNITROOM_RemoveUnitFromRoom(D2UnitStrc* pUnit); // 0x0064C370
 static int ITEMMODE_PickupStackable(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pItem);
 
 
-void __stdcall D2Common_10525(D2UnitStrc*, D2UnitStrc*); // 0x006276C0
+void __stdcall STATLIST_UpdateOpStatsFromUnit(D2UnitStrc*, D2UnitStrc*); // 0x006276C0
 
 unsigned char __stdcall ITEMS_GetSockets(D2UnitStrc*); // 0x006299B0
 
@@ -4146,7 +4146,7 @@ int __fastcall D2GAME_ITEMSOCKET_PlaceItem(D2GameStrc* pGame, D2UnitStrc* pUnit,
     pFiller->dwFlags &= ~2u;
     if (bResetCursorItem && pUnit) INVENTORY_SetCursorItem(pUnit->pInventory, 0);
     sITEMSAddStatsList(pGame, pFiller, pItem, 0);
-    D2Common_10525(pFiller, pItem);
+    STATLIST_UpdateOpStatsFromUnit(pFiller, pItem);
     UNITS_ChangeAnimMode(pFiller, 6);
     const D2RunesTxt* pRunesTxt = ITEMS_GetRunesTxtRecordFromItem(pItem);
     if (pRunesTxt && ((pRunesTxt->nServer && pGame->dwGameType) || !pRunesTxt->nServer))

@@ -216,7 +216,7 @@ extern "C" char* __cdecl strcpy(char* szDst, const char* szSrc);
 
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(char* szOut, const char* szFormat, ...); // 0x006CC468
 
-int __stdcall SStrCmpI(const char* szString1, const char* szString2, int nMaxChars); // 0x00413590
+int __stdcall SStrCmpI(const char* szString1, const char* szString2, unsigned int nMaxChars); // 0x00413590
 
 
 // build: symbol _gszFmtDcc4 0x006E3618
@@ -1983,7 +1983,7 @@ D2TileLibraryHashStrc* __fastcall TileProjectBuildFindTable(D2CmpTileLibraryStrc
     return pHash;
 }
 
-extern "C" void __cdecl CelRemapRlePixels(); // 0x00606B00
+void __fastcall CelRemapRlePixels(D2GfxCellStrc*, const unsigned char*); // 0x00606B00
 
 extern "C" const CELFILECELLOPFN gData_006E3698[226] = { // 0x006E3698
     (CELFILECELLOPFN)&CelRemapRlePixels, 0, 0, 0,

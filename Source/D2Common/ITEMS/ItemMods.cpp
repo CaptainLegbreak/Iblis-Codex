@@ -526,7 +526,7 @@ void __stdcall D2Common_10844_ITEMMODS_First(int nDataBits, int* pLayer, int* pV
 }
 
 // 0x0065C7D0
-void __stdcall D2Common_10846(int nDataBits, int* pSkillId, int* pSkillLevel, int* pCharges, int* pMaxCharges)
+void __stdcall ITEMMODS_DecodeChargedSkill(int nDataBits, int* pSkillId, int* pSkillLevel, int* pCharges, int* pMaxCharges)
 {
     *pSkillId = nDataBits & 511;
     *pSkillLevel = (nDataBits >> 9) & 31;
@@ -687,13 +687,13 @@ int __stdcall ITEMMODS_GetByTimeAdjustment(int nAmount, int nPeriodOfDay, int nB
 }
 
 // 0x0065CB00
-int __stdcall D2Common_10849(int nSkillId, int nSkillLevel)
+int __stdcall ITEMMODS_EncodeSkillAndLevel(int nSkillId, int nSkillLevel)
 {
     return nSkillId + (nSkillLevel << 9);
 }
 
 // 0x0065CB10
-void __stdcall D2Common_10845(int nDataBits, int* pSkillId, int* pSkillLevel, int* pChance)
+void __stdcall ITEMMODS_DecodeChanceSkill(int nDataBits, int* pSkillId, int* pSkillLevel, int* pChance)
 {
     *pSkillId = nDataBits & 511;
     *pSkillLevel = (nDataBits >> 9) & 31;
@@ -701,13 +701,13 @@ void __stdcall D2Common_10845(int nDataBits, int* pSkillId, int* pSkillLevel, in
 }
 
 // 0x0065CB40
-int __stdcall D2Common_10850(int nSkillId, int nSkillLevel, int nChance)
+int __stdcall ITEMMODS_EncodeChanceSkill(int nSkillId, int nSkillLevel, int nChance)
 {
     return nSkillId + ((nSkillLevel + 32 * nChance) << 9);
 }
 
 // 0x0065CB60
-void __stdcall D2Common_10848(int nDataBits, int* pClass, int* pTab, int* pLevel)
+void __stdcall ITEMMODS_DecodeSkillTab(int nDataBits, int* pClass, int* pTab, int* pLevel)
 {
     IM_ASSERT(pClass && pTab && pLevel, 426);
 
@@ -718,7 +718,7 @@ void __stdcall D2Common_10848(int nDataBits, int* pClass, int* pTab, int* pLevel
 }
 
 // 0x0065CBD0
-int __stdcall D2Common_10851(int a1, int a2, int a3)
+int __stdcall ITEMMODS_EncodeSkillTab(int a1, int a2, int a3)
 {
     return a2 + 3 * a1 + 32 * a3;
 }

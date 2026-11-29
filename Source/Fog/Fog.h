@@ -163,11 +163,6 @@ struct D2InspectorInfoStrc
     const char* szAssignments;
 };
 
-struct D2LargeIntegerStrc
-{
-    unsigned int LowPart;
-    int HighPart;
-};
 
 #ifndef D2_MEMORY_BASIC_INFO_STRC
 #define D2_MEMORY_BASIC_INFO_STRC

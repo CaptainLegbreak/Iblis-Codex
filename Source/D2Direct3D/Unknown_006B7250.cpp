@@ -65,7 +65,7 @@ void __fastcall D3DCORE_CopySurface(void* pGlyphA, D2DDSurfaceStrc* pSurface, in
 
 void __fastcall D3DCORE_LogDDrawError(const char* szWhere, int hResult); // 0x006B20E0
 
-void __cdecl sub_006B72A0_CreateFontTextures(); // 0x006B72A0
+void __cdecl D3D_CreateFontTextures(); // 0x006B72A0
 
 struct D2DeviceVtbl006B77B0Strc
 {
@@ -78,7 +78,7 @@ struct D2Device006B77B0Strc
     D2DeviceVtbl006B77B0Strc* lpVtbl;
 };
 
-void __fastcall sub_006B7B30_DrawLine(int x1,int y1,int x2,int y2,unsigned char index,unsigned char alpha); // 0x006B7B30
+void __fastcall D3D_DrawLine(int x1,int y1,int x2,int y2,unsigned char index,unsigned char alpha); // 0x006B7B30
 extern const char gszEmptyString[]; // 0x006CC837
 
 struct D2D3DRect006B7F70Strc
@@ -134,7 +134,7 @@ extern int ganPerspectiveTable[]; // 0x00981748
 D2Unknown006B7250Strc* gapGlyphTextures[0x60]; // 0x009712D0
 
 // 0x006B7250
-void __cdecl sub_006B7250_ReleaseAll()
+void __cdecl D3D_ReleaseFontTextures()
 {
     for (int i = 0; i < 0x60; ++i)
     {
@@ -156,7 +156,7 @@ unsigned long gdwFontBkColor; // 0x00971148
 int ganGlyphWidths[96]; // 0x00970FC8
 
 // 0x006B72A0
-void __cdecl sub_006B72A0_CreateFontTextures()
+void __cdecl D3D_CreateFontTextures()
 {
     void* hDC = CreateCompatibleDC(0);
     void* hFont = CreateFontA(10, 0, 0, 0, 400, 0, 0, 0, 0, 0, 0, 0, 1, "Courier");
@@ -249,9 +249,9 @@ void __fastcall sub_006B74F0_SetPalette(void* pPalette)
 D2TLVertexStrc gaVertices[4]; // 0x00970F48
 
 // 0x006B76D0
-char* __fastcall sub_006B76D0_InitVertices(char* pObject)
+char* __fastcall D3D_InitVertices(char* pObject)
 {
-    sub_006B72A0_CreateFontTextures();
+    D3D_CreateFontTextures();
     gaVertices[0].fX = 0.0f;
     gaVertices[0].fY = 0.0f;
     gaVertices[0].fZ = 0.5f;
@@ -284,29 +284,29 @@ char* __fastcall sub_006B76D0_InitVertices(char* pObject)
 }
 
 // 0x006B77A0
-int __cdecl sub_006B77A0_GetBlendedShadows()
+int __cdecl D3D_GetBlendedShadows()
 {
     return gpGfxSettings->bBlendedShadows;
 }
 
-static inline int sub_006B77B0_Clip(int nValue, int nSize)
+static inline int D3D_ClipToSize(int nValue, int nSize)
 {
     int nClipped = nValue > 0 ? nValue : 0;
     return nClipped < nSize - 1 ? nClipped : nSize - 1;
 }
 
 // 0x006B77B0
-void __fastcall sub_006B77B0_Call(int nX1, int nY1, int nX2, int nY2, unsigned char nColor, int nMode)
+void __fastcall D3D_DrawBox(int nX1, int nY1, int nX2, int nY2, unsigned char nColor, int nMode)
 {
 // build: symbol ?gnRenderWidth@* 0x007C9138
-    nX1 = sub_006B77B0_Clip(nX1, gnRenderWidth);
-    nX2 = sub_006B77B0_Clip(nX2, gnRenderWidth);
+    nX1 = D3D_ClipToSize(nX1, gnRenderWidth);
+    nX2 = D3D_ClipToSize(nX2, gnRenderWidth);
     if (nX1 == nX2)
         return;
 
 // build: symbol ?gnRenderHeight@* 0x007C913C
-    nY1 = sub_006B77B0_Clip(nY1, gnRenderHeight);
-    nY2 = sub_006B77B0_Clip(nY2, gnRenderHeight);
+    nY1 = D3D_ClipToSize(nY1, gnRenderHeight);
+    nY2 = D3D_ClipToSize(nY2, gnRenderHeight);
     if (nY2 == nY1)
         return;
 
@@ -368,7 +368,7 @@ void __fastcall sub_006B77B0_Call(int nX1, int nY1, int nX2, int nY2, unsigned c
 }
 
 // 0x006B7C90
-void __fastcall sub_006B7C90_DrawDiamond(D2RectStrc* pRect, int nColor)
+void __fastcall D3D_UtilDiamond(D2RectStrc* pRect, int nColor)
 {
     D2_ASSERT(pRect->nLeft <= pRect->nRight, 0xC5);
     D2_ASSERT(pRect->nTop <= pRect->nBottom, 0xC6);
@@ -395,14 +395,14 @@ void __fastcall sub_006B7C90_DrawDiamond(D2RectStrc* pRect, int nColor)
         return;
     }
 
-    sub_006B7B30_DrawLine(nMidX, nTop, nRight, nMidY, nColor, 0xFF);
-    sub_006B7B30_DrawLine(nRight, nMidY, nMidX, nBottom, nColor, 0xFF);
-    sub_006B7B30_DrawLine(nMidX, nBottom, nLeft, nMidY, nColor, 0xFF);
-    sub_006B7B30_DrawLine(nLeft, nMidY, nMidX, nTop, nColor, 0xFF);
+    D3D_DrawLine(nMidX, nTop, nRight, nMidY, nColor, 0xFF);
+    D3D_DrawLine(nRight, nMidY, nMidX, nBottom, nColor, 0xFF);
+    D3D_DrawLine(nMidX, nBottom, nLeft, nMidY, nColor, 0xFF);
+    D3D_DrawLine(nLeft, nMidY, nMidX, nTop, nColor, 0xFF);
 }
 
 // 0x006B7D80
-void __fastcall sub_006B7D80_DrawRectangle(D2RectStrc* rect,int color) {
+void __fastcall D3D_UtilRect(D2RectStrc* rect,int color) {
     ASSERT(rect->nLeft<=rect->nRight,235);
     ASSERT(rect->nTop<=rect->nBottom,236);
     int left=MIN(MAX(rect->nLeft,0),gnWidth_007C9138-1);
@@ -412,14 +412,14 @@ void __fastcall sub_006B7D80_DrawRectangle(D2RectStrc* rect,int color) {
     int bottom=MIN(MAX(rect->nBottom,0),gnHeight_007C913C-1);
     if (top==bottom) return;
     ASSERT(bottom>top,252);
-    sub_006B7B30_DrawLine(left,top,right,top,color,255);
-    sub_006B7B30_DrawLine(right,top,right,bottom,color,255);
-    sub_006B7B30_DrawLine(right,bottom,left,bottom,color,255);
-    sub_006B7B30_DrawLine(left,bottom,left,top,color,255);
+    D3D_DrawLine(left,top,right,top,color,255);
+    D3D_DrawLine(right,top,right,bottom,color,255);
+    D3D_DrawLine(right,bottom,left,bottom,color,255);
+    D3D_DrawLine(left,bottom,left,top,color,255);
 }
 
 // 0x006B7F70
-void __fastcall sub_006B7F70_ClearTarget(int){
+void __fastcall D3D_ClearScreen(int){
     if (gnRenderFlags_0096F3A8 & gdwBitMasks[10])
     {
 // build: symbol ?D3DCORE_Flush@* 0x006B3800
@@ -441,7 +441,7 @@ D2TLVertexStrc gaPerspectiveVertices[15]; // 0x00971450
 D2TLVertexStrc gaQuadVertices[4]; // 0x00971630
 
 // 0x006B80A0
-void __cdecl sub_006B80A0_InitializeDrawingGeometry()
+void __cdecl D3D_InitDrawingGeometry()
 {
  gaQuadVertices[0].fX=0.0f;gaQuadVertices[0].fY=0.0f;gaQuadVertices[0].fZ=0.5f;gaQuadVertices[0].fRhw=1.0f;
  gaQuadVertices[0].fU=0.0f;gaQuadVertices[0].fV=0.0f;
@@ -472,7 +472,7 @@ void __cdecl sub_006B80A0_InitializeDrawingGeometry()
 D2ResourceInterface* gpGridBuffer; // 0x00971734
 
 // 0x006B9150
-void __cdecl sub_006B9150_ReleaseResource()
+void __cdecl D3D_ReleaseGridBuffer()
 {
     if (gpGridBuffer) {
         gpGridBuffer->Release();
@@ -501,7 +501,7 @@ unsigned char gbD3DColorGreen; // 0x00971738
 unsigned char gbD3DColorBlue; // 0x00971739
 
 // 0x006B9710
-void __fastcall sub_006B9710_SetColorComponents(unsigned char first, unsigned char second, unsigned char third)
+void __fastcall D3D_SetAmbientColor(unsigned char first, unsigned char second, unsigned char third)
 {
     gbD3DColorRed = first;
     gbD3DColorGreen = second;
@@ -535,7 +535,7 @@ void __cdecl sub_006B97D0_BuildScaleTable()
 }
 
 // 0x006B9830
-int __cdecl sub_006B9830_GetPerspective()
+int __cdecl D3D_IsPerspectiveEnabled()
 {
     if (gpGfxSettings->bPerspectiveCapable)
         return gpGfxSettings->bPerspectiveEnabled;
@@ -543,7 +543,7 @@ int __cdecl sub_006B9830_GetPerspective()
 }
 
 // 0x006B9850
-void __fastcall sub_006B9850_SetOrigin(int x, int y)
+void __fastcall D3D_UpdatePerspective(int x, int y)
 {
     gnD3DOriginX = x;
     gnOriginY = y;
@@ -554,7 +554,7 @@ int gnD3DOriginX; // 0x00981740
 int gnOriginY; // 0x00981744
 
 // 0x006B9860
-void __fastcall sub_006B9860_Project(int x, int y, int z, int* outX, int* outY)
+void __fastcall D3D_PerspectiveTransform(int x, int y, int z, int* outX, int* outY)
 {
     int nA = ((x - gnD3DOriginX) * 24) >> 16;
     int nB = ((y - gnOriginY) * 24) >> 16;
@@ -566,7 +566,7 @@ void __fastcall sub_006B9860_Project(int x, int y, int z, int* outX, int* outY)
 }
 
 // 0x006B9A00
-void __cdecl sub_006B9A00_ResetScale()
+void __cdecl D3D_PerspectiveClearScale()
 {
     gnPerspectiveScale = 256;
 }
@@ -574,7 +574,7 @@ void __cdecl sub_006B9A00_ResetScale()
 struct D2Point006B7F20Strc;
 extern "C" __declspec(noreturn) void __cdecl exit(int); // 0x00681E09
 
-int __fastcall sub_006B77B0_Call(int nLeft, int nTop, int nRight, int nBottom, int nValue, int nMode); // 0x006B77B0
+int __fastcall D3D_DrawBox(int nLeft, int nTop, int nRight, int nBottom, int nValue, int nMode); // 0x006B77B0
 
 struct D2Point006B7F20Strc
 {
@@ -591,7 +591,7 @@ static inline int ClampCoordinate(int value, int extent)
 }
 
 // 0x006B7980
-void __fastcall sub_006B7980_DrawRectangle(int left, int top, int right, int bottom, unsigned char color, unsigned char alpha)
+void __fastcall D3D_DrawBoxAlpha(int left, int top, int right, int bottom, unsigned char color, unsigned char alpha)
 {
     left = ClampCoordinate(left, gnWidth_007C9138);
     right = ClampCoordinate(right, gnWidth_007C9138);
@@ -645,27 +645,27 @@ void __fastcall sub_006B7980_DrawRectangle(int left, int top, int right, int bot
 }
 
 // 0x006B7ED0
-int __fastcall sub_006B7ED0_CallRect(D2RectStrc* pRect, int nValue)
+int __fastcall D3D_UtilFilledRect(D2RectStrc* pRect, int nValue)
 {
     D2_ASSERT(pRect->nLeft <= pRect->nRight, 0x10C);
     D2_ASSERT(pRect->nTop <= pRect->nBottom, 0x10D);
-    return sub_006B77B0_Call(pRect->nLeft, pRect->nTop, pRect->nRight, pRect->nBottom, nValue, 5);
+    return D3D_DrawBox(pRect->nLeft, pRect->nTop, pRect->nRight, pRect->nBottom, nValue, 5);
 }
 
 // 0x006B7F20
-void __fastcall sub_006B7F20_CallSquare(D2Point006B7F20Strc* pPoint, unsigned char nSize, int nValue)
+void __fastcall D3D_UtilPoint(D2Point006B7F20Strc* pPoint, unsigned char nSize, int nValue)
 {
     if (nSize)
     {
         --nSize;
         D2RectStrc tRect;
         SetRect(&tRect, pPoint->nX - nSize, pPoint->nY - nSize, pPoint->nX + nSize + 1, pPoint->nY + nSize + 1);
-        sub_006B77B0_Call(tRect.nLeft, tRect.nTop, tRect.nRight, tRect.nBottom, nValue, 5);
+        D3D_DrawBox(tRect.nLeft, tRect.nTop, tRect.nRight, tRect.nBottom, nValue, 5);
     }
 }
 
 // 0x006B7B30
-void __fastcall sub_006B7B30_DrawLine(int x1,int y1,int x2,int y2,unsigned char index,unsigned char alpha)
+void __fastcall D3D_DrawLine(int x1,int y1,int x2,int y2,unsigned char index,unsigned char alpha)
 {
  if(x2<0 && x1<0) return;
 // build: symbol ?gnRenderWidth@* 0x007C9138

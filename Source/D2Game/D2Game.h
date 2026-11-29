@@ -500,7 +500,7 @@ void __stdcall COLLISION_ResetMaskWithSize(D2ActiveRoomStrc* pRoom, int nX, int 
 void __stdcall D2COMMON_10190_PATH_SetDistance(D2DynamicPathStrc* pDynamicPath, unsigned char nDistance); // 0x00648E40
 void __stdcall D2Common_10214(D2UnitStrc* pUnit); // 0x00649CA0
 void __stdcall D2Common_10216(D2DynamicPathStrc* pDynamicPath, int nX, int nY, int bSetBothDirections); // 0x00649EF0
-void __stdcall D2Common_10469(D2UnitStrc* pUnit); // 0x00627540
+void __stdcall STATLIST_RemoveStatListsOnDeath(D2UnitStrc* pUnit); // 0x00627540
 void __stdcall D2NET_10016(int nClientId); // 0x0052B570
 void __stdcall DATATBLS_GetSequenceEvent(D2AnimSeqTxt* pMonSeqTxt, int nSeqFramePoint, int* pEvent); // 0x006634C0
 void __stdcall DUNGEON_GameTileToSubtileCoords(long* pX, long* pY); // 0x00643560

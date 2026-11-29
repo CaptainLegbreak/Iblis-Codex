@@ -1,4 +1,5 @@
 #include "D2Launch.h"
+#include "BNGatewayAccess.h"
 #include "D2Unicode.h"
 #include "D2MultiTypes.h"
 #include "D2StormTypes.h"
@@ -54,16 +55,6 @@ void __cdecl CHARSEL_ShowMessage(); // 0x0043A5D0
 void __cdecl sub_00438F70();
 extern int gnBusy; // 0x00779DAC
 extern char* gpszName; // 0x00779DB0
-class BNGatewayAccess
-{
-public:
-    const char* __stdcall Realm(int nGateway);                                                                 // 0x005180E0
-
-    char m_szEmpty[4];
-    int m_bModified;
-    int m_nNumGateways;
-    int m_nCurGateway;
-};
 extern "C" void* __cdecl memset(void* pDest, int nValue, unsigned int nSize);
 void __cdecl CHARSEL_InitCharList(); // 0x0043AE30
 void __fastcall CHARSEL_UseName(char* szName); // 0x0043ADB0

@@ -12,7 +12,7 @@ void __stdcall SErrSetLastError(unsigned int dwErrCode); // 0x0041C340
 
 int gnErrorOutputMode_0077909C;         // 0x0077909C
 
-int gnOption_007790A0;         // 0x007790A0
+unsigned int gnBlock_007790A0; // 0x007790A0
 
 int gnLeakReportMode;         // 0x00779098
 
@@ -46,7 +46,7 @@ void __cdecl StormInitialize()
 }
 
 // 0x0041BEF0
-void* __cdecl StormGetInstance()
+void* __fastcall StormGetInstance()
 {
     return GetModuleHandleA(0);
 }
@@ -68,7 +68,7 @@ int __stdcall StormSetOption(unsigned int nOption, void* pOutput, unsigned int* 
         break;
     case 2 + OPTION_BIAS:
         if (*pSize < OUTPUT_BYTES) return 0;
-        *(int*)pOutput = gnOption_007790A0;
+        *(int*)pOutput = gnBlock_007790A0;
         *pSize = OUTPUT_BYTES;
         break;
     case 3 + OPTION_BIAS:
@@ -109,7 +109,7 @@ int __stdcall StormGetOption(unsigned int nOption, const void* pInput, unsigned 
             if (nSize != sizeof(int)) return 0;
             unsigned int nValue = ((const unsigned int*)pInput)[INPUT_INDEX];
             if (!nValue || ((nValue - 1) ^ nValue) != (nValue + nValue - 1)) return 0;
-            gnOption_007790A0 = nValue;
+            gnBlock_007790A0 = nValue;
             break;
         }
     case 3 + OPTION_BIAS:

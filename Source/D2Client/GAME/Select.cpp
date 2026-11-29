@@ -955,3 +955,4 @@ NonDoorA:
 
 
 #include "gen/data/Source/D2Client/GAME/Select.inc"
+int gbNoPickup; // 0x007A6A90

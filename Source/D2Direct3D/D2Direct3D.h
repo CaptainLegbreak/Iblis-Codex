@@ -63,11 +63,11 @@ void __fastcall D3DCORE_SetAlphaBlendMode(int nState); // 0x006B1F40
 void __fastcall D3DCORE_SetColorCombineMode(int nState); // 0x006B1EA0
 void __fastcall D3DCORE_SetTextureFilterMode(int nMode); // 0x006B2030
 void __fastcall D3DCORE_ShowD3DError(const char* text,long result); // 0x006B39B0
-int __cdecl sub_006B77A0_GetBlendedShadows(); // 0x006B77A0
-int __cdecl sub_006B9830_GetPerspective(); // 0x006B9830
+int __cdecl D3D_GetBlendedShadows(); // 0x006B77A0
+int __cdecl D3D_IsPerspectiveEnabled(); // 0x006B9830
 void __cdecl D3DSPRITE_ReleaseSprites(); // 0x006B5B10
 void __cdecl D3DSPRITE_InitSprites(); // 0x006B7110
-void __cdecl sub_006B7250_ReleaseAll(); // 0x006B7250
+void __cdecl D3D_ReleaseFontTextures(); // 0x006B7250
 void __fastcall sub_006B9730_SetColor(D2TLVertexStrc* pVertex,unsigned char nIndex,unsigned char nAlpha); // 0x006B9730
 void __fastcall sub_006B9730_SetQuadColor(D2TLVertexStrc*,unsigned char,int); // 0x006B9730
 void __cdecl D3DSMACK_SmackInit(); // 0x006B9A10
