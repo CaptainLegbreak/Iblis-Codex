@@ -188,7 +188,7 @@ struct D2DataTablesStrc;
 struct D2FileTimeStrc;
 
 
-extern int gdwGlobal_00882750; // 0x00882750
+extern int gpClhFileData; // 0x00882750
 
 int __stdcall SBigDel(void* pArg); // 0x00424E40
 

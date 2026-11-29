@@ -1539,7 +1539,7 @@ struct D2GameDataTableStrc;
 union D2LargeIntegerUnion;
 
 
-extern int gdwGlobal_00882750; // 0x00882750
+extern int gpClhFileData; // 0x00882750
 
 
 

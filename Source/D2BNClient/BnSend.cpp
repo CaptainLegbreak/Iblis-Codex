@@ -180,7 +180,7 @@ int __fastcall BNSEND_SplitPackets(unsigned char* pBuffer, int nLength); // 0x00
 
 int __fastcall BNSEND_DispatchPacket(unsigned char nId, const void* pData, int nSize);       // 0x00521B00
 
-int __fastcall sub_0051E370_SetText(const char* szText, int nLength); // 0x0051E370
+int __fastcall BNDOWNLOAD_SetDownloadText(const void* pSource, unsigned int nSize); // 0x0051E370
 
 void __fastcall BNDOWNLOAD_SetStatus(int nStatus); // 0x0051EA40
 
@@ -786,7 +786,7 @@ int __cdecl BNSEND_SendStartVersioning()
         BNMESSQUEUE_SetError(1);
         return 0;
     }
-    sub_0051E370_SetText(gabSha1Pad00, 2);
+    BNDOWNLOAD_SetDownloadText(gabSha1Pad00, 2);
     BNSEND_SendReportVersion(nArg1, nArg2, szText);
 // build: symbol ?BNDOWNLOAD_WaitForReply@* 0x00520B70
     BNDOWNLOAD_WaitForReply(7);
