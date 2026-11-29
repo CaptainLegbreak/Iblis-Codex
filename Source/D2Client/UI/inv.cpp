@@ -4233,10 +4233,10 @@ static inline void __stdcall INV_ForwardTradeClick(int nArg1, int nArg2, int nAr
 // 0x00487BE0
 inline int __cdecl INV_ResetNpcButtons()
 {
-    gaNpcButtons[0].bActive = 0;
-    gaNpcButtons[1].bActive = 0;
-    gaNpcButtons[2].bActive = 0;
-    gaNpcButtons[3].bActive = 0;
+    gaNpcButtons[0].bPressed = 0;
+    gaNpcButtons[1].bPressed = 0;
+    gaNpcButtons[2].bPressed = 0;
+    gaNpcButtons[3].bPressed = 0;
     gnInvPanelMode = 1;
     D2InventoryStrc* pInventory = CUNIT_GetPlayerUnit()->pInventory;
     CURSOR_SetCursorItemState(INVENTORY_GetCursorItem(pInventory));
@@ -4248,10 +4248,10 @@ void __cdecl INV_ResetNpcButtonsFromPending()
 {
     if (gnInvPanelMode == 5)
     {
-        gaNpcButtons[0].bActive = 0;
-        gaNpcButtons[1].bActive = 0;
-        gaNpcButtons[2].bActive = 0;
-        gaNpcButtons[3].bActive = 0;
+        gaNpcButtons[0].bPressed = 0;
+        gaNpcButtons[1].bPressed = 0;
+        gaNpcButtons[2].bPressed = 0;
+        gaNpcButtons[3].bPressed = 0;
         gnInvPanelMode = 1;
         D2InventoryStrc* pInventory = CUNIT_GetPlayerUnit()->pInventory;
     CURSOR_SetCursorItemState(INVENTORY_GetCursorItem(pInventory));
@@ -4280,16 +4280,16 @@ void __cdecl INV_SelectFirstButton()
     gnSelectedShopButton = -1;
     for (int i = 0; i < gnButtonCount; ++i)
     {
-        if (gaNpcButtons[i].bActive)
+        if (gaNpcButtons[i].bPressed)
         {
             gnSelectedShopButton = i;
             break;
         }
     }
-    gaNpcButtons[0].bActive = 0;
-    gaNpcButtons[1].bActive = 0;
-    gaNpcButtons[2].bActive = 0;
-    gaNpcButtons[3].bActive = 0;
+    gaNpcButtons[0].bPressed = 0;
+    gaNpcButtons[1].bPressed = 0;
+    gaNpcButtons[2].bPressed = 0;
+    gaNpcButtons[3].bPressed = 0;
     gnInvPanelMode = 1;
     D2InventoryStrc* pInventory = CUNIT_GetPlayerUnit()->pInventory;
     CURSOR_SetCursorItemState(INVENTORY_GetCursorItem(pInventory));
@@ -4305,10 +4305,10 @@ void __cdecl INV_SetNpcStateMenuReturn()
 void __cdecl INV_ResetButtonsFromMenuReturn()
 {
     D2_ASSERT(gnInvPanelMode == 7, 0x1ED3);
-    gaNpcButtons[0].bActive = 0;
-    gaNpcButtons[1].bActive = 0;
-    gaNpcButtons[2].bActive = 0;
-    gaNpcButtons[3].bActive = 0;
+    gaNpcButtons[0].bPressed = 0;
+    gaNpcButtons[1].bPressed = 0;
+    gaNpcButtons[2].bPressed = 0;
+    gaNpcButtons[3].bPressed = 0;
     gnInvPanelMode = 1;
     D2InventoryStrc* pInventory = CUNIT_GetPlayerUnit()->pInventory;
     CURSOR_SetCursorItemState(INVENTORY_GetCursorItem(pInventory));
@@ -4322,7 +4322,7 @@ static void INV_SetRepairAllButton(int nButton)
     gaNpcButtons[nButton].nMode = 1;
     gaNpcButtons[nButton].nArg = 8;
     gaNpcButtons[nButton].nKey = 0x12;
-    gaNpcButtons[nButton].nId = 1;
+    gaNpcButtons[nButton].bEnabled = 1;
 }
 
 // 0x00487DE0
@@ -4332,7 +4332,7 @@ static void INV_SetRepairButton(int nButton)
     gaNpcButtons[nButton].nMode = 4;
     gaNpcButtons[nButton].nArg = 1;
     gaNpcButtons[nButton].nKey = 6;
-    gaNpcButtons[nButton].nId = 1;
+    gaNpcButtons[nButton].bEnabled = 1;
 }
 
 void __cdecl sub_M214_Emit_00487ED0()
@@ -4348,7 +4348,7 @@ static void INV_SetBuyButton(int nButton)
     gaNpcButtons[nButton].nMode = 2;
     gaNpcButtons[nButton].nArg = 3;
     gaNpcButtons[nButton].nKey = 2;
-    gaNpcButtons[nButton].nId = 1;
+    gaNpcButtons[nButton].bEnabled = 1;
 }
 
 // 0x00487E60
@@ -4358,7 +4358,7 @@ static void INV_SetSellButton(int nButton)
     gaNpcButtons[nButton].nMode = 3;
     gaNpcButtons[nButton].nArg = 4;
     gaNpcButtons[nButton].nKey = 4;
-    gaNpcButtons[nButton].nId = 1;
+    gaNpcButtons[nButton].bEnabled = 1;
 }
 
 // 0x00487EA0
@@ -4368,7 +4368,7 @@ static void INV_ClearButton(int nButton)
     gaNpcButtons[nButton].nMode = 1;
     gaNpcButtons[nButton].nArg = 1;
     gaNpcButtons[nButton].nKey = 0;
-    gaNpcButtons[nButton].nId = 0;
+    gaNpcButtons[nButton].bEnabled = 0;
 }
 
 void __stdcall sub_00486BD0_Emit(D2UnitStrc* pItem, D2InventoryGridInfoStrc* pGrid, unsigned int nX, unsigned int nY, int* pCellX, int* pCellY)
@@ -4408,7 +4408,7 @@ void __cdecl INV_SetupPanelButtons()
         gaNpcButtons[2].nMode = 1;
         gaNpcButtons[2].nArg = 1;
         gaNpcButtons[2].nKey = 0;
-        gaNpcButtons[2].nId = 0;
+        gaNpcButtons[2].bEnabled = 0;
     }
     else
     {
@@ -4443,7 +4443,7 @@ void __cdecl INV_SetupPanelButtons()
             gaNpcButtons[2].nMode = 4;
             gaNpcButtons[2].nArg = 1;
             gaNpcButtons[2].nKey = 6;
-            gaNpcButtons[2].nId = 1;
+            gaNpcButtons[2].bEnabled = 1;
             gaNpcButtons[3].nTextId = 0x276F;
             gaNpcButtons[3].nMode = 1;
             gaNpcButtons[3].nArg = 8;
@@ -4466,13 +4466,13 @@ void __cdecl INV_SetupPanelButtons()
         gnButtonCount = 4;
     }
 
-    gaNpcButtons[3].nId = 1;
+    gaNpcButtons[3].bEnabled = 1;
 // build: symbol ?gnButtonRow@* 0x0072215C
     gnButtonRow = 3;
-    gaNpcButtons[0].bActive = 0;
-    gaNpcButtons[1].bActive = 0;
-    gaNpcButtons[2].bActive = 0;
-    gaNpcButtons[3].bActive = 0;
+    gaNpcButtons[0].bPressed = 0;
+    gaNpcButtons[1].bPressed = 0;
+    gaNpcButtons[2].bPressed = 0;
+    gaNpcButtons[3].bPressed = 0;
 }
 
 // 0x004880F0
@@ -4837,7 +4837,7 @@ void __stdcall INV_NpcPanelButtonUpMsg(SMSGHANDLER_PARAMS* pMsg)
             for (int i = 0; i < gnButtonCount; ++i)
             {
                 D2NpcButtonStrc* pButton = &gaNpcButtons[i];
-                if (pButton->nId != 1)
+                if (pButton->bEnabled != 1)
                 {
                     continue;
                 }
@@ -4846,7 +4846,7 @@ void __stdcall INV_NpcPanelButtonUpMsg(SMSGHANDLER_PARAMS* pMsg)
                     && gnInvMouseX < gnPanelOffsetX + gaNpcButtonX[gnButtonRow][i] + 0x2D
                     && gnInvMouseY > sub_00488B00_PanelTop()
                     && gnInvMouseY < sub_00488B00_PanelTop() + 0x2C
-                    && pButton->bActive == 1)
+                    && pButton->bPressed == 1)
                 {
                     if (pButton->nMode == 9)
                     {
@@ -4908,9 +4908,9 @@ void __stdcall INV_NpcPanelButtonUpMsg(SMSGHANDLER_PARAMS* pMsg)
 
             for (int i = 0; i < gnButtonCount; ++i)
             {
-                if (gaNpcButtons[i].bActive == 1)
+                if (gaNpcButtons[i].bPressed == 1)
                 {
-                    gaNpcButtons[i].bActive = 0;
+                    gaNpcButtons[i].bPressed = 0;
                 }
             }
         }
@@ -4941,10 +4941,10 @@ void __stdcall INV_ConsumeMsg(SMSGHANDLER_PARAMS* pMsg)
 // 0x00488E10
 static void INV_SelectButtonByKey(int nKey)
 {
-    gaNpcButtons[0].bActive = gaNpcButtons[0].nKey == nKey;
-    gaNpcButtons[1].bActive = gaNpcButtons[1].nKey == nKey;
-    gaNpcButtons[2].bActive = gaNpcButtons[2].nKey == nKey;
-    gaNpcButtons[3].bActive = gaNpcButtons[3].nKey == nKey;
+    gaNpcButtons[0].bPressed = gaNpcButtons[0].nKey == nKey;
+    gaNpcButtons[1].bPressed = gaNpcButtons[1].nKey == nKey;
+    gaNpcButtons[2].bPressed = gaNpcButtons[2].nKey == nKey;
+    gaNpcButtons[3].bPressed = gaNpcButtons[3].nKey == nKey;
 }
 
 // 0x00488E70
@@ -8763,23 +8763,23 @@ void __stdcall INV_HandleNpcClick(SMSGHANDLER_PARAMS* msg)
         if(y>=top && y<=gtNpcInvRect.nBottom) {
             int hasSelected=0;int selected=0;int clicked=-1;
             for(int i=0;i<gnButtonCount;++i) {
-                if(gaNpcButtons[i].bActive==1) {selected=i;hasSelected=1;}
+                if(gaNpcButtons[i].bPressed==1) {selected=i;hasSelected=1;}
                 if(gnInvMouseX>gaNpcButtonX[gnButtonRow][i]+gnPanelOffsetX && gnInvMouseX<gaNpcButtonX[gnButtonRow][i]+gnPanelOffsetX+45 && gnInvMouseY>top && gnInvMouseY<gnPanelOffsetY+gnScreenHeight-0x41) clicked=i;
             }
             if(clicked!=-1) {
-                if(gaNpcButtons[clicked].nId==1) {
+                if(gaNpcButtons[clicked].bEnabled==1) {
                     SOUNDINST_PlaySound(1,0,0,0,0);
                     if(hasSelected==1) {
                         if(clicked==selected) {
-                            gaNpcButtons[clicked].bActive=0;gnInvPanelMode=1;
+                            gaNpcButtons[clicked].bPressed=0;gnInvPanelMode=1;
                             if(CUNIT_GetPlayerUnit()) {
                                 D2InventoryStrc* inventory=CUNIT_GetPlayerUnit()->pInventory;
                                 if(inventory && !INVENTORY_GetCursorItem(inventory)) CURSOR_SetCursorItemState(0);
                             }
                         } else {
-                            gaNpcButtons[clicked].bActive=1;gaNpcButtons[selected].bActive=0;
+                            gaNpcButtons[clicked].bPressed=1;gaNpcButtons[selected].bPressed=0;
                         }
-                    } else gaNpcButtons[clicked].bActive=1;
+                    } else gaNpcButtons[clicked].bPressed=1;
                     gbPanelButtonClicked=1;
                 } else {INV_ResetNpcButtons();gbPanelButtonClicked=0;}
             }
