@@ -9,6 +9,7 @@ Scope: D2Client's 61 `Unknown_<VA>.cpp` files (Blizzard file names from `__FILE_
 
 ### Status
 
+- Sun Nov 29 01:34:35 PST 2026: last check-in of the day, main #532. Lane 4 has nothing open and no unfinished work; the closing note above is final.
 - Sun Nov 29 01:03:05 PST 2026: check-in, main #531, nothing for lane 4 on the coordinator board. Lane 4 has nothing open; the closing note is current.
 - Sun Nov 29 00:31:40 PST 2026: checked again: text_0049C9C0.cpp's one-line D2GfxDataStrc still flips 0x49C9C0 when D2CelContext.h's takes its place, even included where the copy was (UseItem.cpp's did not), so it stays with its file header's reason. Nothing open.
 - Sun Nov 29 00:30:28 PST 2026: check-in. #531 took unmarked-copies-3, useitem-copies-2, game-win32-records, warden-get-entry-2 and warden-sha1 (Ready lines and claims dropped). Lane 4 has nothing open; every branch of today's restart is on main.
@@ -91,7 +92,7 @@ Scope: D2Client's 61 `Unknown_<VA>.cpp` files (Blizzard file names from `__FILE_
 - Sat Nov 28 02:39:06 PST 2026: join-skills-c51d0 builds equal, full build running. First results: Unknown_004DC7B0.cpp is not PlrSkills.cpp's (inlining evidence, below); Missile.cpp, SkillDesc.cpp and npcmenu.cpp joins need view work, in progress.
 - Sat Nov 28 02:23:20 PST 2026: restarted on main #503. Surveying the 61 files for name evidence (file-name strings, docs/names/, D2MOO, object boundaries).
 
-### Closing note (written 11:45 PST, last updated 00:05 PST)
+### Closing note (written 11:45 PST, final 01:35 PST)
 
 **Done today (on main):** joins Skills.cpp <- 004C51D0 (#505); Unknown_004DF4B0 <- 004E1770, MonUnique.cpp <- 004ADD90, SkillsEMon.cpp <- 004EDA80 (#507); squelch-class-3 (Include/D2SquelchList.h) and dead-structs (#509); packets-3, light-grid, text-structs, dead-structs-3 (#511); missile-params, server-records (#512); overlay-txt, rc4-header (Include/D2WardenRC4.h) (#513); server-records-2, skillsnec-unit (#514); dead-structs-4b, view-struct-4 (Include/D2ClientView.h), view-wall2 (#515); quest-event-2, game-warden-copies-2, dead-structs-5b, corpse-packet-2 (#516); view-nodes, small-copies (#517); overlay-record, packet-table, warp-record-2 (#518); dead-structs-6, warden-module, dead-structs-7, automap-room, light-offsets, textbox-piece-2, client-views (#519); client-copies, join-cunit-63720, join-cmdtbl-67df0 (#520); join-cunit-63bc0, place-cunit-63c00, run-islands, run-islands-2, warden-loader, unit-flag-views-3 (#521); dllexport-getters-3, run-islands-3c..7c (#522); join-wall2-dfloor (#523); join-dedb0-dwall-2, warden-module-dtor (0x4E06A0 is ~WardenModule), key-config-entry, player-unit-view, selection-rect, unit-room-views (#525); particle-views, particle-copies (#527); item-dead-copies, showitems-copy, roster-sound-copies-2 (#528); dead-copies-b, npcmenu-dead-views-2, gfx-dead-copies-2, game-mcp-info, body-loc-rects (#529); unmarked-copies-3, useitem-copies-2, game-win32-records, warden-get-entry-2, warden-sha1 (#531).
 
