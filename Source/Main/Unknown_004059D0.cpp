@@ -28,7 +28,7 @@ int __fastcall ARCHIVE_LoadExpansionArchives(int (__cdecl* pfnPlayDisc)(), int (
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
 extern D2ModeEntryStrc gaModeTable[6]; // 0x00706554
-extern void* gpModeContext_0074C718; // 0x0074C718
+extern void* ghCurrentProcess; // 0x0074C718
 extern D2ModeIfaceStrc* gpModeIface; // 0x0074C700
 extern int gnMode; // 0x0074C704
 extern int gbUseKeyhook; // 0x0074C708
@@ -43,7 +43,7 @@ int __stdcall ERRORMANAGER_RunModeInterface(D2ConfigStrc* pCfg)
     }
     D2_ASSERT(gaModeTable[gnMode].pfnCreate, 307);
     D2_ASSERT(gaModeTable[gnMode].pfnRelease, 308);
-    gpModeIface = gaModeTable[gnMode].pfnCreate(gpModeContext_0074C718);
+    gpModeIface = gaModeTable[gnMode].pfnCreate(ghCurrentProcess);
     const int nResult = gpModeIface->pfnRun(pCfg);
     gaModeTable[gnMode].pfnRelease();
     return nResult;
