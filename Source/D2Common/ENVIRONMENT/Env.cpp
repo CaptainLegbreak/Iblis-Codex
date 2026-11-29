@@ -545,4 +545,31 @@ int __cdecl ENVIRONMENT_GetLvlPrestTxtRecordCount()
     return sgptDataTables->nLvlPrestTxtRecordCount;
 }
 
-#include "gen/data/Source/D2Common/ENVIRONMENT/Env.inc"
+int gnTimeRates[3] = { 128, 4, 8 }; // 0x007443E4
+
+D2EnvironmentCycleStrc gNormalEnvironmentCycle[6] = { // 0x007443F0
+    { 320, 3, 125, 144, 243, 0 },
+    { 340, 3, 208, 184, 131, 0 },
+    { 0, 0, 255, 255, 255, 0 },
+    { 160, 1, 255, 255, 255, 0 },
+    { 180, 1, 194, 152, 193, 0 },
+    { 200, 2, 125, 144, 243, 0 }
+};
+
+D2EnvironmentCycleStrc gAct4EnvironmentCycle[6] = { // 0x00744438
+    { 340, 3, 243, 70, 243, 0 },
+    { 350, 3, 208, 184, 131, 0 },
+    { 0, 0, 255, 20, 20, 0 },
+    { 180, 1, 255, 255, 30, 0 },
+    { 190, 1, 20, 152, 193, 0 },
+    { 200, 2, 125, 144, 243, 0 }
+};
+
+D2EnvironmentCycleStrc gEclipseEnvironmentCycle[6] = { // 0x00744480
+    { 300, 3, 0, 30, 243, 0 },
+    { 0, 0, 0, 30, 244, 0 },
+    { 60, 1, 0, 30, 243, 0 },
+    { 120, 2, 0, 30, 243, 0 },
+    { 180, 2, 0, 30, 244, 0 },
+    { 240, 2, 0, 30, 243, 0 }
+};
