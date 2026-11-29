@@ -32,7 +32,7 @@ enum D2DrlgGridFlagOperation
 
 void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
 
-void __fastcall sub_0040B480(D2PoolSystemStrc* pMemPool, void* pMemory, const char* szFile, int nLine, int n0); // 0x0040B480
+int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char* szFile, int nLine, int n0); // 0x0040B480
 
 int __fastcall DRLGROOM_AreXYInsideCoordinates(D2DrlgCoordsStrc* pCoords, int nX, int nY); // 0x0066B980
 
@@ -531,7 +531,7 @@ void __fastcall DRLGGRID_FreeGrid(D2PoolSystemStrc* pMemPool, D2DrlgGridStrc* pD
 {
     if (pDrlgGrid->pCellsRowOffsets)
     {
-        sub_0040B480(pMemPool, pDrlgGrid->pCellsRowOffsets, ".\\DRLG\\DrlgGrid.cpp", 0x218, 0);
+        FOG_FreePool(pMemPool, pDrlgGrid->pCellsRowOffsets, ".\\DRLG\\DrlgGrid.cpp", 0x218, 0);
     }
 
     pDrlgGrid->pCellsFlags = 0;

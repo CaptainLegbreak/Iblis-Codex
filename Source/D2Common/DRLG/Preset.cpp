@@ -76,7 +76,7 @@ struct D2DrlgRoomStrc;
 
 void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0);          // 0x0040B430
 
-void __fastcall sub_0040B480(D2PoolSystemStrc* pMemPool, void* pMemory, const char* szFile, int nLine, int n0);         // 0x0040B480
+int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char* szFile, int nLine, int n0); // 0x0040B480
 
 
 
@@ -803,8 +803,8 @@ D2MapAIStrc* __fastcall DRLGPRESET_ChangeMapAI(D2MapAIStrc** ppMapAI1, D2MapAISt
 // 0x00666130
 inline void __fastcall DRLGPRESET_FreeMapAI(D2PoolSystemStrc* pMemPool, D2MapAIStrc* pMapAI)
 {
-    sub_0040B480(pMemPool, pMapAI->pPosition, ".\\DRLG\\Preset.cpp", 1431, 0);
-    sub_0040B480(pMemPool, pMapAI, ".\\DRLG\\Preset.cpp", 1432, 0);
+    FOG_FreePool(pMemPool, pMapAI->pPosition, ".\\DRLG\\Preset.cpp", 1431, 0);
+    FOG_FreePool(pMemPool, pMapAI, ".\\DRLG\\Preset.cpp", 1432, 0);
 }
 
 // 0x00666170
@@ -968,10 +968,10 @@ void __fastcall DRLGPRESET_FreePresetRoomData(D2DrlgRoomStrc* pDrlgRoom)
 
         if (pMaze->pTombStoneTiles)
         {
-            sub_0040B480(pMemPool, pMaze->pTombStoneTiles, ".\\DRLG\\Preset.cpp", 1783, 0);
+            FOG_FreePool(pMemPool, pMaze->pTombStoneTiles, ".\\DRLG\\Preset.cpp", 1783, 0);
         }
 
-        sub_0040B480(pMemPool, pMaze, ".\\DRLG\\Preset.cpp", 1786, 0);
+        FOG_FreePool(pMemPool, pMaze, ".\\DRLG\\Preset.cpp", 1786, 0);
         pDrlgRoom->pMaze = 0;
     }
 }
@@ -1534,7 +1534,7 @@ void __fastcall DRLGPRESET_FreeDrlgFileData(D2DrlgFileStrc* pDrlgFile)
 
     if (pDrlgFile->pSubstGroups)
     {
-        sub_0040B480(0, pDrlgFile->pSubstGroups, ".\\DRLG\\Preset.cpp", 1273, 0);
+        FOG_FreePool(0, pDrlgFile->pSubstGroups, ".\\DRLG\\Preset.cpp", 1273, 0);
     }
 
     D2PresetUnitStrc* pNext = pDrlgFile->pPresetUnit;
@@ -1545,7 +1545,7 @@ void __fastcall DRLGPRESET_FreeDrlgFileData(D2DrlgFileStrc* pDrlgFile)
         DRLGPRESET_FreePresetUnit(0, pPresetUnit);
     }
 
-    sub_0040B480(0, pDrlgFile, ".\\DRLG\\Preset.cpp", 1285, 0);
+    FOG_FreePool(0, pDrlgFile, ".\\DRLG\\Preset.cpp", 1285, 0);
 }
 
 // 0x00668300
@@ -1581,7 +1581,7 @@ void __fastcall DRLGPRESET_FreeDrlgFile(D2DrlgFileStrc** ppDrlgFile)
 
         LeaveCriticalSection(&gLevelFilesCriticalSection);
         DRLGPRESET_FreeDrlgFileData(*ppDrlgFile);
-        sub_0040B480(0, pCurrent, ".\\DRLG\\Preset.cpp", 1336, 0);
+        FOG_FreePool(0, pCurrent, ".\\DRLG\\Preset.cpp", 1336, 0);
         *ppDrlgFile = 0;
     }
     else
@@ -1629,7 +1629,7 @@ inline void __fastcall DRLGPRESET_FreePresetUnit(D2PoolSystemStrc* pMemPool, D2P
         DRLGPRESET_FreeMapAI(pMemPool, pPresetUnit->pMapAI);
     }
 
-    sub_0040B480(pMemPool, pPresetUnit, ".\\DRLG\\Preset.cpp", 1387, 0);
+    FOG_FreePool(pMemPool, pPresetUnit, ".\\DRLG\\Preset.cpp", 1387, 0);
 }
 
 // 0x00667890
@@ -2067,25 +2067,25 @@ void __fastcall DRLGPRESET_FreeDrlgMap(D2PoolSystemStrc* pMemPool, D2DrlgMapStrc
 
         if (pMap->pPopsIndex)
         {
-            sub_0040B480(pMemPool, pMap->pPopsIndex, ".\\DRLG\\Preset.cpp", 2554, 0);
+            FOG_FreePool(pMemPool, pMap->pPopsIndex, ".\\DRLG\\Preset.cpp", 2554, 0);
         }
 
         if (pMap->pPopsSubIndex)
         {
-            sub_0040B480(pMemPool, pMap->pPopsSubIndex, ".\\DRLG\\Preset.cpp", 2555, 0);
+            FOG_FreePool(pMemPool, pMap->pPopsSubIndex, ".\\DRLG\\Preset.cpp", 2555, 0);
         }
 
         if (pMap->pPopsOrientation)
         {
-            sub_0040B480(pMemPool, pMap->pPopsOrientation, ".\\DRLG\\Preset.cpp", 2556, 0);
+            FOG_FreePool(pMemPool, pMap->pPopsOrientation, ".\\DRLG\\Preset.cpp", 2556, 0);
         }
 
         if (pMap->pPopsLocation)
         {
-            sub_0040B480(pMemPool, pMap->pPopsLocation, ".\\DRLG\\Preset.cpp", 2557, 0);
+            FOG_FreePool(pMemPool, pMap->pPopsLocation, ".\\DRLG\\Preset.cpp", 2557, 0);
         }
 
-        sub_0040B480(pMemPool, pMap, ".\\DRLG\\Preset.cpp", 2559, 0);
+        FOG_FreePool(pMemPool, pMap, ".\\DRLG\\Preset.cpp", 2559, 0);
         pMap = pNextMap;
     }
 }
@@ -2273,7 +2273,7 @@ void __fastcall DRLGPRESET_ResetDrlgMap(D2DrlgLevelStrc* pLevel, int bKeepPreset
 
     if (!bKeepPreset)
     {
-        sub_0040B480(pLevel->pDrlg->pMempool, pLevel->pPreset, ".\\DRLG\\Preset.cpp", 2906, 0);
+        FOG_FreePool(pLevel->pDrlg->pMempool, pLevel->pPreset, ".\\DRLG\\Preset.cpp", 2906, 0);
         pLevel->pPreset = 0;
     }
 }

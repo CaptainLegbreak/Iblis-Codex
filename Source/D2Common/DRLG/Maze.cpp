@@ -115,7 +115,7 @@ void __fastcall DRLGMAZE_PlaceSummonerPreset(D2DrlgLevelStrc* pLevel);
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
 
-void __fastcall sub_0040B480(D2PoolSystemStrc* pMemPool, void* pMemory, const char* szFile, int nLine, int n0); // 0x0040B480
+int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char* szFile, int nLine, int n0); // 0x0040B480
 
 unsigned int __fastcall SEED_RollLimitedRandomNumber(D2SeedStrc* pSeed, int nMax); // 0x0045C390
 
@@ -864,7 +864,7 @@ static void __stdcall DRLGMAZE_FillBlankMazeSpaces(D2DrlgLevelStrc* pLevel, int 
         }
     }
 
-    sub_0040B480(pMemPool, ppDrlgRooms, ".\\DRLG\\Maze.cpp", 648, 0);
+    FOG_FreePool(pMemPool, ppDrlgRooms, ".\\DRLG\\Maze.cpp", 648, 0);
 }
 
 // 0x00671430
