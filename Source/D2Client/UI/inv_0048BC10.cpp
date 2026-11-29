@@ -109,7 +109,7 @@ void __fastcall sub_004B9070(int nArg); // 0x004B9070
 
 extern "C" void __cdecl sub_004B90B0_SendState(); // 0x004B90B0
 
-int __fastcall sub_004B9A00(int nSoundId, int nArg1, int nArg2, int nArg3, int nArg4); // 0x004B9A00
+int __fastcall SOUNDINST_PlaySound(int nSoundId, int nArg1, int nArg2, int nArg3, int nArg4); // 0x004B9A00
 
 int __fastcall ITEM_GetItemUseSound(D2UnitStrc* pItem); // 0x004C1E20
 

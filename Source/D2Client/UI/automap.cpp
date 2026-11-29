@@ -3563,17 +3563,17 @@ void __cdecl AUTOMAP_FreeAutomap()
 // 0x0045A620
 void __cdecl AUTOMAP_InitAutomapColors()
 {
-    gabAutomapColors[0] = D2Win_10034_MixRGB(0, 0, 0xFF);
-    gabAutomapColors[1] = D2Win_10034_MixRGB(0xFF, 0, 0);
-    gabAutomapColors[2] = D2Win_10034_MixRGB(0xFF, 0, 0xFF);
-    gabAutomapColors[3] = D2Win_10034_MixRGB(0, 0xFF, 0);
-    gabAutomapColors[4] = D2Win_10034_MixRGB(0x44, 0x70, 0x74);
-    gabAutomapColors[5] = D2Win_10034_MixRGB(0x48, 0xA0, 0x34);
-    gabAutomapColors[6] = D2Win_10034_MixRGB(0xF4, 0xF4, 0xF4);
-    gabAutomapColors[7] = D2Win_10034_MixRGB(0x80, 0x80, 0x80);
-    gabAutomapColors[8] = D2Win_10034_MixRGB(0xF4, 0xF4, 0);
-    gabAutomapColors[9] = D2Win_10034_MixRGB(0, 0, 0xFF);
-    gabAutomapColors[10] = D2Win_10034_MixRGB(0, 0xFF, 0);
+    gabAutomapColors[0] = PALETTE_FindPaletteIndex(0, 0, 0xFF);
+    gabAutomapColors[1] = PALETTE_FindPaletteIndex(0xFF, 0, 0);
+    gabAutomapColors[2] = PALETTE_FindPaletteIndex(0xFF, 0, 0xFF);
+    gabAutomapColors[3] = PALETTE_FindPaletteIndex(0, 0xFF, 0);
+    gabAutomapColors[4] = PALETTE_FindPaletteIndex(0x44, 0x70, 0x74);
+    gabAutomapColors[5] = PALETTE_FindPaletteIndex(0x48, 0xA0, 0x34);
+    gabAutomapColors[6] = PALETTE_FindPaletteIndex(0xF4, 0xF4, 0xF4);
+    gabAutomapColors[7] = PALETTE_FindPaletteIndex(0x80, 0x80, 0x80);
+    gabAutomapColors[8] = PALETTE_FindPaletteIndex(0xF4, 0xF4, 0);
+    gabAutomapColors[9] = PALETTE_FindPaletteIndex(0, 0, 0xFF);
+    gabAutomapColors[10] = PALETTE_FindPaletteIndex(0, 0xFF, 0);
 }
 
 // 0x0045A710
