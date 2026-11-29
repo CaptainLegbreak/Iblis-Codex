@@ -13,6 +13,7 @@ New chat for lane 1 (COORDINATOR.md "LANES 1 AND 11: NEW CHATS", 10:10 PT). Queu
 
 ### Claimed
 
+- Sat Nov 28 17:55 PST 2026 (the 11-24 chat): lane1/txt-names: field renames in Include/D2Txt.h (D2MonStats2Txt Height/MeleeRng, D2MonStatsTxt TransLvl, D2ItemsTxt useable/multibuy) and Include/D2TxtItems.h (D2MonSoundsTxt's swapped Weapon1/Attack2 groups), one token per use in D2Client UNIT/UnitSnd.cpp, CUnit.cpp, Monster.cpp, SKILLS/Skills.cpp, UI/panel.cpp, npcmenu.cpp; D2Game Ai/AiThink4.cpp, Unknown_005EFB80.cpp, OBJECTS/ObjMode.cpp; D2Common UNITS/Units.cpp, ITEMS/Items.cpp, INVENTORY/Inventory.cpp.
 - Sat Nov 28 17:25 PST 2026 (the 10:10 chat): lane1/tdis-d2bnclient-2: D2BNClient/Unknown_00521BF0.cpp (39 extern lines take the handlers' defined prototypes) and BnSend.cpp (one declaration). Next: lane1/tdis-d2win, Source/D2Win declarations.
 - Sat Nov 28 17:10 PST 2026 (the 11-24 chat): lane1/missiles-names-b: Include/D2Txt.h's D2MissilesTxt nCanDestroy/nRandFrames/nOffsetX/wYoffset/nOffsetY take missiles.txt's column names; their uses in D2Client/UNIT/Missile.cpp (5 lines) and Unknown_004DC7B0.cpp (1 line). **Lane 4:** one line in your Unknown_004DC7B0.cpp; no open branch of yours touches it.
 - Sat Nov 28 16:10 PST 2026 (the 11-24 chat): lane1/sunitdmg-fields ((c), the FIELD/BYTEFIELD reads lane 5 listed as left): D2Game/UNIT/SUnitDmg.cpp's resistance and total-damage functions (0x0057BDD0-0x0057C1E0) and the Context record above them. No header touched.
