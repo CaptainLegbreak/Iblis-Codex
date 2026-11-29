@@ -216,7 +216,7 @@ static inline D2ItemStatCostTxt* ITEMS_GetItemStatCostTxtRecord(int nStatId)
     return 0;
 }
 
-static int sub_00624B90_FindStatIndex(D2StatsArrayStrc* pStatsArray, int nLayer_StatId)
+static inline int sub_00624B90_FindStatIndex(D2StatsArrayStrc* pStatsArray, int nLayer_StatId)
 {
     D2StatStrc* pStat = pStatsArray->pStat;
     int nMin = 0;
@@ -298,7 +298,7 @@ static int __stdcall STATLIST_FindFirstStatIndex(D2StatsArrayStrc* pStatsArray, 
 }
 
 // 0x00624C60
-static D2StatStrc* STATLIST_FindStat(D2StatsArrayStrc* pStatsArray, int nLayer_StatId)
+static inline D2StatStrc* STATLIST_FindStat(D2StatsArrayStrc* pStatsArray, int nLayer_StatId)
 {
     const int nIndex = sub_00624B90_FindStatIndex(pStatsArray, nLayer_StatId);
     if (nIndex < 0)
@@ -431,7 +431,7 @@ static void __stdcall STATLIST_InsertStatModOrFail(D2StatListExStrc* pStatListEx
 }
 
 // 0x00624ED0
-static int __stdcall STATLIST_GetBaseStat(D2StatListStrc* pStatList, int nLayer_StatId, D2ItemStatCostTxt* pItemStatCostTxtRecord)
+static inline int __stdcall STATLIST_GetBaseStat(D2StatListStrc* pStatList, int nLayer_StatId, D2ItemStatCostTxt* pItemStatCostTxtRecord)
 {
     D2StatListExStrc* pStatListEx = (D2StatListExStrc*)pStatList;
     D2StatStrc* pStat = STATLIST_FindStat(&pStatList->Stats, nLayer_StatId);
@@ -452,9 +452,8 @@ static int __stdcall STATLIST_GetBaseStat(D2StatListStrc* pStatList, int nLayer_
     return nValue;
 }
 
-// Kept noinline: a static whose callers here pass its arguments in registers (the #368 case).
 // 0x00624F40
-static __declspec(noinline) D2StatsArrayStrc* STATLIST_GetStatsArray(D2StatListExStrc* pStatList)
+static D2StatsArrayStrc* STATLIST_GetStatsArray(D2StatListExStrc* pStatList)
 {
     if (pStatList->dwFlags & 0x80000000)
         return &pStatList->FullStats;
@@ -462,7 +461,7 @@ static __declspec(noinline) D2StatsArrayStrc* STATLIST_GetStatsArray(D2StatListE
 }
 
 // 0x00624F60
-static int __stdcall STATLIST_GetTotalStat(D2StatListStrc* pStatList, int nLayer_StatId, D2ItemStatCostTxt* pItemStatCostTxtRecord)
+static inline int __stdcall STATLIST_GetTotalStat(D2StatListStrc* pStatList, int nLayer_StatId, D2ItemStatCostTxt* pItemStatCostTxtRecord)
 {
     D2StatListExStrc* pStatListEx = (D2StatListExStrc*)pStatList;
     D2StatStrc* pStat = STATLIST_FindStat((pStatList->dwFlags & STATLIST_EXTENDED) ? &pStatListEx->FullStats : &pStatList->Stats, nLayer_StatId);
@@ -699,7 +698,7 @@ int __stdcall STATLIST_GetBaseStatValue(D2StatListStrc* pStatList, int nStatId, 
 
 // The callers in the other modules pass an int for nLayer (each DLL had its own header).
 // 0x006253B0
-int __stdcall STATLIST_GetUnitBaseStat(D2UnitStrc* pUnit, int nStatId, unsigned short nLayer)
+inline int __stdcall STATLIST_GetUnitBaseStat(D2UnitStrc* pUnit, int nStatId, unsigned short nLayer)
 {
     if (!pUnit)
     {
@@ -2424,7 +2423,7 @@ void __stdcall STATLIST_AddStat(D2StatListStrc* pStatList, int nStatId, int nVal
 }
 
 // 0x006270B0
-int __stdcall STATLIST_SetStatValue(D2StatListStrc* pStatList, int nStatId, int nValue, unsigned short nLayer)
+inline int __stdcall STATLIST_SetStatValue(D2StatListStrc* pStatList, int nStatId, int nValue, unsigned short nLayer)
 {
     if (!pStatList)
     {

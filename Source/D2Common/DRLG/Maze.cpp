@@ -75,8 +75,7 @@ extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 
 
 void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
 
-// Kept noinline: a static whose callers here pass its arguments in registers (the #368 case).
-static __declspec(noinline) int __stdcall DRLGMAZE_LinkMazeRooms(D2DrlgRoomStrc* pDrlgRoom, int nDirection, D2DrlgRoomStrc* pNewRoomEx);
+static int __stdcall DRLGMAZE_LinkMazeRooms(D2DrlgRoomStrc* pDrlgRoom, int nDirection, D2DrlgRoomStrc* pNewRoomEx);
 
 static D2DrlgRoomStrc* DRLGMAZE_GetFreeLocationForRoomSouth(D2DrlgLevelStrc* pLevel);
 
@@ -292,7 +291,7 @@ static int DRLGMAZE_HasSingleRoomForDifficulty(D2DrlgLevelStrc* pLevel)
 }
 
 // 0x00670860
-static void DRLGMAZE_SetRoomSize(D2DrlgRoomStrc* pDrlgRoom)
+static inline void DRLGMAZE_SetRoomSize(D2DrlgRoomStrc* pDrlgRoom)
 {
     D2LvlMazeTxt* pMaze = pDrlgRoom->ptDrlgLevel->pMaze;
     pDrlgRoom->pDrlgCoord.nWidth = pMaze->dwSizeX;
@@ -361,13 +360,13 @@ static int __stdcall DRLGMAZE_LinkMazeRooms(D2DrlgRoomStrc* pDrlgRoom, int nDire
 }
 
 // 0x00670960
-static int DRLGMAZE_HasMapDS1(D2DrlgRoomStrc* pDrlgRoom)
+static inline int DRLGMAZE_HasMapDS1(D2DrlgRoomStrc* pDrlgRoom)
 {
     return !((pDrlgRoom->pMaze->dwFlags >> 1) & 1);
 }
 
 // 0x00670970
-static D2DrlgRoomStrc* __stdcall DRLGMAZE_SetPickedFileAndPresetId(D2DrlgRoomStrc* pDrlgRoom, int nLevelPrest, int nPickedFile, int bResetFlag)
+static inline D2DrlgRoomStrc* __stdcall DRLGMAZE_SetPickedFileAndPresetId(D2DrlgRoomStrc* pDrlgRoom, int nLevelPrest, int nPickedFile, int bResetFlag)
 {
     D2DrlgPresetRoomStrc* pMaze = pDrlgRoom->pMaze;
     pMaze->nLevelPrest = nLevelPrest;
@@ -611,7 +610,7 @@ void __stdcall DRLGMAZE_MergeMazeRooms(D2DrlgRoomStrc* pDrlgRoom)
 }
 
 // 0x00670D70
-static D2DrlgRoomStrc* __stdcall DRLGMAZE_PlaceAdjacentPresetRoom(D2DrlgRoomStrc* pDrlgRoom, int nDirection, int bMergeRooms)
+static inline D2DrlgRoomStrc* __stdcall DRLGMAZE_PlaceAdjacentPresetRoom(D2DrlgRoomStrc* pDrlgRoom, int nDirection, int bMergeRooms)
 {
     D2DrlgRoomStrc* pNewRoomEx = DRLGROOM_AllocRoomEx(pDrlgRoom->ptDrlgLevel, 2);
     DRLGMAZE_SetRoomSize(pNewRoomEx);
@@ -632,7 +631,7 @@ static D2DrlgRoomStrc* __stdcall DRLGMAZE_PlaceAdjacentPresetRoom(D2DrlgRoomStrc
 }
 
 // 0x00670DE0
-static D2DrlgRoomStrc* __stdcall DRLGMAZE_InitRoomFixedPreset(D2DrlgRoomStrc* pDrlgRoom, int nDirection, int nLvlPrestId, int nFile, int bUseInitPreset)
+static inline D2DrlgRoomStrc* __stdcall DRLGMAZE_InitRoomFixedPreset(D2DrlgRoomStrc* pDrlgRoom, int nDirection, int nLvlPrestId, int nFile, int bUseInitPreset)
 {
     D2DrlgRoomStrc* pNewRoomEx = DRLGROOM_AllocRoomEx(pDrlgRoom->ptDrlgLevel, 2);
     DRLGMAZE_SetRoomSize(pNewRoomEx);
@@ -658,7 +657,7 @@ static D2DrlgRoomStrc* __stdcall DRLGMAZE_InitRoomFixedPreset(D2DrlgRoomStrc* pD
 }
 
 // 0x00670E70
-static D2DrlgRoomStrc* __stdcall DRLGMAZE_AddAdjacentMazeRoom(D2DrlgRoomStrc* pDrlgRoom, int bMergeRooms, int nDirection)
+static inline D2DrlgRoomStrc* __stdcall DRLGMAZE_AddAdjacentMazeRoom(D2DrlgRoomStrc* pDrlgRoom, int bMergeRooms, int nDirection)
 {
     D2DrlgRoomStrc* pNewRoomEx = DRLGMAZE_PlaceAdjacentPresetRoom(pDrlgRoom, nDirection, bMergeRooms);
     if (pNewRoomEx)
@@ -1652,7 +1651,7 @@ static inline unsigned int SEED_RollRandomNumber(D2SeedStrc* pSeed)
 }
 
 // 0x006735F0
-void __fastcall DRLGMAZE_RollAct_1_2_3_BasicPresets(D2DrlgLevelStrc* pLevel)
+inline void __fastcall DRLGMAZE_RollAct_1_2_3_BasicPresets(D2DrlgLevelStrc* pLevel)
 {
     int nLevelPrestId;
     switch (pLevel->nLevelType)
@@ -1762,7 +1761,7 @@ static void __stdcall DRLGMAZE_BuildRoomPresetArea(D2DrlgRoomStrc* pDrlgRoom, D2
 }
 
 // 0x00673AF0
-static void DRLGMAZE_RollBasicPresets(D2DrlgLevelStrc* pLevel)
+static inline void DRLGMAZE_RollBasicPresets(D2DrlgLevelStrc* pLevel)
 {
     D2DrlgRoomStrc* pDrlgRoom = pLevel->ptRoomFirst;
     while (pDrlgRoom)

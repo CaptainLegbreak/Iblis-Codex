@@ -385,7 +385,7 @@ void __fastcall COLLISION_FreeRoomCollisionGrid(D2PoolSystemStrc* pMemPool, D2Ac
 }
 
 // 0x0064CA50
-static unsigned short __fastcall COLLISION_CheckCollisionMask(D2ActiveRoomStrc* pRoom, int nX, int nY, unsigned short nMask)
+static inline unsigned short __fastcall COLLISION_CheckCollisionMask(D2ActiveRoomStrc* pRoom, int nX, int nY, unsigned short nMask)
 {
     pRoom = COLLISION_GetRoomBySubTileCoordinates(pRoom, nX, nY);
     if (pRoom)
@@ -708,7 +708,7 @@ void __fastcall COLLISION_SetCollisionMaskForBoundingBoxRecursively(D2ActiveRoom
 }
 
 // 0x0064D0D0
-static void __fastcall COLLISION_CreateBoundingBox(D2BoundingBoxStrc* pBoundingBox, int nCenterX, int nCenterY, unsigned int nSizeX, unsigned int nSizeY)
+static inline void __fastcall COLLISION_CreateBoundingBox(D2BoundingBoxStrc* pBoundingBox, int nCenterX, int nCenterY, unsigned int nSizeX, unsigned int nSizeY)
 {
     pBoundingBox->nLeft = nCenterX - (nSizeX / 2);
     pBoundingBox->nRight = pBoundingBox->nLeft + nSizeX - 1;
@@ -1002,7 +1002,7 @@ inline void COLLISION_CreateBoundingBoxInline(D2BoundingBoxStrc* pBoundingBox, i
 }
 
 // 0x0064D800
-unsigned short __stdcall COLLISION_CheckMaskWithSizeXY(D2ActiveRoomStrc* pRoom, int nX, int nY, unsigned int nSizeX, unsigned int nSizeY, unsigned short nMask)
+inline unsigned short __stdcall COLLISION_CheckMaskWithSizeXY(D2ActiveRoomStrc* pRoom, int nX, int nY, unsigned int nSizeX, unsigned int nSizeY, unsigned short nMask)
 {
     D2BoundingBoxStrc pBoundingBox;
 
@@ -1096,7 +1096,7 @@ static void __fastcall COLLISION_ResetCollisionMaskWithAdjacentCells(D2ActiveRoo
 }
 
 // 0x0064DB70
-static void __fastcall COLLISION_ResetCellCollisionMask(D2ActiveRoomStrc* pRoom, int nX, int nY, unsigned short nMask)
+static inline void __fastcall COLLISION_ResetCellCollisionMask(D2ActiveRoomStrc* pRoom, int nX, int nY, unsigned short nMask)
 {
     pRoom = COLLISION_GetRoomBySubTileCoordinates(pRoom, nX, nY);
     if (pRoom)
@@ -1151,7 +1151,7 @@ static void __fastcall COLLISION_SetCollisionMaskCross(D2ActiveRoomStrc* pRoom, 
 }
 
 // 0x0064DDB0
-static void __fastcall sub_0064DDB0_SetCollisionMask(D2ActiveRoomStrc* pRoom, int nX, int nY, unsigned short nMask)
+static inline void __fastcall sub_0064DDB0_SetCollisionMask(D2ActiveRoomStrc* pRoom, int nX, int nY, unsigned short nMask)
 {
     pRoom = COLLISION_GetRoomBySubTileCoordinates(pRoom, nX, nY);
     if (pRoom)
@@ -1169,7 +1169,7 @@ static void __fastcall sub_0064DDB0_SetCollisionMask(D2ActiveRoomStrc* pRoom, in
 }
 
 // 0x0064DDF0
-static void __fastcall COLLISION_SetCollisionMaskForSquare(D2ActiveRoomStrc* pRoom, int nX, int nY, unsigned short nMask)
+static inline void __fastcall COLLISION_SetCollisionMaskForSquare(D2ActiveRoomStrc* pRoom, int nX, int nY, unsigned short nMask)
 {
     D2BoundingBoxStrc pBoundingBox;
     COLLISION_CreateBoundingBox(&pBoundingBox, nX, nY, 3, 3);

@@ -213,7 +213,7 @@ static void DRLGOUTSIEGE_PlaceCaves(D2DrlgLevelStrc* pLevel)
 // build: symbol ?DRLGOUTSIEGE_InitAct5OutdoorLevel@@YIXPAUD2DrlgLevelStrc@@@Z 0x0067E600
 // build: symbol ?DRLGOUTSIEGE_PlaceSpecialPresets@@YGXPAUD2DrlgLevelStrc@@@Z 0x0067E160
 // 0x0067DB00
-static int __stdcall DRLGOUTSIEGE_SpawnPresetAtLvlLinkCell(D2DrlgOutdoorInfoStrc* pInfo, int nX, int nY, D2DrlgLevelStrc* pLevel, int nPresetId)
+static inline int __stdcall DRLGOUTSIEGE_SpawnPresetAtLvlLinkCell(D2DrlgOutdoorInfoStrc* pInfo, int nX, int nY, D2DrlgLevelStrc* pLevel, int nPresetId)
 {
     if (DRLGGRID_GetGridEntry(&pInfo->pGrid[2], nX, nY) & 0x400)
     {
@@ -264,7 +264,7 @@ void __stdcall DRLGOUTSIEGE_PlaceBarricadeEntrancesAndExits(D2DrlgLevelStrc* pLe
 }
 
 // 0x0067DCA0
-static void DRLGOUTSIEGE_MarkBottomRightLvlLinkCells(D2DrlgLevelStrc* pLevel)
+static inline void DRLGOUTSIEGE_MarkBottomRightLvlLinkCells(D2DrlgLevelStrc* pLevel)
 {
     D2DrlgOutdoorInfoStrc* pInfo = pLevel->pOutdoors;
 
@@ -276,7 +276,7 @@ static void DRLGOUTSIEGE_MarkBottomRightLvlLinkCells(D2DrlgLevelStrc* pLevel)
 }
 
 // 0x0067DCE0
-int __fastcall DRLGOUTSIEGE_GetBorderLookupId(D2DrlgLevelStrc* pLevel)
+inline int __fastcall DRLGOUTSIEGE_GetBorderLookupId(D2DrlgLevelStrc* pLevel)
 {
     return (pLevel->eLevelId == LEVEL_TUNDRAWASTELANDS) + 4;
 }

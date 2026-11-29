@@ -41,7 +41,7 @@ int __stdcall COMPOSIT_GetWeaponClassIdFromCode(int nWeaponClassCode)
     return 0;
 }
 
-static D2CharStatsTxt* DATATBLS_GetCharStatsTxtRecord(int nClass)
+static inline D2CharStatsTxt* DATATBLS_GetCharStatsTxtRecord(int nClass)
 {
     if (nClass >= 0 && nClass < sgptDataTables->nCharStatsTxtRecordCount)
     {

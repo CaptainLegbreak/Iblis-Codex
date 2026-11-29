@@ -51,9 +51,8 @@ int __stdcall FOG_GetRowFromTxt(void* pLinker, const char* szText, int nColumn);
 
 static int __stdcall sub_00668600_CubeMainInputParser(D2CubeInputItem* pCubeInput, char* szInput);
 
-// Kept noinline: a static whose callers here pass its arguments in registers (the #368 case).
 // 0x00668510
-static __declspec(noinline) void sub_00668510_MakeCode(const char* szText, char* szCode)
+static void sub_00668510_MakeCode(const char* szText, char* szCode)
 {
     if (!szText[0])
     {
@@ -120,7 +119,7 @@ char* __stdcall sub_M116_Emit_006543C0(char* szText, char** ppOut)
 }
 
 // 0x00668590
-static char* sub_00668590_NextSetToken(char** ppString, const char* szSet)
+static inline char* sub_00668590_NextSetToken(char** ppString, const char* szSet)
 {
     char* szToken = *ppString;
     *ppString += strcspn(szToken, szSet);
@@ -137,7 +136,7 @@ static char* sub_00668590_NextSetToken(char** ppString, const char* szSet)
 }
 
 // 0x006685C0
-static int sub_006685C0_NextSetTokenInt(char** ppString, const char* szSet)
+static inline int sub_006685C0_NextSetTokenInt(char** ppString, const char* szSet)
 {
     char* szToken = *ppString;
     *ppString += strcspn(szToken, szSet);

@@ -137,19 +137,19 @@ int __fastcall DRLGGRID_IsGridValid(D2DrlgGridStrc* pGrid)
 }
 
 // 0x0067C4A0
-int __fastcall DRLGGRID_IsPointInsideGridArea(D2DrlgGridStrc* pDrlgGrid, int nX, int nY)
+inline int __fastcall DRLGGRID_IsPointInsideGridArea(D2DrlgGridStrc* pDrlgGrid, int nX, int nY)
 {
     return nX >= 0 && nX < pDrlgGrid->nWidth && nY >= 0 && nY < pDrlgGrid->nHeight ? 1 : 0;
 }
 
 // 0x0067C4D0
-static int* __stdcall DRLGGRID_GetCellFlagsPointer(D2DrlgGridStrc* pGrid, int nX, int nY)
+static inline int* __stdcall DRLGGRID_GetCellFlagsPointer(D2DrlgGridStrc* pGrid, int nX, int nY)
 {
     return &pGrid->pCellsFlags[pGrid->pCellsRowOffsets[nY] + nX];
 }
 
 // 0x0067C4F0
-void __fastcall DRLGGRID_AlterGridFlag(D2DrlgGridStrc* pGrid, int nX, int nY, int nFlag, int eOperation)
+inline void __fastcall DRLGGRID_AlterGridFlag(D2DrlgGridStrc* pGrid, int nX, int nY, int nFlag, int eOperation)
 {
     gpfnDrlgGridFlagOperations[eOperation](DRLGGRID_GetCellFlagsPointer(pGrid, nX, nY), nFlag);
 }

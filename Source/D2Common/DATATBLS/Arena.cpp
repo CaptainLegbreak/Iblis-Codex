@@ -209,7 +209,7 @@ int __fastcall DATATBLS_GetCharTemplateTxtRecordCount()
 }
 
 // 0x00665770
-D2CharTemplateTxt* __fastcall DATATBLS_GetCharTemplateTxtRecord(int nTemplate, int nLevel)
+inline D2CharTemplateTxt* __fastcall DATATBLS_GetCharTemplateTxtRecord(int nTemplate, int nLevel)
 {
     ARENA_ASSERT(nTemplate > 0, 245);
     const int nIndex = gnCharTemplateStartIds[nLevel] + nTemplate - 1;

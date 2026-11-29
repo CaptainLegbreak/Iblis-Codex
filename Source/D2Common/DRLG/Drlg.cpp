@@ -515,7 +515,7 @@ static int SKILLS_IsPointNearRoom(D2ActiveRoomStrc* pRoom, int nX, int nY, int n
 }
 
 // 0x006419A0
-static int DRLG_IsUnitAlive(D2UnitStrc* pUnit) {
+static inline int DRLG_IsUnitAlive(D2UnitStrc* pUnit) {
  if(!pUnit) return 0;
  switch(pUnit->dwUnitType) {
  case UNIT_PLAYER:
@@ -1291,7 +1291,7 @@ D2DrlgLevelStrc* __fastcall DRLG_AllocLevel(D2DrlgStrc* pDrlg, int nLevelId)
 }
 
 // 0x00642BB0
-D2DrlgLevelStrc* __stdcall DRLG_GetLevel(D2DrlgStrc* pDrlg, int nLevelId)
+inline D2DrlgLevelStrc* __stdcall DRLG_GetLevel(D2DrlgStrc* pDrlg, int nLevelId)
 {
     for (D2DrlgLevelStrc* pLevel = pDrlg->pLevel; pLevel; pLevel = pLevel->pNextLevel)
     {
