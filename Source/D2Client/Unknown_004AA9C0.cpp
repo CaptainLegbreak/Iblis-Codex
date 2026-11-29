@@ -779,7 +779,7 @@ static void __stdcall SKILLTREE_DrawSkillIcon(int nSkillId, D2SkillsTxt* pSkills
         pwText[9] = 0;
         unsigned int adwLevel[3];
         wsprintfA((char*)adwLevel, gszFormatD, nSkillLevel);
-        sub_00526320_ToUnicode((Unicode*)adwText, (const char*)adwLevel, 9);
+        UNICODE_ToUnicode((Unicode*)adwText, (const char*)adwLevel, 9);
         if (nSkillLevel > 9)
         {
             D2Win_10127_SetFont(4);
@@ -841,7 +841,7 @@ void __cdecl SKILLTREE_Refresh()
     wszText[8] = 0;
     wszText[9] = 0;
     wsprintfA(szText, "%i", STATLIST_GetUnitBaseStat(pPlayer, STAT_SKILLPTS, 0));
-    sub_00526320_ToUnicode(wszText, szText, 9);
+    UNICODE_ToUnicode(wszText, szText, 9);
 
     D2UnitStrc* pUnit = CUNIT_GetPlayerUnit();
     if ((pUnit && STATES_CheckState(pUnit, STATE_UNINTERRUPTABLE)) || gbSkillPointsHighlight)
@@ -948,7 +948,7 @@ void __cdecl SKILLTREE_Draw()
         Unicode wszText[10];
         char szText[12];
         wsprintfA(szText, "%d", gbInSkillPanelDraw);
-        sub_00526320_ToUnicode(wszText, szText, 9);
+        UNICODE_ToUnicode(wszText, szText, 9);
         const int nX = gnScreenWidth - gnPanelOffsetX;
         TEXT_DrawCenteredText(nX - 0x41, gnScreenHeight + gnPanelOffsetY - 0x190, nX - 0x19, wszText, 0);
     }

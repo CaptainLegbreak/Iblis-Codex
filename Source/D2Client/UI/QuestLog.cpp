@@ -340,7 +340,7 @@ static void TEXT_BuildQuestText(D2QuestTextMsgStrc* pMsg)
                 Unicode wszNumber[10];
                 char szNumber[6];
                 sprintf(szNumber, gszFormatD, sub_004A1950_GetActNumber(pTexts));
-                sub_00526320_ToUnicode(wszNumber, szNumber, 9);
+                UNICODE_ToUnicode(wszNumber, szNumber, 9);
                 sub_005267E0(pMsg->wszText, pString);
                 D2_ASSERT(UNICODE_StrLen(pString) < 0x118, 0x4FA);
                 Unicode::strcat(pMsg->wszText, wszNumber);
@@ -396,7 +396,7 @@ static void TEXT_BuildQuestText(D2QuestTextMsgStrc* pMsg)
             }
             else
             {
-                sub_005269D0_FormatText(300, pMsg->wszText, D2LANG_GetStringFromTblIndex(0x5860), gtQuestLog.nQuestParam);
+                UNICODE_Sprintf(300, pMsg->wszText, D2LANG_GetStringFromTblIndex(0x5860), gtQuestLog.nQuestParam);
             }
         }
 

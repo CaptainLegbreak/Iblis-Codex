@@ -1819,7 +1819,7 @@ void __cdecl MAINMENUS_CreateVideoScreen()
         SStrCopy(pFound, "2000 - 2016", 0x7FFFFFFF);
         SStrCopy(pFound + SStrLen("2000 - 2016"), szTail, 0x7FFFFFFF);
     }
-    sub_00526320_ToUnicode((Unicode*)wszText, szText, 0x200);
+    UNICODE_ToUnicode((Unicode*)wszText, szText, 0x200);
     sub_004FC9B0_SetText(pControl, (Unicode*)wszText, 4, 0, 0);
     sub_004FC9B0_SetText(pControl, D2LANG_GetStringFromTblIndex(0x13F1), 4, 0, 0);
     D2WIN_SetDrawCursor(0);
@@ -3088,7 +3088,7 @@ void __cdecl MAINMENUS_ShowCurrentGateway()
     Unicode wszText[0x100];
     for (int i = 0; i < 0x100; ++i)
         wszText[i].wChar = 0;
-    sub_00526320_ToUnicode(wszText, szText, 0x100);
+    UNICODE_ToUnicode(wszText, szText, 0x100);
 
     Unicode wszFormat[0x100];
     for (int i = 0; i < 0x100; ++i)
@@ -3099,7 +3099,7 @@ void __cdecl MAINMENUS_ShowCurrentGateway()
     for (int i = 0; i < 0x100; ++i)
         wszOut[i].wChar = 0;
     memset(wszOut, 0, 0x100);
-    sub_005269D0_FormatText(0x100, wszOut, wszFormat, wszText);
+    UNICODE_Sprintf(0x100, wszOut, wszFormat, wszText);
 
     for (int i = 0; i < UNICODE_StrLen(wszOut); ++i)
     {
@@ -4749,7 +4749,7 @@ int __fastcall MAINMENUS_JoinGame(const char* szGameName, unsigned short wFlags,
                 Unicode wszName[256];
                 sub_00526F20_ToUnicode(wszName, gpLaunchRecord->szJoinGameName, 256);
                 D2MCPClientCloseMCP();
-                sub_005269D0_FormatText(256, wszText, D2LANG_GetStringFromTblIndex(0x2B89), wszName);
+                UNICODE_Sprintf(256, wszText, D2LANG_GetStringFromTblIndex(0x2B89), wszName);
                 MAINMENUS_DestroyControls();
                 void* pSaved = gatControlTemplates[0xE0].unk0x28;
                 gatControlTemplates[0xE0].unk0x28 = gaGlobal_007089C4;
@@ -5419,7 +5419,7 @@ void __cdecl MAINMENUS_CreateRealmCharacter()
                     sub_005267E0(wszTail, D2LANG_GetStringFromTblIndex(0x145F));
                     char szName[80];
                     sprintf(szName, "%s", gpLaunchRecord->szCharName);
-                    sub_00526320_ToUnicode(wszName, szName, 100);
+                    UNICODE_ToUnicode(wszName, szName, 100);
                     Unicode::strcat(wszText, wszName);
                     Unicode::strcat(wszText, wszTail);
                     MAINMENUS_ShowText(wszText, MAINMENUS_CreateCharCreateScreen);
@@ -5430,7 +5430,7 @@ void __cdecl MAINMENUS_CreateRealmCharacter()
                 Unicode wszText[256];
                 Unicode wszName[256];
                 sub_00526F20_ToUnicode(wszName, gpLaunchRecord->szCharName, 256);
-                sub_005269D0_FormatText(256, wszText, D2LANG_GetStringFromTblIndex(0x2B33), wszName);
+                UNICODE_Sprintf(256, wszText, D2LANG_GetStringFromTblIndex(0x2B33), wszName);
                 MAINMENUS_ShowText(wszText, MAINMENUS_CreateCharCreateScreen);
                 return;
             }

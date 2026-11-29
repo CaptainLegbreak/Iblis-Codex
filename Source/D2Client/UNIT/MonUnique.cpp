@@ -251,7 +251,7 @@ void __fastcall MONUNIQUE_SetMonsterHoverName(D2UnitStrc* pUnit, int nMode, int 
     }
     char szSpace[8];
     strcpy(szSpace, " ");
-    sub_00526320_ToUnicode(gwszNameSeparator, szSpace, 2);
+    UNICODE_ToUnicode(gwszNameSeparator, szSpace, 2);
 
     D2SeedStrc* pSeed = &pUnit->pSeed;
     unsigned short nNameSeed = MONUNIQUE_GetMonsterDataWord14(pUnit);

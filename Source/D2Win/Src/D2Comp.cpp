@@ -1925,10 +1925,10 @@ int __fastcall D2COMP_DrawCompositeLabel(D2CompositeUnitStrc* unit)
  }
  Unicode decoration[256];
  if(UNICODE_StrLen((Unicode*)unit->wszGuildTag)){
-  sub_00526320_ToUnicode(decoration,gszGuildPrefix,256);
+  UNICODE_ToUnicode(decoration,gszGuildPrefix,256);
   Unicode::strcat(text,decoration);
   Unicode::strcat(text,(Unicode*)unit->wszGuildTag);
-  sub_00526320_ToUnicode(decoration,gszGuildSuffix,256);
+  UNICODE_ToUnicode(decoration,gszGuildSuffix,256);
   Unicode::strcat(text,decoration);
  }
  D2Win_10127_SetFont(12);
@@ -1970,14 +1970,14 @@ int __fastcall D2COMP_DrawCompositeHover(D2CompositeUnitStrc* pCompositeUnit)
 
     if (pCompositeUnit->dwProductCode == 'D2XP')
     {
-        sub_00526320_ToUnicode(wszText, "Expansion", 256);
+        UNICODE_ToUnicode(wszText, "Expansion", 256);
         D2COMP_AddHoverTextLine(wszText, lines, &nCount, &nWidth, &nHeight);
     }
 
     const int nType = pCompositeUnit->nUnitIndex;
     if (nType == 19)
     {
-        sub_00526320_ToUnicode(wszText, "Moderator", 256);
+        UNICODE_ToUnicode(wszText, "Moderator", 256);
         D2COMP_AddHoverTextLine(wszText, lines, &nCount, &nWidth, &nHeight);
 ShowLevel:
         {
@@ -1985,7 +1985,7 @@ ShowLevel:
             if (nLevel > 0)
             {
                 memset(wszText, 0, sizeof(wszText));
-                sub_005269D0_FormatText(256, wszText, D2LANG_GetStringFromTblIndex(5017), nLevel);
+                UNICODE_Sprintf(256, wszText, D2LANG_GetStringFromTblIndex(5017), nLevel);
                 D2COMP_AddHoverTextLine(wszText, lines, &nCount, &nWidth, &nHeight);
 
                 if (pCompositeUnit->dwFlags & gdwBitMasks[5])
@@ -1993,7 +1993,7 @@ ShowLevel:
                     D2COMP_AddHoverTextLine(D2LANG_GetStringFromTblIndex(5016), lines, &nCount, &nWidth, &nHeight);
                 }
 
-                sub_00526320_ToUnicode(wszText, "Realm: ", 256);
+                UNICODE_ToUnicode(wszText, "Realm: ", 256);
                 Unicode::strcat(wszText, (Unicode*)pCompositeUnit->wszRealmName);
                 D2COMP_AddHoverTextLine(wszText, lines, &nCount, &nWidth, &nHeight);
             }
@@ -2001,34 +2001,34 @@ ShowLevel:
     }
     else if (nType == 20)
     {
-        sub_00526320_ToUnicode(wszText, "Sysop", 256);
+        UNICODE_ToUnicode(wszText, "Sysop", 256);
         D2COMP_AddHoverTextLine(wszText, lines, &nCount, &nWidth, &nHeight);
         nColor = 3;
     }
     else if (nType == 18)
     {
-        sub_00526320_ToUnicode(wszText, "Blizzard Rep", 256);
+        UNICODE_ToUnicode(wszText, "Blizzard Rep", 256);
         D2COMP_AddHoverTextLine(wszText, lines, &nCount, &nWidth, &nHeight);
         nColor = 3;
     }
     else if (nType == 23)
     {
-        sub_00526320_ToUnicode(wszText, "Speaker", 256);
+        UNICODE_ToUnicode(wszText, "Speaker", 256);
         D2COMP_AddHoverTextLine(wszText, lines, &nCount, &nWidth, &nHeight);
     }
     else if (nType == 21)
     {
-        sub_00526320_ToUnicode(wszText, "Referee", 256);
+        UNICODE_ToUnicode(wszText, "Referee", 256);
         D2COMP_AddHoverTextLine(wszText, lines, &nCount, &nWidth, &nHeight);
     }
     else if (nType == 22)
     {
-        sub_00526320_ToUnicode(wszText, "Chat", 256);
+        UNICODE_ToUnicode(wszText, "Chat", 256);
         D2COMP_AddHoverTextLine(wszText, lines, &nCount, &nWidth, &nHeight);
     }
     else if (nType == 24)
     {
-        sub_00526320_ToUnicode(wszText, "Open Character", 256);
+        UNICODE_ToUnicode(wszText, "Open Character", 256);
         D2COMP_AddHoverTextLine(wszText, lines, &nCount, &nWidth, &nHeight);
     }
     else
@@ -2073,11 +2073,11 @@ ShowLevel:
             break;
         }
 
-        sub_00526320_ToUnicode(wszText, szProduct, 256);
+        UNICODE_ToUnicode(wszText, szProduct, 256);
         D2COMP_AddHoverTextLine(wszText, lines, &nCount, &nWidth, &nHeight);
     }
 
-    sub_00526320_ToUnicode(wszText, "Account Name: ", 256);
+    UNICODE_ToUnicode(wszText, "Account Name: ", 256);
     Unicode::strcat(wszText, (Unicode*)pCompositeUnit->wszAccountName);
     D2COMP_AddHoverTextLine(wszText, lines, &nCount, &nWidth, &nHeight);
 

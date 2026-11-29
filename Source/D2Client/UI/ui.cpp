@@ -395,7 +395,7 @@ const char* __fastcall ROSTER_GetPortalOwnerName(int nUnitId);                  
 
 const Unicode* __fastcall D2LANG_GetStringByReferenceString(const char* szKey);                                       // 0x00524E20
 
-Unicode* __fastcall sub_00526320_ToUnicode(Unicode* pDest, const char* szSource, int nLength); // 0x00526320
+Unicode* __fastcall UNICODE_ToUnicode(Unicode* pDest, const char* szSource, int nLength); // 0x00526320
 
 
 void __fastcall sub_005272B0_FormatText(Unicode* pDst, const Unicode* pText, const Unicode* pFormat, int nMaxLength, int nLanguage); // 0x005272B0
@@ -590,7 +590,7 @@ int __cdecl WINMAIN_IsHardcore();                                               
 
 D2CelFileStrc* __fastcall ARCHIVE_LoadClientCellFile(const char* szFile, int nType);                             // 0x004788B0
 
-void __cdecl sub_005269D0_FormatText(int nBufferSize, Unicode* pDst, const Unicode* pFormat, ...);                  // 0x005269D0
+void __cdecl UNICODE_Sprintf(int nBufferSize, Unicode* pDst, const Unicode* pFormat, ...);                  // 0x005269D0
 
 int gbDeathScreenShown;                                                                            // 0x007A2890
 
@@ -1076,7 +1076,7 @@ static int __stdcall UI_GetRosterHoverName(D2UnitStrc* pUnit, Unicode* pDst, int
     {
         return 0;
     }
-    sub_00526320_ToUnicode(pDst, szName, 0x80);
+    UNICODE_ToUnicode(pDst, szName, 0x80);
     *pValue = ROSTER_GetOtherPartyLife(nIndex) * 128 / 100;
     *pFlag = 0;
     D2UnitStrc* pPlayer = CUNIT_GetPlayerUnit();
@@ -1205,7 +1205,7 @@ void __cdecl UI_DrawDeathScreen()
         {
             if (!STATLIST_UnitGetStatValue(pPlayer, STAT_GOLDLOST, 0))
                 goto second_text;
-            sub_005269D0_FormatText(0x100, wszText, D2LANG_GetStringFromTblIndex(0x13E6), STATLIST_UnitGetStatValue(pPlayer, STAT_GOLDLOST, 0));
+            UNICODE_Sprintf(0x100, wszText, D2LANG_GetStringFromTblIndex(0x13E6), STATLIST_UnitGetStatValue(pPlayer, STAT_GOLDLOST, 0));
         }
         nY += 0x30;
         D2Win_10127_SetFont(2);
@@ -1905,7 +1905,7 @@ void __fastcall UI_OpenGoldPanel(int nMode)
     memset(wszText, 0, sizeof(wszText));
     if (nMode == 5)
     {
-        sub_005269D0_FormatText(0x100, wszText, D2LANG_GetStringFromTblIndex(nStringId), STATLIST_UnitGetStatValue(CUNIT_GetPlayerUnit(), STAT_GOLDBANK, 0) + STATLIST_UnitGetStatValue(CUNIT_GetPlayerUnit(), STAT_GOLD, 0));
+        UNICODE_Sprintf(0x100, wszText, D2LANG_GetStringFromTblIndex(nStringId), STATLIST_UnitGetStatValue(CUNIT_GetPlayerUnit(), STAT_GOLDBANK, 0) + STATLIST_UnitGetStatValue(CUNIT_GetPlayerUnit(), STAT_GOLD, 0));
     }
     else
     {

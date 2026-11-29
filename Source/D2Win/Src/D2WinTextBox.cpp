@@ -1559,7 +1559,7 @@ void __fastcall TEXTBOX_AddUtf8TextColored(D2WinControlStrc* pTextBox, const cha
         wszText[i].wChar = 0;
 
     D2_ASSERT(pTextBox, 0x11E);
-    sub_00526E40_Utf8ToUnicode(wszText, szText, 1024);
+    UNICODE_Utf8ToUnicode(wszText, szText, 1024);
     TEXTBOX_AddLine(static_cast<D2WinTextBoxStrc*>(pTextBox), wszText, nColor, 0, 0);
 }
 

@@ -2180,7 +2180,7 @@ static int CHATDLG_NotifyCommand(const char* szText, const char* szCommand)
                 strcpy(szMessage, "Player entering/leaving notifications are enabled.");
             else
                 strcpy(szMessage, "Player entering/leaving notifications are disabled.");
-            sub_00526320_ToUnicode((Unicode*)wszMessage, szMessage, 0x200);
+            UNICODE_ToUnicode((Unicode*)wszMessage, szMessage, 0x200);
             if (gpChatTextBox)
                 sub_004FC9B0_SetText(gpChatTextBox, (Unicode*)wszMessage, 3, 0, 1);
         }
@@ -2717,7 +2717,7 @@ int __stdcall CHATDLG_OnToggleButton(int nArg)
         else if (rand() % 1000 == 0 && rand() % 1000 == 0)
         {
             UnicodeChar wszText[20];
-            sub_00526320_ToUnicode(wszText, "Moooooooo!", 12);
+            UNICODE_ToUnicode(wszText, "Moooooooo!", 12);
             PrintTextBox(wszText, 9);
         }
         else
@@ -2769,7 +2769,7 @@ void __cdecl CHATDLG_UpdateNameListText()
     else
         sub_004F9740_SetControlState(gpNamesButton, 0);
 
-    sub_00526E40_Utf8ToUnicode(wszText, szText, 0x200);
+    UNICODE_Utf8ToUnicode(wszText, szText, 0x200);
     sub_004FC9B0_SetText(gpControlMain, wszText, 1, 0, 0);
 }
 
@@ -3222,7 +3222,7 @@ void __fastcall CHATDLG_FillLadderList(int nStart, int nCount, int nNameLength, 
             CHATDLG_CopyName(szName);
             sub_00526F20_ToUnicode(wszFormat, "Player '%s' is not on the ladder.", 0x100);
             sub_00526F20_ToUnicode(wszName, szName, 0x100);
-            sub_005269D0_FormatText(0x100, wszText, wszFormat, wszName);
+            UNICODE_Sprintf(0x100, wszText, wszFormat, wszName);
         }
 
         CHATDLG_ShowWait(wszText, 0);
@@ -4321,7 +4321,7 @@ static int CHATDLG_ReplyCommand(const char* szText, const char* szCommand)
                 Unicode wszMessage[0x100] = {};
 // build: symbol ?gszNobodyToReply@* 0x006D561C
                 sprintf(szMessage, gszNobodyToReply);
-                sub_00526320_ToUnicode(wszMessage, szMessage, 0x100);
+                UNICODE_ToUnicode(wszMessage, szMessage, 0x100);
                 if (gpChatTextBox)
                     sub_004FC9B0_SetText(gpChatTextBox, wszMessage, 1, 0, 1);
                 return 1;
@@ -4337,7 +4337,7 @@ static int CHATDLG_ReplyCommand(const char* szText, const char* szCommand)
                 Unicode wszMessage[0x100];
 // build: symbol ?gszCorrectUsage@* 0x006D55F8
                 sprintf(szMessage, gszCorrectUsage, szCommand);
-                sub_00526320_ToUnicode(wszMessage, szMessage, 0x100);
+                UNICODE_ToUnicode(wszMessage, szMessage, 0x100);
                 if (gpChatTextBox)
                     sub_004FC9B0_SetText(gpChatTextBox, wszMessage, 1, 0, 1);
                 return 1;
@@ -4415,11 +4415,11 @@ void __fastcall CHATDLG_RunCommand(char* szText)
         if (!SStrCmpI(&szName[1], gpCharInfo->szAccount, 0x7FFFFFFF))
             return;
 
-        sub_00526320_ToUnicode(wszName, szName, 0x22);
+        UNICODE_ToUnicode(wszName, szName, 0x22);
         if (sub_00611560_GetSquelchList()->Squelch(szName))
-            sub_005269D0_FormatText(0x208, wszFormat, D2LANG_GetStringFromTblIndex(0x2BA3), wszName);
+            UNICODE_Sprintf(0x208, wszFormat, D2LANG_GetStringFromTblIndex(0x2BA3), wszName);
         else
-            sub_005269D0_FormatText(0x208, wszFormat, D2LANG_GetStringFromTblIndex(0x2BA4), wszName);
+            UNICODE_Sprintf(0x208, wszFormat, D2LANG_GetStringFromTblIndex(0x2BA4), wszName);
         sub_00526700(wszMessage, wszFormat);
         CHATDLG_PrintMessage(wszMessage, 3);
         return;
@@ -4433,11 +4433,11 @@ void __fastcall CHATDLG_RunCommand(char* szText)
         Unicode wszName[0x22];
         char szName[0x11];
         CHATDLG_GetArgument(0x11, szText, szName);
-        sub_00526320_ToUnicode(wszName, szName, 0x22);
+        UNICODE_ToUnicode(wszName, szName, 0x22);
         if (sub_00611560_GetSquelchList()->Unsquelch(szName))
-            sub_005269D0_FormatText(0x208, wszFormat, D2LANG_GetStringFromTblIndex(0x2BA5), wszName);
+            UNICODE_Sprintf(0x208, wszFormat, D2LANG_GetStringFromTblIndex(0x2BA5), wszName);
         else
-            sub_005269D0_FormatText(0x208, wszFormat, D2LANG_GetStringFromTblIndex(0x2BA6), wszName);
+            UNICODE_Sprintf(0x208, wszFormat, D2LANG_GetStringFromTblIndex(0x2BA6), wszName);
         sub_00526700(wszMessage, wszFormat);
         CHATDLG_PrintMessage(wszMessage, 3);
         return;
@@ -5982,7 +5982,7 @@ void __cdecl COMCALLBACK_BuildCreateGamePanel()
     Unicode wszLevel[0x64];
 
     sprintf(szLevel, "%d ", GAME_GetMcpCharLevel());
-    sub_00526320_ToUnicode(wszLevel, szLevel, 0x32);
+    UNICODE_ToUnicode(wszLevel, szLevel, 0x32);
     sub_005267E0(wszText, D2LANG_GetStringFromTblIndex(0x2B12));
     sub_00526700(wszText, D2LANG_GetStringFromTblIndex(0xF9A));
     Unicode wszNumber[3];

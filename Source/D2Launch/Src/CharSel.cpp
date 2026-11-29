@@ -1148,7 +1148,7 @@ void __cdecl CHARSEL_UpdateCharList()
                             nColor = 0;
                         }
                     }
-                    sub_005269D0_FormatText(100, wszText, D2LANG_GetStringFromTblIndex(nString), nDays);
+                    UNICODE_Sprintf(100, wszText, D2LANG_GetStringFromTblIndex(nString), nDays);
                     TEXTBOX_AddLine(gapRowControls[nRow], wszText, nColor, 0, 0);
                 }
             }
@@ -1267,7 +1267,7 @@ void __cdecl CHARSEL_RefreshCharList()
                 if(days==0) str=0x2B7E;
                 else if(days<2) str=0x2B7C;
                 else {str=0x2B7D;if(days>=15) color=0;}
-                sub_005269D0_FormatText(100,description,D2LANG_GetStringFromTblIndex(str),days);
+                UNICODE_Sprintf(100,description,D2LANG_GetStringFromTblIndex(str),days);
                 sub_004FC9B0_SetText(gapRowControls[row],description,color,0,0);
             }
 VISIBLE_END:
@@ -2750,7 +2750,7 @@ int __stdcall CHARSEL_OnCharSelect(int nArg)
                         Unicode wszText[0x100];
                         Unicode wszArg[0x100];
                         sub_00526F20_ToUnicode(wszArg, pEntry->szName, 0x100);
-                        sub_005269D0_FormatText(0x100, wszText, D2LANG_GetStringFromTblIndex(0x2B89), wszArg);
+                        UNICODE_Sprintf(0x100, wszText, D2LANG_GetStringFromTblIndex(0x2B89), wszArg);
                         MAINMENUS_ShowText(wszText, CHARSEL_InitCharSelectScreen);
                     }
                     gbCharSelBusy = 0;
