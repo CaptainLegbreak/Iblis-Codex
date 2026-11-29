@@ -6,7 +6,9 @@ Lane 11's part of COORDINATOR "LANES 1 AND 11: NEW CHATS": (a) different_identif
 
 ### Ready
 
-- **lane11/diffid-d2client-game-2 b975b490d, on main #533** (D2Client different_identifier: GAME, SKILLS, ENGINE, DRAW, WARDEN). The placeholder spellings in dLightMap.cpp's, SkillsAma.cpp's, SkillsEMon.cpp's, SkillsMon.cpp's and WardenClient.cpp's own declarations and uses take their definitions' names. They are renamed in place, no header and no declaration dropped. Rows: lanes/names/diffid-d2client-game-2.tsv. Link debt (fresh compile, main #533 -> branch): 10,745 -> 10,742; D2Client different_identifier -10, type_disagreement +7; no module rose. Audit guard: no count rose. Full build: VERIFIED tree 3f6fe2d972735cdea609a548c9353db486e68649, Game.exe identical, 14,927 / 14,927 placed, borrowed code 0, borrowed data 327 B (main's), 0 not all equal.
+- **lane11/diffid-d2client-game-3 47945f6a3, on main #534** (replaces -game-2, whose SkillsMon.cpp conflicted with lane 12's bulkrename in #534). D2Client different_identifier in dLightMap.cpp, SkillsAma.cpp, SkillsEMon.cpp, SkillsMon.cpp, WardenClient.cpp: placeholder spellings take their definitions' names, in place, no header, no declaration dropped. Rows: lanes/names/diffid-d2client-game-2.tsv (PATH_SetTargetPos already done by #534). Link debt (fresh compile, #534 -> branch): 10,568 -> 10,565; D2Client different_identifier -9, type_disagreement +6; rose: none. Audit guard: no count rose. Full build: VERIFIED tree b6ad0345c1371c9f805b6c3bad8c55da5cfc1850, Game.exe identical, 14,927 / 14,927 placed, borrowed code 0, borrowed data 327 B (main's), 0 not all equal.
+
+- (superseded by -game-3: SkillsMon.cpp conflicts with #534) **lane11/diffid-d2client-game-2 b975b490d, on main #533** (D2Client different_identifier: GAME, SKILLS, ENGINE, DRAW, WARDEN). The placeholder spellings in dLightMap.cpp's, SkillsAma.cpp's, SkillsEMon.cpp's, SkillsMon.cpp's and WardenClient.cpp's own declarations and uses take their definitions' names. They are renamed in place, no header and no declaration dropped. Rows: lanes/names/diffid-d2client-game-2.tsv. Link debt (fresh compile, main #533 -> branch): 10,745 -> 10,742; D2Client different_identifier -10, type_disagreement +7; no module rose. Audit guard: no count rose. Full build: VERIFIED tree 3f6fe2d972735cdea609a548c9353db486e68649, Game.exe identical, 14,927 / 14,927 placed, borrowed code 0, borrowed data 327 B (main's), 0 not all equal.
 
 - **lane11/diffid-d2client-root-2 9b73d2c96, on main #532** (D2Client different_identifier, root and UNIT). The placeholder spellings in 13 unclaimed files' own declarations and uses take their definitions' names (rows: lanes/names/diffid-d2client-root-2.tsv). They are renamed in place, no header and no declaration dropped. sub_004F6480 -> TEXTURE_CelDraw stays out again: these files declare it with another type, so it moves more refs into type_disagreement than it takes out (it is on item 5's list for lane 12). Link debt (fresh compile, main #532 -> branch): 10,929 -> 10,926. D2Client different_identifier 1,875 -> 1,820 and type_disagreement +52: the declarations spell the right name with another type now. No module rose. Audit guard: no count rose. Full build: VERIFIED tree 556fa21c9c72dfef7f792e74fb58081234531956, Game.exe identical, 14,927 / 14,927 placed, borrowed code 0, borrowed data 327 B (main's), 0 not all equal.
 
@@ -77,6 +79,8 @@ Lane 11's part of COORDINATOR "LANES 1 AND 11: NEW CHATS": (a) different_identif
 
 ### Claimed
 
+- Sun Nov 29 03:20 PST 2026: **lane11/diffid-d2client-game-3** (dLightMap.cpp SkillsAma.cpp SkillsEMon.cpp SkillsMon.cpp WardenClient.cpp). Next step: D2Launch and D2Multi different_identifier on #534, claimed files out (lane11/diffid-launch-multi-1).
+
 - Sun Nov 29 02:54 PST 2026: **lane11/diffid-d2client-game-2**: dLightMap.cpp SkillsAma.cpp SkillsEMon.cpp SkillsMon.cpp WardenClient.cpp. Next step: D2Launch and D2Multi different_identifier again on the newest main.
 
 - Sun Nov 29 02:01 PST 2026: **lane11/diffid-d2client-root-2**: Object.cpp Unknown_0045FB80.cpp Unknown_0046ACE0.cpp Unknown_0047CC90.cpp Unknown_0049BB40.cpp Unknown_004A43E0.cpp Unknown_004A6260.cpp Unknown_004A6460.cpp Unknown_004AA9C0.cpp Unknown_004B5810.cpp Unknown_004BC1B0.cpp Unknown_004BC1B0_004BE770.cpp Unknown_004F4590.cpp. Next step: D2Client GAME, SKILLS and ENGINE on the newest main.
@@ -124,6 +128,8 @@ Lane 11's part of COORDINATOR "LANES 1 AND 11: NEW CHATS": (a) different_identif
 - Sat Nov 28 10:34 PST 2026: **lane11/diffid-d2client-ui**: 11 unclaimed files of Source/D2Client/UI/: CmdTbl.cpp, Hireables.cpp, Party.cpp, automap.cpp, dialog.cpp, inv_0048BC10.cpp, inv_0048DD90.cpp, inv_00491D20.cpp, text_0049C9C0.cpp, text_004A10E0.cpp, ui.cpp. Their own declarations and uses only; no header.
 
 ### Status
+
+- 03:20 PT: game-3 Ready (rerun of game-2 on #534). Now D2Launch/D2Multi different_identifier.
 
 - Sun Nov 29 02:01 PST 2026: status. Working lanes/backlog.md's D2Client different_identifier (the biggest cell). Ready: diffid-d2client-ui-2 (-12), diffid-d2client-root-2 (-55 different_identifier; +52 of them now type_disagreement). Most of what is left is in claimed files or needs the declaration's type fixed.
 
