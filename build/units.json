@@ -2645,12 +2645,12 @@
     {
      "va": "0x0042F800",
      "length": 122,
-     "name": "?sub_0042F800_CreateControls@@YAXXZ"
+     "name": "?MAINMENUS_CreateTermsScreen@@YAXXZ"
     },
     {
      "va": "0x0042F880",
      "length": 5,
-     "name": "?sub_0042F880_DestroyControls@@YAXXZ"
+     "name": "?MAINMENUS_DestroyStatusScreen@@YAXXZ"
     },
     {
      "va": "0x0042F890",
@@ -2665,7 +2665,7 @@
     {
      "va": "0x0042FA20",
      "length": 11,
-     "name": "?sub_0042FA20_ClearStopMainLoop@@YAXXZ"
+     "name": "?MAINMENUS_ClearStopMainLoop@@YAXXZ"
     },
     {
      "va": "0x0042FA40",
@@ -2720,7 +2720,7 @@
     {
      "va": "0x0042FF00",
      "length": 8,
-     "name": "?sub_0042FF00_FilterChar@@YGHPAXHPBD@Z"
+     "name": "?MAINMENUS_FilterPasswordChar@@YGHPAXHPBD@Z"
     },
     {
      "va": "0x0042FF10",
@@ -3357,7 +3357,7 @@
     {
      "va": "0x00434DC0",
      "length": 13,
-     "name": "?sub_00434DC0_Leave@@YGHH@Z"
+     "name": "?MAINMENUS_LeaveTrademarkScreen@@YGHH@Z"
     },
     {
      "va": "0x00434DD0",
@@ -3367,7 +3367,7 @@
     {
      "va": "0x00434DF0",
      "length": 13,
-     "name": "?sub_00434DF0_Leave@@YGHH@Z"
+     "name": "?MAINMENUS_LeaveTcpIpScreen@@YGHH@Z"
     },
     {
      "va": "0x00434E00",
@@ -11351,7 +11351,7 @@
     {
      "va": "0x00436EA0",
      "length": 6,
-     "name": "sub_00436EA0_IsCancelled"
+     "name": "MAINMENUS_IsConnectCancelled"
     },
     {
      "va": "0x00436EB0",
@@ -11380,7 +11380,7 @@
     {
      "va": "0x004371B0",
      "length": 13,
-     "name": "?sub_004371B0_OnLoginScreen@@YGHH@Z"
+     "name": "?MAINMENUS_OpenLoginScreen@@YGHH@Z"
     },
     {
      "va": "0x004371C0",
@@ -11400,7 +11400,7 @@
     {
      "va": "0x004372A0",
      "length": 13,
-     "name": "?sub_004372A0_OnEnter@@YGHH@Z"
+     "name": "?MAINMENUS_OnChangePasswordEnter@@YGHH@Z"
     },
     {
      "va": "0x004372B0",
@@ -11429,7 +11429,7 @@
     {
      "va": "0x00437710",
      "length": 13,
-     "name": "?sub_00437710_OnInfoScreen@@YGHH@Z"
+     "name": "?MAINMENUS_ShowInfoScreen@@YGHH@Z"
     },
     {
      "va": "0x00437720",

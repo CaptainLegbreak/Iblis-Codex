@@ -58,13 +58,13 @@ static int gbBattleNetConnected; // 0x0077AC08
 
 static int gbConnecting; // 0x0077AC0C
 
-void __cdecl sub_0042F880_DestroyControls(); // 0x0042F880
+void __cdecl MAINMENUS_DestroyStatusScreen(); // 0x0042F880
 
 void __cdecl CHARSEL_CreateConnectScreen(); // 0x00436D50
 
 int __stdcall sub_00436E90_AlwaysOne(int nArg); // 0x00436E90
 
-int __cdecl sub_00436EA0_IsCancelled(); // 0x00436EA0
+int __cdecl MAINMENUS_IsConnectCancelled(); // 0x00436EA0
 
 int __stdcall CHARSEL_OnLogonTick(int nArg); // 0x0043B890
 
@@ -79,9 +79,9 @@ extern "C" __declspec(dllimport) int __stdcall TerminateProcess(void* hProcess, 
 
 void __cdecl MAINMENUS_ShowProgressScreen(); // 0x0042F890
 
-void __cdecl sub_0042FA20_ClearStopMainLoop(); // 0x0042FA20
+void __cdecl MAINMENUS_ClearStopMainLoop(); // 0x0042FA20
 
-int __stdcall sub_004374F0_UpdateStatusWait(int nArg); // 0x004374F0
+int __stdcall MAINMENUS_UpdateConnectStatus(int nArg); // 0x004374F0
 
 void __cdecl MAINMENUS_CreateStatusScreen(); // 0x00437550
 
@@ -479,7 +479,7 @@ int __cdecl sub_0043BF60_ConnectToBattleNet()
     D2_ASSERT(!gbConnecting, 296);
     gbConnecting = 1;
     gfHasCharEntries = 1;
-    sub_0042FA20_ClearStopMainLoop();
+    MAINMENUS_ClearStopMainLoop();
     OutputDebugStringA("------------------\nConnect to Battle.net\n------------------\n");
     D2MCPClientCloseMCP();
 
@@ -494,12 +494,12 @@ int __cdecl sub_0043BF60_ConnectToBattleNet()
 
     gbBattleNetConnected = 0;
     MAINMENUS_CreateStatusScreen();
-    D2Win_RunMessageLoop(sub_004374F0_UpdateStatusWait);
+    D2Win_RunMessageLoop(MAINMENUS_UpdateConnectStatus);
 
     if (gfCharSelCancelled)
     {
         gbConnectCancelled = 1;
-        sub_0042F880_DestroyControls();
+        MAINMENUS_DestroyStatusScreen();
         gpFuncTable->pfnCloseBNetConnectionResult();
         gbConnecting = 0;
         return 0;
@@ -549,7 +549,7 @@ int __cdecl sub_0043BF60_ConnectToBattleNet()
         }
     }
 
-    sub_0042F880_DestroyControls();
+    MAINMENUS_DestroyStatusScreen();
     D2StatusStrc tResult;
     gpFuncTable->pfnBnMessageQueueGetLastError(&tResult);
     gbConnecting = 0;
@@ -586,7 +586,7 @@ int __fastcall CHARSEL_Connect(D2ConfigStrc* pRecord, int bFlag, int nMode)
         D2Win_RunMessageLoop(CHARSEL_OnCreateAccountTick);
         if (gfCharSelCancelled)
         {
-            sub_0042F880_DestroyControls();
+            MAINMENUS_DestroyStatusScreen();
             return 0;
         }
 
@@ -633,7 +633,7 @@ int __fastcall CHARSEL_Connect(D2ConfigStrc* pRecord, int bFlag, int nMode)
         D2Win_RunMessageLoop(CHARSEL_OnChangePasswordTick);
         if (gfCharSelCancelled)
         {
-            sub_0042F880_DestroyControls();
+            MAINMENUS_DestroyStatusScreen();
             return 0;
         }
 
@@ -652,13 +652,13 @@ int __fastcall CHARSEL_Connect(D2ConfigStrc* pRecord, int bFlag, int nMode)
         D2Win_RunMessageLoop(CHARSEL_OnLogonTick);
         if (gfCharSelCancelled || MAINMENUS_GetDone())
         {
-            sub_0042F880_DestroyControls();
+            MAINMENUS_DestroyStatusScreen();
             return 0;
         }
     }
 
     gpFuncTable->pfnBnMessageQueueGetLastError(&tStatus);
-    sub_0042F880_DestroyControls();
+    MAINMENUS_DestroyStatusScreen();
     if (tStatus.nCode)
     {
         return CHARSEL_HandleStatus(&tStatus);
@@ -670,8 +670,8 @@ int __fastcall CHARSEL_Connect(D2ConfigStrc* pRecord, int bFlag, int nMode)
     {
         CHARSEL_CreateConnectScreen();
         D2Win_RunMessageLoop(sub_00436E90_AlwaysOne);
-        sub_0042F880_DestroyControls();
-        if (sub_00436EA0_IsCancelled())
+        MAINMENUS_DestroyStatusScreen();
+        if (MAINMENUS_IsConnectCancelled())
         {
             D2MCPClientCloseMCP();
             gpFuncTable->pfnCloseBNetConnectionResult();

@@ -236,7 +236,7 @@ int __stdcall MAINMENUS_FilterRestrictedChar(D2WinControlStrc* pControl, int nUn
 
 int __stdcall MAINMENUS_OnEditChange(int nArg); // 0x00436F20
 
-int __stdcall sub_004372A0_OnEnter(int nArg); // 0x004372A0
+int __stdcall MAINMENUS_OnChangePasswordEnter(int nArg); // 0x004372A0
 
 void __cdecl MAINMENUS_UpdateEmailOk(); // 0x00436EB0
 
@@ -1199,7 +1199,7 @@ int __stdcall D2Win_RunMessageLoop(int (__stdcall* pCallback)(int));            
 void* __stdcall sub_004FAC80(int nArg);                                                                     // 0x004FAC80
 
 
-void __cdecl sub_0042F880_DestroyControls(); // 0x0042F880
+void __cdecl MAINMENUS_DestroyStatusScreen(); // 0x0042F880
 
 D2WinControlStrc* gpControl_00779338; // 0x00779338
 
@@ -1209,9 +1209,9 @@ D2WinControlStrc* gpControl_007795A0; // 0x007795A0
 
 D2WinControlStrc* gpControl_007795A4; // 0x007795A4
 
-void __cdecl sub_0042F800_CreateControls(); // 0x0042F800
+void __cdecl MAINMENUS_CreateTermsScreen(); // 0x0042F800
 
-void __cdecl sub_0042FA20_ClearStopMainLoop(); // 0x0042FA20
+void __cdecl MAINMENUS_ClearStopMainLoop(); // 0x0042FA20
 
 int __fastcall WINMAIN_DecodeCdKey(const char* szCdKey, unsigned int* pProduct, unsigned int* pValue); // 0x00449920
 extern D2WinControlStrc* gpControl_007795AC; // 0x007795AC
@@ -1667,7 +1667,7 @@ int __stdcall MAINMENUS_ShowCantConnect(SMSGHANDLER_PARAMS* pMsg)
 }
 
 // 0x0042F800
-void __cdecl sub_0042F800_CreateControls()
+void __cdecl MAINMENUS_CreateTermsScreen()
 {
     MAINMENUS_DestroyControls();
     gbGatewayFlag = 1;
@@ -1685,7 +1685,7 @@ void __cdecl sub_0042F800_CreateControls()
 }
 
 // 0x0042F880
-void __cdecl sub_0042F880_DestroyControls()
+void __cdecl MAINMENUS_DestroyStatusScreen()
 {
     MAINMENUS_DestroyControls();
 }
@@ -1746,7 +1746,7 @@ void __cdecl MAINMENUS_UpdateProgress()
 // build: symbol ?MAINMENUS_CreateFromTemplate@* 0x0042F3A0
 
 // 0x0042FA20
-void __cdecl sub_0042FA20_ClearStopMainLoop()
+void __cdecl MAINMENUS_ClearStopMainLoop()
 {
     gbStopMainLoop = 0;
 }
@@ -1926,7 +1926,7 @@ int __stdcall MAINMENUS_FilterRestrictedChar(D2WinControlStrc* pControl, int nUn
 }
 
 // 0x0042FF00
-int __stdcall sub_0042FF00_FilterChar(D2WinControlStrc* pControl, int nUnused, const char* pChar)
+int __stdcall MAINMENUS_FilterPasswordChar(D2WinControlStrc* pControl, int nUnused, const char* pChar)
 {
     return 1;
 }
@@ -2052,7 +2052,7 @@ void __cdecl MAINMENUS_CreateMultiplayerScreen()
 
 // build: symbol ?gpPasswordEdit@* 0x00779334
     gpPasswordEdit = MAINMENUS_CreateControl(0x55);
-    sub_004FDAD0_SetKeyCallback(gpPasswordEdit, sub_0042FF00_FilterChar);
+    sub_004FDAD0_SetKeyCallback(gpPasswordEdit, MAINMENUS_FilterPasswordChar);
     sub_004FDD50_SetMaxLength(gpPasswordEdit, 0x0D);
     sub_004FFE10_SetTextA(gpPasswordEdit, gpLaunchRecord->szPassword);
 
@@ -3361,7 +3361,7 @@ void __cdecl MAINMENUS_CreateLoginScreen()
     sub_004FDD50_SetMaxLength(gpAccountEdit, 0x10);
     sub_004FFE10_SetTextA(gpAccountEdit, gpLaunchRecord->szAccount);
     gpPasswordEdit = MAINMENUS_CreateControl(0x5A);
-    sub_004FDAD0_SetKeyCallback(gpPasswordEdit, sub_0042FF00_FilterChar);
+    sub_004FDAD0_SetKeyCallback(gpPasswordEdit, MAINMENUS_FilterPasswordChar);
     sub_004FDD50_SetMaxLength(gpPasswordEdit, 0xD);
     gpCreatePasswordEdit = MAINMENUS_CreateControl(0x5B);
     sub_004FDD50_SetMaxLength(gpCreatePasswordEdit, 0xD);
@@ -4018,7 +4018,7 @@ int __cdecl MAINMENUS_ShowTerms()
     unsigned short wszLine[200];
     char szFileName[128];
     gbStopMainLoop = 0;
-    sub_0042F800_CreateControls();
+    MAINMENUS_CreateTermsScreen();
     STRTABLE_GetLanguageInfoField(szLanguage, 2);
     SStrCopy(szFileName, gszTosPrefix, 128);
     SStrPack(szFileName, szLanguage, 128);
@@ -4807,7 +4807,7 @@ int __stdcall MAINMENUS_PlayIntroAndLeave(int nArg)
 }
 
 // 0x00434DC0
-int __stdcall sub_00434DC0_Leave(int nArg)
+int __stdcall MAINMENUS_LeaveTrademarkScreen(int nArg)
 {
     MAINMENUS_ShowMainMenu();
     return 1;
@@ -4823,7 +4823,7 @@ int __stdcall MAINMENUS_DisconnectAndLeave(int nArg)
 }
 
 // 0x00434DF0
-int __stdcall sub_00434DF0_Leave(int nArg)
+int __stdcall MAINMENUS_LeaveTcpIpScreen(int nArg)
 {
     MAINMENUS_ShowMainMenu();
     return 1;

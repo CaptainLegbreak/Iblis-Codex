@@ -159,7 +159,7 @@ int __stdcall SRegLoadString(const char* szKeyName, const char* szValueName, uns
 int __stdcall SStrCmpI(const char* szString1, const char* szString2, unsigned int nMaxChars); // 0x00413590
 unsigned int __stdcall SStrLen(const char* szString); // 0x00413750
 int __stdcall SFileCloseFile(void* hFile); // 0x004198D0
-int __stdcall sub_0042FF00_FilterChar(D2WinControlStrc* pControl, int nUnused, const char* pChar); // 0x0042FF00
+int __stdcall MAINMENUS_FilterPasswordChar(D2WinControlStrc* pControl, int nUnused, const char* pChar); // 0x0042FF00
 void __cdecl CHARSEL_CreateTcpIpScreen(); // 0x0042FFE0
 int __stdcall MAINMENUS_PollSystemPacket(int nArg); // 0x00431C90
 int __stdcall MAINMENUS_StopLoop(int nArg); // 0x00431D10
