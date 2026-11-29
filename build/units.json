@@ -43776,7 +43776,7 @@
     {
      "va": "0x00552D60",
      "length": 20,
-     "name": "@SUNIT_SetMonsterVision@8"
+     "name": "?SUNIT_SetMonsterVision@@YIXPAUD2UnitStrc@@PAUD2RoomCoordListStrc@@@Z"
     },
     {
      "va": "0x00552D80",
@@ -58050,7 +58050,7 @@
     {
      "va": "0x005DC360",
      "length": 23,
-     "name": "?AIUTIL_GetMonsterVision@@YIHPAUD2UnitStrc@@@Z"
+     "name": "?AIUTIL_GetMonsterVision@@YIPAUD2RoomCoordListStrc@@PAUD2UnitStrc@@@Z"
     },
     {
      "va": "0x005DC380",

@@ -331,9 +331,11 @@ D2ActiveRoomStrc* __stdcall DUNGEON_StreamRoomAtCoords(D2DrlgActStrc* pAct, int 
 
 
 // 0x00552D60
-extern "C" __declspec(dllexport) void __fastcall SUNIT_SetMonsterVision(D2UnitStrc* pUnit, unsigned int dwValue) {
-    if (pUnit && pUnit->dwUnitType == UNIT_MONSTER && pUnit->pMonsterData) {
-        pUnit->pMonsterData->pVision = dwValue;
+void __fastcall SUNIT_SetMonsterVision(D2UnitStrc* pUnit, D2RoomCoordListStrc* pVision)
+{
+    if (pUnit && pUnit->dwUnitType == UNIT_MONSTER && pUnit->pMonsterData)
+    {
+        pUnit->pMonsterData->pVision = pVision;
     }
 }
 
