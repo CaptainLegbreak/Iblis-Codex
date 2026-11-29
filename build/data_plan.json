@@ -71197,14 +71197,14 @@
    "file": "Source/D2Gfx/SRC/Window.cpp",
    "form": "declared",
    "fwd": null,
-   "head": "extern int gdwGlobal_0072DA7C = ",
+   "head": "extern int gfFixedAspectRatio = ",
    "model": {
     "k": "prim",
     "kind": "s",
     "name": "int",
     "size": 4
    },
-   "name": "gdwGlobal_0072DA7C",
+   "name": "gfFixedAspectRatio",
    "pointers": [],
    "region": "data",
    "size": 4,
@@ -71268,21 +71268,90 @@
    "sourced": true
   },
   {
-   "alias": true,
-   "cname": "gData_0072DA48",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "?gGfxSettings@@3UD2GfxSettingsStrc@@A",
+   "decorated": null,
    "file": "Source/D2Gfx/SRC/Window.cpp",
-   "form": "bytes",
+   "form": "declared",
+   "fwd": null,
+   "head": "D2GfxSettingsStrc gGfxSettings = ",
+   "model": {
+    "k": "struct",
+    "members": [
+     [
+      "bPerspectiveEnabled",
+      0,
+      {
+       "k": "prim",
+       "kind": "s",
+       "name": "int",
+       "size": 4
+      }
+     ],
+     [
+      "bPerspectiveCapable",
+      4,
+      {
+       "k": "prim",
+       "kind": "s",
+       "name": "int",
+       "size": 4
+      }
+     ],
+     [
+      "bLowQuality",
+      8,
+      {
+       "k": "prim",
+       "kind": "s",
+       "name": "int",
+       "size": 4
+      }
+     ],
+     [
+      "nGamma",
+      12,
+      {
+       "k": "prim",
+       "kind": "s",
+       "name": "int",
+       "size": 4
+      }
+     ],
+     [
+      "bVSync",
+      16,
+      {
+       "k": "prim",
+       "kind": "s",
+       "name": "int",
+       "size": 4
+      }
+     ],
+     [
+      "bBlendedShadows",
+      20,
+      {
+       "k": "prim",
+       "kind": "s",
+       "name": "int",
+       "size": 4
+      }
+     ]
+    ],
+    "name": "D2GfxSettingsStrc",
+    "size": 24
+   },
    "name": "gGfxSettings",
    "pointers": [],
    "region": "data",
    "size": 24,
+   "stars": 0,
+   "struct": null,
+   "tail": "; // 0x0072DA48",
+   "type": "D2GfxSettingsStrc",
    "va": "0x0072DA48",
-   "fwd": "extern \"C\" struct d2data_0072DA48_t gData_0072DA48; // 0x0072DA48",
-   "struct": "#pragma pack(push, 1)\nstruct d2data_0072DA48_t\n{\n    unsigned char b0[24];\n};\n#pragma pack(pop)",
-   "head": "extern \"C\" struct d2data_0072DA48_t gData_0072DA48 = ",
-   "tail": "; // 0x0072DA48\n#pragma comment(linker, \"/alternatename:?gGfxSettings@@3UD2GfxSettingsStrc@@A=_gData_0072DA48\")",
    "sourced": true
   },
   {
@@ -71397,7 +71466,7 @@
    "file": "Source/D2Gfx/SRC/Window.cpp",
    "fill": 72,
    "form": "declared",
-   "fwd": null,
+   "fwd": "extern const char gszRetryUnsupportedGraphics[72]; // 0x0072DAA8",
    "head": "extern const char gszRetryUnsupportedGraphics[72] = ",
    "model": {
     "elem": {
@@ -71429,7 +71498,7 @@
    "file": "Source/D2Gfx/SRC/Window.cpp",
    "fill": 72,
    "form": "declared",
-   "fwd": null,
+   "fwd": "extern const char gszUnsupportedGraphics[72]; // 0x0072DAF0",
    "head": "extern const char gszUnsupportedGraphics[72] = ",
    "model": {
     "elem": {
@@ -143034,14 +143103,14 @@
    "file": "Source/D2Gfx/SRC/Window.cpp",
    "form": "declared",
    "fwd": null,
-   "head": "extern const char* gszDefaultClass_0072DAA0 = ",
+   "head": "extern const char* gszDefaultClass = ",
    "model": {
     "fn": false,
     "k": "ptr",
     "size": 4,
     "spell": "const char*"
    },
-   "name": "gszDefaultClass_0072DAA0",
+   "name": "gszDefaultClass",
    "pointers": [
     [
      0,
@@ -143070,14 +143139,14 @@
    "file": "Source/D2Gfx/SRC/Window.cpp",
    "form": "declared",
    "fwd": null,
-   "head": "extern const char* gszDefaultWindow_0072DB3C = ",
+   "head": "extern const char* gszDefaultWindow = ",
    "model": {
     "fn": false,
     "k": "ptr",
     "size": 4,
     "spell": "const char*"
    },
-   "name": "gszDefaultWindow_0072DB3C",
+   "name": "gszDefaultWindow",
    "pointers": [
     [
      0,
