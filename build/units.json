@@ -4969,20 +4969,6 @@
      "va": "0x006CB240",
      "length": 81
     }
-   ],
-   "flags": [
-    "/nologo",
-    "/c",
-    "/TP",
-    "/Zl",
-    "/Z7",
-    "/Gy",
-    "/MT",
-    "/O2",
-    "/Oy-",
-    "/Ob1",
-    "/Gd",
-    "/EHsc"
    ]
   },
   {
@@ -5401,20 +5387,6 @@
      "va": "0x006CB300",
      "length": 12
     }
-   ],
-   "flags": [
-    "/nologo",
-    "/c",
-    "/TP",
-    "/Zl",
-    "/Z7",
-    "/Gy",
-    "/MT",
-    "/O2",
-    "/Oy-",
-    "/Ob1",
-    "/Gd",
-    "/EHsc"
    ]
   },
   {
@@ -6222,6 +6194,19 @@
      "length": 16,
      "name": "Drop"
     }
+   ],
+   "flags": [
+    "/nologo",
+    "/c",
+    "/TP",
+    "/Zl",
+    "/Z7",
+    "/Gy",
+    "/MT",
+    "/O2",
+    "/Oy-",
+    "/Ob1",
+    "/Gd"
    ]
   },
   {
@@ -6567,20 +6552,6 @@
      "length": 88,
      "name": "??1RSA@Crypt@@QAE@XZ"
     }
-   ],
-   "flags": [
-    "/nologo",
-    "/c",
-    "/TP",
-    "/Zl",
-    "/Z7",
-    "/Gy",
-    "/MT",
-    "/O2",
-    "/Oy-",
-    "/Ob1",
-    "/Gd",
-    "/EHsc"
    ]
   },
   {
@@ -7500,20 +7471,6 @@
      "length": 31,
      "name": "?SBigFindPrime@@YGXPAUD2StormBigStrc@@I00@Z"
     }
-   ],
-   "flags": [
-    "/nologo",
-    "/c",
-    "/TP",
-    "/Zl",
-    "/Z7",
-    "/Gy",
-    "/MT",
-    "/O2",
-    "/Oy-",
-    "/Ob1",
-    "/Gd",
-    "/EHsc"
    ]
   },
   {

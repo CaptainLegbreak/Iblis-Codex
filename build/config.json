@@ -71,7 +71,8 @@
    "/O2",
    "/Oy-",
    "/Ob1",
-   "/Gd"
+   "/Gd",
+   "/EHsc"
   ],
   "D2Hell": [
    "/nologo",
