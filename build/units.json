@@ -38151,92 +38151,92 @@
     {
      "va": "0x0052A240",
      "length": 34,
-     "name": "sub_0052A240_BigFromUnsigned"
+     "name": "BIGNUM_FromUnsigned"
     },
     {
      "va": "0x0052A270",
      "length": 39,
-     "name": "sub_0052A270_BigFromBinary"
+     "name": "BIGNUM_FromBinary"
     },
     {
      "va": "0x0052A2A0",
      "length": 49,
-     "name": "sub_0052A2A0_BigToBinary"
+     "name": "BIGNUM_ToBinary"
     },
     {
      "va": "0x0052A2E0",
      "length": 8,
-     "name": "?sub_0052A2E0_BigCompare@@YIHPAX0@Z"
+     "name": "?BIGNUM_Compare@@YIHPAX0@Z"
     },
     {
      "va": "0x0052A2F0",
      "length": 58,
-     "name": "sub_0052A2F0_BigCompareUnsigned"
+     "name": "BIGNUM_CompareUnsigned"
     },
     {
      "va": "0x0052A330",
      "length": 18,
-     "name": "sub_0052A330_BigOp_423A80"
+     "name": "BIGNUM_Shl"
     },
     {
      "va": "0x0052A350",
      "length": 18,
-     "name": "sub_0052A350_BigOp_423790"
+     "name": "BIGNUM_Add"
     },
     {
      "va": "0x0052A370",
      "length": 60,
-     "name": "sub_0052A370_BigOpUnsigned_423790"
+     "name": "BIGNUM_AddUnsigned"
     },
     {
      "va": "0x0052A3B0",
      "length": 18,
-     "name": "sub_0052A3B0_BigOp_423AC0"
+     "name": "BIGNUM_Sub"
     },
     {
      "va": "0x0052A3D0",
      "length": 60,
-     "name": "sub_0052A3D0_BigOpUnsigned_423AC0"
+     "name": "BIGNUM_SubUnsigned"
     },
     {
      "va": "0x0052A410",
      "length": 18,
-     "name": "sub_0052A410_BigOp_424F10"
+     "name": "BIGNUM_Mul"
     },
     {
      "va": "0x0052A430",
      "length": 60,
-     "name": "sub_0052A430_BigOpUnsigned_424F10"
+     "name": "BIGNUM_MulUnsigned"
     },
     {
      "va": "0x0052A470",
      "length": 60,
-     "name": "sub_0052A470_BigOpUnsigned_424E70"
+     "name": "BIGNUM_DivUnsigned"
     },
     {
      "va": "0x0052A4B0",
      "length": 18,
-     "name": "sub_0052A4B0_BigOp_424ED0"
+     "name": "BIGNUM_Mod"
     },
     {
      "va": "0x0052A4D0",
      "length": 139,
-     "name": "sub_0052A4D0_BigOpUnsignedToUInt_424ED0"
+     "name": "BIGNUM_ModUnsigned"
     },
     {
      "va": "0x0052A560",
      "length": 33,
-     "name": "sub_0052A560_BigOpPair_424F10_424ED0"
+     "name": "BIGNUM_MulMod"
     },
     {
      "va": "0x0052A590",
      "length": 22,
-     "name": "sub_0052A590_BigOp_425330"
+     "name": "BIGNUM_PowMod"
     },
     {
      "va": "0x0052A5B0",
      "length": 64,
-     "name": "sub_0052A5B0_BigOpUnsigned_425330"
+     "name": "BIGNUM_PowModUnsigned"
     },
     {
      "va": "0x0052A5F0",

@@ -77,7 +77,8 @@ inline void* operator new(unsigned int nSize, void* pWhere) throw()
 // 0x00528010
 void D2BigPowModStrc::sub_00528010_PowMod(void* const& hExp, void* const& hResult)
 {
-    sub_0052A590_BigOp_425330(hResult, hBase, hExp, hModulus);
+// build: symbol ?BIGNUM_PowMod@* 0x0052A590
+    BIGNUM_PowMod(hResult, hBase, hExp, hModulus);
 }
 
 // 0x005281D0
@@ -88,24 +89,30 @@ int D2BigPowModStrc::sub_005281D0_ComputeServerKey(void* const& hClientPublic, v
     const unsigned int nScrambler = nHash;
     if (!nScrambler)
         return 0;
-    void* hTemp = sub_0052A240_BigFromUnsigned(0);
-    sub_0052A5B0_BigOpUnsigned_425330(hTemp, hVerifier, nScrambler, hModulus);
-    sub_0052A560_BigOpPair_424F10_424ED0(hTemp, hClientPublic, hTemp, hModulus);
-    if (sub_0052A2F0_BigCompareUnsigned(hTemp, 1) <= 0)
+// build: symbol ?BIGNUM_FromUnsigned@* 0x0052A240
+    void* hTemp = BIGNUM_FromUnsigned(0);
+// build: symbol ?BIGNUM_PowModUnsigned@* 0x0052A5B0
+    BIGNUM_PowModUnsigned(hTemp, hVerifier, nScrambler, hModulus);
+// build: symbol ?BIGNUM_MulMod@* 0x0052A560
+    BIGNUM_MulMod(hTemp, hClientPublic, hTemp, hModulus);
+// build: symbol ?BIGNUM_CompareUnsigned@* 0x0052A2F0
+    if (BIGNUM_CompareUnsigned(hTemp, 1) <= 0)
     {
         GAME_DeleteBigNum(hTemp);
         return 0;
     }
-    void* hCheck = sub_0052A240_BigFromUnsigned(0);
-    sub_0052A370_BigOpUnsigned_423790(hCheck, hTemp, 1);
-    if (!sub_0052A2E0_BigCompare(hCheck, hModulus))
+    void* hCheck = BIGNUM_FromUnsigned(0);
+// build: symbol ?BIGNUM_AddUnsigned@* 0x0052A370
+    BIGNUM_AddUnsigned(hCheck, hTemp, 1);
+// build: symbol ?BIGNUM_Compare@* 0x0052A2E0
+    if (!BIGNUM_Compare(hCheck, hModulus))
     {
         GAME_DeleteBigNum(hCheck);
         GAME_DeleteBigNum(hTemp);
         return 0;
     }
     GAME_DeleteBigNum(hCheck);
-    sub_0052A590_BigOp_425330(hKey, hTemp, hSecret, hModulus);
+    BIGNUM_PowMod(hKey, hTemp, hSecret, hModulus);
     GAME_DeleteBigNum(hTemp);
     return 1;
 }
@@ -128,8 +135,9 @@ int D2BigPairStrc::sub_00528550_ReadBoth(unsigned int* pnFirst, void* pFirst, un
 {
     if (!pState->bValid)
         return 0;
-    *pnFirst = sub_0052A2A0_BigToBinary(pState->hBase, pFirst, 0x20);
-    *pnSecond = sub_0052A2A0_BigToBinary(pState->hModulus, pSecond, 0x20);
+// build: symbol ?BIGNUM_ToBinary@* 0x0052A2A0
+    *pnFirst = BIGNUM_ToBinary(pState->hBase, pFirst, 0x20);
+    *pnSecond = BIGNUM_ToBinary(pState->hModulus, pSecond, 0x20);
     return 1;
 }
 
@@ -141,8 +149,9 @@ int D2BigPairStrc::sub_005285A0_Init(int nSize1, const unsigned char* pData1, in
         GAME_DeleteBigNum(pState->hModulus);
         GAME_DeleteBigNum(pState->hBase);
     }
-    pState->hBase = sub_0052A270_BigFromBinary(pData1, nSize1);
-    pState->hModulus = sub_0052A270_BigFromBinary(pData2, nSize2);
+// build: symbol ?BIGNUM_FromBinary@* 0x0052A270
+    pState->hBase = BIGNUM_FromBinary(pData1, nSize1);
+    pState->hModulus = BIGNUM_FromBinary(pData2, nSize2);
     pState->bValid = 1;
     if (!sub_005284F0_IsValid(pState))
     {
@@ -159,12 +168,12 @@ void D2BigPairStrc::MakeVerifier(const char* szName, const char* szPassword, uns
     sub_00527E70_RandomBytes(pSalt, 0x20);
     void* hExp;
     pState->sub_00527F40_ComputePrivateKey(pSalt, szName, szPassword, &hExp);
-    void* hVerifier = sub_0052A240_BigFromUnsigned(0);
+    void* hVerifier = BIGNUM_FromUnsigned(0);
     {
         void* hResult = hVerifier;
         pState->sub_00528010_PowMod(hExp, hResult);
     }
-    sub_0052A2A0_BigToBinary(hVerifier, pVerifier, 0x20);
+    BIGNUM_ToBinary(hVerifier, pVerifier, 0x20);
     GAME_DeleteBigNum(hExp);
     GAME_DeleteBigNum(hVerifier);
 }
@@ -207,8 +216,8 @@ int __stdcall sub_00528970_FillRecord(D2BigRecordStrc* pRecord, const char* szNa
     pRecord->tFirst = *pFirst;
     pRecord->tSecond = *pSecond;
     pRecord->tThird = *pThird;
-    void* hBig = sub_0052A270_BigFromBinary(pThird, 0x20);
-    const int nResult = sub_0052A2F0_BigCompareUnsigned(hBig, 0);
+    void* hBig = BIGNUM_FromBinary(pThird, 0x20);
+    const int nResult = BIGNUM_CompareUnsigned(hBig, 0);
     GAME_DeleteBigNum(hBig);
     return nResult == 1;
 }
@@ -216,17 +225,19 @@ int __stdcall sub_00528970_FillRecord(D2BigRecordStrc* pRecord, const char* szNa
 // 0x005289F0
 void D2BigPairStrc::sub_005289F0_ComputeServerPublic(D2BigServerRecordStrc* pRecord)
 {
-    void* hVerifier = sub_0052A270_BigFromBinary(pRecord->abVerifier, 0x20);
+    void* hVerifier = BIGNUM_FromBinary(pRecord->abVerifier, 0x20);
     sub_00527E70_RandomBytes(pRecord->abPrivate, 0x20);
-    void* hPrivate = sub_0052A270_BigFromBinary(pRecord->abPrivate, 0x20);
-    void* hPublic = sub_0052A240_BigFromUnsigned(0);
-    sub_0052A590_BigOp_425330(hPublic, pState->hBase, hPrivate, pState->hModulus);
-    sub_0052A350_BigOp_423790(hPublic, hPublic, hVerifier);
-    while (sub_0052A2E0_BigCompare(hPublic, pState->hModulus) > 0)
-        sub_0052A3B0_BigOp_423AC0(hPublic, hPublic, pState->hModulus);
+    void* hPrivate = BIGNUM_FromBinary(pRecord->abPrivate, 0x20);
+    void* hPublic = BIGNUM_FromUnsigned(0);
+    BIGNUM_PowMod(hPublic, pState->hBase, hPrivate, pState->hModulus);
+// build: symbol ?BIGNUM_Add@* 0x0052A350
+    BIGNUM_Add(hPublic, hPublic, hVerifier);
+    while (BIGNUM_Compare(hPublic, pState->hModulus) > 0)
+// build: symbol ?BIGNUM_Sub@* 0x0052A3B0
+        BIGNUM_Sub(hPublic, hPublic, pState->hModulus);
     GAME_DeleteBigNum(hPrivate);
     GAME_DeleteBigNum(hVerifier);
-    sub_0052A2A0_BigToBinary(hPublic, pRecord->abServerPublic, 0x20);
+    BIGNUM_ToBinary(hPublic, pRecord->abServerPublic, 0x20);
     GAME_DeleteBigNum(hPublic);
 }
 
@@ -240,18 +251,18 @@ void D2BigPairStrc::sub_00528C60_ComputeServerProof(D2BigServerRecordStrc* pReco
 int D2BigPairStrc::sub_00528AC0_VerifyClientProof(D2BigServerRecordStrc* pRecord, const unsigned char* pClientProof)
 {
     unsigned char abKey[0x20];
-    void* hKey = sub_0052A240_BigFromUnsigned(0);
+    void* hKey = BIGNUM_FromUnsigned(0);
     D2BigServerHandlesStrc tHandles;
-    tHandles.hVerifier = sub_0052A270_BigFromBinary(pRecord->abVerifier, 0x20);
-    tHandles.hPrivate = sub_0052A270_BigFromBinary(pRecord->abPrivate, 0x20);
-    tHandles.hServerPublic = sub_0052A270_BigFromBinary(pRecord->abServerPublic, 0x20);
-    tHandles.hClientPublic = sub_0052A270_BigFromBinary(pRecord->abClientPublic, 0x20);
+    tHandles.hVerifier = BIGNUM_FromBinary(pRecord->abVerifier, 0x20);
+    tHandles.hPrivate = BIGNUM_FromBinary(pRecord->abPrivate, 0x20);
+    tHandles.hServerPublic = BIGNUM_FromBinary(pRecord->abServerPublic, 0x20);
+    tHandles.hClientPublic = BIGNUM_FromBinary(pRecord->abClientPublic, 0x20);
     pState->sub_005281D0_ComputeServerKey(tHandles.hClientPublic, tHandles.hServerPublic, tHandles.hPrivate, tHandles.hVerifier, hKey);
     GAME_DeleteBigNum(tHandles.hClientPublic);
     GAME_DeleteBigNum(tHandles.hServerPublic);
     GAME_DeleteBigNum(tHandles.hPrivate);
     GAME_DeleteBigNum(tHandles.hVerifier);
-    const unsigned int nSize = sub_0052A2A0_BigToBinary(hKey, abKey, 0x20);
+    const unsigned int nSize = BIGNUM_ToBinary(hKey, abKey, 0x20);
     GAME_DeleteBigNum(hKey);
     SHA_Interleave(pRecord->abKey, abKey, nSize);
     pState->sub_005282A0_ComputeProof(pRecord->szName, pRecord->abSalt, pRecord->abClientPublic, pRecord->abServerPublic, pRecord->abKey, pRecord->abClientProof);
