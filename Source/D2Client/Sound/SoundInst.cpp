@@ -34,34 +34,7 @@ extern "C" { int gnSoundSerial; }                                               
 
 
 
-#pragma pack(push, 1)
-
-struct D2ClientSoundStrc
-{
-    int bActive;
-    int nSoundId;
-    int nHandle;
-    D2SoundVecStrc vPos;
-    float fDistance;
-    int nVolume;
-    float fPan;
-    int nArg4;
-    D2SoundUnitNodeStrc* pUnitList;
-    void* pStream;
-    int nType;
-    unsigned int dwStartTick;
-    int nArg3;
-    unsigned char nPriority;
-    int bLocked;
-    int nRestart;
-    int bFading;
-    int nFadeFrom;
-    int nFadeTo;
-    unsigned int dwFadeStart;
-    unsigned int dwFadeEnd;
-};
-
-#pragma pack(pop)
+#include "D2ClientSoundInst.h"
 
 
 
@@ -298,7 +271,7 @@ static D2ClientSoundStrc* __stdcall SOUNDINST_FindGroupSound(D2ClientSoundStrc* 
 }
 
 // 0x004B98F0
-static void SOUNDINST_SetSoundPosition(D2ClientSoundStrc* pSound, D2SoundVecStrc* pPos)
+static void SOUNDINST_SetSoundPosition(D2ClientSoundStrc* pSound, D2SoundPosStrc* pPos)
 {
     D2_ASSERT(pSound && pPos, 0x1A6);
 
@@ -319,7 +292,7 @@ void __fastcall SOUNDINST_MoveSound(int nHandle, int nX, int nY, int nZ)
         D2ClientSoundStrc* pSound = pNode->pSound;
         if (pSound->nHandle == nHandle)
         {
-            D2SoundVecStrc tPos;
+            D2SoundPosStrc tPos;
             tPos.fX = (float)nX;
             tPos.fY = (float)nY;
             tPos.fZ = (float)(nZ + 640.0);
@@ -333,7 +306,7 @@ struct D2DialogWidgetNodeStrc;
 
 
 // 0x004B97D0
-static void __stdcall SOUNDINST_GetSoundOffset(D2UnitStrc* pUnit, int nSoundId, D2SoundVecStrc* pPos)
+static void __stdcall SOUNDINST_GetSoundOffset(D2UnitStrc* pUnit, int nSoundId, D2SoundPosStrc* pPos)
 {
     D2CoordStrc tPlayer;
     D2CoordStrc tUnit;
@@ -422,7 +395,7 @@ int __fastcall SOUNDINST_PlaySound(int nSoundId, D2UnitStrc* pUnit, int nDelay, 
         pSound->nVolume = 0xFF;
         pSound->nPriority = pTxt->nPriority;
 
-        D2SoundVecStrc tPos;
+        D2SoundPosStrc tPos;
         if (pUnit)
         {
             SOUNDINST_GetSoundOffset(pUnit, nSoundId, &tPos);
@@ -686,7 +659,7 @@ int __fastcall SOUNDINST_CompareSounds(D2ClientSoundStrc* pA, D2ClientSoundStrc*
 // 0x004B9E10
 int __fastcall SOUNDINST_IsNearPlayer(D2UnitStrc* pUnit)
 {
-    D2SoundVecStrc tDelta;
+    D2SoundPosStrc tDelta;
     D2CoordStrc tPlayerCoords;
     D2CoordStrc tUnitCoords;
     D2UnitStrc* pPlayer = CUNIT_GetPlayerUnit();
@@ -944,8 +917,8 @@ void __fastcall SOUNDINST_UpdateSounds(unsigned int nTick)
 
         if (gbPositionalSound && pTxt->bTracking && pSound->pUnitList)
         {
-            D2SoundVecStrc tPos;
-            D2SoundVecStrc tBest;
+            D2SoundPosStrc tPos;
+            D2SoundPosStrc tBest;
             tPos.fX = 0.0f;
             tPos.fY = 0.0f;
             tPos.fZ = 0.0f;
