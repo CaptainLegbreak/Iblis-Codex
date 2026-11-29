@@ -26,9 +26,6 @@ D2TokRecord* __stdcall DATATBLS_GetMonModeTxtRecord(unsigned int nIndex, int bGe
 
 
 
-#define OFFSET(T,F) ((unsigned int)&(((T*)0)->F))
-
-struct B28Unit;
 
 struct B28Waypoint;
 
@@ -60,56 +57,7 @@ extern "C" unsigned int gB28SubmitFlag;
 
 extern "C" void* gB28Archive;
 
-struct B28GfxData
-{
-    unsigned char pad0[0x34];
-    int offsetX;
-};
 
-extern "C" B28GfxData* __fastcall sub_0046F060_GetGfx(B28Unit* unit);
-
-struct B28AiCmd
-{
-    B28AiCmd* pNextCmd;
-    B28AiCmd* pPrevCmd;
-    int param0;
-    int param1;
-    int param2;
-    int param3;
-    int f_18;
-};
-
-struct B28AiControl
-{
-    unsigned char pad0[0x20];
-    B28AiCmd* pCurrentCmd;
-    B28AiCmd* pLastCmd;
-};
-
-struct B28MonsterData
-{
-    unsigned char pad0[0x28];
-    B28AiControl* pAiControl;
-};
-
-struct B28Unit
-{
-    unsigned int type;
-    unsigned char pad4[0x10];
-    B28MonsterData* monsterData;
-};
-
-typedef char AssertGfx[(OFFSET(B28GfxData,offsetX)==0x34)?1:-1];
-
-typedef char AssertAiSize[(sizeof(B28AiCmd)==0x1C)?1:-1];
-
-typedef char AssertAiPrev[(OFFSET(B28AiCmd,pPrevCmd)==4)?1:-1];
-
-typedef char AssertAiLast[(OFFSET(B28AiControl,pLastCmd)==0x24)?1:-1];
-
-typedef char AssertMonsterAi[(OFFSET(B28MonsterData,pAiControl)==0x28)?1:-1];
-
-typedef char AssertUnitData[(OFFSET(B28Unit,monsterData)==0x14)?1:-1];
 
 // 0x004DA000
 void __stdcall PARTICLE_ResetGfxMotion(D2UnitStrc* pUnit)
@@ -162,11 +110,13 @@ extern "C" void __fastcall NPCMENU_SendNpcAction(unsigned int value)
 }
 
 // 0x004DA0B0
-extern "C" int __stdcall PARTICLE_GetGfxOffsetX(B28Unit* unit)
+extern "C" int __stdcall PARTICLE_GetGfxOffsetX(D2UnitStrc* pUnit)
 {
-    B28GfxData* gfx = sub_0046F060_GetGfx(unit);
-    if (gfx)
-        return gfx->offsetX;
+    D2GfxMotionStrc* pMotion = GFX_GetGfxMotion(pUnit);
+    if (pMotion)
+    {
+        return pMotion->nClientX;
+    }
     return 0;
 }
 
