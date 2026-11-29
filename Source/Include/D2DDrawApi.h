@@ -10,10 +10,10 @@ struct tagRECT;
 void __fastcall DDCORE_SetPalette(tagPALETTEENTRY* pPalette); // 0x00510160
 int __fastcall DDCORE_CreateSurface(void* hWnd, int nResolutionMode); // 0x005115E0
 void __cdecl DDCORE_ReleaseSurfaces(); // 0x00511A80
-int __fastcall sub_00511FB0_DrawImage(void* pData, int nX, int nY, unsigned int dwGamma, int nDrawMode, void* pPalette); // 0x00511FB0
+int __fastcall DDRAW_CelDraw(void* pData, int nX, int nY, unsigned int dwGamma, int nDrawMode, void* pPalette); // 0x00511FB0
 int __fastcall GLVERTEX_CelFlatSpriteDraw(void* pData, int nX, int nY, unsigned int dwGamma, int nDrawMode, int nScreenMode, void* pPalette); // 0x00512410
-void __fastcall sub_00512710_DDrawDrawBox(int nXStart, int nYStart, int nXEnd, int nYEnd, unsigned int dwColor, int nDrawMode); // 0x00512710
-void __fastcall sub_00512D90_DDrawUtilFilledRect(tagRECT* pRect, unsigned char nColor); // 0x00512D90
+void __fastcall DDRAW_DrawBox(int nXStart, int nYStart, int nXEnd, int nYEnd, unsigned int dwColor, int nDrawMode); // 0x00512710
+void __fastcall DDRAW_UtilFilledRect(tagRECT* pRect, unsigned char nColor); // 0x00512D90
 void __cdecl DDRAW_DrawVideoFrame(); // 0x005136F0
 extern int gnDDrawGammaScale; // 0x0072F7C8
 extern int gnDDrawGamma; // 0x0072F7CC

@@ -110,7 +110,7 @@ void __fastcall sub_00512A50_DrawLine(D2CoordPairStrc* pFrom, D2CoordPairStrc* p
 }
 
 // 0x00512ED0
-void __fastcall sub_00512ED0_ClearScreen(int bPartial)
+void __fastcall DDRAW_ClearScreen(int bPartial)
 {
     D2DDBltFxStrc tBltFx = { sizeof(D2DDBltFxStrc) };
     tBltFx.dwFillColor = 0;
@@ -142,7 +142,7 @@ void __fastcall sub_00512ED0_ClearScreen(int bPartial)
 
 
 // 0x00512F90
-int __fastcall sub_00512F90_DrawWallTile(D2TileLibraryEntryStrc* pTile, int nPosX, int nPosY, void* pLight, int nScreenPanels)
+int __fastcall DDRAW_ShadowTileDraw(D2TileLibraryEntryStrc* pTile, int nPosX, int nPosY, void* pLight, int nScreenPanels)
 {
     int bDrawn = 0;
 
@@ -184,7 +184,7 @@ int __fastcall sub_00512F90_DrawWallTile(D2TileLibraryEntryStrc* pTile, int nPos
 }
 
 // 0x005130A0
-int __fastcall sub_005130A0_DrawLitTile(D2TileLibraryEntryStrc* pTile, int nX, int nY, unsigned char* pLight, int nHalf, int nArg)
+int __fastcall DDRAW_TileDrawTrans(D2TileLibraryEntryStrc* pTile, int nX, int nY, unsigned char* pLight, int nHalf, int nArg)
 {
     int bResult = 0;
     if (D2CMPTileValidate(pTile, 1, 0))
@@ -225,7 +225,7 @@ int __fastcall sub_005130A0_DrawLitTile(D2TileLibraryEntryStrc* pTile, int nX, i
 }
 
 // 0x005131B0
-int __fastcall sub_005131B0_DrawTile(D2TileLibraryEntryStrc* pTile, int nX, int nY, unsigned char* pLight, int nHalf)
+int __fastcall DDRAW_TileDrawLit(D2TileLibraryEntryStrc* pTile, int nX, int nY, unsigned char* pLight, int nHalf)
 {
     int bResult = 0;
     if (D2CMPTileValidate(pTile, 1, 0))

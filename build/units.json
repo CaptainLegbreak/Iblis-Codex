@@ -33837,7 +33837,7 @@
     {
      "va": "0x00511FB0",
      "length": 232,
-     "name": "?sub_00511FB0_DrawImage@@YIHPAXHHIH0@Z"
+     "name": "?DDRAW_CelDraw@@YIHPAXHHIH0@Z"
     },
     {
      "va": "0x005120A0",
@@ -33863,7 +33863,7 @@
     {
      "va": "0x005123B0",
      "length": 92,
-     "name": "?sub_005123B0_DDrawDebugFillBackBuffer@@YIXHH@Z"
+     "name": "?DDRAW_DebugFillBackBuffer@@YIXHH@Z"
     },
     {
      "va": "0x00512410",
@@ -33873,7 +33873,7 @@
     {
      "va": "0x00512710",
      "length": 408,
-     "name": "?sub_00512710_DDrawDrawBox@@YIXHHHHIH@Z"
+     "name": "?DDRAW_DrawBox@@YIXHHHHIH@Z"
     },
     {
      "va": "0x00512930",
@@ -33890,7 +33890,7 @@
     {
      "va": "0x00512D90",
      "length": 232,
-     "name": "?sub_00512D90_DDrawUtilFilledRect@@YIXPAUtagRECT@@E@Z"
+     "name": "?DDRAW_UtilFilledRect@@YIXPAUtagRECT@@E@Z"
     }
    ]
   },

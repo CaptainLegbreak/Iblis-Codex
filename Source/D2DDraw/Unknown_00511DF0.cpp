@@ -103,7 +103,7 @@ static int __fastcall sub_00511E80_ClipCel(D2CelStrc* pCel, int nY, int nX, D2Ce
 }
 
 // 0x00512250
-void __fastcall sub_00512250_DrawCel(D2GfxDataStrc* pContext, int nX, int nY, const D2BoundsStrc* pClip, int nDrawMode)
+void __fastcall DDRAW_CelDrawClipped(D2GfxDataStrc* pContext, int nX, int nY, const D2BoundsStrc* pClip, int nDrawMode)
 {
     D2CelClipStrc tOut;
     tOut.nLeft = 0;
@@ -119,7 +119,7 @@ void __fastcall sub_00512250_DrawCel(D2GfxDataStrc* pContext, int nX, int nY, co
 }
 
 // 0x00511FB0
-int __fastcall sub_00511FB0_DrawImage(void* pData, int nX, int nY, unsigned int dwGamma, int nDrawMode, void* pPalette)
+int __fastcall DDRAW_CelDraw(void* pData, int nX, int nY, unsigned int dwGamma, int nDrawMode, void* pPalette)
 {
     D2GfxDataStrc* pContext = (D2GfxDataStrc*)pData;
     if (!D2CMPSpriteValidate(pContext, 0, 1))
@@ -147,7 +147,7 @@ void __stdcall DDRAW_CelDrawHilight(int nUnused1, int nUnused2)
 }
 
 // 0x005123B0
-void __fastcall sub_005123B0_DDrawDebugFillBackBuffer(int nX, int nY)
+void __fastcall DDRAW_DebugFillBackBuffer(int nX, int nY)
 {
     D2_ASSERT(nX > 0 && nX < gnRenderWidth - 0x50, 0x186);
     D2_ASSERT(nY > 0 && nY < gnRenderHeight - 0x50, 0x187);
@@ -160,7 +160,7 @@ int __stdcall D2CMPSpriteValidate(D2CmpSpriteContextStrc* context, int async, in
 int gnDDrawClipLeft;                                                                                // 0x0088129C
 
 // 0x005120A0
-int __fastcall sub_005120A0_DrawImagePalette(void* pData, int nX, int nY, unsigned int dwGamma, int nDrawMode, int nPalette)
+int __fastcall DDRAW_CelDrawColor(void* pData, int nX, int nY, unsigned int dwGamma, int nDrawMode, int nPalette)
 {
     D2GfxDataStrc* pContext = (D2GfxDataStrc*)pData;
     if (!D2CMPSpriteValidate(pContext, 0, 1))
@@ -194,7 +194,7 @@ extern int gnRenderHeight; // 0x007C913C
 extern unsigned char* gpSurfaceBits; // 0x007C9154
 
 // 0x005121A0
-void __fastcall sub_005121A0_DrawClipped(D2CmpCelContextStrc* context, int x, int y, int top, int rows, int index)
+void __fastcall DDRAW_CelDrawEx(D2CmpCelContextStrc* context, int x, int y, int top, int rows, int index)
 {
     if (!D2CMPSpriteValidate(context, 0, 1)) return;
     if (sub_00511E10_IsCelOffScreen(context->pCel, x, y, 0)) return;
@@ -207,7 +207,7 @@ int __stdcall D2CMPSpriteValidate(D2CmpSpriteContextStrc* context, int async, in
 extern int* gpShadowTable_007C9150; // 0x007C9150
 
 // 0x005122E0
-void __fastcall sub_005122E0_DrawShadow(D2CmpCelContextStrc* pContext, int nX, int nY)
+void __fastcall DDRAW_CelDrawShadow(D2CmpCelContextStrc* pContext, int nX, int nY)
 {
     if (!D2CMPSpriteValidate(pContext, 0, 1))
         return;
@@ -234,11 +234,11 @@ extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);    
 // 0x00512410
 int __fastcall GLVERTEX_CelFlatSpriteDraw(void* pData, int nX, int nY, unsigned int dwGamma, int nDrawMode, int nScreenMode, void* pPalette)
 {
-    return sub_00511FB0_DrawImage(pData, nX, nY, dwGamma, nDrawMode, pPalette);
+    return DDRAW_CelDraw(pData, nX, nY, dwGamma, nDrawMode, pPalette);
 }
 
 // 0x00512710
-void __fastcall sub_00512710_DDrawDrawBox(int nXStart, int nYStart, int nXEnd, int nYEnd, unsigned int dwColor, int nDrawMode)
+void __fastcall DDRAW_DrawBox(int nXStart, int nYStart, int nXEnd, int nYEnd, unsigned int dwColor, int nDrawMode)
 {
     int nTransMode;
     const unsigned char* pTable = (const unsigned char*)DDCORE_GetDrawModePalette(nDrawMode, &nTransMode);
@@ -309,7 +309,7 @@ static inline void __fastcall DDRAW_PutPixel(int nX, int nY, unsigned char nColo
 }
 
 // 0x00512930
-void __fastcall sub_00512930_DDrawDrawLine(int nX1, int nY1, int nX2, int nY2, unsigned char nColor, int nUnused)
+void __fastcall DDRAW_DrawLine(int nX1, int nY1, int nX2, int nY2, unsigned char nColor, int nUnused)
 {
     int nX = nX1;
     int nY = nY1;
@@ -374,7 +374,7 @@ void __fastcall sub_00512930_DDrawDrawLine(int nX1, int nY1, int nX2, int nY2, u
 }
 
 // 0x00512D90
-void __fastcall sub_00512D90_DDrawUtilFilledRect(tagRECT* pRect, unsigned char nColor)
+void __fastcall DDRAW_UtilFilledRect(tagRECT* pRect, unsigned char nColor)
 {
     D2_ASSERT(pRect->left <= pRect->right, 0x165);
     D2_ASSERT(pRect->top <= pRect->bottom, 0x166);
@@ -406,7 +406,7 @@ void __fastcall sub_00512D90_DDrawUtilFilledRect(tagRECT* pRect, unsigned char n
 static void __stdcall sub_00512A50_DrawLine(const D2CoordPairStrc* pFrom, const D2CoordPairStrc* pTo, unsigned char nColor); // 0x00512A50
 
 // 0x00512C20
-void __fastcall sub_00512C20_DrawDiamond(tagRECT* pRect, int nValue)
+void __fastcall DDRAW_UtilDiamond(tagRECT* pRect, int nValue)
 {
     D2_ASSERT(pRect->left <= pRect->right, 0x12D);
     int nBottom = pRect->bottom;
@@ -528,7 +528,7 @@ static void __stdcall sub_00512A50_DrawLine(const D2CoordPairStrc* pFrom, const 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", sub_00408090(), line); exit(-1); }
 
 // 0x00512CE0
-void __fastcall sub_00512CE0_DrawRect(tagRECT* pRect, int nColor)
+void __fastcall DDRAW_UtilRect(tagRECT* pRect, int nColor)
 {
     const int nLeft = pRect->left;
     D2_ASSERT(nLeft <= pRect->right, 0x149);

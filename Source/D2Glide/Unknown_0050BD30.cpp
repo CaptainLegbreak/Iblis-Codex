@@ -797,7 +797,7 @@ extern "C" __declspec(dllimport) int __stdcall BinkCopyToBuffer(D2BinkStrc* pBin
 extern "C" __declspec(dllimport) int __stdcall BinkDoFrame(D2BinkStrc* pBink);                               // 0x006CC5C4
 void __cdecl DDCORE_ReleaseSurfaces();                                                           // 0x00511A80
 int __fastcall DDCORE_CreateSurface(void* hWnd, int nResolutionMode);                           // 0x005115E0
-void __fastcall sub_00512710_DDrawDrawBox(int nXStart, int nYStart, int nXEnd, int nYEnd, unsigned int dwColor, int nDrawMode); // 0x00512710
+void __fastcall DDRAW_DrawBox(int nXStart, int nYStart, int nXEnd, int nYEnd, unsigned int dwColor, int nDrawMode); // 0x00512710
 extern "C" const char gszDisplay[];                                                                // 0x006DE1E8
 extern "C" const char gszDdDebugFontSourceFile[];                                                  // 0x006DE1D0
 extern unsigned long gdwDDrawDebugFontTextColor;                                                    // 0x0072F7F0
