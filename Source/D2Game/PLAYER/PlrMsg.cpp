@@ -84,14 +84,10 @@ struct D2GameStrc;
 
 struct D2DataTablesStrc;
 
-// Item-location checks of the game object (defined with the quest code); called with the game in ECX.
-struct D2GameItemChecks
-{
-    int PLRMSG_CheckCursorItem(D2UnitStrc* pUnit, int nItemGUID); // 0x005490E0
-    int PLRMSG_CheckStoredItem(D2UnitStrc* pUnit, int nItemGUID); // 0x00549150
-    int PLRMSG_CheckStoredOrEquippedItem(D2UnitStrc* pUnit, int nItemGUID); // 0x005491B0
-    int PLRMSG_CheckBeltItem(D2UnitStrc* pUnit, int nItemGUID); // 0x005492F0
-};
+static int __stdcall PLRMSG_CheckCursorItem(D2GameStrc* pGame, D2UnitStrc* pUnit, int nItemGUID);
+static int __stdcall PLRMSG_CheckStoredItem(D2GameStrc* pGame, D2UnitStrc* pUnit, int nItemGUID);
+static int __stdcall PLRMSG_CheckStoredOrEquippedItem(D2GameStrc* pGame, D2UnitStrc* pUnit, int nItemGUID);
+static int __stdcall PLRMSG_CheckBeltItem(D2GameStrc* pGame, D2UnitStrc* pUnit, int nItemGUID);
 
 
 extern D2UnkPlrMsgStrc gaUnitModeMessages[20]; // 0x007319E8
@@ -1410,7 +1406,7 @@ static inline int PLRMSG_CheckName(const char* szName)
 }
 
 // 0x005490E0
-int __fastcall PLRMSG_CheckCursorItem(D2GameStrc* pGame, int nUnused, D2UnitStrc* pUnit, int nItemGUID)
+static int __stdcall PLRMSG_CheckCursorItem(D2GameStrc* pGame, D2UnitStrc* pUnit, int nItemGUID)
 {
     D2_ASSERT(pGame, 1123);
 
@@ -1424,7 +1420,7 @@ int __fastcall PLRMSG_CheckCursorItem(D2GameStrc* pGame, int nUnused, D2UnitStrc
 }
 
 // 0x00549150
-int __fastcall PLRMSG_CheckStoredItem(D2GameStrc* pGame, int nUnused, D2UnitStrc* pUnit, int nItemGUID)
+static int __stdcall PLRMSG_CheckStoredItem(D2GameStrc* pGame, D2UnitStrc* pUnit, int nItemGUID)
 {
     D2_ASSERT(pGame, 1146);
 
@@ -1438,7 +1434,7 @@ int __fastcall PLRMSG_CheckStoredItem(D2GameStrc* pGame, int nUnused, D2UnitStrc
 }
 
 // 0x005491B0
-int __fastcall PLRMSG_CheckStoredOrEquippedItem(D2GameStrc* pGame, int nUnused, D2UnitStrc* pUnit, int nItemGUID)
+static int __stdcall PLRMSG_CheckStoredOrEquippedItem(D2GameStrc* pGame, D2UnitStrc* pUnit, int nItemGUID)
 {
     D2_ASSERT(pGame, 1169);
 
@@ -1508,7 +1504,7 @@ static int __stdcall PLRMSG_IsHandBodyLocFree(D2UnitStrc* pUnit, int nBodyLoc)
 }
 
 // 0x005492F0
-int __fastcall PLRMSG_CheckBeltItem(D2GameStrc* pGame, int nUnused, D2UnitStrc* pUnit, int nItemGUID)
+static int __stdcall PLRMSG_CheckBeltItem(D2GameStrc* pGame, D2UnitStrc* pUnit, int nItemGUID)
 {
     D2_ASSERT(pGame, 1256);
 
@@ -1662,7 +1658,7 @@ static int __stdcall PLRMSG_CheckOrificeObject(int nItemGUID, unsigned short nSt
     case 2:
         return 0;
     case 3:
-        return ((D2GameItemChecks*)pGame)->PLRMSG_CheckCursorItem(pUnit, nItemGUID);
+        return PLRMSG_CheckCursorItem(pGame, pUnit, nItemGUID);
     default:
         return 2;
     }
@@ -2670,7 +2666,7 @@ int __fastcall D2GAME_PACKETCALLBACK_Rcv0x17_DropItemOnGround(D2GameStrc* pGame,
     }
 
     const int nItemGUID = pPacket17->dwItemGUID;
-    const int nResult = ((D2GameItemChecks*)pGame)->PLRMSG_CheckCursorItem(pUnit, nItemGUID);
+    const int nResult = PLRMSG_CheckCursorItem(pGame, pUnit, nItemGUID);
     if (nResult)
     {
         return nResult;
@@ -2698,7 +2694,7 @@ int __fastcall sInsertItemGrid(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pPack
     const int nX = pPacket18->dwPosX;
     const int nY = pPacket18->dwPosY;
     const unsigned int nInvPage = pPacket18->dwInvPage;
-    const int nResult = ((D2GameItemChecks*)pGame)->PLRMSG_CheckCursorItem(pUnit, nItemGUID);
+    const int nResult = PLRMSG_CheckCursorItem(pGame, pUnit, nItemGUID);
     if (nResult)
     {
         return nResult;
@@ -2784,7 +2780,7 @@ int __fastcall sRemoveItemGrid(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pPack
 
     const int nItemGUID = pPacket19->dwItemGUID;
     int nItemStatus;
-    const int nResult = ((D2GameItemChecks*)pGame)->PLRMSG_CheckStoredItem(pUnit, nItemGUID);
+    const int nResult = PLRMSG_CheckStoredItem(pGame, pUnit, nItemGUID);
     if (nResult)
     {
         return nResult;
@@ -2830,7 +2826,7 @@ int __fastcall D2GAME_PACKETCALLBACK_Rcv0x1A_EquipItem(D2GameStrc* pGame, D2Unit
 
     const int nItemGUID = pPacket1A->nItemGUID;
     const unsigned char nBodyLoc = pPacket1A->nBodyLoc;
-    const int nResult = ((D2GameItemChecks*)pGame)->PLRMSG_CheckCursorItem(pUnit, nItemGUID);
+    const int nResult = PLRMSG_CheckCursorItem(pGame, pUnit, nItemGUID);
     if (nResult)
     {
         return nResult;
@@ -2864,7 +2860,7 @@ int __fastcall sInsertItemBodyRmvOpp(D2GameStrc* pGame, D2UnitStrc* pUnit, void*
 
     const int nItemGUID = pPacket1B->nItemGUID;
     const unsigned char nBodyLoc = pPacket1B->nBodyLoc;
-    const int nResult = ((D2GameItemChecks*)pGame)->PLRMSG_CheckCursorItem(pUnit, nItemGUID);
+    const int nResult = PLRMSG_CheckCursorItem(pGame, pUnit, nItemGUID);
     if (nResult)
     {
         return nResult;
@@ -2923,7 +2919,7 @@ int __fastcall D2GAME_PACKETCALLBACK_Rcv0x1D_SwapCursorItemWithBody(D2GameStrc* 
 
     const int nItemGUID = pPacket1D->nItemGUID;
     const unsigned char nBodyLoc = pPacket1D->nBodyLoc;
-    const int nResult = ((D2GameItemChecks*)pGame)->PLRMSG_CheckCursorItem(pUnit, nItemGUID);
+    const int nResult = PLRMSG_CheckCursorItem(pGame, pUnit, nItemGUID);
     if (nResult)
     {
         return nResult;
@@ -2969,7 +2965,7 @@ int __fastcall D2GAME_PACKETCALLBACK_Rcv0x1E_SwapTwo1HandedWithOne2HandedItem(D2
 
     const int nItemGUID = pPacket1E->nItemGUID;
     const unsigned char nBodyLoc = pPacket1E->nBodyLoc;
-    int nResult = ((D2GameItemChecks*)pGame)->PLRMSG_CheckCursorItem(pUnit, nItemGUID);
+    int nResult = PLRMSG_CheckCursorItem(pGame, pUnit, nItemGUID);
     if (nResult)
     {
         return nResult;
@@ -3021,10 +3017,10 @@ int __fastcall D2GAME_PACKETCALLBACK_Rcv0x1F_SwapCursorBufferItems(D2GameStrc* p
     const int nX = pPacket1F->nPosX;
     const int nY = pPacket1F->nPosY;
     D2UnitStrc* pInventoryItem;
-    int nResult = ((D2GameItemChecks*)pGame)->PLRMSG_CheckCursorItem(pUnit, nCursorItemGUID);
+    int nResult = PLRMSG_CheckCursorItem(pGame, pUnit, nCursorItemGUID);
     if (!nResult)
     {
-        nResult = ((D2GameItemChecks*)pGame)->PLRMSG_CheckStoredItem(pUnit, nInventoryItemGUID);
+        nResult = PLRMSG_CheckStoredItem(pGame, pUnit, nInventoryItemGUID);
         if (!nResult)
         {
             pInventoryItem = SUNIT_GetServerUnit(pGame, 4, nInventoryItemGUID);
@@ -3077,7 +3073,7 @@ int __fastcall D2GAME_PACKETCALLBACK_Rcv0x20_UseGridItem(D2GameStrc* pGame, D2Un
     const int nItemGUID = pPacket20->nItemGUID;
     const int nX = pPacket20->nPosX;
     const int nY = pPacket20->nPosY;
-    int nResult = ((D2GameItemChecks*)pGame)->PLRMSG_CheckStoredItem(pUnit, nItemGUID);
+    int nResult = PLRMSG_CheckStoredItem(pGame, pUnit, nItemGUID);
     if (nResult)
     {
         return nResult;
@@ -3206,7 +3202,7 @@ int __fastcall D2GAME_PACKETCALLBACK_Rcv0x23_ItemToBelt(D2GameStrc* pGame, D2Uni
 
     const int nItemGUID = pPacket23->nCursorItemGUID;
     const int nBeltSlot = pPacket23->nBeltSlotId;
-    const int nResult = ((D2GameItemChecks*)pGame)->PLRMSG_CheckCursorItem(pUnit, nItemGUID);
+    const int nResult = PLRMSG_CheckCursorItem(pGame, pUnit, nItemGUID);
     if (nResult)
     {
         return nResult;
@@ -3231,7 +3227,7 @@ int __fastcall D2GAME_PACKETCALLBACK_Rcv0x24_ItemFromBelt(D2GameStrc* pGame, D2U
     }
 
     const int nItemGUID = pPacket24->nItemGUID;
-    const int nResult = ((D2GameItemChecks*)pGame)->PLRMSG_CheckBeltItem(pUnit, nItemGUID);
+    const int nResult = PLRMSG_CheckBeltItem(pGame, pUnit, nItemGUID);
     if (nResult)
     {
         return nResult;
@@ -3267,13 +3263,13 @@ int __fastcall D2GAME_PACKETCALLBACK_Rcv0x25_SwitchBeltItem(D2GameStrc* pGame, D
 
     const int nCursorItemGUID = pPacket25->nCursorItemGUID;
     const int nBeltItemGUID = pPacket25->nBeltItemGUID;
-    int nResult = ((D2GameItemChecks*)pGame)->PLRMSG_CheckCursorItem(pUnit, nCursorItemGUID);
+    int nResult = PLRMSG_CheckCursorItem(pGame, pUnit, nCursorItemGUID);
     if (nResult)
     {
         return nResult;
     }
 
-    nResult = ((D2GameItemChecks*)pGame)->PLRMSG_CheckBeltItem(pUnit, nBeltItemGUID);
+    nResult = PLRMSG_CheckBeltItem(pGame, pUnit, nBeltItemGUID);
     if (nResult)
     {
         return nResult;
@@ -3301,7 +3297,7 @@ int __fastcall D2GAME_PACKETCALLBACK_Rcv0x26_UseBeltItem(D2GameStrc* pGame, D2Un
     const int bUseOnMerc = pPacket26->bUseOnMerc;
     const int nX = PLRMSG_GetUnitX(pUnit);
     const int nY = PLRMSG_GetUnitY(pUnit);
-    int nResult = ((D2GameItemChecks*)pGame)->PLRMSG_CheckBeltItem(pUnit, nItemGUID);
+    int nResult = PLRMSG_CheckBeltItem(pGame, pUnit, nItemGUID);
     if (nResult)
     {
         return nResult;
@@ -3333,13 +3329,13 @@ int __fastcall D2GAME_PACKETCALLBACK_Rcv0x28_SocketItem(D2GameStrc* pGame, D2Uni
 
     const int nCursorItemGUID = pPacket28->nCursorItemGUID;
     const int nSocketableItemGUID = pPacket28->nTargetItemGUID;
-    int nResult = ((D2GameItemChecks*)pGame)->PLRMSG_CheckCursorItem(pUnit, nCursorItemGUID);
+    int nResult = PLRMSG_CheckCursorItem(pGame, pUnit, nCursorItemGUID);
     if (nResult)
     {
         return nResult;
     }
 
-    nResult = ((D2GameItemChecks*)pGame)->PLRMSG_CheckStoredOrEquippedItem(pUnit, nSocketableItemGUID);
+    nResult = PLRMSG_CheckStoredOrEquippedItem(pGame, pUnit, nSocketableItemGUID);
     if (nResult)
     {
         return nResult;
@@ -3382,7 +3378,7 @@ int __fastcall D2GAME_PACKETCALLBACK_Rcv0x29_ScrollToBook(D2GameStrc* pGame, D2U
         return nResult;
     }
 
-    nResult = ((D2GameItemChecks*)pGame)->PLRMSG_CheckStoredItem(pUnit, nBookGUID);
+    nResult = PLRMSG_CheckStoredItem(pGame, pUnit, nBookGUID);
     if (nResult)
     {
         return nResult;
@@ -3414,7 +3410,7 @@ int __fastcall D2GAME_PACKETCALLBACK_Rcv0x2A_ItemToCubeIndirect(D2GameStrc* pGam
         return nResult;
     }
 
-    nResult = ((D2GameItemChecks*)pGame)->PLRMSG_CheckStoredItem(pUnit, nCubeGUID);
+    nResult = PLRMSG_CheckStoredItem(pGame, pUnit, nCubeGUID);
     if (nResult)
     {
         return nResult;
@@ -4909,7 +4905,7 @@ int __fastcall D2GAME_PACKETCALLBACK_Rcv0x63_ShiftLeftClickItemToBelt(D2GameStrc
 
     const int nItemGUID = pPacket63->dwItemGUID;
 
-    const int nResult = ((D2GameItemChecks*)ptGame)->PLRMSG_CheckStoredItem(pUnit, nItemGUID);
+    const int nResult = PLRMSG_CheckStoredItem(ptGame, pUnit, nItemGUID);
     if (nResult)
     {
         return nResult;
