@@ -13,6 +13,16 @@ own). tools/genheaders.py for the other modules' symbols; every touched unit bui
 tools/namecount.py and lane 13's pin, never by hand. One folder per branch, lane15/<topic>, newest main.
 
 ### Ready
+- Sun Nov 29 12:29:01 PST 2026: **lane15/modules-free** (fcaae2829, VERIFIED tree 181e3fd123e70bb19ab7a56989ca2f0a34a69dd6, on main 23ffdf83f;
+  merge-tree clean on 3a330f80f; independent). **Eleven commits, one per module**: Storm, D2Win, D2Glide, D2BNClient, D2CMP,
+  D2Gdi, D2Launch, D2Multi, D2DDraw, D2Direct3D, Fog drop their private copies in the files main has freed (about 400 lines);
+  lines appended to D2Win.h, D2BNClient.h, D2CMP.h, D2Launch.h and to D2MultiApi.h, D2WinApi.h, D2GameApi.h,
+  D2Direct3DApi.h. Fog's ErrorManager.cpp is left (it moves). Game.exe identical. Audit guard vs 23ffdf83f: no count rose.
+  Linkdebt vs a 23ffdf83f build: 8,033 -> 8,033.
+- Sun Nov 29 12:29:01 PST 2026: **lane15/client-free** (c7f4ea330, VERIFIED tree b33e2ccc5ec6d48a9edc9ab6efd4dc0589eeda69, on main 23ffdf83f;
+  merge-tree clean on 3a330f80f; independent). D2Client's WINMAIN.CPP, dLightMap.cpp, Particle.cpp, SkillsBar.cpp, UNIT's
+  Missile, MonUnique, Object, PlrSkills, UnitMode, WardenClient.cpp and three Unknown_ files drop 72 copies that their
+  headers already declare; no header changes. Game.exe identical. Audit guard: no count rose. Linkdebt: 8,033 -> 8,033.
 - Sun Nov 29 11:24:15 PST 2026: **lane15/d2game-free** (48b94be41, VERIFIED tree ec0effb4ef442f24e4f29c78941bd0bf4a812b04, on main 547010a1d;
   merge-tree clean on 23ffdf83f). **Seven commits, one per D2Game folder** (PLAYER, Quests, UNIT, SKILLS, MONSTER, the rest,
   Ai): the D2Game files #544 freed drop about 600 private copies (2,000 lines). Each folder's D2GameFuncs.h lines are an exact
