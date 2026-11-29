@@ -50,7 +50,7 @@ extern int gnWinCallbackDepth; // 0x007D55C4
 extern unsigned char gaDirectionIndex[][64]; // 0x006DCA60
 extern unsigned int gdwBitMasks_006CE268[]; // 0x006CE268
 extern unsigned int gadwComponentTokens[]; // 0x0072E108
-extern unsigned int gdwInvBitMasks[]; // 0x006CE2E8
+extern const unsigned int gdwInvBitMasks[]; // 0x006CE2E8
 extern unsigned int gadwModeTokens[]; // 0x0072E0B8
 extern unsigned int gadwUnitTokens[]; // 0x0072E050
 extern unsigned int gadwWClassTokens[]; // 0x0072E15C
