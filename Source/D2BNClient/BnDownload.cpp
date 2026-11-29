@@ -661,7 +661,7 @@ int __fastcall BNDOWNLOAD_EnterChat(const char* szArg1, const char* szArg2, int 
 {
     const int bAlternate = nFlags & 1;
     BNNEWS_SelectNewsFile(bAlternate);
-    sub_00520C00_ClearReply(10);
+    BNDOWNLOAD_ClearReply(10);
     BNSEND_SendEnterChat(szArg1, szArg2, nArg3);
     if (nFlags & 2)
         BNSEND_JoinChannel(szText, 1, bAlternate);

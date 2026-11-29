@@ -173,8 +173,8 @@ extern "C" int __stdcall INVENTORY_PlaceItemInSocket(void*, Unit*, int); // 0x00
 int __stdcall PATH_GetNumberOfPathPoints(D2DynamicPathStrc* pDynamicPath); // 0x00648780
 extern "C" int __stdcall PATH_GetXPosition(StaticPath*); // 0x006488C0
 extern "C" int __stdcall PATH_GetYPosition(StaticPath*); // 0x00648900
-extern "C" int __stdcall sub_0064A210(D2UnitStrc* pMissile); // 0x0064A210
-extern "C" int __stdcall sub_0064A280(D2UnitStrc* pMissile); // 0x0064A280
+int __stdcall MISSILE_GetLevel(D2UnitStrc* pMissile); // 0x0064A210
+int __stdcall MISSILE_GetSkill(D2UnitStrc* pMissile); // 0x0064A280
 int __stdcall DATATBLS_GetMonsterChainInfo(int nMonsterId, int* pMaxChainId, int* pChainId); // 0x006510C0
 extern "C" unsigned int __cdecl fread(void* pBuffer, unsigned int nSize, unsigned int nCount, _iobuf* pFile); // 0x00684782
 extern "C" unsigned int __security_cookie; // 0x00749DE0

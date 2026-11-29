@@ -667,7 +667,7 @@ int __fastcall BNSEND_SendLogonResponse(const char* szName, const char* szPasswo
     D2BnLogonResponsePacketStrc tPacket;
     D2BnHashInputStrc tInput;
     char szLower[0x100];
-    sub_00520C00_ClearReply(0x29);
+    BNDOWNLOAD_ClearReply(0x29);
     SStrCopy(szLower, szPassword, 0x100);
     unsigned int nLength = SStrLen(szLower);
     CharLowerBuffA(szLower, nLength);
@@ -688,7 +688,7 @@ int __fastcall BNSEND_SendLogonResponseEx(const char* szName, const char* szPass
     D2BnLogonResponsePacketStrc tPacket;
     D2BnHashInputStrc tInput;
     char szLower[0x100];
-    sub_00520C00_ClearReply(0x3A);
+    BNDOWNLOAD_ClearReply(0x3A);
     SStrCopy(szLower, szPassword, 0x100);
     unsigned int nLength = SStrLen(szLower);
     CharLowerBuffA(szLower, nLength);
@@ -755,14 +755,14 @@ int __fastcall BNSEND_SendReportVersion(unsigned int dwExeVersion, unsigned int 
 // 0x0051A9C0
 int __cdecl BNSEND_SendStartVersioning()
 {
-    sub_00520C00_ClearReply(7);
+    BNDOWNLOAD_ClearReply(7);
     BNDOWNLOAD_SetArchiveName("");
     D2BnLogonRequestStrc tRequest;
     memset(&tRequest, 0, sizeof(tRequest));
     tRequest.dwPlatform = 0x49583836;
     tRequest.dwProduct = sub_0051BEC0_IsExpansion() ? 0x44325850 : 0x44324456;
     tRequest.dwVersion = 0x0E;
-    sub_00520C00_ClearReply(6);
+    BNDOWNLOAD_ClearReply(6);
     if (BNSEND_SendPacket(6, &tRequest, sizeof(tRequest)) < 0)
         return 0;
     while (!BNDOWNLOAD_HasArchiveName())
@@ -815,7 +815,7 @@ void __cdecl BNSEND_FreeRealmList()
 // 0x0051ABB0
 char* __fastcall BNSEND_QueryAdUrl(int nAdId)
 {
-    sub_00520C00_ClearReply(0x41);
+    BNDOWNLOAD_ClearReply(0x41);
     if (BNSEND_SendPacket(0x41, &nAdId, 4) < 0)
     {
         return 0;
@@ -833,7 +833,7 @@ char* __fastcall BNSEND_QueryAdUrl(int nAdId)
 // 0x0051ABF0
 void* __cdecl BNSEND_QueryRealms()
 {
-    sub_00520C00_ClearReply(0x40);
+    BNDOWNLOAD_ClearReply(0x40);
     if (BNSEND_SendPacket(0x40, 0, 0) < 0)
     {
         return 0;
@@ -861,7 +861,7 @@ int __fastcall BNSEND_GetChannelList(int bNoExpansion)
         nFlags |= 1;
     }
 
-    sub_00520C00_ClearReply(0x0B);
+    BNDOWNLOAD_ClearReply(0x0B);
     BNSEND_SendPacket(0x0B, &nFlags, 4);
     BNDOWNLOAD_WaitForReply(0x0B);
     return (int)gpChannelList;
@@ -1076,7 +1076,7 @@ void* __fastcall BNSEND_GetGamesList(const char* szGameName, const char* szGameP
     const int nLength = SStrCopy(pText, "", 0x100);
     const int nSize = (int)(pText - tPacket.szText) + nLength + 1 + 0x10;
 
-    sub_00520C00_ClearReply(9);
+    BNDOWNLOAD_ClearReply(9);
     BNSEND_SendPacket(9, &tPacket, nSize);
     BNDOWNLOAD_WaitForReply(9);
     return gpReply;
@@ -1141,7 +1141,7 @@ D2BnSizedReplyStrc* __fastcall BNSEND_LogonRealm(const char* szRealmName, const 
     BNDOWNLOAD_HashBuffer(tPacket.abProof, &tHash, 0x1C);
     const int nLength = SStrCopy(tPacket.szRealmName, szRealmName, 0x100) + 1;
 
-    sub_00520C00_ClearReply(0x3E);
+    BNDOWNLOAD_ClearReply(0x3E);
     if (BNSEND_SendPacket(0x3E, &tPacket, nLength + 0x18) < 0)
     {
         return 0;
@@ -1218,7 +1218,7 @@ int __fastcall BNSEND_SendWriteUserData(const char* szName, unsigned int nCount,
         pText += SStrCopy(pText, ppValues[i], 0x7FFFFFFF) + 1;
     }
 
-    sub_00520C00_ClearReply(0x27);
+    BNDOWNLOAD_ClearReply(0x27);
     int bResult = BNSEND_SendPacket(0x27, pPacket, (unsigned int)(pText - (char*)pPacket)) >= 0;
     FOG_Free(pPacket, ".\\BnSend.cpp", 0x4E0, 0);
     return bResult;
@@ -1249,7 +1249,7 @@ int __fastcall BNSEND_SendReadUserData(const char* szAccount, unsigned int nKeys
     for (unsigned int i = 0; i < nKeys; ++i)
         pText += SStrCopy(pText, ppKeys[i], 0x7FFFFFFF) + 1;
 
-    sub_00520C00_ClearReply(0x26);
+    BNDOWNLOAD_ClearReply(0x26);
     int bResult = BNSEND_SendPacket(0x26, pPacket, pText - (char*)pPacket) >= 0;
     FOG_Free(pPacket, ".\\BnSend.cpp", 0x521, 0);
     return bResult != 0;
@@ -1504,11 +1504,11 @@ int __fastcall BNSEND_Logon(const char* szName, const char* szPassword)
     switch (BNCLIENT_GetLogonType())
     {
     case 0:
-        sub_00520C00_ClearReply(0x3A);
+        BNDOWNLOAD_ClearReply(0x3A);
         BNSEND_SendLogonResponseEx(szName, szPassword);
         return 1;
     case 1:
-        sub_00520C00_ClearReply(0x54);
+        BNDOWNLOAD_ClearReply(0x54);
         return BNSEND_SendAccountLogon(szName, szPassword);
     }
     return 0;
@@ -1538,11 +1538,11 @@ int __fastcall BNSEND_CreateAccount(const char* szName, const char* szPassword)
     switch (BNCLIENT_GetLogonType())
     {
     case 0:
-        sub_00520C00_ClearReply(0x3D);
+        BNDOWNLOAD_ClearReply(0x3D);
         BNSEND_SendCreateAccountEx(szName, szPassword);
         return 1;
     case 1:
-        sub_00520C00_ClearReply(0x52);
+        BNDOWNLOAD_ClearReply(0x52);
         return BNSEND_SendAccountCreate(szName, szPassword);
     }
     return 0;
@@ -1568,11 +1568,11 @@ int __fastcall BNSEND_ChangePassword(const char* szAccountName, const char* szOl
     switch (BNCLIENT_GetLogonType())
     {
     case 0:
-        sub_00520C00_ClearReply(0x31);
+        BNDOWNLOAD_ClearReply(0x31);
         BNSEND_SendChangePasswordLegacy(szAccountName, szOldPassword, szNewPassword);
         return 1;
     case 1:
-        sub_00520C00_ClearReply(0x56);
+        BNDOWNLOAD_ClearReply(0x56);
         return BNSEND_SendAccountChange(szAccountName, szOldPassword, szNewPassword);
     }
     return 0;
@@ -1963,7 +1963,7 @@ int __stdcall sFastestConnect(char* szServerList)
         return 0;
     }
 
-    sub_00520C00_ClearReply(0x50);
+    BNDOWNLOAD_ClearReply(0x50);
     BNSEND_SendAuthInfo();
 // build: symbol ?BNDOWNLOAD_WaitForReply@* 0x00520B70
     if (!BNDOWNLOAD_WaitForReply(0x50) && !BNDOWNLOAD_IsReady())
@@ -1983,7 +1983,7 @@ int __stdcall sFastestConnect(char* szServerList)
     Sleep(10);
     BNDOWNLOAD_LogPrintf("Checking for the latest version");
     BNDOWNLOAD_SetStatus(0x66);
-    sub_00520C00_ClearReply(0x51);
+    BNDOWNLOAD_ClearReply(0x51);
     if (!sub_00521DC0_SendAuthCheck())
         return 0;
     if (!BNDOWNLOAD_WaitForReply(0x51))
