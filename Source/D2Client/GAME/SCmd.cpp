@@ -617,7 +617,6 @@ struct D2StatListStrc;
 
 struct D2UnitStrc;
 
-struct D2PacketSpawnStrc;
 
 struct D2MonStatsTxt;
 
@@ -660,11 +659,6 @@ extern D2DrlgActStrc* gpDrlgAct_007A0634; // 0x007A0634
 
 
 #pragma pack(push, 1)
-struct D2PacketSpawnStrc
-{
-    unsigned char nHeader; unsigned int nUnitId; short nClassId;
-    unsigned short nX, nY; unsigned char nLife, nLength; unsigned char aData[1];
-};
 #pragma pack(pop)
 
 
@@ -2944,16 +2938,16 @@ void __fastcall SCMD_HandleUnitLife(D2GSPacketSrvAB* pPacket)
 }
 
 // 0x0045F190
-void __fastcall SCMD_HandleAssignMonster(D2PacketSpawnStrc* pPacket)
+void __fastcall SCMD_HandleAssignMonster(D2GSPacketSrvAC* pPacket)
 {
-    unsigned int nUnitId = pPacket->nUnitId;
-    unsigned short nX = pPacket->nX;
-    unsigned short nY = pPacket->nY;
-    short nClassId = pPacket->nClassId;
+    unsigned int nUnitId = pPacket->dwUnitGUID;
+    unsigned short nX = pPacket->nPosX;
+    unsigned short nY = pPacket->nPosY;
+    short nClassId = pPacket->nUnitIndex;
     D2BitBufferStrc tBuffer;
     unsigned char aComponents[16];
     unsigned char aMods[9];
-    BITMANIP_Initialize(&tBuffer, pPacket->aData, pPacket->nLength - 13);
+    BITMANIP_Initialize(&tBuffer, pPacket->bitstream, pPacket->nPacketLength - 13);
     unsigned char nMode = (unsigned char)BITMANIP_Read(&tBuffer, 4);
     unsigned char* pComponents = 0;
     if (BITMANIP_Read(&tBuffer, 1))
@@ -3001,7 +2995,7 @@ void __fastcall SCMD_HandleAssignMonster(D2PacketSpawnStrc* pPacket)
     if (!MONSTERS_GetHirelingTypeId(pUnit) || nUnitId != ROSTERPETS_FindPetIdByOwner(CUNIT_GetPlayerUnit(), 7, 1))
     {
         STATLIST_SetUnitStat(pUnit, STAT_MAXHP, 0x8000, 0);
-        STATLIST_SetUnitStat(pUnit, STAT_HITPOINTS, pPacket->nLife << 8, 0);
+        STATLIST_SetUnitStat(pUnit, STAT_HITPOINTS, pPacket->nLifePct << 8, 0);
     }
     if (MONSTERS_GetHirelingTypeId(pUnit) && nMode == 1) pUnit->dwFlagEx &= ~0x40000;
     STATLIST_SetUnitStat(pUnit, STAT_PIERCE_IDX, (unsigned short)(nX + nY), 0);
