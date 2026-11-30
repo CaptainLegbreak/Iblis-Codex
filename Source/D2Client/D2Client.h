@@ -465,7 +465,7 @@ int __fastcall GFXUTIL_GetComponentsMaxHeight(D2UnitStrc* pUnit, D2GfxLayerHeade
 int __fastcall sub_004E4120(int nRange); // 0x004E4120
 int __fastcall sub_004F2260_GetSkillCount(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel); // 0x004F2260
 int __fastcall CONTROL_IsEnabled(D2WinControlStrc* pControl); // 0x004F9710
-int __fastcall D2Win_10127_SetFont(int nFont); // 0x00502EF0
+int __fastcall D2Win_10127_SetFont(int nFontSize); // 0x00502EF0
 int __cdecl D2SOUND_IsEaxEnabled(); // 0x00513B70
 int __fastcall sub_00514C90_GetSoundMode(); // 0x00514C90
 int __fastcall STRTABLE_LoadStringTables(void* pArg, int nArg); // 0x005259C0
@@ -570,7 +570,7 @@ void __stdcall TEXTURE_CelDrawEx(D2GfxDataStrc* pData, int nXPos, int nYPos, int
 int __stdcall SCALE_CheckPerspectivePosition(int nPrecisionX, int nPrecisionY); // 0x004F66E0
 int __stdcall CLIENT_Send(int nSize, int nFlags, void* pData); // 0x0052AE50
 int __stdcall D2CMPSpriteFindAsynchSiblings(int nKeyA, int nKeyB, int nKeyC); // 0x005FF300
-int __stdcall D2CMPSpriteRequest(D2GfxDataStrc* pContext); // 0x006004E0
+int __stdcall D2CMPSpriteRequest(D2GfxDataStrc* context); // 0x006004E0
 int __stdcall CelConvertDir(unsigned int nDirection, unsigned int nDirections, int nNewDirections, int bAlt); // 0x00600CB0
 int __stdcall CelGameDirToNormalDir(unsigned int nIndex, unsigned int nDirections); // 0x00600E20
 int __stdcall CelGetOffsetX(D2CelStrc* pCel); // 0x00601920
@@ -762,7 +762,7 @@ void __fastcall GFXUTIL_ApplySoundEnviron(int nEnvironId); // 0x004DF6C0
 void __fastcall sub_004DF7B0(void* pStream); // 0x004DF7B0
 void __fastcall CONTROL_SetVisible(D2WinControlStrc* pControl, int bSet); // 0x004F9740
 void __stdcall D2Win_10179_UpdatePaletteFlash(); // 0x004FB0D0
-void __fastcall D2Win_10176_StartPaletteFlash(int bActive); // 0x004FB130
+void __fastcall D2Win_10176_StartPaletteFlash(int bTimed); // 0x004FB130
 void __fastcall sub_004FB480_SetActA(unsigned char nAct); // 0x004FB480
 void __fastcall TEXTBOX_AddAnsiText(D2WinControlStrc* pControl, const char* szText); // 0x004FCF80
 void __fastcall FONT_FreeSplitText(D2SplittedTextStrc* pLines); // 0x005028A0
@@ -874,7 +874,7 @@ void __stdcall TILE_ShadowTileDraw(int nHandle, int nX, int nY, int nArg4, int n
 void __stdcall sub_004F90A0(int nResolution); // 0x004F90A0
 void __stdcall STRTABLE_GetLanguageInfoField(void* pOut, int nField); // 0x00525260
 int __stdcall GAME_UpdateClients(int bForceUpdate1, int bForceUpdate2); // 0x0052FD90
-void __stdcall D2CMPPalShiftSetAct(int nAct); // 0x00600C00
+void __stdcall D2CMPPalShiftSetAct(int nMode); // 0x00600C00
 void __stdcall DUNGEON_CallRoomCallback(D2ActiveRoomStrc* pRoom, void* pfCallback, D2WallRoomArgStrc* pArg); // 0x00619BD0
 void __stdcall DUNGEON_GetRGB_IntensityFromRoom(D2ActiveRoomStrc* pRoom, unsigned char* pIntensity, unsigned char* pRed, unsigned char* pGreen, unsigned char* pBlue); // 0x00619D70
 void __stdcall UNITS_SetAnimationSpeed(D2UnitStrc* pUnit, int nSpeed); // 0x00621780

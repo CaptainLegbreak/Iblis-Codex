@@ -76,7 +76,7 @@ extern int gnFloorTextureWidth; // 0x0096F4DC
 extern unsigned short gawColors16[256]; // 0x0096FA80
 extern int gnFloorTextureHeight; // 0x009702B8
 extern D2DDSurfaceStrc* gpPrimarySurface; // 0x00970E68
-extern D2D3DDeviceStrc* gpDevice_00970E78; // 0x00970E78
+extern D2D3DDeviceStrc* gpD3DDevice; // 0x00970E78
 extern D2ComObjectStrc* gpViewport; // 0x00970E7C
 extern unsigned char gabMultiplyTable[256][256]; // 0x00971740
 extern int gnPerspectiveScale; // 0x00989748

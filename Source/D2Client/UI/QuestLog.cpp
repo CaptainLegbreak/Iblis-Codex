@@ -51,7 +51,6 @@ extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);    
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount();
 int __fastcall SOUNDINST_PlaySound(int nSoundId, D2UnitStrc* pUnit, int nDelay, int nArg3, int nArg4); // 0x004B9A00
 void __stdcall TEXTURE_CelDraw(D2GfxDataStrc* pData, int nXPos, int nYPos, unsigned int dwGamma, int eDrawMode, unsigned char* pPalette); // 0x004F6480
-void __fastcall D2Win_10129_DrawFramedText(const Unicode* wszText, int nX, int nY, int nTextColor, int nAlign); // 0x00502280
 extern D2QuestPosStrc gaQuestPos[];                                                                // 0x00723EA8
 
 
@@ -918,10 +917,6 @@ void __stdcall TEXT_QuestButtonDownMsg(SMSGHANDLER_PARAMS* pMsg)
         pMsg->bReturn = 0;
     }
 }
-
-
-D2CelStrc* __stdcall CelGetHandle(D2GfxDataStrc* pContext); // 0x00601840
-
 
 
 // 0x004A2A80

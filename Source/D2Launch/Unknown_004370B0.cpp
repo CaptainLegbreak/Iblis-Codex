@@ -10,6 +10,7 @@
 #include "D2LangApi.h"
 #include "D2WinApi.h"
 #include "D2WinControls.h"
+#include "D2WinApi2.h"
 
 struct D2ComInterfaceStrc;
 
@@ -36,14 +37,10 @@ void __cdecl MAINMENUS_DestroyControls(); // 0x0042F3F0
 
 
 
-int __stdcall CONTROL_SetFocusedEditBox(D2WinEditBoxStrc* pEditBox); // 0x004F91C0
-
 int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
 
 extern D2ConfigStrc* gpLaunchRecord; // 0x007795D4
 
-
-int __fastcall TEXTBOX_AddLine(D2WinTextBoxStrc* ptTextData, const Unicode* wszText, int nColor, char bIsWrapped, int nIndent); // 0x004FC9B0
 
 void __fastcall MAINMENUS_ShowText(const Unicode* pText, D2LaunchDoneFn pfnDone); // 0x00433450
 
@@ -119,10 +116,6 @@ extern int gnStatusDots; // 0x007799B4
 extern D2WinControlStrc* gpControl_007799D4; // 0x007799D4
 
 void __cdecl MAINMENUS_UpdateTwoEditOk(); // 0x00436CF0
-
-
-const Unicode* __fastcall D2Win_10077_EDITBOX_GetText(D2WinEditBoxStrc* pEditBox); // 0x004FDD90
-
 
 
 extern int gfConnectCancelled; // 0x007799D8

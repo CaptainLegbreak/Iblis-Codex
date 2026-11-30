@@ -100,7 +100,7 @@ extern "C" unsigned int __cdecl strlen(const char* szString);
 
 typedef void (__fastcall* D2CrashPrintFn)(void* pContext, const char* szText);
 
-extern unsigned long gdwMainThreadId;                                                              // 0x00992B1C
+extern int gdwMainThreadId;                                                              // 0x00992B1C
 
 extern "C" const char gszNewline[];                                                                // 0x006FFCB0
 

@@ -1338,8 +1338,6 @@ int __stdcall WINMAIN_ProcessCommandLine(void* pArg); // 0x0044B6B0
 
 int __stdcall SCMD_WindowProc(void* hWnd, unsigned int uMessage, unsigned int wParam, int lParam); // 0x00451B30
 
-void* __stdcall D2Win_GetArchive(int nArg); // 0x004FAC80
-
 extern "C" int __cdecl GAME_ShutdownIfActive(); // 0x0044BB80
 
 extern int (__cdecl* gpfnLaunchStates[])(); // 0x0070EE54
