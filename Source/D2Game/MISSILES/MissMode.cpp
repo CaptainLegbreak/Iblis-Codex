@@ -4857,7 +4857,10 @@ int __fastcall MISSMODE_SrvDo16_FrozenOrbNova(D2GameStrc* pGame, D2UnitStrc* pMi
         int nNewY = MISSILE_GetTargetY(pMissile);
         const int nOldX = nNewX;
         const int nNegY = -nNewY;
-        __assume(nNegY != (-2147483647 - 1)); // __assume only keeps the original neg+add for x - y (written plainly it compiles to mov/sub)
+        // The original computed something here that its release build never uses: a loop left with nothing to do,
+        // like this one, or a local set from a condition (`a && b`, `c ? x : y`) that only a debug check read.
+        // Which of the two, and what it said, is not known. See DEAD_ORIGINAL in tools/status.py.
+        for (int k = 0; k < nFrames; ++k) { }
         nNewX = (nNegY + nNewX) / 2;
         nNewY = (nOldX + nNewY) / 2;
         PATH_SetTargetPos(pMissile->pDynamicPath, CLIENTS_GetUnitX(pMissile) + nNewX, CLIENTS_GetUnitY(pMissile) + nNewY);
