@@ -195,11 +195,7 @@ int __stdcall SERVER_SetRemoveClientCallback(D2NET_Unk_Callback pfCallback); // 
 
 
 
-struct D2Net52BE10Strc
-{
-    char unk0x00[0xD0];
-    char aData[4];
-};
+#include "D2Net52BE10.h"
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(); // 0x006CC260
 
