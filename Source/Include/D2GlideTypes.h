@@ -3,6 +3,7 @@
 
 #include "D2Check.h"
 #include "D2Structs.h"
+#include "D2GlideTile.h"
 
 struct D2GfxDataStrc;
 struct D2TileLibraryEntryStrc;
@@ -95,19 +96,6 @@ struct D2GlideTexCacheStrc
     D2GlideTexCacheEntryStrc* pEntries; // 0x1C
 };
 
-struct D2GlideTileStrc
-{
-    short nPosX; // 0x00
-    short nPosY; // 0x02
-    short nCacheIndex; // 0x04
-    unsigned char nGridX; // 0x06
-    unsigned char nGridY; // 0x07
-    unsigned short nFormat; // 0x08
-    unsigned short nLength; // 0x0A
-    int unused0x0C; // 0x0C
-    unsigned char* pData; // 0x10
-};
-
 struct D2GlideTileCacheEntryStrc
 {
     int nId; // 0x00
@@ -157,7 +145,6 @@ D2_CHECK_SIZE(D2GlideSpriteVertexStrc, 0x1C);
 D2_CHECK_SIZE(D2GlideTexInfoStrc, 0x38);
 D2_CHECK_SIZE(D2GlideTexCacheEntryStrc, 0x1C);
 D2_CHECK_SIZE(D2GlideTexCacheStrc, 0x20);
-D2_CHECK_SIZE(D2GlideTileStrc, 0x14);
 D2_CHECK_SIZE(D2GlideTileCacheEntryStrc, 0x14);
 D2_CHECK_SIZE(D2GlideTileCacheStrc, 0x20);
 D2_CHECK_SIZE(D2GlideFloorCacheEntryStrc, 0x14);

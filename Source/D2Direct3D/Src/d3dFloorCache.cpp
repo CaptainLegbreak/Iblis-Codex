@@ -6,20 +6,12 @@
 #include "FogApi.h"
 #include "D2CMPApi.h"
 
-struct D2FloorEntryStrc;
-
-struct D2FloorSetStrc;
-
 
 
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
 
-
-struct D2FloorEntryStrc { char unknown[8]; D2DDSurfaceStrc* surface; char tail[12]; };
-
-struct D2FloorSetStrc { int count; char unknown[20]; D2FloorEntryStrc* entries; };
 
 void __fastcall D3DCORE_LogDDrawError(const char* szWhere, int hResult); // 0x006B20E0
 
@@ -32,12 +24,6 @@ struct D2ComObject006BB640Strc;
 struct D2ComObjectVtbl006BB640Strc;
 
 struct D2ComPtr006BB640Strc;
-
-struct D2CacheBindingStrc;
-
-struct D2CacheNodeStrc;
-
-struct D2CacheListStrc;
 
 struct D2ComObjectVtbl006BB640Strc
 {
@@ -58,44 +44,14 @@ struct D2ComPtr006BB640Strc
 
 extern D2ComPtr006BB640Strc* gpSurface_00989C00; // 0x00989C00
 
-struct D2CacheBindingStrc
-{
-    int unk_00;
-    short wSlot;
-    short unk_06;
-    int f_8[2];
-    const unsigned char* pData;
-};
-
-struct D2CacheNodeStrc
-{
-    int id;
-    D2CacheBindingStrc* binding;
-    D2DDSurfaceStrc* pSurface;
-    D2D3DTextureStrc* pTexture;
-    D2CacheNodeStrc* next;
-    D2CacheNodeStrc* previous;
-};
-
-struct D2CacheListStrc
-{
-    int capacity;
-    int count;
-    D2CacheNodeStrc* firstUsed;
-    D2CacheNodeStrc* lastUsed;
-    D2CacheNodeStrc* firstFree;
-    D2CacheNodeStrc* lastFree;
-    D2CacheNodeStrc* pNodes;
-};
-
 extern "C" const char gszEmptyAssertText; // 0x006CC837
 
 
 void __fastcall D3DCORE_CopySurface(D2DDSurfaceStrc* pDst, D2DDSurfaceStrc* pSrc, unsigned int nRows); // 0x006B38A0
 
-void __fastcall D3DSUBTILECACHE_SubtileCacheTouch(D2CacheListStrc* pList, int nSlot); // 0x006BACB0
+void __fastcall D3DSUBTILECACHE_SubtileCacheTouch(D2SubtilePoolStrc* pList, int nSlot); // 0x006BACB0
 
-int __fastcall D3DSUBTILECACHE_SubtileCacheAdd(D2CacheListStrc* pList); // 0x006BAF00
+int __fastcall D3DSUBTILECACHE_SubtileCacheAdd(D2SubtilePoolStrc* pList); // 0x006BAF00
 
 static void D3DFLOORCACHE_DecodeTileBlock(const unsigned char* source, unsigned char* destination); // 0x006BB6B0
 
@@ -115,13 +71,13 @@ D2ComPtr006BB640Strc* gpMemoryTexture; // 0x00989BFC
 
 D2ComPtr006BB640Strc* gpMemoryTexture32; // 0x00989C04
 
-extern D2CacheListStrc gtSubtileCache; // 0x0096FC80
+extern D2SubtilePoolStrc gtSubtileCache; // 0x0096FC80
 
-D2CacheListStrc gTileCache_0096FC9C; // 0x0096FC9C
+D2FloorPoolStrc gTileCache_0096FC9C; // 0x0096FC9C
 
-void __fastcall D3DFLOORCACHE_FloorCacheRelease(D2CacheListStrc* pCache, int nIndex); // 0x006BB390
+void __fastcall D3DFLOORCACHE_FloorCacheRelease(D2FloorPoolStrc* pCache, int nIndex); // 0x006BB390
 
-void __fastcall D3DSUBTILECACHE_SubtileCacheRelease(D2CacheListStrc* pCache, int nIndex); // 0x006BAD70
+void __fastcall D3DSUBTILECACHE_SubtileCacheRelease(D2SubtilePoolStrc* pCache, int nIndex); // 0x006BAD70
 
 int __fastcall D3DFLOORCACHE_FloorCacheInit(D2FloorPoolStrc* pPool, unsigned int nBase, unsigned int nLimit, unsigned int nUnit); // 0x006BAFC0
 
@@ -139,7 +95,7 @@ void __fastcall D3DFLOORCACHE_FloorCacheDestroy(D2FloorPoolStrc* pPool, int bRel
 
 static int D3DFLOORCACHE_FloorCacheAlloc(D2FloorPoolStrc* pPool); // 0x006BB270
 
-D2CacheListStrc gtSubtileCache; // 0x0096FC80
+D2SubtilePoolStrc gtSubtileCache; // 0x0096FC80
 
 unsigned char gabTileBuffer[0x400]; // 0x009897F8
 
@@ -152,17 +108,6 @@ extern int gnFloorTextureWidth; // 0x0096F4DC
 extern int gnFloorTextureHeight; // 0x009702B8
 
 extern const char gszFloorPoolSourceFile[]; // 0x006FC3E4
-
-struct D2TileBlockStrc {
- short x,y;
- int unk04;
- unsigned short flags;
- unsigned short unk0A;
- int unk0C;
- const unsigned char* data;
-};
-
-struct D2TileStrc { int unk00[20]; int count; D2TileBlockStrc* blocks; };
 
 extern unsigned short gawColors16[]; // 0x0096FA80
 
@@ -192,7 +137,7 @@ int __fastcall D3DFLOORCACHE_FloorCacheInit(D2FloorPoolStrc* pPool, unsigned int
 			pEntry->pPrev = &pPool->pEntries[i - 1];
 		}
 
-		if (!sub_006B58A0_CreateTexture(&pEntry->pTexture, &pEntry->pSurface, gnFloorTextureWidth, gnFloorTextureHeight))
+		if (!D3DCORE_CreateDeviceTexture(&pEntry->pSurface, &pEntry->pTexture, gnFloorTextureWidth, gnFloorTextureHeight))
 		{
 			if (pEntry->pPrev)
 			{
@@ -213,13 +158,13 @@ int __fastcall D3DFLOORCACHE_FloorCacheInit(D2FloorPoolStrc* pPool, unsigned int
 }
 
 // 0x006BB0E0
-void __fastcall D3DFLOORCACHE_SetFloorCachePalette(D2FloorSetStrc* textures, void* palette)
+void __fastcall D3DFLOORCACHE_SetFloorCachePalette(D2FloorPoolStrc* textures, void* palette)
 {
     if (!palette) return;
-    for (int i=0; i<textures->count-1; ++i) {
-        D2FloorEntryStrc* entry=&textures->entries[i];
-        if (entry->surface) {
-            int result=entry->surface->lpVtbl->SetPalette(entry->surface,palette);
+    for (int i=0; i<textures->nCapacity-1; ++i) {
+        D2FloorPoolEntryStrc* entry=&textures->pEntries[i];
+        if (entry->pSurface) {
+            int result=entry->pSurface->lpVtbl->SetPalette(entry->pSurface,palette);
             if (result) { D3DCORE_LogDDrawError("SetPalette (floor surface)",result); return; }
         }
     }
@@ -430,15 +375,15 @@ void __fastcall D3DFLOORCACHE_FloorCacheDestroy(D2FloorPoolStrc* pPool, int bRel
 	for (int i = 0; i <= pPool->nCapacity - 1; ++i)
 	{
 		D2FloorPoolEntryStrc* pEntry = &pPool->pEntries[i];
-		if (pEntry->pTexture)
-		{
-			pEntry->pTexture->lpVtbl->Release(pEntry->pTexture);
-			pEntry->pTexture = 0;
-		}
 		if (pEntry->pSurface)
 		{
 			pEntry->pSurface->lpVtbl->Release(pEntry->pSurface);
 			pEntry->pSurface = 0;
+		}
+		if (pEntry->pTexture)
+		{
+			pEntry->pTexture->lpVtbl->Release(pEntry->pTexture);
+			pEntry->pTexture = 0;
 		}
 	}
 
@@ -515,15 +460,15 @@ static void D3DFLOORCACHE_DecodeTileBlock(const unsigned char* source, unsigned 
 }
 
 // 0x006BB720
-void __stdcall D3DFLOORCACHE_RenderTile(D2TileStrc* tile,unsigned short* output,int stride)
+void __stdcall D3DFLOORCACHE_RenderTile(D2TileLibraryEntryStrc* tile,unsigned short* output,int stride)
 {
  memset(output,0,gnFloorTextureHeight*stride*sizeof(unsigned short));
- for(int i=0;i<tile->count;++i) {
-  D2TileBlockStrc* block=&tile->blocks[i];
-  unsigned short* dest=output+block->y*stride+block->x;
-  if(block->flags&1) {
-   if(block->flags&4) {
-    const unsigned char* data=block->data;
+ for(int i=0;i<tile->nBlocks;++i) {
+  D2GlideTileStrc* block=&tile->pBlocks[i];
+  unsigned short* dest=output+block->nPosY*stride+block->nPosX;
+  if(block->nFormat&1) {
+   if(block->nFormat&4) {
+    const unsigned char* data=block->pData;
     int rows=15;
     unsigned short* row=dest;
     unsigned short* p=dest;
@@ -545,7 +490,7 @@ void __stdcall D3DFLOORCACHE_RenderTile(D2TileStrc* tile,unsigned short* output,
    } else {
     int count=4;
     unsigned short* row=dest+14;
-    const unsigned char* data=block->data;
+    const unsigned char* data=block->pData;
     int y=0;
     do {
      unsigned short* pixel=row;
@@ -579,18 +524,18 @@ int __fastcall D3DFLOORCACHE_BindFloorTileTexture(D2TileLibraryEntryStrc* pTile)
         D2_ASSERT(pTile->nCacheIndex >= 0, 0x191);
         if (pTile->nCacheIndex == 0)
         {
-            pTile->nCacheIndex = D3DFLOORCACHE_FloorCacheAdd((D2FloorPoolStrc*)&gTileCache_0096FC9C);
+            pTile->nCacheIndex = D3DFLOORCACHE_FloorCacheAdd(&gTileCache_0096FC9C);
             const int nIndex = pTile->nCacheIndex - 1;
             D2_ASSERT(nIndex >= 0, 0x19C);
-            D2_ASSERT(nIndex < gTileCache_0096FC9C.capacity, 0x19D);
-            D2CacheNodeStrc* pNode = &gTileCache_0096FC9C.pNodes[pTile->nCacheIndex - 1];
-            pNode->binding = (D2CacheBindingStrc*)pTile;
+            D2_ASSERT(nIndex < gTileCache_0096FC9C.nCapacity, 0x19D);
+            D2FloorPoolEntryStrc* pNode = &gTileCache_0096FC9C.pEntries[pTile->nCacheIndex - 1];
+            pNode->pOwner = pTile;
             {
                 D2DDSurfaceDesc2Strc tDesc = { sizeof(D2DDSurfaceDesc2Strc) };
                 long hResult = ((D2DDSurfaceStrc*)gpMemorySurface)->lpVtbl->Lock((D2DDSurfaceStrc*)gpMemorySurface, 0, &tDesc, 0x21, 0);
                 if (hResult) D3DCORE_LogDDrawError("Failed to lock memory surface", hResult);
                 D2_ASSERT(tDesc.dwFlags & 8, 0x1AD);
-                D3DFLOORCACHE_RenderTile((D2TileStrc*)pTile, (unsigned short*)tDesc.lpSurface, tDesc.lPitch >> 1);
+                D3DFLOORCACHE_RenderTile(pTile, (unsigned short*)tDesc.lpSurface, tDesc.lPitch >> 1);
                 hResult = ((D2DDSurfaceStrc*)gpMemorySurface)->lpVtbl->Unlock((D2DDSurfaceStrc*)gpMemorySurface, 0);
                 if (hResult) D3DCORE_LogDDrawError("Failed to unlock memory surface", hResult);
             }
@@ -602,8 +547,8 @@ int __fastcall D3DFLOORCACHE_BindFloorTileTexture(D2TileLibraryEntryStrc* pTile)
         }
         else
         {
-            D2CacheNodeStrc* pNode = &gTileCache_0096FC9C.pNodes[pTile->nCacheIndex - 1];
-            D3DFLOORCACHE_FloorCacheTouch((D2FloorPoolStrc*)&gTileCache_0096FC9C, pTile->nCacheIndex);
+            D2FloorPoolEntryStrc* pNode = &gTileCache_0096FC9C.pEntries[pTile->nCacheIndex - 1];
+            D3DFLOORCACHE_FloorCacheTouch(&gTileCache_0096FC9C, pTile->nCacheIndex);
             gpD3DDevice_00970E78->lpVtbl->SetTexture(gpD3DDevice_00970E78, 0, pNode->pTexture);
         }
         nResult = 1;
@@ -612,20 +557,20 @@ int __fastcall D3DFLOORCACHE_BindFloorTileTexture(D2TileLibraryEntryStrc* pTile)
 }
 
 // 0x006BBA00
-void __fastcall D3DFLOORCACHE_BindTileTexture(D2CacheBindingStrc* pTile)
+void __fastcall D3DFLOORCACHE_BindTileTexture(D2GlideTileStrc* pTile)
 {
-    D2_ASSERT(pTile->wSlot >= 0, 0x1EF);
+    D2_ASSERT(pTile->nCacheIndex >= 0, 0x1EF);
 
-    if (!pTile->wSlot)
+    if (!pTile->nCacheIndex)
     {
         D3DFLOORCACHE_DecodeTileBlock(pTile->pData, gabTileBuffer);
-        pTile->wSlot = D3DSUBTILECACHE_SubtileCacheAdd(&gtSubtileCache);
-        const int nIndex = pTile->wSlot - 1;
+        pTile->nCacheIndex = D3DSUBTILECACHE_SubtileCacheAdd(&gtSubtileCache);
+        const int nIndex = pTile->nCacheIndex - 1;
         D2_ASSERT(nIndex >= 0, 0x1FC);
-        D2_ASSERT(nIndex < gtSubtileCache.capacity, 0x1FD);
+        D2_ASSERT(nIndex < gtSubtileCache.nCapacity, 0x1FD);
 
-        D2CacheNodeStrc* pNode = &gtSubtileCache.pNodes[pTile->wSlot - 1];
-        pNode->binding = pTile;
+        D2SubtilePoolEntryStrc* pNode = &gtSubtileCache.pEntries[pTile->nCacheIndex - 1];
+        pNode->pOwner = pTile;
 
         D2DDSurfaceDesc2Strc tDesc = { sizeof(D2DDSurfaceDesc2Strc) };
         long hResult = gpMemorySurface32->lpVtbl->Lock(gpMemorySurface32, 0, &tDesc, 0x21, 0);
@@ -657,8 +602,8 @@ void __fastcall D3DFLOORCACHE_BindTileTexture(D2CacheBindingStrc* pTile)
     }
     else
     {
-        D2CacheNodeStrc* pNode = &gtSubtileCache.pNodes[pTile->wSlot - 1];
-        D3DSUBTILECACHE_SubtileCacheTouch(&gtSubtileCache, pTile->wSlot);
+        D2SubtilePoolEntryStrc* pNode = &gtSubtileCache.pEntries[pTile->nCacheIndex - 1];
+        D3DSUBTILECACHE_SubtileCacheTouch(&gtSubtileCache, pTile->nCacheIndex);
         gpD3DDevice_00970E78->lpVtbl->SetTexture(gpD3DDevice_00970E78, 0, pNode->pTexture);
     }
 }

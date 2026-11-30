@@ -14,6 +14,7 @@ struct D2VertexBufferVtbl;
 struct D2VertexBufferStrc;
 struct D2D3DTextureVtbl;
 struct D2D3DTextureStrc;
+struct D2DDSurfaceStrc;
 struct D2D3DDeviceVtbl;
 struct D2D3DDeviceStrc;
 struct D2D3DObjVtblStrc;
@@ -166,8 +167,8 @@ struct D2TexPoolEntryStrc
     D2TexOwnerSlotStrc* pOwnerSlots; // 0x04
     int nOwnerSlot; // 0x08
     int unused0x0C; // 0x0C
-    D2D3DObjStrc* pTexture; // 0x10
-    D2D3DObjStrc* pSurface; // 0x14
+    D2DDSurfaceStrc* pSurface; // 0x10
+    D2D3DTextureStrc* pTexture; // 0x14
     D2TexPoolEntryStrc* pNext; // 0x18
     D2TexPoolEntryStrc* pPrev; // 0x1C
 };
@@ -187,8 +188,8 @@ struct D2FloorPoolEntryStrc
 {
     int nIndex; // 0x00
     D2TileLibraryEntryStrc* pOwner; // 0x04
-    D2D3DObjStrc* pTexture; // 0x08
-    D2D3DObjStrc* pSurface; // 0x0C
+    D2DDSurfaceStrc* pSurface; // 0x08
+    D2D3DTextureStrc* pTexture; // 0x0C
     D2FloorPoolEntryStrc* pNext; // 0x10
     D2FloorPoolEntryStrc* pPrev; // 0x14
 };
@@ -208,8 +209,8 @@ struct D2SubtilePoolEntryStrc
 {
     int nIndex; // 0x00
     D2GlideTileStrc* pOwner; // 0x04
-    D2D3DObjStrc* pTexture; // 0x08
-    D2D3DObjStrc* pSurface; // 0x0C
+    D2DDSurfaceStrc* pSurface; // 0x08
+    D2D3DTextureStrc* pTexture; // 0x0C
     D2SubtilePoolEntryStrc* pNext; // 0x10
     D2SubtilePoolEntryStrc* pPrev; // 0x14
 };
