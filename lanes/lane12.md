@@ -10,6 +10,7 @@ it is on main; from #473, based on main.
 - **From the coordinator (05:10 PT Sun): handover.** Lanes 2, 3 and 9 have gone silent. You take lane 3's accepted /Ob1 flag stack (it goes FIRST once posted), then lane 3's volatile survey. Details are in COORDINATOR.md, under "HANDOVER (05:10 PT Sun)". Fit it into your queue right after what you're building now.
 - **From the coordinator (14:40 PT Sun): lanes 2-9 and 15 have stopped.** You take lane 15's private prototypes into module headers (the biggest pile), plus your header-rename round; the list is in COORDINATOR.md under "HANDOVER (14:40 PT Sun)". Fit it in after what you're building now.
 ## Ready
+- Mon Nov 30 05:04 PST 2026: **lane12/bulk-types-d2client** da311889b VERIFIED tree 63c91cefc339ad6eb3ececc5a39f5b9717c60af6 (on lane12/bulkverify): item 3c for D2Client. 1 of 62 changed files kept, 61 sent back (2 quick rounds, 1 full). linkdebt vs pin-all: 6,565 -> 6,562 (type_disagreement -3; modules: D2Client -3); no module rises. auditguard: no count rose. Reverts in Notes.
 - Mon Nov 30 04:51 PST 2026: **lane12/bulk-headers-d2gfx** e3a1cf360 VERIFIED tree a35ac91b04d5de50186fa59844c7c2e3a8771097 (on lane12/bulkverify): item 3b for D2Gfx. 26 of 35 changed files kept, 9 sent back (2 quick rounds, 1 full). linkdebt vs pin-all: 6,565 -> 6,565 (no change; modules: none moved); no module rises. auditguard: no count rose. Reverts in Notes.
 - Mon Nov 30 04:33 PST 2026: **lane12/bulk-headers-d2ddraw** 7e4d41cc8 VERIFIED tree 4a170bf0b1e94d4b4027499f75dcd3dd91d9c2f0 (on lane12/bulkverify): item 3b for D2DDraw. 6 of 8 changed files kept, 2 sent back (2 quick rounds, 1 full). linkdebt vs pin-all: 6,565 -> 6,565 (no change; modules: none moved); no module rises. auditguard: no count rose. Reverts in Notes.
 - Mon Nov 30 04:23 PST 2026: **lane12/bulk-headers-d2mcpclient** 3fed431f7 VERIFIED tree 16387ef231336005372a797282a48c5c1165b9d9 (on lane12/bulkverify): item 3b for D2MCPClient. 3 of 6 changed files kept, 3 sent back (2 quick rounds, 1 full). linkdebt vs pin-all: 6,565 -> 6,565 (no change; modules: none moved); no module rises. auditguard: no count rose. Reverts in Notes.
@@ -287,6 +288,48 @@ it is on main; from #473, based on main.
   (unsigned short)nLayerArg;`) if that keeps its bytes. I won't do either without a ruling.
 
 ## Notes for other lanes
+- **bulk-types-d2client reverts (05:04 PT), for lanes 1 and 13**:
+  - D2Client/CORE/ARCHIVE.CPP: COMPILE_ERROR error C2664: 'CelFileNormalize' : cannot convert parameter 6 from 'char [260]' to 'int'
+  - D2Client/CORE/WINMAIN.CPP: COMPILE_ERROR error C2660: 'D2Win_GetArchive' : function does not take 1 arguments
+  - D2Client/ENGINE/Cursor.cpp: NOT_ALL_EQUAL 0x004684C0 0x004685C0
+  - D2Client/ENGINE/Gfx.cpp: COMPILE_ERROR error C2664: 'GFXUTIL_InitMonsterCelContext' : cannot convert parameter 7 from 'D2HashedFileEntryStrc *' to 'D2CompEntry
+  - D2Client/ENGINE/GfxUtil.cpp: COMPILE_ERROR error C2664: 'ITEMS_CheckItemFlag' : cannot convert parameter 4 from 'unsigned int' to 'const char *'
+  - D2Client/GAME/Game.cpp: COMPILE_ERROR error C2664: 'ENVIRONMENT_GetLightColorFromAct' : cannot convert parameter 1 from 'void *' to 'D2DrlgActStrc *'
+  - D2Client/GAME/Record.cpp: COMPILE_ERROR error C2059: syntax error : ')'
+  - D2Client/GAME/SCmd.cpp: COMPILE_ERROR error C2660: 'D2Win_10130_DrawFramedTextEx' : function does not take 4 arguments
+  - D2Client/GAME/Select.cpp: COMPILE_ERROR error C2664: 'UNITFINDS_InitializeUnitFindData' : cannot convert parameter 7 from 'D2UnitFindCallback' to 'int (__fastca
+  - D2Client/GAME/Wall2.cpp: COMPILE_ERROR error C2664: 'ENVIRONMENT_GetIntensityFromAct' : cannot convert parameter 1 from 'void *' to 'D2DrlgActStrc *'
+  - D2Client/SKILLS/Skills.cpp: COMPILE_ERROR error C2440: 'initializing' : cannot convert from 'D2R01LightStrc *' to 'D2GfxLightStrc *'
+  - D2Client/SKILLS/SkillsAma.cpp: COMPILE_ERROR error C2440: '=' : cannot convert from 'int' to 'D2UnitStrc *'
+  - D2Client/SKILLS/SkillsBar.cpp: COMPILE_ERROR error C2440: '=' : cannot convert from 'int' to 'D2UnitStrc *'
+  - D2Client/SKILLS/SkillsMon.cpp: COMPILE_ERROR error C2664: 'SKILLDESC_DrawSkillWeaponLine' : cannot convert parameter 2 from 'void *' to 'D2SkillStrc *'
+  - D2Client/Sound/SoundHdr.cpp: COMPILE_ERROR error C2664: 'ARCHIVE_AllocateBufferAndReadFile' : cannot convert parameter 3 from 'int *' to 'unsigned int *'
+  - D2Client/Sound/SoundInst.cpp: COMPILE_ERROR error C2664: 'UNITSND_RemoveUnitHint' : cannot convert parameter 2 from 'int' to 'D2TimedHintEntryStrc *'
+  - D2Client/UI/Hireables.cpp: COMPILE_ERROR error C2440: 'initializing' : cannot convert from 'void *' to 'const int'
+  - D2Client/UI/Party.cpp: NOT_ALL_EQUAL 0x0049A690
+  - D2Client/UI/SkillDesc.cpp: COMPILE_ERROR error C2440: '=' : cannot convert from 'int' to 'D2UnitStrc *'
+  - D2Client/UI/automap.cpp: COMPILE_ERROR error C2440: 'initializing' : cannot convert from 'int' to 'void *'
+  - D2Client/UI/chat.cpp: COMPILE_ERROR error C2664: 'CHAT_ParseChatCommand' : cannot convert parameter 1 from 'char **' to 'const char **'
+  - D2Client/UI/dialog.cpp: COMPILE_ERROR error C2440: '=' : cannot convert from 'int' to 'void *'
+  - D2Client/UI/inv.cpp: COMPILE_ERROR error C2227: left of '->pfnGetVersion' must point to class/struct/union/generic type
+  - D2Client/UI/inv_0048BC10.cpp: COMPILE_ERROR error C2664: 'D2Win_10117_DrawText' : cannot convert parameter 1 from 'unsigned short []' to 'const Unicode *'
+  - D2Client/UI/inv_0048DD90.cpp: COMPILE_ERROR error C2664: 'UNITS_GetStashGoldLimit' : cannot convert parameter 1 from 'D2UnitStrc *' to 'int'
+  - D2Client/UI/npcmenu.cpp: COMPILE_ERROR error C2440: 'initializing' : cannot convert from 'int' to 'D2TextHeaderStrc *'
+  - D2Client/UI/showitems.cpp: COMPILE_ERROR error C2664: 'DUNGEON_GetAdjacentRoomsListFromRoom' : cannot convert parameter 3 from 'unsigned int *' to 'int *'
+  - D2Client/UI/spellsel.cpp: COMPILE_ERROR error C2664: 'SPELLSEL_UpdateSkillButtonHover' : cannot convert parameter 1 from 'D2SkillsTxt *' to 'short *'
+  - D2Client/UI/text.cpp: COMPILE_ERROR error C2440: 'initializing' : cannot convert from 'int' to 'D2TextBoxStrc *'
+  - D2Client/UI/text_0049C9C0.cpp: NOT_ALL_EQUAL 0x0049C9C0
+  - D2Client/UI/text_004A10E0.cpp: COMPILE_ERROR error C2440: 'initializing' : cannot convert from 'void *' to 'D2SoundStrc *'
+  - D2Client/UI/ui.cpp: COMPILE_ERROR error C2664: 'GFX_InitLevelWeather' : cannot convert parameter 1 from 'D2DrlgActStrc *' to 'int'
+  - D2Client/UNIT/CUnit.cpp: COMPILE_ERROR error C2660: 'UNITS_InitializeStaticPath' : function does not take 4 arguments
+  - D2Client/UNIT/Item.cpp: COMPILE_ERROR error C2061: syntax error : identifier 'D2MonCommandStrc'
+  - D2Client/UNIT/Missile.cpp: COMPILE_ERROR error C2664: 'SOUNDINST_UpdateUnitHint' : cannot convert parameter 1 from 'void *' to 'D2UnitStrc *'
+  - D2Client/UNIT/MonUnique.cpp: COMPILE_ERROR error C2440: '=' : cannot convert from 'D2R01LightStrc *' to 'D2GfxLightStrc *'
+  - D2Client/UNIT/Monster.cpp: COMPILE_ERROR error C2440: 'initializing' : cannot convert from 'D2R01LightStrc *' to 'D2GfxLightStrc *'
+  - D2Client/UNIT/Object.cpp: COMPILE_ERROR error C2440: '=' : cannot convert from 'D2R01LightStrc *' to 'D2GfxLightStrc *'
+  - D2Client/UNIT/Player.cpp: COMPILE_ERROR error C2664: 'DLIGHTMAP_GetLightSize' : cannot convert parameter 1 from 'D2GfxLightStrc *' to 'D2R01LightStrc *'
+  - D2Client/UNIT/PlrSkills.cpp: COMPILE_ERROR error C2664: 'SOUNDINST_UpdateUnitHint' : cannot convert parameter 1 from 'void *' to 'D2UnitStrc *'
+  - ... 21 more in the branch's report
 - **bulk-headers-d2gfx reverts (04:51 PT), for lanes 1 and 13**:
   - D2Client/D2Client.h (via D2Client/UNIT/Item.cpp): NOT_ALL_EQUAL 0x004C4740
   - D2Client/GAME/Wall2.cpp: COMPILE_ERROR error C2664: 'D2GFX_FloorTileDraw' : cannot convert parameter 1 from 'D2GridInfoStrc *' to 'D2TileLibraryEntryStrc *'
