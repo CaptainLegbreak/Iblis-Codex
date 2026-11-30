@@ -2829,15 +2829,12 @@ static inline D2ItemStatCostTxt* DATATBLS_GetItemStatCostTxtRecord(int nStatId)
     return 0;
 }
 
-static inline unsigned int BITMANIP_ReadInl(D2BitBufferStrc* pBuffer, int nBits)
-{
 // build: symbol ?BITMANIP_Read@* 0x00411020
-    return BITMANIP_Read(pBuffer, nBits);
-}
+static inline unsigned int ITEMS_ReadBits(D2BitBufferStrc* pBuffer, int nBits); // 0x0062A960
 
 static inline int ITEMS_ReadQuestItemDifficultyForceInl(D2BitBufferStrc* pBuffer, D2ItemStatCostTxt* pRecord)
 {
-    return (BITMANIP_ReadInl(pBuffer, pRecord->nSaveBits) - pRecord->dwSaveAdd) << pRecord->nValShift;
+    return (ITEMS_ReadBits(pBuffer, pRecord->nSaveBits) - pRecord->dwSaveAdd) << pRecord->nValShift;
 }
 
 // 0x0062C9F0
@@ -4415,25 +4412,25 @@ static int __stdcall ITEMS_DecodeItemBitstreamComplete(D2UnitStrc* pItem, D2BitB
     int nBits;
     int nStatId;
 
-    ITEMS_SetItemFormat(pItem, BITMANIP_ReadInl(pBuffer, 10));
+    ITEMS_SetItemFormat(pItem, ITEMS_ReadBits(pBuffer, 10));
 
-    const int nAnimMode = BITMANIP_ReadInl(pBuffer, 3);
+    const int nAnimMode = ITEMS_ReadBits(pBuffer, 3);
     if (nAnimMode != IMODE_ONGROUND && nAnimMode != IMODE_DROPPING)
     {
-        ITEMS_SetBodyLocInl(pItem, BITMANIP_ReadInl(pBuffer, 4));
-        UNITS_SetXForStaticUnit(pItem, BITMANIP_ReadInl(pBuffer, 4));
-        UNITS_SetYForStaticUnit(pItem, BITMANIP_ReadInl(pBuffer, 4));
-        ITEMS_SetInvPageInl(pItem, BITMANIP_ReadInl(pBuffer, 3) - 1);
+        ITEMS_SetBodyLocInl(pItem, ITEMS_ReadBits(pBuffer, 4));
+        UNITS_SetXForStaticUnit(pItem, ITEMS_ReadBits(pBuffer, 4));
+        UNITS_SetYForStaticUnit(pItem, ITEMS_ReadBits(pBuffer, 4));
+        ITEMS_SetInvPageInl(pItem, ITEMS_ReadBits(pBuffer, 3) - 1);
     }
     else
     {
-        UNITS_SetXForStaticUnit(pItem, BITMANIP_ReadInl(pBuffer, 16));
-        UNITS_SetYForStaticUnit(pItem, BITMANIP_ReadInl(pBuffer, 16));
+        UNITS_SetXForStaticUnit(pItem, ITEMS_ReadBits(pBuffer, 16));
+        UNITS_SetYForStaticUnit(pItem, ITEMS_ReadBits(pBuffer, 16));
     }
 
     UNITS_ChangeAnimMode(pItem, nAnimMode);
 
-    dwCode = BITMANIP_ReadInl(pBuffer, 32);
+    dwCode = ITEMS_ReadBits(pBuffer, 32);
     const int nClassId = DATATBLS_GetItemIdFromItemCode(dwCode);
     if (nClassId >= 0 && pItem)
     {
@@ -4447,7 +4444,7 @@ static int __stdcall ITEMS_DecodeItemBitstreamComplete(D2UnitStrc* pItem, D2BitB
         return 1;
     }
 
-    const int nSocketedItems = BITMANIP_ReadInl(pBuffer, 3);
+    const int nSocketedItems = ITEMS_ReadBits(pBuffer, 3);
     if (pSocketedItems)
     {
         *pSocketedItems = nSocketedItems;
@@ -4455,22 +4452,22 @@ static int __stdcall ITEMS_DecodeItemBitstreamComplete(D2UnitStrc* pItem, D2BitB
 
     if (bCheckForHeader)
     {
-        pItem->dwInitSeed = BITMANIP_ReadInl(pBuffer, 32);
+        pItem->dwInitSeed = ITEMS_ReadBits(pBuffer, 32);
         SEED_InitLowSeed(&pItem->pSeed, pItem->dwInitSeed);
     }
 
-    int nItemLevel = BITMANIP_ReadInl(pBuffer, 7);
+    int nItemLevel = ITEMS_ReadBits(pBuffer, 7);
     if (nItemLevel < 0)
     {
         nItemLevel = 1;
     }
     ITEMS_SetItemLevelInl(pItem, nItemLevel);
 
-    ITEMS_SetItemQualityForceInl(pItem, BITMANIP_ReadInl(pBuffer, 4));
+    ITEMS_SetItemQualityForceInl(pItem, ITEMS_ReadBits(pBuffer, 4));
 
-    if (BITMANIP_ReadInl(pBuffer, 1))
+    if (ITEMS_ReadBits(pBuffer, 1))
     {
-        ITEMS_SetInvGfxIndexInl(pItem, BITMANIP_ReadInl(pBuffer, 3));
+        ITEMS_SetInvGfxIndexInl(pItem, ITEMS_ReadBits(pBuffer, 3));
     }
 
     D2MagicAffixDataTbl* pMagicAffixDataTbl = DATATBLS_GetMagicAffixDataTables();
@@ -4506,9 +4503,9 @@ static int __stdcall ITEMS_DecodeItemBitstreamComplete(D2UnitStrc* pItem, D2BitB
         break;
     }
 
-    if (BITMANIP_ReadInl(pBuffer, 1))
+    if (ITEMS_ReadBits(pBuffer, 1))
     {
-        unsigned short nAutoAffix = BITMANIP_ReadInl(pBuffer, 11);
+        unsigned short nAutoAffix = ITEMS_ReadBits(pBuffer, 11);
         if (dwVersion <= 88)
         {
             nAutoAffix = 0;
@@ -4536,7 +4533,7 @@ static int __stdcall ITEMS_DecodeItemBitstreamComplete(D2UnitStrc* pItem, D2BitB
     {
     case 1:
     case 3:
-        ITEMS_SetFileIndex(pItem, BITMANIP_ReadInl(pBuffer, 3));
+        ITEMS_SetFileIndex(pItem, ITEMS_ReadBits(pBuffer, 3));
         break;
 
     case 2:
@@ -4544,9 +4541,9 @@ static int __stdcall ITEMS_DecodeItemBitstreamComplete(D2UnitStrc* pItem, D2BitB
         {
             if (bCheckForHeader || ITEMS_GetItemFlags(pItem) & IFLAG_IDENTIFIED)
             {
-                if (BITMANIP_ReadInl(pBuffer, 1))
+                if (ITEMS_ReadBits(pBuffer, 1))
                 {
-                    unsigned short nPrefix = BITMANIP_ReadInl(pBuffer, 11);
+                    unsigned short nPrefix = ITEMS_ReadBits(pBuffer, 11);
                     if (nPrefix > 0)
                     {
                         nPrefix += nMagicPrefixOffset;
@@ -4555,19 +4552,19 @@ static int __stdcall ITEMS_DecodeItemBitstreamComplete(D2UnitStrc* pItem, D2BitB
                 }
                 else
                 {
-                    ITEMS_AssignSuffix(pItem, BITMANIP_ReadInl(pBuffer, 11), 0);
+                    ITEMS_AssignSuffix(pItem, ITEMS_ReadBits(pBuffer, 11), 0);
                 }
             }
         }
 
         if (ITEMSIsA(pItem, 40) && !ITEMSIsA(pItem, 7))
         {
-            ITEMS_SetFileIndex(pItem, BITMANIP_ReadInl(pBuffer, 10));
+            ITEMS_SetFileIndex(pItem, ITEMS_ReadBits(pBuffer, 10));
         }
 
         if (ITEMSIsA(pItem, 22) || ITEMSIsA(pItem, 18))
         {
-            ITEMS_AssignSuffix(pItem, BITMANIP_ReadInl(pBuffer, 5), 0);
+            ITEMS_AssignSuffix(pItem, ITEMS_ReadBits(pBuffer, 5), 0);
         }
         break;
 
@@ -4575,15 +4572,15 @@ static int __stdcall ITEMS_DecodeItemBitstreamComplete(D2UnitStrc* pItem, D2BitB
     case 8:
         if (bCheckForHeader || ITEMS_GetItemFlags(pItem) & IFLAG_IDENTIFIED)
         {
-            ITEMS_AssignRarePrefix(pItem, BITMANIP_ReadInl(pBuffer, 8));
-            ITEMS_AssignRareSuffix(pItem, BITMANIP_ReadInl(pBuffer, 8));
+            ITEMS_AssignRarePrefix(pItem, ITEMS_ReadBits(pBuffer, 8));
+            ITEMS_AssignRareSuffix(pItem, ITEMS_ReadBits(pBuffer, 8));
         }
 
         for (int i = 0; i < 3; ++i)
         {
-            if (BITMANIP_ReadInl(pBuffer, 1))
+            if (ITEMS_ReadBits(pBuffer, 1))
             {
-                unsigned short nPrefix = BITMANIP_ReadInl(pBuffer, 11);
+                unsigned short nPrefix = ITEMS_ReadBits(pBuffer, 11);
                 if (dwVersion <= 89)
                 {
                     ++nPrefix;
@@ -4600,9 +4597,9 @@ static int __stdcall ITEMS_DecodeItemBitstreamComplete(D2UnitStrc* pItem, D2BitB
                 ITEMS_SetMagicPrefixInl(pItem, i, 0);
             }
 
-            if (BITMANIP_ReadInl(pBuffer, 1))
+            if (ITEMS_ReadBits(pBuffer, 1))
             {
-                unsigned short nSuffix = BITMANIP_ReadInl(pBuffer, 11);
+                unsigned short nSuffix = ITEMS_ReadBits(pBuffer, 11);
                 if (dwVersion <= 89)
                 {
                     ++nSuffix;
@@ -4619,22 +4616,22 @@ static int __stdcall ITEMS_DecodeItemBitstreamComplete(D2UnitStrc* pItem, D2BitB
     case 9:
         if (bCheckForHeader || ITEMS_GetItemFlags(pItem) & IFLAG_IDENTIFIED)
         {
-            ITEMS_AssignRarePrefix(pItem, BITMANIP_ReadInl(pBuffer, 8));
-            ITEMS_AssignRareSuffix(pItem, BITMANIP_ReadInl(pBuffer, 8));
+            ITEMS_AssignRarePrefix(pItem, ITEMS_ReadBits(pBuffer, 8));
+            ITEMS_AssignRareSuffix(pItem, ITEMS_ReadBits(pBuffer, 8));
         }
         break;
 
     case 4:
         if (bCheckForHeader || ITEMS_GetItemFlags(pItem) & IFLAG_IDENTIFIED)
         {
-            unsigned short nPrefix = BITMANIP_ReadInl(pBuffer, 11);
+            unsigned short nPrefix = ITEMS_ReadBits(pBuffer, 11);
             if (nPrefix > 0)
             {
                 nPrefix += nMagicPrefixOffset;
             }
             ITEMS_AssignPrefix(pItem, nPrefix, 0);
 
-            unsigned short nSuffix = BITMANIP_ReadInl(pBuffer, 11);
+            unsigned short nSuffix = ITEMS_ReadBits(pBuffer, 11);
             ITEMS_AssignSuffix(pItem, nSuffix, 0);
         }
         break;
@@ -4642,7 +4639,7 @@ static int __stdcall ITEMS_DecodeItemBitstreamComplete(D2UnitStrc* pItem, D2BitB
     case 7:
         if (bCheckForHeader || ITEMS_GetItemFlags(pItem) & IFLAG_IDENTIFIED)
         {
-            int nFileIndex = BITMANIP_ReadInl(pBuffer, 12);
+            int nFileIndex = ITEMS_ReadBits(pBuffer, 12);
             if (nFileIndex < 0)
             {
                 nFileIndex = -1;
@@ -4658,7 +4655,7 @@ static int __stdcall ITEMS_DecodeItemBitstreamComplete(D2UnitStrc* pItem, D2BitB
     case 5:
         if (bCheckForHeader || ITEMS_GetItemFlags(pItem) & IFLAG_IDENTIFIED)
         {
-            const int nSetRecordId = BITMANIP_ReadInl(pBuffer, 12);
+            const int nSetRecordId = ITEMS_ReadBits(pBuffer, 12);
             if (dwVersion <= 92)
             {
                 D2SetsTxt* pSetsTxtRecord = DATATBLS_GetSetsTxtRecord(nSetRecordId);
@@ -4712,17 +4709,17 @@ static int __stdcall ITEMS_DecodeItemBitstreamComplete(D2UnitStrc* pItem, D2BitB
     if (ITEMS_GetItemFlagsForceInl(pItem) & IFLAG_RUNEWORD)
     {
         bRuneword = 1;
-        ITEMS_SetMagicPrefixInl(pItem, 0, BITMANIP_ReadInl(pBuffer, 16));
+        ITEMS_SetMagicPrefixInl(pItem, 0, ITEMS_ReadBits(pBuffer, 16));
     }
 
     if (ITEMS_GetItemFlagsForceInl(pItem) & IFLAG_ISEAR)
     {
         szName = ITEMS_GetEarNameForceInl(pItem);
-        ITEMS_SetFileIndex(pItem, BITMANIP_ReadInl(pBuffer, 3));
-        ITEMS_SetEarLevelInl(pItem, BITMANIP_ReadInl(pBuffer, 7));
+        ITEMS_SetFileIndex(pItem, ITEMS_ReadBits(pBuffer, 3));
+        ITEMS_SetEarLevelInl(pItem, ITEMS_ReadBits(pBuffer, 7));
         do
         {
-            szChar = (char)BITMANIP_ReadInl(pBuffer, 7);
+            szChar = (char)ITEMS_ReadBits(pBuffer, 7);
             *szName++ = szChar;
         }
         while (szChar);
@@ -4732,19 +4729,19 @@ static int __stdcall ITEMS_DecodeItemBitstreamComplete(D2UnitStrc* pItem, D2BitB
         szName = ITEMS_GetEarNameForceInl(pItem);
         do
         {
-            szChar = (char)BITMANIP_ReadInl(pBuffer, 7);
+            szChar = (char)ITEMS_ReadBits(pBuffer, 7);
             *szName++ = szChar;
         }
         while (szChar);
     }
 
-    if (bCheckForHeader && dwVersion > 86 && BITMANIP_ReadInl(pBuffer, 1))
+    if (bCheckForHeader && dwVersion > 86 && ITEMS_ReadBits(pBuffer, 1))
     {
-        const int nRealmData0 = BITMANIP_ReadInl(pBuffer, 32);
-        const int nRealmData1 = BITMANIP_ReadInl(pBuffer, 32);
+        const int nRealmData0 = ITEMS_ReadBits(pBuffer, 32);
+        const int nRealmData1 = ITEMS_ReadBits(pBuffer, 32);
         if (dwVersion > 93)
         {
-            BITMANIP_ReadInl(pBuffer, 32);
+            ITEMS_ReadBits(pBuffer, 32);
         }
         ITEMS_SetRealmData(pItem, nRealmData0, nRealmData1);
     }
@@ -4758,7 +4755,7 @@ static int __stdcall ITEMS_DecodeItemBitstreamComplete(D2UnitStrc* pItem, D2BitB
     if (ITEMSIsA(pItem, 50))
     {
         pItemStatCostTxtRecord = ITEMS_GetRecF3(31);
-        nValue = BITMANIP_ReadInl(pBuffer, (&pItemStatCostTxtRecord->nSaveBits)[b109]) - (&pItemStatCostTxtRecord->dwSaveAdd)[b109];
+        nValue = ITEMS_ReadBits(pBuffer, (&pItemStatCostTxtRecord->nSaveBits)[b109]) - (&pItemStatCostTxtRecord->dwSaveAdd)[b109];
         STATLIST_SetUnitStat(pItem, 31, nValue, 0);
 
         pItemsTxtRecord = DATATBLS_GetItemsTxtRecord(UNITS_GetClassIdInl(pItem));
@@ -4768,7 +4765,7 @@ static int __stdcall ITEMS_DecodeItemBitstreamComplete(D2UnitStrc* pItem, D2BitB
         STATLIST_SetUnitStat(pItem, 67, -pItemsTxtRecord->dwSpeed, 0);
 
         pItemStatCostTxtRecord = ITEMS_GetRecF3(73);
-        nValue = BITMANIP_ReadInl(pBuffer, (&pItemStatCostTxtRecord->nSaveBits)[b109]) - (&pItemStatCostTxtRecord->dwSaveAdd)[b109];
+        nValue = ITEMS_ReadBits(pBuffer, (&pItemStatCostTxtRecord->nSaveBits)[b109]) - (&pItemStatCostTxtRecord->dwSaveAdd)[b109];
         STATLIST_SetUnitStat(pItem, 73, nValue, 0);
 
         if (nValue)
@@ -4780,7 +4777,7 @@ static int __stdcall ITEMS_DecodeItemBitstreamComplete(D2UnitStrc* pItem, D2BitB
                 nBits = 8;
             }
 
-            nValue = BITMANIP_ReadInl(pBuffer, nBits) - (&pItemStatCostTxtRecord->dwSaveAdd)[b109];
+            nValue = ITEMS_ReadBits(pBuffer, nBits) - (&pItemStatCostTxtRecord->dwSaveAdd)[b109];
             STATLIST_SetUnitStat(pItem, 72, nValue, 0);
         }
     }
@@ -4875,7 +4872,7 @@ static int __stdcall ITEMS_DecodeItemBitstreamComplete(D2UnitStrc* pItem, D2BitB
         }
 
         pItemStatCostTxtRecord = ITEMS_GetRecF3(73);
-        nValue = BITMANIP_ReadInl(pBuffer, (&pItemStatCostTxtRecord->nSaveBits)[b109]) - (&pItemStatCostTxtRecord->dwSaveAdd)[b109];
+        nValue = ITEMS_ReadBits(pBuffer, (&pItemStatCostTxtRecord->nSaveBits)[b109]) - (&pItemStatCostTxtRecord->dwSaveAdd)[b109];
         STATLIST_SetUnitStat(pItem, 73, nValue, 0);
 
         if (nValue)
@@ -4887,19 +4884,19 @@ static int __stdcall ITEMS_DecodeItemBitstreamComplete(D2UnitStrc* pItem, D2BitB
                 nBits = 8;
             }
 
-            nValue = BITMANIP_ReadInl(pBuffer, nBits) - (&pItemStatCostTxtRecord->dwSaveAdd)[b109];
+            nValue = ITEMS_ReadBits(pBuffer, nBits) - (&pItemStatCostTxtRecord->dwSaveAdd)[b109];
             STATLIST_SetUnitStat(pItem, 72, nValue, 0);
         }
     }
     else if (ITEMSIsA(pItem, 4))
     {
-        if (BITMANIP_ReadInl(pBuffer, 1))
+        if (ITEMS_ReadBits(pBuffer, 1))
         {
-            STATLIST_SetUnitStat(pItem, 14, BITMANIP_ReadInl(pBuffer, 32), 0);
+            STATLIST_SetUnitStat(pItem, 14, ITEMS_ReadBits(pBuffer, 32), 0);
         }
         else
         {
-            STATLIST_SetUnitStat(pItem, 14, BITMANIP_ReadInl(pBuffer, 12), 0);
+            STATLIST_SetUnitStat(pItem, 14, ITEMS_ReadBits(pBuffer, 12), 0);
         }
     }
 
@@ -4907,18 +4904,18 @@ static int __stdcall ITEMS_DecodeItemBitstreamComplete(D2UnitStrc* pItem, D2BitB
     {
         if (dwVersion <= 80)
         {
-            STATLIST_SetUnitStat(pItem, 70, BITMANIP_ReadInl(pBuffer, 8), 0);
+            STATLIST_SetUnitStat(pItem, 70, ITEMS_ReadBits(pBuffer, 8), 0);
         }
         else
         {
-            STATLIST_SetUnitStat(pItem, 70, BITMANIP_ReadInl(pBuffer, 9), 0);
+            STATLIST_SetUnitStat(pItem, 70, ITEMS_ReadBits(pBuffer, 9), 0);
         }
     }
 
     if (ITEMS_GetItemFlagsForceInl(pItem) & IFLAG_SOCKETED)
     {
         pItemStatCostTxtRecord = ITEMS_GetRecF3(194);
-        ITEMS_SetSockets(pItem, BITMANIP_ReadInl(pBuffer, (&pItemStatCostTxtRecord->nSaveBits)[b109]));
+        ITEMS_SetSockets(pItem, ITEMS_ReadBits(pBuffer, (&pItemStatCostTxtRecord->nSaveBits)[b109]));
     }
 
     if (bCheckForHeader || ITEMS_GetItemFlagsForceInl(pItem) & IFLAG_IDENTIFIED)
@@ -4929,7 +4926,7 @@ static int __stdcall ITEMS_DecodeItemBitstreamComplete(D2UnitStrc* pItem, D2BitB
     if (dwVersion > 84 && ITEMS_GetItemQualityForceInl(pItem) == ITEMQUAL_SET)
     {
         nStatLists = 5;
-        nSetItemMask = BITMANIP_ReadInl(pBuffer, 5);
+        nSetItemMask = ITEMS_ReadBits(pBuffer, 5);
     }
 
     if (bRuneword)
@@ -4971,7 +4968,7 @@ static int __stdcall ITEMS_DecodeItemBitstreamComplete(D2UnitStrc* pItem, D2BitB
         }
 
         nLastStatId = -1;
-        nStatId = BITMANIP_ReadInl(pBuffer, 9);
+        nStatId = ITEMS_ReadBits(pBuffer, 9);
         if (nStatId != 511)
         {
         do
@@ -4994,30 +4991,30 @@ static int __stdcall ITEMS_DecodeItemBitstreamComplete(D2UnitStrc* pItem, D2BitB
             {
             case 0:
             case 2:
-                nValue = BITMANIP_ReadInl(pBuffer, (&pItemStatCostTxtRecord->nSaveBits)[b109]) - (&pItemStatCostTxtRecord->dwSaveAdd)[b109];
+                nValue = ITEMS_ReadBits(pBuffer, (&pItemStatCostTxtRecord->nSaveBits)[b109]) - (&pItemStatCostTxtRecord->dwSaveAdd)[b109];
                 STATLIST_SetStatIfListIsValid(pStatList, nStatId, nValue, 0);
                 break;
 
             case 3:
-                nValue = BITMANIP_ReadInl(pBuffer, (&pItemStatCostTxtRecord->nSaveBits)[b109]) - (&pItemStatCostTxtRecord->dwSaveAdd)[b109];
+                nValue = ITEMS_ReadBits(pBuffer, (&pItemStatCostTxtRecord->nSaveBits)[b109]) - (&pItemStatCostTxtRecord->dwSaveAdd)[b109];
                 STATLIST_SetStatIfListIsValid(pStatList, 3, nValue, 0);
 
                 if (dwVersion <= 85)
                 {
                     pItemStatCostTxtRecord = ITEMS_GetItemStatCostTxtRecordRangeInl(7);
-                    nValue = BITMANIP_ReadInl(pBuffer, (&pItemStatCostTxtRecord->nSaveBits)[b109]) - (&pItemStatCostTxtRecord->dwSaveAdd)[b109];
+                    nValue = ITEMS_ReadBits(pBuffer, (&pItemStatCostTxtRecord->nSaveBits)[b109]) - (&pItemStatCostTxtRecord->dwSaveAdd)[b109];
                     STATLIST_SetStatIfListIsValid(pStatList, 7, nValue << 8, 0);
                 }
                 break;
 
             case 1:
-                nValue = BITMANIP_ReadInl(pBuffer, (&pItemStatCostTxtRecord->nSaveBits)[b109]) - (&pItemStatCostTxtRecord->dwSaveAdd)[b109];
+                nValue = ITEMS_ReadBits(pBuffer, (&pItemStatCostTxtRecord->nSaveBits)[b109]) - (&pItemStatCostTxtRecord->dwSaveAdd)[b109];
                 STATLIST_SetStatIfListIsValid(pStatList, 1, nValue, 0);
 
                 if (dwVersion <= 85)
                 {
                     pItemStatCostTxtRecord = ITEMS_GetItemStatCostTxtRecordRangeInl(9);
-                    nValue = BITMANIP_ReadInl(pBuffer, (&pItemStatCostTxtRecord->nSaveBits)[b109]) - (&pItemStatCostTxtRecord->dwSaveAdd)[b109];
+                    nValue = ITEMS_ReadBits(pBuffer, (&pItemStatCostTxtRecord->nSaveBits)[b109]) - (&pItemStatCostTxtRecord->dwSaveAdd)[b109];
                     STATLIST_SetStatIfListIsValid(pStatList, 9, nValue, 0);
                 }
                 break;
@@ -5025,13 +5022,13 @@ static int __stdcall ITEMS_DecodeItemBitstreamComplete(D2UnitStrc* pItem, D2BitB
             case 17:
                 ITEMS_SetDefenseOrDamage(pItem, 17);
 
-                nValue = BITMANIP_ReadInl(pBuffer, (&pItemStatCostTxtRecord->nSaveBits)[b109]) - (&pItemStatCostTxtRecord->dwSaveAdd)[b109];
+                nValue = ITEMS_ReadBits(pBuffer, (&pItemStatCostTxtRecord->nSaveBits)[b109]) - (&pItemStatCostTxtRecord->dwSaveAdd)[b109];
                 STATLIST_SetStatIfListIsValid(pStatList, 17, nValue, 0);
 
                 ITEMS_SetDefenseOrDamage(pItem, 18);
 
                 pItemStatCostTxtRecord = ITEMS_GetItemStatCostTxtRecordRangeInl(18);
-                nValue = BITMANIP_ReadInl(pBuffer, (&pItemStatCostTxtRecord->nSaveBits)[b109]) - (&pItemStatCostTxtRecord->dwSaveAdd)[b109];
+                nValue = ITEMS_ReadBits(pBuffer, (&pItemStatCostTxtRecord->nSaveBits)[b109]) - (&pItemStatCostTxtRecord->dwSaveAdd)[b109];
                 STATLIST_SetStatIfListIsValid(pStatList, 18, nValue, 0);
                 break;
 
@@ -5042,7 +5039,7 @@ static int __stdcall ITEMS_DecodeItemBitstreamComplete(D2UnitStrc* pItem, D2BitB
                     nBits = 6;
                 }
 
-                nValue = BITMANIP_ReadInl(pBuffer, nBits) - (&pItemStatCostTxtRecord->dwSaveAdd)[b109];
+                nValue = ITEMS_ReadBits(pBuffer, nBits) - (&pItemStatCostTxtRecord->dwSaveAdd)[b109];
                 STATLIST_SetStatIfListIsValid(pStatList, 48, nValue, 0);
 
                 pItemStatCostTxtRecord = ITEMS_GetItemStatCostTxtRecordRangeInl(49);
@@ -5052,12 +5049,12 @@ static int __stdcall ITEMS_DecodeItemBitstreamComplete(D2UnitStrc* pItem, D2BitB
                     nBits = 7;
                 }
 
-                nValue = BITMANIP_ReadInl(pBuffer, nBits) - (&pItemStatCostTxtRecord->dwSaveAdd)[b109];
+                nValue = ITEMS_ReadBits(pBuffer, nBits) - (&pItemStatCostTxtRecord->dwSaveAdd)[b109];
                 STATLIST_SetStatIfListIsValid(pStatList, 49, nValue, 0);
                 break;
 
             case 50:
-                nValue = BITMANIP_ReadInl(pBuffer, (&pItemStatCostTxtRecord->nSaveBits)[b109]) - (&pItemStatCostTxtRecord->dwSaveAdd)[b109];
+                nValue = ITEMS_ReadBits(pBuffer, (&pItemStatCostTxtRecord->nSaveBits)[b109]) - (&pItemStatCostTxtRecord->dwSaveAdd)[b109];
                 STATLIST_SetStatIfListIsValid(pStatList, 50, nValue, 0);
 
                 pItemStatCostTxtRecord = ITEMS_GetItemStatCostTxtRecordRangeInl(51);
@@ -5067,21 +5064,21 @@ static int __stdcall ITEMS_DecodeItemBitstreamComplete(D2UnitStrc* pItem, D2BitB
                     nBits = 7;
                 }
 
-                nValue = BITMANIP_ReadInl(pBuffer, nBits) - (&pItemStatCostTxtRecord->dwSaveAdd)[b109];
+                nValue = ITEMS_ReadBits(pBuffer, nBits) - (&pItemStatCostTxtRecord->dwSaveAdd)[b109];
                 STATLIST_SetStatIfListIsValid(pStatList, 51, nValue, 0);
                 break;
 
             case 52:
-                nValue = BITMANIP_ReadInl(pBuffer, (&pItemStatCostTxtRecord->nSaveBits)[b109]) - (&pItemStatCostTxtRecord->dwSaveAdd)[b109];
+                nValue = ITEMS_ReadBits(pBuffer, (&pItemStatCostTxtRecord->nSaveBits)[b109]) - (&pItemStatCostTxtRecord->dwSaveAdd)[b109];
                 STATLIST_SetStatIfListIsValid(pStatList, 52, nValue, 0);
 
                 pItemStatCostTxtRecord = ITEMS_GetItemStatCostTxtRecordRangeInl(53);
-                nValue = BITMANIP_ReadInl(pBuffer, (&pItemStatCostTxtRecord->nSaveBits)[b109]) - (&pItemStatCostTxtRecord->dwSaveAdd)[b109];
+                nValue = ITEMS_ReadBits(pBuffer, (&pItemStatCostTxtRecord->nSaveBits)[b109]) - (&pItemStatCostTxtRecord->dwSaveAdd)[b109];
                 STATLIST_SetStatIfListIsValid(pStatList, 53, nValue, 0);
                 break;
 
             case 54:
-                nValue = BITMANIP_ReadInl(pBuffer, (&pItemStatCostTxtRecord->nSaveBits)[b109]) - (&pItemStatCostTxtRecord->dwSaveAdd)[b109];
+                nValue = ITEMS_ReadBits(pBuffer, (&pItemStatCostTxtRecord->nSaveBits)[b109]) - (&pItemStatCostTxtRecord->dwSaveAdd)[b109];
                 STATLIST_SetStatIfListIsValid(pStatList, 54, nValue, 0);
 
                 pItemStatCostTxtRecord = ITEMS_GetItemStatCostTxtRecordRangeInl(55);
@@ -5091,11 +5088,11 @@ static int __stdcall ITEMS_DecodeItemBitstreamComplete(D2UnitStrc* pItem, D2BitB
                     nBits = 7;
                 }
 
-                nValue = BITMANIP_ReadInl(pBuffer, nBits) - (&pItemStatCostTxtRecord->dwSaveAdd)[b109];
+                nValue = ITEMS_ReadBits(pBuffer, nBits) - (&pItemStatCostTxtRecord->dwSaveAdd)[b109];
                 STATLIST_SetStatIfListIsValid(pStatList, 55, nValue, 0);
 
                 pItemStatCostTxtRecord = ITEMS_GetItemStatCostTxtRecordRangeInl(56);
-                nValue = BITMANIP_ReadInl(pBuffer, (&pItemStatCostTxtRecord->nSaveBits)[b109]) - (&pItemStatCostTxtRecord->dwSaveAdd)[b109];
+                nValue = ITEMS_ReadBits(pBuffer, (&pItemStatCostTxtRecord->nSaveBits)[b109]) - (&pItemStatCostTxtRecord->dwSaveAdd)[b109];
                 STATLIST_SetStatIfListIsValid(pStatList, 56, nValue, 0);
                 break;
 
@@ -5106,7 +5103,7 @@ static int __stdcall ITEMS_DecodeItemBitstreamComplete(D2UnitStrc* pItem, D2BitB
                     nBits = 7;
                 }
 
-                nValue = BITMANIP_ReadInl(pBuffer, nBits) - (&pItemStatCostTxtRecord->dwSaveAdd)[b109];
+                nValue = ITEMS_ReadBits(pBuffer, nBits) - (&pItemStatCostTxtRecord->dwSaveAdd)[b109];
                 STATLIST_SetStatIfListIsValid(pStatList, 57, nValue, 0);
 
                 pItemStatCostTxtRecord = ITEMS_GetItemStatCostTxtRecordRangeInl(58);
@@ -5116,11 +5113,11 @@ static int __stdcall ITEMS_DecodeItemBitstreamComplete(D2UnitStrc* pItem, D2BitB
                     nBits = 8;
                 }
 
-                nValue = BITMANIP_ReadInl(pBuffer, nBits) - (&pItemStatCostTxtRecord->dwSaveAdd)[b109];
+                nValue = ITEMS_ReadBits(pBuffer, nBits) - (&pItemStatCostTxtRecord->dwSaveAdd)[b109];
                 STATLIST_SetStatIfListIsValid(pStatList, 58, nValue, 0);
 
                 pItemStatCostTxtRecord = ITEMS_GetItemStatCostTxtRecordRangeInl(59);
-                nValue = BITMANIP_ReadInl(pBuffer, (&pItemStatCostTxtRecord->nSaveBits)[b109]) - (&pItemStatCostTxtRecord->dwSaveAdd)[b109];
+                nValue = ITEMS_ReadBits(pBuffer, (&pItemStatCostTxtRecord->nSaveBits)[b109]) - (&pItemStatCostTxtRecord->dwSaveAdd)[b109];
                 STATLIST_SetStatIfListIsValid(pStatList, 59, nValue, 0);
                 STATLIST_SetStatIfListIsValid(pStatList, 326, 1, 0);
                 break;
@@ -5128,7 +5125,7 @@ static int __stdcall ITEMS_DecodeItemBitstreamComplete(D2UnitStrc* pItem, D2BitB
             case 134:
                 if (dwVersion <= 89)
                 {
-                    BITMANIP_ReadInl(pBuffer, 16);
+                    ITEMS_ReadBits(pBuffer, 16);
                     STATLIST_SetStatIfListIsValid(pStatList, 134, 1, 0);
                 }
                 else
@@ -5140,7 +5137,7 @@ static int __stdcall ITEMS_DecodeItemBitstreamComplete(D2UnitStrc* pItem, D2BitB
             case 83:
                 if (dwVersion <= 92)
                 {
-                    nValue = BITMANIP_ReadInl(pBuffer, 3);
+                    nValue = ITEMS_ReadBits(pBuffer, 3);
                     STATLIST_SetStatValue(pStatList, 83, nValue, 0);
                 }
                 else
@@ -5152,7 +5149,7 @@ static int __stdcall ITEMS_DecodeItemBitstreamComplete(D2UnitStrc* pItem, D2BitB
             case 84:
                 if (dwVersion <= 92)
                 {
-                    nValue = BITMANIP_ReadInl(pBuffer, 3);
+                    nValue = ITEMS_ReadBits(pBuffer, 3);
                     STATLIST_SetStatValue(pStatList, 83, nValue, 3);
                 }
                 else
@@ -5164,7 +5161,7 @@ static int __stdcall ITEMS_DecodeItemBitstreamComplete(D2UnitStrc* pItem, D2BitB
             case 85:
                 if (dwVersion <= 92)
                 {
-                    nValue = BITMANIP_ReadInl(pBuffer, 3);
+                    nValue = ITEMS_ReadBits(pBuffer, 3);
                     STATLIST_SetStatValue(pStatList, 83, nValue, 2);
                 }
                 else
@@ -5176,7 +5173,7 @@ static int __stdcall ITEMS_DecodeItemBitstreamComplete(D2UnitStrc* pItem, D2BitB
             case 86:
                 if (dwVersion <= 92)
                 {
-                    nValue = BITMANIP_ReadInl(pBuffer, 3);
+                    nValue = ITEMS_ReadBits(pBuffer, 3);
                     STATLIST_SetStatValue(pStatList, 83, nValue, 1);
                 }
                 else
@@ -5188,7 +5185,7 @@ static int __stdcall ITEMS_DecodeItemBitstreamComplete(D2UnitStrc* pItem, D2BitB
             case 87:
                 if (dwVersion <= 92)
                 {
-                    nValue = BITMANIP_ReadInl(pBuffer, 3);
+                    nValue = ITEMS_ReadBits(pBuffer, 3);
                     STATLIST_SetStatValue(pStatList, 83, nValue, 4);
                 }
                 else
@@ -5200,7 +5197,7 @@ static int __stdcall ITEMS_DecodeItemBitstreamComplete(D2UnitStrc* pItem, D2BitB
             case 179:
                 if (dwVersion <= 92)
                 {
-                    nValue = BITMANIP_ReadInl(pBuffer, 3);
+                    nValue = ITEMS_ReadBits(pBuffer, 3);
                     STATLIST_SetStatValue(pStatList, 83, nValue, 5);
                 }
                 else
@@ -5212,7 +5209,7 @@ static int __stdcall ITEMS_DecodeItemBitstreamComplete(D2UnitStrc* pItem, D2BitB
             case 180:
                 if (dwVersion <= 92)
                 {
-                    nValue = BITMANIP_ReadInl(pBuffer, 3);
+                    nValue = ITEMS_ReadBits(pBuffer, 3);
                     STATLIST_SetStatValue(pStatList, 83, nValue, 6);
                 }
                 else
@@ -5229,7 +5226,7 @@ static int __stdcall ITEMS_DecodeItemBitstreamComplete(D2UnitStrc* pItem, D2BitB
             case 193:
                 if (dwVersion <= 92)
                 {
-                    nValue = BITMANIP_ReadInl(pBuffer, 10);
+                    nValue = ITEMS_ReadBits(pBuffer, 10);
                     ITEMMODS_DecodeSkillTab(nValue, &nTabClass, &nTab, &nTabLevel);
                     if (nTabLevel > 7)
                     {
@@ -5246,7 +5243,7 @@ static int __stdcall ITEMS_DecodeItemBitstreamComplete(D2UnitStrc* pItem, D2BitB
             case 126:
                 if (dwVersion <= 92)
                 {
-                    nValue = BITMANIP_ReadInl(pBuffer, 4);
+                    nValue = ITEMS_ReadBits(pBuffer, 4);
                     STATLIST_SetStatValue(pStatList, 126, nValue, 1);
                 }
                 else
@@ -5267,7 +5264,7 @@ static int __stdcall ITEMS_DecodeItemBitstreamComplete(D2UnitStrc* pItem, D2BitB
             case 187:
                 if (dwVersion <= 92)
                 {
-                    nValue = BITMANIP_ReadInl(pBuffer, 14);
+                    nValue = ITEMS_ReadBits(pBuffer, 14);
                     D2Common_10844_ITEMMODS_First(nValue, &nSkillId, &nSkillValue);
 
                     int nMax = 7;
@@ -5296,7 +5293,7 @@ static int __stdcall ITEMS_DecodeItemBitstreamComplete(D2UnitStrc* pItem, D2BitB
             case 197:
                 if (dwVersion <= 92)
                 {
-                    nValue = BITMANIP_ReadInl(pBuffer, 21);
+                    nValue = ITEMS_ReadBits(pBuffer, 21);
                     ITEMMODS_DecodeChanceSkill(nValue, &nOnAttackSkill, &nOnAttackLevel, &nOnAttackChance);
                     STATLIST_SetStatValue(pStatList, 195, nOnAttackChance, (nOnAttackLevel & 0x3F) + ((unsigned short)nOnAttackSkill << 6));
                 }
@@ -5311,7 +5308,7 @@ static int __stdcall ITEMS_DecodeItemBitstreamComplete(D2UnitStrc* pItem, D2BitB
             case 200:
                 if (dwVersion <= 92)
                 {
-                    nValue = BITMANIP_ReadInl(pBuffer, 21);
+                    nValue = ITEMS_ReadBits(pBuffer, 21);
                     ITEMMODS_DecodeChanceSkill(nValue, &nOnHitSkill, &nOnHitLevel, &nOnHitChance);
                     STATLIST_SetStatValue(pStatList, 198, nOnHitChance, (nOnHitLevel & 0x3F) + ((unsigned short)nOnHitSkill << 6));
                 }
@@ -5326,7 +5323,7 @@ static int __stdcall ITEMS_DecodeItemBitstreamComplete(D2UnitStrc* pItem, D2BitB
             case 203:
                 if (dwVersion <= 92)
                 {
-                    nValue = BITMANIP_ReadInl(pBuffer, 21);
+                    nValue = ITEMS_ReadBits(pBuffer, 21);
                     ITEMMODS_DecodeChanceSkill(nValue, &nOnGetHitSkill, &nOnGetHitLevel, &nOnGetHitChance);
                     STATLIST_SetStatValue(pStatList, 201, nOnGetHitChance, (nOnGetHitLevel & 0x3F) + ((unsigned short)nOnGetHitSkill << 6));
                 }
@@ -5350,11 +5347,11 @@ static int __stdcall ITEMS_DecodeItemBitstreamComplete(D2UnitStrc* pItem, D2BitB
                 {
                     if (dwVersion <= 73)
                     {
-                        nValue = BITMANIP_ReadInl(pBuffer, 29);
+                        nValue = ITEMS_ReadBits(pBuffer, 29);
                     }
                     else
                     {
-                        nValue = BITMANIP_ReadInl(pBuffer, 30);
+                        nValue = ITEMS_ReadBits(pBuffer, 30);
                     }
                     ITEMMODS_DecodeChargedSkill(nValue, &nChargedSkill, &nChargedLevel, &nCharges, &nMaxCharges);
                     STATLIST_SetStatValue(pStatList, 204, (nCharges & 0xFF) + (nMaxCharges << 8), (nChargedLevel & (unsigned short)sgptDataTables->nShiftedStuff) + ((unsigned short)nChargedSkill << sgptDataTables->nStuff));
@@ -5370,7 +5367,7 @@ static int __stdcall ITEMS_DecodeItemBitstreamComplete(D2UnitStrc* pItem, D2BitB
                 break;
             }
         }
-        while ((nStatId = BITMANIP_ReadInl(pBuffer, 9)) != 511);
+        while ((nStatId = ITEMS_ReadBits(pBuffer, 9)) != 511);
         }
 
         if (dwVersion <= 92)
@@ -5395,11 +5392,6 @@ static int __stdcall ITEMS_DecodeItemBitstreamComplete(D2UnitStrc* pItem, D2BitB
     }
 
     return 2 * (bError == 0) - 1;
-}
-
-unsigned int __fastcall sub_M111_Emit_0062A960(D2BitBufferStrc* pBuffer, int nBits)
-{
-    return ITEMS_ReadBits(pBuffer, nBits) + 1;
 }
 
 inline int ITEMS_CheckItemFlagData_Inl(D2UnitStrc* pItem, unsigned int dwFlag)
