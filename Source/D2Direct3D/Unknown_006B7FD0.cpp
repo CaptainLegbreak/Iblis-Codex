@@ -149,7 +149,7 @@ static void __stdcall D3D_GetPanelRect(int nSide, D2RectStrc* pRect, int* pOffse
     }
 }
 
-int __stdcall D2CMPTileValidate(D2TileStrc*,int,int); // 0x005FDEA0
+int __stdcall D2CMPTileValidate(D2TileLibraryEntryStrc* pEntry, int nUnused1, int nUnused2); // 0x005FDEA0
 static inline unsigned int PackGridColor(const D2GridPointStrc& point,unsigned char nAlpha);
 
 // The 5 x 3 vertex grid the perspective floor quads are drawn with, then the 4
