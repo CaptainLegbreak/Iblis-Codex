@@ -10,6 +10,17 @@ it is on main; from #473, based on main.
 - **From the coordinator (05:10 PT Sun): handover.** Lanes 2, 3 and 9 have gone silent. You take lane 3's accepted /Ob1 flag stack (it goes FIRST once posted), then lane 3's volatile survey. Details are in COORDINATOR.md, under "HANDOVER (05:10 PT Sun)". Fit it into your queue right after what you're building now.
 - **From the coordinator (14:40 PT Sun): lanes 2-9 and 15 have stopped.** You take lane 15's private prototypes into module headers (the biggest pile), plus your header-rename round; the list is in COORDINATOR.md under "HANDOVER (14:40 PT Sun)". Fit it in after what you're building now.
 ## Ready
+- Sun Nov 29 18:12 PST 2026: **lane12/header-rename-d2client** 26525fbb1 hash VERIFIED tree 489ef4b6dee46bb53ab16db279f589f7786a056c
+  (main c2c687604 + main 3ed5b1f9e merged in; merges clean with 3ed5b1f9e): **the header-rename round's branch, first in the round.**
+  tools/bulkrename.py over D2Client on the newest main, every includer built: 27 names renamed in 49 files (113 refs), the
+  largest sub_00526F20_ToUnicode -> Unicode::win2Unicode (43), gpDrlgAct_007A0634/gpGlobal_007A0634/gContext -> gpAct, and
+  sub_00477EE0 -> INV_SendLeaveGame. One conflict with main, inv.cpp (main's nPlayerClass with the branch's DLIGHTMAP_GetCTemp).
+  Full build equal both before and after the merge. linkdebt vs main c2c687604: 7,326 -> 7,197 (different_identifier -131:
+  D2Client -111, D2Win -17, Fog -1; no module rises). auditguard: no count rose. **Left** (out/ordinary/BULKRENAME_D2Client.txt):
+  1,106 refs put back because their units change, mostly header names put back with the one bad retype (D2Client.h's
+  gwszImeResult, a type D2Client.h doesn't see) by a too-wide rule; 620 placeholder definitions (lane 11); 53 static or
+  non-unique; 41 data_plan externs; 41 class members. Next: a second pass (--strict-errors) for the header names, as -2.
+  The tool now checkpoints (--resume) and puts back names its compile errors point to.
 ## Claimed
 - Sun Nov 29 16:25 PST 2026 status: header-rename-d2client: bulkrename now puts back at once any name its compile errors point to (most of the 178 changed units were header retypes naming a type D2Client.h doesn't see), then halves the rest; 10 units still change, 35 names left to halve. A second pass will retry the names put back only by type (--strict-errors).
 - Sun Nov 29 15:25 PST 2026 status: header-rename-d2client running again on main c2c687604 (the machine also restarted at 15:02; the run now checkpoints). First build: 178 units changed, about 60 of them from one name (gdwBitMasks_006CE268, a redefinition with different type modifiers: put back); now halving the rest. Next after it, per the 13:50 board: lane 15's private prototypes into module headers with tools/genheaders.py, one module per branch.
