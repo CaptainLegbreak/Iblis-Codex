@@ -103,8 +103,8 @@ static int gnSelected;         // 0x0070CC00
 extern D2WinControlStrc* gpCharSelectText; // 0x00779DD4
 static D2WinControlStrc* gpControl_00779DD0;        // 0x00779DD0
 static int gnLastValue;        // 0x00779DCC
-int __stdcall CHARSEL_OnCreateAccountTick(SMSGHANDLER_PARAMS* pMsg); // 0x0043B8E0
-int __stdcall CHARSEL_OnChangePasswordTick(SMSGHANDLER_PARAMS* pMsg); // 0x0043B940
+int __stdcall CHARSEL_OnCreateAccountTick(int nArg); // 0x0043B8E0
+int __stdcall CHARSEL_OnChangePasswordTick(int nArg); // 0x0043B940
 extern D2RecordHandlerFn gpfnPrevHandler; // 0x007A2764
 extern int gbOverlaysEnabled; // 0x007A289C
 extern int gnOverlayStep; // 0x007A3138

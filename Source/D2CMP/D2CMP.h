@@ -7,7 +7,7 @@ struct D2TileLibraryHashStrc;
 struct AsyncData;
 struct D2CriticalSectionStrc;
 
-D2TileLibraryHashStrc* __cdecl sub_0060CDB0_AllocTileHash(); // 0x0060CDB0
+D2TileLibraryHashStrc* __cdecl FindTileCreateTable(); // 0x0060CDB0
 AsyncData* __fastcall FOG_AsyncDataLoadFileEx(D2PoolSystemStrc* pMemPool, const char* szFileName, int nArg3, int nArg4, int nArg5, int nArg6, int nArg7, int nArg8, const char* szFile, int nLine); // 0x0040A620
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* hObject); // 0x006CC134
 extern "C" __declspec(dllimport) int __stdcall ReadFile(void* hFile, void* pBuffer, unsigned long nToRead, unsigned long* pnRead, void* pOverlapped); // 0x006CC1A4
@@ -20,9 +20,9 @@ extern "C" const char gszNewline[]; // 0x006FFCB0
 extern "C" const char gszSpriteCacheSourceFile[]; // 0x006E364C
 extern "C" const char szFastCmpFile[]; // 0x006E5F08
 extern "C" const char szSubTileFile[]; // 0x006E61F8
-extern "C" const char szTileCodecFile[]; // 0x006E61F8
+extern "C" const char szSubTileFile[]; // 0x006E61F8
 extern "C" double __cdecl sqrt(double x); // 0x006879C0
-extern const char gszSubTileFile[]; // 0x006E61F8
+extern const char szSubTileFile[]; // 0x006E61F8
 extern const int gaDirectionIndex64[][64]; // 0x006E45A0
 extern int gbCmpCompressedDataMode; // 0x00741EFC
 extern const unsigned int gdwBitMasks[]; // 0x006CE268

@@ -1928,7 +1928,7 @@ D2Block0xA0Strc* __fastcall UI_ClearTextBlock(D2Block0xA0Strc* pBlock)
 
 static __forceinline int SetHoverPositionFromUnit(D2UnitStrc* pUnit)
 {
-    if (sub_004F51D0_IsPerspective())
+    if (D2GFX_CheckPerspective())
     {
         const int nPrecisionX = UNITS_GetPrecisionX(pUnit);
         const int nPrecisionY = UNITS_GetPrecisionY(pUnit);

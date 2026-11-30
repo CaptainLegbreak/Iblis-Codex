@@ -178,7 +178,7 @@ D2MultiChannelUserStrc* gpSelectedChannelUser; // 0x00798F48
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(); // 0x006CC260
 
-char* __stdcall SStrChr(const char* szString, char nChar); // 0x00413490
+const char* __stdcall SStrChr(const char* szString, char nChar); // 0x00413490
 
 void __fastcall CHATDLG_ShowError(const Unicode* pText, D2LaunchCallback pfnDone); // 0x00440140
 
@@ -1516,12 +1516,12 @@ void __fastcall COMCALLBACK_SplitName(const char* szName, char* szTitle, char* s
         SStrCopy(szOut, szName, 0x7FFFFFFF);
         return;
     }
-    char* pAt = SStrChr(szName, '@');
-    char* pStar = SStrChr(szName, '*');
+    char* pAt = const_cast<char*>(SStrChr(szName, '@'));
+    char* pStar = const_cast<char*>(SStrChr(szName, '*'));
     if (pAt && pStar && pAt < pStar)
     {
         SStrCopy(szOut, szName, 0x7FFFFFFF);
-        *SStrChr(szOut, '*') = 0;
+        *const_cast<char*>(SStrChr(szOut, '*')) = 0;
         return;
     }
     D2ChannelEntryStrc* pEntry = gpChannelEntries;
@@ -1552,7 +1552,7 @@ void __fastcall COMCALLBACK_SplitName(const char* szName, char* szTitle, char* s
     }
     if (*szName != '*')
     {
-        char* pEnd = SStrChr(szName, '*');
+        char* pEnd = const_cast<char*>(SStrChr(szName, '*'));
         if (pEnd)
         {
             memcpy(szOut, szName, pEnd - szName);
@@ -2344,7 +2344,7 @@ int __stdcall COMCALLBACK_SquelchSelectedUser(int nUnused)
     }
 
     gdwLastCommandTick = dwTick;
-    char* pName = SStrChr(szName, '*');
+    char* pName = const_cast<char*>(SStrChr(szName, '*'));
     if (!pName || !*++pName)
     {
         pName = szName;
@@ -2359,7 +2359,7 @@ int __stdcall COMCALLBACK_SquelchSelectedUser(int nUnused)
 
     gpLaunchFuncs->pfnChatCommand(szText);
     EDITBOX_SetText(gpChatEditBox_0077BD94, 0);
-    pName = SStrChr(szName, '*');
+    pName = const_cast<char*>(SStrChr(szName, '*'));
     if (!pName || !*++pName)
     {
         pName = szName;
@@ -2389,7 +2389,7 @@ int __stdcall COMCALLBACK_UnsquelchSelectedUser(int nUnused)
     }
 
     gdwLastCommandTick = dwTick;
-    char* pName = SStrChr(szName, '*');
+    char* pName = const_cast<char*>(SStrChr(szName, '*'));
     if (!pName || !*++pName)
     {
         pName = szName;

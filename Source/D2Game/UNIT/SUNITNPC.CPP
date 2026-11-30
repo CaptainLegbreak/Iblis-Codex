@@ -155,9 +155,6 @@ void __fastcall SUNITNPC_RefreshHirelingRoster(D2GameStrc* pGame, int nVendorId,
 #include "D2NpcVendorChain.h"
 #include "D2ClientApi.h"
 
-D2NpcVendorChainStrc* __fastcall SUNITPROXY_GetVendorChain(D2GameStrc* pGame, D2NpcRecordStrc* pNpcRecord, D2UnitStrc* pPlayer); // 0x00536CB0
-
-
 #define SEND_GOLD(code,line,guid,kind) D2GAME_SendPacket0x2A(UnitGetClient(pPlayer,".\\UNIT\\SUNITNPC.CPP",line),0x2A,code,STATLIST_UnitGetStatValue(pPlayer,STAT_GOLD,0),guid,kind)
 
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
@@ -1350,12 +1347,12 @@ D2UnitStrc* __fastcall SUNITNPC_FindInventoryItemByClassId(D2UnitStrc* pUnit, in
     return 0;
 }
 
-void __stdcall sub_0055A2A0(D2UnitStrc* pUnit, int nArg); // 0x0055A2A0
+void __stdcall ITEMS_Duplicate(D2UnitStrc* pUnit, int nArg); // 0x0055A2A0
 
 // 0x005776E0
 void __stdcall sub_005776E0(D2UnitStrc* pUnit)
 {
-    sub_0055A2A0(pUnit, 1);
+    ITEMS_Duplicate(pUnit, 1);
 }
 
 // 0x00577700

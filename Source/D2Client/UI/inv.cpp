@@ -662,7 +662,7 @@ void __fastcall CURSOR_ResetCursorState(int nArg, int nArg2); // 0x00468040
 
 void __fastcall MSG_SendDwords3(unsigned char nHeader, unsigned int nArg1, unsigned int nArg2, unsigned int nArg3); // 0x004786D0
 
-void __fastcall sub_004B9070(int nArg); // 0x004B9070
+void __fastcall MONSTER_SendPosition(int nArg); // 0x004B9070
 
 int __fastcall ITEM_GetItemUseSound(D2UnitStrc* pItem); // 0x004C1E20
 
@@ -5106,7 +5106,7 @@ void __stdcall INV_TradePanelMsg(SMSGHANDLER_PARAMS* pMsg)
         {
             if (gbTradeAccepted && gbTradeAcceptButtonDown)
             {
-                sub_004B9070(0);
+                MONSTER_SendPosition(0);
             }
             gbPanelButtonClicked = 0;
             gbTradeAcceptButtonDown = 0;

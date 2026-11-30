@@ -40,7 +40,7 @@ static void __stdcall WALL2_UpdateTileLights(D2ViewCellStrc* pEntry, D2ViewStrc*
 
 // build: symbol ?UI_GetPanelSlideMode@* 0x0045AE90
     const int nScreenPanels = UI_GetPanelSlideMode();
-    const int bPerspective = sub_004F51D0_IsPerspective();
+    const int bPerspective = D2GFX_CheckPerspective();
     const unsigned int nTick = GetTickCount();
     for (D2ViewNodeStrc* pNode = pEntry->pUpperList; pNode; pNode = pNode->pNext)
     {

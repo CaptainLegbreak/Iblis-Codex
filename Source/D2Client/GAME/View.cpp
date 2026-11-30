@@ -508,7 +508,7 @@ void __fastcall VIEW_SetViewRects(D2ViewStrc* pView, int nLeft, int nTop, int nR
         return;
 
     SetRect(&pView->tViewRect, nLeft, nTop, nRight, nBottom);
-    nBottom = sub_004F51D0_IsPerspective();
+    nBottom = D2GFX_CheckPerspective();
     SetRect(&pView->tClipRect, -0x50, -0x50, gnScreenWidth + 0x50, gnScreenHeight - 0x2F);
     if (nBottom)
     {

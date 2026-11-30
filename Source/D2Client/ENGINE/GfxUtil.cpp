@@ -621,7 +621,7 @@ int __fastcall GFXUTIL_UpdateUnitGfx(D2UnitStrc* pUnit, int nArg)
 {
     int nX = 0;
     int nY = 0;
-    if (sub_004F51D0_IsPerspective())
+    if (D2GFX_CheckPerspective())
     {
 // build: symbol ?SCALE_AdjustPerspectivePosition@* 0x004F6760
         SCALE_AdjustPerspectivePosition(UNITS_GetPrecisionX(pUnit), UNITS_GetPrecisionY(pUnit), 0, &nX, &nY);

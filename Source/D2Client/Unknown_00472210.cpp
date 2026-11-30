@@ -639,7 +639,7 @@ void __fastcall GFX_StartLightning(int nArg)
 // 0x00472C80
 void __fastcall GFX_StepSplashes(int nUnused)
 {
-    const int bPerspective = sub_004F51D0_IsPerspective();
+    const int bPerspective = D2GFX_CheckPerspective();
     D2WeatherSplashStrc* pSplash = reinterpret_cast<D2WeatherSplashStrc*>(gpWeatherSplashes->pEntries);
     for (int i = 0; i <= gpWeatherSplashes->nLastUsed; i += 1, ++pSplash)
     {
@@ -667,7 +667,7 @@ void __fastcall GFX_StepSplashes(int nUnused)
 // 0x00472D10
 void __fastcall GFX_StepBubbles(int nUnused)
 {
-    const int bPerspective = sub_004F51D0_IsPerspective();
+    const int bPerspective = D2GFX_CheckPerspective();
     D2WeatherSplashStrc* pSplash = reinterpret_cast<D2WeatherSplashStrc*>(gpWeatherBubbles->pEntries);
     for (int i = 0; i <= gpWeatherBubbles->nLastUsed; i += 1, ++pSplash)
     {

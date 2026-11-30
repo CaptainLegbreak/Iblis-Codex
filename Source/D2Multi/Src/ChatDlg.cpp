@@ -423,7 +423,7 @@ unsigned long gdwConnectTime;                                                   
 
 struct UnicodeChar : Unicode
 {
-    UnicodeChar();
+    UnicodeChar(); // 0x0042F530
 };
 
 extern "C" void __fastcall BUTTON_SetBaseFrame(D2WinButtonStrc* pButton, int nValue); // 0x00500B20
@@ -546,7 +546,7 @@ extern "C" __declspec(dllimport) int __stdcall SetForegroundWindow(void* hWnd); 
 extern "C" __declspec(dllimport) int __stdcall CreateProcessA(const char* szApplicationName, char* szCommandLine, void* pProcessAttributes, void* pThreadAttributes, int bInheritHandles, unsigned long dwCreationFlags, void* pEnvironment, const char* szCurrentDirectory, D2StartupInfoAStrc* pStartupInfo, D2ProcessInformationStrc* pProcessInformation); // 0x006CC33C
 
 
-void* __stdcall sub_004FAC80(); // 0x004FAC80
+void* __stdcall D2Win_GetArchive(); // 0x004FAC80
 
 int __fastcall STRTABLE_LoadStringTables(void* pArg, const char* szName, int nArg); // 0x005259C0
 
@@ -700,9 +700,9 @@ extern D2CelFileStrc* gpCellFile_0077BC24; // 0x0077BC24
 
 int __stdcall CHATDLG_ClearSelection(int nArg1, int nArg2, int nArg3); // 0x0043DBA0
 
-int __stdcall CHATDLG_OnWaitTick(SMSGHANDLER_PARAMS* pMsg); // 0x0043DBC0
+int __stdcall CHATDLG_OnWaitTick(int nArg); // 0x0043DBC0
 
-int __stdcall CHATDLG_OnReceiveTick(SMSGHANDLER_PARAMS* pMsg); // 0x0043DBF0
+int __stdcall CHATDLG_OnReceiveTick(int nArg); // 0x0043DBF0
 
 struct D2CompositeUnitStrc;
 
@@ -1519,7 +1519,7 @@ void __cdecl CHATDLG_ActivateChatEdit()
 }
 
 // 0x0043D9A0
-int __stdcall CHATDLG_OnRealmConnectCancel(SMSGHANDLER_PARAMS* pMsg)
+int __stdcall CHATDLG_OnRealmConnectCancel(int nArg)
 {
     gfRealmConnectCancelled = 1;
     return 1;
@@ -1638,7 +1638,7 @@ int __stdcall CHATDLG_ClearSelection(int nArg1, int nArg2, int nArg3)
 }
 
 // 0x0043DBC0
-int __stdcall CHATDLG_OnWaitTick(SMSGHANDLER_PARAMS* pMsg)
+int __stdcall CHATDLG_OnWaitTick(int nArg)
 {
     if (!WaitForSingleObject((void*)GAME_GetWaitHandle(), 0) || gfRealmConnectCancelled)
         D2Win_StopMessageLoop();
@@ -1646,7 +1646,7 @@ int __stdcall CHATDLG_OnWaitTick(SMSGHANDLER_PARAMS* pMsg)
 }
 
 // 0x0043DBF0
-int __stdcall CHATDLG_OnReceiveTick(SMSGHANDLER_PARAMS* pMsg)
+int __stdcall CHATDLG_OnReceiveTick(int nArg)
 {
     WINMAIN_PollMcpConnection();
 // build: symbol ?MCPCONNECT_QueryAddress@* 0x00449B30
@@ -4079,7 +4079,7 @@ int __fastcall CHATDLG_RunChat(D2ConfigStrc* pInfo)
     D2WinControlStrc* pControl4;
 
     GetTickCount();
-    if (!STRTABLE_LoadStringTables(sub_004FAC80(), 0, FOG_IsExpansion()))
+    if (!STRTABLE_LoadStringTables(D2Win_GetArchive(), 0, FOG_IsExpansion()))
         return 1;
 
     gnChatLaunchMode = 0;
