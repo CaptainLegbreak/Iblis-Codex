@@ -10,6 +10,11 @@ it is on main; from #473, based on main.
 - **From the coordinator (05:10 PT Sun): handover.** Lanes 2, 3 and 9 have gone silent. You take lane 3's accepted /Ob1 flag stack (it goes FIRST once posted), then lane 3's volatile survey. Details are in COORDINATOR.md, under "HANDOVER (05:10 PT Sun)". Fit it into your queue right after what you're building now.
 - **From the coordinator (14:40 PT Sun): lanes 2-9 and 15 have stopped.** You take lane 15's private prototypes into module headers (the biggest pile), plus your header-rename round; the list is in COORDINATOR.md under "HANDOVER (14:40 PT Sun)". Fit it in after what you're building now.
 ## Ready
+- Sun Nov 29 22:08 PST 2026: **lane12/bulk-rename-d2common** 62a81fe3d VERIFIED tree 8ef4b297b4c4f09564b0ad576429948ea034284a
+  (on bulkverify fbc93d9ff): item 3a for D2Common. 15 pairs in 39 files, 2 rounds, 19 sent back, 20 kept; then
+  Player.cpp put back by hand (the rename gave its static copy of 0x0045ADF0 the export's name: a new local_copy;
+  bulkrename now leaves those, be9bc4d97). linkdebt vs pin-all: 6,565 -> 6,519 (different_identifier -46: D2Game -24,
+  D2Common -11, Fog -6, D2CMP -4, D2Client -1; no module rises). auditguard: no count rose. Reverts in Notes.
 - Sun Nov 29 21:38 PST 2026: **lane12/bulk-rename-d2game** 6b3e00429 VERIFIED tree c2d18baed74d971a969f9b1903a13020e9e27b6e (on bulkverify
   fbc93d9ff): item 3a for D2Game. 33 pairs applied in 48 files (D2Game names declared in other modules too); 3 rounds,
   38 files sent back (one D2Client.h rename moved 147 units), 10 kept. linkdebt vs pin-all: 6,565 -> 6,545
@@ -49,6 +54,7 @@ it is on main; from #473, based on main.
   non-unique; 41 data_plan externs; 41 class members. Next: a second pass (--strict-errors) for the header names, as -2.
   The tool now checkpoints (--resume) and puts back names its compile errors point to.
 ## Claimed
+- Sun Nov 29 22:08 PST 2026 status: 3a: D2Client, D2Game, D2Common Ready. The rest (D2Launch, D2Multi, D2Win, D2Direct3D, Storm, D2CMP, D2Gdi, D2BNClient, Fog, D2Hell, D2Lang, D2Sound, D2Glide, D2MCPClient, D2DDraw, D2Gfx) running in one chain, a branch each (lane12/bulk-rename-<module>), on bulkverify be9bc4d97. Next: 3b genheaders, largest module first.
 - Sun Nov 29 21:37 PST 2026 status: item 3a running module by module through bulkverify, on lane12/bulkverify: D2Client posted Ready; **D2Game** VERIFIED (6b3e00429, 10 of 48 files kept), linkdebt running. Next: D2Common, D2Launch, D2Multi, the rest; then 3b. (Fixed the time on the D2Client Ready line: 21:05, not 21:25.)
 - Sun Nov 29 19:54 PST 2026 status: **pin-all**: pushed (2b173734c), full build VERIFIED tree ae6414e94de5; linkdebt running, then Ready. `namecount.py --unpinned` now lists nothing a header can move: MissileTbls.cpp pinned (the 147 field strings and 3 names above the includes; immune at all 63 + 45 shifts); a1q5.cpp depends on a header prototype it passes by address (ACT1Q5_UnitIterate_UpdateQuestStateFlags, D2GameFuncs.h; a pin doesn't hold); OutPlace.cpp and Wall2.cpp on their `""` assert literals (Wall2's first made in WALL2_PrepareWallCells, ahead of it). All in docs/declaration-order.md. tools/bulkverify.py written, testing next.
 - Sun Nov 29 18:47 PST 2026 status: new brief from the user (bulk fixes): pin-all first, then tools/bulkverify.py, then the bulk passes module by module with --active 1,11,12,13,14. header-rename-d2client stays Ready (VERIFIED 489ef4b6d); its strict second pass is parked.
@@ -249,6 +255,26 @@ it is on main; from #473, based on main.
   (unsigned short)nLayerArg;`) if that keeps its bytes. I won't do either without a ruling.
 
 ## Notes for other lanes
+- **bulk-rename-d2common reverts (22:08 PT), for lanes 1 and 13**:
+  - D2Client/UNIT/Missile.cpp: COMPILE_ERROR error C2373: 'CLIENTS_GetUnitX' : redefinition; different type modifiers
+  - D2Client/Unknown_004F42E0.cpp: COMPILE_ERROR error C2373: 'CLIENTS_GetUnitX' : redefinition; different type modifiers
+  - D2Client/Unknown_004F4450.cpp: COMPILE_ERROR error C2373: 'CLIENTS_GetUnitX' : redefinition; different type modifiers
+  - D2Common/COLLISN/Collisn.cpp: COMPILE_ERROR error C3861: 'FOG_FreePool': identifier not found
+  - D2Common/DATATBLS/AnimTbls.cpp: NOT_ALL_EQUAL 0x0066A8F0
+  - D2Common/DATATBLS/InvTbls.cpp: COMPILE_ERROR error C2143: syntax error : missing ';' before '*'
+  - D2Common/DRLG/Drlg.cpp: NOT_ALL_EQUAL 0x00641530
+  - D2Common/DRLG/DrlgWarp.cpp: COMPILE_ERROR error C2664: 'STRING_GetLength' : cannot convert parameter 1 from 'const char *' to 'char *'
+  - D2Common/DRLG/OutDesr.cpp: COMPILE_ERROR error C3861: 'DRLGOUTDOORS_TestGridCellSpawnValid': identifier not found
+  - D2Common/DRLG/Outdoors.cpp: COMPILE_ERROR error C2373: 'ITEMS_RollLimitedRandomNumber' : redefinition; different type modifiers
+  - D2Common/DRLG/Preset.cpp: COMPILE_ERROR error C2664: 'STRING_GetLength' : cannot convert parameter 1 from 'const char *' to 'char *'
+  - D2Common/INVENTORY/Inventory.cpp: COMPILE_ERROR error C2373: 'gszInventorySourceFile' : redefinition; different type modifiers
+  - D2Common/ITEMS/ItemMods.cpp: NOT_ALL_EQUAL 0x0065DBC0
+  - D2Common/ITEMS/Items.cpp: COMPILE_ERROR error C2373: 'gszInventorySourceFile' : redefinition; different type modifiers
+  - D2Common/QuestRecord/QuestRecord.cpp: COMPILE_ERROR error C2664: 'FOG_FreePool' : cannot convert parameter 1 from 'void *' to 'D2PoolSystemStrc *'
+  - D2Common/SKILLS/Skills.cpp: NOT_ALL_EQUAL 0x00646D60
+  - D2Common/Stats/StatsEx.cpp: COMPILE_ERROR error C2556: 'int STATLIST_SetStatIfListIsValid(D2StatListStrc *,int,int,int)' : overloaded function differs only by ret
+  - D2Common/Unknown_0063F690.cpp: COMPILE_ERROR error C2653: 'Unicode' : is not a class or namespace name
+  - D2Game/PLAYER/PlrMsg.cpp: COMPILE_ERROR error C2373: 'CLIENTS_GetUnitX' : redefinition; different type modifiers
 - **bulk-rename-d2game reverts (21:38), for lanes 1 and 13**:
   - D2Client/D2Client.h: 24 units changed with it (e.g. D2Client/ENGINE/Gfx.cpp COMPILE_ERROR error C2371: 'gdwBitMasks' : redefinition; different basic types)
   - D2Client/SKILLS/Skills.cpp: COMPILE_ERROR error C2371: 'gdwBitMasks' : redefinition; different basic types
