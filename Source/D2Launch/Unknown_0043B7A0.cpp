@@ -185,7 +185,7 @@ void __cdecl CHARSEL_DisconnectBattleNet()
 // build: symbol ??0UnicodeChar@@QAE@XZ 0x0042F530
 struct UnicodeChar : Unicode
 {
-    UnicodeChar();
+    UnicodeChar(); // 0x0042F530
 };
 void __fastcall MAINMENUS_ShowTwoTexts(const Unicode* pText1, const Unicode* pText2, D2LaunchDoneFn pfnDone); // 0x00433130
 void __fastcall MAINMENUS_ShowThreeTexts(const Unicode* pText1, const Unicode* pText2, const Unicode* pText3, D2LaunchDoneFn pfnDone); // 0x004331C0
