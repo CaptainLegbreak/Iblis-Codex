@@ -711,7 +711,7 @@ void __stdcall TileProjectNormalizeHeaders(D2TileLibraryHeaderStrc* pLibrary, D2
 // 0x0060A440
 D2TileLibraryHashStrc* __fastcall TileProjectBuildFindTable(D2TileLibraryHeaderStrc* pLibrary)
 {
-    D2TileLibraryHashStrc* pHash = sub_0060CDB0_AllocTileHash();
+    D2TileLibraryHashStrc* pHash = FindTileCreateTable();
     D2_ASSERT(pHash, 0x3B9);
     D2_ASSERT(pLibrary, 0x3BA);
 
