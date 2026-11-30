@@ -24,6 +24,7 @@ Audit guard against #525: no count rose. linkdebt: unchanged (no declaration tou
 
 ### Claimed
 
+- Sun Nov 29 18:55 PST 2026 (the 10:10 chat): **the user's 18:49 brief, pile 1: private struct copies (199 files).** Writing tools/structdup.py (each private struct's field offsets and sizes against the shared Include/ struct of the same role; exact matches replaced by the shared header's include in bulk, near matches listed); branch lane1/structdup-tool, then one module per bulk branch (outside lane 12's claimed module). lane1/tdis-d2client stopped (lane 12's bulk passes cover D2Client type_disagreement).
 - Sun Nov 29 14:45 PST 2026 (the 10:10 chat): **taking the 14:40 handover's lane 1 share** (lanes 4, 5, 8, 9 struct/type work, D2Client type_disagreement). First: lane1/bitmasks-const-2: the `gdwBitMasks`/`gdwInvBitMasks` declarations in D2Client, D2Launch and D2Multi take const (one token per file). Then the open pieces in COORDINATOR.md's list, in order: lane4/create-game-packet, lane4/use-scroll-packet, lane9/structs-d2direct3d-tiles, lane4/item-gfx-context, lane8/types-unit-light-wip, lane5/decls-d2game-8.
 - Sun Nov 29 13:20 PST 2026 (the 11-24 chat): lane1/dsound-records (Ready; stacked on lane1/dsound-buffer): SFILE.CPP's own D2WaveFormatStrc/D2DirectSoundStrc/D2SoundBufferDescStrc copies to D2Sound's records. Claimed: Include/D2DirectSound.h (dsound-buffer's D2DSoundBuffer.h, renamed), Include/D2SoundTypes.h, Storm/D2SFileTypes.h, Storm/SOURCE/SFILE.CPP.
 - Sun Nov 29 12:58 PST 2026 (the 11-24 chat): lane1/fog-records (Ready, on #551): Fog's queued-socket queue record. Claimed: new Include/D2QSQueue.h, Fog/Src/D2QSQueue.cpp, Fog/Src/D2QSSocket.cpp (its record's tQueue and the D2QSQUEUE_ prototypes), Fog/Src/AsyncData.cpp's ERRORMANAGER_PoolAlloc prototype.
@@ -38,6 +39,7 @@ Audit guard against #525: no count rose. linkdebt: unchanged (no declaration tou
 
 ### Status
 
+- Sun Nov 29 18:55 PST 2026 (the 10:10 chat): read the user's 18:49 brief. Stopped lane1/tdis-d2client (nothing pushed). tdis-d2direct3d-3: still wanted. Next, in order: struct-copy tool (pile 1), local copies/duplicate data (2), unsourced data (3), d3d-tiles per the coordinator's 17:20 note (4), lane 12's reverted type-shaped units (5).
 - Sun Nov 29 18:30 PST 2026 (the 10:10 chat): check-in. All six of my Ready branches open and unchanged. Building lane1/tdis-d2client (declaration and plan-extern type fixes over D2Client, main #557).
 - Sun Nov 29 18:55 PST 2026 (the 10:10 chat): decls-d2game-8 Ready (the rest of lane 5's branch). The 14:40 handover list is done: create-game-packet, d3d-tiles, types-unit-light, decls-d2game-8 Ready; use-scroll-packet was on main; item-gfx-context parked (string-literal count, see 17:20). Next: D2Client's type_disagreement (828 refs; 3,030 is D2Client's whole link debt), most-referenced first.
 - Sun Nov 29 18:00 PST 2026 (the 10:10 chat): types-unit-light Ready (lane 8 handover, the 13:50 ruling applied: one real name). My other Ready are unmerged and unchanged. Next: lane5/decls-d2game-8 (what is left of it on #556).
