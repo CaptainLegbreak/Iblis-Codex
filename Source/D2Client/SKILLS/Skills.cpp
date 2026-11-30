@@ -875,20 +875,6 @@ static int SKILLS_IsPointNearRoom(D2ActiveRoomStrc* pRoom, int nX, int nY, int n
     return 0;
 }
 
-int __fastcall sub_U04_Emit_00641930(D2ActiveRoomStrc** ppRooms, int nCount, int nX, int nY)
-{
-    for (int i = 0; i < nCount; ++i)
-    {
-        if (SKILLS_IsPointNearRoom(ppRooms[i], nX, nY, 2))
-        {
-            return i;
-        }
-    }
-    return -1;
-}
-
-
-
 static inline int UNITS_GetXPositionInline(D2UnitStrc* pUnit)
 {
     switch (pUnit->dwUnitType)
