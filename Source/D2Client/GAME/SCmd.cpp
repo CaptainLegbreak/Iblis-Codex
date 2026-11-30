@@ -2851,7 +2851,7 @@ void __fastcall SCMD_HandleUnitLife(D2GSPacketSrvAB* pPacket)
 }
 
 // 0x0045F190
-void __fastcall SCMD_HandleAssignMonster(D2GSPacketSrvAC* pPacket)
+void __fastcall sSCmd_NewMonsterEx(D2GSPacketSrvAC* pPacket)
 {
     unsigned int nUnitId = pPacket->dwUnitGUID;
     unsigned short nX = pPacket->nPosX;

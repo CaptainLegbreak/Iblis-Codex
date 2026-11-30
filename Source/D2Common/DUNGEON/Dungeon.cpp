@@ -1308,7 +1308,7 @@ void __stdcall DUNGEON_ToggleHasPortalFlag(D2ActiveRoomStrc* pRoom, int bReset)
 }
 
 // 0x0061AEF0
-void __stdcall DUNGEON_AnimateTiles(D2ActiveRoomStrc* pRoom)
+void __stdcall DungeonAnimateTiles(D2ActiveRoomStrc* pRoom)
 {
     if (pRoom)
     {

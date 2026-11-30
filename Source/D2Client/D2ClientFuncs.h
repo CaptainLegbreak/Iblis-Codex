@@ -136,7 +136,7 @@ void __cdecl UI_FreePlayerUI(); // 0x00453DE0
 void __cdecl UI_CancelCursorItemUse(); // 0x00453EC0
 void __fastcall UI_OpenGoldPanel(int nMode); // 0x00454150
 void __cdecl GAME_LoadLoadingPalette(); // 0x00454740
-void __fastcall UI_FreeLoadingScreen(); // 0x004547B0
+void __fastcall UICloseLoadScreen(); // 0x004547B0
 int __cdecl UI_TickElapsed(); // 0x00454850
 void __cdecl UI_RegisterKeyConfigHandlers(); // 0x00454980
 void __cdecl GAME_LoadLoadingScreen(); // 0x00456550
@@ -152,7 +152,7 @@ int __fastcall AUTOMAP_SaveAutomapCenters(int nValue); // 0x00457750
 int __cdecl AUTOMAP_GetAutomapParty(); // 0x004577B0
 int __cdecl AUTOMAP_GetAutomapPartyNames(); // 0x004577E0
 void __cdecl AUTOMAP_ResetAutomapCells(); // 0x00458680
-void __cdecl AUTOMAP_UpdateAutomapReveal(); // 0x00459020
+void __cdecl AutoMapUpdate(); // 0x00459020
 void __cdecl AUTOMAP_PaintAutomap(); // 0x00459700
 void __cdecl AUTOMAP_DrawGameInfoLines(); // 0x00459E90
 void __cdecl AUTOMAP_DrawStringLine(); // 0x00459FF0

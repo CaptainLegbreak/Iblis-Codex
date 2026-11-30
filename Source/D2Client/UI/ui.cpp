@@ -1820,7 +1820,7 @@ int __cdecl UI_GetLoadingAct()
 }
 
 // 0x004547B0
-void __fastcall UI_FreeLoadingScreen()
+void __fastcall UICloseLoadScreen()
 {
     if (gpLoadingScreen)
     {

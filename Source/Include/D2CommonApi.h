@@ -323,14 +323,14 @@ int __stdcall ITEMS_GetSpellIcon(D2UnitStrc* hItem); // 0x0062BB20
 D2MagicAffixDataTbl* __stdcall DATATBLS_GetMagicAffixDataTables(); // 0x00633ED0
 int __stdcall ITEMMODS_CanItemHaveMagicAffix(D2UnitStrc* pItem, const D2MagicAffixTxt* pMagicAffixTxtRecord); // 0x0065E620
 int __stdcall DATATBLS_GetMissileVelocityFromMissilesTxt(int nMissileId, int nLevel); // 0x00663270
-void __stdcall DATATBLS_LoadAllTxts(void* hArchive, int bLoadFiles, int extra); // 0x00619300
+void __stdcall DataTablesInitAll(void* hArchive, int bLoadFiles, int extra); // 0x00619300
 void __stdcall DATATBLS_UnloadAllBins(); // 0x00619140
 void __cdecl PROFCORE_WriteProfileCounters(); // 0x006116B0
 D2UnitStrc* __stdcall INVENTORY_GetCompositItem(D2InventoryStrc* pInventory, int nComponent); // 0x0063C050
 void __stdcall D2Common_10885_COMPOSIT_unk(D2UnitStrc* hUnit, char* szPath, int* pWeaponClassCode, int bAddPathPrefix, int determine, D2InventoryStrc* pInventory, int nAnimMode); // 0x0064FA00
 unsigned char __stdcall UNITS_GetDirection(D2UnitStrc* pUnit); // 0x00620100
 int __stdcall STATES_CheckStateMaskGreenOnUnit(D2UnitStrc* pUnit); // 0x0063A790
-void __stdcall DUNGEON_AnimateTiles(D2ActiveRoomStrc* pRoom); // 0x0061AEF0
+void __stdcall DungeonAnimateTiles(D2ActiveRoomStrc* pRoom); // 0x0061AEF0
 int __stdcall ENVIRONMENT_UpdatePeriodOfDay(D2DrlgActStrc* pAct, D2ActiveRoomStrc* pRoom); // 0x0061BFC0
 D2DrlgStrc* __stdcall DUNGEON_GetDrlgFromAct(D2DrlgActStrc* pAct); // 0x0061AA90
 void __stdcall DRLGACTIVATE_Update(D2DrlgStrc* pDrlg); // 0x0061B920

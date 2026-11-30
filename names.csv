@@ -2416,7 +2416,7 @@ address,name,source,alias
 0x00454740,GAME_LoadLoadingPalette,inferred,
 0x00454790,UI_SetLoadingAct,inferred,
 0x004547A0,UI_GetLoadingAct,inferred,
-0x004547B0,UI_FreeLoadingScreen,inferred,
+0x004547B0,UICloseLoadScreen,blizzard,UI_FreeLoadingScreen
 0x00454840,UI_IsLoadingScreenActive,inferred,
 0x00454850,UI_TickElapsed,inferred,
 0x00454880,UI_GetHoverRect,inferred,
@@ -2489,7 +2489,7 @@ address,name,source,alias
 0x00458D40,AUTOMAP_InitAutomapLayer,inferred,
 0x00458DC0,AUTOMAP_RevealRoomObjects,inferred,
 0x00458F40,AUTOMAP_RevealRoomTiles,inferred,
-0x00459020,AUTOMAP_UpdateAutomapReveal,inferred,
+0x00459020,AutoMapUpdate,blizzard,AUTOMAP_UpdateAutomapReveal
 0x00459140,AUTOMAP_SkipAutomapReveal,inferred,
 0x00459150,AUTOMAP_RevealRoomCallback,inferred,
 0x004591A0,AUTOMAP_AddTownCelsCallback,inferred,
@@ -2718,7 +2718,7 @@ address,name,source,alias
 0x0045EF60,SCMD_HandleEndState,inferred,
 0x0045EFA0,SCMD_HandleAddUnitStates,inferred,
 0x0045F120,SCMD_HandleUnitLife,inferred,
-0x0045F190,SCMD_HandleAssignMonster,inferred,
+0x0045F190,sSCmd_NewMonsterEx,blizzard,SCMD_HandleAssignMonster
 0x0045F5F0,SCMD_HandleWardenRequest,inferred,
 0x0045F610,SCMD_GrowPacketBuffer,inferred,
 0x0045F730,SCMD_QueuePacket,inferred,
@@ -12036,7 +12036,7 @@ address,name,source,alias
 0x00618D90,DATATBLS_LoadPetTypeTxt,d2moo,
 0x00619100,DATATBLS_UnloadPetTypeTxt,inferred,
 0x00619140,DATATBLS_UnloadAllBins,d2moo,
-0x00619300,DATATBLS_LoadAllTxts,d2moo,
+0x00619300,DataTablesInitAll,blizzard,DATATBLS_LoadAllTxts
 0x006194A0,DUNGEON_AllocAct,d2moo,
 0x00619550,DUNGEON_GetMemPoolFromAct,d2moo,
 0x00619560,DUNGEON_ToggleRoomTilesEnableFlag,d2moo,
@@ -12127,7 +12127,7 @@ address,name,source,alias
 0x0061AE80,DUNGEON_GetTownLevelIdFromAct,d2moo,
 0x0061AEB0,DUNGEON_GetHoradricStaffTombLevelId,d2moo,
 0x0061AED0,DUNGEON_ToggleHasPortalFlag,d2moo,
-0x0061AEF0,DUNGEON_AnimateTiles,d2moo,
+0x0061AEF0,DungeonAnimateTiles,blizzard,DUNGEON_AnimateTiles
 0x0061AF10,DUNGEON_InitRoomTileAnimation,d2moo,
 0x0061AF60,DUNGEON_SetActCallbackFunc,d2moo,
 0x0061AFA0,DUNGEON_SaveKilledUnitGUID,d2moo,
