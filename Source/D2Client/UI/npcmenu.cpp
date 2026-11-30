@@ -179,7 +179,7 @@ const Unicode* __fastcall TEXT_GetTextString(unsigned short nStringId); // 0x004
 D2ClientDialogStrc* __fastcall DIALOG_CreateDialog(int nArg1, int nArg2, int (__cdecl* pfnArg8)(),
     int (__cdecl* pfnArgC)(), int nArg10, int nArg14, int nArg18, int nArg1C, int nArg20, int nArg24, int nArg28); // 0x004B7EB0
 
-void __fastcall ROSTER_SetCtrlState(void* pPanel, int nValue); // 0x004B8370
+void __fastcall ROSTER_SetCtrlState(D2ClientDialogStrc* pCtrl, int nState); // 0x004B8370
 
 // build: symbol ?DIALOG_AddTextLine@* 0x004B85F0
 void __fastcall DIALOG_AddTextLine(void* pPanel, const Unicode* pText, int nArg3, int nArg4, int nArg5, int nArg6,
@@ -342,7 +342,7 @@ unsigned short __fastcall NPCMENU_GetFreeStringId(unsigned short wStringId); // 
 
 int __fastcall NPCMENU_NpcMessageCallback(void* pContext, int nArg, int nValue); // 0x004B18C0
 
-void __fastcall ROSTER_SetCtrlState(void* pPanel, int nValue); // 0x004B8370
+void __fastcall ROSTER_SetCtrlState(D2ClientDialogStrc* pCtrl, int nState); // 0x004B8370
 
 #include "D2GSPacketSrv91.h"
 

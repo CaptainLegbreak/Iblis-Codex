@@ -202,7 +202,7 @@ extern D2CltMissileModeStrc gaCltMissileModes[]; // 0x0072A350
 
 
 
-void __stdcall D2Common_10226(D2UnitStrc* pUnit, int nValue); // 0x00650840
+int __stdcall D2Common_10226(D2UnitStrc* pUnit, int nBaseVelocity); // 0x00650840
 
 D2UnitStrc* __stdcall DRLG_FindUnitAtPoint(D2ActiveRoomStrc* pRoom, int nX, int nY, D2UnitFindCallback pCallback, void* pArg, int nSize); // 0x00641CB0
 
