@@ -64,13 +64,20 @@ void __fastcall DRLGROOM_InitNearRooms(D2PoolSystemStrc* pMemPool, D2DrlgRoomStr
 
 #define ROOMFLAG_1 0x00000001
 
-static inline void __stdcall DRLGACTIVATE_ApplyArreatSummitLightColor(D2DrlgEnvironmentStrc* pRecord, int nId)
+// 0x0061BB50
+static inline void ENVIRONMENT_ApplyTimeRate(D2DrlgEnvironmentStrc* pEnvironment)
 {
-    if (nId == 0x78)
+    pEnvironment->nTimeRate = gnTimeRates[pEnvironment->nTimeRateIndex];
+}
+
+// 0x0061BB60
+static inline void __stdcall ENVIRONMENT_ApplyArreatSummitLightColor(D2DrlgEnvironmentStrc* pEnvironment, int nLevelId)
+{
+    if (nLevelId == 0x78)
     {
-        pRecord->nRed = 0xF5;
-        pRecord->nGreen = 0xF0;
-        pRecord->nBlue = 0xFF;
+        pEnvironment->nRed = 0xF5;
+        pEnvironment->nGreen = 0xF0;
+        pEnvironment->nBlue = 0xFF;
     }
 }
 
@@ -202,7 +209,7 @@ D2DrlgEnvironmentStrc* __fastcall ENVIRONMENT_AllocDrlgEnvironment(D2PoolSystemS
     D2DrlgEnvironmentStrc* pEnvironment = (D2DrlgEnvironmentStrc*)FOG_AllocPool(pMemPool, sizeof(D2DrlgEnvironmentStrc), ".\\ENVIRONMENT\\Env.cpp", 298, 0);
     memset(pEnvironment, 0, sizeof(D2DrlgEnvironmentStrc));
     pEnvironment->nCycleIndex = ENVCYCLE_NOON;
-    pEnvironment->nTimeRate = gnTimeRates[pEnvironment->nTimeRateIndex];
+    ENVIRONMENT_ApplyTimeRate(pEnvironment);
     const D2EnvironmentCycleStrc* pEnvironmentCycle = !pEnvironment->bEclipse ? &gNormalEnvironmentCycle[pEnvironment->nCycleIndex] : &gEclipseEnvironmentCycle[pEnvironment->nCycleIndex];
     pEnvironment->nPeriodOfDay = pEnvironmentCycle->nPeriodOfDay;
     pEnvironment->nTicks = pEnvironment->nTimeRate * pEnvironmentCycle->nTicksBegin;
@@ -293,7 +300,7 @@ int __stdcall ENVIRONMENT_UpdatePeriodOfDay(D2DrlgActStrc* pAct, D2ActiveRoomStr
     ENVIRONMENT_UpdateTicks(pEnvironment, nActNo);
     ENVIRONMENT_UpdateLightIntensity(pEnvironment, nLevelId, nActNo);
     ENVIRONMENT_UpdateLightColor(nActNo, pEnvironment);
-    DRLGACTIVATE_ApplyArreatSummitLightColor(pEnvironment, nLevelId);
+    ENVIRONMENT_ApplyArreatSummitLightColor(pEnvironment, nLevelId);
     return nPreviousPeriodOfDay != pEnvironment->nPeriodOfDay;
 }
 
@@ -416,7 +423,7 @@ void __stdcall ENVIRONMENT_NextEnvCycle(D2DrlgActStrc* pAct, D2ActiveRoomStrc* p
     const int nActNo = DRLG_GetActNoFromLevelId(nLevelId);
     ENVIRONMENT_UpdateLightIntensity(pEnvironment, nLevelId, nActNo);
     ENVIRONMENT_UpdateLightColor(nActNo, pEnvironment);
-    DRLGACTIVATE_ApplyArreatSummitLightColor(pEnvironment, nLevelId);
+    ENVIRONMENT_ApplyArreatSummitLightColor(pEnvironment, nLevelId);
 }
 
 // 0x0061C220
@@ -457,7 +464,7 @@ inline void __stdcall ENVIRONMENT_InitializeEnvironment(D2DrlgActStrc* pAct, D2A
         ENVIRONMENT_UpdateLightColor(nAct, pEnvironment);
     }
 
-    DRLGACTIVATE_ApplyArreatSummitLightColor(pEnvironment, nLevelId);
+    ENVIRONMENT_ApplyArreatSummitLightColor(pEnvironment, nLevelId);
 }
 
 // 0x0061C330
@@ -515,7 +522,7 @@ void __stdcall ENVIRONMENT_SetNextTimeRate(D2DrlgActStrc* pAct, D2ActiveRoomStrc
     const int nActNo = DRLG_GetActNoFromLevelId(nLevelId);
     ENVIRONMENT_UpdateLightIntensity(pEnvironment, nLevelId, nActNo);
     ENVIRONMENT_UpdateLightColor(nActNo, pEnvironment);
-    DRLGACTIVATE_ApplyArreatSummitLightColor(pEnvironment, nLevelId);
+    ENVIRONMENT_ApplyArreatSummitLightColor(pEnvironment, nLevelId);
 }
 
 // 0x0061C450

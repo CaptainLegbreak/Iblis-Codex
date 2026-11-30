@@ -454,11 +454,17 @@ int __fastcall UNITSND_GetModeSound(D2UnitStrc* pUnit, int nMode)
     return nSound;
 }
 
+// 0x004CA870
+static inline D2TimedHintNodeStrc** UNITSND_GetUnitHintList(D2UnitStrc* pUnit)
+{
+    D2_ASSERT(pUnit, 0xC2C);
+    return (D2TimedHintNodeStrc**)&pUnit->pUnitSfxData;
+}
+
 // 0x004CA8A0
 void __fastcall UNITSND_AddUnitSfx(D2UnitStrc* pUnit, D2TimedHintEntryStrc* pEntry)
 {
-    D2_ASSERT(pUnit, 0xC2C);
-    D2SOUNDUTIL_ListAddHead((D2TimedHintNodeStrc**)&pUnit->pUnitSfxData, pEntry);
+    D2SOUNDUTIL_ListAddHead(UNITSND_GetUnitHintList(pUnit), pEntry);
 }
 
 void __fastcall D2SOUNDUTIL_ListRemove(D2TimedHintNodeStrc** ppList, D2TimedHintEntryStrc* pEntry); // 0x00516980
@@ -466,15 +472,13 @@ void __fastcall D2SOUNDUTIL_ListRemove(D2TimedHintNodeStrc** ppList, D2TimedHint
 // 0x004CA8D0
 void __fastcall UNITSND_RemoveUnitHint(D2UnitStrc* pUnit, D2TimedHintEntryStrc* pEntry)
 {
-    D2_ASSERT(pUnit, 0xC2C);
-    D2SOUNDUTIL_ListRemove((D2TimedHintNodeStrc**)&pUnit->pUnitSfxData, pEntry);
+    D2SOUNDUTIL_ListRemove(UNITSND_GetUnitHintList(pUnit), pEntry);
 }
 
 // 0x004CA9C0
 void __fastcall UNITSND_ReleaseUnitHints(D2UnitStrc* pUnit, int bForce)
 {
-    D2_ASSERT(pUnit, 0xC2C);
-    D2TimedHintNodeStrc* pNode = (D2TimedHintNodeStrc*)pUnit->pUnitSfxData;
+    D2TimedHintNodeStrc* pNode = *UNITSND_GetUnitHintList(pUnit);
     while (pNode)
     {
         D2TimedHintNodeStrc* pNext = pNode->pNext;
@@ -486,8 +490,7 @@ void __fastcall UNITSND_ReleaseUnitHints(D2UnitStrc* pUnit, int bForce)
 // 0x004CAA10
 void __fastcall UNITSND_PurgeUnitHints(D2UnitStrc* pUnit)
 {
-    D2_ASSERT(pUnit, 0xC2C);
-    D2TimedHintNodeStrc* pNode = (D2TimedHintNodeStrc*)pUnit->pUnitSfxData;
+    D2TimedHintNodeStrc* pNode = *UNITSND_GetUnitHintList(pUnit);
     while (pNode)
     {
         D2TimedHintEntryStrc* pEntry = pNode->pEntry;
@@ -498,40 +501,32 @@ void __fastcall UNITSND_PurgeUnitHints(D2UnitStrc* pUnit)
     }
 }
 
+// 0x004CAA70
+static inline int UNITSND_GetUnitSfxFlag(D2UnitStrc* pUnit)
+{
+    D2_ASSERT(pUnit, 0xC8F);
+    return pUnit->bUnitSfx;
+}
+
 // 0x004CAAA0
-static void __stdcall UNITSND_SetUnitSfx(D2UnitStrc* pUnit, unsigned char bUnitSfx)
+static inline void __stdcall UNITSND_SetUnitSfx(D2UnitStrc* pUnit, unsigned char bUnitSfx)
 {
     D2_ASSERT(pUnit, 0xC9A);
     pUnit->bUnitSfx = bUnitSfx;
 }
 
-void __fastcall sub_K06_Emitsfx70(D2UnitStrc* pUnit, unsigned char bUnitSfx)
-{
-    UNITSND_SetUnitSfx(pUnit, bUnitSfx);
-}
-
 // 0x004CAAD0
-static inline int UNITSND_GetSfxMode(D2UnitStrc* unit)
+static inline int UNITSND_GetSfxMode(D2UnitStrc* pUnit)
 {
-    if (!unit) {
-        FOG_DisplayHalt(&gszEmptyAssertText, FOG_GetReturnAddress(), 0xCA5);
-        exit(-1);
-    }
-    return unit->dwSfxMode;
+    D2_ASSERT(pUnit, 0xCA5);
+    return pUnit->dwSfxMode;
 }
-
-int __stdcall emit_getter_004CAAD0(D2UnitStrc* unit) { return UNITSND_GetSfxMode(unit); }
 
 // 0x004CAB00
-static void __stdcall UNITSND_SetSfxMode(D2UnitStrc* pUnit, int nSfxMode)
+static inline void __stdcall UNITSND_SetSfxMode(D2UnitStrc* pUnit, int nSfxMode)
 {
     D2_ASSERT(pUnit, 0xCB0);
     pUnit->dwSfxMode = nSfxMode;
-}
-
-void __fastcall sub_K06_Emitsfx74(D2UnitStrc* pUnit, int nSfxMode)
-{
-    UNITSND_SetSfxMode(pUnit, nSfxMode);
 }
 
 // 0x004CAB30
@@ -560,6 +555,13 @@ static void __stdcall UNITSND_WriteAsyncSoundTick(D2UnitStrc* pUnit, unsigned in
 {
     D2_ASSERT(pUnit, 0xCDC);
     pUnit->dwSfxAsyncTicks = nTicks;
+}
+
+// 0x004CAC00
+static inline int UNITSND_GetSfxStepTicks(D2UnitStrc* pUnit)
+{
+    D2_ASSERT(pUnit, 0xCE7);
+    return pUnit->dwSfxStepTicks;
 }
 
 // 0x004CAC30
@@ -593,16 +595,18 @@ inline int CLIENTS_GetUnitYInline(D2UnitStrc* pUnit)
     return pUnit->pDynamicPath ? PATH_GetYPosition(pUnit->pDynamicPath) : 0;
 }
 
+// 0x004CAC70
+static inline int UNITSND_HasActiveSound(D2UnitStrc* pUnit)
+{
+    D2_ASSERT(pUnit, 0xCFD);
+    return pUnit->bHasActiveSound;
+}
+
 // 0x004CACA0
-static void __stdcall UNITSND_SetHasActiveSound(D2UnitStrc* pUnit, int bHasActiveSound)
+static inline void __stdcall UNITSND_SetHasActiveSound(D2UnitStrc* pUnit, int bHasActiveSound)
 {
     D2_ASSERT(pUnit, 0xD08);
     pUnit->bHasActiveSound = bHasActiveSound;
-}
-
-void __fastcall sub_K06_Emitsfx88(D2UnitStrc* pUnit, int bHasActiveSound)
-{
-    UNITSND_SetHasActiveSound(pUnit, bHasActiveSound);
 }
 
 // 0x004CACE0
@@ -785,7 +789,7 @@ void __fastcall UNITSND_UpdateFootsteps(D2UnitStrc* pUnit)
 
     const unsigned int nTick = GAME_GetTickCounter2();
     const unsigned int nPeriod = nFrameCount / (nSteps * nSpeed);
-    const unsigned int nElapsed = nTick - pUnit->dwSfxStepTicks;
+    const unsigned int nElapsed = nTick - UNITSND_GetSfxStepTicks(pUnit);
     if (nSteps > 1 && nElapsed < nPeriod * 2 / 3)
         return;
 
@@ -843,13 +847,6 @@ static inline unsigned int UNITSND_GetTauntSound(D2UnitStrc* pUnit)
     return pMonSoundsTxtRecord->dwTaunt;
 }
 
-unsigned int __fastcall sub_M110_Emit_004CB170(D2UnitStrc* pUnit, int bTaunt)
-{
-    if (bTaunt)
-        return UNITSND_GetTauntSound(pUnit);
-    return UNITSND_GetNeutralSound(pUnit) + 1;
-}
-
 // 0x004CB190
 void __fastcall UNITSND_ReleaseSkillSfx(D2UnitStrc* pUnit)
 {
@@ -860,8 +857,7 @@ void __fastcall UNITSND_ReleaseSkillSfx(D2UnitStrc* pUnit)
     if (!pMonSoundsTxtRecord)
         return;
 
-    D2_ASSERT(pUnit, 0xC2C);
-    D2UnitSfxNodeStrc* pNode = (D2UnitSfxNodeStrc*)pUnit->pUnitSfxData;
+    D2UnitSfxNodeStrc* pNode = (D2UnitSfxNodeStrc*)*UNITSND_GetUnitHintList(pUnit);
     while (pNode)
     {
         void* pEntry = pNode->pUnitSfx;
@@ -877,14 +873,12 @@ void __fastcall UNITSND_ReleaseSkillSfx(D2UnitStrc* pUnit)
 // 0x004CB220
 void __stdcall UNITSND_ReleaseNeutralSfx(D2UnitStrc* pUnit, int bArm)
 {
-    D2_ASSERT(pUnit, 0xC2C);
-    D2UnitSfxNodeStrc* pNode = (D2UnitSfxNodeStrc*)pUnit->pUnitSfxData;
+    D2UnitSfxNodeStrc* pNode = (D2UnitSfxNodeStrc*)*UNITSND_GetUnitHintList(pUnit);
     while (pNode)
     {
         D2UnitSfxNodeStrc* pNext = pNode->pNext;
         void* pEntry = pNode->pUnitSfx;
-        D2MonSoundsTxt* pMonSoundsTxtRecord = UNITSND_GetMonSoundsRecord(pUnit);
-        const int nNeutral = !pMonSoundsTxtRecord ? 0 : pMonSoundsTxtRecord->dwNeutral;
+        const int nNeutral = UNITSND_GetNeutralSound(pUnit);
         if (SOUNDHDR_GetGroupStart(SOUNDINST_GetSoundIdByHandle((int)pEntry)) == nNeutral)
         {
             if (bArm && !SOUNDINST_HasActiveHint(pEntry))
@@ -988,8 +982,7 @@ void __fastcall UNITSND_PlayEventSound(int nUnitId, unsigned char nUnitType, uns
     case 16:
         if (UNITSND_GetUnitSndType(pUnit) == 1)
         {
-            D2MonSoundsTxt* pMonSoundsTxtRecord = UNITSND_GetMonSoundsRecord(pUnit);
-            SOUNDINST_PlaySound(!pMonSoundsTxtRecord ? 0 : pMonSoundsTxtRecord->dwTaunt, pUnit, 0, 0, 0);
+            SOUNDINST_PlaySound(UNITSND_GetTauntSound(pUnit), pUnit, 0, 0, 0);
         }
         return;
     case 17:
@@ -1034,11 +1027,6 @@ static inline int UNITSND_HasSlotValue(int* pSlots, int nValue)
         }
     }
     return 0;
-}
-
-int __fastcall sub_M119_Emit_004CC250(int* pSlots, int nValue)
-{
-    return UNITSND_HasSlotValue(pSlots, nValue + 1);
 }
 
 // 0x004CC5B0
@@ -1139,8 +1127,7 @@ void __stdcall UNITSND_ReleaseMonsterSfx(D2UnitStrc* pUnit)
     if (!pMonSoundsTxtRecord)
         return;
 
-    D2_ASSERT(pUnit, 0xC2C);
-    D2UnitSfxNodeStrc* pNode = (D2UnitSfxNodeStrc*)pUnit->pUnitSfxData;
+    D2UnitSfxNodeStrc* pNode = (D2UnitSfxNodeStrc*)*UNITSND_GetUnitHintList(pUnit);
     while (pNode)
     {
         void* pEntry = pNode->pUnitSfx;
@@ -1208,8 +1195,7 @@ void __fastcall UNITSND_UpdateModeSound(D2UnitStrc* pUnit)
             UNITSND_WriteAsyncSoundTick(pUnit, GAME_GetTickCounter2());
         }
 
-        D2_ASSERT(pUnit, 0xC8F);
-        if (pUnit->bUnitSfx && nMode == pUnit->dwSfxMode)
+        if (UNITSND_GetUnitSfxFlag(pUnit) && nMode == UNITSND_GetSfxMode(pUnit))
             return;
 
         const int nSound = UNITSND_GetObjectModeSound(pUnit, nMode);
@@ -1227,15 +1213,15 @@ void __fastcall UNITSND_UpdateModeSound(D2UnitStrc* pUnit)
         if (UNITSND_GetUnitSndClassId(pUnit) == 0x3B)
             bForce = 1;
 
-        if (pUnit->bUnitSfx || bForce)
+        if (UNITSND_GetUnitSfxFlag(pUnit) || bForce)
         {
-            const int nStopSound = UNITSND_GetObjectStopSound(pUnit, nMode, pUnit->dwSfxMode);
+            const int nStopSound = UNITSND_GetObjectStopSound(pUnit, nMode, UNITSND_GetSfxMode(pUnit));
             if (nStopSound)
                 SOUNDINST_PlaySound(nStopSound, pUnit, 0, 0, 0);
         }
 
-        pUnit->dwSfxMode = nMode;
-        pUnit->bUnitSfx = 1;
+        UNITSND_SetSfxMode(pUnit, nMode);
+        UNITSND_SetUnitSfx(pUnit, 1);
         return;
     }
 
@@ -1262,8 +1248,7 @@ void __fastcall UNITSND_UpdateModeSound(D2UnitStrc* pUnit)
     if (!pMonSoundsTxtRecord)
         return;
 
-    D2MonSoundsTxt* pNeutralRecord = UNITSND_GetMonSoundsRecord(pUnit);
-    const int nNeutral = !pNeutralRecord ? 0 : pNeutralRecord->dwNeutral;
+    const int nNeutral = UNITSND_GetNeutralSound(pUnit);
     const unsigned int nTick = GAME_GetTickCounter2();
     const unsigned int nNeuTime = pMonSoundsTxtRecord->dwNeuTime;
     if (!nNeutral)
@@ -1674,8 +1659,7 @@ void __fastcall UNITSND_PlayPlayerSpeech(D2UnitStrc* pUnit, unsigned short nStri
 void __fastcall UNITSND_AddUnitSoundRefs(D2UnitStrc* pUnit, int nDelta)
 {
     const int nType = UNITSND_GetUnitSndType(pUnit);
-    D2_ASSERT(pUnit, 0xCFD);
-    if (pUnit->bHasActiveSound)
+    if (UNITSND_HasActiveSound(pUnit))
     {
         if (nDelta > 0)
             return;
@@ -1685,7 +1669,7 @@ void __fastcall UNITSND_AddUnitSoundRefs(D2UnitStrc* pUnit, int nDelta)
         return;
     }
 
-    pUnit->bHasActiveSound = nDelta > 0;
+    UNITSND_SetHasActiveSound(pUnit, nDelta > 0);
     if (nType == 1)
     {
         D2MonSoundsTxt* pMonSoundsTxtRecord = UNITSND_GetMonSoundsRecord(pUnit);
@@ -1823,42 +1807,6 @@ done:
     gnSfxTick = GAME_GetTickCounter2();
 }
 
-// 0x004CA870
-static inline D2TimedHintNodeStrc** UNITSND_GetUnitHintList(D2UnitStrc* pUnit)
-{
-    D2_ASSERT(pUnit, 0xC2C);
-    return (D2TimedHintNodeStrc**)&pUnit->pUnitSfxData;
-}
-
-D2TimedHintNodeStrc** __stdcall sub_M121_Emit_004CA870(D2UnitStrc* pUnit) { return UNITSND_GetUnitHintList(pUnit); }
-
-// 0x004CAA70
-static inline int UNITSND_GetUnitSfxFlag(D2UnitStrc* pUnit)
-{
-    D2_ASSERT(pUnit, 0xC8F);
-    return pUnit->bUnitSfx;
-}
-
-int __stdcall sub_M121_Emit_004CAA70(D2UnitStrc* pUnit) { return UNITSND_GetUnitSfxFlag(pUnit); }
-
-// 0x004CAC00
-static inline int UNITSND_GetSfxStepTicks(D2UnitStrc* pUnit)
-{
-    D2_ASSERT(pUnit, 0xCE7);
-    return pUnit->dwSfxStepTicks;
-}
-
-int __stdcall sub_M121_Emit_004CAC00(D2UnitStrc* pUnit) { return UNITSND_GetSfxStepTicks(pUnit); }
-
-// 0x004CAC70
-static inline int UNITSND_HasActiveSound(D2UnitStrc* pUnit)
-{
-    D2_ASSERT(pUnit, 0xCFD);
-    return pUnit->bHasActiveSound;
-}
-
-int __stdcall sub_M121_Emit_004CAC70(D2UnitStrc* pUnit) { return UNITSND_HasActiveSound(pUnit); }
-
 // 0x004CA900
 void* __fastcall UNITSND_FindUnitSfxInRange(D2UnitStrc* pUnit, int nId)
 {
@@ -1927,18 +1875,9 @@ void __cdecl UNITSND_CheckLevelSpeech()
             return;
         }
 
-        for (int j = 0; j < 10; ++j)
+        if (UNITSND_HasSlotValue(pEntry->nLevels, nLevelId))
         {
-            int nLevel = pEntry->nLevels[j];
-            if (!nLevel)
-            {
-                break;
-            }
-
-            if (nLevel == nLevelId)
-            {
-                goto found;
-            }
+            goto found;
         }
     }
 

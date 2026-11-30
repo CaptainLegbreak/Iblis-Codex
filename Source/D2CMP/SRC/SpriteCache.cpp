@@ -1058,19 +1058,8 @@ D2SpriteCacheNodeStrc* __fastcall D2CMPSpriteCacheEvict(D2SpriteCacheStrc* pCach
         FOG_FreePool(pCache->pMemPool, pNode->pData, gszSpriteCacheSourceFile, 0x9E8, 0);
         pNode->pData = 0;
     }
-    if (!pCache->pFreeTail)
-    {
-        pCache->nCount -= 1;
-        pCache->pFreeHead = pNode;
-        pCache->pFreeTail = pNode;
-    }
-    else
-    {
-        pCache->pFreeTail->pNext = pNode;
-        pNode->pPrev = pCache->pFreeTail;
-        pCache->nCount -= 1;
-        pCache->pFreeTail = pNode;
-    }
+    D2CMPSpriteCachePushFree(pCache, pNode);
+    pCache->nCount -= 1;
     return pNode;
 }
 
@@ -1098,12 +1087,6 @@ void __fastcall D2CMPSpriteCacheTouch(D2SpriteCacheStrc* pCache, D2SpriteCacheNo
     pCache->pTailA = pNode;
     pNode->dwTick = GetTickCount();
     LeaveCriticalSection(&pCache->tLock);
-}
-
-D2SpriteCacheNodeStrc* __fastcall sub_M110_Emit_005FF0D0(D2SpriteCacheStrc* pCache, D2SpriteCacheNodeStrc* pNode)
-{
-    D2CMPSpriteCachePushFree(pCache, pNode);
-    return D2CMPSpriteCachePopFree(pCache);
 }
 
 // 0x005FFD40

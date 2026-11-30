@@ -2415,13 +2415,14 @@ void __cdecl StartCdThread()
     }
 }
 
+static inline void RemoveFileRef(FILEREC* pFile); // 0x00419760
+static inline void RemoveStreamRef(AUDIOSTREAM* stream); // 0x00419BD0
+
 // build: symbol ??1?$TSLinkedNode@UAUDIOSTREAM@@@@QAE@XZ 0x00418BE0
 // 0x004199A0
 AUDIOSTREAM::~AUDIOSTREAM()
 {
-    FILEREC* pFileRec = pFile;
-    if (pFileRec && --pFileRec->nRefCount == 0)
-        delete pFileRec;
+    RemoveFileRef(pFile);
     if (pBuffer && bBufferOwned)
         pBuffer->Release();
 }
@@ -2430,12 +2431,8 @@ AUDIOSTREAM::~AUDIOSTREAM()
 // 0x0041A020
 REQUEST::~REQUEST()
 {
-    FILEREC* pFileRec = pFile;
-    if (pFileRec && --pFileRec->nRefCount == 0)
-        delete pFileRec;
-    AUDIOSTREAM* pAudio = stream;
-    if (pAudio && --pAudio->nRefCount == 0)
-        delete pAudio;
+    RemoveFileRef(pFile);
+    RemoveStreamRef(stream);
 }
 
 // build: symbol ??_GAUDIOSTREAM@@QAEPAXI@Z 0x00419A50
@@ -2859,8 +2856,7 @@ int __cdecl SFileDdaDestroy()
         {
             AUDIOSTREAM* pNext = pStream->m_link.Next();
             gDdaList_00708384.UnlinkNode(pStream);
-            if (!--pStream->nRefCount)
-                delete pStream;
+            RemoveStreamRef(pStream);
             pStream = pNext;
         } while (pStream);
     }
@@ -3068,8 +3064,7 @@ int __stdcall SFileDdaEnd(void* hFile)
                     gpCurrentRequest_0077902C->pBuffer = 0;
                 CancelRequest(0, pStream->pBuffer);
                 pStream->m_link.Unlink();
-                if (!--pStream->nRefCount)
-                    delete pStream;
+                RemoveStreamRef(pStream);
             }
             pStream = pNext;
         } while (pStream);
@@ -3917,15 +3912,10 @@ int __stdcall SFileReadFileEx(void* hFile, void* pBuffer, int nToRead, int* pnRe
 static REQUEST* __stdcall IssueRequest(unsigned int nPosition, void* pDest, unsigned int nDestSize, D2DSoundBufferStrc* pBuffer, unsigned int nBufferOffset, AUDIOSTREAM* pStream, unsigned int nBytes, unsigned int nDelay, int nArg9, int nUser, int nArg11, int bSignal, void* pCallback, FILEREC* pFile);
 
 // 0x00419760
-static void RemoveFileRef(FILEREC* pFile)
+static inline void RemoveFileRef(FILEREC* pFile)
 {
     if (pFile && !--pFile->nRefCount)
         delete pFile;
-}
-
-void __fastcall sub_M126_Emit_00419760(int a, FILEREC* pFile, int nUnused)
-{
-    RemoveFileRef(pFile);
 }
 
 // 0x00419A80
@@ -3972,8 +3962,7 @@ int __stdcall SFileCloseFile(void* hFile)
         return 0;
     }
     gFileList_0070836C.UnlinkNode(pRec);
-    if (pRec && !--pRec->nRefCount)
-        delete pRec;
+    RemoveFileRef(pRec);
     gBasePathLock_00779068.Leave();
     return 1;
 }
@@ -3984,8 +3973,6 @@ static inline void RemoveStreamRef(AUDIOSTREAM* stream)
     if (stream && --stream->nRefCount == 0)
         delete stream;
 }
-
-void __stdcall emit_release_00419BD0(AUDIOSTREAM* stream) { RemoveStreamRef(stream); }
 
 // 0x0041BA60
 int __stdcall SFileOpenArchive(const char* szMpqName, int nPriority, unsigned int dwFlags, void** phMpq)

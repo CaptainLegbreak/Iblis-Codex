@@ -89,7 +89,7 @@ static void sub_00668510_MakeCode(const char* szText, char* szCode)
 }
 
 // 0x00668560
-static char* DATATBLS_StripQuotes(char* szText)
+static inline char* DATATBLS_StripQuotes(char* szText)
 {
     if (*szText == '"')
         ++szText;
@@ -111,13 +111,6 @@ static char* DATATBLS_GetNextStringToken(char** ppString, char chSeparator)
         ++*ppString;
     }
     return szToken;
-}
-
-char* __stdcall sub_M116_Emit_006543C0(char* szText, char** ppOut)
-{
-    ppOut[0] = DATATBLS_StripQuotes(DATATBLS_GetNextStringToken(&szText, ','));
-    ppOut[1] = DATATBLS_GetNextStringToken(&szText, ',');
-    return szText;
 }
 
 // 0x00668590
@@ -306,20 +299,7 @@ static int __stdcall DATATBLS_CubeMainInputParser(D2CubeInputItem* pCubeInput, c
     int nBaseItemId;
     int nLinkId;
 
-    if (*szInput == '"')
-    {
-        ++szInput;
-    }
-
-    szTemp = szInput;
-    while (*szTemp)
-    {
-        if (*szTemp == '"')
-        {
-            *szTemp = 0;
-        }
-        ++szTemp;
-    }
+    szInput = DATATBLS_StripQuotes(szInput);
 
     if (!*szInput)
     {

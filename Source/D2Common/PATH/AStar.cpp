@@ -99,17 +99,11 @@ static __forceinline void PATH_AStar_AddChildToNode(D2PathFoWallNodeStrc* pNode,
 }
 
 // 0x0067AEA0
-static void PATH_AStar_PushToVisitedCache(D2PathFoWallContextStrc* pContext, D2PathFoWallNodeStrc* pNode)
+static inline void PATH_AStar_PushToVisitedCache(D2PathFoWallContextStrc* pContext, D2PathFoWallNodeStrc* pNode)
 {
     const int nHash = (gaIdaStar_PointCacheHashMaskY[pNode->tPoint.Y & 0x7F] + gaIdaStar_PointCacheHashMaskX[pNode->tPoint.X & 0x7F]) & 0x7F;
     pNode->pNextCachePoint = pContext->aVisitedCache[nHash];
     pContext->aVisitedCache[nHash] = pNode;
-}
-
-// emits the static 0x0067AEA0, which the original inlines at its callers and also keeps (not game code)
-void sub_M_Emit_0067AEA0(D2PathFoWallContextStrc* pContext, D2PathFoWallNodeStrc* pNode)
-{
-    PATH_AStar_PushToVisitedCache(pContext, pNode);
 }
 
 // 0x0067AED0
@@ -177,9 +171,7 @@ static D2PathFoWallNodeStrc* __stdcall PATH_AStar_PopBestScoreForVisit(D2PathFoW
     }
     pPopped->pNextCachePoint = 0;
 
-    const int nHash = (gaIdaStar_PointCacheHashMaskX[pPopped->tPoint.X & 0x7F] + gaIdaStar_PointCacheHashMaskY[pPopped->tPoint.Y & 0x7F]) & 0x7F;
-    pPopped->pNextCachePoint = pContext->aVisitedCache[nHash];
-    pContext->aVisitedCache[nHash] = pPopped;
+    PATH_AStar_PushToVisitedCache(pContext, pPopped);
     return pPopped;
 }
 

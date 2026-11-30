@@ -1053,13 +1053,6 @@ void __stdcall D2Win_UpdateAndDraw()
     CONTROL_FreeDeadList();
 }
 
-static inline int CONTROL_IsMouseInside_004FA860(D2WinControlStrc* pControl)
-{
-    const int nImageY = pControl->nImageY;
-    return gtMousePosition.x >= pControl->nImageX && gtMousePosition.y >= nImageY - pControl->nHeight
-        && gtMousePosition.x < pControl->nImageX + pControl->nWidth && gtMousePosition.y < nImageY;
-}
-
 // 0x004F9A80
 long __stdcall D2Win_MAINWINDOW_WndProc(void* hWnd, unsigned int uMsg, unsigned int wParam, long lParam)
 {
@@ -1511,8 +1504,6 @@ static D2WinControlStrc* __stdcall CONTROL_PickClosestToMouse(D2WinControlStrc* 
     return second;
 }
 
-int __stdcall emit_hit_test_004FA1B0(D2WinControlStrc* pControl, const tagPOINT* pPoint) { return CONTROL_IsPointInside(pControl, pPoint); }
-
 inline int CONTROL_IsInActiveList(void* pControl)
 {
     if (!gpActiveControlList)
@@ -1871,7 +1862,7 @@ void __stdcall D2Win_COMMANDS_MouseButton(SMSGHANDLER_PARAMS* pMsg)
         gbIsMouseButtonPressed = 1;
         while (pControl)
         {
-            if (pControl->pfShouldMouseInputBeHandled ? pControl->pfShouldMouseInputBeHandled(pControl) : CONTROL_IsMouseInside_004FA860(pControl))
+            if (CONTROL_IsPointInside(pControl, &gtMousePosition))
             {
                 pMsg->hWnd = pControl;
                 if (pControl->pfHandleMouseDown)

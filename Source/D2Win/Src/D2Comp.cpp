@@ -529,25 +529,16 @@ static inline D2CofNodeStrc* D2COMP_FindCofNode(unsigned int nClass, unsigned in
     return 0;
 }
 
-// emits the static 0x00503310 (not game code)
-D2CofNodeStrc* __stdcall sub_M118_Emit_00503310(unsigned int nClass, unsigned int nMode, unsigned int dwWeaponClass)
-{
-    return D2COMP_FindCofNode(nClass, nMode, dwWeaponClass);
-}
-
 // 0x00503340
 static D2CofNodeStrc* __stdcall D2COMP_GetCofNode(unsigned int nClass, const char* szPath, unsigned int nMode, unsigned int dwWeaponClass)
 {
-    for (D2CofNodeStrc* pNode = gpCofNodeList; pNode; pNode = pNode->pNext)
+    D2CofNodeStrc* pNode = D2COMP_FindCofNode(nClass, nMode, dwWeaponClass);
+    if (pNode)
     {
-        if (pNode->nMode == nMode && pNode->nClass == nClass && pNode->dwWeaponClass == dwWeaponClass)
-        {
-            ++pNode->nRefCount;
-            return pNode;
-        }
+        return pNode;
     }
 
-    D2CofNodeStrc* pNode = (D2CofNodeStrc*)FOG_Alloc(sizeof(D2CofNodeStrc), ".\\Src\\D2Comp.cpp", 0x437, 0);
+    pNode = (D2CofNodeStrc*)FOG_Alloc(sizeof(D2CofNodeStrc), ".\\Src\\D2Comp.cpp", 0x437, 0);
     memset(pNode, 0, sizeof(D2CofNodeStrc));
     pNode->nMode = nMode;
     pNode->nClass = nClass;
@@ -1032,9 +1023,9 @@ int __stdcall D2COMP_TruncateTextToWidth(Unicode* wszText, int nMaxWidth)
 }
 
 // 0x00503F70
-static inline int sub_00503F70(unsigned int selector)
+static inline int D2COMP_IsMaleClass(unsigned int nClass)
 {
-    switch (selector) {
+    switch (nClass) {
     case 0:
     case 1:
     case 6:
@@ -1043,11 +1034,6 @@ static inline int sub_00503F70(unsigned int selector)
     default:
         return 1;
     }
-}
-
-int __stdcall emit_selector_00503F70(unsigned int selector)
-{
-    return sub_00503F70(selector);
 }
 
 // 0x00503FA0
@@ -1824,25 +1810,12 @@ void __fastcall D2COMP_InitEmblemColorTables()
         gabEmblemColor2[i] = PALETTE_FindPaletteIndex(gaEmblemColorRGB2[i].nRed, gaEmblemColorRGB2[i].nGreen, gaEmblemColorRGB2[i].nBlue);
 }
 
-static inline int sub_00505640_IsFemaleClass(int nClass)
-{
-    switch (nClass)
-    {
-    case 0:
-    case 1:
-    case 6:
-    case 9:
-        return 1;
-    }
-    return 0;
-}
-
 // 0x00505640
 const char* __stdcall D2Win_10160_GetPlayerTitle(int nClass, int nTitle, int bExpansion)
 {
     if (bExpansion)
     {
-        if (!sub_00505640_IsFemaleClass(nClass))
+        if (D2COMP_IsMaleClass(nClass))
         {
             switch (nTitle)
             {
@@ -1869,7 +1842,7 @@ const char* __stdcall D2Win_10160_GetPlayerTitle(int nClass, int nTitle, int bEx
     }
     else
     {
-        if (!sub_00505640_IsFemaleClass(nClass))
+        if (D2COMP_IsMaleClass(nClass))
         {
             switch (nTitle)
             {

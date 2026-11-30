@@ -83,7 +83,7 @@ struct D2TimevalStrc;
 
 union D2QTickStrc;
 
-static int QSERVERNT_PopWrite(D2QClientStrc* pClient); // 0x006C2810
+static __forceinline int QSERVERNT_PopWrite(D2QClientStrc* pClient); // 0x006C2810
 
 
 union D2QTickStrc
@@ -314,7 +314,7 @@ static int sQSNTWriteFromQueue(D2QueueServerStrc* pServer, D2QClientStrc* ptClie
 
 
 // 0x006C2810
-static int QSERVERNT_PopWrite(D2QClientStrc* pClient)
+static __forceinline int QSERVERNT_PopWrite(D2QClientStrc* pClient)
 {
     EnterCriticalSection(&pClient->tLock);
     D2QWriteNodeStrc* pNode = pClient->pWriteQueue;
@@ -325,14 +325,6 @@ static int QSERVERNT_PopWrite(D2QClientStrc* pClient)
     if (pNode)
         FOG_Free(pNode, ".\\Src\\QServer\\QServerNT.cpp", 0x578, 0);
     return 1;
-}
-
-void __fastcall sub_Emit_006C2810(D2QueueServerStrc* pServer, D2QClientStrc* pClient)
-{
-    QSERVERNT_PopWrite(pClient);
-    EnterCriticalSection(&pClient->tLock);
-    LeaveCriticalSection(&pClient->tLock);
-    QSERVER_ReleaseClient(pServer, pClient);
 }
 
 // 0x006C2860
@@ -541,14 +533,7 @@ int __fastcall QSERVERNT_ServiceSlot(D2QueueServerStrc* pServer, int nSlot, unsi
                 }
                 else if (bWrite)
                 {
-                    EnterCriticalSection(&pClient->tLock);
-                    D2QWriteNodeStrc* pNode = pClient->pWriteQueue;
-                    if (pNode)
-                        pClient->pWriteQueue = pNode->pNext;
-                    pClient->tWrite.nFlags &= ~4;
-                    LeaveCriticalSection(&pClient->tLock);
-                    if (pNode)
-                        FOG_Free(pNode, ".\\Src\\QServer\\QServerNT.cpp", 0x578, 0);
+                    QSERVERNT_PopWrite(pClient);
                     EnterCriticalSection(&pClient->tLock);
                     if (!pClient->bClosing)
                         sQSNTWriteFromQueue(pServer, pClient);

@@ -14,10 +14,6 @@ struct D2ActiveRoomStrc;
 
 struct D2DrlgStrc;
 
-struct D2DrlgListEntryStrc;
-
-struct D2DrlgListOwnerStrc;
-
 struct D2DrlgWarpStrc;
 
 struct D2LevelDefBin;
@@ -101,19 +97,6 @@ struct D2DrlgLevelStrc
     D2DrlgRoomStrc* DRLGWARP_GetTileRoom(int nTileIndex, int* pX, int* pY);    // 0x0066AC40
 };
 
-struct D2DrlgListEntryStrc
-{
-    char unk0x00[0x24];
-    D2DrlgListEntryStrc* pNext;
-    int dwFlags;
-};
-
-struct D2DrlgListOwnerStrc
-{
-    char unk0x00[0x10];
-    D2DrlgListEntryStrc* pFirst;
-};
-
 unsigned int __fastcall sub_006C9A38(const char* szString); // 0x006C9A38
 
 
@@ -144,32 +127,6 @@ D2ActiveRoomStrc* __fastcall DRLGWARP_GetLevelEntryRoom(D2DrlgStrc* pDrlg, int n
 void __cdecl DRLGWARP_ShouldNeverBeCalled()
 {
     D2_ASSERT(0, 0x65);
-}
-
-// 0x0066A870
-static inline int DRLGWARP_SumStringBytes(const char* szText)
-{
-    int nSum = 0;
-    while (*szText)
-    {
-        nSum += (unsigned char)*szText;
-        ++szText;
-    }
-
-    return nSum & 0xFF;
-}
-
-// 0x0066A890
-static inline int DRLGWARP_AreCodesEqual(const char* szA, const char* szB)
-{
-    D2_ASSERT(sub_006C9A38(szA) <= 8, 0xD9);
-    D2_ASSERT(sub_006C9A38(szB) <= 8, 0xDA);
-    if (*(const int*)szA != *(const int*)szB)
-    {
-        return 0;
-    }
-
-    return *(const int*)(szA + 4) == *(const int*)(szB + 4);
 }
 
 // 0x0066AB00
@@ -468,28 +425,18 @@ static inline int DRLGWARP_FindVisIndex(D2DrlgStrc* pDrlg, int nLevelId, int nVi
 }
 
 // 0x0066AFF0
-static inline D2DrlgListEntryStrc* DRLGWARP_FindRoomWithWarpFlag(D2DrlgStrc* pDrlg, int nBit)
+static inline D2DrlgRoomStrc* DRLGWARP_FindRoomWithWarpFlag(D2DrlgLevelStrc* pLevel, int nBit)
 {
     const int nMask = 1 << (nBit + 4);
-    for (D2DrlgListEntryStrc* pEntry = ((D2DrlgListOwnerStrc*)pDrlg)->pFirst; pEntry; pEntry = pEntry->pNext)
+    for (D2DrlgRoomStrc* pDrlgRoom = pLevel->ptRoomFirst; pDrlgRoom; pDrlgRoom = pDrlgRoom->pDrlgRoomNext)
     {
-        if (pEntry->dwFlags & nMask)
+        if (pDrlgRoom->dwFlags & nMask)
         {
-            return pEntry;
+            return pDrlgRoom;
         }
     }
 
     return 0;
-}
-
-int __fastcall sub_M117_Emit_0066A870(const char* szText, D2DrlgRoomStrc* pDrlgRoom, D2DrlgStrc* pDrlg, int nLevelId)
-{
-    int n = DRLGWARP_SumStringBytes(szText);
-    n += DRLGWARP_AreCodesEqual(szText, (const char*)pDrlgRoom);
-    n += (int)DRLGWARP_GetActiveRoomFromRoomEx(pDrlgRoom);
-    n += DRLGWARP_FindVisIndex(pDrlg, nLevelId, n, nLevelId);
-    n += (int)DRLGWARP_FindRoomWithWarpFlag(pDrlg, n);
-    return n;
 }
 
 // 0x0066B010
@@ -507,21 +454,6 @@ D2PresetUnitStrc* __fastcall DRLGWARP_FindPresetTileUnit(D2DrlgRoomStrc* pDrlgRo
     return pPreset;
 }
 
-static inline int FindVis(D2DrlgStrc* pDrlg,int nLevel,int nOther,int nIndex)
-{
- int* pVis=DRLGROOM_GetVisArrayFromLevelId(pDrlg,nLevel);
- int nCount=0;
- for(unsigned char i=0;i<8;++i) if(pVis[i]==nOther) { if(nCount==nIndex)return i; ++nCount; }
- return -1;
-}
-
-static inline D2DrlgRoomStrc* FindRoom(D2DrlgLevelStrc* pLevel,int nIndex)
-{
- int nMask=1<<(nIndex+4);
- for(D2DrlgRoomStrc* pRoom=pLevel->ptRoomFirst;pRoom;pRoom=pRoom->pNext) if(pRoom->dwFlags&nMask)return pRoom;
- return 0;
-}
-
 // 0x0066B030
 void __fastcall DRLGWARP_InitializeConnectedLevels(D2DrlgStrc* pDrlg,int unused,int nLevel1,int nLevel2)
 {
@@ -531,13 +463,13 @@ void __fastcall DRLGWARP_InitializeConnectedLevels(D2DrlgStrc* pDrlg,int unused,
  D2DrlgLevelStrc* pLevel2=DRLG_GetLevel(pDrlg,nLevel2);
  if(!pLevel2->ptRoomFirst)DRLG_InitLevel(pLevel2);
  for(int n=0;n<8;++n) {
-  int i=FindVis(pDrlg,nLevel1,nLevel2,n);
-  int j=FindVis(pDrlg,nLevel2,nLevel1,n);
+  int i=DRLGWARP_FindVisIndex(pDrlg,nLevel1,nLevel2,n);
+  int j=DRLGWARP_FindVisIndex(pDrlg,nLevel2,nLevel1,n);
   if(i==-1 || j==-1)return;
   DRLGWARP_GetWarpIdArrayFromLevelId(pLevel1->pDrlg,pLevel1->eLevelId);
   DRLGWARP_GetWarpIdArrayFromLevelId(pLevel2->pDrlg,pLevel2->eLevelId);
-  D2DrlgRoomStrc* pRoom1=FindRoom(pLevel1,i);
-  D2DrlgRoomStrc* pRoom2=FindRoom(pLevel2,j);
+  D2DrlgRoomStrc* pRoom1=DRLGWARP_FindRoomWithWarpFlag(pLevel1,i);
+  D2DrlgRoomStrc* pRoom2=DRLGWARP_FindRoomWithWarpFlag(pLevel2,j);
   DRLGACTIVATE_InitializeRoomEx(pRoom1);
   DRLGACTIVATE_InitializeRoomEx(pRoom2);
   D2PresetUnitStrc* pPreset=DRLGROOM_GetPresetUnits(pRoom1);
@@ -608,13 +540,11 @@ D2ActiveRoomStrc* __fastcall DRLGWARP_GetLevelEntryRoom(D2DrlgStrc* pDrlg, int n
         if (nTileIndex == 13)
         {
             pDrlgRoom = DRLGWARP_GetWaypointRoomExFromLevel(pLevel, pX, pY);
-            DRLGACTIVATE_InitializeRoomEx(pDrlgRoom);
-            return pDrlgRoom->pRoom;
+            return DRLGWARP_GetActiveRoomFromRoomEx(pDrlgRoom);
         }
 
         pDrlgRoom = pLevel->DRLGWARP_GetTileRoom(nTileIndex, pX, pY);
-        DRLGACTIVATE_InitializeRoomEx(pDrlgRoom);
-        return pDrlgRoom->pRoom;
+        return DRLGWARP_GetActiveRoomFromRoomEx(pDrlgRoom);
     }
 
     pDrlgRoom = DRLGWARP_GetWaypointRoomExFromLevel(pLevel, pX, pY);
@@ -641,8 +571,7 @@ D2ActiveRoomStrc* __fastcall DRLGWARP_GetLevelEntryRoom(D2DrlgStrc* pDrlg, int n
             *pY = pDrlgRoom->nTileYPos + pDrlgRoom->nTileHeight / 2;
         }
 
-        DRLGACTIVATE_InitializeRoomEx(pDrlgRoom);
-        return pDrlgRoom->pRoom;
+        return DRLGWARP_GetActiveRoomFromRoomEx(pDrlgRoom);
     }
 
     return 0;

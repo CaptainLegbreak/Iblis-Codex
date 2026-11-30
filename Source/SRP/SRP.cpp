@@ -84,6 +84,13 @@ struct D2SrpSeedRecordStrc;
 struct D2BigLoginRecordStrc;
 
 extern "C" long __cdecl _time32(long* pTime);
+
+// 0x00527DB0
+// <time.inl>'s wrapper: every use is expanded and the unit still gets its own copy.
+static inline long time(long* pTime)
+{
+    return _time32(pTime);
+}
 extern "C" int __cdecl tolower(int nChar);
 // build: symbol ?gacCDKeyMap@* 0x006DF238
 extern const char gacCDKeyMap[];
@@ -104,13 +111,6 @@ int __fastcall BIGNUM_Compare(D2StormBigStrc* hLeft, D2StormBigStrc* hRight); //
 void __fastcall BIGNUM_Add(D2StormBigStrc* hResult, D2StormBigStrc* hLeft, D2StormBigStrc* hRight); // 0x0052A350
 void __fastcall BIGNUM_Sub(D2StormBigStrc* hResult, D2StormBigStrc* hLeft, D2StormBigStrc* hRight); // 0x0052A3B0
 void __fastcall BIGNUM_MulUnsigned(D2StormBigStrc* hResult, D2StormBigStrc* hLeft, unsigned int nValue); // 0x0052A430
-
-// 0x00527DB0
-// build: symbol ?BNDOWNLOAD_GetTime@* 0x00521B40
-static long BNDOWNLOAD_GetTime(long* pTime)
-{
-    return _time32(pTime);
-}
 
 // build: symbol ?BNSEND_NibbleToHex@* 0x0051DD10
 static unsigned int BNSEND_NibbleToHex(unsigned int nValue)
@@ -136,11 +136,6 @@ static int BNSEND_MapKeyChar(unsigned char cChar)
     return gacCDKeyMap[cChar];
 }
 
-long __stdcall sub_M106_Emit_0051DC70(long* pTime)
-{
-    return BNDOWNLOAD_GetTime(pTime);
-}
-
 // 0x00527DC0
 D2BigPowModStrc::D2BigPowModStrc() : bValid(0), nRandomBytesLeft(0)
 {
@@ -151,7 +146,7 @@ void D2BigPowModStrc::SeedRandom(unsigned int nSeed)
 {
     D2SrpSeedRecordStrc tRecord;
     D2SrpSha1ContextStrc tContext;
-    _time32(&tRecord.nTime);
+    time(&tRecord.nTime);
     tRecord.nSeed = nSeed;
     srand(nSeed);
     tRecord.nRandom = rand();

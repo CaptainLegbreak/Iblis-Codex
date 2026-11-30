@@ -457,12 +457,6 @@ static inline void CodecRemapRun(D2CmpByteRunStrc* pRun, const unsigned char* pT
     }
 }
 
-// emits the static RemapRun (not game code)
-void sub_M123_Emit_0060BD90(D2CmpByteRunStrc* pRun, const unsigned char* pTable)
-{
-    CodecRemapRun(pRun, pTable);
-}
-
 // 0x0060BDB0
 int __fastcall CodecEncodeSprite(D2SpritePixelsStrc* sprite,D2CelStrc* cel,unsigned char* output)
 {
@@ -803,10 +797,7 @@ int __fastcall CodecDecodeDccData(unsigned char* pData, D2PoolSystemStrc* pMemPo
             tCursor.AdvanceBits(nBitsUsed);
         }
 
-        for (int k = 0; k < tRun.nCount; ++k)
-        {
-            tRun.pData[k] = tInverse.ab[tRun.pData[k]];
-        }
+        CodecRemapRun(&tRun, tInverse.ab);
 
         for (D2DccFrameStrc* pPosFrame = gatDccFrames; pPosFrame < pFramesEnd; ++pPosFrame)
         {

@@ -339,16 +339,12 @@ static inline void DRLGPRESET_CopyCodePadded(D2PresetCodeStrc* pDst, const char*
 }
 
 // 0x00665900
-static void DRLGPRESET_MapTileTypes(int* pTileTypes, int nCount)
+static inline void DRLGPRESET_MapTileTypes(int* pTileTypes, int nCount)
 {
-    if (nCount > 0)
+    for (int i = 0; i < nCount; ++i)
     {
-        do
-        {
-            *pTileTypes = DRLGPRESET_MapTileType(*pTileTypes);
-            ++pTileTypes;
-        }
-        while (--nCount);
+        *pTileTypes = DRLGPRESET_MapTileType(*pTileTypes);
+        ++pTileTypes;
     }
 }
 
@@ -362,12 +358,6 @@ void __cdecl DRLGPRESET_LockLevelFiles()
 void __cdecl DRLGPRESET_UnlockLevelFiles()
 {
     LeaveCriticalSection(&gLevelFilesCriticalSection);
-}
-
-void __fastcall sub_M107_Emit_00665900(int* pTileTypes, int nCount, int bMap)
-{
-    if (bMap)
-        DRLGPRESET_MapTileTypes(pTileTypes, nCount);
 }
 
 // 0x006658E0
@@ -478,12 +468,7 @@ void __fastcall DRLGPRESET_ParseDS1File(D2DrlgFileStrc* pDrlgFile, void* hArchiv
     {
         for (int i = 0; i < pDrlgFile->nWallLayers; ++i)
         {
-            int* pTileType = (int*)pDrlgFile->pTileTypeLayer[i];
-            for (int j = 0; j < nCells; ++j)
-            {
-                *pTileType = DRLGPRESET_MapTileType(*pTileType);
-                ++pTileType;
-            }
+            DRLGPRESET_MapTileTypes((int*)pDrlgFile->pTileTypeLayer[i], nCells);
         }
     }
 
@@ -1395,11 +1380,6 @@ int __fastcall DRLGPRESET_GetSizeY(int nLvlPrestId)
     return DATATBLS_GetLvlPrestTxtRecord(nLvlPrestId)->nSizeY;
 }
 
-void __stdcall sub_M121_Emit_00666070(D2DrlgFileStrc** ppDrlgFile, D2LevelFileListStrc** ppPrevious, D2LevelFileListStrc** ppCurrent)
-{
-    DRLGPRESET_FindLevelFileListEntry(ppDrlgFile, ppPrevious, ppCurrent);
-}
-
 // 0x00666FF0
 int __fastcall DRLGPRESET_GetMazeGridFromRoom(D2DrlgRoomStrc* pDrlgRoom)
 {
@@ -1551,13 +1531,9 @@ void __fastcall DRLGPRESET_FreeDrlgFile(D2DrlgFileStrc** ppDrlgFile)
 
     EnterCriticalSection(&gLevelFilesCriticalSection);
 
-    D2LevelFileListStrc* pPrevious = 0;
-    D2LevelFileListStrc* pCurrent = gpLevelFilesList;
-    while (pCurrent && pCurrent->pFile != *ppDrlgFile)
-    {
-        pPrevious = pCurrent;
-        pCurrent = pCurrent->pNext;
-    }
+    D2LevelFileListStrc* pPrevious;
+    D2LevelFileListStrc* pCurrent;
+    DRLGPRESET_FindLevelFileListEntry(ppDrlgFile, &pPrevious, &pCurrent);
 
     InterlockedDecrement(&pCurrent->nRefCount);
 

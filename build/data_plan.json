@@ -106915,7 +106915,7 @@
    "fill": 4,
    "form": "declared",
    "fwd": null,
-   "head": "extern ROOMEXSTATUSFN gpfnRoomExSetStatus[4] = ",
+   "head": "extern ROOMEXSTATUSFN gRoomExSetStatus[4] = ",
    "model": {
     "elem": {
      "fn": true,
@@ -106927,7 +106927,7 @@
     "n": 4,
     "size": 16
    },
-   "name": "gpfnRoomExSetStatus",
+   "name": "gRoomExSetStatus",
    "pointers": [
     [
      0,
@@ -108241,42 +108241,77 @@
    "fill": 16,
    "form": "declared_owner",
    "fwd": null,
-   "head": "extern const D2ValueRecordStrc gTable_006E8B90[16] = ",
+   "head": "extern const D2AnimModeModulatorStrc gaMonModesAnimModulators[16] = ",
    "model": {
     "elem": {
      "k": "struct",
      "members": [
       [
-       "nValues",
+       "bCanUseVelocityModifierByPassiveSkill",
        0,
        {
-        "elem": {
-         "k": "prim",
-         "kind": "s",
-         "name": "int",
-         "size": 4
-        },
-        "k": "arr",
-        "n": 5,
-        "size": 20
+        "k": "prim",
+        "kind": "s",
+        "name": "int",
+        "size": 4
+       }
+      ],
+      [
+       "bCanUseVelocityModifier",
+       4,
+       {
+        "k": "prim",
+        "kind": "s",
+        "name": "int",
+        "size": 4
+       }
+      ],
+      [
+       "bCanUseSkillAttackRate",
+       8,
+       {
+        "k": "prim",
+        "kind": "s",
+        "name": "int",
+        "size": 4
+       }
+      ],
+      [
+       "bCanUseAttackRate",
+       12,
+       {
+        "k": "prim",
+        "kind": "s",
+        "name": "int",
+        "size": 4
+       }
+      ],
+      [
+       "bAllowAnimSpeed",
+       16,
+       {
+        "k": "prim",
+        "kind": "s",
+        "name": "int",
+        "size": 4
        }
       ]
      ],
-     "name": "D2ValueRecordStrc",
+     "name": "D2AnimModeModulatorStrc",
      "size": 20
     },
     "k": "arr",
     "n": 16,
     "size": 320
    },
-   "name": "gTable_006E8B90",
+   "name": "gaMonModesAnimModulators",
    "pointers": [],
    "region": "rdata",
    "size": 320,
    "stars": 0,
    "struct": null,
    "tail": "; // 0x006E8B90",
-   "type": "D2ValueRecordStrc",
+   "type": "D2AnimModeModulatorStrc",
    "va": "0x006E8B90"
   },
   {
@@ -108288,42 +108323,77 @@
    "fill": 16,
    "form": "declared_owner",
    "fwd": null,
-   "head": "extern const D2ValueRecordStrc gTable_006E8CD0[16] = ",
+   "head": "extern const D2AnimModeModulatorStrc gaMonModesAnimModulatorsExpansion[16] = ",
    "model": {
     "elem": {
      "k": "struct",
      "members": [
       [
-       "nValues",
+       "bCanUseVelocityModifierByPassiveSkill",
        0,
        {
-        "elem": {
-         "k": "prim",
-         "kind": "s",
-         "name": "int",
-         "size": 4
-        },
-        "k": "arr",
-        "n": 5,
-        "size": 20
+        "k": "prim",
+        "kind": "s",
+        "name": "int",
+        "size": 4
+       }
+      ],
+      [
+       "bCanUseVelocityModifier",
+       4,
+       {
+        "k": "prim",
+        "kind": "s",
+        "name": "int",
+        "size": 4
+       }
+      ],
+      [
+       "bCanUseSkillAttackRate",
+       8,
+       {
+        "k": "prim",
+        "kind": "s",
+        "name": "int",
+        "size": 4
+       }
+      ],
+      [
+       "bCanUseAttackRate",
+       12,
+       {
+        "k": "prim",
+        "kind": "s",
+        "name": "int",
+        "size": 4
+       }
+      ],
+      [
+       "bAllowAnimSpeed",
+       16,
+       {
+        "k": "prim",
+        "kind": "s",
+        "name": "int",
+        "size": 4
        }
       ]
      ],
-     "name": "D2ValueRecordStrc",
+     "name": "D2AnimModeModulatorStrc",
      "size": 20
     },
     "k": "arr",
     "n": 16,
     "size": 320
    },
-   "name": "gTable_006E8CD0",
+   "name": "gaMonModesAnimModulatorsExpansion",
    "pointers": [],
    "region": "rdata",
    "size": 320,
    "stars": 0,
    "struct": null,
    "tail": "; // 0x006E8CD0",
-   "type": "D2ValueRecordStrc",
+   "type": "D2AnimModeModulatorStrc",
    "va": "0x006E8CD0"
   },
   {
@@ -108522,15 +108592,15 @@
    "va": "0x006E8E24"
   },
   {
-   "alias": true,
-   "cname": "gData_006E8A00",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "?gaPlayerModesAnimModulators_006E8A00@@3PAUD2AnimModeModulatorStrc@@A",
+   "decorated": null,
    "file": "Source/D2Common/UNITS/Units.cpp",
    "fill": 20,
    "form": "declared_owner",
-   "fwd": "extern \"C\" const D2AnimModeModulatorStrc gData_006E8A00[20]; // 0x006E8A00",
-   "head": "extern \"C\" const D2AnimModeModulatorStrc gData_006E8A00[20] = ",
+   "fwd": null,
+   "head": "extern const D2AnimModeModulatorStrc gaPlayerModesAnimModulators[20] = ",
    "model": {
     "elem": {
      "k": "struct",
@@ -108593,13 +108663,13 @@
     "n": 20,
     "size": 400
    },
-   "name": "gaPlayerModesAnimModulators_006E8A00",
+   "name": "gaPlayerModesAnimModulators",
    "pointers": [],
    "region": "rdata",
    "size": 400,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006E8A00\n#pragma comment(linker, \"/alternatename:?gaPlayerModesAnimModulators_006E8A00@@3PAUD2AnimModeModulatorStrc@@A=_gData_006E8A00\")",
+   "tail": "; // 0x006E8A00",
    "type": "D2AnimModeModulatorStrc",
    "va": "0x006E8A00"
   },

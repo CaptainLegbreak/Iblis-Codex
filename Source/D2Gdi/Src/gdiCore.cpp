@@ -692,7 +692,7 @@ void __fastcall GDICORE_SetResolution(int nMode)
 }
 
 // 0x006C8310
-static int __stdcall GDICORE_IsCelOffScreen(D2CelStrc* pCel, int nX, int nY, int bCenter)
+static inline int __stdcall GDICORE_IsCelOffScreen(D2CelStrc* pCel, int nX, int nY, int bCenter)
 {
     int nWidth = CelGetWidth(pCel);
     int nHeight = CelGetHeight(pCel);
@@ -713,11 +713,6 @@ static int __stdcall GDICORE_IsCelOffScreen(D2CelStrc* pCel, int nX, int nY, int
     }
 
     return 1;
-}
-
-extern "C" int __stdcall sub_006C8310_EmitCelClip(D2CelStrc* pCel, int nX, int nY)
-{
-    return GDICORE_IsCelOffScreen(pCel, nX, nY, 0) + 9;
 }
 
 static
@@ -758,29 +753,6 @@ int __stdcall GDICORE_ClipCel(D2CelStrc* cel, int x, int y, const D2BoundsStrc* 
     return 0;
 }
 
-static inline int __stdcall sub_00511E10_IsCelOffScreen(D2CelStrc* pCel, int nX, int nY, int bCenter)
-{
-    int nWidth = CelGetWidth(pCel);
-    int nHeight = CelGetHeight(pCel);
-    if (bCenter)
-    {
-        nX -= nHeight;
-        nWidth += nHeight;
-        nHeight >>= 1;
-    }
-
-    nX += CelGetOffsetX(pCel);
-// build: symbol ?gnRenderWidth@* 0x007C9138
-    if (nX < gnRenderWidth && nWidth + nX >= 0)
-    {
-        nY += CelGetOffsetY(pCel);
-        if (nY >= 0 && nY - nHeight < gnRenderHeight)
-            return 0;
-    }
-
-    return 1;
-}
-
 // 0x006C84B0
 int __fastcall GDICORE_DrawImage(void* pData, int nX, int nY, unsigned int dwGamma, int nDrawMode, void* pPalette)
 {
@@ -788,7 +760,7 @@ int __fastcall GDICORE_DrawImage(void* pData, int nX, int nY, unsigned int dwGam
     if (!D2CMPSpriteValidate(pContext, 0, 1))
         return 0;
 
-    if (sub_00511E10_IsCelOffScreen(pContext->pCel, nX, nY, 0))
+    if (GDICORE_IsCelOffScreen(pContext->pCel, nX, nY, 0))
         return 0;
 
     const int nGamma = (unsigned char)dwGamma;
@@ -811,7 +783,7 @@ int __fastcall GDICORE_CelDrawColor(void* pData, int nX, int nY, unsigned int dw
     if (!D2CMPSpriteValidate(pContext, 0, 1))
         return 0;
 
-    if (sub_00511E10_IsCelOffScreen(pContext->pCel, nX, nY, 0))
+    if (GDICORE_IsCelOffScreen(pContext->pCel, nX, nY, 0))
         return 0;
 
     {
@@ -839,7 +811,7 @@ void __fastcall GDICORE_DrawImageRows(D2GfxDataStrc* pContext, int nX, int nY, i
     if (!D2CMPSpriteValidate(pContext, 0, 1))
         return;
 
-    if (sub_00511E10_IsCelOffScreen(pContext->pCel, nX, nY, 0))
+    if (GDICORE_IsCelOffScreen(pContext->pCel, nX, nY, 0))
         return;
 
     CelDrawEx(pContext, nX, nY, gnGdiOriginX, gnModeWidth, gpScreenBuffer_007C9154,
@@ -854,7 +826,7 @@ void __fastcall GDICORE_DrawShadow(void* pData, int nX, int nY)
     if (!D2CMPSpriteValidate(pContext, 0, 1))
         return;
 
-    if (sub_00511E10_IsCelOffScreen(pContext->pCel, nX, nY, 1))
+    if (GDICORE_IsCelOffScreen(pContext->pCel, nX, nY, 1))
         return;
 
     unsigned char* pShadowTable = 0;

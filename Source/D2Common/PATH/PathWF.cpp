@@ -269,17 +269,11 @@ static int PATH_FindNonCollidingTargetPoint(D2PathInfoStrc* pInfo, D2PathMovStrc
 }
 
 // 0x0067BD70
-static inline void PATH_SwapPoints(D2PathPointStrc* pA, D2PathPointStrc* pB)
+static inline void PATH_SwapPaths(D2PathMovStrc** ppA, D2PathMovStrc** ppB)
 {
-    const D2PathPointStrc tPoint = *pA;
-    *pA = *pB;
-    *pB = tPoint;
-}
-
-// emits the static 0x0067BD70 (not game code)
-void __fastcall sub_M110_Emit_0067BD70(D2PathPointStrc* pPoints, int nCount)
-{
-    PATH_SwapPoints(pPoints, pPoints + nCount);
+    D2PathMovStrc* pTemp = *ppA;
+    *ppA = *ppB;
+    *ppB = pTemp;
 }
 
 // 0x0067BD80
@@ -388,11 +382,9 @@ int __fastcall PATH_FindSubpathWithoutObstacles(D2PathInfoStrc* pInfo, D2PathPoi
             }
         }
 
-        D2PathMovStrc* pSwap = pOtherPath;
         if (!pCurPath->nLastSyncPointWithOtherPathIndex)
         {
-            pOtherPath = pCurPath;
-            pCurPath = pSwap;
+            PATH_SwapPaths(&pOtherPath, &pCurPath);
         }
     }
     while (!(tCache1.bPathFinished || tCache2.bPathFinished));

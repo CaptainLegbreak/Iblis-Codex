@@ -107,7 +107,7 @@ D2MapAIStrc* __fastcall DRLGPRESET_ChangeMapAI(D2MapAIStrc** ppMapAI1, D2MapAISt
 
 
 
-static int SUNITINACTIVE_IsItemNodeAlive(D2InactiveItemNodeStrc* pNode, D2GameStrc* pGame);
+static inline int SUNITINACTIVE_IsItemNodeAlive(D2InactiveItemNodeStrc* pNode, D2GameStrc* pGame);
 
 struct D2StatListStrc;
 
@@ -192,29 +192,6 @@ static inline void SUNITINACTIVE_FreeInactiveMonsterNode(D2GameStrc* pGame, D2In
     FOG_FreePool(pGame->pMemoryPool, pInactiveMonsterNode, ".\\UNIT\\SUnitInactive.cpp", 140, 0);
 }
 
-void __fastcall sub_M105_Emit_00541970(D2GameStrc* pGame, D2InactiveUnitListStrc* pList)
-{
-    D2InactiveItemNodeStrc* pPrevious = 0;
-    D2InactiveItemNodeStrc* pCurrent = pList->pInactiveItems;
-    while (pCurrent)
-    {
-        D2InactiveItemNodeStrc* pNext = pCurrent->pNext;
-        if (!SUNITINACTIVE_IsItemNodeAlive(pCurrent, pGame))
-        {
-            if (pPrevious)
-                pPrevious->pNext = pNext;
-            else
-                pList->pInactiveItems = pNext;
-            FOG_FreePool(pGame->pMemoryPool, pCurrent, ".\\UNIT\\SUnitInactive.cpp", 0x723, 0);
-        }
-        else
-        {
-            pPrevious = pCurrent;
-        }
-        pCurrent = pNext;
-    }
-}
-
 // 0x005418C0
 static void __stdcall SUNITINACTIVE_TakeInactiveListNode(D2InactiveUnitNodeStrc** ppUnitNode, D2InactiveItemNodeStrc** ppItemNode, D2GameStrc* pGame, D2ActiveRoomStrc* pRoom)
 {
@@ -254,12 +231,13 @@ static void __stdcall SUNITINACTIVE_TakeInactiveListNode(D2InactiveUnitNodeStrc*
 }
 
 // 0x00541970
-static int SUNITINACTIVE_IsItemNodeAlive(D2InactiveItemNodeStrc* pNode, D2GameStrc* pGame)
+static inline int SUNITINACTIVE_IsItemNodeAlive(D2InactiveItemNodeStrc* pNode, D2GameStrc* pGame)
 {
-    const int nFrame = pNode->nFrame;
-    if (!nFrame)
+    if (!pNode->nFrame)
         return 1;
-    return pGame->dwGameFrame <= nFrame;
+    if (pGame->dwGameFrame <= pNode->nFrame)
+        return 1;
+    return 0;
 }
 
 // 0x00541990
@@ -319,7 +297,7 @@ static void __stdcall SUNITINACTIVE_RestoreInactiveItems(D2ActiveRoomStrc* pRoom
     while (pItemNode)
     {
         D2InactiveItemNodeStrc* pNext = pItemNode->pNext;
-        if (!pItemNode->nFrame || pGame->dwGameFrame <= pItemNode->nFrame)
+        if (SUNITINACTIVE_IsItemNodeAlive(pItemNode, pGame))
         {
             SUNITINACTIVE_RestoreInactiveItem(pGame, pRoom, pItemNode);
         }
