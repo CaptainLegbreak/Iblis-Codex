@@ -12,6 +12,7 @@
 #include "D2HellApi.h"
 #include "D2MCPClientApi.h"
 #include "D2LaunchApi.h"
+#include "D2LaunchDecls.h"
 
 extern "C" const char gszEmptyAssertText; // 0x006CC837
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
@@ -105,8 +106,6 @@ void __stdcall MAIN_WriteSurveyLocale()
 }
 
 
-void* __fastcall sub_0042E590_SetOwner(void* pOwner); // 0x0042E590
-void __cdecl sub_0042E5A0_Nop(void); // 0x0042E5A0
 extern "C" void __cdecl CHATDLG_GetModuleInterface(); // 0x0043CBE0
 void __cdecl sub_0043CBF0_Nop(void); // 0x0043CBF0
 extern "C" void __cdecl WINMAIN_InitInterface(); // 0x0044B400

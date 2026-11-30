@@ -175,6 +175,8 @@ extern int gnPendingValueB; // 0x00798CE8
 D2MultiChannelUserStrc* gpSelectedChannelUser; // 0x00798F48
 
 #include "D2SquelchList.h"
+#include "D2LaunchDecls.h"
+#include "D2MultiApi.h"
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(); // 0x006CC260
 
@@ -210,13 +212,7 @@ extern "C" __declspec(dllimport) unsigned int __stdcall GetTempFileNameA(const c
 
 void __fastcall COMCALLBACK_SplitName(const char* szName, char* szTitle, char* szOut); // 0x00447560
 
-extern D2WinControlStrc* gpProgressText; // 0x00779978
-
-extern D2WinControlStrc* gpProgressBar; // 0x0077997C
-
 D2WinControlStrc* gpCharSelectText; // 0x00779DD4
-
-extern int gbFlag_00779DD8; // 0x00779DD8
 
 int gnCounter; // 0x00779DDC
 
