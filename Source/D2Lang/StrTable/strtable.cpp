@@ -959,7 +959,7 @@ void __cdecl STRTABLE_InitUnitSuffixes()
 // 0x00525920
 static D2TblHeaderStrc* STRTABLE_LoadTblFile(const char* szPath)
 {
-    D2TblHeaderStrc* pHeader = (D2TblHeaderStrc*)sub_00517079(ghD2DataMpq, szPath, 0, ".\\StrTable\\strtable.cpp", 0xC0);
+    D2TblHeaderStrc* pHeader = (D2TblHeaderStrc*)ARCHIVE_AllocateBufferAndReadFile(ghD2DataMpq, szPath, 0, ".\\StrTable\\strtable.cpp", 0xC0);
 
     unsigned short nCRC;
     CRC16_CalculateChecksum(&nCRC, (const unsigned char*)pHeader, pHeader->dwIndexStart, pHeader->dwFileSize);
