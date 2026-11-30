@@ -31,7 +31,8 @@ The function is the one under the unit's `// 0x<VA>` marker. The tool
 --try FILE compiles hand-written forms instead of generated ones: FILE holds replacements separated by lines of
 `=====`, each either the whole function (from its first line to its closing brace) or pairs `old text`, a line of
 `-----`, `new text` (pairs separated by lines of `+++++`) applied to the function as it stands in the unit. They
-are tried in order, appended to the same log and counted with the rest.
+are tried in order, appended to the same log and counted with the rest. A form may begin with declarations the
+function needs (an inline function, say), closed by a line of `#####`: they are put ahead of the `// 0x<VA>` line.
 
 Every try is logged (default out/variants/<unit>_<VA>.log): its number, what was changed, the unit's status and the
 functions that differ. The last line says how many forms were tried, so a function that stays unequal comes with
@@ -431,10 +432,18 @@ def variants(f, kinds, depth, limit):
                 yield d1 + " + " + d2, g2
 
 
-def hand_written(fn, path):
-    """The forms of a --try file as (description, function text)."""
-    for n, form in enumerate(re.split(r"(?m)^=====[ \t]*\n", open(path, encoding="utf-8").read().replace("\r\n", "\n")), 1):
+def hand_written(fn, path, forms=None, first=1):
+    """The forms of a --try file as (description, function text or (text ahead of the marker, function text))."""
+    if forms is None:
+        forms = re.split(r"(?m)^=====[ \t]*\n", open(path, encoding="utf-8").read().replace("\r\n", "\n"))
+    for n, form in enumerate(forms, first):
         if not form.strip():
+            continue
+        pre = ""
+        if re.search(r"(?m)^#####[ \t]*$", form):
+            pre, form = re.split(r"(?m)^#####[ \t]*\n", form, maxsplit=1)
+            for d, g in hand_written(fn, None, [form], n):
+                yield d + " (with %d lines ahead of the function)" % pre.count("\n"), (pre, g)
             continue
         if not re.search(r"(?m)^-----[ \t]*$", form):
             yield "hand-written form %d: %s" % (n, short(form, 60)), form.rstrip("\n")
@@ -494,7 +503,9 @@ def main(a):
         print(s, flush=True); lf.write(s + "\n"); lf.flush()
 
     say("%s %s: removed %s" % (unit, va, ", ".join(took) or "nothing (--no-strip)"))
-    put = lambda g: open(path, "w", encoding="latin-1", newline="").write((t[:m.end()] + g + t[e:]).replace("\n", nl))
+    def put(g):
+        pre, g = g if isinstance(g, tuple) else ("", g)
+        open(path, "w", encoding="latin-1", newline="").write((t[:m.start()] + pre + t[m.start():m.end()] + g + t[e:]).replace("\n", nl))
     tried = errors = 0
     source = hand_written(fn, opt(a, "--try")) if opt(a, "--try") else variants(base, kinds, depth, limit)
     try:
