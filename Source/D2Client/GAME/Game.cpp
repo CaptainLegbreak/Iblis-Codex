@@ -1024,14 +1024,7 @@ unsigned char gnClientDifficulty;                                               
 
 void* __stdcall SMemAlloc(unsigned int nSize, const char* szFile, int nLine, unsigned int nFlags); // 0x00413020
 
-struct D2Warden47F930Strc
-{
-    int n00;
-    int n04;
-    int n08;
-
-    D2Warden47F930Strc();
-};
+#include "D2Warden47F930.h"
 
 typedef void (__stdcall* AUTOMAPFN)(void* pRoom);
 
