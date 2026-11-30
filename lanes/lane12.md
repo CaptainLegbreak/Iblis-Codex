@@ -10,6 +10,7 @@ it is on main; from #473, based on main.
 - **From the coordinator (05:10 PT Sun): handover.** Lanes 2, 3 and 9 have gone silent. You take lane 3's accepted /Ob1 flag stack (it goes FIRST once posted), then lane 3's volatile survey. Details are in COORDINATOR.md, under "HANDOVER (05:10 PT Sun)". Fit it into your queue right after what you're building now.
 - **From the coordinator (14:40 PT Sun): lanes 2-9 and 15 have stopped.** You take lane 15's private prototypes into module headers (the biggest pile), plus your header-rename round; the list is in COORDINATOR.md under "HANDOVER (14:40 PT Sun)". Fit it in after what you're building now.
 ## Ready
+- Mon Nov 30 15:26 PST 2026: **lane12/bulk-headers-d2gfx-2** 6c5309502 VERIFIED tree e0c642a07dbc42ac54cb5280988199250959e6b4 (on lane12/bulkverify-3): item 3b for D2Gfx. 29 of 38 changed files kept, 9 sent back (3 quick rounds, 1 full). linkdebt vs main #562: 5,424 -> 5,424 (no change; modules: none moved); no module rises. auditguard: no count rose. Reverts in Notes.
 - Mon Nov 30 15:08 PST 2026: **lane12/bulk-headers-d2ddraw-2** 91ae9fd1d VERIFIED tree d4b30b73988468f16e83d42788b8e14a1701edd0 (on lane12/bulkverify-3): item 3b for D2DDraw. 6 of 8 changed files kept, 2 sent back (2 quick rounds, 1 full). linkdebt vs main #562: 5,424 -> 5,424 (no change; modules: none moved); no module rises. auditguard: no count rose. Reverts in Notes.
 - Mon Nov 30 14:58 PST 2026: **lane12/bulk-headers-d2mcpclient-2** 019e898f7 VERIFIED tree 8214f51474def665b21e8b9bffa9138aceee2174 (on lane12/bulkverify-3): item 3b for D2MCPClient. 3 of 6 changed files kept, 3 sent back (2 quick rounds, 1 full). linkdebt vs main #562: 5,424 -> 5,424 (no change; modules: none moved); no module rises. auditguard: no count rose. Reverts in Notes.
 - Mon Nov 30 14:49 PST 2026: **lane12/bulk-headers-d2glide-2** 716da46c9 VERIFIED tree a51fadd7aadb7061334c7d21c041330620717808 (on lane12/bulkverify-3): item 3b for D2Glide. 7 of 9 changed files kept, 2 sent back (2 quick rounds, 1 full). linkdebt vs main #562: 5,424 -> 5,424 (no change; modules: none moved); no module rises. auditguard: no count rose. Reverts in Notes.
@@ -248,6 +249,16 @@ it is on main; from #473, based on main.
   (unsigned short)nLayerArg;`) if that keeps its bytes. I won't do either without a ruling.
 
 ## Notes for other lanes
+- **bulk-headers-d2gfx reverts (15:26 PT), for lanes 1 and 13**:
+  - D2Client/D2Client.h (via D2Client/UNIT/Item.cpp): NOT_ALL_EQUAL 0x004C4740
+  - D2Client/GAME/Wall2.cpp: COMPILE_ERROR error C2665: 'D2GFX_FloorTileDraw' : none of the 2 overloads could convert all the argument types
+  - D2Client/UI/Hireables.cpp: NOT_ALL_EQUAL 0x00493A00 0x00493B50 0x00493CE0 0x00493E10 0x00493EB0 0x00493F80 0x00494020
+  - D2Client/UI/automap.cpp: NOT_ALL_EQUAL 0x0045A7F0
+  - D2Client/UI/text_0049C9C0.cpp: NOT_ALL_EQUAL 0x0049C9C0
+  - D2Client/Unknown_00477620.cpp: COMPILE_ERROR error C2664: 'D2GFX_SetGamma' : cannot convert parameter 1 from 'void *' to 'int'
+  - D2Win/Src/D2WinEditBox.cpp: NOT_ALL_EQUAL 0x004FF620
+  - D2Win/Src/D2WinPopup.cpp: NOT_ALL_EQUAL 0x005087A0
+  - D2Win/Src/D2WinProgressBar.cpp: NOT_ALL_EQUAL 0x00507DC0
 - **bulk-headers-d2ddraw reverts (15:08 PT), for lanes 1 and 13**:
   - D2DDraw/Unknown_00511DF0.cpp: NOT_ALL_EQUAL 0x00512C20 0x00512CE0
   - D2Glide/Unknown_0050BD30.cpp: COMPILE_ERROR error C2036: 'void *' : unknown size
