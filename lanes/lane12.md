@@ -10,6 +10,7 @@ it is on main; from #473, based on main.
 - **From the coordinator (05:10 PT Sun): handover.** Lanes 2, 3 and 9 have gone silent. You take lane 3's accepted /Ob1 flag stack (it goes FIRST once posted), then lane 3's volatile survey. Details are in COORDINATOR.md, under "HANDOVER (05:10 PT Sun)". Fit it into your queue right after what you're building now.
 - **From the coordinator (14:40 PT Sun): lanes 2-9 and 15 have stopped.** You take lane 15's private prototypes into module headers (the biggest pile), plus your header-rename round; the list is in COORDINATOR.md under "HANDOVER (14:40 PT Sun)". Fit it in after what you're building now.
 ## Ready
+- Mon Nov 30 13:14 PST 2026: **lane12/bulk-headers-d2bnclient-2** 8389381e1 VERIFIED tree b0f8e9c50af14268ae8e01d30d355b925f7bba71 (on lane12/bulkverify-3): item 3b for D2BNClient. 5 of 13 changed files kept, 8 sent back (3 quick rounds, 1 full). linkdebt vs main #562: 5,424 -> 5,424 (no change; modules: none moved); no module rises. auditguard: no count rose. Reverts in Notes.
 - Mon Nov 30 12:53 PST 2026: **lane12/bulk-headers-d2cmp-2** bb50a10e0 VERIFIED tree 7836ffe55e99767821795a803b9636eefde0b510 (on lane12/bulkverify-3): item 3b for D2CMP. 31 of 41 changed files kept, 10 sent back (2 quick rounds, 1 full). linkdebt vs main #562: 5,424 -> 5,422 (different_identifier -1, renamed_definition -1; modules: D2CMP -2); no module rises. auditguard: no count rose. Reverts in Notes.
 - Mon Nov 30 12:35 PST 2026: **lane12/bulk-headers-fog-2** 39927382a VERIFIED tree a7264dba91b7cf0c45f853ff19d29ab420c32379 (on lane12/bulkverify-3): item 3b for Fog. 117 of 146 changed files kept, 29 sent back (4 quick rounds, 1 full). linkdebt vs main #562: 5,424 -> 5,424 (no change; modules: none moved); no module rises. auditguard: no count rose. Reverts in Notes.
 - Mon Nov 30 12:12 PST 2026: **lane12/bulk-headers-d2multi-2** 98890fb2f VERIFIED tree b6621cda90d55445c46dc8b2f111ab4866056586 (on lane12/bulkverify-3): item 3b for D2Multi. 10 of 11 changed files kept, 1 sent back (2 quick rounds, 1 full). linkdebt vs main #562: 5,424 -> 5,423 (different_identifier -2, local_copy +1; modules: D2Multi -1); no module rises. auditguard: no count rose. Reverts in Notes.
@@ -237,6 +238,15 @@ it is on main; from #473, based on main.
   (unsigned short)nLayerArg;`) if that keeps its bytes. I won't do either without a ruling.
 
 ## Notes for other lanes
+- **bulk-headers-d2bnclient reverts (13:14 PT), for lanes 1 and 13**:
+  - D2BNClient/BnDownload.cpp: COMPILE_ERROR error C2660: 'BNSEND_SendDisplayAd' : function does not take 2 arguments
+  - D2BNClient/BnSend.cpp: COMPILE_ERROR error C2440: 'initializing' : cannot convert from 'int' to 'const char *'
+  - D2BNClient/Unknown_00518C00.cpp: COMPILE_ERROR error C2440: 'initializing' : cannot convert from 'int (__cdecl *)(int,int)' to 'void (__cdecl *)(void)'
+  - D2BNClient/Unknown_00521BF0.cpp: COMPILE_ERROR error C2664: 'BNDOWNLOAD_RunCheckRevision' : cannot convert parameter 1 from 'unsigned int *' to 'int *'
+  - D2BNClient/grid.cpp: COMPILE_ERROR error C2664: 'BNDOWNLOAD_DecryptData' : cannot convert parameter 3 from 'char [20]' to 'unsigned int'
+  - D2Client/D2Client.h (via D2Client/WARDEN/WardenClient.cpp): COMPILE_ERROR error C2440: '=' : cannot convert from 'void *' to 'D2ClientServiceStrc *'
+  - D2Client/UI/inv.cpp: COMPILE_ERROR Source\Include\D2BNClientDecls.h(15) : error C2556: 'void *BNCLIENT_GetInterfaceTable(void)' : overloaded function diffe
+  - D2Client/UNIT/CUnit.cpp: COMPILE_ERROR Source\Include\D2BNClientDecls.h(15) : error C2556: 'void *BNCLIENT_GetInterfaceTable(void)' : overloaded function diffe
 - **bulk-headers-d2cmp reverts (12:53 PT), for lanes 1 and 13**:
   - D2Client/CORE/ARCHIVE.CPP: COMPILE_ERROR error C2664: 'CelFileNormalize' : cannot convert parameter 6 from 'char [260]' to 'int'
   - D2Client/ENGINE/Cursor.cpp: NOT_ALL_EQUAL 0x004684C0 0x004685C0
