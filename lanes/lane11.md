@@ -9,6 +9,8 @@ Lane 11's part of COORDINATOR "LANES 1 AND 11: NEW CHATS": (a) different_identif
 
 ### Ready
 
+- **lane11/ph-data-1 321f3fff5, on main #562** (lane 14's lane-11 list, the data half). CharSel.cpp defines the character count as static gnCharEntryCount and the plan defines 0x0070CC04 there as static gnSelectionA, yet later lines of the same file declared and used them as extern gnGlobal_00779DC4 / gnCount_00779DC4 and gnGlobal_0070CC04 (bound by address); those spellings take the static's name, so the externs refer to the file's own definitions. Left: gnGlobal_0070CC08 / gdwGlobal_0070CC08 (as gnSelectionB the unit changes), and the statics whose extern spelling comes before them or has another type (CharSel.cpp's gpCharEntry_00779DC0, ChatDlg.cpp's gbChatSetup and gpBnetCursorOHandCelFile, ComCallback.cpp's gpChannelEntries, dialog.cpp's, grid.cpp's, ddSmack.cpp's, Inventory.cpp's): the static has to become external, or a type be settled (lane 12's renamed_definition / lane 1's types). Link debt (fresh compile, #562 -> branch): 5,424 -> 5,418; D2Launch different_identifier 304 -> 298; rose: none. Audit guard: no count rose. **VERIFIED f43fe1b6d5dbc50b8ef78c007101efd6d55ae36f**, Game.exe identical, 14,927 / 14,927 placed, borrowed code 0, borrowed data 199 B (main's). Clean against #562 and ph-decl-1.
+
 - **lane11/ph-decl-1 4fbbcbf0f, on main #562** (lane 14's engine-link list for lane 11, placeholder, functions). Eight placeholder spellings of functions whose definitions have a real name take that name, declarations (D2Client.h, D2Game.h, D2Launch.h included) and uses: sub_004F51D0_IsPerspective -> D2GFX_CheckPerspective, sub_004FAC80 -> D2Win_GetArchive, sub_004309B0_ClearState -> MAINMENUS_ClearLaunchState, sub_004B9070 -> MONSTER_SendPosition, sub_0052DF40/0052F6E0 -> GAME_UnlockDebugGame / GAME_LockDebugGame, sub_0055A2A0 -> ITEMS_Duplicate, sub_0058CFD0 -> sub_0058CFD0_Nop. Each built alone; left: TEXTURE_CelDraw, CUNIT_GetPlayerUnit, D2Win_10142_CompUnitDestroy (a unit changes under the real name), sub_004FA550 (D2Client.h/D2Launch.h declare it with another return type than D2WinApi.h's D2WIN_Shutdown: a type question for lane 1). namecount: no unit moves. Link debt (fresh compile, #562 -> branch): 5,424 -> 5,394; different_identifier D2Client 1,243 -> 1,223, D2Game 127 -> 118, D2Launch -2, D2Multi -1; rose: none. Audit guard: no count rose. **VERIFIED 47119da8afa1f59fc0ed2e2c875c00c22ec200e1**, Game.exe identical, 14,927 / 14,927 placed, borrowed code 0, borrowed data 199 B (main's). Clean against #562 and the open lane 12/14 branches that touch these files (lane12/bulk-types-d2client-2 already conflicts with main in CmdTbl.cpp).
 
 
@@ -231,6 +233,8 @@ Lane 11's part of COORDINATOR "LANES 1 AND 11: NEW CHATS": (a) different_identif
 - Sun Nov 29 21:27 PST 2026: **Question (pile 3):** where are names.json and Blizzard's lists in docs/names/? Neither is in main (#557), on coord, or in this workspace. If they are on your machine, could you push them (or say where)? Parked; doing backlog meanwhile.
 
 ### Status
+
+- 10:53 PT: ph-data-1 Ready. Ready: ph-decl-1, ph-data-1. Lane 14's lane-11 list: functions done where they keep units equal; the data left needs a static made external or a type settled. Next from the backlog in names/data.
 
 - 10:33 PT: ph-decl-1 Ready (-30 refs). Next: the data half of lane 14's list.
 
