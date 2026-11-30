@@ -65,7 +65,7 @@ extern D2NpcButtonStrc gaNpcButtons[4]; // 0x007BC9E0
 
 
 
-#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt(&gszEmptyAssertText, FOG_GetReturnAddress(), line); exit(-1); }
+#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
 #define OFFSET(T,F) ((unsigned int)&(((T*)0)->F))
 
@@ -2375,7 +2375,7 @@ static const Unicode* INV_GetClassNameText(unsigned int nClass)
         return 0;
     }
 
-    FOG_DisplayHalt(&gszEmptyAssertText, FOG_GetReturnAddress(), 0x69C);
+    FOG_DisplayHalt("", FOG_GetReturnAddress(), 0x69C);
     exit(-1);
 }
 
@@ -2385,7 +2385,7 @@ static void __stdcall INV_AppendEtherealSocketed(D2UnitStrc* pItem, Unicode* pTe
     int bEthereal = 0;
     Unicode wszLabel[16];
     const Unicode* pColorEnd = D2LANG_GetStringFromTblIndex(0xF9E);
-    sub_00526F20(wszLabel, &gszEmptyAssertText, 15);
+    sub_00526F20(wszLabel, "", 15);
     sub_005267E0(pText, wszLabel);
     if (ITEMS_CheckItemFlag(pItem, 0x400000, 0x6C1, ".\\UI\\inv.cpp"))
     {
@@ -7211,7 +7211,7 @@ void __fastcall INV_BuildItemName(D2UnitStrc* pItem, Unicode* pOut, int nMaxLen)
                 break;
             }
             default:
-                FOG_DisplayHalt(&gszEmptyAssertText, FOG_GetReturnAddress(), 0x8CE);
+                FOG_DisplayHalt("", FOG_GetReturnAddress(), 0x8CE);
                 exit(-1);
             }
         }

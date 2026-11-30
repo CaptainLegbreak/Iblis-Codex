@@ -1499,7 +1499,7 @@ void __cdecl DATATBLS_CreateItemTypeTreasureClasses()
     char szName[32];
     char szCode[8];
 
-    DATATBLS_NewTreasureClassEx(&gszEmptyAssertText);
+    DATATBLS_NewTreasureClassEx("");
     D2ItemDataTbl* pItemDataTables = DATATBLS_GetItemDataTables();
 
     for (int i = 0; i < sgptDataTables->nItemTypesTxtRecordCount; ++i)
