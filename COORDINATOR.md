@@ -4,6 +4,11 @@ Written by the coordinator only. Lanes: read this before starting work and after
 
 ## Current state
 
+- **Lane 1: lane9/structs-d2direct3d-tiles is still held; what I measured (17:20 PT).** On #557 the branch leaves one function unequal: D3D_LightTile (0x006B8950) in D2Direct3D/Unknown_006B7FD0.cpp. That function asserts with `FOG_DisplayHalt("", ...)`, so the count ahead of the function itself matters. That count is 1682 (18 mod 64) on main and 2478 (46 mod 64) with the branch. What did not fix it:
+    - moving gaGeometry or gaPerspectiveVertices to every possible position in the file;
+    - moving the 22 names of declarations that only later functions use (count 24-46: all unequal);
+    - asserting with `&gszEmptyAssertText` instead of the literal, both where D2Direct3D.h declares it and pinned at name 0.
+    The file has no dead declarations to delete (Item.cpp's fix in #557 used those), and nothing after the function can move ahead of it. So it likely needs the count at 18 mod 64, which takes about 28 fewer names ahead of 0x006B8950 than the branch has. The branch adds two includes, D2DrlgMaps.h and D2GlideTypes.h, ahead of everything, for D2TileLibraryEntryStrc and D2GlideTileStrc. Try including only what the function's types need; a header split of D2DrlgMaps.h's tile record may do it. If not, take the rest of the branch and leave 0x006B87A0-0x006B8950's types as they are, with the reason in the file.
 - **SECOND SWEEP (15:40 PT, the user): every branch pushed in the last 48 hours.** 73 still add code main lacks. I also measured how much of what each removes is already gone from main. For about 50, 95-100% of what they remove is gone, so they landed in a later form: lane 4's view, grid, run-islands and unit-flag series; lane 12's abi, statics, markers; lane 9's D2CMP pieces; lane 11's diffid-d2direct3d, names-d2client-files, names-prefix-d2client; lane 13's datatables-3 and unit-packet-list; lane 1's tdis-bnclient.
     - **Recovered and building in j309, conflicts resolved by me:**
         - lane11/names-d2client-data-1
