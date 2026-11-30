@@ -10,6 +10,14 @@ it is on main; from #473, based on main.
 - **From the coordinator (05:10 PT Sun): handover.** Lanes 2, 3 and 9 have gone silent. You take lane 3's accepted /Ob1 flag stack (it goes FIRST once posted), then lane 3's volatile survey. Details are in COORDINATOR.md, under "HANDOVER (05:10 PT Sun)". Fit it into your queue right after what you're building now.
 - **From the coordinator (14:40 PT Sun): lanes 2-9 and 15 have stopped.** You take lane 15's private prototypes into module headers (the biggest pile), plus your header-rename round; the list is in COORDINATOR.md under "HANDOVER (14:40 PT Sun)". Fit it in after what you're building now.
 ## Ready
+- Sun Nov 29 21:25 PST 2026: **lane12/bulk-rename-d2client** 17165e96b VERIFIED tree 270759e9a99f1eeda668afa6283c1d37ad469017
+  (on bulkverify 102f1f288, on pin-all): item 3a for D2Client, tools/bulkrename.py --apply-only through tools/bulkverify.py.
+  49 pairs applied in 40 files; the full build sent 29 back (20 compile errors, mostly declarations retyped to a type
+  the file doesn't see or a caller using the old type; 9 NOT_ALL_EQUAL), 11 files kept. VERIFIED in 2 rounds (the
+  commit message's tree hash is wrong, a bulkverify bug fixed in fbc93d9ff; the hash here is vbuild's). linkdebt vs
+  pin-all: 6,565 -> 6,498 (different_identifier -67: D2Client -66, D2Common -1; no module rises). auditguard: no count
+  rose. Reverted list: lanes/lane12.md, Notes ("bulk-rename-d2client reverts"). Overlaps header-rename-d2client
+  (27 names); take whichever lands first, the other's rerun takes what's left.
 - Sun Nov 29 20:40 PST 2026: **lane12/pin-all** 2b173734c VERIFIED tree ae6414e94de52f7eb1f2ba8c2202aeacae4d9c82 (on main
   3ed5b1f9e, merges clean): the user's item 1. `tools/namecount.py --unpinned` now exits 0: no known sensitive symbol a
   header can still move. **MissileTbls.cpp pinned**: DATATBLS_LoadMissilesTxt (0x00661B20) depends on the whole block of
@@ -21,7 +29,7 @@ it is on main; from #473, based on main.
   literals; Wall2's is first made in WALL2_PrepareWallCells, ahead of it). Full build equal. linkdebt vs main: 6,565 ->
   6,565 (no module rises). auditguard: no count rose. **Lane 13:** those three plus the ten older "no" rows are yours.
 - Sun Nov 29 20:40 PST 2026: **lane12/bulkverify** 102f1f288 VERIFIED tree a310ec9457b5f5924e42333f86c10ebb78b7eb42 (on
-  pin-all; tools only): the user's item 2, tools/bulkverify.py. Applies any command line to a clean worktree, full build,
+  pin-all; tools only; fbc93d9ff on top fixes its tree hash, verified build to follow): the user's item 2, tools/bulkverify.py. Applies any command line to a clean worktree, full build,
   sends back each unit that is NOT_ALL_EQUAL or COMPILE_ERROR (its own file, or the changed headers it includes) until
   VERIFIED, commits, and reports each revert with the unit's status and first error. Tried on D2Win's renames: 4 files
   changed, 3 reverted (compile errors), 1 kept, VERIFIED in 2 rounds. linkdebt 6,565 -> 6,565; auditguard flat.
@@ -236,6 +244,36 @@ it is on main; from #473, based on main.
   (unsigned short)nLayerArg;`) if that keeps its bytes. I won't do either without a ruling.
 
 ## Notes for other lanes
+- **bulk-rename-d2client reverts (21:25 PT), hand work for lanes 1 and 13**: the D2Client renames the full build sent back, by file (COMPILE_ERROR = a type lane 1 can fix; NOT_ALL_EQUAL = count-sensitive or compiler-shaped, lane 13):
+  - D2Client/DRAW/dLightMap.cpp: COMPILE_ERROR error C2664: 'D2GFX_DebugDraw' : cannot convert parameter 1 from 'unsigned int [64][64]' to 'unsigned int *'
+  - D2Client/ENGINE/GfxUtil.cpp: COMPILE_ERROR error C2556: 'int CUNIT_GetPathTargetUnit(D2UnitStrc *)' : overloaded function differs only by return type from 'D2UnitStrc *CUNIT_GetPathTa
+  - D2Client/GAME/Game.cpp: COMPILE_ERROR error C2446: '!=' : no conversion from 'Context *' to 'D2DrlgActStrc *'
+  - D2Client/GAME/PalShift.cpp: COMPILE_ERROR error C2440: 'initializing' : cannot convert from 'void *' to 'const unsigned char *'
+  - D2Client/GAME/View.cpp: COMPILE_ERROR error C2371: 'gpSummitCel' : redefinition; different basic types
+  - D2Client/GAME/Wall2.cpp: COMPILE_ERROR error C2440: 'initializing' : cannot convert from 'void **' to 'D2TileStrc *'
+  - D2Client/SKILLS/Skills.cpp: COMPILE_ERROR error C2440: '=' : cannot convert from 'int' to 'D2UnitStrc *'
+  - D2Client/Sound/SoundHdr.cpp: COMPILE_ERROR error C2440: 'return' : cannot convert from 'int *' to 'int'
+  - D2Client/UI/Hireables.cpp: COMPILE_ERROR error C2440: '=' : cannot convert from 'D2HirelingIconRecordStrc *' to 'void **'
+  - D2Client/UI/Party.cpp: COMPILE_ERROR error C2440: 'return' : cannot convert from 'void *' to 'int'
+  - D2Client/UI/QuestLog.cpp: NOT_ALL_EQUAL 0x004A4110
+  - D2Client/UI/SkillDesc.cpp: COMPILE_ERROR error C2664: 'SKILLDESC_ThrowDamageCallback' : cannot convert parameter 7 from 'int' to 'D2SkillStrc *'
+  - D2Client/UI/dialog.cpp: COMPILE_ERROR error C2040: 'gpDialogList' : 'int' differs in levels of indirection from 'D2ClientDialogStrc *'
+  - D2Client/UI/npcmenu.cpp: COMPILE_ERROR error C2371: 'gnHirelingName' : redefinition; different basic types
+  - D2Client/UI/npcmenu_004B5C60.cpp: NOT_ALL_EQUAL 0x004B5C60
+  - D2Client/UI/panel.cpp: NOT_ALL_EQUAL 0x00497A40 0x00497E00
+  - D2Client/UI/text.cpp: COMPILE_ERROR error C2664: 'TEXT_DrawTextBoxAt' : cannot convert parameter 2 from 'int *' to 'D2RectStrc *'
+  - D2Client/UNIT/Item.cpp: NOT_ALL_EQUAL 0x004C3C00
+  - D2Client/UNIT/Player.cpp: NOT_ALL_EQUAL 0x00461250
+  - D2Client/UNIT/UnitMode.cpp: COMPILE_ERROR error C2732: linkage specification contradicts earlier specification for 'STATES_CheckState'
+  - D2Client/Unknown_0047A980.cpp: COMPILE_ERROR error C2371: 'gdwClientFlags' : redefinition; different basic types
+  - D2Client/Unknown_004DCAA0.cpp: COMPILE_ERROR error C2679: binary '=' : no operator found which takes a right-hand operand of type 'int' (or there is no acceptable conversion)
+  - D2Client/Unknown_004E4670.cpp: COMPILE_ERROR error C2373: 'gaSetMaskToBonusMappingTable' : redefinition; different type modifiers
+  - D2Common/ITEMS/Items.cpp: COMPILE_ERROR error C2556: 'char ITEMS_GetInventoryPage(D2UnitStrc *)' : overloaded function differs only by return type from 'unsigned char ITEMS_GetInve
+  - D2Common/Unknown_0063F690.cpp: COMPILE_ERROR error C2653: 'Unicode' : is not a class or namespace name
+  - D2Game/ITEMS/ItemMode.cpp: NOT_ALL_EQUAL 0x00563470
+  - D2Game/MONSTER/MonsterMode.cpp: NOT_ALL_EQUAL 0x005A6B70 0x005A7C20
+  - D2Game/Quests/QUESTS.CPP: NOT_ALL_EQUAL 0x005440A0
+  - D2Game/UNIT/SUNITNPC.CPP: NOT_ALL_EQUAL 0x00579510
 - Sun Nov 29 3:14 PST 2026, **for lanes 8 and 1 (type_disagreement): renames bulkrename put back because a type differs in use.** Each is a reference whose definition's name is known, but whose declared type the unit uses differently; renaming needs the use typed first. Module, file, old name, the compiler's complaint with the definition's prototype:
 - Sat Nov 28 15:24 PST 2026, **for lane 2 (the coordinator's 15:05 ruling: the register-shim group is yours; I write only in this file,
   so it is here rather than in lanes/lane2.md's Questions).** Calls written so the caller leaves a register alone,
