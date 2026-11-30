@@ -560,7 +560,7 @@ static Unicode* CHARSEL_GetClassName(Unicode* pBuffer, int nClass); // 0x00437F6
 static int CHARSEL_IsTestRealm(const Unicode* pName); // 0x00437D20
 
 
-extern int gnGlobal_00779DC4;                                                                               // 0x00779DC4
+extern int gnCharEntryCount;                                                                               // 0x00779DC4
 
 
 extern "C" const char gszCharSelFile[];                                                            // 0x006D4DBC
@@ -589,7 +589,7 @@ static int CHARSEL_IsNotListedCode(int nValue); // 0x00438030
 #include "gen/data/Source/D2Launch/Src/CharSel/gnSelectionB.inc"
 #include "D2ClientDecls.h"
 
-extern int gnCount_00779DC4; // 0x00779DC4
+extern int gnCharEntryCount; // 0x00779DC4
 
 static D2LaunchCharEntryStrc* gpCurrentCharEntry; // 0x00779DC0
 
@@ -619,7 +619,7 @@ void __stdcall sub_00505360_SetAnimFlags(void*,unsigned int); // 0x00505360
 
 extern int gnLaunchMode;                                                                               // 0x007795EC
 
-extern int gnGlobal_0070CC04;                                                                               // 0x0070CC04
+extern int gnSelectionA;                                                                               // 0x0070CC04
 
 extern int gnGlobal_0070CC08;                                                                               // 0x0070CC08
 
@@ -1388,7 +1388,7 @@ static int __stdcall CHARSEL_AddCharEntry(const char* szName, const char* szStat
         gpCharList = pEntry;
     }
 
-    gnGlobal_00779DC4 += 1;
+    gnCharEntryCount += 1;
     CHARSEL_RefreshCharList();
     gdwGlobal_00779DA4 = 1;
     return 1;
@@ -1524,9 +1524,9 @@ int __cdecl CHARSEL_UpdateSelection()
 int __cdecl CHARSEL_Redraw()
 {
     if(FOG_IsExpansion()) {CHARSEL_UpdateSelection();return 1;}
-    if(!gnCount_00779DC4) gnSelected=0;
+    if(!gnCharEntryCount) gnSelected=0;
     int row=gnSelected-gnTopRow;
-    CONTROL_SetEnabled(gpControl_007799F4,gnCount_00779DC4>0 && gnSelected>gnSelectionA && gnSelected!=gnSelectionB ? 1:0);
+    CONTROL_SetEnabled(gpControl_007799F4,gnCharEntryCount>0 && gnSelected>gnSelectionA && gnSelected!=gnSelectionB ? 1:0);
     CONTROL_SetEnabled(gpControl_00779C68,1);
     if(row>=0 && row<gnVisibleRows) {
         if(gnSelected==gnSelectionA && gbFlag_00779DD8) {
@@ -1544,7 +1544,7 @@ int __cdecl CHARSEL_Redraw()
     }
     if(gnTopRow>0) CONTROL_SetVisible(gpScrollUpButton,1);
     else CONTROL_SetVisible(gpScrollUpButton,0); // 0x004F9740
-    if(gnTopRow+gnVisibleRows<gnCount_00779DC4) CONTROL_SetVisible(gpScrollDownButton,1);
+    if(gnTopRow+gnVisibleRows<gnCharEntryCount) CONTROL_SetVisible(gpScrollDownButton,1);
     else CONTROL_SetVisible(gpScrollDownButton,0); // 0x004F9740
     int index=0;
     D2LaunchCharEntryStrc* entry=gpCharList;
@@ -2400,7 +2400,7 @@ void __stdcall CHARSEL_HandleCharList(const char* szName, unsigned char* pPacket
         if (gnLaunchMode != 1)
             nText = 0x141A;
         const Unicode* wszText = D2LANG_GetStringFromTblIndex(nText);
-        gnGlobal_0070CC04 = gnGlobal_00779DC4;
+        gnSelectionA = gnCharEntryCount;
         CHARSEL_CreateNotice(wszTitle, wszText, 1, 0xC);
     }
 
@@ -2445,7 +2445,7 @@ void __stdcall CHARSEL_HandleCharList(const char* szName, unsigned char* pPacket
         const Unicode* wszTitle = D2LANG_GetStringFromTblIndex(0x2B3B);
         Unicode wszEmpty;
         wszEmpty.wChar = 0;
-        gnGlobal_0070CC08 = gnGlobal_00779DC4;
+        gnGlobal_0070CC08 = gnCharEntryCount;
         CHARSEL_CreateNotice(wszTitle, &wszEmpty, 2, 0x12);
     }
 
