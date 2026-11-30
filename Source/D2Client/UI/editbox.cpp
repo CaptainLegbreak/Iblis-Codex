@@ -155,7 +155,6 @@ extern D2ButtonStringStrc gaButtonStrings[]; // 0x007275A8
 
 int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
 
-void __fastcall sub_00526F20_ToUnicode(Unicode* pDst, const char* szSrc, int nMaxLength); // 0x00526F20
 
 
 
@@ -328,12 +327,12 @@ void EditBoxImplementation::Draw()
 void EditBoxImplementation::SetValue(int nValue)
 {
     char szBuffer[0x14];
-    sprintf(szBuffer, szIntFormat_006D57BC, nValue);
+    sprintf(szBuffer, gszFormatD, nValue);
     if (strlen(szBuffer) > nMaxLength)
     {
         szBuffer[nMaxLength - 1] = 0;
     }
-    sub_00526F20_ToUnicode(pText, szBuffer, nMaxLength);
+    Unicode::win2Unicode(pText, szBuffer, nMaxLength);
     const int nLength = UNICODE_StrLen(pText);
     nCaret = nLength;
     nTextLength = nLength;
@@ -343,7 +342,7 @@ void EditBoxImplementation::SetValue(int nValue)
 // 0x004BB530
 void EditBoxImplementation::SetText(const char* szText)
 {
-    sub_00526F20_ToUnicode(pText, szText, nMaxLength);
+    Unicode::win2Unicode(pText, szText, nMaxLength);
     const int nLength = UNICODE_StrLen(pText);
     nCaret = nLength;
     nTextLength = nLength;
@@ -777,7 +776,7 @@ EditBoxImplementation::EditBoxImplementation(int nX, int nY, int nTextWidth, int
     Unicode wszDigits[11];
     memset(wszDigits, 0, sizeof(wszDigits));
     D2Win_10127_SetFont(nFont);
-    sub_00526F20_ToUnicode(wszDigits, szDigits, 11);
+    Unicode::win2Unicode(wszDigits, szDigits, 11);
     if (nTextWidth <= 0)
     {
         this->nTextWidth = D2Win_10121_GetTextWidth(wszDigits) / 10 * (nMaxLength + 2);

@@ -471,7 +471,7 @@ void __fastcall VIEW_StartTimerDelay(int nDelay)
 {
     if (nDelay > 0 && gnTimerEnd == 0)
     {
-        gnTimerEnd = sub_00410A80_GetTime() + nDelay;
+        gnTimerEnd = SYSTEM_GetSyncTime() + nDelay;
     }
 }
 
@@ -504,7 +504,7 @@ void __cdecl CUNIT_DrawCountdown()
 {
     unsigned short wszTextBuf[256];
     Unicode* wszText = (Unicode*)wszTextBuf;
-    const int nNow = sub_00410A80_GetTime();
+    const int nNow = SYSTEM_GetSyncTime();
     if (!gnTimerEnd || gnTimerEnd <= nNow)
         return;
 // build: symbol ?gnTimerUnitId@* 0x007129D4
@@ -797,7 +797,7 @@ void __cdecl VIEW_EventObject178Request()
 // 0x0046B3A0
 void __cdecl VIEW_StartTimer()
 {
-    gnTimerEnd = sub_00410A80_GetTime() + 0x5A;
+    gnTimerEnd = SYSTEM_GetSyncTime() + 0x5A;
 // build: symbol ?gnLevelEffectTick@* 0x007129D0
     gnLevelEffectTick = 0;
 }

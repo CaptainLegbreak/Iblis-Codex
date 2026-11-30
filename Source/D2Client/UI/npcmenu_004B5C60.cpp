@@ -80,7 +80,6 @@ void __fastcall ROSTER_SetCtrlState(D2ClientDialogStrc* pDialog, int nValue);   
 void __fastcall DIALOG_AddTextLine(D2ClientDialogStrc* pDialog, const Unicode* wszText, int nArg8, int nArgC,
     int nArg10, int nArg14, int (__cdecl* pfnCallback)(), int nArg1C);                                      // 0x004B85F0
 Unicode* __fastcall sub_005267E0(Unicode* pDst, const Unicode* pSrc);                                     // 0x005267E0
-void __fastcall sub_00526F20_ToUnicode(Unicode* pDst, const char* szSrc, int nMaxLength);                   // 0x00526F20
 
 #include "D2ClientNpcMenu.h"
 
@@ -169,7 +168,7 @@ int __cdecl NPCMENU_ShowMainMenu()
             Unicode::strcat(wszText, D2LANG_GetStringFromTblIndex(0xF9D));
             Unicode::strcat(wszText, D2LANG_GetStringFromTblIndex(0xF9B));
             wsprintfA(szNumber, "%2u", nLevel);
-            sub_00526F20_ToUnicode(wszNumber, szNumber, 9);
+            Unicode::win2Unicode(wszNumber, szNumber, 9);
             Unicode::strcat(wszText, wszNumber);
             Unicode::strcat(wszText, D2LANG_GetStringFromTblIndex(0xF9B));
             Unicode::strcat(wszText, D2LANG_GetStringFromTblIndex(0xF9B));
@@ -179,7 +178,7 @@ int __cdecl NPCMENU_ShowMainMenu()
             Unicode::strcat(wszText, D2LANG_GetStringFromTblIndex(0xF9D));
             Unicode::strcat(wszText, D2LANG_GetStringFromTblIndex(0xF9B));
             wsprintfA(szNumber, "%2u", nHitpoints);
-            sub_00526F20_ToUnicode(wszNumber, szNumber, 9);
+            Unicode::win2Unicode(wszNumber, szNumber, 9);
             Unicode::strcat(wszText, wszNumber);
             Unicode::strcat(wszText, D2LANG_GetStringFromTblIndex(0xF9B));
             Unicode::strcat(wszText, D2LANG_GetStringFromTblIndex(0xF9B));
@@ -189,7 +188,7 @@ int __cdecl NPCMENU_ShowMainMenu()
             Unicode::strcat(wszText, D2LANG_GetStringFromTblIndex(0xF9D));
             Unicode::strcat(wszText, D2LANG_GetStringFromTblIndex(0xF9B));
             wsprintfA(szNumber, "%2u", nDefense);
-            sub_00526F20_ToUnicode(wszNumber, szNumber, 9);
+            Unicode::win2Unicode(wszNumber, szNumber, 9);
             Unicode::strcat(wszText, wszNumber);
             Unicode::strcat(wszText, D2LANG_GetStringFromTblIndex(0xF9B));
             Unicode::strcat(wszText, D2LANG_GetStringFromTblIndex(0xF9B));
@@ -199,7 +198,7 @@ int __cdecl NPCMENU_ShowMainMenu()
             Unicode::strcat(wszText, D2LANG_GetStringFromTblIndex(0xF9D));
             Unicode::strcat(wszText, D2LANG_GetStringFromTblIndex(0xF9B));
             wsprintfA(szNumber, "%2u", nGold);
-            sub_00526F20_ToUnicode(wszNumber, szNumber, 9);
+            Unicode::win2Unicode(wszNumber, szNumber, 9);
             Unicode::strcat(wszText, wszNumber);
             Unicode::strcat(wszHover, D2LANG_GetStringFromTblIndex(0xF9B));
             Unicode::strcat(wszHover, D2LANG_GetStringFromTblIndex(0xF9B));

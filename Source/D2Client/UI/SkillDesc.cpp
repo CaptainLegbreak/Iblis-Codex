@@ -364,7 +364,7 @@ static int __stdcall SKILLDESC_AddMissileElemRate(D2UnitStrc* pUnit, Unicode* ws
 
 static inline float GetEnvironVolume_Inline()
 {
-    return sub_00473C40() ? sub_00473C80() : 0.0f;
+    return GFX_IsRainLevel() ? GFX_GetWeatherPhaseLevel() : 0.0f;
 }
 
 #define MINIMUM(a,b) (((a) < (b)) ? (a) : (b))
@@ -484,12 +484,12 @@ int __stdcall SKILLDESC_AddSummonDamageBonus(D2UnitStrc* pUnit, Unicode* wszText
 // 0x004E4200
 float __cdecl SKILLDESC_GetFloatIfEnabled()
 {
-    if (!sub_00473C40())
+    if (!GFX_IsRainLevel())
     {
         return 0.0f;
     }
 
-    return sub_00473C80();
+    return GFX_GetWeatherPhaseLevel();
 }
 
 
@@ -901,10 +901,10 @@ void __fastcall SKILLDESC_UpdateEnvironSounds(unsigned int dwTick)
             nSound = pEnv->nDayAmbience;
         }
     }
-    int nSecond = sub_00473C40() ? 0x40 : 0;
+    int nSecond = GFX_IsRainLevel() ? 0x40 : 0;
     if (GetEnvironVolume_Inline() != 0.0f)
     {
-        const float fVolume = !sub_00473C40() ? 0.0f : sub_00473C80();
+        const float fVolume = !GFX_IsRainLevel() ? 0.0f : GFX_GetWeatherPhaseLevel();
         nVolume = (int)(fVolume * 255.0);
     }
     if (nSound != gnEnvironSoundId)
@@ -982,7 +982,7 @@ void __fastcall SKILLDESC_UpdateEnvironSounds(unsigned int dwTick)
     {
         if (nAmbient != gnEnvironAmbientId)
         {
-            gnAmbientDelay = sub_004E4120(pEnv->nEventDelay / 3) + pEnv->nEventDelay;
+            gnAmbientDelay = SKILLDESC_RandomSpread(pEnv->nEventDelay / 3) + pEnv->nEventDelay;
             gnAmbientTick = dwTick - SKILLDESC_RollPlayerSeed(gnAmbientDelay);
             gnEnvironAmbientId = nAmbient;
         }
@@ -993,11 +993,11 @@ void __fastcall SKILLDESC_UpdateEnvironSounds(unsigned int dwTick)
             {
                 const int nSign = SKILLDESC_RollPlayerSeed(2) ? 1 : -1;
                 const int nPan = SKILLDESC_RandomInRange(0x1C2, 0x2EE) * nSign;
-                const int nPanVolume = sub_004E4120(0x64);
+                const int nPanVolume = SKILLDESC_RandomSpread(0x64);
 // build: symbol ?SOUNDINST_MoveSound@* 0x004B99A0
                 SOUNDINST_MoveSound(nHandle, nPan, nPanVolume, 0);
                 gnAmbientTick = dwTick;
-                gnAmbientDelay = sub_004E4120(pEnv->nEventDelay / 3) + pEnv->nEventDelay;
+                gnAmbientDelay = SKILLDESC_RandomSpread(pEnv->nEventDelay / 3) + pEnv->nEventDelay;
             }
         }
     }

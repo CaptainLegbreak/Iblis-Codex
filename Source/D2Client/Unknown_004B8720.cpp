@@ -74,7 +74,6 @@ Unicode gwszTradePartnerName[16]; // 0x007C0E84
 
 extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, size_t nSize); // 0x00681EB0
 
-void __fastcall sub_00526F20_ToUnicode(Unicode* pDst, const char* szSrc, int nMaxLength); // 0x00526F20
 
 
 
@@ -555,7 +554,7 @@ int __cdecl MONSTER_PollWait()
             INV_ResetNpcCursor();
             gnTradeState = 0;
             MONSTER_CloseWait(0);
-            sub_00477EE0();
+            INV_SendLeaveGame();
             WINMAIN_SetExitApplication(0);
             GAME_SetCinematicExit(1);
             GAME_RequestExit();
@@ -579,7 +578,7 @@ void __fastcall TEXT_SetNameFromPacket(D2GSPacketSrv78* pPacket)
     char szName[16];
     memcpy(szName, pPacket->szName, 16);
     szName[15] = 0;
-    sub_00526F20_ToUnicode(gwszTradePartnerName, szName, 16);
+    Unicode::win2Unicode(gwszTradePartnerName, szName, 16);
     gnTradePartnerUnitId = pPacket->dwPlayerGUID;
 }
 

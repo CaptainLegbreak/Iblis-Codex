@@ -143,7 +143,7 @@ extern int gdwSongPositionTick; // 0x007C89E0
 
 extern D2TimedHintStrc gtTimedHint; // 0x007C89E4
 
-extern void* gpGlobal_007A0634; // 0x007A0634
+extern D2DrlgActStrc* gpAct; // 0x007A0634
 
 int __cdecl GAME_GetTickCounter2(); // 0x0044DB00
 
@@ -1016,7 +1016,7 @@ void __fastcall ITEM_ReleaseItemUnit(D2UnitStrc* pUnit)
         pUnit->pInventory = 0;
     }
 
-    if (gpGlobal_007A0634)
+    if (gpAct)
     {
         UNITS_FreeCollisionPath(pUnit);
         D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pUnit);
@@ -3350,7 +3350,7 @@ D2UnitStrc* __fastcall ITEM_HandleBodyGridSwap(D2GSPacketSrv9D* pPacket)
             {
                 if (!INVENTORY_PlaceItemInBeltSlot(hInventory, pItem, CLIENTS_GetUnitX(pItem)))
                 {
-                    sub_00477EE0();
+                    INV_SendLeaveGame();
                     WINMAIN_SetExitApplication(0);
                     GAME_SetCinematicExit(1);
                     GAME_RequestExit();

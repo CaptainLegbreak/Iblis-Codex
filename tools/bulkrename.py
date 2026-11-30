@@ -448,33 +448,125 @@ def main():
         b = {os.path.basename(h) for h in hs}
         return sorted(u for u in units if includes_of(orig[u] if u in orig else read(u)) & b)
 
-    # every set is tried with the items already kept; a set that changes a unit is halved, so one bad item costs
-    # only itself. Items are ordered by file, so a half stays within a few units.
-    def trial(sel):
-        ch = apply(sel)
-        mine = set()
-        for it in sel:
-            mine |= files_of(it)
-        hs = [f for f in ch if f.lower().endswith((".h", ".hpp", ".inl")) and f in mine]
-        us = sorted((set(f for f in ch if f in units) & mine) | set(includers(hs)))
-        return build(us, jobs)
+    # One build with every item applied finds the units that change. Items that touch none of them are kept
+    # outright; the rest are halved, each set built only over the changed units it touches, so one bad item
+    # costs only itself. A last build over everything kept confirms the result. Progress goes to a journal
+    # (--journal, default the report's name + .json), so a run that is stopped resumes with --resume.
+    journal = opt(a, "--journal", report + ".json")
+    key = lambda it: [it[0], it[1]]
+    unkey = lambda k: (k[0], k[1])
 
-    stack = [sorted(work, key=lambda it: (sorted(files_of(it))[:1], it[0]))]
-    keep = set()
+    def units_of(it):
+        fs = files_of(it)
+        hs = [f for f in fs if f.lower().endswith((".h", ".hpp", ".inl"))]
+        return (set(f for f in fs if f in units)) | set(includers(hs))
+
+    def trial(sel, over=None):
+        apply(sel)
+        us = set()
+        for it in sel:
+            us |= units_of(it)
+        if over is not None:
+            us &= over
+        return build(sorted(us), jobs) if us else []
+
+    def save(state):
+        with open(journal + ".tmp", "w") as w:
+            json.dump(state, w)
+        os.replace(journal + ".tmp", journal)
+
+    order = sorted(work, key=lambda it: (sorted(files_of(it))[:1], it[0]))
+    if "--resume" in a and os.path.exists(journal):
+        st = json.load(open(journal))
+        bad = set(st["bad"]); keep = set(unkey(k) for k in st["keep"])
+        stack = [[unkey(k) for k in s] for s in st["stack"]]
+        put_back.update(st["put_back"])
+        print("resumed: %d kept, %d sets to try" % (len(keep), len(stack)), flush=True)
+    else:
+        print("first build: %d items" % len(order), flush=True)
+        bad = set(trial(set(order)))
+        keep = set(it for it in order if not (units_of(it) & bad))
+        stack = [[it for it in order if it not in keep]]
+        print("first build: %d units change; %d items kept, %d to halve" % (len(bad), len(keep), len(stack[0])), flush=True)
+    state = lambda: {"bad": sorted(bad), "keep": [key(i) for i in keep], "stack": [[key(i) for i in s] for s in stack],
+                     "put_back": put_back}
+    strict = "--strict-errors" in a              # match a compile error to an item by its new name only
+
+    def retriage():
+        # every item still to try, built with what is kept, over the units known to change: the items that touch
+        # none of the units still changing are kept, and the halving starts again on the rest
+        nonlocal bad, stack
+        rest = [it for s in stack for it in s]
+        if not rest:
+            return
+        while True:
+            b = set(trial(keep | set(rest), over=bad))
+            # a compile error that names an item's new name, or a type only its new declaration uses, puts that
+            # item back at once, without halving down to it
+            named = set()
+            for u in b:
+                pth = os.path.join(ROOT, "out", "obj", u.replace("/", "_").rsplit(".", 1)[0] + ".json")
+                try:
+                    r = json.load(open(pth))
+                except (OSError, ValueError):
+                    continue
+                if r.get("status") != "COMPILE_ERROR":
+                    continue
+                for l in r.get("output", "").split("\n"):
+                    if ": error" in l:
+                        named |= set(re.findall(r"'([A-Za-z_]\w*)'", l))
+            hit = []
+            for it in rest:
+                o = it[0]; d = declaration_of(o) or ""
+                if pairs[o][0] in named or not strict and any(re.search(r"\b%s\b" % re.escape(n), d) for n in named
+                                               if n not in ("int", "void", "char", "return", "strcpy")):
+                    hit.append(it)
+            if not hit:
+                break
+            for it in hit:
+                rest.remove(it)
+                for u in units_of(it) & b:
+                    put_back.setdefault(u, []).append("%s: %s" % (it[0], why_bad(u)))
+            print("retriage: %d units change; %d items named by their compile errors, put back" % (len(b), len(hit)), flush=True)
+        bad = b
+        keep.update(it for it in rest if not (units_of(it) & b))
+        stack = [[it for it in rest if it not in keep]]
+        print("retriage: %d units change; %d kept, %d to halve" % (len(b), len(keep), len(stack[0])), flush=True)
+
+    if "--resume" in a:
+        retriage()
+    save(state())
     while stack:
+        if stack and len(stack[-1]) == 0:
+            stack.pop(); continue
         s = stack.pop()
         if not s:
-            continue
-        b = trial(keep | set(s))
+            save(state()); continue
+        b = trial(keep | set(s), over=set().union(*[units_of(i) for i in s]) & bad)
         if not b:
-            keep |= set(s); continue
-        if len(s) == 1:
+            keep |= set(s)
+        elif len(s) == 1:
             nc = namecount_reading(sorted(b))
             for u in b:
                 put_back.setdefault(u, []).append("%s: %s%s" % (s[0][0], why_bad(u), ("; " + nc[u]) if nc.get(u) else ""))
-            continue
-        k = len(s) // 2
-        stack.append(s[k:]); stack.append(s[:k])
+            save(state())
+            retriage()
+        else:
+            k = len(s) // 2
+            stack.append(s[k:]); stack.append(s[:k])
+        save(state())
+        print("  %d kept, %d sets left" % (len(keep), len(stack)), flush=True)
+    while True:                                 # the confirming build over everything kept
+        b = set(trial(keep))
+        if not b:
+            break
+        drop = [it for it in keep if units_of(it) & b]
+        print("confirming build: %d units change; %d items put back" % (len(b), len(drop)), flush=True)
+        for it in drop:
+            keep.discard(it)
+            for u in units_of(it) & b:
+                put_back.setdefault(u, []).append("%s: changes with the other renames" % it[0])
+        save(state())
     apply(keep)
     done = collections.Counter()
     for o, f in keep:

@@ -2172,7 +2172,7 @@ void __fastcall CUNIT_SetUnitPosition(D2UnitStrc* pUnit, int nX, int nY, int bFl
                 D2LevelsTxt* pNewLevel = DATATBLS_GetLevelsTxtRecord(DUNGEON_GetLevelIdFromRoom(pRoom));
                 if (pOldLevel->nPal != pNewLevel->nPal)
                 {
-                    sub_004FB480_SetActA(pNewLevel->nPal);
+                    PALETTE_LoadActPalette(pNewLevel->nPal);
 // build: symbol ?D2CMPPalShiftSetAct@* 0x00600C00
                     D2CMPPalShiftSetAct(pNewLevel->nPal);
                 }

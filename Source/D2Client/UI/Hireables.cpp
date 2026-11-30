@@ -324,7 +324,7 @@ void __stdcall INV_DrawIconNumber(int nValue, int nX)
         wszText[i].wChar = 0;
     }
     char szNumber[0x20];
-    sprintf(szNumber, szIntFormat_006D57BC, nValue);
+    sprintf(szNumber, gszFormatD, nValue);
     memset(wszText, 0, sizeof(wszTextBuf));
     UNICODE_ToUnicode(wszConverted, szNumber, 32);
     Unicode::strncpy(wszText, wszConverted, 32);
@@ -749,7 +749,7 @@ void __cdecl VIEW_DrawHelpPanelCel()
 {
     D2GfxDataStrc tContext;
     memset(&tContext, 0, sizeof(tContext));
-    tContext.pCelFile = sub_00454600();
+    tContext.pCelFile = GAME_GetBuySellButtonCells();
     tContext.nFrame = (gbHelpCloseButtonDown != 0) + 10;
     tContext.nDirection = 0;
     if (D2GFX_GetResolutionMode() == 2)

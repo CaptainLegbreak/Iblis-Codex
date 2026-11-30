@@ -319,7 +319,6 @@ Unicode* __fastcall sub_005267E0(Unicode* pDst, const Unicode* pSrc); // 0x00526
 
 int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
 
-void __fastcall sub_00526F20_ToUnicode(Unicode* pDst, const char* szSrc, int nMaxLength); // 0x00526F20
 
 // build: symbol ??__EgwszCost_007C0DF5@@YAXXZ 0x006CAD10
 Unicode gwszCost_007C0DF5[40]; // 0x007C0DF5
@@ -1490,7 +1489,7 @@ int __fastcall NPCMENU_GetTradeCostText(D2UnitStrc* pItem, int bService, int* pC
     Unicode wszCost[20];
     char szCost[20];
     wsprintfA(szCost, gszFormatD, *pCost);
-    sub_00526F20_ToUnicode(wszCost, szCost, 19);
+    Unicode::win2Unicode(wszCost, szCost, 19);
     Unicode::strcat(pText, wszCost);
     return 1;
 }
@@ -1644,7 +1643,7 @@ void __cdecl NPCMENU_ShowTradeDialog()
             Unicode wszCost[10];
             char szCost[12];
             wsprintfA(szCost, gszFormatD, nCost);
-            sub_00526F20_ToUnicode(wszCost, szCost, 9);
+            Unicode::win2Unicode(wszCost, szCost, 9);
             sub_005267E0(gwszCost_007C0DF5, wszCost);
         }
 
@@ -2700,7 +2699,7 @@ void __cdecl NPCMENU_BuildNpcMenu()
             Unicode wszNumber[10] = {0,0,0,0,0,0,0,0,0,0};
             char szNumber[12];
             wsprintfA(szNumber,gszFormatD,nCost);
-            sub_00526F20_ToUnicode(wszNumber,szNumber,9);
+            Unicode::win2Unicode(wszNumber,szNumber,9);
             Unicode::strcat(wszLine,wszNumber);
             if(!nCost)bEnabled=0;
         }
@@ -2719,7 +2718,7 @@ void __cdecl NPCMENU_BuildNpcMenu()
                 char szNumber[12];
                 nCount*=100;
                 wsprintfA(szNumber,gszFormatD,nCount);
-                sub_00526F20_ToUnicode(wszNumber,szNumber,9);
+                Unicode::win2Unicode(wszNumber,szNumber,9);
                 Unicode::strcat(wszLine,wszNumber);
             }
             else sub_005267E0(wszLine,D2LANG_GetStringFromTblIndex(0xFB4));

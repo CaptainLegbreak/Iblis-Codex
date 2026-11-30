@@ -547,7 +547,7 @@ void __cdecl exit(int nCode); // 0x00681E09
 
 
 
-extern D2DrlgActStrc* gpDrlgAct_007A0634; // 0x007A0634
+extern D2DrlgActStrc* gpAct; // 0x007A0634
 
 
 
@@ -704,7 +704,6 @@ Unicode* __fastcall SCMD_StripColorCodes(Unicode* pString)
     return pString;
 }
 
-void __fastcall sub_00526F20_ToUnicode(Unicode* pDst, const char* szSrc, int nMaxLength);                  // 0x00526F20
 
 // 0x004523A0
 Unicode* __fastcall SCMD_FormatRangeText(Unicode* pText, int nFirst, int nSecond)
@@ -727,12 +726,12 @@ Unicode* __fastcall SCMD_FormatRangeText(Unicode* pText, int nFirst, int nSecond
         sub_005267E0(wszBuffer, D2LANG_GetStringFromTblIndex(0xF9A));
         char szDigit[4];
         wsprintfA(szDigit, "%c", (char)(nFirst + '0'));
-        sub_00526F20_ToUnicode(wszDigit, szDigit, 2);
+        Unicode::win2Unicode(wszDigit, szDigit, 2);
         Unicode::strcat(wszBuffer, wszDigit);
         Unicode::strcat(wszBuffer, pText);
         Unicode::strcat(wszBuffer, D2LANG_GetStringFromTblIndex(0xF9A));
         wsprintfA(szDigit, "%c", (char)(nSecond + '0'));
-        sub_00526F20_ToUnicode(wszDigit, szDigit, 2);
+        Unicode::win2Unicode(wszDigit, szDigit, 2);
         Unicode::strcat(wszBuffer, wszDigit);
         sub_005267E0(pText, wszBuffer);
     }
@@ -997,14 +996,14 @@ void __fastcall SCMD_HandleSetClientInSight(D2GSPacketSrv07* pPacket)
 {
     unsigned short nX = pPacket->nX;
     unsigned short nY = pPacket->nY;
-    if (!gpDrlgAct_007A0634)
+    if (!gpAct)
     {
         FOG_DisplayHalt("", FOG_GetReturnAddress(), 0x58A);
         exit(-1);
     }
     D2UnitStrc* pPlayer = CUNIT_GetPlayerUnit();
     void* pRoom = pPlayer ? UNITS_GetRoom(pPlayer) : 0;
-    DUNGEON_SetClientIsInSight(gpDrlgAct_007A0634, pPacket->nLevelId, nX, nY, pRoom);
+    DUNGEON_SetClientIsInSight(gpAct, pPacket->nLevelId, nX, nY, pRoom);
 }
 
 // 0x0045CB20
@@ -1012,14 +1011,14 @@ void __fastcall SCMD_HandleUnsetClientInSight(D2GSPacketSrv08* pPacket)
 {
     unsigned short nX = pPacket->nX;
     unsigned short nY = pPacket->nY;
-    if (!gpDrlgAct_007A0634)
+    if (!gpAct)
     {
         FOG_DisplayHalt("", FOG_GetReturnAddress(), 0x59E);
         exit(-1);
     }
     D2UnitStrc* pPlayer = CUNIT_GetPlayerUnit();
     void* pRoom = pPlayer ? UNITS_GetRoom(pPlayer) : 0;
-    DUNGEON_UnsetClientIsInSight(gpDrlgAct_007A0634, pPacket->nLevelId, nX, nY, pRoom);
+    DUNGEON_UnsetClientIsInSight(gpAct, pPacket->nLevelId, nX, nY, pRoom);
 }
 
 // 0x0045C8E0
@@ -1240,7 +1239,7 @@ void __fastcall SCMD_HandleReassignUnit(const D2GSPacketSrv15* pPacket)
     if (pRoom)
     {
         pUnit->nAct = DRLG_GetActNoFromLevelId(DUNGEON_GetLevelIdFromRoom(pRoom));
-        pUnit->pDrlgAct = gpDrlgAct_007A0634;
+        pUnit->pDrlgAct = gpAct;
         if (pUnit->pDynamicPath)
         {
             if (pUnit->dwUnitType == UNIT_PLAYER)
@@ -2066,9 +2065,9 @@ void __fastcall SCMD_HandleInitEnvironment(D2GSPacketSrv53* pPacket)
 {
     const int nIndex = pPacket->nCycleIndex;
     const int nTicks = pPacket->nTicks;
-    if (gpDrlgAct_007A0634 == CUNIT_GetPlayerUnit()->pDrlgAct)
+    if (gpAct == CUNIT_GetPlayerUnit()->pDrlgAct)
     {
-        ENVIRONMENT_InitializeEnvironment(gpDrlgAct_007A0634, CUNIT_GetPlayerRoom(), nIndex, nTicks, pPacket->nEclipse);
+        ENVIRONMENT_InitializeEnvironment(gpAct, CUNIT_GetPlayerRoom(), nIndex, nTicks, pPacket->nEclipse);
         CUNIT_UpdateObjectsForPeriod();
 
         D2UnitStrc* pPlayer = CUNIT_GetPlayerUnit();

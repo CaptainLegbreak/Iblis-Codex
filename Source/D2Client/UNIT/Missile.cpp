@@ -6610,9 +6610,9 @@ static inline int RollOffset(D2UnitStrc* pUnit, int nRange)
 void __fastcall MISSILE_SpawnPeriodicMissile(D2UnitStrc* pOwner, D2UnitStrc* pUnit, int nMissileId, int nFrame, int nLevel)
 {
     D2MissilesTxt* pMissilesTxtRecord = 0;
-    if (nMissileId >= 0 && nMissileId < sgptDataTable->nMissilesTxtRecordCount)
+    if (nMissileId >= 0 && nMissileId < sgptDataTables->nMissilesTxtRecordCount)
     {
-        pMissilesTxtRecord = &sgptDataTable->pMissilesTxt[nMissileId];
+        pMissilesTxtRecord = &sgptDataTables->pMissilesTxt[nMissileId];
     }
 
     if (!pMissilesTxtRecord)

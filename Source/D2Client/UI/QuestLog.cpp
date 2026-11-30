@@ -1735,7 +1735,7 @@ void __cdecl QUESTLOG_DrawQuestPage()
         }
     }
 
-    tDraw.pCelFile = sub_00454600();
+    tDraw.pCelFile = GAME_GetBuySellButtonCells();
     tDraw.nFrame = (gtQuestLog.bCloseButtonDown != 0) + 0xA;
     TEXTURE_CelDraw(&tDraw, gnPanelOffsetX + 0x116, gnScreenHeight + gnPanelOffsetY - 0x3A, -1, 5, 0);
 

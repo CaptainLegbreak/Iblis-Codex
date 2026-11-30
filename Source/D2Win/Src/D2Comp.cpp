@@ -125,7 +125,6 @@ extern "C" unsigned int __cdecl strlen(const char* szString);
 
 int __fastcall FONT_GetPartialTextWidth(const Unicode* wszText, int nTextLength); // 0x005017D0
 
-void __fastcall sub_00526F20_ToUnicode(Unicode* pDst, const char* szSrc, int nMaxLength); // 0x00526F20
 
 
 extern "C" const char gszExcelDirectory[]; // 0x006D8ED4
@@ -1027,7 +1026,7 @@ int __stdcall D2COMP_TruncateTextToWidth(Unicode* wszText, int nMaxWidth)
         strcat(szText, "...");
     }
 
-    sub_00526F20_ToUnicode(wszText, szText, 299);
+    Unicode::win2Unicode(wszText, szText, 299);
     return nCount;
 }
 

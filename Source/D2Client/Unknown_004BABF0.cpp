@@ -205,7 +205,6 @@ int ButtonImplementation::OnLButtonUp(SMSGHANDLER_PARAMS* pMsg)
 
 int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
 
-void __fastcall sub_00526F20_ToUnicode(Unicode* pDst, const char* szSrc, int nMaxLength); // 0x00526F20
 
 
 
@@ -373,7 +372,7 @@ ButtonImplementation::ButtonImplementation(int nX, int nY, int nStringSlot, int 
     unk0x2C = 0;
     D2GfxDataStrc tContext;
     memset(&tContext, 0, sizeof(tContext));
-    tContext.pCelFile = sub_00454600();
+    tContext.pCelFile = GAME_GetBuySellButtonCells();
     tContext.nDirection = 0;
     tContext.nFrame = nBaseFrame;
     D2CelStrc* pCel = CelGetHandle(&tContext);
@@ -390,7 +389,7 @@ void ButtonImplementation::Draw()
 {
     D2GfxDataStrc tCelContext;
     memset(&tCelContext, 0, sizeof(tCelContext));
-    tCelContext.pCelFile = sub_00454600();
+    tCelContext.pCelFile = GAME_GetBuySellButtonCells();
     tCelContext.nFrame = f_20 + nBaseFrame;
     tCelContext.nDirection = 0;
     sub_004F6480(&tCelContext, nX, nY, -1, 5, 0);

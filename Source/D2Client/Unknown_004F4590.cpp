@@ -9,9 +9,9 @@ int __fastcall SOUNDINST_PlaySound(int nSoundId, D2UnitStrc* pUnit, int nDelay, 
 
 static inline D2SkillsTxt* DATATBLS_GetSkillsTxtRecord(int nSkillId)
 {
-    if (nSkillId >= 0 && nSkillId < sgptDataTable->nSkillsTxtRecordCount)
+    if (nSkillId >= 0 && nSkillId < sgptDataTables->nSkillsTxtRecordCount)
     {
-        return &sgptDataTable->pSkillsTxt[nSkillId];
+        return &sgptDataTables->pSkillsTxt[nSkillId];
     }
     return 0;
 }

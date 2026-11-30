@@ -245,7 +245,6 @@ const Unicode* __fastcall CUNIT_GetUnitName(D2UnitStrc* pUnit); // 0x00464A60
 
 
 
-void __fastcall sub_00526F20_ToUnicode(Unicode* pDst, const char* szSrc, int nMaxLength); // 0x00526F20
 
 
 int __fastcall UI_GetHoverRect(D2RectStrc* pRect); // 0x00454880
@@ -808,7 +807,7 @@ static void __stdcall UI_GetPlayerHoverName(D2UnitStrc* pUnit, Unicode* pDst, in
         unsigned short wszName[0x80];
         for (int i = 0; i < 0x80; i++)
             wszName[i] = 0;
-        sub_00526F20_ToUnicode((Unicode*)wszName, szName, 0x80);
+        Unicode::win2Unicode((Unicode*)wszName, szName, 0x80);
         UNICODE_FormatText(pDst, (Unicode*)wszName, D2LANG_GetStringFromTblIndex(0x90B), nMaxLength, STRTABLE_GetLanguage());
         *pFlag = 1;
         return;
@@ -823,7 +822,7 @@ static void __stdcall UI_GetPlayerHoverName(D2UnitStrc* pUnit, Unicode* pDst, in
     {
         *pFlag = 1;
     }
-    sub_00526F20_ToUnicode(pDst, szName, 0x80);
+    Unicode::win2Unicode(pDst, szName, 0x80);
 }
 
 // 0x00452BE0
@@ -867,7 +866,7 @@ static int __stdcall UI_GetRosterHoverName(D2UnitStrc* pUnit, Unicode* pDst, int
     {
         return 1;
     }
-    const char* szName = sub_0047A1F0(nIndex);
+    const char* szName = ROSTER_GetNameEx(nIndex);
     if (!szName)
     {
         return 0;
@@ -1240,7 +1239,7 @@ static int UI_CanSetUIVar(int nUIVar, int nState)
                     MSG_SendHeaderOnly(0x41);
                     if (WINMAIN_IsHardcore())
                     {
-                        sub_00477EE0();
+                        INV_SendLeaveGame();
                         gbPositionalSound = 0;
                         gbGameServerReady = 0;
                         WINMAIN_SetCharDiedFlag();
@@ -1377,7 +1376,7 @@ void __cdecl UI_DrawStoredUnitNumber()
     char szText[12];
     Unicode wszText[12];
     wsprintfA(szText, gszFormatD, nValue);
-    sub_00526F20_ToUnicode(wszText, szText, 12);
+    Unicode::win2Unicode(wszText, szText, 12);
     D2Win_10117_DrawText(wszText, 600, 25, 4, 0);
 }
 
@@ -2119,13 +2118,13 @@ void __fastcall UI_DrawUnitHover(D2UnitStrc* pUnit)
                 if (szName)
                 {
                     sprintf(szOwner, " (%s) ", szName);
-                    sub_00526F20_ToUnicode(wszOwner, szOwner, 0x80);
+                    Unicode::win2Unicode(wszOwner, szOwner, 0x80);
                     Unicode::strcat(wszText, wszOwner);
                 }
                 else if (strlen(sub_004BDFD0_GetObjectText(pUnit)))
                 {
                     sprintf(szOwner, " (%s) ", sub_004BDFD0_GetObjectText(pUnit));
-                    sub_00526F20_ToUnicode(wszOwner, szOwner, 0x80);
+                    Unicode::win2Unicode(wszOwner, szOwner, 0x80);
                     Unicode::strcat(wszText, wszOwner);
                 }
             }
@@ -3298,11 +3297,11 @@ void __fastcall UI_DrawUnitHoverName(D2UnitStrc* pUnit)
             {
                 Unicode wszParen[2];
                 char szParen[] = "(";
-                sub_00526F20_ToUnicode(wszParen, szParen, 2);
+                Unicode::win2Unicode(wszParen, szParen, 2);
                 Unicode::strcat((Unicode*)wszText, wszParen);
                 Unicode::strcat((Unicode*)wszText, D2LANG_GetStringFromTblIndex(0x90B));
                 strcpy(szParen, ")");
-                sub_00526F20_ToUnicode(wszParen, szParen, 2);
+                Unicode::win2Unicode(wszParen, szParen, 2);
                 Unicode::strcat((Unicode*)wszText, wszParen);
             }
             Unicode::strcat((Unicode*)wszText, D2LANG_GetStringFromTblIndex(0xF9B));

@@ -120,7 +120,7 @@ AsyncData* __fastcall FOG_AsyncDataLoadFileEx(void* hArchive, const char* szFile
 char* __fastcall FOG_inet_ntoa(int nAddress); // 0x0040E080
 char* __fastcall MAINMENUS_GetSlotName(int nIndex); // 0x00430B50
 char* __stdcall SStrUpper(char* szString); // 0x004141E0
-const char* __fastcall sub_0047A1F0(int nIndex); // 0x0047A1F0
+char* __fastcall ROSTER_GetNameEx(int nUnitId); // 0x0047A1F0
 const char* __fastcall sub_0047A210(D2UnitStrc* pUnit); // 0x0047A210
 const char* __fastcall sub_004BDFD0_GetObjectText(D2UnitStrc* pUnit); // 0x004BDFD0
 const char* __stdcall D2CMPGetGfxFileExtension(int bAllowCompressed); // 0x005FE1F0
@@ -161,7 +161,7 @@ extern "C" const char gszFormatLd[]; // 0x006D9BE8
 extern "C" const char gszFmtPlusD[]; // 0x006DBE90
 extern "C" const char gszFmtPlusDecimal[]; // 0x006DBE9C
 extern "C" const char gszFmtPlusRange[]; // 0x006DBEA4
-extern "C" const char szIntFormat_006D57BC[]; // 0x006D57BC
+extern "C" const char gszFormatD[]; // 0x006D57BC
 extern "C" const char gszFormatI[]; // 0x006D6454
 extern "C" const char gszPlus[]; // 0x006DBEC4
 extern "C" const char gszQuote[]; // 0x006D9BF4
@@ -188,7 +188,7 @@ extern "C" int __stdcall sub_00420290_QueueMessage(Message*); // 0x00420290
 extern "C" int gnSubsystemActive; // 0x007A0458
 extern D2ConfigStrc* gpClientConfig; // 0x007A0438
 extern D2ClientListEntryStrc* gpListEntries; // 0x00724264
-extern D2DataTablesStrc* sgptDataTable; // 0x00744304
+extern D2DataTablesStrc* sgptDataTables; // 0x00744304
 extern D2ConfigStrc* gpLaunchRecord; // 0x007795D4
 extern D2MsgRecordChunkStrc* gpMsgRecordChunk_0070F7A0; // 0x0070F7A0
 extern D2UIVarRecordStrc* gapUIVarRecords[]; // 0x00711130
@@ -215,7 +215,7 @@ extern char gszOldPassword[]; // 0x00779550
 extern const char gszCUnitFile[]; // 0x006D6A48
 extern const char gszDataGlobal_006D4118[]; // 0x006D4118
 extern const char gszEmptyString[]; // 0x006CC837
-extern const char gszFormatInt_006D57BC[]; // 0x006D57BC
+extern const char gszFormatD[]; // 0x006D57BC
 extern const char* gaszQuestCelNames[]; // 0x006DA2C8
 extern const int gaHitRingX[18]; // 0x006DB540
 extern const int gaHitRingY[18]; // 0x006DB588
@@ -372,19 +372,19 @@ extern void* gpChatBuffer_007BB5F4; // 0x007BB5F4
 extern D2ClientDialogStrc* gpGoldPanel; // 0x007A27A0
 extern void* gpRunButtonCel; // 0x007BEF0C
 extern void* gpStateButtonCel; // 0x007BEF70
-float __cdecl sub_00473C80(); // 0x00473C80
+float __cdecl GFX_GetWeatherPhaseLevel(); // 0x00473C80
 float __stdcall FOG_10083_Cos_LUT(int nAngle); // 0x0040B330
 float __stdcall FOG_10084_Sin_LUT(int nAngle); // 0x0040B350
 int __cdecl STRTABLE_GetLanguage(); // 0x00525150
 int __cdecl FOG_IsHandlingError(); // 0x00407FF0
 int __cdecl FOG_IsExpansion(); // 0x00408F20
 int __cdecl sub_0040EB10(); // 0x0040EB10
-int __cdecl sub_00410A80_GetTime(); // 0x00410A80
+long __cdecl SYSTEM_GetSyncTime(); // 0x00410A80
 int __cdecl MAINMENUS_HasSaveFiles(); // 0x00430BC0
 int __cdecl UI_IsLoadingScreenActive(); // 0x00454840
 int __cdecl sub_00468730_GetMouseX(); // 0x00468730
 int __cdecl sub_00468740_GetMouseY(); // 0x00468740
-int __cdecl sub_00473C40(); // 0x00473C40
+int __cdecl GFX_IsRainLevel(); // 0x00473C40
 int __cdecl UNITMODE_GetPlayerSoundEnviron(); // 0x004817A0
 int __cdecl INV_IsSellMode(); // 0x00489860
 int __cdecl TEXT_CloseText(); // 0x004A08C0
@@ -462,7 +462,7 @@ int __fastcall GFXUTIL_IsCelOnScreen(D2CelStrc* pCel, int nX, int nY, int nArg4)
 // Also in D2ClientFuncs.h; kept here because inv_0048DD90.cpp's code changes with the number of declarations before it.
 int __fastcall GFXUTIL_InitUnitCelContext(D2GfxDataStrc* pToken, D2UnitStrc* pUnit, int nArg34, int nArg40, int nArg0, int* pItemId, unsigned char nComponent, int nMode); // 0x004DBB50
 int __fastcall GFXUTIL_GetComponentsMaxHeight(D2UnitStrc* pUnit, D2GfxLayerHeaderStrc* pHeader, unsigned char* pLayers, int* pOut, int nDirection, int nFrame); // 0x004DBD30
-int __fastcall sub_004E4120(int nRange); // 0x004E4120
+extern "C" int __fastcall SKILLDESC_RandomSpread(int nRange); // 0x004E4120
 int __fastcall sub_004F2260_GetSkillCount(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel); // 0x004F2260
 int __fastcall CONTROL_IsEnabled(D2WinControlStrc* pControl); // 0x004F9710
 int __fastcall D2Win_10127_SetFont(int nFont); // 0x00502EF0
@@ -610,7 +610,7 @@ int __stdcall PATH_PlaceUnitAtDestination(D2DynamicPathStrc* pDynamicPath, D2Uni
 int __stdcall D2QSSOCKET_SendPacket(void* pConnection, const unsigned char* pBuffer, int nSize); // 0x006BC8A0
 int* __fastcall sub_004AE110_GetAiTimer(D2UnitStrc* pUnit); // 0x004AE110
 short __stdcall TEXT_GetStringIdOfMenuType2Node(D2TextHeaderStrc* pTextHeader, int nNodeId); // 0x006613C0
-unsigned char __cdecl sub_0047AA20_GetClassOverride(); // 0x0047AA20
+int __cdecl DLIGHTMAP_GetCTemp(); // 0x0047AA20
 unsigned char __cdecl INV_IsCinematicBusy(); // 0x00483350
 unsigned char __stdcall D2Win_10034_MixRGB(unsigned char nRed, unsigned char nGreen, unsigned char nBlue); // 0x004FB180
 unsigned char __stdcall DATATBLS_GetMudFromLevelsTxt(int nLevelId); // 0x0061DC20
@@ -658,8 +658,8 @@ void __cdecl AUTOMAP_LoadAutomapLayer(); // 0x00458750
 void __cdecl CMDTBL_RestoreHotkeys(); // 0x00469D50
 void __cdecl sub_00472610(); // 0x00472610
 void __cdecl DLIGHTMAP_RunLightPass(); // 0x00475800
-void __cdecl sub_00477EE0(); // 0x00477EE0
-void __cdecl sub_00480340(); // 0x00480340
+void __cdecl INV_SendLeaveGame(); // 0x00477EE0
+void __cdecl WARDENCLIENT_ResetWarden(); // 0x00480340
 void __cdecl INV_ResetNpcState(); // 0x00487B30
 void __cdecl INV_RestoreSelectedShopButton(); // 0x00488F10
 void __cdecl INV_QuestCodeUpdate(); // 0x0048A540
@@ -749,7 +749,7 @@ void __fastcall SKILLS_AttachMissileLight(D2UnitStrc* pUnit, int nAuraFunc); // 
 void __fastcall SKILLSPAL_DrawMotionTrail(D2UnitStrc* pUnit, int nArg, int bForward); // 0x004C9990
 void __fastcall UNITSND_AddUnitSfx(D2UnitStrc* pUnit, int nHandle); // 0x004CA8A0
 void __fastcall UNITSND_UpdateFootsteps(D2UnitStrc* pUnit); // 0x004CAF60
-void __fastcall sub_004CBDE0_PetCommand(int nPetId, char bFlag, int nSkill); // 0x004CBDE0
+void __fastcall UNITSND_PlayEventSound(int nUnitId, unsigned char nUnitType, unsigned short nEvent); // 0x004CBDE0
 void __fastcall UNITSND_AddUnitSoundRefs(D2UnitStrc* pUnit, int nValue); // 0x004CC160
 void __fastcall UNITSND_UpdateUnitSound(D2UnitStrc* pUnit, int nMode, int nArg); // 0x004CC5B0
 void __fastcall MISSILE_InitFromOwner(D2UnitStrc* pMissile); // 0x004CC870
@@ -759,11 +759,11 @@ void __fastcall GFXUTIL_SetMotionFlag10(D2UnitStrc* pUnit, int nArg); // 0x004DA
 void __fastcall GFXUTIL_SetGfxEntryByte(D2UnitStrc* pUnit, int nIndex, unsigned char nValue); // 0x004DB1C0
 void __fastcall sub_004DC7B0(D2UnitStrc* pUnit, unsigned int nColor, int nArg); // 0x004DC7B0
 void __fastcall GFXUTIL_ApplySoundEnviron(int nEnvironId); // 0x004DF6C0
-void __fastcall sub_004DF7B0(void* pStream); // 0x004DF7B0
+void __fastcall SOUNDINST_StopSlot(void* pStream); // 0x004DF7B0
 void __fastcall CONTROL_SetVisible(D2WinControlStrc* pControl, int bSet); // 0x004F9740
 void __stdcall D2Win_10179_UpdatePaletteFlash(); // 0x004FB0D0
 void __fastcall D2Win_10176_StartPaletteFlash(int bActive); // 0x004FB130
-void __fastcall sub_004FB480_SetActA(unsigned char nAct); // 0x004FB480
+int __fastcall PALETTE_LoadActPalette(unsigned char nAct); // 0x004FB480
 void __fastcall TEXTBOX_AddAnsiText(D2WinControlStrc* pControl, const char* szText); // 0x004FCF80
 void __fastcall FONT_FreeSplitText(D2SplittedTextStrc* pLines); // 0x005028A0
 void __fastcall D2SOUND_SetStreamChannelValue(int nValue); // 0x005148F0
@@ -893,7 +893,7 @@ void __stdcall sub_00649190_SetPathMode(D2UnitStrc* pUnit, int nMode); // 0x0064
 void __stdcall PATH_SetUnitAliveCollision(D2UnitStrc* pUnit, int bSkip); // 0x00649FF0
 void __stdcall MISSILE_SetAnimSpeed(D2UnitStrc* pMissile, int nAnimSpeed); // 0x0064A690
 void __stdcall PATH_RecacheRoomIfNeeded(D2DynamicPathStrc* pPath); // 0x00650590
-void* __cdecl sub_00454600(); // 0x00454600
+D2CelFileStrc* __cdecl GAME_GetBuySellButtonCells(); // 0x00454600
 void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
 void* __fastcall FOG_AsyncDataGetBuffer(AsyncData* pAsyncData); // 0x0040A9E0
 void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430

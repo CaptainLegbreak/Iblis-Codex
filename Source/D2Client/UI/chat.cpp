@@ -925,7 +925,6 @@ void __cdecl CHAT_DrawImeCandidates()
 
 
 
-void __fastcall sub_00526F20_ToUnicode(Unicode* pDst, const char* szSrc, int nMaxLength);                   // 0x00526F20
 
 
 
@@ -975,7 +974,7 @@ void __cdecl CHAT_DrawChatPanel()
         switch (gnImeState)
         {
         case 0:
-            sub_00526F20_ToUnicode(wszLanguage, "Alphanumeric", 20);
+            Unicode::win2Unicode(wszLanguage, "Alphanumeric", 20);
             D2Win_10117_DrawText(wszLanguage, 0x14, gnScreenHeight - 0x80, 0, 0);
             break;
 

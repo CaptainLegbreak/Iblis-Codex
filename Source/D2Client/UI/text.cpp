@@ -323,7 +323,6 @@ extern "C" int __cdecl atoi(const char* szString); // 0x00681EBB
 
 
 
-void __fastcall sub_00526F20_ToUnicode(Unicode* pDst, const char* szSrc, int nMaxLength); // 0x00526F20
 
 
 
@@ -1979,7 +1978,7 @@ static bool TEXT_ConvertHoverText(int nLangId, Unicode* wszText, const char* szT
 {
     if (nLangId != 7 && nLangId != 0xC && nLangId != 6 && nLangId != 9)
     {
-        sub_00526F20_ToUnicode(wszText, szText, 0x100);
+        Unicode::win2Unicode(wszText, szText, 0x100);
         return true;
     }
 
@@ -2270,7 +2269,7 @@ static int TEXT_FormatPartyEvent(Unicode* pOut, D2GSPacketSrv5A* pPacket)
         strcpy(szName, ROSTER_GetEntryName(pRecord));
     else
         szName[0] = 0;
-    sub_00526F20_ToUnicode(wszName, szName, 16);
+    Unicode::win2Unicode(wszName, szName, 16);
     switch (pPacket->nParam)
     {
     case 1:
@@ -2339,7 +2338,7 @@ void __fastcall TEXT_HandleEventMessage(D2GSPacketSrv5A* pPacket)
     case 10:
         if (pPacket->szText[0])
         {
-            sub_00526F20_ToUnicode(wszName, pPacket->szText, 16);
+            Unicode::win2Unicode(wszName, pPacket->szText, 16);
             sub_005267E0(wszBuffer, wszName);
             Unicode::strcat(wszBuffer, D2LANG_GetStringFromTblIndex(0x1026));
             break;
@@ -2353,19 +2352,19 @@ void __fastcall TEXT_HandleEventMessage(D2GSPacketSrv5A* pPacket)
         sub_005267E0(wszBuffer, D2LANG_GetStringFromTblIndex(0xFCF));
         break;
     case 8:
-        sub_00526F20_ToUnicode(wszName, pPacket->szText, 16);
+        Unicode::win2Unicode(wszName, pPacket->szText, 16);
         sub_005267E0(wszBuffer, wszName);
         Unicode::strcat(wszBuffer, D2LANG_GetStringFromTblIndex(0xFCC));
         break;
     case 0:
         D2_ASSERT(UNICODE_StrLen(D2LANG_GetStringFromTblIndex(0xE37)) < 0x104, 0x114C);
-        sub_00526F20_ToUnicode(wszName, pPacket->szText, 16);
+        Unicode::win2Unicode(wszName, pPacket->szText, 16);
         sub_005267E0(wszBuffer, wszName);
         Unicode::strcat(wszBuffer, D2LANG_GetStringFromTblIndex(0xE37));
         break;
     case 1:
         D2_ASSERT(UNICODE_StrLen(D2LANG_GetStringFromTblIndex(0xE38)) < 0x104, 0x1152);
-        sub_00526F20_ToUnicode(wszName, pPacket->szText, 16);
+        Unicode::win2Unicode(wszName, pPacket->szText, 16);
         sub_005267E0(wszBuffer, wszName);
         Unicode::strcat(wszBuffer, D2LANG_GetStringFromTblIndex(0xE38));
         break;
@@ -2373,11 +2372,11 @@ void __fastcall TEXT_HandleEventMessage(D2GSPacketSrv5A* pPacket)
         if (CUNIT_GetPlayerUnit() && !strcmp(pPacket->szText, ROSTER_GetUnitName(CUNIT_GetPlayerUnit())))
             break;
         D2_ASSERT(UNICODE_StrLen(D2LANG_GetStringFromTblIndex(0xE39)) < 0x104, 0x115C);
-        sub_00526F20_ToUnicode(wszName, pPacket->szText, 16);
+        Unicode::win2Unicode(wszName, pPacket->szText, 16);
         if (strlen(&pPacket->szText[16]))
         {
             Unicode wszAccount[16];
-            sub_00526F20_ToUnicode(wszAccount, &pPacket->szText[16], 16);
+            Unicode::win2Unicode(wszAccount, &pPacket->szText[16], 16);
             UNICODE_Sprintf(0x132, wszBuffer, D2LANG_GetStringFromTblIndex(0xE3B), wszName, wszAccount);
             break;
         }
@@ -2385,11 +2384,11 @@ void __fastcall TEXT_HandleEventMessage(D2GSPacketSrv5A* pPacket)
         break;
     case 3:
         D2_ASSERT(UNICODE_StrLen(D2LANG_GetStringFromTblIndex(0xE3A)) < 0x104, 0x116A);
-        sub_00526F20_ToUnicode(wszName, pPacket->szText, 16);
+        Unicode::win2Unicode(wszName, pPacket->szText, 16);
         if (strlen(&pPacket->szText[16]))
         {
             Unicode wszAccount[16];
-            sub_00526F20_ToUnicode(wszAccount, &pPacket->szText[16], 16);
+            Unicode::win2Unicode(wszAccount, &pPacket->szText[16], 16);
             UNICODE_Sprintf(0x132, wszBuffer, D2LANG_GetStringFromTblIndex(0xE3C), wszName, wszAccount);
             break;
         }
@@ -2397,25 +2396,25 @@ void __fastcall TEXT_HandleEventMessage(D2GSPacketSrv5A* pPacket)
         break;
     case 4:
         D2_ASSERT(UNICODE_StrLen(D2LANG_GetStringFromTblIndex(0xE3D)) < 0x104, 0x1178);
-        sub_00526F20_ToUnicode(wszName, pPacket->szText, 16);
+        Unicode::win2Unicode(wszName, pPacket->szText, 16);
         sub_005267E0(wszBuffer, wszName);
         Unicode::strcat(wszBuffer, D2LANG_GetStringFromTblIndex(0xE3D));
         break;
     case 13:
         D2_ASSERT(UNICODE_StrLen(D2LANG_GetStringFromTblIndex(0xE44)) < 0x104, 0x117E);
-        sub_00526F20_ToUnicode(wszName, pPacket->szText, 16);
+        Unicode::win2Unicode(wszName, pPacket->szText, 16);
         sub_005267E0(wszBuffer, wszName);
         Unicode::strcat(wszBuffer, D2LANG_GetStringFromTblIndex(0xE44));
         break;
     case 5:
         D2_ASSERT(UNICODE_StrLen(D2LANG_GetStringFromTblIndex(0xE3E)) < 0x104, 0x1184);
-        sub_00526F20_ToUnicode(wszName, pPacket->szText, 16);
+        Unicode::win2Unicode(wszName, pPacket->szText, 16);
         sub_005267E0(wszBuffer, wszName);
         Unicode::strcat(wszBuffer, D2LANG_GetStringFromTblIndex(0xE3E));
         break;
     case 6:
     {
-        sub_00526F20_ToUnicode(wszName, pPacket->szText, 16);
+        Unicode::win2Unicode(wszName, pPacket->szText, 16);
         const Unicode* pKiller;
         int nStringId;
         int bFound = 0;
@@ -2424,7 +2423,7 @@ void __fastcall TEXT_HandleEventMessage(D2GSPacketSrv5A* pPacket)
         case 0:
             if (strlen(&pPacket->szText[16]))
             {
-                sub_00526F20_ToUnicode(wszName2, &pPacket->szText[16], 16);
+                Unicode::win2Unicode(wszName2, &pPacket->szText[16], 16);
                 nStringId = 0xE40;
                 pKiller = wszName2;
                 bFound = 1;
@@ -2486,7 +2485,7 @@ void __fastcall TEXT_HandleEventMessage(D2GSPacketSrv5A* pPacket)
             TEXT_PrintPartyText(wszBuffer, pPacket->nColor);
         return;
     case 11:
-        sub_00526F20_ToUnicode(wszName, pPacket->szText, 16);
+        Unicode::win2Unicode(wszName, pPacket->szText, 16);
         UNICODE_Sprintf(0x132, wszBuffer, D2LANG_GetStringFromTblIndex(0x69B), wszName);
         break;
     case 15:
@@ -2746,7 +2745,7 @@ void __cdecl TEXT_DrawPanelFrame()
     TEXTURE_CelDraw(&tContext, gnPanelOffsetX, gnScreenHeight + gnPanelOffsetY - 0x31, -1, 5, 0);
     tContext.nFrame = 3;
     TEXTURE_CelDraw(&tContext, gnPanelOffsetX + 0x100, gnScreenHeight + gnPanelOffsetY - 0x31, -1, 5, 0);
-    tContext.pCelFile = sub_00454600();
+    tContext.pCelFile = GAME_GetBuySellButtonCells();
     tContext.nFrame = 10;
     TEXTURE_CelDraw(&tContext, gnPanelOffsetX + 0x115, gnScreenHeight + gnPanelOffsetY - 0x3D, -1, 5, 0);
 }

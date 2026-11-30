@@ -560,7 +560,7 @@ int __fastcall QSERVERNT_ServiceSlot(D2QueueServerStrc* pServer, int nSlot, unsi
                     EnterCriticalSection(&pClient->tLock);
                     pClient->tRead.nFlags &= ~4;
                     pClient->nReadBytes += nBytes;
-                    pClient->nLastTick = sub_00410A80_GetTime();
+                    pClient->nLastTick = SYSTEM_GetSyncTime();
                     LeaveCriticalSection(&pClient->tLock);
 // build: symbol ?QSERVER_ProcessReceived@* 0x006C08A0
                     QSERVER_ProcessReceived(pServer, pClient);

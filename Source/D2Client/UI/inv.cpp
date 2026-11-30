@@ -231,7 +231,7 @@ void __fastcall ARCHIVE_FreeClientCellFile(void* pCel); // 0x00478A00
 
 void __fastcall UNITMODE_InteractWithUnit(unsigned short nType, int nUnitId); // 0x00480930
 
-void __cdecl sub_004B90B0(); // 0x004B90B0
+extern "C" void __cdecl MONSTER_SendState(); // 0x004B90B0
 
 int __fastcall SOUNDINST_PlaySound(int nSoundId, D2UnitStrc* pUnit, int nDelay, int nArg3, int nArg4); // 0x004B9A00
 
@@ -432,7 +432,6 @@ D2CelFileStrc* __fastcall ARCHIVE_LoadClientCellFile(const char* szFile, int nTy
 
 D2BitBufferStrc* __cdecl MONSTER_GetQuestFlags(); // 0x004B32D0
 
-void __fastcall sub_00526F20_ToUnicode(Unicode* pDst, const char* szSrc, int nMaxLength); // 0x00526F20
 
 
 
@@ -535,7 +534,7 @@ int __cdecl NPCMENU_IsAnyDialogOpen();                                          
 
 void __cdecl NPCMENU_CloseNpcShop();                                                                                // 0x004B3ED0
 
-int __fastcall sub_004DF9D0_CheckCacheEntry(int nId);                                                       // 0x004DF9D0
+D2SlotStrc* __fastcall SoundChannelFind(int nOwner); // 0x004DF9D0
 
 void __stdcall TEXTURE_CelDraw(D2GfxDataStrc* pData, int nXPos, int nYPos, unsigned int dwGamma, int eDrawMode, unsigned char* pPalette); // 0x004F6480
 
@@ -1431,7 +1430,7 @@ Unicode* __fastcall INV_PrefixColorCode(Unicode* pText, int nDigit)
         wszDigit[2].wChar = 0;
         char szDigit[4];
         wsprintfA(szDigit, "%c", (char)(nDigit + '0'));
-        sub_00526F20_ToUnicode(wszDigit, szDigit, 2);
+        Unicode::win2Unicode(wszDigit, szDigit, 2);
         sub_00526700(wszBuffer, wszDigit);
         sub_00526700(wszBuffer, pText);
         sub_005267E0(pText, wszBuffer);
@@ -1463,7 +1462,7 @@ void __fastcall INV_SendPacket67(const char* szName)
         break;
     }
     if (CHAT_HasClassOverride())
-        tPacket.nClass = sub_0047AA20_GetClassOverride();
+        tPacket.nClass = DLIGHTMAP_GetCTemp();
     else
         tPacket.nClass = gnCharClass;
     tPacket.f_2D = STRTABLE_GetLanguage();
@@ -1599,7 +1598,7 @@ void __fastcall INV_SendGameLogon(unsigned short wJoinId, int nServerHash)
     *(unsigned int*)tPacket.nKey1 = FOG_IsExpansion() ? 0xED5DCC50 : 0x2185EDD6;
     *(unsigned int*)tPacket.nKey2 = 0x91A519B6;
     tPacket.nLanguage = STRTABLE_GetLanguage();
-    tPacket.nClass = CHAT_HasClassOverride() ? sub_0047AA20_GetClassOverride() : gnCharClass;
+    tPacket.nClass = CHAT_HasClassOverride() ? DLIGHTMAP_GetCTemp() : gnCharClass;
     SStrCopy(tPacket.szName, gszClientCharName, 0x7FFFFFFF);
 // build: symbol ?CLIENT_Send@* 0x0052AE50
     CLIENT_Send(sizeof(D2GameLogonPacketStrc), 0, &tPacket);
@@ -3103,7 +3102,7 @@ static void __stdcall INV_AppendItemFormulaText(D2UnitStrc* pItem, D2ItemsTxt* p
         sub_005267E0(pBuffer, D2LANG_GetStringFromTblIndex(pRecord->wStringId));
 // build: symbol ?gszFormatLd@* 0x006D9BE8
         SStrPrintf(szValue, 10, gszFormatLd, nValue);
-        sub_00526F20_ToUnicode(wszValue, szValue, 9);
+        Unicode::win2Unicode(wszValue, szValue, 9);
         sub_00526700(pBuffer, pSeparator);
         sub_00526700(pBuffer, wszValue);
         sub_00526700(pBuffer, pLineEnd);
@@ -3117,7 +3116,7 @@ static void __stdcall INV_AppendItemFormulaText(D2UnitStrc* pItem, D2ItemsTxt* p
         int nValue = ITEMMODS_EvaluateItemFormula(pPlayer, pItem, pRecord->dwCalc[0]);
         sub_005267E0(pBuffer, D2LANG_GetStringFromTblIndex(pRecord->wStringId));
         SStrPrintf(szValue, 10, gszFormatLd, nValue);
-        sub_00526F20_ToUnicode(wszValue, szValue, 9);
+        Unicode::win2Unicode(wszValue, szValue, 9);
         sub_00526700(pBuffer, pSeparator);
         sub_00526700(pBuffer, wszValue);
         sub_00526700(pBuffer, pLineEnd);
@@ -3513,7 +3512,7 @@ int __cdecl INV_CheckTradeClickDelay()
     }
     if (sub_004B9180())
     {
-        sub_004B90B0();
+        MONSTER_SendState();
         return 0;
     }
     if (GetTickCount() - gdwTradeCheckTick > 0xFA)
@@ -6637,11 +6636,11 @@ void __stdcall INV_MercInvClickMsg(SMSGHANDLER_PARAMS* pMsg)
                 }
                 else if (ITEMS_CheckBodyLocation(pCursorItem, i) && INV_CanMercEquipItem(pPet, pCursorItem, &bSlotMatch) && bSlotMatch)
                 {
-                    sub_004CBDE0_PetCommand(INV_GetUnitIdInline(pPet), 1, 0x56);
+                    UNITSND_PlayEventSound(INV_GetUnitIdInline(pPet), 1, 0x56);
                 }
                 else
                 {
-                    sub_004CBDE0_PetCommand(INV_GetUnitIdInline(pPet), 1, 0x55);
+                    UNITSND_PlayEventSound(INV_GetUnitIdInline(pPet), 1, 0x55);
                 }
 
                 pMsg->bReturn = 1;

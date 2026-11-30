@@ -1264,7 +1264,7 @@ struct Allocation;
 
 
 
-extern unsigned long gdwTickCount_007A048C; // 0x007A048C
+extern unsigned int gdwTickCount; // 0x007A048C
 
 extern unsigned int gnTickCounter_007A0498; // 0x007A0498
 
@@ -1410,7 +1410,6 @@ extern "C" int __cdecl sprintf(char* szDest, const char* szFormat, ...); // 0x00
 
 Unicode* __fastcall sub_00526700(Unicode* pDest, const Unicode* pSource); // 0x00526700
 
-void __fastcall sub_00526F20_ToUnicode(Unicode* pDst, const char* szSrc, int nMaxLength); // 0x00526F20
 
 void __fastcall AUTOMAP_DrawFramedBox(int nX, int nY, int nWidth, int nHeight, int nArg5, int nArg6); // 0x0046EFD0
 
@@ -1592,7 +1591,7 @@ int __cdecl CHAT_HandleBnetChatMessage(); // 0x0047BDF0
 void __fastcall WARDENCLIENT_TickModule(int nDelta); // 0x00480320
 void __fastcall UNITMODE_RunPendingAction(D2UnitStrc* pPlayer); // 0x00481600
 extern unsigned int gdwFrameTime; // 0x0070EF1C
-extern unsigned int gdwLastCheck_007A04A0; // 0x007A04A0
+extern unsigned long gdwLastPingTick; // 0x007A04A0
 unsigned int gdwLastFrame; // 0x007A0490
 int gnFrameCount; // 0x007A0494
 int gnFpsFrameCount; // 0x007A04AC
@@ -1607,7 +1606,7 @@ extern int gnLastViewX; // 0x0070F55C
 extern int gnLastViewY; // 0x0070F558
 extern int gnViewDeltaX; // 0x007A0678
 extern int gnViewDeltaY; // 0x007A067C
-extern void* gpGlobal_007A0634; // 0x007A0634
+extern D2DrlgActStrc* gpAct; // 0x007A0634
 void __fastcall VIEW_GetViewRect(D2ViewStrc* pView, int* pLeft, int* pTop, int* pRight, int* pBottom); // 0x00476070
 void __fastcall VIEW_AdjustViewPos(int* pX, int* pY); // 0x00476D40
 void __fastcall VIEW_PrepareView(D2ViewStrc* pView, int nArg); // 0x00476140
@@ -2659,7 +2658,7 @@ void __cdecl GAME_InitRooms()
 // 0x0044C790
 void __cdecl GAME_UpdateGameState()
 {
-    gdwTickCount_007A048C = GetTickCount();
+    gdwTickCount = GetTickCount();
     GAME_InitRooms();
     CUNIT_ResetUnitTables();
     DUNGEON_AnimateTiles(CUNIT_GetPlayerRoom());
@@ -2779,7 +2778,7 @@ void __fastcall GAME_DrawGameView(int bNoCursor)
     GFX_UpdateWeather();
 
     unsigned char nRed, nGreen, nBlue;
-    ENVIRONMENT_GetLightColorFromAct(gpGlobal_007A0634, &nRed, &nGreen, &nBlue);
+    ENVIRONMENT_GetLightColorFromAct(gpAct, &nRed, &nGreen, &nBlue);
     D2GFX_SetAmbientColor(nRed, nGreen, nBlue);
 
     if (!D2GFX_StartDraw(GetRoomBlankScreen(CUNIT_GetPlayerRoom()), 0, 0, 0))
@@ -3732,7 +3731,7 @@ void __cdecl GAME_ExitForCinematic()
 {
     WINMAIN_SetExitApplication(0);
     gbCinematicExit = 1;
-    sub_00477EE0();
+    INV_SendLeaveGame();
     gbLeavingGame = 1;
 }
 
@@ -3902,7 +3901,7 @@ void __stdcall GAME_HandleCloseMessage(SMSGHANDLER_PARAMS* pMsg)
         pMsg->bReturn = 0;
         return;
     }
-    sub_00477EE0();
+    INV_SendLeaveGame();
     gbCinematicExit = 1;
     pMsg->bReturn = 1;
     pMsg->lResult = 0;
@@ -4334,7 +4333,7 @@ void __cdecl GAME_ResetBetaScreen()
 {
     gnBetaScreens = 1;
     gnBetaScreenIndex = 0;
-    sub_00477EE0();
+    INV_SendLeaveGame();
     gbLeavingGame = 1;
 }
 
@@ -4824,7 +4823,7 @@ int __stdcall GAME_RunGameFrame(int nUnused)
     if (gdwNextKeepAliveTick < dwNow)
     {
         sub_00477DD0();
-        gdwLastCheck_007A04A0 = dwNow;
+        gdwLastPingTick = dwNow;
         // Same keep-alive step as GAME_TickKeepAlive (0x44CD70): both arms set the same interval, and the original
         // still reads gpClientConfig and tests 0x1EF bit 2 with nothing depending on the result.
         if (gpClientConfig->aFlags1EF[0] & 4)
@@ -4992,8 +4991,8 @@ int __stdcall GAME_RunGameFrame(int nUnused)
         return 0;
     }
 
-    sub_00480340();
-    sub_004FB480_SetActA(0);
+    WARDENCLIENT_ResetWarden();
+    PALETTE_LoadActPalette(0);
     UI_CloseUIVars(1, 0);
     if (gnGameType == 0 || gnGameType == 1)
     {
@@ -5431,7 +5430,7 @@ void __cdecl GAME_DrawEntryList()
     {
         const char* szName = ROSTER_GetEntryName(pEntry);
         Unicode wszName[16] = {};
-        sub_00526F20_ToUnicode(wszName, szName, 16);
+        Unicode::win2Unicode(wszName, szName, 16);
         const int nRowY = nY + 0x19;
         wszName[15].wChar = 0;
         D2Win_10117_DrawText(wszName, 0x96, nRowY, 0, 0);
@@ -5450,7 +5449,7 @@ void __cdecl GAME_DrawEntryList()
             wszNumber[1].wChar = 0;
             wszNumber[2].wChar = 0;
             wsprintfA(szNumber, gszFormatD, ROSTER_GetEntryIndex(pEntry));
-            sub_00526F20_ToUnicode(wszNumber, szNumber, 2);
+            Unicode::win2Unicode(wszNumber, szNumber, 2);
             sub_005267E0(wszLine, D2LANG_GetStringFromTblIndex(0xFB0));
             sub_00526700(wszLine, wszNumber);
             wszLine[19].wChar = 0;
@@ -5463,7 +5462,7 @@ void __cdecl GAME_DrawEntryList()
             Unicode wszValue[12] = {};
             char szValue[12];
             wsprintfA(szValue, gszFormatD, ROSTER_GetKillCount(pEntry));
-            sub_00526F20_ToUnicode(wszValue, szValue, 12);
+            Unicode::win2Unicode(wszValue, szValue, 12);
             D2Win_10117_DrawText(wszValue, 0x82, nRowY, 4, 0);
         }
 

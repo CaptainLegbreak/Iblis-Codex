@@ -79,7 +79,6 @@ Unicode* __fastcall sub_00526700(Unicode* pDest, const Unicode* pSource); // 0x0
 
 int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
 
-void __fastcall sub_00526F20_ToUnicode(Unicode* pDst, const char* szSrc, int nMaxLength); // 0x00526F20
 
 void __stdcall PARTY_DrawPanelIcons(D2PartyRowStrc* pRow); // 0x0049A690
 
@@ -813,7 +812,7 @@ static void __stdcall PARTY_DrawRosterLevel(int nY, int nLevel, int nColor)
     sub_00526700(wszText, D2LANG_GetStringFromTblIndex(0xF9D));
     sub_00526700(wszText, D2LANG_GetStringFromTblIndex(0xF9B));
     wsprintfA(szNumber, "%2u", nLevel);
-    sub_00526F20_ToUnicode(wszNumber, szNumber, 9);
+    Unicode::win2Unicode(wszNumber, szNumber, 9);
     sub_00526700(wszText, wszNumber);
     D2Win_10117_DrawText(wszText, gnPanelOffsetX + 0x10A, nY - gnPanelOffsetY, nColor, 0);
 }
@@ -827,7 +826,7 @@ void __cdecl TEXT_DrawPanelCloseButton()
 {
     D2GfxDataStrc tContext;
     memset(&tContext, 0, sizeof(tContext));
-    tContext.pCelFile = sub_00454600();
+    tContext.pCelFile = GAME_GetBuySellButtonCells();
     tContext.nFrame = (gbRosterButtonDown != 0) + 10;
     tContext.nDirection = 0;
     sub_004F6480(&tContext, gnPanelOffsetX + 278, 421 - gnPanelOffsetY, -1, 5, 0);
