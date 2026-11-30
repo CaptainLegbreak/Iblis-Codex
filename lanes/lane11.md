@@ -118,6 +118,8 @@ Lane 11's part of COORDINATOR "LANES 1 AND 11: NEW CHATS": (a) different_identif
 
 ### Claimed
 
+- Mon Nov 30 11:10 PST 2026: **lane11/same-type-names-1** (declarations that spell a global differently from its definition with the same type: D2Direct3D.h, d3dCore.cpp, d3dFloorCache.cpp, d3dSprite.cpp, Unknown_006B7250.cpp, Unknown_006B7FD0.cpp, D2Client.h, D2Common.h, D2Game.h, Missile.cpp, Unknown_004F4590.cpp, CharSel.cpp, Unknown_00472210.cpp, View.cpp, Unknown_00513BC0.cpp, data_plan). Next step: full build, post Ready.
+
 - Mon Nov 30 10:33 PST 2026: **lane11/ph-decl-1** (24 files, above). Next step: the data half of lane 14's lane-11 placeholder list (gbGatewayFlag, gbChatSetup, gpChannelEntries, gnGlobal_/gdwGlobal_ statics in MainMenus/ChatDlg/ComCallback, gaHelpScreenHandlers, gaMiniPanelHandlers).
 
 - Mon Nov 30 09:42 PST 2026: **lane11/ph-decl-1** (lane 14's list for lane 11, placeholder: references that spell a placeholder sub_/gData_ name where the definition has a real one, 39 symbols / 55 refs, e.g. Gfx.cpp's sub_004F51D0_IsPerspective): the references take the definition's name, file by file, each unit built alone, outside lane 12's and lane 14's open files. Next step: fresh linkdebt on #562 (running), then the renames.
