@@ -17,6 +17,7 @@ struct D2ClientStrc
 
 #include "D2GameFuncs.h"
 #include "D2CommonApi.h"
+#include "D2GameDecls.h"
 
 struct D2PartyScreenCallbackStrc
 {
@@ -399,8 +400,6 @@ typedef void(__fastcall* PartyCommandFunc)(D2GameStrc* pGame, D2UnitStrc* pPlaye
 typedef int(__stdcall* FARPROC)();
 
 extern const PartyCommandFunc gpfnPartyCommands[10]; // 0x006E2218
-
-D2UnitStrc* __fastcall SUNIT_GetServerUnit(D2GameStrc* ptGame, int nUnitType, int nUnitGUID); // 0x00552F60
 
 extern "C" __declspec(dllimport) int __stdcall IsBadCodePtr(FARPROC lpfn); // 0x006CC34C
 

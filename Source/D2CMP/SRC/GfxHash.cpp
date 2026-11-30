@@ -5,6 +5,7 @@
 #include "D2CmpTiles.h"
 #include "D2CelDataHash.h"
 #include "FogApi.h"
+#include "D2GameDecls.h"
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
@@ -126,8 +127,6 @@ static unsigned int GfxHashGetIndex(D2GfxDataStrc* pKey, unsigned int* pAux, D2C
     const unsigned int nShift = nHash >> 8;
     return ((nShift ^ nHash) >> 16 ^ nShift ^ nHash) & 0x1FFF;
 }
-
-void __stdcall sub_0054FB30_Nop(); // 0x0054FB30
 
 // 0x0060ACE0
 D2CmpGfxHashEntryStrc* __fastcall GfxHashFind(D2CmpGfxHashStrc* pHash, D2GfxDataStrc* pKey, int* pValue, unsigned int* pAux, D2CmpSpriteFileStrc* pFile)

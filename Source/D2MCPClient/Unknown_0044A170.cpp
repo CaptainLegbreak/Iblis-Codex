@@ -55,6 +55,7 @@ struct D2McpPacket10Strc;
 struct Unicode;
 
 #include "D2SCmdArgs.h"
+#include "D2GameApi.h"
 
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(); // 0x006CC260
@@ -138,8 +139,6 @@ void __stdcall MCPCONNECT_SetPacket(const char* pData, int nSize);              
 
 
 int __fastcall SCMD_RunMessageLoop(int (__stdcall* pfnIdle)(int));                                     // 0x00451BB0
-
-void __stdcall GAME_InitGameDataTable(D2GameDataTableStrc* pGameDataTbl, void* pGameList);                  // 0x0052C0A0
 
 void (__fastcall* gpfnMcpMotdCallback)(void* pArg);                                                       // 0x00799308
 

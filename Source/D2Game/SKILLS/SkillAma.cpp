@@ -29,6 +29,7 @@ struct D2DataTablesStrc;
 
 #include "D2GameFuncs.h"
 #include "D2ClientApi.h"
+#include "D2GameDecls.h"
 
 
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
@@ -42,16 +43,6 @@ static void __stdcall SKILLS_DamageImpaleWeapon(D2GameStrc* pGame, int nChance, 
 typedef void(__fastcall* MissileInitFunc)(D2UnitStrc* pMissile, int nUnused);
 
 enum { MISSILE_FLAGS = 0x20 };
-
-
-int __fastcall SKILLS_CountAuraTargets(D2GameStrc* pGame, D2UnitStrc* pUnit, int nX, int nY, int nAuraRange, unsigned int nAuraFilter); // 0x0056BC80
-
-
-
-
-
-D2UnitStrc* __fastcall SUNIT_GetServerUnit(D2GameStrc* ptGame, int nUnitType, int nUnitGUID); // 0x00552F60
-
 
 
 struct D2GameStrc;
