@@ -10,6 +10,7 @@ it is on main; from #473, based on main.
 - **From the coordinator (05:10 PT Sun): handover.** Lanes 2, 3 and 9 have gone silent. You take lane 3's accepted /Ob1 flag stack (it goes FIRST once posted), then lane 3's volatile survey. Details are in COORDINATOR.md, under "HANDOVER (05:10 PT Sun)". Fit it into your queue right after what you're building now.
 - **From the coordinator (14:40 PT Sun): lanes 2-9 and 15 have stopped.** You take lane 15's private prototypes into module headers (the biggest pile), plus your header-rename round; the list is in COORDINATOR.md under "HANDOVER (14:40 PT Sun)". Fit it in after what you're building now.
 ## Ready
+- Mon Nov 30 01:56 PST 2026: **lane12/bulk-headers-storm** b78dcd15b VERIFIED tree 8660320051a78738008eb9bbd04f2b257df6c89c (on lane12/bulkverify): item 3b for Storm. 36 of 59 changed files kept, 23 sent back (3 quick rounds, 1 full). linkdebt vs pin-all: 6,565 -> 6,565 (no change; modules: none moved); no module rises. auditguard: no count rose. Reverts in Notes.
 - Mon Nov 30 01:35 PST 2026: **lane12/bulk-headers-d2win** ff639c5b1 VERIFIED tree b87a78ea9f63afd8c43a2631d8331cd91a934dad (on lane12/bulkverify): item 3b for D2Win (ff639c5b1 names a callback parameter the audit read as a cast). 9 of 33 changed files kept, 24 sent back (3 quick rounds, 1 full). linkdebt vs pin-all: 6,565 -> 6,565 (no change; modules: none moved); no module rises. auditguard: no count rose. Reverts in Notes.
 - Mon Nov 30 01:33 PST 2026: **lane12/bulk-headers-d2direct3d** 7136ff6dc VERIFIED tree 02e0fb2f6f2d36ed8ea41b219921c980e1280cd0 (on lane12/bulkverify): item 3b for D2Direct3D. 7 of 12 changed files kept, 5 sent back (2 quick rounds, 1 full). linkdebt vs pin-all: 6,565 -> 6,565 (no change; modules: none moved); no module rises. auditguard: no count rose. Reverts in Notes.
 - Mon Nov 30 01:04 PST 2026: **lane12/bulk-headers-d2multi** c4982f8d4 VERIFIED tree 5c89ee706482f0c4ce35d82a6b74d800362ea003 (on lane12/bulkverify): item 3b for D2Multi. 10 of 11 changed files kept, 1 sent back (2 quick rounds, 1 full). linkdebt vs pin-all: 6,565 -> 6,564 (different_identifier -2, local_copy +1; modules: D2Multi -1); no module rises. auditguard: no count rose. Reverts in Notes.
@@ -272,6 +273,32 @@ it is on main; from #473, based on main.
   (unsigned short)nLayerArg;`) if that keeps its bytes. I won't do either without a ruling.
 
 ## Notes for other lanes
+- **bulk-headers-storm reverts (01:56 PT), for lanes 1 and 13**:
+  - Bnclient/Unknown_0052A240.cpp: COMPILE_ERROR z:\home\claude\wt12x\source\include\stpl.h(247) : error C2660: 'operator new' : function does not take 2 arguments
+  - D2BNClient/BnDownload.cpp: COMPILE_ERROR error C2440: '=' : cannot convert from 'const char *' to 'char *'
+  - D2BNClient/BnSend.cpp: COMPILE_ERROR error C2664: 'SUniConvertWinToUTF16' : cannot convert parameter 2 from 'const char *' to 'const unsigned char *'
+  - D2BNClient/D2BNClient.h (via D2BNClient/BNetGW.cpp): COMPILE_ERROR error C2664: 'SRegLoadData' : cannot convert parameter 6 from 'unsigned int *' to 'unsigned long *'
+  - D2Client/D2Client.h (via D2Client/WARDEN/WardenClient.cpp): COMPILE_ERROR error C2664: 'SBigNew' : cannot convert parameter 1 from 'void **' to 'D2StormBigStrc **'
+  - D2Common/D2Common.h (via D2Common/DATATBLS/ItemTbls.cpp): NOT_ALL_EQUAL 0x00633730 0x00633F40
+  - D2Common/D2Common.h (via D2Common/DATATBLS/ItemTbls_00634DC0.cpp): NOT_ALL_EQUAL 0x00634DC0
+  - D2Common/D2Common.h (via D2Common/DATATBLS/LvlTbls.cpp): NOT_ALL_EQUAL 0x0061FCF0
+  - D2DDraw/Src/ddCore.cpp: COMPILE_ERROR error C2664: 'SRegLoadData' : cannot convert parameter 6 from 'unsigned int *' to 'unsigned long *'
+  - D2DDraw/Src/ddSmack.cpp: COMPILE_ERROR error C2664: 'SBmpDecodeImage' : cannot convert parameter 2 from 'void *' to 'const unsigned char *'
+  - D2Direct3D/Src/d3dCore.cpp: COMPILE_ERROR error C2664: 'SRegLoadData' : cannot convert parameter 4 from 'unsigned int [4]' to 'unsigned char *'
+  - D2Direct3D/Src/d3dSmack.cpp: COMPILE_ERROR error C2664: 'SBmpDecodeImage' : cannot convert parameter 2 from 'void *' to 'const unsigned char *'
+  - D2Game/GAME/Game.cpp: COMPILE_ERROR error C2664: 'SBigDel' : cannot convert parameter 1 from 'void *' to 'D2StormBigStrc *'
+  - D2Gdi/Src/gdiSmack.cpp: COMPILE_ERROR error C2664: 'SBmpDecodeImage' : cannot convert parameter 2 from 'void *' to 'const unsigned char *'
+  - D2Glide/Src/glSmack.cpp: COMPILE_ERROR error C2664: 'SBmpDecodeImage' : cannot convert parameter 2 from 'void *' to 'const unsigned char *'
+  - D2Hell/D2Hell.h (via D2Hell/SRC/Archive.cpp): COMPILE_ERROR error C2440: '=' : cannot convert from 'const char *' to 'char *'
+  - D2Hell/SRC/Archive.cpp: COMPILE_ERROR error C2440: '=' : cannot convert from 'const char *' to 'char *'
+  - D2Launch/Src/CharSel.cpp: NOT_ALL_EQUAL 0x00439210
+  - D2Multi/Src/ComCallback.cpp: COMPILE_ERROR error C2440: 'initializing' : cannot convert from 'const char *' to 'char *'
+  - Fog/Src/ErrorManager.cpp: COMPILE_ERROR error C2664: 'SFileReadFileEx2' : cannot convert parameter 2 from 'void *' to 'unsigned char *'
+  - Storm/SOURCE/SBig_00423100.cpp: COMPILE_ERROR error C2011: 'D2StormArrayAStrc' : 'struct' type redefinition
+  - Storm/SOURCE/SBig_004242C0.cpp: COMPILE_ERROR error C2011: 'D2StormArrayAStrc' : 'struct' type redefinition
+  - Storm/Unknown_00421EA0.cpp: COMPILE_ERROR error C2011: 'D2StormArrayAStrc' : 'struct' type redefinition
+  - Storm/zlib/deflate.c: COMPILE_ERROR Source\Include\StormDecls.h(52) : error C2059: syntax error : ')'
+  - Storm/zlib/inflate.c: COMPILE_ERROR Source\Include\StormDecls.h(52) : error C2059: syntax error : ')'
 - **bulk-headers-d2win reverts (01:35 PT), for lanes 1 and 13**:
   - D2Client/CORE/WINMAIN.CPP: COMPILE_ERROR error C2660: 'D2Win_GetArchive' : function does not take 1 arguments
   - D2Client/GAME/SCmd.cpp: COMPILE_ERROR error C2660: 'D2Win_10130_DrawFramedTextEx' : function does not take 4 arguments
