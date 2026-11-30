@@ -322,15 +322,9 @@ handled:
     SMsgBreakHandlerChain(pMsg);
 }
 
-void __fastcall sub_M304_Emit_004B7150(D2ClientDialogStrc* pDialog)
-{
-    DIALOG_HoverFirstEnabledLine(pDialog);
-}
 
-void __fastcall sub_M304_Emit_004B7BC0(D2ClientDialogStrc* pDialog)
-{
-    DIALOG_InitDialog(pDialog);
-}
+
+
 
 // 0x004B7570
 static void __stdcall DIALOG_HandleDialogKey(int bClose, SMSGHANDLER_PARAMS* pMsg)
@@ -531,14 +525,7 @@ void __stdcall DIALOG_EnterMsg(SMSGHANDLER_PARAMS* pMsg)
             UI_StartUIVarDelay();
         return;
     }
-    for (int i = 0; i < pDialog->nLines; ++i)
-    {
-        if (pDialog->pLines[i].bEnabled)
-        {
-            pDialog->nHover = i;
-            return;
-        }
-    }
+    DIALOG_HoverFirstEnabledLine(pDialog);
 }
 
 // 0x004B7A90
@@ -606,11 +593,11 @@ static inline void DIALOG_InitDialog(D2ClientDialogStrc* pDialog)
     pDialog->nHeight = 0;
     pDialog->nLines = 0;
     pDialog->nEnabled = 0;
+    pDialog->nHover = -1;
+    pDialog->nMode = 2;
     pDialog->nX = 0;
     pDialog->nY = 0;
     pDialog->pWidgets = 0;
-    pDialog->nHover = -1;
-    pDialog->nMode = 2;
 }
 
 // 0x004B7C00
@@ -647,16 +634,7 @@ D2ClientDialogStrc* __fastcall DIALOG_CreateDialogFromFile(int nArg1, int nArg2,
     memset(pDialog, 0, sizeof(D2ClientDialogStrc));
     pDialog->pNext = gpDialogList;
     gpDialogList = pDialog;
-    memset(pDialog, 0, sizeof(D2ClientDialogStrc));
-    pDialog->nWidth = 0;
-    pDialog->nHeight = 0;
-    pDialog->nLines = 0;
-    pDialog->nEnabled = 0;
-    pDialog->nHover = -1;
-    pDialog->nMode = 2;
-    pDialog->nX = 0;
-    pDialog->nY = 0;
-    pDialog->pWidgets = 0;
+    DIALOG_InitDialog(pDialog);
     pDialog->pfnDefault = (void (__cdecl*)())nArg8;
     pDialog->pfnOutside = (int (__cdecl*)())nArgC;
     pDialog->bAutoSize = 0;
@@ -730,18 +708,12 @@ D2ClientDialogStrc* __fastcall DIALOG_CreateDialog(int nArg1, int nArg2, int nAr
     memset(pDialog, 0, sizeof(D2ClientDialogStrc));
     pDialog->pNext = gpDialogList;
     gpDialogList = pDialog;
-    memset(pDialog, 0, sizeof(D2ClientDialogStrc));
+    DIALOG_InitDialog(pDialog);
     pDialog->nCenterX = nArg1;
     pDialog->nX = nArg1;
     pDialog->pfnDefault = (void (__cdecl*)())nArg8;
     pDialog->pfnOutside = (int (__cdecl*)())nArgC;
     pDialog->bAutoSize = nArg18;
-    pDialog->nHeight = 0;
-    pDialog->nLines = 0;
-    pDialog->nEnabled = 0;
-    pDialog->nHover = -1;
-    pDialog->nMode = 2;
-    pDialog->pWidgets = 0;
     pDialog->nCenterY = nArg2;
     pDialog->nY = nArg2;
     pDialog->bCountEnabled = nArg14;
