@@ -120,11 +120,11 @@ extern D2DataTablesStrc* sgptDataTables; // 0x00744304
 
 extern const unsigned int gdwBitMasks[]; // 0x006CE268
 
-extern int gnGlobal_007111CC; // 0x007111CC
+extern int gnProgressiveStatesBottomWide; // 0x007111CC
 
-extern int gnGlobal_007111D0; // 0x007111D0
+extern int gnProgressiveStatesRight; // 0x007111D0
 
-extern int gnGlobal_007111D4; // 0x007111D4
+extern int gnProgressiveStatesBottom; // 0x007111D4
 
 extern int gnScreenWidth; // 0x0071146C
 
@@ -565,7 +565,7 @@ extern int gnCharEntryCount;                                                    
 
 extern "C" const char gszCharSelFile[];                                                            // 0x006D4DBC
 
-extern int gdwGlobal_00779DA4;                                                                              // 0x00779DA4
+extern int gfHasCharEntries;                                                                              // 0x00779DA4
 
 D2CompositeUnitStrc* __stdcall D2COMP_CreateCompositeUnit(unsigned int nUnitIndex, unsigned int nMode, unsigned char* pComponents, const unsigned char* pComponentColors); // 0x005066C0
 
@@ -1390,7 +1390,7 @@ static int __stdcall CHARSEL_AddCharEntry(const char* szName, const char* szStat
 
     gnCharEntryCount += 1;
     CHARSEL_RefreshCharList();
-    gdwGlobal_00779DA4 = 1;
+    gfHasCharEntries = 1;
     return 1;
 }
 
@@ -2565,7 +2565,7 @@ void __cdecl CHARSEL_InitCharList()
     MAINMENUS_Reset();
 // build: symbol ?gapszSkyPalette@* 0x006D3A08
     MAINMENUS_ReadPaletteFiles(gapszSkyPalette[0], gapszSkyPalette[1]);
-    gdwGlobal_00779DA4 = 1;
+    gfHasCharEntries = 1;
     gnCharEntryCount = 0;
     gnTopRow = 0;
     gnSelected = 0;
