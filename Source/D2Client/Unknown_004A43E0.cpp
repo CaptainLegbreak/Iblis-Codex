@@ -1140,14 +1140,7 @@ static inline int TEXT_IsOnKeyConfigButton(int nX, int nY)
     return TEXT_GetKeyConfigButtonAt(nX, nY) != 3;
 }
 
-int __stdcall sub_M119_Emit_004A4A00(int nX, int nY)
-{
-    if (TEXT_IsOnKeyConfigButton(nX, nY))
-    {
-        return TEXT_IsOnPressedButton(nX + 1, nY);
-    }
-    return 2;
-}
+
 
 // 0x004A4A10
 static int TEXT_IsOnSelectedLine(int nX, int nY)
@@ -1196,7 +1189,7 @@ void __stdcall sub_004A4AD0_Press(int nX, int nY)
     const int bPageUp = TEXT_IsAboveThumb(nX, nY);
     const int bThumb = TEXT_IsOnThumb(nX, nY);
     const int bPageDown = TEXT_IsBelowThumb(nX, nY);
-    const int bButton = TEXT_GetKeyConfigButtonAt(nX, nY) != 3;
+    const int bButton = TEXT_IsOnKeyConfigButton(nX, nY);
 
     if (sub_F08_NoOtherPressed(7) && !bInList && !bUp && !bDown && !bPageUp && !bThumb && !bPageDown && !bButton)
     {
@@ -1731,10 +1724,9 @@ static void TEXT_ReleaseKeyConfigPress(int nX, int nY)
     }
     if (gaPressed[6])
     {
-        const int nButton = gnKeyConfigPressedButton;
-        if (nButton != 3 && TEXT_GetKeyConfigButtonAt(nX, nY) == nButton)
+        if (TEXT_IsOnPressedButton(nX, nY))
         {
-            gaKeyConfigButtons[nButton].pfnClick();
+            gaKeyConfigButtons[gnKeyConfigPressedButton].pfnClick();
             SOUNDINST_PlaySound(2, 0, 0, 0, 0);
         }
     }

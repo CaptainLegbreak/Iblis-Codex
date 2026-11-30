@@ -170,7 +170,7 @@ int __fastcall SKILLS_CltDoCharge(D2UnitStrc* pUnit, int nSkillId, int nSkillLev
 
         if (nFlags & 2)
         {
-            D2UnitStrc* pFound = SKILLS_ScanFindUnit(pUnit, 0, 0, 3, 3, nTargetId, 0);
+            D2UnitStrc* pFound = SKILLS_FindDestinationById(pUnit, nTargetId);
             if (pFound && UNITS_IsInMeleeRange(pUnit, pFound, 0))
             {
                 SKILLS_SetFlags(pSkill, 0);
@@ -217,7 +217,7 @@ int __fastcall SKILLS_CltDoCharge(D2UnitStrc* pUnit, int nSkillId, int nSkillLev
     pUnit->dwFrameCountPrecise = (nFrameCount - (pUnit->dwSeqFrame >> 8)) << 8;
     if (!pTarget)
     {
-        pTarget = SKILLS_ScanFindUnit(pUnit, 0, 0, 3, 3, -1, 0);
+        pTarget = SKILLS_FindDestinationById(pUnit, -1);
         if (!pTarget)
         {
             return 0;
@@ -327,10 +327,7 @@ restore:
     return nResult;
 }
 
-D2UnitStrc* __fastcall sub_M109_Emit_004C9D50(D2UnitStrc* pUnit, int nUnitId)
-{
-    return SKILLS_FindDestinationById(pUnit, nUnitId + 1);
-}
+
 
 // 0x004CA200
 int __fastcall SKILLS_TriggerSkillOnUnit(void* pArg1, int nArg2, int nArg3, int nArg4, int nArg5)
