@@ -557,7 +557,7 @@ static __forceinline int sub_00519920_ReadEntry(const char* szName,D2FileTimeStr
  unsigned long written;
  WriteFile(ghCacheFile,&header,writeSize,&written,0);
  if(written!=writeSize){*pArchiveError=6;return 0;}}
- *data=sub_00413020_Alloc(gpCacheBlockTable[block].dwDataSize,gszCacheFile,0x2B5,0);
+ *data=sub_00413020_Alloc(gpCacheBlockTable[block].dwDataSize,".\\CACHE.CPP",0x2B5,0);
  SetFilePointer(ghCacheFile,gpCacheBlockTable[block].dwOffset+header.dwSize,0,0);
  ReadFile(ghCacheFile,*data,gpCacheBlockTable[block].dwDataSize,(unsigned long*)size,0);
  if(*size!=gpCacheBlockTable[block].dwDataSize){*pArchiveError=7;return 0;}
@@ -578,7 +578,7 @@ int __fastcall CACHE_LoadCachedFile(const char* szName,D2FileTimeStrc* time,void
  else if(sub_00519920_ReadEntry(szName,time,data,size,block,&archiveError,&fileError)) goto unlock;
  if(archiveError){BNDOWNLOAD_LogPrintf(gszCorruptCache,archiveError);CACHE_ResetCache();}
  else {BNDOWNLOAD_LogPrintf(gszCorruptFile,szName,fileError);CACHE_DeleteHashEntries(szName);}
- if(*data){SMemFree(*data,gszCacheFile,0x2DE,0);*data=0;}*size=0;
+ if(*data){SMemFree(*data,".\\CACHE.CPP",0x2DE,0);*data=0;}*size=0;
 unlock: gtCacheLock.Leave();return !fileError&&!archiveError;
 }
 

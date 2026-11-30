@@ -924,7 +924,7 @@ void __fastcall LOGMANAGER_WriteDumpMessage(LogManager::Message* pMessage)
     }
 
     char szTime[32];
-    SStrPrintf(szTime, sizeof(szTime), gszLogTimeStampFormat, pStamp->wHour, pStamp->wMinute, pStamp->wSecond, pStamp->wMilliseconds);
+    SStrPrintf(szTime, sizeof(szTime), "%02d:%02d:%02d.%03d  ", pStamp->wHour, pStamp->wMinute, pStamp->wSecond, pStamp->wMilliseconds);
     char szWhite[32];
     SStrCopy(szWhite, gszLogBlankStamp, sizeof(szWhite));
 
@@ -942,7 +942,7 @@ void __fastcall LOGMANAGER_WriteDumpMessage(LogManager::Message* pMessage)
         szLine[0] = 0;
         if (IsBadReadPtr(pCur, nLine))
         {
-            SStrCopy(szLine, gszLogUnreadable, 0x7FFFFFFF);
+            SStrCopy(szLine, "<unreadable>", 0x7FFFFFFF);
         }
         else
         {

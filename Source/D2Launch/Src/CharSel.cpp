@@ -1209,13 +1209,13 @@ void __cdecl CHARSEL_RefreshCharList()
             if(strlen(entry->szCode32A)) {
                 int length=strlen(text);
                 char* end=text+length;
-                sprintf(end,gszTagFormat,entry->szCode32A);
+                sprintf(end," {%s}",entry->szCode32A);
             }
             TEXTBOX_AddUtf8TextColored(gapRowControls[row],text,hardcore?1:4);
             CHARSEL_GetClassName(className,entry->nType);
             Unicode description[100];
             Unicode level[10];
-            sprintf(text,gszLevelFormat,entry->nLevel);
+            sprintf(text," %d ",entry->nLevel);
             Unicode::win2Unicode(level,text,9);
             Unicode::strcpy(description,D2LANG_GetStringFromTblIndex(0xFD9));
             Unicode::strcat(description,level);
@@ -1242,7 +1242,7 @@ VISIBLE_END:
 // 0x00438AD0
 static int __stdcall CHARSEL_AddCharEntry(const char* szName, const char* szStats, int nFlag, unsigned int nKeyLow, unsigned int nKeyHigh, const char* szRealm)
 {
-    D2LaunchCharEntryStrc* pEntry = (D2LaunchCharEntryStrc*)FOG_Alloc(sizeof(D2LaunchCharEntryStrc), gszCharSelFile, 0x414, 0);
+    D2LaunchCharEntryStrc* pEntry = (D2LaunchCharEntryStrc*)FOG_Alloc(sizeof(D2LaunchCharEntryStrc), ".\\Src\\CharSel.cpp", 0x414, 0);
     pEntry->nKeyLow = nKeyLow;
     pEntry->nKeyHigh = nKeyHigh;
     pEntry->nFlag348 = nFlag;
@@ -1556,10 +1556,10 @@ int __cdecl CHARSEL_Redraw()
     if(!entry) return 1;
     if(gpCurrentCharEntry) {
         if(!gpCurrentCharEntry->nState) sub_005041B0_FreeAnim(gpCurrentCharEntry->pAnim,1);
-        FOG_Free(gpCurrentCharEntry,gszCharSelFile,0x5DE,0);
+        FOG_Free(gpCurrentCharEntry,".\\Src\\CharSel.cpp",0x5DE,0);
         gpCurrentCharEntry=0;
     }
-    gpCurrentCharEntry=(D2LaunchCharEntryStrc*)FOG_Alloc(0x350,gszCharSelFile,0x5E2,0);
+    gpCurrentCharEntry=(D2LaunchCharEntryStrc*)FOG_Alloc(0x350,".\\Src\\CharSel.cpp",0x5E2,0);
     SMemCopy(gpCurrentCharEntry,entry,0x350);
     gpCurrentCharEntry->pNext=0;
     unsigned short statusText;
@@ -1602,14 +1602,14 @@ BUILD_MODEL:
     char text[100];
     sub_004FB6A0_ClearText(gpCharNameText);
     if(strlen(gpCurrentCharEntry->szCode32A)) {
-        sprintf(text,gszNameTagFormat,gpCurrentCharEntry->szName,gpCurrentCharEntry->szCode32A);
+        sprintf(text,"%s {%s}",gpCurrentCharEntry->szName,gpCurrentCharEntry->szCode32A);
         TEXTBOX_AddUtf8TextColored(gpCharNameText,text,0);
     } else TEXTBOX_AddUtf8TextColored(gpCharNameText,gpCurrentCharEntry->szName,0);
     sub_004FB6A0_ClearText(gpCharDescriptionText);
     CHARSEL_GetClassName(className,gpCurrentCharEntry->nType);
     Unicode description[100];
     Unicode level[10];
-    sprintf(text,gszLevelFormat,entry->nLevel);
+    sprintf(text," %d ",entry->nLevel);
     Unicode::win2Unicode(level,text,9);
     Unicode::strcpy(description,D2LANG_GetStringFromTblIndex(0xFD9));
     Unicode::strcat(description,level);
