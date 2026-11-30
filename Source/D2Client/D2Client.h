@@ -411,7 +411,7 @@ int __cdecl D2SOUND_GetSoundMixerOption(); // 0x00514C90
 int __cdecl D2SOUND_GetOptionsMusicOption(); // 0x00514D80
 int __cdecl CLIENT_IsConnected(); // 0x0052A640
 int __fastcall ARCHIVE_LoadExpansionArchives(int (__cdecl* pfnPlayDisc)(), int (__cdecl* pfnExpansionDisc)(), void* pFile, D2ConfigStrc* pCfg); // 0x004FAEC0
-int __fastcall ARCHIVE_OpenFile(void* hArchive, const char* szFilePath, void** phFile, int bFileNotFoundLogSkipped); // 0x00516E46
+int __fastcall ARCHIVE_OpenFile(void* pUnused, const char* szFileName, void** phFile, int bAllowMissing); // 0x00516E46
 int __fastcall D2GFX_SetOption(int nOption, int nValue); // 0x004F52B0
 int __fastcall MONSTERS_GetActFromHirelingTxt(int bExpansion, int nClassId, unsigned short nNameId); // 0x00663750
 int __fastcall MONSTERS_HirelingInit(int bExpansion, D2UnitStrc* pMonster, int nLowSeed, int nAct, int nDifficulty, D2HirelingInitStrc* pHirelingInit); // 0x006637F0
@@ -689,7 +689,7 @@ void __cdecl STRTABLE_UnloadStringTables(); // 0x00524E40
 void __fastcall GAME_ProcessNetworkMessages(); // 0x0052CFE0
 void __stdcall GAME_CloseAllGames(); // 0x0052E9C0
 void __cdecl LOG_11100(int nThreadId, int nLogLevel, int nComponent, int nSubsystem, const char* szContext, int nSequence, const char* szFormat, ...); // 0x006248E0
-void __fastcall ARCHIVE_CloseFile(void* hArchive, void* hFile); // 0x00516E84
+void __fastcall ARCHIVE_CloseFile(void* pUnused, void* hFile); // 0x00516E84
 void __fastcall ARCHIVE_ReadFileToBuffer(void* hArchive, void* hFile, void* pBuffer, unsigned int dwBytesToRead); // 0x00516F85
 void __fastcall D2SOUND_SetStreamChannelValue(int nArg); // 0x005148F0
 void __fastcall TEXTBOX_AddAnsiText(D2WinControlStrc* pControl, const char* szText); // 0x004FCF80
@@ -769,7 +769,7 @@ void __fastcall FONT_FreeSplitText(D2SplittedTextStrc* pLines); // 0x005028A0
 void __fastcall D2SOUND_SetStreamChannelValue(int nValue); // 0x005148F0
 void __fastcall D2SOUNDSMP_SetMasterVolume(int nVolume); // 0x00515CE0
 void __fastcall D2SOUNDSMP_StopSound(D2SoundStrc* pSound); // 0x00515EE0
-void __fastcall HELL_FreeVirtualMemory(void* pMemory); // 0x005179A4
+void __fastcall HELL_FreeVirtualMemory(void* address); // 0x005179A4
 void __fastcall PLAYER_SetVirtualPlayerCount(int nPlayers); // 0x00535780
 void __fastcall DATAARRAYS_Reset(D2DataArrayStrc* pArray); // 0x006BCAC0
 void __fastcall DATAARRAYS_FreeEntry(D2DataArrayStrc* pArray, int nSlot); // 0x006BCCD0
@@ -898,7 +898,7 @@ void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char
 void* __fastcall FOG_AsyncDataGetBuffer(AsyncData* pAsyncData); // 0x0040A9E0
 void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
 D2PoolSystemStrc* __fastcall GFXUTIL_GetNextRosterInfo(D2UnitStrc* pUnit); // 0x004DC0B0
-void* __fastcall HELL_AllocExecutableMemory(unsigned int nSize); // 0x00517993
+void* __fastcall HELL_AllocExecutableMemory(unsigned int size); // 0x00517993
 void* __stdcall D2Win_GetArchive(); // 0x004FAC80
 extern "C" void* __stdcall SMemReAlloc(void* pMemory, unsigned int nSize, const char* szFile, int nLine, unsigned int dwFlags); // 0x004133D0
 #define CREATE_ALWAYS 2

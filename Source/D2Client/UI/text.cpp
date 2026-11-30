@@ -84,6 +84,7 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(); // 0x00
 
 #include "D2PanelTab.h"
 #include "D2ClientApi.h"
+#include "D2HellApi.h"
 extern D2PanelTabStrc gaNpcTabs[]; // 0x00722110
 
 
@@ -413,9 +414,6 @@ extern int gbRedraw; // 0x007C0280
 
 int __stdcall sub_B05_Sink(int nA, int nB);
 
-
-
-extern "C" void __cdecl HELL_FindLowestSetBit(void* pMemory); // 0x00517ABB
 
 
 int __stdcall SMsgBreakHandlerChain(SMSGHANDLER_PARAMS* pMsg); // 0x00420290
