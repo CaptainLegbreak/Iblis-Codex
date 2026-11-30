@@ -6214,7 +6214,7 @@ extern "C" void __cdecl CHATDLG_ListClick(); // 0x00441320
 int __stdcall COMCALLBACK_OpenJoinScreen(int nArg); // 0x00446780
 int __stdcall COMCALLBACK_OpenCreateScreen(int nArg); // 0x004467D0
 int __stdcall COMCALLBACK_OnActivate(SMSGHANDLER_PARAMS* pMsg); // 0x00447A90
-extern "C" char gData_0077BD84[]; // 0x0077BD84
+extern "C" { char gData_0077BD84[8]; } // 0x0077BD84
 extern "C" void __cdecl sub_004456D0(); // 0x004456D0
 
 #pragma pack(push, 1)

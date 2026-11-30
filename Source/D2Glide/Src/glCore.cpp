@@ -177,7 +177,6 @@ int __fastcall GLCORE_CreateSurface(void* hWnd, int nResolution); // 0x00509E90
 
 
 
-extern const double gdGlideGammaScale;                                                             // 0x006CD038
 
 extern tagPALETTEENTRY gatGamePalette[256];                                                     // 0x007C8CC8
 
@@ -500,7 +499,7 @@ void __fastcall GLCORE_SetGamma(int nGamma)
     }
     else
     {
-        const float fGamma = nGamma / gdGlideGammaScale;
+        const float fGamma = nGamma / 100.0;
         gpfnGuGammaCorrectionRGB(fGamma, fGamma, fGamma);
     }
 }
