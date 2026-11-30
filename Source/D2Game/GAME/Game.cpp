@@ -126,7 +126,7 @@ struct D2StormSlotArray00530600Strc;
 
 struct D2StormHashTable00530600Strc;
 
-extern int gdwGlobal_00882750; // 0x00882750
+extern int gpClhFileData; // 0x00882750
 
 int __stdcall SBigDel(void* pArg); // 0x00424E40
 
