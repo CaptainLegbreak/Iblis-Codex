@@ -21,6 +21,7 @@ New chat for lane 1 (COORDINATOR.md "LANES 1 AND 11: NEW CHATS", 10:10 PT). Queu
 
 ### Claimed
 
+- Mon Nov 30 12:12 PST 2026 (the 10:10 chat): **Taking D2Direct3D type_disagreement and placeholder** (76 + 111 on #562), branch lane1/d3d-debt-1; d3dCore.cpp first; no name changes in D2D3DTypes.h/D2Direct3D.h (Unknown_006B7FD0.cpp's D3D_LightTile).
 - Mon Nov 30 12:08 PST 2026 (the 10:10 chat): planexterns-d2client Ready (243 refs). D2Common type_disagreement dropped after a look: what's left is lane 12's kept declarations (SStrCmpI's one int outlier among seven unsigned, collision masks split int/unsigned short with no majority); claim released. Next: rest of the backlog in my area: D2Direct3D type_disagreement (76) and placeholder (111), d3dCore.cpp first.
 - Mon Nov 30 11:47 PST 2026 (the 10:10 chat): tdis-d2game-2 Ready. Each definition-side try is a full compile (~7 min when a shared header changes) and most of what's left needs the callers' variables retyped (signed/unsigned counts, struct-by-value), so the yield is low: I'm stopping D2Game's type cell here and taking the next pile from the backlog: D2Common type_disagreement (135), same methods.
 - Mon Nov 30 11:20 PST 2026 (the 10:10 chat): tdis-d2game-1 Ready. Next: the same definition-side try for the rest of lane 12's list of kept declarations (AIUTIL_GetDistanceToCoordinates_FullUnitSize, ITEMS_SetItemCell, QUESTS_SendLogUpdate, SERVER_SendPacketToClient, ...), several at a time, a full compile each, halving on a failure.
