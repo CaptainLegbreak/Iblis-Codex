@@ -41,7 +41,7 @@ extern int gaSkillButtonFrame[];
 // build: symbol ?gaSkillButtonState@* 0x007C0A38
 extern int gaSkillButtonState[];
 
-void __stdcall SMsgBreakHandlerChain(SMSGHANDLER_PARAMS* pMsg);
+void __stdcall SMsgBreakHandlerChain(SMSGHANDLER_PARAMS* pMsg); // 0x00420290
 D2UnitStrc* __cdecl CUNIT_GetPlayerUnit();
 void __stdcall CURSOR_HandleButtonUp(SMSGHANDLER_PARAMS* pMsg); // 0x00467FA0
 void __fastcall TEXT_DrawCenteredText(int nLeft, int nY, int nRight, const Unicode* wszText, int nColor); // 0x004A7080
