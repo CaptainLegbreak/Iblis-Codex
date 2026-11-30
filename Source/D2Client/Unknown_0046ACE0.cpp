@@ -412,6 +412,19 @@ int __fastcall UI_SetTimerUnitId(D2UnitStrc* pUnit)
 }
 
 
+// 0x0046BD20
+static inline int VIEW_GetChaosLevelLight(unsigned char* pRed, unsigned char* pGreen, unsigned char* pBlue)
+{
+    if (gbChaosLightEvent && gnLevelEffectTick == -1)
+    {
+        *pRed = 0xFF;
+        *pGreen = 0x40;
+        *pBlue = 0x30;
+        return 0xA0;
+    }
+    return 0;
+}
+
 // 0x0046BD50
 int __stdcall ROSTERPETS_GetPulseColor(unsigned char* pRed, unsigned char* pGreen, unsigned char* pBlue)
 {
@@ -449,14 +462,7 @@ int __fastcall SCMD_GetLevelLight(D2ActiveRoomStrc* pRoom, unsigned char* pRed, 
     case LEVEL_RIVEROFFLAME:
     case LEVEL_CHAOSSANCTUM:
 // build: symbol ?gnLevelEffectTick@* 0x007129D0
-        if (gbChaosLightEvent && gnLevelEffectTick == -1)
-        {
-            *pRed = 0xFF;
-            *pGreen = 0x40;
-            *pBlue = 0x30;
-            return 0xA0;
-        }
-        return 0;
+        return VIEW_GetChaosLevelLight(pRed, pGreen, pBlue);
 
     default:
         *pRed = gnGlobal_007A7434;
@@ -948,23 +954,7 @@ void __cdecl VIEW_EventObject95Request()
     }
 }
 
-// 0x0046BD20
-static inline int VIEW_GetChaosLevelLight(unsigned char* pRed, unsigned char* pGreen, unsigned char* pBlue)
-{
-    if (gbChaosLightEvent && gnLevelEffectTick == -1)
-    {
-        *pRed = 0xFF;
-        *pGreen = 0x40;
-        *pBlue = 0x30;
-        return 0xA0;
-    }
-    return 0;
-}
 
-int __stdcall sub_M212_Emit_0046BD20(unsigned char* pRed, unsigned char* pGreen, unsigned char* pBlue)
-{
-    return VIEW_GetChaosLevelLight(pRed, pGreen, pBlue);
-}
 
 static inline unsigned __int64 SEED_RollRandomNumberForceInline(D2SeedStrc* pSeed)
 {

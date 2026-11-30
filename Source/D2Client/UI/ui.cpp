@@ -1150,58 +1150,36 @@ static inline void __stdcall UI_SetSlotClass(const D2PanelHotkeysStrc* pOwner, u
         return;
     }
 
-    int nValue;
-    unsigned short wClass;
-    if (CUNIT_HasHotkeyBinding(nA, nB) && (wClass = CUNIT_GetHotkeyBinding(nA, nB)) != 0xFFFF && wClass <= 0xDF)
+    if (CUNIT_HasHotkeyBinding(nA, nB))
     {
-        nValue = wClass;
-    }
-    else
-    {
-        nValue = wDefault;
-    }
-
-    pOwner->f_20[nIndex].nId = nValue;
-}
-
-static inline void SetHotkey(const D2PanelHotkeysStrc* pDesc, int nIndex, int nKeyFunc, int bSecondary, int nDefault)
-{
-    if (nIndex == -1)
-        return;
-
-    if (CUNIT_HasHotkeyBinding(nKeyFunc, bSecondary))
-    {
-        const unsigned short nKey = CUNIT_GetHotkeyBinding(nKeyFunc, bSecondary);
-        if (nKey != 0xFFFF && nKey <= 0xDF)
+        const unsigned short wClass = CUNIT_GetHotkeyBinding(nA, nB);
+        if (wClass != 0xFFFF && wClass <= 0xDF)
         {
-            pDesc->f_20[nIndex].nId = nKey;
+            pOwner->f_20[nIndex].nId = wClass;
             return;
         }
     }
 
-    pDesc->f_20[nIndex].nId = nDefault;
+    pOwner->f_20[nIndex].nId = wDefault;
 }
+
 
 // 0x00453640
 static void UI_SetPanelHotkeys(const D2PanelHotkeysStrc* pDesc)
 {
-    SetHotkey(pDesc, pDesc->nIndex16Sec, 0x16, 0x1, 0xC0);
-    SetHotkey(pDesc, pDesc->nIndex26Sec, 0x26, 0x1, 0x1B);
-    SetHotkey(pDesc, pDesc->nIndex29Sec, 0x29, 0x1, 0x4E);
+    UI_SetSlotClass(pDesc, 0xC0, pDesc->nIndex16Sec, 0x16, 0x1);
+    UI_SetSlotClass(pDesc, 0x1B, pDesc->nIndex26Sec, 0x26, 0x1);
+    UI_SetSlotClass(pDesc, 0x4E, pDesc->nIndex29Sec, 0x29, 0x1);
 // build: symbol ?FOG_IsExpansion@* 0x00408F20
     if (FOG_IsExpansion())
-        SetHotkey(pDesc, pDesc->nIndex2CSec, 0x2C, 0x1, 0x57);
-    SetHotkey(pDesc, pDesc->nIndex16, 0x16, 0x0, 0xC0);
-    SetHotkey(pDesc, pDesc->nIndex26, 0x26, 0x0, 0x1B);
-    SetHotkey(pDesc, pDesc->nIndex29, 0x29, 0x0, 0x4E);
+        UI_SetSlotClass(pDesc, 0x57, pDesc->nIndex2CSec, 0x2C, 0x1);
+    UI_SetSlotClass(pDesc, 0xC0, pDesc->nIndex16, 0x16, 0x0);
+    UI_SetSlotClass(pDesc, 0x1B, pDesc->nIndex26, 0x26, 0x0);
+    UI_SetSlotClass(pDesc, 0x4E, pDesc->nIndex29, 0x29, 0x0);
     if (FOG_IsExpansion())
-        SetHotkey(pDesc, pDesc->nIndex2C, 0x2C, 0x0, 0x57);
+        UI_SetSlotClass(pDesc, 0x57, pDesc->nIndex2C, 0x2C, 0x0);
 }
 
-void __fastcall sub_M117_Emit_004535F0(const D2PanelHotkeysStrc* pOwner, int nIndex, int nA, int nB)
-{
-    UI_SetSlotClass(pOwner, 0x1234, nIndex, nA, nB);
-}
 
 // 0x00453900
 int __cdecl UI_IsDialogOpen()

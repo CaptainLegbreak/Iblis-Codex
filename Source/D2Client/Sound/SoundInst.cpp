@@ -781,7 +781,7 @@ inline void __fastcall SOUNDINST_ArmHint(int nKey, int nGroup, int nOffset, unsi
 // 0x004B9BC0
 static inline int SOUNDINST_IsOnAndNotHeld(D2ClientSoundStrc* pSound)
 {
-    return pSound->bFading && !pSound->nFadeTo;
+    return SOUNDINST_GetStreamValue(pSound) && !pSound->nFadeTo;
 }
 
 // 0x004B9EB0
@@ -794,10 +794,7 @@ inline void __cdecl SOUNDINST_PlayRandomSpeech()
     }
 }
 
-int __fastcall sub_M112_Emit_004B9BB0(D2ClientSoundStrc* pSound)
-{
-    return SOUNDINST_GetStreamValue(pSound);
-}
+
 
 static inline int sub_004BA020_SortsBefore(D2ClientSoundStrc* pSound1, D2ClientSoundStrc* pSound2)
 {
