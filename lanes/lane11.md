@@ -8,6 +8,8 @@ Lane 11's part of COORDINATOR "LANES 1 AND 11: NEW CHATS": (a) different_identif
 
 ### Ready
 
+- **lane11/assert-literals-2 6d33d997b, on main #557** (pile 2: lane 2's lost assert-literals, redone). Following df9aae516's ruling, &gszEmptyAssertText becomes "" at its call sites in MainMenus.cpp, CharSel_0042FFE0.cpp, D2Comp.cpp, CelCmp.cpp, Unknown_006008D0.cpp, LogManager.cpp, D2Gfx Window.cpp, Unknown_00518C00.cpp, CACHE.CPP, CUnit.cpp, Roster.cpp, Msg.cpp, MonsterTbls.cpp, Item.cpp, inv.cpp, inv_0048BC10.cpp (16 files); declarations stay. Each file built alone, kept only if its unit stays equal: ItemTbls.cpp, TokTbls.cpp, CharSel.cpp, UnitSnd.cpp, inv_0048DD90.cpp come out unequal with the literal and keep the name (Item.cpp, which lane 2 found unequal, is equal now); ChatDlg.cpp waits for pd-d2multi. Link debt (fresh compile, #557 -> branch): unsourced_data D2Launch 66 -> 31, D2Win 41 -> 0, Fog 34 -> 20, D2CMP 35 -> 8, D2Gfx 11 -> 0, D2BNClient 5 -> 3, D2Common 74 -> 73; rose: none. Audit guard: no count rose. **VERIFIED edaa2f4b17c20cbfa9e15a79459339041b54be86**, Game.exe identical, 14,927 / 14,927 placed, borrowed code 0, borrowed data 199 B (main's). Clean against #557.
+
 - **lane11/pd-d2multi f13a32ff6, on main #557** (pile 1, placeholder data, D2Multi). ChatDlg.cpp's 46 D2WinControlInitStrc records still generated as extern "C" byte structs gData_<VA> behind an alternatename (gtProfileEditBckgInit, gtCreateGameTitleInit, gtRefreshButtonInit...) become `D2WinControlInitStrc <name> = { fields };` (cel-file pointer in ppCellFile, callbacks and strings in anArgs), as lane 2's data-names-chatdlg did for five; the private d2data structs and alternatenames go, the plan records follow. Left: gtChannelListInit (CHATDLG_ListClick is declared twice with different types). Link debt (fresh compile, #557 -> branch): 6,565 -> 6,512; D2Multi placeholder 80 -> 27; rose: none. Audit guard: no count rose. **VERIFIED e51f055dcb23f61b765daebbc8f018af29b7e7a5**, Game.exe identical, 14,927 / 14,927 placed, borrowed code 0, borrowed data 199 B (main's). Clean against #557.
 
 - **lane11/pd-d2game f04525d93, on main #557** (pile 1, placeholder data, D2Game). As pd-d2client: the plan's extern "C" const gData_<VA> tables behind an alternatename take their declared names with C++ linkage (the table at 0x006E19B0 that Clients.cpp, ObjMode.cpp and SUnitEvent.cpp share; AiThink4.cpp's gaHighPriestSkillOffsets), and the declarations take the definition's type, const included. Left: MonsterSpawn.cpp's and a4q1.cpp's 0x006E2D50 (const would reach functions: a type change). D2Common's OutPlace.cpp link tables fail the same way; D2BNClient's two and D2CMP's gpfCelFileConvert are left too (under their own names they come out unsourced / 8 B borrowed). Link debt (fresh compile, #557 -> branch): 6,565 -> 6,561; D2Game placeholder 37 -> 33; rose: none. Audit guard: no count rose. **VERIFIED 408e3ca0b31ce49881b51ee58199957aa4c7dfca**, Game.exe identical, 14,927 / 14,927 placed, borrowed code 0, borrowed data 199 B (main's). Clean against #557.
@@ -115,6 +117,8 @@ Lane 11's part of COORDINATOR "LANES 1 AND 11: NEW CHATS": (a) different_identif
 
 ### Claimed
 
+- Sun Nov 29 20:33 PST 2026: **lane11/pd-sourced-1** (piles 1-2: lane 2's data-names-small redone and its generalisation): the 120 sourced definitions `extern "C" T gData_<VA>... = ...;` + alternatename in Source take the name the alternatename gives (C names keep extern "C", C++ ones drop it), users' declarations get the definition's const; one entry at a time, kept where its units stay equal. Files: CACHE.CPP, D2WinList.cpp, CelCmp.cpp, SpriteCache.cpp first, then Fog, D2Sound, D2CMP, D2Hell, D2Win, D2Lang, D2Launch, D2DDraw (not d3dCore.cpp, lane 1's). Next step: data-names-plan, data-names-defs.
+
 - Sun Nov 29 20:20 PST 2026: **lane11/assert-literals-2** (pile 2, lane 2's lost assert-literals): &gszEmptyAssertText becomes "" in MainMenus.cpp, CharSel_0042FFE0.cpp, D2Comp.cpp, CelCmp.cpp, Unknown_006008D0.cpp, LogManager.cpp, Window.cpp, Unknown_00518C00.cpp, CACHE.CPP, CUnit.cpp, Roster.cpp, Msg.cpp, MonsterTbls.cpp (ChatDlg.cpp after pd-d2multi lands), each kept only if its unit stays equal. Next step: data-names-small, -plan, -defs.
 
 - Sun Nov 29 20:04 PST 2026: **lane11/pd-d2multi** (D2Multi/Src/ChatDlg.cpp, build/data_plan.json): 46 D2WinControlInitStrc records still generated as gData_<VA> byte structs become typed definitions under their declared names, as lane 2's data-names-chatdlg did for five. Full build running. Next step: pile 2 (lane 2's data-names-small, -plan, -defs, assert-literals).
@@ -212,6 +216,8 @@ Lane 11's part of COORDINATOR "LANES 1 AND 11: NEW CHATS": (a) different_identif
 - Sat Nov 28 10:34 PST 2026: **lane11/diffid-d2client-ui**: 11 unclaimed files of Source/D2Client/UI/: CmdTbl.cpp, Hireables.cpp, Party.cpp, automap.cpp, dialog.cpp, inv_0048BC10.cpp, inv_0048DD90.cpp, inv_00491D20.cpp, text_0049C9C0.cpp, text_004A10E0.cpp, ui.cpp. Their own declarations and uses only; no header.
 
 ### Status
+
+- 20:33 PT: assert-literals-2 Ready (D2Win and D2Gfx unsourced_data to 0). Ready: pd-d2client, pd-d2game, pd-d2multi, assert-literals-2.
 
 - 20:20 PT: pd-d2multi Ready (D2Multi placeholder 80 -> 27). Ready: pd-d2client, pd-d2game, pd-d2multi. Pile 2 now (assert-literals first).
 
