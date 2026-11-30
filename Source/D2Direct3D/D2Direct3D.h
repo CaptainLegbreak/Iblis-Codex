@@ -42,7 +42,7 @@ extern "C" __declspec(dllimport) long __stdcall RegSetValueExA(void* hKey, const
 extern "C" __declspec(dllimport) int __stdcall lstrlenA(const char* sz); // 0x006CC154
 extern "C" __declspec(dllimport) unsigned long __stdcall GetLastError(); // 0x006CC1B4
 extern "C" int __cdecl sprintf(char* szDest, const char* szFormat, ...); // 0x006823FD
-extern unsigned int gdwBitMasks_006CE268[]; // 0x006CE268
+extern const unsigned int gdwBitMasks[]; // 0x006CE268
 extern const char gszEmptyString[]; // 0x006CC837
 
 // build: symbol ?FOG_DisplayHalt@* 0x00408A60

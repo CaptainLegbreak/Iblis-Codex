@@ -1679,16 +1679,16 @@ int __stdcall D3DCORE_EnumerateDisplayMode(D2DDSurfaceDesc2Strc* mode,D2DisplayC
         if(primary) primary->Release();
         return 0;
     }
-    if(mode->ddpfPixelFormat.dwRGBBitCount==32 && mode->dwWidth==640 && mode->dwHeight==480) flags=gdwBitMasks_006CE268[2];
-    else if(mode->ddpfPixelFormat.dwRGBBitCount==24 && mode->dwWidth==640 && mode->dwHeight==480) flags=gdwBitMasks_006CE268[3];
-    if(mode->ddpfPixelFormat.dwRGBBitCount==32 && mode->dwWidth==ganWidths[0] && mode->dwHeight==ganHeights[0]) flags|=gdwBitMasks_006CE268[1];
-    if(mode->ddpfPixelFormat.dwRGBBitCount==32 && mode->dwWidth==ganWidths[1] && mode->dwHeight==ganHeights[1]) flags|=gdwBitMasks_006CE268[0];
+    if(mode->ddpfPixelFormat.dwRGBBitCount==32 && mode->dwWidth==640 && mode->dwHeight==480) flags=gdwBitMasks[2];
+    else if(mode->ddpfPixelFormat.dwRGBBitCount==24 && mode->dwWidth==640 && mode->dwHeight==480) flags=gdwBitMasks[3];
+    if(mode->ddpfPixelFormat.dwRGBBitCount==32 && mode->dwWidth==ganWidths[0] && mode->dwHeight==ganHeights[0]) flags|=gdwBitMasks[1];
+    if(mode->ddpfPixelFormat.dwRGBBitCount==32 && mode->dwWidth==ganWidths[1] && mode->dwHeight==ganHeights[1]) flags|=gdwBitMasks[0];
     if(!flags) goto done;
     result=gpDraw_00970E60->SetCooperativeLevel(ghEnumWindow,0x11);
     if(result && result!=(long)0x88760245) { D3DCORE_LogDDrawError(gszCoop,result); goto cleanup; }
     result=gpDraw_00970E60->SetDisplayMode(mode->dwWidth,mode->dwHeight,mode->ddpfPixelFormat.dwRGBBitCount,mode->dwRefreshRate,0);
     if(result) { D3DCORE_LogDDrawError(gszSetDisplayModeFailed,result); goto cleanup; }
-    if(!(flags&gdwBitMasks_006CE268[0]) && !(flags&gdwBitMasks_006CE268[1])) {
+    if(!(flags&gdwBitMasks[0]) && !(flags&gdwBitMasks[1])) {
         desc.dwSize=sizeof(desc); memset(&desc.dwFlags,0,sizeof(desc)-4); desc.dwFlags=1; desc.dwCaps=0x4200;
         result=gpDraw_00970E60->CreateSurface(&desc,&primary,0);
         if(result) { D3DCORE_LogDDrawError(gszCutscene,result); goto cleanup; }
@@ -1957,7 +1957,7 @@ int __fastcall D3DCORE_LoadVideoConfiguration(void* window) {
             if (result!=2) return 0;
         } else break;
     }
-    if (!(gdwRenderFlags & gdwBitMasks_006CE268[0])) {
+    if (!(gdwRenderFlags & gdwBitMasks[0])) {
         unsigned int length=16;
         if (!SRegLoadData((const char*)&key,"GUID",0,gtDeviceGuid,16,&length) || length!=16) return 0;
     }

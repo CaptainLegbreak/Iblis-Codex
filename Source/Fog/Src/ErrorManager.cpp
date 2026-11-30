@@ -2078,7 +2078,7 @@ void __cdecl SYSTEM_InitTimeBase(); // 0x004109D0
 
 void __cdecl SYSTEM_InitTimer(); // 0x00411210
 
-extern unsigned int gdwBitMasks_006CE268[]; // 0x006CE268
+extern const unsigned int gdwBitMasks[]; // 0x006CE268
 
 
 
@@ -3252,7 +3252,7 @@ void __fastcall FOG_InitErrorMgr(const char* szProgramName, const char* szVersio
     for (int i = 0; i < 0x20; ++i)
     {
         const unsigned int nMask = 1 << i;
-        FOG_ASSERT(gdwBitMasks_006CE268[i] == nMask, 0x576);
+        FOG_ASSERT(gdwBitMasks[i] == nMask, 0x576);
         FOG_ASSERT(gdwInvBitMasks[i] == ~nMask, 0x577);
     }
     AUTOMAP_CaptureSystemInfo();

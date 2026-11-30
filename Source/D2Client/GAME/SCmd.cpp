@@ -218,7 +218,7 @@ struct D2GSPacketSrv27Strc
     int nData24;
 };
 
-extern unsigned int gdwBitMasks[]; // 0x006CE268
+extern const unsigned int gdwBitMasks[]; // 0x006CE268
 
 extern void* gpBloodRemap; // 0x007BB384
 

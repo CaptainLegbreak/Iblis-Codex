@@ -81,7 +81,7 @@ int __fastcall TIMER_UpdateDefault(D2WinControlStrc* pControl)
 
     D2_ASSERT(pTimer->eType == D2WIN_TIMER, 0x52);
 
-    if (!(pTimer->dwFlags & gdwBitMasks_006CE268[2]) || !(pTimer->dwFlags & gdwBitMasks_006CE268[0]))
+    if (!(pTimer->dwFlags & gdwBitMasks[2]) || !(pTimer->dwFlags & gdwBitMasks[0]))
     {
         return 0;
     }
@@ -111,7 +111,7 @@ int __fastcall TIMER_UpdateRepeating(D2WinControlStrc* pControl)
 
     D2_ASSERT(pTimer->eType == D2WIN_TIMER, 0x6A);
 
-    if (!(pTimer->dwFlags & gdwBitMasks_006CE268[2]) || !(pTimer->dwFlags & gdwBitMasks_006CE268[0]))
+    if (!(pTimer->dwFlags & gdwBitMasks[2]) || !(pTimer->dwFlags & gdwBitMasks[0]))
     {
         return 0;
     }
@@ -152,8 +152,8 @@ D2WinTimerStrc* __fastcall TIMER_Create(unsigned int nTimeout, D2WinMsgHandler p
     D2WinTimerStrc* pTimer = (D2WinTimerStrc*)FOG_Alloc(sizeof(D2WinTimerStrc), ".\\Src\\D2WinTimer.cpp", 0x1C, 0);
     memset(pTimer, 0, sizeof(D2WinTimerStrc));
     pTimer->eType = D2WIN_TIMER;
-    pTimer->dwFlags |= gdwBitMasks_006CE268[0];
-    pTimer->dwFlags |= gdwBitMasks_006CE268[2];
+    pTimer->dwFlags |= gdwBitMasks[0];
+    pTimer->dwFlags |= gdwBitMasks[2];
     pTimer->nTimeout = nTimeout;
     pTimer->dwTickCount = GetTickCount();
     pTimer->pfInitialize = TIMER_UpdateDefault;

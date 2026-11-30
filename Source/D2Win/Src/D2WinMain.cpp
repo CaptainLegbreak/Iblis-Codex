@@ -1025,7 +1025,7 @@ void __stdcall D2Win_UpdateAndDraw()
 
         for (D2WinControlStrc* i = gpControlList; i; i = i->pNext)
         {
-            if (i->pfDraw && !(i->dwFlags & gdwBitMasks_006CE268[3]))
+            if (i->pfDraw && !(i->dwFlags & gdwBitMasks[3]))
             {
                 i->pfDraw(i);
             }
@@ -1040,7 +1040,7 @@ void __stdcall D2Win_UpdateAndDraw()
 
         for (D2WinControlStrc* i = gpControlList; i; i = i->pNext)
         {
-            if (i->pfDraw && (i->dwFlags & gdwBitMasks_006CE268[3]))
+            if (i->pfDraw && (i->dwFlags & gdwBitMasks[3]))
             {
                 i->pfDraw(i);
             }
@@ -1586,7 +1586,7 @@ void __stdcall D2Win_10030_CONTROL_ToggleFourthFlag(D2WinControlStrc* pControl, 
 {
     if (bSet)
     {
-        pControl->dwFlags |= gdwBitMasks_006CE268[3];
+        pControl->dwFlags |= gdwBitMasks[3];
     }
     else
     {

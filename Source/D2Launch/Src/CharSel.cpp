@@ -120,7 +120,7 @@ void __stdcall sub_006488A0_SetDirection(D2DynamicPathStrc* pPath, int nDirectio
 
 extern D2DataTablesStrc* sgptDataTables; // 0x00744304
 
-extern unsigned int gdwBitMasks[]; // 0x006CE268
+extern const unsigned int gdwBitMasks[]; // 0x006CE268
 
 extern int gnGlobal_007111CC; // 0x007111CC
 

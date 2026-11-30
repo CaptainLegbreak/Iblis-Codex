@@ -18,7 +18,7 @@ extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(char* szBuffer, const char* szFormat, ...);
 
 extern D2DataTablesStrc* sgptDataTables;
-extern unsigned int gdwBitMasks[];
+extern const unsigned int gdwBitMasks[];
 // build: symbol _gszFormatD 0x006D57BC
 extern "C" const char gszFormatD[];
 // build: symbol ?gnScreenWidth@* 0x0071146C
