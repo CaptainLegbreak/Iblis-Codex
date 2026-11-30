@@ -170,9 +170,9 @@ extern int gbPositionalSound; // 0x007A061C
 
 extern int gbLeavingGame; // 0x007A0620
 
-extern int gnPanelOffsetX; // 0x007A2858
+int gnPanelOffsetX; // 0x007A2858
 
-extern int gnPanelOffsetY; // 0x007A285C
+int gnPanelOffsetY; // 0x007A285C
 
 extern int gdwGlobal_007BB5DC; // 0x007BB5DC
 
@@ -965,7 +965,7 @@ static int __stdcall INV_ClickInvGrid(D2UnitStrc* pUnit, D2InventoryStrc* pInven
 
 D2InvRectStrc gtPlayerInvRect;                                                                            // 0x007BCAA0
 
-extern D2InvCompGridStrc gaCompGrids[11]; // 0x007BCC58
+D2InvCompGridStrc gaCompGrids[11]; // 0x007BCC58
 
 D2InventoryGridInfoStrc gtTradePage2Grid;        // 0x007BCA30
 
@@ -1158,7 +1158,7 @@ struct D2ElemDamageStrc;
 
 struct D2SetsTxt;
 
-extern int gbWeaponSwitch; // 0x007BCC4C
+int gbWeaponSwitch; // 0x007BCC4C
 
 
 
