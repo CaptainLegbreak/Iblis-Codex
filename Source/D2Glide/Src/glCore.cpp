@@ -1206,7 +1206,8 @@ int __fastcall GLSPRITE_CelFlatSpriteDraw(D2GfxDataStrc*, int, int, unsigned int
 void __fastcall GLIDE_DrawBoxAlpha(int, int, int, int, unsigned int, unsigned char); // 0x0050C0F0
 void __fastcall GLIDE_UtilFilledRect(tagRECT*, int); // 0x0050C5E0
 int __fastcall GLIDE_TileDrawTrans(D2TileLibraryEntryStrc*, int, int, D2GfxLightStrc*, int, unsigned char); // 0x0050D490
-extern "C" void __cdecl GLIDE_FloorTileDraw(); // 0x0050D6A0
+struct D2TileVertexStrc;
+void __fastcall GLIDE_FloorTileDraw(void*, const D2TileVertexStrc*, int, int, int, int, unsigned char, int, int); // 0x0050D6A0
 
 extern const char gszInsufficientTextureMemory[76] = "\t\tDoesn't have enough video memory (3.5 MB) to adequately run Diablo II!\n"; // 0x006DD480
 
