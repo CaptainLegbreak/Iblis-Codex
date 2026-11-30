@@ -1,6 +1,7 @@
 #include "FogApi.h"
 #include "D2TextMessage.h"
 #include "D2LanguageNames.h"
+#include "FogDecls.h"
 // build: symbol _gaszLanguageNames 0x00746624
 
 #define TEXT_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
@@ -27,8 +28,6 @@ struct D2TextHeaderStrc
     D2TextNodeStrc* pNode;
 };
 
-void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
-int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char* szFile, int nLine, int n0); // 0x0040B480
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);
 extern "C" const char gszEmptyAssertText; // 0x006CC837
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09

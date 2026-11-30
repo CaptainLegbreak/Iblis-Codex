@@ -19,6 +19,7 @@
 #include "D2DrlgRooms.h"
 #include "FogApi.h"
 #include "D2LanguageNames.h"
+#include "FogDecls.h"
 // build: symbol _gaszLanguageNames 0x00744348
 
 struct D2PoolSystemStrc;
@@ -59,8 +60,6 @@ extern "C" const char gszEmptyAssertText; // 0x006CC837
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
 extern const int gnTownLevelIdsByAct[5]; // 0x006E7D1C
-
-int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char* szFile, int nLine, int n0); // 0x0040B480
 
 static int DRLGACTIVATE_RoomEx_EnsureHasRoom(D2PoolSystemStrc* pMemPool, D2DrlgRoomStrc* pDrlgRoom);
 

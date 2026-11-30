@@ -32,6 +32,7 @@ void __fastcall QUESTS_CreateTimer(D2QuestDataStrc* pQuest, QUESTUPDATE pfnCallb
 #include "D2GameFuncs.h"
 #include "D2CommonApi2.h"
 #include "D2GameDecls.h"
+#include "FogDecls.h"
 
 
 extern "C" const char gszA1Q2SourceFile[];                                                                  // 0x006E1B98
@@ -101,8 +102,6 @@ extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 typedef void(__fastcall* PartyCallbackFunction)(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pArgs);
 
 D2QuestDataStrc* __fastcall QUESTS_GetQuestData(D2GameStrc* pGame, int nId); // 0x00543640
-
-void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
 
 extern D2NPCMessageTableStrc gpAct1Q2NpcMessages[6]; // 0x00736CE8
 

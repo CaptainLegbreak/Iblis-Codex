@@ -13,6 +13,8 @@
 #include "D2FogSafeSock.h"
 #include "StormApi.h"
 #include "CrashyReport.h"
+#include "FogDecls.h"
+#include "FogApi2.h"
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
@@ -64,13 +66,7 @@ void __fastcall ERRORMANAGER_DumpThread(unsigned long dwThreadId, D2ThreadContex
 
 extern D2InspectorInfoStrc gtInspectorInfo; // 0x0074D868
 
-extern char gszTextBuffer[0x400]; // 0x0098A280
-
-extern void* gpCrashContext; // 0x00992B14
-
 extern D2ExceptionFilterFn gpfnPreviousFilter; // 0x00992B18
-
-extern int gnSourcePrefixLength; // 0x0074F0D4
 
 typedef unsigned int size_t;
 
@@ -105,12 +101,6 @@ extern "C" int __stdcall ioctlsocket(unsigned int nSocket, long nCommand, unsign
 
 void __fastcall ERRORMANAGER_DumpThread(unsigned long dwThreadId, int nArg2, D2CrashPrintFn pfnPrint, void* pContext, int nArg5, int nArg6, int nArg7); // 0x00403070
 
-extern void* ghD2ServerServiceStatus; // 0x0074C714
-
-extern unsigned char gabHuffmanCode[256]; // 0x0075B6A0
-
-extern const unsigned char* gapHuffmanDecode[256]; // 0x0075AFA0
-
 extern "C" int __stdcall WSACleanup();                                                                      // 0x006B0138
 
 extern "C" D2HostentStrc* __stdcall gethostbyname(const char* szName);                                      // 0x006B0192
@@ -128,8 +118,6 @@ extern "C" unsigned int __stdcall socket(int nFamily, int nType, int nProtocol);
 struct D2CrashInputStrc;
 
 #define FOG_ASSERT(expr, line) if (!(expr)) { const char* szAssertFile = FOG_GetReturnAddress(); FOG_SOCKET_WSACleanup(); ERRORMANAGER_RaiseErrorReport(6, "", line, "Unrecoverable internal error %08x", szAssertFile); LOGMANAGER_CloseLogFiles(); exit(-1); }
-
-void __cdecl ERRORMANAGER_RaiseErrorReport(int nType, const char* szFile, int nLine, const char* szFormat, ...); // 0x00408900
 
 extern "C" char* __cdecl strcpy(char* szDest, const char* szSource);
 
@@ -392,14 +380,6 @@ int __fastcall FOG_SOCKET_SetBlocking(FSafeSock* pSafeSock)
     unsigned long nArgument = 0;
     return ioctlsocket(pSafeSock->nSocket, 0x8004667E, &nArgument);
 }
-
-extern char gszVersion[4096]; // 0x0074C848
-
-extern char gszInspectorVersion[4096]; // 0x0074D8C8
-
-extern int gbIsPlatformNT; // 0x0074F0CC
-
-extern unsigned long gdwRegValue; // 0x0074F0E0
 
 static int gbExpansionChecked; // 0x0074F0DC
 

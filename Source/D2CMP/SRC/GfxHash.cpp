@@ -6,6 +6,7 @@
 #include "D2CelDataHash.h"
 #include "FogApi.h"
 #include "D2GameDecls.h"
+#include "FogDecls.h"
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
@@ -21,12 +22,6 @@ extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 extern "C" const char szGfxHashFile[]; // 0x006E5F44
 
 typedef void(__fastcall* PixelDataFreeCallback)(void* pData);
-
-void* __fastcall FOG_AsyncDataGetBuffer(AsyncData* pAsync); // 0x0040A9E0
-
-void __fastcall FOG_AsyncDataFree(AsyncData* pAsync); // 0x0040AB00
-
-int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pMemory, const char* szFile, int nLine, int n0); // 0x0040B480
 
 PixelDataFreeCallback __fastcall CelGetHardwareFreeCallback(struct D2CmpGfxHashStrc* pHash); // 0x00601A40
 

@@ -71,6 +71,7 @@ void __fastcall QUESTS_UnitIterate(D2QuestDataStrc* pQuest, int nIterateState, D
 #include "D2CommonApi2.h"
 #include "D2ClientApi.h"
 #include "D2GameDecls.h"
+#include "FogDecls.h"
 
 void __fastcall SUNIT_IterateLivingPlayers(D2GameStrc* pGame, SUNIT_IterateFn pfIterate, void* pArg); // 0x005538D0
 
@@ -132,8 +133,6 @@ D2NPCMessageTableStrc gpAct4Q2NpcMessages[7] = { // 0x0073DBB8
         0
     }
 };
-
-void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
 
 bool __fastcall ACT4Q2_ActiveFilterCallback(D2QuestDataStrc* pQuest, int nNpcId, D2UnitStrc* pPlayer, D2BitBufferStrc* pQuestFlags, D2UnitStrc* pNPC); // 0x005B4450
 

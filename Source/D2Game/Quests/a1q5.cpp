@@ -74,6 +74,7 @@ typedef void(__fastcall* PartyCallbackFunction)(D2GameStrc* pGame, D2UnitStrc* p
 #include "D2GameFuncs.h"
 #include "D2CommonApi2.h"
 #include "D2GameDecls.h"
+#include "FogDecls.h"
 
 D2QuestDataStrc* __fastcall QUESTS_GetQuestData(D2GameStrc* pGame, int nId); // 0x00543640
 
@@ -169,8 +170,6 @@ D2NPCMessageTableStrc gpAct1Q5NpcMessages[5] = { // 0x00737ED8
 };
 
 unsigned int gnAct1Q5NpcMessageIndices[6] = { 0xFFFFFFFF, 0xFFFFFFFF, 0, 1, 2, 3 }; // 0x007382AC
-
-void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
 
 void __fastcall PARTY_IteratePartyMembers(D2GameStrc* pGame, unsigned short nPartyId, PartyCallbackFunction pCallback, void* pArgs); // 0x00540510
 

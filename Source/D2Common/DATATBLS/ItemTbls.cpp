@@ -8,6 +8,7 @@
 #include "D2TxtTables.h"
 #include "D2GameRecords.h"
 #include "FogApi2.h"
+#include "FogDecls.h"
 
 // build: base-profile
 #define NULL 0
@@ -67,15 +68,11 @@ struct Unicode;
 struct D2DataTablesStrc;
 
 
-void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
-
 extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize); // 0x006829C0
 
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
 
 void __fastcall DATATBLS_GetBinFileHandle(void* hArchive, const char* szFile, char** ppFileHandle, int* pSize, int* pSizeEx); // 0x00613E90
-
-int __stdcall FOG_AddLinkCode(void* pLinker, unsigned nCode); // 0x006BD230
 
 struct D2RareAffixTxt
 {
@@ -114,6 +111,7 @@ struct D2ItemStatCostDescStrc
 #include "D2BookDataTbl.h"
 #include "D2LowQualityItemDataTbl.h"
 #include "D2ItemRatioDataTbl.h"
+#include "FogApi.h"
 
 
 D2ItemDataTbl gItemDataTables; // 0x0096CA58
@@ -142,14 +140,6 @@ extern "C" const char gszEmptyAssertText; // 0x006CC837
 #define ITEM_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt(&gszEmptyAssertText, FOG_GetReturnAddress(), line); exit(-1); }
 #undef TBL_ASSERT
 #define TBL_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt(&gszEmptyAssertText, FOG_GetReturnAddress(), line); exit(-1); }
-
-extern "C" int __stdcall FOG_GetLinkIndexByCode(D2TxtLinkStrc* pLink, unsigned int nCode, int bLogError); // 0x006BD130
-
-int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char* szFile, int nLine, int n0); // 0x0040B480
-
-extern "C" const char* __cdecl FOG_GetReturnAddress(); // 0x00408090
-
-extern "C" void __cdecl FOG_DisplayHalt(const char* szText, const char* szFile, int nLine); // 0x00408A60
 
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
@@ -1737,9 +1727,6 @@ D2GambleDataTbl* __fastcall DATATBLS_GetGambleDataTables()
 {
     return &gGambleDataTables;
 }
-
-int __stdcall FOG_AddLinkCode(void* pLinker, unsigned nCode); // 0x006BD230
-
 
 // 0x00638CD0
 int __fastcall DATATBLS_CheckItemTypesEquivalenceNested(int nItemType1, int nItemType2)

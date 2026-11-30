@@ -39,6 +39,7 @@ D2QuestDataStrc* __fastcall QUESTS_GetQuestData(D2GameStrc* pGame, int nId); // 
 #include "D2GameFuncs.h"
 #include "D2CommonApi2.h"
 #include "D2GameDecls.h"
+#include "FogDecls.h"
 
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
@@ -143,8 +144,6 @@ D2NPCMessageTableStrc gpAct3Q3NpcMessages[8] = { // 0x0073FB98
 };
 
 int gnAct3Q3NpcMessageIndices[6] = { -1, 0, 1, 2, 3, 4 }; // 0x007401B8
-
-void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
 
 void __fastcall QUESTS_CreateTimer(D2QuestDataStrc* pQuest, QUESTUPDATE pfnCallback, int nTicks); // 0x00543F10
 

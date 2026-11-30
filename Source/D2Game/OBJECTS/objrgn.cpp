@@ -37,6 +37,7 @@
 #include "D2LangApi.h"
 #include "D2CommonApi2.h"
 #include "D2CommonApi3.h"
+#include "FogDecls.h"
 // build: symbol _gaszLanguageNames 0x0073192C
 
 struct D2PoolSystemStrc;
@@ -47,7 +48,6 @@ extern "C" __declspec(noreturn) void __cdecl exit(int nCode);
 extern "C" void* __cdecl memset(void* pDest, int nValue, unsigned int nSize);
 
 extern D2DataTablesStrc* sgptDataTables; // 0x00744304
-void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
 #include "D2GameFuncs.h"
 #include "FogApi2.h"
 #include "D2NetApi.h"
@@ -199,8 +199,6 @@ extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(D2CriticalS
 
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(D2CriticalSectionStrc* pLock); // 0x006CC214
 
-int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char* szFile, int nLine, int n0); // 0x0040B480
-
 extern D2CriticalSectionStrc gGameListLock; // 0x00882D18
 
 typedef int (__stdcall* FARPROC)();
@@ -235,9 +233,6 @@ extern int gnConnectionMode; // 0x00882D10
 typedef void(__fastcall* UnitDescriptionFunction)(char* szDescription, int nClassId);
 
 extern UnitDescriptionFunction gpfnGetDescription[5]; // 0x0073107C
-
-void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
-
 
 extern unsigned short gwValue_0077905C; // 0x0077905C
 
@@ -480,8 +475,6 @@ extern const unsigned int gdwBitMasks[]; // 0x006CE268
 
 extern D2UnkPlrMsgStrc gaUnitModeMessages[20]; // 0x007319E8
 
-int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pMemory, const char* szFile, int nLine, int n0); // 0x0040B480
-
 typedef void (__fastcall* SUNIT_IterateFn)(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pArg);
 
 void __fastcall SUNIT_IterateLivingPlayers(D2GameStrc* pGame, SUNIT_IterateFn pfIterate, void* pArg); // 0x005538D0
@@ -498,9 +491,6 @@ D2UnitStrc* __fastcall SUNIT_IterateUnitsOfType(D2GameStrc* pGame, int nType, vo
 
 
 extern "C" const char gszSGameDataTypeName[];                                                               // 0x0070F56C
-
-int __cdecl FOG_CreateNewPoolSystem(D2PoolSystemStrc** ppPoolSystem, const char* szName, int nSize, int nUnused); // 0x00409DD0
-
 
 unsigned short __cdecl sub_0052C170_AllocGameId();
 

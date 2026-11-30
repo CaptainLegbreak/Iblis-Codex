@@ -2,6 +2,7 @@
 #include "D2DrlgMaps.h"
 #include "FogApi.h"
 #include "D2LanguageNames.h"
+#include "FogDecls.h"
 // build: symbol _gaszLanguageNames 0x00749BC4
 
 struct D2PoolSystemStrc;
@@ -12,12 +13,6 @@ struct D2DrlgVertexStrc;
 struct D2DrlgOrthStrc;
 
 extern "C" const char gszEmptyAssertText; // 0x006CC837
-
-void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
-
-int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char* szFile, int nLine, int n0); // 0x0040B480
-
-
 
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode);
 

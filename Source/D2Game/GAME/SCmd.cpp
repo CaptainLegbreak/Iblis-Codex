@@ -31,6 +31,7 @@ struct D2MonsterDataStrc;
 #include "FogApi2.h"
 #include "D2ClientApi.h"
 #include "D2GSPacketSrvB4.h"
+#include "FogDecls.h"
 
 
 extern "C" const char gszEmptyAssertText; // 0x006CC837
@@ -136,8 +137,6 @@ extern "C" void* __cdecl memset(void* pDest, int nValue, unsigned int nSize); //
 
 extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize); // 0x006829C0
 
-void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
-
 D2PacketDataStrc* __fastcall CLIENTS_PacketDataList_GetTail(D2ClientStrc* pClient); // 0x005392D0
 
 void __fastcall CLIENTS_PacketDataList_Append(D2ClientStrc* pClient, D2PacketDataStrc* pPacketData); // 0x00539240
@@ -194,8 +193,6 @@ void __fastcall D2GAME_PACKETS_SendPacketSize06(D2ClientStrc* pClient, unsigned 
 
 
 struct D2SkillListStrc;
-
-int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char* szFile, int nLine, int n0); // 0x0040B480
 
 extern "C" const char gszSCmdSourceFile[];                                                             // 0x006D69E4
 

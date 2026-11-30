@@ -8,6 +8,7 @@
 #include "D2CommonInternal.h"
 #include "FogApi.h"
 #include "D2LanguageNames.h"
+#include "FogDecls.h"
 // build: symbol _gaszLanguageNames 0x0074987C
 
 
@@ -86,22 +87,11 @@ extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
 
-void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
-
-
-
-
-
-
-
 static void __stdcall DRLGLOGIC_MarkBlockingTilesInGrid(D2DrlgRoomStrc* pDrlgRoom, D2DrlgGridStrc* pDrlgGrid);
 
 void __stdcall DRLGLOGIC_SetCoordListForTiles(D2DrlgRoomStrc* pDrlgRoom); // 0x0066C9C0
 
 void __stdcall DRLGLOGIC_AssignCoordListsForGrids(D2DrlgRoomStrc* pDrlgRoom, D2DrlgLogicalRoomInfoStrc* pDrlgCoordList); // 0x0066CA50
-
-
-int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char* szFile, int nLine, int n0); // 0x0040B480
 
 
 D2RoomCoordListStrc* __fastcall DRLGLOGIC_GetRoomCoordListAtSubtile(D2DrlgRoomStrc* pDrlgRoom, int nX, int nY);
@@ -110,8 +100,6 @@ enum D2C_U04DrlgLogicConstants
 {
     FLAG_OPERATION_OVERWRITE = 3,
 };
-
-void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0);    // 0x0040B430
 
 void __fastcall DRLGLOGIC_SetTileGridFlags(D2UnkDrlgLogicStrc* pLogic, int nX, int nY, int nFromDirection);
 

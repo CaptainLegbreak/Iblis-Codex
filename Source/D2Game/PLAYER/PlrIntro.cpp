@@ -6,6 +6,7 @@
 #include "D2LanguageNames.h"
 #include "D2CommonApi.h"
 #include "FogApi.h"
+#include "FogDecls.h"
 
 
 struct D2PoolSystemStrc;
@@ -16,10 +17,7 @@ struct D2GameStrc;
 
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);
 extern D2NpcIndexMapStrc gaPlrIntroNpcIndexMap[]; // 0x00732738
-void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
 extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize);
-int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char* szFile, int nLine, int n0); // 0x0040B480
-
 // 0x00572330
 inline int __fastcall PLRINTRO_GetNpcIndex(int nNpcId)
 {
