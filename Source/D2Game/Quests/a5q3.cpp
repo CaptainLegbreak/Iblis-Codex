@@ -77,7 +77,7 @@ D2UnitStrc* __fastcall SUNIT_IterateUnitsOfType(D2GameStrc* pGame, int nType, vo
 
 void __fastcall MONSTERAI_CloseNpcInteractions(D2GameStrc* pGame, D2UnitStrc* pMonster, void(__fastcall* pCallback)(D2UnitStrc*), char bClientSide); // 0x00573180
 
-void __stdcall D2Common_10153(D2DynamicPathStrc* pDynamicPath); // 0x00648730
+void __stdcall PATH_ClearPathingFlagAndPoints(D2DynamicPathStrc* pDynamicPath); // 0x00648730
 
 
 bool __fastcall ACT5Q3_SeqCallback(D2QuestDataStrc* pQuestData); // 0x00589160
@@ -1184,7 +1184,7 @@ static void ACT5Q3_KillNihlathakInTown(D2QuestDataStrc* pQuestData, D2UnitStrc* 
         MONSTERAI_CloseNpcInteractions(pQuestData->pGame, pNihlathak, 0, 0);
     }
 
-    D2Common_10153(pNihlathak->pDynamicPath);
+    PATH_ClearPathingFlagAndPoints(pNihlathak->pDynamicPath);
     D2GAME_EVENTS_Delete(pQuestData->pGame, pNihlathak, 2, 0);
     STATLIST_SetUnitStat(pNihlathak, STAT_HITPOINTS, 0, 0);
 
