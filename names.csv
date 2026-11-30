@@ -6247,7 +6247,7 @@ address,name,source,alias
 0x00503A50,D2COMP_DrawCompositeShadow,inferred,
 0x00503BA0,D2COMP_DrawCompositeUnit,inferred,
 0x00503EC0,D2COMP_TruncateTextToWidth,inferred,
-0x00503F70,sub_00503F70,placeholder,
+0x00503F70,D2COMP_IsMaleClass,placeholder,
 0x00503FA0,D2COMP_AddHoverTextLine,inferred,
 0x00504020,D2COMP_ClearTable,inferred,
 0x00504040,D2COMP_ValidateAndLoadCOFForUnit,d2moo,

@@ -6421,7 +6421,7 @@
   ["0x00503A50", 333, "verified", "?D2COMP_DrawCompositeShadow@@YIXPAUD2CompositeUnitStrc@@@Z"],
   ["0x00503BA0", 789, "verified"],
   ["0x00503EC0", 174, "verified", "?D2COMP_TruncateTextToWidth@@YGHPAUUnicode@@H@Z"],
-  ["0x00503F70", 46, "verified", "sub_00503F70"],
+  ["0x00503F70", 46, "verified", "?D2COMP_IsMaleClass@@YAHI@Z"],
   ["0x00503FA0", 128, "verified", "D2COMP_AddHoverTextLine"],
   ["0x00504020", 18, "verified"],
   ["0x00504040", 192, "verified", "?D2COMP_ValidateAndLoadCOFForUnit@@YAHPAUD2CompositeUnitStrc@@@Z"],
