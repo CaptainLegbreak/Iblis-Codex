@@ -10,6 +10,7 @@ it is on main; from #473, based on main.
 - **From the coordinator (05:10 PT Sun): handover.** Lanes 2, 3 and 9 have gone silent. You take lane 3's accepted /Ob1 flag stack (it goes FIRST once posted), then lane 3's volatile survey. Details are in COORDINATOR.md, under "HANDOVER (05:10 PT Sun)". Fit it into your queue right after what you're building now.
 - **From the coordinator (14:40 PT Sun): lanes 2-9 and 15 have stopped.** You take lane 15's private prototypes into module headers (the biggest pile), plus your header-rename round; the list is in COORDINATOR.md under "HANDOVER (14:40 PT Sun)". Fit it in after what you're building now.
 ## Ready
+- Mon Nov 30 00:01 PST 2026: **lane12/bulk-headers-d2game** 238c077eb VERIFIED tree d5eb1972f49a38b3909548188196554b507a826e (on lane12/bulkverify): item 3b for D2Game. 53 of 109 changed files kept, 56 sent back (2 quick rounds, 1 full). linkdebt vs pin-all: 6,565 -> 6,563 (type_disagreement -2; modules: D2Game -2); no module rises. auditguard: AUDIT GUARD FAILED: a1/v12 names rose (AUDIT_ALLOW=<category> only for a board ruling). Reverts in Notes.
 - Sun Nov 29 23:41 PST 2026: **lane12/bulk-headers-d2client** c8099aca2 VERIFIED tree 666a6fbddb178f3f4b1f38efc87617e16a0ebc7a (on lane12/bulkverify): item 3b for D2Client. Private copies of the module's prototypes and data replaced by Source/Include/D2ClientDecls.h (81 files: 1,289 lines out, 657 in, the new header included only by the units that use it). 81 of 157 changed files kept, 76 sent back (2 quick rounds, 1 full). linkdebt vs pin-all: 6,565 -> 6,561 (type_disagreement -4; modules: D2Client -3, D2Game -1); no module rises. auditguard: no count rose. Reverts in Notes.
 - Sun Nov 29 23:19 PST 2026: **lane12/bulk-rename-d2mcpclient** 0cb202ffb VERIFIED tree 7452ba676ee1bd53521461d2e09f41eda31f330e (on lane12/bulkverify): item 3a for D2MCPClient. 1 of 2 changed files kept, 1 sent back (2 quick rounds, 1 full). linkdebt vs pin-all: 6,565 -> 6,565 (no change; modules: none moved); no module rises. auditguard: no count rose. Reverts in Notes.
 - Sun Nov 29 23:13 PST 2026: **lane12/bulk-rename-d2lang** 672e4a85a VERIFIED tree 012776ac294f3c4bf45f1624c10e1b5349d512b1 (on lane12/bulkverify): item 3a for D2Lang. 2 of 2 changed files kept, 0 sent back (1 quick rounds, 1 full). linkdebt vs pin-all: 6,565 -> 6,563 (different_identifier -2; modules: D2Lang -2); no module rises. auditguard: no count rose. Reverts in Notes.
@@ -264,6 +265,48 @@ it is on main; from #473, based on main.
   (unsigned short)nLayerArg;`) if that keeps its bytes. I won't do either without a ruling.
 
 ## Notes for other lanes
+- **bulk-headers-d2game reverts (00:01 PT), for lanes 1 and 13**:
+  - D2Client/UI/npcmenu.cpp: COMPILE_ERROR error C2373: 'SEED_RollLimitedRandomNumber' : redefinition; different type modifiers
+  - D2Client/UI/text.cpp: COMPILE_ERROR error C2371: 'gnVirtualPlayerCount' : redefinition; different basic types
+  - D2Client/Unknown_0046ACE0.cpp: COMPILE_ERROR error C2373: 'SEED_RollLimitedRandomNumber' : redefinition; different type modifiers
+  - D2Common/DATATBLS/MonsterTbls.cpp: COMPILE_ERROR error C2373: 'DATATBLS_GetMonStatsTxtRecord' : redefinition; different type modifiers
+  - D2Common/DRLG/Preset.cpp: COMPILE_ERROR error C2373: 'SEED_RollLimitedRandomNumber' : redefinition; different type modifiers
+  - D2Common/ITEMS/ItemMods.cpp: NOT_ALL_EQUAL 0x0065F6A0
+  - D2Game/Ai/AiGeneral.cpp: COMPILE_ERROR error C3861: 'AIGENERAL_GetAiControlFromUnit': identifier not found
+  - D2Game/Ai/AiTatics.cpp: COMPILE_ERROR error C3861: 'CLIENTS_GetUnitX': identifier not found
+  - D2Game/Ai/AiThink4.cpp: COMPILE_ERROR error C2440: 'initializing' : cannot convert from 'unsigned int' to 'D2AiControlStrc *'
+  - D2Game/GAME/CCmd.cpp: COMPILE_ERROR error C2664: 'GAME_HandleGameListRequest' : cannot convert parameter 1 from 'const int' to 'void *'
+  - D2Game/GAME/Clients.cpp: NOT_ALL_EQUAL 0x005394A0
+  - D2Game/GAME/Game.cpp: COMPILE_ERROR error C2664: 'ClientRemoveFromGame' : cannot convert parameter 2 from 'int' to 'void *'
+  - D2Game/GAME/Level.cpp: NOT_ALL_EQUAL 0x0053A8E0 0x0053A9B0
+  - D2Game/GAME/SCmd.cpp: NOT_ALL_EQUAL 0x0053E2E0
+  - D2Game/GAME/Task.cpp: COMPILE_ERROR error C2664: 'ClientRemoveFromGame' : cannot convert parameter 2 from 'int' to 'void *'
+  - D2Game/ITEMS/ItemMode.cpp: COMPILE_ERROR error C2660: 'D2GAME_PACKETS_SendPacket0x22' : function does not take 2 arguments
+  - D2Game/ITEMS/Items.cpp: COMPILE_ERROR error C2373: 'CLIENTS_GetUnitX' : redefinition; different type modifiers
+  - D2Game/MONSTER/MonsterEval.cpp: NOT_ALL_EQUAL 0x005A5650
+  - D2Game/MONSTER/MonsterMode.cpp: NOT_ALL_EQUAL 0x005A6920
+  - D2Game/MONSTER/MonsterMsg.cpp: NOT_ALL_EQUAL 0x00597CF0 0x00597E20
+  - D2Game/MONSTER/MonsterSpawn.cpp: COMPILE_ERROR error C2664: 'QUESTS_WarrivSpawn' : cannot convert parameter 2 from 'void *' to 'D2UnitStrc *'
+  - D2Game/MONSTER/MonsterUnique.cpp: COMPILE_ERROR error C2373: 'DATATBLS_GetMonStatsTxtRecord' : redefinition; different type modifiers
+  - D2Game/OBJECTS/ObjMode.cpp: NOT_ALL_EQUAL 0x00581B50 0x00581BF0 0x00585F60
+  - D2Game/OBJECTS/Objects.cpp: COMPILE_ERROR error C2664: 'SCMD_Send0x75_PartyRosterUpdate' : cannot convert parameter 2 from 'int' to 'D2UnitStrc *'
+  - D2Game/PLAYER/PlrModes.cpp: COMPILE_ERROR error C2664: 'ITEMMODE_MoveExcessBeltItems' : cannot convert parameter 1 from 'D2GameStrc *' to 'Game *'
+  - D2Game/PLAYER/PlrMsg.cpp: NOT_ALL_EQUAL 0x0054C870
+  - D2Game/PLAYER/PlrSave.cpp: COMPILE_ERROR error C2664: 'PLAYER_CreateStartItemsFromCharStatsTxt' : cannot convert parameter 3 from 'const unsigned char' to 'void 
+  - D2Game/PLAYER/PlrSave2.cpp: COMPILE_ERROR error C2660: 'D2GAME_SAVE_SerializeItem' : function does not take 8 arguments
+  - D2Game/Quests/QUESTS.CPP: COMPILE_ERROR error C2660: 'ACT2Q1_OnRadamentCreated' : function does not take 3 arguments
+  - D2Game/Quests/QuestsFX.cpp: COMPILE_ERROR error C2373: 'CLIENTS_GetUnitX' : redefinition; different type modifiers
+  - D2Game/Quests/a1q4.cpp: NOT_ALL_EQUAL 0x00592250
+  - D2Game/Quests/a2q0.cpp: NOT_ALL_EQUAL 0x00598770 0x00598810
+  - D2Game/Quests/a2q3.cpp: NOT_ALL_EQUAL 0x00599C10 0x00599CF0 0x00599DF0 0x0059A7E0
+  - D2Game/Quests/a2q7.cpp: NOT_ALL_EQUAL 0x0059E2B0 0x0059E330
+  - D2Game/Quests/a3q1.cpp: COMPILE_ERROR error C2373: 'QUESTS_GetPlayerQuestRecord' : redefinition; different type modifiers
+  - D2Game/Quests/a3q2.cpp: COMPILE_ERROR error C2373: 'AIGENERAL_GetAiControlFromUnit' : redefinition; different type modifiers
+  - D2Game/Quests/a3q6.cpp: COMPILE_ERROR error C2373: 'QUESTS_GetPlayerQuestRecord' : redefinition; different type modifiers
+  - D2Game/Quests/a3q7.cpp: NOT_ALL_EQUAL 0x005BD0B0 0x005BD300
+  - D2Game/Quests/a4q1.cpp: COMPILE_ERROR error C2664: 'QUESTS_WarrivSpawn' : cannot convert parameter 2 from 'void *' to 'D2UnitStrc *'
+  - D2Game/Quests/a4q3.cpp: NOT_ALL_EQUAL 0x005B69E0 0x005B6A70
+  - ... 16 more in the branch's report
 - **bulk-headers-d2client reverts (23:41 PT), for lanes 1 and 13**:
   - D2Client/ENGINE/Gfx.cpp: COMPILE_ERROR error C2664: 'GFXUTIL_InitMonsterCelContext' : cannot convert parameter 7 from 'D2HashedFileEntryStrc *' to 'D2CompEntry
   - D2Client/GAME/Game.cpp: COMPILE_ERROR error C2664: 'VIEW_SetGamma' : cannot convert parameter 1 from 'int' to 'void *'
