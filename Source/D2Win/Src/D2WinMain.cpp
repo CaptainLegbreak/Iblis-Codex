@@ -73,7 +73,7 @@ D2WinControlStrc* gpActiveControlList; // 0x007D55D4
 
 int gbSpriteCacheInitialized; // 0x007D55DC
 
-int (__cdecl* gpfnQuitCallback)(); // 0x007D55EC
+void (__cdecl* gpfnQuitCallback)(); // 0x007D55EC
 
 extern const unsigned int gdwBitMasks[]; // 0x006CE268
 
@@ -561,7 +561,7 @@ int __stdcall CURSOR_SetCellFile(D2CelFileStrc* pCellFile)
 }
 
 // 0x004F9180
-void __stdcall D2Win_SetQuitCallback(int (__cdecl* pfnQuitCallback)())
+void __stdcall D2Win_SetQuitCallback(void (__cdecl* pfnQuitCallback)())
 {
     gpfnQuitCallback = pfnQuitCallback;
 }

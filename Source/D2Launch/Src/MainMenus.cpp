@@ -1175,7 +1175,7 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMillisecon
 
 void __cdecl MAINMENUS_FreeFrontEndCells();                                                              // 0x0042EF50
 
-int __cdecl sub_004309B0_ClearState();                                                                      // 0x004309B0
+void __cdecl sub_004309B0_ClearState();                                                                      // 0x004309B0
 
 int __stdcall MAINMENUS_IdleLoopCallback(int nArg);                                               // 0x00430BB0
 
@@ -1187,7 +1187,7 @@ int __fastcall D2WIN_Init();                                                    
 
 int __stdcall CURSOR_SetCellFile(D2CelFileStrc* pCellFile);                                                 // 0x004F9160
 
-void __stdcall D2Win_SetQuitCallback(int (__cdecl* pfnQuitCallback)());                                                            // 0x004F9180
+void __stdcall D2Win_SetQuitCallback(void (__cdecl* pfnQuitCallback)());                                                            // 0x004F9180
 
 int __stdcall D2Win_RunMessageLoop(int (__stdcall* pCallback)(int));                                      // 0x004FA590
 
@@ -4493,7 +4493,7 @@ int __stdcall MAINMENUS_CreateGatewayScreen(int nUnused)
 
 int __fastcall TEXTBOX_GetSelection(D2WinControlStrc* pControl);                                       // 0x004FB990
 
-int __stdcall SetCurGateway(D2FuncRecordStrc* pRecord, int nIndex);                                          // 0x00518150
+void __stdcall SetCurGateway(D2FuncRecordStrc* pRecord, int nIndex);                                          // 0x00518150
 
 struct D2ComInterfaceStrc;
 

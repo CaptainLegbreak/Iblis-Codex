@@ -128,7 +128,7 @@ struct D2StormHashTable00530600Strc;
 
 extern int gpClhFileData; // 0x00882750
 
-int __stdcall SBigDel(void* pArg); // 0x00424E40
+void __stdcall SBigDel(void* pArg); // 0x00424E40
 
 
 #include "D2GameFuncs.h"
@@ -890,9 +890,9 @@ int __cdecl GAME_GetChangePasswordResult()
 }
 
 // 0x0052A600
-int __fastcall GAME_DeleteBigNum(void* pArg)
+void __fastcall GAME_DeleteBigNum(void* pArg)
 {
-    return SBigDel(pArg);
+    SBigDel(pArg);
 }
 
 // 0x0052BE20

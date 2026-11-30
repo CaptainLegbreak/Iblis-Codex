@@ -111,7 +111,7 @@ typedef D2UnitStrc* (__fastcall* OBJECTPOPULATEFN)(D2GameStrc* pGame, D2ActiveRo
 
 extern OBJECTPOPULATEFN sgPopulateTable[10]; // 0x00731D00
 void __stdcall DUNGEON_GetAdjacentRoomsListFromRoom(D2ActiveRoomStrc* pRoom, D2ActiveRoomStrc*** pppRoomList, unsigned int* pnNumRooms); // 0x00619790
-int __stdcall INVENTORY_GetItemSaveGfxInfo(D2UnitStrc* pUnit, unsigned char* pFirst, unsigned char* pSecond); // 0x0063E510
+void __stdcall INVENTORY_GetItemSaveGfxInfo(D2UnitStrc* pUnit, unsigned char* pFirst, unsigned char* pSecond); // 0x0063E510
 #include "D2GameFuncs.h"
 #include "FogApi2.h"
 #include "D2CommonApi2.h"
@@ -359,21 +359,21 @@ void __fastcall CLIENTS_SetGameData(D2ClientStrc* pClient)
 }
 
 // 0x005379D0
-int __fastcall CLIENTS_GetPlayerGfxComponents(D2GameStrc* pGame, D2UnitStrc* pUnit, unsigned char* pGrid, unsigned int nSize)
+void __fastcall CLIENTS_GetPlayerGfxComponents(D2GameStrc* pGame, D2UnitStrc* pUnit, unsigned char* pGrid, unsigned int nSize)
 {
     unsigned char abOther[16];
     D2_ASSERT(nSize >= 16 && pUnit, 0x3D4);
     memset(pGrid, 0xFF, 16);
-    return INVENTORY_GetItemSaveGfxInfo(pUnit, pGrid, abOther);
+    INVENTORY_GetItemSaveGfxInfo(pUnit, pGrid, abOther);
 }
 
 // 0x00537A40
-int __fastcall CLIENTS_GetPlayerGfxColors(D2GameStrc* pGame, D2UnitStrc* pUnit, unsigned char* pGrid, unsigned int nSize)
+void __fastcall CLIENTS_GetPlayerGfxColors(D2GameStrc* pGame, D2UnitStrc* pUnit, unsigned char* pGrid, unsigned int nSize)
 {
     unsigned char abOther[16];
     D2_ASSERT(nSize >= 16 && pUnit, 0x3DF);
     memset(pGrid, 0xFF, 16);
-    return INVENTORY_GetItemSaveGfxInfo(pUnit, abOther, pGrid);
+    INVENTORY_GetItemSaveGfxInfo(pUnit, abOther, pGrid);
 }
 
 // 0x00537AB0

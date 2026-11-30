@@ -152,7 +152,7 @@ extern int gnRenderHeight; // 0x007C913C
 extern const char gszEmptyAssertText; // 0x006CC837
 __declspec(noreturn) void __cdecl exit(int code); // 0x00681E09
 
-int __stdcall CmpDoLensEffect(unsigned char* pPixel, int nStride); // 0x00608C00
+void __stdcall CmpDoLensEffect(unsigned char* pPixel, int nStride); // 0x00608C00
 int __fastcall GDICORE_DrawImage(void* context, int second, int third, int fourth, int fifth, int last); // 0x006C84B0
 extern "C" __declspec(dllimport) void* __stdcall CreateFontA(int height, int width, int escapement, int orientation, int weight, unsigned long italic, unsigned long underline, unsigned long strikeout, unsigned long charset, unsigned long outPrecision, unsigned long clipPrecision, unsigned long quality, unsigned long pitchAndFamily, const char* face); // 0x006CC0E0
 extern const char gszCourier[]; // 0x006DD52C
@@ -191,7 +191,7 @@ void __fastcall GDICORE_DrawShadow(void* pData, int nX, int nY); // 0x006C87E0
 void __fastcall GDICORE_DrawCelClipped(D2GfxDataStrc* pContext, int nX, int nY, const D2BoundsStrc* pClip, int nDrawMode); // 0x006C8750
 void __fastcall GDICORE_DrawAlpha(int nArg1, int nArg2, int a, int b, int c, unsigned char nAlpha); // 0x006C8C00
 void __fastcall GDICORE_GdiDebugPrintf(int nX, int nY, const char* szFormat, char* args); // 0x006C8970
-int __fastcall GDICORE_DrawAt(int nX, int nY); // 0x006C88B0
+void __fastcall GDICORE_DrawAt(int nX, int nY); // 0x006C88B0
 void __cdecl GDICORE_ClearCaches(); // 0x006C7AF0
 
 extern D2TileDrawFunctionsStrc* gpTileDrawFunctions; // 0x007C914C
@@ -856,11 +856,11 @@ void __stdcall GDICORE_CelDrawHilight(int nUnused1, int nUnused2)
 }
 
 // 0x006C88B0
-int __fastcall GDICORE_DrawAt(int nX, int nY)
+void __fastcall GDICORE_DrawAt(int nX, int nY)
 {
     D2_ASSERT(nX > 0 && nX < gnRenderWidth - 80, 0x1AB);
     D2_ASSERT(nY > 0 && nY < gnRenderHeight - 80, 0x1AC);
-    return CmpDoLensEffect(gpBuffer_007C9154 + nY * gnRenderWidth + nX, gnRenderWidth);
+    CmpDoLensEffect(gpBuffer_007C9154 + nY * gnRenderWidth + nX, gnRenderWidth);
 }
 
 // 0x006C8910

@@ -219,7 +219,6 @@ unsigned int __fastcall SEED_RollLimitedRandomNumber(D2SeedStrc* pSeed, int nMax
 
 D2ItemsTxt* __stdcall DATATBLS_GetItemRecordFromItemCode(unsigned int dwCode, int* pItemId); // 0x00633640
 
-void __stdcall sITEMSAddStatsList(D2UnitStrc* pItem, int nArg); // 0x0055C2C0
 
 
 extern D2DataTablesStrc* sgptDataTables; // 0x00744304
@@ -2315,7 +2314,7 @@ void __fastcall ITEMMODE_IdentifyItemAndApplyCharmProperties(D2GameStrc* pGame, 
 
 // 0x0055FE60
 void __fastcall D2GAME_ITEMS_UpdateStatList(D2GameStrc* pGame, D2UnitStrc* pSocketable, D2UnitStrc* pItem){
-    sITEMSAddStatsList(pItem, 0);
+    sITEMSAddStatsList(pGame, pSocketable, pItem, 0);
 }
 
 // 0x00560020
