@@ -113,7 +113,8 @@ def revert(paths, base):
 
 
 def tree_hash():
-    tmp = os.path.join(ROOT, ".git-bulkverify-index")
+    import tempfile
+    tmp = os.path.join(tempfile.gettempdir(), "bulkverify-index-%d" % os.getpid())
     env = dict(os.environ, GIT_INDEX_FILE=tmp)
     try:
         subprocess.run(["git", "add", "-A"], cwd=ROOT, env=env, capture_output=True)
