@@ -187,7 +187,8 @@ def uses(t, name, a, b):
 def strip_constructs(f):
     """The function without its forcing constructs, and what was taken out."""
     took = []
-    g = re.sub(r"\bvolatile\s+", "", f)
+    g = re.sub(r"\*\s*\(\s*(?:const\s+)?[\w ]+?\bvolatile\s*(?:const\s*)?\*\s*\)\s*&\s*([A-Za-z_]\w*)", r"\1", f)   # *(T volatile*)&x
+    g = re.sub(r"\bvolatile\b[ \t]*", "", g)
     if g != f:
         took.append("volatile x%d" % len(re.findall(r"\bvolatile\b", f)))
     f = g
@@ -212,6 +213,10 @@ def strip_constructs(f):
         s, a1, e1, e2 = hit
         f = f[:s] + f[a1:e1] + f[e2:]
         took.append("identical arms")
+    g = re.sub(r"\b[A-Za-z_][\w\.\->\[\]]*\s*\?\s*([A-Za-z_][\w\.\->\[\]\(\) \*]*?)\s*:\s*\1(?=\s*[;,)])", r"\1", f)   # c ? x : x
+    if g != f:
+        took.append("identical arms (?:)")
+    f = g
     g = re.sub(r"(?m)^[ \t]*([A-Za-z_][\w\.\[\]\s\+\-\>]*?)\s*=\s*\1\s*;[ \t]*\n", "", f)
     if g != f:
         took.append("self-assignment")
@@ -527,5 +532,11 @@ def main(a):
     return 1
 
 
+def _stop(*_):
+    raise KeyboardInterrupt
+
+
 if __name__ == "__main__":
+    import signal
+    signal.signal(signal.SIGTERM, _stop)                           # a timeout restores the unit like Ctrl-C does
     sys.exit(main(sys.argv[1:]))
