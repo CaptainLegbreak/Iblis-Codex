@@ -170,8 +170,8 @@ static void __stdcall D3DSMACK_DrawSmackFrame(D2SmackRecordStrc* video, int widt
     gatVideoVertices[3].fRhw = 1.0f;
     gatVideoVertices[3].fU = 1.0f;
     gatVideoVertices[3].fV = 0.0f;
-    gpDevice_00970E78->lpVtbl->SetTexture(gpDevice_00970E78, 0, gapSmackTextures[0]);
-    gpDevice_00970E78->lpVtbl->DrawPrimitive(gpDevice_00970E78, 6, 0x1C4, gatVideoVertices, 4, 0x1C);
+    gpD3DDevice->lpVtbl->SetTexture(gpD3DDevice, 0, gapSmackTextures[0]);
+    gpD3DDevice->lpVtbl->DrawPrimitive(gpD3DDevice, 6, 0x1C4, gatVideoVertices, 4, 0x1C);
 
     x += 256;
     right = x + width - 256;
@@ -200,8 +200,8 @@ static void __stdcall D3DSMACK_DrawSmackFrame(D2SmackRecordStrc* video, int widt
     gatVideoVertices[3].fRhw = 1.0f;
     gatVideoVertices[3].fU = u;
     gatVideoVertices[3].fV = 0.0f;
-    gpDevice_00970E78->lpVtbl->SetTexture(gpDevice_00970E78, 0, gapSmackTextures[1]);
-    gpDevice_00970E78->lpVtbl->DrawPrimitive(gpDevice_00970E78, 6, 0x1C4, gatVideoVertices, 4, 0x1C);
+    gpD3DDevice->lpVtbl->SetTexture(gpD3DDevice, 0, gapSmackTextures[1]);
+    gpD3DDevice->lpVtbl->DrawPrimitive(gpD3DDevice, 6, 0x1C4, gatVideoVertices, 4, 0x1C);
 }
 
 // 0x006BA390
