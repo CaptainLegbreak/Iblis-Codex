@@ -3,6 +3,7 @@
 #include "D2D3DTypes.h"
 #include "D2DDrawTypes.h"
 #include "FogApi.h"
+#include "D2Direct3DDecls.h"
 
 struct D2SubtileEntryStrc;
 
@@ -22,8 +23,6 @@ extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 
 struct D2SubtileEntryStrc { char unknown[8]; D2DDSurfaceStrc* surface; char tail[12]; };
 
 struct D2SubtileSetStrc { int count; char unknown[20]; D2SubtileEntryStrc* entries; };
-
-void __fastcall D3DCORE_LogDDrawError(const char* szWhere, int hResult); // 0x006B20E0
 
 struct D2Node006BABD0Strc
 {

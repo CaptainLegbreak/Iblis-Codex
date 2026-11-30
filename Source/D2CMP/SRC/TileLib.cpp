@@ -22,7 +22,7 @@ extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize
 extern "C" char* __cdecl strcpy(char* szDst, const char* szSrc);
 void __fastcall D2CMPTileCacheSetFreeCallback(void* pfnCallback); // 0x005FE000
 
-int __fastcall FindTileGetTiles(D2TileLibraryHashStrc* pHash, D2TileLibraryEntryStrc** ppTiles, int nMaxTiles, int nOrientation, int nMainIndex, int nSubIndex); // 0x0060D040
+int __fastcall FindTileGetTiles(D2TileLibraryHashStrc* pHash, D2TileLibraryEntryStrc** ppResults, unsigned int nMax, int nKey1, int nKey2, int nKey3); // 0x0060D040
 
 
 

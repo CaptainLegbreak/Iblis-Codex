@@ -49,7 +49,7 @@ static int BUTTON_IsPointInside(D2WinButtonStrc* pButton, int nX, int nY); // 0x
 
 static void __stdcall BUTTON_DrawText(int nOffsetY, D2WinButtonStrc* pButton); // 0x00500C50
 
-int __stdcall CONTROL_AppendToList(D2WinButtonStrc* pControl);                                              // 0x004F9210
+int __stdcall CONTROL_AppendToList(D2WinControlStrc* pControl); // 0x004F9210
 
 Unicode* __fastcall sub_005267E0(Unicode* pDst, const Unicode* pSrc);                                     // 0x005267E0
 
