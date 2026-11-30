@@ -330,6 +330,7 @@ int __stdcall ITEMS_IsRepairable(D2UnitStrc* pItem); // 0x0062E660
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
 #include "D2NpcTxt.h"
+#include "D2GameDecls.h"
 
 
 unsigned short __stdcall ITEMS_GetAutoAffix(D2UnitStrc* pItem);                                             // 0x00627F20
@@ -1068,11 +1069,7 @@ inline D2SkillsTxt* DATATBLS_GetSkillsTxtRecord(int nSkillId)
 
 // build: symbol @GAME_GetStatesTxtRecord@* 0x00452040
 // build: symbol @MISSILES_GetMonLvlTxtRecord@* 0x005A0000
-extern "C" D2MonLvlTxt* __fastcall MISSILES_GetMonLvlTxtRecord(int nLevel); // 0x005A0000
-
 // build: symbol @SKILLS_GetSkillsTxtParam7@* 0x005C8BC0
-extern "C" int __fastcall SKILLS_GetSkillsTxtParam7(int nSkillId); // 0x005C8BC0
-
 // 0x00628440
 extern "C" int __stdcall ITEMS_GetAmmoTypeFromItemType(int nItemType)
 {
@@ -7958,8 +7955,6 @@ void __cdecl ITEMS_Nop()
 void __cdecl sub_004DF920_Nop(); // 0x004DF920
 
 void __cdecl sub_004DF930_Nop(); // 0x004DF930
-
-void __cdecl OBJECTS_InitFunction70_Unused(); // 0x00587830
 
 // build: symbol ?GAME_GetUnitTypeOrInvalid@* 0x0044BE50
 inline int __fastcall GAME_GetUnitTypeOrInvalid(D2UnitStrc* pUnit)

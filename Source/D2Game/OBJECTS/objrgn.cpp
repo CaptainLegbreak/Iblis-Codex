@@ -54,6 +54,8 @@ void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char
 #include "StormApi2.h"
 #include "D2ClientApi.h"
 #include "D2BNClientApi.h"
+#include "D2GameDecls.h"
+#include "D2GameApi.h"
 extern "C" char* __cdecl strcpy(char* pDestination, const char* pSource);
 
 typedef void (__fastcall* GAME_ForEachIngameClientCallbackPtr)(D2ClientStrc*, void*);
@@ -199,16 +201,7 @@ extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(D2CriticalS
 
 int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char* szFile, int nLine, int n0); // 0x0040B480
 
-void __fastcall GAME_SendUnitRemovalToClient(D2ClientStrc* pClient, void* pUnit); // 0x0052DFB0
-
-
 extern D2CriticalSectionStrc gGameListLock; // 0x00882D18
-
-extern D2GameStrc* gpGame; // 0x00882D34
-
-extern int gnGamesGUIDs[1024]; // 0x00882D38
-
-
 
 typedef int (__stdcall* FARPROC)();
 
@@ -217,22 +210,11 @@ extern "C" __declspec(dllimport) int __stdcall IsBadCodePtr(FARPROC lpfn); // 0x
 
 int __fastcall CCMD_IsStringZeroTerminated(const char* pData, int nDataSize); // 0x0053EFC0
 
-extern D2ServerCallbackFunctions* gpD2EventCallbackTable; // 0x00883D50
-
-
 extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, size_t nSize); // 0x006829C0
 
 extern "C" size_t __cdecl strlen(const char* szString);
 
 extern "C" int __cdecl sprintf(char* szDest, const char* szFormat, ...); // 0x006823FD
-
-
-void __fastcall ClientRemoveFromGame(D2GameStrc* ptGame,void* hClientId,int bTriggerSave); // 0x00539DA0
-
-void __fastcall D2GAME_PACKETS_SendGameListEntry(void* pClientId, unsigned short nGameId, int nClients, const char* szGameName); // 0x0053B1B0
-
-
-void __fastcall D2GAME_SetSkills(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel, int bRemove); // 0x0056DEB0
 
 
 typedef int (__fastcall* D2NET_Unk_Callback)(int, int, int, int);
@@ -249,9 +231,6 @@ extern "C" const char gszD2NetSourceFile[];
 
 // build: symbol ?gnConnectionMode@* 0x00882D10
 extern int gnConnectionMode; // 0x00882D10
-
-extern int gbD2ServerCallbackFunctionsInitialized; // 0x00883D54
-
 
 typedef void(__fastcall* UnitDescriptionFunction)(char* szDescription, int nClassId);
 
@@ -360,10 +339,6 @@ extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void); // 0
 extern "C" void _ReadWriteBarrier(void);
 
 
-void __fastcall CLIENTS_GetGuildEmblem(D2ClientStrc* pClient, unsigned char* pBgColor, unsigned char* pFgColor, unsigned char* pEmblem); // 0x00539190
-extern int gdwGlobal_00882D14; // 0x00882D14
-
-
 #define PATHTYPE_ASTAR 1
 
 #define PATHTYPE_TOWARD 2
@@ -374,15 +349,6 @@ extern int gdwGlobal_00882D14; // 0x00882D14
 
 
 static int GAME_CountUnitsInLists(D2UnitStrc** pUnitLists);
-
-extern unsigned long gdwPlayerPos; // 0x00883D4C
-
-extern D2GameDataTableStrc* gpGameDataTbl; // 0x00883D38
-
-extern int gnLastGamesUpdateTimeMs; // 0x00883D58
-
-extern int gnTargetMsPerFrame; // 0x00883D60
-
 
 #define BUCKETS 128
 
@@ -402,19 +368,7 @@ static inline D2GameStrc* GAMELINK_Next(D2GameLinkStrc* pLink)
 extern "C" __declspec(dllimport) void* __stdcall CreateThread(void* lpThreadAttributes, unsigned long dwStackSize, unsigned long (__stdcall* lpStartAddress)(D2MessageThreadArgsStrc*), D2MessageThreadArgsStrc* lpParameter, unsigned long dwCreationFlags, unsigned long* lpThreadId); // 0x006CC250
 
 
-extern int gnGlobal_00883D3C; // 0x00883D3C
-
-extern int gnGlobal_00883D40; // 0x00883D40
-
-
-extern int gnAct; // 0x00883D44
-
 struct D2ClientInfoStrc;
-
-
-void __fastcall GAME_ProcessAdminMessage(void* pData, int nSize);                                                       // 0x0052CC20
-
-
 
 
 #define INPUT_PREFIX 0
@@ -429,8 +383,6 @@ void __fastcall GAME_ProcessAdminMessage(void* pData, int nSize);               
 
 
 #pragma pack(pop)
-
-extern long gnAdminConnectionCount; // 0x00883D64
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);  // 0x006CC208
 
@@ -449,8 +401,6 @@ struct D2GameHashLinkStrc;
 struct D2GameHashListStrc;
 
 
-
-D2UnitStrc* __fastcall SUNIT_GetServerUnit(D2GameStrc* ptGame, int nUnitType, int nUnitGUID); // 0x00552F60
 
 extern "C" const char gszGameSourceFile; // 0x006D5D1C
 
@@ -532,16 +482,7 @@ extern D2UnkPlrMsgStrc gaUnitModeMessages[20]; // 0x007319E8
 
 void __fastcall FOG_FreeServerMemory(D2PoolSystemStrc* pMemPool, void* pMemory, const char* szFile, int nLine, int n0); // 0x0040B480
 
-D2UnitStrc* __stdcall SUNIT_GetTargetUnit(D2GameStrc* pGame, D2UnitStrc* pUnit); // 0x00553540
-
-
-
 typedef void (__fastcall* SUNIT_IterateFn)(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pArg);
-
-extern int gnVirtualPlayerCount; // 0x00883D70
-
-void __fastcall D2GAME_SetSkills(int pUnit, int nSkillId, int nSkillLevel, int bRemove); // 0x0056DEB0
-
 
 void __fastcall SUNIT_IterateLivingPlayers(D2GameStrc* pGame, SUNIT_IterateFn pfIterate, void* pArg); // 0x005538D0
 
@@ -553,12 +494,6 @@ typedef int (__fastcall* QUESTUNITITERATE)(D2GameStrc* pGame, D2UnitStrc* pUnit,
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);                       // 0x006CC258
 
-extern unsigned long gdwLastClientsUpdateTick; // 0x00883D5C
-
-
-D2PacketDataStrc* __fastcall CLIENTS_PacketDataList_GetHead(D2ClientStrc* pClient);                         // 0x005392E0
-
-
 D2UnitStrc* __fastcall SUNIT_IterateUnitsOfType(D2GameStrc* pGame, int nType, void* pArg, QUESTUNITITERATE pfIterate); // 0x005537D0
 
 
@@ -568,9 +503,6 @@ int __cdecl FOG_CreateNewPoolSystem(D2PoolSystemStrc** ppPoolSystem, const char*
 
 
 unsigned short __cdecl sub_0052C170_AllocGameId();
-
-
-void __fastcall TASK_QueueGame(void* pTask, int nArg, unsigned int hGame); // 0x00564A00
 
 
 static inline D2GameLinkStrc* GAMELINK_NextLink(D2GameLinkStrc* pLink, int nLinkOffset)
@@ -750,17 +682,7 @@ struct D2GSPacketSrv91;
 struct D2ObjOperateFnStrc;
 
 
-int __fastcall MONSTERUNIQUE_CheckMonTypeFlag(D2UnitStrc* pUnit, int nFlag); // 0x005A0180
-
-
-
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(char* szOut, const char* szFormat, ...); // 0x006CC468
-
-extern int gbQuestDebug; // 0x008846DC
-
-
-void __fastcall MONSTER_SetLevelId(D2UnitStrc* pUnit, int nLevelId); // 0x00573500
-
 
 void __fastcall sub_0059B6C0_JerhynSpawnHook(D2GameStrc* pGame, D2UnitStrc* pUnit, int nX, int nY); // 0x0059B6C0
 
@@ -775,20 +697,10 @@ extern "C" const char gszObjRgnSourceFile[]; // 0x006E0C40
 extern "C" const char gszPlrMsgSourceFile[]; // 0x006E1050
 
 
-void __fastcall QUESTS_SendCurrentFlags(D2GameStrc* pGame, D2ClientStrc* pClient); // 0x00544520
-
-
 extern D2QuestInitTableStrc sgQuestInit[]; // 0x00731510
 
 
 void __fastcall sub_0058CFD0(D2GameStrc* pGame, D2UnitStrc* pUnit); // 0x0058CFD0
-
-
-void __fastcall ACT5Q3_RemoveNihlathakFromTown(D2GameStrc* pGame); // 0x00589540
-
-
-
-void __fastcall SUNIT_AttachSound(D2UnitStrc* pUnit, int nUpdateType, D2UnitStrc* pUpdateUnit); // 0x00553380
 
 
 struct D2QuestDataStrc;
@@ -829,16 +741,6 @@ typedef bool (__fastcall* QUESTACTIVEFILTER)(D2QuestDataStrc* pQuest, int nNpcId
 D2QuestDataStrc* __fastcall QUESTS_GetQuestData(D2GameStrc* pGame, int nId); // 0x00543640
 
 
-void __stdcall ACT2Q1_OnRadamentCreated(int nUnused1); // 0x005991B0
-
-void __stdcall ACT2Q5_OnSummonerCreated(int nUnused1); // 0x0059C3B0
-
-
-unsigned short __fastcall ACT1Q1_GetMonstersToBeKilled(D2QuestDataStrc* pQuestData); // 0x005901E0
-
-
-void __fastcall ACT3Q6_SetObjectModes(D2GameStrc* pGame); // 0x005BCFD0
-
 struct D2MessageListStrc;
 
 
@@ -849,8 +751,6 @@ static void __stdcall QUESTS_EventCallback(bool bCheckActive, unsigned char bChe
 
 struct D2RoomStrc;
 
-
-D2UnitStrc* __fastcall D2GAME_SpawnMonster(D2GameStrc* pGame, D2ActiveRoomStrc* pRoom, int nX, int nY, int nMonsterId, int nAnimMode, int nMaxSearchRings, short nFlags); // 0x005B2F20
 
 struct D2BitBufferStrc;
 
@@ -870,9 +770,6 @@ static void QUESTS_ClearQuestIntroState(D2GameStrc* pGame, int nChainNo);
 struct D2CoordStrc;
 
 
-void __fastcall D2GAME_DropItem(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pItem, D2ActiveRoomStrc* pRoom, int nX, int nY); // 0x00558AA0
-
-
 int __stdcall ITEMS_CheckItemFlag(D2UnitStrc* pItem, unsigned int dwFlag, int nLine, const char* szFile); // 0x006280A0
 
 
@@ -883,10 +780,6 @@ static void QUESTS_SetActNpcIntroFlags(D2GameStrc* pGame, D2UnitStrc* pPlayer, u
 
 #define SUMMONER_FLAG 2
 
-
-void __fastcall MONSTER_ToggleSummonerFlag(D2UnitStrc* pUnit, int nFlag, int bSet); // 0x00573570
-
-void __stdcall MONSTERCHOOSE_GenerateComponentVariants(D2SeedStrc* pSeed, D2MonRegDataStrc* pMonRegData, int nCount); // 0x005BDB20
 
 // 0x00547170
 void __fastcall OBJRGN_AllocObjectRoomCoords(D2GameStrc* pGame, D2UnitStrc* pUnit, D2ActiveRoomStrc* pRoom)

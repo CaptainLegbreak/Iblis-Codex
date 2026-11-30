@@ -37,6 +37,8 @@
 #include "D2LaunchApi.h"
 #include "D2MultiApi.h"
 #include "D2McpInfo.h"
+#include "D2GameDecls.h"
+#include "D2GameApi.h"
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
@@ -353,9 +355,6 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMillisecon
 
 extern "C" __declspec(dllimport) void __stdcall OutputDebugStringA(const char* lpOutputString); // 0x006CC200
 
-int __stdcall GAME_GetPlayerUnitsCount(unsigned short nGameId); // 0x0052EFF0
-
-int __stdcall GAME_UpdateGamesProgress(int bLimitCatchUp); // 0x0052FC20
 void __cdecl GAME_RegisterWindowHandlers(); // 0x00451F20
 
 extern unsigned short gwMcpRequestId; // 0x00798F8C
@@ -1298,8 +1297,6 @@ extern "C" int gCoordinateOffset;
 // build: symbol ??1?$TSHashTableReuse@USGAMEDATA@@VHASHKEY_NONE@@$0A@@@UAE@XZ 0x00450760
 D2SGameDataSyncTable gtGameDataTable; // 0x007A0690
 
-int __stdcall GAME_Shutdown(); // 0x0052C030
-
 D2McpInfoStrc gtMcpInfo; // 0x0079910C
 
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(char* szOut, const char* szFormat, ...);           // 0x006CC468
@@ -1577,8 +1574,6 @@ void __stdcall TEXTURE_CelDraw(D2GfxDataStrc* pData, int nXPos, int nYPos, unsig
 void __cdecl RECORD_FreeMsgRecordChunks(); // 0x00451850
 void __cdecl ROSTER_FreeRosterLists(); // 0x004794B0
 void __cdecl ROSTERPETS_FreeRosterPets(); // 0x00478A50
-void __fastcall PLRSAVE_EnableSaveFileWriting(int nValue); // 0x00530F30
-void __stdcall GAME_SetGlobalAct(int nAct); // 0x0052DFA0
 extern "C" char* __cdecl strncpy(char* szDest, const char* szSource, unsigned int nCount); // 0x00687330
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void* hHandle, unsigned long dwMilliseconds); // 0x006CC230
 void __cdecl WINMAIN_DrainPacketQueues(); // 0x0044C6E0

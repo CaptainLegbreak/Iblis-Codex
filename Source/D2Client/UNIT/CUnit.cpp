@@ -37,6 +37,7 @@
 #include "D2TxtTables.h"
 #include "D2ClientUnitSpawn.h"
 #include "D2LanguageNames.h"
+#include "D2GameDecls.h"
 // build: symbol _gaszLanguageNames 0x00711EF4
 
 struct D2PoolSystemStrc;
@@ -446,8 +447,6 @@ void __stdcall STATLIST_FreeModStats(void* pArg); // 0x00625960
 
 // 0x004645B0
 static int __stdcall CUNIT_CanInterruptSequence(D2SkillStrc* pUnused, D2UnitStrc* pUnit); // 0x004645B0
-
-D2UnitStrc* __stdcall DEBUG_GetUnitFromTypeAndGUID(int nUnitType, int nUnitId); // 0x00534650
 
 int __stdcall D2COMMON_10209_PathCheckPathingFlag(D2DynamicPathStrc* pPath); // 0x00648770
 

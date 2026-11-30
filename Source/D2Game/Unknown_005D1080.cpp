@@ -47,6 +47,7 @@ typedef void(__fastcall* StatListRemoveCallback)(D2UnitStrc* pUnit, int nState, 
 #include "D2CommonApi2.h"
 #include "D2CommonApi3.h"
 #include "D2ClientApi.h"
+#include "D2GameDecls.h"
 
 
 
@@ -91,14 +92,6 @@ enum D2C_Z09SkillConstants
     PATHTYPE_LEAP = 0x09,
     PATHTYPE_MON_OTHER_2 = 0x65,
 };
-
-
-
-
-
-
-
-D2AiControlStrc* __fastcall AIGENERAL_GetAiControlFromUnit(D2UnitStrc* pUnit);                              // 0x00541860
 
 
 

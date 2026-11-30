@@ -22,6 +22,7 @@
 #include "D2LanguageNames.h"
 #include "FogApi.h"
 #include "D2CommonApi.h"
+#include "D2GameDecls.h"
 // build: symbol _gaszLanguageNames 0x00731968
 
 struct D2PoolSystemStrc;
@@ -52,8 +53,6 @@ void* __fastcall FOG_AllocPool(void*,int,const char*,int,int); // 0x0040B430
 
 
 D2LevelsTxt* __stdcall DATATBLS_GetLevelsTxtRecord(int); // 0x0061DB70
-
-void __stdcall MONSTERCHOOSE_GenerateComponentVariants(D2SeedStrc* pSeed, D2MonRegDataStrc* pMonRegData, int nCount); // 0x005BDB20
 
 static void __stdcall MONSTERREGION_SelectMonsters(D2SeedStrc* pSeed, int bHigher, D2LevelsTxt* pLevels, D2MonsterRegionStrc* pRegion); // 0x005475E0
 
@@ -176,8 +175,6 @@ typedef int (__stdcall* FARPROC)();
 
 
 extern "C" const char gszQuestsSourceFile[]; // 0x006E0BE4
-
-extern int gbQuestDebug; // 0x008846DC
 
 extern const D2UnkPlrMsgStrc gaUnitModeMessages[]; // 0x007319E8
 
@@ -439,8 +436,6 @@ inline D2MonsterRegionStrc* __fastcall MONSTERREGION_GetMonsterRegionFromLevelId
 {
     return ppMonsterRegion[nLevelId];
 }
-
-void __stdcall MONSTERCHOOSE_GenerateComponentVariants(D2SeedStrc* pSeed, D2MonRegDataStrc* pMonRegData, int nCount); // 0x005BDB20
 
 static inline int MONSTERREGION_SanitizeMonsterId(int nMonsterId)
 {
