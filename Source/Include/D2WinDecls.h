@@ -33,7 +33,7 @@ int __fastcall TEXTBOX_SetCurrentLine(D2WinTextBoxStrc* ptTextData, int nLine); 
 int __fastcall TEXTBOX_GetVisibleLineCount(D2WinTextBoxStrc* ptTextData); // 0x004FBAB0
 Unicode* __fastcall TEXTBOX_GetLineText(D2WinTextBoxStrc* pTextBox, int nLineNum, int nColumnNum); // 0x004FBB90
 int __fastcall TEXTBOX_SetLineColor(D2WinTextBoxStrc* pTextBox, int nLineNum, int nColor); // 0x004FBDE0
-D2WinTextBoxStrc* __fastcall D2Win_10042_TEXTBOX_Create(int nX, int nY, int nWidth, int nHeight, int nInsetX, int nInsetY, D2CelFileStrc* pCellFile, int (__stdcall* pfCallback)(SMSGHANDLER_PARAMS*), unsigned int dwTextBoxFlags, int* pFontInfo, int* pScrollBarRect); // 0x004FC7A0
+D2WinTextBoxStrc* __fastcall D2Win_10042_TEXTBOX_Create(int nX, int nY, int nWidth, int nHeight, int nInsetX, int nInsetY, D2CelFileStrc* pCellFile, int (__stdcall* pfCallback)(SMSGHANDLER_PARAMS* pMsg), unsigned int dwTextBoxFlags, int* pFontInfo, int* pScrollBarRect); // 0x004FC7A0
 int __fastcall D2Win_10043_TEXTBOX_Destroy(D2WinTextBoxStrc* ptTextData); // 0x004FC960
 int __fastcall TEXTBOX_AddLines(D2WinTextBoxStrc* ptTextData, const Unicode* pText, int nCount, int nValue, char nFlag); // 0x004FCC40
 D2WinImageStrc* __fastcall IMAGE_Create(int nX, int nY, int nWidth, int nHeight, D2CelFileStrc* pCellFile, int nField4C, int nField50); // 0x004FD770
