@@ -238,6 +238,8 @@ Lane 11's part of COORDINATOR "LANES 1 AND 11: NEW CHATS": (a) different_identif
 
 ### Status
 
+- 11:42 PT: tried typing the byte-blob plan records whose users declare C char arrays (gszOutPlaceFile, gszPalDat, gszLngFileName, Ignorelist.cpp's three type-name nodes): only gszOutPlaceFile is a plain string (the others hold pointers: they are records, not strings), and as `extern "C" const char gszOutPlaceFile[24]` OutPlace.cpp goes NOT_ALL_EQUAL, so nothing kept. What is left of names/data in the backlog for lane 11 is that kind: records to type with their pointer fields (data work, lane 13/14), statics to make external (lane 12), and spellings whose rename changes a unit. Ready: ph-decl-1, ph-data-1, same-type-names-1. Waiting for more lanes/names/d2r-blizzard.csv rows or the names.json question.
+
 - 11:30 PT: same-type-names-1 Ready (-28 refs). Ready: ph-decl-1, ph-data-1, same-type-names-1 (all three merge cleanly with each other; my first check of ph-data-1 read a missing ref as a conflict).
 
 - 10:53 PT: ph-data-1 Ready. Ready: ph-decl-1, ph-data-1. Lane 14's lane-11 list: functions done where they keep units equal; the data left needs a static made external or a type settled. Next from the backlog in names/data.
