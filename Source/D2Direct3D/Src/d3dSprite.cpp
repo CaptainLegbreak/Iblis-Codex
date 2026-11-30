@@ -1113,5 +1113,4 @@ void __cdecl D3DSPRITE_InitSprites()
     gnVertexBufferPos = 0;
     CelSetHardwareFreeCallback(D3DSPRITE_ClearResourceEntries);
 }
-extern "C" const char gData_006FC26C[24] = "Failed to set texture"; // 0x006FC26C
-#pragma comment(linker, "/alternatename:_gszSetTextureFailed=_gData_006FC26C")
+extern "C" const char gszSetTextureFailed[24] = "Failed to set texture"; // 0x006FC26C

@@ -132,7 +132,7 @@ extern "C" int __fastcall UNICODE_StrLen(const unsigned short* pText);
 
 static int FONT_GetTextHeight(const Unicode* pText); // 0x005019C0
 
-extern unsigned int gaFontCharValidBits[8]; // 0x006DC9B8
+extern const unsigned int gaFontCharValidBits[8]; // 0x006DC9B8
 
 unsigned char __stdcall PALETTE_FindPaletteIndex(unsigned char nRed, unsigned char nGreen, unsigned char nBlue); // 0x004FB180
 
@@ -1492,10 +1492,9 @@ extern "C" const char* const gData_006DC980[14] = { // 0x006DC980
 };
 #pragma comment(linker, "/alternatename:?gaFontNames@@3PAPBDA=_gData_006DC980")
 
-extern "C" const unsigned int gData_006DC9B8[8] = { // 0x006DC9B8
+extern const unsigned int gaFontCharValidBits[8] = { // 0x006DC9B8
     0x00000000, 0xFFFFFFFF, 0xFFFFFFFF, 0x7FFFFFFF, 0x00060000, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF
 };
-#pragma comment(linker, "/alternatename:?gaFontCharValidBits@@3PAIA=_gData_006DC9B8")
 
 int gnCurrentFont = 1; // 0x0072DFFC
 

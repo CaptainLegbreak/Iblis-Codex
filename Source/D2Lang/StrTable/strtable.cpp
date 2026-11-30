@@ -1047,7 +1047,6 @@ D2LanguageInfoStrc gaLanguageInfo[13] = { // 0x007303D8
 
 Unicode gawszUnitSuffix[4][2] = { { { 'K' }, { 0 } }, { { 'M' }, { 0 } }, { { 'B' }, { 0 } }, { { 'T' }, { 0 } } }; // 0x00730510
 
-extern "C" const char gData_00730520[4] = { ' ', '-', 'n', 'o' }; // 0x00730520
-#pragma comment(linker, "/alternatename:_gszNotTranslated=_gData_00730520")
+extern "C" const char gszNotTranslated[4] = { ' ', '-', 'n', 'o' }; // 0x00730520
 
 extern "C" char gData_00730524[20] = "t xlated call ken w"; // 0x00730524

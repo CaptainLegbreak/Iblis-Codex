@@ -5874,7 +5874,7 @@
    "file": "Source/Fog/Unknown_00401010.cpp",
    "fill": 24,
    "form": "declared",
-   "fwd": null,
+   "fwd": "extern \"C\" const char gszMiniDumpWriteDump[24]; // 0x006FFB94",
    "head": "extern \"C\" const char gszMiniDumpWriteDump[24] = ",
    "model": {
     "elem": {
@@ -6961,7 +6961,7 @@
    "file": "Source/Fog/Src/Exceptions.cpp",
    "fill": 56,
    "form": "declared",
-   "fwd": null,
+   "fwd": "extern const char gszStackSymbolLine[56]; // 0x006CD890",
    "head": "extern const char gszStackSymbolLine[56] = ",
    "model": {
     "elem": {
@@ -6993,7 +6993,7 @@
    "file": "Source/Fog/Src/Exceptions.cpp",
    "fill": 56,
    "form": "declared",
-   "fwd": null,
+   "fwd": "extern const char gszStackStringLine[56]; // 0x006CD8C8",
    "head": "extern const char gszStackStringLine[56] = ",
    "model": {
     "elem": {
@@ -7025,7 +7025,7 @@
    "file": "Source/Fog/Src/Exceptions.cpp",
    "fill": 4,
    "form": "declared_owner",
-   "fwd": null,
+   "fwd": "extern const char gszLogLineFormat[4]; // 0x006CD90C",
    "head": "extern const char gszLogLineFormat[4] = ",
    "model": {
     "elem": {
@@ -7057,7 +7057,7 @@
    "file": "Source/Fog/Src/Exceptions.cpp",
    "fill": 56,
    "form": "declared",
-   "fwd": null,
+   "fwd": "extern const char gszStackEipLine[56]; // 0x006CD938",
    "head": "extern const char gszStackEipLine[56] = ",
    "model": {
     "elem": {
@@ -7257,7 +7257,7 @@
    "file": "Source/Fog/Src/LogManager.cpp",
    "fill": 8,
    "form": "declared",
-   "fwd": null,
+   "fwd": "extern \"C\" const char gszLogDumpByteSpaced[8]; // 0x006CE1A4",
    "head": "extern \"C\" const char gszLogDumpByteSpaced[8] = ",
    "model": {
     "elem": {
@@ -7289,7 +7289,7 @@
    "file": "Source/Fog/Src/LogManager.cpp",
    "fill": 8,
    "form": "declared",
-   "fwd": null,
+   "fwd": "extern \"C\" const char gszLogDumpByte[8]; // 0x006CE1AC",
    "head": "extern \"C\" const char gszLogDumpByte[8] = ",
    "model": {
     "elem": {
@@ -7321,7 +7321,7 @@
    "file": "Source/Fog/Src/LogManager.cpp",
    "fill": 12,
    "form": "declared",
-   "fwd": null,
+   "fwd": "extern \"C\" const char gszLogDumpAddress32[12]; // 0x006CE1B4",
    "head": "extern \"C\" const char gszLogDumpAddress32[12] = ",
    "model": {
     "elem": {
@@ -7353,7 +7353,7 @@
    "file": "Source/Fog/Src/LogManager.cpp",
    "fill": 12,
    "form": "declared",
-   "fwd": null,
+   "fwd": "extern \"C\" const char gszLogDumpAddress16[12]; // 0x006CE1C0",
    "head": "extern \"C\" const char gszLogDumpAddress16[12] = ",
    "model": {
     "elem": {
@@ -7385,7 +7385,7 @@
    "file": "Source/Fog/Src/LogManager.cpp",
    "fill": 16,
    "form": "declared",
-   "fwd": null,
+   "fwd": "extern \"C\" const char gszLogBlankStamp[16]; // 0x006CE1CC",
    "head": "extern \"C\" const char gszLogBlankStamp[16] = ",
    "model": {
     "elem": {
@@ -7416,7 +7416,7 @@
    "decorated": null,
    "file": "Source/Fog/Src/BitManip/BitManip.cpp",
    "form": "declared",
-   "fwd": null,
+   "fwd": "extern const int ganByteTable[256]; // 0x006CE398",
    "head": "extern const int ganByteTable[256] = ",
    "model": {
     "elem": {
@@ -7447,7 +7447,7 @@
    "decorated": null,
    "file": "Source/Fog/Src/BitManip/BitManip.cpp",
    "form": "declared",
-   "fwd": null,
+   "fwd": "extern const int ganLowBitTable[256]; // 0x006CE798",
    "head": "extern const int ganLowBitTable[256] = ",
    "model": {
     "elem": {
@@ -7478,7 +7478,7 @@
    "decorated": null,
    "file": "Source/Fog/Src/BitManip/BitManip.cpp",
    "form": "declared",
-   "fwd": null,
+   "fwd": "extern const char gszLowerTable[256]; // 0x006CEB98",
    "head": "extern const char gszLowerTable[256] = ",
    "model": {
     "elem": {
@@ -7510,7 +7510,7 @@
    "file": "Source/Fog/Src/BitManip/BitManip.cpp",
    "fill": 9,
    "form": "declared",
-   "fwd": null,
+   "fwd": "extern const unsigned int gdwLowMasks_006CE368[9]; // 0x006CE368",
    "head": "extern const unsigned int gdwLowMasks_006CE368[9] = ",
    "model": {
     "elem": {
@@ -7567,7 +7567,7 @@
    "decorated": null,
    "file": "Source/Fog/Src/BitManip/BitManip.cpp",
    "form": "declared",
-   "fwd": null,
+   "fwd": "extern const unsigned char gabOffsetMasks[9]; // 0x006CE38C",
    "head": "extern const unsigned char gabOffsetMasks[9] = ",
    "model": {
     "elem": {
@@ -73475,7 +73475,7 @@
    "decorated": null,
    "file": "Source/D2Win/Src/D2WinFont.cpp",
    "form": "declared",
-   "fwd": null,
+   "fwd": "extern const unsigned int gaFontCharValidBits[8]; // 0x006DC9B8",
    "head": "extern const unsigned int gaFontCharValidBits[8] = ",
    "model": {
     "elem": {
@@ -73629,7 +73629,7 @@
    "file": "Source/D2Win/Src/D2Comp.cpp",
    "fill": 7,
    "form": "declared",
-   "fwd": null,
+   "fwd": "extern const unsigned char gaDirectionIndex[7][64]; // 0x006DCA60",
    "head": "extern const unsigned char gaDirectionIndex[7][64] = ",
    "model": {
     "elem": {
@@ -74285,7 +74285,7 @@
    "file": "Source/D2Win/Src/D2WinList.cpp",
    "fill": 14,
    "form": "declared",
-   "fwd": null,
+   "fwd": "extern const int ganListFontHeight[14]; // 0x006DD024",
    "head": "extern const int ganListFontHeight[14] = ",
    "model": {
     "elem": {
@@ -75579,7 +75579,7 @@
    "file": "Source/D2DDraw/Src/ddSmack.cpp",
    "fill": 452,
    "form": "declared",
-   "fwd": null,
+   "fwd": "extern \"C\" const char gszDDSmackFile[452]; // 0x006DE20C",
    "head": "extern \"C\" const char gszDDSmackFile[452] = ",
    "model": {
     "elem": {
@@ -75849,7 +75849,7 @@
    "decorated": null,
    "file": "Source/D2Sound/Src/D2SoundSmp.cpp",
    "form": "declared_owner",
-   "fwd": null,
+   "fwd": "extern const D2GuidStrc gtEaxListener20PropertySet; // 0x006DE460",
    "head": "extern const D2GuidStrc gtEaxListener20PropertySet = ",
    "model": {
     "k": "struct",
@@ -75921,7 +75921,7 @@
    "decorated": null,
    "file": "Source/D2Sound/Src/D2SoundSmp.cpp",
    "form": "declared",
-   "fwd": null,
+   "fwd": "extern const D2GuidStrc gtEaxBuffer20PropertySet; // 0x006DE470",
    "head": "extern const D2GuidStrc gtEaxBuffer20PropertySet = ",
    "model": {
     "k": "struct",
@@ -75993,7 +75993,7 @@
    "decorated": null,
    "file": "Source/D2Sound/Src/D2SoundSmp.cpp",
    "form": "declared_owner",
-   "fwd": null,
+   "fwd": "extern const D2GuidStrc gtEaxListener10PropertySet; // 0x006DE480",
    "head": "extern const D2GuidStrc gtEaxListener10PropertySet = ",
    "model": {
     "k": "struct",
@@ -76065,7 +76065,7 @@
    "decorated": null,
    "file": "Source/D2Sound/Src/D2SoundSmp.cpp",
    "form": "declared",
-   "fwd": null,
+   "fwd": "extern const D2GuidStrc gtEaxBuffer10PropertySet; // 0x006DE490",
    "head": "extern const D2GuidStrc gtEaxBuffer10PropertySet = ",
    "model": {
     "k": "struct",
@@ -76137,7 +76137,7 @@
    "decorated": null,
    "file": "Source/D2Sound/Unknown_00513BC0.cpp",
    "form": "declared_owner",
-   "fwd": null,
+   "fwd": "extern const D2GuidStrc gtIidDirectSound3DBuffer; // 0x006DE3D0",
    "head": "extern const D2GuidStrc gtIidDirectSound3DBuffer = ",
    "model": {
     "k": "struct",
@@ -76227,7 +76227,7 @@
    "decorated": null,
    "file": "Source/D2Sound/Unknown_00513BC0.cpp",
    "form": "declared_owner",
-   "fwd": null,
+   "fwd": "extern const D2GuidStrc gtIidKsPropertySet; // 0x006DE410",
    "head": "extern const D2GuidStrc gtIidKsPropertySet = ",
    "model": {
     "k": "struct",
@@ -77656,7 +77656,7 @@
    "file": "Source/D2BNClient/CACHE.CPP",
    "fill": 64,
    "form": "declared",
-   "fwd": null,
+   "fwd": "extern const char gszCorruptFile[64]; // 0x006DEEC0",
    "head": "extern const char gszCorruptFile[64] = ",
    "model": {
     "elem": {
@@ -78321,15 +78321,15 @@
    "sourced": true
   },
   {
-   "alias": true,
-   "cname": "gData_0072FF8C",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "_gszTypeNewsTableItem_0072FF8C",
+   "decorated": null,
    "file": "Source/D2BNClient/BNNews.cpp",
    "fill": 24,
    "form": "declared_owner",
-   "fwd": "extern \"C\" const char gData_0072FF8C[24]; // 0x0072FF8C",
-   "head": "extern \"C\" const char gData_0072FF8C[24] = ",
+   "fwd": "extern \"C\" const char gszTypeNewsTableItem_0072FF8C[24]; // 0x0072FF8C",
+   "head": "extern \"C\" const char gszTypeNewsTableItem_0072FF8C[24] = ",
    "model": {
     "elem": {
      "k": "prim",
@@ -78347,7 +78347,7 @@
    "size": 24,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x0072FF8C\n#pragma comment(linker, \"/alternatename:_gszTypeNewsTableItem_0072FF8C=_gData_0072FF8C\")",
+   "tail": "; // 0x0072FF8C",
    "type": "char",
    "va": "0x0072FF8C",
    "sourced": true
@@ -78902,7 +78902,7 @@
    "file": "Source/D2Lang/StrTable/strtable.cpp",
    "fill": 4,
    "form": "declared",
-   "fwd": null,
+   "fwd": "extern \"C\" const char gszNotTranslated[4]; // 0x00730520",
    "head": "extern \"C\" const char gszNotTranslated[4] = ",
    "model": {
     "elem": {
@@ -97478,7 +97478,7 @@
    "file": "Source/D2CMP/SRC/SpriteCache.cpp",
    "fill": 226,
    "form": "declared",
-   "fwd": null,
+   "fwd": "extern const CELFILECELLOPFN gpfnCelFileCellOp[226]; // 0x006E3698",
    "head": "extern const CELFILECELLOPFN gpfnCelFileCellOp[226] = ",
    "model": {
     "elem": {
@@ -97518,7 +97518,7 @@
    "decorated": null,
    "file": "Source/D2CMP/SRC/SpriteCache.cpp",
    "form": "declared",
-   "fwd": null,
+   "fwd": "extern const int gaDirectionIndex64A[8][64]; // 0x006E4DA0",
    "head": "extern const int gaDirectionIndex64A[8][64] = ",
    "model": {
     "elem": {
@@ -97554,7 +97554,7 @@
    "decorated": null,
    "file": "Source/D2CMP/SRC/SpriteCache.cpp",
    "form": "declared",
-   "fwd": null,
+   "fwd": "extern const int gaDirectionIndex64B[8][64]; // 0x006E55A0",
    "head": "extern const int gaDirectionIndex64B[8][64] = ",
    "model": {
     "elem": {
@@ -105246,15 +105246,15 @@
    "va": "0x006E3540"
   },
   {
-   "alias": true,
-   "cname": "gData_006E3690",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "?gpfCelFileConvert@@3PAP6IXPAUD2CmpCelFileStrc@@0HH@ZA",
+   "decorated": null,
    "file": "Source/D2CMP/SRC/CelCmp.cpp",
    "fill": 2,
    "form": "declared",
-   "fwd": "extern \"C\" const CELFILECONVERTFN gData_006E3690[2]; // 0x006E3690",
-   "head": "extern \"C\" const CELFILECONVERTFN gData_006E3690[2] = ",
+   "fwd": "extern const CELFILECONVERTFN gpfCelFileConvert[2]; // 0x006E3690",
+   "head": "extern const CELFILECONVERTFN gpfCelFileConvert[2] = ",
    "model": {
     "elem": {
      "fn": true,
@@ -105281,7 +105281,7 @@
    "size": 8,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006E3690\n#pragma comment(linker, \"/alternatename:?gpfCelFileConvert@@3PAP6IXPAUD2CmpCelFileStrc@@0HH@ZA=_gData_006E3690\")",
+   "tail": "; // 0x006E3690",
    "type": "CELFILECONVERTFN",
    "va": "0x006E3690",
    "sourced": true
@@ -105294,7 +105294,7 @@
    "file": "Source/D2CMP/SRC/CelCmp.cpp",
    "fill": 23,
    "form": "declared",
-   "fwd": null,
+   "fwd": "extern const int gaDirectionIndex32[23][32]; // 0x006E3A20",
    "head": "extern const int gaDirectionIndex32[23][32] = ",
    "model": {
     "elem": {
@@ -105427,7 +105427,7 @@
    "file": "Source/D2CMP/SRC/CelCmp.cpp",
    "fill": 2,
    "form": "declared",
-   "fwd": null,
+   "fwd": "extern const CELDRAWFN gpfnCelDraw[2]; // 0x006E3688",
    "head": "extern const CELDRAWFN gpfnCelDraw[2] = ",
    "model": {
     "elem": {
@@ -105468,7 +105468,7 @@
    "file": "Source/D2CMP/SRC/CelCmp.cpp",
    "fill": 2,
    "form": "declared",
-   "fwd": null,
+   "fwd": "extern const CelFileBuildFn gapfnCelFileBuilders[2]; // 0x006E3680",
    "head": "extern const CelFileBuildFn gapfnCelFileBuilders[2] = ",
    "model": {
     "elem": {
@@ -105535,7 +105535,7 @@
    "file": "Source/D2CMP/SRC/CelCmp.cpp",
    "fill": 8,
    "form": "declared",
-   "fwd": null,
+   "fwd": "extern const int gaDirectionIndex64[8][64]; // 0x006E45A0",
    "head": "extern const int gaDirectionIndex64[8][64] = ",
    "model": {
     "elem": {
@@ -105700,7 +105700,7 @@
    "file": "Source/D2CMP/SRC/FastCmp.cpp",
    "fill": 20,
    "form": "declared_owner",
-   "fwd": null,
+   "fwd": "extern \"C\" const char szSubTileFile[20]; // 0x006E61F8",
    "head": "extern \"C\" const char szSubTileFile[20] = ",
    "model": {
     "elem": {
@@ -105886,7 +105886,7 @@
    "decorated": null,
    "file": "Source/D2CMP/SRC/FastCmp.cpp",
    "form": "declared",
-   "fwd": null,
+   "fwd": "extern const D2ColorBlockStrc gtColorBlock; // 0x007434D8",
    "head": "extern const D2ColorBlockStrc gtColorBlock = ",
    "model": {
     "k": "struct",
@@ -106183,7 +106183,7 @@
    "decorated": null,
    "file": "Source/D2CMP/SRC/Codec.cpp",
    "form": "declared",
-   "fwd": null,
+   "fwd": "extern const unsigned int gadwDccSignBits[32]; // 0x006E5FB0",
    "head": "extern const unsigned int gadwDccSignBits[32] = ",
    "model": {
     "elem": {
@@ -139443,7 +139443,7 @@
    "file": "Source/Fog/Src/QServer/QServer.cpp",
    "fill": 44,
    "form": "declared",
-   "fwd": null,
+   "fwd": "extern \"C\" const char gszQServerAllocated[44]; // 0x006FC548",
    "head": "extern \"C\" const char gszQServerAllocated[44] = ",
    "model": {
     "elem": {
@@ -141864,7 +141864,7 @@
    "file": "Source/D2Direct3D/Src/d3dSprite.cpp",
    "fill": 24,
    "form": "declared",
-   "fwd": null,
+   "fwd": "extern \"C\" const char gszSetTextureFailed[24]; // 0x006FC26C",
    "head": "extern \"C\" const char gszSetTextureFailed[24] = ",
    "model": {
     "elem": {
@@ -142358,7 +142358,7 @@
    "file": "Source/Fog/Src/Calc.cpp",
    "fill": 24,
    "form": "declared",
-   "fwd": null,
+   "fwd": "extern \"C\" const unsigned char gaASTOperatorPrecedence[24]; // 0x006FC874",
    "head": "extern \"C\" const unsigned char gaASTOperatorPrecedence[24] = ",
    "model": {
     "elem": {
@@ -142390,7 +142390,7 @@
    "file": "Source/Fog/Src/QServer/QServer98.cpp",
    "fill": 24,
    "form": "declared",
-   "fwd": null,
+   "fwd": "extern const char gszFatal[24]; // 0x006FCB38",
    "head": "extern const char gszFatal[24] = ",
    "model": {
     "elem": {
@@ -142422,7 +142422,7 @@
    "file": "Source/Fog/Src/QServer/QServer98.cpp",
    "fill": 28,
    "form": "declared",
-   "fwd": null,
+   "fwd": "extern const char gszAcceptError[28]; // 0x006FCB50",
    "head": "extern const char gszAcceptError[28] = ",
    "model": {
     "elem": {
@@ -142454,7 +142454,7 @@
    "file": "Source/Fog/Src/QServer/QServer98.cpp",
    "fill": 60,
    "form": "declared",
-   "fwd": null,
+   "fwd": "extern const char gszReconnect[60]; // 0x006FCB6C",
    "head": "extern const char gszReconnect[60] = ",
    "model": {
     "elem": {
@@ -142486,7 +142486,7 @@
    "file": "Source/Fog/Src/QServer/QServer98.cpp",
    "fill": 24,
    "form": "declared",
-   "fwd": null,
+   "fwd": "extern const char gszStopped[24]; // 0x006FCBA8",
    "head": "extern const char gszStopped[24] = ",
    "model": {
     "elem": {
@@ -149216,7 +149216,7 @@
    "file": "Source/Fog/Src/Exceptions.cpp",
    "fill": 8,
    "form": "declared",
-   "fwd": null,
+   "fwd": "extern \"C\" const char gszUnknown[8]; // 0x006CD5FC",
    "head": "extern \"C\" const char gszUnknown[8] = ",
    "model": {
     "elem": {

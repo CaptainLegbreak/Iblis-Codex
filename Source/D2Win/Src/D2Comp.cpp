@@ -2401,7 +2401,7 @@ int __stdcall SMACK_SetCoordinates(D2WinSmackStrc* pSmack, int nX, int nY)
     return 1;
 }
 
-extern "C" const unsigned char gData_006DCA60[7][64] = { // 0x006DCA60
+extern const unsigned char gaDirectionIndex[7][64] = { // 0x006DCA60
     { 0 },
     { 0 },
     { 0, 32 },
@@ -2410,7 +2410,6 @@ extern "C" const unsigned char gData_006DCA60[7][64] = { // 0x006DCA60
     { 0, 4, 8, 12, 16, 20, 24, 28, 32, 36, 40, 44, 48, 52, 56, 60 },
     { 0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40, 42, 44, 46, 48, 50, 52, 54, 56, 58, 60, 62 }
 };
-#pragma comment(linker, "/alternatename:?gaDirectionIndex@@3PAY0EA@EA=_gData_006DCA60")
 
 extern const char gszGuildSuffix[4] = "}"; // 0x006DCE64
 
