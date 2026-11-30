@@ -1792,7 +1792,6 @@ typedef long (__stdcall* WNDPROC)(void* hWnd, unsigned int uMsg, unsigned int wP
 
 int __stdcall D2Win_10014_SetWndProc(WNDPROC wndProc); // 0x004F8FC0
 
-void* __stdcall D2Win_GetArchive(); // 0x004FAC80
 int __fastcall STRTABLE_LoadStringTables(void* pArg, const char* szName, int nArg); // 0x005259C0 (D2Client.h declares it with two arguments, which Item.cpp's count depends on)
 
 void __stdcall DataTablesInitAll(void* pArg, int nArg2, int bExpansion); // 0x00619300
