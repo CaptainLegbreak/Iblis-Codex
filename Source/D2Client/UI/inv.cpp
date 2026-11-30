@@ -1482,8 +1482,8 @@ void __cdecl sub_00477DD0()
 {
     int aPacket[4];
     unsigned int aName[3];
-    unsigned short wLow;
-    unsigned short wHigh;
+    unsigned char aLow[2];
+    unsigned char aHigh[2];
 
     aName[0] = gtPongData.dwEncodedName0 * 0x470E31C1;
     aName[1] = gtPongData.dwEncodedName1 * 0x470E31C1;
@@ -1498,24 +1498,17 @@ void __cdecl sub_00477DD0()
         if (hModule)
         {
             char* pAddress = hModule + nOffset;
-            if (ReadProcessMemory(GetCurrentProcess(), pAddress, &wLow, 2, 0))
+            if (ReadProcessMemory(GetCurrentProcess(), pAddress, aLow, 2, 0))
             {
-                if (ReadProcessMemory(GetCurrentProcess(), pAddress + 0x20, &wHigh, 2, 0))
+                if (ReadProcessMemory(GetCurrentProcess(), pAddress + 0x20, aHigh, 2, 0))
                 {
-                    // __assume: keeps the bytes collecting in nValue's own register, as the original does; no plain form found
-                    nValue = !hModule ? 0 : HIBYTE(wHigh);
-                    __assume(nValue != 0x80000000);
+                    nValue = aHigh[1];
                     nValue <<= 8;
-                    __assume(nValue != 0x80000000);
-                    nValue |= LOBYTE(wHigh);
-                    __assume(nValue != 0x80000000);
+                    nValue |= aHigh[0];
                     nValue <<= 8;
-                    __assume(nValue != 0x80000000);
-                    nValue |= HIBYTE(wLow);
-                    __assume(nValue != 0x80000000);
+                    nValue |= aLow[1];
                     nValue <<= 8;
-                    __assume(nValue != 0xFFFFFFFF);
-                    nValue |= LOBYTE(wLow);
+                    nValue |= aLow[0];
                 }
             }
         }
