@@ -172,9 +172,9 @@ extern const D2GuidStrc gtIidDirectSound3DBuffer; // 0x006DE3D0
 
 extern const D2GuidStrc gtIidKsPropertySet; // 0x006DE410
 
-extern const D2GuidStrc gDSPROPSETID_EAX20_ListenerProperties_006DE460; // 0x006DE460
+extern const D2GuidStrc gtEaxListener20PropertySet; // 0x006DE460
 
-extern const D2GuidStrc gDSPROPSETID_EAX_ReverbProperties_006DE480; // 0x006DE480
+extern const D2GuidStrc gtEaxListener10PropertySet; // 0x006DE480
 
 int gnChannelArg; // 0x008816DC
 
@@ -482,7 +482,7 @@ void __cdecl D2SOUND_InitDirectSound()
             if (gpDirectSound->CreateSoundBuffer(&tEaxDesc, &gpEaxBuffer, 0) >= 0
                 && gpEaxBuffer->QueryInterface(gtIidDirectSound3DBuffer, (void**)&gp3DBuffer) >= 0
                 && gp3DBuffer->QueryInterface(gtIidKsPropertySet, (void**)&gpEaxListenerPropertySet) >= 0
-                && gpEaxListenerPropertySet->QuerySupport(gDSPROPSETID_EAX20_ListenerProperties_006DE460, 1, &nSupport) >= 0
+                && gpEaxListenerPropertySet->QuerySupport(gtEaxListener20PropertySet, 1, &nSupport) >= 0
                 && (nSupport & 3) == 3
                 && D2SOUND_SetEaxRoomOff(2))
             {
@@ -498,7 +498,7 @@ void __cdecl D2SOUND_InitDirectSound()
             if (gpDirectSound->CreateSoundBuffer(&tEaxDesc, &gpEaxBuffer, 0) >= 0
                 && gpEaxBuffer->QueryInterface(gtIidDirectSound3DBuffer, (void**)&gp3DBuffer) >= 0
                 && gp3DBuffer->QueryInterface(gtIidKsPropertySet, (void**)&gpEaxListenerPropertySet) >= 0
-                && gpEaxListenerPropertySet->QuerySupport(gDSPROPSETID_EAX_ReverbProperties_006DE480, 0, &nSupport) >= 0
+                && gpEaxListenerPropertySet->QuerySupport(gtEaxListener10PropertySet, 0, &nSupport) >= 0
                 && (nSupport & 3) == 3
                 && D2SOUND_SetEaxRoomOff(1))
             {
