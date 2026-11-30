@@ -1510,7 +1510,7 @@ void __fastcall sub_00526F20_ToUnicode(Unicode* pDst, const char* szSrc, int nMa
 
 extern D2McpInfoStrc gtMcpInfo; // 0x0079910C
 
-extern int gdwGlobal_00799108; // 0x00799108
+extern char gabMcpReply[4]; // 0x00799108
 
 int __stdcall WINMAIN_ShowCommandLineHelp(const D2SCmdParamsStrc* pParams, int nUnused); // 0x0044B4E0
 
@@ -1649,9 +1649,9 @@ typedef void (__fastcall* PacketCallback)(int,int,int,unsigned char,const unsign
 
 typedef void (__cdecl* CompletionCallback)();
 
-extern PacketCallback gpfnChunkCallback; // 0x00799300
+extern PacketCallback gSlotFirst; // 0x00799300
 
-extern CompletionCallback gpfnChunkComplete; // 0x00799304
+extern CompletionCallback gSlotSecond; // 0x00799304
 
 
 
