@@ -10,6 +10,7 @@ it is on main; from #473, based on main.
 - **From the coordinator (05:10 PT Sun): handover.** Lanes 2, 3 and 9 have gone silent. You take lane 3's accepted /Ob1 flag stack (it goes FIRST once posted), then lane 3's volatile survey. Details are in COORDINATOR.md, under "HANDOVER (05:10 PT Sun)". Fit it into your queue right after what you're building now.
 - **From the coordinator (14:40 PT Sun): lanes 2-9 and 15 have stopped.** You take lane 15's private prototypes into module headers (the biggest pile), plus your header-rename round; the list is in COORDINATOR.md under "HANDOVER (14:40 PT Sun)". Fit it in after what you're building now.
 ## Ready
+- Mon Nov 30 12:07 PST 2026: **lane12/bulk-headers-d2win-2** 72a1acfcb VERIFIED tree a96bc7877286497f59012b682b5848269499f79f (on lane12/bulkverify-3): item 3b for D2Win, rerun on #562 (72a1acfcb names a callback parameter the audit read as a cast). 10 of 33 changed files kept, 23 sent back (3 quick rounds, 1 full). linkdebt vs main #562: 5,424 -> 5,424 (no change; modules: none moved); no module rises. auditguard: no count rose. Reverts in Notes.
 - Mon Nov 30 11:04 PST 2026: **lane12/bulk-rename-d2launch-2** e3c0a808f VERIFIED tree 0f9b851598b34d1f37f726f639caa86e11fbd563 (on lane12/bulkverify-2): item 3a for D2Launch. 1 of 3 changed files kept, 2 sent back (2 quick rounds, 1 full). linkdebt vs main #561: 5,546 -> 5,522 (different_identifier -24; modules: D2Launch -24); no module rises. auditguard: no count rose. Reverts in Notes.
 - Mon Nov 30 10:54 PST 2026: **lane12/bulk-rename-d2game-2** 9f907cd66 VERIFIED tree 7529c3c00653f71f7a562039d293503dbf0d9144 (on lane12/bulkverify-2): item 3a for D2Game. 3 of 17 changed files kept, 14 sent back (2 quick rounds, 1 full). linkdebt vs main #561: 5,546 -> 5,542 (different_identifier -4; modules: D2Client -3, D2Game -1); no module rises. auditguard: no count rose. Reverts in Notes.
 - Mon Nov 30 10:43 PST 2026: **lane12/bulk-rename-d2client-2** a271ddee5 VERIFIED tree 7e867c9d3f81542f824259673727025785cec2de (on lane12/bulkverify-2): item 3a for D2Client. 5 of 53 changed files kept, 48 sent back (3 quick rounds, 1 full). linkdebt vs main #561: 5,546 -> 5,536 (different_identifier -10; modules: D2Client -10); no module rises. auditguard: no count rose. Reverts in Notes.
@@ -237,6 +238,30 @@ it is on main; from #473, based on main.
   (unsigned short)nLayerArg;`) if that keeps its bytes. I won't do either without a ruling.
 
 ## Notes for other lanes
+- **bulk-headers-d2win reverts (12:07 PT), for lanes 1 and 13**:
+  - D2Client/GAME/SCmd.cpp: COMPILE_ERROR error C2660: 'D2Win_10130_DrawFramedTextEx' : function does not take 4 arguments
+  - D2Client/UI/chat.cpp: COMPILE_ERROR error C2664: 'D2WINFONT_SplitText' : cannot convert parameter 2 from 'unsigned int *' to 'int *'
+  - D2Client/UI/inv_0048BC10.cpp: COMPILE_ERROR error C2664: 'D2Win_10117_DrawText' : cannot convert parameter 1 from 'unsigned short []' to 'const Unicode *'
+  - D2Client/UI/text_0049C9C0.cpp: NOT_ALL_EQUAL 0x0049C9C0
+  - D2Launch/Src/CharSel.cpp: COMPILE_ERROR Source\Include\D2WinDecls.h(26) : error C2733: second C linkage of overloaded function 'CONTROL_GetType' not allowed
+  - D2Launch/Src/MainMenus.cpp: COMPILE_ERROR Source\Include\D2WinApi.h(37) : error C2733: second C linkage of overloaded function 'CONTROL_GetType' not allowed
+  - D2Multi/D2Multi.h (via D2Multi/Src/ChatDlg.cpp): COMPILE_ERROR error C2664: 'BUTTON_Create' : cannot convert parameter 6 from 'int' to 'void *'
+  - D2Multi/Src/ChatDlg.cpp: COMPILE_ERROR Source\Include\D2WinDecls.h(26) : error C2733: second C linkage of overloaded function 'CONTROL_GetType' not allowed
+  - D2Multi/Src/ComCallback.cpp: COMPILE_ERROR Source\Include\D2WinDecls.h(26) : error C2733: second C linkage of overloaded function 'CONTROL_GetType' not allowed
+  - D2Win/D2WinAnimImage.cpp: COMPILE_ERROR Source\Include\D2WinApi.h(37) : error C2733: second C linkage of overloaded function 'CONTROL_GetType' not allowed
+  - D2Win/Src/D2Comp.cpp: COMPILE_ERROR Source\Include\D2WinApi.h(37) : error C2733: second C linkage of overloaded function 'CONTROL_GetType' not allowed
+  - D2Win/Src/D2WinAccountList.cpp: COMPILE_ERROR Source\Include\D2WinDecls.h(26) : error C2733: second C linkage of overloaded function 'CONTROL_GetType' not allowed
+  - D2Win/Src/D2WinButton.cpp: COMPILE_ERROR Source\Include\D2WinDecls.h(26) : error C2733: second C linkage of overloaded function 'CONTROL_GetType' not allowed
+  - D2Win/Src/D2WinEditBox.cpp: COMPILE_ERROR Source\Include\D2WinDecls.h(26) : error C2733: second C linkage of overloaded function 'CONTROL_GetType' not allowed
+  - D2Win/Src/D2WinImage.cpp: COMPILE_ERROR Source\Include\D2WinDecls.h(26) : error C2733: second C linkage of overloaded function 'CONTROL_GetType' not allowed
+  - D2Win/Src/D2WinList.cpp: COMPILE_ERROR Source\Include\D2WinApi.h(37) : error C2733: second C linkage of overloaded function 'CONTROL_GetType' not allowed
+  - D2Win/Src/D2WinMain.cpp: COMPILE_ERROR error C2664: 'LIST_Create' : cannot convert parameter 5 from 'int' to 'D2WinListInitStrc *'
+  - D2Win/Src/D2WinPopup.cpp: COMPILE_ERROR Source\Include\D2WinDecls.h(26) : error C2733: second C linkage of overloaded function 'CONTROL_GetType' not allowed
+  - D2Win/Src/D2WinProgressBar.cpp: COMPILE_ERROR Source\Include\D2WinApi.h(37) : error C2733: second C linkage of overloaded function 'CONTROL_GetType' not allowed
+  - D2Win/Src/D2WinScrollbar.cpp: COMPILE_ERROR Source\Include\D2WinApi.h(37) : error C2733: second C linkage of overloaded function 'CONTROL_GetType' not allowed
+  - D2Win/Src/D2WinSmack.cpp: COMPILE_ERROR Source\Include\D2WinApi.h(37) : error C2733: second C linkage of overloaded function 'CONTROL_GetType' not allowed
+  - D2Win/Src/D2WinTextBox.cpp: COMPILE_ERROR Source\Include\D2WinDecls.h(26) : error C2733: second C linkage of overloaded function 'CONTROL_GetType' not allowed
+  - D2Win/Src/D2WinTimer.cpp: COMPILE_ERROR Source\Include\D2WinApi.h(37) : error C2733: second C linkage of overloaded function 'CONTROL_GetType' not allowed
 - **bulk-rename-d2launch reverts (11:04 PT), for lanes 1 and 13**:
   - D2Client/Unknown_0044BA20.cpp: COMPILE_ERROR error C3861: 'D2WIN_SetResolution': identifier not found
   - D2Launch/Src/MainMenus.cpp: COMPILE_ERROR error C2036: 'D2CelFileStrc *' : unknown size
