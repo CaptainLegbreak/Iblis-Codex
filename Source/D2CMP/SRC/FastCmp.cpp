@@ -2466,8 +2466,7 @@ int D2CmpStringStrc::EqualsNoCase(const D2CmpStringStrc* pOther)
 }
 
 static void FASTCMP_BuildBrightnessTable(unsigned char* pTables, D2HslStrc* pHsl); // 0x00606890
-extern "C" const char gData_006E61F8[20] = ".\\SRC\\SubTile.cpp"; // 0x006E61F8
-#pragma comment(linker, "/alternatename:_szSubTileFile=_gData_006E61F8")
+extern "C" const char szSubTileFile[20] = ".\\SRC\\SubTile.cpp"; // 0x006E61F8
 
 int ganTable_007420D8[256] = { // 0x007420D8
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
@@ -2564,11 +2563,10 @@ int ganTable_007430D8[256] = { // 0x007430D8
     13, 12, 11, 11, 11, 11, 11, 10, 10, 10, 10, 9, 9, 9, 9, 9
 };
 
-extern "C" const D2ColorBlockStrc gData_007434D8 = { // 0x007434D8
+extern const D2ColorBlockStrc gtColorBlock = { // 0x007434D8
     {
         0xFF, 0xFF, 0xFF, 0xFF, 0x4D, 0x4D, 0x00, 0xFF, 0x00, 0x69, 0x69, 0xFF, 0xC7, 0xB3, 0x77, 0x69,
         0x69, 0x69, 0x00, 0x00, 0x00, 0xD0, 0xC2, 0x7D, 0xFF, 0xA8, 0x00, 0xFF, 0xFF, 0x64, 0x00, 0x80,
         0x00, 0xAE, 0x00, 0xFF, 0x00, 0xC8, 0x00
     }
 };
-#pragma comment(linker, "/alternatename:?gtColorBlock@@3UD2ColorBlockStrc@@B=_gData_007434D8")

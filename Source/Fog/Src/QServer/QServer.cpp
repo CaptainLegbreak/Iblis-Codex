@@ -1726,8 +1726,7 @@ void __fastcall QSERVER_ProcessReceived(D2QueueServerStrc* server, D2QClientStrc
     }
 }
 
-extern "C" const char gData_006FC548[44] = "[QSInit]       Allocated TQSERVER = 0x%08X"; // 0x006FC548
-#pragma comment(linker, "/alternatename:_gszQServerAllocated=_gData_006FC548")
+extern "C" const char gszQServerAllocated[44] = "[QSInit]       Allocated TQSERVER = 0x%08X"; // 0x006FC548
 
 extern int gnLockCount = 16; // 0x0074C3E0
 

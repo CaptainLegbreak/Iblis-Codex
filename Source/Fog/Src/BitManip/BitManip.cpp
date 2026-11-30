@@ -21,11 +21,11 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(void); // 
 
 extern const unsigned int gdwInvBitMasks[]; // 0x006CE2E8
 
-extern int ganByteTable[256]; // 0x006CE398
+extern const int ganByteTable[256]; // 0x006CE398
 
-extern int ganLowBitTable[256]; // 0x006CE798
+extern const int ganLowBitTable[256]; // 0x006CE798
 
-extern char gszLowerTable[256]; // 0x006CEB98
+extern const char gszLowerTable[256]; // 0x006CEB98
 
 extern "C" long __cdecl _time32(long* pTime);
 
@@ -649,16 +649,14 @@ extern const unsigned int gdwInvBitMasks[32] = { // 0x006CE2E8
     0xFEFFFFFF, 0xFDFFFFFF, 0xFBFFFFFF, 0xF7FFFFFF, 0xEFFFFFFF, 0xDFFFFFFF, 0xBFFFFFFF, 0x7FFFFFFF
 };
 
-extern "C" const unsigned int gData_006CE368[9] = { // 0x006CE368
+extern const unsigned int gdwLowMasks_006CE368[9] = { // 0x006CE368
     0x00000000, 0x00000001, 0x00000003, 0x00000007, 0x0000000F, 0x0000001F, 0x0000003F, 0x0000007F,
     0x000000FF
 };
-#pragma comment(linker, "/alternatename:?gdwLowMasks_006CE368@@3PAIA=_gData_006CE368")
 
-extern "C" const unsigned char gData_006CE38C[9] = { 0xFF, 0xFE, 0xFC, 0xF8, 0xF0, 0xE0, 0xC0, 0x80, 0x00 }; // 0x006CE38C
-#pragma comment(linker, "/alternatename:?gabOffsetMasks@@3QBEB=_gData_006CE38C")
+extern const unsigned char gabOffsetMasks[9] = { 0xFF, 0xFE, 0xFC, 0xF8, 0xF0, 0xE0, 0xC0, 0x80, 0x00 }; // 0x006CE38C
 
-extern "C" const int gData_006CE398[256] = { // 0x006CE398
+extern const int ganByteTable[256] = { // 0x006CE398
     0, 1, 1, 2, 1, 2, 2, 3, 1, 2, 2, 3, 2, 3, 3, 4,
     1, 2, 2, 3, 2, 3, 3, 4, 2, 3, 3, 4, 3, 4, 4, 5,
     1, 2, 2, 3, 2, 3, 3, 4, 2, 3, 3, 4, 3, 4, 4, 5,
@@ -676,9 +674,8 @@ extern "C" const int gData_006CE398[256] = { // 0x006CE398
     3, 4, 4, 5, 4, 5, 5, 6, 4, 5, 5, 6, 5, 6, 6, 7,
     4, 5, 5, 6, 5, 6, 6, 7, 5, 6, 6, 7, 6, 7, 7, 8
 };
-#pragma comment(linker, "/alternatename:?ganByteTable@@3PAHA=_gData_006CE398")
 
-extern "C" const int gData_006CE798[256] = { // 0x006CE798
+extern const int ganLowBitTable[256] = { // 0x006CE798
     -1, 0, 1, 0, 2, 0, 1, 0, 3, 0, 1, 0, 2, 0, 1, 0,
     4, 0, 1, 0, 2, 0, 1, 0, 3, 0, 1, 0, 2, 0, 1, 0,
     5, 0, 1, 0, 2, 0, 1, 0, 3, 0, 1, 0, 2, 0, 1, 0,
@@ -696,9 +693,8 @@ extern "C" const int gData_006CE798[256] = { // 0x006CE798
     5, 0, 1, 0, 2, 0, 1, 0, 3, 0, 1, 0, 2, 0, 1, 0,
     4, 0, 1, 0, 2, 0, 1, 0, 3, 0, 1, 0, 2, 0, 1, 0
 };
-#pragma comment(linker, "/alternatename:?ganLowBitTable@@3PAHA=_gData_006CE798")
 
-extern "C" const char gData_006CEB98[256] = { // 0x006CEB98
+extern const char gszLowerTable[256] = { // 0x006CEB98
     0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15,
     16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31,
     ' ', '!', '"', '#', '$', '%', '&', '\'', '(', ')', '*', '+', ',', '-', '.', '/',
@@ -716,7 +712,6 @@ extern "C" const char gData_006CEB98[256] = { // 0x006CEB98
     -32, -31, -30, -29, -28, -27, -26, -25, -24, -23, -22, -21, -20, -19, -18, -17,
     -16, -15, -14, -13, -12, -11, -10, -9, -8, -7, -6, -5, -4, -3, -2, -1
 };
-#pragma comment(linker, "/alternatename:?gszLowerTable@@3PADA=_gData_006CEB98")
 
 extern "C" unsigned char gData_00708018[260] = { 0x44, 0x32 }; // 0x00708018
 #pragma comment(linker, "/alternatename:?gszLogPrefix@@3PADA=_gData_00708018")

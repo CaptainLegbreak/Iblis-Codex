@@ -47,7 +47,7 @@ extern int ganSubtileRowWidth[]; // 0x0072DB84
 extern int ganSubtileRowXOffset[]; // 0x0072DB48
 extern int gnTextBoxLineGap; // 0x0072DE90
 extern int gnWinCallbackDepth; // 0x007D55C4
-extern unsigned char gaDirectionIndex[][64]; // 0x006DCA60
+extern const unsigned char gaDirectionIndex[][64]; // 0x006DCA60
 extern const unsigned int gdwBitMasks[]; // 0x006CE268
 extern unsigned int gadwComponentTokens[]; // 0x0072E108
 extern const unsigned int gdwInvBitMasks[]; // 0x006CE2E8
