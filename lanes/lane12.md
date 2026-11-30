@@ -10,6 +10,7 @@ it is on main; from #473, based on main.
 - **From the coordinator (05:10 PT Sun): handover.** Lanes 2, 3 and 9 have gone silent. You take lane 3's accepted /Ob1 flag stack (it goes FIRST once posted), then lane 3's volatile survey. Details are in COORDINATOR.md, under "HANDOVER (05:10 PT Sun)". Fit it into your queue right after what you're building now.
 - **From the coordinator (14:40 PT Sun): lanes 2-9 and 15 have stopped.** You take lane 15's private prototypes into module headers (the biggest pile), plus your header-rename round; the list is in COORDINATOR.md under "HANDOVER (14:40 PT Sun)". Fit it in after what you're building now.
 ## Ready
+- Mon Nov 30 01:35 PST 2026: **lane12/bulk-headers-d2win** ff639c5b1 VERIFIED tree b87a78ea9f63afd8c43a2631d8331cd91a934dad (on lane12/bulkverify): item 3b for D2Win (ff639c5b1 names a callback parameter the audit read as a cast). 9 of 33 changed files kept, 24 sent back (3 quick rounds, 1 full). linkdebt vs pin-all: 6,565 -> 6,565 (no change; modules: none moved); no module rises. auditguard: no count rose. Reverts in Notes.
 - Mon Nov 30 01:33 PST 2026: **lane12/bulk-headers-d2direct3d** 7136ff6dc VERIFIED tree 02e0fb2f6f2d36ed8ea41b219921c980e1280cd0 (on lane12/bulkverify): item 3b for D2Direct3D. 7 of 12 changed files kept, 5 sent back (2 quick rounds, 1 full). linkdebt vs pin-all: 6,565 -> 6,565 (no change; modules: none moved); no module rises. auditguard: no count rose. Reverts in Notes.
 - Mon Nov 30 01:04 PST 2026: **lane12/bulk-headers-d2multi** c4982f8d4 VERIFIED tree 5c89ee706482f0c4ce35d82a6b74d800362ea003 (on lane12/bulkverify): item 3b for D2Multi. 10 of 11 changed files kept, 1 sent back (2 quick rounds, 1 full). linkdebt vs pin-all: 6,565 -> 6,564 (different_identifier -2, local_copy +1; modules: D2Multi -1); no module rises. auditguard: no count rose. Reverts in Notes.
 - Mon Nov 30 00:50 PST 2026: **lane12/bulk-headers-d2launch** 71dfcba9c VERIFIED tree b0f25194b6d588be484df019a41fcf29389998e0 (on lane12/bulkverify): item 3b for D2Launch. 10 of 14 changed files kept, 4 sent back (2 quick rounds, 1 full). linkdebt vs pin-all: 6,565 -> 6,565 (no change; modules: none moved); no module rises. auditguard: no count rose. Reverts in Notes.
@@ -270,6 +271,31 @@ it is on main; from #473, based on main.
   (unsigned short)nLayerArg;`) if that keeps its bytes. I won't do either without a ruling.
 
 ## Notes for other lanes
+- **bulk-headers-d2win reverts (01:35 PT), for lanes 1 and 13**:
+  - D2Client/CORE/WINMAIN.CPP: COMPILE_ERROR error C2660: 'D2Win_GetArchive' : function does not take 1 arguments
+  - D2Client/GAME/SCmd.cpp: COMPILE_ERROR error C2660: 'D2Win_10130_DrawFramedTextEx' : function does not take 4 arguments
+  - D2Client/UI/chat.cpp: COMPILE_ERROR error C2664: 'D2WINFONT_SplitText' : cannot convert parameter 2 from 'unsigned int *' to 'int *'
+  - D2Client/UI/inv_0048BC10.cpp: COMPILE_ERROR error C2664: 'D2Win_10117_DrawText' : cannot convert parameter 1 from 'unsigned short []' to 'const Unicode *'
+  - D2Client/UI/text_0049C9C0.cpp: NOT_ALL_EQUAL 0x0049C9C0
+  - D2Launch/Src/CharSel.cpp: COMPILE_ERROR Source\Include\D2WinDecls.h(26) : error C2733: second C linkage of overloaded function 'CONTROL_GetType' not allowed
+  - D2Launch/Src/MainMenus.cpp: COMPILE_ERROR Source\Include\D2WinApi.h(37) : error C2733: second C linkage of overloaded function 'CONTROL_GetType' not allowed
+  - D2Multi/D2Multi.h (via D2Multi/Src/ChatDlg.cpp): COMPILE_ERROR error C2664: 'BUTTON_Create' : cannot convert parameter 6 from 'int' to 'void *'
+  - D2Multi/Src/ChatDlg.cpp: COMPILE_ERROR Source\Include\D2WinDecls.h(26) : error C2733: second C linkage of overloaded function 'CONTROL_GetType' not allowed
+  - D2Multi/Src/ComCallback.cpp: COMPILE_ERROR Source\Include\D2WinDecls.h(26) : error C2733: second C linkage of overloaded function 'CONTROL_GetType' not allowed
+  - D2Win/D2WinAnimImage.cpp: COMPILE_ERROR Source\Include\D2WinApi.h(37) : error C2733: second C linkage of overloaded function 'CONTROL_GetType' not allowed
+  - D2Win/Src/D2Comp.cpp: COMPILE_ERROR Source\Include\D2WinApi.h(37) : error C2733: second C linkage of overloaded function 'CONTROL_GetType' not allowed
+  - D2Win/Src/D2WinAccountList.cpp: COMPILE_ERROR Source\Include\D2WinDecls.h(26) : error C2733: second C linkage of overloaded function 'CONTROL_GetType' not allowed
+  - D2Win/Src/D2WinButton.cpp: COMPILE_ERROR Source\Include\D2WinDecls.h(26) : error C2733: second C linkage of overloaded function 'CONTROL_GetType' not allowed
+  - D2Win/Src/D2WinEditBox.cpp: COMPILE_ERROR Source\Include\D2WinDecls.h(26) : error C2733: second C linkage of overloaded function 'CONTROL_GetType' not allowed
+  - D2Win/Src/D2WinImage.cpp: COMPILE_ERROR Source\Include\D2WinDecls.h(26) : error C2733: second C linkage of overloaded function 'CONTROL_GetType' not allowed
+  - D2Win/Src/D2WinList.cpp: COMPILE_ERROR Source\Include\D2WinApi.h(37) : error C2733: second C linkage of overloaded function 'CONTROL_GetType' not allowed
+  - D2Win/Src/D2WinMain.cpp: COMPILE_ERROR error C2664: 'LIST_Create' : cannot convert parameter 5 from 'int' to 'D2WinListInitStrc *'
+  - D2Win/Src/D2WinPopup.cpp: COMPILE_ERROR Source\Include\D2WinDecls.h(26) : error C2733: second C linkage of overloaded function 'CONTROL_GetType' not allowed
+  - D2Win/Src/D2WinProgressBar.cpp: COMPILE_ERROR Source\Include\D2WinApi.h(37) : error C2733: second C linkage of overloaded function 'CONTROL_GetType' not allowed
+  - D2Win/Src/D2WinScrollbar.cpp: COMPILE_ERROR Source\Include\D2WinApi.h(37) : error C2733: second C linkage of overloaded function 'CONTROL_GetType' not allowed
+  - D2Win/Src/D2WinSmack.cpp: COMPILE_ERROR Source\Include\D2WinApi.h(37) : error C2733: second C linkage of overloaded function 'CONTROL_GetType' not allowed
+  - D2Win/Src/D2WinTextBox.cpp: COMPILE_ERROR Source\Include\D2WinDecls.h(26) : error C2733: second C linkage of overloaded function 'CONTROL_GetType' not allowed
+  - D2Win/Src/D2WinTimer.cpp: COMPILE_ERROR Source\Include\D2WinApi.h(37) : error C2733: second C linkage of overloaded function 'CONTROL_GetType' not allowed
 - **bulk-headers-d2direct3d reverts (01:33 PT), for lanes 1 and 13**:
   - D2Direct3D/Src/d3dCore.cpp: COMPILE_ERROR rce/D2Direct3D/Src/d3dCore.inc(35) : error C2440: 'initializing' : cannot convert from 'void (__fastcall *)(D2GfxDataStr
   - D2Direct3D/Src/d3dFloorCache.cpp: COMPILE_ERROR error C2664: 'D3DCORE_CreateMemoryTexture' : cannot convert parameter 1 from 'void **' to 'D2DDSurfaceStrc **'
