@@ -130,6 +130,8 @@ Lane 11's part of COORDINATOR "LANES 1 AND 11: NEW CHATS": (a) different_identif
 
 ### Claimed
 
+- Sun Nov 29 23:41 PST 2026: **lane11/blizzard-d2client-1** (the four d2r-blizzard.csv rows, as the 23:14 entry asks: View.cpp, Player.cpp, ui.cpp, SoundHdr.cpp, Game.cpp, Gfx.cpp, Msg.cpp, UnitMode.cpp, D2Client.h, D2ClientFuncs.h, D2ClientApi.h, D2ClientSound.h, build/*.json, names.csv). D2Client is lane 12's claim; this is identifiers only, 30 lines, for the coordinator to order against lane12/bulk-rename-d2client. Next step: full build, post Ready.
+
 - Sun Nov 29 21:50 PST 2026: **lane11/us-d2client-1** (inv.cpp inv_0048BC10.cpp inv_0048DD90.cpp CUnit.cpp). Next step: what is left of D2Client unsourced_data is gszEmptyAssertText in files where the literal changes the unit, and bss; then D2Common unsourced_data (73).
 
 - Sun Nov 29 21:27 PST 2026: **lane11/dup-d2client-1** (backlog: D2Client duplicate_data, 146): same-name copies of one global become extern declarations of the owner's definition, unit by unit, kept where the unit stays equal. Next step: D2Client renamed_definition (47).
