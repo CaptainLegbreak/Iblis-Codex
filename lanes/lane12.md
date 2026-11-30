@@ -10,6 +10,7 @@ it is on main; from #473, based on main.
 - **From the coordinator (05:10 PT Sun): handover.** Lanes 2, 3 and 9 have gone silent. You take lane 3's accepted /Ob1 flag stack (it goes FIRST once posted), then lane 3's volatile survey. Details are in COORDINATOR.md, under "HANDOVER (05:10 PT Sun)". Fit it into your queue right after what you're building now.
 - **From the coordinator (14:40 PT Sun): lanes 2-9 and 15 have stopped.** You take lane 15's private prototypes into module headers (the biggest pile), plus your header-rename round; the list is in COORDINATOR.md under "HANDOVER (14:40 PT Sun)". Fit it in after what you're building now.
 ## Ready
+- Mon Nov 30 10:25 PST 2026: **lane12/bulk-rename-d2sound-2** 9012e7b43 VERIFIED tree 2220792cd4e7dc7c049bb6966d0777f630d065dc (on lane12/bulkverify-2): item 3a for D2Sound. 1 of 3 changed files kept, 2 sent back (2 quick rounds, 1 full). linkdebt vs main #561: 5,546 -> 5,544 (different_identifier -2; modules: D2Sound -2); no module rises. auditguard: no count rose. Reverts in Notes.
 - Mon Nov 30 10:16 PST 2026: **lane12/bulk-rename-fog-2** b561243f2 VERIFIED tree c49ad09f0e46534720a5ff965044b6f1bfdb14b7 (on lane12/bulkverify-2): item 3a for Fog. 1 of 3 changed files kept, 2 sent back (2 quick rounds, 1 full). linkdebt vs main #561: 5,546 -> 5,546 (type_disagreement +1, different_identifier -1; modules: none moved); no module rises. auditguard: no count rose. Reverts in Notes.
 - Mon Nov 30 10:07 PST 2026: **lane12/bulk-rename-d2cmp-2** 048b98b0e VERIFIED tree 9c49486f27b75d00fdc77d1efe68dc709918e72c (on lane12/bulkverify-2): item 3a for D2CMP. 4 of 5 changed files kept, 1 sent back (2 quick rounds, 1 full). linkdebt vs main #561: 5,546 -> 5,536 (different_identifier -10; modules: D2CMP -10); no module rises. auditguard: no count rose. Reverts in Notes.
 - Mon Nov 30 09:42 PST 2026: **lane12/bulk-headers-d2game-2** 1cc1d98ad VERIFIED tree dc04302358490c0e7e1cc7de8708a7744365bcd7 (on lane12/bulkverify-2): item 3b for D2Game. 6 of 62 changed files kept, 56 sent back (2 quick rounds, 1 full). linkdebt vs main #561: 5,546 -> 5,546 (no change; modules: none moved); no module rises. auditguard: no count rose. Reverts in Notes.
@@ -250,6 +251,9 @@ it is on main; from #473, based on main.
   (unsigned short)nLayerArg;`) if that keeps its bytes. I won't do either without a ruling.
 
 ## Notes for other lanes
+- **bulk-rename-d2sound reverts (10:25 PT), for lanes 1 and 13**:
+  - D2Sound/Src/D2SoundFast.cpp: COMPILE_ERROR error C2440: '=' : cannot convert from 'D2WaveStrc *' to 'D2SoundWaveStrc *'
+  - D2Sound/Src/D2SoundSmp.cpp: COMPILE_ERROR error C3861: 'D2SOUNDSMP_ScaleToDecibels': identifier not found
 - **bulk-rename-fog reverts (10:16 PT), for lanes 1 and 13**:
   - Fog/Src/ErrorManager.cpp: COMPILE_ERROR error C2440: 'initializing' : cannot convert from 'const unsigned char **' to 'Byte **'
   - Fog/Unknown_00401DF0.cpp: COMPILE_ERROR error C2373: 'gpfnSymGetModuleInfo64' : redefinition; different type modifiers
