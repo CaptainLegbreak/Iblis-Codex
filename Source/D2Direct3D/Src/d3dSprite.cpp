@@ -773,7 +773,7 @@ int __fastcall D3DSPRITE_DrawFlatSprite(D2GfxDataStrc* pData, int nX, int nY, un
 		pLocked += gnVertexBufferPos;
 		memcpy(pLocked, pVertices, sizeof(pVertices));
 		gpVertexBuffer->lpVtbl->Unlock(gpVertexBuffer);
-		gpD3DDevice_00970E78->lpVtbl->DrawPrimitiveVB(gpD3DDevice_00970E78, 6, gpVertexBuffer, gnVertexBufferPos, 4, 0x1C);
+		gpDevice_00970E78->lpVtbl->DrawPrimitiveVB(gpDevice_00970E78, 6, gpVertexBuffer, gnVertexBufferPos, 4, 0x1C);
 
 		gnVertexBufferPos += 4;
 		if (gnVertexBufferPos > 43)

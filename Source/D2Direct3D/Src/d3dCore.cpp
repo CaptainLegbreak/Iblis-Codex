@@ -357,11 +357,11 @@ extern const char gSetViewError[]; // 0x006FC02C
 
 extern const char gCurrentViewError[]; // 0x006FC010
 
-extern const char gTextureError[]; // 0x006FBAD8
+extern const char gszTextureMemoryFailed[]; // 0x006FBAD8
 
-extern const char gLocalError[]; // 0x006FBA74
+extern const char gszLocalMemoryFailed[]; // 0x006FBA74
 
-extern const char gAgpError[]; // 0x006FBA1C
+extern const char gszAgpMemoryFailed[]; // 0x006FBA1C
 
 
 
@@ -2005,15 +2005,15 @@ static int D3DCORE_InitFullscreen(void* window,int mode)
     D3D_CHECK(gpDevice->SetCurrentViewport(gpView),gCurrentViewError);
     memset(&caps,0,sizeof(caps)); caps.dwCaps=0x5000;
     error=gpDraw->GetAvailableMemory(&caps,&gnTextureTotal,&gnTextureFree);
-    if(error) D3DCORE_LogDDrawError(gTextureError,error);
+    if(error) D3DCORE_LogDDrawError(gszTextureMemoryFailed,error);
     memset(&caps,0,sizeof(caps)); caps.dwCaps=0x10005000;
     error=gpDraw->GetAvailableMemory(&caps,&gnLocalTotal,&gnLocalFree);
-    if(error) D3DCORE_LogDDrawError(gLocalError,error);
+    if(error) D3DCORE_LogDDrawError(gszLocalMemoryFailed,error);
     if(gdwRenderFlags & gdwBitMasks[1])
     {
         memset(&caps,0,sizeof(caps)); caps.dwCaps=0x20005000;
         error=gpDraw->GetAvailableMemory(&caps,&gnAgpTotal,&gnAgpFree);
-        if(error) D3DCORE_LogDDrawError(gAgpError,error);
+        if(error) D3DCORE_LogDDrawError(gszAgpMemoryFailed,error);
     }
     gpDevice->SetRenderState(29,0);
     gpDevice->SetRenderState(22,1);

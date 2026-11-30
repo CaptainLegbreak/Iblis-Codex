@@ -286,7 +286,7 @@ Draw:
                 nStartX+=0x8000;
                 nStartY+=0x8000;
             } while ((int)pVertex < (int)(gaPerspectiveVertices + 15));
-            gpD3DDevice_00970E78->lpVtbl->DrawIndexedPrimitive(gpD3DDevice_00970E78,5,0x1c4,gaPerspectiveVertices,15,gaPerspectiveIndices,22,0x1c);
+            gpDevice_00970E78->lpVtbl->DrawIndexedPrimitive(gpDevice_00970E78,5,0x1c4,gaPerspectiveVertices,15,gaPerspectiveIndices,22,0x1c);
             nResult=1;
         }
         else if(IsVisible(rect,gaPerspectiveVertices[12])) goto Draw;
@@ -689,7 +689,7 @@ void __fastcall D3D_FloorTileDraw(D2TileLibraryEntryStrc* pTexture,D2GridPointSt
         WRITE_CORNER(30)
         nResult=gpGridBuffer->lpVtbl->Unlock(gpGridBuffer);
         if(nResult) { D3DCORE_LogDDrawError(gUnlockFailure,nResult);return; }
-        gpD3DDevice_00970E78->lpVtbl->DrawIndexedPrimitiveVB(gpD3DDevice_00970E78,6,gpGridBuffer,gaFlatIndices,4,0x1c);
+        gpDevice_00970E78->lpVtbl->DrawIndexedPrimitiveVB(gpDevice_00970E78,6,gpGridBuffer,gaFlatIndices,4,0x1c);
     }
     else
     {
@@ -706,7 +706,7 @@ void __fastcall D3D_FloorTileDraw(D2TileLibraryEntryStrc* pTexture,D2GridPointSt
         }
         nResult=gpGridBuffer->lpVtbl->Unlock(gpGridBuffer);
         if(nResult) { D3DCORE_LogDDrawError(gUnlockFailure,nResult);return; }
-        gpD3DDevice_00970E78->lpVtbl->DrawIndexedPrimitiveVB(gpD3DDevice_00970E78,5,gpGridBuffer,gaGridIndices,65,0x1c);
+        gpDevice_00970E78->lpVtbl->DrawIndexedPrimitiveVB(gpDevice_00970E78,5,gpGridBuffer,gaGridIndices,65,0x1c);
     }
     }
     }

@@ -30,7 +30,7 @@ extern "C" const char gszEmptyAssertText; // 0x006CC837
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
 
-extern D2DrlgActStrc* gpDrlgAct_007A0634; // 0x007A0634
+extern D2DrlgActStrc* gpAct; // 0x007A0634
 extern const D2PeriodLightStrc gaPeriodLights[]; // 0x006D6E40
 
 
@@ -777,7 +777,7 @@ static void __stdcall GFX_GetPeriodLight(unsigned char* pOut2, int nValue, unsig
     }
 
     DUNGEON_GetLevelIdFromRoom(CUNIT_GetPlayerRoom());
-    int nPeriod = ENVIRONMENT_GetPeriodOfDayFromAct(gpDrlgAct_007A0634, 0);
+    int nPeriod = ENVIRONMENT_GetPeriodOfDayFromAct(gpAct, 0);
     D2_ASSERT(nPeriod >= 0 && nPeriod <= 3, 0x356);
 
     if (pOut1)
@@ -844,7 +844,7 @@ static void GFX_InitParticle(D2SeedStrc* pSeed)
     }
 
     const unsigned int nColor = (unsigned int)sub_U01_RollSeedInline(pSeed) % 12;
-    switch (ENVIRONMENT_GetPeriodOfDayFromAct(gpDrlgAct_007A0634, 0))
+    switch (ENVIRONMENT_GetPeriodOfDayFromAct(gpAct, 0))
     {
     case 2:
         pParticle->nColor = gabParticleColorsNight[nColor];

@@ -191,7 +191,7 @@ extern "C" void __stdcall INVENTORY_SetCursorItem(void*, Unit*); // 0x0063C180
 extern "C" void __stdcall INVENTORY_AddItemToTradeInventory(void*, Unit*); // 0x0063CC70
 extern "C" void* __cdecl sub_00681EF0_memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
 extern "C" void* __stdcall sub_00620BB0_Room(Unit*); // 0x00620BB0
-extern D2DataTablesStrc* sgptDataTable; // 0x00744304
+extern D2DataTablesStrc* sgptDataTables; // 0x00744304
 extern D2EventTimerStrc* __fastcall SUNIT_GetTimerFromUnit(D2UnitStrc*); // 0x00553980
 extern Difficulty* __stdcall sub_00611D30_Difficulty(int); // 0x00611D30
 extern Tables* tables; // 0x00744304
