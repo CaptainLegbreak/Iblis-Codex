@@ -112,14 +112,14 @@ extern SKILLSELECTPROC gpfnSkillSelectProcs[];                                  
 
 int __stdcall sub_O05_EmitArg_SkillId(D2UnitStrc* pUnit);
 
-struct D2GfxLightStrc;
+struct D2R01LightStrc;
 
 
 
 
-void __fastcall DLIGHTMAP_ReleaseLight(D2GfxLightStrc* pLight);                                   // 0x004743D0
+void __fastcall DLIGHTMAP_ReleaseLight(D2R01LightStrc* pLight);                                   // 0x004743D0
 
-D2GfxLightStrc* __stdcall SKILLS_SwapSkillListLight(D2UnitStrc* pUnit, void* pValue);                                         // 0x00643A00
+D2R01LightStrc* __stdcall SKILLS_SwapSkillListLight(D2UnitStrc* pUnit, void* pValue);                                         // 0x00643A00
 
 
 
@@ -2264,7 +2264,7 @@ static void CUNIT_FreeUnit(D2UnitStrc* pUnit)
         pUnit->pLight = 0;
     }
 
-    D2GfxLightStrc* pRoomLight = SKILLS_SwapSkillListLight(pUnit, 0);
+    D2R01LightStrc* pRoomLight = SKILLS_SwapSkillListLight(pUnit, 0);
     if (pRoomLight)
     {
         DLIGHTMAP_ReleaseLight(pRoomLight);

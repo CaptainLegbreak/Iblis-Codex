@@ -384,7 +384,7 @@ static inline unsigned int DATATBLS_CheckMonStatsFlag_Inl(D2MonStatsTxt* pMonSta
 
 #define MONSTATS2_SOFT 12
 
-struct D2GfxLightStrc;
+struct D2R01LightStrc;
 
 struct D2ShrinesTxt;
 
@@ -1300,11 +1300,11 @@ int __stdcall UNITS_GetInventoryRecordId(D2UnitStrc* hUnit, unsigned char nInvPa
 }
 
 // 0x00621150
-D2GfxLightStrc* __stdcall UNITS_ResetLightMap(D2UnitStrc* ptUnit)
+D2R01LightStrc* __stdcall UNITS_ResetLightMap(D2UnitStrc* ptUnit)
 {
     D2_ASSERT(ptUnit, 2669);
 
-    D2GfxLightStrc* pLight = ptUnit->pLight;
+    D2R01LightStrc* pLight = ptUnit->pLight;
     ptUnit->pLight = 0;
 
     return pLight;

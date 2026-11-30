@@ -4,7 +4,7 @@
 
 #include "D2Check.h"
 
-struct D2GfxLightStrc;
+struct D2R01LightStrc;
 
 struct D2UnitOverlayStrc
 {
@@ -26,7 +26,7 @@ struct D2UnitOverlayStrc
     int nActive; // 0x3C
     union // 0x40
     {
-        D2GfxLightStrc* pLight;
+        D2R01LightStrc* pLight;
         void* pResource;
     };
     char unk0x44[0x60]; // 0x44
