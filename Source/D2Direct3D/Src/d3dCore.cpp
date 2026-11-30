@@ -2623,11 +2623,13 @@ void __fastcall D3D_DrawLine(int, int, int, int, unsigned char, unsigned char); 
 void __fastcall D3D_UtilDiamond(D2RectStrc*, int); // 0x006B7C90
 void __fastcall D3D_UtilRect(D2RectStrc*, int); // 0x006B7D80
 void __fastcall D3D_UtilFilledRect(D2RectStrc*, int); // 0x006B7ED0
-extern "C" void __cdecl D3D_UtilPoint(); // 0x006B7F20
+struct D2Point006B7F20Strc;
+void __fastcall D3D_UtilPoint(D2Point006B7F20Strc*, unsigned char, int); // 0x006B7F20
 int __fastcall D3D_ShadowTileDraw(void*, int, int, int, int); // 0x006B86F0
-extern "C" void __cdecl D3D_TileDrawTrans(); // 0x006B8E60
-extern "C" void __cdecl D3D_TileDrawLit(); // 0x006B8E90
-extern "C" void __cdecl D3D_FloorTileDraw(); // 0x006B9170
+int __fastcall D3D_TileDrawTrans(D2TileLibraryEntryStrc*, int, int, unsigned int*, int, unsigned char); // 0x006B8E60
+int __fastcall D3D_TileDrawLit(D2TileLibraryEntryStrc*, int, int, unsigned int*, int); // 0x006B8E90
+struct D2GridPointStrc;
+void __fastcall D3D_FloorTileDraw(D2TileLibraryEntryStrc*, D2GridPointStrc*, int, int, int, int, unsigned char, int, int); // 0x006B9170
 void __fastcall D3D_UpdatePerspective(int, int); // 0x006B9850
 void __fastcall D3D_PerspectiveTransform(int, int, int, int*, int*); // 0x006B9860
 void __fastcall D3D_PerspectiveTransformScale(int, int, int, int*, int*, int); // 0x006B9910
