@@ -36,7 +36,7 @@ void __stdcall UNITFINDS_InitializeUnitFindData(D2PoolSystemStrc* pMemPool, D2Un
 
 unsigned int __fastcall SEED_RollLimitedRandomNumber(D2SeedStrc* pSeed, int nMax); // 0x0045C390
 void __fastcall SOUNDINST_UpdateUnitHint(void* pUnitSfx, D2UnitStrc* pUnit, int bForce); // 0x004BA790
-int __fastcall sub_004B9A00(int nSoundId, D2UnitStrc* pUnit, int nArg2, int nArg3, int nArg4); // 0x004B9A00
+int __fastcall SOUNDINST_PlaySound(int nSoundId, D2UnitStrc* pUnit, int nDelay, int nArg3, int nArg4); // 0x004B9A00
 
 enum D2C_SkillsTxtFlagIndices
 {
@@ -302,7 +302,7 @@ int __fastcall SKILLS_CltDoSpray(D2UnitStrc* pUnit, int nSkillId, int nSkillLeve
         }
         else if (!pUnitSfx)
         {
-            sub_004B9A00(pSkillsTxt->wPrgSound, pUnit, 0, 0, 0);
+            SOUNDINST_PlaySound(pSkillsTxt->wPrgSound, pUnit, 0, 0, 0);
         }
     }
 
@@ -521,7 +521,7 @@ int __fastcall SKILLS_CltMissileRing(D2UnitStrc* pUnit, int nSkillId, int nSkill
         return 0;
     }
 
-    int nCount = sub_004F2260_GetSkillCount(pUnit, nSkillId, nSkillLevel);
+    int nCount = SKILLS_CltEvaluateProgressiveSkillCalc(pUnit, nSkillId, nSkillLevel);
     if (nCount <= 0)
     {
         nCount = SKILLS_EvaluateSkillFormula(pUnit, pSkillsTxtRecord->dwAuraRangeCalc, nSkillId, nSkillLevel);
@@ -583,7 +583,7 @@ int __fastcall SKILLS_CltMissileRing2(D2UnitStrc* pUnit, int nSkillId, int nSkil
         return 0;
     }
 
-    int nCount = sub_004F2260_GetSkillCount(pUnit, nSkillId, nSkillLevel);
+    int nCount = SKILLS_CltEvaluateProgressiveSkillCalc(pUnit, nSkillId, nSkillLevel);
     if (nCount <= 0)
     {
         nCount = SKILLS_EvaluateSkillFormula(pUnit, pSkillsTxtRecord->dwAuraRangeCalc, nSkillId, nSkillLevel);
@@ -650,7 +650,7 @@ int __fastcall SKILLS_CltMissileBurst(D2UnitStrc* pUnit, int nSkillId, int nSkil
         return 0;
     }
 
-    const int nCount = sub_004F2260_GetSkillCount(pUnit, nSkillId, nSkillLevel);
+    const int nCount = SKILLS_CltEvaluateProgressiveSkillCalc(pUnit, nSkillId, nSkillLevel);
     if (!nCount)
     {
         return 0;

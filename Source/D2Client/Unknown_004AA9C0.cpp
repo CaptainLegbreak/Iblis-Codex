@@ -366,7 +366,7 @@ void __cdecl SKILLTREE_DrawTabCel()
 
     D2GfxDataStrc tContext;
     memset(&tContext, 0, sizeof(tContext));
-    tContext.pCelFile = sub_00454600();
+    tContext.pCelFile = GAME_GetBuySellButtonCells();
     tContext.nFrame = (gbSkillTabPressed != 0) + 10;
     tContext.nDirection = 0;
     TEXTURE_CelDraw(&tContext, nX, gnScreenHeight + gnPanelOffsetY - 63, -1, 5, 0);
