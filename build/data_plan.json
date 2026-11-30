@@ -84905,7 +84905,7 @@
    "fill": 5,
    "form": "declared",
    "fwd": null,
-   "head": "extern int gnValues_00731D64[5] = ",
+   "head": "extern int gnUrnClusterIds[5] = ",
    "model": {
     "elem": {
      "k": "prim",
@@ -84917,7 +84917,7 @@
     "n": 5,
     "size": 20
    },
-   "name": "gnValues_00731D64",
+   "name": "gnUrnClusterIds",
    "pointers": [],
    "region": "data",
    "size": 20,
@@ -85123,7 +85123,7 @@
    "fill": 8,
    "form": "declared",
    "fwd": null,
-   "head": "extern int gaDirectionX_00731B7C[8] = ",
+   "head": "extern int gnObjectSpawnOffsetsX[8] = ",
    "model": {
     "elem": {
      "k": "prim",
@@ -85135,7 +85135,7 @@
     "n": 8,
     "size": 32
    },
-   "name": "gaDirectionX_00731B7C",
+   "name": "gnObjectSpawnOffsetsX",
    "pointers": [],
    "region": "data",
    "size": 32,
@@ -85154,7 +85154,7 @@
    "fill": 8,
    "form": "declared",
    "fwd": null,
-   "head": "extern int gaDirectionY_00731B9C[8] = ",
+   "head": "extern int gnObjectSpawnOffsetsY[8] = ",
    "model": {
     "elem": {
      "k": "prim",
@@ -85166,7 +85166,7 @@
     "n": 8,
     "size": 32
    },
-   "name": "gaDirectionY_00731B9C",
+   "name": "gnObjectSpawnOffsetsY",
    "pointers": [],
    "region": "data",
    "size": 32,
@@ -88518,14 +88518,14 @@
    "file": "Source/D2Game/OBJECTS/ObjMode.cpp",
    "form": "declared",
    "fwd": null,
-   "head": "extern int gnObjectTrapHandlers_00732D14 = ",
+   "head": "extern int gnObjectTrapHandlerCount = ",
    "model": {
     "k": "prim",
     "kind": "s",
     "name": "int",
     "size": 4
    },
-   "name": "gnObjectTrapHandlers_00732D14",
+   "name": "gnObjectTrapHandlerCount",
    "pointers": [],
    "region": "data",
    "size": 4,
@@ -106634,7 +106634,7 @@
    "form": "bytes",
    "fwd": "extern \"C\" struct d2data_0074364C_t gData_0074364C; // 0x0074364C",
    "head": "extern \"C\" struct d2data_0074364C_t gData_0074364C = ",
-   "name": "gszTypeNameStringEntryNode_0074364C",
+   "name": "gszTypeNameStringEntryNode",
    "pointers": [
     [
      24,
@@ -106663,7 +106663,7 @@
    "form": "bytes",
    "fwd": "extern \"C\" struct d2data_0074366C_t gData_0074366C; // 0x0074366C",
    "head": "extern \"C\" struct d2data_0074366C_t gData_0074366C = ",
-   "name": "gszTypeNameStringEntryList_0074366C",
+   "name": "gszTypeNameStringEntryList",
    "pointers": [
     [
      56,
@@ -106691,7 +106691,7 @@
    "fill": 56,
    "form": "declared",
    "fwd": null,
-   "head": "extern \"C\" const char gszTypeNameMappingEntryList_007436AC[56] = ",
+   "head": "extern \"C\" const char gszTypeNameMappingEntryList[56] = ",
    "model": {
     "elem": {
      "k": "prim",
@@ -106703,7 +106703,7 @@
     "n": 56,
     "size": 56
    },
-   "name": "gszTypeNameMappingEntryList_007436AC",
+   "name": "gszTypeNameMappingEntryList",
    "pointers": [],
    "region": "data",
    "size": 56,
@@ -106754,7 +106754,7 @@
    "form": "bytes",
    "fwd": "extern \"C\" struct d2data_0074362C_t gData_0074362C; // 0x0074362C",
    "head": "extern \"C\" struct d2data_0074362C_t gData_0074362C = ",
-   "name": "gszTypeNameMappingEntryNode_0074362C",
+   "name": "gszTypeNameMappingEntryNode",
    "pointers": [
     [
      24,

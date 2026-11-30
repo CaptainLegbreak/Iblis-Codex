@@ -38,6 +38,8 @@
 #include "FogApi2.h"
 #include "D2WinApi2.h"
 #include "D2CommonApi2.h"
+#include "D2ClientDecls.h"
+#include "D2ClientApi.h"
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
@@ -160,9 +162,6 @@ void __fastcall sub_00480930(int nType, int nUnitId); // 0x00480930
 
 void __cdecl sub_004B90B0(); // 0x004B90B0
 
-int __fastcall SOUNDINST_PlaySound(int nSoundId, D2UnitStrc* pUnit, int nDelay, int nArg3, int nArg4); // 0x004B9A00
-
-
 extern int gnStashObjectId; // 0x00721E54
 
 extern int gnButtonCount; // 0x00722160
@@ -257,8 +256,6 @@ void __stdcall sub_Z12_EmitUse2(int nValue1, int nValue2);
 
 
 
-void __fastcall AUTOMAP_DrawFramedBox(int nX, int nY, int nWidth, int nHeight, int nArg5, int nArg6); // 0x0046EFD0
-
 extern D2InvCompGridStrc gaBodyLocRects[11]; // 0x007BCD38
 
 
@@ -275,8 +272,6 @@ extern "C" int gbSkillPointsHighlight; // 0x007C0C3C
 extern char gbCinematicStop; // 0x007BC9D4
 
 extern char gbCinematicChain; // 0x007BC9D8
-
-void __cdecl GAME_ResetMouseState(); // 0x0044DA40
 
 void __fastcall sub_0046EE80_DrawCursorItem(D2UnitStrc* pItem, int nX, int nY); // 0x0046EE80
 
@@ -309,8 +304,6 @@ struct D2AuxLevelEntryStrc
     char bFormat;
     char unk0x0A[2];
 };
-
-D2BitBufferStrc* __cdecl MONSTER_GetQuestFlags(); // 0x004B32D0
 
 void __fastcall sub_00526F20_ToUnicode(Unicode* pDst, const char* szSrc, int nMaxLength); // 0x00526F20
 
@@ -356,12 +349,8 @@ Unicode* __fastcall UNICODE_FindSubstring(const Unicode* pString, const Unicode*
 
 void __fastcall TEXT_DrawCenteredText(int nLeft, int nY, int nRight, const Unicode* wszText, int nColor); // 0x004A7080
 
-const Unicode* __fastcall CUNIT_GetUnitName(D2UnitStrc* pUnit); // 0x00464A60
-
 int __fastcall sub_004A7660_SplitAtNewLine(Unicode* wszText, Unicode** ppSecond); // 0x004A7660
 
-
-const Unicode* __fastcall CMDTBL_GetKeyName(int nA, int nB); // 0x0046A530
 
 extern D2CelFileStrc* gpBankCel; // 0x007BCC2C
 
@@ -373,18 +362,11 @@ extern const D2PanelLabelStrc gaPanelLabels[12]; // 0x006D9AE8
 
 extern void* gpCellFile_007BEF78; // 0x007BEF78
 
-extern void* gpPopBeltCel; // 0x007BEF10
-
 extern void* gpCellFile_007BEF2C; // 0x007BEF2C
 
 extern void* gpCellFile_007BEF20; // 0x007BEF20
 
 extern D2HirelingIconRecordStrc* gpHirelingRecords_007BEEAC; // 0x007BEEAC
-
-
-
-
-void __stdcall INV_UpdateInventoryHover(SMSGHANDLER_PARAMS* pMsg);                                          // 0x004873A0
 
 
 
@@ -505,8 +487,6 @@ void __fastcall sub_004B9070(int nArg); // 0x004B9070
 
 
 
-
-void __fastcall SKILLDESC_BuildSocketFillerText(D2UnitStrc* pItem, Unicode* pText, int nMaxLength); // 0x004E6850
 
 int __stdcall INVENTORY_CanItemBePlaced(D2InventoryStrc* pInventory, D2UnitStrc* pItem, int nX, int nY, int nRecord, int* pOutX, int* pOutY, unsigned char nPage); // 0x0063B9D0
 
@@ -648,26 +628,10 @@ void __stdcall sub_00403040_ConstructVector(void* pArray, unsigned int nSize, in
 void __fastcall NPCMENU_ClearUnicode(void* pChar);                                                     // 0x0042F530
 
 
-D2MonStatsTxt* __fastcall DATATBLS_GetMonStatsTxtRecord(int nMonsterId);                                    // 0x00451F80
-
-Unicode* __fastcall sub_00452170_ReturnText(Unicode* pText);                                                           // 0x00452170
-
-
-
-const Unicode* __fastcall INV_SkipBracketTag(const Unicode* pString); // 0x004834A0
-
-void __cdecl INV_FormatArgs(Unicode* pDest, const Unicode* pFormat, ...); // 0x0048BE80
-
-
-
 unsigned short __stdcall ITEMS_GetRarePrefixId(D2UnitStrc* pItem);                                          // 0x00627FE0
 
 unsigned short __stdcall ITEMS_GetRareSuffixId(D2UnitStrc* pItem);                                          // 0x00628040
 
-
-void __fastcall INV_BuildItemName(D2UnitStrc* pItem, Unicode* pText, int nMaxLength); // 0x0048C060
-
-int __fastcall NPCMENU_GetTradeCostText(D2UnitStrc* pItem, int nArg, int* pOut, Unicode* pName, int nMaxLength); // 0x004B2AD0
 
 extern int gbHoverPlayerItem; // 0x00721E38
 
@@ -681,8 +645,6 @@ extern "C" __declspec(dllimport) short __stdcall GetAsyncKeyState(int vKey);
 
 
 
-
-void __fastcall GFXUTIL_GetUnitCelSize(D2UnitStrc* pUnit, int nArg40, int nArg0, unsigned int* pWidth, unsigned int* pHeight); // 0x004DBEA0
 
 unsigned char __stdcall ITEMS_GetInvPage(D2UnitStrc* pItem); // 0x00628250
 
@@ -728,16 +690,7 @@ static void __stdcall INV_ClickOutsidePanel(int nY, SMSGHANDLER_PARAMS* pMsg, in
 
 int __stdcall ITEMS_GetClassOfClassSpecificItem(D2UnitStrc* pItem);
 
-const Unicode* __fastcall CMDTBL_GetKeyText(int nKey, int nArg2);                                     // 0x00469DE0
-
-
-
 void __stdcall INV_UpdateGridHover(D2UnitStrc* pPlayer, D2InventoryStrc* pInventory, D2UnitStrc* pCursorItem, unsigned int nX, unsigned int nY, int nPage, D2InventoryGridInfoStrc* pGrid); // 0x00487000
-
-
-Unicode* __fastcall INV_PrefixColorCode(Unicode* pText, int nDigit);   // 0x004521C0
-
-
 
 
 enum D2C_UIvars
@@ -798,11 +751,7 @@ extern struct D2CelFileStrc* gpRecipeScrollCel;                                 
 
 static int INV_IsUnusableQuestBook(D2ItemsTxt* pItemsTxt); // 0x00483F80
 
-void __stdcall INV_NpcPanelMouseMove(SMSGHANDLER_PARAMS* pMsg); // 0x00486EF0
-
 static void __stdcall INV_UpdateBodyLocHover(int nBodyLoc, D2UnitStrc* pPlayer, D2InventoryStrc* pInventory);
-
-void __stdcall INV_NpcShopMouseMoveMsg(SMSGHANDLER_PARAMS* pMsg); // 0x004889D0
 
 static void INV_SelectButtonByKey(int nKey);
 
@@ -810,15 +759,9 @@ static int INV_IsOverTradeButtonLeft(int nX, int nY);
 
 static int INV_IsOverTradeButtonRight(int nX, int nY);
 
-void __stdcall INV_TradePanelMsg(SMSGHANDLER_PARAMS* pMsg); // 0x00489580
-
 static int INV_IsOverCloseButton(int nX, int nY); // 0x00489920
 
 static int INV_IsOverTransmuteButton(int nX, int nY); // 0x00489980
-
-void __stdcall INV_StashMouseMoveMsg(SMSGHANDLER_PARAMS* pMsg); // 0x00489A30
-
-void __stdcall INV_StashClickMsg(SMSGHANDLER_PARAMS* pMsg); // 0x00489AC0
 
 static int INV_IsOverButtonC(int nX, int nY); // 0x00489FB0
 
@@ -829,8 +772,6 @@ static D2UnitStrc* INV_FindSetItem(D2InventoryStrc* pInventory, int nSetItemId);
 static void __stdcall INV_DrawCursorPlacement(D2InventoryStrc* pInventory, D2InventoryGridInfoStrc* pGrid, int nRecord, unsigned char nPage, D2UnitStrc* pCursorItem); // 0x00483C50
 
 static void INV_DrawBodyLocPlacement(D2InventoryStrc* pInventory);
-
-void __stdcall INV_TradeMouseMoveMsg(SMSGHANDLER_PARAMS* pMsg); // 0x004894D0
 
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* hObject); // 0x006CC134
 
@@ -854,9 +795,6 @@ extern int gnAuxLevelEntries; // 0x00721D94
 
 
 char gbCinematicPlaying; // 0x007BC9D5
-
-extern int gnAutomapHeight; // 0x007A521C
-
 
 struct D2CharStatsTxt;
 
@@ -904,20 +842,6 @@ static void INV_DrawMercStats(D2UnitStrc* pUnit); // 0x0048A990
 
 int __stdcall sub_00485410_AppendDamage(D2UnitStrc* pItem, Unicode* pText); // 0x00485410
 
-void __stdcall INV_AppendDefense(D2UnitStrc* pUnit, D2UnitStrc* pItem, Unicode* pText); // 0x00485EE0
-
-void __fastcall SKILLDESC_BuildPropText(D2UnitStrc* pItem, Unicode* wszText, int nUnused, int bFlag, const Unicode* wszExtra); // 0x004E6410
-
-void __fastcall WARDENCLIENT_SetItemPropTexts(D2UnitStrc* pPlayer, D2UnitStrc* pItem, Unicode* pText, int nMaxLength); // 0x004E6560
-
-void __fastcall MISSILE_AddSetStatePropText(D2UnitStrc* pUnit, D2UnitStrc* pItem, Unicode* pText, int nMaxLength); // 0x004E6680
-
-
-
-
-
-
-
 #define gnGlobal_007BCB5C (gtNpcInvGrid.nGridLeft)
 
 #define gnGlobal_007BCB60 (gtNpcInvGrid.nGridRight)
@@ -925,18 +849,6 @@ void __fastcall MISSILE_AddSetStatePropText(D2UnitStrc* pUnit, D2UnitStrc* pItem
 #define gnGlobal_007BCB64 (gtNpcInvGrid.nGridTop)
 
 #define gnGlobal_007BCB68 (gtNpcInvGrid.nGridBottom)
-
-void __stdcall INV_GridClickMsg(SMSGHANDLER_PARAMS* pMsg); // 0x004917C0
-
-
-
-
-
-
-
-
-
-
 
 void __stdcall DATATBLS_GetInventoryRect(int nInventoryTxtId, int bHigherRes, D2InvRectStrc* pInvRect); // 0x0065C180
 

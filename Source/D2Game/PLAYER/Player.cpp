@@ -16,6 +16,7 @@
 #include "FogApi.h"
 #include "D2CommonApi.h"
 #include "D2CommonApi2.h"
+#include "D2GameDecls.h"
 // build: symbol _gaszLanguageNames 0x0073110C
 
 #define UNIT_PLAYER 0
@@ -62,11 +63,9 @@ int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char*
 
 
 
-D2UnitStrc* __fastcall SUNIT_GetServerUnit(D2GameStrc* ptGame, int nUnitType, int nUnitGUID); // 0x00552F60
-
-
 #include "D2GameFuncs.h"
 #include "D2ClientApi.h"
+#include "D2ClientDecls.h"
 
 
 
@@ -74,10 +73,6 @@ void __fastcall PLAYER_FreePlayerDataExtras(D2GameStrc* pGame, D2UnitStrc* pPlay
 
 
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
-
-int __fastcall GAME_GetUnitTypeOrInvalid(D2UnitStrc* pUnit); // 0x0044BE50
-
-
 
 #define STAT_LEVEL 12
 

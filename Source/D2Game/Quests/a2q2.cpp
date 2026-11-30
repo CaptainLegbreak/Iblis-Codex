@@ -8,6 +8,7 @@
 #include "D2GameTypes.h"
 #include "D2QuestData.h"
 #include "D2CommonApi.h"
+#include "D2GameDecls.h"
 
 struct D2PoolSystemStrc;
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);                                // 0x00681EF0
@@ -33,8 +34,6 @@ enum
 void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
 
 D2QuestDataStrc* __fastcall QUESTS_GetQuestData(D2GameStrc* pGame, int nId);                                // 0x00543640
-
-void __fastcall QUESTS_QuickRemovePlayerGUID(D2QuestDataStrc* pQuest, D2QuestArgStrc* pQuestArg); // 0x00545310
 
 #include "D2GameFuncs.h"
 #include "D2CommonApi2.h"
@@ -75,9 +74,6 @@ void __fastcall ACT2Q2_Callback09_PlayerDroppedWithQuestItem(D2QuestDataStrc* pQ
 #define QFLAG_COMPLETEDNOW 14
 
 #define QFLAG_COMPLETEDBEFORE 15
-
-void __fastcall QUESTS_StatusCyclerEx(D2GameStrc* game,D2UnitStrc* player,unsigned char id); // 0x00544190
-
 
 static inline D2BitBufferStrc* PLAYER_GetQuestFlags(D2GameStrc* pGame, D2UnitStrc* pPlayer)
 {

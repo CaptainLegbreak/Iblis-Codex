@@ -29,6 +29,7 @@
 #include "D2SquelchList.h"
 #include "D2Packets.h"
 #include "D2LanguageNames.h"
+#include "D2ClientDecls.h"
 // build: symbol _gaszLanguageNames 0x00712F08
 
 struct D2MsgHandlerEntryStrc;
@@ -253,9 +254,6 @@ unsigned int gnChatCaret; // 0x007BB5E8
 // build: symbol ??__EgwszChatLine_007BB638@@YAXXZ 0x006CAAF0
 Unicode gwszChatLine_007BB638[0x101]; // 0x007BB638
 
-void __fastcall SCMD_RegisterMsgHandlers(void* hWnd, D2MsgHandlerEntryStrc* pTable, unsigned int nCount); // 0x00451DB0
-
-
 extern "C" int __stdcall ImmSimulateHotKey(void* hWnd, unsigned long nHotKey); // 0x006B00E4
 
 extern D2MsgHandlerEntryStrc gaChatHandlers[]; // 0x00712F4C
@@ -308,12 +306,6 @@ static CANDIDATELIST* gpImeCandidateList; // 0x007BB5F4
 
 unsigned char gbChatInputOpen; // 0x007BB5E1
 
-void __fastcall AUTOMAP_UnregisterHandlerTable(void* hWnd, D2MsgHandlerEntryStrc* pTable, unsigned int nCount); // 0x00451E10
-
-
-
-
-
 extern int gdwGlobal_00712F04; // 0x00712F04
 
 
@@ -326,9 +318,6 @@ extern int gdwGlobal_00712F04; // 0x00712F04
 extern "C" __declspec(dllimport) int __stdcall MultiByteToWideChar(unsigned int nCodePage, unsigned long dwFlags, const char* szSource, int nSource, wchar_t* wszDest, int nDest); // 0x006CC29C
 
 extern "C" long __stdcall ImmGetCompositionStringA(HIMC__* hImc, unsigned long dwIndex, void* pBuf, unsigned long dwBufLen); // 0x006B00C0
-
-int __fastcall SOUNDINST_PlaySound(int nSoundId, D2UnitStrc* pUnit, int nDelay, int nArg3, int nArg4); // 0x004B9A00
-
 
 Unicode* __fastcall sub_005267E0(Unicode* pDst, const Unicode* pSrc);                                     // 0x005267E0
 
@@ -786,22 +775,6 @@ static void CHAT_DrawBlinkingCaret(int nY, int nColor, int nX)
 
 
 
-void __fastcall VIEW_SetGamma(void* pArg); // 0x004776C0
-
-
-
-
-
-
-
-
-
-
-
-int __fastcall SOUNDINST_PlaySound(int nSoundId, D2UnitStrc* pUnit, int nDelay, int nArg3, int nArg4); // 0x004B9A00
-
-
-
 extern "C" const char gszEmptyAssertText; // 0x006CC837
 
 
@@ -826,12 +799,6 @@ extern "C" __declspec(dllimport) void __stdcall OutputDebugStringA(const char* s
 
 
 
-void __cdecl GAME_ResetMouseState(); // 0x0044DA40
-
-
-
-
-
 static inline int ESCMENU_IsOptionEnabled(D2OptionEntryStrc* pEntry); // 0x0047D500
 
 
@@ -849,10 +816,6 @@ extern D2CelFileStrc* gpSliderDisabledCell_007BC950; // 0x007BC950
 extern D2CelFileStrc* gpSliderEnabledCell_007BC954; // 0x007BC954
 
 extern D2CelFileStrc* gpSliderKnob_007BC958; // 0x007BC958
-
-void __fastcall AUTOMAP_DrawFramedBox(int nX, int nY, int nWidth, int nHeight, int nArg5, int nArg6); // 0x0046EFD0
-
-
 
 extern "C" unsigned int __cdecl strlen(const char* szString);
 
@@ -1202,9 +1165,6 @@ extern int gnScreenWidth; // 0x0071146C
 
 
 
-void __fastcall TEXT_PrintChatLine(const Unicode* pText, char nColor); // 0x0049E3A0
-
-
 static void CHAT_CopyCharacterPart(const char* szSource, char* szDest)
 {
     if (*szSource != 0x2A)
@@ -1394,9 +1354,6 @@ int __stdcall CHAT_ParseChatCommand(char** ppText, char* pCode, char* szArgument
 
 
 
-void __fastcall TEXT_PrintChatLine(const Unicode* pText, char nColor);                              // 0x0049E3A0
-
-
 D2SplittedTextStrc* __fastcall D2WINFONT_SplitText(Unicode* pText, unsigned int* pLineCount, int nWidth);    // 0x00502970
 
 
@@ -1455,8 +1412,6 @@ static void CHAT_PushChatHistory(const Unicode* pText)
 extern "C" char* __cdecl strncpy(char* szDest, const char* szSource, unsigned int nCount); // 0x00687330
 
 
-
-D2CelFileStrc* __cdecl UI_GetPentspinCel(); // 0x00453AA0
 
 struct D2StoredUnitRecordStrc;
 
@@ -1520,22 +1475,6 @@ static int CHAT_HandleHelpCommand(char* szInput, const char* szCommand)
 
 
 Unicode* __fastcall sub_005267E0(Unicode* pDst, const Unicode* pSrc); // 0x005267E0
-
-const Unicode* __fastcall CMDTBL_GetKeyText(int nKey, int nArg2); // 0x00469DE0
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 #define D2_MIN(a, b) ((a) < (b) ? (a) : (b))
 

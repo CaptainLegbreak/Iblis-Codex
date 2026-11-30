@@ -22,11 +22,7 @@ extern D2MissileUnitFindTableStrc gtMissileCollisionModes[];                    
 
 #include "D2GameFuncs.h"
 #include "D2CommonApi2.h"
-
-
-D2UnitStrc* __fastcall SUNIT_AllocUnitData(int nUnitType, int nClassId, int nX, int nY, D2GameStrc* pGame, D2ActiveRoomStrc* pRoom, char nAllocFlags, int nMode, unsigned int nOverrideUnitGUID); // 0x00555230
-
-
+#include "D2GameDecls.h"
 
 
 void __stdcall PATH_SetVelocity(D2DynamicPathStrc* pDynamicPath, int nVelocity, const char* szFile, int nLine); // 0x00648690
@@ -49,9 +45,6 @@ union D2SeedStrc;
 #pragma pack(pop)
 
 
-
-
-void __fastcall D2GAME_PACKETS_SendPacket0x73(D2ClientStrc*, D2GSPacketSrv73*); // 0x0053DA10
 
 
 static void __stdcall MISSILES_RollMissilePierce(D2UnitStrc* pMissile, D2UnitStrc* pOwner); // 0x0059F940

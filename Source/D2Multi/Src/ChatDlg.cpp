@@ -1790,7 +1790,7 @@ void __cdecl CHATDLG_CreateCharControls()
 
     Unicode wszLine[100];
     Unicode wszLevel[10];
-    sprintf(szText, gszLevelFormat, gpCharInfo->nLevel ? gpCharInfo->nLevel : 1);
+    sprintf(szText, " %d ", gpCharInfo->nLevel ? gpCharInfo->nLevel : 1);
     Unicode::win2Unicode(wszLevel, szText, 9);
     Unicode::strcpy(wszLine, D2LANG_GetStringFromTblIndex(0xFD9));
     Unicode::strcat(wszLine, wszLevel);

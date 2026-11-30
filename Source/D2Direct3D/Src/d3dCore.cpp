@@ -833,8 +833,8 @@ D2RendererInfoStrc gaDisplays[2]; // 0x009706C0
 D2RendererSelectionStrc gaRendererSelections[5]; // 0x0096F4E0
 int gnPrimaryRenderer; // 0x0096F3A4
 int gnSecondaryRenderer; // 0x0096F3A0
-extern const D2GuidStrc gIIDDirectDraw4; // 0x006FF8D8
-extern const D2GuidStrc gIIDDirect3D3; // 0x006FF558
+extern const D2GuidStrc gtIidDirectDraw4; // 0x006FF8D8
+extern const D2GuidStrc gtIidDirect3D3; // 0x006FF558
 extern const D2GuidStrc gIIDHardwareDevice; // 0x006FF518
 extern const unsigned int gdwInvBitMasks[]; // 0x006CE2E8
 extern const char gszEnumD3DCleanupFailed[]; // 0x006FB8A4
@@ -1737,7 +1737,7 @@ int __stdcall D3DCORE_EnumerateD3DDevices(D2GuidStrc* guid,char* description,cha
   else { display->flags&=gdwInvBitMasks[0]; display->guid=*guid; }
   HRESULT hr=sub_006B1350_DirectDrawCreate((D2GuidStrc*)guid,(D2ComObjectStrc**)&dd,0);
   if(hr) { D3DCORE_LogDDrawError(gszEnumDirectDrawCreateFailed,hr); goto Cleanup; }
-  hr=dd->vtbl->QueryInterface(dd,&gIIDDirectDraw4,(void**)&gpIDirectDraw4_00970E60);
+  hr=dd->vtbl->QueryInterface(dd,&gtIidDirectDraw4,(void**)&gpIDirectDraw4_00970E60);
   if(hr) { D3DCORE_LogDDrawError(gszEnumGetDirectDraw4Failed,hr); goto Cleanup; }
   dd->vtbl->Release(dd); dd=0;
 
@@ -1750,7 +1750,7 @@ int __stdcall D3DCORE_EnumerateD3DDevices(D2GuidStrc* guid,char* description,cha
    display->vendor=identifier.vendor; display->device=identifier.device;
    LOGMANAGER_WriteLogLine(gszVendorDeviceIdFormat,display->vendor,display->device);
   }
-  hr=gpIDirectDraw4_00970E60->vtbl->QueryInterface(gpIDirectDraw4_00970E60,&gIIDDirect3D3,(void**)&gpIDirect3D3_00970E64);
+  hr=gpIDirectDraw4_00970E60->vtbl->QueryInterface(gpIDirectDraw4_00970E60,&gtIidDirect3D3,(void**)&gpIDirect3D3_00970E64);
   if(hr) { D3DCORE_LogDDrawError(gszGetD3DInterfaceFailed,hr); goto Cleanup; }
   hr=gpIDirectDraw4_00970E60->vtbl->SetCooperativeLevel(gpIDirectDraw4_00970E60,ghEnumWindow,0x11);
   if(hr) { D3DCORE_LogDDrawError(gszSetCooperativeLevelFailed,hr); goto Cleanup; }
@@ -2891,11 +2891,9 @@ __declspec(selectany) const char* const ATL::CRegParser::rgszNeverDelete[12] = {
 
 __declspec(selectany) const int ATL::CRegParser::cbNeverDelete = 12; // 0x006FAFF4
 
-extern "C" const char gData_006FB130[28] = "Failed to lock dest surface"; // 0x006FB130
-#pragma comment(linker, "/alternatename:_gszFailedToLockDest=_gData_006FB130")
+extern "C" const char gszFailedToLockDest[28] = "Failed to lock dest surface"; // 0x006FB130
 
-extern "C" const char gData_006FB14C[32] = "Failed to lock source surface"; // 0x006FB14C
-#pragma comment(linker, "/alternatename:_gszFailedToLockSource=_gData_006FB14C")
+extern "C" const char gszFailedToLockSource[32] = "Failed to lock source surface"; // 0x006FB14C
 
 extern "C" const unsigned char gData_006FB77B[1] = { 0 }; // 0x006FB77B
 
@@ -3013,10 +3011,9 @@ extern const char gAttachedError[28] = "GetAttachedSurface failed!"; // 0x006FC0
 
 extern const char gSurfaceError[24] = "CreateSurface failed!"; // 0x006FC108
 
-extern "C" const unsigned char gData_006FF478[16] = { // 0x006FF478
+extern const unsigned char gabIidTexture[16] = { // 0x006FF478
     0x02, 0x15, 0x28, 0x93, 0xF8, 0x8C, 0xD0, 0x11, 0x89, 0xAB, 0x00, 0xA0, 0xC9, 0x05, 0x41, 0x29
 };
-#pragma comment(linker, "/alternatename:?gabIidTexture@@3QBEB=_gData_006FF478")
 
 extern "C" const unsigned char gData_006FF488[144] = { // 0x006FF488
     0xE0, 0xD9, 0xDC, 0x2C, 0xA0, 0x25, 0xCF, 0x11, 0xA3, 0x1A, 0x00, 0xAA, 0x00, 0xB9, 0x33, 0x56,
@@ -3038,8 +3035,7 @@ extern "C" const unsigned char gData_006FF528[48] = { // 0x006FF528
     0x77, 0x9E, 0x04, 0xF5, 0x61, 0x48, 0xD2, 0x11, 0xA4, 0x07, 0x00, 0xA0, 0xC9, 0x06, 0x29, 0xA8
 };
 
-extern "C" const D2GuidStrc gData_006FF558 = { 0xBB223240, 0xE72B, 0x11D0, { 0xA9, 0xB4, 0x00, 0xAA, 0x00, 0xC0, 0x99, 0x3E } }; // 0x006FF558
-#pragma comment(linker, "/alternatename:?gtIidDirect3D3@@3UD2GuidStrc@@B=_gData_006FF558")
+extern const D2GuidStrc gtIidDirect3D3 = { 0xBB223240, 0xE72B, 0x11D0, { 0xA9, 0xB4, 0x00, 0xAA, 0x00, 0xC0, 0x99, 0x3E } }; // 0x006FF558
 
 extern "C" const unsigned char gData_006FF568[608] = { // 0x006FF568
     0xC1, 0x1E, 0xAE, 0x6A, 0x2A, 0x66, 0xD0, 0x11, 0x88, 0x9D, 0x00, 0xAA, 0x00, 0xBB, 0xB7, 0x6A,
@@ -3082,8 +3078,7 @@ extern "C" const unsigned char gData_006FF568[608] = { // 0x006FF568
     0xC0, 0x0C, 0xD6, 0xEF, 0xE7, 0x49, 0xD0, 0x11, 0x88, 0x9D, 0x00, 0xAA, 0x00, 0xBB, 0xB7, 0x6A
 };
 
-extern "C" const D2GuidStrc gData_006FF7C8 = { 0x69C11C3E, 0xB46B, 0x11D1, { 0xAD, 0x7A, 0x00, 0xC0, 0x4F, 0xC2, 0x9B, 0x4E } }; // 0x006FF7C8
-#pragma comment(linker, "/alternatename:?gGammaGuid@@3UD2GuidStrc@@B=_gData_006FF7C8")
+extern const D2GuidStrc gGammaGuid = { 0x69C11C3E, 0xB46B, 0x11D1, { 0xAD, 0x7A, 0x00, 0xC0, 0x4F, 0xC2, 0x9B, 0x4E } }; // 0x006FF7C8
 
 extern "C" const unsigned char gData_006FF7D8[256] = { // 0x006FF7D8
     0xE0, 0x0E, 0x9F, 0x4B, 0x7E, 0x0D, 0xD0, 0x11, 0x9B, 0x06, 0x00, 0xA0, 0xC9, 0x03, 0xA3, 0xB8,
@@ -3104,8 +3099,7 @@ extern "C" const unsigned char gData_006FF7D8[256] = { // 0x006FF7D8
     0xC0, 0x5E, 0xE6, 0x15, 0x9C, 0x3B, 0xD2, 0x11, 0xB9, 0x2F, 0x00, 0x60, 0x97, 0x97, 0xEA, 0x5B
 };
 
-extern "C" const D2GuidStrc gData_006FF8D8 = { 0x9C59509A, 0x39BD, 0x11D1, { 0x8C, 0x4A, 0x00, 0xC0, 0x4F, 0xD9, 0x30, 0xC5 } }; // 0x006FF8D8
-#pragma comment(linker, "/alternatename:?gtIidDirectDraw4@@3UD2GuidStrc@@B=_gData_006FF8D8")
+extern const D2GuidStrc gtIidDirectDraw4 = { 0x9C59509A, 0x39BD, 0x11D1, { 0x8C, 0x4A, 0x00, 0xC0, 0x4F, 0xD9, 0x30, 0xC5 } }; // 0x006FF8D8
 
 extern "C" const unsigned char gData_006FF8E8[88] = { // 0x006FF8E8
     0xE0, 0xF3, 0xA6, 0xB3, 0x43, 0x2B, 0xCF, 0x11, 0xA2, 0xDE, 0x00, 0xAA, 0x00, 0xB9, 0x33, 0x56,

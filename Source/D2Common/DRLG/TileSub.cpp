@@ -88,8 +88,6 @@ extern const D2UnkDrlgRoomTileStrc2 gaDrlgRoomTilePresetUnits[];                
 
 extern const D2CoordStrc gaWarpTileOffsets[4];                                                     // 0x006EF554
 
-unsigned int __fastcall SEED_RollLimitedRandomNumber(D2SeedStrc* pSeed, int nMax); // 0x0045C390
-
 extern D2DataTablesStrc* sgptDataTables; // 0x00744304
 
 int __fastcall DRLGROOM_AreXYInsideCoordinates(D2DrlgCoordStrc* pDrlgCoord, int nX, int nY); // 0x0066B980

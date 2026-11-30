@@ -37,7 +37,7 @@ void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char
 
 void __stdcall TASK_BalanceQueues(D2TaskStrc* pTask); // 0x00564460
 
-void __fastcall FOG_FreeServerMemory(D2PoolSystemStrc* pMemPool, void* pMemory, const char* szFile, int nLine, int n0); // 0x0040B480
+int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pMemory, const char* szFile, int nLine, int n0); // 0x0040B480
 
 D2TaskStrc* gtTaskSlots[32]; // 0x0088C708
 
@@ -501,7 +501,7 @@ void __stdcall TASK_FreeAllQueueSlots()
         if (D2TaskStrc* pTask = gtTaskSlots[i])
         {
             TASK_LinkList_RemoveLink(&pTask->pTaskQueueLink);
-            FOG_FreeServerMemory(0, gtTaskSlots[i], ".\\GAME\\Task.cpp", 0x330, 0);
+            FOG_FreePool(0, gtTaskSlots[i], ".\\GAME\\Task.cpp", 0x330, 0);
             gtTaskSlots[i] = 0;
         }
 

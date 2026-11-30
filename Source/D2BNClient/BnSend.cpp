@@ -39,6 +39,7 @@
 #include "BnclientApi.h"
 #include "D2DDrawApi.h"
 #include "D2GameApi.h"
+#include "D2ClientDecls.h"
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
@@ -330,7 +331,7 @@ unsigned long __cdecl BattleConnectFastest(void* pParameter); // 0x0051D0A0
 int __fastcall BNSEND_SendAccountChange(const char* szAccountName, const char* szOldPassword, const char* szNewPassword); // 0x005221F0
 
 
-extern "C" const char gszNewsItemTypeName_0072FF8C[]; // 0x0072FF8C
+extern "C" const char gszTypeNewsTableItem_0072FF8C[]; // 0x0072FF8C
 
 extern int (__fastcall* gpfnNewsMessage)(unsigned int nStamp, const char* szText); // 0x00881C28
 
@@ -574,8 +575,6 @@ int __cdecl sub_00521DC0_SendAuthCheck();
 unsigned short __fastcall CUNIT_GetHotkeyBinding(int nA, int nB); // 0x00469AA0
 
 // build: symbol ?CUNIT_DisableGoldButton@* 0x004898A0
-void __fastcall CUNIT_DisableGoldButton(int nMode); // 0x004898A0
-
 // 0x0051A490
 int __cdecl BNSEND_SendClientId()
 {
@@ -2003,7 +2002,7 @@ int __fastcall BNSEND_LoadBNetNews(int (__fastcall* pfnMessage)(unsigned int nSt
     gpfnNewsMessage = pfnMessage;
     gpfnNewsRefresh = pfnRefresh;
     if (gtNewsItems.m_data)
-        SMemFree(gtNewsItems.m_data, gszNewsItemTypeName_0072FF8C, -2, 0);
+        SMemFree(gtNewsItems.m_data, gszTypeNewsTableItem_0072FF8C, -2, 0);
     gtNewsItems.m_alloc = 0;
     gtNewsItems.m_count = 0;
     gtNewsItems.m_data = 0;

@@ -66,11 +66,6 @@ extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 
 #include "D2ClientApi.h"
 
 
-int __fastcall CLIENTS_GetUnitX(D2UnitStrc* pUnit); // 0x0045ADF0
-
-int __fastcall CLIENTS_GetUnitY(D2UnitStrc* pUnit); // 0x0045AE20
-
-
 D2UnitStrc* __fastcall SUNIT_GetServerUnit(D2GameStrc* ptGame, int nUnitType, int nUnitGUID); // 0x00552F60
 
 
@@ -2207,7 +2202,6 @@ int __fastcall SKILLS_RollMonFrenzyDamage(D2GameStrc*, D2UnitStrc*, D2UnitStrc*,
 
 enum { UNIT_FLAG = 0x40 };
 
-extern unsigned bitMasks[]; // 0x006CE268
 
 typedef char D2SkillsTxtSizeCheck[sizeof(D2SkillsTxt) == 0x23C ? 1 : -1];
 

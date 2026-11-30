@@ -57,6 +57,7 @@ struct Unicode;
 
 #include "D2SCmdArgs.h"
 #include "StormApi2.h"
+#include "D2ClientDecls.h"
 
 union D2CdKeyWordStrc
 {
@@ -1510,7 +1511,7 @@ void __fastcall sub_00526F20_ToUnicode(Unicode* pDst, const char* szSrc, int nMa
 
 extern D2McpInfoStrc gtMcpInfo; // 0x0079910C
 
-extern int gdwGlobal_00799108; // 0x00799108
+extern char gabMcpReply[4]; // 0x00799108
 
 int __stdcall WINMAIN_ShowCommandLineHelp(const D2SCmdParamsStrc* pParams, int nUnused); // 0x0044B4E0
 
@@ -1649,9 +1650,9 @@ typedef void (__fastcall* PacketCallback)(int,int,int,unsigned char,const unsign
 
 typedef void (__cdecl* CompletionCallback)();
 
-extern PacketCallback gpfnChunkCallback; // 0x00799300
+extern PacketCallback gSlotFirst; // 0x00799300
 
-extern CompletionCallback gpfnChunkComplete; // 0x00799304
+extern CompletionCallback gSlotSecond; // 0x00799304
 
 
 
@@ -1789,25 +1790,11 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetModuleFileNameA(void
 
 typedef long (__stdcall* WNDPROC)(void* hWnd, unsigned int uMsg, unsigned int wParam, long lParam);
 
-int __cdecl GAME_LoadLngModule(); // 0x00451330
-
 int __stdcall D2Win_10014_SetWndProc(WNDPROC wndProc); // 0x004F8FC0
-
-int __stdcall SCMD_WindowProc(void* hWnd, unsigned int uMessage, unsigned int wParam, int lParam); // 0x00451B30
 
 void* __stdcall D2Win_GetArchive(int nArg); // 0x004FAC80
 
 void __stdcall DataTablesInitAll(void* pArg, int bArg); // 0x00619300
-
-
-void __cdecl GAME_FreeLngModule(); // 0x00451290
-
-
-extern void* ghLaunchInstance; // 0x007A043C
-
-extern char gszModulePath[260]; // 0x007A0320
-
-extern int gnLaunchResult; // 0x007A0440
 
 
 // 0x0044B4E0

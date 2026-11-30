@@ -22,7 +22,7 @@ struct D2ArenaUnitStrc;
 
 struct D2PlayerDataStrc;
 
-void __fastcall FOG_FreeServerMemory(D2PoolSystemStrc* pMemPool, void* pMemory, const char* szFile, int nLine, int n0); // 0x0040B480
+int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pMemory, const char* szFile, int nLine, int n0); // 0x0040B480
 
 extern "C" const char gszEmptyAssertText; // 0x006CC837
 
@@ -66,7 +66,7 @@ void __fastcall ARENA_FreeArena(D2GameStrc* pGame)
 {
     if (pGame->pArenaCtrl)
     {
-        FOG_FreeServerMemory(pGame->pMemoryPool, pGame->pArenaCtrl, ".\\GAME\\Arena.cpp", 0x40, 0);
+        FOG_FreePool(pGame->pMemoryPool, pGame->pArenaCtrl, ".\\GAME\\Arena.cpp", 0x40, 0);
         pGame->pArenaCtrl = 0;
     }
 }

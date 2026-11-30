@@ -6,6 +6,7 @@
 #include "D2GameTypes.h"
 #include "D2CommonApi.h"
 #include "D2CommonApi2.h"
+#include "D2ClientDecls.h"
 struct D2UnitStrc;
 
 struct D2SkillsTxt;
@@ -17,9 +18,6 @@ struct D2MissileStrc;
 
 
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
-D2UnitStrc* __fastcall SKILLS_ScanFindUnit(D2UnitStrc* pUnit, int nX, int nY, int nRange, int nArg5, int nUnitId, int nArg7); // 0x004C5EB0
-
-
 // 0x004F4140
 int __fastcall SKILLS_CanThrowCheck(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
 {

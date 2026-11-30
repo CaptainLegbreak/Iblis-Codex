@@ -370,7 +370,7 @@ void __fastcall COLLISION_FreeRoomCollisionGrid(D2PoolSystemStrc* pMemPool, D2Ac
         D2RoomCollisionGridStrc* pCollisionGrid = DUNGEON_GetCollisionGridFromRoom(pRoom);
         if (pCollisionGrid)
         {
-            FOG_FreeServerMemory(pMemPool, pCollisionGrid, gszCollisnSourceFile, 449, 0);
+            FOG_FreePool(pMemPool, pCollisionGrid, gszCollisnSourceFile, 449, 0);
             DUNGEON_SetCollisionGridInRoom(pRoom, 0);
         }
     }

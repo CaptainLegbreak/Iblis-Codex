@@ -136,6 +136,7 @@ static int __stdcall OBJECTS_CanPlaceObject(D2DrlgCoordsStrc* pDrlgCoords, D2Coo
 
 #include "D2ObjGroupTxt.h"
 #include "D2LaunchApi.h"
+#include "D2ClientDecls.h"
 
 typedef int (__fastcall* OBJTHEMEFN)(D2GameStrc* pGame, D2ActiveRoomStrc* pRoom, D2DrlgCoordsStrc* pDrlgCoords);
 
@@ -296,9 +297,9 @@ extern int gnBasketClusterIdCount; // 0x00731D98
 struct D2ItemDropStrc;
 
 
-extern int gaDirectionX_00731B7C[]; // 0x00731B7C
+extern int gnObjectSpawnOffsetsX[]; // 0x00731B7C
 
-extern int gaDirectionY_00731B9C[]; // 0x00731B9C
+extern int gnObjectSpawnOffsetsY[]; // 0x00731B9C
 
 #define D2_MAX(a,b) ((a)>(b)?(a):(b))
 
@@ -360,8 +361,6 @@ int __fastcall MISSILE_GetMaximum(int nA, int nB, int nUnused1, int nUnused2); /
 int __stdcall sub_00648390_AlwaysZero(int nUnused1, int nUnused2); // 0x00648390
 
 // build: symbol ?SKILLS_ScaleUpDirection@* 0x004C5390
-void __fastcall SKILLS_ScaleUpDirection(int* pX, int* pY); // 0x004C5390
-
 inline D2MonStatsTxt* MONSTERMODE_GetMonStatsTxtRecord(int nMonsterId)
 {
     if (nMonsterId >= 0 && nMonsterId < sgptDataTables->nMonStatsTxtRecordCount)
@@ -1489,8 +1488,8 @@ void __fastcall OBJECTS_InitFunction46_TrappedSoulPlaceHolder(D2ObjInitFnStrc* o
                 while(!placed) {
                     if(tries>=maximum) break;
                     int direction=OBJECTS_RollLimited_Inline(&control->pSeed,8);
-                    xy.nX+=2*(OBJECTS_RollLimited_Inline(&control->pSeed,distance)+distance)*gaDirectionX_00731B7C[direction];
-                    xy.nY+=2*(OBJECTS_RollLimited_Inline(&control->pSeed,distance)+distance)*gaDirectionY_00731B9C[direction];
+                    xy.nX+=2*(OBJECTS_RollLimited_Inline(&control->pSeed,distance)+distance)*gnObjectSpawnOffsetsX[direction];
+                    xy.nY+=2*(OBJECTS_RollLimited_Inline(&control->pSeed,distance)+distance)*gnObjectSpawnOffsetsY[direction];
                     coord.nX=xy.nX;coord.nY=xy.nY;
                     placed=OBJECTS_CanPlaceObjectWithClearance(op->pRoom,3,&room,&coord,3);
                     ++tries;
@@ -1879,8 +1878,6 @@ D2UnitStrc* __fastcall OBJECTS_PopulateFn5_Crate(D2GameStrc* pGame, D2ActiveRoom
     }
     return pObject;
 }
-
-int __stdcall sub_004C6020_AlwaysOne(int nArg); // 0x004C6020
 
 // 0x00552140
 int __fastcall OBJECTS_SpawnRandomItemGrid(D2GameStrc* pGame, D2ActiveRoomStrc* pRoom, D2DrlgCoordsStrc* pDrlgCoords)

@@ -118,10 +118,10 @@ struct D2KeyedNodeStrc
 };
 
 #include "D2ClientGridLight.h"
+#include "D2ClientDecls.h"
 
 extern "C" double __cdecl sqrt(double x); // 0x006879C0
 
-int __fastcall sub_004648F0_GetPathValue(D2UnitStrc* pUnit); // 0x004648F0
 
 
 
@@ -179,10 +179,6 @@ unsigned int gaObjModeTokens[8];                                                
 unsigned int gaMonModeTokens[16];                                                             // 0x007C8980
 
 unsigned int gaClassTokens[3];                                                              // 0x007C89C0
-
-D2InventoryStrc* __fastcall GFX_GetCompInventory(D2UnitStrc* pUnit, int* pOut);                    // 0x0046DB30
-
-
 
 D2CompEntryStrc* __fastcall sub_0046E570_GetGfxEntry(D2UnitStrc* pUnit, int nMode);                         // 0x0046E570
 
@@ -376,8 +372,6 @@ int __stdcall GFXUTIL_GetMotionAY(D2UnitStrc* pUnit)
     return 0;
 }
 
-
-extern "C" int __stdcall PARTICLE_GetGfxOffsetX(D2UnitStrc* pUnit);                                     // 0x004DA0B0
 
 // 0x004DA340
 void __fastcall GFXUTIL_ClearMotionFlagTwo(D2UnitStrc* pMissile)
@@ -1273,14 +1267,14 @@ int __fastcall GFXUTIL_CltDoSetParamFromCalc(D2UnitStrc* pUnit, int nSkillId, in
         return 0;
     }
 
-    const int nValue = sub_004648F0_GetPathValue(pUnit);
+    D2UnitStrc* pTarget = CUNIT_GetPathTargetUnit(pUnit);
     D2SkillStrc* pSkill = UNITS_GetUsedSkill(pUnit);
     if (!pSkill)
     {
         return 0;
     }
 
-    if (!nValue)
+    if (!pTarget)
     {
         SKILLS_SetParam1(pSkill, 0);
     }

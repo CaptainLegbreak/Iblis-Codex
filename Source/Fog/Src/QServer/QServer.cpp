@@ -145,7 +145,7 @@ extern const char gszQServerCppFile[]; // 0x006FC460
 // already in EDI, where the static definition below takes it.
 void __stdcall QSERVER_BanClient(D2QueueServerStrc* table, int client, const char* file, int line); // 0x006C0770
 
-unsigned int gnLastHackListLog_00989C34; // 0x00989C34
+unsigned long gdwLastHackListLog; // 0x00989C34
 
 
 static void QSERVER_FreeRecords(D2QueueServerStrc* pServer); // 0x006BF0F0
@@ -412,10 +412,10 @@ void D2QueueServerStrc::ExpireEntries()
         {
             unsigned int count = nRecordCount;
             unsigned int logTick = GetTickCount();
-            if (logTick - gnLastHackListLog_00989C34 > 2000)
+            if (logTick - gdwLastHackListLog > 2000)
             {
                 LOGMANAGER_LogWritePrefixedLine("HACK", "[HACKLIST]  Hacklist size is %d", count);
-                gnLastHackListLog_00989C34 = logTick;
+                gdwLastHackListLog = logTick;
             }
         }
     }

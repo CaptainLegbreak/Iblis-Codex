@@ -5,13 +5,7 @@ struct D2InvRectStrc;
 struct D2InventoryGridInfoStrc;
 struct D2InvCompGridStrc;
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
-int __cdecl GAME_IsExitPending(); // 0x0044DA30
-void __cdecl GAME_ResetMouseButtons(); // 0x0044DA70
-int __cdecl GAME_IsExpansion(); // 0x0044DCC0
-int __fastcall GAME_GetUIVarState(unsigned int nUIVar); // 0x004538D0
-void __cdecl UI_CancelCursorItemUse(); // 0x00453EC0
-void __fastcall UI_OpenGoldPanel(int nMode); // 0x00454150
-
+#include "D2ClientDecls.h"
 // Pinned above the includes (docs/declaration-order.md): with 16 names declared ahead of this one (0 to 33 work), the
 // function at 0x0048BC10 flips at 3 of the 63 possible header shifts instead of 36. It cannot be made immune: it also
 // depends on the count ahead of its own string literals. Add or remove nothing above it.
@@ -37,6 +31,7 @@ extern unsigned short gwszRecipeScrollText[]; // 0x007BCEA8
 #include "D2GfxApi.h"
 #include "D2WinApi.h"
 #include "D2CommonApi2.h"
+#include "D2ClientApi.h"
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
@@ -63,76 +58,13 @@ int __stdcall SMsgBreakHandlerChain(SMSGHANDLER_PARAMS* pMsg); // 0x00420290
 
 int __fastcall UI_SetUIVar(unsigned int nUIVar, unsigned int nState, int nArg); // 0x00455F20
 
-int __fastcall CLIENTS_GetUnitX(D2UnitStrc* pUnit); // 0x0045ADF0
-
-int __fastcall CLIENTS_GetUnitY(D2UnitStrc* pUnit); // 0x0045AE20
-
-int __cdecl UI_GetPanelSlideMode(); // 0x0045AE90
-
 D2UnitStrc* __fastcall CUNIT_FindClientUnit(unsigned int nUnitId, int nUnitType); // 0x00463990
 
-D2UnitStrc* __cdecl CUNIT_GetPlayerUnit(); // 0x00463DD0
-
-int __cdecl CUNIT_IsPlayerDeadOrMissing(); // 0x00463DF0
-
-void __fastcall CURSOR_ResetCursorState(int nArg, int nArg2); // 0x00468040
-
-void __fastcall CURSOR_SetCursorItemState(D2UnitStrc* pItem); // 0x00468070
-
-D2UnitStrc* __cdecl CURSOR_GetCursorItem(); // 0x004680A0
-
-int __cdecl sub_00468730(); // 0x00468730
-
-int __cdecl sub_00468740(); // 0x00468740
-
-int __cdecl CURSOR_GetCursorState(); // 0x00468830
-
-void __fastcall MSG_SendShorts(char nHeader, short nArg1, short nArg2, short nArg3); // 0x00478600
-
-void __fastcall MSG_SendDword(char nHeader, int nArg); // 0x00478680
-
-void __fastcall MSG_SendDwords3(unsigned char nHeader, unsigned int d1, unsigned int d5, unsigned int d9); // 0x004786D0
-
-void __cdecl INV_LoadUiRecords(); // 0x004835B0
-
-int __cdecl HIREABLES_AreBeltRowsShown(); // 0x004979E0
-
-int __fastcall AUTOMAP_IsCursorOverMiniPanelButton(SMSGHANDLER_PARAMS* pMsg); // 0x00498DC0
-
-void __fastcall TEXT_OpenTextData(D2UnitStrc* pUnit, D2ItemsTxt* pTextData); // 0x0049FF90
-
-int __fastcall NPCMENU_GetInteractNpcId(int* pUnitId); // 0x004B3230
-
-void __cdecl MONSTER_BeginTradeWait(); // 0x004B8CB0
-
 void __fastcall sub_004B9070(int nArg); // 0x004B9070
-
-extern "C" void __cdecl MONSTER_SendState(); // 0x004B90B0
-
-int __fastcall SOUNDINST_PlaySound(int nSoundId, D2UnitStrc* pUnit, int nDelay, int nArg3, int nArg4); // 0x004B9A00
-
-int __fastcall ITEM_GetItemUseSound(D2UnitStrc* pItem); // 0x004C1E20
-
-void __fastcall ITEM_SetUninterruptableState(D2UnitStrc* pItem); // 0x004C21F0
-
-int __fastcall ITEM_IsItemActionBlocked(D2UnitStrc* pItem); // 0x004C2240
-
-void __fastcall GFXUTIL_GetUnitCelSize(D2UnitStrc* pUnit, int nArg40, int nArg0, unsigned int* pWidth, unsigned int* pHeight); // 0x004DBEA0
 
 void __fastcall D2Win_10129_DrawFramedText(const Unicode* wszText, int nX, int nY, int nTextColor, int nAlign); // 0x00502280
 
 int __stdcall UNITS_GetInventoryRecordId(D2UnitStrc* hUnit, unsigned char nInvPage, int bLoD); // 0x00621050
-
-void __stdcall INV_DrawItemSockets(D2UnitStrc* pItem, D2InventoryGridInfoStrc* pGrid, int nX, int nY); // 0x00483E40
-
-int __fastcall GFX_DrawItemCel(D2UnitStrc* pItem, int nX, int nY); // 0x0046EE80
-
-void __fastcall AUTOMAP_DrawFramedBox(int nX, int nY, int nWidth, int nHeight, int nArg5, int nArg6); // 0x0046EFD0
-
-D2BitBufferStrc* __cdecl MONSTER_GetQuestFlags(); // 0x004B32D0
-
-void __fastcall SKILLDESC_BuildSocketFillerText(D2UnitStrc* pItem, Unicode* pText, int nMaxLength); // 0x004E6850
-
 
 Unicode* __fastcall sub_00526700(Unicode* pDest, const Unicode* pSource); // 0x00526700
 
@@ -165,21 +97,11 @@ extern int gnHoverCellY; // 0x00721E50
 
 extern int gnButtonCount; // 0x00722160
 
-extern int gnAutomapHeight; // 0x007A521C
-
-extern int gnAutomapWidth; // 0x007A5220
-
 extern D2DataTablesStrc* sgptDataTables; // 0x00744304
-
-extern int gnPanelOffsetX; // 0x007A2858
-
-extern int gnPanelOffsetY; // 0x007A285C
 
 extern D2NpcButtonStrc gaNpcButtons[4]; // 0x007BC9E0
 
 extern D2InventoryGridInfoStrc gtTradePage2Grid; // 0x007BCA30
-
-extern unsigned char gabInvHighlightColors[5]; // 0x007BCAD8
 
 extern D2InventoryGridInfoStrc gtBigBankGrid; // 0x007BCA78
 
@@ -199,33 +121,15 @@ void __stdcall sub_Z12_EmitUse(int nValue);
 
 void __stdcall INV_UpdateGridHover(D2UnitStrc* pPlayer, D2InventoryStrc* pInventory, D2UnitStrc* pCursorItem, unsigned int nX, unsigned int nY, int nPage, D2InventoryGridInfoStrc* pGrid); // 0x00487000
 
-int __fastcall INV_IsInNpcPanelRect(int nX, int nY); // 0x00486E10
-
-void __cdecl INV_CloseCubePanel(); // 0x0048A050
-
-extern int gnInvMouseX; // 0x007BCA4C
-
 extern D2InventoryGridInfoStrc gtNpcInvGrid; // 0x007BCB58
 
 extern D2InvRectStrc gtNpcInvRect; // 0x007BCBB0
 
-extern int gnInvMouseY; // 0x007BCBD8
-
-extern int gbHoverInGrid; // 0x007BCBE4
-
 static int gbHoverInBodyLoc; // 0x007BCBE8
-
-extern int gnInvPanelMode; // 0x007BCBF0
-
-extern D2UnitStrc* gpHoverItem; // 0x007BCBF4
 
 static D2UnitStrc* gpLastHoverItem; // 0x007BCBF8
 
-extern unsigned char gnSelectedTab; // 0x007BCC04
-
 static int gnHoverBodyLoc; // 0x007BCC20
-
-extern int gnSelectedShopButton; // 0x007BCC40
 
 static int gnSelectedShopButtonKey; // 0x007BCC44
 
@@ -239,8 +143,6 @@ static int gbTradeAcceptButtonDown; // 0x007BCE20
 
 static int gbTradeCancelButtonDown; // 0x007BCE24
 
-extern int gbGoldButtonDisabled; // 0x007BCE2C
-
 static int gbInvGoldButtonDown; // 0x007BCE30
 
 static int gbStashGoldButtonDown; // 0x007BCE34
@@ -249,8 +151,6 @@ static int gbStashButtonDown; // 0x007BCE38
 
 static int gbStashButtonClicked; // 0x007BCE3C
 
-extern int gbPanelButtonDown; // 0x007BCE90
-
 static int gnGlobal_007BCE94; // 0x007BCE94
 
 static int gbPanelButtonClicked; // 0x007BCE9C
@@ -258,10 +158,6 @@ static int gbPanelButtonClicked; // 0x007BCE9C
 void __stdcall INV_DrawGridCells(D2InventoryGridInfoStrc* pGrid, int nX, int nColor, unsigned char nWidth, unsigned char nHeight, int nY); // 0x004839D0
 
 void INV_DrawSlotFrame(D2InvCompGridStrc* pCompGrid, int nColor); // 0x00483A70
-
-Unicode* __fastcall INV_PrefixColorCode(Unicode* pText, int nDigit);   // 0x004521C0
-
-int __fastcall DATATBLS_ApplyRatio(int nValue, int nMultiplier, int nDivisor);   // 0x00483360
 
 extern "C" unsigned short* __fastcall sub_005267E0(unsigned short* pDst, const unsigned short* pSrc);   // 0x005267E0
 
@@ -283,17 +179,7 @@ extern "C" const char gszCmnItemsH[];                                           
 
 extern "C" const char gszInvCpp[];                                                                  // 0x006D9BC0
 
-int __fastcall ROSTERPETS_FindPetIdByOwner(D2UnitStrc* pUnit, int nType, int bAny);                       // 0x00478F20
-
-void __cdecl INV_ResetHover();                                                                     // 0x00487990
-
-int __stdcall INV_IsCursorInRect(int nLeft, int nTop, int nRight, int nBottom);                    // 0x0048A790
-
-extern int gbBuySellPressed; // 0x007BCEA0
-
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);                                // 0x00681EF0
-
-struct D2CelFileStrc* __fastcall GAME_LoadUiCelFile(const char* szPath);                          // 0x004520C0
 
 enum D2C_UIvars
 {
@@ -359,17 +245,9 @@ extern unsigned short gwszRecipeScrollText[];                                   
 
 static int INV_IsOverGoldButton(int nX, int nY); // 0x00486DA0
 
-void __stdcall INV_NpcPanelMouseMove(SMSGHANDLER_PARAMS* pMsg); // 0x00486EF0
-
 static void __stdcall INV_UpdateBodyLocHover(int nBodyLoc, D2UnitStrc* pPlayer, D2InventoryStrc* pInventory);
 
-void __stdcall INV_UpdateInventoryHover(SMSGHANDLER_PARAMS* pMsg); // 0x004873A0
-
-void __stdcall INV_NpcShopMouseMoveMsg(SMSGHANDLER_PARAMS* pMsg); // 0x004889D0
-
 static void INV_SelectButtonByKey(int nKey);
-
-void __cdecl INV_RestoreSelectedShopButton(); // 0x00488F10
 
 static int gbCubeButtonDown; // 0x007BCE40
 
@@ -383,21 +261,13 @@ static int INV_IsOverTradeButtonLeft(int nX, int nY);
 
 static int INV_IsOverTradeButtonRight(int nX, int nY);
 
-void __stdcall INV_TradePanelMsg(SMSGHANDLER_PARAMS* pMsg); // 0x00489580
-
 static int INV_IsOverCloseButton(int nX, int nY); // 0x00489920
 
 static int INV_IsOverTransmuteButton(int nX, int nY); // 0x00489980
 
-void __stdcall INV_StashMouseMoveMsg(SMSGHANDLER_PARAMS* pMsg); // 0x00489A30
-
-void __stdcall INV_StashClickMsg(SMSGHANDLER_PARAMS* pMsg); // 0x00489AC0
-
 static void INV_AppendBookCharges(Unicode* pText);
 
 // build: symbol ?INV_IsInPlayerInvRect@* 0x00483AB0
-int __fastcall INV_IsInPlayerInvRect(int nX, int nY); // 0x00483AB0
-
 static int sub_00483AE0_IsInGrid7BCB18(int nX, int nY)
 {
     if (nX > gtTradePage1Grid.nGridLeft && nX < gtTradePage1Grid.nGridRight && nY >= gtTradePage1Grid.nGridTop && nY <= gtTradePage1Grid.nGridBottom)
@@ -447,8 +317,6 @@ static void __stdcall INV_DrawCursorPlacement(D2InventoryStrc* pInventory, D2Inv
 
 static void INV_DrawBodyLocPlacement(D2InventoryStrc* pInventory);
 
-void __stdcall INV_AppendDefense(D2UnitStrc* pUnit, D2UnitStrc* pItem, Unicode* pText); // 0x00485EE0
-
 static void INV_AppendBookCharges(Unicode* pText); // 0x004865D0
 
 
@@ -463,15 +331,7 @@ int __cdecl INV_GetPanelY(); // 0x00486B00
 
 static int INV_IsOverGoldButton(int nX, int nY); // 0x00486DA0
 
-int __fastcall INV_IsInNpcPanelRect(int nX, int nY); // 0x00486E10
-
-void __stdcall INV_NpcPanelMouseMove(SMSGHANDLER_PARAMS* pMsg); // 0x00486EF0
-
 static void __stdcall INV_UpdateBodyLocHover(int nBodyLoc, D2UnitStrc* pPlayer, D2InventoryStrc* pInventory); // 0x00487230
-
-void __stdcall INV_UpdateInventoryHover(SMSGHANDLER_PARAMS* pMsg); // 0x004873A0
-
-void __stdcall INV_NpcShopMouseMoveMsg(SMSGHANDLER_PARAMS* pMsg); // 0x004889D0
 
 static void INV_SelectButtonByKey(int nKey); // 0x00488E10
 
@@ -520,7 +380,7 @@ static void __stdcall INV_DrawCursorPlacement(D2InventoryStrc* pInventory, D2Inv
     }
     unsigned char nWidth;
     unsigned char nHeight;
-    ITEMS_GetDimensions(pCursorItem, &nWidth, &nHeight, gszCmnItemsH, 0x6DC);
+    ITEMS_GetDimensions(pCursorItem, &nWidth, &nHeight, "d:\\diablo2\\Diablo2\\Source\\D2Common/CmnItems.h", 0x6DC);
     if (gnHoverCellX < 0 || gnHoverCellY < 0)
     {
         return;
@@ -556,7 +416,7 @@ static void __stdcall INV_DrawCursorPlacement(D2InventoryStrc* pInventory, D2Inv
     }
     unsigned char nOtherWidth;
     unsigned char nOtherHeight;
-    ITEMS_GetDimensions(pOther, &nOtherWidth, &nOtherHeight, gszCmnItemsH, 0x6DC);
+    ITEMS_GetDimensions(pOther, &nOtherWidth, &nOtherHeight, "d:\\diablo2\\Diablo2\\Source\\D2Common/CmnItems.h", 0x6DC);
     INV_DrawGridCells(pGrid, CLIENTS_GetUnitX(pOther), 3, nOtherWidth, nOtherHeight, CLIENTS_GetUnitY(pOther));
 }
 
@@ -565,26 +425,15 @@ int __cdecl INV_ResetNpcButtons(); // 0x00487BE0
 // build: symbol ?INV_CanUseCursor@* 0x004888C0
 int __cdecl INV_CanUseCursor(); // 0x004888C0
 
-void __cdecl INV_RestoreSelectedShopButton(); // 0x00488F10
-
 static int INV_IsOverTradeButtonLeft(int nX, int nY); // 0x00489430
 
 static int INV_IsOverTradeButtonRight(int nX, int nY); // 0x00489480
-
-void __stdcall INV_TradePanelMsg(SMSGHANDLER_PARAMS* pMsg); // 0x00489580
 
 static int INV_IsOverCloseButton(int nX, int nY); // 0x00489920
 
 static int INV_IsOverTransmuteButton(int nX, int nY); // 0x00489980
 
-void __stdcall INV_StashMouseMoveMsg(SMSGHANDLER_PARAMS* pMsg); // 0x00489A30
-
-void __stdcall INV_StashClickMsg(SMSGHANDLER_PARAMS* pMsg); // 0x00489AC0
-
 static int INV_IsOverCubeButton(int nX, int nY); // 0x0048A000
-
-void __stdcall INV_CubeClickMsg(SMSGHANDLER_PARAMS* pMsg); // 0x0048A190
-
 
 static inline int IsCursorInRectInline(int nLeft, int nTop, int nRight, int nBottom)
 {
@@ -594,10 +443,6 @@ static inline int IsCursorInRectInline(int nLeft, int nTop, int nRight, int nBot
         return 1;
     return 0;
 }
-
-void __stdcall INV_MercPanelClickMsg(SMSGHANDLER_PARAMS* pMsg); // 0x0048B680
-
-void __stdcall INV_MercPanelHoverMsg(SMSGHANDLER_PARAMS* pMsg); // 0x0048BA50
 
 // 0x0048BC10
 void __stdcall INV_DrawRecipeScroll()

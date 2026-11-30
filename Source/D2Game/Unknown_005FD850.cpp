@@ -24,6 +24,7 @@
 #include "D2Records.h"
 #include "D2GameAux.h"
 #include "D2CommonApi.h"
+#include "D2GameDecls.h"
 
 struct D2ItemsTxt;
 
@@ -52,8 +53,6 @@ struct D2AnimSeqTxt;
 struct D2ItemStatCostTxt;
 
 extern D2pSpellTblStrc gaPSpellTable[]; // 0x00741790
-
-void __fastcall D2GAME_PACKETS_SendPacketSize06(D2ClientStrc* pClient, unsigned char nHeader, int dwUnitType, int dwUnitId); // 0x0053B3D0
 
 typedef void(__fastcall* StatListRemoveCallback)(D2UnitStrc*, int, D2StatListStrc*);
 
@@ -88,8 +87,6 @@ enum D2C_J10SkillItemConstants
     DAMAGEHITFLAG_0x20 = 0x20,
     SKILLSFLAGINDEX_ITEMTGTDO = 29,
 };
-
-void __fastcall D2GAME_PACKETS_SendPacketSize06(D2ClientStrc* pClient, unsigned char nHeader, int dwUnitType, int dwUnitId); // 0x0053B3D0
 
 struct D2AiControlStrc;
 
@@ -149,7 +146,7 @@ inline D2SkillsTxt* DATATBLS_GetSkillsTxtRecord(int nSkillId)
 }
 
 
-int __stdcall PATH_GetFootprintCollisionMask(D2DynamicPathStrc* pPath);                                     // 0x00648C10
+unsigned int __stdcall PATH_GetFootprintCollisionMaskExported(D2DynamicPathStrc* pDynamicPath);                                     // 0x00648C10
 
 inline int CLIENTS_GetUnitXInline(D2UnitStrc* pUnit)
 {
@@ -199,7 +196,7 @@ int __fastcall SKILLITEM_FindTargetPosition(D2GameStrc* pGame, D2UnitStrc* pUnit
     }
 
     const int nCollisionPattern = PATH_GetUnitCollisionPattern(pUnit);
-    const int nMask = PATH_GetFootprintCollisionMask(pUnit->pDynamicPath);
+    const int nMask = PATH_GetFootprintCollisionMaskExported(pUnit->pDynamicPath);
     for (int i = 0; i < 10; ++i)
     {
         unsigned __int64 lSeed;

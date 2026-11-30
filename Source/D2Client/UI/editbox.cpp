@@ -45,6 +45,7 @@ typedef void (*EDITBOX_CALLBACK)();
 #pragma pack(push, 2)
 
 #include "D2ClientUiWidget.h"
+#include "D2ClientDecls.h"
 
 
 
@@ -143,7 +144,6 @@ public:
 
 
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
-int __fastcall SOUNDINST_PlaySound(int nSoundId, D2UnitStrc* pUnit, int nDelay, int nArg3, int nArg4); // 0x004B9A00
 extern D2ButtonStringStrc gaButtonStrings[]; // 0x007275A8
 
 
@@ -218,8 +218,6 @@ extern "C" unsigned int __cdecl strlen(const char* szString);
 extern "C" int __cdecl atoi(const char* szString);                                                          // 0x00681EBB
 
 extern "C" int __cdecl sprintf(char* szDest, const char* szFormat, ...);                                    // 0x006823FD
-
-void __fastcall AUTOMAP_DrawFramedBox(int nX, int nY, int nWidth, int nHeight, int nArg5, int nArg6); // 0x0046EFD0
 
 Unicode* __fastcall sub_005267E0(Unicode* pDst, const Unicode* pSrc); // 0x005267E0
 

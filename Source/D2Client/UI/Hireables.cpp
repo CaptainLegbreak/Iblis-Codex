@@ -126,7 +126,6 @@ void __stdcall D2GFX_DrawBox(int nXStart, int nYStart, int nXEnd, int nYEnd, uns
 
 Unicode* __fastcall sub_00526700(Unicode* pDest, const Unicode* pSource);                                 // 0x00526700
 
-Unicode* __fastcall sub_00526790(Unicode* pDest, const Unicode* pSource, int nCount);                    // 0x00526790
 
 Unicode* __fastcall sub_005267E0(Unicode* pDst, const Unicode* pSrc);                                     // 0x005267E0
 
@@ -1661,7 +1660,7 @@ static void __stdcall HIREABLES_DrawUnitName(D2UnitStrc* pUnit, int nX, int nY)
     {
         unsigned short wszName[32];
         memset(wszName, 0, sizeof(wszName));
-        sub_00526790((Unicode*)wszName, CUNIT_GetUnitName(pUnit), 32);
+        Unicode::strncpy((Unicode*)wszName, CUNIT_GetUnitName(pUnit), 32);
         wszName[31] = 0;
         HIREABLES_DrawFittedText(nX, nY, 0, (Unicode*)wszName);
     }

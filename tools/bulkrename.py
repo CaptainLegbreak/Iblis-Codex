@@ -308,6 +308,8 @@ def main():
             left["the old name is declared at other addresses too"].append(row); continue
         if any(v != va for _, v in decl.get(new.split("::")[-1] if old in statics else new, set())) and old not in statics:
             left["the new name is declared at another address"].append(row); continue
+        if any(re.search(r"^static\b[^;\n]*\b%s\s*\([^;\n]*$" % re.escape(old), t, re.M) for t in texts.values()):
+            left["the old name has a static definition of its own (a local copy: the one-definition pass)"].append(row); continue
         if old in pairs and pairs[old][0] != new:
             left["two definitions' names for one old name"].append(row); continue
         pairs[old] = (new, va, x["defining_file"], x["definition"]); refs_of[old] += x["refs"]

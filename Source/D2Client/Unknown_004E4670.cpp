@@ -45,6 +45,7 @@
 #include "D2CommonApi.h"
 #include "D2LangApi.h"
 #include "D2CommonApi2.h"
+#include "D2ClientApi.h"
 
 
 
@@ -66,9 +67,6 @@ extern D2CombinedStatIdStrc gaCombinedStatIds[]; // 0x0072CDD0
 
 
 
-
-
-D2MonStatsTxt* __fastcall DATATBLS_GetMonStatsTxtRecord(int nMonsterId); // 0x00451F80
 
 
 struct D2MonTypeTxt;
@@ -97,7 +95,6 @@ int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
 
 
 
-extern int gaSetPartialCounts_006DBD90[]; // 0x006DBD90
 
 struct D2SetItemsTxt;
 
@@ -1389,7 +1386,7 @@ void __fastcall WARDENCLIENT_SetItemPropTexts(D2UnitStrc* pPlayer, D2UnitStrc* p
     case 2:
     {
         const unsigned int nWorn = ITEMS_GetSetItemsMask(pPlayer, pItem, 1);
-        const int nCount = (nWorn >= 0x40 ? 0 : gaSetPartialCounts_006DBD90[nWorn]) - 1;
+        const int nCount = (nWorn >= 0x40 ? 0 : gaSetMaskToBonusMappingTable[nWorn]) - 1;
         for (int i = 0; i < nCount; ++i)
         {
             SKILLDESC_AddSetPropText(pItem, nArg1, nArg2, 0, gaSetPropIds[i], 0, 0, 1);

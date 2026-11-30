@@ -31,6 +31,7 @@ extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize
 
 #include "D2GameFuncs.h"
 #include "D2ClientApi.h"
+#include "D2GameDecls.h"
 
 #define D2_MIN(a,b) (((a)<(b))?(a):(b))
 
@@ -160,11 +161,6 @@ int __fastcall sub_00451F30_TestUnitFlag(D2UnitStrc*, int); // 0x00451F30
 
 
 
-D2UnitStrc* __fastcall SUNIT_GetServerUnit(D2GameStrc* ptGame, int nUnitType, int nUnitGUID); // 0x00552F60
-
-
-
-
 #define STAT_ID_LIMIT 255
 
 #define ASSERT_LINE 704
@@ -253,11 +249,6 @@ struct D2UnitPacketListStrc
 
 int __fastcall GAME_GetUnitTypeOrInvalid(D2UnitStrc* pUnit);                                        // 0x0044BE50
 
-
-
-void __fastcall D2GAME_PACKETS_SendPacketSize06(D2ClientStrc* pClient, unsigned char nHeader, int dwUnitType, int dwUnitId); // 0x0053B3D0
-
-void __fastcall SCMD_SendPacket0x2C(D2ClientStrc* pClient, D2GSPacketSrv2C* pPacket); // 0x0053D780
 
 
 static inline D2StatesTxt* GetStatesRecord(int nState)

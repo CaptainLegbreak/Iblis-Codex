@@ -31,7 +31,6 @@ extern "C" char* __cdecl _itoa(int nValue, char* szOut, int nRadix); // 0x006876
 
 
 extern "C" void* __cdecl memset(void* pDest, int nValue, unsigned int nSize);
-Unicode* __fastcall sub_00526740(Unicode* pDest, const Unicode* pSource, int nCount); // 0x00526740
 
 
 // 0x00526740
@@ -397,7 +396,7 @@ void __cdecl UNICODE_Sprintf(int nBufferSize, Unicode* pBuffer, const Unicode* p
             const int nLength = Unicode_strlen_Inline(pString);
             if (!nLength || nLength + nPos + 1 >= nBufferSize)
             {
-                sub_00526740(pBuffer, pString, nBufferSize - nPos - 1);
+                Unicode::strncat(pBuffer, pString, nBufferSize - nPos - 1);
                 return;
             }
             Unicode_strcpy_Inline(pBuffer, pString);

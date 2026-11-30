@@ -14,6 +14,7 @@
 #include "D2MonModes.h"
 #include "D2CommonApi.h"
 #include "D2CommonApi2.h"
+#include "D2ClientApi.h"
 
 struct D2StatesTxt;
 
@@ -25,9 +26,6 @@ extern const unsigned int gdwBitMasks[]; // 0x006CE268
 typedef char check_pointer_width[sizeof(void*)==4?1:-1];
 
 typedef char check_scalar_width[sizeof(unsigned int)==4?1:-1];
-
-
-unsigned int __cdecl GAME_GetTickCounter(); // 0x0044DA90
 
 
 // 0x004D9FC0

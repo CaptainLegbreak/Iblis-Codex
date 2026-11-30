@@ -37,6 +37,7 @@ struct D2LevelsTxt;
 #include "D2CommonApi2.h"
 #include "D2CommonApi3.h"
 #include "D2ClientApi.h"
+#include "D2GameDecls.h"
 
 
 typedef D2UnitStrc* (__fastcall* AITARGETCALLBACK)(D2GameStrc*, D2UnitStrc*, D2UnitStrc*, void*);
@@ -77,10 +78,6 @@ extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
 
 
-unsigned int __fastcall AIUTIL_GetDistanceToCoordinates(D2UnitStrc* pUnit, int nX, int nY); // 0x005DC5C0
-
-
-
 #define AI_GetParam(pGame, pMonStatsTxt, nParamId) ((pMonStatsTxt)->wAiParam[nParamId][(pGame)->nDifficulty])
 
 struct D2FallenShamanAiCallbackArgStrc;
@@ -107,11 +104,6 @@ enum
 
 
 
-int __fastcall CLIENTS_GetUnitX(D2UnitStrc* pUnit); // 0x0045ADF0
-
-int __fastcall CLIENTS_GetUnitY(D2UnitStrc* pUnit); // 0x0045AE20
-
-
 struct D2ActiveRoomStrc;
 
 enum D2C_F42AiConstants
@@ -131,9 +123,6 @@ extern const unsigned int gdwBitMasks[32];                                      
 
 void __fastcall AITACTICS_ScheduleEarlierAiThink(D2GameStrc* pGame, D2UnitStrc* pUnit, int nFrames);                           // 0x005DE130
 
-
-
-
 D2MonStatsTxt* __fastcall DATATBLS_GetMonStatsTxtRecord(int nMonsterId);                                    // 0x00451F80
 
 #define AI_PARAM(pGame, pMonStatsTxt, nParamId) ((pMonStatsTxt)->wAiParam[nParamId][(pGame)->nDifficulty])
@@ -145,9 +134,6 @@ extern "C" void* __cdecl memcpy(void*,const void*,unsigned int);
 struct D2SkillStrc;
 
 struct D2DynamicPathStrc;
-
-D2UnitStrc* __fastcall SUNIT_GetServerUnit(D2GameStrc* ptGame, int nUnitType, int nUnitGUID); // 0x00552F60
-
 
 struct D2SkillListStrc;
 
@@ -238,9 +224,6 @@ enum D2C_M230FallenAi
     FALLEN_AI_PARAM_ATTACK1_OR_2_CHANCE_PCT = 3,
 };
 
-void __fastcall SUNIT_AttachSound(D2UnitStrc* pUnit, int nUpdateType, D2UnitStrc* pUpdateUnit); // 0x00553380
-
-
 enum D2C_M197ZakarumPriestAi
 {
     ZAKARUMPRIEST_AI_PARAM_ATTACK_CHANCE_PCT = 0,
@@ -287,9 +270,6 @@ enum D2C_M86FallenShamanAi
 };
 
 D2UnitStrc* __fastcall AITHINK_TargetCallback_FallenShaman(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, void* pCallbackArg); // 0x005F1380
-
-void __fastcall D2GAME_SetSkills(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel, int bRemove);   // 0x0056DEB0
-
 
 enum D2C_SuccubusAIParams
 {

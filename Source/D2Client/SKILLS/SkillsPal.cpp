@@ -14,10 +14,11 @@
 #include "D2GfxApi.h"
 #include "D2CommonApi3.h"
 #include "D2GameApi.h"
+#include "D2ClientApi.h"
+#include "D2ClientDecls.h"
 struct D2CharStatsTxt;
 
 struct D2GameStrc;
-D2MonStatsTxt* __fastcall DATATBLS_GetMonStatsTxtRecord(int nMonsterId); // 0x00451F80
 void __stdcall PATH_SetVelocity(D2DynamicPathStrc* pDynamicPath, int nVelocity, const char* szFile, int nLine); // 0x00648690
 static inline int UNITS_GetUnitTypeChecked(D2UnitStrc* pUnit)
 {
@@ -42,8 +43,6 @@ inline D2SkillsTxt* SKILLS_GetSkillsTxtRecord(int nSkillId) {
         return &sgptDataTables->pSkillsTxt[nSkillId];
     return 0;
 }
-
-int __fastcall SOUNDINST_PlaySound(int nSoundId, D2UnitStrc* pUnit, int nDelay, int nArg3, int nArg4); // 0x004B9A00
 
 // 0x004C9990
 void __fastcall SKILLSPAL_DrawMotionTrail(D2UnitStrc* pUnit, int nArg, int bReverse)

@@ -101,10 +101,6 @@ struct D2BeltsTxt;
 
 extern D2DataTablesStrc* sgptDataTables; // 0x00744304
 
-int __fastcall CLIENTS_GetUnitX(D2UnitStrc* pUnit); // 0x0045ADF0
-
-int __fastcall CLIENTS_GetUnitY(D2UnitStrc* pUnit); // 0x0045AE20
-
 void __stdcall ITEMS_GetDimensions(D2UnitStrc* pItem, unsigned char* pWidth, unsigned char* pHeight, const char* szSource, int nLine); // 0x006286C0
 
 void __stdcall ITEMS_SetOwnerId(D2UnitStrc* pItem, int nCell); // 0x00629ED0
@@ -2545,7 +2541,7 @@ void __stdcall INVENTORY_FreeTradeInventory(D2InventoryStrc* pInventory)
         for (D2InventoryNodeStrc* pNode = pInventory->pFirstNode; pNode; pNode = pNextNode)
         {
             pNextNode = pNode->pNext;
-            FOG_FreeServerMemory(pInventory->pMemPool, pNode, gszInventorySourceFile, 3259, 0);
+            FOG_FreePool(pInventory->pMemPool, pNode, gszInventorySourceFile, 3259, 0);
         }
 
         pInventory->pFirstNode = 0;
@@ -3191,7 +3187,7 @@ int __stdcall INVENTORY_FreeCorpse(D2InventoryStrc* pInventory, unsigned int nUn
         --pInventory->nCorpseCount;
     }
 
-    FOG_FreeServerMemory(pInventory->pMemPool, pCorpse, gszInventorySourceFile, 4148, 0);
+    FOG_FreePool(pInventory->pMemPool, pCorpse, gszInventorySourceFile, 4148, 0);
     return 1;
 }
 
@@ -3220,7 +3216,7 @@ void __stdcall INVENTORY_FreeAllCorpses(D2InventoryStrc* pInventory)
         for (D2CorpseStrc* pCorpse = pInventory->pFirstCorpse; pCorpse; pCorpse = pNextCorpse)
         {
             pNextCorpse = pCorpse->pNextCorpse;
-            FOG_FreeServerMemory(pInventory->pMemPool, pCorpse, gszInventorySourceFile, 4209, 0);
+            FOG_FreePool(pInventory->pMemPool, pCorpse, gszInventorySourceFile, 4209, 0);
         }
 
         pInventory->pFirstCorpse = 0;

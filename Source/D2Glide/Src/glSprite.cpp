@@ -1,6 +1,7 @@
 #include "D2Glide.h"
 #include "D2CelContext.h"
 #include "D2CMPApi.h"
+#include "D2ClientDecls.h"
 
 struct D2GlideTexDimsStrc;
 
@@ -39,7 +40,7 @@ extern unsigned char* gpGlideSpriteBufferB_0087F0CC; // 0x0087F0CC
 
 extern D2GlideTexDimsStrc gaGlideAspectTexDims[7]; // 0x0072F278
 
-void* gpGlideBuffer_0087F0C8; // 0x0087F0C8
+unsigned char* gpGlideSpriteBufferA; // 0x0087F0C8
 
 void* gpGlideSpriteBufferB; // 0x0087F0CC
 
@@ -99,10 +100,10 @@ int gnGlideSmackTexAddrB;                                                       
 // 0x0050A0C0
 void __cdecl GLSPRITE_FreeSpriteBuffers()
 {
-    if (gpGlideBuffer_0087F0C8)
+    if (gpGlideSpriteBufferA)
     {
-        FOG_Free(gpGlideBuffer_0087F0C8, ".\\Src\\glSprite.cpp", 0x74, 0);
-        gpGlideBuffer_0087F0C8 = 0;
+        FOG_Free(gpGlideSpriteBufferA, ".\\Src\\glSprite.cpp", 0x74, 0);
+        gpGlideSpriteBufferA = 0;
     }
     if (gpGlideSpriteBufferB)
     {
@@ -1005,10 +1006,6 @@ void __fastcall GLSPRITE_CelDrawHilight(D2GfxDataStrc* pContext, int nX, int nY,
 void __cdecl sub_004095D0_Nop(); // 0x004095D0
 
 void __cdecl sub_00409C70_Nop(); // 0x00409C70
-
-void __cdecl sub_0047B4D0_Nop(); // 0x0047B4D0
-
-void __cdecl sub_004BF9C0_Nop(); // 0x004BF9C0
 
 // 0x0050B7A0
 void __cdecl GLSPRITE_DebugFillBackBuffer()
