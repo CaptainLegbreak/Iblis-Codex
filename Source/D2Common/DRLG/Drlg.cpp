@@ -1518,7 +1518,7 @@ int __stdcall DRLG_FreeInactiveVisRoomTiles(D2DrlgLevelStrc* pLevel)
                         DRLGROOM_FreeRoomTiles(pMemPool, pRoom);
                         if (pRoom->ppRoomsNear)
                         {
-                            FOG_FreeServerMemory(pMemPool, pRoom->ppRoomsNear, ".\\DRLG\\Drlg.cpp", 367, 0);
+                            FOG_FreePool(pMemPool, pRoom->ppRoomsNear, ".\\DRLG\\Drlg.cpp", 367, 0);
                             pRoom->ppRoomsNear = 0;
                             pRoom->nRoomsNear = 0;
                         }
