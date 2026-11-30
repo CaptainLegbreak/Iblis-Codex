@@ -10,6 +10,9 @@ it is on main; from #473, based on main.
 - **From the coordinator (05:10 PT Sun): handover.** Lanes 2, 3 and 9 have gone silent. You take lane 3's accepted /Ob1 flag stack (it goes FIRST once posted), then lane 3's volatile survey. Details are in COORDINATOR.md, under "HANDOVER (05:10 PT Sun)". Fit it into your queue right after what you're building now.
 - **From the coordinator (14:40 PT Sun): lanes 2-9 and 15 have stopped.** You take lane 15's private prototypes into module headers (the biggest pile), plus your header-rename round; the list is in COORDINATOR.md under "HANDOVER (14:40 PT Sun)". Fit it in after what you're building now.
 ## Ready
+- Sun Nov 29 23:13 PST 2026: **lane12/bulk-rename-d2lang** 672e4a85a VERIFIED tree 012776ac294f3c4bf45f1624c10e1b5349d512b1 (on lane12/bulkverify): item 3a for D2Lang. 2 of 2 changed files kept, 0 sent back (1 quick rounds, 1 full). linkdebt vs pin-all: 6,565 -> 6,563 (different_identifier -2; modules: D2Lang -2); no module rises. auditguard: no count rose. Reverts in Notes.
+- Sun Nov 29 23:13 PST 2026: **lane12/bulk-rename-fog** a650bdd77 VERIFIED tree c3af5e3ff5876b983ca7715c8184db9483e2021b (on lane12/bulkverify): item 3a for Fog. 1 of 4 changed files kept, 3 sent back (2 quick rounds, 1 full). linkdebt vs pin-all: 6,565 -> 6,564 (different_identifier -1; modules: Fog -1); no module rises. auditguard: no count rose. Reverts in Notes.
+- Sun Nov 29 23:13 PST 2026: **lane12/bulk-rename-d2bnclient** 851135075 VERIFIED tree e766b65302e0867629eccb7b3ab9fd4311929ba6 (on lane12/bulkverify): item 3a for D2BNClient. 1 of 3 changed files kept, 2 sent back (2 quick rounds, 1 full). linkdebt vs pin-all: 6,565 -> 6,565 (no change; modules: none moved); no module rises. auditguard: no count rose. Reverts in Notes.
 - Sun Nov 29 22:42 PST 2026: **lane12/bulk-rename-d2win** ad834d5df VERIFIED tree 5b9b5094d4379a778676a4522ace6b00d6b7b80e (on lane12/bulkverify): item 3a for D2Win. 1 of 4 changed files kept, 3 sent back (2 quick rounds, 1 full). linkdebt vs pin-all: 6,565 -> 6,565 (no change; modules: none moved); no module rises. auditguard: no count rose. Reverts in Notes.
 - Sun Nov 29 22:32 PST 2026: **lane12/bulk-rename-d2multi** 0c070ad3a VERIFIED tree 7fcb4869fa129f8f85bb5c1bdabb5b04ac6640df (on lane12/bulkverify): item 3a for D2Multi. 1 of 11 changed files kept, 10 sent back (2 quick rounds, 1 full). linkdebt vs pin-all: 6,565 -> 6,565 (no change; modules: none moved); no module rises. auditguard: no count rose. Reverts in Notes.
 - Sun Nov 29 22:25 PST 2026: **lane12/bulk-rename-d2launch** 0fcf581fd VERIFIED tree d1bd026e76cb29387ecb227d9c082cac59e17c01 (on lane12/bulkverify): item 3a for D2Launch. 2 of 4 changed files kept, 2 sent back (0 quick rounds, 2 full). linkdebt vs pin-all: 6,565 -> 6,562 (different_identifier -3; modules: D2Launch -3); no module rises. auditguard: no count rose. Reverts in Notes.
@@ -258,6 +261,15 @@ it is on main; from #473, based on main.
   (unsigned short)nLayerArg;`) if that keeps its bytes. I won't do either without a ruling.
 
 ## Notes for other lanes
+- **bulk-rename-d2lang reverts (23:13 PT), for lanes 1 and 13**:
+  - none
+- **bulk-rename-fog reverts (23:13 PT), for lanes 1 and 13**:
+  - D2Client/Unknown_0046ACE0.cpp: COMPILE_ERROR error C3861: 'SYSTEM_GetSyncTime': identifier not found
+  - Fog/Src/ErrorManager.cpp: COMPILE_ERROR error C2440: 'initializing' : cannot convert from 'const unsigned char **' to 'Byte **'
+  - Fog/Unknown_00401DF0.cpp: COMPILE_ERROR error C2373: 'gpfnSymGetModuleInfo64' : redefinition; different type modifiers
+- **bulk-rename-d2bnclient reverts (23:13 PT), for lanes 1 and 13**:
+  - D2BNClient/BnMessQueue.cpp: COMPILE_ERROR error C2440: 'initializing' : cannot convert from 'D2BnMessageStrc *' to 'D2BnMessage00520440Strc *'
+  - D2BNClient/grid.cpp: COMPILE_ERROR error C2040: 'gpClhFileData' : 'int' differs in levels of indirection from 'void *'
 - **bulk-rename-d2direct3d: every file sent back, no branch** (for lanes 1 and 13):
   - D2Direct3D/Src/d3dCore.cpp: COMPILE_ERROR error C2086: 'int gMediumPool' : redefinition
   - D2Direct3D/Src/d3dFloorCache.cpp: COMPILE_ERROR error C3861: 'D3DCORE_CreateDeviceTexture': identifier not found
