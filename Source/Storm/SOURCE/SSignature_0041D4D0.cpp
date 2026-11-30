@@ -4,10 +4,9 @@
 // compiler knows that nothing those two call can throw: Crypt::RSA's four members declared throw() and SMemCmp and
 // SMemCopy extern "C" do it (measured), but nothing in the image says the class was declared that way.
 #include "Storm.h"
+#include "StormDecls.h"
 
 struct D2StormBigStrc;
-
-void __stdcall SBigToBinaryBuffer(void* hBig, void* pBuffer, unsigned int nSize, unsigned int* pRead);            // 0x00423B30
 
 struct BigNum
 {

@@ -1,8 +1,7 @@
 #include "SValidate.h"
 #include "Storm.h"
 #include "StormApi.h"
-
-void __stdcall SErrSetLastError(unsigned int dwErrCode); // 0x0041C340
+#include "StormApi2.h"
 
 extern "C" __declspec(dllimport) long __stdcall RegCloseKey(void* hKey); // 0x006CC030
 

@@ -1,14 +1,14 @@
 #include "Storm.h"
 #include "D2StormAutoLink.h"
 #include "D2GameTypes.h"
+#include "StormApi2.h"
+#include "StormDecls.h"
 
 #define OPTION_BIAS 0
 
 #define OUTPUT_BYTES 4
 
 #define ERROR_INVALID 0x57
-
-void __stdcall SErrSetLastError(unsigned int dwErrCode); // 0x0041C340
 
 int gnErrorOutputMode_0077909C;         // 0x0077909C
 
@@ -17,8 +17,6 @@ unsigned int gnBlock_007790A0; // 0x007790A0
 int gnLeakReportMode;         // 0x00779098
 
 int gbAlignReads_007790A4;         // 0x007790A4
-
-extern int gbSLogDebugOutput;  // 0x007790AC
 
 #define INPUT_INDEX 0
 

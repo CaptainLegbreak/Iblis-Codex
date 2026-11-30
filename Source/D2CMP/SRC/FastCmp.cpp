@@ -13,6 +13,7 @@
 #include "StormApi.h"
 #include "StormApi.h"
 #include "D2HellApi.h"
+#include "StormDecls.h"
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
@@ -1961,8 +1962,6 @@ void __fastcall CelDrawRleBlendClipped(const unsigned char* pSrc, unsigned char*
         pDst += nCode;
     }
 }
-
-void __cdecl sub_00413740_Nop(); // 0x00413740
 
 // 0x00608520
 int __cdecl D2CMPToggleCelDrawMode()

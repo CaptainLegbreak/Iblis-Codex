@@ -4,14 +4,14 @@
 #include "stpl.h"
 #include "D2Win32Message.h"
 #include "StormApi.h"
+#include "StormApi2.h"
+#include "StormDecls.h"
 
 struct HWND__;
 
 typedef int (__stdcall* SMSGHANDLER)(void* pParams);
 
 struct SMSGHANDLER_PARAMS;
-
-void __stdcall SErrSetLastError(unsigned int dwErrCode); // 0x0041C340
 
 struct WNDREC : TSLinkedNode<WNDREC>
 {
@@ -36,14 +36,7 @@ extern "C" __declspec(dllimport) int __stdcall GetMessageA(D2WinMsgStrc* pMsg, v
 extern "C" __declspec(dllimport) int __stdcall PeekMessageA(D2WinMsgStrc* pMsg, void* hWnd, unsigned int nMin, unsigned int nMax, unsigned int nRemove); // 0x006CC480
 extern "C" __declspec(dllimport) int __stdcall TranslateMessage(const D2WinMsgStrc* pMsg);                  // 0x006CC47C
 
-int __stdcall SEvtBreakHandlerChain(void* pData); // 0x00426E80
-int __stdcall SEvtDispatch(unsigned int nType, unsigned int nSubType, unsigned int nId, void* pData); // 0x00426F90
-int __stdcall SEvtPushState(unsigned int nType, unsigned int nSubtype); // 0x00426370
 int __stdcall SEvtRegisterHandler(unsigned int nType, unsigned int nSubType, unsigned int nId, unsigned int dwFlags, SEVTHANDLER pfnHandler); // 0x00426420
-int __stdcall SEvtUnregisterHandler(unsigned int nType, unsigned int nSubType, unsigned int nId, void* pfnHandler); // 0x00426720
-int __stdcall SEvtUnregisterType(unsigned int nType, unsigned int nSubType); // 0x00426810
-int __stdcall SEvtPopState(unsigned int nType, unsigned int nSubType); // 0x004269C0
-
 int __stdcall SMsgRegisterCommand(HWND__* hWnd, unsigned int nId, SMSGHANDLER pHandler);
 int __stdcall SMsgRegisterKeyDown(HWND__* hWnd, unsigned int nId, SMSGHANDLER pHandler);
 int __stdcall SMsgRegisterKeyUp(HWND__* hWnd, unsigned int nId, SMSGHANDLER pHandler);

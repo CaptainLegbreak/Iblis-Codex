@@ -2,6 +2,7 @@
 #include "D2GameTypes.h"
 #include "D2StormTypes.h"
 #include "StormApi.h"
+#include "StormApi2.h"
 
 D2CriticalSectionStrc gaSLogLocks[4]; // 0x00779238
 
@@ -40,8 +41,6 @@ extern "C" int __cdecl vsprintf(char* szDest, const char* szFormat, va_list args
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(char* szOut, const char* szFormat, ...); // 0x006CC468
 
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(D2CriticalSectionStrc* pLock);        // 0x006CC1FC
-
-void __stdcall SErrSetLastError(unsigned int dwErrCode); // 0x0041C340
 
 extern "C" __declspec(dllimport) void* __stdcall CreateFileA(const char* szFileName, unsigned long dwAccess, unsigned long dwShare, void* pSecurity, unsigned long dwCreation, unsigned long dwFlags, void* hTemplate); // 0x006CC19C
 

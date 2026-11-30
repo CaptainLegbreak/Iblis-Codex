@@ -3,6 +3,7 @@
 #include "D2GameTypes.h"
 #include "D2StormTypes.h"
 #include "stpl.h"
+#include "StormDecls.h"
 
 struct D2CriticalSectionStrc;
 struct D2StormListStrc;
@@ -39,8 +40,6 @@ extern "C" void __cdecl __debugbreak();
 extern "C" int __cdecl vsprintf(char* buffer, const char* format, char* args); // 0x00682DA1
 extern "C" char* __cdecl strpbrk(const char* szString, const char* szCharSet);                              // 0x00686990
 
-void* __cdecl SMsgGetDefaultWindow(); // 0x00420310
-
 void __cdecl LockErrorState(); // 0x0041C1A0
 void __cdecl UnlockErrorState(); // 0x0041C1E0
 void __stdcall AddMessageSource(unsigned short wFacility); // 0x0041C0F0
@@ -61,8 +60,6 @@ extern const char gszEmptyAssertText; // 0x006CC837
 extern const char gszDiagnosticFormat_006CF330[]; // 0x006CF330
 extern const char gszErrorFormat_006CF33C[]; // 0x006CF33C
 extern const char gszLineFormat_006CF34C[]; // 0x006CF34C
-extern int gnErrorOutputMode_0077909C; // 0x0077909C
-
 struct D2StormListStrc
 {
     int m_linkoffset;

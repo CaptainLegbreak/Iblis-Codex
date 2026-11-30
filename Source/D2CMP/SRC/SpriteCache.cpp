@@ -24,6 +24,7 @@
 #include "FogApi2.h"
 #include "D2HellApi.h"
 #include "D2BNClientApi.h"
+#include "StormApi.h"
 
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
@@ -148,9 +149,6 @@ typedef void(__fastcall* PixelDataFreeCallback)(void* pData);
 extern "C" char* __cdecl strcpy(char* szDst, const char* szSrc);
 
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(char* szOut, const char* szFormat, ...); // 0x006CC468
-
-int __stdcall SStrCmpI(const char* szString1, const char* szString2, unsigned int nMaxChars); // 0x00413590
-
 
 // build: symbol _gszFmtDcc4 0x006E3618
 extern "C" const char gszFmtDcc4[];

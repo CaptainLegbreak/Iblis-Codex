@@ -4,9 +4,9 @@
 #include "D2StormBigBuffer.h"
 #include "StormApi.h"
 #include "stpl.h"
+#include "StormApi2.h"
+#include "StormDecls.h"
 
-
-extern "C" void* __stdcall SMemAlloc(unsigned int nSize, const char* szFile, int nLine, unsigned int dwFlags); // 0x00413020
 
 inline void* operator new(unsigned int, void* pPlace) throw()
 {
@@ -103,15 +103,11 @@ struct D2StormBigStrc
 
 unsigned int __stdcall BigHighBitIndex(BigBuffer* pQueue);                              // 0x004213B0
 int __stdcall Compare(const BigBuffer* pLeft, const BigBuffer* pRight);                      // 0x004212F0
-void __stdcall Mul(BigBuffer* pResult, const BigBuffer* pB, const BigBuffer* pC, BigStack* pStack); // 0x004242C0
-
 unsigned int __stdcall FindLowestSetBit(BigBuffer* pQueue);                            // 0x00421470
 extern "C" const unsigned int gaSBigFermatBases[1];                                                         // 0x006CFF70
 extern "C" const unsigned int gaSBigSmallPrimes[171];                                                        // 0x006CFF78
 static void __stdcall ToBinaryAppend(D2StormArrayBStrc* pOut, const BigBuffer* pIn);                         // 0x00421CB0
 static void __stdcall Rand(BigBuffer* pResult, BigBuffer* pModulus, BigBuffer* pSeed, BigStack* pStack); // 0x00424700
-void __stdcall Square(BigBuffer* pResult, BigBuffer* pA, BigStack* pStack); // 0x00424B00
-
 inline unsigned __int64 MakeLarge(const unsigned int& nLow, const unsigned int& nHigh)
 {
     return (unsigned __int64)nHigh * 0x100000000ui64 + nLow;
