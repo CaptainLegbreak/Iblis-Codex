@@ -8,6 +8,30 @@ Lane 13 (started 2026-11-27, the user): every global the size and shape Blizzard
 - **From the coordinator (14:40 PT Sun): lanes 2-9 and 15 have stopped.** You take lane 3's compiler work (volatile, emit helpers, piece files); the list is in COORDINATOR.md under "HANDOVER (14:40 PT Sun)". Fit it in after what you're building now.
 ## Ready
 ## Claimed
+- Sun Nov 29 19:17:18 PST 2026: **status, pile 1: the emit-helper count is done, and it says no /Ob2 ruling is needed.** Measured on #557 (3ed5b1f9e), nothing pushed yet.
+  - **How it was counted.** 164 helper definitions in 95 files (the audit's 225 also counts sink prototypes and sink calls). All 164 removed at once and the 95 units rebuilt: 189 functions stop being emitted or change (186 not emitted, 3 changed); one helper keeps nothing (D2Client SKILLS/Skills.cpp). Each of the 189 looked up in Game.exe: direct calls and jumps from every code record, and the relocation table for addresses.
+  | module | helpers | functions they keep | nothing references them | of those, register arguments | called from another unit | other | image: unreferenced with register arguments | of those, already from plain source |
+  |---|---:|---:|---:|---:|---:|---:|---:|---:|
+  | D2Client | 67 | 69 | 61 | 55 | 6 | 2 | 102 | 47 |
+  | D2Common | 29 | 37 | 36 | 33 |  | 1 | 88 | 55 |
+  | Fog | 15 | 17 | 15 | 15 | 2 |  | 32 | 17 |
+  | D2BNClient | 11 | 13 | 13 | 10 |  |  | 15 | 5 |
+  | D2Game | 11 | 12 | 11 | 11 |  | 1 | 89 | 78 |
+  | Storm | 11 | 14 | 14 | 12 |  |  | 22 | 10 |
+  | D2CMP | 5 | 5 | 5 | 5 |  |  | 16 | 11 |
+  | D2Glide | 4 | 11 | 11 | 6 |  |  | 6 |  |
+  | D2Launch | 4 | 4 | 4 | 4 |  |  | 5 | 1 |
+  | D2Multi | 2 | 2 | 2 | 2 |  |  | 10 | 8 |
+  | D2Win | 2 | 2 | 2 | 2 |  |  | 6 | 4 |
+  | D2Gdi, Main, SRP | 3 | 3 | 3 | 3 |  |  | 4 | 2 |
+  | nine modules with no helper |  |  |  |  |  |  | 10 | 9 |
+  | **total** | 164 | 189 | 177 | 158 | 8 | 4 | 405 | 247 |
+  - **What the helper-kept functions are.** 177 of 189 have no reference anywhere in the image, and 158 of those take their arguments in registers no standard convention uses (eax 70, eax+ecx 21, esi 20, esi+edi 7, ...): the compiler chose the convention, which it does only for a function with internal linkage whose callers it has all seen. So the original compiler saw callers, and none calls it in the image: every call was expanded and the body was still emitted. That is lane 3's 18:22 UTC reading, now with a count: 405 such functions in the whole image.
+  - **/Ob2 cannot give them.** Under /Ob2 the function that is emitted and also expanded is an ordinary external one, which gets the standard convention. Tried: the 93 helper-kept functions that have no copy elsewhere, given external linkage with the helper removed (57 units): 93 of 93 are emitted and not equal (84 mismatch, 9 rejected forms). So a per-module /Ob2 would remove none of these helpers.
+  - **Plain source already gives them at /Ob1, with no helper.** 247 of the 405 are in the tree with no helper, and 190 of those are simply a `static inline` function called by name: the call is expanded and the out-of-line body is emitted too (example: ITEMS_GetSetBonusCount 0x00663A10 in D2Common/Unknown_006634F0.cpp, one call, in ITEMS_SetItemBonusStates). The helper cases differ in one thing: their real callers hold the body written out by hand, so nothing but the helper names the function.
+  - **Direct test (UnitSnd.cpp):** UNITSND_GetNeutralSound 0x004CB170 and UNITSND_GetTauntSound 0x004CB180 were kept by sub_M110_Emit_004CB170. With the three hand-written copies (`!pRecord ? 0 : pRecord->dwNeutral` in 0x004CB220 and two more) written as calls and the helper deleted, the unit is all equal and both functions are emitted and equal.
+  - **So the work is per function, not a flag:** find the callers that hold the body by hand, write them as calls, delete the helper. The 8 "called from another unit" are inv.cpp's six (called from its piece inv_0048DD90.cpp: they go with the join, pile 3) and Fog's two crash-report functions (0x402FE0, 0x404DC0). "Other": SkillDesc.cpp's 0x4E6DE0 and 0x4E74A0 (called only from two helper-kept functions), OutPlace.cpp's DRLG_GenerateJungles and D2Game 0x0054EC90 (a helper changes their code: read separately).
+  - **Claimed: branch lane13/emit-callers**, the 95 helper files, by module, D2Common first (lane 12's bulk pass has not named a module yet; I'll move to another module when it names one of mine). **Next:** D2Common's 29 helpers, each built in its unit, then the full build.
 - Sun Nov 29 18:59:39 PST 2026: **new brief read (18:49 PT); main is #557.** client-data-553 and dup-data-2 are on main (#555): Ready lines cleared. My piles now, in order: emit helpers, volatile, piece files, the string-literal count-sensitive functions, the four parked drafts (lane3/fault-tslist-wip, lane3/fog-enum-gl-wip, lane2/join-itemtbls-634dc0-wip, lane2/joins-datatbls-2).
   - **Claimed: pile 1, the emit helpers, every module** (164 helper definitions in 95 files; the audit's 225 also counts their sink prototypes and sink calls). No branch yet: this step only measures. Removing every helper of a unit and rebuilding the unit shows which functions each one keeps emitted; each of those is then looked up in the image (any call, jump or address reference) and in our source (expanded at a call site or not). **Next:** the per-module table for the /Ob2 ruling, posted here and offered for COORDINATOR.md; then branches lane13/emit-<module> for the helpers that need no ruling (functions nothing references and nothing expands, which only need external linkage), stacked by module, staying out of whichever module lane 12's bulk pass holds at the time.
 - Sun Nov 29 14:49 PST 2026: check-in. Main is still #554; client-data-553 and dup-data-2 (stacked) are Ready above and merge clean. Of the duplicate_data list, gpChatQueueTail (D2Multi ChatDlg.cpp) and gnCmpPoolArg (D2CMP CelCmp.cpp) are private statics too, so they join the 13:56 list rather than a branch.
