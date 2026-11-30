@@ -44,10 +44,6 @@ extern unsigned int gdwBitMasks_006CE268[]; // 0x006CE268
 int __fastcall SOUNDINST_PlaySound(int nSoundId, D2UnitStrc* pUnit, int nArg2, int nArg3, int nArg4); // 0x004B9A00
 void __stdcall PLRSKILLS_UpdateStateColor(D2UnitStrc* pUnit); // 0x004D97F0
 void __fastcall PLRSKILLS_StartStateOverlays(D2UnitStrc* pUnit, int nState); // 0x004D9920
-int __stdcall sub_K06_EmitGettier1(int nValue);
-void __stdcall sub_K06_EmitPuttier1(int nValue, int nOther);
-int __stdcall sub_K06_EmitGettier2(int nValue);
-void __stdcall sub_K06_EmitPuttier2(int nValue, int nOther);
 void __fastcall SOUNDINST_UpdateUnitHint(void* pUnitSfx, D2UnitStrc* pUnit, int bForce); // 0x004BA790
 
 
@@ -169,18 +165,6 @@ static inline int GetOverlay(short nOverlay)
     return nOverlay >= 0 ? nOverlay : -1;
 }
 
-static inline int GetThirdsTier(int nValue, int nTotal)
-{
-    const int nThird = nTotal / 3;
-    const int nTwoThirds = 2 * nThird;
-    int nTier = 3;
-    if (nValue < nThird)
-        nTier = 2;
-    if (nValue < nTwoThirds)
-        nTier -= 1;
-    return nTier;
-}
-
 // 0x004D8660
 static void __stdcall PLRSKILLS_OverlayVariants(D2UnitStrc* pUnit, int nOverlay)
 {
@@ -300,7 +284,7 @@ void __fastcall PLRSKILLS_ApplyStateMonster(D2UnitStrc* pUnit, int nState)
 }
 
 // 0x004D8A30
-static int __stdcall PLRSKILLS_GetThirdsTier(int nValue, int nTotal)
+static inline int __stdcall PLRSKILLS_GetThirdsTier(int nValue, int nTotal)
 {
     const int nThird = nTotal / 3;
     const int nTwoThirds = 2 * nThird;
@@ -371,7 +355,7 @@ void __fastcall PLRSKILLS_StateTieredOverlays(D2UnitStrc* pUnit, int nState)
     const int nOverlay3 = GetOverlay(pTxt->wOverlay[2]);
     const int nOverlay4 = GetOverlay(pTxt->wOverlay[3]);
     const int nOldTier = STATLIST_GetStatValue(pStatList, STAT_SHORTPARAM1, 0);
-    const int nTier = GetThirdsTier(nValue, nTotal);
+    const int nTier = PLRSKILLS_GetThirdsTier(nValue, nTotal);
     STATLIST_SetStatIfListIsValid(pStatList, STAT_SHORTPARAM1, nTier, 0);
     if (nTier > nOldTier)
     {
@@ -489,15 +473,9 @@ void __fastcall PLRSKILLS_StateAuraEffect(D2UnitStrc* pUnit, int nState)
     VIEW_StartTimedBox(5, nValue * 3 / 5, nValue * 2 / 5, nLevelId, 0);
 }
 
-void __stdcall sub_K06_Emittier1(int a, int b)
-{
-    const int v = sub_K06_EmitGettier1(a);
-    const int t = sub_K06_EmitGettier1(b);
-    sub_K06_EmitPuttier1(PLRSKILLS_GetThirdsTier(v, t), v);
-}
 
 // 0x004D8D60
-static int __stdcall sub_004D8D60_GetThirdsTier(int nValue, int nTotal)
+static inline int __stdcall sub_004D8D60_GetThirdsTier(int nValue, int nTotal)
 {
     const int nThird = nTotal / 3;
     const int nTwoThirds = 2 * nThird;
@@ -553,7 +531,7 @@ void __fastcall PLRSKILLS_StateTieredOverlayPairs(D2UnitStrc* pUnit, int nState)
     const int nOverlay2 = GetOverlay(pTxt->wOverlay[1]);
     const int nOverlay3 = GetOverlay(pTxt->wOverlay[2]);
     const int nOldTier = STATLIST_GetStatValue(pStatList, STAT_SHORTPARAM1, 0);
-    const int nTier = GetThirdsTier(nValue, nTotal);
+    const int nTier = sub_004D8D60_GetThirdsTier(nValue, nTotal);
     STATLIST_SetStatIfListIsValid(pStatList, STAT_SHORTPARAM1, nTier, 0);
     if (nTier > nOldTier)
     {
@@ -594,12 +572,6 @@ void __fastcall PLRSKILLS_StateTieredOverlayPairs(D2UnitStrc* pUnit, int nState)
     }
 }
 
-void __stdcall sub_K06_Emittier2(int a, int b)
-{
-    const int v = sub_K06_EmitGettier2(a);
-    const int t = sub_K06_EmitGettier2(b);
-    sub_K06_EmitPuttier2(sub_004D8D60_GetThirdsTier(v, t), v);
-}
 
 inline D2SkillsTxt* DATATBLS_GetSkillsTxtRecordStd(int nSkillId)
 {
