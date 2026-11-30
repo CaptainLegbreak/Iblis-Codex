@@ -57,7 +57,7 @@ struct Unit;
 
 int __fastcall SrvVerifyCreateNewGame(int nClientId, D2GSPacketClt66* pPacket); // 0x0052C330
 void __fastcall GAME_SendPacket0x5CToAllConnectedClients(D2GameStrc* pGame, D2ClientStrc* pClient); // 0x0052C500
-int __fastcall SrvVerifyJoinGame(int nClientId, unsigned short nGameId, unsigned char nPlayerClass, const char* szClientName, int nTokenId, char* pszInOutAccountName, int* pOutCharSaveTransactionToken, unsigned char nLocale, int*, int*, int*, int*, int); // 0x0052C690
+int __fastcall SrvVerifyJoinGame(int nClientId, unsigned short nGameId, unsigned char nPlayerClass, const char* szClientName, int nTokenId, char* pszInOutAccountName, int* pOutCharSaveTransactionToken, unsigned char nLocale, int*, int*, int*, int*, int nVersion); // 0x0052C690
 void __fastcall GAME_TriggerClientSave(D2ClientStrc* pClient, D2GameStrc* pGame); // 0x0052C900
 void __fastcall GAME_ProcessAdminMessage(void* pData,int nSize); // 0x0052CC20
 int __fastcall GAME_VerifyReceiveSaveFilePart(int nClientId); // 0x0052DB00
