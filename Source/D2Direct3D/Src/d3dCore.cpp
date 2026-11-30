@@ -450,7 +450,7 @@ void __fastcall sub_006BBCE0_Run(int a, int b, int c); // 0x006BBCE0
 
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(D2CriticalSectionStrc* pCriticalSection);
 
-D2D3DDeviceStrc* gpDevice_00970E78; // 0x00970E78
+D2D3DDeviceStrc* gpD3DDevice; // 0x00970E78
 
 int __cdecl D3DCORE_Close(); // 0x006B5550
 
@@ -731,7 +731,7 @@ extern "C" HRESULT __stdcall DirectDrawEnumerateA(LPDDENUMCALLBACKA pCallback, v
 
 void __cdecl LOGMANAGER_WriteLogLine(const char* szFormat, ...) throw();                                                  // 0x00410610
 
-void __fastcall D3DCORE_LogDDrawError(const char* szMessage, long hResult) throw();                      // 0x006B20E0
+void __fastcall D3DCORE_LogDDrawError(const char* szMessage, int hResult) throw();                      // 0x006B20E0
 
 void __fastcall D3DCORE_SaveVideoConfig(int nRender, int nDevice);                                     // 0x006B2F60
 
@@ -821,7 +821,7 @@ typedef char CheckD3DCapsSize[sizeof(D3DDEVICEDESC)==0xfc?1:-1];
 typedef char CheckIdentifierSize[sizeof(DDDEVICEIDENTIFIER)==0x428?1:-1];
 typedef char CheckRendererSize[sizeof(D2RendererInfoStrc)==0x3c0?1:-1];
 extern "C" char* __cdecl sub_00687330_Strncpy(char*,const char*,unsigned int); // 0x00687330
-void __fastcall D3DCORE_LogDDrawError(const char*,HRESULT) throw(); // 0x006B20E0
+void __fastcall D3DCORE_LogDDrawError(const char*,int) throw(); // 0x006B20E0
 int __stdcall D3DCORE_EnumerateDisplayMode(D2DDSurfaceDesc2Strc*,void*); // 0x006B3FD0
 int __stdcall D3D_EnumTextureFormatCallback(void*,void*); // 0x006B1B60
 extern IDirectDraw4* gpIDirectDraw4_00970E60; // 0x00970E60
@@ -2137,7 +2137,7 @@ int __fastcall D3DCORE_StartDraw(int clear, int unused, int unusedA, int unusedB
     gnAlphaBlendMode = 0;
     gnFilterMode = 0;
     D3D_SetAmbientColor(255, 255, 255);
-    long result = gpDevice_00970E78->lpVtbl->BeginScene(gpDevice_00970E78);
+    long result = gpD3DDevice->lpVtbl->BeginScene(gpD3DDevice);
     if (result) D3DCORE_ShowD3DError("BeginScene failed!", result);
     return 1;
 }
@@ -2145,7 +2145,7 @@ int __fastcall D3DCORE_StartDraw(int clear, int unused, int unusedA, int unusedB
 // 0x006B57D0
 int __cdecl D3DCORE_EndDraw()
 {
-    const long nResult = gpDevice_00970E78->lpVtbl->EndScene(gpDevice_00970E78);
+    const long nResult = gpD3DDevice->lpVtbl->EndScene(gpD3DDevice);
     if (nResult)
     {
         D3DCORE_ShowD3DError("EndScene failed!", nResult);

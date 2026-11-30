@@ -137,7 +137,7 @@ extern "C" const char gszFailedToUnlockMemorySurface[]; // 0x006FC284
 
 extern "C" const char gszFailedToLockMemorySurface[]; // 0x006FC2A4
 
-extern D2D3DDeviceStrc* gpDevice_00970E78; // 0x00970E78
+extern D2D3DDeviceStrc* gpD3DDevice; // 0x00970E78
 
 D2VertexBufferStrc* gpVertexBuffer;        // 0x00970F3C
 
@@ -342,7 +342,7 @@ static int __stdcall D3DSPRITE_UploadTexture(D2SpriteInfoStrc* ptInfo, int nMode
     {
         D3DTEXTURECACHE_MoveToTail(pPool, tLocation->nIndex);
         D2TexturePoolEntryStrc* pHit = &pPool->pEntries[tLocation->nIndex - 1];
-        hResult = gpDevice_00970E78->lpVtbl->SetTexture(gpDevice_00970E78, 0, pHit->pTexture);
+        hResult = gpD3DDevice->lpVtbl->SetTexture(gpD3DDevice, 0, pHit->pTexture);
         if (hResult)
         {
             D3DCORE_ShowD3DError(gszSetTextureFailed, hResult);
@@ -452,7 +452,7 @@ static int __stdcall D3DSPRITE_UploadTexture(D2SpriteInfoStrc* ptInfo, int nMode
         pEntry->pTexture->lpVtbl->Load(pEntry->pTexture, pSource);
     }
 
-    hResult = gpDevice_00970E78->lpVtbl->SetTexture(gpDevice_00970E78, 0, pEntry->pTexture);
+    hResult = gpD3DDevice->lpVtbl->SetTexture(gpD3DDevice, 0, pEntry->pTexture);
     }
     if (hResult)
     {
@@ -529,7 +529,7 @@ static void __stdcall D3DSPRITE_DrawTexturedQuad(int nOffsetX, int nOffsetY, uns
     pVertices[3].dwColor = pVertices[2].dwColor;
 
     gpVertexBuffer->lpVtbl->Unlock(gpVertexBuffer);
-    gpDevice_00970E78->lpVtbl->DrawPrimitiveVB(gpDevice_00970E78, 6, gpVertexBuffer, gnVertexBufferPos, 4, 0x1C);
+    gpD3DDevice->lpVtbl->DrawPrimitiveVB(gpD3DDevice, 6, gpVertexBuffer, gnVertexBufferPos, 4, 0x1C);
 
     gnVertexBufferPos += 4;
     if (gnVertexBufferPos > 0x2B)
@@ -618,7 +618,7 @@ static int __stdcall D3DSPRITE_DrawSpriteQuad(D2SpriteInfoStrc* pSprite, int nX,
     pVertices[3].fV = fV0;
 
     gpVertexBuffer->lpVtbl->Unlock(gpVertexBuffer);
-    gpDevice_00970E78->lpVtbl->DrawPrimitiveVB(gpDevice_00970E78, 6, gpVertexBuffer, gnVertexBufferPos, 4, 0x1C);
+    gpD3DDevice->lpVtbl->DrawPrimitiveVB(gpD3DDevice, 6, gpVertexBuffer, gnVertexBufferPos, 4, 0x1C);
     gnVertexBufferPos += 4;
     if (gnVertexBufferPos > 43)
     {
@@ -773,7 +773,7 @@ int __fastcall D3DSPRITE_DrawFlatSprite(D2GfxDataStrc* pData, int nX, int nY, un
 		pLocked += gnVertexBufferPos;
 		memcpy(pLocked, pVertices, sizeof(pVertices));
 		gpVertexBuffer->lpVtbl->Unlock(gpVertexBuffer);
-		gpD3DDevice_00970E78->lpVtbl->DrawPrimitiveVB(gpD3DDevice_00970E78, 6, gpVertexBuffer, gnVertexBufferPos, 4, 0x1C);
+		gpD3DDevice->lpVtbl->DrawPrimitiveVB(gpD3DDevice, 6, gpVertexBuffer, gnVertexBufferPos, 4, 0x1C);
 
 		gnVertexBufferPos += 4;
 		if (gnVertexBufferPos > 43)
