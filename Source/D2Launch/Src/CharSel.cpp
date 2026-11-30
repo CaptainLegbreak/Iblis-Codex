@@ -187,9 +187,9 @@ static D2WinControlStrc* gpControl_00779DD0;        // 0x00779DD0
 
 static int gnLastValue;        // 0x00779DCC
 
-int __stdcall CHARSEL_OnCreateAccountTick(SMSGHANDLER_PARAMS* pMsg); // 0x0043B8E0
+int __stdcall CHARSEL_OnCreateAccountTick(int nArg); // 0x0043B8E0
 
-int __stdcall CHARSEL_OnChangePasswordTick(SMSGHANDLER_PARAMS* pMsg); // 0x0043B940
+int __stdcall CHARSEL_OnChangePasswordTick(int nArg); // 0x0043B940
 
 D2RecordHandlerFn gpfnPrevHandler; // 0x007A2764
 
@@ -2636,9 +2636,9 @@ int __stdcall CHARSEL_OnName(SMSGHANDLER_PARAMS* pMsg)
 int gfCharSelCancelled; // 0x0077AC04
 static int gbConnecting; // 0x0077AC0C
 
-int __stdcall CHARSEL_OnDownloadTick(SMSGHANDLER_PARAMS* pMsg); // 0x0043B850
+int __stdcall CHARSEL_OnDownloadTick(int nArg); // 0x0043B850
 
-int __stdcall CHARSEL_OnLogonTick(SMSGHANDLER_PARAMS* pMsg); // 0x0043B890
+int __stdcall CHARSEL_OnLogonTick(int nArg); // 0x0043B890
 
 void __cdecl MAINMENUS_DestroyStatusScreen(); // 0x0042F880
 
@@ -2648,11 +2648,11 @@ int __stdcall sub_00436E90_AlwaysOne(int nArg); // 0x00436E90
 
 int __cdecl MAINMENUS_IsConnectCancelled(); // 0x00436EA0
 
-int __stdcall CHARSEL_OnLogonTick(SMSGHANDLER_PARAMS* pMsg); // 0x0043B890
+int __stdcall CHARSEL_OnLogonTick(int nArg); // 0x0043B890
 
-int __stdcall CHARSEL_OnCreateAccountTick(SMSGHANDLER_PARAMS* pMsg); // 0x0043B8E0
+int __stdcall CHARSEL_OnCreateAccountTick(int nArg); // 0x0043B8E0
 
-int __stdcall CHARSEL_OnChangePasswordTick(SMSGHANDLER_PARAMS* pMsg); // 0x0043B940
+int __stdcall CHARSEL_OnChangePasswordTick(int nArg); // 0x0043B940
 
 int __fastcall CHARSEL_HandleStatus(D2StatusStrc* pStatus); // 0x0043B9F0
 
@@ -2667,7 +2667,7 @@ int __stdcall MAINMENUS_UpdateConnectStatus(int nArg); // 0x004374F0
 
 void __cdecl MAINMENUS_CreateStatusScreen(); // 0x00437550
 
-int __stdcall CHARSEL_OnDownloadTick(SMSGHANDLER_PARAMS* pMsg); // 0x0043B850
+int __stdcall CHARSEL_OnDownloadTick(int nArg); // 0x0043B850
 
 void __stdcall Unload(int nValue); // 0x00517ED0
 
