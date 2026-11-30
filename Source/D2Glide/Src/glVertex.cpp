@@ -1,14 +1,12 @@
 #include "D2Glide.h"
 #include "D2DrlgMaps.h"
 #include "D2DDrawApi.h"
+#include "D2GlideDecls.h"
+#include "D2GlideApi.h"
 
 unsigned char* gpBlendTable; // 0x00880B5C
 
 int* gpnPerspectiveTable; // 0x00880B6C
-
-extern unsigned char* sgbSmack8BitBuffer; // 0x00880BF0
-
-extern D2GfxSettingsStrc* gpGfxSettings; // 0x007C9148
 
 extern unsigned char* gpBlendTable; // 0x00880B5C
 
