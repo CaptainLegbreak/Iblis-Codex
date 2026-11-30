@@ -1447,7 +1447,7 @@ void __fastcall SCMD_HandleAttributeUpdate(D2GSPacketSrv20Strc* pPacket)
 }
 
 // 0x0045D8C0
-static void __stdcall SCMD_AddSignedByteOffsets(short nBaseY, short* pX, short* pY, short nBaseX, unsigned char nDY, unsigned char nDX)
+static inline void __stdcall SCMD_AddSignedByteOffsets(short nBaseY, short* pX, short* pY, short nBaseX, unsigned char nDY, unsigned char nDX)
 {
     int nOffsetX = nDX;
     int nOffsetY = nDY;
@@ -1653,11 +1653,6 @@ void __fastcall SCMD_HandlePreloadMonster(const D2GSPacketSrvA4* pPacket)
     }
 }
 
-void __fastcall sub_U05_Emit_0045D8C0(unsigned char* pBytes, short* pBase, short* pOut)
-{
-    SCMD_AddSignedByteOffsets(pBase[1], &pOut[0], &pOut[1], pBase[0], pBytes[1], pBytes[0]);
-    SCMD_AddSignedByteOffsets(pBase[3], &pOut[2], &pOut[3], pBase[2], pBytes[3], pBytes[2]);
-}
 
 // 0x0045D900
 static void SCMD_ReadVitalsUpdate(unsigned char* pData, D2Packet18RecordStrc* pRecord)
@@ -1692,11 +1687,10 @@ void __fastcall SCMD_HandleVitalsUpdate(unsigned char* pPacket)
     STATLIST_SetUnitStat(pPlayer, STAT_STAMINA, tRecord.nStamina << 8, 0);
     STATLIST_SetUnitStat(pPlayer, STAT_HPREGEN, tRecord.nValue07, 0);
     STATLIST_SetUnitStat(pPlayer, STAT_MANARECOVERY, tRecord.nValue08, 0);
-    int nDeltaX = tRecord.nDeltaX;
-    int nDeltaY = tRecord.nDeltaY;
-    if (nDeltaX > 0x80) nDeltaX -= 0x100;
-    if (nDeltaY > 0x80) nDeltaY -= 0x100;
-    UNITMODE_SetPosition(pPlayer, tRecord.nX, tRecord.nY, 0, (unsigned short)(tRecord.nX + nDeltaX), (unsigned short)(tRecord.nY + nDeltaY));
+    short nTargetX;
+    short nTargetY;
+    SCMD_AddSignedByteOffsets(tRecord.nY, &nTargetX, &nTargetY, tRecord.nX, tRecord.nDeltaY, tRecord.nDeltaX);
+    UNITMODE_SetPosition(pPlayer, tRecord.nX, tRecord.nY, 0, (unsigned short)nTargetX, (unsigned short)nTargetY);
     if (nLife && pPlayer->dwAnimMode == 0x11)
     {
         UNITMODE_SetUnitMode(pPlayer, 5);
@@ -1733,11 +1727,10 @@ void __fastcall SCMD_HandleVitalsAndPosition(unsigned char* pPacket)
     STATLIST_SetUnitStat(pPlayer, STAT_HITPOINTS, nLife, 0);
     STATLIST_SetUnitStat(pPlayer, STAT_MANA, tRecord.nMana << 8, 0);
     STATLIST_SetUnitStat(pPlayer, STAT_STAMINA, tRecord.nStamina << 8, 0);
-    int nDeltaX = tRecord.nDeltaX;
-    int nDeltaY = tRecord.nDeltaY;
-    if (nDeltaX > 0x80) nDeltaX -= 0x100;
-    if (nDeltaY > 0x80) nDeltaY -= 0x100;
-    UNITMODE_SetPosition(pPlayer, tRecord.nX, tRecord.nY, 0, (unsigned short)(tRecord.nX + nDeltaX), (unsigned short)(tRecord.nY + nDeltaY));
+    short nTargetX;
+    short nTargetY;
+    SCMD_AddSignedByteOffsets(tRecord.nY, &nTargetX, &nTargetY, tRecord.nX, tRecord.nDeltaY, tRecord.nDeltaX);
+    UNITMODE_SetPosition(pPlayer, tRecord.nX, tRecord.nY, 0, (unsigned short)nTargetX, (unsigned short)nTargetY);
     if (nLife && pPlayer->dwAnimMode == 0x11)
     {
         UNITMODE_SetUnitMode(pPlayer, 5);
@@ -1769,11 +1762,10 @@ void __fastcall SCMD_HandleWalkVerify(unsigned char* pPacket)
         return;
     }
     STATLIST_SetUnitStat(pPlayer, STAT_STAMINA, tRecord.nStamina << 8, 0);
-    int nDeltaX = tRecord.nDeltaX;
-    int nDeltaY = tRecord.nDeltaY;
-    if (nDeltaX > 0x80) nDeltaX -= 0x100;
-    if (nDeltaY > 0x80) nDeltaY -= 0x100;
-    UNITMODE_SetPosition(pPlayer, tRecord.nX, tRecord.nY, 0, (unsigned short)(tRecord.nX + nDeltaX), (unsigned short)(tRecord.nY + nDeltaY));
+    short nTargetX;
+    short nTargetY;
+    SCMD_AddSignedByteOffsets(tRecord.nY, &nTargetX, &nTargetY, tRecord.nX, tRecord.nDeltaY, tRecord.nDeltaX);
+    UNITMODE_SetPosition(pPlayer, tRecord.nX, tRecord.nY, 0, (unsigned short)nTargetX, (unsigned short)nTargetY);
 }
 
 // 0x0045DCD0
