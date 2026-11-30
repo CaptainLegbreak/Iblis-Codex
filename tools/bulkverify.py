@@ -87,9 +87,15 @@ def header_index():
     return _index
 
 
+_inc_memo = {}
+
+
 def includes(path, seen=None):
     """Headers a file includes, directly or through other headers (by file name, as the build's /I paths do)."""
-    seen = set() if seen is None else seen
+    if seen is None:
+        if path not in _inc_memo:
+            _inc_memo[path] = includes(path, set())
+        return _inc_memo[path]
     try:
         text = open(os.path.join(ROOT, path), encoding="latin-1").read()
     except OSError:
@@ -150,25 +156,43 @@ def main():
         print("nothing to verify"); return 0
     reverted = {}                                   # file -> the unit and reason that sent it back
     ok = False
+
+    def send_back(bad):
+        now = set(changed_files())
+        for u in bad:
+            w = why(u)
+            targets = [u] if u in now else sorted(h for h in includes(u) if h in now)
+            if not targets:
+                sys.exit("%s is unequal but nothing it includes was changed (%s); main itself is not clean?" % (u, w))
+            for t in targets:
+                reverted.setdefault(t, []).append("%s %s" % (u, w))
+            revert(targets, base)
+
+    # quick rounds first: only the changed units and the units that include a changed header
+    units = [u["file"] for u in json.load(open(os.path.join(ROOT, "build", "units.json")))["units"]]
     for n in range(1, rounds + 1):
+        now = set(changed_files())
+        hs = set(f for f in now if f.lower().endswith(HDR))
+        todo = sorted(u for u in units if u in now or (hs and includes(u) & hs))
+        if not todo:
+            break
+        r = subprocess.run([sys.executable, "tools/build.py", "-j", jobs, "--files", ",".join(todo)], cwd=ROOT,
+                           env=ENV, capture_output=True, text=True)
+        bad = sorted(set(re.findall(r"^\s+(\S+): (?:NOT_ALL_EQUAL|COMPILE_ERROR|MISSING_GEN)", r.stdout, re.M)))
+        print("quick round %d: %d units built, %d unequal" % (n, len(todo), len(bad)), flush=True)
+        if not bad:
+            break
+        send_back(bad)
+    for n in range(1, rounds + 1):
+        if not changed_files():
+            break
         ok, bad, out = full_build(jobs)
         print("round %d: %s, %d units unequal" % (n, "clean" if ok else "not clean", len(bad)), flush=True)
         if ok:
             break
         if not bad:
             sys.exit("the build failed without naming a unit:\n" + out[-3000:])
-        now = set(changed_files())
-        for u in bad:
-            w = why(u)
-            if u in now:
-                targets = [u]
-            else:
-                targets = sorted(h for h in includes(u) if h in now)
-            if not targets:
-                sys.exit("%s is unequal but nothing it includes was changed (%s); main itself is not clean?" % (u, w))
-            for t in targets:
-                reverted.setdefault(t, []).append("%s %s" % (u, w))
-            revert(targets, base)
+        send_back(bad)
         if not changed_files():
             print("everything reverted"); break
     kept = changed_files()
