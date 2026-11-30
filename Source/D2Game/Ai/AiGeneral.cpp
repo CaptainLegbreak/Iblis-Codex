@@ -25,7 +25,7 @@ void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char
 
 D2UnitStrc* __fastcall SUNIT_GetServerUnit(D2GameStrc* ptGame, int nUnitType, int nUnitGUID); // 0x00552F60
 
-void __fastcall FOG_FreeServerMemory(D2PoolSystemStrc* pMemPool, void* pMemory, const char* szFile, int nLine, int n0); // 0x0040B480
+int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char* szFile, int nLine, int n0); // 0x0040B480
 
 #include "D2GameFuncs.h"
 
@@ -219,7 +219,7 @@ void __fastcall AIGENERAL_FreeCurrentAiCommand(D2GameStrc* pGame, D2UnitStrc* pU
         pAiControl->pCurrentCmd = 0;
     }
 
-    FOG_FreeServerMemory(pGame->pMemoryPool, pCurrentCmd, ".\\Ai\\AiGeneral.cpp", 0xA1, 0);
+    FOG_FreePool(pGame->pMemoryPool, pCurrentCmd, ".\\Ai\\AiGeneral.cpp", 0xA1, 0);
 }
 
 // 0x0058ED80
@@ -250,7 +250,7 @@ static void AIGENERAL_FreeAiControlCommands(D2GameStrc* pGame, D2AiControlStrc* 
             pAiControl->pCurrentCmd = 0;
         }
 
-        FOG_FreeServerMemory(pGame->pMemoryPool, pCurrentCmd, ".\\Ai\\AiGeneral.cpp", 196, 0);
+        FOG_FreePool(pGame->pMemoryPool, pCurrentCmd, ".\\Ai\\AiGeneral.cpp", 196, 0);
     }
 }
 
@@ -407,11 +407,11 @@ void __fastcall AIGENERAL_FreeAiControl(D2GameStrc* pGame, D2AiControlStrc* pAiC
     for (D2MinionListStrc* i = pAiControl->pMinionList; i; i = pNext)
     {
         pNext = i->pNext;
-        FOG_FreeServerMemory(pGame->pMemoryPool, i, ".\\Ai\\AiGeneral.cpp", 582, 0);
+        FOG_FreePool(pGame->pMemoryPool, i, ".\\Ai\\AiGeneral.cpp", 582, 0);
     }
 
     AIGENERAL_FreeAiControlCommands(pGame, pAiControl);
-    FOG_FreeServerMemory(pGame->pMemoryPool, pAiControl, ".\\Ai\\AiGeneral.cpp", 413, 0);
+    FOG_FreePool(pGame->pMemoryPool, pAiControl, ".\\Ai\\AiGeneral.cpp", 413, 0);
 }
 
 // 0x0058EF40

@@ -25,7 +25,7 @@ void* __fastcall FOG_AsyncDataGetBuffer(AsyncData* pAsync); // 0x0040A9E0
 
 void __fastcall FOG_AsyncDataFree(AsyncData* pAsync); // 0x0040AB00
 
-void __fastcall FOG_FreeServerMemory(D2PoolSystemStrc* pMemPool, void* pMemory, const char* szFile, int nLine, int n0); // 0x0040B480
+int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char* szFile, int nLine, int n0); // 0x0040B480
 
 PixelDataFreeCallback __fastcall CelGetHardwareFreeCallback(struct D2CmpGfxHashStrc* pHash); // 0x00601A40
 
@@ -251,7 +251,7 @@ void __fastcall GfxHashFreeEntry(D2CmpGfxHashStrc* pHash, int nUnused, D2PoolSys
 
             if (pBlocks)
             {
-                FOG_FreeServerMemory(pMemPool, pBlocks, ".\\SRC\\GfxHash.cpp", 0x82, 0);
+                FOG_FreePool(pMemPool, pBlocks, ".\\SRC\\GfxHash.cpp", 0x82, 0);
             }
         }
 
@@ -259,7 +259,7 @@ void __fastcall GfxHashFreeEntry(D2CmpGfxHashStrc* pHash, int nUnused, D2PoolSys
         pInfo->tHeader.pAsync = 0;
     }
 
-    FOG_FreeServerMemory(pMemPool, pEntry, ".\\SRC\\GfxHash.cpp", 0x8E, 0);
+    FOG_FreePool(pMemPool, pEntry, ".\\SRC\\GfxHash.cpp", 0x8E, 0);
 }
 
 // 0x0060AAF0

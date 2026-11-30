@@ -268,7 +268,7 @@ int __stdcall MONSTERS_GetSpawnMode_XY(D2UnitStrc* pMonster, int bFromMonster, i
             const int nSpawn = pMonStatsTxtRecord->wSpawn;
             if (pX)
             {
-                *pX = UNITS_GetXPosition(pMonster) + pMonStatsTxtRecord->nSpawnX;
+                *pX = CLIENTS_GetUnitX(pMonster) + pMonStatsTxtRecord->nSpawnX;
             }
 
             if (pY)
@@ -295,7 +295,7 @@ int __stdcall MONSTERS_GetSpawnMode_XY(D2UnitStrc* pMonster, int bFromMonster, i
         {
             if (pX)
             {
-                *pX = UNITS_GetXPosition(pMonster);
+                *pX = CLIENTS_GetUnitX(pMonster);
             }
 
             if (pY)
