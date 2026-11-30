@@ -1,5 +1,5 @@
 #pragma once
-// The squelch list D2Common keeps for the chat (sub_00611560_GetSquelchList): names squelched and texts
+// The squelch list D2Common keeps for the chat (IGNORELIST_GetOrCreateIgnoreList): names squelched and texts
 // filtered, called through its vtable.
 
 class D2SquelchListStrc
