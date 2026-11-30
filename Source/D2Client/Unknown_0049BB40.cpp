@@ -31,10 +31,7 @@ static inline void TEXT_SetSlotCount(D2PartyRowStrc* pRow, int nSlot)
         pRow->aSlots[nSlot].nFrame = 1;
 }
 
-void __fastcall sub_M110_Emit_0049BB40(D2PartyRowStrc* pRow, int nSlot)
-{
-    TEXT_SetSlotCount(pRow, nSlot + 1);
-}
+
 
 int gbRosterButtonDown; // 0x007BF030
 
@@ -108,8 +105,7 @@ void __stdcall TEXT_OnRosterMouseDown(SMSGHANDLER_PARAMS* pMsg)
                 }
                 else if (sub_M165_InSlot(pRow->aSlots[i].nX, pRow->aSlots[i].nY, 0x35))
                 {
-                    if (pRow->aSlots[i].nState != 1)
-                        pRow->aSlots[i].nFrame = 1;
+                    TEXT_SetSlotCount(pRow, i);
                     pRow->aSlots[i].bActive = 1;
                     gbRosterMode = 1;
                     pMsg->bReturn = 1;
@@ -143,10 +139,7 @@ static inline bool TEXT_IsPointInRect(int nX, int nY)
     return false;
 }
 
-int __stdcall sub_M113_Emit_0049C470(int nX, int nY)
-{
-    return TEXT_IsPointInRect(nX, nY) ? 3 : 7;
-}
+
 
 // 0x0049C560
 void __cdecl TEXT_ResetSelection()
@@ -523,7 +516,7 @@ void __stdcall TEXT_WaypointMouseDown(SMSGHANDLER_PARAMS* pMsg)
     }
 
     gnWaypointSelected = -1;
-    if (nX >= 0x111 && nX <= 0x111 + 0x23 && nY >= 0x183 && nY <= 0x183 + 0x21)
+    if (TEXT_IsPointInRect(nX, nY))
     {
         gbWaypointClosePressed = true;
         SOUNDINST_PlaySound(4, 0, 0, 0, 0);
