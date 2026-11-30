@@ -111,6 +111,7 @@ extern int gnDummyK_57;
 #include "D2WinApi.h"
 #include "FogApi.h"
 #include "StormApi.h"
+#include "D2WinApi2.h"
 
 
 #pragma intrinsic(memset)
@@ -173,12 +174,6 @@ int __fastcall NPCMENU_GetTradeCostText(D2UnitStrc* pItem, int nArg, int* pOut, 
 void __fastcall SKILLDESC_BuildPropText(D2UnitStrc* pItem, Unicode* wszText, int nUnused, int bFlag, const Unicode* wszExtra); // 0x004E6410
 
 void __fastcall SKILLDESC_BuildSocketFillerText(D2UnitStrc* pItem, Unicode* pText, int nMaxLength);                            // 0x004E6850
-
-void __fastcall D2Win_10129_DrawFramedText(const Unicode* wszText, int nX, int nY, int nArg4, int nArg5);    // 0x00502280
-
-void __fastcall D2Win_10131_GetTextDimensions(const Unicode* pText, int* pWidth, int* pHeight);             // 0x00502520
-
-
 
 Unicode* __fastcall sub_005267E0(Unicode* pDst, const Unicode* pSrc);                                     // 0x005267E0
 
@@ -335,10 +330,6 @@ Unicode* __cdecl MONSTER_GetTradePartnerName(); // 0x004B9060
 int __cdecl MONSTER_GetSecondaryTradeGold();                                                                                 // 0x004B90F0
 
 int __cdecl MONSTER_GetPrimaryTradeGold();                                                                                 // 0x004B9100
-
-int __fastcall D2Win_10121_GetTextWidth(const Unicode* wszText);                                             // 0x00501820
-
-void __fastcall D2Win_10117_DrawText(const Unicode* wszText, int nX, int nY, int nColor, int bCentered);          // 0x00502320
 
 int __stdcall UNITS_GetStashGoldLimit(D2UnitStrc* pUnit);                                                            // 0x00623460
 
