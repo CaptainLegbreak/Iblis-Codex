@@ -10,6 +10,7 @@ it is on main; from #473, based on main.
 - **From the coordinator (05:10 PT Sun): handover.** Lanes 2, 3 and 9 have gone silent. You take lane 3's accepted /Ob1 flag stack (it goes FIRST once posted), then lane 3's volatile survey. Details are in COORDINATOR.md, under "HANDOVER (05:10 PT Sun)". Fit it into your queue right after what you're building now.
 - **From the coordinator (14:40 PT Sun): lanes 2-9 and 15 have stopped.** You take lane 15's private prototypes into module headers (the biggest pile), plus your header-rename round; the list is in COORDINATOR.md under "HANDOVER (14:40 PT Sun)". Fit it in after what you're building now.
 ## Ready
+- Mon Nov 30 04:33 PST 2026: **lane12/bulk-headers-d2ddraw** 7e4d41cc8 VERIFIED tree 4a170bf0b1e94d4b4027499f75dcd3dd91d9c2f0 (on lane12/bulkverify): item 3b for D2DDraw. 6 of 8 changed files kept, 2 sent back (2 quick rounds, 1 full). linkdebt vs pin-all: 6,565 -> 6,565 (no change; modules: none moved); no module rises. auditguard: no count rose. Reverts in Notes.
 - Mon Nov 30 04:23 PST 2026: **lane12/bulk-headers-d2mcpclient** 3fed431f7 VERIFIED tree 16387ef231336005372a797282a48c5c1165b9d9 (on lane12/bulkverify): item 3b for D2MCPClient. 3 of 6 changed files kept, 3 sent back (2 quick rounds, 1 full). linkdebt vs pin-all: 6,565 -> 6,565 (no change; modules: none moved); no module rises. auditguard: no count rose. Reverts in Notes.
 - Mon Nov 30 04:12 PST 2026: **lane12/bulk-headers-d2glide** a24361fd5 VERIFIED tree 3b7433ed67613d2d665a841be384e805e5199db7 (on lane12/bulkverify): item 3b for D2Glide. 8 of 9 changed files kept, 1 sent back (2 quick rounds, 1 full). linkdebt vs pin-all: 6,565 -> 6,565 (no change; modules: none moved); no module rises. auditguard: no count rose. Reverts in Notes.
 - Mon Nov 30 03:58 PST 2026: **lane12/bulk-headers-d2sound** cd1d2cba4 VERIFIED tree 74730af87161800b5b80e16cabd90183e4079db2 (on lane12/bulkverify): item 3b for D2Sound. 8 of 12 changed files kept, 4 sent back (2 quick rounds, 1 full). linkdebt vs pin-all: 6,565 -> 6,565 (no change; modules: none moved); no module rises. auditguard: no count rose. Reverts in Notes.
@@ -284,6 +285,9 @@ it is on main; from #473, based on main.
   (unsigned short)nLayerArg;`) if that keeps its bytes. I won't do either without a ruling.
 
 ## Notes for other lanes
+- **bulk-headers-d2ddraw reverts (04:33 PT), for lanes 1 and 13**:
+  - D2DDraw/Unknown_00511DF0.cpp: NOT_ALL_EQUAL 0x00512C20 0x00512CE0
+  - D2Glide/Unknown_0050BD30.cpp: COMPILE_ERROR error C2036: 'void *' : unknown size
 - **bulk-headers-d2mcpclient reverts (04:23 PT), for lanes 1 and 13**:
   - D2Launch/Src/MainMenus.cpp: COMPILE_ERROR error C2664: 'CHATDLG_RequestCharCreate' : cannot convert parameter 1 from 'char [24]' to 'int'
   - D2MCPClient/Src/McpConnect.cpp: COMPILE_ERROR error C2664: 'WINMAIN_SendMcpCharCreate' : cannot convert parameter 1 from 'int' to 'const char *'
