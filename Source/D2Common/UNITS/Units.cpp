@@ -2119,7 +2119,7 @@ void __stdcall UNITS_FreePlayerData(D2PoolSystemStrc* pMemPool, D2UnitStrc* ptUn
 
     sub_0066A260_PlayerDataFreeHook(ptUnit);
 
-    FOG_FreeServerMemory(pMemPool, ptUnit->pPlayerData, ".\\UNITS\\Units.cpp", 3958, 0);
+    FOG_FreePool(pMemPool, ptUnit->pPlayerData, ".\\UNITS\\Units.cpp", 3958, 0);
     ptUnit->pPlayerData = 0;
 }
 
@@ -3509,7 +3509,7 @@ void __stdcall UNITS_FreeStaticPath(D2UnitStrc* pUnit)
 {
     if (pUnit->pStaticPath)
     {
-        FOG_FreeServerMemory(pUnit->pMemoryPool, pUnit->pStaticPath, ".\\UNITS\\Units.cpp", 5419, 0);
+        FOG_FreePool(pUnit->pMemoryPool, pUnit->pStaticPath, ".\\UNITS\\Units.cpp", 5419, 0);
     }
 }
 

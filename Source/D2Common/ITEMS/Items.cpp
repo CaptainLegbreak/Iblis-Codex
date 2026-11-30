@@ -626,7 +626,7 @@ void __stdcall ITEMS_FreeItemData(D2PoolSystemStrc* pMemPool, D2UnitStrc* pItem)
         INVENTORY_RemoveItem(pItem);
         if (pItem->pItemData)
         {
-            FOG_FreeServerMemory(pMemPool, pItem->pItemData, ".\\ITEMS\\Items.cpp", 266, 0);
+            FOG_FreePool(pMemPool, pItem->pItemData, ".\\ITEMS\\Items.cpp", 266, 0);
         }
     }
 }

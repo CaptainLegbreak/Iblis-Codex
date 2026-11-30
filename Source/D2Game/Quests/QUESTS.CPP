@@ -200,7 +200,7 @@ void __fastcall sub_0058CFD0(D2GameStrc* pGame, D2UnitStrc* pUnit); // 0x0058CFD
 
 void __fastcall ACT5Q3_RemoveNihlathakFromTown(D2GameStrc* pGame, D2UnitStrc* pUnit); // 0x00589540
 
-void __fastcall FOG_FreeServerMemory(D2PoolSystemStrc* pMemPool, void* pMemory, const char* szFile, int nLine, int n0); // 0x0040B480
+int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pMemory, const char* szFile, int nLine, int n0); // 0x0040B480
 
 
 
@@ -353,7 +353,7 @@ void __fastcall QUESTS_FreeChainRecord(D2GameStrc* pGame, D2QuestChainStrc* pRec
     while (pRecord)
     {
         D2QuestChainStrc* pNext = pRecord->pNext;
-        FOG_FreeServerMemory(pGame->pMemoryPool, pRecord, gszQuestsSourceFile, 80, 0);
+        FOG_FreePool(pGame->pMemoryPool, pRecord, gszQuestsSourceFile, 80, 0);
         pRecord = pNext;
     }
 }
@@ -551,19 +551,19 @@ void __fastcall QUESTS_QuestFree(D2GameStrc* pGame)
     {
         D2QuestDataStrc* pPrevQuestData = pQuestData->pPrev;
         if (pQuestData->pQuestDataEx)
-            FOG_FreeServerMemory(pGame->pMemoryPool, pQuestData->pQuestDataEx, gszQuestsSourceFile, 0x1DF, 0);
-        FOG_FreeServerMemory(pGame->pMemoryPool, pQuestData, gszQuestsSourceFile, 0x1E1, 0);
+            FOG_FreePool(pGame->pMemoryPool, pQuestData->pQuestDataEx, gszQuestsSourceFile, 0x1DF, 0);
+        FOG_FreePool(pGame->pMemoryPool, pQuestData, gszQuestsSourceFile, 0x1E1, 0);
         pQuestData = pPrevQuestData;
     }
     D2QuestTimerStrc* pTimer = pQuestControl->pTimer;
     while (pTimer)
     {
         D2QuestTimerStrc* pNextTimer = pTimer->pNext;
-        FOG_FreeServerMemory(pGame->pMemoryPool, pTimer, gszQuestsSourceFile, 0x1E8, 0);
+        FOG_FreePool(pGame->pMemoryPool, pTimer, gszQuestsSourceFile, 0x1E8, 0);
         pTimer = pNextTimer;
     }
     QUESTRECORD_FreeRecord(pGame->pMemoryPool, pQuestControl->pQuestFlags);
-    FOG_FreeServerMemory(pGame->pMemoryPool, pQuestControl, gszQuestsSourceFile, 0x1EC, 0);
+    FOG_FreePool(pGame->pMemoryPool, pQuestControl, gszQuestsSourceFile, 0x1EC, 0);
 }
 
 // 0x005438B0
@@ -907,13 +907,13 @@ void __fastcall QUESTS_QuestUpdater(D2GameStrc* pGame)
                 if (!pPrev)
                 {
                     pQuestControl->pTimer = pTimer->pNext;
-                    FOG_FreeServerMemory(pGame->pMemoryPool, pTimer, gszQuestsSourceFile, 0x3F7, 0);
+                    FOG_FreePool(pGame->pMemoryPool, pTimer, gszQuestsSourceFile, 0x3F7, 0);
                     pTimer = 0;
                 }
                 else
                 {
                     pPrev->pNext = pTimer->pNext;
-                    FOG_FreeServerMemory(pGame->pMemoryPool, pTimer, gszQuestsSourceFile, 0x3FE, 0);
+                    FOG_FreePool(pGame->pMemoryPool, pTimer, gszQuestsSourceFile, 0x3FE, 0);
                     pTimer = pPrev;
                 }
             }
@@ -2348,7 +2348,7 @@ void __fastcall QUESTS_RemoveTimer(D2QuestDataStrc* pQuest, QUESTUPDATE pfUpdate
                 pQuestControl->pTimer = pTimer->pNext;
             else
                 pPrev->pNext = pTimer->pNext;
-            FOG_FreeServerMemory(pQuest->pGame->pMemoryPool, pTimer, gszQuestsSourceFile, 1086, 0);
+            FOG_FreePool(pQuest->pGame->pMemoryPool, pTimer, gszQuestsSourceFile, 1086, 0);
             return;
         }
         pPrev = pTimer;

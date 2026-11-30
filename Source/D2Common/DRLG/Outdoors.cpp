@@ -506,7 +506,7 @@ static void DRLGOUTDOORS_ScaleAndMergeVertices(D2PoolSystemStrc* pMemPool, D2Drl
             pVertex->pNext = pNextVertex->pNext;
             pVertex->dwFlags |= pNextVertex->dwFlags;
             pVertex->nDirection = pNextVertex->nDirection;
-            FOG_FreeServerMemory(pMemPool, pNextVertex, ".\\DRLG\\Outdoors.cpp", 715, 0);
+            FOG_FreePool(pMemPool, pNextVertex, ".\\DRLG\\Outdoors.cpp", 715, 0);
         }
 
         pVertex = pVertex->pNext;
@@ -713,7 +713,7 @@ void __fastcall DRLGOUTDOORS_FreeOutdoorInfo(D2DrlgLevelStrc* pLevel, int bKeepR
     if (!bKeepRoomData)
     {
         DRLGROOM_FreeRoomData(pMemPool, pOutdoors->pRoomData);
-        FOG_FreeServerMemory(pMemPool, pLevel->pOutdoors, ".\\DRLG\\Outdoors.cpp", 940, 0);
+        FOG_FreePool(pMemPool, pLevel->pOutdoors, ".\\DRLG\\Outdoors.cpp", 940, 0);
         pLevel->pOutdoors = 0;
     }
 }
