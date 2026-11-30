@@ -20,6 +20,44 @@ Lane 13 (started 2026-11-27, the user): every global the size and shape Blizzard
   - **What it is:** D2Client's emit helpers, all but 18 lines in three files (SkillDesc.cpp 12, text.cpp 4, Gfx.cpp 1 and the inv_0048BC10.cpp piece). **UI/inv_0048DD90.cpp is deleted**: its five functions are back in UI/inv.cpp (with them go inv.cpp's twelve helpers, the piece's 20 private copies, UBuf/UNum10, its hand-written vector-constructor call and the 58 `gnDummyK_*` padding declarations that were on main). Also: UI/automap.cpp takes 0x00457810/0x00457830 from UNIT/Object.cpp; UI/npcmenu.cpp takes 0x004B17D0-0x004B1800 from UNIT/Monster.cpp; Unknown_00472210.cpp takes 0x00472530 from ENGINE/Gfx.cpp; helpers gone from PlrSkills, Gfx, CUnit, Party, WardenClient, Unknown_0047CC90, Unknown_0049BB40, dialog, Game, Hireables, Unknown_004C9D50, Unknown_004A43E0, Unknown_004E4670, Unknown_0046ACE0, ui, SoundInst, SCmd, dLightMap; 19 dead helper prototypes in 8 files.
   - **Will conflict with #559 in:** UI/inv.cpp and docs/declaration-order.md for certain (lane 12's rename round and lane 1's types touched both), build/units.json, build/functions.json, names.csv where other lanes moved neighbours. inv.cpp's pins: `gszEmptyAssertText` 24 of 17-33, then 18 of the unit's own names, then `#include "D2Unicode.h"` as the first include (equal from 5 to 48); if a merge moves anything above that include, the unit has to be rebuilt. One more commit sits on lane13/emit-callers after this (text.cpp 0x0049D3B0, per-unit equal, not in the verified tree).
 ## Claimed
+- Mon Nov 30 02:34:17 PST 2026: **status: forced functions: 2 of 32 done and Ready (inv.cpp 0x00477DD0, Storm Rand 0x00424700); all 30 others measured; working them one at a time with the compiler readers.**
+  - **How each is measured** (a small script, per function): build it as it stands and with its constructs taken out, count the instructions that differ, and read the register allocator (tools/c2diag/c2prio.py) for both. tools/variants.py has run its single-change generators over every one (the second number is hand-written forms; AiThink4.cpp, Drlg.cpp and ItemMods.cpp are still in the queue). None is equal by a generated change.
+
+    | function | construct | instructions that differ without it | forms tried (generated + hand) |
+    |---|---|---|---|
+    | Window.cpp 0x004F82D0 | __assume x1 | 136 of 175 | 144 + 59 |
+    | MissMode.cpp 0x005AF170 | __assume x1 | 4 of 88 | 30 + 43 |
+    | MonsterTbls.cpp 0x00651040 | __assume x1 | 3 of 37 | 12 + 27 |
+    | D2WinFont.cpp 0x00502550 | __assume x1, identical arms, ?: arms | 8 of 35 | 16 + 21 |
+    | AiUtil.cpp 0x005DD370 | identical arms | 29 of 98 | 7 + 53 |
+    | DataTbls.cpp 0x00613F80 | identical arms | 12 of 2139 | 61 + 20 |
+    | LvlTbls.cpp 0x0061F500 | identical arms | 16 of 243 | 32 + 182 |
+    | Items.cpp 0x0062FFF0 | identical arms, identical arms | 460 of 1729 | 112 + 0 |
+    | d3dCore.cpp 0x006B38A0 | identical arms | 36 of 95 | 26 + 12 |
+    | OutPlace.cpp 0x00677880 | self-assignment | 95 of 1387 | 221 + 26 |
+    | dLightMap.cpp 0x00474160 | volatile x3 | 20 of 103 | 32 + 0 |
+    | spellsel.cpp 0x004A9870 | volatile x2 | 9 of 131 | 0 + 43 |
+    | dialog.cpp 0x004B8100 | volatile x2 | 59 of 169 | 40 + 0 |
+    | SkillDesc.cpp 0x004EB290 | volatile x3 | 30 of 97 | 24 + 0 |
+    | SkillDesc.cpp 0x004F2BE0 | volatile x3 | 150 of 181 | 51 + 0 |
+    | BNetGW.cpp 0x00518300 | volatile x1 | 6 of 29 | 10 + 18 |
+    | Unknown_00521BF0.cpp 0x00522C30 | volatile x1 | 10 of 157 | 24 + 0 |
+    | Game.cpp 0x0052C900 | volatile x2 | 25 of 98 | 15 + 0 |
+    | SUNITNPC.CPP 0x00579090 | volatile x3 | 26 of 62 | 31 + 0 |
+    | PartyScreen.cpp 0x005A5690 | volatile x2 | 6 of 75 | 11 + 0 |
+    | AiThink.cpp 0x005B0FF0 | volatile x5 | 66 of 96 | 19 + 0 |
+    | MonsterSpawn.cpp 0x005B2830 | volatile x2 | 48 of 154 | 46 + 0 |
+    | SkillItem.cpp 0x005C09E0 | volatile x3 | 6 of 74 | 20 + 6 |
+    | SkillAss.cpp 0x005D3BA0 | volatile x2 | 19 of 85 | 8 + 0 |
+    | SkillAss.cpp 0x005D4680 | volatile x3 | 150 of 181 | 51 + 0 |
+    | AiThink4.cpp 0x005EB970 | volatile x2 | 12 of 1105 | 0 + 0 |
+    | Drlg.cpp 0x006419F0 | volatile x5 | 24 of 242 | 0 + 0 |
+    | ItemMods.cpp 0x0065EA50 | volatile x2 | 13 of 93 | 0 + 0 |
+    | PlrModes.cpp 0x00580C20 | volatile x2, identical arms, identical arms | 61 of 234 | 42 + 0 |
+    | MonsterSpawn.cpp 0x005B2A00 | volatile x2, identical arms, identical arms, identical arms | 315 of 431 | 84 + 0 |
+
+  - **Three kinds so far.** (1) *A statement the compiler deletes late* (Window, MissMode, MonsterTbls: on COORDINATOR.md for a ruling). (2) *Colouring order:* the allocator ranks two variables the other way round in every plain form. Read from the compiler: d3dCore.cpp needs the row counter (45) above the source pointer (31), plain loops give 61 against 87; LvlTbls.cpp needs the type just read (56) above the walking record pointer (32), plain gives 52 against 56, and none of 168 loop shapes read through c2prio colours as the image; AiUtil.cpp needs the base id in a variable of its own while the class id is still live, plain forms fold the comparison into both ends of the inline helper (60 forms, one code). (3) *A parameter loaded as a register variable before the stack arguments are pushed* (SkillItem.cpp 0x005C09E0, SUNITNPC.CPP 0x00579090, BNetGW.cpp 0x00518300): plain forms load it as a temporary, one register-rotation step off; in BNetGW `if (pSize) *pSize = nSize;` gives the image plus the two instructions of the test.
+  - **Rand was kind (2) on the surface and none of them underneath:** its arms stood for inline members with Storm's assertion in them. I am looking at the others for the same thing (an emitted function nobody calls next to the forced one, as 0x00423D80 was).
 - Mon Nov 30 01:36:09 PST 2026: **status: forced functions. forced-assume-1 is Ready (VERIFIED 467ca619e); working the identical-arms group; Storm Rand (0x00424700) is 6 instructions from a form with no forcing construct at all.**
   - **Storm SBig.cpp Rand 0x00424700 (four identical-arm constructs): the arms stand for the work stack's own inline members.** Written with `BigStack::Alloc`, `Free`, `MakeDistinct` and `UnmakeDistinct` as in-class functions (`Free` carries Storm's own `SASSERT(nCount <= nUsed)`, the same assertion Div at 0x00423DC0 already has before its `nUsed -= 3`; `UnmakeDistinct` is the body 0x00423D80 has out of line) and the digit loop's bound written plainly (`k < (pModulus->Count() * 32 + 31) / 32`), all four constructs go and 357 of 363 instructions are the image's; every other function of the unit stays equal. Left: the seed copy loop forms its byte address as (data + start*4) + i where the image has (i + start*4) + data and stores after the compare. 60 forms so far (SASSERT placements, 16 member variants, conditional expressions, 14 loop and accessor shapes); now reading the allocator with tools/c2diag.
   - **MonsterTbls.cpp 0x00651040 is the Window/MissMode case too** (an empty loop between the load and the copy, or an `__assume` on anything after the copy, gives the image; 12 generated + 16 hand-written forms, 10 loop shapes among them, all one instruction short: the second `movzx eax, ax`). I will add it to the note on COORDINATOR.md.
