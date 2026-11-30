@@ -62,7 +62,7 @@ void __fastcall QUEST_HandleSpecialPacket(D2GSPacketSrv50* pPacket)
         return;
 
     case 23:
-        sub_00477EE0();
+        INV_SendLeaveGame();
         WINMAIN_SetExitApplication(0);
         GAME_SetCinematicExit(1);
         GAME_RequestExit();

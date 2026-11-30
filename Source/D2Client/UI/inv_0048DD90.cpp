@@ -2464,7 +2464,7 @@ void __cdecl INV_DrawMercPanel()
     INV_DrawUnitName(pMerc);
     INV_DrawPanelLabels();
     INV_DrawMercStats(pMerc);
-    sub_0048B0A0(pMerc);
+    INV_DrawMercEmptyBodyLocs(pMerc);
     INV_DrawUnitEquippedItems(pMerc);
     INV_DrawMercEquipHighlights(pMerc);
     INV_DrawItemTooltip(pMerc, 0);

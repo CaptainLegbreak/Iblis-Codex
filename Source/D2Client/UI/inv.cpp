@@ -3483,7 +3483,7 @@ int __cdecl INV_CheckTradeClickDelay()
     {
         return 1;
     }
-    if (sub_004B9180())
+    if (MONSTER_PollWait())
     {
         sub_004B90B0();
         return 0;
@@ -5453,7 +5453,7 @@ void __fastcall INV_RecordStashUnitId(D2UnitStrc* pUnit)
 
 void __cdecl sub_J08_Emit_0048B540(D2UnitStrc* pUnit)
 {
-    sub_0048B0A0(pUnit);
+    INV_DrawMercEmptyBodyLocs(pUnit);
     INV_DrawUnitEquippedItems(pUnit);
     INV_DrawMercEquipHighlights(pUnit);
 }
@@ -7315,7 +7315,7 @@ void __cdecl sub_19F4_Emit_0048A990(D2UnitStrc* pUnit)
     INV_DrawUnitName(pUnit);
     INV_DrawPanelLabels();
     INV_DrawMercStats(pUnit);
-    sub_0048B0A0(pUnit);
+    INV_DrawMercEmptyBodyLocs(pUnit);
 }
 
 // build: symbol ??_H@YGXPAXIHP6EPAX0@Z@Z 0x00403040

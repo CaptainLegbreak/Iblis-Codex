@@ -2462,8 +2462,8 @@ D2MultiChannelUserStrc* __stdcall COMCALLBACK_AddChannelUser(const char* szName,
     }
 
     D2_ASSERT(pUser->pComposite, 0x708);
-    sub_005052F0(pUser->pComposite, 0x23B);
-    sub_005051A0(pUser->pComposite, 0);
+    D2COMP_SetY(pUser->pComposite, 0x23B);
+    D2COMP_SetDirection(pUser->pComposite, 0);
 
     if (!gbRandSeeded)
     {
@@ -2472,7 +2472,7 @@ D2MultiChannelUserStrc* __stdcall COMCALLBACK_AddChannelUser(const char* szName,
     }
 
     const int nFrames = D2COMP_GetFrameCount(pUser->pComposite) << 8;
-    sub_00505260(pUser->pComposite, rand() % nFrames);
+    D2COMP_SetFrame(pUser->pComposite, rand() % nFrames);
     COMCALLBACK_UpdateUserText(pUser);
 
     if (gpChannelUsers)

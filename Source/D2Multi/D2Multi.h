@@ -148,9 +148,9 @@ extern "C" void __stdcall SMemZero(void* pLocation, unsigned int nLength); // 0x
 void __stdcall sub_004F9160_SetLoopValue(int nValue); // 0x004F9160
 void __stdcall sub_004FA450_SetActive(D2WinControlStrc* pControl); // 0x004FA450
 void __stdcall sub_00504F80_UpdateComposite(D2CompositeUnitStrc* pComposite, int nToken, int nMode, unsigned char* pComponents, unsigned char* pColors); // 0x00504F80
-void __stdcall sub_005051A0(D2CompositeUnitStrc* ptUnit, unsigned char nValue); // 0x005051A0
-void __stdcall sub_00505260(D2CompositeUnitStrc* ptUnit, int nFrame); // 0x00505260
-void __stdcall sub_005052F0(D2CompositeUnitStrc* ptUnit, int nY); // 0x005052F0
+void __stdcall D2COMP_SetDirection(D2CompositeUnitStrc* ptUnit, unsigned char nValue); // 0x005051A0
+void __stdcall D2COMP_SetFrame(D2CompositeUnitStrc* ptUnit, int nFrame); // 0x00505260
+void __stdcall D2COMP_SetY(D2CompositeUnitStrc* ptUnit, int nY); // 0x005052F0
 
 #define D2_MAX(a, b) ((a) > (b) ? (a) : (b))
 #define D2_MIN(a, b) ((a) < (b) ? (a) : (b))

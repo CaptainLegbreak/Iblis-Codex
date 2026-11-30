@@ -802,7 +802,7 @@ void __fastcall PLRSKILLS_StateOverlaySpread(D2UnitStrc* pUnit, int nState)
             {
                 AUTOMAP_RemoveUnitOverlay(pUnit, 0, nStart + i);
             }
-            else if (!sub_0046E100(pUnit, nStart + i))
+            else if (!GFX_HasOverlay(pUnit, nStart + i))
             {
                 GFX_AddUnitOverlay(pUnit, nStart + i, 3, 0, 0, 0, 0, 0);
             }
@@ -821,7 +821,7 @@ void __fastcall PLRSKILLS_StateOverlaySpread(D2UnitStrc* pUnit, int nState)
             {
                 AUTOMAP_RemoveUnitOverlay(pUnit, 0, nStart);
             }
-            else if (!sub_0046E100(pUnit, nStart))
+            else if (!GFX_HasOverlay(pUnit, nStart))
             {
                 GFX_AddUnitOverlay(pUnit, nStart, 3, 0, 0, 0, 0, 0);
             }

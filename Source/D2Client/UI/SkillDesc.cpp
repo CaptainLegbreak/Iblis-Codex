@@ -263,7 +263,7 @@ unsigned int __fastcall SEED_RollLimitedRandomNumber(D2SeedStrc* pSeed, int nMax
 
 void __fastcall SOUNDINST_UpdateUnitHint(void* pUnitSfx, D2UnitStrc* pUnit, int bForce); // 0x004BA790
 
-int __fastcall sub_004B9A00(int nSoundId, D2UnitStrc* pUnit, int nArg2, int nArg3, int nArg4); // 0x004B9A00
+int __fastcall SOUNDINST_PlaySound(int nSoundId, D2UnitStrc* pUnit, int nArg2, int nArg3, int nArg4); // 0x004B9A00
 
 
 extern int gnChargedBoltTurnEvery; // 0x0072D98C
@@ -364,7 +364,7 @@ static int __stdcall SKILLDESC_AddMissileElemRate(D2UnitStrc* pUnit, Unicode* ws
 
 static inline float GetEnvironVolume_Inline()
 {
-    return sub_00473C40() ? sub_00473C80() : 0.0f;
+    return GFX_IsRainLevel() ? GFX_GetWeatherPhaseLevel() : 0.0f;
 }
 
 #define MINIMUM(a,b) (((a) < (b)) ? (a) : (b))
@@ -484,12 +484,12 @@ int __stdcall SKILLDESC_AddSummonDamageBonus(D2UnitStrc* pUnit, Unicode* wszText
 // 0x004E4200
 float __cdecl SKILLDESC_GetFloatIfEnabled()
 {
-    if (!sub_00473C40())
+    if (!GFX_IsRainLevel())
     {
         return 0.0f;
     }
 
-    return sub_00473C80();
+    return GFX_GetWeatherPhaseLevel();
 }
 
 
@@ -901,10 +901,10 @@ void __fastcall SKILLDESC_UpdateEnvironSounds(unsigned int dwTick)
             nSound = pEnv->nDayAmbience;
         }
     }
-    int nSecond = sub_00473C40() ? 0x40 : 0;
+    int nSecond = GFX_IsRainLevel() ? 0x40 : 0;
     if (GetEnvironVolume_Inline() != 0.0f)
     {
-        const float fVolume = !sub_00473C40() ? 0.0f : sub_00473C80();
+        const float fVolume = !GFX_IsRainLevel() ? 0.0f : GFX_GetWeatherPhaseLevel();
         nVolume = (int)(fVolume * 255.0);
     }
     if (nSound != gnEnvironSoundId)
@@ -927,7 +927,7 @@ void __fastcall SKILLDESC_UpdateEnvironSounds(unsigned int dwTick)
         {
             if (nSound)
             {
-                gnEnvironSoundHandle = sub_004B9A00(nSound, 0, 0, 0, 0);
+                gnEnvironSoundHandle = SOUNDINST_PlaySound(nSound, 0, 0, 0, 0);
                 if (bCross)
                 {
                     SOUNDINST_SetValue(gnEnvironSoundHandle, 0);
@@ -946,7 +946,7 @@ void __fastcall SKILLDESC_UpdateEnvironSounds(unsigned int dwTick)
     {
         if (nVolume && !gnWeatherSoundHandle)
         {
-            gnWeatherSoundHandle = sub_004B9A00(gnWeatherSoundId, 0, 0, 0, 0);
+            gnWeatherSoundHandle = SOUNDINST_PlaySound(gnWeatherSoundId, 0, 0, 0, 0);
             if (gnWeatherSoundHandle)
                 SOUNDINST_SetValue(gnWeatherSoundHandle, nVolume);
         }
@@ -988,7 +988,7 @@ void __fastcall SKILLDESC_UpdateEnvironSounds(unsigned int dwTick)
         }
         if (dwTick - gnAmbientTick >= gnAmbientDelay)
         {
-            const int nHandle = sub_004B9A00(gnEnvironAmbientId, 0, 0, 0, 0);
+            const int nHandle = SOUNDINST_PlaySound(gnEnvironAmbientId, 0, 0, 0, 0);
             if (nHandle)
             {
                 const int nSign = SKILLDESC_RollPlayerSeed(2) ? 1 : -1;
@@ -4249,7 +4249,7 @@ int __fastcall SKILLDESC_CltDoMissileScatterAtTarget(D2UnitStrc* pUnit, int nSki
         return 0;
     }
 
-    int nCount = sub_004F2260_GetSkillCount(pUnit, nSkillId, nSkillLevel);
+    int nCount = SKILLS_CltEvaluateProgressiveSkillCalc(pUnit, nSkillId, nSkillLevel);
     if (nCount <= 0)
     {
         nCount = SKILLS_EvaluateSkillFormula(pUnit, pSkillsTxtRecord->dwAuraRangeCalc, nSkillId, nSkillLevel);

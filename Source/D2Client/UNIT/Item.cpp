@@ -135,7 +135,7 @@ extern void* gpGlobal_007A0634; // 0x007A0634
 
 
 
-int __fastcall sub_004B9A00(int nSoundId, D2UnitStrc* pUnit, int nArg2, int nArg3, int nArg4); // 0x004B9A00
+int __fastcall SOUNDINST_PlaySound(int nSoundId, D2UnitStrc* pUnit, int nArg2, int nArg3, int nArg4); // 0x004B9A00
 
 
 
@@ -905,10 +905,10 @@ static void ITEM_PlayDropSound(D2UnitStrc* pItem)
 {
     int nDelay = 0x0C;
     const int nSound = ITEM_GetDropSoundAndDelay(pItem, &nDelay);
-    sub_004B9A00(0xD8, pItem, 0, 0, 0);
+    SOUNDINST_PlaySound(0xD8, pItem, 0, 0, 0);
     if (nSound > 0)
     {
-        const int nHandle = sub_004B9A00(nSound, pItem, nDelay, 0, 0);
+        const int nHandle = SOUNDINST_PlaySound(nSound, pItem, nDelay, 0, 0);
         if (nHandle)
             SOUNDINST_SetValue(nHandle, 0xB4);
     }
@@ -946,7 +946,7 @@ void __fastcall ITEM_SetItemMode(D2UnitStrc* pItem, D2ActiveRoomStrc* pRoom, int
         break;
 
     case 4:
-        sub_004B9A00(0xEB, 0, 0, 0, 0);
+        SOUNDINST_PlaySound(0xEB, 0, 0, 0, 0);
     case 0:
     case 1:
     case 2:
@@ -1013,7 +1013,7 @@ void __fastcall ITEM_UpdateItemAnim(D2UnitStrc* pUnit)
 
     case 3:
         pUnit->dwFlags |= 2;
-        if (sub_0046E100(pUnit, 0x46))
+        if (GFX_HasOverlay(pUnit, 0x46))
         {
             return;
         }
@@ -1108,7 +1108,7 @@ int __fastcall ITEM_PlaceBodyItem(D2InventoryStrc* pInventory, D2UnitStrc* pItem
         INVENTORY_OnBodyLocChanged(pInventory, nBodyLoc);
     }
 
-    return sub_0063BDB0(pInventory, pItem, nBodyLoc) != 0;
+    return INVENTORY_PlaceItemInBodyLoc(pInventory, pItem, nBodyLoc) != 0;
 }
 
 // 0x004C1C90
@@ -1485,7 +1485,7 @@ static inline void __stdcall ITEM_PlaceItem(D2UnitStrc* pItem, unsigned short nX
     D2ActiveRoomStrc* pRoom = NULL;
     if (bFindRoom && (nX || nY))
     {
-        pRoom = sub_00465420_FindRoomAt(nX, nY);
+        pRoom = CUNIT_FindRoomBySubtile(nX, nY);
     }
 
     ITEM_SetItemMode(pItem, pRoom, nX, nY, nMode, 0);
@@ -1670,7 +1670,7 @@ static void __stdcall ITEM_PlaceItemAt(unsigned short nY, unsigned char nPage, D
     {
         if (nPage == 1)
         {
-            sub_004B9A00(ITEM_GetDropSound(pItem), NULL, 0, 0, 0);
+            SOUNDINST_PlaySound(ITEM_GetDropSound(pItem), NULL, 0, 0, 0);
         }
         else
         {
@@ -1836,7 +1836,7 @@ void __fastcall ITEM_HandleItemFromStorage(D2GSPacketSrv9D* pPacket)
         {
             if (tItemSave.nStorePage == 1)
             {
-                sub_004B9A00(1, 0, 0, 0, 0);
+                SOUNDINST_PlaySound(1, 0, 0, 0, 0);
             }
             else
             {
@@ -2401,7 +2401,7 @@ static void __stdcall ITEM_SwapBodyItem(D2ItemSaveStrc* pItemSave, D2GSPacketSrv
         return;
     }
 
-    if (!sub_0063BDB0(pInventory, pItem, pItemSave->nBodyloc))
+    if (!INVENTORY_PlaceItemInBodyLoc(pInventory, pItem, pItemSave->nBodyloc))
     {
         return;
     }
@@ -3318,7 +3318,7 @@ D2UnitStrc* __fastcall ITEM_HandleBodyGridSwap(D2GSPacketSrv9D* pPacket)
             {
                 if (!INVENTORY_PlaceItemInBeltSlot(hInventory, pItem, CLIENTS_GetUnitX(pItem)))
                 {
-                    sub_00477EE0();
+                    INV_SendLeaveGame();
                     WINMAIN_SetExitApplication(0);
                     GAME_SetCinematicExit(1);
                     GAME_RequestExit();
