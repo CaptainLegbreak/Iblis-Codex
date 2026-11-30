@@ -15,8 +15,6 @@
 
 extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(D2CriticalSectionStrc* pCriticalSection);
 
-extern D2GfxSettingsStrc* gpGfxSettings; // 0x007C9148
-
 extern D2TileDrawFunctionsStrc* gpTileDrawFunctions; // 0x007C914C
 
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(D2CriticalSectionStrc* pCriticalSection);
@@ -87,8 +85,6 @@ extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(D2CriticalS
 
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(D2CriticalSectionStrc* pCriticalSection);
 
-extern int gbRenderPaused;                                                                                        // 0x007C9144
-
 extern "C" __declspec(dllimport) unsigned int __stdcall SetPaletteEntries(void* hPalette, unsigned int nStart, unsigned int nEntries, const tagPALETTEENTRY* pEntries);
 
 extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize);
@@ -117,8 +113,6 @@ void __cdecl GDICORE_PerspectiveClearScale(); // 0x006C80A0
 
 
 extern int gnRenderHeight; // 0x007C913C
-
-extern int gnRenderWidth; // 0x007C9138
 
 struct D2CelStrc;
 
@@ -209,7 +203,6 @@ void __stdcall GDICORE_CelDrawHilight(int nUnused1, int nUnused2); // 0x006C88A0
 void __stdcall GDICORE_DebugDraw(int nUnused1, int nUnused2); // 0x006C8A40
 
 
-extern int gnRenderWidth; // 0x007C9138
 extern unsigned char* gpPixels_007C9154; // 0x007C9154
 
 
@@ -279,9 +272,6 @@ extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(D2CriticalS
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(D2CriticalSectionStrc* pCriticalSection);
 extern "C" const char gszEmptyAssertText; // 0x006CC837
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
-extern int gbRenderPaused; // 0x007C9144
-
-
 extern "C" __declspec(dllimport) void* __stdcall GetDC(void* hWnd);
 extern "C" __declspec(dllimport) int __stdcall ReleaseDC(void* hWnd, void* hDC);
 extern "C" __declspec(dllimport) void* __stdcall CreateCompatibleDC(void* hDC);
