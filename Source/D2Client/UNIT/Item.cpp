@@ -101,21 +101,16 @@ D2UnitStrc* __fastcall CUNIT_GetPathTargetUnit(D2UnitStrc* pUnit); // 0x004648F0
 
 void __fastcall CUNIT_RemoveClientSideUnit(unsigned int nUnitId, int nUnitType); // 0x00465EE0
 
-D2GfxMotionStrc* __fastcall GFX_GetGfxMotion(D2UnitStrc* pUnit); // 0x0046F060
 
 void __fastcall CURSOR_SetCursorItemState(D2UnitStrc* pItem); // 0x00468070
 
-int __fastcall UNITMODE_DispatchUnitCommand(int nEvent, D2UnitStrc* pUnit, D2UnitEventArgsStrc* pArgs, int nArg); // 0x00480C10
 
 void __fastcall ITEM_ClearUninterruptableState(D2UnitStrc* pItem); // 0x004C2180
 
-void __fastcall SKILLS_ApplyClientSkillCalc(D2UnitStrc* pUnit, int nValue); // 0x004C7BE0
 
-void __fastcall sub_004E4050_Nothing(D2UnitStrc* pUnit, D2UnitStrc* pTarget); // 0x004E4050
 
 int __stdcall sub_006287A0_TestFlags(unsigned int dwFlags, unsigned int dwMask); // 0x006287A0
 
-void __stdcall D2COMMON_10160_PathUpdateDirection(D2DynamicPathStrc* pDynamicPath, unsigned char bDir); // 0x00648820
 
 #include "D2ClientTimedHint.h"
 
@@ -123,45 +118,28 @@ extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 
 
 extern "C" const char gszGfxUtilSourceFile[]; // 0x006DB974
 
-extern int gnUseItemDialogState; // 0x007C5474
 
-extern int gnAnvilItemId; // 0x007C5480
 
-extern void* gpfnClientStateEvents[2]; // 0x00727DB4
 
-extern int gnCurrentSongId; // 0x007C89D8
 
-extern int gdwSongPositionTick; // 0x007C89E0
 
-extern D2TimedHintStrc gtTimedHint; // 0x007C89E4
 
 extern void* gpGlobal_007A0634; // 0x007A0634
 
-int __cdecl GAME_GetTickCounter2(); // 0x0044DB00
 
-int __fastcall GFX_DrawItemCel(D2UnitStrc* pItem, int nX, int nY); // 0x0046EE80
 
-int __cdecl SOUNDHDR_GetSongMin(); // 0x004817F0
 
-int __cdecl sub_00481810(); // 0x00481810
 
-unsigned int __cdecl DLIGHTMAP_GetSoundTick(); // 0x00481820
 
-D2SoundsTxt* __fastcall SOUNDHDR_GetSoundRecord(int nId); // 0x00481860
 
-int __fastcall SOUNDINST_IsTypeOneSound(void* pEntry); // 0x004B9590
 
-void* __fastcall SOUNDINST_FindSoundHandle(int nId); // 0x004B9610
 
 int __fastcall sub_004B9A00(int nSoundId, D2UnitStrc* pUnit, int nArg2, int nArg3, int nArg4); // 0x004B9A00
 
-void __cdecl USEITEM_DrawUseItemPanel(); // 0x004BFDD0
 
-int __fastcall sub_004DBB50(D2GfxDataStrc* pGfx, D2UnitStrc* pUnit, int nArg3, int nArg4, int nArg5, int* pOut, int nArg7, int nArg8); // 0x004DBB50
 
 void __fastcall GFXUTIL_GetUnitCelSize(D2UnitStrc* pUnit, int nArg40, int nArg0, unsigned int* pWidth, unsigned int* pHeight); // 0x004DBEA0
 
-int __fastcall CUNITEVENT_AddCltUnitEvent(void* pArg1, int nArg2, int nArg3, int nArg4, void* pfnCallback, int nArg6, int nArg7); // 0x004DC110
 
 int __stdcall D2CMPSpriteValidate(D2GfxDataStrc* pGfx, int nArg2, int nArg3); // 0x006001F0
 
