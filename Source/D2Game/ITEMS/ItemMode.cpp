@@ -219,7 +219,6 @@ unsigned int __fastcall SEED_RollLimitedRandomNumber(D2SeedStrc* pSeed, int nMax
 
 D2ItemsTxt* __stdcall DATATBLS_GetItemRecordFromItemCode(unsigned int dwCode, int* pItemId); // 0x00633640
 
-void __stdcall sITEMSAddStatsList(D2UnitStrc* pItem, int nArg); // 0x0055C2C0
 
 
 extern D2DataTablesStrc* sgptDataTables; // 0x00744304
@@ -447,7 +446,7 @@ static int ITEMMODE_GetBookOrScrollSkillId(D2UnitStrc*); // 0x0055E050
 unsigned int __stdcall ITEMS_GetBaseCode(D2UnitStrc* hItem); // 0x00628590
 
 
-int __stdcall D2COMMON_10254_Return0(D2InventoryStrc*, int); // 0x0063BE30
+void __stdcall D2COMMON_10254_Return0(D2InventoryStrc*, int); // 0x0063BE30
 
 #define ITEMACTION_FLAG_BELT 0x20
 
@@ -532,9 +531,7 @@ static void ITEMMODE_BuildEquipmentTraits(D2UnitStrc* pUnit, D2UnitStrc* pItem, 
 
 static int ITEMMODE_AreEquipmentTraitsCompatible(D2ItemModeArgStrc* pArg1, D2ItemModeArgStrc* pArg2);
 
-void __fastcall D2GAME_PACKETS_SendPacket0x22(D2ClientStrc* pClient, char nUnitType);                           // 0x0053C520
 
-D2ClientStrc* __fastcall sub_005531C0_MakeQuantityPacket(D2UnitStrc* pUnit, const char* szFile, int nLine, int nUnitId, int nSkillId, int nQuantity); // 0x005531C0
 
 static void __stdcall ITEMMODE_DecrementBookScrollSkillQuantity(D2UnitStrc* pUnit, int nSkillId);
 
@@ -2315,7 +2312,7 @@ void __fastcall ITEMMODE_IdentifyItemAndApplyCharmProperties(D2GameStrc* pGame, 
 
 // 0x0055FE60
 void __fastcall D2GAME_ITEMS_UpdateStatList(D2GameStrc* pGame, D2UnitStrc* pSocketable, D2UnitStrc* pItem){
-    sITEMSAddStatsList(pItem, 0);
+    sITEMSAddStatsList(pGame, pSocketable, pItem, 0);
 }
 
 // 0x00560020
@@ -2939,7 +2936,7 @@ static void __stdcall ITEMMODE_DecrementBookScrollSkillQuantity(D2UnitStrc* pUni
         SKILLS_SetQuantity(pSkill, nQuantity);
         const int nUnitId = UNITS_GetUnitId(pUnit);
         const int nUnitType = sub_0044BE50_Inline(pUnit);
-        D2GAME_PACKETS_SendPacket0x22(sub_005531C0_MakeQuantityPacket(pUnit, ".\\ITEMS\\ItemMode.cpp", 0xFC2, nUnitId, nSkillId, nQuantity), nUnitType);
+        D2GAME_PACKETS_SendPacket0x22(UnitGetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0xFC2), nUnitType, nUnitId, nSkillId, nQuantity);
     }
     else
     {

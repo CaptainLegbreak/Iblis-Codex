@@ -1792,9 +1792,10 @@ typedef long (__stdcall* WNDPROC)(void* hWnd, unsigned int uMsg, unsigned int wP
 
 int __stdcall D2Win_10014_SetWndProc(WNDPROC wndProc); // 0x004F8FC0
 
-void* __stdcall D2Win_GetArchive(int nArg); // 0x004FAC80
+void* __stdcall D2Win_GetArchive(); // 0x004FAC80
+int __fastcall STRTABLE_LoadStringTables(void* pArg, const char* szName, int nArg); // 0x005259C0 (D2Client.h declares it with two arguments, which Item.cpp's count depends on)
 
-void __stdcall DataTablesInitAll(void* pArg, int bArg); // 0x00619300
+void __stdcall DataTablesInitAll(void* pArg, int nArg2, int bExpansion); // 0x00619300
 
 
 // 0x0044B4E0
@@ -1918,12 +1919,12 @@ int __stdcall WINMAIN_LauncherRun(void* hInstance, D2ConfigStrc* pRecord)
     D2WIN_Init();
     D2Win_10014_SetWndProc((WNDPROC)SCMD_WindowProc);
 // build: symbol ?FOG_IsExpansion@* 0x00408F20
-    if (!STRTABLE_LoadStringTables(D2Win_GetArchive(FOG_IsExpansion()), 0))
+    if (!STRTABLE_LoadStringTables(D2Win_GetArchive(), 0, FOG_IsExpansion()))
         return 0;
     int nLanguage;
 // build: symbol ?STRTABLE_GetLanguageInfoField@* 0x00525260
     STRTABLE_GetLanguageInfoField(&nLanguage, 0);
-    DataTablesInitAll(D2Win_GetArchive(0), pRecord->dwGameType == 6);
+    DataTablesInitAll(D2Win_GetArchive(), 0, pRecord->dwGameType == 6);
 // build: symbol ?gnClientLaunchState@* 0x0070EE4C
     gnClientLaunchState = 3;
 // build: symbol ?gbExitApplication@* 0x0070EE8C

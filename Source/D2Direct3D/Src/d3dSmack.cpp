@@ -4,6 +4,7 @@
 #include "FogApi.h"
 #include "StormApi.h"
 #include "StormApi2.h"
+#include "D2Direct3DDecls.h"
 
 #define gnHandle_00989760 (gatVideoVertices[0].dwColor)
 
@@ -35,20 +36,9 @@ D2DDSurfaceStrc* gapSmackDeviceSurfaces[2]; // 0x009897E4
 
 D2D3DTextureStrc* gapSmackTextures[2]; // 0x009897EC
 
-int __fastcall D3DCORE_CreateMemoryTexture(D2DDSurfaceStrc** ppSurface, D2D3DTextureStrc** ppTexture, unsigned int nWidth, unsigned int nHeight); // 0x006B3730
-
-int __fastcall D3DCORE_CreateDeviceTexture(D2DDSurfaceStrc** ppSurface, D2D3DTextureStrc** ppTexture, unsigned int nWidth, unsigned int nHeight); // 0x006B58A0
-
-void __fastcall D3DCORE_CopySurface(D2DDSurfaceStrc* pDst, D2DDSurfaceStrc* pSrc, unsigned int nRows); // 0x006B38A0
-
 void __fastcall D3DSMACK_CloseSmacker(D2SmackRecordStrc* video); // 0x006B9BB0
 
 void __cdecl D3DSMACK_UploadSmackTextures(); // 0x006B9BD0
-
-extern D2D3DDeviceStrc* gpDevice_00970E78; // 0x00970E78
-
-
-
 
 static void __stdcall D3DSMACK_CopySmackBlock(unsigned short* pSource, unsigned short* pDest, int nDestPitch); // 0x006B9EB0
 

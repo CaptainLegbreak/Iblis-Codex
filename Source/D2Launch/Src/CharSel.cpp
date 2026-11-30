@@ -150,7 +150,7 @@ int gnBusy; // 0x00779DAC
 
 extern "C" unsigned int __cdecl strlen(const char* sz);
 
-int __stdcall sub_005041B0_Destroy(D2CelFileStrc* pCellFile, int nFlag); // 0x005041B0
+void __stdcall sub_005041B0_Destroy(D2CelFileStrc* pCellFile, int nFlag); // 0x005041B0
 
 extern D2LaunchCharEntryStrc* gpCharEntry_00779DC0; // 0x00779DC0
 
@@ -339,7 +339,7 @@ void __cdecl CHARSEL_UpdateStatus(); // 0x0043A270
 
 
 
-D2CompositeUnitStrc* __stdcall sub_005066C0_CreateComposite(int nSel, int nMode, unsigned char* pFlags, unsigned char* pColors);
+D2CompositeUnitStrc* __stdcall sub_005066C0_CreateComposite(int nSel, int nMode, unsigned char* pFlags, unsigned char* pColors); // 0x005066C0
 
 char* gpszName; // 0x00779DB0
 
@@ -401,7 +401,7 @@ void __fastcall TEXTBOX_AddUtf8TextColored(D2WinControlStrc* pTextBox, const cha
 
 void __cdecl CHARSEL_ShowMessage(); // 0x0043A5D0
 
-void __cdecl sub_00438F70();
+void __cdecl sub_00438F70(); // 0x00438F70
 
 extern D2ComInterfaceStrc* gpFuncTable; // 0x0077ABF0
 

@@ -23,7 +23,7 @@ void __fastcall BNDOWNLOAD_RequestDownload(int nType, int nSubType, unsigned int
 int __fastcall BNMESSQUEUE_SetState(int nState); // 0x00520520
 int __fastcall BNMESSQUEUE_SetStateArg(void* pArg); // 0x00520550
 int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
-int __fastcall GAME_DeleteBigNum(void* pArg); // 0x0052A600
+void __fastcall GAME_DeleteBigNum(void* pArg); // 0x0052A600
 void __fastcall SHA_Init(D2SrpSha1ContextStrc* pContext); // 0x00529F50
 void __fastcall SHA_Update(D2SrpSha1ContextStrc* pContext, const unsigned char* pData, unsigned int nLength); // 0x00529F80
 void __fastcall SHA_Final(unsigned char* pDigest, D2SrpSha1ContextStrc* pContext); // 0x0052A040

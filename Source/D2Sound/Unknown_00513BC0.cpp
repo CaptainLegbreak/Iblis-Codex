@@ -60,7 +60,7 @@ extern int gnChannelTableSel; // 0x008817A4
 
 extern int gbChannelTableInit; // 0x008817A8
 
-extern "C" { int gnStreamChannelArg; } // 0x008817A0
+extern "C" int gnStreamChannelArg; // 0x008817A0
 
 
 

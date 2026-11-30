@@ -221,7 +221,7 @@ extern D2ScrollPosStrc gaScrollFadePos[5]; // 0x00722EE0
 
 extern unsigned int gaScrollThresholds[5]; // 0x00722F08
 
-extern "C" { unsigned short gawScrollSlots[6]; } // 0x007BF098
+extern "C" unsigned short gawScrollSlots[6]; // 0x007BF098
 
 extern unsigned int gdwScrollTick; // 0x007BF243
 
@@ -298,7 +298,7 @@ int gnKeyConfigThumbY = (gnAutomapHeight - 420) / 2 + 47; // 0x007C02CC
 
 
 
-extern "C" int gbRedraw; // 0x007C0280
+extern int gbRedraw; // 0x007C0280
 
 int gnKeyConfigSelected; // 0x007C02B0
 

@@ -57,23 +57,23 @@ extern D2McpPacketHandler gpfnMcpPacketHandlers[]; // 0x0070ED00
 
 extern int gnSavedScreenWidth; // 0x00711474
 
-extern void (__fastcall* gpfnMcpMotdCallback)(void* pArg); // 0x00799308
+extern void (__fastcall* gpfnMcpMotdCallback)(int nPlayerId, int nDataLength, const char* szName); // 0x00799308
 
-int gaStateStack[4]; // 0x007A0424
+extern int gaStateStack[4]; // 0x007A0424
 
-int gnStateStackCount; // 0x007A044C
-
-
+extern int gnStateStackCount; // 0x007A044C
 
 
 
 
 
-D2ConfigStrc* gpClientConfig; // 0x007A0438
 
-int gbRunKeyHeld; // 0x007A065C
 
-int gbAlwaysRun; // 0x007A0660
+extern D2ConfigStrc* gpClientConfig; // 0x007A0438
+
+extern int gbRunKeyHeld; // 0x007A065C
+
+extern int gbAlwaysRun; // 0x007A0660
 
 struct D2AutomapRecordStrc;
 
@@ -128,11 +128,11 @@ extern "C" const char gszLngFileName[];                                         
 extern int gbInitHandlersResult;                                                                              // 0x0070F414
 
 
-int gdwFpsWindowStart;                                                                                     // 0x007A04B8
+extern int gdwFpsWindowStart;                                                                                     // 0x007A04B8
 
-int gbLadder;                                                                                     // 0x007A04F8
+extern int gbLadder;                                                                                     // 0x007A04F8
 
-unsigned char gnClientDifficulty;                                                                        // 0x007A060C
+extern unsigned char gnClientDifficulty;                                                                        // 0x007A060C
 
 extern D2LoadingTimerStrc gtLoadingTimer;                                                                                     // 0x007A0684
 

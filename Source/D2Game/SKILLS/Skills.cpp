@@ -325,7 +325,7 @@ int __fastcall SKILLS_UnitFindTest_Corpse(D2UnitStrc* pUnit, D2UnitFindArgStrc* 
 
 
 
-int __stdcall D2GAME_Transmogrify(D2UnitStrc* pItem); // 0x00563FE0
+int __fastcall D2GAME_Transmogrify(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pItem); // 0x00563FE0
 
 void __fastcall SUNIT_AttachSound(D2UnitStrc* pUnit, int nUpdateType, D2UnitStrc* pUpdateUnit); // 0x00553380
 
@@ -1435,7 +1435,7 @@ void __fastcall SKILLS_HandleTransmogrify(D2GameStrc* pGame, D2UnitStrc* pUnit, 
         pUnit->dwFlagEx &= 0xFFFFFFBF;
     }
 
-    if (pItem && D2GAME_Transmogrify(pItem))
+    if (pItem && D2GAME_Transmogrify(pGame, pUnit, pItem))
     {
         SUNIT_AttachSound(pUnit, 4, pUnit);
     }
@@ -3298,7 +3298,7 @@ D2UnitStrc* __fastcall D2GAME_SummonPet(D2GameStrc* pGame, D2SummonArgStrc* pSum
 }
 
 // 0x0056DAB0
-D2UnitStrc* __fastcall OBJMODE_DropItemWithCodeAndQuality(D2GameStrc* pGame, D2UnitStrc* pUnit, unsigned int dwCode, int nItemQuality)
+D2UnitStrc* __fastcall SKILLS_DropItemWithCodeAndQuality(D2GameStrc* pGame, D2UnitStrc* pUnit, unsigned int dwCode, int nItemQuality)
 {
     const int nItemId = DATATBLS_GetItemIdFromItemCode(dwCode);
     if (nItemId != -1)

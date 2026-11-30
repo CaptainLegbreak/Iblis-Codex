@@ -252,9 +252,7 @@ int __stdcall DUNGEON_GetTownLevelIdFromActNo(unsigned char act); // 0x0061AB70
 void __fastcall SUNIT_AttachSound(D2UnitStrc* pUnit, int nUpdateType, D2UnitStrc* pUpdateUnit); // 0x00553380
 
 
-D2ClientStrc* __fastcall UnitGetClient(D2UnitStrc* unit,const char* file,int line,int type,int id); // 0x005531C0
 
-void __fastcall D2GAME_PACKETS_SendPacketSize06(D2ClientStrc* client,unsigned char code); // 0x0053B3D0
 
 int __stdcall ITEMS_GetBonusLifeBasedOnClass(D2UnitStrc*, int); // 0x0062A5D0
 
@@ -1766,8 +1764,7 @@ int __fastcall SKILLITEM_pSpell02_CastPortal(D2GameStrc* game,D2UnitStrc* unit,D
  if(item) {
   const int nItemId = item->dwUnitId;
   const int nItemType = GetItemType(item);
-  D2ClientStrc* client=UnitGetClient(unit,".\\SKILLS\\SkillItem.cpp",218,nItemType,nItemId);
-  D2GAME_PACKETS_SendPacketSize06(client,124);
+  D2GAME_PACKETS_SendPacketSize06(UnitGetClient(unit,".\\SKILLS\\SkillItem.cpp",218),124,nItemType,nItemId);
  }
  return result;
 }

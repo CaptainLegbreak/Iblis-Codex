@@ -349,7 +349,7 @@ static int __stdcall SKILLS_GetFindItemPotion(D2UnitStrc* pUnit, D2GameStrc* pGa
     return gaPotionTable[nIndex][nType];
 }
 
-D2UnitStrc* __fastcall OBJMODE_DropItemWithCodeAndQuality(D2GameStrc* pGame, D2UnitStrc* pUnit, unsigned int dwCode, int nItemQuality); // 0x0056DAB0
+D2UnitStrc* __fastcall SKILLS_DropItemWithCodeAndQuality(D2GameStrc* pGame, D2UnitStrc* pUnit, unsigned int dwCode, int nItemQuality); // 0x0056DAB0
 
 static inline int SKILLS_IsUnlootedCorpse(D2UnitStrc* pTarget)
 {
@@ -378,7 +378,7 @@ int __fastcall SKILLS_SrvDo069_FindPotion(D2GameStrc* pGame, D2UnitStrc* pUnit, 
     if ((int)SEED_RollLimitedRandomNumber(&pUnit->pSeed, 100) < nChance)
     {
         const int dwCode = SKILLS_GetFindItemPotion(pUnit, pGame, nSkillId);
-        OBJMODE_DropItemWithCodeAndQuality(pGame, pTarget, dwCode, 2);
+        SKILLS_DropItemWithCodeAndQuality(pGame, pTarget, dwCode, 2);
     }
 
     return 1;

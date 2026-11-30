@@ -118,12 +118,12 @@ void* gpPanelQuadCel; // 0x007BF018
 
 extern "C" int gnScreenWidth; // 0x0071146C
 
-extern "C" int __cdecl sub_00468730_MouseX();
+extern "C" int __cdecl sub_00468730_MouseX(); // 0x00468730
 
-extern "C" int __cdecl sub_00468740_MouseY();
+extern "C" int __cdecl sub_00468740_MouseY(); // 0x00468740
 
 
-extern "C" const unsigned short* __fastcall sub_00524A30_LocalizedText(unsigned short index);
+extern "C" const unsigned short* __fastcall sub_00524A30_LocalizedText(unsigned short index); // 0x00524A30
 
 extern "C" void __fastcall D2Win_10129_DrawFramedText(const unsigned short* text, int x, int y, int color, int mode);
 

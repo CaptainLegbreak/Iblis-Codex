@@ -58,7 +58,7 @@ int __fastcall BNDOWNLOAD_SendGetFileTime(const char* szText, int nValue); // 0x
 void __fastcall BNDOWNLOAD_RequestDownload(int nType, int nSubType, unsigned int nArg1, unsigned int nArg2, const D2FileTimeStrc* pFileTime, const char* szFile, const char* szLink); // 0x0051F910
 int __fastcall BNDOWNLOAD_WaitForReply(unsigned char nReply); // 0x00520B70
 int __fastcall BNDOWNLOAD_IsReplyReceived(unsigned char nReply); // 0x00520BF0
-int __fastcall BNDOWNLOAD_DecodeCDKey(const char* szKey, void* pArg2, void* pArg3, void* pArg4); // 0x00522AE0
+void __fastcall BNDOWNLOAD_DecodeCDKey(const char* szKey, void* pArg2, void* pArg3, void* pArg4); // 0x00522AE0
 int __stdcall SFileAuthenticateArchive(void* hArchive, unsigned int* pnResult); // 0x004172F0
 int __stdcall SFileCloseArchive(void* hArchive); // 0x00419A80
 int __stdcall SFileLoadFile(const char* szFileName, void** ppBuffer, unsigned int* pSize, unsigned int nExtraSize, void* pOverlapped); // 0x0041B650

@@ -171,7 +171,7 @@ extern int gnButtonCount; // 0x00722160
 
 
 
-extern "C" { int gbTradeFlag; } // 0x007BCE28
+extern "C" int gbTradeFlag; // 0x007BCE28
 
 
 extern void* gpCel_007BCE8C; // 0x007BCE8C
@@ -869,7 +869,7 @@ static int INV_IsInCubeRect(int nX, int nY); // 0x00483BF0
 
 
 
-extern "C" { int gnFlag_007C02EC; } // 0x007C02EC
+extern "C" int gnFlag_007C02EC; // 0x007C02EC
 
 
 
@@ -1308,7 +1308,7 @@ unsigned char __cdecl INV_IsCinematicBusy()
 
 
 
-extern "C" { int gRequest; } // 0x007BCC0C
+extern "C" int gRequest; // 0x007BCC0C
 
 
 

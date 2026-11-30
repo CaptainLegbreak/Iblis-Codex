@@ -401,7 +401,7 @@ int __cdecl NPCMENU_ConfirmNpcAction(); // 0x004B4290
 int __cdecl sub_004B9180(); // 0x004B9180
 int __cdecl D2GFX_CheckUnitPerspective(); // 0x004F5170
 int __cdecl D2GFX_IsHardwareRenderMode(); // 0x004F51C0
-int __cdecl sub_004F51D0_IsPerspective(); // 0x004F51D0
+int __stdcall sub_004F51D0_IsPerspective(); // 0x004F51D0
 int __cdecl SCALE_GetFactor(); // 0x004F65E0
 int __cdecl D2WIN_PlayCutscene(); // 0x004F9050
 struct D2DirectSoundStrc;
@@ -513,7 +513,7 @@ int __stdcall PATH_ComputeSquaredDistance(int nX1, int nY1, int nX2, int nY2); /
 int __stdcall PATH_GetFootprintCollisionMask(D2DynamicPathStrc* pPath); // 0x00648C10
 int __stdcall PATH_GetPathPoints(D2DynamicPathStrc* pDynamicPath, D2PathPointStrc** ppPathPoints); // 0x006487D0
 int __stdcall PATH_GetVelocity(D2DynamicPathStrc* pDynamicPath); // 0x006486C0
-int __stdcall SBigFromBinary(void* hBig, const void* pData, unsigned int nSize); // 0x00423850
+void __stdcall SBigFromBinary(void* hBig, const void* pData, unsigned int nSize); // 0x00423850
 int __stdcall SFileOpenFileEx(void* hMpq, const char* szFileName, unsigned int dwFlags, void** phFile); // 0x004192F0
 int __stdcall SKILLS_CheckRequiredAttributes(D2UnitStrc* pUnit, int nSkillId); // 0x00644920
 int __stdcall SKILLS_CheckRequiredSkills(D2UnitStrc* pUnit, int nSkillId); // 0x006447D0
@@ -682,7 +682,7 @@ void __cdecl USEITEM_CloseUseItemPanel(); // 0x004C0090
 void __cdecl sub_004C0440(); // 0x004C0440
 void __cdecl sub_004DCA30(); // 0x004DCA30
 void __stdcall SCALE_SetDefaultFactorPerspectiveFactor(); // 0x004F6830
-void __cdecl sub_004FA550(); // 0x004FA550
+void __fastcall sub_004FA550(); // 0x004FA550
 void __cdecl ARCHIVE_UnloadExpansionArchives(); // 0x004FAD70
 void __cdecl D2SOUNDFAST_FadeOutWaves(); // 0x00515020
 void __cdecl STRTABLE_UnloadStringTables(); // 0x00524E40

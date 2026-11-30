@@ -569,7 +569,7 @@ extern "C" int __stdcall select(int nCount, D2FdSetStrc* pRead, D2FdSetStrc* pWr
 
 FSafeSock* __fastcall FOG_SOCKET_ConnectEx(char* szHostAddress, int nPortNumber, unsigned long (__stdcall* pThreadProc)(void* pParam), void* lpParameter, const char* szName, int bNonBlocking); // 0x0040D8E0
 
-int __cdecl sub_00521DC0_SendAuthCheck();
+int __cdecl sub_00521DC0_SendAuthCheck(); // 0x00521DC0
 
 // build: symbol ?CUNIT_GetHotkeyBinding@* 0x00469AA0
 unsigned short __fastcall CUNIT_GetHotkeyBinding(int nA, int nB); // 0x00469AA0

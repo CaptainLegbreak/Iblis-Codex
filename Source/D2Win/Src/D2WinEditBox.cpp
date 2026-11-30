@@ -1135,13 +1135,13 @@ int __stdcall EDITBOX_HandleSingleLineMouseDown(SMSGHANDLER_PARAMS* pMsg)
                 if (nX < -ptEditData->nTextInsetX)
                 {
                     ptEditData->nCaretPosition = D2WIN_MAX(ptEditData->nCaretPosition - 1, 0);
-                    EDITBOX_UpdateVisibleChars();
+                    EDITBOX_UpdateVisibleChars(ptEditData);
                 }
                 else if (nX >= nRight)
                 {
                     const int nLength = UNICODE_StrLen((Unicode*)ptEditData->wszText);
                     ptEditData->nCaretPosition = D2WIN_MIN(ptEditData->nCaretPosition + 1, nLength - 1);
-                    EDITBOX_UpdateVisibleChars();
+                    EDITBOX_UpdateVisibleChars(ptEditData);
                 }
             }
 

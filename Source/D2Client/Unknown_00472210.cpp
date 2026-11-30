@@ -190,7 +190,7 @@ struct D2WeatherLineStrc
 };
 extern const D2WeatherLineStrc gaWeatherLines[]; // 0x006D6E78
 void __fastcall GFX_DrawWeatherSplashes(D2DataArrayStrc* pWeather, D2WeatherLayerStateStrc* pState); // 0x00473A70
-int __fastcall sub_004B9A00(int nSoundId, int nArg1, int nArg2, int nArg3, int nArg4);
+int __fastcall sub_004B9A00(int nSoundId, int nArg1, int nArg2, int nArg3, int nArg4); // 0x004B9A00
 extern "C" void __cdecl GFX_DrawPanelShade(); // 0x004736C0
 void __cdecl GFX_DrawWeatherParticles(); // 0x00473470
 

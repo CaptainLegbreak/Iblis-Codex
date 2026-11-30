@@ -140,7 +140,7 @@ void __stdcall MCPCONNECT_SetPacket(const char* pData, int nSize);              
 
 int __fastcall SCMD_RunMessageLoop(int (__stdcall* pfnIdle)(int));                                     // 0x00451BB0
 
-void (__fastcall* gpfnMcpMotdCallback)(void* pArg);                                                       // 0x00799308
+void (__fastcall* gpfnMcpMotdCallback)(int nPlayerId, int nDataLength, const char* szName);                                                       // 0x00799308
 
 extern D2McpPacketHandler gpfnConnectPacketHandlers[];                                                       // 0x0070ED68
 
@@ -849,7 +849,7 @@ extern "C" void __fastcall sub_0044B210_StoreSlots(unsigned int first, unsigned 
 }
 
 // 0x0044B220
-void __fastcall GAME_SetMcpChatCallback(void (__fastcall* pfnCallback)(void* pArg))
+void __fastcall GAME_SetMcpChatCallback(void (__fastcall* pfnCallback)(int nPlayerId, int nDataLength, const char* szName))
 {
     gpfnMcpMotdCallback = pfnCallback;
 }

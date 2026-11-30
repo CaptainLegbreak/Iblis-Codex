@@ -73,7 +73,7 @@ D2WinControlStrc* gpActiveControlList; // 0x007D55D4
 
 int gbSpriteCacheInitialized; // 0x007D55DC
 
-int (__cdecl* gpfnQuitCallback)(); // 0x007D55EC
+void (__cdecl* gpfnQuitCallback)(); // 0x007D55EC
 
 extern const unsigned int gdwBitMasks[]; // 0x006CE268
 
@@ -173,7 +173,8 @@ D2WinControlStrc* __fastcall D2Win_10042_TEXTBOX_Create(int nX, int nY, int nWid
 
 D2WinControlStrc* __fastcall IMAGE2_Create(int nX, int nY, int nWidth, int nHeight, D2CelFileStrc* pCellFile, int pfnOnClick, int pClickRect, int pfHandleVirtualKeyInput); // 0x004FD6C0
 
-D2WinControlStrc* __fastcall IMAGE_Create(int nX, int nY, int nWidth, int nHeight, D2CelFileStrc* pCellFile, int nField4C, int nField50); // 0x004FD770
+struct D2WinImageStrc;
+D2WinImageStrc* __fastcall IMAGE_Create(int nX, int nY, int nWidth, int nHeight, D2CelFileStrc* pCellFile, int nField4C, int nField50); // 0x004FD770
 
 D2WinControlStrc* __fastcall TIMER_Create(int nTimeout, int pfCallback); // 0x004FD9D0
 
@@ -561,7 +562,7 @@ int __stdcall CURSOR_SetCellFile(D2CelFileStrc* pCellFile)
 }
 
 // 0x004F9180
-void __stdcall D2Win_SetQuitCallback(int (__cdecl* pfnQuitCallback)())
+void __stdcall D2Win_SetQuitCallback(void (__cdecl* pfnQuitCallback)())
 {
     gpfnQuitCallback = pfnQuitCallback;
 }

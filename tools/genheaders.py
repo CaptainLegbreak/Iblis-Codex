@@ -188,6 +188,8 @@ def function_defs(path):
             c = True
             sig = sig[len('extern "C"'):].strip()
         sig = re.sub(r'__declspec\s*\(\s*(?:noinline|dllexport|naked|noreturn)\s*\)\s*', '', sig).strip()
+        # a decompiler's parameter name (a1, v12) stays in the definition only: the declaration leaves it out
+        sig = re.sub(r'\s*\b[av]\d+\s*(?=[,)])', '', sig)
         out.append((m.group(1).upper().replace('0X', '0x'), name, sig, c, why))
     return out
 

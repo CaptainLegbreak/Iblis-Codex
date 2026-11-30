@@ -413,7 +413,6 @@ void __fastcall TIMER_DisableSpaceKey(D2WinControlStrc* pControl); // 0x004FD830
 
 void __fastcall TIMER_SetRepeating(D2WinControlStrc* pControl); // 0x004FDA50
 
-void __fastcall CHATDLG_FillLadderList(int nA, int nB); // 0x004403F0
 
 void __cdecl CHATDLG_ClearLadderState(); // 0x0043ED50
 
@@ -547,9 +546,9 @@ extern "C" __declspec(dllimport) int __stdcall SetForegroundWindow(void* hWnd); 
 extern "C" __declspec(dllimport) int __stdcall CreateProcessA(const char* szApplicationName, char* szCommandLine, void* pProcessAttributes, void* pThreadAttributes, int bInheritHandles, unsigned long dwCreationFlags, void* pEnvironment, const char* szCurrentDirectory, D2StartupInfoAStrc* pStartupInfo, D2ProcessInformationStrc* pProcessInformation); // 0x006CC33C
 
 
-void* __stdcall sub_004FAC80(int nArg); // 0x004FAC80
+void* __stdcall sub_004FAC80(); // 0x004FAC80
 
-int __fastcall STRTABLE_LoadStringTables(void* pArg, int nArg); // 0x005259C0
+int __fastcall STRTABLE_LoadStringTables(void* pArg, const char* szName, int nArg); // 0x005259C0
 
 void __cdecl CHATDLG_LoadFrontEndCels(); // 0x0043CC30
 
@@ -557,7 +556,7 @@ void __cdecl CHATDLG_CreateCharControls(); // 0x0043DDD0
 
 void __cdecl CHATDLG_ClearHistory(); // 0x0043F4D0
 
-void __fastcall GAME_SetMcpChatCallback(void (__fastcall* pfnCallback)(void* pArg)); // 0x0044B220
+void __fastcall GAME_SetMcpChatCallback(void (__fastcall* pfnCallback)(int nPlayerId, int nDataLength, const char* szName)); // 0x0044B220
 
 int __cdecl CHATDLG_ConnectRealm(); // 0x00441A90
 
@@ -575,7 +574,6 @@ D2CompositeUnitStrc* __stdcall D2COMP_CreateCompositeUnit(unsigned int nUnitInde
 
 void __stdcall D2COMP_SetX(D2CompositeUnitStrc* ptUnit, int nX); // 0x005052B0
 
-void __fastcall CHATDLG_SetPlayerName(void* pArg); // 0x00440D10
 
 void __fastcall CHATDLG_OnChatTime(void* pA, void* pB); // 0x0043E4C0
 
@@ -2428,7 +2426,7 @@ void __cdecl CHATDLG_ClearLadderList()
     sub_004FB6A0_ClearText(gbSelectActive);
     char szText[2];
     Unicode wszText[2] = { Unicode(0), Unicode(0) };
-    sprintf(szText, gszDash);
+    sprintf(szText, "-");
     Unicode::win2Unicode(wszText, szText, 2);
     TEXTBOX_AddLines(gbSelectActive, wszText, gnColor, 4, 0);
     TEXTBOX_SetCurrentLine(static_cast<D2WinTextBoxStrc*>(gbSelectActive), 0);
@@ -4052,7 +4050,7 @@ int __cdecl CHATDLG_ConnectRealm()
         return 1;
     gfRealmConnectCancelled = 0;
     CHATDLG_ShowTimedMessage(D2LANG_GetStringFromTblIndex(0x147B), CHATDLG_OnRealmConnectCancel);
-    D2LaunchPayloadStrc* pPayload = gpLaunchFuncs->pfnLogonRealm(gpCharInfo->szRealm0x22D, gszPassword);
+    D2LaunchPayloadStrc* pPayload = gpLaunchFuncs->pfnLogonRealm(gpCharInfo->szRealm0x22D, "password");
     if (!pPayload)
         return 0;
     if (pPayload->nSize <= 8)
@@ -4081,7 +4079,7 @@ int __fastcall CHATDLG_RunChat(D2ConfigStrc* pInfo)
     D2WinControlStrc* pControl4;
 
     GetTickCount();
-    if (!STRTABLE_LoadStringTables(sub_004FAC80(FOG_IsExpansion()), 0))
+    if (!STRTABLE_LoadStringTables(sub_004FAC80(), 0, FOG_IsExpansion()))
         return 1;
 
     gnChatLaunchMode = 0;
@@ -4366,7 +4364,7 @@ void __fastcall CHATDLG_RunCommand(char* szText)
     }
 
 // build: symbol ?gszCmdSquelch@* 0x006D5698
-    if (!CHATDLG_CompareCommand(szText, "/ignore ") || !CHATDLG_CompareCommand(szText, gszCmdSquelch))
+    if (!CHATDLG_CompareCommand(szText, "/ignore ") || !CHATDLG_CompareCommand(szText, "/squelch "))
     {
         Unicode wszFormat[0x208];
         Unicode wszMessage[0x208];
@@ -4387,7 +4385,7 @@ void __fastcall CHATDLG_RunCommand(char* szText)
     }
 
 // build: symbol ?gszCmdUnsquelch@* 0x006D5680
-    if (!CHATDLG_CompareCommand(szText, "/unignore ") || !CHATDLG_CompareCommand(szText, gszCmdUnsquelch))
+    if (!CHATDLG_CompareCommand(szText, "/unignore ") || !CHATDLG_CompareCommand(szText, "/unsquelch "))
     {
         Unicode wszFormat[0x208];
         Unicode wszMessage[0x208];
@@ -4775,7 +4773,7 @@ void __fastcall CHATDLG_ShowGameDetails(D2GameDetailsStrc* pDetails)
     if (strlen(pDetails->szDescription))
     {
         TEXTBOX_AddAnsiText(gpGameInfoText, pDetails->szDescription);
-        TEXTBOX_AddAnsiText(gpGameInfoText, gszEmptyString_006CC837);
+        TEXTBOX_AddAnsiText(gpGameInfoText, "");
     }
 
     unsigned int nSecondsPerHour = 3600;
@@ -4814,7 +4812,7 @@ void __fastcall CHATDLG_ShowGameDetails(D2GameDetailsStrc* pDetails)
         TEXTBOX_AddAnsiText(gpGameInfoText, szLine);
     }
 
-    TEXTBOX_AddAnsiText(gpGameInfoText, gszEmptyString_006CC837);
+    TEXTBOX_AddAnsiText(gpGameInfoText, "");
 
     for (int i = 0; i < pDetails->nPlayers; ++i)
     {

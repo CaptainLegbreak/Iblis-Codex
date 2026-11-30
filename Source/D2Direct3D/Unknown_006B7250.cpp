@@ -376,7 +376,7 @@ void __fastcall D3D_DrawBox(int nX1, int nY1, int nX2, int nY2, unsigned char nC
 struct D2Point006B7F20Strc;
 extern "C" __declspec(noreturn) void __cdecl exit(int); // 0x00681E09
 
-int __fastcall D3D_DrawBox(int nLeft, int nTop, int nRight, int nBottom, int nValue, int nMode); // 0x006B77B0
+void __fastcall D3D_DrawBox(int nLeft, int nTop, int nRight, int nBottom, int nValue, int nMode); // 0x006B77B0
 
 struct D2Point006B7F20Strc
 {
@@ -530,11 +530,11 @@ void __fastcall D3D_UtilRect(D2RectStrc* rect,int color) {
 }
 
 // 0x006B7ED0
-int __fastcall D3D_UtilFilledRect(D2RectStrc* pRect, int nValue)
+void __fastcall D3D_UtilFilledRect(D2RectStrc* pRect, int nValue)
 {
     D2_ASSERT(pRect->nLeft <= pRect->nRight, 0x10C);
     D2_ASSERT(pRect->nTop <= pRect->nBottom, 0x10D);
-    return D3D_DrawBox(pRect->nLeft, pRect->nTop, pRect->nRight, pRect->nBottom, nValue, 5);
+    D3D_DrawBox(pRect->nLeft, pRect->nTop, pRect->nRight, pRect->nBottom, nValue, 5);
 }
 
 // 0x006B7F20

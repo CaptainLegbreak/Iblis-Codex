@@ -1103,7 +1103,7 @@ extern D2McpPacketHandler gpfnMcpPacketHandlers[]; // 0x0070ED00
 
 extern int gnSavedScreenWidth; // 0x00711474
 
-extern void (__fastcall* gpfnMcpMotdCallback)(void* pArg); // 0x00799308
+extern void (__fastcall* gpfnMcpMotdCallback)(int nPlayerId, int nDataLength, const char* szName); // 0x00799308
 
 int gaStateStack[4]; // 0x007A0424
 
@@ -1226,7 +1226,7 @@ extern int gbRecordPlaying;                                                     
 
 extern int gaUIVarStates[];                                                                        // 0x007A27C0
 
-Unicode gwszPopUpText[80];                                                                              // 0x007A2C80
+extern Unicode gwszPopUpText[80];                                                                              // 0x007A2C80
 
 extern int gnPopUpTextX;                                                                              // 0x007A2D20
 
@@ -1271,7 +1271,7 @@ extern unsigned int gnTickCounter_007A0498; // 0x007A0498
 
 
 
-extern "C" Auxiliary* __cdecl sub_004646A0_GetAuxiliary();
+extern "C" Auxiliary* __cdecl sub_004646A0_GetAuxiliary(); // 0x004646A0
 
 extern "C" void __stdcall ENVIRONMENT_InitializeEnvironment(Context* context,Auxiliary* auxiliary,int mode,int angle,int flag); // 0x0061C240
 
@@ -1415,7 +1415,7 @@ extern "C" const char* __fastcall ROSTER_GetEntryName(D2StoredUnitRecordStrc* pE
 
 int __fastcall ROSTER_GetKillCount(D2StoredUnitRecordStrc* pEntry); // 0x00479B80
 
-int __stdcall sub_004F6480(D2GfxDataStrc* pContext, int nX, int nY, int nGamma, int nDrawMode, int nPalette); // 0x004F6480
+void __stdcall sub_004F6480(D2GfxDataStrc* pContext, int nX, int nY, int nGamma, int nDrawMode, int nPalette); // 0x004F6480
 
 void __cdecl GAME_DrawEndGameTitle(); // 0x0044D3E0
 

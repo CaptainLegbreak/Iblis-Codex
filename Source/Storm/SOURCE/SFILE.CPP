@@ -2556,7 +2556,7 @@ int __stdcall SFileLoadFileEx2(void* hMpq, const char* szFileName, void** ppBuff
 
 unsigned char gnPlatform_0077905E;                                                                     // 0x0077905E
 
-int (__stdcall* gpfnStormNotify_007790B8)(int nArg);                                                        // 0x007790B8
+extern int (__stdcall* gpfnStormNotify_007790B8)(int nArg);                                                        // 0x007790B8
 
 int __stdcall SFileFileExistsEx(void* hArchive, const char* szFileName, int nFlags);                  // 0x00418390
 

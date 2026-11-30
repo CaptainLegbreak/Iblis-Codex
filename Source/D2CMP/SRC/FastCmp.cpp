@@ -191,7 +191,7 @@ void __stdcall FASTCMP_BuildDarkenTables(unsigned char* pData); // 0x00605DE0
 
 void __stdcall FASTCMP_BuildLightenTables(unsigned char* pData); // 0x00605E60
 
-void* __fastcall sub_00517993_VirtualAlloc(unsigned int nSize);
+void* __fastcall sub_00517993_VirtualAlloc(unsigned int nSize); // 0x00517993
 
 void __stdcall PaletteBuildAlphaTables(unsigned char* pTables); // 0x00605880
 

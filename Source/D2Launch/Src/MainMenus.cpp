@@ -352,9 +352,9 @@ int gbConnectCancelled; // 0x007795F4
 
 struct UiControl;
 
-extern "C" int __cdecl sub_00525150_Language();
+extern "C" int __cdecl sub_00525150_Language(); // 0x00525150
 
-extern "C" void __fastcall sub_004F9740_ControlFlag(UiControl* control,int value);
+extern "C" void __fastcall sub_004F9740_ControlFlag(UiControl* control,int value); // 0x004F9740
 
 extern "C" UiControl* gControl;
 
@@ -1175,7 +1175,7 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMillisecon
 
 void __cdecl MAINMENUS_FreeFrontEndCells();                                                              // 0x0042EF50
 
-int __cdecl sub_004309B0_ClearState();                                                                      // 0x004309B0
+void __cdecl sub_004309B0_ClearState();                                                                      // 0x004309B0
 
 int __stdcall MAINMENUS_IdleLoopCallback(int nArg);                                               // 0x00430BB0
 
@@ -1187,11 +1187,12 @@ int __fastcall D2WIN_Init();                                                    
 
 int __stdcall CURSOR_SetCellFile(D2CelFileStrc* pCellFile);                                                 // 0x004F9160
 
-void __stdcall D2Win_SetQuitCallback(int (__cdecl* pfnQuitCallback)());                                                            // 0x004F9180
+void __stdcall D2Win_SetQuitCallback(void (__cdecl* pfnQuitCallback)());                                                            // 0x004F9180
 
 int __stdcall D2Win_RunMessageLoop(int (__stdcall* pCallback)(int));                                      // 0x004FA590
 
-void* __stdcall sub_004FAC80(int nArg);                                                                     // 0x004FAC80
+void* __stdcall sub_004FAC80();                                                                     // 0x004FAC80
+int __fastcall STRTABLE_LoadStringTables(void* pArg, const char* szName, int nArg); // 0x005259C0 (D2Launch.h declares it with two arguments, which CharSel.cpp's pinned count depends on)
 
 
 void __cdecl MAINMENUS_DestroyStatusScreen(); // 0x0042F880
@@ -3421,8 +3422,7 @@ int __cdecl MAINMENUS_PollStatus()
         return 3;
     case 0:
 // build: symbol ?GAME_GetConnectError@* 0x00449C00
-        GAME_GetConnectError();
-        return MAINMENUS_IsListedCode() ? 2 : 0;
+        return MAINMENUS_IsListedCode(GAME_GetConnectError()) ? 2 : 0;
     }
 }
 
@@ -4493,7 +4493,7 @@ int __stdcall MAINMENUS_CreateGatewayScreen(int nUnused)
 
 int __fastcall TEXTBOX_GetSelection(D2WinControlStrc* pControl);                                       // 0x004FB990
 
-int __stdcall SetCurGateway(D2FuncRecordStrc* pRecord, int nIndex);                                          // 0x00518150
+void __stdcall SetCurGateway(D2FuncRecordStrc* pRecord, int nIndex);                                          // 0x00518150
 
 struct D2ComInterfaceStrc;
 
@@ -5176,7 +5176,7 @@ int __fastcall MAINMENUS_RunFrontEnd(D2ConfigStrc* pRecord)
     gpLaunchRecord = pRecord;
     D2WIN_Init();
 // build: symbol ?FOG_IsExpansion@* 0x00408F20
-    D2_ASSERT(STRTABLE_LoadStringTables(sub_004FAC80(FOG_IsExpansion()), 0), 0x125A);
+    D2_ASSERT(STRTABLE_LoadStringTables(sub_004FAC80(), 0, FOG_IsExpansion()), 0x125A);
     MAINMENUS_LoadFrontEndCells();
     CURSOR_SetCellFile(gpCursorOHandCelFile);
     gpLaunchRecord->szRealm0x361[0] = 0;

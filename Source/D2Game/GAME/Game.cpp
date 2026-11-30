@@ -128,7 +128,7 @@ struct D2StormHashTable00530600Strc;
 
 extern int gpClhFileData; // 0x00882750
 
-int __stdcall SBigDel(void* pArg); // 0x00424E40
+void __stdcall SBigDel(void* pArg); // 0x00424E40
 
 
 #include "D2GameFuncs.h"
@@ -832,7 +832,7 @@ extern "C" const char gszSGameDataTypeName[];                                   
 int __cdecl FOG_CreateNewPoolSystem(D2PoolSystemStrc** ppPoolSystem, const char* szName, int nSize, int nUnused); // 0x00409DD0
 
 
-unsigned short __cdecl sub_0052C170_AllocGameId();
+unsigned short __cdecl sub_0052C170_AllocGameId(); // 0x0052C170
 
 
 
@@ -890,9 +890,9 @@ int __cdecl GAME_GetChangePasswordResult()
 }
 
 // 0x0052A600
-int __fastcall GAME_DeleteBigNum(void* pArg)
+void __fastcall GAME_DeleteBigNum(void* pArg)
 {
-    return SBigDel(pArg);
+    SBigDel(pArg);
 }
 
 // 0x0052BE20
@@ -2951,7 +2951,7 @@ D2GameStrc* D2GameListStrc::DeleteNode(D2GameStrc* pGame)
 {
     D2GameStrc* pNext = InlineNext(pGame);
     ((D2GameNodeStrc*)pGame)->~D2GameNodeStrc();
-    SMemFree(pGame, gszSGameDataTypeName, -2, 0);
+    SMemFree(pGame, ".?AUSGAMEDATA@@", -2, 0);
     return pNext;
 }
 

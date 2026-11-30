@@ -982,7 +982,7 @@ extern const char gszCelCmp[]; // 0x006E5DD0
 
 struct D2CelStrc;
 
-extern "C" int __cdecl sub_00517ABB_BitScanForward1(unsigned int nValue);
+extern "C" int __cdecl sub_00517ABB_BitScanForward1(unsigned int nValue); // 0x00517ABB
 
 extern "C" const char gszEmptyAssertText;                                                                   // 0x006CC837
 
@@ -2985,9 +2985,11 @@ inline CELLIST* TSHashTable<CELLIST, HASHKEY_NONE>::InternalFind(unsigned int ha
     return 0;
 }
 
-extern "C" void __cdecl CelFileConvertRle24To8(); // 0x00606B50
-extern "C" void __cdecl CelDrawRle(); // 0x00608540
-extern "C" void __cdecl CelCompressEncodeRleCels(); // 0x00608EE0
+struct D2CmpColorStrc;
+void __fastcall CelFileConvertRle24To8(D2CelFileStrc* pSrcFile, D2CelFileStrc* pDstFile, unsigned char (__stdcall * pfnMapColor)(unsigned char nRed, unsigned char nGreen, unsigned char nBlue), D2CmpColorStrc tTransparent); // 0x00606B50
+void __fastcall CelDrawRle(D2CelStrc* pCel, unsigned char* pDest, int nX, int nLeft, int nRight, int nPitch, int nSkipRows, int nRows, const unsigned char* pMapA, const unsigned char* pBlend, const unsigned char* pMapB); // 0x00608540
+struct D2CmpCellListStrc;
+void __fastcall CelCompressEncodeRleCels(D2CmpCellListStrc* pList, D2CelFileStrc* pDstFile); // 0x00608EE0
 
 extern const CelFileBuildFn gapfnCelFileBuilders[2] = { (CelFileBuildFn)&CelCompressEncodeRleCels, 0 }; // 0x006E3680
 
