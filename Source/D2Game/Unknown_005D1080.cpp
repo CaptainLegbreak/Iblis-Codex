@@ -337,8 +337,6 @@ static inline void SKILLS_ResetEventsAndScheduleAiThink(D2GameStrc* pGame, D2Uni
     EVENT_SetEvent(pGame, pUnit, 2, pGame->dwGameFrame + 13, 0, 0);
 }
 
-void __stdcall sub_M121_Emit_005D1320(D2GameStrc* pGame, D2UnitStrc* pUnit) { SKILLS_ResetEventsAndScheduleAiThink(pGame, pUnit); }
-
 // 0x005D1350
 int __fastcall SKILLS_SrvDo126_ImpInferno(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
 {
@@ -408,8 +406,7 @@ int __fastcall SKILLS_SrvDo126_ImpInferno(D2GameStrc* pGame, D2UnitStrc* pUnit, 
     }
     else
     {
-        D2GAME_EVENTS_Delete(pGame, pUnit, EVENTTYPE_MODECHANGE, 0);
-        EVENT_SetEvent(pGame, pUnit, EVENTTYPE_AITHINK, pGame->dwGameFrame + 13, 0, 0);
+        SKILLS_ResetEventsAndScheduleAiThink(pGame, pUnit);
     }
 
     return 1;

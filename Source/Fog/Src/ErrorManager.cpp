@@ -151,9 +151,7 @@ extern "C" const char gszInternalCheckHost[]; // 0x006FF994
 
 extern "C" const D2GuidStrc gtKnownFolderId; // 0x006CCA6C
 
-extern const double gdDaysPerYear; // 0x006CCC08
 
-extern const double gdDaysPerMonth; // 0x006CCC10
 
 struct D2FileTimeStrc;
 
@@ -1256,7 +1254,7 @@ void __fastcall ERRORMANAGER_UnregisterThread(unsigned int nId)
 }
 
 // 0x00407FC0
-static void __stdcall ERRORMANAGER_LogPrefixedText(const char* szPrefix, const char* szText, int bFlag)
+static inline void __stdcall ERRORMANAGER_LogPrefixedText(const char* szPrefix, const char* szText, int bFlag)
 {
     if (bFlag)
     {
@@ -1591,7 +1589,7 @@ int __fastcall ERRORMANAGER_GetJulianDay(int nYear, int nMonth, int nDay)
         --nJulYear;
         nJulMonth = nMonth + 13;
     }
-    int nJul = (int)(floor(gdDaysPerYear * nJulYear) + floor(gdDaysPerMonth * nJulMonth) + nDay + 1720995.0);
+    int nJul = (int)(floor(365.25 * nJulYear) + floor(30.6001 * nJulMonth) + nDay + 1720995.0);
     if (nDay + 31 * (nMonth + 12 * nYear) >= 588829)
     {
         const int nAdjust = (int)(0.01 * nJulYear);
@@ -1624,11 +1622,6 @@ void __fastcall ERRORMANAGER_DeleteOldDatedLogs(const char* szPrefix)
         DeleteFileA(szFile);
         nJulianDay--;
     }
-}
-
-void __stdcall sub_K01_Emit_00407FC0(const char* szPrefix, const char* szText, int bFlag)
-{
-    ERRORMANAGER_LogPrefixedText(szPrefix, szText, bFlag);
 }
 
 // 0x004013C0
@@ -2080,7 +2073,7 @@ void __cdecl SYSTEM_InitTimeBase(); // 0x004109D0
 
 void __cdecl SYSTEM_InitTimer(); // 0x00411210
 
-extern unsigned int gdwBitMasks_006CE268[]; // 0x006CE268
+extern const unsigned int gdwBitMasks[]; // 0x006CE268
 
 
 
@@ -3184,8 +3177,7 @@ void __fastcall ERRORMANAGER_ShowErrorBox(int nType, const char* szFile, int nLi
     if (szFile)
     {
         SStrPrintf(szMessage, 0x1000, "--------  FILE: %s    LINE: %d  --------\n\n", ERRORMANAGER_StripSourcePath(szFile), nLine);
-// build: symbol ?gszStringFormat@* 0x006FFC58
-        LOGMANAGER_LogWritePrefixedNoNewline("", gszStringFormat, szMessage);
+        ERRORMANAGER_LogPrefixedText("", szMessage, 1);
     }
     FOG_ASSERT(szFormat, 0x8DE);
     _vsnprintf(szMessage, 0x1000, szFormat, args);
@@ -3202,8 +3194,7 @@ void __fastcall ERRORMANAGER_ShowErrorBox(int nType, const char* szFile, int nLi
     SStrPrintf(szCaption, 0x100, "%s Error", "Diablo II");
     strcpy(szBoxText, szText);
     strcat(szText, "\n");
-// build: symbol ?LOGMANAGER_LogWritePrefixed@* 0x00410740
-    LOGMANAGER_LogWritePrefixed("", gszStringFormat, szText);
+    ERRORMANAGER_LogPrefixedText("", szText, 0);
     LOGMANAGER_CloseLogFiles();
     MessageBoxA(0, szBoxText, szCaption, 0x30);
 }
@@ -3254,7 +3245,7 @@ void __fastcall FOG_InitErrorMgr(const char* szProgramName, const char* szVersio
     for (int i = 0; i < 0x20; ++i)
     {
         const unsigned int nMask = 1 << i;
-        FOG_ASSERT(gdwBitMasks_006CE268[i] == nMask, 0x576);
+        FOG_ASSERT(gdwBitMasks[i] == nMask, 0x576);
         FOG_ASSERT(gdwInvBitMasks[i] == ~nMask, 0x577);
     }
     AUTOMAP_CaptureSystemInfo();
@@ -3396,18 +3387,13 @@ static inline int ERRORMANAGER_GetPoolIndex(int nSize)
 }
 
 // 0x00409200
-static int ERRORMANAGER_GetPoolBlockSize(int nIndex)
+static inline int ERRORMANAGER_GetPoolBlockSize(int nIndex)
 {
     if (!nIndex)
     {
         return 0x10;
     }
     return 1 << (nIndex + 4);
-}
-
-int __fastcall sub_M126_Emit_00409200(int a, int nIndex, int nUnused)
-{
-    return ERRORMANAGER_GetPoolBlockSize(nIndex) + a;
 }
 
 // 0x004099C0
@@ -4017,15 +4003,7 @@ int __cdecl FOG_CreateNewPoolSystem(D2PoolSystemStrc** ppPoolSystem, const char*
     for (int i = 0; i < nPools; ++i)
     {
         InitializeCriticalSection(&pSystem->aPools[i].tLock);
-        int nBlockSize;
-        if (i == 0)
-        {
-            nBlockSize = 0x10;
-        }
-        else
-        {
-            nBlockSize = 1 << (i + 4);
-        }
+        const int nBlockSize = ERRORMANAGER_GetPoolBlockSize(i);
         pSystem->aPools[i].nBlockSize = nBlockSize;
         if (nBlockSize > 1000000 || (nBlockSize << 8) >= 0x40000)
         {

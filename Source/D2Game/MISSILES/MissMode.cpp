@@ -309,16 +309,6 @@ struct D2PathPointStrc;
 
 struct D2MissileUnitFindTableStrc;
 
-struct D2MissileFindArgStrc;
-
-struct D2MissileFindArgStrc
-{
-    D2GameStrc* pGame;
-    D2UnitStrc* pMissile;
-    D2UnitStrc* pOwner;
-    D2MissilesTxt* pMissilesTxtRecord;
-};
-
 extern D2MissileUnitFindTableStrc gtMissileCollisionModes[]; // 0x0073C720
 
 
@@ -4180,7 +4170,7 @@ int __fastcall MISSMODE_SrvDmgHitHandler(D2GameStrc* pGame, D2UnitStrc* pMissile
     D2UnitStrc* pOwner = SUNIT_GetOwner(pGame, pMissile);
     int nHitResult = 2;
     int nPierceFlags = 3;
-    if (pTxt->nMissileFlags[0] & gdwBitMasks_006CE268[1])
+    if (pTxt->nMissileFlags[0] & gdwBitMasks[1])
     {
         nHitResult = 0;
     }
@@ -4204,7 +4194,7 @@ int __fastcall MISSMODE_SrvDmgHitHandler(D2GameStrc* pGame, D2UnitStrc* pMissile
         }
     }
 
-    if (pOwner && pUnit && (pTxt->nMissileFlags[0] & gdwBitMasks_006CE268[2])
+    if (pOwner && pUnit && (pTxt->nMissileFlags[0] & gdwBitMasks[2])
         && (STATLIST_UnitGetStatValue(pOwner, STAT_SKILL_PIERCE, 0) || STATLIST_UnitGetItemStatOrSkillStatValue(pOwner, STAT_ITEM_PIERCE, 0)))
     {
         nPierceFlags = MISSMODE_GetPierceFlags(pMissile);
@@ -4300,7 +4290,7 @@ static inline int __fastcall MISSMODE_SrvDmgHitHandler_005B01F0(D2GameStrc* pGam
     D2UnitStrc* pOwner = SUNIT_GetOwner(pGame, pMissile);
     int nHitResult = 2;
     int nPierceFlags = 3;
-    if (pTxt->nMissileFlags[0] & gdwBitMasks_006CE268[1])
+    if (pTxt->nMissileFlags[0] & gdwBitMasks[1])
     {
         nHitResult = 0;
     }
@@ -4324,7 +4314,7 @@ static inline int __fastcall MISSMODE_SrvDmgHitHandler_005B01F0(D2GameStrc* pGam
         }
     }
 
-    if (pOwner && pUnit && (pTxt->nMissileFlags[0] & gdwBitMasks_006CE268[2])
+    if (pOwner && pUnit && (pTxt->nMissileFlags[0] & gdwBitMasks[2])
         && (STATLIST_UnitGetStatValue(pOwner, STAT_SKILL_PIERCE, 0) || STATLIST_UnitGetItemStatOrSkillStatValue(pOwner, STAT_ITEM_PIERCE, 0)))
     {
         nPierceFlags = MISSMODE_GetPierceFlags(pMissile);
@@ -4441,7 +4431,7 @@ int __fastcall MISSMODE_HandleMissileCollision(D2GameStrc* pGame, D2UnitStrc* pM
         if (nMode != 6 && MISSILE_GetCurrentFrame(pMissile) <= MISSILE_GetActivateFrame(pMissile) && nCollision)
         {
             if (!gtMissileCollisionModes[nMode].pfUnitFindCallback) return 2;
-            D2MissileFindArgStrc tFindArg;
+            D2MissileUnitFindArgStrc tFindArg;
             tFindArg.pGame = pGame;
             tFindArg.pMissile = pMissile;
             tFindArg.pOwner = SUNIT_GetOwner(pGame, pMissile);

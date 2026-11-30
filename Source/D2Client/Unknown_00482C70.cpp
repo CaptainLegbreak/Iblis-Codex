@@ -369,7 +369,7 @@ extern D2CelFileStrc* gpTradeStashCel; // 0x007BCC3C
 
 extern D2CelFileStrc* gpSuperTransmogrifierCel; // 0x007BCC30
 
-extern D2PanelLabelStrc gaPanelLabels[12]; // 0x006D9AE8
+extern const D2PanelLabelStrc gaPanelLabels[12]; // 0x006D9AE8
 
 extern void* gpCellFile_007BEF78; // 0x007BEF78
 

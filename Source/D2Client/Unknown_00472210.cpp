@@ -137,7 +137,7 @@ static void __stdcall GFX_GetPeriodLight(unsigned char* pOut2, int nValue, unsig
 
 struct D2ActiveRoomStrc;
 
-struct D2GfxLightStrc;
+struct D2R01LightStrc;
 
 
 static inline unsigned __int64 sub_U01_RollSeedInline(D2SeedStrc* pSeed)
@@ -188,7 +188,7 @@ struct D2WeatherLineStrc
     int nX2;
     int nY2;
 };
-extern D2WeatherLineStrc gaWeatherLines[]; // 0x006D6E78
+extern const D2WeatherLineStrc gaWeatherLines[]; // 0x006D6E78
 void __fastcall GFX_DrawWeatherSplashes(D2DataArrayStrc* pWeather, D2WeatherLayerStateStrc* pState); // 0x00473A70
 int __fastcall sub_004B9A00(int nSoundId, int nArg1, int nArg2, int nArg3, int nArg4);
 extern "C" void __cdecl GFX_DrawPanelShade(); // 0x004736C0

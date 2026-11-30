@@ -72,16 +72,7 @@ void __cdecl GLDEBUGFONT_FreeDebugFont()
     }
 }
 
-struct D2GlideFontVertexStrc
-{
-    float x;
-    float y;
-    int nColor;
-    float oow;
-    float sow;
-    float tow;
-    float unk0x18;
-};
+#include "D2GlideTypes.h"
 
 typedef void (__stdcall* GlideTexDownloadMipMapFn)(int nTmu, int nStartAddress, int nEvenOdd, D2GrTexInfoStrc* pInfo);
 
@@ -91,7 +82,7 @@ extern D2GrTexInfoStrc gtGlideDebugFontTexInfo;                             // 0
 
 int gaGlideDebugFontTexAddr[96];                                           // 0x008800D8
 
-D2GlideFontVertexStrc gaGlideDebugFontVertices[4];                         // 0x00880258
+D2GlideSpriteVertexStrc gaGlideDebugFontVertices[4];                         // 0x00880258
 
 static int gnGlideDebugFontTmu;                                            // 0x00880450
 
@@ -128,10 +119,10 @@ int __fastcall GLDEBUGFONT_DownloadDebugFont(int nStartAddress, int nAlignment)
 
     gaGlideDebugFontVertices[0].x = 0.0f;
     gaGlideDebugFontVertices[0].y = 0.0f;
-    gaGlideDebugFontVertices[0].nColor = -1;
+    gaGlideDebugFontVertices[0].dwColor = -1;
     gaGlideDebugFontVertices[0].oow = 1.0f;
     gaGlideDebugFontVertices[1].oow = 1.0f;
-    gaGlideDebugFontVertices[1].nColor = -1;
+    gaGlideDebugFontVertices[1].dwColor = -1;
     gaGlideDebugFontVertices[0].sow = 0.0f;
     gaGlideDebugFontVertices[0].tow = 0.0f;
     gaGlideDebugFontVertices[1].x = 0.0f;
@@ -140,14 +131,14 @@ int __fastcall GLDEBUGFONT_DownloadDebugFont(int nStartAddress, int nAlignment)
     gaGlideDebugFontVertices[1].tow = 256.0f;
     gaGlideDebugFontVertices[2].x = 0.0f;
     gaGlideDebugFontVertices[2].y = 0.0f;
-    gaGlideDebugFontVertices[2].nColor = -1;
+    gaGlideDebugFontVertices[2].dwColor = -1;
     gaGlideDebugFontVertices[2].oow = 1.0f;
     gaGlideDebugFontVertices[2].sow = 128.0f;
     gaGlideDebugFontVertices[3].sow = 128.0f;
     gaGlideDebugFontVertices[2].tow = 256.0f;
     gaGlideDebugFontVertices[3].x = 0.0f;
     gaGlideDebugFontVertices[3].y = 0.0f;
-    gaGlideDebugFontVertices[3].nColor = -1;
+    gaGlideDebugFontVertices[3].dwColor = -1;
     gaGlideDebugFontVertices[3].tow = 0.0f;
     gaGlideDebugFontVertices[3].oow = 1.0f;
 

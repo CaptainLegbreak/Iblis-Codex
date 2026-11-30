@@ -118,7 +118,7 @@ int __stdcall LIST_HandleVirtualKeyInput(SMSGHANDLER_PARAMS* pMsg); // 0x0050742
 
 int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
 
-extern int ganListFontHeight[]; // 0x006DD024
+extern const int ganListFontHeight[]; // 0x006DD024
 
 int __stdcall CONTROL_RemoveFromList(D2WinControlStrc* pControl); // 0x004F9310
 
@@ -384,8 +384,8 @@ D2WinListStrc* __fastcall LIST_Create(int nX, int nY, int nWidth, int nHeight, D
     D2WinListStrc* pList = (D2WinListStrc*)FOG_Alloc(sizeof(D2WinListStrc), ".\\Src\\D2WinList.cpp", 0x2E, 0);
     memset(pList, 0, sizeof(D2WinListStrc));
     pList->eType = D2WIN_LIST;
-    pList->dwFlags |= gdwBitMasks_006CE268[0];
-    pList->dwFlags |= gdwBitMasks_006CE268[2];
+    pList->dwFlags |= gdwBitMasks[0];
+    pList->dwFlags |= gdwBitMasks[2];
     pList->nImageX = nX;
     pList->nImageY = nY;
     pList->nWidth = nWidth;
@@ -556,8 +556,7 @@ void __stdcall LIST_UnloadPentspinCellfile()
     sghPentagram = 0;
 }
 
-extern "C" const int gData_006DD024[14] = { 8, 16, 30, 42 }; // 0x006DD024
-#pragma comment(linker, "/alternatename:?ganListFontHeight@@3PAHA=_gData_006DD024")
+extern const int ganListFontHeight[14] = { 8, 16, 30, 42 }; // 0x006DD024
 
 extern "C" const char* gData_0072F010[15] = { // 0x0072F010
     "English",

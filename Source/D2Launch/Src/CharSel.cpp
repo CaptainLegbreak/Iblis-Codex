@@ -71,8 +71,6 @@ extern "C" const char gszNameTagFormat[]; // 0x006D4E34
 #include "D2WinApi.h"
 #include "D2MultiApi.h"
 
-static long BNDOWNLOAD_GetTime(long* pTime);
-
 
 
 static int gnCharEntryCount; // 0x00779DC4
@@ -120,7 +118,7 @@ void __stdcall sub_006488A0_SetDirection(D2DynamicPathStrc* pPath, int nDirectio
 
 extern D2DataTablesStrc* sgptDataTables; // 0x00744304
 
-extern unsigned int gdwBitMasks[]; // 0x006CE268
+extern const unsigned int gdwBitMasks[]; // 0x006CE268
 
 extern int gnGlobal_007111CC; // 0x007111CC
 
@@ -326,6 +324,13 @@ D2ChatMessageStrc* gpChatQueueTail;                                             
 
 extern "C" long __cdecl _time32(long* pTime); // 0x006850E6
 
+// 0x004379C0
+// <time.inl>'s wrapper: every use is expanded and the unit still gets its own copy.
+static inline long time(long* pTime)
+{
+    return _time32(pTime);
+}
+
 void __fastcall sub_A15_UseText(const Unicode* pText);
 
 void __cdecl sub_00439CC0_CreateControls(); // 0x00439CC0
@@ -513,7 +518,7 @@ extern D2WinControlStrc* gpLevelDiffCheck; // 0x00798C40
 
 static void CHARSEL_SelectNamedSlot(const char* szName); // 0x00437CB0
 
-D2WinControlStrc* gpButton_007799E4; // 0x007799E4
+D2WinControlStrc* gpButton; // 0x007799E4
 
 int gbCharSelBusy; // 0x00779DA0
 
@@ -688,12 +693,6 @@ extern "C" __declspec(dllexport) void __fastcall CHARSEL_SwapUnicodeBytes(unsign
 
 // build: symbol ??0Unicode@@QAE@XZ 0x0042F530
 // build: symbol ??_H@YGXPAXIHP6EPAX0@Z@Z 0x00403040
-// 0x004379C0
-// build: symbol ?BNDOWNLOAD_GetTime@* 0x00521B40
-static long BNDOWNLOAD_GetTime(long* pTime)
-{
-    return _time32(pTime);
-}
 
 // 0x004379D0
 int __fastcall CHARSEL_IsExpansionFlag(int nValue)
@@ -945,7 +944,7 @@ void __cdecl CHARSEL_FreeCharEntry()
 static unsigned int CHARSEL_GetDaysLeft(unsigned int nExpireTime)
 {
     long nNow;
-    const unsigned int nTime = _time32(&nNow);
+    const unsigned int nTime = time(&nNow);
     if (nExpireTime <= nTime)
     {
         return 0;
@@ -1089,7 +1088,7 @@ void __cdecl CHARSEL_UpdateCharList()
 
                 const unsigned int nExpireTime = pEntry->nExpireTime;
                 long nNow;
-                const unsigned int nTime = _time32(&nNow);
+                const unsigned int nTime = time(&nNow);
                 const unsigned int nDays = nExpireTime <= nTime ? 0 : (nExpireTime - nTime) / 86400;
                 if (gnLaunchMode == 1 && nDays <= 60)
                 {
@@ -2826,11 +2825,6 @@ static int BNSEND_HexToNibble(char cChar)
 static int BNSEND_MapKeyChar(unsigned char cChar)
 {
     return gacCDKeyMap[cChar];
-}
-
-long __stdcall sub_M106_Emit_0051DC70(long* pTime)
-{
-    return BNDOWNLOAD_GetTime(pTime);
 }
 
 #include "gen/data/Source/D2Launch/Src/CharSel.inc"

@@ -40,7 +40,7 @@ struct D2ItemStatCostTxt;
 
 
 
-extern unsigned int gdwBitMasks_006CE268[]; // 0x006CE268
+extern const unsigned int gdwBitMasks[]; // 0x006CE268
 int __fastcall SOUNDINST_PlaySound(int nSoundId, D2UnitStrc* pUnit, int nArg2, int nArg3, int nArg4); // 0x004B9A00
 void __stdcall PLRSKILLS_UpdateStateColor(D2UnitStrc* pUnit); // 0x004D97F0
 void __fastcall PLRSKILLS_StartStateOverlays(D2UnitStrc* pUnit, int nState); // 0x004D9920
@@ -56,7 +56,7 @@ void __fastcall SOUNDINST_UpdateUnitHint(void* pUnitSfx, D2UnitStrc* pUnit, int 
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
 extern const unsigned char gabFrameDirections[8][9]; // 0x006DBA08
 extern const unsigned char gabBaseDirections[8]; // 0x006DBA50
-extern unsigned int gdwBitMasks[]; // 0x006CE268
+extern const unsigned int gdwBitMasks[]; // 0x006CE268
 
 typedef void (__fastcall* CLIENTSTATEFN)(D2UnitStrc* pUnit, int nState);
 
@@ -73,7 +73,7 @@ typedef char check_scalar_width[sizeof(unsigned int)==4?1:-1];
 unsigned int __cdecl GAME_GetTickCounter(); // 0x0044DA90
 
 
-void __fastcall SCMD_SetLightColorBytes(D2GfxLightStrc* pLight, unsigned char nValue0, unsigned char nValue1, unsigned char nValue2); // 0x00474390
+void __fastcall SCMD_SetLightColorBytes(D2R01LightStrc* pLight, unsigned char nValue0, unsigned char nValue1, unsigned char nValue2); // 0x00474390
 
 
 int __fastcall UNITMODE_DispatchUnitCommand(int nEvent, D2UnitStrc* pUnit, D2UnitEventArgsStrc* pArgs, int nArg); // 0x00480C10
@@ -408,7 +408,7 @@ void __fastcall PLRSKILLS_StatePrgOverlayLevel(D2UnitStrc* pUnit, int nState)
     }
 
     D2StatesTxt* pStatesTxt = &sgptDataTables->pStatesTxt[nState];
-    if (!pStatesTxt || !(pStatesTxt->nStateFlags[0] & gdwBitMasks_006CE268[4]))
+    if (!pStatesTxt || !(pStatesTxt->nStateFlags[0] & gdwBitMasks[4]))
     {
         return;
     }
@@ -440,7 +440,7 @@ void __fastcall PLRSKILLS_StatePrgOverlays(D2UnitStrc* pUnit, int nState)
     }
 
     D2StatesTxt* pStatesTxt = &sgptDataTables->pStatesTxt[nState];
-    if (!pStatesTxt || !(pStatesTxt->nStateFlags[0] & gdwBitMasks_006CE268[4]))
+    if (!pStatesTxt || !(pStatesTxt->nStateFlags[0] & gdwBitMasks[4]))
     {
         return;
     }
@@ -1174,7 +1174,7 @@ void __fastcall PLRSKILLS_StateResetValue(D2UnitStrc* pUnit, int nState)
 void __fastcall PLRSKILLS_StartStateOverlays(D2UnitStrc* pUnit, int nState)
 {
     D2StatesTxt* pStatesTxtRecord = DATATBLS_GetStatesTxtRecordInline(nState);
-    if (!pStatesTxtRecord || (pStatesTxtRecord->nStateFlags[4] & gdwBitMasks_006CE268[3]))
+    if (!pStatesTxtRecord || (pStatesTxtRecord->nStateFlags[4] & gdwBitMasks[3]))
     {
         return;
     }
@@ -1281,7 +1281,7 @@ void __fastcall PLRSKILLS_BeginState(D2UnitStrc* pUnit, int nState)
     if (!pTxt)
         return;
 
-    if (pTxt->nStateFlags[39 >> 3] & gdwBitMasks_006CE268[39 & 7])
+    if (pTxt->nStateFlags[39 >> 3] & gdwBitMasks[39 & 7])
     {
         if ((pUnit->dwUnitType == UNIT_MONSTER && pUnit->dwAnimMode == 0xC) || (pUnit->dwUnitType == UNIT_PLAYER && pUnit->dwAnimMode == 0x11))
         {
@@ -1293,7 +1293,7 @@ void __fastcall PLRSKILLS_BeginState(D2UnitStrc* pUnit, int nState)
     if (STATES_CheckState(pUnit, nState))
     {
         D2StatListStrc* pStatList = STATLIST_GetStatListFromUnitAndState(pUnit, nState);
-        if (!(pTxt->nStateFlags[36 >> 3] & gdwBitMasks_006CE268[36 & 7]))
+        if (!(pTxt->nStateFlags[36 >> 3] & gdwBitMasks[36 & 7]))
         {
             STATLIST_RemoveAllStats(pStatList);
         }
@@ -1315,7 +1315,7 @@ void __fastcall PLRSKILLS_BeginState(D2UnitStrc* pUnit, int nState)
         pUnit->dwFlags &= ~2;
         pUnit->dwFlags |= 0x20;
     }
-    if (pTxt->nStateFlags[3 >> 3] & gdwBitMasks_006CE268[3 & 7])
+    if (pTxt->nStateFlags[3 >> 3] & gdwBitMasks[3 & 7])
     {
         PLRSKILLS_ResetTransform(pUnit);
     }
@@ -1367,7 +1367,7 @@ void __fastcall PLRSKILLS_EndState(D2UnitStrc* pUnit, int nState)
     {
         PLRSKILLS_OverlayVariants(pUnit, pTxt->wOverlay[1]);
     }
-    if (pTxt->nStateFlags[3 >> 3] & gdwBitMasks_006CE268[3 & 7])
+    if (pTxt->nStateFlags[3 >> 3] & gdwBitMasks[3 & 7])
     {
         PLRSKILLS_ResetTransform(pUnit);
     }
@@ -1421,7 +1421,7 @@ D2StatListStrc* __fastcall PLRSKILLS_SetStateStat(D2UnitStrc* pUnit, D2StatListS
     }
 
     D2ItemStatCostTxt* pItemStatCostTxtRecord = DATATBLS_GetItemStatCostTxtRecordInline(nStatId);
-    if (pItemStatCostTxtRecord && pItemStatCostTxtRecord->nItemStatFlags[ITEMSTATCOSTFLAGINDEX_UPDATEANIMRATE >> 3] & gdwBitMasks_006CE268[ITEMSTATCOSTFLAGINDEX_UPDATEANIMRATE & 7])
+    if (pItemStatCostTxtRecord && pItemStatCostTxtRecord->nItemStatFlags[ITEMSTATCOSTFLAGINDEX_UPDATEANIMRATE >> 3] & gdwBitMasks[ITEMSTATCOSTFLAGINDEX_UPDATEANIMRATE & 7])
     {
         UnitUpdateAnimRateAndVel(pUnit, ".\\UNIT\\PlrSkills.cpp", 1490);
     }

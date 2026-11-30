@@ -1068,7 +1068,7 @@ void __cdecl CHAT_DrawChatPanel()
 }
 
 
-struct D2GfxLightStrc;
+struct D2R01LightStrc;
 
 extern unsigned short gwChatHistoryCount; // 0x007BB5E4
 

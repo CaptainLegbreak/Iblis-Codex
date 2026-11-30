@@ -37,7 +37,7 @@ enum D2C_SkillsTxtFlagIndices
     SKILLSFLAGINDEX_INTOWN = 8,
 };
 
-extern unsigned int gdwBitMasks[]; // 0x006CE268
+extern const unsigned int gdwBitMasks[]; // 0x006CE268
 
 
 
@@ -131,7 +131,7 @@ struct D2LobBracketStrc
     int nAddend;
 };
 
-extern D2LobBracketStrc gaLobBrackets[2]; // 0x006DAE70
+extern const D2LobBracketStrc gaLobBrackets[2]; // 0x006DAE70
 
 #define D2_MIN(a, b) (((a) < (b)) ? (a) : (b))
 

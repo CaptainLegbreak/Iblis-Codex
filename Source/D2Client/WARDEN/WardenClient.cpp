@@ -140,7 +140,7 @@ void __fastcall SPELLSEL_DrawSkillInfoBase(int nValue, D2SkillsTxt* pSkillsTxt, 
 
 extern const int gdwBitMasks[]; // 0x006CE268
 
-extern int gaSetPartialCounts_006DBD90[]; // 0x006DBD90
+extern int gaSetMaskToBonusMappingTable[]; // 0x006DBD90
 
 
 extern D2OptionHeaderStrc gtMainOptionHeader; // 0x00713044

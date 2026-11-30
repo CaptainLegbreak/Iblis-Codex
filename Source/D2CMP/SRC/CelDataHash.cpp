@@ -9,6 +9,13 @@ struct D2PoolSystemStrc;
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 extern "C" char* __cdecl strcpy(char* szDst, const char* szSrc);
 
+// 0x0060AE80
+static inline unsigned int GetCelDataHashKey(const char* szName)
+{
+    unsigned int nHash = SStrHash(szName, 1, 0);
+    return ((nHash ^ (nHash >> 8)) ^ ((nHash ^ (nHash >> 8)) >> 16)) & 0x1FF;
+}
+
 // 0x0060AEB0
 inline void __fastcall CelDataHashFreeEntry(D2CelDataHashStrc* pHash, D2CelDataHashEntryStrc* pEntry, D2PoolSystemStrc* pMemPool)
 {
@@ -32,8 +39,7 @@ D2CelDataHashEntryStrc* __fastcall CelDataHashFind(D2CelDataHashStrc* pHash, con
     if (!*szName)
         return 0;
 
-    unsigned int nHash = SStrHash(szName, 1, 0);
-    unsigned int nKey = ((((((nHash >> 8) ^ nHash) >> 8) ^ nHash) >> 8) ^ nHash) & 0x1FF;
+    unsigned int nKey = GetCelDataHashKey(szName);
     for (D2CelDataHashEntryStrc* pEntry = pHash->pBuckets[nKey]; pEntry; pEntry = pEntry->pNext)
     {
         if (!strcmp(szName, pEntry->szName))
@@ -63,8 +69,7 @@ D2CelDataHashEntryStrc* __fastcall CelDataHashAdd(D2PoolSystemStrc* pMemPool, D2
 {
     D2CelDataHashEntryStrc* pEntry = (D2CelDataHashEntryStrc*)FOG_AllocPool(pMemPool, sizeof(D2CelDataHashEntryStrc), ".\\SRC\\CelDataHash.cpp", 0x88, 0);
     pEntry->pNode = pNode;
-    unsigned int nHash = SStrHash(szName, 1, 0);
-    unsigned int nKey = ((nHash ^ (nHash >> 8)) ^ ((nHash ^ (nHash >> 8)) >> 16)) & 0x1FF;
+    unsigned int nKey = GetCelDataHashKey(szName);
     pEntry->pPrev = 0;
     pEntry->pNext = pHash->pBuckets[nKey];
     if (pEntry->pNext)

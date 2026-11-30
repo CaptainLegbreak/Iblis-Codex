@@ -178,7 +178,7 @@ int __fastcall IMAGE2_Draw(D2WinControlStrc* pControl)
 
     D2_ASSERT(pImage->eType == D2WIN_IMAGE, 0xB6);
 
-    if (!(pImage->dwFlags & gdwBitMasks_006CE268[2]) || !(pImage->dwFlags & gdwBitMasks_006CE268[0]))
+    if (!(pImage->dwFlags & gdwBitMasks[2]) || !(pImage->dwFlags & gdwBitMasks[0]))
     {
         return 0;
     }
@@ -310,23 +310,11 @@ int __fastcall IMAGE_Draw(D2WinControlStrc* pControl)
 // 0x004FD5A0
 static inline int IMAGE_IsInClickRect(const D2WinImageClickRectStrc* pClickRect, int nX, int nY)
 {
-    const int nTop = pClickRect->nY;
-    if (nX >= pClickRect->nX && nY >= nTop - pClickRect->nHeight && nX < pClickRect->nX + pClickRect->nWidth && nY < nTop)
+    const int nRectX = pClickRect->nX;
+    const int nRectY = pClickRect->nY;
+    if (nX >= nRectX && nY >= nRectY - pClickRect->nHeight && nX < nRectX + pClickRect->nWidth && nY < nRectY)
     {
         return 1;
-    }
-    return 0;
-}
-
-int __stdcall sub_M118_Emit_004FD5A0(const D2WinImageClickRectStrc* pClickRect, int nX, int nY)
-{
-    while (pClickRect && pClickRect->pCallback)
-    {
-        if (IMAGE_IsInClickRect(pClickRect, nX, nY))
-        {
-            return 1;
-        }
-        ++pClickRect;
     }
     return 0;
 }
@@ -340,7 +328,7 @@ int __stdcall IMAGE2_HandleMouseDown(SMSGHANDLER_PARAMS* pMsg)
 
     D2_ASSERT(pImage->eType == D2WIN_IMAGE, 0x159);
 
-    if (!(pImage->dwFlags & gdwBitMasks_006CE268[2]) || !(pImage->dwFlags & gdwBitMasks_006CE268[0]))
+    if (!(pImage->dwFlags & gdwBitMasks[2]) || !(pImage->dwFlags & gdwBitMasks[0]))
     {
         return 0;
     }
@@ -353,9 +341,7 @@ int __stdcall IMAGE2_HandleMouseDown(SMSGHANDLER_PARAMS* pMsg)
     {
         for (int i = 0; pClickRect[i].pCallback; ++i)
         {
-            const int nRectX = pClickRect[i].nX;
-            const int nRectY = pClickRect[i].nY;
-            if (nX >= nRectX && nY >= nRectY - pClickRect[i].nHeight && nX < nRectX + pClickRect[i].nWidth && nY < nRectY)
+            if (IMAGE_IsInClickRect(&pClickRect[i], nX, nY))
             {
                 return pClickRect[i].pCallback(pMsg);
             }

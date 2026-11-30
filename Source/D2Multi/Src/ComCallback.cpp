@@ -120,7 +120,7 @@ int __stdcall CONTROL_SetFocusedEditBox(D2WinEditBoxStrc* pEditBox); // 0x004F91
 
 
 
-extern unsigned int gdwInvBitMasks[]; // 0x006CE2E8
+extern const unsigned int gdwInvBitMasks[]; // 0x006CE2E8
 
 extern D2WinControlInitStrc gtProfileEditBckgInit; // 0x0070E680
 
@@ -1442,7 +1442,7 @@ static void COMCALLBACK_UpdateUserText(D2MultiChannelUserStrc* pUser)
 int __fastcall EmitClassify(int code) { return COMCALLBACK_Classify(code); }
 
 // 0x00447390
-static int COMCALLBACK_CompareNames(const char* szNameA, const char* szNameB)
+static inline int COMCALLBACK_CompareNames(const char* szNameA, const char* szNameB)
 {
     const char* szA = strchr(szNameA, '*');
     if (!szA)
@@ -2505,11 +2505,6 @@ D2MultiChannelUserStrc* __stdcall COMCALLBACK_AddChannelUser(const char* szName,
     return pUser;
 }
 
-int __cdecl sub_M133_Emit_00447390(const char* szNameA, const char* szNameB)
-{
-    return COMCALLBACK_CompareNames(szNameA, szNameB);
-}
-
 // 0x00449320
 static inline void* COMCALLBACK_AddEntry(const char* szName, const unsigned char* pStat, unsigned int nFlags)
 {
@@ -2560,25 +2555,7 @@ void __stdcall COMCALLBACK_RemoveChannelUser(const char* szName)
     {
     while (pUser)
     {
-        const char* szA = strchr(pUser->szName, '*');
-        if (!szA)
-        {
-            szA = pUser->szName;
-        }
-        else
-        {
-            szA += 1;
-        }
-        const char* szB = strchr(szName, '*');
-        if (!szB)
-        {
-            szB = szName;
-        }
-        else
-        {
-            szB += 1;
-        }
-        if (!strcmp(szA, szB))
+        if (!COMCALLBACK_CompareNames(pUser->szName, szName))
         {
             break;
         }

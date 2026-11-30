@@ -149,11 +149,9 @@ typedef int (__stdcall* FARPROC)();
 
 typedef int (__stdcall* ROOMCALLBACKFN)(D2ActiveRoomStrc* pRoom, void* pArgs);
 
-typedef void (__fastcall* ROOMEXSTATUSFN)(D2DrlgRoomStrc* pDrlgRoom);
 
 extern "C" __declspec(dllimport) int __stdcall IsBadCodePtr(FARPROC lpfn); // 0x006CC34C
 
-extern const ROOMEXSTATUSFN gpfnRoomExSetStatus[]; // 0x00744384
 
 void __fastcall DUNGEON_FreeRoom(D2PoolSystemStrc* pMemPool, D2ActiveRoomStrc* pRoom); // 0x0061A840
 

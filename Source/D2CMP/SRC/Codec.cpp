@@ -320,7 +320,7 @@ static void __fastcall CodecBuildColorMapsFromBits(D2CmpByteMapStrc* pForward, c
     unsigned char abFlags[0x100];
     for (int i = 0; i < 0x100; ++i)
     {
-        abFlags[i] = (pBits[i >> 5] & gdwBitMasks_006CE268[i & 0x1F]) != 0;
+        abFlags[i] = (pBits[i >> 5] & gdwBitMasks[i & 0x1F]) != 0;
     }
     CodecBuildColorMaps(*(D2CmpByteMapArgStrc*)&pInverse, abFlags, pForward);
 }
@@ -455,12 +455,6 @@ static inline void CodecRemapRun(D2CmpByteRunStrc* pRun, const unsigned char* pT
     {
         pRun->pData[i] = pTable[pRun->pData[i]];
     }
-}
-
-// emits the static RemapRun (not game code)
-void sub_M123_Emit_0060BD90(D2CmpByteRunStrc* pRun, const unsigned char* pTable)
-{
-    CodecRemapRun(pRun, pTable);
 }
 
 // 0x0060BDB0
@@ -650,7 +644,7 @@ static void __stdcall CODEC_DecodeCell(D2CmpBitCursorStrc* pCursor, D2CmpBitCurs
 
 static inline int DccTestBit(const unsigned int* pBits, int nBit)
 {
-    return pBits[nBit >> 5] & gdwBitMasks_006CE268[nBit & 0x1F];
+    return pBits[nBit >> 5] & gdwBitMasks[nBit & 0x1F];
 }
 
 // CodecDecodeDccData takes the sprite file as an unsigned int.
@@ -803,10 +797,7 @@ int __fastcall CodecDecodeDccData(unsigned char* pData, D2PoolSystemStrc* pMemPo
             tCursor.AdvanceBits(nBitsUsed);
         }
 
-        for (int k = 0; k < tRun.nCount; ++k)
-        {
-            tRun.pData[k] = tInverse.ab[tRun.pData[k]];
-        }
+        CodecRemapRun(&tRun, tInverse.ab);
 
         for (D2DccFrameStrc* pPosFrame = gatDccFrames; pPosFrame < pFramesEnd; ++pPosFrame)
         {
@@ -873,13 +864,12 @@ int __fastcall CodecDecodeDccData(unsigned char* pData, D2PoolSystemStrc* pMemPo
 
 extern const int ganDccFieldWidths[16] = { 0, 1, 2, 4, 6, 8, 10, 12, 14, 16, 20, 24, 26, 28, 30, 32 }; // 0x006E5F70
 
-extern "C" const unsigned int gData_006E5FB0[32] = { // 0x006E5FB0
+extern const unsigned int gadwDccSignBits[32] = { // 0x006E5FB0
     0x00000001, 0x00000002, 0x00000004, 0x00000008, 0x00000010, 0x00000020, 0x00000040, 0x00000080,
     0x00000100, 0x00000200, 0x00000400, 0x00000800, 0x00001000, 0x00002000, 0x00004000, 0x00008000,
     0x00010000, 0x00020000, 0x00040000, 0x00080000, 0x00100000, 0x00200000, 0x00400000, 0x00800000,
     0x01000000, 0x02000000, 0x04000000, 0x08000000, 0x10000000, 0x20000000, 0x40000000, 0x80000000
 };
-#pragma comment(linker, "/alternatename:?gadwDccSignBits@@3QBIB=_gData_006E5FB0")
 
 extern "C" const unsigned int gData_006E6030[33] = { // 0x006E6030
     0x00000000, 0x00000001, 0x00000003, 0x00000007, 0x0000000F, 0x0000001F, 0x0000003F, 0x0000007F,

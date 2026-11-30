@@ -289,49 +289,6 @@ static inline unsigned int SEED_RollRandomNumber(D2SeedStrc* pSeed)
     return (unsigned int)lSeed;
 }
 
-// 0x0067D7E0
-static inline void __fastcall DRLGOUTROOM_SetOffsetCoords(D2DrlgCoordStrc* pCoords, D2DrlgCoordStrc* pLinkCoords, int nRand, int nLinkRand)
-{
-    switch (nRand)
-    {
-    case 0:
-        pCoords->nWidth = 64;
-        pCoords->nHeight = 160;
-        break;
-    case 1:
-        pCoords->nWidth = 160;
-        pCoords->nHeight = 64;
-        break;
-    }
-
-    const int nIndex = nRand + 2 * nLinkRand;
-    pCoords->nPosX = gOutdoorOrthOffsets[nIndex].nX + pLinkCoords->nPosX;
-    pCoords->nPosY = gOutdoorOrthOffsets[nIndex].nY + pLinkCoords->nPosY;
-}
-
-// emits the static 0x0067D7E0 the way its lost caller did (not game code)
-int __fastcall sub_M_Emit_0067D7E0(D2DrlgLevelLinkDataStrc* pLevelLinkData)
-{
-    if (pLevelLinkData->nRand[1][pLevelLinkData->nIteration] == -1)
-    {
-        pLevelLinkData->nRand[1][pLevelLinkData->nIteration] = SEED_RollRandomNumber(&pLevelLinkData->pSeed) & 1;
-        pLevelLinkData->nRand[0][pLevelLinkData->nIteration] = pLevelLinkData->nRand[1][pLevelLinkData->nIteration];
-    }
-    else
-    {
-        const int bRand0IsNull = pLevelLinkData->nRand[0][pLevelLinkData->nIteration] == 0;
-        if (bRand0IsNull == pLevelLinkData->nRand[1][pLevelLinkData->nIteration])
-        {
-            return 0;
-        }
-        pLevelLinkData->nRand[0][pLevelLinkData->nIteration] = bRand0IsNull;
-    }
-
-    const int nLevelLink = pLevelLinkData->pLink[pLevelLinkData->nIteration].nLevelLink;
-    DRLGOUTROOM_SetOffsetCoords(&pLevelLinkData->pLevelCoord[pLevelLinkData->nIteration], &pLevelLinkData->pLevelCoord[nLevelLink], pLevelLinkData->nRand[0][pLevelLinkData->nIteration], pLevelLinkData->nRand[0][nLevelLink]);
-    return 1;
-}
-
 // 0x0067D830
 int __fastcall DRLGOUTROOM_LinkLevelsByLevelCoords(D2DrlgLevelLinkDataStrc* pLevelLinkData)
 {
@@ -352,7 +309,8 @@ int __fastcall DRLGOUTROOM_LinkLevelsByLevelCoords(D2DrlgLevelLinkDataStrc* pLev
     return 1;
 }
 
-static __forceinline void __fastcall DRLGOUTROOM_GetOrthCoords(D2DrlgCoordStrc* pCoords, int nRand, D2DrlgCoordStrc* pLinkCoords, int nLinkRand)
+// 0x0067D7E0
+static inline void __fastcall DRLGOUTROOM_GetOrthCoords(D2DrlgCoordStrc* pCoords, D2DrlgCoordStrc* pLinkCoords, int nRand, int nLinkRand)
 {
     DRLGOUTROOM_SetCoordSize(pCoords, nRand);
 
@@ -411,8 +369,8 @@ int __fastcall DRLGOUTROOM_LinkLevelsByOffsetCoords(D2DrlgLevelLinkDataStrc* pLe
     }
 
     const int nLevelLink = pLevelLinkData->pLink[pLevelLinkData->nIteration].nLevelLink;
-    DRLGOUTROOM_GetOrthCoords(&pLevelLinkData->pLevelCoord[pLevelLinkData->nIteration], pLevelLinkData->nRand[0][pLevelLinkData->nIteration],
-        &pLevelLinkData->pLevelCoord[nLevelLink], pLevelLinkData->nRand[0][nLevelLink]);
+    DRLGOUTROOM_GetOrthCoords(&pLevelLinkData->pLevelCoord[pLevelLinkData->nIteration], &pLevelLinkData->pLevelCoord[nLevelLink],
+        pLevelLinkData->nRand[0][pLevelLinkData->nIteration], pLevelLinkData->nRand[0][nLevelLink]);
 
     return 1;
 }

@@ -301,7 +301,6 @@ void __cdecl ERRORMANAGER_CleanupSymbols()
     }
 }
 
-extern "C" const char gData_006FFB94[24] = "MiniDumpWriteDump\0\0\0L\x01"; // 0x006FFB94
-#pragma comment(linker, "/alternatename:_gszMiniDumpWriteDump=_gData_006FFB94")
+extern "C" const char gszMiniDumpWriteDump[24] = "MiniDumpWriteDump\0\0\0L\x01"; // 0x006FFB94
 
 #include "gen/data/Source/Fog/Unknown_00401010.inc"

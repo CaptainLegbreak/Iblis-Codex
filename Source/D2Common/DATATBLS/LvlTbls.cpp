@@ -122,6 +122,9 @@ struct D2AutomapRecordStrc
 
 
 extern D2SeedStrc* gpAutomapSeed; // 0x00744504
+// DATATBLS_LoadAutomapTxt (0x0061FCF0) seeds gpAutomapSeed with this; declared here, not only through
+// D2CommonInternal.h, because that function's code depends on the names ahead of it (docs/declaration-order.md).
+void __fastcall SEED_InitSeed(D2SeedStrc* pSeed); // 0x00650E30
 
 D2AutomapRecordStrc* gpAutomapRecords; // 0x0096CA28
 
@@ -231,10 +234,6 @@ struct D2DrlgActStrc;
 
 struct Environment;
 
-struct D2DrlgEnvironmentStrc;
-
-struct D2EnvironmentCycleStrc;
-
 struct Unicode;
 
 struct Environment { char pad[0x28]; int timeFields[2]; };
@@ -243,36 +242,8 @@ Environment* __fastcall sub_0061AA60(Act*); // 0x0061AA60
 
 enum { TIME_RATE_FIELD = 0 };
 
-struct D2DrlgEnvironmentStrc
-{
-    int nCycleIndex;
-    int nPeriodOfDay;
-    int nTicks;
-    int nIntensity;
-    unsigned int dwInitTick;
-    int unk0x14;
-    unsigned char nRed;
-    unsigned char nGreen;
-    unsigned char nBlue;
-    unsigned char unk0x1B;
-    float fCos;
-    float fLast;
-    float fSin;
-    int nTimeRate;
-    int nTimeRateIndex;
-    int bEclipse;
-    int nPrev;
-};
 
-struct D2EnvironmentCycleStrc
-{
-    int nTicksBegin;
-    int nPeriodOfDay;
-    unsigned char nRed;
-    unsigned char nGreen;
-    unsigned char nBlue;
-    unsigned char unk0x0B;
-};
+#include "D2DrlgRooms.h"
 
 extern "C" __declspec(dllimport) unsigned int __stdcall GetTickCount(); // 0x006CC260
 

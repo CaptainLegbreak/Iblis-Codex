@@ -92,7 +92,7 @@ int __stdcall ACCOUNTLIST_HandleMouseDown(SMSGHANDLER_PARAMS* pMsg)
 
     D2_ASSERT(pAccountList->eType == D2WIN_ACCOUNTLIST, 0x10D);
 
-    if (!(pAccountList->dwFlags & gdwBitMasks_006CE268[2]) || !(pAccountList->dwFlags & gdwBitMasks_006CE268[0]))
+    if (!(pAccountList->dwFlags & gdwBitMasks[2]) || !(pAccountList->dwFlags & gdwBitMasks[0]))
     {
         return 0;
     }

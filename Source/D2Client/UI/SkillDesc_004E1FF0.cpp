@@ -26,7 +26,7 @@
 
 struct D2StaticPathStrc;
 
-struct D2GfxLightStrc;
+struct D2R01LightStrc;
 
 struct D2SkillDescTxt;
 
@@ -142,7 +142,7 @@ void __fastcall SKILLDESC_BuildPropText(D2UnitStrc* pItem, Unicode* wszText, int
 int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
 
 
-extern unsigned int gdwBitMasks_006CE268[]; // 0x006CE268
+extern const unsigned int gdwBitMasks[]; // 0x006CE268
 
 
 typedef char chkSkillsTxt_M125[sizeof(D2SkillsTxt) == 0x23C ? 1 : -1];
@@ -905,7 +905,7 @@ static int __stdcall SKILLDESC_GetWeaponDamage(int* pMinDamage, int* pMaxDamage,
     nBonus += SKILLS_GetWeaponMasteryBonus(pUnit, pItem, pSkill, 1);
     int nMinPercent = STATLIST_UnitGetStatValue(pUnit, STAT_ITEM_MINDAMAGE_PERCENT, 0);
     int nMaxPercent = STATLIST_UnitGetStatValue(pUnit, STAT_ITEM_MAXDAMAGE_PERCENT, 0);
-    if (pSkillsTxt->nFlags[3 >> 3] & gdwBitMasks_006CE268[3 & 7])
+    if (pSkillsTxt->nFlags[3 >> 3] & gdwBitMasks[3 & 7])
     {
         int nProgressive = SKILLDESC_SumProgressiveBonus();
         if (nProgressive)

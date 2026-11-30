@@ -53,6 +53,7 @@ static void FreeBlock(D2SMemHeapStrc* pHeap, D2SMemBlockStrc* pBlock); // 0x0041
 extern "C" const char szSMemFindNextBlock[]; // 0x006CED04
 extern "C" const char szSMemFindNextHeap[]; // 0x006CED18
 extern "C" const char szSMemAlloc[]; // 0x006CEDCC
+// 0x00411640
 static inline D2SMemBlockStrc* SMemGetBlockHeader(void* pMemory)
 {
     if (!pMemory)
@@ -61,6 +62,12 @@ static inline D2SMemBlockStrc* SMemGetBlockHeader(void* pMemory)
     if (pBlock->flags & SMEM_BLOCK_INDIRECT)
         pBlock = ((D2SMemBlockStrc**)pBlock)[-1];
     return pBlock;
+}
+
+// 0x00411660
+static inline unsigned int SMemGetBlockHeapId(D2SMemBlockStrc* pBlock)
+{
+    return ((D2SMemHeapStrc*)(pBlock->tSig.wHeapHigh << 16))->dwId;
 }
 static inline void* SMemGetBlockData(D2SMemBlockStrc* pBlock)
 {
@@ -142,6 +149,27 @@ static void ReleaseHeapLock(int* pLockIndex)
 
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
+
+// 0x00411740
+static inline D2SMemHeapStrc* __stdcall FindHeap(unsigned int dwId, int* pLockIndex, int bLeaveIfMissing)
+{
+    const int nLockIndex = (unsigned char)dwId;
+    EnterCriticalSection(&gaFreeBlockLocks_00776CC0[nLockIndex]);
+    *pLockIndex = nLockIndex;
+    for (D2SMemHeapStrc* pHeap = gapFreeBlocks_007768B8[nLockIndex]; pHeap; pHeap = pHeap->pNext)
+    {
+        if (pHeap->dwId == dwId)
+        {
+            return pHeap;
+        }
+    }
+    if (bLeaveIfMissing)
+    {
+        LeaveCriticalSection(&gaFreeBlockLocks_00776CC0[nLockIndex]);
+        *pLockIndex = -1;
+    }
+    return 0;
+}
 
 // 0x004117F0
 static D2SMemHeapStrc* __stdcall CreateHeap(const char* szFile, int nLine, unsigned int dwId, int nLockIndex, unsigned int nPageSize, unsigned int nCommit, unsigned int nReserve)
@@ -496,15 +524,7 @@ extern "C" int __stdcall SMemFree(void* pMemory, const char* szFile, int nLine, 
     }
     if (!CheckPointer(pMemory, 1, szFile, nLine))
         return 0;
-    D2SMemBlockStrc* pBlock;
-    if (!pMemory)
-        pBlock = 0;
-    else
-    {
-        pBlock = &((D2SMemBlockStrc*)pMemory)[-1];
-        if (pBlock->flags & SMEM_BLOCK_INDIRECT)
-            pBlock = ((D2SMemBlockStrc**)pBlock)[-1];
-    }
+    D2SMemBlockStrc* pBlock = SMemGetBlockHeader(pMemory);
     D2SMemHeapStrc* pHeap = (D2SMemHeapStrc*)(pBlock->tSig.wHeapHigh << 16);
     EnterCriticalSection(&gaFreeBlockLocks_00776CC0[pHeap->nLockIndex]);
     int nLockIndex = pHeap->nLockIndex;
@@ -543,16 +563,8 @@ unsigned int __stdcall SMemGetHeapByPtr(void* pMemory)
     }
     if (!CheckPointer(pMemory, 0, 0, 0))
         return 0;
-    D2SMemBlockStrc* pBlock;
-    if (!pMemory)
-        pBlock = 0;
-    else
-    {
-        pBlock = &((D2SMemBlockStrc*)pMemory)[-1];
-        if (pBlock->flags & SMEM_BLOCK_INDIRECT)
-            pBlock = ((D2SMemBlockStrc**)pBlock)[-1];
-    }
-    return ((D2SMemHeapStrc*)(pBlock->tSig.wHeapHigh << 16))->dwId;
+    D2SMemBlockStrc* pBlock = SMemGetBlockHeader(pMemory);
+    return SMemGetBlockHeapId(pBlock);
 }
 
 // 0x004127E0
@@ -569,15 +581,7 @@ unsigned int __stdcall SMemGetSize(void* pMemory, const char* szFile, int nLine)
     }
     if (!CheckPointer(pMemory, 1, szFile, nLine))
         return -1;
-    D2SMemBlockStrc* pBlock;
-    if (!pMemory)
-        pBlock = 0;
-    else
-    {
-        pBlock = &((D2SMemBlockStrc*)pMemory)[-1];
-        if (pBlock->flags & SMEM_BLOCK_INDIRECT)
-            pBlock = ((D2SMemBlockStrc**)pBlock)[-1];
-    }
+    D2SMemBlockStrc* pBlock = SMemGetBlockHeader(pMemory);
     unsigned int nHeaderSize;
     unsigned int nDataSize;
     GetBlockSizes(pBlock, pMemory, &nDataSize, &nHeaderSize);
@@ -586,18 +590,13 @@ unsigned int __stdcall SMemGetSize(void* pMemory, const char* szFile, int nLine)
 
 static inline int sub_A21_HeapIdInUse(unsigned int dwId)
 {
-    int nLockIndex = (unsigned char)dwId;
-    EnterCriticalSection(&gaFreeBlockLocks_00776CC0[nLockIndex]);
-    for (D2SMemHeapStrc* pHeap = gapFreeBlocks_007768B8[nLockIndex]; pHeap; pHeap = pHeap->pNext)
+    int nLockIndex;
+    if (FindHeap(dwId, &nLockIndex, 1))
     {
-        if (pHeap->dwId == dwId)
-        {
-            if (nLockIndex != -1)
-                LeaveCriticalSection(&gaFreeBlockLocks_00776CC0[nLockIndex]);
-            return 1;
-        }
+        if (nLockIndex != -1)
+            LeaveCriticalSection(&gaFreeBlockLocks_00776CC0[nLockIndex]);
+        return 1;
     }
-    LeaveCriticalSection(&gaFreeBlockLocks_00776CC0[nLockIndex]);
     return 0;
 }
 
@@ -650,16 +649,8 @@ int __stdcall SMemHeapFree(unsigned int hHeap, unsigned int dwFlags, void* pMemo
     }
     if (!CheckPointer(pMemory, 1, 0, 0))
         return 0;
-    D2SMemBlockStrc* pBlock;
-    if (!pMemory)
-        pBlock = 0;
-    else
-    {
-        pBlock = &((D2SMemBlockStrc*)pMemory)[-1];
-        if (pBlock->flags & SMEM_BLOCK_INDIRECT)
-            pBlock = ((D2SMemBlockStrc**)pBlock)[-1];
-    }
-    if (((D2SMemHeapStrc*)(pBlock->tSig.wHeapHigh << 16))->dwId != hHeap)
+    D2SMemBlockStrc* pBlock = SMemGetBlockHeader(pMemory);
+    if (SMemGetBlockHeapId(pBlock) != hHeap)
         return 0;
     int nLockIndex;
     D2SMemHeapStrc* pHeap = LockHeap(&nLockIndex, pBlock);
@@ -683,16 +674,8 @@ unsigned int __stdcall SMemHeapSize(unsigned int hHeap, unsigned int dwFlags, vo
     }
     if (!CheckPointer(pMemory, 1, 0, 0))
         return -1;
-    D2SMemBlockStrc* pBlock;
-    if (!pMemory)
-        pBlock = 0;
-    else
-    {
-        pBlock = &((D2SMemBlockStrc*)pMemory)[-1];
-        if (pBlock->flags & SMEM_BLOCK_INDIRECT)
-            pBlock = ((D2SMemBlockStrc**)pBlock)[-1];
-    }
-    if (((D2SMemHeapStrc*)(pBlock->tSig.wHeapHigh << 16))->dwId != hHeap)
+    D2SMemBlockStrc* pBlock = SMemGetBlockHeader(pMemory);
+    if (SMemGetBlockHeapId(pBlock) != hHeap)
         return -1;
     unsigned int nHeaderSize;
     unsigned int nDataSize;
@@ -937,18 +920,10 @@ void* __stdcall SMemHeapAlloc(unsigned int hHeap, unsigned int dwFlags, unsigned
         if (!gbHeapInitialized)
             FatalMemoryError(0x8510007D, "SMemHeapAlloc()", -1);
     }
-    int nIndex = (unsigned char)hHeap;
-    EnterCriticalSection(&gaFreeBlockLocks_00776CC0[nIndex]);
-    int nLockIndex = nIndex;
-    D2SMemHeapStrc* pHeap;
-    for (pHeap = gapFreeBlocks_007768B8[nIndex]; pHeap; pHeap = pHeap->pNext)
-    {
-        if (pHeap->dwId == hHeap)
-            break;
-    }
+    int nLockIndex;
+    D2SMemHeapStrc* pHeap = FindHeap(hHeap, &nLockIndex, 1);
     if (!pHeap)
     {
-        LeaveCriticalSection(&gaFreeBlockLocks_00776CC0[nIndex]);
         FatalMemoryError(6, "SMemHeapAlloc()", -1);
     }
     void* pResult = AllocFromHeap(pHeap, dwFlags, &nLockIndex, nSize);
@@ -973,7 +948,7 @@ void* __stdcall SMemHeapReAlloc(unsigned int hHeap, unsigned int dwFlags, void* 
     D2SMemBlockStrc* pBlock = &((D2SMemBlockStrc*)pMemory)[-1];
     if (pBlock->flags & SMEM_BLOCK_INDIRECT)
         pBlock = ((D2SMemBlockStrc**)pBlock)[-1];
-    if (((D2SMemHeapStrc*)(pBlock->tSig.wHeapHigh << 16))->dwId != hHeap)
+    if (SMemGetBlockHeapId(pBlock) != hHeap)
         return 0;
     int nLockIndex;
     D2SMemHeapStrc* pHeap = LockHeap(&nLockIndex, pBlock);
@@ -1423,32 +1398,6 @@ int __cdecl DestroyHeaps()
     return 1;
 }
 
-// 0x00411640
-static inline char* GetBlockHeader(char* pMemory)
-{
-    if (!pMemory)
-    {
-        return pMemory;
-    }
-    char* pHeader = pMemory - 8;
-    if (pHeader[3] & 8)
-    {
-        pHeader = *(char**)(pHeader - 4);
-    }
-    return pHeader;
-}
-
-// 0x00411660
-static inline int sub_00411660_GetSegmentField(char* pBlock)
-{
-    return *(int*)((*(unsigned short*)(pBlock + 4) << 16) + 4);
-}
-
-int __stdcall sub_M114_Emit_00411640(char* p, char* q)
-{
-    return (int)GetBlockHeader(p) + sub_00411660_GetSegmentField(q);
-}
-
 // 0x004116E0
 char* __fastcall GetBlockData(char* pHeader)
 {
@@ -1462,32 +1411,6 @@ char* __fastcall GetBlockData(char* pHeader)
         pData = *(char**)pData;
     }
     return pData;
-}
-
-// 0x00411740
-static D2SMemHeapStrc* __stdcall FindFreeBlock(unsigned int dwSize, unsigned int* pHash, int bLeaveIfMissing)
-{
-    const unsigned int nHash = (unsigned char)dwSize;
-    EnterCriticalSection(&gaFreeBlockLocks_00776CC0[nHash]);
-    *pHash = nHash;
-    for (D2SMemHeapStrc* pBlock = gapFreeBlocks_007768B8[nHash]; pBlock; pBlock = pBlock->pNext)
-    {
-        if (pBlock->dwId == dwSize)
-        {
-            return pBlock;
-        }
-    }
-    if (bLeaveIfMissing)
-    {
-        LeaveCriticalSection(&gaFreeBlockLocks_00776CC0[nHash]);
-        *pHash = -1;
-    }
-    return 0;
-}
-
-D2SMemHeapStrc* __stdcall sub_K01_Emit_00411740(unsigned int dwSize, unsigned int* pHash, int bLeaveIfMissing)
-{
-    return FindFreeBlock(dwSize, pHash, bLeaveIfMissing);
 }
 
 // 0x00411DA0

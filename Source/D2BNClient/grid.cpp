@@ -278,11 +278,7 @@ unsigned int __cdecl GRID_HashCDKey()
         szKey = 0;
     }
     const unsigned int dwHash = SStrHash(szKey, 0, 0);
-    if (szKey)
-    {
-        memset(szKey, 0, SStrLen(szKey));
-        SMemFree(szKey, ".\\grid.cpp", 0x1B8, 0);
-    }
+    GRID_FreeKeyStrings(szKey, 0);
     return dwHash;
 }
 
@@ -297,24 +293,6 @@ int __cdecl GAME_GetExeInfo()
 const char* __fastcall GRID_GetCDKey(int nSlot)
 {
     return nSlot ? (const char*)gpKeyFile3Data : (const char*)gpGidFileData;
-}
-
-// 0x00523AC0
-static inline void GRID_InitShaContext(D2BnHashCtxStrc* pCtx)
-{
-    pCtx->aState[0] = 0x67452301;
-    pCtx->aState[1] = 0xEFCDAB89;
-    pCtx->aState[2] = 0x98BADCFE;
-    pCtx->aState[3] = 0x10325476;
-    pCtx->aState[4] = 0xC3D2E1F0;
-    pCtx->nBitCountLo = 0;
-    pCtx->nBitCountHi = 0;
-}
-
-void __fastcall sub_M103_Emit_00523420(char* szFirst, char* szSecond, D2BnHashCtxStrc* pCtx)
-{
-    GRID_InitShaContext(pCtx);
-    GRID_FreeKeyStrings(szFirst, szSecond);
 }
 
 int gdwGlobal_00730190 = 1; // 0x00730190

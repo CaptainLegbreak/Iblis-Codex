@@ -35,7 +35,7 @@
 #define H12_OFFSET(s, m) ((unsigned int)&((s*)0)->m)
 
 struct D2PoolSystemStrc;
-struct D2GfxLightStrc;
+struct D2R01LightStrc;
 
 struct Unicode;
 
@@ -92,21 +92,21 @@ int __stdcall DUNGEON_GetLevelIdFromRoom(D2ActiveRoomStrc* pRoom); // 0x0061A1B0
 
 int __fastcall sub_00451F30_TestUnitFlag(D2UnitStrc* pUnit, int nFlag); // 0x00451F30
 
-D2GfxLightStrc* __fastcall DLIGHTMAP_MakeLightEntry(D2UnitStrc* pUnit, int nArg1, int nArg2, int nArg3, int nArg4, int nArg5, int nArg6); // 0x00474160
+D2R01LightStrc* __fastcall DLIGHTMAP_MakeLightEntry(D2UnitStrc* pUnit, int nArg1, int nArg2, int nArg3, int nArg4, int nArg5, int nArg6); // 0x00474160
 
 
 void __stdcall SKILLS_AssignSkill(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel, int bRemove, const char* szFile, int nLine); // 0x00647280
 
-void __fastcall DLIGHTMAP_ReleaseLight(D2GfxLightStrc* pLight); // 0x004743D0
+void __fastcall DLIGHTMAP_ReleaseLight(D2R01LightStrc* pLight); // 0x004743D0
 
 
-D2GfxLightStrc* __stdcall SKILLS_SwapSkillListLight(D2UnitStrc* pUnit, void* pValue); // 0x00643A00
+D2R01LightStrc* __stdcall SKILLS_SwapSkillListLight(D2UnitStrc* pUnit, void* pValue); // 0x00643A00
 
 void __stdcall PATH_RemoveCollisionFootprint(D2UnitStrc* pUnit); // 0x00649F50
 
 void __stdcall UNITROOM_RemoveUnitFromRoom(D2UnitStrc* pUnit); // 0x0064C370
 
-extern unsigned int gdwBitMasks[]; // 0x006CE268
+extern const unsigned int gdwBitMasks[]; // 0x006CE268
 
 
 
@@ -534,7 +534,7 @@ void __fastcall MONSTER_SetMonsterLight(D2UnitStrc* pUnit)
         return;
     }
 
-    D2GfxLightStrc* pLight = DLIGHTMAP_MakeLightEntry(pUnit, 0, nLight, 0xFF, pMonStats2TxtRecord->nLight_R, pMonStats2TxtRecord->nLight_G, pMonStats2TxtRecord->nLight_B);
+    D2R01LightStrc* pLight = DLIGHTMAP_MakeLightEntry(pUnit, 0, nLight, 0xFF, pMonStats2TxtRecord->nLight_R, pMonStats2TxtRecord->nLight_G, pMonStats2TxtRecord->nLight_B);
     if (pUnit->pLight)
     {
         CUNIT_FreeLight(pUnit);
@@ -923,7 +923,7 @@ void __fastcall MONSTER_FreeClientUnit(D2UnitStrc* pUnit)
     PATH_FreeDynamicPath(0, pUnit->pDynamicPath);
     pUnit->pDynamicPath = 0;
 
-    D2GfxLightStrc* pResource = SKILLS_SwapSkillListLight(pUnit, 0);
+    D2R01LightStrc* pResource = SKILLS_SwapSkillListLight(pUnit, 0);
     if (pResource)
     {
         DLIGHTMAP_ReleaseLight(pResource);
@@ -960,7 +960,7 @@ void __fastcall MONSTER_ChangeMonsterClass(D2UnitStrc* pUnit, int nClassId)
     INVENTORY_FreeInventory(pUnit->pInventory);
     pUnit->pInventory = 0;
     CUNIT_FreeLight(pUnit);
-    D2GfxLightStrc* pLight = SKILLS_SwapSkillListLight(pUnit, 0);
+    D2R01LightStrc* pLight = SKILLS_SwapSkillListLight(pUnit, 0);
     if (pLight)
     {
         DLIGHTMAP_ReleaseLight(pLight);

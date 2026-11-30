@@ -46,7 +46,7 @@ extern "C" const char gszEmptyAssertText;                                       
 
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode);                                               // 0x00681E09
 
-#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt(&gszEmptyAssertText, FOG_GetReturnAddress(), line); exit(-1); }
+#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
 enum
 {
@@ -112,14 +112,14 @@ extern SKILLSELECTPROC gpfnSkillSelectProcs[];                                  
 
 int __stdcall sub_O05_EmitArg_SkillId(D2UnitStrc* pUnit);
 
-struct D2GfxLightStrc;
+struct D2R01LightStrc;
 
 
 
 
-void __fastcall DLIGHTMAP_ReleaseLight(D2GfxLightStrc* pLight);                                   // 0x004743D0
+void __fastcall DLIGHTMAP_ReleaseLight(D2R01LightStrc* pLight);                                   // 0x004743D0
 
-D2GfxLightStrc* __stdcall SKILLS_SwapSkillListLight(D2UnitStrc* pUnit, void* pValue);                                         // 0x00643A00
+D2R01LightStrc* __stdcall SKILLS_SwapSkillListLight(D2UnitStrc* pUnit, void* pValue);                                         // 0x00643A00
 
 
 
@@ -405,7 +405,7 @@ void __fastcall CUNIT_FreeUnitModStats(D2UnitStrc* pUnit); // 0x00463D80
 void __fastcall CUNIT_SyncFromServerUnit(D2UnitStrc* pUnit); // 0x00465070
 
 
-extern unsigned int gdwBitMasks[]; // 0x006CE268
+extern const unsigned int gdwBitMasks[]; // 0x006CE268
 
 
 
@@ -2264,7 +2264,7 @@ static void CUNIT_FreeUnit(D2UnitStrc* pUnit)
         pUnit->pLight = 0;
     }
 
-    D2GfxLightStrc* pRoomLight = SKILLS_SwapSkillListLight(pUnit, 0);
+    D2R01LightStrc* pRoomLight = SKILLS_SwapSkillListLight(pUnit, 0);
     if (pRoomLight)
     {
         DLIGHTMAP_ReleaseLight(pRoomLight);

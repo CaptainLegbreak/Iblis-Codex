@@ -129,18 +129,18 @@ void __fastcall D2CMPSpriteCacheCreate(D2SpriteCacheStrc* pCache, D2PoolSystemSt
 
 void __fastcall SPRITECACHE_SpriteCacheFreeCallback(void* pNode); // 0x005FE170
 
-extern int gaDirectionIndex64A[8][64]; // 0x006E4DA0
+extern const int gaDirectionIndex64A[8][64]; // 0x006E4DA0
 
-extern int gaDirectionIndex64B[8][64]; // 0x006E55A0
+extern const int gaDirectionIndex64B[8][64]; // 0x006E55A0
 
 
 typedef void(__fastcall* CELFILECELLOPFN)(D2CelStrc* pCel, int nArg);
 
-extern CELFILECELLOPFN gpfnCelFileCellOp[]; // 0x006E3698
+extern const CELFILECELLOPFN gpfnCelFileCellOp[]; // 0x006E3698
 
 typedef void(__fastcall* CELDRAWFN)(D2CelStrc* pCel, unsigned char* pDst, int nX, int nArg4, int nArg5, int nPitch, int nSkipRows, int nRows, int nArg9, int nArg10, int nArg13);
 
-extern CELDRAWFN gpfnCelDraw[]; // 0x006E3688
+extern const CELDRAWFN gpfnCelDraw[]; // 0x006E3688
 
 typedef void(__fastcall* PixelDataFreeCallback)(void* pData);
 
@@ -1058,19 +1058,8 @@ D2SpriteCacheNodeStrc* __fastcall D2CMPSpriteCacheEvict(D2SpriteCacheStrc* pCach
         FOG_FreePool(pCache->pMemPool, pNode->pData, gszSpriteCacheSourceFile, 0x9E8, 0);
         pNode->pData = 0;
     }
-    if (!pCache->pFreeTail)
-    {
-        pCache->nCount -= 1;
-        pCache->pFreeHead = pNode;
-        pCache->pFreeTail = pNode;
-    }
-    else
-    {
-        pCache->pFreeTail->pNext = pNode;
-        pNode->pPrev = pCache->pFreeTail;
-        pCache->nCount -= 1;
-        pCache->pFreeTail = pNode;
-    }
+    D2CMPSpriteCachePushFree(pCache, pNode);
+    pCache->nCount -= 1;
     return pNode;
 }
 
@@ -1098,12 +1087,6 @@ void __fastcall D2CMPSpriteCacheTouch(D2SpriteCacheStrc* pCache, D2SpriteCacheNo
     pCache->pTailA = pNode;
     pNode->dwTick = GetTickCount();
     LeaveCriticalSection(&pCache->tLock);
-}
-
-D2SpriteCacheNodeStrc* __fastcall sub_M110_Emit_005FF0D0(D2SpriteCacheStrc* pCache, D2SpriteCacheNodeStrc* pNode)
-{
-    D2CMPSpriteCachePushFree(pCache, pNode);
-    return D2CMPSpriteCachePopFree(pCache);
 }
 
 // 0x005FFD40
@@ -1871,7 +1854,7 @@ D2TileLibraryHashStrc* __fastcall TileProjectBuildFindTable(D2TileLibraryHeaderS
 
 void __fastcall CelRemapRlePixels(D2CelStrc*, const unsigned char*); // 0x00606B00
 
-extern "C" const CELFILECELLOPFN gData_006E3698[226] = { // 0x006E3698
+extern const CELFILECELLOPFN gpfnCelFileCellOp[226] = { // 0x006E3698
     (CELFILECELLOPFN)&CelRemapRlePixels, 0, 0, 0,
     0, 0, 0, 0,
     0, 0, 0, 0,
@@ -1930,9 +1913,8 @@ extern "C" const CELFILECELLOPFN gData_006E3698[226] = { // 0x006E3698
     (CELFILECELLOPFN)0xE, (CELFILECELLOPFN)0x1D, (CELFILECELLOPFN)0x7, (CELFILECELLOPFN)0x1E,
     (CELFILECELLOPFN)0xF, (CELFILECELLOPFN)0x1F
 };
-#pragma comment(linker, "/alternatename:?gpfnCelFileCellOp@@3PAP6IXPAUD2CelStrc@@H@ZA=_gData_006E3698")
 
-extern "C" const int gData_006E4DA0[8][64] = { // 0x006E4DA0
+extern const int gaDirectionIndex64A[8][64] = { // 0x006E4DA0
     { 0 },
     { 0 },
     {
@@ -1966,9 +1948,8 @@ extern "C" const int gData_006E4DA0[8][64] = { // 0x006E4DA0
     },
     { 0 }
 };
-#pragma comment(linker, "/alternatename:?gaDirectionIndex64A@@3PAY0EA@HA=_gData_006E4DA0")
 
-extern "C" const int gData_006E55A0[8][64] = { // 0x006E55A0
+extern const int gaDirectionIndex64B[8][64] = { // 0x006E55A0
     { 0 },
     { 0 },
     {
@@ -2007,6 +1988,5 @@ extern "C" const int gData_006E55A0[8][64] = { // 0x006E55A0
         48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63
     }
 };
-#pragma comment(linker, "/alternatename:?gaDirectionIndex64B@@3PAY0EA@HA=_gData_006E55A0")
 
 int gnCmpTilePoolBlocks = 4096; // 0x00741EF8

@@ -186,7 +186,7 @@ void __fastcall DDSMACK_PlaySmacker(D2SmackRecordStrc* pRecord)
     }
 }
 
-extern "C" const char gData_006DE20C[452] = { // 0x006DE20C
+extern "C" const char gszDDSmackFile[452] = { // 0x006DE20C
     '.', '\\', 'S', 'r', 'c', '\\', 'd', 'd', 'S', 'm', 'a', 'c', 'k', '.', 'c', 'p',
     'p', 0, 0, 0, 7, 'c', -11, 'S', -65, -74, -48, 17, -108, -14, 0, -96,
     -55, 30, -5, -117, 8, 'c', -11, 'S', -65, -74, -48, 17, -108, -14, 0, -96,
@@ -217,4 +217,3 @@ extern "C" const char gData_006DE20C[452] = { // 0x006DE20C
     -81, 11, -27, '`', -124, -6, -102, '\'', -127, 'I', -50, 17, -91, '!', 0, ' ',
     -81, 11, -27, '`'
 };
-#pragma comment(linker, "/alternatename:_gszDDSmackFile=_gData_006DE20C")

@@ -5,7 +5,7 @@ struct D2CriticalSectionStrc;
 struct D2TimevalStrc;
 struct D2SocketAddressStrc;
 
-static void __stdcall QSERVER98_AddClient(D2QueueServerStrc* pServer, unsigned int s, D2InAddrStrc tAddress); // 0x006C3440
+static inline void __stdcall QSERVER98_AddClient(D2QueueServerStrc* pServer, unsigned int s, D2InAddrStrc tAddress); // 0x006C3440
 
 #include "D2SysTypes.h"
 #include "D2NetTypes.h"
@@ -70,19 +70,11 @@ int __fastcall QSERVER98_Send(D2QueueServerStrc* pServer, D2QClientStrc* pClient
 }
 
 // 0x006C3440
-static void __stdcall QSERVER98_AddClient(D2QueueServerStrc* pServer, unsigned int s, D2InAddrStrc tAddress)
+static inline void __stdcall QSERVER98_AddClient(D2QueueServerStrc* pServer, unsigned int s, D2InAddrStrc tAddress)
 {
     D2QClientStrc* pClient = QSrvAddClient(pServer, s, tAddress.s_addr);
     if (pServer->pfnOnAccept)
         pServer->pfnOnAccept(pServer, pClient->nId, ".\\Src\\QServer\\QServer98.cpp", 0x91);
-}
-
-void __fastcall sub_Emit_006C3440(D2QueueServerStrc* pServer, unsigned int s, unsigned int nAddress)
-{
-    D2InAddrStrc tAddress;
-    tAddress.s_addr = nAddress;
-    QSERVER98_AddClient(pServer, s, tAddress);
-    QSERVER98_AddClient(pServer, s + 1, tAddress);
 }
 
 // 0x006C3470
@@ -207,8 +199,9 @@ void __cdecl QSERVER98_ServerThread(D2QueueServerStrc* server)
                         FOG_SOCKET_CloseSocket(accepted);
                     }
                     else {
-                        node=QSrvAddClient(server,accepted,buffers.address.address);
-                        if(server->pfnOnNewClient) server->pfnOnNewClient(server,node->iId,".\\Src\\QServer\\QServer98.cpp",0x91);
+                        D2InAddrStrc tAddress;
+                        tAddress.s_addr = buffers.address.address;
+                        QSERVER98_AddClient(server, accepted, tAddress);
                     }
                     LeaveCriticalSection(&server->tLock);
                     bDone=1;
@@ -238,17 +231,13 @@ void __cdecl QSERVER98_ServerThread(D2QueueServerStrc* server)
     }
 }
 
-extern "C" const char gData_006FCB38[24] = "Server thread close #2\n"; // 0x006FCB38
-#pragma comment(linker, "/alternatename:?gszFatal@@3QBDB=_gData_006FCB38")
+extern const char gszFatal[24] = "Server thread close #2\n"; // 0x006FCB38
 
-extern "C" const char gData_006FCB50[28] = "Accept failed.  Error %d"; // 0x006FCB50
-#pragma comment(linker, "/alternatename:?gszAcceptError@@3QBDB=_gData_006FCB50")
+extern const char gszAcceptError[28] = "Accept failed.  Error %d"; // 0x006FCB50
 
-extern "C" const char gData_006FCB6C[60] = "[HACKLIST] sServerThread(spamming server with reconnects)"; // 0x006FCB6C
-#pragma comment(linker, "/alternatename:?gszReconnect@@3QBDB=_gData_006FCB6C")
+extern const char gszReconnect[60] = "[HACKLIST] sServerThread(spamming server with reconnects)"; // 0x006FCB6C
 
-extern "C" const char gData_006FCBA8[24] = "Server thread close #1\n"; // 0x006FCBA8
-#pragma comment(linker, "/alternatename:?gszStopped@@3QBDB=_gData_006FCBA8")
+extern const char gszStopped[24] = "Server thread close #1\n"; // 0x006FCBA8
 
 // 0x006C3B50
 int __fastcall QSERVER98_StartServer(D2QueueServerStrc* pServer, int nPort)

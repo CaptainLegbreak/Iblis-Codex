@@ -5415,12 +5415,12 @@
     {
      "va": "0x00411640",
      "length": 18,
-     "name": "?GetBlockHeader@@YAPADPAD@Z"
+     "name": "?SMemGetBlockHeader@@YAPAUD2SMemBlockStrc@@PAX@Z"
     },
     {
      "va": "0x00411660",
      "length": 11,
-     "name": "?sub_00411660_GetSegmentField@@YAHPAD@Z"
+     "name": "?SMemGetBlockHeapId@@YAIPAUD2SMemBlockStrc@@@Z"
     },
     {
      "va": "0x00411670",
@@ -5445,7 +5445,7 @@
     {
      "va": "0x00411740",
      "length": 89,
-     "name": "?FindFreeBlock@@YGPAUD2FogBlockStrc@@IPAIH@Z"
+     "name": "?FindHeap@@YGPAUD2SMemHeapStrc@@IPAHH@Z"
     },
     {
      "va": "0x004117A0",
@@ -32442,7 +32442,7 @@
     {
      "va": "0x00503F70",
      "length": 46,
-     "name": "?sub_00503F70@@YAHI@Z"
+     "name": "?D2COMP_IsMaleClass@@YAHI@Z"
     },
     {
      "va": "0x00503FA0",
@@ -35919,7 +35919,7 @@
     {
      "va": "0x0051DC70",
      "length": 10,
-     "name": "?BNDOWNLOAD_GetTime@@YAJPAJ@Z"
+     "name": "?time@@YAJPAJ@Z"
     },
     {
      "va": "0x0051DC80",
@@ -36125,7 +36125,7 @@
     {
      "va": "0x00522BB0",
      "length": 10,
-     "name": "?BNDOWNLOAD_GetTime@@YAJPAJ@Z"
+     "name": "?time@@YAJPAJ@Z"
     },
     {
      "va": "0x00522BC0",
@@ -37221,6 +37221,21 @@
    "rank": 0,
    "functions": [
     {
+     "va": "0x00523AC0",
+     "length": 43,
+     "name": "?BSHA_Init@@YAXPAUD2BnHashCtxStrc@@@Z"
+    },
+    {
+     "va": "0x00523AF0",
+     "length": 1601,
+     "name": "?BSHA_Transform@@YGXPAUD2BnHashCtxStrc@@@Z"
+    },
+    {
+     "va": "0x00524140",
+     "length": 85,
+     "name": "?BSHA_Update@@YGXPAUD2BnHashCtxStrc@@PBXH@Z"
+    },
+    {
      "va": "0x005241A0",
      "length": 21,
      "name": "?BSHA_ClearContexts@@YAXXZ"
@@ -37323,31 +37338,6 @@
     {
      "va": "0x00523AB0",
      "length": 15
-    },
-    {
-     "va": "0x00523AC0",
-     "length": 43,
-     "name": "?GRID_InitShaContext@@YAXPAUD2BnHashCtxStrc@@@Z"
-    }
-   ]
-  },
-  {
-   "file": "Source/Bnclient/Unknown_00523AF0.cpp",
-   "rank": 1,
-   "functions": [
-    {
-     "va": "0x00523AF0",
-     "length": 1601
-    }
-   ]
-  },
-  {
-   "file": "Source/Bnclient/Unknown_00524140.cpp",
-   "rank": 1,
-   "functions": [
-    {
-     "va": "0x00524140",
-     "length": 85
     }
    ]
   },
@@ -37773,7 +37763,7 @@
     {
      "va": "0x00527DB0",
      "length": 10,
-     "name": "?BNDOWNLOAD_GetTime@@YAJPAJ@Z"
+     "name": "?time@@YAJPAJ@Z"
     },
     {
      "va": "0x00527DC0",
@@ -59755,7 +59745,7 @@
     {
      "va": "0x0060A260",
      "length": 47,
-     "name": "?TileProjectNormalizeSubTiles@@YAHPAUD2CmpTileBlockStrc@@PAE@Z"
+     "name": "?TileProjectNormalizeSubTiles@@YAHPAUD2TileLibraryEntryStrc@@PAD@Z"
     },
     {
      "va": "0x0060A290",
@@ -60177,6 +60167,10 @@
    "rank": 0,
    "functions": [
     {
+     "va": "0x0060AE80",
+     "length": 34
+    },
+    {
      "va": "0x0060AEB0",
      "length": 47,
      "name": "CelDataHashFreeEntry"
@@ -60342,11 +60336,6 @@
    "file": "Source/D2CMP/Unknown_0060AE80.cpp",
    "rank": 0,
    "functions": [
-    {
-     "va": "0x0060AE80",
-     "length": 34,
-     "name": "?GetCelDataHashKey@@YAIPBD@Z"
-    },
     {
      "va": "0x0060B130",
      "length": 1,
@@ -62340,16 +62329,6 @@
      "va": "0x0061BB10",
      "length": 59,
      "name": "?DRLGACTIVATE_RoomExSetStatus_ClientOutOfSight@@YIXPAUD2DrlgRoomStrc@@@Z"
-    },
-    {
-     "va": "0x0061BB50",
-     "length": 14,
-     "name": "?DRLGACTIVATE_ApplyTimeRate@@YAXPAUD2DrlgTableRefStrc@@@Z"
-    },
-    {
-     "va": "0x0061BB60",
-     "length": 25,
-     "name": "?DRLGACTIVATE_ApplyArreatSummitLightColor@@YGXPAUD2ColorRecordStrc@@H@Z"
     }
    ]
   },
@@ -62357,6 +62336,16 @@
    "file": "Source/D2Common/ENVIRONMENT/Env.cpp",
    "rank": 0,
    "functions": [
+    {
+     "va": "0x0061BB50",
+     "length": 14,
+     "name": "?ENVIRONMENT_ApplyTimeRate@@YAXPAUD2DrlgEnvironmentStrc@@@Z"
+    },
+    {
+     "va": "0x0061BB60",
+     "length": 25,
+     "name": "?ENVIRONMENT_ApplyArreatSummitLightColor@@YGXPAUD2DrlgEnvironmentStrc@@H@Z"
+    },
     {
      "va": "0x0061BB80",
      "length": 344
@@ -66045,7 +66034,7 @@
     {
      "va": "0x0063DB90",
      "length": 40,
-     "name": "?INVENTORY_SelectValue@@YGHHH@Z"
+     "name": "?INVENTORY_SelectValue@@YGHPAUD2UnitStrc@@0@Z"
     },
     {
      "va": "0x0063DBC0",
@@ -69385,7 +69374,7 @@
     {
      "va": "0x0065C300",
      "length": 13,
-     "name": "?DATATBLS_GetRecord16@@YGPAUD2Record16Strc@@PAU1@H@Z"
+     "name": "?DATATBLS_GetInventoryIndex@@YGHHH@Z"
     }
    ]
   },
@@ -70724,16 +70713,6 @@
      "name": "?DRLGWARP_ShouldNeverBeCalled@@YAXXZ"
     },
     {
-     "va": "0x0066A870",
-     "length": 28,
-     "name": "?DRLGWARP_SumStringBytes@@YAHPBD@Z"
-    },
-    {
-     "va": "0x0066A890",
-     "length": 83,
-     "name": "?DRLGWARP_AreCodesEqual@@YAHPBD0@Z"
-    },
-    {
      "va": "0x0066AB00",
      "length": 103,
      "name": "DRLGWARP_GetDestinationRoom"
@@ -70914,6 +70893,16 @@
      "va": "0x0066A830",
      "length": 49,
      "name": "DATATBLS_UnloadAnimDataD2"
+    },
+    {
+     "va": "0x0066A870",
+     "length": 28,
+     "name": "?DATATBLS_HashAnimDataName@@YAHPBD@Z"
+    },
+    {
+     "va": "0x0066A890",
+     "length": 83,
+     "name": "?DATATBLS_AreAnimDataNamesEqual@@YAHPBD0@Z"
     },
     {
      "va": "0x0066A8F0",
@@ -72338,7 +72327,7 @@
     {
      "va": "0x0067BD70",
      "length": 11,
-     "name": "?PATH_SwapPoints@@YAXPAUD2PathPointStrc@@0@Z"
+     "name": "?PATH_SwapPaths@@YAXPAPAUD2PathMovStrc@@0@Z"
     },
     {
      "va": "0x0067BD80",

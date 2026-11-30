@@ -1,10 +1,9 @@
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
 
-#include "D2Records.h"
-#include "D2Txt.h"
-#include "D2DataTbls.h"
-
+struct D2DataTablesStrc;
+struct D2TxtLinkStrc;
+struct D2BinFieldStrc;
 extern D2DataTablesStrc sgtDataTables; // 0x0096BC30
 extern D2DataTablesStrc* sgptDataTables; // 0x00744304
 
@@ -12,14 +11,12 @@ extern "C" int __stdcall FOG_GetLinkIndexByCode(D2TxtLinkStrc* pLink, unsigned i
 int __fastcall DATATBLS_AppendMemoryBuffer(char** ppCodes, int* pSize, int* pSizeEx, void* pBuffer, int nBufferSize); // 0x006118B0
 int __fastcall DATATBLS_MapMissilesTxtKeywordToNumber(char* szKey); // 0x00661800
 int __fastcall DATATBLS_MissileLinkerResolveKeyword(char* szText, int* a2, int a3, int nKeywordNumber); // 0x00661880
-int __stdcall DATATBLS_CompileExpression(const char* szFormulaString, char* pOutBuffer, int nOutBufferSize, int (__fastcall* pfnKeywordToNumber)(char*), int (__cdecl* pfnGetParameterCount)(), int (__fastcall* pfnLinkParse)(char*, int*, int, int)); // 0x006C1AE0
-static int __stdcall DATATBLS_ClampMissileField(D2BinFieldStrc* pFields, int nMissileId, int nOffset, int nType, int nMin, int nMax); // 0x00661A30
 int __stdcall FOG_GetLinkIndex(D2TxtLinkStrc* pLink, const char* szText, int bLogError); // 0x006BD3C0
-int __stdcall SStrCmpI(const char* szString1, const char* szString2, unsigned int nMaxChars); // 0x00413590
 D2TxtLinkStrc* __stdcall FOG_AllocLinker(const char* szFile, int nLine);                                    // 0x006BD040
 
-// Placed by count: DATATBLS_LoadMissilesTxt (0x00661B20) is equal only with the two externs and nine prototypes
-// above ahead of the field-name strings; one name more or fewer flips it. See docs/declaration-order.md.
+// Pinned: DATATBLS_LoadMissilesTxt (0x00661B20) depends on these field-name strings and the three names after them;
+// with 30 names ahead of gszTxtField_Missile (measured equal at 3, 4, 6, 30 and 32, mod 64) and all of them above the
+// includes, no header can move it. Add or remove nothing above here (docs/declaration-order.md, Pinning).
 extern "C" const char gszTxtField_Missile[];                                                                // 0x006EE408
 extern "C" const char gszTxtField_LastCollide[];                                                            // 0x006EE3FC
 extern "C" const char gszTxtField_Explosion[];                                                              // 0x006EE3F0
@@ -171,6 +168,14 @@ void __fastcall DATATBLS_MissileCalcLinker(char* pSrc, void* pRecord, int nOffse
 extern "C" const char gszMissilesTxtName[];                                                                 // 0x006EDEC4
 extern "C" const char gszMissCodeName[];                                                                    // 0x006EDEB8
 extern "C" const char gszMissileTblsSourceFile[];                                                           // 0x006EDEF4
+int __stdcall DATATBLS_CompileExpression(const char* szFormulaString, char* pOutBuffer, int nOutBufferSize, int (__fastcall* pfnKeywordToNumber)(char*), int (__cdecl* pfnGetParameterCount)(), int (__fastcall* pfnLinkParse)(char*, int*, int, int)); // 0x006C1AE0
+static int __stdcall DATATBLS_ClampMissileField(D2BinFieldStrc* pFields, int nMissileId, int nOffset, int nType, int nMin, int nMax); // 0x00661A30
+int __stdcall SStrCmpI(const char* szString1, const char* szString2, unsigned int nMaxChars); // 0x00413590
+
+#include "D2Records.h"
+#include "D2Txt.h"
+#include "D2DataTbls.h"
+
 void* __stdcall DATATBLS_CompileTxt(void* hArchive, const char* szName, D2BinFieldStrc* pTbl, int* pRecordCount, int nRecordSize);// 0x006122F0
 void __fastcall DATATBLS_GetBinFileHandle(void* hArchive, const char* szFile, char** ppFileHandle, int* pSize, int* pSizeEx);// 0x00613E90
 

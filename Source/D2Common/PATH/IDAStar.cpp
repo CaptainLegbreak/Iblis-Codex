@@ -57,7 +57,7 @@ int __stdcall PATH_IDAStarHeuristic(D2PathPointStrc tPoint1, D2PathPointStrc tPo
 }
 
 // 0x0067A590
-static D2PathIDAStarNodeStrc* PATH_IDAStar_GetNewNode(D2PathIDAStarContextStrc* pContext)
+static inline D2PathIDAStarNodeStrc* PATH_IDAStar_GetNewNode(D2PathIDAStarContextStrc* pContext)
 {
     if (pContext->nNodesCount == 900)
     {
@@ -76,16 +76,10 @@ struct D2PathBoundsContextStrc
 };
 
 // 0x0067A5D0
-static const int* __stdcall PATH_GetNeighborsSequence(int nBase, int nDirection)
+static inline const int* __stdcall PATH_GetNeighborsSequence(int nBase, int nDirection)
 {
 // build: symbol ?gnIdaStarNeighborSequences@* 0x006F17D8
     return gnIdaStarNeighborSequences[(nDirection - nBase) & 7];
-}
-
-// emits the static 0x0067A5D0 (not game code)
-const int* __stdcall sub_M125_Emit_0067A5D0(int nUnused1, int nUnused2, int nBase, int nDirection)
-{
-    return PATH_GetNeighborsSequence(nBase, nDirection);
 }
 
 // 0x0067A5F0
@@ -162,17 +156,6 @@ static inline int PATH_AStar_Heuristic_Inline(D2PathPointStrc tPoint1, D2PathPoi
     return nMin + 2 * nMax;
 }
 
-static inline D2PathIDAStarNodeStrc* PATH_IDAStar_GetNewNode_Inline(D2PathIDAStarContextStrc* pContext)
-{
-    if (pContext->nNodesCount == 900)
-    {
-        return 0;
-    }
-    D2PathIDAStarNodeStrc* pNewNode = &pContext->aNodesStorage[pContext->nNodesCount++];
-    memset(pNewNode, 0, sizeof(*pNewNode));
-    return pNewNode;
-}
-
 static inline int PATH_IDAStar_IsOutOfBounds_Inline(const D2PathIDAStarContextStrc* pContext, D2PathPointStrc tCoord)
 {
     return tCoord.X < pContext->nCoord[0].X || tCoord.X > pContext->nCoord[1].X || tCoord.Y < pContext->nCoord[0].Y || tCoord.Y > pContext->nCoord[1].Y;
@@ -223,7 +206,7 @@ static D2PathIDAStarNodeStrc* __stdcall PATH_IDAStar_VisitNodes(int nFScoreCutof
                 {
                     if (!pCurrentNode->pBestChild)
                     {
-                        D2PathIDAStarNodeStrc* pNewNode = PATH_IDAStar_GetNewNode_Inline(pContext);
+                        D2PathIDAStarNodeStrc* pNewNode = PATH_IDAStar_GetNewNode(pContext);
                         pCurrentNode->pBestChild = pNewNode;
                         if (!pNewNode)
                         {
@@ -237,8 +220,7 @@ static D2PathIDAStarNodeStrc* __stdcall PATH_IDAStar_VisitNodes(int nFScoreCutof
                     pCurrentNode->nFScore = nNewNodeFScore;
                     pCurrentNode->nEvaluationsCount = 0;
                     const int nDirection = PATH_GetFirstDirection(tNeighborCoords, tTargetCoord);
-// build: symbol ?gnIdaStarNeighborSequences@* 0x006F17D8
-                    pCurrentNode->pNeighborsSequence = gnIdaStarNeighborSequences[(nDirection - pCurrentNode->pParent->nNextNeighborIndex) & 7];
+                    pCurrentNode->pNeighborsSequence = PATH_GetNeighborsSequence(pCurrentNode->pParent->nNextNeighborIndex, nDirection);
                     if (pContext->bRandomDirection)
                     {
                         const unsigned int nRand = SEED_RollRandomNumber_Inline(pContext->pSeed);
@@ -463,11 +445,6 @@ height:
         tPathRoomsAABB.nSubtileHeight = nAABBHeight;
     }
     return tPathRoomsAABB.PATH_IdaStar_ComputePathWithRooms(pPathInfo);
-}
-
-D2PathIDAStarNodeStrc* __stdcall sub_M125_Emit_0067A590(int nUnused1, int nUnused2, int nUnused3, D2PathIDAStarContextStrc* pContext)
-{
-    return PATH_IDAStar_GetNewNode(pContext);
 }
 
 #include "gen/data/Source/D2Common/PATH/IDAStar.inc"

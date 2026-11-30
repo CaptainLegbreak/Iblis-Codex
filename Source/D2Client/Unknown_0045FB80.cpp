@@ -18,7 +18,7 @@ extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(char* szBuffer, const char* szFormat, ...);
 
 extern D2DataTablesStrc* sgptDataTables;
-extern unsigned int gdwBitMasks[];
+extern const unsigned int gdwBitMasks[];
 // build: symbol _gszFormatD 0x006D57BC
 extern "C" const char gszFormatD[];
 // build: symbol ?gnScreenWidth@* 0x0071146C
@@ -40,7 +40,7 @@ extern int gaSkillButtonFrame[];
 extern int gaSkillButtonState[];
 
 void __stdcall SMsgBreakHandlerChain(SMSGHANDLER_PARAMS* pMsg);
-D2UnitStrc* __cdecl sub_00463DD0();
+D2UnitStrc* __cdecl CUNIT_GetPlayerUnit();
 void __stdcall CURSOR_HandleButtonUp(SMSGHANDLER_PARAMS* pMsg); // 0x00467FA0
 void __fastcall TEXT_DrawCenteredText(int nLeft, int nY, int nRight, const Unicode* wszText, int nColor); // 0x004A7080
 void* __fastcall SPELLSEL_GetSkillIconCel(D2SkillsTxt* pSkillsTxt); // 0x004A8C80
@@ -136,7 +136,7 @@ void __stdcall SKILLTREE_OnLButtonDown(SMSGHANDLER_PARAMS* pMsg)
     if (AUTOMAP_IsCursorOverMiniPanelButton(pMsg))
         return;
 
-    D2UnitStrc* pPlayer = sub_00463DD0();
+    D2UnitStrc* pPlayer = CUNIT_GetPlayerUnit();
     if (!pPlayer)
         return;
 
@@ -295,7 +295,7 @@ void __stdcall SKILLTREE_OnLButtonUp(SMSGHANDLER_PARAMS* pMsg)
 {
     const int nMouseX = pMsg->nXpos;
     const int nMouseY = pMsg->nYpos;
-    D2UnitStrc* pPlayer = sub_00463DD0();
+    D2UnitStrc* pPlayer = CUNIT_GetPlayerUnit();
     if (!pPlayer)
         return;
 
@@ -442,7 +442,7 @@ void __stdcall SKILLTREE_DrawSkillIcon(int nSkillId, D2SkillsTxt* pSkillsTxt, in
     if (!BITARRAY_CHECK(pSkillsTxt->nFlags, 10))
         nMode = 1;
 
-    D2UnitStrc* pPlayer = sub_00463DD0();
+    D2UnitStrc* pPlayer = CUNIT_GetPlayerUnit();
     const int nBaseLevel = SKILLS_GetSkillLevel(pPlayer, SKILLS_GetSkillById(pPlayer, nSkillId, -1), 0);
     if (!nBaseLevel && SKILLS_GetBonusSkillLevelFromSkillId(pPlayer, nSkillId) && nState != -1)
         nMode = 3;
@@ -457,9 +457,9 @@ void __stdcall SKILLTREE_DrawSkillIcon(int nSkillId, D2SkillsTxt* pSkillsTxt, in
     if (nMouseX > nX && nMouseX < nX + 0x30 && nMouseY > nY - 0x30 && nMouseY < nY)
     {
         if (nState != -1)
-            SKILLDESC_ShowSkillPopup(sub_00463DD0(), nSkillId, nSkillLevel, 0, nX, nY);
+            SKILLDESC_ShowSkillPopup(CUNIT_GetPlayerUnit(), nSkillId, nSkillLevel, 0, nX, nY);
         else
-            SKILLDESC_ShowSkillPopupB(sub_00463DD0(), nSkillId, nSkillLevel, 0, nX, nY);
+            SKILLDESC_ShowSkillPopupB(CUNIT_GetPlayerUnit(), nSkillId, nSkillLevel, 0, nX, nY);
     }
 
     if (nBaseLevel || nSkillLevel)
@@ -478,7 +478,7 @@ void __stdcall SKILLTREE_DrawSkillIcon(int nSkillId, D2SkillsTxt* pSkillsTxt, in
             D2Win_10127_SetFont(1);
         }
 
-        const int nBonusLevel = SKILLS_GetBonusSkillLevelFromSkillId(sub_00463DD0(), nSkillId);
+        const int nBonusLevel = SKILLS_GetBonusSkillLevelFromSkillId(CUNIT_GetPlayerUnit(), nSkillId);
         int nColor = 0;
         if (nBonusLevel > 0)
             nColor = 3;

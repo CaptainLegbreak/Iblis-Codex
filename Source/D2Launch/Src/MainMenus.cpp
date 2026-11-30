@@ -1074,9 +1074,9 @@ D2WinControlStrc* gpControl_007795C4; // 0x007795C4
 
 D2WinControlStrc* gpControl_007795CC; // 0x007795CC
 
-int gnGlobal_00779DA4; // 0x00779DA4
+int gfHasCharEntries; // 0x00779DA4
 
-#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt(&gszEmptyAssertText, FOG_GetReturnAddress(), line); exit(-1); }
+#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
 
 
@@ -2211,13 +2211,7 @@ void __cdecl MAINMENUS_UpdateNameOk()
             const char cFirst = szText[0];
             if (cLast != '_' && cFirst != '_' && cLast != '-' && cFirst != '-')
             {
-                int nCount = 0;
-                for (int i = 0; i < nLen; i += 1)
-                {
-                    if (szText[i] == '-' || szText[i] == '_')
-                        nCount += 1;
-                }
-                if (nCount < 2)
+                if (MAINMENUS_CountNameSeparators(szText, nLen) < 2)
                     bValid = 1;
             }
         }
@@ -2426,8 +2420,6 @@ int __cdecl MAINMENUS_FreeSlots()
     return 1;
 }
 
-int __stdcall sub_M121_Emit_00430600(const char* szText, int nLength) { return MAINMENUS_CountNameSeparators(szText, nLength); }
-
 // build: symbol ?gpAccountEdit@* 0x0077958C
 // build: symbol ?gpPasswordEdit@* 0x00779334
 // build: symbol ?CONTROL_SetEnabled@* 0x004F96F0
@@ -2519,7 +2511,7 @@ D2WinControlStrc* gpCreditsList;                                                
 void __cdecl MAINMENUS_FillCreditsList()
 {
     for (int i = 0; i < 50; i++)
-        TEXTBOX_AddAnsiText(gpCreditsList, &gszEmptyAssertText);
+        TEXTBOX_AddAnsiText(gpCreditsList, "");
     TEXTBOX_AddAnsiText(gpCreditsList, "The End");
     gnListPos = sub_004FB950_GetFirstVisible(gpCreditsList);
 }
@@ -2610,40 +2602,40 @@ void __cdecl MAINMENUS_SyncCreditsLists()
     int nThird = sub_004FB950_GetFirstVisible(gpCreditsRightList);
     while (nSecond > nThird)
     {
-        TEXTBOX_AddAnsiText(gpCreditsRightList, &gszEmptyAssertText);
+        TEXTBOX_AddAnsiText(gpCreditsRightList, "");
         nThird = sub_004FB950_GetFirstVisible(gpCreditsRightList);
     }
     while (nSecond < nThird)
     {
-        TEXTBOX_AddAnsiText(gpCreditsLeftList, &gszEmptyAssertText);
+        TEXTBOX_AddAnsiText(gpCreditsLeftList, "");
         nSecond = sub_004FB950_GetFirstVisible(gpCreditsLeftList);
     }
     while (nFirst > nSecond)
     {
-        TEXTBOX_AddAnsiText(gpCreditsLeftList, &gszEmptyAssertText);
+        TEXTBOX_AddAnsiText(gpCreditsLeftList, "");
         nSecond = sub_004FB950_GetFirstVisible(gpCreditsLeftList);
-        TEXTBOX_AddAnsiText(gpCreditsRightList, &gszEmptyAssertText);
+        TEXTBOX_AddAnsiText(gpCreditsRightList, "");
     }
     while (nFirst < nSecond)
     {
-        TEXTBOX_AddAnsiText(gpCreditsList, &gszEmptyAssertText);
+        TEXTBOX_AddAnsiText(gpCreditsList, "");
         nFirst = sub_004FB950_GetFirstVisible(gpCreditsList);
     }
-    TEXTBOX_AddAnsiText(gpCreditsList, &gszEmptyAssertText);
-    TEXTBOX_AddAnsiText(gpCreditsLeftList, &gszEmptyAssertText);
-    TEXTBOX_AddAnsiText(gpCreditsRightList, &gszEmptyAssertText);
+    TEXTBOX_AddAnsiText(gpCreditsList, "");
+    TEXTBOX_AddAnsiText(gpCreditsLeftList, "");
+    TEXTBOX_AddAnsiText(gpCreditsRightList, "");
 }
 
 // 0x00431020
 void __cdecl MAINMENUS_ClearCreditsLists()
 {
-    TEXTBOX_AddAnsiText(gpCreditsLeftList, &gszEmptyAssertText);
-    TEXTBOX_AddAnsiText(gpCreditsRightList, &gszEmptyAssertText);
+    TEXTBOX_AddAnsiText(gpCreditsLeftList, "");
+    TEXTBOX_AddAnsiText(gpCreditsRightList, "");
 }
 
 // 0x00431040
 void __cdecl MAINMENUS_ClearCreditsList() {
- TEXTBOX_AddAnsiText(gpCreditsList,&gszEmptyAssertText);
+ TEXTBOX_AddAnsiText(gpCreditsList,"");
 }
 
 // 0x00431050
@@ -2656,9 +2648,9 @@ int __fastcall MAINMENUS_ShowCredits(int nUnused)
 
     for (int i = 0; i < 50; ++i)
     {
-        TEXTBOX_AddAnsiText(gpCreditsList, &gszEmptyAssertText);
-        TEXTBOX_AddAnsiText(gpCreditsLeftList, &gszEmptyAssertText);
-        TEXTBOX_AddAnsiText(gpCreditsRightList, &gszEmptyAssertText);
+        TEXTBOX_AddAnsiText(gpCreditsList, "");
+        TEXTBOX_AddAnsiText(gpCreditsLeftList, "");
+        TEXTBOX_AddAnsiText(gpCreditsRightList, "");
     }
 
     int nRemain = nLength;
@@ -2667,8 +2659,8 @@ int __fastcall MAINMENUS_ShowCredits(int nUnused)
     {
         if (pCursor->wChar == 0x2A)
         {
-            TEXTBOX_AddAnsiText(gpCreditsLeftList, &gszEmptyAssertText);
-            TEXTBOX_AddAnsiText(gpCreditsRightList, &gszEmptyAssertText);
+            TEXTBOX_AddAnsiText(gpCreditsLeftList, "");
+            TEXTBOX_AddAnsiText(gpCreditsRightList, "");
             ++pCursor;
             if (Unicode::strcpy(wszLine, pCursor))
                 sub_004FC9B0_SetText(gpCreditsList, wszLine, 1, 0, 0);
@@ -2724,7 +2716,7 @@ int __fastcall MAINMENUS_ShowCredits(int nUnused)
                 {
                     TEXTBOX_AddText(gpCreditsList, wszLeft);
                 }
-                TEXTBOX_AddAnsiText(gpCreditsList, &gszEmptyAssertText);
+                TEXTBOX_AddAnsiText(gpCreditsList, "");
             } while (pCursor->wChar != 0x2A);
         }
         MAINMENUS_SyncCreditsLists();
@@ -4559,7 +4551,7 @@ int __stdcall MAINMENUS_JoinTcpIp(int nUnused)
         }
         else
         {
-            EDITBOX_SetAnsiText(gpAddressEdit, &gszEmptyAssertText);
+            EDITBOX_SetAnsiText(gpAddressEdit, "");
             return 1;
         }
     }
@@ -5099,7 +5091,7 @@ void __cdecl MAINMENUS_CreateCharCreateScreen()
         gpControl_007795C4 = MAINMENUS_CreateControl(0xBE);
         if (gnLaunchMode == 1)
         {
-            if (gnGlobal_00779DA4)
+            if (gfHasCharEntries)
             {
                 gpControl_007795B8 = MAINMENUS_CreateControl(0xC3);
                 gpControl_00779348 = MAINMENUS_CreateControl(0xC4);
@@ -5118,7 +5110,7 @@ void __cdecl MAINMENUS_CreateCharCreateScreen()
         gpControl_007795C4 = MAINMENUS_CreateControl(0xCB);
         if (gnLaunchMode == 1)
         {
-            if (gnGlobal_00779DA4)
+            if (gfHasCharEntries)
             {
                 gpControl_007795B8 = MAINMENUS_CreateControl(0xC1);
                 gpControl_00779348 = MAINMENUS_CreateControl(0xC2);
@@ -5137,7 +5129,7 @@ void __cdecl MAINMENUS_CreateCharCreateScreen()
     }
 
     gpOkButton = MAINMENUS_CreateControl(0xB0);
-    if (!gnGlobal_00779DA4)
+    if (!gfHasCharEntries)
     {
         CONTROL_SetEnabled(gpControl_007795C4, 0);
         CONTROL_SetEnabled(gpControl_007795B0, 0);

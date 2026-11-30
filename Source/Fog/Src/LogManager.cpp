@@ -14,7 +14,7 @@ extern "C" __declspec(dllimport) int __stdcall FindNextFileA(void* hFindFile, D2
 
 unsigned long gdwLastLogSweep;                                                                     // 0x0075E874
 
-#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt(&gszEmptyAssertText, FOG_GetReturnAddress(), line); exit(-1); }
+#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
 struct D2CriticalSectionStrc;
 
@@ -649,7 +649,7 @@ void __cdecl LOGMANAGER_WriteLogLine(const char* szFormat, ...)
     D2_ASSERT(szFormat, 299);
     va_list args;
     va_start(args, szFormat);
-    LOGMANAGER_WriteLogV(&gszEmptyAssertText, 1, 1, szFormat, args);
+    LOGMANAGER_WriteLogV("", 1, 1, szFormat, args);
 }
 
 // 0x00410660
@@ -658,7 +658,7 @@ void __cdecl LOGMANAGER_LogWritePrefixedLine(const char* szPrefix, const char* s
     D2_ASSERT(szFormat, 316);
     if (!szPrefix)
     {
-        szPrefix = &gszEmptyAssertText;
+        szPrefix = "";
     }
     va_list args;
     va_start(args, szFormat);
@@ -671,7 +671,7 @@ void __cdecl LOGMANAGER_LogWritePrefixedNoNewline(const char* szPrefix, const ch
     D2_ASSERT(szFormat, 335);
     if (!szPrefix)
     {
-        szPrefix = &gszEmptyAssertText;
+        szPrefix = "";
     }
     va_list args;
     va_start(args, szFormat);
@@ -684,7 +684,7 @@ void __cdecl LOGMANAGER_LogWrite(const char* szFormat, ...)
     D2_ASSERT(szFormat, 354);
     va_list args;
     va_start(args, szFormat);
-    LOGMANAGER_WriteLogV(&gszEmptyAssertText, 0, 0, szFormat, args);
+    LOGMANAGER_WriteLogV("", 0, 0, szFormat, args);
 }
 
 // 0x00410740
@@ -693,7 +693,7 @@ void __cdecl LOGMANAGER_LogWritePrefixed(const char* szPrefix, const char* szFor
     D2_ASSERT(szFormat, 371);
     if (!szPrefix)
     {
-        szPrefix = &gszEmptyAssertText;
+        szPrefix = "";
     }
     va_list args;
     va_start(args, szFormat);
@@ -1015,17 +1015,12 @@ void __fastcall sub_0040F570(PairStrc_0040F570* pPair)
     pPair->nSecond = 0;
 }
 
-extern "C" const char gData_006CE1A4[8] = " %02X"; // 0x006CE1A4
-#pragma comment(linker, "/alternatename:_gszLogDumpByteSpaced=_gData_006CE1A4")
+extern "C" const char gszLogDumpByteSpaced[8] = " %02X"; // 0x006CE1A4
 
-extern "C" const char gData_006CE1AC[8] = "%02X"; // 0x006CE1AC
-#pragma comment(linker, "/alternatename:_gszLogDumpByte=_gData_006CE1AC")
+extern "C" const char gszLogDumpByte[8] = "%02X"; // 0x006CE1AC
 
-extern "C" const char gData_006CE1B4[12] = "%s%s%08X:"; // 0x006CE1B4
-#pragma comment(linker, "/alternatename:_gszLogDumpAddress32=_gData_006CE1B4")
+extern "C" const char gszLogDumpAddress32[12] = "%s%s%08X:"; // 0x006CE1B4
 
-extern "C" const char gData_006CE1C0[12] = "%s%s%04X:"; // 0x006CE1C0
-#pragma comment(linker, "/alternatename:_gszLogDumpAddress16=_gData_006CE1C0")
+extern "C" const char gszLogDumpAddress16[12] = "%s%s%04X:"; // 0x006CE1C0
 
-extern "C" const char gData_006CE1CC[16] = "              "; // 0x006CE1CC
-#pragma comment(linker, "/alternatename:_gszLogBlankStamp=_gData_006CE1CC")
+extern "C" const char gszLogBlankStamp[16] = "              "; // 0x006CE1CC

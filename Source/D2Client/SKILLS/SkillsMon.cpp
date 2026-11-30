@@ -25,7 +25,7 @@ struct D2UnitStrc;
 
 struct D2StaticPathStrc;
 
-struct D2GfxLightStrc;
+struct D2R01LightStrc;
 
 struct D2SkillDescTxt;
 
@@ -35,7 +35,7 @@ extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);    
 
 extern D2DataTablesStrc* sgptDataTables;                                                                    // 0x00744304
 
-extern "C" unsigned int __cdecl sub_0044DA90_GetTick();                                                     // 0x0044DA90
+unsigned int __cdecl GAME_GetTickCounter(); // 0x0044DA90
 
 
 
@@ -43,9 +43,9 @@ extern "C" unsigned int __cdecl sub_0044DA90_GetTick();                         
 
 
 
-D2GfxLightStrc* __fastcall DLIGHTMAP_MakeLightEntry(D2UnitStrc* pUnit, int nArg1, int nArg2, int nArg3, int nArg4, int nArg5, int nArg6); // 0x00474160
+D2R01LightStrc* __fastcall DLIGHTMAP_MakeLightEntry(D2UnitStrc* pUnit, int nArg1, int nArg2, int nArg3, int nArg4, int nArg5, int nArg6); // 0x00474160
 
-void __fastcall DLIGHTMAP_SetLightSize(D2GfxLightStrc* pLight, int nRadius);                           // 0x00474290
+void __fastcall DLIGHTMAP_SetLightSize(D2R01LightStrc* pLight, int nRadius);                           // 0x00474290
 
 
 int __fastcall SOUNDINST_PlaySound(int nSoundId, D2UnitStrc* pUnit, int nDelay, int nArg3, int nArg4); // 0x004B9A00
@@ -1037,7 +1037,7 @@ int __fastcall SKILLSMON_StartTimedState(D2UnitStrc* pUnit, int nSkillId, int nA
         nDelay = 1;
     }
 
-    SKILLS_SetParam1(pSkill, sub_0044DA90_GetTick() + nDelay);
+    SKILLS_SetParam1(pSkill, GAME_GetTickCounter() + nDelay);
     if (!STATES_CheckState(pUnit, STATE_INFERNO))
     {
         STATES_ToggleState(pUnit, 0xC, 1);
@@ -1060,7 +1060,7 @@ int __fastcall SKILLSMON_TimedMissile(D2UnitStrc* pUnit, int nSkillId, int nSkil
         return 0;
     }
 
-    if (sub_0044DA90_GetTick() > SKILLS_GetParam1(pSkill))
+    if (GAME_GetTickCounter() > SKILLS_GetParam1(pSkill))
     {
         STATES_ToggleState(pUnit, 0xC, 0);
         return 0;
@@ -1425,7 +1425,7 @@ int __fastcall SKILLSMON_LightAtTarget(D2UnitStrc* pUnit, int nSkillId, int nSki
     }
 
     CUNIT_FreeLight(pMissile);
-    D2GfxLightStrc* pLight = DLIGHTMAP_MakeLightEntry(pMissile, 1, 1, 0xFF, 0xFF, 0, 0);
+    D2R01LightStrc* pLight = DLIGHTMAP_MakeLightEntry(pMissile, 1, 1, 0xFF, 0xFF, 0, 0);
     if (pLight)
     {
         DLIGHTMAP_SetLightSize(pLight, nRadius);

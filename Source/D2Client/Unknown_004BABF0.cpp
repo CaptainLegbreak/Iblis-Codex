@@ -136,8 +136,8 @@ public:
 
 
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
-int __fastcall sub_004B9A00(int nSoundId, int nArg1, int nArg2, int nArg3, int nArg4); // 0x004B9A00
-int __stdcall sub_004F6480(D2GfxDataStrc* pContext, int nX, int nY, int nGamma, int nDrawMode, int nPalette); // 0x004F6480
+int __fastcall SOUNDINST_PlaySound(int nSoundId, D2UnitStrc* pUnit, int nDelay, int nArg3, int nArg4); // 0x004B9A00
+void __stdcall TEXTURE_CelDraw(D2GfxDataStrc* pData, int nXPos, int nYPos, unsigned int dwGamma, int eDrawMode, unsigned char* pPalette); // 0x004F6480
 extern D2ButtonStringStrc gaButtonStrings[]; // 0x007275A8
 
 // build: symbol ??1ButtonImplementation@@UAE@XZ 0x004BABF0
@@ -178,7 +178,7 @@ int ButtonImplementation::OnLButtonDown(SMSGHANDLER_PARAMS* pMsg)
     if (HitTestButton(pMsg))
     {
         f_20 = 1;
-        sub_004B9A00(4, 0, 0, 0, 0);
+        SOUNDINST_PlaySound(4, 0, 0, 0, 0);
         return 1;
     }
     return 0;
@@ -393,7 +393,7 @@ void ButtonImplementation::Draw()
     tCelContext.pCelFile = sub_00454600();
     tCelContext.nFrame = f_20 + nBaseFrame;
     tCelContext.nDirection = 0;
-    sub_004F6480(&tCelContext, nX, nY, -1, 5, 0);
+    TEXTURE_CelDraw(&tCelContext, nX, nY, -1, 5, 0);
 
     const int nMouseX = sub_00468730();
     const unsigned int dwMousePos = ((unsigned short)sub_00468740() << 16) | (unsigned short)nMouseX;

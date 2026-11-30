@@ -8,7 +8,7 @@
 #include "StormApi.h"
 #include "StormApi2.h"
 
-#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt(&gszEmptyAssertText, FOG_GetReturnAddress(), line); exit(-1); }
+#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
 struct D2CriticalSectionStrc;
 
@@ -811,8 +811,7 @@ Done:
     return nError == 0;
 }
 
-extern "C" const char gData_006DEEC0[64] = "File: '%s' in bncache.dat is corrupt (%d) - deleting from cache"; // 0x006DEEC0
-#pragma comment(linker, "/alternatename:?gszCorruptFile@@3QBDB=_gData_006DEEC0")
+extern const char gszCorruptFile[64] = "File: '%s' in bncache.dat is corrupt (%d) - deleting from cache"; // 0x006DEEC0
 
 unsigned int gadwCacheCrcTable[256] = { // 0x0072FB80
     0x00000000, 0x77073096, 0xEE0E612C, 0x990951BA, 0x076DC419, 0x706AF48F, 0xE963A535, 0x9E6495A3,
