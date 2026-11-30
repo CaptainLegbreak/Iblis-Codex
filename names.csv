@@ -6049,7 +6049,7 @@ address,name,source,alias
 0x004FA840,D2Win_COMMANDS_Snapshot,d2moo,
 0x004FA860,D2Win_COMMANDS_MouseButton,d2moo,
 0x004FA9B0,ARCHIVE_LoadCellFile,d2moo,
-0x004FAA40,ARCHIVE_LoadCellFileWithFileSize,d2moo,
+0x004FAA40,D2WIN_LoadCellFileWithFileSize,inferred,ARCHIVE_LoadCellFileWithFileSize
 0x004FAAE0,ARCHIVE_FreeCellFile,d2moo,
 0x004FAB00,ARCHIVE_ShowInsertExpansionDiscMessage,d2moo,
 0x004FAB30,ARCHIVE_ShowInsertPlayDiscMessage,d2moo,
@@ -8770,7 +8770,7 @@ address,name,source,alias
 0x0056D840,SKILLS_RemoveTrackedSummon,d2moo,
 0x0056D8D0,SKILLS_RegisterSummonedPet,inferred,
 0x0056D940,D2GAME_SummonPet,d2moo,
-0x0056DAB0,OBJMODE_DropItemWithCodeAndQuality,d2moo,
+0x0056DAB0,SKILLS_DropItemWithCodeAndQuality,inferred,OBJMODE_DropItemWithCodeAndQuality
 0x0056DBC0,SKILLS_ApplyCurseAroundTarget,d2moo,
 0x0056DCC0,SKILLS_ApplyAreaEffect,d2moo,
 0x0056DDE0,SKILLS_ApplyAreaEffectAtCoordinates,d2moo,
