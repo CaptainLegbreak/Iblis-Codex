@@ -279,7 +279,7 @@ extern "C" const char gszLogDumpByte[]; // 0x006CE1AC
 
 extern "C" const char gszLogDumpByteSpaced[]; // 0x006CE1A4
 
-extern "C" const char gszLogLineFormat_006CD90C[]; // 0x006CD90C
+extern "C" const char gszLogLineFormat[]; // 0x006CD90C
 
 // 0x0040EBD0
 _iobuf* __fastcall LOGMANAGER_OpenDatedLogFile(const char* szName, D2SystemTimeStrc* pTime, const char* szMode, int* pbNew, char* szPathOut, unsigned int nPathOutSize)
@@ -972,7 +972,7 @@ void __fastcall LOGMANAGER_WriteDumpMessage(LogManager::Message* pMessage)
             }
         }
 
-        fprintf(pFile, gszLogLineFormat_006CD90C, szLine);
+        fprintf(pFile, gszLogLineFormat, szLine);
         pCur += nLine;
         nRemain -= nLine;
     }
