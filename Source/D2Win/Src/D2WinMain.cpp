@@ -32,6 +32,7 @@
 #include "D2LaunchApi.h"
 #include "D2GfxApi.h"
 #include "D2GlideApi.h"
+#include "D2GfxDecls.h"
 
 typedef long (__stdcall* WNDPROC)(void* hWnd, unsigned int uMsg, unsigned int wParam, long lParam);
 
@@ -400,8 +401,6 @@ extern "C" const char gszD2SfxMpq[]; // 0x006DC764
 extern "C" const char gszD2DataMpq[]; // 0x006DC770
 
 extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize); // 0x006829C0
-
-void __stdcall D2GFX_SetPalette(tagPALETTEENTRY* pPalette); // 0x004F63D0
 
 extern tagPALETTEENTRY gatRGBAPalette[]; // 0x0081E668
 

@@ -881,10 +881,6 @@ void* gpTextCallbackContext; // 0x007BF25C
 
 int __stdcall QUESTLOG_IsMouseOnQuestButton(int nX, int nY); // 0x004A2970
 
-void __stdcall TEXTURE_CelDraw(D2GfxDataStrc* pData, int nXPos, int nYPos, unsigned int dwGamma, int eDrawMode, unsigned char* pPalette); // 0x004F6480
-
-
-
 #define SOUND_ID 4
 ListBoxWrapper* gpListBox; // 0x007BF1B4
 

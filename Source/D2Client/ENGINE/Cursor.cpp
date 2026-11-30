@@ -67,8 +67,6 @@ struct D2CelFileStrc;
 
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
 
-void __stdcall TEXTURE_CelDraw(D2GfxDataStrc* pData, int nXPos, int nYPos, unsigned int dwGamma, int eDrawMode, unsigned char* pPalette); // 0x004F6480
-
 D2CelFileStrc* gpCursorCel;        // 0x007A6AD8
 
 struct D2UnitStrc;
@@ -211,8 +209,6 @@ extern "C" void _ReadWriteBarrier(void);
 extern "C" __declspec(dllimport) __declspec(noalias) int __stdcall GetWindowRect(void* hWindow, tagRECT* pRect);
 
 extern "C" __declspec(dllimport) int __stdcall GetSystemMetrics(int nIndex);
-
-void* __cdecl WINDOW_GetWindow(); // 0x004F59A0
 
 extern int gnCursorX; // 0x007A6AB0
 
