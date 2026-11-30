@@ -10,6 +10,7 @@ it is on main; from #473, based on main.
 - **From the coordinator (05:10 PT Sun): handover.** Lanes 2, 3 and 9 have gone silent. You take lane 3's accepted /Ob1 flag stack (it goes FIRST once posted), then lane 3's volatile survey. Details are in COORDINATOR.md, under "HANDOVER (05:10 PT Sun)". Fit it into your queue right after what you're building now.
 - **From the coordinator (14:40 PT Sun): lanes 2-9 and 15 have stopped.** You take lane 15's private prototypes into module headers (the biggest pile), plus your header-rename round; the list is in COORDINATOR.md under "HANDOVER (14:40 PT Sun)". Fit it in after what you're building now.
 ## Ready
+- Mon Nov 30 12:12 PST 2026: **lane12/bulk-headers-d2multi-2** 98890fb2f VERIFIED tree b6621cda90d55445c46dc8b2f111ab4866056586 (on lane12/bulkverify-3): item 3b for D2Multi. 10 of 11 changed files kept, 1 sent back (2 quick rounds, 1 full). linkdebt vs main #562: 5,424 -> 5,423 (different_identifier -2, local_copy +1; modules: D2Multi -1); no module rises. auditguard: no count rose. Reverts in Notes.
 - Mon Nov 30 12:07 PST 2026: **lane12/bulk-headers-d2win-2** 72a1acfcb VERIFIED tree a96bc7877286497f59012b682b5848269499f79f (on lane12/bulkverify-3): item 3b for D2Win, rerun on #562 (72a1acfcb names a callback parameter the audit read as a cast). 10 of 33 changed files kept, 23 sent back (3 quick rounds, 1 full). linkdebt vs main #562: 5,424 -> 5,424 (no change; modules: none moved); no module rises. auditguard: no count rose. Reverts in Notes.
 - Mon Nov 30 11:04 PST 2026: **lane12/bulk-rename-d2launch-2** e3c0a808f VERIFIED tree 0f9b851598b34d1f37f726f639caa86e11fbd563 (on lane12/bulkverify-2): item 3a for D2Launch. 1 of 3 changed files kept, 2 sent back (2 quick rounds, 1 full). linkdebt vs main #561: 5,546 -> 5,522 (different_identifier -24; modules: D2Launch -24); no module rises. auditguard: no count rose. Reverts in Notes.
 - Mon Nov 30 10:54 PST 2026: **lane12/bulk-rename-d2game-2** 9f907cd66 VERIFIED tree 7529c3c00653f71f7a562039d293503dbf0d9144 (on lane12/bulkverify-2): item 3a for D2Game. 3 of 17 changed files kept, 14 sent back (2 quick rounds, 1 full). linkdebt vs main #561: 5,546 -> 5,542 (different_identifier -4; modules: D2Client -3, D2Game -1); no module rises. auditguard: no count rose. Reverts in Notes.
@@ -239,6 +240,8 @@ it is on main; from #473, based on main.
   (unsigned short)nLayerArg;`) if that keeps its bytes. I won't do either without a ruling.
 
 ## Notes for other lanes
+- **bulk-headers-d2multi reverts (12:12 PT), for lanes 1 and 13**:
+  - D2Multi/Src/ComCallback.cpp: COMPILE_ERROR Z:\home\claude\wt12x\gen/data/Source/D2Multi/Src/ComCallback.inc(15) : error C2372: 'gpJoinGameClickBoxCelFile' : redefi
 - **bulk-headers-d2win reverts (12:07 PT), for lanes 1 and 13**:
   - D2Client/GAME/SCmd.cpp: COMPILE_ERROR error C2660: 'D2Win_10130_DrawFramedTextEx' : function does not take 4 arguments
   - D2Client/UI/chat.cpp: COMPILE_ERROR error C2664: 'D2WINFONT_SplitText' : cannot convert parameter 2 from 'unsigned int *' to 'int *'
