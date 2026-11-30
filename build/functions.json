@@ -3316,7 +3316,7 @@
   ["0x00473F50", 299, "verified", "?GFX_UpdateWeather@@YAXXZ"],
   ["0x00474080", 67, "verified", "?DLIGHTMAP_GetDistance@@YIHHH@Z"],
   ["0x004740D0", 73, "verified", "?DLIGHTMAP_ApproxDistance@@YGIHH@Z"],
-  ["0x00474120", 29, "verified", "?DLIGHTMAP_FindUnitFromRef@@YAPAUD2UnitStrc@@PAUD2UnitRefStrc@@@Z"],
+  ["0x00474120", 29, "verified", "?DLIGHTMAP_FindUnitFromRef@@YAPAUD2UnitStrc@@PAUD2R01LightStrc@@@Z"],
   ["0x00474140", 17, "verified", "?DLIGHTMAP_ToggleBlendLightColor@@YAXXZ"],
   ["0x00474160", 292, "verified"],
   ["0x00474290", 60, "verified", "?DLIGHTMAP_SetLightSize@@YIXPAUD2LightStrc@@H@Z"],

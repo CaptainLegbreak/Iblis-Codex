@@ -28,8 +28,6 @@
 
 #define LIGHT_CELL(v, r, c) { v = gadwLightOverrideRows[r][c]; if (!v) { v = gadwLightMapRows[r][c]; } }
 
-struct D2UnitRefStrc;
-
 struct D2LightCellStrc;
 
 
@@ -38,13 +36,6 @@ struct D2R01LightStrc;
 struct D2UnitStrc;
 
 struct D2DrlgCoordsStrc;
-
-struct D2UnitRefStrc
-{
-    int nType;
-    unsigned int nUnitId;
-    unsigned char bServerSide;
-};
 
 struct D2LightCellStrc
 {
@@ -227,17 +218,17 @@ static unsigned int __stdcall DLIGHTMAP_ApproxDistance(int nB, int nA)
 }
 
 // 0x00474120
-static inline D2UnitStrc* DLIGHTMAP_FindUnitFromRef(D2UnitRefStrc* pRef)
+static inline D2UnitStrc* DLIGHTMAP_FindUnitFromRef(D2R01LightStrc* pLight)
 {
-    if (pRef->nType == 6)
+    if (pLight->nUnitType == 6)
     {
         return 0;
     }
-    if (pRef->bServerSide)
+    if (pLight->bServerSide)
     {
-        return CUNIT_FindServerSideUnit(pRef->nUnitId, pRef->nType);
+        return CUNIT_FindServerSideUnit(pLight->nUnitId, pLight->nUnitType);
     }
-    return CUNIT_FindClientUnit(pRef->nUnitId, pRef->nType);
+    return CUNIT_FindClientUnit(pLight->nUnitId, pLight->nUnitType);
 }
 
 // 0x00474140
@@ -315,13 +306,6 @@ D2R01LightStrc* __fastcall DLIGHTMAP_MakeLightEntry(D2UnitStrc* pUnit, int nMode
         return pLight;
     }
     return 0;
-}
-
-int __fastcall sub_M119_Emit_00474120(D2UnitRefStrc* pRef, int nX, int nY)
-{
-    int n = (int)DLIGHTMAP_FindUnitFromRef(pRef);
-    n += DLIGHTMAP_IsCellBlocked(nX, nY);
-    return n;
 }
 
 // 0x00474290
@@ -947,13 +931,7 @@ static void DLIGHTMAP_BuildLightMask(D2R01LightStrc* pLight)
     const int nRadCells = pLight->nRadius >> 3;
     const int nCellX = pLight->nX >> 3;
     const int nCellY = pLight->nY >> 3;
-    if (pLight->nUnitType == 6)
-    {
-        return;
-    }
-
-    D2UnitStrc* pUnit = pLight->bServerSide ? CUNIT_FindServerSideUnit(pLight->nUnitId, pLight->nUnitType)
-                                            : CUNIT_FindClientUnit(pLight->nUnitId, pLight->nUnitType);
+    D2UnitStrc* pUnit = DLIGHTMAP_FindUnitFromRef(pLight);
     if (!pUnit)
     {
         return;
@@ -1077,10 +1055,9 @@ static void DLIGHTMAP_AddMaskedAreaLight(D2R01LightStrc* pLight)
 // 0x004755A0
 static void __stdcall DLIGHTMAP_UpdateLight(int nLevel, D2R01LightStrc* pLight)
 {
-    if (!pLight->bFixed && pLight->nUnitType != 6)
+    if (!pLight->bFixed)
     {
-        D2UnitStrc* pUnit = pLight->bServerSide ? CUNIT_FindServerSideUnit(pLight->nUnitId, pLight->nUnitType)
-                                                : CUNIT_FindClientUnit(pLight->nUnitId, pLight->nUnitType);
+        D2UnitStrc* pUnit = DLIGHTMAP_FindUnitFromRef(pLight);
         if (pUnit)
         {
             const int nPrecX = UNITS_GetPrecisionX(pUnit);
@@ -1246,13 +1223,7 @@ void __fastcall DLIGHTMAP_ActRoomCallback(D2ActiveRoomStrc* pRoom)
     {
         if (pLight->nMode == 2)
         {
-            D2UnitStrc* pUnit = 0;
-            if (pLight->nUnitType != 6)
-            {
-                unsigned int const tNUnitId = pLight->nUnitId;
-                pUnit = pLight->bServerSide ? CUNIT_FindServerSideUnit(tNUnitId, pLight->nUnitType)
-                                    : CUNIT_FindClientUnit(tNUnitId, pLight->nUnitType);
-            }
+            D2UnitStrc* pUnit = DLIGHTMAP_FindUnitFromRef(pLight);
             D2_ASSERT(pUnit, 1425);
 
             D2ActiveRoomStrc* pUnitRoom = UNITS_GetRoom(pUnit);
