@@ -23,7 +23,7 @@ struct D2Storm408ElemStrc
     char szText[0x400];
 };
 
-extern "C" const char gszNewsItemTypeName_0072FF8C[]; // 0x0072FF8C
+extern "C" const char gszTypeNewsTableItem_0072FF8C[]; // 0x0072FF8C
 
 struct D2StormArray408Strc
 {
@@ -48,7 +48,7 @@ struct D2StormArray408Strc
     ~D2StormArray408Strc()
     {
         if (m_data)
-            SMemFree(m_data, gszNewsItemTypeName_0072FF8C, -2, 0);
+            SMemFree(m_data, gszTypeNewsTableItem_0072FF8C, -2, 0);
     }
     static void operator delete(void* pMemory);
     void BNNEWS_SetCount(unsigned int nCount); // 0x0051D810
@@ -272,7 +272,7 @@ inline void* operator new(unsigned int, void* pPlace) throw()
 void D2StormArray408Strc::sub_0051D570_FreeData()
 {
     if (m_data)
-        SMemFree(m_data, gszNewsItemTypeName_0072FF8C, -2, 0);
+        SMemFree(m_data, gszTypeNewsTableItem_0072FF8C, -2, 0);
 }
 
 // 0x0051D5D0
@@ -280,16 +280,16 @@ void D2StormArray408Strc::ReallocData(unsigned int nAlloc)
 {
     D2Storm408ElemStrc* pOld = m_data;
     m_alloc = nAlloc;
-    m_data = (D2Storm408ElemStrc*)SMemReAlloc(pOld, nAlloc * sizeof(D2Storm408ElemStrc), gszNewsItemTypeName_0072FF8C, -2, 0x10);
+    m_data = (D2Storm408ElemStrc*)SMemReAlloc(pOld, nAlloc * sizeof(D2Storm408ElemStrc), gszTypeNewsTableItem_0072FF8C, -2, 0x10);
     if (!m_data)
     {
-        m_data = (D2Storm408ElemStrc*)SMemAlloc(nAlloc * sizeof(D2Storm408ElemStrc), gszNewsItemTypeName_0072FF8C, -2, 0);
+        m_data = (D2Storm408ElemStrc*)SMemAlloc(nAlloc * sizeof(D2Storm408ElemStrc), gszTypeNewsTableItem_0072FF8C, -2, 0);
         if (pOld)
         {
             unsigned int nCount = nAlloc < m_count ? nAlloc : m_count;
             for (unsigned int i = 0; i < nCount; i++)
                 new (&m_data[i]) D2Storm408ElemStrc(pOld[i]);
-            SMemFree(pOld, gszNewsItemTypeName_0072FF8C, -2, 0);
+            SMemFree(pOld, gszTypeNewsTableItem_0072FF8C, -2, 0);
         }
     }
 }
@@ -298,7 +298,7 @@ void D2StormArray408Strc::ReallocData(unsigned int nAlloc)
 void D2StormArray408Strc::sub_0051D670_FreeData()
 {
     if (m_data)
-        SMemFree(m_data, gszNewsItemTypeName_0072FF8C, -2, 0);
+        SMemFree(m_data, gszTypeNewsTableItem_0072FF8C, -2, 0);
 }
 
 // 0x0051D690
@@ -315,7 +315,7 @@ D2StormArray408Strc* D2StormArray408Strc::sub_0051D690_Init()
 void D2StormArray408Strc::sub_0051D6A0_Clear()
 {
     if (m_data)
-        SMemFree(m_data, gszNewsItemTypeName_0072FF8C, -2, 0);
+        SMemFree(m_data, gszTypeNewsTableItem_0072FF8C, -2, 0);
     m_alloc = 0;
     m_count = 0;
     m_data = 0;
@@ -350,7 +350,7 @@ D2StormArray408Strc* D2StormArray408Strc::sub_0051D720_Init()
 void D2StormArray408Strc::sub_0051D730_FreeData()
 {
     if (m_data)
-        SMemFree(m_data, gszNewsItemTypeName_0072FF8C, -2, 0);
+        SMemFree(m_data, gszTypeNewsTableItem_0072FF8C, -2, 0);
 }
 
 // 0x0051D750
@@ -359,7 +359,7 @@ int __cdecl BNNEWS_UnloadBNetNews()
     gpfnNewsMessage = 0;
     gpfnNewsRefresh = 0;
     if (gtNewsItems.m_data)
-        SMemFree(gtNewsItems.m_data, gszNewsItemTypeName_0072FF8C, -2, 0);
+        SMemFree(gtNewsItems.m_data, gszTypeNewsTableItem_0072FF8C, -2, 0);
     gtNewsItems.m_alloc = 0;
     gtNewsItems.m_count = 0;
     gtNewsItems.m_data = 0;
@@ -499,7 +499,7 @@ Cleanup:
     if (!bResult)
     {
         if (gtNewsItems.m_data)
-            SMemFree(gtNewsItems.m_data, gszNewsItemTypeName_0072FF8C, -2, 0);
+            SMemFree(gtNewsItems.m_data, gszTypeNewsTableItem_0072FF8C, -2, 0);
         gtNewsItems.m_alloc = 0;
         gtNewsItems.m_count = 0;
         gtNewsItems.m_data = 0;

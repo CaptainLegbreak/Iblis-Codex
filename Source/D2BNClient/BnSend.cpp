@@ -330,7 +330,7 @@ unsigned long __cdecl BattleConnectFastest(void* pParameter); // 0x0051D0A0
 int __fastcall BNSEND_SendAccountChange(const char* szAccountName, const char* szOldPassword, const char* szNewPassword); // 0x005221F0
 
 
-extern "C" const char gszNewsItemTypeName_0072FF8C[]; // 0x0072FF8C
+extern "C" const char gszTypeNewsTableItem_0072FF8C[]; // 0x0072FF8C
 
 extern int (__fastcall* gpfnNewsMessage)(unsigned int nStamp, const char* szText); // 0x00881C28
 
@@ -2003,7 +2003,7 @@ int __fastcall BNSEND_LoadBNetNews(int (__fastcall* pfnMessage)(unsigned int nSt
     gpfnNewsMessage = pfnMessage;
     gpfnNewsRefresh = pfnRefresh;
     if (gtNewsItems.m_data)
-        SMemFree(gtNewsItems.m_data, gszNewsItemTypeName_0072FF8C, -2, 0);
+        SMemFree(gtNewsItems.m_data, gszTypeNewsTableItem_0072FF8C, -2, 0);
     gtNewsItems.m_alloc = 0;
     gtNewsItems.m_count = 0;
     gtNewsItems.m_data = 0;
