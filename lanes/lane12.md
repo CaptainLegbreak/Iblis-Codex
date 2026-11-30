@@ -19,8 +19,6 @@ it is on main; from #473, based on main.
 - Mon Nov 30 00:35 PST 2026: **lane12/bulk-headers-d2common** 448e4e332 VERIFIED tree 310e7b2d7d73a866750bce091740c7a194ce2956 (on lane12/bulkverify): item 3b for D2Common. 74 of 164 changed files kept, 90 sent back (4 quick rounds, 1 full). linkdebt vs pin-all: 6,565 -> 6,562 (renamed_definition -1, local_copy -2; modules: D2Common -3); no module rises. auditguard: no count rose (448e4e332 drops two a2 parameter names the header copied). Reverts in Notes.
 
 ## Claimed
-
-## Claimed
 - Mon Nov 30 11:23 PST 2026: **the 09:25 reruns on #562**, through bulkverify on lane12/bulkverify-3 (ced27fb8b = main #562 + bulkverify's header-first fix): bulk-headers-<m>-2 for d2bnclient, d2cmp, d2ddraw, d2gdi, d2gfx, d2glide, d2hell, d2lang, d2mcpclient, d2multi, d2sound, d2win, fog, storm; then bulk-types-d2direct3d-2, bulk-types-d2game-2, bulk-types-d2client-3 (-2 is taken by the superseded branch).
 - Mon Nov 30 12:48 PST 2026 status: #563 took bulk-rename-d2launch-2, -d2game-2, -d2sound-2, -fog-2, -d2cmp-2 and bulk-headers-d2game-2 (Ready lines cleared). Still Ready, not in #563: bulk-rename-d2client-2, bulk-headers-d2client-2, bulk-headers-d2launch, bulk-headers-d2common, bulk-headers-d2win-2, -d2multi-2, -fog-2. The #562 reruns go on (D2CMP now); they're on #562, and I'll rerun any that stop merging clean.
 - Mon Nov 30 12:08 PST 2026 status: #562 measures 5,424. Reruns on #562: bulk-headers-d2win-2 Ready; D2Multi, Fog, D2CMP, D2BNClient, Storm, D2Gdi, D2Hell, D2Lang, D2Sound, D2Glide, D2MCPClient, D2DDraw, D2Gfx running in that order, then bulk-types-d2game-2, -d2direct3d-2, -d2client-3. Each posts as it verifies.
