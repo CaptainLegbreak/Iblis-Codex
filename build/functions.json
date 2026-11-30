@@ -7092,7 +7092,7 @@
   ["0x0051D860", 459, "verified"],
   ["0x0051DA30", 445, "verified"],
   ["0x0051DBF0", 126, "verified", "BNSEND_LoadBNetNews"],
-  ["0x0051DC70", 10, "verified", "?BNDOWNLOAD_GetTime@@YAJPAJ@Z"],
+  ["0x0051DC70", 10, "verified", "?time@@YAJPAJ@Z"],
   ["0x0051DC80", 70, "verified", "BNSEND_ComputeShaDigest"],
   ["0x0051DCD0", 58, "verified", "?BNSEND_EncodeChar@@YGXPADPAIH@Z"],
   ["0x0051DD10", 16, "verified", "?BNSEND_NibbleToHex@@YAII@Z"],

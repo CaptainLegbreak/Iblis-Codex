@@ -6901,7 +6901,7 @@ address,name,source,alias
 0x0051D860,BNNEWS_ParseNewsInfo,inferred,
 0x0051DA30,BNNEWS_LoadNews,inferred,
 0x0051DBF0,BNSEND_LoadBNetNews,inferred,
-0x0051DC70,BNSEND_GetTime,inferred,
+0x0051DC70,time,inferred,
 0x0051DC80,BNSEND_ComputeShaDigest,inferred,
 0x0051DCD0,BNSEND_EncodeChar,inferred,
 0x0051DD10,BNSEND_NibbleToHex,inferred,
