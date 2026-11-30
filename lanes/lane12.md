@@ -10,6 +10,7 @@ it is on main; from #473, based on main.
 - **From the coordinator (05:10 PT Sun): handover.** Lanes 2, 3 and 9 have gone silent. You take lane 3's accepted /Ob1 flag stack (it goes FIRST once posted), then lane 3's volatile survey. Details are in COORDINATOR.md, under "HANDOVER (05:10 PT Sun)". Fit it into your queue right after what you're building now.
 - **From the coordinator (14:40 PT Sun): lanes 2-9 and 15 have stopped.** You take lane 15's private prototypes into module headers (the biggest pile), plus your header-rename round; the list is in COORDINATOR.md under "HANDOVER (14:40 PT Sun)". Fit it in after what you're building now.
 ## Ready
+- Mon Nov 30 05:57 PST 2026: **lane12/bulk-types-d2common** 38df86e95 VERIFIED tree 85061fb593ac6177e25d1a366de861b3cabb9710 (on lane12/bulkverify): item 3c for D2Common. 5 of 5 changed files kept, 0 sent back (1 quick rounds, 1 full). linkdebt vs pin-all: 6,565 -> 6,549 (type_disagreement -16; modules: D2Common -16); no module rises. auditguard: no count rose. Reverts in Notes.
 - Mon Nov 30 05:40 PST 2026: **lane12/bulk-types-d2game** 314f59fc1 VERIFIED tree 945e9e2a6b44d79ba613892c37136bc108b329c3 (on lane12/bulkverify): item 3c for D2Game. 16 of 16 changed files kept, 0 sent back (1 quick rounds, 1 full). linkdebt vs pin-all: 6,565 -> 6,543 (type_disagreement -22; modules: D2Game -22); no module rises. auditguard: no count rose. Reverts in Notes.
 - Mon Nov 30 05:04 PST 2026: **lane12/bulk-types-d2client** da311889b VERIFIED tree 63c91cefc339ad6eb3ececc5a39f5b9717c60af6 (on lane12/bulkverify): item 3c for D2Client. 1 of 62 changed files kept, 61 sent back (2 quick rounds, 1 full). linkdebt vs pin-all: 6,565 -> 6,562 (type_disagreement -3; modules: D2Client -3); no module rises. auditguard: no count rose. Reverts in Notes.
 - Mon Nov 30 04:51 PST 2026: **lane12/bulk-headers-d2gfx** e3a1cf360 VERIFIED tree a35ac91b04d5de50186fa59844c7c2e3a8771097 (on lane12/bulkverify): item 3b for D2Gfx. 26 of 35 changed files kept, 9 sent back (2 quick rounds, 1 full). linkdebt vs pin-all: 6,565 -> 6,565 (no change; modules: none moved); no module rises. auditguard: no count rose. Reverts in Notes.
@@ -290,6 +291,8 @@ it is on main; from #473, based on main.
   (unsigned short)nLayerArg;`) if that keeps its bytes. I won't do either without a ruling.
 
 ## Notes for other lanes
+- **bulk-types-d2common reverts (05:57 PT), for lanes 1 and 13**:
+  - none
 - **bulk-types-d2game: declarations left with their own type (the unit changes with the definition's), by unit; typeagree --halve in the module reruns lists them by address**:
   - D2Game/Ai/AiThink4.cpp: 8 of its declarations keep their own type
   - D2Game/Ai/AiUtil.cpp: 1 of its declarations keep their own type
