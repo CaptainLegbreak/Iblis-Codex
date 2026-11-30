@@ -878,7 +878,7 @@ void __fastcall ImaAdpcmStereoDecompress(short* pOut, unsigned int* pOutSize, un
 }
 
 // 0x0041E420
-static int DoRangesOverlap(const char* pA, const char* pB, unsigned int nSize)
+static inline int DoRangesOverlap(const unsigned char* pA, const unsigned char* pB, unsigned int nSize)
 {
     if (pA + nSize > pB && pB + nSize > pA)
         return 1;
@@ -944,7 +944,6 @@ static void __stdcall FreeWorkBuffer(int bShared, void* pBuffer)
     gtWorkBufferLock_00779214.Leave();
 }
 
-#define OVERLAP(a, b, n) ((a) + (n) > (b) && (b) + (n) > (a))
 
 typedef void (__fastcall* PFNSCOMPCOMPRESS)(void* pOut, unsigned int* pcbOut, void* pIn, unsigned int cbIn, int* pnCmpType, int nCmpLevel);
 typedef void (__fastcall* PFNSCOMPDECOMPRESS)(void* pOut, unsigned int* pcbOut, void* pIn, unsigned int cbIn, int nExtra);
@@ -998,7 +997,7 @@ int __stdcall SCompCompress(unsigned char* pDest, unsigned int* pdwDestSize, uns
 
     int bShared = 0;
     unsigned char* pWork = 0;
-    if (nCount >= 2 || (OVERLAP(pDest, pSrc, dwSrcSize) && nCount))
+    if (nCount >= 2 || (DoRangesOverlap(pDest, pSrc, dwSrcSize) && nCount))
         pWork = (unsigned char*)s_AllocDecompressBuffer(dwSrcSize, &bShared);
 
     unsigned char* pIn = pSrc;
@@ -1009,8 +1008,8 @@ int __stdcall SCompCompress(unsigned char* pDest, unsigned int* pdwDestSize, uns
         {
             --nCount;
             unsigned char* pOut = (nCount & 1) ? pWork : pDest + 1;
-            if (OVERLAP(pOut, pIn, cbIn))
-                pOut = OVERLAP(pOut, pWork, cbIn) ? pDest + 1 : pWork;
+            if (DoRangesOverlap(pOut, pIn, cbIn))
+                pOut = DoRangesOverlap(pOut, pWork, cbIn) ? pDest + 1 : pWork;
             unsigned int cbOut = cbIn - 1;
             gtCompTable_006CFE9C[i].pfnCompress(pOut, &cbOut, pIn, cbIn, &nCmpType, nCmpLevel);
             if (cbOut + 1 < cbIn)
@@ -1081,7 +1080,7 @@ int __stdcall SCompDecompress(void* pDest, unsigned int* pdwDestSize, unsigned c
 
     int bShared = 0;
     unsigned char* pWork = 0;
-    if (nCount >= 2 || (OVERLAP((unsigned char*)pDest, pSrc, dwSrcSize) && nCount))
+    if (nCount >= 2 || (DoRangesOverlap((unsigned char*)pDest, pSrc, dwSrcSize) && nCount))
         pWork = (unsigned char*)s_AllocDecompressBuffer(dwDestSize, &bShared);
 
     unsigned char* pIn = pSrc;
@@ -1092,8 +1091,8 @@ int __stdcall SCompDecompress(void* pDest, unsigned int* pdwDestSize, unsigned c
         {
             --nCount;
             unsigned char* pOut = (nCount & 1) ? pWork : (unsigned char*)pDest;
-            if (OVERLAP(pOut, pIn, cbIn))
-                pOut = OVERLAP(pOut, pWork, cbIn) ? (unsigned char*)pDest : pWork;
+            if (DoRangesOverlap(pOut, pIn, cbIn))
+                pOut = DoRangesOverlap(pOut, pWork, cbIn) ? (unsigned char*)pDest : pWork;
             unsigned int cbOut = dwDestSize;
             gtDecompTable_006CFEC4[i].pfnDecompress(pOut, &cbOut, pIn, cbIn, nExtra);
             cbIn = cbOut;
@@ -1117,13 +1116,6 @@ extern "C" int __cdecl SCompDestroy()
         gpWorkBuffer_0077920C = 0;
     }
     return 1;
-}
-
-int __stdcall sub_M107_Emit_0041E420(const char* pA, const char* pB, unsigned int nSize, int nCount)
-{
-    if (nCount >= 2 || DoRangesOverlap(pA, pB, nSize))
-        return nCount + 1;
-    return nCount;
 }
 
 // 0x0041E930
