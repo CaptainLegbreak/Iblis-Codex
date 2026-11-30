@@ -10,6 +10,7 @@ it is on main; from #473, based on main.
 - **From the coordinator (05:10 PT Sun): handover.** Lanes 2, 3 and 9 have gone silent. You take lane 3's accepted /Ob1 flag stack (it goes FIRST once posted), then lane 3's volatile survey. Details are in COORDINATOR.md, under "HANDOVER (05:10 PT Sun)". Fit it into your queue right after what you're building now.
 - **From the coordinator (14:40 PT Sun): lanes 2-9 and 15 have stopped.** You take lane 15's private prototypes into module headers (the biggest pile), plus your header-rename round; the list is in COORDINATOR.md under "HANDOVER (14:40 PT Sun)". Fit it in after what you're building now.
 ## Ready
+- Mon Nov 30 07:33 PST 2026: **lane12/bulk-types-d2client-2** 513e6fb3f VERIFIED tree 01e08cb20c263e395de1ebf042742a46146468e2 (on lane12/bulkverify): item 3c for D2Client, **replaces lane12/bulk-types-d2client** (drop that one: it kept 1 unit). 8 of 8 changed files kept, 0 sent back (1 quick rounds, 1 full). linkdebt vs pin-all: 6,565 -> 6,545 (type_disagreement -20; modules: D2Client -20); no module rises. auditguard: no count rose. Reverts in Notes.
 - Mon Nov 30 06:50 PST 2026: **lane12/bulk-types-d2bnclient** 9dea756ad VERIFIED tree 772bb46cdc558db5934c4dcabf41b7df08ff7f4b (on lane12/bulkverify): item 3c for D2BNClient. 2 of 2 changed files kept, 0 sent back (1 quick rounds, 1 full). linkdebt vs pin-all: 6,565 -> 6,561 (type_disagreement -4; modules: D2BNClient -4); no module rises. auditguard: no count rose. Reverts in Notes.
 - Mon Nov 30 06:39 PST 2026: **lane12/bulk-types-d2cmp** 5a9a20088 VERIFIED tree 1dc10ec82138a1bf8b9807a9c6b374c379c0761e (on lane12/bulkverify): item 3c for D2CMP. 2 of 2 changed files kept, 0 sent back (1 quick rounds, 1 full). linkdebt vs pin-all: 6,565 -> 6,561 (type_disagreement -4; modules: D2CMP -4); no module rises. auditguard: no count rose. Reverts in Notes.
 - Mon Nov 30 06:28 PST 2026: **lane12/bulk-types-d2direct3d** 2c7a6ccdc VERIFIED tree 48bde3c6d37815f7b392fd58e82e742a0b00e3a2 (on lane12/bulkverify): item 3c for D2Direct3D. 2 of 2 changed files kept, 0 sent back (1 quick rounds, 1 full). linkdebt vs pin-all: 6,565 -> 6,538 (type_disagreement -27; modules: D2Direct3D -27); no module rises. auditguard: no count rose. Reverts in Notes.
@@ -296,6 +297,48 @@ it is on main; from #473, based on main.
   (unsigned short)nLayerArg;`) if that keeps its bytes. I won't do either without a ruling.
 
 ## Notes for other lanes
+- **bulk-types-d2client-2 reverts (07:33 PT), for lanes 1 and 13**:
+  - D2Client/CORE/ARCHIVE.CPP: 0x00601340 CelFileNormalize keeps its own type (the unit changes with the definition's)
+  - D2Client/CORE/WINMAIN.CPP: 0x004FAC80 D2Win_GetArchive keeps its own type (the unit changes with the definition's)
+  - D2Client/CORE/WINMAIN.CPP: 0x00619300 DATATBLS_LoadAllTxts keeps its own type (the unit changes with the definition's)
+  - D2Client/ENGINE/Cursor.cpp: 0x006018C0 CelGetWidth keeps its own type (the unit changes with the definition's)
+  - D2Client/ENGINE/Gfx.cpp: 0x00474160 DLIGHTMAP_MakeLightEntry keeps its own type (the unit changes with the definition's)
+  - D2Client/ENGINE/Gfx.cpp: 0x00474290 DLIGHTMAP_SetLightSize keeps its own type (the unit changes with the definition's)
+  - D2Client/ENGINE/Gfx.cpp: 0x004743D0 DLIGHTMAP_ReleaseLight keeps its own type (the unit changes with the definition's)
+  - D2Client/ENGINE/Gfx.cpp: 0x00477680 DLIGHTMAP_GetLocalBloodPalette keeps its own type (the unit changes with the definition's)
+  - D2Client/ENGINE/Gfx.cpp: 0x004DB050 GFXUTIL_GetCofLayerOverrideTransLvl keeps its own type (the unit changes with the definition's)
+  - D2Client/ENGINE/Gfx.cpp: 0x004DB140 GFXUTIL_GetCofLayerNewTransLvl keeps its own type (the unit changes with the definition's)
+  - D2Client/ENGINE/Gfx.cpp: 0x004DB570 GFXUTIL_GetBodyLocItemShift keeps its own type (the unit changes with the definition's)
+  - D2Client/ENGINE/Gfx.cpp: 0x004DB2E0 GFXUTIL_GetLayerInfo keeps its own type (the unit changes with the definition's)
+  - D2Client/ENGINE/Gfx.cpp: 0x004DBCF0 GFXUTIL_InitMonsterCelContext keeps its own type (the unit changes with the definition's)
+  - D2Client/ENGINE/GfxUtil.cpp: 0x006280A0 ITEMS_CheckItemFlag keeps its own type (the unit changes with the definition's)
+  - D2Client/GAME/Game.cpp: 0x004776C0 VIEW_SetGamma keeps its own type (the unit changes with the definition's)
+  - D2Client/GAME/Game.cpp: 0x0044C990 GAME_DrawGameView keeps its own type (the unit changes with the definition's)
+  - D2Client/GAME/Game.cpp: 0x0044B7A0 WINMAIN_GetClientInfo keeps its own type (the unit changes with the definition's)
+  - D2Client/GAME/Game.cpp: 0x00600790 D2CMPLoadProjectRecord keeps its own type (the unit changes with the definition's)
+  - D2Client/GAME/Game.cpp: 0x0044E400 GAME_LoadingTimerCallback keeps its own type (the unit changes with the definition's)
+  - D2Client/GAME/Game.cpp: 0x00477CA0 INV_SendPacket67 keeps its own type (the unit changes with the definition's)
+  - D2Client/GAME/Game.cpp: 0x0061C0B0 ENVIRONMENT_GetLightColorFromAct keeps its own type (the unit changes with the definition's)
+  - D2Client/GAME/Game.cpp: 0x005173D3 FAULT_ExchangeRecordHandler keeps its own type (the unit changes with the definition's)
+  - D2Client/GAME/Record.cpp: 0x005173D3 FAULT_ExchangeRecordHandler keeps its own type (the unit changes with the definition's)
+  - D2Client/GAME/SCmd.cpp: 0x005022F0 D2Win_10130_DrawFramedTextEx keeps its own type (the unit changes with the definition's)
+  - D2Client/GAME/SCmd.cpp: 0x004A40D0 QUESTLOG_SetQuestRecord keeps its own type (the unit changes with the definition's)
+  - D2Client/GAME/SCmd.cpp: 0x004A1600 TEXT_HandleNpcTextPacket keeps its own type (the unit changes with the definition's)
+  - D2Client/GAME/SCmd.cpp: 0x004D9D70 PLRSKILLS_SetStateStat keeps its own type (the unit changes with the definition's)
+  - D2Client/GAME/SCmd.cpp: 0x004B2620 NPCMENU_CopyQuestBuffer keeps its own type (the unit changes with the definition's)
+  - D2Client/GAME/SCmd.cpp: 0x004B90D0 MONSTER_SetValue keeps its own type (the unit changes with the definition's)
+  - D2Client/GAME/SCmd.cpp: 0x004B8CF0 MONSTER_HandleTradePacket keeps its own type (the unit changes with the definition's)
+  - D2Client/GAME/SCmd.cpp: 0x0061A070 DUNGEON_SetClientIsInSight keeps its own type (the unit changes with the definition's)
+  - D2Client/GAME/SCmd.cpp: 0x0061A0C0 DUNGEON_UnsetClientIsInSight keeps its own type (the unit changes with the definition's)
+  - D2Client/GAME/SCmd.cpp: 0x004802E0 WARDENCLIENT_ProcessWardenRequest keeps its own type (the unit changes with the definition's)
+  - D2Client/GAME/SCmd.cpp: 0x00466360 CUNIT_AddClientMonster keeps its own type (the unit changes with the definition's)
+  - D2Client/GAME/Select.cpp: 0x0065A950 UNITFINDS_InitializeUnitFindData keeps its own type (the unit changes with the definition's)
+  - D2Client/GAME/Select.cpp: 0x00619790 DUNGEON_GetAdjacentRoomsListFromRoom keeps its own type (the unit changes with the definition's)
+  - D2Client/GAME/Wall2.cpp: 0x00619C40 DUNGEON_GetRoomClientRect keeps its own type (the unit changes with the definition's)
+  - D2Client/GAME/Wall2.cpp: 0x006196A0 DUNGEON_GetWallTilesFromRoom keeps its own type (the unit changes with the definition's)
+  - D2Client/GAME/Wall2.cpp: 0x006196E0 DUNGEON_GetRoofTilesFromRoom keeps its own type (the unit changes with the definition's)
+  - D2Client/GAME/Wall2.cpp: 0x0061C0E0 ENVIRONMENT_GetIntensityFromAct keeps its own type (the unit changes with the definition's)
+  - ... 160 more in the branch's report
 - **bulk-types-d2bnclient reverts (06:50 PT), for lanes 1 and 13**:
   - D2BNClient/BnDownload.cpp: 0x0051B060 BNSEND_SendDisplayAd keeps its own type (the unit changes with the definition's)
   - D2BNClient/BnDownload.cpp: 0x00413490 SStrChr keeps its own type (the unit changes with the definition's)
