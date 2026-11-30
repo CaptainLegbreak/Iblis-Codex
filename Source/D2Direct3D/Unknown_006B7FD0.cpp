@@ -86,7 +86,12 @@ static int __stdcall D3D_DrawTransparentWallTile(D2TileLibraryEntryStrc* pTile, 
 
 extern unsigned char gabMultiplyTable[][256]; // 0x00971740
 
-// The code of 0x006B8950 is equal while 23 to 48 names modulo 64 lie ahead of this definition (37 now):
+// Declared here, not where they are used, to keep 0x006B8950 inside its range (see below).
+static inline unsigned int PackGridColor(const D2GridPointStrc& point,unsigned char nAlpha);
+int __fastcall D3D_TileDrawPerspective(void*, int, int, int, unsigned char, int); // 0x006B83A0
+int __fastcall sub_006B8220_DrawFlat(void*, int, int, int, unsigned char, int); // 0x006B8220
+int __stdcall D2CMPTileValidate(void*, int, int); // 0x005FDEA0
+// The code of 0x006B8950 is equal while 23 to 48 names modulo 64 lie ahead of this definition (26 now):
 // moving a declaration across it moves that count.
 // 0x006B7FD0
 static void __stdcall D3D_GetPanelRect(int nSide, D2RectStrc* pRect, int* pOffset, int bFlag)
@@ -134,7 +139,6 @@ static void __stdcall D3D_GetPanelRect(int nSide, D2RectStrc* pRect, int* pOffse
     }
 }
 
-static inline unsigned int PackGridColor(const D2GridPointStrc& point,unsigned char nAlpha);
 
 // The 5 x 3 vertex grid the perspective floor quads are drawn with, then the 4
 // corners of a flat quad.
@@ -296,10 +300,7 @@ Draw:
     return nResult;
 }
 
-int __fastcall D3D_TileDrawPerspective(void*, int, int, int, unsigned char, int); // 0x006B83A0
-int __fastcall sub_006B8220_DrawFlat(void*, int, int, int, unsigned char, int); // 0x006B8220
 
-int __stdcall D2CMPTileValidate(void*, int, int); // 0x005FDEA0
 
 // 0x006B86F0
 int __fastcall D3D_ShadowTileDraw(void* sprite, int x, int y, int mode, int extra)
