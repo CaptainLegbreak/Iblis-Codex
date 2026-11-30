@@ -3074,7 +3074,7 @@ unsigned int __stdcall UNITS_GetHealingCost(D2UnitStrc* pUnit)
 }
 
 // 0x00622E70
-unsigned int __stdcall UNITS_GetInventoryGoldLimit(D2UnitStrc* pUnit)
+int __stdcall UNITS_GetInventoryGoldLimit(D2UnitStrc* pUnit)
 {
     return 10000 * STATLIST_UnitGetStatValue(pUnit, STAT_LEVEL, 0);
 }
@@ -3400,7 +3400,7 @@ int __stdcall UNITS_GetWeaponGUID(D2UnitStrc* ptUnit)
 }
 
 // 0x00623460
-int __stdcall UNITS_GetStashGoldLimit(int nUnused)
+int __stdcall UNITS_GetStashGoldLimit(D2UnitStrc* pUnit)
 {
     return 2500000;
 }
