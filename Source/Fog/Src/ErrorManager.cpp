@@ -1256,7 +1256,7 @@ void __fastcall ERRORMANAGER_UnregisterThread(unsigned int nId)
 }
 
 // 0x00407FC0
-static void __stdcall ERRORMANAGER_LogPrefixedText(const char* szPrefix, const char* szText, int bFlag)
+static inline void __stdcall ERRORMANAGER_LogPrefixedText(const char* szPrefix, const char* szText, int bFlag)
 {
     if (bFlag)
     {
@@ -1624,11 +1624,6 @@ void __fastcall ERRORMANAGER_DeleteOldDatedLogs(const char* szPrefix)
         DeleteFileA(szFile);
         nJulianDay--;
     }
-}
-
-void __stdcall sub_K01_Emit_00407FC0(const char* szPrefix, const char* szText, int bFlag)
-{
-    ERRORMANAGER_LogPrefixedText(szPrefix, szText, bFlag);
 }
 
 // 0x004013C0
@@ -3184,8 +3179,7 @@ void __fastcall ERRORMANAGER_ShowErrorBox(int nType, const char* szFile, int nLi
     if (szFile)
     {
         SStrPrintf(szMessage, 0x1000, "--------  FILE: %s    LINE: %d  --------\n\n", ERRORMANAGER_StripSourcePath(szFile), nLine);
-// build: symbol ?gszStringFormat@* 0x006FFC58
-        LOGMANAGER_LogWritePrefixedNoNewline("", gszStringFormat, szMessage);
+        ERRORMANAGER_LogPrefixedText("", szMessage, 1);
     }
     FOG_ASSERT(szFormat, 0x8DE);
     _vsnprintf(szMessage, 0x1000, szFormat, args);
@@ -3202,8 +3196,7 @@ void __fastcall ERRORMANAGER_ShowErrorBox(int nType, const char* szFile, int nLi
     SStrPrintf(szCaption, 0x100, "%s Error", "Diablo II");
     strcpy(szBoxText, szText);
     strcat(szText, "\n");
-// build: symbol ?LOGMANAGER_LogWritePrefixed@* 0x00410740
-    LOGMANAGER_LogWritePrefixed("", gszStringFormat, szText);
+    ERRORMANAGER_LogPrefixedText("", szText, 0);
     LOGMANAGER_CloseLogFiles();
     MessageBoxA(0, szBoxText, szCaption, 0x30);
 }
@@ -3396,18 +3389,13 @@ static inline int ERRORMANAGER_GetPoolIndex(int nSize)
 }
 
 // 0x00409200
-static int ERRORMANAGER_GetPoolBlockSize(int nIndex)
+static inline int ERRORMANAGER_GetPoolBlockSize(int nIndex)
 {
     if (!nIndex)
     {
         return 0x10;
     }
     return 1 << (nIndex + 4);
-}
-
-int __fastcall sub_M126_Emit_00409200(int a, int nIndex, int nUnused)
-{
-    return ERRORMANAGER_GetPoolBlockSize(nIndex) + a;
 }
 
 // 0x004099C0
@@ -4017,15 +4005,7 @@ int __cdecl FOG_CreateNewPoolSystem(D2PoolSystemStrc** ppPoolSystem, const char*
     for (int i = 0; i < nPools; ++i)
     {
         InitializeCriticalSection(&pSystem->aPools[i].tLock);
-        int nBlockSize;
-        if (i == 0)
-        {
-            nBlockSize = 0x10;
-        }
-        else
-        {
-            nBlockSize = 1 << (i + 4);
-        }
+        const int nBlockSize = ERRORMANAGER_GetPoolBlockSize(i);
         pSystem->aPools[i].nBlockSize = nBlockSize;
         if (nBlockSize > 1000000 || (nBlockSize << 8) >= 0x40000)
         {
