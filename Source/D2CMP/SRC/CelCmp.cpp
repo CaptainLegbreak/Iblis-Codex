@@ -28,6 +28,7 @@
 #include "D2ClientDecls.h"
 
 #include "D2GameApi.h"
+#include "D2CMPDecls.h"
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
@@ -315,13 +316,6 @@ extern const CELFILECELLOPFN gpfnCelFileCellOp[]; // 0x006E3698
 
 void __fastcall D2CMPTileCacheReleaseTile(D2LRUNodeStrc* pNode); // 0x005FDE50
 
-void __cdecl D2CMPDestroyTileHeaders(); // 0x006006B0
-
-void __fastcall D2CMPSpriteCacheFreeAll(D2SpriteCacheStrc* pCache); // 0x005FFBE0
-
-void __cdecl CodecReleaseLock(); // 0x0060CD50
-
-
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
 
@@ -331,13 +325,9 @@ extern const char* gszCmpCompressedExtension; // 0x00741F00
 extern const char* gszCmpDefaultExtension; // 0x00741F04
 
 
-D2SpriteCacheNodeStrc* __fastcall D2CMPSpriteCacheEvict(D2SpriteCacheStrc* pCache, D2SpriteCacheNodeStrc* pNode, int bLocked); // 0x005FF4A0
-
 extern D2TileRecordStrc* gpTileRecords; // 0x008ADBB4
 
 extern int gnCmpGfxMode; // 0x00741F08
-
-extern unsigned char gaItemShiftMaps[][105][256]; // 0x008ADBB8
 
 extern const int gaDirectionIndex32[][32]; // 0x006E3A20
 
@@ -931,8 +921,6 @@ typedef void (__fastcall* CelFileBuildFn)(CELLIST* pList, D2CelFileStrc* pCelFil
 
 extern const CelFileBuildFn gapfnCelFileBuilders[]; // 0x006E3680
 
-void __fastcall RawBuildCelFile(CELLIST* pList, D2CelFileStrc* pCelFile); // 0x0060D190
-
 // build: symbol ??__EgCelListTable@@YAXXZ 0x006CAFC0
 // build: symbol ??__FgCelListTable@@YAXXZ 0x006CB4C0
 D2CelListSyncTable gCelListTable; // 0x008E8CC0
@@ -1218,8 +1206,6 @@ typedef void (__fastcall* D2TileFreeCallbackFn)(D2CmpTileStrc* pTile);
 
 
 D2TileFreeCallbackFn gpfnTileFreeCallback; // 0x0088CB1C
-
-void __stdcall TileNormalizeSubTiles(D2TileLibraryEntryStrc* pEntry); // 0x0060A4C0
 
 struct Config;
 
@@ -2987,10 +2973,7 @@ inline CELLIST* TSHashTable<CELLIST, HASHKEY_NONE>::InternalFind(unsigned int ha
 
 struct D2CmpColorStrc;
 void __fastcall CelFileConvertRle24To8(D2CelFileStrc* pSrcFile, D2CelFileStrc* pDstFile, unsigned char (__stdcall * pfnMapColor)(unsigned char nRed, unsigned char nGreen, unsigned char nBlue), D2CmpColorStrc tTransparent); // 0x00606B50
-void __fastcall CelDrawRle(D2CelStrc* pCel, unsigned char* pDest, int nX, int nLeft, int nRight, int nPitch, int nSkipRows, int nRows, const unsigned char* pMapA, const unsigned char* pBlend, const unsigned char* pMapB); // 0x00608540
 struct D2CmpCellListStrc;
-void __fastcall CelCompressEncodeRleCels(D2CmpCellListStrc* pList, D2CelFileStrc* pDstFile); // 0x00608EE0
-
 extern const CelFileBuildFn gapfnCelFileBuilders[2] = { (CelFileBuildFn)&CelCompressEncodeRleCels, 0 }; // 0x006E3680
 
 extern const CELDRAWFN gpfnCelDraw[2] = { (CELDRAWFN)&CelDrawRle, 0 }; // 0x006E3688

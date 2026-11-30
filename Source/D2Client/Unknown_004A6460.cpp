@@ -351,8 +351,6 @@ enum { REPEAT_MASK = 0x40000000, UI_VARIABLE = 11 };
 
 extern "C" int gnFlag_007C02EC; // 0x007C02EC
 
-D2CelStrc* __stdcall CelGetHandle(D2GfxDataStrc* pContext); // 0x00601840
-
 void* gpLevelCel; // 0x007C02DC
 
 void* gpLevelSocketCel; // 0x007C02E0

@@ -71,7 +71,7 @@ int __stdcall SRegLoadValue(const char* szKeyName, const char* szValueName, unsi
 int __stdcall WINDOW_GetState(); // 0x004F6070
 int __stdcall EDITBOX_HandleMultiLineMouseDown(SMSGHANDLER_PARAMS* pMsg); // 0x004FE710
 int __stdcall D2COMP_IsItemTypeDescendant(int nItemType, int nCheckType); // 0x00504A20
-int __stdcall D2CMPSpriteValidate(D2GfxDataStrc* pContext, int nArg2, int nArg3); // 0x006001F0
+int __stdcall D2CMPSpriteValidate(D2GfxDataStrc* context, int async, int flags); // 0x006001F0
 int __stdcall CelGetWidth(D2CelStrc* pCel); // 0x006018C0
 int __stdcall CelGetOffsetX(D2CelStrc* pCel); // 0x00601920
 int __stdcall CelGetOffsetY(D2CelStrc* pCel); // 0x00601950

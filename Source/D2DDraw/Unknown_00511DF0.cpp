@@ -7,14 +7,13 @@
 #include "FogApi.h"
 #include "D2CMPApi.h"
 #include "D2GlideApi.h"
+#include "D2CMPDecls.h"
 
 struct D2CelStrc;
 
 extern int gnDDrawClipLeft; // 0x0088129C
 
 
-
-int __stdcall D2CMPSpriteValidate(D2GfxDataStrc* pContext, int nArg2, int nArg3); // 0x006001F0
 
 extern D2PaletteTableStrc* gpGfxPaletteView; // 0x007C9150
 extern int gnDDrawClipRight; // 0x008812A0
@@ -156,7 +155,6 @@ void __fastcall DDRAW_DebugFillBackBuffer(int nX, int nY)
 
 struct D2CelStrc;
 
-int __stdcall D2CMPSpriteValidate(D2GfxDataStrc* context, int async, int flags); // 0x006001F0
 int gnDDrawClipLeft;                                                                                // 0x0088129C
 
 // 0x005120A0
@@ -189,7 +187,6 @@ int __fastcall DDRAW_CelDrawColor(void* pData, int nX, int nY, unsigned int dwGa
 }
 
 struct D2CelStrc;
-int __stdcall D2CMPSpriteValidate(D2GfxDataStrc*, int, int); // 0x006001F0
 extern int gnRenderHeight; // 0x007C913C
 extern unsigned char* gpSurfaceBits; // 0x007C9154
 
@@ -203,7 +200,6 @@ void __fastcall DDRAW_CelDrawEx(D2GfxDataStrc* context, int x, int y, int top, i
 }
 
 struct D2CelStrc;
-int __stdcall D2CMPSpriteValidate(D2GfxDataStrc* context, int async, int flags); // 0x006001F0
 extern int* gpShadowTable_007C9150; // 0x007C9150
 
 // 0x005122E0

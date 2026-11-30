@@ -17,6 +17,7 @@
 #include "FogApi2.h"
 #include "D2CMPApi.h"
 #include "D2ClientApi.h"
+#include "D2CMPDecls.h"
 
 
 struct D2PoolSystemStrc;
@@ -53,11 +54,6 @@ extern "C" const char gszEmptyAssertText; // 0x006CC837
 
 
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
-
-int __stdcall TileLibraryGetTiles(D2TileLibraryHeaderStrc** ppTiles, int nTileType, int nStyle, int nSequence, D2TileLibraryEntryStrc** ppTileEntries, int nMaxEntries); // 0x00604AE0
-
-
-
 
 int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char* szFile, int nLine, int n0); // 0x0040B480
 

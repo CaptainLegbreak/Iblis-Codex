@@ -4,6 +4,7 @@
 #include "D2DrlgMaps.h"
 #include "D2GlideTypes.h"
 #include "FogApi.h"
+#include "D2CMPDecls.h"
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
@@ -20,10 +21,6 @@ struct D2RgbKeyStrc;
 struct D2CmpRGBStrc;
 
 struct D2CmpPaletteStrc;
-
-
-int __fastcall CmpScanRun(unsigned char nValue, const unsigned char* pData, const unsigned char* pEnd, int nMax, int* pbRunReachedEnd, int* pbRestReachedEnd); // 0x0060D310
-
 
 
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09

@@ -2,9 +2,8 @@
 #include "D2CmpCelFile.h"
 #include "CELLIST.h"
 #include "FogApi.h"
+#include "D2CMPDecls.h"
 extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize);                          // 0x006829C0
-int __stdcall CelGameDirToFileDir(int nDirection, unsigned int nDirections);                   // 0x00600C90
-
 // 0x0060D190
 void __fastcall RawBuildCelFile(CELLIST* pList, D2CelFileStrc* pCelFile)
 {
