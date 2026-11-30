@@ -36,13 +36,14 @@
    "sourced": 1
   },
   "Source/D2Client/UI/automap.cpp": {
-   "bytes": 636,
-   "definitions": 9,
+   "bytes": 632,
+   "definitions": 8,
    "externs": [],
    "fn_types": {},
    "include": "gen/data/Source/D2Client/UI/automap.inc",
    "lang": "cpp",
-   "state": "included"
+   "state": "included",
+   "static_definitions": 1
   },
   "Source/Main/Unknown_004059D0.cpp": {
    "bytes": 48,
@@ -143896,10 +143897,14 @@
    "cname": null,
    "declared": true,
    "decorated": null,
+   "externs": [],
    "file": "Source/D2Client/UI/automap.cpp",
+   "fn_types": {},
    "form": "declared",
    "fwd": null,
-   "head": "extern int gnAutomapScale = ",
+   "head": "static int gnAutomapScale = ",
+   "include": "gen/data/Source/D2Client/UI/automap/gnAutomapScale.inc",
+   "linkage": "static",
    "model": {
     "k": "prim",
     "kind": "s",

@@ -20,18 +20,6 @@
 #include "D2CommonApi2.h"
 #include "D2Packets.h"
 
-struct D2AutomapCellStrc;
-
-
-extern int gbAutomapPartyNames; // 0x007113E8
-
-int gbAutomapLeftSaved; // 0x007A51E8
-
-int gaAutomapCellTable[0x800]; // 0x007A3150
-
-static int gnAutomapOffsetY; // 0x007A519C
-
-static int gnAutomapScale; // 0x00711254
 
 struct D2GfxLightStrc;
 
@@ -167,34 +155,6 @@ static void __stdcall OBJECT_OperateShrine(D2UnitTargetStrc* pTarget, D2UnitStrc
 
 
 
-
-
-// 0x00457810
-static inline void OBJECT_SubtractAutomapOffset(int* pX, int* pY)
-{
-    *pX -= gnAutomapOffsetX;
-    *pY -= gnAutomapOffsetY;
-}
-
-// 0x00457830
-static inline void OBJECT_ScaleAutomapPoint(int* pX, int* pY)
-{
-    *pX /= gnAutomapScale;
-    *pY /= gnAutomapScale;
-    *pX += 8;
-    *pY -= 8;
-    *pX -= gnAutomapOffsetX;
-    *pY -= gnAutomapOffsetY;
-}
-
-void __fastcall sub_M117_Emit_00457810(int* pX, int* pY, int nScale)
-{
-    gnAutomapScale = nScale;
-    OBJECT_SubtractAutomapOffset(pX, pY);
-    OBJECT_ScaleAutomapPoint(pX, pY);
-    gnAutomapOffsetX = *pX;
-    gnAutomapOffsetY = *pY;
-}
 
 
 // 0x004BC580

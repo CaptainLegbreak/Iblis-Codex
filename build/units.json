@@ -2254,6 +2254,16 @@
      "name": "?AUTOMAP_SaveAutomapPartyNames@@YIHH@Z"
     },
     {
+     "va": "0x00457810",
+     "length": 17,
+     "name": "?AUTOMAP_SubtractOffset@@YAXPAH0@Z"
+    },
+    {
+     "va": "0x00457830",
+     "length": 44,
+     "name": "?AUTOMAP_ScalePoint@@YAXPAH0@Z"
+    },
+    {
      "va": "0x00457860",
      "length": 65,
      "name": "?AUTOMAP_RotateCellLeft@@YAXPAPAUD2AutomapCellStrc@@@Z"
@@ -26109,16 +26119,6 @@
    "file": "Source/D2Client/UNIT/Object.cpp",
    "rank": 0,
    "functions": [
-    {
-     "va": "0x00457810",
-     "length": 17,
-     "name": "?OBJECT_SubtractAutomapOffset@@YAXPAH0@Z"
-    },
-    {
-     "va": "0x00457830",
-     "length": 44,
-     "name": "?OBJECT_ScaleAutomapPoint@@YAXPAH0@Z"
-    },
     {
      "va": "0x004BC580",
      "length": 88,

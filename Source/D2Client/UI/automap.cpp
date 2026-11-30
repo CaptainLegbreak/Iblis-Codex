@@ -1291,11 +1291,13 @@ extern "C" size_t __cdecl strlen(const char* szString);
 
 extern const D2AutomapPointStrc gaAutomapCross[13]; // 0x006D6638
 
-extern int gnAutomapScale; // 0x00711254
+#include "gen/data/Source/D2Client/UI/automap/gnAutomapScale.inc"
 
 int gnAutomapOffsetX;                                                                              // 0x007A5198
 
-int gnAutomapOffsetY;                                                                              // 0x007A519C
+static int gnAutomapOffsetY; // 0x007A519C
+
+int gaAutomapCellTable[0x800]; // 0x007A3150
 
 
 void __stdcall D2COMMON_11013_ConvertMode(D2UnitStrc* pUnit, int* pType, int* pClass, int* pMode, const char* szFile, int nLine); // 0x00645270
@@ -1781,6 +1783,24 @@ int __fastcall AUTOMAP_SaveAutomapPartyNames(int nValue)
     SRegSaveValue("Diablo II", "AutoMap Party Names", 0, nValue);
     gbAutomapPartyNames = nValue;
     return nValue;
+}
+
+// 0x00457810
+static inline void AUTOMAP_SubtractOffset(int* pX, int* pY)
+{
+    *pX -= gnAutomapOffsetX;
+    *pY -= gnAutomapOffsetY;
+}
+
+// 0x00457830
+static inline void AUTOMAP_ScalePoint(int* pX, int* pY)
+{
+    *pX /= gnAutomapScale;
+    *pY /= gnAutomapScale;
+    *pX += 8;
+    *pY -= 8;
+    *pX -= gnAutomapOffsetX;
+    *pY -= gnAutomapOffsetY;
 }
 
 static void AUTOMAP_RotateCellLeft(D2AutomapCellStrc** ppNode); // 0x00457860
@@ -2885,8 +2905,7 @@ void __fastcall AUTOMAP_DrawAutomapCells(D2AutomapCellStrc* pCell, D2AutomapDraw
 
     int nX = pCell->xPixel * 10 / gnAutomapScale;
     int nY = pCell->yPixel * 10 / gnAutomapScale;
-    nX -= gnAutomapOffsetX;
-    nY -= gnAutomapOffsetY;
+    AUTOMAP_SubtractOffset(&nX, &nY);
 
     if (nY >= pInfo->nTop)
     {
@@ -3663,10 +3682,9 @@ static void AUTOMAP_DrawAutomapUnit(D2UnitStrc* pUnit)
         return;
     }
 
-    const int nClientX = UNITS_GetClientCoordX(pUnit);
-    const int nClientY = UNITS_GetClientCoordY(pUnit);
-    const int nX = nClientX / gnAutomapScale - gnAutomapOffsetX + 8;
-    const int nY = nClientY / gnAutomapScale - gnAutomapOffsetY - 8;
+    int nX = UNITS_GetClientCoordX(pUnit);
+    int nY = UNITS_GetClientCoordY(pUnit);
+    AUTOMAP_ScalePoint(&nX, &nY);
     if (nX < gnAutomapClipLeft || nX > gnAutomapClipRight || nY < gnAutomapClipTop || nY > gnAutomapClipBottom)
     {
         return;
@@ -3774,8 +3792,7 @@ static void AUTOMAP_DrawAutomapPartyMember(D2StoredUnitRecordStrc* pEntry)
 
     ROSTER_GetPosition(pEntry, &nX, &nY);
     DUNGEON_GameSubtileToClientCoords(&nX, &nY);
-    nX = nX / gnAutomapScale - gnAutomapOffsetX + 8;
-    nY = nY / gnAutomapScale - gnAutomapOffsetY - 8;
+    AUTOMAP_ScalePoint(&nX, &nY);
     if (nX < gnAutomapClipLeft || nX > gnAutomapClipRight || nY < gnAutomapClipTop || nY > gnAutomapClipBottom)
     {
         return;
