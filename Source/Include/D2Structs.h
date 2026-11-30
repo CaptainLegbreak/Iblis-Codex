@@ -15,7 +15,7 @@ struct D2DynamicPathStrc;
 struct D2EventTimerStrc;
 struct D2GameStrc;
 struct D2UnitGfxDataStrc;
-struct D2GfxLightStrc;
+struct D2R01LightStrc;
 struct D2HoverTextStrc;
 struct D2InventoryStrc;
 struct D2ItemDataStrc;
@@ -176,7 +176,7 @@ struct D2UnitStrc
         };
         struct // client unit
         {
-            D2GfxLightStrc* pLight; // 0x64
+            D2R01LightStrc* pLight; // 0x64
             int dwStartLight; // 0x68
             int nPaletteIndex; // 0x6C
             unsigned char bUnitSfx; // 0x70

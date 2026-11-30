@@ -137,7 +137,7 @@ static void __stdcall GFX_GetPeriodLight(unsigned char* pOut2, int nValue, unsig
 
 struct D2ActiveRoomStrc;
 
-struct D2GfxLightStrc;
+struct D2R01LightStrc;
 
 
 static inline unsigned __int64 sub_U01_RollSeedInline(D2SeedStrc* pSeed)

@@ -122,6 +122,9 @@ struct D2AutomapRecordStrc
 
 
 extern D2SeedStrc* gpAutomapSeed; // 0x00744504
+// DATATBLS_LoadAutomapTxt (0x0061FCF0) seeds gpAutomapSeed with this; declared here, not only through
+// D2CommonInternal.h, because that function's code depends on the names ahead of it (docs/declaration-order.md).
+void __fastcall SEED_InitSeed(D2SeedStrc* pSeed); // 0x00650E30
 
 D2AutomapRecordStrc* gpAutomapRecords; // 0x0096CA28
 

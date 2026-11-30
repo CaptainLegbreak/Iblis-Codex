@@ -426,7 +426,7 @@ int __fastcall ROSTERPETS_HasPets(D2UnitStrc* pOwner)
     return 0;
 }
 
-struct D2GfxLightStrc;
+struct D2R01LightStrc;
 
 
 // 0x00478FA0

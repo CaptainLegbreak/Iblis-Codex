@@ -23,7 +23,7 @@ struct D2DrlgTileDataStrc;
 struct D2DrlgWarpStrc;
 struct D2DynamicPathStrc;
 struct D2GambleDataTbl;
-struct D2GfxLightStrc;
+struct D2R01LightStrc;
 struct D2HirelingInitStrc;
 struct D2HirelingTxt;
 struct D2HoverTextStrc;
@@ -150,7 +150,7 @@ int __stdcall UNITS_GetClientCoordY(D2UnitStrc* ptUnit); // 0x006206B0
 void __stdcall UNITS_SetAnimData(D2UnitStrc* ptUnit, int nUnitType, int nClassId, int nMode); // 0x00620F00
 int __stdcall UNITS_IsCurrentRoomInvalid(D2UnitStrc* ptUnit); // 0x00620F50
 int __stdcall UNITS_GetInventoryRecordId(D2UnitStrc* hUnit, unsigned char nInvPage, int bLoD); // 0x00621050
-D2GfxLightStrc* __stdcall UNITS_ResetLightMap(D2UnitStrc* ptUnit); // 0x00621150
+D2R01LightStrc* __stdcall UNITS_ResetLightMap(D2UnitStrc* ptUnit); // 0x00621150
 int __stdcall UNITS_GetAnimOrSeqMode(D2UnitStrc* pUnit); // 0x00621190
 void __stdcall UNITS_InitializeSequence(D2UnitStrc* pUnit); // 0x00621260
 void __stdcall D2COMMON_10375_UNITS_SetFrameNonRate(D2UnitStrc* pUnit, int nRate, int nFailRate); // 0x00621330
