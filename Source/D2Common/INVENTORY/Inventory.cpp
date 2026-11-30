@@ -2545,7 +2545,7 @@ void __stdcall INVENTORY_FreeTradeInventory(D2InventoryStrc* pInventory)
         for (D2InventoryNodeStrc* pNode = pInventory->pFirstNode; pNode; pNode = pNextNode)
         {
             pNextNode = pNode->pNext;
-            FOG_FreeServerMemory(pInventory->pMemPool, pNode, gszInventorySourceFile, 3259, 0);
+            FOG_FreePool(pInventory->pMemPool, pNode, gszInventorySourceFile, 3259, 0);
         }
 
         pInventory->pFirstNode = 0;
@@ -3191,7 +3191,7 @@ int __stdcall INVENTORY_FreeCorpse(D2InventoryStrc* pInventory, unsigned int nUn
         --pInventory->nCorpseCount;
     }
 
-    FOG_FreeServerMemory(pInventory->pMemPool, pCorpse, gszInventorySourceFile, 4148, 0);
+    FOG_FreePool(pInventory->pMemPool, pCorpse, gszInventorySourceFile, 4148, 0);
     return 1;
 }
 
@@ -3220,7 +3220,7 @@ void __stdcall INVENTORY_FreeAllCorpses(D2InventoryStrc* pInventory)
         for (D2CorpseStrc* pCorpse = pInventory->pFirstCorpse; pCorpse; pCorpse = pNextCorpse)
         {
             pNextCorpse = pCorpse->pNextCorpse;
-            FOG_FreeServerMemory(pInventory->pMemPool, pCorpse, gszInventorySourceFile, 4209, 0);
+            FOG_FreePool(pInventory->pMemPool, pCorpse, gszInventorySourceFile, 4209, 0);
         }
 
         pInventory->pFirstCorpse = 0;
