@@ -910,7 +910,7 @@ void __cdecl sub_00463D70_Empty()
 }
 
 // 0x00463D80
-void __fastcall CUNIT_FreeUnitModStats(void* pArg)
+void __fastcall CUNIT_FreeUnitModStats(D2UnitStrc* pArg)
 {
     STATLIST_FreeModStats(pArg);
 }
@@ -3089,8 +3089,8 @@ int __fastcall CUNIT_IsUnitSelectable(D2UnitStrc* pUnit, int nX, int nY, int bHi
     switch(UI_GetPanelSlideMode())
     {
     case 3: return 0;
-    case 1: if(nMouseX>=gnScreenWidth_0071146C/2) return 0; break;
-    case 2: if(nMouseX<gnScreenWidth_0071146C/2) return 0; break;
+    case 1: if(nMouseX>=gnScreenWidth/2) return 0; break;
+    case 2: if(nMouseX<gnScreenWidth/2) return 0; break;
     }
     D2UnitStrc* pPlayer=gpPlayerUnit;
     if(UNIT_HasFlag(pUnit,0x200000)) return 0;

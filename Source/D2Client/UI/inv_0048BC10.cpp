@@ -117,7 +117,7 @@ void __fastcall ITEM_SetUninterruptableState(D2UnitStrc* pItem); // 0x004C21F0
 
 int __fastcall ITEM_IsItemActionBlocked(D2UnitStrc* pItem); // 0x004C2240
 
-void __fastcall GFXUTIL_GetUnitCelSize(D2UnitStrc* pUnit, int nArg2, int nArg3, unsigned int* pWidth, unsigned int* pHeight); // 0x004DBEA0
+void __fastcall GFXUTIL_GetUnitCelSize(D2UnitStrc* pUnit, int nArg40, int nArg0, unsigned int* pWidth, unsigned int* pHeight); // 0x004DBEA0
 
 void __fastcall D2Win_10129_DrawFramedText(const Unicode* wszText, int nX, int nY, int nTextColor, int nAlign); // 0x00502280
 
@@ -165,7 +165,7 @@ extern int gnHoverCellY; // 0x00721E50
 
 extern int gnButtonCount; // 0x00722160
 
-extern int gnAutomapHeight_007A521C; // 0x007A521C
+extern int gnAutomapHeight; // 0x007A521C
 
 extern int gnAutomapWidth; // 0x007A5220
 
@@ -485,7 +485,7 @@ static void __stdcall INV_DrawGridCells(D2InventoryGridInfoStrc* pGrid, int nX, 
             const int nPixelX = nBoxWidth * x + pGrid->nGridLeft;
             const int nBoxHeight = pGrid->nGridBoxHeight;
             const int nPixelY = nBoxHeight * y + pGrid->nGridTop;
-            if (nPixelX >= 0 && nPixelX < gnAutomapWidth && nPixelY >= 0 && nPixelY < gnAutomapHeight_007A521C)
+            if (nPixelX >= 0 && nPixelX < gnAutomapWidth && nPixelY >= 0 && nPixelY < gnAutomapHeight)
             {
                 AUTOMAP_DrawFramedBox(nPixelX, nPixelY, nBoxWidth, nBoxHeight, gabInvHighlightColors[nColor], 0);
             }
@@ -501,7 +501,7 @@ static void INV_DrawSlotFrame(D2InvCompGridStrc* pCompGrid, int nColor)
     }
     const int nLeft = pCompGrid->rect.nLeft;
     const int nTop = pCompGrid->rect.nTop;
-    if (nLeft >= 0 && nLeft < gnAutomapWidth && nTop >= 0 && nTop < gnAutomapHeight_007A521C)
+    if (nLeft >= 0 && nLeft < gnAutomapWidth && nTop >= 0 && nTop < gnAutomapHeight)
     {
         AUTOMAP_DrawFramedBox(nLeft, nTop, pCompGrid->nWidth, pCompGrid->nHeight, gabInvHighlightColors[nColor], 0);
     }

@@ -273,7 +273,7 @@ D2UnitStrc* __fastcall PLRMODE_CreateDeadBody(D2GameStrc* pGame, D2UnitStrc* pUn
 
 
 
-void __fastcall PLAYER_CloseInteraction(D2GameStrc* pGame, D2UnitStrc* pPlayer); // 0x005350F0
+void __fastcall PLAYER_StopInteractions(D2GameStrc* pGame, D2UnitStrc* pPlayer); // 0x005350F0
 
 
 static void __stdcall PLRMODE_StartMovement(D2GameStrc*, D2UnitStrc*, int); // 0x0057F090
@@ -1718,7 +1718,7 @@ static void EVENTS_ManaRegen(D2UnitStrc* pUnit)
 }
 
 // 0x00580800
-void __fastcall MONSTERMODE_EventUpdateStatListExpirations(D2GameStrc* pGame, D2UnitStrc* pUnit, int nEventCustomId, int nEventCustomParam)
+void __fastcall PLRMODE_EventUpdateStatListsExpiration(D2GameStrc* pGame, D2UnitStrc* pUnit, int nEventCustomId, int nEventCustomParam)
 {
     STATLIST_UpdateStatListsExpiration(pUnit, pGame->dwGameFrame);
 }
@@ -2076,7 +2076,7 @@ void __fastcall PLRMODE_StartID_Death(D2GameStrc* pGame, D2UnitStrc* pDefender, 
         ARENA_ProcessKillEvent(pGame, pAttacker, pDefender);
     }
 
-    PLAYER_CloseInteraction(pGame, pDefender);
+    PLAYER_StopInteractions(pGame, pDefender);
 }
 
 #define PREFIX

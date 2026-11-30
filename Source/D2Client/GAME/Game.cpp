@@ -2127,9 +2127,9 @@ void __fastcall GAME_CalcCdKeyChecksum(char* szKey, unsigned int* pChecksum)
 
 struct D2ActiveRoomStrc;
 
-extern "C" { unsigned int gSlotFirst; } // 0x00799300
+extern "C" unsigned int gSlotFirst; // 0x00799300
 
-extern "C" { unsigned int gSlotSecond; } // 0x00799304
+extern "C" unsigned int gSlotSecond; // 0x00799304
 
 void __fastcall WINMAIN_SetExitApplication(int nValue); // 0x0044B880
 
@@ -2373,7 +2373,7 @@ static inline int GAME_IsInLeftPanel(int nX, int nY)
 static inline int GAME_IsInRightPanel(int nX, int nY)
 {
     int bRightPanel = 0;
-    if (UI_GetPanelSlideMode() == 1 && nX > gnScreenWidth / 2 && nX < gnScreenWidth && nY > 0 && nY < gnAutomapHeight_007A521C)
+    if (UI_GetPanelSlideMode() == 1 && nX > gnScreenWidth / 2 && nX < gnScreenWidth && nY > 0 && nY < gnAutomapHeight)
     {
         bRightPanel = 1;
     }
@@ -2398,7 +2398,7 @@ void __stdcall GAME_HandleRightButtonDown(SMSGHANDLER_PARAMS* pMsg)
         bLeftPanel = 1;
     }
     int bRightPanel = 0;
-    if (UI_GetPanelSlideMode() == 1 && nX > gnScreenWidth / 2 && nX < gnScreenWidth && nY > 0 && nY < gnAutomapHeight_007A521C)
+    if (UI_GetPanelSlideMode() == 1 && nX > gnScreenWidth / 2 && nX < gnScreenWidth && nY > 0 && nY < gnAutomapHeight)
     {
         bRightPanel = 1;
     }
@@ -5657,3 +5657,6 @@ void __cdecl sub_006CB400_Nop()
 {
 }
 
+D2OsVersionInfoStrc gtVersionInfo; // 0x007A0528
+unsigned long gnThreadId; // 0x007A05F0
+int gnVersionValid; // 0x007A0644

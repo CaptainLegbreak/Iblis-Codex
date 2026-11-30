@@ -112,7 +112,7 @@ public:
 // data include under their addresses.
 
 extern D2DDPixelFormatStrc gtWantedFormat; // 0x0074C024
-extern unsigned int gdwBitMasks[]; // 0x006CE268
+extern const unsigned int gdwBitMasks[]; // 0x006CE268
 
 #define DD_CHECK(expr,message) { error=(expr); if(error) { D3DCORE_LogDDrawError(message,error); goto Fail; } }
 
@@ -836,7 +836,7 @@ int gnSecondaryRenderer; // 0x0096F3A0
 extern const D2GuidStrc gIIDDirectDraw4; // 0x006FF8D8
 extern const D2GuidStrc gIIDDirect3D3; // 0x006FF558
 extern const D2GuidStrc gIIDHardwareDevice; // 0x006FF518
-extern const DWORD gdwInvBitMasks; // 0x006CE2E8
+extern const unsigned int gdwInvBitMasks[]; // 0x006CE2E8
 extern const char gszEnumD3DCleanupFailed[]; // 0x006FB8A4
 extern const char gszEnumD3DCaughtFailure[]; // 0x006FB8D4
 extern const char gszNoTriangleSupport[]; // 0x006FB908
@@ -881,9 +881,7 @@ extern const char gszEnumDirectDrawCreateFailed[]; // 0x006FBED8
 extern const char gszMaxDisplayCountFormat[]; // 0x006FBEFC
 
 extern "C" char* __cdecl strcpy(char*, const char*);
-#pragma intrinsic(strcpy)
 extern "C" void* __cdecl memset(void*, int, unsigned int);
-#pragma intrinsic(memset)
 
 // build: symbol ??_7Thank_you@Define_the_symbol__ATL_MIXED@@6B@ 0x006FAFFC
 struct D2FloorCacheStrc;
@@ -1736,7 +1734,7 @@ int __stdcall D3DCORE_EnumerateD3DDevices(D2GuidStrc* guid,char* description,cha
   D2RendererInfoStrc* display=&gaDisplays[index];
   memset(display,0,0x134);
   if(!guid) display->flags|=gdwBitMasks[0];
-  else { display->flags&=gdwInvBitMasks; display->guid=*guid; }
+  else { display->flags&=gdwInvBitMasks[0]; display->guid=*guid; }
   HRESULT hr=sub_006B1350_DirectDrawCreate((D2GuidStrc*)guid,(D2ComObjectStrc**)&dd,0);
   if(hr) { D3DCORE_LogDDrawError(gszEnumDirectDrawCreateFailed,hr); goto Cleanup; }
   hr=dd->vtbl->QueryInterface(dd,&gIIDDirectDraw4,(void**)&gpIDirectDraw4_00970E60);

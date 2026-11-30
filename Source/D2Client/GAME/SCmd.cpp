@@ -497,7 +497,6 @@ enum D2C_CA2Constants
 
 
 
-#include "D2GSPacketSrv40.h"
 
 #include "D2GSPacketSrv91.h"
 
@@ -2183,7 +2182,7 @@ void __fastcall SCMD_HandleQuestEvent(const D2GSPacketSrv5D* pPacket)
 // 0x0045E570
 void __fastcall SCMD_HandleStoreText(const D2GSPacketSrv5E* pPacket)
 {
-    sub_004B92B0_StorePacketText(pPacket);
+    QUEST_StoreIntroFlags(pPacket);
 }
 
 // 0x0045E580
@@ -2224,7 +2223,7 @@ void __fastcall SCMD_HandleTownPortalState(const D2GSPacketSrv60* pPacket)
 // 0x0045E660
 void __fastcall SCMD_HandlePlayCinematic(const D2GSPacketSrv61* pPacket)
 {
-    sub_004B9320_PlayCinematicFromPacket(pPacket);
+    QUEST_PlayCinematicFromPacket(pPacket);
 // build: symbol ?MINIPANEL_LoadResolution@* 0x0047F1D0
     MINIPANEL_LoadResolution();
 }

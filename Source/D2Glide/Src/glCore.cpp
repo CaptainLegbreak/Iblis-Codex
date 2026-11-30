@@ -40,7 +40,6 @@ extern int gnScaleFactor; // 0x0072DB44
 
 
 
-void __stdcall CONTROL_RemoveFromList(void* pArg); // 0x004F9310
 
 
 extern int gbGlidePlayingVideo; // 0x0087EFD0
@@ -49,7 +48,6 @@ int gbFloorTiles; // 0x0087EFE8
 
 extern int gfPositionalSound; // 0x0088176C
 
-extern char gData_0072FAA0[]; // 0x0072FAA0
 
 int __cdecl GLCORE_Close(); // 0x00509E10
 
@@ -352,13 +350,6 @@ void (__stdcall* gpfnGrTexDownloadTable)(int nType, void* pData); // 0x0087EB40
 
 void* gpfnGrTexMipMapMode; // 0x0087EAD4
 
-
-
-// 0x00507EE0
-void __fastcall SCROLLBAR_Destroy(void* pArg)
-{
-    CONTROL_RemoveFromList(pArg);
-}
 
 
 extern D2GlideTileCacheStrc gtGlideTileCache;                                                       // 0x0087EB48
@@ -1195,30 +1186,6 @@ int __fastcall GLCORE_Init(D2GfxSettingsStrc* pSettings, D2TileDrawFunctionsStrc
     gpRenderCriticalSection = (D2CriticalSectionStrc*)FOG_Alloc(sizeof(D2CriticalSectionStrc), ".\\Src\\glCore.cpp", 0x2D5, 0);
     InitializeCriticalSection(gpRenderCriticalSection);
     return 1;
-}
-
-// 0x00518C10
-void* __cdecl BNCLIENT_GetInterfaceTable()
-{
-    return gData_0072FAA0;
-}
-
-// 0x0051A570
-int __cdecl BNCLIENT_GetLogonType()
-{
-    return gnLogonType;
-}
-
-// 0x0051CA10
-int __cdecl sub_0051CA10_Return14()
-{
-    return 14;
-}
-
-// 0x0051CA70
-int __cdecl BNCLIENT_IsSetEmailRequested()
-{
-    return gfSetEmailRequested;
 }
 
 // The entry points of the Glide renderer, which D2Gfx selects by video mode (gapGraphicsInterfaces).

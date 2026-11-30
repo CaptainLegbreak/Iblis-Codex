@@ -18,7 +18,6 @@
 #include "D2CMPApi.h"
 #include "D2ClientApi.h"
 
-#pragma function(memset)
 
 struct D2PoolSystemStrc;
 struct D2DrlgTileDataStrc;

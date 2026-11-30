@@ -8,7 +8,6 @@
 #include "FogApi.h"
 #include "D2CommonApi.h"
 
-#pragma function(memset)
 
 #define CHECK(p,line) if(!(p)){FOG_DisplayHalt("",FOG_GetReturnAddress(),line);sub_00681E09(-1);}
 

@@ -49,30 +49,6 @@ struct D2CelBlockStrc
     unsigned char* pPixels;
 };
 
-struct D2GfxCellStrc
-{
-    unsigned int dwFlags;
-    unsigned int dwWidth;
-    unsigned int dwHeight;
-    int nXOffset;
-    int nYOffset;
-    unsigned int unk0x14;
-    unsigned int dwParent;
-    unsigned int dwLength;
-    unsigned char pPixels[1];
-};
-
-struct D2CellFileStrc
-{
-    unsigned int dwVersion;
-    unsigned int dwFlags;
-    unsigned int eFormat;
-    unsigned int dwTermination;
-    unsigned int nDirections;
-    unsigned int nFrames;
-    D2GfxCellStrc* pGfxCells[1];
-};
-
 struct D2ChatStormBaseArrayAStrc
 {
     unsigned int m_alloc;

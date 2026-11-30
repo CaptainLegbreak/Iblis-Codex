@@ -32,7 +32,6 @@ extern "C" void __cdecl FOG_DisplayHalt(const char* szText, const char* szFile, 
 
 static void DATATBLS_MakeCode(const char* szText, char* szCode);
 
-#pragma function(memset)
 
 #define MONSTATSFLAGINDEX_NORATIO 2
 
@@ -498,6 +497,8 @@ D2ObjectsTxt* gpObjectsTxt; // 0x0096D470
 void* gpObjgroupTxt; // 0x0096D478
 
 D2ShrinesTxt* gpShrinesTxt; // 0x0096D468
+
+int gnShrinesTxtRecordCount; // 0x0096D46C
 
 
 #define TC_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
@@ -2531,7 +2532,6 @@ static inline void DATATBLS_MakeCompCode(const char* szText, char* szCode)
     szCode[3] = szText[3];
 }
 
-#pragma intrinsic(memset)
 
 // 0x00657010
 void __fastcall DATATBLS_MonStats2CompositLinker(char* pSrc, void* pRecord, int nOffset, int nPosition, int nTxtRow, int nTxtColumn)

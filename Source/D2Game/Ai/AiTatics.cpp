@@ -66,7 +66,7 @@ enum D2C_F41AiTacticsConstants
     COLLIDE_MISSILE = 0x40,
 };
 
-extern unsigned int gdwBitMasks[]; // 0x006CE268
+extern const unsigned int gdwBitMasks[]; // 0x006CE268
 
 #include "D2GSPacketSrv27.h"
 

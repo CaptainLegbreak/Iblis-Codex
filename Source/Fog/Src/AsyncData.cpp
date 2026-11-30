@@ -34,7 +34,7 @@ extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize
 
 int __fastcall FOG_FSetFilePointer(void* hFile, long nOffset, long* pnOffsetHigh, int nMethod); // 0x00406940
 
-void* __fastcall ERRORMANAGER_PoolAlloc(void* pPool, int nSize, const char* szFile, int nLine); // 0x0040A080
+void* __fastcall ERRORMANAGER_PoolAlloc(D2PoolSystemStrc* pPool, int nSize, const char* szFile, int nLine); // 0x0040A080
 
 // 0x0040A850
 void __fastcall FOG_AsyncDataSetPriority(AsyncData* pAsyncData, int nPriority)

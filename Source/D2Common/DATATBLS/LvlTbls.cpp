@@ -26,7 +26,6 @@
 #include "FogApi.h"
 #include "D2CommonApi.h"
 
-#pragma intrinsic(strcpy)
 
 #define LVL_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 

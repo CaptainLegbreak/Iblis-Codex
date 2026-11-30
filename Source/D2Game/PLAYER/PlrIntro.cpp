@@ -7,7 +7,6 @@
 #include "D2CommonApi.h"
 #include "FogApi.h"
 
-#pragma intrinsic(memcpy)
 
 struct D2PoolSystemStrc;
 struct D2BitBufferStrc;

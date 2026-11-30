@@ -151,14 +151,12 @@ extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);    
 
 extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize);                      // 0x006829C0
 
-#pragma intrinsic(memset, memcpy)
 
 static void __stdcall DRLGPRESET_AddPresetRiverObjects(D2DrlgMapStrc* pDrlgMap, D2PoolSystemStrc* pMemPool, int nOffsetX, D2DrlgGridStrc* pDrlgGrid);
 
 static void DRLGPRESET_SpawnMapRivers(D2DrlgMapStrc* pDrlgMap, D2PoolSystemStrc* pMemPool); // 0x006663C0
 
 
-#pragma intrinsic(memset)
 
 struct D2LevelFileListStrc;
 

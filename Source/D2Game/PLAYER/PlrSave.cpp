@@ -35,7 +35,6 @@
 #include "FogApi.h"
 #include "D2ClientApi.h"
 
-#pragma function(memset)
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
@@ -202,7 +201,6 @@ extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
 
 
-int __stdcall SUNIT_GetInteractInfo(D2UnitStrc* pUnit, int* pUnitType, int* pUnitGUID); // 0x00554100
 int __fastcall sub_00564CA0_Return1(D2UnitStrc* pItem); // 0x00564CA0
 
 
@@ -377,8 +375,6 @@ int __stdcall STATLIST_GetMaxStaminaFromUnit(D2UnitStrc*); // 0x00625DB0
 
 
 extern "C" const char gszPlrSaveSourceFile[]; // 0x006E09AC
-
-void __fastcall D2GAME_SendPacket0x8E_CorpseAssign_ToAllPlayers(D2GameStrc* pGame, int nUnitId, int nCorpseId, unsigned char bAssign); // 0x0053DF80
 
 
 static int __stdcall PLRSAVE_ReadCorpse(D2UnitStrc* pPlayer, D2GameStrc* pGame, unsigned char* pData, unsigned int nVersion, int nSize, int* pReadSize);
@@ -598,7 +594,6 @@ void __fastcall CLIENTS_SetGuildFlags(D2ClientStrc* pClient, unsigned short nGui
 void __fastcall CLIENTS_SetGuildTag(D2ClientStrc*,char*); // 0x00539140
 void __fastcall CLIENTS_SetGuildName(D2ClientStrc* pClient, const char* szGuildName); // 0x00539170
 void __fastcall CLIENTS_SetGuildEmblem(D2ClientStrc* pClient, unsigned char nBgColor, unsigned char nFgColor, unsigned char nEmblem); // 0x005391C0
-void __fastcall CLIENTS_SetWeaponSwitch(D2ClientStrc* pClient, unsigned char bSwitchWeapon); // 0x00539230
 #define SYSERROR_CORPSES 6
 
 struct _iobuf;
@@ -633,8 +628,6 @@ struct D2LegacyMercSaveStrc
 unsigned int __fastcall PLRSAVE_ConvertLegacyHirelingExperience(D2GameStrc*, unsigned short, unsigned int); // 0x00533BF0
 
 
-void __fastcall sub_0055F4F0_Nop(D2GameStrc* pGame, D2UnitStrc* pUnit, int nUnused); // 0x0055F4F0
-
 
 int __fastcall PLRSAVE_ReadLegacyQuests(D2UnitStrc*, unsigned char*, int, int*); // 0x00532BE0
 
@@ -667,8 +660,6 @@ int __fastcall D2GAME_SAVE_ProcessSaveFile(D2GameStrc* pGame, D2ClientStrc* pCli
 
 #include "D2NpcControl.h"
 
-
-D2MonsterInteractStrc* __fastcall MONSTER_GetMonInteract(D2UnitStrc* pUnit);                           // 0x00535E80
 
 struct D2NpcVendorStateStrc
 {
@@ -2682,7 +2673,7 @@ static inline D2CharStatsTxt* PLRSAVE2_GetCharStatsTxtRecord(int nClass)
 void __fastcall PLAYER_CreateStartItemsFromCharStatsTxt(D2UnitStrc* pPlayer, D2GameStrc* pGame, void* pUnused); // 0x00534F10
 
 // 0x005350F0
-void __fastcall PLAYER_CloseInteraction(D2GameStrc* pGame, D2UnitStrc* pUnit)
+void __fastcall PLAYER_StopInteractions(D2GameStrc* pGame, D2UnitStrc* pUnit)
 {
     int nUnitType;
     int nUnitGUID;

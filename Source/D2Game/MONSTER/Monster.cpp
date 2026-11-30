@@ -278,7 +278,6 @@ void __fastcall MONSTER_DeleteEvents(D2GameStrc* pGame, D2UnitStrc* pUnit)
 
 extern "C" void* __cdecl memset(void* pDest, int nValue, unsigned int nSize);
 
-#pragma intrinsic(memset)
 
 
 struct D2ActiveRoomStrc;

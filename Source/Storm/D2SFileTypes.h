@@ -186,7 +186,7 @@ struct FILEREC : TSLinkedNode<FILEREC>
     }
 };
 
-#include "D2DSoundBuffer.h"
+#include "D2DirectSound.h"
 
 // A streamed sound (0x50 bytes).
 struct AUDIOSTREAM : TSLinkedNode<AUDIOSTREAM>

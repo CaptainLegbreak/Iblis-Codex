@@ -323,7 +323,7 @@ extern int gnNpcIndexCount; // 0x00725A74
 extern int gnPhaseLevel; // 0x007A89E0
 extern int gnKeyConfigPressedButton; // 0x007C02B4
 extern int gnScreenHeight; // 0x00711470
-extern int gnScreenWidth_0071146C; // 0x0071146C
+extern int gnScreenWidth; // 0x0071146C
 extern int gnSkillSelectProcs; // 0x00711F50
 extern int gaSlotState[]; // 0x007BC8F8
 extern int gaSkillTabX[][3]; // 0x00724CE4

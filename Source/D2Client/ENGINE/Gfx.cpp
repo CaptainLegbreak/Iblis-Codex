@@ -4223,10 +4223,10 @@ int __fastcall GFX_DrawUnitShadow(D2UnitStrc* pUnit)
         switch (UI_GetPanelSlideMode())
         {
         case 1:
-            nDrawX += -(gnScreenWidth_0071146C / 4);
+            nDrawX += -(gnScreenWidth / 4);
             break;
         case 2:
-            nDrawX += gnScreenWidth_0071146C / 4;
+            nDrawX += gnScreenWidth / 4;
             break;
         }
     }

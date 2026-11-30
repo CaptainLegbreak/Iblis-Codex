@@ -214,9 +214,9 @@ void __fastcall GAME_SetMcpCallbackA(D2McpCallbackFn pfnCallback); // 0x0044B1F0
 
 void __fastcall GAME_SetMcpCallbackB(D2McpCallbackFn pfnCallback); // 0x0044B200
 
-extern "C" { unsigned int gSlotFirst; } // 0x00799300
+extern "C" unsigned int gSlotFirst; // 0x00799300
 
-extern "C" { unsigned int gSlotSecond; } // 0x00799304
+extern "C" unsigned int gSlotSecond; // 0x00799304
 
 
 

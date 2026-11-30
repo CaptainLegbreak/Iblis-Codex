@@ -16,7 +16,7 @@
 
 typedef void(__fastcall* MISSILEINITFUNC)(D2UnitStrc* pMissile, int nInitArg);
 
-extern unsigned int gdwBitMasks[];                                                                          // 0x006CE268
+extern const unsigned int gdwBitMasks[];                                                                          // 0x006CE268
 
 extern D2MissileUnitFindTableStrc gtMissileCollisionModes[];                                                // 0x0073C720
 

@@ -46,6 +46,8 @@ void __stdcall D2GFX_SetPalette(tagPALETTEENTRY* pPalette); // 0x004F63D0
 
 void __fastcall CONTROL_SetVisible(D2WinControlStrc* pControl, int bSet); // 0x004F9740
 
+void __fastcall SCROLLBAR_Destroy(D2WinScrollBarStrc* pScrollBar); // 0x00507EE0
+
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
 
 extern tagPOINT gtMousePosition; // 0x007D55A4

@@ -65,7 +65,6 @@ struct D2BinFileStrc
     unsigned int nColumns;
 };
 
-#pragma intrinsic(memset)
 
 #define SKIP_CELL() {while(*input) ++input; ++input;}
 

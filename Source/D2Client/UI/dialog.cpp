@@ -110,7 +110,7 @@ static int gnDialogHandlerRegCount; // 0x007C0E4C
 
 static int gbDialogHandlersRegistered; // 0x007C0E58
 
-static int gnDialogCount; // 0x007C0E5C
+extern int gnDialogCount; // 0x007C0E5C
 
 extern const char* gaszDialogCels[]; // 0x007274AC
 
@@ -1006,7 +1006,7 @@ void __fastcall DIALOG_GetRect(D2ClientDialogStrc* pDialog, D2RectStrc* pRect)
 // 0x004B85E0
 int __cdecl DIALOG_GetDialogCount()
 {
-    return gdwGlobal_007C0E5C;
+    return gnDialogCount;
 }
 
 

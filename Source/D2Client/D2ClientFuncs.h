@@ -704,8 +704,8 @@ int __cdecl CUNIT_IsTrading(); // 0x004B8A10
 void __cdecl MONSTER_BeginTradeWait(); // 0x004B8CB0
 void __fastcall MONSTER_SendGoldRequest(unsigned long nGold); // 0x004B9110
 void __cdecl sub_004B91F0_CloseWait(); // 0x004B91F0
-void __fastcall sub_004B92B0_StorePacketText(const D2GSPacketSrv5E* pPacket); // 0x004B92B0
-void __fastcall sub_004B9320_PlayCinematicFromPacket(const D2GSPacketSrv61* pPacket); // 0x004B9320
+void __fastcall QUEST_StoreIntroFlags(const D2GSPacketSrv5E* pPacket); // 0x004B92B0
+void __fastcall QUEST_PlayCinematicFromPacket(const D2GSPacketSrv61* pPacket); // 0x004B9320
 float __fastcall sub_004B93A0_ClampFloat(float fValue, float fMin, float fMax); // 0x004B93A0
 void __fastcall SOUNDINST_SetValue(int nKey, int nValue); // 0x004B9B50
 int __cdecl SOUNDINST_IsSongPlaying(); // 0x004B9C60
@@ -866,7 +866,7 @@ extern int gbPositionalSound; // 0x007A061C
 extern D2DrlgActStrc* gpAct; // 0x007A0634
 extern int gnPanelOffsetX; // 0x007A2858
 extern int gnPanelOffsetY; // 0x007A285C
-extern int gnAutomapHeight_007A521C; // 0x007A521C
+extern int gnAutomapHeight; // 0x007A521C
 extern int gnAutomapWidth; // 0x007A5220
 extern int gnGlobal_007BCAF0; // 0x007BCAF0
 extern int gnInvPanelMode; // 0x007BCBF0
@@ -1087,7 +1087,7 @@ extern void* gpInvGoldBtnCel; // 0x007BF024
 extern void* gpPartyBarCel; // 0x007BF028
 extern int gbRosterMode; // 0x007BF038
 extern D2TextBoxStrc* gpMainTextBox; // 0x007BF1A8
-extern int gdwGlobal_007C0E5C; // 0x007C0E5C
+extern int gnDialogCount; // 0x007C0E5C
 extern char gbTextOffsetInit; // 0x007C8C9C
 extern char gbSkillRefreshInit; // 0x007C8CA4
 struct D2PartyRowStrc;

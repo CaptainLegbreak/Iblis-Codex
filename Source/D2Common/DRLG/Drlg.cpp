@@ -343,6 +343,12 @@ static inline int SizeDifference(D2UnitStrc* a,D2UnitStrc* b)
  return value<0 ? -value:value;
 }
 
+// 0x00641500
+int __cdecl DATATBLS_GetShrinesTxtRecordCount()
+{
+    return gnShrinesTxtRecordCount;
+}
+
 // 0x00641510
 void __fastcall DATATBLS_UnloadShrinesTxt()
 {
@@ -1244,7 +1250,6 @@ void __fastcall DRLGANIM_InitCache(D2DrlgStrc* pDrlg, D2DrlgTileDataStrc* pTileD
     DRLGROOMTILE_InitTileData(0, pTileData, 0, 0, 0, ppTileLibraryEntry[0]);
 }
 
-#pragma function(memset)
 
 // 0x00642AE0
 D2DrlgLevelStrc* __fastcall DRLG_AllocLevel(D2DrlgStrc* pDrlg, int nLevelId)
@@ -1364,7 +1369,6 @@ void __fastcall DRLG_SetLevelPositionAndSize(D2DrlgStrc* pDrlg,D2DrlgLevelStrc* 
  pLevel->nPosY=y+def->dwOffsetY;
 }
 
-#pragma intrinsic(memset)
 
 // 0x00642DA0
 D2DrlgStrc* __fastcall DRLG_AllocDrlg(D2DrlgActStrc* pAct, unsigned char nActNo, void* hArchive, unsigned int nInitSeed, int nTownLevelId, unsigned int nFlags, D2GameStrc* pGame, unsigned char nDifficulty, AUTOMAPFN pfAutoMap, TOWNAUTOMAPFN pfTownAutoMap)

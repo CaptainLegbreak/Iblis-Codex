@@ -122,7 +122,7 @@ int __stdcall WINMAIN_LauncherRun(void* hInstance, D2ClientCharRecordStrc* pReco
 
 
 
-void (__fastcall* gpfnMcpMotdCallback)(void* pArg);                                                       // 0x00799308
+extern void (__fastcall* gpfnMcpMotdCallback)(void* pArg);                                                       // 0x00799308
 
 extern D2McpPacketHandler gpfnConnectPacketHandlers[];                                                       // 0x0070ED68
 
@@ -194,7 +194,7 @@ void __fastcall GAME_SetResolution(int nResolution)
         break;
     }
     gnAutomapWidth = gnScreenWidth;
-    gnAutomapHeight_007A521C = gnScreenHeight - 40;
+    gnAutomapHeight = gnScreenHeight - 40;
     gnSavedScreenWidth = gnScreenWidth;
     sub_004F90A0(nResolution);
 // build: symbol ?UI_GetPanelSlideMode@* 0x0045AE90

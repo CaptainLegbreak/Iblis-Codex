@@ -368,7 +368,6 @@ struct D2ChatChannelMemberStrc
 
 #define CHAN_SETBIT(x, n, cond) if (cond) x |= gdwBitMasks[n]; else x &= gdwInvBitMasks[n]
 
-#pragma intrinsic(strcmp)
 
 #define D2_STACKARG(x) (x)
 
@@ -438,7 +437,7 @@ void __cdecl CHATDLG_ActivateChatEdit(); // 0x0043D990
 
 extern const unsigned char gabCdKeyMap[256]; // 0x006D59F0
 
-D2WinButtonStrc* gpLevelDiffCheck; // 0x00798C40
+D2WinControlStrc* gpLevelDiffCheck; // 0x00798C40
 
 
 void __cdecl COMCALLBACK_BuildCreateScreen();                                                              // 0x00445FF0
@@ -446,7 +445,6 @@ void __cdecl COMCALLBACK_BuildCreateScreen();                                   
 extern int gnChatLaunchMode;                                                                           // 0x0077BBE4
 
 
-#pragma intrinsic(strcmp)
 
 struct D2NamedValueStrc;
 
@@ -746,8 +744,8 @@ void __cdecl COMCALLBACK_BuildCreateScreen()
         sub_004FDD50_SetMaxLength(gpMaxPlayerControl, 3);
         EDITBOX_SetKeyFilter(static_cast<D2WinEditBoxStrc*>(gpMaxPlayerControl), D2Win_10078_IsNumber);
         EDITBOX_SetChangeCallback(static_cast<D2WinEditBoxStrc*>(gpMaxPlayerControl), CHATDLG_OnMaxPlayersEnter);
-        gpLevelDiffCheck = (D2WinButtonStrc *)CONTROL_Create(&gtLevelDiffCheckInit);
-        BUTTON_SetIsPressed(gpLevelDiffCheck, 1);
+        gpLevelDiffCheck = CONTROL_Create(&gtLevelDiffCheckInit);
+        BUTTON_SetIsPressed(static_cast<D2WinButtonStrc*>(gpLevelDiffCheck), 1);
         gpLevelDiffBoxImage = CONTROL_Create(&gtLevelDiffBoxImageInit);
         gpLevelDiffEdit = CONTROL_Create(&gtLevelDiffEditInit);
         sub_004FFE10_SetTextA(gpLevelDiffEdit, gszLevelDiffText);

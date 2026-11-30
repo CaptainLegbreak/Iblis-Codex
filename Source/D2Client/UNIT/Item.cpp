@@ -47,7 +47,6 @@ struct D2SkillsTxt;
 struct D2UnitEventArgsStrc;
 
 
-struct D2PanelGfxStrc;
 
 struct D2TimedHintStrc;
 
@@ -102,28 +101,16 @@ D2UnitStrc* __fastcall CUNIT_GetPathTargetUnit(D2UnitStrc* pUnit); // 0x004648F0
 
 void __fastcall CUNIT_RemoveClientSideUnit(unsigned int nUnitId, int nUnitType); // 0x00465EE0
 
-D2GfxMotionStrc* __fastcall GFX_GetGfxMotion(D2UnitStrc* pUnit); // 0x0046F060
 
 void __fastcall CURSOR_SetCursorItemState(D2UnitStrc* pItem); // 0x00468070
 
-int __fastcall UNITMODE_DispatchUnitCommand(int nEvent, D2UnitStrc* pUnit, D2UnitEventArgsStrc* pArgs, int nArg); // 0x00480C10
 
 void __fastcall ITEM_ClearUninterruptableState(D2UnitStrc* pItem); // 0x004C2180
 
-void __fastcall SKILLS_ApplyClientSkillCalc(D2UnitStrc* pUnit, int nValue); // 0x004C7BE0
 
-void __fastcall sub_004E4050_Nothing(D2UnitStrc* pUnit, D2UnitStrc* pTarget); // 0x004E4050
 
 int __stdcall sub_006287A0_TestFlags(unsigned int dwFlags, unsigned int dwMask); // 0x006287A0
 
-void __stdcall D2COMMON_10160_PathUpdateDirection(D2DynamicPathStrc* pDynamicPath, unsigned char bDir); // 0x00648820
-
-struct D2PanelGfxStrc
-{
-    int unk0x00[15];
-    int f_3C;
-    int unk0x40[2];
-};
 
 #include "D2ClientTimedHint.h"
 
@@ -131,47 +118,30 @@ extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 
 
 extern "C" const char gszGfxUtilSourceFile[]; // 0x006DB974
 
-extern int gnUseItemDialogState; // 0x007C5474
 
-extern int gnAnvilItemId; // 0x007C5480
 
-extern void* gpfnClientStateEvents[2]; // 0x00727DB4
 
-extern int gnCurrentSongId; // 0x007C89D8
 
-extern int gdwSongPositionTick; // 0x007C89E0
 
-extern D2TimedHintStrc gtTimedHint; // 0x007C89E4
 
 extern D2DrlgActStrc* gpAct; // 0x007A0634
 
-int __cdecl GAME_GetTickCounter2(); // 0x0044DB00
 
-int __fastcall GFX_DrawItemCel(D2UnitStrc* pItem, int nX, int nY); // 0x0046EE80
 
-int __cdecl SOUNDHDR_GetSongMin(); // 0x004817F0
 
-int __cdecl sub_00481810(); // 0x00481810
 
-unsigned int __cdecl DLIGHTMAP_GetSoundTick(); // 0x00481820
 
-D2SoundsTxt* __fastcall SOUNDHDR_GetSoundRecord(int nId); // 0x00481860
 
-int __fastcall SOUNDINST_IsTypeOneSound(void* pEntry); // 0x004B9590
 
-void* __fastcall SOUNDINST_FindSoundHandle(int nId); // 0x004B9610
 
 int __fastcall sub_004B9A00(int nSoundId, D2UnitStrc* pUnit, int nArg2, int nArg3, int nArg4); // 0x004B9A00
 
-void __cdecl USEITEM_DrawUseItemPanel(); // 0x004BFDD0
 
-int __fastcall sub_004DBB50(D2PanelGfxStrc* pGfx, D2UnitStrc* pUnit, int nArg3, int nArg4, int nArg5, int* pOut, int nArg7, int nArg8); // 0x004DBB50
 
-void __fastcall GFXUTIL_GetUnitCelSize(D2UnitStrc* pUnit, int nArg2, int nArg3, unsigned int* pWidth, unsigned int* pHeight); // 0x004DBEA0
+void __fastcall GFXUTIL_GetUnitCelSize(D2UnitStrc* pUnit, int nArg40, int nArg0, unsigned int* pWidth, unsigned int* pHeight); // 0x004DBEA0
 
-int __fastcall CUNITEVENT_AddCltUnitEvent(void* pArg1, int nArg2, int nArg3, int nArg4, void* pfnCallback, int nArg6, int nArg7); // 0x004DC110
 
-int __stdcall D2CMPSpriteValidate(D2PanelGfxStrc* pGfx, int nArg2, int nArg3); // 0x006001F0
+int __stdcall D2CMPSpriteValidate(D2GfxDataStrc* pGfx, int nArg2, int nArg3); // 0x006001F0
 
 D2TileStrc* __stdcall DUNGEON_GetTileDataFromAct(void* pAct); // 0x00619720
 
@@ -195,7 +165,7 @@ void __fastcall GFX_RefreshUnitGfx(D2UnitStrc* pUnit, int nArg); // 0x00470610
 
 void __fastcall MONSTER_HandleMonsterCommand(int nCommand, D2UnitStrc* pUnit, D2UnitTargetStrc* pTarget); // 0x004AFF60
 
-int __fastcall ITEMMODE_CheckEquipRequirements(D2UnitStrc* pUnit, D2UnitStrc* pItem); // 0x004C10E0
+int __fastcall ITEM_CheckEquipRequirements(D2UnitStrc* pUnit, D2UnitStrc* pItem); // 0x004C10E0
 
 D2SkillStrc* __stdcall UNITS_GetLeftSkill(D2UnitStrc* pUnit); // 0x00620190
 
@@ -203,7 +173,6 @@ D2SkillStrc* __stdcall UNITS_GetRightSkill(D2UnitStrc* pUnit); // 0x006201D0
 
 void __stdcall ITEMMODS_AssignProperty(int nType, D2UnitStrc* a2, D2UnitStrc* pItem, const void* pMods, int nPropSet, int nApplyType); // 0x0065FEC0
 
-#include "D2GSPacketSrv40.h"
 
 short gwRightHandWeaponClass;                                                                                    // 0x007C78A8
 
@@ -294,7 +263,7 @@ typedef void (__fastcall* StatListRemoveCallback)(D2UnitStrc* pUnit, int nState,
 
 void __stdcall STATLIST_SetStatRemoveCallback(D2StatListStrc* pStatList, StatListRemoveCallback pfnCallback); // 0x00625CE0
 
-void __fastcall SKILLDESC_ToggleStateOffCallback(D2UnitStrc* pUnit, int nState, D2StatListStrc* pStatList); // 0x004C21E0
+void __fastcall ITEM_ToggleStateOffCallback(D2UnitStrc* pUnit, int nState, D2StatListStrc* pStatList); // 0x004C21E0
 
 
 struct D2MonCommandStrc;
@@ -590,7 +559,7 @@ int __fastcall ITEM_IsSkillStateUsable(D2UnitStrc* pUnit, D2SkillStrc* pSkill)
 }
 
 // 0x004C10E0
-int __fastcall ITEMMODE_CheckEquipRequirements(D2UnitStrc* pUnit, D2UnitStrc* pItem)
+int __fastcall ITEM_CheckEquipRequirements(D2UnitStrc* pUnit, D2UnitStrc* pItem)
 {
     int bResult = ITEMS_CheckRequirements(pItem, pUnit, 0, 0, 0, 0);
     if (bResult && ITEMS_GetQuiverType(pItem))
@@ -763,7 +732,7 @@ static void ITEM_RefreshEquippedItems(D2UnitStrc* pUnit)
     {
         D2UnitStrc* pItem = INVENTORY_UnitIsItem(pNode);
         if (pItem && INVENTORY_GetItemNodePage(pNode) == 1 && ITEMS_IsCharmUsable(pItem, pUnit)
-            && !STATLIST_GetOwner(pItem, NULL) && ITEMMODE_CheckEquipRequirements(pUnit, pItem))
+            && !STATLIST_GetOwner(pItem, NULL) && ITEM_CheckEquipRequirements(pUnit, pItem))
         {
             ITEMS_SetItemFlag(pItem, 0x4000, 0);
             ITEM_ApplyItemStats(pItem, pUnit, 0);
@@ -782,7 +751,7 @@ static void ITEM_RefreshEquippedItems(D2UnitStrc* pUnit)
         if (ITEMS_CheckItemFlag(pItem, 0x4000, 0x208, ".\\UNIT\\Item.cpp") && !STATLIST_GetOwner(pItem, NULL))
             continue;
 
-        if (ITEMMODE_CheckEquipRequirements(pUnit, pItem))
+        if (ITEM_CheckEquipRequirements(pUnit, pItem))
             continue;
 
         ITEMS_SetItemFlag(pItem, 0x4000, 1);
@@ -808,7 +777,7 @@ static void ITEM_RefreshEquippedItems(D2UnitStrc* pUnit)
             if (!ITEMS_CheckItemFlag(pItem, 0x4000, 0x22A, ".\\UNIT\\Item.cpp") && STATLIST_GetOwner(pItem, NULL))
                 continue;
 
-            if (!ITEMMODE_CheckEquipRequirements(pUnit, pItem))
+            if (!ITEM_CheckEquipRequirements(pUnit, pItem))
                 continue;
 
             ITEMS_SetItemFlag(pItem, 0x4000, 0);
@@ -1375,7 +1344,7 @@ void __fastcall ITEM_ClearUninterruptableState(D2UnitStrc* hItem)
 }
 
 // 0x004C21E0
-void __fastcall SKILLDESC_ToggleStateOffCallback(D2UnitStrc* pUnit, int nState, D2StatListStrc* pStatList)
+void __fastcall ITEM_ToggleStateOffCallback(D2UnitStrc* pUnit, int nState, D2StatListStrc* pStatList)
 {
     STATES_ToggleState(pUnit, nState, 0);
 }
@@ -1388,7 +1357,7 @@ void __fastcall ITEM_SetUninterruptableState(D2UnitStrc* pUnit)
     {
         pStatList = STATLIST_AllocStatList(0, 2, 0x0C, !pUnit ? 6 : pUnit->dwUnitType, !pUnit ? -1 : pUnit->dwUnitId);
         STATLIST_SetState(pStatList, STATE_UNINTERRUPTABLE);
-        STATLIST_SetStatRemoveCallback(pStatList, SKILLDESC_ToggleStateOffCallback);
+        STATLIST_SetStatRemoveCallback(pStatList, ITEM_ToggleStateOffCallback);
     }
     else
     {

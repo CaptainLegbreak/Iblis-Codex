@@ -731,7 +731,7 @@ int gnTextActive; // 0x007BF1C0
 
 #define gbDownPressed_007C0290 (gaPressed[2])
 
-#define KEYCFG_X ((gnScreenWidth_0071146C - 620) / 2)
+#define KEYCFG_X ((gnScreenWidth - 620) / 2)
 
 #define KEYCFG_Y ((gnAutomapHeight - 420) / 2)
 
@@ -744,7 +744,7 @@ void __fastcall UI_DrawRectangleBorder(D2RectStrc* pRect); // 0x00452E50
 
 const Unicode* __fastcall CMDTBL_GetKeyText(int nKey, int nArg2); // 0x00469DE0
 
-extern D2KeyConfigButtonStrc gaButtons_007246D8[3]; // 0x007246D8
+extern D2KeyConfigButtonStrc gaKeyConfigButtons[3]; // 0x007246D8
 
 extern unsigned int gdwMessageTick_007C02C8; // 0x007C02C8
 
@@ -762,7 +762,7 @@ static int TEXT_GetKeyConfigEntryState(int nIndex, int nFlag);
 
 extern D2TextCallback gpfnTextCallback; // 0x007BF258
 
-void __fastcall SELECT_SetSelectionRect(void* pRect); // 0x00467430
+void __fastcall SELECT_SetSelectionRect(D2RectStrc* pRect); // 0x00467430
 
 void __fastcall NPCMENU_CancelNpcAndFlag(void* pHint); // 0x004B3D10
 

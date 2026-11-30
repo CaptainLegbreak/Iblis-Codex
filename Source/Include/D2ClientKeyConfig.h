@@ -15,11 +15,13 @@ struct D2KeyConfigFileStrc
 #pragma pack(push, 2)
 struct D2KeyConfigButtonStrc
 {
-    unsigned short nString;
-    unsigned char unk0x02[4];
-    int nColor;
-    int nX;
-    unsigned char unk0x0E[0x0C];
+    unsigned short nStringId; // 0x00
+    void (__cdecl* pfnClick)(); // 0x02
+    int nColor; // 0x06
+    int nLeft; // 0x0A
+    int nRight; // 0x0E
+    int nTop; // 0x12
+    int nBottom; // 0x16
 };
 #pragma pack(pop)
 

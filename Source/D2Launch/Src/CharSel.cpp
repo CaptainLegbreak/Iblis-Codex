@@ -73,7 +73,6 @@ extern "C" const char gszNameTagFormat[]; // 0x006D4E34
 
 static long BNDOWNLOAD_GetTime(long* pTime);
 
-#pragma intrinsic(strlen)
 
 
 static int gnCharEntryCount; // 0x00779DC4
@@ -333,7 +332,6 @@ void __cdecl sub_00439CC0_CreateControls(); // 0x00439CC0
 
 void __cdecl CHARSEL_UpdateStatus(); // 0x0043A270
 
-#pragma intrinsic(memset)
 
 
 D2CompositeUnitStrc* __stdcall sub_005066C0_CreateComposite(int nSel, int nMode, unsigned char* pFlags, unsigned char* pColors);
@@ -418,7 +416,7 @@ D2WinControlStrc* gpControl_00779D8C; // 0x00779D8C
 
 void __cdecl MAINMENUS_UpdateProgress(); // 0x0042F990
 
-extern int gdwGlobal_0077AC04; // 0x0077AC04
+extern int gfCharSelCancelled; // 0x0077AC04
 
 D2WinControlStrc* gpControl_00779D98; // 0x00779D98
 
@@ -530,11 +528,9 @@ char gbRealmNamesInit;                                                          
 // build: symbol ??__EgwszRealmNames@@YAXXZ 0x006CA940
 Unicode gwszRealmNames[7][0x100];                                                  // 0x00779DF0
 
-#pragma intrinsic(strcpy)
 
 extern "C" char* __cdecl strcat(char* szDest, const char* szSource);
 
-#pragma intrinsic(strcat, strlen)
 
 
 void __stdcall D2COMP_SetFlags(D2CompositeUnitStrc* pCompositeUnit, int nFlags);                                // 0x00505360
@@ -572,7 +568,6 @@ int __stdcall FOG_Decode14BitsFromString(const unsigned char* pBuffer); // 0x006
 
 static int __stdcall CHARSEL_AddCharEntry(const char* szName, const char* szStats, int nFlag, unsigned int nKeyLow, unsigned int nKeyHigh, const char* szRealm); // 0x00438AD0
 
-#pragma intrinsic(strlen)
 
 
 extern "C" __declspec(dllimport) int __stdcall FindNextFileA(void* hFindFile, D2FindDataStrc* pFindData);
@@ -2638,7 +2633,7 @@ int __stdcall CHARSEL_OnName(SMSGHANDLER_PARAMS* pMsg)
     return 1;
 }
 
-int gdwGlobal_0077AC04; // 0x0077AC04
+int gfCharSelCancelled; // 0x0077AC04
 extern int gbBattleNetConnected; // 0x0077AC08
 static int gbConnecting; // 0x0077AC0C
 

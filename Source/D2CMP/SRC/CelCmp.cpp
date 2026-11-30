@@ -986,8 +986,6 @@ extern "C" const char gszEmptyAssertText;                                       
 
 
 
-int gnShrinesTxtRecordCount; // 0x0096D46C
-
 char* __fastcall sub_0060E280_AddLinkOffset(char* pNode, int nLinkOffset);
 
 int __cdecl sub_0068A420(); // 0x0068A420
@@ -2617,22 +2615,6 @@ void D2StormListEStrc::sub_0060E390_CopyLinkOffset(const D2StormListEStrc* pSour
 {
     m_linkoffset = pSource->m_linkoffset;
     InitializeTerminator();
-}
-
-// 0x00611610
-void __stdcall sub_00611610(int nUnused1)
-{
-}
-
-// 0x00611640
-void __stdcall sub_00611640(int nUnused1)
-{
-}
-
-// 0x00641500
-int __cdecl DATATBLS_GetShrinesTxtRecordCount()
-{
-    return gnShrinesTxtRecordCount;
 }
 
 // 0x00600C00

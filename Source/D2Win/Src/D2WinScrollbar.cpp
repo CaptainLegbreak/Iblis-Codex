@@ -43,7 +43,7 @@ typedef int (__fastcall* D2WinControlFn)(D2WinControlStrc* pControl);
 
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
-extern unsigned int gdwBitMasks[]; // 0x006CE268
+extern const unsigned int gdwBitMasks[]; // 0x006CE268
 
 extern tagPOINT gtMousePosition; // 0x007D55A4
 
@@ -66,6 +66,12 @@ int __stdcall CONTROL_RemoveFromList(D2WinControlStrc* pControl); // 0x004F9310
 
 
 extern D2WinPopUpStrc* gpPopUp; // 0x0087E974
+
+// 0x00507EE0
+void __fastcall SCROLLBAR_Destroy(D2WinScrollBarStrc* pScrollBar)
+{
+    CONTROL_RemoveFromList(pScrollBar);
+}
 
 // 0x00507EF0
 extern "C" int __fastcall SCROLLBAR_GetScrollBarField48(D2WinScrollBarStrc* ptScrollbarData)

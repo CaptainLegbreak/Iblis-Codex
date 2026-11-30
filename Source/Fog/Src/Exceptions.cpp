@@ -151,7 +151,6 @@ extern "C" __declspec(dllimport) int __stdcall IsBadReadPtr(const void* lp, unsi
 
 extern "C" int __cdecl _stricmp(const char* szString1, const char* szString2); // 0x006841E9
 
-#pragma intrinsic(strlen)
 
 D2ModuleInfoStrc* __fastcall EXCEPTIONS_FindModuleByAddress(unsigned long dwAddress, D2ModuleInfoStrc* pList); // 0x0040BCB0
 

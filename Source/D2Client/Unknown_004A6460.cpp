@@ -564,7 +564,7 @@ inline void* operator new(unsigned int, void* pWhere) { return pWhere; }
 
 #define gbDownPressed_007C0290 (gaPressed[2])
 
-#define KEYCFG_X ((gnScreenWidth_0071146C - 620) / 2)
+#define KEYCFG_X ((gnScreenWidth - 620) / 2)
 
 #define KEYCFG_Y ((gnAutomapHeight - 420) / 2)
 
@@ -575,7 +575,7 @@ inline void* operator new(unsigned int, void* pWhere) { return pWhere; }
 
 const Unicode* __fastcall CMDTBL_GetKeyText(int nKey, int nArg2); // 0x00469DE0
 
-extern D2KeyConfigButtonStrc gaButtons_007246D8[3]; // 0x007246D8
+extern D2KeyConfigButtonStrc gaKeyConfigButtons[3]; // 0x007246D8
 
 extern unsigned int gdwMessageTick; // 0x007C02C8
 
@@ -593,7 +593,7 @@ extern void* gpHint_007BF202; // 0x007BF202
 
 extern void* gpHint_007BF24B; // 0x007BF24B
 
-void __fastcall SELECT_SetSelectionRect(void* pRect); // 0x00467430
+void __fastcall SELECT_SetSelectionRect(D2RectStrc* pRect); // 0x00467430
 
 struct D2MessageListStrc;
 

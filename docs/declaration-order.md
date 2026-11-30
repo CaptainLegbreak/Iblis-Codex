@@ -154,6 +154,7 @@ that starts with "no" marks a function no pin can protect.
 | 0x005E0490 | D2Game/Ai/AiThink4.cpp | the `AITHINK_TargetCallback_HighPriest` prototype | no: a prototype a header declares | at 1 of 16 shifts probed |
 | `DRLG_GenerateJungles` (0x00677880) | D2Common/DRLG/OutPlace.cpp | not found | | with the two names of D2LanguageNames.h (the include and its table) ahead of its code; the unit includes that header after its functions for this reason |
 | `WALL2_VisitRoom` (0x004DD7C0) | D2Client/GAME/Wall2.cpp | not found | | with the two names of D2LanguageNames.h ahead of its code; no other shift probed |
+| `ITEM_HandleItemFromBody` (0x004C3760) | D2Client/UNIT/Item.cpp | its `".\\UNIT\\Item.cpp"` literal, so the count ahead of the function: equal with 53 to 56 names fewer than #556 had ahead of it (measured 2026-11-29 when lane 4's item-gfx-context took the private D2PanelGfxStrc out, -10); 54 dead declarations went (22 prototypes and externs nothing in the unit uses) | no: the literal is made at the function, so no pin protects it; a change ahead of it moves it |
 | `USEITEM_DrawUseItemPanel` (0x004BFDD0) | D2Client/UI/UseItem.cpp | `gaUseItemHotspots`, needs 18-59 names ahead of it beyond the top of the declarations | no: placed among the unit's declarations where the count is 35, with a comment; the includes still count | 22 of 63 shifts after the first include (36-57); found when D2Client.h lost 22 names |
 
 "Still flips" is the number of header shifts (unused names added after the unit's first include) at which the unit

@@ -2,7 +2,6 @@
 #include "D2TextMessage.h"
 #include "D2LanguageNames.h"
 // build: symbol _gaszLanguageNames 0x00746624
-#pragma intrinsic(memset)
 
 #define TEXT_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 

@@ -63,14 +63,6 @@ void __stdcall sub_M92_EmitSinkA(D2GlideTileStrc* pRecord);
 
 void __stdcall sub_M92_EmitSinkB(unsigned char* pData, D2GlideTileStrc* pRecord);
 
-struct D2CmpSubTileBlockStrc
-{
-    char unk0x00[0x08];
-    short nValue08;
-    short nSize;
-    int unk0x0C;
-    unsigned char* pData;
-};
 
 
 
@@ -355,7 +347,7 @@ static void __stdcall SubTileCompressFloor(D2GlideTileStrc* pDst, const unsigned
 }
 
 // 0x0060D9C0
-void __stdcall SubTilePackFloor(D2CmpSubTileBlockStrc* pBlock, const unsigned char* pSrc)
+void __stdcall SubTilePackFloor(D2GlideTileStrc* pBlock, const unsigned char* pSrc)
 {
     unsigned char* pDst = (unsigned char*)FOG_Alloc(0x100, szSubTileFile, 0x185, 0);
     D2_ASSERT(pDst, 0x186);
@@ -380,8 +372,8 @@ void __stdcall SubTilePackFloor(D2CmpSubTileBlockStrc* pBlock, const unsigned ch
             nWidth -= 4;
         }
     }
-    pBlock->nValue08 = 1;
-    pBlock->nSize = 0x100;
+    pBlock->nFormat = 1;
+    pBlock->nLength = 0x100;
     pBlock->pData = pData;
 }
 

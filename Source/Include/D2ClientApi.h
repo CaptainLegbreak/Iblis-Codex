@@ -152,7 +152,7 @@ extern int gbMcpCharCreateReceived; // 0x007992E8
 extern int gbMcpCharUpgradeReceived; // 0x007992F0
 extern char gszClientCharName[16]; // 0x007A05C4
 extern int gnRecordPos; // 0x007A2784
-extern int gnAutomapHeight_007A521C; // 0x007A521C
+extern int gnAutomapHeight; // 0x007A521C
 extern D2UnitStrc* gapAiTargets[8]; // 0x007A7470
 extern int gnProgress; // 0x007BB3B4
 extern int gdwGlobal_007BC974; // 0x007BC974

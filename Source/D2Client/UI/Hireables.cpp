@@ -50,7 +50,7 @@ extern const unsigned int gdwBitMasks[]; // 0x006CE268
 void** gpHirelingRecords; // 0x007BEEAC
 
 
-void __fastcall VIEW_SetPetEntryValue(D2UnitStrc* pOwner, D2UnitStrc* pRecord, int nValue); // 0x00467410
+void __fastcall VIEW_SetPetEntryValue(D2UnitStrc* pOwner, D2UnitStrc* pPet, int nValue); // 0x00467410
 
 
 int __stdcall ITEMS_CheckItemFlag(D2UnitStrc*,unsigned int,int,const char*); // 0x006280A0

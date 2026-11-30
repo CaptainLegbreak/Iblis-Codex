@@ -2732,22 +2732,11 @@ static int __stdcall ReadAdditionalAttributes(ARCHIVEREC* pArchive, D2StormBlock
 
 #pragma pack(push, 1)
 
-struct D2WaveFormatStrc { unsigned short format, channels; unsigned int samplesPerSec, avgBytesPerSec; unsigned short blockAlign, bitsPerSample, extraSize; };
-
 struct D2WaveHeaderStrc { unsigned int tag, size, type, dataOffset, flags; };
 
 struct D2WaveBaseFormatStrc { unsigned short format, channels; unsigned int samplesPerSec, avgBytesPerSec; unsigned short blockAlign, bitsPerSample; };
 
 #pragma pack(pop)
-
-struct D2SoundBufferDescStrc { unsigned int size, flags, bufferBytes, reserved; D2WaveFormatStrc* pFormat; };
-
-struct D2DirectSoundStrc {
-    virtual long __stdcall QueryInterface() = 0;
-    virtual unsigned long __stdcall AddRef() = 0;
-    virtual unsigned long __stdcall Release() = 0;
-    virtual long __stdcall CreateSoundBuffer(D2SoundBufferDescStrc*, D2DSoundBufferStrc**, void*) = 0;
-};
 
 D2DirectSoundStrc* gpDirectSound_00778F20; // 0x00778F20
 
@@ -2792,27 +2781,27 @@ int __stdcall SFileDdaBeginEx(void* hFile, unsigned int nBufferSize, unsigned in
             D2WaveBaseFormatStrc rawFormat;
             unsigned int formatSize = chunk[0];
             if (!SFileReadFileEx2(hFile, (unsigned char*)&rawFormat, 16, 0, 0, 0, 0) || SFileSetFilePointer(hFile, formatSize - 16, 0, 1) == -1) goto invalid;
-            format.format = rawFormat.format;
-            format.channels = rawFormat.channels;
-            format.samplesPerSec = rawFormat.samplesPerSec;
-            format.avgBytesPerSec = rawFormat.avgBytesPerSec;
-            format.blockAlign = rawFormat.blockAlign;
-            format.bitsPerSample = rawFormat.bitsPerSample;
-            format.extraSize = 0;
+            format.wFormatTag = rawFormat.format;
+            format.nChannels = rawFormat.channels;
+            format.nSamplesPerSec = rawFormat.samplesPerSec;
+            format.nAvgBytesPerSec = rawFormat.avgBytesPerSec;
+            format.nBlockAlign = rawFormat.blockAlign;
+            format.wBitsPerSample = rawFormat.bitsPerSample;
+            format.cbSize = 0;
             if (!FindWaveChunk(hFile, 0x61746164, chunk)) goto invalid;
         }
         if (nOffset) nOffset %= chunk[0];
         unsigned int offset = nOffset;
         int ownsBuffer = pBuffer == 0;
         if (ownsBuffer) {
-            D2SoundBufferDescStrc desc;
+            D2DSBufferDescStrc desc;
             SMemZero(&desc, sizeof(desc));
-            desc.size = 20;
-            desc.flags = 0x80;
-            if (nFlags & 0x20) desc.flags = 0xa0;
-            if (nFlags & 0x40) desc.flags |= 0x40;
-            desc.bufferBytes = nBufferSize;
-            desc.pFormat = &format;
+            desc.dwSize = 20;
+            desc.dwFlags = 0x80;
+            if (nFlags & 0x20) desc.dwFlags = 0xa0;
+            if (nFlags & 0x40) desc.dwFlags |= 0x40;
+            desc.dwBufferBytes = nBufferSize;
+            desc.lpwfxFormat = &format;
             gpDirectSound_00778F20->CreateSoundBuffer(&desc, &pBuffer, 0);
             if (!pBuffer) return 0;
         }
@@ -2822,7 +2811,7 @@ int __stdcall SFileDdaBeginEx(void* hFile, unsigned int nBufferSize, unsigned in
         AUDIOSTREAM* node = gDdaList_00708384.NewNode(2, 0, 0);
         node->pFile = pFile;
         node->soundbuffersize = nBufferSize;
-        node->nBytesPerSec = format.avgBytesPerSec;
+        node->nBytesPerSec = format.nAvgBytesPerSec;
         node->bRestart = (nFlags >> 18) & 1;
         node->waveheadersize = chunk[1];
         node->nSize = chunk[0];
@@ -2834,7 +2823,7 @@ int __stdcall SFileDdaBeginEx(void* hFile, unsigned int nBufferSize, unsigned in
         node->writecursor = offset;
         node->pBuffer = pBuffer;
         node->bBufferOwned = ownsBuffer;
-        node->nFill = format.bitsPerSample == 8 ? 0x80 : 0;
+        node->nFill = format.wBitsPerSample == 8 ? 0x80 : 0;
         node->nRefs = 1;
         ++pFile->nRefCount;
         pBuffer->SetCurrentPosition(0);

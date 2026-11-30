@@ -1312,7 +1312,7 @@ void __stdcall TEXTURE_CelDrawEx(D2GfxDataStrc* pData, int nXPos, int nYPos, int
 }
 
 // 0x004F6510
-void __stdcall TEXTURE_CelDrawClipped(D2GfxDataStrc* pData, int nXPos, int nYPos, void* pCropRect, int eDrawMode)
+void __stdcall TEXTURE_CelDrawClipped(D2GfxDataStrc* pData, int nXPos, int nYPos, const D2BoundsStrc* pCropRect, int eDrawMode)
 {
     return gpGraphicsInterface->pfCelDrawClipped(pData, nXPos, nYPos, pCropRect, eDrawMode);
 }
@@ -2673,11 +2673,7 @@ extern "C" const char* gData_0072DA0C[15] = { // 0x0072DA0C
     "14"
 };
 
-extern "C" unsigned char gData_0072DA48[24] = { // 0x0072DA48
-    0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x9B, 0x00, 0x00, 0x00,
-    0x01, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00
-};
-#pragma comment(linker, "/alternatename:?gGfxSettings@@3UD2GfxSettingsStrc@@A=_gData_0072DA48")
+D2GfxSettingsStrc gGfxSettings = { 0, 1, 0, 155, 1, 1 }; // 0x0072DA48
 
 extern "C" struct d2data_0072DA60_t gData_0072DA60 = { // 0x0072DA60
     &WINDOW_SetScreenBuffer,
@@ -2690,24 +2686,22 @@ extern "C" struct d2data_0072DA60_t gData_0072DA60 = { // 0x0072DA60
 };
 #pragma comment(linker, "/alternatename:?gabGraphicsHelpers@@3QBEB=_gData_0072DA60")
 
-int gdwGlobal_0072DA7C = 1; // 0x0072DA7C
+int gfFixedAspectRatio = 1; // 0x0072DA7C
 
 D2GraphicsInterfaceStrc* gapGraphicsInterfaces[8] = { // 0x0072DA80
     0, &gtGdiGraphicsInterface, 0, &gtDDrawGraphicsInterface,
     &gtGlideGraphicsInterface, 0, &gtD3DGraphicsInterface, 0
 };
 
-extern const char* gszDefaultClass_0072DAA0 = "Diablo II"; // 0x0072DAA0
+extern const char* gszDefaultClass = "Diablo II"; // 0x0072DAA0
 
-extern "C" const char gData_0072DAA8[72] = "Error 1: Diablo II is unable to proceed.  Unsupported graphics mode."; // 0x0072DAA8
-#pragma comment(linker, "/alternatename:?gszRetryUnsupportedGraphics@@3QBDB=_gData_0072DAA8")
+extern const char gszRetryUnsupportedGraphics[72] = "Error 1: Diablo II is unable to proceed.  Unsupported graphics mode."; // 0x0072DAA8
 
-extern "C" const char gData_0072DAF0[72] = "Error 1: Diablo II is unable to proceed.  Unsupported graphics mode."; // 0x0072DAF0
-#pragma comment(linker, "/alternatename:?gszUnsupportedGraphics@@3QBDB=_gData_0072DAF0")
+extern const char gszUnsupportedGraphics[72] = "Error 1: Diablo II is unable to proceed.  Unsupported graphics mode."; // 0x0072DAF0
 
 int gbCursorDisplayed = 1; // 0x0072DB38
 
-extern const char* gszDefaultWindow_0072DB3C = "Diablo II"; // 0x0072DB3C
+extern const char* gszDefaultWindow = "Diablo II"; // 0x0072DB3C
 
 int ganSubtileRowXOffset[15] = { 14, 12, 10, 8, 6, 4, 2, 0, 2, 4, 6, 8, 10, 12, 14 }; // 0x0072DB48
 

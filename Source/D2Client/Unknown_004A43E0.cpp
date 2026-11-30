@@ -281,7 +281,6 @@ int __cdecl STRTABLE_GetLanguage();
 
 #define STAT_LEVEL 12
 
-struct D2SliderButtonStrc;
 
 
 
@@ -304,26 +303,11 @@ struct D2MonStatsTxt;
 
 
 
-#pragma pack(push, 2)
-
-struct D2SliderButtonStrc
-{
-    unsigned short nStringId;
-    void (__cdecl* pfnClick)();
-    int unk0x06;
-    int nLeft;
-    int nRight;
-    int nTop;
-    int nBottom;
-};
-
-
-#pragma pack(pop)
 
 
 
 
-extern D2SliderButtonStrc gaKeyConfigButtons[3]; // 0x007246D8
+extern D2KeyConfigButtonStrc gaKeyConfigButtons[3]; // 0x007246D8
 
 
 
@@ -574,7 +558,7 @@ inline void* operator new(unsigned int, void* pWhere) { return pWhere; }
 
 #define gbDownPressed_007C0290 (gaPressed[2])
 
-#define KEYCFG_X ((gnScreenWidth_0071146C - 620) / 2)
+#define KEYCFG_X ((gnScreenWidth - 620) / 2)
 
 #define KEYCFG_Y ((gnAutomapHeight - 420) / 2)
 
@@ -585,7 +569,6 @@ inline void* operator new(unsigned int, void* pWhere) { return pWhere; }
 
 const Unicode* __fastcall CMDTBL_GetKeyText(int nKey, int nArg2); // 0x00469DE0
 
-extern D2KeyConfigButtonStrc gaButtons_007246D8[3]; // 0x007246D8
 
 extern unsigned long gdwMessageTick; // 0x007C02C8
 
@@ -608,7 +591,7 @@ extern void* gpHint_007BF202; // 0x007BF202
 
 extern void* gpHint_007BF24B; // 0x007BF24B
 
-void __fastcall SELECT_SetSelectionRect(void* pRect); // 0x00467430
+void __fastcall SELECT_SetSelectionRect(D2RectStrc* pRect); // 0x00467430
 
 struct D2MessageListStrc;
 
@@ -780,7 +763,7 @@ static inline int sub_KEYCFG_ListTop()
 
 static inline int sub_KEYCFG_PanelRight()
 {
-    return KEYCFG_X + (gnScreenWidth_0071146C - KEYCFG_X * 2);
+    return KEYCFG_X + (gnScreenWidth - KEYCFG_X * 2);
 }
 
 static inline int sub_KEYCFG_IsOnUpArrow(int nX, int nY)
@@ -1432,20 +1415,20 @@ void __cdecl TEXT_DrawKeyConfigPanel()
     }
 
     const int nOldFont = D2Win_10127_SetFont(13);
-    AUTOMAP_DrawFramedBox(KEYCFG_X, KEYCFG_Y, gnScreenWidth_0071146C - 2 * KEYCFG_X, (KEYCFG_Y + 0x171) - KEYCFG_Y, 0, 1);
+    AUTOMAP_DrawFramedBox(KEYCFG_X, KEYCFG_Y, gnScreenWidth - 2 * KEYCFG_X, (KEYCFG_Y + 0x171) - KEYCFG_Y, 0, 1);
 
     D2RectStrc tRect;
     tRect.nLeft = KEYCFG_X;
     tRect.nTop = KEYCFG_Y + 3;
-    tRect.nRight = gnScreenWidth_0071146C - KEYCFG_X - 3;
+    tRect.nRight = gnScreenWidth - KEYCFG_X - 3;
     tRect.nBottom = KEYCFG_Y + 0x170;
     UI_DrawRectangleBorder(&tRect);
     tRect.nTop = KEYCFG_Y + 0x143;
     UI_DrawRectangleBorder(&tRect);
 
     D2Win_10117_DrawText(D2LANG_GetStringFromTblIndex(0xF51), KEYCFG_X + 0x12, KEYCFG_Y + 0x1E, 4, 0);
-    D2Win_10117_DrawText(D2LANG_GetStringFromTblIndex(0xF52), KEYCFG_X + 0x12 + (gnScreenWidth_0071146C - 2 * KEYCFG_X - 0x31) / 3, KEYCFG_Y + 0x1E, 4, 0);
-    D2Win_10117_DrawText(D2LANG_GetStringFromTblIndex(0xF53), KEYCFG_X + 0x12 + 2 * ((gnScreenWidth_0071146C - 2 * KEYCFG_X - 0x31) / 3), KEYCFG_Y + 0x1E, 4, 0);
+    D2Win_10117_DrawText(D2LANG_GetStringFromTblIndex(0xF52), KEYCFG_X + 0x12 + (gnScreenWidth - 2 * KEYCFG_X - 0x31) / 3, KEYCFG_Y + 0x1E, 4, 0);
+    D2Win_10117_DrawText(D2LANG_GetStringFromTblIndex(0xF53), KEYCFG_X + 0x12 + 2 * ((gnScreenWidth - 2 * KEYCFG_X - 0x31) / 3), KEYCFG_Y + 0x1E, 4, 0);
 
     int i = 0;
     while (i < sub_KEYCFG_VisibleLines() && i < gnKeyConfigEntryCount)
@@ -1465,7 +1448,7 @@ void __cdecl TEXT_DrawKeyConfigPanel()
 
         if (nIndex == gnKeyConfigSelected)
         {
-            AUTOMAP_DrawFramedBox(KEYCFG_X + 0x12, nY + 1, 3 * ((gnScreenWidth_0071146C - 2 * KEYCFG_X - 0x31) / 3), 0x12, 0, 1);
+            AUTOMAP_DrawFramedBox(KEYCFG_X + 0x12, nY + 1, 3 * ((gnScreenWidth - 2 * KEYCFG_X - 0x31) / 3), 0x12, 0, 1);
             D2Win_10117_DrawText(D2LANG_GetStringFromTblIndex(gpListEntries[nIndex].nString), KEYCFG_X + 0x1E, nY + 0x12, gbKeyCaptureActive ? 3 : 0, 0);
         }
         else
@@ -1475,12 +1458,12 @@ void __cdecl TEXT_DrawKeyConfigPanel()
 
         if (bVisible || !gnKeyConfigColumn)
         {
-            D2Win_10117_DrawText(CMDTBL_GetKeyText(gpListEntries[nIndex].nId, 1), KEYCFG_X + 0x1E + (gnScreenWidth_0071146C - 2 * KEYCFG_X - 0x31) / 3, nY + 0x12, TEXT_GetKeyConfigEntryState(nIndex, 1), 0);
+            D2Win_10117_DrawText(CMDTBL_GetKeyText(gpListEntries[nIndex].nId, 1), KEYCFG_X + 0x1E + (gnScreenWidth - 2 * KEYCFG_X - 0x31) / 3, nY + 0x12, TEXT_GetKeyConfigEntryState(nIndex, 1), 0);
         }
 
         if (bVisible || gnKeyConfigColumn)
         {
-            D2Win_10117_DrawText(CMDTBL_GetKeyText(gpListEntries[nIndex].nId, 0), KEYCFG_X + 0x1E + 2 * ((gnScreenWidth_0071146C - 2 * KEYCFG_X - 0x31) / 3), nY + 0x12, TEXT_GetKeyConfigEntryState(nIndex, 0), 0);
+            D2Win_10117_DrawText(CMDTBL_GetKeyText(gpListEntries[nIndex].nId, 0), KEYCFG_X + 0x1E + 2 * ((gnScreenWidth - 2 * KEYCFG_X - 0x31) / 3), nY + 0x12, TEXT_GetKeyConfigEntryState(nIndex, 0), 0);
         }
     }
 
@@ -1511,15 +1494,15 @@ void __cdecl TEXT_DrawKeyConfigPanel()
     {
         int nColor;
         if (m == gnKeyConfigPressedButton)
-            nColor = gaButtons_007246D8[m].nColor;
+            nColor = gaKeyConfigButtons[m].nColor;
         else
             nColor = 4;
-        D2Win_10117_DrawText(D2LANG_GetStringFromTblIndex(gaButtons_007246D8[m].nString), gaButtons_007246D8[m].nX + 10, KEYCFG_Y + ((KEYCFG_Y + 0x171) - KEYCFG_Y) - 0x12, nColor, 0);
+        D2Win_10117_DrawText(D2LANG_GetStringFromTblIndex(gaKeyConfigButtons[m].nStringId), gaKeyConfigButtons[m].nLeft + 10, KEYCFG_Y + ((KEYCFG_Y + 0x171) - KEYCFG_Y) - 0x12, nColor, 0);
     }
 
     if (GetTickCount() < gdwMessageTick + 2000)
     {
-        const int nCenterX = gnScreenWidth_0071146C / 2;
+        const int nCenterX = gnScreenWidth / 2;
         const int nTextY = KEYCFG_Y + ((KEYCFG_Y + 0x171) - KEYCFG_Y) + 0x1E;
         const int nTextX = nCenterX - D2Win_10121_GetTextWidth(D2LANG_GetStringFromTblIndex(gnMessage)) / 2;
         D2Win_10117_DrawText(D2LANG_GetStringFromTblIndex(gnMessage), nTextX, nTextY, 1, 1);

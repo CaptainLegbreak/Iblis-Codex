@@ -10,6 +10,7 @@
 #include "D2TxtTables.h"
 #include "D2Unicode.h"
 #include "D2Win32Types.h"
+#include "D2GfxTypes.h"
 #include "D2StormTypes.h"
 #include "D2ClientTypes.h"
 #include "D2ClientUi.h"
@@ -1341,8 +1342,8 @@ struct D2AutomapDrawStrc
 
 void __fastcall AUTOMAP_DrawAutomapCells(D2AutomapCellStrc* pCell, D2AutomapDrawStrc* pInfo);                  // 0x00459440
 
-// build: symbol ??__EgnAutomapHeight_007A521C@@YAXXZ 0x006CAAA0
-int gnAutomapHeight_007A521C = gnScreenHeight - 40; // 0x007A521C
+// build: symbol ??__EgnAutomapHeight@@YAXXZ 0x006CAAA0
+int gnAutomapHeight = gnScreenHeight - 40; // 0x007A521C
 
 int gnAutomapViewX;                                                                                // 0x007A5190
 
@@ -2908,7 +2909,7 @@ void __fastcall AUTOMAP_DrawAutomapCells(D2AutomapCellStrc* pCell, D2AutomapDraw
             {
                 const int nPosX = pInfo->nXOffset + nX;
                 const int nPosY = pInfo->nYOffset + nY;
-                const int nHalfHeight = gnAutomapHeight_007A521C / 2;
+                const int nHalfHeight = gnAutomapHeight / 2;
                 const int nCenterY = nHalfHeight - 10;
                 const int nHalfWidth = gnAutomapWidth / 2;
                 if (nPosX >= nHalfWidth + nShift - 0x8C && nPosX <= nHalfWidth + nShift + 0x8C && nPosY >= nHalfHeight - 0x96 && nPosY <= nHalfHeight + 0x82)
@@ -2953,7 +2954,7 @@ void __fastcall AUTOMAP_DrawAutomapCells(D2AutomapCellStrc* pCell, D2AutomapDraw
             break;
         }
 
-        D2UiRectStrc tRect;
+        D2BoundsStrc tRect;
         switch (gnAutomapMode)
         {
         case 1:
@@ -3021,7 +3022,7 @@ void __cdecl AUTOMAP_PaintAutomap()
     }
 
     const int nX = UI_GetAutomapOffsetX() / gnAutomapScale - gnAutomapWidth / 2 - nShift;
-    const int nY = UI_GetAutomapOffsetY() / gnAutomapScale - gnAutomapHeight_007A521C / 2;
+    const int nY = UI_GetAutomapOffsetY() / gnAutomapScale - gnAutomapHeight / 2;
     gnAutomapViewX = nX;
     gnAutomapViewY = nY;
     gnAutomapOffsetX = gnAutomapBaseX + nX + 0x28;
@@ -3035,7 +3036,7 @@ void __cdecl AUTOMAP_PaintAutomap()
         tInfo.nLeft = gnMiniMapX - 8;
         tInfo.nTop = gnMiniMapY - 0x10;
         tInfo.nRight = gnMiniMapX + gnAutomapWidth / 3 + 8;
-        tInfo.nBottom = gnMiniMapY + gnAutomapHeight_007A521C / 3 + 0x10;
+        tInfo.nBottom = gnMiniMapY + gnAutomapHeight / 3 + 0x10;
         tInfo.nXOffset = 4;
         tInfo.nYOffset = 8;
         gnAutomapScale = 0x14;
@@ -3045,7 +3046,7 @@ void __cdecl AUTOMAP_PaintAutomap()
         tInfo.nLeft = -0x10;
         tInfo.nTop = -0x20;
         tInfo.nRight = gnAutomapWidth + 0x10;
-        tInfo.nBottom = gnAutomapHeight_007A521C + 0x20;
+        tInfo.nBottom = gnAutomapHeight + 0x20;
         tInfo.nXOffset = 8;
         tInfo.nYOffset = 0x10;
         gnAutomapScale = 0xA;
@@ -3065,7 +3066,7 @@ void __cdecl AUTOMAP_PaintAutomap()
             tInfo.nLeft = gnMiniMapX - 0xA0;
             tInfo.nTop = gnMiniMapY - 0x64;
             tInfo.nRight = gnMiniMapX + gnAutomapWidth / 3 + 0xA0;
-            tInfo.nBottom = gnMiniMapY + gnAutomapHeight_007A521C / 3 + 0x64;
+            tInfo.nBottom = gnMiniMapY + gnAutomapHeight / 3 + 0x64;
             tInfo.nXOffset = 0x50;
             tInfo.nYOffset = 0x32;
             break;
@@ -3074,7 +3075,7 @@ void __cdecl AUTOMAP_PaintAutomap()
             tInfo.nLeft = gnMiniMapX - 0x88;
             tInfo.nTop = gnMiniMapY - 0x5A;
             tInfo.nRight = gnMiniMapX + gnAutomapWidth / 3 + 0x88;
-            tInfo.nBottom = gnMiniMapY + gnAutomapHeight_007A521C / 3 + 0x5A;
+            tInfo.nBottom = gnMiniMapY + gnAutomapHeight / 3 + 0x5A;
             tInfo.nXOffset = 0x44;
             tInfo.nYOffset = 0x2D;
             break;
@@ -3083,7 +3084,7 @@ void __cdecl AUTOMAP_PaintAutomap()
             tInfo.nLeft = gnMiniMapX - 0xB4;
             tInfo.nTop = gnMiniMapY - 0xAA;
             tInfo.nRight = gnMiniMapX + gnAutomapWidth / 3 + 0xB4;
-            tInfo.nBottom = gnMiniMapY + gnAutomapHeight_007A521C / 3 + 0xAA;
+            tInfo.nBottom = gnMiniMapY + gnAutomapHeight / 3 + 0xAA;
             tInfo.nXOffset = 0x5A;
             tInfo.nYOffset = 0x55;
             break;
@@ -3092,7 +3093,7 @@ void __cdecl AUTOMAP_PaintAutomap()
             tInfo.nLeft = gnMiniMapX - 8;
             tInfo.nTop = gnMiniMapY - 0x10;
             tInfo.nRight = gnMiniMapX + gnAutomapWidth / 3 + 8;
-            tInfo.nBottom = gnMiniMapY + gnAutomapHeight_007A521C / 3 + 0x10;
+            tInfo.nBottom = gnMiniMapY + gnAutomapHeight / 3 + 0x10;
             tInfo.nXOffset = 4;
             tInfo.nYOffset = 8;
             break;
@@ -3107,7 +3108,7 @@ void __cdecl AUTOMAP_PaintAutomap()
             tInfo.nLeft = -0xA0;
             tInfo.nTop = -0x64;
             tInfo.nRight = gnAutomapWidth + 0xA0;
-            tInfo.nBottom = gnAutomapHeight_007A521C + 0x64;
+            tInfo.nBottom = gnAutomapHeight + 0x64;
             tInfo.nXOffset = 0x50;
             tInfo.nYOffset = 0x32;
             break;
@@ -3116,7 +3117,7 @@ void __cdecl AUTOMAP_PaintAutomap()
             tInfo.nLeft = -0x88;
             tInfo.nTop = -0x5A;
             tInfo.nRight = gnAutomapWidth + 0x88;
-            tInfo.nBottom = gnAutomapHeight_007A521C + 0x5A;
+            tInfo.nBottom = gnAutomapHeight + 0x5A;
             tInfo.nXOffset = 0x44;
             tInfo.nYOffset = 0x2D;
             break;
@@ -3125,7 +3126,7 @@ void __cdecl AUTOMAP_PaintAutomap()
             tInfo.nLeft = -0xB4;
             tInfo.nTop = -0xAA;
             tInfo.nRight = gnAutomapWidth + 0xB4;
-            tInfo.nBottom = gnAutomapHeight_007A521C + 0xAA;
+            tInfo.nBottom = gnAutomapHeight + 0xAA;
             tInfo.nXOffset = 0x5A;
             tInfo.nYOffset = 0x55;
             break;
@@ -3134,7 +3135,7 @@ void __cdecl AUTOMAP_PaintAutomap()
             tInfo.nLeft = -0x10;
             tInfo.nTop = -0x20;
             tInfo.nRight = gnAutomapWidth + 0x10;
-            tInfo.nBottom = gnAutomapHeight_007A521C + 0x20;
+            tInfo.nBottom = gnAutomapHeight + 0x20;
             tInfo.nXOffset = 8;
             tInfo.nYOffset = 0x10;
             break;
@@ -4103,3 +4104,6 @@ int __fastcall AUTOMAP_RequestAtNearTarget(D2UnitStrc* pUnit, int nArg, int nArg
 }
 
 #include "gen/data/Source/D2Client/UI/automap.inc"
+
+int gnAutomapBaseX; // 0x007A5188
+int gnAutomapBaseY; // 0x007A518C
