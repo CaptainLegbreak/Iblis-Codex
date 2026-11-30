@@ -2211,13 +2211,7 @@ void __cdecl MAINMENUS_UpdateNameOk()
             const char cFirst = szText[0];
             if (cLast != '_' && cFirst != '_' && cLast != '-' && cFirst != '-')
             {
-                int nCount = 0;
-                for (int i = 0; i < nLen; i += 1)
-                {
-                    if (szText[i] == '-' || szText[i] == '_')
-                        nCount += 1;
-                }
-                if (nCount < 2)
+                if (MAINMENUS_CountNameSeparators(szText, nLen) < 2)
                     bValid = 1;
             }
         }
@@ -2425,8 +2419,6 @@ int __cdecl MAINMENUS_FreeSlots()
     gppSlots = 0;
     return 1;
 }
-
-int __stdcall sub_M121_Emit_00430600(const char* szText, int nLength) { return MAINMENUS_CountNameSeparators(szText, nLength); }
 
 // build: symbol ?gpAccountEdit@* 0x0077958C
 // build: symbol ?gpPasswordEdit@* 0x00779334

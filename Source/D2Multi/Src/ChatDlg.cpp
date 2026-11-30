@@ -2012,10 +2012,8 @@ int __fastcall CHATDLG_OnChatTime(unsigned int nTime, const char* szText)
     D2_ASSERT(szText, 0xCA4);
     if (nTime)
     {
-        const unsigned __int64 nFileTime = ((unsigned __int64)nTime + 0x2B6109100ull) * 10000000;
         _FILETIME tFileTime;
-        tFileTime.dwLowDateTime = (unsigned long)nFileTime;
-        tFileTime.dwHighDateTime = (unsigned long)(nFileTime >> 32);
+        CHATDLG_UnixTimeToFileTime(nTime, &tFileTime);
         _FILETIME tLocalTime;
         FileTimeToLocalFileTime(&tFileTime, &tLocalTime);
         char szDate[0x40];
@@ -2083,14 +2081,6 @@ int __fastcall CHATDLG_ShowChannelText(Unicode* pText)
 
     return 1;
 }
-
-int __fastcall sub_M110_Emit_0043E180(unsigned int nTime, _FILETIME* pFileTime)
-{
-    CHATDLG_UnixTimeToFileTime(nTime, pFileTime);
-    CHATDLG_FreeChatMessage((D2ChatMessageStrc*)pFileTime->dwHighDateTime);
-    return 1;
-}
-
 
 // 0x0043E660
 void __cdecl CHATDLG_UpdateOkEnabled()
