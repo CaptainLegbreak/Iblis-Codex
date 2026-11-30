@@ -1662,7 +1662,7 @@ int __fastcall QSERVER_BanAddress(D2QueueServerStrc* pServer, unsigned int* pAdd
     if (pNode && !pServer->HasMaskedKey(pNode->nAddress))
     {
         LOGMANAGER_LogWritePrefixedLine("HACK", "[HACKLIST]  Client %d at %s banned via QSBanByAddr()", pNode->iId, sub_006B013E_FormatAddress(*pAddress));
-        QSERVER_BanClient(pNode->iId, ".\\Src\\QServer\\QServer.cpp", 0x584);
+        QSERVER_BanClient(pServer, pNode->iId, ".\\Src\\QServer\\QServer.cpp", 0x584);
     }
     return 1;
 }

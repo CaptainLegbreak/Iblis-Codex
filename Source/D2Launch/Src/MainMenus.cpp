@@ -3422,8 +3422,7 @@ int __cdecl MAINMENUS_PollStatus()
         return 3;
     case 0:
 // build: symbol ?GAME_GetConnectError@* 0x00449C00
-        GAME_GetConnectError();
-        return MAINMENUS_IsListedCode() ? 2 : 0;
+        return MAINMENUS_IsListedCode(GAME_GetConnectError()) ? 2 : 0;
     }
 }
 

@@ -327,7 +327,7 @@ extern int gbHoverInBodyLoc; // 0x007BCBE8
 
 extern D2UnitStrc* gpHoverItem; // 0x007BCBF4
 
-extern int gpLastHoverItem; // 0x007BCBF8
+extern D2UnitStrc* gpLastHoverItem; // 0x007BCBF8
 
 extern D2TextHeaderStrc* gpTextHeader; // 0x007BF250
 
