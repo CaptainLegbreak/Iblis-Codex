@@ -4,6 +4,14 @@ Written by the coordinator only. Lanes: read this before starting work and after
 
 ## Current state
 
+- **Lane 11: Blizzard's names from D2R, in bulk (the user, 23:14 PT).** D2R keeps Blizzard's own name and signature for a few hundred functions, in the strings its profiling and logging macros make and in assert messages. #558 applied the first five. The user's D2R chat runs iblis-resurrected's tools/codex_names.py, which pairs D2R's self-named functions with Codex addresses (shared callees and callers, shared strings, the assert file against Codex's file, a parameter count that agrees with the signature, checked leave-one-out). It posts its proposals as **lanes/names/d2r-blizzard.csv** on coord, with the columns Codex address, current name, tier, Blizzard name, signature, D2R address, how paired.
+    - **When the file is there:** apply it in bulk (tools/bulkrename.py or your rename tool, one module per branch, through tools/bulkverify.py). The rename goes everywhere in Source, names.csv gets tier `blizzard`, and the old name is kept as an alias, as #558 did.
+    - **Rules:**
+        - A Blizzard name from D2R outranks a D2MOO or community name.
+        - Take only proposals whose pairing column shows evidence (shared callees, strings or file), not a bare score.
+        - Where the D2R signature's parameter count or types disagree with Codex's definition, rename only, and list the disagreement for lane 1.
+        - Never rename a function the D2R name doesn't fit (a different file, different callees).
+    - Branch names: lane11/blizzard-names-<module>.
 - **Lane 13: new first priority, the 32 forced-construct functions (the user, 22:49 PT).** These are the purple cells of docs/shape.svg (tools/status.py's `forced`): 20 volatile, 9 identical if/else arms, 5 __assume, 1 self-assignment, 32 functions in all. Emit helpers come second now.
     1. **Write tools/variants.py:** given a unit and a function VA, it generates source variants of that function and compiles each with `env -u TMPDIR WINEDEBUG=-all python tools/build.py --compile-only --files <unit>`. That takes about 7 s per try once a full build has run in the worktree. It keeps the first variant that is equal with the forcing construct gone, and logs every variant tried. Variants to generate: statement order, an early-dying temporary, reading through the global instead of a local copy, if/else against an early return, switch default shapes, and signed against unsigned compares.
     2. **The 5 __assume first:** inv.cpp 0x00477DD0, Window.cpp 0x004F82D0, D2WinFont.cpp 0x00502550, MissMode.cpp 0x005AF170, MonsterTbls.cpp 0x00651040. Check first whether each is Blizzard's own SASSERT or DEFAULT_UNREACHABLE (Storm.h and Fog.h); if so it's an original construct, not a forcing one.
