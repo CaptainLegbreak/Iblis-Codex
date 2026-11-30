@@ -353,6 +353,8 @@ void __cdecl MAINMENUS_UpdateTwoEditOk();                                       
 int __stdcall MAINMENUS_OnTwoEditChange(int nArg);                                                                       // 0x00436D40
 
 
+int __cdecl CHATDLG_DestroyGameListControls();                                                                                 // 0x00444E20
+
 extern D2WinControlStrc* gpControl_00779338;                                                                // 0x00779338
 
 extern D2WinControlStrc* gpControl_00779344;                                                                // 0x00779344
@@ -403,7 +405,6 @@ int gdwGlobal_00779DB8; // 0x00779DB8
 
 
 #include "BNGatewayAccess.h"
-#include "D2MultiDecls.h"
 
 
 void __cdecl CHARSEL_InitCharList(); // 0x0043AE30
@@ -481,6 +482,8 @@ void __fastcall MAINMENUS_DeleteCharFiles(D2LaunchCharEntryStrc* pEntry, const c
 
 int __stdcall sub_0043E6C0_OnError(int nArg); // 0x0043E6C0
 
+int __fastcall CHATDLG_WriteUserData(int nA, int nB, int nC, int nD); // 0x0043F5F0
+
 void __fastcall CHATDLG_ShowError(const Unicode* pText, D2LaunchCallback pfnDone); // 0x00440140
 
 void __fastcall CHATDLG_ShowTimedMessage(const Unicode* pText, D2LaunchCallback pfnDone); // 0x004401C0
@@ -506,6 +509,8 @@ extern D2WinControlStrc* gpGameText_00798BC4; // 0x00798BC4
 extern D2WinControlStrc* gpJoinPassword_00798BD8; // 0x00798BD8
 
 extern D2WinControlStrc* gpEditBox_00798C3C; // 0x00798C3C
+
+extern D2WinControlStrc* gpLevelDiffCheck; // 0x00798C40
 
 static void CHARSEL_SelectNamedSlot(const char* szName); // 0x00437CB0
 
