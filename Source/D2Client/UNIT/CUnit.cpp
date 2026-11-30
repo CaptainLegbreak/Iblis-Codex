@@ -784,7 +784,7 @@ static void CUNIT_QueueIdleMove(D2UnitStrc* pUnit)
 }
 
 // 0x00463BC0
-static void __stdcall SCMD_PlaceUnitInRoom(D2UnitStrc* pUnit, D2ActiveRoomStrc* pRoom, int nX, int nY)
+static inline void __stdcall SCMD_PlaceUnitInRoom(D2UnitStrc* pUnit, D2ActiveRoomStrc* pRoom, int nX, int nY)
 {
     if (pUnit)
         pUnit->dwFlags |= 0x22;
@@ -793,10 +793,7 @@ static void __stdcall SCMD_PlaceUnitInRoom(D2UnitStrc* pUnit, D2ActiveRoomStrc* 
     UNITROOM_AddUnitToRoom(pUnit, pRoom);
 }
 
-void __stdcall sub_G05_Emit_00463BC0(D2UnitStrc* pUnit, D2ActiveRoomStrc* pRoom, int nX, int nY)
-{
-    SCMD_PlaceUnitInRoom(pUnit, pRoom, nX, nY);
-}
+
 
 void __stdcall DUNGEON_IncreaseAlliedCountOfRoom(D2ActiveRoomStrc* pRoom); // 0x00619EE0
 
@@ -2314,10 +2311,7 @@ static void CUNIT_FreeUnit(D2UnitStrc* pUnit)
         break;
 
     case UNIT_TILE:
-        if (gpAct)
-        {
-            UNITROOM_RemoveUnitFromRoom(pUnit);
-        }
+        CUNIT_RemoveUnitFromRoom(pUnit);
         UNITS_FreeStaticPath(pUnit);
         break;
     }
@@ -2706,10 +2700,7 @@ static D2UnitStrc* __stdcall CUNIT_InitUnit(unsigned int nUnitId, int nClassId, 
 
     case 5:
         UNITS_AllocStaticPath(pUnit);
-        pUnit->dwFlags |= 0x22;
-        UNITS_InitializeStaticPath(pUnit, pRoom, nX, nY);
-        UNITS_BlockCollisionPath(pUnit, pRoom, nX, nY);
-        UNITROOM_AddUnitToRoom(pUnit, pRoom);
+        SCMD_PlaceUnitInRoom(pUnit, pRoom, nX, nY);
         break;
     }
 
@@ -3224,10 +3215,7 @@ void __fastcall CUNIT_RemoveInventoryUnits(D2UnitStrc* pUnit, int bCheckOwner)
 
 
 
-void __fastcall sub_M109_Emit_00463C60(D2UnitStrc* pUnit)
-{
-    CUNIT_RemoveUnitFromRoom(pUnit);
-}
+
 
 
 
