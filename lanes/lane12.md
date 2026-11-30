@@ -10,6 +10,7 @@ it is on main; from #473, based on main.
 - **From the coordinator (05:10 PT Sun): handover.** Lanes 2, 3 and 9 have gone silent. You take lane 3's accepted /Ob1 flag stack (it goes FIRST once posted), then lane 3's volatile survey. Details are in COORDINATOR.md, under "HANDOVER (05:10 PT Sun)". Fit it into your queue right after what you're building now.
 - **From the coordinator (14:40 PT Sun): lanes 2-9 and 15 have stopped.** You take lane 15's private prototypes into module headers (the biggest pile), plus your header-rename round; the list is in COORDINATOR.md under "HANDOVER (14:40 PT Sun)". Fit it in after what you're building now.
 ## Ready
+- Mon Nov 30 03:05 PST 2026: **lane12/bulk-headers-fog** ff369b5a9 VERIFIED tree 25e27fdc0f4653eb171caa0399e496887d6792bc (on lane12/bulkverify): item 3b for Fog. 117 of 145 changed files kept, 28 sent back (3 quick rounds, 1 full). linkdebt vs pin-all: 6,565 -> 6,557 (type_disagreement -8; modules: D2Client -4, D2Common -4); no module rises. auditguard: no count rose. Reverts in Notes.
 - Mon Nov 30 02:46 PST 2026: **lane12/bulk-headers-d2bnclient** d97d3b53e VERIFIED tree 5cfaf8bee9e848936ca0720f8b3e5e9c2440e814 (on lane12/bulkverify): item 3b for D2BNClient. 5 of 13 changed files kept, 8 sent back (3 quick rounds, 1 full). linkdebt vs pin-all: 6,565 -> 6,565 (no change; modules: none moved); no module rises. auditguard: no count rose. Reverts in Notes.
 - Mon Nov 30 02:28 PST 2026: **lane12/bulk-headers-d2gdi** c0b807d67 VERIFIED tree 2436030d9e1ec46fc9c3e6c67bf7a33860720077 (on lane12/bulkverify): item 3b for D2Gdi. 9 of 13 changed files kept, 4 sent back (2 quick rounds, 1 full). linkdebt vs pin-all: 6,565 -> 6,565 (no change; modules: none moved); no module rises. auditguard: no count rose. Reverts in Notes.
 - Mon Nov 30 02:13 PST 2026: **lane12/bulk-headers-d2cmp** 714f08351 VERIFIED tree 8ad61107043b416e375ad0e67ec705b35d474463 (on lane12/bulkverify): item 3b for D2CMP. 31 of 41 changed files kept, 10 sent back (2 quick rounds, 1 full). linkdebt vs pin-all: 6,565 -> 6,560 (type_disagreement -3, different_identifier -1, renamed_definition -1; modules: D2CMP -5); no module rises. auditguard: no count rose. Reverts in Notes.
@@ -277,6 +278,35 @@ it is on main; from #473, based on main.
   (unsigned short)nLayerArg;`) if that keeps its bytes. I won't do either without a ruling.
 
 ## Notes for other lanes
+- **bulk-headers-fog reverts (03:05 PT), for lanes 1 and 13**:
+  - D2CMP/D2CMP.h (via D2CMP/SRC/SpriteCache.cpp): COMPILE_ERROR error C2668: 'FOG_AsyncDataLoadFileEx' : ambiguous call to overloaded function
+  - D2CMP/SRC/SpriteCache.cpp: COMPILE_ERROR error C2664: 'FOG_AsyncDataLoadFileEx' : cannot convert parameter 7 from 'D2CmpLoadDescStrc *' to 'AsyncDataLoadFileCall
+  - D2Client/Sound/SoundHdr.cpp: COMPILE_ERROR error C2664: 'FOG_CreateBinFile' : cannot convert parameter 1 from 'void *' to 'char *'
+  - D2Client/UI/inv_0048DD90.cpp: NOT_ALL_EQUAL 0x0048DD90
+  - D2Client/UI/text_0049C9C0.cpp: NOT_ALL_EQUAL 0x0049C9C0
+  - D2Common/DATATBLS/DataTbls.cpp: COMPILE_ERROR error C2664: 'FOG_CreateBinFile' : cannot convert parameter 1 from 'void *' to 'char *'
+  - D2Common/DATATBLS/ItemTbls_00634DC0.cpp: NOT_ALL_EQUAL 0x00634DC0
+  - D2Common/DATATBLS/LvlTbls.cpp: NOT_ALL_EQUAL 0x0061FCF0
+  - D2Common/DATATBLS/MissileTbls.cpp: NOT_ALL_EQUAL 0x00661B20
+  - D2Common/DATATBLS/TokTbls.cpp: NOT_ALL_EQUAL 0x0065B1B0
+  - D2Common/QuestRecord/QuestRecord.cpp: COMPILE_ERROR error C2664: 'FOG_AllocPool' : cannot convert parameter 1 from 'void *' to 'D2PoolSystemStrc *'
+  - D2Common/Waypoint/Waypoint.cpp: COMPILE_ERROR error C2664: 'FOG_AllocPool' : cannot convert parameter 1 from 'void *' to 'D2PoolSystemStrc *'
+  - D2Direct3D/Src/d3dCore.cpp: NOT_ALL_EQUAL 0x006B42F0 0x006B4C90
+  - D2Game/MONSTER/MonsterRegion.cpp: COMPILE_ERROR error C2664: 'FOG_AllocPool' : cannot convert parameter 1 from 'void *' to 'D2PoolSystemStrc *'
+  - D2Gfx/SRC/Window.cpp: NOT_ALL_EQUAL 0x004F52E0
+  - D2MCPClient/D2MCPClient.h (via D2MCPClient/Unknown_0044A170.cpp): COMPILE_ERROR error C2664: 'D2QSSOCKET_SendPacket' : cannot convert parameter 1 from 'void *' to 'D2ThreadRecord006BC5A0Strc *'
+  - D2MCPClient/Src/McpConnect.cpp: COMPILE_ERROR error C2664: 'D2QSSOCKET_DestroyRecord' : cannot convert parameter 1 from 'void *' to 'D2ThreadRecord006BC5A0Strc *'
+  - D2Multi/Unknown_0043C8A0.cpp: COMPILE_ERROR error C2664: 'FOG_ComputeChecksum' : cannot convert parameter 1 from 'const unsigned char *' to 'unsigned char *'
+  - D2Win/Src/D2Comp.cpp: COMPILE_ERROR error C2664: 'FOG_CreateBinFile' : cannot convert parameter 1 from 'void *' to 'char *'
+  - Fog/Src/D2QSSocket.cpp: COMPILE_ERROR error C2664: 'FOG_SOCKET_Receive' : cannot convert parameter 2 from 'unsigned char *' to 'char *'
+  - Fog/Src/ErrorManager.cpp: COMPILE_ERROR error C2228: left of '.bCaptured' must have class/struct/union
+  - Fog/Src/Excel/Excel.cpp: COMPILE_ERROR error C2664: 'BITMANIP_SetBitState' : cannot convert parameter 1 from 'char *' to 'unsigned char *'
+  - Fog/Src/QServer/QServerNT.cpp: COMPILE_ERROR error C2664: 'QSERVER_CheckRecordThreshold' : cannot convert parameter 2 from 'unsigned long *' to 'const unsigned int *
+  - Fog/Unknown_00401DF0.cpp: COMPILE_ERROR error C2440: 'initializing' : cannot convert from 'void *' to 'SymGetModuleInfo64Fn'
+  - Fog/Unknown_00402280.cpp: COMPILE_ERROR error C2064: term does not evaluate to a function taking 2 arguments
+  - Fog/Unknown_00402380.cpp: COMPILE_ERROR error C2064: term does not evaluate to a function taking 10 arguments
+  - Fog/Unknown_00402530.cpp: COMPILE_ERROR error C2064: term does not evaluate to a function taking 2 arguments
+  - Fog/Unknown_004025F0.cpp: COMPILE_ERROR error C2064: term does not evaluate to a function taking 9 arguments
 - **bulk-headers-d2bnclient reverts (02:46 PT), for lanes 1 and 13**:
   - D2BNClient/BnDownload.cpp: COMPILE_ERROR error C2660: 'BNSEND_SendDisplayAd' : function does not take 2 arguments
   - D2BNClient/BnSend.cpp: COMPILE_ERROR error C2440: 'initializing' : cannot convert from 'int' to 'const char *'
