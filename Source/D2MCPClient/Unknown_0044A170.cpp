@@ -56,6 +56,8 @@ struct Unicode;
 
 #include "D2SCmdArgs.h"
 #include "D2GameApi.h"
+#include "D2MCPClientApi.h"
+#include "D2MCPClientApi2.h"
 
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(); // 0x006CC260
@@ -98,10 +100,6 @@ unsigned short gwMcpRequestId; // 0x00798F8C
 
 
 
-void __stdcall CHATDLG_SetMcpServerAddressReceived(int nValue); // 0x00449DD0
-
-
-
 void __stdcall GAME_StripColorCodes(Unicode* pText); // 0x0044B230
 
 
@@ -128,13 +126,6 @@ struct D2GameDataTableStrc;
 struct D2ClientInterfaceStrc;
 
 typedef void (__fastcall* D2McpCallback)(int nId, unsigned int nSize, const unsigned char* pData);
-
-
-
-void __stdcall CHATDLG_SetMcpCharLevel(int nValue);                                                           // 0x00449E30
-
-
-void __stdcall MCPCONNECT_SetPacket(const char* pData, int nSize);                                     // 0x00449E70
 
 
 
@@ -303,22 +294,6 @@ int __fastcall WINMAIN_IgnoreMcpPacket(void* pPacket, int nSize)
 
 extern "C" __declspec(dllimport) int __stdcall SetEvent(void* hEvent);                                      // 0x006CC130
 
-
-void __stdcall CHATDLG_SetCharDeleteReceived(int nValue);                                                           // 0x00449C60
-
-void __stdcall CHATDLG_SetCharUpgradeReceived(int nValue);                                                           // 0x00449C80
-
-void __stdcall CHATDLG_SetMcpPacket0BReceived(int nValue);                                                           // 0x00449C90
-
-void __stdcall CHATDLG_SetMcpPacket0CReceived(int nValue);                                                           // 0x00449CC0
-
-void __stdcall CHATDLG_SetMcpTexts(int nResult, const char* szText1, const char* szText2);                // 0x00449D10
-
-void __stdcall CHATDLG_SetMcpPacket0DReceived(int nValue);                                                           // 0x00449D90
-
-void __stdcall CHATDLG_SetMcpPacket0FReceived(int nValue);                                                           // 0x00449DB0
-
-extern void* ghConnectEvent;                                                                       // 0x007992EC
 
 extern D2McpCallbackFn gpfnMcpPacket08Callback; // 0x007992F8
 
