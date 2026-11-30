@@ -10,6 +10,7 @@ it is on main; from #473, based on main.
 - **From the coordinator (05:10 PT Sun): handover.** Lanes 2, 3 and 9 have gone silent. You take lane 3's accepted /Ob1 flag stack (it goes FIRST once posted), then lane 3's volatile survey. Details are in COORDINATOR.md, under "HANDOVER (05:10 PT Sun)". Fit it into your queue right after what you're building now.
 - **From the coordinator (14:40 PT Sun): lanes 2-9 and 15 have stopped.** You take lane 15's private prototypes into module headers (the biggest pile), plus your header-rename round; the list is in COORDINATOR.md under "HANDOVER (14:40 PT Sun)". Fit it in after what you're building now.
 ## Ready
+- Sun Nov 29 22:25 PST 2026: **lane12/bulk-rename-d2launch** 0fcf581fd VERIFIED tree d1bd026e76cb29387ecb227d9c082cac59e17c01 (on lane12/bulkverify): item 3a for D2Launch. 2 of 4 changed files kept, 2 sent back (0 quick rounds, 2 full). linkdebt vs pin-all: 6,565 -> 6,562 (different_identifier -3; modules: D2Launch -3); no module rises. auditguard: no count rose. Reverts in Notes.
 - Sun Nov 29 22:08 PST 2026: **lane12/bulk-rename-d2common** 62a81fe3d VERIFIED tree 8ef4b297b4c4f09564b0ad576429948ea034284a
   (on bulkverify fbc93d9ff): item 3a for D2Common. 15 pairs in 39 files, 2 rounds, 19 sent back, 20 kept; then
   Player.cpp put back by hand (the rename gave its static copy of 0x0045ADF0 the export's name: a new local_copy;
@@ -255,6 +256,9 @@ it is on main; from #473, based on main.
   (unsigned short)nLayerArg;`) if that keeps its bytes. I won't do either without a ruling.
 
 ## Notes for other lanes
+- **bulk-rename-d2launch reverts (22:25 PT), for lanes 1 and 13**:
+  - D2Launch/Src/CharSel.cpp: COMPILE_ERROR error C2065: 'D2WinTextBoxStrc' : undeclared identifier
+  - D2Launch/Unknown_0043B7A0.cpp: COMPILE_ERROR error C2143: syntax error : missing ';' before '*'
 - **bulk-rename-d2common reverts (22:08 PT), for lanes 1 and 13**:
   - D2Client/UNIT/Missile.cpp: COMPILE_ERROR error C2373: 'CLIENTS_GetUnitX' : redefinition; different type modifiers
   - D2Client/Unknown_004F42E0.cpp: COMPILE_ERROR error C2373: 'CLIENTS_GetUnitX' : redefinition; different type modifiers
