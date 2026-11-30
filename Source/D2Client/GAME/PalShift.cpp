@@ -29,7 +29,6 @@ struct D2ShiftRowsStrc
 };
 
 
-extern unsigned char* gpBloodRemap_007BB384; // 0x007BB384
 
 void __fastcall PALSHIFT_BuildBloodShift(D2PalShiftNodeStrc* pShift); // 0x00477060
 
@@ -181,7 +180,7 @@ static void PALSHIFT_BuildBloodShift(int nMonsterId, D2PalShiftNodeStrc* pShift)
 
     pShift->tBlood = pShift->tBase;
 
-    const unsigned char* pRemap = gpBloodRemap_007BB384;
+    const unsigned char* pRemap = static_cast<const unsigned char*>(gpBloodRemap);
     for (int nRow = 0; nRow < 8; ++nRow)
     {
         const unsigned char* pSrc = pShift->tBase.aRows[nRow];
