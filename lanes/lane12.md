@@ -10,6 +10,7 @@ it is on main; from #473, based on main.
 - **From the coordinator (05:10 PT Sun): handover.** Lanes 2, 3 and 9 have gone silent. You take lane 3's accepted /Ob1 flag stack (it goes FIRST once posted), then lane 3's volatile survey. Details are in COORDINATOR.md, under "HANDOVER (05:10 PT Sun)". Fit it into your queue right after what you're building now.
 - **From the coordinator (14:40 PT Sun): lanes 2-9 and 15 have stopped.** You take lane 15's private prototypes into module headers (the biggest pile), plus your header-rename round; the list is in COORDINATOR.md under "HANDOVER (14:40 PT Sun)". Fit it in after what you're building now.
 ## Ready
+- Mon Nov 30 15:57 PST 2026: **lane12/bulk-types-d2game-2** 80dd7250b VERIFIED tree 5a7929977b62b0c469f12a62f4ca76034ee4491a (on lane12/bulkverify-3): item 3c for D2Game. 15 of 15 changed files kept, 0 sent back (1 quick rounds, 1 full). linkdebt vs main #562: 5,424 -> 5,405 (type_disagreement -19; modules: D2Game -19); no module rises. auditguard: no count rose. Reverts in Notes.
 - Mon Nov 30 15:26 PST 2026: **lane12/bulk-headers-d2gfx-2** 6c5309502 VERIFIED tree e0c642a07dbc42ac54cb5280988199250959e6b4 (on lane12/bulkverify-3): item 3b for D2Gfx. 29 of 38 changed files kept, 9 sent back (3 quick rounds, 1 full). linkdebt vs main #562: 5,424 -> 5,424 (no change; modules: none moved); no module rises. auditguard: no count rose. Reverts in Notes.
 - Mon Nov 30 15:08 PST 2026: **lane12/bulk-headers-d2ddraw-2** 91ae9fd1d VERIFIED tree d4b30b73988468f16e83d42788b8e14a1701edd0 (on lane12/bulkverify-3): item 3b for D2DDraw. 6 of 8 changed files kept, 2 sent back (2 quick rounds, 1 full). linkdebt vs main #562: 5,424 -> 5,424 (no change; modules: none moved); no module rises. auditguard: no count rose. Reverts in Notes.
 - Mon Nov 30 14:58 PST 2026: **lane12/bulk-headers-d2mcpclient-2** 019e898f7 VERIFIED tree 8214f51474def665b21e8b9bffa9138aceee2174 (on lane12/bulkverify-3): item 3b for D2MCPClient. 3 of 6 changed files kept, 3 sent back (2 quick rounds, 1 full). linkdebt vs main #562: 5,424 -> 5,424 (no change; modules: none moved); no module rises. auditguard: no count rose. Reverts in Notes.
@@ -249,6 +250,48 @@ it is on main; from #473, based on main.
   (unsigned short)nLayerArg;`) if that keeps its bytes. I won't do either without a ruling.
 
 ## Notes for other lanes
+- **bulk-types-d2game reverts (15:57 PT), for lanes 1 and 13**:
+  - D2Game/Ai/AiThink4.cpp: 0x005EABF0 AITHINK_ShadowMasterCanUseSkill keeps its own type (the unit changes with the definition's)
+  - D2Game/Ai/AiThink4.cpp: 0x005DC380 AIUTIL_GetDistanceToCoordinates_FullUnitSize keeps its own type (the unit changes with the definition's)
+  - D2Game/Ai/AiThink4.cpp: 0x005DC380 AIUTIL_GetDistanceToCoordinates_FullUnitSize keeps its own type (the unit changes with the definition's)
+  - D2Game/Ai/AiThink4.cpp: 0x0058BC40 ACT5Q4_OnNihlathakActivated keeps its own type (the unit changes with the definition's)
+  - D2Game/Ai/AiThink4.cpp: 0x005DF850 AITACTICS_UseSkillInRange keeps its own type (the unit changes with the definition's)
+  - D2Game/Ai/AiThink4.cpp: 0x0053DFF0 D2GAME_SendPacket0x8A keeps its own type (the unit changes with the definition's)
+  - D2Game/Ai/AiThink4.cpp: 0x005A6190 MONSTERMODE_GetAiParamFromUnit keeps its own type (the unit changes with the definition's)
+  - D2Game/Ai/AiThink4.cpp: 0x005A6260 MONSTERMODE_SetVelocityParams keeps its own type (the unit changes with the definition's)
+  - D2Game/Ai/AiUtil.cpp: 0x00619790 DUNGEON_GetAdjacentRoomsListFromRoom keeps its own type (the unit changes with the definition's)
+  - D2Game/GAME/CCmd.cpp: 0x0052B4F0 SERVER_HackListClient keeps its own type (the unit changes with the definition's)
+  - D2Game/GAME/CCmd.cpp: 0x0052E9B0 GAME_HandleGameListRequest keeps its own type (the unit changes with the definition's)
+  - D2Game/GAME/Clients.cpp: 0x00619790 DUNGEON_GetAdjacentRoomsListFromRoom keeps its own type (the unit changes with the definition's)
+  - D2Game/GAME/Clients.cpp: 0x0053BC50 D2GAME_PACKETS_SendPacket0x07 keeps its own type (the unit changes with the definition's)
+  - D2Game/GAME/Game.cpp: 0x00424E40 SBigDel keeps its own type (the unit changes with the definition's)
+  - D2Game/GAME/Game.cpp: 0x0052DFB0 GAME_SendUnitRemovalToClient keeps its own type (the unit changes with the definition's)
+  - D2Game/GAME/Game.cpp: 0x00539DA0 ClientRemoveFromGame keeps its own type (the unit changes with the definition's)
+  - D2Game/GAME/Game.cpp: 0x0053B1B0 D2GAME_PACKETS_SendGameListEntry keeps its own type (the unit changes with the definition's)
+  - D2Game/GAME/Game.cpp: 0x0052B2D0 SERVER_ReadGamePacket keeps its own type (the unit changes with the definition's)
+  - D2Game/GAME/Game.cpp: 0x0052B2F0 SERVER_ReadSystemPacket keeps its own type (the unit changes with the definition's)
+  - D2Game/GAME/Game.cpp: 0x0052B310 SERVER_ReadAdminPacket keeps its own type (the unit changes with the definition's)
+  - D2Game/GAME/Game.cpp: 0x00622E70 UNITS_GetInventoryGoldLimit keeps its own type (the unit changes with the definition's)
+  - D2Game/GAME/Game.cpp: 0x0052B330 SERVER_SendPacketToClient keeps its own type (the unit changes with the definition's)
+  - D2Game/GAME/Game.cpp: 0x00619790 DUNGEON_GetAdjacentRoomsListFromRoom keeps its own type (the unit changes with the definition's)
+  - D2Game/GAME/Game.cpp: 0x00564A00 TASK_QueueGame keeps its own type (the unit changes with the definition's)
+  - D2Game/GAME/Level.cpp: 0x0053BC50 D2GAME_PACKETS_SendPacket0x07 keeps its own type (the unit changes with the definition's)
+  - D2Game/GAME/Level.cpp: 0x0053BC90 D2GAME_PACKETS_SendPacket0x08 keeps its own type (the unit changes with the definition's)
+  - D2Game/GAME/Level.cpp: 0x00619790 DUNGEON_GetAdjacentRoomsListFromRoom keeps its own type (the unit changes with the definition's)
+  - D2Game/GAME/SCmd.cpp: 0x0052B330 SERVER_SendPacketToClient keeps its own type (the unit changes with the definition's)
+  - D2Game/GAME/Task.cpp: 0x00539DA0 ClientRemoveFromGame keeps its own type (the unit changes with the definition's)
+  - D2Game/ITEMS/ItemMode.cpp: 0x0062A360 D2COMMON_11079_Return0 keeps its own type (the unit changes with the definition's)
+  - D2Game/ITEMS/ItemMode.cpp: 0x0063C550 D2COMMON_10267_Return keeps its own type (the unit changes with the definition's)
+  - D2Game/ITEMS/ItemMode.cpp: 0x00628320 ITEMS_SetItemCell keeps its own type (the unit changes with the definition's)
+  - D2Game/ITEMS/ItemMode.cpp: 0x006282D0 ITEMS_SetCellOverlap keeps its own type (the unit changes with the definition's)
+  - D2Game/ITEMS/ItemMode.cpp: 0x005608C0 ITEMMODE_MoveExcessBeltItems keeps its own type (the unit changes with the definition's)
+  - D2Game/ITEMS/ItemMode.cpp: 0x005458E0 QUESTS_SendLogUpdate keeps its own type (the unit changes with the definition's)
+  - D2Game/ITEMS/ItemMode.cpp: 0x0053D010 D2GAME_UpdateClientItem keeps its own type (the unit changes with the definition's)
+  - D2Game/ITEMS/ItemMode.cpp: 0x00552F60 SUNIT_GetServerUnit keeps its own type (the unit changes with the definition's)
+  - D2Game/ITEMS/ItemMode.cpp: 0x00555DA0 D2GAME_GetFreeSpaceEx keeps its own type (the unit changes with the definition's)
+  - D2Game/ITEMS/ItemMode.cpp: 0x00558AA0 D2GAME_DropItem keeps its own type (the unit changes with the definition's)
+  - D2Game/ITEMS/ItemMode.cpp: 0x0055BF50 ITEMMODE_ClearTargetingFlags keeps its own type (the unit changes with the definition's)
+  - ... 103 more in the branch's report
 - **bulk-headers-d2gfx reverts (15:26 PT), for lanes 1 and 13**:
   - D2Client/D2Client.h (via D2Client/UNIT/Item.cpp): NOT_ALL_EQUAL 0x004C4740
   - D2Client/GAME/Wall2.cpp: COMPILE_ERROR error C2665: 'D2GFX_FloorTileDraw' : none of the 2 overloads could convert all the argument types
