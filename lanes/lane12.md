@@ -10,6 +10,7 @@ it is on main; from #473, based on main.
 - **From the coordinator (05:10 PT Sun): handover.** Lanes 2, 3 and 9 have gone silent. You take lane 3's accepted /Ob1 flag stack (it goes FIRST once posted), then lane 3's volatile survey. Details are in COORDINATOR.md, under "HANDOVER (05:10 PT Sun)". Fit it into your queue right after what you're building now.
 - **From the coordinator (14:40 PT Sun): lanes 2-9 and 15 have stopped.** You take lane 15's private prototypes into module headers (the biggest pile), plus your header-rename round; the list is in COORDINATOR.md under "HANDOVER (14:40 PT Sun)". Fit it in after what you're building now.
 ## Ready
+- Mon Nov 30 11:04 PST 2026: **lane12/bulk-rename-d2launch-2** e3c0a808f VERIFIED tree 0f9b851598b34d1f37f726f639caa86e11fbd563 (on lane12/bulkverify-2): item 3a for D2Launch. 1 of 3 changed files kept, 2 sent back (2 quick rounds, 1 full). linkdebt vs main #561: 5,546 -> 5,522 (different_identifier -24; modules: D2Launch -24); no module rises. auditguard: no count rose. Reverts in Notes.
 - Mon Nov 30 10:54 PST 2026: **lane12/bulk-rename-d2game-2** 9f907cd66 VERIFIED tree 7529c3c00653f71f7a562039d293503dbf0d9144 (on lane12/bulkverify-2): item 3a for D2Game. 3 of 17 changed files kept, 14 sent back (2 quick rounds, 1 full). linkdebt vs main #561: 5,546 -> 5,542 (different_identifier -4; modules: D2Client -3, D2Game -1); no module rises. auditguard: no count rose. Reverts in Notes.
 - Mon Nov 30 10:43 PST 2026: **lane12/bulk-rename-d2client-2** a271ddee5 VERIFIED tree 7e867c9d3f81542f824259673727025785cec2de (on lane12/bulkverify-2): item 3a for D2Client. 5 of 53 changed files kept, 48 sent back (3 quick rounds, 1 full). linkdebt vs main #561: 5,546 -> 5,536 (different_identifier -10; modules: D2Client -10); no module rises. auditguard: no count rose. Reverts in Notes.
 - Mon Nov 30 10:25 PST 2026: **lane12/bulk-rename-d2sound-2** 9012e7b43 VERIFIED tree 2220792cd4e7dc7c049bb6966d0777f630d065dc (on lane12/bulkverify-2): item 3a for D2Sound. 1 of 3 changed files kept, 2 sent back (2 quick rounds, 1 full). linkdebt vs main #561: 5,546 -> 5,544 (different_identifier -2; modules: D2Sound -2); no module rises. auditguard: no count rose. Reverts in Notes.
@@ -254,6 +255,9 @@ it is on main; from #473, based on main.
   (unsigned short)nLayerArg;`) if that keeps its bytes. I won't do either without a ruling.
 
 ## Notes for other lanes
+- **bulk-rename-d2launch reverts (11:04 PT), for lanes 1 and 13**:
+  - D2Client/Unknown_0044BA20.cpp: COMPILE_ERROR error C3861: 'D2WIN_SetResolution': identifier not found
+  - D2Launch/Src/MainMenus.cpp: COMPILE_ERROR error C2036: 'D2CelFileStrc *' : unknown size
 - **bulk-rename-d2game reverts (10:54 PT), for lanes 1 and 13**:
   - D2Client/UNIT/Item.cpp: NOT_ALL_EQUAL 0x004C3C00
   - D2Client/UNIT/Missile.cpp: NOT_ALL_EQUAL 0x004D7880
