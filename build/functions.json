@@ -13897,7 +13897,7 @@
   ["0x0065C180", 104, "verified", "?DATATBLS_GetInventoryRect@@YGXHHPAUD2InvRectStrc@@@Z"],
   ["0x0065C1F0", 117, "verified", "?DATATBLS_GetInventoryGridInfo@@YGXHHPAUD2InventoryGridInfoStrc@@@Z"],
   ["0x0065C270", 131, "verified", "?DATATBLS_GetInventoryComponentGrid@@YGXHHPAUD2InvCompGridStrc@@H@Z"],
-  ["0x0065C300", 13, "verified", "?DATATBLS_GetRecord16@@YGPAUD2Record16Strc@@PAU1@H@Z"],
+  ["0x0065C300", 13, "verified", "?DATATBLS_GetInventoryIndex@@YGHHH@Z"],
   ["0x0065C310", 66, "verified", "QUESTRECORD_GetQuestState"],
   ["0x0065C360", 60, "verified", "QUESTRECORD_SetQuestState"],
   ["0x0065C3A0", 60, "verified", "QUESTRECORD_ClearQuestState"],

@@ -69385,7 +69385,7 @@
     {
      "va": "0x0065C300",
      "length": 13,
-     "name": "?DATATBLS_GetRecord16@@YGPAUD2Record16Strc@@PAU1@H@Z"
+     "name": "?DATATBLS_GetInventoryIndex@@YGHHH@Z"
     }
    ]
   },

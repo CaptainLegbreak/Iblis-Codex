@@ -13567,7 +13567,7 @@ address,name,source,alias
 0x0065C180,DATATBLS_GetInventoryRect,d2moo,
 0x0065C1F0,DATATBLS_GetInventoryGridInfo,d2moo,
 0x0065C270,DATATBLS_GetInventoryComponentGrid,d2moo,
-0x0065C300,DATATBLS_GetRecord16,inferred,
+0x0065C300,DATATBLS_GetInventoryIndex,inferred,
 0x0065C310,QUESTRECORD_GetQuestState,d2moo,
 0x0065C360,QUESTRECORD_SetQuestState,d2moo,
 0x0065C3A0,QUESTRECORD_ClearQuestState,d2moo,
