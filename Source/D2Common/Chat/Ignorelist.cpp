@@ -1030,12 +1030,7 @@ inline void D2CommonChatIgnoreListStrc::operator delete(void* pMemory)
     SMemFree(pMemory, "delete", -1, 0);
 }
 
-struct D2CmpStringStrc
-{
-    const char* szText;
-
-    int EqualsNoCase(const D2CmpStringStrc* pOther); // 0x0060DD20
-};
+#include "D2CmpString.h"
 
 // 0x0060DD20
 int D2CmpStringStrc::EqualsNoCase(const D2CmpStringStrc* pOther)
