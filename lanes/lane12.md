@@ -290,6 +290,55 @@ it is on main; from #473, based on main.
   (unsigned short)nLayerArg;`) if that keeps its bytes. I won't do either without a ruling.
 
 ## Notes for other lanes
+- **bulk-types-d2game: declarations left with their own type (the unit changes with the definition's), by unit; typeagree --halve in the module reruns lists them by address**:
+  - D2Game/Ai/AiThink4.cpp: 8 of its declarations keep their own type
+  - D2Game/Ai/AiUtil.cpp: 1 of its declarations keep their own type
+  - D2Game/GAME/CCmd.cpp: 2 of its declarations keep their own type
+  - D2Game/GAME/Clients.cpp: 3 of its declarations keep their own type
+  - D2Game/GAME/Game.cpp: 11 of its declarations keep their own type
+  - D2Game/GAME/Level.cpp: 3 of its declarations keep their own type
+  - D2Game/GAME/SCmd.cpp: 1 of its declarations keep their own type
+  - D2Game/GAME/Task.cpp: 1 of its declarations keep their own type
+  - D2Game/ITEMS/ItemMode.cpp: 29 of its declarations keep their own type
+  - D2Game/ITEMS/Items.cpp: 2 of its declarations keep their own type
+  - D2Game/ITEMS/ItemsMagic.cpp: 1 of its declarations keep their own type
+  - D2Game/MISSILES/MissMode.cpp: 4 of its declarations keep their own type
+  - D2Game/MONSTER/MonsterEval.cpp: 1 of its declarations keep their own type
+  - D2Game/MONSTER/MonsterRegion.cpp: 1 of its declarations keep their own type
+  - D2Game/MONSTER/MonsterSpawn.cpp: 1 of its declarations keep their own type
+  - D2Game/OBJECTS/ObjMode.cpp: 6 of its declarations keep their own type
+  - D2Game/OBJECTS/Objects.cpp: 2 of its declarations keep their own type
+  - D2Game/PLAYER/Player.cpp: 1 of its declarations keep their own type
+  - D2Game/PLAYER/PlayerPets.cpp: 1 of its declarations keep their own type
+  - D2Game/PLAYER/PlrModes.cpp: 4 of its declarations keep their own type
+  - D2Game/PLAYER/PlrMsg.cpp: 3 of its declarations keep their own type
+  - D2Game/PLAYER/PlrSave.cpp: 12 of its declarations keep their own type
+  - D2Game/PLAYER/PlrSave2.cpp: 4 of its declarations keep their own type
+  - D2Game/PLAYER/PlrTrade.cpp: 2 of its declarations keep their own type
+  - D2Game/Quests/QUESTS.CPP: 5 of its declarations keep their own type
+  - D2Game/Quests/a1q4.cpp: 1 of its declarations keep their own type
+  - D2Game/Quests/a3q0.cpp: 1 of its declarations keep their own type
+  - D2Game/Quests/a3q1.cpp: 1 of its declarations keep their own type
+  - D2Game/Quests/a3q4.cpp: 1 of its declarations keep their own type
+  - D2Game/Quests/a4q1.cpp: 1 of its declarations keep their own type
+  - D2Game/SKILLS/SkillAss.cpp: 1 of its declarations keep their own type
+  - D2Game/SKILLS/SkillBar.cpp: 1 of its declarations keep their own type
+  - D2Game/SKILLS/SkillDruid.cpp: 2 of its declarations keep their own type
+  - D2Game/SKILLS/SkillItem.cpp: 4 of its declarations keep their own type
+  - D2Game/SKILLS/SkillMonst.cpp: 1 of its declarations keep their own type
+  - D2Game/SKILLS/SkillNec.cpp: 2 of its declarations keep their own type
+  - D2Game/SKILLS/Skills.cpp: 2 of its declarations keep their own type
+  - D2Game/UNIT/Party.cpp: 2 of its declarations keep their own type
+  - D2Game/UNIT/PlayerList.cpp: 1 of its declarations keep their own type
+  - D2Game/UNIT/SUNITNPC.CPP: 3 of its declarations keep their own type
+  - D2Game/UNIT/SUnit.cpp: 3 of its declarations keep their own type
+  - D2Game/UNIT/SUnitDmg.cpp: 5 of its declarations keep their own type
+  - D2Game/UNIT/SUnitInactive.cpp: 2 of its declarations keep their own type
+  - D2Game/UNIT/SUnitMsg.cpp: 1 of its declarations keep their own type
+  - D2Game/UNIT/sunitproxy.cpp: 1 of its declarations keep their own type
+  - D2Game/Unknown_0054DAC0.cpp: 3 of its declarations keep their own type
+  - D2Game/Unknown_00570420.cpp: 2 of its declarations keep their own type
+  - D2Game/Unknown_005EFB80.cpp: 1 of its declarations keep their own type
 - **bulk-types-d2game reverts (05:40 PT), for lanes 1 and 13**:
   - none
 - **bulk-types-d2client reverts (05:04 PT), for lanes 1 and 13**:
