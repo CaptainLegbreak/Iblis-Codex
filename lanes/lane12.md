@@ -10,6 +10,7 @@ it is on main; from #473, based on main.
 - **From the coordinator (05:10 PT Sun): handover.** Lanes 2, 3 and 9 have gone silent. You take lane 3's accepted /Ob1 flag stack (it goes FIRST once posted), then lane 3's volatile survey. Details are in COORDINATOR.md, under "HANDOVER (05:10 PT Sun)". Fit it into your queue right after what you're building now.
 - **From the coordinator (14:40 PT Sun): lanes 2-9 and 15 have stopped.** You take lane 15's private prototypes into module headers (the biggest pile), plus your header-rename round; the list is in COORDINATOR.md under "HANDOVER (14:40 PT Sun)". Fit it in after what you're building now.
 ## Ready
+- Sun Nov 29 23:41 PST 2026: **lane12/bulk-headers-d2client** c8099aca2 VERIFIED tree 666a6fbddb178f3f4b1f38efc87617e16a0ebc7a (on lane12/bulkverify): item 3b for D2Client. Private copies of the module's prototypes and data replaced by Source/Include/D2ClientDecls.h (81 files: 1,289 lines out, 657 in, the new header included only by the units that use it). 81 of 157 changed files kept, 76 sent back (2 quick rounds, 1 full). linkdebt vs pin-all: 6,565 -> 6,561 (type_disagreement -4; modules: D2Client -3, D2Game -1); no module rises. auditguard: no count rose. Reverts in Notes.
 - Sun Nov 29 23:19 PST 2026: **lane12/bulk-rename-d2mcpclient** 0cb202ffb VERIFIED tree 7452ba676ee1bd53521461d2e09f41eda31f330e (on lane12/bulkverify): item 3a for D2MCPClient. 1 of 2 changed files kept, 1 sent back (2 quick rounds, 1 full). linkdebt vs pin-all: 6,565 -> 6,565 (no change; modules: none moved); no module rises. auditguard: no count rose. Reverts in Notes.
 - Sun Nov 29 23:13 PST 2026: **lane12/bulk-rename-d2lang** 672e4a85a VERIFIED tree 012776ac294f3c4bf45f1624c10e1b5349d512b1 (on lane12/bulkverify): item 3a for D2Lang. 2 of 2 changed files kept, 0 sent back (1 quick rounds, 1 full). linkdebt vs pin-all: 6,565 -> 6,563 (different_identifier -2; modules: D2Lang -2); no module rises. auditguard: no count rose. Reverts in Notes.
 - Sun Nov 29 23:13 PST 2026: **lane12/bulk-rename-fog** a650bdd77 VERIFIED tree c3af5e3ff5876b983ca7715c8184db9483e2021b (on lane12/bulkverify): item 3a for Fog. 1 of 4 changed files kept, 3 sent back (2 quick rounds, 1 full). linkdebt vs pin-all: 6,565 -> 6,564 (different_identifier -1; modules: Fog -1); no module rises. auditguard: no count rose. Reverts in Notes.
@@ -263,6 +264,48 @@ it is on main; from #473, based on main.
   (unsigned short)nLayerArg;`) if that keeps its bytes. I won't do either without a ruling.
 
 ## Notes for other lanes
+- **bulk-headers-d2client reverts (23:41 PT), for lanes 1 and 13**:
+  - D2Client/ENGINE/Gfx.cpp: COMPILE_ERROR error C2664: 'GFXUTIL_InitMonsterCelContext' : cannot convert parameter 7 from 'D2HashedFileEntryStrc *' to 'D2CompEntry
+  - D2Client/GAME/Game.cpp: COMPILE_ERROR error C2664: 'VIEW_SetGamma' : cannot convert parameter 1 from 'int' to 'void *'
+  - D2Client/GAME/Msg.cpp: NOT_ALL_EQUAL 0x00478350
+  - D2Client/GAME/SCmd.cpp: COMPILE_ERROR error C2664: 'NPCMENU_CopyQuestBuffer' : cannot convert parameter 1 from 'const unsigned char *' to 'unsigned char *'
+  - D2Client/GAME/Wall2.cpp: COMPILE_ERROR error C2664: 'SEED_RollInRange' : cannot convert parameter 1 from 'int' to 'D2SeedStrc *'
+  - D2Client/SKILLS/Skills.cpp: COMPILE_ERROR error C2440: 'initializing' : cannot convert from 'D2R01LightStrc *' to 'D2GfxLightStrc *'
+  - D2Client/SKILLS/SkillsAma.cpp: COMPILE_ERROR error C2440: '=' : cannot convert from 'int' to 'D2UnitStrc *'
+  - D2Client/SKILLS/SkillsBar.cpp: COMPILE_ERROR error C2440: '=' : cannot convert from 'int' to 'D2UnitStrc *'
+  - D2Client/SKILLS/SkillsMon.cpp: COMPILE_ERROR error C2664: 'SKILLDESC_DrawSkillWeaponLine' : cannot convert parameter 2 from 'void *' to 'D2SkillStrc *'
+  - D2Client/Sound/SoundInst.cpp: COMPILE_ERROR error C2664: 'SOUNDINST_IsSlotPlaying' : cannot convert parameter 1 from 'void *' to 'D2SlotStrc *'
+  - D2Client/UI/Hireables.cpp: COMPILE_ERROR error C2440: 'initializing' : cannot convert from 'void *' to 'const int'
+  - D2Client/UI/Party.cpp: NOT_ALL_EQUAL 0x0049A690
+  - D2Client/UI/QuestLog.cpp: COMPILE_ERROR error C2556: 'unsigned int SEED_RollRandomNumber(D2SeedStrc *)' : overloaded function differs only by return type from '
+  - D2Client/UI/SkillDesc.cpp: COMPILE_ERROR error C2556: 'unsigned int SEED_RollRandomNumber(D2SeedStrc *)' : overloaded function differs only by return type from '
+  - D2Client/UI/automap.cpp: COMPILE_ERROR error C2664: 'DLIGHTMAP_ResetLightSize' : cannot convert parameter 1 from 'D2GfxLightStrc *' to 'D2R01LightStrc *'
+  - D2Client/UI/dialog.cpp: COMPILE_ERROR error C2440: '=' : cannot convert from 'int' to 'void *'
+  - D2Client/UI/inv.cpp: COMPILE_ERROR error C2227: left of '->pfnGetVersion' must point to class/struct/union/generic type
+  - D2Client/UI/inv_0048DD90.cpp: NOT_ALL_EQUAL 0x0048DD90
+  - D2Client/UI/npcmenu.cpp: COMPILE_ERROR error C2556: 'unsigned int SEED_RollRandomNumber(D2SeedStrc *)' : overloaded function differs only by return type from '
+  - D2Client/UI/panel.cpp: COMPILE_ERROR error C2660: 'INV_CheckState' : function does not take 3 arguments
+  - D2Client/UI/text_0049C9C0.cpp: NOT_ALL_EQUAL 0x0049C9C0
+  - D2Client/UI/text_004A10E0.cpp: COMPILE_ERROR error C2440: 'initializing' : cannot convert from 'void *' to 'D2SoundStrc *'
+  - D2Client/UI/ui.cpp: COMPILE_ERROR Z:\home\claude\wt12x\gen/data/Source/D2Client/UI/ui.inc(488) : error C2440: 'type cast' : cannot convert from 'overloade
+  - D2Client/UNIT/CUnit.cpp: COMPILE_ERROR error C2664: 'DLIGHTMAP_ReleaseLight' : cannot convert parameter 1 from 'D2GfxLightStrc *' to 'D2R01LightStrc *'
+  - D2Client/UNIT/Item.cpp: COMPILE_ERROR error C2664: 'NPCMENU_SetInvRequest' : cannot convert parameter 1 from 'D2UnitStrc *' to 'int'
+  - D2Client/UNIT/Missile.cpp: COMPILE_ERROR error C3861: 'SEED_RollRandomNumber': identifier not found
+  - D2Client/UNIT/MonUnique.cpp: COMPILE_ERROR error C2373: 'DATATBLS_GetMonStatsTxtRecord' : redefinition; different type modifiers
+  - D2Client/UNIT/Monster.cpp: COMPILE_ERROR error C2440: 'initializing' : cannot convert from 'D2R01LightStrc *' to 'D2GfxLightStrc *'
+  - D2Client/UNIT/Object.cpp: COMPILE_ERROR error C2440: '=' : cannot convert from 'D2R01LightStrc *' to 'D2GfxLightStrc *'
+  - D2Client/UNIT/Player.cpp: COMPILE_ERROR error C2440: 'initializing' : cannot convert from 'D2R01LightStrc *' to 'D2GfxLightStrc *'
+  - D2Client/UNIT/PlrSkills.cpp: COMPILE_ERROR error C2664: 'SOUNDINST_UpdateUnitHint' : cannot convert parameter 1 from 'void *' to 'D2UnitStrc *'
+  - D2Client/UNIT/UnitMode.cpp: COMPILE_ERROR error C2664: 'AUTOMAP_UpdatePathAndMove' : cannot convert parameter 2 from 'D2ActiveRoomStrc *' to 'int'
+  - D2Client/UNIT/UnitSnd.cpp: COMPILE_ERROR error C2664: 'SOUNDINST_UpdateUnitHint' : cannot convert parameter 1 from 'D2TimedHintEntryStrc *' to 'D2UnitStrc *'
+  - D2Client/Unknown_0044B400.cpp: COMPILE_ERROR error C2664: 'WINMAIN_LauncherRun' : cannot convert parameter 2 from 'D2ClientCharRecordStrc *' to 'D2ConfigStrc *'
+  - D2Client/Unknown_0044BA20.cpp: COMPILE_ERROR error C2660: 'UI_ToggleListDialog' : function does not take 1 arguments
+  - D2Client/Unknown_0046ACE0.cpp: COMPILE_ERROR error C2556: 'unsigned int SEED_RollRandomNumber(D2SeedStrc *)' : overloaded function differs only by return type from '
+  - D2Client/Unknown_00477620.cpp: COMPILE_ERROR error C2373: 'SEED_RollRandomNumber' : redefinition; different type modifiers
+  - D2Client/Unknown_0047CC90.cpp: COMPILE_ERROR error C2440: '=' : cannot convert from 'int' to 'void *'
+  - D2Client/Unknown_004A6260.cpp: COMPILE_ERROR error C2664: 'CMDTBL_QueryKey' : cannot convert parameter 4 from 'int *' to 'unsigned short *'
+  - D2Client/Unknown_004C9420.cpp: COMPILE_ERROR error C2664: 'SOUNDINST_StopSound' : cannot convert parameter 1 from 'void *' to 'int'
+  - ... 36 more in the branch's report
 - **bulk-rename-d2mcpclient reverts (23:19 PT), for lanes 1 and 13**:
   - D2MCPClient/Unknown_0044A170.cpp: COMPILE_ERROR error C2373: 'gSlotFirst' : redefinition; different type modifiers
 - **bulk-rename-d2lang reverts (23:13 PT), for lanes 1 and 13**:
