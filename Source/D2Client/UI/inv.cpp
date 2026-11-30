@@ -835,7 +835,7 @@ int gbTradeAcceptedOther; // 0x007BCE14
 
 static int gbTradeAccepted; // 0x007BCE18
 
-static int gbTradeCancelClicked; // 0x007BCE1C
+int gbTradeCancelClicked; // 0x007BCE1C
 
 static int gbTradeAcceptButtonDown; // 0x007BCE20
 
