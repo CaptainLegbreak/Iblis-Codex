@@ -29,9 +29,9 @@ extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 
 void __fastcall MAINMENUS_ShowText(const Unicode* pText, D2LaunchDoneFn pfnDone); // 0x00433450
 
 
-int __stdcall CHARSEL_OnCreateAccountTick(SMSGHANDLER_PARAMS* pMsg); // 0x0043B8E0
+int __stdcall CHARSEL_OnCreateAccountTick(int nArg); // 0x0043B8E0
 
-int __stdcall CHARSEL_OnChangePasswordTick(SMSGHANDLER_PARAMS* pMsg); // 0x0043B940
+int __stdcall CHARSEL_OnChangePasswordTick(int nArg); // 0x0043B940
 
 extern "C" __declspec(dllimport) void __stdcall OutputDebugStringA(const char* szText);                     // 0x006CC200
 
@@ -58,9 +58,7 @@ int __stdcall sub_00436E90_AlwaysOne(int nArg); // 0x00436E90
 
 int __stdcall CHARSEL_OnLogonTick(int nArg); // 0x0043B890
 
-int __stdcall CHARSEL_OnCreateAccountTick(int nArg); // 0x0043B8E0
 
-int __stdcall CHARSEL_OnChangePasswordTick(int nArg); // 0x0043B940
 
 int __fastcall CHARSEL_HandleStatus(D2StatusStrc* pStatus); // 0x0043B9F0
 
@@ -118,7 +116,7 @@ int __cdecl CHARSEL_IsBattleNetConnected()
 }
 
 // 0x0043B850
-int __stdcall CHARSEL_OnDownloadTick(SMSGHANDLER_PARAMS* pMsg)
+int __stdcall CHARSEL_OnDownloadTick(int nArg)
 {
     if (gpFuncTable->pfnGetPatchState() != 0x65 && !GAME_GetStopMainLoop())
     {
@@ -130,7 +128,7 @@ int __stdcall CHARSEL_OnDownloadTick(SMSGHANDLER_PARAMS* pMsg)
 }
 
 // 0x0043B890
-int __stdcall CHARSEL_OnLogonTick(SMSGHANDLER_PARAMS* pMsg)
+int __stdcall CHARSEL_OnLogonTick(int nArg)
 {
     if (gpFuncTable->pfnGetLogonInfo())
         D2Win_StopMessageLoop();
@@ -141,7 +139,7 @@ int __stdcall CHARSEL_OnLogonTick(SMSGHANDLER_PARAMS* pMsg)
 }
 
 // 0x0043B8E0
-int __stdcall CHARSEL_OnCreateAccountTick(SMSGHANDLER_PARAMS* pMsg)
+int __stdcall CHARSEL_OnCreateAccountTick(int nArg)
 {
     int nValue;
     if (gpFuncTable->pfnGetCreateAccountResult(&nValue))
@@ -155,7 +153,7 @@ int __stdcall CHARSEL_OnCreateAccountTick(SMSGHANDLER_PARAMS* pMsg)
 }
 
 // 0x0043B940
-int __stdcall CHARSEL_OnChangePasswordTick(SMSGHANDLER_PARAMS* pMsg)
+int __stdcall CHARSEL_OnChangePasswordTick(int nArg)
 {
     int nValue;
     if (gpFuncTable->pfnGetChangePasswordResult(&nValue))
