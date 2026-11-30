@@ -420,7 +420,7 @@ void __stdcall D2ServerServiceHandlerProc(unsigned long dwCtrlCode)
 }
 
 // 0x00406470
-static int MAIN_OpenServiceHandles(void** phService, void** phManager)
+static inline int MAIN_OpenServiceHandles(void** phService, void** phManager)
 {
     *phService = 0;
     *phManager = 0;
@@ -436,13 +436,6 @@ static int MAIN_OpenServiceHandles(void** phService, void** phManager)
     }
     *phService = OpenServiceA(hManager, gszServiceName, 0xF01FF);
     return 1;
-}
-
-int sub_M371_Emit_00406470(int nAdd)
-{
-    void* hService;
-    void* hManager;
-    return MAIN_OpenServiceHandles(&hService, &hManager) + nAdd;
 }
 
 // 0x004064C0
@@ -492,27 +485,25 @@ void __stdcall D2ServerServiceMain(unsigned long dwArgc, char** lpszArgv)
 // 0x00406650
 int __cdecl MAIN_StartServiceDispatcher()
 {
-    if (!(GetVersion() & 0x80000000))
+    void* hService;
+    void* hManager;
+    if (MAIN_OpenServiceHandles(&hService, &hManager))
     {
-        void* hManager = OpenSCManagerA(0, 0, 0xF003F);
-        if (hManager)
+        if (hService)
         {
-            void* hService = OpenServiceA(hManager, gszServiceName, 0xF01FF);
-            if (hService)
-            {
-                CloseServiceHandle(hService);
-            }
-            CloseServiceHandle(hManager);
-            if (hService)
-            {
-                D2ServiceTableEntryStrc aTable[] = {
-                    { gszServiceName, D2ServerServiceMain },
-                    { 0, 0 }
-                };
-                return StartServiceCtrlDispatcherA(aTable) != 0;
-            }
+            CloseServiceHandle(hService);
+        }
+        CloseServiceHandle(hManager);
+        if (hService)
+        {
+            D2ServiceTableEntryStrc aTable[] = {
+                { gszServiceName, D2ServerServiceMain },
+                { 0, 0 }
+            };
+            return StartServiceCtrlDispatcherA(aTable) != 0;
         }
     }
+
     return 0;
 }
 
