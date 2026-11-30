@@ -88,7 +88,7 @@ extern int gnBusy; // 0x00779DAC
 extern "C" unsigned int __cdecl strlen(const char* sz);
 #include "D2LaunchCharEntry.h"
 int __stdcall D2Win_10142_CompUnitDestroy(D2CelFileStrc* pCellFile, int nFlag); // 0x005041B0
-extern D2LaunchCharEntryStrc* gpCharEntry_00779DC0; // 0x00779DC0
+extern D2LaunchCharEntryStrc* gpCurrentCharEntry; // 0x00779DC0
 struct D2WinTextBoxStrc;
 struct D2WinButtonStrc;
 int __fastcall MAINMENUS_ReadPaletteFiles(const char* szFile1, const char* szFile2);                          // 0x0042F2E0
