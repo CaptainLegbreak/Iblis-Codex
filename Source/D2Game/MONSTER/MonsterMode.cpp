@@ -44,6 +44,7 @@ extern MonEventFunc const gpMonsterEventFunctions[16];                          
 #include "D2GameFuncs.h"
 #include "D2CommonApi2.h"
 #include "D2CommonApi3.h"
+#include "FogDecls.h"
 
 D2MonStats2Txt* __fastcall UNITS_GetMonStats2TxtRecordFromMonsterId(int nMonsterId);                       // 0x00451FE0
 
@@ -98,9 +99,6 @@ extern const D2MonModeCallbackTableStrc gShadowMasterWarrior_Skill4_Callbacks; /
 
 
 
-int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char* szFile, int nLine, int n0); // 0x0040B480
-
-
 extern "C" const char gszEmptyAssertText; // 0x006CC837
 
 
@@ -126,8 +124,6 @@ struct D2MonsterModeDataStrc
     int unk_1C;
     int unk_20;
 };
-
-void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
 
 int __fastcall CLIENTS_GetUnitX(D2UnitStrc* pUnit); // 0x0045ADF0
 

@@ -31,6 +31,7 @@ extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize
 
 #include "D2GameFuncs.h"
 #include "D2ClientApi.h"
+#include "FogDecls.h"
 
 #define D2_MIN(a,b) (((a)<(b))?(a):(b))
 
@@ -120,10 +121,6 @@ struct D2UnitPacketPrecacheStrc
 
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);
 
-void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
-
-int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char* szFile, int nLine, int n0); // 0x0040B480
-
 D2PoolSystemStrc* __fastcall GFXUTIL_GetNextRosterInfo(D2UnitStrc* pUnit); // 0x004DC0B0
 
 
@@ -175,8 +172,6 @@ D2UnitStrc* __fastcall SUNIT_GetServerUnit(D2GameStrc* ptGame, int nUnitType, in
 
 
 #define MESSAGE_HEADER 0xA1
-
-void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0);   // 0x0040B430
 
 struct D2UnitPacketListStrc
 {

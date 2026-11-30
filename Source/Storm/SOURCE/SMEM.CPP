@@ -3,6 +3,7 @@
 #include "D2Win32SystemInfo.h"
 #include "StormApi.h"
 #include "D2ClientApi.h"
+#include "FogDecls.h"
 
 enum D2SMemBlockFlags
 {
@@ -30,7 +31,6 @@ extern "C" void __stdcall SMemZero(void* pDest, unsigned int nSize);            
 void __cdecl SMemInitialize();                                                                      // 0x00411CD0
 void __cdecl InitPageSize();                                                                   // 0x00411A20
 void __fastcall UnlinkAndFreeHeap(D2SMemHeapStrc** ppLink);                                         // 0x00411A80
-extern int gbCallerFirst;                                                                          // 0x00708340
 extern unsigned int gnHeapId;                                                                      // 0x00708344
 unsigned int gdwCallerId;                                                                          // 0x007768A8
 unsigned int gdwCallerWord;                                                                        // 0x007768AC

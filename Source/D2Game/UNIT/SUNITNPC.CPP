@@ -164,14 +164,13 @@ void __fastcall SUNITNPC_RefreshHirelingRoster(D2GameStrc* pGame, int nVendorId,
 void __fastcall MONSTERAI_AssignHireling(D2GameStrc* pGame, D2UnitStrc* pPlayer, D2UnitStrc* pUnit, unsigned short nId, D2MercDataStrc* pMercData, int bDead); // 0x00573270
 
 #include "D2NpcVendorChain.h"
+#include "FogDecls.h"
 
 D2NpcVendorChainStrc* __fastcall SUNITPROXY_GetVendorChain(D2GameStrc* pGame, D2NpcRecordStrc* pNpcRecord, D2UnitStrc* pPlayer); // 0x00536CB0
 
 #define SEND_GOLD(code,line,guid,kind) D2GAME_SendPacket0x2A(UnitGetClient(pPlayer,".\\UNIT\\SUNITNPC.CPP",line),0x2A,code,STATLIST_UnitGetStatValue(pPlayer,STAT_GOLD,0),guid,kind)
 
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
-
-void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
 
 unsigned int __fastcall SEED_RollLimitedRandomNumber(D2SeedStrc* pSeed, int nMax); // 0x0045C390
 
@@ -284,10 +283,6 @@ int __stdcall WAYPOINTS_GetWaypointNoFromLevelId(int nLevelId, int* pWaypointNo)
 #define D2_MAX(a,b) ((a)>(b)?(a):(b))
 
 struct D2DifficultyLevelsTxt;
-
-int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char* szFile, int nLine, int n0); // 0x0040B480
-
-
 
 struct D2HirelingInitStrc;
 

@@ -5,15 +5,13 @@
 #include "D2Records.h"
 #include "D2DataTbls.h"
 #include "D2LanguageNames.h"
+#include "FogApi.h"
+#include "FogApi2.h"
 // build: symbol _gaszLanguageNames 0x00749690
 
 extern D2DataTablesStrc sgtDataTables; // 0x0096BC30
 
 extern "C" const char gszEmptyAssertText;
-
-extern "C" const char* __cdecl FOG_GetReturnAddress(); // 0x00408090
-
-extern "C" void __cdecl FOG_DisplayHalt(const char* szText, const char* szFile, int nLine); // 0x00408A60
 
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode);
 
@@ -29,8 +27,6 @@ struct D2SetItemsTxt;
 extern "C" int __cdecl strcmp(const char* sz1, const char* sz2);
 
 extern "C" unsigned int __cdecl strlen(const char* szString);
-
-int __stdcall FOG_GetLinkIndexByCode(D2TxtLinkStrc* pLinker, unsigned int dwCode, int bLogError); // 0x006BD130
 
 extern "C" const char gszComma[]; // 0x006EE82C
 
@@ -48,8 +44,6 @@ static int __stdcall DATATBLS_CubeMainOutputParser(D2CubeOutputItem* pInput, cha
 static void sub_00668510_MakeCode(const char* szText, char* szCode);
 
 static char* DATATBLS_NextSetToken(char** ppString, const char* szSet); // 0x00668590
-
-int __stdcall FOG_GetLinkIndex(D2TxtLinkStrc* pLink, const char* szText, int bLogError); // 0x006BD3C0
 
 static int __stdcall DATATBLS_CubeMainInputParser(D2CubeInputItem* pCubeInput, char* szInput); // 0x00668600
 

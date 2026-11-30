@@ -12,6 +12,7 @@
 #include "D2HellApi.h"
 #include "D2MCPClientApi.h"
 #include "D2LaunchApi.h"
+#include "FogDecls.h"
 
 extern "C" const char gszEmptyAssertText; // 0x006CC837
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
@@ -29,7 +30,6 @@ int __fastcall ARCHIVE_LoadExpansionArchives(int (__cdecl* pfnPlayDisc)(), int (
 
 extern D2ModeEntryStrc gaModeTable[6]; // 0x00706554
 extern void* ghCurrentProcess; // 0x0074C718
-extern D2ModeIfaceStrc* gpModeIface; // 0x0074C700
 extern int gnMode; // 0x0074C704
 extern int gbUseKeyhook; // 0x0074C708
 extern void* ghModKeyhook; // 0x0074C70C

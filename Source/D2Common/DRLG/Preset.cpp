@@ -25,6 +25,7 @@
 
 struct D2PoolSystemStrc;
 #include "D2MonPresetTxt.h"
+#include "FogDecls.h"
 
 
 struct D2ItemsTxt;
@@ -34,8 +35,6 @@ extern "C" char* __cdecl strncpy(char* szDest, const char* szSource, unsigned in
 extern "C" int __cdecl tolower(int nChar);                                                                  // 0x0068523E
 
 unsigned int __fastcall sub_006C9A38(const char* szString);                                                    // 0x006C9A38
-
-void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
 
 D2MonPresetTxt* __stdcall DATATBLS_GetMonPresetTxtActSection(int nAct, int* pnRecords);                     // 0x00659B40
 
@@ -67,14 +66,6 @@ struct D2DrlgVertexStrc;
 struct D2RoomStrc;
 
 struct D2DrlgRoomStrc;
-
-
-void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0);          // 0x0040B430
-
-int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char* szFile, int nLine, int n0); // 0x0040B480
-
-
-
 
 
 D2PresetUnitStrc* __fastcall DRLGROOM_AllocPresetUnit(D2DrlgRoomStrc* pDrlgRoom, D2PoolSystemStrc* pMemPool, int nUnitType, int nIndex, int nMode, int nX, int nY); // 0x0066BF30

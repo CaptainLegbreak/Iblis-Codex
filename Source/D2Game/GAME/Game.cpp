@@ -137,6 +137,7 @@ int __stdcall SBigDel(void* pArg); // 0x00424E40
 #include "D2NetApi.h"
 #include "FogApi2.h"
 #include "D2ClientApi.h"
+#include "FogDecls.h"
 
 extern "C" const char gszEmptyAssertText; // 0x006CC837
 
@@ -148,8 +149,6 @@ typedef void (__fastcall* GAME_ForEachIngameClientCallbackPtr)(D2ClientStrc*, vo
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(D2CriticalSectionStrc* pLock); // 0x006CC218
 
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(D2CriticalSectionStrc* pLock); // 0x006CC214
-
-int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char* szFile, int nLine, int n0); // 0x0040B480
 
 void __fastcall GAME_ForEachIngameClient(D2GameStrc* pGame, GAME_ForEachIngameClientCallbackPtr pFn, void* pContext); // 0x0052DED0
 
@@ -608,9 +607,6 @@ struct D2GameListStrc
 
 extern "C" __declspec(dllimport) void* __stdcall CreateThread(void* lpThreadAttributes, unsigned long dwStackSize, unsigned long (__stdcall* lpStartAddress)(D2MessageThreadArgsStrc*), D2MessageThreadArgsStrc* lpParameter, unsigned long dwCreationFlags, unsigned long* lpThreadId); // 0x006CC250
 
-void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
-
-
 int gnGlobal_00883D3C;                                                                                         // 0x00883D3C
 
 int gnGlobal_00883D40;                                                                                         // 0x00883D40
@@ -838,9 +834,6 @@ unsigned long gdwLastClientsUpdateTick;                                         
 
 
 extern "C" const char gszSGameDataTypeName[];                                                               // 0x0070F56C
-
-int __cdecl FOG_CreateNewPoolSystem(D2PoolSystemStrc** ppPoolSystem, const char* szName, int nSize, int nUnused); // 0x00409DD0
-
 
 unsigned short __cdecl sub_0052C170_AllocGameId();
 

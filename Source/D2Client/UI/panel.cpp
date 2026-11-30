@@ -127,8 +127,6 @@ extern "C" const unsigned short* __fastcall sub_00524A30_LocalizedText(unsigned 
 
 extern "C" void __fastcall D2Win_10129_DrawFramedText(const unsigned short* text, int x, int y, int color, int mode);
 
-extern "C" void __stdcall BITMANIP_Write(BitStreamContext* stream, unsigned int value, int bitCount); // 0x00410EB0
-
 extern "C" __declspec(dllimport) short __stdcall GetKeyState(int nVirtKey); // 0x006CC45C
 
 void __stdcall DATATBLS_GetBeltsTxtRecord(int nIndex, int nRow, D2BeltsTxt* pRecord); // 0x00660CB0

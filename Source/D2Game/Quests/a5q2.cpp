@@ -69,6 +69,7 @@ extern "C" __declspec(dllimport) int __stdcall IsBadCodePtr(FARPROC lpfn); // 0x
 #include "D2GameFuncs.h"
 #include "D2CommonApi2.h"
 #include "D2ClientApi.h"
+#include "FogDecls.h"
 
 void __fastcall QUESTS_UnitIterate(D2QuestDataStrc* pQuest, int nIterateState, D2UnitStrc* pUnit, QUESTUNITITERATE pfIterate, bool bIterate); // 0x00544300
 
@@ -196,9 +197,6 @@ extern "C" unsigned int gnA5Q2NpcActivateIndices[37] = { // 0x00734270
     0x20393172, 0x20303272, 0x20313272, 0x20323272, 0x20333272, 0x20343272, 0x20353272, 0x20363272,
     0x20373272, 0x20383272, 0x20393272, 0x20303372, 0x20313372
 };
-
-void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
-
 
 void __fastcall QUESTS_ResetPlayerGUIDCount(D2QuestGUIDStrc* pQuestGUID); // 0x00545300
 

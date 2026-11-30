@@ -21,10 +21,6 @@ extern "C" const char szGfxHashFile[]; // 0x006E5F44
 
 typedef void(__fastcall* PixelDataFreeCallback)(void* pData);
 
-void* __fastcall FOG_AsyncDataGetBuffer(AsyncData* pAsync); // 0x0040A9E0
-
-void __fastcall FOG_AsyncDataFree(AsyncData* pAsync); // 0x0040AB00
-
 void __fastcall FOG_FreeServerMemory(D2PoolSystemStrc* pMemPool, void* pMemory, const char* szFile, int nLine, int n0); // 0x0040B480
 
 PixelDataFreeCallback __fastcall CelGetHardwareFreeCallback(struct D2CmpGfxHashStrc* pHash); // 0x00601A40

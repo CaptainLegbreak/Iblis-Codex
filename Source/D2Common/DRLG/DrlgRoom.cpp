@@ -16,6 +16,7 @@
 #include "D2DrlgTiles.h"
 #include "FogApi.h"
 #include "D2LanguageNames.h"
+#include "FogDecls.h"
 // build: symbol _gaszLanguageNames 0x00749840
 
 struct D2PoolSystemStrc;
@@ -60,10 +61,6 @@ enum D2C_J11DrlgConstants
     DRLGROOMFLAG_AUTOMAP_REVEAL = 0x40000,
 };
 
-void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
-
-
-
 #include "D2DrlgWarp.h"
 #include "FogApi2.h"
 
@@ -75,9 +72,6 @@ extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
 
 
-
-
-int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char* szFile, int nLine, int n0); // 0x0040B480
 
 
 void __fastcall DRLGPRESET_FreePresetUnit(D2PoolSystemStrc* pMemPool, D2PresetUnitStrc* pPresetUnit); // 0x006675D0

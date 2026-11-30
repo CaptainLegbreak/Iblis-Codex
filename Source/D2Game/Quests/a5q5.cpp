@@ -59,6 +59,7 @@ D2UnitStrc* __fastcall SUNIT_GetServerUnit(D2GameStrc* ptGame, int nUnitType, in
 
 #include "D2GameFuncs.h"
 #include "D2ClientApi.h"
+#include "FogDecls.h"
 
 
 void __stdcall DUNGEON_AllocDrlgDelete(D2ActiveRoomStrc* pRoom, int nUnitType, int nUnitGUID); // 0x0061A270
@@ -203,8 +204,6 @@ D2NPCMessageTableStrc gpAct5Q5NpcMessages[9] = { // 0x00735100
 };
 
 unsigned int gnA5Q5NpcActivateIndices[7] = { 0xFFFFFFFF, 0, 1, 2, 3, 4, 0 }; // 0x007357E4
-
-void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
 
 void __fastcall ACT5Q5_Callback02_NpcDeactivate(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg); // 0x0058BE80
 

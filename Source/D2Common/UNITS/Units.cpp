@@ -38,6 +38,7 @@
 #include "D2CommonApi.h"
 #include "D2ClientApi.h"
 #include "D2LanguageNames.h"
+#include "FogDecls.h"
 // build: symbol _gaszLanguageNames 0x00744508
 
 #define FP16_SHIFT 16
@@ -143,13 +144,9 @@ extern D2AnimUnkStrc gaMonModesAnimModulators[]; // 0x006E8B90
 
 extern D2AnimUnkStrc gaMonModesAnimModulatorsExpansion[]; // 0x006E8CD0
 
-void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
-
 extern void __stdcall STATLIST_FreeStatListEx(D2UnitStrc*); // 0x00626D10
 
 extern void __stdcall SKILLS_FreeSkillList(D2UnitStrc*); // 0x00643A60
-
-int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char* szFile, int nLine, int n0); // 0x0040B480
 
 struct D2ValueRecordStrc
 {
@@ -349,8 +346,6 @@ int __stdcall STATLIST_GetMaxManaFromUnit(D2UnitStrc* pUnit); // 0x00625D60
 struct D2BitBufferStrc;
 
 struct D2RosterInfoStrc;
-
-void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0);           // 0x0040B430
 
 int __stdcall DUNGEON_GetPortalFlagFromLevelId(int nLevelId);                                               // 0x0061AE30
 

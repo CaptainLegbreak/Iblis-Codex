@@ -404,6 +404,7 @@ int gdwGlobal_00779DB8; // 0x00779DB8
 
 
 #include "BNGatewayAccess.h"
+#include "FogApi2.h"
 
 
 void __cdecl CHARSEL_InitCharList(); // 0x0043AE30
@@ -563,8 +564,6 @@ extern "C" const char gszCharSelFile[];                                         
 extern int gdwGlobal_00779DA4;                                                                              // 0x00779DA4
 
 D2CompositeUnitStrc* __stdcall D2COMP_CreateCompositeUnit(unsigned int nUnitIndex, unsigned int nMode, unsigned char* pComponents, const unsigned char* pComponentColors); // 0x005066C0
-
-int __stdcall FOG_Decode14BitsFromString(const unsigned char* pBuffer); // 0x006BBF20
 
 static int __stdcall CHARSEL_AddCharEntry(const char* szName, const char* szStats, int nFlag, unsigned int nKeyLow, unsigned int nKeyHigh, const char* szRealm); // 0x00438AD0
 

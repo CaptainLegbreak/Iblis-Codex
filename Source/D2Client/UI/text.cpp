@@ -552,6 +552,7 @@ static int TEXT_IsOnPressedButton(int nX, int nY);
 #include "D2WaypointLayout.h"
 #include "D2GameApi.h"
 #include "D2SquelchList.h"
+#include "FogDecls.h"
 extern D2WaypointLayoutStrc gaLayouts[9]; // 0x007224E8
 
 
@@ -3720,16 +3721,6 @@ void __fastcall SCMD_HandleQuestEvent(const D2GSPacketSrv5D* pPacket); // 0x0045
 
 
 // build: symbol ?EXCEPTIONS_ReleaseAllSymbols@* 0x0040D530
-int __cdecl EXCEPTIONS_ReleaseAllSymbols(); // 0x0040D530
-
-
-
-
-
-
-
-
-
 int __fastcall AITHINK_BaalThroneCheckAiParamFlag(D2AiTickParamStrc* pAiTickParam, int nFlag); // 0x005EF1E0
 
 

@@ -118,6 +118,7 @@ int __stdcall INVENTORY_GetItemSaveGfxInfo(D2UnitStrc* pUnit, unsigned char* pFi
 #include "D2ClientApi.h"
 #include "D2BNClientApi.h"
 #include "D2SavedItem.h"
+#include "FogDecls.h"
 
 struct D2ClientUnitUpdateSortStrc
 {
@@ -407,8 +408,6 @@ struct D2QuestGUIDStrc;
 
 extern D2UnitProxyStrc gaUnitProxyItemCache[17]; // 0x00883D78
 
-void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
-
 extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize); // 0x006829C0
 
 
@@ -422,9 +421,6 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(); // 0x00
 
 
 
-
-
-int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char* szFile, int nLine, int n0); // 0x0040B480
 
 
 unsigned char gbUnitProxyItemCacheInitialized[17]; // 0x00883E88
@@ -444,10 +440,6 @@ enum
 #define MAX_NPC_INVENTORY 17
 
 extern "C" const char szSUnitProxyCppFile[];                                                                // 0x006E0A30
-
-void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
-
-
 
 extern const unsigned int gdwBitMasks[]; // 0x006CE268
 
