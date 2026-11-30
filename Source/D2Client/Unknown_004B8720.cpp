@@ -53,7 +53,7 @@ int gnTradeState; // 0x007C0E7C
 
 char gbTradeActive; // 0x007C0E80
 
-int __fastcall sub_004B9A00(int nSoundId, int nArg1, int nArg2, int nArg3, int nArg4); // 0x004B9A00
+int __fastcall SOUNDINST_PlaySound(int nSoundId, D2UnitStrc* pUnit, int nDelay, int nArg3, int nArg4); // 0x004B9A00
 
 
 
@@ -262,7 +262,7 @@ int __cdecl CUNIT_IsTrading()
 // 0x004B8A30
 int __cdecl MONSTER_OnCancel()
 {
-    sub_004B9A00(2, 0, 0, 0, 0);
+    SOUNDINST_PlaySound(2, 0, 0, 0, 0);
     DIALOG_DestroyDialog(gpTradeRequestDialog);
     gpTradeRequestDialog = 0;
     gnTradeState = 3;
@@ -273,7 +273,7 @@ int __cdecl MONSTER_OnCancel()
 // 0x004B8A80
 int __cdecl MONSTER_OnClose()
 {
-    sub_004B9A00(2, 0, 0, 0, 0);
+    SOUNDINST_PlaySound(2, 0, 0, 0, 0);
     DIALOG_DestroyDialog(gpTradeRequestDialog);
     gpTradeRequestDialog = 0;
     gnTradeState = 7;
@@ -285,7 +285,7 @@ int __cdecl MONSTER_OnClose()
 // 0x004B8BA0
 int __cdecl MONSTER_OnClose2()
 {
-    sub_004B9A00(2, 0, 0, 0, 0);
+    SOUNDINST_PlaySound(2, 0, 0, 0, 0);
     DIALOG_DestroyDialog(gpTradeWaitDialog);
     gpTradeWaitDialog = 0;
     gnTradeState = 7;

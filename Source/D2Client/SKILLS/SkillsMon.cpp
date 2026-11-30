@@ -35,7 +35,7 @@ extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);    
 
 extern D2DataTablesStrc* sgptDataTables;                                                                    // 0x00744304
 
-extern "C" unsigned int __cdecl sub_0044DA90_GetTick();                                                     // 0x0044DA90
+unsigned int __cdecl GAME_GetTickCounter(); // 0x0044DA90
 
 
 
@@ -1037,7 +1037,7 @@ int __fastcall SKILLSMON_StartTimedState(D2UnitStrc* pUnit, int nSkillId, int nA
         nDelay = 1;
     }
 
-    SKILLS_SetParam1(pSkill, sub_0044DA90_GetTick() + nDelay);
+    SKILLS_SetParam1(pSkill, GAME_GetTickCounter() + nDelay);
     if (!STATES_CheckState(pUnit, STATE_INFERNO))
     {
         STATES_ToggleState(pUnit, 0xC, 1);
@@ -1060,7 +1060,7 @@ int __fastcall SKILLSMON_TimedMissile(D2UnitStrc* pUnit, int nSkillId, int nSkil
         return 0;
     }
 
-    if (sub_0044DA90_GetTick() > SKILLS_GetParam1(pSkill))
+    if (GAME_GetTickCounter() > SKILLS_GetParam1(pSkill))
     {
         STATES_ToggleState(pUnit, 0xC, 0);
         return 0;

@@ -509,7 +509,7 @@ void __fastcall TEXT_HandleEventMessage(D2GSPacketSrv5A* pPacket); // 0x0049EB10
 
 
 
-void __fastcall sub_004B9210(D2GSPacketSrv50* pPacket); // 0x004B9210
+void __fastcall QUEST_HandleSpecialPacket(D2GSPacketSrv50* pPacket); // 0x004B9210
 
 
 
@@ -546,7 +546,7 @@ void __cdecl exit(int nCode); // 0x00681E09
 
 
 
-extern D2DrlgActStrc* gpDrlgAct_007A0634; // 0x007A0634
+extern D2DrlgActStrc* gpAct; // 0x007A0634
 
 
 
@@ -996,14 +996,14 @@ void __fastcall SCMD_HandleSetClientInSight(D2GSPacketSrv07* pPacket)
 {
     unsigned short nX = pPacket->nX;
     unsigned short nY = pPacket->nY;
-    if (!gpDrlgAct_007A0634)
+    if (!gpAct)
     {
         FOG_DisplayHalt("", FOG_GetReturnAddress(), 0x58A);
         exit(-1);
     }
     D2UnitStrc* pPlayer = CUNIT_GetPlayerUnit();
     void* pRoom = pPlayer ? UNITS_GetRoom(pPlayer) : 0;
-    DUNGEON_SetClientIsInSight(gpDrlgAct_007A0634, pPacket->nLevelId, nX, nY, pRoom);
+    DUNGEON_SetClientIsInSight(gpAct, pPacket->nLevelId, nX, nY, pRoom);
 }
 
 // 0x0045CB20
@@ -1011,14 +1011,14 @@ void __fastcall SCMD_HandleUnsetClientInSight(D2GSPacketSrv08* pPacket)
 {
     unsigned short nX = pPacket->nX;
     unsigned short nY = pPacket->nY;
-    if (!gpDrlgAct_007A0634)
+    if (!gpAct)
     {
         FOG_DisplayHalt("", FOG_GetReturnAddress(), 0x59E);
         exit(-1);
     }
     D2UnitStrc* pPlayer = CUNIT_GetPlayerUnit();
     void* pRoom = pPlayer ? UNITS_GetRoom(pPlayer) : 0;
-    DUNGEON_UnsetClientIsInSight(gpDrlgAct_007A0634, pPacket->nLevelId, nX, nY, pRoom);
+    DUNGEON_UnsetClientIsInSight(gpAct, pPacket->nLevelId, nX, nY, pRoom);
 }
 
 // 0x0045C8E0
@@ -1239,7 +1239,7 @@ void __fastcall SCMD_HandleReassignUnit(const D2GSPacketSrv15* pPacket)
     if (pRoom)
     {
         pUnit->nAct = DRLG_GetActNoFromLevelId(DUNGEON_GetLevelIdFromRoom(pRoom));
-        pUnit->pDrlgAct = gpDrlgAct_007A0634;
+        pUnit->pDrlgAct = gpAct;
         if (pUnit->pDynamicPath)
         {
             if (pUnit->dwUnitType == UNIT_PLAYER)
@@ -2065,9 +2065,9 @@ void __fastcall SCMD_HandleInitEnvironment(D2GSPacketSrv53* pPacket)
 {
     const int nIndex = pPacket->nCycleIndex;
     const int nTicks = pPacket->nTicks;
-    if (gpDrlgAct_007A0634 == CUNIT_GetPlayerUnit()->pDrlgAct)
+    if (gpAct == CUNIT_GetPlayerUnit()->pDrlgAct)
     {
-        ENVIRONMENT_InitializeEnvironment(gpDrlgAct_007A0634, CUNIT_GetPlayerRoom(), nIndex, nTicks, pPacket->nEclipse);
+        ENVIRONMENT_InitializeEnvironment(gpAct, CUNIT_GetPlayerRoom(), nIndex, nTicks, pPacket->nEclipse);
         CUNIT_UpdateObjectsForPeriod();
 
         D2UnitStrc* pPlayer = CUNIT_GetPlayerUnit();
@@ -2087,7 +2087,7 @@ void __fastcall SCMD_HandleInitEnvironment(D2GSPacketSrv53* pPacket)
 void __fastcall SCMD_HandleUiPacket(const D2GSPacketSrv50* pPacket)
 {
     D2GSPacketSrv50 tPacket = *pPacket;
-    sub_004B9210(&tPacket);
+    QUEST_HandleSpecialPacket(&tPacket);
 }
 
 // 0x0045E3B0

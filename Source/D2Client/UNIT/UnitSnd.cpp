@@ -15,7 +15,7 @@ D2MonSoundsTxt* __stdcall DATATBLS_GetMonSoundsTxtRecordFromMonsterId(int nMonst
 D2SuperUniquesTxt* __stdcall DATATBLS_GetSuperUniquesTxtRecord(int nSuperUniqueId); // 0x006556E0
 D2MonStatsTxt* __fastcall DATATBLS_GetMonStatsTxtRecord(int nMonsterId); // 0x00451F80
 int __fastcall MONSTER_IsSuperUniqueMonster(D2UnitStrc* pUnit); // 0x004AE3A0
-int __fastcall sub_004B9A00(int nSoundId, D2UnitStrc* pUnit, int nArg2, int nArg3, int nArg4); // 0x004B9A00
+int __fastcall SOUNDINST_PlaySound(int nSoundId, D2UnitStrc* pUnit, int nDelay, int nArg3, int nArg4); // 0x004B9A00
 int __fastcall SOUNDINST_HasActiveHint(void* pEntry); // 0x004B9BE0
 int __fastcall SOUNDINST_GetSoundIdByHandle(int nKey); // 0x004B9CA0
 int __fastcall SOUNDINST_IsNearPlayer(D2UnitStrc* pUnit); // 0x004B9E10
@@ -808,7 +808,7 @@ void __fastcall UNITSND_UpdateFootsteps(D2UnitStrc* pUnit)
             bRun = 1;
     }
 
-    const int hSound = sub_004B9A00(UNITSND_GetFootstepSound(pUnit, bRun), pUnit, 0, 0, 0);
+    const int hSound = SOUNDINST_PlaySound(UNITSND_GetFootstepSound(pUnit, bRun), pUnit, 0, 0, 0);
     if (hSound)
     {
         int nVolume = 0xFF;
@@ -820,7 +820,7 @@ void __fastcall UNITSND_UpdateFootsteps(D2UnitStrc* pUnit)
     }
 
     if (nLayerSound && (unsigned int)SKILLDESC_RollPlayerSeed(100) < nChance)
-        sub_004B9A00(nLayerSound, pUnit, 0, 0, 0);
+        SOUNDINST_PlaySound(nLayerSound, pUnit, 0, 0, 0);
 
     UNITSND_WriteStepSoundTick(pUnit, nTick);
 }
@@ -908,13 +908,13 @@ void __fastcall UNITSND_PlayEventSound(int nUnitId, unsigned char nUnitType, uns
     switch (nEvent)
     {
     case 90:
-        sub_004B9A00(0x111B, pUnit, 0, 0, 0);
+        SOUNDINST_PlaySound(0x111B, pUnit, 0, 0, 0);
         return;
     case 10:
-        SOUNDINST_SetValue(sub_004B9A00(0xA71, pUnit, 0, 0, 0), 0x78);
+        SOUNDINST_SetValue(SOUNDINST_PlaySound(0xA71, pUnit, 0, 0, 0), 0x78);
         return;
     case 93:
-        sub_004B9A00(0x9F9, pUnit, 0, 0, 0);
+        SOUNDINST_PlaySound(0x9F9, pUnit, 0, 0, 0);
         return;
     case 12:
     {
@@ -926,18 +926,18 @@ void __fastcall UNITSND_PlayEventSound(int nUnitId, unsigned char nUnitType, uns
             return;
         D2SkillsTxt* pSkillsTxtRecord = SCMD_GetSkillsTxtRecord(nSkillId);
         if (pSkillsTxtRecord && pSkillsTxtRecord->wStSound > 0)
-            sub_004B9A00(pSkillsTxtRecord->wStSound, pUnit, 0, 0, 0);
+            SOUNDINST_PlaySound(pSkillsTxtRecord->wStSound, pUnit, 0, 0, 0);
         return;
     }
     case 84:
         if (UNITSND_GetUnitSndClassId(pUnit) == 0x10F)
         {
-            sub_004B9A00(0x1207, pUnit, 0, 0, 0);
+            SOUNDINST_PlaySound(0x1207, pUnit, 0, 0, 0);
             nSpeech = 0x1207;
         }
         else
         {
-            sub_004B9A00(0x1211, pUnit, 0, 0, 0);
+            SOUNDINST_PlaySound(0x1211, pUnit, 0, 0, 0);
             nSpeech = 0x1211;
         }
         TEXT_SetSpeechHoverText(pUnit, nSpeech);
@@ -945,12 +945,12 @@ void __fastcall UNITSND_PlayEventSound(int nUnitId, unsigned char nUnitType, uns
     case 85:
         if (UNITSND_GetUnitSndClassId(pUnit) == 0x10F)
         {
-            sub_004B9A00(0x1204, pUnit, 0, 0, 0);
+            SOUNDINST_PlaySound(0x1204, pUnit, 0, 0, 0);
             nSpeech = 0x1204;
         }
         else
         {
-            sub_004B9A00(0x1208, pUnit, 0, 0, 0);
+            SOUNDINST_PlaySound(0x1208, pUnit, 0, 0, 0);
             nSpeech = 0x1208;
         }
         TEXT_SetSpeechHoverText(pUnit, nSpeech);
@@ -958,12 +958,12 @@ void __fastcall UNITSND_PlayEventSound(int nUnitId, unsigned char nUnitType, uns
     case 86:
         if (UNITSND_GetUnitSndClassId(pUnit) == 0x10F)
         {
-            sub_004B9A00(0x1205, pUnit, 0, 0, 0);
+            SOUNDINST_PlaySound(0x1205, pUnit, 0, 0, 0);
             nSpeech = 0x1205;
         }
         else
         {
-            sub_004B9A00(0x120B, pUnit, 0, 0, 0);
+            SOUNDINST_PlaySound(0x120B, pUnit, 0, 0, 0);
             nSpeech = 0x120B;
         }
         TEXT_SetSpeechHoverText(pUnit, nSpeech);
@@ -971,44 +971,44 @@ void __fastcall UNITSND_PlayEventSound(int nUnitId, unsigned char nUnitType, uns
     case 87:
         if (UNITSND_GetUnitSndClassId(pUnit) == 0x10F)
         {
-            sub_004B9A00(0x1206, pUnit, 0, 0, 0);
+            SOUNDINST_PlaySound(0x1206, pUnit, 0, 0, 0);
             nSpeech = 0x1206;
         }
         else
         {
-            sub_004B9A00(0x120E, pUnit, 0, 0, 0);
+            SOUNDINST_PlaySound(0x120E, pUnit, 0, 0, 0);
             nSpeech = 0x120E;
         }
         TEXT_SetSpeechHoverText(pUnit, nSpeech);
         break;
     case 15:
         if (UNITSND_GetUnitSndClassId(pUnit) == 0x10F)
-            sub_004B9A00(0x10C2, pUnit, 0, 0, 0);
+            SOUNDINST_PlaySound(0x10C2, pUnit, 0, 0, 0);
         return;
     case 16:
         if (UNITSND_GetUnitSndType(pUnit) == 1)
         {
             D2MonSoundsTxt* pMonSoundsTxtRecord = UNITSND_GetMonSoundsRecord(pUnit);
-            sub_004B9A00(!pMonSoundsTxtRecord ? 0 : pMonSoundsTxtRecord->dwTaunt, pUnit, 0, 0, 0);
+            SOUNDINST_PlaySound(!pMonSoundsTxtRecord ? 0 : pMonSoundsTxtRecord->dwTaunt, pUnit, 0, 0, 0);
         }
         return;
     case 17:
         UNITSND_PlayFleeSound(pUnit);
         return;
     case 18:
-        sub_004B9A00(SOUNDINST_PickNpcSound(pUnit, 1), CUNIT_GetPlayerUnit(), 0, 1, 0);
+        SOUNDINST_PlaySound(SOUNDINST_PickNpcSound(pUnit, 1), CUNIT_GetPlayerUnit(), 0, 1, 0);
         return;
     case 13:
-        sub_004B9A00(0xA4A, pUnit, 0, 0, 0);
+        SOUNDINST_PlaySound(0xA4A, pUnit, 0, 0, 0);
         return;
     case 14:
-        sub_004B9A00(0xA4B, pUnit, 0, 0, 0);
+        SOUNDINST_PlaySound(0xA4B, pUnit, 0, 0, 0);
         return;
     case 92:
         SOUNDHDR_UpdateTimedHint(0x19, 1);
         return;
     case 91:
-        sub_004B9A00(8, CUNIT_GetPlayerUnit(), 0, 0, 0);
+        SOUNDINST_PlaySound(8, CUNIT_GetPlayerUnit(), 0, 0, 0);
         return;
     default:
         break;
@@ -1073,9 +1073,9 @@ void __fastcall UNITSND_UpdateUnitSound(D2UnitStrc* pUnit, int nMode, int bModeG
             break;
         case 12:
             if (nClass == 6)
-                sub_004B9A00(0xFF, pUnit, 4, 0, 0);
+                SOUNDINST_PlaySound(0xFF, pUnit, 4, 0, 0);
             else
-                sub_004B9A00(0xFF, pUnit, 0, 0, 0);
+                SOUNDINST_PlaySound(0xFF, pUnit, 0, 0, 0);
             break;
         case 7:
         case 8:
@@ -1204,7 +1204,7 @@ void __fastcall UNITSND_UpdateModeSound(D2UnitStrc* pUnit)
         if (UNITSND_GetUnitSndClassId(pUnit) == 0x1A && !nMode && !UNITSND_ReadAsyncSoundTick(pUnit)
             && DRLG_UnitEdgeDistance(pUnit, CUNIT_GetPlayerUnit()) < 0x14)
         {
-            sub_004B9A00(0xE57, pUnit, 0, 0, 0);
+            SOUNDINST_PlaySound(0xE57, pUnit, 0, 0, 0);
             UNITSND_WriteAsyncSoundTick(pUnit, GAME_GetTickCounter2());
         }
 
@@ -1216,7 +1216,7 @@ void __fastcall UNITSND_UpdateModeSound(D2UnitStrc* pUnit)
         if (nSound)
         {
             if (!UNITSND_FindUnitSfxInRange(pUnit, nSound))
-                sub_004B9A00(nSound, pUnit, 0, 0, 0);
+                SOUNDINST_PlaySound(nSound, pUnit, 0, 0, 0);
         }
         else
         {
@@ -1231,7 +1231,7 @@ void __fastcall UNITSND_UpdateModeSound(D2UnitStrc* pUnit)
         {
             const int nStopSound = UNITSND_GetObjectStopSound(pUnit, nMode, pUnit->dwSfxMode);
             if (nStopSound)
-                sub_004B9A00(nStopSound, pUnit, 0, 0, 0);
+                SOUNDINST_PlaySound(nStopSound, pUnit, 0, 0, 0);
         }
 
         pUnit->dwSfxMode = nMode;
@@ -1285,7 +1285,7 @@ void __fastcall UNITSND_UpdateModeSound(D2UnitStrc* pUnit)
     if (SKILLDESC_RollPlayerSeed(0xF))
         return;
 
-    sub_004B9A00(nNeutral, pUnit, 0, 0, 0);
+    SOUNDINST_PlaySound(nNeutral, pUnit, 0, 0, 0);
     gnNeutralTick = nTick;
     UNITSND_WriteAsyncSoundTick(pUnit, nTick);
     gnNeutralDelay = SKILLDESC_RandomInRange(0x1E, 0x5A);
@@ -1302,7 +1302,7 @@ void __fastcall UNITSND_PlayAttackSound(D2UnitStrc* pUnit, int nMode, int bDelay
         unsigned int nRate = UNITSND_GetAnimRate(pUnit, nDirection);
         if (!bDelay)
             nRate = 0;
-        sub_004B9A00(nSound, pUnit, nRate, 0, 0);
+        SOUNDINST_PlaySound(nSound, pUnit, nRate, 0, 0);
         pUnit->dwSfxTicks = GAME_GetTickCounter2();
         return;
     }
@@ -1349,7 +1349,7 @@ void __fastcall UNITSND_PlayAttackSound(D2UnitStrc* pUnit, int nMode, int bDelay
     if (bPlay && SKILLDESC_RollPlayerSeed(100) < nChance)
     {
         UNITSND_ReleaseNeutralSfx(pUnit, 1);
-        sub_004B9A00(nSound, pUnit, nDelay, 0, 0);
+        SOUNDINST_PlaySound(nSound, pUnit, nDelay, 0, 0);
         UNITSND_WriteSoundTick(pUnit, GAME_GetTickCounter2());
         gnSfxTick = GAME_GetTickCounter2();
     }
@@ -1377,7 +1377,7 @@ second:
     else
         nVolume = pMonSoundsTxtRecord->dwWea2Vol;
 
-    const int hSound = sub_004B9A00(nSound, pUnit, nRate, 0, 0);
+    const int hSound = SOUNDINST_PlaySound(nSound, pUnit, nRate, 0, 0);
     if (hSound)
         SOUNDINST_SetValue(hSound, nVolume);
 }
@@ -1386,7 +1386,7 @@ second:
 static void UNITSND_PlayHitClassSound(D2UnitStrc* pUnit)
 {
     const int nSound = UNITSND_GetModeSound(pUnit, pUnit->dwLastHitClass);
-    sub_004B9A00(nSound, pUnit, 0, 0, 0);
+    SOUNDINST_PlaySound(nSound, pUnit, 0, 0, 0);
     pUnit->dwSfxTicks = GAME_GetTickCounter2();
     gnSfxTick = GAME_GetTickCounter2();
 }
@@ -1425,7 +1425,7 @@ static void UNITSND_PlaySkillSound(D2UnitStrc* pUnit, int nMode)
         return;
     }
 
-    sub_004B9A00(nSound, pUnit, 0, 0, 0);
+    SOUNDINST_PlaySound(nSound, pUnit, 0, 0, 0);
     const unsigned int nNow = GAME_GetTickCounter2();
     D2_ASSERT(pUnit, 0xCC6);
     pUnit->dwSfxTicks = nNow;
@@ -1445,7 +1445,7 @@ static void UNITSND_PlayFleeSound(D2UnitStrc* pUnit)
     if (GAME_GetTickCounter2() - gnSfxTick < 4)
         return;
 
-    sub_004B9A00(pMonSoundsTxtRecord->dwFlee, pUnit, SKILLDESC_RollPlayerSeed(3) + 6, 0, 0);
+    SOUNDINST_PlaySound(pMonSoundsTxtRecord->dwFlee, pUnit, SKILLDESC_RollPlayerSeed(3) + 6, 0, 0);
     UNITSND_WriteSoundTick(pUnit, GAME_GetTickCounter2());
     gnSfxTick = GAME_GetTickCounter2();
 }
@@ -1562,7 +1562,7 @@ void __fastcall UNITSND_PlayPlayerSpeech(D2UnitStrc* pUnit, unsigned short nStri
             break;
         }
 
-        TEXT_SetSpeechHoverText(pUnit, SOUNDINST_GetSoundIdByHandle(sub_004B9A00(nHintSound, pUnit, nFlags, 0, 0)));
+        TEXT_SetSpeechHoverText(pUnit, SOUNDINST_GetSoundIdByHandle(SOUNDINST_PlaySound(nHintSound, pUnit, nFlags, 0, 0)));
         return;
     }
 
@@ -1667,7 +1667,7 @@ void __fastcall UNITSND_PlayPlayerSpeech(D2UnitStrc* pUnit, unsigned short nStri
         gnLastRequestSound = nSoundId;
     }
 
-    TEXT_SetSpeechHoverText(pUnit, SOUNDINST_GetSoundIdByHandle(sub_004B9A00(nSoundId, pSoundUnit, 0, 0, 0)));
+    TEXT_SetSpeechHoverText(pUnit, SOUNDINST_GetSoundIdByHandle(SOUNDINST_PlaySound(nSoundId, pSoundUnit, 0, 0, 0)));
 }
 
 // 0x004CC160
@@ -1725,7 +1725,7 @@ void __fastcall UNITSND_PlayInitSound(D2UnitStrc* pUnit)
     const int nInit = pMonSoundsTxtRecord->dwInit;
     if (nInit && !CUNIT_IsDeadOrDying(pUnit) && !UNITSND_ReadAsyncSoundTick(pUnit))
     {
-        sub_004B9A00(nInit, pUnit, 0, 0, 0);
+        SOUNDINST_PlaySound(nInit, pUnit, 0, 0, 0);
         gnNeutralTick = nTick;
         UNITSND_WriteAsyncSoundTick(pUnit, nTick);
         gnNeutralDelay = SKILLDESC_RandomInRange(0x1E, 0x5A);
@@ -1748,8 +1748,8 @@ static void __stdcall UNITSND_PlayHitSound(D2UnitStrc* pUnit, int nMode)
     int nSound1;
     int nSound2;
     UNITSND_GetHitSounds(pUnit, nHitClass, nMode, &nSound1, &nSound2);
-    const int hSound = sub_004B9A00(nSound1, pUnit, 0, 0, 0);
-    sub_004B9A00(nSound2, pUnit, 0, 0, 0);
+    const int hSound = SOUNDINST_PlaySound(nSound1, pUnit, 0, 0, 0);
+    SOUNDINST_PlaySound(nSound2, pUnit, 0, 0, 0);
     if (hSound && pUnit == CUNIT_GetPlayerUnit())
         SOUNDINST_SetValue(hSound, 0xFF);
 
@@ -1785,11 +1785,11 @@ static void __stdcall UNITSND_PlayHitSound(D2UnitStrc* pUnit, int nMode)
             }
 
             if (nSound)
-                sub_004B9A00(nSound, pUnit, nDelay, 0, 0);
+                SOUNDINST_PlaySound(nSound, pUnit, nDelay, 0, 0);
             if (nSound == 0x2E9)
             {
-                sub_004B9A00(nSound + 1, pUnit, 0x6A, 0, 0);
-                sub_004B9A00(nSound + 2, pUnit, 0xC1, 0, 0);
+                SOUNDINST_PlaySound(nSound + 1, pUnit, 0x6A, 0, 0);
+                SOUNDINST_PlaySound(nSound + 2, pUnit, 0xC1, 0, 0);
             }
         }
     }
@@ -1814,7 +1814,7 @@ static void __stdcall UNITSND_PlayHitSound(D2UnitStrc* pUnit, int nMode)
             }
 
             if (nSound)
-                sub_004B9A00(nSound, pUnit, nArg, 0, 0);
+                SOUNDINST_PlaySound(nSound, pUnit, nArg, 0, 0);
         }
     }
 
