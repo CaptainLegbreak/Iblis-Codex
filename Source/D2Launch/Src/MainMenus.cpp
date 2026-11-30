@@ -1074,7 +1074,7 @@ D2WinControlStrc* gpControl_007795C4; // 0x007795C4
 
 D2WinControlStrc* gpControl_007795CC; // 0x007795CC
 
-int gnGlobal_00779DA4; // 0x00779DA4
+int gfHasCharEntries; // 0x00779DA4
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
@@ -5099,7 +5099,7 @@ void __cdecl MAINMENUS_CreateCharCreateScreen()
         gpControl_007795C4 = MAINMENUS_CreateControl(0xBE);
         if (gnLaunchMode == 1)
         {
-            if (gnGlobal_00779DA4)
+            if (gfHasCharEntries)
             {
                 gpControl_007795B8 = MAINMENUS_CreateControl(0xC3);
                 gpControl_00779348 = MAINMENUS_CreateControl(0xC4);
@@ -5118,7 +5118,7 @@ void __cdecl MAINMENUS_CreateCharCreateScreen()
         gpControl_007795C4 = MAINMENUS_CreateControl(0xCB);
         if (gnLaunchMode == 1)
         {
-            if (gnGlobal_00779DA4)
+            if (gfHasCharEntries)
             {
                 gpControl_007795B8 = MAINMENUS_CreateControl(0xC1);
                 gpControl_00779348 = MAINMENUS_CreateControl(0xC2);
@@ -5137,7 +5137,7 @@ void __cdecl MAINMENUS_CreateCharCreateScreen()
     }
 
     gpOkButton = MAINMENUS_CreateControl(0xB0);
-    if (!gnGlobal_00779DA4)
+    if (!gfHasCharEntries)
     {
         CONTROL_SetEnabled(gpControl_007795C4, 0);
         CONTROL_SetEnabled(gpControl_007795B0, 0);
