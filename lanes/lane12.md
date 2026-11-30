@@ -10,6 +10,7 @@ it is on main; from #473, based on main.
 - **From the coordinator (05:10 PT Sun): handover.** Lanes 2, 3 and 9 have gone silent. You take lane 3's accepted /Ob1 flag stack (it goes FIRST once posted), then lane 3's volatile survey. Details are in COORDINATOR.md, under "HANDOVER (05:10 PT Sun)". Fit it into your queue right after what you're building now.
 - **From the coordinator (14:40 PT Sun): lanes 2-9 and 15 have stopped.** You take lane 15's private prototypes into module headers (the biggest pile), plus your header-rename round; the list is in COORDINATOR.md under "HANDOVER (14:40 PT Sun)". Fit it in after what you're building now.
 ## Ready
+- Mon Nov 30 02:28 PST 2026: **lane12/bulk-headers-d2gdi** c0b807d67 VERIFIED tree 2436030d9e1ec46fc9c3e6c67bf7a33860720077 (on lane12/bulkverify): item 3b for D2Gdi. 9 of 13 changed files kept, 4 sent back (2 quick rounds, 1 full). linkdebt vs pin-all: 6,565 -> 6,565 (no change; modules: none moved); no module rises. auditguard: no count rose. Reverts in Notes.
 - Mon Nov 30 02:13 PST 2026: **lane12/bulk-headers-d2cmp** 714f08351 VERIFIED tree 8ad61107043b416e375ad0e67ec705b35d474463 (on lane12/bulkverify): item 3b for D2CMP. 31 of 41 changed files kept, 10 sent back (2 quick rounds, 1 full). linkdebt vs pin-all: 6,565 -> 6,560 (type_disagreement -3, different_identifier -1, renamed_definition -1; modules: D2CMP -5); no module rises. auditguard: no count rose. Reverts in Notes.
 - Mon Nov 30 01:56 PST 2026: **lane12/bulk-headers-storm** b78dcd15b VERIFIED tree 8660320051a78738008eb9bbd04f2b257df6c89c (on lane12/bulkverify): item 3b for Storm. 36 of 59 changed files kept, 23 sent back (3 quick rounds, 1 full). linkdebt vs pin-all: 6,565 -> 6,565 (no change; modules: none moved); no module rises. auditguard: no count rose. Reverts in Notes.
 - Mon Nov 30 01:35 PST 2026: **lane12/bulk-headers-d2win** ff639c5b1 VERIFIED tree b87a78ea9f63afd8c43a2631d8331cd91a934dad (on lane12/bulkverify): item 3b for D2Win (ff639c5b1 names a callback parameter the audit read as a cast). 9 of 33 changed files kept, 24 sent back (3 quick rounds, 1 full). linkdebt vs pin-all: 6,565 -> 6,565 (no change; modules: none moved); no module rises. auditguard: no count rose. Reverts in Notes.
@@ -274,6 +275,13 @@ it is on main; from #473, based on main.
   (unsigned short)nLayerArg;`) if that keeps its bytes. I won't do either without a ruling.
 
 ## Notes for other lanes
+- **bulk-headers-d2gdi reverts (02:28 PT), for lanes 1 and 13**:
+  - D2DDraw/D2DDraw.h (via D2DDraw/Src/ddDebugFont.cpp): COMPILE_ERROR error C2036: 'void *' : unknown size
+  - D2DDraw/D2DDraw.h (via D2DDraw/Src/ddSmack.cpp): COMPILE_ERROR error C2036: 'void *' : unknown size
+  - D2DDraw/D2DDraw.h (via D2DDraw/Unknown_005125E0.cpp): COMPILE_ERROR error C2036: 'void *' : unknown size
+  - D2DDraw/Src/ddCore.cpp: COMPILE_ERROR error C2036: 'void *' : unknown size
+  - D2DDraw/Unknown_00511DF0.cpp: COMPILE_ERROR error C2664: 'CelDrawEx' : cannot convert parameter 6 from 'void *' to 'unsigned char *'
+  - D2Gdi/Unknown_006C8A60.cpp: NOT_ALL_EQUAL 0x006C8F70 0x006C9030
 - **bulk-headers-d2cmp reverts (02:13 PT), for lanes 1 and 13**:
   - D2Client/CORE/ARCHIVE.CPP: COMPILE_ERROR error C2664: 'CelFileNormalize' : cannot convert parameter 6 from 'char [260]' to 'int'
   - D2Client/ENGINE/Cursor.cpp: NOT_ALL_EQUAL 0x004684C0 0x004685C0
