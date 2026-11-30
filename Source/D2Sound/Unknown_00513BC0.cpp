@@ -16,6 +16,7 @@
 #include "FogApi.h"
 #include "StormApi.h"
 #include "D2GlideApi.h"
+#include "D2GfxApi.h"
 
 
 
@@ -144,9 +145,6 @@ extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);
 extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(D2CriticalSectionStrc* pLock); // 0x006CC210
 
 extern "C" long __stdcall DirectSoundCreate(const D2GuidStrc* pGuid, D2DirectSoundStrc** ppDS, void* pOuter); // 0x006B1344
-
-void* __cdecl WINDOW_GetWindow(); // 0x004F59A0
-
 
 const char* __fastcall D2SOUND_GetDirectSoundErrorString(long hResult); // 0x00513ED0
 

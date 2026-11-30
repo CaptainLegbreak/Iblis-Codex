@@ -30,6 +30,7 @@
 #include "D2HellApi.h"
 #include "D2GlideApi.h"
 #include "D2ClientDecls.h"
+#include "D2GfxDecls.h"
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
@@ -42,8 +43,6 @@ struct D2WinTextBoxStrc;
 
 
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
-
-void __stdcall D2GFX_SetPalette(tagPALETTEENTRY* pPalette); // 0x004F63D0
 
 void __fastcall CONTROL_SetVisible(D2WinControlStrc* pControl, int bSet); // 0x004F9740
 

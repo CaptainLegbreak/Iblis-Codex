@@ -768,10 +768,6 @@ int gbTextDataOpen; // 0x007BF254
 void* gpTextCallbackContext; // 0x007BF25C
 
 
-void __stdcall TEXTURE_CelDraw(D2GfxDataStrc* pData, int nXPos, int nYPos, unsigned int dwGamma, int eDrawMode, unsigned char* pPalette); // 0x004F6480
-
-
-
 #define SOUND_ID 4
 ListBoxWrapper* gpListBox; // 0x007BF1B4
 
