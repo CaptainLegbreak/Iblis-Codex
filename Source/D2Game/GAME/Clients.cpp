@@ -151,7 +151,7 @@ struct D2CharacterPreviewRecordStrc
 
 #pragma pack(pop)
 
-void __stdcall sub_0063E510_FillInventoryTables(D2UnitStrc* pUnit, unsigned char* pTableA, unsigned char* pTableB); // 0x0063E510
+void __stdcall INVENTORY_GetItemSaveGfxInfo(D2UnitStrc* pUnit, unsigned char* pTableA, unsigned char* pTableB); // 0x0063E510
 extern "C" char* __cdecl strcpy(char*, const char*);
 
 
@@ -1585,41 +1585,8 @@ extern UnitDescriptionFunction gpfnGetDescription[5]; // 0x0073107C
 extern unsigned short gwValue_0077905C; // 0x0077905C
 
 
-struct D2GameHashLinkStrc
-{
-    D2GameHashLinkStrc* m_prevlink;
-    D2GameStrc* m_next;
+#include "D2GameHashList.h"
 
-    D2GameHashLinkStrc* NextLink(int nLinkOffset)
-    {
-        if ((int)m_next < 0)
-        {
-            return (D2GameHashLinkStrc*)~(int)m_next;
-        }
-        if (nLinkOffset < 0)
-        {
-            nLinkOffset = (char*)this - (char*)m_prevlink->m_next;
-        }
-        return (D2GameHashLinkStrc*)((char*)m_next + nLinkOffset);
-    }
-
-    void Unlink()
-    {
-        if (m_prevlink)
-        {
-            NextLink(-1)->m_prevlink = m_prevlink;
-            m_prevlink->m_next = m_next;
-            m_prevlink = 0;
-            m_next = 0;
-        }
-    }
-};
-
-struct D2GameHashListStrc
-{
-    int m_linkoffset;
-    D2GameHashLinkStrc m_terminator;
-};
 
 struct D2GameDataTableStrc
 {
@@ -2313,12 +2280,12 @@ void __fastcall CLIENTS_FillCharacterPreviewInfo(D2ClientStrc* pClient, char* sz
         const unsigned int nClassId = pPlayer->dwClassId;
 
         memset(aComponents, 0xFF, sizeof(aComponents));
-        sub_0063E510_FillInventoryTables(pPlayer, aComponents, aGfx);
+        INVENTORY_GetItemSaveGfxInfo(pPlayer, aComponents, aGfx);
         SMemCopy(pPreview->pComponents, aComponents, PREVIEW_COPY_SIZE);
         pPreview->nClass = (unsigned char)nClassId < NUMBER_OF_PLAYERCLASSES ? (unsigned char)nClassId + 1 : 1;
 
         memset(aColors, 0xFF, sizeof(aColors));
-        sub_0063E510_FillInventoryTables(pPlayer, aGfx, aColors);
+        INVENTORY_GetItemSaveGfxInfo(pPlayer, aGfx, aColors);
         for (int i = 0; i < 16; ++i)
         {
             if (!aColors[i])

@@ -6,11 +6,11 @@
 #include "D2WinApi.h"
 #include "D2WinControls.h"
 #include "D2WinApi2.h"
+#include "D2MultiApi.h"
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount();                                    // 0x006CC260
 extern "C" unsigned int __cdecl strlen(const char* szString);
 extern D2LaunchGameRecStrc gaNewGames[];                                                           // 0x0077BDC8
-extern D2WinControlStrc* gpJoinName;                                                               // 0x00798BD4
 unsigned long gdwGameListLastClickTick;                                                                    // 0x00798CEC
 
 // 0x00442E30

@@ -1404,7 +1404,7 @@ static int __stdcall SKILLS_StartClientSkill(int nOwnerGUID, int nSkillLevel, D2
         nOverlay = pSkillsTxtRecord->wItemCastOverlay;
     }
 
-    if (nOverlay > 0 && nOverlay < sgptDataTables->nOverlayTxtRecordCount && !sub_0046E100(pUnit, nOverlay))
+    if (nOverlay > 0 && nOverlay < sgptDataTables->nOverlayTxtRecordCount && !GFX_HasOverlay(pUnit, nOverlay))
     {
         GFX_AddUnitOverlay(pUnit, nOverlay, 2, 0, 0, 0, 0, 0);
     }

@@ -39,6 +39,7 @@
 #include "D2WinApi2.h"
 #include "D2ClientDecls.h"
 #include "D2ClientApi.h"
+#include "D2HellApi.h"
 
 #define OFFSET(T,F) ((unsigned int)&(((T*)0)->F))
 
@@ -309,9 +310,6 @@ int gbKeyConfigPressRepeat; // 0x007C0284
 
 int __stdcall sub_B05_Sink(int nA, int nB);
 
-
-
-extern "C" void __cdecl HELL_FindLowestSetBit(void* pMemory); // 0x00517ABB
 
 
 extern D2MsgHandlerEntryStrc gaKeyCaptureMButtonHandlers[]; // 0x0072472C

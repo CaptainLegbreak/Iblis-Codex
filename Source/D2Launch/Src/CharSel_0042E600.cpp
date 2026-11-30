@@ -57,16 +57,12 @@ int __cdecl MAINMENUS_FreeSlots(); // 0x00430A20
 extern D2CharSelCacheStrc* gpCharSelCache; // 0x00779DE8
 static int gbFlag_00779C6C;             // 0x00779C6C
 extern char gszCharName[]; // 0x00779B68
-struct D2GridCellStrc
-{
-    int nFlag;
-    unsigned char nValue[4];
-};
+#include "D2GridCell.h"
 typedef void (__stdcall* D2RecordHandlerFn)(int nArg1, int nArg2, int nArg3);
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long nMilliseconds); // 0x006CC258
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
 void __stdcall INVENTORY_OnBodyLocChanged(D2InventoryStrc* pInventory, int nBodyLoc); // 0x0063BE30
-void __stdcall sub_00649190_SetPathMode(D2UnitStrc* pUnit, int nMode); // 0x00649190
+void __stdcall PATH_SetUnitCollisionPattern(D2UnitStrc* pUnit, int nMode); // 0x00649190
 int __stdcall PATH_PlaceUnitAtDestination(D2DynamicPathStrc* pDynamicPath, D2UnitStrc* pUnit, D2ActiveRoomStrc* pRoom, int nX, int nY); // 0x00650BE0
 void __stdcall sub_006488A0_SetDirection(D2DynamicPathStrc* pPath, int nDirection); // 0x006488A0
 extern D2DataTablesStrc* sgptDataTables; // 0x00744304
@@ -98,7 +94,6 @@ extern D2WinControlStrc* gpControl_007799F8;                                    
 extern D2WinControlStrc* gapRowControls[8];                                                                     // 0x00779A20
 extern void* gapRowControlsX[8];                                                                          // 0x00779B40
 static int gnSelected;         // 0x0070CC00
-extern D2WinControlStrc* gpCharSelectText; // 0x00779DD4
 static D2WinControlStrc* gpControl_00779DD0;        // 0x00779DD0
 static int gnLastValue;        // 0x00779DCC
 int __stdcall CHARSEL_OnCreateAccountTick(int nArg); // 0x0043B8E0

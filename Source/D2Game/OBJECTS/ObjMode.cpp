@@ -240,16 +240,8 @@ enum
 
 void __fastcall ACT2Q4_SetPortalMode(D2GameStrc* pGame, int nLevelId); // 0x0059BAF0
 
-struct D2TimerArg2Strc
-{
-    int nUnitGUID;
-};
+#include "D2ObjTimerArg.h"
 
-struct D2TimerArgStrc
-{
-    D2TimerArg2Strc* pArg;
-    int dwUnitId;
-};
 
 D2UnitStrc* __fastcall SUNIT_GetServerUnit(D2GameStrc* ptGame, int nUnitType, int nUnitGUID); // 0x00552F60
 
@@ -2455,7 +2447,7 @@ void __fastcall OBJMODE_ClearSteegStoneGUID(D2GameStrc* pGame, D2UnitStrc* pUnit
 {
     if (pObject && pObject->dwClassId == OBJECT_STEEG_STONE)
     {
-        D2TimerArg2Strc* pArg = UNITS_GetTimerArg(pObject)->pArg;
+        D2TimerArg2Strc* pArg = UNITS_GetTimerArg(pObject)->pGUIDList;
         if (!pUnit || (pArg && SUNIT_GetServerUnit(pGame, UNIT_PLAYER, pArg->nUnitGUID) == pUnit))
         {
             if (pArg)
@@ -3236,7 +3228,7 @@ void __fastcall OBJMODE_ResetObjectInteraction(D2GameStrc* pGame, D2UnitStrc* pO
 {
     if (GetObjectClass(pObject) == 337)
     {
-        D2TimerArg2Strc* pArg = UNITS_GetTimerArg(pObject)->pArg;
+        D2TimerArg2Strc* pArg = UNITS_GetTimerArg(pObject)->pGUIDList;
         if (pArg) pArg->nUnitGUID = -1;
     }
     else

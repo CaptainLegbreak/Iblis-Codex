@@ -5,6 +5,7 @@
 #include "D2GlideTypes.h"
 #include "D2Win32Types.h"
 #include "FogApi.h"
+#include "D2GdiDecls.h"
 
 struct D2GlideDebugCellStrc;
 
@@ -73,8 +74,6 @@ extern "C" const char gszEmptyAssertText;                                       
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
 #define GLIDE_VERTEX_IN_RECT(v, r) ((v).x >= (r).left && (v).x < (r).right && (v).y >= (r).top && (v).y < (r).bottom)
-
-extern int gnRenderHeight;                                                                         // 0x007C913C
 
 extern int gaGlideWallCorner[10][6][3];                                                          // 0x0072F3A0
 

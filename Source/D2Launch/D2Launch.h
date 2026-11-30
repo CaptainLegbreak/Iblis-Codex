@@ -79,8 +79,8 @@ struct D2StatusStrc
 D2CelFileStrc* __fastcall ARCHIVE_LoadCellFile(const char* szFile, int nType); // 0x004FA9B0
 Unicode* __fastcall sub_005267E0(Unicode* pDst, const Unicode* pSrc); // 0x005267E0
 char* __fastcall UNICODE_ToAscii(char* szDest, const Unicode* pSource, int nCount); // 0x00526F70
-const Unicode* __fastcall sub_004FBB30_GetText(D2WinTextBoxStrc* pTextBox); // 0x004FBB30
-const Unicode* __fastcall sub_004FDD90_GetEditText(D2WinEditBoxStrc* pEditBox); // 0x004FDD90
+const Unicode* __fastcall TEXTBOX_GetSelectedText(D2WinTextBoxStrc* pTextBox); // 0x004FBB30
+const Unicode* __fastcall D2Win_10077_EDITBOX_GetText(D2WinEditBoxStrc* pEditBox); // 0x004FDD90
 const char* __fastcall FOG_ResolveHostIPAddress(const char* szHostName); // 0x0040E0D0
 const char* __stdcall Realm(D2FuncRecordStrc* pRecord, int nIndex); // 0x005180E0
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(char* szOut, const char* szFormat, ...); // 0x006CC468
@@ -140,7 +140,7 @@ extern unsigned short gawToUpperTable[0x100]; // 0x00730578
 int __cdecl FOG_IsExpansion(); // 0x00408F20
 int __cdecl sub_0040EB10(); // 0x0040EB10
 int __cdecl GAME_GetSlotNameCount(); // 0x00430B40
-int __cdecl sub_00432400_GetStatus(); // 0x00432400
+int __cdecl MAINMENUS_PollStatus(); // 0x00432400
 int __cdecl MCPCONNECT_QueryAddress(); // 0x00449B30
 int __cdecl sub_00449B70_Receive(); // 0x00449B70
 int __cdecl GAME_GetConnectError(); // 0x00449C00
@@ -168,7 +168,7 @@ int __stdcall MAINMENUS_StopLoop(int nArg); // 0x00431D10
 int __stdcall MAINMENUS_PollConnection(int nArg); // 0x00431E30
 void __stdcall CHARSEL_HandleCharList(const char* szName, int pPacket, int bFlag); // 0x0043AAB0
 int __stdcall CONTROL_Destroy(D2WinControlStrc** ppControl); // 0x004F95C0
-int __stdcall sub_004FB500(const char* szPath1, const char* szPath2); // 0x004FB500
+int __stdcall PALETTE_LoadPalettes(const char* szPath1, const char* szPath2); // 0x004FB500
 void __cdecl D2MCPClientCloseMCP(); // 0x00449AD0
 void __cdecl MAINMENUS_ShowMainMenu(); // 0x004336C0
 void __cdecl MAINMENUS_BuildRealmList(); // 0x00434060
@@ -182,7 +182,7 @@ void __cdecl CHATDLG_DestroyProfileControls(); // 0x00443E10
 void __cdecl D2SOUND_StopChannel(); // 0x00514930
 void __cdecl D2SOUNDFAST_FadeOutWaves(); // 0x00515020
 void __cdecl CLIENT_Release(); // 0x0052A7E0
-void __fastcall D2SOUND_SetStreamChannelValue(int nArg); // 0x005148F0
+void __fastcall D2SOUND_SetStreamChannelValue(int nValue); // 0x005148F0
 int __fastcall FOG_GetSavePath(char* szPath, int nSize); // 0x00407050
 void __fastcall sub_0040B3C0(void* pMemory, const char* szFile, int nLine, int n0); // 0x0040B3C0
 void __fastcall MAINMENUS_ShowTextBox(const Unicode* pText, void (__cdecl* pfnDone)()); // 0x00433460
@@ -196,13 +196,13 @@ void __fastcall TEXTBOX_AddUtf8TextColored(D2WinControlStrc* pTextBox, const cha
 void __fastcall TEXTBOX_AddText(D2WinControlStrc* pControl, const Unicode* pText); // 0x004FD060
 void __fastcall sub_004FD830(D2WinControlStrc* pControl); // 0x004FD830
 void __fastcall sub_004FDA50(D2WinControlStrc* pControl); // 0x004FDA50
-void __fastcall sub_004FDAD0_SetKeyCallback(D2WinEditBoxStrc* pEditBox, int (__stdcall* pfnCallback)(D2WinControlStrc*, int, const char*)); // 0x004FDAD0
-void __fastcall sub_004FDB00_SetEnterCallback(D2WinEditBoxStrc* pEditBox, int (__stdcall* pfnCallback)(int)); // 0x004FDB00
+void __fastcall EDITBOX_SetKeyFilter(D2WinEditBoxStrc* pEditBox, int (__stdcall* pfnCallback)(D2WinControlStrc*, int, const char*)); // 0x004FDAD0
+void __fastcall EDITBOX_SetChangeCallback(D2WinEditBoxStrc* pEditBox, int (__stdcall* pfnCallback)(int)); // 0x004FDB00
 void __fastcall sub_004FDD50_SetMaxLength(D2WinControlStrc* pControl, int nLength); // 0x004FDD50
 void __fastcall sub_004FDDD0_LinkTab(D2WinControlStrc* pControl, D2WinControlStrc* pNext); // 0x004FDDD0
 void __fastcall sub_004FFE10_SetTextA(D2WinControlStrc* pControl, const char* szText); // 0x004FFE10
 void __fastcall D2SOUNDSMP_SetMasterVolume(int nVolume); // 0x00515CE0
-void __fastcall D2SOUNDSMP_FadeOutMasterVolume(int nArg); // 0x00515F50
+void __fastcall D2SOUNDSMP_FadeOutMasterVolume(int nTime); // 0x00515F50
 char* __fastcall UNICODE_ToUtf8(char* szDest, const Unicode* pSource, int nMaxLength); // 0x005263E0
 void __stdcall D2Win_10030_CONTROL_ToggleFourthFlag(D2WinControlStrc* pControl, int bSet); // 0x004FA420
 void __stdcall MCPCONNECT_SetPacket(const char* pData, int nSize); // 0x00449E70

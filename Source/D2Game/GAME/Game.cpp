@@ -195,11 +195,7 @@ int __stdcall SERVER_SetRemoveClientCallback(D2NET_Unk_Callback pfCallback); // 
 
 
 
-struct D2Net52BE10Strc
-{
-    char unk0x00[0xD0];
-    char aData[4];
-};
+#include "D2Net52BE10.h"
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(); // 0x006CC260
 
@@ -345,41 +341,8 @@ struct D2Storm4168F0Strc
 
 struct D2GameListStrc;
 
-struct D2GameHashLinkStrc
-{
-    D2GameHashLinkStrc* m_prevlink;
-    D2GameStrc* m_next;
+#include "D2GameHashList.h"
 
-    D2GameHashLinkStrc* NextLink(int nLinkOffset)
-    {
-        if ((int)m_next < 0)
-        {
-            return (D2GameHashLinkStrc*)~(int)m_next;
-        }
-        if (nLinkOffset < 0)
-        {
-            nLinkOffset = (char*)this - (char*)m_prevlink->m_next;
-        }
-        return (D2GameHashLinkStrc*)((char*)m_next + nLinkOffset);
-    }
-
-    void Unlink()
-    {
-        if (m_prevlink)
-        {
-            NextLink(-1)->m_prevlink = m_prevlink;
-            m_prevlink->m_next = m_next;
-            m_prevlink = 0;
-            m_next = 0;
-        }
-    }
-};
-
-struct D2GameHashListStrc
-{
-    int m_linkoffset;
-    D2GameHashLinkStrc m_terminator;
-};
 
 struct D2GameDataTableStrc
 {

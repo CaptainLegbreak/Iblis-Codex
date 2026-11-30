@@ -62,17 +62,8 @@ struct D2PlayerDataStrc;
 
 struct R00601DC0;
 
-struct D2TimerArg2Strc
-{
-    int nUnitGUID;
-    D2TimerArg2Strc* pNext;
-};
+#include "D2ObjTimerArg.h"
 
-struct D2TimerArgStrc
-{
-    D2TimerArg2Strc* pGUIDList;
-    unsigned int dwUnitId;
-};
 
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
 

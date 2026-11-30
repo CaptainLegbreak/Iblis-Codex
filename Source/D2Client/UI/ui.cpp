@@ -1240,7 +1240,7 @@ static int UI_CanSetUIVar(int nUIVar, int nState)
                     MSG_SendHeaderOnly(0x41);
                     if (WINMAIN_IsHardcore())
                     {
-                        sub_00477EE0();
+                        INV_SendLeaveGame();
                         gbPositionalSound = 0;
                         gbGameServerReady = 0;
                         WINMAIN_SetCharDiedFlag();
@@ -1834,7 +1834,7 @@ void __fastcall UICloseLoadScreen()
 // build: symbol ?PANEL_SetRedColour@* 0x00499E10
         PANEL_SetRedColour();
         PANEL_SetBlackColour();
-        sub_004AB2F0();
+        SKILLTREE_SetBlackColor();
         VIEW_InitTextColorRed();
 // build: symbol ?HIREABLES_InitTextColorA@* 0x00497270
         HIREABLES_InitTextColorA();
@@ -2438,7 +2438,7 @@ void __fastcall UI_ClearPanelHandlers(int nPanel)
         UI_StartUIVarDelay();
         return;
     case 0x17:
-        if (sub_004B9180())
+        if (MONSTER_PollWait())
             return;
         PLAYER_SetPanelSlide(0);
         UI_CloseGoldDialog();

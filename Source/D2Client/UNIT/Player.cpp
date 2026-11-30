@@ -462,7 +462,7 @@ void __fastcall PLAYER_InitClientPlayer(D2UnitStrc* pUnit, D2ActiveRoomStrc* pRo
     if (pUnit->dwAnimMode == 0x11 || pUnit->dwAnimMode == 0)
     {
         PATH_RemoveCollisionFootprintForUnit(pUnit, 1);
-        sub_00649190_SetPathMode(pUnit, 5);
+        PATH_SetUnitCollisionPattern(pUnit, 5);
         PATH_SetFootprintCollisionMask(pUnit->pDynamicPath, 0x8000);
     }
 

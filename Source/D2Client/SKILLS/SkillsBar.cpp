@@ -444,7 +444,7 @@ static void __stdcall SKILLSBAR_LeapBounceFromTarget(D2UnitStrc* pUnit, D2SkillS
     {
         PATH_SetTargetPos(pPath, nX, nY);
         PATH_SetType(pPath, 11);
-        D2COMMON_10190_PATH_SetDistance(pPath, 5);
+        PATH_SetDist(pPath, 5);
         PATH_CalculatePath(pPath, pUnit, 0);
     }
 }

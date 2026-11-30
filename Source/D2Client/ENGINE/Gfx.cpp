@@ -3422,7 +3422,7 @@ void __fastcall GFX_AddUnitOverlay(D2UnitStrc* pUnit, int nOverlay, int nType, i
             return;
     }
 
-    if (nType == 8 && sub_0046E100(pUnit, nOverlay))
+    if (nType == 8 && GFX_HasOverlay(pUnit, nOverlay))
         return;
 
     if (nOverlay < 0x8C || nOverlay > 0x8E && nOverlay != 0x9E)
