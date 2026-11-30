@@ -67,6 +67,36 @@ void __fastcall DATATBLS_UnloadAnimDataD2(D2AnimDataTableStrc* pAnimData)
     }
 }
 
+// 0x0066A870
+static inline int DATATBLS_HashAnimDataName(const char* szName)
+{
+    int nSum = 0;
+    while (*szName)
+    {
+        nSum += (unsigned char)*szName;
+        ++szName;
+    }
+
+    return nSum & 0xFF;
+}
+
+// 0x0066A890
+static inline int DATATBLS_AreAnimDataNamesEqual(const char* szA, const char* szB)
+{
+    ANIM_ASSERT(sub_006C9A38(szA) <= 8, 217);
+    ANIM_ASSERT(sub_006C9A38(szB) <= 8, 218);
+
+    if (((const int*)szA)[0] != ((const int*)szB)[0])
+    {
+        return 0;
+    }
+    if (((const int*)szA)[1] != ((const int*)szB)[1])
+    {
+        return 0;
+    }
+    return 1;
+}
+
 // 0x0066A8F0
 static D2AnimDataRecordStrc* DATATBLS_GetAnimDataRecordFromPath(char* szPath)
 {
@@ -80,19 +110,11 @@ static D2AnimDataRecordStrc* DATATBLS_GetAnimDataRecordFromPath(char* szPath)
 
     D2AnimDataTableStrc* pAnimData = DATATBLS_GetAnimData();
 
-    unsigned int nHash = 0;
-    for (char* pChar = szPath; *pChar; ++pChar)
-    {
-        nHash += (unsigned char)*pChar;
-    }
-
-    D2AnimDataBucketStrc* pBucket = pAnimData->pHashTableBucket[nHash & 0xFF];
+    D2AnimDataBucketStrc* pBucket = pAnimData->pHashTableBucket[DATATBLS_HashAnimDataName(szPath)];
     D2AnimDataRecordStrc* pRecord = pBucket->aEntries;
     for (int nLeft = pBucket->nbEntries; nLeft > 0; --nLeft, ++pRecord)
     {
-        ANIM_ASSERT(sub_006C9A38(szPath) <= 8, 217);
-        ANIM_ASSERT(sub_006C9A38(pRecord->szAnimDataName) <= 8, 218);
-        if (((int*)szPath)[0] == ((int*)pRecord->szAnimDataName)[0] && ((int*)szPath)[1] == ((int*)pRecord->szAnimDataName)[1])
+        if (DATATBLS_AreAnimDataNamesEqual(szPath, pRecord->szAnimDataName))
         {
             return pRecord;
         }

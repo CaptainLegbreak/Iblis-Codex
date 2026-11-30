@@ -70724,16 +70724,6 @@
      "name": "?DRLGWARP_ShouldNeverBeCalled@@YAXXZ"
     },
     {
-     "va": "0x0066A870",
-     "length": 28,
-     "name": "?DRLGWARP_SumStringBytes@@YAHPBD@Z"
-    },
-    {
-     "va": "0x0066A890",
-     "length": 83,
-     "name": "?DRLGWARP_AreCodesEqual@@YAHPBD0@Z"
-    },
-    {
      "va": "0x0066AB00",
      "length": 103,
      "name": "DRLGWARP_GetDestinationRoom"
@@ -70914,6 +70904,16 @@
      "va": "0x0066A830",
      "length": 49,
      "name": "DATATBLS_UnloadAnimDataD2"
+    },
+    {
+     "va": "0x0066A870",
+     "length": 28,
+     "name": "?DATATBLS_HashAnimDataName@@YAHPBD@Z"
+    },
+    {
+     "va": "0x0066A890",
+     "length": 83,
+     "name": "?DATATBLS_AreAnimDataNamesEqual@@YAHPBD0@Z"
     },
     {
      "va": "0x0066A8F0",
