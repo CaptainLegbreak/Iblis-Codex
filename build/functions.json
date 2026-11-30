@@ -14524,7 +14524,7 @@
   ["0x0067B9F0", 454, "verified"],
   ["0x0067BBC0", 47, "verified", "PATH_GetAdjacentPointDirection"],
   ["0x0067BBF0", 370, "verified"],
-  ["0x0067BD70", 11, "verified", "?PATH_SwapPoints@@YAXPAUD2PathPointStrc@@0@Z"],
+  ["0x0067BD70", 11, "verified", "?PATH_SwapPaths@@YAXPAPAUD2PathMovStrc@@0@Z"],
   ["0x0067BD80", 108, "verified", "?PATH_ReplaceSubpathPoints@@YGXPAUD2PathPointStrc@@PAHH1PAUD2PathMovStrc@@@Z"],
   ["0x0067BDF0", 1008, "verified"],
   ["0x0067C1E0", 233, "verified"],

@@ -14173,7 +14173,7 @@ address,name,source,alias
 0x0067B9F0,PATH_BresenhamLine,d2moo,
 0x0067BBC0,PATH_GetAdjacentPointDirection,inferred,
 0x0067BBF0,PATH_FindNonCollidingTargetPoint,d2moo,
-0x0067BD70,PATH_SwapPoints,inferred,
+0x0067BD70,PATH_SwapPaths,inferred,
 0x0067BD80,PATH_ReplaceSubpathPoints,d2moo,
 0x0067BDF0,PATH_FindSubpathWithoutObstacles,d2moo,
 0x0067C1E0,PATH_SimplifyToLines,d2moo,

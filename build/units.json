@@ -72338,7 +72338,7 @@
     {
      "va": "0x0067BD70",
      "length": 11,
-     "name": "?PATH_SwapPoints@@YAXPAUD2PathPointStrc@@0@Z"
+     "name": "?PATH_SwapPaths@@YAXPAPAUD2PathMovStrc@@0@Z"
     },
     {
      "va": "0x0067BD80",
