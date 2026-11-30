@@ -2393,16 +2393,8 @@ void __stdcall GAME_HandleRightButtonDown(SMSGHANDLER_PARAMS* pMsg)
     }
     const int nY = pMsg->nYpos;
     const int nX = pMsg->nXpos;
-    int bLeftPanel = 0;
-    if (UI_GetPanelSlideMode() == 2 && nX > 0 && nX < gnScreenWidth / 2 && nY > 0 && nY < gnScreenHeight - 0x2F)
-    {
-        bLeftPanel = 1;
-    }
-    int bRightPanel = 0;
-    if (UI_GetPanelSlideMode() == 1 && nX > gnScreenWidth / 2 && nX < gnScreenWidth && nY > 0 && nY < gnAutomapHeight)
-    {
-        bRightPanel = 1;
-    }
+    const int bLeftPanel = GAME_IsInLeftPanel(nX, nY);
+    const int bRightPanel = GAME_IsInRightPanel(nX, nY);
     if (bLeftPanel || bRightPanel)
     {
         pMsg->bReturn = 0;
@@ -3087,12 +3079,6 @@ void __stdcall GAME_AdvanceBetaScreenNoRepeat(SMSGHANDLER_PARAMS* pMsg)
     SMsgBreakHandlerChain(pMsg);
 }
 
-int __fastcall sub_M118_Emit_0044C100(int nX, int nY)
-{
-    const int bLeftPanel = GAME_IsInLeftPanel(nX, nY);
-    const int bRightPanel = GAME_IsInRightPanel(nX, nY);
-    return bLeftPanel || bRightPanel;
-}
 
 // 0x0044D100
 int __stdcall GAME_ShowBetaScreens(int nArg)
@@ -3153,7 +3139,7 @@ int __stdcall GAME_ShowBetaScreens(int nArg)
 }
 
 // 0x0044D320
-static int __stdcall GAME_IsMouseInRect(int nX, int nY, int nWidth, int nHeight)
+static inline int __stdcall GAME_IsMouseInRect(int nX, int nY, int nWidth, int nHeight)
 {
     const int nMouseX = sub_00468730();
     const int nMouseY = sub_00468740();
@@ -3164,10 +3150,7 @@ static int __stdcall GAME_IsMouseInRect(int nX, int nY, int nWidth, int nHeight)
     return 1;
 }
 
-int __stdcall sub_K02_EmitIsMouseInRect(int nX, int nY, int nWidth, int nHeight)
-{
-    return GAME_IsMouseInRect(nX, nY, nWidth, nHeight);
-}
+
 
 // 0x0044D360
 void __stdcall GAME_HandleKeyDown(SMSGHANDLER_PARAMS* pMsg)
@@ -4107,11 +4090,7 @@ int __stdcall GAME_LoadingTimerCallback(void* pArg)
 // 0x0044E460
 void __stdcall GAME_HandleEndScreenButtonDown(SMSGHANDLER_PARAMS* pMsg)
 {
-    const int nBottom = gnScreenHeight - 0x50;
-    int nLeft = gnScreenWidth / 2 - 0x30;
-    const int nX = sub_00468730();
-    const int nY = sub_00468740();
-    if (nX >= nLeft && nX <= nLeft + 0x60 && nY >= nBottom - 0x20 && nY <= nBottom)
+    if (GAME_IsMouseInRect(gnScreenWidth / 2 - 0x30, gnScreenHeight - 0x50, 0x60, 0x20))
     {
         gbEndScreenButtonPressed = 1;
         gbLeftButtonDown = 0;
@@ -4138,11 +4117,7 @@ void __stdcall GAME_HandleEndScreenButtonDown(SMSGHANDLER_PARAMS* pMsg)
 void __stdcall GAME_HandleEndScreenButtonUp(SMSGHANDLER_PARAMS* pMsg)
 {
     gbEndScreenButtonPressed = 0;
-    const int nBottom = gnScreenHeight - 0x50;
-    int nLeft = gnScreenWidth / 2 - 0x30;
-    const int nX = sub_00468730();
-    const int nY = sub_00468740();
-    if (nX >= nLeft && nX <= nLeft + 0x60 && nY >= nBottom - 0x20 && nY <= nBottom)
+    if (GAME_IsMouseInRect(gnScreenWidth / 2 - 0x30, gnScreenHeight - 0x50, 0x60, 0x20))
     {
         gbEndScreenDismissed = 1;
         pMsg->bReturn = 1;

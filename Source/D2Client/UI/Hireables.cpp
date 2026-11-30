@@ -355,10 +355,6 @@ static inline void HIREABLES_ToggleAmount(int* pTotal, int* pAmount)
     }
 }
 
-void __fastcall sub_M110_Emit_00493220(int* pTotal, int* pAmount)
-{
-    HIREABLES_ToggleAmount(pTotal + 1, pAmount);
-}
 
 static inline D2PetTypeTxt* sub_00493240_GetPetTypeTxtRecord(int nPetType)
 {
@@ -540,10 +536,7 @@ static inline void HIREABLES_SetHelpMenuSetting(unsigned long dwValue)
     SRegSaveValue("Diablo II", "Help Menu", 1, dwValue);
 }
 
-void __fastcall sub_M115_Emit_00494300(unsigned long dwValue)
-{
-    HIREABLES_SetHelpMenuSetting(dwValue);
-}
+
 
 // 0x00494320
 void __cdecl HIREABLES_LoadHelpCels()
@@ -939,8 +932,7 @@ void __stdcall HIREABLES_ButtonUpMsg(SMSGHANDLER_PARAMS* pMsg)
     {
         UI_SetUIVar(0x22, 1, 0);
         UI_SetUIVar(0x21, 2, 0);
-        gnGlobal_00722310 = 1;
-        SRegSaveValue("Diablo II", "Help Menu", 1, 1);
+        HIREABLES_SetHelpMenuSetting(1);
         gbHelpButtonPressed = 0;
         pMsg->bReturn = 1;
         pMsg->lResult = 0;
@@ -1735,16 +1727,7 @@ static int __stdcall HIREABLES_DrawRosterIcons(int* pnY, int* pbAlternate, D2Uni
 
             HIREABLES_DrawLifeBar(0, nUnitId, *pnX);
             HIREABLES_DrawRosterName(ROSTER_GetEntryName(pEntry), *pnX, *pnY);
-            if (*pbAlternate)
-            {
-                *pnY -= *pbAlternate;
-                *pbAlternate = 0;
-            }
-            else
-            {
-                *pbAlternate = 10;
-                *pnY += 10;
-            }
+            HIREABLES_ToggleAmount(pnY, pbAlternate);
             D2GfxDataStrc tContext;
             memset(&tContext, 0, sizeof(tContext));
             tContext.pCelFile = pCelFile;
@@ -1772,16 +1755,7 @@ static int __stdcall HIREABLES_DrawSummonIcon(D2UnitStrc* pPlayer, int* pbAltern
 
     HIREABLES_DrawLifeBar(7, nUnitId, *pnX);
     HIREABLES_DrawUnitName(CUNIT_FindClientUnit(nUnitId, 1), *pnX, *pnY);
-    if (*pbAlternate)
-    {
-        *pnY -= *pbAlternate;
-        *pbAlternate = 0;
-    }
-    else
-    {
-        *pbAlternate = 10;
-        *pnY += 10;
-    }
+    HIREABLES_ToggleAmount(pnY, pbAlternate);
     gnPopupX = *pnX;
     gnPopupY = *pnY;
     if (gbPopupPending && gdwPopupTick && GetTickCount() - gdwPopupTick >= 700)
@@ -1808,16 +1782,7 @@ static int __stdcall HIREABLES_DrawPetIcon(D2UnitStrc* pPlayer, int* pnX, int* p
 
     HIREABLES_DrawLifeBar(nPetType, nUnitId, *pnX);
     HIREABLES_DrawPetTypeName(*pnX, *pnY, nPetType);
-    if (*pbAlternate)
-    {
-        *pnY -= *pbAlternate;
-        *pbAlternate = 0;
-    }
-    else
-    {
-        *pbAlternate = 10;
-        *pnY += 10;
-    }
+    HIREABLES_ToggleAmount(pnY, pbAlternate);
     sub_004F6480(&tContext, *pnX, 0x3C, -1, 1, 0);
     *pnX += 0x38;
     return 1;
@@ -1843,16 +1808,7 @@ static int __stdcall HIREABLES_DrawPetCountIcon(D2UnitStrc* pPlayer, int* pnY, i
 
     INV_DrawIconNumber(nCount, *pnX);
     HIREABLES_DrawPetTypeName(*pnX, *pnY, nPetType);
-    if (*pbAlternate)
-    {
-        *pnY -= *pbAlternate;
-        *pbAlternate = 0;
-    }
-    else
-    {
-        *pbAlternate = 10;
-        *pnY += 10;
-    }
+    HIREABLES_ToggleAmount(pnY, pbAlternate);
     sub_004F6480(&tContext, *pnX, 0x3C, -1, 1, 0);
     *pnX += 0x38;
     return 1;
@@ -1870,16 +1826,7 @@ static int __stdcall HIREABLES_DrawPetIcon3(D2UnitStrc* pPlayer, int* pnX, int* 
 
     HIREABLES_DrawLifeBar(nPetType, nUnitId, *pnX);
     HIREABLES_DrawPetTypeName(*pnX, *pnY, nPetType);
-    if (*pbAlternate)
-    {
-        *pnY -= *pbAlternate;
-        *pbAlternate = 0;
-    }
-    else
-    {
-        *pbAlternate = 10;
-        *pnY += 10;
-    }
+    HIREABLES_ToggleAmount(pnY, pbAlternate);
     sub_004F6480(&tContext, *pnX, 0x3C, -1, 1, 0);
     *pnX += 0x38;
     return 1;
