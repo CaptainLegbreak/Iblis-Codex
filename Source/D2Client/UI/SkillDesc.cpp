@@ -165,11 +165,6 @@ struct D2UnitStrc;
 
 struct D2DataTablesStrc;
 
-extern "C" const char gszFmtRangeKK[]; // 0x006DBEAC
-
-extern "C" const char gszFmtRangeK[]; // 0x006DBEB8
-
-
 int __stdcall SKILLDESC_AddProgressiveDamage(D2UnitStrc* pUnit, int* pMinDamage, int* pMaxDamage, int* pColor); // 0x004E7120
 
 
@@ -1407,7 +1402,7 @@ static inline int SKILLDESC_FormatIntOrDecimal(Unicode* wszText, int bPrefixSign
 static void __stdcall SKILLDESC_FormatDamageRange(int bPrefixSign, Unicode* wszText, int bUseFormat, int nMinDamage, int nMaxDamage); // 0x004E74A0
 
 // 0x004E74A0
-static void __stdcall SKILLDESC_FormatDamageRange(int bPrefixSign, Unicode* wszText, int bUseFormat, int nMinDamage, int nMaxDamage)
+static inline void __stdcall SKILLDESC_FormatDamageRange(int bPrefixSign, Unicode* wszText, int bUseFormat, int nMinDamage, int nMaxDamage)
 {
     char szText[32];
     if (bUseFormat && (nMinDamage >= 10000 || nMaxDamage >= 10000))
@@ -1426,7 +1421,7 @@ static void __stdcall SKILLDESC_FormatDamageRange(int bPrefixSign, Unicode* wszT
 }
 
 // 0x004E75B0
-static int SKILLDESC_FormatValueOrRange(Unicode* wszText, int bPrefixSign, int nMin, int nMax)
+static inline int SKILLDESC_FormatValueOrRange(Unicode* wszText, int bPrefixSign, int nMin, int nMax)
 {
     if (nMin == nMax)
     {
@@ -1442,13 +1437,8 @@ static int SKILLDESC_FormatValueOrRange(Unicode* wszText, int bPrefixSign, int n
     return 1;
 }
 
-extern "C" int __stdcall sub_Z13_EmitA(Unicode* p, int a, int b, int c)
-{
-    return SKILLDESC_FormatValueOrRange(p, a, b, c);
-}
-
 // 0x004E7610
-static void __stdcall SKILLDESC_FormatDecimalRange(Unicode* wszText, int bPrefixSign, int nMin, int nMinFrac, int nMax, int nMaxFrac)
+static inline void __stdcall SKILLDESC_FormatDecimalRange(Unicode* wszText, int bPrefixSign, int nMin, int nMinFrac, int nMax, int nMaxFrac)
 {
     char szText[32];
     if (bPrefixSign)
@@ -1458,10 +1448,7 @@ static void __stdcall SKILLDESC_FormatDecimalRange(Unicode* wszText, int bPrefix
     UNICODE_ToUnicode(wszText, szText, 32);
 }
 
-extern "C" void __stdcall sub_K07_EmitB(Unicode* wszText, int bPrefixSign, int nMin, int nMinFrac, int nMax, int nMaxFrac)
-{
-    SKILLDESC_FormatDecimalRange(wszText, bPrefixSign, nMin, nMinFrac, nMax, nMaxFrac);
-}
+
 
 // 0x004E7650
 static int __stdcall SKILLDESC_AppendFrameRange(Unicode* wszOut, unsigned short wStr, int nMinFrames, int nMaxFrames)
@@ -1477,12 +1464,10 @@ static int __stdcall SKILLDESC_AppendFrameRange(Unicode* wszOut, unsigned short 
     if (!nMin && !nMinFraction && !nMax)
         return 0;
 
-    char szText[32];
     if (nMinFraction || nMaxFraction)
-        wsprintfA(szText, "%d.%d-%d.%d", nMin, nMinFraction, nMax, nMaxFraction);
+        SKILLDESC_FormatDecimalRange(wszText, 0, nMin, nMinFraction, nMax, nMaxFraction);
     else
-        wsprintfA(szText, gszFmtRange, nMin, nMax);
-    UNICODE_ToUnicode(wszText, szText, 32);
+        SKILLDESC_FormatDamageRange(0, wszText, 0, nMin, nMax);
     sub_00526700(wszOut, D2LANG_GetStringFromTblIndex(wStr));
     sub_00526700(wszOut, wszText);
     sub_00526700(wszOut, D2LANG_GetStringFromTblIndex(0x10AC));
@@ -1504,12 +1489,10 @@ static int __stdcall SKILLDESC_AppendScaledRange(Unicode* wszOut, unsigned short
     if (!nMin && !nMax && !nMinFraction && !nMaxFraction)
         return 0;
 
-    char szText[32];
     if (nMinFraction || nMaxFraction)
-        wsprintfA(szText, "%d.%d-%d.%d", nMin, nMinFraction, nMax, nMaxFraction);
+        SKILLDESC_FormatDecimalRange(wszText, 0, nMin, nMinFraction, nMax, nMaxFraction);
     else
-        wsprintfA(szText, gszFmtRange, nMin, nMax);
-    UNICODE_ToUnicode(wszText, szText, 32);
+        SKILLDESC_FormatDamageRange(0, wszText, 0, nMin, nMax);
     if (wStr1 != 0x1506)
         sub_00526700(wszOut, D2LANG_GetStringFromTblIndex(wStr1));
     sub_00526700(wszOut, wszText);
@@ -3087,43 +3070,10 @@ void __fastcall SKILLDESC_DrawWeaponAndElemDamage(D2UnitStrc* pUnit, D2SkillStrc
     int nWeaponMax = nWeaponMaxOutput;
 
     Unicode wszText1[32];
-    char szText[32];
-    if (nWeaponMin == nWeaponMax)
-    {
-        wsprintfA(szText, gszFormatD, nWeaponMin);
-    }
-    else if (nWeaponMin < 10000 && nWeaponMax < 10000)
-    {
-        wsprintfA(szText, gszFmtRange, nWeaponMin, nWeaponMax);
-    }
-    else if (nWeaponMin >= 10000)
-    {
-        wsprintfA(szText, gszFmtRangeKK, "", (nWeaponMin + 500) / 1000, (nWeaponMax + 500) / 1000);
-    }
-    else
-    {
-        wsprintfA(szText, gszFmtRangeK, "", nWeaponMin, (nWeaponMax + 500) / 1000);
-    }
-    UNICODE_ToUnicode(wszText1, szText, 32);
+    SKILLDESC_FormatValueOrRange(wszText1, 0, nWeaponMin, nWeaponMax);
 
     Unicode wszText2[32];
-    if (nMin == nMax)
-    {
-        wsprintfA(szText, gszFormatD, nMin);
-    }
-    else if (nMin < 10000 && nMax < 10000)
-    {
-        wsprintfA(szText, gszFmtRange, nMin, nMax);
-    }
-    else if (nMin >= 10000)
-    {
-        wsprintfA(szText, gszFmtRangeKK, "", (nMin + 500) / 1000, (nMax + 500) / 1000);
-    }
-    else
-    {
-        wsprintfA(szText, gszFmtRangeK, "", nMin, (nMax + 500) / 1000);
-    }
-    UNICODE_ToUnicode(wszText2, szText, 32);
+    SKILLDESC_FormatValueOrRange(wszText2, 0, nMin, nMax);
     SKILLDESC_DrawTwoTexts(wszText1, wszText2, nLeft, nY, nRight, nWeaponColor, nColor);
 }
 
@@ -3551,43 +3501,10 @@ void __fastcall SKILLDESC_DrawDescWeaponAndElemDamage(D2UnitStrc* pUnit, D2Skill
     const int nWeaponMax = nMax;
 
     Unicode wszText1[32];
-    char szText[32];
-    if (nWeaponMin == nWeaponMax)
-    {
-        wsprintfA(szText, gszFormatD, nWeaponMin);
-    }
-    else if (nWeaponMin < 10000 && nWeaponMax < 10000)
-    {
-        wsprintfA(szText, gszFmtRange, nWeaponMin, nWeaponMax);
-    }
-    else if (nWeaponMin >= 10000)
-    {
-        wsprintfA(szText, gszFmtRangeKK, "", (nWeaponMin + 500) / 1000, (nWeaponMax + 500) / 1000);
-    }
-    else
-    {
-        wsprintfA(szText, gszFmtRangeK, "", nWeaponMin, (nWeaponMax + 500) / 1000);
-    }
-    UNICODE_ToUnicode(wszText1, szText, 32);
+    SKILLDESC_FormatValueOrRange(wszText1, 0, nWeaponMin, nWeaponMax);
 
     Unicode wszText2[32];
-    if (nElemMin == nElemMax)
-    {
-        wsprintfA(szText, gszFormatD, nElemMin);
-    }
-    else if (nElemMin < 10000 && nElemMax < 10000)
-    {
-        wsprintfA(szText, gszFmtRange, nElemMin, nElemMax);
-    }
-    else if (nElemMin >= 10000)
-    {
-        wsprintfA(szText, gszFmtRangeKK, "", (nElemMin + 500) / 1000, (nElemMax + 500) / 1000);
-    }
-    else
-    {
-        wsprintfA(szText, gszFmtRangeK, "", nElemMin, (nElemMax + 500) / 1000);
-    }
-    UNICODE_ToUnicode(wszText2, szText, 32);
+    SKILLDESC_FormatValueOrRange(wszText2, 0, nElemMin, nElemMax);
     SKILLDESC_DrawTwoTexts(wszText1, wszText2, nLeft, nY, nRight, nColor, nElemColor);
 }
 
@@ -5032,43 +4949,10 @@ void __fastcall SKILLDESC_DrawThrowAndElemDamage(D2UnitStrc* pUnit, D2SkillStrc*
     }
 
     Unicode wszText1[32];
-    char szText[32];
-    if (nMin == nMax)
-    {
-        wsprintfA(szText, gszFormatD, nMin);
-    }
-    else if (nMin < 10000 && nMax < 10000)
-    {
-        wsprintfA(szText, gszFmtRange, nMin, nMax);
-    }
-    else if (nMin >= 10000)
-    {
-        wsprintfA(szText, gszFmtRangeKK, "", (nMin + 500) / 1000, (nMax + 500) / 1000);
-    }
-    else
-    {
-        wsprintfA(szText, gszFmtRangeK, "", nMin, (nMax + 500) / 1000);
-    }
-    UNICODE_ToUnicode(wszText1, szText, 32);
+    SKILLDESC_FormatValueOrRange(wszText1, 0, nMin, nMax);
 
     Unicode wszText2[32];
-    if (nElemMin == nElemMax)
-    {
-        wsprintfA(szText, gszFormatD, nElemMin);
-    }
-    else if (nElemMin < 10000 && nElemMax < 10000)
-    {
-        wsprintfA(szText, gszFmtRange, nElemMin, nElemMax);
-    }
-    else if (nElemMin >= 10000)
-    {
-        wsprintfA(szText, gszFmtRangeKK, "", (nElemMin + 500) / 1000, (nElemMax + 500) / 1000);
-    }
-    else
-    {
-        wsprintfA(szText, gszFmtRangeK, "", nElemMin, (nElemMax + 500) / 1000);
-    }
-    UNICODE_ToUnicode(wszText2, szText, 32);
+    SKILLDESC_FormatValueOrRange(wszText2, 0, nElemMin, nElemMax);
     SKILLDESC_DrawTwoTexts(wszText1, wszText2, nLeft, nY, nRight, nColor, nElemColor);
 }
 
