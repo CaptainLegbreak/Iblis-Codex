@@ -331,7 +331,7 @@ static void __stdcall PLAYER_RequestSkillString(D2UnitStrc* pUnit, int nIndex); 
 
 static int PLAYER_CheckCommandSkill(D2PlayerCmdStrc* pCmd, int* pUseState); // 0x00461160
 
-static inline int __fastcall CLIENTS_GetUnitX(D2UnitStrc* pUnit); // 0x0045ADF0
+static inline int __fastcall UNITS_GetXPosition(D2UnitStrc* pUnit); // 0x0045ADF0
 
 static inline int __fastcall UNITS_GetYPosition(D2UnitStrc* pUnit); // 0x0045AE20
 
@@ -1035,7 +1035,7 @@ static void __stdcall PLAYER_SendCommand(int bTarget, D2PlayerCmdStrc* pCmd)
     }
 }
 
-static inline int __fastcall CLIENTS_GetUnitX(D2UnitStrc* pUnit)
+static inline int __fastcall UNITS_GetXPosition(D2UnitStrc* pUnit)
 {
     switch (pUnit->dwUnitType)
     {
@@ -1104,7 +1104,7 @@ static void __stdcall PLAYER_OperateObject(int nObjectIdArg, D2PlayerCmdStrc* pC
     }
 
     int nY = UNITS_GetYPosition(pCmd->pTarget);
-    int nX = CLIENTS_GetUnitX(pCmd->pTarget);
+    int nX = UNITS_GetXPosition(pCmd->pTarget);
     PLAYER_WalkTo(pCmd->nArg, pCmd->pPlayer, nX, nY);
     if (bSetMode)
         PLAYER_SetPlayerMode(0x13, pCmd->pPlayer, 2, nObjectId);
