@@ -1202,10 +1202,6 @@ int __stdcall sub_00436E90_AlwaysOne(int nArg); // 0x00436E90
 
 int __stdcall OBJECTS_SpawnNothing(int nArg); // 0x00551FF0
 
-int __stdcall sub_004C6020_AlwaysOne(int nArg); // 0x004C6020
-
-
-
 typedef void(__fastcall* PixelDataFreeCallback)(void* pData);
 
 static PixelDataFreeCallback gpfnPixelDataFree; // 0x008E8CB8

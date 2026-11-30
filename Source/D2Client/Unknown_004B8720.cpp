@@ -51,14 +51,6 @@ int gnTradeState; // 0x007C0E7C
 
 char gbTradeActive; // 0x007C0E80
 
-int __fastcall SOUNDINST_PlaySound(int nSoundId, D2UnitStrc* pUnit, int nDelay, int nArg3, int nArg4); // 0x004B9A00
-
-
-
-
-
-
-
 extern "C" void __fastcall sub_00478600_SendPacket(unsigned char command, unsigned short value, unsigned short first, unsigned short second);
 
 

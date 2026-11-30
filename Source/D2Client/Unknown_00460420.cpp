@@ -146,8 +146,6 @@ struct SMSGHANDLER_PARAMS;
 
 
 
-int __fastcall SOUNDINST_PlaySound(int nSoundId, D2UnitStrc* pUnit, int nDelay, int nArg3, int nArg4); // 0x004B9A00
-
 static int gbPopupMouseDown; // 0x007A5248
 
 static int gbPopupCancelPressed; // 0x007A5250

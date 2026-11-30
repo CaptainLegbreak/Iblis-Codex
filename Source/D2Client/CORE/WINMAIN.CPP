@@ -1511,8 +1511,6 @@ void __fastcall sub_00526F20_ToUnicode(Unicode* pDst, const char* szSrc, int nMa
 
 extern D2McpInfoStrc gtMcpInfo; // 0x0079910C
 
-extern char gabMcpReply[4]; // 0x00799108
-
 int __stdcall WINMAIN_ShowCommandLineHelp(const D2SCmdParamsStrc* pParams, int nUnused); // 0x0044B4E0
 
 int __stdcall WINMAIN_SetLaunchMode(const D2SCmdParamsStrc* pParams, int nUnused); // 0x0044B600
