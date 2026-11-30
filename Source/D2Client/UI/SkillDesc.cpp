@@ -1119,7 +1119,7 @@ unsigned short __fastcall SKILLDESC_GetSkillDescStringId(int skillId, int string
 
 
 // 0x004E6D40
-static unsigned short SKILLDESC_GetSkillDescStrName(int nSkillId)
+static inline unsigned short SKILLDESC_GetSkillDescStrName(int nSkillId)
 {
     D2SkillDescTxt* pSkillDescTxt = 0;
     D2SkillsTxt* pSkillsTxt = sub_H14_GetSkillsTxtRecord(nSkillId);
@@ -1130,13 +1130,10 @@ static unsigned short SKILLDESC_GetSkillDescStrName(int nSkillId)
     return pSkillDescTxt->wStrName;
 }
 
-unsigned short __stdcall sub_M125_Emit_004E6D40(int nUnused1, int nUnused2, int nUnused3, int nSkillId)
-{
-    return SKILLDESC_GetSkillDescStrName(nSkillId);
-}
+
 
 // 0x004E6D90
-static unsigned short SKILLDESC_GetSkillDescStrShort(int nSkillId)
+static inline unsigned short SKILLDESC_GetSkillDescStrShort(int nSkillId)
 {
     D2SkillDescTxt* pSkillDescTxt = 0;
     D2SkillsTxt* pSkillsTxt = sub_H14_GetSkillsTxtRecord(nSkillId);
@@ -1147,13 +1144,10 @@ static unsigned short SKILLDESC_GetSkillDescStrShort(int nSkillId)
     return pSkillDescTxt->wStrShort;
 }
 
-unsigned short __stdcall sub_M125_Emit_004E6D90(int nUnused1, int nUnused2, int nUnused3, int nSkillId)
-{
-    return SKILLDESC_GetSkillDescStrShort(nSkillId);
-}
+
 
 // 0x004E6DE0
-static unsigned short SKILLDESC_GetSkillDescStrLong(int nSkillId)
+static inline unsigned short SKILLDESC_GetSkillDescStrLong(int nSkillId)
 {
     D2SkillDescTxt* pSkillDescTxt = 0;
     D2SkillsTxt* pSkillsTxt = sub_H14_GetSkillsTxtRecord(nSkillId);
@@ -1184,24 +1178,16 @@ static unsigned short SKILLDESC_GetSkillDescAltStr(int nSkillId)
 }
 
 // 0x004E6E80
-static int SKILLDESC_ApplyAiCurseDivisor(int nValue)
+static inline int SKILLDESC_ApplyAiCurseDivisor(int nValue)
 {
     D2DifficultyLevelsTxt* pDifficultyLevelsTxt = DATATBLS_GetDifficultyLevelsTxtRecord(GAME_GetDifficulty());
     const int nDivisor = pDifficultyLevelsTxt->dwAiCurseDivisor;
-    if (nDivisor > 0)
-        nValue /= nDivisor;
-    return nValue;
+    return nDivisor > 0 ? nValue / nDivisor : nValue;
 }
 
-int __stdcall sub_M125_Emit_004E6E80(int nUnused1, int nUnused2, int nUnused3, int nValue)
-{
-    return SKILLDESC_ApplyAiCurseDivisor(nValue);
-}
 
-int sub_H14_Emit_004E83B0(Unicode* wszOut, int nSkillId)
-{
-    return SKILLDESC_AppendSkillDescStrLong(wszOut, nSkillId);
-}
+
+
 
 // 0x004E6EA0
 static void __stdcall SKILLDESC_ApplyFireMasteryBonus(int* pValue1, D2SkillsTxt* pSkillsTxt, int* pValue2)
@@ -1847,7 +1833,7 @@ static int __stdcall SKILLDESC_AppendSecondsTwentieths(unsigned short wStr, Unic
 
 
 // 0x004E83B0
-static int SKILLDESC_AppendSkillDescStrLong(Unicode* wszOut, int nSkillId)
+static inline int SKILLDESC_AppendSkillDescStrLong(Unicode* wszOut, int nSkillId)
 {
     sub_00526700(wszOut, D2LANG_GetStringFromTblIndex(SKILLDESC_GetSkillDescStrLong(nSkillId)));
     sub_00526700(wszOut, D2LANG_GetStringFromTblIndex(0xF9E));
@@ -4901,33 +4887,9 @@ static inline D2SkillsTxt* CLIENT_GetSkillsTxtRecord(int nSkillId)
     return pRecord;
 }
 
-static inline D2SkillDescTxt* CLIENT_GetSkillDescTxtRecord(int nSkillId)
-{
-    D2SkillsTxt* pSkillsTxt = CLIENT_GetSkillsTxtRecord(nSkillId);
-    if (pSkillsTxt)
-    {
-        const int nSkillDesc = pSkillsTxt->wSkillDesc;
-        if (nSkillDesc >= 0 && nSkillDesc < sgptDataTables->nSkillDescTxtRecordCount)
-        {
-            return &sgptDataTables->pSkillDescTxt[nSkillDesc];
-        }
-    }
-    return 0;
-}
-
 static inline D2SkillsTxt* GetSkillsRecord(int nSkillId) {
     if (nSkillId >= 0 && nSkillId < sgptDataTables->nSkillsTxtRecordCount)
         return &sgptDataTables->pSkillsTxt[nSkillId];
-    return 0;
-}
-
-static inline D2SkillDescTxt* GetSkillDescription(int nSkillId) {
-    D2SkillsTxt* pRecord = GetSkillsRecord(nSkillId);
-    if (pRecord) {
-        int nDesc = pRecord->wSkillDesc;
-        if (nDesc >= 0 && nDesc < sgptDataTables->nSkillDescTxtRecordCount)
-            return &sgptDataTables->pSkillDescTxt[nDesc];
-    }
     return 0;
 }
 
@@ -5562,12 +5524,9 @@ void __fastcall SKILLDESC_ShowSkillPopup(D2UnitStrc* pUnit, int nSkillId, int nS
     for(int i=6;i<10;++i)
         if(SKILLDESC_AddSkillLine(pUnit,wszText,pSkillsTxt,nSkillId,nSkillLevel+1,nArg,i,0))bSynergy=1;
     if(bSynergy)sub_00526700(wszText,D2LANG_GetStringFromTblIndex(0xF9E));
-    D2SkillDescTxt* pSkillDescTxt=CLIENT_GetSkillDescTxtRecord(nSkillId);
-    sub_00526700(wszText,D2LANG_GetStringFromTblIndex(!pSkillDescTxt?0x1506:pSkillDescTxt->wStrLong));
-    sub_00526700(wszText,D2LANG_GetStringFromTblIndex(0xF9E));
+    SKILLDESC_AppendSkillDescStrLong(wszText,nSkillId);
     Unicode wszName[1024];
-    pSkillDescTxt=CLIENT_GetSkillDescTxtRecord(nSkillId);
-    sub_005267E0(wszName,D2LANG_GetStringFromTblIndex(!pSkillDescTxt?0x1506:pSkillDescTxt->wStrName));
+    sub_005267E0(wszName,D2LANG_GetStringFromTblIndex(SKILLDESC_GetSkillDescStrName(nSkillId)));
     sub_004521C0_SetTextColor(wszName,2);
     sub_00526700(wszText,wszName);
     if(bGranted)
@@ -5652,12 +5611,9 @@ void __fastcall SKILLDESC_ShowSkillPopupB(D2UnitStrc* pUnit, int nSkillId, int n
             sub_00526700(wszText, D2LANG_GetStringFromTblIndex(0xf9e));
         }
     }
-    D2SkillDescTxt* pDescription = GetSkillDescription(nSkillId);
-    sub_00526700(wszText, D2LANG_GetStringFromTblIndex(!pDescription ? 0x1506 : pDescription->wStrLong));
-    sub_00526700(wszText, D2LANG_GetStringFromTblIndex(0xf9e));
+    SKILLDESC_AppendSkillDescStrLong(wszText, nSkillId);
     Unicode wszName[256];
-    pDescription = GetSkillDescription(nSkillId);
-    sub_005267E0(wszName, D2LANG_GetStringFromTblIndex(!pDescription ? 0x1506 : pDescription->wStrName));
+    sub_005267E0(wszName, D2LANG_GetStringFromTblIndex(SKILLDESC_GetSkillDescStrName(nSkillId)));
     INV_PrefixColorCode(wszName, 2);
     sub_00526700(wszText, wszName);
     if (bBonusOnly) {
@@ -5818,21 +5774,6 @@ static inline D2SkillsTxt* CLIENT_LookupSkillsTxtRecord(int nSkillId)
     return 0;
 }
 
-static inline D2SkillDescTxt* CLIENT_LookupSkillDescTxtRecord(int nSkillId)
-{
-    D2SkillsTxt* pSkillsTxt = CLIENT_LookupSkillsTxtRecord(nSkillId);
-    if (pSkillsTxt)
-    {
-        const int nSkillDesc = pSkillsTxt->wSkillDesc;
-        if (nSkillDesc >= 0 && nSkillDesc < sgptDataTables->nSkillDescTxtRecordCount)
-        {
-            return &sgptDataTables->pSkillDescTxt[nSkillDesc];
-        }
-    }
-    return 0;
-}
-
-
 // 0x004EDDD0
 static int __stdcall SKILLDESC_AddAttackInfo(Unicode* wszText, int nSkillId, D2SkillsTxt* pSkillsTxt, D2UnitStrc* pUnit, int nSkillLevel)
 {
@@ -5902,12 +5843,10 @@ void __fastcall SKILLDESC_SetSkillPopUpText(D2UnitStrc* pUnit, int nSkillId, int
         sub_00526700(wszText, D2LANG_GetStringFromTblIndex(0x5722));
     }
 
-    D2SkillDescTxt* pSkillDescTxt = CLIENT_LookupSkillDescTxtRecord(nSkillId);
-    sub_00526700(wszText, D2LANG_GetStringFromTblIndex(!pSkillDescTxt ? 0x1506 : pSkillDescTxt->wStrShort));
+    sub_00526700(wszText, D2LANG_GetStringFromTblIndex(SKILLDESC_GetSkillDescStrShort(nSkillId)));
     sub_00526700(wszText, D2LANG_GetStringFromTblIndex(0xF9E));
 
-    pSkillDescTxt = CLIENT_LookupSkillDescTxtRecord(nSkillId);
-    sub_00526700(wszText, D2LANG_GetStringFromTblIndex(!pSkillDescTxt ? 0x1506 : pSkillDescTxt->wStrName));
+    sub_00526700(wszText, D2LANG_GetStringFromTblIndex(SKILLDESC_GetSkillDescStrName(nSkillId)));
 
     D2Win_10131_GetTextDimensions(wszText, &nWidth, &nHeight);
     D2Win_10129_DrawFramedText(wszText, nX, nHeight + nY + 3, nArg5, 0);
@@ -6259,12 +6198,8 @@ int __fastcall SKILLDESC_AddSkillLine(D2UnitStrc* pUnit, Unicode* wszText, D2Ski
         break;
 
     case 31:
-    {
-        D2DifficultyLevelsTxt* pDifficultyLevelsTxt = DATATBLS_GetDifficultyLevelsTxtRecord(GAME_GetDifficulty());
-        const int nDivisor = pDifficultyLevelsTxt->dwAiCurseDivisor;
-        SKILLDESC_AddSeconds(wszText, nDivisor > 0 ? nCalcA / nDivisor : nCalcA, nStringA, 0);
+        SKILLDESC_AddSeconds(wszText, SKILLDESC_ApplyAiCurseDivisor(nCalcA), nStringA, 0);
         break;
-    }
 
     case 32:
         sub_00526700(wszText, D2LANG_GetStringFromTblIndex(nStringA));
