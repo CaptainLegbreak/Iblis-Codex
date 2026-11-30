@@ -398,7 +398,7 @@ void __fastcall UNITMODE_UpdateUnit(D2UnitStrc* unit)
     GFX_UpdateStateOverlays(unit);
     switch (unit->dwUnitType)
     {
-    case UNIT_PLAYER: PLAYER_UpdatePlayerMode(unit); break; // 0x00463390
+    case UNIT_PLAYER: UnitProcessPlayerModeSimulation(unit); break; // 0x00463390
     case UNIT_MONSTER: MONSTER_UpdateMonsterClient(unit); break; // 0x004B13A0
     case UNIT_OBJECT: OBJECT_UpdateObject(unit); break; // 0x004BDFF0
     case UNIT_MISSILE: MISSILE_CltDoMissile(unit); break; // 0x004D2C70

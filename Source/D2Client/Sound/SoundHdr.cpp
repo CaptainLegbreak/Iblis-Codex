@@ -432,7 +432,7 @@ void __fastcall SOUNDHDR_GetSoundPath(int nIndex, char* szPath)
 }
 
 // 0x00482260
-void __fastcall SOUNDHDR_UpdateSoundSystem(int nArg)
+void __fastcall SoundProcessTick(int nArg)
 {
 // build: symbol ?D2SOUND_GetDirectSound@* 0x00513B50
     if (!D2SOUND_GetDirectSound())

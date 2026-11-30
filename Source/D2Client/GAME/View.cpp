@@ -420,7 +420,7 @@ D2ViewStrc* __cdecl VIEW_CreateView()
 }
 
 // 0x00476BC0
-void __fastcall VIEW_PrepareSceneLighting(D2ViewStrc* pView)
+void __fastcall ViewDraw2(D2ViewStrc* pView)
 {
     if (!pView->tViewRect.right && !pView->tViewRect.bottom)
     {

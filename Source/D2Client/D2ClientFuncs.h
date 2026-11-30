@@ -259,7 +259,7 @@ void __cdecl VIEW_FreeLerpTables(); // 0x00475EF0
 void __fastcall VIEW_FreeView(D2ViewStrc* pView); // 0x00475FD0
 void __fastcall VIEW_GetViewOffset(D2ViewStrc* pView, int* pX, int* pY); // 0x004760C0
 int __fastcall VIEW_GetViewShift(int* pX, int* pY); // 0x00476AC0
-void __fastcall VIEW_PrepareSceneLighting(D2ViewStrc* pView); // 0x00476BC0
+void __fastcall ViewDraw2(D2ViewStrc* pView); // 0x00476BC0
 void __cdecl PALSHIFT_AllocPalShiftEntries(); // 0x00476EA0
 void __cdecl PALSHIFT_FreePalShifts(); // 0x00476FB0
 void __cdecl VIEW_ToggleCacheStats(); // 0x00477C00
@@ -389,7 +389,7 @@ int __fastcall GAME_IsTimerRunning(D2LoadingTimerStrc* pTimer); // 0x0044E040
 int __fastcall GAME_GetUnitGUID(D2UnitStrc* pUnit); // 0x00451F50
 D2MonStats2Txt* __fastcall UNITS_GetMonStats2TxtRecordFromMonsterId(int nMonsterId); // 0x00451FE0
 int __fastcall UI_CloseUIVars(int bArg1, int nArg2); // 0x00456300
-void __fastcall UI_DrawLoadingScreen(int bAdvanceFrame); // 0x004565E0
+void __fastcall UIDrawLoadScreen(int bAdvanceFrame); // 0x004565E0
 void __fastcall AUTOMAP_ResetBaseOffset(int bForce); // 0x00457640
 int __fastcall CLIENTS_GetUnitX(D2UnitStrc* pUnit); // 0x0045ADF0
 int __fastcall CLIENTS_GetUnitY(D2UnitStrc* pUnit); // 0x0045AE20
@@ -1129,7 +1129,7 @@ struct D2PalShiftNodeStrc;
 int __cdecl GAME_GetPathFrame(); // 0x0044DB10
 extern "C" void __fastcall AUTOMAP_SetUnitFlag(D2UnitStrc* pUnit, unsigned int dwMask, int bSet); // 0x00457460
 int __fastcall DATATBLS_GetMonStatsTxtRecordCount(); // 0x0045C460
-void __fastcall PLAYER_UpdatePlayerMode(D2UnitStrc* pUnit); // 0x00463390
+void __fastcall UnitProcessPlayerModeSimulation(D2UnitStrc* pUnit); // 0x00463390
 void __fastcall SCMD_HandleMonsterModeChange(D2UnitStrc* pUnit, unsigned char nOldMode, unsigned char nNewMode); // 0x00463C00
 int __fastcall CUNIT_IsUnitDead(D2UnitStrc* pUnit); // 0x00464860
 D2UnitGfxDataStrc* __cdecl GFX_AllocGfxData(); // 0x0046EBB0

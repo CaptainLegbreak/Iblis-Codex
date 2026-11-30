@@ -2683,7 +2683,7 @@ int __fastcall UI_CloseUIVars(int bArg1, int nArg2)
 }
 
 // 0x004565E0
-void __fastcall UI_DrawLoadingScreen(int bAdvanceFrame)
+void __fastcall UIDrawLoadScreen(int bAdvanceFrame)
 {
     if (!WINDOW_GetState())
     {
