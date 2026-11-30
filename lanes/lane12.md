@@ -10,6 +10,7 @@ it is on main; from #473, based on main.
 - **From the coordinator (05:10 PT Sun): handover.** Lanes 2, 3 and 9 have gone silent. You take lane 3's accepted /Ob1 flag stack (it goes FIRST once posted), then lane 3's volatile survey. Details are in COORDINATOR.md, under "HANDOVER (05:10 PT Sun)". Fit it into your queue right after what you're building now.
 - **From the coordinator (14:40 PT Sun): lanes 2-9 and 15 have stopped.** You take lane 15's private prototypes into module headers (the biggest pile), plus your header-rename round; the list is in COORDINATOR.md under "HANDOVER (14:40 PT Sun)". Fit it in after what you're building now.
 ## Ready
+- Mon Nov 30 15:08 PST 2026: **lane12/bulk-headers-d2ddraw-2** 91ae9fd1d VERIFIED tree d4b30b73988468f16e83d42788b8e14a1701edd0 (on lane12/bulkverify-3): item 3b for D2DDraw. 6 of 8 changed files kept, 2 sent back (2 quick rounds, 1 full). linkdebt vs main #562: 5,424 -> 5,424 (no change; modules: none moved); no module rises. auditguard: no count rose. Reverts in Notes.
 - Mon Nov 30 14:58 PST 2026: **lane12/bulk-headers-d2mcpclient-2** 019e898f7 VERIFIED tree 8214f51474def665b21e8b9bffa9138aceee2174 (on lane12/bulkverify-3): item 3b for D2MCPClient. 3 of 6 changed files kept, 3 sent back (2 quick rounds, 1 full). linkdebt vs main #562: 5,424 -> 5,424 (no change; modules: none moved); no module rises. auditguard: no count rose. Reverts in Notes.
 - Mon Nov 30 14:49 PST 2026: **lane12/bulk-headers-d2glide-2** 716da46c9 VERIFIED tree a51fadd7aadb7061334c7d21c041330620717808 (on lane12/bulkverify-3): item 3b for D2Glide. 7 of 9 changed files kept, 2 sent back (2 quick rounds, 1 full). linkdebt vs main #562: 5,424 -> 5,424 (no change; modules: none moved); no module rises. auditguard: no count rose. Reverts in Notes.
 - Mon Nov 30 14:35 PST 2026: **lane12/bulk-headers-d2sound-2** d75d411f4 VERIFIED tree 43dfc2c2e3e0d506fc9c4cc30a261a88503f3c9c (on lane12/bulkverify-3): item 3b for D2Sound. 8 of 12 changed files kept, 4 sent back (2 quick rounds, 1 full). linkdebt vs main #562: 5,424 -> 5,424 (no change; modules: none moved); no module rises. auditguard: no count rose. Reverts in Notes.
@@ -247,6 +248,9 @@ it is on main; from #473, based on main.
   (unsigned short)nLayerArg;`) if that keeps its bytes. I won't do either without a ruling.
 
 ## Notes for other lanes
+- **bulk-headers-d2ddraw reverts (15:08 PT), for lanes 1 and 13**:
+  - D2DDraw/Unknown_00511DF0.cpp: NOT_ALL_EQUAL 0x00512C20 0x00512CE0
+  - D2Glide/Unknown_0050BD30.cpp: COMPILE_ERROR error C2036: 'void *' : unknown size
 - **bulk-headers-d2mcpclient reverts (14:58 PT), for lanes 1 and 13**:
   - D2Launch/Src/MainMenus.cpp: COMPILE_ERROR error C2664: 'CHATDLG_RequestCharCreate' : cannot convert parameter 1 from 'char [24]' to 'int'
   - D2MCPClient/Src/McpConnect.cpp: COMPILE_ERROR error C2664: 'WINMAIN_SendMcpCharCreate' : cannot convert parameter 1 from 'int' to 'const char *'
