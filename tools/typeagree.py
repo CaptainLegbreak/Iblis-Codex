@@ -117,6 +117,7 @@ def main():
             def equal(sel):
                 put(sel)
                 return unit_equal(u)
+            lines_idx = sorted(edits)
             keep, stack = [], [sorted(edits)]
             while stack:
                 sl = stack.pop()
@@ -129,6 +130,9 @@ def main():
             dropped = len(edits) - len(keep)
             edits = {i: edits[i] for i in keep}
             print('  %s: %d kept, %d left (the unit changes with them)' % (u, len(keep), dropped), flush=True)
+            for i in sorted(set(lines_idx) - set(keep)):
+                mm = G.VA_TAIL.search(lines[i].rstrip('\r'))
+                print('    left: %s %s' % (mm.group(1) if mm else '?', G.declared_name(lines[i][:mm.start()].rstrip() if mm else lines[i])[0]), flush=True)
             if not edits:
                 continue
         if edits:
