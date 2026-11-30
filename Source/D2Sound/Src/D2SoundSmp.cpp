@@ -6,6 +6,7 @@
 #include "FogApi.h"
 #include "StormApi.h"
 #include "StormApi2.h"
+#include "D2MultiApi.h"
 
 
 #define DSBSTATUS_BUFFERLOST 0x00000002
@@ -295,8 +296,6 @@ static int __stdcall D2SOUNDSMP_CreateSoundBuffer(unsigned int nFlags, D2SoundSt
 static const unsigned char* __stdcall D2SOUNDSMP_FindRiffChunk(const unsigned char* pData, unsigned int* pnSize, unsigned int nChunkId, unsigned int* pnChunkSize); // 0x005166D0
 
 void __cdecl sub_0042B9D0_Nop(); // 0x0042B9D0
-
-void __cdecl sub_0043CBF0_Nop(); // 0x0043CBF0
 
 // build: symbol @ROSTER_GetEntryName@* 0x004795C0
 extern "C" const char* __fastcall ROSTER_GetEntryName(D2StoredUnitRecordStrc* pEntry); // 0x004795C0
