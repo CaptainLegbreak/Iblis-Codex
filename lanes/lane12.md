@@ -10,6 +10,7 @@ it is on main; from #473, based on main.
 - **From the coordinator (05:10 PT Sun): handover.** Lanes 2, 3 and 9 have gone silent. You take lane 3's accepted /Ob1 flag stack (it goes FIRST once posted), then lane 3's volatile survey. Details are in COORDINATOR.md, under "HANDOVER (05:10 PT Sun)". Fit it into your queue right after what you're building now.
 - **From the coordinator (14:40 PT Sun): lanes 2-9 and 15 have stopped.** You take lane 15's private prototypes into module headers (the biggest pile), plus your header-rename round; the list is in COORDINATOR.md under "HANDOVER (14:40 PT Sun)". Fit it in after what you're building now.
 ## Ready
+- Mon Nov 30 00:50 PST 2026: **lane12/bulk-headers-d2launch** 71dfcba9c VERIFIED tree b0f25194b6d588be484df019a41fcf29389998e0 (on lane12/bulkverify): item 3b for D2Launch. 10 of 14 changed files kept, 4 sent back (2 quick rounds, 1 full). linkdebt vs pin-all: 6,565 -> 6,565 (no change; modules: none moved); no module rises. auditguard: no count rose. Reverts in Notes.
 - Mon Nov 30 00:35 PST 2026: **lane12/bulk-headers-d2common** 448e4e332 VERIFIED tree 310e7b2d7d73a866750bce091740c7a194ce2956 (on lane12/bulkverify): item 3b for D2Common. 74 of 164 changed files kept, 90 sent back (4 quick rounds, 1 full). linkdebt vs pin-all: 6,565 -> 6,562 (renamed_definition -1, local_copy -2; modules: D2Common -3); no module rises. auditguard: no count rose (448e4e332 drops two a2 parameter names the header copied). Reverts in Notes.
 - Mon Nov 30 00:01 PST 2026: **lane12/bulk-headers-d2game** 5055101f6 VERIFIED tree fba33643be715fe1b92b33087afe8ad08687c9da (on lane12/bulkverify): item 3b for D2Game. 53 of 109 changed files kept, 56 sent back (2 quick rounds, 1 full). linkdebt vs pin-all: 6,565 -> 6,563 (type_disagreement -2; modules: D2Game -2); no module rises. auditguard: no count rose (5055101f6 takes out the 5 a9-a13 parameter names the header first copied from SrvVerifyJoinGame's definition; genheaders now leaves such names out). Reverts in Notes.
 - Sun Nov 29 23:41 PST 2026: **lane12/bulk-headers-d2client** c8099aca2 VERIFIED tree 666a6fbddb178f3f4b1f38efc87617e16a0ebc7a (on lane12/bulkverify): item 3b for D2Client. Private copies of the module's prototypes and data replaced by Source/Include/D2ClientDecls.h (81 files: 1,289 lines out, 657 in, the new header included only by the units that use it). 81 of 157 changed files kept, 76 sent back (2 quick rounds, 1 full). linkdebt vs pin-all: 6,565 -> 6,561 (type_disagreement -4; modules: D2Client -3, D2Game -1); no module rises. auditguard: no count rose. Reverts in Notes.
@@ -267,6 +268,11 @@ it is on main; from #473, based on main.
   (unsigned short)nLayerArg;`) if that keeps its bytes. I won't do either without a ruling.
 
 ## Notes for other lanes
+- **bulk-headers-d2launch reverts (00:50 PT), for lanes 1 and 13**:
+  - D2Launch/Src/CharSel.cpp: COMPILE_ERROR error C2664: 'MAINMENUS_DeleteCharFiles' : cannot convert parameter 1 from 'D2LaunchCharEntryStrc *' to 'const char *'
+  - D2Launch/Src/MainMenus.cpp: COMPILE_ERROR Z:\home\claude\wt12x\gen/data/Source/D2Launch/Src/MainMenus.inc(661) : error C2440: 'type cast' : cannot convert from 'o
+  - D2Launch/Unknown_0042E590.cpp: COMPILE_ERROR error C2440: 'initializing' : cannot convert from 'int (__fastcall *)(D2ConfigStrc *)' to 'void (__cdecl *)(void)'
+  - D2Launch/Unknown_004370B0.cpp: COMPILE_ERROR error C2660: 'MAINMENUS_SetGatewayFlag' : function does not take 1 arguments
 - **bulk-headers-d2common reverts (00:35 PT), for lanes 1 and 13**:
   - D2Client/CORE/WINMAIN.CPP: COMPILE_ERROR error C2660: 'DATATBLS_LoadAllTxts' : function does not take 2 arguments
   - D2Client/D2Client.h (via D2Client/Unknown_0049BB40.cpp): COMPILE_ERROR error C2664: 'WAYPOINTS_CopyAndValidateWaypointData' : cannot convert parameter 2 from 'unsigned char [16]' to 'D2Waypoi
