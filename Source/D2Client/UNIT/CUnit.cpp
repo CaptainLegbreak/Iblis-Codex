@@ -3111,8 +3111,7 @@ int __fastcall CUNIT_IsUnitSelectable(D2UnitStrc* pUnit, int nX, int nY, int bHi
     int nMode=UNITS_GetAnimOrSeqMode(pUnit);
     int nClassId=pUnit->dwClassId;
     int nType=pUnit->dwUnitType;
-// build: symbol ?gszCUnitFile@* 0x006D6A48
-    D2COMMON_11013_ConvertMode(pUnit,&nType,&nClassId,&nMode,gszCUnitFile,0x6ED);
+    D2COMMON_11013_ConvertMode(pUnit,&nType,&nClassId,&nMode,".\\UNIT\\CUnit.cpp",0x6ED);
     D2ObjectsTxt* ptObjectData=0;
     int nUnitX=UNITS_GetClientCoordX(pUnit);
     int nUnitY=UNITS_GetClientCoordY(pUnit);
