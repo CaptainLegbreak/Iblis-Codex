@@ -655,16 +655,35 @@ void __stdcall NPCMENU_PickNpcChoice(D2NpcEntryStrc* pEntry)
     *pnSelected = 2;
 }
 
-static inline int CLIENT_IsStringUsed(unsigned short wString)
+// 0x004B17D0
+static inline void NPCMENU_SetMenuState(int nState)
+{
+    gtNpcMenu.nMenuState = nState;
+}
+
+// 0x004B17E0
+static inline void NPCMENU_SetMenuUnit(D2UnitStrc* pUnit)
+{
+    gtNpcMenu.pPlayerUnit = pUnit;
+}
+
+// 0x004B17F0
+static inline void NPCMENU_SetMenuValue(unsigned short wValue)
+{
+    gtNpcMenu.wGlobal170 = wValue;
+}
+
+// 0x004B1800
+static inline bool NPCMENU_IsStringUnused(unsigned short wString)
 {
     for (int i = 0; i < gtNpcMenu.tStringList.wCount; ++i)
     {
         if (gtNpcMenu.tStringList.awStrings[i] == wString)
         {
-            return 1;
+            return false;
         }
     }
-    return 0;
+    return true;
 }
 
 // 0x004B1830
@@ -683,7 +702,7 @@ unsigned short __fastcall NPCMENU_GetFreeStringId(unsigned short wStringId)
     unsigned short wNode = TEXT_GetStringIdOfMenuType0Node(pTextHeader, nNode);
     while (wNode != 0xFFFF)
     {
-        if (wNode != wStringId && !CLIENT_IsStringUsed(wNode))
+        if (wNode != wStringId && NPCMENU_IsStringUnused(wNode))
         {
             return wNode;
         }
@@ -2172,12 +2191,12 @@ int __cdecl NPCMENU_OpenGambleShop()
         return 1;
     }
 
-    gtNpcMenu.nMenuState = 3;
+    NPCMENU_SetMenuState(3);
     gtNpcMenu.bGambleShop = 1;
     UI_SetUIVar(0xC, 0, 0);
     MSG_SendDwords3(0x38, 2, gtNpcMenu.nInteractNpcId, 0);
-    gtNpcMenu.pPlayerUnit = CUNIT_GetPlayerUnit();
-    gtNpcMenu.wGlobal170 = 0;
+    NPCMENU_SetMenuUnit(CUNIT_GetPlayerUnit());
+    NPCMENU_SetMenuValue(0);
     return 1;
 }
 

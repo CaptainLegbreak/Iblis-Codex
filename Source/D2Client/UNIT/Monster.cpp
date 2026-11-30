@@ -182,7 +182,6 @@ int __stdcall ITEMS_CheckItemFlag(D2UnitStrc* pItem, unsigned int dwFlag, int nL
 
 
 
-void __stdcall sub_M103_EmitSink(int nValue);
 
 typedef char I20_check_unit_a[(I20_OFFSET(D2UnitStrc, dwAnimMode) == 0x10 && I20_OFFSET(D2UnitStrc, pSeed) == 0x20) ? 1 : -1];
 
@@ -210,14 +209,6 @@ static void MONSTER_ReplaySequence(D2UnitStrc* pUnit); // 0x004AFB60
 static int MONSTER_HasMonStatsFlag(D2UnitStrc* pUnit, D2MonCmdRecordStrc* pRecord); // 0x004AFBC0
 
 static void MONSTER_CreateDeathMissiles(D2UnitStrc* pUnit); // 0x004AFC10
-
-static inline void MONSTER_SetNpcMenuState(int nState); // 0x004B17D0
-
-static inline void MONSTER_SetNpcMenuUnit(D2UnitStrc* pUnit); // 0x004B17E0
-
-static inline void MONSTER_SetNpcMenuValue(unsigned short wValue); // 0x004B17F0
-
-static inline bool MONSTER_IsStringUnused(unsigned short wString); // 0x004B1800
 
 
 struct D2RoomStrc;
@@ -1248,16 +1239,6 @@ static void MONSTER_HandleSkillEvent(D2UnitStrc* pUnit)
     MONSTER_SpawnQuillRatMissiles(pUnit, nMissile, tMissile.nTargetX, tMissile.nTargetY);
 }
 
-void __fastcall sub_M103_Emit_004B1000(D2UnitStrc* pItem, int nArg)
-{
-    if (MONSTER_IsStringUnused((unsigned short)nArg))
-    {
-        sub_M103_EmitSink(1);
-    }
-    MONSTER_SetNpcMenuState(nArg);
-    MONSTER_SetNpcMenuUnit(pItem);
-    MONSTER_SetNpcMenuValue((unsigned short)nArg);
-}
 
 static inline D2SkillsTxt* sub_J20_GetSkillsTxt(int nSkillId)
 {
@@ -2888,36 +2869,6 @@ Unicode Unicode::toLower() const
 }
 
 
-// 0x004B17D0
-static inline void MONSTER_SetNpcMenuState(int nState)
-{
-    gtNpcMenu.nMenuState = nState;
-}
-
-// 0x004B17E0
-static inline void MONSTER_SetNpcMenuUnit(D2UnitStrc* pUnit)
-{
-    gtNpcMenu.pPlayerUnit = pUnit;
-}
-
-// 0x004B17F0
-static inline void MONSTER_SetNpcMenuValue(unsigned short wValue)
-{
-    gtNpcMenu.wGlobal170 = wValue;
-}
-
-// 0x004B1800
-static inline bool MONSTER_IsStringUnused(unsigned short wString)
-{
-    for (int i = 0; i < gtNpcMenu.tStringList.wCount; ++i)
-    {
-        if (gtNpcMenu.tStringList.awStrings[i] == wString)
-        {
-            return false;
-        }
-    }
-    return true;
-}
 
 
 // 0x004B1D50

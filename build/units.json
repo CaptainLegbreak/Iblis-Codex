@@ -23577,26 +23577,6 @@
      "name": "?toLower@Unicode@@QBE?AU1@XZ"
     },
     {
-     "va": "0x004B17D0",
-     "length": 6,
-     "name": "?MONSTER_SetNpcMenuState@@YAXH@Z"
-    },
-    {
-     "va": "0x004B17E0",
-     "length": 6,
-     "name": "?MONSTER_SetNpcMenuUnit@@YAXPAUD2UnitStrc@@@Z"
-    },
-    {
-     "va": "0x004B17F0",
-     "length": 7,
-     "name": "?MONSTER_SetNpcMenuValue@@YAXG@Z"
-    },
-    {
-     "va": "0x004B1800",
-     "length": 39,
-     "name": "?MONSTER_IsStringUnused@@YA_NG@Z"
-    },
-    {
      "va": "0x004B1D50",
      "length": 26,
      "name": "?MONSTER_CloseNpcResource@@YAXXZ"
@@ -23942,6 +23922,26 @@
     {
      "va": "0x004B1680",
      "length": 287
+    },
+    {
+     "va": "0x004B17D0",
+     "length": 6,
+     "name": "?NPCMENU_SetMenuState@@YAXH@Z"
+    },
+    {
+     "va": "0x004B17E0",
+     "length": 6,
+     "name": "?NPCMENU_SetMenuUnit@@YAXPAUD2UnitStrc@@@Z"
+    },
+    {
+     "va": "0x004B17F0",
+     "length": 7,
+     "name": "?NPCMENU_SetMenuValue@@YAXG@Z"
+    },
+    {
+     "va": "0x004B1800",
+     "length": 39,
+     "name": "?NPCMENU_IsStringUnused@@YA_NG@Z"
     },
     {
      "va": "0x004B1830",
