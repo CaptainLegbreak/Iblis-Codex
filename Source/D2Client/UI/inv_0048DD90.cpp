@@ -430,7 +430,7 @@ extern int gbTradeAcceptedOther; // 0x007BCE14
 
 static int gbTradeAccepted;                                                                               // 0x007BCE18
 
-static int gbTradeCancelClicked;                                                                               // 0x007BCE1C
+extern int gbTradeCancelClicked;                                                                               // 0x007BCE1C
 
 static int gbTradeFlag;                                                                                 // 0x007BCE28
 
