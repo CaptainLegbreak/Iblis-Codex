@@ -128,10 +128,6 @@ static void __stdcall ITEMMODS_SetItemBaseStats(D2UnitStrc* pItem, int nStatId);
 
 static void ITEMMODS_ShiftStatValue(int nStatId, int* pValue);
 
-static inline int ITEMMODS_RollPropertyValueA(D2UnitStrc* pItem, int nMin, int nMax);
-
-static inline int ITEMMODS_RollPropertyValueB(D2UnitStrc* pItem, int nMin, int nMax);
-
 static int __stdcall ITEMMODS_AddValueStat(int nType, D2UnitStrc* pUnit, D2UnitStrc* pItem, int nValue, int nStatId, int nApplyType, int nState, int fStatList);
 
 int __fastcall ITEMMODS_PropertyFunc06(int nType, D2UnitStrc* pUnit, D2UnitStrc* pItem, const D2PropertyStrc* pProperty, int nSet, short nStatId, int nLayer, int nValue, int nState, int fStatList, D2UnitStrc* pTargetUnit); // 0x0065EE80
@@ -328,8 +324,6 @@ union D2SeedStrc;
 
 struct D2InventoryStrc;
 
-struct sub_M415_EmitArgs;
-
 struct D2PropertyStrc;
 
 struct D2MagicAffixTxt;
@@ -342,15 +336,6 @@ D2SeedStrc* __stdcall ITEMS_GetItemSeed(D2UnitStrc* pItem); // 0x00627D90
 
 
 unsigned int __fastcall ITEMS_RollLimitedRandomNumber(D2SeedStrc* pSeed, int nMax); // 0x0045C3E0
-
-struct sub_M415_EmitArgs
-{
-    int nPad0;
-    int nPad4;
-    int nPad8;
-    int nMin;
-    int nMax;
-};
 
 extern "C" const char gszEmptyAssertText; // 0x006CC837
 
@@ -399,7 +384,7 @@ static inline int ITEMMODS_RollItemRange(D2UnitStrc* pItem, int nMin, int nMax)
 // 0x0065C620
 static inline int sub_0065C620_RollItemRange(D2UnitStrc* pItem, int nMin, int nMax)
 {
-    if (nMax == nMin)
+    if (nMin == nMax)
     {
         return nMin;
     }
@@ -419,16 +404,6 @@ static inline int sub_0065C620_RollItemRange(D2UnitStrc* pItem, int nMin, int nM
         nPossibleRolls = nMax - nMin + 1;
     }
     return nMin + ITEMS_RollLimitedRandomNumber(ITEMS_GetItemSeed(pItem), nPossibleRolls);
-}
-
-int __stdcall sub_M415_EmitRoll_0065C5E0(D2UnitStrc* pItem, sub_M415_EmitArgs* pArgs, int nBias)
-{
-    return ITEMMODS_RollItemRange(pItem, pArgs->nMin, pArgs->nMax) + nBias;
-}
-
-int __stdcall sub_M415_EmitRoll_0065C620(D2UnitStrc* pItem, sub_M415_EmitArgs* pArgs, int nBias)
-{
-    return sub_0065C620_RollItemRange(pItem, pArgs->nMin, pArgs->nMax) + nBias;
 }
 
 // 0x0065C660
@@ -855,11 +830,11 @@ static int __stdcall ITEMMODS_AddRolledStatEx(int nType, D2UnitStrc* pUnit, D2Un
     int nValue;
     if (bForceBase)
     {
-        nValue = ITEMMODS_RollPropertyValueA(pItem, pProperty->nMin, pProperty->nMax);
+        nValue = ITEMMODS_RollItemRange(pItem, pProperty->nMin, pProperty->nMax);
     }
     else
     {
-        nValue = ITEMMODS_RollPropertyValueA(pItem, pProperty->nMin, pProperty->nMax);
+        nValue = ITEMMODS_RollItemRange(pItem, pProperty->nMin, pProperty->nMax);
         if (nType != 1)
         {
             goto skip_base;
@@ -965,54 +940,6 @@ static inline int ITEMMODS_GetSetItemsCountFromMask(unsigned int nMask)
     return gnSetItemsCount[nMask];
 }
 
-static inline int ITEMMODS_RollPropertyValueA(D2UnitStrc* pItem, int nMin, int nMax)
-{
-    if (nMax == nMin)
-    {
-        return nMin;
-    }
-    if (nMax < nMin)
-    {
-        const int nTemp = nMax;
-        nMax = nMin;
-        nMin = nTemp;
-    }
-    int nPossibleRolls;
-    if (ITEMS_GetItemFormat(pItem) < 1)
-    {
-        nPossibleRolls = nMax - nMin;
-    }
-    else
-    {
-        nPossibleRolls = nMax - nMin + 1;
-    }
-    return nMin + ITEMS_RollLimitedRandomNumber(ITEMS_GetItemSeed(pItem), nPossibleRolls);
-}
-
-static inline int ITEMMODS_RollPropertyValueB(D2UnitStrc* pItem, int nMin, int nMax)
-{
-    if (nMin == nMax)
-    {
-        return nMin;
-    }
-    if (nMax < nMin)
-    {
-        const int nTemp = nMax;
-        nMax = nMin;
-        nMin = nTemp;
-    }
-    int nPossibleRolls;
-    if (ITEMS_GetItemFormat(pItem) < 1)
-    {
-        nPossibleRolls = nMax - nMin;
-    }
-    else
-    {
-        nPossibleRolls = nMax - nMin + 1;
-    }
-    return nMin + ITEMS_RollLimitedRandomNumber(ITEMS_GetItemSeed(pItem), nPossibleRolls);
-}
-
 int __fastcall IsPercentStatContext(const int* pStatId)
 {
     return ITEMMODS_IsPercentArmorOrDamageStat(*pStatId);
@@ -1083,7 +1010,7 @@ int __fastcall ITEMMODS_AssignAllResist(int nType, D2UnitStrc* pUnit, D2UnitStrc
     if (ITEMS_GetItemFormat(pItem) >= 1)
     {
         D2_ASSERT(ptProperty, 841);
-        const int nValue = ITEMMODS_RollPropertyValueA(pItem, ptProperty->nMin, ptProperty->nMax);
+        const int nValue = ITEMMODS_RollItemRange(pItem, ptProperty->nMin, ptProperty->nMax);
         ITEMMODS_AddValueStat(nType, pUnit, pItem, nValue, 39, nApplyType, nState, fStatList);
         ITEMMODS_AddValueStat(nType, pUnit, pItem, nValue, 41, nApplyType, nState, fStatList);
         ITEMMODS_AddValueStat(nType, pUnit, pItem, nValue, 43, nApplyType, nState, fStatList);
@@ -1105,7 +1032,7 @@ int __fastcall ITEMMODS_AssignAllMaxResist(int nType, D2UnitStrc* pUnit, D2UnitS
     if (ITEMS_GetItemFormat(pItem) >= 1)
     {
         D2_ASSERT(ptProperty, 868);
-        const int nValue = ITEMMODS_RollPropertyValueA(pItem, ptProperty->nMin, ptProperty->nMax);
+        const int nValue = ITEMMODS_RollItemRange(pItem, ptProperty->nMin, ptProperty->nMax);
         ITEMMODS_AddValueStat(nType, pUnit, pItem, nValue, 40, nApplyType, nState, fStatList);
         ITEMMODS_AddValueStat(nType, pUnit, pItem, nValue, 42, nApplyType, nState, fStatList);
         ITEMMODS_AddValueStat(nType, pUnit, pItem, nValue, 44, nApplyType, nState, fStatList);
@@ -1125,7 +1052,7 @@ int __fastcall ITEMMODS_AssignAllMaxResist(int nType, D2UnitStrc* pUnit, D2UnitS
 int __fastcall ITEMMODS_AssignMinDamage(int nType, D2UnitStrc* pUnit, D2UnitStrc* pItem, const D2PropertyStrc* ptProperty, int nStatId, int nApplyType, int nState, int fStatList, D2UnitStrc* pTargetUnit)
 {
     D2_ASSERT(ptProperty, 891);
-    const int nValue = ITEMMODS_RollPropertyValueB(pItem, ptProperty->nMin, ptProperty->nMax);
+    const int nValue = sub_0065C620_RollItemRange(pItem, ptProperty->nMin, ptProperty->nMax);
     D2ItemsTxt* pItemsTxtRecord = ITEMMODS_GetItemsTxtRecordFromUnitOrItem(pUnit, pItem);
     if (!ITEMSIsA(pItem, 45) || pItemsTxtRecord->nMinDam || !pItemsTxtRecord->n2HandMinDam)
     {
@@ -1146,7 +1073,7 @@ int __fastcall ITEMMODS_AssignMinDamage(int nType, D2UnitStrc* pUnit, D2UnitStrc
 int __fastcall ITEMMODS_AssignMaxDamage(int nType, D2UnitStrc* pUnit, D2UnitStrc* pItem, const D2PropertyStrc* ptProperty, int nStatId, int nApplyType, int nState, int fStatList, D2UnitStrc* pTargetUnit)
 {
     D2_ASSERT(ptProperty, 919);
-    const int nValue = ITEMMODS_RollPropertyValueB(pItem, ptProperty->nMin, ptProperty->nMax);
+    const int nValue = sub_0065C620_RollItemRange(pItem, ptProperty->nMin, ptProperty->nMax);
     D2ItemsTxt* pItemsTxtRecord = ITEMMODS_GetItemsTxtRecordFromUnitOrItem(pUnit, pItem);
     if (!ITEMSIsA(pItem, 45) || pItemsTxtRecord->nMaxDam || !pItemsTxtRecord->n2HandMaxDam)
     {
@@ -1178,7 +1105,7 @@ int __fastcall ITEMMODS_AssignDamagePercent(int nType, D2UnitStrc* pUnit, D2Unit
     if (ITEMS_GetItemFormat(pItem) >= 1)
     {
         D2_ASSERT(ptProperty, 949);
-        const int nValue = ITEMMODS_RollPropertyValueA(pItem, ptProperty->nMin, ptProperty->nMax);
+        const int nValue = ITEMMODS_RollItemRange(pItem, ptProperty->nMin, ptProperty->nMax);
         D2ItemsTxt* pItemsTxtRecord = ITEMMODS_GetItemsTxtRecordFromUnitOrItem(pUnit, pItem);
         D2_ASSERT(pItemsTxtRecord, 960);
         unsigned char nMaxDam8 = pItemsTxtRecord->n2HandMaxDam;
@@ -1570,7 +1497,7 @@ int __fastcall ITEMMODS_AssignNothing(int nType, D2UnitStrc* pUnit, D2UnitStrc* 
 // 0x0065E450
 int __fastcall ITEMMODS_AssignRangeStat(int nType, D2UnitStrc* pUnit, D2UnitStrc* pItem, const D2PropertyStrc* pProperty, int nStatId, int nApplyType, int nState, int fStatList, D2UnitStrc* pTargetUnit)
 {
-    const int nMin = ITEMMODS_RollPropertyValueB(pItem, pProperty->nMin, pProperty->nMax);
+    const int nMin = sub_0065C620_RollItemRange(pItem, pProperty->nMin, pProperty->nMax);
     return ITEMMODS_AddValueStat(nType, pUnit, pItem, nMin, nStatId, nApplyType, nState, fStatList);
 }
 
