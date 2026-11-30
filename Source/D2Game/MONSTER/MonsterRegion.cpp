@@ -303,7 +303,6 @@ struct D2CoordStrc;
 
 
 
-extern const unsigned char gnSpawnMask; // 0x006CE268
 
 
 extern "C" void* __cdecl memmove(void*,const void*,unsigned int); // 0x00683840
@@ -377,7 +376,7 @@ static void __stdcall MONSTERREGION_SelectMonsters(D2SeedStrc* pSeed, int bHighe
             memmove(&nMonsterIds[nIndex], &nMonsterIds[nIndex + 1], 2 * (nAvailable - nIndex));
 
         D2MonStatsTxt* pMonStatsTxtRecord = MonStats(nMonsterId);
-        if (pMonStatsTxtRecord && (pMonStatsTxtRecord->nMonStatsFlags[0] & gnSpawnMask))
+        if (pMonStatsTxtRecord && (pMonStatsTxtRecord->nMonStatsFlags[0] & gdwBitMasks[0]))
         {
             pMonData->nMonHcIdx = nMonsterId;
             pMonData->nRarity = pMonStatsTxtRecord->rarity;

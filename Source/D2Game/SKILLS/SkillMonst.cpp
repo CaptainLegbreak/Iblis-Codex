@@ -2207,7 +2207,6 @@ int __fastcall SKILLS_RollMonFrenzyDamage(D2GameStrc*, D2UnitStrc*, D2UnitStrc*,
 
 enum { UNIT_FLAG = 0x40 };
 
-extern unsigned bitMasks[]; // 0x006CE268
 
 typedef char D2SkillsTxtSizeCheck[sizeof(D2SkillsTxt) == 0x23C ? 1 : -1];
 
