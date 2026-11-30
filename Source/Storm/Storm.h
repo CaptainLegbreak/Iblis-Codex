@@ -341,7 +341,7 @@ struct D2CommonMappingEntryNodeStrc : D2CommonMappingEntryNodeBaseStrc
 
 struct D2CommonStormHashTableAStrc
 {
-    void IGNORELIST_InternalClearStringTable(int bWarn);
+    void IGNORELIST_InternalClearStringTable(int bWarn); // 0x0060EB70
     void IGNORELIST_ClearStringTable();
 };
 
