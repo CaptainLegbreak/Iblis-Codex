@@ -10,6 +10,7 @@ it is on main; from #473, based on main.
 - **From the coordinator (05:10 PT Sun): handover.** Lanes 2, 3 and 9 have gone silent. You take lane 3's accepted /Ob1 flag stack (it goes FIRST once posted), then lane 3's volatile survey. Details are in COORDINATOR.md, under "HANDOVER (05:10 PT Sun)". Fit it into your queue right after what you're building now.
 - **From the coordinator (14:40 PT Sun): lanes 2-9 and 15 have stopped.** You take lane 15's private prototypes into module headers (the biggest pile), plus your header-rename round; the list is in COORDINATOR.md under "HANDOVER (14:40 PT Sun)". Fit it in after what you're building now.
 ## Ready
+- Sun Nov 29 22:42 PST 2026: **lane12/bulk-rename-d2win** ad834d5df VERIFIED tree 5b9b5094d4379a778676a4522ace6b00d6b7b80e (on lane12/bulkverify): item 3a for D2Win. 1 of 4 changed files kept, 3 sent back (2 quick rounds, 1 full). linkdebt vs pin-all: 6,565 -> 6,565 (no change; modules: none moved); no module rises. auditguard: no count rose. Reverts in Notes.
 - Sun Nov 29 22:32 PST 2026: **lane12/bulk-rename-d2multi** 0c070ad3a VERIFIED tree 7fcb4869fa129f8f85bb5c1bdabb5b04ac6640df (on lane12/bulkverify): item 3a for D2Multi. 1 of 11 changed files kept, 10 sent back (2 quick rounds, 1 full). linkdebt vs pin-all: 6,565 -> 6,565 (no change; modules: none moved); no module rises. auditguard: no count rose. Reverts in Notes.
 - Sun Nov 29 22:25 PST 2026: **lane12/bulk-rename-d2launch** 0fcf581fd VERIFIED tree d1bd026e76cb29387ecb227d9c082cac59e17c01 (on lane12/bulkverify): item 3a for D2Launch. 2 of 4 changed files kept, 2 sent back (0 quick rounds, 2 full). linkdebt vs pin-all: 6,565 -> 6,562 (different_identifier -3; modules: D2Launch -3); no module rises. auditguard: no count rose. Reverts in Notes.
 - Sun Nov 29 22:08 PST 2026: **lane12/bulk-rename-d2common** 62a81fe3d VERIFIED tree 8ef4b297b4c4f09564b0ad576429948ea034284a
@@ -257,6 +258,27 @@ it is on main; from #473, based on main.
   (unsigned short)nLayerArg;`) if that keeps its bytes. I won't do either without a ruling.
 
 ## Notes for other lanes
+- **bulk-rename-d2direct3d: every file sent back, no branch** (for lanes 1 and 13):
+  - D2Direct3D/Src/d3dCore.cpp: COMPILE_ERROR error C2086: 'int gMediumPool' : redefinition
+  - D2Direct3D/Src/d3dFloorCache.cpp: COMPILE_ERROR error C3861: 'D3DCORE_CreateDeviceTexture': identifier not found
+  - D2Direct3D/Src/d3dSprite.cpp: COMPILE_ERROR error C2440: 'initializing' : cannot convert from 'void *' to 'int *'
+  - D2Direct3D/Src/d3dSubtileCache.cpp: COMPILE_ERROR error C3861: 'D3DCORE_CreateDeviceTexture': identifier not found
+  - D2Direct3D/Src/d3dTextureCache.cpp: COMPILE_ERROR error C3861: 'D3DCORE_CreateDeviceTexture': identifier not found
+  - D2Direct3D/Unknown_006B7250.cpp: COMPILE_ERROR error C2664: 'D3DCORE_CreateDeviceTexture' : cannot convert parameter 2 from 'D2Unknown006B7250Strc **' to 'D2D3DTexture
+  - D2Direct3D/Unknown_006B7FD0.cpp: COMPILE_ERROR error C2664: 'D3D_DrawTileParts' : cannot convert parameter 1 from 'void *' to 'D2TileContextStrc *'
+- **bulk-rename-d2cmp: every file sent back, no branch** (for lanes 1 and 13):
+  - D2CMP/SRC/Codec.cpp: COMPILE_ERROR error C2369: 'ganDccFieldWidths' : redefinition; different subscripts
+  - D2CMP/SRC/SpriteCache.cpp: COMPILE_ERROR error C3861: 'FindTileCreateTable': identifier not found
+  - D2CMP/SRC/Tilecmp.cpp: COMPILE_ERROR error C3861: 'FindTileCreateTable': identifier not found
+- **bulk-rename-d2gdi: every file sent back, no branch** (for lanes 1 and 13):
+  - D2Gdi/Src/gdiCore.cpp: COMPILE_ERROR error C2440: 'initializing' : cannot convert from 'void *' to 'unsigned char *'
+  - D2Gdi/Src/gdiSmack.cpp: COMPILE_ERROR error C2036: 'void *' : unknown size
+  - D2Gdi/Unknown_006C8A60.cpp: COMPILE_ERROR error C2065: 'gpSurfaceBits' : undeclared identifier
+  - D2Gdi/Unknown_006C8DA0.cpp: COMPILE_ERROR error C2036: 'void *' : unknown size
+- **bulk-rename-d2win reverts (22:42 PT), for lanes 1 and 13**:
+  - D2Win/Src/D2Comp.cpp: COMPILE_ERROR error C2440: 'return' : cannot convert from 'D2CompositeUnitStrc *' to 'int'
+  - D2Win/Src/D2WinEditBox.cpp: COMPILE_ERROR error C2039: 'strcpy' : is not a member of 'Unicode'
+  - D2Win/Src/D2WinMain.cpp: COMPILE_ERROR error C2440: 'initializing' : cannot convert from 'tagPOINT' to 'int'
 - **bulk-rename-d2multi reverts (22:32 PT), for lanes 1 and 13**:
   - D2Client/GAME/Roster.cpp: COMPILE_ERROR error C2039: 'Squelch' : is not a member of 'D2CommonIgnoreListStrc'
   - D2Client/UI/chat.cpp: COMPILE_ERROR error C2039: 'IsSquelched' : is not a member of 'D2CommonIgnoreListStrc'
