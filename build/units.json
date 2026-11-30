@@ -16841,11 +16841,6 @@
      "length": 847
     },
     {
-     "va": "0x00472530",
-     "length": 20,
-     "name": "?GFX_SetPhaseActive@@YAXH@Z"
-    },
-    {
      "va": "0x00475B80",
      "length": 161,
      "name": "GFX_BuildLerpTable"
@@ -19120,6 +19115,11 @@
     {
      "va": "0x00472400",
      "length": 301
+    },
+    {
+     "va": "0x00472530",
+     "length": 20,
+     "name": "?GFX_SetPhaseActive@@YAXH@Z"
     },
     {
      "va": "0x00472550",

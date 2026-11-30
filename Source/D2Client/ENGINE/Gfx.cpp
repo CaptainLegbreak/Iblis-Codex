@@ -242,25 +242,11 @@ extern "C" char* __cdecl strcpy(char* szDest, const char* szSource);
 extern "C" char* __cdecl strncpy(char* szDest, const char* szSource, unsigned int nCount);
 extern "C" char* __cdecl _strlwr(char* szString);
 void* __fastcall sub_00517079_LoadFile(void* hArchive, const char* szFileName, unsigned int* pnSize, const char* szFile, int nLine);
-void __stdcall sub_M274_EmitBuildPath(char* szPath, int nMode);
-
 static unsigned int GFX_HashName(const char* szName);
 
 
 static D2HashedFileEntryStrc* __stdcall GFX_LoadHashedEntry(D2HashedFileStrc* pTable, const char* szPath); // 0x0046DCC0
 
-int __stdcall sub_M274_Emit_0046DCC0(int nMode, int nUnused)
-{
-    char szPath[0x110];
-    sub_M274_EmitBuildPath(szPath, nMode);
-    D2HashedFileStrc* const pTable = &gtGlobalHashedFile;
-    if (!GFX_FindHashedEntry(pTable, szPath))
-    {
-        if (!GFX_LoadHashedEntry(pTable, szPath))
-            return 0;
-    }
-    return 3;
-}
 
 static inline int UNITS_IsShapeshifted_Inline(D2UnitStrc* pUnit)
 {
@@ -526,10 +512,7 @@ static void __stdcall GFX_PreloadPlayerMode(int bAsync, D2UnitStrc* pUnit, int n
 
 static void GFX_PreloadPlayerModes(int bAsync, D2UnitStrc* pUnit);
 
-void __stdcall sub_Emit_00470040(int bAsync, D2UnitStrc* pUnit)
-{
-    GFX_PreloadPlayerModes(bAsync, pUnit);
-}
+
 
 inline int UNITS_IsFlag5SetInl(D2UnitStrc* pUnit)
 {
@@ -553,12 +536,6 @@ extern int gbWeatherSplash; // 0x007A8A14
 
 static int gbLightningEnabled; // 0x007A8A08
 
-static inline void GFX_SetPhaseActive(int bValue); // 0x00472530
-
-void __fastcall sub_M110_Emit_00472530(int bValue)
-{
-    GFX_SetPhaseActive(bValue - 1);
-}
 
 extern "C" double __cdecl fabs(double x);
 
@@ -3269,7 +3246,7 @@ static void __stdcall GFX_PreloadPlayerMode(int bAsync, D2UnitStrc* pUnit, int n
 }
 
 // 0x00470040
-static void GFX_PreloadPlayerModes(int bAsync, D2UnitStrc* pUnit)
+static inline void GFX_PreloadPlayerModes(int bAsync, D2UnitStrc* pUnit)
 {
 // build: symbol ?gnPlayerModeCount@* 0x00712AC0
     for (unsigned int i = 0; i < gnPlayerModeCount; ++i)
@@ -3348,12 +3325,7 @@ static void GFX_PreloadRoomUnits(int bAsync)
                     bAsync = 0;
                 }
 
-// build: symbol ?gnPlayerModeCount@* 0x00712AC0
-                for (unsigned int j = 0; j < gnPlayerModeCount; ++j)
-                {
-// build: symbol ?gaPlayerModes@* 0x00712AA0
-                    GFX_PreloadPlayerMode(bAsync, pUnit, gaPlayerModes[j]);
-                }
+                GFX_PreloadPlayerModes(bAsync, pUnit);
             }
 
             if (!gbPreloadForce && D2CMPSpriteNumAsyncLoads() >= 0x1E)
@@ -4631,14 +4603,6 @@ int __fastcall GFX_DrawUnit(D2UnitStrc* pUnit, unsigned int dwColor, int nX, int
     }
 
     return 1;
-}
-
-// 0x00472530
-static inline void GFX_SetPhaseActive(int bValue)
-{
-    gbPhaseActive = bValue;
-    if (bValue)
-        GFX_SetWeatherPhase(2);
 }
 
 // 0x00475B80

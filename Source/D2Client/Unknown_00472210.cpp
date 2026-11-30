@@ -152,13 +152,6 @@ int __fastcall SEED_RollInRange(D2SeedStrc* pSeed, int nOffset, int nRange); // 
 
 static inline void GFX_GetLevelWeather(int* pRain, int* pMud); // 0x00473720
 
-int __cdecl sub_M112_Emit_00473720()
-{
-    int nRain;
-    int nMud;
-    GFX_GetLevelWeather(&nRain, &nMud);
-    return nRain + nMud;
-}
 
 int gbPhaseBusy; // 0x007A8A20
 
@@ -412,6 +405,14 @@ void __cdecl GFX_ResetPhaseState()
     }
 }
 
+// 0x00472530
+static inline void GFX_SetPhaseActive(int bValue)
+{
+    gbPhaseActive = bValue;
+    if (bValue)
+        GFX_SetWeatherPhase(2);
+}
+
 // 0x00472550
 void __cdecl GFX_ResetWeather()
 {
@@ -512,9 +513,7 @@ static int __stdcall GFX_RollAct5Weather(int bForce)
         return 0;
     }
 
-    gbPhaseActive = bFlag;
-    if (bFlag)
-        GFX_SetWeatherPhase(2);
+    GFX_SetPhaseActive(bFlag);
     GFX_SetSplash(bForce, 1);
     return 0;
 }
@@ -1048,14 +1047,9 @@ static inline void GFX_GetLevelWeather(int* pRain, int* pMud)
 // 0x00473770
 int __cdecl GFX_IsMudLevel()
 {
-    D2UnitStrc* pUnit = CUNIT_GetPlayerUnit2();
-    int bMud = 0;
-    if (pUnit)
-    {
-        const int nLevelId = DUNGEON_GetLevelIdFromRoom(UNITS_GetRoom(pUnit));
-        DATATBLS_GetRainFromLevelsTxt(nLevelId);
-        bMud = DATATBLS_GetMudFromLevelsTxt(nLevelId) != 0;
-    }
+    int bRain;
+    int bMud;
+    GFX_GetLevelWeather(&bRain, &bMud);
     return bMud;
 }
 
@@ -1120,14 +1114,9 @@ static void GFX_StepWind(D2SeedStrc* pSeed)
 // 0x00473910
 void __cdecl GFX_StepWeather()
 {
-    D2UnitStrc* pUnit = CUNIT_GetPlayerUnit2();
-    int bRain = 0;
-    if (pUnit)
-    {
-        const int nLevelId = DUNGEON_GetLevelIdFromRoom(UNITS_GetRoom(pUnit));
-        bRain = DATATBLS_GetRainFromLevelsTxt(nLevelId) != 0;
-        DATATBLS_GetMudFromLevelsTxt(nLevelId);
-    }
+    int bRain;
+    int bMud;
+    GFX_GetLevelWeather(&bRain, &bMud);
 
     D2UnitStrc* pPlayer = CUNIT_GetPlayerUnit();
     D2_ASSERT(pPlayer, 0x573);
@@ -1263,14 +1252,9 @@ int __cdecl GFX_IsRainLevel()
     {
         return 0;
     }
-    D2UnitStrc* pUnit = CUNIT_GetPlayerUnit2();
-    int bRain = 0;
-    if (pUnit)
-    {
-        const int nLevelId = DUNGEON_GetLevelIdFromRoom(UNITS_GetRoom(pUnit));
-        bRain = DATATBLS_GetRainFromLevelsTxt(nLevelId) != 0;
-        DATATBLS_GetMudFromLevelsTxt(nLevelId);
-    }
+    int bRain;
+    int bMud;
+    GFX_GetLevelWeather(&bRain, &bMud);
     return bRain;
 }
 
@@ -1418,18 +1402,9 @@ void __stdcall GFX_StepWeatherPhase(D2SeedStrc* pSeed)
 // 0x00473F50
 void __cdecl GFX_UpdateWeather()
 {
-    int nLevelId;
     int bRain;
     int bMud;
-    D2UnitStrc* pStoredUnit = CUNIT_GetPlayerUnit2();
-    bRain = 0;
-    bMud = 0;
-    if (pStoredUnit)
-    {
-        nLevelId = DUNGEON_GetLevelIdFromRoom(UNITS_GetRoom(pStoredUnit));
-        bRain = DATATBLS_GetRainFromLevelsTxt(nLevelId) != 0;
-        bMud = DATATBLS_GetMudFromLevelsTxt(nLevelId) != 0;
-    }
+    GFX_GetLevelWeather(&bRain, &bMud);
 
     if (!bRain && gbRainActive)
     {
