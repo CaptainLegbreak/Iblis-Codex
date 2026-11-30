@@ -423,7 +423,7 @@ unsigned long gdwConnectTime;                                                   
 
 struct UnicodeChar : Unicode
 {
-    UnicodeChar();
+    UnicodeChar(); // 0x0042F530
 };
 
 extern "C" void __fastcall BUTTON_SetBaseFrame(D2WinButtonStrc* pButton, int nValue); // 0x00500B20
