@@ -8,6 +8,8 @@
 #include "D2CoordPair.h"
 #include "D2TileLight.h"
 #include "D2CMPApi.h"
+#include "D2DDrawApi.h"
+#include "D2DDrawDecls.h"
 
 struct D2CoordPairStrc;
 
@@ -15,19 +17,7 @@ struct D2TileLightStrc;
 
 extern "C" __declspec(dllimport) int __stdcall wvsprintfA(char* szDest, const char* szFormat, char* args); // 0x006CC4AC
 
-extern int gaDDrawDebugFontGlyphOffsets[96]; // 0x008812A8
-
-extern unsigned char* gpDDrawDebugFontGlyphs; // 0x008815AC
-
-extern int gaDDrawDebugFontCharWidths[96]; // 0x00881428
-
-
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);
-
-extern D2DDrawSurfaceClass* gpDDrawOffscreenSurface; // 0x00881280
-
-
-extern int gaDDrawDebugFontCharWidths[96]; // 0x00881428
 
 // 0x00512A50
 void __fastcall sub_00512A50_DrawLine(D2CoordPairStrc* pFrom, D2CoordPairStrc* pTo, unsigned char nColor)

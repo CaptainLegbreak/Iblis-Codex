@@ -37,6 +37,7 @@
 #include "D2TxtTables.h"
 #include "D2ClientUnitSpawn.h"
 #include "D2LanguageNames.h"
+#include "D2DDrawDecls.h"
 // build: symbol _gaszLanguageNames 0x00711EF4
 
 struct D2PoolSystemStrc;
@@ -3306,8 +3307,6 @@ void __fastcall CUNIT_SetDialogState(int nState)
 
 
 // build: symbol ?DDDEBUGFONT_FreeDebugFont@* 0x005125B0
-void __cdecl DDDEBUGFONT_FreeDebugFont(); // 0x005125B0
-
 // build: symbol ?BNSEND_FreeGamesList@* 0x0051B210
 void __cdecl BNSEND_FreeGamesList(); // 0x0051B210
 
