@@ -83,8 +83,8 @@ unsigned char* __fastcall SubTileCompress(const unsigned char* pData, unsigned i
     unsigned int i;
     unsigned int nSize;
 
-// build: symbol ?gszSubTileFile@* 0x006E61F8
-    pBuffer = (unsigned char*)FOG_Alloc(0xC20, gszSubTileFile, 0x1C, 0);
+// build: symbol ?szSubTileFile@* 0x006E61F8
+    pBuffer = (unsigned char*)FOG_Alloc(0xC20, szSubTileFile, 0x1C, 0);
     pOut = pBuffer;
     nRow = 0;
     pNextRow = pData + 32;
@@ -195,7 +195,7 @@ void __fastcall SubTileConvert24To8(D2GlideTileStrc* pDst, const D2GlideTileStrc
 static unsigned char* __stdcall SubTileConvertPixels24To8(unsigned char* pPixels, int nBytes, D2RgbKeyStrc tKey, D2PaletteFn pConvert)
 {
     const int nCount = nBytes / 3;
-    unsigned char* pResult = (unsigned char*)FOG_Alloc(nCount, gszSubTileFile, 0xD8, 0);
+    unsigned char* pResult = (unsigned char*)FOG_Alloc(nCount, szSubTileFile, 0xD8, 0);
     unsigned char* pBase = pResult;
     D2_ASSERT(pResult, 0xD9);
     memset(pResult, 0, nCount);
@@ -288,7 +288,7 @@ static void __stdcall SubTileCompressFloor(D2GlideTileStrc* pDst, const unsigned
     unsigned char* ptNewData;
 
     nSize = 0x5AF;
-    ptDestBuffer = (unsigned char*)FOG_Alloc(nSize, szTileCodecFile, 0x128, 0);
+    ptDestBuffer = (unsigned char*)FOG_Alloc(nSize, szSubTileFile, 0x128, 0);
     D2_ASSERT(ptDestBuffer, 0x129);
     memset(ptDestBuffer, 0, nSize);
     pOut = ptDestBuffer;
@@ -336,14 +336,14 @@ static void __stdcall SubTileCompressFloor(D2GlideTileStrc* pDst, const unsigned
     ptNewData = 0;
     nSize = nLength;
     D2_ASSERT(nSize < 0x10000, 0x166);
-    ptNewData = (unsigned char*)FOG_Alloc(nSize, szTileCodecFile, 0x169, 0);
+    ptNewData = (unsigned char*)FOG_Alloc(nSize, szSubTileFile, 0x169, 0);
     D2_ASSERT(ptNewData, 0x16A);
     memset(ptNewData, 0, nSize);
     memcpy(ptNewData, ptDestBuffer, nSize);
     pDst->pData = ptNewData;
     pDst->nLength = (unsigned short)nSize;
     pDst->nFormat |= 5;
-    FOG_Free(ptDestBuffer, szTileCodecFile, 0x176, 0);
+    FOG_Free(ptDestBuffer, szSubTileFile, 0x176, 0);
 }
 
 // 0x0060D9C0
@@ -402,7 +402,7 @@ static void __stdcall SubTileConvertFloor24To8(D2CmpColorStrc tColor, D2CmpMapCo
         pDst->nFormat = 0;
         pDst->nLength = 0;
         pDst->pData = 0;
-        FOG_Free(pPixels, szTileCodecFile, 0x1B8, 0);
+        FOG_Free(pPixels, szSubTileFile, 0x1B8, 0);
         return;
     }
 
@@ -415,7 +415,7 @@ static void __stdcall SubTileConvertFloor24To8(D2CmpColorStrc tColor, D2CmpMapCo
         SubTilePackFloor(pDst, pPixels);
     }
 
-    FOG_Free(pPixels, szTileCodecFile, 0x1C7, 0);
+    FOG_Free(pPixels, szSubTileFile, 0x1C7, 0);
 }
 
 // @ref 0x0060D7E0
@@ -427,7 +427,7 @@ void __fastcall SubTileEncodeFloor(D2GlideTileStrc* pRecord)
         SubTileCompressFloor(pRecord, pData);
     else
         SubTilePackFloor(pRecord, pData);
-    FOG_Free(pData, szTileCodecFile, 0x1DE, 0);
+    FOG_Free(pData, szSubTileFile, 0x1DE, 0);
 }
 
 // 0x0060DB60
