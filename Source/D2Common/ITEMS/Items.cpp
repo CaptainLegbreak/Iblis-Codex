@@ -2475,8 +2475,8 @@ unsigned int __stdcall ITEMS_GetSetItemsMask(D2UnitStrc* pPlayer, D2UnitStrc* pS
             D2UnitStrc* pItem = INVENTORY_UnitIsItem(pNode);
             if (pItem && pItem->dwUnitType == UNIT_ITEM && (bDontIgnoreInputItem || pItem != pSetItem)
                 && ITEMS_GetItemQuality(pItem) == ITEMQUAL_SET
-                && !ITEMS_CheckItemFlag(pItem, 0x4000, 0x144E, gszItemsSourceFile)
-                && !ITEMS_CheckItemFlag(pItem, 0x100, 0x144F, gszItemsSourceFile))
+                && !ITEMS_CheckItemFlag(pItem, 0x4000, 0x144E, ".\\ITEMS\\Items.cpp")
+                && !ITEMS_CheckItemFlag(pItem, 0x100, 0x144F, ".\\ITEMS\\Items.cpp"))
             {
                 D2SetItemsTxt* pRecord = DATATBLS_GetSetItemsTxtRecord(ITEMS_GetFileIndex(pItem));
                 if (pRecord && pRecord->nSetId == pSetItemsTxtRecord->nSetId)

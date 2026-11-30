@@ -1055,7 +1055,7 @@ D2SpriteCacheNodeStrc* __fastcall D2CMPSpriteCacheEvict(D2SpriteCacheStrc* pCach
     }
     if (pNode->pData)
     {
-        FOG_FreePool(pCache->pMemPool, pNode->pData, gszSpriteCacheSourceFile, 0x9E8, 0);
+        FOG_FreePool(pCache->pMemPool, pNode->pData, ".\\SRC\\SpriteCache.cpp", 0x9E8, 0);
         pNode->pData = 0;
     }
     if (!pCache->pFreeTail)
@@ -1392,12 +1392,12 @@ static int __stdcall D2CMPSpriteReadFrames(D2GfxDataStrc* pContext, int nDirecti
         tDesc.nFirstFrame = nDirection * nFrames;
         tDesc.nFrames = nFrames;
         pEntry->tHeader.nFlags |= 4;
-        pEntry->tHeader.pAsync = FOG_AsyncDataLoadFileEx(gCmpTileCache.pMemPool, szName, 0, pFile->aOffsets[nStart], nSize, 0, &tDesc, -2, gszSpriteCacheSourceFile, 0x369);
+        pEntry->tHeader.pAsync = FOG_AsyncDataLoadFileEx(gCmpTileCache.pMemPool, szName, 0, pFile->aOffsets[nStart], nSize, 0, &tDesc, -2, ".\\SRC\\SpriteCache.cpp", 0x369);
         nSize = FOG_AsyncDataGetBufferSize(pEntry->tHeader.pAsync);
     }
     else
     {
-        pEntry->tHeader.pAsync = FOG_AsyncDataLoadFileEx(gCmpTileCache.pMemPool, szName, 0, pFile->aOffsets[nStart], nSize, 0, 0, -2, gszSpriteCacheSourceFile, 0x379);
+        pEntry->tHeader.pAsync = FOG_AsyncDataLoadFileEx(gCmpTileCache.pMemPool, szName, 0, pFile->aOffsets[nStart], nSize, 0, 0, -2, ".\\SRC\\SpriteCache.cpp", 0x379);
     }
 
     D2_ASSERT(pEntry->tHeader.pAsync, 0x37D);
@@ -1453,11 +1453,11 @@ static int __stdcall D2CMPSpriteReadFramesAsync(D2CmpSpriteFileStrc* pFile, int 
         tDesc.nFirstFrame = nDirection * nFrames;
         tDesc.nFrames = nFrames;
         pEntry->tHeader.nFlags |= 4;
-        pEntry->tHeader.pAsync = FOG_AsyncDataLoadFileEx(gCmpTileCache.pMemPool, szName, 1, pFile->aOffsets[nStart], nSize, 0, (int)&tDesc, -2, gszSpriteCacheSourceFile, 0x3DA);
+        pEntry->tHeader.pAsync = FOG_AsyncDataLoadFileEx(gCmpTileCache.pMemPool, szName, 1, pFile->aOffsets[nStart], nSize, 0, (int)&tDesc, -2, ".\\SRC\\SpriteCache.cpp", 0x3DA);
     }
     else
     {
-        pEntry->tHeader.pAsync = FOG_AsyncDataLoadFileEx(gCmpTileCache.pMemPool, szName, 1, pFile->aOffsets[nStart], nSize, 0, 0, -2, gszSpriteCacheSourceFile, 0x3E6);
+        pEntry->tHeader.pAsync = FOG_AsyncDataLoadFileEx(gCmpTileCache.pMemPool, szName, 1, pFile->aOffsets[nStart], nSize, 0, 0, -2, ".\\SRC\\SpriteCache.cpp", 0x3E6);
     }
 
     if (!pEntry->tHeader.pAsync)

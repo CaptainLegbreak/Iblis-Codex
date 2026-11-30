@@ -1118,7 +1118,7 @@ int __fastcall EXCEPTIONS_ReadCrashDump(char* pBuffer, unsigned int* pnSize)
     }
 
     const unsigned int nMaxSize = *pnSize;
-    _iobuf* pFile = fopen(szPath, gszFileModeRb);
+    _iobuf* pFile = fopen(szPath, "rb");
     if (!pFile)
     {
         return 0;

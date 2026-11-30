@@ -1501,7 +1501,7 @@ void __cdecl MAINMENUS_RestorePalette()
 {
     if (gbPaletteBusy)
     {
-        MAINMENUS_ReadPaletteFiles(gszFeCharPalDat, "palette\\fechar\\pal.pl2");
+        MAINMENUS_ReadPaletteFiles("palette\\fechar\\pal.dat", "palette\\fechar\\pal.pl2");
         gbPaletteBusy = 0;
     }
 }
@@ -1546,7 +1546,7 @@ void __cdecl MAINMENUS_Reset()
     BACKGROUND_SetCellFile(0);
     if (gbPaletteBusy)
     {
-        MAINMENUS_ReadPaletteFiles(gszFeCharPalDat, "palette\\fechar\\pal.pl2");
+        MAINMENUS_ReadPaletteFiles("palette\\fechar\\pal.dat", "palette\\fechar\\pal.pl2");
         gbPaletteBusy = 0;
     }
     CHARSEL_FreeCharList();
@@ -2479,8 +2479,7 @@ int __cdecl MAINMENUS_HasSaveFiles()
     char szPattern[0x400];
     D2FindDataStrc tFind;
     FOG_GetSavePath(szDir, 0x400);
-// build: symbol ?gszSaveMask@* 0x006D41D4
-    sprintf(szPattern, gszSaveMask, szDir);
+    sprintf(szPattern, "%s*.d2s", szDir);
     void* hFind = FindFirstFileA(szPattern, &tFind);
     if (hFind != (void*)-1)
     {
@@ -2543,7 +2542,7 @@ Unicode* __stdcall MAINMENUS_LoadCreditsText(int* pnLength)
         return 0;
 
     const int nSize = FOG_FGetFileSize(hFile, 0);
-    char* pBuffer = (char*)FOG_Alloc(nSize, gszMainMenusFile, 0x138B, 0);
+    char* pBuffer = (char*)FOG_Alloc(nSize, ".\\Src\\MainMenus.cpp", 0x138B, 0);
     D2_ASSERT(pBuffer, 0x138C);
 
     memset(pBuffer, 0, nSize);
@@ -2559,25 +2558,25 @@ Unicode* __stdcall MAINMENUS_LoadCreditsText(int* pnLength)
     {
         const int nLength = (nSize - 2) / 2;
         *pnLength = nLength;
-        pText = (Unicode*)FOG_Alloc(sizeof(Unicode) * nLength, gszMainMenusFile, 0x13B8, 0);
+        pText = (Unicode*)FOG_Alloc(sizeof(Unicode) * nLength, ".\\Src\\MainMenus.cpp", 0x13B8, 0);
         memcpy(pText, pBuffer + 2, sizeof(Unicode) * *pnLength);
     }
     else if (*(unsigned short*)pBuffer == 0xFFFE)
     {
         const int nLength = (nSize - 2) / 2;
         *pnLength = nLength;
-        pText = (Unicode*)FOG_Alloc(sizeof(Unicode) * nLength, gszMainMenusFile, 0x13BF, 0);
+        pText = (Unicode*)FOG_Alloc(sizeof(Unicode) * nLength, ".\\Src\\MainMenus.cpp", 0x13BF, 0);
         memcpy(pText, pBuffer + 2, sizeof(Unicode) * *pnLength);
         CHARSEL_SwapUnicodeBytes(pText, *pnLength);
     }
     else
     {
         *pnLength = nSize;
-        pText = (Unicode*)FOG_Alloc(sizeof(Unicode) * nSize + 1, gszMainMenusFile, 0x13C8, 0);
+        pText = (Unicode*)FOG_Alloc(sizeof(Unicode) * nSize + 1, ".\\Src\\MainMenus.cpp", 0x13C8, 0);
         Unicode::win2Unicode(pText, pBuffer, nSize);
     }
 
-    FOG_Free(pBuffer, gszMainMenusFile, 0x13CC, 0);
+    FOG_Free(pBuffer, ".\\Src\\MainMenus.cpp", 0x13CC, 0);
 
     int i = 0;
     while (i < *pnLength)
@@ -3276,7 +3275,7 @@ int __cdecl MAINMENUS_SaveExists()
     UNICODE_ToUtf8(szUtf8, pText, 0x100);
 // build: symbol ?gszStringFormat@* 0x006FFC58
     sprintf(szName, gszStringFormat, szUtf8);
-    sprintf(szPath, gszSavePathFormat_006D4230, szDir, szName);
+    sprintf(szPath, "%s%s.d2s", szDir, szName);
     void* hFile = FOG_CreateFileA(szPath, 0x80000000, 0, 0, 3, 0x8000000, 0);
     if (hFile != (void*)-1)
     {
@@ -4016,7 +4015,7 @@ int __cdecl MAINMENUS_ShowTerms()
     STRTABLE_GetLanguageInfoField(szLanguage, 2);
     SStrCopy(szFileName, gszTosPrefix, 128);
     SStrPack(szFileName, szLanguage, 128);
-    SStrPack(szFileName, gszTextExt, 128);
+    SStrPack(szFileName, ".txt", 128);
     gpFuncTable->pfnRequestNamedFile(szFileName, strlen(szFileName));
     sub_004FA590_RunLoop(MAINMENUS_PollDownloadDone);
     if (gbStopMainLoop) { MAINMENUS_DestroyControls(); return 0; }
@@ -4038,7 +4037,7 @@ int __cdecl MAINMENUS_ShowTerms()
         return 0;
     }
     unsigned long nSize = GetFileSize(hFile, 0);
-    void* pBuffer = FOG_Alloc(nSize, gszMainMenusFile, 0xC4D, 0);
+    void* pBuffer = FOG_Alloc(nSize, ".\\Src\\MainMenus.cpp", 0xC4D, 0);
     unsigned long nRead;
     FOG_ReadFile(hFile, pBuffer, nSize, &nRead, 0);
     FOG_CloseFile(hFile);
@@ -4060,9 +4059,9 @@ int __cdecl MAINMENUS_ShowTerms()
         }
         else
         {
-            pChars = (Unicode*)FOG_Alloc(2*nSize+1, gszMainMenusFile, 0xC6B, 0);
+            pChars = (Unicode*)FOG_Alloc(2*nSize+1, ".\\Src\\MainMenus.cpp", 0xC6B, 0);
             Unicode::win2Unicode(pChars, (const char*)pBuffer, nSize);
-            FOG_Free(pBuffer, gszMainMenusFile, 0xC6D, 0);
+            FOG_Free(pBuffer, ".\\Src\\MainMenus.cpp", 0xC6D, 0);
             pBuffer = pChars;
             nCount = nSize;
         }
@@ -4102,7 +4101,7 @@ int __cdecl MAINMENUS_ShowTerms()
         }
         nStart = i;
     }
-    FOG_Free(pBuffer, gszMainMenusFile, 0xCB4, 0);
+    FOG_Free(pBuffer, ".\\Src\\MainMenus.cpp", 0xCB4, 0);
     TEXTBOX_SetCurrentLine(static_cast<D2WinTextBoxStrc*>(pText), 0);
     MAINMENUS_CreateControl(0x4F);
     MAINMENUS_CreateControl(0x50);
@@ -4302,18 +4301,18 @@ void __cdecl MAINMENUS_BuildRealmList()
     if (gnSlotCount)
     {
         const unsigned int nSize = gnSlotCount * sizeof(D2LaunchSlotStrc*);
-        gppSlots = (D2LaunchSlotStrc**)FOG_Alloc(nSize, gszMainMenusFile, 4492, 0);
+        gppSlots = (D2LaunchSlotStrc**)FOG_Alloc(nSize, ".\\Src\\MainMenus.cpp", 4492, 0);
         memset(gppSlots, 0, nSize);
         for (int i = 0; i < nCount; ++i)
         {
-            D2LaunchSlotStrc* pSlot = (D2LaunchSlotStrc*)FOG_Alloc(sizeof(D2LaunchSlotStrc), gszMainMenusFile, 4498, 0);
+            D2LaunchSlotStrc* pSlot = (D2LaunchSlotStrc*)FOG_Alloc(sizeof(D2LaunchSlotStrc), ".\\Src\\MainMenus.cpp", 4498, 0);
             pText += sizeof(int);
             unsigned int nLength = strlen(pText) + 1;
-            pSlot->szName = (char*)FOG_Alloc(nLength, gszMainMenusFile, 4511, 0);
+            pSlot->szName = (char*)FOG_Alloc(nLength, ".\\Src\\MainMenus.cpp", 4511, 0);
             SStrCopy(pSlot->szName, pText, nLength);
             pText += nLength;
             nLength = strlen(pText) + 1;
-            pSlot->pData = FOG_Alloc(nLength, gszMainMenusFile, 4516, 0);
+            pSlot->pData = FOG_Alloc(nLength, ".\\Src\\MainMenus.cpp", 4516, 0);
             SStrCopy((char*)pSlot->pData, pText, nLength);
             pText += nLength;
             MAINMENUS_AddToSlots(pSlot);
@@ -5060,7 +5059,7 @@ void __cdecl MAINMENUS_CreateCharCreateScreen()
     gnTextMode = -1;
     gnTextSentinel = -1;
     gpLaunchRecord->wFlags1EF = 0;
-    MAINMENUS_ReadPaletteFiles(gszFeCharPalDat, "palette\\fechar\\pal.pl2");
+    MAINMENUS_ReadPaletteFiles("palette\\fechar\\pal.dat", "palette\\fechar\\pal.pl2");
 
     MAINMENUS_CreateControl(0xB1);
     gpTextControl1 = MAINMENUS_CreateControl(0xC5);
@@ -5810,7 +5809,7 @@ int __fastcall CHATDLG_WriteSaveHeader(const char* szName)
     unsigned long dwWritten;
 
     FOG_GetSavePath(szDir, 0x400);
-    sprintf(szPath, gszSaveFormat_006D4230, szDir, szName);
+    sprintf(szPath, "%s%s.d2s", szDir, szName);
 
     void* hFile = FOG_CreateFileA(szPath, 0x40000000, 0, 0, 2, 0x8000000, 0);
     if (!hFile)

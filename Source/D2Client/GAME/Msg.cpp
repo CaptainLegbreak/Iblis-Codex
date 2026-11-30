@@ -161,7 +161,7 @@ static unsigned char* MSG_ReadSaveFile(int* pnFileSize)
     D2_ASSERT(gszClientCharName[0], 0x1EB);
     FOG_GetSavePath(szSavePath, 0x400);
     sprintf(szFileName, "%s%s.d2s", szSavePath, gszClientCharName);
-    _iobuf* pFile = fopen(szFileName, gszFileModeRb);
+    _iobuf* pFile = fopen(szFileName, "rb");
     if (!pFile)
         return 0;
     if (fseek(pFile, 0, 2))

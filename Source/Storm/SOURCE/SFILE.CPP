@@ -1230,7 +1230,7 @@ static void PrepareCryptTable(unsigned int dwSeed)
 {
     if (!gpCryptTable_00779048)
     {
-        gpCryptTable_00779048 = (unsigned int*)SMemAlloc(0x1400, gszSFileCpp_006CF084, 832, 0);
+        gpCryptTable_00779048 = (unsigned int*)SMemAlloc(0x1400, ".\\SOURCE\\SFILE.CPP", 832, 0);
     }
 
     unsigned int* pTable = gpCryptTable_00779048;
@@ -2678,7 +2678,7 @@ static int __stdcall ReadAdditionalAttributes(ARCHIVEREC* pArchive, D2StormBlock
     if (SFileOpenFileEx(pArchive, "(attributes)", 0, &hFile))
     {
         unsigned int nSize = SFileGetFileSize(hFile, 0);
-        unsigned char* pData = (unsigned char*)SMemAlloc(nSize, gszSFileCpp_006CF084, 1411, 0);
+        unsigned char* pData = (unsigned char*)SMemAlloc(nSize, ".\\SOURCE\\SFILE.CPP", 1411, 0);
         if (SFileReadFile(hFile, pData, nSize, 0, 0))
         {
             unsigned int nExpected = 8;
@@ -2724,7 +2724,7 @@ static int __stdcall ReadAdditionalAttributes(ARCHIVEREC* pArchive, D2StormBlock
             }
         }
         if (pData)
-            SMemFree(pData, gszSFileCpp_006CF084, 1450, 0);
+            SMemFree(pData, ".\\SOURCE\\SFILE.CPP", 1450, 0);
         SFileCloseFile(hFile);
     }
     return bResult;
@@ -2762,7 +2762,7 @@ int __stdcall SFileDdaBeginEx(void* hFile, unsigned int nBufferSize, unsigned in
     }
     if (!gnBlock_007790A0) gnBlock_007790A0 = 0x4000;
     gnStreamChunk_00779038 = gnBlock_007790A0;
-    if (!gpStreamBuffer_00779050) gpStreamBuffer_00779050 = (unsigned char*)SMemAlloc(gnStreamChunk_00779038, gszSFileCpp_006CF084, 0xc5d, 0);
+    if (!gpStreamBuffer_00779050) gpStreamBuffer_00779050 = (unsigned char*)SMemAlloc(gnStreamChunk_00779038, ".\\SOURCE\\SFILE.CPP", 0xc5d, 0);
     if (pFile->archive) {
         if (pFile->archive->nKind == 0 || pFile->archive->nKind == 1) pFile->archive->nKind = 2;
     }
@@ -3445,7 +3445,7 @@ static int __stdcall GetFileBlockEntry(void* hArchive, const char* szName, unsig
             if (pArchive && pArchive->szPrefix[0])
             {
                 char* szEnd = szPrefixed + SStrCopy(szPrefixed, pArchive->szPrefix, 0x104);
-                szEnd += SStrCopy(szEnd, gszBackslash_006FF9B8, 0x104);
+                szEnd += SStrCopy(szEnd, "\\", 0x104);
                 SStrCopy(szEnd, szName, 0x104);
                 szLookup = szPrefixed;
             }
@@ -4180,7 +4180,7 @@ int __stdcall SFileOpenFileEx(void* hMpq, const char* szFileName, unsigned int d
             const unsigned int nBlocks = (pFileBlock->nFileSize + pFileArchive->sectorsize - 1) / pFileArchive->sectorsize;
             unsigned int* pBlockOffsets = 0;
             if (dwBlockFlags & 0xFF00)
-                pBlockOffsets = (unsigned int*)SMemAlloc((nBlocks + 1) * sizeof(unsigned int), gszSFileSourceFile_006CF084, 0x1231, 0);
+                pBlockOffsets = (unsigned int*)SMemAlloc((nBlocks + 1) * sizeof(unsigned int), ".\\SOURCE\\SFILE.CPP", 0x1231, 0);
 
             FILEREC* pFile = gFileList_0070836C.NewNode(1, 0, 0);
             SStrCopy(pFile->name, szFileName, 0x104);
@@ -4190,7 +4190,7 @@ int __stdcall SFileOpenFileEx(void* hMpq, const char* szFileName, unsigned int d
             pFile->nKey = nKey;
             pFile->nBlocks = nBlocks;
             pFile->pBlockOffsets = pBlockOffsets;
-            pFile->pBuffer = (unsigned char*)SMemAlloc(0x1000, gszSFileSourceFile_006CF084, 0x123C, 0);
+            pFile->pBuffer = (unsigned char*)SMemAlloc(0x1000, ".\\SOURCE\\SFILE.CPP", 0x123C, 0);
             pFile->nRefCount = 1;
             pFile->nCrcValue = pFileBlock->nCrc ? gnFileCrc_007790B0 : 0;
             pFile->nCrcState = 1;
@@ -4235,7 +4235,7 @@ int __stdcall SFileOpenFileAsArchive(unsigned int hMpq, const char* szName, int 
         pArchive->nRefs = 0;
         pArchive->nOpenFiles = 1;
         pArchive->hNestedFile = hFile;
-        pArchive->pHeader = (D2StormMpqHeaderStrc*)SMemAlloc(sizeof(D2StormMpqHeaderStrc), gszSFileSourceFile_006CF084, 0x11AD, 0);
+        pArchive->pHeader = (D2StormMpqHeaderStrc*)SMemAlloc(sizeof(D2StormMpqHeaderStrc), ".\\SOURCE\\SFILE.CPP", 0x11AD, 0);
         pArchive->nArchiveOffset = pFile->pBlock->nOffset;
         pArchive->nArchiveLimit = pFile->pBlock->nFileSize + pFile->pBlock->nOffset;
         s_OpenArchive(pArchive, nFlags, pArchive->nMode, phArchive);
