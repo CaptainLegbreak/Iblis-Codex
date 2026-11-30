@@ -2962,7 +2962,7 @@ int __fastcall OBJECTS_OperateFunction48_TrappedSoul(D2ObjOperateFnStrc* pOp, in
 
 typedef void (__fastcall* EventCallbackFunction)(D2GameStrc* pGame, D2UnitStrc* pUnit);
 
-extern EventCallbackFunction gpfnObjectEventFunctions[15]; // 0x006E19B0
+extern const EventCallbackFunction gpfnObjectEventFunctions[15]; // 0x006E19B0
 
 // 0x00586AD0
 void __fastcall D2GAME_OBJMODE_InvokeEventFunction(D2GameStrc* pGame, D2UnitStrc* pObject, int eEventType)
