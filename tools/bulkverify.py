@@ -159,6 +159,18 @@ def main():
 
     def send_back(bad):
         now = set(changed_files())
+        # a changed header that an unchanged unit flips with goes back first, alone: the changed units that include
+        # it may only have flipped with it, and get their own chance in the next round
+        hdr = {}
+        for u in bad:
+            if u not in now:
+                for h in sorted(h for h in includes(u) if h in now):
+                    hdr.setdefault(h, []).append("%s %s" % (u, why(u)))
+        if hdr:
+            for h, ws in hdr.items():
+                reverted.setdefault(h, []).extend(ws[:3] + (["... %d more units" % (len(ws) - 3)] if len(ws) > 3 else []))
+            revert(sorted(hdr), base)
+            return
         for u in bad:
             w = why(u)
             targets = [u] if u in now else sorted(h for h in includes(u) if h in now)
