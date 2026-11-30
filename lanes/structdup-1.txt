@@ -1,0 +1,221 @@
+# tools/structdup.py report on main 3ed5b1f9e (lane 1): near, ambiguous, layout-only and same-name-other-layout private structs, for hand fixing
+private structs: 1061 (ambiguous 2, clash 36, exact 59, layout-only 171, near 2, other 791)
+
+[near]
+  Source/D2BNClient/BnMessQueue.cpp  D2BnMessage00520440Strc (0x12C)    D2BnMessageStrc
+  Source/D2Common/UNITS/UnitFinds.cpp  UnitFindArgStrc (0x2C)    D2UnitFindDataStrc
+
+[ambiguous]
+  Source/D2Direct3D/Src/d3dCore.cpp  GUID (0x10)    D2CrashGuidStrc, D2GuidStrc
+  Source/D2Game/Unknown_005EFB80.cpp  D2RegurgitatorAiCallbackArgStrc (0x28)    D2PantherAiCallbackArgStrc, D2VultureAiCallbackArgStrc, D2DoorObjectAiCallbackArgStrc
+
+[layout-only]
+  Source/D2BNClient/BnDownload.cpp  D2BnAccountLogonStrc (0x120)    same layout, other role: D2BnLogonPacketStrc
+  Source/D2BNClient/BnSend.cpp  D2BnLogonRequestStrc (0x10)    same layout, other role: D2CacheHashEntryStrc, D2GridRectStrc, D2LaunchAddressStrc, D2NpcQuestHandlerStrc
+  Source/D2BNClient/BnSend.cpp  D2BnCheckAdPacketStrc (0x10)    same layout, other role: D2CacheHashEntryStrc, D2GridRectStrc, D2LaunchAddressStrc, D2NpcQuestHandlerStrc
+  Source/D2BNClient/BnSend.cpp  D2BnAuthHashStrc (0x1C)    same layout, other role: D2BnUpgradeInputStrc
+  Source/D2BNClient/BnSend.cpp  D2BnKeyValuePacketStrc (0xC)    same layout, other role: D2BnCheckAdReplyStrc
+  Source/D2BNClient/BnSend.cpp  D2BnHashInputStrc (0x1C)    same layout, other role: D2BnUpgradeInputStrc
+  Source/D2BNClient/BnSend.cpp  D2BnCreateAccountPacketStrc (0x114)    same layout, other role: D2ChatSendStrc
+  Source/D2BNClient/BnSend.cpp  D2CDKeyHash16Strc (0x18)    same layout, other role: D2Block1, D2CombinedStatStrc, D2HoverBoxStrc, D2NpcSoundStrc
+  Source/D2CMP/SRC/CelCmp.cpp  sub_0044FBE0 (0xC)    same layout, other role: D2ChatStormListAStrc, D2ChatStormListBStrc, D2ChatStormListCStrc, D2ChatStormListFStrc
+  Source/D2CMP/SRC/CelCmp.cpp  sub_0044FC20 (0xC)    same layout, other role: D2ChatStormListAStrc, D2ChatStormListBStrc, D2ChatStormListCStrc, D2ChatStormListFStrc
+  Source/D2CMP/SRC/CelCmp.cpp  sub_0044FDD0 (0xC)    same layout, other role: D2ChatStormListAStrc, D2ChatStormListBStrc, D2ChatStormListCStrc, D2ChatStormListFStrc
+  Source/D2CMP/SRC/Codec.cpp  D2CmpTileFileHeaderStrc (0xF)    same layout, other role: D2PacketSrv2AStrc
+  Source/D2CMP/SRC/SpriteCache.cpp  D2SpriteKeyStrc (0xC)    same layout, other role: D2ElemDamageStatsStrc, D2ElemDamageStrc, D2EscMenuUIStateStrc, D2MonAnimRecStrc
+  Source/D2CMP/Unknown_0060AE80.cpp  D2BitBufferInitStrc (0x10)    same layout, other role: D2CmpBitCursorStrc, D2MissileCalcStrc, D2ProcessInformationStrc
+  Source/D2Client/DRAW/dLightMap.cpp  D2UnitRefStrc (0xC)    same layout, other role: D2BnCheckAdReplyStrc
+  Source/D2Client/ENGINE/GfxUtil.cpp  D2KeyedNodeStrc (0x10)    same layout, other role: D2PacketListStrc, D2CmpTileListStrc, D2DrlgBuildStrc, D2CorpseStrc
+  Source/D2Client/ENGINE/GfxUtil.cpp  D2CompEntryListStrc (0x18)    same layout, other role: D2PetDataStrc
+  Source/D2Client/ENGINE/GfxUtil.cpp  D2GfxCodeRecordStrc (0x9)    same layout, other role: D2CompRecordStrc, D2NecroSkeletonComponentStrc, D2CofLayerStrc
+  Source/D2Client/ENGINE/GfxUtil.cpp  D2GfxCodeTableStrc (0x25)    same layout, other role: D2GameLogonPacketStrc
+  Source/D2Client/ENGINE/GfxUtil.cpp  D2GfxNodeStrc (0x10)    same layout, other role: D2PacketListStrc, D2CmpTileListStrc, D2DrlgBuildStrc, D2CorpseStrc
+  Source/D2Client/GAME/Game.cpp  D2Warden47F930Strc (0xC)    same layout, other role: D2ElemDamageStatsStrc, D2ElemDamageStrc, D2EscMenuUIStateStrc, D2MonAnimRecStrc
+  Source/D2Client/GAME/Msg.cpp  D2PacketDwords9Strc (0x9)    same layout, other role: D2GSPacketClt06, D2GSPacketClt13, D2GSPacketClt21, D2GSPacketClt23
+  Source/D2Client/GAME/Msg.cpp  D2PacketDwords13Strc (0xD)    same layout, other role: D2GSPacketClt16, D2GSPacketClt26, D2GSPacketClt38, D2GSPacketSrv90
+  Source/D2Client/GAME/Msg.cpp  D2PacketDwords17Strc (0x11)    same layout, other role: D2GSPacketClt18, D2GSPacketClt59, D2McpPacket10Strc, D2GSPacketClt1F
+  Source/D2Client/GAME/Record.cpp  D2RecordFileHeaderStrc (0x14)    same layout, other role: D2TileListHeaderStrc, D2CompArgStrc, D2MercStatLineStrc, D2StaticFieldCallbackArgStrc
+  Source/D2Client/GAME/Record.cpp  D2RecordHeaderStrc (0x14)    same layout, other role: D2TileListHeaderStrc, D2CompArgStrc, D2MercStatLineStrc, D2StaticFieldCallbackArgStrc
+  Source/D2Client/GAME/SCmd.cpp  D2GSPacketSrv17 (0xC)    same layout, other role: D2MonStats2CompStrc
+  Source/D2Client/GAME/SCmd.cpp  D2GSPacketSrv27Strc (0x28)    same layout, other role: D2ItemModeArgStrc, D2PutridDefilerAiCallbackArgStrc, D2VileMotherAiCallbackArgStrc, D2BaalToStairsAiCallbackArgStrc
+  Source/D2Client/SKILLS/Skills.cpp  D2AreaScanStrc (0xC)    same layout, other role: AsyncDataEventSlot, D2SNameNodeStrc, D2MiniDumpRequestInfoStrc, D2InteractInfoStrc
+  Source/D2Client/SKILLS/SkillsBar.cpp  D2LobBracketStrc (0xC)    same layout, other role: D2ElemDamageStatsStrc, D2ElemDamageStrc, D2EscMenuUIStateStrc, D2MonAnimRecStrc
+  Source/D2Client/UI/Party.cpp  D2SevenIntStrc (0x1C)    same layout, other role: D2ClientSkillArgsStrc, D2OverlaySourceStrc, D2SkillStateStrc, D2EquipmentRefreshStateStrc
+  Source/D2Client/UI/SkillDesc.cpp  D2SkillTextPositionStrc (0xC)    same layout, other role: D2ElemDamageStatsStrc, D2ElemDamageStrc, D2EscMenuUIStateStrc, D2MonAnimRecStrc
+  Source/D2Client/UI/automap.cpp  D2CharSaveIdStrc (0x10)    same layout, other role: D2IdeaUserKeyStrc
+  Source/D2Client/UI/automap.cpp  D2AutomapLayerStrc (0x1C)    same layout, other role: D2TexPoolStrc, D2FloorPoolStrc, D2SubtilePoolStrc
+  Source/D2Client/UI/automap.cpp  D2AutomapFileHeaderStrc (0x18)    same layout, other role: D2Block1, D2CombinedStatStrc, D2HoverBoxStrc, D2NpcSoundStrc
+  Source/D2Client/UI/automap.cpp  D2AutomapDrawStrc (0x1C)    same layout, other role: D2WinMsgStrc, tagMSG
+  Source/D2Client/UI/chat.cpp  CANDIDATELIST (0xC)    same layout, other role: D2ElemDamageStatsStrc, D2ElemDamageStrc, D2EscMenuUIStateStrc, D2MonAnimRecStrc
+  Source/D2Client/UI/chat.cpp  D2CandidateListStrc (0x1C)    same layout, other role: D2ClientSkillArgsStrc, D2OverlaySourceStrc, D2SkillStateStrc, D2EquipmentRefreshStateStrc
+  Source/D2Client/UI/panel.cpp  D2OrbSmoothStrc (0x10)    same layout, other role: D2CacheHashEntryStrc, D2GridRectStrc, D2LaunchAddressStrc, D2NpcQuestHandlerStrc
+  Source/D2Client/UI/panel.cpp  D2QtyWarnStrc (0x14)    same layout, other role: D2TileListHeaderStrc, D2CompArgStrc, D2MercStatLineStrc, D2StaticFieldCallbackArgStrc
+  Source/D2Client/UI/text.cpp  OutputRecord (0x120)    same layout, other role: D2BnLogonPacketStrc
+  Source/D2Client/UI/ui.cpp  D2PanelHotkeysStrc (0x24)    same layout, other role: D2Unk0056DCC0Strc
+  Source/D2Client/UI/ui.cpp  D2ImmunityTextStrc (0xA)    same layout, other role: D2HotkeyStrc
+  Source/D2Client/UNIT/CUnit.cpp  D2MonsterInfo16Strc (0x10)    same layout, other role: D2CacheHashEntryStrc, D2GridRectStrc, D2LaunchAddressStrc, D2NpcQuestHandlerStrc
+  Source/D2Client/UNIT/Missile.cpp  D2CltRateStrc (0xC)    same layout, other role: D2ElemDamageStatsStrc, D2ElemDamageStrc, D2EscMenuUIStateStrc, D2MonAnimRecStrc
+  Source/D2Client/UNIT/Missile.cpp  D2ScatterRateStrc (0xC)    same layout, other role: D2ElemDamageStatsStrc, D2ElemDamageStrc, D2EscMenuUIStateStrc, D2MonAnimRecStrc
+  Source/D2Client/UNIT/Missile.cpp  D2CltHitPatternStrc (0x14)    same layout, other role: D2TileListHeaderStrc, D2CompArgStrc, D2MercStatLineStrc, D2StaticFieldCallbackArgStrc
+  Source/D2Client/UNIT/Missile.cpp  D2MissileScanStateStrc (0xC)    same layout, other role: D2ChatStormBaseArrayAStrc, D2ChatStormBaseArrayBStrc, D2ItemTradeStrc, D2MsgHandlerEntryStrc
+  Source/D2Client/UNIT/Missile.cpp  D2CltSpreadStrc (0xC)    same layout, other role: D2BnStartVersioningStrc, D2EnvironmentCycleStrc
+  Source/D2Client/UNIT/Object.cpp  D2ShrineHandlerStrc (0xC)    same layout, other role: D2ElemDamageStatsStrc, D2ElemDamageStrc, D2EscMenuUIStateStrc, D2MonAnimRecStrc
+  Source/D2Client/UNIT/Player.cpp  D2PlayerModeInfoStrc (0xC)    same layout, other role: D2ElemDamageStatsStrc, D2ElemDamageStrc, D2EscMenuUIStateStrc, D2MonAnimRecStrc
+  Source/D2Client/Unknown_00472210.cpp  D2WeatherLayerStateStrc (0x10)    same layout, other role: D2D3DTextureVtbl, D2MissileUnitFindArgStrc
+  Source/D2Client/Unknown_00472210.cpp  D2WeatherLineStrc (0x10)    same layout, other role: D2CacheHashEntryStrc, D2GridRectStrc, D2LaunchAddressStrc, D2NpcQuestHandlerStrc
+  Source/D2Client/Unknown_004A6460.cpp  D2CharFieldStrc (0x10)    same layout, other role: D2CacheHashEntryStrc, D2GridRectStrc, D2LaunchAddressStrc, D2NpcQuestHandlerStrc
+  Source/D2Client/WARDEN/WardenClient.cpp  D2Warden47F930Strc (0xC)    same layout, other role: D2ElemDamageStatsStrc, D2ElemDamageStrc, D2EscMenuUIStateStrc, D2MonAnimRecStrc
+  Source/D2Common/COMPOSIT/Composit.cpp  D2ModeTypeTxt (0x24)    same layout, other role: D2MonModeTxt
+  Source/D2Common/Chat/Ignorelist.cpp  D2CommonRecord610610Strc (0x1C)    same layout, other role: D2ClientSkillArgsStrc, D2OverlaySourceStrc, D2SkillStateStrc, D2EquipmentRefreshStateStrc
+  Source/D2Common/DATATBLS/Arena.cpp  D2ArenaTxt (0x1C)    same layout, other role: D2ClientSkillArgsStrc, D2OverlaySourceStrc, D2SkillStateStrc, D2EquipmentRefreshStateStrc
+  Source/D2Common/DATATBLS/InvTbls.cpp  D2Record16Strc (0x10)    same layout, other role: D2CacheHashEntryStrc, D2GridRectStrc, D2LaunchAddressStrc, D2NpcQuestHandlerStrc
+  Source/D2Common/DATATBLS/ItemTbls.cpp  D2GambleTxt (0xC)    same layout, other role: D2ElemDamageStatsStrc, D2ElemDamageStrc, D2EscMenuUIStateStrc, D2MonAnimRecStrc
+  Source/D2Common/DRLG/OutDesr.cpp  D2DrlgOutDesertInitStrc (0x10)    same layout, other role: D2CacheHashEntryStrc, D2GridRectStrc, D2LaunchAddressStrc, D2NpcQuestHandlerStrc
+  Source/D2Common/DRLG/OutPlace.cpp  D2UnkOutdoorStrc3 (0x18)    same layout, other role: D2Block1, D2CombinedStatStrc, D2HoverBoxStrc, D2NpcSoundStrc
+  Source/D2Common/DRLG/OutSiege.cpp  D2Act5TypeRangeStrc (0x14)    same layout, other role: D2TileListHeaderStrc, D2CompArgStrc, D2MercStatLineStrc, D2StaticFieldCallbackArgStrc
+  Source/D2Common/DRLG/OutSiege.cpp  D2Act5LevelPresetStrc (0x1C)    same layout, other role: D2ClientSkillArgsStrc, D2OverlaySourceStrc, D2SkillStateStrc, D2EquipmentRefreshStateStrc
+  Source/D2Common/DRLG/OutSiege.cpp  D2DrlgOutSiegeInitStrc (0x14)    same layout, other role: D2TileListHeaderStrc, D2CompArgStrc, D2MercStatLineStrc, D2StaticFieldCallbackArgStrc
+  Source/D2Common/DRLG/Preset.cpp  CCritSect (0x18)    same layout, other role: D2CriticalSectionStrc
+  Source/D2Common/DRLG/Preset.cpp  D2Unk00667420CStrc (0x24)    same layout, other role: D2MonModeTxt
+  Source/D2Common/ITEMS/ItemMods.cpp  sub_M415_EmitArgs (0x14)    same layout, other role: D2TileListHeaderStrc, D2CompArgStrc, D2MercStatLineStrc, D2StaticFieldCallbackArgStrc
+  Source/D2Common/ITEMS/Items.cpp  D2TimeModStrc (0xC)    same layout, other role: D2ElemDamageStatsStrc, D2ElemDamageStrc, D2EscMenuUIStateStrc, D2MonAnimRecStrc
+  Source/D2Common/PATH/IDAStar.cpp  D2PathRoomsAABBStrc (0x20)    same layout, other role: D2GfxLightStrc, D2TimedHintStrc, D2DDPixelFormatStrc, D2DrlgCoordsStrc
+  Source/D2Common/PATH/Path.cpp  DirectionRecord (0xC)    same layout, other role: D2ElemDamageStatsStrc, D2ElemDamageStrc, D2EscMenuUIStateStrc, D2MonAnimRecStrc
+  Source/D2Common/PATH/PathUtil.cpp  D2UnkPathStrc (0xC)    same layout, other role: D2ElemDamageStatsStrc, D2ElemDamageStrc, D2EscMenuUIStateStrc, D2MonAnimRecStrc
+  Source/D2Common/SKILLS/Skills.cpp  D2SkillCalcStrc (0xC)    same layout, other role: D2AnimSeqRecordStrc, D2PetListStrc, D2CollisionTestStrc
+  Source/D2Common/SKILLS/Skills.cpp  D2SkillFormulaCtxStrc (0xC)    same layout, other role: D2AnimSeqRecordStrc, D2PetListStrc, D2CollisionTestStrc
+  Source/D2Common/UNITS/Units.cpp  D2AnimUnkStrc (0x14)    same layout, other role: D2TileListHeaderStrc, D2CompArgStrc, D2MercStatLineStrc, D2StaticFieldCallbackArgStrc
+  Source/D2Common/UNITS/Units.cpp  D2ValueRecordStrc (0x14)    same layout, other role: D2TileListHeaderStrc, D2CompArgStrc, D2MercStatLineStrc, D2StaticFieldCallbackArgStrc
+  Source/D2Common/UNITS/Units.cpp  D2AnimModeModulatorStrc (0x14)    same layout, other role: D2TileListHeaderStrc, D2CompArgStrc, D2MercStatLineStrc, D2StaticFieldCallbackArgStrc
+  Source/D2Common/UNITS/Units.cpp  D2AnimModeStatBasePercentageStrc (0xC)    same layout, other role: D2ElemDamageStatsStrc, D2ElemDamageStrc, D2EscMenuUIStateStrc, D2MonAnimRecStrc
+  Source/D2Common/Unknown_006634F0.cpp  D2Roll16Strc (0x10)    same layout, other role: D2CacheHashEntryStrc, D2GridRectStrc, D2LaunchAddressStrc, D2NpcQuestHandlerStrc
+  Source/D2Common/Unknown_006634F0.cpp  D2Roll24Strc (0x18)    same layout, other role: D2Block1, D2CombinedStatStrc, D2HoverBoxStrc, D2NpcSoundStrc
+  Source/D2Common/Unknown_006634F0.cpp  D2Roll20Strc (0x14)    same layout, other role: D2TileListHeaderStrc, D2CompArgStrc, D2MercStatLineStrc, D2StaticFieldCallbackArgStrc
+  Source/D2Common/Unknown_006634F0.cpp  D2Roll28Strc (0x1C)    same layout, other role: D2ClientSkillArgsStrc, D2OverlaySourceStrc, D2SkillStateStrc, D2EquipmentRefreshStateStrc
+  Source/D2Common/Waypoint/Waypoint.cpp  D2WaypointDataStrc (0x10)    same layout, other role: D2SystemTimeStrc
+  Source/D2Direct3D/Src/d3dCore.cpp  D2Cache006BA830Strc (0x1C)    same layout, other role: D2ClientSkillArgsStrc, D2OverlaySourceStrc, D2SkillStateStrc, D2EquipmentRefreshStateStrc
+  Source/D2Direct3D/Src/d3dCore.cpp  D2DisplayMode006B42F0Strc (0x14)    same layout, other role: D2TileListHeaderStrc, D2CompArgStrc, D2MercStatLineStrc, D2StaticFieldCallbackArgStrc
+  Source/D2Direct3D/Src/d3dCore.cpp  IDirect3DDevice3Vtbl (0x18)    same layout, other role: D2SkillListStrc
+  Source/D2Direct3D/Src/d3dCore.cpp  D2DisplayModeStrc (0x14)    same layout, other role: D2TileListHeaderStrc, D2CompArgStrc, D2MercStatLineStrc, D2StaticFieldCallbackArgStrc
+  Source/D2Direct3D/Src/d3dFloorCache.cpp  D2CacheNodeStrc (0x18)    same layout, other role: D2ChatStormNodeStrc, D2CommonMappingEntryNodeBaseStrc, D2CommonStringEntryNodeStrc, D2FloorPoolEntryStrc
+  Source/D2Direct3D/Src/d3dFloorCache.cpp  D2CacheListStrc (0x1C)    same layout, other role: D2TexPoolStrc, D2FloorPoolStrc, D2SubtilePoolStrc
+  Source/D2Direct3D/Src/d3dSprite.cpp  D2VertexBufferDescStrc (0x10)    same layout, other role: D2CacheHashEntryStrc, D2GridRectStrc, D2LaunchAddressStrc, D2NpcQuestHandlerStrc
+  Source/D2Direct3D/Src/d3dSprite.cpp  D2ResourceEntryStrc (0x20)    same layout, other role: D2GfxLightStrc, D2TimedHintStrc, D2DDPixelFormatStrc, D2DrlgCoordsStrc
+  Source/D2Direct3D/Src/d3dSprite.cpp  D2ResourceGroupStrc (0x1C)    same layout, other role: D2WinMsgStrc, tagMSG
+  Source/D2Direct3D/Src/d3dSprite.cpp  D2ResourceSetStrc (0x28)    same layout, other role: D2ItemModeArgStrc, D2PutridDefilerAiCallbackArgStrc, D2VileMotherAiCallbackArgStrc, D2BaalToStairsAiCallbackArgStrc
+  Source/D2Direct3D/Unknown_006B7FD0.cpp  BufferDescription (0x10)    same layout, other role: D2CacheHashEntryStrc, D2GridRectStrc, D2LaunchAddressStrc, D2NpcQuestHandlerStrc
+  Source/D2Direct3D/Unknown_006B7FD0.cpp  D2RendererSettingsStrc (0xC)    same layout, other role: D2ElemDamageStatsStrc, D2ElemDamageStrc, D2EscMenuUIStateStrc, D2MonAnimRecStrc
+  Source/D2Game/Ai/AiTatics.cpp  UnkAiStrc1 (0x28)    same layout, other role: D2FallenShamanAiCallbackArgStrc, D2PantherAiCallbackArgStrc, D2SandRaiderAiCallbackArgStrc, D2ZakarumPriestAiCallbackArgStrc
+  Source/D2Game/Ai/AiUtil.cpp  D2NearestRecord005DC870Strc (0x10)    same layout, other role: D2DrlgLinkStrc
+  Source/D2Game/Ai/AiUtil.cpp  D2UnkAiCallbackArgStrc2 (0x10)    same layout, other role: D2UnitProxyStrc, D2NpcItemProxyStrc
+  Source/D2Game/Ai/AiUtil.cpp  D2AiCallback7ArgStrc (0xC)    same layout, other role: AsyncDataEventSlot, D2SNameNodeStrc, D2MiniDumpRequestInfoStrc, D2InteractInfoStrc
+  Source/D2Game/Ai/AiUtil.cpp  D2UbersAiCallbackArgStrc (0x20)    same layout, other role: D2GfxLightStrc, D2TimedHintStrc, D2DDPixelFormatStrc, D2DrlgCoordsStrc
+  Source/D2Game/DEBUG/Debug.cpp  D2Game5347F0Strc (0x10)    same layout, other role: D2FuncRecordStrc
+  Source/D2Game/GAME/Arena.cpp  D2ArenaTxt (0x1C)    same layout, other role: D2ClientSkillArgsStrc, D2OverlaySourceStrc, D2SkillStateStrc, D2EquipmentRefreshStateStrc
+  Source/D2Game/GAME/Clients.cpp  D2ClientUnitUpdateSortStrc (0xC)    same layout, other role: D2AnimSeqRecordStrc, D2PetListStrc, D2CollisionTestStrc
+  Source/D2Game/GAME/Clients.cpp  D2GameHashListStrc (0xC)    same layout, other role: D2ChatStormListAStrc, D2ChatStormListBStrc, D2ChatStormListCStrc, D2ChatStormListFStrc
+  Source/D2Game/GAME/Game.cpp  D2GameHashListStrc (0xC)    same layout, other role: D2ChatStormListAStrc, D2ChatStormListBStrc, D2ChatStormListCStrc, D2ChatStormListFStrc
+  Source/D2Game/GAME/Game.cpp  D2GameListStrc (0xC)    same layout, other role: D2ChatStormListAStrc, D2ChatStormListBStrc, D2ChatStormListCStrc, D2ChatStormListFStrc
+  Source/D2Game/GAME/Game.cpp  ShortResponse (0x10)    same layout, other role: D2IdeaUserKeyStrc
+  Source/D2Game/GAME/Game.cpp  Array8 (0x20)    same layout, other role: D2GfxLightStrc, D2TimedHintStrc, D2DDPixelFormatStrc, D2DrlgCoordsStrc
+  Source/D2Game/GAME/Game.cpp  D2GameStatisticsStrc (0x10)    same layout, other role: D2CacheHashEntryStrc, D2GridRectStrc, D2LaunchAddressStrc, D2NpcQuestHandlerStrc
+  Source/D2Game/GAME/Task.cpp  CStaticCritSect (0x18)    same layout, other role: D2CriticalSectionStrc
+  Source/D2Game/GAME/Task.cpp  D2GameTaskStrc (0x14)    same layout, other role: D2FindTileEntryStrc, D2StormEventTypeStrc
+  Source/D2Game/GAME/Task.cpp  D2TaskGameStrc (0x14)    same layout, other role: D2FindTileEntryStrc, D2StormEventTypeStrc
+  Source/D2Game/ITEMS/ItemMode.cpp  SwapEntry (0x10)    same layout, other role: D2ThreadNameInfoStrc
+  Source/D2Game/ITEMS/Items.cpp  D2QualityModsStrc (0xC)    same layout, other role: D2MonTypeTxt
+  Source/D2Game/ITEMS/Items.cpp  D2TCModsStrc (0xC)    same layout, other role: D2MonTypeTxt
+  Source/D2Game/MONSTER/Monster.cpp  D2ComponentVariantStrc (0x10)    same layout, other role: D2IdeaUserKeyStrc
+  Source/D2Game/MONSTER/MonsterMsg.cpp  D2MonsterModeInfo (0x18)    same layout, other role: D2Block1, D2CombinedStatStrc, D2HoverBoxStrc, D2NpcSoundStrc
+  Source/D2Game/MONSTER/MonsterUnique.cpp  D2AuraEnchantStrc (0x14)    same layout, other role: D2TileListHeaderStrc, D2CompArgStrc, D2MercStatLineStrc, D2StaticFieldCallbackArgStrc
+  Source/D2Game/OBJECTS/Objects.cpp  D2ObjectTableStrc (0xC)    same layout, other role: D2ElemDamageStatsStrc, D2ElemDamageStrc, D2EscMenuUIStateStrc, D2MonAnimRecStrc
+  Source/D2Game/OBJECTS/objrgn.cpp  D2GameHashListStrc (0xC)    same layout, other role: D2ChatStormListAStrc, D2ChatStormListBStrc, D2ChatStormListCStrc, D2ChatStormListFStrc
+  Source/D2Game/PLAYER/PlayerPets.cpp  D2PetUpdateStrc (0x10)    same layout, other role: D2FileIndexTextStrc
+  Source/D2Game/PLAYER/PlrModes.cpp  D2UnkPlrModeStrc2 (0x10)    same layout, other role: D2CacheHashEntryStrc, D2GridRectStrc, D2LaunchAddressStrc, D2NpcQuestHandlerStrc
+  Source/D2Game/PLAYER/PlrMsg.cpp  D2GSPacketSrv26Args (0xC)    same layout, other role: D2PetMoveStrc
+  Source/D2Game/PLAYER/PlrMsg.cpp  D2BuyItemPacketStrc (0x11)    same layout, other role: D2GSPacketClt18, D2GSPacketClt59, D2McpPacket10Strc, D2GSPacketClt1F
+  Source/D2Game/PLAYER/PlrSave.cpp  D2ItemKeyStrc (0x14)    same layout, other role: D2TileListHeaderStrc, D2CompArgStrc, D2MercStatLineStrc, D2StaticFieldCallbackArgStrc
+  Source/D2Game/PLAYER/PlrSave.cpp  D2WaypointSaveRecordStrc (0x18)    same layout, other role: D2WeatherSplashStrc
+  Source/D2Game/PLAYER/PlrSave2.cpp  D2WaypointDataStrc (0x10)    same layout, other role: D2HirelingInfoStrc, D2ClientItemSlotStrc, D2MercDataStrc
+  Source/D2Game/PLAYER/PlrSave2.cpp  D2WaypointSaveFlagStrc (0x18)    same layout, other role: D2WeatherSplashStrc
+  Source/D2Game/PLAYER/PlrTrade.cpp  D2CubeItemStrc (0xC)    same layout, other role: D2AnimSeqRecordStrc, D2PetListStrc, D2CollisionTestStrc
+  Source/D2Game/PLAYER/PlrTrade.cpp  D2LocalDateStrc (0x10)    same layout, other role: D2CacheHashEntryStrc, D2GridRectStrc, D2LaunchAddressStrc, D2NpcQuestHandlerStrc
+  Source/D2Game/SKILLS/SkilPal.cpp  D2RedemptionAuraParamStrc (0xC)    same layout, other role: D2ElemDamageStatsStrc, D2ElemDamageStrc, D2EscMenuUIStateStrc, D2MonAnimRecStrc
+  Source/D2Game/SKILLS/SkillAma.cpp  D2SrvDo06Strc (0x18)    same layout, other role: D2Block1, D2CombinedStatStrc, D2HoverBoxStrc, D2NpcSoundStrc
+  Source/D2Game/SKILLS/SkillAss.cpp  D2SrvDo51Strc (0x10)    same layout, other role: D2DrlgLinkStrc
+  Source/D2Game/SKILLS/SkillNec.cpp  D2UnkNecSkillStrc2 (0x10)    same layout, other role: D2DrlgLinkStrc
+  Source/D2Game/SKILLS/SkillNec.cpp  D2WinImageClickRectStrc (0x14)    same layout, other role: D2TileListHeaderStrc, D2CompArgStrc, D2MercStatLineStrc, D2StaticFieldCallbackArgStrc
+  Source/D2Game/SKILLS/Skills.cpp  D2_6FD106F0_Strc (0x10)    same layout, other role: D2DrlgLinkStrc
+  Source/D2Game/UNIT/SUnitDmg.cpp  D2ResistTableEntryStrc (0x18)    same layout, other role: D2Block1, D2CombinedStatStrc, D2HoverBoxStrc, D2NpcSoundStrc
+  Source/D2Game/Unknown_0054DAC0.cpp  D2RoomWarpCoordsStrc (0x4C)    same layout, other role: D2BallisticStrc, D2NpcTxt
+  Source/D2Game/Unknown_0054DAC0.cpp  D2FormationOffsetStrc (0xC)    same layout, other role: D2ElemDamageStatsStrc, D2ElemDamageStrc, D2EscMenuUIStateStrc, D2MonAnimRecStrc
+  Source/D2Gfx/SRC/Window.cpp  _AppBarData (0x24)    same layout, other role: D2SummonArgStrc
+  Source/D2Gfx/SRC/Window.cpp  D2GfxLightExStrc (0xC)    same layout, other role: D2MonStats2CompStrc
+  Source/D2Glide/Src/glCore.cpp  D2GlideHwQueryStrc (0x14)    same layout, other role: D2TileListHeaderStrc, D2CompArgStrc, D2MercStatLineStrc, D2StaticFieldCallbackArgStrc
+  Source/D2Hell/SRC/Fault.cpp  TRUSTFILEINFO (0x10)    same layout, other role: D2MonModeDataTbl, D2ObjModeDataTbl, D2PlrModeDataTbl, D2RareAffixDataTbl
+  Source/D2Hell/SRC/Fault.cpp  CRYPT_ALGORITHM_IDENTIFIER (0xC)    same layout, other role: AsyncDataEventSlot, D2SNameNodeStrc, D2MiniDumpRequestInfoStrc, D2InteractInfoStrc
+  Source/D2Hell/SRC/Fault.cpp  CRYPT_BIT_BLOB (0xC)    same layout, other role: D2MiniDumpExceptionInfoStrc
+  Source/D2Hell/SRC/Fault.cpp  CERT_PUBLIC_KEY_INFO (0x18)    same layout, other role: D2DrlgRoomTilesStrc
+  Source/D2Hell/SRC/Fault.cpp  D2PositiveCountStrc (0xC)    same layout, other role: D2ElemDamageStatsStrc, D2ElemDamageStrc, D2EscMenuUIStateStrc, D2MonAnimRecStrc
+  Source/D2Hell/SRC/Fault.cpp  D2List0051755CStrc (0xC)    same layout, other role: D2ChatStormListAStrc, D2ChatStormListBStrc, D2ChatStormListCStrc, D2ChatStormListFStrc
+  Source/D2Hell/SRC/Fault.cpp  D2ListStrc (0xC)    same layout, other role: D2ChatStormListAStrc, D2ChatStormListBStrc, D2ChatStormListCStrc, D2ChatStormListFStrc
+  Source/D2Hell/SRC/Fault.cpp  TMESSAGESOURCE (0xC)    same layout, other role: D2ElemDamageStatsStrc, D2ElemDamageStrc, D2EscMenuUIStateStrc, D2MonAnimRecStrc
+  Source/D2Hell/SRC/Fault.cpp  D2MessageList (0xC)    same layout, other role: D2ChatStormListAStrc, D2ChatStormListBStrc, D2ChatStormListCStrc, D2ChatStormListFStrc
+  Source/D2Hell/Unknown_00517623.cpp  D2ListStrc (0xC)    same layout, other role: D2MiniDumpExceptionInfoStrc
+  Source/D2Hell/Unknown_005176D3.cpp  D2ListStrc (0xC)    same layout, other role: D2MiniDumpExceptionInfoStrc
+  Source/D2Launch/Src/CharSel.cpp  D2ChatMessageStrc (0x10)    same layout, other role: D2ObjectRoomCoordStrc, _IDHASHTABLE
+  Source/D2Launch/Src/MainMenus.cpp  D2MenuCallbackArgStrc (0x10)    same layout, other role: D2DrlgLinkStrc
+  Source/D2Multi/Src/ChatDlg.cpp  D2ChatMessageStrc (0x10)    same layout, other role: D2ObjectRoomCoordStrc, _IDHASHTABLE
+  Source/D2Multi/Src/ComCallback.cpp  D2NamedValueStrc (0x48)    same layout, other role: D2ChannelEntryStrc
+  Source/D2Net/Unknown_0052BDA0.cpp  D2NetLockStrc (0x18)    same layout, other role: D2CriticalSectionStrc
+  Source/D2Sound/Src/D2SoundFast.cpp  D2SoundWaveStrc (0x60)    same layout, other role: D2WaveStrc
+  Source/D2Sound/Unknown_00513BC0.cpp  D2DSBufferCaps (0x14)    same layout, other role: D2TileListHeaderStrc, D2CompArgStrc, D2MercStatLineStrc, D2StaticFieldCallbackArgStrc
+  Source/D2Win/D2WinAnimImage.cpp  D2AnimatedImageDescriptor (0x10)    same layout, other role: D2CmpBitCursorStrc, D2MissileCalcStrc, D2ProcessInformationStrc
+  Source/D2Win/Src/D2Comp.cpp  D2PaletteRecordStrc (0x100)    same layout, other role: D2ChatTextStrc, D2Palette256Strc
+  Source/Fog/Src/Calc.cpp  D2CalcStackStrc (0x104)    same layout, other role: D2FdSetStrc
+  Source/Fog/Src/Excel/Excel.cpp  D2BinFileStrc (0x10)    same layout, other role: D2CmpBitCursorStrc, D2MissileCalcStrc, D2ProcessInformationStrc
+  Source/Fog/Src/Exceptions.cpp  D2CrashDumpRecordStrc (0x30)    same layout, other role: D2LightOffsetsStrc, D2UnitSndObjectStrc
+  Source/Fog/Src/LogManager.cpp  D2LogMemoryInfoStrc (0x14)    same layout, other role: D2ShadowMasterSkillStrc, D2BitBufferStrc
+  Source/Fog/Src/QServer/QServer98.cpp  D2SocketAddressStrc (0x10)    same layout, other role: D2CacheHashEntryStrc, D2GridRectStrc, D2LaunchAddressStrc, D2NpcQuestHandlerStrc
+  Source/SRP/SRP.cpp  D2BigServerHandlesStrc (0x10)    same layout, other role: D2D3DTextureVtbl, D2MissileUnitFindArgStrc
+  Source/SRP/SRP.cpp  D2SrpSeedRecordStrc (0xC)    same layout, other role: D2ElemDamageStatsStrc, D2ElemDamageStrc, D2EscMenuUIStateStrc, D2MonAnimRecStrc
+  Source/Storm/Unknown_0041E9C0.cpp  Entry (0x14)    same layout, other role: D2SrpDigestStrc
+  Source/Storm/zlib/trees.c  static_tree_desc_s (0x14)    same layout, other role: D2DccCellStrc, D2DrlgGridStrc
+
+[clash]
+  Source/D2BNClient/BNNews.cpp  D2Storm408ElemStrc (0x408)    same name as a shared struct, other layout
+  Source/D2CMP/SRC/Tilecmp.cpp  D2TileRecordStrc (0x10)    same name as a shared struct, other layout
+  Source/D2Client/GAME/Game.cpp  D2SaveHeaderStrc (0x8)    same name as a shared struct, other layout
+  Source/D2Client/UI/automap.cpp  D2CharSaveHeaderStrc (0x150)    same name as a shared struct, other layout
+  Source/D2Client/UI/inv.cpp  D2RareAffixTxt (0x46)    same name as a shared struct, other layout
+  Source/D2Client/UI/text_0049C9C0.cpp  D2GfxDataStrc (0x48)    same name as a shared struct, other layout
+  Source/D2Client/Unknown_00451E70.cpp  D2MonLvlTxt (0x78)    same name as a shared struct, other layout
+  Source/D2Common/DATATBLS/ItemTbls.cpp  D2RareAffixTxt (0x48)    same name as a shared struct, other layout
+  Source/D2Common/DATATBLS/ItemTbls.cpp  D2QualityItemsTxt (0x70)    same name as a shared struct, other layout
+  Source/D2Common/DATATBLS/ItemTbls.cpp  D2ItemRatioTxt (0x44)    same name as a shared struct, other layout
+  Source/D2Common/DATATBLS/LvlTbls.cpp  D2AutomapRecordStrc (0x20)    same name as a shared struct, other layout
+  Source/D2Common/DRLG/DrlgWarp.cpp  D2DrlgTileDataStrc (0x24)    same name as a shared struct, other layout
+  Source/D2Common/DRLG/DrlgWarp.cpp  D2DrlgStrc (0x94)    same name as a shared struct, other layout
+  Source/D2Common/DRLG/DrlgWarp.cpp  D2LvlWarpTxt (0x4)    same name as a shared struct, other layout
+  Source/D2Common/ITEMS/ItemMods.cpp  D2RareAffixTxt (0x26)    same name as a shared struct, other layout
+  Source/D2Common/ITEMS/Items.cpp  D2MonLvlTxt (0x78)    same name as a shared struct, other layout
+  Source/D2Direct3D/Src/d3dCore.cpp  D2ComObjectStrc (0x4)    same name as a shared struct, other layout
+  Source/D2Game/Unknown_0059F440.cpp  D2MonsterDataStrc (0x34)    same name as a shared struct, other layout
+  Source/D2Game/Unknown_0059F440.cpp  D2Act2Quest4Strc (0x3C)    same name as a shared struct, other layout
+  Source/D2Game/Unknown_005FD470.cpp  D2SkillsTxt (0x23C)    same name as a shared struct, other layout
+  Source/D2Hell/SRC/Fault.cpp  TSLink (0x8)    same name as a shared struct, other layout
+  Source/D2Hell/Unknown_00517623.cpp  D2LinkStrc (0x8)    same name as a shared struct, other layout
+  Source/D2Hell/Unknown_005176D3.cpp  D2LinkStrc (0x8)    same name as a shared struct, other layout
+  Source/D2Sound/Src/D2SoundSmp.cpp  D2StoredUnitRecordStrc (0x67)    same name as a shared struct, other layout
+  Source/D2Sound/Src/D2SoundSmp.cpp  D2ClientStrc (0x3D8)    same name as a shared struct, other layout
+  Source/Fog/Unknown_00402820.cpp  D2CrashGuidStrc (0x10)    same name as a shared struct, other layout
+  Source/Fog/Unknown_00402820.cpp  D2CrashModuleStrc (0x228)    same name as a shared struct, other layout
+  Source/Fog/Unknown_00402820.cpp  D2CrashModuleListStrc (0x22804)    same name as a shared struct, other layout
+  Source/Fog/Unknown_00402820.cpp  D2CvRsdsStrc (0x1C)    same name as a shared struct, other layout
+  Source/Storm/SOURCE/SBig_00423100.cpp  BigBuffer (0x14)    same name as a shared struct, other layout
+  Source/Storm/SOURCE/SBig_004242C0.cpp  BigBuffer (0x14)    same name as a shared struct, other layout
+  Source/Storm/SOURCE/SBig_004242C0.cpp  BigStack (0x144)    same name as a shared struct, other layout
+  Source/Storm/SOURCE/SBig_00424B00.cpp  BigBuffer (0x14)    same name as a shared struct, other layout
+  Source/Storm/SOURCE/SBig_00424B00.cpp  BigStack (0x144)    same name as a shared struct, other layout
+  Source/Storm/Unknown_00421EA0.cpp  BigBuffer (0x14)    same name as a shared struct, other layout
+  Source/Storm/Unknown_00421EA0.cpp  BigStack (0x144)    same name as a shared struct, other layout
