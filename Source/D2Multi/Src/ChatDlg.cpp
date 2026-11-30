@@ -2426,7 +2426,7 @@ void __cdecl CHATDLG_ClearLadderList()
     sub_004FB6A0_ClearText(gbSelectActive);
     char szText[2];
     Unicode wszText[2] = { Unicode(0), Unicode(0) };
-    sprintf(szText, gszDash);
+    sprintf(szText, "-");
     Unicode::win2Unicode(wszText, szText, 2);
     TEXTBOX_AddLines(gbSelectActive, wszText, gnColor, 4, 0);
     TEXTBOX_SetCurrentLine(static_cast<D2WinTextBoxStrc*>(gbSelectActive), 0);
@@ -4050,7 +4050,7 @@ int __cdecl CHATDLG_ConnectRealm()
         return 1;
     gfRealmConnectCancelled = 0;
     CHATDLG_ShowTimedMessage(D2LANG_GetStringFromTblIndex(0x147B), CHATDLG_OnRealmConnectCancel);
-    D2LaunchPayloadStrc* pPayload = gpLaunchFuncs->pfnLogonRealm(gpCharInfo->szRealm0x22D, gszPassword);
+    D2LaunchPayloadStrc* pPayload = gpLaunchFuncs->pfnLogonRealm(gpCharInfo->szRealm0x22D, "password");
     if (!pPayload)
         return 0;
     if (pPayload->nSize <= 8)
@@ -4364,7 +4364,7 @@ void __fastcall CHATDLG_RunCommand(char* szText)
     }
 
 // build: symbol ?gszCmdSquelch@* 0x006D5698
-    if (!CHATDLG_CompareCommand(szText, "/ignore ") || !CHATDLG_CompareCommand(szText, gszCmdSquelch))
+    if (!CHATDLG_CompareCommand(szText, "/ignore ") || !CHATDLG_CompareCommand(szText, "/squelch "))
     {
         Unicode wszFormat[0x208];
         Unicode wszMessage[0x208];
@@ -4385,7 +4385,7 @@ void __fastcall CHATDLG_RunCommand(char* szText)
     }
 
 // build: symbol ?gszCmdUnsquelch@* 0x006D5680
-    if (!CHATDLG_CompareCommand(szText, "/unignore ") || !CHATDLG_CompareCommand(szText, gszCmdUnsquelch))
+    if (!CHATDLG_CompareCommand(szText, "/unignore ") || !CHATDLG_CompareCommand(szText, "/unsquelch "))
     {
         Unicode wszFormat[0x208];
         Unicode wszMessage[0x208];
@@ -4773,7 +4773,7 @@ void __fastcall CHATDLG_ShowGameDetails(D2GameDetailsStrc* pDetails)
     if (strlen(pDetails->szDescription))
     {
         TEXTBOX_AddAnsiText(gpGameInfoText, pDetails->szDescription);
-        TEXTBOX_AddAnsiText(gpGameInfoText, gszEmptyString_006CC837);
+        TEXTBOX_AddAnsiText(gpGameInfoText, "");
     }
 
     unsigned int nSecondsPerHour = 3600;
@@ -4812,7 +4812,7 @@ void __fastcall CHATDLG_ShowGameDetails(D2GameDetailsStrc* pDetails)
         TEXTBOX_AddAnsiText(gpGameInfoText, szLine);
     }
 
-    TEXTBOX_AddAnsiText(gpGameInfoText, gszEmptyString_006CC837);
+    TEXTBOX_AddAnsiText(gpGameInfoText, "");
 
     for (int i = 0; i < pDetails->nPlayers; ++i)
     {

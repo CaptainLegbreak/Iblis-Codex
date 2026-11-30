@@ -576,7 +576,7 @@ int __fastcall CACHE_LoadCachedFile(const char* szName,D2FileTimeStrc* time,void
  unsigned int block=gpCacheHashTable[index].dwBlockIndex;
  if(block>=gpCacheHeader->nBlockTableSize) archiveError=1;
  else if(sub_00519920_ReadEntry(szName,time,data,size,block,&archiveError,&fileError)) goto unlock;
- if(archiveError){BNDOWNLOAD_LogPrintf(gszCorruptCache,archiveError);CACHE_ResetCache();}
+ if(archiveError){BNDOWNLOAD_LogPrintf("bncache.dat is corrupt (%d) - rebuilding archive",archiveError);CACHE_ResetCache();}
  else {BNDOWNLOAD_LogPrintf(gszCorruptFile,szName,fileError);CACHE_DeleteHashEntries(szName);}
  if(*data){SMemFree(*data,".\\CACHE.CPP",0x2DE,0);*data=0;}*size=0;
 unlock: gtCacheLock.Leave();return !fileError&&!archiveError;

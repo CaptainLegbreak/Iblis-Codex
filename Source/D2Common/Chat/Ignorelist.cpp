@@ -1675,7 +1675,7 @@ D2CommonStormListFStrc::D2CommonStormListFStrc(const D2CommonStormListFStrc& sou
 // 0x0060F0A0
 int D2CommonIgnoreListStrc::IGNORELIST_SaveToFile()
 {
-    _iobuf* pFile = fopen(szFileName, gszFileModeW);
+    _iobuf* pFile = fopen(szFileName, "w");
     if (!pFile)
         return 0;
     for (char* pNode = m_table.m_fulllist.m_terminator.NextChecked(); (int)pNode > 0; pNode = ((D2CommonStormSlotLinkStrc*)(pNode + m_table.m_fulllist.m_linkoffset))->Next())

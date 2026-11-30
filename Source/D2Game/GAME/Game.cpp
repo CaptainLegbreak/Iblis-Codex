@@ -2951,7 +2951,7 @@ D2GameStrc* D2GameListStrc::DeleteNode(D2GameStrc* pGame)
 {
     D2GameStrc* pNext = InlineNext(pGame);
     ((D2GameNodeStrc*)pGame)->~D2GameNodeStrc();
-    SMemFree(pGame, gszSGameDataTypeName, -2, 0);
+    SMemFree(pGame, ".?AUSGAMEDATA@@", -2, 0);
     return pNext;
 }
 
