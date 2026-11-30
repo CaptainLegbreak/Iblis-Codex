@@ -112,6 +112,9 @@ To find what a function depends on, and the range:
   of positions, and the search can point at a name that does not matter (in inv.cpp it pointed at
   `gszEmptyAssertText`, which is equal at every count).
 
+A name a header declares can be pinned too, when the unit can include that header first: the names ahead of it are
+then the unit's own pins and what that header declares before it. inv.cpp does this with D2Unicode.h.
+
 `python tools/namecount.py --unpinned` lists every symbol of the table below that a header can still move, and
 exits with status 1 if there is one. `--known` shows each pin and whether its count is still inside its range.
 Run it after any edit above a unit's includes.
@@ -154,7 +157,7 @@ that starts with "no" marks a function no pin can protect.
 |---|---|---|---|---|
 | `UNITSND_GetHitSounds` (0x004CA560) | D2Client/UNIT/UnitSnd.cpp | `gszEmptyAssertText` | `gszEmptyAssertText` 48 of 34-55 | never |
 | `CHARSEL_Redraw` (0x00439210) | D2Launch/Src/CharSel.cpp | `gszLevelFormat`, `gszEmptyAssertText`, `gszNameTagFormat` | `gszLevelFormat` 26 of 16-33; `gszEmptyAssertText` 43 of 34-58; `gszNameTagFormat` 56 of 51-58 | never |
-| `INV_DrawItemTooltip` (0x0048DD90) | D2Client/UI/inv.cpp | `gszEmptyAssertText`, and a name D2Unicode.h declares (the unit first sees that header through D2ClientUi.h, its first include) | `gszEmptyAssertText` 24 of 17-33; the D2Unicode.h name is not pinned | at 3 of 8 shifts probed ahead of the first include (20, 28, 36); at 0 of 7 after the last |
+| `INV_DrawItemTooltip` (0x0048DD90) | D2Client/UI/inv.cpp | `gszEmptyAssertText`, and a name D2Unicode.h declares | `gszEmptyAssertText` 24 of 17-33. D2Unicode.h is the unit's first include, with 18 of the unit's own names between `gszEmptyAssertText` and it (equal from 5 to 48), so only an edit inside D2Unicode.h moves that name | at 0 of 12 shifts probed behind the first include (1, 5, 13, 20, 21, 28, 29, 36, 37, 45, 53, 61); before D2Unicode.h came first, at 3 of 8 |
 | 0x004E89A0 | D2Client/UI/SkillDesc.cpp | `gaElemDamageStats` and `gaElemDamageColors` together (lane 2's finding) | `gaElemDamageStats` 2 of 1-5; `gaElemDamageColors` 3 of 2-6 | at 0 of 9 shifts probed (1, 5, 13 ... 61) |
 | `SFileReadFileEx2` (0x0041AAD0) | Storm/SOURCE/SFILE.CPP | something created when `Storm::SFile::ARCHIVEREC` (D2SFileTypes.h) is completed, most likely the `"delete"` literal of its in-class `operator delete`: names added inside the class, even after its last member, move it; names after the class do not | no: the literal cannot be pinned. Equal from 17 names fewer to 6 more ahead of it (measured against lane15/storm-source; lane15/storm-small adds 4, Storm.h being the only header ahead of D2SFileTypes.h) | at 17 of 64 shifts, at the class end |
 | 0x0048BC10 | D2Client/UI/inv_0048BC10.cpp | `gwszRecipeScrollText` and its own string literals | no: the literals cannot be pinned. `gwszRecipeScrollText` 16 of 0-33 is pinned all the same, because it cuts the flips | at 3 of 63 shifts (36 before the pin) |

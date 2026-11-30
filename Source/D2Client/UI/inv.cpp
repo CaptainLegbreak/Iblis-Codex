@@ -33,6 +33,21 @@ char* __fastcall ROSTER_GetUnitName(D2UnitStrc* pUnit); // 0x0047A210
 // gszEmptyAssertText; 24 are. Add or remove nothing above it.
 extern "C" const char gszEmptyAssertText; // 0x006CC837
 
+struct D2ItemsTxt;
+struct D2UnitGfxDataStrc;
+extern int gbPopupDismissed; // 0x007A5254
+static D2UnitStrc* gpHoverItem; // 0x007BCBF4
+extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
+int __stdcall SMsgBreakHandlerChain(SMSGHANDLER_PARAMS* pMsg); // 0x00420290
+void __cdecl GAME_ResetMouseButtons(); // 0x0044DA70
+int __cdecl GAME_IsExpansion(); // 0x0044DCC0
+int __fastcall GAME_GetUIVarState(unsigned int nUIVar); // 0x004538D0
+int __fastcall UI_GetUIVarUnchecked(int nUIVar); // 0x00453A90
+int __fastcall UI_SetUIVar(unsigned int nUIVar, unsigned int nState, int nArg); // 0x00455F20
+
+// D2Unicode.h comes first, behind the 18 names above: INV_DrawItemTooltip also depends on a name it declares,
+// and is equal with 5 to 48 names of this file between gszEmptyAssertText and the include.
+#include "D2Unicode.h"
 #include "D2ClientUi.h"
 #include "D2Txt.h"
 #include "D2Unicode.h"
@@ -95,31 +110,9 @@ extern "C" const char gszEmptyAssertText; // 0x006CC837
 
 
 
-struct D2ItemsTxt;
-
-struct D2UnitGfxDataStrc;
-
-extern int gbPopupDismissed; // 0x007A5254
-
-static D2UnitStrc* gpHoverItem; // 0x007BCBF4
 
 
 
-extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
-
-
-
-int __stdcall SMsgBreakHandlerChain(SMSGHANDLER_PARAMS* pMsg); // 0x00420290
-
-void __cdecl GAME_ResetMouseButtons(); // 0x0044DA70
-
-int __cdecl GAME_IsExpansion(); // 0x0044DCC0
-
-int __fastcall GAME_GetUIVarState(unsigned int nUIVar); // 0x004538D0
-
-int __fastcall UI_GetUIVarUnchecked(int nUIVar); // 0x00453A90
-
-int __fastcall UI_SetUIVar(unsigned int nUIVar, unsigned int nState, int nArg); // 0x00455F20
 
 D2UnitStrc* __fastcall CUNIT_FindClientUnit(unsigned int nUnitId, int nUnitType); // 0x00463990
 
