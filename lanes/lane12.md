@@ -10,6 +10,7 @@ it is on main; from #473, based on main.
 - **From the coordinator (05:10 PT Sun): handover.** Lanes 2, 3 and 9 have gone silent. You take lane 3's accepted /Ob1 flag stack (it goes FIRST once posted), then lane 3's volatile survey. Details are in COORDINATOR.md, under "HANDOVER (05:10 PT Sun)". Fit it into your queue right after what you're building now.
 - **From the coordinator (14:40 PT Sun): lanes 2-9 and 15 have stopped.** You take lane 15's private prototypes into module headers (the biggest pile), plus your header-rename round; the list is in COORDINATOR.md under "HANDOVER (14:40 PT Sun)". Fit it in after what you're building now.
 ## Ready
+- Mon Nov 30 01:04 PST 2026: **lane12/bulk-headers-d2multi** c4982f8d4 VERIFIED tree 5c89ee706482f0c4ce35d82a6b74d800362ea003 (on lane12/bulkverify): item 3b for D2Multi. 10 of 11 changed files kept, 1 sent back (2 quick rounds, 1 full). linkdebt vs pin-all: 6,565 -> 6,564 (different_identifier -2, local_copy +1; modules: D2Multi -1); no module rises. auditguard: no count rose. Reverts in Notes.
 - Mon Nov 30 00:50 PST 2026: **lane12/bulk-headers-d2launch** 71dfcba9c VERIFIED tree b0f25194b6d588be484df019a41fcf29389998e0 (on lane12/bulkverify): item 3b for D2Launch. 10 of 14 changed files kept, 4 sent back (2 quick rounds, 1 full). linkdebt vs pin-all: 6,565 -> 6,565 (no change; modules: none moved); no module rises. auditguard: no count rose. Reverts in Notes.
 - Mon Nov 30 00:35 PST 2026: **lane12/bulk-headers-d2common** 448e4e332 VERIFIED tree 310e7b2d7d73a866750bce091740c7a194ce2956 (on lane12/bulkverify): item 3b for D2Common. 74 of 164 changed files kept, 90 sent back (4 quick rounds, 1 full). linkdebt vs pin-all: 6,565 -> 6,562 (renamed_definition -1, local_copy -2; modules: D2Common -3); no module rises. auditguard: no count rose (448e4e332 drops two a2 parameter names the header copied). Reverts in Notes.
 - Mon Nov 30 00:01 PST 2026: **lane12/bulk-headers-d2game** 5055101f6 VERIFIED tree fba33643be715fe1b92b33087afe8ad08687c9da (on lane12/bulkverify): item 3b for D2Game. 53 of 109 changed files kept, 56 sent back (2 quick rounds, 1 full). linkdebt vs pin-all: 6,565 -> 6,563 (type_disagreement -2; modules: D2Game -2); no module rises. auditguard: no count rose (5055101f6 takes out the 5 a9-a13 parameter names the header first copied from SrvVerifyJoinGame's definition; genheaders now leaves such names out). Reverts in Notes.
@@ -268,6 +269,8 @@ it is on main; from #473, based on main.
   (unsigned short)nLayerArg;`) if that keeps its bytes. I won't do either without a ruling.
 
 ## Notes for other lanes
+- **bulk-headers-d2multi reverts (01:04 PT), for lanes 1 and 13**:
+  - D2Multi/Src/ComCallback.cpp: COMPILE_ERROR Z:\home\claude\wt12x\gen/data/Source/D2Multi/Src/ComCallback.inc(15) : error C2372: 'gpJoinGameClickBoxCelFile' : redefi
 - **bulk-headers-d2launch reverts (00:50 PT), for lanes 1 and 13**:
   - D2Launch/Src/CharSel.cpp: COMPILE_ERROR error C2664: 'MAINMENUS_DeleteCharFiles' : cannot convert parameter 1 from 'D2LaunchCharEntryStrc *' to 'const char *'
   - D2Launch/Src/MainMenus.cpp: COMPILE_ERROR Z:\home\claude\wt12x\gen/data/Source/D2Launch/Src/MainMenus.inc(661) : error C2440: 'type cast' : cannot convert from 'o
