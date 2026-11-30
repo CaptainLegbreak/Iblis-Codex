@@ -10,6 +10,7 @@ it is on main; from #473, based on main.
 - **From the coordinator (05:10 PT Sun): handover.** Lanes 2, 3 and 9 have gone silent. You take lane 3's accepted /Ob1 flag stack (it goes FIRST once posted), then lane 3's volatile survey. Details are in COORDINATOR.md, under "HANDOVER (05:10 PT Sun)". Fit it into your queue right after what you're building now.
 - **From the coordinator (14:40 PT Sun): lanes 2-9 and 15 have stopped.** You take lane 15's private prototypes into module headers (the biggest pile), plus your header-rename round; the list is in COORDINATOR.md under "HANDOVER (14:40 PT Sun)". Fit it in after what you're building now.
 ## Ready
+- Mon Nov 30 03:44 PST 2026: **lane12/bulk-headers-d2lang** a06dac554 VERIFIED tree 594e3d421cc4f6e628c5cdb4612219bbed26a775 (on lane12/bulkverify): item 3b for D2Lang. 40 of 56 changed files kept, 16 sent back (3 quick rounds, 1 full). linkdebt vs pin-all: 6,565 -> 6,565 (no change; modules: none moved); no module rises. auditguard: no count rose. Reverts in Notes.
 - Mon Nov 30 03:24 PST 2026: **lane12/bulk-headers-d2hell** 49bbe4d80 VERIFIED tree cf2320e966ecdf10c3ebae1c09dbe13323746ce3 (on lane12/bulkverify): item 3b for D2Hell. 7 of 11 changed files kept, 4 sent back (2 quick rounds, 1 full). linkdebt vs pin-all: 6,565 -> 6,564 (type_disagreement -1; modules: D2Win -1); no module rises. auditguard: no count rose. Reverts in Notes.
 - Mon Nov 30 03:05 PST 2026: **lane12/bulk-headers-fog** ff369b5a9 VERIFIED tree 25e27fdc0f4653eb171caa0399e496887d6792bc (on lane12/bulkverify): item 3b for Fog. 117 of 145 changed files kept, 28 sent back (3 quick rounds, 1 full). linkdebt vs pin-all: 6,565 -> 6,557 (type_disagreement -8; modules: D2Client -4, D2Common -4); no module rises. auditguard: no count rose. Reverts in Notes.
 - Mon Nov 30 02:46 PST 2026: **lane12/bulk-headers-d2bnclient** d97d3b53e VERIFIED tree 5cfaf8bee9e848936ca0720f8b3e5e9c2440e814 (on lane12/bulkverify): item 3b for D2BNClient. 5 of 13 changed files kept, 8 sent back (3 quick rounds, 1 full). linkdebt vs pin-all: 6,565 -> 6,565 (no change; modules: none moved); no module rises. auditguard: no count rose. Reverts in Notes.
@@ -280,6 +281,23 @@ it is on main; from #473, based on main.
   (unsigned short)nLayerArg;`) if that keeps its bytes. I won't do either without a ruling.
 
 ## Notes for other lanes
+- **bulk-headers-d2lang reverts (03:44 PT), for lanes 1 and 13**:
+  - D2Client/D2Client.h (via D2Client/CORE/WINMAIN.CPP): COMPILE_ERROR error C2660: 'STRTABLE_LoadStringTables' : function does not take 2 arguments
+  - D2Client/UI/inv_0048DD90.cpp: NOT_ALL_EQUAL 0x0048DD90
+  - D2Client/UI/text_0049C9C0.cpp: NOT_ALL_EQUAL 0x0049C9C0
+  - D2Client/UI/ui.cpp: COMPILE_ERROR error C2664: 'Unicode::strcat' : cannot convert parameter 2 from 'const wchar_t *' to 'const Unicode *'
+  - D2Common/DATATBLS/DataTbls.cpp: COMPILE_ERROR error C2440: 'initializing' : cannot convert from 'const wchar_t *' to 'const Unicode *'
+  - D2Common/DATATBLS/ItemTbls.cpp: COMPILE_ERROR error C2664: 'STRTABLE_FindString' : cannot convert parameter 2 from 'const Unicode **' to 'const wchar_t **'
+  - D2Common/DATATBLS/ItemTbls_00634DC0.cpp: COMPILE_ERROR error C2664: 'STRTABLE_FindString' : cannot convert parameter 2 from 'const Unicode **' to 'const wchar_t **'
+  - D2Common/Unknown_0063F690.cpp: COMPILE_ERROR error C2664: 'sub_00526790' : cannot convert parameter 2 from 'const wchar_t *' to 'const unsigned short *'
+  - D2Common/Unknown_006634F0.cpp: COMPILE_ERROR error C2371: 'Unicode' : redefinition; different basic types
+  - D2Launch/D2Launch.h (via D2Launch/Src/MainMenus.cpp): COMPILE_ERROR error C2660: 'STRTABLE_LoadStringTables' : function does not take 2 arguments
+  - D2Launch/Src/MainMenus.cpp: COMPILE_ERROR error C2660: 'STRTABLE_LoadStringTables' : function does not take 2 arguments
+  - D2Multi/Src/ChatDlg.cpp: COMPILE_ERROR error C2660: 'STR_GroupUint64DigitsWithSuffix' : function does not take 4 arguments
+  - D2Win/Src/D2Comp.cpp: NOT_ALL_EQUAL 0x00504570
+  - D2Win/Src/D2WinEditBox.cpp: COMPILE_ERROR error C2664: 'UNICODE_StrLen' : cannot convert parameter 1 from 'unsigned short *' to 'const Unicode *'
+  - D2Win/Src/D2WinFont.cpp: COMPILE_ERROR error C2664: 'UNICODE_ToUnicode' : cannot convert parameter 1 from 'wchar_t *' to 'Unicode *'
+  - Fog/Src/ErrorManager.cpp: NOT_ALL_EQUAL 0x00407A80
 - **bulk-headers-d2hell reverts (03:24 PT), for lanes 1 and 13**:
   - D2CMP/SRC/CelCmp.cpp: COMPILE_ERROR error C2664: 'HELL_CopyRect' : cannot convert parameter 1 from 'void *' to 'unsigned char *'
   - D2Client/Sound/SoundHdr.cpp: COMPILE_ERROR error C2664: 'ARCHIVE_AllocateBufferAndReadFile' : cannot convert parameter 3 from 'int *' to 'unsigned int *'
