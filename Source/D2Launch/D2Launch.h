@@ -58,7 +58,7 @@ void __cdecl CHARSEL_InitCharSelectScreen(); // 0x0043B080
 void __cdecl CHARSEL_ClearCancelled(); // 0x0043B820
 void __cdecl CHARSEL_DisconnectBattleNet(); // 0x0043B9A0
 void __cdecl CHARSEL_CreateBaseScreen(); // 0x0043C4F0
-void __cdecl sub_004FA550(); // 0x004FA550
+void __fastcall sub_004FA550(); // 0x004FA550
 void __cdecl ARCHIVE_UnloadExpansionArchives(); // 0x004FAD70
 void __cdecl STRTABLE_UnloadStringTables(); // 0x00524E40
 void __fastcall TEXTBOX_AddAnsiText(D2WinControlStrc* pControl, const char* szText); // 0x004FCF80
@@ -166,7 +166,7 @@ void __cdecl CHARSEL_CreateTcpIpScreen(); // 0x0042FFE0
 int __stdcall MAINMENUS_PollSystemPacket(int nArg); // 0x00431C90
 int __stdcall MAINMENUS_StopLoop(int nArg); // 0x00431D10
 int __stdcall MAINMENUS_PollConnection(int nArg); // 0x00431E30
-int __stdcall CHARSEL_HandleCharList(const char* szName, int pPacket, int bFlag); // 0x0043AAB0
+void __stdcall CHARSEL_HandleCharList(const char* szName, int pPacket, int bFlag); // 0x0043AAB0
 int __stdcall CONTROL_Destroy(D2WinControlStrc** ppControl); // 0x004F95C0
 int __stdcall sub_004FB500(const char* szPath1, const char* szPath2); // 0x004FB500
 void __cdecl D2MCPClientCloseMCP(); // 0x00449AD0

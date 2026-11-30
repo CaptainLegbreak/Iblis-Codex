@@ -447,7 +447,7 @@ static int ITEMMODE_GetBookOrScrollSkillId(D2UnitStrc*); // 0x0055E050
 unsigned int __stdcall ITEMS_GetBaseCode(D2UnitStrc* hItem); // 0x00628590
 
 
-int __stdcall D2COMMON_10254_Return0(D2InventoryStrc*, int); // 0x0063BE30
+void __stdcall D2COMMON_10254_Return0(D2InventoryStrc*, int); // 0x0063BE30
 
 #define ITEMACTION_FLAG_BELT 0x20
 
