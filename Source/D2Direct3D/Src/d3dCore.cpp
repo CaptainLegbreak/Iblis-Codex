@@ -14,6 +14,8 @@
 #include "D2GlideApi.h"
 #include "D2DDrawApi.h"
 #include "D2GameApi.h"
+#include "D2GdiApi.h"
+#include "D2GdiDecls.h"
 
 extern "C" __declspec(dllimport) long __stdcall RegCloseKey(void* hKey);
 extern "C" __declspec(dllimport) long __stdcall RegCreateKeyExA(void* hKey, const char* lpSubKey, unsigned long Reserved, char* lpClass, unsigned long dwOptions, unsigned long samDesired, void* lpSecurityAttributes, void** phkResult, unsigned long* lpdwDisposition);
@@ -299,8 +301,6 @@ extern unsigned long gnWidth; // 0x007C9138
 
 extern unsigned long gnHeight; // 0x007C913C
 
-extern void* ghRenderWindow; // 0x007C9140
-
 extern int gbRenderPaused; // 0x007C9144
 
 extern WindowOptions* gpOptions; // 0x007C9148
@@ -476,8 +476,6 @@ struct D2ComObject006B5550Strc
 
 extern int gbD3DInitialized; // 0x00970E48
 
-extern void* ghRenderWindow; // 0x007C9140
-
 extern D2ComObject006B5550Strc* gpObject_00970E60; // 0x00970E60
 
 
@@ -615,12 +613,8 @@ extern D2Cache006BA830Strc gtTextureCache2; // 0x00970EE4
 
 extern D2Cache006BA830Strc gtTextureCache3; // 0x00970F00
 
-extern void* ghRenderWindow; // 0x007C9140
-
 extern "C" const char gszEmptyAssertText; // 0x006CC837
 
-
-extern int gnRenderHeight; // 0x007C913C
 
 void __fastcall D3DCORE_SaveVideoConfig(int nRender, int nDevice); // 0x006B2F60
 
@@ -644,9 +638,6 @@ void __fastcall D3DCORE_LogDDrawError(const char* szMessage, int nResult); // 0x
 extern "C" void* __cdecl memcpy(void* pDest, const void* pSource, unsigned int nBytes);
 
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
-
-extern int gnRenderHeight; // 0x007C913C
-
 
 struct D2ComObjectVtbl006B3730Strc
 {
@@ -2453,11 +2444,6 @@ extern D2Cache006BA830Strc gtTextureCache3; // 0x00970F00
 
 void __cdecl D3DCORE_ReleaseResources(); // 0x006B3320
 
-extern void* ghRenderWindow; // 0x007C9140
-
-
-
-
 extern "C" const char gszEmptyAssertText; // 0x006CC837
 
 
@@ -2476,8 +2462,6 @@ extern int gnVideoState; // 0x00970E44
 
 
 
-
-extern int gnRenderHeight; // 0x007C913C
 
 // 0x006B2F60
 void __fastcall D3DCORE_SaveVideoConfig(int nRender, int nDevice)
