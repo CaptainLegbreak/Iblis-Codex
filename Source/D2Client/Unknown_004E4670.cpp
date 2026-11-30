@@ -97,7 +97,7 @@ int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
 
 
 
-extern int gaSetPartialCounts_006DBD90[]; // 0x006DBD90
+
 
 struct D2SetItemsTxt;
 
@@ -937,7 +937,7 @@ static int __stdcall SKILLDESC_BuildStatText(D2UnitStrc* pUnit, D2StatListStrc* 
 }
 
 // 0x004E5A10
-static int SKILLDESC_GetSetBonusCount(unsigned int nSetItemMask)
+static inline int SKILLDESC_GetSetBonusCount(unsigned int nSetItemMask)
 {
     if (nSetItemMask >= sizeof(gaSetMaskToBonusMappingTable) / sizeof(gaSetMaskToBonusMappingTable[0]))
         return 0;
@@ -946,10 +946,7 @@ static int SKILLDESC_GetSetBonusCount(unsigned int nSetItemMask)
 
 void __fastcall sub_004E5A10_UseBonusCount(int nCount);
 
-void __stdcall sub_004E5A10_Emit(int nUnused, unsigned int nSetItemMask)
-{
-    sub_004E5A10_UseBonusCount(SKILLDESC_GetSetBonusCount(nSetItemMask));
-}
+
 
 
 // 0x004E5A20
@@ -1389,7 +1386,7 @@ void __fastcall WARDENCLIENT_SetItemPropTexts(D2UnitStrc* pPlayer, D2UnitStrc* p
     case 2:
     {
         const unsigned int nWorn = ITEMS_GetSetItemsMask(pPlayer, pItem, 1);
-        const int nCount = (nWorn >= 0x40 ? 0 : gaSetPartialCounts_006DBD90[nWorn]) - 1;
+        const int nCount = SKILLDESC_GetSetBonusCount(nWorn) - 1;
         for (int i = 0; i < nCount; ++i)
         {
             SKILLDESC_AddSetPropText(pItem, nArg1, nArg2, 0, gaSetPropIds[i], 0, 0, 1);
