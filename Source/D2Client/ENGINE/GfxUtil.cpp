@@ -118,6 +118,7 @@ struct D2KeyedNodeStrc
 };
 
 #include "D2ClientGridLight.h"
+#include "D2CMPDecls.h"
 
 extern "C" double __cdecl sqrt(double x); // 0x006879C0
 
@@ -201,8 +202,6 @@ int __stdcall ITEMS_CheckItemFlag(D2UnitStrc* pItem, unsigned int dwFlag, int nL
 
 
 int __stdcall INVENTORY_GetEquippedShield(D2InventoryStrc* pInventory, D2UnitStrc** ppItem);                // 0x0063C8F0
-
-int __stdcall D2CMPSpriteValidate(D2GfxDataStrc* pContext, int nArg2, int nArg3);                // 0x006001F0
 
 struct D2GfxCodeRecordStrc;
 

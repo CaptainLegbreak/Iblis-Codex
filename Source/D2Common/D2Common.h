@@ -167,7 +167,7 @@ int __stdcall STATLIST_GetMinDamageFromUnit(D2UnitStrc* pItem, int b2Handed); //
 int __stdcall STATLIST_GetUnitAlignment(D2UnitStrc* pUnit); // 0x006259B0
 int __stdcall SStrCmpI(const char* szString1, const char* szString2, unsigned int nMaxChars); // 0x00413590
 int __stdcall TileGetStyle(D2TileLibraryEntryStrc* pTile); // 0x00604B90
-int __stdcall TileGetSequence(D2TileLibraryEntryStrc* pTile); // 0x00604C50
+int __stdcall TileGetSequence(D2TileLibraryEntryStrc* hTile); // 0x00604C50
 int __stdcall ITEMSIsA(D2UnitStrc* pItem, int nItemType); // 0x00629BB0
 int __stdcall ITEMS_CanBeEquipped(D2UnitStrc* pItem); // 0x0062A4E0
 int __stdcall sub_0062C0B0_GetItemTypeClass(D2UnitStrc* pItem); // 0x0062C0B0
@@ -203,7 +203,7 @@ void __stdcall COLLISION_ResetMaskWithSizeXY(D2ActiveRoomStrc* pRoom, int nX, in
 void __stdcall COLLISION_SetMaskWithSizeXY(D2ActiveRoomStrc* pRoom, int nX, int nY, unsigned int nSizeX, unsigned int nSizeY, int nMask); // 0x0064DE30
 void __stdcall PATH_SetTargetPos(D2DynamicPathStrc* pPath, int nX, int nY); // 0x00648AD0
 void __stdcall DRLG_InitLevel(D2DrlgLevelStrc* pLevel); // 0x006424A0
-void __stdcall TileLibraryAddProject(D2TileLibraryHeaderStrc** ppList, const char* szFilePath); // 0x00604A40
+void __stdcall TileLibraryAddProject(D2TileLibraryHeaderStrc** ptTileLibrary, const char* szFilePath); // 0x00604A40
 void __stdcall DUNGEON_GameTileToSubtileCoords(int* pX, int* pY); // 0x00643560
 extern "C" void __stdcall FOG_FreeLinker(D2TxtLinkStrc* pLinker); // 0x006BD0B0
 void __stdcall PATH_SetVelocity(D2DynamicPathStrc* pDynamicPath, int nVelocity, const char* szFile, int nLine); // 0x00648690

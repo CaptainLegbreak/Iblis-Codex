@@ -136,6 +136,7 @@ static int __stdcall OBJECTS_CanPlaceObject(D2DrlgCoordsStrc* pDrlgCoords, D2Coo
 
 #include "D2ObjGroupTxt.h"
 #include "D2LaunchApi.h"
+#include "D2CMPDecls.h"
 
 typedef int (__fastcall* OBJTHEMEFN)(D2GameStrc* pGame, D2ActiveRoomStrc* pRoom, D2DrlgCoordsStrc* pDrlgCoords);
 
@@ -920,10 +921,6 @@ void __fastcall OBJECTS_InitFunction27_GooPile(D2ObjInitFnStrc* pOp)
 
     pOp->pObject->pObjectData->InteractType = nInteractType;
 }
-
-void __stdcall GfxHashDumpStats(); // 0x0060AB70
-
-void __stdcall sub_0060AC50_Nop(); // 0x0060AC50
 
 // 0x0054FCB0
 void __fastcall OBJECTS_InitFunction03_Chest(D2ObjInitFnStrc* pOp)

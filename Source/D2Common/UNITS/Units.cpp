@@ -38,6 +38,7 @@
 #include "D2CommonApi.h"
 #include "D2ClientApi.h"
 #include "D2LanguageNames.h"
+#include "D2CMPDecls.h"
 // build: symbol _gaszLanguageNames 0x00744508
 
 #define FP16_SHIFT 16
@@ -353,8 +354,6 @@ struct D2RosterInfoStrc;
 void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0);           // 0x0040B430
 
 int __stdcall DUNGEON_GetPortalFlagFromLevelId(int nLevelId);                                               // 0x0061AE30
-
-void __stdcall sub_0066A250(int nUnused); // 0x0066A250
 
 struct D2SkillStrc;
 

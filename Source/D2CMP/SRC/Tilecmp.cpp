@@ -5,6 +5,7 @@
 #include "D2GlideTypes.h"
 #include "D2CmpTiles.h"
 #include "FogApi.h"
+#include "D2CMPDecls.h"
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
@@ -92,8 +93,6 @@ static int __stdcall TileHasNonKeyPixel(D2CmpColorStrc tColor, const unsigned ch
 typedef unsigned char (__stdcall* D2CmpMapColorFn)(unsigned char nRed, unsigned char nGreen, unsigned char nBlue);
 
 void __fastcall SubTileConvert24To8(D2GlideTileStrc* pDst, const D2GlideTileStrc* pSrc, D2CmpColorStrc tTransparent, D2CmpMapColorFn pfnMapColor); // 0x0060D5B0
-
-void __fastcall SubTileEncodeFloor(D2GlideTileStrc* pRecord); // 0x0060DB20
 
 void __stdcall TileProjectSerialize(D2TileLibraryHeaderStrc* pLibrary, unsigned char** ppData, int* pnSize);
 

@@ -5,6 +5,7 @@
 #include "D2CmpTiles.h"
 #include "D2CelDataHash.h"
 #include "FogApi.h"
+#include "D2CMPDecls.h"
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
@@ -29,8 +30,6 @@ void __fastcall FOG_FreeServerMemory(D2PoolSystemStrc* pMemPool, void* pMemory, 
 
 PixelDataFreeCallback __fastcall CelGetHardwareFreeCallback(struct D2CmpGfxHashStrc* pHash); // 0x00601A40
 
-
-int __stdcall CelGameDirToFileDir(int nDirection, unsigned int nDirections); // 0x00600C90
 
 struct D2FindTileEntryStrc;
 

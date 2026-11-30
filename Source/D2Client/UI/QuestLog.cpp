@@ -920,10 +920,6 @@ void __stdcall TEXT_QuestButtonDownMsg(SMSGHANDLER_PARAMS* pMsg)
 }
 
 
-D2CelStrc* __stdcall CelGetHandle(D2GfxDataStrc* pContext); // 0x00601840
-
-
-
 // 0x004A2A80
 void __cdecl QUESTLOG_DrawQuestButton()
 {

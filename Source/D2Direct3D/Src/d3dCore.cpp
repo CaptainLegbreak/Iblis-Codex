@@ -13,6 +13,7 @@
 #include "D2HellApi.h"
 #include "D2GlideApi.h"
 #include "D2DDrawApi.h"
+#include "D2GameApi.h"
 
 extern "C" __declspec(dllimport) long __stdcall RegCloseKey(void* hKey);
 extern "C" __declspec(dllimport) long __stdcall RegCreateKeyExA(void* hKey, const char* lpSubKey, unsigned long Reserved, char* lpClass, unsigned long dwOptions, unsigned long samDesired, void* lpSecurityAttributes, void** phkResult, unsigned long* lpdwDisposition);
@@ -2521,7 +2522,6 @@ char* __fastcall D3D_InitVertices(char*); // 0x006B76D0
 char* __fastcall D3DFLOORCACHE_FloorCacheInit(BufferPool*,char*,char*,unsigned int); // 0x006BAFC0
 char* __fastcall D3DSUBTILECACHE_SubtileCacheInit(BufferPool*,char*,char*,unsigned int); // 0x006BA9A0
 char* __fastcall D3DTEXTURECACHE_InitPool(BufferPool*,char*,char*,unsigned int,unsigned int); // 0x006BA420
-void __stdcall TileSetHardwareFreeCallback(void*); // 0x00604A30
 extern D2ComObjectStrc* gpInterface_00970E78; // 0x00970E78
 void __cdecl D3D_ReleaseGridBuffer(); // 0x006B9150
 int gbVideoUp; // 0x00970E40

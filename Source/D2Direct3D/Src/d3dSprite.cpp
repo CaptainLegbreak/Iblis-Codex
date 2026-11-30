@@ -4,6 +4,7 @@
 
 #include "D2D3DTypes.h"
 #include "D2CMPApi.h"
+#include "D2CMPDecls.h"
 
 struct D2Direct3D006B7110Strc;
 
@@ -59,9 +60,6 @@ extern D2D3DObjStrc* gapSpriteSurfaces[3]; // 0x00970F28
 
 extern D2VertexBufferStrc* gpVertexBuffer; // 0x00970F3C
 
-int __stdcall D2CMPSpriteValidate(D2GfxDataStrc* pContext, int bAsync, int nFlags); // 0x006001F0
-
-
 static int __stdcall D3D_LoadSpriteInfo(D2GfxDataStrc* pContext, D2SpriteInfoStrc* pInfo); // 0x006B5C80
 
 static void __stdcall D3DSPRITE_SetTextureSize(D2SpriteInfoStrc* pInfo); // 0x006B5CF0
@@ -108,9 +106,6 @@ typedef char check_entry_size[(sizeof(D2TexturePoolEntryStrc) == 0x20) ? 1 : -1]
 extern "C" const char gszEmptyAssertText;                                                   // 0x006CC837
 
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);                // 0x00681EF0
-
-
-void __stdcall CelDraw(D2GfxDataStrc* pContext, int nX, int nY, int nArg4, int nArg5, unsigned char* pBuffer, int nHeight, int nPitch, int nArg9, int nArg10, int nArg11); // 0x006014C0
 
 
 void __fastcall D3DCORE_CopySurface(void* pTarget, D2DDSurfaceStrc* pSurface, int nRows); // 0x006B38A0

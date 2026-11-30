@@ -106,6 +106,7 @@ static void USEITEM_ToggleUseMode(D2UnitStrc* pItem);
 
 #include "D2WinSplitText.h"
 #include "D2CelContext.h"
+#include "D2CMPDecls.h"
 
 extern const char gszUseItemCpp[]; // 0x006DAB50
 
@@ -290,8 +291,6 @@ D2UnitStrc* __fastcall CUNIT_FindClientUnit(unsigned int nUnitId, int nUnitType)
 int __fastcall GFX_DrawItemCel(D2UnitStrc* pItem, int nX, int nY); // 0x0046EE80
 
 void __fastcall GFXUTIL_GetUnitCelSize(D2UnitStrc* pUnit, int nArg40, int nArg0, unsigned int* pWidth, unsigned int* pHeight); // 0x004DBEA0
-
-int __stdcall D2CMPSpriteValidate(D2GfxDataStrc* pContext, int nArg2, int nArg3); // 0x006001F0
 
 // 0x004BFDD0
 void __cdecl USEITEM_DrawUseItemPanel()

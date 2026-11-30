@@ -113,6 +113,7 @@ int __stdcall sub_006287A0_TestFlags(unsigned int dwFlags, unsigned int dwMask);
 
 
 #include "D2ClientTimedHint.h"
+#include "D2CMPDecls.h"
 
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
 
@@ -140,8 +141,6 @@ int __fastcall sub_004B9A00(int nSoundId, D2UnitStrc* pUnit, int nArg2, int nArg
 
 void __fastcall GFXUTIL_GetUnitCelSize(D2UnitStrc* pUnit, int nArg40, int nArg0, unsigned int* pWidth, unsigned int* pHeight); // 0x004DBEA0
 
-
-int __stdcall D2CMPSpriteValidate(D2GfxDataStrc* pGfx, int nArg2, int nArg3); // 0x006001F0
 
 D2TileStrc* __stdcall DUNGEON_GetTileDataFromAct(void* pAct); // 0x00619720
 

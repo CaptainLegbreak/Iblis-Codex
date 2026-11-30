@@ -37,6 +37,7 @@
 #include "D2TxtTables.h"
 #include "D2ClientUnitSpawn.h"
 #include "D2LanguageNames.h"
+#include "D2CMPDecls.h"
 // build: symbol _gaszLanguageNames 0x00711EF4
 
 struct D2PoolSystemStrc;
@@ -97,8 +98,6 @@ void __stdcall DUNGEON_GameSubtileToClientCoords(int* pX, int* pY);             
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);
 
 
-
-int __stdcall D2CMPSpriteValidate(D2GfxDataStrc* pContext, int nArg2, int nArg3);                // 0x006001F0
 
 int __stdcall UNITS_GetClientCoordX(D2UnitStrc* pUnit);                                                     // 0x00620650
 

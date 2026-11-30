@@ -405,8 +405,6 @@ void __stdcall CURSOR_HandleButtonUp(SMSGHANDLER_PARAMS* pMsg); // 0x00467FA0
 
 
 
-D2CelStrc* __stdcall CelGetHandle(D2GfxDataStrc* pContext); // 0x00601840
-
 void* gpLevelCel; // 0x007C02DC
 
 void* gpLevelSocketCel; // 0x007C02E0
