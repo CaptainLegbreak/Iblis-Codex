@@ -83,8 +83,6 @@ struct D2StormLinkStrc;
 struct D2StormListAStrc;
 
 
-struct D2StormListArrayStrc;
-
 struct D2StormHashTableStrc;
 
 
@@ -312,15 +310,7 @@ struct D2StormListAStrc
 };
 
 
-struct D2StormListArrayStrc
-{
-    unsigned int m_alloc;
-    unsigned int m_count;
-    D2StormListAStrc* m_data;
-    unsigned int m_chunk;
-
-    void sub_00450110_SetCount(unsigned int nCount);                                                        // 0x00450110
-};
+#include "D2StormListArray.h"
 
 struct D2StormHashTableStrc
 {

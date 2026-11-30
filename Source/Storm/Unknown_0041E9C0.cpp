@@ -3,7 +3,6 @@
 #include "D2StormTypes.h"
 
 struct UiContext;
-struct D2StormLinkStrc;
 struct D2IdentityView;
 struct D2CriticalSectionStrc;
 struct Entry;
@@ -15,34 +14,7 @@ struct BigStack;
 struct LimbCell;
 struct SequenceView;
 
-struct D2StormLinkStrc
-{
-    D2StormLinkStrc* m_prevlink;
-    char* m_next;
-    D2StormLinkStrc* NextLink(int nLinkOffset)
-    {
-        if ((int)m_next < 0)
-            return (D2StormLinkStrc*)~(unsigned int)m_next;
-        if (nLinkOffset < 0)
-            nLinkOffset = (char*)this - m_prevlink->m_next;
-        return (D2StormLinkStrc*)(m_next + nLinkOffset);
-    }
-    void Unlink()
-    {
-        if (m_prevlink)
-        {
-            NextLink(-1)->m_prevlink = m_prevlink;
-            m_prevlink->m_next = m_next;
-            m_prevlink = 0;
-            m_next = 0;
-        }
-    }
-    D2StormLinkStrc();
-    char* Next()
-    {
-        return (int)m_next <= 0 ? 0 : m_next;
-    }
-};
+#include "D2StormAutoLink.h"
 
 struct D2IdentityView {
  D2StormLinkStrc link;

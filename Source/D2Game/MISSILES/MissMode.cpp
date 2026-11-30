@@ -309,16 +309,6 @@ struct D2PathPointStrc;
 
 struct D2MissileUnitFindTableStrc;
 
-struct D2MissileFindArgStrc;
-
-struct D2MissileFindArgStrc
-{
-    D2GameStrc* pGame;
-    D2UnitStrc* pMissile;
-    D2UnitStrc* pOwner;
-    D2MissilesTxt* pMissilesTxtRecord;
-};
-
 extern D2MissileUnitFindTableStrc gtMissileCollisionModes[]; // 0x0073C720
 
 
@@ -4441,7 +4431,7 @@ int __fastcall MISSMODE_HandleMissileCollision(D2GameStrc* pGame, D2UnitStrc* pM
         if (nMode != 6 && MISSILE_GetCurrentFrame(pMissile) <= MISSILE_GetActivateFrame(pMissile) && nCollision)
         {
             if (!gtMissileCollisionModes[nMode].pfUnitFindCallback) return 2;
-            D2MissileFindArgStrc tFindArg;
+            D2MissileUnitFindArgStrc tFindArg;
             tFindArg.pGame = pGame;
             tFindArg.pMissile = pMissile;
             tFindArg.pOwner = SUNIT_GetOwner(pGame, pMissile);
