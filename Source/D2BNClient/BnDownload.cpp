@@ -295,7 +295,7 @@ static void __fastcall BNDOWNLOAD_ExtractFile(const char* member, void* archive,
 
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(char* szDest, const char* szFormat, ...); // 0x006CC468
 
-char* __stdcall SStrChr(const char* szString, char nChar); // 0x00413490
+const char* __stdcall SStrChr(const char* szString, char nChar); // 0x00413490
 
 int __stdcall SRegSaveString(const char* szKeyName, const char* szValueName, unsigned int nFlags, const char* szString); // 0x00415070
 
@@ -1039,7 +1039,7 @@ int __fastcall BNDOWNLOAD_ApplyPatches(int* pResult)
     char* pSlash = szModuleDir;
     while (*pSlash && SStrChr(pSlash + 1, '\\'))
     {
-        pSlash = SStrChr(pSlash + 1, '\\');
+        pSlash = const_cast<char*>(SStrChr(pSlash + 1, '\\'));
     }
     *pSlash = 0;
 
@@ -1100,7 +1100,7 @@ int __fastcall BNDOWNLOAD_ApplyPatches(int* pResult)
                     char szDest[260] = { 0 };
                     if (SStrChr(szLine, ' '))
                     {
-                        pSlash = SStrChr(szLine, ' ') + 1;
+                        pSlash = const_cast<char*>(SStrChr(szLine, ' ')) + 1;
                         while (*pSlash == ' ')
                         {
                             ++pSlash;
