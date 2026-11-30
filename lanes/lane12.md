@@ -79,6 +79,7 @@ it is on main; from #473, based on main.
   non-unique; 41 data_plan externs; 41 class members. Next: a second pass (--strict-errors) for the header names, as -2.
   The tool now checkpoints (--resume) and puts back names its compile errors point to.
 ## Claimed
+- Mon Nov 30 04:41 PST 2026 status: 3b Ready through D2DDraw (D2Lang, D2Sound, D2Glide, D2MCPClient, D2DDraw added); D2Gfx last, then 3c (typeagree) starts with D2Client.
 - Mon Nov 30 03:33 PST 2026 status: 3b Ready through D2Hell (D2BNClient, Fog, D2Hell added). D2Lang, D2Sound, D2Glide, D2MCPClient, D2DDraw, D2Gfx left, then 3c starts by itself.
 - Mon Nov 30 02:34 PST 2026 status: 3b Ready through D2Gdi (Storm, D2CMP, D2Gdi added). D2BNClient onward running; 3c follows.
 - Mon Nov 30 01:35 PST 2026 status: 3b Ready through D2Direct3D (D2Launch, D2Multi, D2Win added; D2Win's header needed a named callback parameter for the audit). Storm onward running. 3c queued right behind it: tools/typeagree.py (0df33fcdd) through bulkverify, dry run 214 declarations in D2Client, 174 in D2Game, 53 in D2Common.
