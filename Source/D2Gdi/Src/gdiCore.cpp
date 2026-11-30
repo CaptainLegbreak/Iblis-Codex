@@ -12,12 +12,11 @@
 #include "FogApi.h"
 #include "D2GlideApi.h"
 #include "D2DDrawApi.h"
+#include "D2Direct3DApi.h"
 
 extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(D2CriticalSectionStrc* pCriticalSection);
 
 extern D2GfxSettingsStrc* gpGfxSettings; // 0x007C9148
-
-extern D2TileDrawFunctionsStrc* gpTileDrawFunctions; // 0x007C914C
 
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(D2CriticalSectionStrc* pCriticalSection);
 
@@ -29,10 +28,6 @@ struct D2RgbQuad006C7FA0Strc;
 
 
 extern void* ghBufferBitmap; // 0x0098A164
-
-extern D2TileDrawFunctionsStrc* gpTileDrawFunctions; // 0x007C914C
-
-
 
 extern "C" __declspec(dllimport) void* __stdcall CreateCompatibleDC(void* hDC);
 
@@ -194,7 +189,6 @@ void __fastcall GDICORE_GdiDebugPrintf(int nX, int nY, const char* szFormat, cha
 int __fastcall GDICORE_DrawAt(int nX, int nY); // 0x006C88B0
 void __cdecl GDICORE_ClearCaches(); // 0x006C7AF0
 
-extern D2TileDrawFunctionsStrc* gpTileDrawFunctions; // 0x007C914C
 int __cdecl GDICORE_Detect(); // 0x006C7A60
 int __cdecl GDICORE_PlayCutscene(); // 0x006C7CC0
 void __stdcall GDICORE_OpenSmackCutscene(int nUnused1); // 0x006C7CD0
@@ -272,9 +266,6 @@ extern "C" __declspec(dllimport) int __stdcall DeleteObject(void* hObject);
 
 void __cdecl GDICORE_DeleteGraphicObject(); // 0x006C8960
 extern void* ghBufferBitmap; // 0x0098A164
-extern D2TileDrawFunctionsStrc* gpTileDrawFunctions; // 0x007C914C
-
-
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(D2CriticalSectionStrc* pCriticalSection);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(D2CriticalSectionStrc* pCriticalSection);
 extern "C" const char gszEmptyAssertText; // 0x006CC837
