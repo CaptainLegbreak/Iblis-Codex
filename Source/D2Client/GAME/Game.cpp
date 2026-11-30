@@ -3727,7 +3727,7 @@ void __cdecl GAME_ExitForCinematic()
 {
     WINMAIN_SetExitApplication(0);
     gbCinematicExit = 1;
-    sub_00477EE0();
+    INV_SendLeaveGame();
     gbLeavingGame = 1;
 }
 
@@ -3897,7 +3897,7 @@ void __stdcall GAME_HandleCloseMessage(SMSGHANDLER_PARAMS* pMsg)
         pMsg->bReturn = 0;
         return;
     }
-    sub_00477EE0();
+    INV_SendLeaveGame();
     gbCinematicExit = 1;
     pMsg->bReturn = 1;
     pMsg->lResult = 0;
@@ -4329,7 +4329,7 @@ void __cdecl GAME_ResetBetaScreen()
 {
     gnBetaScreens = 1;
     gnBetaScreenIndex = 0;
-    sub_00477EE0();
+    INV_SendLeaveGame();
     gbLeavingGame = 1;
 }
 
@@ -4987,7 +4987,7 @@ int __stdcall GAME_RunGameFrame(int nUnused)
         return 0;
     }
 
-    sub_00480340();
+    WARDENCLIENT_ResetWarden();
     sub_004FB480_SetActA(0);
     UI_CloseUIVars(1, 0);
     if (gnGameType == 0 || gnGameType == 1)
@@ -5341,7 +5341,7 @@ void __cdecl GAME_InitColors()
 // build: symbol ?PANEL_SetRedColour@* 0x00499E10
     PANEL_SetRedColour();
     PANEL_SetBlackColour();
-    sub_004AB2F0();
+    SKILLTREE_SetBlackColor();
     VIEW_InitTextColorRed();
 // build: symbol ?HIREABLES_InitTextColorA@* 0x00497270
     HIREABLES_InitTextColorA();

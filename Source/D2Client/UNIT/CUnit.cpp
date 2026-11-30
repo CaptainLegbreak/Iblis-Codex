@@ -2116,7 +2116,7 @@ void __fastcall CUNIT_SetUnitPosition(D2UnitStrc* pUnit, int nX, int nY, int bFl
     {
         SELECT_ClearSelection();
     }
-    D2ActiveRoomStrc* pRoom = sub_00465420_FindRoomAt(nX, nY);
+    D2ActiveRoomStrc* pRoom = CUNIT_FindRoomBySubtile(nX, nY);
     D2DynamicPathStrc* pDynamicPath = pUnit->pDynamicPath;
     D2_ASSERT(pDynamicPath, 0x166);
     if (nX && nY)

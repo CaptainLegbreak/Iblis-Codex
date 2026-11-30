@@ -1685,9 +1685,9 @@ static void __cdecl CHATDLG_CreateChatCellFile(D2ConfigStrc* pInfo)
     if (gpChatCellFile)
     {
         D2COMP_SetX(gpChatCellFile, 0x42);
-        sub_005052F0(gpChatCellFile, 0x23B);
-        sub_005051A0(gpChatCellFile, 0);
-        sub_00505260(gpChatCellFile, 0);
+        D2COMP_SetY(gpChatCellFile, 0x23B);
+        D2COMP_SetDirection(gpChatCellFile, 0);
+        D2COMP_SetFrame(gpChatCellFile, 0);
     }
 }
 

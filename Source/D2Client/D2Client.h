@@ -76,7 +76,7 @@ struct _iobuf;
 struct tagRECT;
 
 D2ActiveRoomStrc* __fastcall COLLISION_GetRoomBySubTileCoordinates(D2ActiveRoomStrc* room, int x, int y); // 0x00463740
-D2ActiveRoomStrc* __fastcall sub_00465420_FindRoomAt(int nX, int nY); // 0x00465420
+D2ActiveRoomStrc* __fastcall CUNIT_FindRoomBySubtile(int nX, int nY); // 0x00465420
 D2ActiveRoomStrc* __stdcall COLLISION_GetFreeCoordinatesWithMaxDistance(D2ActiveRoomStrc* pRoom, D2CoordStrc* pSpawnPoint, int nUnitSize, unsigned int nMask, int bAllowNeighborRooms, int nMaxDistance); // 0x0064E780
 D2ActiveRoomStrc* __stdcall DUNGEON_GetRoomFromAct(D2DrlgActStrc* pAct); // 0x0061A180
 D2AnimSeqTxt* __stdcall DATATBLS_GetMonSeqTxtRecordFromUnit(D2UnitStrc* pUnit); // 0x006633B0
@@ -161,7 +161,7 @@ extern "C" const char gszFormatLd[]; // 0x006D9BE8
 extern "C" const char gszFmtPlusD[]; // 0x006DBE90
 extern "C" const char gszFmtPlusDecimal[]; // 0x006DBE9C
 extern "C" const char gszFmtPlusRange[]; // 0x006DBEA4
-extern "C" const char szIntFormat_006D57BC[]; // 0x006D57BC
+extern "C" const char gszFormatD[]; // 0x006D57BC
 extern "C" const char gszFormatI[]; // 0x006D6454
 extern "C" const char gszPlus[]; // 0x006DBEC4
 extern "C" const char gszQuote[]; // 0x006D9BF4
@@ -372,7 +372,7 @@ extern void* gpChatBuffer_007BB5F4; // 0x007BB5F4
 extern D2ClientDialogStrc* gpGoldPanel; // 0x007A27A0
 extern void* gpRunButtonCel; // 0x007BEF0C
 extern void* gpStateButtonCel; // 0x007BEF70
-float __cdecl sub_00473C80(); // 0x00473C80
+float __cdecl GFX_GetWeatherPhaseLevel(); // 0x00473C80
 float __stdcall FOG_10083_Cos_LUT(int nAngle); // 0x0040B330
 float __stdcall FOG_10084_Sin_LUT(int nAngle); // 0x0040B350
 int __cdecl STRTABLE_GetLanguage(); // 0x00525150
@@ -384,7 +384,7 @@ int __cdecl MAINMENUS_HasSaveFiles(); // 0x00430BC0
 int __cdecl UI_IsLoadingScreenActive(); // 0x00454840
 int __cdecl sub_00468730_GetMouseX(); // 0x00468730
 int __cdecl sub_00468740_GetMouseY(); // 0x00468740
-int __cdecl sub_00473C40(); // 0x00473C40
+int __cdecl GFX_IsRainLevel(); // 0x00473C40
 int __cdecl UNITMODE_GetPlayerSoundEnviron(); // 0x004817A0
 int __cdecl INV_IsSellMode(); // 0x00489860
 int __cdecl TEXT_CloseText(); // 0x004A08C0
@@ -398,7 +398,7 @@ int __cdecl NPCMENU_CloseConfirmDialog(); // 0x004B4070
 int __cdecl NPCMENU_NextNpcMessage(); // 0x004B41C0
 int __cdecl NPCMENU_GreetNpcMessage(); // 0x004B41E0
 int __cdecl NPCMENU_ConfirmNpcAction(); // 0x004B4290
-int __cdecl sub_004B9180(); // 0x004B9180
+int __cdecl MONSTER_PollWait(); // 0x004B9180
 int __cdecl D2GFX_CheckUnitPerspective(); // 0x004F5170
 int __cdecl D2GFX_IsHardwareRenderMode(); // 0x004F51C0
 int __stdcall D2GFX_CheckPerspective(); // 0x004F51D0
@@ -439,7 +439,7 @@ int __fastcall GFX_FindCorpseCallback(D2UnitStrc* pUnit, D2UnitStrc* pOther, D2U
 int __fastcall GFX_GetConvertedUnitType(D2UnitStrc* pUnit); // 0x0046D9F0
 int __fastcall GFX_GetConvertedUnitMode(D2UnitStrc* pUnit); // 0x0046DA60
 int __fastcall GFX_GetConvertedClassId(D2UnitStrc* pUnit); // 0x0046DAC0
-int __fastcall sub_0046E100(D2UnitStrc* pUnit, int nOverlay); // 0x0046E100
+int __fastcall GFX_HasOverlay(D2UnitStrc* pUnit, int nOverlay); // 0x0046E100
 int __fastcall GFX_DrawSimpleUnitShadow(D2UnitStrc* pUnit); // 0x00471450
 int __fastcall ROSTER_IsHostileRelation(int nPlayerId, int nOtherId); // 0x0047A070
 int __fastcall ROSTER_IsSameParty(int nUnitId1, int nUnitId2); // 0x0047A520
@@ -463,7 +463,7 @@ int __fastcall GFXUTIL_IsCelOnScreen(D2CelStrc* pCel, int nX, int nY, int nArg4)
 int __fastcall GFXUTIL_InitUnitCelContext(D2GfxDataStrc* pToken, D2UnitStrc* pUnit, int nArg34, int nArg40, int nArg0, int* pItemId, unsigned char nComponent, int nMode); // 0x004DBB50
 int __fastcall GFXUTIL_GetComponentsMaxHeight(D2UnitStrc* pUnit, D2GfxLayerHeaderStrc* pHeader, unsigned char* pLayers, int* pOut, int nDirection, int nFrame); // 0x004DBD30
 int __fastcall sub_004E4120(int nRange); // 0x004E4120
-int __fastcall sub_004F2260_GetSkillCount(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel); // 0x004F2260
+int __fastcall SKILLS_CltEvaluateProgressiveSkillCalc(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel); // 0x004F2260
 int __fastcall CONTROL_IsEnabled(D2WinControlStrc* pControl); // 0x004F9710
 int __fastcall D2Win_10127_SetFont(int nFont); // 0x00502EF0
 int __cdecl D2SOUND_IsEaxEnabled(); // 0x00513B70
@@ -592,7 +592,7 @@ int __stdcall STATES_CheckStateMaskAuraOnUnit(D2UnitStrc* pUnit); // 0x0063A250
 int __stdcall STATES_CheckStateMaskActiveOnUnit(D2UnitStrc* pUnit); // 0x0063A340
 int __stdcall sub_0063B9D0_PlaceItemAt(D2InventoryStrc* pInventory, D2UnitStrc* pItem, int nX, int nY, int nInventoryRecordId, int* pX, int* pY, unsigned char nPage); // 0x0063B9D0
 int __stdcall INVENTORY_PlaceItemAtInventoryPage(D2InventoryStrc* pInventory, D2UnitStrc* pItem, int nX, int nY, int nInventoryRecordId, int bClient, unsigned char nPage); // 0x0063BCC0
-int __stdcall sub_0063BDB0(D2InventoryStrc* pInventory, D2UnitStrc* pItem, int nBodyLoc); // 0x0063BDB0
+int __stdcall INVENTORY_PlaceItemInBodyLoc(D2InventoryStrc* pInventory, D2UnitStrc* pItem, int nBodyLoc); // 0x0063BDB0
 int __stdcall INVENTORY_GetUseableItemFromBeltSlot(D2InventoryStrc* pInventory, D2UnitStrc* pItem, int nSlot, int* pResult); // 0x0063C830
 int __stdcall MONSTERS_IsSandLeaper(D2UnitStrc* pMonster, int bAlwaysReturnFalse); // 0x0063E8D0
 int __stdcall DRLG_GetDistanceToXY(D2UnitStrc* pUnit, int nX, int nY); // 0x006417F0
@@ -658,8 +658,8 @@ void __cdecl AUTOMAP_LoadAutomapLayer(); // 0x00458750
 void __cdecl CMDTBL_RestoreHotkeys(); // 0x00469D50
 void __cdecl sub_00472610(); // 0x00472610
 void __cdecl DLIGHTMAP_RunLightPass(); // 0x00475800
-void __cdecl sub_00477EE0(); // 0x00477EE0
-void __cdecl sub_00480340(); // 0x00480340
+void __cdecl INV_SendLeaveGame(); // 0x00477EE0
+void __cdecl WARDENCLIENT_ResetWarden(); // 0x00480340
 void __cdecl INV_ResetNpcState(); // 0x00487B30
 void __cdecl INV_RestoreSelectedShopButton(); // 0x00488F10
 void __cdecl INV_QuestCodeUpdate(); // 0x0048A540
@@ -673,7 +673,7 @@ void __cdecl TEXT_FillListBox(); // 0x0049E340
 void __cdecl QUESTLOG_FreeQuestCels(); // 0x004A2550
 void __cdecl TEXT_LayoutSlider(); // 0x004A5060
 void __cdecl TEXT_RegisterKeyCaptureHandlers(); // 0x004A5D00
-void __cdecl sub_004AB2F0(); // 0x004AB2F0
+void __cdecl SKILLTREE_SetBlackColor(); // 0x004AB2F0
 void __cdecl NPCMENU_ShowTradeDialog(); // 0x004B2F50
 void __cdecl SOUNDINST_StopSongs(); // 0x004BA8F0
 void __cdecl SOUNDINST_LockSpeechSounds(); // 0x004BAA50
@@ -779,7 +779,7 @@ void __stdcall COLLISION_ResetMask(D2ActiveRoomStrc* pRoom, int nX, int nY, unsi
 void __stdcall COLLISION_ResetMaskWithPattern(D2ActiveRoomStrc* pRoom, int nX, int nY, int nCollisionPattern, int nMask); // 0x0064EC10
 void __stdcall COLLISION_SetMask(D2ActiveRoomStrc* pRoom, int nX, int nY, unsigned short nMask); // 0x0064CB90
 void __stdcall COLLISION_SetMaskWithPattern(D2ActiveRoomStrc* pRoom, int nX, int nY, int nCollisionPattern, int nMask); // 0x0064EA90
-void __stdcall D2COMMON_10190_PATH_SetDistance(D2DynamicPathStrc* pDynamicPath, unsigned char nDistance); // 0x00648E40
+void __stdcall PATH_SetDist(D2DynamicPathStrc* pDynamicPath, unsigned char nDistance); // 0x00648E40
 void __stdcall D2COMMON_10193_PATH_AdjustDirection(D2DynamicPathStrc* pDynamicPath); // 0x00648640
 void __stdcall D2COMMON_10203_PATH_SetRotateFlag(D2DynamicPathStrc* pDynamicPath, int bReset); // 0x00649030
 void __stdcall D2COMMON_10212_PATH_SetMoveFlags(D2UnitStrc* pUnit, int bSet); // 0x006491B0
@@ -859,7 +859,7 @@ void __stdcall WINDOW_OpenSmackCutscene(const char* szFile, int nResolution, voi
 void __stdcall SMemCopy(void* pDst, const void* pSrc, unsigned int nSize); // 0x0041D2A0
 void __stdcall CHATDLG_SetMcpResult(int nValue); // 0x00449BF0
 void __stdcall CHATDLG_SetCharCreateReceived(int nValue); // 0x00449C20
-void __stdcall sub_0048B0A0(D2UnitStrc* pUnit); // 0x0048B0A0
+void __stdcall INV_DrawMercEmptyBodyLocs(D2UnitStrc* pUnit); // 0x0048B0A0
 void __stdcall sub_004A4AD0_Press(int nX, int nY); // 0x004A4AD0
 void __stdcall NPCMENU_SendTradeRequest(int nArg1, int nArg2); // 0x004B2650
 void __stdcall PARTICLE_ResetGfxMotion(D2UnitStrc* pUnit); // 0x004DA000
@@ -889,7 +889,7 @@ void __stdcall DUNGEON_ClientTileDrawPositionToGameCoords(int nX, int nY, int* p
 void __stdcall D2Common_11030(D2UnitStrc* pUnit, int nSkillId, int nLevelBonus); // 0x00647AA0
 void __stdcall PATH_ResetToPreviousType(D2DynamicPathStrc* pDynamicPath); // 0x00648DC0
 extern "C" void __stdcall PATH_SetNewDistance(D2DynamicPathStrc* pDynamicPath, unsigned char nNewDistance); // 0x00648E70
-void __stdcall sub_00649190_SetPathMode(D2UnitStrc* pUnit, int nMode); // 0x00649190
+void __stdcall PATH_SetUnitCollisionPattern(D2UnitStrc* pUnit, int nMode); // 0x00649190
 void __stdcall PATH_SetUnitAliveCollision(D2UnitStrc* pUnit, int bSkip); // 0x00649FF0
 void __stdcall MISSILE_SetAnimSpeed(D2UnitStrc* pMissile, int nAnimSpeed); // 0x0064A690
 void __stdcall PATH_RecacheRoomIfNeeded(D2DynamicPathStrc* pPath); // 0x00650590

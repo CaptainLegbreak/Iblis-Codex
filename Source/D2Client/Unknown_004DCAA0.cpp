@@ -18,7 +18,7 @@ int gnSpeechLevelId;                                                            
 
 int __fastcall SOUNDINST_IsTypeOneSound(void* pEntry);                                                                  // 0x004B9590
 void* __fastcall SOUNDINST_FindSoundHandle(int nId);                                                                     // 0x004B9610
-int __fastcall sub_004B9A00(int nSoundId, D2UnitStrc* pUnit, int nArg2, int nArg3, int nArg4);           // 0x004B9A00
+int __fastcall SOUNDINST_PlaySound(int nSoundId, D2UnitStrc* pUnit, int nArg2, int nArg3, int nArg4);           // 0x004B9A00
 int __fastcall SOUNDINST_GetPosition(void* pEntry);                                                      // 0x004B9D50
 
 unsigned int __cdecl DLIGHTMAP_GetSoundTick(); // 0x00481820
@@ -96,7 +96,7 @@ void __fastcall SOUNDHDR_UpdateLevelSong(unsigned int dwTick)
 // build: symbol ?GAME_GetTickCounter2@* 0x0044DB00
         if (gtTimedHint.bActive2 && GAME_GetTickCounter2() >= gtTimedHint.nEndTickA)
         {
-            sub_004B9A00(gtTimedHint.nSoundId, 0, 0, 0, 0);
+            SOUNDINST_PlaySound(gtTimedHint.nSoundId, 0, 0, 0, 0);
             gtTimedHint.bActive2 = 0;
         }
 
@@ -106,7 +106,7 @@ void __fastcall SOUNDHDR_UpdateLevelSong(unsigned int dwTick)
             D2UnitStrc* pPlayer = CUNIT_GetPlayerUnit();
             if (!CUNIT_IsDeadOrDying(pPlayer))
             {
-                sub_004B9A00(gtTimedHint.nArgE, pPlayer, 0, 0, 0);
+                SOUNDINST_PlaySound(gtTimedHint.nArgE, pPlayer, 0, 0, 0);
             }
 
             gtTimedHint.nArgG = 0;
@@ -130,7 +130,7 @@ void __fastcall SOUNDHDR_UpdateLevelSong(unsigned int dwTick)
         int nValue = *(int*)(sub_00481810() + nOffset);
         int nMode = !SOUNDINST_IsSongPlaying() && !nValue ? 2 : 0;
         SOUNDINST_StopSongs();
-        sub_004B9A00(gnCurrentSongId, 0, 0, nMode, nValue);
+        SOUNDINST_PlaySound(gnCurrentSongId, 0, 0, nMode, nValue);
         gdwSongStartTick = dwTick;
     }
 

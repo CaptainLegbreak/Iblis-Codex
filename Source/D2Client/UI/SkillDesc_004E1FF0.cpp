@@ -1161,7 +1161,7 @@ int __fastcall SKILLDESC_CltDoMissileRows(D2UnitStrc* pUnit, int nSkillId, int n
         return 0;
     }
 
-    const int nCount = sub_004F2260_GetSkillCount(pUnit, nSkillId, nSkillLevel);
+    const int nCount = SKILLS_CltEvaluateProgressiveSkillCalc(pUnit, nSkillId, nSkillLevel);
     if (nCount <= 0)
     {
         return 0;
@@ -1193,7 +1193,7 @@ int __fastcall SKILLDESC_CltDoRepeatMissile(D2UnitStrc* pUnit, int nSkillId, int
         return 0;
     }
 
-    const int nCount = sub_004F2260_GetSkillCount(pUnit, nSkillId, nSkillLevel);
+    const int nCount = SKILLS_CltEvaluateProgressiveSkillCalc(pUnit, nSkillId, nSkillLevel);
     if (nCount <= 0)
     {
         return 0;

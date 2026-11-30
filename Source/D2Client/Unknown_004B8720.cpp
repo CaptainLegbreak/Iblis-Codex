@@ -547,7 +547,7 @@ int __cdecl MONSTER_PollWait()
             INV_ResetNpcCursor();
             gnTradeState = 0;
             MONSTER_CloseWait(0);
-            sub_00477EE0();
+            INV_SendLeaveGame();
             WINMAIN_SetExitApplication(0);
             GAME_SetCinematicExit(1);
             GAME_RequestExit();

@@ -110,7 +110,7 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long nMillisecond
 extern "C" int __stdcall SMemFree(void* pMemory, const char* szFile, int nLine, unsigned int dwFlags); // 0x00412650
 
 
-void __stdcall sub_00649190_SetPathMode(D2UnitStrc* pUnit, int nMode); // 0x00649190
+void __stdcall PATH_SetUnitCollisionPattern(D2UnitStrc* pUnit, int nMode); // 0x00649190
 
 int __stdcall PATH_PlaceUnitAtDestination(D2DynamicPathStrc* pDynamicPath, D2UnitStrc* pUnit, D2ActiveRoomStrc* pRoom, int nX, int nY); // 0x00650BE0
 
@@ -2468,7 +2468,7 @@ int __stdcall CHARSEL_PollConnect(int nUnused)
 
     case 2:
         CHARSEL_UpdateStatus();
-        switch (sub_00432400_GetStatus())
+        switch (MAINMENUS_PollStatus())
         {
         case 0:
 // build: symbol ?MCPCONNECT_SetPacket@* 0x00449E70

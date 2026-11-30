@@ -326,7 +326,7 @@ void EditBoxImplementation::Draw()
 void EditBoxImplementation::SetValue(int nValue)
 {
     char szBuffer[0x14];
-    sprintf(szBuffer, szIntFormat_006D57BC, nValue);
+    sprintf(szBuffer, gszFormatD, nValue);
     if (strlen(szBuffer) > nMaxLength)
     {
         szBuffer[nMaxLength - 1] = 0;
