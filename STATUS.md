@@ -46,8 +46,8 @@ How far the sources are from reading like the original source tree. Byte matchin
 | … in a file with its original name, whole | 328 |
 | … pieces of an original file still split (in 9 files) | 24 |
 | … placeholder files (`Unknown_<address>.cpp`), original file not yet known | 155 |
-| Record definitions private to a source file (`struct`/`union` in a .cpp) | 974 |
-| Unnamed fields (`unk0x..`) in the shared headers | 44 |
+| Record definitions private to a source file (`struct`/`union` in a .cpp) | 958 |
+| Unnamed fields (`unk0x..`) in the shared headers | 45 |
 | Functions with a construct that only forces code generation (volatile tricks, `#pragma optimize`, `__assume`, identical `if`/`else` arms, self-assignments, unused computations) | 25 |
 | Calling-convention shims | 20 |
 | Context copies kept only so the compiler inlines or emits as the original did (`// build: context`) | 2 |
