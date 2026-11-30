@@ -9,6 +9,8 @@ Lane 11's part of COORDINATOR "LANES 1 AND 11: NEW CHATS": (a) different_identif
 
 ### Ready
 
+- lane11/same-type-names-4 70d7a555f (on main #564 df0d490f3): seven placeholder declarations take their definitions' names, same decorated types (BNSEND_SubmitAuthCheck, HELL_AllocExecutableMemory, ARCHIVE_AllocateBufferAndReadFile in Gfx.cpp and UNISYS.CPP, GFX_CreateSplash/CreateBubble, SKILLDESC_GetElementalDamage, SELECT_SetSelectionRect). **VERIFIED acff2d00690cd5448d1ad2a6abd077de6b3eac48**; borrowed code 0, data 199 B. Link debt 4,959 -> 4,951 (different_identifier D2Client 1220->1215, D2BNClient 19->18, D2CMP 15->14, D2Lang 6->5); rose: none. auditguard: no rise; namecount: no unit moves. Clean against same-type-names-2, -3 and lane 1's open branches; lane12 bulk-headers-fog-2/-storm-2/-d2gfx-2/-d2lang-2 conflict with main itself in the same files.
+
 - lane11/same-type-names-3 8d2dcab2a (on main #564 df0d490f3; replaces same-type-names-1, which conflicted after #564): sgptDataTable -> sgptDataTables, gfHasCharEntries, gpAct, gnAutomapHeight and CharSel.cpp's three progressive-state bounds; D2Direct3D part dropped (lane 1 renamed gpD3DDevice in d3d-debt), D2Sound GUIDs already on main. **VERIFIED cf65b76c16a7013273581a3c0300780a4dd613e0**; borrowed code 0, data 199 B, 14,927/14,927 placed. Link debt 4,959 -> 4,948 (different_identifier D2Client 1220->1214, D2Launch 272->270; placeholder 456->453); rose: none. auditguard: no rise; namecount: no unit moves. Clean against same-type-names-2 and open lane 1/12/13 branches (lane12 bulk-headers-d2lang-2 and -d2multi-2 conflict with main itself).
 
 - lane11/same-type-names-2 601b170d9 (on main #563 b2d239d89): 25 declarations take their definitions' names, same decorated type (D2Client, D2Game, D2Launch, D2Multi). **VERIFIED 915fa66d36b8bec878528bec15fc776f4affc0a1**; borrowed code 0, data 199 B, 14,927/14,927 placed. Link debt 5,307 -> 5,204 (different_identifier D2Client 1220->1156, D2Game 117->115, D2Launch 272->241, D2Multi 178->172); rose: none. auditguard: no rise. Clean against main #564 and same-type-names-1. Conflicts with lane12/bulk-headers-d2multi-2 (Unknown_004059D0.cpp) and lane12/bulk-rename-d2client-2 (Unknown_00482C70.cpp, Unknown_004F1430.cpp); left for the coordinator.
@@ -238,6 +240,8 @@ Lane 11's part of COORDINATOR "LANES 1 AND 11: NEW CHATS": (a) different_identif
 - Sun Nov 29 21:27 PST 2026: **Question (pile 3):** where are names.json and Blizzard's lists in docs/names/? Neither is in main (#557), on coord, or in this workspace. If they are on your machine, could you push them (or say where)? Parked; doing backlog meanwhile.
 
 ### Status
+
+- 15:28 PT: same-type-names-4 Ready (VERIFIED acff2d00). Of the 21 same-type different_identifier pairs left after -2/-3, the rest stay: four are folded bodies under another function's name (ITEMS_DropGoldPileExt, ACT2Q2/ACT3Q5, D2COMMON_10254_Return0, SEED_/UNITS_ helpers), d3dCore's three are lane 1's, and ToDecibels, IsValid, gnWideWidth, gtSymbolLockB, gszInventorySource change a unit. Next: the different_identifier pairs whose types differ only by const/signedness, read one by one.
 
 - 15:08 PT: same-type-names-1 rebuilt on #564 as same-type-names-3 and Ready (VERIFIED cf65b76c). Main #564 baseline: VERIFIED 6b2fbb26, link debt 4,959. Next: the remaining different_identifier declarations with matching types in D2Client (1,214).
 
