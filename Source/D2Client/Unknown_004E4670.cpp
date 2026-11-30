@@ -941,7 +941,7 @@ static int SKILLDESC_GetSetBonusCount(unsigned int nSetItemMask)
     return gaSetMaskToBonusMappingTable[nSetItemMask];
 }
 
-void __fastcall sub_004E5A10_UseBonusCount(int nCount);
+void __fastcall sub_004E5A10_UseBonusCount(int nCount); // 0x004E5A10
 
 void __stdcall sub_004E5A10_Emit(int nUnused, unsigned int nSetItemMask)
 {

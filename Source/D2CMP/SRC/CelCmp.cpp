@@ -982,7 +982,7 @@ extern const char gszCelCmp[]; // 0x006E5DD0
 
 struct D2CelStrc;
 
-extern "C" int __cdecl sub_00517ABB_BitScanForward1(unsigned int nValue);
+extern "C" int __cdecl sub_00517ABB_BitScanForward1(unsigned int nValue); // 0x00517ABB
 
 extern "C" const char gszEmptyAssertText;                                                                   // 0x006CC837
 

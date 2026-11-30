@@ -658,7 +658,7 @@ struct D2StormListStrc {
  D2StormLinkStrc m_terminator;
  D2StormLinkStrc* sub_0051752F_GetLink(char* node);
  void sub_00517546_Initialize(int offset);
- void sub_0051755C_LinkNode(char* node,unsigned int linkType,char* existing);
+ void sub_0051755C_LinkNode(char* node,unsigned int linkType,char* existing); // 0x0051755C
  char* sub_005175CB_Next(char* node);
  char* sub_00517607_RawNext(char* node);
  char* sub_00517669_NewNode(unsigned int linkType,unsigned int extraBytes,unsigned int flags);
@@ -702,7 +702,7 @@ struct D2StormRecordStrc {
  int unk0x08;
 // 0x00517520
  D2StormRecordStrc() {tLink.m_prevlink=0;tLink.m_next=0;}
- void sub_005176B4_Release(unsigned int flags);
+ void sub_005176B4_Release(unsigned int flags); // 0x005176B4
 };
 inline void* operator new(unsigned int,void* p) throw() {return p;}
 
@@ -742,7 +742,7 @@ struct D2List0051755CStrc
     D2Link0051755CStrc m_terminator;
 
     D2Link0051755CStrc* sub_0051752F_Link(D2Node0051755CStrc* pNode); // 0x0051752F
-    void sub_0051755C_LinkNode(D2Node0051755CStrc* pNode, int nLinkType, D2Node0051755CStrc* pExisting);
+    void sub_0051755C_LinkNode(D2Node0051755CStrc* pNode, int nLinkType, D2Node0051755CStrc* pExisting); // 0x0051755C
 };
 
 // 0x0051755C

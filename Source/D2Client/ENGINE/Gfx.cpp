@@ -241,7 +241,7 @@ extern "C" size_t __cdecl strlen(const char* szString);
 extern "C" char* __cdecl strcpy(char* szDest, const char* szSource);
 extern "C" char* __cdecl strncpy(char* szDest, const char* szSource, unsigned int nCount);
 extern "C" char* __cdecl _strlwr(char* szString);
-void* __fastcall sub_00517079_LoadFile(void* hArchive, const char* szFileName, unsigned int* pnSize, const char* szFile, int nLine);
+void* __fastcall sub_00517079_LoadFile(void* hArchive, const char* szFileName, unsigned int* pnSize, const char* szFile, int nLine); // 0x00517079
 void __stdcall sub_M274_EmitBuildPath(char* szPath, int nMode);
 
 static unsigned int GFX_HashName(const char* szName);

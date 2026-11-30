@@ -1271,7 +1271,7 @@ extern unsigned int gnTickCounter_007A0498; // 0x007A0498
 
 
 
-extern "C" Auxiliary* __cdecl sub_004646A0_GetAuxiliary();
+extern "C" Auxiliary* __cdecl sub_004646A0_GetAuxiliary(); // 0x004646A0
 
 extern "C" void __stdcall ENVIRONMENT_InitializeEnvironment(Context* context,Auxiliary* auxiliary,int mode,int angle,int flag); // 0x0061C240
 

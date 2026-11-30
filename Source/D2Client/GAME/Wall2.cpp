@@ -726,7 +726,7 @@ struct D2FloorTileViewStrc
     int nMaxY;
     int nOffsetX;
     int nOffsetY;
-    void __thiscall sub_004DE410_DrawFloorTile(D2TileStrc* pTile, int nArg, int nScreenX, int nScreenY, int nX, int nY);
+    void __thiscall sub_004DE410_DrawFloorTile(D2TileStrc* pTile, int nArg, int nScreenX, int nScreenY, int nX, int nY); // 0x004DE410
     void __thiscall DrawTileAt(int nX, int nY); // 0x004DE630
     void __thiscall DrawTileTriple(int nX, int nY, int nStepX, int nStepY); // 0x004DE6C0
     void __thiscall UpdateView(void* pArgument); // 0x004DE730

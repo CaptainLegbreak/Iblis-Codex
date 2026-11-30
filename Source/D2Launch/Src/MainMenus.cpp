@@ -352,9 +352,9 @@ int gbConnectCancelled; // 0x007795F4
 
 struct UiControl;
 
-extern "C" int __cdecl sub_00525150_Language();
+extern "C" int __cdecl sub_00525150_Language(); // 0x00525150
 
-extern "C" void __fastcall sub_004F9740_ControlFlag(UiControl* control,int value);
+extern "C" void __fastcall sub_004F9740_ControlFlag(UiControl* control,int value); // 0x004F9740
 
 extern "C" UiControl* gControl;
 

@@ -57,7 +57,7 @@ struct D2CmpTileInfoStrc;
 
 D2TileListHeaderStrc* __cdecl TileAllocSubTile(); // 0x006094B0
 
-void __fastcall sub_005179B3_ConvertCelPixels(void* pDst, void* pSrc, int nRows, unsigned int nSrcSize, unsigned int nWidth, int nRows2);
+void __fastcall sub_005179B3_ConvertCelPixels(void* pDst, void* pSrc, int nRows, unsigned int nSrcSize, unsigned int nWidth, int nRows2); // 0x005179B3
 
 extern D2CmpSubTilePosStrc gatSubTilePositions[25]; // 0x00743500
 

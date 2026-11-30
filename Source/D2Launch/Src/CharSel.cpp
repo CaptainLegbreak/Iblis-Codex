@@ -339,7 +339,7 @@ void __cdecl CHARSEL_UpdateStatus(); // 0x0043A270
 
 
 
-D2CompositeUnitStrc* __stdcall sub_005066C0_CreateComposite(int nSel, int nMode, unsigned char* pFlags, unsigned char* pColors);
+D2CompositeUnitStrc* __stdcall sub_005066C0_CreateComposite(int nSel, int nMode, unsigned char* pFlags, unsigned char* pColors); // 0x005066C0
 
 char* gpszName; // 0x00779DB0
 
@@ -401,7 +401,7 @@ void __fastcall TEXTBOX_AddUtf8TextColored(D2WinControlStrc* pTextBox, const cha
 
 void __cdecl CHARSEL_ShowMessage(); // 0x0043A5D0
 
-void __cdecl sub_00438F70();
+void __cdecl sub_00438F70(); // 0x00438F70
 
 extern D2ComInterfaceStrc* gpFuncTable; // 0x0077ABF0
 

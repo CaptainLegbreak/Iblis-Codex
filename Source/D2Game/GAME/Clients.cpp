@@ -151,7 +151,7 @@ struct D2CharacterPreviewRecordStrc
 
 #pragma pack(pop)
 
-void __stdcall sub_0063E510_FillInventoryTables(D2UnitStrc* pUnit, unsigned char* pTableA, unsigned char* pTableB);
+void __stdcall sub_0063E510_FillInventoryTables(D2UnitStrc* pUnit, unsigned char* pTableA, unsigned char* pTableB); // 0x0063E510
 extern "C" char* __cdecl strcpy(char*, const char*);
 
 
