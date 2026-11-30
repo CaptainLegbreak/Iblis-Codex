@@ -2,7 +2,7 @@
 """Look for a plain source form of one function that compiles to the original without its forcing construct.
 
   python tools/variants.py Source/<unit>.cpp 0x<VA> [--depth 2] [--max 400] [--log FILE] [--dry] [--no-strip]
-                                                    [--only swap,decl,temp,global,scope,early,switch,sign]
+                                                    [--only swap,decl,temp,global,scope,early,switch,sign,loop,dead]
                                                     [--try FILE]
 
 The function is the one under the unit's `// 0x<VA>` marker. The tool
@@ -28,8 +28,9 @@ The function is the one under the unit's `// 0x<VA>` marker. The tool
    (an unused computation; see DEAD_ORIGINAL there), so an equal result is a finding to report and not a plain form:
      loop    a counted loop with an empty body (`for (int nK = 0; nK < 4; ++nK) { }`) is put ahead of one statement
              or at the end of one block: the trace of a computation whose only use the original's release build
-             compiled out. Where it is equal, an unused local set from `a && b` or `c ? x : y` is worth trying by
-             hand in the same place (--try)
+             compiled out
+     dead    the same with an unused local set from a condition (`const bool bUnused = p1 && p2;` on the function's
+             first two parameters) in place of the loop
 3. compiles each with `env -u TMPDIR WINEDEBUG=-all python tools/build.py --compile-only --files <unit>` and reads
    out/obj/<unit>.json. A variant is equal when every function of the unit is;
 4. keeps the first equal variant in the unit's file and stops; if there is none, the file is left as it was.
@@ -404,6 +405,8 @@ def gen_loop(f):
     a, b = body_span(f)
     loop = "for (int nK = 0; nK < 4; ++nK) { }"
     for (x, y) in blocks(f, a, b):
+        if re.search(r"[=,({]\s*\{$", f[:x]):
+            continue                                           # an initialiser list, not a block of statements
         st = statements(f, x, y)
         for n, p in enumerate(st):
             if re.match(r"(?:case\b|default\s*:|else\b)", f[p[1]:]):
@@ -415,7 +418,18 @@ def gen_loop(f):
             yield ("empty loop after `%s`" % short(f[st[-1][1]:st[-1][2]]), f[:st[-1][2]] + "\n" + loop + f[st[-1][2]:])
 
 
-GEN = {"loop": gen_loop, "swap": gen_swap, "decl": gen_decl, "temp": gen_temp, "global": gen_global, "scope": gen_scope,
+def gen_dead(f):
+    """Like gen_loop with an unused local set from a condition on the function's first two parameters."""
+    a, b = body_span(f)
+    names = [m.group(1) for m in re.finditer(r"([A-Za-z_]\w*)\s*(?:,|$)", f[f.index("(") + 1:f.rindex(")", 0, a)])]
+    if len(names) < 2:
+        return
+    dead = "const bool bUnused = %s && %s;" % (names[0], names[1])
+    for d, g in gen_loop(f):
+        yield d.replace("empty loop", "unused local"), g.replace("for (int nK = 0; nK < 4; ++nK) { }", dead)
+
+
+GEN = {"loop": gen_loop, "dead": gen_dead, "swap": gen_swap, "decl": gen_decl, "temp": gen_temp, "global": gen_global, "scope": gen_scope,
        "early": gen_early, "switch": gen_switch, "sign": gen_sign}
 
 

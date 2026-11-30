@@ -219,7 +219,21 @@ def unused_computation(b):
 # counted loop or an unused local of the same kind leaves no bytes, only the changed order these functions show. The
 # source has an empty counted loop at each of the three and says there what is not known: what the original computed,
 # and (outside Window) whether it was a loop or a local.
-DEAD_ORIGINAL = {0x004F82D0, 0x005AF170, 0x00651040}
+# Two more on the same evidence (the coordinator, 2026-11-30 11:30 PT: a function joins when its construct comes out,
+# an unused computation at one spot is equal, and every plain form tried is not). Both had a volatile read. In each a
+# local is loaded, the unused computation stands after it, and then the local is used; the local then stays a
+# variable instead of being folded into its use, which is what the original shows.
+# 0x65EA50 ITEMMODS_AddPropertyToItemStatList (D2Common ItemMods.cpp), between `nShift` and the stat write of the set
+# arm: equal at 1 of 28 statement boundaries with an empty loop (8 loop forms there), with 6 of 6 unused locals set
+# from a condition, and with `D2_ASSERT(pStatList)`, which the compiler can prove from the function's own null test;
+# 36 other plain forms are not equal. The original loads cl first and leaves nValue in its stack slot.
+# 0x5B2830 MONSTERSPAWN_SpawnMinionParty (D2Game MonsterSpawn.cpp), between the load of the record count and the
+# minion range test: equal at 1 of 46 boundaries with an empty loop, with an unused local set from a condition, with
+# the unused result of the inline record lookup, and with 3 of 3 asserts the compiler can prove; 6 plain forms of the
+# range test are not equal. The original loads the count into ecx before the comparison.
+# Not in the set, because it does not meet that bar: 0x4B8100 DIALOG_DrawDialog is equal with an empty loop at 34 of
+# its 52 boundaries, so the loop there marks no spot; it keeps its volatile read and counts as forced.
+DEAD_ORIGINAL = {0x004F82D0, 0x005AF170, 0x00651040, 0x0065EA50, 0x005B2830}
 
 
 def constructs(a):
