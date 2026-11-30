@@ -663,6 +663,8 @@ Note for item 3, from lane 2: in inv_0048BC10 and inv_0048DD90 (lane 4's), the g
 
 ## Merge log (newest first)
 
+#557 (j310, 17:05 PT): **lane 4's item-gfx-context, fixed by the coordinator.** It took 10 names out ahead of ITEM_HandleItemFromBody (0x004C3760, whose file-name literal is made at the function, so no pin protects it). Measured: the function is equal with 53-56 names fewer ahead of it; 22 declarations nothing in Item.cpp uses (54 names) went. Row added to docs/declaration-order.md. Game.exe identical, 0 not all equal.
+
 #556 (j309, 16:25 PT): second-sweep recoveries: names-d2client-data-1 (lane 11); create-game-packet (lane 4); data-gfx-settings, data-names-chatdlg (lane 2); files-strays (lane 6). Coordinator-resolved: data_plan.json, TileLib.cpp. **Held again, for lane 1 (the new owner):** lane4/item-gfx-context (UNIT/Item.cpp) and lane9/structs-d2direct3d-tiles (Unknown_006B7FD0.cpp): each flips a count-sensitive unit on the newest main; pin the unit (lane 8's pin-inv method), then post. Game.exe identical, 0 not all equal.
 
 #555 (j308, 15:20 PT): bitmasks-const follow-up (lane 1); client-data-553, dup-data-2 (lane 13); names-d2client-placeholder-3 follow-up (lane 11). Game.exe identical, 0 not all equal. First round with four lanes.
