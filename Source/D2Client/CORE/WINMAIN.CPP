@@ -1797,7 +1797,7 @@ int __stdcall SCMD_WindowProc(void* hWnd, unsigned int uMessage, unsigned int wP
 
 void* __stdcall D2Win_GetArchive(int nArg); // 0x004FAC80
 
-void __stdcall DATATBLS_LoadAllTxts(void* pArg, int bArg); // 0x00619300
+void __stdcall DataTablesInitAll(void* pArg, int bArg); // 0x00619300
 
 
 void __cdecl GAME_FreeLngModule(); // 0x00451290
@@ -1936,7 +1936,7 @@ int __stdcall WINMAIN_LauncherRun(void* hInstance, D2ConfigStrc* pRecord)
     int nLanguage;
 // build: symbol ?STRTABLE_GetLanguageInfoField@* 0x00525260
     STRTABLE_GetLanguageInfoField(&nLanguage, 0);
-    DATATBLS_LoadAllTxts(D2Win_GetArchive(0), pRecord->dwGameType == 6);
+    DataTablesInitAll(D2Win_GetArchive(0), pRecord->dwGameType == 6);
 // build: symbol ?gnClientLaunchState@* 0x0070EE4C
     gnClientLaunchState = 3;
 // build: symbol ?gbExitApplication@* 0x0070EE8C

@@ -2168,7 +2168,7 @@ void __stdcall DATATBLS_UnloadAllBins()
 }
 
 // 0x00619300
-void __stdcall DATATBLS_LoadAllTxts(void* hArchive, int bLoadFiles, int extra)
+void __stdcall DataTablesInitAll(void* hArchive, int bLoadFiles, int extra)
 {
     DATATBLS_LoadSomeTxts(hArchive);
     DATATBLS_LoadItemTypesTxt(hArchive);

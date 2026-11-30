@@ -2366,7 +2366,7 @@
     {
      "va": "0x00459020",
      "length": 278,
-     "name": "?AUTOMAP_UpdateAutomapReveal@@YAXXZ"
+     "name": "?AutoMapUpdate@@YAXXZ"
     },
     {
      "va": "0x00459140",
@@ -14714,7 +14714,7 @@
     {
      "va": "0x004547B0",
      "length": 132,
-     "name": "?UI_FreeLoadingScreen@@YIXXZ"
+     "name": "?UICloseLoadScreen@@YIXXZ"
     },
     {
      "va": "0x00454840",
@@ -61634,7 +61634,7 @@
     {
      "va": "0x00619300",
      "length": 404,
-     "name": "?DATATBLS_LoadAllTxts@@YGXPAXHH@Z"
+     "name": "?DataTablesInitAll@@YGXPAXHH@Z"
     },
     {
      "va": "0x00625560",
@@ -62098,7 +62098,7 @@
     {
      "va": "0x0061AEF0",
      "length": 22,
-     "name": "DUNGEON_AnimateTiles"
+     "name": "DungeonAnimateTiles"
     },
     {
      "va": "0x0061AF10",

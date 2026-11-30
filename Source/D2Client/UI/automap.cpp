@@ -2655,7 +2655,7 @@ void __stdcall AUTOMAP_RevealRoomTiles(D2ActiveRoomStrc* pActiveRoom, int bRevea
 }
 
 // 0x00459020
-void __cdecl AUTOMAP_UpdateAutomapReveal()
+void __cdecl AutoMapUpdate()
 {
     if (gnRevealSkip)
     {

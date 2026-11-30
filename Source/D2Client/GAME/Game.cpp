@@ -2662,14 +2662,14 @@ void __cdecl GAME_UpdateGameState()
     gdwTickCount_007A048C = GetTickCount();
     GAME_InitRooms();
     CUNIT_ResetUnitTables();
-    DUNGEON_AnimateTiles(CUNIT_GetPlayerRoom());
+    DungeonAnimateTiles(CUNIT_GetPlayerRoom());
 // build: symbol ?VIEW_UpdateTimers@* 0x0046BEB0
     VIEW_UpdateTimers();
     GFX_PreloadTick(1);
     if (ENVIRONMENT_UpdatePeriodOfDay(gpAct, CUNIT_GetPlayerRoom()))
         CUNIT_UpdateObjectsForPeriod();
     DRLGACTIVATE_Update(DUNGEON_GetDrlgFromAct(gpAct));
-    AUTOMAP_UpdateAutomapReveal();
+    AutoMapUpdate();
     if (++gnTickCounter_007A0498 % 13 == 0)
         DUNGEON_UpdateAndFreeInactiveRooms(gpAct);
 }
@@ -2755,7 +2755,7 @@ unsigned int __cdecl GAME_GetLevelBlankScreen()
 // 0x0044C990
 void __fastcall GAME_DrawGameView(int bNoCursor)
 {
-    UI_FreeLoadingScreen();
+    UICloseLoadScreen();
     if (WINDOW_GetState())
         return;
 
@@ -4093,7 +4093,7 @@ int __stdcall GAME_LoadingTimerCallback(void* pArg)
     int bResult = 0;
     if (GAME_IsTimerExpired(&gtLoadingTimer))
     {
-        UI_FreeLoadingScreen();
+        UICloseLoadScreen();
         bResult = 1;
     }
     else
@@ -5582,7 +5582,7 @@ void __cdecl GAME_DrawLevelLoadingScreen()
 void __cdecl GAME_LoadLoadingScreen()
 {
     char szPath[0x104];
-    UI_FreeLoadingScreen();
+    UICloseLoadScreen();
     GAME_LoadLoadingPalette();
     if (STRTABLE_GetLanguage())
     {
