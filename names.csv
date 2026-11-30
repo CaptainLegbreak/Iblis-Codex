@@ -7054,7 +7054,7 @@ address,name,source,alias
 0x00523A10,GRID_HashCDKey,inferred,
 0x00523AA0,GAME_GetExeInfo,inferred,
 0x00523AB0,GRID_GetCDKey,inferred,
-0x00523AC0,GRID_InitShaContext,inferred,
+0x00523AC0,BSHA_Init,inferred,
 0x00523AF0,BSHA_Transform,inferred,
 0x00524140,BSHA_Update,inferred,
 0x005241A0,BSHA_ClearContexts,inferred,

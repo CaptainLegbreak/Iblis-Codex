@@ -37221,6 +37221,21 @@
    "rank": 0,
    "functions": [
     {
+     "va": "0x00523AC0",
+     "length": 43,
+     "name": "?BSHA_Init@@YAXPAUD2BnHashCtxStrc@@@Z"
+    },
+    {
+     "va": "0x00523AF0",
+     "length": 1601,
+     "name": "?BSHA_Transform@@YGXPAUD2BnHashCtxStrc@@@Z"
+    },
+    {
+     "va": "0x00524140",
+     "length": 85,
+     "name": "?BSHA_Update@@YGXPAUD2BnHashCtxStrc@@PBXH@Z"
+    },
+    {
      "va": "0x005241A0",
      "length": 21,
      "name": "?BSHA_ClearContexts@@YAXXZ"
@@ -37323,31 +37338,6 @@
     {
      "va": "0x00523AB0",
      "length": 15
-    },
-    {
-     "va": "0x00523AC0",
-     "length": 43,
-     "name": "?GRID_InitShaContext@@YAXPAUD2BnHashCtxStrc@@@Z"
-    }
-   ]
-  },
-  {
-   "file": "Source/Bnclient/Unknown_00523AF0.cpp",
-   "rank": 1,
-   "functions": [
-    {
-     "va": "0x00523AF0",
-     "length": 1601
-    }
-   ]
-  },
-  {
-   "file": "Source/Bnclient/Unknown_00524140.cpp",
-   "rank": 1,
-   "functions": [
-    {
-     "va": "0x00524140",
-     "length": 85
     }
    ]
   },
