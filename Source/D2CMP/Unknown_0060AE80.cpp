@@ -33,19 +33,6 @@ struct D2BitBufferInitStrc
 
 void* __cdecl sub_006829C0_Copy(void* dest,const void* source,unsigned int size); // 0x006829C0
 
-
-// 0x0060AE80
-static unsigned int GetCelDataHashKey(const char* szName)
-{
-    unsigned int nHash = SStrHash(szName, 1, 0);
-    return ((nHash ^ (nHash >> 8)) ^ ((nHash ^ (nHash >> 8)) >> 16)) & 0x1FF;
-}
-
-unsigned int __fastcall sub_M383_Emit_0060AE80(int nAdd, const char* szName)
-{
-    return GetCelDataHashKey(szName) + nAdd * 3;
-}
-
 // 0x0060B130
 void __cdecl sub_0060B130_Nothing()
 {
