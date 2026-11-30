@@ -84,6 +84,7 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(); // 0x00
 
 #include "D2PanelTab.h"
 #include "D2ClientApi.h"
+#include "D2LangDecls.h"
 extern D2PanelTabStrc gaNpcTabs[]; // 0x00722110
 
 
@@ -140,8 +141,6 @@ D2SplittedTextStrc* __stdcall TEXT_BuildTextLines(const Unicode* wszText, int* p
 
 
 void __fastcall SOUNDINST_ArmHint(int nKey, int nGroup, int nOffset, unsigned int nCount); // 0x004B9EF0
-
-int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
 
 D2TextBoxStrc* __stdcall CHAT_GetUsedFromHoverMsg(D2HoverTextStrc* pHoverMsg); // 0x00661200
 

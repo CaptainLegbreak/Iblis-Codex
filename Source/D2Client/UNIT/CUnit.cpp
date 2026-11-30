@@ -38,6 +38,7 @@
 #include "D2ClientUnitSpawn.h"
 #include "D2LanguageNames.h"
 #include "D2GameDecls.h"
+#include "D2LangDecls.h"
 // build: symbol _gaszLanguageNames 0x00711EF4
 
 struct D2PoolSystemStrc;
@@ -336,8 +337,6 @@ extern "C" void* gpGidFileData; // 0x00882744
 extern "C" void* gpClhFileData; // 0x00882750
 
 const Unicode* __fastcall CUNIT_GetMonsterName(D2UnitStrc* pUnit); // 0x00463810
-
-int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
 
 D2MonStatsTxt* __fastcall DATATBLS_GetMonStatsTxtRecord(int nMonsterId); // 0x00451F80
 

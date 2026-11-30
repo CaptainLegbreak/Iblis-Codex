@@ -40,6 +40,7 @@
 #include "D2WinApi2.h"
 #include "D2ClientDecls.h"
 #include "D2ClientApi.h"
+#include "D2LangDecls.h"
 
 #define OFFSET(T,F) ((unsigned int)&(((T*)0)->F))
 
@@ -117,20 +118,6 @@ static bool TEXT_IsLanguageCompatible(int nLangId);
 
 
 void __fastcall SOUNDINST_ArmHint(int nKey, int nGroup, int nOffset, unsigned int nCount); // 0x004B9EF0
-
-int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
-
-
-
-
-
-
-
-
-
-
-
-
 
 // build: symbol _sgptSoundHeaderTable 0x007BC9A0
 

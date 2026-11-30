@@ -39,6 +39,7 @@
 #include "D2McpInfo.h"
 #include "D2GameDecls.h"
 #include "D2GameApi.h"
+#include "D2LangDecls.h"
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
@@ -382,14 +383,6 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(); // 0x00
 extern "C" int __cdecl abs(int nValue);
 
 extern "C" void* __cdecl memmove(void* pDst, const void* pSrc, unsigned int nSize); // 0x00683840
-
-int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
-
-
-
-
-
-
 
 void __fastcall CUNIT_DispatchMouseWheel(int nSteps); // 0x004693B0
 

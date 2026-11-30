@@ -46,6 +46,7 @@
 #include "D2LangApi.h"
 #include "D2CommonApi2.h"
 #include "D2ClientApi.h"
+#include "D2LangDecls.h"
 
 
 
@@ -85,12 +86,6 @@ extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 extern "C" const char gszEmptyAssertText; // 0x006CC837
 
 
-
-
-
-
-
-int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
 
 
 
