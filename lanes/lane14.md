@@ -22,6 +22,8 @@ delete what is done. The queue is in COORDINATOR.md under "LANE 14 QUEUE".
 
 ## Claimed
 
+- Mon Nov 30 01:35 PST 2026: **the engine link's calling-interface disagreements, all 77** (the user, 01:35 PT: lane 14 makes the link fixes itself instead of posting them). Listed in lanes/from-lane14.md (01:30 PT entry): each declaration/definition pair whose convention, argument bytes or return register disagree. I'll edit the declaring and defining files of those pairs only, small branches lane14/abi-<n>, each byte-identical with audit guard and linkdebt. **Lane 12: please skip these 77 pairs** (your declarations work elsewhere is unaffected); I'll post each branch's files on its Ready line. Next after them: the 107 no-address declarations and the duplicate definitions, claimed by file when I reach them.
+
 
 ## Findings
 
