@@ -654,7 +654,7 @@ void __stdcall TileProjectSerialize(D2TileLibraryHeaderStrc* pLibrary, unsigned 
 }
 
 // 0x0060A260
-static inline int TileProjectNormalizeSubTiles(D2TileLibraryEntryStrc* pBlock, unsigned char* pData)
+static inline int TileProjectNormalizeSubTiles(D2TileLibraryEntryStrc* pBlock, char* pData)
 {
     int nSize = pBlock->nBlocks * sizeof(D2GlideTileStrc);
     for (int j = 0; j < pBlock->nBlocks; j++)
@@ -681,14 +681,7 @@ void __stdcall TileProjectNormalize(D2TileLibraryHeaderStrc* pLibrary, D2TileLib
             D2TileLibraryEntryStrc* pBlock = &pLibrary->pFirst[i];
             pBlock->szFilePath = pLibrary->szLibraryName;
             pBlock->pBlocks = (D2GlideTileStrc*)((char*)pLibrary + pBlock->nFileOffset);
-            int nSize = pBlock->nBlocks * sizeof(D2GlideTileStrc);
-            for (int j = 0; j < pBlock->nBlocks; j++)
-            {
-                D2GlideTileStrc* pSub = &pBlock->pBlocks[j];
-                pSub->pData += (int)pData;
-                nSize += pSub->nLength;
-            }
-            pData += nSize;
+            pData += TileProjectNormalizeSubTiles(pBlock, pData);
         }
         pLibrary->dwFlags = (pLibrary->dwFlags & ~2) | 4;
         *ppLibrary = pLibrary;
@@ -781,11 +774,6 @@ static inline int SubTileRecordIsEmpty(const D2GlideTileStrc* pRecord)
         pData++;
     }
     return 1;
-}
-
-int __stdcall sub_M213_Emit_0060A260(D2TileLibraryEntryStrc* pBlock, unsigned char* pData)
-{
-    return TileProjectNormalizeSubTiles(pBlock, pData);
 }
 
 // 0x0060A650

@@ -59745,7 +59745,7 @@
     {
      "va": "0x0060A260",
      "length": 47,
-     "name": "?TileProjectNormalizeSubTiles@@YAHPAUD2CmpTileBlockStrc@@PAE@Z"
+     "name": "?TileProjectNormalizeSubTiles@@YAHPAUD2TileLibraryEntryStrc@@PAD@Z"
     },
     {
      "va": "0x0060A290",

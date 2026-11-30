@@ -12020,7 +12020,7 @@
   ["0x00609FD0", 113, "verified", "?TileProjectGetSerializedSize@@YAHPAUD2CmpTileLibraryStrc@@@Z"],
   ["0x0060A050", 149, "verified"],
   ["0x0060A0F0", 356, "verified"],
-  ["0x0060A260", 47, "verified", "?TileProjectNormalizeSubTiles@@YAHPAUD2CmpTileBlockStrc@@PAE@Z"],
+  ["0x0060A260", 47, "verified", "?TileProjectNormalizeSubTiles@@YAHPAUD2TileLibraryEntryStrc@@PAD@Z"],
   ["0x0060A290", 254, "verified", "TileProjectNormalize"],
   ["0x0060A390", 176, "verified", "TileProjectNormalizeHeaders"],
   ["0x0060A440", 119, "verified", "?TileProjectBuildFindTable@@YIPAUD2TileLibraryHashStrc@@PAUD2CmpTileLibraryStrc@@@Z"],
