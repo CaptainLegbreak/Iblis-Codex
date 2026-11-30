@@ -9,6 +9,7 @@
 #include "D2GlideApi.h"
 #include "D2GdiApi.h"
 #include "D2Direct3DDecls.h"
+#include "D2GdiDecls.h"
 
 struct D2CriticalSectionStrc;
 
@@ -38,7 +39,6 @@ extern "C" __declspec(dllimport) unsigned int __stdcall BinkDDSurfaceType(D2DDSu
 extern "C" __declspec(dllimport) int __stdcall BinkSetSoundSystem(void* pfOpen, unsigned long nParam); // 0x006CC5D4
 extern "C" __declspec(dllimport) void* __stdcall BinkOpenDirectSound(unsigned long nParam); // 0x006CC5D8
 void __cdecl D3D_RenderVideoFrame(); // 0x006BBBF0
-extern int gnRenderHeight; // 0x007C913C
 extern unsigned int gnBinkY; // 0x00989C08
 extern unsigned int gnBinkFlags; // 0x00989C18
 

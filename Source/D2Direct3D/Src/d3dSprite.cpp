@@ -77,6 +77,7 @@ void* gpSpriteOutlineBuffer; // 0x00970F38
 #include "FogApi.h"
 #include "D2GlideApi.h"
 #include "D2DDrawApi.h"
+#include "D2GdiDecls.h"
 
 struct D2CelStrc;
 
@@ -182,8 +183,6 @@ static void __stdcall D3DSPRITE_DrawTexturedQuad(int nOffsetX, int nOffsetY, uns
 extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize);
 
 void __fastcall D3D_PerspectiveTransform(int nX, int nY, int nZ, int* pScreenX, int* pScreenY);                  // 0x006B9860
-
-extern int gnRenderHeight; // 0x007C913C
 
 void __fastcall D3DTEXTURECACHE_MoveToTail(D2TexPoolStrc* pList, int nIndex); // 0x006BA760
 

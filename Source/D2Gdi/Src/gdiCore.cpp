@@ -13,6 +13,7 @@
 #include "D2GlideApi.h"
 #include "D2DDrawApi.h"
 #include "D2Direct3DApi.h"
+#include "D2GdiDecls.h"
 
 extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(D2CriticalSectionStrc* pCriticalSection);
 
@@ -49,9 +50,6 @@ extern "C" __declspec(dllimport) int __stdcall DeleteDC(void* hDC);
 
 void* __cdecl WINDOW_GetWindow(); // 0x004F59A0
 
-extern int gnRenderHeight; // 0x007C913C
-
-
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
 extern const char gszEmptyAssertText; // 0x006CC837
@@ -75,8 +73,6 @@ void* gpSurfaceBits; // 0x007C9154
 void* ghBufferBitmap; // 0x0098A164
 
 void* ghPalette; // 0x0098A160
-
-void __cdecl GDICORE_DeleteGraphicObject();                                                                    // 0x006C8960
 
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(D2CriticalSectionStrc* pCriticalSection);
 
@@ -111,8 +107,6 @@ void __cdecl GDICORE_PerspectiveClearScale(); // 0x006C80A0
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
 
-extern int gnRenderHeight; // 0x007C913C
-
 extern int gnRenderWidth; // 0x007C9138
 
 struct D2CelStrc;
@@ -141,9 +135,6 @@ int __stdcall CelGetWidth(D2CelStrc* pCel); // 0x006018C0
 unsigned int __stdcall CelGetHeight(D2CelStrc* pCel); // 0x006018F0
 int __stdcall CelGetOffsetX(D2CelStrc* pCel); // 0x00601920
 int __stdcall CelGetOffsetY(D2CelStrc* pCel); // 0x00601950
-extern int gnRenderHeight; // 0x007C913C
-
-
 extern const char gszEmptyAssertText; // 0x006CC837
 __declspec(noreturn) void __cdecl exit(int code); // 0x00681E09
 
@@ -152,8 +143,6 @@ int __fastcall GDICORE_DrawImage(void* context, int second, int third, int fourt
 extern "C" __declspec(dllimport) void* __stdcall CreateFontA(int height, int width, int escapement, int orientation, int weight, unsigned long italic, unsigned long underline, unsigned long strikeout, unsigned long charset, unsigned long outPrecision, unsigned long clipPrecision, unsigned long quality, unsigned long pitchAndFamily, const char* face); // 0x006CC0E0
 extern const char gszCourier[]; // 0x006DD52C
 extern "C" __declspec(dllimport) int __stdcall DeleteObject(void* object); // 0x006CC0D4
-extern void* ghGdiDebugFont; // 0x0098A170
-
 extern "C" __declspec(dllimport) int __stdcall wvsprintfA(char* szDest, const char* szFormat, char* args); // 0x006CC4AC
 extern "C" __declspec(dllimport) void* __stdcall GetDC(void* hWnd); // 0x006CC44C
 extern "C" __declspec(dllimport) int __stdcall ReleaseDC(void* hWnd, void* hDC); // 0x006CC448
@@ -166,8 +155,6 @@ extern "C" __declspec(dllimport) int __stdcall DrawTextA(void* hdc, const char* 
 extern "C" __declspec(dllimport) int __stdcall DeleteDC(void* hdc); // 0x006CC0D8
 void* __cdecl GDICORE_GetBufferBitmap(); // 0x006C8020
 extern unsigned long gdwGdiDebugTextColor; // 0x0074C5C0
-extern void* ghGdiDebugFont; // 0x0098A170
-
 int __fastcall GDICORE_Init(D2GfxSettingsStrc* pSettings, D2TileDrawFunctionsStrc* pHelpers); // 0x006C7A70
 int __cdecl GDICORE_Close(); // 0x006C7AB0
 int __fastcall GDICORE_CreateSurface(int nValue, int nArg); // 0x006C7C10
@@ -184,8 +171,6 @@ int __fastcall GDICORE_CelDrawColor(void* pData, int nX, int nY, unsigned int dw
 void __fastcall GDICORE_DrawImageRows(D2GfxDataStrc* pContext, int nX, int nY, int nSkipTop, int nDrawHeight, int nDrawMode); // 0x006C86A0
 void __fastcall GDICORE_DrawShadow(void* pData, int nX, int nY); // 0x006C87E0
 void __fastcall GDICORE_DrawCelClipped(D2GfxDataStrc* pContext, int nX, int nY, const D2BoundsStrc* pClip, int nDrawMode); // 0x006C8750
-void __fastcall GDICORE_DrawAlpha(int nArg1, int nArg2, int a, int b, int c, unsigned char nAlpha); // 0x006C8C00
-void __fastcall GDICORE_GdiDebugPrintf(int nX, int nY, const char* szFormat, char* args); // 0x006C8970
 void __fastcall GDICORE_DrawAt(int nX, int nY); // 0x006C88B0
 void __cdecl GDICORE_ClearCaches(); // 0x006C7AF0
 
@@ -200,9 +185,6 @@ int __cdecl GDICORE_SetOption(); // 0x006C8100
 int __cdecl GDICORE_GetCacheResults(); // 0x006C8190
 D2TileDrawFunctionsStrc* __cdecl GDICORE_GetTileDrawFunctions(); // 0x006C8240
 void __stdcall GDICORE_CelDrawHilight(int nUnused1, int nUnused2); // 0x006C88A0
-void __stdcall GDICORE_DebugDraw(int nUnused1, int nUnused2); // 0x006C8A40
-
-
 extern int gnRenderWidth; // 0x007C9138
 extern unsigned char* gpPixels_007C9154; // 0x007C9154
 
@@ -264,7 +246,6 @@ struct D2RgbQuad006C7FA0Strc;
 extern "C" __declspec(dllimport) int __stdcall DeleteObject(void* hObject);
 
 
-void __cdecl GDICORE_DeleteGraphicObject(); // 0x006C8960
 extern void* ghBufferBitmap; // 0x0098A164
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(D2CriticalSectionStrc* pCriticalSection);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(D2CriticalSectionStrc* pCriticalSection);
@@ -284,7 +265,6 @@ extern "C" __declspec(dllimport) int __stdcall StretchBlt(void* hDest, int nX, i
 extern "C" __declspec(dllimport) int __stdcall GdiFlush();
 extern "C" __declspec(dllimport) int __stdcall DeleteDC(void* hDC);
 void* __cdecl WINDOW_GetWindow(); // 0x004F59A0
-extern int gnRenderHeight; // 0x007C913C
 extern void* ghPalette; // 0x0098A160
 
 
@@ -339,20 +319,6 @@ extern D2GraphicsInterfaceStrc gtGdiGraphicsInterface; // 0x0074C4A8
 
 // Screen width and height for each resolution mode.
 extern int gaGdiResolutionSizes[2][4]; // 0x0074C580
-
-void __fastcall GDISMACK_PlaySmacker(D2SmackRecordStrc* pRecord); // 0x006C9900
-void __fastcall GDI_DrawLine(int, int, int, int, unsigned char, int); // 0x006C8C80
-void __fastcall GDI_UtilDiamond(tagRECT*, int); // 0x006C8F70
-void __fastcall GDI_UtilRect(tagRECT*, int); // 0x006C9030
-void __fastcall GDI_UtilFilledRect(tagRECT*, int); // 0x006C90E0
-void __fastcall GDI_UtilPoint(tagPOINT* pPoint, unsigned char nSize, unsigned char nPaletteIndex); // 0x006C91D0
-void __fastcall GDI_ClearScreen(int enabled); // 0x006C9270
-int __fastcall GDI_ShadowTileDraw(D2TileLibraryEntryStrc*, int, int, void*, int); // 0x006C9290
-int __fastcall GDI_TileDrawTrans(D2TileLibraryEntryStrc*, int, int, unsigned char*, int, int); // 0x006C93A0
-int __fastcall GDI_TileDrawLit(D2TileLibraryEntryStrc*, int, int, unsigned char*, int); // 0x006C94B0
-void __fastcall GDI_FloorTileDraw(D2TileLibraryEntryStrc*, D2GfxLightExStrc*, int, int, int, int, int, int, int); // 0x006C95D0
-void __fastcall GDISMACK_GdiCloseSmacker(D2SmackRecordStrc* pRecord); // 0x006C9640
-void __fastcall GDISMACK_GdiDecodeSmacker(const char*, D2SmackRecordStrc*, unsigned char); // 0x006C9710
 
 int gaGdiResolutionSizes[2][4] = { { 640, 800, 0, 0 }, { 480, 600, 0, 0 } }; // 0x0074C580
 
