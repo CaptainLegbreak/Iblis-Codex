@@ -1211,9 +1211,9 @@ void TEXT_FreeTextLines(D2SplittedTextStrc* pLine)
 }
 
 // 0x0049D3B0
-static inline void TEXT_SetWidthFromWord(D2TextWidthStrc* pRecord)
+static inline void TEXT_ResetScrollSpeed(D2TextBoxStrc* pBox)
 {
-    pRecord->nWidth = pRecord->wWidth;
+    pBox->nSpeed = pBox->f_14;
 }
 
 // 0x0049D3C0
@@ -1221,7 +1221,7 @@ static void TEXT_MeasureTextBox(D2TextBoxStrc* pBox)
 {
     int nMaxWidth = 0;
     pBox->nPos = 0;
-    pBox->nSpeed = pBox->f_14;
+    TEXT_ResetScrollSpeed(pBox);
     for (D2SplittedTextStrc* pLine = pBox->pFirst; pLine; pLine = pLine->pNextLine)
     {
         nMaxWidth = nMaxWidth > D2Win_10121_GetTextWidth(pLine->wszLine) ? nMaxWidth : D2Win_10121_GetTextWidth(pLine->wszLine);
@@ -1270,11 +1270,7 @@ static void TEXT_FreeTextNode(D2TextNodeStrc* pNode)
     FOG_Free(pNode, ".\\UI\\text.cpp", 0x6B6, 0);
 }
 
-void __fastcall sub_M111_Emit_0049D3B0(D2TextWidthStrc* pRecord, int* pDone)
-{
-    TEXT_SetWidthFromWord(pRecord);
-    *pDone = 1;
-}
+
 
 // 0x0049D4D0
 void __stdcall TEXT_FreeTextList(D2TextPanelListStrc* pList)

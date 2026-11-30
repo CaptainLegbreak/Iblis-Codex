@@ -4181,7 +4181,7 @@
   ["0x0049D300", 14, "verified", "?TEXT_GetFieldA4@@YIHPAUD2TextFieldA4Strc@@@Z"],
   ["0x0049D310", 87, "verified", "?TEXT_CopyTextLine@@YGXPAUUnicode@@HPAPBU1@@Z"],
   ["0x0049D370", 58, "verified", "?TEXT_FreeTextLines@@YAXPAUD2TextLineStrc@@@Z"],
-  ["0x0049D3B0", 8, "verified", "?TEXT_SetWidthFromWord@@YAXPAUD2TextWidthStrc@@@Z"],
+  ["0x0049D3B0", 8, "verified", "?TEXT_ResetScrollSpeed@@YAXPAUD2TextBoxStrc@@@Z"],
   ["0x0049D3C0", 73, "verified", "?TEXT_MeasureTextBox@@YAXPAUD2TextBoxStrc@@@Z"],
   ["0x0049D410", 42, "verified", "?TEXT_FreeTextBox@@YGXPAUD2TextBoxStrc@@@Z"],
   ["0x0049D440", 76, "verified", "TEXT_LoadTextSettings"],

@@ -21419,7 +21419,7 @@
     {
      "va": "0x0049D3B0",
      "length": 8,
-     "name": "?TEXT_SetWidthFromWord@@YAXPAUD2TextWidthStrc@@@Z"
+     "name": "?TEXT_ResetScrollSpeed@@YAXPAUD2TextBoxStrc@@@Z"
     },
     {
      "va": "0x0049D3C0",

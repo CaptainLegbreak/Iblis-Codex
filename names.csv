@@ -4092,7 +4092,7 @@ address,name,source,alias
 0x0049D300,TEXT_GetFieldA4,inferred,
 0x0049D310,TEXT_CopyTextLine,inferred,
 0x0049D370,TEXT_FreeTextLines,inferred,
-0x0049D3B0,TEXT_SetWidthFromWord,inferred,
+0x0049D3B0,TEXT_ResetScrollSpeed,inferred,
 0x0049D3C0,TEXT_MeasureTextBox,inferred,
 0x0049D410,TEXT_FreeTextBox,inferred,
 0x0049D440,TEXT_LoadTextSettings,inferred,
