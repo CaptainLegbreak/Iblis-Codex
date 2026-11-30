@@ -1,7 +1,7 @@
 #include "D2BnCryptTypes.h"
 
 extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize);
-extern D2BnHashCtxStrc gatBnHashCtx[];                                                              // 0x00882760
+D2BnHashCtxStrc gatBnHashCtx[3]; // 0x00882760
 void __stdcall BSHA_Transform(D2BnHashCtxStrc* pCtx);                                           // 0x00523AF0
 
 static void __stdcall BSHA_Update(D2BnHashCtxStrc* pCtx, const void* pData, int nLength);

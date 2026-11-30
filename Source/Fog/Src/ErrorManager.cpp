@@ -151,9 +151,7 @@ extern "C" const char gszInternalCheckHost[]; // 0x006FF994
 
 extern "C" const D2GuidStrc gtKnownFolderId; // 0x006CCA6C
 
-extern const double gdDaysPerYear; // 0x006CCC08
 
-extern const double gdDaysPerMonth; // 0x006CCC10
 
 struct D2FileTimeStrc;
 
@@ -1591,7 +1589,7 @@ int __fastcall ERRORMANAGER_GetJulianDay(int nYear, int nMonth, int nDay)
         --nJulYear;
         nJulMonth = nMonth + 13;
     }
-    int nJul = (int)(floor(gdDaysPerYear * nJulYear) + floor(gdDaysPerMonth * nJulMonth) + nDay + 1720995.0);
+    int nJul = (int)(floor(365.25 * nJulYear) + floor(30.6001 * nJulMonth) + nDay + 1720995.0);
     if (nDay + 31 * (nMonth + 12 * nYear) >= 588829)
     {
         const int nAdjust = (int)(0.01 * nJulYear);
