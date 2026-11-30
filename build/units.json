@@ -13232,7 +13232,7 @@
     {
      "va": "0x00476BC0",
      "length": 370,
-     "name": "?VIEW_PrepareSceneLighting@@YIXPAUD2ViewStrc@@@Z"
+     "name": "?ViewDraw2@@YIXPAUD2ViewStrc@@@Z"
     },
     {
      "va": "0x00476D40",
@@ -14801,7 +14801,7 @@
     {
      "va": "0x004565E0",
      "length": 527,
-     "name": "?UI_DrawLoadingScreen@@YIXH@Z"
+     "name": "?UIDrawLoadScreen@@YIXH@Z"
     },
     {
      "va": "0x004567F0",
@@ -21270,7 +21270,7 @@
     {
      "va": "0x00482260",
      "length": 73,
-     "name": "?SOUNDHDR_UpdateSoundSystem@@YIXH@Z"
+     "name": "?SoundProcessTick@@YIXH@Z"
     },
     {
      "va": "0x004822B0",

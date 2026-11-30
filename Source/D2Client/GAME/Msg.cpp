@@ -207,7 +207,7 @@ void __fastcall MSG_ShowProgressSteps(int nDone, int nTotal)
             gnProgress = 0;
         else
             gnProgress = (nPosition * 0x100) / nDivisor;
-        UI_DrawLoadingScreen(0);
+        UIDrawLoadScreen(0);
         Sleep(250);
         ++nPosition;
     }

@@ -1518,7 +1518,7 @@ void __fastcall INV_SendGameLogon(unsigned short wJoinId, int nServerHash); // 0
 
 int __cdecl DLIGHTMAP_GetClientFlags(); // 0x0047A990
 
-void __fastcall SOUNDHDR_UpdateSoundSystem(int); // 0x00482260
+void __fastcall SoundProcessTick(int); // 0x00482260
 
 void __cdecl SOUNDHDR_ShutdownSound(); // 0x00482940
 
@@ -2784,7 +2784,7 @@ void __fastcall GAME_DrawGameView(int bNoCursor)
     D2Win_10179_UpdatePaletteFlash();
     AUTOMAP_UpdateAutomapOrigin();
     if (UI_GetPanelSlideMode() != 3)
-        VIEW_PrepareSceneLighting(gpClientView);
+        ViewDraw2(gpClientView);
     UI_DrawUIPanels(gpClientView);
     D2Win_UpdateAndDraw();
     sub_00468820_Nop(10, 10);
@@ -3918,7 +3918,7 @@ void __fastcall GAME_LoadAct(unsigned char nAct, unsigned int dwGameSeed, unsign
 
     gbEnvironmentPending = 0;
     UI_SetLoadingAct(nAct);
-    UI_DrawLoadingScreen(1);
+    UIDrawLoadScreen(1);
 
     *gpAutomapRecord = D2AutomapRecordStrc();
     gpAutomapRecord->nGameSeed = dwGameSeed;
@@ -4019,8 +4019,8 @@ void __cdecl GAME_InitGameState()
 // build: symbol ?MINIPANEL_LoadResolution@* 0x0047F1D0
     MINIPANEL_LoadResolution();
     GAME_LoadLoadingScreen();
-// build: symbol ?UI_DrawLoadingScreen@* 0x004565E0
-    UI_DrawLoadingScreen(1);
+// build: symbol ?UIDrawLoadScreen@* 0x004565E0
+    UIDrawLoadScreen(1);
     if (gnGameType == 7 || gnGameType == 9 || gnGameType == 6 || gnGameType == 8)
         MSG_UploadSaveFile(1);
     FAULT_ExchangeRecordHandler(GAME_DestroyWindowAndGfx);
@@ -5039,7 +5039,7 @@ int __cdecl GAME_RunGameSession()
         INV_SendGameLogon(gwJoinId,gnServerHash);
         if(gnGameType==2 || gnGameType==3)WARDENCLIENT_InitWarden(gnServerHash);
     }
-    SOUNDHDR_UpdateSoundSystem(gpClientConfig->bSoundBackground);
+    SoundProcessTick(gpClientConfig->bSoundBackground);
     GAME_InitGameState();
     if(RECORD_IsRecordingEnabled() || RECORD_IsPlaybackEnabled())
     {

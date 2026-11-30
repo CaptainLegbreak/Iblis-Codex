@@ -701,7 +701,7 @@ void __fastcall CHARSEL_SetFlagBit2(int bSet); // 0x0043C6A0
 void __fastcall UI_BuildItemHoverName(D2UnitStrc* pUnit, int nA, int nB); // 0x004527D0
 void __fastcall UI_TogglePanelHandlers(int bSet); // 0x004545C0
 void __fastcall UI_ClearPanelHandlers(int nUIVar); // 0x00455AE0
-void __fastcall UI_DrawLoadingScreen(int bAdvanceFrame); // 0x004565E0
+void __fastcall UIDrawLoadScreen(int bAdvanceFrame); // 0x004565E0
 void __fastcall AUTOMAP_RefreshItemStats(D2UnitStrc* pUnit); // 0x0045D3E0
 void __fastcall PLAYER_InitClientPlayer(D2UnitStrc* pUnit, D2ActiveRoomStrc* pRoom, int nX, int nY); // 0x00460BF0
 void __fastcall PLAYER_FreeClientPlayer(D2UnitStrc* pUnit); // 0x00460D50

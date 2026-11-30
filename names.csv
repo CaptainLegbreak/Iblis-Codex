@@ -2436,7 +2436,7 @@ address,name,source,alias
 0x00455F20,UI_SetUIVar,inferred,
 0x00456300,UI_CloseUIVars,inferred,
 0x00456550,GAME_LoadLoadingScreen,inferred,
-0x004565E0,UI_DrawLoadingScreen,inferred,
+0x004565E0,UIDrawLoadScreen,blizzard,UI_DrawLoadingScreen
 0x004567F0,UI_ToggleMiniPanel,inferred,
 0x00456970,UI_InitUI,inferred,
 0x00456D80,UI_ShutdownUI,inferred,
@@ -2808,7 +2808,7 @@ address,name,source,alias
 0x00463130,sub_00463130_GetPlayerTableB,placeholder,
 0x00463180,AUTOMAP_UpdatePathAndMove,inferred,
 0x00463260,PLAYER_UpdateStoredUnit,inferred,
-0x00463390,PLAYER_UpdatePlayerMode,inferred,
+0x00463390,UnitProcessPlayerModeSimulation,blizzard,PLAYER_UpdatePlayerMode
 0x00463720,ITEMS_CheckUnitFlagEx,placeholder,
 0x00463740,COLLISION_GetRoomBySubTileCoordinates,d2moo,
 0x004637F0,CUNIT_GetMonsterComponents,inferred,
@@ -3317,7 +3317,7 @@ address,name,source,alias
 0x00476AC0,VIEW_GetViewShift,inferred,
 0x00476AF0,VIEW_ClearGlobals,inferred,
 0x00476B10,VIEW_CreateView,inferred,
-0x00476BC0,VIEW_PrepareSceneLighting,inferred,
+0x00476BC0,ViewDraw2,blizzard,VIEW_PrepareSceneLighting
 0x00476D40,VIEW_AdjustViewPos,inferred,
 0x00476E30,PALSHIFT_LoadGreenBlood,inferred,
 0x00476EA0,PALSHIFT_AllocPalShiftEntries,inferred,
@@ -3695,7 +3695,7 @@ address,name,source,alias
 0x004818F0,SOUNDHDR_GetLoopFlag,inferred,
 0x00481920,SOUNDHDR_GetSoundEnvironTxtRecord,inferred,
 0x00481950,SOUNDHDR_LoadSoundTables,inferred,
-0x00482260,SOUNDHDR_UpdateSoundSystem,inferred,
+0x00482260,SoundProcessTick,blizzard,SOUNDHDR_UpdateSoundSystem
 0x004822B0,SOUNDHDR_AddVariantRefs,inferred,
 0x00482370,SOUNDHDR_ClearVariantRefs,inferred,
 0x004823E0,SOUNDHDR_ReleaseCacheEntry,inferred,

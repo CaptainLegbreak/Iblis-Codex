@@ -59,7 +59,7 @@ D2MonStats2Txt* __fastcall UNITS_GetMonStats2TxtRecordFromMonsterId(int nMonster
 extern "C" D2StatesTxt* __fastcall GAME_GetStatesTxtRecord(int nStateId); // 0x00452040
 void __cdecl UI_DrawProgressiveStates(); // 0x00453470
 int __fastcall UI_SetUIVar(unsigned int nUIVar, unsigned int nState, int nArg); // 0x00455F20
-void __fastcall UI_DrawLoadingScreen(int bAdvanceFrame); // 0x004565E0
+void __fastcall UIDrawLoadScreen(int bAdvanceFrame); // 0x004565E0
 int __fastcall MONSTERUNIQUE_CheckMonStatsFlag(int nMonsterId, int nFlag); // 0x00457490
 void __cdecl AUTOMAP_SaveAutomapLayer(); // 0x004584C0
 void __cdecl AUTOMAP_ResetAutomapCells(); // 0x00458680
