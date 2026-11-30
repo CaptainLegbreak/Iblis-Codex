@@ -67,6 +67,7 @@ D2UnitStrc* __fastcall SUNIT_GetServerUnit(D2GameStrc* ptGame, int nUnitType, in
 
 #include "D2GameFuncs.h"
 #include "D2ClientApi.h"
+#include "D2ClientDecls.h"
 
 
 
@@ -74,10 +75,6 @@ void __fastcall PLAYER_FreePlayerDataExtras(D2GameStrc* pGame, D2UnitStrc* pPlay
 
 
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
-
-int __fastcall GAME_GetUnitTypeOrInvalid(D2UnitStrc* pUnit); // 0x0044BE50
-
-
 
 #define STAT_LEVEL 12
 

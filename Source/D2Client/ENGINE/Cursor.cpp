@@ -10,6 +10,7 @@
 #include "D2WinSplitText.h"
 #include "FogApi.h"
 #include "D2GfxApi.h"
+#include "D2ClientDecls.h"
 
 struct D2MsgHandlerEntryStrc;
 
@@ -31,8 +32,6 @@ struct D2PanelAnimEntryStrc
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(char* szDest, const char* szFormat, ...); // 0x006CC468
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(); // 0x006CC260
-
-void __fastcall SCMD_RegisterMsgHandlers(void* hWnd, D2MsgHandlerEntryStrc* pTable, unsigned int nCount); // 0x00451DB0
 
 extern D2MsgHandlerEntryStrc gaCursorMsgHandlers[]; // 0x00711FEC
 
@@ -60,8 +59,6 @@ static void* gapCursorCels[NUM_CURSOR_CELLS];                                   
 static unsigned short gwGlobal_007A6AE4; // 0x007A6AE4
 
 #define NUM_CURSOR_MSG_HANDLERS 3
-
-void __fastcall AUTOMAP_UnregisterHandlerTable(void* hWnd, D2MsgHandlerEntryStrc* pTable, unsigned int nCount); // 0x00451E10
 
 struct D2CelFileStrc;
 

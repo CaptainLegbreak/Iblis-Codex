@@ -94,6 +94,7 @@ typedef void(__fastcall* MissileInitFunc)(D2UnitStrc*, int);
 
 #include "D2GameFuncs.h"
 #include "D2CommonApi2.h"
+#include "D2ClientApi.h"
 
 
 
@@ -150,8 +151,6 @@ static inline unsigned int SEED_RollRandomNumber(D2SeedStrc* pSeed)
     pSeed->nLowSeed = (unsigned int)lSeed;
     return (unsigned int)lSeed;
 }
-
-unsigned int __fastcall SEED_RollLimitedRandomNumber(D2SeedStrc* pSeed, int nMax); // 0x0045C390
 
 static D2MonStatsTxt* MONSTERMODE_GetMonStatsTxtRecordFromUnit(D2UnitStrc* pUnit)
 {

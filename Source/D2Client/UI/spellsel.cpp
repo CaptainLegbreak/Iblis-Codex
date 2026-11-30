@@ -20,6 +20,7 @@
 #include "D2CommonApi2.h"
 #include "D2GfxApi.h"
 #include "D2WinApi2.h"
+#include "D2ClientDecls.h"
 
 struct D2SkillStrc;
 
@@ -72,17 +73,6 @@ extern "C" const char gszEmptyAssertText; // 0x006CC837
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
 
-void __cdecl GAME_ResetMouseState(); // 0x0044DA40
-
-
-
-
-
-
-
-
-
-
 int gbSkillSelectRight; // 0x007C07FC
 
 static inline D2SkillsTxt* CLIENT_GetSkillsTxtRecord(int nSkillId)
@@ -131,8 +121,6 @@ unsigned short gawIconValues[8]; // 0x007C07A8
 extern "C" char* __cdecl _itoa(int nValue, char* szOut, int nRadix);
 
 int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
-
-const Unicode* __fastcall CMDTBL_GetKeyName(int nA, int nB);                                          // 0x0046A530
 
 // 0x004A8C00
 void __cdecl SPELLSEL_FreeSkillIcons()

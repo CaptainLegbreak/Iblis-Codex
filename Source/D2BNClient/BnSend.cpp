@@ -39,6 +39,7 @@
 #include "BnclientApi.h"
 #include "D2DDrawApi.h"
 #include "D2GameApi.h"
+#include "D2ClientDecls.h"
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
@@ -574,8 +575,6 @@ int __cdecl sub_00521DC0_SendAuthCheck();
 unsigned short __fastcall CUNIT_GetHotkeyBinding(int nA, int nB); // 0x00469AA0
 
 // build: symbol ?CUNIT_DisableGoldButton@* 0x004898A0
-void __fastcall CUNIT_DisableGoldButton(int nMode); // 0x004898A0
-
 // 0x0051A490
 int __cdecl BNSEND_SendClientId()
 {

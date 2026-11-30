@@ -1130,6 +1130,7 @@ int __stdcall MAINMENUS_LoopCallback(int nArg); // 0x00431950
 void __fastcall MAINMENUS_CreateExpansionDiscPopup(int bFlag); // 0x00431570
 
 #include "BNGatewayAccess.h"
+#include "D2ClientApi.h"
 
 int __fastcall TEXTBOX_GetVisibleLineCount(D2WinTextBoxStrc* ptTextData); // 0x004FBAB0
 
@@ -1207,7 +1208,6 @@ void __cdecl MAINMENUS_CreateTermsScreen(); // 0x0042F800
 
 void __cdecl MAINMENUS_ClearStopMainLoop(); // 0x0042FA20
 
-int __fastcall WINMAIN_DecodeCdKey(const char* szCdKey, unsigned int* pProduct, unsigned int* pValue); // 0x00449920
 extern D2WinControlStrc* gpControl_007795AC; // 0x007795AC
 extern int gbFeCharPalette; // 0x007795F0
 extern const char gszTextExt[]; // 0x006D48E0

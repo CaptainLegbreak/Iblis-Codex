@@ -14,6 +14,7 @@
 #include "D2GfxApi.h"
 #include "StormApi2.h"
 #include "D2WinApi2.h"
+#include "D2ClientDecls.h"
 
 class UIWidget;
 class ListBoxImplementation;
@@ -23,8 +24,6 @@ extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 
 extern "C" int __cdecl sprintf(char* szDest, const char* szFormat, ...); // 0x006823FD
 
 
-
-int __fastcall PANEL_CountLinesInView(ListBoxImplementation* pListBox); // 0x004BE340
 
 int __stdcall sub_004F6480(D2GfxDataStrc* pContext, int nX, int nY, int nGamma, int nDrawMode, int nPalette); // 0x004F6480
 
@@ -37,11 +36,7 @@ int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
 
-int __fastcall SOUNDINST_PlaySound(int nSoundId, int nArg1, int nArg2, int nArg3, int nArg4); // 0x004B9A00
-
 extern "C" const char gszEmptyAssertText; // 0x006CC837
-
-extern void* gpListBoxSliderCel; // 0x007C546C
 
 #pragma pack(push, 2)
 

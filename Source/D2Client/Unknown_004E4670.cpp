@@ -45,6 +45,7 @@
 #include "D2CommonApi.h"
 #include "D2LangApi.h"
 #include "D2CommonApi2.h"
+#include "D2ClientApi.h"
 
 
 
@@ -66,9 +67,6 @@ extern D2CombinedStatIdStrc gaCombinedStatIds[]; // 0x0072CDD0
 
 
 
-
-
-D2MonStatsTxt* __fastcall DATATBLS_GetMonStatsTxtRecord(int nMonsterId); // 0x00451F80
 
 
 struct D2MonTypeTxt;

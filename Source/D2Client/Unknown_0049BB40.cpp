@@ -10,6 +10,7 @@
 #include "D2WaypointActRange.h"
 #include "D2CommonApi.h"
 #include "StormApi.h"
+#include "D2ClientDecls.h"
 
 struct D2PartyRowStrc;
 struct D2WaypointMenuEntryStrc;
@@ -18,8 +19,6 @@ struct D2WaypointMenuEntryStrc;
 extern int gnWaypointSelected; // 0x007BF06D
 
 void __cdecl WARDENCLIENT_BuildWaypointList(); // 0x0049C7F0
-void __cdecl GAME_ResetMouseState(); // 0x0044DA40
-int __fastcall SOUNDINST_PlaySound(int nSoundId, D2UnitStrc* pUnit, int nArg2, int nArg3, int nArg4); // 0x004B9A00
 #include "D2WaypointLayout.h"
 #include "D2Packets.h"
 extern D2WaypointLayoutStrc gaLayouts[9]; // 0x007224E8

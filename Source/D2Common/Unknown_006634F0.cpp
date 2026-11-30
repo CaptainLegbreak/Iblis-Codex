@@ -445,8 +445,6 @@ int __fastcall ITEMS_SetItemBonusStates(D2UnitStrc* pItem, unsigned int nSetItem
     return 0;
 }
 
-D2SetItemsTxt* __fastcall DATATBLS_GetSetItemsTxtRecord(int nIndex);                                    // 0x00483440
-
 // 0x00663B40
 int __fastcall ITEMS_SetBonusStatList(D2UnitStrc* pUnit, D2UnitStrc* pItem, int nUpdateMode)
 {

@@ -20,6 +20,7 @@
 #include "D2AnimData.h"
 #include "D2CommonApi.h"
 #include "D2ClientApi.h"
+#include "D2ClientDecls.h"
 // build: symbol _gaszLanguageNames 0x00741A58
 
 struct D2ActiveRoomStrc;
@@ -84,8 +85,6 @@ typedef int (__fastcall* AURACALLBACK)(D2AuraCallbackStrc* pAuraCallback, D2Unit
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
 
 extern const unsigned int gdwBitMasks[]; // 0x006CE268
-
-int __fastcall GAME_GetUnitTypeOrInvalid(D2UnitStrc* pUnit); // 0x0044BE50
 
 #include "D2GameFuncs.h"
 #include "D2CommonApi2.h"

@@ -9,6 +9,7 @@
 #include "D2LangApi.h"
 #include "StormApi.h"
 #include "D2WinApi2.h"
+#include "D2ClientDecls.h"
 struct D2StoredUnitRecordStrc;
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
@@ -20,7 +21,6 @@ struct D2ClientNotifyStrc;
 
 
 Unicode* __fastcall sub_005267E0(Unicode* pDst, const Unicode* pSrc); // 0x005267E0
-void __fastcall AUTOMAP_DrawFramedBox(int nX, int nY, int nWidth, int nHeight, int nArg5, int nArg6); // 0x0046EFD0
 extern unsigned char gnBoxColor; // 0x007BF034
 extern "C" char* __cdecl strcpy(char* szDest, const char* szSource);
 

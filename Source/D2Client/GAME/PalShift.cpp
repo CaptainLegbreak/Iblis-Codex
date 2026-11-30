@@ -9,6 +9,7 @@
 #include "D2Txt.h"
 #include "FogApi.h"
 #include "D2CommonApi.h"
+#include "D2ClientApi.h"
 
 struct D2MonStatsTxt;
 
@@ -66,8 +67,6 @@ extern "C" char* __cdecl strcpy(char* szDst, const char* szSrc);
 
 extern "C" char* __cdecl strcat(char* szDst, const char* szSrc);
 
-
-D2MonStatsTxt* __fastcall DATATBLS_GetMonStatsTxtRecord(int nMonsterId);                                    // 0x00451F80
 
 D2PalShiftNodeStrc* __fastcall PALSHIFT_FindPalShiftNode(int nId);                                          // 0x00477030
 

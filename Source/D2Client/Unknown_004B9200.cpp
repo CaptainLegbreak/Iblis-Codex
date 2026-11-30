@@ -12,6 +12,7 @@
 #include "D2ClientSound.h"
 #include "FogApi.h"
 #include "D2Packets.h"
+#include "D2ClientDecls.h"
 
 extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize);
 
@@ -20,16 +21,6 @@ extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize
 int gbQuestIntroFlagsReady; // 0x007C0ECC
 
 unsigned char gaQuestIntroFlags[37]; // 0x007C0EA4
-
-
-void __fastcall QUESTLOG_AcceptShortPacket(D2GSPacketSrv50* pPacket); // 0x004A28A0
-
-void __fastcall NPCMENU_OnNpcPacketStoreSubId(D2GSPacketSrv50* pPacket); // 0x004B25C0
-
-void __fastcall TEXT_AcceptWordPacket(D2GSPacketSrv50* pPacket); // 0x0049FF60
-
-
-
 
 
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09

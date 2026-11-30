@@ -34,6 +34,7 @@ extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 void __cdecl SOUNDINST_ShutdownSound(); // 0x004DFA60
 
 #include "D2ClientSoundInst.h"
+#include "D2ClientDecls.h"
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* pAddend); // 0x006CC208
 
@@ -53,8 +54,6 @@ extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 
 extern D2NpcSoundStrc gaNpcSounds[];                                                               // 0x0072AE28
 
 
-
-int __fastcall SOUNDINST_CompareSounds(D2ClientSoundStrc* pA, D2ClientSoundStrc* pB, int bCompareFloat, int bCompareValue); // 0x004B9DA0
 
 void __fastcall SOUNDINST_UpdateSoundSlot(D2SlotStrc* pSlot); // 0x004DFC20
 
