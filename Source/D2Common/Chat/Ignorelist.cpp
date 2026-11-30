@@ -19,6 +19,7 @@
 #include "StormApi.h"
 #include "StormApi2.h"
 #include "D2BNClientApi.h"
+#include "D2CommonDecls.h"
 
 struct D2PoolSystemStrc;
 __declspec(nothrow) char* __stdcall SStrDup(const char* szString);                                                             // 0x00414310
@@ -661,9 +662,6 @@ struct D2CommonRecord610610Strc
 typedef void(__stdcall* PROFHOOKFN)(int nA, char* pBuffer, int nC);
 
 extern D2ProfileCounterStrc gaProfEntries[23]; // 0x00743800
-
-extern int gbCompileTxt; // 0x0096C8B4
-
 
 void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
 
@@ -2297,11 +2295,7 @@ D2CommonStormHashTableBStrc::~TSHashTable()
 }
 
 // build: symbol ?DRLGANIM_MapTileType@* 0x0066D7E0
-int __fastcall DRLGANIM_MapTileType(int nId); // 0x0066D7E0
-
 // build: symbol ?DRLGANIM_TileToClientCoords@* 0x0066D800
-void __fastcall DRLGANIM_TileToClientCoords(int* pX, int* pY); // 0x0066D800
-
 // 0x006105F0
 D2CommonStormZero6105F0Strc::D2CommonStormZero6105F0Strc() : n0x04(0), n0x08(0), n0x0C(0), n0x10(0), n0x14(0)
 {

@@ -44,7 +44,6 @@ enum D2C_M96QuestsFxConstants
     MONUMOD_TEMPSUMMON = 21,
 };
 
-extern D2DataTablesStrc* sgptDataTables; // 0x00744304
 void __stdcall UNITFINDS_InitializeUnitFindData(D2PoolSystemStrc* pMemPool, D2UnitFindDataStrc* pUnitFindData, D2ActiveRoomStrc* pRoom, int nX, int nY, int nSize, void* pfnUnitTest, D2UnitFindArgStrc* pUnitFindArg); // 0x0065A950
 unsigned int __fastcall ITEMS_RollLimitedRandomNumber(D2SeedStrc* pSeed, int nMax); // 0x0045C3E0
 #include "D2GameFuncs.h"

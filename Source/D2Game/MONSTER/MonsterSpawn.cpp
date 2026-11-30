@@ -75,8 +75,6 @@ enum D2C_SpawnRandomConstants
     MONSTATSFLAGINDEX_ISSPAWN = 0,
 };
 
-extern D2DataTablesStrc* sgptDataTables; // 0x00744304
-
 extern const unsigned int gdwBitMasks[32]; // 0x006CE268
 
 extern "C" const char gszEmptyAssertText; // 0x006CC837

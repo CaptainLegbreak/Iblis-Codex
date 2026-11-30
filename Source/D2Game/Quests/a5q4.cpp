@@ -47,8 +47,6 @@ void __fastcall QUESTS_UnitIterate(D2QuestDataStrc* pQuest, int nIterateState, D
 void __fastcall SUNIT_AttachSound(D2UnitStrc* unit, int updateType, D2UnitStrc* updateUnit); // 0x00553380
 
 
-int __stdcall QUESTRECORD_GetQuestState(void*,int,int); // 0x0065C310
-
 struct D2NPCMessageTableStrc;
 
 
@@ -251,8 +249,6 @@ enum D2C_F33QuestConstants
     MONSTATSFLAGINDEX_ZOO = 22,
 };
 
-
-extern D2DataTablesStrc* sgptDataTables; // 0x00744304
 
 extern const unsigned int gdwBitMasks[]; // 0x006CE268
 

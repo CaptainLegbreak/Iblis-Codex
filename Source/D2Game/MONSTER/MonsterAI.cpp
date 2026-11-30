@@ -91,8 +91,6 @@ extern "C" const char gszEmptyAssertText; // 0x006CC837
 
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
-extern D2DataTablesStrc* sgptDataTables; // 0x00744304
-
 D2SkillsTxt* __fastcall SCMD_GetSkillsTxtRecord(int nSkillId); // 0x0045C4B0
 
 void __fastcall D2GAME_SetSkills(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel, int bRemove); // 0x0056DEB0
@@ -125,8 +123,6 @@ static int __stdcall MONSTERAI_TryStartNpcInteraction(D2GameStrc* pGame, D2Monst
 
 
 
-
-int __fastcall MONSTERS_GetActFromHirelingTxt(int bExpansion, int nClassId, unsigned short nNameId); // 0x00663750
 
 static int MONSTERAI_CanSwitchAi(D2UnitStrc* pUnit);
 

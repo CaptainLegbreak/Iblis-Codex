@@ -22,14 +22,13 @@ extern D2MissileUnitFindTableStrc gtMissileCollisionModes[];                    
 
 #include "D2GameFuncs.h"
 #include "D2CommonApi2.h"
+#include "D2CommonDecls.h"
 
 
 D2UnitStrc* __fastcall SUNIT_AllocUnitData(int nUnitType, int nClassId, int nX, int nY, D2GameStrc* pGame, D2ActiveRoomStrc* pRoom, char nAllocFlags, int nMode, unsigned int nOverrideUnitGUID); // 0x00555230
 
 
 
-
-void __stdcall PATH_SetVelocity(D2DynamicPathStrc* pDynamicPath, int nVelocity, const char* szFile, int nLine); // 0x00648690
 
 #define UNIT_MONSTER 1
 

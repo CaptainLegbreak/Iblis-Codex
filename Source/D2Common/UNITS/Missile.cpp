@@ -19,11 +19,12 @@
 #include "D2MissileData.h"
 #include "D2ClientApi.h"
 #include "D2LanguageNames.h"
+#include "D2CommonApi.h"
+#include "D2CommonApi2.h"
+#include "D2CommonDecls.h"
 // build: symbol _gaszLanguageNames 0x007457EC
 
 struct D2PoolSystemStrc;
-extern D2DataTablesStrc* sgptDataTables;                                                                    // 0x00744304
-
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);                                // 0x00681EF0
 
 void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0);    // 0x0040B430
@@ -35,28 +36,6 @@ extern const unsigned int gdwBitMasks[]; // 0x006CE268
 #define D2_MAX(a, b) (((a) > (b)) ? (a) : (b))
 
 #define D2_MIN(a, b) (((a) < (b)) ? (a) : (b))
-
-int __stdcall STATLIST_UnitGetStatValue(D2UnitStrc* pUnit, int nStatId, unsigned short nLayer); // 0x00625480
-
-int __stdcall MONSTERS_GetHirelingTypeId(D2UnitStrc* pHireling); // 0x0063EE90
-
-int __stdcall SKILLS_GetElementalLength(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel, int bFlag); // 0x00644F20
-
-int __stdcall SKILLS_GetWeaponMasteryBonus(D2UnitStrc* pUnit, D2UnitStrc* pItem, D2SkillStrc* pSkill, int nType); // 0x00645830
-
-D2UnitStrc* __stdcall UNITS_GetEquippedWeaponFromMonster(D2UnitStrc* pMonster); // 0x00622830
-
-void __stdcall UNITS_MergeDualWieldWeaponStatLists(D2UnitStrc* pUnit, int bSet); // 0x00623C80
-
-void __stdcall sub_00622E90_Nop(D2UnitStrc* pUnit, int nUnused); // 0x00622E90
-
-int __stdcall SKILLS_GetMinPhysDamage(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel, int bAddWeaponDamage); // 0x00647BC0
-
-int __stdcall SKILLS_GetMaxPhysDamage(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel, int bAddWeaponDamage); // 0x00647D00
-
-int __stdcall SKILLS_GetMinElemDamage(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel, int bApplyMastery); // 0x00644D50
-
-int __stdcall SKILLS_GetMaxElemDamage(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel, int bApplyMastery); // 0x00644E40
 
 struct D2MissileDataStrc;
 struct D2MissileStreamStrc;

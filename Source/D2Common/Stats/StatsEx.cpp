@@ -24,6 +24,9 @@
 #include "FogApi.h"
 #include "D2ClientApi.h"
 #include "D2LanguageNames.h"
+#include "D2CommonApi.h"
+#include "D2CommonApi2.h"
+#include "D2CommonApi3.h"
 // build: symbol _gaszLanguageNames 0x00744600
 
 #define STATLIST_SET 0x2000
@@ -61,16 +64,11 @@ struct D2DataTablesStrc;
 
 typedef void (__fastcall* StatListUnitCallback)(D2UnitStrc* pUnit1, int nStatId, int nValue, D2UnitStrc* pUnit2);
 
-extern D2DataTablesStrc* sgptDataTables; // 0x00744304
-
 extern const unsigned int gdwBitMasks[]; // 0x006CE268
 
 extern "C" void* __cdecl memmove(void* pDst, const void* pSrc, unsigned int nSize); // 0x00683840
 
 void* __fastcall FOG_ReallocPool(D2PoolSystemStrc* pMemPool, void* pMemory, int nSize, const char* szFile, int nLine, int n0); // 0x0040B4B0
-
-int __stdcall ENVIRONMENT_GetPeriodOfDayFromAct(D2DrlgActStrc* pAct, int* pBaseTime); // 0x0061C100
-
 
 int __stdcall STATLIST_UnitGetStatValue(D2UnitStrc* pUnit, int nStatId, int nLayer); // 0x00625480
 static inline int STATLIST_GetTotalStatValue_Inl(D2StatListStrc* pStatList, int nStatId, unsigned short nLayer);
@@ -166,10 +164,6 @@ extern const unsigned int gdwInvBitMasks[]; // 0x006CE2E8
 D2StatListStrc* __stdcall D2Common_GetStateFromStatListEx(D2StatListStrc* pStatListEx, int nStateId); // 0x00625650
 
 
-
-int __stdcall STATES_CheckStateMaskStayDeathOnUnitByStateId(D2UnitStrc* pUnit, int nState); // 0x0063A4A0
-
-unsigned char __stdcall ITEMS_GetBodyLocation(D2UnitStrc* pItem); // 0x00627D40
 
 int __stdcall STATLIST_ApplyDamageRelatedStats(D2UnitStrc* pTarget, D2UnitStrc* pUnit); // 0x00627860
 

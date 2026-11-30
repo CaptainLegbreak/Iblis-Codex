@@ -46,7 +46,6 @@ extern "C" const char gszEmptyAssertText; // 0x006CC837
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode);
 extern "C" void* __cdecl memset(void* pDest, int nValue, unsigned int nSize);
 
-extern D2DataTablesStrc* sgptDataTables; // 0x00744304
 void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
 #include "D2GameFuncs.h"
 #include "FogApi2.h"
@@ -522,6 +521,7 @@ enum D2C_MonStatsTxtFlagIndices
 
 
 #include "D2QuestInfo.h"
+#include "D2CommonDecls.h"
 
 
 extern "C" const char gszQuestsSourceFile[]; // 0x006E0BE4
@@ -767,9 +767,6 @@ void __fastcall sub_0059B6C0_JerhynSpawnHook(D2GameStrc* pGame, D2UnitStrc* pUni
 void __fastcall sub_0059B6D0_Act2Guard2SpawnHook(D2GameStrc* pGame, D2UnitStrc* pUnit, int nX, int nY); // 0x0059B6D0
 
 
-char __stdcall ITEMS_GetInventoryPage(D2UnitStrc* pItem); // 0x00628250
-
-
 extern "C" const char gszObjRgnSourceFile[]; // 0x006E0C40
 
 extern "C" const char gszPlrMsgSourceFile[]; // 0x006E1050
@@ -871,9 +868,6 @@ struct D2CoordStrc;
 
 
 void __fastcall D2GAME_DropItem(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pItem, D2ActiveRoomStrc* pRoom, int nX, int nY); // 0x00558AA0
-
-
-int __stdcall ITEMS_CheckItemFlag(D2UnitStrc* pItem, unsigned int dwFlag, int nLine, const char* szFile); // 0x006280A0
 
 
 static void __stdcall QUESTS_DeleteItemEx(D2InventoryStrc* pInventory, D2GameStrc* pGame, D2UnitStrc* pPlayer, D2UnitStrc* pItem);

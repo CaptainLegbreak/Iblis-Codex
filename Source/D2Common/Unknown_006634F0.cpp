@@ -26,6 +26,7 @@
 #include "D2CommonApi.h"
 #include "D2ClientApi.h"
 #include "D2LanguageNames.h"
+#include "D2CommonDecls.h"
 // build: symbol _gaszLanguageNames 0x00748488
 
 struct D2InventoryStrc;
@@ -109,18 +110,9 @@ extern "C" const unsigned short gnHirelingDescStringIds[9]; // 0x006EE410
 
 const Unicode* __fastcall D2LANG_GetStringFromTblIndex(unsigned short nIndex); // 0x00524A30
 
-D2HirelingTxt* __stdcall DATATBLS_GetNextHirelingTxtRecordFromClassId(int bExpansion, int nClassId, D2HirelingTxt* pOldRecord); // 0x00656440
-
-D2HirelingTxt* __stdcall DATATBLS_GetNextHirelingTxtRecordFromNameId(int bExpansion, unsigned short nNameId, D2HirelingTxt* pOldRecord); // 0x00656390
-
-
 extern const int gnSetMaskToBonusMappingTable[0x40]; // 0x006EE440
 
 void __fastcall sub_M102_UseBonusCount_00663A10(int nCount);
-
-D2UnitStrc* __stdcall INVENTORY_IsItemInInventory(D2InventoryStrc* pInventory, D2UnitStrc* pItem); // 0x0063E070
-
-
 
 int __fastcall ITEMS_SetItemBonusStates(D2UnitStrc* pItem, unsigned int nSetItemMask); // 0x00663A20
 
@@ -257,8 +249,7 @@ unsigned int __stdcall MONSTERS_GetHirelingResurrectionCost(D2UnitStrc* pHirelin
 #define D2_MAX(a, b) ((a) > (b) ? (a) : (b))
 
 #include "D2HirelingInit.h"
-
-D2HirelingTxt* __stdcall DATATBLS_GetNextHirelingTxtRecordFromActAndDifficulty(int bExpansion, int nAct, int nDifficulty, D2HirelingTxt* pOldRecord); // 0x00656580
+#include "D2CommonApi2.h"
 
 static inline unsigned __int64 SEED_RollRandomNumber(D2SeedStrc* pSeed)
 {
@@ -373,8 +364,6 @@ extern const int gnItemSetStates[]; // 0x006EE424
 
 
 
-
-int __stdcall STATLIST_SetStateListSetFlag(D2UnitStrc* pUnit, int nStateId, int bSet); // 0x006279A0
 
 // 0x00663A20
 int __fastcall ITEMS_SetItemBonusStates(D2UnitStrc* pItem, unsigned int nSetItemMask)

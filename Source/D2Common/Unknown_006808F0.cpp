@@ -3,6 +3,7 @@
 #include "D2DrlgMaps.h"
 #include "D2DrlgRooms.h"
 #include "D2LanguageNames.h"
+#include "D2CommonDecls.h"
 // build: symbol _gaszLanguageNames 0x00749D2C
 
 struct D2DrlgCoordStrc;
@@ -20,12 +21,8 @@ struct D2DrlgOrthStrc;
 
 
 
-void __fastcall DRLGGRID_AlterFlagsAlongVertexLine(D2DrlgGridStrc* pGrid, D2DrlgVertexStrc* pVertex, D2DrlgCoordStrc* pCoords, int nFlag, int eOperation, int nSize); // 0x0067C8E0
 extern const unsigned char gRoadPatternCodes[256]; // 0x006F2700
 
-
-int __fastcall DRLGOUTDOORS_TestGridCellSpawnValid(D2DrlgLevelStrc* pLevel, int nX, int nY); // 0x00674200
-void __stdcall DRLGOUTDOORS_SetRoadEnds(D2DrlgLevelStrc* pLevel); // 0x00681000
 
 // 0x006808F0
 static inline int DRLGOUTDOORS_GetPatternCode(int pFlags[3][3])

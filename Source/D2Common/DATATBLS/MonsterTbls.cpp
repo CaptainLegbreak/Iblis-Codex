@@ -25,6 +25,7 @@
 #include "FogApi2.h"
 #include "StormApi.h"
 #include "D2LanguageNames.h"
+#include "D2CommonDecls.h"
 // build: symbol _gaszLanguageNames 0x007459D4
 struct D2PoolSystemStrc;
 extern "C" const char* __cdecl FOG_GetReturnAddress(); // 0x00408090
@@ -98,9 +99,6 @@ void __fastcall DATATBLS_UnloadMonSeqTxt(); // 0x00659DE0
 
 
 void __cdecl DATATBLS_UnloadUniqueNameTxts(); // 0x00653E20
-
-extern int gnObjgroupTxtRecordCount; // 0x0096D47C
-
 
 void __fastcall DATATBLS_MonStatsSkillModeLinker(char* pSrc, void* pRecord, int nOffset, int nPosition, int nTxtRow, int nTxtColumn); // 0x00651150
 
@@ -208,9 +206,6 @@ extern "C" unsigned int __cdecl strlen(const char* sz);
 
 
 extern "C" const char gszTxtField_magic[]; // 0x006DCFBC
-
-
-extern int gbCompileTxt; // 0x0096C8B4
 
 
 enum
@@ -643,7 +638,6 @@ struct D2TCExRecordArgStrc
 
 static int __stdcall DATATBLS_ParseTreasureClassItem(D2TCExRecordArgStrc tRecord, int nProb, char* szText); // 0x00654440
 
-D2AnimDataRecordStrc* __fastcall DATATBLS_GetAnimDataRecord(D2UnitStrc* pUnit, int nClassId, int nMode, int nUnitType, D2InventoryStrc* pInventory); // 0x0066A9B0
 struct D2ChainRecordStrc
 {
     unsigned short wId;

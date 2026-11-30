@@ -136,6 +136,7 @@ static int __stdcall OBJECTS_CanPlaceObject(D2DrlgCoordsStrc* pDrlgCoords, D2Coo
 
 #include "D2ObjGroupTxt.h"
 #include "D2LaunchApi.h"
+#include "D2CommonDecls.h"
 
 typedef int (__fastcall* OBJTHEMEFN)(D2GameStrc* pGame, D2ActiveRoomStrc* pRoom, D2DrlgCoordsStrc* pDrlgCoords);
 
@@ -342,22 +343,6 @@ void __fastcall OBJECTS_InitFunction01_Shrine(D2ObjInitFnStrc* pOp);
 static void __cdecl OBJECTS_ApplySubclassClassId(D2UnitStrc* pUnit);
 
 void __stdcall DUNGEON_GetRoomCoordinates_Local(D2ActiveRoomStrc* pRoom, D2DrlgCoordsStrc* pCoords);
-
-int __stdcall SKILLS_Return1(int nArg); // 0x00643880
-
-int __stdcall sub_00646260_AlwaysOne(int nArg); // 0x00646260
-
-int __stdcall sub_00646270_AlwaysOne(int nArg); // 0x00646270
-
-int __fastcall SKILLS_GetMinimum(int nA, int nB, int nUnused1, int nUnused2); // 0x006436E0
-
-int __fastcall MISSILE_GetMinimum(int nA, int nB, int nUnused1, int nUnused2); // 0x0064B700
-
-int __fastcall SKILLS_GetMaximum(int nA, int nB, int nUnused1, int nUnused2); // 0x006436F0
-
-int __fastcall MISSILE_GetMaximum(int nA, int nB, int nUnused1, int nUnused2); // 0x0064B710
-
-int __stdcall sub_00648390_AlwaysZero(int nUnused1, int nUnused2); // 0x00648390
 
 // build: symbol ?SKILLS_ScaleUpDirection@* 0x004C5390
 void __fastcall SKILLS_ScaleUpDirection(int* pX, int* pY); // 0x004C5390

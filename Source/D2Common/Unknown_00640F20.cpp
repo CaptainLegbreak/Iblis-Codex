@@ -2,10 +2,8 @@
 #include "D2CommonInternal.h"
 #include "D2Records.h"
 #include "D2LanguageNames.h"
+#include "D2CommonDecls.h"
 // build: symbol _gaszLanguageNames 0x007456C0
-
-extern void* gpObjgroupTxt;                                                                                 // 0x0096D478
-extern int gnObjgroupTxtRecordCount;                                                                        // 0x0096D47C
 
 // 0x00640F20
 void __fastcall DATATBLS_LoadObjGroupTxt(void* hArchive)

@@ -19,6 +19,7 @@
 #include "D2DrlgRooms.h"
 #include "FogApi.h"
 #include "D2LanguageNames.h"
+#include "D2CommonDecls.h"
 // build: symbol _gaszLanguageNames 0x00744348
 
 struct D2PoolSystemStrc;
@@ -37,9 +38,6 @@ struct D2DrlgTableRefStrc
 
 
 void __fastcall DRLGACTIVATE_RoomExPropagateUnsetStatus(D2DrlgRoomStrc* pDrlgRoom, unsigned char nStatus); // 0x0061B5B0
-
-void __fastcall DRLGROOM_InitNearRooms(D2PoolSystemStrc* pMemPool, D2DrlgRoomStrc* pDrlgRoom); // 0x0066C370
-
 
 struct D2ColorRecordStrc
 {

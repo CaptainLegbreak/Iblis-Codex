@@ -46,8 +46,6 @@ struct D2CoordStrc;
 
 struct D2MonsterDataStrc;
 
-extern D2DataTablesStrc* sgptDataTables; // 0x00744304
-
 #include "D2GameFuncs.h"
 #include "D2CommonApi2.h"
 #include "D2CommonApi3.h"

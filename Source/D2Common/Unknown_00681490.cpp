@@ -7,6 +7,7 @@
 
 #include "D2DrlgRooms.h"
 #include "D2LanguageNames.h"
+#include "D2CommonDecls.h"
 // build: symbol _gaszLanguageNames 0x00749DA4
 
 struct D2PoolSystemStrc;
@@ -14,8 +15,6 @@ static D2DrlgPathNodeStrc* __stdcall DRLGOUTDOORS_SearchRoad(D2DrlgPathSearchStr
 
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);
 
-
-int __fastcall DRLGROOM_AreXYInsideCoordinates(D2DrlgCoordStrc* pDrlgCoord, int nX, int nY); // 0x0066B980
 
 extern const unsigned char gPathTurns[4][4]; // 0x006F2840
 

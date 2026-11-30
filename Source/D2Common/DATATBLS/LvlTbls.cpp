@@ -75,9 +75,6 @@ void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char
 
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
 
-extern D2DataTablesStrc* sgptDataTables; // 0x00744304
-
-
 extern "C" const char gszTxtField_end[]; // 0x006D9060
 
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(char* szOut, const char* szFormat, ...); // 0x006CC468
@@ -119,6 +116,7 @@ struct D2AutomapRecordStrc
 
 #include "D2AutomapIndexStrc.h"
 #include "D2ClientApi.h"
+#include "D2CommonDecls.h"
 
 
 extern D2SeedStrc* gpAutomapSeed; // 0x00744504
@@ -131,9 +129,6 @@ int gnLvlmazeTxtRecordCount; // 0x0096CA0C
 
 
 int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char* szFile, int nLine, int n0); // 0x0040B480
-
-
-void __fastcall DRLGTILESUB_FreeDrlgFile(D2LvlSubTxt* pLvlSubTxtRecord); // 0x00670630
 
 
 D2LvlWarpTxt* gpLvlWarpTxt; // 0x0096CA00

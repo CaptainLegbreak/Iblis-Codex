@@ -30,9 +30,6 @@ struct D2MonsterDataStrc;
 union D2SeedStrc;
 
 
-extern D2DataTablesStrc* sgptDataTables; // 0x00744304
-
-
 int __fastcall AIUTIL_GetDistanceToCoordinates_HalfUnitSize(D2UnitStrc* pUnit, int nX, int nY); // 0x005DC480
 
 
@@ -76,8 +73,6 @@ static int AI_CheckSpecialSkillsOnPrimeEvil(D2UnitStrc* pUnit);
 static int __stdcall AIBAAL_RollRandomAiParamForNonCollidingUnit(D2GameStrc* pGame, D2AiControlStrc* pAiControl, D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nCount, int bInMediumRange, int bInFarRange, int bInCloseRange, int nMax); // 0x005FC450
 
 static int __stdcall AIBAAL_RollRangedAiParam(D2GameStrc*, D2UnitStrc*, int, int, int, D2UnitStrc*);
-
-int __stdcall PATH_GetYPosition(void* pPath); // 0x00648900
 
 D2UnitStrc* __fastcall SUNIT_GetServerUnit(D2GameStrc* ptGame, int nUnitType, int nUnitGUID); // 0x00552F60
 

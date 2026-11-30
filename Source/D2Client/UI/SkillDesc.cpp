@@ -4448,8 +4448,6 @@ D2UnitStrc* __fastcall SKILLS_ScanFindUnit(D2UnitStrc* pUnit, int nX, int nY, in
 
 
 
-extern D2DataTablesStrc* sgptDataTables;                                                                     // 0x00744304
-
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(char* szOut, const char* szFormat, ...);             // 0x006CC468
 
 extern "C" const char gszFormatD[];                                                                // 0x006D57BC

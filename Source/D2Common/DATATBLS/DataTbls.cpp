@@ -20,6 +20,8 @@
 #include "D2DataTbls.h"
 #include "D2ExperienceTxt.h"
 #include "D2HellApi.h"
+#include "D2CommonDecls.h"
+#include "D2CommonApi.h"
 
 struct D2PoolSystemStrc;
 struct D2SkillListStrc;
@@ -95,12 +97,6 @@ extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 extern D2DataTablesStrc* sgptDataTables; // 0x00744304
 
 
-extern D2ObjectsTxt* gpObjectsTxt; // 0x0096D470
-
-
-void __stdcall D2Common_10884_COMPOSIT_unk(D2UnitStrc* pUnit, int nClassId, int nMode, int nUnitType, D2InventoryStrc* pInventory, char* szPath, int* pWeaponClassCode, int bAddPathPrefix, int bDetermine); // 0x0064F5B0
-
-
 int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char* szFile, int nLine, int n0); // 0x0040B480
 
 void* __fastcall DATATBLS_ReadExcelFile(void* hArchive, const char* szName, const char* szExtension, int* pSize, const char* szFile, int nLine); // 0x00612280
@@ -117,8 +113,6 @@ extern "C" char* __cdecl sub_006883F8_Copy(char*, const char*); // 0x006883F8
 const Unicode* __fastcall D2LANG_GetStringFromTblIndex(unsigned short nIndex); // 0x00524A30
 
 char* __fastcall UNICODE_ToAscii(char* szDest, const Unicode* pSource, int nCount); // 0x00526F70
-
-D2ItemsTxt* __stdcall DATATBLS_GetItemsTxtRecord(int nItemId); // 0x006335F0
 
 extern "C" char* __cdecl strcpy(char* szDest, const char* szSource);
 
@@ -144,20 +138,7 @@ D2DataTablesStrc sgtDataTables; // 0x0096BC30
 // Set while the tables are compiled from .txt; it follows the struct and is not a member of it.
 int gbCompileTxt; // 0x0096C8B4
 
-void __fastcall DATATBLS_LoadItemTypesTxt(void* hArchive); // 0x00638D80
-
-
-void __fastcall DATATBLS_LoadSoundsTxt(void* hArchive); // 0x00659BB0
-
 void __fastcall DATATBLS_LoadPetTypeTxt(void* hArchive); // 0x00618D90
-
-void __fastcall DATATBLS_LoadOverlayTxt(void* hArchive); // 0x00664150
-
-void __fastcall DATATBLS_LoadItemStatCostTxt(void* hArchive); // 0x00637A00
-
-void __fastcall DATATBLS_LoadPropertiesTxt(void* hArchive); // 0x00638630
-
-void __fastcall DATATBLS_LoadMissilesTxt(void* hArchive); // 0x00661B20
 
 void __fastcall DATATBLS_LoadStatesTxt(void* hArchive); // 0x00618100
 
@@ -165,86 +146,13 @@ void __stdcall DATATBLS_LoadSkills_SkillDescTxt(void* hArchive); // 0x00613F80
 
 void __stdcall DATATBLS_LoadCharStatsTxt(void* hArchive); // 0x00613260
 
-void __fastcall DATATBLS_LoadArenaTxt(void* hArchive); // 0x006649B0
-
-void __fastcall DATATBLS_LoadCharTemplateTxt(void* hArchive); // 0x00664B80
-
-void __fastcall DATATBLS_LoadItemsTxt(void* hArchive); // 0x006315D0
-
-void __fastcall DATATBLS_LoadMagicSuffix_Prefix_AutomagicTxt(void* hArchive); // 0x00633730
-
-void __fastcall DATATBLS_LoadRareSuffix_PrefixTxt(void* hArchive); // 0x00633F40
-
-void __fastcall DATATBLS_LoadUniqueItemsTxt(void* hArchive); // 0x006342B0
-
 void __fastcall DATATBLS_LoadSets_SetItemsTxt(void* hArchive); // 0x00634DC0
-
-void __fastcall DATATBLS_LoadGemsTxt(void* hArchive); // 0x00636B70
-
-void __fastcall DATATBLS_LoadBooksTxt(void* hArchive); // 0x00637320
-
-void __fastcall DATATBLS_LoadQualityItemsTxt(void* hArchive); // 0x00636770
-
-void __fastcall DATATBLS_LoadLowQualityItemsTxt(void* hArchive); // 0x00637500
 
 void __fastcall DATATBLS_LoadRunesTxt(void* hArchive); // 0x006394A0
 
-void __fastcall DATATBLS_LoadItemRatioTxt(void* hArchive); // 0x00637620
-
-void __fastcall DATATBLS_LoadGambleTxt(void* hArchive); // 0x00638AE0
-
-void __fastcall DATATBLS_LoadPlrType_ModeTxt(void* hArchive); // 0x0065ADC0
-
-void __fastcall DATATBLS_LoadMonModeTxt(void* hArchive); // 0x0065AEF0
-
-void __fastcall DATATBLS_LoadObjType_ModeTxt(void* hArchive); // 0x0065B1B0
-
-void __fastcall DATATBLS_LoadCompositTxt(void* hArchive); // 0x0065B2E0
-
-void __fastcall DATATBLS_LoadArmTypeTxt(void* hArchive); // 0x0065B350
-
 void __stdcall DATATBLS_LoadExperienceTxt(void* hArchive); // 0x00613D30
 
-D2AnimDataTableStrc* __fastcall DATATBLS_LoadAnimDataD2(void* hArchive); // 0x0066A770
-
-void __fastcall DATATBLS_LoadSomeMonsterTxts(void* hArchive); // 0x0065A400
-
-void __fastcall DATATBLS_LoadLevelsTxt(void* hArchive); // 0x0061C540
-
-void __fastcall DATATBLS_LoadLevelDefsBin(void* hArchive); // 0x0061DE00
-
-
-void __fastcall DATATBLS_AllocGlobalTileLibraryHash(void* hArchive); // 0x0061FAE0
-
-void __fastcall DATATBLS_LoadLvlWarpTxt(void* hArchive); // 0x0061F130
-
-void __fastcall DATATBLS_LoadLvlMazeTxt(void* hArchive); // 0x0061F380
-
-void __fastcall DATATBLS_LoadAutomapTxt(void* hArchive); // 0x0061FCF0
-
-void __fastcall DATATBLS_LoadObjectsTxt(void* hArchive); // 0x0063F690
-
-void __fastcall DATATBLS_LoadObjGroupTxt(void* hArchive); // 0x00640F20
-
-
-void __fastcall DATATBLS_LoadInventoryTxt(void* hArchive); // 0x0065B660
-
-int __fastcall DATATBLS_LoadExpFieldD2(void* hArchive); // 0x0066A700
-
-void __fastcall DATATBLS_LoadBeltsTxt(void* hArchive); // 0x00660290
-
-void __fastcall DATATBLS_LoadMonItemPercentTxt(void* hArchive); // 0x00654F20
-
-void __fastcall sub_0066A270_Nop(void* hArchive); // 0x0066A270
-
-void __fastcall DATATBLS_LoadCubeMainTxt(void* hArchive); // 0x00669130
-
 void __stdcall DATATBLS_LoadDifficultyLevelsTxt(void* hArchive); // 0x00617D90
-
-
-void __fastcall DATATBLS_LoadLvlSubTxt(void* hArchive, int bLoadFiles, int extra); // 0x0061F500
-
-void __fastcall DATATBLS_UnloadSoundsTxt(); // 0x00659C30
 
 
 extern "C" const char gszTxtField_int[]; // 0x006E67EC
@@ -309,92 +217,9 @@ void __stdcall FOG_AddLinkCode(D2TxtLinkStrc* pLinker, int nCode); // 0x006BD230
 
 void __stdcall DATATBLS_UnloadCompCodeAndCompileBins(); // 0x00612EA0
 
-void __fastcall DATATBLS_UnloadMissilesTxt(); // 0x00663210
-
-void __fastcall DATATBLS_UnloadOverlayTxt(); // 0x00664530
-
 void __fastcall DATATBLS_UnloadSkills_SkillDescTxt(); // 0x00617C30
 
-void __fastcall DATATBLS_UnloadItemStatCostTxt(); // 0x006385D0
-
 void __fastcall DATATBLS_UnloadStatesTxt(); // 0x00618C90
-
-void __fastcall DATATBLS_UnloadItemsTxt(); // 0x00633540
-
-void __fastcall DATATBLS_UnloadPropertiesTxt(); // 0x00638AA0
-
-void __fastcall DATATBLS_UnloadMagicSuffix_Prefix_AutomagicTxt(); // 0x00633EA0
-
-void __fastcall DATATBLS_UnloadRareSuffix_PrefixTxt(); // 0x00634220
-
-void __fastcall DATATBLS_UnloadUniqueItemsTxt(); // 0x00634D90
-
-void __fastcall DATATBLS_UnloadSets_SetItemsTxt(); // 0x00636730
-
-void __fastcall DATATBLS_UnloadQualityItemsTxt(); // 0x00636B00
-
-void __fastcall DATATBLS_UnloadLowQualityItemsTxt(); // 0x006375A0
-
-void __fastcall DATATBLS_UnloadGemsTxt(); // 0x006372A0
-
-void __fastcall DATATBLS_UnloadBooksTxt(); // 0x00637490
-
-void __fastcall DATATBLS_UnloadItemRatioTxt(); // 0x006378F0
-
-void __fastcall DATATBLS_UnloadGambleTxt(); // 0x00638C80
-
-void __fastcall DATATBLS_UnloadItemTypesTxt(); // 0x006393E0
-
-void __fastcall DATATBLS_FreeMonTypeTxt(); // 0x006586D0
-
-void __fastcall DATATBLS_UnloadPlrMode_Type_MonMode_ObjMode_Type_Composit_ArmtypeTxt(); // 0x0065B3C0
-
-void __fastcall DATATBLS_UnloadAnimDataD2(D2AnimDataTableStrc* pAnimData); // 0x0066A830
-
-void __fastcall DATATBLS_UnloadSomeMonsterTxts(); // 0x0065A190
-
-void __fastcall DATATBLS_UnloadLevelsTxt(); // 0x0061DC60
-
-void __fastcall DATATBLS_UnloadLevelDefsBin(); // 0x0061E440
-
-void __fastcall DATATBLS_UnloadLevelTypesTxt(); // 0x0061EA90
-
-void __fastcall DATATBLS_UnloadLvlPrestTxt(); // 0x0061F030
-
-void __fastcall DATATBLS_UnloadLvlWarpTxt(); // 0x0061F300
-
-void __fastcall DATATBLS_UnloadLvlMazeTxt(); // 0x0061F480
-
-void __fastcall DATATBLS_FreeGlobalTileLibraryHash(); // 0x0061FBF0
-
-void __fastcall DATATBLS_UnloadLvlSubTxt(); // 0x0061F9C0
-
-void __fastcall DATATBLS_FreeAutomap(); // 0x006200D0
-
-void __fastcall DATATBLS_UnloadObjectsTxt(); // 0x00640EE0
-
-void __fastcall DATATBLS_UnloadObjGroupTxt(); // 0x00640F00
-
-void __fastcall DATATBLS_UnloadShrinesTxt(); // 0x00641510
-
-void __fastcall DATATBLS_UnloadInventoryTxt(); // 0x0065C130
-
-void __fastcall DATATBLS_UnloadRunesTxt(); // 0x00639C90
-
-int __stdcall DATATBLS_FreeCollisionFieldTable(); // 0x0066A420
-
-void __fastcall DATATBLS_UnloadBeltsTxt(); // 0x00660C60
-
-void __fastcall DATATBLS_UnloadMonItemPercentTxt(); // 0x00654FC0
-
-void __fastcall DATATBLS_UnloadArenaTxt(); // 0x00664AF0
-
-void __fastcall DATATBLS_UnloadCubeMainTxt(); // 0x0066A1A0
-
-void __fastcall DATATBLS_UnloadCharTemplateTxt(); // 0x00665740
-
-void __fastcall D2COMMON_10916_Return(); // 0x0066A280
-
 
 D2RuneDataTbl sgtRuneWordsTblDesc; // 0x0096CA98
 
