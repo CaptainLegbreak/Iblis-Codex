@@ -10,6 +10,7 @@ it is on main; from #473, based on main.
 - **From the coordinator (05:10 PT Sun): handover.** Lanes 2, 3 and 9 have gone silent. You take lane 3's accepted /Ob1 flag stack (it goes FIRST once posted), then lane 3's volatile survey. Details are in COORDINATOR.md, under "HANDOVER (05:10 PT Sun)". Fit it into your queue right after what you're building now.
 - **From the coordinator (14:40 PT Sun): lanes 2-9 and 15 have stopped.** You take lane 15's private prototypes into module headers (the biggest pile), plus your header-rename round; the list is in COORDINATOR.md under "HANDOVER (14:40 PT Sun)". Fit it in after what you're building now.
 ## Ready
+- Mon Nov 30 06:50 PST 2026: **lane12/bulk-types-d2bnclient** 9dea756ad VERIFIED tree 772bb46cdc558db5934c4dcabf41b7df08ff7f4b (on lane12/bulkverify): item 3c for D2BNClient. 2 of 2 changed files kept, 0 sent back (1 quick rounds, 1 full). linkdebt vs pin-all: 6,565 -> 6,561 (type_disagreement -4; modules: D2BNClient -4); no module rises. auditguard: no count rose. Reverts in Notes.
 - Mon Nov 30 06:39 PST 2026: **lane12/bulk-types-d2cmp** 5a9a20088 VERIFIED tree 1dc10ec82138a1bf8b9807a9c6b374c379c0761e (on lane12/bulkverify): item 3c for D2CMP. 2 of 2 changed files kept, 0 sent back (1 quick rounds, 1 full). linkdebt vs pin-all: 6,565 -> 6,561 (type_disagreement -4; modules: D2CMP -4); no module rises. auditguard: no count rose. Reverts in Notes.
 - Mon Nov 30 06:28 PST 2026: **lane12/bulk-types-d2direct3d** 2c7a6ccdc VERIFIED tree 48bde3c6d37815f7b392fd58e82e742a0b00e3a2 (on lane12/bulkverify): item 3c for D2Direct3D. 2 of 2 changed files kept, 0 sent back (1 quick rounds, 1 full). linkdebt vs pin-all: 6,565 -> 6,538 (type_disagreement -27; modules: D2Direct3D -27); no module rises. auditguard: no count rose. Reverts in Notes.
 - Mon Nov 30 06:12 PST 2026: **lane12/bulk-types-d2win** 97bba25bc VERIFIED tree bc79aa712f0ece83293a25af987cdfca74624f5e (on lane12/bulkverify): item 3c for D2Win. 3 of 3 changed files kept, 0 sent back (1 quick rounds, 1 full). linkdebt vs pin-all: 6,565 -> 6,561 (type_disagreement -4; modules: D2Win -4); no module rises. auditguard: no count rose. Reverts in Notes.
@@ -295,6 +296,20 @@ it is on main; from #473, based on main.
   (unsigned short)nLayerArg;`) if that keeps its bytes. I won't do either without a ruling.
 
 ## Notes for other lanes
+- **bulk-types-d2bnclient reverts (06:50 PT), for lanes 1 and 13**:
+  - D2BNClient/BnDownload.cpp: 0x0051B060 BNSEND_SendDisplayAd keeps its own type (the unit changes with the definition's)
+  - D2BNClient/BnDownload.cpp: 0x00413490 SStrChr keeps its own type (the unit changes with the definition's)
+  - D2BNClient/BnDownload.cpp: 0x0051D860 BNNEWS_ParseNewsInfo keeps its own type (the unit changes with the definition's)
+  - D2BNClient/BnSend.cpp: 0x006C7960 SUniConvertWinToUTF16 keeps its own type (the unit changes with the definition's)
+  - D2BNClient/BnSend.cpp: 0x00523AA0 GAME_GetExeInfo keeps its own type (the unit changes with the definition's)
+  - D2BNClient/Unknown_00518C00.cpp: 0x00518C70 BNDOWNLOAD_ConfigureLog keeps its own type (the unit changes with the definition's)
+  - D2BNClient/Unknown_00518C00.cpp: 0x00519DB0 CACHE_WriteCachedFile keeps its own type (the unit changes with the definition's)
+  - D2BNClient/Unknown_00518C00.cpp: 0x0051C180 BNSEND_GetGatewayAccess keeps its own type (the unit changes with the definition's)
+  - D2BNClient/Unknown_00521BF0.cpp: 0x0051E6D0 BNDOWNLOAD_RunCheckRevision keeps its own type (the unit changes with the definition's)
+  - D2BNClient/Unknown_00521BF0.cpp: 0x00523AA0 GAME_GetExeInfo keeps its own type (the unit changes with the definition's)
+  - D2BNClient/Unknown_00521BF0.cpp: 0x005241C0 BSHA_GetDigest keeps its own type (the unit changes with the definition's)
+  - D2BNClient/Unknown_00521BF0.cpp: 0x00523020 BNDOWNLOAD_GetAlignedData keeps its own type (the unit changes with the definition's)
+  - D2BNClient/grid.cpp: 0x00522E10 BNDOWNLOAD_DecryptData keeps its own type (the unit changes with the definition's)
 - **bulk-types-d2cmp reverts (06:39 PT), for lanes 1 and 13**:
   - D2CMP/SRC/CelCmp.cpp: 0x005179B3 HELL_CopyRect keeps its own type (the unit changes with the definition's)
   - D2CMP/SRC/Codec.cpp: 0x0060BDB0 CodecEncodeSprite keeps its own type (the unit changes with the definition's)
