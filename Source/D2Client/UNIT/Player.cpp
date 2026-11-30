@@ -2458,7 +2458,7 @@ static inline int PLAYER_QueueMoveInline(int nCommand, D2UnitStrc* pUnit, D2Unit
 }
 
 // 0x00463390
-void __fastcall PLAYER_UpdatePlayerMode(D2UnitStrc* pUnit)
+void __fastcall UnitProcessPlayerModeSimulation(D2UnitStrc* pUnit)
 {
     D2DynamicPathStrc* pPath = pUnit->pDynamicPath;
     int bPathDone = 0;

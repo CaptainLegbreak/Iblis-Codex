@@ -60,7 +60,7 @@ int __fastcall SOUNDHDR_GetGroupStart(int nIndex); // 0x00481890
 unsigned char __fastcall SOUNDHDR_GetGroupSize(int nIndex); // 0x004818C0
 int __fastcall SOUNDHDR_GetLoopFlag(int nIndex); // 0x004818F0
 void __cdecl SOUNDHDR_LoadSoundTables(); // 0x00481950
-void __fastcall SOUNDHDR_UpdateSoundSystem(int nArg); // 0x00482260
+void __fastcall SoundProcessTick(int nArg); // 0x00482260
 void __fastcall SOUNDHDR_AddVariantRefs(int nIndex, int nDelta); // 0x004822B0
 void __fastcall SOUNDHDR_ClearVariantRefs(int nIndex); // 0x00482370
 void __fastcall SOUNDHDR_ReleaseCacheEntry(int nIndex); // 0x004823E0

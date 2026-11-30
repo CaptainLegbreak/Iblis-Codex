@@ -3304,8 +3304,8 @@ static void GFX_PreloadRoomUnits(int bAsync)
             {
                 if ((nCounter++ & 0x1F) != 0)
                 {
-// build: symbol ?UI_DrawLoadingScreen@* 0x004565E0
-                    UI_DrawLoadingScreen(1);
+// build: symbol ?UIDrawLoadScreen@* 0x004565E0
+                    UIDrawLoadScreen(1);
                 }
             }
         }
