@@ -184,7 +184,7 @@ void __fastcall WALL2_UpdateFadingTileLights(D2ViewStrc* pCtx)
         {
 // build: symbol ?UI_GetPanelSlideMode@* 0x0045AE90
             const int nScreenPanels = UI_GetPanelSlideMode();
-            const int bPerspective = sub_004F51D0_IsPerspective();
+            const int bPerspective = D2GFX_CheckPerspective();
             const int nLightDetail = DLIGHTMAP_GetRenderMode();
             const unsigned int nTick = GetTickCount();
             const int bFade = nLightDetail >= 4;
@@ -290,7 +290,7 @@ void __fastcall WALL2_UpdateFadingTileLights(D2ViewStrc* pCtx)
 // 0x004DF4B0
 static inline void SKILLS_DrawCellNode(D2ViewStrc* pView, D2ViewNodeStrc* pNode, int nArg)
 {
-    const int bMode = sub_004F51D0_IsPerspective();
+    const int bMode = D2GFX_CheckPerspective();
     if (pNode->nType & 1)
     {
         if (bMode)

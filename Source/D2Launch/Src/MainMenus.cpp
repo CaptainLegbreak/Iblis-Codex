@@ -1175,7 +1175,7 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMillisecon
 
 void __cdecl MAINMENUS_FreeFrontEndCells();                                                              // 0x0042EF50
 
-void __cdecl sub_004309B0_ClearState();                                                                      // 0x004309B0
+void __cdecl MAINMENUS_ClearLaunchState();                                                                      // 0x004309B0
 
 int __stdcall MAINMENUS_IdleLoopCallback(int nArg);                                               // 0x00430BB0
 
@@ -1191,7 +1191,7 @@ void __stdcall D2Win_SetQuitCallback(void (__cdecl* pfnQuitCallback)());        
 
 int __stdcall D2Win_RunMessageLoop(int (__stdcall* pCallback)(int));                                      // 0x004FA590
 
-void* __stdcall sub_004FAC80();                                                                     // 0x004FAC80
+void* __stdcall D2Win_GetArchive();                                                                     // 0x004FAC80
 int __fastcall STRTABLE_LoadStringTables(void* pArg, const char* szName, int nArg); // 0x005259C0 (D2Launch.h declares it with two arguments, which CharSel.cpp's pinned count depends on)
 
 
@@ -5172,7 +5172,7 @@ int __fastcall MAINMENUS_RunFrontEnd(D2ConfigStrc* pRecord)
     gpLaunchRecord = pRecord;
     D2WIN_Init();
 // build: symbol ?FOG_IsExpansion@* 0x00408F20
-    D2_ASSERT(STRTABLE_LoadStringTables(sub_004FAC80(), 0, FOG_IsExpansion()), 0x125A);
+    D2_ASSERT(STRTABLE_LoadStringTables(D2Win_GetArchive(), 0, FOG_IsExpansion()), 0x125A);
     MAINMENUS_LoadFrontEndCells();
     CURSOR_SetCellFile(gpCursorOHandCelFile);
     gpLaunchRecord->szRealm0x361[0] = 0;
@@ -5272,7 +5272,7 @@ int __fastcall MAINMENUS_RunFrontEnd(D2ConfigStrc* pRecord)
             }
         }
     }
-    D2Win_SetQuitCallback(sub_004309B0_ClearState);
+    D2Win_SetQuitCallback(MAINMENUS_ClearLaunchState);
     D2Win_RunMessageLoop(MAINMENUS_IdleLoopCallback);
     D2SOUNDFAST_FadeOutWaves();
     while (D2SOUNDFAST_IsAnyWavePlaying())

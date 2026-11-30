@@ -401,7 +401,7 @@ int __cdecl NPCMENU_ConfirmNpcAction(); // 0x004B4290
 int __cdecl sub_004B9180(); // 0x004B9180
 int __cdecl D2GFX_CheckUnitPerspective(); // 0x004F5170
 int __cdecl D2GFX_IsHardwareRenderMode(); // 0x004F51C0
-int __stdcall sub_004F51D0_IsPerspective(); // 0x004F51D0
+int __stdcall D2GFX_CheckPerspective(); // 0x004F51D0
 int __cdecl SCALE_GetFactor(); // 0x004F65E0
 int __cdecl D2WIN_PlayCutscene(); // 0x004F9050
 struct D2DirectSoundStrc;

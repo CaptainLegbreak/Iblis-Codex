@@ -196,7 +196,7 @@ void __fastcall QUESTS_SendCurrentFlags(D2GameStrc* pGame, D2ClientStrc* pClient
 
 extern D2QuestInitTableStrc sgQuestInit[]; // 0x00731510
 
-void __fastcall sub_0058CFD0(D2GameStrc* pGame, D2UnitStrc* pUnit); // 0x0058CFD0
+void __fastcall sub_0058CFD0_Nop(D2GameStrc* pGame, D2UnitStrc* pUnit); // 0x0058CFD0
 
 void __fastcall ACT5Q3_RemoveNihlathakFromTown(D2GameStrc* pGame, D2UnitStrc* pUnit); // 0x00589540
 
@@ -2183,7 +2183,7 @@ void __fastcall QUESTS_MonsterSpawn(D2GameStrc* pGame, D2UnitStrc* pUnit)
     }
     else
     {
-        sub_0058CFD0(pGame, pUnit);
+        sub_0058CFD0_Nop(pGame, pUnit);
     }
 }
 

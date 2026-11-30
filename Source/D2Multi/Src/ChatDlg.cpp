@@ -546,7 +546,7 @@ extern "C" __declspec(dllimport) int __stdcall SetForegroundWindow(void* hWnd); 
 extern "C" __declspec(dllimport) int __stdcall CreateProcessA(const char* szApplicationName, char* szCommandLine, void* pProcessAttributes, void* pThreadAttributes, int bInheritHandles, unsigned long dwCreationFlags, void* pEnvironment, const char* szCurrentDirectory, D2StartupInfoAStrc* pStartupInfo, D2ProcessInformationStrc* pProcessInformation); // 0x006CC33C
 
 
-void* __stdcall sub_004FAC80(); // 0x004FAC80
+void* __stdcall D2Win_GetArchive(); // 0x004FAC80
 
 int __fastcall STRTABLE_LoadStringTables(void* pArg, const char* szName, int nArg); // 0x005259C0
 
@@ -4079,7 +4079,7 @@ int __fastcall CHATDLG_RunChat(D2ConfigStrc* pInfo)
     D2WinControlStrc* pControl4;
 
     GetTickCount();
-    if (!STRTABLE_LoadStringTables(sub_004FAC80(), 0, FOG_IsExpansion()))
+    if (!STRTABLE_LoadStringTables(D2Win_GetArchive(), 0, FOG_IsExpansion()))
         return 1;
 
     gnChatLaunchMode = 0;
