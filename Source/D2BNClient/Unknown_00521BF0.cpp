@@ -29,6 +29,13 @@ extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);
 
 extern "C" long __cdecl _time32(long* pTime); // 0x006850E6
 
+// 0x00522BB0
+// <time.inl>'s wrapper: every use is expanded and the unit still gets its own copy.
+static inline long time(long* pTime)
+{
+    return _time32(pTime);
+}
+
 int __fastcall BNMESSQUEUE_SetError(int nError); // 0x005204A0
 
 struct D2Storm408ElemStrc
@@ -164,7 +171,7 @@ int __cdecl BNSEND_SubmitAuthCheck()
     D2AuthCheckPacketStrc tPacket;
     memset(&tPacket, 0, sizeof(tPacket));
 
-    const long nTime = _time32(0);
+    const long nTime = time(0);
     gdwBnClientToken += GetTickCount() + nTime;
     tPacket.dwClientToken = gdwBnClientToken;
 
@@ -543,18 +550,6 @@ void __fastcall BNDOWNLOAD_DecodeCDKey(const char* szKey, unsigned int* pProduct
     *(unsigned int*)(pPrivate + 6) = aKey[3];
 }
 
-// 0x00522BB0
-// build: symbol ?BNDOWNLOAD_GetTime@* 0x00521B40
-static long BNDOWNLOAD_GetTime(long* pTime)
-{
-    return _time32(pTime);
-}
-
-long __stdcall sub_M106_Emit_0051DC70(long* pTime)
-{
-    return BNDOWNLOAD_GetTime(pTime);
-}
-
 // 0x00522BC0
 void __fastcall BNDOWNLOAD_FillRandomBytes(char* szBuffer, int nSize)
 {
@@ -568,7 +563,7 @@ void __fastcall BNDOWNLOAD_FillRandomBytes(char* szBuffer, int nSize)
             i += 1;
         }
     }
-    srand(_time32(0));
+    srand(time(0));
     szBuffer[nSize - 1] = 0;
 }
 
@@ -595,7 +590,7 @@ void __fastcall BNDOWNLOAD_InitCipherKeys(const char* szKey, int nUnused, volati
     {
         *pRandom++ = (unsigned char)rand();
     }
-    srand(_time32(0));
+    srand(time(0));
 
     int j = 0;
     for (int i = 0; i < 0x40; ++i)
