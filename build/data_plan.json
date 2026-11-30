@@ -106869,7 +106869,7 @@
    "fill": 4,
    "form": "declared",
    "fwd": null,
-   "head": "extern ROOMEXSTATUSFN gpfnRoomExSetStatus[4] = ",
+   "head": "extern ROOMEXSTATUSFN gRoomExSetStatus[4] = ",
    "model": {
     "elem": {
      "fn": true,
@@ -106881,7 +106881,7 @@
     "n": 4,
     "size": 16
    },
-   "name": "gpfnRoomExSetStatus",
+   "name": "gRoomExSetStatus",
    "pointers": [
     [
      0,
