@@ -1226,7 +1226,7 @@ extern int gbRecordPlaying;                                                     
 
 extern int gaUIVarStates[];                                                                        // 0x007A27C0
 
-Unicode gwszPopUpText[80];                                                                              // 0x007A2C80
+extern Unicode gwszPopUpText[80];                                                                              // 0x007A2C80
 
 extern int gnPopUpTextX;                                                                              // 0x007A2D20
 

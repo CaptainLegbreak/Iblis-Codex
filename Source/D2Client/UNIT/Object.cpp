@@ -25,7 +25,7 @@ struct D2AutomapCellStrc;
 
 extern int gbAutomapPartyNames; // 0x007113E8
 
-int gbAutomapLeftSaved; // 0x007A51E8
+extern int gbAutomapLeftSaved; // 0x007A51E8
 
 int gaAutomapCellTable[0x800]; // 0x007A3150
 

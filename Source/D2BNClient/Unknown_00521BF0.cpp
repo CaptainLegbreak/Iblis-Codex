@@ -47,7 +47,7 @@ extern "C" int __cdecl memcmp(const void* pBuffer1, const void* pBuffer2, unsign
 
 unsigned char gabNewVerifier[0x40];                                                                // 0x00882640
 
-D2BigLoginRecordStrc gtLoginRecord;                                                                // 0x00882680
+extern D2BigLoginRecordStrc gtLoginRecord;                                                                // 0x00882680
 
 int __fastcall BNDOWNLOAD_RunCheckRevision(unsigned int* pExeVersion, unsigned int* pExeHash, char* szText); // 0x0051E6D0
 unsigned int __fastcall BNDOWNLOAD_GetAlignedData(unsigned int nSize); // 0x00523020
