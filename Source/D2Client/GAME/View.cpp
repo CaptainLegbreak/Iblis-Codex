@@ -288,8 +288,6 @@ static int gnPopupX; // 0x007BEED4
 
 void __fastcall VIEW_AdjustViewPos(int* pX, int* pY); // 0x00476D40
 
-extern void* gpCel_007B9554; // 0x007B9554
-extern void* gpCel_007B9558; // 0x007B9558
 
 // 0x00467410
 void __fastcall VIEW_SetPetEntryValue(D2UnitStrc* pOwner, D2UnitStrc* pPet, int nValue)
@@ -340,15 +338,15 @@ void __cdecl DLIGHTMAP_BuildLerpTables()
 // 0x00475EB0
 void __cdecl VIEW_FreeCels()
 {
-    if (gpCel_007B9554)
+    if (gpSummitCel)
     {
-        ARCHIVE_FreeClientCellFile(gpCel_007B9554);
-        gpCel_007B9554 = 0;
+        ARCHIVE_FreeClientCellFile(gpSummitCel);
+        gpSummitCel = 0;
     }
-    if (gpCel_007B9558)
+    if (gpCloudCel)
     {
-        ARCHIVE_FreeClientCellFile(gpCel_007B9558);
-        gpCel_007B9558 = 0;
+        ARCHIVE_FreeClientCellFile(gpCloudCel);
+        gpCloudCel = 0;
     }
 }
 

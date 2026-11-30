@@ -121,7 +121,6 @@ struct D2KeyedNodeStrc
 
 extern "C" double __cdecl sqrt(double x); // 0x006879C0
 
-int __fastcall sub_004648F0_GetPathValue(D2UnitStrc* pUnit); // 0x004648F0
 
 
 
@@ -1273,14 +1272,14 @@ int __fastcall GFXUTIL_CltDoSetParamFromCalc(D2UnitStrc* pUnit, int nSkillId, in
         return 0;
     }
 
-    const int nValue = sub_004648F0_GetPathValue(pUnit);
+    D2UnitStrc* pTarget = CUNIT_GetPathTargetUnit(pUnit);
     D2SkillStrc* pSkill = UNITS_GetUsedSkill(pUnit);
     if (!pSkill)
     {
         return 0;
     }
 
-    if (!nValue)
+    if (!pTarget)
     {
         SKILLS_SetParam1(pSkill, 0);
     }
