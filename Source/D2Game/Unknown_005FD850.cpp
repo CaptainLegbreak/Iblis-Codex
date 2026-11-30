@@ -149,7 +149,7 @@ inline D2SkillsTxt* DATATBLS_GetSkillsTxtRecord(int nSkillId)
 }
 
 
-int __stdcall PATH_GetFootprintCollisionMask(D2DynamicPathStrc* pPath);                                     // 0x00648C10
+unsigned int __stdcall PATH_GetFootprintCollisionMaskExported(D2DynamicPathStrc* pDynamicPath);                                     // 0x00648C10
 
 inline int CLIENTS_GetUnitXInline(D2UnitStrc* pUnit)
 {
@@ -199,7 +199,7 @@ int __fastcall SKILLITEM_FindTargetPosition(D2GameStrc* pGame, D2UnitStrc* pUnit
     }
 
     const int nCollisionPattern = PATH_GetUnitCollisionPattern(pUnit);
-    const int nMask = PATH_GetFootprintCollisionMask(pUnit->pDynamicPath);
+    const int nMask = PATH_GetFootprintCollisionMaskExported(pUnit->pDynamicPath);
     for (int i = 0; i < 10; ++i)
     {
         unsigned __int64 lSeed;
