@@ -9,6 +9,8 @@ Lane 11's part of COORDINATOR "LANES 1 AND 11: NEW CHATS": (a) different_identif
 
 ### Ready
 
+- **lane11/ph-decl-1 4fbbcbf0f, on main #562** (lane 14's engine-link list for lane 11, placeholder, functions). Eight placeholder spellings of functions whose definitions have a real name take that name, declarations (D2Client.h, D2Game.h, D2Launch.h included) and uses: sub_004F51D0_IsPerspective -> D2GFX_CheckPerspective, sub_004FAC80 -> D2Win_GetArchive, sub_004309B0_ClearState -> MAINMENUS_ClearLaunchState, sub_004B9070 -> MONSTER_SendPosition, sub_0052DF40/0052F6E0 -> GAME_UnlockDebugGame / GAME_LockDebugGame, sub_0055A2A0 -> ITEMS_Duplicate, sub_0058CFD0 -> sub_0058CFD0_Nop. Each built alone; left: TEXTURE_CelDraw, CUNIT_GetPlayerUnit, D2Win_10142_CompUnitDestroy (a unit changes under the real name), sub_004FA550 (D2Client.h/D2Launch.h declare it with another return type than D2WinApi.h's D2WIN_Shutdown: a type question for lane 1). namecount: no unit moves. Link debt (fresh compile, #562 -> branch): 5,424 -> 5,394; different_identifier D2Client 1,243 -> 1,223, D2Game 127 -> 118, D2Launch -2, D2Multi -1; rose: none. Audit guard: no count rose. **VERIFIED 47119da8afa1f59fc0ed2e2c875c00c22ec200e1**, Game.exe identical, 14,927 / 14,927 placed, borrowed code 0, borrowed data 199 B (main's). Clean against #562 and the open lane 12/14 branches that touch these files (lane12/bulk-types-d2client-2 already conflicts with main in CmdTbl.cpp).
+
 
 
 
@@ -113,6 +115,8 @@ Lane 11's part of COORDINATOR "LANES 1 AND 11: NEW CHATS": (a) different_identif
 - **lane11/diffid-d2client-ui e0a7248c7, on main #514** (queue (a), D2Client UI). 100 placeholder spellings in the folder's own declarations and uses take their definitions' names: sub_004F6480 -> TEXTURE_CelDraw, sub_004B9A00 -> SOUNDINST_PlaySound, gtHotkeys_007A6F90 -> gaHotkeys, and the rest in lanes/names/diffid-d2client-ui.tsv. They are renamed in place with no declaration dropped, so no declaration count changes (11 .cpp files, no header). 43 are left, each listed in the tsv with its reason. Most fail because a header already declares the definition's name with another type or linkage (D2Win_10034_MixRGB -> PALETTE_FindPaletteIndex, gdwGlobal_* -> cel pointers); those are type_disagreement work. The claimed UI files (inv.cpp, SkillDesc*.cpp, npcmenu.cpp, text.cpp, QuestLog.cpp, UseItem.cpp) and their uses wait. Link debt (fresh compile, main #514 -> branch): 14,739 -> 14,689. D2Client different_identifier 2,473 -> 2,411; 11 refs now spell the right name with another type and so count as type_disagreement. No module rose. Audit guard: no count rose. Full build: VERIFIED tree 230ad211217b340eb945e152ac142f4cff2c02e8, Game.exe identical, 14,927 / 14,927 placed, borrowed code 0, borrowed data 253 B, 0 not all equal.
 
 ### Claimed
+
+- Mon Nov 30 10:33 PST 2026: **lane11/ph-decl-1** (24 files, above). Next step: the data half of lane 14's lane-11 placeholder list (gbGatewayFlag, gbChatSetup, gpChannelEntries, gnGlobal_/gdwGlobal_ statics in MainMenus/ChatDlg/ComCallback, gaHelpScreenHandlers, gaMiniPanelHandlers).
 
 - Mon Nov 30 09:42 PST 2026: **lane11/ph-decl-1** (lane 14's list for lane 11, placeholder: references that spell a placeholder sub_/gData_ name where the definition has a real one, 39 symbols / 55 refs, e.g. Gfx.cpp's sub_004F51D0_IsPerspective): the references take the definition's name, file by file, each unit built alone, outside lane 12's and lane 14's open files. Next step: fresh linkdebt on #562 (running), then the renames.
 
@@ -227,6 +231,8 @@ Lane 11's part of COORDINATOR "LANES 1 AND 11: NEW CHATS": (a) different_identif
 - Sun Nov 29 21:27 PST 2026: **Question (pile 3):** where are names.json and Blizzard's lists in docs/names/? Neither is in main (#557), on coord, or in this workspace. If they are on your machine, could you push them (or say where)? Parked; doing backlog meanwhile.
 
 ### Status
+
+- 10:33 PT: ph-decl-1 Ready (-30 refs). Next: the data half of lane 14's list.
 
 - 09:42 PT: back after the pause: every lane-11 Ready branch is on main (#562); dropped 18 merged Ready lines. Taking lane 14's placeholder list for lane 11 (from-lane14.md).
 
