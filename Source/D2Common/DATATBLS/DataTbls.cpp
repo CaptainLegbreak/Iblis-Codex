@@ -82,7 +82,7 @@ int __fastcall DATATBLS_SkillsCalcParamCallback(char* szText, int* pResult, int 
 int __stdcall DATATBLS_CompileExpression(const char* szFormulaString, char* pOutBuffer, int nOutBufferSize, int (__fastcall* pfnKeywordToNumber)(char*), int (__fastcall* pfnGetParameterCount)(int), int (__fastcall* pfnLinkParse)(char*, int*, int, int)); // 0x006C1AE0
 
 
-int __stdcall FOG_GetLinkIndexByCode(D2TxtLinkStrc* pLinker, unsigned int dwCode, int bLogError); // 0x006BD130
+extern "C" int __stdcall FOG_GetLinkIndexByCode(D2TxtLinkStrc* pLink, unsigned int nCode, int bLogError); // 0x006BD130
 
 extern "C" const char gszEmptyAssertText; // 0x006CC837
 
@@ -134,7 +134,7 @@ int __stdcall FOG_GetRecordCountFromBinFile(D2BinFileStrc* pBinFile); // 0x006BC
 
 void __stdcall FOG_ParseBinFields(D2BinFileStrc* pBinFile, D2BinFieldStrc* pBinField, void* pTxt, int nRecordCount, int nRecordSize); // 0x006BD780
 
-void __stdcall FOG_FreeBinFile(D2BinFileStrc* pBinFile); // 0x006BCDA0
+extern "C" void __stdcall FOG_FreeBinFile(D2BinFileStrc* pBinFile); // 0x006BCDA0
 
 extern "C" const char gszHitclassTxtName[]; // 0x006DCF50
 
@@ -304,7 +304,7 @@ extern "C" const char gszTxtField_Assassin[]; // 0x006E06CC
 typedef unsigned int size_t;
 
 
-void __stdcall FOG_AddLinkCode(D2TxtLinkStrc* pLinker, int nCode); // 0x006BD230
+int __stdcall FOG_AddLinkCode(void* pLinker, unsigned nCode); // 0x006BD230
 
 void __stdcall DATATBLS_UnloadCompCodeAndCompileBins(); // 0x00612EA0
 
