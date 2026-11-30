@@ -178,16 +178,16 @@ void __fastcall PLAYER_SetPanelSlide(int nMode)
     {
     case 0:
 // build: symbol ?VIEW_SetViewRects@* 0x00476000
-        VIEW_SetViewRects(gpClientView, 0, 0, nWidth, gnAutomapHeight_007A521C);
+        VIEW_SetViewRects(gpClientView, 0, 0, nWidth, gnAutomapHeight);
         break;
     case 1:
-        VIEW_SetViewRects(gpClientView, -nQuarter, 0, nWidth - nQuarter, gnAutomapHeight_007A521C);
+        VIEW_SetViewRects(gpClientView, -nQuarter, 0, nWidth - nQuarter, gnAutomapHeight);
         break;
     case 2:
-        VIEW_SetViewRects(gpClientView, nQuarter, 0, nWidth + nQuarter, gnAutomapHeight_007A521C);
+        VIEW_SetViewRects(gpClientView, nQuarter, 0, nWidth + nQuarter, gnAutomapHeight);
         break;
     case 3:
-        VIEW_SetViewRects(gpClientView, 0, 0, nWidth, gnAutomapHeight_007A521C);
+        VIEW_SetViewRects(gpClientView, 0, 0, nWidth, gnAutomapHeight);
         GAME_ResetMouseButtons();
         break;
     }

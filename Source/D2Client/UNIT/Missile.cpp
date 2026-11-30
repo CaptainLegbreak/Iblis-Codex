@@ -1958,7 +1958,7 @@ void __fastcall MISSILE_CltDoOnScreen(D2UnitStrc* pMissile)
     if (nX >= 0 && nX <= gnAutomapWidth)
     {
         int nY = UNITS_GetClientCoordY(pMissile) - PLAYER_GetScreenOffsetY();
-        if (nY >= 0 && nY <= gnAutomapHeight_007A521C + 0x40)
+        if (nY >= 0 && nY <= gnAutomapHeight + 0x40)
         {
             MISSILE_SetCurrentFrame(pMissile, 0x80);
             MISSILE_CltDoCommon(pMissile);

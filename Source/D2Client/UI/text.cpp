@@ -732,7 +732,7 @@ int gnTextActive; // 0x007BF1C0
 
 #define gbDownPressed_007C0290 (gaPressed[2])
 
-#define KEYCFG_X ((gnScreenWidth_0071146C - 620) / 2)
+#define KEYCFG_X ((gnScreenWidth - 620) / 2)
 
 #define KEYCFG_Y ((gnAutomapHeight - 420) / 2)
 

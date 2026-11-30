@@ -3705,12 +3705,6 @@ int __cdecl sub_00564CA0() {
     return 1;
 }
 
-// 0x00604A30
-void __stdcall TileSetHardwareFreeCallback(void* pfnCallback)
-{
-    D2CMPTileCacheSetFreeCallback(pfnCallback);
-}
-
 // 0x0055F2D0
 int __fastcall ITEMMODE_ResolveBodySlotPair(D2UnitStrc* pUnit, D2UnitStrc* pItem, D2UnitStrc** ppPrimary, D2UnitStrc** ppOther, int* pBodyLoc)
 {

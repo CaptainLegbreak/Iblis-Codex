@@ -11,5 +11,5 @@ extern const char* gpszCaption_007A0450; // 0x007A0450
 // 0x006CAC10
 void __cdecl sub_006CAC10_InitializeHorizontalPosition()
 {
-    gnTextLeft = (gnScreenWidth_0071146C - 325) / 2;
+    gnTextLeft = (gnScreenWidth - 325) / 2;
 }

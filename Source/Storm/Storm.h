@@ -105,8 +105,8 @@ extern const unsigned short gawTranslateTable_006FCFC0[]; // 0x006FCFC0
 extern int gbAlignReads_007790A4; // 0x007790A4
 extern int gbRenderPaused; // 0x007C9144
 extern void* ghRenderWindow; // 0x007C9140
-extern int gnAutomapHeight_007A521C; // 0x007A521C
-extern int gnScreenWidth_0071146C; // 0x0071146C
+extern int gnAutomapHeight; // 0x007A521C
+extern int gnScreenWidth; // 0x0071146C
 extern int gnRenderWidth; // 0x007C9138
 extern int gnValueA_0070834C; // 0x0070834C
 extern int gnValue_00708350; // 0x00708350
