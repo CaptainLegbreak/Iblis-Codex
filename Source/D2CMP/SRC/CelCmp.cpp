@@ -25,6 +25,7 @@
 #include "D2CommonApi2.h"
 #include "D2HellApi.h"
 #include "StormApi2.h"
+#include "D2BNClientDecls.h"
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt(&gszEmptyAssertText, FOG_GetReturnAddress(), line); exit(-1); }
 
@@ -2325,14 +2326,6 @@ inline void D2StormArray408Strc::ReserveInline(unsigned int nCount, int bRound)
         ReallocData(nCount);
     }
 }
-
-
-
-void __cdecl sub_0051D2D0_Nop(); // 0x0051D2D0
-
-void __cdecl sub_0051D2E0_Nop(); // 0x0051D2E0
-
-
 
 
 
