@@ -5415,12 +5415,12 @@
     {
      "va": "0x00411640",
      "length": 18,
-     "name": "?GetBlockHeader@@YAPADPAD@Z"
+     "name": "?SMemGetBlockHeader@@YAPAUD2SMemBlockStrc@@PAX@Z"
     },
     {
      "va": "0x00411660",
      "length": 11,
-     "name": "?sub_00411660_GetSegmentField@@YAHPAD@Z"
+     "name": "?SMemGetBlockHeapId@@YAIPAUD2SMemBlockStrc@@@Z"
     },
     {
      "va": "0x00411670",
@@ -5445,7 +5445,7 @@
     {
      "va": "0x00411740",
      "length": 89,
-     "name": "?FindFreeBlock@@YGPAUD2FogBlockStrc@@IPAIH@Z"
+     "name": "?FindHeap@@YGPAUD2SMemHeapStrc@@IPAHH@Z"
     },
     {
      "va": "0x004117A0",
