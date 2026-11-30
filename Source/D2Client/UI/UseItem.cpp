@@ -15,6 +15,8 @@
 #include "D2CommonApi2.h"
 #include "D2GfxApi.h"
 #include "D2WinApi2.h"
+#include "D2ClientDecls.h"
+#include "D2ClientApi.h"
 
 struct Unicode;
 
@@ -24,8 +26,6 @@ struct D2MsgHandlerEntryStrc;
 
 int gnUseItemDialogState;                                                                                      // 0x007C5474
 
-
-int __stdcall INV_InvRectClickMsg(SMSGHANDLER_PARAMS* pMsg); // 0x00489060
 
 #pragma pack(push, 2)
 
@@ -38,10 +38,6 @@ struct D2HotspotStrc
 };
 
 #pragma pack(pop)
-
-D2CelFileStrc* __fastcall GAME_LoadUiCelFile(const char* szFile); // 0x004520C0
-
-void __fastcall ARCHIVE_FreeClientCellFile(void* pCel); // 0x00478A00
 
 int gnUseItemNpcValue; // 0x007C5478
 
@@ -59,46 +55,18 @@ extern D2MsgHandlerEntryStrc gaUseItemHandlers[]; // 0x00727950
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(); // 0x006CC260
 
-void __fastcall CURSOR_SetCursorItemState(D2UnitStrc* pItem); // 0x00468070
-
-int __fastcall ITEM_GetDropSound(D2UnitStrc* pItem); // 0x004C1D60
-
-int __fastcall SOUNDINST_PlaySound(int nSoundId, D2UnitStrc* pUnit, int nDelay, int nArg3, int nArg4); // 0x004B9A00
-
-int __stdcall WARDENCLIENT_HandlePanelAreaClick(SMSGHANDLER_PARAMS* pMsg); // 0x004922A0
-
 void __fastcall USEITEM_HitTestHotspots(int nX, int nY); // 0x004BFBC0
 
-D2UnitStrc* __cdecl CUNIT_GetPlayerUnit(); // 0x00463DD0
-
-
-
 int __stdcall ITEMS_CheckItemFlag(D2UnitStrc* pItem, unsigned int dwFlag, int nLine, const char* szFile); // 0x006280A0
-
-int __cdecl NPCMENU_GetUseItemMode(); // 0x004B1670
-
-void __fastcall AUTOMAP_UnregisterHandlerTable(void* hWnd, D2MsgHandlerEntryStrc* pTable, unsigned int nCount); // 0x00451E10
 
 // USEITEM_DrawUseItemPanel (0x004BFDD0) matches only with this declaration here (docs/declaration-order.md):
 // it needs 18 to 59 more names ahead of gaUseItemHotspots than the top of the declarations gives; this place
 // gives 35.
 extern D2HotspotStrc gaUseItemHotspots[]; // 0x00727900
 
-void __fastcall DIALOG_DestroyDialog(void* pRes); // 0x004B8020
-
 int __fastcall UI_SetUIVar(unsigned int nUIVar, unsigned int nState, int nArg); // 0x00455F20
 
-void __fastcall SELECT_SetSelectionRect(D2RectStrc* pRect); // 0x00467430
-
 void __cdecl USEITEM_OpenPanel(); // 0x004C0380
-
-void __fastcall MSG_SendFourDwords(char nCommand, int nUnitId, int nArg1, int nArg2, int nArg3); // 0x00478700
-
-void __cdecl NPCMENU_CloseNpcMenu(); // 0x004B3FE0
-
-void __fastcall AUTOMAP_UnregisterHandlerTable(void* hWnd, D2MsgHandlerEntryStrc* pTable, unsigned int nCount); // 0x00451E10
-
-void __fastcall SELECT_SetSelectionRect(D2RectStrc* pRect); // 0x00467430
 
 struct D2CelFileStrc;
 
@@ -110,12 +78,6 @@ static void USEITEM_ToggleUseMode(D2UnitStrc* pItem);
 extern const char gszUseItemCpp[]; // 0x006DAB50
 
 extern "C" void* __cdecl memset(void*,int,unsigned int);
-
-D2CelFileStrc* __cdecl GAME_GetBuySellButtonCells(); // 0x00454600
-
-void __fastcall AUTOMAP_DrawFramedBox(int nX, int nY, int nWidth, int nHeight, int nArg5, int nArg6); // 0x0046EFD0
-
-void __fastcall DIALOG_DrawDialog(D2ClientDialogStrc* pDialog); // 0x004B8100
 
 void __stdcall TEXTURE_CelDraw(D2GfxDataStrc* pData, int nXPos, int nYPos, unsigned int dwGamma, int eDrawMode, unsigned char* pPalette); // 0x004F6480
 
@@ -129,19 +91,7 @@ struct D2RectStrc;
 
 void __cdecl USEITEM_CloseUseItemPanel(); // 0x004C0090
 
-int __fastcall UI_CloseUIVars(int bArg1, int nArg2); // 0x00456300
-
-void __fastcall SCMD_RegisterMsgHandlers(void* hWnd, D2MsgHandlerEntryStrc* pTable, unsigned int nCount); // 0x00451DB0
-
-void __cdecl INV_SetNpcStateTrade(); // 0x00487B80
-
-void __cdecl GAME_ResetMouseState(); // 0x0044DA40
-
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
-void __cdecl NPCMENU_CloseNpc2(); // 0x004B3FB0
-
-
-
 // 0x004BF9D0
 void __cdecl USEITEM_InitUseItemPanel()
 {
@@ -162,12 +112,6 @@ void __cdecl USEITEM_InitUseItemPanel()
 struct D2ClientDialogStrc;
 
 D2ClientDialogStrc* __fastcall DIALOG_CreateDialog(int, int, int (__cdecl*)(), int (__cdecl*)(), int, int, int, int, int, int, int); // 0x004B7EB0
-
-void __fastcall ROSTER_SetCtrlState(D2ClientDialogStrc*, int); // 0x004B8370
-
-void __fastcall NPCMENU_SendNpcAction(int); // 0x004B2370
-
-int __cdecl sub_004BF9B0_Return0(); // 0x004BF9B0
 
 void __fastcall DIALOG_AddTextLine(D2ClientDialogStrc* pDialog, const Unicode* wszText, int nHeight, int nArg4, int nType, int nFont, int (__cdecl* pfnCallback)(), int bEnabled); // 0x004B85F0
 
@@ -286,10 +230,6 @@ extern "C" const char gszEmptyAssertText; // 0x006CC837
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
 D2UnitStrc* __fastcall CUNIT_FindClientUnit(unsigned int nUnitId, int nUnitType); // 0x00463990
-
-int __fastcall GFX_DrawItemCel(D2UnitStrc* pItem, int nX, int nY); // 0x0046EE80
-
-void __fastcall GFXUTIL_GetUnitCelSize(D2UnitStrc* pUnit, int nArg40, int nArg0, unsigned int* pWidth, unsigned int* pHeight); // 0x004DBEA0
 
 int __stdcall D2CMPSpriteValidate(D2GfxDataStrc* pContext, int nArg2, int nArg3); // 0x006001F0
 
@@ -582,8 +522,6 @@ void __cdecl USEITEM_OpenPanel()
     tRect.nRight = 0xDE;
     SELECT_SetSelectionRect(&tRect);
 }
-
-int __stdcall ROSTERPETS_HandleRectClick(SMSGHANDLER_PARAMS* pMsg); // 0x004890B0
 
 static int USEITEM_ClickHotspots(int nX, int nY); // 0x004C0450
 

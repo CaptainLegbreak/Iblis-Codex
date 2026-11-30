@@ -52,6 +52,7 @@ struct D2CoordStrc;
 
 #include "D2GameFuncs.h"
 #include "D2CommonApi3.h"
+#include "D2ClientApi.h"
 
 
 
@@ -105,13 +106,6 @@ void __stdcall STATLIST_SetListExpireFrame(D2StatListStrc* pStatList, int nExpir
 
 void __stdcall D2COMMON_10475_PostStatToStatList(D2UnitStrc* pUnit, D2StatListStrc* pStatList, int bResetFlag); // 0x00626E10
 
-D2ActiveRoomStrc* __fastcall COLLISION_GetRoomBySubTileCoordinates(D2ActiveRoomStrc* pRoom, int nSubtileX, int nSubtileY); // 0x00463740
-
-int __fastcall CLIENTS_GetUnitX(D2UnitStrc* pUnit); // 0x0045ADF0
-
-int __fastcall CLIENTS_GetUnitY(D2UnitStrc* pUnit); // 0x0045AE20
-
-
 void __stdcall UNITS_SetUsedSkill(D2UnitStrc* pUnit, D2SkillStrc* pUsedSkill); // 0x00620210
 
 
@@ -137,12 +131,6 @@ static inline int CLIENTS_GetUnitYInline(D2UnitStrc* pUnit);
 struct D2MonStatsTxt;
 
 struct D2CharStatsTxt;
-
-D2MonStatsTxt* __fastcall DATATBLS_GetMonStatsTxtRecord(int nMonsterId); // 0x00451F80
-
-
-D2CharStatsTxt* __fastcall INV_GetCharStatsTxtRecord(int nClassId); // 0x004833E0
-
 
 D2UnitStrc* __fastcall SUNIT_GetServerUnit(D2GameStrc* ptGame, int nUnitType, int nUnitGUID); // 0x00552F60
 
@@ -361,7 +349,6 @@ static int __stdcall SKILLS_GetFindItemPotion(D2UnitStrc* pUnit, D2GameStrc* pGa
     return gaPotionTable[nIndex][nType];
 }
 
-unsigned int __fastcall SEED_RollLimitedRandomNumber(D2SeedStrc* pSeed, int nMax); // 0x0045C390
 D2UnitStrc* __fastcall OBJMODE_DropItemWithCodeAndQuality(D2GameStrc* pGame, D2UnitStrc* pUnit, unsigned int dwCode, int nItemQuality); // 0x0056DAB0
 
 static inline int SKILLS_IsUnlootedCorpse(D2UnitStrc* pTarget)
@@ -720,8 +707,6 @@ int __fastcall SKILLS_SrvDo074_DoubleThrow(D2GameStrc* pGame, D2UnitStrc* pUnit,
 
 struct D2MonStats2Txt;
 
-
-D2MonStats2Txt* __fastcall UNITS_GetMonStats2TxtRecordFromMonsterId(int nMonsterId); // 0x00451FE0
 
 // 0x005D89B0
 int __fastcall SKILLS_SrvDo075_GrimWard(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)

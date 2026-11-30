@@ -9,6 +9,7 @@
 #include "D2LangApi.h"
 #include "StormApi.h"
 #include "D2GfxApi.h"
+#include "D2ClientDecls.h"
 
 struct D2CelFileStrc;
 
@@ -17,8 +18,6 @@ void __cdecl SCMD_DrawLoadingTexts();                                           
 void __stdcall VIEW_DrawPanelCel(int nFrame);                                                       // 0x0045FD20
 void __cdecl UI_DrawCenteredString();                                                             // 0x0045FD80
 void __fastcall UI_DrawFrame(int nUnused);                                                        // 0x00460190
-void __fastcall SCMD_RegisterMsgHandlers(void* hWnd, D2MsgHandlerEntryStrc* pTable, unsigned int nCount); // 0x00451DB0
-void __fastcall AUTOMAP_UnregisterHandlerTable(void* hWnd, D2MsgHandlerEntryStrc* pTable, unsigned int nCount); // 0x00451E10
 void __cdecl UI_FreeCels();                                                                       // 0x00460430
 
 extern D2MsgHandlerEntryStrc gaPopupHandlers[];                                                      // 0x00711D40

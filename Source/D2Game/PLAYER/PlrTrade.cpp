@@ -126,8 +126,6 @@ static void __stdcall PLRTRADE_HandleCubeInteraction(D2GameStrc* pGame, D2UnitSt
 
 D2ItemDataTbl* __stdcall DATATBLS_GetItemDataTables(); // 0x00633590
 
-unsigned int __fastcall ITEMS_RollLimitedRandomNumber(D2SeedStrc* pSeed, int nMax); // 0x0045C3E0
-
 int __stdcall ITEMS_CheckItemTypeIdByItemId(int,int); // 0x00629A90
 
 enum { EXPANSION_FORMAT = 100 };

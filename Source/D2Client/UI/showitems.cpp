@@ -11,6 +11,7 @@
 #include "D2GfxApi.h"
 #include "D2WinApi2.h"
 #include "D2LanguageNames.h"
+#include "D2ClientDecls.h"
 // build: symbol _gaszLanguageNames 0x007279B0
 
 extern "C" const char gszEmptyAssertText;                                                                   // 0x006CC837
@@ -40,8 +41,6 @@ void __stdcall DUNGEON_GetAdjacentRoomsListFromRoom(D2ActiveRoomStrc*,D2ActiveRo
 
 
 
-
-void __fastcall UI_BuildItemHoverName(D2UnitStrc*,Unicode*,int); // 0x004527D0
 
 int __stdcall ITEMS_CheckItemFlag(D2UnitStrc*,unsigned int,int,const char*); // 0x006280A0
 

@@ -33,6 +33,7 @@
 #include "D2ClientApi.h"
 #include "D2WinApi2.h"
 #include "D2ClientView.h"
+#include "D2ClientDecls.h"
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
@@ -114,12 +115,6 @@ extern "C" __declspec(dllimport) int __stdcall SetRect(tagRECT* lprc, int xLeft,
 
 
 
-void __fastcall ITEM_ShowTimedHint(int nSoundId, int nDelayA, int nDelayC, unsigned int nIndex, int nArgE, int nDelayF, int nArgG); // 0x004DCD40
-
-
-
-
-
 void __cdecl VIEW_FreeCels(); // 0x00475EB0
 
 
@@ -154,14 +149,6 @@ extern int gpLastHoverItem; // 0x007BCBF8
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(); // 0x006CC260
 
 
-int __fastcall SEED_RollInRange(D2SeedStrc* pSeed, int nOffset, int nRange); // 0x00472280
-
-int __fastcall SOUNDINST_PlaySound(int nSoundId, D2UnitStrc* pUnit, int nDelay, int nArg3, int nArg4); // 0x004B9A00
-
-
-
-void __fastcall SOUNDINST_StopSound(int nHandle); // 0x004BA840
-
 int gdwViewEffectStartTick; // 0x007B8D10
 
 static int gnViewEffectFadeIn;                                                                               // 0x007B8D14
@@ -188,8 +175,6 @@ int gaStarY[256]; // 0x007B57E8
 unsigned char gaStarColor[256]; // 0x007B5688
 
 int gaStarSpeed[256]; // 0x007B9130
-
-unsigned int __fastcall SEED_RollLimitedRandomNumber(D2SeedStrc* pSeed, int nMax); // 0x0045C390
 
 static void VIEW_UpdateShakeSound(int nIntensity); // 0x004769D0
 
@@ -246,10 +231,6 @@ struct D2TileLightCtxStrc;
 
 
 void __cdecl VIEW_DrawStarfield();                                                                   // 0x00476290
-
-
-
-void __fastcall WALL2_UpdateFadingTileLights(D2ViewStrc* pView);                                                             // 0x004DF1C0
 
 
 
@@ -958,13 +939,6 @@ void __fastcall VIEW_AdjustViewPos(int* pX, int* pY)
 extern "C" int __cdecl sprintf(char* szDest, const char* szFormat, ...);                                    // 0x006823FD
 
 
-int __cdecl GAME_GetPing(); // 0x0044CE60
-
-
-
-
-
-
 extern "C" const char gszUnknownText[]; // 0x006CC780
 
 unsigned int gnDisplayFps;        // 0x007BB390
@@ -996,8 +970,6 @@ int __fastcall VIEW_GetPlayerInteractState(D2UnitStrc* pUnit)
     }
     return 0;
 }
-
-void __fastcall AUTOMAP_DrawFramedBox(int nX, int nY, int nWidth, int nHeight, int nArg5, int nArg6); // 0x0046EFD0
 
 unsigned char gnHelpShadeColor; // 0x007BEEF8
 

@@ -9,6 +9,7 @@
 #include "D2CommonApi.h"
 #include "D2GfxApi.h"
 #include "D2CommonApi2.h"
+#include "D2ClientDecls.h"
 
 #pragma intrinsic(abs)
 
@@ -89,10 +90,6 @@ extern unsigned int gdwLightMap_007A8A50[]; // 0x007A8A50
 
 extern unsigned int gdwLightGrid_007B0E68[]; // 0x007B0E68
 
-extern void* gppRampTable; // 0x007B954C
-
-extern int gpBloodRemap; // 0x007BB384
-
 extern int gnLightmapRenderMode; // 0x00712CCC
 
 extern int gdwGlobal_00712F04; // 0x00712F04
@@ -100,9 +97,6 @@ extern int gdwGlobal_00712F04; // 0x00712F04
 extern int gnSongMin; // 0x007BC9B0
 
 extern int gnSongMax; // 0x007BC9B4
-
-extern int gpSongTable; // 0x007BC99C
-
 
 unsigned int gadwReciprocals[0x100]; // 0x007B0A68
 

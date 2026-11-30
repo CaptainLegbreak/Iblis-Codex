@@ -11,6 +11,7 @@
 #include "D2LangApi.h"
 #include "StormApi.h"
 #include "D2CommonApi2.h"
+#include "D2ClientDecls.h"
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 #define BITARRAY_CHECK(pBytes, nBit) ((pBytes)[(nBit) >> 3] & gdwBitMasks[(nBit) & 7])
@@ -21,8 +22,6 @@ struct D2MonsterDataStrc;
 
 extern "C" const char gszEmptyAssertText; // 0x006CC837
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
-void __cdecl GAME_ResetMouseState(); // 0x0044DA40
-
 extern unsigned int gdwBitMasks[]; // 0x006CE268
 
 extern D2UiCelFileStrc gaPanelCels[7]; // 0x00724BF0

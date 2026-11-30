@@ -13,6 +13,7 @@
 #include "D2GfxApi.h"
 #include "StormApi2.h"
 #include "D2WinApi2.h"
+#include "D2ClientDecls.h"
 
 class UIWidget;
 class ListBoxImplementation;
@@ -36,8 +37,6 @@ int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
 
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
-
-int __fastcall SOUNDINST_PlaySound(int nSoundId, D2UnitStrc* pUnit, int nDelay, int nArg3, int nArg4); // 0x004B9A00
 
 extern "C" const char gszEmptyAssertText; // 0x006CC837
 

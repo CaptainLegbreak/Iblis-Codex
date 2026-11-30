@@ -5,6 +5,7 @@
 #include "D2ExceptionPointers.h"
 #include "D2CrashSubmit.h"
 #include "D2ClientApi.h"
+#include "D2ClientDecls.h"
 
 struct D2CriticalSectionStrc;
 struct D2MiniDumpRequestStrc;
@@ -325,14 +326,8 @@ int __cdecl ERRORMANAGER_IsDbgHelpLoaded()
 }
 
 // 0x0045FDD0
-int __cdecl INV_IsPopupDismissed(); // 0x0045FDD0
-
 // 0x0047EC40
-int __cdecl sub_0047EC40_IsSet(); // 0x0047EC40
-
 // 0x0048A690
-int __cdecl INV_HasHoverItem(); // 0x0048A690
-
 // 0x00402A90
 bool __stdcall ERRORMANAGER_GetDbgHelpModuleRange(void** ppBase, unsigned long* pSize)
 {

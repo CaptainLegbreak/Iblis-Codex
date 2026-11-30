@@ -38,6 +38,7 @@
 #include "StormApi2.h"
 #include "D2WinApi2.h"
 #include "D2LanguageNames.h"
+#include "D2ClientDecls.h"
 // build: symbol _gaszLanguageNames 0x007225C0
 
 #define OFFSET(T,F) ((unsigned int)&(((T*)0)->F))
@@ -81,13 +82,8 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(); // 0x00
 
 
 
-void __fastcall AUTOMAP_DrawFramedBox(int nX, int nY, int nWidth, int nHeight, int nArg5, int nArg6); // 0x0046EFD0
-
-
-void __cdecl INV_SetupPanelButtons(); // 0x00487ED0
-
-
 #include "D2PanelTab.h"
+#include "D2ClientApi.h"
 extern D2PanelTabStrc gaNpcTabs[]; // 0x00722110
 
 
@@ -106,10 +102,6 @@ extern int gnPetIconPopupState; // 0x007BEECC
 
 
 
-void __fastcall AUTOMAP_UnregisterHandlerTable(void* hWnd, D2MsgHandlerEntryStrc* pTable, unsigned int nCount); // 0x00451E10
-
-void __fastcall SCMD_RegisterMsgHandlers(void* hWnd, D2MsgHandlerEntryStrc* pTable, unsigned int nCount); // 0x00451DB0
-
 int gbTextHandlersRegistered; // 0x007BF27C
 
 extern D2MsgHandlerEntryStrc gaTextMsgHandlers[]; // 0x00722600
@@ -119,13 +111,6 @@ extern "C" __declspec(dllimport) int __stdcall MultiByteToWideChar(unsigned int 
 
 extern "C" unsigned int __cdecl strlen(const char* szString);
 
-
-Unicode* __fastcall INV_PrefixColorCode(Unicode* pText, int nDigit); // 0x004521C0
-
-Unicode* __fastcall SCMD_StripColorCodes(Unicode* pText); // 0x00452300
-
-
-void __fastcall INV_OpenRecipeScroll(const Unicode* wszName, int nUnused, int nArg); // 0x0048BBE0
 
 void __fastcall TEXT_PrintChatLine(const Unicode* wszText, char nColor); // 0x0049E3A0
 
@@ -220,13 +205,6 @@ public:
 D2ClientTextStateStrc gtTextState; // 0x007BF1E4
 
 
-void __fastcall ARCHIVE_FreeClientCellFile(void* pCel); // 0x00478A00
-
-
-
-void __cdecl GAME_ResetMouseState(); // 0x0044DA40
-
-
 void __stdcall TEXT_OpenTextPanel(int bFlag); // 0x0049FBA0
 
 
@@ -244,14 +222,10 @@ static bool TEXT_ConvertHoverText(int nLangId, Unicode* wszText, const char* szT
 static void __stdcall TEXT_SetHoverText(int nLangId, const char* szText, D2UnitStrc* pUnit); // 0x0049F410
 
 
-void __fastcall DIALOG_AddWidget(D2ClientDialogStrc* pDialog, void* pWidget, int nArg8, int nArgC); // 0x004B7C00
-
 // build: symbol ?DIALOG_CreateDialog@* 0x004B7EB0
 D2ClientDialogStrc* __fastcall DIALOG_CreateDialog(int nArg1, int nArg2, int nArg8, int nArgC, int nArg10, int nArg14,
     int nArg18, int nArg1C, int nArg20, int nArg24, int nArg28); // 0x004B7EB0
 
-
-void __fastcall ROSTER_SetCtrlState(D2ClientDialogStrc* pDialog, int nValue); // 0x004B8370
 
 // build: symbol ?DIALOG_AddTextLine@* 0x004B85F0
 void __fastcall DIALOG_AddTextLine(D2ClientDialogStrc* pDialog, const Unicode* wszText, int nArg8, int nArgC,
@@ -348,8 +322,6 @@ struct D2CelFileStrc;
 extern "C" int __cdecl sprintf(char* szDest, const char* szFormat, ...); // 0x006823FD
 
 
-D2CelFileStrc* __fastcall ARCHIVE_LoadClientCellFile(const char* szFile, int nType); // 0x004788B0
-
 extern D2ScrollPosStrc gaScrollPiecePos[5]; // 0x00722EB8
 
 extern D2ScrollPosStrc gaScrollFadePos[5]; // 0x00722EE0
@@ -392,9 +364,6 @@ struct D2MonStatsTxt;
 
 
 
-void __stdcall TEXT_LoadQuestPage(int nPage, int nArg); // 0x004A3220
-
-
 #pragma pack(push, 2)
 
 
@@ -427,20 +396,9 @@ extern D2QuestSlotRectStrc gaQuestSlots[]; // 0x00723EB0
 int gnKeyConfigThumbScale; // 0x007C0278
 
 
-extern int gnAutomapHeight; // 0x007A521C
-
-
 #pragma pack(push, 2)
 
 #pragma pack(pop)
-
-
-extern "C" void __cdecl GAME_UnregisterMouseHandlers(); // 0x0044DCE0
-
-extern "C" void __cdecl GAME_RegisterMouseHandlers(); // 0x0044DD20
-
-
-
 
 
 extern int gbRedraw; // 0x007C0280
@@ -472,8 +430,6 @@ int __stdcall STATLIST_UnitGetStatValue(D2UnitStrc* pUnit, int nStatId, unsigned
 
 
 
-int __cdecl GAME_GetLadderFlag(); // 0x0044DCA0
-
 static int TEXT_GetKeyConfigButtonAt(int nX, int nY);
 
 
@@ -486,10 +442,6 @@ static int TEXT_GetKeyConfigButtonAt(int nX, int nY);
 
 
 
-
-
-
-D2MonStatsTxt* __fastcall DATATBLS_GetMonStatsTxtRecord(int nMonsterId); // 0x00451F80
 
 
 
@@ -514,16 +466,7 @@ int __stdcall STATLIST_GetUnitBaseStat(D2UnitStrc* pUnit, int nStatId, int nLaye
 
 extern "C" int gnFlag_007C02EC; // 0x007C02EC
 
-void __stdcall CURSOR_HandleButtonUp(SMSGHANDLER_PARAMS* pMsg); // 0x00467FA0
-
-
-
 int gbSkillButtonPressed; // 0x007C02E8
-
-void __fastcall TEXT_MoveKeyConfigSelection(int nStep); // 0x004A45C0
-
-
-
 
 static int TEXT_GetKeyConfigLineAt(int nY);
 
@@ -563,31 +506,12 @@ char gbSent; // 0x007BF085
 
 
 
-int __fastcall SOUNDINST_PlaySound(int nSoundId, D2UnitStrc* pUnit, int nDelay, int nArg3, int nArg4); // 0x004B9A00
-
 typedef void (__fastcall* UNITFN)(D2UnitStrc* pUnit);
-
-
-
-extern "C" void __cdecl GAME_ConfigureEnvironmentOrDefer(); // 0x0044C820
-
-
-
 
 
 
 void __fastcall CUNIT_ForEachMonster(UNITFN pfnCallback); // 0x00464990
 
-
-
-void __cdecl INV_StopCinematic(); // 0x00483300
-
-void __cdecl INV_ChainCinematic(); // 0x00483340
-
-
-
-
-D2BitBufferStrc* __cdecl MONSTER_GetQuestFlags(); // 0x004B32D0
 
 
 static int TEXT_FindQuestIndex(int nKey);
@@ -604,12 +528,6 @@ extern D2MsgHandlerEntryStrc gaDialogWheelHandlers[]; // 0x007273E4
 extern D2MsgHandlerEntryStrc gaDialogHandlers[]; // 0x007273F0
 
 extern const char* gaszDialogCels[]; // 0x007274AC
-
-extern void* gpWaypointBackgroundCel; // 0x007BF071
-
-extern void* gpWaypointActTabsCel; // 0x007BF075
-
-extern void* gpWaypointIconCel; // 0x007BF079
 
 extern void* gpGlobal_007C0D43; // 0x007C0D43
 
@@ -647,8 +565,6 @@ static int gnDialogCount; // 0x007C0E5C
 
 
 
-extern "C" void __cdecl TEXT_FreeWaypointCels(); // 0x0049C650
-
 static int TEXT_DrawTextBoxAt(D2TextBoxStrc* pTextBox, D2RectStrc* pRect); // 0x0049D9A0
 
 static void TEXT_FreeTextLines(D2SplittedTextStrc* pLine);
@@ -664,11 +580,6 @@ struct D2StoredUnitRecordStrc;
 
 struct D2SuperUniquesTxt;
 
-void __fastcall SKILLDESC_BuildPropText(D2UnitStrc* pItem, Unicode* wszText, int nArg, int bFlag, int nArg2); // 0x004E6410
-
-
-
-
 void __stdcall ITEMMODS_AssignProperty(int nPass, int nArg1, D2UnitStrc* pItem, int nArg, int nArg2, int nArg5); // 0x0065FEC0
 
 extern "C" char* __cdecl strcpy(char* szDst, const char* szSrc);
@@ -679,8 +590,6 @@ void __fastcall TEXT_PrintPartyText(const Unicode* wszText, char nColor); // 0x0
 
 
 D2SuperUniquesTxt* __stdcall DATATBLS_GetSuperUniquesTxtRecord(int nSuperUniqueId); // 0x006556E0
-
-extern D2DrlgActStrc* gpAct; // 0x007A0634
 
 static int TEXT_FormatPartyEvent(Unicode* pOut, D2GSPacketSrv5A* pPacket); // 0x0049E8F0
 
@@ -694,9 +603,6 @@ void __fastcall CUNIT_ForEachPlayer(UNITFN pfnCallback); // 0x00464950
 
 void __fastcall CUNIT_ForEachObject(UNITFN pfnCallback); // 0x004649D0
 
-void __fastcall VIEW_GetViewRect(D2ViewStrc* pView, int* pValue04, int* pValue08, int* pValue0C, int* pValue10); // 0x00476070
-
-
 static int TEXT_UpdateScrollText(D2TextBoxStrc* pRec); // 0x0049D5A0
 
 
@@ -705,10 +611,6 @@ void __cdecl TEXT_DrawOverheadTextList(); // 0x0049DEE0
 
 
 
-
-extern "C" void __fastcall NPCMENU_ClearNpcInventoryAndSound(int nUnitId); // 0x004B3830
-
-void __fastcall DIALOG_DrawDialog(D2ClientDialogStrc* pDialog); // 0x004B8100
 
 extern D2RectStrc gtTextRect_007BF1D0; // 0x007BF1D0
 
@@ -741,10 +643,6 @@ int gnTextActive; // 0x007BF1C0
 
 
 
-void __fastcall UI_DrawRectangleBorder(D2RectStrc* pRect); // 0x00452E50
-
-const Unicode* __fastcall CMDTBL_GetKeyText(int nKey, int nArg2); // 0x00469DE0
-
 extern D2KeyConfigButtonStrc gaKeyConfigButtons[3]; // 0x007246D8
 
 extern unsigned int gdwMessageTick_007C02C8; // 0x007C02C8
@@ -762,10 +660,6 @@ static int TEXT_GetKeyConfigEntryState(int nIndex, int nFlag);
 
 
 extern D2TextCallback gpfnTextCallback; // 0x007BF258
-
-void __fastcall SELECT_SetSelectionRect(D2RectStrc* pRect); // 0x00467430
-
-void __fastcall NPCMENU_CancelNpcAndFlag(void* pHint); // 0x004B3D10
 
 struct D2MessageListStrc;
 
@@ -840,13 +734,6 @@ static int TEXT_AddToHitFactor(D2UnitStrc* pUnit, int nAttackRate); // 0x004A730
 static void TEXT_SetQuestPage(int nPageArg); // 0x004A2220
 
 
-void __stdcall TEXT_QuestLButtonDownMsg(SMSGHANDLER_PARAMS* pMsg); // 0x004A3E40
-
-
-void __stdcall TEXT_QuestLButtonUpMsg(SMSGHANDLER_PARAMS* pMsg); // 0x004A42A0
-
-int __stdcall TEXT_GetChanceToHit(int nAttackRate); // 0x004A7340
-
 struct D2QuestTableStrc;
 
 
@@ -869,8 +756,6 @@ static void TEXT_FreeTextNode(D2TextNodeStrc* pNode); // 0x0049D490
 struct D2ClientTextBoxStrc;
 #pragma pack(push, 2)
 #pragma pack(pop)
-void __fastcall AUTOMAP_UnregisterHandlerTable(void* hWnd, D2MsgHandlerEntryStrc* pTable, unsigned int nCount); // 0x00451E10
-
 int gbTextBoxShown; // 0x007BF1C8
 
 
@@ -878,8 +763,6 @@ int gbTextDataOpen; // 0x007BF254
 
 void* gpTextCallbackContext; // 0x007BF25C
 
-
-int __stdcall QUESTLOG_IsMouseOnQuestButton(int nX, int nY); // 0x004A2970
 
 void __stdcall TEXTURE_CelDraw(D2GfxDataStrc* pData, int nXPos, int nYPos, unsigned int dwGamma, int eDrawMode, unsigned char* pPalette); // 0x004F6480
 
@@ -934,25 +817,9 @@ typedef char TablesView_inputCount_offset[(FIELD_OFFSET(TablesView,inputCount)==
 extern "C" TablesView* gTables_00744304;
 struct D2ButtonLayoutStrc;
 union D2SeedStrc;
-int __cdecl GAME_IsExpansion(); // 0x0044DCC0
-
-
-
-
-
-
-
-
-
-
-
 extern D2ButtonLayoutStrc gaButtonLayouts[]; // 0x007241C0
 
 typedef int (__cdecl* B27UIAction)();
-extern "C" int __cdecl NPCMENU_ResurrectMercWait(); // 0x004B1DD0
-
-extern "C" int __cdecl NPCMENU_IdentifyItemsWait(); // 0x004B2020
-
 extern "C" unsigned int gnImbueMenuState;
 extern "C" unsigned short gB27_00726CCB;
 extern "C" unsigned int gB27_00726CDB;
@@ -1002,8 +869,6 @@ extern "C" int gB27_007BCBF0;
 extern "C" unsigned int gnVirtualPlayerCount;
 
 static inline int TEXT_FindEntryIndex(int nId);
-D2UnitStrc* __cdecl SELECT_GetSelectedUnit(); // 0x00467A10
-
 void __stdcall TEXT_KeyUpMsg(SMSGHANDLER_PARAMS* pMsg); // 0x004A1770
 
 
@@ -1066,12 +931,6 @@ void __cdecl TEXT_ResetNpcPanel()
         }
     }
 }
-
-
-
-
-extern "C" void __cdecl TEXT_FreeWaypointCels(); // 0x0049C650
-
 
 
 
@@ -3703,22 +3562,6 @@ int TEXT_FindQuestIndex(int nKey)
 }
 
 // build: symbol ?SCMD_HandleQuestEvent@* 0x0045E540
-void __fastcall SCMD_HandleQuestEvent(const D2GSPacketSrv5D* pPacket); // 0x0045E540
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 // build: symbol ?EXCEPTIONS_ReleaseAllSymbols@* 0x0040D530
 int __cdecl EXCEPTIONS_ReleaseAllSymbols(); // 0x0040D530
 
@@ -3736,35 +3579,6 @@ int __fastcall AITHINK_BaalThroneCheckAiParamFlag(D2AiTickParamStrc* pAiTickPara
 
 
 
-
-
-int __fastcall CMDTBL_QueryKey(int nId, int nMode, int nCommand, unsigned short* pKey);               // 0x00469C20
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-D2MonStatsTxt* __fastcall DATATBLS_GetMonStatsTxtRecord(int nMonsterId); // 0x00451F80
 
 
 #define STAT_ARMORCLASS_VS_HTH 33

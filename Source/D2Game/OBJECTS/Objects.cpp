@@ -136,6 +136,7 @@ static int __stdcall OBJECTS_CanPlaceObject(D2DrlgCoordsStrc* pDrlgCoords, D2Coo
 
 #include "D2ObjGroupTxt.h"
 #include "D2LaunchApi.h"
+#include "D2ClientDecls.h"
 
 typedef int (__fastcall* OBJTHEMEFN)(D2GameStrc* pGame, D2ActiveRoomStrc* pRoom, D2DrlgCoordsStrc* pDrlgCoords);
 
@@ -360,8 +361,6 @@ int __fastcall MISSILE_GetMaximum(int nA, int nB, int nUnused1, int nUnused2); /
 int __stdcall sub_00648390_AlwaysZero(int nUnused1, int nUnused2); // 0x00648390
 
 // build: symbol ?SKILLS_ScaleUpDirection@* 0x004C5390
-void __fastcall SKILLS_ScaleUpDirection(int* pX, int* pY); // 0x004C5390
-
 inline D2MonStatsTxt* MONSTERMODE_GetMonStatsTxtRecord(int nMonsterId)
 {
     if (nMonsterId >= 0 && nMonsterId < sgptDataTables->nMonStatsTxtRecordCount)
@@ -1879,8 +1878,6 @@ D2UnitStrc* __fastcall OBJECTS_PopulateFn5_Crate(D2GameStrc* pGame, D2ActiveRoom
     }
     return pObject;
 }
-
-int __stdcall sub_004C6020_AlwaysOne(int nArg); // 0x004C6020
 
 // 0x00552140
 int __fastcall OBJECTS_SpawnRandomItemGrid(D2GameStrc* pGame, D2ActiveRoomStrc* pRoom, D2DrlgCoordsStrc* pDrlgCoords)

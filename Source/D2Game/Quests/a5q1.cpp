@@ -84,6 +84,7 @@ struct D2Act4Quest3Strc;
 #include "D2GameFuncs.h"
 #include "D2CommonApi2.h"
 #include "D2ClientApi.h"
+#include "D2ClientDecls.h"
 
 D2QuestDataStrc* __fastcall QUESTS_GetQuestData(D2GameStrc* pGame, int nId); // 0x00543640
 
@@ -810,16 +811,6 @@ void __fastcall ACT5Q1_SetRewardGranted(D2GameStrc* pGame, D2UnitStrc* pUnit)
         D2_ASSERT(QUESTS_GetQuestData(pGame, QUEST_A5Q1_SHENK), 750);
     }
 }
-
-void __cdecl sub_00405A50_Nop(); // 0x00405A50
-
-void __cdecl sub_00405A60_Nop(); // 0x00405A60
-
-void __cdecl ITEMS_Nop(); // 0x0063A800
-
-void __cdecl sub_004DF920_Nop(); // 0x004DF920
-
-void __cdecl sub_004DF930_Nop(); // 0x004DF930
 
 // 0x00587830
 void __cdecl OBJECTS_InitFunction70_Unused()

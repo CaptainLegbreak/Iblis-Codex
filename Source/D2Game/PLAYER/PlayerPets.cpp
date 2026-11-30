@@ -14,6 +14,7 @@
 #include "D2CommonApi.h"
 #include "D2CommonApi2.h"
 #include "D2ClientApi.h"
+#include "D2ClientDecls.h"
 // build: symbol _gaszLanguageNames 0x007328C8
 
 #define PETTYPE_SINGLE 1
@@ -123,8 +124,6 @@ struct D2UnitStrc;
 struct D2SkillListStrc;
 
 struct D2SkillsTxt;
-
-extern "C" D2PetTypeTxt* __fastcall ROSTERPETS_GetPetTypeTxtRecord(int nPetType); // 0x00478A20
 
 struct D2ClientStrc;
 

@@ -38,6 +38,8 @@
 #include "D2GameApi.h"
 #include "D2CMPApi.h"
 #include "D2WinApi2.h"
+#include "D2ClientDecls.h"
+#include "D2ClientApi.h"
 
 #define OFFSET(T,F) ((unsigned int)&(((T*)0)->F))
 
@@ -78,10 +80,6 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(); // 0x00
 
 
 
-void __fastcall AUTOMAP_DrawFramedBox(int nX, int nY, int nWidth, int nHeight, int nArg5, int nArg6); // 0x0046EFD0
-
-
-
 extern int gbNpcTradeClicked; // 0x007BCBEC
 
 
@@ -97,27 +95,12 @@ extern int gnPetIconPopupState; // 0x007BEECC
 
 
 
-void __fastcall AUTOMAP_UnregisterHandlerTable(void* hWnd, D2MsgHandlerEntryStrc* pTable, unsigned int nCount); // 0x00451E10
-
-void __fastcall SCMD_RegisterMsgHandlers(void* hWnd, D2MsgHandlerEntryStrc* pTable, unsigned int nCount); // 0x00451DB0
-
-
 extern D2MsgHandlerEntryStrc gaTextMsgHandlers[]; // 0x00722600
 
 
 extern "C" __declspec(dllimport) int __stdcall MultiByteToWideChar(unsigned int nCodePage, unsigned long dwFlags, const char* szSource, int nSource, Unicode* wszDest, int nDest); // 0x006CC29C
 
 extern "C" unsigned int __cdecl strlen(const char* szString);
-
-
-Unicode* __fastcall INV_PrefixColorCode(Unicode* pText, int nDigit); // 0x004521C0
-
-Unicode* __fastcall SCMD_StripColorCodes(Unicode* pText); // 0x00452300
-
-
-void __fastcall INV_OpenRecipeScroll(const Unicode* wszName, int nUnused, int nArg); // 0x0048BBE0
-
-void __fastcall TEXT_PrintChatLine(const Unicode* wszText, char nColor); // 0x0049E3A0
 
 
 Unicode* __fastcall sub_005267E0(Unicode* pDest, const Unicode* pSource); // 0x005267E0
@@ -131,12 +114,6 @@ static bool TEXT_IsLanguageCompatible(int nLangId);
 
 
 
-
-
-void __stdcall TEXT_FreeTextList(void* pList); // 0x0049D4D0
-
-
-D2SplittedTextStrc* __stdcall TEXT_BuildTextLines(const Unicode* wszText, int* pLineCount, unsigned short* pMaxLines); // 0x004A0320
 
 
 void __fastcall SOUNDINST_ArmHint(int nKey, int nGroup, int nOffset, unsigned int nCount); // 0x004B9EF0
@@ -155,11 +132,6 @@ int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
 
 
 
-void __cdecl GAME_ResetMouseState(); // 0x0044DA40
-
-
-
-
 // build: symbol _sgptSoundHeaderTable 0x007BC9A0
 
 extern "C" int gRecordCount_007BC9A4;
@@ -173,14 +145,10 @@ static bool TEXT_ConvertHoverText(int nLangId, Unicode* wszText, const char* szT
 static void __stdcall TEXT_SetHoverText(int nLangId, const char* szText, D2UnitStrc* pUnit); // 0x0049F410
 
 
-void __fastcall DIALOG_AddWidget(D2ClientDialogStrc* pDialog, void* pWidget, int nArg8, int nArgC); // 0x004B7C00
-
 // build: symbol ?DIALOG_CreateDialog@* 0x004B7EB0
 D2ClientDialogStrc* __fastcall DIALOG_CreateDialog(int nArg1, int nArg2, int nArg8, int nArgC, int nArg10, int nArg14,
     int nArg18, int nArg1C, int nArg20, int nArg24, int nArg28); // 0x004B7EB0
 
-
-void __fastcall ROSTER_SetCtrlState(D2ClientDialogStrc* pDialog, int nValue); // 0x004B8370
 
 // build: symbol ?DIALOG_AddTextLine@* 0x004B85F0
 void __fastcall DIALOG_AddTextLine(D2ClientDialogStrc* pDialog, const Unicode* wszText, int nArg8, int nArgC,
@@ -191,15 +159,6 @@ void __fastcall DIALOG_AddTextLine(D2ClientDialogStrc* pDialog, const Unicode* w
 extern "C" void* __cdecl memset(void* pDst, int nValue, size_t nSize); // 0x00681EF0
 
 extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, size_t nSize); // 0x00681EB0
-
-
-
-extern D2TextBoxStrc* gpTextBox; // 0x007BF0A4
-
-
-
-
-
 
 
 
@@ -330,9 +289,6 @@ extern D2QuestSlotRectStrc gaQuestSlots[]; // 0x00723EB0
 
 
 
-extern int gnAutomapHeight; // 0x007A521C
-
-
 #pragma pack(push, 2)
 
 #pragma pack(pop)
@@ -364,8 +320,6 @@ extern D2MsgHandlerEntryStrc gaKeyCaptureXButtonHandlers[]; // 0x00724780
 
 extern D2MsgHandlerEntryStrc gaKeyCaptureWheelHandlers[]; // 0x0072478C
 
-int __cdecl GAME_GetLadderFlag(); // 0x0044DCA0
-
 static int TEXT_GetKeyConfigButtonAt(int nX, int nY);
 
 
@@ -378,10 +332,6 @@ static int TEXT_GetKeyConfigButtonAt(int nX, int nY);
 
 
 
-
-
-
-D2MonStatsTxt* __fastcall DATATBLS_GetMonStatsTxtRecord(int nMonsterId); // 0x00451F80
 
 
 
@@ -400,10 +350,6 @@ enum { REPEAT_MASK = 0x40000000, UI_VARIABLE = 11 };
 
 
 extern "C" int gnFlag_007C02EC; // 0x007C02EC
-
-void __stdcall CURSOR_HandleButtonUp(SMSGHANDLER_PARAMS* pMsg); // 0x00467FA0
-
-
 
 D2CelStrc* __stdcall CelGetHandle(D2GfxDataStrc* pContext); // 0x00601840
 
@@ -448,23 +394,6 @@ static int TEXT_IsOnPressedButton(int nX, int nY);
 
 
 
-
-
-int __fastcall SOUNDINST_PlaySound(int nSoundId, D2UnitStrc* pUnit, int nDelay, int nArg3, int nArg4); // 0x004B9A00
-
-
-
-
-
-
-
-
-
-
-
-
-
-D2BitBufferStrc* __cdecl MONSTER_GetQuestFlags(); // 0x004B32D0
 
 
 static int TEXT_FindQuestIndex(int nKey);
@@ -514,37 +443,14 @@ struct D2StoredUnitRecordStrc;
 
 struct D2SuperUniquesTxt;
 
-void __fastcall SKILLDESC_BuildPropText(D2UnitStrc* pItem, Unicode* wszText, int nArg, int bFlag, int nArg2); // 0x004E6410
-
-
-
-
 extern Unicode gwszTradePartnerName[]; // 0x007C0E84
 
 extern "C" char* __cdecl strcpy(char* szDst, const char* szSrc);
 
 extern "C" int __cdecl strcmp(const char* sz1, const char* sz2);
 
-void __fastcall TEXT_PrintPartyText(const Unicode* wszText, char nColor); // 0x0049E5C0
-
-
-extern D2DrlgActStrc* gpAct; // 0x007A0634
-
-void __fastcall TEXT_PrintChatLine(const Unicode* wszText, char nColor); // 0x0049E3A0
-
-
 extern "C" __declspec(dllimport) int __stdcall SetRect(D2RectStrc* pRect, int nLeft, int nTop, int nRight, int nBottom);
 
-
-void __fastcall VIEW_GetViewRect(D2ViewStrc* pView, int* pLeft, int* pTop, int* pRight, int* pBottom); // 0x00476070
-
-
-
-
-
-
-
-void __fastcall DIALOG_DrawDialog(D2ClientDialogStrc* pDialog); // 0x004B8100
 
 extern D2RectStrc gtTextRect_007BF1D0; // 0x007BF1D0
 
@@ -573,17 +479,7 @@ inline void* operator new(unsigned int, void* pWhere) { return pWhere; }
 
 
 
-const Unicode* __fastcall CMDTBL_GetKeyText(int nKey, int nArg2); // 0x00469DE0
-
 extern D2KeyConfigButtonStrc gaKeyConfigButtons[3]; // 0x007246D8
-
-extern unsigned int gdwMessageTick; // 0x007C02C8
-
-
-
-
-
-
 
 static int TEXT_GetKeyConfigEntryState(int nIndex, int nFlag);
 
@@ -592,8 +488,6 @@ extern void* gpHint_007BF202; // 0x007BF202
 
 
 extern void* gpHint_007BF24B; // 0x007BF24B
-
-void __fastcall SELECT_SetSelectionRect(D2RectStrc* pRect); // 0x00467430
 
 struct D2MessageListStrc;
 
@@ -647,8 +541,6 @@ static int TEXT_AddToHitFactor(D2UnitStrc* pUnit, int nAttackRate); // 0x004A730
 static void TEXT_SetQuestPage(int nPageArg); // 0x004A2220
 
 
-
-void __stdcall TEXT_QuestLButtonUpMsg(SMSGHANDLER_PARAMS* pMsg); // 0x004A42A0
 
 int __stdcall TEXT_GetChanceToHit(int nAttackRate);
 
@@ -775,12 +667,6 @@ struct D2SetsTxt;
 
 
 
-
-
-
-
-
-int __fastcall CMDTBL_QueryKey(int nId, int nMode, int nCommand, unsigned short* pKey);               // 0x00469C20
 
 
 
@@ -1805,12 +1691,6 @@ struct D2PointsTextStrc
 extern D2CharFieldStrc gaCharFields[18]; // 0x00724928
 
 extern D2HoverBoxStrc gaHoverBoxes[2]; // 0x006DA430
-
-D2CelFileStrc* __cdecl GAME_GetBuySellButtonCells(); // 0x00454600
-
-
-
-
 
 Unicode* __fastcall win2Unicode(Unicode* pDest, const char* szSource, int nCount); // 0x00526F20
 

@@ -2,10 +2,9 @@
 #include "D2Structs.h"
 #include "D2DataTbls.h"
 #include "D2Txt.h"
+#include "D2ClientDecls.h"
 
 
-
-int __fastcall SOUNDINST_PlaySound(int nSoundId, D2UnitStrc* pUnit, int nDelay, int nArg3, int nArg4); // 0x004B9A00
 
 static inline D2SkillsTxt* DATATBLS_GetSkillsTxtRecord(int nSkillId)
 {

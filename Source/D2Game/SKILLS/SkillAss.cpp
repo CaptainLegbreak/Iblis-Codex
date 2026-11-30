@@ -151,6 +151,7 @@ static void __stdcall SKILLS_CreateChargedBoltMissileRing(D2GameStrc* pGame, D2U
 
 
 #include "D2MonEquipTxt.h"
+#include "D2ClientDecls.h"
 
 typedef char D2MonEquipTxt_size_check[sizeof(D2MonEquipTxt) == 0x1C ? 1 : -1];
 
@@ -183,8 +184,6 @@ typedef int (__fastcall *SkillDoFunc)(D2GameStrc*, D2UnitStrc*, int, int);
 extern const int gnSkillSrvDoFnCount; // 0x006E1274
 
 extern SkillDoFunc gpfnSkillSrvDoFunctions[]; // 0x007322B0
-
-unsigned __int64 __fastcall SEED_RollRandomNumber(D2SeedStrc*); // 0x0045C370
 
 void __stdcall STATES_UpdatePgsvFlags(D2UnitStrc*); // 0x0063A2D0
 
@@ -282,8 +281,6 @@ int __stdcall SKILLS_GetParam2(D2SkillStrc* pSkill); // 0x006444D0
 int __stdcall SKILLS_GetParam3(D2SkillStrc* pSkill); // 0x00644500
 
 int __stdcall SKILLS_GetParam4(D2SkillStrc* pSkill); // 0x00644530
-
-D2ActiveRoomStrc* __fastcall COLLISION_GetRoomBySubTileCoordinates(D2ActiveRoomStrc* pRoom, int nX, int nY); // 0x00463740
 
 void __stdcall UNITS_StoreOwner(D2UnitStrc* pUnit, D2UnitStrc* pOwner); // 0x00621CE0
 

@@ -57,6 +57,7 @@ struct Unicode;
 
 #include "D2SCmdArgs.h"
 #include "StormApi2.h"
+#include "D2ClientDecls.h"
 
 union D2CdKeyWordStrc
 {
@@ -1789,25 +1790,11 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetModuleFileNameA(void
 
 typedef long (__stdcall* WNDPROC)(void* hWnd, unsigned int uMsg, unsigned int wParam, long lParam);
 
-int __cdecl GAME_LoadLngModule(); // 0x00451330
-
 int __stdcall D2Win_10014_SetWndProc(WNDPROC wndProc); // 0x004F8FC0
-
-int __stdcall SCMD_WindowProc(void* hWnd, unsigned int uMessage, unsigned int wParam, int lParam); // 0x00451B30
 
 void* __stdcall D2Win_GetArchive(int nArg); // 0x004FAC80
 
 void __stdcall DATATBLS_LoadAllTxts(void* pArg, int bArg); // 0x00619300
-
-
-void __cdecl GAME_FreeLngModule(); // 0x00451290
-
-
-extern void* ghLaunchInstance; // 0x007A043C
-
-extern char gszModulePath[260]; // 0x007A0320
-
-extern int gnLaunchResult; // 0x007A0440
 
 
 // 0x0044B4E0

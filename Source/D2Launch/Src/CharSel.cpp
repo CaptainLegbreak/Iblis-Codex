@@ -582,6 +582,7 @@ int gnCharCount;                                                                
 static int CHARSEL_IsNotListedCode(int nValue); // 0x00438030
 
 #include "gen/data/Source/D2Launch/Src/CharSel/gnSelectionB.inc"
+#include "D2ClientDecls.h"
 
 extern int gnCount_00779DC4; // 0x00779DC4
 
@@ -2634,7 +2635,6 @@ int __stdcall CHARSEL_OnName(SMSGHANDLER_PARAMS* pMsg)
 }
 
 int gfCharSelCancelled; // 0x0077AC04
-extern int gbBattleNetConnected; // 0x0077AC08
 static int gbConnecting; // 0x0077AC0C
 
 int __stdcall CHARSEL_OnDownloadTick(SMSGHANDLER_PARAMS* pMsg); // 0x0043B850

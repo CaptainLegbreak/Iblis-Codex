@@ -9,6 +9,8 @@
 #include "StormApi.h"
 #include "D2CommonApi2.h"
 #include "D2GfxApi.h"
+#include "D2ClientApi.h"
+#include "D2ClientDecls.h"
 
 #define gpMsgRecordChunkHead_007A2760 (gtMsgRecordChunkFirst.pNext)
 #define FILE_ATTRIBUTE_NORMAL 0x00000080
@@ -36,8 +38,6 @@ struct D2RecordFileHeaderStrc
 
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* hObject); // 0x006CC134
 extern "C" __declspec(dllimport) void* __stdcall CreateFileA(const char* szFileName, unsigned long dwDesiredAccess, unsigned long dwShareMode, void* pSecurityAttributes, unsigned long dwCreationDisposition, unsigned long dwFlagsAndAttributes, void* hTemplateFile); // 0x006CC19C
-unsigned int __cdecl GAME_GetTickCounter(); // 0x0044DA90
-extern D2DrlgActStrc* gpAct; // 0x007A0634
 void __stdcall RECORD_RecordMessage(unsigned int uMessage, unsigned int wParam, int lParam); // 0x00451450
 int gbRecordHandlerInstalled; // 0x007A2780
 

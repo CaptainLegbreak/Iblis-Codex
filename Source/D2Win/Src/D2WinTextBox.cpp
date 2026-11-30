@@ -29,6 +29,7 @@
 #include "D2GfxApi.h"
 #include "D2HellApi.h"
 #include "D2GlideApi.h"
+#include "D2ClientDecls.h"
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
@@ -137,10 +138,6 @@ int __fastcall D2Win_10058_0(D2WinControlStrc* pControl, const Unicode* pText, i
 int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
 
 extern D2FontCacheStrc gatFontCache[]; // 0x00841DA8
-
-void __fastcall TEXT_BuildItemPropTextB(D2UnitStrc* pItem, int nArg, int nArg2, Unicode* wszText, int nArg3, int nArg4); // 0x004E6720
-
-void __fastcall SKILLDESC_BuildItemPropText(D2UnitStrc* pItem, int nArg, int nArg2, Unicode* wszText, int nArg3, int nArg4); // 0x004E67D0
 
 int __stdcall PALETTE_LoadPaletteFiles(const char* szDatFileName, const char* szPL2FileName); // 0x004FB1E0
 
@@ -261,8 +258,6 @@ extern unsigned long gdwPaletteFlashTick; // 0x00841B6C
 
 
 // build: symbol ?SKILLDESC_BuildSocketFillerText@* 0x004E6850
-void __fastcall SKILLDESC_BuildSocketFillerText(D2UnitStrc* pItem, Unicode* pBuffer, int nSize); // 0x004E6850
-
 // 0x004FB480
 int __fastcall PALETTE_LoadActPalette(unsigned char nAct)
 {

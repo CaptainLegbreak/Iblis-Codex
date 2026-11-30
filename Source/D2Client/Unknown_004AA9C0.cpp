@@ -17,6 +17,8 @@
 #include "D2CommonApi2.h"
 #include "D2GfxApi.h"
 #include "D2WinApi2.h"
+#include "D2ClientDecls.h"
+#include "D2ClientApi.h"
 struct D2SkillStrc;
 
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);                              // 0x00681EF0
@@ -33,11 +35,7 @@ int gbSkillPanelDrawn; // 0x007C0C4C
 int gaSkillButtonFrame[128];                                                                             // 0x007C0838
 int gaSkillButtonState[128]; // 0x007C0A38
 
-void __stdcall CURSOR_HandleButtonUp(SMSGHANDLER_PARAMS* pMsg);                                           // 0x00467FA0
 void __fastcall TEXT_DrawCenteredText(int nLeft, int nY, int nRight, const Unicode* wszText, int nColor); // 0x004A7080
-void* __fastcall SPELLSEL_GetSkillIconCel(D2SkillsTxt* pSkillsTxt);                                       // 0x004A8C80
-int __fastcall SPELLSEL_GetSkillMaxLevel(int nSkillId);                                                 // 0x004AA8B0
-int __fastcall SOUNDINST_PlaySound(int nSoundId, D2UnitStrc* pUnit, int nDelay, int nArg3, int nArg4);                   // 0x004B9A00
 #define BITARRAY_CHECK(pBytes, nBit) ((pBytes)[(nBit) >> 3] & gdwBitMasks[(nBit) & 7])
 
 static inline D2SkillsTxt* SKILLTREE_GetSkillsTxtRecord(int nSkillId)
@@ -257,8 +255,6 @@ void __cdecl SKILLTREE_SetBlackColor()
 {
     gbColor = PALETTE_FindPaletteIndex(0, 0, 0);
 }
-
-void __fastcall AUTOMAP_DrawFramedBox(int nX, int nY, int nWidth, int nHeight, int nArg5, int nArg6); // 0x0046EFD0
 
 // 0x004AB310
 void __stdcall SKILLTREE_DrawTabHoverText(int nMode)
