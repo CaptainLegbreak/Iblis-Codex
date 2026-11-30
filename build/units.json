@@ -22809,7 +22809,7 @@
     {
      "va": "0x0049A060",
      "length": 42,
-     "name": "?PARTY_FillRecord@@YGXPAUD2SevenIntStrc@@HHHHHHH@Z"
+     "name": "?PARTY_InitSlot@@YGXPAUD2RosterSlotStrc@@HHHPAXHHH@Z"
     },
     {
      "va": "0x0049A090",

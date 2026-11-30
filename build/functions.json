@@ -4126,7 +4126,7 @@
   ["0x00499F40", 128, "verified", "?PARTY_DrawRowSeparator@@YAXH@Z"],
   ["0x00499FC0", 85, "verified", "?PARTY_DrawPanelCel@@YGXPAXHHH@Z"],
   ["0x0049A020", 57, "verified", "?PARTY_FreeRosterUnits@@YAXXZ"],
-  ["0x0049A060", 42, "verified", "?PARTY_FillRecord@@YGXPAUD2SevenIntStrc@@HHHHHHH@Z"],
+  ["0x0049A060", 42, "verified", "?PARTY_InitSlot@@YGXPAUD2RosterSlotStrc@@HHHPAXHHH@Z"],
   ["0x0049A090", 309, "verified", "?PARTY_InitRosterUnit@@YAXPAUD2StoredUnitRecordStrc@@PAUD2RosterUnitStrc@@H@Z"],
   ["0x0049A1D0", 202, "verified", "?PARTY_AddRosterUnit@@YAXHPAUD2StoredUnitRecordStrc@@@Z"],
   ["0x0049A2A0", 25, "verified", "?PARTY_IsPlayerHostileLevel@@YAHXZ"],

@@ -22,7 +22,7 @@ struct Unicode;
 
 struct D2PartyRowStrc;
 
-struct D2SevenIntStrc;
+
 
 
 struct D2GfxDataStrc;
@@ -46,18 +46,7 @@ int __stdcall sub_004F6480(D2GfxDataStrc* pContext, int nX, int nY, int nGamma, 
 #pragma pack(pop)
 
 
-struct D2SevenIntStrc
-{
-    int n0;
-    int n1;
-    int n2;
-    int n3;
-    int n4;
-    int n5;
-    int n6;
-};
 
-void __cdecl sub_K04_EmitUse(D2SevenIntStrc* pRecord);
 
 extern "C" char* __cdecl strcpy(char* szDest, const char* szSource);
 
@@ -187,25 +176,7 @@ void __cdecl PARTY_FreeRosterUnits()
 }
 
 // 0x0049A060
-static void __stdcall PARTY_FillRecord(D2SevenIntStrc* pRecord, int n0, int n1, int n2, int n3, int n4, int n5, int n6)
-{
-    pRecord->n0 = n0;
-    pRecord->n1 = n1;
-    pRecord->n2 = n2;
-    pRecord->n3 = n3;
-    pRecord->n4 = n4;
-    pRecord->n5 = n5;
-    pRecord->n6 = n6;
-}
-
-void __cdecl sub_K04_EmitFillRecord(int n0, int n1, int n2, int n3, int n4, int n5, int n6)
-{
-    D2SevenIntStrc tRecord;
-    PARTY_FillRecord(&tRecord, n0, n1, n2, n3, n4, n5, n6);
-    sub_K04_EmitUse(&tRecord);
-}
-
-static inline void sub_L04_InitSlot(D2RosterSlotStrc* pSlot, int bFlag, int nX, int nY, void* pCellFile, int nFrame, int nType, int nState)
+static inline void __stdcall PARTY_InitSlot(D2RosterSlotStrc* pSlot, int bFlag, int nX, int nY, void* pCellFile, int nFrame, int nType, int nState)
 {
     pSlot->bFlag = bFlag;
     pSlot->nX = nX;
@@ -216,15 +187,19 @@ static inline void sub_L04_InitSlot(D2RosterSlotStrc* pSlot, int bFlag, int nX, 
     pSlot->nState = nState;
 }
 
+
+
+
+
 // 0x0049A090
 static void PARTY_InitRosterUnit(D2StoredUnitRecordStrc* pEntry, D2PartyRowStrc* pUnit, int nY)
 {
     pUnit->nY = nY + 0xD;
-    sub_L04_InitSlot(&pUnit->aSlots[0], 1, 0xBE, nY, gpPartyButtonsCel, 0, 0, ROSTER_GetPartyFlags(pEntry));
-    sub_L04_InitSlot(&pUnit->aSlots[1], 0, 0xE, nY + 7, gpPartyBoxesCel, ROSTER_TestHostileFlag(pEntry) ? 6 : 4, 1, 0);
-    sub_L04_InitSlot(&pUnit->aSlots[2], 0, 0xF5, nY, gpPartyBoxesCel, ROSTER_TestLootFlag(pEntry) ? 0xE : 0xC, 2, 0);
-    sub_L04_InitSlot(&pUnit->aSlots[3], 0, 0x10A, nY, gpPartyBoxesCel, ROSTER_TestMuteFlag(pEntry) ? 2 : 0, 3, 0);
-    sub_L04_InitSlot(&pUnit->aSlots[4], 0, 0x11F, nY, gpPartyBoxesCel, ROSTER_TestSquelchFlag(pEntry) ? 0xA : 8, 4, 0);
+    PARTY_InitSlot(&pUnit->aSlots[0], 1, 0xBE, nY, gpPartyButtonsCel, 0, 0, ROSTER_GetPartyFlags(pEntry));
+    PARTY_InitSlot(&pUnit->aSlots[1], 0, 0xE, nY + 7, gpPartyBoxesCel, ROSTER_TestHostileFlag(pEntry) ? 6 : 4, 1, 0);
+    PARTY_InitSlot(&pUnit->aSlots[2], 0, 0xF5, nY, gpPartyBoxesCel, ROSTER_TestLootFlag(pEntry) ? 0xE : 0xC, 2, 0);
+    PARTY_InitSlot(&pUnit->aSlots[3], 0, 0x10A, nY, gpPartyBoxesCel, ROSTER_TestMuteFlag(pEntry) ? 2 : 0, 3, 0);
+    PARTY_InitSlot(&pUnit->aSlots[4], 0, 0x11F, nY, gpPartyBoxesCel, ROSTER_TestSquelchFlag(pEntry) ? 0xA : 8, 4, 0);
     pUnit->nId = ROSTER_GetRecordUnitId(pEntry);
 }
 
