@@ -5,7 +5,7 @@
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);                                // 0x00681EF0
 
 
-void __fastcall FOG_FreeServerMemory(D2PoolSystemStrc* pMemPool, void* pMemory, const char* szFile, int nLine, int n0); // 0x0040B480
+int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char* szFile, int nLine, int n0); // 0x0040B480
 
 extern "C" const char gszLRUCacheSourceFile[];                                                              // 0x006E5F1C
 
@@ -265,7 +265,7 @@ void __fastcall LRUCacheRelease(D2LRUCacheStrc* pCache, D2LRUNodeStrc* pNode)
 
         if (pNode->pData)
         {
-            FOG_FreeServerMemory(pCache->pMemPool, pNode->pData, ".\\SRC\\LRUCache.cpp", 200, 0);
+            FOG_FreePool(pCache->pMemPool, pNode->pData, ".\\SRC\\LRUCache.cpp", 200, 0);
             pNode->pData = 0;
             pNode->nSize = 0;
             pNode->pOwner = 0;
@@ -287,7 +287,7 @@ void __fastcall LRUCacheDestroy(D2LRUCacheStrc* pCache)
 
     if (pCache->pNodes)
     {
-        FOG_FreeServerMemory(pCache->pMemPool, pCache->pNodes, ".\\SRC\\LRUCache.cpp", 99, 0);
+        FOG_FreePool(pCache->pMemPool, pCache->pNodes, ".\\SRC\\LRUCache.cpp", 99, 0);
         pCache->pNodes = 0;
     }
 }

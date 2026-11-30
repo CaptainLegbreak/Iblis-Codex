@@ -27,7 +27,7 @@ extern D2DataTablesStrc* sgptDataTables; // 0x00744304
 extern "C" int gnWaypointBits; // 0x00746424
 extern "C" D2WaypointBitStrc gaWaypointBits[]; // 0x00746428
 void* __fastcall FOG_AllocPool(void* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
-void __fastcall sub_0040B480(void* pMemPool, void* pMemory, const char* szFile, int nLine, int n0); // 0x0040B480
+int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char* szFile, int nLine, int n0); // 0x0040B480
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);
 extern "C" const char gszEmptyAssertText; // 0x006CC837
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
@@ -251,7 +251,7 @@ int __fastcall WAYPOINTS_ValidateWaypointHeader(D2WaypointDataStrc* pData)
 void __stdcall WAYPOINTS_FreeWaypointData(D2PoolSystemStrc* pMemPool, D2WaypointDataStrc* pData)
 {
     WAYPOINTS_ValidateWaypointData(pData);
-    sub_0040B480(pMemPool, pData, ".\\WayPoint\\Waypoint.cpp", 289, 0);
+    FOG_FreePool(pMemPool, pData, ".\\WayPoint\\Waypoint.cpp", 289, 0);
 }
 
 // 0x00661030

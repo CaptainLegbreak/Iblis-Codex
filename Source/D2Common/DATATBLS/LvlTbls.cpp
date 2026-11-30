@@ -1279,7 +1279,7 @@ void __fastcall DATATBLS_FreeAutomap()
 {
     if (gpAutomapRecords)
     {
-        FOG_FreeServerMemory(0, gpAutomapRecords, ".\\DATATBLS\\LvlTbls.cpp", 0x551, 0);
+        FOG_FreePool(0, gpAutomapRecords, ".\\DATATBLS\\LvlTbls.cpp", 0x551, 0);
     }
 
     gpAutomapRecords = 0;

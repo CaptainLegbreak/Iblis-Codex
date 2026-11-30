@@ -165,7 +165,7 @@ void __fastcall ASYNCDATA_Finish(AsyncData* pAsyncData)
     pAsyncData->dwFlags |= 1;
     if (pAsyncData->pAsyncOpDesc.pData)
     {
-        FOG_FreeServerMemory(pAsyncData->pMemPool, pAsyncData->ptBuffer, ".\\Src\\AsyncData.cpp", 215, 0);
+        FOG_FreePool(pAsyncData->pMemPool, pAsyncData->ptBuffer, ".\\Src\\AsyncData.cpp", 215, 0);
         pAsyncData->ptBuffer = pAsyncData->pAsyncOpDesc.pData;
         pAsyncData->nFileSize = pAsyncData->pAsyncOpDesc.nFileSize;
         memset(&pAsyncData->pAsyncOpDesc, 0, sizeof(pAsyncData->pAsyncOpDesc));
@@ -215,7 +215,7 @@ AsyncData* __fastcall FOG_AsyncDataLoadFileEx(D2PoolSystemStrc* pMemPool, const 
     pAsync->dwFlags = 0x41737960;
     if (!FOG_FOpenFile(szFileName, &pAsync->hFile))
     {
-        FOG_FreeServerMemory(pMemPool, pAsync, ".\\Src\\AsyncData.cpp", 309, 0);
+        FOG_FreePool(pMemPool, pAsync, ".\\Src\\AsyncData.cpp", 309, 0);
         return 0;
     }
     pAsync->pMemPool = pMemPool;
@@ -258,9 +258,9 @@ AsyncData* __fastcall FOG_AsyncDataLoadFileEx(D2PoolSystemStrc* pMemPool, const 
             }
             if (pAsync->dwFlags & 2)
             {
-                FOG_FreeServerMemory(pMemPool, pAsync->ptBuffer, ".\\Src\\AsyncData.cpp", 388, 0);
+                FOG_FreePool(pMemPool, pAsync->ptBuffer, ".\\Src\\AsyncData.cpp", 388, 0);
             }
-            FOG_FreeServerMemory(pMemPool, pAsync, ".\\Src\\AsyncData.cpp", 390, 0);
+            FOG_FreePool(pMemPool, pAsync, ".\\Src\\AsyncData.cpp", 390, 0);
             return 0;
         }
         pAsync->pEventSlot->pAsyncOp = pAsync;
@@ -367,11 +367,11 @@ void __fastcall FOG_AsyncDataFree(AsyncData* ptAsyncData)
     if (ptAsyncData->dwFlags & 2)
     {
         D2_ASSERT(ptAsyncData->ptBuffer, 707);
-        FOG_FreeServerMemory(ptAsyncData->pMemPool, ptAsyncData->ptBuffer, ".\\Src\\AsyncData.cpp", 710, 0);
+        FOG_FreePool(ptAsyncData->pMemPool, ptAsyncData->ptBuffer, ".\\Src\\AsyncData.cpp", 710, 0);
         ptAsyncData->dwFlags &= 0xF;
         ptAsyncData->ptBuffer = 0;
     }
-    FOG_FreeServerMemory(ptAsyncData->pMemPool, ptAsyncData, ".\\Src\\AsyncData.cpp", 717, 0);
+    FOG_FreePool(ptAsyncData->pMemPool, ptAsyncData, ".\\Src\\AsyncData.cpp", 717, 0);
 }
 
 // 0x0040ABE0

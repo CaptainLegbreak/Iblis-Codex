@@ -1671,7 +1671,7 @@ void __fastcall D2GAME_UpdateAttribute(D2UnitStrc* pUnit, unsigned short nStat, 
 // D2Game passes a D2StatListStrc here; D2CommonApi2.h types it D2StatListExStrc (one object, two record views).
 void __stdcall D2COMMON_10475_PostStatToStatList(D2UnitStrc* pUnit, D2StatListStrc* pStatList, int bResetFlag); // 0x00626E10
 
-void __stdcall STATLIST_SetStat(D2StatListStrc* pStatList, int nStatId, int nValue, int nLayer); // 0x00627150
+void __stdcall STATLIST_SetStatIfListIsValid(D2StatListStrc* pStatList, int nStatId, int nValue, int nLayer); // 0x00627150
 
 // 0x00589FF0
 void __fastcall ACT5Q3_UpdateResistances(D2GameStrc* pGame, D2UnitStrc* pUnit, int nValue)
@@ -1684,10 +1684,10 @@ void __fastcall ACT5Q3_UpdateResistances(D2GameStrc* pGame, D2UnitStrc* pUnit, i
 
     D2COMMON_10475_PostStatToStatList(pUnit, pStatList, 1);
 
-    STATLIST_SetStat(pStatList, STAT_FIRERESIST, nValue, 0);
-    STATLIST_SetStat(pStatList, STAT_LIGHTRESIST, nValue, 0);
-    STATLIST_SetStat(pStatList, STAT_COLDRESIST, nValue, 0);
-    STATLIST_SetStat(pStatList, STAT_POISONRESIST, nValue, 0);
+    STATLIST_SetStatIfListIsValid(pStatList, STAT_FIRERESIST, nValue, 0);
+    STATLIST_SetStatIfListIsValid(pStatList, STAT_LIGHTRESIST, nValue, 0);
+    STATLIST_SetStatIfListIsValid(pStatList, STAT_COLDRESIST, nValue, 0);
+    STATLIST_SetStatIfListIsValid(pStatList, STAT_POISONRESIST, nValue, 0);
 
     D2GAME_UpdateAttribute(pUnit, STAT_FIRERESIST, nValue, pUnit);
     D2GAME_UpdateAttribute(pUnit, STAT_LIGHTRESIST, nValue, pUnit);

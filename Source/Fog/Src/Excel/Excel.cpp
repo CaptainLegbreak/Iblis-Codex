@@ -700,7 +700,7 @@ void __fastcall EXCEL_FreeLinkTree(D2TxtLinkNodeStrc* pNode)
         EXCEL_FreeLinkTree(pNode->pPrevious);
     if (pNode->pNext)
         EXCEL_FreeLinkTree(pNode->pNext);
-    FOG_FreeServerMemory(0, pNode, ".\\Src\\Excel\\Excel.cpp", 0x346, 0);
+    FOG_FreePool(0, pNode, ".\\Src\\Excel\\Excel.cpp", 0x346, 0);
 }
 
 // 0x006BD0B0
