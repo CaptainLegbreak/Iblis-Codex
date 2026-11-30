@@ -26,7 +26,7 @@
 #include "D2HellApi.h"
 #include "StormApi2.h"
 
-#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt(&gszEmptyAssertText, FOG_GetReturnAddress(), line); exit(-1); }
+#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
 struct D2PoolSystemStrc;
 struct D2CmpCellStrc;
@@ -1450,12 +1450,12 @@ int __stdcall CelGetRawData(CellTable* p, int nDirection, int nIndex, void* pDst
 {
     if (p->type != 6)
     {
-        FOG_DisplayHalt(&gszEmptyAssertText, FOG_GetReturnAddress(), 0x4a0);
+        FOG_DisplayHalt("", FOG_GetReturnAddress(), 0x4a0);
         exit(-1);
     }
     if ((p->flags & 4) == 0)
     {
-        FOG_DisplayHalt(&gszEmptyAssertText, FOG_GetReturnAddress(), 0x4a1);
+        FOG_DisplayHalt("", FOG_GetReturnAddress(), 0x4a1);
         exit(-1);
     }
     int idx = CelGameDirToFileDir(nDirection, p->nDirections) * p->stride + nIndex;

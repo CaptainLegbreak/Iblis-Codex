@@ -1076,7 +1076,7 @@ D2WinControlStrc* gpControl_007795CC; // 0x007795CC
 
 int gnGlobal_00779DA4; // 0x00779DA4
 
-#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt(&gszEmptyAssertText, FOG_GetReturnAddress(), line); exit(-1); }
+#define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
 
 
@@ -2519,7 +2519,7 @@ D2WinControlStrc* gpCreditsList;                                                
 void __cdecl MAINMENUS_FillCreditsList()
 {
     for (int i = 0; i < 50; i++)
-        TEXTBOX_AddAnsiText(gpCreditsList, &gszEmptyAssertText);
+        TEXTBOX_AddAnsiText(gpCreditsList, "");
     TEXTBOX_AddAnsiText(gpCreditsList, "The End");
     gnListPos = sub_004FB950_GetFirstVisible(gpCreditsList);
 }
@@ -2610,40 +2610,40 @@ void __cdecl MAINMENUS_SyncCreditsLists()
     int nThird = sub_004FB950_GetFirstVisible(gpCreditsRightList);
     while (nSecond > nThird)
     {
-        TEXTBOX_AddAnsiText(gpCreditsRightList, &gszEmptyAssertText);
+        TEXTBOX_AddAnsiText(gpCreditsRightList, "");
         nThird = sub_004FB950_GetFirstVisible(gpCreditsRightList);
     }
     while (nSecond < nThird)
     {
-        TEXTBOX_AddAnsiText(gpCreditsLeftList, &gszEmptyAssertText);
+        TEXTBOX_AddAnsiText(gpCreditsLeftList, "");
         nSecond = sub_004FB950_GetFirstVisible(gpCreditsLeftList);
     }
     while (nFirst > nSecond)
     {
-        TEXTBOX_AddAnsiText(gpCreditsLeftList, &gszEmptyAssertText);
+        TEXTBOX_AddAnsiText(gpCreditsLeftList, "");
         nSecond = sub_004FB950_GetFirstVisible(gpCreditsLeftList);
-        TEXTBOX_AddAnsiText(gpCreditsRightList, &gszEmptyAssertText);
+        TEXTBOX_AddAnsiText(gpCreditsRightList, "");
     }
     while (nFirst < nSecond)
     {
-        TEXTBOX_AddAnsiText(gpCreditsList, &gszEmptyAssertText);
+        TEXTBOX_AddAnsiText(gpCreditsList, "");
         nFirst = sub_004FB950_GetFirstVisible(gpCreditsList);
     }
-    TEXTBOX_AddAnsiText(gpCreditsList, &gszEmptyAssertText);
-    TEXTBOX_AddAnsiText(gpCreditsLeftList, &gszEmptyAssertText);
-    TEXTBOX_AddAnsiText(gpCreditsRightList, &gszEmptyAssertText);
+    TEXTBOX_AddAnsiText(gpCreditsList, "");
+    TEXTBOX_AddAnsiText(gpCreditsLeftList, "");
+    TEXTBOX_AddAnsiText(gpCreditsRightList, "");
 }
 
 // 0x00431020
 void __cdecl MAINMENUS_ClearCreditsLists()
 {
-    TEXTBOX_AddAnsiText(gpCreditsLeftList, &gszEmptyAssertText);
-    TEXTBOX_AddAnsiText(gpCreditsRightList, &gszEmptyAssertText);
+    TEXTBOX_AddAnsiText(gpCreditsLeftList, "");
+    TEXTBOX_AddAnsiText(gpCreditsRightList, "");
 }
 
 // 0x00431040
 void __cdecl MAINMENUS_ClearCreditsList() {
- TEXTBOX_AddAnsiText(gpCreditsList,&gszEmptyAssertText);
+ TEXTBOX_AddAnsiText(gpCreditsList,"");
 }
 
 // 0x00431050
@@ -2656,9 +2656,9 @@ int __fastcall MAINMENUS_ShowCredits(int nUnused)
 
     for (int i = 0; i < 50; ++i)
     {
-        TEXTBOX_AddAnsiText(gpCreditsList, &gszEmptyAssertText);
-        TEXTBOX_AddAnsiText(gpCreditsLeftList, &gszEmptyAssertText);
-        TEXTBOX_AddAnsiText(gpCreditsRightList, &gszEmptyAssertText);
+        TEXTBOX_AddAnsiText(gpCreditsList, "");
+        TEXTBOX_AddAnsiText(gpCreditsLeftList, "");
+        TEXTBOX_AddAnsiText(gpCreditsRightList, "");
     }
 
     int nRemain = nLength;
@@ -2667,8 +2667,8 @@ int __fastcall MAINMENUS_ShowCredits(int nUnused)
     {
         if (pCursor->wChar == 0x2A)
         {
-            TEXTBOX_AddAnsiText(gpCreditsLeftList, &gszEmptyAssertText);
-            TEXTBOX_AddAnsiText(gpCreditsRightList, &gszEmptyAssertText);
+            TEXTBOX_AddAnsiText(gpCreditsLeftList, "");
+            TEXTBOX_AddAnsiText(gpCreditsRightList, "");
             ++pCursor;
             if (Unicode::strcpy(wszLine, pCursor))
                 sub_004FC9B0_SetText(gpCreditsList, wszLine, 1, 0, 0);
@@ -2724,7 +2724,7 @@ int __fastcall MAINMENUS_ShowCredits(int nUnused)
                 {
                     TEXTBOX_AddText(gpCreditsList, wszLeft);
                 }
-                TEXTBOX_AddAnsiText(gpCreditsList, &gszEmptyAssertText);
+                TEXTBOX_AddAnsiText(gpCreditsList, "");
             } while (pCursor->wChar != 0x2A);
         }
         MAINMENUS_SyncCreditsLists();
@@ -4559,7 +4559,7 @@ int __stdcall MAINMENUS_JoinTcpIp(int nUnused)
         }
         else
         {
-            EDITBOX_SetAnsiText(gpAddressEdit, &gszEmptyAssertText);
+            EDITBOX_SetAnsiText(gpAddressEdit, "");
             return 1;
         }
     }
