@@ -85,6 +85,7 @@ it is on main; from #473, based on main.
   non-unique; 41 data_plan externs; 41 class members. Next: a second pass (--strict-errors) for the header names, as -2.
   The tool now checkpoints (--resume) and puts back names its compile errors point to.
 ## Claimed
+- Mon Nov 30 06:28 PST 2026 status: 3c (typeagree --halve) Ready for D2Game (-22 type_disagreement), D2Common, D2Win, D2Direct3D; D2Launch and D2Multi had nothing that stays equal. Storm onward running, then D2Client again (-2).
 - Mon Nov 30 05:09 PST 2026 status: **3b done for every module** (Ready lines above). 3c started: the first D2Client run kept 1 of 62 units, because bulkverify sends a whole unit back for one declaration a caller depends on; tools/typeagree.py --halve (e0dbdc9d4) now builds each unit (3 s) and keeps the edits it stays equal with. Rerunning D2Game onward with it; D2Client again as bulk-types-d2client-2 at the end. Most of what's left in type_disagreement is a caller using the old type (compile errors listed per module in Notes, lane 1's list).
 - Mon Nov 30 04:41 PST 2026 status: 3b Ready through D2DDraw (D2Lang, D2Sound, D2Glide, D2MCPClient, D2DDraw added); D2Gfx last, then 3c (typeagree) starts with D2Client.
 - Mon Nov 30 03:33 PST 2026 status: 3b Ready through D2Hell (D2BNClient, Fog, D2Hell added). D2Lang, D2Sound, D2Glide, D2MCPClient, D2DDraw, D2Gfx left, then 3c starts by itself.
