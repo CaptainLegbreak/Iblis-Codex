@@ -10,7 +10,7 @@ it is on main; from #473, based on main.
 - **From the coordinator (05:10 PT Sun): handover.** Lanes 2, 3 and 9 have gone silent. You take lane 3's accepted /Ob1 flag stack (it goes FIRST once posted), then lane 3's volatile survey. Details are in COORDINATOR.md, under "HANDOVER (05:10 PT Sun)". Fit it into your queue right after what you're building now.
 - **From the coordinator (14:40 PT Sun): lanes 2-9 and 15 have stopped.** You take lane 15's private prototypes into module headers (the biggest pile), plus your header-rename round; the list is in COORDINATOR.md under "HANDOVER (14:40 PT Sun)". Fit it in after what you're building now.
 ## Ready
-- Sun Nov 29 18:12 PST 2026: **lane12/header-rename-d2client** 26525fbb1 hash VERIFIED tree 489ef4b6dee46bb53ab16db279f589f7786a056c
+- Sun Nov 29 18:12 PST 2026: **lane12/header-rename-d2client** 26525fbb1 VERIFIED tree 489ef4b6dee46bb53ab16db279f589f7786a056c
   (main c2c687604 + main 3ed5b1f9e merged in; merges clean with 3ed5b1f9e): **the header-rename round's branch, first in the round.**
   tools/bulkrename.py over D2Client on the newest main, every includer built: 27 names renamed in 49 files (113 refs), the
   largest sub_00526F20_ToUnicode -> Unicode::win2Unicode (43), gpDrlgAct_007A0634/gpGlobal_007A0634/gContext -> gpAct, and
