@@ -44,10 +44,10 @@ enum D2C_SkillsTxtFlagIndices
 };
 
 extern const unsigned int gdwBitMasks[]; // 0x006CE268
-extern int gaMissileRingX[]; // 0x006DBFE8
-extern int gaMissileRingY[]; // 0x006DC0E8
-extern int gaMissileRing2X[]; // 0x006DC228
-extern int gaMissileRing2Y[]; // 0x006DC328
+extern const int gaMissileRingX[]; // 0x006DBFE8
+extern const int gaMissileRingY[]; // 0x006DC0E8
+extern const int gaMissileRing2X[]; // 0x006DC228
+extern const int gaMissileRing2Y[]; // 0x006DC328
 
 inline D2SkillsTxt* SKILLS_GetSkillsTxtRecord(int nSkillId)
 {

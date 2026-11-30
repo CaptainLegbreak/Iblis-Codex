@@ -1519,7 +1519,7 @@ static int GFX_LoadGfxNodeSetByte(D2UnitStrc* pUnit, int nIndex); // 0x0046EA50
 
 extern "C" const char gszPathFormat[]; // 0x006D4124
 
-extern const char* gaszHashedFileNames[]; // 0x006D6C30
+extern const char* const gaszHashedFileNames[]; // 0x006D6C30
 
 extern "C" int __cdecl sprintf(char* szDest, const char* szFormat, ...); // 0x006823FD
 

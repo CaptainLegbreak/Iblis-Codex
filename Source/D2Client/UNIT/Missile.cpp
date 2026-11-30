@@ -482,7 +482,7 @@ static inline int __stdcall MISSILE_CheckDistanceAndLineOfSight(int nMaxDistance
 
 struct D2StormPhaseStrc { int nFrameLimit,nPeriod,bSpawn; };
 
-extern D2StormPhaseStrc gaBaalStormPhases[5]; // 0x006DB908
+extern const D2StormPhaseStrc gaBaalStormPhases[5]; // 0x006DB908
 
 
 
@@ -558,9 +558,9 @@ struct D2MissileScanStateStrc
 
 int __fastcall MISSILE_CreateCallbackMissile(void* pArgument, D2UnitStrc* pUnit); // 0x004CFD70
 
-extern int gaMissileFanTargetX[]; // 0x006DB100
+extern const int gaMissileFanTargetX[]; // 0x006DB100
 
-extern int gaMissileFanTargetY[]; // 0x006DB120
+extern const int gaMissileFanTargetY[]; // 0x006DB120
 
 
 
