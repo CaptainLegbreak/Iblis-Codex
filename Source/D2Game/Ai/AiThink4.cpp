@@ -9523,7 +9523,7 @@ struct D2SuperUniquesTxt;
 
 extern const int gnBaalThroneSuperUniqueIds[]; // 0x006E3528
 
-void __fastcall SUNIT_AttachSound(D2UnitStrc* pUnit, int nFlag, int bSet); // 0x00553380
+void __fastcall SUNIT_AttachSound(D2UnitStrc* pUnit, int nUpdateType, D2UnitStrc* pUpdateUnit); // 0x00553380
 
 void __fastcall SUNITMSG_QueueMonsterPrecache(D2UnitStrc* pUnit, int nClass); // 0x00571C00
 
