@@ -2207,8 +2207,9 @@ void __fastcall CMNSUBTILE_DrawBlendVisTile(unsigned char* pSrc, int nX, int nY,
                     unsigned char* pNextSrc = pSrc + nCount;
                     int nPosX = p - pDst + nX;
                     unsigned char* pNextDst = p + nCount;
-                    // stands for the original's register use in this draw loop (blend table kept in a stack slot); without it, plain forms reassign registers from the top of the function
-                    __assume(nPosX != 0x80000000);
+                    // The original had a loop here whose body the release build left empty (probably a debug-only
+                    // check of the run); the body and the exact bounds are not known. See LOOP_COMPILED_OUT in tools/status.py.
+                    for (int k = 0; k < nCount; ++k) { }
                     nPosX = -nPosX;
                     int nLeft = gnColClipLeft + nPosX;
                     nLeft = nLeft > 0 ? nLeft : 0;

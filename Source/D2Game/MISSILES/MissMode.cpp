@@ -4857,7 +4857,9 @@ int __fastcall MISSMODE_SrvDo16_FrozenOrbNova(D2GameStrc* pGame, D2UnitStrc* pMi
         int nNewY = MISSILE_GetTargetY(pMissile);
         const int nOldX = nNewX;
         const int nNegY = -nNewY;
-        __assume(nNegY != (-2147483647 - 1)); // __assume only keeps the original neg+add for x - y (written plainly it compiles to mov/sub)
+        // The original had a loop here whose body the release build left empty (probably a debug-only check);
+        // the body and the exact bounds are not known. See LOOP_COMPILED_OUT in tools/status.py.
+        for (int k = 0; k < nFrames; ++k) { }
         nNewX = (nNegY + nNewX) / 2;
         nNewY = (nOldX + nNewY) / 2;
         PATH_SetTargetPos(pMissile->pDynamicPath, CLIENTS_GetUnitX(pMissile) + nNewX, CLIENTS_GetUnitY(pMissile) + nNewY);

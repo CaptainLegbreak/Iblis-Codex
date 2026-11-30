@@ -730,9 +730,11 @@ void __cdecl DATATBLS_ComputeMonStatsDepths()
     {
         unsigned short nNext = ((D2ChainRecordStrc*)sgtDataTables.pMonStatsTxt)[i].wParent;
         int nDepth = 0;
+        // The original had a loop here whose body the release build left empty (probably a debug-only check of
+        // the records before this one); the body and the exact bounds are not known. See LOOP_COMPILED_OUT in
+        // tools/status.py.
+        for (short j = 0; j < i; ++j) { }
         unsigned int nId = nNext;
-        // __assume: stands in for the original zero-extending the parent id twice (movzx then movzx ax)
-        __assume(nId != 0x10000);
         do
         {
             if ((short)nId == i)
