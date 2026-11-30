@@ -196,6 +196,8 @@ def main():
         if not changed_files():
             print("everything reverted"); break
     kept = changed_files()
+    if not kept:
+        ok = True                                   # everything went back: nothing to commit, the tree is base's
     tree = tree_hash() if ok else ""
     os.makedirs(os.path.dirname(os.path.join(ROOT, report)), exist_ok=True)
     with open(os.path.join(ROOT, report), "w") as w:
