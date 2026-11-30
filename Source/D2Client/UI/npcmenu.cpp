@@ -501,7 +501,6 @@ typedef int (__cdecl* D2MenuHandler)();
 typedef char CheckNpcIndexSize[sizeof(D2NpcIndexStrc)==39?1:-1];
 
 
-extern unsigned int gnHirelingName_00725494; // 0x00725494
 
 int __cdecl NPCMENU_NpcMenuCancel(); // 0x004B45D0
 
@@ -2687,7 +2686,7 @@ void __cdecl NPCMENU_BuildNpcMenu()
         if(nStringId==0x1507)
         {
             const Unicode* wszHireling=D2LANG_GetStringFromTblIndex(0x2B0D);
-            if((unsigned short)gnHirelingName_00725494!=0x421)wszHireling=D2LANG_GetStringFromTblIndex((unsigned short)gnHirelingName_00725494);
+            if(gnHirelingName!=0x421)wszHireling=D2LANG_GetStringFromTblIndex(gnHirelingName);
             UNICODE_Sprintf(512,wszLine,D2LANG_GetStringFromTblIndex(0x58A8),wszHireling,gtNpcMenu.nMenuValue);
         }
         else if(nStringId==0xD09)

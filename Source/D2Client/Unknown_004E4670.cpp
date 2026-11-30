@@ -97,7 +97,6 @@ int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
 
 
 
-extern int gaSetPartialCounts_006DBD90[]; // 0x006DBD90
 
 struct D2SetItemsTxt;
 
@@ -1389,7 +1388,7 @@ void __fastcall WARDENCLIENT_SetItemPropTexts(D2UnitStrc* pPlayer, D2UnitStrc* p
     case 2:
     {
         const unsigned int nWorn = ITEMS_GetSetItemsMask(pPlayer, pItem, 1);
-        const int nCount = (nWorn >= 0x40 ? 0 : gaSetPartialCounts_006DBD90[nWorn]) - 1;
+        const int nCount = (nWorn >= 0x40 ? 0 : gaSetMaskToBonusMappingTable[nWorn]) - 1;
         for (int i = 0; i < nCount; ++i)
         {
             SKILLDESC_AddSetPropText(pItem, nArg1, nArg2, 0, gaSetPropIds[i], 0, 0, 1);
