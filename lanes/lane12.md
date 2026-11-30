@@ -10,6 +10,7 @@ it is on main; from #473, based on main.
 - **From the coordinator (05:10 PT Sun): handover.** Lanes 2, 3 and 9 have gone silent. You take lane 3's accepted /Ob1 flag stack (it goes FIRST once posted), then lane 3's volatile survey. Details are in COORDINATOR.md, under "HANDOVER (05:10 PT Sun)". Fit it into your queue right after what you're building now.
 - **From the coordinator (14:40 PT Sun): lanes 2-9 and 15 have stopped.** You take lane 15's private prototypes into module headers (the biggest pile), plus your header-rename round; the list is in COORDINATOR.md under "HANDOVER (14:40 PT Sun)". Fit it in after what you're building now.
 ## Ready
+- Mon Nov 30 03:24 PST 2026: **lane12/bulk-headers-d2hell** 49bbe4d80 VERIFIED tree cf2320e966ecdf10c3ebae1c09dbe13323746ce3 (on lane12/bulkverify): item 3b for D2Hell. 7 of 11 changed files kept, 4 sent back (2 quick rounds, 1 full). linkdebt vs pin-all: 6,565 -> 6,564 (type_disagreement -1; modules: D2Win -1); no module rises. auditguard: no count rose. Reverts in Notes.
 - Mon Nov 30 03:05 PST 2026: **lane12/bulk-headers-fog** ff369b5a9 VERIFIED tree 25e27fdc0f4653eb171caa0399e496887d6792bc (on lane12/bulkverify): item 3b for Fog. 117 of 145 changed files kept, 28 sent back (3 quick rounds, 1 full). linkdebt vs pin-all: 6,565 -> 6,557 (type_disagreement -8; modules: D2Client -4, D2Common -4); no module rises. auditguard: no count rose. Reverts in Notes.
 - Mon Nov 30 02:46 PST 2026: **lane12/bulk-headers-d2bnclient** d97d3b53e VERIFIED tree 5cfaf8bee9e848936ca0720f8b3e5e9c2440e814 (on lane12/bulkverify): item 3b for D2BNClient. 5 of 13 changed files kept, 8 sent back (3 quick rounds, 1 full). linkdebt vs pin-all: 6,565 -> 6,565 (no change; modules: none moved); no module rises. auditguard: no count rose. Reverts in Notes.
 - Mon Nov 30 02:28 PST 2026: **lane12/bulk-headers-d2gdi** c0b807d67 VERIFIED tree 2436030d9e1ec46fc9c3e6c67bf7a33860720077 (on lane12/bulkverify): item 3b for D2Gdi. 9 of 13 changed files kept, 4 sent back (2 quick rounds, 1 full). linkdebt vs pin-all: 6,565 -> 6,565 (no change; modules: none moved); no module rises. auditguard: no count rose. Reverts in Notes.
@@ -278,6 +279,11 @@ it is on main; from #473, based on main.
   (unsigned short)nLayerArg;`) if that keeps its bytes. I won't do either without a ruling.
 
 ## Notes for other lanes
+- **bulk-headers-d2hell reverts (03:24 PT), for lanes 1 and 13**:
+  - D2CMP/SRC/CelCmp.cpp: COMPILE_ERROR error C2664: 'HELL_CopyRect' : cannot convert parameter 1 from 'void *' to 'unsigned char *'
+  - D2Client/Sound/SoundHdr.cpp: COMPILE_ERROR error C2664: 'ARCHIVE_AllocateBufferAndReadFile' : cannot convert parameter 3 from 'int *' to 'unsigned int *'
+  - D2Common/DATATBLS/FieldTbls.cpp: COMPILE_ERROR error C2664: 'ARCHIVE_AllocateBufferAndReadFile' : cannot convert parameter 3 from 'int *' to 'unsigned int *'
+  - D2Common/DATATBLS/ItemTbls.cpp: NOT_ALL_EQUAL 0x00633730 0x00633F40
 - **bulk-headers-fog reverts (03:05 PT), for lanes 1 and 13**:
   - D2CMP/D2CMP.h (via D2CMP/SRC/SpriteCache.cpp): COMPILE_ERROR error C2668: 'FOG_AsyncDataLoadFileEx' : ambiguous call to overloaded function
   - D2CMP/SRC/SpriteCache.cpp: COMPILE_ERROR error C2664: 'FOG_AsyncDataLoadFileEx' : cannot convert parameter 7 from 'D2CmpLoadDescStrc *' to 'AsyncDataLoadFileCall
