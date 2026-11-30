@@ -5,6 +5,8 @@
 #include "D2CmpTiles.h"
 #include "D2DrlgMaps.h"
 #include "FogApi.h"
+#include "D2CMPApi.h"
+#include "D2CMPDecls.h"
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
@@ -20,13 +22,6 @@ extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
 extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize); // 0x006829C0
 extern "C" char* __cdecl strcpy(char* szDst, const char* szSrc);
-void __fastcall D2CMPTileCacheSetFreeCallback(void* pfnCallback); // 0x005FE000
-
-int __fastcall FindTileGetTiles(D2TileLibraryHashStrc* pHash, D2TileLibraryEntryStrc** ppResults, unsigned int nMax, int nKey1, int nKey2, int nKey3); // 0x0060D040
-
-
-
-
 struct D2CmpRGBImageStrc
 {
     int unk0x00;

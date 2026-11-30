@@ -2,23 +2,13 @@
 #include "D2CelContext.h"
 #include "D2CMPApi.h"
 #include "D2ClientDecls.h"
+#include "D2CMPDecls.h"
 
 struct D2GlideTexDimsStrc;
 
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);
-
-int __stdcall D2CMPSpriteValidate(D2GfxDataStrc* pContext, int nArg2, int nArg3); // 0x006001F0
-
-
-
-
-
-
-
-
-
 
 void (__stdcall* gpfnGrTexDownloadMipMap)(int nTmu, int nStartAddress, int nEvenOdd, D2GrTexInfoStrc* pInfo);        // 0x0087EAB8
 

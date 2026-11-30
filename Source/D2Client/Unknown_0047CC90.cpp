@@ -597,8 +597,6 @@ extern "C" char* __cdecl strncpy(char* szDest, const char* szSource, unsigned in
 
 D2CelFileStrc* __cdecl UI_GetPentspinCel(); // 0x00453AA0
 
-D2CelStrc* __stdcall CelGetHandle(D2GfxDataStrc* pContext); // 0x00601840
-
 D2CelFileStrc* gpSliderDisabledCel; // 0x007BC950
 
 D2CelFileStrc* gpSliderEnabledCel; // 0x007BC954
