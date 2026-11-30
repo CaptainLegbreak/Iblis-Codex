@@ -10,6 +10,7 @@ it is on main; from #473, based on main.
 - **From the coordinator (05:10 PT Sun): handover.** Lanes 2, 3 and 9 have gone silent. You take lane 3's accepted /Ob1 flag stack (it goes FIRST once posted), then lane 3's volatile survey. Details are in COORDINATOR.md, under "HANDOVER (05:10 PT Sun)". Fit it into your queue right after what you're building now.
 - **From the coordinator (14:40 PT Sun): lanes 2-9 and 15 have stopped.** You take lane 15's private prototypes into module headers (the biggest pile), plus your header-rename round; the list is in COORDINATOR.md under "HANDOVER (14:40 PT Sun)". Fit it in after what you're building now.
 ## Ready
+- Mon Nov 30 05:40 PST 2026: **lane12/bulk-types-d2game** 314f59fc1 VERIFIED tree 945e9e2a6b44d79ba613892c37136bc108b329c3 (on lane12/bulkverify): item 3c for D2Game. 16 of 16 changed files kept, 0 sent back (1 quick rounds, 1 full). linkdebt vs pin-all: 6,565 -> 6,543 (type_disagreement -22; modules: D2Game -22); no module rises. auditguard: no count rose. Reverts in Notes.
 - Mon Nov 30 05:04 PST 2026: **lane12/bulk-types-d2client** da311889b VERIFIED tree 63c91cefc339ad6eb3ececc5a39f5b9717c60af6 (on lane12/bulkverify): item 3c for D2Client. 1 of 62 changed files kept, 61 sent back (2 quick rounds, 1 full). linkdebt vs pin-all: 6,565 -> 6,562 (type_disagreement -3; modules: D2Client -3); no module rises. auditguard: no count rose. Reverts in Notes.
 - Mon Nov 30 04:51 PST 2026: **lane12/bulk-headers-d2gfx** e3a1cf360 VERIFIED tree a35ac91b04d5de50186fa59844c7c2e3a8771097 (on lane12/bulkverify): item 3b for D2Gfx. 26 of 35 changed files kept, 9 sent back (2 quick rounds, 1 full). linkdebt vs pin-all: 6,565 -> 6,565 (no change; modules: none moved); no module rises. auditguard: no count rose. Reverts in Notes.
 - Mon Nov 30 04:33 PST 2026: **lane12/bulk-headers-d2ddraw** 7e4d41cc8 VERIFIED tree 4a170bf0b1e94d4b4027499f75dcd3dd91d9c2f0 (on lane12/bulkverify): item 3b for D2DDraw. 6 of 8 changed files kept, 2 sent back (2 quick rounds, 1 full). linkdebt vs pin-all: 6,565 -> 6,565 (no change; modules: none moved); no module rises. auditguard: no count rose. Reverts in Notes.
@@ -289,6 +290,8 @@ it is on main; from #473, based on main.
   (unsigned short)nLayerArg;`) if that keeps its bytes. I won't do either without a ruling.
 
 ## Notes for other lanes
+- **bulk-types-d2game reverts (05:40 PT), for lanes 1 and 13**:
+  - none
 - **bulk-types-d2client reverts (05:04 PT), for lanes 1 and 13**:
   - D2Client/CORE/ARCHIVE.CPP: COMPILE_ERROR error C2664: 'CelFileNormalize' : cannot convert parameter 6 from 'char [260]' to 'int'
   - D2Client/CORE/WINMAIN.CPP: COMPILE_ERROR error C2660: 'D2Win_GetArchive' : function does not take 1 arguments
