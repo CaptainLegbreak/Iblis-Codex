@@ -1093,7 +1093,7 @@ void __stdcall STATLIST_FreeModStats(D2UnitStrc* pUnit)
     {
         if (pStatListEx->ModStats.pStat)
         {
-            FOG_FreeServerMemory(pStatListEx->pMemPool, pStatListEx->ModStats.pStat, ".\\Stats\\StatsEx.cpp", 2590, 0);
+            FOG_FreePool(pStatListEx->pMemPool, pStatListEx->ModStats.pStat, ".\\Stats\\StatsEx.cpp", 2590, 0);
             pStatListEx->ModStats.pStat = 0;
         }
 
