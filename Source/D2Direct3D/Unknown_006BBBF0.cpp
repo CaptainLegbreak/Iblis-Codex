@@ -8,6 +8,7 @@
 #include "StormApi2.h"
 #include "D2GlideApi.h"
 #include "D2GdiApi.h"
+#include "D2Direct3DDecls.h"
 
 struct D2CriticalSectionStrc;
 
@@ -21,7 +22,6 @@ extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(D2CriticalS
 extern "C" __declspec(dllimport) void __stdcall BinkNextFrame(D2BinkStrc* pBink); // 0x006CC5BC
 extern "C" __declspec(dllimport) int __stdcall BinkCopyToBuffer(D2BinkStrc* pBink, void* pDest, int nDestPitch, unsigned int nDestHeight, unsigned int nDestX, unsigned int nDestY, unsigned int nFlags); // 0x006CC5C0
 extern "C" __declspec(dllimport) int __stdcall BinkDoFrame(D2BinkStrc* pBink); // 0x006CC5C4
-extern D2DDSurfaceStrc* gpPrimarySurface; // 0x00970E68
 extern unsigned int gnBinkX; // 0x00989C0C
 extern D2BinkStrc* gpBink; // 0x00989C10
 extern int gbBinkDone; // 0x00989C1C
