@@ -66045,7 +66045,7 @@
     {
      "va": "0x0063DB90",
      "length": 40,
-     "name": "?INVENTORY_SelectValue@@YGHHH@Z"
+     "name": "?INVENTORY_SelectValue@@YGHPAUD2UnitStrc@@0@Z"
     },
     {
      "va": "0x0063DBC0",

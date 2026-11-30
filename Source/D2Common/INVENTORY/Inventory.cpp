@@ -3526,16 +3526,11 @@ void __stdcall sub_0063DB80_Nop(int nUnused1, int nUnused2)
 }
 
 // 0x0063DB90
-static int __stdcall INVENTORY_SelectValue(int a, int b)
+static inline int __stdcall INVENTORY_SelectValue(D2UnitStrc* pEquipped, D2UnitStrc* pItem)
 {
-    if (b)
-        return a ? 5 : 1;
-    return a ? 3 : 0;
-}
-
-int __stdcall sub_K15_Emit5(int* p, int n)
-{
-    return INVENTORY_SelectValue(p[0], n) + INVENTORY_SelectValue(p[n], p[3]);
+    if (pItem)
+        return pEquipped ? 5 : 1;
+    return pEquipped ? 3 : 0;
 }
 
 // 0x0063DBC0
@@ -3885,12 +3880,7 @@ int __stdcall INVENTORY_CanEquipItemAtBodyLoc(D2UnitStrc* pUnit, int nBodyLoc, D
 
     default:
     {
-        D2UnitStrc* pEquipped = INVENTORY_GetItemFromBodyLoc(pInventory, nBodyLoc);
-        if (pItem)
-        {
-            return pEquipped ? 5 : 1;
-        }
-        return pEquipped ? 3 : 0;
+        return INVENTORY_SelectValue(INVENTORY_GetItemFromBodyLoc(pInventory, nBodyLoc), pItem);
     }
     }
 }

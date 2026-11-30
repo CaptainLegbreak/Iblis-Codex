@@ -13222,7 +13222,7 @@
   ["0x0063D930", 305, "verified"],
   ["0x0063DA70", 259, "verified"],
   ["0x0063DB80", 3, "verified", "sub_0063DB80_Nop"],
-  ["0x0063DB90", 40, "verified", "?INVENTORY_SelectValue@@YGHHH@Z"],
+  ["0x0063DB90", 40, "verified", "?INVENTORY_SelectValue@@YGHPAUD2UnitStrc@@0@Z"],
   ["0x0063DBC0", 454, "verified", "?INVENTORY_CanItemsBeWieldedTogether@@YAHPAUD2UnitStrc@@00@Z"],
   ["0x0063DD90", 196, "verified"],
   ["0x0063DE60", 309, "verified"],
