@@ -1228,7 +1228,7 @@ void __stdcall ITEMS_SetOrRemoveFlag(int* pFlags, int nFlag, int bSet)
 }
 
 // 0x0062A360
-int __stdcall D2COMMON_11079_Return0(int nUnused1, int nUnused2)
+int __stdcall D2COMMON_11079_Return0(D2UnitStrc* pUnit, D2UnitStrc* pItem)
 {
     return 0;
 }
