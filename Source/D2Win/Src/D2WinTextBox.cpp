@@ -1180,7 +1180,7 @@ static inline int sub_B03_AddLineRecord(D2WinTextBoxStrc* pTextBox, const Unicod
         if (TEXTBOX_CountLinesFromCurrent(pTextBox) > nVisible)
         {
             D2WinScrollBarStrc* pScrollBar = pTextBox->pScrollBar;
-            if (!pScrollBar || SCROLLBAR_GetMaxSteps(pScrollBar) == SCROLLBAR_GetCurrentStep(pScrollBar))
+            if (!pScrollBar || SCROLLBAR_GetScrollBarField48(pScrollBar) == SCROLLBAR_GetCurrentStep(pScrollBar))
             {
                 bScrolled = 1;
                 pTextBox->pCurrentLine = pTextBox->pCurrentLine->pNext;
