@@ -109,6 +109,8 @@ Lane 11's part of COORDINATOR "LANES 1 AND 11: NEW CHATS": (a) different_identif
 
 ### Claimed
 
+- Sun Nov 29 18:51 PST 2026: **lane11/pd-d2client** (pile 1, placeholder data, D2Client): the 36 const (.rdata) gData_<VA> plan entries take their declared names with C++ linkage, and their declarations (ui.cpp, SkillsBar.cpp, Gfx.cpp, Unknown_00472210.cpp, D2Client.h, inv.cpp, Unknown_00482C70.cpp, Monster.cpp, Object.cpp, Missile.cpp, Unknown_004F1430.cpp) get the const the definition has; plus chat.cpp's gszTokenSeparator. Next step: full build, revert the entries whose units flip, then the same per module (D2Multi, D2Common, Fog, D2Gfx, D2Sound...).
+
 - Sun Nov 29 16:04 PST 2026: **lane11/names-launch-multi-data-1** (ChatDlg.cpp MainMenus.cpp CharSel.cpp). Next step: what is left of the placeholder category is data that needs its type first (lane 13) or a static that must stay; back to different_identifier with a fresh baseline.
 
 - Sun Nov 29 15:06 PST 2026: **lane11/names-d2client-data-1** (D2Client.h D2ClientFuncs.h D2ClientApi.h Storm.h automap.cpp and 16 more using the two names). Next step: D2Client gData_<VA> definitions whose declarations already carry real names (gaButtons, gaQuestPos, gaAuxLevelEntries and the message-handler tables), lane11/names-d2client-data-2.
@@ -198,6 +200,8 @@ Lane 11's part of COORDINATOR "LANES 1 AND 11: NEW CHATS": (a) different_identif
 - Sat Nov 28 10:34 PST 2026: **lane11/diffid-d2client-ui**: 11 unclaimed files of Source/D2Client/UI/: CmdTbl.cpp, Hireables.cpp, Party.cpp, automap.cpp, dialog.cpp, inv_0048BC10.cpp, inv_0048DD90.cpp, inv_00491D20.cpp, text_0049C9C0.cpp, text_004A10E0.cpp, ui.cpp. Their own declarations and uses only; no header.
 
 ### Status
+
+- 18:51 PT: new brief read (piles: placeholder data, lane 2's four lost data-name branches, placeholder function names in bulk, Unknown_ files by __FILE__). Main #557. Pile 1 started with D2Client. Ready: names-launch-multi-data-1.
 
 - 16:04 PT: names-launch-multi-data-1 Ready. Ready: names-d2client-data-1, names-launch-multi-data-1.
 
