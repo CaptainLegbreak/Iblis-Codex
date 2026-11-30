@@ -43,7 +43,7 @@ unsigned char gabNewVerifier[0x40];                                             
 D2BigLoginRecordStrc gtLoginRecord;                                                                // 0x00882680
 
 int __fastcall BNDOWNLOAD_RunCheckRevision(unsigned int* pExeVersion, unsigned int* pExeHash, char* szText); // 0x0051E6D0
-unsigned int __fastcall BNDOWNLOAD_GetAlignedData(unsigned int nSize); // 0x00523020
+char* __fastcall BNDOWNLOAD_GetAlignedData(char* pBuffer); // 0x00523020
 extern unsigned int gdwBnClientToken; // 0x00882530
 
 // build: symbol ??__EgtBigPair@@YAXXZ 0x006CAEF0
@@ -763,11 +763,14 @@ int __fastcall BNDOWNLOAD_HandleLogonChallenge(const int*, unsigned int); // 0x0
 int __fastcall BNDOWNLOAD_HandleStartAdvex(const int*, unsigned int); // 0x00520D60
 int __fastcall BNDOWNLOAD_HandleLogonChallengeEx(const int*, unsigned int); // 0x00520D70
 int __fastcall BNDOWNLOAD_HandleLogonResponse(const int*, unsigned int); // 0x00520DA0
-extern "C" void __cdecl BNDOWNLOAD_HandleStatus(); // 0x00520DC0
-extern "C" void __cdecl BNDOWNLOAD_HandleReportVersion(); // 0x00520E50
+struct D2BnReply00520DC0Strc;
+int __fastcall BNDOWNLOAD_HandleStatus(D2BnReply00520DC0Strc* pReply); // 0x00520DC0
+struct D2VersionReplyStrc;
+int __fastcall BNDOWNLOAD_HandleReportVersion(D2VersionReplyStrc* pReply, int nSize); // 0x00520E50
 int __fastcall BNDOWNLOAD_HandleStartVersioning(const D2BnStartVersioningStrc*, unsigned int); // 0x00520F60
 int __fastcall BNDOWNLOAD_HandlePing(const void*, unsigned int); // 0x00520FC0
-extern "C" void __cdecl BNDOWNLOAD_HandleCdKeyReply(); // 0x00520FE0
+struct D2BnReplyStrc;
+int __fastcall BNDOWNLOAD_HandleCdKeyReply(D2BnReplyStrc* pReply); // 0x00520FE0
 int __fastcall BNDOWNLOAD_HandleServerList(const void*, unsigned int); // 0x005210A0
 int __fastcall BNDOWNLOAD_HandleGetChannelList(const void*, unsigned int); // 0x005210C0
 int __fastcall BNDOWNLOAD_HandleGetAdvListEx(const void*, unsigned int); // 0x005210D0
