@@ -1125,7 +1125,7 @@ struct D2QuestIntroTableStrc
     unsigned char pad0x05[3]; // 0x05
 };
 
-typedef void (__fastcall* LevelCallback)(unsigned int, int);
+typedef void (__fastcall* LevelCallback)(unsigned int, char*, int, int);
 
 struct D2ServerCallbacks
 {

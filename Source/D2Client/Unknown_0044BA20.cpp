@@ -122,7 +122,7 @@ int __stdcall WINMAIN_LauncherRun(void* hInstance, D2ClientCharRecordStrc* pReco
 
 
 
-extern void (__fastcall* gpfnMcpMotdCallback)(void* pArg);                                                       // 0x00799308
+extern void (__fastcall* gpfnMcpMotdCallback)(int nPlayerId, int nDataLength, const char* szName);                                                       // 0x00799308
 
 extern D2McpPacketHandler gpfnConnectPacketHandlers[];                                                       // 0x0070ED68
 

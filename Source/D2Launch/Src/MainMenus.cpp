@@ -1191,7 +1191,8 @@ void __stdcall D2Win_SetQuitCallback(void (__cdecl* pfnQuitCallback)());        
 
 int __stdcall D2Win_RunMessageLoop(int (__stdcall* pCallback)(int));                                      // 0x004FA590
 
-void* __stdcall sub_004FAC80(int nArg);                                                                     // 0x004FAC80
+void* __stdcall sub_004FAC80();                                                                     // 0x004FAC80
+int __fastcall STRTABLE_LoadStringTables(void* pArg, const char* szName, int nArg); // 0x005259C0 (D2Launch.h declares it with two arguments, which CharSel.cpp's pinned count depends on)
 
 
 void __cdecl MAINMENUS_DestroyStatusScreen(); // 0x0042F880
@@ -5176,7 +5177,7 @@ int __fastcall MAINMENUS_RunFrontEnd(D2ConfigStrc* pRecord)
     gpLaunchRecord = pRecord;
     D2WIN_Init();
 // build: symbol ?FOG_IsExpansion@* 0x00408F20
-    D2_ASSERT(STRTABLE_LoadStringTables(sub_004FAC80(FOG_IsExpansion()), 0), 0x125A);
+    D2_ASSERT(STRTABLE_LoadStringTables(sub_004FAC80(), 0, FOG_IsExpansion()), 0x125A);
     MAINMENUS_LoadFrontEndCells();
     CURSOR_SetCellFile(gpCursorOHandCelFile);
     gpLaunchRecord->szRealm0x361[0] = 0;

@@ -128,7 +128,7 @@ void __cdecl CHARSEL_RequestGameList(); // 0x00445020
 void __cdecl COMCALLBACK_RefreshChannelList(); // 0x00447BB0
 void __fastcall TEXTBOX_AddUtf8TextColored(D2WinControlStrc* pTextBox, const char* szText, int nArg); // 0x004FCFF0
 int __fastcall MAINMENUS_JoinGame(const char* szGameName, unsigned short wFlags, char nMode, const char* szPassword); // 0x00434A00
-void __fastcall sub_0044B210_SetHandlers(void (__fastcall* pfnA)(int, int), void (__cdecl* pfnB)()); // 0x0044B210
+void __fastcall sub_0044B210_SetHandlers(void (__fastcall* pfnA)(int, int, int, unsigned char, struct D2LadderEntryStrc*), void (__cdecl* pfnB)()); // 0x0044B210
 void __fastcall CONTROL_SetEnabled(D2WinControlStrc* pControl, int nFlags); // 0x004F96F0
 void __fastcall CONTROL_SetVisible(D2WinControlStrc* pControl, int nFlags); // 0x004F9740
 void __fastcall CONTROL_SetVisible(D2WinControlStrc* pControl, int bSet); // 0x004F9740

@@ -57,7 +57,7 @@ extern D2McpPacketHandler gpfnMcpPacketHandlers[]; // 0x0070ED00
 
 extern int gnSavedScreenWidth; // 0x00711474
 
-extern void (__fastcall* gpfnMcpMotdCallback)(void* pArg); // 0x00799308
+extern void (__fastcall* gpfnMcpMotdCallback)(int nPlayerId, int nDataLength, const char* szName); // 0x00799308
 
 int gaStateStack[4]; // 0x007A0424
 
