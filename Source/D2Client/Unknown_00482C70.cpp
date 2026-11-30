@@ -38,6 +38,7 @@
 #include "FogApi2.h"
 #include "D2WinApi2.h"
 #include "D2CommonApi2.h"
+#include "D2LangDecls.h"
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
@@ -105,8 +106,6 @@ void __stdcall sub_004A1770(SMSGHANDLER_PARAMS* pMsg); // 0x004A1770
 
 
 void __fastcall sub_004DC2B0(void* pResource); // 0x004DC2B0
-
-int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
 
 Unicode* __fastcall sub_005267E0(Unicode* pDest, const Unicode* pSource); // 0x005267E0
 
@@ -348,10 +347,6 @@ static int __stdcall INV_IsMouseInBox(int nLeft, int nBottom, int nWidth, int nH
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
 
 extern "C" size_t __cdecl strlen(const char* szString);
-
-
-Unicode* __fastcall UNICODE_FindSubstring(const Unicode* pString, const Unicode* pPattern); // 0x00526940
-
 
 
 void __fastcall TEXT_DrawCenteredText(int nLeft, int nY, int nRight, const Unicode* wszText, int nColor); // 0x004A7080

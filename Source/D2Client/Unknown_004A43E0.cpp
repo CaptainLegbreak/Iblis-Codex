@@ -37,6 +37,7 @@
 #include "StormApi2.h"
 #include "D2GameApi.h"
 #include "D2WinApi2.h"
+#include "D2LangDecls.h"
 
 #define OFFSET(T,F) ((unsigned int)&(((T*)0)->F))
 
@@ -139,20 +140,6 @@ D2SplittedTextStrc* __stdcall TEXT_BuildTextLines(const Unicode* wszText, int* p
 
 
 void __fastcall SOUNDINST_ArmHint(int nKey, int nGroup, int nOffset, unsigned int nCount); // 0x004B9EF0
-
-int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
-
-
-
-
-
-
-
-
-
-
-
-
 
 void __cdecl GAME_ResetMouseState(); // 0x0044DA40
 

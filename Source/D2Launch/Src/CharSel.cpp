@@ -210,6 +210,7 @@ struct D2CompositeUnitStrc;
 #include "D2LaunchCharEntry.h"
 
 #include "D2MultiCharSave.h"
+#include "D2LangDecls.h"
 
 struct D2ChatMessageStrc
 {
@@ -251,9 +252,6 @@ int __fastcall D2Win_10127_SetFont(int nArg);                                   
 int __stdcall SetCurGateway(D2FuncRecordStrc* pRecord, int nIndex);                                          // 0x00518150
 
 D2ComInterfaceStrc* __cdecl sub_00518C00();                                                           // 0x00518C00
-
-int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
-
 
 #include "gen/data/Source/D2Launch/Src/CharSel/gnSelectionA.inc"
 #include "D2WinApi2.h"

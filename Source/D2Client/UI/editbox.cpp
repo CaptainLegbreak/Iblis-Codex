@@ -45,6 +45,7 @@ typedef void (*EDITBOX_CALLBACK)();
 #pragma pack(push, 2)
 
 #include "D2ClientUiWidget.h"
+#include "D2LangDecls.h"
 
 
 
@@ -152,8 +153,6 @@ extern D2ButtonStringStrc gaButtonStrings[]; // 0x007275A8
 
 
 
-
-int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
 
 void __fastcall sub_00526F20_ToUnicode(Unicode* pDst, const char* szSrc, int nMaxLength); // 0x00526F20
 

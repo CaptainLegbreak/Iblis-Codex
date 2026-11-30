@@ -55,6 +55,7 @@ struct D2McpPacket10Strc;
 struct Unicode;
 
 #include "D2SCmdArgs.h"
+#include "D2LangDecls.h"
 
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(); // 0x006CC260
@@ -393,10 +394,6 @@ int __fastcall WINMAIN_HandleMcpJoinGame(D2McpIncoming04Strc* pPacket, int nSize
 }
 
 extern "C" void* __cdecl memmove(void* pDst, const void* pSrc, unsigned int nSize); // 0x00683840
-
-int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
-
-
 
 extern D2McpPacketHandler gpfnMcpPacketHandlers[]; // 0x0070ED00
 

@@ -10,6 +10,7 @@
 #include "D2LangApi.h"
 #include "D2WinApi.h"
 #include "D2WinControls.h"
+#include "D2LangDecls.h"
 
 struct D2ComInterfaceStrc;
 
@@ -37,8 +38,6 @@ void __cdecl MAINMENUS_DestroyControls(); // 0x0042F3F0
 
 
 int __stdcall CONTROL_SetFocusedEditBox(D2WinEditBoxStrc* pEditBox); // 0x004F91C0
-
-int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
 
 extern D2ConfigStrc* gpLaunchRecord; // 0x007795D4
 

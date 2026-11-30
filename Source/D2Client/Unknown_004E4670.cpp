@@ -45,6 +45,7 @@
 #include "D2CommonApi.h"
 #include "D2LangApi.h"
 #include "D2CommonApi2.h"
+#include "D2LangDecls.h"
 
 
 
@@ -88,11 +89,6 @@ extern "C" const char gszEmptyAssertText; // 0x006CC837
 
 
 
-
-
-
-
-int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
 
 
 

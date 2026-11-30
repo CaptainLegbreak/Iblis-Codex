@@ -15,6 +15,7 @@
 #include "StormApi.h"
 #include "D2GfxApi.h"
 #include "D2WinApi2.h"
+#include "D2LangDecls.h"
 
 struct D2StoredUnitRecordStrc;
 
@@ -76,8 +77,6 @@ const Unicode* __fastcall UI_GetLevelName(int nLevelId); // 0x00453E70
 Unicode* __fastcall sub_005267E0(Unicode* pDst, const Unicode* pSrc); // 0x005267E0
 
 Unicode* __fastcall sub_00526700(Unicode* pDest, const Unicode* pSource); // 0x00526700
-
-int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
 
 void __fastcall sub_00526F20_ToUnicode(Unicode* pDst, const char* szSrc, int nMaxLength); // 0x00526F20
 

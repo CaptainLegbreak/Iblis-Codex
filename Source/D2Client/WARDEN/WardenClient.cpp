@@ -256,6 +256,7 @@ struct D2WardenFindArgStrc;
 extern "C" int __cdecl sprintf(char* szDest, const char* szFormat, ...); // 0x006823FD
 
 #include "D2StormSha1.h"
+#include "D2LangDecls.h"
 
 struct D2WardenFindArgStrc
 {
@@ -329,8 +330,6 @@ int __stdcall CHAT_ParseChatCommand(char** ppText, char* pCode, char* szArgument
 
 
 
-
-int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
 
 void __fastcall TEXT_PrintChatLine(const Unicode* pText, char nColor);                              // 0x0049E3A0
 

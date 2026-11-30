@@ -179,6 +179,7 @@ int __stdcall ITEMS_CheckItemFlag(D2UnitStrc* pItem, unsigned int dwFlag, int nL
 
 #include "D2ClientNpcMenu.h"
 #include "D2Packets.h"
+#include "D2LangDecls.h"
 
 
 
@@ -259,9 +260,6 @@ extern Unicode gwszNameSeparator[2];                                            
 
 
 extern "C" unsigned short* __fastcall sub_005267E0(unsigned short* pDst, const unsigned short* pSrc);     // 0x005267E0
-
-int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
-
 
 void __fastcall MONSTER_HandleMonsterCommand(int nCommand, D2UnitStrc* pUnit, D2MonCommandStrc* pCommand); // 0x004AFF60
 

@@ -21,6 +21,7 @@
 #include "D2CommonApi3.h"
 #include "D2WinApi2.h"
 #include "D2MonTypeTxt.h"
+#include "D2LangDecls.h"
 
 #define UNIT_ITEM 4
 
@@ -138,9 +139,6 @@ extern const int gaSetMaskToBonusMappingTable[0x40]; // 0x006DBD90
 
 
 void __fastcall SKILLDESC_BuildPropText(D2UnitStrc* pItem, Unicode* wszText, int nArg, int bFlag, int nArg2); // 0x004E6410
-
-int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
-
 
 extern unsigned int gdwBitMasks_006CE268[]; // 0x006CE268
 
