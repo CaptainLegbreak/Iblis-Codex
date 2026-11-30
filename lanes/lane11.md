@@ -8,6 +8,8 @@ Lane 11's part of COORDINATOR "LANES 1 AND 11: NEW CHATS": (a) different_identif
 
 ### Ready
 
+- **lane11/names-launch-multi-data-1 77e0c59f6, on main #555** (D2Multi and D2Launch placeholder data). Definitions that carried an address suffix while every declaration uses the plain name take the plain name: ChatDlg.cpp's gnSelectIdA_0070CD7C (D2Multi.h: gnSelectIdA, 22 refs), MainMenus.cpp's gnGlobal_00779DA4 (D2Launch.h, D2Client.h: gfHasCharEntries), CharSel.cpp's gpButton_007799E4 (gpButton); data plan entry included. MainMenus.cpp's static s_bGatewayFlag_00779954 stays: as the global gbGatewayFlag it changes 0x00435330. Link debt (fresh compile, #555 -> branch): 7,046 -> 7,017; D2Multi placeholder 139 -> 117, D2Launch placeholder 25 -> 16 (different_identifier +2); rose: none. Audit guard: no count rose. Full build: VERIFIED tree 9a67c3de95c7eacc096cfabb8b9841dcca29ac8f, Game.exe identical, 14,927 / 14,927 placed, borrowed code 0, borrowed data 199 B (main's). Clean against #556 and against names-d2client-data-1.
+
 - **lane11/names-d2client-data-1 47a7228cf, on main #554** (queue item (b), the two biggest D2Client placeholder items). 0x0071146C was defined (data plan) and declared in D2Client.h, D2ClientApi.h and Storm.h as gnScreenWidth_0071146C while D2ClientFuncs.h and most units call it gnScreenWidth (323 refs bound by address); 0x007A521C was defined in automap.cpp as gnAutomapHeight_007A521C (dynamic initializer included) and declared as gnAutomapHeight in inv.cpp. Both take the plain name everywhere, data plan entry and the initializer's `??__E` marker included. 21 files. namecount: no unit moves. Link debt (fresh compile, #554 -> branch): **7,078 -> 6,694**; D2Client placeholder 617 -> 232, different_identifier +1; rose: none. Audit guard: no count rose. Full build: VERIFIED tree ddf90568ddd518bb25425907efbd5f7c2eea47b8, Game.exe identical, 14,927 / 14,927 placed, borrowed code 0, borrowed data 199 B (main's). Clean against #554.
 
 - **lane11/names-d2client-placeholder-3 f12cc237f, on main #553 (rerun: b52066fea conflicted with #553)** (queue item (b)). Unknown_004B9200.cpp's quest-intro routines take names from what they do: QUEST_ClearIntroFlags, QUEST_StoreIntroFlags (copies packet 0x5E's flags), QUEST_AreIntroFlagsReady, QUEST_HandleSpecialPacket (the switch over packet 0x50's quest id), QUEST_PlayCinematicFromPacket; Unknown_0045B5F0.cpp's debug routines become DEBUG_DrawRoomTiles, DEBUG_DrawLogicalRooms and DEBUG_DumpMemory (writes D2Mem.txt), the prefix DEBUG_GetUnitFromTypeAndGUID already has. Files: Unknown_004B9200.cpp, Unknown_0045B5F0.cpp, D2ClientFuncs.h, GAME/SCmd.cpp, build/*.json, names.csv (source inferred). Rows: lanes/names/names-d2client-placeholder-3.tsv. namecount: no unit moves. Link debt (fresh compile, #553 -> branch): 7,326 -> 7,326; D2Client placeholder 620 -> 619, different_identifier +1; rose: none. Audit guard: no count rose. Full build: VERIFIED tree e1910b366021d296224cbc5faf302a3a62a5f947, Game.exe identical, 14,927 / 14,927 placed, borrowed code 0, borrowed data 199 B (main's). Clean against #553.
@@ -107,6 +109,8 @@ Lane 11's part of COORDINATOR "LANES 1 AND 11: NEW CHATS": (a) different_identif
 
 ### Claimed
 
+- Sun Nov 29 16:04 PST 2026: **lane11/names-launch-multi-data-1** (ChatDlg.cpp MainMenus.cpp CharSel.cpp). Next step: what is left of the placeholder category is data that needs its type first (lane 13) or a static that must stay; back to different_identifier with a fresh baseline.
+
 - Sun Nov 29 15:06 PST 2026: **lane11/names-d2client-data-1** (D2Client.h D2ClientFuncs.h D2ClientApi.h Storm.h automap.cpp and 16 more using the two names). Next step: D2Client gData_<VA> definitions whose declarations already carry real names (gaButtons, gaQuestPos, gaAuxLevelEntries and the message-handler tables), lane11/names-d2client-data-2.
 
 - Sun Nov 29 13:36 PST 2026: **lane11/names-d2client-placeholder-3** (Unknown_004B9200.cpp Unknown_0045B5F0.cpp D2ClientFuncs.h SCmd.cpp). Next step: more D2Client placeholders from the code.
@@ -194,6 +198,8 @@ Lane 11's part of COORDINATOR "LANES 1 AND 11: NEW CHATS": (a) different_identif
 - Sat Nov 28 10:34 PST 2026: **lane11/diffid-d2client-ui**: 11 unclaimed files of Source/D2Client/UI/: CmdTbl.cpp, Hireables.cpp, Party.cpp, automap.cpp, dialog.cpp, inv_0048BC10.cpp, inv_0048DD90.cpp, inv_00491D20.cpp, text_0049C9C0.cpp, text_004A10E0.cpp, ui.cpp. Their own declarations and uses only; no header.
 
 ### Status
+
+- 16:04 PT: names-launch-multi-data-1 Ready. Ready: names-d2client-data-1, names-launch-multi-data-1.
 
 - 15:45 PT: tried the 38 D2Client data plan entries generated as gData_<VA> with an alternatename to a declared name: every one breaks its referencing units when the definition takes the declared name (15 units not equal, 3 compile errors: the declarations give a typed array, the plan a byte blob), so none is kept; those are data typing work (lane 13's), not names. The gData_ "bytes" tables (gaQuestPos, gaButtons_007246D8, the handler tables) are the same. Ready: names-d2client-data-1. Next: D2Launch/D2Multi placeholders (D2Multi 139, D2Launch 25 refs).
 
