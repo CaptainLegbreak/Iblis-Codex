@@ -62340,16 +62340,6 @@
      "va": "0x0061BB10",
      "length": 59,
      "name": "?DRLGACTIVATE_RoomExSetStatus_ClientOutOfSight@@YIXPAUD2DrlgRoomStrc@@@Z"
-    },
-    {
-     "va": "0x0061BB50",
-     "length": 14,
-     "name": "?DRLGACTIVATE_ApplyTimeRate@@YAXPAUD2DrlgTableRefStrc@@@Z"
-    },
-    {
-     "va": "0x0061BB60",
-     "length": 25,
-     "name": "?DRLGACTIVATE_ApplyArreatSummitLightColor@@YGXPAUD2ColorRecordStrc@@H@Z"
     }
    ]
   },
@@ -62357,6 +62347,16 @@
    "file": "Source/D2Common/ENVIRONMENT/Env.cpp",
    "rank": 0,
    "functions": [
+    {
+     "va": "0x0061BB50",
+     "length": 14,
+     "name": "?ENVIRONMENT_ApplyTimeRate@@YAXPAUD2DrlgEnvironmentStrc@@@Z"
+    },
+    {
+     "va": "0x0061BB60",
+     "length": 25,
+     "name": "?ENVIRONMENT_ApplyArreatSummitLightColor@@YGXPAUD2DrlgEnvironmentStrc@@H@Z"
+    },
     {
      "va": "0x0061BB80",
      "length": 344
