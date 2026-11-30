@@ -10,6 +10,7 @@ it is on main; from #473, based on main.
 - **From the coordinator (05:10 PT Sun): handover.** Lanes 2, 3 and 9 have gone silent. You take lane 3's accepted /Ob1 flag stack (it goes FIRST once posted), then lane 3's volatile survey. Details are in COORDINATOR.md, under "HANDOVER (05:10 PT Sun)". Fit it into your queue right after what you're building now.
 - **From the coordinator (14:40 PT Sun): lanes 2-9 and 15 have stopped.** You take lane 15's private prototypes into module headers (the biggest pile), plus your header-rename round; the list is in COORDINATOR.md under "HANDOVER (14:40 PT Sun)". Fit it in after what you're building now.
 ## Ready
+- Mon Nov 30 10:54 PST 2026: **lane12/bulk-rename-d2game-2** 9f907cd66 VERIFIED tree 7529c3c00653f71f7a562039d293503dbf0d9144 (on lane12/bulkverify-2): item 3a for D2Game. 3 of 17 changed files kept, 14 sent back (2 quick rounds, 1 full). linkdebt vs main #561: 5,546 -> 5,542 (different_identifier -4; modules: D2Client -3, D2Game -1); no module rises. auditguard: no count rose. Reverts in Notes.
 - Mon Nov 30 10:43 PST 2026: **lane12/bulk-rename-d2client-2** a271ddee5 VERIFIED tree 7e867c9d3f81542f824259673727025785cec2de (on lane12/bulkverify-2): item 3a for D2Client. 5 of 53 changed files kept, 48 sent back (3 quick rounds, 1 full). linkdebt vs main #561: 5,546 -> 5,536 (different_identifier -10; modules: D2Client -10); no module rises. auditguard: no count rose. Reverts in Notes.
 - Mon Nov 30 10:25 PST 2026: **lane12/bulk-rename-d2sound-2** 9012e7b43 VERIFIED tree 2220792cd4e7dc7c049bb6966d0777f630d065dc (on lane12/bulkverify-2): item 3a for D2Sound. 1 of 3 changed files kept, 2 sent back (2 quick rounds, 1 full). linkdebt vs main #561: 5,546 -> 5,544 (different_identifier -2; modules: D2Sound -2); no module rises. auditguard: no count rose. Reverts in Notes.
 - Mon Nov 30 10:16 PST 2026: **lane12/bulk-rename-fog-2** b561243f2 VERIFIED tree c49ad09f0e46534720a5ff965044b6f1bfdb14b7 (on lane12/bulkverify-2): item 3a for Fog. 1 of 3 changed files kept, 2 sent back (2 quick rounds, 1 full). linkdebt vs main #561: 5,546 -> 5,546 (type_disagreement +1, different_identifier -1; modules: none moved); no module rises. auditguard: no count rose. Reverts in Notes.
@@ -253,6 +254,21 @@ it is on main; from #473, based on main.
   (unsigned short)nLayerArg;`) if that keeps its bytes. I won't do either without a ruling.
 
 ## Notes for other lanes
+- **bulk-rename-d2game reverts (10:54 PT), for lanes 1 and 13**:
+  - D2Client/UNIT/Item.cpp: NOT_ALL_EQUAL 0x004C3C00
+  - D2Client/UNIT/Missile.cpp: NOT_ALL_EQUAL 0x004D7880
+  - D2Client/UNIT/Player.cpp: NOT_ALL_EQUAL 0x00461250
+  - D2Common/ITEMS/Items.cpp: COMPILE_ERROR error C2556: 'char ITEMS_GetInventoryPage(D2UnitStrc *)' : overloaded function differs only by return type from 'unsigne
+  - D2Game/Ai/AiBaal.cpp: NOT_ALL_EQUAL 0x005FC630
+  - D2Game/Ai/AiThink.cpp: COMPILE_ERROR error C2440: 'initializing' : cannot convert from 'const D2AiTableStrc *' to 'D2AiStateStrc *'
+  - D2Game/Ai/AiThink4.cpp: COMPILE_ERROR error C2556: 'D2AiControlStrc *MONSTERMODE_GetAiParamFromUnit(D2UnitStrc *)' : overloaded function differs only by retur
+  - D2Game/DEBUG/Debug.cpp: COMPILE_ERROR error C3861: 'GAME_LockDebugGame': identifier not found
+  - D2Game/GAME/Game.cpp: COMPILE_ERROR error C2440: '=' : cannot convert from 'HGAMEDATA' to 'int'
+  - D2Game/ITEMS/ItemMode.cpp: COMPILE_ERROR error C2664: 'ITEMS_GetInventoryPage' : cannot convert parameter 1 from 'Unit *' to 'D2UnitStrc *'
+  - D2Game/MONSTER/MonsterMode.cpp: NOT_ALL_EQUAL 0x005A6B70 0x005A7C20
+  - D2Game/Quests/QUESTS.CPP: NOT_ALL_EQUAL 0x005440A0
+  - D2Game/UNIT/SUNITNPC.CPP: COMPILE_ERROR error C2660: 'ITEMS_Duplicate' : function does not take 2 arguments
+  - D2Game/Unknown_0054DAC0.cpp: COMPILE_ERROR error C2664: 'SKILLS_GameTileToSubtileCoords' : cannot convert parameter 1 from 'long *' to 'int *'
 - **bulk-rename-d2client reverts (10:43 PT), for lanes 1 and 13**:
   - D2Client/D2Client.h (via D2Client/CORE/ARCHIVE.CPP): COMPILE_ERROR Source\D2Client\D2Client.h(341) : error C2146: syntax error : missing ';' before identifier 'gwszImeResult'
   - D2Client/D2Client.h (via D2Client/CORE/WINMAIN.CPP): COMPILE_ERROR Source\Include\D2LangApi.h(12) : error C4430: missing type specifier - int assumed. Note: C++ does not support default-i
