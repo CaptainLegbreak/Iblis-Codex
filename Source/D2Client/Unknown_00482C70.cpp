@@ -483,7 +483,7 @@ extern const D2CoordStrc gSocketLayouts[][6]; // 0x006D91E8
 
 
 
-void __fastcall sub_004B9070(int nArg); // 0x004B9070
+void __fastcall MONSTER_SendPosition(int nArg); // 0x004B9070
 
 
 

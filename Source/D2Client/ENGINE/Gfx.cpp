@@ -4083,7 +4083,7 @@ int __fastcall GFX_DrawSimpleUnitShadow(D2UnitStrc* pUnit)
     nClass = nClassValue;
     nMode = UNITS_GetAnimOrSeqMode(pUnit);
     D2COMMON_11013_ConvertMode(pUnit, &nType, &nClass, &nMode, ".\\ENGINE\\Gfx.cpp", 0x86F);
-    int bPerspective = sub_004F51D0_IsPerspective();
+    int bPerspective = D2GFX_CheckPerspective();
     int nOffsetX = 0;
     int nOffsetY = 0;
     if (nType == UNIT_OBJECT)
@@ -4317,7 +4317,7 @@ int __fastcall GFX_GetHealthBarOffset(D2UnitStrc* pUnit)
     nClass = nClassValue;
     nMode = UNITS_GetAnimOrSeqMode(pUnit);
     D2COMMON_11013_ConvertMode(pUnit, &nType, &nClass, &nMode, ".\\ENGINE\\Gfx.cpp", 0x9B6);
-    int bPerspective = sub_004F51D0_IsPerspective();
+    int bPerspective = D2GFX_CheckPerspective();
     if (nType == UNIT_OBJECT)
     {
         D2ObjectsTxt* pObjectsTxtRecord = DATATBLS_GetObjectsTxtRecord(nClass);
@@ -4368,7 +4368,7 @@ int __fastcall GFX_DrawUnitHealthBar(D2UnitStrc* pUnit)
 {
     int nX;
     int nY;
-    int bPerspective = sub_004F51D0_IsPerspective();
+    int bPerspective = D2GFX_CheckPerspective();
     if (pUnit && pUnit->dwUnitType >= UNIT_PLAYER && pUnit->dwUnitType <= UNIT_OBJECT)
     {
         if (bPerspective)

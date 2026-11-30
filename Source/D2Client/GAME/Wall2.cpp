@@ -142,7 +142,7 @@ void __fastcall WALL2_PrepareWallCells(D2ViewStrc* pCtx, int nValue)
     D2WallRoomArgStrc tArg;
     tArg.pCtx = pCtx;
     tArg.nValue = nValue;
-    if (sub_004F51D0_IsPerspective())
+    if (D2GFX_CheckPerspective())
         SetRect(&tArg.tRect, pCtx->nPosX - 0x30, pCtx->nPosY - 0x30, pCtx->tViewRect.right - pCtx->tViewRect.left + pCtx->nPosX + 0x30, pCtx->tViewRect.bottom - pCtx->tViewRect.top + pCtx->nPosY);
     else
         SetRect(&tArg.tRect, pCtx->nPosX, pCtx->nPosY, pCtx->tViewRect.right - pCtx->tViewRect.left + pCtx->nPosX, pCtx->tViewRect.bottom - pCtx->tViewRect.top + pCtx->nPosY);

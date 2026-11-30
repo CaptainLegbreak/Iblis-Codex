@@ -276,7 +276,7 @@ static int __stdcall SELECT_CheckWarpTileHover(D2UnitStrc* pPlayer, D2HoverCoord
 // 0x004670A0
 static void __stdcall SELECT_AdjustCursorPerspective(int* pnX, int* pnY)
 {
-    if (sub_004F51D0_IsPerspective())
+    if (D2GFX_CheckPerspective())
     {
         *pnY -= *pnY / 40;
         const int nHalfWidth = gnScreenWidth / 2;
