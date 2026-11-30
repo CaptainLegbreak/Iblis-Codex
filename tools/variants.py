@@ -24,6 +24,12 @@ The function is the one under the unit's `// 0x<VA>` marker. The tool
      sign    one `int` local becomes `unsigned int` or the reverse; one comparison against a literal gets or loses
              the `u` suffix
    first one at a time, then (--depth 2) two together, up to --max tries;
+   and one kind that is not in the default set, because what it adds is itself a construct tools/status.py counts
+   (an unused computation; see DEAD_ORIGINAL there), so an equal result is a finding to report and not a plain form:
+     loop    a counted loop with an empty body (`for (int nK = 0; nK < 4; ++nK) { }`) is put ahead of one statement
+             or at the end of one block: the trace of a computation whose only use the original's release build
+             compiled out. Where it is equal, an unused local set from `a && b` or `c ? x : y` is worth trying by
+             hand in the same place (--try)
 3. compiles each with `env -u TMPDIR WINEDEBUG=-all python tools/build.py --compile-only --files <unit>` and reads
    out/obj/<unit>.json. A variant is equal when every function of the unit is;
 4. keeps the first equal variant in the unit's file and stops; if there is none, the file is left as it was.
@@ -394,7 +400,22 @@ def gen_sign(f):
         yield ("compare `%s %s` as `%s %s`" % (m.group(1), m.group(2) + m.group(3), m.group(1), lit), f[:s] + lit + f[e:])
 
 
-GEN = {"swap": gen_swap, "decl": gen_decl, "temp": gen_temp, "global": gen_global, "scope": gen_scope,
+def gen_loop(f):
+    a, b = body_span(f)
+    loop = "for (int nK = 0; nK < 4; ++nK) { }"
+    for (x, y) in blocks(f, a, b):
+        st = statements(f, x, y)
+        for n, p in enumerate(st):
+            if re.match(r"(?:case\b|default\s*:|else\b)", f[p[1]:]):
+                continue
+            ind = f[f.rfind("\n", 0, p[1]) + 1:p[1]]
+            ind = ind if not ind.strip() else ""
+            yield ("empty loop before `%s`" % short(f[p[1]:p[2]]), f[:p[1]] + loop + "\n" + ind + f[p[1]:])
+        if st:
+            yield ("empty loop after `%s`" % short(f[st[-1][1]:st[-1][2]]), f[:st[-1][2]] + "\n" + loop + f[st[-1][2]:])
+
+
+GEN = {"loop": gen_loop, "swap": gen_swap, "decl": gen_decl, "temp": gen_temp, "global": gen_global, "scope": gen_scope,
        "early": gen_early, "switch": gen_switch, "sign": gen_sign}
 
 

@@ -730,9 +730,9 @@ void __cdecl DATATBLS_ComputeMonStatsDepths()
     {
         unsigned short nNext = ((D2ChainRecordStrc*)sgtDataTables.pMonStatsTxt)[i].wParent;
         int nDepth = 0;
-        // The original had a loop here whose body the release build left empty (probably a debug-only check of
-        // the records before this one); the body and the exact bounds are not known. See LOOP_COMPILED_OUT in
-        // tools/status.py.
+        // The original computed something here that its release build never uses: a loop left with nothing to do,
+        // like this one, or a local set from a condition (`a && b`, `c ? x : y`) that only a debug check read.
+        // Which of the two, and what it said, is not known. See DEAD_ORIGINAL in tools/status.py.
         for (short j = 0; j < i; ++j) { }
         unsigned int nId = nNext;
         do

@@ -135,7 +135,7 @@ def flag_notes(u):
 
 
 FORCING = ('volatile read or qualifier', '#pragma optimize', '__assume', 'identical if/else arms', 'self-assignment',
-           'empty counted loop')
+           'unused computation')
 # A statement that assigns an lvalue to itself (`x = x;`, `a.b = a.b;`): it has no effect, so it is there only to
 # shape the code the compiler emits.
 SELF_ASSIGN = re.compile(r'^\s*([A-Za-z_][\w\.\[\]\s\+\-\>]*?)\s*=\s*\1\s*;', re.M)
@@ -177,35 +177,49 @@ VOLATILE_ORIGINAL = {0x004027C0}
 # built optimized, keeps every value on the stack, and is equal under the pragma with the module's own options
 # (proposed 2026-11-28; until then it was a one-function unit built /Od /Oi).
 PRAGMA_ORIGINAL = {0x00477170, 0x006009C0}
-# A counted loop with nothing in its body: its counter is declared in the loop's own header, its test is a comparison
-# and its header calls nothing. It has no effect and the compiler deletes it whole, so like a self-assignment it counts
-# as a forcing construct, except in the three functions below. (A loop with an empty body that walks memory, like
-# `for (p = s; p->wChar; ++p);`, is not one of these: the compiler keeps it, so it is in the original's bytes.)
+# A computation with a branch in it whose result nothing uses. Two forms:
+#  - a counted loop with nothing in its body: its counter is declared in the loop's own header, its test is a
+#    comparison and its header calls nothing. (A loop with an empty body that walks memory, like
+#    `for (p = s; p->wChar; ++p);`, is not one of these: the compiler keeps it, so it is in the original's bytes.)
+#  - a local that is set from a condition (`a && b`, `a || b`, `c ? x : y`) and never read.
+# Either has no effect, but unlike a statement the front end drops (`(void)x;`, `if (c) { }`, `do { } while (0);`)
+# the optimizer deletes it only late, after it has shaped the code around it. So like a self-assignment it counts as a
+# forcing construct, except in the functions below.
 EMPTY_LOOP = re.compile(r'\bfor\s*\(\s*(?:const\s+)?(?:(?:un)?signed\s+)?[A-Za-z_]\w*[\s\*]+\w+\s*=[^;()]*;([^;()]*);[^;()]*\)'
                         r'\s*(?:\{\s*\}|;)')
+DEAD_LOCAL = re.compile(r'(?m)^[ \t]*(?:const\s+)?(?:(?:un)?signed\s+)?[A-Za-z_]\w*[\s\*]+([A-Za-z_]\w*)\s*=\s*'
+                        r'[^;{}]*(?:&&|\|\||\?)[^;{}]*;')
 
 
-def empty_counted_loop(b):
-    return any(re.search(r'[<>]|!=', m.group(1).replace('->', '')) for m in EMPTY_LOOP.finditer(b))
+def unused_computation(b):
+    b = re.sub(r'//[^\n]*', '', b)
+    if any(re.search(r'[<>]|!=', m.group(1).replace('->', '')) for m in EMPTY_LOOP.finditer(b)):
+        return True
+    return any(len(re.findall(r'\b%s\b' % re.escape(m.group(1)), b)) == 1 for m in DEAD_LOCAL.finditer(b))
 
 
-# An empty counted loop that stands for a loop the original had, whose body its release build compiled out (the user
+# An unused computation that stands for one the original had, whose only use its release build compiled out (the user
 # left the choice to lane 13, 2026-11-30). In 0x4F82D0 CMNSUBTILE_DrawBlendVisTile (D2Gfx Window.cpp), 0x5AF170
 # MISSMODE_SrvDo16_FrozenOrbNova (D2Game MissMode.cpp) and 0x651040 DATATBLS_ComputeMonStatsDepths (D2Common
 # MonsterTbls.cpp) the original's code is what the compiler emits when a statement stands at one spot until late in
 # optimization and is then deleted: 136 of 175, 4 of 88 and 3 of 37 instructions differ without it, and 203, 73 and 39
 # plain forms of the surrounding code did not give them. What the statement says does not matter, only where it
-# stands: an `__assume` with any condition gave the image, and so does every counted loop with an empty body tried in
-# its place (15 of 17: constant or variable bound, over the pixel run, the rows, the frames, the records). Statements
-# the front end removes do not: `do { } while (0)`, `while (0) { }`, `for (; 0;) { }`, `if (0) { }`, an empty `if`
-# or `switch` on a variable, an empty block, `__noop(...)`, `(void)x`, an empty or identity inline function. No macro
-# in the tree (3,006 definitions) expands to nothing or to an empty loop.
-# That the original has loops with compiled-out bodies is in its bytes where the loop walks memory and so could not be
-# deleted: 0x49F88F-0x49F897 in TEXT_HandleChatPacket steps through a wide string to its end and uses nothing of it,
-# and 0x465B0A onward in CUNIT_ResetUnitTables walks every unit of four tables and does nothing with them. A counted
-# loop of the same kind leaves no bytes, only the changed order these three functions show. The loop's body and its
-# exact bounds are not known; the source says so at each of the three.
-LOOP_COMPILED_OUT = {0x004F82D0, 0x005AF170, 0x00651040}
+# stands and that the optimizer, not the front end, deletes it:
+#  - equal: every counted loop with an empty body tried there (15 of 17: constant or variable bound, over the pixel
+#    run, the rows, the frames, the records); in MissMode and MonsterTbls also every unused local set from `a && b`,
+#    `a || b` or `c ? x : y` (8 of 8), in Window none of those (0 of 4), so there it was a loop; and the `__assume`
+#    these three carried before, with any condition.
+#  - not equal: `do { } while (0)`, `while (0) { }`, `for (; 0;) { }`, `if (0) { }`, an empty `if` or `switch` on a
+#    variable, an empty block, `__noop(...)`, `(void)x`, `(void)(a && b)`, an unused local set from one comparison,
+#    an empty or identity inline function.
+# No macro in the tree (3,006 definitions) expands to nothing or to an empty loop, so the use that was compiled out is
+# not in our headers. That the original has such leftovers is in its bytes where the loop walks memory and so could
+# not be deleted: 0x49F88F-0x49F897 in TEXT_HandleChatPacket steps through a wide string to its end and uses nothing
+# of it, and 0x465B0A onward in CUNIT_ResetUnitTables walks every unit of four tables and does nothing with them. A
+# counted loop or an unused local of the same kind leaves no bytes, only the changed order these functions show. The
+# source has an empty counted loop at each of the three and says there what is not known: what the original computed,
+# and (outside Window) whether it was a loop or a local.
+DEAD_ORIGINAL = {0x004F82D0, 0x005AF170, 0x00651040}
 
 
 def constructs(a):
@@ -229,8 +243,8 @@ def constructs(a):
         out.append(FORCING[3] + ' (original)' if a in ARMS_ORIGINAL else FORCING[3])
     if SELF_ASSIGN.search(b):
         out.append(FORCING[4])
-    if empty_counted_loop(b):
-        out.append(FORCING[5] + ' (body compiled out in the original)' if a in LOOP_COMPILED_OUT else FORCING[5])
+    if unused_computation(b):
+        out.append(FORCING[5] + ' (its use compiled out in the original)' if a in DEAD_ORIGINAL else FORCING[5])
     if '__asm' in b:
         out.append('inline assembly')
     return out
@@ -317,7 +331,7 @@ L.append('| … pieces of an original file still split (in %d files) | %d |' % (
 L.append('| … placeholder files (`Unknown_<address>.cpp`), original file not yet known | %d |' % n_unknown)
 L.append('| Record definitions private to a source file (`struct`/`union` in a .cpp) | %d |' % private)
 L.append('| Unnamed fields (`unk0x..`) in the shared headers | %d |' % unk_fields)
-L.append('| Functions with a construct that only forces code generation (volatile tricks, `#pragma optimize`, `__assume`, identical `if`/`else` arms, self-assignments, empty counted loops) | %d |' % len(forced))
+L.append('| Functions with a construct that only forces code generation (volatile tricks, `#pragma optimize`, `__assume`, identical `if`/`else` arms, self-assignments, unused computations) | %d |' % len(forced))
 L.append('| Calling-convention shims | %d |' % count(r'calling-convention shim'))
 L.append('| Context copies kept only so the compiler inlines or emits as the original did (`// build: context`) | %d |' % count(r'// build: context'))
 L.append('| `__declspec(noinline)` / `__forceinline` | %d / %d |' % (count(r'__declspec\(noinline\)'), count(r'__forceinline')))

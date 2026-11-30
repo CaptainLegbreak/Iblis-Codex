@@ -4857,8 +4857,9 @@ int __fastcall MISSMODE_SrvDo16_FrozenOrbNova(D2GameStrc* pGame, D2UnitStrc* pMi
         int nNewY = MISSILE_GetTargetY(pMissile);
         const int nOldX = nNewX;
         const int nNegY = -nNewY;
-        // The original had a loop here whose body the release build left empty (probably a debug-only check);
-        // the body and the exact bounds are not known. See LOOP_COMPILED_OUT in tools/status.py.
+        // The original computed something here that its release build never uses: a loop left with nothing to do,
+        // like this one, or a local set from a condition (`a && b`, `c ? x : y`) that only a debug check read.
+        // Which of the two, and what it said, is not known. See DEAD_ORIGINAL in tools/status.py.
         for (int k = 0; k < nFrames; ++k) { }
         nNewX = (nNegY + nNewX) / 2;
         nNewY = (nOldX + nNewY) / 2;

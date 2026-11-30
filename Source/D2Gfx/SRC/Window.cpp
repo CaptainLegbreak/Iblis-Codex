@@ -2207,8 +2207,9 @@ void __fastcall CMNSUBTILE_DrawBlendVisTile(unsigned char* pSrc, int nX, int nY,
                     unsigned char* pNextSrc = pSrc + nCount;
                     int nPosX = p - pDst + nX;
                     unsigned char* pNextDst = p + nCount;
-                    // The original had a loop here whose body the release build left empty (probably a debug-only
-                    // check of the run); the body and the exact bounds are not known. See LOOP_COMPILED_OUT in tools/status.py.
+                    // The original had a loop here that the release build left with nothing to do (probably a
+                    // debug-only check of the run); what it did and its exact bounds are not known. See DEAD_ORIGINAL in
+                    // tools/status.py.
                     for (int k = 0; k < nCount; ++k) { }
                     nPosX = -nPosX;
                     int nLeft = gnColClipLeft + nPosX;
