@@ -1445,7 +1445,7 @@ void __cdecl ESCMENU_SaveAlwaysRun()
 }
 
 // 0x0047E770
-static void MINIPANEL_DrawModeCel(int nMode)
+static inline void MINIPANEL_DrawModeCel(int nMode)
 {
     if (!nMode)
         return;
@@ -2153,21 +2153,9 @@ void __cdecl MINIPANEL_UpdateSlotBar()
 {
     const int bAnyPanel = MINIPANEL_IsAnyPanelOpen();
     const int bLeftPanel = MINIPANEL_IsAnyLeftPanelOpen();
-    D2GfxDataStrc tContext;
     if (bAnyPanel && !bLeftPanel)
     {
-        memset(&tContext, 0, sizeof(tContext));
-        tContext.pCelFile = gpMiniPanelCel;
-        int nX = gnScreenWidth / 2;
-        if (gbSmallPanel)
-        {
-            nX += 0x38;
-        }
-        else
-        {
-            nX += 0x23;
-        }
-        TEXTURE_CelDraw(&tContext, nX - 2, gnScreenHeight - 0x2F, -1, 5, 0);
+        MINIPANEL_DrawModeCel(3);
         MINIPANEL_LayoutSlots(3);
         MINIPANEL_DrawSlots(1);
         MINIPANEL_UpdateSlotHover(3);
@@ -2177,18 +2165,7 @@ void __cdecl MINIPANEL_UpdateSlotBar()
 
     if (!bAnyPanel && !bLeftPanel)
     {
-        memset(&tContext, 0, sizeof(tContext));
-        tContext.pCelFile = gpMiniPanelCel;
-        int nX = gnScreenWidth / 2;
-        if (gbSmallPanel)
-        {
-            nX -= 0x4A;
-        }
-        else
-        {
-            nX -= 0x54;
-        }
-        TEXTURE_CelDraw(&tContext, nX - 3, gnScreenHeight - 0x2F, -1, 5, 0);
+        MINIPANEL_DrawModeCel(2);
         MINIPANEL_LayoutSlots(2);
         MINIPANEL_DrawSlots(1);
         MINIPANEL_UpdateSlotHover(2);
@@ -2198,9 +2175,7 @@ void __cdecl MINIPANEL_UpdateSlotBar()
 
     if (!bAnyPanel && bLeftPanel)
     {
-        memset(&tContext, 0, sizeof(tContext));
-        tContext.pCelFile = gpMiniPanelCel;
-        TEXTURE_CelDraw(&tContext, gnScreenWidth / 2 - 0xCD, gnScreenHeight - 0x2F, -1, 5, 0);
+        MINIPANEL_DrawModeCel(1);
         MINIPANEL_LayoutSlots(1);
         MINIPANEL_DrawSlots(1);
         MINIPANEL_UpdateSlotHover(1);
@@ -2216,13 +2191,7 @@ void __cdecl MINIPANEL_UpdateSlotBar()
 
 
 
-void __cdecl sub_K04_EmitUse(int nValue);
 
-void __cdecl sub_K04_EmitDrawModeCel(int nMode)
-{
-    MINIPANEL_DrawModeCel(nMode);
-    sub_K04_EmitUse(nMode);
-}
 
 #include "gen/data/Source/D2Client/Unknown_0047CC90.inc"
 int gbSmallPanel; // 0x007BC978

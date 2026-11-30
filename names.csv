@@ -3626,7 +3626,7 @@ address,name,source,alias
 0x0047F8C0,ApplyKeystream,inferred,
 0x0047F930,D2Warden47F930Strc,placeholder,
 0x0047F940,~D2WardenModuleHolderAStrc,placeholder,
-0x0047F950,WARDENCLIENT_CheckBlockSignature,inferred,
+0x0047F950,WARDENCLIENT_FindSignature,inferred,
 0x0047F990,WARDENCLIENT_HashModule,inferred,
 0x0047FA20,WARDENCLIENT_VerifyModuleSignature,inferred,
 0x0047FBC0,WardenModule,placeholder,

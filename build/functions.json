@@ -3688,7 +3688,7 @@
   ["0x0047F8C0", 111, "verified", "ApplyKeystream"],
   ["0x0047F930", 13, "verified", "??0D2Warden47F930Strc@@QAE@XZ"],
   ["0x0047F940", 5, "verified", "??1D2WardenModuleHolderAStrc@@QAE@XZ"],
-  ["0x0047F950", 58, "verified", "?WARDENCLIENT_CheckBlockSignature@@YGHPBD0PAH0@Z"],
+  ["0x0047F950", 58, "verified", "?WARDENCLIENT_FindSignature@@YGHIIPAIPBE@Z"],
   ["0x0047F990", 132, "verified", "?WARDENCLIENT_HashModule@@YGXPBDPAEPBEII@Z"],
   ["0x0047FA20", 408, "verified", "?WARDENCLIENT_VerifyModuleSignature@@YGHPBDPAEPBE2IIII@Z"],
   ["0x0047FBC0", 19, "verified", "??0WardenModule@@QAE@XZ"],

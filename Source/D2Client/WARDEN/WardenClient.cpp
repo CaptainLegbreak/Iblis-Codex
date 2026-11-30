@@ -416,28 +416,23 @@ D2WardenModuleHolderAStrc::~D2WardenModuleHolderAStrc()
 {
 }
 
-void __cdecl sub_K04_EmitUse(int* pValue);
-
 // 0x0047F950
-static int __stdcall WARDENCLIENT_CheckBlockSignature(const char* pEnd, const char* pBegin, int* pSize, const char* pBase)
+static inline int __stdcall WARDENCLIENT_FindSignature(unsigned int nSize, unsigned int nSignatureSize, unsigned int* pDataSize, const unsigned char* pData)
 {
-    *pSize = pEnd - pBegin - 4;
-    if (pEnd >= pBegin + 4)
+    *pDataSize = nSize - nSignatureSize - 4;
+    if (nSize >= nSignatureSize + 4)
     {
         unsigned int dwTag;
-        SMemCopy(&dwTag, pBase + *pSize, 4);
-        return dwTag == 0x5349474E;
+        SMemCopy(&dwTag, pData + *pDataSize, 4);
+        if (dwTag != 0x5349474E)
+        {
+            return 0;
+        }
+        return 1;
     }
     return 0;
 }
 
-int __cdecl sub_K04_EmitCheckBlockSignature(const char* pBegin, const char* pEnd, const char* pBase)
-{
-    int nSize;
-    const int bOk = WARDENCLIENT_CheckBlockSignature(pEnd, pBegin, &nSize, pBase);
-    sub_K04_EmitUse(&nSize);
-    return bOk;
-}
 
 // 0x0047F990
 static void __stdcall WARDENCLIENT_HashModule(const char* szName, unsigned char* pDigest, const unsigned char* pData, unsigned int nSkip, unsigned int nSize)
@@ -471,18 +466,12 @@ static inline int WardenReadTag(const unsigned char* pSource)
 static int __stdcall WARDENCLIENT_VerifyModuleSignature(const char* szName, unsigned char* pData, const unsigned char* pModulus, const unsigned char* pExponent, unsigned int nExponentSize, unsigned int nSkip, unsigned int nSize, unsigned int nSignatureSize)
 {
     D2_ASSERT(nSkip <= nSize, 0xA3);
-    unsigned int nDataSize = nSize - nSignatureSize - 4;
-    unsigned char* pSignature;
-    if (nSize < nSignatureSize + 4)
+    unsigned int nDataSize;
+    if (!WARDENCLIENT_FindSignature(nSize, nSignatureSize, &nDataSize, pData))
     {
-        goto fail;
-    }
-    pSignature = pData + nDataSize;
-    if (WardenReadTag(pSignature) != 0x5349474E)
-    {
-fail:
         return 0;
     }
+    unsigned char* pSignature = pData + nDataSize;
     unsigned char* pExpected = (unsigned char*)SMemAlloc(nSignatureSize, ".\\WARDEN\\WardenClient.cpp", 0xAB, 0);
     SMemFill(pExpected, nSignatureSize, 0xBB);
     pExpected[nSignatureSize - 1] = 0x0B;
