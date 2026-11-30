@@ -459,7 +459,7 @@ struct D2UnitStrc;
 int __cdecl INV_GetPanelX(); // 0x00486AE0
 
 // build: symbol ?INV_GetPanelY@* 0x00486B00
-int __cdecl INV_GetPanelY(); // 0x00486B00
+int __stdcall INV_GetPanelY(); // 0x00486B00
 
 static int INV_IsOverGoldButton(int nX, int nY); // 0x00486DA0
 
