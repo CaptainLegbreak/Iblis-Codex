@@ -10,6 +10,7 @@ it is on main; from #473, based on main.
 - **From the coordinator (05:10 PT Sun): handover.** Lanes 2, 3 and 9 have gone silent. You take lane 3's accepted /Ob1 flag stack (it goes FIRST once posted), then lane 3's volatile survey. Details are in COORDINATOR.md, under "HANDOVER (05:10 PT Sun)". Fit it into your queue right after what you're building now.
 - **From the coordinator (14:40 PT Sun): lanes 2-9 and 15 have stopped.** You take lane 15's private prototypes into module headers (the biggest pile), plus your header-rename round; the list is in COORDINATOR.md under "HANDOVER (14:40 PT Sun)". Fit it in after what you're building now.
 ## Ready
+- Mon Nov 30 14:21 PST 2026: **lane12/bulk-headers-d2lang-2** 89dadc26b VERIFIED tree eb067987a6e0599294d04a881974a03893a5f0b4 (on lane12/bulkverify-3): item 3b for D2Lang. 42 of 56 changed files kept, 14 sent back (3 quick rounds, 1 full). linkdebt vs main #562: 5,424 -> 5,424 (no change; modules: none moved); no module rises. auditguard: no count rose. Reverts in Notes.
 - Mon Nov 30 14:02 PST 2026: **lane12/bulk-headers-d2hell-2** 6edff83e6 VERIFIED tree 8c19b7aa5b8f5408e336c8cb94415b6d0134b6f2 (on lane12/bulkverify-3): item 3b for D2Hell. 7 of 11 changed files kept, 4 sent back (2 quick rounds, 1 full). linkdebt vs main #562: 5,424 -> 5,423 (type_disagreement -1; modules: D2Win -1); no module rises. auditguard: no count rose. Reverts in Notes.
 - Mon Nov 30 13:48 PST 2026: **lane12/bulk-headers-d2gdi-2** d4d053065 VERIFIED tree 3414c4e4ba96d0c9116d837b3e47d54e4febe509 (on lane12/bulkverify-3): item 3b for D2Gdi. 9 of 13 changed files kept, 4 sent back (3 quick rounds, 1 full). linkdebt vs main #562: 5,424 -> 5,424 (no change; modules: none moved); no module rises. auditguard: no count rose. Reverts in Notes.
 - Mon Nov 30 13:37 PST 2026: **lane12/bulk-headers-storm-2** 7e3813b44 VERIFIED tree 3b2e81971a91c9d5c370105e180692689e428aad (on lane12/bulkverify-3): item 3b for Storm. 35 of 59 changed files kept, 24 sent back (4 quick rounds, 1 full). linkdebt vs main #562: 5,424 -> 5,424 (no change; modules: none moved); no module rises. auditguard: no count rose. Reverts in Notes.
@@ -242,6 +243,21 @@ it is on main; from #473, based on main.
   (unsigned short)nLayerArg;`) if that keeps its bytes. I won't do either without a ruling.
 
 ## Notes for other lanes
+- **bulk-headers-d2lang reverts (14:21 PT), for lanes 1 and 13**:
+  - D2Client/D2Client.h (via D2Client/UNIT/Item.cpp): NOT_ALL_EQUAL 0x004C4740
+  - D2Client/UI/inv_0048DD90.cpp: NOT_ALL_EQUAL 0x0048DD90
+  - D2Client/UI/text_0049C9C0.cpp: NOT_ALL_EQUAL 0x0049C9C0
+  - D2Client/UI/ui.cpp: COMPILE_ERROR error C2664: 'Unicode::strcat' : cannot convert parameter 2 from 'const wchar_t *' to 'const Unicode *'
+  - D2Common/DATATBLS/DataTbls.cpp: COMPILE_ERROR error C2440: 'initializing' : cannot convert from 'const wchar_t *' to 'const Unicode *'
+  - D2Common/DATATBLS/ItemTbls.cpp: COMPILE_ERROR error C2664: 'STRTABLE_FindString' : cannot convert parameter 2 from 'const Unicode **' to 'const wchar_t **'
+  - D2Common/DATATBLS/ItemTbls_00634DC0.cpp: COMPILE_ERROR error C2664: 'STRTABLE_FindString' : cannot convert parameter 2 from 'const Unicode **' to 'const wchar_t **'
+  - D2Common/Unknown_0063F690.cpp: COMPILE_ERROR error C2664: 'sub_00526790' : cannot convert parameter 2 from 'const wchar_t *' to 'const unsigned short *'
+  - D2Common/Unknown_006634F0.cpp: COMPILE_ERROR error C2371: 'Unicode' : redefinition; different basic types
+  - D2Multi/Src/ChatDlg.cpp: COMPILE_ERROR error C2660: 'STR_GroupUint64DigitsWithSuffix' : function does not take 4 arguments
+  - D2Win/Src/D2Comp.cpp: NOT_ALL_EQUAL 0x00504570
+  - D2Win/Src/D2WinEditBox.cpp: COMPILE_ERROR error C2664: 'UNICODE_StrLen' : cannot convert parameter 1 from 'unsigned short *' to 'const Unicode *'
+  - D2Win/Src/D2WinFont.cpp: COMPILE_ERROR error C2664: 'UNICODE_ToUnicode' : cannot convert parameter 1 from 'wchar_t *' to 'Unicode *'
+  - Fog/Src/ErrorManager.cpp: NOT_ALL_EQUAL 0x00407A80
 - **bulk-headers-d2hell reverts (14:02 PT), for lanes 1 and 13**:
   - D2CMP/SRC/CelCmp.cpp: COMPILE_ERROR error C2664: 'HELL_CopyRect' : cannot convert parameter 1 from 'void *' to 'unsigned char *'
   - D2Client/Sound/SoundHdr.cpp: COMPILE_ERROR error C2664: 'ARCHIVE_AllocateBufferAndReadFile' : cannot convert parameter 3 from 'int *' to 'unsigned int *'
