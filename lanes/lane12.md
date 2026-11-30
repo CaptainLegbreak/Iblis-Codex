@@ -10,7 +10,7 @@ it is on main; from #473, based on main.
 - **From the coordinator (05:10 PT Sun): handover.** Lanes 2, 3 and 9 have gone silent. You take lane 3's accepted /Ob1 flag stack (it goes FIRST once posted), then lane 3's volatile survey. Details are in COORDINATOR.md, under "HANDOVER (05:10 PT Sun)". Fit it into your queue right after what you're building now.
 - **From the coordinator (14:40 PT Sun): lanes 2-9 and 15 have stopped.** You take lane 15's private prototypes into module headers (the biggest pile), plus your header-rename round; the list is in COORDINATOR.md under "HANDOVER (14:40 PT Sun)". Fit it in after what you're building now.
 ## Ready
-- Sun Nov 29 21:25 PST 2026: **lane12/bulk-rename-d2client** 17165e96b VERIFIED tree 270759e9a99f1eeda668afa6283c1d37ad469017
+- Sun Nov 29 21:05 PST 2026: **lane12/bulk-rename-d2client** 17165e96b VERIFIED tree 270759e9a99f1eeda668afa6283c1d37ad469017
   (on bulkverify 102f1f288, on pin-all): item 3a for D2Client, tools/bulkrename.py --apply-only through tools/bulkverify.py.
   49 pairs applied in 40 files; the full build sent 29 back (20 compile errors, mostly declarations retyped to a type
   the file doesn't see or a caller using the old type; 9 NOT_ALL_EQUAL), 11 files kept. VERIFIED in 2 rounds (the
@@ -45,6 +45,7 @@ it is on main; from #473, based on main.
   non-unique; 41 data_plan externs; 41 class members. Next: a second pass (--strict-errors) for the header names, as -2.
   The tool now checkpoints (--resume) and puts back names its compile errors point to.
 ## Claimed
+- Sun Nov 29 21:37 PST 2026 status: item 3a running module by module through bulkverify, on lane12/bulkverify: D2Client posted Ready; **D2Game** VERIFIED (6b3e00429, 10 of 48 files kept), linkdebt running. Next: D2Common, D2Launch, D2Multi, the rest; then 3b. (Fixed the time on the D2Client Ready line: 21:05, not 21:25.)
 - Sun Nov 29 19:54 PST 2026 status: **pin-all**: pushed (2b173734c), full build VERIFIED tree ae6414e94de5; linkdebt running, then Ready. `namecount.py --unpinned` now lists nothing a header can move: MissileTbls.cpp pinned (the 147 field strings and 3 names above the includes; immune at all 63 + 45 shifts); a1q5.cpp depends on a header prototype it passes by address (ACT1Q5_UnitIterate_UpdateQuestStateFlags, D2GameFuncs.h; a pin doesn't hold); OutPlace.cpp and Wall2.cpp on their `""` assert literals (Wall2's first made in WALL2_PrepareWallCells, ahead of it). All in docs/declaration-order.md. tools/bulkverify.py written, testing next.
 - Sun Nov 29 18:47 PST 2026 status: new brief from the user (bulk fixes): pin-all first, then tools/bulkverify.py, then the bulk passes module by module with --active 1,11,12,13,14. header-rename-d2client stays Ready (VERIFIED 489ef4b6d); its strict second pass is parked.
 - Sun Nov 29 16:25 PST 2026 status: header-rename-d2client: bulkrename now puts back at once any name its compile errors point to (most of the 178 changed units were header retypes naming a type D2Client.h doesn't see), then halves the rest; 10 units still change, 35 names left to halve. A second pass will retry the names put back only by type (--strict-errors).
@@ -244,7 +245,7 @@ it is on main; from #473, based on main.
   (unsigned short)nLayerArg;`) if that keeps its bytes. I won't do either without a ruling.
 
 ## Notes for other lanes
-- **bulk-rename-d2client reverts (21:25 PT), hand work for lanes 1 and 13**: the D2Client renames the full build sent back, by file (COMPILE_ERROR = a type lane 1 can fix; NOT_ALL_EQUAL = count-sensitive or compiler-shaped, lane 13):
+- **bulk-rename-d2client reverts (21:05 PT), hand work for lanes 1 and 13**: the D2Client renames the full build sent back, by file (COMPILE_ERROR = a type lane 1 can fix; NOT_ALL_EQUAL = count-sensitive or compiler-shaped, lane 13):
   - D2Client/DRAW/dLightMap.cpp: COMPILE_ERROR error C2664: 'D2GFX_DebugDraw' : cannot convert parameter 1 from 'unsigned int [64][64]' to 'unsigned int *'
   - D2Client/ENGINE/GfxUtil.cpp: COMPILE_ERROR error C2556: 'int CUNIT_GetPathTargetUnit(D2UnitStrc *)' : overloaded function differs only by return type from 'D2UnitStrc *CUNIT_GetPathTa
   - D2Client/GAME/Game.cpp: COMPILE_ERROR error C2446: '!=' : no conversion from 'Context *' to 'D2DrlgActStrc *'
