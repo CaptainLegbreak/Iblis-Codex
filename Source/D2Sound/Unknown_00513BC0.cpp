@@ -51,8 +51,6 @@ extern int gnChannelTableSel;                                                   
 
 extern int gbChannelTableInit;                                                                     // 0x008817A8
 
-int __cdecl SFileDdaDestroy(); // 0x00419F30
-
 D2DirectSoundStrc* __cdecl D2SOUND_GetDirectSound(); // 0x00513B50
 
 

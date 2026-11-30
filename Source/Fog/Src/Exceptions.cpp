@@ -6,6 +6,7 @@
 #include "D2ExceptionPointers.h"
 #include "FogApi.h"
 #include "StormApi.h"
+#include "StormDecls.h"
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
@@ -120,8 +121,6 @@ struct D2CrashDumpRecordStrc
 
 
 extern "C" unsigned int __cdecl fread(void* pBuffer, unsigned int nSize, unsigned int nCount, _iobuf* pFile); // 0x00684782
-
-int __stdcall SMemCmp(void* pLocation1, void* pLocation2, unsigned int nSize); // 0x0041D200
 
 extern "C" const char gszFileModeRb[]; // 0x006CDC90
 

@@ -37,6 +37,7 @@
 #include "D2LaunchApi.h"
 #include "D2MultiApi.h"
 #include "D2McpInfo.h"
+#include "StormApi2.h"
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
@@ -437,8 +438,6 @@ int gbClickHandled; // 0x007A0658
 
 
 
-
-int __stdcall SMsgBreakHandlerChain(void* pMsg); // 0x00420290
 
 static int gbEndScreenDismissed; // 0x007A0608
 
@@ -1017,13 +1016,9 @@ struct sub_00602750
     sub_00602750();
 };
 
-int __stdcall SMemFree(void* pMemory, const char* szFile, int nLine, unsigned int nFlags); // 0x00412650
-
 extern "C" const char gszIgnoreListSourceFile_006E6290[];
 
 unsigned char gnClientDifficulty;                                                                        // 0x007A060C
-
-void* __stdcall SMemAlloc(unsigned int nSize, const char* szFile, int nLine, unsigned int nFlags); // 0x00413020
 
 struct D2Warden47F930Strc
 {

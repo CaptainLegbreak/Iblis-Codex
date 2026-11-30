@@ -37,6 +37,7 @@ extern unsigned short gwszRecipeScrollText[]; // 0x007BCEA8
 #include "D2GfxApi.h"
 #include "D2WinApi.h"
 #include "D2CommonApi2.h"
+#include "StormApi.h"
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt(&gszEmptyAssertText, FOG_GetReturnAddress(), line); exit(-1); }
 
@@ -49,14 +50,6 @@ extern unsigned short gwszRecipeScrollText[]; // 0x007BCEA8
 
 
 extern "C" const char gszEmptyAssertText; // 0x006CC837
-
-
-
-
-int __stdcall SMsgBreakHandlerChain(SMSGHANDLER_PARAMS* pMsg); // 0x00420290
-
-
-
 
 
 

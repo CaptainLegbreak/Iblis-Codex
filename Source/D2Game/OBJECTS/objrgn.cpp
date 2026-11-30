@@ -54,6 +54,7 @@ void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char
 #include "StormApi2.h"
 #include "D2ClientApi.h"
 #include "D2BNClientApi.h"
+#include "StormDecls.h"
 extern "C" char* __cdecl strcpy(char* pDestination, const char* pSource);
 
 typedef void (__fastcall* GAME_ForEachIngameClientCallbackPtr)(D2ClientStrc*, void*);
@@ -189,9 +190,6 @@ struct D2FileTimeStrc;
 
 
 extern int gpClhFileData; // 0x00882750
-
-int __stdcall SBigDel(void* pArg); // 0x00424E40
-
 
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(D2CriticalSectionStrc* pLock); // 0x006CC218
 

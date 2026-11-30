@@ -148,6 +148,7 @@ struct CBitInput
 
 #include "D2StormBitOutput.h"
 #include "StormApi.h"
+#include "StormApi2.h"
 
 // The adaptive Huffman tree. tItemList keeps the nodes sorted by weight; nMinValidValue is bumped whenever
 // the tree changes shape, which invalidates the decoder's prefix cache.
@@ -220,10 +221,6 @@ struct CHuffmanCache : CHuffman
 
 
 extern "C" const unsigned char gaHuffDistribution[9][0x102]; // 0x006CF3A0
-
-extern "C" void* __stdcall SMemAlloc(unsigned int nSize, const char* szFile, int nLine, unsigned int dwFlags); // 0x00413020
-
-
 
 extern "C" unsigned int __cdecl sub_006B01B0_Explode(unsigned int (__cdecl* pRead)(char*, unsigned int*, D2StormMemSourceStrc*), void (__cdecl* pWrite)(char*, unsigned int*, D2StormMemSinkStrc*), char* pWork, void* pParam); // 0x006B01B0
 
@@ -961,7 +958,6 @@ struct D2SCompDecompStrc
     PFNSCOMPDECOMPRESS pfnDecompress;
 };
 
-void __stdcall SErrSetLastError(unsigned int dwErrCode); // 0x0041C340
 void __fastcall HuffmanCompress(void* pvOutBuffer, int* pcbOutBuffer, void* pvInBuffer, int cbInBuffer, int* pCmpType, int nCmpLevel); // 0x0041F980
 void __fastcall HuffmanDecompress(void* pOut, unsigned int* pcbOut, void* pIn, unsigned int cbIn, int nExtra); // 0x0041F9E0
 

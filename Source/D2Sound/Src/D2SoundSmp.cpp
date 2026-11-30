@@ -53,8 +53,6 @@ extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
 
-int __cdecl SFileDdaDestroy(); // 0x00419F30
-
 D2DirectSoundStrc* __cdecl D2SOUND_GetDirectSound(); // 0x00513B50
 
 
@@ -293,8 +291,6 @@ static int __stdcall D2SOUNDSMP_CreateSoundBuffer(unsigned int nFlags, D2SoundSt
 }
 
 static const unsigned char* __stdcall D2SOUNDSMP_FindRiffChunk(const unsigned char* pData, unsigned int* pnSize, unsigned int nChunkId, unsigned int* pnChunkSize); // 0x005166D0
-
-void __cdecl sub_0042B9D0_Nop(); // 0x0042B9D0
 
 void __cdecl sub_0043CBF0_Nop(); // 0x0043CBF0
 

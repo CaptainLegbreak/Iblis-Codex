@@ -13,6 +13,7 @@
 #include "D2GlideTypes.h"
 #include "D2Palette256.h"
 #include "D2LargeInteger.h"
+#include "StormApi.h"
 
 #define D2_MAX(a, b) (((a) > (b)) ? (a) : (b))
 
@@ -2624,8 +2625,6 @@ void __cdecl sub_004F8E90_SetDefaultPalettes()
 {
     D2GFX_SetPaletteTables(&gtPaletteTables);
 }
-
-int __stdcall SRegLoadValue(const char* szKeyName, const char* szValueName, unsigned int nFlags, unsigned long* pValue); // 0x00414F10
 
 // 0x004F8EA0
 void __cdecl WINDOW_LoadGammaSettings()

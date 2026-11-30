@@ -1,10 +1,8 @@
 #include "Storm.h"
 #include "D2StormSha1.h"
+#include "StormDecls.h"
 
 struct D2StormBigStrc;
-
-void __stdcall SBigToBinaryBuffer(D2StormBigStrc* pBig, void* pBuffer, unsigned int nSize, unsigned int* pRead); // 0x00423B30
-void __stdcall SBigPowMod(D2StormBigStrc* pResult, D2StormBigStrc* pBase, D2StormBigStrc* pExponent, D2StormBigStrc* pModulus); // 0x00425330
 
 struct BigNum
 {

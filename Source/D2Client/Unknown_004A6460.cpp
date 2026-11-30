@@ -354,8 +354,6 @@ int __stdcall sub_B05_Sink(int nA, int nB);
 
 extern "C" void __cdecl HELL_FindLowestSetBit(void* pMemory); // 0x00517ABB
 
-extern "C" int __stdcall SMsgBreakHandlerChain(void* pMessage); // 0x00420290
-
 extern D2MsgHandlerEntryStrc gaKeyCaptureMButtonHandlers[]; // 0x0072472C
 
 extern D2MsgHandlerEntryStrc gaKeyCaptureHandlers[]; // 0x00724738
