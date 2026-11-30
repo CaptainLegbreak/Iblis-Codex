@@ -299,10 +299,7 @@ D2BnSizedReplyStrc* gpSizedReply;                                               
 
 int gbDnsPending; // 0x008818E0
 
-struct D2Storm408ElemStrc
-{
-    char unk0x00[0x408];
-};
+#include "D2Storm408Elem.h"
 
 struct D2StormArray408Strc
 {
