@@ -18,6 +18,7 @@ New chat for lane 1 (COORDINATOR.md "LANES 1 AND 11: NEW CHATS", 10:10 PT). Queu
 
 ### Claimed
 
+- Mon Nov 30 10:51 PST 2026 (the 10:10 chat): **Taking D2Game type_disagreement** (420 refs on #562), branch lane1/tdis-d2game-1 and on, largest clusters first; skipping lane 14's calling-interface items (lanes/from-lane14.md) and count-sensitive units unless the edit keeps counts. The D2Win control views (25 refs) dropped: fixing them needs casts at every caller.
 - Mon Nov 30 10:45 PST 2026 (the 10:10 chat): tdis-d2multi-1 Ready. D2Multi's rest is D2Win control views (D2WinControlStrc for TextBox/Timer/Button) in ChatDlg.cpp: next, with the same item kind in other modules (TEXTBOX_/TIMER_/BUTTON_ declared on D2WinControlStrc).
 - Mon Nov 30 10:32 PST 2026 (the 10:10 chat): tdis-d2launch-2 Ready. Next: the same tick-handler case in D2Multi ChatDlg.cpp (CHATDLG_OnWaitTick/OnReceiveTick), then D2Multi's type_disagreement.
 - Mon Nov 30 10:17 PST 2026 (the 10:10 chat): tdis-src-1 Ready. No word from lane 12 on D2Client's planexterns yet. Next: D2Launch's remaining type_disagreement (CharSel_0042FFE0.cpp 8, CharSel.cpp 7, Unknown_0043B7A0.cpp 4, ...).
