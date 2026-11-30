@@ -27,6 +27,7 @@
 #include "D2CMPDecls.h"
 #include "D2CMPApi.h"
 #include "D2CMPApi2.h"
+#include "D2BNClientDecls.h"
 
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
@@ -263,14 +264,10 @@ extern "C" long gnPendingCount;
 extern "C" int gnFlag_00882528;
 
 // build: symbol _ganSlotArrayA 0x00882128
-extern "C" int ganSlotArrayA[94]; // 0x00882128
-
 // build: symbol _ganSlotArrayB 0x008822A8
 extern "C" int ganSlotArrayB[94];
 
 extern "C" int gpGidFileData;
-
-extern "C" int gpKeyFile3Data; // 0x0088274C
 
 extern "C" { int gnValue_0088CB0C; } // 0x0088CB0C
 

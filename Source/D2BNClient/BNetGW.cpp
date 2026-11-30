@@ -4,6 +4,7 @@
 #include "StormApi.h"
 #include "StormApi.h"
 #include "StormApi2.h"
+#include "D2BNClientDecls.h"
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
@@ -42,8 +43,6 @@ extern "C" const char gszFindClosestGateway[]; // 0x006DED78
 extern "C" const char gszAutoPickGateway[]; // 0x006DED9C
 
 extern "C" const char gszObsoleteGatewayList[]; // 0x006DEDC0
-
-int __cdecl BNDOWNLOAD_ConfigureLog(int nChannel, int nIndent); // 0x00518C70
 
 extern "C" const char gszBNetGWFile[];                                                              // 0x006DEC6C
 
