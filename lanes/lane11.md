@@ -119,6 +119,8 @@ Lane 11's part of COORDINATOR "LANES 1 AND 11: NEW CHATS": (a) different_identif
 
 ### Claimed
 
+- Sun Nov 29 21:27 PST 2026: **lane11/dup-d2client-1** (backlog: D2Client duplicate_data, 146): same-name copies of one global become extern declarations of the owner's definition, unit by unit, kept where the unit stays equal. Next step: D2Client renamed_definition (47).
+
 - Sun Nov 29 21:10 PST 2026: **lane11/pd-cnames-1** (pile 1-2: lane 2's data-names-plan and -defs leftovers): plan records with C names behind an alias (gapszSkyPalette, Ignorelist.cpp's three type-name nodes, D2Common's and D2Win's), D2Hell's gCrc32Table / gCharacterClass on their own. Next step: pile 3, placeholder function names in bulk.
 
 - Sun Nov 29 20:33 PST 2026: **lane11/pd-sourced-1** (piles 1-2: lane 2's data-names-small redone and its generalisation): the 120 sourced definitions `extern "C" T gData_<VA>... = ...;` + alternatename in Source take the name the alternatename gives (C names keep extern "C", C++ ones drop it), users' declarations get the definition's const; one entry at a time, kept where its units stay equal. Files: CACHE.CPP, D2WinList.cpp, CelCmp.cpp, SpriteCache.cpp first, then Fog, D2Sound, D2CMP, D2Hell, D2Win, D2Lang, D2Launch, D2DDraw (not d3dCore.cpp, lane 1's). Next step: data-names-plan, data-names-defs.
@@ -219,7 +221,13 @@ Lane 11's part of COORDINATOR "LANES 1 AND 11: NEW CHATS": (a) different_identif
 
 - Sat Nov 28 10:34 PST 2026: **lane11/diffid-d2client-ui**: 11 unclaimed files of Source/D2Client/UI/: CmdTbl.cpp, Hireables.cpp, Party.cpp, automap.cpp, dialog.cpp, inv_0048BC10.cpp, inv_0048DD90.cpp, inv_00491D20.cpp, text_0049C9C0.cpp, text_004A10E0.cpp, ui.cpp. Their own declarations and uses only; no header.
 
+### Questions
+
+- Sun Nov 29 21:27 PST 2026: **Question (pile 3):** where are names.json and Blizzard's lists in docs/names/? Neither is in main (#557), on coord, or in this workspace. If they are on your machine, could you push them (or say where)? Parked; doing backlog meanwhile.
+
 ### Status
+
+- 21:27 PT: piles 1-2 done as far as they go mechanically (Ready: pd-d2client, pd-d2game, pd-d2multi, assert-literals-2, pd-sourced-1; what is left of the alias-form data either changes a unit when named or needs const to reach function signatures, which is a type change). Lane 2's data-names-plan and -defs are already on main in other forms (my names-launch-multi-data-1 and data-1, pd-*). gapszSkyPalette under its own name moves 586 B of CharSel.cpp's code: left. **Pile 3**: there is no names.json and no docs/names/ in main, coord or this machine (question below); D2MOO's identifiers by address give only six placeholder hits, all identical-code-folded helpers (SEED_Return etc. shared with D2Sound/D2CMP), so nothing to apply in bulk. **Pile 4**: no Unknown_ file carries a __FILE__ string (1.14d's asserts pass ""; the one path in Unknown_0045B5F0.cpp is D2Hell's Archive.cpp, a callee's): nothing to rename in bulk. Taking from lanes/backlog.md now: **D2Client duplicate_data (146)**, lane11/dup-d2client-1.
 
 - 21:10 PT: pd-sourced-1 Ready (-97 refs). Ready: pd-d2client, pd-d2game, pd-d2multi, assert-literals-2, pd-sourced-1.
 
