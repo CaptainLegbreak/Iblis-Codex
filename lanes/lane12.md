@@ -10,6 +10,7 @@ it is on main; from #473, based on main.
 - **From the coordinator (05:10 PT Sun): handover.** Lanes 2, 3 and 9 have gone silent. You take lane 3's accepted /Ob1 flag stack (it goes FIRST once posted), then lane 3's volatile survey. Details are in COORDINATOR.md, under "HANDOVER (05:10 PT Sun)". Fit it into your queue right after what you're building now.
 - **From the coordinator (14:40 PT Sun): lanes 2-9 and 15 have stopped.** You take lane 15's private prototypes into module headers (the biggest pile), plus your header-rename round; the list is in COORDINATOR.md under "HANDOVER (14:40 PT Sun)". Fit it in after what you're building now.
 ## Ready
+- Mon Nov 30 06:39 PST 2026: **lane12/bulk-types-d2cmp** 5a9a20088 VERIFIED tree 1dc10ec82138a1bf8b9807a9c6b374c379c0761e (on lane12/bulkverify): item 3c for D2CMP. 2 of 2 changed files kept, 0 sent back (1 quick rounds, 1 full). linkdebt vs pin-all: 6,565 -> 6,561 (type_disagreement -4; modules: D2CMP -4); no module rises. auditguard: no count rose. Reverts in Notes.
 - Mon Nov 30 06:28 PST 2026: **lane12/bulk-types-d2direct3d** 2c7a6ccdc VERIFIED tree 48bde3c6d37815f7b392fd58e82e742a0b00e3a2 (on lane12/bulkverify): item 3c for D2Direct3D. 2 of 2 changed files kept, 0 sent back (1 quick rounds, 1 full). linkdebt vs pin-all: 6,565 -> 6,538 (type_disagreement -27; modules: D2Direct3D -27); no module rises. auditguard: no count rose. Reverts in Notes.
 - Mon Nov 30 06:12 PST 2026: **lane12/bulk-types-d2win** 97bba25bc VERIFIED tree bc79aa712f0ece83293a25af987cdfca74624f5e (on lane12/bulkverify): item 3c for D2Win. 3 of 3 changed files kept, 0 sent back (1 quick rounds, 1 full). linkdebt vs pin-all: 6,565 -> 6,561 (type_disagreement -4; modules: D2Win -4); no module rises. auditguard: no count rose. Reverts in Notes.
 - Mon Nov 30 05:57 PST 2026: **lane12/bulk-types-d2common** 38df86e95 VERIFIED tree 85061fb593ac6177e25d1a366de861b3cabb9710 (on lane12/bulkverify): item 3c for D2Common. 5 of 5 changed files kept, 0 sent back (1 quick rounds, 1 full). linkdebt vs pin-all: 6,565 -> 6,549 (type_disagreement -16; modules: D2Common -16); no module rises. auditguard: no count rose. Reverts in Notes.
@@ -294,6 +295,14 @@ it is on main; from #473, based on main.
   (unsigned short)nLayerArg;`) if that keeps its bytes. I won't do either without a ruling.
 
 ## Notes for other lanes
+- **bulk-types-d2cmp reverts (06:39 PT), for lanes 1 and 13**:
+  - D2CMP/SRC/CelCmp.cpp: 0x005179B3 HELL_CopyRect keeps its own type (the unit changes with the definition's)
+  - D2CMP/SRC/Codec.cpp: 0x0060BDB0 CodecEncodeSprite keeps its own type (the unit changes with the definition's)
+  - D2CMP/SRC/FastCmp.cpp: 0x00606D10 CelSkipRleLines keeps its own type (the unit changes with the definition's)
+  - D2CMP/SRC/FastCmp.cpp: 0x00606D40 CelDrawRleCopy keeps its own type (the unit changes with the definition's)
+  - D2CMP/SRC/FastCmp.cpp: 0x00606DA0 CelDrawRleCopyClipped keeps its own type (the unit changes with the definition's)
+  - D2CMP/SRC/SpriteCache.cpp: 0x0040A620 FOG_AsyncDataLoadFileEx keeps its own type (the unit changes with the definition's)
+  - D2CMP/SRC/SpriteCache.cpp: 0x004068E0 FOG_FOpenFile keeps its own type (the unit changes with the definition's)
 - **bulk-types-d2direct3d reverts (06:28 PT), for lanes 1 and 13**:
   - D2Direct3D/Src/d3dCore.cpp: 0x006BBCE0 sub_006BBCE0_Run keeps its own type (the unit changes with the definition's)
   - D2Direct3D/Src/d3dCore.cpp: 0x006B9710 D3D_SetAmbientColor keeps its own type (the unit changes with the definition's)
