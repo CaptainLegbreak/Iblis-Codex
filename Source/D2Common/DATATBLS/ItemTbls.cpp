@@ -75,7 +75,7 @@ extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 
 
 void __fastcall DATATBLS_GetBinFileHandle(void* hArchive, const char* szFile, char** ppFileHandle, int* pSize, int* pSizeEx); // 0x00613E90
 
-void __stdcall FOG_AddLinkCode(D2TxtLinkStrc* pLinker, unsigned int dwCode); // 0x006BD230
+int __stdcall FOG_AddLinkCode(void* pLinker, unsigned nCode); // 0x006BD230
 
 struct D2RareAffixTxt
 {
@@ -1738,7 +1738,7 @@ D2GambleDataTbl* __fastcall DATATBLS_GetGambleDataTables()
     return &gGambleDataTables;
 }
 
-void __stdcall FOG_AddLinkCode(D2TxtLinkStrc* pLink, int nCode);                                                  // 0x006BD230
+int __stdcall FOG_AddLinkCode(void* pLinker, unsigned nCode); // 0x006BD230
 
 
 // 0x00638CD0

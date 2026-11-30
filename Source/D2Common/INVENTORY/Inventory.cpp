@@ -263,7 +263,7 @@ unsigned char __stdcall ITEMS_GetBodyLocation(D2UnitStrc* pItem); // 0x00627D40
 
 extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize); // 0x006829C0
 
-unsigned char __stdcall ITEMS_GetInventoryPage(D2UnitStrc* pItem); // 0x00628250
+char __stdcall ITEMS_GetInventoryPage(D2UnitStrc* pItem); // 0x00628250
 
 void __stdcall INVENTORY_FreeInventory(D2InventoryStrc* pInventory); // 0x0063AC40
 
