@@ -144,10 +144,6 @@ extern int gdwGlobal_007BF23F; // 0x007BF23F
 extern unsigned char gaTable_007C0EA4[]; // 0x007C0EA4
 
 
-void __stdcall sub_Z12_EmitUse(int nMin, int nMax, int bModified);
-
-void __stdcall sub_Z12_EmitUse1(int nValue);
-
 
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(); // 0x006CC260
@@ -193,8 +189,6 @@ int __stdcall sub_0062A0A0(D2UnitStrc* pItem); // 0x0062A0A0
 
 
 
-
-void __cdecl sub_K04_EmitUse(int nValue);
 
 
 
@@ -252,8 +246,6 @@ int __stdcall ITEMS_CheckItemFlag(D2UnitStrc* pItem, unsigned int dwFlag, int nL
 
 
 
-
-void __stdcall sub_Z12_EmitUse2(int nValue1, int nValue2);
 
 
 
@@ -583,16 +575,8 @@ void INV_DrawSlotFrame(D2InvCompGridStrc* pCompGrid, int nColor); // 0x00483A70
 int __stdcall INV_GetPanelY(); // 0x00486B00
 
 
-void __stdcall sub_E05_Emit_00486E60(SMSGHANDLER_PARAMS* pMsg); // 0x00486E60
 
 
-
-
-void __stdcall sub_E05_Emit_004844A0(D2InventoryStrc* pInventory, Unicode* pText, int nSetItemId); // 0x004844A0
-
-int __cdecl sub_E05_Emit_00486860(); // 0x00486860
-
-int __cdecl sub_E05_Emit_00489FB0(int nX, int nY); // 0x00489FB0
 
 
 

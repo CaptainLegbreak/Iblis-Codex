@@ -59,10 +59,6 @@ struct D2CmpPaletteStrc
     D2CmpRGBStrc* pColors;
 };
 
-void __stdcall sub_M92_EmitSinkA(D2GlideTileStrc* pRecord);
-
-void __stdcall sub_M92_EmitSinkB(unsigned char* pData, D2GlideTileStrc* pRecord);
-
 
 
 

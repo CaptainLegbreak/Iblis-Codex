@@ -681,8 +681,6 @@ Unicode* __fastcall strncpy(Unicode* pDest, const Unicode* pSource, int nCount);
 
 struct D2BitBufferStrc;
 
-void __stdcall sub_L04_EmitUse(const Unicode* pText);
-
 
 
 

@@ -195,8 +195,6 @@ extern D2InventoryGridInfoStrc gtPlayerInvGrid; // 0x007BCB88
 
 extern D2InvCompGridStrc gaCompGrids[11]; // 0x007BCC58
 
-void __stdcall sub_Z12_EmitUse(int nValue);
-
 void __stdcall INV_UpdateGridHover(D2UnitStrc* pPlayer, D2InventoryStrc* pInventory, D2UnitStrc* pCursorItem, unsigned int nX, unsigned int nY, int nPage, D2InventoryGridInfoStrc* pGrid); // 0x00487000
 
 int __fastcall INV_IsInNpcPanelRect(int nX, int nY); // 0x00486E10

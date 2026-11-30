@@ -803,8 +803,6 @@ static inline int sub_KEYCFG_IsOnDownArrow(int nX, int nY)
 
 struct D2BitBufferStrc;
 
-void __stdcall sub_L04_EmitUse(const Unicode* pText);
-
 
 
 

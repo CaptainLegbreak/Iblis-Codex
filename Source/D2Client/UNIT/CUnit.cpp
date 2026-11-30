@@ -110,8 +110,6 @@ typedef int (__fastcall* SKILLSELECTPROC)(D2UnitStrc* pPlayer, D2UnitStrc* pTarg
 
 extern SKILLSELECTPROC gpfnSkillSelectProcs[];                                                      // 0x00711F34
 
-int __stdcall sub_O05_EmitArg_SkillId(D2UnitStrc* pUnit);
-
 struct D2GfxLightStrc;
 
 
@@ -297,10 +295,6 @@ D2SkillStrc* __stdcall UNITS_GetLeftSkill(D2UnitStrc* pUnit); // 0x00620190
 
 D2SkillStrc* __stdcall UNITS_GetRightSkill(D2UnitStrc* pUnit); // 0x006201D0
 
-
-int __fastcall sub_M210_EmitTest(D2UnitStrc* pPlayer, D2UnitStrc* pUnit);
-
-int __fastcall sub_M210_EmitUse(D2UnitStrc* pUnit);
 
 
 

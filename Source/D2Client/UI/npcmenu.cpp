@@ -198,10 +198,6 @@ int gnHireMercNpcId; // 0x007C0C64
 
 extern D2NpcEntryStrc gaNpcEntries[]; // 0x00726850
 
-D2UnitStrc* __stdcall sub_Z12_EmitNext(D2UnitStrc* pItem);
-
-void __stdcall sub_Z12_EmitUseItem(D2UnitStrc* pItem);
-
 
 
 int __cdecl NPCMENU_IdentifyItemsWait(); // 0x004B2020

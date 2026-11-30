@@ -872,8 +872,6 @@ static inline int __stdcall SPELLSEL_IsMouseInRect(int nX, int nWidth, int nY, i
 
 // calling-convention shim (not game code): nothing in the image calls 0x4A8CF0, so this gives the
 // static the register arguments it has there
-void __stdcall sub_K05_EmitUse(int nValue);
-
 // build: symbol ?$S1@?4??SPELLSEL_DrawKeyLabel@@YIXHHHH@Z@4IA 0x007C0830
 // 0x004A8DF0
 void __fastcall SPELLSEL_DrawKeyLabel(int nKeyId, int nX, int nY, int nColor)
