@@ -10,6 +10,7 @@ it is on main; from #473, based on main.
 - **From the coordinator (05:10 PT Sun): handover.** Lanes 2, 3 and 9 have gone silent. You take lane 3's accepted /Ob1 flag stack (it goes FIRST once posted), then lane 3's volatile survey. Details are in COORDINATOR.md, under "HANDOVER (05:10 PT Sun)". Fit it into your queue right after what you're building now.
 - **From the coordinator (14:40 PT Sun): lanes 2-9 and 15 have stopped.** You take lane 15's private prototypes into module headers (the biggest pile), plus your header-rename round; the list is in COORDINATOR.md under "HANDOVER (14:40 PT Sun)". Fit it in after what you're building now.
 ## Ready
+- Mon Nov 30 06:12 PST 2026: **lane12/bulk-types-d2win** 97bba25bc VERIFIED tree bc79aa712f0ece83293a25af987cdfca74624f5e (on lane12/bulkverify): item 3c for D2Win. 3 of 3 changed files kept, 0 sent back (1 quick rounds, 1 full). linkdebt vs pin-all: 6,565 -> 6,561 (type_disagreement -4; modules: D2Win -4); no module rises. auditguard: no count rose. Reverts in Notes.
 - Mon Nov 30 05:57 PST 2026: **lane12/bulk-types-d2common** 38df86e95 VERIFIED tree 85061fb593ac6177e25d1a366de861b3cabb9710 (on lane12/bulkverify): item 3c for D2Common. 5 of 5 changed files kept, 0 sent back (1 quick rounds, 1 full). linkdebt vs pin-all: 6,565 -> 6,549 (type_disagreement -16; modules: D2Common -16); no module rises. auditguard: no count rose. Reverts in Notes.
 - Mon Nov 30 05:40 PST 2026: **lane12/bulk-types-d2game** 314f59fc1 VERIFIED tree 945e9e2a6b44d79ba613892c37136bc108b329c3 (on lane12/bulkverify): item 3c for D2Game. 16 of 16 changed files kept, 0 sent back (1 quick rounds, 1 full). linkdebt vs pin-all: 6,565 -> 6,543 (type_disagreement -22; modules: D2Game -22); no module rises. auditguard: no count rose. Reverts in Notes.
 - Mon Nov 30 05:04 PST 2026: **lane12/bulk-types-d2client** da311889b VERIFIED tree 63c91cefc339ad6eb3ececc5a39f5b9717c60af6 (on lane12/bulkverify): item 3c for D2Client. 1 of 62 changed files kept, 61 sent back (2 quick rounds, 1 full). linkdebt vs pin-all: 6,565 -> 6,562 (type_disagreement -3; modules: D2Client -3); no module rises. auditguard: no count rose. Reverts in Notes.
@@ -291,6 +292,47 @@ it is on main; from #473, based on main.
   (unsigned short)nLayerArg;`) if that keeps its bytes. I won't do either without a ruling.
 
 ## Notes for other lanes
+- **bulk-types-d2win reverts (06:12 PT), for lanes 1 and 13**:
+  - D2Win/D2WinAnimImage.cpp: 0x004F9310 CONTROL_RemoveFromList keeps its own type (the unit changes with the definition's)
+  - D2Win/Src/D2Comp.cpp: 0x006BD640 FOG_CreateBinFile keeps its own type (the unit changes with the definition's)
+  - D2Win/Src/D2Comp.cpp: 0x006BD780 FOG_ParseBinFields keeps its own type (the unit changes with the definition's)
+  - D2Win/Src/D2WRegister.cpp: 0x00420BF0 SMsgRegisterCommand keeps its own type (the unit changes with the definition's)
+  - D2Win/Src/D2WRegister.cpp: 0x00420C10 SMsgRegisterKeyDown keeps its own type (the unit changes with the definition's)
+  - D2Win/Src/D2WRegister.cpp: 0x00420C30 SMsgRegisterKeyUp keeps its own type (the unit changes with the definition's)
+  - D2Win/Src/D2WRegister.cpp: 0x00420C50 SMsgRegisterMessage keeps its own type (the unit changes with the definition's)
+  - D2Win/Src/D2WRegister.cpp: 0x00420C70 SMsgUnregisterCommand keeps its own type (the unit changes with the definition's)
+  - D2Win/Src/D2WRegister.cpp: 0x00420C90 SMsgUnregisterKeyDown keeps its own type (the unit changes with the definition's)
+  - D2Win/Src/D2WRegister.cpp: 0x00420CB0 SMsgUnregisterKeyUp keeps its own type (the unit changes with the definition's)
+  - D2Win/Src/D2WRegister.cpp: 0x00420CD0 SMsgUnregisterMessage keeps its own type (the unit changes with the definition's)
+  - D2Win/Src/D2WinArchive.cpp: 0x00517332 ARCHIVE_LoadMPQFile keeps its own type (the unit changes with the definition's)
+  - D2Win/Src/D2WinEditBox.cpp: 0x00526800 UNICODE_StrLen keeps its own type (the unit changes with the definition's)
+  - D2Win/Src/D2WinEditBox.cpp: 0x004F6300 D2GFX_DrawBox keeps its own type (the unit changes with the definition's)
+  - D2Win/Src/D2WinFont.cpp: 0x00526320 UNICODE_ToUnicode keeps its own type (the unit changes with the definition's)
+  - D2Win/Src/D2WinImage.cpp: 0x004F9310 CONTROL_RemoveFromList keeps its own type (the unit changes with the definition's)
+  - D2Win/Src/D2WinMain.cpp: 0x004FC7A0 D2Win_10042_TEXTBOX_Create keeps its own type (the unit changes with the definition's)
+  - D2Win/Src/D2WinMain.cpp: 0x004FD6C0 IMAGE2_Create keeps its own type (the unit changes with the definition's)
+  - D2Win/Src/D2WinMain.cpp: 0x004FD9D0 TIMER_Create keeps its own type (the unit changes with the definition's)
+  - D2Win/Src/D2WinMain.cpp: 0x005001D0 D2Win_10070_EDITBOX_Create keeps its own type (the unit changes with the definition's)
+  - D2Win/Src/D2WinMain.cpp: 0x00500850 ANIMIMAGE_Create keeps its own type (the unit changes with the definition's)
+  - D2Win/Src/D2WinMain.cpp: 0x00501290 BUTTON_Create keeps its own type (the unit changes with the definition's)
+  - D2Win/Src/D2WinMain.cpp: 0x00506B70 SMACK_Create keeps its own type (the unit changes with the definition's)
+  - D2Win/Src/D2WinMain.cpp: 0x005075E0 LIST_Create keeps its own type (the unit changes with the definition's)
+  - D2Win/Src/D2WinMain.cpp: 0x00507CA0 ACCOUNTLIST_Create keeps its own type (the unit changes with the definition's)
+  - D2Win/Src/D2WinMain.cpp: 0x00507E50 PROGRESSBAR_Create keeps its own type (the unit changes with the definition's)
+  - D2Win/Src/D2WinMain.cpp: 0x005084F0 SCROLLBAR_Create keeps its own type (the unit changes with the definition's)
+  - D2Win/Src/D2WinMain.cpp: 0x004FC960 D2Win_10043_TEXTBOX_Destroy keeps its own type (the unit changes with the definition's)
+  - D2Win/Src/D2WinMain.cpp: 0x004FDAA0 D2Win_10071_EDITBOX_Destroy keeps its own type (the unit changes with the definition's)
+  - D2Win/Src/D2WinMain.cpp: 0x00500930 BUTTON_Destroy keeps its own type (the unit changes with the definition's)
+  - D2Win/Src/D2WinMain.cpp: 0x00505150 D2COMP_GetFirstCompositeUnit keeps its own type (the unit changes with the definition's)
+  - D2Win/Src/D2WinMain.cpp: 0x00506A40 SMACK_Destroy keeps its own type (the unit changes with the definition's)
+  - D2Win/Src/D2WinMain.cpp: 0x00506E60 LIST_Destroy keeps its own type (the unit changes with the definition's)
+  - D2Win/Src/D2WinMain.cpp: 0x00507AF0 ACCOUNTLIST_Destroy keeps its own type (the unit changes with the definition's)
+  - D2Win/Src/D2WinPopup.cpp: 0x004F6300 D2GFX_DrawBox keeps its own type (the unit changes with the definition's)
+  - D2Win/Src/D2WinProgressBar.cpp: 0x004F6300 D2GFX_DrawBox keeps its own type (the unit changes with the definition's)
+  - D2Win/Src/D2WinProgressBar.cpp: 0x004F9310 CONTROL_RemoveFromList keeps its own type (the unit changes with the definition's)
+  - D2Win/Src/D2WinTextBox.cpp: 0x004FB790 D2Win_10058_0 keeps its own type (the unit changes with the definition's)
+  - D2Win/Src/D2WinTextBox.cpp: 0x004FF5A0 EDITBOX_SetText keeps its own type (the unit changes with the definition's)
+  - D2Win/Src/D2WinTimer.cpp: 0x004F9310 CONTROL_RemoveFromList keeps its own type (the unit changes with the definition's)
 - **bulk-types-d2common reverts (05:57 PT), for lanes 1 and 13**:
   - none
 - **bulk-types-d2game: declarations left with their own type (the unit changes with the definition's), by unit; typeagree --halve in the module reruns lists them by address**:
