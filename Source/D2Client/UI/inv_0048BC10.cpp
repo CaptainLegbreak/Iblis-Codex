@@ -520,7 +520,7 @@ static void __stdcall INV_DrawCursorPlacement(D2InventoryStrc* pInventory, D2Inv
     }
     unsigned char nWidth;
     unsigned char nHeight;
-    ITEMS_GetDimensions(pCursorItem, &nWidth, &nHeight, gszCmnItemsH, 0x6DC);
+    ITEMS_GetDimensions(pCursorItem, &nWidth, &nHeight, "d:\\diablo2\\Diablo2\\Source\\D2Common/CmnItems.h", 0x6DC);
     if (gnHoverCellX < 0 || gnHoverCellY < 0)
     {
         return;
@@ -556,7 +556,7 @@ static void __stdcall INV_DrawCursorPlacement(D2InventoryStrc* pInventory, D2Inv
     }
     unsigned char nOtherWidth;
     unsigned char nOtherHeight;
-    ITEMS_GetDimensions(pOther, &nOtherWidth, &nOtherHeight, gszCmnItemsH, 0x6DC);
+    ITEMS_GetDimensions(pOther, &nOtherWidth, &nOtherHeight, "d:\\diablo2\\Diablo2\\Source\\D2Common/CmnItems.h", 0x6DC);
     INV_DrawGridCells(pGrid, CLIENTS_GetUnitX(pOther), 3, nOtherWidth, nOtherHeight, CLIENTS_GetUnitY(pOther));
 }
 

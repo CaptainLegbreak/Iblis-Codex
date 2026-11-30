@@ -1857,7 +1857,7 @@ static void __stdcall INV_DrawCursorPlacement(D2InventoryStrc* pInventory, D2Inv
     }
     unsigned char nWidth;
     unsigned char nHeight;
-    ITEMS_GetDimensions(pCursorItem, &nWidth, &nHeight, gszCmnItemsH, 0x6DC);
+    ITEMS_GetDimensions(pCursorItem, &nWidth, &nHeight, "d:\\diablo2\\Diablo2\\Source\\D2Common/CmnItems.h", 0x6DC);
     if (gnHoverCellX < 0 || gnHoverCellY < 0)
     {
         return;
@@ -1895,7 +1895,7 @@ static void __stdcall INV_DrawCursorPlacement(D2InventoryStrc* pInventory, D2Inv
         }
         unsigned char nOtherWidth;
         unsigned char nOtherHeight;
-        ITEMS_GetDimensions(pOther, &nOtherWidth, &nOtherHeight, gszCmnItemsH, 0x6DC);
+        ITEMS_GetDimensions(pOther, &nOtherWidth, &nOtherHeight, "d:\\diablo2\\Diablo2\\Source\\D2Common/CmnItems.h", 0x6DC);
         INV_DrawGridCells(pGrid, CLIENTS_GetUnitX(pOther), CLIENTS_GetUnitY(pOther), nOtherWidth, nOtherHeight, 3);
     }
 }
@@ -2057,7 +2057,7 @@ void __stdcall INV_DrawUnitInventory(D2UnitStrc* pUnit)
         }
         unsigned char nWidth;
         unsigned char nHeight;
-        ITEMS_GetDimensions(pItem, &nWidth, &nHeight, gszCmnItemsH, 0x6DC);
+        ITEMS_GetDimensions(pItem, &nWidth, &nHeight, "d:\\diablo2\\Diablo2\\Source\\D2Common/CmnItems.h", 0x6DC);
         if (ITEMS_GetInvPage(pItem) != gnSelectedTab)
         {
             pNode = INVENTORY_GetNextItem(pNode);
@@ -2074,16 +2074,16 @@ void __stdcall INV_DrawUnitInventory(D2UnitStrc* pUnit)
                 INV_DrawGridCells(pGrid, nX, nY, nWidth, nHeight, 0);
             }
             GFX_DrawItemCel(pItem, pGrid->nGridBoxWidth * nX + pGrid->nGridLeft, pGrid->nGridBoxHeight * nY + pGrid->nGridTop);
-            if (ITEMS_CheckIfSocketable(pItem) && ITEMS_GetMaxSockets(pItem) > 0 && ITEMS_CheckItemFlag(pItem, 0x800, 0x51C, gszInvCpp))
+            if (ITEMS_CheckIfSocketable(pItem) && ITEMS_GetMaxSockets(pItem) > 0 && ITEMS_CheckItemFlag(pItem, 0x800, 0x51C, ".\\UI\\inv.cpp"))
             {
                 INV_DrawItemSockets(pItem, pGrid, pGrid->nGridBoxWidth * nX + pGrid->nGridLeft, pGrid->nGridBoxHeight * nY + pGrid->nGridTop);
             }
             goto Next;
         }
-        if (ITEMS_CheckRequirements(pItem, pPlayer, 0, 0, 0, 0) && !ITEMS_CheckItemFlag(pItem, 4, 0x53D, gszInvCpp)
+        if (ITEMS_CheckRequirements(pItem, pPlayer, 0, 0, 0, 0) && !ITEMS_CheckItemFlag(pItem, 4, 0x53D, ".\\UI\\inv.cpp")
             && !ITEM_IsItemActionBlocked(pItem) && ITEMS_CanBeEquipped(pItem))
         {
-            if (!ITEMS_CheckItemFlag(pItem, 0x10, 0x541, gszInvCpp))
+            if (!ITEMS_CheckItemFlag(pItem, 0x10, 0x541, ".\\UI\\inv.cpp"))
             {
                 INV_DrawGridCells(pGrid, nX, nY, nWidth, nHeight, 4);
             }
@@ -2234,7 +2234,7 @@ static void INV_DrawBodyLocPlacement(D2InventoryStrc* pInventory)
     }
     unsigned char nWidth;
     unsigned char nHeight;
-    ITEMS_GetDimensions(pCursorItem, &nWidth, &nHeight, gszCmnItemsH, 0x6DC);
+    ITEMS_GetDimensions(pCursorItem, &nWidth, &nHeight, "d:\\diablo2\\Diablo2\\Source\\D2Common/CmnItems.h", 0x6DC);
     if (ITEMS_CheckBodyLocation(pCursorItem, gnHoverBodyLoc) && ITEMS_CheckRequirements(pCursorItem, CUNIT_GetPlayerUnit(), 0, 0, 0, 0))
     {
         INV_DrawSlotFrame(&gaCompGrids[gnHoverBodyLoc], 1);
@@ -2285,7 +2285,7 @@ void __cdecl INV_DrawEquippedItems()
         pOther=0;
         pItem=INVENTORY_GetItemFromBodyLoc(pInventory,nBodyLoc);
         if(!pItem)continue;
-        ITEMS_GetDimensions(pItem,&nWidth,&nHeight,gszCmnItemsH,0x6DC);
+        ITEMS_GetDimensions(pItem,&nWidth,&nHeight,"d:\\diablo2\\Diablo2\\Source\\D2Common/CmnItems.h",0x6DC);
         int bDualWield=INVENTORY_GetWieldType(pPlayer,pInventory)==2;
         switch(nBodyLoc)
         {
@@ -2323,7 +2323,7 @@ void __cdecl INV_DrawEquippedItems()
             if(CURSOR_GetCursorState()==8)INV_DrawSlotFrame(&gaCompGrids[nBodyLoc],0);
             else INV_DrawSlotFrame(&gaCompGrids[nBodyLoc],1); // 0x00483A70
             GFX_DrawItemCel(pItem,nX,nY);
-            if(ITEMS_CheckIfSocketable(pItem) && ITEMS_GetMaxSockets(pItem)>0 && ITEMS_CheckItemFlag(pItem,0x800,0x673,gszInvCpp))
+            if(ITEMS_CheckIfSocketable(pItem) && ITEMS_GetMaxSockets(pItem)>0 && ITEMS_CheckItemFlag(pItem,0x800,0x673,".\\UI\\inv.cpp"))
                 INV_DrawItemSockets(pItem,&gtPlayerInvGrid,nX,nY);
         }
         else
@@ -2332,7 +2332,7 @@ void __cdecl INV_DrawEquippedItems()
             {
                 if (ITEMS_CheckRequirements(pItem,pPlayer,0,0,0,0) && !ITEM_IsItemActionBlocked(pItem) && ITEMS_CanBeEquipped(pItem))
                 {
-                    if(!ITEMS_CheckItemFlag(pItem,0x10,0x682,gszInvCpp))INV_DrawSlotFrame(&gaCompGrids[nBodyLoc],4);
+                    if(!ITEMS_CheckItemFlag(pItem,0x10,0x682,".\\UI\\inv.cpp"))INV_DrawSlotFrame(&gaCompGrids[nBodyLoc],4);
                 }
                 else
                 {
@@ -2463,8 +2463,7 @@ static void __stdcall INV_AppendQuantity(D2ItemsTxt* pItemsTxt, D2UnitStrc* pIte
     if (STATLIST_UnitGetStatValue(pItem, STAT_QUANTITY, 0) > 0)
     {
         sub_005267E0(pText, D2LANG_GetStringFromTblIndex(0xD86));
-// build: symbol ?gszFormatLd@* 0x006D9BE8
-        SStrPrintf(szNumber, 10, gszFormatLd, STATLIST_UnitGetStatValue(pItem, STAT_QUANTITY, 0));
+        SStrPrintf(szNumber, 10, "%ld", STATLIST_UnitGetStatValue(pItem, STAT_QUANTITY, 0));
         sub_00526F20(wszNumber, szNumber, 9);
         sub_00526700(pText, pColorStart);
         sub_00526700(pText, wszNumber);
@@ -2977,7 +2976,7 @@ static void __stdcall INV_AppendStackQuantity(D2UnitStrc* pItem, Unicode* pText)
     if (STATLIST_UnitGetStatValue(pItem, STAT_QUANTITY, 0) > 0 || ITEMS_GetTotalMaxStack(pItem) > 0)
     {
         sub_005267E0(pText, D2LANG_GetStringFromTblIndex(0xD86));
-        SStrPrintf(szNumber, 10, gszFormatLd, STATLIST_UnitGetStatValue(pItem, STAT_QUANTITY, 0));
+        SStrPrintf(szNumber, 10, "%ld", STATLIST_UnitGetStatValue(pItem, STAT_QUANTITY, 0));
         sub_00526F20(wszNumber, szNumber, 9);
         sub_00526700(pText, pColorStart);
         sub_00526700(pText, wszNumber);
@@ -3083,8 +3082,7 @@ static void __stdcall INV_AppendItemFormulaText(D2UnitStrc* pItem, D2ItemsTxt* p
             break;
         }
         sub_005267E0(pBuffer, D2LANG_GetStringFromTblIndex(pRecord->wStringId));
-// build: symbol ?gszFormatLd@* 0x006D9BE8
-        SStrPrintf(szValue, 10, gszFormatLd, nValue);
+        SStrPrintf(szValue, 10, "%ld", nValue);
         sub_00526F20_ToUnicode(wszValue, szValue, 9);
         sub_00526700(pBuffer, pSeparator);
         sub_00526700(pBuffer, wszValue);
@@ -3098,7 +3096,7 @@ static void __stdcall INV_AppendItemFormulaText(D2UnitStrc* pItem, D2ItemsTxt* p
         Unicode wszValue[10];
         int nValue = ITEMMODS_EvaluateItemFormula(pPlayer, pItem, pRecord->dwCalc[0]);
         sub_005267E0(pBuffer, D2LANG_GetStringFromTblIndex(pRecord->wStringId));
-        SStrPrintf(szValue, 10, gszFormatLd, nValue);
+        SStrPrintf(szValue, 10, "%ld", nValue);
         sub_00526F20_ToUnicode(wszValue, szValue, 9);
         sub_00526700(pBuffer, pSeparator);
         sub_00526700(pBuffer, wszValue);
@@ -3179,8 +3177,7 @@ static void __stdcall INV_AppendSocketedGemLetters(Unicode* pText, D2UnitStrc* p
     }
     if (bAny)
     {
-// build: symbol ?gszQuote@* 0x006D9BF4
-        UNICODE_ToUnicode(wszLetter, gszQuote, 5);
+        UNICODE_ToUnicode(wszLetter, "'", 5);
         sub_00526700(pText, wszLetter);
         sub_00526700(pText, pColorEnd);
     }

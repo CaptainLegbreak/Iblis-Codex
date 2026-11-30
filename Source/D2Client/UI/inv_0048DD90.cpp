@@ -611,7 +611,7 @@ static void __stdcall INV_AppendQuantity(D2ItemsTxt* pItemsTxt, D2UnitStrc* pIte
     if (STATLIST_UnitGetStatValue(pItem, STAT_QUANTITY, 0) > 0)
     {
         sub_005267E0(pText, D2LANG_GetStringFromTblIndex(0xD86));
-        SStrPrintf((char*)szNumber, 10, gszFormatLd, STATLIST_UnitGetStatValue(pItem, STAT_QUANTITY, 0));
+        SStrPrintf((char*)szNumber, 10, "%ld", STATLIST_UnitGetStatValue(pItem, STAT_QUANTITY, 0));
         Unicode::win2Unicode(W(&wszNumber), (char*)szNumber, 9);
         Unicode::strcat(pText, pColorStart);
         Unicode::strcat(pText, W(&wszNumber));
@@ -758,7 +758,7 @@ static void __stdcall INV_AppendStackQuantity(D2UnitStrc* pItem, Unicode* pText)
     if (STATLIST_UnitGetStatValue(pItem, STAT_QUANTITY, 0) > 0 || ITEMS_GetTotalMaxStack(pItem) > 0)
     {
         sub_005267E0(pText, D2LANG_GetStringFromTblIndex(0xD86));
-        SStrPrintf((char*)szNumber, 10, gszFormatLd, STATLIST_UnitGetStatValue(pItem, STAT_QUANTITY, 0));
+        SStrPrintf((char*)szNumber, 10, "%ld", STATLIST_UnitGetStatValue(pItem, STAT_QUANTITY, 0));
         Unicode::win2Unicode(W(&wszNumber), (char*)szNumber, 9);
         Unicode::strcat(pText, pColorStart);
         Unicode::strcat(pText, W(&wszNumber));
@@ -898,7 +898,7 @@ static void __stdcall INV_AppendItemFormulaText(D2UnitStrc* pItem, D2ItemsTxt* p
             break;
         }
         sub_005267E0(pBuffer, D2LANG_GetStringFromTblIndex(pRecord->wStringId));
-        SStrPrintf((char*)szValue, 10, gszFormatLd, nValue);
+        SStrPrintf((char*)szValue, 10, "%ld", nValue);
         Unicode::win2Unicode(W(wszValue), (char*)szValue, 9);
         Unicode::strcat(pBuffer, pSeparator);
         Unicode::strcat(pBuffer, W(wszValue));
@@ -912,7 +912,7 @@ static void __stdcall INV_AppendItemFormulaText(D2UnitStrc* pItem, D2ItemsTxt* p
         unsigned int wszValue[5];
         int nValue = ITEMMODS_EvaluateItemFormula(pPlayer, pItem, pRecord->dwCalc[0]);
         sub_005267E0(pBuffer, D2LANG_GetStringFromTblIndex(pRecord->wStringId));
-        SStrPrintf((char*)szValue, 10, gszFormatLd, nValue);
+        SStrPrintf((char*)szValue, 10, "%ld", nValue);
         Unicode::win2Unicode(W(wszValue), (char*)szValue, 9);
         Unicode::strcat(pBuffer, pSeparator);
         Unicode::strcat(pBuffer, W(wszValue));
@@ -981,7 +981,7 @@ static void __stdcall INV_AppendSocketedGemLetters(Unicode* pText, D2UnitStrc* p
     }
     if (bAny)
     {
-        UNICODE_ToUnicode(W(wszLetter), gszQuote, 5);
+        UNICODE_ToUnicode(W(wszLetter), "'", 5);
         Unicode::strcat(pText, W(wszLetter));
         Unicode::strcat(pText, pColorEnd);
     }
