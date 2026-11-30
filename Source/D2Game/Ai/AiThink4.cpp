@@ -941,7 +941,7 @@ enum D2C_M422FingerMageAi
     FINGERMAGE_AI_PARAM_IDLE_FRAMES = 7,
 };
 
-extern D2CoordStrc gaHighPriestSkillOffsets[]; // 0x006E337C
+extern const D2CoordStrc gaHighPriestSkillOffsets[]; // 0x006E337C
 
 static inline D2AiControlStrc* AIGENERAL_GetAiControlFromUnitInline(D2UnitStrc* pUnit)
 {

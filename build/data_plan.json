@@ -82038,14 +82038,14 @@
    "va": "0x006E117C"
   },
   {
-   "alias": true,
-   "cname": "gData_006E19B0",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "?gpfnObjectEventFunctions@@3PAP6IXPAUD2GameStrc@@PAUD2UnitStrc@@@ZA",
+   "decorated": null,
    "file": "Source/D2Game/OBJECTS/ObjMode.cpp",
    "form": "declared",
-   "fwd": "extern \"C\" const EventCallbackFunction gData_006E19B0[15]; // 0x006E19B0",
-   "head": "extern \"C\" const EventCallbackFunction gData_006E19B0[15] = ",
+   "fwd": null,
+   "head": "extern const EventCallbackFunction gpfnObjectEventFunctions[15] = ",
    "model": {
     "elem": {
      "fn": true,
@@ -82160,7 +82160,7 @@
    "size": 60,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006E19B0\n#pragma comment(linker, \"/alternatename:?gpfnObjectEventFunctions@@3PAP6IXPAUD2GameStrc@@PAUD2UnitStrc@@@ZA=_gData_006E19B0\")",
+   "tail": "; // 0x006E19B0",
    "type": "EventCallbackFunction",
    "va": "0x006E19B0"
   },
@@ -103883,15 +103883,15 @@
    "va": "0x006E33E0"
   },
   {
-   "alias": true,
-   "cname": "gData_006E337C",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "?gaHighPriestSkillOffsets@@3PAUD2CoordStrc@@A",
+   "decorated": null,
    "file": "Source/D2Game/Ai/AiThink4.cpp",
    "fill": 4,
    "form": "declared",
-   "fwd": "extern \"C\" const D2CoordStrc gData_006E337C[4]; // 0x006E337C",
-   "head": "extern \"C\" const D2CoordStrc gData_006E337C[4] = ",
+   "fwd": null,
+   "head": "extern const D2CoordStrc gaHighPriestSkillOffsets[4] = ",
    "model": {
     "elem": {
      "k": "struct",
@@ -103930,7 +103930,7 @@
    "size": 32,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006E337C\n#pragma comment(linker, \"/alternatename:?gaHighPriestSkillOffsets@@3PAUD2CoordStrc@@A=_gData_006E337C\")",
+   "tail": "; // 0x006E337C",
    "type": "D2CoordStrc",
    "va": "0x006E337C",
    "zero_tail": 4
