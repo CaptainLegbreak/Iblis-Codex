@@ -2372,11 +2372,7 @@ void __cdecl MAINMENUS_ClearLaunchState()
 }
 
 // build: symbol @CHATDLG_SetMainControlState@* 0x0043DAD0
-extern "C" int __fastcall CHATDLG_SetMainControlState(int value)
-{
-    sub_004F9740_ControlFlag(gControl, value);
-    return 1;
-}
+extern "C" int __fastcall CHATDLG_SetMainControlState(int value);
 
 extern int gnSlotCount; // 0x0077998C
 

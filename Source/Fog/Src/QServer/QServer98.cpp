@@ -40,7 +40,7 @@ int __stdcall sub_006C9B76_Bind(unsigned int nSocket, const D2SockAddrInStrc* pA
 int __stdcall sub_006C9B70_Listen(unsigned int nSocket, int nBacklog); // 0x006C9B70
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);
 int __stdcall sub_006C9B6A_Accept(int,D2SocketAddressStrc*,int*); // 0x006C9B6A
-void __stdcall sub_006C9B7C_SetLastSocketError(int); // 0x006C9B7C
+extern "C" void __stdcall WSASetLastError(int); // 0x006C9B7C
 int __cdecl sub_006823FD_Format(char*,const char*,...); // 0x006823FD
 extern const char gszSource[]; // 0x006FCB1C
 extern const char gszHack[]; // 0x006FC4A8
@@ -170,7 +170,7 @@ void __cdecl QSERVER98_ServerThread(D2QueueServerStrc* server)
                 while(!bDone)
                 {
 
-                    sub_006C9B7C_SetLastSocketError(0);
+                    WSASetLastError(0);
                     EnterCriticalSection(&server->tLock);
                     int accepted=sub_006C9B6A_Accept(socket,&buffers.address,&addressLength);
                     if(accepted==-1) {
