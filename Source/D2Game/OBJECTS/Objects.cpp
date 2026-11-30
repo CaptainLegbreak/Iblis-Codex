@@ -296,9 +296,9 @@ extern int gnBasketClusterIdCount; // 0x00731D98
 struct D2ItemDropStrc;
 
 
-extern int gaDirectionX_00731B7C[]; // 0x00731B7C
+extern int gnObjectSpawnOffsetsX[]; // 0x00731B7C
 
-extern int gaDirectionY_00731B9C[]; // 0x00731B9C
+extern int gnObjectSpawnOffsetsY[]; // 0x00731B9C
 
 #define D2_MAX(a,b) ((a)>(b)?(a):(b))
 
@@ -1489,8 +1489,8 @@ void __fastcall OBJECTS_InitFunction46_TrappedSoulPlaceHolder(D2ObjInitFnStrc* o
                 while(!placed) {
                     if(tries>=maximum) break;
                     int direction=OBJECTS_RollLimited_Inline(&control->pSeed,8);
-                    xy.nX+=2*(OBJECTS_RollLimited_Inline(&control->pSeed,distance)+distance)*gaDirectionX_00731B7C[direction];
-                    xy.nY+=2*(OBJECTS_RollLimited_Inline(&control->pSeed,distance)+distance)*gaDirectionY_00731B9C[direction];
+                    xy.nX+=2*(OBJECTS_RollLimited_Inline(&control->pSeed,distance)+distance)*gnObjectSpawnOffsetsX[direction];
+                    xy.nY+=2*(OBJECTS_RollLimited_Inline(&control->pSeed,distance)+distance)*gnObjectSpawnOffsetsY[direction];
                     coord.nX=xy.nX;coord.nY=xy.nY;
                     placed=OBJECTS_CanPlaceObjectWithClearance(op->pRoom,3,&room,&coord,3);
                     ++tries;

@@ -39,7 +39,7 @@ extern unsigned char* gpGlideSpriteBufferB_0087F0CC; // 0x0087F0CC
 
 extern D2GlideTexDimsStrc gaGlideAspectTexDims[7]; // 0x0072F278
 
-void* gpGlideBuffer_0087F0C8; // 0x0087F0C8
+unsigned char* gpGlideSpriteBufferA; // 0x0087F0C8
 
 void* gpGlideSpriteBufferB; // 0x0087F0CC
 
@@ -99,10 +99,10 @@ int gnGlideSmackTexAddrB;                                                       
 // 0x0050A0C0
 void __cdecl GLSPRITE_FreeSpriteBuffers()
 {
-    if (gpGlideBuffer_0087F0C8)
+    if (gpGlideSpriteBufferA)
     {
-        FOG_Free(gpGlideBuffer_0087F0C8, ".\\Src\\glSprite.cpp", 0x74, 0);
-        gpGlideBuffer_0087F0C8 = 0;
+        FOG_Free(gpGlideSpriteBufferA, ".\\Src\\glSprite.cpp", 0x74, 0);
+        gpGlideSpriteBufferA = 0;
     }
     if (gpGlideSpriteBufferB)
     {
