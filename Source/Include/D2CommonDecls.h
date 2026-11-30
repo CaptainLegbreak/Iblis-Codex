@@ -87,9 +87,9 @@ void __fastcall DATATBLS_FreeAutomap(); // 0x006200D0
 int __stdcall UNITS_HasCollision(D2UnitStrc* pUnit); // 0x006219C0
 bool __fastcall UNITS_CheckIfObjectOrientationIs1(D2UnitStrc* ptUnit); // 0x00621AC0
 D2UnitStrc* __stdcall UNITS_GetEquippedWeaponFromMonster(D2UnitStrc* pMonster); // 0x00622830
-void __stdcall sub_00622E90_Nop(D2UnitStrc* pUnit, int a2); // 0x00622E90
+void __stdcall sub_00622E90_Nop(D2UnitStrc* pUnit, int); // 0x00622E90
 int __stdcall UNITS_GetStashGoldLimit(int nUnused); // 0x00623460
-void __stdcall UNITS_MergeDualWieldWeaponStatLists(D2UnitStrc* pUnit, int a2); // 0x00623C80
+void __stdcall UNITS_MergeDualWieldWeaponStatLists(D2UnitStrc* pUnit, int); // 0x00623C80
 int __stdcall STATLIST_GetBaseStatValueByLayer(D2StatListStrc* pStatList, int nStatId, unsigned short nLayer); // 0x006254E0
 void __stdcall D2Common_10534(D2UnitStrc* pUnit); // 0x00625A00
 void __stdcall STATLIST_ToggleState(D2UnitStrc* pUnit, int nState, int bSet); // 0x00625A70
