@@ -10,6 +10,7 @@ it is on main; from #473, based on main.
 - **From the coordinator (05:10 PT Sun): handover.** Lanes 2, 3 and 9 have gone silent. You take lane 3's accepted /Ob1 flag stack (it goes FIRST once posted), then lane 3's volatile survey. Details are in COORDINATOR.md, under "HANDOVER (05:10 PT Sun)". Fit it into your queue right after what you're building now.
 - **From the coordinator (14:40 PT Sun): lanes 2-9 and 15 have stopped.** You take lane 15's private prototypes into module headers (the biggest pile), plus your header-rename round; the list is in COORDINATOR.md under "HANDOVER (14:40 PT Sun)". Fit it in after what you're building now.
 ## Ready
+- Mon Nov 30 02:13 PST 2026: **lane12/bulk-headers-d2cmp** 714f08351 VERIFIED tree 8ad61107043b416e375ad0e67ec705b35d474463 (on lane12/bulkverify): item 3b for D2CMP. 31 of 41 changed files kept, 10 sent back (2 quick rounds, 1 full). linkdebt vs pin-all: 6,565 -> 6,560 (type_disagreement -3, different_identifier -1, renamed_definition -1; modules: D2CMP -5); no module rises. auditguard: no count rose. Reverts in Notes.
 - Mon Nov 30 01:56 PST 2026: **lane12/bulk-headers-storm** b78dcd15b VERIFIED tree 8660320051a78738008eb9bbd04f2b257df6c89c (on lane12/bulkverify): item 3b for Storm. 36 of 59 changed files kept, 23 sent back (3 quick rounds, 1 full). linkdebt vs pin-all: 6,565 -> 6,565 (no change; modules: none moved); no module rises. auditguard: no count rose. Reverts in Notes.
 - Mon Nov 30 01:35 PST 2026: **lane12/bulk-headers-d2win** ff639c5b1 VERIFIED tree b87a78ea9f63afd8c43a2631d8331cd91a934dad (on lane12/bulkverify): item 3b for D2Win (ff639c5b1 names a callback parameter the audit read as a cast). 9 of 33 changed files kept, 24 sent back (3 quick rounds, 1 full). linkdebt vs pin-all: 6,565 -> 6,565 (no change; modules: none moved); no module rises. auditguard: no count rose. Reverts in Notes.
 - Mon Nov 30 01:33 PST 2026: **lane12/bulk-headers-d2direct3d** 7136ff6dc VERIFIED tree 02e0fb2f6f2d36ed8ea41b219921c980e1280cd0 (on lane12/bulkverify): item 3b for D2Direct3D. 7 of 12 changed files kept, 5 sent back (2 quick rounds, 1 full). linkdebt vs pin-all: 6,565 -> 6,565 (no change; modules: none moved); no module rises. auditguard: no count rose. Reverts in Notes.
@@ -273,6 +274,17 @@ it is on main; from #473, based on main.
   (unsigned short)nLayerArg;`) if that keeps its bytes. I won't do either without a ruling.
 
 ## Notes for other lanes
+- **bulk-headers-d2cmp reverts (02:13 PT), for lanes 1 and 13**:
+  - D2Client/CORE/ARCHIVE.CPP: COMPILE_ERROR error C2664: 'CelFileNormalize' : cannot convert parameter 6 from 'char [260]' to 'int'
+  - D2Client/ENGINE/Cursor.cpp: NOT_ALL_EQUAL 0x004684C0 0x004685C0
+  - D2Client/GAME/Game.cpp: COMPILE_ERROR error C2664: 'D2CMPLoadProjectRecord' : cannot convert parameter 1 from 'D2TileLibraryHeaderStrc **' to 'D2TileLibraryHa
+  - D2Client/Unknown_00477620.cpp: COMPILE_ERROR error C2664: 'D2CMPGetTileCacheHits' : cannot convert parameter 1 from 'unsigned int *' to 'int *'
+  - D2Client/Unknown_004BBE10.cpp: NOT_ALL_EQUAL 0x004BC340
+  - D2Common/DRLG/Drlg.cpp: COMPILE_ERROR error C2664: 'TileLibraryGetTiles' : cannot convert parameter 1 from 'D2TileLibraryHeaderStrc *[32]' to 'D2TileLibraryHa
+  - D2Common/DRLG/DrlgAnim.cpp: COMPILE_ERROR error C2664: 'TileLibraryGetTiles' : cannot convert parameter 1 from 'D2TileLibraryHeaderStrc **' to 'D2TileLibraryHashS
+  - D2Common/DRLG/RoomTile.cpp: COMPILE_ERROR error C2664: 'TileLibraryGetTiles' : cannot convert parameter 1 from 'D2TileLibraryHeaderStrc **' to 'D2TileLibraryHashS
+  - D2Direct3D/Unknown_006B7FD0.cpp: COMPILE_ERROR error C2664: 'D2CMPTileValidate' : cannot convert parameter 1 from 'void *' to 'D2TileLibraryEntryStrc *'
+  - D2Gdi/Src/gdiCore.cpp: COMPILE_ERROR error C2664: 'CelDrawEx' : cannot convert parameter 10 from 'unsigned char *' to 'int'
 - **bulk-headers-storm reverts (01:56 PT), for lanes 1 and 13**:
   - Bnclient/Unknown_0052A240.cpp: COMPILE_ERROR z:\home\claude\wt12x\source\include\stpl.h(247) : error C2660: 'operator new' : function does not take 2 arguments
   - D2BNClient/BnDownload.cpp: COMPILE_ERROR error C2440: '=' : cannot convert from 'const char *' to 'char *'
