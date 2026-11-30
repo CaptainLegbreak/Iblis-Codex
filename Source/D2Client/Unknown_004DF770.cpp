@@ -57,10 +57,6 @@ extern D2NpcSoundStrc gaNpcSounds[];                                            
 
 void __fastcall SOUNDINST_UpdateSoundSlot(D2SlotStrc* pSlot); // 0x004DFC20
 
-void __fastcall D2SOUND_SetSoundNoLoop(D2SoundStrc* pSound, int nValue); // 0x00515A30
-
-void __fastcall D2SOUND_SetSoundLoopStart(D2SoundStrc* pSound, int nValue); // 0x00515A60
-
 extern "C" int __cdecl memcmp(const void* pA, const void* pB, unsigned int nSize);
 
 

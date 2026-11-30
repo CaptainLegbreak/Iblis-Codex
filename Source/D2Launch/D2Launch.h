@@ -182,7 +182,7 @@ void __cdecl CHATDLG_DestroyProfileControls(); // 0x00443E10
 void __cdecl D2SOUND_StopChannel(); // 0x00514930
 void __cdecl D2SOUNDFAST_FadeOutWaves(); // 0x00515020
 void __cdecl CLIENT_Release(); // 0x0052A7E0
-void __fastcall D2SOUND_SetStreamChannelValue(int nArg); // 0x005148F0
+void __fastcall D2SOUND_SetStreamChannelValue(int nValue); // 0x005148F0
 int __fastcall FOG_GetSavePath(char* szPath, int nSize); // 0x00407050
 void __fastcall sub_0040B3C0(void* pMemory, const char* szFile, int nLine, int n0); // 0x0040B3C0
 void __fastcall MAINMENUS_ShowTextBox(const Unicode* pText, void (__cdecl* pfnDone)()); // 0x00433460
@@ -202,7 +202,7 @@ void __fastcall sub_004FDD50_SetMaxLength(D2WinControlStrc* pControl, int nLengt
 void __fastcall sub_004FDDD0_LinkTab(D2WinControlStrc* pControl, D2WinControlStrc* pNext); // 0x004FDDD0
 void __fastcall sub_004FFE10_SetTextA(D2WinControlStrc* pControl, const char* szText); // 0x004FFE10
 void __fastcall D2SOUNDSMP_SetMasterVolume(int nVolume); // 0x00515CE0
-void __fastcall D2SOUNDSMP_FadeOutMasterVolume(int nArg); // 0x00515F50
+void __fastcall D2SOUNDSMP_FadeOutMasterVolume(int nTime); // 0x00515F50
 char* __fastcall UNICODE_ToUtf8(char* szDest, const Unicode* pSource, int nMaxLength); // 0x005263E0
 void __stdcall D2Win_10030_CONTROL_ToggleFourthFlag(D2WinControlStrc* pControl, int bSet); // 0x004FA420
 void __stdcall MCPCONNECT_SetPacket(const char* pData, int nSize); // 0x00449E70
