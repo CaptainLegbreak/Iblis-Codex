@@ -700,9 +700,9 @@ extern D2CelFileStrc* gpCellFile_0077BC24; // 0x0077BC24
 
 int __stdcall CHATDLG_ClearSelection(int nArg1, int nArg2, int nArg3); // 0x0043DBA0
 
-int __stdcall CHATDLG_OnWaitTick(SMSGHANDLER_PARAMS* pMsg); // 0x0043DBC0
+int __stdcall CHATDLG_OnWaitTick(int nArg); // 0x0043DBC0
 
-int __stdcall CHATDLG_OnReceiveTick(SMSGHANDLER_PARAMS* pMsg); // 0x0043DBF0
+int __stdcall CHATDLG_OnReceiveTick(int nArg); // 0x0043DBF0
 
 struct D2CompositeUnitStrc;
 
@@ -1519,7 +1519,7 @@ void __cdecl CHATDLG_ActivateChatEdit()
 }
 
 // 0x0043D9A0
-int __stdcall CHATDLG_OnRealmConnectCancel(SMSGHANDLER_PARAMS* pMsg)
+int __stdcall CHATDLG_OnRealmConnectCancel(int nArg)
 {
     gfRealmConnectCancelled = 1;
     return 1;
@@ -1638,7 +1638,7 @@ int __stdcall CHATDLG_ClearSelection(int nArg1, int nArg2, int nArg3)
 }
 
 // 0x0043DBC0
-int __stdcall CHATDLG_OnWaitTick(SMSGHANDLER_PARAMS* pMsg)
+int __stdcall CHATDLG_OnWaitTick(int nArg)
 {
     if (!WaitForSingleObject((void*)GAME_GetWaitHandle(), 0) || gfRealmConnectCancelled)
         D2Win_StopMessageLoop();
@@ -1646,7 +1646,7 @@ int __stdcall CHATDLG_OnWaitTick(SMSGHANDLER_PARAMS* pMsg)
 }
 
 // 0x0043DBF0
-int __stdcall CHATDLG_OnReceiveTick(SMSGHANDLER_PARAMS* pMsg)
+int __stdcall CHATDLG_OnReceiveTick(int nArg)
 {
     WINMAIN_PollMcpConnection();
 // build: symbol ?MCPCONNECT_QueryAddress@* 0x00449B30
