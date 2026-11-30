@@ -10,6 +10,7 @@ it is on main; from #473, based on main.
 - **From the coordinator (05:10 PT Sun): handover.** Lanes 2, 3 and 9 have gone silent. You take lane 3's accepted /Ob1 flag stack (it goes FIRST once posted), then lane 3's volatile survey. Details are in COORDINATOR.md, under "HANDOVER (05:10 PT Sun)". Fit it into your queue right after what you're building now.
 - **From the coordinator (14:40 PT Sun): lanes 2-9 and 15 have stopped.** You take lane 15's private prototypes into module headers (the biggest pile), plus your header-rename round; the list is in COORDINATOR.md under "HANDOVER (14:40 PT Sun)". Fit it in after what you're building now.
 ## Ready
+- Mon Nov 30 12:53 PST 2026: **lane12/bulk-headers-d2cmp-2** bb50a10e0 VERIFIED tree 7836ffe55e99767821795a803b9636eefde0b510 (on lane12/bulkverify-3): item 3b for D2CMP. 31 of 41 changed files kept, 10 sent back (2 quick rounds, 1 full). linkdebt vs main #562: 5,424 -> 5,422 (different_identifier -1, renamed_definition -1; modules: D2CMP -2); no module rises. auditguard: no count rose. Reverts in Notes.
 - Mon Nov 30 12:35 PST 2026: **lane12/bulk-headers-fog-2** 39927382a VERIFIED tree a7264dba91b7cf0c45f853ff19d29ab420c32379 (on lane12/bulkverify-3): item 3b for Fog. 117 of 146 changed files kept, 29 sent back (4 quick rounds, 1 full). linkdebt vs main #562: 5,424 -> 5,424 (no change; modules: none moved); no module rises. auditguard: no count rose. Reverts in Notes.
 - Mon Nov 30 12:12 PST 2026: **lane12/bulk-headers-d2multi-2** 98890fb2f VERIFIED tree b6621cda90d55445c46dc8b2f111ab4866056586 (on lane12/bulkverify-3): item 3b for D2Multi. 10 of 11 changed files kept, 1 sent back (2 quick rounds, 1 full). linkdebt vs main #562: 5,424 -> 5,423 (different_identifier -2, local_copy +1; modules: D2Multi -1); no module rises. auditguard: no count rose. Reverts in Notes.
 - Mon Nov 30 12:07 PST 2026: **lane12/bulk-headers-d2win-2** 72a1acfcb VERIFIED tree a96bc7877286497f59012b682b5848269499f79f (on lane12/bulkverify-3): item 3b for D2Win, rerun on #562 (72a1acfcb names a callback parameter the audit read as a cast). 10 of 33 changed files kept, 23 sent back (3 quick rounds, 1 full). linkdebt vs main #562: 5,424 -> 5,424 (no change; modules: none moved); no module rises. auditguard: no count rose. Reverts in Notes.
@@ -236,6 +237,17 @@ it is on main; from #473, based on main.
   (unsigned short)nLayerArg;`) if that keeps its bytes. I won't do either without a ruling.
 
 ## Notes for other lanes
+- **bulk-headers-d2cmp reverts (12:53 PT), for lanes 1 and 13**:
+  - D2Client/CORE/ARCHIVE.CPP: COMPILE_ERROR error C2664: 'CelFileNormalize' : cannot convert parameter 6 from 'char [260]' to 'int'
+  - D2Client/ENGINE/Cursor.cpp: NOT_ALL_EQUAL 0x004684C0 0x004685C0
+  - D2Client/GAME/Game.cpp: COMPILE_ERROR error C2664: 'D2CMPLoadProjectRecord' : cannot convert parameter 1 from 'D2TileLibraryHeaderStrc **' to 'D2TileLibraryHa
+  - D2Client/Unknown_00477620.cpp: COMPILE_ERROR error C2664: 'D2CMPGetTileCacheHits' : cannot convert parameter 1 from 'unsigned int *' to 'int *'
+  - D2Client/Unknown_004BBE10.cpp: NOT_ALL_EQUAL 0x004BC340
+  - D2Common/DRLG/Drlg.cpp: COMPILE_ERROR error C2664: 'TileLibraryGetTiles' : cannot convert parameter 1 from 'D2TileLibraryHeaderStrc *[32]' to 'D2TileLibraryHa
+  - D2Common/DRLG/DrlgAnim.cpp: COMPILE_ERROR error C2664: 'TileLibraryGetTiles' : cannot convert parameter 1 from 'D2TileLibraryHeaderStrc **' to 'D2TileLibraryHashS
+  - D2Common/DRLG/RoomTile.cpp: COMPILE_ERROR error C2664: 'TileLibraryGetTiles' : cannot convert parameter 1 from 'D2TileLibraryHeaderStrc **' to 'D2TileLibraryHashS
+  - D2Direct3D/Unknown_006B7FD0.cpp: COMPILE_ERROR error C2664: 'D2CMPTileValidate' : cannot convert parameter 1 from 'void *' to 'D2TileLibraryEntryStrc *'
+  - D2Gdi/Src/gdiCore.cpp: COMPILE_ERROR error C2664: 'CelDrawEx' : cannot convert parameter 10 from 'unsigned char *' to 'int'
 - **bulk-headers-fog reverts (12:35 PT), for lanes 1 and 13**:
   - D2CMP/D2CMP.h (via D2CMP/SRC/SpriteCache.cpp): COMPILE_ERROR error C2668: 'FOG_AsyncDataLoadFileEx' : ambiguous call to overloaded function
   - D2CMP/SRC/SpriteCache.cpp: COMPILE_ERROR error C2664: 'FOG_AsyncDataLoadFileEx' : cannot convert parameter 7 from 'D2CmpLoadDescStrc *' to 'AsyncDataLoadFileCall
