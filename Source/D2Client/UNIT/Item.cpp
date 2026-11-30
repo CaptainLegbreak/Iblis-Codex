@@ -47,7 +47,6 @@ struct D2SkillsTxt;
 struct D2UnitEventArgsStrc;
 
 
-struct D2PanelGfxStrc;
 
 struct D2TimedHintStrc;
 
@@ -118,13 +117,6 @@ int __stdcall sub_006287A0_TestFlags(unsigned int dwFlags, unsigned int dwMask);
 
 void __stdcall D2COMMON_10160_PathUpdateDirection(D2DynamicPathStrc* pDynamicPath, unsigned char bDir); // 0x00648820
 
-struct D2PanelGfxStrc
-{
-    int unk0x00[15];
-    int f_3C;
-    int unk0x40[2];
-};
-
 #include "D2ClientTimedHint.h"
 
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
@@ -165,13 +157,13 @@ int __fastcall sub_004B9A00(int nSoundId, D2UnitStrc* pUnit, int nArg2, int nArg
 
 void __cdecl USEITEM_DrawUseItemPanel(); // 0x004BFDD0
 
-int __fastcall sub_004DBB50(D2PanelGfxStrc* pGfx, D2UnitStrc* pUnit, int nArg3, int nArg4, int nArg5, int* pOut, int nArg7, int nArg8); // 0x004DBB50
+int __fastcall sub_004DBB50(D2GfxDataStrc* pGfx, D2UnitStrc* pUnit, int nArg3, int nArg4, int nArg5, int* pOut, int nArg7, int nArg8); // 0x004DBB50
 
 void __fastcall GFXUTIL_GetUnitCelSize(D2UnitStrc* pUnit, int nArg40, int nArg0, unsigned int* pWidth, unsigned int* pHeight); // 0x004DBEA0
 
 int __fastcall CUNITEVENT_AddCltUnitEvent(void* pArg1, int nArg2, int nArg3, int nArg4, void* pfnCallback, int nArg6, int nArg7); // 0x004DC110
 
-int __stdcall D2CMPSpriteValidate(D2PanelGfxStrc* pGfx, int nArg2, int nArg3); // 0x006001F0
+int __stdcall D2CMPSpriteValidate(D2GfxDataStrc* pGfx, int nArg2, int nArg3); // 0x006001F0
 
 D2TileStrc* __stdcall DUNGEON_GetTileDataFromAct(void* pAct); // 0x00619720
 
