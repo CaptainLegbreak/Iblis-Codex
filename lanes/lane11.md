@@ -9,6 +9,8 @@ Lane 11's part of COORDINATOR "LANES 1 AND 11: NEW CHATS": (a) different_identif
 
 ### Ready
 
+- lane11/same-type-names-2 601b170d9 (on main #563 b2d239d89): 25 declarations take their definitions' names, same decorated type (D2Client, D2Game, D2Launch, D2Multi). **VERIFIED 915fa66d36b8bec878528bec15fc776f4affc0a1**; borrowed code 0, data 199 B, 14,927/14,927 placed. Link debt 5,307 -> 5,204 (different_identifier D2Client 1220->1156, D2Game 117->115, D2Launch 272->241, D2Multi 178->172); rose: none. auditguard: no rise. Clean against main #564 and same-type-names-1. Conflicts with lane12/bulk-headers-d2multi-2 (Unknown_004059D0.cpp) and lane12/bulk-rename-d2client-2 (Unknown_00482C70.cpp, Unknown_004F1430.cpp); left for the coordinator.
+
 - **lane11/same-type-names-1 1d9c530de, on main #562.** Declarations that spell a global differently from its definition while the types agree take the definition's name: gpD3DDevice_00970E78 -> gpDevice_00970E78 (D2Direct3D.h and four units, 12 refs), sgptDataTable -> sgptDataTables (D2Client.h, D2Common.h, D2Game.h, Missile.cpp, Unknown_004F4590.cpp), gdwGlobal_00779DA4 -> gfHasCharEntries, gpDrlgAct_007A0634 -> gpAct, gnStarFieldHeight_007A521C -> gnAutomapHeight, D2Sound's two EAX property-set GUIDs, d3dCore.cpp's gTextureError / gLocalError / gAgpError -> gszTextureMemoryFailed / gszLocalMemoryFailed / gszAgpMemoryFailed; and CharSel.cpp's three progressive-state bounds, defined by the plan as gnGlobal_007111CC/D0/D4, take the names every user declares (gnProgressiveStatesBottomWide, -Right, -Bottom: the last part of lane 2's lost data-names-defs). Each built alone; left: gtSymbolLockB_0098A6F0, gnWideWidth_0098A16C (a unit changes). namecount: no unit moves. Link debt (fresh compile, #562 -> branch): 5,424 -> 5,396; D2Direct3D placeholder 111 -> 99, D2Client, D2Launch, D2Sound different_identifier -2 to -6; rose: none. Audit guard: no count rose. **VERIFIED 0e6ba802e7d73a802b8a0406a9c9dadca7892cbf**, Game.exe identical, 14,927 / 14,927 placed, borrowed code 0, borrowed data 199 B (main's). Clean against #562, ph-decl-1 and ph-data-1.
 
 
@@ -235,6 +237,8 @@ Lane 11's part of COORDINATOR "LANES 1 AND 11: NEW CHATS": (a) different_identif
 - Sun Nov 29 21:27 PST 2026: **Question (pile 3):** where are names.json and Blizzard's lists in docs/names/? Neither is in main (#557), on coord, or in this workspace. If they are on your machine, could you push them (or say where)? Parked; doing backlog meanwhile.
 
 ### Status
+
+- 14:27 PT: same-type-names-2 Ready (VERIFIED 915fa66d). Left out sub_005165F0_ToDecibels (changes its unit) and sub_00674200_IsValid (clashes with Outdoors.cpp's static inline through D2Common.h). Next: COORDINATOR.md for new lane-11 items, then the rest of the same-type declarations.
 
 - 12:28 PT: ph-decl-1 and ph-data-1 are on main (#563); same-type-names-1 still Ready and clean on #563. No new lane-11 items or d2r-blizzard rows. Idle on names/data until one comes (lane 1 has taken D2Direct3D's debt).
 
