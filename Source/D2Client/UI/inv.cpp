@@ -495,7 +495,7 @@ extern void* gArchiveB; // 0x007BCC3C
 
 extern void* gUiArchive; // 0x007BCC30
 
-extern D2PanelLabelStrc gaPanelLabels[12]; // 0x006D9AE8
+extern const D2PanelLabelStrc gaPanelLabels[12]; // 0x006D9AE8
 
 extern void* gpBtnCel; // 0x007BEF7C
 

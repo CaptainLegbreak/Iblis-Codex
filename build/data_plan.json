@@ -16619,14 +16619,14 @@
    "va": "0x006DAE58"
   },
   {
-   "alias": true,
-   "cname": "gData_006DAE70",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "?gaLobBrackets@@3PAUD2LobBracketStrc@@A",
+   "decorated": null,
    "file": "Source/D2Client/SKILLS/SkillsBar.cpp",
    "form": "declared",
-   "fwd": "extern \"C\" const D2LobBracketStrc gData_006DAE70[2]; // 0x006DAE70",
-   "head": "extern \"C\" const D2LobBracketStrc gData_006DAE70[2] = ",
+   "fwd": null,
+   "head": "extern const D2LobBracketStrc gaLobBrackets[2] = ",
    "model": {
     "elem": {
      "k": "struct",
@@ -16675,7 +16675,7 @@
    "size": 24,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006DAE70\n#pragma comment(linker, \"/alternatename:?gaLobBrackets@@3PAUD2LobBracketStrc@@A=_gData_006DAE70\")",
+   "tail": "; // 0x006DAE70",
    "type": "D2LobBracketStrc",
    "va": "0x006DAE70"
   },
@@ -38944,15 +38944,15 @@
    "va": "0x006D4124"
   },
   {
-   "alias": true,
-   "cname": "gData_006D6C30",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "?gaszHashedFileNames@@3PAPBDA",
+   "decorated": null,
    "file": "Source/D2Client/ENGINE/Gfx.cpp",
    "fill": 5,
    "form": "declared",
-   "fwd": "extern \"C\" const char* const gData_006D6C30[5]; // 0x006D6C30",
-   "head": "extern \"C\" const char* const gData_006D6C30[5] = ",
+   "fwd": null,
+   "head": "extern const char* const gaszHashedFileNames[5] = ",
    "model": {
     "elem": {
      "fn": false,
@@ -39011,7 +39011,7 @@
    "size": 20,
    "stars": 1,
    "struct": null,
-   "tail": "; // 0x006D6C30\n#pragma comment(linker, \"/alternatename:?gaszHashedFileNames@@3PAPBDA=_gData_006D6C30\")",
+   "tail": "; // 0x006D6C30",
    "type": "char",
    "va": "0x006D6C30"
   },
@@ -39862,15 +39862,15 @@
    "va": "0x00726850"
   },
   {
-   "alias": true,
-   "cname": "gData_006D6E78",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "?gaWeatherLines@@3PAUD2WeatherLineStrc@@A",
+   "decorated": null,
    "file": "Source/D2Client/Unknown_00472210.cpp",
    "fill": 9,
    "form": "declared",
-   "fwd": "extern \"C\" const D2WeatherLineStrc gData_006D6E78[9]; // 0x006D6E78",
-   "head": "extern \"C\" const D2WeatherLineStrc gData_006D6E78[9] = ",
+   "fwd": null,
+   "head": "extern const D2WeatherLineStrc gaWeatherLines[9] = ",
    "model": {
     "elem": {
      "k": "struct",
@@ -39929,7 +39929,7 @@
    "size": 144,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006D6E78\n#pragma comment(linker, \"/alternatename:?gaWeatherLines@@3PAUD2WeatherLineStrc@@A=_gData_006D6E78\")",
+   "tail": "; // 0x006D6E78",
    "type": "D2WeatherLineStrc",
    "va": "0x006D6E78"
   },
@@ -40413,15 +40413,15 @@
    "va": "0x00712C50"
   },
   {
-   "alias": true,
-   "cname": "gData_006DBD70",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "?gaSetPropIds@@3PAHA",
+   "decorated": null,
    "file": "Source/D2Client/WARDEN/WardenClient.cpp",
    "fill": 6,
    "form": "declared",
-   "fwd": "extern \"C\" const int gData_006DBD70[6]; // 0x006DBD70",
-   "head": "extern \"C\" const int gData_006DBD70[6] = ",
+   "fwd": null,
+   "head": "extern const int gaSetPropIds[6] = ",
    "model": {
     "elem": {
      "k": "prim",
@@ -40439,7 +40439,7 @@
    "size": 24,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006DBD70\n#pragma comment(linker, \"/alternatename:?gaSetPropIds@@3PAHA=_gData_006DBD70\")",
+   "tail": "; // 0x006DBD70",
    "type": "int",
    "va": "0x006DBD70"
   },
@@ -45095,14 +45095,14 @@
    "va": "0x00722168"
   },
   {
-   "alias": true,
-   "cname": "gData_006D9AE8",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "?gaPanelLabels@@3PAUD2PanelLabelStrc@@A",
+   "decorated": null,
    "file": "Source/D2Client/UI/inv.cpp",
    "form": "declared",
-   "fwd": "extern \"C\" const D2PanelLabelStrc gData_006D9AE8[12]; // 0x006D9AE8",
-   "head": "extern \"C\" const D2PanelLabelStrc gData_006D9AE8[12] = ",
+   "fwd": null,
+   "head": "extern const D2PanelLabelStrc gaPanelLabels[12] = ",
    "model": {
     "elem": {
      "k": "struct",
@@ -45161,7 +45161,7 @@
    "size": 168,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006D9AE8\n#pragma comment(linker, \"/alternatename:?gaPanelLabels@@3PAUD2PanelLabelStrc@@A=_gData_006D9AE8\")",
+   "tail": "; // 0x006D9AE8",
    "type": "D2PanelLabelStrc",
    "va": "0x006D9AE8"
   },
@@ -47960,15 +47960,15 @@
    "va": "0x00723E64"
   },
   {
-   "alias": true,
-   "cname": "gData_006DA2C8",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "?gaszQuestCelNames@@3PAPBDA",
+   "decorated": null,
    "file": "Source/D2Client/UI/text.cpp",
    "fill": 27,
    "form": "declared",
-   "fwd": "extern \"C\" const char* const gData_006DA2C8[27]; // 0x006DA2C8",
-   "head": "extern \"C\" const char* const gData_006DA2C8[27] = ",
+   "fwd": null,
+   "head": "extern const char* const gaszQuestCelNames[27] = ",
    "model": {
     "elem": {
      "fn": false,
@@ -48203,7 +48203,7 @@
    "size": 108,
    "stars": 1,
    "struct": null,
-   "tail": "; // 0x006DA2C8\n#pragma comment(linker, \"/alternatename:?gaszQuestCelNames@@3PAPBDA=_gData_006DA2C8\")",
+   "tail": "; // 0x006DA2C8",
    "type": "char",
    "va": "0x006DA2C8"
   },
@@ -60633,15 +60633,15 @@
    "va": "0x006DB0EC"
   },
   {
-   "alias": true,
-   "cname": "gData_006DB100",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "?gaMissileFanTargetX@@3PAHA",
+   "decorated": null,
    "file": "Source/D2Client/UNIT/Missile.cpp",
    "fill": 8,
    "form": "declared",
-   "fwd": "extern \"C\" const int gData_006DB100[8]; // 0x006DB100",
-   "head": "extern \"C\" const int gData_006DB100[8] = ",
+   "fwd": null,
+   "head": "extern const int gaMissileFanTargetX[8] = ",
    "model": {
     "elem": {
      "k": "prim",
@@ -60659,20 +60659,20 @@
    "size": 32,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006DB100\n#pragma comment(linker, \"/alternatename:?gaMissileFanTargetX@@3PAHA=_gData_006DB100\")",
+   "tail": "; // 0x006DB100",
    "type": "int",
    "va": "0x006DB100"
   },
   {
-   "alias": true,
-   "cname": "gData_006DB120",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "?gaMissileFanTargetY@@3PAHA",
+   "decorated": null,
    "file": "Source/D2Client/UNIT/Missile.cpp",
    "fill": 8,
    "form": "declared",
-   "fwd": "extern \"C\" const int gData_006DB120[8]; // 0x006DB120",
-   "head": "extern \"C\" const int gData_006DB120[8] = ",
+   "fwd": null,
+   "head": "extern const int gaMissileFanTargetY[8] = ",
    "model": {
     "elem": {
      "k": "prim",
@@ -60690,7 +60690,7 @@
    "size": 32,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006DB120\n#pragma comment(linker, \"/alternatename:?gaMissileFanTargetY@@3PAHA=_gData_006DB120\")",
+   "tail": "; // 0x006DB120",
    "type": "int",
    "va": "0x006DB120"
   },
@@ -62053,14 +62053,14 @@
    "va": "0x006DB8FC"
   },
   {
-   "alias": true,
-   "cname": "gData_006DB908",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "?gaBaalStormPhases@@3PAUD2StormPhaseStrc@@A",
+   "decorated": null,
    "file": "Source/D2Client/UNIT/Missile.cpp",
    "form": "declared",
-   "fwd": "extern \"C\" const D2StormPhaseStrc gData_006DB908[5]; // 0x006DB908",
-   "head": "extern \"C\" const D2StormPhaseStrc gData_006DB908[5] = ",
+   "fwd": null,
+   "head": "extern const D2StormPhaseStrc gaBaalStormPhases[5] = ",
    "model": {
     "elem": {
      "k": "struct",
@@ -62109,7 +62109,7 @@
    "size": 60,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006DB908\n#pragma comment(linker, \"/alternatename:?gaBaalStormPhases@@3PAUD2StormPhaseStrc@@A=_gData_006DB908\")",
+   "tail": "; // 0x006DB908",
    "type": "D2StormPhaseStrc",
    "va": "0x006DB908"
   },
@@ -63752,15 +63752,15 @@
    "va": "0x0072A9A8"
   },
   {
-   "alias": true,
-   "cname": "gData_006DB9D8",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "?gaLightSampleCounts@@3PAIA",
+   "decorated": null,
    "file": "Source/D2Client/Unknown_004DEDB0.cpp",
    "fill": 10,
    "form": "declared",
-   "fwd": "extern \"C\" const unsigned int gData_006DB9D8[10]; // 0x006DB9D8",
-   "head": "extern \"C\" const unsigned int gData_006DB9D8[10] = ",
+   "fwd": null,
+   "head": "extern const unsigned int gaLightSampleCounts[10] = ",
    "model": {
     "elem": {
      "k": "prim",
@@ -63778,7 +63778,7 @@
    "size": 40,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006DB9D8\n#pragma comment(linker, \"/alternatename:?gaLightSampleCounts@@3PAIA=_gData_006DB9D8\")",
+   "tail": "; // 0x006DB9D8",
    "type": "unsigned int",
    "va": "0x006DB9D8"
   },
@@ -66641,15 +66641,15 @@
    "va": "0x0072D7F8"
   },
   {
-   "alias": true,
-   "cname": "gData_006DBF50",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "?gaFanOffsetX@@3PAHA",
+   "decorated": null,
    "file": "Source/D2Client/SKILLS/SkillsEMon.cpp",
    "fill": 8,
    "form": "declared",
-   "fwd": "extern \"C\" const int gData_006DBF50[8]; // 0x006DBF50",
-   "head": "extern \"C\" const int gData_006DBF50[8] = ",
+   "fwd": null,
+   "head": "extern const int gaFanOffsetX[8] = ",
    "model": {
     "elem": {
      "k": "prim",
@@ -66667,20 +66667,20 @@
    "size": 32,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006DBF50\n#pragma comment(linker, \"/alternatename:?gaFanOffsetX@@3PAHA=_gData_006DBF50\")",
+   "tail": "; // 0x006DBF50",
    "type": "int",
    "va": "0x006DBF50"
   },
   {
-   "alias": true,
-   "cname": "gData_006DBF70",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "?gaFanOffsetY@@3PAHA",
+   "decorated": null,
    "file": "Source/D2Client/SKILLS/SkillsEMon.cpp",
    "fill": 8,
    "form": "declared",
-   "fwd": "extern \"C\" const int gData_006DBF70[8]; // 0x006DBF70",
-   "head": "extern \"C\" const int gData_006DBF70[8] = ",
+   "fwd": null,
+   "head": "extern const int gaFanOffsetY[8] = ",
    "model": {
     "elem": {
      "k": "prim",
@@ -66698,7 +66698,7 @@
    "size": 32,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006DBF70\n#pragma comment(linker, \"/alternatename:?gaFanOffsetY@@3PAHA=_gData_006DBF70\")",
+   "tail": "; // 0x006DBF70",
    "type": "int",
    "va": "0x006DBF70"
   },
@@ -66765,15 +66765,15 @@
    "zero_tail": 4
   },
   {
-   "alias": true,
-   "cname": "gData_006DBFE8",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "?gaMissileRingX@@3PAHA",
+   "decorated": null,
    "file": "Source/D2Client/Unknown_004F1430.cpp",
    "fill": 64,
    "form": "declared",
-   "fwd": "extern \"C\" const int gData_006DBFE8[64]; // 0x006DBFE8",
-   "head": "extern \"C\" const int gData_006DBFE8[64] = ",
+   "fwd": null,
+   "head": "extern const int gaMissileRingX[64] = ",
    "model": {
     "elem": {
      "k": "prim",
@@ -66791,20 +66791,20 @@
    "size": 256,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006DBFE8\n#pragma comment(linker, \"/alternatename:?gaMissileRingX@@3PAHA=_gData_006DBFE8\")",
+   "tail": "; // 0x006DBFE8",
    "type": "int",
    "va": "0x006DBFE8"
   },
   {
-   "alias": true,
-   "cname": "gData_006DC0E8",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "?gaMissileRingY@@3PAHA",
+   "decorated": null,
    "file": "Source/D2Client/Unknown_004F1430.cpp",
    "fill": 64,
    "form": "declared",
-   "fwd": "extern \"C\" const int gData_006DC0E8[64]; // 0x006DC0E8",
-   "head": "extern \"C\" const int gData_006DC0E8[64] = ",
+   "fwd": null,
+   "head": "extern const int gaMissileRingY[64] = ",
    "model": {
     "elem": {
      "k": "prim",
@@ -66822,20 +66822,20 @@
    "size": 256,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006DC0E8\n#pragma comment(linker, \"/alternatename:?gaMissileRingY@@3PAHA=_gData_006DC0E8\")",
+   "tail": "; // 0x006DC0E8",
    "type": "int",
    "va": "0x006DC0E8"
   },
   {
-   "alias": true,
-   "cname": "gData_006DC228",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "?gaMissileRing2X@@3PAHA",
+   "decorated": null,
    "file": "Source/D2Client/Unknown_004F1430.cpp",
    "fill": 64,
    "form": "declared",
-   "fwd": "extern \"C\" const int gData_006DC228[64]; // 0x006DC228",
-   "head": "extern \"C\" const int gData_006DC228[64] = ",
+   "fwd": null,
+   "head": "extern const int gaMissileRing2X[64] = ",
    "model": {
     "elem": {
      "k": "prim",
@@ -66853,20 +66853,20 @@
    "size": 256,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006DC228\n#pragma comment(linker, \"/alternatename:?gaMissileRing2X@@3PAHA=_gData_006DC228\")",
+   "tail": "; // 0x006DC228",
    "type": "int",
    "va": "0x006DC228"
   },
   {
-   "alias": true,
-   "cname": "gData_006DC328",
+   "alias": false,
+   "cname": null,
    "declared": true,
-   "decorated": "?gaMissileRing2Y@@3PAHA",
+   "decorated": null,
    "file": "Source/D2Client/Unknown_004F1430.cpp",
    "fill": 64,
    "form": "declared",
-   "fwd": "extern \"C\" const int gData_006DC328[64]; // 0x006DC328",
-   "head": "extern \"C\" const int gData_006DC328[64] = ",
+   "fwd": null,
+   "head": "extern const int gaMissileRing2Y[64] = ",
    "model": {
     "elem": {
      "k": "prim",
@@ -66884,7 +66884,7 @@
    "size": 256,
    "stars": 0,
    "struct": null,
-   "tail": "; // 0x006DC328\n#pragma comment(linker, \"/alternatename:?gaMissileRing2Y@@3PAHA=_gData_006DC328\")",
+   "tail": "; // 0x006DC328",
    "type": "int",
    "va": "0x006DC328"
   },
