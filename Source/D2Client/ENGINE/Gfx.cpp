@@ -240,7 +240,7 @@ extern "C" size_t __cdecl strlen(const char* szString);
 extern "C" char* __cdecl strcpy(char* szDest, const char* szSource);
 extern "C" char* __cdecl strncpy(char* szDest, const char* szSource, unsigned int nCount);
 extern "C" char* __cdecl _strlwr(char* szString);
-void* __fastcall sub_00517079_LoadFile(void* hArchive, const char* szFileName, unsigned int* pnSize, const char* szFile, int nLine); // 0x00517079
+void* __fastcall ARCHIVE_AllocateBufferAndReadFile(void* hArchive, const char* szFileName, unsigned int* pnSize, const char* szFile, int nLine); // 0x00517079
 void __stdcall sub_M274_EmitBuildPath(char* szPath, int nMode);
 
 static unsigned int GFX_HashName(const char* szName);
@@ -1708,7 +1708,7 @@ static D2HashedFileEntryStrc* __stdcall GFX_LoadHashedEntry(D2HashedFileStrc* pT
         memset(pEntry, 0, sizeof(D2HashedFileEntryStrc));
         pEntry->nFlags |= 1;
         strcpy(pEntry->szName, szName);
-        pEntry->pData = (unsigned char*)sub_00517079_LoadFile(D2Win_GetArchive(), szPath, (unsigned int*)&pEntry->nSize, ".\\ENGINE\\Gfx.cpp", 0xE0);
+        pEntry->pData = (unsigned char*)ARCHIVE_AllocateBufferAndReadFile(D2Win_GetArchive(), szPath, (unsigned int*)&pEntry->nSize, ".\\ENGINE\\Gfx.cpp", 0xE0);
         if (!pEntry->pData)
         {
             return 0;

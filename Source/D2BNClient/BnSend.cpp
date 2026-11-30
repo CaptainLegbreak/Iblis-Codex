@@ -569,7 +569,7 @@ extern "C" int __stdcall select(int nCount, D2FdSetStrc* pRead, D2FdSetStrc* pWr
 
 FSafeSock* __fastcall FOG_SOCKET_ConnectEx(char* szHostAddress, int nPortNumber, unsigned long (__stdcall* pThreadProc)(void* pParam), void* lpParameter, const char* szName, int bNonBlocking); // 0x0040D8E0
 
-int __cdecl sub_00521DC0_SendAuthCheck(); // 0x00521DC0
+int __cdecl BNSEND_SubmitAuthCheck(); // 0x00521DC0
 
 // build: symbol ?CUNIT_GetHotkeyBinding@* 0x00469AA0
 unsigned short __fastcall CUNIT_GetHotkeyBinding(int nA, int nB); // 0x00469AA0
@@ -1920,7 +1920,7 @@ int __stdcall sFastestConnect(char* szServerList)
     BNDOWNLOAD_LogPrintf("Checking for the latest version");
     BNDOWNLOAD_SetStatus(0x66);
     BNDOWNLOAD_ClearReply(0x51);
-    if (!sub_00521DC0_SendAuthCheck())
+    if (!BNSEND_SubmitAuthCheck())
         return 0;
     if (!BNDOWNLOAD_WaitForReply(0x51))
         return 0;
