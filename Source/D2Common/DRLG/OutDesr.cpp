@@ -85,8 +85,6 @@ static int DRLGOUTWILD_TestSpawnRiver(int nX, D2DrlgLevelStrc* pLevel);
 
 static int __stdcall DRLGOUTWILD_SpawnCliffCaves(D2DrlgLevelStrc* pLevel, int nX, int nY);
 
-void __stdcall sub_M127_EmitSink(int nValue);
-
 extern const D2OutdoorColumnFilesStrc gaPresetPairs[12]; // 0x006F26A0
 
 typedef int BOOL;
@@ -493,15 +491,6 @@ static void __stdcall DRLGOUTDESR_PlacePair(int nColumn, D2DrlgLevelStrc* pLevel
     }
 }
 
-void __fastcall sub_M127_Emit_0067FCD0(int nValue, D2DrlgOutRectStrc* pRect, D2DrlgOutRectStrc* pOther, unsigned int nFlags)
-{
-    sub_M127_EmitSink(DRLGOUTDESR_GetPresetPairValue(nValue & 1, nValue, nFlags));
-    for (D2DrlgOutRectStrc* p = pOther; p; p = p->pBounds)
-    {
-        sub_M127_EmitSink(DRLGOUTDESR_IsRectAdjacent(pRect, p));
-    }
-}
-
 static inline unsigned __int64 RollSeedInline(D2SeedStrc* pSeed)
 {
     unsigned __int64 nSeed = pSeed->nHighSeed + 0x6AC690C5i64 * pSeed->nLowSeed;
@@ -527,30 +516,11 @@ void __stdcall DRLGOUTDESR_PlaceColumns(D2DrlgLevelStrc* pLevel, int nColumn)
     {
         int nFlags = DRLGGRID_GetGridEntry(&pOutdoor->pGrid[2], nColumn, nRow);
         int nType = DRLGGRID_GetGridEntry(&pOutdoor->pGrid[0], nColumn, nRow);
-        int nFile;
-        if (nType)
-        {
-            if (nType == 7 && (nFlags & 0xF0000) == 0x30000)
-                nFile = 3;
-            else
-                nFile = gaPresetPairs[nType - 4].nLeft;
-        }
-        else
-            nFile = (nFlags & 0x100) ? 0 : 3;
-        DRLGOUTDOORS_SpawnOutdoorLevelPresetEx(pLevel, nColumn, nRow, 26, nFile, 0);
+        DRLGOUTDOORS_SpawnOutdoorLevelPresetEx(pLevel, nColumn, nRow, 26, DRLGOUTDESR_GetPresetPairValue(1, nType, nFlags), 0);
 
         nFlags = DRLGGRID_GetGridEntry(&pOutdoor->pGrid[2], nColumn + 1, nRow);
         nType = DRLGGRID_GetGridEntry(&pOutdoor->pGrid[0], nColumn + 1, nRow);
-        if (nType)
-        {
-            if (nType == 7 && (nFlags & 0xF0000) == 0x30000)
-                nFile = 3;
-            else
-                nFile = gaPresetPairs[nType - 4].nRight;
-        }
-        else
-            nFile = (nFlags & 0x100) ? 0 : 3;
-        DRLGOUTDOORS_SpawnOutdoorLevelPresetEx(pLevel, nColumn + 1, nRow, 27, nFile, 0);
+        DRLGOUTDOORS_SpawnOutdoorLevelPresetEx(pLevel, nColumn + 1, nRow, 27, DRLGOUTDESR_GetPresetPairValue(0, nType, nFlags), 0);
     }
     if (pOutdoor->dwFlags & 0x14)
         DRLGOUTDESR_PlacePair(nColumn, pLevel);
