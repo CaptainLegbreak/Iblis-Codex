@@ -6258,42 +6258,6 @@ struct d2data_0070D7E0_t
 #pragma pack(pop)
 
 #pragma pack(push, 1)
-struct d2data_0070D8D0_t
-{
-    unsigned char b0[28];
-    const void* p1;
-    unsigned char b2[16];
-};
-#pragma pack(pop)
-
-#pragma pack(push, 1)
-struct d2data_0070D900_t
-{
-    unsigned char b0[40];
-    const void* p1;
-    unsigned char b2[4];
-};
-#pragma pack(pop)
-
-#pragma pack(push, 1)
-struct d2data_0070D930_t
-{
-    unsigned char b0[40];
-    const void* p1;
-    unsigned char b2[4];
-};
-#pragma pack(pop)
-
-#pragma pack(push, 1)
-struct d2data_0070D960_t
-{
-    unsigned char b0[40];
-    const void* p1;
-    unsigned char b2[4];
-};
-#pragma pack(pop)
-
-#pragma pack(push, 1)
 struct d2data_0070D990_t
 {
     unsigned char b0[36];
@@ -6314,282 +6278,6 @@ struct d2data_0070D9F0_t
     const void* p3;
     const void* p4;
     unsigned char b5[4];
-};
-#pragma pack(pop)
-
-#pragma pack(push, 1)
-struct d2data_0070DA20_t
-{
-    unsigned char b0[28];
-    const void* p1;
-    int (__stdcall* p2)(int nArg);
-    unsigned char b3[12];
-};
-#pragma pack(pop)
-
-#pragma pack(push, 1)
-struct d2data_0070DA50_t
-{
-    unsigned char b0[28];
-    const void* p1;
-    unsigned char b2[16];
-};
-#pragma pack(pop)
-
-#pragma pack(push, 1)
-struct d2data_0070DA80_t
-{
-    unsigned char b0[40];
-    const void* p1;
-    unsigned char b2[4];
-};
-#pragma pack(pop)
-
-#pragma pack(push, 1)
-struct d2data_0070DAB0_t
-{
-    unsigned char b0[40];
-    const void* p1;
-    unsigned char b2[4];
-};
-#pragma pack(pop)
-
-#pragma pack(push, 1)
-struct d2data_0070DAE0_t
-{
-    unsigned char b0[40];
-    const void* p1;
-    unsigned char b2[4];
-};
-#pragma pack(pop)
-
-#pragma pack(push, 1)
-struct d2data_0070DB10_t
-{
-    unsigned char b0[40];
-    const void* p1;
-    unsigned char b2[4];
-};
-#pragma pack(pop)
-
-#pragma pack(push, 1)
-struct d2data_0070DB40_t
-{
-    unsigned char b0[40];
-    const void* p1;
-    unsigned char b2[4];
-};
-#pragma pack(pop)
-
-#pragma pack(push, 1)
-struct d2data_0070DB70_t
-{
-    unsigned char b0[40];
-    const void* p1;
-    unsigned char b2[4];
-};
-#pragma pack(pop)
-
-#pragma pack(push, 1)
-struct d2data_0070DBA0_t
-{
-    unsigned char b0[40];
-    const void* p1;
-    unsigned char b2[4];
-};
-#pragma pack(pop)
-
-#pragma pack(push, 1)
-struct d2data_0070DBD0_t
-{
-    unsigned char b0[36];
-    void (__cdecl* p1)(void);
-    const void* p2;
-    unsigned char b3[4];
-};
-#pragma pack(pop)
-
-#pragma pack(push, 1)
-struct d2data_0070DC00_t
-{
-    unsigned char b0[36];
-    void (__cdecl* p1)(void);
-    const void* p2;
-    unsigned char b3[4];
-};
-#pragma pack(pop)
-
-#pragma pack(push, 1)
-struct d2data_0070DC30_t
-{
-    unsigned char b0[36];
-    void (__cdecl* p1)(void);
-    const void* p2;
-    unsigned char b3[4];
-};
-#pragma pack(pop)
-
-#pragma pack(push, 1)
-struct d2data_0070DC60_t
-{
-    unsigned char b0[36];
-    void (__cdecl* p1)(void);
-    const void* p2;
-    unsigned char b3[4];
-};
-#pragma pack(pop)
-
-#pragma pack(push, 1)
-struct d2data_0070DC90_t
-{
-    unsigned char b0[36];
-    void (__cdecl* p1)(void);
-    const void* p2;
-    unsigned char b3[4];
-};
-#pragma pack(pop)
-
-#pragma pack(push, 1)
-struct d2data_0070DCC0_t
-{
-    unsigned char b0[28];
-    const void* p1;
-    void (__cdecl* p2)(void);
-    unsigned char b3[12];
-};
-#pragma pack(pop)
-
-#pragma pack(push, 1)
-struct d2data_0070DCF0_t
-{
-    unsigned char b0[28];
-    const void* p1;
-    int (__stdcall* p2)(int nArg);
-    unsigned char b3[12];
-};
-#pragma pack(pop)
-
-#pragma pack(push, 1)
-struct d2data_0070DD20_t
-{
-    unsigned char b0[28];
-    const void* p1;
-    unsigned char b2[16];
-};
-#pragma pack(pop)
-
-#pragma pack(push, 1)
-struct d2data_0070DD50_t
-{
-    unsigned char b0[28];
-    const void* p1;
-    int (__stdcall* p2)(int nArg);
-    unsigned char b3[12];
-};
-#pragma pack(pop)
-
-#pragma pack(push, 1)
-struct d2data_0070DD80_t
-{
-    unsigned char b0[28];
-    const void* p1;
-    int (__stdcall* p2)(int nArg);
-    unsigned char b3[12];
-};
-#pragma pack(pop)
-
-#pragma pack(push, 1)
-struct d2data_0070DDB0_t
-{
-    unsigned char b0[28];
-    const void* p1;
-    int (__stdcall* p2)(int nArg);
-    unsigned char b3[12];
-};
-#pragma pack(pop)
-
-#pragma pack(push, 1)
-struct d2data_0070DDE0_t
-{
-    unsigned char b0[40];
-    const void* p1;
-    unsigned char b2[4];
-};
-#pragma pack(pop)
-
-#pragma pack(push, 1)
-struct d2data_0070DE10_t
-{
-    unsigned char b0[40];
-    const void* p1;
-    unsigned char b2[4];
-};
-#pragma pack(pop)
-
-#pragma pack(push, 1)
-struct d2data_0070DE40_t
-{
-    unsigned char b0[40];
-    const void* p1;
-    unsigned char b2[4];
-};
-#pragma pack(pop)
-
-#pragma pack(push, 1)
-struct d2data_0070DE70_t
-{
-    unsigned char b0[28];
-    const void* p1;
-    int (__stdcall* p2)(int nArg);
-    unsigned char b3[12];
-};
-#pragma pack(pop)
-
-#pragma pack(push, 1)
-struct d2data_0070DEA0_t
-{
-    unsigned char b0[28];
-    const void* p1;
-    int (__stdcall* p2)(int nArg);
-    unsigned char b3[12];
-};
-#pragma pack(pop)
-
-#pragma pack(push, 1)
-struct d2data_0070DED0_t
-{
-    unsigned char b0[28];
-    const void* p1;
-    int (__stdcall* p2)(int nArg);
-    unsigned char b3[12];
-};
-#pragma pack(pop)
-
-#pragma pack(push, 1)
-struct d2data_0070DF00_t
-{
-    unsigned char b0[28];
-    const void* p1;
-    int (__stdcall* p2)(int nArg);
-    unsigned char b3[12];
-};
-#pragma pack(pop)
-
-#pragma pack(push, 1)
-struct d2data_0070DF30_t
-{
-    unsigned char b0[28];
-    const void* p1;
-    unsigned char b2[16];
-};
-#pragma pack(pop)
-
-#pragma pack(push, 1)
-struct d2data_0070DF60_t
-{
-    unsigned char b0[28];
-    const void* p1;
-    unsigned char b2[16];
 };
 #pragma pack(pop)
 
@@ -6698,126 +6386,6 @@ struct d2data_0070E110_t
     unsigned char b71[44];
     int (__stdcall* p72)(SMSGHANDLER_PARAMS* pMsg);
     unsigned char b73[12];
-};
-#pragma pack(pop)
-
-#pragma pack(push, 1)
-struct d2data_0070E680_t
-{
-    unsigned char b0[28];
-    const void* p1;
-    unsigned char b2[16];
-};
-#pragma pack(pop)
-
-#pragma pack(push, 1)
-struct d2data_0070E6B0_t
-{
-    unsigned char b0[40];
-    const void* p1;
-    unsigned char b2[4];
-};
-#pragma pack(pop)
-
-#pragma pack(push, 1)
-struct d2data_0070E6E0_t
-{
-    unsigned char b0[40];
-    const void* p1;
-    unsigned char b2[4];
-};
-#pragma pack(pop)
-
-#pragma pack(push, 1)
-struct d2data_0070E710_t
-{
-    unsigned char b0[40];
-    const void* p1;
-    unsigned char b2[4];
-};
-#pragma pack(pop)
-
-#pragma pack(push, 1)
-struct d2data_0070E740_t
-{
-    unsigned char b0[40];
-    const void* p1;
-    unsigned char b2[4];
-};
-#pragma pack(pop)
-
-#pragma pack(push, 1)
-struct d2data_0070E770_t
-{
-    unsigned char b0[28];
-    const void* p1;
-    unsigned char b2[16];
-};
-#pragma pack(pop)
-
-#pragma pack(push, 1)
-struct d2data_0070E7A0_t
-{
-    unsigned char b0[40];
-    const void* p1;
-    unsigned char b2[4];
-};
-#pragma pack(pop)
-
-#pragma pack(push, 1)
-struct d2data_0070E7D0_t
-{
-    unsigned char b0[40];
-    const void* p1;
-    unsigned char b2[4];
-};
-#pragma pack(pop)
-
-#pragma pack(push, 1)
-struct d2data_0070E800_t
-{
-    unsigned char b0[40];
-    const void* p1;
-    unsigned char b2[4];
-};
-#pragma pack(pop)
-
-#pragma pack(push, 1)
-struct d2data_0070E830_t
-{
-    unsigned char b0[40];
-    const void* p1;
-    unsigned char b2[4];
-};
-#pragma pack(pop)
-
-#pragma pack(push, 1)
-struct d2data_0070E920_t
-{
-    unsigned char b0[28];
-    const void* p1;
-    int (__stdcall* p2)(int nArg);
-    unsigned char b3[12];
-};
-#pragma pack(pop)
-
-#pragma pack(push, 1)
-struct d2data_0070E950_t
-{
-    unsigned char b0[28];
-    const void* p1;
-    int (__stdcall* p2)(int nArg);
-    unsigned char b3[12];
-};
-#pragma pack(pop)
-
-#pragma pack(push, 1)
-struct d2data_0070E980_t
-{
-    unsigned char b0[28];
-    const void* p1;
-    int (__stdcall* p2)(int nArg);
-    unsigned char b3[12];
 };
 #pragma pack(pop)
 
@@ -7136,25 +6704,13 @@ D2WinControlInitStrc gtGameInfoTextInit = { // 0x0070D8A0
     0, (int)&gData_0070CDC4, (int)&gData_0077BD84, 6
 };
 
-extern "C" struct d2data_0070D8D0_t gData_0070D8D0 = { // 0x0070D8D0
-    { 0x02, 0x00, 0x00, 0x00, 0x9F, 0x01, 0x00, 0x00, 0xBF, 0x01, 0x00, 0x00, 0x75, 0x01, 0x00, 0x00, 0x75, 0x01 },
-    &gpCreateJoinBckgCelFile,
-    { 0 }
-};
-#pragma comment(linker, "/alternatename:?gtCreateJoinBckgImageInit@@3UD2WinControlInitStrc@@A=_gData_0070D8D0")
+D2WinControlInitStrc gtCreateJoinBckgImageInit = { 2, 415, 447, 373, 373, 0, 0, &gpCreateJoinBckgCelFile }; // 0x0070D8D0
 
-extern "C" struct d2data_0070D900_t gData_0070D900 = { // 0x0070D900
-    { 0x04, 0x00, 0x00, 0x00, 0xF0, 0x01, 0x00, 0x00, 0x72, 0x00, 0x00, 0x00, 0xC8, 0x00, 0x00, 0x00, 0x16 },
-    &gData_0070CD94,
-    { 0x02, 0x00, 0x00, 0x00 }
-};
-#pragma comment(linker, "/alternatename:?gtChannelScreenTitleInit@@3UD2WinControlInitStrc@@A=_gData_0070D900")
+D2WinControlInitStrc gtChannelScreenTitleInit = { 4, 496, 114, 200, 22, 0, 0, 0, 0, 0, (int)&gData_0070CD94, 2 }; // 0x0070D900
 
-extern "C" struct d2data_0070D930_t gData_0070D930 = { { 0x04, 0x00, 0x00, 0x00, 0xAB, 0x01, 0x00, 0x00, 0x87, 0x00, 0x00, 0x00, 0x96, 0x00, 0x00, 0x00, 0x0C }, &gData_0070CD9C, { 0 } }; // 0x0070D930
-#pragma comment(linker, "/alternatename:?gtControlInit_0070D930@@3UD2WinControlInitStrc@@A=_gData_0070D930")
+D2WinControlInitStrc gtControlInit_0070D930 = { 4, 427, 135, 150, 12, 0, 0, 0, 0, 0, (int)&gData_0070CD9C }; // 0x0070D930
 
-extern "C" struct d2data_0070D960_t gData_0070D960 = { { 0x04, 0x00, 0x00, 0x00, 0xAB, 0x01, 0x00, 0x00, 0xBB, 0x00, 0x00, 0x00, 0x96, 0x00, 0x00, 0x00, 0x0C }, &gData_0070CD9C, { 0 } }; // 0x0070D960
-#pragma comment(linker, "/alternatename:?gtControlInit_0070D960@@3UD2WinControlInitStrc@@A=_gData_0070D960")
+D2WinControlInitStrc gtControlInit_0070D960 = { 4, 427, 187, 150, 12, 0, 0, 0, 0, 0, (int)&gData_0070CD9C }; // 0x0070D960
 
 extern "C" struct d2data_0070D990_t gData_0070D990 = { // 0x0070D990
     { 0x01, 0x00, 0x00, 0x00, 0xB0, 0x01, 0x00, 0x00, 0xA2, 0x00, 0x00, 0x00, 0x9B, 0x00, 0x00, 0x00, 0x14 },
@@ -7176,193 +6732,63 @@ extern "C" struct d2data_0070D9F0_t gData_0070D9F0 = { // 0x0070D9F0
 };
 #pragma comment(linker, "/alternatename:?gtChannelListInit@@3UD2WinControlInitStrc@@A=_gData_0070D9F0")
 
-extern "C" struct d2data_0070DA20_t gData_0070DA20 = { // 0x0070DA20
-    {
-        0x06, 0x00, 0x00, 0x00, 0x9F, 0x02, 0x00, 0x00, 0xB1, 0x01, 0x00, 0x00, 0x60, 0x00, 0x00, 0x00,
-        0x20, 0x00, 0x00, 0x00, 0x0D, 0x00, 0x00, 0x00, 0xEE, 0x13, 0x00, 0x00
-    },
-    &gpBnetCancelButtonBlankCelFileB,
-    &CHATDLG_UseEditText,
-    { 0 }
-};
-#pragma comment(linker, "/alternatename:?gtChannelOkButtonInit@@3UD2WinControlInitStrc@@A=_gData_0070DA20")
+D2WinControlInitStrc gtChannelOkButtonInit = { 6, 671, 433, 96, 32, 13, 5102, &gpBnetCancelButtonBlankCelFileB, (int)&CHATDLG_UseEditText }; // 0x0070DA20
 
-extern "C" struct d2data_0070DA50_t gData_0070DA50 = { // 0x0070DA50
-    { 0x02, 0x00, 0x00, 0x00, 0x9F, 0x01, 0x00, 0x00, 0xBF, 0x01, 0x00, 0x00, 0x75, 0x01, 0x00, 0x00, 0x75, 0x01 },
-    &gpCreateGameBckgCelFile,
-    { 0 }
-};
-#pragma comment(linker, "/alternatename:?gtCreateGameBckgImageInit@@3UD2WinControlInitStrc@@A=_gData_0070DA50")
+D2WinControlInitStrc gtCreateGameBckgImageInit = { 2, 415, 447, 373, 373, 0, 0, &gpCreateGameBckgCelFile }; // 0x0070DA50
 
-extern "C" struct d2data_0070DA80_t gData_0070DA80 = { // 0x0070DA80
-    { 0x04, 0x00, 0x00, 0x00, 0xF0, 0x01, 0x00, 0x00, 0x6F, 0x00, 0x00, 0x00, 0xC8, 0x00, 0x00, 0x00, 0x16 },
-    &gData_0070CD94,
-    { 0x02, 0x00, 0x00, 0x00 }
-};
-#pragma comment(linker, "/alternatename:?gtCreateGameTitleInit@@3UD2WinControlInitStrc@@A=_gData_0070DA80")
+D2WinControlInitStrc gtCreateGameTitleInit = { 4, 496, 111, 200, 22, 0, 0, 0, 0, 0, (int)&gData_0070CD94, 2 }; // 0x0070DA80
 
-extern "C" struct d2data_0070DAB0_t gData_0070DAB0 = { { 0x04, 0x00, 0x00, 0x00, 0xAB, 0x01, 0x00, 0x00, 0x86, 0x00, 0x00, 0x00, 0x96, 0x00, 0x00, 0x00, 0x0C }, &gData_0070CD9C, { 0 } }; // 0x0070DAB0
-#pragma comment(linker, "/alternatename:?gtCreateNameLabelInit@@3UD2WinControlInitStrc@@A=_gData_0070DAB0")
+D2WinControlInitStrc gtCreateNameLabelInit = { 4, 427, 134, 150, 12, 0, 0, 0, 0, 0, (int)&gData_0070CD9C }; // 0x0070DAB0
 
-extern "C" struct d2data_0070DAE0_t gData_0070DAE0 = { { 0x04, 0x00, 0x00, 0x00, 0xAB, 0x01, 0x00, 0x00, 0xBC, 0x00, 0x00, 0x00, 0x2C, 0x01, 0x00, 0x00, 0x0C }, &gData_0070CD9C, { 0 } }; // 0x0070DAE0
-#pragma comment(linker, "/alternatename:?gtCreatePasswordLabelInit@@3UD2WinControlInitStrc@@A=_gData_0070DAE0")
+D2WinControlInitStrc gtCreatePasswordLabelInit = { 4, 427, 188, 300, 12, 0, 0, 0, 0, 0, (int)&gData_0070CD9C }; // 0x0070DAE0
 
-extern "C" struct d2data_0070DB10_t gData_0070DB10 = { { 0x04, 0x00, 0x00, 0x00, 0xAB, 0x01, 0x00, 0x00, 0xF3, 0x00, 0x00, 0x00, 0x2C, 0x01, 0x00, 0x00, 0x0C }, &gData_0070CD9C, { 0 } }; // 0x0070DB10
-#pragma comment(linker, "/alternatename:?gtCreateDescLabelInit@@3UD2WinControlInitStrc@@A=_gData_0070DB10")
+D2WinControlInitStrc gtCreateDescLabelInit = { 4, 427, 243, 300, 12, 0, 0, 0, 0, 0, (int)&gData_0070CD9C }; // 0x0070DB10
 
-extern "C" struct d2data_0070DB40_t gData_0070DB40 = { // 0x0070DB40
-    { 0x04, 0x00, 0x00, 0x00, 0x78, 0x02, 0x00, 0x00, 0x32, 0x01, 0x00, 0x00, 0x2C, 0x01, 0x00, 0x00, 0x0C },
-    &gData_0070CD9C,
-    { 0x10, 0x00, 0x00, 0x00 }
-};
-#pragma comment(linker, "/alternatename:?gtMaxPlayersLabelInit@@3UD2WinControlInitStrc@@A=_gData_0070DB40")
+D2WinControlInitStrc gtMaxPlayersLabelInit = { 4, 632, 306, 300, 12, 0, 0, 0, 0, 0, (int)&gData_0070CD9C, 16 }; // 0x0070DB40
 
-extern "C" struct d2data_0070DB70_t gData_0070DB70 = { // 0x0070DB70
-    { 0x04, 0x00, 0x00, 0x00, 0x78, 0x02, 0x00, 0x00, 0x56, 0x01, 0x00, 0x00, 0x2C, 0x01, 0x00, 0x00, 0x0C },
-    &gData_0070CD9C,
-    { 0x10, 0x00, 0x00, 0x00 }
-};
-#pragma comment(linker, "/alternatename:?gtLevelDiffLabelInit@@3UD2WinControlInitStrc@@A=_gData_0070DB70")
+D2WinControlInitStrc gtLevelDiffLabelInit = { 4, 632, 342, 300, 12, 0, 0, 0, 0, 0, (int)&gData_0070CD9C, 16 }; // 0x0070DB70
 
-extern "C" struct d2data_0070DBA0_t gData_0070DBA0 = { { 0x04, 0x00, 0x00, 0x00, 0xC1, 0x02, 0x00, 0x00, 0x56, 0x01, 0x00, 0x00, 0x96, 0x00, 0x00, 0x00, 0x0C }, &gData_0070CD9C, { 0 } }; // 0x0070DBA0
-#pragma comment(linker, "/alternatename:?gtControlInit_0070DBA0@@3UD2WinControlInitStrc@@A=_gData_0070DBA0")
+D2WinControlInitStrc gtControlInit_0070DBA0 = { 4, 705, 342, 150, 12, 0, 0, 0, 0, 0, (int)&gData_0070CD9C }; // 0x0070DBA0
 
-extern "C" struct d2data_0070DBD0_t gData_0070DBD0 = { // 0x0070DBD0
-    { 0x01, 0x00, 0x00, 0x00, 0xB0, 0x01, 0x00, 0x00, 0xA2, 0x00, 0x00, 0x00, 0x9E, 0x00, 0x00, 0x00, 0x14 },
-    &sub_004456D0,
-    &gData_0070CD84,
-    { 0 }
-};
-#pragma comment(linker, "/alternatename:?gtCreateNameInit@@3UD2WinControlInitStrc@@A=_gData_0070DBD0")
+D2WinControlInitStrc gtCreateNameInit = { 1, 432, 162, 158, 20, 0, 0, 0, 0, (int)&sub_004456D0, (int)&gData_0070CD84 }; // 0x0070DBD0
 
-extern "C" struct d2data_0070DC00_t gData_0070DC00 = { // 0x0070DC00
-    { 0x01, 0x00, 0x00, 0x00, 0xB0, 0x01, 0x00, 0x00, 0xD9, 0x00, 0x00, 0x00, 0x9E, 0x00, 0x00, 0x00, 0x14 },
-    &sub_004456D0,
-    &gData_0070CD84,
-    { 0x01, 0x00, 0x00, 0x00 }
-};
-#pragma comment(linker, "/alternatename:?gtCreatePasswordInit@@3UD2WinControlInitStrc@@A=_gData_0070DC00")
+D2WinControlInitStrc gtCreatePasswordInit = { 1, 432, 217, 158, 20, 0, 0, 0, 0, (int)&sub_004456D0, (int)&gData_0070CD84, 1 }; // 0x0070DC00
 
-extern "C" struct d2data_0070DC30_t gData_0070DC30 = { // 0x0070DC30
-    { 0x01, 0x00, 0x00, 0x00, 0xB0, 0x01, 0x00, 0x00, 0x0C, 0x01, 0x00, 0x00, 0x4D, 0x01, 0x00, 0x00, 0x14 },
-    &sub_004456D0,
-    &gData_0070CD84,
-    { 0 }
-};
-#pragma comment(linker, "/alternatename:?gtCreateDescInit@@3UD2WinControlInitStrc@@A=_gData_0070DC30")
+D2WinControlInitStrc gtCreateDescInit = { 1, 432, 268, 333, 20, 0, 0, 0, 0, (int)&sub_004456D0, (int)&gData_0070CD84 }; // 0x0070DC30
 
-extern "C" struct d2data_0070DC60_t gData_0070DC60 = { // 0x0070DC60
-    { 0x01, 0x00, 0x00, 0x00, 0x91, 0x02, 0x00, 0x00, 0x34, 0x01, 0x00, 0x00, 0x1B, 0x00, 0x00, 0x00, 0x14 },
-    &sub_004456D0,
-    &gData_0070CD84,
-    { 0 }
-};
-#pragma comment(linker, "/alternatename:?gtMaxPlayersEditInit@@3UD2WinControlInitStrc@@A=_gData_0070DC60")
+D2WinControlInitStrc gtMaxPlayersEditInit = { 1, 657, 308, 27, 20, 0, 0, 0, 0, (int)&sub_004456D0, (int)&gData_0070CD84 }; // 0x0070DC60
 
-extern "C" struct d2data_0070DC90_t gData_0070DC90 = { // 0x0070DC90
-    { 0x01, 0x00, 0x00, 0x00, 0x91, 0x02, 0x00, 0x00, 0x56, 0x01, 0x00, 0x00, 0x1B, 0x00, 0x00, 0x00, 0x14 },
-    &sub_004456D0,
-    &gData_0070CD84,
-    { 0 }
-};
-#pragma comment(linker, "/alternatename:?gtLevelDiffEditInit@@3UD2WinControlInitStrc@@A=_gData_0070DC90")
+D2WinControlInitStrc gtLevelDiffEditInit = { 1, 657, 342, 27, 20, 0, 0, 0, 0, (int)&sub_004456D0, (int)&gData_0070CD84 }; // 0x0070DC90
 
-extern "C" struct d2data_0070DCC0_t gData_0070DCC0 = { // 0x0070DCC0
-    {
-        0x06, 0x00, 0x00, 0x00, 0x52, 0x02, 0x00, 0x00, 0xB1, 0x01, 0x00, 0x00, 0xAC, 0x00, 0x00, 0x00,
-        0x20, 0x00, 0x00, 0x00, 0x0D, 0x00, 0x00, 0x00, 0x1E, 0x14, 0x00, 0x00
-    },
-    &gpGameButtonBlankCelFile,
-    &sub_004456D0,
-    { 0 }
-};
-#pragma comment(linker, "/alternatename:?gtCreateButtonInit@@3UD2WinControlInitStrc@@A=_gData_0070DCC0")
+D2WinControlInitStrc gtCreateButtonInit = { 6, 594, 433, 172, 32, 13, 5150, &gpGameButtonBlankCelFile, (int)&sub_004456D0 }; // 0x0070DCC0
 
-extern "C" struct d2data_0070DCF0_t gData_0070DCF0 = { // 0x0070DCF0
-    { 0x06, 0x00, 0x00, 0x00, 0xAF, 0x01, 0x00, 0x00, 0x55, 0x01, 0x00, 0x00, 0x0F, 0x00, 0x00, 0x00, 0x10 },
-    &gpJoinGameClickBoxCelFile,
-    &CHATDLG_OnLevelRestrictToggle,
-    { 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00 }
-};
-#pragma comment(linker, "/alternatename:?gtLevelDiffCheckInit@@3UD2WinControlInitStrc@@A=_gData_0070DCF0")
+D2WinControlInitStrc gtLevelDiffCheckInit = { 6, 431, 341, 15, 16, 0, 0, &gpJoinGameClickBoxCelFile, (int)&CHATDLG_OnLevelRestrictToggle, 0, 0, 2 }; // 0x0070DCF0
 
-extern "C" struct d2data_0070DD20_t gData_0070DD20 = { { 0x02, 0x00, 0x00, 0x00, 0x87, 0x02, 0x00, 0x00, 0x5A, 0x01, 0x00, 0x00, 0x21, 0x00, 0x00, 0x00, 0x1A }, &gpGreyLevelBoxCelFile, { 0 } }; // 0x0070DD20
-#pragma comment(linker, "/alternatename:?gtLevelDiffBoxImageInit@@3UD2WinControlInitStrc@@A=_gData_0070DD20")
+D2WinControlInitStrc gtLevelDiffBoxImageInit = { 2, 647, 346, 33, 26, 0, 0, &gpGreyLevelBoxCelFile }; // 0x0070DD20
 
-extern "C" struct d2data_0070DD50_t gData_0070DD50 = { // 0x0070DD50
-    { 0x06, 0x00, 0x00, 0x00, 0xAE, 0x01, 0x00, 0x00, 0x7D, 0x01, 0x00, 0x00, 0x10, 0x00, 0x00, 0x00, 0x10 },
-    &gpRadioButtonCelFile,
-    &CHATDLG_SelectNormal,
-    { 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00 }
-};
-#pragma comment(linker, "/alternatename:?gtNormalRadioInit@@3UD2WinControlInitStrc@@A=_gData_0070DD50")
+D2WinControlInitStrc gtNormalRadioInit = { 6, 430, 381, 16, 16, 0, 0, &gpRadioButtonCelFile, (int)&CHATDLG_SelectNormal, 0, 0, 2 }; // 0x0070DD50
 
-extern "C" struct d2data_0070DD80_t gData_0070DD80 = { // 0x0070DD80
-    { 0x06, 0x00, 0x00, 0x00, 0x2B, 0x02, 0x00, 0x00, 0x7D, 0x01, 0x00, 0x00, 0x10, 0x00, 0x00, 0x00, 0x10 },
-    &gpRadioButtonCelFile,
-    &CHATDLG_SelectNightmare,
-    { 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00 }
-};
-#pragma comment(linker, "/alternatename:?gtNightmareRadioInit@@3UD2WinControlInitStrc@@A=_gData_0070DD80")
+D2WinControlInitStrc gtNightmareRadioInit = { 6, 555, 381, 16, 16, 0, 0, &gpRadioButtonCelFile, (int)&CHATDLG_SelectNightmare, 0, 0, 2 }; // 0x0070DD80
 
-extern "C" struct d2data_0070DDB0_t gData_0070DDB0 = { // 0x0070DDB0
-    { 0x06, 0x00, 0x00, 0x00, 0xBA, 0x02, 0x00, 0x00, 0x7D, 0x01, 0x00, 0x00, 0x10, 0x00, 0x00, 0x00, 0x10 },
-    &gpRadioButtonCelFile,
-    &CHATDLG_SelectHell,
-    { 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00 }
-};
-#pragma comment(linker, "/alternatename:?gtHellRadioInit@@3UD2WinControlInitStrc@@A=_gData_0070DDB0")
+D2WinControlInitStrc gtHellRadioInit = { 6, 698, 381, 16, 16, 0, 0, &gpRadioButtonCelFile, (int)&CHATDLG_SelectHell, 0, 0, 2 }; // 0x0070DDB0
 
-extern "C" struct d2data_0070DDE0_t gData_0070DDE0 = { { 0x04, 0x00, 0x00, 0x00, 0xCB, 0x01, 0x00, 0x00, 0x7C, 0x01, 0x00, 0x00, 0x96, 0x00, 0x00, 0x00, 0x0C }, &gData_0070CD9C, { 0 } }; // 0x0070DDE0
-#pragma comment(linker, "/alternatename:?gtNormalLabelInit@@3UD2WinControlInitStrc@@A=_gData_0070DDE0")
+D2WinControlInitStrc gtNormalLabelInit = { 4, 459, 380, 150, 12, 0, 0, 0, 0, 0, (int)&gData_0070CD9C }; // 0x0070DDE0
 
-extern "C" struct d2data_0070DE10_t gData_0070DE10 = { { 0x04, 0x00, 0x00, 0x00, 0x43, 0x02, 0x00, 0x00, 0x7C, 0x01, 0x00, 0x00, 0x96, 0x00, 0x00, 0x00, 0x0C }, &gData_0070CD9C, { 0 } }; // 0x0070DE10
-#pragma comment(linker, "/alternatename:?gtNightmareLabelInit@@3UD2WinControlInitStrc@@A=_gData_0070DE10")
+D2WinControlInitStrc gtNightmareLabelInit = { 4, 579, 380, 150, 12, 0, 0, 0, 0, 0, (int)&gData_0070CD9C }; // 0x0070DE10
 
-extern "C" struct d2data_0070DE40_t gData_0070DE40 = { { 0x04, 0x00, 0x00, 0x00, 0xD3, 0x02, 0x00, 0x00, 0x7C, 0x01, 0x00, 0x00, 0x96, 0x00, 0x00, 0x00, 0x0C }, &gData_0070CD9C, { 0 } }; // 0x0070DE40
-#pragma comment(linker, "/alternatename:?gtHellLabelInit@@3UD2WinControlInitStrc@@A=_gData_0070DE40")
+D2WinControlInitStrc gtHellLabelInit = { 4, 723, 380, 150, 12, 0, 0, 0, 0, 0, (int)&gData_0070CD9C }; // 0x0070DE40
 
-extern "C" struct d2data_0070DE70_t gData_0070DE70 = { // 0x0070DE70
-    { 0x06, 0x00, 0x00, 0x00, 0xA9, 0x02, 0x00, 0x00, 0x28, 0x01, 0x00, 0x00, 0x0F, 0x00, 0x00, 0x00, 0x0C },
-    &gpNumberArrowsCelFileC,
-    &CHATDLG_IncrementMaxPlayers,
-    { 0 }
-};
-#pragma comment(linker, "/alternatename:?gtMaxPlayersUpInit@@3UD2WinControlInitStrc@@A=_gData_0070DE70")
+D2WinControlInitStrc gtMaxPlayersUpInit = { 6, 681, 296, 15, 12, 0, 0, &gpNumberArrowsCelFileC, (int)&CHATDLG_IncrementMaxPlayers }; // 0x0070DE70
 
-extern "C" struct d2data_0070DEA0_t gData_0070DEA0 = { // 0x0070DEA0
-    { 0x06, 0x00, 0x00, 0x00, 0xA9, 0x02, 0x00, 0x00, 0x36, 0x01, 0x00, 0x00, 0x0F, 0x00, 0x00, 0x00, 0x0C },
-    &gpNumberArrowsCelFileD,
-    &CHATDLG_DecrementMaxPlayers,
-    { 0 }
-};
-#pragma comment(linker, "/alternatename:?gtMaxPlayersDownInit@@3UD2WinControlInitStrc@@A=_gData_0070DEA0")
+D2WinControlInitStrc gtMaxPlayersDownInit = { 6, 681, 310, 15, 12, 0, 0, &gpNumberArrowsCelFileD, (int)&CHATDLG_DecrementMaxPlayers }; // 0x0070DEA0
 
-extern "C" struct d2data_0070DED0_t gData_0070DED0 = { // 0x0070DED0
-    { 0x06, 0x00, 0x00, 0x00, 0xA9, 0x02, 0x00, 0x00, 0x4C, 0x01, 0x00, 0x00, 0x0F, 0x00, 0x00, 0x00, 0x0C },
-    &gpNumberArrowsCelFileA,
-    &CHATDLG_IncrementLevelRange,
-    { 0 }
-};
-#pragma comment(linker, "/alternatename:?gtLevelDiffUpInit@@3UD2WinControlInitStrc@@A=_gData_0070DED0")
+D2WinControlInitStrc gtLevelDiffUpInit = { 6, 681, 332, 15, 12, 0, 0, &gpNumberArrowsCelFileA, (int)&CHATDLG_IncrementLevelRange }; // 0x0070DED0
 
-extern "C" struct d2data_0070DF00_t gData_0070DF00 = { // 0x0070DF00
-    { 0x06, 0x00, 0x00, 0x00, 0xA9, 0x02, 0x00, 0x00, 0x5A, 0x01, 0x00, 0x00, 0x0F, 0x00, 0x00, 0x00, 0x0C },
-    &gpNumberArrowsCelFileB,
-    &CHATDLG_DecrementLevelRange,
-    { 0 }
-};
-#pragma comment(linker, "/alternatename:?gtLevelDiffDownInit@@3UD2WinControlInitStrc@@A=_gData_0070DF00")
+D2WinControlInitStrc gtLevelDiffDownInit = { 6, 681, 346, 15, 12, 0, 0, &gpNumberArrowsCelFileB, (int)&CHATDLG_DecrementLevelRange }; // 0x0070DF00
 
-extern "C" struct d2data_0070DF30_t gData_0070DF30 = { // 0x0070DF30
-    { 0x06, 0x00, 0x00, 0x00, 0xA9, 0x02, 0x00, 0x00, 0x5A, 0x01, 0x00, 0x00, 0x0F, 0x00, 0x00, 0x00, 0x1A },
-    &gpNumberGreyArrowsCelFile,
-    { 0 }
-};
-#pragma comment(linker, "/alternatename:?gtLevelDiffGreyArrowsInit@@3UD2WinControlInitStrc@@A=_gData_0070DF30")
+D2WinControlInitStrc gtLevelDiffGreyArrowsInit = { 6, 681, 346, 15, 26, 0, 0, &gpNumberGreyArrowsCelFile }; // 0x0070DF30
 
-extern "C" struct d2data_0070DF60_t gData_0070DF60 = { { 0x02, 0x00, 0x00, 0x00, 0x87, 0x02, 0x00, 0x00, 0x37, 0x01, 0x00, 0x00, 0x21, 0x00, 0x00, 0x00, 0x1A }, &gpGreyLevelBoxCelFile, { 0 } }; // 0x0070DF60
-#pragma comment(linker, "/alternatename:?gtMaxPlayersBoxImageInit@@3UD2WinControlInitStrc@@A=_gData_0070DF60")
+D2WinControlInitStrc gtMaxPlayersBoxImageInit = { 2, 647, 311, 33, 26, 0, 0, &gpGreyLevelBoxCelFile }; // 0x0070DF60
 
 extern "C" struct d2data_0070DF90_t gData_0070DF90 = { // 0x0070DF90
     { 0x06, 0x00, 0x00, 0x00, 0xA9, 0x02, 0x00, 0x00, 0x37, 0x01, 0x00, 0x00, 0x0F, 0x00, 0x00, 0x00, 0x1A },
@@ -7538,55 +6964,25 @@ extern "C" struct d2data_0070E110_t gData_0070E110 = { // 0x0070E110
 };
 #pragma comment(linker, "/alternatename:?gtControlInit_0070E110@@3UD2WinControlInitStrc@@A=_gData_0070E110")
 
-extern "C" struct d2data_0070E680_t gData_0070E680 = { // 0x0070E680
-    { 0x02, 0x00, 0x00, 0x00, 0x9F, 0x01, 0x00, 0x00, 0xBF, 0x01, 0x00, 0x00, 0x75, 0x01, 0x00, 0x00, 0x75, 0x01 },
-    &gpPlayerProfileBckgCelFileB,
-    { 0 }
-};
-#pragma comment(linker, "/alternatename:?gtProfileEditBckgInit@@3UD2WinControlInitStrc@@A=_gData_0070E680")
+D2WinControlInitStrc gtProfileEditBckgInit = { 2, 415, 447, 373, 373, 0, 0, &gpPlayerProfileBckgCelFileB }; // 0x0070E680
 
-extern "C" struct d2data_0070E6B0_t gData_0070E6B0 = { { 0x04, 0x00, 0x00, 0x00, 0xB0, 0x01, 0x00, 0x00, 0x93, 0x00, 0x00, 0x00, 0x9B, 0x00, 0x00, 0x00, 0x0C }, &gData_0070CD84, { 0 } }; // 0x0070E6B0
-#pragma comment(linker, "/alternatename:?gtControlInit_0070E6B0@@3UD2WinControlInitStrc@@A=_gData_0070E6B0")
+D2WinControlInitStrc gtControlInit_0070E6B0 = { 4, 432, 147, 155, 12, 0, 0, 0, 0, 0, (int)&gData_0070CD84 }; // 0x0070E6B0
 
-extern "C" struct d2data_0070E6E0_t gData_0070E6E0 = { { 0x01, 0x00, 0x00, 0x00, 0xC3, 0x02, 0x00, 0x00, 0x9B, 0x00, 0x00, 0x00, 0x37, 0x00, 0x00, 0x00, 0x14 }, &gData_0070CD84, { 0 } }; // 0x0070E6E0
-#pragma comment(linker, "/alternatename:?gtSubmitEditAInit@@3UD2WinControlInitStrc@@A=_gData_0070E6E0")
+D2WinControlInitStrc gtSubmitEditAInit = { 1, 707, 155, 55, 20, 0, 0, 0, 0, 0, (int)&gData_0070CD84 }; // 0x0070E6E0
 
-extern "C" struct d2data_0070E710_t gData_0070E710 = { { 0x01, 0x00, 0x00, 0x00, 0xB0, 0x01, 0x00, 0x00, 0xCF, 0x00, 0x00, 0x00, 0x03, 0x01, 0x00, 0x00, 0x14 }, &gData_0070CD84, { 0 } }; // 0x0070E710
-#pragma comment(linker, "/alternatename:?gtSubmitEditBInit@@3UD2WinControlInitStrc@@A=_gData_0070E710")
+D2WinControlInitStrc gtSubmitEditBInit = { 1, 432, 207, 259, 20, 0, 0, 0, 0, 0, (int)&gData_0070CD84 }; // 0x0070E710
 
-extern "C" struct d2data_0070E740_t gData_0070E740 = { // 0x0070E740
-    { 0x01, 0x00, 0x00, 0x00, 0xB0, 0x01, 0x00, 0x00, 0x83, 0x01, 0x00, 0x00, 0x47, 0x01, 0x00, 0x00, 0x96 },
-    &gData_0070CD84,
-    { 0x08, 0x00, 0x00, 0x00 }
-};
-#pragma comment(linker, "/alternatename:?gtSubmitEditCInit@@3UD2WinControlInitStrc@@A=_gData_0070E740")
+D2WinControlInitStrc gtSubmitEditCInit = { 1, 432, 387, 327, 150, 0, 0, 0, 0, 0, (int)&gData_0070CD84, 8 }; // 0x0070E740
 
-extern "C" struct d2data_0070E770_t gData_0070E770 = { // 0x0070E770
-    { 0x02, 0x00, 0x00, 0x00, 0x9F, 0x01, 0x00, 0x00, 0xBF, 0x01, 0x00, 0x00, 0x75, 0x01, 0x00, 0x00, 0x75, 0x01 },
-    &gpPlayerProfileBckgCelFileA,
-    { 0 }
-};
-#pragma comment(linker, "/alternatename:?gtProfileViewBckgInit@@3UD2WinControlInitStrc@@A=_gData_0070E770")
+D2WinControlInitStrc gtProfileViewBckgInit = { 2, 415, 447, 373, 373, 0, 0, &gpPlayerProfileBckgCelFileA }; // 0x0070E770
 
-extern "C" struct d2data_0070E7A0_t gData_0070E7A0 = { { 0x04, 0x00, 0x00, 0x00, 0xB0, 0x01, 0x00, 0x00, 0x93, 0x00, 0x00, 0x00, 0x9B, 0x00, 0x00, 0x00, 0x0C }, &gData_0070CD84, { 0 } }; // 0x0070E7A0
-#pragma comment(linker, "/alternatename:?gtControlInit_0070E7A0@@3UD2WinControlInitStrc@@A=_gData_0070E7A0")
+D2WinControlInitStrc gtControlInit_0070E7A0 = { 4, 432, 147, 155, 12, 0, 0, 0, 0, 0, (int)&gData_0070CD84 }; // 0x0070E7A0
 
-extern "C" struct d2data_0070E7D0_t gData_0070E7D0 = { // 0x0070E7D0
-    { 0x04, 0x00, 0x00, 0x00, 0xC3, 0x02, 0x00, 0x00, 0x93, 0x00, 0x00, 0x00, 0x37, 0x00, 0x00, 0x00, 0x0C },
-    &gData_0070CD84,
-    { 0x22, 0x00, 0x00, 0x00 }
-};
-#pragma comment(linker, "/alternatename:?gtControlInit_0070E7D0@@3UD2WinControlInitStrc@@A=_gData_0070E7D0")
+D2WinControlInitStrc gtControlInit_0070E7D0 = { 4, 707, 147, 55, 12, 0, 0, 0, 0, 0, (int)&gData_0070CD84, 34 }; // 0x0070E7D0
 
-extern "C" struct d2data_0070E800_t gData_0070E800 = { // 0x0070E800
-    { 0x04, 0x00, 0x00, 0x00, 0xB0, 0x01, 0x00, 0x00, 0xC7, 0x00, 0x00, 0x00, 0x03, 0x01, 0x00, 0x00, 0x0C },
-    &gData_0070CD84,
-    { 0x20, 0x00, 0x00, 0x00 }
-};
-#pragma comment(linker, "/alternatename:?gtControlInit_0070E800@@3UD2WinControlInitStrc@@A=_gData_0070E800")
+D2WinControlInitStrc gtControlInit_0070E800 = { 4, 432, 199, 259, 12, 0, 0, 0, 0, 0, (int)&gData_0070CD84, 32 }; // 0x0070E800
 
-extern "C" struct d2data_0070E830_t gData_0070E830 = { { 0x04, 0x00, 0x00, 0x00, 0xB0, 0x01, 0x00, 0x00, 0x83, 0x01, 0x00, 0x00, 0x47, 0x01, 0x00, 0x00, 0x96 }, &gData_0070CD84, { 0 } }; // 0x0070E830
-#pragma comment(linker, "/alternatename:?gtControlInit_0070E830@@3UD2WinControlInitStrc@@A=_gData_0070E830")
+D2WinControlInitStrc gtControlInit_0070E830 = { 4, 432, 387, 327, 150, 0, 0, 0, 0, 0, (int)&gData_0070CD84 }; // 0x0070E830
 
 D2WinControlInitStrc gtControlInit_0070E860 = { 4, 425, 129, 217, 12, 0, 0, 0, 0, 0, (int)&gData_0070CD9C, 0 }; // 0x0070E860
 
@@ -7596,38 +6992,11 @@ D2WinControlInitStrc gtControlInit_0070E8C0 = { 4, 425, 180, 217, 12, 0, 0, 0, 0
 
 D2WinControlInitStrc gtControlInit_0070E8F0 = { 4, 425, 230, 217, 12, 0, 0, 0, 0, 0, (int)&gData_0070CD9C, 0 }; // 0x0070E8F0
 
-extern "C" struct d2data_0070E920_t gData_0070E920 = { // 0x0070E920
-    {
-        0x06, 0x00, 0x00, 0x00, 0xB1, 0x01, 0x00, 0x00, 0xB1, 0x01, 0x00, 0x00, 0x60, 0x00, 0x00, 0x00,
-        0x20, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xEF, 0x13, 0x00, 0x00
-    },
-    &gpBnetCancelButtonBlankCelFileB,
-    &CHATDLG_OnRefresh,
-    { 0 }
-};
-#pragma comment(linker, "/alternatename:?gtRefreshButtonInit@@3UD2WinControlInitStrc@@A=_gData_0070E920")
+D2WinControlInitStrc gtRefreshButtonInit = { 6, 433, 433, 96, 32, 0, 5103, &gpBnetCancelButtonBlankCelFileB, (int)&CHATDLG_OnRefresh }; // 0x0070E920
 
-extern "C" struct d2data_0070E950_t gData_0070E950 = { // 0x0070E950
-    {
-        0x06, 0x00, 0x00, 0x00, 0x9F, 0x02, 0x00, 0x00, 0xB1, 0x01, 0x00, 0x00, 0x60, 0x00, 0x00, 0x00,
-        0x20, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xEE, 0x13, 0x00, 0x00
-    },
-    &gpBnetCancelButtonBlankCelFileB,
-    &CHARSEL_SubmitProfile,
-    { 0 }
-};
-#pragma comment(linker, "/alternatename:?gtSubmitButtonInit@@3UD2WinControlInitStrc@@A=_gData_0070E950")
+D2WinControlInitStrc gtSubmitButtonInit = { 6, 671, 433, 96, 32, 0, 5102, &gpBnetCancelButtonBlankCelFileB, (int)&CHARSEL_SubmitProfile }; // 0x0070E950
 
-extern "C" struct d2data_0070E980_t gData_0070E980 = { // 0x0070E980
-    {
-        0x06, 0x00, 0x00, 0x00, 0x28, 0x02, 0x00, 0x00, 0xB1, 0x01, 0x00, 0x00, 0x60, 0x00, 0x00, 0x00,
-        0x20, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xC3, 0x14, 0x00, 0x00
-    },
-    &gpBnetCancelButtonBlankCelFileB,
-    &CHATDLG_OnLadderSelect,
-    { 0 }
-};
-#pragma comment(linker, "/alternatename:?gtSelectButtonInit@@3UD2WinControlInitStrc@@A=_gData_0070E980")
+D2WinControlInitStrc gtSelectButtonInit = { 6, 552, 433, 96, 32, 0, 5315, &gpBnetCancelButtonBlankCelFileB, (int)&CHATDLG_OnLadderSelect }; // 0x0070E980
 
 D2WinControlInitStrc gtControlInit_0070E9B0 = { 4, 400, 112, 400, 22, 0, 0, 0, 0, 0, (int)&gData_0070CD94, 2 }; // 0x0070E9B0
 
