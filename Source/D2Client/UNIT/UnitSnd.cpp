@@ -516,16 +516,11 @@ static inline void __stdcall UNITSND_SetUnitSfx(D2UnitStrc* pUnit, unsigned char
 }
 
 // 0x004CAAD0
-static inline int UNITSND_GetSfxMode(D2UnitStrc* unit)
+static inline int UNITSND_GetSfxMode(D2UnitStrc* pUnit)
 {
-    if (!unit) {
-        FOG_DisplayHalt(&gszEmptyAssertText, FOG_GetReturnAddress(), 0xCA5);
-        exit(-1);
-    }
-    return unit->dwSfxMode;
+    D2_ASSERT(pUnit, 0xCA5);
+    return pUnit->dwSfxMode;
 }
-
-int __stdcall emit_getter_004CAAD0(D2UnitStrc* unit) { return UNITSND_GetSfxMode(unit); }
 
 // 0x004CAB00
 static inline void __stdcall UNITSND_SetSfxMode(D2UnitStrc* pUnit, int nSfxMode)
@@ -1200,7 +1195,7 @@ void __fastcall UNITSND_UpdateModeSound(D2UnitStrc* pUnit)
             UNITSND_WriteAsyncSoundTick(pUnit, GAME_GetTickCounter2());
         }
 
-        if (UNITSND_GetUnitSfxFlag(pUnit) && nMode == pUnit->dwSfxMode)
+        if (UNITSND_GetUnitSfxFlag(pUnit) && nMode == UNITSND_GetSfxMode(pUnit))
             return;
 
         const int nSound = UNITSND_GetObjectModeSound(pUnit, nMode);
@@ -1220,7 +1215,7 @@ void __fastcall UNITSND_UpdateModeSound(D2UnitStrc* pUnit)
 
         if (UNITSND_GetUnitSfxFlag(pUnit) || bForce)
         {
-            const int nStopSound = UNITSND_GetObjectStopSound(pUnit, nMode, pUnit->dwSfxMode);
+            const int nStopSound = UNITSND_GetObjectStopSound(pUnit, nMode, UNITSND_GetSfxMode(pUnit));
             if (nStopSound)
                 sub_004B9A00(nStopSound, pUnit, 0, 0, 0);
         }
