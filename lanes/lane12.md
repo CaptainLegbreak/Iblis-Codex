@@ -10,6 +10,7 @@ it is on main; from #473, based on main.
 - **From the coordinator (05:10 PT Sun): handover.** Lanes 2, 3 and 9 have gone silent. You take lane 3's accepted /Ob1 flag stack (it goes FIRST once posted), then lane 3's volatile survey. Details are in COORDINATOR.md, under "HANDOVER (05:10 PT Sun)". Fit it into your queue right after what you're building now.
 - **From the coordinator (14:40 PT Sun): lanes 2-9 and 15 have stopped.** You take lane 15's private prototypes into module headers (the biggest pile), plus your header-rename round; the list is in COORDINATOR.md under "HANDOVER (14:40 PT Sun)". Fit it in after what you're building now.
 ## Ready
+- Mon Nov 30 09:26 PST 2026: **lane12/bulk-headers-d2client-2** e77e6ba9d VERIFIED tree 7fa2795e2b86eca1d294f281beabf6238e3d5072 (on lane12/bulkverify-2): item 3b for D2Client. 14 of 89 changed files kept, 75 sent back (2 quick rounds, 1 full). linkdebt vs main #561: 5,546 -> 5,545 (type_disagreement -1; modules: D2Client -1); no module rises. auditguard: no count rose. Reverts in Notes.
 - Mon Nov 30 07:33 PST 2026: **lane12/bulk-types-d2client-2** 513e6fb3f VERIFIED tree 01e08cb20c263e395de1ebf042742a46146468e2 (on lane12/bulkverify): item 3c for D2Client, **replaces lane12/bulk-types-d2client** (drop that one: it kept 1 unit). 8 of 8 changed files kept, 0 sent back (1 quick rounds, 1 full). linkdebt vs pin-all: 6,565 -> 6,545 (type_disagreement -20; modules: D2Client -20); no module rises. auditguard: no count rose. Reverts in Notes.
 - Mon Nov 30 06:50 PST 2026: **lane12/bulk-types-d2bnclient** 9dea756ad VERIFIED tree 772bb46cdc558db5934c4dcabf41b7df08ff7f4b (on lane12/bulkverify): item 3c for D2BNClient. 2 of 2 changed files kept, 0 sent back (1 quick rounds, 1 full). linkdebt vs pin-all: 6,565 -> 6,561 (type_disagreement -4; modules: D2BNClient -4); no module rises. auditguard: no count rose. Reverts in Notes.
 - Mon Nov 30 06:39 PST 2026: **lane12/bulk-types-d2cmp** 5a9a20088 VERIFIED tree 1dc10ec82138a1bf8b9807a9c6b374c379c0761e (on lane12/bulkverify): item 3c for D2CMP. 2 of 2 changed files kept, 0 sent back (1 quick rounds, 1 full). linkdebt vs pin-all: 6,565 -> 6,561 (type_disagreement -4; modules: D2CMP -4); no module rises. auditguard: no count rose. Reverts in Notes.
@@ -245,6 +246,48 @@ it is on main; from #473, based on main.
   (unsigned short)nLayerArg;`) if that keeps its bytes. I won't do either without a ruling.
 
 ## Notes for other lanes
+- **bulk-headers-d2client reverts (09:26 PT), for lanes 1 and 13**:
+  - D2Client/ENGINE/Gfx.cpp: COMPILE_ERROR error C2664: 'DLIGHTMAP_ReleaseLight' : cannot convert parameter 1 from 'void *' to 'D2R01LightStrc *'
+  - D2Client/GAME/Game.cpp: COMPILE_ERROR error C2664: 'VIEW_SetGamma' : cannot convert parameter 1 from 'int' to 'void *'
+  - D2Client/GAME/SCmd.cpp: COMPILE_ERROR error C2664: 'NPCMENU_CopyQuestBuffer' : cannot convert parameter 1 from 'const unsigned char *' to 'unsigned char *'
+  - D2Client/GAME/Wall2.cpp: COMPILE_ERROR error C2664: 'SEED_RollInRange' : cannot convert parameter 1 from 'int' to 'D2SeedStrc *'
+  - D2Client/SKILLS/Skills.cpp: COMPILE_ERROR error C2664: 'DLIGHTMAP_ReleaseLight' : cannot convert parameter 1 from 'void *' to 'D2R01LightStrc *'
+  - D2Client/SKILLS/SkillsAma.cpp: COMPILE_ERROR error C2440: '=' : cannot convert from 'int' to 'D2UnitStrc *'
+  - D2Client/SKILLS/SkillsBar.cpp: COMPILE_ERROR error C2440: '=' : cannot convert from 'int' to 'D2UnitStrc *'
+  - D2Client/SKILLS/SkillsMon.cpp: COMPILE_ERROR error C2664: 'SKILLDESC_DrawSkillWeaponLine' : cannot convert parameter 2 from 'void *' to 'D2SkillStrc *'
+  - D2Client/Sound/SoundInst.cpp: COMPILE_ERROR error C2664: 'SOUNDINST_IsSlotPlaying' : cannot convert parameter 1 from 'void *' to 'D2SlotStrc *'
+  - D2Client/UI/Hireables.cpp: COMPILE_ERROR error C2440: 'initializing' : cannot convert from 'void *' to 'const int'
+  - D2Client/UI/Party.cpp: NOT_ALL_EQUAL 0x0049A690
+  - D2Client/UI/QuestLog.cpp: COMPILE_ERROR error C2556: 'unsigned int SEED_RollRandomNumber(D2SeedStrc *)' : overloaded function differs only by return type from '
+  - D2Client/UI/SkillDesc.cpp: COMPILE_ERROR error C2556: 'unsigned int SEED_RollRandomNumber(D2SeedStrc *)' : overloaded function differs only by return type from '
+  - D2Client/UI/automap.cpp: COMPILE_ERROR error C2440: 'return' : cannot convert from 'D2UnitStrc *' to 'int'
+  - D2Client/UI/dialog.cpp: COMPILE_ERROR error C2440: '=' : cannot convert from 'int' to 'void *'
+  - D2Client/UI/inv.cpp: COMPILE_ERROR error C2227: left of '->pfnGetVersion' must point to class/struct/union/generic type
+  - D2Client/UI/inv_0048DD90.cpp: NOT_ALL_EQUAL 0x0048DD90
+  - D2Client/UI/npcmenu.cpp: COMPILE_ERROR error C2556: 'unsigned int SEED_RollRandomNumber(D2SeedStrc *)' : overloaded function differs only by return type from '
+  - D2Client/UI/panel.cpp: COMPILE_ERROR error C2660: 'INV_CheckState' : function does not take 3 arguments
+  - D2Client/UI/text_0049C9C0.cpp: NOT_ALL_EQUAL 0x0049C9C0
+  - D2Client/UI/text_004A10E0.cpp: COMPILE_ERROR error C2440: 'initializing' : cannot convert from 'void *' to 'D2SoundStrc *'
+  - D2Client/UI/ui.cpp: COMPILE_ERROR Z:\home\claude\wt12x\gen/data/Source/D2Client/UI/ui.inc(488) : error C2440: 'type cast' : cannot convert from 'overloade
+  - D2Client/UNIT/CUnit.cpp: COMPILE_ERROR error C2664: 'MISSILE_InitMissileUnit' : cannot convert parameter 2 from 'D2ActiveRoomStrc *' to 'int'
+  - D2Client/UNIT/Item.cpp: COMPILE_ERROR error C2664: 'NPCMENU_SetInvRequest' : cannot convert parameter 1 from 'D2UnitStrc *' to 'int'
+  - D2Client/UNIT/Missile.cpp: COMPILE_ERROR error C3861: 'SEED_RollRandomNumber': identifier not found
+  - D2Client/UNIT/MonUnique.cpp: COMPILE_ERROR error C2373: 'DATATBLS_GetMonStatsTxtRecord' : redefinition; different type modifiers
+  - D2Client/UNIT/Monster.cpp: COMPILE_ERROR error C2556: 'unsigned int SEED_RollRandomNumber(D2SeedStrc *)' : overloaded function differs only by return type from '
+  - D2Client/UNIT/Player.cpp: COMPILE_ERROR error C2664: 'SKILLS_StartSkillOnUnit' : cannot convert parameter 2 from 'D2SkillRefStrc *' to 'D2ClientSkillArgsStrc *'
+  - D2Client/UNIT/PlrSkills.cpp: COMPILE_ERROR error C2664: 'SOUNDINST_UpdateUnitHint' : cannot convert parameter 1 from 'void *' to 'D2UnitStrc *'
+  - D2Client/UNIT/UnitMode.cpp: COMPILE_ERROR error C2664: 'AUTOMAP_UpdatePathAndMove' : cannot convert parameter 2 from 'D2ActiveRoomStrc *' to 'int'
+  - D2Client/UNIT/UnitSnd.cpp: COMPILE_ERROR error C2664: 'SOUNDINST_UpdateUnitHint' : cannot convert parameter 1 from 'D2TimedHintEntryStrc *' to 'D2UnitStrc *'
+  - D2Client/Unknown_0044B400.cpp: COMPILE_ERROR error C2664: 'WINMAIN_LauncherRun' : cannot convert parameter 2 from 'D2ClientCharRecordStrc *' to 'D2ConfigStrc *'
+  - D2Client/Unknown_0044BA20.cpp: COMPILE_ERROR error C2660: 'UI_ToggleListDialog' : function does not take 1 arguments
+  - D2Client/Unknown_0046ACE0.cpp: COMPILE_ERROR error C2556: 'unsigned int SEED_RollRandomNumber(D2SeedStrc *)' : overloaded function differs only by return type from '
+  - D2Client/Unknown_00477620.cpp: COMPILE_ERROR error C2373: 'SEED_RollRandomNumber' : redefinition; different type modifiers
+  - D2Client/Unknown_0047CC90.cpp: COMPILE_ERROR error C2440: '=' : cannot convert from 'int' to 'void *'
+  - D2Client/Unknown_004A6260.cpp: COMPILE_ERROR error C2664: 'CMDTBL_QueryKey' : cannot convert parameter 4 from 'int *' to 'unsigned short *'
+  - D2Client/Unknown_004C9420.cpp: COMPILE_ERROR error C2664: 'SOUNDINST_StopSound' : cannot convert parameter 1 from 'void *' to 'int'
+  - D2Client/Unknown_004C9D50.cpp: COMPILE_ERROR error C2440: 'return' : cannot convert from 'int' to 'D2UnitStrc *'
+  - D2Client/Unknown_004DCAA0.cpp: COMPILE_ERROR error C2664: 'SOUNDINST_IsTypeOneSound' : cannot convert parameter 1 from 'void *' to 'int'
+  - ... 35 more in the branch's report
 - **bulk-types-d2client-2 reverts (07:33 PT), for lanes 1 and 13**:
   - D2Client/CORE/ARCHIVE.CPP: 0x00601340 CelFileNormalize keeps its own type (the unit changes with the definition's)
   - D2Client/CORE/WINMAIN.CPP: 0x004FAC80 D2Win_GetArchive keeps its own type (the unit changes with the definition's)
