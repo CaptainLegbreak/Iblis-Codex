@@ -110,7 +110,7 @@ void __fastcall AUTOMAP_UnregisterHandlerTable(void* hWnd, D2MsgHandlerEntryStrc
 
 void __fastcall SCMD_RegisterMsgHandlers(void* hWnd, D2MsgHandlerEntryStrc* pTable, unsigned int nCount); // 0x00451DB0
 
-int gbTextHandlersRegistered; // 0x007BF27C
+extern "C" int gbTextHandlersRegistered; // 0x007BF27C
 
 extern D2MsgHandlerEntryStrc gaTextMsgHandlers[]; // 0x00722600
 
@@ -257,7 +257,7 @@ void __fastcall ROSTER_SetCtrlState(D2ClientDialogStrc* pDialog, int nValue); //
 void __fastcall DIALOG_AddTextLine(D2ClientDialogStrc* pDialog, const Unicode* wszText, int nArg8, int nArgC,
     int nArg10, int nArg14, int (__cdecl* pfnCallback)(), int nArg1C); // 0x004B85F0
 
-unsigned char gnSelectedTab; // 0x007BCC04
+extern "C" unsigned char gnSelectedTab; // 0x007BCC04
 
 unsigned char gbOpenMercInvPending; // 0x007BEEE4
 
