@@ -6,6 +6,8 @@
 #include "FogApi.h"
 #include "StormApi.h"
 #include "StormApi2.h"
+#include "D2SoundApi2.h"
+#include "D2SoundDecls.h"
 
 
 #define DSBSTATUS_BUFFERLOST 0x00000002
@@ -55,13 +57,6 @@ extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 
 
 int __cdecl SFileDdaDestroy(); // 0x00419F30
 
-D2DirectSoundStrc* __cdecl D2SOUND_GetDirectSound(); // 0x00513B50
-
-
-
-
-
-
 void* __fastcall D2SOUNDSMP_ReadWaveHeader(const void* pFile, unsigned int* pnSize, D2WaveFormatStrc* pFormat); // 0x00516760
 
 
@@ -75,12 +70,6 @@ extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(D2CriticalS
 
 extern D2KsPropertySetStrc* gpEaxListenerPropertySet; // 0x008816D8
 
-extern D2DSound3DBufferStrc* gp3DBuffer; // 0x00881740
-
-extern D2DSoundBufferStrc* gpEaxBuffer; // 0x00881744
-
-extern D2SoundStrc* gpSoundChannel; // 0x00881794
-
 int gnSoundMode; // 0x008817AC
 
 int gnMusicVolume; // 0x008817B4
@@ -88,10 +77,6 @@ int gnMusicVolume; // 0x008817B4
 int gnOptionsMusic; // 0x008817C0
 
 extern D2CriticalSectionStrc gtWaveLock; // 0x008817C4
-
-extern D2SoundStrc* gapWaveSlots[8]; // 0x008817DC
-
-extern int gbWaveSlotsInit; // 0x008817FC
 
 D2SoundNodeStrc* gpSoundList; // 0x00881808
 
@@ -151,9 +136,6 @@ void* ghSoundEvent; // 0x0088180C
 void* ghSoundThread; // 0x00881810
 
 
-int __cdecl D2SOUND_IsEaxRoomOff(); // 0x00513BA0
-
-
 extern const D2GuidStrc gtEaxListener20PropertySet; // 0x006DE460
 
 extern const D2GuidStrc gtEaxBuffer20PropertySet; // 0x006DE470
@@ -161,17 +143,6 @@ extern const D2GuidStrc gtEaxBuffer20PropertySet; // 0x006DE470
 extern const D2GuidStrc gtEaxListener10PropertySet; // 0x006DE480
 
 extern const D2GuidStrc gtEaxBuffer10PropertySet; // 0x006DE490
-
-extern int gbEaxEnabled; // 0x00881770
-
-extern int gnEaxVersion; // 0x00881774
-
-extern int gbEaxRoomOff; // 0x00881778
-
-
-
-
-
 
 extern const D2GuidStrc gtIidDirectSound3DBuffer; // 0x006DE3D0
 
