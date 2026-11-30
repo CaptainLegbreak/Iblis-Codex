@@ -10,6 +10,10 @@ it is on main; from #473, based on main.
 - **From the coordinator (05:10 PT Sun): handover.** Lanes 2, 3 and 9 have gone silent. You take lane 3's accepted /Ob1 flag stack (it goes FIRST once posted), then lane 3's volatile survey. Details are in COORDINATOR.md, under "HANDOVER (05:10 PT Sun)". Fit it into your queue right after what you're building now.
 - **From the coordinator (14:40 PT Sun): lanes 2-9 and 15 have stopped.** You take lane 15's private prototypes into module headers (the biggest pile), plus your header-rename round; the list is in COORDINATOR.md under "HANDOVER (14:40 PT Sun)". Fit it in after what you're building now.
 ## Ready
+- Sun Nov 29 21:38 PST 2026: **lane12/bulk-rename-d2game** 6b3e00429 VERIFIED tree c2d18baed74d971a969f9b1903a13020e9e27b6e (on bulkverify
+  fbc93d9ff): item 3a for D2Game. 33 pairs applied in 48 files (D2Game names declared in other modules too); 3 rounds,
+  38 files sent back (one D2Client.h rename moved 147 units), 10 kept. linkdebt vs pin-all: 6,565 -> 6,545
+  (different_identifier -20: D2Common -10, Fog -6, D2CMP -4; no module rises). auditguard: no count rose. Reverts in Notes.
 - Sun Nov 29 21:05 PST 2026: **lane12/bulk-rename-d2client** 17165e96b VERIFIED tree 270759e9a99f1eeda668afa6283c1d37ad469017
   (on bulkverify 102f1f288, on pin-all): item 3a for D2Client, tools/bulkrename.py --apply-only through tools/bulkverify.py.
   49 pairs applied in 40 files; the full build sent 29 back (20 compile errors, mostly declarations retyped to a type
@@ -245,6 +249,45 @@ it is on main; from #473, based on main.
   (unsigned short)nLayerArg;`) if that keeps its bytes. I won't do either without a ruling.
 
 ## Notes for other lanes
+- **bulk-rename-d2game reverts (21:38), for lanes 1 and 13**:
+  - D2Client/D2Client.h: 24 units changed with it (e.g. D2Client/ENGINE/Gfx.cpp COMPILE_ERROR error C2371: 'gdwBitMasks' : redefinition; different basic types)
+  - D2Client/SKILLS/Skills.cpp: COMPILE_ERROR error C2371: 'gdwBitMasks' : redefinition; different basic types
+  - D2Client/SKILLS/SkillsBar.cpp: COMPILE_ERROR error C2371: 'gdwBitMasks' : redefinition; different basic types
+  - D2Client/SKILLS/SkillsMon.cpp: COMPILE_ERROR error C2065: 'gdwBitMasks' : undeclared identifier
+  - D2Client/UI/SkillDesc.cpp: COMPILE_ERROR error C2369: 'gdwBitMasks' : redefinition; different subscripts
+  - D2Client/UI/SkillDesc_004E1FF0.cpp: COMPILE_ERROR error C2065: 'gdwBitMasks' : undeclared identifier
+  - D2Client/UI/inv.cpp: NOT_ALL_EQUAL 0x00483FF0
+  - D2Client/UNIT/Item.cpp: NOT_ALL_EQUAL 0x004C3C00
+  - D2Client/UNIT/Missile.cpp: COMPILE_ERROR error C2369: 'gdwBitMasks' : redefinition; different subscripts
+  - D2Client/UNIT/Player.cpp: COMPILE_ERROR error C2371: 'gdwBitMasks' : redefinition; different basic types
+  - D2Client/Unknown_004C9D50.cpp: COMPILE_ERROR error C2065: 'gdwBitMasks' : undeclared identifier
+  - D2Common/COLLISN/Collisn.cpp: COMPILE_ERROR error C3861: 'FOG_FreePool': identifier not found
+  - D2Common/DRLG/Outdoors.cpp: COMPILE_ERROR error C3861: 'FOG_FreePool': identifier not found
+  - D2Common/ITEMS/Items.cpp: COMPILE_ERROR error C3861: 'FOG_FreePool': identifier not found
+  - D2Common/PATH/Path.cpp: COMPILE_ERROR error C2556: 'int PATH_GetFootprintCollisionMaskExported(D2DynamicPathStrc *)' : overloaded function differs only by ret
+  - D2Common/SKILLS/Skills.cpp: NOT_ALL_EQUAL 0x00646D60
+  - D2Common/Stats/StatsEx.cpp: COMPILE_ERROR error C2556: 'int STATLIST_SetStatIfListIsValid(D2StatListStrc *,int,int,int)' : overloaded function differs only by ret
+  - D2Game/Ai/AiBaal.cpp: COMPILE_ERROR Source\D2Game\D2Game.h(134) : error C2143: syntax error : missing ';' before '*'
+  - D2Game/Ai/AiGeneral.cpp: COMPILE_ERROR Source\D2Game\D2Game.h(134) : error C2143: syntax error : missing ';' before '*'
+  - D2Game/Ai/AiThink.cpp: COMPILE_ERROR Source\D2Game\D2Game.h(134) : error C2143: syntax error : missing ';' before '*'
+  - D2Game/Ai/AiThink4.cpp: COMPILE_ERROR Source\Include\D2CommonApi.h(65) : error C4430: missing type specifier - int assumed. Note: C++ does not support default
+  - D2Game/D2Game.h: 90 units changed with it (e.g. D2Game/Ai/AiTatics.cpp COMPILE_ERROR Source\D2Game\D2Game.h(134) : error C2143: syntax error : missing ';' before '*')
+  - D2Game/DEBUG/Debug.cpp: COMPILE_ERROR Source\D2Game\D2Game.h(134) : error C2143: syntax error : missing ';' before '*'
+  - D2Game/GAME/Arena.cpp: COMPILE_ERROR Source\D2Game\D2Game.h(134) : error C2143: syntax error : missing ';' before '*'
+  - D2Game/GAME/Clients.cpp: COMPILE_ERROR Source\D2Game\D2Game.h(134) : error C2143: syntax error : missing ';' before '*'
+  - D2Game/GAME/Game.cpp: COMPILE_ERROR Source\D2Game\D2Game.h(134) : error C2143: syntax error : missing ';' before '*'
+  - D2Game/GAME/Task.cpp: COMPILE_ERROR Source\D2Game\D2Game.h(134) : error C2143: syntax error : missing ';' before '*'
+  - D2Game/ITEMS/ItemMode.cpp: COMPILE_ERROR error C2664: 'ITEMS_GetInventoryPage' : cannot convert parameter 1 from 'Unit *' to 'D2UnitStrc *'
+  - D2Game/MONSTER/MonsterMode.cpp: COMPILE_ERROR Source\D2Game\D2Game.h(134) : error C2143: syntax error : missing ';' before '*'
+  - D2Game/MONSTER/MonsterRegion.cpp: COMPILE_ERROR error C2373: 'gdwBitMasks' : redefinition; different type modifiers
+  - D2Game/OBJECTS/objrgn.cpp: COMPILE_ERROR Source\D2Game\D2Game.h(134) : error C2143: syntax error : missing ';' before '*'
+  - D2Game/Quests/QUESTS.CPP: COMPILE_ERROR Source\D2Game\D2Game.h(134) : error C2143: syntax error : missing ';' before '*'
+  - D2Game/Quests/a5q3.cpp: COMPILE_ERROR Source\D2Game\D2Game.h(134) : error C2143: syntax error : missing ';' before '*'
+  - D2Game/SKILLS/SkillBar.cpp: COMPILE_ERROR Source\D2Game\D2Game.h(134) : error C2143: syntax error : missing ';' before '*'
+  - D2Game/SKILLS/Skills.cpp: COMPILE_ERROR Source\D2Game\D2Game.h(134) : error C2143: syntax error : missing ';' before '*'
+  - D2Game/UNIT/SUNITNPC.CPP: COMPILE_ERROR error C2227: left of '->dwUltraCode' must point to class/struct/union/generic type
+  - D2Game/Unknown_0054DAC0.cpp: COMPILE_ERROR Source\D2Game\D2Game.h(134) : error C2143: syntax error : missing ';' before '*'
+  - D2Game/Unknown_005FD850.cpp: COMPILE_ERROR Source\D2Game\D2Game.h(134) : error C2143: syntax error : missing ';' before '*'
 - **bulk-rename-d2client reverts (21:05 PT), hand work for lanes 1 and 13**: the D2Client renames the full build sent back, by file (COMPILE_ERROR = a type lane 1 can fix; NOT_ALL_EQUAL = count-sensitive or compiler-shaped, lane 13):
   - D2Client/DRAW/dLightMap.cpp: COMPILE_ERROR error C2664: 'D2GFX_DebugDraw' : cannot convert parameter 1 from 'unsigned int [64][64]' to 'unsigned int *'
   - D2Client/ENGINE/GfxUtil.cpp: COMPILE_ERROR error C2556: 'int CUNIT_GetPathTargetUnit(D2UnitStrc *)' : overloaded function differs only by return type from 'D2UnitStrc *CUNIT_GetPathTa
