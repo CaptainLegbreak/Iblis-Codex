@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Make a module's declarations agree with their definitions' types (link debt's type_disagreement).
 
-  python tools/typeagree.py --module M [--debt out/ordinary/LINK_DEBT.json] [--dry-run]
+  python tools/typeagree.py --module M [--debt out/ordinary/LINK_DEBT.json] [--halve] [--dry-run]
 
 For every type_disagreement reference from a unit of module M (Source/M/...), the unit's own declaration of that
 address (a file-scope line ending in `// 0xVA`, a function prototype or an extern) is rewritten to the definition's
@@ -10,12 +10,14 @@ doesn't know (BOOL, DWORD, ...) is written as its plain type, a function-pointer
 has is written out in place, and a struct the unit has not declared gets a forward declaration on the line before.
 A decompiler's parameter names (a1, v12) are left out.
 
-The tool only edits text, every candidate at once. Verify with tools/bulkverify.py, which sends back each unit the
+--halve builds each changed unit and keeps only the edits it stays equal with (all at once, then halves of a failing
+set), so one disagreement a caller depends on doesn't cost the unit's others. Without it the tool only edits text,
+every candidate at once. Verify with tools/bulkverify.py, which sends back each unit the
 change makes unequal:
 
   python tools/bulkverify.py --cmd "python tools/typeagree.py --module D2Client" --branch lane12/bulk-types-d2client
 """
-import collections, json, os, re, sys
+import collections, json, os, re, subprocess, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import genheaders as G
@@ -57,6 +59,15 @@ def expand(sig, df, unit_text):
     return re.sub(r'\s*\b[av]\d+\s*(?=[,)])', '', sig)
 
 
+def unit_equal(u):
+    env = dict(os.environ, WINEDEBUG='-all'); env.pop('TMPDIR', None)
+    subprocess.run([sys.executable, 'tools/build.py', '-j', '1', '--files', u], env=env, capture_output=True)
+    try:
+        return json.load(open(os.path.join('out', 'obj', u.replace('/', '_').rsplit('.', 1)[0] + '.json'))).get('status') == 'EQUAL'
+    except (OSError, ValueError):
+        return False
+
+
 def main():
     a = sys.argv[1:]
     if '--module' not in a:
@@ -96,6 +107,34 @@ def main():
                 new = fwd.replace('\n', cr + '\n') + pre + proto + ' // ' + G.va_fmt(va) + cr
                 if G.squash(new) != G.squash(line):
                     edits[i] = new; n_refs += refs
+        if edits and '--halve' in a and '--dry-run' not in a:
+            # keep only the edits the unit stays equal with: all at once, then halves of a failing set
+            def put(sel):
+                ls = list(lines)
+                for i in sel:
+                    ls[i] = edits[i]
+                G.write(u, '\n'.join(ls))
+            def equal(sel):
+                put(sel)
+                return unit_equal(u)
+            lines_idx = sorted(edits)
+            keep, stack = [], [sorted(edits)]
+            while stack:
+                sl = stack.pop()
+                if equal(keep + sl):
+                    keep += sl; continue
+                if len(sl) > 1:
+                    h = len(sl) // 2
+                    stack.append(sl[h:]); stack.append(sl[:h])
+            put(keep)
+            dropped = len(edits) - len(keep)
+            edits = {i: edits[i] for i in keep}
+            print('  %s: %d kept, %d left (the unit changes with them)' % (u, len(keep), dropped), flush=True)
+            for i in sorted(set(lines_idx) - set(keep)):
+                mm = G.VA_TAIL.search(lines[i].rstrip('\r'))
+                print('    left: %s %s' % (mm.group(1) if mm else '?', G.declared_name(lines[i][:mm.start()].rstrip() if mm else lines[i])[0]), flush=True)
+            if not edits:
+                continue
         if edits:
             for i, new in edits.items():
                 lines[i] = new
