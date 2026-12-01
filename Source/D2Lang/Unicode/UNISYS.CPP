@@ -197,7 +197,7 @@ int __fastcall UNISYS_LoadSysMap(void* hArchive, const char* szPath)
     return 1;
 }
 
-static __forceinline int sub_00527A50_FindIndex(const D2LangCharMapEntryStrc* pMap, unsigned short wChar)
+static __forceinline int UNISYS_FindCharMapIndex(const D2LangCharMapEntryStrc* pMap, unsigned short wChar)
 {
     int nLow = 0;
     int nHigh = gnCharMapCount - 1;
@@ -227,7 +227,7 @@ static int UNISYS_MapCodePageChar(unsigned short wChar)
 {
     if (wChar < 0x20)
         return wChar;
-    const int nIndex = sub_00527A50_FindIndex(gpCharMap, wChar);
+    const int nIndex = UNISYS_FindCharMapIndex(gpCharMap, wChar);
     if (nIndex < 0)
         return -1;
     return gpCharMap[gpCharMapIndex[nIndex]].wChar;

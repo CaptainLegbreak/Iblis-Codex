@@ -105,7 +105,7 @@ static D2EventTimerSlabListStrc* EVENT_AllocTimerSlab(D2GameStrc* pGame)
     return pSlab;
 }
 
-static D2EventTimerStrc* sub_00540DF0_InitializeTimer(D2GameStrc* pGame, D2UnitStrc* pUnit)
+static D2EventTimerStrc* EVENT_InitializeTimer(D2GameStrc* pGame, D2UnitStrc* pUnit)
 {
     D2EventTimerStrc* pTimer = EVENT_AllocateTimer(pGame, pGame->pTimerQueue);
     pTimer->pUnit = pUnit;

@@ -842,7 +842,7 @@ static inline int UNITS_GetUnitYPosition(D2UnitStrc* pUnit)
     }
 }
 
-static __forceinline void sub_005A6B70_GetTargetCoords(D2UnitStrc* pTarget, D2DynamicPathStrc* pPath, int* pX, int* pY)
+static __forceinline void MONSTERMODE_GetTargetCoords(D2UnitStrc* pTarget, D2DynamicPathStrc* pPath, int* pX, int* pY)
 {
     if (!pTarget)
     {
@@ -866,7 +866,7 @@ void __stdcall MONSTERMODE_FireMissileVolley(D2GameStrc* pGame, D2UnitStrc* pUni
         D2UnitStrc* pTarget = SUNIT_GetTargetUnit(pGame, pUnit);
         int nX;
         int nY;
-        sub_005A6B70_GetTargetCoords(pTarget, pPath, &nX, &nY);
+        MONSTERMODE_GetTargetCoords(pTarget, pPath, &nX, &nY);
 
         int nOffsetX = 5;
         int nOffsetY = 5;

@@ -545,7 +545,7 @@ static int TileProjectGetSerializedSize(D2TileLibraryHeaderStrc* pLibrary)
     return nSize;
 }
 
-static int sub_0060A050_PackBlockSubs(unsigned char* pDst, D2TileLibraryEntryStrc* pBlock)
+static int TILECMP_PackBlockSubs(unsigned char* pDst, D2TileLibraryEntryStrc* pBlock)
 {
     unsigned char* pWrite = pDst;
     int nSize = pBlock->nBlocks * sizeof(D2GlideTileStrc);

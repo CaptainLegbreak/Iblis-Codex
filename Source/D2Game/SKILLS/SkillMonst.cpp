@@ -1894,12 +1894,12 @@ inline int CLIENTS_GetUnitYInline(D2UnitStrc* pUnit)
     return pUnit->pDynamicPath ? PATH_GetYPosition(pUnit->pDynamicPath) : 0;
 }
 
-inline int sub_00451F50(D2UnitStrc* pUnit)
+inline int UNITS_GetUnitId(D2UnitStrc* pUnit)
 {
     return !pUnit ? -1 : pUnit->dwUnitId;
 }
 
-inline int sub_0044BE50(D2UnitStrc* pUnit)
+inline int UNITS_GetUnitType(D2UnitStrc* pUnit)
 {
     return pUnit ? pUnit->dwUnitType : UNIT_INVALID;
 }
@@ -1920,8 +1920,8 @@ int __fastcall SKILLS_SrvSt54_DiabRun(D2GameStrc* pGame, D2UnitStrc* pUnit, int 
     }
 
     SKILLS_SetFlags(pSkill, 0);
-    SKILLS_SetParam1(pSkill, sub_00451F50(pTarget));
-    const int nTargetType = sub_0044BE50(pTarget);
+    SKILLS_SetParam1(pSkill, UNITS_GetUnitId(pTarget));
+    const int nTargetType = UNITS_GetUnitType(pTarget);
     SKILLS_SetParam2(pSkill, nTargetType);
     PATH_SetPathTarget(pUnit->pDynamicPath, 0);
     PATH_SetTargetPos(pUnit->pDynamicPath, CLIENTS_GetUnitXInline(pTarget), CLIENTS_GetUnitYInline(pTarget));

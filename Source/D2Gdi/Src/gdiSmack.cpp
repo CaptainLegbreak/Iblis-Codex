@@ -44,7 +44,7 @@ void __fastcall GDISMACK_GdiCloseSmacker(D2SmackRecordStrc* pRecord)
     pRecord->nType = 0;
 }
 
-static inline void sub_006C9690_RemapSpan(unsigned char* pDst, const unsigned char* pSrc, int nCount)
+static inline void GDISMACK_RemapSpan(unsigned char* pDst, const unsigned char* pSrc, int nCount)
 {
     while (nCount)
     {
@@ -63,7 +63,7 @@ static void __stdcall GDISMACK_RemapRows(int nWidth, D2SmackRecordStrc* pRect, u
     while (nLeft)
     {
         --nLeft;
-        sub_006C9690_RemapSpan(pDst, pSrc, nWidth);
+        GDISMACK_RemapSpan(pDst, pSrc, nWidth);
         pDst += gnRenderWidth;
         pSrc += nWidth;
     }

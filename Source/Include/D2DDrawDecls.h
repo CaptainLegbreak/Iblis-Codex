@@ -18,7 +18,7 @@ void __fastcall DDRAW_DebugFillBackBuffer(int nX, int nY); // 0x005123B0
 void __cdecl DDDEBUGFONT_FreeDebugFont(); // 0x005125B0
 void __fastcall DDDEBUGFONT_DebugPrintf(int nX, int nY, const char* szFormat, char* args); // 0x00512680
 void __fastcall DDRAW_DrawLine(int nX1, int nY1, int nX2, int nY2, unsigned char nColor, int nUnused); // 0x00512930
-void __fastcall sub_00512A50_DrawLine(D2CoordPairStrc* pFrom, D2CoordPairStrc* pTo, unsigned char nColor); // 0x00512A50
+void __fastcall D2DDRAW_DrawClippedLine(D2CoordPairStrc* pFrom, D2CoordPairStrc* pTo, unsigned char nColor); // 0x00512A50
 void __fastcall DDRAW_UtilDiamond(tagRECT* pRect, int nValue); // 0x00512C20
 void __fastcall DDRAW_UtilRect(tagRECT* pRect, int nColor); // 0x00512CE0
 int __fastcall DDRAW_ShadowTileDraw(D2TileLibraryEntryStrc* pTile, int nPosX, int nPosY, void* pLight, int nScreenPanels); // 0x00512F90

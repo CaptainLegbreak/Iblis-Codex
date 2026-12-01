@@ -385,7 +385,7 @@ void __fastcall MONSTER_GetPlayerCountBonus(D2GameStrc* pGame, D2PlayerCountBonu
     pPlayerCountBonus->nDifficulty = pGame->nDifficulty;
 }
 
-static inline unsigned char* sub_00573AE0_GetComponents(D2UnitStrc* pUnit)
+static inline unsigned char* MONSTER_GetComponentsInline(D2UnitStrc* pUnit)
 {
 	if (!pUnit || pUnit->dwUnitType != UNIT_MONSTER)
 	{
@@ -439,7 +439,7 @@ void __fastcall MONSTER_SetComponents(D2MonRegDataStrc* pMonRegData, D2UnitStrc*
     {
         const D2ComponentVariantStrc* pVariants = (const D2ComponentVariantStrc*)pMonRegData->nComponentVariants;
         const D2ComponentVariantStrc* pVariant = &pVariants[ITEMS_RollLimitedRandomNumber(&pUnit->pSeed, pMonRegData->nComponentVariantsMax)];
-        D2ComponentVariantStrc* pComponents = (D2ComponentVariantStrc*)sub_00573AE0_GetComponents(pUnit);
+        D2ComponentVariantStrc* pComponents = (D2ComponentVariantStrc*)MONSTER_GetComponentsInline(pUnit);
         if (pComponents)
         {
             *pComponents = *pVariant;
@@ -447,7 +447,7 @@ void __fastcall MONSTER_SetComponents(D2MonRegDataStrc* pMonRegData, D2UnitStrc*
     }
     else
     {
-        unsigned char* pComponents = sub_00573AE0_GetComponents(pUnit);
+        unsigned char* pComponents = MONSTER_GetComponentsInline(pUnit);
         int i = 0;
         int nCount = 16;
         do
@@ -462,7 +462,7 @@ void __fastcall MONSTER_SetComponents(D2MonRegDataStrc* pMonRegData, D2UnitStrc*
 // 0x00573AE0
 int __fastcall MONSTER_HasComponents(D2UnitStrc* pUnit)
 {
-	const unsigned char* pComponents = sub_00573AE0_GetComponents(pUnit);
+	const unsigned char* pComponents = MONSTER_GetComponentsInline(pUnit);
 	int i = 0;
 	do
 	{

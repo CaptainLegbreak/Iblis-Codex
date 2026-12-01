@@ -675,7 +675,7 @@ struct D2NpcVendorStateStrc
     unsigned int dwTicks;
 };
 
-static inline int sub_00451F50(D2UnitStrc* pUnit)
+static inline int UNITS_GetUnitId(D2UnitStrc* pUnit)
 {
     if (!pUnit)
     {
@@ -767,7 +767,7 @@ int __fastcall PLRSAVE_CreateAndPlaceLegacyPlayerItem(D2GameStrc* pGame, D2UnitS
     {
         UNITS_ChangeAnimMode(pItem, 4);
         int nUnused;
-        if (!ITEMMODE_EquipCursorItem(pGame, pPlayer, sub_00451F50(pItem), pSavedItem->nBodyLoc, 1, &nUnused))
+        if (!ITEMMODE_EquipCursorItem(pGame, pPlayer, UNITS_GetUnitId(pItem), pSavedItem->nBodyLoc, 1, &nUnused))
         {
             return 12;
         }
@@ -780,7 +780,7 @@ int __fastcall PLRSAVE_CreateAndPlaceLegacyPlayerItem(D2GameStrc* pGame, D2UnitS
         UNITS_SetXForStaticUnit(pItem, pSavedItem->nX);
         UNITS_SetYForStaticUnit(pItem, pSavedItem->nY);
         int nUnused;
-        if (!ITEMMODE_PlaceCursorItemInBelt(pGame, pPlayer, sub_00451F50(pItem), pSavedItem->nX, 0, &nUnused))
+        if (!ITEMMODE_PlaceCursorItemInBelt(pGame, pPlayer, UNITS_GetUnitId(pItem), pSavedItem->nX, 0, &nUnused))
         {
             return 12;
         }
@@ -802,7 +802,7 @@ int __fastcall PLRSAVE_CreateAndPlaceLegacyPlayerItem(D2GameStrc* pGame, D2UnitS
     {
         UNITS_ChangeAnimMode(pItem, 4);
         int nUnused;
-        if (!*ppItem || !D2GAME_ITEMSOCKET_PlaceItem(pGame, pPlayer, sub_00451F50(pItem), sub_00451F50(*ppItem), &nUnused, 0, 1, 0, 0))
+        if (!*ppItem || !D2GAME_ITEMSOCKET_PlaceItem(pGame, pPlayer, UNITS_GetUnitId(pItem), UNITS_GetUnitId(*ppItem), &nUnused, 0, 1, 0, 0))
         {
             return 12;
         }
@@ -935,7 +935,7 @@ static int __stdcall PLRSAVE_CreateAndPlaceLegacyCorpseItem(D2GameStrc* pGame, D
 
         UNITS_ChangeAnimMode(pItem, 4);
         int nUnused;
-        if (!D2GAME_ITEMSOCKET_PlaceItem(pGame, pUnit, sub_00451F50(pItem), sub_00451F50(*ppItem), &nUnused, 0, 1, 0, 0))
+        if (!D2GAME_ITEMSOCKET_PlaceItem(pGame, pUnit, UNITS_GetUnitId(pItem), UNITS_GetUnitId(*ppItem), &nUnused, 0, 1, 0, 0))
             return 13;
         break;
     }
@@ -1102,7 +1102,7 @@ int __fastcall PLRSAVE_WriteUnitItems(D2GameStrc* pGame, D2UnitStrc* pUnit, unsi
     return PLRSAVE_WriteItems(pGame, pUnit, pInventory, pBuffer, nBufferSize, nArg5, nArg6, nArg7);
 }
 
-static inline int sub_00531C10_GetUnitX(D2UnitStrc* pUnit)
+static inline int PLRSAVE_GetUnitX(D2UnitStrc* pUnit)
 {
     switch (pUnit->dwUnitType)
     {
@@ -1114,7 +1114,7 @@ static inline int sub_00531C10_GetUnitX(D2UnitStrc* pUnit)
     return pUnit->pDynamicPath ? PATH_GetXPosition(pUnit->pDynamicPath) : 0;
 }
 
-static inline int sub_00531C10_GetUnitY(D2UnitStrc* pUnit)
+static inline int PLRSAVE_GetUnitY(D2UnitStrc* pUnit)
 {
     switch (pUnit->dwUnitType)
     {
@@ -1154,8 +1154,8 @@ int __fastcall PLRSAVE_WriteCorpseSection(D2GameStrc* pGame, D2UnitStrc* pPlayer
     }
 
     D2CorpseSaveStrc tCorpse;
-    const int nX = sub_00531C10_GetUnitX(pCorpse);
-    const int nY = sub_00531C10_GetUnitY(pCorpse);
+    const int nX = PLRSAVE_GetUnitX(pCorpse);
+    const int nY = PLRSAVE_GetUnitY(pCorpse);
 
     D2_ASSERT(nSize >= sizeof(tCorpse), 0x97A);
     tCorpse.nX = nX;

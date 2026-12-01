@@ -751,7 +751,7 @@ static unsigned char PLRMSG_GetPotionLifePercent(D2UnitStrc* pUnit)
 	const int nClamped = nPercent > 100 ? 100 : nPercent;
 	return (unsigned char)nClamped;
 }
-static inline D2CharStatsTxt* sub_00548640_GetCharStatsTxtRecord(int nClass)
+static inline D2CharStatsTxt* PLRMSG_GetCharStatsTxtRecord(int nClass)
 {
     if (nClass >= 0 && nClass < sgptDataTables->nCharStatsTxtRecordCount)
     {
@@ -771,7 +771,7 @@ static unsigned char PLRMSG_GetPotionManaPercent(D2UnitStrc* pUnit)
         return 0;
     }
 
-    D2CharStatsTxt* pCharStatsTxtRecord = sub_00548640_GetCharStatsTxtRecord(pUnit ? pUnit->dwClassId : -1);
+    D2CharStatsTxt* pCharStatsTxtRecord = PLRMSG_GetCharStatsTxtRecord(pUnit ? pUnit->dwClassId : -1);
     if (!pCharStatsTxtRecord)
     {
         return 0;
@@ -966,7 +966,7 @@ static int __stdcall PLRMSG_CheckSameAct(D2UnitStrc* pUnit, D2UnitStrc* pTarget)
     return 2;
 }
 
-inline int sub_00548AC0_GetActMismatchStatus(D2UnitStrc* pUnit, D2UnitStrc* pOther)
+inline int PLRMSG_GetActMismatchStatus(D2UnitStrc* pUnit, D2UnitStrc* pOther)
 {
     const unsigned char nAct = DRLG_GetActNoFromLevelId(DUNGEON_GetLevelIdFromRoom(UNITS_GetRoom(pUnit)));
     if (nAct == DRLG_GetActNoFromLevelId(DUNGEON_GetLevelIdFromRoom(UNITS_GetRoom(pOther))))
@@ -979,7 +979,7 @@ inline int sub_00548AC0_GetActMismatchStatus(D2UnitStrc* pUnit, D2UnitStrc* pOth
 // 0x00548AC0
 int __fastcall PLRMSG_IsUnitInOtherAct(D2UnitStrc* pUnit, D2UnitStrc* pOther)
 {
-    return sub_00548AC0_GetActMismatchStatus(pUnit, pOther) != 0;
+    return PLRMSG_GetActMismatchStatus(pUnit, pOther) != 0;
 }
 
 static inline D2MonsterInteractStrc* PLRMSG_GetMonInteract(D2UnitStrc* pUnit)

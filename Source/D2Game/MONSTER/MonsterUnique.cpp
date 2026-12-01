@@ -2533,7 +2533,7 @@ static inline D2MissilesTxt* DATATBLS_GetMissilesTxtRecord(int nMissileId)
     return 0;
 }
 
-static inline int sub_005A3610_IsWideMissile(int nMissileId)
+static inline int MONSTERUNIQUE_IsWideMissile(int nMissileId)
 {
     if (nMissileId < 0x3F)
     {
@@ -2643,7 +2643,7 @@ void __fastcall MONSTERUNIQUE_CreateMultishotMissiles(D2GameStrc* pGame, D2UnitS
         nDeltaY = 1;
     }
 
-    if (sub_005A3610_IsWideMissile(nMissileId))
+    if (MONSTERUNIQUE_IsWideMissile(nMissileId))
     {
         nDeltaY = 0;
         nDeltaX = 0;

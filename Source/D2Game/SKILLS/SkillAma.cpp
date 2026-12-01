@@ -218,7 +218,7 @@ int __fastcall SKILLS_SrvSt07_Impale(D2GameStrc* pGame, D2UnitStrc* pUnit, int n
 
 #define D2_MIN(a, b) ((a) < (b) ? (a) : (b))
 
-static inline int sub_0044BE50(D2UnitStrc* pUnit)
+static inline int UNITS_GetUnitType(D2UnitStrc* pUnit)
 {
     if (!pUnit)
     {
@@ -285,7 +285,7 @@ int __fastcall SKILLS_SrvSt08_Strafe(D2GameStrc* pGame, D2UnitStrc* pUnit, int n
 
     if (pTarget)
     {
-        SKILLS_SetParam2(pSkill, sub_0044BE50(pTarget));
+        SKILLS_SetParam2(pSkill, UNITS_GetUnitType(pTarget));
         SKILLS_SetParam3(pSkill, UNITS_GetUnitId(pTarget));
     }
     else

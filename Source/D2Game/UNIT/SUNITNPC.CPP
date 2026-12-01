@@ -527,7 +527,7 @@ void __fastcall SUNITNPC_RepairItemCallback(D2GameStrc* pGame, D2UnitStrc* pItem
     D2GAME_NPC_RepairItem(pGame, pItem, pPlayer);
 }
 
-static inline D2BitBufferStrc* sub_00578460_GetQuestRecord(D2GameStrc* pGame, D2UnitStrc* pPlayer)
+static inline D2BitBufferStrc* SUNITNPC_GetQuestRecord(D2GameStrc* pGame, D2UnitStrc* pPlayer)
 {
     return UNITS_GetPlayerData(pPlayer)->pQuestData[pGame->nDifficulty];
 }
@@ -1780,8 +1780,8 @@ void __fastcall D2GAME_NPC_IdentifyAllItems(D2GameStrc* pGame, D2UnitStrc* pPlay
             return;
         }
 
-        if (QUESTRECORD_GetQuestState(sub_00578460_GetQuestRecord(pGame, pPlayer), 4, 0) != 1
-            && QUESTRECORD_GetQuestState(sub_00578460_GetQuestRecord(pGame, pPlayer), 4, 1) != 1)
+        if (QUESTRECORD_GetQuestState(SUNITNPC_GetQuestRecord(pGame, pPlayer), 4, 0) != 1
+            && QUESTRECORD_GetQuestState(SUNITNPC_GetQuestRecord(pGame, pPlayer), 4, 1) != 1)
         {
             if (!SUNITNPC_SpendGold(pGame, pPlayer, 100 * nUnidentifiedItems))
             {

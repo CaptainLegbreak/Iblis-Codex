@@ -2291,7 +2291,7 @@ static inline int Log2Ceil(int nValue)
     return nValue < 3 ? 1 : ERRORMANAGER_GetBitWidth(nValue - 1);
 }
 
-static inline int sub_0044BE50(D2UnitStrc* pUnit)
+static inline int UNITS_GetUnitType(D2UnitStrc* pUnit)
 {
     int nType = 6;
     if (pUnit)
@@ -2311,7 +2311,7 @@ static inline int UNITS_GetWeaponClass(D2UnitStrc* pUnit)
     return pUnit->dwClassId;
 }
 
-static inline int sub_00451F50(D2UnitStrc* pUnit)
+static inline int UNITS_GetUnitId(D2UnitStrc* pUnit)
 {
     if (!pUnit)
     {
@@ -2342,7 +2342,7 @@ static inline int UNITS_HasStoredOwnerInfo(D2UnitStrc* pUnit)
 
 static inline int CLIENTS_GetUnitXByType(D2UnitStrc* pUnit)
 {
-    switch (sub_0044BE50(pUnit))
+    switch (UNITS_GetUnitType(pUnit))
     {
     case UNIT_OBJECT:
     case UNIT_ITEM:
@@ -2354,7 +2354,7 @@ static inline int CLIENTS_GetUnitXByType(D2UnitStrc* pUnit)
 
 static inline int CLIENTS_GetUnitYByType(D2UnitStrc* pUnit)
 {
-    switch (sub_0044BE50(pUnit))
+    switch (UNITS_GetUnitType(pUnit))
     {
     case UNIT_OBJECT:
     case UNIT_ITEM:
@@ -2813,7 +2813,7 @@ void D2BitBufferStrc::SCMD_WriteBitBufferBool(int bValue)
 // 0x0053E2E0
 void __fastcall SCMD_SendMonsterAssign(D2ClientStrc* pClient, D2UnitStrc* pUnit)
 {
-    if (sub_0044BE50(pUnit) != UNIT_MONSTER)
+    if (UNITS_GetUnitType(pUnit) != UNIT_MONSTER)
     {
         return;
     }
@@ -2906,7 +2906,7 @@ void __fastcall SCMD_SendMonsterAssign(D2ClientStrc* pClient, D2UnitStrc* pUnit)
         if (pOwner && pOwner->dwUnitType == UNIT_PLAYER && PLAYERPETS_GetPetTypeFromPetGUID(pOwner, packetAC.dwUnitGUID) == PETTYPE_HIREABLE)
         {
             BITMANIP_Write(&bitBuffer, 1, 1);
-            BITMANIP_Write(&bitBuffer, sub_00451F50(pOwner), 32);
+            BITMANIP_Write(&bitBuffer, UNITS_GetUnitId(pOwner), 32);
         }
         else
         {

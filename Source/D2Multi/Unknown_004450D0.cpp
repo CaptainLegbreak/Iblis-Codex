@@ -37,7 +37,7 @@ static void CHATDLG_ShowGameInfo(int nIndex)
     }
 }
 
-static inline int sub_004450D0_IsDoubleClick(int nSelection)
+static inline int CHATDLG_IsDoubleClick(int nSelection)
 {
     const unsigned long dwTick = GetTickCount();
 // build: symbol ?gnGameListLastSelection@* 0x0070EBDC
@@ -57,7 +57,7 @@ int __stdcall CHATDLG_OnGameListEvent(SMSGHANDLER_PARAMS* pMsg)
     sub_004FB6A0_ClearText(gpGameInfoText);
     if (nSelection != -1)
     {
-        if (pMsg->uMessage == 0x201 && sub_004450D0_IsDoubleClick(nSelection))
+        if (pMsg->uMessage == 0x201 && CHATDLG_IsDoubleClick(nSelection))
         {
             CHATDLG_JoinByName(0);
             return 0;
