@@ -46,6 +46,8 @@ delete what is done. The queue is in COORDINATOR.md under "LANE 14 QUEUE".
 
 ## Claimed
 
+- Mon Nov 30 21:40 PST 2026: **layout checks behind one switch, for 64-bit**: every hand-written `typedef char X[cond ? 1 : -1]` check (81 sites) and the `D2_CHECK_SIZE`/`D2_CHECK_OFFSET` definitions end in `D2_LAYOUT_CHECK_FAIL` instead of `-1`; it defaults to `-1` (a 3-line `#ifndef` block), so the 2005 build is unchanged; the 64-bit build defines it as `1`. Macros only (no declaration moves). Files: the check lines and the two macro definitions.
+
 - Mon Nov 30 19:55 PST 2026: **`size_t` for 64-bit** (the owner: Iblis-64, the raw 64-bit port, takes Codex's source): the 29 `typedef unsigned int size_t;` sites become one shared header (`Source/Include/D2SizeT.h`: `unsigned int` on the 2005 build, the platform's on x64), and `operator new(unsigned int)` / CRT declarations with `unsigned int` sizes use `size_t`. Byte-exact (the same type on the 2005 build). Files: the typedef sites and the `operator new`/CRT declaration lines only; lanes touching those files, tell me and I'll rebase around you.
 
 - Mon Nov 30 07:05 PST 2026: **unsourced data used by the engine link** (lane 11's scope; the user's 01:35 PT ruling has lane 14 make the link fixes): literals at uses, or a definition where the value is zero/bss or a string the source already has.
