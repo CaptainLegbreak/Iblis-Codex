@@ -992,8 +992,6 @@ bool __stdcall TEXT_IsStatButtonHidden(int nArg)
     return (bool)GAME_GetUIVarState(0xC);
 }
 
-void __stdcall TEXTURE_CelDraw(D2GfxDataStrc* pData, int nXPos, int nYPos, unsigned int dwGamma, int eDrawMode, unsigned char* pPalette); // 0x004F6480
-
 // 0x004A6A70
 void __cdecl TEXT_DrawLeftPanelButton()
 {

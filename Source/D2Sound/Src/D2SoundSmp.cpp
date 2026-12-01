@@ -9,6 +9,7 @@
 #include "D2SoundApi2.h"
 #include "D2SoundDecls.h"
 #include "D2MultiApi.h"
+#include "D2GfxApi.h"
 
 
 #define DSBSTATUS_BUFFERLOST 0x00000002
@@ -178,11 +179,6 @@ extern "C" const char gszD2SoundSmpFile[];                                      
 extern "C" __declspec(dllimport) int __stdcall IsIconic(void* hWnd); // 0x006CC50C
 
 int gbIconic; // 0x00881814
-
-void* __cdecl WINDOW_GetWindow(); // 0x004F59A0
-
-
-
 
 int __fastcall D2SOUNDSMP_ClearSoundBuffer(D2DSoundBufferStrc* pBuffer, unsigned long nOffset, unsigned long nBytes); // 0x00515300
 
