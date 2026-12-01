@@ -1,3 +1,9 @@
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
+#ifndef D2_UINTPTR
+#define D2_UINTPTR unsigned int
+#endif
 #include "Storm.h"
 #include "D2StormLink.h"
 #include "D2GameTypes.h"
@@ -324,7 +330,7 @@ void __fastcall sub_0041C390(PairStrc_0041C390* pPair)
 void __fastcall sub_00601DF0_InitTerminator(D2StormListStrc* pList)
 {
     pList->m_terminator.m_prevlink = &pList->m_terminator;
-    pList->m_terminator.m_next = (char*)~(unsigned int)&pList->m_terminator;
+    pList->m_terminator.m_next = (char*)~(D2_UINTPTR)&pList->m_terminator;
 }
 
 // 0x0041C420
@@ -371,7 +377,7 @@ D2ChatStormListCStrc::D2ChatStormListCStrc()
 {
     m_linkoffset = 0;
     m_terminator.m_prevlink = &m_terminator;
-    m_terminator.m_next = (char*)~(unsigned int)&m_terminator;
+    m_terminator.m_next = (char*)~(D2_UINTPTR)&m_terminator;
 }
 
 // 0x0041C900
@@ -464,8 +470,8 @@ int __stdcall SErrDisplayError(unsigned int nErrorCode,const char* szFile,int nL
     }
     unsigned long nFlags=(bRecoverable?3:1)|0x52010;
     int nChoice=7;
-    HANDLER* pHandler=(int)gHandlerList_00708420.m_terminator.m_next<=0?0:gHandlerList_00708420.m_terminator.m_next;
-    while((int)pHandler>0)
+    HANDLER* pHandler=(D2_INTPTR)gHandlerList_00708420.m_terminator.m_next<=0?0:gHandlerList_00708420.m_terminator.m_next;
+    while((D2_INTPTR)pHandler>0)
     {
         if(!pHandler->pfnHandler(nErrorCode,szError,szName,nLine,szDescription?szDescription:"")) goto DialogDone;
         pHandler=pHandler->m_link.m_next;
@@ -536,7 +542,7 @@ void __stdcall SErrUnregisterHandler(SERRHANDLERPROC pfnHandler)
     LockErrorState();
     HANDLER* pHead = gHandlerList_00708420.Head();
     HANDLER* pNode = pHead;
-    while ((int)pNode > 0)
+    while ((D2_INTPTR)pNode > 0)
     {
         if (pNode->pfnHandler == pfnHandler)
             pNode = gHandlerList_00708420.DeleteNode(pNode);
@@ -555,7 +561,7 @@ void __cdecl SErrDisplayAppFatal(const char* szFormat, ...)
     if (gdwStormOwnerThread_007790C8 == GetCurrentThreadId())
     {
         szFile = (const char*)gpStormOwnerA_007790C0;
-        nLine = (int)gpStormOwnerB_007790C4;
+        nLine = (int)(D2_INTPTR)gpStormOwnerB_007790C4;
         SMemZero(&gpStormOwnerA_007790C0, 12);
     }
     UnlockErrorState();

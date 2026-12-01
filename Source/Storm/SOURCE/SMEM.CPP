@@ -1,8 +1,35 @@
+#ifndef D2_UINTPTR
+#define D2_UINTPTR unsigned int
+#endif
 #include "D2GameTypes.h"
 #include "D2StormTypes.h"
 #include "D2Win32SystemInfo.h"
 #include "StormApi.h"
 #include "D2ClientApi.h"
+#ifdef _WIN64
+#include <intrin.h>
+#endif
+
+#ifdef _WIN64
+// A block's signature keeps 16 bits for its heap: in 1.14d the heap's address >> 16 (every heap is 64K-aligned below
+// 4 GB). A 64-bit heap can sit anywhere, so the 16 bits hold the heap's slot in this table instead.
+static void* gapSMemHeapSlots[0x10000];
+
+static unsigned short SMemTakeHeapSlot(D2SMemHeapStrc* pHeap)
+{
+    for (unsigned int nSlot = 1; nSlot < 0x10000; ++nSlot)
+    {
+        if (!_InterlockedCompareExchangePointer(&gapSMemHeapSlots[nSlot], pHeap, 0))
+            return static_cast<unsigned short>(nSlot);
+    }
+    return 0;                                   // no slot left: slot 0 holds no heap
+}
+
+static D2SMemHeapStrc* SMemHeapFromSig(const D2SMemBlockSigStrc& tSig)
+{
+    return static_cast<D2SMemHeapStrc*>(gapSMemHeapSlots[tSig.wHeapHigh]);
+}
+#endif
 
 enum D2SMemBlockFlags
 {
@@ -37,7 +64,7 @@ unsigned int gdwCallerWord;                                                     
 int gnCallerLine;                                                                                  // 0x007768B0
 const char* gszCallerFile;                                                                         // 0x007768B4
 D2SMemHeapStrc* gapFreeBlocks_007768B8[0x100]; // 0x007768B8
-static unsigned int gnPageSize;                                                                    // 0x00776CB8
+static D2_UINTPTR gnPageSize;                                                                      // 0x00776CB8
 extern unsigned long gnFlag2;                                                                                // 0x00776CBC
 D2CriticalSectionStrc gaFreeBlockLocks_00776CC0[0x100];                                                     // 0x00776CC0
 extern int gnFlag1;                                                                                // 0x007784C0
@@ -67,7 +94,11 @@ static inline D2SMemBlockStrc* SMemGetBlockHeader(void* pMemory)
 // 0x00411660
 static inline unsigned int SMemGetBlockHeapId(D2SMemBlockStrc* pBlock)
 {
+#ifdef _WIN64
+    return SMemHeapFromSig(pBlock->tSig)->dwId;
+#else
     return ((D2SMemHeapStrc*)(pBlock->tSig.wHeapHigh << 16))->dwId;
+#endif
 }
 static inline void* SMemGetBlockData(D2SMemBlockStrc* pBlock)
 {
@@ -121,7 +152,11 @@ static unsigned int GetCallerId(const char* szFile, int nLine)
 // 0x00411710
 static D2SMemHeapStrc* __stdcall LockHeap(int* pLockIndex, D2SMemBlockStrc* pBlock)
 {
+#ifdef _WIN64
+    D2SMemHeapStrc* pHeap = SMemHeapFromSig(pBlock->tSig);
+#else
     D2SMemHeapStrc* pHeap = (D2SMemHeapStrc*)(pBlock->tSig.wHeapHigh << 16);
+#endif
     EnterCriticalSection(&gaFreeBlockLocks_00776CC0[pHeap->nLockIndex]);
     *pLockIndex = pHeap->nLockIndex;
     return pHeap;
@@ -211,7 +246,11 @@ static D2SMemHeapStrc* __stdcall CreateHeap(const char* szFile, int nLine, unsig
         SMemCopy(pHeap->szFile, szFile, nNameSize);
     else
         pHeap->szFile[0] = 0;
+#ifdef _WIN64
+    tHeader.tSig.wHeapHigh = SMemTakeHeapSlot(pHeap);
+#else
     tHeader.tSig.wHeapHigh = (unsigned short)((unsigned int)pHeap >> 16);
+#endif
     tHeader.tSig.wMagic = 0x6F6D;
     pHeap->tSig = tHeader.tSig;
     gapFreeBlocks_007768B8[nLockIndex] = pHeap;
@@ -278,7 +317,7 @@ static void FreeBlock(D2SMemHeapStrc* pHeap, D2SMemBlockStrc* pBlock)
         {
             nSize = pLarge[-1].nSize;
             pHeap->nLargeBytes -= nSize;
-            VirtualFree((void*)((unsigned int)(pLarge - 1) & ~(gnPageSize - 1)), 0, 0x8000);
+            VirtualFree((void*)((D2_UINTPTR)(pLarge - 1) & ~(gnPageSize - 1)), 0, 0x8000);
         }
         else
             nSize = 0;
@@ -525,7 +564,11 @@ extern "C" int __stdcall SMemFree(void* pMemory, const char* szFile, int nLine, 
     if (!CheckPointer(pMemory, 1, szFile, nLine))
         return 0;
     D2SMemBlockStrc* pBlock = SMemGetBlockHeader(pMemory);
+#ifdef _WIN64
+    D2SMemHeapStrc* pHeap = SMemHeapFromSig(pBlock->tSig);
+#else
     D2SMemHeapStrc* pHeap = (D2SMemHeapStrc*)(pBlock->tSig.wHeapHigh << 16);
+#endif
     EnterCriticalSection(&gaFreeBlockLocks_00776CC0[pHeap->nLockIndex]);
     int nLockIndex = pHeap->nLockIndex;
     FillAndFreeBlock(pMemory, pHeap, pBlock);
@@ -1339,6 +1382,9 @@ void __fastcall UnlinkAndFreeHeap(D2SMemHeapStrc** ppLink)
 {
     D2SMemHeapStrc* pBlock = *ppLink;
     *ppLink = pBlock->pNext;
+#ifdef _WIN64
+    gapSMemHeapSlots[pBlock->tSig.wHeapHigh] = 0;
+#endif
     VirtualFree(pBlock, 0, 0x8000);
 }
 

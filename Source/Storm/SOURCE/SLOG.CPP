@@ -1,3 +1,6 @@
+#ifndef D2_UINTPTR
+#define D2_UINTPTR unsigned int
+#endif
 #include "Storm.h"
 #include "D2GameTypes.h"
 #include "D2StormTypes.h"
@@ -72,7 +75,7 @@ static D2SLogStrc* __stdcall LockLog(unsigned long* pIndex, int bCreate, void* h
         *pIndex = (unsigned long)-1;
         return 0;
     }
-    unsigned long nIndex = (unsigned long)hLog & 3;
+    unsigned long nIndex = (D2_UINTPTR)hLog & 3;
     EnterCriticalSection(&gaSLogLocks[nIndex]);
     *pIndex = nIndex;
     D2SLogStrc** ppNext = &gapSLogBuckets[nIndex];

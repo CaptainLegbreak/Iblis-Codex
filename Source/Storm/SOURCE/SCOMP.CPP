@@ -1,3 +1,9 @@
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
+#ifndef D2_UINTPTR
+#define D2_UINTPTR unsigned int
+#endif
 #include "Storm.h"
 #include "CCritSect.h"
 #include "D2GameTypes.h"
@@ -1048,7 +1054,7 @@ int __stdcall SCompCompress(unsigned char* pDest, unsigned int* pdwDestSize, uns
 }
 
 // 0x0041E720
-int __stdcall SCompDecompress(void* pDest, unsigned int* pdwDestSize, unsigned char* pSrc, unsigned int dwSrcSize, int nExtra)
+int __stdcall SCompDecompress(void* pDest, unsigned int* pdwDestSize, unsigned char* pSrc, unsigned int dwSrcSize, D2_INTPTR nExtra)
 {
     unsigned int dwDestSize = *pdwDestSize;
     VALIDATEBEGIN;
@@ -1119,13 +1125,13 @@ extern "C" int __cdecl SCompDestroy()
 }
 
 // 0x0041E930
-char* D2SCompLinkNextAStrc::sub_0041E930_Next() { return (int)tLink.m_next <= 0 ? 0 : tLink.m_next; }
+char* D2SCompLinkNextAStrc::sub_0041E930_Next() { return (D2_INTPTR)tLink.m_next <= 0 ? 0 : tLink.m_next; }
 
 // 0x0041E940
 char* D2SCompLinkPrevStrc::sub_0041E940_Prev()
 {
     D2SCompLinkStrc* pLink = tLink.m_prevlink->m_prevlink;
-    return (int)pLink->m_next <= 0 ? 0 : pLink->m_next;
+    return (D2_INTPTR)pLink->m_next <= 0 ? 0 : pLink->m_next;
 }
 
 // 0x0041E960
@@ -1138,7 +1144,7 @@ void D2SCompUnlinkAStrc::sub_0041E970_Unlink() { tLink.Unlink(); }
 void D2SCompListTermStrc::sub_0041E9B0_InitializeTerminator()
 {
     tList.m_terminator.m_prevlink = &tList.m_terminator;
-    tList.m_terminator.m_next = (char*)~(unsigned int)&tList.m_terminator;
+    tList.m_terminator.m_next = (char*)~(D2_UINTPTR)&tList.m_terminator;
 }
 
 // 0x0041E9D0
@@ -1153,7 +1159,7 @@ void __fastcall sub_0041E9D0_SwapDwords(int* pA, int* pB)
 char* D2SCompListTailStrc::sub_0041EAC0_Tail()
 {
     D2SCompLinkStrc* pLink = tList.m_terminator.m_prevlink->m_prevlink;
-    return (int)pLink->m_next <= 0 ? 0 : pLink->m_next;
+    return (D2_INTPTR)pLink->m_next <= 0 ? 0 : pLink->m_next;
 }
 
 // 0x0041EB20
@@ -1161,7 +1167,7 @@ void D2SCompListInitStrc::sub_0041EB20_Init()
 {
     tList.m_linkoffset = 0;
     tList.m_terminator.m_prevlink = &tList.m_terminator;
-    tList.m_terminator.m_next = (char*)~(unsigned int)&tList.m_terminator;
+    tList.m_terminator.m_next = (char*)~(D2_UINTPTR)&tList.m_terminator;
 }
 
 // 0x0041EE80
@@ -1196,8 +1202,8 @@ void __fastcall sub_0041E8F0(D2SCompPairStrc* pPair)
 // 0x0041E900
 D2StormLinkStrc* D2SCompNextLinkStrc::sub_0041E900_NextLink(int nLinkOffset)
 {
-    if ((int)m_next < 0)
-        return (D2StormLinkStrc*)~(unsigned int)m_next;
+    if ((D2_INTPTR)m_next < 0)
+        return (D2StormLinkStrc*)~(D2_UINTPTR)m_next;
     if (nLinkOffset < 0)
         nLinkOffset = (char*)this - m_prevlink->m_next;
     return (D2StormLinkStrc*)(m_next + nLinkOffset);

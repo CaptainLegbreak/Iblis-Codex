@@ -1,6 +1,12 @@
 #pragma once
 // Storm SFILE: archive, file, block, stream and request records shared by the SFILE pieces.
 
+#ifndef D2_UINTPTR
+#define D2_UINTPTR unsigned int
+#endif
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 #include "D2StormLink.h"
 #include "stpl.h"
 #include "D2Win32Base.h"
@@ -48,7 +54,7 @@ struct ARCHIVEREC : TSLinkedNode<ARCHIVEREC>
     union
     {
         int nMode;                              // 0x110
-        int nKind;
+        D2_INTPTR nKind;
     };
     int bNoDiskSearch;                          // 0x114
     union
@@ -128,7 +134,7 @@ struct FILEREC : TSLinkedNode<FILEREC>
     union
     {
         void* hFile;                            // 0x110
-        int nKind;
+        D2_INTPTR nKind;
     };
     union
     {
@@ -225,7 +231,7 @@ struct REQUEST : TSLinkedNode<REQUEST>
     union
     {
         void* hEvent;                           // 0x08
-        int nUser;
+        D2_INTPTR nUser;
     };
     FILEREC* pFile;                  // 0x0C
     unsigned int location;                     // 0x10
@@ -233,7 +239,7 @@ struct REQUEST : TSLinkedNode<REQUEST>
     unsigned int nDueTime;                      // 0x18
     int nArg9;                                  // 0x1C
     unsigned char* pDest;                       // 0x20
-    unsigned int nDestSize;                     // 0x24
+    D2_UINTPTR nDestSize;                       // 0x24
     D2DSoundBufferStrc* pBuffer;            // 0x28
     unsigned int soundbufferoffset;                 // 0x2C
     AUDIOSTREAM* stream;                 // 0x30
@@ -259,7 +265,7 @@ struct D2StormFixedListStrc
     D2StormLinkStrc m_terminator;
     char* Head()
     {
-        return (int)m_terminator.m_next > 0 ? m_terminator.m_next : 0;
+        return (D2_INTPTR)m_terminator.m_next > 0 ? m_terminator.m_next : 0;
     }
     D2StormLinkStrc* Link(char* pNode)
     {
@@ -299,7 +305,7 @@ struct D2StormListStrc
 
     char* Head()
     {
-        return (int)m_terminator.m_next > 0 ? m_terminator.m_next : 0;
+        return (D2_INTPTR)m_terminator.m_next > 0 ? m_terminator.m_next : 0;
     }
 };
 

@@ -1,3 +1,9 @@
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
+#ifndef D2_UINTPTR
+#define D2_UINTPTR unsigned int
+#endif
 #include "Storm.h"
 #include "D2StormTypes.h"
 #include "SValidate.h"
@@ -33,7 +39,7 @@ struct PairStrc_006C4030
 struct sub_006C40B0_Link
 {
     sub_006C40B0_Link* pPrev;
-    unsigned int dwNext;
+    D2_UINTPTR dwNext;
 };
 
 struct sub_006C40B0_List
@@ -69,7 +75,7 @@ struct sub_006C4470_Pair
 struct D2ScmdLinkStrc
 {
     D2ScmdLinkStrc* m_prevlink;
-    int m_next;
+    D2_INTPTR m_next;
 
     D2ScmdLinkStrc() { m_prevlink = 0; m_next = 0; }
 };
@@ -198,7 +204,7 @@ inline void CMDDEF::operator delete(void* pMemory)
 
 static inline CMDDEF* OPTION_Next(CMDDEF* pLink)
 {
-    return (int)pLink > 0 ? pLink : 0;
+    return (D2_INTPTR)pLink > 0 ? pLink : 0;
 }
 
 // build: symbol ??_R0?AUCMDDEF@@@8 0x0074C474
@@ -384,7 +390,7 @@ void __fastcall sub_006C40B0_InitList(sub_006C40B0_List* pList)
 {
     sub_006C40B0_Link* pLink = &pList->tLink;
     pLink->pPrev = pLink;
-    pList->tLink.dwNext = ~(unsigned int)pLink;
+    pList->tLink.dwNext = ~(D2_UINTPTR)pLink;
 }
 
 // 0x006C40C0
@@ -396,7 +402,7 @@ void* __fastcall sub_006C40C0_Identity(void* p)
 // 0x006C40D0
 char* __fastcall sub_006C40D0_Head(sub_006C40D0_Link* pLink)
 {
-    return (int)pLink->m_next > 0 ? pLink->m_next : 0;
+    return (D2_INTPTR)pLink->m_next > 0 ? pLink->m_next : 0;
 }
 
 // 0x006C4100
@@ -407,7 +413,7 @@ void __fastcall sub_006C4140_InitList(sub_006C4140_List* pList)
 {
     pList->m_terminator.m_prevlink = &pList->m_terminator;
     pList->m_linkoffset = 0;
-    pList->m_terminator.m_next = (char*)~(unsigned int)&pList->m_terminator;
+    pList->m_terminator.m_next = (char*)~(D2_UINTPTR)&pList->m_terminator;
 }
 
 // 0x006C42E0
@@ -416,7 +422,7 @@ static CMDDEF* __stdcall FindLongestPrefix(const char* szString, int nMinLength,
     int nStringLength = SStrLen(szString);
     int nBestLength = nMinLength - 1;
     CMDDEF* pBest = 0;
-    for (CMDDEF* pNode = pHead; pNode; pNode = (int)pNode->m_link.m_next > 0 ? pNode->m_link.m_next : 0)
+    for (CMDDEF* pNode = pHead; pNode; pNode = (D2_INTPTR)pNode->m_link.m_next > 0 ? pNode->m_link.m_next : 0)
     {
         if (pNode->nNameLength > nBestLength && pNode->nNameLength <= nStringLength)
         {
@@ -442,7 +448,7 @@ D2ScmdListStrc::D2ScmdListStrc()
     D2ScmdLinkStrc* pLink = &m_terminator;
     pLink->m_prevlink = pLink;
     m_linkoffset = 0;
-    m_terminator.m_next = ~(unsigned int)pLink;
+    m_terminator.m_next = ~(D2_UINTPTR)pLink;
 }
 
 // 0x006C43A0
@@ -542,7 +548,7 @@ static int __stdcall PerformConversion(const char* szString, int* pLength, CMDDE
     do
     {
         TSList<CMDDEF>* pList = nPass ? &gOptionList_0074C498 : &gOptionList_0074C48C;
-        for (CMDDEF* pOther = pList->m_terminator.m_next; (int)pOther > 0; pOther = pOther->m_link.m_next)
+        for (CMDDEF* pOther = pList->m_terminator.m_next; (D2_INTPTR)pOther > 0; pOther = pOther->m_link.m_next)
         {
             if (pOther->dwId == pOption->dwId
                 && (pOther->dwFlags & 0x30000) == (pOption->dwFlags & 0x30000)
@@ -675,7 +681,7 @@ static int __stdcall ProcessToken(const char* szToken, OptionContextStrc* pConte
             return 0;
         }
 
-        *ppOption = (int)(*ppOption)->m_link.m_next <= 0 ? 0 : (*ppOption)->m_link.m_next;
+        *ppOption = (D2_INTPTR)(*ppOption)->m_link.m_next <= 0 ? 0 : (*ppOption)->m_link.m_next;
         return 1;
     }
 
@@ -698,7 +704,7 @@ int __stdcall SCmdIsArgumentSet(int nId)
     for (int i = 0; i <= 1; ++i)
     {
         TSList<CMDDEF>* pList = i ? &gOptionList_0074C498 : &gOptionList_0074C48C;
-        for (CMDDEF* pNode = pList->m_terminator.m_next; (int)pNode > 0; pNode = pNode->m_link.m_next)
+        for (CMDDEF* pNode = pList->m_terminator.m_next; (D2_INTPTR)pNode > 0; pNode = pNode->m_link.m_next)
         {
             if (pNode->dwId == nId)
                 return pNode->bSet;
@@ -713,7 +719,7 @@ int __cdecl SCmdDestroy()
     for (int i = 0; i <= 1; ++i)
     {
         TSList<CMDDEF>* pList = i ? &gOptionList_0074C498 : &gOptionList_0074C48C;
-        for (CMDDEF* pNode = pList->m_terminator.m_next; (int)pNode > 0; pNode = pNode->m_link.m_next)
+        for (CMDDEF* pNode = pList->m_terminator.m_next; (D2_INTPTR)pNode > 0; pNode = pNode->m_link.m_next)
         {
             if ((pNode->dwFlags & 0x30000) == 0x20000 && pNode->szValue)
             {
@@ -734,7 +740,7 @@ int __stdcall SCmdGetNum(int nId)
     for (int i = 0; i <= 1; ++i)
     {
         TSList<CMDDEF>* pList = i ? &gOptionList_0074C498 : &gOptionList_0074C48C;
-        for (CMDDEF* pNode = pList->m_terminator.m_next; (int)pNode > 0; pNode = pNode->m_link.m_next)
+        for (CMDDEF* pNode = pList->m_terminator.m_next; (D2_INTPTR)pNode > 0; pNode = pNode->m_link.m_next)
         {
             if (pNode->dwId == nId)
             {
@@ -761,7 +767,7 @@ int __stdcall SCmdGetString(int nId, char* szBuffer, unsigned int nBufferSize)
     for (int i = 0; i <= 1; ++i)
     {
         TSList<CMDDEF>* pList = i ? &gOptionList_0074C498 : &gOptionList_0074C48C;
-        for (CMDDEF* pNode = pList->m_terminator.m_next; (int)pNode > 0; pNode = pNode->m_link.m_next)
+        for (CMDDEF* pNode = pList->m_terminator.m_next; (D2_INTPTR)pNode > 0; pNode = pNode->m_link.m_next)
         {
             if (pNode->dwId == nId)
             {
@@ -843,7 +849,7 @@ int __stdcall SCmdProcess(const char* szCommandLine, int bSkipFirst, OptionCallb
         {
             bResult = 0;
         }
-        else if ((int)pCmd->m_link.m_next > 0)
+        else if ((D2_INTPTR)pCmd->m_link.m_next > 0)
         {
             pCmd = pCmd->m_link.m_next;
         }

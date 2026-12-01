@@ -2,6 +2,12 @@
 // Storm: the list link with a constructor and a destructor that unlinks it (the form Storm's list templates use
 // for links they own). Include/D2StormLink.h has the plain link without them; a unit uses one or the other.
 
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
+#ifndef D2_UINTPTR
+#define D2_UINTPTR unsigned int
+#endif
 #include "D2Check.h"
 
 struct D2StormLinkStrc
@@ -20,8 +26,8 @@ struct D2StormLinkStrc
     }
     D2StormLinkStrc* NextLink(int nLinkOffset)
     {
-        if ((int)m_next < 0)
-            return (D2StormLinkStrc*)~(unsigned int)m_next;
+        if ((D2_INTPTR)m_next < 0)
+            return (D2StormLinkStrc*)~(D2_UINTPTR)m_next;
         if (nLinkOffset < 0)
             nLinkOffset = (char*)this - m_prevlink->m_next;
         return (D2StormLinkStrc*)(m_next + nLinkOffset);
@@ -38,7 +44,7 @@ struct D2StormLinkStrc
     }
     char* Next()
     {
-        return (int)m_next <= 0 ? 0 : m_next;
+        return (D2_INTPTR)m_next <= 0 ? 0 : m_next;
     }
     D2StormLinkStrc* sub_0041E900_NextLink(int nLinkOffset); // 0x0041E900
     D2StormLinkStrc* sub_004203F0_NextLink(int nLinkOffset); // 0x004203F0

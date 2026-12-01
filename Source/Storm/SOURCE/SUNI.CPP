@@ -1,3 +1,6 @@
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 #include "Storm.h"
 
 extern const unsigned int gadwUtf8FirstByteMarks[]; // 0x006FCDA0
@@ -327,7 +330,7 @@ int __stdcall SUniConvertUTF8to16(unsigned short* pDst, unsigned int nDstMax, co
     const unsigned char* pSrcEnd;
     if (nSrcMax == 0x7FFFFFFF)
     {
-        pSrcEnd = (const unsigned char*)0xFFFFFFFF;
+        pSrcEnd = (const unsigned char*)(D2_INTPTR)-1;
     }
     else
     {

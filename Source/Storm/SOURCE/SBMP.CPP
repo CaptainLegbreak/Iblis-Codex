@@ -1,3 +1,9 @@
+#ifndef D2_UINTPTR
+#define D2_UINTPTR unsigned int
+#endif
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 #include "Storm.h"
 #include "StormApi.h"
 
@@ -87,7 +93,7 @@ struct D2BitOutputStrc
     int unknown20;
     int nNextCode;
     void* pHashTable;
-    int unknown2C;
+    D2_INTPTR unknown2C;
     int nBlockLength;
     unsigned char pBlock[256];
 };
@@ -113,7 +119,7 @@ struct D2BitmapColor { BYTE blue, green, red, reserved; };
 
 
 
-struct D2CopyStackArg { unsigned int value; };
+struct D2CopyStackArg { D2_UINTPTR value; };
 
 #ifndef D2_SIZE_T
 #define D2_SIZE_T unsigned int
@@ -1176,12 +1182,12 @@ static int __stdcall DecodeBmpMem(int* pWidth, int* pHeight, unsigned int* pBitC
         {
 
             const unsigned char* pColors = pData + 0x36;
-            for (pPalette = 0; (int)pPalette < 256; ++pPalette)
+            for (pPalette = 0; (D2_INTPTR)pPalette < 256; ++pPalette)
             {
-                pOut[4 * (int)pPalette + 0] = pColors[4 * (int)pPalette + 2];
-                pOut[4 * (int)pPalette + 1] = pColors[4 * (int)pPalette + 1];
-                pOut[4 * (int)pPalette + 2] = pColors[4 * (int)pPalette + 0];
-                pOut[4 * (int)pPalette + 3] = 0;
+                pOut[4 * (D2_INTPTR)pPalette + 0] = pColors[4 * (D2_INTPTR)pPalette + 2];
+                pOut[4 * (D2_INTPTR)pPalette + 1] = pColors[4 * (D2_INTPTR)pPalette + 1];
+                pOut[4 * (D2_INTPTR)pPalette + 2] = pColors[4 * (D2_INTPTR)pPalette + 0];
+                pOut[4 * (D2_INTPTR)pPalette + 3] = 0;
             }
         }
 
@@ -1256,7 +1262,7 @@ static int __stdcall EncodeBmp256File(void* file, const D2PaletteEntry* palette,
         nPitch = width - (width & 3) + 4;
     int bufferSize = nPitch * height;
     BYTE* buffer = (BYTE*)SMemAlloc(bufferSize, ".\\SOURCE\\SBMP.CPP", 660, 0);
-    D2CopyStackArg copySource = { (unsigned int)pixels };
+    D2CopyStackArg copySource = { (D2_UINTPTR)pixels };
     D2CopyStackArg copySize = { (unsigned int)bufferSize };
     D2CopyStackArg copyPitch = { nPitch };
     D2CopyStackArg copyWidth = { (unsigned int)width };
@@ -1359,7 +1365,7 @@ int __fastcall CompressGifImage(int nSize, const unsigned char* pData, unsigned 
     tState.nNextCode = 0x102;
     tState.unknown14[1] = 1;
     tState.pHashTable = SMemAlloc(0x4E2C, ".\\SOURCE\\SBMP.CPP", 0x388, 8);
-    tState.unknown2C = (int)SMemAlloc(0x4E2C, ".\\SOURCE\\SBMP.CPP", 0x389, 8);
+    tState.unknown2C = (D2_INTPTR)SMemAlloc(0x4E2C, ".\\SOURCE\\SBMP.CPP", 0x389, 8);
     Output(&tState, &pOutput, tState.nClearCode);
 
     while (nCount)

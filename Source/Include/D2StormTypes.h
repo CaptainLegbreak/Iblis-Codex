@@ -1,6 +1,9 @@
 #pragma once
 // Storm: memory manager heaps and blocks, error reports, archive headers and event dispatch records.
 
+#ifndef D2_UINTPTR
+#define D2_UINTPTR unsigned int
+#endif
 #include "D2Check.h"
 #include "D2Structs.h"
 
@@ -122,7 +125,7 @@ struct _IDHASHTABLE
 struct D2StormEventTypeStrc
 {
     unsigned int nType; // 0x00
-    unsigned int nSubType; // 0x04
+    D2_UINTPTR nSubType; // 0x04
     unsigned int nSequence; // 0x08
     _IDHASHTABLE* pHandlers; // 0x0C
     D2StormEventTypeStrc* pNext; // 0x10

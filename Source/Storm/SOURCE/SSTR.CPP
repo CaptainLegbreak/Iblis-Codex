@@ -1,3 +1,9 @@
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
+#ifndef D2_UINTPTR
+#define D2_UINTPTR unsigned int
+#endif
 #include "SValidate.h"
 #include "Storm.h"
 #include "D2GameTypes.h"
@@ -101,7 +107,7 @@ unsigned int __stdcall SStrLen(const char* szString)
     VALIDATEEND;
     unsigned int dwOnes = 0xFFFFFFFF;
     const char* p = szString;
-    while ((unsigned int)p & 3)
+    while ((D2_UINTPTR)p & 3)
     {
         if (!*p)
         {
@@ -154,9 +160,9 @@ unsigned int __stdcall SStrCopy(char* dest,const char* source,unsigned int limit
  valid&=source?-1:0;
  if(!valid) { SErrSetLastError(87); return 0; }
  if(!limit) return 0;
- unsigned int end=(unsigned int)dest+limit-1;
- int offset=(unsigned int)dest-end;
- while((unsigned int)source&3) {
+ D2_UINTPTR end=(D2_UINTPTR)dest+limit-1;
+ D2_INTPTR offset=(D2_UINTPTR)dest-end;
+ while((D2_UINTPTR)source&3) {
   if(!offset) break;
   char ch=*source++;
   ((char*)end)[offset]=ch;
@@ -220,7 +226,7 @@ Tail:
  }
  *(char*)end=0;
 Done:
- return valid ? offset-(unsigned int)dest+end : 0;
+ return valid ? offset-(D2_UINTPTR)dest+end : 0;
 }
 
 // 0x00414370
@@ -301,9 +307,9 @@ unsigned int __stdcall SStrPack(char* dest, const char* source, unsigned int lim
  if(!limit) return 0;
  unsigned int dwOnes = 0xFFFFFFFF;
  const char* p = dest;
- unsigned int end=(unsigned int)dest+limit-1;
+ D2_UINTPTR end=(D2_UINTPTR)dest+limit-1;
  if(limit!=0x7FFFFFFF) *(char*)end=0;
- while ((unsigned int)p & 3)
+ while ((D2_UINTPTR)p & 3)
  {
   if (!*p) goto scanned;
   ++p;
@@ -326,8 +332,8 @@ unsigned int __stdcall SStrPack(char* dest, const char* source, unsigned int lim
   }
  }
 scanned:
- int offset=(unsigned int)p-end;
- while((unsigned int)source&3) {
+ D2_INTPTR offset=(D2_UINTPTR)p-end;
+ while((D2_UINTPTR)source&3) {
   if(!offset) break;
   char ch=*source++;
   ((char*)end)[offset]=ch;
@@ -390,7 +396,7 @@ Tail:
  }
  *(char*)end=0;
 Done:
- return valid ? offset-(unsigned int)dest+end : 0;
+ return valid ? offset-(D2_UINTPTR)dest+end : 0;
 }
 
 #ifndef D2_SIZE_T

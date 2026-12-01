@@ -1,3 +1,9 @@
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
+#ifndef D2_UINTPTR
+#define D2_UINTPTR unsigned int
+#endif
 #include "Storm.h"
 #include "D2SFileTypes.h"
 #include "D2GameTypes.h"
@@ -202,11 +208,11 @@ int __stdcall SFileOpenFileEx(void* hMpq, const char* szFileName, unsigned int d
 
 int __stdcall SFileOpenArchive(const char* szMpqName, int nPriority, unsigned int dwFlags, void** phMpq);
 
-int __stdcall SFileAuthenticateArchiveEx(void* hArchive, unsigned int* pnResult, int nArg3, int nArg4, int nArg5, int nArg6); // 0x00415BB0
+int __stdcall SFileAuthenticateArchiveEx(void* hArchive, unsigned int* pnResult, D2_INTPTR nArg3, int nArg4, D2_INTPTR nArg5, int nArg6); // 0x00415BB0
 
 int __stdcall DecompressLzw(char* pDest, const char* pSource, unsigned int nSourceSize); // 0x00415240
 
-int __stdcall SCompDecompress(void* pDest, unsigned int* pdwDestSize, unsigned char* pSrc, unsigned int dwSrcSize, int nExtra); // 0x0041E720
+int __stdcall SCompDecompress(void* pDest, unsigned int* pdwDestSize, unsigned char* pSrc, unsigned int dwSrcSize, D2_INTPTR nExtra); // 0x0041E720
 
 unsigned int __stdcall InternalReadAligned(FILEREC* pFile, unsigned int nOffset, unsigned char* pBuffer, unsigned int nSize); // 0x00416AD0
 
@@ -344,11 +350,11 @@ struct D2SFileStormLinkM114Strc
 
     char* MaskNext()
     {
-        return (char*)((((int)m_next <= 0) - 1) & (int)m_next);
+        return (char*)((((D2_INTPTR)m_next <= 0) - 1) & (D2_INTPTR)m_next);
     }
     char* Next()
     {
-        return (int)m_next > 0 ? m_next : 0;
+        return (D2_INTPTR)m_next > 0 ? m_next : 0;
     }
     char* sub_00417790_Next();
     char* sub_004178A0_Next();
@@ -1006,7 +1012,7 @@ void __stdcall CheckRequests(ARCHIVEREC* pLastArchive, unsigned int nLastOffset,
     unsigned int nBest = 0xFFFFFFFF;
     unsigned long nNow = GetTickCount();
     REQUEST* pHead = gRequestList_00708360.Head();
-    for (REQUEST* p = pHead; (int)p > 0; p = p->m_link.m_next)
+    for (REQUEST* p = pHead; (D2_INTPTR)p > 0; p = p->m_link.m_next)
     {
         if (p->nDestSize)
         {
@@ -1064,7 +1070,7 @@ unsigned long __stdcall CdThreadProc(void* pParam)
             nWait = gnReadUnit_00708348 * 1000 / gnReadRate_0077904C;
         gBasePathLock_00779068.Enter();
         EVENTREC* pHead = gEventList_00708378.Head();
-        for (EVENTREC* pNode = pHead; (int)pNode > 0; )
+        for (EVENTREC* pNode = pHead; (D2_INTPTR)pNode > 0; )
         {
             SetEvent(pNode->hEvent);
             pNode = gEventList_00708378.DeleteNode(pNode);
@@ -1745,7 +1751,7 @@ void __stdcall sub_00416760_Nop()
 // 0x004167A0
 char* __fastcall sub_004167A0_LinkNext(D2StormLinkStrc* pLink)
 {
-    return (int)pLink->m_next > 0 ? pLink->m_next : 0;
+    return (D2_INTPTR)pLink->m_next > 0 ? pLink->m_next : 0;
 }
 
 // 0x004167B0
@@ -1757,7 +1763,7 @@ D2Storm4167B0Strc::~D2Storm4167B0Strc()
 // 0x004167F0
 char* __fastcall sub_004167F0_LinkNext(D2StormLinkStrc* pLink)
 {
-    return (int)pLink->m_next > 0 ? pLink->m_next : 0;
+    return (D2_INTPTR)pLink->m_next > 0 ? pLink->m_next : 0;
 }
 
 // 0x00416800
@@ -1769,13 +1775,13 @@ char* __fastcall DRLGPRESET_GetLinkRawNext(D2StormLinkStrc* pLink)
 // 0x00416820
 char* __fastcall sub_00416820_LinkNext(D2StormLinkStrc* pLink)
 {
-    return (int)pLink->m_next > 0 ? pLink->m_next : 0;
+    return (D2_INTPTR)pLink->m_next > 0 ? pLink->m_next : 0;
 }
 
 // 0x00416830
 char* __fastcall sub_00416830_LinkNext(D2StormLinkStrc* pLink)
 {
-    return (int)pLink->m_next > 0 ? pLink->m_next : 0;
+    return (D2_INTPTR)pLink->m_next > 0 ? pLink->m_next : 0;
 }
 
 // 0x00416840
@@ -1787,21 +1793,21 @@ char* __fastcall sub_00416840_LinkRawNext(D2StormLinkStrc* pLink)
 // 0x00416850
 char* __fastcall sub_00416850_LinkNext(D2StormLinkStrc* pLink)
 {
-    return (int)pLink->m_next > 0 ? pLink->m_next : 0;
+    return (D2_INTPTR)pLink->m_next > 0 ? pLink->m_next : 0;
 }
 
 // 0x00416860
 char* __fastcall sub_00416860_LinkPrev(D2StormLinkStrc* pLink)
 {
     D2StormLinkStrc* pPrev = pLink->m_prevlink->m_prevlink;
-    return (int)pPrev->m_next > 0 ? pPrev->m_next : 0;
+    return (D2_INTPTR)pPrev->m_next > 0 ? pPrev->m_next : 0;
 }
 
 // 0x004177A0
 char* __fastcall sub_004177A0_LinkPrev(D2StormLinkStrc* pLink)
 {
     D2StormLinkStrc* pPrev = pLink->m_prevlink->m_prevlink;
-    return (int)pPrev->m_next > 0 ? pPrev->m_next : 0;
+    return (D2_INTPTR)pPrev->m_next > 0 ? pPrev->m_next : 0;
 }
 
 // 0x00416880
@@ -1820,35 +1826,35 @@ D2Storm4168F0Strc::~D2Storm4168F0Strc()
 void __fastcall sub_004169F0_InitTerminator(D2StormListStrc* pList)
 {
     pList->m_terminator.m_prevlink = &pList->m_terminator;
-    pList->m_terminator.m_next = (char*)~(unsigned int)&pList->m_terminator;
+    pList->m_terminator.m_next = (char*)~(D2_UINTPTR)&pList->m_terminator;
 }
 
 // 0x00416A00
 void __fastcall sub_00416A00_InitTerminator(D2StormListStrc* pList)
 {
     pList->m_terminator.m_prevlink = &pList->m_terminator;
-    pList->m_terminator.m_next = (char*)~(unsigned int)&pList->m_terminator;
+    pList->m_terminator.m_next = (char*)~(D2_UINTPTR)&pList->m_terminator;
 }
 
 // 0x00416A10
 void __fastcall sub_00416A10_InitTerminator(D2StormListStrc* pList)
 {
     pList->m_terminator.m_prevlink = &pList->m_terminator;
-    pList->m_terminator.m_next = (char*)~(unsigned int)&pList->m_terminator;
+    pList->m_terminator.m_next = (char*)~(D2_UINTPTR)&pList->m_terminator;
 }
 
 // 0x00416A20
 void __fastcall sub_00416A20_InitTerminator(D2StormListStrc* pList)
 {
     pList->m_terminator.m_prevlink = &pList->m_terminator;
-    pList->m_terminator.m_next = (char*)~(unsigned int)&pList->m_terminator;
+    pList->m_terminator.m_next = (char*)~(D2_UINTPTR)&pList->m_terminator;
 }
 
 // 0x00416A30
 void __fastcall sub_00416A30_InitTerminator(D2StormListStrc* pList)
 {
     pList->m_terminator.m_prevlink = &pList->m_terminator;
-    pList->m_terminator.m_next = (char*)~(unsigned int)&pList->m_terminator;
+    pList->m_terminator.m_next = (char*)~(D2_UINTPTR)&pList->m_terminator;
 }
 
 // 0x00416A90
@@ -1870,8 +1876,8 @@ int __fastcall sub_00416AB0_TestField14C(D2Storm416A90Strc* pRecord)
 // 0x00416770
 D2StormLinkStrc* D2StormLinkStrc::sub_00416770_NextLink(int nLinkOffset)
 {
-    if ((int)m_next < 0)
-        return (D2StormLinkStrc*)~(unsigned int)m_next;
+    if ((D2_INTPTR)m_next < 0)
+        return (D2StormLinkStrc*)~(D2_UINTPTR)m_next;
     if (nLinkOffset < 0)
         nLinkOffset = (char*)this - m_prevlink->m_next;
     return (D2StormLinkStrc*)(m_next + nLinkOffset);
@@ -1880,8 +1886,8 @@ D2StormLinkStrc* D2StormLinkStrc::sub_00416770_NextLink(int nLinkOffset)
 // 0x004168C0
 D2StormLinkStrc* D2StormLinkStrc::sub_004168C0_NextLink(int nLinkOffset)
 {
-    if ((int)m_next < 0)
-        return (D2StormLinkStrc*)~(unsigned int)m_next;
+    if ((D2_INTPTR)m_next < 0)
+        return (D2StormLinkStrc*)~(D2_UINTPTR)m_next;
     if (nLinkOffset < 0)
         nLinkOffset = (char*)this - m_prevlink->m_next;
     return (D2StormLinkStrc*)(m_next + nLinkOffset);
@@ -1890,8 +1896,8 @@ D2StormLinkStrc* D2StormLinkStrc::sub_004168C0_NextLink(int nLinkOffset)
 // 0x00416930
 D2StormLinkStrc* D2StormLinkStrc::sub_00416930_NextLink(int nLinkOffset)
 {
-    if ((int)m_next < 0)
-        return (D2StormLinkStrc*)~(unsigned int)m_next;
+    if ((D2_INTPTR)m_next < 0)
+        return (D2StormLinkStrc*)~(D2_UINTPTR)m_next;
     if (nLinkOffset < 0)
         nLinkOffset = (char*)this - m_prevlink->m_next;
     return (D2StormLinkStrc*)(m_next + nLinkOffset);
@@ -1900,8 +1906,8 @@ D2StormLinkStrc* D2StormLinkStrc::sub_00416930_NextLink(int nLinkOffset)
 // 0x00416970
 D2StormLinkStrc* D2StormLinkStrc::sub_00416970_NextLink(int nLinkOffset)
 {
-    if ((int)m_next < 0)
-        return (D2StormLinkStrc*)~(unsigned int)m_next;
+    if ((D2_INTPTR)m_next < 0)
+        return (D2StormLinkStrc*)~(D2_UINTPTR)m_next;
     if (nLinkOffset < 0)
         nLinkOffset = (char*)this - m_prevlink->m_next;
     return (D2StormLinkStrc*)(m_next + nLinkOffset);
@@ -1910,8 +1916,8 @@ D2StormLinkStrc* D2StormLinkStrc::sub_00416970_NextLink(int nLinkOffset)
 // 0x004169B0
 D2StormLinkStrc* D2StormLinkStrc::sub_004169B0_NextLink(int nLinkOffset)
 {
-    if ((int)m_next < 0)
-        return (D2StormLinkStrc*)~(unsigned int)m_next;
+    if ((D2_INTPTR)m_next < 0)
+        return (D2StormLinkStrc*)~(D2_UINTPTR)m_next;
     if (nLinkOffset < 0)
         nLinkOffset = (char*)this - m_prevlink->m_next;
     return (D2StormLinkStrc*)(m_next + nLinkOffset);
@@ -2028,7 +2034,7 @@ extern "C" void* __fastcall sub_00416A70(void* value) { return value; }
 D2StormLinkStrc* __fastcall sub_00416A80_Identity(D2IdentityView* value) {return &value->link;}
 
 // 0x00417770
-char* Link::sub_00417770() { return (int)next<=NO_NODE ? 0 : next; }
+char* Link::sub_00417770() { return (D2_INTPTR)next<=NO_NODE ? 0 : next; }
 
 // 0x00417790
 char* D2SFileStormLinkM114Strc::sub_00417790_Next()
@@ -2195,7 +2201,7 @@ D2ChatStormListCStrc::D2ChatStormListCStrc()
 {
     m_linkoffset = 0;
     m_terminator.m_prevlink = &m_terminator;
-    m_terminator.m_next = (char*)~(unsigned int)&m_terminator;
+    m_terminator.m_next = (char*)~(D2_UINTPTR)&m_terminator;
 }
 
 // Four more lists whose node types are not known yet; each stands for one TSList<T>, whose head,
@@ -2241,7 +2247,7 @@ struct D2SFileList00417800Strc
 // 0x004177D0
 char* D2SFileList004177D0Strc::sub_004177D0_Head()
 {
-    return (char*)((((int)m_terminator.m_next <= 0) - 1) & (int)m_terminator.m_next);
+    return (char*)((((D2_INTPTR)m_terminator.m_next <= 0) - 1) & (D2_INTPTR)m_terminator.m_next);
 }
 
 // 0x00417A30
@@ -2249,7 +2255,7 @@ void D2SFileList004177D0Strc::sub_00417A30_Reset()
 {
     m_linkoffset = 0;
     m_terminator.m_prevlink = &m_terminator;
-    m_terminator.m_next = (char*)~(unsigned int)&m_terminator;
+    m_terminator.m_next = (char*)~(D2_UINTPTR)&m_terminator;
 }
 
 // 0x00418640
@@ -2257,13 +2263,13 @@ D2SFileList004177D0Strc::D2SFileList004177D0Strc()
 {
     m_linkoffset = 0;
     m_terminator.m_prevlink = &m_terminator;
-    m_terminator.m_next = (char*)~(unsigned int)&m_terminator;
+    m_terminator.m_next = (char*)~(D2_UINTPTR)&m_terminator;
 }
 
 // 0x004177E0
 char* D2SFileList004177E0Strc::sub_004177E0_Head()
 {
-    return (char*)((((int)m_terminator.m_next <= 0) - 1) & (int)m_terminator.m_next);
+    return (char*)((((D2_INTPTR)m_terminator.m_next <= 0) - 1) & (D2_INTPTR)m_terminator.m_next);
 }
 
 // 0x00417C30
@@ -2271,7 +2277,7 @@ void D2SFileList004177E0Strc::sub_00417C30_Reset()
 {
     m_linkoffset = 0;
     m_terminator.m_prevlink = &m_terminator;
-    m_terminator.m_next = (char*)~(unsigned int)&m_terminator;
+    m_terminator.m_next = (char*)~(D2_UINTPTR)&m_terminator;
 }
 
 // 0x004186B0
@@ -2279,13 +2285,13 @@ D2SFileList004177E0Strc::D2SFileList004177E0Strc()
 {
     m_linkoffset = 0;
     m_terminator.m_prevlink = &m_terminator;
-    m_terminator.m_next = (char*)~(unsigned int)&m_terminator;
+    m_terminator.m_next = (char*)~(D2_UINTPTR)&m_terminator;
 }
 
 // 0x004177F0
 char* D2SFileList004177F0Strc::sub_004177F0_Head()
 {
-    return (char*)((((int)m_terminator.m_next <= 0) - 1) & (int)m_terminator.m_next);
+    return (char*)((((D2_INTPTR)m_terminator.m_next <= 0) - 1) & (D2_INTPTR)m_terminator.m_next);
 }
 
 // 0x00418CA0
@@ -2293,13 +2299,13 @@ D2SFileList004177F0Strc::D2SFileList004177F0Strc()
 {
     m_linkoffset = 0;
     m_terminator.m_prevlink = &m_terminator;
-    m_terminator.m_next = (char*)~(unsigned int)&m_terminator;
+    m_terminator.m_next = (char*)~(D2_UINTPTR)&m_terminator;
 }
 
 // 0x00417800
 char* D2SFileList00417800Strc::sub_00417800_Head()
 {
-    return (char*)((((int)m_terminator.m_next <= 0) - 1) & (int)m_terminator.m_next);
+    return (char*)((((D2_INTPTR)m_terminator.m_next <= 0) - 1) & (D2_INTPTR)m_terminator.m_next);
 }
 
 // 0x00418D80
@@ -2307,7 +2313,7 @@ D2SFileList00417800Strc::D2SFileList00417800Strc()
 {
     m_linkoffset = 0;
     m_terminator.m_prevlink = &m_terminator;
-    m_terminator.m_next = (char*)~(unsigned int)&m_terminator;
+    m_terminator.m_next = (char*)~(D2_UINTPTR)&m_terminator;
 }
 
 // 0x00417B40
@@ -2315,7 +2321,7 @@ void D2StormListBaseStrc::sub_00417B40_Initialize()
 {
     m_linkoffset = 0;
     m_terminator.m_prevlink = &m_terminator;
-    m_terminator.m_next = (char*)~(unsigned int)&m_terminator;
+    m_terminator.m_next = (char*)~(D2_UINTPTR)&m_terminator;
 }
 
 // 0x00417D40
@@ -2323,7 +2329,7 @@ void D2StormListBaseStrc::sub_00417D40_Initialize()
 {
     m_linkoffset = 0;
     m_terminator.m_prevlink = &m_terminator;
-    m_terminator.m_next = (char*)~(unsigned int)&m_terminator;
+    m_terminator.m_next = (char*)~(D2_UINTPTR)&m_terminator;
 }
 
 // build: symbol ??1ARCHIVEREC@SFile@Storm@@QAE@XZ 0x00418A50
@@ -2853,7 +2859,7 @@ int __cdecl SFileDdaDestroy()
 
     gBasePathLock_00779068.Enter();
     AUDIOSTREAM* pStream = gDdaList_00708384.m_terminator.m_next;
-    if ((int)pStream > 0)
+    if ((D2_INTPTR)pStream > 0)
     {
         do
         {
@@ -2950,7 +2956,7 @@ unsigned int __stdcall InternalReadAligned(FILEREC* file, unsigned int offset, u
                     {
                         unsigned int outputSize = destSize;
                         if (file->bCrc && file->nCrcState != 1 && (packed[sourceOffset] & 0xC0)) file->nCrcState = 1;
-                        if (!SCompDecompress(buffer + destOffset, &outputSize, packed + sourceOffset, sourceSize, (int)file->archive->szName))
+                        if (!SCompDecompress(buffer + destOffset, &outputSize, packed + sourceOffset, sourceSize, (D2_INTPTR)file->archive->szName))
                             SErrDisplayError(0x85100083, file->archive->szName, -4, 0, 0, 1);
                     }
                     break;
@@ -2973,7 +2979,7 @@ static void MarkRequestPriority(int nValue, void* pBuffer)
         return;
     gBasePathLock_00779068.Enter();
     REQUEST* pHead = gRequestList_00708360.Head();
-    for (REQUEST* p = pHead; (int)p > 0; p = p->m_link.m_next)
+    for (REQUEST* p = pHead; (D2_INTPTR)p > 0; p = p->m_link.m_next)
     {
         if ((void*)p->nDestSize == pBuffer)
             p->nArg9 = nValue;
@@ -2990,7 +2996,7 @@ int __stdcall CancelRequest(void* pBuffer, void* pOther)
     int bResult = 0;
     REQUEST* pHead = gRequestList_00708360.Head();
     REQUEST* pRequest = pHead;
-    while ((int)pRequest > 0)
+    while ((D2_INTPTR)pRequest > 0)
     {
         if ((pBuffer && (void*)pRequest->nDestSize == pBuffer) || (pOther && pRequest->pBuffer == pOther))
         {
@@ -3056,7 +3062,7 @@ int __stdcall SFileDdaEnd(void* hFile)
         return 0;
     }
     AUDIOSTREAM* pStream = gDdaList_00708384.m_terminator.m_next;
-    if ((int)pStream > 0)
+    if ((D2_INTPTR)pStream > 0)
     {
         do
         {
@@ -3092,7 +3098,7 @@ void __stdcall SFilePrioritizeRequest(void* pBuffer, int nValue)
 }
 
 // 0x00419790
-static REQUEST* __stdcall IssueRequest(FILEREC* pFile, unsigned int nPosition, void* pDest, unsigned int nDestSize, D2DSoundBufferStrc* pBuffer, unsigned int nBufferOffset, AUDIOSTREAM* pStream, unsigned int nBytes, unsigned int nDelay, int nArg9, int nUser, int bDelete, int bSignal, D2StormRequestCallbackStrc* pCallback)
+static REQUEST* __stdcall IssueRequest(FILEREC* pFile, unsigned int nPosition, void* pDest, D2_UINTPTR nDestSize, D2DSoundBufferStrc* pBuffer, unsigned int nBufferOffset, AUDIOSTREAM* pStream, unsigned int nBytes, unsigned int nDelay, int nArg9, D2_INTPTR nUser, int bDelete, int bSignal, D2StormRequestCallbackStrc* pCallback)
 {
     VALIDATEBEGIN;
     VALIDATE(pDest || pBuffer);
@@ -3222,7 +3228,7 @@ int __stdcall SFileReadFileEx2(void* hFile, unsigned char* buffer, unsigned int 
             int last = i == parts - 1;
             unsigned int offset = i * chunk;
             unsigned int n = chunk < count - offset ? chunk : count - offset;
-            request = IssueRequest(file, pos + i * chunk, dest + offset, (unsigned int)dest, 0, 0, 0, n, 0x7FFFFFFF, !overlap, (int)(last ? event : 0), (overlap || !last) ? 1 : 0, last, last ? (D2StormRequestCallbackStrc*)callback : 0);
+            request = IssueRequest(file, pos + i * chunk, dest + offset, (D2_UINTPTR)dest, 0, 0, 0, n, 0x7FFFFFFF, !overlap, (D2_INTPTR)(last ? event : 0), (overlap || !last) ? 1 : 0, last, last ? (D2StormRequestCallbackStrc*)callback : 0);
             if (!last)
                 total += n;
         }
@@ -3267,7 +3273,7 @@ void __cdecl PumpStreams()
     if (gbStreamsPaused_00779044)
         return;
     AUDIOSTREAM* pHead = gDdaList_00708384.Head();
-    for (AUDIOSTREAM* pStream = pHead; (int)pStream > 0; pStream = pStream->m_link.m_next)
+    for (AUDIOSTREAM* pStream = pHead; (D2_INTPTR)pStream > 0; pStream = pStream->m_link.m_next)
     {
         if (pStream->fillstatus == 3 || (pStream->fillstatus == 2 && pStream->pFile->nPosition >= pStream->waveheadersize + pStream->nSize))
         {
@@ -3757,7 +3763,7 @@ int __stdcall SFileDdaGetPos(void* hFile, unsigned int* pnPlayed, unsigned int* 
 }
 
 // 0x00415EE0
-extern "C" int __stdcall SFileDdaInitialize(int nValue)
+extern "C" int __stdcall SFileDdaInitialize(D2_INTPTR nValue)
 {
     VALIDATEBEGIN;
     VALIDATE(nValue);
@@ -3796,13 +3802,13 @@ int __stdcall SFileDdaBegin(void* hFile, int nBufferSize, unsigned int nFlags)
 }
 
 // 0x00415BB0
-int __stdcall SFileAuthenticateArchiveEx(void* hArchive, unsigned int* pnResult, int nArg3, int nArg4, int nArg5, int nArg6)
+int __stdcall SFileAuthenticateArchiveEx(void* hArchive, unsigned int* pnResult, D2_INTPTR nArg3, int nArg4, D2_INTPTR nArg5, int nArg6)
 {
     if (!nArg3 && !nArg5)
     {
-        nArg3 = (int)gabSignatureModulus_006CEF78;
+        nArg3 = (D2_INTPTR)gabSignatureModulus_006CEF78;
         nArg4 = 0x100;
-        nArg5 = (int)gabSignatureExponent_006CF078;
+        nArg5 = (D2_INTPTR)gabSignatureExponent_006CF078;
         nArg6 = 4;
     }
     if (!pnResult)
@@ -3907,12 +3913,12 @@ int __stdcall SFileReadFile(void* hFile, void* pBuffer, int nToRead, int* pnRead
 }
 
 // 0x0041B080
-int __stdcall SFileReadFileEx(void* hFile, void* pBuffer, int nToRead, int* pnRead, void* pOverlapped, int nArg6)
+int __stdcall SFileReadFileEx(void* hFile, void* pBuffer, int nToRead, int* pnRead, void* pOverlapped, D2_INTPTR nArg6)
 {
     return SFileReadFileEx2(hFile, (unsigned char*)pBuffer, nToRead, (unsigned int*)pnRead, (D2StormOverlappedStrc*)pOverlapped, 0, (void*)nArg6);
 }
 
-static REQUEST* __stdcall IssueRequest(unsigned int nPosition, void* pDest, unsigned int nDestSize, D2DSoundBufferStrc* pBuffer, unsigned int nBufferOffset, AUDIOSTREAM* pStream, unsigned int nBytes, unsigned int nDelay, int nArg9, int nUser, int nArg11, int bSignal, void* pCallback, FILEREC* pFile);
+static REQUEST* __stdcall IssueRequest(unsigned int nPosition, void* pDest, D2_UINTPTR nDestSize, D2DSoundBufferStrc* pBuffer, unsigned int nBufferOffset, AUDIOSTREAM* pStream, unsigned int nBytes, unsigned int nDelay, int nArg9, D2_INTPTR nUser, int nArg11, int bSignal, void* pCallback, FILEREC* pFile);
 
 // 0x00419760
 static inline void RemoveFileRef(FILEREC* pFile)
@@ -4198,7 +4204,7 @@ int __stdcall SFileOpenFileEx(void* hMpq, const char* szFileName, unsigned int d
 }
 
 // 0x0041BCA0
-int __stdcall SFileOpenFileAsArchive(unsigned int hMpq, const char* szName, int nPriority, unsigned int nFlags, void** phArchive)
+int __stdcall SFileOpenFileAsArchive(D2_UINTPTR hMpq, const char* szName, int nPriority, unsigned int nFlags, void** phArchive)
 {
     void* hFile;
     if (!SFileOpenFileEx((void*)hMpq, szName, GetDefaultOpenFlags(), &hFile))

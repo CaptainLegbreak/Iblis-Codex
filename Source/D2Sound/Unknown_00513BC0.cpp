@@ -1,3 +1,6 @@
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 #include "D2GameTypes.h"
 
 #include "D2GfxTypes.h"
@@ -604,7 +607,7 @@ static inline D2SoundChannelEntryStrc* sub_N19_GetChannelEntry(int nIndex)
 extern "C" void __fastcall D2SOUND_CreateStreamChannel(int nArg)
 {
     gnStreamChannelArg = nArg;
-    SFileDdaInitialize((int)D2SOUND_GetDirectSound());
+    SFileDdaInitialize((D2_INTPTR)D2SOUND_GetDirectSound());
     gpSoundChannel = D2SOUNDSMP_CreateSound(1, gnStreamChannelArg);
 }
 

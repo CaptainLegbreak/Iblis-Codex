@@ -2,6 +2,12 @@
 // Storm's list and array templates: an intrusive doubly linked list whose terminator link carries the complemented
 // address of the list head, and the base/fixed/growable arrays.
 
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
+#ifndef D2_UINTPTR
+#define D2_UINTPTR unsigned int
+#endif
 extern "C" void* __stdcall SMemAlloc(unsigned int nBytes, const char* szFile, int nLine, unsigned int nFlags); // 0x00413020
 extern "C" void* __stdcall SMemReAlloc(void* pMemory, unsigned int nSize, const char* szFile, int nLine, unsigned int dwFlags); // 0x004133D0
 extern "C" int __stdcall SMemFree(void* pMemory, const char* szFile, int nLine, unsigned int dwFlags); // 0x00412650
@@ -71,8 +77,8 @@ struct TSLink
     }
     TSLink<T>* NextLink(int linkoffset)
     {
-        if ((int)m_next < 0)
-            return (TSLink<T>*)~(unsigned int)m_next;
+        if ((D2_INTPTR)m_next < 0)
+            return (TSLink<T>*)~(D2_UINTPTR)m_next;
         if (linkoffset < 0)
             linkoffset = (char*)this - (char*)m_prevlink->m_next;
         return (TSLink<T>*)((char*)m_next + linkoffset);
@@ -89,7 +95,7 @@ struct TSLink
     }
     T* Next()
     {
-        return (int)m_next > 0 ? m_next : 0;
+        return (D2_INTPTR)m_next > 0 ? m_next : 0;
     }
     T* Prev()
     {
@@ -160,7 +166,7 @@ struct TSList
     void InitializeTerminator()
     {
         m_terminator.m_prevlink = &m_terminator;
-        m_terminator.m_next = (T*)~(unsigned int)&m_terminator;
+        m_terminator.m_next = (T*)~(D2_UINTPTR)&m_terminator;
     }
     T* Head()
     {

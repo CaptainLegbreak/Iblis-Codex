@@ -1,6 +1,9 @@
 #pragma once
 // Storm's exports that the other modules call and StormApi.h doesn't declare; included only by the units that use it.
 
+#ifndef D2_UINTPTR
+#define D2_UINTPTR unsigned int
+#endif
 struct D2SCmdArgStrc;
 struct D2SMemHeapStrc;
 struct D2StormBigStrc;
@@ -50,7 +53,7 @@ void __stdcall SBigDiv(D2StormBigStrc* pResult, D2StormBigStrc* pA, D2StormBigSt
 void __stdcall SBigMod(D2StormBigStrc* pResult, D2StormBigStrc* pA, D2StormBigStrc* pB); // 0x00424ED0
 void __stdcall SBigMul(D2StormBigStrc* pResult, D2StormBigStrc* pA, D2StormBigStrc* pB); // 0x00424F10
 int __stdcall SBigIsPrime(D2StormBigStrc* pBig); // 0x004255C0
-int __stdcall SEvtPopState(unsigned int nType, unsigned int nSubType); // 0x004269C0
+int __stdcall SEvtPopState(unsigned int nType, D2_UINTPTR nSubType); // 0x004269C0
 void __cdecl sub_0042B9D0_Nop(); // 0x0042B9D0
 void __cdecl sub_00650EA0_Nop(); // 0x00650EA0
 int __stdcall SCmdRegisterArgList(const D2SCmdArgStrc* pArgs, unsigned int nCount); // 0x006C4E50

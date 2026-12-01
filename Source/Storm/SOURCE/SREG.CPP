@@ -1,3 +1,6 @@
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 #include "SValidate.h"
 #include "Storm.h"
 #include "StormApi.h"
@@ -61,7 +64,7 @@ int __fastcall InternalDeleteEntry(unsigned int nFlags, const char* szKeyName, c
     long nUserError = 0;
     if ((nFlags & 5) != 4)
     {
-        long nError = RegOpenKeyExA((void*)0x80000001, szKey, 0, 0x20019, &hKey);
+        long nError = RegOpenKeyExA((void*)(D2_INTPTR)(int)0x80000001, szKey, 0, 0x20019, &hKey);
         if (!nError)
         {
             nError = RegDeleteValueA(hKey, szValue);
@@ -84,7 +87,7 @@ int __fastcall InternalDeleteEntry(unsigned int nFlags, const char* szKeyName, c
     long nMachineError = 0;
     if ((nFlags & 5) != 1)
     {
-        long nError = RegOpenKeyExA((void*)0x80000002, szKey, 0, 0x20019, &hKey);
+        long nError = RegOpenKeyExA((void*)(D2_INTPTR)(int)0x80000002, szKey, 0, 0x20019, &hKey);
         if (!nError)
         {
             nError = RegDeleteValueA(hKey, szValue);
@@ -133,7 +136,7 @@ static int __stdcall LoadRegistryEntry(const char* szKeyName, const char* szValu
     SStrPack(szKey, szKeyName, 0x104);
     if (!(nFlags & 4))
     {
-        nError = RegOpenKeyExA((void*)0x80000001, szKey, 0, 0x20019, &hKey);
+        nError = RegOpenKeyExA((void*)(D2_INTPTR)(int)0x80000001, szKey, 0, 0x20019, &hKey);
         if (!nError)
         {
             *pcbData = nSize;
@@ -143,7 +146,7 @@ static int __stdcall LoadRegistryEntry(const char* szKeyName, const char* szValu
     }
     if (nError && !(nFlags & 1))
     {
-        nError = RegOpenKeyExA((void*)0x80000002, szKey, 0, 0x20019, &hKey);
+        nError = RegOpenKeyExA((void*)(D2_INTPTR)(int)0x80000002, szKey, 0, 0x20019, &hKey);
         if (!nError)
         {
             *pcbData = nSize;
@@ -171,7 +174,7 @@ static int __stdcall InternalSaveEntry(const char* szKeyName, const char* szValu
     SStrPack(szKey, szKeyName, 0x104);
     void* hKey;
     unsigned long nDisposition;
-    long nError = RegCreateKeyExA((nFlags & 4) ? (void*)0x80000002 : (void*)0x80000001, szKey, 0, 0, 0, 0x20006, 0, &hKey, &nDisposition);
+    long nError = RegCreateKeyExA((nFlags & 4) ? (void*)(D2_INTPTR)(int)0x80000002 : (void*)(D2_INTPTR)(int)0x80000001, szKey, 0, 0, 0, 0x20006, 0, &hKey, &nDisposition);
     if (!nError)
     {
         nError = RegSetValueExA(hKey, szValueName, 0, dwType, pData, cbData);

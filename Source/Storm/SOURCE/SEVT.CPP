@@ -1,3 +1,9 @@
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
+#ifndef D2_UINTPTR
+#define D2_UINTPTR unsigned int
+#endif
 #include "Storm.h"
 #include "D2GameTypes.h"
 #include "D2StormTypes.h"
@@ -32,7 +38,7 @@ static int gbSEvtModified_007792F8;                                             
 
 void __cdecl operator delete(void* pMemory);                                                                // 0x004053F0
 
-static inline D2StormEventTypeStrc* FindEventType(unsigned int nType, unsigned int nSubType); // 0x00426270
+static inline D2StormEventTypeStrc* FindEventType(unsigned int nType, D2_UINTPTR nSubType); // 0x00426270
 
 struct BREAKCMD : TSLinkedNode<BREAKCMD>
 {
@@ -57,13 +63,13 @@ struct SEvtLinkStrc
     SEvtBreakCmdStrc* pNext;
 
     SEvtLinkStrc() { pPrevLink = 0; pNext = 0; }
-    SEvtLinkStrc* NextLink(int nLinkOffset = -1)
+    SEvtLinkStrc* NextLink(D2_INTPTR nLinkOffset = -1)
     {
-        if ((int)pNext < 0)
-            return (SEvtLinkStrc*)~(unsigned int)pNext;
+        if ((D2_INTPTR)pNext < 0)
+            return (SEvtLinkStrc*)~(D2_UINTPTR)pNext;
         if (nLinkOffset < 0)
-            nLinkOffset = (int)this - (int)pPrevLink->pNext;
-        return (SEvtLinkStrc*)((int)pNext + nLinkOffset);
+            nLinkOffset = (D2_INTPTR)this - (D2_INTPTR)pPrevLink->pNext;
+        return (SEvtLinkStrc*)((D2_INTPTR)pNext + nLinkOffset);
     }
     void Unlink()
     {
@@ -116,7 +122,7 @@ void __stdcall CopyIdHashTable(_IDHASHTABLE* pDest, _IDHASHTABLE* pSource); // 0
 
 void __stdcall SErrSetLastError(unsigned int dwErrCode); // 0x0041C340
 
-int __stdcall SEvtDispatch(unsigned int nType, unsigned int nSubType, unsigned int nId, void* pData);
+int __stdcall SEvtDispatch(unsigned int nType, D2_UINTPTR nSubType, unsigned int nId, void* pData);
 
 // 0x00426180
 void __stdcall CopyIdHashTable(_IDHASHTABLE* pDest, _IDHASHTABLE* pSource)
@@ -154,7 +160,7 @@ static void __cdecl DeleteHandlerTable(_IDHASHTABLE* pTable)
 }
 
 // 0x00426270
-static inline D2StormEventTypeStrc* FindEventType(unsigned int nType, unsigned int nSubType)
+static inline D2StormEventTypeStrc* FindEventType(unsigned int nType, D2_UINTPTR nSubType)
 {
     if (!gppSEvtTypes_00779300 || !gnSEvtTypeTableSize_00779304)
         return 0;
@@ -197,7 +203,7 @@ int __stdcall SEvtDestroy()
 }
 
 // 0x00426370
-int __stdcall SEvtPushState(unsigned int nType, unsigned int nSubType)
+int __stdcall SEvtPushState(unsigned int nType, D2_UINTPTR nSubType)
 {
     int bResult = 0;
     EnterCriticalSection(&gtSEvtLock);
@@ -224,7 +230,7 @@ static inline unsigned int CalcTableSize(unsigned int nCount)
 }
 
 // 0x00426420
-int __stdcall SEvtRegisterHandler(unsigned int nType, unsigned int nSubType, unsigned int nId, unsigned int dwFlags, SEVTHANDLER pfnHandler)
+int __stdcall SEvtRegisterHandler(unsigned int nType, D2_UINTPTR nSubType, unsigned int nId, unsigned int dwFlags, SEVTHANDLER pfnHandler)
 {
     VALIDATEBEGIN;
     VALIDATE(pfnHandler);
@@ -320,7 +326,7 @@ int __stdcall SEvtRegisterHandler(unsigned int nType, unsigned int nSubType, uns
 }
 
 // 0x00426720
-int __stdcall SEvtUnregisterHandler(unsigned int nType, unsigned int nSubType, unsigned int nId, void* pfnHandler)
+int __stdcall SEvtUnregisterHandler(unsigned int nType, D2_UINTPTR nSubType, unsigned int nId, void* pfnHandler)
 {
     int bResult = 0;
     EnterCriticalSection(&gtSEvtLock);
@@ -349,7 +355,7 @@ int __stdcall SEvtUnregisterHandler(unsigned int nType, unsigned int nSubType, u
 }
 
 // 0x00426810
-int __stdcall SEvtUnregisterType(unsigned int nType, unsigned int nSubType)
+int __stdcall SEvtUnregisterType(unsigned int nType, D2_UINTPTR nSubType)
 {
     int bResult = 0;
     EnterCriticalSection(&gtSEvtLock);
@@ -385,7 +391,7 @@ int __stdcall SEvtUnregisterType(unsigned int nType, unsigned int nSubType)
 #define UNREGISTER_TYPE SEvtUnregisterType
 
 // 0x004269C0
-int __stdcall SEvtPopState(unsigned int nType, unsigned int nSubType)
+int __stdcall SEvtPopState(unsigned int nType, D2_UINTPTR nSubType)
 {
     int bResult = 0;
     EnterCriticalSection(&gtSEvtLock);
@@ -445,7 +451,7 @@ struct D2SEvtCtorLinkStrc
 // 0x00426900
 char* __fastcall sub_00426900_Next(D2StormLinkStrc* pLink)
 {
-    return (int)pLink->m_next > 0 ? pLink->m_next : 0;
+    return (D2_INTPTR)pLink->m_next > 0 ? pLink->m_next : 0;
 }
 
 // 0x00426910
@@ -464,8 +470,8 @@ void __fastcall sub_00426920(D2SEvtPairStrc* pPair)
 // 0x00426930
 D2StormLinkStrc* D2StormLinkStrc::sub_00426930_NextLink(int nLinkOffset)
 {
-    if ((int)m_next < 0)
-        return (D2StormLinkStrc*)~(unsigned int)m_next;
+    if ((D2_INTPTR)m_next < 0)
+        return (D2StormLinkStrc*)~(D2_UINTPTR)m_next;
     if (nLinkOffset < 0)
         nLinkOffset = (char*)this - m_prevlink->m_next;
     return (D2StormLinkStrc*)(m_next + nLinkOffset);
@@ -475,7 +481,7 @@ D2StormLinkStrc* D2StormLinkStrc::sub_00426930_NextLink(int nLinkOffset)
 void __fastcall sub_004269A0_InitTerminator(D2SEvtListStrc* pList)
 {
     pList->m_terminator.m_prevlink = &pList->m_terminator;
-    pList->m_terminator.m_next = (char*)~(unsigned int)&pList->m_terminator;
+    pList->m_terminator.m_next = (char*)~(D2_UINTPTR)&pList->m_terminator;
 }
 
 // 0x004269B0
@@ -531,7 +537,7 @@ D2ChatStormListCStrc::D2ChatStormListCStrc()
 {
     m_linkoffset = 0;
     m_terminator.m_prevlink = &m_terminator;
-    m_terminator.m_next = (char*)~(unsigned int)&m_terminator;
+    m_terminator.m_next = (char*)~(D2_UINTPTR)&m_terminator;
 }
 
 // 0x00426E80
@@ -545,7 +551,7 @@ int __stdcall SEvtBreakHandlerChain(void* pData)
 }
 
 // 0x00426F90
-int __stdcall SEvtDispatch(unsigned int nType, unsigned int nSubType, unsigned int nId, void* pData)
+int __stdcall SEvtDispatch(unsigned int nType, D2_UINTPTR nSubType, unsigned int nId, void* pData)
 {
     InterlockedIncrement(&gnSEvtDispatchDepth_007792FC);
     int bResult = 0;
@@ -560,7 +566,7 @@ int __stdcall SEvtDispatch(unsigned int nType, unsigned int nSubType, unsigned i
             int nDelete = 0;
             BREAKCMD* pHead = gtSEvtBreakCmdList_007088E8.Head();
             BREAKCMD* pNode = pHead;
-            while ((int)pNode > 0)
+            while ((D2_INTPTR)pNode > 0)
             {
                 if (pNode->pData == pData)
                 {
@@ -632,7 +638,7 @@ int __stdcall SEvtDispatch(unsigned int nType, unsigned int nSubType, unsigned i
         EnterCriticalSection(&gtSEvtLock);
         BREAKCMD* pHead = gtSEvtBreakCmdList_007088E8.Head();
         BREAKCMD* pNode = pHead;
-        while ((int)pNode > 0)
+        while ((D2_INTPTR)pNode > 0)
         {
             if (pNode->pData == pData)
                 pNode = gtSEvtBreakCmdList_007088E8.DeleteNode(pNode);

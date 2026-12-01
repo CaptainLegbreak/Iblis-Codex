@@ -1,6 +1,12 @@
 #pragma once
 // Storm: the link node of Storm's intrusive lists.
 
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
+#ifndef D2_UINTPTR
+#define D2_UINTPTR unsigned int
+#endif
 #include "D2Check.h"
 #include "D2Structs.h"
 
@@ -13,15 +19,15 @@ struct D2StormLinkStrc
 
     D2StormLinkStrc* NextLink(int nLinkOffset)
     {
-        if ((int)m_next < 0)
-            return (D2StormLinkStrc*)~(unsigned int)m_next;
+        if ((D2_INTPTR)m_next < 0)
+            return (D2StormLinkStrc*)~(D2_UINTPTR)m_next;
         if (nLinkOffset < 0)
             nLinkOffset = (char*)this - m_prevlink->m_next;
         return (D2StormLinkStrc*)(m_next + nLinkOffset);
     }
     char* Next()
     {
-        return (int)m_next <= 0 ? 0 : m_next;
+        return (D2_INTPTR)m_next <= 0 ? 0 : m_next;
     }
     char* Prev()
     {

@@ -1,3 +1,6 @@
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 #include "Storm.h"
 #include "D2GameTypes.h"
 #include "D2StormTypes.h"
@@ -233,7 +236,7 @@ static inline unsigned int ExtractLowPartSx(unsigned __int64* pValue)
     return nLow;
 }
 
-unsigned int __fastcall sub_M119_Emit_00420E90(unsigned __int64* pValue, int nOther)
+unsigned int __fastcall sub_M119_Emit_00420E90(unsigned __int64* pValue, D2_INTPTR nOther)
 {
     return ExtractLowPart(pValue) + ExtractLowPartSx((unsigned __int64*)nOther);
 }

@@ -1,6 +1,9 @@
 #pragma once
 // Storm's exports that the other modules call: strings, the registry and the message dispatcher.
 
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 struct SMSGHANDLER_PARAMS;
 
 unsigned int __stdcall SStrCopy(char* dest,const char* source,unsigned int limit); // 0x004135D0
@@ -30,4 +33,4 @@ int __stdcall SRegLoadData(const char* szKeyName, const char* szValueName, unsig
 int __stdcall SFileCloseArchive(void* hArchive); // 0x00419A80
 unsigned int __stdcall SStrHashHT(const char* szPath); // 0x00414150
 int __cdecl SFileDdaDestroy(); // 0x00419F30
-extern "C" int __stdcall SFileDdaInitialize(int nValue); // 0x00415EE0
+extern "C" int __stdcall SFileDdaInitialize(D2_INTPTR nValue); // 0x00415EE0

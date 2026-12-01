@@ -1,4 +1,7 @@
 // Altered from the original zlib source.
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 #define ZSWAP32(q) ((((q) >> 24) & 0xff) + (((q) >> 8) & 0xff00) + \
                     (((q) & 0xff00) << 8) + (((q) & 0xff) << 24))
 #define DOLIT4 c ^= *buf4++; \
@@ -47,7 +50,7 @@ static unsigned long crc32_little(unsigned long crc, const unsigned char* buf, u
 
     c = (unsigned long)crc;
     c = ~c;
-    while (len && ((int)buf & 3)) {
+    while (len && ((D2_INTPTR)buf & 3)) {
         c = crc_table[0][(c ^ *buf++) & 0xff] ^ (c >> 8);
         len--;
     }
@@ -78,7 +81,7 @@ static unsigned long __stdcall crc32_big(unsigned long crc, const unsigned char*
 
     c = ZSWAP32((unsigned long)crc);
     c = ~c;
-    while (len && ((int)buf & 3)) {
+    while (len && ((D2_INTPTR)buf & 3)) {
         c = crc_table[4][(c >> 24) ^ *buf++] ^ (c << 8);
         len--;
     }
