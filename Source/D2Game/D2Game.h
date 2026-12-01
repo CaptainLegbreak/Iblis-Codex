@@ -178,7 +178,7 @@ int __stdcall MISSILE_GetLevel(D2UnitStrc* pMissile); // 0x0064A210
 int __stdcall MISSILE_GetSkill(D2UnitStrc* pMissile); // 0x0064A280
 int __stdcall DATATBLS_GetMonsterChainInfo(int nMonsterId, int* pMaxChainId, int* pChainId); // 0x006510C0
 extern "C" D2_SIZE_T __cdecl fread(void* pBuffer, D2_SIZE_T nSize, D2_SIZE_T nCount, _iobuf* pFile); // 0x00684782
-extern "C" unsigned int __security_cookie; // 0x00749DE0
+extern "C" D2_SIZE_T __security_cookie; // 0x00749DE0
 extern "C" void __cdecl _chkstk(); // 0x006831B0
 void __fastcall D2GAME_BOSSES_AssignUMod(D2GameStrc* pGame, D2UnitStrc* pUnit, int nUMod, int bUnique); // 0x005A4850
 extern "C" void __fastcall AITHINK_ExecuteAiFn(Game*, Unit*, AiState*, int); // 0x005B0E00

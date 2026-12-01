@@ -32,7 +32,7 @@ extern "C" const char gszMonstersDir[]; // 0x006D6CAC
 extern "C" const char gszDataGlobal[]; // 0x006D4118
 extern "C" int __cdecl sprintf(char* szDest, const char* szFormat, ...); // 0x006823FD
 int __cdecl HELL_FindLowestSetBit(unsigned int dwMask); // 0x00517ABB
-extern "C" unsigned int __security_cookie; // 0x00749DE0
+extern "C" D2_SIZE_T __security_cookie; // 0x00749DE0
 extern "C" void __fastcall __security_check_cookie(unsigned int nCookie); // 0x00681A48
 extern D2ArchiveHandleStrc* gpD2XVideoMPQ; // 0x007D562C
 extern D2GraphicsInterfaceStrc* gpGraphicsInterface; // 0x007C8CC0

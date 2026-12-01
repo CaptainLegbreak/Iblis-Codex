@@ -1,3 +1,6 @@
+#ifdef _WIN64
+#include <intrin.h>
+#endif
 #include "D2Client.h"
 #include "D2ClientFuncs.h"
 #include "D2Constants.h"
@@ -1405,12 +1408,16 @@ static void AUTOMAP_DrawAutomapUnit(D2UnitStrc* pUnit); // 0x0045A860
 unsigned __int64 __cdecl AUTOMAP_ReadTimeStampCounter()
 {
     unsigned __int64 nTicks;
+#ifdef _WIN64
+    nTicks = __rdtsc();
+#else
     __asm
     {
         rdtsc
         mov dword ptr nTicks[0], eax
         mov dword ptr nTicks[4], edx
     }
+#endif
     return nTicks;
 }
 

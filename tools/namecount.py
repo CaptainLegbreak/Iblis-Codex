@@ -41,6 +41,32 @@ TAG = re.compile(r"\b(struct|class|union|enum)\s+([A-Za-z_]\w*)")
 CHECKS = {"D2_CHECK_SIZE": 2, "D2_CHECK_OFFSET": 3}
 
 
+def drop_win64(text):
+    """The 2005 compiler never defines _WIN64: an `#ifdef _WIN64` section (the 64-bit build's code beside the 2005
+    code) declares nothing it sees. Its lines are blanked, keeping the `#else` part; nested conditionals inside are
+    followed so the right #else/#endif closes it."""
+    lines = text.split("\n"); out = []; stack = []
+    for ln in lines:
+        t = ln.strip()
+        if re.match(r"#\s*if(def|ndef)?\b", t):
+            if not stack and re.match(r"#\s*ifdef\s+_WIN64\b", t):
+                stack.append(["win64", True]); out.append(""); continue
+            if not stack and re.match(r"#\s*ifndef\s+_WIN64\b", t):
+                # the 2005 part first: kept; its #else part (the 64-bit build's) is blanked
+                stack.append(["win64", False]); out.append(""); continue
+            if stack:
+                stack.append(["other", stack[-1][1]])
+            out.append("" if stack and stack[-1][1] else ln); continue
+        if stack:
+            if re.match(r"#\s*else\b", t) and len(stack) == 1:
+                stack[0][1] = not stack[0][1]; out.append(""); continue
+            if re.match(r"#\s*endif\b", t):
+                stack.pop(); out.append(""); continue
+            out.append("" if stack[-1][1] else ln); continue
+        out.append(ln)
+    return "\n".join(out)
+
+
 class Tree(object):
     """The sources of one version: the working tree, or a git revision."""
 
@@ -56,6 +82,8 @@ class Tree(object):
             else:
                 r = subprocess.run(["git", "show", "%s:%s" % (self.ref, rel)], capture_output=True, cwd=ROOT)
                 self.cache[rel] = r.stdout.decode("latin-1") if r.returncode == 0 else None
+            if self.cache[rel] is not None:
+                self.cache[rel] = drop_win64(self.cache[rel])
         return self.cache[rel]
 
     def find(self, name, cur):

@@ -1,3 +1,6 @@
+#ifdef _WIN64
+#include <intrin.h>
+#endif
 #include "D2StateIds.h"
 #include "D2LevelIds.h"
 #include "D2StatIds.h"
@@ -2536,12 +2539,18 @@ inline int __fastcall ERRORMANAGER_GetBitWidth(unsigned int nValue)
     {
         return 0;
     }
+#ifdef _WIN64
+    unsigned long nIndex64;
+    _BitScanReverse(&nIndex64, nValue);
+    nValue = nIndex64 + 1;
+#else
     __asm
     {
         bsr eax, nValue
         inc eax
         mov nValue, eax
     }
+#endif
     return nValue;
 }
 

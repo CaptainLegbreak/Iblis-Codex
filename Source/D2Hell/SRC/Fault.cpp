@@ -1,3 +1,6 @@
+#ifdef _WIN64
+#include <intrin.h>
+#endif
 // D2Hell's fault object: the message sources and fault handler list, the assert and error boxes, the
 // file-trust check. Its fallback message names the file: "D2Hell Fault.cpp error." (0x006DEBE8).
 #include "D2Hell.h"
@@ -296,6 +299,17 @@ void __fastcall HELL_CopyRect(unsigned char* pDest, const unsigned char* pSource
 {
     int nSourceSkip = nSourcePitch - nWidth;
     int nDestSkip = nDestPitch - nWidth;
+#ifdef _WIN64
+    for (int nRow = nRows; nRow > 0; --nRow)
+    {
+        for (int nByte = 0; nByte < nWidth; ++nByte)
+        {
+            *pDest++ = *pSource++;
+        }
+        pSource += nSourceSkip;
+        pDest += nDestSkip;
+    }
+#else
     __asm
     {
         mov edi, pDest
@@ -340,11 +354,21 @@ void __fastcall HELL_CopyRect(unsigned char* pDest, const unsigned char* pSource
         dec ebx
         jne nextrow
     }
+#endif
 }
 
 // 0x00517A36
 int __fastcall HELL_CompareMemory(const void* pFirst, const void* pSecond, unsigned int nSize)
 {
+#ifdef _WIN64
+    for (unsigned int nByte = 0; nByte < nSize; ++nByte)
+    {
+        if (((const unsigned char*)pFirst)[nByte] != ((const unsigned char*)pSecond)[nByte])
+        {
+            goto different;
+        }
+    }
+#else
     __asm
     {
         mov edi, pFirst
@@ -396,6 +420,7 @@ int __fastcall HELL_CompareMemory(const void* pFirst, const void* pSecond, unsig
         repe cmpsd
         jne different
     }
+#endif
     return 1;
 different:
     return 0;
@@ -407,12 +432,18 @@ int __cdecl HELL_FindLowestSetBit(unsigned int dwMask)
     int nIndex;
     if (!dwMask)
         return 0;
+#ifdef _WIN64
+    unsigned long nIndex64;
+    _BitScanForward(&nIndex64, dwMask);
+    nIndex = (int)nIndex64 + 1;
+#else
     __asm
     {
         bsf eax, dwMask
         inc eax
         mov nIndex, eax
     }
+#endif
     return nIndex;
 }
 

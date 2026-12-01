@@ -11,7 +11,10 @@ struct Unicode;
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds); // 0x006CC258
 extern "C" const char gszEmptyAssertText; // 0x006CC837
 extern "C" int __cdecl rand(); // 0x00687461
-extern "C" unsigned int __security_cookie; // 0x00749DE0
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" D2_SIZE_T __security_cookie; // 0x00749DE0
 extern "C" void __cdecl srand(unsigned int nSeed); // 0x00687454
 #ifndef D2_SIZE_T
 #define D2_SIZE_T unsigned int

@@ -1,3 +1,6 @@
+#ifdef _WIN64
+#include <intrin.h>
+#endif
 #include "Fog.h"
 #include "D2GameTypes.h"
 #include "D2Win32System.h"
@@ -88,6 +91,7 @@ void __cdecl SYSTEM_DeleteTimeLock()
     DeleteCriticalSection(&gtTimeLock);
 }
 
+#ifndef _WIN64
 // 0x004107B0
 __declspec(naked) void __fastcall SYSTEM_AtomicStore64(void* pDest, const void* pSource)
 {
@@ -108,7 +112,14 @@ __declspec(naked) void __fastcall SYSTEM_AtomicStore64(void* pDest, const void* 
         ret
     }
 }
+#else
+void __fastcall SYSTEM_AtomicStore64(void* pDest, const void* pSource)
+{
+    _InterlockedExchange64((volatile __int64*)pDest, *(const __int64*)pSource);
+}
+#endif
 
+#ifndef _WIN64
 // 0x004107D0
 __declspec(naked) void __fastcall SYSTEM_AtomicRead64(void* pDest, const void* pSource)
 {
@@ -127,6 +138,12 @@ __declspec(naked) void __fastcall SYSTEM_AtomicRead64(void* pDest, const void* p
         ret
     }
 }
+#else
+void __fastcall SYSTEM_AtomicRead64(void* pDest, const void* pSource)
+{
+    *(__int64*)pDest = _InterlockedCompareExchange64((volatile __int64*)pSource, 0, 0);
+}
+#endif
 
 // 0x004107F0
 unsigned __int64 __cdecl SYSTEM_GetSaveDiskFreeSpace()

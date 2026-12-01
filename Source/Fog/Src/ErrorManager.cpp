@@ -1,3 +1,6 @@
+#ifdef _WIN64
+#include <intrin.h>
+#endif
 #include "Fog.h"
 #include "D2FogTypes.h"
 #include "D2NetTypes.h"
@@ -2889,6 +2892,13 @@ int __cdecl ERRORMANAGER_GetCpuVendor()
 {
     char szVendor[16];
     memset(szVendor, 0, sizeof(szVendor));
+#ifdef _WIN64
+    int anRegs[4];
+    __cpuid(anRegs, 0);
+    *(int*)&szVendor[0] = anRegs[1];
+    *(int*)&szVendor[4] = anRegs[3];
+    *(int*)&szVendor[8] = anRegs[2];
+#else
     __asm
     {
         mov eax, 0
@@ -2897,6 +2907,7 @@ int __cdecl ERRORMANAGER_GetCpuVendor()
         mov dword ptr szVendor[4], edx
         mov dword ptr szVendor[8], ecx
     }
+#endif
     if (!strcmp(szVendor, "GenuineIntel")) return 1;
     if (!strcmp(szVendor, "AuthenticAMD")) return 2;
     return !strcmp(szVendor, "CyrixInstead") ? 3 : 0;
@@ -2936,12 +2947,18 @@ int __stdcall ERRORMANAGER_MeasureCpuMHz()
 unsigned int __cdecl ERRORMANAGER_GetCpuSignature()
 {
     unsigned int nSignature;
+#ifdef _WIN64
+    int anRegs[4];
+    __cpuid(anRegs, 1);
+    nSignature = (unsigned int)anRegs[0];
+#else
     __asm
     {
         mov eax, 1
         cpuid
         mov nSignature, eax
     }
+#endif
     return nSignature;
 }
 
@@ -2953,12 +2970,18 @@ unsigned int __cdecl ERRORMANAGER_GetCpuBrandIndex()
     const unsigned int nFamily = (nSignature >> 8) & 0xF;
     if (ERRORMANAGER_GetCpuVendor() == 1 && (nFamily >= 7 || (nFamily == 6 && (nSignature & 0xF0) >= 0x80)))
     {
+#ifdef _WIN64
+        int anRegs[4];
+        __cpuid(anRegs, 1);
+        nResult = (unsigned int)anRegs[1];
+#else
         __asm
         {
             mov eax, 1
             cpuid
             mov nResult, ebx
         }
+#endif
     }
     return nResult;
 }
@@ -2967,12 +2990,18 @@ unsigned int __cdecl ERRORMANAGER_GetCpuBrandIndex()
 unsigned int __fastcall ERRORMANAGER_GetCpuidEdx(unsigned int nFunction)
 {
     unsigned int nEdx;
+#ifdef _WIN64
+    int anRegs[4];
+    __cpuid(anRegs, (int)nFunction);
+    nEdx = (unsigned int)anRegs[3];
+#else
     __asm
     {
         mov eax, nFunction
         cpuid
         mov nEdx, edx
     }
+#endif
     return nEdx;
 }
 
@@ -3304,12 +3333,18 @@ inline int __fastcall ERRORMANAGER_GetBitWidth(unsigned int nValue)
     {
         return 0;
     }
+#ifdef _WIN64
+    unsigned long nIndex64;
+    _BitScanReverse(&nIndex64, nValue);
+    nValue = nIndex64 + 1;
+#else
     __asm
     {
         bsr eax, nValue
         inc eax
         mov nValue, eax
     }
+#endif
     return nValue;
 }
 
@@ -3643,6 +3678,11 @@ void* __fastcall ERRORMANAGER_PoolRealloc(D2PoolSystemStrc* pPool, void* pMemory
 // 0x00409220
 int __fastcall ERRORMANAGER_FindZeroBit(unsigned int dwMask)
 {
+#ifdef _WIN64
+    unsigned long nIndex64 = 0;
+    _BitScanForward(&nIndex64, ~dwMask);
+    dwMask = nIndex64;
+#else
     __asm
     {
         mov ebx, dwMask
@@ -3650,6 +3690,7 @@ int __fastcall ERRORMANAGER_FindZeroBit(unsigned int dwMask)
         bsf eax, ebx
         mov dwMask, eax
     }
+#endif
     return dwMask;
 }
 

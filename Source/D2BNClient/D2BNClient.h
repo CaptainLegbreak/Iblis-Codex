@@ -42,7 +42,7 @@ extern "C" int __cdecl _vsnprintf(char* szDest, D2_SIZE_T nCount, const char* sz
 extern "C" int __cdecl sprintf(char* szDest, const char* szFormat, ...); // 0x006823FD
 extern "C" int __cdecl toupper(int nChar); // 0x00685385
 extern "C" int __stdcall WSAGetLastError(); // 0x006B0168
-extern "C" unsigned int __security_cookie; // 0x00749DE0
+extern "C" D2_SIZE_T __security_cookie; // 0x00749DE0
 extern "C" unsigned long __stdcall inet_addr(const char* szAddress); // 0x006B0150
 extern D2BnMessageStrc* gpMessageHead; // 0x00882020
 extern D2BnMessageStrc* gpMessageTail; // 0x00882024

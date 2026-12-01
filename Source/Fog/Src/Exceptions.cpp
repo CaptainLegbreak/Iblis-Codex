@@ -1,3 +1,6 @@
+#ifdef _WIN64
+#include <intrin.h>
+#endif
 #include "Fog.h"
 #include "D2GameTypes.h"
 #include "D2NetTypes.h"
@@ -1278,6 +1281,12 @@ void __fastcall EXCEPTIONS_WalkCurrentStack(const char* szPrefix)
 
         memset(&tContext, 0, sizeof(tContext));
         tContext.ContextFlags = 0x10007;
+#ifdef _WIN64
+        // x64: no 32-bit register context to capture here; the walk starts from an empty one.
+        dwEip = 0;
+        dwEsp = 0;
+        dwEbp = 0;
+#else
         __asm
         {
             call next
@@ -1288,6 +1297,7 @@ void __fastcall EXCEPTIONS_WalkCurrentStack(const char* szPrefix)
             push ebp
             pop dwEbp
         }
+#endif
         tContext.Eip = dwEip;
         tContext.Esp = dwEsp;
         tContext.Ebp = dwEbp;
