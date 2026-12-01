@@ -7,6 +7,7 @@
 #include "StormApi2.h"
 #include "D2DDrawApi.h"
 #include "D2DrlgMaps.h"
+#include "D2GlideDecls.h"
 
 unsigned char* gpGlideTileDecodeBuffer;                                                            // 0x00880BFC
 unsigned char* gpGlideFloorDecodeBuffer;                                                           // 0x00880C00
@@ -41,8 +42,6 @@ extern D2GlideFloorCacheStrc gtGlideFloorCache; // 0x0087EB68
 
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode);
 extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize);
-
-void __fastcall GLFLOORCACHE_FloorCacheRemove(D2GlideFloorCacheStrc* pCache, int nIndex); // 0x0050F750
 
 // build: symbol ?GLSUBTILECACHE_FloorCacheAppendFree@* 0x0050F4F0
 

@@ -16,6 +16,7 @@
 #include "D2GameApi.h"
 #include "D2GdiApi.h"
 #include "D2GdiDecls.h"
+#include "D2GlideDecls.h"
 
 extern "C" __declspec(dllimport) long __stdcall RegCloseKey(void* hKey);
 extern "C" __declspec(dllimport) long __stdcall RegCreateKeyExA(void* hKey, const char* lpSubKey, unsigned long Reserved, char* lpClass, unsigned long dwOptions, unsigned long samDesired, void* lpSecurityAttributes, void** phkResult, unsigned long* lpdwDisposition);
@@ -300,8 +301,6 @@ extern unsigned long gdwRenderFlags; // 0x0096F3A8
 extern unsigned long gnWidth; // 0x007C9138
 
 extern unsigned long gnHeight; // 0x007C913C
-
-extern int gbRenderPaused; // 0x007C9144
 
 extern WindowOptions* gpOptions; // 0x007C9148
 
@@ -2496,10 +2495,6 @@ int gnFloorTextureHeight; // 0x009702B8
 extern int gnDeviceTextureFlag; // 0x00970E4C
 int gnBytesPerPixel; // 0x00970E80
 extern unsigned int gPrimaryBudget; // 0x007C90C8
-extern unsigned int gnTileCacheSize; // 0x007C90D4
-extern unsigned int gnTexCacheSize1; // 0x007C90E0
-extern unsigned int gnTexCacheSize2; // 0x007C90E4
-extern unsigned int gnTexCacheSize3; // 0x007C90E8
 extern BufferPool gTilePool; // 0x0096FC9C
 extern BufferPool gAuxiliaryPool; // 0x0096FC80
 BufferPool gLargePool; // 0x00970EC8

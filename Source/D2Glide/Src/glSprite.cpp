@@ -3,6 +3,7 @@
 #include "D2CMPApi.h"
 #include "D2ClientDecls.h"
 #include "D2CMPDecls.h"
+#include "D2GlideApi.h"
 
 struct D2GlideTexDimsStrc;
 
@@ -83,8 +84,6 @@ void __stdcall CelSetHardwareFreeCallback(PixelDataFreeCallback pfnCallback); //
 extern D2GrTexInfoStrc gtGlideSmackTexInfoA;                                                        // 0x0072F680
 
 extern D2GrTexInfoStrc gtGlideSmackTexInfoB;                                                        // 0x0072F694
-
-extern D2GfxSettingsStrc* gpGfxSettings;                                                           // 0x007C9148
 
 int gnGlideSmackTexAddrA;                                                                          // 0x00880BE8
 
