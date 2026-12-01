@@ -2,6 +2,8 @@
 #include "D2CrashTypes.h"
 #include "D2FogTypes.h"
 #include "D2SysTypes.h"
+#include "FogDecls.h"
+#include "FogApi2.h"
 
 typedef int (__stdcall* SymGetModuleInfo64Fn)(void* hProcess, unsigned __int64 qwAddr, D2ImagehlpModule64Strc* pModuleInfo);
 
@@ -13,17 +15,9 @@ extern "C" void* __cdecl memset(void* pDest, int nValue, unsigned int nSize);   
 
 extern "C" int __cdecl strncpy_s(char* szDest, unsigned int nDestSize, const char* szSource, unsigned int nCount); // 0x006859D2
 
-bool __cdecl ERRORMANAGER_LoadDbgHelp();                                                                    // 0x00401B00
-
-bool __cdecl ERRORMANAGER_InitSymbols();                                                                    // 0x00401CB0
-
 extern void* ghProcess;                                                                            // 0x0074C6F0
 
-extern void* ghDbgHelp;                                                                            // 0x0098A680
-
 extern SymGetModuleInfo64Fn gpfnSymGetModuleInfo64;                                                // 0x0098A684
-
-extern bool gbSymInitialized;                                                                      // 0x0098A6B0
 
 static bool __stdcall ERRORMANAGER_GetModuleFromAddr(unsigned long dwAddress, char* szModule, unsigned long* pdwBase); // 0x00401DF0
 
@@ -99,8 +93,6 @@ extern "C" int __cdecl _snprintf_s(char* szBuffer, unsigned int nSizeOfBuffer, u
 extern "C" unsigned int __cdecl strlen(const char* szString);
 
 typedef void (__fastcall* D2CrashPrintFn)(void* pContext, const char* szText);
-
-extern int gdwMainThreadId;                                                              // 0x00992B1C
 
 extern "C" const char gszNewline[];                                                                // 0x006FFCB0
 

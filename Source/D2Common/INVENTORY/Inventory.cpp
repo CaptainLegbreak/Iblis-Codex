@@ -35,6 +35,7 @@
 #include "D2InventoryPair.h"
 #include "FogApi.h"
 #include "D2ClientApi.h"
+#include "FogDecls.h"
 
 #define STATEMASK_BLUE 18
 
@@ -109,11 +110,7 @@ void __stdcall STATLIST_ExpireUnitStatlist(D2UnitStrc* pOwner, D2UnitStrc* pItem
 
 extern "C" const char gszInventorySource_006EA918; // 0x006EA918
 
-void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
-
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);
-
-int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char* szFile, int nLine, int n0); // 0x0040B480
 
 typedef unsigned short u16;
 
@@ -162,6 +159,7 @@ D2TokRecord* __stdcall DATATBLS_GetArmTypeTxtRecord(int nId); // 0x0065B620
 #include "D2ItemDataTbl.h"
 
 #include "D2InventoryComponentItemTypeStrc.h"
+#include "FogApi2.h"
 
 D2ItemDataTbl* __stdcall DATATBLS_GetItemDataTables(); // 0x00633590
 
@@ -170,8 +168,6 @@ extern D2InventoryComponentItemTypeStrc gaComponentItemTypeMap[283]; // 0x00744C
 int __stdcall ITEMS_Is1Or2Handed(D2UnitStrc* pPlayer, D2UnitStrc* pItem); // 0x0062A1E0
 
 typedef int BOOL;
-
-void* __fastcall FOG_ReallocPool(D2PoolSystemStrc* pMemPool, void* pMemory, int nSize, const char* szFile, int nLine, int n0); // 0x0040B4B0
 
 int __stdcall UNITS_GetInventoryRecordId(D2UnitStrc* hUnit, unsigned char nInvPage, int bLoD); // 0x00621050
 
@@ -219,8 +215,6 @@ static D2InventoryGridStrc* __stdcall INVENTORY_GetGrid(D2InventoryStrc* invento
 
 D2UnitStrc* __stdcall INVENTORY_GetItemFromBeltSlot(D2InventoryStrc* inventory, int slot); // 0x0063C7F0
 
-void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0);   // 0x0040B430
-
 int __stdcall INVENTORY_CompareWithItemsParentInventory(D2InventoryStrc* pInventory, D2UnitStrc* pItem);    // 0x0063AD50
 
 int __stdcall INVENTORY_CheckForItemInTradeInventory(D2InventoryStrc* pInventory, int nItemId);            // 0x0063CC30
@@ -266,8 +260,6 @@ void __stdcall INVENTORY_FreeInventory(D2InventoryStrc* pInventory); // 0x0063AC
 int __stdcall INVENTORY_GetWieldType(D2UnitStrc* pUnit, D2InventoryStrc* pInventory); // 0x0063D340
 
 D2UnitStrc* __stdcall INVENTORY_GetFirstItem(D2InventoryStrc* pInventory);
-
-void* __fastcall FOG_ReallocPool(D2PoolSystemStrc* pMemPool, void* pMemory, int nSize, const char* szFile, int nLine, int n0); // 0x0040B4B0
 
 #define BODYLOC_LAST (13 - 1)
 

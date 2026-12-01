@@ -4,6 +4,7 @@
 #include "FogApi.h"
 #include "StormApi.h"
 #include "CrashyReport.h"
+#include "FogDecls.h"
 struct _iobuf;
 
 extern "C" int __cdecl fclose(_iobuf* pFile);                                                               // 0x00681FDC
@@ -18,19 +19,11 @@ typedef char* va_list;
 extern "C" int __cdecl vfprintf(_iobuf* pFile, const char* szFormat, va_list args);                         // 0x00685637
 
 
-int __fastcall EXCEPTIONS_GetAppPath(char* szPath, unsigned int nSize);                                   // 0x0040C220
-
-
-
-
-
 extern "C" __declspec(dllimport) int __stdcall GetVersionExA(D2OsVersionInfoStrc* pInfo); // 0x006CC1F8
 
 extern "C" __declspec(dllimport) void __stdcall GlobalMemoryStatus(D2MemoryStatusStrc* pStatus); // 0x006CC1F4
 
 extern "C" __declspec(dllimport) void __stdcall GetSystemInfo(D2SystemInfoStrc* pInfo); // 0x006CC1F0
-
-extern unsigned long gdwTotalPhys; // 0x0074D898
 
 extern D2SystemInfoStrc gtSystemInfo; // 0x0074D8A0
 

@@ -20,9 +20,8 @@
 #include "D2LanguageNames.h"
 #include "StormApi.h"
 #include "D2CommonApi.h"
+#include "FogApi.h"
 struct D2PoolSystemStrc;
-extern "C" const char* __cdecl FOG_GetReturnAddress(); // 0x00408090
-extern "C" void __cdecl FOG_DisplayHalt(const char* szText, const char* szFile, int nLine); // 0x00408A60
 // build: symbol _gaszLanguageNames 0x00732048
 
 struct D2ClientStrc;
@@ -58,6 +57,7 @@ struct D2CubeItemStrc;
 #include "D2CommonApi3.h"
 #include "D2ClientApi.h"
 #include "D2GameDecls.h"
+#include "FogDecls.h"
 
 enum
 {
@@ -81,9 +81,6 @@ extern "C" __declspec(dllimport) void __stdcall GetLocalTime(D2SystemTimeStrc* p
 extern D2DataTablesStrc* sgptDataTables; // 0x00744304
 
 int gbEnableAllCubeRecipes; // 0x0088CAC0
-
-void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
-
 
 D2UnitStrc* __fastcall PLRTRADE_CreateCubeOutputs(D2GameStrc* game,D2UnitStrc* player,D2CubeMainTxt* recipe,D2CubeItemStrc* inputs,int unused); // 0x00565AB0
 
@@ -115,6 +112,7 @@ int __stdcall ITEMS_GetItemType(D2UnitStrc* pItem); // 0x0062B400
 static void __stdcall PLRTRADE_HandleCubeInteraction(D2GameStrc* pGame, D2UnitStrc* pPlayer); // 0x005665F0
 
 #include "D2ItemDataTbl.h"
+#include "FogApi2.h"
 
 D2ItemDataTbl* __stdcall DATATBLS_GetItemDataTables(); // 0x00633590
 
@@ -161,8 +159,6 @@ int __stdcall ITEMS_GetFileIndex(D2UnitStrc* pItem); // 0x00629DA0
 
 unsigned char __stdcall ITEMS_GetMaxSockets(D2UnitStrc* pItem); // 0x0062BC20
 
-
-extern "C" int __stdcall FOG_GetLinkIndexByCode(D2TxtLinkStrc* pLink, unsigned int nCode, int bLogError); // 0x006BD130
 
 static void __stdcall PLRTRADE_HandleStashButton(D2GameStrc* pGame, unsigned short nButton, D2UnitStrc* pPlayer, int nUnitGUID, int nGold); // 0x00564D50
 
@@ -219,10 +215,6 @@ static int __stdcall PLRTRADE_RemoveCubeInputs(D2GameStrc* game,D2UnitStrc* unit
 
 extern "C" const char szPlrTradeCpp[];                                                                      // 0x006E11D8
 
-void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0);   // 0x0040B430
-
-
-
 static void __stdcall PLRTRADE_AddItemTrade(D2GameStrc* pGame, int nItemGUID1, int nItemGUID2, D2UnitStrc* pPlayer); // 0x00567350
 
 // build: base-profile
@@ -265,8 +257,6 @@ static int PLRTRADE_HasItemsInCube(D2UnitStrc* pPlayer);
 
 
 
-
-int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char* szFile, int nLine, int n0); // 0x0040B480
 
 #define PACKETSIZE06_HEADER 0x92
 

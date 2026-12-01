@@ -3,6 +3,7 @@
 #include "D2CMPApi.h"
 #include "D2ClientDecls.h"
 #include "D2CMPDecls.h"
+#include "FogDecls.h"
 
 struct D2GlideTexDimsStrc;
 
@@ -992,10 +993,6 @@ void __fastcall GLSPRITE_CelDrawEx(D2GfxDataStrc* pContext, int nX, int nY, unsi
 void __fastcall GLSPRITE_CelDrawShadow(D2GfxDataStrc* pContext, int nX, int nY); // 0x0050B690
 
 void __fastcall GLSPRITE_CelDrawHilight(D2GfxDataStrc* pContext, int nX, int nY, int nColor); // 0x0050B720
-
-void __cdecl sub_004095D0_Nop(); // 0x004095D0
-
-void __cdecl sub_00409C70_Nop(); // 0x00409C70
 
 // 0x0050B7A0
 void __cdecl GLSPRITE_DebugFillBackBuffer()

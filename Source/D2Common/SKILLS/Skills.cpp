@@ -46,6 +46,7 @@
 #include "D2CommonApi.h"
 #include "D2ClientApi.h"
 #include "D2LanguageNames.h"
+#include "FogDecls.h"
 // build: symbol _gaszLanguageNames 0x00745738
 
 #define LVLSUB_UNUSED_INVALID -1
@@ -180,10 +181,6 @@ struct D2SkillCalcStrc
     int nSkillLevel;
 };
 
-void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
-
-int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char* szFile, int nLine, int n0); // 0x0040B480
-
 D2PoolSystemStrc* __fastcall GFXUTIL_GetNextRosterInfo(D2UnitStrc* pUnit); // 0x004DC0B0
 
 
@@ -227,8 +224,6 @@ int __stdcall PATH_GetUnitCollisionPattern(D2UnitStrc* pUnit); // 0x00649180
 int __stdcall COLLISION_CheckAnyCollisionWithPattern(D2ActiveRoomStrc* pRoom, int nX, int nY, int nCollisionPattern, unsigned short nMask); // 0x0064D910
 
 struct D2SkillFormulaCtxStrc { D2UnitStrc* pUnit; int nSkillId; int nSkillLevel; };
-
-int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char* szFile, int nLine, int n0); // 0x0040B480
 
 extern "C" const char gszSkillsSourceFile;
 
@@ -297,8 +292,6 @@ static BOOL SKILLS_CheckSkillQuantity(D2UnitStrc* pUnit, D2SkillStrc* pSkill);
 static BOOL SKILLS_HasChargesLeft(D2UnitStrc* pUnit, D2SkillStrc* pSkill);
 
 int __stdcall SKILLS_GetUseState(D2UnitStrc* pUnit, D2SkillStrc* pSkill);
-
-void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
 
 void __stdcall sub_00646010_Empty(int nUnused1, int nUnused2, int nUnused3);
 

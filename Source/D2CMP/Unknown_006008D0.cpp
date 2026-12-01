@@ -2,6 +2,7 @@
 #include "D2DrlgMaps.h"
 #include "D2CmpCache.h"
 #include "D2HellApi.h"
+#include "FogApi.h"
 
 struct D2TileLibraryEntryStrc;
 struct D2TileLibraryHeaderStrc;
@@ -20,8 +21,6 @@ extern "C" const char gszPalShiftInvGreyBrown[]; // 0x006DCD58
 void __fastcall D2CMP_LoadItemPalShift(const char* szName, int nIndex); // 0x006009C0
 
 extern "C" const char gszEmptyAssertText;                                                                   // 0x006CC837
-extern "C" const char* __cdecl FOG_GetReturnAddress();                                                      // 0x00408090
-extern "C" void __cdecl FOG_DisplayHalt(const char* szText, const char* szFile, int nLine);                   // 0x00408A60
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode);                                               // 0x00681E09
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 

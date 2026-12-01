@@ -4,6 +4,7 @@
 #include "D2GameClient.h"
 #include "D2LanguageNames.h"
 #include "FogApi.h"
+#include "FogDecls.h"
 // build: symbol _gaszLanguageNames 0x0073200C
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
@@ -30,14 +31,10 @@ extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(D2CriticalS
 
 extern "C" __declspec(dllimport) int __stdcall QueryPerformanceFrequency(D2LargeIntegerStrc* pFrequency); // 0x006CC254
 
-void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
-
 #include "D2GameFuncs.h"
 
 
 void __stdcall TASK_BalanceQueues(D2TaskStrc* pTask); // 0x00564460
-
-int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pMemory, const char* szFile, int nLine, int n0); // 0x0040B480
 
 D2TaskStrc* gtTaskSlots[32]; // 0x0088C708
 

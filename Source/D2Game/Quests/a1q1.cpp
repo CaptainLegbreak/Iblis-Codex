@@ -54,6 +54,7 @@ struct D2Act1Quest1Strc;
 #include "D2GameFuncs.h"
 #include "D2CommonApi2.h"
 #include "D2GameDecls.h"
+#include "FogDecls.h"
 
 typedef void(__fastcall* QUESTCALLBACK)(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg);
 
@@ -176,8 +177,6 @@ D2NPCMessageTableStrc gpAct1Q1NpcMessages[8] = { // 0x007366B0
 };
 
 extern "C" unsigned int gnAct1Quest1NpcIndices[6] = { 0xFFFFFFFF, 0, 1, 2, 3, 4 }; // 0x00736CD0
-
-void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
 
 void __fastcall QUESTS_CreateTimer(D2QuestDataStrc* pQuest, QUESTUPDATE pfnCallback, int nTicks); // 0x00543F10
 

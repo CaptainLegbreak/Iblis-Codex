@@ -2,6 +2,8 @@
 #include "D2CrashTypes.h"
 #include "D2FogTypes.h"
 #include "D2SysTypes.h"
+#include "FogDecls.h"
+#include "FogApi2.h"
 
 typedef int (__stdcall* SymGetModuleInfo64Fn)(void* hProcess, unsigned __int64 qwAddr, D2ImagehlpModule64Strc* pModuleInfo);
 
@@ -9,15 +11,7 @@ extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(D2CriticalS
 
 extern "C" int __cdecl strncpy_s(char* szDest, unsigned int nDestSize, const char* szSource, unsigned int nCount); // 0x006859D2
 
-bool __cdecl ERRORMANAGER_LoadDbgHelp();                                                                    // 0x00401B00
-
-bool __cdecl ERRORMANAGER_InitSymbols();                                                                    // 0x00401CB0
-
 extern void* ghProcess;                                                                            // 0x0074C6F0
-
-extern void* ghDbgHelp;                                                                            // 0x0098A680
-
-extern bool gbSymInitialized;                                                                      // 0x0098A6B0
 
 extern "C" __declspec(dllimport) unsigned long __stdcall VirtualQuery(const void* pAddress, D2MemoryBasicInfoStrc* pBuffer, unsigned long nLength); // 0x006CC244
 

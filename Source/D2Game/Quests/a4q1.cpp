@@ -64,6 +64,7 @@ struct D2Act3Quest7Strc;
 
 #include "D2GameFuncs.h"
 #include "D2CMPApi.h"
+#include "FogDecls.h"
 
 
 
@@ -216,8 +217,6 @@ void __fastcall QUESTS_WarrivSpawn(D2GameStrc* pGame, void* pRoom, int nXpos, in
 
 
 extern const D2MonsterEquipmentStrc gtAncientEquipment[12]; // 0x006E2C90
-
-void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
 
 extern "C" const char gszAct4Q2SourceFile[]; // 0x006E2DA4
 

@@ -43,6 +43,7 @@
 #include "D2LanguageNames.h"
 // build: symbol _gaszLanguageNames 0x00708970
 #include "D2WinControls.h"
+#include "FogDecls.h"
 
 int __stdcall MAINMENUS_AskEmailRegistration(int nArg); // 0x00436C90
 
@@ -135,10 +136,6 @@ extern "C" const char gszKernel32[]; // 0x006CD6E4
 extern char gszServiceName[32]; // 0x007065DC
 
 extern D2ServiceStatusStrc gD2ServerServiceStatus; // 0x007065FC
-
-extern void* ghD2ServerServiceStatus; // 0x0074C714
-
-extern int gnStormDirectFlags; // 0x0074C82C
 
 int gnFlag_007798D0; // 0x007798D0
 
@@ -5785,7 +5782,6 @@ int __stdcall MAINMENUS_OnRealmListClick(SMSGHANDLER_PARAMS* pMsg)
 }
 
 
-int __stdcall FOG_ComputeChecksum(unsigned char* pData, int nSize); // 0x00411130
 extern "C" const char gszSaveFormat_006D4230[]; // 0x006D4230
 extern D2CharSaveHeaderStrc gtCharSaveHeader; // 0x0077AC10
 

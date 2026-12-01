@@ -34,6 +34,7 @@
 #include "D2HellApi.h"
 #include "D2Drlg.h"
 #include "D2CMPDecls.h"
+#include "FogDecls.h"
 
 struct D2PoolSystemStrc;
 struct D2UnitStrc;
@@ -115,10 +116,6 @@ void __fastcall GFXUTIL_GetLayerInfo(D2UnitStrc* pUnit, int nType, int nClass, i
 int __stdcall ITEMS_CheckItemFlag(D2UnitStrc* pItem, unsigned int dwFlag, int nLine, const char* szFile); // 0x006280A0
 
 void __stdcall sub_004F6480(D2GfxDataStrc* pContext, int nX, int nY, int nGamma, int nDrawMode, int nPalette); // 0x004F6480
-
-
-
-int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char* szFile, int nLine, int n0); // 0x0040B480
 
 
 

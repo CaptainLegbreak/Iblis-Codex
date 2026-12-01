@@ -87,6 +87,7 @@ D2UnitStrc* __fastcall SUNIT_IterateUnitsOfType(D2GameStrc* pGame, int nType, vo
 #include "D2GameFuncs.h"
 #include "D2ClientApi.h"
 #include "D2GameDecls.h"
+#include "FogDecls.h"
 
 D2QuestDataStrc* __fastcall QUESTS_GetQuestData(D2GameStrc* pGame, int nId); // 0x00543640
 
@@ -190,8 +191,6 @@ D2NPCMessageTableStrc gpAct1Q6NpcMessages[6] = { // 0x007382E0
 };
 
 unsigned int gnAct1Q6NpcMessageIndices[7] = { 0xFFFFFFFF, 0, 1, 2, 3, 4, 0 }; // 0x007382C4
-
-void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
 
 void __fastcall PARTY_IteratePartyMembers(D2GameStrc* pGame, unsigned short nPartyId, PartyCallbackFunction pCallback, void* pArgs); // 0x00540510
 

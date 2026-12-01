@@ -1,6 +1,8 @@
 #include "Fog.h"
 #include "FogApi.h"
 #include "StormApi2.h"
+#include "FogApi2.h"
+#include "FogDecls.h"
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
@@ -22,19 +24,11 @@ void __fastcall FOG_AsyncDataWaitAndGetBuffer(AsyncData* pAsyncData); // 0x0040A
 extern AsyncData* gpAsyncDataPostponed; // 0x0075AF90
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);
 extern "C" __declspec(dllimport) int __stdcall ResetEvent(void* hEvent); // 0x006CC22C
-int __fastcall FOG_FCloseFile(void* pArg); // 0x004068F0
-
 int gnAsyncDataPostponeCount; // 0x0075AF8C
 
 AsyncData* gpAsyncDataPostponed; // 0x0075AF90
 
-int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char* szFile, int nLine, int n0); // 0x0040B480
-
 extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize); // 0x006829C0
-
-int __fastcall FOG_FSetFilePointer(void* hFile, long nOffset, long* pnOffsetHigh, int nMethod); // 0x00406940
-
-void* __fastcall ERRORMANAGER_PoolAlloc(D2PoolSystemStrc* pPool, int nSize, const char* szFile, int nLine); // 0x0040A080
 
 // 0x0040A850
 void __fastcall FOG_AsyncDataSetPriority(AsyncData* pAsyncData, int nPriority)
@@ -93,8 +87,6 @@ void __fastcall FOG_AsyncDataHandlePriorityChanges(int bPostpone)
         gpAsyncDataPostponed = 0;
     }
 }
-
-extern int sgfAsyncDataEnabled; // 0x0075AF94
 
 static unsigned int gnAsyncEventSlots; // 0x0075AF98
 

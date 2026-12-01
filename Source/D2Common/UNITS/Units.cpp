@@ -39,6 +39,7 @@
 #include "D2ClientApi.h"
 #include "D2LanguageNames.h"
 #include "D2CMPDecls.h"
+#include "FogDecls.h"
 // build: symbol _gaszLanguageNames 0x00744508
 
 #define FP16_SHIFT 16
@@ -125,16 +126,9 @@ extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 
 
 extern const unsigned int gdwBitMasks[]; // 0x006CE268
 
-void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
-
 extern void __stdcall STATLIST_FreeStatListEx(D2UnitStrc*); // 0x00626D10
 
 extern void __stdcall SKILLS_FreeSkillList(D2UnitStrc*); // 0x00643A60
-
-int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char* szFile, int nLine, int n0); // 0x0040B480
-
-
-
 
 extern "C" void __stdcall STATLIST_SetState(D2StatListStrc* pStatList, unsigned int dwState); // 0x006252D0
 
@@ -322,8 +316,6 @@ int __stdcall STATLIST_GetMaxManaFromUnit(D2UnitStrc* pUnit); // 0x00625D60
 struct D2BitBufferStrc;
 
 struct D2RosterInfoStrc;
-
-void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0);           // 0x0040B430
 
 int __stdcall DUNGEON_GetPortalFlagFromLevelId(int nLevelId);                                               // 0x0061AE30
 

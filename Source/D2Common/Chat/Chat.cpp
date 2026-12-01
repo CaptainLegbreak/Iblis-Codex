@@ -1,5 +1,6 @@
 #include "D2LangApi.h"
 #include "D2LanguageNames.h"
+#include "FogDecls.h"
 // build: symbol _gaszLanguageNames 0x007465E8
 
 struct D2PoolSystemStrc;
@@ -17,8 +18,6 @@ struct D2HoverTextStrc
     char szMsg[256];
 };
 
-void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
-int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char* szFile, int nLine, int n0); // 0x0040B480
 extern "C" size_t __cdecl strlen(const char* szString);
 extern "C" char* __cdecl strcpy(char* szDest, const char* szSource);
 extern "C" char* __cdecl strncpy(char* szDest, const char* szSource, size_t nCount); // 0x00687330
