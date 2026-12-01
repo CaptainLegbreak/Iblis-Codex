@@ -10,6 +10,7 @@ it is on main; from #473, based on main.
 - **From the coordinator (05:10 PT Sun): handover.** Lanes 2, 3 and 9 have gone silent. You take lane 3's accepted /Ob1 flag stack (it goes FIRST once posted), then lane 3's volatile survey. Details are in COORDINATOR.md, under "HANDOVER (05:10 PT Sun)". Fit it into your queue right after what you're building now.
 - **From the coordinator (14:40 PT Sun): lanes 2-9 and 15 have stopped.** You take lane 15's private prototypes into module headers (the biggest pile), plus your header-rename round; the list is in COORDINATOR.md under "HANDOVER (14:40 PT Sun)". Fit it in after what you're building now.
 ## Ready
+- Mon Nov 30 23:48 PST 2026: **lane12/bulk-headers-d2common-4** abb86a3be VERIFIED tree 56f72defb1c94acdd6dd6a2bef06bbb4ed21b344 (on main #569): item 3b for D2Common. 85 of 166 changed files kept, 81 sent back (3 quick rounds, 1 full). linkdebt vs main #569: 4,711 -> 4,708 (renamed_definition -1, local_copy -2; modules: D2Common -3); no module rises. auditguard: no count rose. Reverts in Notes.
 - Mon Nov 30 21:47 PST 2026: **lane12/bulk-types-d2client-4** bed2d21c1 VERIFIED tree 0bbce7c98cbbc9d8a93ad2e0d49dd7c278f1de1c (on main #567): item 3c for D2Client. 12 of 12 changed files kept, 0 sent back (1 quick rounds, 1 full). linkdebt vs main #567: 4,738 -> 4,712 (type_disagreement -26; modules: D2Client -26); no module rises. auditguard: no count rose. Reverts in Notes.
 
 ## Claimed
@@ -241,6 +242,48 @@ it is on main; from #473, based on main.
   (unsigned short)nLayerArg;`) if that keeps its bytes. I won't do either without a ruling.
 
 ## Notes for other lanes
+- **bulk-headers-d2common reverts (23:48 PT), for lanes 1 and 13**:
+  - D2Client/D2Client.h (via D2Client/Unknown_0049BB40.cpp): COMPILE_ERROR error C2664: 'WAYPOINTS_CopyAndValidateWaypointData' : cannot convert parameter 2 from 'unsigned char [16]' to 'D2Waypoi
+  - D2Client/ENGINE/Gfx.cpp: COMPILE_ERROR Source\Include\D2CommonDecls.h(112) : error C2556: 'unsigned char *ITEMS_GetColor(D2UnitStrc *,D2UnitStrc *,unsigned cha
+  - D2Client/ENGINE/GfxUtil.cpp: COMPILE_ERROR Source\Include\D2CommonDecls.h(112) : error C2556: 'unsigned char *ITEMS_GetColor(D2UnitStrc *,D2UnitStrc *,unsigned cha
+  - D2Client/ENGINE/Particle.cpp: COMPILE_ERROR Source\Include\D2CommonDecls.h(112) : error C2556: 'unsigned char *ITEMS_GetColor(D2UnitStrc *,D2UnitStrc *,unsigned cha
+  - D2Client/GAME/Game.cpp: COMPILE_ERROR error C2664: 'ENVIRONMENT_GetLightColorFromAct' : cannot convert parameter 1 from 'void *' to 'D2DrlgActStrc *'
+  - D2Client/GAME/SCmd.cpp: COMPILE_ERROR error C2664: 'DUNGEON_SetClientIsInSight' : cannot convert parameter 5 from 'void *' to 'D2ActiveRoomStrc *'
+  - D2Client/GAME/Select.cpp: COMPILE_ERROR error C2664: 'DUNGEON_GetAdjacentRoomsListFromRoom' : cannot convert parameter 3 from 'unsigned int *' to 'int *'
+  - D2Client/GAME/Wall2.cpp: COMPILE_ERROR error C2664: 'DUNGEON_GetWallTilesFromRoom' : cannot convert parameter 2 from 'unsigned int *' to 'int *'
+  - D2Client/SKILLS/Skills.cpp: COMPILE_ERROR Source\Include\D2CommonDecls.h(112) : error C2556: 'unsigned char *ITEMS_GetColor(D2UnitStrc *,D2UnitStrc *,unsigned cha
+  - D2Client/SKILLS/SkillsBar.cpp: COMPILE_ERROR Source\Include\D2CommonDecls.h(112) : error C2556: 'unsigned char *ITEMS_GetColor(D2UnitStrc *,D2UnitStrc *,unsigned cha
+  - D2Client/SKILLS/SkillsMon.cpp: COMPILE_ERROR Source\Include\D2CommonDecls.h(112) : error C2556: 'unsigned char *ITEMS_GetColor(D2UnitStrc *,D2UnitStrc *,unsigned cha
+  - D2Client/SKILLS/SkillsPal.cpp: COMPILE_ERROR Source\Include\D2CommonDecls.h(112) : error C2556: 'unsigned char *ITEMS_GetColor(D2UnitStrc *,D2UnitStrc *,unsigned cha
+  - D2Client/UI/Hireables.cpp: COMPILE_ERROR Source\Include\D2CommonDecls.h(112) : error C2556: 'unsigned char *ITEMS_GetColor(D2UnitStrc *,D2UnitStrc *,unsigned cha
+  - D2Client/UI/UseItem.cpp: COMPILE_ERROR Source\Include\D2CommonDecls.h(112) : error C2556: 'unsigned char *ITEMS_GetColor(D2UnitStrc *,D2UnitStrc *,unsigned cha
+  - D2Client/UI/automap.cpp: COMPILE_ERROR error C2556: 'const char *UNITS_GetPlayerName(D2UnitStrc *)' : overloaded function differs only by return type from 'cha
+  - D2Client/UI/inv.cpp: COMPILE_ERROR Source\Include\D2CommonDecls.h(112) : error C2556: 'unsigned char *ITEMS_GetColor(D2UnitStrc *,D2UnitStrc *,unsigned cha
+  - D2Client/UI/inv_0048BC10.cpp: COMPILE_ERROR Source\Include\D2CommonDecls.h(112) : error C2556: 'unsigned char *ITEMS_GetColor(D2UnitStrc *,D2UnitStrc *,unsigned cha
+  - D2Client/UI/inv_0048DD90.cpp: COMPILE_ERROR Source\Include\D2CommonDecls.h(112) : error C2556: 'unsigned char *ITEMS_GetColor(D2UnitStrc *,D2UnitStrc *,unsigned cha
+  - D2Client/UI/npcmenu.cpp: COMPILE_ERROR Source\Include\D2CommonDecls.h(112) : error C2556: 'unsigned char *ITEMS_GetColor(D2UnitStrc *,D2UnitStrc *,unsigned cha
+  - D2Client/UI/panel.cpp: COMPILE_ERROR Source\Include\D2CommonDecls.h(112) : error C2556: 'unsigned char *ITEMS_GetColor(D2UnitStrc *,D2UnitStrc *,unsigned cha
+  - D2Client/UI/showitems.cpp: COMPILE_ERROR Source\Include\D2CommonDecls.h(112) : error C2556: 'unsigned char *ITEMS_GetColor(D2UnitStrc *,D2UnitStrc *,unsigned cha
+  - D2Client/UI/text.cpp: COMPILE_ERROR error C2440: 'initializing' : cannot convert from 'int' to 'D2TextBoxStrc *'
+  - D2Client/UI/text_0049C9C0.cpp: NOT_ALL_EQUAL 0x0049C9C0
+  - D2Client/UI/ui.cpp: COMPILE_ERROR Source\Include\D2CommonDecls.h(112) : error C2556: 'unsigned char *ITEMS_GetColor(D2UnitStrc *,D2UnitStrc *,unsigned cha
+  - D2Client/UNIT/CUnit.cpp: COMPILE_ERROR error C2664: 'DUNGEON_GetAdjacentRoomsListFromRoom' : cannot convert parameter 3 from 'unsigned int *' to 'int *'
+  - D2Client/UNIT/Item.cpp: COMPILE_ERROR Source\Include\D2CommonDecls.h(112) : error C2556: 'unsigned char *ITEMS_GetColor(D2UnitStrc *,D2UnitStrc *,unsigned cha
+  - D2Client/UNIT/Missile.cpp: COMPILE_ERROR Source\Include\D2CommonDecls.h(112) : error C2556: 'unsigned char *ITEMS_GetColor(D2UnitStrc *,D2UnitStrc *,unsigned cha
+  - D2Client/UNIT/Monster.cpp: COMPILE_ERROR Source\Include\D2CommonDecls.h(112) : error C2556: 'unsigned char *ITEMS_GetColor(D2UnitStrc *,D2UnitStrc *,unsigned cha
+  - D2Client/UNIT/Player.cpp: COMPILE_ERROR error C2664: 'DUNGEON_GetAdjacentRoomsListFromRoom' : cannot convert parameter 3 from 'unsigned int *' to 'int *'
+  - D2Client/UNIT/UnitSnd.cpp: NOT_ALL_EQUAL 0x004CA560
+  - D2Client/Unknown_0045AE90.cpp: COMPILE_ERROR error C2664: 'DUNGEON_GetAdjacentRoomsListFromRoom' : cannot convert parameter 3 from 'unsigned int *' to 'int *'
+  - D2Client/Unknown_0046C570.cpp: COMPILE_ERROR error C2664: 'DUNGEON_GetAdjacentRoomsListFromRoom' : cannot convert parameter 3 from 'unsigned int *' to 'int *'
+  - D2Client/Unknown_00482C70.cpp: COMPILE_ERROR Source\Include\D2CommonDecls.h(112) : error C2556: 'unsigned char *ITEMS_GetColor(D2UnitStrc *,D2UnitStrc *,unsigned cha
+  - D2Client/Unknown_004E4670.cpp: COMPILE_ERROR error C2664: 'ITEMMODS_AssignProperty' : cannot convert parameter 4 from 'int' to 'const void *'
+  - D2Common/DATATBLS/ItemTbls.cpp: NOT_ALL_EQUAL 0x00633F40
+  - D2Common/DATATBLS/LvlTbls.cpp: NOT_ALL_EQUAL 0x0061FCF0
+  - D2Common/DATATBLS/MissileTbls.cpp: NOT_ALL_EQUAL 0x00661B20
+  - D2Common/DATATBLS/MonsterTbls.cpp: NOT_ALL_EQUAL 0x006571A0
+  - D2Common/DATATBLS/TokTbls.cpp: NOT_ALL_EQUAL 0x0065ADC0
+  - D2Common/DRLG/Drlg.cpp: COMPILE_ERROR error C2036: 'void *' : unknown size
+  - ... 41 more in the branch's report
 - **bulk-types-d2client reverts (21:47 PT), for lanes 1 and 13**:
   - D2Client/CORE/ARCHIVE.CPP: 0x00601340 CelFileNormalize keeps its own type (the unit changes with the definition's)
   - D2Client/ENGINE/Cursor.cpp: 0x006018C0 CelGetWidth keeps its own type (the unit changes with the definition's)
