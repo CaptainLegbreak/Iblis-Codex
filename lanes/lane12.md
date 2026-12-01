@@ -10,6 +10,7 @@ it is on main; from #473, based on main.
 - **From the coordinator (05:10 PT Sun): handover.** Lanes 2, 3 and 9 have gone silent. You take lane 3's accepted /Ob1 flag stack (it goes FIRST once posted), then lane 3's volatile survey. Details are in COORDINATOR.md, under "HANDOVER (05:10 PT Sun)". Fit it into your queue right after what you're building now.
 - **From the coordinator (14:40 PT Sun): lanes 2-9 and 15 have stopped.** You take lane 15's private prototypes into module headers (the biggest pile), plus your header-rename round; the list is in COORDINATOR.md under "HANDOVER (14:40 PT Sun)". Fit it in after what you're building now.
 ## Ready
+- Mon Nov 30 21:00 PST 2026: **lane12/bulk-types-d2direct3d-3** 803acd24c VERIFIED tree ee755bb82c6d3060f4e4caa558e3dfa331954706 (on main #566): item 3c for D2Direct3D. 2 of 2 changed files kept, 0 sent back (1 quick rounds, 1 full). linkdebt vs main #566: 4,790 -> 4,788 (type_disagreement -2; modules: D2Direct3D -2); no module rises. auditguard: no count rose. Reverts in Notes.
 - Mon Nov 30 20:49 PST 2026: **lane12/bulk-rename-d2client-3** 61263e965 VERIFIED tree 92d7b070c4bc822bdb06829dd01a0143ea7a9d35 (on main #566): item 3a for D2Client. 4 of 42 changed files kept, 38 sent back (3 quick rounds, 1 full). linkdebt vs main #566: 4,790 -> 4,787 (different_identifier -3; modules: D2Client -3); no module rises. auditguard: no count rose. Reverts in Notes.
 - Mon Nov 30 20:36 PST 2026: **lane12/bulk-headers-d2gfx-3** c4491fd2f VERIFIED tree 87d5a1040ed94835e7d26f3da2baccf9249ff1a8 (on main #566): item 3b for D2Gfx. 29 of 38 changed files kept, 9 sent back (3 quick rounds, 1 full). linkdebt vs main #566: 4,790 -> 4,790 (no change; modules: none moved); no module rises. auditguard: no count rose. Reverts in Notes.
 - Mon Nov 30 20:20 PST 2026: **lane12/bulk-headers-d2glide-3** c6d693c39 VERIFIED tree 09f550d25c074e4e05f3077da193a26d05e3e929 (on main #566): item 3b for D2Glide. 9 of 9 changed files kept, 0 sent back (1 quick rounds, 1 full). linkdebt vs main #566: 4,790 -> 4,790 (no change; modules: none moved); no module rises. auditguard: no count rose. Reverts in Notes.
@@ -246,6 +247,33 @@ it is on main; from #473, based on main.
   (unsigned short)nLayerArg;`) if that keeps its bytes. I won't do either without a ruling.
 
 ## Notes for other lanes
+- **bulk-types-d2direct3d reverts (21:00 PT), for lanes 1 and 13**:
+  - D2Direct3D/Src/d3dCore.cpp: 0x006BBCE0 sub_006BBCE0_Run keeps its own type (the unit changes with the definition's)
+  - D2Direct3D/Src/d3dCore.cpp: 0x006B9710 D3D_SetAmbientColor keeps its own type (the unit changes with the definition's)
+  - D2Direct3D/Src/d3dCore.cpp: 0x00414DE0 SRegLoadData keeps its own type (the unit changes with the definition's)
+  - D2Direct3D/Src/d3dCore.cpp: 0x006B42F0 D3DCORE_EnumerateD3DDevices keeps its own type (the unit changes with the definition's)
+  - D2Direct3D/Src/d3dCore.cpp: 0x006B3FD0 D3DCORE_EnumerateDisplayMode keeps its own type (the unit changes with the definition's)
+  - D2Direct3D/Src/d3dCore.cpp: 0x006B1B60 D3D_EnumTextureFormatCallback keeps its own type (the unit changes with the definition's)
+  - D2Direct3D/Src/d3dCore.cpp: 0x006BB3E0 D3DFLOORCACHE_FloorCacheDestroy keeps its own type (the unit changes with the definition's)
+  - D2Direct3D/Src/d3dCore.cpp: 0x006BADC0 D3DSUBTILECACHE_SubtileCacheDestroy keeps its own type (the unit changes with the definition's)
+  - D2Direct3D/Src/d3dCore.cpp: 0x006BADC0 D3DSUBTILECACHE_SubtileCacheDestroy keeps its own type (the unit changes with the definition's)
+  - D2Direct3D/Src/d3dCore.cpp: 0x006BB3E0 D3DFLOORCACHE_FloorCacheDestroy keeps its own type (the unit changes with the definition's)
+  - D2Direct3D/Src/d3dCore.cpp: 0x006BAFC0 D3DFLOORCACHE_FloorCacheInit keeps its own type (the unit changes with the definition's)
+  - D2Direct3D/Src/d3dCore.cpp: 0x006BA9A0 D3DSUBTILECACHE_SubtileCacheInit keeps its own type (the unit changes with the definition's)
+  - D2Direct3D/Src/d3dCore.cpp: 0x006BA420 D3DTEXTURECACHE_InitPool keeps its own type (the unit changes with the definition's)
+  - D2Direct3D/Src/d3dFloorCache.cpp: 0x006B3730 D3DCORE_CreateMemoryTexture keeps its own type (the unit changes with the definition's)
+  - D2Direct3D/Src/d3dSmack.cpp: 0x006C6A80 SBmpDecodeImage keeps its own type (the unit changes with the definition's)
+  - D2Direct3D/Src/d3dSprite.cpp: 0x006B3730 D3DCORE_CreateMemoryTexture keeps its own type (the unit changes with the definition's)
+  - D2Direct3D/Src/d3dSprite.cpp: 0x006B5BB0 D3DSPRITE_ClearResourceEntries keeps its own type (the unit changes with the definition's)
+  - D2Direct3D/Src/d3dSprite.cpp: 0x006B38A0 D3DCORE_CopySurface keeps its own type (the unit changes with the definition's)
+  - D2Direct3D/Src/d3dSprite.cpp: 0x006BA760 D3DTEXTURECACHE_MoveToTail keeps its own type (the unit changes with the definition's)
+  - D2Direct3D/Src/d3dSprite.cpp: 0x006BA920 D3DTEXTURECACHE_AllocOrEvict keeps its own type (the unit changes with the definition's)
+  - D2Direct3D/Src/d3dSprite.cpp: 0x006B9780 D3D_SetColorPacked keeps its own type (the unit changes with the definition's)
+  - D2Direct3D/Unknown_006B7250.cpp: 0x006B58A0 D3DCORE_CreateDeviceTexture keeps its own type (the unit changes with the definition's)
+  - D2Direct3D/Unknown_006B7250.cpp: 0x006B38A0 D3DCORE_CopySurface keeps its own type (the unit changes with the definition's)
+  - D2Direct3D/Unknown_006B7FD0.cpp: 0x006B9780 D3D_SetColorPacked keeps its own type (the unit changes with the definition's)
+  - D2Direct3D/Unknown_006B7FD0.cpp: 0x006B83A0 D3D_TileDrawPerspective keeps its own type (the unit changes with the definition's)
+  - D2Direct3D/Unknown_006B7FD0.cpp: 0x005FDEA0 D2CMPTileValidate keeps its own type (the unit changes with the definition's)
 - **bulk-rename-d2client reverts (20:49 PT), for lanes 1 and 13**:
   - D2Client/D2Client.h (via D2Client/CORE/ARCHIVE.CPP): COMPILE_ERROR Source\D2Client\D2Client.h(341) : error C2146: syntax error : missing ';' before identifier 'gwszImeResult'
   - D2Client/D2Client.h (via D2Client/CORE/WINMAIN.CPP): COMPILE_ERROR Source\Include\D2LangApi.h(12) : error C4430: missing type specifier - int assumed. Note: C++ does not support default-i
