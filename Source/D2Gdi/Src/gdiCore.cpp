@@ -117,7 +117,7 @@ int __stdcall CelGetOffsetX(D2CelStrc* pCel);                                   
 int __stdcall CelGetOffsetY(D2CelStrc* pCel);                                                               // 0x00601950
 
 
-void __stdcall CelDrawEx(D2GfxDataStrc* pContext, int nX, int nY, int nOriginX, int nModeWidth, unsigned char* pBuffer, int nHeight, int nWidth, int nArg9, unsigned char* pCaps, int nSkipTop, int nDrawHeight, int nArg13); // 0x00601650
+void __stdcall CelDrawEx(D2GfxDataStrc* pContext, int nX, int nY, int nOriginX, int nModeWidth, unsigned char* pBuffer, int nHeight, int nWidth, int nArg9, int nCaps, int nSkipTop, int nDrawHeight, int nArg13); // 0x00601650
 
 void __stdcall CelDrawShadow(D2GfxDataStrc* pContext, int nX, int nY, int nArg4, int nArg5, unsigned char* pBuffer, int nHeight, int nPitch, unsigned char* pShadowTable, int nArg10); // 0x00601730
 
@@ -765,7 +765,7 @@ void __fastcall GDICORE_DrawImageRows(D2GfxDataStrc* pContext, int nX, int nY, i
         return;
 
     CelDrawEx(pContext, nX, nY, gnGdiOriginX, gnModeWidth, gpScreenBuffer_007C9154,
-        gnRenderHeight, gnRenderWidth, 0, (unsigned char*)GDICORE_GetSetting(nDrawMode, &nDrawHeight),
+        gnRenderHeight, gnRenderWidth, 0, GDICORE_GetSetting(nDrawMode, &nDrawHeight),
         nSkipTop, nDrawHeight, 0);
 }
 
@@ -798,7 +798,7 @@ void __fastcall GDICORE_DrawCelClipped(D2GfxDataStrc* pContext, int nX, int nY, 
         return;
 
     CelDrawEx(pContext, nX, nY, tClip.nLeft, tClip.nRight, gpScreenBuffer_007C9154, gnRenderHeight, gnRenderWidth, 0,
-        (unsigned char*)GDICORE_GetSetting(nDrawMode, (int*)&pClip), tClip.nFirstRow, tClip.nRows, 0);
+        GDICORE_GetSetting(nDrawMode, (int*)&pClip), tClip.nFirstRow, tClip.nRows, 0);
 }
 // 0x006C88A0
 void __stdcall GDICORE_CelDrawHilight(int nUnused1, int nUnused2)
