@@ -46,7 +46,7 @@ void __cdecl D2MCPClientCloseMCP(); // 0x00449AD0
 
 int __stdcall CHATDLG_RequestCharLogon(const char* szName);                                                    // 0x00449E10
 
-void __stdcall D2QSSOCKET_DestroyRecord(void* pConnection);                                                             // 0x006BC780
+void __stdcall D2QSSOCKET_DestroyRecord(D2ThreadRecord006BC5A0Strc* pConnection);                                                             // 0x006BC780
 
 extern char gszMcpGameServerIP[]; // 0x007992CC
 
@@ -54,7 +54,7 @@ extern int gnMcpGameToken; // 0x00798FB0
 
 extern int gdwMcpGameHash; // 0x00798F88
 
-void* gpMcpConnection; // 0x00798FB4
+D2ThreadRecord006BC5A0Strc* gpMcpConnection; // 0x00798FB4
 
 struct D2QSSOCKET_SetPacketFormat;
 
@@ -83,7 +83,7 @@ void __stdcall D2QSSOCKET_ConnectAndWait(D2ThreadRecord006BC5A0Strc* pConnection
 
 void __stdcall D2QSSOCKET_Close(D2ThreadRecord006BC5A0Strc* pConnection);                                                       // 0x006BC680
 
-FSafeSock* __stdcall D2QSSOCKET_GetSafeSock(void* pConnection);                                          // 0x006BC810
+FSafeSock* __stdcall D2QSSOCKET_GetSafeSock(D2ThreadRecord006BC5A0Strc* pConnection);                                          // 0x006BC810
 
 D2LaunchThreadRecordStrc gtThreadRecord;                                                           // 0x00798FB8
 
