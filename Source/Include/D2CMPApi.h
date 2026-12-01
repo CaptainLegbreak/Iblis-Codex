@@ -45,5 +45,6 @@ int __stdcall TileGetTotalHeight(D2TileLibraryEntryStrc* hTile); // 0x00604CB0
 unsigned char* __stdcall TileGetCollisionInfo(D2TileLibraryEntryStrc* pTile); // 0x00604CE0
 unsigned char __stdcall GetClosestColor(const unsigned char* pPalette, unsigned int nCount, int nC0, int nC1, int nC2); // 0x00605210
 void __stdcall CmpDoLensEffect(unsigned char* pBuffer, int nPitch); // 0x00608C00
-int __cdecl DATATBLS_GetAnimData(); // 0x00611D20
+struct D2AnimDataTableStrc;
+D2AnimDataTableStrc* __fastcall DATATBLS_GetAnimData(); // 0x00611D20
 void __stdcall sub_0066A220(int nUnused1, int nUnused2); // 0x0066A220

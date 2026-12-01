@@ -25,6 +25,9 @@
 
 struct D2PoolSystemStrc;
 #include "D2MonPresetTxt.h"
+#include "D2CommonDecls.h"
+#include "D2CommonApi2.h"
+#include "D2CommonApi.h"
 
 
 struct D2ItemsTxt;
@@ -40,15 +43,7 @@ unsigned int __fastcall sub_006C9A38(const char* szString);                     
 
 void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
 
-D2MonPresetTxt* __stdcall DATATBLS_GetMonPresetTxtActSection(int nAct, int* pnRecords);                     // 0x00659B40
-
-int __fastcall DATATBLS_GetSuperUniquesTxtRecordCount(); // 0x00655710
-
 int __fastcall SKILLDESC_ValidateMonsterId(int nMonsterId); // 0x004E6C50
-
-int __fastcall DRLGPRESET_MapTileType(int nId);                                                             // 0x0066D7F0
-
-extern D2DataTablesStrc* sgptDataTables;                                                                    // 0x00744304
 
 extern const char* gpszPresetItemCodes[];                                                          // 0x00748AD4
 
@@ -80,33 +75,7 @@ int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char*
 
 
 
-D2PresetUnitStrc* __fastcall DRLGROOM_AllocPresetUnit(D2DrlgRoomStrc* pDrlgRoom, D2PoolSystemStrc* pMemPool, int nUnitType, int nIndex, int nMode, int nX, int nY); // 0x0066BF30
-
-
-void __fastcall DRLGGRID_AssignCellsOffsetsAndFlags(D2DrlgGridStrc* pGrid, int* pCellFlags, D2DrlgCoordStrc* pCoord, int nWidth, int* pBuffer);   // 0x0067CD30
-
-
 void __fastcall DRLGPRESET_AddPresetUnitToDrlgMap(D2PoolSystemStrc* pMemPool, D2DrlgMapStrc* pDrlgMap, D2SeedStrc* pSeed);                    // 0x00667620
-
-int __fastcall DRLGROOM_AreXYInsideCoordinates(D2DrlgCoordStrc* pDrlgCoord, int nX, int nY); // 0x0066B980
-
-
-
-D2LvlPrestTxt* __fastcall DATATBLS_GetLvlPrestTxtRecordFromLevelId(int nLevelId);                                                  // 0x0061F0E0
-
-
-
-
-
-
-
-void __fastcall DRLGANIM_TestLoadAnimatedRoomTiles(D2DrlgRoomStrc* pDrlgRoom, D2DrlgGridStrc* pGrid, D2DrlgGridStrc* pTileTypeGrid, int nTileType, int bKillEdgeX, int bKillEdgeY);   // 0x0066D290
-
-
-
-
-
-
 
 D2LevelFileListStrc* gpLevelFilesList;                                                                            // 0x0096D60C
 

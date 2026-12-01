@@ -8,6 +8,7 @@
 #include "FogApi.h"
 #include "D2ClientApi.h"
 #include "D2LanguageNames.h"
+#include "D2CommonDecls.h"
 // build: symbol _gaszLanguageNames 0x00749804
 
 struct D2ActiveRoomStrc;
@@ -114,8 +115,6 @@ struct D2LvlWarpTxt
 
 unsigned int __fastcall DRLGROOM_CheckWaypointFlags(D2DrlgRoomStrc* pDrlgRoom); // 0x0066BAA0
 
-
-void __fastcall DRLGOUTPLACE_CreateLevelConnections(D2DrlgStrc* pDrlg, unsigned char nAct); // 0x00678AD0
 
 static D2DrlgRoomStrc* __stdcall DRLGWARP_GetWaypointRoomExFromLevel(D2DrlgLevelStrc* pLevel, int* pX, int* pY);
 

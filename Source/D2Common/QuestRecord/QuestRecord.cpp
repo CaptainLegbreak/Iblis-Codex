@@ -107,8 +107,7 @@ void __stdcall QUESTRECORD_CopyRecordToBuffer(D2BitBufferStrc* pQuestRecord, uns
     memcpy(pBuffer, pQuestRecord->pBuffer, sizeof(unsigned short) * 48);
 }
 #include "D2PropertiesTxt.h"
-
-extern D2DataTablesStrc* sgptDataTables;  // 0x00744304
+#include "D2CommonApi.h"
 
 // 0x0065C5A0
 const D2PropertiesTxt* __fastcall QUESTRECORD_GetPropertiesTxtRecord(int nProperty)

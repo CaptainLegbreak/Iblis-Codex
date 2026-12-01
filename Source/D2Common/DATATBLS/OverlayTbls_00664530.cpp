@@ -5,6 +5,7 @@
 #include "D2TxtTables.h"
 #include "D2ClientApi.h"
 #include "D2LanguageNames.h"
+#include "D2CommonApi.h"
 // build: symbol _gaszLanguageNames 0x00748884
 
 struct D2MonStatsTxt;
@@ -12,9 +13,6 @@ struct D2MonStats2CompStrc;
 struct D2MonStats2Txt;
 
 extern D2DataTablesStrc sgtDataTables; // 0x0096BC30
-
-
-extern D2DataTablesStrc* sgptDataTables; // 0x00744304
 
 
 static inline D2OverlayTxt* DATATBLS_GetOverlayTxtRecord(int nOverlay)

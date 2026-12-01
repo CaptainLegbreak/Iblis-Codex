@@ -67,12 +67,11 @@ extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x0
 #include "D2GameFuncs.h"
 #include "D2GfxApi.h"
 #include "D2ClientApi.h"
+#include "D2CommonDecls.h"
 
 
 D2UnitStrc* __fastcall SUNIT_GetServerUnit(D2GameStrc* ptGame, int nUnitType, int nUnitGUID); // 0x00552F60
 
-
-void __stdcall PATH_SetVelocity(D2DynamicPathStrc* pDynamicPath, int nVelocity, const char* szFile, int nLine); // 0x00648690
 
 static int __stdcall SKILLS_UpdateInfernoAnimationParameters(D2UnitStrc* pUnit, D2UnitStrc* pMissile, int nSkillId, int nSkillLevel);
 

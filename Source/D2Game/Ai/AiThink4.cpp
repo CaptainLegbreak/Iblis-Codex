@@ -635,8 +635,6 @@ enum D2C_MegademonAIParams
 
 extern const int skill_choices[2][2]; // 0x006E34E0
 
-D2SkillStrc* __fastcall SKILLS_GetSkillById(D2UnitStrc* pUnit, int nSkillId, int nOwnerGUID); // 0x006439B0
-
 #define PATHTYPE_TOWARD 2
 
 #define AI_GetParamValue(pGame, pMonStatsTxt, nParamId) ((pMonStatsTxt)->wAiParam[nParamId][(pGame)->nDifficulty])
@@ -812,8 +810,6 @@ int __fastcall AITACTICS_RunToTargetCoordinatesDeleteAiEvent(D2GameStrc*, D2Unit
 
 void __fastcall AITHINK_CountNearbyPets(D2GameStrc*, D2UnitStrc*, D2UnitStrc*, void*); // 0x005E3900
 
-void __stdcall INVENTORY_GetDirectionDelta(unsigned char, int*, int*); // 0x0063E7E0
-
 int __fastcall AITACTICS_RunCloseToTargetUnit(D2GameStrc*, D2UnitStrc*, D2UnitStrc*, unsigned char); // 0x005DF680
 
 enum D2C_VileMotherAIParams
@@ -861,8 +857,6 @@ void __fastcall MONSTERMODE_SetVelocityParams(D2AiControlStrc*, int, int, int); 
 D2CoordListStrc* __stdcall sub_0061AD30_GetCoordList(D2ActiveRoomStrc*,int,int); // 0x0061AD30
 
 D2CoordListStrc* __stdcall sub_0061B130_GetCoordList(D2ActiveRoomStrc*,int,int); // 0x0061B130
-
-unsigned int __stdcall PATH_GetFinalTargetX(D2DynamicPathStrc* pDynamicPath); // 0x00648A20
 
 #define SKILLSFLAGINDEX_AURA 5
 
@@ -9534,8 +9528,6 @@ void __fastcall SUNITMSG_QueueMonsterPrecache(D2UnitStrc* pUnit, int nClass); //
 int __fastcall OBJMODE_GetSuperUniqueId(unsigned int nIndex); // 0x00586B30
 
 D2UnitStrc* __fastcall sub_005DD0B0_FindTarget(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pArg, void* pCallback, int nCallbackId); // 0x005DD0B0
-
-void __stdcall D2COMMON_10475_PostStatToStatList(D2UnitStrc* pUnit, D2StatListStrc* pList, int bReset); // 0x00626E10
 
 static inline int BAALTHRONE_GetSuperUniqueClass(int nSuperUnique)
 {

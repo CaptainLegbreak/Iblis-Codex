@@ -15,6 +15,8 @@ struct D2CharTemplateTxt;
 
 
 #include "D2ArenaTxt.h"
+#include "D2CommonApi.h"
+#include "D2CommonDecls.h"
 
 struct D2CharTemplateTxt
 {
@@ -26,20 +28,16 @@ struct D2CharTemplateTxt
 
 extern "C" const char gszTxtField_end[]; // 0x006D9060
 extern "C" const char gszTxtField_int[]; // 0x006E67EC
-extern D2DataTablesStrc* sgptDataTables; // 0x00744304
 extern D2ArenaTxt* gpArenaTxtTable; // 0x0096D608
 extern D2CharTemplateTxt* gpCharTemplateTxtTable; // 0x0096D600
 extern int gnCharTemplateTxtTableRecordCount; // 0x0096D604
 extern int gnCharTemplateStartIds[64]; // 0x0096D500
-void* __stdcall DATATBLS_CompileTxt(void* hArchive, const char* szName, D2BinFieldStrc* pTbl, int* pRecordCount, int nRecordSize); // 0x006122F0
 #ifndef D2_SIZE_T
 #define D2_SIZE_T unsigned int
 #endif
 extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
 extern "C" const char gszEmptyAssertText; // 0x006CC837
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
-void __stdcall DATATBLS_UnloadBin(void* pBinFile); // 0x006125C0
-
 // 0x006649B0
 void __fastcall DATATBLS_LoadArenaTxt(void* hArchive)
 {

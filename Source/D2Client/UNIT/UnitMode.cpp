@@ -114,8 +114,6 @@ static int __stdcall UNITMODE_ActOnPlayer(int nAction, int nType, int nId, D2Uni
 
 extern "C" void __fastcall sub_00480420_ValidatePath(D2UnitStrc* unit); // 0x00480420
 
-int __stdcall STATES_CheckState(D2UnitStrc* pUnit, int nState); // 0x00639DF0
-
 extern "C" unsigned int __cdecl sub_0044DB10_GetFrame(); // 0x0044DB10
 
 extern "C" int __stdcall sub_00650840_UpdatePath(D2UnitStrc* unit, unsigned int frame); // 0x00650840

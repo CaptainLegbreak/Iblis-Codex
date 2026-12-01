@@ -4,6 +4,8 @@
 #include "D2CommonApi.h"
 #include "D2HellApi.h"
 #include "D2LanguageNames.h"
+#include "D2CMPApi.h"
+#include "D2CommonDecls.h"
 // build: symbol _gaszLanguageNames 0x007497C8
 struct D2PoolSystemStrc;
 struct D2InventoryStrc;
@@ -31,8 +33,6 @@ int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char*
 #endif
 extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize);                                  // 0x00681EF0
 unsigned int __fastcall sub_006C9A38(const char* szString);                                                    // 0x006C9A38
-D2AnimDataTableStrc* __fastcall DATATBLS_GetAnimData();                                                            // 0x00611D20
-void __stdcall D2Common_10884_COMPOSIT_unk(D2UnitStrc* pUnit, int nClassId, int nMode, int nUnitType, D2InventoryStrc* pInventory, char* szPath, int* pWeaponClassCode, int bAddPathPrefix, int bDetermine);   // 0x0064F5B0
 extern "C" const char gszEmptyAssertText;                                                                         // 0x006CC837
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode);                                                // 0x00681E09
 

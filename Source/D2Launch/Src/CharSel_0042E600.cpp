@@ -64,11 +64,8 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long nMillisecond
 #define D2_SIZE_T unsigned int
 #endif
 extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
-void __stdcall INVENTORY_OnBodyLocChanged(D2InventoryStrc* pInventory, int nBodyLoc); // 0x0063BE30
-void __stdcall PATH_SetUnitCollisionPattern(D2UnitStrc* pUnit, int nMode); // 0x00649190
 int __stdcall PATH_PlaceUnitAtDestination(D2DynamicPathStrc* pDynamicPath, D2UnitStrc* pUnit, D2ActiveRoomStrc* pRoom, int nX, int nY); // 0x00650BE0
 void __stdcall sub_006488A0_SetDirection(D2DynamicPathStrc* pPath, int nDirection); // 0x006488A0
-extern D2DataTablesStrc* sgptDataTables; // 0x00744304
 extern const unsigned int gdwBitMasks[]; // 0x006CE268
 extern int gnProgressiveStatesBottomWide; // 0x007111CC
 extern int gnProgressiveStatesRight; // 0x007111D0

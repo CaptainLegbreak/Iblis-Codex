@@ -213,10 +213,6 @@ struct D2PartyExperienceStrc {
     int count, totalLevel;
 };
 
-int __stdcall PATH_GetXPosition(D2DynamicPathStrc* hPath); // 0x006488C0
-
-int __stdcall PATH_GetYPosition(D2DynamicPathStrc* hPath); // 0x00648900
-
 int __fastcall CLIENTS_GetUnitX(D2UnitStrc* unit); // 0x0045ADF0
 
 int __fastcall CLIENTS_GetUnitY(D2UnitStrc* unit); // 0x0045AE20
@@ -282,8 +278,6 @@ void __fastcall SUNITDMG_RemoveFreezeState(D2UnitStrc* pUnit, int nState, D2Stat
 
 void __stdcall STATLIST_SetStatRemoveCallback(D2StatListStrc* pStatList, StatListRemoveCallback pfStatRemove); // 0x00625CE0
 
-
-void __stdcall D2COMMON_10475_PostStatToStatList(D2UnitStrc* pUnit, D2StatListStrc* pStatList, int bResetFlag); // 0x00626E10
 
 static unsigned int SUNITDMG_GetHitClass(D2DamageStrc* pDamage, unsigned int nBaseHitClass); // 0x0057CE30
 

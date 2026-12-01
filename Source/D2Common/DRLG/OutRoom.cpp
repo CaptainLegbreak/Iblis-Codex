@@ -14,6 +14,7 @@
 
 struct D2PoolSystemStrc;
 #include "D2DrlgOutdoor.h"
+#include "D2CommonDecls.h"
 
 void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0);    // 0x0040B430
 
@@ -35,14 +36,6 @@ extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize);
 
 
 
-
-void __fastcall DRLG_OUTDOORS_GenerateDirtPath(D2DrlgLevelStrc* pLevel, D2DrlgRoomStrc* pRoom);                                // 0x00680C80
-
-void __fastcall DRLGTILESUB_SubstWaypointShrine(D2UnkOutdoorStrc2* pOutdoor);                                                // 0x006707A0
-
-
-
-int __fastcall DRLGTILESUB_PickSubThemes(D2DrlgRoomStrc* pRoom, int nSubType, int nSubTheme); // 0x006706A0
 
 // build: symbol ?DRLGOUTROOM_InitOutdoorRoomGrids@@YIXPAUD2DrlgRoomStrc@@@Z 0x0067D2D0
 void __fastcall DRLGOUTROOM_InitOutdoorRoomGrids(D2DrlgRoomStrc* pRoom)

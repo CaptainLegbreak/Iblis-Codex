@@ -93,6 +93,7 @@ extern const unsigned int gdwBitMasks[]; // 0x006CE268
 #include "D2CommonApi2.h"
 #include "D2CommonApi3.h"
 #include "D2GameDecls.h"
+#include "D2CommonDecls.h"
 
 
 int __fastcall SKILLS_ApplyAuraToSelf(D2GameStrc* pGame, D2UnitStrc* pUnit, AURACALLBACK pCallback, void* pArgs); // 0x0056B740
@@ -106,8 +107,6 @@ int __stdcall INVENTORY_GetEquippedShield(D2InventoryStrc* pInventory, D2UnitStr
 void __stdcall STATLIST_SetStatRemoveCallback(D2StatListStrc*, void (__fastcall*)(D2UnitStrc*,int,D2StatListStrc*)); // 0x00625CE0
 
 void __fastcall SKILLS_StatRemoveCallback_Conversion(D2UnitStrc*,int,D2StatListStrc*); // 0x005D01A0
-
-void __stdcall D2COMMON_10475_PostStatToStatList(D2UnitStrc*, D2StatListStrc*, int); // 0x00626E10
 
 enum D2C_J10SkillPalConstants
 {
@@ -149,8 +148,6 @@ struct D2MonStatsTxt;
 int __fastcall SKILLS_AuraCallback_HolyFire_HolyShock_Sanctuary_Conviction(D2AuraCallbackStrc* pAuraCallback, D2UnitStrc* pUnit); // 0x005CF2A0
 
 struct D2CharStatsTxt;
-
-void __stdcall PATH_SetVelocity(D2DynamicPathStrc* pDynamicPath, int nVelocity, const char* szFile, int nLine); // 0x00648690
 
 void __fastcall SKILLS_CurseStateCallback_BasicAura(D2UnitStrc* pUnit, int nState, D2StatListStrc* pStatList); // 0x005CEC50
 

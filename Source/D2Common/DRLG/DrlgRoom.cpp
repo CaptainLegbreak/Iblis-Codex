@@ -69,6 +69,7 @@ void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char
 
 #include "D2DrlgWarp.h"
 #include "FogApi2.h"
+#include "D2CommonDecls.h"
 
 extern "C" const char gszEmptyAssertText; // 0x006CC837
 
@@ -86,9 +87,6 @@ int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char*
 void __fastcall DRLGPRESET_FreePresetUnit(D2PoolSystemStrc* pMemPool, D2PresetUnitStrc* pPresetUnit); // 0x006675D0
 
 void __fastcall DRLGROOM_FreeDrlgOrthToRoom(D2PoolSystemStrc* pMemPool, D2DrlgOrthStrc** ppDrlgOrth, D2DrlgRoomStrc* pDrlgRoom); // 0x0066B610
-
-
-void __fastcall DRLGROOMTILE_FreeTileGrid(D2DrlgRoomStrc* pDrlgRoom); // 0x0066F0B0
 
 
 struct D2DrlgRoomStrc;

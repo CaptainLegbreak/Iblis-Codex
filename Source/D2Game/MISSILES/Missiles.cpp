@@ -23,9 +23,8 @@ extern D2MissileUnitFindTableStrc gtMissileCollisionModes[];                    
 #include "D2GameFuncs.h"
 #include "D2CommonApi2.h"
 #include "D2GameDecls.h"
+#include "D2CommonDecls.h"
 
-
-void __stdcall PATH_SetVelocity(D2DynamicPathStrc* pDynamicPath, int nVelocity, const char* szFile, int nLine); // 0x00648690
 
 #define UNIT_MONSTER 1
 

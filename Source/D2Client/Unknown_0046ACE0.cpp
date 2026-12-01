@@ -36,7 +36,6 @@ struct D2DrlgCoordsStrc;
 
 
 
-extern D2DataTablesStrc* sgptDataTables; // 0x00744304
 extern const unsigned int gdwBitMasks[32]; // 0x006CE268
 
 #ifndef D2_SIZE_T

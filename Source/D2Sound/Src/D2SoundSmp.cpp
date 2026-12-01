@@ -291,9 +291,6 @@ extern "C" void* __fastcall UNITSND_GetLinkFirst(D2OwnerStrc_004CA990* pOwner)
 }
 
 
-void __cdecl sub_00650EA0_Nop(); // 0x00650EA0
-
-
 // 0x00515110
 void __cdecl sub_00515110_Nop()
 {

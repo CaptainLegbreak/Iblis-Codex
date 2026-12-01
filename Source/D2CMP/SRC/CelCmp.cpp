@@ -30,6 +30,7 @@
 #include "D2GameApi.h"
 #include "D2CMPDecls.h"
 #include "D2BNClientDecls.h"
+#include "D2CommonDecls.h"
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
@@ -2748,22 +2749,6 @@ D2TileLibraryHeaderStrc* __stdcall D2CMPFindTileProject(D2TileLibraryEntryStrc* 
 
     return 0;
 }
-
-int __fastcall SKILLS_GetMinimum(int nA, int nB, int nUnused1, int nUnused2); // 0x006436E0
-
-int __fastcall SKILLS_GetMaximum(int nA, int nB, int nUnused1, int nUnused2); // 0x006436F0
-
-int __stdcall SKILLS_Return1(int nArg); // 0x00643880
-
-int __stdcall sub_00646260_AlwaysOne(int nArg); // 0x00646260
-
-int __stdcall sub_00646270_AlwaysOne(int nArg); // 0x00646270
-
-int __stdcall sub_00648390_AlwaysZero(int nUnused1, int nUnused2); // 0x00648390
-
-int __fastcall MISSILE_GetMinimum(int nA, int nB, int nUnused1, int nUnused2); // 0x0064B700
-
-int __fastcall MISSILE_GetMaximum(int nA, int nB, int nUnused1, int nUnused2); // 0x0064B710
 
 int __cdecl sub_0065CCB0()
 {
