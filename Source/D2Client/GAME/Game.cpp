@@ -341,10 +341,7 @@ struct PairStrc_0044DEE0
 
 extern "C" char* __cdecl strcpy(char* pDest, const char* pSource);
 
-#ifndef D2_SIZE_T
-#define D2_SIZE_T unsigned int
-#endif
-extern "C" D2_SIZE_T __cdecl strlen(const char* pString);
+extern "C" unsigned int __cdecl strlen(const char* pString);
 
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(D2CriticalSectionStrc* pLock); // 0x006CC218
 
@@ -379,7 +376,7 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(); // 0x00
 
 extern "C" int __cdecl abs(int nValue);
 
-extern "C" void* __cdecl memmove(void* pDst, const void* pSrc, D2_SIZE_T nSize); // 0x00683840
+extern "C" void* __cdecl memmove(void* pDst, const void* pSrc, unsigned int nSize); // 0x00683840
 
 void __fastcall CUNIT_DispatchMouseWheel(int nSteps); // 0x004693B0
 
@@ -1095,7 +1092,7 @@ extern "C" __declspec(dllimport) void* __stdcall LoadLibraryExA(const char* szFi
 
 extern "C" __declspec(dllimport) void* __stdcall LoadAcceleratorsA(void* hInstance, const char* szTableName); // 0x006CC4A0
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize);                                // 0x00681EF0
+extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);                                // 0x00681EF0
 
 int __cdecl FOG_CreateNewPoolSystem(D2PoolSystemStrc** ppPoolSystem, const char* szName, int nSize, int nUnused); // 0x00409DD0
 
@@ -1497,7 +1494,7 @@ static D2CelFileStrc* s_pEndGameOkCell; // 0x007A06FC
 
 union D2SeedStrc;
 struct D2SaveHeaderStrc;
-extern "C" D2_SIZE_T __cdecl fwrite(const void* pBuffer, D2_SIZE_T nSize, D2_SIZE_T nCount, _iobuf* pFile); // 0x00684449
+extern "C" unsigned int __cdecl fwrite(const void* pBuffer, unsigned int nSize, unsigned int nCount, _iobuf* pFile); // 0x00684449
 
 struct D2SaveHeaderStrc
 {
@@ -1532,7 +1529,7 @@ extern char gszMcpIP[]; // 0x0070F130
 void __cdecl RECORD_FreeMsgRecordChunks(); // 0x00451850
 void __cdecl ROSTER_FreeRosterLists(); // 0x004794B0
 void __cdecl ROSTERPETS_FreeRosterPets(); // 0x00478A50
-extern "C" char* __cdecl strncpy(char* szDest, const char* szSource, D2_SIZE_T nCount); // 0x00687330
+extern "C" char* __cdecl strncpy(char* szDest, const char* szSource, unsigned int nCount); // 0x00687330
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void* hHandle, unsigned long dwMilliseconds); // 0x006CC230
 void __cdecl WINMAIN_DrainPacketQueues(); // 0x0044C6E0
 
@@ -4550,7 +4547,7 @@ D2StormListAStrc::D2StormListAStrc(const D2StormListAStrc& source)
     m_terminator.m_next = (char*)~(unsigned int)&m_terminator;
 }
 
-inline void* __cdecl operator new(D2_SIZE_T nSize, void* pWhere) throw()
+inline void* __cdecl operator new(unsigned int nSize, void* pWhere) throw()
 {
     return pWhere;
 }

@@ -20,10 +20,7 @@ extern "C" __declspec(dllimport) int __stdcall TranslateMessage(const tagMSG* pM
 extern "C" __declspec(dllimport) long __stdcall DispatchMessageA(const tagMSG* pMsg); // 0x006CC478
 extern "C" __declspec(dllimport) short __stdcall GetKeyState(int nVirtKey); // 0x006CC45C
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds); // 0x006CC258
-#ifndef D2_SIZE_T
-#define D2_SIZE_T unsigned int
-#endif
-extern "C" char* __cdecl strncpy(char* szDest, const char* szSource, D2_SIZE_T nCount); // 0x00687330
+extern "C" char* __cdecl strncpy(char* szDest, const char* szSource, unsigned int nCount); // 0x00687330
 extern "C" const char gszCharsDir[]; // 0x006DCC34
 extern "C" const char gszCofPathFormat[]; // 0x006D6C94
 extern "C" const char gszD2CompSourceFile[]; // 0x006DCC20
