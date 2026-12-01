@@ -111,7 +111,7 @@ int gnGlideDebugX; // 0x008800D0
 
 int gnGlideDebugY; // 0x008800D4
 
-void** gppGlideDebugBuffer; // 0x00880454
+struct D2GlideDebugCellStrc** gppGlideDebugBuffer; // 0x00880454
 
 unsigned int gnGlideBinkY; // 0x00880C04
 
