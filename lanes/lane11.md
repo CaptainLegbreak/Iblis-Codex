@@ -17,6 +17,8 @@ Lane 11's part of COORDINATOR "LANES 1 AND 11: NEW CHATS": (a) different_identif
 
 ### Claimed
 
+- 21:18 PT: **Taking pile 4, Unknown_ files with evidence** (backlog "Unknown_<VA>.cpp files"): branch lane11/unknown-files-1, outside D2Client and D2Direct3D. Evidence: the D2MOO file holding most of the object's functions, plus its neighbours in address order; a piece of a file already here becomes Name_<VA>.cpp. Nine D2Common/D2Game objects first; full build running.
+
 - 18:59 PT: **Taking placeholder names, file-local inline helpers** (backlog "placeholder function names"): branch lane11/inline-names-2 (was -1), Source/D2Game .cpp files only (no headers); then the same in D2Common, Fog and the small modules. Next step: full build of inline-names-1.
 
 - Mon Nov 30 11:10 PST 2026: **lane11/same-type-names-1** (declarations that spell a global differently from its definition with the same type: D2Direct3D.h, d3dCore.cpp, d3dFloorCache.cpp, d3dSprite.cpp, Unknown_006B7250.cpp, Unknown_006B7FD0.cpp, D2Client.h, D2Common.h, D2Game.h, Missile.cpp, Unknown_004F4590.cpp, CharSel.cpp, Unknown_00472210.cpp, View.cpp, Unknown_00513BC0.cpp, data_plan). Next step: full build, post Ready.
