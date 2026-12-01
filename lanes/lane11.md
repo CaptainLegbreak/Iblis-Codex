@@ -11,7 +11,6 @@ Lane 11's part of COORDINATOR "LANES 1 AND 11: NEW CHATS": (a) different_identif
 
 - lane11/proto-names-2 c3acb8362 (on main #566 4238a5111): three more declarations take their definitions' names and prototypes: CONTROL_SetEscapeButton (D2Launch.h, D2Multi.h; parameter keeps its old name), gbSelectActive (ChatDlg.cpp), HELL_CopyRect (Tilecmp.cpp). **VERIFIED f21fc4ace2d7239e177755c93de18dd3f771ec45**; borrowed code 0, data 199 B. Link debt (#566 baseline 4,790) -> 4,773 (different_identifier D2Multi 170->154, D2CMP 14->13); rose: none. auditguard: no rise; namecount: no unit moves. Clean against proto-names-1 and open lane 1/12/13 branches.
 
-- lane11/proto-names-1 d15db47d4 (on main #565 cf6e98984): eight declarations take their definitions' names and prototypes where the types differ only in return type, signedness or a zero-argument calling convention: FOG_Free, D2Win_RunMessageLoop, CHARSEL_ScanCharFiles, EDITBOX_SetAnsiText, TEXTBOX_SetColumnTextA, gwRequestId (D2Launch, D2Multi), GAME_ReserveGameId, PATH_GetFinalTargetX (D2Game). **VERIFIED 125182b0378763542de5150ca08b338d485de86f**; borrowed code 0, data 199 B. Link debt (#565 baseline 4,828) -> 4,780 (different_identifier D2Launch 241->218, D2Multi 170->148, D2Game 115->112); rose: none. auditguard: no rise; namecount: no unit moves. Clean against same-type-names-3/-4 and open lane 1/12/13 branches. 17 tried and kept out (a unit changes): SEED_/DRLG_/STATLIST_ helpers, the 0x007C9154 surface pointer, table counts, gpDecodeTable. D2Client and D2Direct3D pairs left to lanes 12 and 1.
 
 
 
@@ -243,6 +242,8 @@ Lane 11's part of COORDINATOR "LANES 1 AND 11: NEW CHATS": (a) different_identif
 - Sun Nov 29 21:27 PST 2026: **Question (pile 3):** where are names.json and Blizzard's lists in docs/names/? Neither is in main (#557), on coord, or in this workspace. If they are on your machine, could you push them (or say where)? Parked; doing backlog meanwhile.
 
 ### Status
+
+- 19:29 PT: #567 took proto-names-1 (Ready cleared); proto-names-2 still Ready, clean on #567. inline-names-1 conflicted with #567 (SkillSor.cpp) before posting: rebuilt on #567 as lane11/inline-names-2 (D2Game's local inline helpers, plus the other modules' sub_<VA>_<Verb> helpers in a second commit), full build running.
 
 - 18:50 PT: #566 took same-type-names-3 and -4 (Ready cleared). proto-names-1 still Ready, clean on #566; proto-names-2 Ready (VERIFIED f21fc4ac). Main #566 measured: VERIFIED d7a5553d, link debt 4,790. Of 87 differing-type pairs outside D2Client/D2Direct3D, 84 stay: most are a second, differently typed view of a global inside its own defining file (gapCellFiles_* in MainMenus.cpp, gpMessQueueHead, gFaultHandlerList, gpWaitText), which builds unequal when merged; CHATDLG_SubmitCreateGame builds equal but moves namecount (a parameter where the old declaration had none). The rest change a unit. Pairs in D2Client and D2Direct3D left to lanes 12 and 1.
 
