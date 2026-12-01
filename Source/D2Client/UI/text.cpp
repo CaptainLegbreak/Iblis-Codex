@@ -103,10 +103,6 @@ extern int gnPetIconPopupState; // 0x007BEECC
 
 
 
-void __fastcall AUTOMAP_UnregisterHandlerTable(void* hWnd, D2MsgHandlerEntryStrc* pTable, unsigned int nCount); // 0x00451E10
-
-void __fastcall SCMD_RegisterMsgHandlers(void* hWnd, D2MsgHandlerEntryStrc* pTable, unsigned int nCount); // 0x00451DB0
-
 extern int gbTextHandlersRegistered; // 0x007BF27C
 
 extern D2MsgHandlerEntryStrc gaTextMsgHandlers[]; // 0x00722600
@@ -1100,8 +1096,6 @@ inline void __stdcall TEXT_FreeTextBox(D2TextBoxStrc* pTextBox)
         FOG_Free(pTextBox, ".\\UI\\text.cpp", 0x68E, 0);
     }
 }
-
-void __fastcall SELECT_SetSelectionRect(D2RectStrc* pRect); // 0x00467430
 
 extern char gData_007BF1B0[]; // 0x007BF1B0
 

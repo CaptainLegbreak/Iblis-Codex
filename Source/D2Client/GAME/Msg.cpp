@@ -7,6 +7,8 @@
 #include "FogApi.h"
 #include "gen/data/Source/D2Client/GAME/Msg.inc"
 #include "D2CMPApi.h"
+#include "D2ClientApi.h"
+#include "D2ClientDecls.h"
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
@@ -44,15 +46,9 @@ extern "C" size_t __cdecl fread(void* pBuffer, size_t nSize, size_t nCount, _iob
 
 void __fastcall MSG_ShowProgressSteps(int nDone, int nTotal); // 0x00478160
 
-extern char gszClientCharName[]; // 0x007A05C4
-
 extern "C" const char gszSavePathFormat_006D4230[]; // 0x006D4230
 
 extern "C" const char gszFileModeRb[]; // 0x006CDC90
-
-extern int gnSentBytes; // 0x007A6AF8
-
-extern int gnSentPackets; // 0x007A6B00
 
 int gnProgress; // 0x007BB3B4
 

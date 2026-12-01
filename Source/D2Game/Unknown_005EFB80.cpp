@@ -121,8 +121,6 @@ enum D2C_F42AiConstants
 extern const unsigned int gdwBitMasks[32];                                                                  // 0x006CE268
 
 
-D2MonStatsTxt* __fastcall DATATBLS_GetMonStatsTxtRecord(int nMonsterId);                                    // 0x00451F80
-
 #define AI_PARAM(pGame, pMonStatsTxt, nParamId) ((pMonStatsTxt)->wAiParam[nParamId][(pGame)->nDifficulty])
 
 

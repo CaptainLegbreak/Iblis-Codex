@@ -19,13 +19,12 @@
 #include "D2CommonApi.h"
 #include "D2CommonApi2.h"
 #include "D2Packets.h"
+#include "D2ClientDecls.h"
 
 struct D2AutomapCellStrc;
 
 
 extern int gbAutomapPartyNames; // 0x007113E8
-
-extern int gbAutomapLeftSaved; // 0x007A51E8
 
 int gaAutomapCellTable[0x800]; // 0x007A3150
 
@@ -62,15 +61,6 @@ extern int gnShrineHandlerCount;                                                
 
 
 
-
-
-
-
-D2R01LightStrc* __fastcall DLIGHTMAP_MakeLightEntry(D2UnitStrc* pUnit, int nArg1, int nArg2, int nArg3, int nArg4, int nArg5, int nArg6); // 0x00474160
-
-void __fastcall DLIGHTMAP_SetLightSize(D2R01LightStrc* pLight, int nRadius);                           // 0x00474290
-
-int __fastcall SOUNDINST_PlaySound(int nSoundId, D2UnitStrc* pUnit, int nDelay, int nArg3, int nArg4); // 0x004B9A00
 
 
 
