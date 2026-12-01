@@ -11,6 +11,7 @@
 #include "FogApi.h"
 #include "D2ClientApi.h"
 #include "D2LanguageNames.h"
+#include "D2CommonDecls.h"
 // build: symbol _gaszLanguageNames 0x00749930
 
 struct D2PoolSystemStrc;
@@ -22,8 +23,6 @@ extern "C" __declspec(noreturn) void __cdecl exit(int nCode);                   
 
 
 
-
-void __fastcall DRLGROOM_FreeRoomEx(D2DrlgRoomStrc* pDrlgRoom);                                           // 0x0066C100
 
 extern const int gnMazeExpansionPresetRemap[16][2];                                                         // 0x006EF6D8
 
@@ -114,10 +113,6 @@ void __fastcall DRLGMAZE_PlaceSummonerPreset(D2DrlgLevelStrc* pLevel);
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
 int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char* szFile, int nLine, int n0); // 0x0040B480
-
-void __fastcall DRLG_UpdateRoomExCoordinates(D2DrlgLevelStrc* pLevel);                      // 0x00642590
-
-
 
 D2DrlgRoomStrc* __fastcall DRLGMAZE_GetRandomRoomExFromLevel(D2DrlgLevelStrc* pLevel);      // 0x006711A0
 

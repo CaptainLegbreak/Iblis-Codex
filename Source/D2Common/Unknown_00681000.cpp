@@ -6,6 +6,7 @@
 #include "D2Path.h"
 #include "D2DrlgRooms.h"
 #include "D2LanguageNames.h"
+#include "D2CommonDecls.h"
 // build: symbol _gaszLanguageNames 0x00749D68
 
 struct D2PoolSystemStrc;
@@ -14,9 +15,6 @@ struct D2DrlgVertexStrc;
 struct D2DrlgOrthStrc;
 
 struct D2DrlgOutdoorInfoStrc;
-
-
-int __fastcall DRLGOUTDOORS_TestGridCellSpawnValid(D2DrlgLevelStrc* pLevel, int nX, int nY); // 0x00674200
 
 
 extern const int gnOutdoorScanXOffsets[4]; // 0x006F2810

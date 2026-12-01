@@ -6,6 +6,7 @@
 #include "D2CrashSubmit.h"
 #include "D2ClientApi.h"
 #include "D2ClientDecls.h"
+#include "D2CommonDecls.h"
 
 struct D2CriticalSectionStrc;
 struct D2MiniDumpRequestStrc;
@@ -551,20 +552,10 @@ void __cdecl sub_00403F50_Nop()
 }
 
 // 0x00648370
-void __cdecl sub_00648370_Nop(); // 0x00648370
-
 // 0x00648380
-void __cdecl sub_00648380_Nop(); // 0x00648380
-
 // 0x00648430
-void __cdecl sub_00648430_Nop(); // 0x00648430
-
 // 0x00648440
-void __cdecl sub_00648440_Nop(); // 0x00648440
-
 // 0x00648450
-void __cdecl sub_00648450_Nop(); // 0x00648450
-
 // 0x00401790
 bool __fastcall ERRORMANAGER_SubmitReport(const char* szText, D2CrashSubmitInfoStrc* pInfo)
 {

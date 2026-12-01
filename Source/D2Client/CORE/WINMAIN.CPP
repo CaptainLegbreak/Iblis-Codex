@@ -1794,9 +1794,6 @@ int __stdcall D2Win_10014_SetWndProc(WNDPROC wndProc); // 0x004F8FC0
 
 int __fastcall STRTABLE_LoadStringTables(void* pArg, const char* szName, int nArg); // 0x005259C0 (D2Client.h declares it with two arguments, which Item.cpp's count depends on)
 
-void __stdcall DataTablesInitAll(void* pArg, int nArg2, int bExpansion); // 0x00619300
-
-
 // 0x0044B4E0
 inline int __stdcall WINMAIN_ShowCommandLineHelp(const D2SCmdParamsStrc* pParams, int nUnused)
 {

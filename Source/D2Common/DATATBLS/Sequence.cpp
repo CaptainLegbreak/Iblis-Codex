@@ -4,6 +4,8 @@
 #include "D2AnimData.h"
 #include "FogApi.h"
 #include "D2ClientApi.h"
+#include "D2CommonDecls.h"
+#include "D2CommonApi2.h"
 
 struct D2InventoryStrc;
 
@@ -14,9 +16,6 @@ struct D2PlayerWeaponSequencesStrc
     D2AnimSeqRecordStrc weaponRecords[14];
 };
 
-int __fastcall SKILLS_GetSeqNumFromSkill(D2UnitStrc* pUnit, D2SkillStrc* pSkill);                                       // 0x00643D00
-D2AnimSeqRecordStrc* __stdcall DATATBLS_GetMonSeqTableRecord(int nSequence);                                                // 0x00659E30
-int __stdcall COMPOSIT_GetWeaponClassId(D2UnitStrc* pUnit, D2InventoryStrc* pInventory, int* pWeaponClass, int nAnimMode, int bUseConvertedMode); // 0x0064F380
 extern "C" const char gszEmptyAssertText;                                                                         // 0x006CC837
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode);                                                // 0x00681E09
 

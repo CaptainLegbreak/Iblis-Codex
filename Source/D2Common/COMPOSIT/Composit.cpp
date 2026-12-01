@@ -15,6 +15,9 @@ struct D2InventoryStrc;
 struct D2CompositStrc;
 struct D2UnitStrc;
 #include "D2TokRecord.h"
+#include "D2CommonApi3.h"
+#include "D2CommonDecls.h"
+#include "D2CommonApi2.h"
 struct D2MonStatsTxt;
 struct D2DataTablesStrc;
 
@@ -38,7 +41,6 @@ extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
 
 
-extern D2DataTablesStrc* sgptDataTables; // 0x00744304
 extern const unsigned int gdwBitMasks[]; // 0x006CE268
 D2MonStats2Txt* __fastcall UNITS_GetMonStats2TxtRecordFromMonsterId(int nMonsterId); // 0x00451FE0
 extern D2CompositStrc gaCompositPlayerModes[]; // 0x00745900
@@ -51,10 +53,6 @@ extern const char gszObjectsDir[]; // 0x006E3628
 extern const char gszCofPathFormat[]; // 0x006D6C94
 extern const char gszCofTokenFormat[]; // 0x006D5514
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(char*,const char*,...); // 0x006CC468
-D2TokRecord* __stdcall DATATBLS_GetPlrModeTypeTxtRecord(unsigned int,int); // 0x0065B480
-D2TokRecord* __stdcall DATATBLS_GetMonModeTxtRecord(unsigned int,int); // 0x0065B500
-D2TokRecord* __stdcall DATATBLS_GetObjModeTypeTxtRecord(unsigned int,int); // 0x0065B570
-
 // 0x0064F020
 int __stdcall COMPOSIT_GetWeaponClassIdFromCode(int nWeaponClassCode)
 {
@@ -78,14 +76,6 @@ inline int STATES_IsUnitShapeShiftedInline(D2UnitStrc* pUnit)
 
     return (pUnit->dwFlagEx >> 3) & 1;
 }
-
-unsigned int __stdcall ITEMS_GetWeaponClassCode(D2UnitStrc* pItem); // 0x00628500
-unsigned int __stdcall ITEMS_Get2HandWeaponClassCode(D2UnitStrc* hItem); // 0x00628530
-unsigned char __stdcall ITEMS_GetComponent(D2UnitStrc* pUnit);                                              // 0x00628660
-unsigned short __stdcall ITEMS_GetWeaponClassId(D2UnitStrc* pUnit);                                         // 0x00629FE0
-int __stdcall ITEMS_CanBeEquipped(D2UnitStrc* pItem);                                                       // 0x0062A4E0
-D2UnitStrc* __stdcall INVENTORY_GetLeftHandWeapon(D2InventoryStrc* pInventory);                             // 0x0063BEF0
-int __stdcall INVENTORY_GetWieldType(D2UnitStrc* pUnit, D2InventoryStrc* pInventory);                       // 0x0063D340
 
 static inline D2CharStatsTxt* DATATBLS_GetCharStatsTxtRecord(int nClass)
 {

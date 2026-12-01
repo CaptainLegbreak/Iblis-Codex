@@ -33,11 +33,10 @@ extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 #include "D2GameFuncs.h"
 #include "D2CommonApi2.h"
 #include "D2GameDecls.h"
+#include "D2CommonDecls.h"
 
 
 
-
-int __stdcall ITEMS_CheckItemFlag(D2UnitStrc* pItem, unsigned int dwFlag, int nLine, const char* szFile); // 0x006280A0
 
 extern unsigned int gdwItemFlags[8]; // 0x00738C4C
 

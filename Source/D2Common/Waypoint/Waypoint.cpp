@@ -2,6 +2,7 @@
 #include "D2DataTbls.h"
 #include "FogApi.h"
 #include "D2LanguageNames.h"
+#include "D2CommonApi.h"
 // build: symbol _gaszLanguageNames 0x007463E8
 
 #define WP_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
@@ -23,7 +24,6 @@ struct D2WaypointBitStrc
     unsigned short nMask;
 };
 
-extern D2DataTablesStrc* sgptDataTables; // 0x00744304
 extern "C" int gnWaypointBits; // 0x00746424
 extern "C" D2WaypointBitStrc gaWaypointBits[]; // 0x00746428
 void* __fastcall FOG_AllocPool(void* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430

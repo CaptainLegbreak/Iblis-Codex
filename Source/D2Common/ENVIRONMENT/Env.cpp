@@ -8,6 +8,7 @@
 #include "FogApi.h"
 #include "D2CommonApi.h"
 #include "D2LanguageNames.h"
+#include "D2CommonDecls.h"
 // build: symbol _gaszLanguageNames 0x007443A8
 
 struct D2PoolSystemStrc;
@@ -57,9 +58,6 @@ enum D2C_J07DungeonConstants
 extern const int gnTownLevelIdsByAct[5]; // 0x006E7D1C
 
 int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char* szFile, int nLine, int n0); // 0x0040B480
-
-
-void __fastcall DRLGROOM_InitNearRooms(D2PoolSystemStrc* pMemPool, D2DrlgRoomStrc* pDrlgRoom); // 0x0066C370
 
 
 #define ROOMFLAG_1 0x00000001

@@ -31,9 +31,6 @@ struct D2MonsterDataStrc;
 union D2SeedStrc;
 
 
-extern D2DataTablesStrc* sgptDataTables; // 0x00744304
-
-
 #include "D2GameFuncs.h"
 #include "D2ClientApi.h"
 
@@ -66,8 +63,6 @@ static int AIBAAL_IsDangerousSkill(D2UnitStrc* pUnit, D2SkillStrc* pSkill);
 
 
 static int __stdcall AIBAAL_RollRangedAiParam(D2GameStrc*, D2UnitStrc*, int, int, int, D2UnitStrc*);
-
-int __stdcall PATH_GetYPosition(void* pPath); // 0x00648900
 
 static int __stdcall AIBAAL_RollRandomAiParam(D2GameStrc*, D2UnitStrc*, D2AiControlStrc*, D2UnitStrc*, int, int, D2AiCmdStrc*);
 

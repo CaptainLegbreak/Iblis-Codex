@@ -16,11 +16,10 @@
 #include "D2Records.h"
 #include "D2MonModes.h"
 #include "D2ItemsWorld.h"
+#include "D2CommonDecls.h"
 // build: symbol _gaszLanguageNames 0x0073288C
 
 extern const unsigned int gdwBitMasks[];                                                                          // 0x006CE268
-
-void __stdcall PATH_SetVelocity(D2DynamicPathStrc* pDynamicPath, int nVelocity, const char* szFile, int nLine); // 0x00648690
 
 #include "D2GameFuncs.h"
 #include "D2CommonApi2.h"

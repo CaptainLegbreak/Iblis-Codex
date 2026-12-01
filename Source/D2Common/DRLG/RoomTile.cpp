@@ -18,6 +18,8 @@
 #include "D2ClientApi.h"
 #include "D2LanguageNames.h"
 #include "FogApi2.h"
+#include "D2CommonApi.h"
+#include "D2CommonDecls.h"
 // build: symbol _gaszLanguageNames 0x007498F4
 
 
@@ -90,12 +92,6 @@ extern const D2UnkDrlgRoomTileStrc2 gaDrlgRoomTilePresetUnits[];                
 
 extern const D2CoordStrc gaWarpTileOffsets[4];                                                     // 0x006EF554
 
-extern D2DataTablesStrc* sgptDataTables; // 0x00744304
-
-int __fastcall DRLGROOM_AreXYInsideCoordinates(D2DrlgCoordStrc* pDrlgCoord, int nX, int nY); // 0x0066B980
-
-D2PresetUnitStrc* __fastcall DRLGROOM_AllocPresetUnit(D2DrlgRoomStrc* pDrlgRoom, D2PoolSystemStrc* pMemPool, int nUnitType, int nIndex, int nMode, int nX, int nY); // 0x0066BF30
-
 void __fastcall DRLGROOMTILE_InitTileData(D2DrlgRoomStrc* pDrlgRoom, D2DrlgTileDataStrc* pTileData, int nX, int nY, unsigned int nPackedTileInformation, D2TileLibraryEntryStrc* pTileLibraryEntry); // 0x0066DDE0
 
 D2DrlgTileDataStrc* __fastcall DRLGROOMTILE_InitFloorTileData(D2DrlgRoomStrc* pDrlgRoom, D2DrlgTileDataStrc** ppTileData, int nX, int nY, unsigned int nPackedTileInformation, D2TileLibraryEntryStrc* pTileLibraryEntry); // 0x0066DEF0
@@ -156,10 +152,6 @@ static void __stdcall DRLGROOMTILE_LinkedTileDataManager(D2PoolSystemStrc* pMemP
 
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(char* szOut, const char* szFormat, ...);             // 0x006CC468
 
-
-int __stdcall DRLGTILESUB_CanPlaceSubstGroup(int nX, int nY, D2UnkOutdoorStrc2* pOutdoor, D2DrlgSubstGroupStrc* pSubstGroup, D2LvlSubTxt* pLvlSubTxtRecord); // 0x0066FCF0
-
-void __fastcall DRLGTILESUB_SubstWaypointShrine(D2UnkOutdoorStrc2* pOutdoor); // 0x006707A0
 
 static inline unsigned int SEED_RollRandomNumberHighFirst(D2SeedStrc* pSeed)
 {

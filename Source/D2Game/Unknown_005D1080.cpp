@@ -166,8 +166,6 @@ struct Monster;
 
 
 
-void __stdcall D2COMMON_10475_PostStatToStatList(D2UnitStrc* pUnit, D2StatListStrc* pStatList, int bResetFlag); // 0x00626E10
-
 struct D2PlayerDataStrc;
 
 struct D2AiCmdStrc;

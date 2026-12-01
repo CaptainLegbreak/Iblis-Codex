@@ -29,6 +29,8 @@
 #include "D2ClientApi.h"
 #include "D2LanguageNames.h"
 #include "D2GameApi.h"
+#include "D2CommonApi2.h"
+#include "D2CommonApi3.h"
 // build: symbol _gaszLanguageNames 0x00745648
 
 #define CHECK(p,line) if (!(p)) { FOG_DisplayHalt("",FOG_GetReturnAddress(),line); sub_00681E09(-1); }
@@ -78,10 +80,6 @@ union D2SeedStrc;
 struct D2CoordStrc;
 
 struct D2StaticPathStrc;
-
-D2ItemsTxt* __stdcall DATATBLS_GetItemRecordFromItemCode(unsigned int dwCode, int* pItemId); // 0x00633640
-
-unsigned int __stdcall MONSTERS_GetComponentCode(D2UnitStrc* pMonster, unsigned int nIndex, unsigned int nComponent); // 0x00664860
 
 struct D2DifficultyStatStrc { int stat; int numerator1; int denominator1; int numerator2; int denominator2; };
 

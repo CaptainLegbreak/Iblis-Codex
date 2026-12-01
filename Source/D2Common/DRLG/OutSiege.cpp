@@ -25,6 +25,7 @@ struct D2Act5TypeRangeStrc;
 struct D2Act5LevelPresetStrc;
 
 #include "D2DrlgOutdoor.h"
+#include "D2CommonDecls.h"
 
 struct D2Act5TypeRangeStrc
 {
@@ -58,15 +59,6 @@ extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);
 
 
 
-void __fastcall DRLGTILESUB_ApplySubstitutionBorder(D2UnkOutdoorStrc* pOutdoor); // 0x00670750
-
-
-int __fastcall DRLGOUTDOORS_GetPresetIndexFromGridCell(D2DrlgLevelStrc* pLevel, int nX, int nY); // 0x00674120
-
-void __fastcall DRLGOUTDOORS_AlterAdjacentPresetGridCells(D2DrlgLevelStrc* pLevel, int nX, int nY); // 0x00674160
-
-void __fastcall DRLGOUTDOORS_SetBlankGridCell(D2DrlgLevelStrc* pLevel, int nX, int nY); // 0x006741A0
-
 int __fastcall DRLGOUTDOORS_GetBorderLevelPrestId(int nDirX, int nDirY, int nSize); // 0x006755C0
 
 int __fastcall DRLGOUTDOORS_GetCornerPresetId(int nDirX, int nDirY, int nNextDirX, int nNextDirY, int nSize); // 0x00675600
@@ -74,8 +66,6 @@ int __fastcall DRLGOUTDOORS_GetCornerPresetId(int nDirX, int nDirY, int nNextDir
 void __stdcall DRLGOUTSIEGE_PlaceCliffBorder(D2DrlgLevelStrc* pLevel); // 0x0067DCF0
 
 void __stdcall DRLGOUTSIEGE_PlaceRavineBorder(D2DrlgLevelStrc* pLevel); // 0x0067DEF0
-
-int __fastcall DRLGOUTDOORS_GetPresetIndexFromGridCell(D2DrlgLevelStrc* pLevel, int nX, int nY); // 0x00674120
 
 struct D2LvlPrestTxt;
 

@@ -35,8 +35,6 @@ typedef void (__fastcall* StatListRemoveCallback)(D2UnitStrc* pUnit, int nState,
 #include "D2GameFuncs.h"
 #include "D2CommonApi3.h"
 void __stdcall STATLIST_SetStatRemoveCallback(D2StatListStrc* pStatList, StatListRemoveCallback pfStatRemove); // 0x00625CE0
-void __stdcall D2COMMON_10475_PostStatToStatList(D2UnitStrc* pUnit, D2StatListStrc* pStatList, int bResetFlag); // 0x00626E10
-
 typedef void (__fastcall* SUNIT_IterateFn)(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pArg);
 
 void __fastcall SUNIT_IterateLivingPlayers(D2GameStrc* pGame, SUNIT_IterateFn pfIterate, void* pArg); // 0x005538D0
@@ -44,7 +42,6 @@ void __fastcall SUNIT_IterateLivingPlayers(D2GameStrc* pGame, SUNIT_IterateFn pf
 extern D2ServerCallbackFunctions* gpD2EventCallbackTable; // 0x00883D50
 void __fastcall SUNITPROXY_InitializeNpcEventChain(D2GameStrc*,D2UnitStrc*,int); // 0x00536850
 void __fastcall SUNIT_AttachSound(D2UnitStrc*,int,D2UnitStrc*); // 0x00553380
-char* __stdcall UNITS_GetPlayerName(D2UnitStrc* pUnit); // 0x00622150
 static void PLAYERSTATS_SpendStatPointsOnStrength(D2UnitStrc* pUnit, int nValue); // 0x00570A50
 static void PLAYERSTATS_SpendStatPointsOnDexterity(D2UnitStrc* pUnit, int nValue); // 0x00570B30
 

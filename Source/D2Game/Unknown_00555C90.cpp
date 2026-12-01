@@ -54,8 +54,7 @@ struct TypedRecord
 };
 
 
-extern "C" TablesPartial* sgptDataTables; // 0x00744304
-
+#include "D2CommonApi.h"
 typedef char check_FieldRecord_value[FIELD_OFFSET(FieldRecord, value) == 0xDC ? 1 : -1];
 
 typedef char check_FieldRecord_size[sizeof(FieldRecord) == 0xDC + 4 ? 1 : -1];

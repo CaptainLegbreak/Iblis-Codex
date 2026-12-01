@@ -18,6 +18,8 @@
 #include "D2CMPApi.h"
 #include "D2ClientApi.h"
 #include "D2CMPDecls.h"
+#include "D2CommonApi.h"
+#include "D2CommonDecls.h"
 
 
 struct D2PoolSystemStrc;
@@ -83,14 +85,6 @@ extern const D2UnkDrlgRoomTileStrc gaDrlgRoomTileLevelRanges[RANGE_COUNT];      
 extern const D2UnkDrlgRoomTileStrc2 gaDrlgRoomTilePresetUnits[];                                   // 0x006EF188
 
 extern const D2CoordStrc gaWarpTileOffsets[4];                                                     // 0x006EF554
-
-extern D2DataTablesStrc* sgptDataTables; // 0x00744304
-
-int __fastcall DRLGROOM_AreXYInsideCoordinates(D2DrlgCoordStrc* pDrlgCoord, int nX, int nY); // 0x0066B980
-
-D2PresetUnitStrc* __fastcall DRLGROOM_AllocPresetUnit(D2DrlgRoomStrc* pDrlgRoom, D2PoolSystemStrc* pMemPool, int nUnitType, int nIndex, int nMode, int nX, int nY); // 0x0066BF30
-
-void __fastcall DRLGROOMTILE_InitTileData(D2DrlgRoomStrc* pDrlgRoom, D2DrlgTileDataStrc* pTileData, int nX, int nY, unsigned int nPackedTileInformation, D2TileLibraryEntryStrc* pTileLibraryEntry); // 0x0066DDE0
 
 static void __stdcall DRLGROOMTILE_AddTilePresetUnits(D2DrlgTileDataStrc* pTileData, int nX, int nTileType, D2DrlgRoomStrc* pDrlgRoom, unsigned int nPackedTileInformation, int nY); // 0x0066D9E0
 
