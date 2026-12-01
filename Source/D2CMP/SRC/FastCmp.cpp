@@ -73,6 +73,7 @@ extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x0
 
 
 #include "D2CmpString.h"
+#include "StormDecls.h"
 
 
 extern "C" void __cdecl _chkstk(); // 0x006831B0
@@ -1949,8 +1950,6 @@ void __fastcall CelDrawRleBlendClipped(const unsigned char* pSrc, unsigned char*
         pDst += nCode;
     }
 }
-
-void __cdecl sub_00413740_Nop(); // 0x00413740
 
 // 0x00608520
 int __cdecl D2CMPToggleCelDrawMode()

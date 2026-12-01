@@ -37,6 +37,7 @@
 #include "D2ClientPacketTable.h"
 #include "D2ClientWardenModule.h"
 #include "D2LangDecls.h"
+#include "StormDecls.h"
 
 #define OFFSET(T, M) ((unsigned int)&(((T*)0)->M))
 
@@ -961,8 +962,6 @@ extern _iobuf* gapLogFiles[20]; // 0x0075E790
 extern unsigned long gadwLogOpenTick[20]; // 0x0075E7E0
 
 extern unsigned long gadwLogWriteTick[20]; // 0x0075D2F0
-
-extern D2SMemHeapStrc* gapFreeBlocks_007768B8[0x100]; // 0x007768B8
 
 extern D2CriticalSectionStrc gaFreeBlockLocks_00776CC0[0x100]; // 0x00776CC0
 

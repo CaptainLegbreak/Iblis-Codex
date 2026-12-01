@@ -1,5 +1,6 @@
 #include "Storm.h"
 #include "StormApi.h"
+#include "StormApi2.h"
 
 #define STORM_MIN(a, b) (((a) < (b)) ? (a) : (b))
 
@@ -72,8 +73,6 @@ struct D2TgaFieldsStrc
 };
 
 #pragma pack(pop)
-
-void __stdcall SErrSetLastError(unsigned int dwErrCode); // 0x0041C340
 
 struct D2BitOutputStrc
 {
@@ -151,10 +150,6 @@ struct D2BmpInfoHeaderStrc
     unsigned int biClrUsed;
     unsigned int biClrImportant;
 };
-
-extern "C" void* __stdcall SMemAlloc(unsigned int nSize, const char* szFile, int nLine, unsigned int dwFlags); // 0x00413020
-
-
 
 static int IsSupportedTgaHeader(const D2TgaFieldsStrc* pHeader); // 0x006C50D0
 

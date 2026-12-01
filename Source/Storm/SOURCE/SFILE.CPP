@@ -8,6 +8,9 @@
 #include "D2Win32SystemInfo.h"
 #include "StormApi.h"
 #include "CCritSect.h"
+#include "StormApi2.h"
+#include "StormDecls.h"
+#include "D2StormArrayA.h"
 
 struct D2FileStrc;
 
@@ -158,8 +161,6 @@ struct D2SFileOtherRecordViewStrc
     int dwField4C;
 };
 
-extern "C" int __stdcall SMemFree(void* pMemory, const char* szFile, int nLine, unsigned int dwFlags); // 0x00412650
-
 extern "C" __declspec(dllimport) unsigned long __stdcall SetFilePointer(void* hFile, long nDistance, long* pnDistanceHigh, unsigned long dwMoveMethod); // 0x006CC1AC
 
 extern "C" __declspec(dllimport) int __stdcall ReadFile(void* hFile, void* pBuffer, unsigned long nToRead, unsigned long* pnRead, void* pOverlapped); // 0x006CC1A4
@@ -176,19 +177,7 @@ extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* hObject); // 0x
 
 extern "C" char* __cdecl strstr(const char* szString, const char* szSubString); // 0x00686900
 
-void __stdcall SErrSetLastError(unsigned int dwErrCode); // 0x0041C340
-
-int __stdcall SErrDisplayError(unsigned int nErrorCode, const char* szFile, int nLine, const char* szDescription, int bRecoverable, unsigned int nExitCode); // 0x0041CAF0
-
-extern "C" void* __stdcall SMemAlloc(unsigned int nSize, const char* szFile, int nLine, unsigned int dwFlags); // 0x00413020
-
-void __stdcall SMemFill(void* pLocation, unsigned int nLength, unsigned char nFillWith); // 0x0041D2C0
-
-void __fastcall CrcBuffer(const unsigned char* pData, unsigned int nSize, unsigned int* pCrc, unsigned char nFlags); // 0x0041D810
-
 int __cdecl GetDefaultOpenFlags(); // 0x00418B50
-
-void* __fastcall StormGetInstance(); // 0x0041BEF0
 
 void __cdecl StartCdThread(); // 0x0041A880
 
@@ -205,8 +194,6 @@ int __stdcall SFileOpenArchive(const char* szMpqName, int nPriority, unsigned in
 int __stdcall SFileAuthenticateArchiveEx(void* hArchive, unsigned int* pnResult, int nArg3, int nArg4, int nArg5, int nArg6); // 0x00415BB0
 
 int __stdcall DecompressLzw(char* pDest, const char* pSource, unsigned int nSourceSize); // 0x00415240
-
-int __stdcall SCompDecompress(void* pDest, unsigned int* pdwDestSize, unsigned char* pSrc, unsigned int dwSrcSize, int nExtra); // 0x0041E720
 
 unsigned int __stdcall InternalReadAligned(FILEREC* pFile, unsigned int nOffset, unsigned char* pBuffer, unsigned int nSize); // 0x00416AD0
 
@@ -429,8 +416,6 @@ struct HANDLER
 
 int __stdcall SFileGetFileSize(void* hFile, unsigned int* pnSizeHigh); // 0x00416370
 
-extern "C" void __stdcall SMemZero(void* pDest, unsigned int nSize); // 0x0041D300
-
 struct D2StormOverlappedStrc;
 
 int __stdcall SFileReadFileEx2(void* hFile, unsigned char* buffer, unsigned int size, unsigned int* read, D2StormOverlappedStrc* overlap, int nArg6, void* callback); // 0x0041AAD0
@@ -520,14 +505,6 @@ int __stdcall SFileLoadFileEx2(void* hMpq, const char* szFileName, void** ppBuff
 
 extern "C" __declspec(dllimport) void* __stdcall CreateFileA(const char* szFileName, unsigned long dwDesiredAccess, unsigned long dwShareMode, void* pSecurityAttributes, unsigned long dwCreationDisposition, unsigned long dwFlagsAndAttributes, void* hTemplateFile);
 
-void __fastcall SSignatureVerifyStream_Begin(D2StormHashBufferStrc** ppBuffer, unsigned int nSignSize, int nModulusSize); // 0x0041D3B0
-
-unsigned int __fastcall GetHashWindowSize(D2StormHashBufferStrc* pBuffer);                          // 0x0041D410
-
-void __fastcall HashBufferedData(D2StormHashBufferStrc* pBuffer, const char* pData, int nSize); // 0x0041D420
-
-int __fastcall SSignatureVerifyStream_Finish(D2StormHashBufferStrc* pBuffer, const void* pExponent, const void* pModulus); // 0x0041D6D0
-
 extern "C" const unsigned char gabSignatureModulus_006CEF78[0x100];                                         // 0x006CEF78
 
 extern "C" const unsigned char gabSignatureExponent_006CF078[4];                                            // 0x006CF078
@@ -553,8 +530,6 @@ SFILEOPENCALLBACK gpfnOpenFileCallback_00779060; // 0x00779060
 void* gpOpenFileCallbackParam_00779064; // 0x00779064
 
 unsigned int gnFileCrc_007790B0; // 0x007790B0
-
-char* __stdcall SStrDup(const char* szString); // 0x00414310
 
 static unsigned int __stdcall HashString(unsigned int nHashType, const char* szString); // 0x00415330
 
@@ -2459,9 +2434,6 @@ inline HANDLER::~HANDLER()
     tLink.Unlink();
 }
 
-void __stdcall SErrReportResourceLeak(const char* szName); // 0x0041D1E0
-void __stdcall SErrReportNamedResourceLeak(const char* szName, const char* szDetail); // 0x0041D010
-
 // 0x0041A110
 int __cdecl SFileDestroy()
 {
@@ -2562,10 +2534,6 @@ unsigned char gnPlatform_0077905E;                                              
 extern int (__stdcall* gpfnStormNotify_007790B8)(int nArg);                                                        // 0x007790B8
 
 int __stdcall SFileFileExistsEx(void* hArchive, const char* szFileName, int nFlags);                  // 0x00418390
-
-void __stdcall SErrSuppressErrors(int bSuppress);                                                     // 0x0041C360
-
-void __cdecl SLogFlushAll();                                                                       // 0x0041FFF0
 
 // 0x00416700
 void __stdcall SFileSetPlatform(unsigned char nValue)
@@ -2739,8 +2707,6 @@ struct D2WaveBaseFormatStrc { unsigned short format, channels; unsigned int samp
 #pragma pack(pop)
 
 D2DirectSoundStrc* gpDirectSound_00778F20; // 0x00778F20
-
-extern unsigned int gnBlock_007790A0; // 0x007790A0
 
 int __stdcall SFileDdaEnd(void*); // 0x0041A990
 

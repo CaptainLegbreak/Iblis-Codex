@@ -15,6 +15,7 @@ inline void* operator new(D2_SIZE_T, void* pWhere) throw()
 }
 
 #include "D2StormArrayA.h"
+#include "StormDecls.h"
 // build: symbol ?Set@?$TSFixedArray@IU?$TSCD@I@@@@QAEXIPBI@Z 0x004215C0
 
 struct D2StormQueueRangeStrc
@@ -105,11 +106,6 @@ struct D2StormBigStrc
     BigStack tStack;
 };
 
-unsigned int __stdcall BigHighBitIndex(BigBuffer* pQueue);                              // 0x004213B0
-int __stdcall Compare(const BigBuffer* pLeft, const BigBuffer* pRight); // 0x004212F0
-void __stdcall Mul(BigBuffer* pResult, const BigBuffer* pB, const BigBuffer* pC, BigStack* pStack); // 0x004242C0
-void __stdcall Square(BigBuffer* pResult, BigBuffer* pA, BigStack* pStack); // 0x00424B00
-unsigned int __stdcall FindLowestSetBit(BigBuffer* pQueue);                            // 0x00421470
 extern "C" const unsigned int gaSBigFermatBases[1];                                                         // 0x006CFF70
 extern "C" const unsigned int gaSBigSmallPrimes[171];                                                        // 0x006CFF78
 
@@ -481,8 +477,6 @@ static int __stdcall IsPrime(BigStack* pStack, BigBuffer& a)
 void __stdcall FindPrime(unsigned int nBits, BigBuffer& b, BigBuffer& c, BigStack* pStack, BigBuffer& a); // 0x004255E0
 
 // 0x00425330
-void __stdcall SBigPowMod(D2StormBigStrc* pResult, D2StormBigStrc* pBase, D2StormBigStrc* pExponent, D2StormBigStrc* pModulus); // 0x00425330
-
 // 0x004255C0
 int __stdcall SBigIsPrime(D2StormBigStrc* pBig)
 {
@@ -490,8 +484,6 @@ int __stdcall SBigIsPrime(D2StormBigStrc* pBig)
 }
 
 // 0x00425700
-void __stdcall SBigFindPrime(D2StormBigStrc* pResult, unsigned int nBits, D2StormBigStrc* pRandom, D2StormBigStrc* pExponent); // 0x00425700
-
 static void __stdcall InvMod(BigBuffer& a, BigBuffer& b, BigBuffer& c, BigStack& tStack); // 0x00424FB0
 
 static void __stdcall InvMod(BigBuffer& a, BigBuffer& b, BigBuffer& c, BigStack& tStack) // 0x00424FB0
@@ -523,4 +515,3 @@ static void __stdcall InvMod(BigBuffer& a, BigBuffer& b, BigBuffer& c, BigStack&
 }
 
 // 0x00425310
-void __stdcall SBigInvMod(D2StormBigStrc* pResult, D2StormBigStrc* pA, D2StormBigStrc* pB); // 0x00425310

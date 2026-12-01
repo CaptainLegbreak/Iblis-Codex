@@ -102,8 +102,6 @@ extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
 
 
-int __stdcall SMsgBreakHandlerChain(SMSGHANDLER_PARAMS* pMsg); // 0x00420290
-
 void __cdecl GAME_ResetMouseButtons(); // 0x0044DA70
 
 int __cdecl GAME_IsExpansion(); // 0x0044DCC0

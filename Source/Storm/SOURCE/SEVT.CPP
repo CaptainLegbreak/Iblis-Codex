@@ -3,6 +3,7 @@
 #include "D2StormTypes.h"
 #include "D2StormLink.h"
 #include "stpl.h"
+#include "StormApi2.h"
 
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(D2CriticalSectionStrc* pLock);        // 0x006CC214
 
@@ -83,8 +84,6 @@ struct SEvtBreakCmdStrc
     void* pData;
 };
 
-extern "C" void* __stdcall SMemAlloc(unsigned int nSize, const char* szFile, int nLine, unsigned int dwFlags); // 0x00413020
-
 #include "gen/data/Source/Storm/SOURCE/SEVT.inc"
 #include "StormApi.h"
 #include "StormApi2.h"
@@ -113,8 +112,6 @@ extern TSList<BREAKCMD> gtSEvtBreakCmdList_007088E8; // 0x007088E8
 static long gnSEvtDispatchDepth_007792FC;                                                                   // 0x007792FC
 
 void __stdcall CopyIdHashTable(_IDHASHTABLE* pDest, _IDHASHTABLE* pSource); // 0x00426180
-
-void __stdcall SErrSetLastError(unsigned int dwErrCode); // 0x0041C340
 
 int __stdcall SEvtDispatch(unsigned int nType, unsigned int nSubType, unsigned int nId, void* pData);
 

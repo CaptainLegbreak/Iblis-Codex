@@ -3,6 +3,8 @@
 #include "D2Win32SystemInfo.h"
 #include "StormApi.h"
 #include "D2ClientApi.h"
+#include "StormApi2.h"
+#include "StormDecls.h"
 
 enum D2SMemBlockFlags
 {
@@ -23,8 +25,6 @@ extern "C" __declspec(dllimport) __declspec(noreturn) void __stdcall ExitProcess
 extern "C" __declspec(dllimport) void __stdcall OutputDebugStringA(const char* szText);                     // 0x006CC200
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(char* szBuffer, const char* szFormat, ...);          // 0x006CC468
 
-int __stdcall SErrDisplayError(unsigned int nErrorCode, const char* szFile, int nLine, const char* szDescription, int bRecoverable, unsigned int nExitCode); // 0x0041CAF0
-void __stdcall SErrSetLastError(unsigned int dwErrCode);                                          // 0x0041C340
 void __stdcall SMemFill(void* pLocation, unsigned int nLength, unsigned char nFillWith);                    // 0x0041D2C0
 extern "C" void __stdcall SMemZero(void* pDest, unsigned int nSize);                                                   // 0x0041D300
 void __cdecl SMemInitialize();                                                                      // 0x00411CD0
@@ -45,8 +45,6 @@ extern unsigned long gnFlag0;                                                   
 extern D2SMemHeapStrc* gpFreeBlockSweep;                                                           // 0x007788C8
 int gnFlag3;                                                                                       // 0x007788CC
 int gbHeapInitialized;                                                                             // 0x007788D0
-extern int gnLeakReportMode;                                                                                 // 0x00779098
-
 static void __stdcall ReportHeapError(const char* szFile, int nLine, unsigned int nError); // 0x004117A0
 static void FreeBlock(D2SMemHeapStrc* pHeap, D2SMemBlockStrc* pBlock); // 0x00411AA0
 

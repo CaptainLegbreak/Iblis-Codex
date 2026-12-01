@@ -4,6 +4,7 @@
 #include "D2StormSha1.h"
 #include "StormApi.h"
 #include "stpl.h"
+#include "StormApi2.h"
 
 struct D2StormNodeListStrc;
 
@@ -19,8 +20,6 @@ struct BigStack;
 
 
 extern "C" void* __cdecl _alloca(unsigned int nSize);
-
-extern "C" void* __stdcall SMemAlloc(unsigned int nSize, const char* szFile, int nLine, unsigned int dwFlags); // 0x00413020
 
 extern unsigned int gaCrc32Table[256]; // 0x00708448
 
@@ -103,6 +102,7 @@ struct RSA
 }
 
 #include "D2StormArrayA.h"
+#include "StormDecls.h"
 
 struct BigBuffer
 {
@@ -128,8 +128,6 @@ struct BigStack
 };
 
 inline void* operator new(D2_SIZE_T, void* pPlace) throw();
-
-void __stdcall SMemMove(void* pDest, const void* pSource, unsigned int nSize);                             // 0x0041D2E0
 
 struct D2StormNodeListAStrc
 {
