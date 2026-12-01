@@ -39,7 +39,7 @@ extern "C" int gnCharEntryCount; // 0x00779DC4
 void __cdecl MAINMENUS_DestroyControls(); // 0x0042F3F0
 extern "C" int gbFlag_00779C6C; // 0x00779C6C
 void __fastcall MAINMENUS_ShowText(const Unicode* pText, D2LaunchDoneFn pfnDone); // 0x00433450
-void __cdecl sub_00438F70();
+int __cdecl CHARSEL_ScanCharFiles();
 extern int gnBusy; // 0x00779DAC
 extern char* gpszName; // 0x00779DB0
 extern "C" void* __cdecl memset(void* pDest, int nValue, unsigned int nSize);

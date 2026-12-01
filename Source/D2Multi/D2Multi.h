@@ -136,12 +136,12 @@ void __fastcall sub_004FB6A0_ClearText(D2WinControlStrc* pControl); // 0x004FB6A
 void __fastcall sub_004FB9D0_Select(D2WinControlStrc* pControl, int nLine); // 0x004FB9D0
 void __fastcall sub_004FBC20(D2WinControlStrc* pList, int nValue); // 0x004FBC20
 void __fastcall sub_004FBC80(D2WinControlStrc* pList, int nColumn, int nWidth); // 0x004FBC80
-void __fastcall sub_004FCD40_SetCell(D2WinControlStrc* pControl, const char* szText, int nRow, int nColumn); // 0x004FCD40
+int __fastcall TEXTBOX_SetColumnTextA(D2WinControlStrc* pControl, const char* szText, int nLineNum, int nColumn); // 0x004FCD40
 void __fastcall TEXTBOX_AddAnsiText(D2WinControlStrc* pControl, const char* szText); // 0x004FCF80
 void __fastcall TEXTBOX_AddUtf8TextColored(D2WinControlStrc* pControl, const char* szText, int nArg); // 0x004FCFF0
 void __fastcall sub_004FDD50_SetMaxLength(D2WinControlStrc* pControl, int nLength); // 0x004FDD50
 void __fastcall sub_004FDDD0_LinkTab(D2WinControlStrc* pControl, D2WinControlStrc* pNext); // 0x004FDDD0
-void __fastcall sub_004FFE10_SetTextA(D2WinControlStrc* pControl, const char* szText); // 0x004FFE10
+int __fastcall EDITBOX_SetAnsiText(D2WinControlStrc* pControl, const char* szText); // 0x004FFE10
 void __fastcall sub_00500B20_SetValue(D2WinControlStrc* pControl, int nValue); // 0x00500B20
 void __stdcall D2Win_10030_CONTROL_ToggleFourthFlag(D2WinControlStrc* pControl, int bSet); // 0x004FA420
 extern "C" void __stdcall SMemZero(void* pLocation, unsigned int nLength); // 0x0041D300

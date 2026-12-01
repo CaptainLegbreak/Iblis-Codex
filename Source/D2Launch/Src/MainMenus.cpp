@@ -199,7 +199,7 @@ int __fastcall EDITBOX_SelectAll(D2WinEditBoxStrc* pEditBox); // 0x004FDD00
 
 int __fastcall D2Win_StopMessageLoop(); // 0x004F9190
 
-void __stdcall sub_004FA590_RunLoop(D2LaunchCallback pfnCallback); // 0x004FA590
+int __stdcall D2Win_RunMessageLoop(D2LaunchCallback pfnCallback); // 0x004FA590
 
 void __cdecl MAINMENUS_CreateArchivePopup(); // 0x00431970
 
@@ -2406,13 +2406,13 @@ int __cdecl MAINMENUS_FreeSlots()
         if (pSlot)
         {
             D2_ASSERT(pSlot->pData, 0x1139);
-            sub_0040B3C0(pSlot->pData, ".\\Src\\MainMenus.cpp", 0x113A, 0);
+            FOG_Free(pSlot->pData, ".\\Src\\MainMenus.cpp", 0x113A, 0);
             D2_ASSERT(((D2LaunchSlotStrc**)gppSlots)[i]->szName, 0x113B);
-            sub_0040B3C0(((D2LaunchSlotStrc**)gppSlots)[i]->szName, ".\\Src\\MainMenus.cpp", 0x113C, 0);
-            sub_0040B3C0(gppSlots[i], ".\\Src\\MainMenus.cpp", 0x113E, 0);
+            FOG_Free(((D2LaunchSlotStrc**)gppSlots)[i]->szName, ".\\Src\\MainMenus.cpp", 0x113C, 0);
+            FOG_Free(gppSlots[i], ".\\Src\\MainMenus.cpp", 0x113E, 0);
         }
     }
-    sub_0040B3C0(gppSlots, ".\\Src\\MainMenus.cpp", 0x1141, 0);
+    FOG_Free(gppSlots, ".\\Src\\MainMenus.cpp", 0x1141, 0);
     gppSlots = 0;
     return 1;
 }
@@ -3026,7 +3026,7 @@ int __cdecl MAINMENUS_ShowArchiveMessage()
     gnFlag_007798D4 = 0;
     gpfnArchiveLoader = (void*)ARCHIVE_LoadVideoArchives;
     gnLoaderFlag = 1;
-    sub_004FA590_RunLoop(MAINMENUS_LoopCallback);
+    D2Win_RunMessageLoop(MAINMENUS_LoopCallback);
     MAINMENUS_DestroyControls();
     return gnFlag_007798D4;
 }
@@ -3479,7 +3479,7 @@ fail:
     int nResult = 3;
     if (!bFlag)
     {
-        sub_004FA590_RunLoop(MAINMENUS_OnWait);
+        D2Win_RunMessageLoop(MAINMENUS_OnWait);
         nResult = MAINMENUS_PollStatus();
         MAINMENUS_DestroyControls();
     }
@@ -4005,7 +4005,7 @@ int __cdecl MAINMENUS_ShowTerms()
     SStrPack(szFileName, szLanguage, 128);
     SStrPack(szFileName, ".txt", 128);
     gpFuncTable->pfnRequestNamedFile(szFileName, strlen(szFileName));
-    sub_004FA590_RunLoop(MAINMENUS_PollDownloadDone);
+    D2Win_RunMessageLoop(MAINMENUS_PollDownloadDone);
     if (gbStopMainLoop) { MAINMENUS_DestroyControls(); return 0; }
     if (!gpFuncTable->pfnIsSocketConnected())
     {
@@ -4271,7 +4271,7 @@ int __stdcall MAINMENUS_SelectCharacterClass(D2MenuCallbackArgStrc* pArg)
 void __cdecl MAINMENUS_BuildRealmList()
 {
     MAINMENUS_ShowConnectingPopup();
-    sub_004FA590_RunLoop(MAINMENUS_StopLoop);
+    D2Win_RunMessageLoop(MAINMENUS_StopLoop);
     if (gpFuncTable)
         gpMenuList = gpFuncTable->pfnSendRealmList(0);
     MAINMENUS_DestroyControls();
@@ -4335,7 +4335,7 @@ int __cdecl MAINMENUS_PromptPlayDisc()
     gnFlag_007798D4 = 0;
     gpfnArchiveLoader2 = (void*)ARCHIVE_LoadExpansionArchives;
     gnLoaderFlag = 0;
-    sub_004FA590_RunLoop(MAINMENUS_LoopCallback);
+    D2Win_RunMessageLoop(MAINMENUS_LoopCallback);
     MAINMENUS_DestroyControls();
     return gnFlag_007798D4;
 }
@@ -4348,7 +4348,7 @@ int __cdecl MAINMENUS_PromptExpansionDisc()
     gnFlag_007798D4 = 0;
     gpfnArchiveLoader2 = (void*)ARCHIVE_LoadExpansionArchives;
     gnLoaderFlag = 0;
-    sub_004FA590_RunLoop(MAINMENUS_LoopCallback);
+    D2Win_RunMessageLoop(MAINMENUS_LoopCallback);
     MAINMENUS_DestroyControls();
     return gnFlag_007798D4;
 }
@@ -4552,11 +4552,11 @@ int __stdcall MAINMENUS_JoinTcpIp(int nUnused)
     }
     strcpy(gpLaunchRecord->szServerIP, szText);
     MAINMENUS_ShowConnectingPopup();
-    sub_004FA590_RunLoop(MAINMENUS_StopLoop);
+    D2Win_RunMessageLoop(MAINMENUS_StopLoop);
     gbConnectResult = 0;
 // build: symbol ?CLIENT_Initialize@* 0x0052A750
     CLIENT_Initialize(0, szText);
-    sub_004FA590_RunLoop(MAINMENUS_PollConnection);
+    D2Win_RunMessageLoop(MAINMENUS_PollConnection);
     if (!gbConnectResult)
     {
 // build: symbol ?CLIENT_Release@* 0x0052A7E0
@@ -4569,7 +4569,7 @@ int __stdcall MAINMENUS_JoinTcpIp(int nUnused)
     }
     MAINMENUS_DestroyControls();
     MAINMENUS_ShowConnectingPopup();
-    sub_004FA590_RunLoop(MAINMENUS_PollSystemPacket);
+    D2Win_RunMessageLoop(MAINMENUS_PollSystemPacket);
     CLIENT_Release();
     MAINMENUS_DestroyControls();
     if (!gfMenusDone)
@@ -4604,7 +4604,7 @@ int __fastcall MAINMENUS_DeleteCharacter(D2LaunchCharEntryStrc* pEntry, const ch
     }
     MAINMENUS_ShowConnectingPopup();
     WINMAIN_SendMcpCharDelete(pEntry->szName, 0);
-    sub_004FA590_RunLoop(MAINMENUS_PollCharDelete);
+    D2Win_RunMessageLoop(MAINMENUS_PollCharDelete);
     return 1;
 }
 
@@ -4623,7 +4623,7 @@ int __fastcall MAINMENUS_UpgradeCharacter(D2LaunchCharEntryStrc* pEntry, const c
     }
     MAINMENUS_ShowConnectingPopup();
     WINMAIN_SendMcpCharUpgrade(pEntry->szName);
-    sub_004FA590_RunLoop(MAINMENUS_PollCharUpgrade);
+    D2Win_RunMessageLoop(MAINMENUS_PollCharUpgrade);
 // build: symbol ?GAME_GetConnectError@* 0x00449C00
     return GAME_GetConnectError() == 0;
 }
@@ -4714,7 +4714,7 @@ int __fastcall MAINMENUS_JoinGame(const char* szGameName, unsigned short wFlags,
 
             CHATDLG_RequestCharLogon(gpLaunchRecord->szJoinGameName);
             MAINMENUS_ShowConnectingPopup();
-            sub_004FA590_RunLoop(MAINMENUS_PollCharLogon);
+            D2Win_RunMessageLoop(MAINMENUS_PollCharLogon);
             int nState = GAME_GetConnectError();
             if (nState == 0x46 || !MCPCONNECT_QueryAddress())
             {
@@ -4770,7 +4770,7 @@ int __fastcall MAINMENUS_JoinGame(const char* szGameName, unsigned short wFlags,
 
         gnLaunchState = 3;
         MAINMENUS_ShowConnectingPopup();
-        sub_004FA590_RunLoop(MAINMENUS_StopLoop);
+        D2Win_RunMessageLoop(MAINMENUS_StopLoop);
         D2Win_StopMessageLoop();
         return 1;
     }
@@ -5379,7 +5379,7 @@ void __cdecl MAINMENUS_CreateRealmCharacter()
             gpLaunchRecord->wFlags3CB = gpLaunchRecord->wFlags1EF;
             CHATDLG_RequestCharCreate(gpLaunchRecord->szCharName, gpLaunchRecord->nClass, gpLaunchRecord->wFlags1EF);
             MAINMENUS_ShowConnectingPopup();
-            sub_004FA590_RunLoop(MAINMENUS_PollCharCreate);
+            D2Win_RunMessageLoop(MAINMENUS_PollCharCreate);
             if (gfMenusDone)
             {
                 MAINMENUS_DestroyControls();
