@@ -671,7 +671,7 @@ __declspec(noreturn) void __cdecl exit(int); // 0x00681E09
 
 
 
-int __stdcall SRegLoadData(const char*,const char*,unsigned int,void*,unsigned int,unsigned int*); // 0x00414DE0
+int __stdcall SRegLoadData(const char*,const char*,unsigned int,void*,unsigned long,unsigned long*); // 0x00414DE0
 
 #pragma pack(push, 1)
 
@@ -1954,7 +1954,7 @@ int __fastcall D3DCORE_LoadVideoConfiguration(void* window) {
         } else break;
     }
     if (!(gdwRenderFlags & gdwBitMasks[0])) {
-        unsigned int length=16;
+        unsigned long length=16;
         if (!SRegLoadData((const char*)&key,"GUID",0,gtDeviceGuid,16,&length) || length!=16) return 0;
     }
     return 1;

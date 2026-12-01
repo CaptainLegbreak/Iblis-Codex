@@ -399,8 +399,6 @@ struct D2CipherKeyView {
  void Init(int); // 0x00522C30
 };
 
-void __fastcall BSHA_GetDigest(int,void*); // 0x005241C0
-
 static unsigned int BNDOWNLOAD_CountTerminatedBytes(unsigned int maxLength, unsigned int length, const unsigned char* data); // 0x00523280
 
 inline unsigned int GetNibble(const unsigned int* pKey, unsigned int nIndex)
@@ -697,7 +695,7 @@ void __fastcall BNDOWNLOAD_EncodeData(unsigned char* pData, unsigned int nSize, 
         if (nChunk < 0x40)
             memset(&aaBlocks[0][nChunk], 0, 0x40 - nChunk);
 
-        BSHA_GetDigest(0, (unsigned int*)abDigest);
+        BSHA_GetDigest(0, abDigest);
         if (!(nBlock & 0xF))
             BSHA_HashBlock(0, aaBlocks[0], 0);
 
@@ -720,7 +718,7 @@ void __fastcall BNDOWNLOAD_EncodeData(unsigned char* pData, unsigned int nSize, 
         ++nBlock;
     }
 
-    BSHA_GetDigest(0, (unsigned int*)abFinalDigest);
+    BSHA_GetDigest(0, abFinalDigest);
     D2EncodedTrailerStrc* pTrailer = (D2EncodedTrailerStrc*)pData;
     pTrailer->nDigest = *(unsigned int*)abFinalDigest;
     pTrailer->nReserved = 0;
