@@ -5077,7 +5077,7 @@ void __fastcall SKILLDESC_ThrowDamageCallback(D2UnitStrc* pUnit, int* pMin, int*
     {
         int nElemMin=0;
         int nElemMax=0;
-        sub_004E89A0(pUnit,&nElemMin,&nElemMax,pColor,pSkill);
+        SKILLDESC_GetElementalDamage(pUnit,&nElemMin,&nElemMax,pColor,pSkill);
         if(nElemMax<nElemMin)nElemMax=nElemMin;
         *pMin+=nElemMin;
         *pMax+=nElemMax;

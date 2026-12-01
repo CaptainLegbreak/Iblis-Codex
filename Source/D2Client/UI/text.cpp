@@ -1101,7 +1101,7 @@ inline void __stdcall TEXT_FreeTextBox(D2TextBoxStrc* pTextBox)
     }
 }
 
-void __fastcall sub_00467430(D2RectStrc* pRect); // 0x00467430
+void __fastcall SELECT_SetSelectionRect(D2RectStrc* pRect); // 0x00467430
 
 extern char gData_007BF1B0[]; // 0x007BF1B0
 
@@ -2085,7 +2085,7 @@ void __cdecl TEXT_SetPanelRect()
     tRect.nBottom = (gnTextTop + 182 < gnScreenHeight - 53) ? gnTextTop + 182 : gnScreenHeight - 53;
     tRect.nLeft = gnTextLeft - 10;
     tRect.nRight = gnTextLeft + 335;
-    sub_00467430(&tRect);
+    SELECT_SetSelectionRect(&tRect);
     SELECT_ClearSelection();
 }
 

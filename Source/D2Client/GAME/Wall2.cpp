@@ -1008,11 +1008,11 @@ void __thiscall D2GridLightStrc::ApplyUnitLight(D2GridUnitStrc* pUnit, int nArg,
         const int nFixY = nSubY << 16;
         if (bEffectA && nRoll < nLimitA)
         {
-            sub_00472DA0(nX, nY, nFixX, nFixY);
+            GFX_CreateSplash(nX, nY, nFixX, nFixY);
         }
         if (bEffectB && nRoll < 100)
         {
-            sub_00472EC0(nX, nY, nFixX, nFixY);
+            GFX_CreateBubble(nX, nY, nFixX, nFixY);
         }
     }
 
