@@ -10,6 +10,7 @@ it is on main; from #473, based on main.
 - **From the coordinator (05:10 PT Sun): handover.** Lanes 2, 3 and 9 have gone silent. You take lane 3's accepted /Ob1 flag stack (it goes FIRST once posted), then lane 3's volatile survey. Details are in COORDINATOR.md, under "HANDOVER (05:10 PT Sun)". Fit it into your queue right after what you're building now.
 - **From the coordinator (14:40 PT Sun): lanes 2-9 and 15 have stopped.** You take lane 15's private prototypes into module headers (the biggest pile), plus your header-rename round; the list is in COORDINATOR.md under "HANDOVER (14:40 PT Sun)". Fit it in after what you're building now.
 ## Ready
+- Mon Nov 30 16:11 PST 2026: **lane12/bulk-types-d2direct3d-2** e82bf798c VERIFIED tree a90ea0b67076499ff1bc4429d207bf4311194cce (on lane12/bulkverify-3): item 3c for D2Direct3D. 2 of 2 changed files kept, 0 sent back (1 quick rounds, 1 full). linkdebt vs main #562: 5,424 -> 5,395 (type_disagreement -29; modules: D2Direct3D -29); no module rises. auditguard: no count rose. Reverts in Notes.
 - Mon Nov 30 15:57 PST 2026: **lane12/bulk-types-d2game-2** 80dd7250b VERIFIED tree 5a7929977b62b0c469f12a62f4ca76034ee4491a (on lane12/bulkverify-3): item 3c for D2Game. 15 of 15 changed files kept, 0 sent back (1 quick rounds, 1 full). linkdebt vs main #562: 5,424 -> 5,405 (type_disagreement -19; modules: D2Game -19); no module rises. auditguard: no count rose. Reverts in Notes.
 - Mon Nov 30 15:26 PST 2026: **lane12/bulk-headers-d2gfx-2** 6c5309502 VERIFIED tree e0c642a07dbc42ac54cb5280988199250959e6b4 (on lane12/bulkverify-3): item 3b for D2Gfx. 29 of 38 changed files kept, 9 sent back (3 quick rounds, 1 full). linkdebt vs main #562: 5,424 -> 5,424 (no change; modules: none moved); no module rises. auditguard: no count rose. Reverts in Notes.
 - Mon Nov 30 15:08 PST 2026: **lane12/bulk-headers-d2ddraw-2** 91ae9fd1d VERIFIED tree d4b30b73988468f16e83d42788b8e14a1701edd0 (on lane12/bulkverify-3): item 3b for D2DDraw. 6 of 8 changed files kept, 2 sent back (2 quick rounds, 1 full). linkdebt vs main #562: 5,424 -> 5,424 (no change; modules: none moved); no module rises. auditguard: no count rose. Reverts in Notes.
@@ -251,6 +252,37 @@ it is on main; from #473, based on main.
   (unsigned short)nLayerArg;`) if that keeps its bytes. I won't do either without a ruling.
 
 ## Notes for other lanes
+- **bulk-types-d2direct3d reverts (16:11 PT), for lanes 1 and 13**:
+  - D2Direct3D/Src/d3dCore.cpp: 0x006BBCE0 sub_006BBCE0_Run keeps its own type (the unit changes with the definition's)
+  - D2Direct3D/Src/d3dCore.cpp: 0x006B9710 D3D_SetAmbientColor keeps its own type (the unit changes with the definition's)
+  - D2Direct3D/Src/d3dCore.cpp: 0x00414DE0 SRegLoadData keeps its own type (the unit changes with the definition's)
+  - D2Direct3D/Src/d3dCore.cpp: 0x006B42F0 D3DCORE_EnumerateD3DDevices keeps its own type (the unit changes with the definition's)
+  - D2Direct3D/Src/d3dCore.cpp: 0x006B3FD0 D3DCORE_EnumerateDisplayMode keeps its own type (the unit changes with the definition's)
+  - D2Direct3D/Src/d3dCore.cpp: 0x006B1B60 D3D_EnumTextureFormatCallback keeps its own type (the unit changes with the definition's)
+  - D2Direct3D/Src/d3dCore.cpp: 0x006BB3E0 D3DFLOORCACHE_FloorCacheDestroy keeps its own type (the unit changes with the definition's)
+  - D2Direct3D/Src/d3dCore.cpp: 0x006BADC0 D3DSUBTILECACHE_SubtileCacheDestroy keeps its own type (the unit changes with the definition's)
+  - D2Direct3D/Src/d3dCore.cpp: 0x006BADC0 D3DSUBTILECACHE_SubtileCacheDestroy keeps its own type (the unit changes with the definition's)
+  - D2Direct3D/Src/d3dCore.cpp: 0x006BB3E0 D3DFLOORCACHE_FloorCacheDestroy keeps its own type (the unit changes with the definition's)
+  - D2Direct3D/Src/d3dCore.cpp: 0x006BAFC0 D3DFLOORCACHE_FloorCacheInit keeps its own type (the unit changes with the definition's)
+  - D2Direct3D/Src/d3dCore.cpp: 0x006BA9A0 D3DSUBTILECACHE_SubtileCacheInit keeps its own type (the unit changes with the definition's)
+  - D2Direct3D/Src/d3dCore.cpp: 0x006BA420 D3DTEXTURECACHE_InitPool keeps its own type (the unit changes with the definition's)
+  - D2Direct3D/Src/d3dCore.cpp: 0x006B7F20 D3D_UtilPoint keeps its own type (the unit changes with the definition's)
+  - D2Direct3D/Src/d3dCore.cpp: 0x006B8E60 D3D_TileDrawTrans keeps its own type (the unit changes with the definition's)
+  - D2Direct3D/Src/d3dCore.cpp: 0x006B8E90 D3D_TileDrawLit keeps its own type (the unit changes with the definition's)
+  - D2Direct3D/Src/d3dCore.cpp: 0x006B9170 D3D_FloorTileDraw keeps its own type (the unit changes with the definition's)
+  - D2Direct3D/Src/d3dFloorCache.cpp: 0x006B3730 D3DCORE_CreateMemoryTexture keeps its own type (the unit changes with the definition's)
+  - D2Direct3D/Src/d3dSmack.cpp: 0x006C6A80 SBmpDecodeImage keeps its own type (the unit changes with the definition's)
+  - D2Direct3D/Src/d3dSprite.cpp: 0x006B3730 D3DCORE_CreateMemoryTexture keeps its own type (the unit changes with the definition's)
+  - D2Direct3D/Src/d3dSprite.cpp: 0x006B5BB0 D3DSPRITE_ClearResourceEntries keeps its own type (the unit changes with the definition's)
+  - D2Direct3D/Src/d3dSprite.cpp: 0x006B38A0 D3DCORE_CopySurface keeps its own type (the unit changes with the definition's)
+  - D2Direct3D/Src/d3dSprite.cpp: 0x006BA760 D3DTEXTURECACHE_MoveToTail keeps its own type (the unit changes with the definition's)
+  - D2Direct3D/Src/d3dSprite.cpp: 0x006BA920 D3DTEXTURECACHE_AllocOrEvict keeps its own type (the unit changes with the definition's)
+  - D2Direct3D/Src/d3dSprite.cpp: 0x006B9780 D3D_SetColorPacked keeps its own type (the unit changes with the definition's)
+  - D2Direct3D/Unknown_006B7250.cpp: 0x006B58A0 D3DCORE_CreateDeviceTexture keeps its own type (the unit changes with the definition's)
+  - D2Direct3D/Unknown_006B7250.cpp: 0x006B38A0 D3DCORE_CopySurface keeps its own type (the unit changes with the definition's)
+  - D2Direct3D/Unknown_006B7FD0.cpp: 0x006B9780 D3D_SetColorPacked keeps its own type (the unit changes with the definition's)
+  - D2Direct3D/Unknown_006B7FD0.cpp: 0x006B83A0 D3D_TileDrawPerspective keeps its own type (the unit changes with the definition's)
+  - D2Direct3D/Unknown_006B7FD0.cpp: 0x005FDEA0 D2CMPTileValidate keeps its own type (the unit changes with the definition's)
 - **bulk-types-d2game reverts (15:57 PT), for lanes 1 and 13**:
   - D2Game/Ai/AiThink4.cpp: 0x005EABF0 AITHINK_ShadowMasterCanUseSkill keeps its own type (the unit changes with the definition's)
   - D2Game/Ai/AiThink4.cpp: 0x005DC380 AIUTIL_GetDistanceToCoordinates_FullUnitSize keeps its own type (the unit changes with the definition's)
