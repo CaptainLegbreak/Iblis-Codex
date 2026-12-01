@@ -1,3 +1,6 @@
+#ifndef D2_UINTPTR
+#define D2_UINTPTR unsigned int
+#endif
 #include "D2StateIds.h"
 #include "D2MonsterIds.h"
 #include "D2Game.h"
@@ -103,7 +106,7 @@ void __stdcall PATH_SetFootprintCollisionMask(D2DynamicPathStrc* pPath, int nMas
 void __stdcall COLLISION_ResetMaskWithPattern(D2ActiveRoomStrc* pRoom, int nX, int nY, int nCollisionPattern, int nMask); // 0x0064EC10
 
 
-extern "C" void __stdcall STATLIST_SetStatRemoveCallback(D2StatListStrc* pStatList, unsigned int dwValue); // 0x00625CE0
+extern "C" void __stdcall STATLIST_SetStatRemoveCallback(D2StatListStrc* pStatList, D2_UINTPTR dwValue); // 0x00625CE0
 
 void __stdcall STATLIST_SetListExpireFrame(D2StatListStrc* pStatList, int nExpireFrame); // 0x006260B0
 
@@ -277,7 +280,7 @@ int __fastcall SKILLS_SrvSt32_Conversion_Bash_Stun_Concentrate_BearSmite(D2GameS
 
         STATLIST_SetState(pStatList, pSkillsTxtRecord->nAuraState);
         D2COMMON_10475_PostStatToStatList(pUnit, pStatList, 1);
-        STATLIST_SetStatRemoveCallback(pStatList, (unsigned int)SKILLS_RemoveStateAndRefreshPassives);
+        STATLIST_SetStatRemoveCallback(pStatList, (D2_UINTPTR)SKILLS_RemoveStateAndRefreshPassives);
     }
 
     STATES_ToggleState(pUnit, pSkillsTxtRecord->nAuraState, 1);
@@ -416,7 +419,7 @@ int __fastcall SKILLS_ApplyWarcryStats(D2GameStrc* pGame, D2UnitStrc* pTarget, D
         }
 
         STATLIST_SetState(pStatList, pSkillsTxtRecord->nAuraState);
-        STATLIST_SetStatRemoveCallback(pStatList, (unsigned int)SKILLS_RemoveStateAndRefreshPassives);
+        STATLIST_SetStatRemoveCallback(pStatList, (D2_UINTPTR)SKILLS_RemoveStateAndRefreshPassives);
         D2COMMON_10475_PostStatToStatList(pTarget, pStatList, 1);
         STATES_ToggleState(pTarget, pSkillsTxtRecord->nAuraState, 1);
     }
@@ -893,7 +896,7 @@ int __fastcall SKILLS_ApplyFrenzyStats(D2GameStrc* pGame, D2UnitStrc* pUnit, int
             }
 
             STATLIST_SetState(pStatList, pSkillsTxtRecord->nAuraState);
-            STATLIST_SetStatRemoveCallback(pStatList, (unsigned int)SKILLS_RemoveStateAndRefreshPassives);
+            STATLIST_SetStatRemoveCallback(pStatList, (D2_UINTPTR)SKILLS_RemoveStateAndRefreshPassives);
             STATLIST_SetStatIfListIsValid(pStatList, STAT_SKILL_FRENZY, 0, 0);
             D2COMMON_10475_PostStatToStatList(pUnit, pStatList, 1);
             STATES_ToggleState(pUnit, pSkillsTxtRecord->nAuraState, 1);
@@ -1417,7 +1420,7 @@ int __fastcall SKILLS_SrvSt39_Berserk(D2GameStrc* pGame, D2UnitStrc* pUnit, int 
         }
 
         STATLIST_SetState(pStatList, pSkillsTxtRecord->nAuraState);
-        STATLIST_SetStatRemoveCallback(pStatList, (unsigned int)SKILLS_RemoveStateAndRefreshPassives);
+        STATLIST_SetStatRemoveCallback(pStatList, (D2_UINTPTR)SKILLS_RemoveStateAndRefreshPassives);
         D2COMMON_10475_PostStatToStatList(pUnit, pStatList, 1);
         STATES_ToggleState(pUnit, pSkillsTxtRecord->nAuraState, 1);
     }

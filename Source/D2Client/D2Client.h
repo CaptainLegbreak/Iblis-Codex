@@ -536,7 +536,7 @@ int __stdcall SKILLS_GetQuantity(D2SkillStrc* ptSkill); // 0x006450F0
 int __stdcall SKILLS_GetSkillInfo(D2SkillStrc* hSkill, int* pOwnerGUID, int* pSkillId, int* pSkillLevel, int* pCharges); // 0x00643B00
 int __stdcall SKILLS_GetToHitFactor(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel); // 0x006449F0
 int __stdcall SMemCmp(const void* pLocation1, const void* pLocation2, unsigned int nSize); // 0x0041D200
-int __stdcall SMsgPushRegisterState(int nType); // 0x00420360
+int __stdcall SMsgPushRegisterState(D2_INTPTR nType); // 0x00420360
 int __stdcall SRegLoadString(const char* szKeyName, const char* szValueName, unsigned int nFlags, char* szBuffer, unsigned long nBufferSize); // 0x00414E50
 int __stdcall SStrCmp(const char* szString1, const char* szString2, int nMaxChars); // 0x00413550
 int __stdcall STATES_CheckStateMaskArmBlueOnUnit(D2UnitStrc* pUnit); // 0x0063A550
@@ -592,7 +592,7 @@ int __stdcall UNITS_IsAtEndOfFrameCycle(D2UnitStrc* ptUnit); // 0x006217C0
 unsigned int __stdcall UNITS_GetNameOffsetFromObject(D2UnitStrc* ptUnit); // 0x00622270
 int __stdcall ITEMS_IsNotQuestItem(D2UnitStrc* pItem); // 0x0062A130
 int __stdcall ITEMS_CheckIfThrowable(D2UnitStrc* pItem); // 0x0062BA80
-int __stdcall ITEMS_GetColor(D2UnitStrc* pUnit, D2UnitStrc* pItem, unsigned char* pShift, int nArg); // 0x0062C100
+D2_INTPTR __stdcall ITEMS_GetColor(D2UnitStrc* pUnit, D2UnitStrc* pItem, unsigned char* pShift, int nArg); // 0x0062C100
 int __stdcall ITEMS_CanBeImbued(D2UnitStrc* pItem); // 0x0062C590
 int __stdcall ITEMS_IsPersonalizable(D2UnitStrc* hItem); // 0x0062C6A0
 int __stdcall ITEMS_IsSocketable(D2UnitStrc* pItem); // 0x0062C770
@@ -1283,7 +1283,7 @@ struct D2CltUnitEventStrc
     int nParam5;
     int nParam1;
     int nParam2;
-    int nParam3;
+    D2_INTPTR nParam3;
     D2CltUnitEventStrc* pPrevious;
     D2CltUnitEventStrc* pNext;
 };

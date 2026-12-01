@@ -1,3 +1,6 @@
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 #include "D2LanguageNames.h"
 // build: symbol _gaszLanguageNames 0x0072783C
 
@@ -68,7 +71,7 @@ inline UIWidget::~UIWidget()
 class ListBoxWrapper : public UIWidget
 {
 public:
-    ListBoxWrapper(int nX, int nY, int nWidth, int nHeight, int nArg10, int nArg14, int nArg18, int nCallback,
+    ListBoxWrapper(int nX, int nY, int nWidth, int nHeight, int nArg10, int nArg14, int nArg18, D2_INTPTR nCallback,
         bool bLargeFont);
     virtual ~ListBoxWrapper();
 
@@ -939,7 +942,7 @@ int ListBoxImplementation::OnLButtonUp(SMSGHANDLER_PARAMS* pMsg)
 
 // 0x004BF650
 ListBoxImplementation::ListBoxImplementation(int nX, int nY, int nWidth, int nHeight, int nArg10, int nArg14,
-    int nArg18, int nCallback, bool bLargeFont)
+    int nArg18, D2_INTPTR nCallback, bool bLargeFont)
 {
     nRectX = nX;
     nRectY = nY;
@@ -995,7 +998,7 @@ ListBoxImplementation::ListBoxImplementation(int nX, int nY, int nWidth, int nHe
 
 // 0x004BF8F0
 ListBoxWrapper::ListBoxWrapper(int nX, int nY, int nWidth, int nHeight, int nArg10, int nArg14, int nArg18,
-    int nCallback, bool bLargeFont)
+    D2_INTPTR nCallback, bool bLargeFont)
 {
     pImpl = new ListBoxImplementation(nX, nY, nWidth, nHeight, nArg10, nArg14, nArg18, nCallback, bLargeFont);
 }

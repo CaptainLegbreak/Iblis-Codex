@@ -1,3 +1,6 @@
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 #include "D2GameEvents.h"
 #include "D2StatIds.h"
 #include "D2StateIds.h"
@@ -43,7 +46,7 @@ extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x0
 
 static void __stdcall SKILLS_DamageImpaleWeapon(D2GameStrc* pGame, int nChance, int nAmount, D2UnitStrc* pItem, D2UnitStrc* pUnit); // 0x005DAA40
 
-typedef void(__fastcall* MissileInitFunc)(D2UnitStrc* pMissile, int nUnused);
+typedef void(__fastcall* MissileInitFunc)(D2UnitStrc* pMissile, D2_INTPTR nUnused);
 
 enum { MISSILE_FLAGS = 0x20 };
 
@@ -686,7 +689,7 @@ ReturnZero:
 #define STAT_DAMAGEPERCENT 25
 
 // 0x005DB6A0
-void __fastcall SKILLS_AddDamagePercentBonus(D2UnitStrc* pUnit, int nBonus)
+void __fastcall SKILLS_AddDamagePercentBonus(D2UnitStrc* pUnit, D2_INTPTR nBonus)
 {
     if (nBonus)
     {

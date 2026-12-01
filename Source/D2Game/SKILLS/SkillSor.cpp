@@ -1,3 +1,9 @@
+#ifndef D2_UINTPTR
+#define D2_UINTPTR unsigned int
+#endif
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 #include "D2GameEvents.h"
 #include "D2MissileIds.h"
 #include "D2StateIds.h"
@@ -104,7 +110,7 @@ void __stdcall STATLIST_SetStatRemoveCallback(D2StatListStrc* pStatList, StatLis
 
 void __stdcall D2COMMON_10475_PostStatToStatList(D2UnitStrc* pUnit, D2StatListStrc* pStatList, int bResetFlag); // 0x00626E10
 
-extern "C" void __stdcall STATLIST_SetStatRemoveCallback(D2StatListStrc* pStatList, unsigned int dwValue); // 0x00625CE0
+extern "C" void __stdcall STATLIST_SetStatRemoveCallback(D2StatListStrc* pStatList, D2_UINTPTR dwValue); // 0x00625CE0
 
 void __stdcall STATLIST_SetListExpireFrame(D2StatListStrc* pStatList, int nExpireFrame); // 0x006260B0
 
@@ -412,7 +418,7 @@ void __stdcall MISSILE_SetCurrentFrame(D2UnitStrc* pMissile, int nCurrentFrame);
 
 
 // 0x005C9290
-void __fastcall SKILLS_MissileInit_ChargedBolt(D2UnitStrc* pMissile, int nSeedOffset)
+void __fastcall SKILLS_MissileInit_ChargedBolt(D2UnitStrc* pMissile, D2_INTPTR nSeedOffset)
 {
     if (!pMissile)
     {
@@ -546,7 +552,7 @@ int __fastcall SKILLS_SrvDo018_DefensiveBuff(D2GameStrc* pGame, D2UnitStrc* pUni
     }
 
     STATES_ToggleGfxStateFlag(pUnit, pSkillsTxtRecord->nAuraState, 1);
-    return (int)pStatList;
+    return (D2_INTPTR)pStatList;
 }
 
 // 0x005C9640

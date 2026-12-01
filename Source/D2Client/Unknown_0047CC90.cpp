@@ -1,3 +1,6 @@
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 #include "D2Client.h"
 #include "D2ClientFuncs.h"
 #include "D2Constants.h"
@@ -340,7 +343,7 @@ void __fastcall ESCMENU_NpcSpeechSelect(D2MenuItemStrc* pItem, SMSGHANDLER_PARAM
 }
 
 // 0x0047CF50
-void __fastcall ESCMENU_NpcSpeechOption(D2MenuItemStrc* pItem, int nArg)
+void __fastcall ESCMENU_NpcSpeechOption(D2MenuItemStrc* pItem, D2_INTPTR nArg)
 {
     pItem->dwMoveCount = D2SOUND_GetNpcSpeechOption();
     if (SOUNDINST_IsSoundSystemInit())

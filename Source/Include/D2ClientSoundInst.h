@@ -2,6 +2,9 @@
 // Client: one playing sound instance (SoundInst.cpp's pool; the sound slots in Unknown_004DF770.cpp point at it).
 // Include after D2ClientUi.h, which defines D2SoundPosStrc.
 
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 struct D2SoundUnitNodeStrc;
 
 #pragma pack(push, 1)
@@ -10,7 +13,7 @@ struct D2ClientSoundStrc
 {
     int bActive;
     int nSoundId;
-    int nHandle;
+    D2_INTPTR nHandle;
     D2SoundPosStrc vPos;
     float fDistance;
     int nVolume;

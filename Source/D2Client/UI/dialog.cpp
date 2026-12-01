@@ -1,3 +1,6 @@
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 #include "D2Client.h"
 #include "D2ClientFuncs.h"
 #include "D2CelContext.h"
@@ -621,7 +624,7 @@ void __fastcall DIALOG_AddWidget(D2ClientDialogStrc* pDialog, void* pWidget, int
 }
 
 // 0x004B7CD0
-D2ClientDialogStrc* __fastcall DIALOG_CreateDialogFromFile(int nArg1, int nArg2, int nArg8, int nArgC, int nType, int nArg14)
+D2ClientDialogStrc* __fastcall DIALOG_CreateDialogFromFile(int nArg1, int nArg2, D2_INTPTR nArg8, D2_INTPTR nArgC, int nType, int nArg14)
 {
     char szPath[0x104];
     D2GfxDataStrc tContext;
@@ -711,7 +714,7 @@ void __cdecl DIALOG_LoadDialogHotkeys()
 }
 
 // 0x004B7EB0
-D2ClientDialogStrc* __fastcall DIALOG_CreateDialog(int nArg1, int nArg2, int nArg8, int nArgC, int nArg10, int nArg14,
+D2ClientDialogStrc* __fastcall DIALOG_CreateDialog(int nArg1, int nArg2, D2_INTPTR nArg8, D2_INTPTR nArgC, int nArg10, int nArg14,
     int nArg18, int nArg1C, int nArg20, int nArg24, int nArg28)
 {
     UI_TogglePanelHandlers(0);

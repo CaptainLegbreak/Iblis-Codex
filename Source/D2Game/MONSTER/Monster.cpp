@@ -1,3 +1,6 @@
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 #include "D2GameEvents.h"
 #include "D2Game.h"
 #include "D2Structs.h"
@@ -756,7 +759,7 @@ static void __stdcall MONSTER_InitializeStats(D2GameStrc* pGame, D2ActiveRoomStr
         }
     }
 
-    D2COMMON_11062_Return((int)pMonster, tBonus.nMonsterSkillBonus);
+    D2COMMON_11062_Return((D2_INTPTR)pMonster, tBonus.nMonsterSkillBonus);
     if (pMonStats2Txt->nFlags[1] & (unsigned char)gdwBitMasks[1])
     {
         pMonster->dwFlags |= 4;

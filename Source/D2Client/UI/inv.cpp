@@ -1,3 +1,6 @@
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 struct D2ClientInterfaceStrc;
 struct D2LowQualityItemsTxt;
 struct D2CelFileStrc;
@@ -4136,7 +4139,7 @@ void __cdecl INV_SetNpcStateTrade()
 
 
 // 0x00487BA0
-static inline void __stdcall INV_ForwardTradeClick(int nArg1, int nArg2, int nArg3, int nArg4, int nArg5, int nArg6, int nArg7)
+static inline void __stdcall INV_ForwardTradeClick(D2_INTPTR nArg1, D2_INTPTR nArg2, int nArg3, int nArg4, int nArg5, int nArg6, int nArg7)
 {
     if (!nArg2)
         return;
@@ -7753,7 +7756,7 @@ static int __stdcall INV_ClickInvGrid(D2UnitStrc* pUnit, D2InventoryStrc* pInven
             }
             else if (gnInvPanelMode < 0x13)
             {
-                INV_ForwardTradeClick((int)pUnit, (int)pHit, bIsPlayer, nX, nY, 0, 0);
+                INV_ForwardTradeClick((D2_INTPTR)pUnit, (D2_INTPTR)pHit, bIsPlayer, nX, nY, 0, 0);
             }
         }
     }
@@ -7971,13 +7974,13 @@ int __fastcall INV_ClickRightArm(D2UnitStrc* pPlayer, D2InventoryStrc* pInventor
         }
         else if (gnInvPanelMode < MV(0x13))
         {
-            INV_ForwardTradeClick((int)pPlayer, (int)pSelected, 1, gnInvMouseX, gnInvMouseY, 0, 0);
+            INV_ForwardTradeClick((D2_INTPTR)pPlayer, (D2_INTPTR)pSelected, 1, gnInvMouseX, gnInvMouseY, 0, 0);
         }
         break;
     case 4:
         if (gnInvPanelMode == MV(4))
         {
-            INV_ForwardTradeClick((int)pPlayer, (int)pOther, 1, gnInvMouseX, gnInvMouseY, 0, 0);
+            INV_ForwardTradeClick((D2_INTPTR)pPlayer, (D2_INTPTR)pOther, 1, gnInvMouseX, gnInvMouseY, 0, 0);
         }
         else if (!ITEM_IsItemActionBlocked(pOther) && INV_CheckTradeClickDelay())
         {
@@ -8095,13 +8098,13 @@ int __fastcall INV_ClickLeftArm(D2UnitStrc* pPlayer, D2InventoryStrc* pInventory
         }
         else if (gnInvPanelMode < MV(0x13))
         {
-            INV_ForwardTradeClick((int)pPlayer, (int)pLeft, 1, gnInvMouseX, gnInvMouseY, 0, 0);
+            INV_ForwardTradeClick((D2_INTPTR)pPlayer, (D2_INTPTR)pLeft, 1, gnInvMouseX, gnInvMouseY, 0, 0);
         }
         break;
     case 4:
         if (gnInvPanelMode == MV(4))
         {
-            INV_ForwardTradeClick((int)pPlayer, (int)pRight, 1, gnInvMouseX, gnInvMouseY, 0, 0);
+            INV_ForwardTradeClick((D2_INTPTR)pPlayer, (D2_INTPTR)pRight, 1, gnInvMouseX, gnInvMouseY, 0, 0);
         }
         else if (!ITEM_IsItemActionBlocked(pRight) && INV_CheckTradeClickDelay())
         {
@@ -8211,7 +8214,7 @@ int __fastcall INV_ClickBodyLoc(D2UnitStrc* pPlayer, D2InventoryStrc* pInventory
             else if (gnInvPanelMode < MV(0x13))
             {
                 pItem = INVENTORY_GetItemFromBodyLoc(pInventory, nBodyLoc);
-                INV_ForwardTradeClick((int)pPlayer, (int)pItem, 1, gnInvMouseX, gnInvMouseY, 0, 0);
+                INV_ForwardTradeClick((D2_INTPTR)pPlayer, (D2_INTPTR)pItem, 1, gnInvMouseX, gnInvMouseY, 0, 0);
             }
             break;
         case 5:

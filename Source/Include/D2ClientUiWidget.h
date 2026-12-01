@@ -4,6 +4,9 @@
 // scroll bar), with Storm's allocator as its new and delete. Include after
 // D2Client.h (SMSGHANDLER_PARAMS, gszNew) and StormApi.h (SMemAlloc, SMemFree).
 
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 class UIWidget
 {
 public:
@@ -34,5 +37,5 @@ public:
     virtual int OnKeyLeft(SMSGHANDLER_PARAMS* pMsg) = 0;
     virtual int GetValue() = 0;
 
-    int unk0x04;
+    D2_INTPTR unk0x04;
 };

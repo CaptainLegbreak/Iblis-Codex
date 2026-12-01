@@ -1,3 +1,9 @@
+#ifndef D2_UINTPTR
+#define D2_UINTPTR unsigned int
+#endif
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 #include "D2GameEvents.h"
 #include "D2MissileIds.h"
 #include "D2StateIds.h"
@@ -59,7 +65,7 @@ void __stdcall D2COMMON_10475_PostStatToStatList(D2UnitStrc* pUnit, D2StatListSt
 
 
 
-extern "C" void __stdcall STATLIST_SetStatRemoveCallback(D2StatListStrc* pStatList, unsigned int dwValue); // 0x00625CE0
+extern "C" void __stdcall STATLIST_SetStatRemoveCallback(D2StatListStrc* pStatList, D2_UINTPTR dwValue); // 0x00625CE0
 
 
 void __stdcall STATLIST_SetListExpireFrame(D2StatListStrc* pStatList, int nExpireFrame); // 0x006260B0
@@ -78,7 +84,7 @@ extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x0
 void __stdcall MISSILE_SetTargetY(D2UnitStrc* pMissile, int nTargetY); // 0x0064A760
 
 
-typedef void(__fastcall* MissileInitFunc)(D2UnitStrc* pMissile, int nInitSeed);
+typedef void(__fastcall* MissileInitFunc)(D2UnitStrc* pMissile, D2_INTPTR nInitSeed);
 
 enum
 {
@@ -1010,7 +1016,7 @@ int __fastcall SKILLS_SrvDo120_FeralRage_Maul(D2GameStrc* pGame, D2UnitStrc* pUn
         }
 
         STATLIST_SetState(pStatList, pSkillsTxtRecord->nAuraState);
-        STATLIST_SetStatRemoveCallback(pStatList, (unsigned int)SKILLS_RemoveStateAndRefreshPassives);
+        STATLIST_SetStatRemoveCallback(pStatList, (D2_UINTPTR)SKILLS_RemoveStateAndRefreshPassives);
         D2COMMON_10475_PostStatToStatList(pUnit, pStatList, 1);
         STATES_ToggleState(pUnit, pSkillsTxtRecord->nAuraState, 1);
     }
@@ -1098,7 +1104,7 @@ int __stdcall SKILLS_ApplyAuraTargetState(D2GameStrc* pGame, D2UnitStrc* pUnit, 
     }
 
     STATLIST_SetState(pStatList, pSkillsTxtRecord->wAuraTargetState);
-    STATLIST_SetStatRemoveCallback(pStatList, (unsigned int)SKILLS_RemoveStateAndRefreshPassives);
+    STATLIST_SetStatRemoveCallback(pStatList, (D2_UINTPTR)SKILLS_RemoveStateAndRefreshPassives);
     D2COMMON_10475_PostStatToStatList(pTarget, pStatList, 1);
     STATES_ToggleState(pTarget, pSkillsTxtRecord->wAuraTargetState, 1);
     STATLIST_SetListExpireFrame(pStatList, nExpireFrame);

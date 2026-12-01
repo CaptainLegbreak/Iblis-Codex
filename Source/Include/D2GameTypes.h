@@ -2,6 +2,9 @@
 // Game-logic records passed between the server's systems: damage, missile creation parameters, mode changes,
 // AI control and commands, object and quest event arguments.
 
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 #include "D2Check.h"
 #include "D2SysTypes.h"
 
@@ -19,7 +22,7 @@ struct D2ObjectControlStrc;
 struct D2ObjectsTxt;
 struct D2PartyNodeStrc;
 
-typedef void (__fastcall* MissileInitFunc)(D2UnitStrc* pMissile, int nArg);
+typedef void (__fastcall* MissileInitFunc)(D2UnitStrc* pMissile, D2_INTPTR nArg);
 
 struct D2DamageStrc
 {
@@ -80,7 +83,7 @@ struct D2MissileStrc
     int nRange; // 0x4C
     int nLightRadius; // 0x50
     MissileInitFunc pInitFunc; // 0x54
-    int nInitArg; // 0x58
+    D2_INTPTR nInitArg; // 0x58
 };
 
 struct D2ModeChangeStrc

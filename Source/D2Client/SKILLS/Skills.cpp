@@ -1,3 +1,6 @@
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 #include "D2MissileIds.h"
 #include "D2ItemTypes.h"
 #include "D2StateIds.h"
@@ -220,9 +223,9 @@ typedef int (__fastcall* CLIENTSKILLDOFN)(D2UnitStrc* pUnit, int nSkillId, int n
 
 extern CLIENTSKILLDOFN gpfnClientSkillDoFuncs[]; // 0x00727BA8
 
-int __fastcall SKILLS_ScanFindUnit(D2UnitStrc* pUnit, int nX, int nY, int nRange, int nFlags, int nArg, int* pOut); // 0x004C5EB0
+D2_INTPTR __fastcall SKILLS_ScanFindUnit(D2UnitStrc* pUnit, int nX, int nY, int nRange, int nFlags, int nArg, int* pOut); // 0x004C5EB0
 
-void __fastcall SKILLS_SetMissileDirection(D2UnitStrc* pMissile, int nDirection); // 0x004C7470
+void __fastcall SKILLS_SetMissileDirection(D2UnitStrc* pMissile, D2_INTPTR nDirection); // 0x004C7470
 
 void __fastcall SKILLS_ScanArea(D2UnitStrc* pUnit, int nX, int nY, int nRange, int nFlags, AREASCANFN pfCallback, void* pArg, int bCheckType); // 0x004C5C40
 
@@ -1027,7 +1030,7 @@ struct Unicode;
 
 
 // 0x004C5EB0
-int __fastcall SKILLS_ScanFindUnit(D2UnitStrc* pUnit, int nX, int nY, int nRange, int nFlags, int nArg, int* pOut)
+D2_INTPTR __fastcall SKILLS_ScanFindUnit(D2UnitStrc* pUnit, int nX, int nY, int nRange, int nFlags, int nArg, int* pOut)
 {
     D2AreaScanFindStrc tFind = { 0, -1, 0, nArg, nArg, 0 };
 
@@ -1049,7 +1052,7 @@ int __fastcall SKILLS_ScanFindUnit(D2UnitStrc* pUnit, int nX, int nY, int nRange
         *pOut = tFind.nOut;
     }
 
-    return (int)pResult;
+    return (D2_INTPTR)pResult;
 }
 
 // 0x004C5F30
@@ -2087,7 +2090,7 @@ D2UnitStrc* __fastcall SKILLS_CreateTargetedMissile(D2UnitStrc* pUnit, int nMiss
 }
 
 // 0x004C7470
-void __fastcall SKILLS_SetMissileDirection(D2UnitStrc* pMissile, int nDirection)
+void __fastcall SKILLS_SetMissileDirection(D2UnitStrc* pMissile, D2_INTPTR nDirection)
 {
     PATH_SetDirection(pMissile->pDynamicPath, nDirection);
 }

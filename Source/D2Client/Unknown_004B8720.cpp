@@ -1,3 +1,6 @@
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 #include "D2LanguageNames.h"
 // build: symbol _gaszLanguageNames 0x007274B0
 

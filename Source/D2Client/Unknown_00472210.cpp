@@ -1,3 +1,6 @@
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 #include "D2LanguageNames.h"
 // build: symbol _gaszLanguageNames 0x00712B10
 
@@ -194,8 +197,8 @@ extern "C" void __cdecl GFX_DrawPanelShade(); // 0x004736C0
 void __cdecl GFX_DrawWeatherParticles(); // 0x00473470
 
 extern "C" double __cdecl fabs(double x);
-void __fastcall GFX_StepSplashes(int nUnused); // 0x00472C80
-void __fastcall GFX_StepBubbles(int nUnused); // 0x00472D10
+void __fastcall GFX_StepSplashes(D2_INTPTR nUnused); // 0x00472C80
+void __fastcall GFX_StepBubbles(D2_INTPTR nUnused); // 0x00472D10
 void __stdcall GFX_StepWeatherPhase(D2SeedStrc* pSeed); // 0x00473E50
 
 int gnGlobal_007A8A10; // 0x007A8A10
@@ -219,8 +222,8 @@ extern "C" __declspec(noreturn) void __cdecl exit(int nCode);                   
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
 int __fastcall SEED_RollInRange(D2SeedStrc* pSeed, int nOffset, int nRange);                                 // 0x00472280
-void __fastcall GFX_StepSplashes(int nUnused);                                                     // 0x00472C80
-void __fastcall GFX_StepBubbles(int nUnused);                                                      // 0x00472D10
+void __fastcall GFX_StepSplashes(D2_INTPTR nUnused);                                                     // 0x00472C80
+void __fastcall GFX_StepBubbles(D2_INTPTR nUnused);                                                      // 0x00472D10
 void __stdcall GFX_StepWeatherPhase(D2SeedStrc* pSeed);                                                   // 0x00473E50
 unsigned char gabParticleColorsTwilight[12];                                                                 // 0x007A894C
 unsigned char gabParticleColorsDay[12];                                                                 // 0x007A8980
@@ -232,13 +235,13 @@ static void GFX_InitParticle(D2SeedStrc* pSeed); // 0x00473090
 void __stdcall GFX_StepParticles(D2SeedStrc* pSeed);                                              // 0x004732C0
 
 int __fastcall SEED_RollInRange(D2SeedStrc* pSeed, int nOffset, int nRange);                                 // 0x00472280
-void __fastcall GFX_StepSplashes(int nUnused);                                                     // 0x00472C80
-void __fastcall GFX_StepBubbles(int nUnused);                                                      // 0x00472D10
+void __fastcall GFX_StepSplashes(D2_INTPTR nUnused);                                                     // 0x00472C80
+void __fastcall GFX_StepBubbles(D2_INTPTR nUnused);                                                      // 0x00472D10
 void __stdcall GFX_StepWeatherPhase(D2SeedStrc* pSeed);                                                   // 0x00473E50
 
-void __fastcall GFX_StepSplashes(int nUnused); // 0x00472C80
+void __fastcall GFX_StepSplashes(D2_INTPTR nUnused); // 0x00472C80
 
-void __fastcall GFX_StepBubbles(int nUnused); // 0x00472D10
+void __fastcall GFX_StepBubbles(D2_INTPTR nUnused); // 0x00472D10
 
 void __stdcall GFX_StepParticles(D2SeedStrc* pSeed); // 0x004732C0
 
@@ -636,7 +639,7 @@ void __fastcall GFX_StartLightning(int nArg)
 }
 
 // 0x00472C80
-void __fastcall GFX_StepSplashes(int nUnused)
+void __fastcall GFX_StepSplashes(D2_INTPTR nUnused)
 {
     const int bPerspective = D2GFX_CheckPerspective();
     D2WeatherSplashStrc* pSplash = reinterpret_cast<D2WeatherSplashStrc*>(gpWeatherSplashes->pEntries);
@@ -664,7 +667,7 @@ void __fastcall GFX_StepSplashes(int nUnused)
 }
 
 // 0x00472D10
-void __fastcall GFX_StepBubbles(int nUnused)
+void __fastcall GFX_StepBubbles(D2_INTPTR nUnused)
 {
     const int bPerspective = D2GFX_CheckPerspective();
     D2WeatherSplashStrc* pSplash = reinterpret_cast<D2WeatherSplashStrc*>(gpWeatherBubbles->pEntries);
@@ -1474,7 +1477,7 @@ void __cdecl GFX_UpdateWeather()
             GFX_StepParticles(pSeed);
         }
 
-        GFX_StepSplashes((int)pSeed);
+        GFX_StepSplashes((D2_INTPTR)pSeed);
         GFX_StepWeatherPhase(pSeed);
         GFX_StepWind(pSeed);
     }
@@ -1485,7 +1488,7 @@ void __cdecl GFX_UpdateWeather()
 
     if (bMud)
     {
-        GFX_StepBubbles((int)pSeed);
+        GFX_StepBubbles((D2_INTPTR)pSeed);
     }
 }
 

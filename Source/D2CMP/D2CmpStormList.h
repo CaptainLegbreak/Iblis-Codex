@@ -2,6 +2,12 @@
 // Storm's intrusive lists and growable arrays as the cel loader (CelCmp*.cpp) uses them: the list kinds
 // (slot, node, E, A lists) and the slot and entry arrays.
 
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
+#ifndef D2_UINTPTR
+#define D2_UINTPTR unsigned int
+#endif
 struct D2StormEntry38Strc;
 struct D2StormHashChunkStrc;
 struct D2CelEntryStrc;
@@ -35,8 +41,8 @@ struct D2StormSlotLinkStrc
     }
     D2StormSlotLinkStrc* NextLink(int nLinkOffset)
     {
-        if ((int)m_next < 0)
-            return (D2StormSlotLinkStrc*)~(unsigned int)m_next;
+        if ((D2_INTPTR)m_next < 0)
+            return (D2StormSlotLinkStrc*)~(D2_UINTPTR)m_next;
         if (nLinkOffset < 0)
             nLinkOffset = (char*)this - m_prevlink->m_next;
         return (D2StormSlotLinkStrc*)(m_next + nLinkOffset);
@@ -53,7 +59,7 @@ struct D2StormSlotLinkStrc
     }
     char* Next()
     {
-        return (int)m_next <= 0 ? 0 : m_next;
+        return (D2_INTPTR)m_next <= 0 ? 0 : m_next;
     }
 };
 
@@ -92,7 +98,7 @@ struct D2StormSlotListStrc
     void InitializeTerminator()
     {
         m_terminator.m_prevlink = &m_terminator;
-        m_terminator.m_next = (char*)~(unsigned int)&m_terminator;
+        m_terminator.m_next = (char*)~(D2_UINTPTR)&m_terminator;
     }
     void ChangeLinkOffset(int nLinkOffset)
     {
@@ -168,7 +174,7 @@ struct D2StormNodeListStrc
     void InitializeTerminator()
     {
         m_terminator.m_prevlink = &m_terminator;
-        m_terminator.m_next = (char*)~(unsigned int)&m_terminator;
+        m_terminator.m_next = (char*)~(D2_UINTPTR)&m_terminator;
     }
     D2StormLinkStrc* Link(D2StormNodeStrc* pNode)
     {
@@ -176,7 +182,7 @@ struct D2StormNodeListStrc
     }
     D2StormNodeStrc* Head()
     {
-        return (int)m_terminator.m_next > 0 ? (D2StormNodeStrc*)m_terminator.m_next : 0;
+        return (D2_INTPTR)m_terminator.m_next > 0 ? (D2StormNodeStrc*)m_terminator.m_next : 0;
     }
     void LinkNode(D2StormNodeStrc* pNode, int nLinkType, D2StormNodeStrc* pExistingNode)
     {
@@ -224,12 +230,12 @@ struct D2StormListEStrc
     }
     char* Head()
     {
-        return (int)m_terminator.m_next > 0 ? m_terminator.m_next : 0;
+        return (D2_INTPTR)m_terminator.m_next > 0 ? m_terminator.m_next : 0;
     }
     void InitializeTerminator()
     {
         m_terminator.m_prevlink = &m_terminator;
-        m_terminator.m_next = (char*)~(unsigned int)&m_terminator;
+        m_terminator.m_next = (char*)~(D2_UINTPTR)&m_terminator;
     }
 // build: symbol ?UnlinkAll@D2StormListEStrc@@QAEXXZ 0x00602690
     void UnlinkAll();

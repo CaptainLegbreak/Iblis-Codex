@@ -1,6 +1,9 @@
 #pragma once
 // D2Net's exports that the other modules call: the client and server packet queues.
 
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 struct D2PacketBufferStrc;
 
 void __stdcall CLIENT_Initialize(int nArg, const char* szIpAddress); // 0x0052A750
@@ -16,8 +19,8 @@ int __stdcall SERVER_ReadGamePacket(int nArg1, int nArg2); // 0x0052B2D0
 int __stdcall SERVER_ReadSystemPacket(int nArg1, int nArg2); // 0x0052B2F0
 int __stdcall SERVER_ReadAdminPacket(int nArg1, int nArg2); // 0x0052B310
 unsigned int __stdcall SERVER_SendPacketToClient(char nSendMode, void* pClientId, void* pPacketArg, unsigned int nPacketSize); // 0x0052B330
-int __stdcall CLIENT_ObjectCall_6BED90(int nArg1, int nArg2, int nArg3); // 0x0052B490
-int __stdcall SERVER_HackListClient(int nArg1, int nArg2, int nArg3); // 0x0052B4F0
+int __stdcall CLIENT_ObjectCall_6BED90(int nArg1, D2_INTPTR nArg2, int nArg3); // 0x0052B490
+int __stdcall SERVER_HackListClient(int nArg1, D2_INTPTR nArg2, int nArg3); // 0x0052B4F0
 void __stdcall SERVER_CloseClientConnection(int nClientId); // 0x0052B570
 void __stdcall SERVER_Initialize(int nState, int bDisableNt); // 0x0052B7A0
 int __cdecl NET_GetLastError(); // 0x0052B910

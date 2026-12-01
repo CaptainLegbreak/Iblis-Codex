@@ -1,6 +1,9 @@
 #pragma once
 // D2Game's exports that the other modules call; included only by the units that use it.
 
+#ifndef D2_UINTPTR
+#define D2_UINTPTR unsigned int
+#endif
 struct D2ActiveRoomStrc;
 struct D2AiControlStrc;
 struct D2AiParamStrc;
@@ -323,7 +326,7 @@ unsigned char __fastcall MONSTERMODE_GetHpPercent128(D2UnitStrc* pUnit); // 0x00
 void __fastcall PARTYSCREEN_PartyIterate_OpenHostility(D2GameStrc* pGame, D2UnitStrc* pPlayer1, void* pArg); // 0x005A5D50
 int __fastcall PARTYSCREEN_CommandHandler(D2GameStrc* pGame, D2UnitStrc* pUnit, int nCallbackId, int nOtherPlayerGUID, int nParam); // 0x005A6000
 int __fastcall FRIENDLY_RemoveHostility(D2GameStrc* pGame, D2UnitStrc* hPlayer, D2UnitStrc* pPlayer2); // 0x005A6080
-unsigned int __fastcall MONSTERMODE_GetAiParamFromUnit(D2UnitStrc* pUnit); // 0x005A6190
+D2_UINTPTR __fastcall MONSTERMODE_GetAiParamFromUnit(D2UnitStrc* pUnit); // 0x005A6190
 void __fastcall D2GAME_MONSTERMODE_ResetVelocityParams(D2UnitStrc* pUnit); // 0x005A61F0
 void __fastcall MONSTERMODE_SetVelocityParams(D2AiParamStrc* pAiParam, int nParam18, int nParam1C, unsigned char nParam20); // 0x005A6260
 D2MonsterModeDataStrc* __fastcall MONSTERMODE_AllocParams(D2GameStrc* pGame); // 0x005A6490

@@ -1,6 +1,9 @@
 #pragma once
 // D2Client's exports that the other modules call; included only by the units that use it.
 
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 struct D2ActiveRoomStrc;
 struct D2BitBufferStrc;
 struct D2CelFileStrc;
@@ -156,7 +159,7 @@ D2UnitStrc* __cdecl SELECT_GetSelectedUnit(); // 0x00467A10
 void __cdecl SELECT_UpdateHoverUnit(); // 0x00467AC0
 void __stdcall CURSOR_MsgHandler(SMSGHANDLER_PARAMS* pMsg); // 0x00467EF0
 void __stdcall CURSOR_HandleButtonUp(SMSGHANDLER_PARAMS* pMsg); // 0x00467FA0
-void __fastcall CURSOR_SetState(int nValue, int nArg); // 0x00468010
+void __fastcall CURSOR_SetState(D2_INTPTR nValue, int nArg); // 0x00468010
 void __fastcall CURSOR_ResetCursorState(int nArg, int nArg2); // 0x00468040
 void __fastcall CURSOR_SetCursorItemState(D2UnitStrc* pItem); // 0x00468070
 D2UnitStrc* __cdecl CURSOR_GetCursorItem(); // 0x004680A0
@@ -397,7 +400,7 @@ void* __fastcall SOUNDINST_FindSoundHandle(int nHintId); // 0x004B9610
 int __fastcall SOUNDINST_PlaySound(int nSoundId, D2UnitStrc* pUnit, int nDelay, int nArg3, int nArg4); // 0x004B9A00
 void __fastcall SOUNDINST_SetValue(int nKey, int nValue); // 0x004B9B50
 int __fastcall SOUNDINST_HasActiveHint(int nKey); // 0x004B9BE0
-int __fastcall SOUNDINST_GetSoundIdByHandle(int nKey); // 0x004B9CA0
+int __fastcall SOUNDINST_GetSoundIdByHandle(D2_INTPTR nKey); // 0x004B9CA0
 int __fastcall SOUNDINST_GetPosition(int nKey); // 0x004B9D50
 int __fastcall SOUNDINST_CompareSounds(D2ClientSoundStrc* pA, D2ClientSoundStrc* pB, int bCompareFloat, int bCompareValue); // 0x004B9DA0
 int __fastcall SOUNDINST_IsNearPlayer(D2UnitStrc* pUnit); // 0x004B9E10
@@ -414,7 +417,7 @@ void __fastcall ITEM_SetUninterruptableState(D2UnitStrc* pUnit); // 0x004C21F0
 int __fastcall ITEM_IsItemActionBlocked(D2UnitStrc* pUnit); // 0x004C2240
 void __fastcall SKILLS_ClearUnitActionState(D2PacketSize06Strc* pPacket); // 0x004C51B0
 void __fastcall SKILLS_ScaleUpDirection(int* pX, int* pY); // 0x004C5390
-int __fastcall SKILLS_ScanFindUnit(D2UnitStrc* pUnit, int nX, int nY, int nRange, int nFlags, int nArg, int* pOut); // 0x004C5EB0
+D2_INTPTR __fastcall SKILLS_ScanFindUnit(D2UnitStrc* pUnit, int nX, int nY, int nRange, int nFlags, int nArg, int* pOut); // 0x004C5EB0
 int __stdcall sub_004C6020_AlwaysOne(int nArg); // 0x004C6020
 int __fastcall SKILLS_StartSkillOnUnit(D2UnitStrc* pUnit, D2ClientSkillArgsStrc* pArgs); // 0x004C6EB0
 int __fastcall SKILLS_StartSkillAtPos(D2UnitStrc* pUnit, D2ClientSkillArgsStrc* pArgs); // 0x004C6F40
@@ -460,8 +463,8 @@ void __fastcall SKILLDESC_AddSetPropText(D2UnitStrc* pUnit, Unicode* pOut, int n
 void __fastcall SKILLDESC_BuildPropText(D2UnitStrc* pItem, Unicode* wszText, int nUnused, int bFlag, const Unicode* wszExtra); // 0x004E6410
 void __fastcall WARDENCLIENT_SetItemPropTexts(D2UnitStrc* pPlayer, D2UnitStrc* pItem, Unicode* nArg1, int nArg2); // 0x004E6560
 void __fastcall MISSILE_AddSetStatePropText(D2UnitStrc* pUnit, D2UnitStrc* pItem, Unicode* nArg1, int nArg2); // 0x004E6680
-void __fastcall TEXT_BuildItemPropTextB(D2UnitStrc* pItem, int nArg, int nArg2, Unicode* wszText, int nArg3, const Unicode* nArg4); // 0x004E6720
-void __fastcall SKILLDESC_BuildItemPropText(D2UnitStrc* pItem, int nArg, int nArg2, Unicode* wszText, int nArg3, const Unicode* nArg4); // 0x004E67D0
+void __fastcall TEXT_BuildItemPropTextB(D2UnitStrc* pItem, D2_INTPTR nArg, int nArg2, Unicode* wszText, int nArg3, const Unicode* nArg4); // 0x004E6720
+void __fastcall SKILLDESC_BuildItemPropText(D2UnitStrc* pItem, D2_INTPTR nArg, int nArg2, Unicode* wszText, int nArg3, const Unicode* nArg4); // 0x004E67D0
 void __fastcall SKILLDESC_BuildSocketFillerText(D2UnitStrc* pItem, Unicode* pBuffer, int nSize); // 0x004E6850
 void __fastcall SKILLDESC_DrawTwoTexts(const Unicode* wszText1, const Unicode* wszText2, int nLeft, int nY, int nRight, int nColor1, int nColor2); // 0x004E9870
 void __fastcall SKILLDESC_DrawSkillWeaponLine(D2UnitStrc* pUnit, D2SkillStrc* pSkill, D2SkillsTxt* pSkillsTxt, int nSkillLevel, int nLeft, int nY, int nRight); // 0x004EA010

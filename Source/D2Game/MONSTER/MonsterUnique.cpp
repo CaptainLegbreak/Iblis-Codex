@@ -1,3 +1,6 @@
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 #include "D2GameEvents.h"
 #include "D2MissileIds.h"
 #include "D2GameClient.h"
@@ -76,7 +79,7 @@ struct D2DataTablesStrc;
 
 struct D2ClientStrc;
 
-typedef void(__fastcall* MissileInitFunc)(D2UnitStrc*, int);
+typedef void(__fastcall* MissileInitFunc)(D2UnitStrc*, D2_INTPTR);
 
 
 #include "D2GameFuncs.h"

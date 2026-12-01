@@ -2,6 +2,9 @@
 // D2Common's exports that the other modules call most: units, rooms, paths, stats, states, quests, skills
 // and the data tables.
 
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 struct D2PoolSystemStrc;
 struct D2ActiveRoomStrc;
 struct D2BitBufferStrc;
@@ -366,7 +369,7 @@ int __stdcall MISSILE_CheckUnitIfOwner(D2UnitStrc* pMissile, D2UnitStrc* pUnit);
 void __stdcall MISSILE_FreeMissileData(D2UnitStrc* pMissile); // 0x0064A150
 int __stdcall MONSTERS_IsSandLeaper(D2UnitStrc* pMonster, int bAlwaysReturnFalse); // 0x0063E8D0
 void __stdcall MONSTERS_ApplyClassicScaling(D2UnitStrc* unit, int mode, unsigned char difficulty); // 0x0063EEF0
-void __stdcall D2COMMON_11062_Return(int nUnused1, int nUnused2); // 0x0063EBC0
+void __stdcall D2COMMON_11062_Return(D2_INTPTR nUnused1, int nUnused2); // 0x0063EBC0
 void __stdcall PATH_ResetToPreviousType(D2DynamicPathStrc* pDynamicPath); // 0x00648DC0
 D2ShrinesTxt* __stdcall DATATBLS_GetShrinesTxtRecord(int nShrineId); // 0x006414B0
 int __stdcall DUNGEON_CheckLOSDraw(D2ActiveRoomStrc* pRoom); // 0x0061AA40

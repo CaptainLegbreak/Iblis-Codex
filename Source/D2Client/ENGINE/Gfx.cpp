@@ -1,3 +1,6 @@
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 #include "D2LanguageNames.h"
 #include "D2ItemTypes.h"
 #include "D2StateIds.h"
@@ -2095,7 +2098,7 @@ void __stdcall GFX_DrawUnitOverlays(D2UnitStrc* pUnit, unsigned int nColor, int 
 }
 
 // 0x0046E570
-int __fastcall GFX_GetNodeValue(D2UnitStrc* pUnit, int nMode)
+D2_INTPTR __fastcall GFX_GetNodeValue(D2UnitStrc* pUnit, int nMode)
 {
     D2UnitGfxDataStrc* pGfxData = CUNIT_GetGfxData(pUnit);
     if (pGfxData)

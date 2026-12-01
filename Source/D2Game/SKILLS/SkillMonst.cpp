@@ -1,3 +1,6 @@
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 #include "D2GameEvents.h"
 #include "D2MissileIds.h"
 #include "D2StateIds.h"
@@ -89,7 +92,7 @@ union D2SeedStrc;
 
 struct D2ModeChangeStrc;
 
-typedef void (__fastcall* MissileInitFunc)(D2UnitStrc*, int);
+typedef void (__fastcall* MissileInitFunc)(D2UnitStrc*, D2_INTPTR);
 
 
 struct D2ActiveRoomStrc;
@@ -139,7 +142,7 @@ extern const unsigned int gdwBitMasks[]; // 0x006CE268
 
 
 
-void __fastcall SKILLS_MissileInit_DiabWall(D2UnitStrc* pMissile, int nInitSeed);                           // 0x005CD110
+void __fastcall SKILLS_MissileInit_DiabWall(D2UnitStrc* pMissile, D2_INTPTR nInitSeed);                           // 0x005CD110
 
 struct D2GfxLightStrc;
 
@@ -1801,7 +1804,7 @@ static inline unsigned int SEED_RollRandomNumber(D2SeedStrc* pSeed)
 }
 
 // 0x005CD110
-void __fastcall SKILLS_MissileInit_DiabWall(D2UnitStrc* pMissile, int nInitSeed)
+void __fastcall SKILLS_MissileInit_DiabWall(D2UnitStrc* pMissile, D2_INTPTR nInitSeed)
 {
     if (pMissile)
     {

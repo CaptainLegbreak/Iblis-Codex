@@ -1,3 +1,6 @@
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 #include "D2LanguageNames.h"
 // build: symbol _gaszLanguageNames 0x00727688
 
@@ -51,7 +54,7 @@ class SpinnerImplementation;
 class SpinnerImplementation : public UIWidget
 {
 public:
-    SpinnerImplementation(int nX, int nY, int bHorizontal, int nArg0C);
+    SpinnerImplementation(int nX, int nY, int bHorizontal, D2_INTPTR nArg0C);
     virtual ~SpinnerImplementation();
     virtual void Draw();
     virtual int OnMouseWheel(SMSGHANDLER_PARAMS* pMsg);
@@ -93,7 +96,7 @@ public:
 class SpinnerWrapper : public UIWidget
 {
 public:
-    SpinnerWrapper(int nX, int nY, int bHorizontal, int nArg0C);
+    SpinnerWrapper(int nX, int nY, int bHorizontal, D2_INTPTR nArg0C);
     virtual ~SpinnerWrapper();
     virtual void Draw();
     virtual int OnMouseWheel(SMSGHANDLER_PARAMS* pMsg);
@@ -560,7 +563,7 @@ int SpinnerWrapper::sub_004BC330_ForwardSlot30(int nArg)
 
 // build: symbol ??_GSpinnerImplementation@@UAEPAXI@Z 0x004BC450
 // 0x004BC340
-SpinnerImplementation::SpinnerImplementation(int nX, int nY, int bHorizontal, int nArg0C)
+SpinnerImplementation::SpinnerImplementation(int nX, int nY, int bHorizontal, D2_INTPTR nArg0C)
 {
     char szPath[260];
     sprintf(szPath, "%s\\ui\\menu\\spinner", gszDataGlobal);
@@ -598,7 +601,7 @@ SpinnerImplementation::SpinnerImplementation(int nX, int nY, int bHorizontal, in
     }
 }
 // 0x004BC480
-SpinnerWrapper::SpinnerWrapper(int nX, int nY, int bHorizontal, int nArg0C)
+SpinnerWrapper::SpinnerWrapper(int nX, int nY, int bHorizontal, D2_INTPTR nArg0C)
 {
     pImpl = new SpinnerImplementation(nX, nY, bHorizontal, nArg0C);
 }

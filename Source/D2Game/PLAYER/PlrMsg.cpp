@@ -1,3 +1,6 @@
+#ifndef D2_UINTPTR
+#define D2_UINTPTR unsigned int
+#endif
 #include "D2GameEvents.h"
 #include "D2ObjectIds.h"
 #include "D2ItemTypes.h"
@@ -395,7 +398,7 @@ struct D2WarpDelayStrc
 extern const D2WarpDelayStrc gaWarpDelays[3]; // 0x006E1064
 
 
-extern "C" void __stdcall STATLIST_SetStatRemoveCallback(D2StatListStrc* pStatList, unsigned int dwValue); // 0x00625CE0
+extern "C" void __stdcall STATLIST_SetStatRemoveCallback(D2StatListStrc* pStatList, D2_UINTPTR dwValue); // 0x00625CE0
 
 void __stdcall D2COMMON_10475_PostStatToStatList(D2UnitStrc* pUnit, D2StatListStrc* pStatList, int bResetFlag); // 0x00626E10
 
@@ -4409,7 +4412,7 @@ static int __stdcall PLRMSG_WarpToCoords(D2GameStrc* pGame, D2UnitStrc* pUnit, i
 
     D2StatListStrc* pStatList = STATLIST_AllocStatList(pGame->pMemoryPool, 2, nEndFrame, !pUnit ? 6 : pUnit->dwUnitType, !pUnit ? -1 : pUnit->dwUnitId);
     STATLIST_SetState(pStatList, STATE_SYNC_WARPED);
-    STATLIST_SetStatRemoveCallback(pStatList, (unsigned int)PLRMSG_ToggleStateOffCallback);
+    STATLIST_SetStatRemoveCallback(pStatList, (D2_UINTPTR)PLRMSG_ToggleStateOffCallback);
     D2COMMON_10475_PostStatToStatList(pUnit, pStatList, 1);
     EVENT_SetEvent(pGame, pUnit, 12, nEndFrame, 0, 0);
     return 1;

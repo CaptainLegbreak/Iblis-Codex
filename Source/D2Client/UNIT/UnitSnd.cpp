@@ -1,3 +1,6 @@
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 struct D2UnitSfxNodeStrc;
 struct D2UnitStrc;
 struct D2MonSoundsTxt;
@@ -17,7 +20,7 @@ D2MonStatsTxt* __fastcall DATATBLS_GetMonStatsTxtRecord(int nMonsterId); // 0x00
 int __fastcall MONSTER_IsSuperUniqueMonster(D2UnitStrc* pUnit); // 0x004AE3A0
 int __fastcall SOUNDINST_PlaySound(int nSoundId, D2UnitStrc* pUnit, int nDelay, int nArg3, int nArg4); // 0x004B9A00
 int __fastcall SOUNDINST_HasActiveHint(void* pEntry); // 0x004B9BE0
-int __fastcall SOUNDINST_GetSoundIdByHandle(int nKey); // 0x004B9CA0
+int __fastcall SOUNDINST_GetSoundIdByHandle(D2_INTPTR nKey); // 0x004B9CA0
 int __fastcall SOUNDINST_IsNearPlayer(D2UnitStrc* pUnit); // 0x004B9E10
 int __fastcall SOUNDINST_HasUnitSound(D2UnitStrc* pUnit); // 0x004B9E90
 void __fastcall SOUNDINST_ArmHint(void* pEntry, int nGroup, int nOffset, unsigned int nCount); // 0x004B9EF0
@@ -495,7 +498,7 @@ void __fastcall UNITSND_PurgeUnitHints(D2UnitStrc* pUnit)
     {
         D2TimedHintEntryStrc* pEntry = pNode->pEntry;
         D2TimedHintNodeStrc* pNext = pNode->pNext;
-        if (SOUNDHDR_GetLoopFlag(SOUNDINST_GetSoundIdByHandle((int)pEntry)))
+        if (SOUNDHDR_GetLoopFlag(SOUNDINST_GetSoundIdByHandle((D2_INTPTR)pEntry)))
             SOUNDINST_UpdateUnitHint(pEntry, pUnit, 0);
         pNode = pNext;
     }
@@ -862,7 +865,7 @@ void __fastcall UNITSND_ReleaseSkillSfx(D2UnitStrc* pUnit)
     {
         void* pEntry = pNode->pUnitSfx;
         D2UnitSfxNodeStrc* pNext = pNode->pNext;
-        const int nGroup = SOUNDHDR_GetGroupStart(SOUNDINST_GetSoundIdByHandle((int)pEntry));
+        const int nGroup = SOUNDHDR_GetGroupStart(SOUNDINST_GetSoundIdByHandle((D2_INTPTR)pEntry));
         if (nGroup == pMonSoundsTxtRecord->dwSkill[0] || nGroup == pMonSoundsTxtRecord->dwSkill[1]
             || nGroup == pMonSoundsTxtRecord->dwSkill[2] || nGroup == pMonSoundsTxtRecord->dwSkill[3])
             SOUNDINST_UpdateUnitHint(pEntry, pUnit, 1);
@@ -879,7 +882,7 @@ void __stdcall UNITSND_ReleaseNeutralSfx(D2UnitStrc* pUnit, int bArm)
         D2UnitSfxNodeStrc* pNext = pNode->pNext;
         void* pEntry = pNode->pUnitSfx;
         const int nNeutral = UNITSND_GetNeutralSound(pUnit);
-        if (SOUNDHDR_GetGroupStart(SOUNDINST_GetSoundIdByHandle((int)pEntry)) == nNeutral)
+        if (SOUNDHDR_GetGroupStart(SOUNDINST_GetSoundIdByHandle((D2_INTPTR)pEntry)) == nNeutral)
         {
             if (bArm && !SOUNDINST_HasActiveHint(pEntry))
                 SOUNDINST_ArmHint(pEntry, 0, 0, 6);
@@ -1132,7 +1135,7 @@ void __stdcall UNITSND_ReleaseMonsterSfx(D2UnitStrc* pUnit)
     {
         void* pEntry = pNode->pUnitSfx;
         D2UnitSfxNodeStrc* pNext = pNode->pNext;
-        const int nGroup = SOUNDHDR_GetGroupStart(SOUNDINST_GetSoundIdByHandle((int)pEntry));
+        const int nGroup = SOUNDHDR_GetGroupStart(SOUNDINST_GetSoundIdByHandle((D2_INTPTR)pEntry));
         if (nGroup == pMonSoundsTxtRecord->dwAttack1 || nGroup == pMonSoundsTxtRecord->dwAttack2
             || nGroup == pMonSoundsTxtRecord->dwHitSound || nGroup == pMonSoundsTxtRecord->dwNeutral
             || nGroup == pMonSoundsTxtRecord->dwSkill[0] || nGroup == pMonSoundsTxtRecord->dwSkill[1]
@@ -1821,7 +1824,7 @@ void* __fastcall UNITSND_FindUnitSfxInRange(D2UnitStrc* pUnit, int nId)
     for (D2UnitSfxNodeStrc* pNode = (D2UnitSfxNodeStrc*)pUnit->pUnitSfxData; pNode; pNode = pNode->pNext)
     {
         void* pUnitSfx = pNode->pUnitSfx;
-        int nHintId = SOUNDINST_GetSoundIdByHandle((int)pUnitSfx);
+        int nHintId = SOUNDINST_GetSoundIdByHandle((D2_INTPTR)pUnitSfx);
         if (nHintId >= nGroup && nHintId < nGroup + nCount)
         {
             return pUnitSfx;

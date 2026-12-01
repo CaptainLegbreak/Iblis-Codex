@@ -1,3 +1,6 @@
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 #include "D2GameEvents.h"
 #include "D2ObjectIds.h"
 #include "D2ItemTypes.h"
@@ -148,7 +151,7 @@ struct D2AuraNextTargetArgsStrc
 
 D2UnitStrc* __fastcall SUNIT_GetServerUnit(D2GameStrc* ptGame, int nUnitType, int nUnitGUID); // 0x00552F60
 
-typedef void (__fastcall* MissileInitFunc)(D2UnitStrc* pMissile, int nUnused);
+typedef void (__fastcall* MissileInitFunc)(D2UnitStrc* pMissile, D2_INTPTR nUnused);
 
 extern "C" const char gszEmptyAssertText; // 0x006CC837
 

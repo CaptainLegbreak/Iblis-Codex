@@ -1,3 +1,6 @@
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 #include "D2LevelIds.h"
 
 #include "D2DrlgPresets.h"
@@ -587,9 +590,9 @@ static void DRLGOUTDOORS_SpawnPresetsAndRooms(D2DrlgLevelStrc* pLevel)
 }
 
 // 0x00675290
-int __fastcall DRLGOUTDOORS_GetRoadEntry(D2DrlgLevelStrc* pLevel, int nIndex)
+D2_INTPTR __fastcall DRLGOUTDOORS_GetRoadEntry(D2DrlgLevelStrc* pLevel, int nIndex)
 {
-    return (int)pLevel->pOutdoors->pRoads[nIndex];
+    return (D2_INTPTR)pLevel->pOutdoors->pRoads[nIndex];
 }
 
 void __fastcall DRLGTILESUB_ApplySubstitutionBorder(D2UnkOutdoorStrc* pOutdoor); // 0x00670750

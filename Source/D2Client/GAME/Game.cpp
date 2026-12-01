@@ -1,3 +1,9 @@
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
+#ifndef D2_UINTPTR
+#define D2_UINTPTR unsigned int
+#endif
 #include "SGAMEDATA.h"
 #include "D2Client.h"
 #include "D2PongData.h"
@@ -470,8 +476,8 @@ struct D2StormLinkStrc
     }
     D2StormLinkStrc* NextLink(int nLinkOffset)
     {
-        if ((int)m_next < 0)
-            return (D2StormLinkStrc*)~(unsigned int)m_next;
+        if ((D2_INTPTR)m_next < 0)
+            return (D2StormLinkStrc*)~(D2_UINTPTR)m_next;
         if (nLinkOffset < 0)
             nLinkOffset = (char*)this - m_prevlink->m_next;
         return (D2StormLinkStrc*)(m_next + nLinkOffset);
@@ -502,12 +508,12 @@ struct D2StormListAStrc
     }
     char* Head()
     {
-        return (int)m_terminator.m_next > 0 ? m_terminator.m_next : 0;
+        return (D2_INTPTR)m_terminator.m_next > 0 ? m_terminator.m_next : 0;
     }
     void InitializeTerminator()
     {
         m_terminator.m_prevlink = &m_terminator;
-        m_terminator.m_next = (char*)~(unsigned int)&m_terminator;
+        m_terminator.m_next = (char*)~(D2_UINTPTR)&m_terminator;
     }
     void UnlinkAll();                                                                                       // 0x0044F8E0
     void sub_0044DF90_CopyLinkOffset(const D2StormListAStrc* pSource);
@@ -530,7 +536,7 @@ struct D2StormListBStrc
     void InitializeTerminator()
     {
         m_terminator.m_prevlink = &m_terminator;
-        m_terminator.m_next = (char*)~(unsigned int)&m_terminator;
+        m_terminator.m_next = (char*)~(D2_UINTPTR)&m_terminator;
     }
     D2StormLinkStrc* sub_0044EDA0_Link(char* pNode);
     void sub_0044EE30_InitLinkField(int nLinkOffset);
@@ -1635,7 +1641,7 @@ void __stdcall sub_00416760_Nop()
 
 char* __fastcall sub_004167A0_LinkNext(D2StormLinkStrc* pLink)
 {
-    return (int)pLink->m_next > 0 ? pLink->m_next : 0;
+    return (D2_INTPTR)pLink->m_next > 0 ? pLink->m_next : 0;
 }
 
 D2Storm4167B0Strc::~D2Storm4167B0Strc()
@@ -1645,17 +1651,17 @@ D2Storm4167B0Strc::~D2Storm4167B0Strc()
 
 char* __fastcall sub_004167F0_LinkNext(D2StormLinkStrc* pLink)
 {
-    return (int)pLink->m_next > 0 ? pLink->m_next : 0;
+    return (D2_INTPTR)pLink->m_next > 0 ? pLink->m_next : 0;
 }
 
 char* __fastcall sub_00416820_LinkNext(D2StormLinkStrc* pLink)
 {
-    return (int)pLink->m_next > 0 ? pLink->m_next : 0;
+    return (D2_INTPTR)pLink->m_next > 0 ? pLink->m_next : 0;
 }
 
 char* __fastcall sub_00416830_LinkNext(D2StormLinkStrc* pLink)
 {
-    return (int)pLink->m_next > 0 ? pLink->m_next : 0;
+    return (D2_INTPTR)pLink->m_next > 0 ? pLink->m_next : 0;
 }
 
 char* __fastcall sub_00416840_LinkRawNext(D2StormLinkStrc* pLink)
@@ -1665,13 +1671,13 @@ char* __fastcall sub_00416840_LinkRawNext(D2StormLinkStrc* pLink)
 
 char* __fastcall sub_00416850_LinkNext(D2StormLinkStrc* pLink)
 {
-    return (int)pLink->m_next > 0 ? pLink->m_next : 0;
+    return (D2_INTPTR)pLink->m_next > 0 ? pLink->m_next : 0;
 }
 
 char* __fastcall sub_00416860_LinkPrev(D2StormLinkStrc* pLink)
 {
     D2StormLinkStrc* pPrev = pLink->m_prevlink->m_prevlink;
-    return (int)pPrev->m_next > 0 ? pPrev->m_next : 0;
+    return (D2_INTPTR)pPrev->m_next > 0 ? pPrev->m_next : 0;
 }
 
 char* __fastcall sub_00416880_LinkRawNext(D2StormLinkStrc* pLink)
@@ -1687,31 +1693,31 @@ D2Storm4168F0Strc::~D2Storm4168F0Strc()
 void __fastcall sub_004169F0_InitTerminator(D2StormListStrc* pList)
 {
     pList->m_terminator.m_prevlink = &pList->m_terminator;
-    pList->m_terminator.m_next = (char*)~(unsigned int)&pList->m_terminator;
+    pList->m_terminator.m_next = (char*)~(D2_UINTPTR)&pList->m_terminator;
 }
 
 void __fastcall sub_00416A00_InitTerminator(D2StormListStrc* pList)
 {
     pList->m_terminator.m_prevlink = &pList->m_terminator;
-    pList->m_terminator.m_next = (char*)~(unsigned int)&pList->m_terminator;
+    pList->m_terminator.m_next = (char*)~(D2_UINTPTR)&pList->m_terminator;
 }
 
 void __fastcall sub_00416A10_InitTerminator(D2StormListStrc* pList)
 {
     pList->m_terminator.m_prevlink = &pList->m_terminator;
-    pList->m_terminator.m_next = (char*)~(unsigned int)&pList->m_terminator;
+    pList->m_terminator.m_next = (char*)~(D2_UINTPTR)&pList->m_terminator;
 }
 
 void __fastcall sub_00416A20_InitTerminator(D2StormListStrc* pList)
 {
     pList->m_terminator.m_prevlink = &pList->m_terminator;
-    pList->m_terminator.m_next = (char*)~(unsigned int)&pList->m_terminator;
+    pList->m_terminator.m_next = (char*)~(D2_UINTPTR)&pList->m_terminator;
 }
 
 void __fastcall sub_00416A30_InitTerminator(D2StormListStrc* pList)
 {
     pList->m_terminator.m_prevlink = &pList->m_terminator;
-    pList->m_terminator.m_next = (char*)~(unsigned int)&pList->m_terminator;
+    pList->m_terminator.m_next = (char*)~(D2_UINTPTR)&pList->m_terminator;
 }
 
 int __fastcall sub_00416A90_TestField150(D2Storm416A90Strc* pRecord)
@@ -3714,8 +3720,8 @@ void __cdecl GAME_ExitForCinematic()
 // 0x0044DD90
 D2StormLinkStrc* D2StormLinkStrc::sub_0044DD90_NextLink(int nLinkOffset)
 {
-    if ((int)m_next < 0)
-        return (D2StormLinkStrc*)~(unsigned int)m_next;
+    if ((D2_INTPTR)m_next < 0)
+        return (D2StormLinkStrc*)~(D2_UINTPTR)m_next;
     if (nLinkOffset < 0)
         nLinkOffset = (char*)this - m_prevlink->m_next;
     return (D2StormLinkStrc*)(m_next + nLinkOffset);
@@ -3724,7 +3730,7 @@ D2StormLinkStrc* D2StormLinkStrc::sub_0044DD90_NextLink(int nLinkOffset)
 // 0x0044DDC0
 char* __fastcall sub_0044DDC0_LinkNext(D2StormLinkStrc* pLink)
 {
-    return (int)pLink->m_next > 0 ? pLink->m_next : 0;
+    return (D2_INTPTR)pLink->m_next > 0 ? pLink->m_next : 0;
 }
 
 // 0x0044DDD0
@@ -3742,7 +3748,7 @@ D2StormListAStrc* D2StormListArrayStrc::sub_0044DE10_At(unsigned int nIndex)
 // 0x0044DE30
 char* __fastcall sub_0044DE30_LinkNext(D2StormLinkStrc* pLink)
 {
-    return (int)pLink->m_next > 0 ? pLink->m_next : 0;
+    return (D2_INTPTR)pLink->m_next > 0 ? pLink->m_next : 0;
 }
 
 // 0x0044DE40
@@ -3761,8 +3767,8 @@ void __fastcall sub_0044DE50_ClearPair(PairStrc_0044DE50* pPair)
 // 0x0044DE60
 D2StormLinkStrc* D2StormLinkStrc::sub_0044DE60_NextLink(int nLinkOffset)
 {
-    if ((int)m_next < 0)
-        return (D2StormLinkStrc*)~(unsigned int)m_next;
+    if ((D2_INTPTR)m_next < 0)
+        return (D2StormLinkStrc*)~(D2_UINTPTR)m_next;
     if (nLinkOffset < 0)
         nLinkOffset = (char*)this - m_prevlink->m_next;
     return (D2StormLinkStrc*)(m_next + nLinkOffset);
@@ -3791,7 +3797,7 @@ void __fastcall sub_0044DEE0_ClearPair(PairStrc_0044DEE0* pPair)
 void __fastcall sub_0044DF00_InitTerminator(D2StormListStrc* pList)
 {
     pList->m_terminator.m_prevlink = &pList->m_terminator;
-    pList->m_terminator.m_next = (char*)~(unsigned int)&pList->m_terminator;
+    pList->m_terminator.m_next = (char*)~(D2_UINTPTR)&pList->m_terminator;
 }
 
 // 0x0044DF10
@@ -3806,7 +3812,7 @@ D2Warden47F930Strc::D2Warden47F930Strc()
 void __fastcall sub_0044DF20_InitTerminator(D2StormListStrc* pList)
 {
     pList->m_terminator.m_prevlink = &pList->m_terminator;
-    pList->m_terminator.m_next = (char*)~(unsigned int)&pList->m_terminator;
+    pList->m_terminator.m_next = (char*)~(D2_UINTPTR)&pList->m_terminator;
 }
 
 // 0x0044DF70
@@ -3934,21 +3940,21 @@ D2ChatStormListCStrc::D2ChatStormListCStrc()
 {
     m_linkoffset = 0;
     m_terminator.m_prevlink = &m_terminator;
-    m_terminator.m_next = (char*)~(unsigned int)&m_terminator;
+    m_terminator.m_next = (char*)~(D2_UINTPTR)&m_terminator;
 }
 
 D2ChatStormListDStrc::D2ChatStormListDStrc()
 {
     m_linkoffset = 0;
     m_terminator.m_prevlink = &m_terminator;
-    m_terminator.m_next = (char*)~(unsigned int)&m_terminator;
+    m_terminator.m_next = (char*)~(D2_UINTPTR)&m_terminator;
 }
 
 D2ChatStormListEStrc::D2ChatStormListEStrc()
 {
     m_linkoffset = 0xDDDDDDDD;
     m_terminator.m_prevlink = &m_terminator;
-    m_terminator.m_next = (char*)~(unsigned int)&m_terminator;
+    m_terminator.m_next = (char*)~(D2_UINTPTR)&m_terminator;
 }
 
 D2CommonStormSlotListAStrc::~D2CommonStormSlotListAStrc()
@@ -4570,7 +4576,7 @@ D2StormListAStrc::D2StormListAStrc(const D2StormListAStrc& source)
 {
     m_linkoffset = source.m_linkoffset;
     m_terminator.m_prevlink = &m_terminator;
-    m_terminator.m_next = (char*)~(unsigned int)&m_terminator;
+    m_terminator.m_next = (char*)~(D2_UINTPTR)&m_terminator;
 }
 
 inline void* __cdecl operator new(D2_SIZE_T nSize, void* pWhere) throw()
@@ -5179,7 +5185,7 @@ D2SGameDataArrayOwnerStrc::D2SGameDataArrayOwnerStrc(int nUnused)
 // 0x00451F10
 int __cdecl GAME_PushRegisterState()
 {
-    return SMsgPushRegisterState((int)WINDOW_GetWindow());
+    return SMsgPushRegisterState((D2_INTPTR)WINDOW_GetWindow());
 }
 
 // 0x00451F20

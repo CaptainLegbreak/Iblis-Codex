@@ -1,3 +1,6 @@
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 #include "D2Game.h"
 #include "D2GameTypes.h"
 #include "D2GameStrc.h"

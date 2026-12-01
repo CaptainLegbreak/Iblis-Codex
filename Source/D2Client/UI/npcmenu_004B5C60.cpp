@@ -5,6 +5,9 @@
 // wszGold zeroing (push esi; xor eax, eax at +0xCB), npcmenu.cpp's build clears eax first. The declarations it
 // uses are the same in both files, so the difference comes from npcmenu.cpp's surroundings, not this code.
 
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 #include "D2StatIds.h"
 #include "D2Client.h"
 #include "D2ClientFuncs.h"
@@ -45,7 +48,7 @@ class ListBoxImplementation;
 class ListBoxWrapper : public UIWidget
 {
 public:
-    ListBoxWrapper(int nX, int nY, int nWidth, int nHeight, int nArg10, int nArg14, int nArg18, int nArg1C,
+    ListBoxWrapper(int nX, int nY, int nWidth, int nHeight, int nArg10, int nArg14, int nArg18, D2_INTPTR nArg1C,
         int nArg20);                                                                                        // 0x004BF8F0
     virtual ~ListBoxWrapper();
     virtual void Draw();
@@ -72,7 +75,7 @@ extern "C" __declspec(dllimport) int __cdecl wsprintfA(char* szDest, const char*
 
 D2UnitStrc* __fastcall sub_00463DD0();                                                             // 0x00463DD0
 // build: symbol ?DIALOG_CreateDialog@* 0x004B7EB0
-D2ClientDialogStrc* __fastcall DIALOG_CreateDialog(int nArg1, int nArg2, int nArg8, int nArgC, int nArg10, int nArg14,
+D2ClientDialogStrc* __fastcall DIALOG_CreateDialog(int nArg1, int nArg2, D2_INTPTR nArg8, D2_INTPTR nArgC, int nArg10, int nArg14,
     int nArg18, int nArg1C, int nArg20, int nArg24, int nArg28);                                            // 0x004B7EB0
 // build: symbol ?DIALOG_AddTextLine@* 0x004B85F0
 void __fastcall DIALOG_AddTextLine(D2ClientDialogStrc* pDialog, const Unicode* wszText, int nArg8, int nArgC,
@@ -104,7 +107,7 @@ int __cdecl NPCMENU_ShowMainMenu()
     }
 
     gtNpcMenu.pHireDialog = DIALOG_CreateDialog((gnScreenWidth - 0x1EA) / 2, gnAutomapHeight / 2 - 0xC3,
-        (int)NPCMENU_CloseHireDialog, 0, 0, 0, 0, 0x1EA, 0x15E, 0, 1);
+        (D2_INTPTR)NPCMENU_CloseHireDialog, 0, 0, 0, 0, 0x1EA, 0x15E, 0, 1);
     ROSTER_SetCtrlState(gtNpcMenu.pHireDialog, 1);
 
     Unicode wszGold[300];
@@ -114,7 +117,7 @@ int __cdecl NPCMENU_ShowMainMenu()
     DIALOG_AddTextLine(gtNpcMenu.pHireDialog, D2LANG_GetStringFromTblIndex(0xD48), 0x13B, 0, 0, 1, NPCMENU_CloseHireDialog, 1);
 
     gtNpcMenu.pListBox = new ListBoxWrapper((gnScreenWidth - 0x1EA) / 2, gnAutomapHeight / 2 - 0xA0, 0x1EA,
-        0x118, 6, 0, 1, (int)NPCMENU_HireMercHandler, 0);
+        0x118, 6, 0, 1, (D2_INTPTR)NPCMENU_HireMercHandler, 0);
     if (!gtNpcMenu.pListBox)
     {
         NPCMENU_CloseHireDialog();

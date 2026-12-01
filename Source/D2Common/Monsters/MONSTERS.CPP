@@ -1,3 +1,6 @@
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 #include "D2MonsterIds.h"
 #include "D2CmpTileRecord.h"
 #include "D2GameTypes.h"
@@ -319,7 +322,7 @@ int __stdcall MONSTERS_GetSpawnMode_XY(D2UnitStrc* pMonster, int bFromMonster, i
 }
 
 // 0x0063EBC0
-void __stdcall D2COMMON_11062_Return(int nUnused1, int nUnused2)
+void __stdcall D2COMMON_11062_Return(D2_INTPTR nUnused1, int nUnused2)
 {
 }
 

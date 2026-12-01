@@ -2,6 +2,9 @@
 // D2Common's exports that the other modules call and D2CommonApi.h doesn't declare. A separate header because
 // adding to D2CommonApi.h clashes with private copies in its includers; included only by the units that use it.
 
+#ifndef D2_UINTPTR
+#define D2_UINTPTR unsigned int
+#endif
 struct D2PoolSystemStrc;
 struct B25DistancePath;
 struct B25Path;
@@ -200,7 +203,7 @@ D2StatListStrc* __stdcall STATLIST_GetStatListFromFlag(D2StatListStrc* pStatList
 D2StatListStrc* __stdcall STATLIST_GetStatListFromUnitAndFlag(D2UnitStrc* pUnit, int nFlag); // 0x00625760
 D2UnitStrc* __stdcall STATLIST_GetOwner(D2UnitStrc* pUnit, int* pStatNotDynamic); // 0x00625820
 int __stdcall STATLIST_GetTotalStatValue_Layer0(D2StatListStrc* pStatListEx, int nStatId); // 0x00625A50
-extern "C" void __stdcall STATLIST_SetStatRemoveCallback(Obj00625CE0* pObj, unsigned int dwValue); // 0x00625CE0
+extern "C" void __stdcall STATLIST_SetStatRemoveCallback(Obj00625CE0* pObj, D2_UINTPTR dwValue); // 0x00625CE0
 int __stdcall STATLIST_GetMaxManaFromUnit(D2UnitStrc* pUnit); // 0x00625D60
 int __stdcall STATLIST_GetMaxStaminaFromUnit(D2UnitStrc* pUnit); // 0x00625DB0
 int __stdcall STATLIST_GetMaxDurabilityFromUnit(D2UnitStrc* pUnit); // 0x00625E00

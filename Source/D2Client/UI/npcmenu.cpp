@@ -1,3 +1,6 @@
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 #include "D2MissileIds.h"
 #include "D2ItemTypes.h"
 #include "D2StatIds.h"
@@ -1701,9 +1704,9 @@ D2BitBufferStrc* __cdecl MONSTER_GetQuestFlags()
 }
 
 // 0x004B32E0
-int __cdecl MONSTER_GetGameQuestFlags()
+D2_INTPTR __cdecl MONSTER_GetGameQuestFlags()
 {
-    return (int)gtNpcMenu.pGameQuestFlags;
+    return (D2_INTPTR)gtNpcMenu.pGameQuestFlags;
 }
 
 // 0x004B32F0

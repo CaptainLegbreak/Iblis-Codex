@@ -8,6 +8,9 @@
 // UI/UseItem.cpp, UNIT/Item.cpp and UNIT/UnitSnd.cpp. Their code depends on how many declarations
 // precede it, and a header that grows changes that.
 
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 struct D2PoolSystemStrc;
 struct D2ClientEntryStrc;
 struct D2GSPacketSrv26;
@@ -461,7 +464,7 @@ int __cdecl DLIGHTMAP_GetRenderMode(); // 0x00477730
 int __cdecl UNITMODE_GetPlayerLevelId(); // 0x00481780
 int __cdecl SOUNDHDR_GetSongMin(); // 0x004817F0
 int __cdecl SOUNDHDR_GetSongMax(); // 0x00481800
-int __cdecl sub_00481810(); // 0x00481810
+D2_INTPTR __cdecl sub_00481810(); // 0x00481810
 D2SoundEnvironTxtStrc* __fastcall SOUNDHDR_GetSoundEnvironTxtRecord(int nEnvironId); // 0x00481920
 int __cdecl TEXT_CloseMessageLogCallback(); // 0x004A0030
 void __cdecl TEXT_CloseTextUnit(); // 0x004A0880
@@ -599,7 +602,7 @@ void __stdcall GFXUTIL_SetMotionVectorA(D2UnitStrc* pUnit, int nX, int nY, int n
 void __stdcall GFXUTIL_SetMotionVectorB(D2UnitStrc* pUnit, int nX, int nY, int nZ, int bShift); // 0x004DA200
 int __fastcall GFXUTIL_InitUnitCelContext(D2GfxDataStrc* pToken, D2UnitStrc* pUnit, int nArg34, int nArg40, int nArg0, int* pItemId, unsigned char nComponent, int nMode); // 0x004DBB50
 int __fastcall SOUNDINST_GetStringSound(unsigned short nStringId); // 0x004E0650
-void __fastcall SKILLDESC_InitCappedChargedPath(D2UnitStrc* pMissile, int nSeedOffset); // 0x004E2ED0
+void __fastcall SKILLDESC_InitCappedChargedPath(D2UnitStrc* pMissile, D2_INTPTR nSeedOffset); // 0x004E2ED0
 unsigned short __fastcall SKILLDESC_GetSkillDescStringId(int skillId, int stringIndex); // 0x004E6CE0
 void __fastcall SKILLDESC_SetSkillPopUpText(D2UnitStrc* pUnit, int nSkillId, int nArg3, int nArg4, int nArg5, int nX, int nY); // 0x004EF990
 int __fastcall SKILLDESC_GetSkillParamTwo(int nSkillId); // 0x004EFC20
@@ -774,7 +777,7 @@ int __fastcall SKILLS_CreateMissileAtTarget(D2UnitStrc* pUnit,int nSkillId,int n
 int __fastcall SKILLS_FindEventFrame(D2UnitStrc* pUnit); // 0x004C9D70
 int __fastcall SKILLS_CltDoCharge(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel); // 0x004C9DB0
 int __fastcall SKILLS_TickEvent(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel); // 0x004CA030
-int __fastcall SKILLS_TriggerSkillOnUnit(void* pArg1, int nArg2, int nArg3, int nArg4, int nArg5); // 0x004CA200
+int __fastcall SKILLS_TriggerSkillOnUnit(void* pArg1, int nArg2, int nArg3, D2_INTPTR nArg4, int nArg5); // 0x004CA200
 int __fastcall SKILLS_DoSkillAtPosition(void* pArg1, int nArg2, int nArg3, int nArg4, int nArg5, int nArg6); // 0x004CA230
 void __cdecl SKILLS_ResetLevelSpeech(); // 0x004CA280
 void* __fastcall UNITSND_GetLinkFirst(D2UnitStrc* pUnit); // 0x004CA990
@@ -835,7 +838,7 @@ int __cdecl SOUNDINST_ToggleSoundMode12(); // 0x004E0140
 int __fastcall SOUNDINST_PickNpcSound(D2UnitStrc* pUnit, int nType); // 0x004E0590
 void __fastcall SOUNDINST_SetNpcSpeechAudio(int nValue); // 0x004E0690
 int __fastcall PLRSKILLS_FireAtTarget(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel); // 0x004E1B10
-void __fastcall MISSILE_CltInitDiabWall(D2UnitStrc* pMissile, int nInitSeed); // 0x004E1C80
+void __fastcall MISSILE_CltInitDiabWall(D2UnitStrc* pMissile, D2_INTPTR nInitSeed); // 0x004E1C80
 void __fastcall SKILLS_SetMissileFrames(D2UnitStrc* pMissile, int nDivisor); // 0x004E3170
 void __fastcall sub_004E4020_Nop(D2UnitStrc* pUnit); // 0x004E4020
 float __stdcall GFXUTIL_VectorLength(float fX, float fY); // 0x004E4130
@@ -854,8 +857,8 @@ int __fastcall SKILLDESC_CreateMissileVolley(D2UnitStrc* pUnit, int nCount, int 
 int __fastcall SKILLDESC_GetCltMissileId(D2UnitStrc* pUnit, int nSkillId); // 0x004F21B0
 int __fastcall SKILLSMON_StartStateList(D2UnitStrc* pUnit, int nSkillId, int nArg); // 0x004F2450
 void __fastcall SKILLDESC_MissileScatter(D2UnitStrc* pUnit, int nSeed, int nMissile, int nX, int nY, int nRadius, int nSkillId, int nSkillLevel); // 0x004F28A0
-void __fastcall SKILLDESC_MissileInit(D2UnitStrc* pMissile, int nSeed); // 0x004F2AC0
-void __fastcall SKILLDESC_InitCurvingMissilePath(D2UnitStrc* pMissile, int nInitSeed); // 0x004F2BE0
+void __fastcall SKILLDESC_MissileInit(D2UnitStrc* pMissile, D2_INTPTR nSeed); // 0x004F2AC0
+void __fastcall SKILLDESC_InitCurvingMissilePath(D2UnitStrc* pMissile, D2_INTPTR nInitSeed); // 0x004F2BE0
 int __fastcall SKILLDESC_CreateCorpseExplosionMissiles(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel, int nX, int nY, int nMonsterId); // 0x004F3A60
 int __fastcall SKILLDESC_GetMonSkillSound(D2UnitStrc* pUnit, int nSkillId); // 0x004F4F40
 
@@ -996,7 +999,7 @@ extern int gnWeatherSoundHandle; // 0x007C8C84
 extern "C" int __cdecl PLAYER_GetScreenOffsetX(); // 0x0045AFC0
 extern "C" int __cdecl PLAYER_GetScreenOffsetY(); // 0x0045AFD0
 D2UnitGfxDataStrc* __fastcall CUNIT_GetGfxData(D2UnitStrc* pUnit); // 0x00463E10
-int __fastcall GFX_GetNodeValue(D2UnitStrc* pUnit, int nMode); // 0x0046E570
+D2_INTPTR __fastcall GFX_GetNodeValue(D2UnitStrc* pUnit, int nMode); // 0x0046E570
 void __cdecl CHAT_RecallChatLine(); // 0x0047B9C0
 extern int gnCofMemoryUsed; // 0x007A8918
 struct D2AreaScanStrc;

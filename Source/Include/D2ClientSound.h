@@ -2,6 +2,9 @@
 // Client: sounds.txt records (compiled columns plus the sound cache's runtime fields), the SoundHdr API and the
 // sound units' unit list node.
 
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 #include "D2Check.h"
 
 struct AsyncData;
@@ -35,7 +38,7 @@ struct D2SoundsTxt
     int anRecent[2]; // 0x64
     void* pData; // 0x6C
     unsigned int nSize; // 0x70
-    int unk0x74[2]; // 0x74
+    D2_INTPTR unk0x74[2]; // 0x74
     int dwLastUse; // 0x7C
     unsigned char nBlocks; // 0x80
     char bFailed; // 0x81

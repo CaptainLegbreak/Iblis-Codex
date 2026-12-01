@@ -1,3 +1,6 @@
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 #include "D2LanguageNames.h"
 #include "D2StatIds.h"
 #include "D2Client.h"
@@ -48,7 +51,7 @@ unsigned int __cdecl DLIGHTMAP_GetSoundTick(); // 0x00481820
 
 D2ClientSoundStrc* __stdcall SOUNDINST_FindOldestEntry(int nGroup, D2UnitStrc* pUnit, D2ClientSoundStrc* pExclude); // 0x004B9690
 
-void __fastcall UNITSND_RemoveUnitHint(D2UnitStrc* pUnit, int nHandle); // 0x004CA8D0
+void __fastcall UNITSND_RemoveUnitHint(D2UnitStrc* pUnit, D2_INTPTR nHandle); // 0x004CA8D0
 
 void __fastcall SOUNDINST_UpdateSoundSlot(void* pStream); // 0x004DFC20
 
@@ -519,7 +522,7 @@ int __cdecl SOUNDINST_IsSongPlaying()
 }
 
 // 0x004B9CA0
-int __fastcall SOUNDINST_GetSoundIdByHandle(int nKey)
+int __fastcall SOUNDINST_GetSoundIdByHandle(D2_INTPTR nKey)
 {
     if (nKey)
     {
@@ -1124,13 +1127,13 @@ static void SOUNDINST_RefreshHint(D2ClientSoundStrc* pSound)
 void __fastcall SOUNDINST_UpdateUnitHint(D2UnitStrc* pUnit, D2UnitStrc* pOther, int bForce)
 {
     D2_ASSERT(pUnit && pOther, 0xCE);
-    UNITSND_RemoveUnitHint(pOther, (int)pUnit);
+    UNITSND_RemoveUnitHint(pOther, (D2_INTPTR)pUnit);
     D2SoundNodeStrc* pNode;
     D2ClientSoundStrc* pSound;
     for (pNode = gpSoundList_007C5458; pNode; pNode = pNode->pNext)
     {
         pSound = pNode->pSound;
-        if (pSound->nHandle == (int)pUnit)
+        if (pSound->nHandle == (D2_INTPTR)pUnit)
             break;
     }
     if (!pNode)

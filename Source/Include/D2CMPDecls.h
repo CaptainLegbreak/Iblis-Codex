@@ -1,6 +1,9 @@
 #pragma once
 // D2CMP's exports that the other modules call; included only by the units that use it.
 
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 struct CELLIST;
 struct D2CelFileStrc;
 struct D2CelStrc;
@@ -60,7 +63,7 @@ int __fastcall FindTileGetTiles(D2TileLibraryHashStrc* pHash, D2TileLibraryEntry
 void __fastcall RawBuildCelFile(CELLIST* pList, D2CelFileStrc* pCelFile); // 0x0060D190
 int __fastcall CmpScanRun(unsigned char nValue, const unsigned char* pData, const unsigned char* pEnd, int nMax, int* pbRunReachedEnd, int* pbRestReachedEnd); // 0x0060D310
 void __fastcall SubTileEncodeFloor(D2GlideTileStrc* pRecord); // 0x0060DB20
-void __stdcall sub_0066A250(int nUnused1); // 0x0066A250
+void __stdcall sub_0066A250(D2_INTPTR nUnused1); // 0x0066A250
 extern unsigned char gaItemShiftMaps[9][105][256]; // 0x008ADBB8
 extern unsigned int gnPaletteEnd; // 0x008E902C
 extern int ganSquareTable[511]; // 0x008E9034

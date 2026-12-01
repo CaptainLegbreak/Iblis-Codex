@@ -1,3 +1,6 @@
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 #include "D2Structs.h"
 #include "D2Path.h"
 #include "D2Drlg.h"
@@ -484,7 +487,7 @@ void __stdcall DRLGLOGIC_AssignCoordListsForGrids(D2DrlgRoomStrc* pDrlgRoom, D2D
                 {
                     for (int i = pRoomCoordList->pBox[0].left; i < pRoomCoordList->pBox[0].right; ++i)
                     {
-                        DRLGGRID_AlterGridFlag(&pDrlgCoordList->pIndexY, i, nTmpHeight, (int)pRoomCoordList, FLAG_OPERATION_OVERWRITE);
+                        DRLGGRID_AlterGridFlag(&pDrlgCoordList->pIndexY, i, nTmpHeight, (D2_INTPTR)pRoomCoordList, FLAG_OPERATION_OVERWRITE);
                     }
                 }
 

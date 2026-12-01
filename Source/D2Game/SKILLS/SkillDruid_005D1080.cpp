@@ -1,3 +1,6 @@
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 #include "D2GameEvents.h"
 #include "D2MissileIds.h"
 #include "D2StateIds.h"
@@ -61,7 +64,7 @@ extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x0
 
 
 
-typedef void(__fastcall* MissileInitFunc)(D2UnitStrc* pMissile, int nInitSeed);
+typedef void(__fastcall* MissileInitFunc)(D2UnitStrc* pMissile, D2_INTPTR nInitSeed);
 
 
 

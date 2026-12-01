@@ -1,3 +1,6 @@
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 #include "D2Client.h"
 #include "D2ClientFuncs.h"
 
@@ -54,7 +57,7 @@ int __fastcall SKILLS_NeedTarget(D2UnitStrc* pUnit, int nSkillId, int nSkillLeve
 }
 
 // 0x004E1C80
-void __fastcall MISSILE_CltInitDiabWall(D2UnitStrc* pMissile, int nInitSeed)
+void __fastcall MISSILE_CltInitDiabWall(D2UnitStrc* pMissile, D2_INTPTR nInitSeed)
 {
     if (pMissile)
     {

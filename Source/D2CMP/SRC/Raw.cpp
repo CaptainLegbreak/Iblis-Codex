@@ -1,3 +1,6 @@
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 #include "D2CmpTypes.h"
 #include "D2CmpCelFile.h"
 #include "CELLIST.h"
@@ -13,8 +16,8 @@ void __fastcall RawBuildCelFile(CELLIST* pList, D2CelFileStrc* pCelFile)
     unsigned int nPerDir = pList->nCount / pList->nDirections;
     unsigned int nFrame = 0;
 
-    for (TCELENTRY* pEntry = (TCELENTRY*)((((int)pList->tList.m_terminator.m_next <= 0) - 1) & (int)pList->tList.m_terminator.m_next);
-         (int)pEntry > 0; pEntry = pEntry->m_link.RawNext())
+    for (TCELENTRY* pEntry = (TCELENTRY*)((((D2_INTPTR)pList->tList.m_terminator.m_next <= 0) - 1) & (D2_INTPTR)pList->tList.m_terminator.m_next);
+         (D2_INTPTR)pEntry > 0; pEntry = pEntry->m_link.RawNext())
     {
         unsigned int nLength = pEntry->nHeight * pEntry->nWidth * 3;
         D2CelStrc* pFrame = (D2CelStrc*)FOG_Alloc(nLength + 0x23, ".\\SRC\\Raw.cpp", 0x22, 0);

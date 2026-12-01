@@ -1,3 +1,6 @@
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 #include "D2LanguageNames.h"
 // build: symbol _gaszLanguageNames 0x00727E70
 
@@ -336,7 +339,7 @@ D2UnitStrc* __fastcall sub_M109_Emit_004C9D50(D2UnitStrc* pUnit, int nUnitId)
 }
 
 // 0x004CA200
-int __fastcall SKILLS_TriggerSkillOnUnit(void* pArg1, int nArg2, int nArg3, int nArg4, int nArg5)
+int __fastcall SKILLS_TriggerSkillOnUnit(void* pArg1, int nArg2, int nArg3, D2_INTPTR nArg4, int nArg5)
 {
     if (pArg1 && nArg4)
     {

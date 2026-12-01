@@ -1,3 +1,6 @@
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 struct D2SoundEnvironTxtStrc;
 struct D2ElemDamageStatsStrc;
 // Pinned above the includes (docs/declaration-order.md): 0x004E89A0 reloads its two output pointers in an order that
@@ -4179,7 +4182,7 @@ static inline int CLIENTS_GetUnitYInline(D2UnitStrc* pUnit)
 }
 
 // 0x004F2AC0
-void __fastcall SKILLDESC_MissileInit(D2UnitStrc* pMissile, int nSeed)
+void __fastcall SKILLDESC_MissileInit(D2UnitStrc* pMissile, D2_INTPTR nSeed)
 {
     if (!pMissile)
     {
@@ -4203,7 +4206,7 @@ void __fastcall SKILLDESC_MissileInit(D2UnitStrc* pMissile, int nSeed)
 
 
 // 0x004F2BE0
-void __fastcall SKILLDESC_InitCurvingMissilePath(D2UnitStrc* pMissile, int nInitSeed)
+void __fastcall SKILLDESC_InitCurvingMissilePath(D2UnitStrc* pMissile, D2_INTPTR nInitSeed)
 {
     if (!pMissile)
     {

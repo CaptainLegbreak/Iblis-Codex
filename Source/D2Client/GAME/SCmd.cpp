@@ -1,3 +1,6 @@
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 #ifdef _WIN64
 #include <intrin.h>
 #endif
@@ -200,7 +203,7 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(); // 0x00
 
 
 
-void __fastcall CUNIT_SetPlayerUnit(int nArg); // 0x00463D90
+void __fastcall CUNIT_SetPlayerUnit(D2_INTPTR nArg); // 0x00463D90
 
 enum D2C_F23Constants
 {
@@ -1060,7 +1063,7 @@ void __fastcall SCMD_HandleGameHandshake(D2PacketSize06Strc* pPacket)
     const int nUnitGUID = pPacket->nUnitGUID;
     D2UnitStrc* pUnit = CUNIT_FindClientUnit(nUnitGUID, pPacket->nUnitType);
     if (pUnit)
-        CUNIT_SetPlayerUnit((int)pUnit);
+        CUNIT_SetPlayerUnit((D2_INTPTR)pUnit);
     sub_0046F360_Empty();
 }
 
@@ -1910,7 +1913,7 @@ void __fastcall SCMD_HandleTriggerSkillOnUnit(const D2GSPacketSrv99* pPacket)
         D2UnitStrc* pTarget = CUNIT_FindClientUnit(pPacket->nUnitGUID, pPacket->nUnitType);
         if (pTarget)
         {
-            SKILLS_TriggerSkillOnUnit(pUnit, pPacket->nSkillId, pPacket->nSkillLevel, (int)pTarget, pPacket->nItemEffect);
+            SKILLS_TriggerSkillOnUnit(pUnit, pPacket->nSkillId, pPacket->nSkillLevel, (D2_INTPTR)pTarget, pPacket->nItemEffect);
         }
     }
 }

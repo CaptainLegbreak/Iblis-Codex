@@ -1,3 +1,9 @@
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
+#ifndef D2_UINTPTR
+#define D2_UINTPTR unsigned int
+#endif
 #include "D2CMP.h"
 
 #include "D2CmpTileRecord.h"
@@ -807,8 +813,8 @@ struct D2StormChunkLinkStrc
 
     D2StormChunkLinkStrc* NextLink(int nLinkOffset)
     {
-        if ((int)m_next < 0)
-            return (D2StormChunkLinkStrc*)~(unsigned int)m_next;
+        if ((D2_INTPTR)m_next < 0)
+            return (D2StormChunkLinkStrc*)~(D2_UINTPTR)m_next;
         if (nLinkOffset < 0)
             nLinkOffset = (char*)this - m_prevlink->m_next;
         return (D2StormChunkLinkStrc*)(m_next + nLinkOffset);
@@ -879,13 +885,13 @@ struct D2StormDeadListStrc
     {
         m_linkoffset = 0xDDDDDDDD;
         m_terminator.m_prevlink = &m_terminator;
-        m_terminator.m_next = (char*)~(unsigned int)&m_terminator;
+        m_terminator.m_next = (char*)~(D2_UINTPTR)&m_terminator;
     }
     D2StormDeadListStrc(const D2StormDeadListStrc& source)
     {
         m_linkoffset = source.m_linkoffset;
         m_terminator.m_prevlink = &m_terminator;
-        m_terminator.m_next = (char*)~(unsigned int)&m_terminator;
+        m_terminator.m_next = (char*)~(D2_UINTPTR)&m_terminator;
     }
 };
 
@@ -1344,7 +1350,7 @@ void __stdcall CelFileNormalize(D2CelFileStrc* pFile, D2CelFileStrc** ppOutFile,
         D2CelStrc** ppCels = pFile->pCels;
         do
         {
-            *ppCels = (D2CelStrc*)((char*)*ppCels + (unsigned int)pFile);
+            *ppCels = (D2CelStrc*)((char*)*ppCels + (D2_UINTPTR)pFile);
             (*ppCels)->pBlockPixelData = pBlock;
             ++i;
             ++pBlock;
@@ -1455,7 +1461,7 @@ int __stdcall CelGetRawData(CellTable* p, int nDirection, int nIndex, void* pDst
 // 0x00600C60
 int __fastcall DATATBLS_CallFree(void* pMemory)
 {
-    return HELL_FindLowestSetBit((unsigned int)pMemory);
+    return HELL_FindLowestSetBit((D2_UINTPTR)pMemory);
 }
 
 
@@ -1774,8 +1780,8 @@ int TSHashTable<CELLIST, HASHKEY_NONE>::MonitorFullness(unsigned int slot)
     else
         m_fullnessIndicator = 0;
     TSLink<CELLIST>* const terminator = &listarray[slot].m_terminator;
-    CELLIST* const head = (int)terminator->m_next <= 0 ? 0 : terminator->m_next;
-    for (CELLIST* ptr = head; (int)ptr > 0; )
+    CELLIST* const head = (D2_INTPTR)terminator->m_next <= 0 ? 0 : terminator->m_next;
+    for (CELLIST* ptr = head; (D2_INTPTR)ptr > 0; )
     {
         ++m_fullnessIndicator;
         if (m_fullnessIndicator > 13)
@@ -2345,7 +2351,7 @@ void __stdcall CelCompressDestroy(unsigned int hCelList)
     HLOCKEDCELLIST__* hLock;
     CELLIST* pList = gCelListTable.Lock((HCELLIST__*)hCelList, &hLock, 0);
     TCELENTRY* pHead = pList->tList.Head();
-    for (TCELENTRY* pEntry = pHead; (int)pEntry > 0; pEntry = pEntry->m_link.RawNext())
+    for (TCELENTRY* pEntry = pHead; (D2_INTPTR)pEntry > 0; pEntry = pEntry->m_link.RawNext())
     {
         FOG_Free(pEntry->pData, ".\\SRC\\CelCmp.cpp", 588, 0);
     }
@@ -2427,7 +2433,7 @@ unsigned int __stdcall CelCompressCreate(int nType, unsigned int nDirections, in
         }
     }
     gCelListTable.SyncLeaveLock(hLock);
-    return (unsigned int)hHandle;
+    return (D2_UINTPTR)hHandle;
 }
 
 
@@ -2493,8 +2499,8 @@ D2StormListEStrc* D2StormListEArrayStrc::sub_0060E110_At(unsigned int nIndex)
 // 0x0060E170
 D2StormLinkStrc* D2StormLinkStrc::sub_0060E170_NextLink(int nLinkOffset)
 {
-    if ((int)m_next < 0)
-        return (D2StormLinkStrc*)~(unsigned int)m_next;
+    if ((D2_INTPTR)m_next < 0)
+        return (D2StormLinkStrc*)~(D2_UINTPTR)m_next;
     if (nLinkOffset < 0)
         nLinkOffset = (char*)this - m_prevlink->m_next;
     return (D2StormLinkStrc*)(m_next + nLinkOffset);
@@ -2510,8 +2516,8 @@ void __fastcall sub_0060E1B0(PairStrc_0060E1B0* pPair)
 // 0x0060E1C0
 D2StormLinkStrc* D2StormLinkStrc::sub_0060E1C0_NextLink(int nLinkOffset)
 {
-    if ((int)m_next < 0)
-        return (D2StormLinkStrc*)~(unsigned int)m_next;
+    if ((D2_INTPTR)m_next < 0)
+        return (D2StormLinkStrc*)~(D2_UINTPTR)m_next;
     if (nLinkOffset < 0)
         nLinkOffset = (char*)this - m_prevlink->m_next;
     return (D2StormLinkStrc*)(m_next + nLinkOffset);
@@ -2793,7 +2799,7 @@ int __stdcall sub_0066A240(int nUnused1, int nUnused2)
 }
 
 // 0x0066A250
-void __stdcall sub_0066A250(int nUnused1)
+void __stdcall sub_0066A250(D2_INTPTR nUnused1)
 {
 }
 
@@ -2953,7 +2959,7 @@ void __fastcall D2CMPTileCacheFreeProject(D2TileLibraryHeaderStrc* pLibrary)
 template<>
 inline CELLIST* TSHashTable<CELLIST, HASHKEY_NONE>::InternalFind(unsigned int hashval, const HASHKEY_NONE& key)
 {
-    for (CELLIST* ptr = m_slotlistarray[hashval & m_slotmask].Head(); _ReadWriteBarrier(), (int)ptr > 0; ptr = m_slotlistarray[hashval & m_slotmask].Link(ptr)->RawNext())
+    for (CELLIST* ptr = m_slotlistarray[hashval & m_slotmask].Head(); _ReadWriteBarrier(), (D2_INTPTR)ptr > 0; ptr = m_slotlistarray[hashval & m_slotmask].Link(ptr)->RawNext())
     {
         if (ptr->m_hashval == hashval)
             return ptr;

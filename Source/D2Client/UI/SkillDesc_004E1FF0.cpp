@@ -1,3 +1,6 @@
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 #include "D2MissileIds.h"
 #include "D2ItemTypes.h"
 #include "D2StateIds.h"
@@ -331,7 +334,7 @@ int __fastcall SKILLDESC_CltDoWeaponOrSkillMissile(D2UnitStrc* pUnit, int nSkill
 }
 
 // 0x004E2ED0
-void __fastcall SKILLDESC_InitCappedChargedPath(D2UnitStrc* pMissile, int nSeedOffset)
+void __fastcall SKILLDESC_InitCappedChargedPath(D2UnitStrc* pMissile, D2_INTPTR nSeedOffset)
 {
     if (!pMissile)
     {

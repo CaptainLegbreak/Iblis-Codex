@@ -1,3 +1,6 @@
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 #include "D2LanguageNames.h"
 #include "D2Client.h"
 #include "D2ClientFuncs.h"
@@ -136,7 +139,7 @@ static void __stdcall TEXT_SetHoverText(int nLangId, const char* szText, D2UnitS
 
 
 // build: symbol ?DIALOG_CreateDialog@* 0x004B7EB0
-D2ClientDialogStrc* __fastcall DIALOG_CreateDialog(int nArg1, int nArg2, int nArg8, int nArgC, int nArg10, int nArg14,
+D2ClientDialogStrc* __fastcall DIALOG_CreateDialog(int nArg1, int nArg2, D2_INTPTR nArg8, D2_INTPTR nArgC, int nArg10, int nArg14,
     int nArg18, int nArg1C, int nArg20, int nArg24, int nArg28); // 0x004B7EB0
 
 
@@ -1398,12 +1401,12 @@ void __cdecl TEXT_DrawKeyConfigPanel()
 
 
 // 0x004A59D0
-int __stdcall TEXT_KeyConfigWheelMsg(SMSGHANDLER_PARAMS* pMsg)
+D2_INTPTR __stdcall TEXT_KeyConfigWheelMsg(SMSGHANDLER_PARAMS* pMsg)
 {
     if (GAME_IsExitPending())
     {
         pMsg->bReturn = 0;
-        return (int)pMsg;
+        return (D2_INTPTR)pMsg;
     }
 
     int nDuration = (short)pMsg->wParamHigh / 120;

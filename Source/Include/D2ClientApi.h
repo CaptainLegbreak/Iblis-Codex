@@ -1,6 +1,9 @@
 #pragma once
 // D2Client's exports that the other modules call; included only by the units that use it.
 
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 struct D2ActiveRoomStrc;
 struct D2AutomapLayerStrc;
 struct D2ByteRecordStrc;
@@ -124,7 +127,7 @@ void __fastcall MISSILE_CltDoDefault(D2UnitStrc* pMissile); // 0x004CD390
 D2UnitStrc* __fastcall MISSILE_CreateClientMissile(D2MissileStrc* pMissileParams); // 0x004CD540
 void __fastcall MISSILE_CltDoCommon(D2UnitStrc* pMissile); // 0x004D30C0
 D2RosterInfoStrc* __fastcall GFXUTIL_GetNextRosterInfo(D2RosterInfoStrc* pRosterInfo); // 0x004DC0B0
-void __fastcall SKILLDESC_InitCappedChargedPath(D2UnitStrc* pMissile, int nSeedOffset); // 0x004E2ED0
+void __fastcall SKILLDESC_InitCappedChargedPath(D2UnitStrc* pMissile, D2_INTPTR nSeedOffset); // 0x004E2ED0
 extern "C" void __cdecl SKILLDESC_ResetEnvironSounds(); // 0x004E4280
 int __fastcall SKILLDESC_ValidateMonsterId(int nMonsterId); // 0x004E6C50
 int __fastcall SKILLDESC_GetSkillParamFive(int nSkillId); // 0x004E6C70

@@ -1,3 +1,6 @@
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 #include "D2GameEvents.h"
 #include "D2ObjectIds.h"
 #include "D2MissileIds.h"
@@ -55,7 +58,7 @@ unsigned int __fastcall ITEMS_RollLimitedRandomNumber(D2SeedStrc* pSeed, int nMa
 static void __stdcall QUESTSFX_MainHandler(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSize, int nDelayMin, int nDelayMax, int bCheckIfUndead);
 
 
-typedef void (__fastcall* MissileInitFunc)(D2UnitStrc* pMissile, int nArg);
+typedef void (__fastcall* MissileInitFunc)(D2UnitStrc* pMissile, D2_INTPTR nArg);
 
 
 enum D2C_P11QuestsFxConstants

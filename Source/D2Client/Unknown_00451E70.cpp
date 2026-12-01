@@ -1,3 +1,6 @@
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 #include "D2LanguageNames.h"
 // build: symbol _gaszLanguageNames 0x0070F7A4
 
@@ -35,7 +38,7 @@ extern "C" const char gszEmptyAssertText; // 0x006CC837
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 extern D2MsgHandlerEntryStrc gaWindowMsgHandlers[4]; // 0x0070F7E4
 void __fastcall SCMD_UnregisterMsgHandler(void* hWnd, int nType, int nId, SMSGHANDLER pfnHandler); // 0x00451D10
-void __fastcall SCMD_RegisterMsgHandlers(int hWnd, D2MsgHandlerEntryStrc* pTable, unsigned int nCount); // 0x00451DB0
+void __fastcall SCMD_RegisterMsgHandlers(D2_INTPTR hWnd, D2MsgHandlerEntryStrc* pTable, unsigned int nCount); // 0x00451DB0
 
 
 
@@ -261,8 +264,8 @@ void __fastcall AUTOMAP_UnregisterHandlerTable(void* hWnd, D2MsgHandlerEntryStrc
 int __fastcall SCMD_RegisterWindowHandlers(void* hWnd)
 {
     D2_ASSERT(hWnd, 0x178);
-    SCMD_RegisterMsgHandlers((int)hWnd, gaWindowMsgHandlers, 4);
-    SMsgPushRegisterState((int)hWnd);
+    SCMD_RegisterMsgHandlers((D2_INTPTR)hWnd, gaWindowMsgHandlers, 4);
+    SMsgPushRegisterState((D2_INTPTR)hWnd);
     return 1;
 }
 

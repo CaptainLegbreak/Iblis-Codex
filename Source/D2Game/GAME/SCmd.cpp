@@ -205,7 +205,7 @@ int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char*
 
 extern "C" const char gszSCmdSourceFile[];                                                             // 0x006D69E4
 
-#define offsetof(s, m) ((unsigned int)&(((s*)0)->m))
+#define offsetof(s, m) ((D2_SIZE_T)&(((s*)0)->m))
 
 
 unsigned short __fastcall CLIENTS_GetGuildFlags(D2ClientStrc* pClient);                                 // 0x00539110

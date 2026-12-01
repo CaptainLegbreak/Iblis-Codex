@@ -1,3 +1,6 @@
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 #include "D2MissileIds.h"
 #include "D2StateIds.h"
 #include "D2StatIds.h"
@@ -70,7 +73,7 @@ struct D2PathPointStrc;
 
 struct D2ScatterRateStrc;
 
-typedef void (__fastcall* MissileInitFunc)(D2UnitStrc* pMissile, int nArg);
+typedef void (__fastcall* MissileInitFunc)(D2UnitStrc* pMissile, D2_INTPTR nArg);
 
 #ifndef D2_SIZE_T
 #define D2_SIZE_T unsigned int
@@ -261,10 +264,10 @@ typedef char cc_M338_D2MissilesTxt_size[sizeof(D2MissilesTxt) == 0x1A4 ? 1 : -1]
 
 void __fastcall MISSILE_SpawnFollowUp(D2UnitStrc* pUnit, int nArg1, int nArg2, int nArg3);             // 0x004CE050
 
-int __fastcall SKILLS_ScanFindUnit(D2UnitStrc* pUnit, int nX, int nY, int nRange, int nFlags, int nArg, int* pOut); // 0x004C5EB0
+D2_INTPTR __fastcall SKILLS_ScanFindUnit(D2UnitStrc* pUnit, int nX, int nY, int nRange, int nFlags, int nArg, int* pOut); // 0x004C5EB0
 
 
-void __fastcall MISSILE_InitChargedBoltSubmissile(D2UnitStrc* pMissile, int nUnused); // 0x004CCCC0
+void __fastcall MISSILE_InitChargedBoltSubmissile(D2UnitStrc* pMissile, D2_INTPTR nUnused); // 0x004CCCC0
 
 extern const int gaCltHitRingOffsetY[8];                                                                 // 0x006DAF88
 
@@ -725,7 +728,7 @@ static inline D2MissilesTxt* CLTMISS_GetMissilesTxtRecord(int nMissileId)
 }
 
 // 0x004CC870
-void __fastcall MISSILE_InitFromOwner(D2UnitStrc* pMissile, int nInitArg)
+void __fastcall MISSILE_InitFromOwner(D2UnitStrc* pMissile, D2_INTPTR nInitArg)
 {
     D2UnitStrc* pOwner = (D2UnitStrc*)nInitArg;
     if (!pMissile)
@@ -2349,7 +2352,7 @@ void __fastcall MISSILE_CltDoWeave(D2UnitStrc* pMissile)
             tParams.nSkillLevel = MISSILE_GetLevel(pMissile);
             tParams.nMissile = pMissilesTxtRecord->wCltSubMissile[0];
             tParams.pInitFunc = (MissileInitFunc)MISSILE_InitFromOwner;
-            tParams.nInitArg = (int)pMissile;
+            tParams.nInitArg = (D2_INTPTR)pMissile;
             D2UnitStrc* pNew = MISSILE_CreateClientMissile(&tParams);
             if (pNew)
                 GFXUTIL_SetMotionVectorA(pNew, 0, 0, GFXUTIL_GetMotionAZ(pMissile));
@@ -2764,7 +2767,7 @@ void __fastcall MISSILE_CltDoTimedSubMissile(D2UnitStrc* pMissile)
         int nLoops = pMissilesTxtRecord->dwCltParam[0];
         missileParams.nLoops = nLoops < 1 ? 1 : nLoops;
         missileParams.pInitFunc = (MissileInitFunc)MISSILE_InitFromOwner;
-        missileParams.nInitArg = (int)pMissile;
+        missileParams.nInitArg = (D2_INTPTR)pMissile;
         MISSILE_CreateClientMissile(&missileParams);
     }
 
@@ -7550,7 +7553,7 @@ int __fastcall MISSILE_CltHitFlagOwner(D2UnitStrc* pMissile, D2UnitStrc* pUnit)
 }
 
 // 0x004CCCC0
-void __fastcall MISSILE_InitChargedBoltSubmissile(D2UnitStrc* pMissile, int nUnused)
+void __fastcall MISSILE_InitChargedBoltSubmissile(D2UnitStrc* pMissile, D2_INTPTR nUnused)
 {
     if (!pMissile)
         return;

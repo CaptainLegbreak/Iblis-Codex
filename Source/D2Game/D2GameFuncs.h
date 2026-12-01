@@ -7,6 +7,9 @@
 // Ai/AiThink4_005E17E0.cpp, Ai/AiThink4_005ED2A0.cpp, MISSILES/MissMode_005ADF10.cpp, MONSTER/MonsterUnique_005A49B0.cpp, MONSTER/Monster_00573CB0.cpp, PLAYER/PlayerPets.cpp, Quests/QUESTS.CPP, SKILLS/SkillItem_005C1560.cpp, SKILLS/SkillNec.cpp, UNIT/Party.cpp.
 // Their code depends on how many declarations precede it, and this header changes that.
 
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 struct D2PoolSystemStrc;
 struct D2Act1Quest5Strc;
 struct D2Act4Quest2Strc;
@@ -100,7 +103,7 @@ void __stdcall GAME_GetUnitsDescriptions(unsigned short nGameId, D2UnitDescripti
 void __stdcall GAME_SendMessageToAllClients(int nMessageType, int nPacketParam, const char* szMessage); // 0x0052F4C0
 int __fastcall GAME_IsGameNameUnused(const char* szGameName); // 0x0052F8B0
 void __fastcall GAME_ResolveGameNameConflict(D2GameStrc* pGame, const char* szGameName, unsigned int dwFlags); // 0x0052F940
-int __stdcall GAME_AbortClientById(int nClientId, int szFile, int nLine); // 0x005300F0
+int __stdcall GAME_AbortClientById(int nClientId, D2_INTPTR szFile, int nLine); // 0x005300F0
 void __fastcall SrvDisconnectClientById(int nClientId, int nEventType); // 0x00530270
 void __fastcall SrvEndGame(int nClientId, int bSendLeaveMessage); // 0x005303D0
 void __fastcall GAME_EndGameForConnectedClient(D2GameStrc* game, D2ClientStrc* client); // 0x00530590
@@ -879,7 +882,7 @@ int __fastcall SKILLS_SrvSt32_Conversion_Bash_Stun_Concentrate_BearSmite(D2GameS
 int __fastcall SKILLS_ApplyWarcryStats(D2GameStrc* pGame, D2UnitStrc* pTarget, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel); // 0x005D8290
 int __fastcall SKILLS_Callback_FindTargetForTaunt(D2GameStrc* pGame, D2UnitStrc* pUnit); // 0x005D8510
 int __fastcall SKILLS_ApplyFrenzyStats(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel); // 0x005D8C70
-void __fastcall SKILLS_AddDamagePercentBonus(D2UnitStrc* pUnit, int nBonus); // 0x005DB6A0
+void __fastcall SKILLS_AddDamagePercentBonus(D2UnitStrc* pUnit, D2_INTPTR nBonus); // 0x005DB6A0
 int __fastcall AIUTIL_GetDistanceToCoordinates_NoUnitSize(D2UnitStrc* pUnit, int nX, int nY); // 0x005DC530
 int __fastcall AIUTIL_HasClearApproachToTarget(D2UnitStrc* pUnit, D2UnitStrc* pTarget); // 0x005DC640
 int __fastcall AIUTIL_GetLifePercentage(D2UnitStrc* pArg); // 0x005DD280

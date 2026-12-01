@@ -1,3 +1,9 @@
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
+#ifndef D2_UINTPTR
+#define D2_UINTPTR unsigned int
+#endif
 #include "D2Common.h"
 #include "D2CmpTypes.h"
 #include "D2CmpTiles.h"
@@ -123,24 +129,24 @@ struct D2CommonStormSlotLinkStrc
     }
     D2CommonStormSlotLinkStrc* NextLink(int nLinkOffset)
     {
-        if ((int)m_next < 0)
-            return (D2CommonStormSlotLinkStrc*)~(unsigned int)m_next;
+        if ((D2_INTPTR)m_next < 0)
+            return (D2CommonStormSlotLinkStrc*)~(D2_UINTPTR)m_next;
         if (nLinkOffset < 0)
             nLinkOffset = (char*)this - m_prevlink->m_next;
         return (D2CommonStormSlotLinkStrc*)(m_next + nLinkOffset);
     }
     char* Next()
     {
-        return (int)m_next <= 0 ? 0 : m_next;
+        return (D2_INTPTR)m_next <= 0 ? 0 : m_next;
     }
     inline char* NextChecked()
     {
-        char* const pResult = (int)m_next <= 0 ? 0 : m_next;
+        char* const pResult = (D2_INTPTR)m_next <= 0 ? 0 : m_next;
         return pResult;
     }
     char* MaskNext()
     {
-        return (char*)((((int)m_next <= 0) - 1) & (int)m_next);
+        return (char*)((((D2_INTPTR)m_next <= 0) - 1) & (D2_INTPTR)m_next);
     }
     void Unlink()
     {
@@ -237,7 +243,7 @@ struct D2CommonStormSlotListAStrc
     void InitializeTerminator()
     {
         m_terminator.m_prevlink = &m_terminator;
-        m_terminator.m_next = (char*)~(unsigned int)&m_terminator;
+        m_terminator.m_next = (char*)~(D2_UINTPTR)&m_terminator;
     }
     void ChangeLinkOffset(int nLinkOffset)
     {
@@ -329,7 +335,7 @@ struct D2CommonStormSlotListBStrc
     void InitializeTerminator()
     {
         m_terminator.m_prevlink = &m_terminator;
-        m_terminator.m_next = (char*)~(unsigned int)&m_terminator;
+        m_terminator.m_next = (char*)~(D2_UINTPTR)&m_terminator;
     }
     void ChangeLinkOffset(int nLinkOffset)
     {
@@ -825,13 +831,13 @@ struct D2StormDeadListStrc
     {
         m_linkoffset = 0xDDDDDDDD;
         m_terminator.m_prevlink = &m_terminator;
-        m_terminator.m_next = (char*)~(unsigned int)&m_terminator;
+        m_terminator.m_next = (char*)~(D2_UINTPTR)&m_terminator;
     }
     D2StormDeadListStrc(const D2StormDeadListStrc& source)
     {
         m_linkoffset = source.m_linkoffset;
         m_terminator.m_prevlink = &m_terminator;
-        m_terminator.m_next = (char*)~(unsigned int)&m_terminator;
+        m_terminator.m_next = (char*)~(D2_UINTPTR)&m_terminator;
     }
 };
 
@@ -1304,7 +1310,7 @@ D2ChatStormListCStrc::D2ChatStormListCStrc()
 {
     m_linkoffset = 0;
     m_terminator.m_prevlink = &m_terminator;
-    m_terminator.m_next = (char*)~(unsigned int)&m_terminator;
+    m_terminator.m_next = (char*)~(D2_UINTPTR)&m_terminator;
 }
 
 // 0x0060E870
@@ -1312,7 +1318,7 @@ D2ChatStormListDStrc::D2ChatStormListDStrc()
 {
     m_linkoffset = 0;
     m_terminator.m_prevlink = &m_terminator;
-    m_terminator.m_next = (char*)~(unsigned int)&m_terminator;
+    m_terminator.m_next = (char*)~(D2_UINTPTR)&m_terminator;
 }
 
 // build: symbol ?UnlinkAll@D2CommonStormSlotListAStrc@@QAEXXZ 0x0060E820
@@ -1364,7 +1370,7 @@ D2CommonStormListCStrc::D2CommonStormListCStrc(const D2CommonStormListCStrc& sou
 {
     m_linkoffset = source.m_linkoffset;
     m_terminator.m_prevlink = &m_terminator;
-    m_terminator.m_next = (char*)~(unsigned int)&m_terminator;
+    m_terminator.m_next = (char*)~(D2_UINTPTR)&m_terminator;
 }
 
 // 0x0060E9E0
@@ -1372,7 +1378,7 @@ D2CommonStormListDStrc::D2CommonStormListDStrc(const D2CommonStormListDStrc& sou
 {
     m_linkoffset = source.m_linkoffset;
     m_terminator.m_prevlink = &m_terminator;
-    m_terminator.m_next = (char*)~(unsigned int)&m_terminator;
+    m_terminator.m_next = (char*)~(D2_UINTPTR)&m_terminator;
 }
 
 // 0x0060DDB0
@@ -1451,7 +1457,7 @@ D2CommonStormListEStrc::D2CommonStormListEStrc(const D2CommonStormListEStrc& sou
 {
     m_linkoffset = source.m_linkoffset;
     m_terminator.m_prevlink = &m_terminator;
-    m_terminator.m_next = (char*)~(unsigned int)&m_terminator;
+    m_terminator.m_next = (char*)~(D2_UINTPTR)&m_terminator;
 }
 
 // 0x0060ED30
@@ -1498,7 +1504,7 @@ D2ChatStormListEStrc::D2ChatStormListEStrc()
 {
     m_linkoffset = 0xDDDDDDDD;
     m_terminator.m_prevlink = &m_terminator;
-    m_terminator.m_next = (char*)~(unsigned int)&m_terminator;
+    m_terminator.m_next = (char*)~(D2_UINTPTR)&m_terminator;
 }
 
 // 0x0060EE60
@@ -1566,7 +1572,7 @@ void __fastcall sub_0060F050_ConstructList(D2StormListEStrc* pList, const D2Stor
         pLink->m_next = 0;
         pList->m_linkoffset = pSource->m_linkoffset;
         pList->m_terminator.m_prevlink = &pList->m_terminator;
-        pList->m_terminator.m_next = (char*)~(unsigned int)&pList->m_terminator;
+        pList->m_terminator.m_next = (char*)~(D2_UINTPTR)&pList->m_terminator;
     }
 }
 
@@ -1575,7 +1581,7 @@ D2CommonStormListFStrc::D2CommonStormListFStrc(const D2CommonStormListFStrc& sou
 {
     m_linkoffset = source.m_linkoffset;
     m_terminator.m_prevlink = &m_terminator;
-    m_terminator.m_next = (char*)~(unsigned int)&m_terminator;
+    m_terminator.m_next = (char*)~(D2_UINTPTR)&m_terminator;
 }
 
 // 0x0060F0A0
@@ -1584,9 +1590,9 @@ int D2CommonIgnoreListStrc::IGNORELIST_SaveToFile()
     _iobuf* pFile = fopen(szFileName, "w");
     if (!pFile)
         return 0;
-    for (char* pNode = m_table.m_fulllist.m_terminator.NextChecked(); (int)pNode > 0; pNode = ((D2CommonStormSlotLinkStrc*)(pNode + m_table.m_fulllist.m_linkoffset))->Next())
+    for (char* pNode = m_table.m_fulllist.m_terminator.NextChecked(); (D2_INTPTR)pNode > 0; pNode = ((D2CommonStormSlotLinkStrc*)(pNode + m_table.m_fulllist.m_linkoffset))->Next())
         fprintf(pFile, gszLogLineFormat, ((D2CommonStringEntryNodeStrc*)pNode)->m_key.m_str);
-    for (char* pNode = m_table2.m_fulllist.m_terminator.NextChecked(); (int)pNode > 0; pNode = ((D2CommonStormSlotLinkStrc*)(pNode + m_table2.m_fulllist.m_linkoffset))->Next())
+    for (char* pNode = m_table2.m_fulllist.m_terminator.NextChecked(); (D2_INTPTR)pNode > 0; pNode = ((D2CommonStormSlotLinkStrc*)(pNode + m_table2.m_fulllist.m_linkoffset))->Next())
         fprintf(pFile, gszBangLineFormat, ((D2CommonStringEntryNodeStrc*)pNode)->m_key.m_str);
     fclose(pFile);
     return 1;
@@ -1613,7 +1619,7 @@ inline D2CommonStormSlotListCStrc::~D2CommonStormSlotListCStrc()
 // 0x0060F1D0
 D2CommonMappingEntryNodeStrc* D2CommonStormHashTableBStrc::IGNORELIST_InternalFindMappingTableNode(unsigned int nHashVal, const D2StormHashKeyStrIStrc& key)
 {
-    for (char* pNode = m_slotlistarray[nHashVal & m_slotmask].MaskHead(); (int)pNode > 0; pNode = m_slotlistarray[nHashVal & m_slotmask].RawNext(pNode))
+    for (char* pNode = m_slotlistarray[nHashVal & m_slotmask].MaskHead(); (D2_INTPTR)pNode > 0; pNode = m_slotlistarray[nHashVal & m_slotmask].RawNext(pNode))
     {
         D2CommonMappingEntryNodeStrc* pEntry = (D2CommonMappingEntryNodeStrc*)pNode;
         if (pEntry->m_hashval == nHashVal && !SStrCmpI(pEntry->m_key.m_str, key.m_str, 0x7FFFFFFF))
@@ -1627,7 +1633,7 @@ D2ChatStormListFStrc::D2ChatStormListFStrc()
 {
     m_linkoffset = 0xDDDDDDDD;
     m_terminator.m_prevlink = &m_terminator;
-    m_terminator.m_next = (char*)~(unsigned int)&m_terminator;
+    m_terminator.m_next = (char*)~(D2_UINTPTR)&m_terminator;
 }
 
 // 0x0060F270
@@ -1690,7 +1696,7 @@ void __fastcall sub_0060F4E0_ConstructList(D2StormListEStrc* pList, const D2Stor
         pLink->m_next = 0;
         pList->m_linkoffset = pSource->m_linkoffset;
         pList->m_terminator.m_prevlink = &pList->m_terminator;
-        pList->m_terminator.m_next = (char*)~(unsigned int)&pList->m_terminator;
+        pList->m_terminator.m_next = (char*)~(D2_UINTPTR)&pList->m_terminator;
     }
 }
 
@@ -1709,7 +1715,7 @@ D2CommonMappingEntryNodeStrc* D2CommonStormHashTableBStrc::IGNORELIST_FindMappin
 // 0x0060F590
 D2CommonStringEntryNodeStrc* D2CommonStormHashTableAStrc::IGNORELIST_InternalFindStringTableNode(unsigned int nHashVal, const D2StormHashKeyStrIStrc& key)
 {
-    for (char* pNode = m_slotlistarray[nHashVal & m_slotmask].MaskHead(); (int)pNode > 0; pNode = m_slotlistarray[nHashVal & m_slotmask].RawNext(pNode))
+    for (char* pNode = m_slotlistarray[nHashVal & m_slotmask].MaskHead(); (D2_INTPTR)pNode > 0; pNode = m_slotlistarray[nHashVal & m_slotmask].RawNext(pNode))
     {
         D2CommonStringEntryNodeStrc* pEntry = (D2CommonStringEntryNodeStrc*)pNode;
         if (pEntry->m_hashval == nHashVal && !SStrCmpI(pEntry->m_key.m_str, key.m_str, 0x7FFFFFFF))
@@ -1979,8 +1985,8 @@ int D2CommonIgnoreListStrc::IGNORELIST_IsTextFiltered(const char* szName)
         char szKey[0x100];
         SStrCopy(szLower, szName, 0x7FFFFFFF);
         SStrLower(szLower);
-        for (char* pNode = (char*)((((int)m_table2.m_fulllist.m_terminator.m_next <= 0) - 1) & (int)m_table2.m_fulllist.m_terminator.m_next);
-             (int)pNode > 0; pNode = m_table2.IGNORELIST_GetStringTableNext(pNode))
+        for (char* pNode = (char*)((((D2_INTPTR)m_table2.m_fulllist.m_terminator.m_next <= 0) - 1) & (D2_INTPTR)m_table2.m_fulllist.m_terminator.m_next);
+             (D2_INTPTR)pNode > 0; pNode = m_table2.IGNORELIST_GetStringTableNext(pNode))
         {
             SStrCopy(szKey, ((D2CommonStringEntryNodeStrc*)pNode)->m_key.m_str, 0x7FFFFFFF);
             SStrLower(szKey);
@@ -2284,7 +2290,7 @@ int D2CommonStormHashTableAStrc::IGNORELIST_MonitorStringTableFullness(unsigned 
         m_fullnessIndicator -= 3;
     else
         m_fullnessIndicator = 0;
-    for (char* pNode = pListArray[nSlot].m_terminator.NextChecked(); (int)pNode > 0;)
+    for (char* pNode = pListArray[nSlot].m_terminator.NextChecked(); (D2_INTPTR)pNode > 0;)
     {
         ++m_fullnessIndicator;
         if (m_fullnessIndicator > 13)
@@ -2365,7 +2371,7 @@ int D2CommonStormHashTableBStrc::IGNORELIST_MonitorMappingTableFullness(unsigned
         m_fullnessIndicator -= 3;
     else
         m_fullnessIndicator = 0;
-    for (char* pNode = pListArray[nSlot].m_terminator.NextChecked(); (int)pNode > 0;)
+    for (char* pNode = pListArray[nSlot].m_terminator.NextChecked(); (D2_INTPTR)pNode > 0;)
     {
         ++m_fullnessIndicator;
         if (m_fullnessIndicator > 13)

@@ -1,3 +1,6 @@
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 #include "D2GameEvents.h"
 #include "D2MissileIds.h"
 #include "D2StateIds.h"
@@ -146,9 +149,9 @@ void __stdcall MISSILE_SetTotalFrames(D2UnitStrc* pMissile, int nTotalFrames); /
 void __stdcall MISSILE_SetCurrentFrame(D2UnitStrc* pMissile, int nCurrentFrame); // 0x0064A330
 
 
-void __fastcall SKILLS_MissileInit_SeededChargedBolt(D2UnitStrc* pMissile, int nInitSeed);
+void __fastcall SKILLS_MissileInit_SeededChargedBolt(D2UnitStrc* pMissile, D2_INTPTR nInitSeed);
 
-void __fastcall SKILLS_MissileInit_CurvingPath(D2UnitStrc* pMissile, int nInitSeed); // 0x005D4680
+void __fastcall SKILLS_MissileInit_CurvingPath(D2UnitStrc* pMissile, D2_INTPTR nInitSeed); // 0x005D4680
 
 static void __stdcall SKILLS_CreateChargedBoltMissileRing(D2GameStrc* pGame, D2UnitStrc* pUnit, int nMissileId, int nX, int nY, int nSkillId, int nSkillLevel, int nStep, int nLowSeed); // 0x005D4150
 
@@ -200,7 +203,7 @@ void __fastcall SEED_GetSeeds(D2SeedStrc*, unsigned int*, unsigned int*); // 0x0
 
 struct D2GameStrc;
 
-typedef void (__fastcall* MissileInitFunc)(D2UnitStrc* pMissile, int nArg);
+typedef void (__fastcall* MissileInitFunc)(D2UnitStrc* pMissile, D2_INTPTR nArg);
 
 
 struct D2MonStatsTxt;
@@ -1750,7 +1753,7 @@ int __fastcall SKILLS_SrvDo039_FistsOfFire_BladesOfIce_ProgressiveFn3(D2GameStrc
 }
 
 // 0x005D40F0
-void __fastcall SKILLS_MissileInit_SeededChargedBolt(D2UnitStrc* pMissile, int nLowSeed)
+void __fastcall SKILLS_MissileInit_SeededChargedBolt(D2UnitStrc* pMissile, D2_INTPTR nLowSeed)
 {
     if (!pMissile)
     {
@@ -1868,7 +1871,7 @@ static inline int CLIENTS_GetUnitYInline(D2UnitStrc* pUnit)
 }
 
 // 0x005D4680
-void __fastcall SKILLS_MissileInit_CurvingPath(D2UnitStrc* pMissile, int nInitSeed)
+void __fastcall SKILLS_MissileInit_CurvingPath(D2UnitStrc* pMissile, D2_INTPTR nInitSeed)
 {
     if (!pMissile)
     {

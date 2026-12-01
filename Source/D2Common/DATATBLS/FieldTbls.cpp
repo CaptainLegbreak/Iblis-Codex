@@ -1,3 +1,6 @@
+#ifndef D2_UINTPTR
+#define D2_UINTPTR unsigned int
+#endif
 #include "D2DataTbls.h"
 #include "FogApi.h"
 #include "D2LanguageNames.h"
@@ -8,7 +11,7 @@ struct D2PoolSystemStrc;
 #define FIELD_CELL(pFieldArg, nPosX, nPosY) \
     *reinterpret_cast<unsigned char*>(gtCollisionField.nCenterX \
         + ((((nPosY - (pFieldArg)->nY + gtCollisionField.nCenterY) << 8) - (pFieldArg)->nX + nPosX) \
-        + reinterpret_cast<unsigned int>(gpFieldData)))
+        + reinterpret_cast<D2_UINTPTR>(gpFieldData)))
 
 struct D2ActiveRoomStrc;
 struct D2FieldStrc;

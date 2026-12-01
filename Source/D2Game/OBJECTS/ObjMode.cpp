@@ -1,3 +1,6 @@
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 #include "D2GameEvents.h"
 #include "D2ObjectIds.h"
 #include "D2MissileIds.h"
@@ -421,7 +424,7 @@ D2UnitStrc* __fastcall MONSTERUNIQUE_SpawnUniqueGroup(D2GameStrc* pGame, D2Activ
 
 int __stdcall SKILLS_GetSkillMode(D2SkillStrc* pSkill); // 0x00644360
 
-typedef void (__fastcall* MissileInitFunc)(D2UnitStrc*, int);
+typedef void (__fastcall* MissileInitFunc)(D2UnitStrc*, D2_INTPTR);
 
 
 

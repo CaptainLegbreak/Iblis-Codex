@@ -1,3 +1,6 @@
+#ifndef D2_UINTPTR
+#define D2_UINTPTR unsigned int
+#endif
 #include "D2GameEvents.h"
 #include "D2MissileIds.h"
 #include "D2StateIds.h"
@@ -350,9 +353,9 @@ static inline int UNITS_GetYPosition_Static(D2UnitStrc* pUnit)
 
 
 // 0x005A6190
-unsigned int __fastcall MONSTERMODE_GetAiParamFromUnit(D2UnitStrc* pUnit) {
+D2_UINTPTR __fastcall MONSTERMODE_GetAiParamFromUnit(D2UnitStrc* pUnit) {
     if (pUnit && pUnit->dwUnitType == UNIT_MONSTER && pUnit->pMonsterData) {
-        return (unsigned int)pUnit->pMonsterData->pAiParam;
+        return (D2_UINTPTR)pUnit->pMonsterData->pAiParam;
     }
     return 0;
 }

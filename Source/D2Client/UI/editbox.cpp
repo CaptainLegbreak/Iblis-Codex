@@ -1,3 +1,6 @@
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 #include "D2LanguageNames.h"
 // build: symbol _gaszLanguageNames 0x00727608
 
@@ -60,7 +63,7 @@ int __cdecl sub_004BB5D0_Return0()
 class EditBoxImplementation : public UIWidget
 {
 public:
-    EditBoxImplementation(int nX, int nY, int nTextWidth, int nHeight, int nArg10, unsigned short nMaxLength, int nArg18,
+    EditBoxImplementation(int nX, int nY, int nTextWidth, int nHeight, int nArg10, unsigned short nMaxLength, D2_INTPTR nArg18,
         int nFont);
     virtual ~EditBoxImplementation();
     virtual void Draw();
@@ -82,7 +85,7 @@ public:
     virtual void SetAllowRepeat(int nValue);
     virtual void SetNumeric(int nValue);
 
-    void sub_004BB980_SetUnk04(int nValue);
+    void sub_004BB980_SetUnk04(D2_INTPTR nValue);
 
     int nX;
     int nY;
@@ -99,7 +102,7 @@ public:
     int nCaret;
     int nTextLength;
     int unk0x3E;
-    int unk0x42;
+    D2_INTPTR unk0x42;
     unsigned int unk0x46;
     int unk0x4A;
     int nFont;
@@ -111,7 +114,7 @@ public:
 class EditBoxWrapper : public UIWidget
 {
 public:
-    EditBoxWrapper(int nX, int nY, int nTextWidth, int nHeight, int nArg10, unsigned short nMaxLength, int nArg18,
+    EditBoxWrapper(int nX, int nY, int nTextWidth, int nHeight, int nArg10, unsigned short nMaxLength, D2_INTPTR nArg18,
         int nFont);
     virtual ~EditBoxWrapper();
     virtual void Draw();
@@ -580,7 +583,7 @@ int EditBoxImplementation::MsgSlot08(SMSGHANDLER_PARAMS* pMsg)
 }
 
 // 0x004BB980
-inline void EditBoxImplementation::sub_004BB980_SetUnk04(int nValue)
+inline void EditBoxImplementation::sub_004BB980_SetUnk04(D2_INTPTR nValue)
 {
     unk0x04 = nValue;
 }
@@ -748,7 +751,7 @@ void EditBoxWrapper::SetNumeric(int nValue)
 
 // 0x004BBBB0
 EditBoxImplementation::EditBoxImplementation(int nX, int nY, int nTextWidth, int nHeight, int nArg10,
-    unsigned short nMaxLength, int nArg18, int nFont)
+    unsigned short nMaxLength, D2_INTPTR nArg18, int nFont)
 {
     char szPath[260];
 // build: symbol ?gszDataGlobal@* 0x006D4118
@@ -802,7 +805,7 @@ EditBoxImplementation::EditBoxImplementation(int nX, int nY, int nTextWidth, int
 
 // 0x004BBD80
 EditBoxWrapper::EditBoxWrapper(int nX, int nY, int nTextWidth, int nHeight, int nArg10, unsigned short nMaxLength,
-    int nArg18, int nFont)
+    D2_INTPTR nArg18, int nFont)
 {
     pImpl = new EditBoxImplementation(nX, nY, nTextWidth, nHeight, nArg10, nMaxLength, nArg18, nFont);
 }

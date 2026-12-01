@@ -1,3 +1,6 @@
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 #include "D2MonsterIds.h"
 #include "D2StatIds.h"
 #include "D2ObjModes.h"
@@ -796,7 +799,7 @@ int __stdcall MONSTERSPAWN_FindFloorPosition(D2ActiveRoomStrc* room,int* outX,in
                         return 1;
                     }
                     ++offset;
-                } while ((int)offset < (int)(OFFSET_BASE+4));
+                } while ((D2_INTPTR)offset < (D2_INTPTR)(OFFSET_BASE+4));
             }
         }
         index=(index+1)%(unsigned)count;

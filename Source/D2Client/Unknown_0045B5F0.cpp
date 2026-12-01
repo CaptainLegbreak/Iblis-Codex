@@ -1,3 +1,9 @@
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
+#ifndef D2_UINTPTR
+#define D2_UINTPTR unsigned int
+#endif
 #include "D2LanguageNames.h"
 #include "TALLOCREC.h"
 #include "D2Client.h"
@@ -281,7 +287,7 @@ void D2AllocRecListResetStrc::sub_0045BB10_Initialize()
 {
     m_linkoffset = 0;
     m_terminator.m_prevlink = &m_terminator;
-    m_terminator.m_next = (TALLOCREC*)~(unsigned int)&m_terminator;
+    m_terminator.m_next = (TALLOCREC*)~(D2_UINTPTR)&m_terminator;
 }
 
 
@@ -332,7 +338,7 @@ void __cdecl DEBUG_DumpMemory()
     int nHeaps = 0;
     ARCHIVE_FilePrintf(hFile, "      SIZE|    BLOCKS|  RESERVED| COMMITTED|       MAX|   REGIONS|FILENAME:LINE\n");
     TALLOCREC* pHead = tList.Head();
-    for (TALLOCREC* pRec = pHead; (int)pRec > 0; pRec = pRec->m_link.m_next)
+    for (TALLOCREC* pRec = pHead; (D2_INTPTR)pRec > 0; pRec = pRec->m_link.m_next)
     {
         ARCHIVE_FilePrintf(hFile, "%10d|%10d|%10d|%10d|%10d|%10d|%s:%d\n", pRec->tInfo.dwSizeC, pRec->tInfo.nBlocks, pRec->tInfo.dwSizeB,
             pRec->tInfo.dwSizeA, pRec->tInfo.dwUnk11C, pRec->tInfo.dwUnk110, pRec->tInfo.szName, pRec->tInfo.nLine);

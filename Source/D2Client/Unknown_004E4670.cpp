@@ -1,3 +1,6 @@
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 #include "D2Client.h"
 #include "D2ClientFuncs.h"
 #include "D2Structs.h"
@@ -1421,7 +1424,7 @@ void __fastcall MISSILE_AddSetStatePropText(D2UnitStrc* pUnit, D2UnitStrc* pItem
 }
 
 // 0x004E6720
-void __fastcall TEXT_BuildItemPropTextB(D2UnitStrc* pItem, int nArg, int nArg2, Unicode* wszText, int nArg3, const Unicode* nArg4)
+void __fastcall TEXT_BuildItemPropTextB(D2UnitStrc* pItem, D2_INTPTR nArg, int nArg2, Unicode* wszText, int nArg3, const Unicode* nArg4)
 {
     ITEMMODS_AssignProperty(5, 0, pItem, nArg, nArg2, 0);
     Unicode wszBuffer[1024];
@@ -1444,7 +1447,7 @@ void __fastcall TEXT_BuildItemPropTextB(D2UnitStrc* pItem, int nArg, int nArg2, 
 }
 
 // 0x004E67D0
-void __fastcall SKILLDESC_BuildItemPropText(D2UnitStrc* pItem, int nArg, int nArg2, Unicode* wszText, int nArg3, const Unicode* nArg4)
+void __fastcall SKILLDESC_BuildItemPropText(D2UnitStrc* pItem, D2_INTPTR nArg, int nArg2, Unicode* wszText, int nArg3, const Unicode* nArg4)
 {
     ITEMMODS_AssignProperty(2, 0, pItem, nArg, nArg2, 0);
     SKILLDESC_BuildPropText(pItem, wszText, nArg3, 0, nArg4);
@@ -1482,22 +1485,22 @@ void __fastcall SKILLDESC_BuildSocketFillerText(D2UnitStrc* pItem, Unicode* pBuf
         wszTemp[0].wChar = 0;
         Unicode::strcat(wszTemp, D2LANG_GetStringFromTblIndex(0x2B42));
         Unicode::strcat(wszTemp, D2LANG_GetStringFromTblIndex(0xF9B));
-        SKILLDESC_BuildItemPropText(pItem, (int)pGemsTxt, 2, pBuffer, nSize, wszTemp);
+        SKILLDESC_BuildItemPropText(pItem, (D2_INTPTR)pGemsTxt, 2, pBuffer, nSize, wszTemp);
         Unicode::strcat(pBuffer, D2LANG_GetStringFromTblIndex(0xF9E));
         wszTemp[0].wChar = 0;
         Unicode::strcat(wszTemp, D2LANG_GetStringFromTblIndex(0x2B41));
         Unicode::strcat(wszTemp, D2LANG_GetStringFromTblIndex(0xF9B));
-        SKILLDESC_BuildItemPropText(pItem, (int)pGemsTxt, 1, pBuffer, nSize, wszTemp);
+        SKILLDESC_BuildItemPropText(pItem, (D2_INTPTR)pGemsTxt, 1, pBuffer, nSize, wszTemp);
         Unicode::strcat(pBuffer, D2LANG_GetStringFromTblIndex(0xF9E));
         wszTemp[0].wChar = 0;
         Unicode::strcat(wszTemp, D2LANG_GetStringFromTblIndex(0x2B44));
         Unicode::strcat(wszTemp, D2LANG_GetStringFromTblIndex(0xF9B));
-        SKILLDESC_BuildItemPropText(pItem, (int)pGemsTxt, 1, pBuffer, nSize, wszTemp);
+        SKILLDESC_BuildItemPropText(pItem, (D2_INTPTR)pGemsTxt, 1, pBuffer, nSize, wszTemp);
         Unicode::strcat(pBuffer, D2LANG_GetStringFromTblIndex(0xF9E));
         wszTemp[0].wChar = 0;
         Unicode::strcat(wszTemp, D2LANG_GetStringFromTblIndex(0x2B43));
         Unicode::strcat(wszTemp, D2LANG_GetStringFromTblIndex(0xF9B));
-        SKILLDESC_BuildItemPropText(pItem, (int)pGemsTxt, 0, pBuffer, nSize, wszTemp);
+        SKILLDESC_BuildItemPropText(pItem, (D2_INTPTR)pGemsTxt, 0, pBuffer, nSize, wszTemp);
     }
     else if (ITEMSIsA(pItem, 0x4A))
     {
@@ -1507,22 +1510,22 @@ void __fastcall SKILLDESC_BuildSocketFillerText(D2UnitStrc* pItem, Unicode* pBuf
         wszTemp[0].wChar = 0;
         Unicode::strcat(wszTemp, D2LANG_GetStringFromTblIndex(0x2B42));
         Unicode::strcat(wszTemp, D2LANG_GetStringFromTblIndex(0xF9B));
-        TEXT_BuildItemPropTextB(pItem, (int)pGemsTxt, 2, pBuffer, nSize, wszTemp);
+        TEXT_BuildItemPropTextB(pItem, (D2_INTPTR)pGemsTxt, 2, pBuffer, nSize, wszTemp);
         Unicode::strcat(pBuffer, D2LANG_GetStringFromTblIndex(0xF9E));
         wszTemp[0].wChar = 0;
         Unicode::strcat(wszTemp, D2LANG_GetStringFromTblIndex(0x2B41));
         Unicode::strcat(wszTemp, D2LANG_GetStringFromTblIndex(0xF9B));
-        TEXT_BuildItemPropTextB(pItem, (int)pGemsTxt, 1, pBuffer, nSize, wszTemp);
+        TEXT_BuildItemPropTextB(pItem, (D2_INTPTR)pGemsTxt, 1, pBuffer, nSize, wszTemp);
         Unicode::strcat(pBuffer, D2LANG_GetStringFromTblIndex(0xF9E));
         wszTemp[0].wChar = 0;
         Unicode::strcat(wszTemp, D2LANG_GetStringFromTblIndex(0x2B44));
         Unicode::strcat(wszTemp, D2LANG_GetStringFromTblIndex(0xF9B));
-        TEXT_BuildItemPropTextB(pItem, (int)pGemsTxt, 1, pBuffer, nSize, wszTemp);
+        TEXT_BuildItemPropTextB(pItem, (D2_INTPTR)pGemsTxt, 1, pBuffer, nSize, wszTemp);
         Unicode::strcat(pBuffer, D2LANG_GetStringFromTblIndex(0xF9E));
         wszTemp[0].wChar = 0;
         Unicode::strcat(wszTemp, D2LANG_GetStringFromTblIndex(0x2B43));
         Unicode::strcat(wszTemp, D2LANG_GetStringFromTblIndex(0xF9B));
-        TEXT_BuildItemPropTextB(pItem, (int)pGemsTxt, 0, pBuffer, nSize, wszTemp);
+        TEXT_BuildItemPropTextB(pItem, (D2_INTPTR)pGemsTxt, 0, pBuffer, nSize, wszTemp);
     }
     else
     {

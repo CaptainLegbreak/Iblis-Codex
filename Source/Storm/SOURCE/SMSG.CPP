@@ -288,7 +288,7 @@ int __stdcall SMsgPopRegisterState(void* pContext)
 }
 
 // 0x00420360
-int __stdcall SMsgPushRegisterState(int nType)
+int __stdcall SMsgPushRegisterState(D2_INTPTR nType)
 {
     SEvtPushState('SMSH', nType);
     SEvtPushState('SMSI', nType);

@@ -1,3 +1,9 @@
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
+#ifndef D2_UINTPTR
+#define D2_UINTPTR unsigned int
+#endif
 #include "D2GameEvents.h"
 #include "D2Game.h"
 #include "D2Structs.h"
@@ -331,7 +337,7 @@ static int GAME_CountUnitsInLists(D2UnitStrc** pUnitLists);
 
 static inline D2GameStrc* GAMELINK_Next(D2GameLinkStrc* pLink)
 {
-    return (int)pLink->pNext <= 0 ? 0 : pLink->pNext;
+    return (D2_INTPTR)pLink->pNext <= 0 ? 0 : pLink->pNext;
 }
 
 
@@ -477,8 +483,8 @@ unsigned short __fastcall GAME_ReserveGameId();
 
 static inline D2GameLinkStrc* GAMELINK_NextLink(D2GameLinkStrc* pLink, int nLinkOffset)
 {
-    if ((int)pLink->pNext < 0)
-        return (D2GameLinkStrc*)~(unsigned int)pLink->pNext;
+    if ((D2_INTPTR)pLink->pNext < 0)
+        return (D2GameLinkStrc*)~(D2_UINTPTR)pLink->pNext;
     if (nLinkOffset < 0)
         nLinkOffset = (char*)pLink - (char*)pLink->pPrevLink->pNext;
     return (D2GameLinkStrc*)((char*)pLink->pNext + nLinkOffset);

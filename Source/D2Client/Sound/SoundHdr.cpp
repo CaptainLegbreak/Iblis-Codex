@@ -1,3 +1,6 @@
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 #include "D2Client.h"
 #include "D2ClientFuncs.h"
 #include "D2Records.h"
@@ -156,7 +159,7 @@ int __cdecl SOUNDHDR_GetSongMax()
 }
 
 // 0x00481810
-int __cdecl sub_00481810()
+D2_INTPTR __cdecl sub_00481810()
 {
     return gdwGlobal_007BC99C;
 }

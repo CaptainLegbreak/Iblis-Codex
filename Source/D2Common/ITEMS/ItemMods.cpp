@@ -1,3 +1,6 @@
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 #include "D2ItemTypes.h"
 
 #include "D2Win32Base.h"
@@ -1265,7 +1268,7 @@ int __fastcall ITEMMODS_AssignStatPair(int nType, D2UnitStrc* pUnit, D2UnitStrc*
 int __fastcall ITEMMODS_AssignStatTriple(int nType, D2UnitStrc* pUnit, D2UnitStrc* pItem, const D2PropertyStrc* pProperty, int nStatId, int nApplyType, int nState, int fStatList, D2UnitStrc* pTargetUnit)
 {
 
-    const int nMinValue = (nStatId == (int)pProperty) ? pProperty->nMin : pProperty->nMin;
+    const int nMinValue = (nStatId == (D2_INTPTR)pProperty) ? pProperty->nMin : pProperty->nMin;
     int nMin = nMinValue;
     const int nMaxValue = pProperty->nMax;
     int nLayer = pProperty->nLayer;

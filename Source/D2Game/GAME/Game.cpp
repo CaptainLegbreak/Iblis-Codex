@@ -1,3 +1,9 @@
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
+#ifndef D2_UINTPTR
+#define D2_UINTPTR unsigned int
+#endif
 #include "D2GameEvents.h"
 #include "D2MonsterIds.h"
 #include "D2StatIds.h"
@@ -262,7 +268,7 @@ struct D2StormListAStrc
     void InitializeTerminator()
     {
         m_terminator.m_prevlink = &m_terminator;
-        m_terminator.m_next = (char*)~(unsigned int)&m_terminator;
+        m_terminator.m_next = (char*)~(D2_UINTPTR)&m_terminator;
     }
     void ChangeLinkOffset(int nLinkOffset)
     {
@@ -433,7 +439,7 @@ struct D2StormSlotLink00530600Strc
 
     inline char* Next()
     {
-        char* const pNext = (int)m_next <= 0 ? 0 : m_next;
+        char* const pNext = (D2_INTPTR)m_next <= 0 ? 0 : m_next;
         return pNext;
     }
 };
@@ -538,7 +544,7 @@ struct D2GameNodeStrc
 
 static inline D2GameStrc* GAMELINK_Next(D2GameLinkStrc* pLink)
 {
-    return (int)pLink->pNext <= 0 ? 0 : pLink->pNext;
+    return (D2_INTPTR)pLink->pNext <= 0 ? 0 : pLink->pNext;
 }
 
 struct D2GameListStrc
@@ -807,8 +813,8 @@ void __fastcall TASK_QueueGame(void* pTask, int nArg, unsigned int hGame); // 0x
 
 static inline D2GameLinkStrc* GAMELINK_NextLink(D2GameLinkStrc* pLink, int nLinkOffset)
 {
-    if ((int)pLink->pNext < 0)
-        return (D2GameLinkStrc*)~(unsigned int)pLink->pNext;
+    if ((D2_INTPTR)pLink->pNext < 0)
+        return (D2GameLinkStrc*)~(D2_UINTPTR)pLink->pNext;
     if (nLinkOffset < 0)
         nLinkOffset = (char*)pLink - (char*)pLink->pPrevLink->pNext;
     return (D2GameLinkStrc*)((char*)pLink->pNext + nLinkOffset);
@@ -1466,20 +1472,20 @@ void __fastcall GAME_ProcessAdminMessage(void* pData,int nSize) {
  char received[16];
  switch(request->command) {
  case 0xFA:
-  CLIENT_ObjectCall_6BED90(client,(int)received,16);
+  CLIENT_ObjectCall_6BED90(client,(D2_INTPTR)received,16);
   InterlockedIncrement(&gnAdminConnectionCount);
   response.command=REPLY_FA;
   SERVER_SendPacketToClient(2,client,&response,16);
   break;
  case 0xFB:
-  CLIENT_ObjectCall_6BED90(client,(int)received,16);
+  CLIENT_ObjectCall_6BED90(client,(D2_INTPTR)received,16);
   response.command=REPLY_FB;
   SERVER_SendPacketToClient(2,client,&response,16);
   SERVER_CloseClientConnection(client);
   InterlockedDecrement(&gnAdminConnectionCount);
   break;
  case 0xFC:
-  CLIENT_ObjectCall_6BED90(client,(int)received,16);
+  CLIENT_ObjectCall_6BED90(client,(D2_INTPTR)received,16);
   response.command=REPLY_FC;
   SERVER_SendPacketToClient(2,client,&response,16);
   break;
@@ -2083,13 +2089,13 @@ int __stdcall SrvRecvDatabaseCharacter(int nClientId, const unsigned char* pSave
     if (nResult)
     {
         GAME_LogMessage(6, "[JOIN]  SrvRecvDatabaseCharacter: Did not recv CSDATA_SUCCESS - CSResult(%d), ClientID(%d)", nResult, nClientId);
-        GAME_AbortClientById(nClientId, (int)".\\GAME\\Game.cpp", 0x407);
+        GAME_AbortClientById(nClientId, (D2_INTPTR)".\\GAME\\Game.cpp", 0x407);
         return 0;
     }
 
     if (!nTotalSize)
     {
-        GAME_AbortClientById(nClientId, (int)".\\GAME\\Game.cpp", 0x414);
+        GAME_AbortClientById(nClientId, (D2_INTPTR)".\\GAME\\Game.cpp", 0x414);
         return 0;
     }
 
@@ -2109,7 +2115,7 @@ int __stdcall SrvRecvDatabaseCharacter(int nClientId, const unsigned char* pSave
     if (pClient->nCharSaveTransactionToken != nCharSaveTransactionToken)
     {
         GAME_LeaveGamesCriticalSection(pGame);
-        GAME_AbortClientById(nClientId, (int)".\\GAME\\Game.cpp", 0x479);
+        GAME_AbortClientById(nClientId, (D2_INTPTR)".\\GAME\\Game.cpp", 0x479);
         return 0;
     }
 
@@ -2161,7 +2167,7 @@ void __fastcall SrvJoinAct(int nClientId)
             {
                 D2GAME_PACKETS_SendSystemError(nClientId, nErrorCode);
                 ClientRemoveFromGame(pGame, nClientId, 1);
-                SERVER_HackListClient(nClientId, (int)".\\GAME\\Game.cpp", 0x672);
+                SERVER_HackListClient(nClientId, (D2_INTPTR)".\\GAME\\Game.cpp", 0x672);
                 GAME_LeaveGamesCriticalSection(pGame);
                 return;
             }
@@ -2200,7 +2206,7 @@ D2GameStrc* D2GameListStrc::Next(D2GameStrc* pGame)
 {
     D2GameLinkStrc* pLink = pGame ? (D2GameLinkStrc*)((char*)pGame + nLinkOffset) : &tTerminator;
     D2GameStrc* pNext = pLink->pNext;
-    return (int)pNext > 0 ? pNext : 0;
+    return (D2_INTPTR)pNext > 0 ? pNext : 0;
 }
 
 // 0x0052FA50
@@ -2660,7 +2666,7 @@ D2GameStrc* __fastcall GAME_GetGameByClientId(int nClientId)
 template void TSHashTable<SGAMEDATA, HASHKEY_NONE>::GrowListArray();
 
 // 0x005300F0
-int __stdcall GAME_AbortClientById(int nClientId, int szFile, int nLine)
+int __stdcall GAME_AbortClientById(int nClientId, D2_INTPTR szFile, int nLine)
 {
     D2GameStrc* pGame = GAME_LockGame(SERVER_GetClientGameGUID(nClientId));
     if (pGame)
@@ -2926,7 +2932,7 @@ D2GameStrc* D2GameListStrc::DeleteNode(D2GameStrc* pGame)
 // 0x0052E650
 char* D2StormHashTable0052E650Strc::Ptr(unsigned int nHashVal, int nKey)
 {
-    for (char* pNode = m_slotlistarray.m_data[nHashVal & m_slotmask].Head(); _ReadWriteBarrier(), (int)pNode > 0; pNode = m_slotlistarray.m_data[nHashVal & m_slotmask].RawNext(pNode))
+    for (char* pNode = m_slotlistarray.m_data[nHashVal & m_slotmask].Head(); _ReadWriteBarrier(), (D2_INTPTR)pNode > 0; pNode = m_slotlistarray.m_data[nHashVal & m_slotmask].RawNext(pNode))
     {
         if (((D2StormHashNodeStrc*)pNode)->m_hashval == nHashVal)
         {
@@ -3072,7 +3078,7 @@ int D2StormHashTable00530600Strc::MonitorFullness(unsigned int nSlot)
         m_fullnessIndicator = 0;
     }
 
-    for (char* pNode = pSlotLists[nSlot].m_terminator.Next(); (int)pNode > 0; )
+    for (char* pNode = pSlotLists[nSlot].m_terminator.Next(); (D2_INTPTR)pNode > 0; )
     {
         ++m_fullnessIndicator;
         if (m_fullnessIndicator > 13)

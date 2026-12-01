@@ -1,3 +1,6 @@
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 #include "D2GameEvents.h"
 #include "D2StateIds.h"
 #include "D2SkillIds.h"
@@ -106,7 +109,7 @@ int __fastcall CLIENTS_GetUnitX(D2UnitStrc* pUnit); // 0x0045ADF0
 
 void __fastcall MISSMODE_CreateCairnPortal(D2GameStrc* pGame, D2UnitStrc* pMissile, int nParam); // 0x005A9930
 
-typedef void(__fastcall* MissileInitFunc)(D2UnitStrc* pMissile, int nUnused);
+typedef void(__fastcall* MissileInitFunc)(D2UnitStrc* pMissile, D2_INTPTR nUnused);
 
 #ifndef D2_SIZE_T
 #define D2_SIZE_T unsigned int
@@ -2652,7 +2655,7 @@ int __fastcall MISSMODE_SrvHit37_BladeCreeper(D2GameStrc* pGame, D2UnitStrc* pMi
 }
 
 // 0x005AC040
-void __fastcall MISSMODE_CatapultChargedBall_LightningTrailingJavelin_SubmissileInitFunc(D2UnitStrc* pMissile, int nUnused)
+void __fastcall MISSMODE_CatapultChargedBall_LightningTrailingJavelin_SubmissileInitFunc(D2UnitStrc* pMissile, D2_INTPTR nUnused)
 {
     if (!pMissile)
         return;
@@ -2936,7 +2939,7 @@ static inline D2MissilesTxt* CLTMISS_GetMissilesTxtRecord(int nMissileId)
 }
 
 // build: symbol ?MISSILE_InitFromOwner@* 0x004CC870
-void __fastcall MISSILE_InitFromOwner(D2UnitStrc* pMissile, int nInitArg); // 0x004CC870
+void __fastcall MISSILE_InitFromOwner(D2UnitStrc* pMissile, D2_INTPTR nInitArg); // 0x004CC870
 
 // build: symbol ?MISSILE_CltHitFlagOwner@* 0x004CCCA0
 int __fastcall MISSILE_CltHitFlagOwner(D2UnitStrc* pMissile, D2UnitStrc* pUnit); // 0x004CCCA0

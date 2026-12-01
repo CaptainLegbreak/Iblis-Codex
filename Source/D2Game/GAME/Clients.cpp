@@ -1,3 +1,9 @@
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
+#ifndef D2_UINTPTR
+#define D2_UINTPTR unsigned int
+#endif
 #include "D2GameEvents.h"
 #include "D2SkillIds.h"
 #include "D2GameObjs.h"
@@ -1681,7 +1687,7 @@ extern int gnTargetMsPerFrame; // 0x00883D60
 
 static inline D2GameStrc* GAMELINK_Next(D2GameLinkStrc* pLink)
 {
-    return (int)pLink->pNext <= 0 ? 0 : pLink->pNext;
+    return (D2_INTPTR)pLink->pNext <= 0 ? 0 : pLink->pNext;
 }
 
 
@@ -1803,8 +1809,8 @@ extern "C" const char gszSGameDataTypeName[];                                   
 
 static inline D2GameLinkStrc* GAMELINK_NextLink(D2GameLinkStrc* pLink, int nLinkOffset)
 {
-    if ((int)pLink->pNext < 0)
-        return (D2GameLinkStrc*)~(unsigned int)pLink->pNext;
+    if ((D2_INTPTR)pLink->pNext < 0)
+        return (D2GameLinkStrc*)~(D2_UINTPTR)pLink->pNext;
     if (nLinkOffset < 0)
         nLinkOffset = (char*)pLink - (char*)pLink->pPrevLink->pNext;
     return (D2GameLinkStrc*)((char*)pLink->pNext + nLinkOffset);

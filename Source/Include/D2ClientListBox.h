@@ -1,5 +1,8 @@
 #pragma once
 
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 #include "D2ClientUiWidget.h"
 #include "D2ListBoxLine.h"
 
@@ -19,7 +22,7 @@ class ListBoxImplementation : public UIWidget
 {
 public:
     ListBoxImplementation(int nX, int nY, int nWidth, int nHeight, int nArg10, int nArg14, int nArg18,
-        int nCallback, bool bLargeFont);
+        D2_INTPTR nCallback, bool bLargeFont);
 
     virtual ~ListBoxImplementation();
     virtual void Draw();

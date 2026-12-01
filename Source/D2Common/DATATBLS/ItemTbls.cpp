@@ -1,3 +1,6 @@
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 #include "D2Common.h"
 #include "D2CommonInternal.h"
 #include "D2DataTbls.h"
@@ -1944,7 +1947,7 @@ void __fastcall DATATBLS_LoadRunesTxt(HD2ARCHIVE hArchive)
         hArchive = NULL;
         do
         {
-            ((D2RunesTxt*)((char*)sgtRuneWordsTblDesc.pRunesTxt + (int)hArchive))->wStringId = STRTABLE_FindString(((D2RunesTxt*)((char*)sgtRuneWordsTblDesc.pRunesTxt + (int)hArchive))->szName, &pUnicode);
+            ((D2RunesTxt*)((char*)sgtRuneWordsTblDesc.pRunesTxt + (D2_INTPTR)hArchive))->wStringId = STRTABLE_FindString(((D2RunesTxt*)((char*)sgtRuneWordsTblDesc.pRunesTxt + (D2_INTPTR)hArchive))->szName, &pUnicode);
             hArchive = (char*)hArchive + sizeof(D2RunesTxt);
             ++i;
         }

@@ -1,3 +1,6 @@
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 #include "D2LanguageNames.h"
 #include "D2Client.h"
 #include "D2ClientFuncs.h"
@@ -316,7 +319,7 @@ D2R01LightStrc* __fastcall DLIGHTMAP_MakeLightEntry(D2UnitStrc* pUnit, int nMode
 
 int __fastcall sub_M119_Emit_00474120(D2UnitRefStrc* pRef, int nX, int nY)
 {
-    int n = (int)DLIGHTMAP_FindUnitFromRef(pRef);
+    D2_INTPTR n = (D2_INTPTR)DLIGHTMAP_FindUnitFromRef(pRef);
     n += DLIGHTMAP_IsCellBlocked(nX, nY);
     return n;
 }

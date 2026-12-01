@@ -4,6 +4,9 @@
 // INV_DrawInventoryPanel (0x0048EDF0) moves one push. The source is the same in both files, so the file around them decides.
 // INV_OnStashButtonUp (0x00492310) calls INV_IsInTradeGrid (0x00483B10) out of line at 0x00492395, as 0x00483FF0 and
 // 0x004873A0 do, but the image has it inline in 0x00483BF0 and 0x00489580, so a noinline cannot keep both.
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 struct D2SkillStrc;
 struct D2UnitStrc;
 #ifndef D2_SIZE_T
@@ -1748,8 +1751,8 @@ timer_done:
         nOffsetX = 4;
         nOffsetY = -4;
     }
-    const int bRightHand = (int)INVENTORY_GetItemFromBodyLoc(pInventory, 4);
-    const int bLeftHand = (int)INVENTORY_GetItemFromBodyLoc(pInventory, 5);
+    const D2_INTPTR bRightHand = (D2_INTPTR)INVENTORY_GetItemFromBodyLoc(pInventory, 4);
+    const D2_INTPTR bLeftHand = (D2_INTPTR)INVENTORY_GetItemFromBodyLoc(pInventory, 5);
     const int bTwoHanded = INVENTORY_GetWieldType(pPlayer, pInventory) == 2;
 
     if (!INVENTORY_GetItemFromBodyLoc(pInventory, 5))

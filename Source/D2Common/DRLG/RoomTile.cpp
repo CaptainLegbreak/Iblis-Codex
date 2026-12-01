@@ -1,3 +1,6 @@
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 #include "D2LevelIds.h"
 #include "D2ItemsWorld.h"
 #include "D2Common.h"
@@ -229,7 +232,7 @@ D2TileLibraryEntryStrc* __fastcall DRLGROOMTILE_GetTileCache(D2DrlgRoomStrc* pDr
 int __stdcall DRLGROOMTILE_FindTilePresetUnitIndex(int nLevelId, unsigned int nPackedTileInformation, int bIsRightWallWithDoor)
 {
     for (const int* rangeEnd = &gaDrlgRoomTileLevelRanges[0].nArrayEndId;
-         (int)rangeEnd < (int)&gaDrlgRoomTileLevelRanges[RANGE_COUNT].nArrayEndId; rangeEnd += 3)
+         (D2_INTPTR)rangeEnd < (D2_INTPTR)&gaDrlgRoomTileLevelRanges[RANGE_COUNT].nArrayEndId; rangeEnd += 3)
     {
         if (rangeEnd[-2] == nLevelId)
         {

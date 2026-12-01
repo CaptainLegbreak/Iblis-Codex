@@ -1,3 +1,9 @@
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
+#ifndef D2_UINTPTR
+#define D2_UINTPTR unsigned int
+#endif
 #include "D2Net.h"
 #include "D2ItemTypes.h"
 #include "D2StateIds.h"
@@ -210,21 +216,21 @@ unsigned int __stdcall SERVER_SendPacketToClient(char nSendMode, void* pClientId
             if (++nFrameSize < 0xF0)
             {
                 frame[1] = (unsigned char)nFrameSize;
-                return FOG_SendToClient(gpServer, (unsigned int)pClientId, (char*)&frame[1], nFrameSize) != 0 ? nFrameSize : 0;
+                return FOG_SendToClient(gpServer, (D2_UINTPTR)pClientId, (char*)&frame[1], nFrameSize) != 0 ? nFrameSize : 0;
             }
 
             ++nFrameSize;
             frame[0] = (unsigned char)((nFrameSize >> 8) | 0xF0);
             frame[1] = (unsigned char)nFrameSize;
-            return FOG_SendToClient(gpServer, (unsigned int)pClientId, (char*)frame, nFrameSize) != 0 ? nFrameSize : 0;
+            return FOG_SendToClient(gpServer, (D2_UINTPTR)pClientId, (char*)frame, nFrameSize) != 0 ? nFrameSize : 0;
         }
     }
 
-    return FOG_SendToClient(gpServer, (unsigned int)pClientId, (char*)pPacket, nPacketSize) != 0 ? nPacketSize : 0;
+    return FOG_SendToClient(gpServer, (D2_UINTPTR)pClientId, (char*)pPacket, nPacketSize) != 0 ? nPacketSize : 0;
 }
 
 // 0x0052B490
-int __stdcall CLIENT_ObjectCall_6BED90(int nArg1, int nArg2, int nArg3)
+int __stdcall CLIENT_ObjectCall_6BED90(int nArg1, D2_INTPTR nArg2, int nArg3)
 {
     return ((D2NetQServerCall3)FOG_GetClientIPString)(gpServer, nArg1, nArg2, nArg3);
 }
@@ -242,7 +248,7 @@ int __stdcall SERVER_GetSocketFromClientId(int nArg1)
 }
 
 // 0x0052B4F0
-int __stdcall SERVER_HackListClient(int nArg1, int nArg2, int nArg3)
+int __stdcall SERVER_HackListClient(int nArg1, D2_INTPTR nArg2, int nArg3)
 {
     return ((D2NetQServerCall3)QSERVER_HackListClient)(gpServer, nArg1, nArg2, nArg3);
 }

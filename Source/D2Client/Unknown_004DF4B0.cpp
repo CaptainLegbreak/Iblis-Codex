@@ -1,3 +1,6 @@
+#ifndef D2_UINTPTR
+#define D2_UINTPTR unsigned int
+#endif
 #include "D2Client.h"
 
 #include "D2Constants.h"
@@ -423,6 +426,10 @@ WardenModule::~WardenModule()
 // 0x004E0730
 bool WardenModule::sub_004E0730_Load(void* pData, int nSize)
 {
+#ifdef _WIN64
+    // A Warden module is 32-bit x86 code, which a 64-bit process cannot load or run.
+    return false;
+#else
     int bFailed = 1;
     __try
     {
@@ -471,7 +478,7 @@ bool WardenModule::sub_004E0730_Load(void* pData, int nSize)
                 nOffset += (pReloc[0] << 8) + pReloc[1];
                 pReloc += 2;
             }
-            *(unsigned int*)((unsigned char*)pImage + nOffset) += (unsigned int)pImage;
+            *(unsigned int*)((unsigned char*)pImage + nOffset) += (D2_UINTPTR)pImage;
         }
 
         WardenImportStrc* pImports = (WardenImportStrc*)((unsigned char*)pImage + ((WardenHeaderStrc*)pImage)->dwImportOffset);
@@ -530,6 +537,7 @@ bool WardenModule::sub_004E0730_Load(void* pData, int nSize)
         this->~WardenModule();
     }
     return !bFailed;
+#endif
 }
 
 // 0x004E09B0

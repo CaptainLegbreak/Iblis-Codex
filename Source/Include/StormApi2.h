@@ -1,6 +1,9 @@
 #pragma once
 // Storm's exports that the other modules call and StormApi.h doesn't declare; included only by the units that use it.
 
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 #ifndef D2_UINTPTR
 #define D2_UINTPTR unsigned int
 #endif
@@ -75,6 +78,6 @@ void __stdcall SLogClose(void* hLog); // 0x0041FD00
 int __stdcall SLogCreate(const char* szFileName, unsigned long dwFlags, void** phLog); // 0x0041FD40
 void __cdecl SLogWrite(void* hLog, const char* szFormat, ...); // 0x00420190
 int __stdcall SMsgPopRegisterState(void* pContext); // 0x00420320
-int __stdcall SMsgPushRegisterState(int nType); // 0x00420360
+int __stdcall SMsgPushRegisterState(D2_INTPTR nType); // 0x00420360
 extern void* gpStormOwnerB_007790C4; // 0x007790C4
 extern unsigned long gdwStormOwnerThread_007790C8; // 0x007790C8

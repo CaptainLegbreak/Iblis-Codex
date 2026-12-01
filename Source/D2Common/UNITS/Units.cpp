@@ -1,3 +1,6 @@
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 #include "D2ObjectIds.h"
 #include "D2Records.h"
 #include "D2TxtItems.h"
@@ -2104,7 +2107,7 @@ void __stdcall UNITS_AllocPlayerData(D2UnitStrc* ptUnit)
 
     ptUnit->pPlayerData->nPortalFlags = DUNGEON_GetPortalFlagFromLevelId(1);
     ptUnit->pPlayerData->bBusy = 0;
-    sub_0066A250((int)ptUnit);
+    sub_0066A250((D2_INTPTR)ptUnit);
 }
 
 // 0x00622060

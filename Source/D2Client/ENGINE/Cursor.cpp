@@ -1,4 +1,7 @@
 // Built /GS-: the buffer in 0x004680B0 has no security cookie.
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 #include "D2Client.h"
 #include "D2ClientFuncs.h"
 #include "D2Structs.h"
@@ -194,7 +197,7 @@ void __fastcall CURSOR_SetGlobal7A6B08(int nValue)
 }
 
 // 0x00468010
-void __fastcall CURSOR_SetState(int nValue, int nArg)
+void __fastcall CURSOR_SetState(D2_INTPTR nValue, int nArg)
 {
     gpCursorItem = (D2UnitStrc*)nValue;
     gnCursorAnim = 6;

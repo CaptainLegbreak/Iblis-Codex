@@ -1,3 +1,6 @@
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 #include "D2MonsterIds.h"
 #include "D2LevelIds.h"
 #include "D2DataTbls.h"
@@ -1384,9 +1387,9 @@ int __fastcall DRLGPRESET_GetSizeY(int nLvlPrestId)
 }
 
 // 0x00666FF0
-int __fastcall DRLGPRESET_GetMazeGridFromRoom(D2DrlgRoomStrc* pDrlgRoom)
+D2_INTPTR __fastcall DRLGPRESET_GetMazeGridFromRoom(D2DrlgRoomStrc* pDrlgRoom)
 {
-    return (int)pDrlgRoom->pMaze->pMazeGrid;
+    return (D2_INTPTR)pDrlgRoom->pMaze->pMazeGrid;
 }
 
 // 0x00667000
