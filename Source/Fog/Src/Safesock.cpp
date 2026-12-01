@@ -1,3 +1,6 @@
+#ifndef D2_ULONGPTR
+#define D2_ULONGPTR unsigned long
+#endif
 #include "Fog.h"
 #include "D2GameTypes.h"
 #include "D2FogTypes.h"
@@ -196,11 +199,11 @@ extern unsigned long (__stdcall* gpfnImageHlpSymSetOptions)(unsigned long dwOpti
 
 typedef int (__stdcall* StackWalkFn)(unsigned long dwMachine, void* hProcess, void* hThread, D2ImageHlpStackFrameStrc* pFrame, void* pContext, void* pfnReadMemory, void* pfnFunctionTableAccess, void* pfnGetModuleBase, void* pfnTranslateAddress);
 
-typedef int (__stdcall* SymGetSymFromAddrFn)(void* hProcess, unsigned long dwAddress, unsigned long* pdwDisplacement, D2ImageHlpSymbolStrc* pSymbol);
+typedef int (__stdcall* SymGetSymFromAddrFn)(void* hProcess, D2_ULONGPTR dwAddress, D2_ULONGPTR* pdwDisplacement, D2ImageHlpSymbolStrc* pSymbol);
 
-typedef int (__stdcall* SymGetModuleInfoFn)(void* hProcess, unsigned long dwAddress, D2ImageHlpModuleStrc* pModuleInfo);
+typedef int (__stdcall* SymGetModuleInfoFn)(void* hProcess, D2_ULONGPTR dwAddress, D2ImageHlpModuleStrc* pModuleInfo);
 
-typedef int (__stdcall* SymGetLineFromAddrFn)(void* hProcess, unsigned long dwAddress, unsigned long* pdwDisplacement, D2ImageHlpLineStrc* pLine);
+typedef int (__stdcall* SymGetLineFromAddrFn)(void* hProcess, D2_ULONGPTR dwAddress, unsigned long* pdwDisplacement, D2ImageHlpLineStrc* pLine);
 
 D2CriticalSectionStrc gtImageHlpLock; // 0x0075CFBC
 

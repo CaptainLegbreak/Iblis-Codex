@@ -1,6 +1,9 @@
 #pragma once
 // D2CMP sprite, DC6, tile library and COF layouts
 
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 #include "D2Check.h"
 #include "D2CelContext.h"
 #include "D2CmpTileColor.h"
@@ -97,7 +100,7 @@ struct D2CmpLoadDescStrc
     D2CmpDC6HeaderStrc* pEntry; // 0x08
     int nFirstFrame; // 0x0C
     int nFrames; // 0x10
-    int nResult; // 0x14
+    D2_INTPTR nResult; // 0x14
     int nSize; // 0x18
 };
 

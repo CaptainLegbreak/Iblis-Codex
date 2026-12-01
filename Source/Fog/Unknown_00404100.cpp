@@ -8,8 +8,13 @@ extern "C" char* __cdecl strrchr(const char* szString, int nChar);              
 // build: symbol _wcsrchr 0x00685DF7
 extern "C" wchar_t* __cdecl wcsrchr(const wchar_t* szString, wchar_t nChar);
 extern "C" int __cdecl _vsnprintf(char* szDest, size_t nCount, const char* szFormat, va_list args);         // 0x00682F22
+#ifdef _WIN64
+extern "C" unsigned __int64 __readgsqword(unsigned long nOffset);
+#pragma intrinsic(__readgsqword)
+#else
 extern "C" unsigned long __readfsdword(unsigned long nOffset);
 #pragma intrinsic(__readfsdword)
+#endif
 
 // build: symbol ?wcsrchr@@YAPA_WPA_W_W@Z 0x00404100
 static inline wchar_t* wcsrchr(wchar_t* szString, wchar_t nChar)
@@ -28,7 +33,11 @@ static inline int ERRORMANAGER_VFormatText(char* szDest, size_t nSize, const cha
 // 0x004046D0
 void* __cdecl ERRORMANAGER_GetCurrentTeb()
 {
+#ifdef _WIN64
+    return reinterpret_cast<void*>(__readgsqword(0x30));
+#else
     return (void*)__readfsdword(0x18);
+#endif
 }
 
 // 0x004046E0

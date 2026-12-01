@@ -1,3 +1,6 @@
+#ifndef D2_ULONGPTR
+#define D2_ULONGPTR unsigned long
+#endif
 #ifndef D2_INTPTR
 #define D2_INTPTR int
 #endif
@@ -131,7 +134,12 @@ extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, size_t nSize); // 
 
 extern "C" double __cdecl floor(double x); // 0x00683080
 
+#ifdef _WIN64
+extern "C" unsigned __int64 __readgsqword(unsigned long nOffset);
+#pragma intrinsic(__readgsqword)
+#else
 extern "C" unsigned long __readfsdword(unsigned long nOffset);
+#endif
 
 extern "C" __declspec(dllimport) int __stdcall WSAStartup(unsigned short wVersionRequested, D2WSADataStrc* pData); // 0x006CC564
 
@@ -530,6 +538,13 @@ static void ERRORMANAGER_MoveBlockToFront(D2MemPoolRecStrc* pPool, D2MemPoolBloc
 
 void __fastcall ERRORMANAGER_PoolFree(D2PoolSystemStrc* pSystem, void** ppMemory, const char* szFile, int nLine); // 0x00409AB0
 
+// GetThreadContext's flags for the control registers: CONTEXT_i386 | CONTEXT_CONTROL (CONTEXT_AMD64 in 64 bits)
+#ifdef _WIN64
+#define FOG_CONTEXT_CONTROL 0x100001
+extern "C" __declspec(dllimport) unsigned short __stdcall RtlCaptureStackBackTrace(unsigned long nSkip, unsigned long nCount, void** ppFrames, unsigned long* pHash);
+#else
+#define FOG_CONTEXT_CONTROL 0x10001
+#endif
 // 0x00401000
 static inline int __cdecl ERRORMANAGER_ConvertLocalTime(tm* pTm, const __int64* pTime)
 {
@@ -581,7 +596,7 @@ bool crashy::Report::OpenReport(const char* szFileName)
 }
 
 // 0x00401480
-static unsigned char __stdcall ERRORMANAGER_GetStackRange(void** ppBase, unsigned long* pEnd, const void* pAddress)
+static unsigned char __stdcall ERRORMANAGER_GetStackRange(void** ppBase, D2_ULONGPTR* pEnd, const void* pAddress)
 {
     D2MemoryBasicInfoStrc tInfo;
     if (!VirtualQuery(pAddress, &tInfo, sizeof(tInfo)))
@@ -592,8 +607,8 @@ static unsigned char __stdcall ERRORMANAGER_GetStackRange(void** ppBase, unsigne
         return 0;
     if (tInfo.Protect != 4)
         return 0;
-    *pEnd = (unsigned long)tInfo.BaseAddress + tInfo.RegionSize;
-    if (*pEnd <= (D2_UINTPTR)pAddress)
+    *pEnd = (D2_ULONGPTR)tInfo.BaseAddress + tInfo.RegionSize;
+    if (*pEnd <= (D2_ULONGPTR)pAddress)
         return 0;
     *ppBase = tInfo.AllocationBase;
     if (!VirtualQuery(tInfo.AllocationBase, &tInfo, sizeof(tInfo)))
@@ -602,7 +617,7 @@ static unsigned char __stdcall ERRORMANAGER_GetStackRange(void** ppBase, unsigne
         return 0;
     if (tInfo.BaseAddress != *ppBase)
         return 0;
-    unsigned long dwEnd = (unsigned long)*ppBase + tInfo.RegionSize;
+    D2_ULONGPTR dwEnd = (D2_ULONGPTR)*ppBase + tInfo.RegionSize;
     if (tInfo.State == 0x1000)
     {
         if (dwEnd != *pEnd)
@@ -621,11 +636,11 @@ static unsigned char __stdcall ERRORMANAGER_GetStackRange(void** ppBase, unsigne
 }
 
 // 0x00401540
-static unsigned char __stdcall ERRORMANAGER_GetThreadStack(unsigned long* pStackSize, unsigned long dwThreadId, unsigned long* pStackTop, unsigned long* pStackPointer)
+static unsigned char __stdcall ERRORMANAGER_GetThreadStack(D2_ULONGPTR* pStackSize, unsigned long dwThreadId, D2_ULONGPTR* pStackTop, D2_ULONGPTR* pStackPointer)
 {
     D2ThreadContextStrc tContext;
     void* hThread = 0;
-    tContext.ContextFlags = 0x10001;
+    tContext.ContextFlags = FOG_CONTEXT_CONTROL;
     if (GetCurrentThreadId() == dwThreadId)
     {
         RtlCaptureContext(&tContext);
@@ -646,12 +661,12 @@ static unsigned char __stdcall ERRORMANAGER_GetThreadStack(unsigned long* pStack
     }
     *pStackPointer = tContext.Esp;
     void* pBase;
-    unsigned long dwEnd;
+    D2_ULONGPTR dwEnd;
     unsigned char bResult = ERRORMANAGER_GetStackRange(&pBase, &dwEnd, (const void*)tContext.Esp);
     if (bResult)
     {
         *pStackTop = dwEnd;
-        *pStackSize = dwEnd - (D2_UINTPTR)pBase;
+        *pStackSize = dwEnd - (D2_ULONGPTR)pBase;
     }
     if (hThread)
     {
@@ -681,6 +696,20 @@ int __cdecl ERRORMANAGER_GetMainThreadId()
 // build: symbol ?CaptureFrames@* 0x00405060
 int D2ThreadContextStrc::CaptureFrames(unsigned long dwThreadId, D2StackFrameStrc* pFrames, int nSkipFrames)
 {
+#ifdef _WIN64
+    // 64-bit code keeps no frame-pointer chain to walk: the system unwinder walks this thread's own stack.
+    if (GetCurrentThreadId() != dwThreadId)
+        return 0;
+    void* apReturns[0x80];
+    const unsigned short nFrames = RtlCaptureStackBackTrace(nSkipFrames + 1, 0x80, apReturns, 0);
+    for (unsigned short i = 0; i < nFrames; ++i)
+    {
+        pFrames[i].dwPc = reinterpret_cast<D2_ULONGPTR>(apReturns[i]);
+        pFrames[i].dwStack = 0;
+        pFrames[i].dwFrame = 0;
+    }
+    return nFrames;
+#else
     D2ThreadContextStrc tContext;
     void* hThread = 0;
     if (this)
@@ -689,7 +718,7 @@ int D2ThreadContextStrc::CaptureFrames(unsigned long dwThreadId, D2StackFrameStr
     }
     else
     {
-        tContext.ContextFlags = 0x10001;
+        tContext.ContextFlags = FOG_CONTEXT_CONTROL;
         if (GetCurrentThreadId() == dwThreadId)
         {
             RtlCaptureContext(&tContext);
@@ -761,6 +790,7 @@ int D2ThreadContextStrc::CaptureFrames(unsigned long dwThreadId, D2StackFrameStr
         CloseHandle(hThread);
     }
     return nCount;
+#endif
 }
 
 // 0x004016A0
@@ -1042,7 +1072,11 @@ bool __stdcall ERRORMANAGER_CreateDirectoryUtf8(const char* szPath)
 
 inline D2TebStrc* D2_NtCurrentTeb()
 {
+#ifdef _WIN64
+    return reinterpret_cast<D2TebStrc*>(__readgsqword(0x30));
+#else
     return (D2TebStrc*)__readfsdword(0x18);
+#endif
 }
 
 // 0x00404E60
@@ -1377,7 +1411,7 @@ int __fastcall FOG_FOpenFile(const char* szFileName, void** phFile)
 }
 
 // 0x00406900
-int __fastcall FOG_FReadFile(void* hFile, void* pBuffer, int nToRead, int* pnRead, void* pOverlapped, int nArg7, int nArg6)
+int __fastcall FOG_FReadFile(void* hFile, void* pBuffer, int nToRead, int* pnRead, void* pOverlapped, D2_INTPTR nArg7, int nArg6)
 {
     return SFileReadFileEx2(hFile, pBuffer, nToRead, pnRead, pOverlapped, nArg6, nArg7);
 }
@@ -2177,10 +2211,17 @@ int __fastcall ERRORMANAGER_CrashHandler(D2CrashInputStrc* pInput)
     return 2;
 }
 
+// A large block starts with the link to the next block of its bucket: one pointer wide.
+#ifdef _WIN64
+#define FOG_LARGE_LINK_SIZE 8
+#else
+#define FOG_LARGE_LINK_SIZE 4
+#endif
+
 // 0x00409770
 void* __fastcall ERRORMANAGER_PoolAllocLarge(D2PoolSystemStrc* pSystem, int nSize, const char* szFile, int nLine)
 {
-    int* pBlock = (int*)malloc(nSize + 4);
+    D2_INTPTR* pBlock = (D2_INTPTR*)malloc(nSize + FOG_LARGE_LINK_SIZE);
     if (!pBlock)
     {
         ERRORMANAGER_LogPoolError("(3) Pool Blocks overflowed at %d", pSystem->nPoolBlocks);
@@ -2188,26 +2229,26 @@ void* __fastcall ERRORMANAGER_PoolAllocLarge(D2PoolSystemStrc* pSystem, int nSiz
     }
     const int nBucket = (D2_INTPTR)pBlock % 1023;
     EnterCriticalSection(&pSystem->tLock);
-    *pBlock = (int)pSystem->apLargeBlocks[nBucket];
+    *pBlock = (D2_INTPTR)pSystem->apLargeBlocks[nBucket];
     pSystem->apLargeBlocks[nBucket] = pBlock;
     LeaveCriticalSection(&pSystem->tLock);
     return pBlock + 1;
 }
 
 // 0x00409810
-void __fastcall ERRORMANAGER_PoolFreeLarge(D2PoolSystemStrc* pSystem, int* pBlock, const char* szFile, int nLine)
+void __fastcall ERRORMANAGER_PoolFreeLarge(D2PoolSystemStrc* pSystem, D2_INTPTR* pBlock, const char* szFile, int nLine)
 {
     pBlock -= 1;
     const int nBucket = (D2_INTPTR)pBlock % 1023;
-    int* pPrev = 0;
+    D2_INTPTR* pPrev = 0;
     EnterCriticalSection(&pSystem->tLock);
-    for (int* pEntry = pSystem->apLargeBlocks[nBucket]; pEntry; pEntry = (int*)*pEntry)
+    for (D2_INTPTR* pEntry = pSystem->apLargeBlocks[nBucket]; pEntry; pEntry = (D2_INTPTR*)*pEntry)
     {
         if (pEntry == pBlock)
         {
             if (!pPrev)
             {
-                pSystem->apLargeBlocks[nBucket] = (int*)*pEntry;
+                pSystem->apLargeBlocks[nBucket] = (D2_INTPTR*)*pEntry;
             }
             else
             {
@@ -3385,39 +3426,39 @@ void __cdecl ERRORMANAGER_LogPoolError(const char* szFormat, ...)
 }
 
 // 0x004098B0
-void* __fastcall ERRORMANAGER_PoolReallocLarge(D2PoolSystemStrc* pSystem, int* pBlock, int nSize, const char* szFile, int nLine)
+void* __fastcall ERRORMANAGER_PoolReallocLarge(D2PoolSystemStrc* pSystem, D2_INTPTR* pBlock, int nSize, const char* szFile, int nLine)
 {
     pBlock -= 1;
     const int nBucket = (D2_INTPTR)pBlock % 1023;
-    int* pPrevious = 0;
+    D2_INTPTR* pPrevious = 0;
     EnterCriticalSection(&pSystem->tLock);
-    int* pCurrent = pSystem->apLargeBlocks[nBucket];
+    D2_INTPTR* pCurrent = pSystem->apLargeBlocks[nBucket];
     while (pCurrent)
     {
         if (pCurrent == pBlock)
         {
             if (!pPrevious)
             {
-                pSystem->apLargeBlocks[nBucket] = (int*)*pCurrent;
+                pSystem->apLargeBlocks[nBucket] = (D2_INTPTR*)*pCurrent;
             }
             else
             {
                 *pPrevious = *pCurrent;
             }
-            int* pNewBlock = (int*)realloc(pBlock, nSize + 4);
+            D2_INTPTR* pNewBlock = (D2_INTPTR*)realloc(pBlock, nSize + FOG_LARGE_LINK_SIZE);
             if (!pNewBlock)
             {
                 ERRORMANAGER_LogPoolError("Unable to allocate free block of %s", nSize);
                 D2_ASSERT(pNewBlock, 1057);
             }
             const int nNewBucket = (D2_INTPTR)pNewBlock % 1023;
-            *pNewBlock = (int)pSystem->apLargeBlocks[nNewBucket];
+            *pNewBlock = (D2_INTPTR)pSystem->apLargeBlocks[nNewBucket];
             pSystem->apLargeBlocks[nNewBucket] = pNewBlock;
             LeaveCriticalSection(&pSystem->tLock);
             return pNewBlock + 1;
         }
         pPrevious = pCurrent;
-        pCurrent = (int*)*pCurrent;
+        pCurrent = (D2_INTPTR*)*pCurrent;
     }
     LeaveCriticalSection(&pSystem->tLock);
     return 0;
@@ -4109,10 +4150,10 @@ void __cdecl FOG_DestroyMemoryPoolSystem(D2PoolSystemStrc* pSystem)
     free(pSystem->pRecords);
     for (int j = 0; j < 1023; j++)
     {
-        int* pEntry = pSystem->apLargeBlocks[j];
+        D2_INTPTR* pEntry = pSystem->apLargeBlocks[j];
         while (pEntry)
         {
-            int* pNext = (int*)*pEntry;
+            D2_INTPTR* pNext = (D2_INTPTR*)*pEntry;
             free(pEntry);
             pEntry = pNext;
         }

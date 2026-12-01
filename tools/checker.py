@@ -3,7 +3,8 @@ import re, struct, hashlib, difflib
 KEYWORDS = {"void", "char", "short", "int", "long", "float", "double", "bool", "signed", "unsigned", "const", "volatile",
             "struct", "class", "union", "enum", "__int8", "__int16", "__int32", "__int64", "wchar_t", "static", "extern",
             "inline", "__inline", "__forceinline", "__declspec", "__cdecl", "__stdcall", "__fastcall", "__thiscall",
-            "virtual", "__w64", "__unaligned", "__restrict", "sizeof", "throw", "return", "if", "while", "for", "switch"}
+            "virtual", "__w64", "__unaligned", "__restrict", "sizeof", "throw", "return", "if", "while", "for", "switch",
+            "D2_INTPTR", "D2_UINTPTR", "D2_LONGPTR", "D2_ULONGPTR", "D2_SIZE_T"}   # type macros (int, unsigned int, long, ...)
 CALLCONV = r"(?:__cdecl|__stdcall|__fastcall|__thiscall)"
 
 

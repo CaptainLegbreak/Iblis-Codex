@@ -1,3 +1,6 @@
+#ifndef D2_ULONGPTR
+#define D2_ULONGPTR unsigned long
+#endif
 #ifndef D2_INTPTR
 #define D2_INTPTR int
 #endif
@@ -54,7 +57,7 @@ void __fastcall LOGMANAGER_GetLogDirectory(char* szDirectory, int nSize); // 0x0
 
 void __fastcall LOGMANAGER_CloseNamedLog(const char* szName); // 0x0040F470
 
-void __cdecl LOGMANAGER_LogMemoryDump(const char* szPrefix, const char* szTitle, unsigned long dwAddress, unsigned int nSize, int nArg5, int nArg6, int nArg7); // 0x00410040
+void __cdecl LOGMANAGER_LogMemoryDump(const char* szPrefix, const char* szTitle, D2_ULONGPTR dwAddress, unsigned int nSize, int nArg5, int nArg6, int nArg7); // 0x00410040
 
 void __cdecl LOGMANAGER_LogWritePrefixedLine(const char* szPrefix, const char* szFormat, ...); // 0x00410660
 
@@ -468,7 +471,7 @@ void __cdecl LOGMANAGER_ShutdownLogSystem()
 }
 
 // 0x00410040
-void __cdecl LOGMANAGER_LogMemoryDump(const char* szPrefix, const char* szTitle, unsigned long dwAddress, unsigned int nSize, int nArg5, int bBadPointer, int nArg7)
+void __cdecl LOGMANAGER_LogMemoryDump(const char* szPrefix, const char* szTitle, D2_ULONGPTR dwAddress, unsigned int nSize, int nArg5, int bBadPointer, int nArg7)
 {
 // build: symbol ?gbLogThreadStop@* 0x0075E830
     if (gbLogThreadStop || !gbLogInitialized)

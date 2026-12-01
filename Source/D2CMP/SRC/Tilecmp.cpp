@@ -1,3 +1,6 @@
+#ifndef D2_UINTPTR
+#define D2_UINTPTR unsigned int
+#endif
 #ifndef D2_INTPTR
 #define D2_INTPTR int
 #endif
@@ -79,7 +82,7 @@ struct D2Block0060A050Strc
     unsigned char unk_00[0x0A];
     unsigned short nSize;
     unsigned char unk_0C[0x04];
-    unsigned int pData;
+    D2_UINTPTR pData;
 };
 
 struct D2BlockSet0060A050Strc

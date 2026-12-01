@@ -1,3 +1,6 @@
+#ifndef D2_ULONGPTR
+#define D2_ULONGPTR unsigned long
+#endif
 #ifndef D2_UINTPTR
 #define D2_UINTPTR unsigned int
 #endif
@@ -75,7 +78,7 @@ static D2SLogStrc* __stdcall LockLog(unsigned long* pIndex, int bCreate, void* h
         *pIndex = (unsigned long)-1;
         return 0;
     }
-    unsigned long nIndex = (D2_UINTPTR)hLog & 3;
+    unsigned long nIndex = (D2_ULONGPTR)hLog & 3;
     EnterCriticalSection(&gaSLogLocks[nIndex]);
     *pIndex = nIndex;
     D2SLogStrc** ppNext = &gapSLogBuckets[nIndex];

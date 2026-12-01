@@ -1,6 +1,9 @@
 #pragma once
 // D2CMP's exports that the other modules call; included only by the units that use it.
 
+#ifndef D2_UINTPTR
+#define D2_UINTPTR unsigned int
+#endif
 #ifndef D2_INTPTR
 #define D2_INTPTR int
 #endif
@@ -55,7 +58,7 @@ void __stdcall sub_0060AC50_Nop(); // 0x0060AC50
 D2CmpGfxHashEntryStrc* __fastcall GfxHashFind(D2CmpGfxHashStrc* pHash, D2GfxDataStrc* pKey, int* pValue, unsigned int* pAux, D2CmpSpriteFileStrc* pFile); // 0x0060ACE0
 D2CmpGfxHashEntryStrc* __fastcall GfxHashAdd(D2PoolSystemStrc* pMemPool, D2CmpGfxHashStrc* pHash, D2CmpSpriteEntryStrc* pInfo, D2GfxDataStrc* pKey, D2CmpSpriteFileStrc* pFile); // 0x0060ADC0
 int __fastcall CodecLoadTileHeader(const char* szFile, D2CmpSpriteFileStrc* pTarget); // 0x0060BF20
-int __fastcall CodecDecodeDccData(unsigned char* pData, D2PoolSystemStrc* pMemPool, int nSize, unsigned int dwFile, D2CmpDC6HeaderStrc* pTable, int nFirstDir, int nDirs, int* pnOutSize, const char* szFile); // 0x0060BFF0
+D2_INTPTR __fastcall CodecDecodeDccData(unsigned char* pData, D2PoolSystemStrc* pMemPool, int nSize, D2_UINTPTR dwFile, D2CmpDC6HeaderStrc* pTable, int nFirstDir, int nDirs, int* pnOutSize, const char* szFile); // 0x0060BFF0
 void __cdecl CodecInitLock(); // 0x0060CD30
 void __cdecl CodecReleaseLock(); // 0x0060CD50
 void __fastcall FindTileDestroyTable(D2TileLibraryHashStrc* pHash); // 0x0060CE00

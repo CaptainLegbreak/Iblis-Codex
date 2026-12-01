@@ -2325,7 +2325,7 @@ void __fastcall HELL_CopyRect(void* pDst, void* pSrc, int nRows, unsigned int nS
 
 
 // 0x00603860
-void __stdcall CelCompressAddImage(unsigned int hCelList, void* pSrc, unsigned int nSrcSize, unsigned int dwPixelWidth, unsigned int dwPixelHeight, int nArg6, int nArg7, int nArg8)
+void __stdcall CelCompressAddImage(D2_UINTPTR hCelList, void* pSrc, unsigned int nSrcSize, unsigned int dwPixelWidth, unsigned int dwPixelHeight, int nArg6, int nArg7, int nArg8)
 {
     D2_ASSERT(dwPixelWidth && dwPixelHeight, 0x229);
     D2_ASSERT(nSrcSize >= dwPixelHeight, 0x22A);
@@ -2346,7 +2346,7 @@ void __stdcall CelCompressAddImage(unsigned int hCelList, void* pSrc, unsigned i
 }
 
 // 0x006039C0
-void __stdcall CelCompressDestroy(unsigned int hCelList)
+void __stdcall CelCompressDestroy(D2_UINTPTR hCelList)
 {
     HLOCKEDCELLIST__* hLock;
     CELLIST* pList = gCelListTable.Lock((HCELLIST__*)hCelList, &hLock, 0);
@@ -2361,7 +2361,7 @@ void __stdcall CelCompressDestroy(unsigned int hCelList)
 }
 
 // 0x00603A70
-unsigned int __stdcall CelCompressCreateCelFile(unsigned int hCelList, D2CelFileStrc** ppCelFile)
+unsigned int __stdcall CelCompressCreateCelFile(D2_UINTPTR hCelList, D2CelFileStrc** ppCelFile)
 {
     HLOCKEDCELLIST__* hLock;
     CELLIST* pList = gCelListTable.Lock((HCELLIST__*)hCelList, &hLock, 0);
@@ -2411,7 +2411,7 @@ unsigned int __stdcall CelCompressCreateCelFile(unsigned int hCelList, D2CelFile
 #define D2CMP_BITCOUNT(x) (((D2CMP_BITCOUNT_BX(x) + (D2CMP_BITCOUNT_BX(x) >> 4)) & 0x0F0F0F0F) % 255)
 
 // 0x00604940
-unsigned int __stdcall CelCompressCreate(int nType, unsigned int nDirections, int* pData, int bHasData)
+D2_UINTPTR __stdcall CelCompressCreate(int nType, unsigned int nDirections, int* pData, int bHasData)
 {
     D2_ASSERT(D2CMP_BITCOUNT(nDirections) == 1, 0x1FF);
     D2_ASSERT(nDirections <= 32, 0x200);
@@ -2653,6 +2653,51 @@ int __stdcall CelFileConvert24To8(D2CelFileStrc* pFile, D2CelFileStrc** ppTarget
 // 0x00600FB0
 void __stdcall CelFileConvertOldToNew(unsigned* cell,unsigned** output,unsigned* outputSize)
 {
+#ifdef _WIN64
+ // 1.14d first turns each frame's file offset into its address, in the file's own 32-bit slot; a 64-bit
+ // address doesn't fit there, so this keeps the offsets and adds the file's address wherever a frame is read.
+ unsigned* cellCopy = cell;
+ unsigned char* base = reinterpret_cast<unsigned char*>(cellCopy);
+ D2_ASSERT(cellCopy[1]&1,0x2cb);
+ D2_ASSERT(cellCopy[0]==5,0x2cc);
+ cellCopy[1]|=2;
+ unsigned count=cellCopy[4]*cellCopy[5];
+ for(unsigned i=0;i<count;++i) {
+  unsigned* frame=reinterpret_cast<unsigned*>(base+cellCopy[13+i]);
+  if(!frame[7])frame[8]=0;
+ }
+ unsigned header=24+4*count;
+ unsigned size=header;
+ for(unsigned i=0;i<count;++i) {
+  unsigned* frame=reinterpret_cast<unsigned*>(base+cellCopy[13+i]);
+  size+=frame[9]+frame[7]+35;
+ }
+ unsigned* result=static_cast<unsigned*>(FOG_Alloc(size,gszCelCmp,0x2e3,0));
+ result[0]=6;
+ result[1]=((unsigned char)cellCopy[1]&4)|1;
+ result[2]=0;result[3]=0;
+ result[4]=cellCopy[4];result[5]=cellCopy[5];
+ unsigned char* cursor=reinterpret_cast<unsigned char*>(result)+header;
+ for(unsigned i=0;i<count;++i) {
+  const unsigned* frame=reinterpret_cast<const unsigned*>(base+cellCopy[13+i]);
+  result[6+i]=static_cast<unsigned>(cursor-reinterpret_cast<unsigned char*>(result));
+  unsigned* out=reinterpret_cast<unsigned*>(cursor);
+  out[0]=frame[1];
+  out[1]=frame[3];
+  out[2]=frame[4];
+  out[3]=frame[5];
+  out[4]=frame[6];
+  out[5]=frame[7];
+  out[7]=frame[9];
+  memcpy(out+8,frame+10,out[7]);
+  cursor+=out[7]+35;
+  if(frame[8]) {
+   memcpy(cursor,frame+8,frame[7]);
+   out[6]=static_cast<unsigned>(cursor-reinterpret_cast<unsigned char*>(result));
+   cursor+=frame[7];
+  }else out[6]=0;
+ }
+#else
  unsigned* cellCopy = cell;
  D2_ASSERT(cellCopy[1]&1,0x2cb);
  D2_ASSERT(cellCopy[0]==5,0x2cc);
@@ -2694,6 +2739,7 @@ void __stdcall CelFileConvertOldToNew(unsigned* cell,unsigned** output,unsigned*
   }else out[6]=0;
  }
  *output=result;*outputSize=size;
+#endif
 }
 
 // 0x005FE1F0

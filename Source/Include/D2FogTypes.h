@@ -5,6 +5,12 @@
 // input, the debugger thread-name record, the service table entry and the run-mode table, and the imagehlp
 // stack-walk, symbol and module records, the toolhelp module entry and the module list of the exception reporter.
 
+#ifndef D2_ULONGPTR
+#define D2_ULONGPTR unsigned long
+#endif
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 #include "D2Check.h"
 #include "D2SysTypes.h"
 
@@ -61,7 +67,7 @@ struct D2PoolSystemStrc
     int nPoolBlocks; // 0x7A0
     int nMaxPoolBlocks; // 0x7A4
     D2PoolRecordStrc* pRecords; // 0x7A8
-    int* apLargeBlocks[1023]; // 0x7AC
+    D2_INTPTR* apLargeBlocks[1023]; // 0x7AC
     int nCount; // 0x17A8
     char szName[32]; // 0x17AC
 };
@@ -89,6 +95,36 @@ struct D2FloatSaveStrc
     unsigned long Cr0NpxState; // 0x6C
 };
 
+#ifdef _WIN64
+// The 64-bit thread context (winnt.h's AMD64 CONTEXT, 16-byte aligned), with the names the 1.14d code reads:
+// Esp, Ebp and Eip are the stack, frame and instruction pointers (Rsp, Rbp, Rip); FloatSave and
+// ExtendedRegisters share the FXSAVE area.
+struct __declspec(align(16)) D2ThreadContextStrc
+{
+    unsigned __int64 P1Home, P2Home, P3Home, P4Home, P5Home, P6Home; // 0x00
+    unsigned long ContextFlags; // 0x30
+    unsigned long MxCsr; // 0x34
+    unsigned short SegCs, SegDs, SegEs, SegFs, SegGs, SegSs; // 0x38
+    unsigned long EFlags; // 0x44
+    unsigned __int64 Dr0, Dr1, Dr2, Dr3, Dr6, Dr7; // 0x48
+    unsigned __int64 Eax, Ecx, Edx, Ebx; // 0x78 (Rax, Rcx, Rdx, Rbx)
+    unsigned __int64 Esp; // 0x98 (Rsp)
+    unsigned __int64 Ebp; // 0xA0 (Rbp)
+    unsigned __int64 Esi, Edi; // 0xA8 (Rsi, Rdi)
+    unsigned __int64 R8, R9, R10, R11, R12, R13, R14, R15; // 0xB8
+    unsigned __int64 Eip; // 0xF8 (Rip)
+    union
+    {
+        D2FloatSaveStrc FloatSave;
+        unsigned char ExtendedRegisters[512];
+    }; // 0x100
+    unsigned char aVectorRegisters[26 * 16]; // 0x300
+    unsigned __int64 VectorControl, DebugControl; // 0x4A0
+    unsigned __int64 LastBranchToRip, LastBranchFromRip, LastExceptionToRip, LastExceptionFromRip; // 0x4B0
+
+    int CaptureFrames(unsigned long dwThreadId, D2StackFrameStrc* pFrames, int nSkipFrames);
+};
+#else
 struct D2ThreadContextStrc
 {
     unsigned long ContextFlags; // 0x00
@@ -119,13 +155,14 @@ struct D2ThreadContextStrc
 
     int CaptureFrames(unsigned long dwThreadId, D2StackFrameStrc* pFrames, int nSkipFrames); // 0x00405060
 };
+#endif
 
 struct D2StackFrameStrc
 {
-    unsigned long dwPc; // 0x00
-    unsigned long dwFrame; // 0x04
-    unsigned long dwStack; // 0x08
-    unsigned long dwReturn; // 0x0C
+    D2_ULONGPTR dwPc; // 0x00
+    D2_ULONGPTR dwFrame; // 0x04
+    D2_ULONGPTR dwStack; // 0x08
+    D2_ULONGPTR dwReturn; // 0x0C
     unsigned char bHasArgs; // 0x10
     void* apArgs[4]; // 0x14
 
@@ -360,6 +397,55 @@ D2_CHECK_SIZE(D2SidAuthorityStrc, 0x6);
 D2_CHECK_SIZE(D2ProcessEntryStrc, 0x128);
 D2_CHECK_SIZE(D2CrashInputStrc, 0x1C);
 
+#ifdef _WIN64
+// dbghelp's 64-bit records (ADDRESS64, STACKFRAME64, IMAGEHLP_SYMBOL64, IMAGEHLP_MODULE64): a 64-bit process
+// walks its stack and reads symbols through the "64" functions.
+struct D2ImageHlpAddressStrc
+{
+    unsigned __int64 dwOffset;
+    unsigned short wSegment;
+    int nMode;
+};
+
+struct D2ImageHlpStackFrameStrc
+{
+    D2ImageHlpAddressStrc tAddrPC;
+    D2ImageHlpAddressStrc tAddrReturn;
+    D2ImageHlpAddressStrc tAddrFrame;
+    D2ImageHlpAddressStrc tAddrStack;
+    D2ImageHlpAddressStrc tAddrBStore;
+    void* pFuncTableEntry;
+    unsigned __int64 dwParams[4];
+    int bFar;
+    int bVirtual;
+    unsigned __int64 dwReserved[3];
+    unsigned __int64 dwKdHelp[20];          // KDHELP64, with room for its later fields
+};
+
+struct D2ImageHlpSymbolStrc
+{
+    unsigned long dwSizeOfStruct;
+    unsigned __int64 dwAddress;
+    unsigned long dwSize;
+    unsigned long dwFlags;
+    unsigned long dwMaxNameLength;
+    char szName[1];
+};
+
+struct D2ImageHlpModuleStrc
+{
+    unsigned long dwSizeOfStruct;
+    unsigned __int64 dwBaseOfImage;
+    unsigned long dwImageSize;
+    unsigned long dwTimeDateStamp;
+    unsigned long dwCheckSum;
+    unsigned long dwNumSyms;
+    int nSymType;
+    char szModuleName[32];
+    char szImageName[256];
+    char szLoadedImageName[256];
+};
+#else
 struct D2ImageHlpAddressStrc
 {
     unsigned long dwOffset;
@@ -404,6 +490,7 @@ struct D2ImageHlpModuleStrc
     char szImageName[256];
     char szLoadedImageName[256];
 };
+#endif
 
 struct D2ToolhelpModuleEntryStrc
 {

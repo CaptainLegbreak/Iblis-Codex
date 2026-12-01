@@ -1,3 +1,6 @@
+#ifndef D2_ULONGPTR
+#define D2_ULONGPTR unsigned long
+#endif
 #ifndef D2_UINTPTR
 #define D2_UINTPTR unsigned int
 #endif
@@ -57,6 +60,13 @@ typedef int (__stdcall* SymFindFileInPathFn)(void* hProcess, const char* szSearc
 
 extern SymFindFileInPathFn gpfnSymFindFileInPath;                                                  // 0x0098A6EC
 
+// GetThreadContext's flags for the control registers: CONTEXT_i386 | CONTEXT_CONTROL (CONTEXT_AMD64 in 64 bits)
+#ifdef _WIN64
+#define FOG_CONTEXT_CONTROL 0x100001
+extern "C" __declspec(dllimport) unsigned short __stdcall RtlCaptureStackBackTrace(unsigned long nSkip, unsigned long nCount, void** ppFrames, unsigned long* pHash);
+#else
+#define FOG_CONTEXT_CONTROL 0x10001
+#endif
 // 0x00402370
 int __stdcall sub_00402370(int nUnused1, int nUnused2)
 {
@@ -115,7 +125,7 @@ void __cdecl ERRORMANAGER_UnlockSymbols()
 // build: ltcg-noroot D2SymbolLockGuardStrc::~D2SymbolLockGuardStrc
 
 
-static unsigned char __stdcall ERRORMANAGER_GetStackRange(void** ppBase, unsigned long* pEnd, const void* pAddress)
+static unsigned char __stdcall ERRORMANAGER_GetStackRange(void** ppBase, D2_ULONGPTR* pEnd, const void* pAddress)
 {
     D2MemoryBasicInfoStrc tInfo;
     if (!VirtualQuery(pAddress, &tInfo, sizeof(tInfo)))
@@ -126,8 +136,8 @@ static unsigned char __stdcall ERRORMANAGER_GetStackRange(void** ppBase, unsigne
         return 0;
     if (tInfo.Protect != 4)
         return 0;
-    *pEnd = (unsigned long)tInfo.BaseAddress + tInfo.RegionSize;
-    if (*pEnd <= (D2_UINTPTR)pAddress)
+    *pEnd = (D2_ULONGPTR)tInfo.BaseAddress + tInfo.RegionSize;
+    if (*pEnd <= (D2_ULONGPTR)pAddress)
         return 0;
     *ppBase = tInfo.AllocationBase;
     if (!VirtualQuery(tInfo.AllocationBase, &tInfo, sizeof(tInfo)))
@@ -136,7 +146,7 @@ static unsigned char __stdcall ERRORMANAGER_GetStackRange(void** ppBase, unsigne
         return 0;
     if (tInfo.BaseAddress != *ppBase)
         return 0;
-    unsigned long dwEnd = (unsigned long)*ppBase + tInfo.RegionSize;
+    D2_ULONGPTR dwEnd = (D2_ULONGPTR)*ppBase + tInfo.RegionSize;
     if (tInfo.State == 0x1000)
     {
         if (dwEnd != *pEnd)
@@ -154,11 +164,11 @@ static unsigned char __stdcall ERRORMANAGER_GetStackRange(void** ppBase, unsigne
     return 0;
 }
 
-static unsigned char __stdcall ERRORMANAGER_GetThreadStack(unsigned long* pStackSize, unsigned long dwThreadId, unsigned long* pStackTop, unsigned long* pStackPointer)
+static unsigned char __stdcall ERRORMANAGER_GetThreadStack(D2_ULONGPTR* pStackSize, unsigned long dwThreadId, D2_ULONGPTR* pStackTop, D2_ULONGPTR* pStackPointer)
 {
     D2ThreadContextStrc tContext;
     void* hThread = 0;
-    tContext.ContextFlags = 0x10001;
+    tContext.ContextFlags = FOG_CONTEXT_CONTROL;
     if (GetCurrentThreadId() == dwThreadId)
     {
         RtlCaptureContext(&tContext);
@@ -179,12 +189,12 @@ static unsigned char __stdcall ERRORMANAGER_GetThreadStack(unsigned long* pStack
     }
     *pStackPointer = tContext.Esp;
     void* pBase;
-    unsigned long dwEnd;
+    D2_ULONGPTR dwEnd;
     unsigned char bResult = ERRORMANAGER_GetStackRange(&pBase, &dwEnd, (const void*)tContext.Esp);
     if (bResult)
     {
         *pStackTop = dwEnd;
-        *pStackSize = dwEnd - (D2_UINTPTR)pBase;
+        *pStackSize = dwEnd - (D2_ULONGPTR)pBase;
     }
     if (hThread)
     {

@@ -1,4 +1,7 @@
 #pragma once
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 struct D2PoolSystemStrc;
 // D2CMP sprite cache: the cache record shared by SpriteCache and CelCmp.
 
@@ -19,7 +22,7 @@ struct D2SpriteCacheStrc
     D2SpriteCacheNodeStrc* pTailB; // 0x20
     D2SpriteCacheNodeStrc* pFreeHead; // 0x24
     D2SpriteCacheNodeStrc* pFreeTail; // 0x28
-    int nArg; // 0x2C
+    D2_INTPTR nArg; // 0x2C
     D2CriticalSectionStrc tLock; // 0x30
     unsigned int nHits; // 0x48
     unsigned int nRequests; // 0x4C

@@ -194,9 +194,10 @@ def statements(code, line0=1):
         yield (sline, "".join(head).strip(), None, "")
 
 
-# D2_INTPTR, D2_UINTPTR, D2_LONGPTR and D2_SIZE_T are object-like macros for int, unsigned int, long and unsigned int
+# D2_INTPTR, D2_UINTPTR, D2_LONGPTR, D2_ULONGPTR and D2_SIZE_T are object-like macros for int, unsigned int, long,
+# unsigned long and unsigned int
 # in the 2005 build
-_BUILTIN = r"(?:char|short|int|long|float|double|void|bool|wchar_t|__int64|size_t|BOOL|BYTE|WORD|DWORD|UINT|LONG|ULONG|HANDLE|HWND|WPARAM|LPARAM|D2_INTPTR|D2_UINTPTR|D2_LONGPTR|D2_SIZE_T)"
+_BUILTIN = r"(?:char|short|int|long|float|double|void|bool|wchar_t|__int64|size_t|BOOL|BYTE|WORD|DWORD|UINT|LONG|ULONG|HANDLE|HWND|WPARAM|LPARAM|D2_INTPTR|D2_UINTPTR|D2_LONGPTR|D2_ULONGPTR|D2_SIZE_T)"
 _TYPEID = (r"(?:const\s+)?(?:(?:unsigned|signed|struct|class|union|enum)\s+)*"
            r"(?:%s(?:\s+%s)*\s*(?:const\s*)?\**|[A-Z]\w*[a-z]\w*\s*(?:const\s*)?\**|[A-Za-z_]\w*\s*(?:const\s*)?\*+)" % (_BUILTIN, _BUILTIN))
 CAST = re.compile(r"(?<![\w\)\]])\(\s*%s\s*\)\s*(?=[\w\(&\*\-~!\"'])" % _TYPEID)

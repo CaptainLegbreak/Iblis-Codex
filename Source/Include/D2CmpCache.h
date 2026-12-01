@@ -1,6 +1,9 @@
 #pragma once
 // D2CMP sprite cache, tile records, DCC decoder and Storm container records
 
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 #include "D2Check.h"
 #include "D2Structs.h"
 #include "D2StormLink.h"
@@ -66,7 +69,7 @@ struct D2DccIterStrc
     int nHeight; // 0x08
     int nX0; // 0x0C
     int nY0; // 0x10
-    int nCellsX; // 0x14
+    D2_INTPTR nCellsX; // 0x14
     int nCellsY; // 0x18
     int nCellRow; // 0x1C
     int nCell; // 0x20
@@ -88,7 +91,7 @@ struct D2DccFrameStrc
     int nOptBytes; // 0x14
     unsigned char* pOptData; // 0x18
     int nCodedBytes; // 0x1C
-    int nCellsX; // 0x20
+    D2_INTPTR nCellsX; // 0x20
     int nCellsY; // 0x24
     int bBottomUp; // 0x28
 };

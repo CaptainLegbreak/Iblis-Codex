@@ -1,3 +1,6 @@
+#ifndef D2_UINTPTR
+#define D2_UINTPTR unsigned int
+#endif
 #ifndef D2_INTPTR
 #define D2_INTPTR int
 #endif
@@ -654,7 +657,7 @@ static inline int DccTestBit(const unsigned int* pBits, int nBit)
 }
 
 // CodecDecodeDccData takes the sprite file as an unsigned int.
-static inline const D2CmpSpriteFileStrc* DccGetFile(unsigned int dwFile)
+static inline const D2CmpSpriteFileStrc* DccGetFile(D2_UINTPTR dwFile)
 {
     return (const D2CmpSpriteFileStrc*)dwFile;
 }
@@ -677,7 +680,7 @@ static inline void __stdcall BitBufferInit(int nSize, unsigned int* pBuffer, D2C
 }
 
 // 0x0060BFF0
-int __fastcall CodecDecodeDccData(unsigned char* pData, D2PoolSystemStrc* pMemPool, int nSize, unsigned int dwFile, D2CmpDC6HeaderStrc* pTable, int nFirstDir, int nDirs, int* pnOutSize, const char* szFile)
+D2_INTPTR __fastcall CodecDecodeDccData(unsigned char* pData, D2PoolSystemStrc* pMemPool, int nSize, D2_UINTPTR dwFile, D2CmpDC6HeaderStrc* pTable, int nFirstDir, int nDirs, int* pnOutSize, const char* szFile)
 {
     D2CmpBitCursorStrc tCursor;
     D2CmpBitCursorStrc tEqual;

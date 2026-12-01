@@ -1,3 +1,6 @@
+#ifndef D2_ULONGPTR
+#define D2_ULONGPTR unsigned long
+#endif
 #ifdef _WIN64
 #include <intrin.h>
 #endif
@@ -72,7 +75,7 @@ unsigned long (__stdcall* gpfnImageHlpSymGetOptions)(); // 0x0075CFF0
 
 int (__stdcall* gpfnImageHlpSymInitialize)(void* hProcess, const char* szSearchPath, int bInvadeProcess); // 0x0075CFF8
 
-unsigned long (__stdcall* gpfnSymLoadModule)(void* hProcess, void* hFile, const char* szImageName, const char* szModuleName, unsigned long dwBase, unsigned long dwSize); // 0x0075CFFC
+D2_ULONGPTR (__stdcall* gpfnSymLoadModule)(void* hProcess, void* hFile, const char* szImageName, const char* szModuleName, D2_ULONGPTR dwBase, unsigned long dwSize); // 0x0075CFFC
 
 unsigned long (__stdcall* gpfnImageHlpSymSetOptions)(unsigned long dwOptions); // 0x0075D004
 
@@ -86,11 +89,11 @@ extern "C" const char gszExceptionsCppFile[]; // 0x006CD628
 
 typedef int (__stdcall* StackWalkFn)(unsigned long dwMachine, void* hProcess, void* hThread, D2ImageHlpStackFrameStrc* pFrame, void* pContext, void* pfnReadMemory, void* pfnFunctionTableAccess, void* pfnGetModuleBase, void* pfnTranslateAddress);
 
-typedef int (__stdcall* SymGetSymFromAddrFn)(void* hProcess, unsigned long dwAddress, unsigned long* pdwDisplacement, D2ImageHlpSymbolStrc* pSymbol);
+typedef int (__stdcall* SymGetSymFromAddrFn)(void* hProcess, D2_ULONGPTR dwAddress, D2_ULONGPTR* pdwDisplacement, D2ImageHlpSymbolStrc* pSymbol);
 
-typedef int (__stdcall* SymGetModuleInfoFn)(void* hProcess, unsigned long dwAddress, D2ImageHlpModuleStrc* pModuleInfo);
+typedef int (__stdcall* SymGetModuleInfoFn)(void* hProcess, D2_ULONGPTR dwAddress, D2ImageHlpModuleStrc* pModuleInfo);
 
-typedef int (__stdcall* SymGetLineFromAddrFn)(void* hProcess, unsigned long dwAddress, unsigned long* pdwDisplacement, D2ImageHlpLineStrc* pLine);
+typedef int (__stdcall* SymGetLineFromAddrFn)(void* hProcess, D2_ULONGPTR dwAddress, unsigned long* pdwDisplacement, D2ImageHlpLineStrc* pLine);
 
 #ifndef D2_SIZE_T
 #define D2_SIZE_T unsigned int
@@ -101,7 +104,7 @@ extern "C" const char gszSpace[]; // 0x006FFC44
 
 int __cdecl s_DoSymInitialize(); // 0x0040C620
 
-int (__stdcall* gpfnSymGetLineFromAddr)(void* hProcess, unsigned long dwAddress, unsigned long* pdwDisplacement, D2ImageHlpLineStrc* pLine); // 0x0075CFE4
+int (__stdcall* gpfnSymGetLineFromAddr)(void* hProcess, D2_ULONGPTR dwAddress, unsigned long* pdwDisplacement, D2ImageHlpLineStrc* pLine); // 0x0075CFE4
 
 void* gpfnSymFunctionTableAccess; // 0x0075CFE0
 
@@ -158,7 +161,7 @@ extern "C" __declspec(dllimport) int __stdcall IsBadReadPtr(const void* lp, unsi
 extern "C" int __cdecl _stricmp(const char* szString1, const char* szString2); // 0x006841E9
 
 
-D2ModuleInfoStrc* __fastcall EXCEPTIONS_FindModuleByAddress(unsigned long dwAddress, D2ModuleInfoStrc* pList); // 0x0040BCB0
+D2ModuleInfoStrc* __fastcall EXCEPTIONS_FindModuleByAddress(D2_ULONGPTR dwAddress, D2ModuleInfoStrc* pList); // 0x0040BCB0
 
 extern const char gszStackEipLine[]; // 0x006CD938
 
@@ -211,6 +214,20 @@ int __fastcall sShowStack(void* hThread, D2ThreadContextStrc* pContext); // 0x00
 
 void __cdecl EXCEPTIONS_SETranslator(unsigned int nCode, D2ExceptionPointersStrc* pExceptionInfo); // 0x0040D540
 
+// dbghelp's machine and record sizes: i386 and the 32-bit records, or AMD64 and the "64" records
+#ifdef _WIN64
+#define FOG_IMAGE_FILE_MACHINE 0x8664
+#define FOG_IMAGEHLP_SYMBOL_SIZE 0x20
+#define FOG_IMAGEHLP_MODULE_SIZE 0x248
+#define FOG_IMAGEHLP_LINE_SIZE 0x28
+#define FOG_DBGHELP_NAME(szName) szName "64"
+#else
+#define FOG_IMAGE_FILE_MACHINE 0x14C
+#define FOG_IMAGEHLP_SYMBOL_SIZE 0x18
+#define FOG_IMAGEHLP_MODULE_SIZE 0x23C
+#define FOG_IMAGEHLP_LINE_SIZE 0x14
+#define FOG_DBGHELP_NAME(szName) szName
+#endif
 // 0x0040B500
 int __cdecl EXCEPTIONS_UnloadImageHlp()
 {
@@ -466,7 +483,7 @@ static D2ModuleInfoStrc* __stdcall EXCEPTIONS_GetModuleList(void* hProcess, unsi
 }
 
 // 0x0040BCB0
-inline D2ModuleInfoStrc* __fastcall EXCEPTIONS_FindModuleByAddress(unsigned long dwAddress, D2ModuleInfoStrc* pList)
+inline D2ModuleInfoStrc* __fastcall EXCEPTIONS_FindModuleByAddress(D2_ULONGPTR dwAddress, D2ModuleInfoStrc* pList)
 {
     for (D2ModuleInfoStrc* pModule = pList; pModule; pModule = pModule->pNext)
     {
@@ -484,14 +501,14 @@ void __fastcall EXCEPTIONS_DumpAnnotatedStack(void* hProcess, D2ThreadContextStr
     char szLine[0x100];
 
     unsigned char* pStack = (unsigned char*)pContext->Esp;
-    tSymbol.tSymbol.dwSizeOfStruct = 0x18;
+    tSymbol.tSymbol.dwSizeOfStruct = FOG_IMAGEHLP_SYMBOL_SIZE;
     tSymbol.tSymbol.dwMaxNameLength = 0x100;
     LOGMANAGER_LogWritePrefixedLine("", "");
     LOGMANAGER_LogWritePrefixedLine("", "Annotated stack dump");
 
     {
-        unsigned long dwDisplacement;
-        unsigned long dwEip = pContext->Eip;
+        D2_ULONGPTR dwDisplacement;
+        D2_ULONGPTR dwEip = pContext->Eip;
         D2ModuleInfoStrc* pModule = EXCEPTIONS_FindModuleByAddress(dwEip, pModules);
         const char* szSymbol = gpfnSymGetSymFromAddr(hProcess, dwEip, &dwDisplacement, &tSymbol.tSymbol) ? tSymbol.tSymbol.szName : gszUnknown;
         const char* szModule = pModule ? pModule->szName : gszUnknown;
@@ -519,7 +536,7 @@ void __fastcall EXCEPTIONS_DumpAnnotatedStack(void* hProcess, D2ThreadContextStr
         {
             int nLen = strlen(szLine);
             SStrPrintf(&szLine[nLen], 0x100 - nLen, " %02X%02X%02X%02X", pStack[i], pStack[i + 1], pStack[i + 2], pStack[i + 3]);
-            if (EXCEPTIONS_FindModuleByAddress(*(unsigned long*)&pStack[i], pModules))
+            if (EXCEPTIONS_FindModuleByAddress(*(D2_ULONGPTR*)&pStack[i], pModules))
             {
                 bFound = 1;
                 i += 4;
@@ -543,10 +560,10 @@ void __fastcall EXCEPTIONS_DumpAnnotatedStack(void* hProcess, D2ThreadContextStr
 
         if (bFound)
         {
-            unsigned long dwValue = *(unsigned long*)&pStack[nBytes - 4];
+            D2_ULONGPTR dwValue = *(D2_ULONGPTR*)&pStack[nBytes - 4];
             D2ModuleInfoStrc* pValueModule = EXCEPTIONS_FindModuleByAddress(dwValue, pModules);
             D2_ASSERT(pValueModule, 0x3A5);
-            unsigned long dwValueDisplacement;
+            D2_ULONGPTR dwValueDisplacement;
             const char* szName = gpfnSymGetSymFromAddr(hProcess, dwValue, &dwValueDisplacement, &tSymbol.tSymbol) ? tSymbol.tSymbol.szName : gszUnknown;
             if (!_stricmp(szName, "`string'") && !dwValueDisplacement)
                 LOGMANAGER_LogWritePrefixed("", gszStackStringLine, dwValue, pValueModule->szName, szName, STRING_Escape(szEscaped, (const char*)dwValue, 0x50, 0));
@@ -849,7 +866,7 @@ int __fastcall QuickStackWalk(const char* szPrefix, void* hThread, D2ThreadConte
     pSymbol->dwSizeOfStruct = sizeof(D2ImageHlpSymbolStrc);
     pSymbol->dwMaxNameLength = 0x100;
 
-    unsigned long aStack[64];
+    D2_ULONGPTR aStack[64];
     int nFailures = 0;
     int nEntries;
     for (nEntries = 0; nEntries < 16; ++nEntries)
@@ -859,7 +876,7 @@ int __fastcall QuickStackWalk(const char* szPrefix, void* hThread, D2ThreadConte
             break;
         }
 
-        if (!gpfnStackWalk(0x14C, hProcess, hThread, &tFrame, pContext, 0, gpfnSymFunctionTableAccess, gpfnSymGetModuleBase, 0))
+        if (!gpfnStackWalk(FOG_IMAGE_FILE_MACHINE, hProcess, hThread, &tFrame, pContext, 0, gpfnSymFunctionTableAccess, gpfnSymGetModuleBase, 0))
         {
             aTotals[0] += aEnd[0] - aStart[0];
             break;
@@ -870,7 +887,7 @@ int __fastcall QuickStackWalk(const char* szPrefix, void* hThread, D2ThreadConte
         {
             aStack[nEntries] = tFrame.tAddrPC.dwOffset;
             const char* szSymbol;
-            unsigned long dwDisplacement = 0;
+            D2_ULONGPTR dwDisplacement = 0;
             D2ImageHlpLineStrc tLine;
             memset(&tLine, 0, sizeof(tLine));
             tLine.dwSizeOfStruct = sizeof(tLine);
@@ -975,7 +992,7 @@ int __fastcall sShowStack(void* hThread, D2ThreadContextStrc* pContext)
 
     D2ImageHlpSymbolBufferStrc tSymbol;
     D2ImageHlpSymbolStrc* pSymbol = &tSymbol.tSymbol;
-    pSymbol->dwSizeOfStruct = 0x18;
+    pSymbol->dwSizeOfStruct = FOG_IMAGEHLP_SYMBOL_SIZE;
     pSymbol->dwMaxNameLength = 0x100;
 
     D2ImageHlpModuleStrc tModule;
@@ -989,13 +1006,13 @@ int __fastcall sShowStack(void* hThread, D2ThreadContextStrc* pContext)
             break;
         }
 
-        if (!gpfnStackWalk(0x14C, hProcess, hThread, &tFrame, pContext, 0, gpfnSymFunctionTableAccess, gpfnSymGetModuleBase, 0))
+        if (!gpfnStackWalk(FOG_IMAGE_FILE_MACHINE, hProcess, hThread, &tFrame, pContext, 0, gpfnSymFunctionTableAccess, gpfnSymGetModuleBase, 0))
         {
             LOGMANAGER_LogWritePrefixedLine("", "Stack walk error: %d", GetLastError());
             break;
         }
 
-        unsigned long dwSymDisplacement = 0;
+        D2_ULONGPTR dwSymDisplacement = 0;
         D2ImageHlpLineStrc tLine;
         memset(&tLine, 0, sizeof(tLine));
         const char* szSymbol;
@@ -1003,7 +1020,7 @@ int __fastcall sShowStack(void* hThread, D2ThreadContextStrc* pContext)
         {
             szSymbol = pSymbol->szName;
             unsigned long dwLineDisplacement = dwSymDisplacement;
-            tLine.dwSizeOfStruct = 0x14;
+            tLine.dwSizeOfStruct = FOG_IMAGEHLP_LINE_SIZE;
             if (!EXCEPTIONS_GetLineFromAddrRetry(hProcess, tFrame.tAddrPC.dwOffset, &dwLineDisplacement, &tLine))
             {
                 tLine.dwLineNumber = 0;
@@ -1021,7 +1038,7 @@ int __fastcall sShowStack(void* hThread, D2ThreadContextStrc* pContext)
         const char* szModuleName = strrchr(szModule, '\\');
         LOGMANAGER_LogWritePrefixedNoNewline("", "%08x %08x %-12s ", tFrame.tAddrPC.dwOffset, tFrame.tAddrFrame.dwOffset, szModuleName ? szModuleName + 1 : szModule);
 
-        tModule.dwSizeOfStruct = 0x23C;
+        tModule.dwSizeOfStruct = FOG_IMAGEHLP_MODULE_SIZE;
         if (gpfnSymGetModuleInfo(hProcess, tFrame.tAddrPC.dwOffset, &tModule))
         {
             LOGMANAGER_LogWritePrefixed("", "%s!", tModule.szModuleName);
@@ -1242,17 +1259,17 @@ int __cdecl EXCEPTIONS_LoadImageHlp()
         }
     }
     gpfnImageHlpSymCleanup = (int (__stdcall*)(void*))GetProcAddress(ghImageHlp, "SymCleanup");
-    gpfnSymFunctionTableAccess = GetProcAddress(ghImageHlp, "SymFunctionTableAccess");
-    gpfnSymGetLineFromAddr = (int (__stdcall*)(void*, unsigned long, unsigned long*, D2ImageHlpLineStrc*))GetProcAddress(ghImageHlp, "SymGetLineFromAddr");
-    gpfnSymGetModuleBase = GetProcAddress(ghImageHlp, "SymGetModuleBase");
-    gpfnSymGetModuleInfo = (SymGetModuleInfoFn)GetProcAddress(ghImageHlp, "SymGetModuleInfo");
+    gpfnSymFunctionTableAccess = GetProcAddress(ghImageHlp, FOG_DBGHELP_NAME("SymFunctionTableAccess"));
+    gpfnSymGetLineFromAddr = (int (__stdcall*)(void*, D2_ULONGPTR, unsigned long*, D2ImageHlpLineStrc*))GetProcAddress(ghImageHlp, FOG_DBGHELP_NAME("SymGetLineFromAddr"));
+    gpfnSymGetModuleBase = GetProcAddress(ghImageHlp, FOG_DBGHELP_NAME("SymGetModuleBase"));
+    gpfnSymGetModuleInfo = (SymGetModuleInfoFn)GetProcAddress(ghImageHlp, FOG_DBGHELP_NAME("SymGetModuleInfo"));
     gpfnImageHlpSymGetOptions = (unsigned long (__stdcall*)())GetProcAddress(ghImageHlp, "SymGetOptions");
-    gpfnSymGetSymFromAddr = (SymGetSymFromAddrFn)GetProcAddress(ghImageHlp, "SymGetSymFromAddr");
+    gpfnSymGetSymFromAddr = (SymGetSymFromAddrFn)GetProcAddress(ghImageHlp, FOG_DBGHELP_NAME("SymGetSymFromAddr"));
     gpfnImageHlpSymInitialize = (int (__stdcall*)(void*, const char*, int))GetProcAddress(ghImageHlp, "SymInitialize");
     gpfnImageHlpSymSetOptions = (unsigned long (__stdcall*)(unsigned long))GetProcAddress(ghImageHlp, "SymSetOptions");
-    gpfnSymLoadModule = (unsigned long (__stdcall*)(void*, void*, const char*, const char*, unsigned long, unsigned long))GetProcAddress(ghImageHlp, "SymLoadModule");
-    gpfnSymUnloadModule = GetProcAddress(ghImageHlp, "SymUnloadModule");
-    gpfnStackWalk = (StackWalkFn)GetProcAddress(ghImageHlp, "StackWalk");
+    gpfnSymLoadModule = (D2_ULONGPTR (__stdcall*)(void*, void*, const char*, const char*, D2_ULONGPTR, unsigned long))GetProcAddress(ghImageHlp, FOG_DBGHELP_NAME("SymLoadModule"));
+    gpfnSymUnloadModule = GetProcAddress(ghImageHlp, FOG_DBGHELP_NAME("SymUnloadModule"));
+    gpfnStackWalk = (StackWalkFn)GetProcAddress(ghImageHlp, FOG_DBGHELP_NAME("StackWalk"));
     gpfnUnDecorateSymbolName = GetProcAddress(ghImageHlp, "UnDecorateSymbolName");
 // build: symbol ?gszMiniDumpWriteDump@* 0x006FFB94
     gpfnImageHlpMiniDumpWriteDump = GetProcAddress(ghImageHlp, gszMiniDumpWriteDump);

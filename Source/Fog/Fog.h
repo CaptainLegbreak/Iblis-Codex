@@ -1,5 +1,8 @@
 #pragma once
 
+#ifndef D2_ULONGPTR
+#define D2_ULONGPTR unsigned long
+#endif
 #include "D2Win32Base.h"
 
 struct D2PoolSystemStrc;
@@ -153,7 +156,7 @@ struct D2ImageHlpLineStrc
     void* pKey;
     unsigned long dwLineNumber;
     char* szFileName;
-    unsigned long dwAddress;
+    D2_ULONGPTR dwAddress;                  // DWORD64 in IMAGEHLP_LINE64
 };
 
 struct D2InspectorInfoStrc
@@ -501,7 +504,7 @@ void __fastcall FOG_SOCKET_Unlock(FSafeSock* pSafeSock); // 0x0040DDE0
 int __fastcall FOG_SOCKET_Select(FSafeSock* pSafeSock); // 0x0040DDF0
 void __fastcall LOGMANAGER_GetLogDirectory(char* szDirectory, int nSize); // 0x0040F000
 void __cdecl LOGMANAGER_CloseLogFiles(); // 0x0040F960
-void __cdecl LOGMANAGER_LogMemoryDump(const char* szPrefix, const char* szTitle, unsigned long dwAddress, unsigned int nSize, int nArg5, int bBadPointer, int nArg7); // 0x00410040
+void __cdecl LOGMANAGER_LogMemoryDump(const char* szPrefix, const char* szTitle, D2_ULONGPTR dwAddress, unsigned int nSize, int nArg5, int bBadPointer, int nArg7); // 0x00410040
 void __cdecl LOGMANAGER_LogWritePrefixedLine(const char* szPrefix, const char* szFormat, ...); // 0x00410660
 void __cdecl LOGMANAGER_LogWritePrefixedNoNewline(const char* szPrefix, const char* szFormat, ...); // 0x004106B0
 int __cdecl SYSTEM_IsPlatformNT(); // 0x00410960

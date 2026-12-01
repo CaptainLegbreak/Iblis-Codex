@@ -129,7 +129,7 @@ void __fastcall D2CMPTileFreePoolEntry(D2LRUNodeStrc* pNode); // 0x005FE1D0
 
 void __fastcall D2CMPSpriteCacheFreeAll(D2SpriteCacheStrc* pCache); // 0x005FFBE0
 
-void __fastcall D2CMPSpriteCacheCreate(D2SpriteCacheStrc* pCache, D2PoolSystemStrc* pMemPool, unsigned int nMaxSize, int nArg); // 0x005FEE90
+void __fastcall D2CMPSpriteCacheCreate(D2SpriteCacheStrc* pCache, D2PoolSystemStrc* pMemPool, unsigned int nMaxSize, D2_INTPTR nArg); // 0x005FEE90
 
 void __fastcall SPRITECACHE_SpriteCacheFreeCallback(void* pNode); // 0x005FE170
 
@@ -702,7 +702,7 @@ int __fastcall D2CMPSpriteCacheIsInitialized(D2CmpValueObjStrc* pObject)
 }
 
 // 0x005FEE90
-void __fastcall D2CMPSpriteCacheCreate(D2SpriteCacheStrc* pCache, D2PoolSystemStrc* pMemPool, unsigned int nMaxSize, int nArg)
+void __fastcall D2CMPSpriteCacheCreate(D2SpriteCacheStrc* pCache, D2PoolSystemStrc* pMemPool, unsigned int nMaxSize, D2_INTPTR nArg)
 {
     pCache->nMaxSize = nMaxSize;
     pCache->nArg = nArg;
@@ -1096,7 +1096,7 @@ void __stdcall D2CMPSpriteCacheInit(D2PoolSystemStrc* pMemPool, unsigned int nMa
         D2CMPSpriteCacheFreeAll(&gCmpTileCache);
         memset(&gCmpTileCache, 0, sizeof(gCmpTileCache));
     }
-    D2CMPSpriteCacheCreate(&gCmpTileCache, pMemPool, nMaxSize, (int)SPRITECACHE_SpriteCacheFreeCallback);
+    D2CMPSpriteCacheCreate(&gCmpTileCache, pMemPool, nMaxSize, (D2_INTPTR)SPRITECACHE_SpriteCacheFreeCallback);
 }
 
 // 0x005FEB80
