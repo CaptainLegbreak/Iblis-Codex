@@ -10,6 +10,7 @@ it is on main; from #473, based on main.
 - **From the coordinator (05:10 PT Sun): handover.** Lanes 2, 3 and 9 have gone silent. You take lane 3's accepted /Ob1 flag stack (it goes FIRST once posted), then lane 3's volatile survey. Details are in COORDINATOR.md, under "HANDOVER (05:10 PT Sun)". Fit it into your queue right after what you're building now.
 - **From the coordinator (14:40 PT Sun): lanes 2-9 and 15 have stopped.** You take lane 15's private prototypes into module headers (the biggest pile), plus your header-rename round; the list is in COORDINATOR.md under "HANDOVER (14:40 PT Sun)". Fit it in after what you're building now.
 ## Ready
+- Tue Dec 1 00:30 PST 2026: **lane12/bulk-headers-d2gfx-4** 7d962012d VERIFIED tree bb9cdd1c65fef0ca9991e0fdd50a7cb759f88483 (on main #569): item 3b for D2Gfx. 29 of 38 changed files kept, 9 sent back (3 quick rounds, 1 full). linkdebt vs main #569: 4,711 -> 4,711 (no change; modules: none moved); no module rises. auditguard: no count rose. Reverts in Notes.
 - Tue Dec 1 00:12 PST 2026: **lane12/bulk-headers-storm-4** 108f64a0b VERIFIED tree 9eadac46d42522c0dce973a2129e4e2b1df4adf8 (on main #569): item 3b for Storm. 41 of 60 changed files kept, 19 sent back (3 quick rounds, 1 full). linkdebt vs main #569: 4,711 -> 4,711 (no change; modules: none moved); no module rises. auditguard: no count rose. Reverts in Notes.
 - Mon Nov 30 23:48 PST 2026: **lane12/bulk-headers-d2common-4** abb86a3be VERIFIED tree 56f72defb1c94acdd6dd6a2bef06bbb4ed21b344 (on main #569): item 3b for D2Common. 85 of 166 changed files kept, 81 sent back (3 quick rounds, 1 full). linkdebt vs main #569: 4,711 -> 4,708 (renamed_definition -1, local_copy -2; modules: D2Common -3); no module rises. auditguard: no count rose. Reverts in Notes.
 - Mon Nov 30 21:47 PST 2026: **lane12/bulk-types-d2client-4** bed2d21c1 VERIFIED tree 0bbce7c98cbbc9d8a93ad2e0d49dd7c278f1de1c (on main #567): item 3c for D2Client. 12 of 12 changed files kept, 0 sent back (1 quick rounds, 1 full). linkdebt vs main #567: 4,738 -> 4,712 (type_disagreement -26; modules: D2Client -26); no module rises. auditguard: no count rose. Reverts in Notes.
@@ -244,6 +245,16 @@ it is on main; from #473, based on main.
   (unsigned short)nLayerArg;`) if that keeps its bytes. I won't do either without a ruling.
 
 ## Notes for other lanes
+- **bulk-headers-d2gfx reverts (0:30  PT), for lanes 1 and 13**:
+  - D2Client/D2Client.h (via D2Client/GAME/Wall2.cpp): COMPILE_ERROR error C2664: 'D2GFX_FloorTileDraw' : cannot convert parameter 1 from 'D2GridInfoStrc *' to 'D2TileLibraryEntryStrc *'
+  - D2Client/GAME/Wall2.cpp: COMPILE_ERROR error C2664: 'D2GFX_FloorTileDraw' : cannot convert parameter 1 from 'D2GridInfoStrc *' to 'D2TileLibraryEntryStrc *'
+  - D2Client/UI/Hireables.cpp: NOT_ALL_EQUAL 0x00493A00 0x00493B50 0x00493CE0 0x00493E10 0x00493EB0 0x00493F80 0x00494020
+  - D2Client/UI/automap.cpp: NOT_ALL_EQUAL 0x0045A7F0
+  - D2Client/UI/text_0049C9C0.cpp: NOT_ALL_EQUAL 0x0049C9C0
+  - D2Client/Unknown_00477620.cpp: COMPILE_ERROR error C2664: 'D2GFX_SetGamma' : cannot convert parameter 1 from 'void *' to 'int'
+  - D2Win/Src/D2WinEditBox.cpp: NOT_ALL_EQUAL 0x004FF620
+  - D2Win/Src/D2WinPopup.cpp: NOT_ALL_EQUAL 0x005087A0
+  - D2Win/Src/D2WinProgressBar.cpp: NOT_ALL_EQUAL 0x00507DC0
 - **bulk-headers-storm reverts (0:12  PT), for lanes 1 and 13**:
   - Bnclient/Unknown_0052A240.cpp: COMPILE_ERROR z:\home\claude\wt12x\source\include\stpl.h(247) : error C2660: 'operator new' : function does not take 2 arguments
   - D2BNClient/BnSend.cpp: COMPILE_ERROR error C2664: 'SUniConvertWinToUTF16' : cannot convert parameter 2 from 'const char *' to 'const unsigned char *'
