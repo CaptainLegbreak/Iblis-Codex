@@ -9,14 +9,6 @@ Lane 11's part of COORDINATOR "LANES 1 AND 11: NEW CHATS": (a) different_identif
 
 ### Ready
 
-- lane11/unknown-files-1 f6e020274 (on main #567 402b2ba80): nine Unknown_ objects take the file names D2MOO gives most of their functions, as pieces where the file is already here: D2Common DATATBLS/OverlayTbls_00664530, HoradricCube_00668510, HoradricCube_0066A1A0, ObjectsTbls (+ ObjectsTbls_00640F20), DRLG/Outdoors_00674040; D2Game SKILLS/SkillDruid_005D1080, Ai/AiThink_005EFB80, SKILLS/SkillItem_005FD850 (counts and neighbours in the commit). Units, plan entries and generated includes follow. **VERIFIED 4534cc9cc2f0f619b182bb3dbdc41c503595e5e3**; borrowed code 0, data 199 B. Link debt unchanged (4,738), rose: none. auditguard: no rise; namecount: no unit moves. Clean against every open branch that merges with main. Unknown_ files 155 -> 146.
-
-- lane11/sub-names-1 d4c89ee83 (on main #567 402b2ba80): Safesock.cpp's placeholder definition sub_0040D8D0 takes the name Fog.h and ErrorManager.cpp already use, FOG_SOCKET_WSACleanup. **VERIFIED 4ca2aaf2ea957cfebba258c3b392e9110518da25**; borrowed code 0, data 199 B. Link debt 4,738 -> 4,730 (Fog placeholder 17 -> 9); rose: none. auditguard: no rise; namecount: no unit moves. Clean against inline-names-2 and every open lane 1/12/13 branch that does not already conflict with main.
-
-- lane11/inline-names-2 7070f4963 (on main #567 402b2ba80; replaces inline-names-1, which conflicted with #567): about 50 file-local helpers named sub_<VA>_<Verb> or after another module's address take descriptive names, no headers but D2DDrawDecls.h/D2GdiDecls.h's DrawClippedLine. D2Game: the unit-type/unit-id getters become UNITS_GetUnitType / UNITS_GetUnitId (as in the files that had them), plus EVENT_InitializeTimer, TASK_IsEmptyGameExpired, PLAYERPETS_GetPetList, ...; then D2CMP, D2Common, D2DDraw, D2Gdi, D2Lang, D2Multi, D2Win, Fog, Storm. **VERIFIED 06af6f549ba449de5dfbfb099e5de7ad95fbf21c**; borrowed code 0, data 199 B. Link debt 4,738 -> 4,738 (#567 baseline; these names are file-local), rose: none. auditguard: no rise; namecount: no unit moves. Clean against proto-names-2 and open lane 1/12/13 branches. Kept out: FastCmp RgbToHsl and SBMP CopyPixels (change their unit); CACHE.CPP ReadEntry and ChatDlg.cpp's NextString (equal, but each adds a link-debt reference).
-
-- lane11/proto-names-2 c3acb8362 (on main #566 4238a5111): three more declarations take their definitions' names and prototypes: CONTROL_SetEscapeButton (D2Launch.h, D2Multi.h; parameter keeps its old name), gbSelectActive (ChatDlg.cpp), HELL_CopyRect (Tilecmp.cpp). **VERIFIED f21fc4ace2d7239e177755c93de18dd3f771ec45**; borrowed code 0, data 199 B. Link debt (#566 baseline 4,790) -> 4,773 (different_identifier D2Multi 170->154, D2CMP 14->13); rose: none. auditguard: no rise; namecount: no unit moves. Clean against proto-names-1 and open lane 1/12/13 branches.
-
 ### Claimed
 
 - 21:18 PT: **Taking pile 4, Unknown_ files with evidence** (backlog "Unknown_<VA>.cpp files"): branch lane11/unknown-files-1, outside D2Client and D2Direct3D. Evidence: the D2MOO file holding most of the object's functions, plus its neighbours in address order; a piece of a file already here becomes Name_<VA>.cpp. Nine D2Common/D2Game objects first; full build running.
@@ -140,6 +132,8 @@ Lane 11's part of COORDINATOR "LANES 1 AND 11: NEW CHATS": (a) different_identif
 - Sun Nov 29 21:27 PST 2026: **Question (pile 3):** where are names.json and Blizzard's lists in docs/names/? Neither is in main (#557), on coord, or in this workspace. If they are on your machine, could you push them (or say where)? Parked; doing backlog meanwhile.
 
 ### Status
+
+- 22:55 PT: #569 took proto-names-2, inline-names-2, sub-names-1, unknown-files-1 (Ready cleared; nothing Ready now). **lane11/inline-names-1 is superseded by inline-names-2 (in #569): drop it.** Still waiting on the 21:53 question (D2Client placeholder names and Unknown_ files for lane 11, or still lane 12's?); outside D2Client the piles are at their evidence limit.
 
 - 21:53 PT: main still #567. Ready and clean on it: proto-names-2, inline-names-2, sub-names-1, unknown-files-1. Outside D2Client the four piles are at their evidence limit (see the 21:xx and 22:xx lines); **coordinator: may lane 11 take D2Client's placeholder names and Unknown_ files (197 placeholders, 66 Unknown_ files), or is that still lane 12's?** Until then, watching for main to move and rerunning anything that stops merging.
 
