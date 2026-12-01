@@ -58,7 +58,7 @@ struct D2CmpTileInfoStrc;
 
 D2TileListHeaderStrc* __cdecl TileAllocSubTile(); // 0x006094B0
 
-void __fastcall sub_005179B3_ConvertCelPixels(void* pDst, void* pSrc, int nRows, unsigned int nSrcSize, unsigned int nWidth, int nRows2); // 0x005179B3
+void __fastcall HELL_CopyRect(unsigned char* pDest, const unsigned char* pSource, int nDestPitch, int nSourcePitch, int nRows, int nWidth); // 0x005179B3
 
 extern D2CmpSubTilePosStrc gatSubTilePositions[25]; // 0x00743500
 
@@ -300,7 +300,7 @@ void __stdcall TileAddAddSubTile(D2CmpTileStrc* pTile, unsigned char* pPixels, i
     pNode->nLength = 0xC00;
     pNode->pData = ptData;
     pNode->nFormat = 0x1001;
-    sub_005179B3_ConvertCelPixels(ptData, pPixels, 0x60, nPitch, 0x20, 0x60);
+    HELL_CopyRect(ptData, pPixels, 0x60, nPitch, 0x20, 0x60);
     if (nX < pTile->nMinX)
         pTile->nMinX = nX;
     if (nX + 0x20 > pTile->nMaxX)

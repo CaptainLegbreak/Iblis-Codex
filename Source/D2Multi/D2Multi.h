@@ -146,7 +146,7 @@ void __fastcall sub_00500B20_SetValue(D2WinControlStrc* pControl, int nValue); /
 void __stdcall D2Win_10030_CONTROL_ToggleFourthFlag(D2WinControlStrc* pControl, int bSet); // 0x004FA420
 extern "C" void __stdcall SMemZero(void* pLocation, unsigned int nLength); // 0x0041D300
 void __stdcall sub_004F9160_SetLoopValue(int nValue); // 0x004F9160
-void __stdcall sub_004FA450_SetActive(D2WinControlStrc* pControl); // 0x004FA450
+void __stdcall CONTROL_SetEscapeButton(void* pControl); // 0x004FA450
 void __stdcall sub_00504F80_UpdateComposite(D2CompositeUnitStrc* pComposite, int nToken, int nMode, unsigned char* pComponents, unsigned char* pColors); // 0x00504F80
 void __stdcall D2COMP_SetDirection(D2CompositeUnitStrc* ptUnit, unsigned char nValue); // 0x005051A0
 void __stdcall D2COMP_SetFrame(D2CompositeUnitStrc* ptUnit, int nFrame); // 0x00505260
