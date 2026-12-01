@@ -14,6 +14,7 @@
 #include "D2DDrawApi.h"
 #include "D2Direct3DApi.h"
 #include "D2GdiDecls.h"
+#include "D2GfxApi.h"
 
 extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(D2CriticalSectionStrc* pCriticalSection);
 
@@ -45,8 +46,6 @@ extern "C" __declspec(dllimport) int __stdcall StretchBlt(void* hDest, int nX, i
 extern "C" __declspec(dllimport) int __stdcall GdiFlush();
 
 extern "C" __declspec(dllimport) int __stdcall DeleteDC(void* hDC);
-
-void* __cdecl WINDOW_GetWindow(); // 0x004F59A0
 
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
@@ -257,7 +256,6 @@ extern "C" __declspec(dllimport) int __stdcall GetClientRect(void* hWnd, tagRECT
 extern "C" __declspec(dllimport) int __stdcall StretchBlt(void* hDest, int nX, int nY, int nWidth, int nHeight, void* hSrc, int nSrcX, int nSrcY, int nSrcWidth, int nSrcHeight, unsigned long nRop);
 extern "C" __declspec(dllimport) int __stdcall GdiFlush();
 extern "C" __declspec(dllimport) int __stdcall DeleteDC(void* hDC);
-void* __cdecl WINDOW_GetWindow(); // 0x004F59A0
 extern void* ghPalette; // 0x0098A160
 
 
