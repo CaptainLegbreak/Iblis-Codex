@@ -1262,7 +1262,7 @@ void __cdecl OBJECTS_InitFunction05_Door()
 {
 }
 
-static inline int sub_00550A30_IsInsideRoom(D2DrlgCoordsStrc* pCoords, unsigned short nX, unsigned short nY)
+static inline int OBJECTS_IsInsideRoom(D2DrlgCoordsStrc* pCoords, unsigned short nX, unsigned short nY)
 {
     return nX >= pCoords->nSubtileX + 1 && nY >= pCoords->nSubtileY + 1
         && nX < pCoords->nSubtileX + pCoords->nSubtileWidth - 1 && nY < pCoords->nSubtileY + pCoords->nSubtileHeight - 1;
@@ -1996,7 +1996,7 @@ D2UnitStrc* __stdcall OBJECTS_SpawnObjectInRoomWithCallback(D2GameStrc* pGame, i
             break;
         }
 
-        if (nX && nY && sub_00550A30_IsInsideRoom(&tCoords, nX, nY))
+        if (nX && nY && OBJECTS_IsInsideRoom(&tCoords, nX, nY))
         {
             D2_ASSERT(!IsBadCodePtr((D2FarProcFn)pfnCallback), 0x634);
 
