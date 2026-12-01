@@ -44,7 +44,7 @@ static void* GRID_LoadKeyFile(const char* szFileName, unsigned int* pSize); // 0
 
 // build: base-profile
 
-extern "C" void __fastcall __security_check_cookie(unsigned int cookie); // 0x00681A48
+extern "C" void __fastcall __security_check_cookie(D2_SIZE_T cookie); // 0x00681A48
 
 unsigned int gnGidFileSize; // 0x00882740
 

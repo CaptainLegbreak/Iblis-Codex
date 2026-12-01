@@ -1,3 +1,12 @@
+#ifdef _WIN64
+#include <intrin.h>
+#endif
+#ifndef D2_LONGPTR
+#define D2_LONGPTR long
+#endif
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 #include "D2BNClient.h"
 #include "BNGatewayAccess.h"
 
@@ -164,6 +173,13 @@ extern "C" __declspec(dllimport) int __stdcall SystemTimeToFileTime(const D2Syst
 extern "C" __declspec(dllimport) unsigned long __stdcall GetSystemDefaultLCID(void); // 0x006CC39C
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(long volatile* pDestination, long nExchange, long nComparand); // 0x006CC3A0
+#ifdef _WIN64
+// gnConnected holds a socket pointer: 64 bits wide in a 64-bit build
+static inline __int64 InterlockedCompareExchange(__int64* pDestination, __int64 nExchange, __int64 nComparand)
+{
+    return _InterlockedCompareExchange64(pDestination, nExchange, nComparand);
+}
+#endif
 
 #ifndef D2_SIZE_T
 #define D2_SIZE_T unsigned int
@@ -192,7 +208,7 @@ int __fastcall BNDOWNLOAD_RunCheckRevision(int* pArg1, int* pArg2, char* szText)
 
 extern "C" const char gabSha1Pad00[]; // 0x006DEF80
 
-extern long gnConnected; // 0x00881BF0
+extern D2_LONGPTR gnConnected; // 0x00881BF0
 
 extern long gnReceiveThreads; // 0x00881BF4
 
@@ -453,7 +469,7 @@ struct D2BnReadUserDataPacketStrc
     char aData[4];
 };
 
-extern "C" void __fastcall __security_check_cookie(unsigned int); // 0x00681A48
+extern "C" void __fastcall __security_check_cookie(D2_SIZE_T); // 0x00681A48
 
 extern "C" unsigned short __stdcall ntohs(unsigned short nValue);                                           // 0x006B019E
 
@@ -480,7 +496,7 @@ class BNGatewayAccess;
 
 struct D2BnPacketHeaderStrc;
 
-static long BNSEND_ExchangeConnected(long nComparand, long nExchange); // 0x0051BEB0
+static D2_LONGPTR BNSEND_ExchangeConnected(D2_LONGPTR nComparand, D2_LONGPTR nExchange); // 0x0051BEB0
 
 extern "C" int __cdecl isdigit(int c); // 0x00686F0F
 
@@ -787,7 +803,7 @@ void __cdecl BNSEND_FreeChannelList()
 }
 
 // 0x0051AC50
-int __fastcall BNSEND_GetChannelList(int bNoExpansion)
+D2_INTPTR __fastcall BNSEND_GetChannelList(int bNoExpansion)
 {
     unsigned int nFlags = 0;
     if (BNCLIENT_IsExpansion() && !bNoExpansion)
@@ -798,7 +814,7 @@ int __fastcall BNSEND_GetChannelList(int bNoExpansion)
     BNDOWNLOAD_ClearReply(0x0B);
     BNSEND_SendPacket(0x0B, &nFlags, 4);
     BNDOWNLOAD_WaitForReply(0x0B);
-    return (int)gpChannelList;
+    return (D2_INTPTR)gpChannelList;
 }
 
 // 0x0051ACA0
@@ -1311,13 +1327,13 @@ void __fastcall BNSEND_SetGamesList(const void* pData, unsigned int nSize)
 }
 
 // 0x0051BEA0
-long __cdecl BNSEND_IsConnected()
+D2_LONGPTR __cdecl BNSEND_IsConnected()
 {
     return InterlockedCompareExchange(&gnConnected, 0, 0);
 }
 
 // 0x0051BEB0
-static long BNSEND_ExchangeConnected(long nComparand, long nExchange)
+static D2_LONGPTR BNSEND_ExchangeConnected(D2_LONGPTR nComparand, D2_LONGPTR nExchange)
 {
     return InterlockedCompareExchange(&gnConnected, nExchange, nComparand);
 }
@@ -1526,7 +1542,7 @@ int __fastcall BNSEND_GetChangePasswordResult(int* pResult)
     return 0;
 }
 
-extern long gnConnected; // 0x00881BF0
+extern D2_LONGPTR gnConnected; // 0x00881BF0
 
 extern "C" const char gszNewline[]; // 0x006FFCB0
 
@@ -1549,7 +1565,7 @@ int __cdecl sub_0051C470_CloseBNetConnection()
     InterlockedExchange(&gnDnsDone, 1);
     while (InterlockedCompareExchange(&gnReceiveThreads, 0, 0))
         Sleep(10);
-    const long hSocket = InterlockedCompareExchange(&gnConnected, 0, 0);
+    const D2_LONGPTR hSocket = InterlockedCompareExchange(&gnConnected, 0, 0);
     if (hSocket)
     {
         BNDOWNLOAD_SetDisconnected();
@@ -1635,7 +1651,7 @@ void __fastcall BNSEND_QueueTextLines(const char* szText)
 
 long gnReceiveThreads; // 0x00881BF4
 long gnDnsDone; // 0x00881BFC
-long gnConnected; // 0x00881BF0
+D2_LONGPTR gnConnected; // 0x00881BF0
 int gbReady; // 0x00881BF8
 
 // 0x0051C760
@@ -1838,7 +1854,7 @@ int __stdcall sFastestConnect(char* szServerList)
             {
                 if (aServers[i].pSafeSock && __WSAFDIsSet(aServers[i].pSafeSock->nSocket, &tWrite))
                 {
-                    if (!InterlockedCompareExchange(&gnConnected, (long)aServers[i].pSafeSock, 0))
+                    if (!InterlockedCompareExchange(&gnConnected, (D2_LONGPTR)aServers[i].pSafeSock, 0))
                     {
                         pConnected = aServers[i].pSafeSock;
                         pConnected->bConnected = 1;
@@ -1899,7 +1915,7 @@ int __stdcall sFastestConnect(char* szServerList)
     if (!BNDOWNLOAD_WaitForReply(0x50) && !BNDOWNLOAD_IsReady())
     {
         FOG_SOCKET_Destroy(pConnected);
-        InterlockedCompareExchange(&gnConnected, 0, (long)pConnected);
+        InterlockedCompareExchange(&gnConnected, 0, (D2_LONGPTR)pConnected);
         return 0;
     }
 

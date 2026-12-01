@@ -1,6 +1,9 @@
 #pragma once
 // Fog's exports that the other modules call and FogApi.h doesn't declare; included only by the units that use it.
 
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 struct AsyncData;
 struct AsyncDataLoadFileCallback;
 struct D2BinFieldStrc;
@@ -80,7 +83,7 @@ void __stdcall FOG_SetRemoveClientCallback(D2QueueServerStrc* pServer, void* pfn
 void __stdcall FOG_SetClientContext(void* pContainer, int nKey, int nValue); // 0x006BF0A0
 int __stdcall FOG_GetClientContext(void* pContainer, int nKey); // 0x006BF0C0
 void __stdcall FOG_SetHackListEnabled(D2QueueServerStrc* pServer, int bEnabled); // 0x006BF4E0
-void __stdcall FOG_10183_Return(int nUnused1, int nUnused2); // 0x006BF600
+void __stdcall FOG_10183_Return(D2_INTPTR nUnused1, int nUnused2); // 0x006BF600
 void __fastcall FOG_AddAddressMask(D2QueueServerStrc* pServer, int nMaskIndex, unsigned int nKey); // 0x006BF610
 int __fastcall QSERVER_CheckClientMask(D2QueueServerStrc* server, int clientId); // 0x006BF6C0
 int __stdcall FOG_ShutdownServer(D2QueueServerStrc* pServer, char* pData, int nSize); // 0x006C0170

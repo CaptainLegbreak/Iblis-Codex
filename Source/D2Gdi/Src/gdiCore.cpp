@@ -1,3 +1,6 @@
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 #include "D2Gdi.h"
 
 #include "D2SysTypes.h"
@@ -597,24 +600,24 @@ D2TileDrawFunctionsStrc* __cdecl GDICORE_GetTileDrawFunctions()
 }
 
 // 0x006C8250
-int __fastcall GDICORE_GetSetting(unsigned int nSelector, int* pValue)
+D2_INTPTR __fastcall GDICORE_GetSetting(unsigned int nSelector, int* pValue)
 {
 // build: symbol ?gaSelectorValues@* 0x0074C5A0
     *pValue = gaSelectorValues[nSelector];
     switch (nSelector)
     {
     case 0:
-        return (int)gpGfxPaletteView->pTransPalettes[2];
+        return (D2_INTPTR)gpGfxPaletteView->pTransPalettes[2];
     case 1:
-        return (int)gpGfxPaletteView->pTransPalettes[1];
+        return (D2_INTPTR)gpGfxPaletteView->pTransPalettes[1];
     case 2:
-        return (int)gpGfxPaletteView->pTransPalettes[0];
+        return (D2_INTPTR)gpGfxPaletteView->pTransPalettes[0];
     case 3:
-        return (int)gpGfxPaletteView->pScreenPalette;
+        return (D2_INTPTR)gpGfxPaletteView->pScreenPalette;
     case 4:
-        return (int)gpGfxPaletteView->pLuminancePalette;
+        return (D2_INTPTR)gpGfxPaletteView->pLuminancePalette;
     case 6:
-        return (int)gpGfxPaletteView->pDarkBlendPalette;
+        return (D2_INTPTR)gpGfxPaletteView->pDarkBlendPalette;
     }
     return 0;
 }
@@ -722,7 +725,7 @@ int __fastcall GDICORE_DrawImage(void* pData, int nX, int nY, unsigned int dwGam
         pGammaTable = gpGfxPaletteView->pRemap;
 
     CelDraw(pContext, nX, nY, gnGdiOriginX, gnModeWidth,
-        gpScreenBuffer_007C9154, gnRenderHeight, gnRenderWidth, (int)pGammaTable, nCaps, (int)pPalette);
+        gpScreenBuffer_007C9154, gnRenderHeight, gnRenderWidth, (D2_INTPTR)pGammaTable, nCaps, (D2_INTPTR)pPalette);
     return 1;
 }
 
@@ -750,7 +753,7 @@ int __fastcall GDICORE_CelDrawColor(void* pData, int nX, int nY, unsigned int dw
             pPaletteTable = gpGfxPaletteView->pStandardShiftPalettes[nPalette];
 
         CelDraw(pContext, nX, nY, gnGdiOriginX, gnModeWidth,
-            gpScreenBuffer_007C9154, gnRenderHeight, gnRenderWidth, (int)pGammaTable, nCaps, (int)pPaletteTable);
+            gpScreenBuffer_007C9154, gnRenderHeight, gnRenderWidth, (D2_INTPTR)pGammaTable, nCaps, (D2_INTPTR)pPaletteTable);
     }
     return 1;
 }

@@ -1,3 +1,6 @@
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 #include "D2DDraw.h"
 #include "D2GameTypes.h"
 #include "D2GfxTypes.h"
@@ -767,23 +770,23 @@ int __fastcall DDCORE_Init(D2GfxSettingsStrc* pSettings, D2TileDrawFunctionsStrc
 }
 
 // 0x00511D70
-int __fastcall DDCORE_GetDrawModePalette(int nIndex, int* pType)
+D2_INTPTR __fastcall DDCORE_GetDrawModePalette(int nIndex, int* pType)
 {
     *pType = gaDDrawCapsTypes[nIndex];
     switch (nIndex)
     {
     case 0:
-        return (int)gpGfxPaletteView->pTransPalettes[2];
+        return (D2_INTPTR)gpGfxPaletteView->pTransPalettes[2];
     case 1:
-        return (int)gpGfxPaletteView->pTransPalettes[1];
+        return (D2_INTPTR)gpGfxPaletteView->pTransPalettes[1];
     case 2:
-        return (int)gpGfxPaletteView->pTransPalettes[0];
+        return (D2_INTPTR)gpGfxPaletteView->pTransPalettes[0];
     case 3:
-        return (int)gpGfxPaletteView->pScreenPalette;
+        return (D2_INTPTR)gpGfxPaletteView->pScreenPalette;
     case 4:
-        return (int)gpGfxPaletteView->pLuminancePalette;
+        return (D2_INTPTR)gpGfxPaletteView->pLuminancePalette;
     case 6:
-        return (int)gpGfxPaletteView->pDarkBlendPalette;
+        return (D2_INTPTR)gpGfxPaletteView->pDarkBlendPalette;
     }
     return 0;
 }

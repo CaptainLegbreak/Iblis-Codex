@@ -739,7 +739,7 @@ extern D2QuestIntroTableStrc sgQuestIntro[];                                    
 
 #define QUESTS_SEED_STEP_HIGH_FIRST(pSeed, nOut) { const unsigned __int64 lSeed_ = (unsigned __int64)(pSeed)->nHighSeed + (unsigned __int64)(pSeed)->nLowSeed * 0x6AC690C5; (pSeed)->nHighSeed = (unsigned int)(lSeed_ >> 32); (pSeed)->nLowSeed = (unsigned int)lSeed_; nOut = (unsigned int)lSeed_; }
 
-extern "C" void __fastcall __security_check_cookie(unsigned int); // 0x00681A48
+extern "C" void __fastcall __security_check_cookie(D2_SIZE_T); // 0x00681A48
 
 static void QUESTS_ClearQuestIntroState(D2GameStrc* pGame, int nChainNo);
 

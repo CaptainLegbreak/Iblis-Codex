@@ -1,3 +1,6 @@
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 #include "D2CMP.h"
 #include "D2DrlgMaps.h"
 #include "D2CmpTileLib.h"
@@ -662,7 +665,7 @@ static inline int TileProjectNormalizeSubTiles(D2TileLibraryEntryStrc* pBlock, c
     for (int j = 0; j < pBlock->nBlocks; j++)
     {
         D2GlideTileStrc* pSub = &pBlock->pBlocks[j];
-        pSub->pData += (int)pData;
+        pSub->pData += (D2_INTPTR)pData;
         nSize += pSub->nLength;
     }
     return nSize;
@@ -674,7 +677,7 @@ void __stdcall TileProjectNormalize(D2TileLibraryHeaderStrc* pLibrary, D2TileLib
     D2_ASSERT(pLibrary->dwVersion == 7, 0x348);
     if (pLibrary->dwFlags & 3)
     {
-        pLibrary->pFirst = (D2TileLibraryEntryStrc*)((char*)pLibrary + (int)pLibrary->pFirst);
+        pLibrary->pFirst = (D2TileLibraryEntryStrc*)((char*)pLibrary + (D2_INTPTR)pLibrary->pFirst);
         if (szName)
             strcpy(pLibrary->szLibraryName, szName);
         char* pData = (char*)pLibrary + sizeof(D2TileLibraryHeaderStrc) + pLibrary->nTiles * sizeof(D2TileLibraryEntryStrc);
@@ -696,7 +699,7 @@ void __stdcall TileProjectNormalizeHeaders(D2TileLibraryHeaderStrc* pLibrary, D2
     D2_ASSERT(pLibrary->dwVersion == 7, 0x37F);
     if (pLibrary->dwFlags & 2)
     {
-        pLibrary->pFirst = (D2TileLibraryEntryStrc*)((char*)pLibrary + (int)pLibrary->pFirst);
+        pLibrary->pFirst = (D2TileLibraryEntryStrc*)((char*)pLibrary + (D2_INTPTR)pLibrary->pFirst);
         strcpy(pLibrary->szLibraryName, szName);
         for (int i = 0; i < pLibrary->nTiles; i++)
         {
@@ -733,7 +736,7 @@ void __stdcall TileNormalizeSubTiles(D2TileLibraryEntryStrc* pBlock)
     for (int i = 0; i < pBlock->nBlocks; i++)
     {
         D2GlideTileStrc* pSub = &pBlock->pBlocks[i];
-        pSub->pData += (int)pBase;
+        pSub->pData += (D2_INTPTR)pBase;
     }
 }
 

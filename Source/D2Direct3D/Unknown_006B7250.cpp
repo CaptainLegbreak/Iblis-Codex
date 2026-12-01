@@ -1,3 +1,6 @@
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 #include "D2Direct3D.h"
 #include "D2DDrawTypes.h"
 #include "FogApi.h"
@@ -191,7 +194,7 @@ void __fastcall D3D_SetPalette(void* pPalette)
    if (result) { D3DCORE_LogDDrawError("SetPalette (debug font surface)", result); return; }
   }
   ++p;
- } while ((int)p < (int)(gaSurfaces_00971150 + 96));
+ } while ((D2_INTPTR)p < (D2_INTPTR)(gaSurfaces_00971150 + 96));
 }
 // 0x006B7530
 static int __stdcall D3D_DrawGlyph(int nX, int nY, char nChar)

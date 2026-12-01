@@ -62,9 +62,9 @@ typedef int (__fastcall* D2NET_Unk_Callback)(int, int, int, int);
 
 // Several of the queue server's routines that the exports below return the result of return nothing: the exports
 // return what the routine leaves in EAX, so they call it through one of these types.
-typedef int (__stdcall* D2NetQServerCall1)(D2QueueServerStrc*, int);
+typedef int (__stdcall* D2NetQServerCall1)(D2QueueServerStrc*, D2_INTPTR);
 typedef int (__stdcall* D2NetQServerCall2)(D2QueueServerStrc*, int, int);
-typedef int (__stdcall* D2NetQServerCall3)(D2QueueServerStrc*, int, int, int);
+typedef int (__stdcall* D2NetQServerCall3)(D2QueueServerStrc*, int, D2_INTPTR, int);
 typedef int (__fastcall* D2NetQServerFastCall2)(D2QueueServerStrc*, int, int);
 
 int gnLocalClientGameGuid;                                                                         // 0x00882D0C
@@ -174,19 +174,19 @@ void __cdecl SERVER_Release()
 }
 
 // 0x0052B2D0
-int __stdcall SERVER_ReadGamePacket(int nArg1, int nArg2)
+int __stdcall SERVER_ReadGamePacket(D2_INTPTR nArg1, int nArg2)
 {
     return FOG_PopQueuedMessage(gpServer, 1, (void*)nArg1, nArg2);
 }
 
 // 0x0052B2F0
-int __stdcall SERVER_ReadSystemPacket(int nArg1, int nArg2)
+int __stdcall SERVER_ReadSystemPacket(D2_INTPTR nArg1, int nArg2)
 {
     return FOG_PopQueuedMessage(gpServer, 0, (void*)nArg1, nArg2);
 }
 
 // 0x0052B310
-int __stdcall SERVER_ReadAdminPacket(int nArg1, int nArg2)
+int __stdcall SERVER_ReadAdminPacket(D2_INTPTR nArg1, int nArg2)
 {
     return FOG_PopQueuedMessage(gpServer, 2, (void*)nArg1, nArg2);
 }
@@ -278,7 +278,7 @@ void __stdcall SERVER_CloseClientConnection(int nClientId)
 }
 
 // 0x0052B5A0
-void __stdcall SERVER_SetAddressCallback(int nClientId)
+void __stdcall SERVER_SetAddressCallback(D2_INTPTR nClientId)
 {
     if (!gpServer)
     {
@@ -291,7 +291,7 @@ void __stdcall SERVER_SetAddressCallback(int nClientId)
 // 0x0052B5C0
 int __stdcall SERVER_SetRemoveClientCallback(D2NET_Unk_Callback pfCallback)
 {
-    return ((D2NetQServerCall1)FOG_SetRemoveClientCallback)(gpServer, (int)pfCallback);
+    return ((D2NetQServerCall1)FOG_SetRemoveClientCallback)(gpServer, (D2_INTPTR)pfCallback);
 }
 
 // 0x0052B5E0
@@ -342,13 +342,13 @@ int __stdcall SERVER_WaitForMessages(int dwMilliseconds)
 // 0x0052B6F0
 void __fastcall D2NET_10028_Return()
 {
-    FOG_10182_Return((int)gpServer);
+    FOG_10182_Return((D2_INTPTR)gpServer);
 }
 
 // 0x0052B700
 void __stdcall D2NET_10029_Return(int nUnused)
 {
-    FOG_10183_Return((int)gpServer, nUnused);
+    FOG_10183_Return((D2_INTPTR)gpServer, nUnused);
 }
 
 // 0x0052B720

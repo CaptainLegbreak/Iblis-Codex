@@ -1,3 +1,6 @@
+#ifndef D2_UINTPTR
+#define D2_UINTPTR unsigned int
+#endif
 #include "D2Gfx.h"
 
 #include "D2GameTypes.h"
@@ -95,7 +98,7 @@ struct _AppBarData
     long lParam;
 };
 
-extern "C" __declspec(dllimport) unsigned int __stdcall SHAppBarMessage(unsigned long dwMessage, _AppBarData* pData); // 0x006CC434
+extern "C" __declspec(dllimport) D2_UINTPTR __stdcall SHAppBarMessage(unsigned long dwMessage, _AppBarData* pData); // 0x006CC434
 
 extern "C" __declspec(dllimport) int __stdcall GetWindowRect(void* hWnd, tagRECT* lpRect); // 0x006CC4BC
 

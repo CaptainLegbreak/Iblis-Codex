@@ -1,6 +1,9 @@
 #pragma once
 // Fog's exports that the other modules call: the error handler and the memory functions.
 
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 struct AsyncData;
 struct D2BitBufferStrc;
 struct D2FogSystemInfoStrc;
@@ -49,4 +52,4 @@ int __fastcall FOG_DeleteFileA(const char* szFileName); // 0x00406990
 int __cdecl ERRORMANAGER_IsDbgHelpLoaded(); // 0x00402A80
 int __fastcall ERRORMANAGER_GetModuleDirectory(char* szPath, unsigned int nSize); // 0x00406B60
 int __stdcall FOG_GetLinkIndex(D2TxtLinkStrc* pLink, const char* szText, int bLogError); // 0x006BD3C0
-void __stdcall FOG_10182_Return(int nUnused1); // 0x006BF5F0
+void __stdcall FOG_10182_Return(D2_INTPTR nUnused1); // 0x006BF5F0

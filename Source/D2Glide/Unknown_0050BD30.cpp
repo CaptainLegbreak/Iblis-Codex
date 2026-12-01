@@ -1,3 +1,6 @@
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 #include "D2Glide.h"
 #include "D2DrlgMaps.h"
 #include "D2Structs.h"
@@ -502,7 +505,7 @@ DrawVisibleTile:
 
                 nStartX += 0x8000;
                 nStartY += 0x8000;
-            } while ((int)pVertex < (int)(gaGlideTileGrid + 15));
+            } while ((D2_INTPTR)pVertex < (D2_INTPTR)(gaGlideTileGrid + 15));
 
             gpfnGrDrawVertexArray(4, 10, gapGlideTileStripA);
             gpfnGrDrawVertexArray(4, 10, gapGlideTileStripB);

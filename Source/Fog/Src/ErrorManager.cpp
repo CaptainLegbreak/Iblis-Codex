@@ -1,3 +1,9 @@
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
+#ifndef D2_UINTPTR
+#define D2_UINTPTR unsigned int
+#endif
 #ifdef _WIN64
 #include <intrin.h>
 #endif
@@ -587,7 +593,7 @@ static unsigned char __stdcall ERRORMANAGER_GetStackRange(void** ppBase, unsigne
     if (tInfo.Protect != 4)
         return 0;
     *pEnd = (unsigned long)tInfo.BaseAddress + tInfo.RegionSize;
-    if (*pEnd <= (unsigned long)pAddress)
+    if (*pEnd <= (D2_UINTPTR)pAddress)
         return 0;
     *ppBase = tInfo.AllocationBase;
     if (!VirtualQuery(tInfo.AllocationBase, &tInfo, sizeof(tInfo)))
@@ -645,7 +651,7 @@ static unsigned char __stdcall ERRORMANAGER_GetThreadStack(unsigned long* pStack
     if (bResult)
     {
         *pStackTop = dwEnd;
-        *pStackSize = dwEnd - (unsigned long)pBase;
+        *pStackSize = dwEnd - (D2_UINTPTR)pBase;
     }
     if (hThread)
     {
@@ -2180,7 +2186,7 @@ void* __fastcall ERRORMANAGER_PoolAllocLarge(D2PoolSystemStrc* pSystem, int nSiz
         ERRORMANAGER_LogPoolError("(3) Pool Blocks overflowed at %d", pSystem->nPoolBlocks);
         D2_ASSERT(pBlock, 904);
     }
-    const int nBucket = (int)pBlock % 1023;
+    const int nBucket = (D2_INTPTR)pBlock % 1023;
     EnterCriticalSection(&pSystem->tLock);
     *pBlock = (int)pSystem->apLargeBlocks[nBucket];
     pSystem->apLargeBlocks[nBucket] = pBlock;
@@ -2192,7 +2198,7 @@ void* __fastcall ERRORMANAGER_PoolAllocLarge(D2PoolSystemStrc* pSystem, int nSiz
 void __fastcall ERRORMANAGER_PoolFreeLarge(D2PoolSystemStrc* pSystem, int* pBlock, const char* szFile, int nLine)
 {
     pBlock -= 1;
-    const int nBucket = (int)pBlock % 1023;
+    const int nBucket = (D2_INTPTR)pBlock % 1023;
     int* pPrev = 0;
     EnterCriticalSection(&pSystem->tLock);
     for (int* pEntry = pSystem->apLargeBlocks[nBucket]; pEntry; pEntry = (int*)*pEntry)
@@ -3382,7 +3388,7 @@ void __cdecl ERRORMANAGER_LogPoolError(const char* szFormat, ...)
 void* __fastcall ERRORMANAGER_PoolReallocLarge(D2PoolSystemStrc* pSystem, int* pBlock, int nSize, const char* szFile, int nLine)
 {
     pBlock -= 1;
-    const int nBucket = (int)pBlock % 1023;
+    const int nBucket = (D2_INTPTR)pBlock % 1023;
     int* pPrevious = 0;
     EnterCriticalSection(&pSystem->tLock);
     int* pCurrent = pSystem->apLargeBlocks[nBucket];
@@ -3404,7 +3410,7 @@ void* __fastcall ERRORMANAGER_PoolReallocLarge(D2PoolSystemStrc* pSystem, int* p
                 ERRORMANAGER_LogPoolError("Unable to allocate free block of %s", nSize);
                 D2_ASSERT(pNewBlock, 1057);
             }
-            const int nNewBucket = (int)pNewBlock % 1023;
+            const int nNewBucket = (D2_INTPTR)pNewBlock % 1023;
             *pNewBlock = (int)pSystem->apLargeBlocks[nNewBucket];
             pSystem->apLargeBlocks[nNewBucket] = pNewBlock;
             LeaveCriticalSection(&pSystem->tLock);
@@ -4114,7 +4120,7 @@ void __cdecl FOG_DestroyMemoryPoolSystem(D2PoolSystemStrc* pSystem)
     DeleteCriticalSection(&pSystem->tLock);
     memset(pSystem, 0, sizeof(D2PoolSystemStrc));
     EnterCriticalSection(&gtPoolManager.tLock);
-    gtPoolManager.anFreeIndex[gtPoolManager.nFreeCount] = ((unsigned int)pSystem - (unsigned int)&gtPoolManager.aSystems[0]) / sizeof(D2PoolSystemStrc);
+    gtPoolManager.anFreeIndex[gtPoolManager.nFreeCount] = ((D2_UINTPTR)pSystem - (D2_UINTPTR)&gtPoolManager.aSystems[0]) / sizeof(D2PoolSystemStrc);
     gtPoolManager.nFreeCount++;
     LeaveCriticalSection(&gtPoolManager.tLock);
     if (pSystem == &gtPoolManager.aSystems[0])

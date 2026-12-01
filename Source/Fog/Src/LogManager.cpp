@@ -1,3 +1,9 @@
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
+#ifndef D2_UINTPTR
+#define D2_UINTPTR unsigned int
+#endif
 #include "Fog.h"
 #include "D2GameTypes.h"
 #include "D2FogTypes.h"
@@ -96,7 +102,7 @@ struct D2ChatStormListAStrc
     void InitializeTerminator()
     {
         m_terminator.m_prevlink = &m_terminator;
-        m_terminator.m_next = (char*)~(unsigned int)&m_terminator;
+        m_terminator.m_next = (char*)~(D2_UINTPTR)&m_terminator;
     }
     void IGNORELIST_ResetStringList();
 };
@@ -561,7 +567,7 @@ void __cdecl LOGMANAGER_SweepOldLogFiles(); // 0x0040F970
 // The queue's first message, or 0 when the terminator's link carries the complemented list address.
 static inline LogManager::Message* LOGMANAGER_QueuedNode(LogManager::Message* pNext)
 {
-    if ((int)pNext > 0)
+    if ((D2_INTPTR)pNext > 0)
         return pNext;
     return 0;
 }
@@ -937,7 +943,7 @@ void __fastcall LOGMANAGER_WriteDumpMessage(LogManager::Message* pMessage)
     while (nRemain > 0)
     {
         const unsigned int nOffset = pCur - pData;
-        fprintf(pFile, pDump->bShortAddress ? gszLogDumpAddress16 : gszLogDumpAddress32, bFirst ? szTime : szWhite, szLabel, pDump->bShortAddress ? nOffset : (unsigned int)pDump->pAddress + nOffset);
+        fprintf(pFile, pDump->bShortAddress ? gszLogDumpAddress16 : gszLogDumpAddress32, bFirst ? szTime : szWhite, szLabel, pDump->bShortAddress ? nOffset : (D2_UINTPTR)pDump->pAddress + nOffset);
         bFirst = 0;
         unsigned int nLine = nRemain < 16 ? nRemain : 16;
 

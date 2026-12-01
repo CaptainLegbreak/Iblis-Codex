@@ -1,3 +1,6 @@
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 #include "D2CMP.h"
 
 #include "D2CmpTypes.h"
@@ -2336,7 +2339,7 @@ void __fastcall CelCompressEncodeRleCels(D2CmpCellListStrc* pList, D2CelFileStrc
     D2_ASSERT(!(pList->dwFlags & 4), 0x72);
     const unsigned int nFrames = pList->nCells / pList->nDirections;
     unsigned int i = 0;
-    for (D2CmpCellNodeStrc* pNode = (D2CmpCellNodeStrc*)((((int)pList->pHead <= 0) - 1) & (int)pList->pHead); (int)pNode > 0; pNode = pNode->pNext)
+    for (D2CmpCellNodeStrc* pNode = (D2CmpCellNodeStrc*)((((D2_INTPTR)pList->pHead <= 0) - 1) & (D2_INTPTR)pList->pHead); (D2_INTPTR)pNode > 0; pNode = pNode->pNext)
     {
         unsigned char* pRle;
         unsigned int nRleSize;

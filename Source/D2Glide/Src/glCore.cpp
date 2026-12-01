@@ -1,3 +1,6 @@
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 #include "D2Glide.h"
 
 #include "D2GfxTypes.h"
@@ -633,7 +636,7 @@ int __cdecl GLCORE_ActivateWindow()
 }
 
 // 0x00509430
-int __fastcall GLCORE_SetOption(int nOption, int nValue)
+int __fastcall GLCORE_SetOption(int nOption, D2_INTPTR nValue)
 {
     switch (nOption)
     {

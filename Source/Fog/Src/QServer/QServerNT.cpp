@@ -1,3 +1,6 @@
+#ifndef D2_UINTPTR
+#define D2_UINTPTR unsigned int
+#endif
 #include "Fog.h"
 #include "D2QServer.h"
 #include "D2SysTypes.h"
@@ -211,7 +214,7 @@ static unsigned int __stdcall sQSNTAccept(int nSlot, int* pAddrLen, D2QueueServe
 
     pAddrLen = (int*)accept(pServer->hListenSockets[nSlot], pAddr, pAddrLen);
     QueryPerformanceCounter(&pServer->aStats[nSlot].aTimes[1]);
-    if ((unsigned int)pAddrLen == (unsigned int)-1)
+    if ((D2_UINTPTR)pAddrLen == (unsigned int)-1)
     {
         EnterCriticalSection(pLock);
         ++pServer->aStats[nSlot].nAcceptErrors;
@@ -246,25 +249,25 @@ static unsigned int __stdcall sQSNTAccept(int nSlot, int* pAddrLen, D2QueueServe
         ++pServer->aStats[nSlot].nRejected;
         LeaveCriticalSection(pLock);
         const char* szReason = nReason == 1 ? "user on hack list" : (nReason == 2 ? "user logged on twice" : "user spamming with reconnects");
-        LOGMANAGER_LogWritePrefixedLine("HACK", "[sQSNTAccept]               *** Deleted socket %d (%s) - %s ***", (unsigned int)pAddrLen, inet_ntoa(pAddr->sin_addr.s_addr), szReason);
-        FOG_SOCKET_CloseSocket((unsigned int)pAddrLen);
+        LOGMANAGER_LogWritePrefixedLine("HACK", "[sQSNTAccept]               *** Deleted socket %d (%s) - %s ***", (D2_UINTPTR)pAddrLen, inet_ntoa(pAddr->sin_addr.s_addr), szReason);
+        FOG_SOCKET_CloseSocket((D2_UINTPTR)pAddrLen);
         return (unsigned int)-1;
     }
 
-    D2QClientStrc* ptClient = QSrvAddClient(pServer, (unsigned int)pAddrLen, pAddr->sin_addr.s_addr);
+    D2QClientStrc* ptClient = QSrvAddClient(pServer, (D2_UINTPTR)pAddrLen, pAddr->sin_addr.s_addr);
     ptClient->nSlot = nSlot;
     QueryPerformanceCounter(&pServer->aStats[nSlot].aTimes[5]);
 
     unsigned long nNonBlocking = 1;
-    ioctlsocket((unsigned int)pAddrLen, 0x8004667E, &nNonBlocking);
+    ioctlsocket((D2_UINTPTR)pAddrLen, 0x8004667E, &nNonBlocking);
     nReason = 0x10;
-    sub_006B018C_GetSockAddr((unsigned int)pAddrLen, &ptClient->tPeerAddr, &nReason);
+    sub_006B018C_GetSockAddr((D2_UINTPTR)pAddrLen, &ptClient->tPeerAddr, &nReason);
     SMemZero(ptClient->tPeerAddr.sin_zero, 8);
     nReason = 0x10;
-    sub_006B0144_GetSockAddr((unsigned int)pAddrLen, &ptClient->tLocalAddr, &nReason);
+    sub_006B0144_GetSockAddr((D2_UINTPTR)pAddrLen, &ptClient->tLocalAddr, &nReason);
     SMemZero(ptClient->tLocalAddr.sin_zero, 8);
-    D2_ASSERT((unsigned int)ptClient->hSocket == (unsigned int)pAddrLen, 0x4E4);
-    CreateIoCompletionPort((unsigned int)pAddrLen, pServer->hPorts[nSlot], ptClient->nId, 0);
+    D2_ASSERT((D2_UINTPTR)ptClient->hSocket == (D2_UINTPTR)pAddrLen, 0x4E4);
+    CreateIoCompletionPort((D2_UINTPTR)pAddrLen, pServer->hPorts[nSlot], ptClient->nId, 0);
     QueryPerformanceCounter(&pServer->aStats[nSlot].aTimes[6]);
 
     if (!QSERVERNT_PostRead(pServer, ptClient))
@@ -283,7 +286,7 @@ static unsigned int __stdcall sQSNTAccept(int nSlot, int* pAddrLen, D2QueueServe
     EnterCriticalSection(pLock);
     ++pServer->aStats[nSlot].nAccepted;
     LeaveCriticalSection(pLock);
-    return (unsigned int)pAddrLen;
+    return (D2_UINTPTR)pAddrLen;
 }
 
 // 0x006C2760

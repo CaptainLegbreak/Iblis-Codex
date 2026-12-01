@@ -1,5 +1,8 @@
 #pragma once
 
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 #include "D2GfxTypes.h"
 #include "D2SysTypes.h"
 
@@ -24,7 +27,7 @@ extern void* ghRenderWindow; // 0x007C9140
 int __fastcall FOG_Free(void* pFree, const char* szFile, int nLine, int n0); // 0x0040B3C0
 unsigned char __stdcall GetClosestColor(const unsigned char* pPalette, unsigned int nCount, int nC0, int nC1, int nC2); // 0x00605210
 void __fastcall DDCORE_DDrawLogError(const char* szWhere, int hResult); // 0x005103B0
-void __stdcall CelDraw(D2GfxDataStrc* pContext, int nX, int nY, int nArg4, int nArg5, unsigned char* pBuffer, int nHeight, int nPitch, int nArg9, int nArg10, int nArg11); // 0x006014C0
+void __stdcall CelDraw(D2GfxDataStrc* pContext, int nX, int nY, int nArg4, int nArg5, unsigned char* pBuffer, int nHeight, int nPitch, D2_INTPTR nArg9, int nArg10, D2_INTPTR nArg11); // 0x006014C0
 void* __fastcall FOG_Alloc(int nSize, const char* szFile, int nLine, int n0); // 0x0040B380
 
 // build: symbol ?FOG_DisplayHalt@* 0x00408A60
@@ -42,7 +45,7 @@ struct D2SmackRecordStrc;
 
 int __cdecl DDCORE_GetBlendedShadows(); // 0x00512700
 void __fastcall DDSMACK_CloseSmacker(D2SmackRecordStrc* pRecord); // 0x00513330
-int __fastcall DDCORE_GetDrawModePalette(int nIndex, int* pType); // 0x00511D70
+D2_INTPTR __fastcall DDCORE_GetDrawModePalette(int nIndex, int* pType); // 0x00511D70
 void __fastcall DDRAW_SetResolutionMode(int nResolutionMode); // 0x00511DF0
 void __cdecl DDDEBUGFONT_CreateDebugFont(); // 0x00512430
 void __cdecl DDDEBUGFONT_FreeDebugFont(); // 0x005125B0

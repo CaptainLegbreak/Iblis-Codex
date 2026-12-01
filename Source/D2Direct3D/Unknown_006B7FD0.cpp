@@ -1,3 +1,6 @@
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 #include "D2Direct3D.h"
 #include "D2GlideTile.h"
 #include "D2TileLibraryEntry.h"
@@ -285,7 +288,7 @@ Draw:
                 }
                 nStartX+=0x8000;
                 nStartY+=0x8000;
-            } while ((int)pVertex < (int)(gaPerspectiveVertices + 15));
+            } while ((D2_INTPTR)pVertex < (D2_INTPTR)(gaPerspectiveVertices + 15));
             gpD3DDevice->lpVtbl->DrawIndexedPrimitive(gpD3DDevice,5,0x1c4,gaPerspectiveVertices,15,gaPerspectiveIndices,22,0x1c);
             nResult=1;
         }

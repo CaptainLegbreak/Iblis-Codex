@@ -1,3 +1,6 @@
+#ifndef D2_UINTPTR
+#define D2_UINTPTR unsigned int
+#endif
 #include "D2BNClient.h"
 
 #include "D2BnCryptTypes.h"
@@ -621,12 +624,12 @@ void __fastcall BNDOWNLOAD_InitCipherKeys(const char* szKey, int nUnused, volati
 }
 
 // 0x00522E10
-unsigned int __fastcall BNDOWNLOAD_DecryptData(unsigned char* data,unsigned int size,unsigned int key)
+unsigned int __fastcall BNDOWNLOAD_DecryptData(unsigned char* data,unsigned int size,D2_UINTPTR key)
 {
  struct { unsigned char input[64],output[64]; } buffers;
  unsigned char digest[20];
  CHECK(data,0x91);
- const unsigned int& keyValue=key;
+ const D2_UINTPTR& keyValue=key;
  const char* checkedKey=(const char*)keyValue;
  CHECK(checkedKey,0x92);
  ((D2CipherKeyView*)checkedKey)->Init(0);
@@ -664,21 +667,21 @@ unsigned int __fastcall BNDOWNLOAD_DecryptData(unsigned char* data,unsigned int 
 char* __fastcall BNDOWNLOAD_GetAlignedData(char* pBuffer)
 {
     D2_ASSERT(pBuffer, 0xF2);
-    const unsigned int nMisalign = (unsigned int)pBuffer & 0x3F;
+    const unsigned int nMisalign = (D2_UINTPTR)pBuffer & 0x3F;
     if (nMisalign)
         pBuffer += 0x40 - nMisalign;
     return pBuffer + 8;
 }
 
 // 0x00523060
-void __fastcall BNDOWNLOAD_EncodeData(unsigned char* pData, unsigned int nSize, unsigned int nBufferSize, unsigned int nKey)
+void __fastcall BNDOWNLOAD_EncodeData(unsigned char* pData, unsigned int nSize, unsigned int nBufferSize, D2_UINTPTR nKey)
 {
     unsigned char abDigest[20];
     unsigned char aaBlocks[2][64];
     unsigned char abFinalDigest[20];
 
     D2_ASSERT(pData, 0x105);
-    const unsigned int& nKeyValue = nKey;
+    const D2_UINTPTR& nKeyValue = nKey;
     const char* szKey = (const char*)nKeyValue;
     D2_ASSERT(szKey, 0x106);
     D2_ASSERT(nBufferSize == BNDOWNLOAD_GetAlignedData(nSize), 0x108);

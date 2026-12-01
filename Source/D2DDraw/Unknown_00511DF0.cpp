@@ -1,3 +1,6 @@
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 #include "D2DDraw.h"
 #include "D2CelContext.h"
 #include "D2CmpTypes.h"
@@ -136,7 +139,7 @@ int __fastcall DDRAW_CelDraw(void* pData, int nX, int nY, unsigned int dwGamma, 
         pGammaTable = gpGfxPaletteView->pRemap;
 
     CelDraw(pContext, nX, nY, gnDDrawClipLeft, gnDDrawClipRight,
-        gpSurfaceBits, gnRenderHeight, gnRenderWidth, (int)pGammaTable, nCaps, (int)pPalette);
+        gpSurfaceBits, gnRenderHeight, gnRenderWidth, (D2_INTPTR)pGammaTable, nCaps, (D2_INTPTR)pPalette);
     return 1;
 }
 
@@ -181,7 +184,7 @@ int __fastcall DDRAW_CelDrawColor(void* pData, int nX, int nY, unsigned int dwGa
             pPaletteTable = gpGfxPaletteView->pStandardShiftPalettes[nPalette];
 
         CelDraw(pContext, nX, nY, gnDDrawClipLeft, gnDDrawClipRight,
-            gpSurfaceBits, gnRenderHeight, gnRenderWidth, (int)pGammaTable, nCaps, (int)pPaletteTable);
+            gpSurfaceBits, gnRenderHeight, gnRenderWidth, (D2_INTPTR)pGammaTable, nCaps, (D2_INTPTR)pPaletteTable);
     }
     return 1;
 }

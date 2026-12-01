@@ -1380,7 +1380,7 @@ void __stdcall CelFileTransform(D2CelFileStrc* pCelFile, int nArg)
 }
 
 // 0x006014C0
-void __stdcall CelDraw(D2GfxDataStrc* pContext, int nX, int nY, int nArg4, int nArg5, unsigned char* pBuffer, int nHeight, int nPitch, int nArg9, int nArg10, int nArg11)
+void __stdcall CelDraw(D2GfxDataStrc* pContext, int nX, int nY, int nArg4, int nArg5, unsigned char* pBuffer, int nHeight, int nPitch, D2_INTPTR nArg9, int nArg10, D2_INTPTR nArg11)
 {
     D2CelFileStrc* pCelFile = (D2CelFileStrc*)pContext->pCelFile;
     if (pCelFile)

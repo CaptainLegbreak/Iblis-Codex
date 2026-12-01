@@ -1,3 +1,9 @@
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
+#ifndef D2_UINTPTR
+#define D2_UINTPTR unsigned int
+#endif
 #include "D2CMP.h"
 
 #include "D2CmpTiles.h"
@@ -1257,7 +1263,7 @@ int __stdcall D2CMPSpriteAsyncLoadCallback(unsigned char* hArg, int nArg, D2CmpL
     D2CmpDC6HeaderStrc* pEntry = pRequest->pEntry;
     D2SpriteCacheNodeStrc* pNode = pEntry->pHolder;
     pNode->dwFlags |= 2;
-    pRequest->nResult = CodecDecodeDccData(hArg, gCmpTileCache.pMemPool, nArg, (unsigned int)pFile, pEntry, pRequest->nFirstFrame, pRequest->nFrames, &pRequest->nSize, pFile->szName);
+    pRequest->nResult = CodecDecodeDccData(hArg, gCmpTileCache.pMemPool, nArg, (D2_UINTPTR)pFile, pEntry, pRequest->nFirstFrame, pRequest->nFrames, &pRequest->nSize, pFile->szName);
     pNode->dwFlags &= ~2;
     pEntry->nFlags &= ~4;
     D2CMPSpriteCacheResize(&gCmpTileCache, pNode, pRequest->nSize, 0);
@@ -1414,7 +1420,7 @@ static int __stdcall D2CMPSpriteReadFramesAsync(D2CmpSpriteFileStrc* pFile, int 
         tDesc.nFirstFrame = nDirection * nFrames;
         tDesc.nFrames = nFrames;
         pEntry->tHeader.nFlags |= 4;
-        pEntry->tHeader.pAsync = FOG_AsyncDataLoadFileEx(gCmpTileCache.pMemPool, szName, 1, pFile->aOffsets[nStart], nSize, 0, (int)&tDesc, -2, ".\\SRC\\SpriteCache.cpp", 0x3DA);
+        pEntry->tHeader.pAsync = FOG_AsyncDataLoadFileEx(gCmpTileCache.pMemPool, szName, 1, pFile->aOffsets[nStart], nSize, 0, (D2_INTPTR)&tDesc, -2, ".\\SRC\\SpriteCache.cpp", 0x3DA);
     }
     else
     {

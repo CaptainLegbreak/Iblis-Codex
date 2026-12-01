@@ -1,3 +1,6 @@
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 #include "D2BNClient.h"
 #include "D2BnCache.h"
 #include "FogApi.h"
@@ -100,7 +103,7 @@ struct d2data_0072FAA0_t
     int (__fastcall* p5)(const char* szText);
     void* (__cdecl* p6)(void);
     int (__fastcall* p7)(const char* szChannel, int bFlag, int bNoExpansion);
-    int (__fastcall* p8)(int bNoExpansion);
+    D2_INTPTR (__fastcall* p8)(int bNoExpansion);
     unsigned int (__fastcall* p9)(int* pId, void* pBuffer);
     int (__fastcall* p10)(D2BnStateStrc* pState);
     int (__fastcall* p11)(const char* szText, int nValue);

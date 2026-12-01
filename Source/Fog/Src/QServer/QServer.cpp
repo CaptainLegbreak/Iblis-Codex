@@ -1,3 +1,6 @@
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 #include "Fog.h"
 #include "D2QServer.h"
 #include "D2GameTypes.h"
@@ -1016,12 +1019,12 @@ int __stdcall QSERVER_CountEntries(D2QueueServerStrc* pServer)
 }
 
 // 0x006BF5F0
-void __stdcall FOG_10182_Return(int nUnused1)
+void __stdcall FOG_10182_Return(D2_INTPTR nUnused1)
 {
 }
 
 // 0x006BF600
-void __stdcall FOG_10183_Return(int nUnused1, int nUnused2)
+void __stdcall FOG_10183_Return(D2_INTPTR nUnused1, int nUnused2)
 {
 }
 

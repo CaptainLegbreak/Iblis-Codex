@@ -1,3 +1,6 @@
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 #include "D2Glide.h"
 #include "D2CelContext.h"
 #include "D2CMPApi.h"
@@ -56,7 +59,7 @@ static void GLSPRITE_SetSpriteBlendMode(int nMode); // 0x0050ABF0
 
 static int __stdcall GLSPRITE_ClipSprite(D2GlideTexInfoStrc* pInfo, int nY, const D2BoundsStrc* pBounds, int nX, D2ClipStrc* pClip); // 0x0050B390
 
-static int __stdcall GLSPRITE_UploadTexInfo(int nPalette, int nColor, int nType, D2GlideTexInfoStrc* pInfo); // 0x0050A450
+static int __stdcall GLSPRITE_UploadTexInfo(D2_INTPTR nPalette, int nColor, int nType, D2GlideTexInfoStrc* pInfo); // 0x0050A450
 
 typedef void (__stdcall* PFNGLIDEDRAWVERTEXARRAY)(int nMode, int nCount, void* pVertices, int nStride);
 
@@ -263,7 +266,7 @@ static void GLSPRITE_SetupTexInfoSize(D2GlideTexInfoStrc* pInfo)
 static void GLSPRITE_SetSpriteBlendMode(int nMode); // 0x0050ABF0
 
 // 0x0050A450
-static int __stdcall GLSPRITE_UploadTexInfo(int nPalette, int nColor, int nType, D2GlideTexInfoStrc* pInfo)
+static int __stdcall GLSPRITE_UploadTexInfo(D2_INTPTR nPalette, int nColor, int nType, D2GlideTexInfoStrc* pInfo)
 {
     D2CelStrc* pCell = pInfo->pContext->pCel;
     D2_ASSERT(pCell, 0x12D);
@@ -532,7 +535,7 @@ static void __stdcall GLSPRITE_DrawSpriteQuad(int nX, int nY, unsigned int dwCol
 
 static void GLSPRITE_SetupTexInfoSize(D2GlideTexInfoStrc* pInfo); // 0x0050A2D0
 
-static int __stdcall GLSPRITE_UploadTexInfo(int nPalette, int nColor, D2GlideTexInfoStrc* pInfo, int nType); // 0x0050A450
+static int __stdcall GLSPRITE_UploadTexInfo(D2_INTPTR nPalette, int nColor, D2GlideTexInfoStrc* pInfo, int nType); // 0x0050A450
 
 static void __stdcall GLSPRITE_DrawIsoQuad(int nX, int nY, D2GlideTexInfoStrc* pInfo); // 0x0050A7B0
 
@@ -675,7 +678,7 @@ int __fastcall GLSPRITE_CelFlatSpriteDraw(D2GfxDataStrc* pData, int nX, int nY, 
 		|| (gatGlideSpriteVertices[2].x >= 0.0f && gatGlideSpriteVertices[2].x < nScreenWidth && gatGlideSpriteVertices[2].y >= 0.0f && gatGlideSpriteVertices[2].y < nScreenHeight)
 		|| (gatGlideSpriteVertices[3].x >= 0.0f && gatGlideSpriteVertices[3].x < nScreenWidth && gatGlideSpriteVertices[3].y >= 0.0f && gatGlideSpriteVertices[3].y < nScreenHeight))
 	{
-		if (!GLSPRITE_UploadTexInfo((int)pPalette, 0, 1, &tInfo))
+		if (!GLSPRITE_UploadTexInfo((D2_INTPTR)pPalette, 0, 1, &tInfo))
 		{
 			return 1;
 		}

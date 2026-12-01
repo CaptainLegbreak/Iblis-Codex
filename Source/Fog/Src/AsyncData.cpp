@@ -1,3 +1,6 @@
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 #include "Fog.h"
 #include "FogApi.h"
 #include "StormApi2.h"
@@ -269,7 +272,7 @@ AsyncData* __fastcall FOG_AsyncDataLoadFileEx(D2PoolSystemStrc* pMemPool, const 
         pAsync->pEventSlot->pAsyncOp = pAsync;
         pAsync->tOverlapped.hEvent = pAsync->pEventSlot->hEvent;
         pAsync->tOverlapped.Offset = nFileOffset;
-        FOG_FReadFile(pAsync->hFile, pAsync->ptBuffer, pAsync->nFileSize, 0, &pAsync->tOverlapped, (int)pAsyncOpDesc, nPriority);
+        FOG_FReadFile(pAsync->hFile, pAsync->ptBuffer, pAsync->nFileSize, 0, &pAsync->tOverlapped, (D2_INTPTR)pAsyncOpDesc, nPriority);
         return pAsync;
     }
     FOG_FReadFile(pAsync->hFile, pAsync->ptBuffer, pAsync->nFileSize, 0, 0, 0, nPriority);

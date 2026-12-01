@@ -1,3 +1,6 @@
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 #include "D2Direct3D.h"
 #include "D2GfxInterface.h"
 
@@ -1506,7 +1509,7 @@ void __fastcall D3DCORE_CopySurface(D2DDSurfaceStrc* pDst, D2DDSurfaceStrc* pSrc
             {
                 memcpy(pDstBits, pSrcBits, nWidth);
 
-                if (nLeft && (int)pDst < 0 && (int)pSrc < 0 && nWidth) pDstBits += nDstPitch; else pDstBits += nDstPitch;
+                if (nLeft && (D2_INTPTR)pDst < 0 && (D2_INTPTR)pSrc < 0 && nWidth) pDstBits += nDstPitch; else pDstBits += nDstPitch;
                 pSrcBits += tSrcDesc.lPitch;
             }
         }
@@ -2478,7 +2481,7 @@ void __fastcall D3DCORE_SaveVideoConfig(int nRender, int nDevice)
     sprintf((char*)aGuid, "GUID");
 
     ATL::CRegKey tKey;
-    if (tKey.Create((void*)0x80000001, "SOFTWARE\\Blizzard Entertainment\\Diablo II\\VideoConfig") == 0)
+    if (tKey.Create((void*)(D2_INTPTR)(int)0x80000001, "SOFTWARE\\Blizzard Entertainment\\Diablo II\\VideoConfig") == 0)
     {
         tKey.SetDWORDValue("Render", nRender);
         tKey.SetStringValue((const char*)aDeviceName, gaRendererSelections[nDevice].description);

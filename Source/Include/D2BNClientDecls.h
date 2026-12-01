@@ -1,6 +1,9 @@
 #pragma once
 // D2BNClient's exports that the other modules call; included only by the units that use it.
 
+#ifndef D2_LONGPTR
+#define D2_LONGPTR long
+#endif
 struct BNGatewayAccess;
 struct D2BnCheckAdReplyStrc;
 struct D2BnClientIdReplyStrc;
@@ -107,7 +110,7 @@ void __cdecl GRID_UnlockCDKeys(); // 0x005239C0
 int __cdecl GAME_GetExeInfo(); // 0x00523AA0
 extern "C" extern const char gszTypeNewsTableItem_0072FF8C[24]; // 0x0072FF8C
 extern int gbDnsPending; // 0x008818E0
-extern long gnConnected; // 0x00881BF0
+extern D2_LONGPTR gnConnected; // 0x00881BF0
 extern long gnDnsDone; // 0x00881BFC
 extern unsigned int gnNewsNewest; // 0x00881C44
 extern int ganSlotArrayA[94]; // 0x00882128

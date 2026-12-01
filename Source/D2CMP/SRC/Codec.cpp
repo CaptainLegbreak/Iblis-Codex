@@ -1,3 +1,6 @@
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 #include "D2CMP.h"
 
 #include "D2CmpTypes.h"
@@ -806,7 +809,7 @@ int __fastcall CodecDecodeDccData(unsigned char* pData, D2PoolSystemStrc* pMemPo
         {
             const int nX = pPosFrame->nXOffset - tDir.nMinX;
             const int nY = pPosFrame->nYOffset - (pPosFrame->bBottomUp ? 0 : pPosFrame->nHeight) - tDir.nMinY;
-            pPosFrame->nCellsX = (int)&gabDccPixels[nY * tDir.nBoxWidth + nX];
+            pPosFrame->nCellsX = (D2_INTPTR)&gabDccPixels[nY * tDir.nBoxWidth + nX];
             pPosFrame->nCellsY = tDir.nBoxWidth;
         }
 
@@ -862,7 +865,7 @@ int __fastcall CodecDecodeDccData(unsigned char* pData, D2PoolSystemStrc* pMemPo
     }
 
     LeaveCriticalSection(&gtCodecLock);
-    return (int)pResult;
+    return (D2_INTPTR)pResult;
 }
 
 extern const int ganDccFieldWidths[16] = { 0, 1, 2, 4, 6, 8, 10, 12, 14, 16, 20, 24, 26, 28, 30, 32 }; // 0x006E5F70

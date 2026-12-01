@@ -1,3 +1,6 @@
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 #include "D2Lang.h"
 #include "D2LangTypes.h"
 #include "D2Unicode.h"
@@ -315,7 +318,7 @@ void __cdecl UNICODE_Sprintf(int nBufferSize, Unicode* pBuffer, const Unicode* p
         return;
     }
 
-    int nArg = *(const int*)(&pFormat + 1);
+    D2_INTPTR nArg = *(const D2_INTPTR*)(&pFormat + 1);
     pBuffer->wChar = 0;
     int nPos = 0;
     const Unicode* pFound = 0;
@@ -328,7 +331,7 @@ void __cdecl UNICODE_Sprintf(int nBufferSize, Unicode* pBuffer, const Unicode* p
     szPercent[0].wChar = '%';
     szPercent[1].wChar = 0;
     Unicode wSpec;
-    const int* pArgs = (const int*)(&pFormat + 1);
+    const D2_INTPTR* pArgs = (const D2_INTPTR*)(&pFormat + 1);
 
     do
     {

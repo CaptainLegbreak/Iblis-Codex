@@ -1,3 +1,6 @@
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 #include "D2FogTypes.h"
 #ifndef D2_SIZE_T
 #define D2_SIZE_T unsigned int
@@ -296,10 +299,10 @@ void __fastcall SaveCmdLine(const char** argv)
 void __cdecl MoveBetaSettingsToRelease()
 {
     HKEY hBeta;
-    if (0 == RegOpenKeyA((HKEY)0x80000002, "SOFTWARE\\Blizzard Entertainment\\Diablo II Beta", &hBeta))
+    if (0 == RegOpenKeyA((HKEY)(D2_INTPTR)(int)0x80000002, "SOFTWARE\\Blizzard Entertainment\\Diablo II Beta", &hBeta))
     {
         HKEY hKey;
-        RegCreateKeyA((HKEY)0x80000002, "SOFTWARE\\Blizzard Entertainment\\Diablo II", &hKey);
+        RegCreateKeyA((HKEY)(D2_INTPTR)(int)0x80000002, "SOFTWARE\\Blizzard Entertainment\\Diablo II", &hKey);
         int i = 0;
         unsigned long cchValue;
         unsigned long cbData;
@@ -318,7 +321,7 @@ void __cdecl MoveBetaSettingsToRelease()
         while (0 == RegSetValueExA(hKey, szValue, 0, dwRegType, bData, cbData));
         RegCloseKey(hKey);
         RegCloseKey(hBeta);
-        RegDeleteKeyA((HKEY)0x80000002, "SOFTWARE\\Blizzard Entertainment\\Diablo II Beta");
+        RegDeleteKeyA((HKEY)(D2_INTPTR)(int)0x80000002, "SOFTWARE\\Blizzard Entertainment\\Diablo II Beta");
     }
     char szPath[0x104] = { 0 };
     FOG_GetInstallPath(szPath, 0x104);

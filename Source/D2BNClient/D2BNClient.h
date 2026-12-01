@@ -1,5 +1,11 @@
 #pragma once
 
+#ifndef D2_LONGPTR
+#define D2_LONGPTR long
+#endif
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 #include "D2SysTypes.h"
 
 struct D2BnMessageStrc;
@@ -155,7 +161,7 @@ int __fastcall CACHE_LoadCachedFile(const char* szName,D2FileTimeStrc* time,void
 char* __fastcall BNSEND_QueryAdUrl(int nAdId); // 0x0051ABB0
 void* __cdecl BNSEND_QueryRealms(); // 0x0051ABF0
 void __cdecl BNSEND_FreeChannelList(); // 0x0051AC20
-int __fastcall BNSEND_GetChannelList(int bNoExpansion); // 0x0051AC50
+D2_INTPTR __fastcall BNSEND_GetChannelList(int bNoExpansion); // 0x0051AC50
 int __fastcall BNSEND_JoinChannel(const char* szChannel, int bFlag, int bNoExpansion); // 0x0051ACA0
 int __fastcall BNSEND_ChatCommand(const char* szText); // 0x0051AF40
 int __cdecl BNSEND_CheckAd(); // 0x0051B010
@@ -230,7 +236,7 @@ void __cdecl GRID_UnlockCDKeys(); // 0x005239C0
 int __cdecl GAME_GetExeHash(); // 0x00523A00
 extern int gdwServerToken; // 0x008818BC
 extern int gnLogonType; // 0x008818C0
-extern long gnConnected; // 0x00881BF0
+extern D2_LONGPTR gnConnected; // 0x00881BF0
 extern long gnReceiveThreads; // 0x00881BF4
 extern long gnDnsDone; // 0x00881BFC
 extern long gnSendBusy; // 0x00881C00

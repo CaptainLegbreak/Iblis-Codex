@@ -1,3 +1,6 @@
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 #include "D2Hell.h"
 #include "FogApi.h"
 #include "FogApi.h"
@@ -19,7 +22,7 @@ extern "C" __declspec(dllimport) char* __stdcall lstrcpyA(char* szDst, const cha
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
-static void* __stdcall ARCHIVE_FindAndOpenArchive(char* szOutPath, const char* szFileName, int nPriority, int bSomething); // 0x00517299
+static void* __stdcall ARCHIVE_FindAndOpenArchive(char* szOutPath, const char* szFileName, int nPriority, D2_INTPTR bSomething); // 0x00517299
 
 int __stdcall SFileCloseArchive(void* hArchive); // 0x00419A80
 
@@ -196,7 +199,7 @@ static int __stdcall ARCHIVE_FindArchive(const char* filename,int priority,void*
 }
 
 // 0x00517299
-static void* __stdcall ARCHIVE_FindAndOpenArchive(char* szOutPath, const char* szFileName, int nPriority, int bSomething)
+static void* __stdcall ARCHIVE_FindAndOpenArchive(char* szOutPath, const char* szFileName, int nPriority, D2_INTPTR bSomething)
 {
     unsigned int nFlags = 2;
     if (bSomething)
@@ -237,7 +240,7 @@ D2ArchiveHandleStrc* __fastcall ARCHIVE_LoadMPQFile(const char* szName, const ch
     pMpqHandle->hArchive = 0;
     do
     {
-        pMpqHandle->hArchive = ARCHIVE_FindAndOpenArchive(pMpqHandle->szPath, szName, nPriority, (int)szModule);
+        pMpqHandle->hArchive = ARCHIVE_FindAndOpenArchive(pMpqHandle->szPath, szName, nPriority, (D2_INTPTR)szModule);
         if (!pMpqHandle->hArchive)
         {
             if (!pfShowMessage || !pfShowMessage())

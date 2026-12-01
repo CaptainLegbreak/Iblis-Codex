@@ -1,3 +1,9 @@
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
+#ifndef D2_UINTPTR
+#define D2_UINTPTR unsigned int
+#endif
 #ifdef _WIN64
 #include <intrin.h>
 #endif
@@ -95,9 +101,9 @@ void __cdecl HELL_TerminateCurrentProcess()
 }
 
 // 0x005174AA
-int D2StormLinkStrc::sub_005174AA_Next()
+D2_INTPTR D2StormLinkStrc::sub_005174AA_Next()
 {
-    int nNext = (int)m_next;
+    D2_INTPTR nNext = (D2_INTPTR)m_next;
     if (nNext <= 0)
     {
         nNext = 0;
@@ -106,9 +112,9 @@ int D2StormLinkStrc::sub_005174AA_Next()
 }
 
 // 0x005174B4
-int D2StormLinkStrc::sub_005174B4_RawNext()
+D2_INTPTR D2StormLinkStrc::sub_005174B4_RawNext()
 {
-    return (int)m_next;
+    return (D2_INTPTR)m_next;
 }
 
 extern "C" __declspec(dllimport) int __stdcall MessageBoxA(void*,const char*,const char*,unsigned int); // 0x006CC464
@@ -591,9 +597,9 @@ bool __fastcall FAULT_GetSignerOrganization(const char* szFilePath, char* szName
 }
 
 // 0x005174C0
-D2StormLinkStrc* __thiscall D2StormLinkStrc::sub_005174C0(int nLinkOffset)
+D2StormLinkStrc* __thiscall D2StormLinkStrc::sub_005174C0(D2_INTPTR nLinkOffset)
 {
-    int nNextLink = (int)m_next;
+    D2_INTPTR nNextLink = (D2_INTPTR)m_next;
     if (nNextLink < 0)
     {
         return (D2StormLinkStrc*)~nNextLink;
@@ -601,7 +607,7 @@ D2StormLinkStrc* __thiscall D2StormLinkStrc::sub_005174C0(int nLinkOffset)
 
     if (nLinkOffset < 0)
     {
-        nLinkOffset = (int)this - (int)m_prevlink->m_next;
+        nLinkOffset = (D2_INTPTR)this - (D2_INTPTR)m_prevlink->m_next;
     }
 
     return (D2StormLinkStrc*)(nNextLink + nLinkOffset);
@@ -656,7 +662,7 @@ void __fastcall sub_00517507_InitList(D2StormListStrc* pList)
 {
     D2StormLinkStrc* pTerminator = &pList->m_terminator;
     pTerminator->m_prevlink = pTerminator;
-    pList->m_terminator.m_next = (char*)~(unsigned int)pTerminator;
+    pList->m_terminator.m_next = (char*)~(D2_UINTPTR)pTerminator;
 }
 
 // 0x00517512
@@ -702,7 +708,7 @@ D2StormLinkStrc* D2StormListStrc::sub_0051752F_GetLink(char* node) {
 void D2StormListStrc::sub_00517546_Initialize(int offset) {
  m_linkoffset=offset;
  m_terminator.m_prevlink=&m_terminator;
- m_terminator.m_next=(char*)~(unsigned int)&m_terminator;
+ m_terminator.m_next=(char*)~(D2_UINTPTR)&m_terminator;
 }
 
 struct D2Node0051755CStrc;
@@ -759,7 +765,7 @@ void D2List0051755CStrc::sub_0051755C_LinkNode(D2Node0051755CStrc* pNode, int nL
 // 0x005175CB
 char* D2StormListStrc::sub_005175CB_Next(char* node) {
  char* next=sub_0051752F_GetLink(node)->m_next;
- return (int)next<=0?0:next;
+ return (D2_INTPTR)next<=0?0:next;
 }
 
 // 0x00517607
@@ -785,7 +791,7 @@ void D2HellStormListStrc::sub_005175E3_Initialize()
 {
     m_linkoffset = 0;
     m_terminator.m_prevlink = &m_terminator;
-    m_terminator.m_next = (char*)~(unsigned int)&m_terminator;
+    m_terminator.m_next = (char*)~(D2_UINTPTR)&m_terminator;
 }
 
 // 0x00517619
@@ -813,13 +819,13 @@ void D2StormListHeadStrc::sub_005175F1_UnlinkNode(D2StormFaultLinkStrc* pNode)
 struct D2ListStrc {
     int nLinkOffset;
     TSLink tTerminator;
-    void __thiscall sub_005175F1_UnlinkEntry(int offset); // 0x005175F1
+    void __thiscall sub_005175F1_UnlinkEntry(D2_INTPTR offset); // 0x005175F1
     void __thiscall sub_0051763C_UnlinkAll();
     D2ListStrc()
     {
         nLinkOffset = 0;
         tTerminator.m_prevlink = &tTerminator;
-        tTerminator.m_next = (void*)~(unsigned int)&tTerminator;
+        tTerminator.m_next = (void*)~(D2_UINTPTR)&tTerminator;
     }
     ~D2ListStrc()
     {
@@ -831,7 +837,7 @@ struct D2ListStrc {
 void __thiscall D2ListStrc::sub_0051763C_UnlinkAll()
 {
     for (;;) {
-        int first = (int)tTerminator.m_next > 0 ? (int)tTerminator.m_next : 0;
+        D2_INTPTR first = (D2_INTPTR)tTerminator.m_next > 0 ? (D2_INTPTR)tTerminator.m_next : 0;
         if (!first) return;
         sub_005175F1_UnlinkEntry(first);
     }
@@ -862,7 +868,7 @@ TSLink* TSLink::sub_005176B4_DeletingDtor(unsigned int nFlags)
 struct TMESSAGESOURCE {
     int unk0;
     int unk4;
-    int nHead;
+    D2_INTPTR nHead;
     void __thiscall sub_005176B4_Destroy(int bFree); // 0x005176B4
     void __thiscall Clear();
 };
@@ -947,7 +953,7 @@ void __fastcall FAULT_SetLoadStringFn(void* pfnLoadString)
 struct D2MessageNode;
 struct D2MessageLink {
  D2MessageLink* m_prevlink; D2MessageNode* m_next;
- D2MessageNode* Next() {return (int)m_next>0?m_next:0;}
+ D2MessageNode* Next() {return (D2_INTPTR)m_next>0?m_next:0;}
 };
 struct D2MessageNode {
  D2MessageLink link;
@@ -965,7 +971,7 @@ void __fastcall FAULT_GetMessage(unsigned int id,char* dest,unsigned int size) {
  if(gtFaultHandlerLock.bInitialized) {
   EnterCriticalSection(&gtFaultHandlerLock.tLock);
   D2MessageNode* p=gtMessages.Head();
-  for(; (int)p>0; p=gtMessages.Link((char*)p)->m_next) {
+  for(; (D2_INTPTR)p>0; p=gtMessages.Link((char*)p)->m_next) {
    if(p->callback(id,dest,size)) {
     LeaveCriticalSection(&gtFaultHandlerLock.tLock);
     return;

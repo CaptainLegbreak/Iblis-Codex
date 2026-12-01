@@ -1,3 +1,6 @@
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 #include "D2Direct3D.h"
 
 #include "D2CelContext.h"
@@ -152,7 +155,7 @@ int* __stdcall sub_00601B10_GetCelTextureSlots(D2CelStrc* cel); // 0x00601B10
 void __fastcall D3D_SetColorPacked(D2TLVertexStrc* pVertex, unsigned int nPacked, unsigned char nAlpha); // 0x006B9780
 
 
-static int __stdcall D3DSPRITE_UploadTexture(D2SpriteInfoStrc* pInfo, int nMode, int nArg3, unsigned char nColor); // 0x006B5D40
+static int __stdcall D3DSPRITE_UploadTexture(D2SpriteInfoStrc* pInfo, int nMode, D2_INTPTR nArg3, unsigned char nColor); // 0x006B5D40
 
 static int __stdcall D3DSPRITE_DrawSpriteQuad(D2SpriteInfoStrc* pSprite, int nX, int nY, unsigned int nColor, int nPaletteIndex, unsigned char nAlpha, int bPalette); // 0x006B63F0
 
@@ -302,7 +305,7 @@ done:
 }
 
 // 0x006B5D40
-static int __stdcall D3DSPRITE_UploadTexture(D2SpriteInfoStrc* ptInfo, int nMode, int nArg3, unsigned char nColor)
+static int __stdcall D3DSPRITE_UploadTexture(D2SpriteInfoStrc* ptInfo, int nMode, D2_INTPTR nArg3, unsigned char nColor)
 {
     D2_ASSERT(ptInfo->pContext->pCel, 0x11E);
     int* pSlots = sub_00601B10_GetCelTextureSlots(ptInfo->pContext->pCel);
@@ -749,7 +752,7 @@ int __fastcall D3DSPRITE_DrawFlatSprite(D2GfxDataStrc* pData, int nX, int nY, un
 		|| (pVertices[3].fX >= 0.0f && pVertices[3].fX < nScreenWidth && pVertices[3].fY >= 0.0f && pVertices[3].fY < nScreenHeight))
 	{
 		const unsigned char nAlpha = D3DSPRITE_SetBlendAndAlpha(eDrawMode);
-		if (!D3DSPRITE_UploadTexture(&tInfo, 1, (int)pPalette, 0))
+		if (!D3DSPRITE_UploadTexture(&tInfo, 1, (D2_INTPTR)pPalette, 0))
 		{
 			return 1;
 		}

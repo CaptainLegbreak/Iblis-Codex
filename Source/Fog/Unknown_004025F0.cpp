@@ -1,3 +1,6 @@
+#ifndef D2_UINTPTR
+#define D2_UINTPTR unsigned int
+#endif
 #include "D2GameTypes.h"
 #include "D2CrashTypes.h"
 #include "D2FogTypes.h"
@@ -157,7 +160,7 @@ static unsigned char __stdcall ERRORMANAGER_GetStackRange(void** ppBase, unsigne
     if (tInfo.Protect != 4)
         return 0;
     *pEnd = (unsigned long)tInfo.BaseAddress + tInfo.RegionSize;
-    if (*pEnd <= (unsigned long)pAddress)
+    if (*pEnd <= (D2_UINTPTR)pAddress)
         return 0;
     *ppBase = tInfo.AllocationBase;
     if (!VirtualQuery(tInfo.AllocationBase, &tInfo, sizeof(tInfo)))
@@ -214,7 +217,7 @@ static unsigned char __stdcall ERRORMANAGER_GetThreadStack(unsigned long* pStack
     if (bResult)
     {
         *pStackTop = dwEnd;
-        *pStackSize = dwEnd - (unsigned long)pBase;
+        *pStackSize = dwEnd - (D2_UINTPTR)pBase;
     }
     if (hThread)
     {

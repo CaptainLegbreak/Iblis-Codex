@@ -1,6 +1,9 @@
 #pragma once
 // D2BNClient's exports that the other modules call; included only by the units that use it.
 
+#ifndef D2_UINTPTR
+#define D2_UINTPTR unsigned int
+#endif
 struct D2FileTimeStrc;
 
 void __cdecl BNCLIENT_DeleteQueueLock(); // 0x00518C20
@@ -16,7 +19,7 @@ extern "C" int __cdecl BNDOWNLOAD_SetDisconnected(); // 0x00520AD0
 extern "C" void __fastcall BNDOWNLOAD_ClearReply(unsigned char nSlot); // 0x00520C00
 extern "C" int __fastcall BNDOWNLOAD_GetReplyValue(unsigned char nSlot); // 0x00520C20
 void __fastcall BNDOWNLOAD_FillRandomBytes(char* szBuffer, int nSize); // 0x00522BC0
-unsigned int __fastcall BNDOWNLOAD_DecryptData(unsigned char* data,unsigned int size,unsigned int key); // 0x00522E10
+unsigned int __fastcall BNDOWNLOAD_DecryptData(unsigned char* data,unsigned int size,D2_UINTPTR key); // 0x00522E10
 const char* __fastcall GRID_GetCDKey(int nSlot); // 0x00523AB0
 extern int gnLastStatus; // 0x0072FFA8
 extern int gdwGlobal_00730190; // 0x00730190

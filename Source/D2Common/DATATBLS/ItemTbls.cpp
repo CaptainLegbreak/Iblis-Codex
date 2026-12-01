@@ -229,7 +229,7 @@ extern int DATATBLS_LoadFromBin; // 0x00744308
 
 extern "C" D2_SIZE_T __security_cookie; // 0x00749DE0
 
-extern "C" void __fastcall __security_check_cookie(unsigned int nCookie); // 0x00681A48
+extern "C" void __fastcall __security_check_cookie(D2_SIZE_T nCookie); // 0x00681A48
 
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(char* szBuffer, const char* szFormat, ...); // 0x006CC468
 

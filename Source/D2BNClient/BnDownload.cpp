@@ -1,3 +1,15 @@
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
+#ifdef _WIN64
+#include <intrin.h>
+#endif
+#ifndef D2_LONGPTR
+#define D2_LONGPTR long
+#endif
+#ifndef D2_UINTPTR
+#define D2_UINTPTR unsigned int
+#endif
 #include "D2BNClient.h"
 #include "BNGatewayAccess.h"
 #include "CCritSect.h"
@@ -53,6 +65,13 @@ extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, D2_SIZE_T nSize); // 0x006829C0
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(long* pDestination, long nExchange, long nComparand); // 0x006CC3A0
+#ifdef _WIN64
+// gnConnected holds a socket pointer: 64 bits wide in a 64-bit build
+static inline __int64 InterlockedCompareExchange(__int64* pDestination, __int64 nExchange, __int64 nComparand)
+{
+    return _InterlockedCompareExchange64(pDestination, nExchange, nComparand);
+}
+#endif
 
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void* hHandle, unsigned long dwMilliseconds); // 0x006CC230
 
@@ -81,7 +100,7 @@ inline D2BnLogStrc::~D2BnLogStrc()
 
 extern int gbDnsPending; // 0x008818E0
 
-extern long gnConnected; // 0x00881BF0
+extern D2_LONGPTR gnConnected; // 0x00881BF0
 
 extern long gnDnsDone; // 0x00881BFC
 
@@ -263,7 +282,7 @@ extern "C" __declspec(dllimport) int __stdcall CompareFileTime(const D2FileTimeS
 
 
 
-extern "C" unsigned int __cdecl _beginthreadex(void* pSecurity, unsigned int nStackSize, unsigned int (__stdcall* pfnStart)(void*), void* pArg, unsigned int nFlags, unsigned int* pThreadId); // 0x00688103
+extern "C" D2_UINTPTR __cdecl _beginthreadex(void* pSecurity, unsigned int nStackSize, unsigned int (__stdcall* pfnStart)(void*), void* pArg, unsigned int nFlags, unsigned int* pThreadId); // 0x00688103
 
 int __fastcall CACHE_WriteCachedFile(const char* szName, const void* pData, unsigned int nSize, const D2FileTimeStrc* pFileTime, unsigned int nSeconds1, unsigned int nSeconds2); // 0x00519DB0
 
@@ -496,7 +515,7 @@ extern unsigned char gabNewVerifier[0x40]; // 0x00882640
 extern D2BigPairStrc gtBigPair; // 0x0088273C
 
 
-extern "C" void __fastcall __security_check_cookie(unsigned int); // 0x00681A48
+extern "C" void __fastcall __security_check_cookie(D2_SIZE_T); // 0x00681A48
 
 int gdwGlobal_00882528; // 0x00882528
 
@@ -901,7 +920,7 @@ static int BNDOWNLOAD_RunProgramList(const char* szList, const char* szDirectory
         if (!FAULT_CanRunSurvey(szList))
             return 0;
 
-        if ((int)ShellExecuteA(0, 0, szList, 0, szDirectory, 1) <= 0x20)
+        if ((D2_INTPTR)ShellExecuteA(0, 0, szList, 0, szDirectory, 1) <= 0x20)
             return 0;
 
         szList += SStrLen(szList) + 1;

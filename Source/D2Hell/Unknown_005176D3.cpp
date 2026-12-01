@@ -1,3 +1,6 @@
+#ifndef D2_UINTPTR
+#define D2_UINTPTR unsigned int
+#endif
 #include "D2StormLink.h"
 
 struct D2StormListStrc;
@@ -20,7 +23,7 @@ extern "C" void* __cdecl memset(void*, int, D2_SIZE_T);
 
 struct D2LinkStrc {
     D2LinkStrc* previous;
-    unsigned int next;
+    D2_UINTPTR next;
     inline D2LinkStrc() {
         memset(this, 0, sizeof(*this));
         previous = this;
@@ -44,5 +47,5 @@ void __thiscall D2StormListStrc::sub_005176D3_Destroy()
 // 0x005176E4
 D2ListStrc::D2ListStrc() {
     linkOffset = 0;
-    head.next = ~(unsigned int)&head;
+    head.next = ~(D2_UINTPTR)&head;
 }

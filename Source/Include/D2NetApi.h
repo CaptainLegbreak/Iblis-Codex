@@ -15,9 +15,9 @@ int __cdecl CLIENT_GetConnectionStatus(); // 0x0052B050
 void __stdcall SERVER_SetMaxClientsPerGame(int nArg1); // 0x0052B250
 int __stdcall SERVER_SetHackListEnabled(int nArg1); // 0x0052B280
 void __cdecl SERVER_Release(); // 0x0052B2A0
-int __stdcall SERVER_ReadGamePacket(int nArg1, int nArg2); // 0x0052B2D0
-int __stdcall SERVER_ReadSystemPacket(int nArg1, int nArg2); // 0x0052B2F0
-int __stdcall SERVER_ReadAdminPacket(int nArg1, int nArg2); // 0x0052B310
+int __stdcall SERVER_ReadGamePacket(D2_INTPTR nArg1, int nArg2); // 0x0052B2D0
+int __stdcall SERVER_ReadSystemPacket(D2_INTPTR nArg1, int nArg2); // 0x0052B2F0
+int __stdcall SERVER_ReadAdminPacket(D2_INTPTR nArg1, int nArg2); // 0x0052B310
 unsigned int __stdcall SERVER_SendPacketToClient(char nSendMode, void* pClientId, void* pPacketArg, unsigned int nPacketSize); // 0x0052B330
 int __stdcall CLIENT_ObjectCall_6BED90(int nArg1, D2_INTPTR nArg2, int nArg3); // 0x0052B490
 int __stdcall SERVER_HackListClient(int nArg1, D2_INTPTR nArg2, int nArg3); // 0x0052B4F0

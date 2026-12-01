@@ -1,6 +1,9 @@
 #pragma once
 
 
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 extern int gnRenderWidth; // 0x007C9138
 int __fastcall FOG_Free(void* pFree, const char* szFile, int nLine, int n0); // 0x0040B3C0
 unsigned char __stdcall GetClosestColor(const unsigned char* pPalette, unsigned int nCount, int nC0, int nC1, int nC2); // 0x00605210
@@ -36,7 +39,7 @@ extern unsigned char* gpScreenBuffer_007C9154; // 0x007C9154
 int __stdcall D2CMPSpriteValidate(D2GfxDataStrc* context, int async, int flags); // 0x006001F0
 void __cdecl GDICORE_CreateGraphicFont(); // 0x006C8930
 void __fastcall GDICORE_SetResolution(int nArg); // 0x006C82D0
-void __stdcall CelDraw(D2GfxDataStrc* pContext, int nX, int nY, int nArg4, int nArg5, unsigned char* pBuffer, int nHeight, int nPitch, int nArg9, int nArg10, int nArg11); // 0x006014C0
+void __stdcall CelDraw(D2GfxDataStrc* pContext, int nX, int nY, int nArg4, int nArg5, unsigned char* pBuffer, int nHeight, int nPitch, D2_INTPTR nArg9, int nArg10, D2_INTPTR nArg11); // 0x006014C0
 // build: symbol ?FOG_DisplayHalt@* 0x00408A60
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 #define D2_MIN(a, b) ((a) < (b) ? (a) : (b))
@@ -67,7 +70,7 @@ struct D2LogPalette006C7C10Strc
     tagPALETTEENTRY palPalEntry[256];
 };
 
-int __fastcall GDICORE_GetSetting(unsigned int nSelector, int* pValue); // 0x006C8250
+D2_INTPTR __fastcall GDICORE_GetSetting(unsigned int nSelector, int* pValue); // 0x006C8250
 int __cdecl GDI_GetBlendedShadows(); // 0x006C8A50
 void __fastcall GDI_DrawBox(int nX1, int nY1, int nX2, int nY2, unsigned char nColor, int nLevel); // 0x006C8A60
 void __fastcall GDI_ApplyClearBuffer(int enabled, unsigned char unusedRegister, int unusedA, int unusedB); // 0x006C9280
