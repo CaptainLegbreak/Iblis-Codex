@@ -125,7 +125,7 @@ int __stdcall ITEMS_CheckIfThrowable(D2UnitStrc*); // 0x0062BA80
 int __stdcall STATLIST_GetMaxDurabilityFromUnit(D2UnitStrc*); // 0x00625E00
 
 
-int __stdcall ITEMS_CheckItemFlag(D2UnitStrc*,int,int,const char*); // 0x006280A0
+int __stdcall ITEMS_CheckItemFlag(D2UnitStrc* pItem, unsigned int dwFlag, int nLine, const char* szFile); // 0x006280A0
 
 
 #define ITEMDROPFLAG_SUPERIOR 0x40
