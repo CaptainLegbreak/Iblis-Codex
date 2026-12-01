@@ -3,18 +3,14 @@
 #include "D2GameTypes.h"
 #include "D2StormTypes.h"
 #include "StormApi.h"
-
-void __stdcall SErrSetLastError(unsigned int dwErrCode); // 0x0041C340
-
-extern "C" void* __stdcall SMemAlloc(unsigned int nSize, const char* szFile, int nLine, unsigned int dwFlags); // 0x00413020
+#include "StormApi2.h"
+#include "StormDecls.h"
 
 extern "C" int __cdecl strncmp(const char* szLeft, const char* szRight, unsigned int nCount);
 
 extern "C" int __cdecl _strnicmp(const char* szString1, const char* szString2, unsigned int nCount); // 0x00686040
 
 unsigned int gdwSStrScanWord; // 0x007788D8
-
-extern "C" const unsigned __int64 gqwSStrHash64Table[16]; // 0x006CEE70
 
 struct D2CriticalSectionStrc;
 
@@ -33,15 +29,11 @@ enum D2SMemBlockFlags
 
 extern "C" __declspec(dllimport) __declspec(noreturn) void __stdcall ExitProcess(unsigned int nExitCode); // 0x006CC2E0
 
-int __stdcall SErrDisplayError(unsigned int nErrorCode, const char* szFile, int nLine, const char* szDescription, int bRecoverable, unsigned int nExitCode); // 0x0041CAF0
-
 static void FreeBlock(D2SMemHeapStrc* pHeap, D2SMemBlockStrc* pBlock); // 0x00411AA0
 
 static int CheckPointer(void* pMemory, int bReport, const char* szFile, int nLine); // 0x00411910
 
 typedef void (__stdcall* SMEMDUMPCALLBACK)(void* pParam, const char* szText);
-
-extern "C" const unsigned int gadwSStrHashTable[16]; // 0x006CEE30
 
 extern double gadDigitScale[20][10]; // 0x007788E0
 

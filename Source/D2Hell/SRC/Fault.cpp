@@ -637,8 +637,6 @@ int __fastcall sub_00517516_GetPositiveCount(D2PositiveCountStrc* data)
     return value;
 }
 
-void* __stdcall SMemAlloc(unsigned int,const char*,int,unsigned int); // 0x00413020
-int __stdcall SMemFree(void*,const char*,int,unsigned int); // 0x00412650
 // build: symbol ?gszRecordType@* 0x0072F9FC
 extern const char gszRecordType[];
 struct D2StormRecordStrc {

@@ -30,6 +30,7 @@
 #include "D2GameApi.h"
 #include "D2CMPDecls.h"
 #include "D2BNClientDecls.h"
+#include "StormDecls.h"
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
@@ -1690,19 +1691,6 @@ D2CelStrc* __stdcall CelGetHandle(D2GfxDataStrc* pCelContext)
     return pCelFile->pCels[nIndex * pCelFile->nFrames + pCelContext->nFrame];
 }
 
-unsigned short __stdcall SFileGetLocale(); // 0x004166F0
-
-void __stdcall sub_00416750_Nop(); // 0x00416750
-
-void __stdcall sub_00416760_Nop(); // 0x00416760
-
-char* __fastcall sub_004167A0_LinkNext(D2StormLinkStrc* pLink); // 0x004167A0
-
-
-
-char* __fastcall sub_004167F0_LinkNext(D2StormLinkStrc* pLink); // 0x004167F0
-
-
 static unsigned int __stdcall STORM_RoundUp(unsigned int nValue, unsigned int nAlign)
 {
     unsigned int nRemainder = nValue % nAlign;
@@ -1710,36 +1698,6 @@ static unsigned int __stdcall STORM_RoundUp(unsigned int nValue, unsigned int nA
         nValue += nAlign - nRemainder;
     return nValue;
 }
-
-char* __fastcall sub_00416820_LinkNext(D2StormLinkStrc* pLink); // 0x00416820
-
-char* __fastcall sub_00416830_LinkNext(D2StormLinkStrc* pLink); // 0x00416830
-
-char* __fastcall sub_00416840_LinkRawNext(D2StormLinkStrc* pLink); // 0x00416840
-
-char* __fastcall sub_00416850_LinkNext(D2StormLinkStrc* pLink); // 0x00416850
-
-char* __fastcall sub_00416860_LinkPrev(D2StormLinkStrc* pLink); // 0x00416860
-
-char* __fastcall sub_00416880_LinkRawNext(D2StormLinkStrc* pLink); // 0x00416880
-
-
-
-void __fastcall sub_004169F0_InitTerminator(D2StormListStrc* pList); // 0x004169F0
-
-void __fastcall sub_00416A00_InitTerminator(D2StormListStrc* pList); // 0x00416A00
-
-void __fastcall sub_00416A10_InitTerminator(D2StormListStrc* pList); // 0x00416A10
-
-void __fastcall sub_00416A20_InitTerminator(D2StormListStrc* pList); // 0x00416A20
-
-void __fastcall sub_00416A30_InitTerminator(D2StormListStrc* pList); // 0x00416A30
-
-int __fastcall sub_00416A90_TestField150(D2Storm416A90Strc* pRecord); // 0x00416A90
-
-int __fastcall sub_00416AB0_TestField14C(D2Storm416A90Strc* pRecord); // 0x00416AB0
-
-
 
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)

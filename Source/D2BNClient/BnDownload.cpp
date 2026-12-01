@@ -21,6 +21,7 @@
 #include "StormApi2.h"
 #include "D2CMPApi.h"
 #include "BnclientApi.h"
+#include "StormApi.h"
 
 static int BNDOWNLOAD_CheckStringBlock(const char* pBuffer, unsigned int nPos, unsigned int nCount, unsigned int nSize); // 0x00520A80
 
@@ -98,10 +99,6 @@ extern D2CriticalSectionStrc gtMessageLock; // 0x00882004
 
 extern "C" const char gszBnMessQueueFile[]; // 0x006DF78C
 
-unsigned int __stdcall SStrCopy(char* szDest, const char* szSource, unsigned int nDestSize); // 0x004135D0
-
-void __stdcall SMemCopy(void* pDest, const void* pSource, unsigned int nSize); // 0x0041D2A0
-
 int gbStopDownload;                                                                                // 0x00881C54
 
 char gszDownloadArchive[260]; // 0x00881C58
@@ -151,8 +148,6 @@ extern "C" int __cdecl _stricmp(const char* szString1, const char* szString2); /
 
 
 void __cdecl BNCLIENT_DebugLog(const char* szFormat, ...); // 0x0051A480
-
-unsigned int __stdcall SStrLen(const char* szString); // 0x00413750
 
 void __fastcall BNDOWNLOAD_SetStatus(int nStatus); // 0x0051EA40
 
@@ -275,8 +270,6 @@ extern "C" unsigned int __cdecl _beginthreadex(void* pSecurity, unsigned int nSt
 int __fastcall CACHE_WriteCachedFile(const char* szName, const void* pData, unsigned int nSize, const D2FileTimeStrc* pFileTime, unsigned int nSeconds1, unsigned int nSeconds2); // 0x00519DB0
 
 
-int __stdcall SRegSaveData(const char* szKeyName, const char* szValueName, unsigned int nFlags, const void* pData, unsigned long nSize); // 0x00415000
-
 int __fastcall CACHE_LoadCachedFile(const char* szFile, D2FileTimeStrc* pFileTime, void** ppData, unsigned int* pnSize); // 0x00519920
 
 int __fastcall CACHE_FreeCachedFile(void* pData, unsigned int nSize); // 0x005193C0
@@ -289,15 +282,9 @@ extern "C" const char gszAdListRegValue[];                                      
 
 
 
-void* __stdcall SMemAlloc(unsigned int, const char*, int, unsigned int); // 0x00413020
-
 static void __fastcall BNDOWNLOAD_ExtractFile(const char* member, void* archive, const char* destination); // 0x0051E920
 
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(char* szDest, const char* szFormat, ...); // 0x006CC468
-
-const char* __stdcall SStrChr(const char* szString, char nChar); // 0x00413490
-
-int __stdcall SRegSaveString(const char* szKeyName, const char* szValueName, unsigned int nFlags, const char* szString); // 0x00415070
 
 static int BNDOWNLOAD_RunProgramList(const char* szList, const char* szDirectory); // 0x0051E9D0
 
@@ -363,8 +350,6 @@ extern unsigned int gnVersion; // 0x0088252C
 
 typedef unsigned int size_t;
 
-
-int __stdcall SRegSaveValue(const char* szKeyName, const char* szValueName, unsigned int nFlags, unsigned long dwValue); // 0x004150E0
 
 int __cdecl BNDOWNLOAD_ConfigureLog(int nMode, int nValue);                                               // 0x00518C70
 

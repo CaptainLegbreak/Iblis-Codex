@@ -175,10 +175,9 @@ extern int gnPendingValueB; // 0x00798CE8
 D2MultiChannelUserStrc* gpSelectedChannelUser; // 0x00798F48
 
 #include "D2SquelchList.h"
+#include "StormApi.h"
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(); // 0x006CC260
-
-const char* __stdcall SStrChr(const char* szString, char nChar); // 0x00413490
 
 void __fastcall CHATDLG_ShowError(const Unicode* pText, D2LaunchCallback pfnDone); // 0x00440140
 
@@ -255,8 +254,6 @@ D2WinControlStrc* gpSelectButton; // 0x00798CA4
 static unsigned long gdwLastCommandTick; // 0x00798F50
 
 extern "C" int __cdecl strcmp(const char* szLeft, const char* szRight);
-
-unsigned int __stdcall SStrCopy(char* szDest, const char* szSource, unsigned int nMax); // 0x004135D0
 
 void __fastcall COMCALLBACK_PrependNumberText(Unicode* pText, int nValue); // 0x00447940
 
@@ -399,22 +396,13 @@ typedef void (__stdcall* SMSGHANDLER)(SMSGHANDLER_PARAMS* pMsg);
 
 extern "C" __declspec(dllimport) int __stdcall DefWindowProcA(void* hWnd, unsigned int uMsg, unsigned int wParam, int lParam); // 0x006CC488
 
-extern "C" int __cdecl SStrPrintf(char* szBuffer, unsigned int nSize, const char* szFormat, ...); // 0x00413A40
-
 extern "C" int __cdecl _stricmp(const char* szString1, const char* szString2); // 0x006841E9
-
-int __stdcall SRegSaveValue(const char* szKeyName, const char* szValueName, unsigned int nFlags, unsigned long nValue); // 0x004150E0
-
-int __stdcall SMsgDispatchMessage(void* hWnd, unsigned int uMessage, unsigned int wParam, int lParam, int* pUseResult, int* pResult); // 0x00420B00
-
 
 unsigned int __stdcall D2COMP_GetFlags(D2CompositeUnitStrc* pComposite); // 0x00505330
 
 void __cdecl CHATDLG_UpdateLevelControls(); // 0x004451C0
 
 void __stdcall COMCALLBACK_RemoveChannelUser(const char* szName); // 0x004493E0
-
-int __stdcall SErrGetErrorStr(unsigned long error, char* buffer, unsigned long size); // 0x0041C430
 
 void __fastcall SCMD_RegisterMsgHandler(void* hWnd, int nType, int nId, SMSGHANDLER pfnHandler); // 0x00451C70
 

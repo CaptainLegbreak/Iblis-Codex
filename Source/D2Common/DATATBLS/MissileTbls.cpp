@@ -170,8 +170,7 @@ extern "C" const char gszMissCodeName[];                                        
 extern "C" const char gszMissileTblsSourceFile[];                                                           // 0x006EDEF4
 int __stdcall DATATBLS_CompileExpression(const char* szFormulaString, char* pOutBuffer, int nOutBufferSize, int (__fastcall* pfnKeywordToNumber)(char*), int (__cdecl* pfnGetParameterCount)(), int (__fastcall* pfnLinkParse)(char*, int*, int, int)); // 0x006C1AE0
 static int __stdcall DATATBLS_ClampMissileField(D2BinFieldStrc* pFields, int nMissileId, int nOffset, int nType, int nMin, int nMax); // 0x00661A30
-int __stdcall SStrCmpI(const char* szString1, const char* szString2, unsigned int nMaxChars); // 0x00413590
-
+#include "StormApi.h"
 #include "D2Records.h"
 #include "D2Txt.h"
 #include "D2DataTbls.h"

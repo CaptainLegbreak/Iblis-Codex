@@ -45,8 +45,6 @@ extern D2CriticalSectionStrc gtSoundLock;                                       
 
 static D2SoundStrc* gpSoundChannel;                                                                // 0x00881794
 
-int __cdecl SFileDdaDestroy(); // 0x00419F30
-
 extern "C" int gnStreamChannelArg; // 0x008817A0
 
 

@@ -3,6 +3,7 @@
 #include "FogApi.h"
 #include "FogApi2.h"
 #include "StormApi2.h"
+#include "StormApi.h"
 
 struct D2ArchiveHandleStrc;
 
@@ -20,8 +21,6 @@ extern "C" __declspec(dllimport) char* __stdcall lstrcpyA(char* szDst, const cha
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
 static void* __stdcall ARCHIVE_FindAndOpenArchive(char* szOutPath, const char* szFileName, int nPriority, int bSomething); // 0x00517299
-
-int __stdcall SFileCloseArchive(void* hArchive); // 0x00419A80
 
 // build: symbol ?FOG_DisplayHalt@* 0x00408A60
 #define D2_ASSERT(expr,line) if(!(expr)) {FOG_DisplayHalt("",FOG_GetReturnAddress(),line);exit(-1);}
