@@ -26,6 +26,7 @@
 #include "D2CMPApi.h"
 #include "D2SoundApi.h"
 #include "D2WinApi2.h"
+#include "D2LangDecls.h"
 
 struct D2MsgHandlerEntryStrc;
 
@@ -39,9 +40,6 @@ extern "C" __declspec(dllimport) unsigned short __stdcall GetSystemDefaultLangID
 extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
 
 extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, D2_SIZE_T nSize);
-
-int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
-
 
 extern Unicode gwszChatLine_007BB638[0x101]; // 0x007BB638
 

@@ -10,6 +10,7 @@
 #include "D2GfxApi.h"
 #include "D2CMPApi.h"
 #include "D2WinApi2.h"
+#include "D2LangDecls.h"
 
 #pragma function(memset)
 
@@ -133,10 +134,6 @@ void __fastcall AUTOMAP_DrawFramedBox(int nX, int nY, int nWidth, int nHeight, i
 void* __cdecl UI_GetFocusCel(); // 0x00453AB0
 
 int gnSelectionFrame; // 0x007C0E50
-
-int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
-
-
 
 extern int gdwGlobal_007C0E54; // 0x007C0E54
 

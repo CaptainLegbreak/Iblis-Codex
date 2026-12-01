@@ -33,6 +33,7 @@
 #include "D2GameApi.h"
 #include "D2ClientDecls.h"
 #include "D2ClientApi.h"
+#include "D2LangDecls.h"
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
@@ -107,8 +108,6 @@ void __fastcall CUNIT_SetPlayerUnit(D2UnitStrc* pUnit); // 0x00463D90
 D2RecordHandlerFn __fastcall FAULT_ExchangeRecordHandler(D2RecordHandlerFn pfnHandler);                  // 0x005173D3
 
 Unicode* __fastcall sub_005267E0(Unicode* pDest, const Unicode* pSource);                                 // 0x005267E0
-
-int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
 
 extern "C" const char gszLngFileName[];                                                            // 0x006D5EE0
 

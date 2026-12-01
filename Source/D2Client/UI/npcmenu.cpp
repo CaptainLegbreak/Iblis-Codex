@@ -268,6 +268,7 @@ void __fastcall SOUNDINST_StopSound(int nHandle); // 0x004BA840
 #include "gen/data/Source/D2Client/UI/npcmenu/gnHandlerCount.inc"
 #include "D2CommonApi3.h"
 #include "D2Packets.h"
+#include "D2LangDecls.h"
 
 
 
@@ -316,8 +317,6 @@ int __cdecl NPCMENU_MenuBack(); // 0x004B2E70
 int __cdecl NPCMENU_MenuClose(); // 0x004B2F00
 
 Unicode* __fastcall sub_005267E0(Unicode* pDst, const Unicode* pSrc); // 0x005267E0
-
-int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
 
 void __fastcall sub_00526F20_ToUnicode(Unicode* pDst, const char* szSrc, int nMaxLength); // 0x00526F20
 

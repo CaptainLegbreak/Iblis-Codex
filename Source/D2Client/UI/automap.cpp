@@ -36,6 +36,7 @@
 #include "D2ClientOverlay.h"
 #include "D2ClientPacketTable.h"
 #include "D2ClientWardenModule.h"
+#include "D2LangDecls.h"
 
 #define OFFSET(T, M) ((unsigned int)&(((T*)0)->M))
 
@@ -1278,11 +1279,6 @@ extern "C" const char gszAutomapFile[]; // 0x006D66F0
 
 
 Unicode* __fastcall sub_005267E0(Unicode* pDst, const Unicode* pSrc); // 0x005267E0
-
-
-int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
-
-
 
 
 // build: symbol ??__EgnAutomapWidth@@YAXXZ 0x006CAA90

@@ -1,6 +1,7 @@
 #include "D2Lang.h"
 #include "D2LangTypes.h"
 #include "D2Unicode.h"
+#include "D2LangDecls.h"
 
 struct D2UtfConvertSpecStrc;
 
@@ -128,9 +129,6 @@ int __fastcall UNICODE_Utf8CountChars(const char* pSrc, int nCount)
 }
 
 // build: symbol ?UNICODE_UnicodeCharUtf8Length@* 0x005262F0
-int __fastcall UNICODE_UnicodeCharUtf8Length(const Unicode* pChar); // 0x005262F0
-
-
 // 0x00526320
 Unicode* __fastcall UNICODE_ToUnicode(Unicode* pDest, const char* szSource, int nLength)
 {

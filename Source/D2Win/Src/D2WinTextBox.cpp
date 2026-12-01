@@ -30,6 +30,7 @@
 #include "D2HellApi.h"
 #include "D2GlideApi.h"
 #include "D2ClientDecls.h"
+#include "D2LangDecls.h"
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
@@ -137,8 +138,6 @@ enum DrawMode
 int __fastcall D2Win_10058_0(D2WinControlStrc* pControl, const Unicode* pText, int nLineNum, int nColumn); // 0x004FB790
 
 
-
-int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
 
 extern D2FontCacheStrc gatFontCache[]; // 0x00841DA8
 

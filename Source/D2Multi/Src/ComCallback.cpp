@@ -33,6 +33,7 @@
 #include "D2WinApi2.h"
 #include "D2LaunchApi.h"
 #include "D2WinControls.h"
+#include "D2LangDecls.h"
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
@@ -82,11 +83,6 @@ int __stdcall IMAGE_GetFrameCount(D2WinControlStrc* pBar); // 0x004FD1B0
 const Unicode* __fastcall D2Win_10077_EDITBOX_GetText(D2WinEditBoxStrc* pEditBox); // 0x004FDD90
 
 
-
-
-
-
-int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
 
 
 

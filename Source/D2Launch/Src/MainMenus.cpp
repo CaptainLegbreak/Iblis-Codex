@@ -43,6 +43,7 @@
 #include "D2LanguageNames.h"
 // build: symbol _gaszLanguageNames 0x00708970
 #include "D2WinControls.h"
+#include "D2LangDecls.h"
 
 int __stdcall MAINMENUS_AskEmailRegistration(int nArg); // 0x00436C90
 
@@ -204,10 +205,6 @@ int __stdcall D2Win_RunMessageLoop(D2LaunchCallback pfnCallback); // 0x004FA590
 void __cdecl MAINMENUS_CreateArchivePopup(); // 0x00431970
 
 int gnLoaderFlag; // 0x007798E0
-
-int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
-
-
 
 extern D2WinControlStrc* gpControl_007799D4; // 0x007799D4
 

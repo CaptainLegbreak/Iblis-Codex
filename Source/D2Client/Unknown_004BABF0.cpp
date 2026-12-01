@@ -12,6 +12,7 @@
 #include "StormApi2.h"
 #include "D2WinApi2.h"
 #include "D2ClientDecls.h"
+#include "D2LangDecls.h"
 
 struct Unicode;
 struct D2ButtonStringStrc;
@@ -205,8 +206,6 @@ int ButtonImplementation::OnLButtonUp(SMSGHANDLER_PARAMS* pMsg)
     return 0;
 }
 
-
-int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
 
 void __fastcall sub_00526F20_ToUnicode(Unicode* pDst, const char* szSrc, int nMaxLength); // 0x00526F20
 

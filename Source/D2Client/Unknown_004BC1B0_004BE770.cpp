@@ -15,6 +15,7 @@
 #include "StormApi2.h"
 #include "D2WinApi2.h"
 #include "D2ClientDecls.h"
+#include "D2LangDecls.h"
 
 class UIWidget;
 class ListBoxImplementation;
@@ -31,10 +32,6 @@ extern "C" int __cdecl sprintf(char* szDest, const char* szFormat, ...); // 0x00
 void __stdcall sub_004F6480(D2GfxDataStrc* pContext, int nX, int nY, int nGamma, int nDrawMode, int nPalette); // 0x004F6480
 
 Unicode* __fastcall sub_005267E0(Unicode* pDst, const Unicode* pSrc); // 0x005267E0
-
-int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
-
-
 
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 

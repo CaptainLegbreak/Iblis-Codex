@@ -30,6 +30,7 @@
 #include "D2Packets.h"
 #include "D2LanguageNames.h"
 #include "D2ClientDecls.h"
+#include "D2LangDecls.h"
 // build: symbol _gaszLanguageNames 0x00712F08
 
 struct D2MsgHandlerEntryStrc;
@@ -247,8 +248,6 @@ extern "C" __declspec(dllimport) HKL__* __stdcall GetKeyboardLayout(unsigned lon
 extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
 
 extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, D2_SIZE_T nSize);
-
-int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
 
 int gnLanguageId;        // 0x007BB5DC
 
