@@ -202,7 +202,7 @@ extern D2CltMissileModeStrc gaCltMissileModes[]; // 0x0072A350
 
 
 
-void __stdcall D2Common_10226(D2UnitStrc* pUnit, int nValue); // 0x00650840
+int __stdcall D2Common_10226(D2UnitStrc* pUnit, int nBaseVelocity); // 0x00650840
 
 D2UnitStrc* __stdcall DRLG_FindUnitAtPoint(D2ActiveRoomStrc* pRoom, int nX, int nY, D2UnitFindCallback pCallback, void* pArg, int nSize); // 0x00641CB0
 
@@ -218,7 +218,7 @@ extern const D2CltRateStrc gaCltRateJitter[4]; // 0x006DB890
 
 
 
-D2R01LightStrc* __fastcall DLIGHTMAP_MakeLightEntry(D2UnitStrc* pUnit, int nArg1, int nArg2, int nArg3, int nArg4, int nArg5, int nArg6); // 0x00474160
+D2R01LightStrc* __fastcall DLIGHTMAP_MakeLightEntry(D2UnitStrc* pUnit, int nMode, int nRadius, unsigned char nIntensity, unsigned char nRed, unsigned char nGreen, unsigned char nBlue); // 0x00474160
 
 struct D2ScatterRateStrc
 {
