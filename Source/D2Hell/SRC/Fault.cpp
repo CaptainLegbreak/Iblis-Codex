@@ -361,9 +361,11 @@ void __fastcall HELL_CopyRect(unsigned char* pDest, const unsigned char* pSource
 int __fastcall HELL_CompareMemory(const void* pFirst, const void* pSecond, unsigned int nSize)
 {
 #ifdef _WIN64
+    const unsigned char* pFirstByte = static_cast<const unsigned char*>(pFirst);
+    const unsigned char* pSecondByte = static_cast<const unsigned char*>(pSecond);
     for (unsigned int nByte = 0; nByte < nSize; ++nByte)
     {
-        if (((const unsigned char*)pFirst)[nByte] != ((const unsigned char*)pSecond)[nByte])
+        if (pFirstByte[nByte] != pSecondByte[nByte])
         {
             goto different;
         }

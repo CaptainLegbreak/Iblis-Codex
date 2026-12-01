@@ -115,7 +115,9 @@ __declspec(naked) void __fastcall SYSTEM_AtomicStore64(void* pDest, const void* 
 #else
 void __fastcall SYSTEM_AtomicStore64(void* pDest, const void* pSource)
 {
-    _InterlockedExchange64((volatile __int64*)pDest, *(const __int64*)pSource);
+    __int64* pDest64 = static_cast<__int64*>(pDest);
+    const __int64* pSource64 = static_cast<const __int64*>(pSource);
+    _InterlockedExchange64(pDest64, *pSource64);
 }
 #endif
 
@@ -141,7 +143,9 @@ __declspec(naked) void __fastcall SYSTEM_AtomicRead64(void* pDest, const void* p
 #else
 void __fastcall SYSTEM_AtomicRead64(void* pDest, const void* pSource)
 {
-    *(__int64*)pDest = _InterlockedCompareExchange64((volatile __int64*)pSource, 0, 0);
+    __int64* pDest64 = static_cast<__int64*>(pDest);
+    __int64* pSource64 = static_cast<__int64*>(const_cast<void*>(pSource));
+    *pDest64 = _InterlockedCompareExchange64(pSource64, 0, 0);
 }
 #endif
 

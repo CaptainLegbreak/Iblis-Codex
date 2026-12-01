@@ -2895,9 +2895,12 @@ int __cdecl ERRORMANAGER_GetCpuVendor()
 #ifdef _WIN64
     int anRegs[4];
     __cpuid(anRegs, 0);
-    *(int*)&szVendor[0] = anRegs[1];
-    *(int*)&szVendor[4] = anRegs[3];
-    *(int*)&szVendor[8] = anRegs[2];
+    for (int nByte = 0; nByte < 4; ++nByte)
+    {
+        szVendor[nByte] = static_cast<char>(anRegs[1] >> (nByte * 8));
+        szVendor[nByte + 4] = static_cast<char>(anRegs[3] >> (nByte * 8));
+        szVendor[nByte + 8] = static_cast<char>(anRegs[2] >> (nByte * 8));
+    }
 #else
     __asm
     {
