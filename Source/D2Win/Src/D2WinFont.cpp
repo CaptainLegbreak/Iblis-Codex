@@ -20,6 +20,7 @@
 #include "D2GfxApi.h"
 #include "D2CMPApi.h"
 #include "D2HellApi.h"
+#include "D2GfxDecls.h"
 
 struct D2CelFileStrc;
 
@@ -81,7 +82,6 @@ unsigned int gdwLastShiftedTickCount;                                           
 bool gbKoreanFonts;                                                                                // 0x00841EC6
 
 struct D2CelStrc;
-void __stdcall TEXTURE_CelDrawEx(D2GfxDataStrc* pData, int nXPos, int nYPos, int nSkipLines, int nDrawLines, int eDrawMode); // 0x004F64E0
 extern "C" const char gszD2WinFontSourceFile[]; // 0x006DC9FC
 
 // build: symbol ??__EgwszFramedText@@YAXXZ 0x006CAE20
