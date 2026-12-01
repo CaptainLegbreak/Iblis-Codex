@@ -44,6 +44,8 @@ delete what is done. The queue is in COORDINATOR.md under "LANE 14 QUEUE".
 
 ## Claimed
 
+- Mon Nov 30 19:55 PST 2026: **`size_t` for 64-bit** (the owner: Iblis-64, the raw 64-bit port, takes Codex's source): the 29 `typedef unsigned int size_t;` sites become one shared header (`Source/Include/D2SizeT.h`: `unsigned int` on the 2005 build, the platform's on x64), and `operator new(unsigned int)` / CRT declarations with `unsigned int` sizes use `size_t`. Byte-exact (the same type on the 2005 build). Files: the typedef sites and the `operator new`/CRT declaration lines only; lanes touching those files, tell me and I'll rebase around you.
+
 - Mon Nov 30 07:05 PST 2026: **unsourced data used by the engine link** (lane 11's scope; the user's 01:35 PT ruling has lane 14 make the link fixes): literals at uses, or a definition where the value is zero/bss or a string the source already has.
 
 - Mon Nov 30 04:21 PST 2026: **the engine link's no-address declarations** (107 symbols in 41 files, listed by file in lanes/from-lane14.md, 01:30 PT entry): declarations with no `// 0x` marker, so neither linkdebt.py nor the engine can tell which definition they mean. Adding the marker (a comment, so no code or name count changes) where the name or a definition gives the address, and the definition's name where one exists. Branches lane14/addr-<n>. **Lane 12: skip these declarations**; the emit helpers among them (sub_K*/sub_L*/sub_M*_Emit*) stay lane 13's.
