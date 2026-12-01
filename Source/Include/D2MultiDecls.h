@@ -1,6 +1,9 @@
 #pragma once
 // D2Multi's exports that the other modules call; included only by the units that use it.
 
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 struct D2CelFileStrc;
 struct D2ChatMessageStrc;
 struct D2ConfigStrc;
@@ -16,13 +19,13 @@ int __fastcall CHATDLG_SetMainControlState(int bSet); // 0x0043DAD0
 int __fastcall CHATDLG_PrintText(Unicode* pText, int nColor); // 0x0043E610
 int __fastcall CHATDLG_ShowChannelText(Unicode* pText); // 0x0043E630
 void __fastcall CHATDLG_DisableControl(D2WinControlStrc* pControl); // 0x0043F560
-int __fastcall CHATDLG_WriteUserData(int nA, int nB, int nC, int nD); // 0x0043F5F0
+int __fastcall CHATDLG_WriteUserData(D2_INTPTR nA, D2_INTPTR nB, D2_INTPTR nC, D2_INTPTR nD); // 0x0043F5F0
 int __fastcall CHATDLG_SetupLogin(D2LaunchLoginStrc* pLogin, const char* szText0x37); // 0x0043FE40
 int __stdcall CHATDLG_OnResetCallback(int nArg); // 0x004403E0
 int __stdcall CHATDLG_ShowStandardLadder(int nArg); // 0x00440C10
 int __stdcall CHATDLG_ShowExpansionLadder(int nArg); // 0x00440C40
 int __stdcall CHATDLG_ShowExpansionHardcoreLadder(int nArg); // 0x00440C70
-int __fastcall MAINMENUS_RequestProfile(int nA, int nB, int nC, int nD); // 0x00440CA0
+int __fastcall MAINMENUS_RequestProfile(D2_INTPTR nA, D2_INTPTR nB, D2_INTPTR nC, D2_INTPTR nD); // 0x00440CA0
 int __fastcall CHATDLG_StartChat(D2ConfigStrc* pInfo); // 0x00442150
 int __stdcall CHATDLG_OpenLadderScreen(int nArg); // 0x00442350
 int __fastcall CHATDLG_IsCharOverLimit(const unsigned char* pChar); // 0x00442B20

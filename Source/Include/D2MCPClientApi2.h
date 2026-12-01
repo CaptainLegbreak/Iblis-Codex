@@ -1,6 +1,9 @@
 #pragma once
 // D2MCPClient's exports that the other modules call; included only by the units that use it.
 
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 struct Unicode;
 
 int __cdecl MCPCONNECT_QueryAddress(); // 0x00449B30
@@ -8,7 +11,7 @@ int __cdecl GAME_GetMcpGameToken(); // 0x00449BE0
 void __stdcall CHATDLG_SetMcpResult(int nValue); // 0x00449BF0
 int __cdecl GAME_GetConnectError(); // 0x00449C00
 int __cdecl GAME_IsMcpCreateQueued(); // 0x00449E40
-int __cdecl GAME_GetMcpPacket(); // 0x00449E60
+D2_INTPTR __cdecl GAME_GetMcpPacket(); // 0x00449E60
 int __fastcall WINMAIN_SendMcpJoinGame(const char* szName, const char* szRealm, unsigned short wRequestId); // 0x0044A4E0
 int __fastcall WINMAIN_SendMcpPacket08(const char* szText, unsigned short wRequestId); // 0x0044A680
 int __fastcall WINMAIN_SendMcpPacket09(const char* szText, unsigned short wRequestId); // 0x0044A710

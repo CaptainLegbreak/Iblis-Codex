@@ -1,5 +1,8 @@
 #pragma once
 
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 #include "D2SysTypes.h"
 #include "D2Win32Base.h"
 #include "D2Win32Find.h"
@@ -74,7 +77,7 @@ void __stdcall sub_004F90A0(int nResolution); // 0x004F90A0
 struct D2StatusStrc
 {
     int nCode;
-    int nArg;
+    D2_INTPTR nArg;
 };
 
 D2CelFileStrc* __fastcall ARCHIVE_LoadCellFile(const char* szFile, int nType); // 0x004FA9B0
@@ -148,7 +151,7 @@ int __cdecl MAINMENUS_PollStatus(); // 0x00432400
 int __cdecl MCPCONNECT_QueryAddress(); // 0x00449B30
 int __cdecl sub_00449B70_Receive(); // 0x00449B70
 int __cdecl GAME_GetConnectError(); // 0x00449C00
-int __cdecl GAME_GetMcpPacket(); // 0x00449E60
+D2_INTPTR __cdecl GAME_GetMcpPacket(); // 0x00449E60
 int __cdecl VIEW_SendMcpCharListRequest(); // 0x0044AAB0
 int __cdecl D2Win_10185_CheckCharMpq(); // 0x004FAC90
 int __cdecl D2SOUND_GetOptionsMusicOption(); // 0x00514D80
@@ -170,7 +173,7 @@ void __cdecl CHARSEL_CreateTcpIpScreen(); // 0x0042FFE0
 int __stdcall MAINMENUS_PollSystemPacket(int nArg); // 0x00431C90
 int __stdcall MAINMENUS_StopLoop(int nArg); // 0x00431D10
 int __stdcall MAINMENUS_PollConnection(int nArg); // 0x00431E30
-void __stdcall CHARSEL_HandleCharList(const char* szName, int pPacket, int bFlag); // 0x0043AAB0
+void __stdcall CHARSEL_HandleCharList(const char* szName, D2_INTPTR pPacket, int bFlag); // 0x0043AAB0
 int __stdcall CONTROL_Destroy(D2WinControlStrc** ppControl); // 0x004F95C0
 int __stdcall PALETTE_LoadPalettes(const char* szPath1, const char* szPath2); // 0x004FB500
 void __cdecl D2MCPClientCloseMCP(); // 0x00449AD0

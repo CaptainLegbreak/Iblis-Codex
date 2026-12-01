@@ -1,3 +1,6 @@
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 #include "D2Launch.h"
 #include "D2MultiCharSave.h"
 
@@ -246,7 +249,7 @@ D2WinControlStrc* gpCounterText; // 0x007799AC
 
 int gnStatusStringId; // 0x007799B0
 
-extern int gnStatusDots; // 0x007799B4
+extern D2_INTPTR gnStatusDots; // 0x007799B4
 
 unsigned long gdwStatusStart; // 0x007799B8
 
@@ -5769,7 +5772,7 @@ int __stdcall MAINMENUS_OnCharCreateOk(int nUnused)
 
 int __cdecl CHARSEL_IsCancelled(); // 0x0043B830
 
-int gnStatusDots; // 0x007799B4
+D2_INTPTR gnStatusDots; // 0x007799B4
 
 // 0x0043B4C0
 int __stdcall MAINMENUS_OnRealmListClick(SMSGHANDLER_PARAMS* pMsg)

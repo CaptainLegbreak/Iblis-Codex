@@ -1,3 +1,9 @@
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
+#ifndef D2_UINTPTR
+#define D2_UINTPTR unsigned int
+#endif
 #include "D2Multi.h"
 
 #include "D2LaunchRequest.h"
@@ -1479,7 +1485,7 @@ static int __stdcall CHATDLG_ReadRegValueHKLM(const char* szSubKey, const char* 
     void* hKey;
     unsigned long dwType;
     *pcbData = 0;
-    if (RegOpenKeyExA((void*)0x80000002, szSubKey, 0, 0x20019, &hKey))
+    if (RegOpenKeyExA((void*)(D2_INTPTR)(int)0x80000002, szSubKey, 0, 0x20019, &hKey))
     {
         return 0;
     }
@@ -2548,7 +2554,7 @@ int __stdcall CHATDLG_GetUserDataReply(int nUnused)
 }
 
 // 0x0043F5F0
-int __fastcall CHATDLG_WriteUserData(int nA, int nB, int nC, int nD)
+int __fastcall CHATDLG_WriteUserData(D2_INTPTR nA, D2_INTPTR nB, D2_INTPTR nC, D2_INTPTR nD)
 {
     D2LaunchRecord3Strc tRecord;
     tRecord.nValue0 = nB;
@@ -2858,7 +2864,7 @@ void __cdecl CHATDLG_CreateChatScreen()
     D2WinControlStrc** ppButton = gapChatButtons;
     for (int nX = 0x28; nX < 0x2BC; nX += 0x3C)
     {
-        *ppButton++ = BUTTON_Create(nX, 0x24F, 0x3C, 0x64, 0, (int)COMCALLBACK_ButtonCallback, 0, 0, 4, 0, 0);
+        *ppButton++ = BUTTON_Create(nX, 0x24F, 0x3C, 0x64, 0, (D2_INTPTR)COMCALLBACK_ButtonCallback, 0, 0, 4, 0, 0);
     }
 
     gpChatControl_0077BC44 = CONTROL_Create(&gtControlInit_0070D210);
@@ -3332,7 +3338,7 @@ int __stdcall CHATDLG_ShowExpansionHardcoreLadder(int nArg)
 extern D2LaunchRecord3Strc gtRecord_0077B0A8; // 0x0077B0A8
 
 // 0x00440CA0
-int __fastcall MAINMENUS_RequestProfile(int nA, int nB, int nC, int nD)
+int __fastcall MAINMENUS_RequestProfile(D2_INTPTR nA, D2_INTPTR nB, D2_INTPTR nC, D2_INTPTR nD)
 {
     gtRecord_0077B0A8.nValue0 = nB;
     gtRecord_0077B0A8.nValue1 = nC;
@@ -3542,7 +3548,7 @@ void __cdecl CHATDLG_CreateGatewayControls()
 // 0x004411E0
 void __fastcall CHATDLG_JoinChannel(const char* szText)
 {
-    gpLaunchFuncs->pfnJoinChannel((int)szText, 0, 0);
+    gpLaunchFuncs->pfnJoinChannel((D2_INTPTR)szText, 0, 0);
     CHATDLG_ResetLaunchState();
     BUTTON_SetIsPressed(static_cast<D2WinButtonStrc*>(gapChatDlgControls[CHATINIT_CONTROL_7]), 0);
     BUTTON_SetIsPressed(static_cast<D2WinButtonStrc*>(gapChatDlgControls[CHATINIT_CREATESCREENBUTTON]), 0);
@@ -4031,7 +4037,7 @@ int __fastcall CHATDLG_RunChat(D2ConfigStrc* pInfo)
         D2Win_10030_CONTROL_ToggleFourthFlag(gapChatDlgControls[CHATINIT_DOWNBUTTON_B], 1);
         D2WinControlStrc** ppButton = gapChatButtons;
         for (int nX = 40; nX < 700; nX += 60, ppButton++)
-            *ppButton = BUTTON_Create(nX, 591, 60, 100, 0, (int)COMCALLBACK_ButtonCallback, 0, 0, 4, 0, 0);
+            *ppButton = BUTTON_Create(nX, 591, 60, 100, 0, (D2_INTPTR)COMCALLBACK_ButtonCallback, 0, 0, 4, 0, 0);
         gpChatControl_0077BC44 = CONTROL_Create(&gtControlInit_0070D210);
         CONTROL_SetVisible(gpChatControl_0077BC44, 0);
         gpGemButton = CONTROL_Create(&gtGemButtonInit);
@@ -5439,7 +5445,7 @@ int __stdcall CHARSEL_SubmitProfile(int nArg)
         UNICODE_ToAscii(szA, pTextA, 0x8);
         UNICODE_ToAscii(szB, pTextB, 0x28);
         UNICODE_ToAscii(szC, pTextC, 0xC8);
-        if (!CHATDLG_WriteUserData((int)szName, (int)szA, (int)szB, (int)szC))
+        if (!CHATDLG_WriteUserData((D2_INTPTR)szName, (D2_INTPTR)szA, (D2_INTPTR)szB, (D2_INTPTR)szC))
             return 1;
     }
 
@@ -5893,7 +5899,7 @@ void __fastcall CHATDLG_ShowProfileDialog(const char* szText, int nA, int nB)
     BUTTON_SetIsPressed(static_cast<D2WinButtonStrc*>(gapChatDlgControls[CHATINIT_CREATESCREENBUTTON]), 0);
     BUTTON_SetIsPressed(static_cast<D2WinButtonStrc*>(gapChatDlgControls[CHATINIT_JOINSCREENBUTTON]), 0);
     BUTTON_SetIsPressed(static_cast<D2WinButtonStrc*>(gapChatDlgControls[CHATINIT_CONTROL_C]), 0);
-    if (!MAINMENUS_RequestProfile((int)szName, (int)szA, (int)szB, (int)szC))
+    if (!MAINMENUS_RequestProfile((D2_INTPTR)szName, (D2_INTPTR)szA, (D2_INTPTR)szB, (D2_INTPTR)szC))
     {
         return;
     }
@@ -5948,7 +5954,7 @@ void __fastcall CHATDLG_ShowUserInfoDialog(const char* szUser, const char* szTex
     BUTTON_SetIsPressed(static_cast<D2WinButtonStrc*>(gapChatDlgControls[CHATINIT_CREATESCREENBUTTON]), 0);
     BUTTON_SetIsPressed(static_cast<D2WinButtonStrc*>(gapChatDlgControls[CHATINIT_JOINSCREENBUTTON]), 0);
     BUTTON_SetIsPressed(static_cast<D2WinButtonStrc*>(gapChatDlgControls[CHATINIT_CONTROL_C]), 0);
-    if (!MAINMENUS_RequestProfile((int)szName, (int)szA, (int)szB, (int)szC))
+    if (!MAINMENUS_RequestProfile((D2_INTPTR)szName, (D2_INTPTR)szA, (D2_INTPTR)szB, (D2_INTPTR)szC))
     {
         return;
     }
@@ -6377,76 +6383,76 @@ extern "C" struct d2data_0070CE00_t gData_0070CE00 = { // 0x0070CE00
 };
 
 D2WinControlInitStrc gatChatControlInits[17] = { // 0x0070CE50
-    { 6, 27, 470, 80, 20, 0, 5305, &gpChatLeftButtonsCelFile, (int)(unsigned int)&CHARSEL_SendChatLine, 0, 0, 0 },
-    { 6, 107, 470, 80, 20, 0, 5306, &gpChatLeftButtonsCelFile, (int)(unsigned int)&COMCALLBACK_SendChatLine, 0, 0, 0 },
-    { 6, 187, 470, 80, 20, 0, 5308, &gpChatLeftButtonsCelFile, (int)(unsigned int)&COMCALLBACK_OnChatPanelClick, 0, 0, 0 },
-    { 6, 27, 490, 72, 20, 0, 5307, &gpChatLeftButtons1CelFile, (int)(unsigned int)&COMCALLBACK_SquelchSelectedUser, 0, 0, 0 },
-    { 6, 99, 490, 96, 20, 0, 5310, &gpChatLeftButtons2CelFile, (int)(unsigned int)&COMCALLBACK_UnsquelchSelectedUser, 0, 0, 0 },
-    { 6, 195, 490, 72, 20, 0, 5309, &gpChatLeftButtons1CelFile, (int)(unsigned int)&COMCALLBACK_SendEmoteLine, 0, 0, 0 },
-    { 6, 533, 469, 120, 20, 0, 5312, &gpChatRightTopButtonsCelFile, (int)(unsigned int)&COMCALLBACK_OpenCreateScreen, 0, 0, 1 },
-    { 6, 535, 490, 80, 20, 0, 5314, &gpChatRightButtonsCelFile, (int)(unsigned int)&CHATDLG_ReleaseAndCreate, 0, 0, 1 },
-    { 6, 652, 469, 120, 20, 0, 5313, &gpChatRightTopButtonsCelFile, (int)(unsigned int)&COMCALLBACK_OpenJoinScreen, 0, 0, 1 },
-    { 6, 614, 490, 80, 20, 0, 5315, &gpChatRightButtonsCelFile, (int)(unsigned int)&CHATDLG_ReleaseAndRecreate, 0, 0, 1 },
-    { 6, 693, 490, 80, 20, 0, 5316, &gpChatRightButtonsCelFile, (int)(unsigned int)&CHATDLG_OnQuitMessage, 0, 0, 0 },
-    { 6, 725, 583, 25, 30, 0, 0, &gpChatArrowsCelFile, (int)(unsigned int)&CHATDLG_ScrollPageUp, 0, 0, 0 },
-    { 6, 751, 583, 25, 30, 0, 0, &gpChatArrowsCelFile, (int)(unsigned int)&CHATDLG_OnScrollPageDown, 2, 0, 0 },
-    { 6, 725, 528, 25, 30, 0, 0, &gpChatArrowsCelFile, (int)(unsigned int)&CHATDLG_OnScrollUp, 4, 0, 0 },
-    { 6, 751, 528, 25, 30, 0, 0, &gpChatArrowsCelFile, (int)(unsigned int)&CHATDLG_OnScrollDown, 6, 0, 0 },
+    { 6, 27, 470, 80, 20, 0, 5305, &gpChatLeftButtonsCelFile, (int)(D2_UINTPTR)&CHARSEL_SendChatLine, 0, 0, 0 },
+    { 6, 107, 470, 80, 20, 0, 5306, &gpChatLeftButtonsCelFile, (int)(D2_UINTPTR)&COMCALLBACK_SendChatLine, 0, 0, 0 },
+    { 6, 187, 470, 80, 20, 0, 5308, &gpChatLeftButtonsCelFile, (int)(D2_UINTPTR)&COMCALLBACK_OnChatPanelClick, 0, 0, 0 },
+    { 6, 27, 490, 72, 20, 0, 5307, &gpChatLeftButtons1CelFile, (int)(D2_UINTPTR)&COMCALLBACK_SquelchSelectedUser, 0, 0, 0 },
+    { 6, 99, 490, 96, 20, 0, 5310, &gpChatLeftButtons2CelFile, (int)(D2_UINTPTR)&COMCALLBACK_UnsquelchSelectedUser, 0, 0, 0 },
+    { 6, 195, 490, 72, 20, 0, 5309, &gpChatLeftButtons1CelFile, (int)(D2_UINTPTR)&COMCALLBACK_SendEmoteLine, 0, 0, 0 },
+    { 6, 533, 469, 120, 20, 0, 5312, &gpChatRightTopButtonsCelFile, (int)(D2_UINTPTR)&COMCALLBACK_OpenCreateScreen, 0, 0, 1 },
+    { 6, 535, 490, 80, 20, 0, 5314, &gpChatRightButtonsCelFile, (int)(D2_UINTPTR)&CHATDLG_ReleaseAndCreate, 0, 0, 1 },
+    { 6, 652, 469, 120, 20, 0, 5313, &gpChatRightTopButtonsCelFile, (int)(D2_UINTPTR)&COMCALLBACK_OpenJoinScreen, 0, 0, 1 },
+    { 6, 614, 490, 80, 20, 0, 5315, &gpChatRightButtonsCelFile, (int)(D2_UINTPTR)&CHATDLG_ReleaseAndRecreate, 0, 0, 1 },
+    { 6, 693, 490, 80, 20, 0, 5316, &gpChatRightButtonsCelFile, (int)(D2_UINTPTR)&CHATDLG_OnQuitMessage, 0, 0, 0 },
+    { 6, 725, 583, 25, 30, 0, 0, &gpChatArrowsCelFile, (int)(D2_UINTPTR)&CHATDLG_ScrollPageUp, 0, 0, 0 },
+    { 6, 751, 583, 25, 30, 0, 0, &gpChatArrowsCelFile, (int)(D2_UINTPTR)&CHATDLG_OnScrollPageDown, 2, 0, 0 },
+    { 6, 725, 528, 25, 30, 0, 0, &gpChatArrowsCelFile, (int)(D2_UINTPTR)&CHATDLG_OnScrollUp, 4, 0, 0 },
+    { 6, 751, 528, 25, 30, 0, 0, &gpChatArrowsCelFile, (int)(D2_UINTPTR)&CHATDLG_OnScrollDown, 6, 0, 0 },
     { 2, 145, 69, 510, 60, 0, 0, 0, 0, 0, 0, 0 },
-    { 9, 145, 69, 510, 60, 0, 0, 0, (int)(unsigned int)&CHATDLG_OpenAdUrl, 0, 0, 0 }
+    { 9, 145, 69, 510, 60, 0, 0, 0, (int)(D2_UINTPTR)&CHATDLG_OpenAdUrl, 0, 0, 0 }
 };
 
 D2WinControlInitStrc gatControlInits[2] = { // 0x0070D180
-    { 6, 27, 480, 120, 20, 13, 11126, &gpChatRightTopButtonsCelFile, (int)(unsigned int)&CHATDLG_UseRegistryChannel, 0, 0, 0 },
-    { 6, 146, 480, 120, 20, 0, 5308, &gpChatRightTopButtonsCelFile, (int)(unsigned int)&COMCALLBACK_OnActivate, 0, 0, 0 }
+    { 6, 27, 480, 120, 20, 13, 11126, &gpChatRightTopButtonsCelFile, (int)(D2_UINTPTR)&CHATDLG_UseRegistryChannel, 0, 0, 0 },
+    { 6, 146, 480, 120, 20, 0, 5308, &gpChatRightTopButtonsCelFile, (int)(D2_UINTPTR)&COMCALLBACK_OnActivate, 0, 0, 0 }
 };
 
-D2WinControlInitStrc gtControlInit_0070D1E0 = { 4, 143, 588, 230, 87, 0, 0, 0, 0, 0, (int)&gData_0070CD84, 0 }; // 0x0070D1E0
+D2WinControlInitStrc gtControlInit_0070D1E0 = { 4, 143, 588, 230, 87, 0, 0, 0, 0, 0, (D2_INTPTR)&gData_0070CD84, 0 }; // 0x0070D1E0
 
 D2WinControlInitStrc gtControlInit_0070D210 = { 12, 40, 591, 720, 75, 0, 0, 0, 0, 0, 0, 0 }; // 0x0070D210
 
 D2WinControlInitStrc gtChatTextBoxInit = { // 0x0070D240
     4, 28, 410, 354,
     298, 0, 0, &gpScrollBarCelFile,
-    0, (int)&gData_0070CDAC, (int)&gData_0070CD84, 4
+    0, (D2_INTPTR)&gData_0070CDAC, (D2_INTPTR)&gData_0070CD84, 4
 };
 
 D2WinControlInitStrc gtChatEditInit = { // 0x0070D270
     1, 28, 450, 335,
     32, 0, 0, 0,
-    0, (int)(unsigned int)&CHATDLG_OnChatLine, (int)&gData_0070CD84, 22
+    0, (int)(D2_UINTPTR)&CHATDLG_OnChatLine, (D2_INTPTR)&gData_0070CD84, 22
 };
 
-D2WinControlInitStrc gtControlInit_0070D2A0 = { 4, 28, 138, 354, 60, 0, 0, 0, 0, 0, (int)&gData_0070CD84, 2 }; // 0x0070D2A0
+D2WinControlInitStrc gtControlInit_0070D2A0 = { 4, 28, 138, 354, 60, 0, 0, 0, 0, 0, (D2_INTPTR)&gData_0070CD84, 2 }; // 0x0070D2A0
 
-D2WinControlInitStrc gtControlInit_0070D2D0 = { 3, 84, 52, 147, 68, 0, 0, 0, 0, (int)&gData_0070CE00, 0, 0 }; // 0x0070D2D0
+D2WinControlInitStrc gtControlInit_0070D2D0 = { 3, 84, 52, 147, 68, 0, 0, 0, 0, (D2_INTPTR)&gData_0070CE00, 0, 0 }; // 0x0070D2D0
 
 D2WinControlInitStrc gtBlankBckgImageInit = { 2, 415, 447, 373, 373, 0, 0, &gpBlankBckg2CelFile, 0, 0, 0, 0 }; // 0x0070D300
 
-D2WinControlInitStrc gtControlInit_0070D330 = { 4, 447, 398, 290, 269, 0, 0, 0, 0, 0, (int)&gData_0070CD84, 2 }; // 0x0070D330
+D2WinControlInitStrc gtControlInit_0070D330 = { 4, 447, 398, 290, 269, 0, 0, 0, 0, 0, (D2_INTPTR)&gData_0070CD84, 2 }; // 0x0070D330
 
-D2WinControlInitStrc gtControlInit_0070D360 = { 3, 726, 52, 147, 68, 0, 0, 0, 0, (int)&gData_0070CE00, 0, 0 }; // 0x0070D360
+D2WinControlInitStrc gtControlInit_0070D360 = { 3, 726, 52, 147, 68, 0, 0, 0, 0, (D2_INTPTR)&gData_0070CE00, 0, 0 }; // 0x0070D360
 
 D2WinControlInitStrc gtGemButtonInit = { // 0x0070D390
     6, 398, 474, 12,
     13, 0, 0, &gpGemButtonCelFile,
-    (int)(unsigned int)&CHATDLG_OnToggleButton, 0, 0, 4
+    (int)(D2_UINTPTR)&CHATDLG_OnToggleButton, 0, 0, 4
 };
 
-D2WinControlInitStrc gtWaitInit = { 4, 438, 300, 326, 150, 0, 0, 0, 0, 0, (int)&gData_0070CD94, 2 }; // 0x0070D3C0
+D2WinControlInitStrc gtWaitInit = { 4, 438, 300, 326, 150, 0, 0, 0, 0, 0, (D2_INTPTR)&gData_0070CD94, 2 }; // 0x0070D3C0
 
 D2WinControlInitStrc gtControlInit_0070D3F0 = { // 0x0070D3F0
     7, 438, 240, 326,
     50, 0, 0, 0,
-    0, (int)&gab_0077BD64, (int)&gData_0070CD94, 2
+    0, (D2_INTPTR)&gab_0077BD64, (D2_INTPTR)&gData_0070CD94, 2
 };
 
-D2WinControlInitStrc gtControlInit_0070D420 = { 4, 438, 200, 326, 50, 0, 0, 0, 0, 0, (int)&gData_0070CD94, 2 }; // 0x0070D420
+D2WinControlInitStrc gtControlInit_0070D420 = { 4, 438, 200, 326, 50, 0, 0, 0, 0, 0, (D2_INTPTR)&gData_0070CD94, 2 }; // 0x0070D420
 
 D2WinControlInitStrc gtControlInit_0070D450 = { // 0x0070D450
     7, 438, 240, 326,
     50, 0, 0, 0,
-    0, (int)&gab_0077BD74, (int)&gData_0070CD94, 2
+    0, (D2_INTPTR)&gab_0077BD74, (D2_INTPTR)&gData_0070CD94, 2
 };
 
 D2WinControlInitStrc gtControlInit_0070D480 = { 2, 268, 350, 264, 176, 0, 0, &gpBnetPopUpOkCelFile, 0, 0, 0, 0 }; // 0x0070D480
@@ -6454,67 +6460,67 @@ D2WinControlInitStrc gtControlInit_0070D480 = { 2, 268, 350, 264, 176, 0, 0, &gp
 D2WinControlInitStrc gtControlInit_0070D4B0 = { // 0x0070D4B0
     6, 351, 337, 96,
     32, 13, 5102, &gpBnetCancelButtonBlankCelFileA,
-    (int)(unsigned int)&CHATDLG_RunCallback, 0, 0, 2
+    (int)(D2_UINTPTR)&CHATDLG_RunCallback, 0, 0, 2
 };
 
 D2WinControlInitStrc gtControlInit_0070D4E0 = { // 0x0070D4E0
     6, 351, 337, 96,
     32, 13, 5103, &gpBnetCancelButtonBlankCelFileA,
-    (int)(unsigned int)&CHATDLG_RunCallback, 0, 0, 2
+    (int)(D2_UINTPTR)&CHATDLG_RunCallback, 0, 0, 2
 };
 
-D2WinControlInitStrc gtControlInit_0070D510 = { 4, 268, 320, 264, 120, 10, 8, 0, 0, 0, (int)&gData_0070CDA4, 2 }; // 0x0070D510
+D2WinControlInitStrc gtControlInit_0070D510 = { 4, 268, 320, 264, 120, 10, 8, 0, 0, 0, (D2_INTPTR)&gData_0070CDA4, 2 }; // 0x0070D510
 
 D2WinControlInitStrc gtControlInit_0070D540 = { 2, 158, 460, 485, 290, 0, 0, &gpPopUpLargest2CelFile, 0, 0, 0, 0 }; // 0x0070D540
 
 D2WinControlInitStrc gtControlInit_0070D570 = { // 0x0070D570
     6, 205, 440, 128,
     35, 13, 5103, &gpMediumButtonBlank2CelFile,
-    (int)(unsigned int)&CHATDLG_OnClearEdit, 0, 0, 0
+    (int)(D2_UINTPTR)&CHATDLG_OnClearEdit, 0, 0, 0
 };
 
 D2WinControlInitStrc gtControlInit_0070D5A0 = { // 0x0070D5A0
     6, 336, 454, 128,
     35, 0, 5102, &gpMediumButtonBlank2CelFile,
-    (int)(unsigned int)&CHATDLG_SendChat, 0, 0, 0
+    (int)(D2_UINTPTR)&CHATDLG_SendChat, 0, 0, 0
 };
 
-D2WinControlInitStrc gtControlInit_0070D5D0 = { 4, 158, 240, 485, 40, 0, 0, 0, 0, 0, (int)&gData_0070CD94, 2 }; // 0x0070D5D0
+D2WinControlInitStrc gtControlInit_0070D5D0 = { 4, 158, 240, 485, 40, 0, 0, 0, 0, 0, (D2_INTPTR)&gData_0070CD94, 2 }; // 0x0070D5D0
 
-D2WinControlInitStrc gtControlInit_0070D600 = { 4, 172, 420, 457, 180, 10, 0, 0, 0, 0, (int)&gData_0070CDA4, 0 }; // 0x0070D600
+D2WinControlInitStrc gtControlInit_0070D600 = { 4, 172, 420, 457, 180, 10, 0, 0, 0, 0, (D2_INTPTR)&gData_0070CDA4, 0 }; // 0x0070D600
 
 D2WinControlInitStrc gtJoinGameBckgImageInit = { 2, 415, 447, 373, 373, 0, 0, &gpJoinGameBckgCelFile, 0, 0, 0, 0 }; // 0x0070D630
 
-D2WinControlInitStrc gtJoinGameTitleInit = { 4, 496, 106, 200, 22, 0, 0, 0, 0, 0, (int)&gData_0070CD94, 2 }; // 0x0070D660
+D2WinControlInitStrc gtJoinGameTitleInit = { 4, 496, 106, 200, 22, 0, 0, 0, 0, 0, (D2_INTPTR)&gData_0070CD94, 2 }; // 0x0070D660
 
-D2WinControlInitStrc gtJoinNameLabelInit = { 4, 428, 121, 150, 12, 0, 0, 0, 0, 0, (int)&gData_0070CD9C, 0 }; // 0x0070D690
+D2WinControlInitStrc gtJoinNameLabelInit = { 4, 428, 121, 150, 12, 0, 0, 0, 0, 0, (D2_INTPTR)&gData_0070CD9C, 0 }; // 0x0070D690
 
-D2WinControlInitStrc gtJoinPasswordLabelInit = { 4, 602, 121, 150, 12, 0, 0, 0, 0, 0, (int)&gData_0070CD9C, 0 }; // 0x0070D6C0
+D2WinControlInitStrc gtJoinPasswordLabelInit = { 4, 602, 121, 150, 12, 0, 0, 0, 0, 0, (D2_INTPTR)&gData_0070CD9C, 0 }; // 0x0070D6C0
 
-D2WinControlInitStrc gtControlInit_0070D6F0 = { 4, 431, 212, 200, 12, 0, 0, 0, 0, 0, (int)&gData_0070CD9C, 0 }; // 0x0070D6F0
+D2WinControlInitStrc gtControlInit_0070D6F0 = { 4, 431, 212, 200, 12, 0, 0, 0, 0, 0, (D2_INTPTR)&gData_0070CD9C, 0 }; // 0x0070D6F0
 
 D2WinControlInitStrc gtJoinNameInit = { // 0x0070D720
     1, 432, 148, 155,
     20, 0, 0, 0,
-    0, (int)(unsigned int)&CHATDLG_JoinByName, (int)&gData_0070CD84, 0
+    0, (int)(D2_UINTPTR)&CHATDLG_JoinByName, (D2_INTPTR)&gData_0070CD84, 0
 };
 
 D2WinControlInitStrc gtJoinPasswordInit = { // 0x0070D750
     1, 606, 148, 155,
     20, 0, 0, 0,
-    0, (int)(unsigned int)&CHATDLG_JoinByName, (int)&gData_0070CD84, 1
+    0, (int)(D2_UINTPTR)&CHATDLG_JoinByName, (D2_INTPTR)&gData_0070CD84, 1
 };
 
 D2WinControlInitStrc gtGameListInit = { // 0x0070D780
     4, 432, 393, 160,
     173, 0, 0, &gpBnetJoinGameScrollBarsCelFile,
-    (int)(unsigned int)&CHATDLG_OnGameListEvent, (int)&gData_0070CDB8, (int)&gData_0070CD84, 5
+    (int)(D2_UINTPTR)&CHATDLG_OnGameListEvent, (D2_INTPTR)&gData_0070CDB8, (D2_INTPTR)&gData_0070CD84, 5
 };
 
 D2WinControlInitStrc gtJoinButtonInit = { // 0x0070D7B0
     6, 594, 433, 172,
     32, 13, 5151, &gpGameButtonBlankCelFile,
-    (int)(unsigned int)&CHATDLG_JoinByName, 0, 0, 0
+    (int)(D2_UINTPTR)&CHATDLG_JoinByName, 0, 0, 0
 };
 
 extern "C" struct d2data_0070D7E0_t gData_0070D7E0 = { // 0x0070D7E0
@@ -6545,16 +6551,16 @@ extern "C" struct d2data_0070D7E0_t gData_0070D7E0 = { // 0x0070D7E0
 D2WinControlInitStrc gtGameInfoTextInit = { // 0x0070D8A0
     4, 609, 393, 143,
     194, 0, 0, &gpBnetJoinGameScrollBarsCelFile,
-    0, (int)&gData_0070CDC4, (int)&gData_0077BD84, 6
+    0, (D2_INTPTR)&gData_0070CDC4, (D2_INTPTR)&gData_0077BD84, 6
 };
 
 D2WinControlInitStrc gtCreateJoinBckgImageInit = { 2, 415, 447, 373, 373, 0, 0, &gpCreateJoinBckgCelFile }; // 0x0070D8D0
 
-D2WinControlInitStrc gtChannelScreenTitleInit = { 4, 496, 114, 200, 22, 0, 0, 0, 0, 0, (int)&gData_0070CD94, 2 }; // 0x0070D900
+D2WinControlInitStrc gtChannelScreenTitleInit = { 4, 496, 114, 200, 22, 0, 0, 0, 0, 0, (D2_INTPTR)&gData_0070CD94, 2 }; // 0x0070D900
 
-D2WinControlInitStrc gtControlInit_0070D930 = { 4, 427, 135, 150, 12, 0, 0, 0, 0, 0, (int)&gData_0070CD9C }; // 0x0070D930
+D2WinControlInitStrc gtControlInit_0070D930 = { 4, 427, 135, 150, 12, 0, 0, 0, 0, 0, (D2_INTPTR)&gData_0070CD9C }; // 0x0070D930
 
-D2WinControlInitStrc gtControlInit_0070D960 = { 4, 427, 187, 150, 12, 0, 0, 0, 0, 0, (int)&gData_0070CD9C }; // 0x0070D960
+D2WinControlInitStrc gtControlInit_0070D960 = { 4, 427, 187, 150, 12, 0, 0, 0, 0, 0, (D2_INTPTR)&gData_0070CD9C }; // 0x0070D960
 
 extern "C" struct d2data_0070D990_t gData_0070D990 = { // 0x0070D990
     { 0x01, 0x00, 0x00, 0x00, 0xB0, 0x01, 0x00, 0x00, 0xA2, 0x00, 0x00, 0x00, 0x9B, 0x00, 0x00, 0x00, 0x14 },
@@ -6576,59 +6582,59 @@ extern "C" struct d2data_0070D9F0_t gData_0070D9F0 = { // 0x0070D9F0
 };
 #pragma comment(linker, "/alternatename:?gtChannelListInit@@3UD2WinControlInitStrc@@A=_gData_0070D9F0")
 
-D2WinControlInitStrc gtChannelOkButtonInit = { 6, 671, 433, 96, 32, 13, 5102, &gpBnetCancelButtonBlankCelFileB, (int)&CHATDLG_UseEditText }; // 0x0070DA20
+D2WinControlInitStrc gtChannelOkButtonInit = { 6, 671, 433, 96, 32, 13, 5102, &gpBnetCancelButtonBlankCelFileB, (D2_INTPTR)&CHATDLG_UseEditText }; // 0x0070DA20
 
 D2WinControlInitStrc gtCreateGameBckgImageInit = { 2, 415, 447, 373, 373, 0, 0, &gpCreateGameBckgCelFile }; // 0x0070DA50
 
-D2WinControlInitStrc gtCreateGameTitleInit = { 4, 496, 111, 200, 22, 0, 0, 0, 0, 0, (int)&gData_0070CD94, 2 }; // 0x0070DA80
+D2WinControlInitStrc gtCreateGameTitleInit = { 4, 496, 111, 200, 22, 0, 0, 0, 0, 0, (D2_INTPTR)&gData_0070CD94, 2 }; // 0x0070DA80
 
-D2WinControlInitStrc gtCreateNameLabelInit = { 4, 427, 134, 150, 12, 0, 0, 0, 0, 0, (int)&gData_0070CD9C }; // 0x0070DAB0
+D2WinControlInitStrc gtCreateNameLabelInit = { 4, 427, 134, 150, 12, 0, 0, 0, 0, 0, (D2_INTPTR)&gData_0070CD9C }; // 0x0070DAB0
 
-D2WinControlInitStrc gtCreatePasswordLabelInit = { 4, 427, 188, 300, 12, 0, 0, 0, 0, 0, (int)&gData_0070CD9C }; // 0x0070DAE0
+D2WinControlInitStrc gtCreatePasswordLabelInit = { 4, 427, 188, 300, 12, 0, 0, 0, 0, 0, (D2_INTPTR)&gData_0070CD9C }; // 0x0070DAE0
 
-D2WinControlInitStrc gtCreateDescLabelInit = { 4, 427, 243, 300, 12, 0, 0, 0, 0, 0, (int)&gData_0070CD9C }; // 0x0070DB10
+D2WinControlInitStrc gtCreateDescLabelInit = { 4, 427, 243, 300, 12, 0, 0, 0, 0, 0, (D2_INTPTR)&gData_0070CD9C }; // 0x0070DB10
 
-D2WinControlInitStrc gtMaxPlayersLabelInit = { 4, 632, 306, 300, 12, 0, 0, 0, 0, 0, (int)&gData_0070CD9C, 16 }; // 0x0070DB40
+D2WinControlInitStrc gtMaxPlayersLabelInit = { 4, 632, 306, 300, 12, 0, 0, 0, 0, 0, (D2_INTPTR)&gData_0070CD9C, 16 }; // 0x0070DB40
 
-D2WinControlInitStrc gtLevelDiffLabelInit = { 4, 632, 342, 300, 12, 0, 0, 0, 0, 0, (int)&gData_0070CD9C, 16 }; // 0x0070DB70
+D2WinControlInitStrc gtLevelDiffLabelInit = { 4, 632, 342, 300, 12, 0, 0, 0, 0, 0, (D2_INTPTR)&gData_0070CD9C, 16 }; // 0x0070DB70
 
-D2WinControlInitStrc gtControlInit_0070DBA0 = { 4, 705, 342, 150, 12, 0, 0, 0, 0, 0, (int)&gData_0070CD9C }; // 0x0070DBA0
+D2WinControlInitStrc gtControlInit_0070DBA0 = { 4, 705, 342, 150, 12, 0, 0, 0, 0, 0, (D2_INTPTR)&gData_0070CD9C }; // 0x0070DBA0
 
-D2WinControlInitStrc gtCreateNameInit = { 1, 432, 162, 158, 20, 0, 0, 0, 0, (int)&sub_004456D0, (int)&gData_0070CD84 }; // 0x0070DBD0
+D2WinControlInitStrc gtCreateNameInit = { 1, 432, 162, 158, 20, 0, 0, 0, 0, (D2_INTPTR)&sub_004456D0, (D2_INTPTR)&gData_0070CD84 }; // 0x0070DBD0
 
-D2WinControlInitStrc gtCreatePasswordInit = { 1, 432, 217, 158, 20, 0, 0, 0, 0, (int)&sub_004456D0, (int)&gData_0070CD84, 1 }; // 0x0070DC00
+D2WinControlInitStrc gtCreatePasswordInit = { 1, 432, 217, 158, 20, 0, 0, 0, 0, (D2_INTPTR)&sub_004456D0, (D2_INTPTR)&gData_0070CD84, 1 }; // 0x0070DC00
 
-D2WinControlInitStrc gtCreateDescInit = { 1, 432, 268, 333, 20, 0, 0, 0, 0, (int)&sub_004456D0, (int)&gData_0070CD84 }; // 0x0070DC30
+D2WinControlInitStrc gtCreateDescInit = { 1, 432, 268, 333, 20, 0, 0, 0, 0, (D2_INTPTR)&sub_004456D0, (D2_INTPTR)&gData_0070CD84 }; // 0x0070DC30
 
-D2WinControlInitStrc gtMaxPlayersEditInit = { 1, 657, 308, 27, 20, 0, 0, 0, 0, (int)&sub_004456D0, (int)&gData_0070CD84 }; // 0x0070DC60
+D2WinControlInitStrc gtMaxPlayersEditInit = { 1, 657, 308, 27, 20, 0, 0, 0, 0, (D2_INTPTR)&sub_004456D0, (D2_INTPTR)&gData_0070CD84 }; // 0x0070DC60
 
-D2WinControlInitStrc gtLevelDiffEditInit = { 1, 657, 342, 27, 20, 0, 0, 0, 0, (int)&sub_004456D0, (int)&gData_0070CD84 }; // 0x0070DC90
+D2WinControlInitStrc gtLevelDiffEditInit = { 1, 657, 342, 27, 20, 0, 0, 0, 0, (D2_INTPTR)&sub_004456D0, (D2_INTPTR)&gData_0070CD84 }; // 0x0070DC90
 
-D2WinControlInitStrc gtCreateButtonInit = { 6, 594, 433, 172, 32, 13, 5150, &gpGameButtonBlankCelFile, (int)&sub_004456D0 }; // 0x0070DCC0
+D2WinControlInitStrc gtCreateButtonInit = { 6, 594, 433, 172, 32, 13, 5150, &gpGameButtonBlankCelFile, (D2_INTPTR)&sub_004456D0 }; // 0x0070DCC0
 
-D2WinControlInitStrc gtLevelDiffCheckInit = { 6, 431, 341, 15, 16, 0, 0, &gpJoinGameClickBoxCelFile, (int)&CHATDLG_OnLevelRestrictToggle, 0, 0, 2 }; // 0x0070DCF0
+D2WinControlInitStrc gtLevelDiffCheckInit = { 6, 431, 341, 15, 16, 0, 0, &gpJoinGameClickBoxCelFile, (D2_INTPTR)&CHATDLG_OnLevelRestrictToggle, 0, 0, 2 }; // 0x0070DCF0
 
 D2WinControlInitStrc gtLevelDiffBoxImageInit = { 2, 647, 346, 33, 26, 0, 0, &gpGreyLevelBoxCelFile }; // 0x0070DD20
 
-D2WinControlInitStrc gtNormalRadioInit = { 6, 430, 381, 16, 16, 0, 0, &gpRadioButtonCelFile, (int)&CHATDLG_SelectNormal, 0, 0, 2 }; // 0x0070DD50
+D2WinControlInitStrc gtNormalRadioInit = { 6, 430, 381, 16, 16, 0, 0, &gpRadioButtonCelFile, (D2_INTPTR)&CHATDLG_SelectNormal, 0, 0, 2 }; // 0x0070DD50
 
-D2WinControlInitStrc gtNightmareRadioInit = { 6, 555, 381, 16, 16, 0, 0, &gpRadioButtonCelFile, (int)&CHATDLG_SelectNightmare, 0, 0, 2 }; // 0x0070DD80
+D2WinControlInitStrc gtNightmareRadioInit = { 6, 555, 381, 16, 16, 0, 0, &gpRadioButtonCelFile, (D2_INTPTR)&CHATDLG_SelectNightmare, 0, 0, 2 }; // 0x0070DD80
 
-D2WinControlInitStrc gtHellRadioInit = { 6, 698, 381, 16, 16, 0, 0, &gpRadioButtonCelFile, (int)&CHATDLG_SelectHell, 0, 0, 2 }; // 0x0070DDB0
+D2WinControlInitStrc gtHellRadioInit = { 6, 698, 381, 16, 16, 0, 0, &gpRadioButtonCelFile, (D2_INTPTR)&CHATDLG_SelectHell, 0, 0, 2 }; // 0x0070DDB0
 
-D2WinControlInitStrc gtNormalLabelInit = { 4, 459, 380, 150, 12, 0, 0, 0, 0, 0, (int)&gData_0070CD9C }; // 0x0070DDE0
+D2WinControlInitStrc gtNormalLabelInit = { 4, 459, 380, 150, 12, 0, 0, 0, 0, 0, (D2_INTPTR)&gData_0070CD9C }; // 0x0070DDE0
 
-D2WinControlInitStrc gtNightmareLabelInit = { 4, 579, 380, 150, 12, 0, 0, 0, 0, 0, (int)&gData_0070CD9C }; // 0x0070DE10
+D2WinControlInitStrc gtNightmareLabelInit = { 4, 579, 380, 150, 12, 0, 0, 0, 0, 0, (D2_INTPTR)&gData_0070CD9C }; // 0x0070DE10
 
-D2WinControlInitStrc gtHellLabelInit = { 4, 723, 380, 150, 12, 0, 0, 0, 0, 0, (int)&gData_0070CD9C }; // 0x0070DE40
+D2WinControlInitStrc gtHellLabelInit = { 4, 723, 380, 150, 12, 0, 0, 0, 0, 0, (D2_INTPTR)&gData_0070CD9C }; // 0x0070DE40
 
-D2WinControlInitStrc gtMaxPlayersUpInit = { 6, 681, 296, 15, 12, 0, 0, &gpNumberArrowsCelFileC, (int)&CHATDLG_IncrementMaxPlayers }; // 0x0070DE70
+D2WinControlInitStrc gtMaxPlayersUpInit = { 6, 681, 296, 15, 12, 0, 0, &gpNumberArrowsCelFileC, (D2_INTPTR)&CHATDLG_IncrementMaxPlayers }; // 0x0070DE70
 
-D2WinControlInitStrc gtMaxPlayersDownInit = { 6, 681, 310, 15, 12, 0, 0, &gpNumberArrowsCelFileD, (int)&CHATDLG_DecrementMaxPlayers }; // 0x0070DEA0
+D2WinControlInitStrc gtMaxPlayersDownInit = { 6, 681, 310, 15, 12, 0, 0, &gpNumberArrowsCelFileD, (D2_INTPTR)&CHATDLG_DecrementMaxPlayers }; // 0x0070DEA0
 
-D2WinControlInitStrc gtLevelDiffUpInit = { 6, 681, 332, 15, 12, 0, 0, &gpNumberArrowsCelFileA, (int)&CHATDLG_IncrementLevelRange }; // 0x0070DED0
+D2WinControlInitStrc gtLevelDiffUpInit = { 6, 681, 332, 15, 12, 0, 0, &gpNumberArrowsCelFileA, (D2_INTPTR)&CHATDLG_IncrementLevelRange }; // 0x0070DED0
 
-D2WinControlInitStrc gtLevelDiffDownInit = { 6, 681, 346, 15, 12, 0, 0, &gpNumberArrowsCelFileB, (int)&CHATDLG_DecrementLevelRange }; // 0x0070DF00
+D2WinControlInitStrc gtLevelDiffDownInit = { 6, 681, 346, 15, 12, 0, 0, &gpNumberArrowsCelFileB, (D2_INTPTR)&CHATDLG_DecrementLevelRange }; // 0x0070DF00
 
 D2WinControlInitStrc gtLevelDiffGreyArrowsInit = { 6, 681, 346, 15, 26, 0, 0, &gpNumberGreyArrowsCelFile }; // 0x0070DF30
 
@@ -6810,65 +6816,65 @@ extern "C" struct d2data_0070E110_t gData_0070E110 = { // 0x0070E110
 
 D2WinControlInitStrc gtProfileEditBckgInit = { 2, 415, 447, 373, 373, 0, 0, &gpPlayerProfileBckgCelFileB }; // 0x0070E680
 
-D2WinControlInitStrc gtControlInit_0070E6B0 = { 4, 432, 147, 155, 12, 0, 0, 0, 0, 0, (int)&gData_0070CD84 }; // 0x0070E6B0
+D2WinControlInitStrc gtControlInit_0070E6B0 = { 4, 432, 147, 155, 12, 0, 0, 0, 0, 0, (D2_INTPTR)&gData_0070CD84 }; // 0x0070E6B0
 
-D2WinControlInitStrc gtSubmitEditAInit = { 1, 707, 155, 55, 20, 0, 0, 0, 0, 0, (int)&gData_0070CD84 }; // 0x0070E6E0
+D2WinControlInitStrc gtSubmitEditAInit = { 1, 707, 155, 55, 20, 0, 0, 0, 0, 0, (D2_INTPTR)&gData_0070CD84 }; // 0x0070E6E0
 
-D2WinControlInitStrc gtSubmitEditBInit = { 1, 432, 207, 259, 20, 0, 0, 0, 0, 0, (int)&gData_0070CD84 }; // 0x0070E710
+D2WinControlInitStrc gtSubmitEditBInit = { 1, 432, 207, 259, 20, 0, 0, 0, 0, 0, (D2_INTPTR)&gData_0070CD84 }; // 0x0070E710
 
-D2WinControlInitStrc gtSubmitEditCInit = { 1, 432, 387, 327, 150, 0, 0, 0, 0, 0, (int)&gData_0070CD84, 8 }; // 0x0070E740
+D2WinControlInitStrc gtSubmitEditCInit = { 1, 432, 387, 327, 150, 0, 0, 0, 0, 0, (D2_INTPTR)&gData_0070CD84, 8 }; // 0x0070E740
 
 D2WinControlInitStrc gtProfileViewBckgInit = { 2, 415, 447, 373, 373, 0, 0, &gpPlayerProfileBckgCelFileA }; // 0x0070E770
 
-D2WinControlInitStrc gtControlInit_0070E7A0 = { 4, 432, 147, 155, 12, 0, 0, 0, 0, 0, (int)&gData_0070CD84 }; // 0x0070E7A0
+D2WinControlInitStrc gtControlInit_0070E7A0 = { 4, 432, 147, 155, 12, 0, 0, 0, 0, 0, (D2_INTPTR)&gData_0070CD84 }; // 0x0070E7A0
 
-D2WinControlInitStrc gtControlInit_0070E7D0 = { 4, 707, 147, 55, 12, 0, 0, 0, 0, 0, (int)&gData_0070CD84, 34 }; // 0x0070E7D0
+D2WinControlInitStrc gtControlInit_0070E7D0 = { 4, 707, 147, 55, 12, 0, 0, 0, 0, 0, (D2_INTPTR)&gData_0070CD84, 34 }; // 0x0070E7D0
 
-D2WinControlInitStrc gtControlInit_0070E800 = { 4, 432, 199, 259, 12, 0, 0, 0, 0, 0, (int)&gData_0070CD84, 32 }; // 0x0070E800
+D2WinControlInitStrc gtControlInit_0070E800 = { 4, 432, 199, 259, 12, 0, 0, 0, 0, 0, (D2_INTPTR)&gData_0070CD84, 32 }; // 0x0070E800
 
-D2WinControlInitStrc gtControlInit_0070E830 = { 4, 432, 387, 327, 150, 0, 0, 0, 0, 0, (int)&gData_0070CD84 }; // 0x0070E830
+D2WinControlInitStrc gtControlInit_0070E830 = { 4, 432, 387, 327, 150, 0, 0, 0, 0, 0, (D2_INTPTR)&gData_0070CD84 }; // 0x0070E830
 
-D2WinControlInitStrc gtControlInit_0070E860 = { 4, 425, 129, 217, 12, 0, 0, 0, 0, 0, (int)&gData_0070CD9C, 0 }; // 0x0070E860
+D2WinControlInitStrc gtControlInit_0070E860 = { 4, 425, 129, 217, 12, 0, 0, 0, 0, 0, (D2_INTPTR)&gData_0070CD9C, 0 }; // 0x0070E860
 
-D2WinControlInitStrc gtControlInit_0070E890 = { 4, 700, 129, 217, 12, 0, 0, 0, 0, 0, (int)&gData_0070CD9C, 0 }; // 0x0070E890
+D2WinControlInitStrc gtControlInit_0070E890 = { 4, 700, 129, 217, 12, 0, 0, 0, 0, 0, (D2_INTPTR)&gData_0070CD9C, 0 }; // 0x0070E890
 
-D2WinControlInitStrc gtControlInit_0070E8C0 = { 4, 425, 180, 217, 12, 0, 0, 0, 0, 0, (int)&gData_0070CD9C, 0 }; // 0x0070E8C0
+D2WinControlInitStrc gtControlInit_0070E8C0 = { 4, 425, 180, 217, 12, 0, 0, 0, 0, 0, (D2_INTPTR)&gData_0070CD9C, 0 }; // 0x0070E8C0
 
-D2WinControlInitStrc gtControlInit_0070E8F0 = { 4, 425, 230, 217, 12, 0, 0, 0, 0, 0, (int)&gData_0070CD9C, 0 }; // 0x0070E8F0
+D2WinControlInitStrc gtControlInit_0070E8F0 = { 4, 425, 230, 217, 12, 0, 0, 0, 0, 0, (D2_INTPTR)&gData_0070CD9C, 0 }; // 0x0070E8F0
 
-D2WinControlInitStrc gtRefreshButtonInit = { 6, 433, 433, 96, 32, 0, 5103, &gpBnetCancelButtonBlankCelFileB, (int)&CHATDLG_OnRefresh }; // 0x0070E920
+D2WinControlInitStrc gtRefreshButtonInit = { 6, 433, 433, 96, 32, 0, 5103, &gpBnetCancelButtonBlankCelFileB, (D2_INTPTR)&CHATDLG_OnRefresh }; // 0x0070E920
 
-D2WinControlInitStrc gtSubmitButtonInit = { 6, 671, 433, 96, 32, 0, 5102, &gpBnetCancelButtonBlankCelFileB, (int)&CHARSEL_SubmitProfile }; // 0x0070E950
+D2WinControlInitStrc gtSubmitButtonInit = { 6, 671, 433, 96, 32, 0, 5102, &gpBnetCancelButtonBlankCelFileB, (D2_INTPTR)&CHARSEL_SubmitProfile }; // 0x0070E950
 
-D2WinControlInitStrc gtSelectButtonInit = { 6, 552, 433, 96, 32, 0, 5315, &gpBnetCancelButtonBlankCelFileB, (int)&CHATDLG_OnLadderSelect }; // 0x0070E980
+D2WinControlInitStrc gtSelectButtonInit = { 6, 552, 433, 96, 32, 0, 5315, &gpBnetCancelButtonBlankCelFileB, (D2_INTPTR)&CHATDLG_OnLadderSelect }; // 0x0070E980
 
-D2WinControlInitStrc gtControlInit_0070E9B0 = { 4, 400, 112, 400, 22, 0, 0, 0, 0, 0, (int)&gData_0070CD94, 2 }; // 0x0070E9B0
+D2WinControlInitStrc gtControlInit_0070E9B0 = { 4, 400, 112, 400, 22, 0, 0, 0, 0, 0, (D2_INTPTR)&gData_0070CD94, 2 }; // 0x0070E9B0
 
 D2WinControlInitStrc gtHelpBckgImageInit = { 2, 415, 447, 373, 373, 0, 0, &gpHelpBckgCelFile, 0, 0, 0, 0 }; // 0x0070E9E0
 
-D2WinControlInitStrc gtControlInit_0070EA10 = { 4, 400, 112, 400, 22, 0, 0, 0, 0, 0, (int)&gData_0070CD94, 2 }; // 0x0070EA10
+D2WinControlInitStrc gtControlInit_0070EA10 = { 4, 400, 112, 400, 22, 0, 0, 0, 0, 0, (D2_INTPTR)&gData_0070CD94, 2 }; // 0x0070EA10
 
 D2WinControlInitStrc gtControlInit_0070EA40 = { // 0x0070EA40
     4, 447, 398, 290,
     269, 0, 0, &gpBnetJoinGameScrollBarsCelFile,
-    0, (int)&gData_0070CDF4, (int)&gData_0070CD84, 4
+    0, (D2_INTPTR)&gData_0070CDF4, (D2_INTPTR)&gData_0070CD84, 4
 };
 
 D2WinControlInitStrc gtControlInit_0070EA70 = { // 0x0070EA70
     6, 671, 433, 96,
     32, 13, 5102, &gpBnetCancelButtonBlankCelFileB,
-    (int)(unsigned int)&CHATDLG_OnProfileClose, 0, 0, 0
+    (int)(D2_UINTPTR)&CHATDLG_OnProfileClose, 0, 0, 0
 };
 
-D2WinControlInitStrc gtPanelTitleInit = { 4, 496, 121, 200, 22, 0, 0, 0, 0, 0, (int)&gData_0070CD94, 2 }; // 0x0070EAA0
+D2WinControlInitStrc gtPanelTitleInit = { 4, 496, 121, 200, 22, 0, 0, 0, 0, 0, (D2_INTPTR)&gData_0070CD94, 2 }; // 0x0070EAA0
 
-D2WinControlInitStrc gtPanelTextInit = { 4, 427, 234, 300, 100, 0, 0, 0, 0, 0, (int)&gData_0070CD9C, 0 }; // 0x0070EAD0
+D2WinControlInitStrc gtPanelTextInit = { 4, 427, 234, 300, 100, 0, 0, 0, 0, 0, (D2_INTPTR)&gData_0070CD9C, 0 }; // 0x0070EAD0
 
 extern "C" struct d2data_0070EB00_t gData_0070EB00 = { { 0x04, 0x00, 0x00, 0x00, 0xAB, 0x01, 0x00, 0x00, 0xF3, 0x00, 0x00, 0x00, 0x2C, 0x01, 0x00, 0x00, 0x46 }, &gData_0070CD9C, { 0 } }; // 0x0070EB00
 
-D2WinControlInitStrc gtPanelCancelButtonInit = { 6, 433, 433, 96, 32, 13, 5103, &gpBnetCancelButtonBlankCelFileB, (int)(unsigned int)&CHATDLG_OnCreateCancel, 0, 0, 0 }; // 0x0070EB30
+D2WinControlInitStrc gtPanelCancelButtonInit = { 6, 433, 433, 96, 32, 13, 5103, &gpBnetCancelButtonBlankCelFileB, (int)(D2_UINTPTR)&CHATDLG_OnCreateCancel, 0, 0, 0 }; // 0x0070EB30
 
-D2WinControlInitStrc gtResetBuildPanelTimerInit = { 8, 2, 0, 0, 0, 0, 0, 0, (int)(unsigned int)&CHATDLG_ResetBuildPanel, 0, 0, 0 }; // 0x0070EB60
+D2WinControlInitStrc gtResetBuildPanelTimerInit = { 8, 2, 0, 0, 0, 0, 0, 0, (int)(D2_UINTPTR)&CHATDLG_ResetBuildPanel, 0, 0, 0 }; // 0x0070EB60
 
 int gnChannelListLastSelection = -2; // 0x0070EB90
 

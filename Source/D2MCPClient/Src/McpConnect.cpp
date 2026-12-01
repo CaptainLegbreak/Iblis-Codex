@@ -1,3 +1,6 @@
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 #include "D2MCPClient.h"
 
 #include "D2GameTypes.h"
@@ -96,9 +99,9 @@ int gnConnectError;                                                             
 void* ghConnectEvent;                                                                              // 0x007992EC
 
 // 0x00449AC0
-int __cdecl GAME_GetWaitHandle()
+D2_INTPTR __cdecl GAME_GetWaitHandle()
 {
-    return (int)ghThread;
+    return (D2_INTPTR)ghThread;
 }
 
 // 0x00449AD0
@@ -363,9 +366,9 @@ void __stdcall CHATDLG_SetMcpCreateQueued(int nValue)
 }
 
 // 0x00449E60
-int __cdecl GAME_GetMcpPacket()
+D2_INTPTR __cdecl GAME_GetMcpPacket()
 {
-    return (int)gpMcpPacket;
+    return (D2_INTPTR)gpMcpPacket;
 }
 
 // 0x00449E70

@@ -1,3 +1,6 @@
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 #include "D2Win.h"
 
 #include "D2GameTypes.h"
@@ -182,11 +185,11 @@ D2WinImageStrc* __fastcall IMAGE_Create(int nX, int nY, int nWidth, int nHeight,
 
 D2WinControlStrc* __fastcall TIMER_Create(int nTimeout, int pfCallback); // 0x004FD9D0
 
-D2WinControlStrc* __fastcall D2Win_10070_EDITBOX_Create(int nX, int nY, int nWidth, int nHeight, int nTextInsetX, int nTextInsetY, D2CelFileStrc* pCellFile, int pfnOnEnter, int pfnOnClick, int nEditBoxFlags, int pFontAndColor); // 0x005001D0
+D2WinControlStrc* __fastcall D2Win_10070_EDITBOX_Create(int nX, int nY, int nWidth, int nHeight, int nTextInsetX, int nTextInsetY, D2CelFileStrc* pCellFile, D2_INTPTR pfnOnEnter, int pfnOnClick, int nEditBoxFlags, int pFontAndColor); // 0x005001D0
 
 D2WinControlStrc* __fastcall ANIMIMAGE_Create(int nX, int nY, int nWidth, int nHeight, D2CelFileStrc* pCellFile, int nAnimSpeed, int pfnOnClick, int pDescriptor, int eDrawMode, int pfnField58); // 0x00500850
 
-D2WinControlStrc* __fastcall BUTTON_Create(int nX, int nY, int nWidth, int nHeight, D2CelFileStrc* pCellFile, int pCallback, int nVirtualKey, int nBaseFrame, int dwButtonFlags, int nStringId, int pUpdateHoverState); // 0x00501290
+D2WinControlStrc* __fastcall BUTTON_Create(int nX, int nY, int nWidth, int nHeight, D2CelFileStrc* pCellFile, D2_INTPTR pCallback, int nVirtualKey, int nBaseFrame, int dwButtonFlags, int nStringId, int pUpdateHoverState); // 0x00501290
 
 D2WinControlStrc* __fastcall SMACK_Create(int nX, int nY, int nWidth, int nHeight, int pfHandler); // 0x00506B70
 
@@ -604,9 +607,9 @@ int __stdcall CONTROL_SetFocusedEditBox(D2WinEditBoxStrc* pEditBox)
 
 
 // 0x004F9200
-int __cdecl CONTROL_GetFocusedEditBox()
+D2_INTPTR __cdecl CONTROL_GetFocusedEditBox()
 {
-    return (int)gpFocusedEditBox;
+    return (D2_INTPTR)gpFocusedEditBox;
 }
 
 // 0x004F9210
@@ -1618,9 +1621,9 @@ extern "C" __declspec(dllexport) unsigned int __stdcall CONTROL_GetType(D2WinCon
 }
 
 // 0x004FA4B0
-int __cdecl CONTROL_GetActiveControlList()
+D2_INTPTR __cdecl CONTROL_GetActiveControlList()
 {
-    return (int)gpActiveControlList;
+    return (D2_INTPTR)gpActiveControlList;
 }
 
 // 0x004FA4C0

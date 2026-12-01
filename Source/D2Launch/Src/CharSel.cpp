@@ -1,3 +1,6 @@
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 struct D2UnitStrc;
 struct D2ActiveRoomStrc;
 struct D2InventoryStrc;
@@ -485,7 +488,7 @@ void __fastcall MAINMENUS_DeleteCharFiles(D2LaunchCharEntryStrc* pEntry, const c
 
 int __stdcall sub_0043E6C0_OnError(int nArg); // 0x0043E6C0
 
-int __fastcall CHATDLG_WriteUserData(int nA, int nB, int nC, int nD); // 0x0043F5F0
+int __fastcall CHATDLG_WriteUserData(D2_INTPTR nA, D2_INTPTR nB, D2_INTPTR nC, D2_INTPTR nD); // 0x0043F5F0
 
 void __fastcall CHATDLG_ShowError(const Unicode* pText, D2LaunchCallback pfnDone); // 0x00440140
 
@@ -2487,7 +2490,7 @@ int __stdcall CHARSEL_PollConnect(int nUnused)
     {
         CHARSEL_UpdateStatus();
         WINMAIN_PollMcpConnection();
-        int pPacket = GAME_GetMcpPacket();
+        D2_INTPTR pPacket = GAME_GetMcpPacket();
         if (pPacket)
         {
             gnBusy = 0;
@@ -2533,7 +2536,7 @@ static void CHARSEL_RequestCharList(char* szName)
         gpszName = szName;
         return;
     }
-    CHARSEL_HandleCharList(szName, (int)pData, 0);
+    CHARSEL_HandleCharList(szName, (D2_INTPTR)pData, 0);
 }
 
 // 0x0043ADB0

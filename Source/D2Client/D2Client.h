@@ -1,5 +1,11 @@
 #pragma once
 
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
+#ifndef D2_UINTPTR
+#define D2_UINTPTR unsigned int
+#endif
 struct D2PoolSystemStrc;
 class D2NpcTradeObjStrc;
 class D2SquelchListStrc;
@@ -1102,15 +1108,15 @@ struct D2ChatStormLinkStrc
 
     D2ChatStormLinkStrc* NextLink(int nLinkOffset)
     {
-        if ((int)m_next < 0)
-            return (D2ChatStormLinkStrc*)~(unsigned int)m_next;
+        if ((D2_INTPTR)m_next < 0)
+            return (D2ChatStormLinkStrc*)~(D2_UINTPTR)m_next;
         if (nLinkOffset < 0)
             nLinkOffset = (char*)this - m_prevlink->m_next;
         return (D2ChatStormLinkStrc*)(m_next + nLinkOffset);
     }
     char* MaskNext()
     {
-        return (char*)((((int)m_next <= 0) - 1) & (int)m_next);
+        return (char*)((((D2_INTPTR)m_next <= 0) - 1) & (D2_INTPTR)m_next);
     }
     void Unlink()
     {
@@ -1139,7 +1145,7 @@ struct D2ChatStormListAStrc
     void InitializeTerminator()
     {
         m_terminator.m_prevlink = &m_terminator;
-        m_terminator.m_next = (char*)~(unsigned int)&m_terminator;
+        m_terminator.m_next = (char*)~(D2_UINTPTR)&m_terminator;
     }
     void IGNORELIST_InitStringListTerminator();
     char* IGNORELIST_GetStringListHead();
@@ -1178,7 +1184,7 @@ struct D2ChatStormListBStrc
     void InitializeTerminator()
     {
         m_terminator.m_prevlink = &m_terminator;
-        m_terminator.m_next = (char*)~(unsigned int)&m_terminator;
+        m_terminator.m_next = (char*)~(D2_UINTPTR)&m_terminator;
     }
     void IGNORELIST_InitMappingListTerminator();
     char* IGNORELIST_GetMappingListHead();
@@ -1368,8 +1374,8 @@ struct D2CommonStormSlotLinkStrc
     }
     D2CommonStormSlotLinkStrc* NextLink(int nLinkOffset)
     {
-        if ((int)m_next < 0)
-            return (D2CommonStormSlotLinkStrc*)~(unsigned int)m_next;
+        if ((D2_INTPTR)m_next < 0)
+            return (D2CommonStormSlotLinkStrc*)~(D2_UINTPTR)m_next;
         if (nLinkOffset < 0)
             nLinkOffset = (char*)this - m_prevlink->m_next;
         return (D2CommonStormSlotLinkStrc*)(m_next + nLinkOffset);
@@ -1797,7 +1803,7 @@ struct D2SoundVecStrc
 struct D2StatusStrc
 {
     int nCode;
-    int nArg;
+    D2_INTPTR nArg;
 };
 
 struct D2StringRefStrc

@@ -1,3 +1,6 @@
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 #include "D2Win.h"
 
 #include "D2Win32Types.h"
@@ -982,7 +985,7 @@ static void EDITBOX_DeleteSelection(D2WinEditBoxStrc* pEditBox)
 }
 
 // 0x005001D0
-D2WinEditBoxStrc* __fastcall D2Win_10070_EDITBOX_Create(int nX, int nY, int nWidth, int nHeight, int nTextInsetX, int nTextInsetY, D2CelFileStrc* pCellFile, int pfnOnEnter, D2WinMsgHandler pfnOnClick, int nEditBoxFlags, D2WinFontAndColorStrc* pFontAndColor)
+D2WinEditBoxStrc* __fastcall D2Win_10070_EDITBOX_Create(int nX, int nY, int nWidth, int nHeight, int nTextInsetX, int nTextInsetY, D2CelFileStrc* pCellFile, D2_INTPTR pfnOnEnter, D2WinMsgHandler pfnOnClick, int nEditBoxFlags, D2WinFontAndColorStrc* pFontAndColor)
 {
     D2WinEditBoxStrc* pEditBox = (D2WinEditBoxStrc*)FOG_Alloc(sizeof(D2WinEditBoxStrc), ".\\Src\\D2WinEditBox.cpp", 0x39, 0);
     memset(pEditBox, 0, sizeof(D2WinEditBoxStrc));
@@ -1450,7 +1453,7 @@ int __fastcall EDITBOX_DrawMultiLine(D2WinEditBoxStrc* pEditBox)
 
         int bBlink;
 // build: symbol ?CONTROL_GetFocusedEditBox@* 0x004F9200
-        if (CONTROL_GetFocusedEditBox() == (int)pEditBox && GetTickCount() / 250 & 1)
+        if (CONTROL_GetFocusedEditBox() == (D2_INTPTR)pEditBox && GetTickCount() / 250 & 1)
             bBlink = 1;
         else
             bBlink = 0;
@@ -1662,7 +1665,7 @@ int __fastcall EDITBOX_DrawSingleLine(D2WinEditBoxStrc* pEditBox)
             D2Win_10117_DrawText(wszText, nX, nY, pEditBox->nTextColor, 0);
         }
 
-        if (CONTROL_GetFocusedEditBox() == (int)pEditBox && GetTickCount() / 250 & 1)
+        if (CONTROL_GetFocusedEditBox() == (D2_INTPTR)pEditBox && GetTickCount() / 250 & 1)
         {
             char szCaret[] = "_";
             UnicodeChar wszCaret[2];

@@ -1,6 +1,9 @@
 #pragma once
 // D2Multi: launch character records, the launch function tables and control init records.
 
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 #include "D2Check.h"
 #include "D2Structs.h"
 #include "D2ComInterface.h"
@@ -30,7 +33,7 @@ struct D2LaunchFuncsStrc
     void (__fastcall* pfnCloseBNetConnection)(void); // 0x10
     int (__fastcall* pfnChatCommand)(void*); // 0x14
     const char* (__cdecl* pfnGetUserName)(void); // 0x18
-    int (__fastcall* pfnJoinChannel)(int, int, int); // 0x1C
+    int (__fastcall* pfnJoinChannel)(D2_INTPTR, int, int); // 0x1C
     const char* (__fastcall* pfnGetChannelList)(int); // 0x20
     int (__fastcall* pfnGetMessage)(int*, D2LaunchMsgStrc*); // 0x24
     int (__fastcall* pfnBnMessageQueueGetLastError)(unsigned long* pErrorInfo); // 0x28
@@ -79,7 +82,7 @@ struct D2WinControlInitStrc
     int nArg; // 0x14
     int nStringId; // 0x18
     void* ppCellFile; // 0x1C
-    int anArgs[4]; // 0x20
+    D2_INTPTR anArgs[4]; // 0x20
 };
 
 #pragma pack(push, 1)

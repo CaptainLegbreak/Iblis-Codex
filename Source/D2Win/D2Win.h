@@ -1,5 +1,8 @@
 #pragma once
 
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 struct D2ArchiveHandleStrc;
 struct D2CelFileStrc;
 struct D2CelStrc;
@@ -63,9 +66,9 @@ extern unsigned int gnWClassTokens; // 0x0072E198
 extern void (__stdcall* gpfnGrTexDownloadMipMap)(int nTmu, int nStartAddress, int nEvenOdd, D2GrTexInfoStrc* pInfo); // 0x0087EAB8
 extern void (__stdcall* gpfnGrTexSource)(int nTmu, int nStartAddress, int nEvenOdd, D2GrTexInfoStrc* pInfo); // 0x0087EB98
 int __cdecl FOG_IsExpansion(); // 0x00408F20
-int __cdecl CONTROL_GetFocusedEditBox(); // 0x004F9200
+D2_INTPTR __cdecl CONTROL_GetFocusedEditBox(); // 0x004F9200
 int __cdecl D2Win_IsMouseButtonPressed(); // 0x004FA460
-int __cdecl CONTROL_GetActiveControlList(); // 0x004FA4B0
+D2_INTPTR __cdecl CONTROL_GetActiveControlList(); // 0x004FA4B0
 int __cdecl STRTABLE_GetLanguage(); // 0x00525150
 int __fastcall SCROLLBAR_GetCurrentStep(D2WinScrollBarStrc* pScrollBar); // 0x00507FA0
 int __fastcall SCROLLBAR_GetMaxSteps(D2WinScrollBarStrc* pScrollBar); // 0x00507EF0

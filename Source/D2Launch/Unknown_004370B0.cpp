@@ -1,3 +1,6 @@
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 #include "D2Launch.h"
 
 #include "D2FogTypes.h"
@@ -18,7 +21,7 @@ struct D2ComInterfaceStrc;
 void __cdecl MAINMENUS_ShowLoginScreen(); // 0x00435330
 
 
-extern int gnStatusDots; // 0x007799B4
+extern D2_INTPTR gnStatusDots; // 0x007799B4
 
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void* hHandle, unsigned long dwMilliseconds); // 0x006CC230
 
@@ -107,7 +110,7 @@ void __cdecl MAINMENUS_UpdateEmailOk(); // 0x00436EB0
 
 int __stdcall MAINMENUS_OnEditChange(int nArg); // 0x00436F20
 
-extern int gnStatusDots; // 0x007799B4
+extern D2_INTPTR gnStatusDots; // 0x007799B4
 
 
 
@@ -477,7 +480,7 @@ int __stdcall MAINMENUS_UpdateConnectStatus(int nArg)
     {
 // build: symbol ?CHARSEL_ClearCancelled@* 0x0043B820
         CHARSEL_ClearCancelled();
-        gnStatusDots = (int)gpFuncTable->pfnOpenBNetConnection();
+        gnStatusDots = (D2_INTPTR)gpFuncTable->pfnOpenBNetConnection();
         if (!gnStatusDots)
         {
             D2Win_StopMessageLoop();

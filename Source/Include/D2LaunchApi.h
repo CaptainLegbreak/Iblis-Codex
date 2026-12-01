@@ -1,6 +1,9 @@
 #pragma once
 // D2Launch's exports that the other modules call; included only by the units that use it.
 
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 struct D2ComInterfaceStrc;
 struct D2ConfigStrc;
 struct D2LaunchCharEntryStrc;
@@ -51,7 +54,7 @@ extern D2WinControlStrc* gpPasswordOk; // 0x007799A4
 extern D2WinControlStrc* gpStatusText; // 0x007799A8
 extern D2WinControlStrc* gpCounterText; // 0x007799AC
 extern int gnStatusStringId; // 0x007799B0
-extern int gnStatusDots; // 0x007799B4
+extern D2_INTPTR gnStatusDots; // 0x007799B4
 extern unsigned long gdwStatusStart; // 0x007799B8
 extern D2WinControlStrc* gpChangePwAccountEdit; // 0x007799BC
 extern D2WinControlStrc* gpOldPasswordEdit; // 0x007799C0

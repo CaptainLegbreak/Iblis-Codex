@@ -1,3 +1,6 @@
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 #include "D2Multi.h"
 
 #include "D2FogTypes.h"
@@ -108,7 +111,7 @@ extern "C" char* __cdecl strcpy(char* szDst, const char* szSrc);
 
 extern "C" void __fastcall BUTTON_SetIsPressed(D2WinButtonStrc* pButton, int bIsPressed); // 0x005009A0
 
-int __fastcall MAINMENUS_RequestProfile(int nA, int nB, int nC, int nD); // 0x00440CA0
+int __fastcall MAINMENUS_RequestProfile(D2_INTPTR nA, D2_INTPTR nB, D2_INTPTR nC, D2_INTPTR nD); // 0x00440CA0
 
 void __cdecl CHATDLG_CreateProfileControls(); // 0x00443D50
 

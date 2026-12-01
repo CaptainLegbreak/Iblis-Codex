@@ -1,3 +1,6 @@
+#ifndef D2_INTPTR
+#define D2_INTPTR int
+#endif
 #include "D2Launch.h"
 
 #include "D2ClientTypes.h"
@@ -439,7 +442,7 @@ int __fastcall CHARSEL_HandleStatus(D2StatusStrc* pStatus)
 }
 
 // 0x0043BF40
-static void CHARSEL_ReportStatus(int nCode, int nArg)
+static void CHARSEL_ReportStatus(int nCode, D2_INTPTR nArg)
 {
     D2StatusStrc tStatus;
     tStatus.nCode = nCode;
