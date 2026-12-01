@@ -163,7 +163,7 @@ static int gnViewShiftX; // 0x007B9538
 
 extern D2SeedStrc* gpClientSeed; // 0x00712C4C
 
-extern int gnStarFieldHeight_007A521C; // 0x007A521C
+extern int gnAutomapHeight; // 0x007A521C
 
 
 unsigned char gaStarShades[8]; // 0x007B8D24
@@ -684,7 +684,7 @@ void __stdcall VIEW_ResetStar(int nStar, int bRespawn)
     int* const pX = &gaStarX[nStar];
     D2SeedStrc* pSeed = gpClientSeed;
     const int nX = bRespawn ? (STARS_Roll(pSeed) & 7) + gnAutomapWidth - 1 : SEED_RollLimitedRandomNumber(pSeed, gnAutomapWidth);
-    const int nHeight = gnStarFieldHeight_007A521C;
+    const int nHeight = gnAutomapHeight;
     *pX = nX;
     gaStarY[nStar] = STARS_RollUpTo(pSeed, nHeight);
     gaStarSpeed[nStar] = -(int)(STARS_Roll(pSeed) % 5) - 1;

@@ -155,14 +155,7 @@ extern int gnGlobal_007BEEE8; // 0x007BEEE8
 typedef int (__fastcall* D2WardenSendResultFn)(const void* pData, unsigned int nLength);
 
 
-struct D2Warden47F930Strc
-{
-    int n00;
-    int n04;
-    int n08;
-
-    D2Warden47F930Strc();
-};
+#include "D2Warden47F930.h"
 
 struct D2WardenModuleHolderAStrc
 {

@@ -188,85 +188,15 @@ struct D2StormHashKeyStrIStrc
     }
 };
 
-struct D2ChatStormLinkAStrc
-{
-    D2ChatStormLinkAStrc* m_prevlink;
-    char* m_next;
+#include "D2ChatStorm.h"
 
-    D2ChatStormLinkAStrc();
-};
 
-struct D2ChatStormLinkBStrc
-{
-    D2ChatStormLinkBStrc* m_prevlink;
-    char* m_next;
 
-    D2ChatStormLinkBStrc();
-};
 
-struct D2ChatStormBaseArrayAStrc
-{
-    unsigned int m_alloc;
-    unsigned int m_count;
-    void* m_data;
 
-    D2ChatStormBaseArrayAStrc();
-    unsigned int IGNORELIST_GetStringSlotArrayCount();
-};
 
-struct D2ChatStormBaseArrayBStrc
-{
-    unsigned int m_alloc;
-    unsigned int m_count;
-    void* m_data;
 
-    D2ChatStormBaseArrayBStrc();
-    unsigned int IGNORELIST_GetMappingSlotArrayCount();
-};
 
-struct D2ChatStormCtorLinkStrc
-{
-    D2ChatStormCtorLinkStrc* m_prevlink;
-    char* m_next;
-
-    D2ChatStormCtorLinkStrc()
-    {
-        m_prevlink = 0;
-        m_next = 0;
-    }
-};
-
-struct D2ChatStormListCStrc
-{
-    int m_linkoffset;
-    D2ChatStormCtorLinkStrc m_terminator;
-
-    D2ChatStormListCStrc();
-};
-
-struct D2ChatStormListDStrc
-{
-    int m_linkoffset;
-    D2ChatStormCtorLinkStrc m_terminator;
-
-    D2ChatStormListDStrc();
-};
-
-struct D2ChatStormListEStrc
-{
-    int m_linkoffset;
-    D2ChatStormCtorLinkStrc m_terminator;
-
-    D2ChatStormListEStrc();
-};
-
-struct D2ChatStormListFStrc
-{
-    int m_linkoffset;
-    D2ChatStormCtorLinkStrc m_terminator;
-
-    D2ChatStormListFStrc();
-};
 
 struct D2CommonStormSlotListAStrc
 {
@@ -528,10 +458,7 @@ struct D2CommonStormSlotArrayAViewStrc : D2CommonStormSlotArrayAStrc
 
 extern "C" const char gszTypeNewsTableItem[];
 
-struct D2Storm408ElemStrc
-{
-    char unk0x00[0x408];
-};
+#include "D2Storm408Elem.h"
 
 struct D2StormArray408Strc
 {

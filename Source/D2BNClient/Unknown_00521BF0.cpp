@@ -38,10 +38,7 @@ static inline long time(long* pTime)
 
 int __fastcall BNMESSQUEUE_SetError(int nError); // 0x005204A0
 
-struct D2Storm408ElemStrc
-{
-    char unk0x00[0x408];
-};
+#include "D2Storm408Elem.h"
 
 extern "C" int __cdecl memcmp(const void* pBuffer1, const void* pBuffer2, unsigned int nSize);
 

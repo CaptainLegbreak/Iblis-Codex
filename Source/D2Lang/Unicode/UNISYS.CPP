@@ -11,7 +11,7 @@ extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize
 extern "C" char* __cdecl strcpy(char* szDest, const char* szSource);
 extern "C" unsigned int __cdecl strlen(const char* szString);
 
-void* __fastcall sub_00517079_LoadFile(void* hArchive, const char* szFileName, unsigned int* pnSize, const char* szFile, int nLine); // 0x00517079
+void* __fastcall ARCHIVE_AllocateBufferAndReadFile(void* hArchive, const char* szFileName, unsigned int* pnSize, const char* szFile, int nLine); // 0x00517079
 
 extern "C" const char gszNewline[];                                                                // 0x006FFCB0
 
@@ -104,7 +104,7 @@ void __cdecl UNISYS_FreeCodePageTables()
 int __fastcall UNISYS_LoadSysMap(void* hArchive, const char* szPath)
 {
     char szName[0x28];
-    unsigned char* pData = (unsigned char*)sub_00517079_LoadFile(hArchive, szPath, 0, ".\\Unicode\\UNISYS.CPP", 0x61);
+    unsigned char* pData = (unsigned char*)ARCHIVE_AllocateBufferAndReadFile(hArchive, szPath, 0, ".\\Unicode\\UNISYS.CPP", 0x61);
     if (strncmp((const char*)pData, "KAMAP\n", 5))
     {
         FOG_Free(pData, ".\\Unicode\\UNISYS.CPP", 0x65, 0);

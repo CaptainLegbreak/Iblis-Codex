@@ -153,7 +153,7 @@ struct D2ShrinesTxt;
 
 struct D2RoomCoordListStrc;
 
-int __fastcall ACT4Q2_IsChaosSanctumCleared(D2GameStrc*); // 0x005B5210
+extern "C" unsigned int __fastcall ACT4Q2_IsChaosSanctumCleared(D2GameStrc* pGame); // 0x005B5210
 
 D2UnitStrc* __fastcall SUNIT_GetServerUnit(D2GameStrc* ptGame, int nUnitType, int nUnitGUID); // 0x00552F60
 
