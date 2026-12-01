@@ -92,7 +92,7 @@ Unicode* __fastcall Unicode::strcat(Unicode* dest, const Unicode* src)
 }
 
 // 0x00526540
-int __fastcall Unicode::strncmp(const Unicode* str1, const Unicode* str2, unsigned int count)
+int __fastcall Unicode::strncmp(const Unicode* str1, const Unicode* str2, D2_SIZE_T count)
 {
     while (str1->wChar && str2->wChar && count--)
     {
