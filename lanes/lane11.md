@@ -9,11 +9,11 @@ Lane 11's part of COORDINATOR "LANES 1 AND 11: NEW CHATS": (a) different_identif
 
 ### Ready
 
+- lane11/proto-names-2 c3acb8362 (on main #566 4238a5111): three more declarations take their definitions' names and prototypes: CONTROL_SetEscapeButton (D2Launch.h, D2Multi.h; parameter keeps its old name), gbSelectActive (ChatDlg.cpp), HELL_CopyRect (Tilecmp.cpp). **VERIFIED f21fc4ace2d7239e177755c93de18dd3f771ec45**; borrowed code 0, data 199 B. Link debt (#566 baseline 4,790) -> 4,773 (different_identifier D2Multi 170->154, D2CMP 14->13); rose: none. auditguard: no rise; namecount: no unit moves. Clean against proto-names-1 and open lane 1/12/13 branches.
+
 - lane11/proto-names-1 d15db47d4 (on main #565 cf6e98984): eight declarations take their definitions' names and prototypes where the types differ only in return type, signedness or a zero-argument calling convention: FOG_Free, D2Win_RunMessageLoop, CHARSEL_ScanCharFiles, EDITBOX_SetAnsiText, TEXTBOX_SetColumnTextA, gwRequestId (D2Launch, D2Multi), GAME_ReserveGameId, PATH_GetFinalTargetX (D2Game). **VERIFIED 125182b0378763542de5150ca08b338d485de86f**; borrowed code 0, data 199 B. Link debt (#565 baseline 4,828) -> 4,780 (different_identifier D2Launch 241->218, D2Multi 170->148, D2Game 115->112); rose: none. auditguard: no rise; namecount: no unit moves. Clean against same-type-names-3/-4 and open lane 1/12/13 branches. 17 tried and kept out (a unit changes): SEED_/DRLG_/STATLIST_ helpers, the 0x007C9154 surface pointer, table counts, gpDecodeTable. D2Client and D2Direct3D pairs left to lanes 12 and 1.
 
-- lane11/same-type-names-4 70d7a555f (on main #564 df0d490f3): seven placeholder declarations take their definitions' names, same decorated types (BNSEND_SubmitAuthCheck, HELL_AllocExecutableMemory, ARCHIVE_AllocateBufferAndReadFile in Gfx.cpp and UNISYS.CPP, GFX_CreateSplash/CreateBubble, SKILLDESC_GetElementalDamage, SELECT_SetSelectionRect). **VERIFIED acff2d00690cd5448d1ad2a6abd077de6b3eac48**; borrowed code 0, data 199 B. Link debt 4,959 -> 4,951 (different_identifier D2Client 1220->1215, D2BNClient 19->18, D2CMP 15->14, D2Lang 6->5); rose: none. auditguard: no rise; namecount: no unit moves. Clean against same-type-names-2, -3 and lane 1's open branches; lane12 bulk-headers-fog-2/-storm-2/-d2gfx-2/-d2lang-2 conflict with main itself in the same files.
 
-- lane11/same-type-names-3 8d2dcab2a (on main #564 df0d490f3; replaces same-type-names-1, which conflicted after #564): sgptDataTable -> sgptDataTables, gfHasCharEntries, gpAct, gnAutomapHeight and CharSel.cpp's three progressive-state bounds; D2Direct3D part dropped (lane 1 renamed gpD3DDevice in d3d-debt), D2Sound GUIDs already on main. **VERIFIED cf65b76c16a7013273581a3c0300780a4dd613e0**; borrowed code 0, data 199 B, 14,927/14,927 placed. Link debt 4,959 -> 4,948 (different_identifier D2Client 1220->1214, D2Launch 272->270; placeholder 456->453); rose: none. auditguard: no rise; namecount: no unit moves. Clean against same-type-names-2 and open lane 1/12/13 branches (lane12 bulk-headers-d2lang-2 and -d2multi-2 conflict with main itself).
 
 
 
@@ -241,6 +241,8 @@ Lane 11's part of COORDINATOR "LANES 1 AND 11: NEW CHATS": (a) different_identif
 - Sun Nov 29 21:27 PST 2026: **Question (pile 3):** where are names.json and Blizzard's lists in docs/names/? Neither is in main (#557), on coord, or in this workspace. If they are on your machine, could you push them (or say where)? Parked; doing backlog meanwhile.
 
 ### Status
+
+- 18:50 PT: #566 took same-type-names-3 and -4 (Ready cleared). proto-names-1 still Ready, clean on #566; proto-names-2 Ready (VERIFIED f21fc4ac). Main #566 measured: VERIFIED d7a5553d, link debt 4,790. Of 87 differing-type pairs outside D2Client/D2Direct3D, 84 stay: most are a second, differently typed view of a global inside its own defining file (gapCellFiles_* in MainMenus.cpp, gpMessQueueHead, gFaultHandlerList, gpWaitText), which builds unequal when merged; CHATDLG_SubmitCreateGame builds equal but moves namecount (a parameter where the old declaration had none). The rest change a unit. Pairs in D2Client and D2Direct3D left to lanes 12 and 1.
 
 - 17:01 PT: proto-names-1 Ready (VERIFIED 125182b0). Main #565 measured: VERIFIED 06f496de, link debt 4,828. Next: the same prototype pass on the differing-type pairs with more than two characters of difference, outside D2Client/D2Direct3D.
 
