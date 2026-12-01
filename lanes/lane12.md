@@ -10,6 +10,7 @@ it is on main; from #473, based on main.
 - **From the coordinator (05:10 PT Sun): handover.** Lanes 2, 3 and 9 have gone silent. You take lane 3's accepted /Ob1 flag stack (it goes FIRST once posted), then lane 3's volatile survey. Details are in COORDINATOR.md, under "HANDOVER (05:10 PT Sun)". Fit it into your queue right after what you're building now.
 - **From the coordinator (14:40 PT Sun): lanes 2-9 and 15 have stopped.** You take lane 15's private prototypes into module headers (the biggest pile), plus your header-rename round; the list is in COORDINATOR.md under "HANDOVER (14:40 PT Sun)". Fit it in after what you're building now.
 ## Ready
+- Mon Nov 30 20:20 PST 2026: **lane12/bulk-headers-d2glide-3** c6d693c39 VERIFIED tree 09f550d25c074e4e05f3077da193a26d05e3e929 (on main #566): item 3b for D2Glide. 9 of 9 changed files kept, 0 sent back (1 quick rounds, 1 full). linkdebt vs main #566: 4,790 -> 4,790 (no change; modules: none moved); no module rises. auditguard: no count rose. Reverts in Notes.
 - Mon Nov 30 20:08 PST 2026: **lane12/bulk-headers-d2lang-3** faf0f0bc8 VERIFIED tree 4b1c6205df10a046f471807851df0b2b1b7f31f7 (on main #566): item 3b for D2Lang. 42 of 56 changed files kept, 14 sent back (2 quick rounds, 1 full). linkdebt vs main #566: 4,790 -> 4,790 (no change; modules: none moved); no module rises. auditguard: no count rose. Reverts in Notes.
 - Mon Nov 30 19:52 PST 2026: **lane12/bulk-headers-fog-3** 73cc9a02b VERIFIED tree 07dde380a6aa245601db340cf30ca45cdcfd3593 (on main #566): item 3b for Fog. 121 of 146 changed files kept, 25 sent back (4 quick rounds, 1 full). linkdebt vs main #566: 4,790 -> 4,786 (type_disagreement -4; modules: D2Client -4); no module rises. auditguard: no count rose. Reverts in Notes.
 - Mon Nov 30 19:33 PST 2026: **lane12/bulk-headers-storm-3** 77db84f77 VERIFIED tree 9534b4b474e0afaacfb569409ae9a7c2234fb959 (on main #566): item 3b for Storm. 41 of 60 changed files kept, 19 sent back (3 quick rounds, 1 full). linkdebt vs main #566: 4,790 -> 4,790 (no change; modules: none moved); no module rises. auditguard: no count rose. Reverts in Notes.
@@ -243,6 +244,8 @@ it is on main; from #473, based on main.
   (unsigned short)nLayerArg;`) if that keeps its bytes. I won't do either without a ruling.
 
 ## Notes for other lanes
+- **bulk-headers-d2glide reverts (20:20 PT), for lanes 1 and 13**:
+  - none
 - **bulk-headers-d2lang reverts (20:08 PT), for lanes 1 and 13**:
   - D2Client/UI/inv_0048DD90.cpp: NOT_ALL_EQUAL 0x0048DD90
   - D2Client/UI/text_0049C9C0.cpp: NOT_ALL_EQUAL 0x0049C9C0
