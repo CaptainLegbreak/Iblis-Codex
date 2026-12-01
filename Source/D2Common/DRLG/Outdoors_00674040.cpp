@@ -183,4 +183,4 @@ int __fastcall DRLGOUTDOORS_TestOutdoorLevelPreset(D2DrlgLevelStrc* pLevel, int 
     return 1;
 }
 
-#include "gen/data/Source/D2Common/Unknown_00674040.inc"
+#include "gen/data/Source/D2Common/DRLG/Outdoors_00674040.inc"

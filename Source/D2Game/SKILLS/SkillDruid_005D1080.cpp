@@ -958,4 +958,4 @@ int __fastcall SKILLS_CanImpregnateTarget(D2UnitStrc* pUnit, D2UnitStrc* pTarget
     return STATLIST_GetUnitAlignment(pTarget) != 2;
 }
 
-#include "gen/data/Source/D2Game/Unknown_005D1080.inc"
+#include "gen/data/Source/D2Game/SKILLS/SkillDruid_005D1080.inc"

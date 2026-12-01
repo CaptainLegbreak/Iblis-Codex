@@ -661,4 +661,4 @@ void __fastcall DATATBLS_CubeMainParamLinker(char* pSrc, void* pRecord, int nOff
     }
 }
 
-#include "gen/data/Source/D2Common/Unknown_00668510.inc"
+#include "gen/data/Source/D2Common/DATATBLS/HoradricCube_00668510.inc"
