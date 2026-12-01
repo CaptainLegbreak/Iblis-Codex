@@ -313,25 +313,7 @@ struct D2Storm416A90Strc
     int n150;
 };
 
-struct D2StormArray408Strc
-{
-    unsigned int m_alloc;
-    unsigned int m_count;
-    D2Storm408ElemStrc* m_data;
-    unsigned int m_chunk;
-
-    D2StormArray408Strc* sub_0051D2C0_InitBase();
-    unsigned int CalcChunkSize(unsigned int nCount);
-    void sub_0051D570_FreeData();
-    void ReallocData(unsigned int nCount);
-    void sub_0051D670_FreeData();
-    D2StormArray408Strc* sub_0051D690_Init();
-    void sub_0051D6A0_Clear();
-    D2StormArray408Strc* sub_0051D720_Init();
-    void sub_0051D730_FreeData();
-    D2Storm408ElemStrc* sub_0051D7A0_New();
-    void ReserveInline(unsigned int nCount, int bRound);
-};
+#include "D2StormArray408.h"
 
 struct D2TileListHeaderStrc
 {

@@ -469,7 +469,7 @@ extern "C" const char gszSGameDataTypeName[];                                   
 int __cdecl FOG_CreateNewPoolSystem(D2PoolSystemStrc** ppPoolSystem, const char* szName, int nSize, int nUnused); // 0x00409DD0
 
 
-unsigned short __cdecl sub_0052C170_AllocGameId();
+unsigned short __fastcall GAME_ReserveGameId();
 
 
 static inline D2GameLinkStrc* GAMELINK_NextLink(D2GameLinkStrc* pLink, int nLinkOffset)

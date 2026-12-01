@@ -29,6 +29,8 @@
 #include "D2LaunchApi.h"
 #include "D2TxtTables.h"
 #include "D2GfxApi.h"
+#include "D2ClientDecls.h"
+#include "D2ClientApi.h"
 
 struct D2CelFileStrc;
 
@@ -98,16 +100,6 @@ struct D2PanelHotkeysStrc
     int nIndex2C;
     D2MsgHandlerEntryStrc* f_20;
 };
-
-void __fastcall SCMD_RegisterMsgHandlers(void* hWnd, D2MsgHandlerEntryStrc* pTable, unsigned int nCount); // 0x00451DB0
-
-void __fastcall AUTOMAP_UnregisterHandlerTable(void* hWnd, D2MsgHandlerEntryStrc* pTable, unsigned int nCount); // 0x00451E10
-
-
-
-
-
-
 
 extern D2MsgHandlerEntryStrc gaGameUIHandlers[]; // 0x006D5F28
 
@@ -204,12 +196,6 @@ void __cdecl UI_CloseGoldDialog(); // 0x00453EE0
 
 
 
-int __fastcall SOUNDINST_PlaySound(int nSoundId, D2UnitStrc* pUnit, int nDelay, int nArg3, int nArg4); // 0x004B9A00
-
-void __fastcall DIALOG_DrawDialog(D2ClientDialogStrc* pDialog); // 0x004B8100
-
-
-
 D2UiControlAStrc* gpGoldControlA; // 0x007A27A4
 
 D2UiControlBStrc* gpGoldControlB; // 0x007A27A8
@@ -236,25 +222,10 @@ extern "C" char* __cdecl strcpy(char* szDest, const char* szSource);
 
 Unicode* __fastcall sub_005267E0(Unicode* pDst, const Unicode* pSrc); // 0x005267E0
 
-Unicode* __fastcall INV_PrefixColorCode(Unicode* pText, int nDigit); // 0x004521C0
-
-
-D2MonStatsTxt* __fastcall DATATBLS_GetMonStatsTxtRecord(int nMonsterId); // 0x00451F80
-
-const Unicode* __fastcall CUNIT_GetUnitName(D2UnitStrc* pUnit); // 0x00464A60
-
-
-
 void __fastcall sub_00526F20_ToUnicode(Unicode* pDst, const char* szSrc, int nMaxLength); // 0x00526F20
 
 
 int __fastcall UI_GetHoverRect(D2RectStrc* pRect); // 0x00454880
-
-int __fastcall AUTOMAP_GetHoverMonsterName(D2UnitStrc* pUnit, unsigned short nArg); // 0x00452580
-
-void __fastcall GAME_SetHoverLine(const Unicode* pText, int nColor); // 0x00452520
-
-
 
 extern const D2ImmunityTextStrc gaImmunityTexts[6]; // 0x006D6418
 
@@ -291,8 +262,6 @@ extern "C" __declspec(dllimport) int __cdecl wsprintfA(char* szOut, const char* 
 extern "C" const char gszFormatI[]; // 0x006D6454
 
 extern "C" const char gszUiCpp[]; // 0x006D6458
-
-void __fastcall INV_BuildItemName(D2UnitStrc* pItem, Unicode* pText, int nMaxLength); // 0x0048C060
 
 int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
 
@@ -367,19 +336,6 @@ struct D2Block0xA0Strc
 
 
 
-
-
-
-
-
-
-
-
-
-
-void __fastcall AUTOMAP_DrawFramedBox(int nX, int nY, int nWidth, int nHeight, int nArg5, int nArg6); // 0x0046EFD0
-
-void __cdecl GAME_ResetMouseState(); // 0x0044DA40
 
 
 
@@ -475,39 +431,6 @@ extern const int gaUIVarDefaults[];                                             
 
 
 
-void __fastcall AUTOMAP_UnregisterHandlerTable(void* hWnd, D2MsgHandlerEntryStrc* pTable, unsigned int nCount); // 0x00451E10
-
-
-
-
-
-void __fastcall GFX_InitLevelWeather(D2DrlgActStrc* pAct); // 0x00472890
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-extern D2DrlgActStrc* gnTownLevelId; // 0x007A063C
-
 D2CelFileStrc* gpPentspinCel; // 0x007A2878
 
 D2CelFileStrc* gpFocus16Cel; // 0x007A2880
@@ -600,11 +523,7 @@ struct D2UiControlCStrc : D2UiControlBaseStrc
 
 D2ClientDialogStrc* __fastcall DIALOG_CreateDialogFromFile(int nX, int nY, int (__cdecl* pfnCallback)(), int nArg4, int nArg5, int nArg6); // 0x004B7CD0
 
-void __fastcall ROSTER_SetCtrlState(D2ClientDialogStrc* pDialog, int nValue);                                                     // 0x004B8370
-
 void __fastcall DIALOG_AddTextLine(D2ClientDialogStrc* pDialog, const Unicode* wszText, int nHeight, int nArg4, int nType, int nFont, int (__cdecl* pfnCallback)(), int bEnabled); // 0x004B85F0
-
-void __fastcall DIALOG_AddWidget(D2ClientDialogStrc* pDialog, void* pWidget, int nArg8, int nArgC); // 0x004B7C00
 
 int __cdecl UI_GoldPanelCloseCallback();                                                                                 // 0x00453FC0
 

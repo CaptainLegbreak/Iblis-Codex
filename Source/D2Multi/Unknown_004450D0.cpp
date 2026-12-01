@@ -29,7 +29,7 @@ static void CHATDLG_ShowGameInfo(int nIndex)
     TEXTBOX_SetCurrentLine(static_cast<D2WinTextBoxStrc*>(gpGameInfoText), 0);
     if (pGame->szName)
     {
-        sub_004FFE10_SetTextA(gpJoinName, pGame->szName);
+        EDITBOX_SetAnsiText(gpJoinName, pGame->szName);
         CONTROL_SetFocusedEditBox(0);
     }
 }

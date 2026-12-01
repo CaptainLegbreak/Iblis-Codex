@@ -483,11 +483,6 @@ extern const D2CoordStrc gSocketLayouts[][6]; // 0x006D91E8
 
 
 
-void __fastcall MONSTER_SendPosition(int nArg); // 0x004B9070
-
-
-
-
 int __stdcall INVENTORY_CanItemBePlaced(D2InventoryStrc* pInventory, D2UnitStrc* pItem, int nX, int nY, int nRecord, int* pOutX, int* pOutY, unsigned char nPage); // 0x0063B9D0
 
 

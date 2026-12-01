@@ -184,7 +184,7 @@ void __cdecl D2SOUNDFAST_FadeOutWaves(); // 0x00515020
 void __cdecl CLIENT_Release(); // 0x0052A7E0
 void __fastcall D2SOUND_SetStreamChannelValue(int nValue); // 0x005148F0
 int __fastcall FOG_GetSavePath(char* szPath, int nSize); // 0x00407050
-void __fastcall sub_0040B3C0(void* pMemory, const char* szFile, int nLine, int n0); // 0x0040B3C0
+int __fastcall FOG_Free(void* pFree, const char* szFile, int nLine, int n0); // 0x0040B3C0
 void __fastcall MAINMENUS_ShowTextBox(const Unicode* pText, void (__cdecl* pfnDone)()); // 0x00433460
 void __fastcall AUTOMAP_InitCharSaveHeader(const char* szName, unsigned char nClass, unsigned char* pStream, unsigned short wFlags); // 0x0043C540
 int __fastcall CHATDLG_WriteSaveHeader(const char* szName); // 0x0043C6B0
@@ -200,7 +200,7 @@ void __fastcall EDITBOX_SetKeyFilter(D2WinEditBoxStrc* pEditBox, int (__stdcall*
 void __fastcall EDITBOX_SetChangeCallback(D2WinEditBoxStrc* pEditBox, int (__stdcall* pfnCallback)(int)); // 0x004FDB00
 void __fastcall sub_004FDD50_SetMaxLength(D2WinControlStrc* pControl, int nLength); // 0x004FDD50
 void __fastcall sub_004FDDD0_LinkTab(D2WinControlStrc* pControl, D2WinControlStrc* pNext); // 0x004FDDD0
-void __fastcall sub_004FFE10_SetTextA(D2WinControlStrc* pControl, const char* szText); // 0x004FFE10
+int __fastcall EDITBOX_SetAnsiText(D2WinControlStrc* pControl, const char* szText); // 0x004FFE10
 void __fastcall D2SOUNDSMP_SetMasterVolume(int nVolume); // 0x00515CE0
 void __fastcall D2SOUNDSMP_FadeOutMasterVolume(int nTime); // 0x00515F50
 char* __fastcall UNICODE_ToUtf8(char* szDest, const Unicode* pSource, int nMaxLength); // 0x005263E0

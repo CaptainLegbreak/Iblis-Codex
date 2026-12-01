@@ -165,10 +165,7 @@ struct D2ArenaTxt;
 
 struct D2ClientStrc;
 
-struct D2ArenaTxt
-{
-    int dwScores[7];
-};
+#include "D2ArenaTxt.h"
 
 
 #include "D2GameFuncs.h"

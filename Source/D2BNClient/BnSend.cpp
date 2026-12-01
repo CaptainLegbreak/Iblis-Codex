@@ -301,13 +301,7 @@ int gbDnsPending; // 0x008818E0
 
 #include "D2Storm408Elem.h"
 
-struct D2StormArray408Strc
-{
-    unsigned int m_alloc;
-    unsigned int m_count;
-    D2Storm408ElemStrc* m_data;
-    unsigned int m_chunk;
-};
+#include "D2StormArray408.h"
 
 struct D2BnAdClickStrc
 {

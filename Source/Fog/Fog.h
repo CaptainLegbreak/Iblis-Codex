@@ -298,10 +298,7 @@ unsigned long __stdcall SFileSetFilePointer(void* hFile, long nDistance, long* p
 #define gwProcessorLevel_0074D8C0 (gtSystemInfo.wProcessorLevel)
 typedef int (__stdcall* SymCleanupFn)(void* hProcess);
 
-struct D2Storm408ElemStrc
-{
-    char unk0x00[0x408];
-};
+#include "D2Storm408Elem.h"
 
 extern "C" __declspec(dllimport) int __stdcall IsBadReadPtr(const void* lp, unsigned int ucb); // 0x006CC238
 extern "C" __declspec(dllimport) int __stdcall IsBadStringPtrA(const char* lpsz, unsigned int ucchMax); // 0x006CC2D0
@@ -479,25 +476,7 @@ typedef int (__stdcall* EnumProcessModulesFn)(void* hProcess, void** phModules, 
 typedef unsigned long (__stdcall* GetModuleBaseNameWFn)(void* hProcess, void* hModule, wchar_t* wszName, unsigned long nSize);
 typedef int (__stdcall* GetModuleInformationFn)(void* hProcess, void* hModule, D2PsapiModuleInfoStrc* pInfo, unsigned long nSize);
 
-struct D2StormArray408Strc
-{
-    unsigned int m_alloc;
-    unsigned int m_count;
-    D2Storm408ElemStrc* m_data;
-    unsigned int m_chunk;
-
-    D2StormArray408Strc* sub_0051D2C0_InitBase();
-    unsigned int CalcChunkSize(unsigned int nCount);
-    void sub_0051D570_FreeData();
-    void ReallocData(unsigned int nCount);
-    void sub_0051D670_FreeData();
-    D2StormArray408Strc* sub_0051D690_Init();
-    void sub_0051D6A0_Clear();
-    D2StormArray408Strc* sub_0051D720_Init();
-    void sub_0051D730_FreeData();
-    D2Storm408ElemStrc* sub_0051D7A0_New();
-    void ReserveInline(unsigned int nCount, int bRound);
-};
+#include "D2StormArray408.h"
 
 typedef unsigned char FOGASTType;
 

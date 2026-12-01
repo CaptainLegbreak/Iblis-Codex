@@ -795,7 +795,7 @@ extern "C" const char gszSGameDataTypeName[];                                   
 int __cdecl FOG_CreateNewPoolSystem(D2PoolSystemStrc** ppPoolSystem, const char* szName, int nSize, int nUnused); // 0x00409DD0
 
 
-unsigned short __cdecl sub_0052C170_AllocGameId(); // 0x0052C170
+unsigned short __fastcall GAME_ReserveGameId(); // 0x0052C170
 
 
 
@@ -3348,7 +3348,7 @@ int __stdcall SrvCreateNewEmptyGame(char* szGameName, const char* szPassword, co
         return 0;
     }
 
-    const unsigned short nGameId = sub_0052C170_AllocGameId();
+    const unsigned short nGameId = GAME_ReserveGameId();
     if (!nGameId)
     {
         return 0;
@@ -3472,7 +3472,7 @@ void __fastcall sSrvSendGameInit(int nClientId, char* szGameName, unsigned char 
 
     pGame->unused0x24 = 1;
 
-    pGame->nGameId = sub_0052C170_AllocGameId();
+    pGame->nGameId = GAME_ReserveGameId();
     GAME_ResolveGameNameConflict(pGame, szGameName, nClientId);
     pGame->nGameType = nGameType;
     pGame->dwLastUsedUnitGUID[0] = 0;
