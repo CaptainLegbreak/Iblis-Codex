@@ -20,6 +20,7 @@ it is on main; from #473, based on main.
 
 ## Claimed
 - Mon Nov 30 23:04 PST 2026: **rebuilds on origin/main #569** (the coordinator's 22:40 held list), cut from main: bulk-headers -4 for D2Common, Storm, D2Gfx, D2Launch, Fog; bulk-rename-d2client-4.
+- Tue Dec 1 04:22 PST 2026 status: no new round since #569; seven branches Ready (bulk-headers -4 for D2Common, Storm, D2Gfx, D2Launch, Fog; bulk-rename-d2client-4; bulk-types-d2client-4), all merging clean with #569. Waiting on the next round to run 3c/3a once more.
 - Tue Dec 1 01:20 PST 2026 status: **every #569-held branch is rebuilt on #569 and Ready**: bulk-headers -4 for D2Common (-3), Storm, D2Gfx, D2Launch (0 each: header moves only), Fog (-4); bulk-rename-d2client-4 (-6). Plus bulk-types-d2client-4 (merges clean with #569, -26). Next: when these land, one last 3c/3a on the newest main, posting only what lowers the count.
 - Tue Dec 1 00:57 PST 2026 status: #569 rebuilds: bulk-headers -4 Ready for D2Common, Storm, D2Gfx, D2Launch; Fog running, then bulk-rename-d2client-4.
 - Mon Nov 30 23:50 PST 2026 status: #569 rebuilds: bulk-headers-d2common-4 built and verified (posting); Storm, D2Gfx, D2Launch, Fog, then bulk-rename-d2client-4.
