@@ -10,6 +10,7 @@ it is on main; from #473, based on main.
 - **From the coordinator (05:10 PT Sun): handover.** Lanes 2, 3 and 9 have gone silent. You take lane 3's accepted /Ob1 flag stack (it goes FIRST once posted), then lane 3's volatile survey. Details are in COORDINATOR.md, under "HANDOVER (05:10 PT Sun)". Fit it into your queue right after what you're building now.
 - **From the coordinator (14:40 PT Sun): lanes 2-9 and 15 have stopped.** You take lane 15's private prototypes into module headers (the biggest pile), plus your header-rename round; the list is in COORDINATOR.md under "HANDOVER (14:40 PT Sun)". Fit it in after what you're building now.
 ## Ready
+- Mon Nov 30 19:13 PST 2026: **lane12/bulk-headers-d2launch-3** be49547cd VERIFIED tree 199122f0f6aa81a9a5ad50400995b98ba05bf071 (on main #566): item 3b for D2Launch. 12 of 15 changed files kept, 3 sent back (2 quick rounds, 1 full). linkdebt vs main #566: 4,790 -> 4,790 (no change; modules: none moved); no module rises. auditguard: no count rose. Reverts in Notes.
 - Mon Nov 30 18:56 PST 2026: **lane12/bulk-headers-d2common-3** a07d41e88 VERIFIED tree 374022d068ce8ee9d561b086bbf6978cb50de4a9 (on main #566): item 3b for D2Common. 83 of 166 changed files kept, 83 sent back (5 quick rounds, 1 full). linkdebt vs main #566: 4,790 -> 4,787 (renamed_definition -1, local_copy -2; modules: D2Common -3); no module rises. auditguard: no count rose. Reverts in Notes.
 - Mon Nov 30 18:30 PST 2026: **lane12/bulk-headers-d2client-3** a7408007f VERIFIED tree 4a1aa37832e5ab7ebbd37d27daf2fb70588c9285 (on main #566): item 3b for D2Client. 20 of 94 changed files kept, 74 sent back (3 quick rounds, 1 full). linkdebt vs main #566: 4,790 -> 4,786 (type_disagreement -4; modules: D2Client -4); no module rises. auditguard: no count rose. Reverts in Notes.
 - Mon Nov 30 16:47 PST 2026: **lane12/bulk-types-d2client-3** 7453f95e3 VERIFIED tree 502743b04e1e1b809000f88ea7411633e09ca27d (on lane12/bulkverify-3): item 3c for D2Client, rerun on #562 (replaces bulk-types-d2client-2). 13 of 13 changed files kept, 0 sent back (1 quick rounds, 1 full). linkdebt vs main #562: 5,424 -> 5,397 (type_disagreement -27; modules: D2Client -27); no module rises. auditguard: no count rose. Reverts in Notes.
@@ -238,6 +239,10 @@ it is on main; from #473, based on main.
   (unsigned short)nLayerArg;`) if that keeps its bytes. I won't do either without a ruling.
 
 ## Notes for other lanes
+- **bulk-headers-d2launch reverts (19:13 PT), for lanes 1 and 13**:
+  - D2Launch/Src/CharSel.cpp: COMPILE_ERROR error C2664: 'MAINMENUS_DeleteCharFiles' : cannot convert parameter 1 from 'D2LaunchCharEntryStrc *' to 'const char *'
+  - D2Launch/Src/MainMenus.cpp: COMPILE_ERROR error C2664: 'MAINMENUS_ConnectToRealm' : cannot convert parameter 1 from 'void *' to 'const char *'
+  - D2Launch/Unknown_004370B0.cpp: COMPILE_ERROR error C2660: 'MAINMENUS_SetGatewayFlag' : function does not take 1 arguments
 - **bulk-headers-d2common reverts (18:56 PT), for lanes 1 and 13**:
   - D2Client/D2Client.h (via D2Client/Unknown_0049BB40.cpp): COMPILE_ERROR error C2664: 'WAYPOINTS_CopyAndValidateWaypointData' : cannot convert parameter 2 from 'unsigned char [16]' to 'D2Waypoi
   - D2Client/ENGINE/Gfx.cpp: COMPILE_ERROR Source\Include\D2CommonDecls.h(112) : error C2556: 'unsigned char *ITEMS_GetColor(D2UnitStrc *,D2UnitStrc *,unsigned cha
