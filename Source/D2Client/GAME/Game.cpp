@@ -39,6 +39,7 @@
 #include "D2McpInfo.h"
 #include "D2GameDecls.h"
 #include "D2GameApi.h"
+#include "D2MCPClientApi.h"
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
@@ -276,13 +277,7 @@ extern int gfCharSelCancelled; // 0x0077AC04
 
 extern int gdwGlobal_0077BBF8; // 0x0077BBF8
 
-extern char gszMcpGameServerIP[]; // 0x007992CC
-
-extern int gnMcpGameToken; // 0x00798FB0
-
 extern int gdwGlobal_0079929C; // 0x0079929C
-
-extern int gdwMcpGameHash; // 0x00798F88
 
 extern int gbConnectFailed; // 0x007A0460
 
@@ -356,8 +351,6 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMillisecon
 extern "C" __declspec(dllimport) void __stdcall OutputDebugStringA(const char* lpOutputString); // 0x006CC200
 
 void __cdecl GAME_RegisterWindowHandlers(); // 0x00451F20
-
-extern unsigned short gwMcpRequestId; // 0x00798F8C
 
 D2ConfigStrc* gpClientConfig; // 0x007A0438
 
