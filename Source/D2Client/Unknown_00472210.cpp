@@ -14,6 +14,7 @@
 #include "D2CMPApi.h"
 #include "D2CommonApi2.h"
 #include "FogApi2.h"
+#include "D2ClientDecls.h"
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 struct CellResource;
@@ -30,7 +31,6 @@ extern "C" const char gszEmptyAssertText; // 0x006CC837
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
 
-extern D2DrlgActStrc* gpAct; // 0x007A0634
 extern const D2PeriodLightStrc gaPeriodLights[]; // 0x006D6E40
 
 
@@ -190,7 +190,6 @@ struct D2WeatherLineStrc
 };
 extern const D2WeatherLineStrc gaWeatherLines[]; // 0x006D6E78
 void __fastcall GFX_DrawWeatherSplashes(D2DataArrayStrc* pWeather, D2WeatherLayerStateStrc* pState); // 0x00473A70
-int __fastcall SOUNDINST_PlaySound(int nSoundId, int nArg1, int nArg2, int nArg3, int nArg4); // 0x004B9A00
 extern "C" void __cdecl GFX_DrawPanelShade(); // 0x004736C0
 void __cdecl GFX_DrawWeatherParticles(); // 0x00473470
 

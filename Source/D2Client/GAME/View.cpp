@@ -163,9 +163,6 @@ static int gnViewShiftX; // 0x007B9538
 
 extern D2SeedStrc* gpClientSeed; // 0x00712C4C
 
-extern int gnAutomapHeight; // 0x007A521C
-
-
 unsigned char gaStarShades[8]; // 0x007B8D24
 
 int gaStarX[256]; // 0x007B8D30
