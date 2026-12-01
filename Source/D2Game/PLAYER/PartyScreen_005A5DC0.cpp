@@ -12,10 +12,7 @@ struct D2GameStrc;
 struct D2UnitStrc;
 
 
-struct D2ClientStrc
-{
-    void PARTYSCREEN_SendEventUpdateToClient(int nUnitGUID, unsigned char nType);                           // 0x005A5690
-};
+#include "D2GameClient.h"
 
 typedef void(__fastcall* PARTYCALLBACK)(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pArg);
 
