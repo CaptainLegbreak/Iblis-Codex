@@ -18,6 +18,7 @@ it is on main; from #473, based on main.
 
 ## Claimed
 - Mon Nov 30 23:04 PST 2026: **rebuilds on origin/main #569** (the coordinator's 22:40 held list), cut from main: bulk-headers -4 for D2Common, Storm, D2Gfx, D2Launch, Fog; bulk-rename-d2client-4.
+- Tue Dec 1 00:57 PST 2026 status: #569 rebuilds: bulk-headers -4 Ready for D2Common, Storm, D2Gfx, D2Launch; Fog running, then bulk-rename-d2client-4.
 - Mon Nov 30 23:50 PST 2026 status: #569 rebuilds: bulk-headers-d2common-4 built and verified (posting); Storm, D2Gfx, D2Launch, Fog, then bulk-rename-d2client-4.
 - Mon Nov 30 23:04 PST 2026 status: #569 took bulk-headers-d2glide-3, -d2lang-3 and bulk-types-d2direct3d-3; the held -3 branches are off Ready and rebuilding on #569 (claim above); the older -2 branches are dropped. bulk-types-d2client-4 stays Ready (merges clean with #569).
 - Mon Nov 30 21:47 PST 2026 status: bulk-types-d2client-4 Ready on #567 (4,738 -> 4,712, all 12 files kept). Ready now: that, bulk-headers -3 for D2Common, D2Launch, Storm, Fog, D2Lang, D2Glide, D2Gfx, bulk-rename-d2client-3, bulk-types-d2direct3d-3.
