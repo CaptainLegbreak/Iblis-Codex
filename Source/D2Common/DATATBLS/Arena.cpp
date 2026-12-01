@@ -14,16 +14,7 @@ struct D2CharTemplateTxt;
 
 
 
-struct D2ArenaTxt
-{
-    int dwSuicide;
-    int dwPlayerKill;
-    int dwPlayerKillPercent;
-    int dwMonsterKill;
-    int dwPlayerDeath;
-    int dwPlayerDeathPercent;
-    int dwMonsterDeath;
-};
+#include "D2ArenaTxt.h"
 
 struct D2CharTemplateTxt
 {
