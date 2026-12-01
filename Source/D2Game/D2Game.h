@@ -850,10 +850,7 @@ struct D2MissileUnitFindTableStrc
     int nCollisionMask;
 };
 
-struct D2MonLvlTxt
-{
-    int nValues[10][3];
-};
+#include "D2MonLvlTxt.h"
 
 struct D2MonModeInfoTableStrc
 {
