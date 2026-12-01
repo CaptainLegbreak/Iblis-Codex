@@ -124,6 +124,8 @@ Lane 11's part of COORDINATOR "LANES 1 AND 11: NEW CHATS": (a) different_identif
 
 ### Claimed
 
+- 18:59 PT: **Taking placeholder names, file-local inline helpers** (backlog "placeholder function names"): branch lane11/inline-names-1, Source/D2Game .cpp files only (no headers); then the same in D2Common, Fog and the small modules. Next step: full build of inline-names-1.
+
 - Mon Nov 30 11:10 PST 2026: **lane11/same-type-names-1** (declarations that spell a global differently from its definition with the same type: D2Direct3D.h, d3dCore.cpp, d3dFloorCache.cpp, d3dSprite.cpp, Unknown_006B7250.cpp, Unknown_006B7FD0.cpp, D2Client.h, D2Common.h, D2Game.h, Missile.cpp, Unknown_004F4590.cpp, CharSel.cpp, Unknown_00472210.cpp, View.cpp, Unknown_00513BC0.cpp, data_plan). Next step: full build, post Ready.
 
 - Mon Nov 30 10:33 PST 2026: **lane11/ph-decl-1** (24 files, above). Next step: the data half of lane 14's lane-11 placeholder list (gbGatewayFlag, gbChatSetup, gpChannelEntries, gnGlobal_/gdwGlobal_ statics in MainMenus/ChatDlg/ComCallback, gaHelpScreenHandlers, gaMiniPanelHandlers).
