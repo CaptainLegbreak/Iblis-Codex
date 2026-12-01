@@ -666,7 +666,7 @@ int __fastcall FOG_SOCKET_CloseSocket(unsigned int s)
 }
 
 // 0x0040D8D0
-int __cdecl sub_0040D8D0()
+int __cdecl FOG_SOCKET_WSACleanup()
 {
     return WSACleanup();
 }
