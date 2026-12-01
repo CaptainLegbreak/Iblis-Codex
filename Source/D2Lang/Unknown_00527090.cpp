@@ -32,12 +32,7 @@ struct UnicodeZ
     UnicodeZ() : wChar(0) {}
 };
 
-struct UnicodeChar
-{
-    unsigned short wChar;
-
-    UnicodeChar();                                                                                          // 0x0042F530
-};
+#include "D2UnicodeChar.h"
 
 extern "C" char* __cdecl strcpy(char* szDest, const char* szSource);
 #ifndef D2_SIZE_T
