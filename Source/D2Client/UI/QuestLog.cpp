@@ -21,6 +21,7 @@
 #include "D2CMPApi.h"
 #include "D2WinApi2.h"
 #include "D2Packets.h"
+#include "D2LangDecls.h"
 
 extern "C" const char gszEmptyAssertText;                                                                   // 0x006CC837
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode);                                               // 0x00681E09
@@ -31,8 +32,6 @@ extern "C" __declspec(noreturn) void __cdecl exit(int nCode);                   
 extern "C" int __cdecl sprintf(char* szDest, const char* szFormat, ...);                                    // 0x006823FD
 D2BitBufferStrc* __cdecl MONSTER_GetQuestFlags();                                                           // 0x004B32D0
 Unicode* __fastcall sub_005267E0(Unicode* pDest, const Unicode* pSource);            // 0x005267E0
-int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
-
 extern const char gszFormatD[];                                                                    // 0x006D57BC
 extern D2QuestTextsStrc gtQuestTextsSevenTombs;                                                              // 0x00723A64
 extern D2QuestTextsStrc gtQuestTextsFallenAngel;                                                              // 0x00723C64

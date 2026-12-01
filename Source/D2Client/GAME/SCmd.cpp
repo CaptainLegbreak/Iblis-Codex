@@ -35,6 +35,7 @@
 #include "D2ClientUnitSpawn.h"
 #include "D2GameApi.h"
 #include "D2ClientApi.h"
+#include "D2LangDecls.h"
 
 struct D2ActiveRoomStrc;
 
@@ -146,8 +147,6 @@ extern "C" void* __cdecl memmove(void* pDst, const void* pSrc, unsigned int nSiz
 
 
 
-
-int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
 
 Unicode* __fastcall sub_005267E0(Unicode* pDst, const Unicode* pSrc); // 0x005267E0
 

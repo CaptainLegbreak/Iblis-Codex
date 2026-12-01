@@ -32,6 +32,7 @@
 #include "D2LaunchApi.h"
 #include "D2GfxApi.h"
 #include "D2GlideApi.h"
+#include "D2LangDecls.h"
 
 typedef long (__stdcall* WNDPROC)(void* hWnd, unsigned int uMsg, unsigned int wParam, long lParam);
 
@@ -229,8 +230,6 @@ int __fastcall D2Win_10121_GetTextWidth(const Unicode* wszText); // 0x00501820
 
 void __fastcall D2Win_10131_GetTextDimensions(const Unicode* pText, int* pWidth, int* pHeight); // 0x00502520
 
-
-int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
 
 int gnRenderMode; // 0x007D5590
 

@@ -205,6 +205,7 @@ struct D2WardenFindArgStrc;
 extern "C" int __cdecl sprintf(char* szDest, const char* szFormat, ...); // 0x006823FD
 
 #include "D2StormSha1.h"
+#include "D2LangDecls.h"
 
 struct D2WardenFindArgStrc
 {
@@ -271,8 +272,6 @@ extern "C" int __cdecl atoi(const char* szString);                              
 
 
 
-
-int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
 
 extern Unicode gawszChatHistory_007BB840[8][257];                                                           // 0x007BB840
 
