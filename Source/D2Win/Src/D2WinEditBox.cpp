@@ -83,7 +83,7 @@ int __fastcall EDITBOX_SetClipboardText(const char* szText); // 0x004FDBB0
 
 int __fastcall EDITBOX_SelectAll(D2WinEditBoxStrc* pEditBox); // 0x004FDD00
 
-unsigned int __fastcall FONT_IsCharValid(unsigned char nChar); // 0x00502550
+unsigned int __fastcall FONT_IsCharValid(char nChar); // 0x00502550
 
 static void EDITBOX_DeleteSelection(D2WinEditBoxStrc* pEditBox); // 0x004FE9F0
 
