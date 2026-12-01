@@ -139,18 +139,18 @@ int __stdcall IMAGE2_HandleMouseDown(SMSGHANDLER_PARAMS* pMsg);                 
 
 extern const unsigned int gdwBitMasks[];                                                                          // 0x006CE268
 
-void __stdcall CONTROL_RemoveFromList(void* pArg); // 0x004F9310
+int __stdcall CONTROL_RemoveFromList(D2WinControlStrc* pControl); // 0x004F9310
 
 // 0x004FD0F0
-void __fastcall IMAGE_Destroy(void* pArg)
+int __fastcall IMAGE_Destroy(D2WinControlStrc* pControl)
 {
-    CONTROL_RemoveFromList(pArg);
+    return CONTROL_RemoveFromList(pControl);
 }
 
 // 0x004FD100
-void __fastcall IMAGE2_Destroy(void* pArg)
+int __fastcall IMAGE2_Destroy(D2WinControlStrc* pControl)
 {
-    CONTROL_RemoveFromList(pArg);
+    return CONTROL_RemoveFromList(pControl);
 }
 
 // build: symbol ?IMAGE_Draw@@YIHPAUD2WinControlStrc@@@Z 0x004FD470
