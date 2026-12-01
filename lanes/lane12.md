@@ -10,6 +10,7 @@ it is on main; from #473, based on main.
 - **From the coordinator (05:10 PT Sun): handover.** Lanes 2, 3 and 9 have gone silent. You take lane 3's accepted /Ob1 flag stack (it goes FIRST once posted), then lane 3's volatile survey. Details are in COORDINATOR.md, under "HANDOVER (05:10 PT Sun)". Fit it into your queue right after what you're building now.
 - **From the coordinator (14:40 PT Sun): lanes 2-9 and 15 have stopped.** You take lane 15's private prototypes into module headers (the biggest pile), plus your header-rename round; the list is in COORDINATOR.md under "HANDOVER (14:40 PT Sun)". Fit it in after what you're building now.
 ## Ready
+- Mon Nov 30 19:52 PST 2026: **lane12/bulk-headers-fog-3** 73cc9a02b VERIFIED tree 07dde380a6aa245601db340cf30ca45cdcfd3593 (on main #566): item 3b for Fog. 121 of 146 changed files kept, 25 sent back (4 quick rounds, 1 full). linkdebt vs main #566: 4,790 -> 4,786 (type_disagreement -4; modules: D2Client -4); no module rises. auditguard: no count rose. Reverts in Notes.
 - Mon Nov 30 19:33 PST 2026: **lane12/bulk-headers-storm-3** 77db84f77 VERIFIED tree 9534b4b474e0afaacfb569409ae9a7c2234fb959 (on main #566): item 3b for Storm. 41 of 60 changed files kept, 19 sent back (3 quick rounds, 1 full). linkdebt vs main #566: 4,790 -> 4,790 (no change; modules: none moved); no module rises. auditguard: no count rose. Reverts in Notes.
 - Mon Nov 30 19:13 PST 2026: **lane12/bulk-headers-d2launch-3** be49547cd VERIFIED tree 199122f0f6aa81a9a5ad50400995b98ba05bf071 (on main #566): item 3b for D2Launch. 12 of 15 changed files kept, 3 sent back (2 quick rounds, 1 full). linkdebt vs main #566: 4,790 -> 4,790 (no change; modules: none moved); no module rises. auditguard: no count rose. Reverts in Notes.
 - Mon Nov 30 18:56 PST 2026: **lane12/bulk-headers-d2common-3** a07d41e88 VERIFIED tree 374022d068ce8ee9d561b086bbf6978cb50de4a9 (on main #566): item 3b for D2Common. 83 of 166 changed files kept, 83 sent back (5 quick rounds, 1 full). linkdebt vs main #566: 4,790 -> 4,787 (renamed_definition -1, local_copy -2; modules: D2Common -3); no module rises. auditguard: no count rose. Reverts in Notes.
@@ -240,6 +241,32 @@ it is on main; from #473, based on main.
   (unsigned short)nLayerArg;`) if that keeps its bytes. I won't do either without a ruling.
 
 ## Notes for other lanes
+- **bulk-headers-fog reverts (19:52 PT), for lanes 1 and 13**:
+  - D2CMP/D2CMP.h (via D2CMP/SRC/SpriteCache.cpp): COMPILE_ERROR error C2668: 'FOG_AsyncDataLoadFileEx' : ambiguous call to overloaded function
+  - D2CMP/SRC/SpriteCache.cpp: COMPILE_ERROR error C2664: 'FOG_AsyncDataLoadFileEx' : cannot convert parameter 7 from 'D2CmpLoadDescStrc *' to 'AsyncDataLoadFileCall
+  - D2Client/Sound/SoundHdr.cpp: COMPILE_ERROR error C2664: 'FOG_CreateBinFile' : cannot convert parameter 1 from 'void *' to 'char *'
+  - D2Client/UI/inv_0048DD90.cpp: NOT_ALL_EQUAL 0x0048DD90
+  - D2Client/UI/text_0049C9C0.cpp: NOT_ALL_EQUAL 0x0049C9C0
+  - D2Common/DATATBLS/DataTbls.cpp: COMPILE_ERROR error C2664: 'FOG_CreateBinFile' : cannot convert parameter 1 from 'void *' to 'char *'
+  - D2Common/DATATBLS/ItemTbls.cpp: NOT_ALL_EQUAL 0x00633730 0x00633F40
+  - D2Common/DATATBLS/ItemTbls_00634DC0.cpp: NOT_ALL_EQUAL 0x00634DC0
+  - D2Common/DATATBLS/MissileTbls.cpp: NOT_ALL_EQUAL 0x00661B20
+  - D2Common/DATATBLS/TokTbls.cpp: NOT_ALL_EQUAL 0x0065ADC0
+  - D2Common/QuestRecord/QuestRecord.cpp: COMPILE_ERROR error C2664: 'FOG_AllocPool' : cannot convert parameter 1 from 'void *' to 'D2PoolSystemStrc *'
+  - D2Common/Waypoint/Waypoint.cpp: COMPILE_ERROR error C2664: 'FOG_AllocPool' : cannot convert parameter 1 from 'void *' to 'D2PoolSystemStrc *'
+  - D2Direct3D/Src/d3dCore.cpp: NOT_ALL_EQUAL 0x006B42F0 0x006B4C90
+  - D2Game/MONSTER/MonsterRegion.cpp: COMPILE_ERROR error C2664: 'FOG_AllocPool' : cannot convert parameter 1 from 'void *' to 'D2PoolSystemStrc *'
+  - D2Gfx/SRC/Window.cpp: NOT_ALL_EQUAL 0x004F52E0
+  - D2Launch/Src/CharSel.cpp: NOT_ALL_EQUAL 0x00439210
+  - D2MCPClient/D2MCPClient.h (via D2MCPClient/Unknown_0044A170.cpp): COMPILE_ERROR error C2664: 'D2QSSOCKET_SendPacket' : cannot convert parameter 1 from 'void *' to 'D2ThreadRecord006BC5A0Strc *'
+  - D2MCPClient/Src/McpConnect.cpp: COMPILE_ERROR error C2664: 'D2QSSOCKET_DestroyRecord' : cannot convert parameter 1 from 'void *' to 'D2ThreadRecord006BC5A0Strc *'
+  - D2Multi/Unknown_0043C8A0.cpp: COMPILE_ERROR error C2664: 'FOG_ComputeChecksum' : cannot convert parameter 1 from 'const unsigned char *' to 'unsigned char *'
+  - D2Win/Src/D2Comp.cpp: COMPILE_ERROR error C2664: 'FOG_CreateBinFile' : cannot convert parameter 1 from 'void *' to 'char *'
+  - Fog/Src/D2QSSocket.cpp: COMPILE_ERROR error C2664: 'FOG_SOCKET_Receive' : cannot convert parameter 2 from 'unsigned char *' to 'char *'
+  - Fog/Src/ErrorManager.cpp: COMPILE_ERROR error C2228: left of '.bCaptured' must have class/struct/union
+  - Fog/Src/Excel/Excel.cpp: COMPILE_ERROR error C2664: 'BITMANIP_SetBitState' : cannot convert parameter 1 from 'char *' to 'unsigned char *'
+  - Fog/Src/QServer/QServerNT.cpp: COMPILE_ERROR error C2664: 'QSERVER_CheckRecordThreshold' : cannot convert parameter 2 from 'unsigned long *' to 'const unsigned int *
+  - Fog/Unknown_004025F0.cpp: COMPILE_ERROR error C2064: term does not evaluate to a function taking 1 arguments
 - **bulk-headers-storm reverts (19:33 PT), for lanes 1 and 13**:
   - Bnclient/Unknown_0052A240.cpp: COMPILE_ERROR z:\home\claude\wt12x\source\include\stpl.h(247) : error C2660: 'operator new' : function does not take 2 arguments
   - D2BNClient/BnSend.cpp: COMPILE_ERROR error C2664: 'SUniConvertWinToUTF16' : cannot convert parameter 2 from 'const char *' to 'const unsigned char *'
