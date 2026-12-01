@@ -158,6 +158,8 @@ def render(m, off, ctx, top=False):
             return "0"
         if not m.get("spell"):
             raise NotRepresentable("pointer_unspellable")
+        if v >= 0xFFFF0000:                     # a small negative handle (INVALID_HANDLE_VALUE): -1 at any width
+            return "(%s)(D2_INTPTR)-%d" % (m["spell"], 0x100000000 - v)
         return "(%s)0x%X" % (m["spell"], v)
     if k == "arr":
         em = m["elem"]; es = em["size"]
@@ -298,7 +300,7 @@ def sym_expr(res, spell, fn=None):
         if off:
             e = "((char*)%s + %d)" % (e, off)
         if kind == "func" and not fp:
-            e = "(unsigned int)" + e
+            e = "(D2_UINTPTR)" + e
         elif kind != "func" and fp:
             e = "(void*)" + e
     if spell in ("void*", "const void*") and e.startswith("(void*)"):
@@ -405,6 +407,20 @@ def content_hash(img, text):
     return hmac.new(image_key(img), text.encode("latin-1"), hashlib.sha256).hexdigest()
 
 
+# A function's address passed through an integer (the 2005 build's own spelling, kept for its code) goes through
+# D2_UINTPTR: unsigned int unless the build defines it (the x64 build: unsigned __int64), so it keeps every bit.
+# A small negative pointer constant (a handle of -1) goes through D2_INTPTR (int unless the build defines it).
+PTR_INT_DEFAULTS = (("D2_UINTPTR", "unsigned int"), ("D2_INTPTR", "int"))
+
+
+def with_uintptr(text):
+    """text with the defaults of D2_UINTPTR and D2_INTPTR ahead of their first use, for those it uses."""
+    blocks = ["#ifndef %s\n#define %s %s\n#endif\n" % (n, n, t) for n, t in PTR_INT_DEFAULTS
+              if re.search(r"\b%s\b" % n, text) and "#define " + n not in text]
+    j = text.find("\n") + 1                    # after the head comment, ahead of every use
+    return text[:j] + "".join(blocks) + text[j:] if blocks else text
+
+
 def inc_text(externs, types, decls, blocks):
     parts = [INC_HEAD + "\n" + "\n".join(externs)]
     if types:
@@ -412,11 +428,11 @@ def inc_text(externs, types, decls, blocks):
     if decls:
         parts.append("\n".join(decls))
     parts.append("\n\n".join(blocks))
-    return "\n\n".join(x.strip("\n") for x in parts if x.strip()) + "\n"
+    return with_uintptr("\n\n".join(x.strip("\n") for x in parts if x.strip()) + "\n")
 
 
 def static_inc_text(externs, line):
-    return "\n".join([STATIC_HEAD] + list(externs) + [line]) + "\n"
+    return with_uintptr("\n".join([STATIC_HEAD] + list(externs) + [line]) + "\n")
 
 
 def load_plan(path):
@@ -491,7 +507,7 @@ def render_parts(f, ent, recs, img):
             if how == "owner" and kind == "func" and not (fn if fn is not None else "(" in spell):
                 ft = fn_types.get(nm)
                 if ft:
-                    return "(%s)(unsigned int)(%s)&%s" % (spell, ft, nm)
+                    return "(%s)(D2_UINTPTR)(%s)&%s" % (spell, ft, nm)
             return sym_expr(res, spell, fn)
         d = dict(r, va_int=va, relocs=relocs)
         try:
