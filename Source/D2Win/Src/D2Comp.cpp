@@ -344,7 +344,7 @@ extern tagPOINT gtMousePosition; // 0x007D55A4
 
 extern char gszSmackFileName[260]; // 0x0087E860
 
-extern char gnSmackVersion; // 0x0087E964
+extern unsigned char gnSmackVersion; // 0x0087E964
 
 extern int gbSmackKeepFile; // 0x0087E968
 
