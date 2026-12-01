@@ -41,10 +41,7 @@ struct D2HellAllocHeaderStrc
 extern "C" __declspec(dllimport) void* __stdcall CreateFileA(const char* szFileName, unsigned long dwAccess, unsigned long dwShareMode, void* pSecurity, unsigned long dwCreation, unsigned long dwFlags, void* hTemplate); // 0x006CC19C
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* hObject);                                 // 0x006CC134
 
-#ifndef D2_SIZE_T
-#define D2_SIZE_T unsigned int
-#endif
-inline void* operator new(D2_SIZE_T nSize, void* pWhere) throw()
+inline void* operator new(unsigned int nSize, void* pWhere) throw()
 {
     return pWhere;
 }

@@ -65,10 +65,7 @@ extern "C" __declspec(dllimport) int __stdcall BinkCopyToBuffer(D2BinkStrc* pBin
 
 extern "C" __declspec(dllimport) int __stdcall BinkDoFrame(D2BinkStrc* pBink); // 0x006CC5C4
 
-#ifndef D2_SIZE_T
-#define D2_SIZE_T unsigned int
-#endif
-extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, D2_SIZE_T nSize); // 0x006829C0
+extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize); // 0x006829C0
 
 void __cdecl DDCORE_ReleaseSurfaces(); // 0x00511A80
 
@@ -125,7 +122,7 @@ unsigned int gnDDrawBinkY; // 0x008816B8
 
 unsigned int gnDDrawBinkFlags; // 0x008816C8
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize);                                // 0x00681EF0
+extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);                                // 0x00681EF0
 
 
 int gbDDrawReady;                                                                                  // 0x00881264
@@ -891,7 +888,7 @@ struct D2DDrawSurfaceStrc;
 
 
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
+extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
 
 extern D2GrTexInfoStrc gtGlideTileTexInfo; // 0x0072F6A8
 

@@ -41,10 +41,7 @@ unsigned int gnNewsFirstIndex;        // 0x00881C40
 
 int (__fastcall* gpfnNewsMessage)(unsigned int nStamp, const char* szText); // 0x00881C28
 
-#ifndef D2_SIZE_T
-#define D2_SIZE_T unsigned int
-#endif
-inline void* operator new(D2_SIZE_T, void* pPlace) throw();
+inline void* operator new(unsigned int, void* pPlace) throw();
 
 extern "C" size_t __cdecl strlen(const char* szString);
 
@@ -239,7 +236,7 @@ inline void D2StormArray408Strc::operator delete(void* pMemory)
     SMemFree(pMemory, "delete", -1, 0);
 }
 
-inline void* operator new(D2_SIZE_T, void* pPlace) throw()
+inline void* operator new(unsigned int, void* pPlace) throw()
 {
     return pPlace;
 }
