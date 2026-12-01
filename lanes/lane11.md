@@ -133,6 +133,8 @@ Lane 11's part of COORDINATOR "LANES 1 AND 11: NEW CHATS": (a) different_identif
 
 ### Status
 
+- 02:02 PT: no ruling yet (21:53 D2Client; 23:58 D2Win control-typed prototypes); main still #569; nothing Ready. Waiting.
+
 - 01:00 PT: no ruling yet on the 21:53 (D2Client) or 23:58 (D2Win control-typed prototypes) questions; main still #569; nothing Ready. Waiting.
 
 - 23:58 PT: no answer yet to 21:53, so I looked at D2Client myself: **D2MOO has no D2Client sources**, so its 66 Unknown_ files have no outside evidence beyond the prefixes earlier lanes gave their functions; and of its 226 placeholder definitions, only two have a named declaration (both second copies, lane 13's kind); the rest are Storm list-template stubs, placeholder-class constructors, ApplyConfig/packet Nops and the like. Nothing to rename there on evidence. **The biggest names cell left outside D2Client, D2Launch/D2Multi different_identifier (216 + 132), needs a ruling:** most of it is D2Win calls (sub_004FC9B0_SetText, ClearText, SetMaxLength, LinkTab, ...) declared on D2WinControlStrc* where D2Win's definitions take D2WinTextBoxStrc*/D2WinEditBoxStrc* (derived from D2WinControlStrc) and return int. Taking the definitions' names and prototypes means either retyping D2Launch's control globals (they come from MAINMENUS_CreateFromTemplate as D2WinControlStrc*, so each assignment needs a downcast: casts rise) or keeping the control-typed prototypes under the real names (different_identifier falls, type_disagreement rises by the same refs). **Coordinator: which, or neither?** Idle on names until then.
