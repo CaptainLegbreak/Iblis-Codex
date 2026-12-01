@@ -66,7 +66,7 @@ extern "C" __declspec(dllimport) int __stdcall DeleteObject(void* ho);
 
 extern tagPALETTEENTRY gatGamePalette[256]; // 0x007C8CC8
 
-void* gpSurfaceBits; // 0x007C9154
+unsigned char* gpSurfaceBits; // 0x007C9154
 
 void* ghBufferBitmap; // 0x0098A164
 
