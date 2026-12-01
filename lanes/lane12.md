@@ -10,6 +10,7 @@ it is on main; from #473, based on main.
 - **From the coordinator (05:10 PT Sun): handover.** Lanes 2, 3 and 9 have gone silent. You take lane 3's accepted /Ob1 flag stack (it goes FIRST once posted), then lane 3's volatile survey. Details are in COORDINATOR.md, under "HANDOVER (05:10 PT Sun)". Fit it into your queue right after what you're building now.
 - **From the coordinator (14:40 PT Sun): lanes 2-9 and 15 have stopped.** You take lane 15's private prototypes into module headers (the biggest pile), plus your header-rename round; the list is in COORDINATOR.md under "HANDOVER (14:40 PT Sun)". Fit it in after what you're building now.
 ## Ready
+- Tue Dec 1 01:20 PST 2026: **lane12/bulk-rename-d2client-4** 538459b66 VERIFIED tree 21563d4fe3660f148d36b3c65d8ce67f6b62c7e5 (on main #569): item 3a for D2Client. 6 of 50 changed files kept, 44 sent back (3 quick rounds, 1 full). linkdebt vs main #569: 4,711 -> 4,705 (different_identifier -6; modules: D2Client -6); no module rises. auditguard: no count rose. Reverts in Notes.
 - Tue Dec 1 01:03 PST 2026: **lane12/bulk-headers-fog-4** 9dd2a64b2 VERIFIED tree 665e435e009275bb6bdb473d1a62adebea8f25b0 (on main #569): item 3b for Fog. 121 of 146 changed files kept, 25 sent back (4 quick rounds, 1 full). linkdebt vs main #569: 4,711 -> 4,707 (type_disagreement -4; modules: D2Client -4); no module rises. auditguard: no count rose. Reverts in Notes.
 - Tue Dec 1 00:44 PST 2026: **lane12/bulk-headers-d2launch-4** 4af4c035b VERIFIED tree f8f7587879552f10b107b33cb7393b952888d368 (on main #569): item 3b for D2Launch. 12 of 15 changed files kept, 3 sent back (2 quick rounds, 1 full). linkdebt vs main #569: 4,711 -> 4,711 (no change; modules: none moved); no module rises. auditguard: no count rose. Reverts in Notes.
 - Tue Dec 1 00:30 PST 2026: **lane12/bulk-headers-d2gfx-4** 7d962012d VERIFIED tree bb9cdd1c65fef0ca9991e0fdd50a7cb759f88483 (on main #569): item 3b for D2Gfx. 29 of 38 changed files kept, 9 sent back (3 quick rounds, 1 full). linkdebt vs main #569: 4,711 -> 4,711 (no change; modules: none moved); no module rises. auditguard: no count rose. Reverts in Notes.
@@ -248,6 +249,48 @@ it is on main; from #473, based on main.
   (unsigned short)nLayerArg;`) if that keeps its bytes. I won't do either without a ruling.
 
 ## Notes for other lanes
+- **bulk-rename-d2client reverts (1:20  PT), for lanes 1 and 13**:
+  - D2Client/D2Client.h (via D2Client/CORE/ARCHIVE.CPP): COMPILE_ERROR Source\D2Client\D2Client.h(344) : error C2146: syntax error : missing ';' before identifier 'gwszImeResult'
+  - D2Client/D2Client.h (via D2Client/CORE/WINMAIN.CPP): COMPILE_ERROR Source\Include\D2LangApi.h(12) : error C4430: missing type specifier - int assumed. Note: C++ does not support default-i
+  - D2Client/D2Client.h (via D2Client/ENGINE/Cursor.cpp): COMPILE_ERROR Source\D2Client\D2Client.h(344) : error C2146: syntax error : missing ';' before identifier 'gwszImeResult'
+  - D2Client/DRAW/dLightMap.cpp: COMPILE_ERROR error C2664: 'D2GFX_DebugDraw' : cannot convert parameter 1 from 'unsigned int [64][64]' to 'unsigned int *'
+  - D2Client/ENGINE/Gfx.cpp: COMPILE_ERROR error C3861: 'MONSTER_GetMonInteractPtr': identifier not found
+  - D2Client/ENGINE/GfxUtil.cpp: COMPILE_ERROR error C2440: 'initializing' : cannot convert from 'D2GfxMotionStrc *' to 'D2BallisticStrc *'
+  - D2Client/GAME/Game.cpp: COMPILE_ERROR error C2446: '!=' : no conversion from 'Context *' to 'D2DrlgActStrc *'
+  - D2Client/GAME/Lng.cpp: COMPILE_ERROR error C2556: 'Auxiliary *CUNIT_GetPlayerRoom(void)' : overloaded function differs only by return type from 'D2ActiveRoom
+  - D2Client/GAME/Roster.cpp: COMPILE_ERROR error C2039: 'Squelch' : is not a member of 'D2CommonIgnoreListStrc'
+  - D2Client/GAME/SCmd.cpp: COMPILE_ERROR error C3861: 'UNITMODE_DispatchUnitCommand': identifier not found
+  - D2Client/GAME/View.cpp: NOT_ALL_EQUAL 0x00476BC0
+  - D2Client/GAME/Wall2.cpp: COMPILE_ERROR error C2440: 'initializing' : cannot convert from 'void **' to 'D2TileStrc *'
+  - D2Client/SKILLS/Skills.cpp: COMPILE_ERROR error C3861: 'UNITMODE_DispatchUnitCommand': identifier not found
+  - D2Client/SKILLS/SkillsEMon.cpp: COMPILE_ERROR error C3861: 'AUTOMAP_RequestAtNearTarget': identifier not found
+  - D2Client/SKILLS/SkillsMon.cpp: COMPILE_ERROR error C3861: 'AUTOMAP_RequestAtNearTarget': identifier not found
+  - D2Client/Sound/SoundHdr.cpp: COMPILE_ERROR error C2440: 'return' : cannot convert from 'int *' to 'int'
+  - D2Client/Sound/SoundInst.cpp: COMPILE_ERROR error C3861: 'SOUNDINST_StopSlot': identifier not found
+  - D2Client/UI/Hireables.cpp: COMPILE_ERROR error C2440: '=' : cannot convert from 'D2HirelingIconRecordStrc *' to 'void **'
+  - D2Client/UI/Party.cpp: COMPILE_ERROR error C3861: 'GAME_GetBuySellButtonCells': identifier not found
+  - D2Client/UI/QuestLog.cpp: COMPILE_ERROR error C3861: 'MONSTER_GetGameQuestFlags': identifier not found
+  - D2Client/UI/SkillDesc.cpp: COMPILE_ERROR error C3861: 'SKILLDESC_RandomSpread': identifier not found
+  - D2Client/UI/SkillDesc_004E1FF0.cpp: COMPILE_ERROR error C3861: 'AUTOMAP_RequestAtNearTarget': identifier not found
+  - D2Client/UI/chat.cpp: COMPILE_ERROR error C2440: '=' : cannot convert from 'int' to 'Unicode [32]'
+  - D2Client/UI/dialog.cpp: COMPILE_ERROR error C2040: 'gpDialogList' : 'int' differs in levels of indirection from 'D2ClientDialogStrc *'
+  - D2Client/UI/npcmenu_004B5C60.cpp: NOT_ALL_EQUAL 0x004B5C60
+  - D2Client/UI/panel.cpp: COMPILE_ERROR error C2446: '==' : no conversion from 'int' to 'D2UnitStrc *'
+  - D2Client/UI/text.cpp: COMPILE_ERROR error C2039: 'AddName' : is not a member of 'D2CommonIgnoreListStrc'
+  - D2Client/UI/ui.cpp: COMPILE_ERROR error C3861: 'ROSTER_GetNameEx': identifier not found
+  - D2Client/UNIT/CUnit.cpp: COMPILE_ERROR error C3861: 'PARTICLE_GetGfxOffsetX': identifier not found
+  - D2Client/UNIT/Item.cpp: COMPILE_ERROR error C3861: 'INVENTORY_CanItemBePlaced': identifier not found
+  - D2Client/UNIT/Missile.cpp: COMPILE_ERROR error C3861: 'AUTOMAP_RequestAtNearTarget': identifier not found
+  - D2Client/UNIT/Monster.cpp: COMPILE_ERROR error C2440: '=' : cannot convert from 'D2UnitStrc *' to 'int'
+  - D2Client/UNIT/Player.cpp: NOT_ALL_EQUAL 0x00461250
+  - D2Client/UNIT/UnitMode.cpp: COMPILE_ERROR error C2143: syntax error : missing ';' before '__stdcall'
+  - D2Client/Unknown_0044BA20.cpp: COMPILE_ERROR error C3861: 'D2WIN_SetResolution': identifier not found
+  - D2Client/Unknown_00460420.cpp: COMPILE_ERROR error C3861: 'PALETTE_LoadActPalette': identifier not found
+  - D2Client/Unknown_0046ACE0.cpp: COMPILE_ERROR error C3861: 'SYSTEM_GetSyncTime': identifier not found
+  - D2Client/Unknown_0047A980.cpp: COMPILE_ERROR error C2371: 'gdwClientFlags' : redefinition; different basic types
+  - D2Client/Unknown_004A43E0.cpp: NOT_ALL_EQUAL 0x004A60B0 0x004A61A0
+  - D2Client/Unknown_004A6260.cpp: COMPILE_ERROR error C2065: 'gnMessage' : undeclared identifier
+  - ... 6 more in the branch's report
 - **bulk-headers-fog reverts (1:03  PT), for lanes 1 and 13**:
   - D2CMP/D2CMP.h (via D2CMP/SRC/SpriteCache.cpp): COMPILE_ERROR error C2668: 'FOG_AsyncDataLoadFileEx' : ambiguous call to overloaded function
   - D2CMP/SRC/SpriteCache.cpp: COMPILE_ERROR error C2664: 'FOG_AsyncDataLoadFileEx' : cannot convert parameter 7 from 'D2CmpLoadDescStrc *' to 'AsyncDataLoadFileCall
