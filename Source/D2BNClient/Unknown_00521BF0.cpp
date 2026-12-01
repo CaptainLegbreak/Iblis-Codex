@@ -524,7 +524,7 @@ void __stdcall BNDOWNLOAD_SubstituteKeyNibbles(unsigned int* pKey)
 }
 
 // 0x00522AE0
-void __fastcall BNDOWNLOAD_DecodeCDKey(const char* szKey, unsigned int* pProduct, unsigned int* pPublic, unsigned char* pPrivate)
+void __fastcall BNDOWNLOAD_DecodeCDKey(const char* szKey, int* pProduct, int* pPublic, char* pPrivate)
 {
     if (!szKey || !pPrivate)
     {
