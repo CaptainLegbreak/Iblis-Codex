@@ -133,6 +133,8 @@ Lane 11's part of COORDINATOR "LANES 1 AND 11: NEW CHATS": (a) different_identif
 
 ### Status
 
+- 09:21 PT: no ruling yet (21:53 D2Client; 23:58 D2Win control-typed prototypes); main now #570 (nothing of lane 11 in it); fresh #570 baseline building; nothing Ready. Waiting.
+
 - 08:19 PT: no ruling yet (21:53 D2Client; 23:58 D2Win control-typed prototypes); main still #569; nothing Ready. Waiting.
 
 - 07:16 PT: no ruling yet (21:53 D2Client; 23:58 D2Win control-typed prototypes); main still #569; nothing Ready. Waiting.
