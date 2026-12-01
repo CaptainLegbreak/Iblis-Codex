@@ -48,6 +48,7 @@
 #include "D2CommonApi.h"
 #include "D2ClientApi.h"
 #include "D2LanguageNames.h"
+#include "FogDecls.h"
 // build: symbol _gaszLanguageNames 0x007457B0
 
 #define PATH_UNKNOWN_FLAG_0x00001 0x00001
@@ -176,8 +177,6 @@ extern const unsigned int gdwBitMasks[]; // 0x006CE268
 #endif
 extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
 
-void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
-
 int __stdcall D2Common_11281_CollisionPatternFromSize(D2UnitStrc* pUnit, int nSize); // 0x00648580
 
 int __stdcall PATH_IsAtTarget(D2UnitStrc* pUnit); // 0x00650540
@@ -218,8 +217,6 @@ int __stdcall PATH_ComputeDirectionFromPreciseCoords(D2FP32_16 tStart, D2FP32_16
 
 static int PATH_MissileToTarget(D2DynamicPathStrc* pPath, D2UnitStrc* pUnit);
 
-void __cdecl sub_00403F50_Nop(); // 0x00403F50
-
 inline unsigned int PATH_InlineGetUnitX(D2UnitStrc* pUnit)
 {
     switch (pUnit->dwUnitType)
@@ -243,10 +240,6 @@ inline unsigned int PATH_InlineGetUnitY(D2UnitStrc* pUnit)
     }
     return pUnit->pDynamicPath ? PATH_GetYPosition(pUnit->pDynamicPath) : 0;
 }
-
-int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char* szFile, int nLine, int n0); // 0x0040B480
-
-
 
 // 0x00647FB0
 void __fastcall PATH_CheckPathInRoom(D2DynamicPathStrc* pDynamicPath)

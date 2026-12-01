@@ -5,6 +5,7 @@
 #include "D2GameTypes.h"
 #include "D2QuestData.h"
 #include "D2CommonApi.h"
+#include "FogDecls.h"
 
 
 struct D2PoolSystemStrc;
@@ -18,8 +19,6 @@ typedef bool(__fastcall* QUESTSTATUSFILTER)(D2QuestDataStrc* pQuest, D2UnitStrc*
 #define D2_SIZE_T unsigned int
 #endif
 extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize);                                // 0x00681EF0
-void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
-
 D2QuestDataStrc* __fastcall QUESTS_GetQuestData(D2GameStrc* pGame, int nId);                                // 0x00543640
 #include "D2GameFuncs.h"
 #include "D2ClientApi.h"

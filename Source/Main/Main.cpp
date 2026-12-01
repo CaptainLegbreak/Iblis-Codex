@@ -16,6 +16,7 @@ extern "C" int __cdecl sprintf(char* szDest, const char* szFormat, ...);
 #include "D2LangApi.h"
 #include "D2CommonApi2.h"
 #include "D2LaunchApi.h"
+#include "FogDecls.h"
 
 struct D2ConfigStrc;
 
@@ -68,8 +69,6 @@ extern "C" __declspec(dllimport) void* __stdcall RegisterServiceCtrlHandlerA(con
 extern int gbD2ServerStopEvent; // 0x007065C0
 extern char gszServiceName[32]; // 0x007065DC
 extern D2ServiceStatusStrc gD2ServerServiceStatus; // 0x007065FC
-extern void* ghD2ServerServiceStatus; // 0x0074C714
-
 void __stdcall D2ServerServiceMain(unsigned long dwArgc, char** lpszArgv); // 0x004065E0
 void __stdcall D2ServerServiceHandlerProc(unsigned long dwCtrlCode); // 0x00406410
 

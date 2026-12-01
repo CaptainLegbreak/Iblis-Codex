@@ -25,6 +25,7 @@
 #include "D2LangApi.h"
 #include "FogApi.h"
 #include "D2CommonApi.h"
+#include "FogDecls.h"
 
 
 #define LVL_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
@@ -70,8 +71,6 @@ extern "C" const char gszEmptyAssertText; // 0x006CC837
 
 
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
-
-void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
 
 #ifndef D2_SIZE_T
 #define D2_SIZE_T unsigned int
@@ -134,9 +133,6 @@ D2AutomapRecordStrc* gpAutomapRecords; // 0x0096CA28
 int gnLvlwarpTxtRecordCount; // 0x0096CA04
 
 int gnLvlmazeTxtRecordCount; // 0x0096CA0C
-
-
-int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char* szFile, int nLine, int n0); // 0x0040B480
 
 
 void __fastcall DRLGTILESUB_FreeDrlgFile(D2LvlSubTxt* pLvlSubTxtRecord); // 0x00670630

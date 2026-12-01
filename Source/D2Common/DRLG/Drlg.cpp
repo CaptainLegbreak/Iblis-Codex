@@ -34,6 +34,7 @@ unsigned __int64 SEED_RollRandomNumber(D2SeedStrc* pSeed);
 #include "D2ObjGroupTxt.h"
 
 #include "D2LvlTypesTxt.h"
+#include "FogDecls.h"
 
 extern "C" const char gszEmptyAssertText;                                                                   // 0x006CC837
 
@@ -88,10 +89,6 @@ extern "C" __declspec(dllimport) int __cdecl wsprintfA(char* szDst, const char* 
 
 int __fastcall DRLGROOM_AreXYInsideCoordinates(D2DrlgCoordStrc* pDrlgCoord, int nX, int nY); // 0x0066B980
 
-void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
-
-int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char* szFile, int nLine, int n0); // 0x0040B480
-
 void __fastcall DRLGROOM_FreeRoomEx(D2DrlgRoomStrc*); // 0x0066C100
 
 void __fastcall DRLGPRESET_FreeDrlgMap(D2PoolSystemStrc*, D2DrlgMapStrc*); // 0x006683D0
@@ -113,8 +110,6 @@ extern "C" void* __cdecl memset(void* pDst, int nValue, size_t nSize); // 0x0068
 
 extern const int gnTileTypeMappingTable[]; // 0x006EEF20
 
-void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
-
 void __fastcall DRLG_AddLevelActivity(D2DrlgLevelStrc* pLevel, int nDelta); // 0x00642F70
 
 
@@ -132,8 +127,6 @@ extern const D2UnkDrlgRoomTileStrc2 gaDrlgRoomTilePresetUnits[]; // 0x006EF188
 struct D2DrlgLevelStrc;
 
 typedef char D2DrlgLevelStrc_size_check[(sizeof(D2DrlgLevelStrc) == 0x230) ? 1 : -1];
-
-void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
 
 void __fastcall DRLGMAZE_InitLevelData(D2DrlgLevelStrc* pLevel);                                            // 0x00673B10
 

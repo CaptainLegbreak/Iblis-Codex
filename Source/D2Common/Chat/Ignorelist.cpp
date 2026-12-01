@@ -461,6 +461,7 @@ extern "C" const char gszTypeNewsTableItem[];
 #include "D2Storm408Elem.h"
 
 #include "D2StormArray408.h"
+#include "FogDecls.h"
 
 struct D2CommonStormSlotArrayBStrc
 {
@@ -571,12 +572,6 @@ typedef void(__stdcall* PROFHOOKFN)(int nA, char* pBuffer, int nC);
 extern D2ProfileCounterStrc gaProfEntries[23]; // 0x00743800
 
 extern int gbCompileTxt; // 0x0096C8B4
-
-
-void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
-
-int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char* szFile, int nLine, int n0); // 0x0040B480
-
 
 
 extern "C" const char mappingName[]; // 0x0074362C

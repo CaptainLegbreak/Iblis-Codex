@@ -94,6 +94,7 @@ extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 #include "D2CommonApi3.h"
 #include "D2CommonApi2.h"
 #include "D2ClientApi.h"
+#include "FogDecls.h"
 
 
 int __stdcall UNITS_ChangeAnimMode(D2UnitStrc* pUnit, int nMode); // 0x00624690
@@ -137,9 +138,6 @@ int __stdcall D2Common_10226(D2UnitStrc* pUnit, int nFlag); // 0x00650840
 void __fastcall SUNIT_DetachUnit(D2UnitStrc* pUnit, D2GameStrc* pGame, int bKeepInRoom); // 0x00555580
 
 void __fastcall QUESTS_FreeChainRecord(D2GameStrc* pGame, D2QuestChainStrc* pChain); // 0x00543590
-
-
-int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char* szFile, int nLine, int n0); // 0x0040B480
 
 
 D2MapAIStrc* __stdcall AIGENERAL_GetMapAiFromUnit(D2UnitStrc* pUnit); // 0x0058F000
@@ -192,10 +190,6 @@ enum D2C_M192SUnitAlloc
     UNITFLAGEX_ISEXPANSION = 0x02000000,
     UNITFLAGEX_SERVERUNIT = 0x04000000,
 };
-
-
-void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
-
 
 
 void __fastcall SUNIT_InitItemSeeds(D2UnitStrc* pItem, D2SeedStrc* pGameSeed); // 0x00552E90

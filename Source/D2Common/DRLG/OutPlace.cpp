@@ -1189,12 +1189,11 @@ void __fastcall DRLGOUTPLACE_SetAct1OutdoorFlags(D2DrlgLevelStrc* pLevel, int nI
 #include "D2LanguageNames.h"
 // build: symbol _gaszLanguageNames 0x007499E4
 #include "gen/data/Source/D2Common/DRLG/OutPlace.inc"
+#include "FogDecls.h"
 
 typedef int (__fastcall* DRLGLINKFN)(D2DrlgLevelLinkDataStrc* pLevelLinkData);
 extern "C" const char gszOutPlaceFile[];                                                                    // 0x006F1500
 
-void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
-int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char* szFile, int nLine, int n0); // 0x0040B480
 extern "C" void* __cdecl sub_00681EF0_Memset(void* pDst, int nValue, unsigned int nSize);                   // 0x00681EF0
 
 

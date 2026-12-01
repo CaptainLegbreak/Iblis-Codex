@@ -9,6 +9,7 @@
 #include "D2QuestData.h"
 #include "D2CommonApi.h"
 #include "D2GameDecls.h"
+#include "FogDecls.h"
 
 struct D2PoolSystemStrc;
 #ifndef D2_SIZE_T
@@ -33,8 +34,6 @@ enum
     QUEST_A2Q3_TAINTEDSUN = 10,
     QUEST_A2Q6_DURIEL = 13,
 };
-
-void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
 
 D2QuestDataStrc* __fastcall QUESTS_GetQuestData(D2GameStrc* pGame, int nId);                                // 0x00543640
 

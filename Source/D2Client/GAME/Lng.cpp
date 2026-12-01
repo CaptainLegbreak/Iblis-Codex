@@ -34,6 +34,7 @@
 #include "D2ClientDecls.h"
 #include "D2ClientApi.h"
 #include "D2LangDecls.h"
+#include "FogDecls.h"
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
@@ -76,14 +77,6 @@ extern "C" __declspec(dllimport) void* __stdcall LoadLibraryExA(const char* szFi
 extern "C" __declspec(dllimport) void* __stdcall LoadAcceleratorsA(void* hInstance, const char* szTableName); // 0x006CC4A0
 
 extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize);                                // 0x00681EF0
-
-int __cdecl FOG_CreateNewPoolSystem(D2PoolSystemStrc** ppPoolSystem, const char* szName, int nSize, int nUnused); // 0x00409DD0
-
-
-
-
-
-
 
 void __fastcall CUNIT_SetPlayerUnit(D2UnitStrc* pUnit); // 0x00463D90
 

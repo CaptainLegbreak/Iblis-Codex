@@ -25,11 +25,9 @@
 #include "FogApi2.h"
 #include "StormApi.h"
 #include "D2LanguageNames.h"
+#include "FogApi.h"
 // build: symbol _gaszLanguageNames 0x007459D4
 struct D2PoolSystemStrc;
-extern "C" const char* __cdecl FOG_GetReturnAddress(); // 0x00408090
-extern "C" void __cdecl FOG_DisplayHalt(const char* szText, const char* szFile, int nLine); // 0x00408A60
-
 static void DATATBLS_MakeCode(const char* szText, char* szCode);
 
 
@@ -486,12 +484,11 @@ void __fastcall DATATBLS_MonStats2CompositLinker(char* pSrc, void* pRecord, int 
 
 
 #include "D2MonPresetTxt.h"
+#include "FogDecls.h"
 
 
 void __fastcall DATATBLS_MonPresetPlaceLinker(char* pSrc, D2MonPresetTxt* pRecord, int nOffset, int nPosition, int nTxtRow, int nTxtColumn); // 0x00659990
 
-
-void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
 
 extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
 
@@ -602,11 +599,6 @@ struct D2MonItemPercentTxt
 extern D2DataTablesStrc sgtDataTables; // 0x0096BC30
 
 D2MonItemPercentDataTbl gMonItemPercentDataTables; // 0x0096D480
-
-int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char* szFile, int nLine, int n0); // 0x0040B480
-
-extern "C" int __stdcall FOG_GetLinkIndexByCode(D2TxtLinkStrc* pLink, unsigned int nCode, int bLogError); // 0x006BD130
-
 
 struct D2MonEquipTxt;
 

@@ -5,6 +5,7 @@
 #include "D2SysTypes.h"
 #include "FogApi.h"
 #include "StormApi.h"
+#include "FogApi2.h"
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
@@ -71,10 +72,6 @@ extern const char gszQServerSource[]; // 0x006FC460
 void* __cdecl sub_006829C0_Copy(void* dest,const void* source,unsigned int size); // 0x006829C0
 
 extern const char gszQServerPrefix[]; // 0x006FC47C
-
-long __cdecl SYSTEM_GetSyncTime(); // 0x00410A80
-
-
 
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(D2CriticalSectionStrc* pCriticalSection); // 0x006CC1FC
 

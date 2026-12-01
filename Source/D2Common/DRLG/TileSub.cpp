@@ -18,6 +18,7 @@
 #include "D2CMPApi.h"
 #include "D2ClientApi.h"
 #include "D2CMPDecls.h"
+#include "FogDecls.h"
 
 
 struct D2PoolSystemStrc;
@@ -54,14 +55,6 @@ extern "C" const char gszEmptyAssertText; // 0x006CC837
 
 
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
-
-int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char* szFile, int nLine, int n0); // 0x0040B480
-
-void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
-
-
-
-
 
 #ifndef D2_SIZE_T
 #define D2_SIZE_T unsigned int

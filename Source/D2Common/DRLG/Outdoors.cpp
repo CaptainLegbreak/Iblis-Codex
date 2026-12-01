@@ -47,6 +47,7 @@
 #include "D2DrlgOutdoor.h"
 #include "D2CommonApi.h"
 #include "D2LanguageNames.h"
+#include "FogDecls.h"
 // build: symbol _gaszLanguageNames 0x007499A8
 
 #define D2_ABS(x) ((x) < 0 ? -(x) : (x))
@@ -65,8 +66,6 @@ struct D2DrlgGridStrc;
 struct D2DrlgLevelStrc;
 
 struct D2CoordStrc;
-
-extern void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
 
 extern int __fastcall sub_0045C3E0_RollLimited(D2SeedStrc* pSeed, int nLimit); // 0x0045C3E0
 

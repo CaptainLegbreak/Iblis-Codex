@@ -9,6 +9,7 @@
 #include "D2GameTypes.h"
 #include "FogApi.h"
 #include "D2CommonApi.h"
+#include "FogDecls.h"
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
@@ -108,7 +109,6 @@ D2NPCMessageTableStrc gpAct3Q1NpcMessages[6] = { // 0x0073ECF0
 };
 
 int gnAct3Q1NpcMessageIndices[6] = { -1, 0, 1, 2, 3, 4 }; // 0x0073F188
-void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
 D2QuestDataStrc* __fastcall QUESTS_GetQuestData(D2GameStrc* pGame, int nId); // 0x00543640
 #include "D2GameFuncs.h"
 #include "D2CommonApi2.h"

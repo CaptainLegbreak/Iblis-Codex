@@ -19,6 +19,7 @@
 #include "D2MissileData.h"
 #include "D2ClientApi.h"
 #include "D2LanguageNames.h"
+#include "FogDecls.h"
 // build: symbol _gaszLanguageNames 0x007457EC
 
 struct D2PoolSystemStrc;
@@ -28,10 +29,6 @@ extern D2DataTablesStrc* sgptDataTables;                                        
 #define D2_SIZE_T unsigned int
 #endif
 extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize);                                // 0x00681EF0
-
-void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0);    // 0x0040B430
-
-int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char* szFile, int nLine, int n0); // 0x0040B480
 
 extern const unsigned int gdwBitMasks[]; // 0x006CE268
 

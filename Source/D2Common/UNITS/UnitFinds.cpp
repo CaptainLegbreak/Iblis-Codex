@@ -9,6 +9,7 @@
 #include "D2ClientApi.h"
 #include "D2LanguageNames.h"
 #include "FogApi2.h"
+#include "FogDecls.h"
 // build: symbol _gaszLanguageNames 0x00745A28
 
 #define UF_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
@@ -38,9 +39,6 @@ typedef int(__fastcall* UNITFINDTEST)(D2UnitStrc* pUnit, D2UnitFindArgStrc* pUni
 
 extern "C" __declspec(dllimport) int __stdcall IsBadCodePtr(void* pfn); // 0x006CC34C
 
-void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
-
-
 extern "C" const char gszEmptyAssertText; // 0x006CC837
 
 
@@ -51,8 +49,6 @@ extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 #define D2_SIZE_T unsigned int
 #endif
 extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
-
-int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char* szFile, int nLine, int n0); // 0x0040B480
 
 typedef int (__fastcall* UnitFilter)(D2UnitStrc*,D2UnitFindArgStrc*);
 

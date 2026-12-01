@@ -10,6 +10,7 @@ static inline void __stdcall QSERVER98_AddClient(D2QueueServerStrc* pServer, uns
 #include "D2SysTypes.h"
 #include "D2NetTypes.h"
 #include "FogApi.h"
+#include "FogDecls.h"
 
 
 
@@ -25,8 +26,6 @@ extern "C" __declspec(dllimport) int __stdcall SetEvent(void*);
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void* hHandle, unsigned long dwMilliseconds);
 extern "C" __declspec(dllimport) void* __stdcall CreateEventA(void* pAttributes, int bManualReset, int bInitialState, const char* szName);
 extern "C" __declspec(dllimport) void* __stdcall CreateThread(void* pAttributes, unsigned long nStackSize, unsigned long (__stdcall* pfStart)(void*), void* pParameter, unsigned long nFlags, unsigned long* pThreadId);
-int __fastcall QSERVER_CheckRecordThreshold(D2QueueServerStrc*, const unsigned int*); // 0x006BE9F0
-int __fastcall QSERVER_BanAddress(D2QueueServerStrc*,unsigned int*,const char*,int); // 0x006C0800
 int __stdcall sub_006B0186_Select(int,D2FdSetStrc*,void*,D2FdSetStrc*,D2TimevalStrc*); // 0x006B0186
 int __stdcall sub_006B0180_IsSocketSet(int,D2FdSetStrc*); // 0x006B0180
 int __stdcall sub_006B0174_Receive(int,char*,int,int); // 0x006B0174

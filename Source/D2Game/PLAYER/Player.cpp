@@ -17,6 +17,7 @@
 #include "D2CommonApi.h"
 #include "D2CommonApi2.h"
 #include "D2GameDecls.h"
+#include "FogDecls.h"
 // build: symbol _gaszLanguageNames 0x0073110C
 
 #define UNIT_PLAYER 0
@@ -55,12 +56,6 @@ struct D2UnitStrc;
 struct D2CoordStrc;
 
 struct D2DataTablesStrc;
-
-
-int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char* szFile, int nLine, int n0); // 0x0040B480
-
-
-
 
 
 #include "D2GameFuncs.h"

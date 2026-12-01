@@ -4,6 +4,7 @@
 #include "D2CommonApi.h"
 #include "D2HellApi.h"
 #include "D2LanguageNames.h"
+#include "FogDecls.h"
 // build: symbol _gaszLanguageNames 0x007497C8
 struct D2PoolSystemStrc;
 struct D2InventoryStrc;
@@ -24,8 +25,6 @@ struct D2AnimDataTableStrc
 
 extern "C" const char gszDataGlobal[];                                                                      // 0x006D4118
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(char* szBuffer, const char* szFormat, ...);           // 0x006CC468
-void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0);               // 0x0040B430
-int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char* szFile, int nLine, int n0); // 0x0040B480
 #ifndef D2_SIZE_T
 #define D2_SIZE_T unsigned int
 #endif

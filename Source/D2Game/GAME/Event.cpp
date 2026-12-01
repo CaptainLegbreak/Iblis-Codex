@@ -30,6 +30,7 @@ typedef char QueueSizeCheck[(sizeof(D2EventTimerQueueStrc) == 0xA20) ? 1 : -1];
 typedef void(__fastcall* EventDefault3)(D2GameStrc*, D2UnitStrc*, int);
 
 #include "D2GameFuncs.h"
+#include "FogDecls.h"
 
 static void EVENT_FreeTimer(D2GameStrc* pGame, D2EventTimerStrc* pTimer); // 0x00540CD0
 
@@ -50,8 +51,6 @@ void __fastcall EVENT_SetRecurringEventWithCallback(D2GameStrc* pGame, D2UnitStr
 
 
 void __fastcall EVENT_SetEventWithCallback(D2GameStrc* pGame, D2UnitStrc* pUnit, int nEventType, int nExpireFrame, EventTimerCallback pCallback, int nCustomId, int nCustomParam);
-
-int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char* szFile, int nLine, int n0); // 0x0040B480
 
 static void __stdcall EVENT_InsertInfiniteTimer(EventTimerCallback pCallback, int nCustomId, int nCustomParam, D2GameStrc* pGame, D2UnitStrc* pUnit, int nEventType);
 

@@ -1,14 +1,13 @@
 #include "D2CMP.h"
 #include "D2CmpCache.h"
 #include "FogApi.h"
+#include "FogDecls.h"
 
 #ifndef D2_SIZE_T
 #define D2_SIZE_T unsigned int
 #endif
 extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize);                                // 0x00681EF0
 
-
-int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pMemory, const char* szFile, int nLine, int n0); // 0x0040B480
 
 extern "C" const char gszLRUCacheSourceFile[];                                                              // 0x006E5F1C
 

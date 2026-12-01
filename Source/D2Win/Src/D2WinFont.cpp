@@ -20,6 +20,7 @@
 #include "D2GfxApi.h"
 #include "D2CMPApi.h"
 #include "D2HellApi.h"
+#include "FogDecls.h"
 
 struct D2CelFileStrc;
 
@@ -154,8 +155,6 @@ static void __stdcall FONT_BuildFontTablePath(int nFont, char* pBuffer, int nLen
 static void FONT_LoadFontTable(int nFont); // 0x00501580
 
 int __fastcall D2Win_10127_SetFont(int nFontSize); // 0x00502EF0
-
-void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
 
 void __fastcall D2Win_10118_DrawBlendedText(const Unicode* wszText, int nX, int nY, int nColor, int bCentered, int eDrawMode);
 

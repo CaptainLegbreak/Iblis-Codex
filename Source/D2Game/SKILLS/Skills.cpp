@@ -105,6 +105,7 @@ union D2SeedStrc;
 #include "D2CommonApi3.h"
 #include "D2ClientApi.h"
 #include "D2ClientDecls.h"
+#include "FogDecls.h"
 
 int __fastcall SKILLS_ConsumeItemQuantity(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pItem); // 0x0056C310
 
@@ -166,9 +167,6 @@ extern const int gnMissilePatternOffsets2[7]; // 0x006E14C8
 extern const int gnMissilePatternXOffsets[8]; // 0x006E14A8
 
 extern const int gnMissilePatternYOffsets[8]; // 0x006E1488
-
-int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char* szFile, int nLine, int n0); // 0x0040B480
-
 
 int __fastcall AIUTIL_CanUnitSwitchAi(D2UnitStrc* pUnit, int nArg); // 0x005DD480
 
@@ -369,8 +367,6 @@ extern SKILLSTARTFUNC gpfnSkillSrvStartFunctions[];                             
 #define SKILLSFLAGINDEX2_USEMANAONDO (32 + 5)
 
 #define SKILLS_CHECK_FLAG(pRecord, nIndex) ((pRecord)->nFlags[(nIndex) >> 3] & gdwBitMasks[(nIndex) & 7])
-
-void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
 
 #define MONTYPEFLAG_UNIQUE 8
 

@@ -40,6 +40,7 @@
 #include "FogApi.h"
 #include "D2CommonApi.h"
 #include "D2ClientApi.h"
+#include "FogDecls.h"
 
 #define STAT_ITEM_INDESCTRUCTIBLE 152
 
@@ -164,8 +165,6 @@ extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 #define D2_SIZE_T unsigned int
 #endif
 extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
-
-void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
 
 extern const unsigned int gdwBitMasks[32]; // 0x006CE268
 

@@ -18,6 +18,7 @@
 #include "D2GameFuncs.h"
 #include "D2CommonApi2.h"
 #include "D2GameDecls.h"
+#include "FogDecls.h"
 
 struct D2PoolSystemStrc;
 #define QUESTSTATEFLAG_A5Q6 40
@@ -69,8 +70,6 @@ struct D2QuestDataStrc;
 #define D2_SIZE_T unsigned int
 #endif
 extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize);                                // 0x00681EF0
-
-void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
 
 extern "C" const char gszA5Q6SourceFile[];                                                                  // 0x006E1AF0
 

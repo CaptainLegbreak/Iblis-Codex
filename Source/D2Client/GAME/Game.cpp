@@ -1014,6 +1014,7 @@ unsigned char gnClientDifficulty;                                               
 void* __stdcall SMemAlloc(unsigned int nSize, const char* szFile, int nLine, unsigned int nFlags); // 0x00413020
 
 #include "D2Warden47F930.h"
+#include "FogDecls.h"
 
 typedef void (__stdcall* AUTOMAPFN)(void* pRoom);
 
@@ -1113,13 +1114,6 @@ extern "C" __declspec(dllimport) void* __stdcall LoadLibraryExA(const char* szFi
 extern "C" __declspec(dllimport) void* __stdcall LoadAcceleratorsA(void* hInstance, const char* szTableName); // 0x006CC4A0
 
 extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize);                                // 0x00681EF0
-
-int __cdecl FOG_CreateNewPoolSystem(D2PoolSystemStrc** ppPoolSystem, const char* szName, int nSize, int nUnused); // 0x00409DD0
-
-
-
-
-
 
 void __fastcall GAME_DrawGameView(void* pArg);                                                                   // 0x0044C990
 

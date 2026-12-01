@@ -8,6 +8,7 @@
 #include "FogApi2.h"
 #include "D2CMPApi.h"
 #include "D2LanguageNames.h"
+#include "FogDecls.h"
 // build: symbol _gaszLanguageNames 0x007498B8
 struct D2PoolSystemStrc;
 extern const int gnTileTypeMappingTable[]; // 0x006EEF20
@@ -38,8 +39,6 @@ extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize);       
 #define D2_ASSERTM(expr, msg, line) D2_ASSERT(expr, line)
 
 extern "C" const char gszDrlgAnimSourceFile[];                                                              // 0x006EEF08
-
-void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
 
 static void __fastcall DRLGANIM_AllocAnimationTileGrid(D2DrlgRoomStrc* pDrlgRoom, int nAnimationSpeed, D2DrlgTileDataStrc* pTiles, int nTiles, D2DrlgGridStrc* pDrlgGrid, int nUnused);
 

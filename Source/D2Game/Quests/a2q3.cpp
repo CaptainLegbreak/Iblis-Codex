@@ -88,6 +88,7 @@ extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x0
 #include "D2GameFuncs.h"
 #include "D2CommonApi2.h"
 #include "D2ClientApi.h"
+#include "FogDecls.h"
 
 
 D2QuestDataStrc* __fastcall QUESTS_GetQuestData(D2GameStrc* pGame, int nId); // 0x00543640
@@ -198,8 +199,6 @@ D2NPCMessageTableStrc gpAct2Q3NpcMessages[6] = { // 0x0073A188
 };
 
 int gnAct2Q3NpcMessageIndices[6] = { -1, 0, 1, 2, 3, 0 }; // 0x0073A620
-
-void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
 
 void __fastcall QUESTS_StatusCyclerEx(D2GameStrc* game,D2UnitStrc* player,unsigned char id); // 0x00544190
 

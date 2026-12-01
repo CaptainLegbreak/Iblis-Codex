@@ -1,6 +1,7 @@
 #include "D2DataTbls.h"
 #include "FogApi.h"
 #include "D2LanguageNames.h"
+#include "FogDecls.h"
 // build: symbol _gaszLanguageNames 0x00749744
 
 #define FIELD_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
@@ -29,8 +30,6 @@ unsigned char* gpFieldData; // 0x0096D654
 D2CollisionFieldStrc gtCollisionField; // 0x0096D658
 extern int gnFieldXOffsets[9]; // 0x00749780
 extern int gnFieldYOffsets[9]; // 0x007497A4
-void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
-int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char* szFile, int nLine, int n0); // 0x0040B480
 #ifndef D2_SIZE_T
 #define D2_SIZE_T unsigned int
 #endif

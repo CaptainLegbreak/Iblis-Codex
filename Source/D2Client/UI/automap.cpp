@@ -37,6 +37,8 @@
 #include "D2ClientPacketTable.h"
 #include "D2ClientWardenModule.h"
 #include "D2LangDecls.h"
+#include "FogApi2.h"
+#include "FogDecls.h"
 
 #define OFFSET(T, M) ((unsigned int)&(((T*)0)->M))
 
@@ -954,13 +956,7 @@ extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x0
 extern "C" long __cdecl _time32(long* pTime); // 0x006850E6
 
 
-void __stdcall FOG_Encode14BitsToString(unsigned char* pBuffer, unsigned short nValue); // 0x006BBF40
-
 extern _iobuf* gapLogFiles[20]; // 0x0075E790
-
-extern unsigned long gadwLogOpenTick[20]; // 0x0075E7E0
-
-extern unsigned long gadwLogWriteTick[20]; // 0x0075D2F0
 
 extern D2SMemHeapStrc* gapFreeBlocks_007768B8[0x100]; // 0x007768B8
 
