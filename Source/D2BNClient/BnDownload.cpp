@@ -69,22 +69,12 @@ int __fastcall BNMESSQUEUE_SetState(int nState); // 0x00520520
 
 int __fastcall BNMESSQUEUE_GetState(D2BnStateStrc* pState); // 0x005205F0
 
-struct D2BnLogStrc
+#include "D2BnLog.h"
+
+inline D2BnLogStrc::~D2BnLogStrc()
 {
-    void* hLog;
-
-    D2BnLogStrc()
-    {
-        SLogCreate("BnetLog.txt", 0, &hLog);
-    }
-
-    ~D2BnLogStrc()
-    {
-        SLogClose(hLog);
-    }
-
-    void Write(const char* szText); // 0x00518BA0
-};
+    SLogClose(hLog);
+}
 
 extern int gbDnsPending; // 0x008818E0
 

@@ -10,10 +10,7 @@ struct D2UnitStrc;
 struct D2ClientStrc;
 
 
-struct D2ClientStrc
-{
-    void PARTYSCREEN_SendEventUpdateToClient(int nUnitGUID, unsigned char nType);                           // 0x005A5690
-};
+#include "D2GameClient.h"
 
 #include "D2GameFuncs.h"
 #include "D2CommonApi.h"
