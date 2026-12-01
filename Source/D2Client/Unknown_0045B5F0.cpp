@@ -94,7 +94,7 @@ void __stdcall DEBUG_DrawRoomTiles(D2ActiveRoomStrc* pRoom)
 
         nX -= gnAutomapOriginX + 7;
         nY -= gnAutomapOriginY;
-        D2GFX_OutputString(nX, nY, gszFormatInt_006D57BC, pTile->pCoordList->nIndex);
+        D2GFX_OutputString(nX, nY, gszFormatD, pTile->pCoordList->nIndex);
     }
 
     if (pRoom == CUNIT_GetPlayerRoom())
