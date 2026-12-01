@@ -262,15 +262,15 @@ struct D2CompositeUnitStrc;
 
 
 
-int __fastcall D2Win_10043_TEXTBOX_Destroy(D2WinControlStrc* pControl);                                     // 0x004FC960
+int __fastcall D2Win_10043_TEXTBOX_Destroy(D2WinTextBoxStrc* pControl);                                     // 0x004FC960
 
 // The *_Destroy functions below are void, but the control-destroy switch reads the eax each leaves as its
 // result, as the original did.
 typedef int (__fastcall* D2WinDestroyResultFn)(void* pArg);
 
-int __fastcall D2Win_10071_EDITBOX_Destroy(D2WinControlStrc* pControl);                                     // 0x004FDAA0
+int __fastcall D2Win_10071_EDITBOX_Destroy(D2WinEditBoxStrc* pControl);                                     // 0x004FDAA0
 
-int __fastcall BUTTON_Destroy(D2WinControlStrc* pControl);                                                  // 0x00500930
+int __fastcall BUTTON_Destroy(D2WinButtonStrc* pControl);                                                  // 0x00500930
 
 void __fastcall D2COMP_DrawCompositeShadow(D2CompositeUnitStrc* pCompositeUnit);                                          // 0x00503A50
 
@@ -284,17 +284,17 @@ int __fastcall D2COMP_DrawCompositeLabel(D2CompositeUnitStrc* unit); // 0x005058
 
 int __fastcall D2COMP_DrawCompositeHover(D2CompositeUnitStrc* pCompositeUnit); // 0x00505A80
 
-int __fastcall SMACK_Destroy(D2WinControlStrc* pControl);                                                   // 0x00506A40
+int __fastcall SMACK_Destroy(D2WinSmackStrc* pControl);                                                   // 0x00506A40
 
 void __fastcall WREGISTER_RegisterCommands(void* hWnd, D2WinCommandRegisterStrc* pCommandRegister, unsigned int nCommands); // 0x00506DA0
 
 void __fastcall WREGISTER_UnregisterCommands(void* hWnd, D2WinCommandRegisterStrc* pCommandRegister, unsigned int nCommands); // 0x00506E00
 
-int __fastcall LIST_Destroy(D2WinControlStrc* pControl);                                                    // 0x00506E60
+int __fastcall LIST_Destroy(D2WinListStrc* pControl);                                                    // 0x00506E60
 
-int __fastcall ACCOUNTLIST_Destroy(D2WinControlStrc* pControl);                                             // 0x00507AF0
+int __fastcall ACCOUNTLIST_Destroy(D2WinAccountListStrc* pControl);                                             // 0x00507AF0
 
-void __fastcall PROGRESSBAR_Destroy(void* pArg);                                                                    // 0x00507DB0
+int __fastcall PROGRESSBAR_Destroy(D2WinControlStrc* pControl);                                                                    // 0x00507DB0
 
 void __fastcall SCROLLBAR_Destroy(D2WinScrollBarStrc* pScrollBar);                                                     // 0x00507EE0
 
@@ -803,27 +803,27 @@ int __stdcall CONTROL_Destroy(D2WinControlStrc** ppControl)
     switch (pControl->eType)
     {
     case D2WIN_TEXTBOX:
-        nResult = D2Win_10043_TEXTBOX_Destroy(pControl);
+        nResult = D2Win_10043_TEXTBOX_Destroy(static_cast<D2WinTextBoxStrc*>(pControl));
         *ppControl = 0;
         break;
 
     case D2WIN_EDITBOX:
-        nResult = D2Win_10071_EDITBOX_Destroy(pControl);
+        nResult = D2Win_10071_EDITBOX_Destroy(static_cast<D2WinEditBoxStrc*>(pControl));
         *ppControl = 0;
         break;
 
     case D2WIN_IMAGE:
-        nResult = ((D2WinDestroyResultFn)&IMAGE_Destroy)(pControl);
+        nResult = IMAGE_Destroy(pControl);
         *ppControl = 0;
         break;
 
     case D2WIN_IMAGE2:
-        nResult = ((D2WinDestroyResultFn)&IMAGE2_Destroy)(pControl);
+        nResult = IMAGE2_Destroy(pControl);
         *ppControl = 0;
         break;
 
     case D2WIN_ANIMIMAGE:
-        nResult = ((D2WinDestroyResultFn)&ANIMIMAGE_Destroy)(pControl);
+        nResult = ANIMIMAGE_Destroy(pControl);
         *ppControl = 0;
         break;
 
@@ -833,32 +833,32 @@ int __stdcall CONTROL_Destroy(D2WinControlStrc** ppControl)
         break;
 
     case D2WIN_BUTTON:
-        nResult = BUTTON_Destroy(pControl);
+        nResult = BUTTON_Destroy(static_cast<D2WinButtonStrc*>(pControl));
         *ppControl = 0;
         break;
 
     case D2WIN_LIST:
-        nResult = LIST_Destroy(pControl);
+        nResult = LIST_Destroy(static_cast<D2WinListStrc*>(pControl));
         *ppControl = 0;
         break;
 
     case D2WIN_TIMER:
-        nResult = ((D2WinDestroyResultFn)&TIMER_Destroy)(pControl);
+        nResult = TIMER_Destroy(pControl);
         *ppControl = 0;
         break;
 
     case D2WIN_SMACK:
-        nResult = SMACK_Destroy(pControl);
+        nResult = SMACK_Destroy(static_cast<D2WinSmackStrc*>(pControl));
         *ppControl = 0;
         break;
 
     case D2WIN_PROGRESSBAR:
-        nResult = ((D2WinDestroyResultFn)&PROGRESSBAR_Destroy)(pControl);
+        nResult = PROGRESSBAR_Destroy(pControl);
         *ppControl = 0;
         break;
 
     case D2WIN_ACCOUNTLIST:
-        nResult = ACCOUNTLIST_Destroy(pControl);
+        nResult = ACCOUNTLIST_Destroy(static_cast<D2WinAccountListStrc*>(pControl));
         *ppControl = 0;
         break;
 

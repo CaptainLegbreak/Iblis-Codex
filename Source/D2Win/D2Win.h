@@ -137,13 +137,13 @@ extern unsigned char gabDarkBlendPalette[65536]; // 0x00831B68
 int __cdecl D2Win_10185_CheckCharMpq(); // 0x004FAC90
 int __fastcall PALETTE_LoadActPalette(unsigned char nAct); // 0x004FB480
 void __fastcall TEXTBOX_SetSmallGap(int nValue); // 0x004FB590
-void __fastcall IMAGE_Destroy(void* pArg); // 0x004FD0F0
-void __fastcall IMAGE2_Destroy(void* pArg); // 0x004FD100
-void __fastcall TIMER_Destroy(void* pArg); // 0x004FD820
+int __fastcall IMAGE_Destroy(D2WinControlStrc* pControl); // 0x004FD0F0
+int __fastcall IMAGE2_Destroy(D2WinControlStrc* pControl); // 0x004FD100
+int __fastcall TIMER_Destroy(D2WinControlStrc* pControl); // 0x004FD820
 int __fastcall EDITBOX_HandleChar(D2WinEditBoxStrc* pEditBox, char nChar); // 0x004FEAE0
 int __fastcall EDITBOX_HandleKeyDown(D2WinEditBoxStrc* ptEditData, char nKey); // 0x004FF050
 int __fastcall EDITBOX_SetAnsiText(D2WinControlStrc* pControl, const char* szText); // 0x004FFE10
-void __fastcall ANIMIMAGE_Destroy(void* pArg); // 0x00500300
+int __fastcall ANIMIMAGE_Destroy(D2WinControlStrc* pControl); // 0x00500300
 void __fastcall BUTTON_SimulateClick(SMSGHANDLER_PARAMS* pMsg); // 0x00500AB0
 void __stdcall FONT_UnloadFonts(); // 0x005015F0
 void __fastcall D2Win_10115_FONT(); // 0x00502C60
@@ -152,7 +152,7 @@ void __cdecl D2COMP_LoadItemPalettes(); // 0x00505550
 int __stdcall SMACK_Decode(D2WinSmackStrc* pSmack, const char* szFileName, int nVersion); // 0x00506910
 void __stdcall LIST_LoadPentspinCellfile(); // 0x005070D0
 void __stdcall LIST_UnloadPentspinCellfile(); // 0x00507140
-void __fastcall PROGRESSBAR_Destroy(void* pArg); // 0x00507DB0
+int __fastcall PROGRESSBAR_Destroy(D2WinControlStrc* pControl); // 0x00507DB0
 int __fastcall SCROLLBAR_HandleMouseWheel(SMSGHANDLER_PARAMS* pMsg, D2WinScrollBarStrc* ptScrollbarData, int nWheelDelta); // 0x00508030
 int __stdcall POPUP_Destroy(); // 0x005085A0
 int __stdcall POPUP_IsActive(); // 0x005085C0
