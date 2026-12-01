@@ -1133,7 +1133,7 @@ void __fastcall QUESTS_SendCurrentFlags(D2GameStrc* pGame, D2ClientStrc* pClient
     D2GAME_PACKETS_SendPacket0x29(pClient, &packet29);
 }
 
-static inline int sub_00544590_CheckMonStatsFlag(int nMonsterId, int nFlag)
+static inline int QUESTS_CheckMonStatsFlag(int nMonsterId, int nFlag)
 {
     D2MonStatsTxt* pMonStatsTxtRecord = 0;
     if (nMonsterId >= 0 && nMonsterId < sgptDataTables->nMonStatsTxtRecordCount)
@@ -1159,7 +1159,7 @@ int __fastcall QUESTS_ActiveCycler(D2GameStrc* pGame, D2UnitStrc* hPlayer, D2Uni
     D2_ASSERT(nNPCType == 1, 2029);
 
     const int nNpcId = pNPC->dwClassId;
-    if (!sub_00544590_CheckMonStatsFlag(nNpcId, 9))
+    if (!QUESTS_CheckMonStatsFlag(nNpcId, 9))
     {
         return 0;
     }

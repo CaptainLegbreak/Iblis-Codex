@@ -1601,7 +1601,7 @@ void __fastcall SKILLS_ResetSkillsAndRefundPoints(D2GameStrc* pGame, D2UnitStrc*
     D2GAME_UpdatePlayerItems(pGame, pUnit, 1);
 }
 
-static inline unsigned int sub_0056CBA0_GetUnitType(D2UnitStrc* pUnit)
+static inline unsigned int SKILLS_GetUnitTypeInline(D2UnitStrc* pUnit)
 {
     if (!pUnit)
     {
@@ -1610,7 +1610,7 @@ static inline unsigned int sub_0056CBA0_GetUnitType(D2UnitStrc* pUnit)
     return pUnit->dwUnitType;
 }
 
-static inline int sub_0056CBA0_GetUnitId(D2UnitStrc* pUnit)
+static inline int SKILLS_GetUnitIdInline(D2UnitStrc* pUnit)
 {
     if (!pUnit)
     {
@@ -1980,7 +1980,7 @@ int __fastcall SKILLS_SrvSt03_Unsummon(D2GameStrc* game, D2UnitStrc* unit, int s
     D2UnitStrc* target = SUNIT_GetTargetUnit(game, unit);
     if (!target)
         return 0;
-    if (sub_0056CBA0_GetUnitType(target) != 1)
+    if (SKILLS_GetUnitTypeInline(target) != 1)
         return 0;
     if (!unit)
         return 0;
@@ -1996,7 +1996,7 @@ int __fastcall SKILLS_SrvSt03_Unsummon(D2GameStrc* game, D2UnitStrc* unit, int s
     D2SkillStrc* skill = UNITS_GetUsedSkill(unit);
     if (!skill)
         return 0;
-    SKILLS_SetParam1(skill, sub_0056CBA0_GetUnitId(target));
+    SKILLS_SetParam1(skill, SKILLS_GetUnitIdInline(target));
     return 1;
 }
 
@@ -3788,7 +3788,7 @@ void __fastcall SKILLS_StunMonster(D2GameStrc* pGame, D2UnitStrc* pUnused, D2Uni
     }
 }
 
-static inline int sub_0056F1F0_DrainTargetItemDurability(D2GameStrc* pGame, D2UnitStrc* pUnit)
+static inline int SKILLS_DrainTargetItemDurability(D2GameStrc* pGame, D2UnitStrc* pUnit)
 {
     D2UnitStrc* pTarget = SUNIT_GetTargetUnit(pGame, pUnit);
     if (!pTarget)
@@ -3898,7 +3898,7 @@ int __fastcall SKILLS_SrvDo002_Kick_PowerStrike_MonIceSpear_Impale_Bash_Stun_Con
         pUnit->dwFlags |= 0x40;
     }
 
-    return sub_0056F1F0_DrainTargetItemDurability(pGame, pUnit);
+    return SKILLS_DrainTargetItemDurability(pGame, pUnit);
 }
 
 // 0x00570530

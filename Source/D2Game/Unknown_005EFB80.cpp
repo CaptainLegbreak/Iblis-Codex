@@ -6397,7 +6397,7 @@ void __fastcall AITHINK_Fn063_GargoyleTrap(D2GameStrc* pGame, D2UnitStrc* pUnit,
     AITACTICS_IdleInNeutralMode(pGame, pUnit, AI_PARAM(pGame, pMonStatsTxt, 3));
 }
 
-static inline int sub_00451F50(D2UnitStrc* pUnit)
+static inline int UNITS_GetUnitId(D2UnitStrc* pUnit)
 {
     if (!pUnit)
     {
@@ -6406,7 +6406,7 @@ static inline int sub_00451F50(D2UnitStrc* pUnit)
     return pUnit->dwUnitId;
 }
 
-static inline int sub_0044BE50(D2UnitStrc* pUnit)
+static inline int UNITS_GetUnitType(D2UnitStrc* pUnit)
 {
     if (!pUnit)
     {
@@ -6435,8 +6435,8 @@ void __fastcall AITHINK_Fn065_FetishShaman(D2GameStrc* pGame, D2UnitStrc* pUnit,
     {
         D2AiCmdStrc aiCmd;
         aiCmd.nCmdParam[0] = 1;
-        aiCmd.nCmdParam[1] = sub_00451F50(pTarget);
-        aiCmd.nCmdParam[2] = sub_0044BE50(pTarget);
+        aiCmd.nCmdParam[1] = UNITS_GetUnitId(pTarget);
+        aiCmd.nCmdParam[2] = UNITS_GetUnitType(pTarget);
         AIGENERAL_AllocCommandsForMinions(pGame, pUnit, &aiCmd);
         AITACTICS_UseSkill(pGame, pUnit, pMonStatsTxt->nSkillMode[0], pMonStatsTxt->nSkill[0], pTarget, 0, 0);
         return;

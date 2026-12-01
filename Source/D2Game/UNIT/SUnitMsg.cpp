@@ -268,7 +268,7 @@ static inline D2StatesTxt* SKILLS_GetStatesTxtRecord(int id) { if (id < 0 || id 
 
 static inline D2ItemStatCostTxt* SKILLS_GetItemStatCostTxtRecord(int id) { if (id < 0 || id >= sgptDataTables->nItemStatCostTxtRecordCount) return 0; return &sgptDataTables->pItemStatCostTxt[id]; }
 
-static inline int sub_GetUnitTypeOrInvalid(D2UnitStrc* pUnit) { if (!pUnit) return UNIT_INVALID; return pUnit->dwUnitType; }
+static inline int UNITS_GetUnitType(D2UnitStrc* pUnit) { if (!pUnit) return UNIT_INVALID; return pUnit->dwUnitType; }
 
 // 0x00570E30
 void __fastcall D2GAME_STATES_SendUnitStates(D2UnitStrc* pUnit, D2ClientStrc* pClient)
@@ -282,7 +282,7 @@ void __fastcall D2GAME_STATES_SendUnitStates(D2UnitStrc* pUnit, D2ClientStrc* pC
     memcpy(nFlags, pFlags, sizeof(unsigned int) * nTotalStatFlagCount);
     D2GSPacketSrvAA packetAA;
     packetAA.nHeader = 0xAA;
-    packetAA.nUnitType = sub_GetUnitTypeOrInvalid(pUnit);
+    packetAA.nUnitType = UNITS_GetUnitType(pUnit);
     packetAA.nUnitId = pUnit->dwUnitId;
     BITMANIP_Initialize(&bitBuffer, packetAA.pStream, 244);
     int i = 0;

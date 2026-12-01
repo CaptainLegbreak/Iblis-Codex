@@ -1105,7 +1105,7 @@ inline unsigned __int64 SEED_RollRandomNumber(D2SeedStrc* pSeed)
     return lSeed;
 }
 
-static inline int sub_0044BE50(D2UnitStrc* pUnit)
+static inline int UNITS_GetUnitType(D2UnitStrc* pUnit)
 {
     if (!pUnit)
     {
@@ -1140,7 +1140,7 @@ int __stdcall SKILLITEM_EventFunc07_Knockback(D2UnitStrc* pUnit, D2UnitStrc* pDe
     }
 
     int nChance = 64;
-    if (sub_0044BE50(pDefender) == UNIT_MONSTER)
+    if (UNITS_GetUnitType(pDefender) == UNIT_MONSTER)
     {
         D2MonStats2Txt* pMonStats2TxtRecord = UNITS_GetMonStats2TxtRecordFromMonsterId(UNITS_GetWeaponClass(pDefender));
         if (pMonStats2TxtRecord)
@@ -1275,7 +1275,7 @@ int __fastcall SKILLITEM_EventFunc13_DamageToMana(D2GameStrc* pGame, int nEvent,
 // 0x005C09E0
 int __fastcall SKILLITEM_EventFunc31_Reanimate(D2GameStrc* pGame, int nEvent, D2UnitStrc* pAttacker, D2UnitStrc* pUnit, D2DamageStrc* pDamage, int nSkillId, int nSkillLevel)
 {
-    if (!pAttacker || !pUnit || sub_0044BE50(pUnit) != UNIT_MONSTER)
+    if (!pAttacker || !pUnit || UNITS_GetUnitType(pUnit) != UNIT_MONSTER)
     {
         return 0;
     }
@@ -1298,7 +1298,7 @@ int __fastcall SKILLITEM_EventFunc31_Reanimate(D2GameStrc* pGame, int nEvent, D2
 
     while (pAttacker)
     {
-        if (sub_0044BE50(pAttacker) == UNIT_PLAYER)
+        if (UNITS_GetUnitType(pAttacker) == UNIT_PLAYER)
         {
             const int nOwnerId = pAttacker->dwUnitId;
             // volatile only makes these reloads come from the stack copies of the register parameters, as the original does.

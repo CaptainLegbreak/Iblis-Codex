@@ -2028,7 +2028,7 @@ D2StatListStrc* __fastcall OBJMODE_ApplyShrineCurse(D2UnitStrc* pUnit, D2UnitStr
     return SKILLS_ApplyStateEffect(&curse);
 }
 
-static inline D2CharStatsTxt* sub_00583740_GetCharStatsRecord(int nClassId)
+static inline D2CharStatsTxt* OBJMODE_GetCharStatsTxtRecord(int nClassId)
 {
     return (nClassId >= 0 && nClassId < sgptDataTables->nCharStatsTxtRecordCount) ? &sgptDataTables->pCharStatsTxt[nClassId] : 0;
 }
@@ -3847,7 +3847,7 @@ static void __stdcall OBJMODE_GetToHitPercentage(int* pToHit, int nSkillLevel, D
     const int nUnitType = !pUnit ? 6 : pUnit->dwUnitType;
     if (nUnitType == 0)
     {
-        D2CharStatsTxt* pCharStatsTxtRecord = sub_00583740_GetCharStatsRecord(pUnit->dwClassId);
+        D2CharStatsTxt* pCharStatsTxtRecord = OBJMODE_GetCharStatsTxtRecord(pUnit->dwClassId);
 
         if (pCharStatsTxtRecord)
         {

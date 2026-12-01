@@ -677,12 +677,12 @@ int __fastcall SKILLS_SrvDo020_StaticField(D2GameStrc* pGame, D2UnitStrc* pUnit,
 
 union D2SeedStrc;
 
-static inline int sub_00451F50(D2UnitStrc* pUnit)
+static inline int UNITS_GetUnitId(D2UnitStrc* pUnit)
 {
     return !pUnit ? -1 : pUnit->dwUnitId;
 }
 
-static inline int sub_0044BE50(D2UnitStrc* pUnit)
+static inline int UNITS_GetUnitType(D2UnitStrc* pUnit)
 {
     return !pUnit ? 6 : pUnit->dwUnitType;
 }
@@ -699,7 +699,7 @@ int __fastcall SKILLS_SrvDo021_Telekinesis(D2GameStrc* pGame, D2UnitStrc* pUnit,
     pUnit->dwFlags |= 0x40;
     int nItemStatus = 0;
     int nResult;
-    const int nTargetType = sub_0044BE50(pTarget);
+    const int nTargetType = UNITS_GetUnitType(pTarget);
     switch (nTargetType)
     {
     case 0:
@@ -739,11 +739,11 @@ int __fastcall SKILLS_SrvDo021_Telekinesis(D2GameStrc* pGame, D2UnitStrc* pUnit,
             SUNIT_AttachSound(pUnit, 0x13, pUnit);
             return 1;
         }
-        D2GAME_PickupItem(pGame, pUnit, sub_00451F50(pTarget), &nItemStatus);
+        D2GAME_PickupItem(pGame, pUnit, UNITS_GetUnitId(pTarget), &nItemStatus);
         return 1;
     case 2:
         {
-            OBJECTS_OperateHandler(pGame, pUnit, sub_0044BE50(pTarget), sub_00451F50(pTarget), &nResult);
+            OBJECTS_OperateHandler(pGame, pUnit, UNITS_GetUnitType(pTarget), UNITS_GetUnitId(pTarget), &nResult);
         }
         break;
     }

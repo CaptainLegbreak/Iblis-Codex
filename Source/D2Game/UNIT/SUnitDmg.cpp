@@ -1539,7 +1539,7 @@ static inline D2MonStatsTxt* SUNITDMG_GetMonStatsTxtRecordFromUnit(D2UnitStrc* p
     return 0;
 }
 
-static __forceinline int sub_0057C420_GetConvertedUnitType(D2UnitStrc* pAttacker)
+static __forceinline int SUNITDMG_GetConvertedUnitType(D2UnitStrc* pAttacker)
 {
     const int nTypeValue = !pAttacker ? 6 : pAttacker->dwUnitType;
     int nUnitType = nTypeValue;
@@ -1599,7 +1599,7 @@ static void __stdcall SUNITDMG_ApplyLeech(D2UnitStrc* pDefender, D2UnitStrc* pAt
     }
     else if (!pAttacker || pAttacker->dwUnitType != UNIT_MONSTER || !MONSTERS_GetHirelingTypeId(pAttacker))
     {
-        if (sub_0057C420_GetConvertedUnitType(pAttacker))
+        if (SUNITDMG_GetConvertedUnitType(pAttacker))
         {
             const int nMana = STATLIST_UnitGetStatValue(pDefender, STAT_MANA, 0);
             const int nStamina = STATLIST_UnitGetStatValue(pDefender, STAT_STAMINA, 0);
@@ -3162,7 +3162,7 @@ int __fastcall SUNITDMG_SetMissileDamageFlagsForNearbyUnits(D2GameStrc* pGame, D
     return bResult;
 }
 
-static inline int sub_0044BE50(D2UnitStrc* pUnit)
+static inline int UNITS_GetUnitType(D2UnitStrc* pUnit)
 {
     if (!pUnit)
     {
@@ -3213,7 +3213,7 @@ unsigned short __fastcall SUNITDMG_GetResultFlags(D2GameStrc* pGame, D2UnitStrc*
         break;
     }
 
-    int nRange = sub_0044BE50(pAttacker) == UNIT_MONSTER ? 3 : 1;
+    int nRange = UNITS_GetUnitType(pAttacker) == UNIT_MONSTER ? 3 : 1;
     if (nRangeOffset)
     {
         nRange -= UNITS_GetMeleeRange(pAttacker) + nRangeOffset;

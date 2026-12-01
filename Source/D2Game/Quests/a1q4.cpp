@@ -1520,7 +1520,7 @@ int __fastcall OBJECTS_OperateFunction09_Monolith(D2ObjOperateFnStrc* pOp,int nO
  return 0;
 }
 
-static inline D2BitBufferStrc* sub_00593AF0_GetPlayerQuestFlags(D2GameStrc* pGame, D2UnitStrc* pPlayer)
+static inline D2BitBufferStrc* ACT1Q4_GetPlayerQuestFlags(D2GameStrc* pGame, D2UnitStrc* pPlayer)
 {
     return UNITS_GetPlayerData(pPlayer)->pQuestData[pGame->nDifficulty];
 }
@@ -1544,7 +1544,7 @@ int __fastcall OBJECTS_OperateFunction12_InifussTree(D2ObjOperateFnStrc* pOp, in
 
     D2BitBufferStrc* pQuestFlags;
     if (pOp->hObject && pOp->hObject->dwAnimMode != OBJMODE_NEUTRAL
-        || QUESTRECORD_GetQuestState(pQuestFlags = sub_00593AF0_GetPlayerQuestFlags(pOp->pGame, pOp->hPlayer), 4, 0) == 1
+        || QUESTRECORD_GetQuestState(pQuestFlags = ACT1Q4_GetPlayerQuestFlags(pOp->pGame, pOp->hPlayer), 4, 0) == 1
         || QUESTRECORD_GetQuestState(pQuestFlags, 4, 1) == 1)
     {
         return 0;

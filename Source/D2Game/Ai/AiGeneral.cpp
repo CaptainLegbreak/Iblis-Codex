@@ -58,7 +58,7 @@ typedef int (__stdcall* FARPROC)();
 extern "C" __declspec(dllimport) int __stdcall IsBadCodePtr(FARPROC lpfn);                                  // 0x006CC34C
 
 
-static inline int sub_GetUnitTypeOrInvalid(D2UnitStrc* pUnit)
+static inline int UNITS_GetUnitType(D2UnitStrc* pUnit)
 {
     if (!pUnit)
         return UNIT_INVALID;
@@ -67,7 +67,7 @@ static inline int sub_GetUnitTypeOrInvalid(D2UnitStrc* pUnit)
 
 static __forceinline D2AiControlStrc* AIGENERAL_GetAiControlFromUnit(D2UnitStrc* pUnit)
 {
-    if (!pUnit || sub_GetUnitTypeOrInvalid(pUnit) != UNIT_MONSTER)
+    if (!pUnit || UNITS_GetUnitType(pUnit) != UNIT_MONSTER)
         return 0;
     if (!pUnit->pMonsterData)
         return 0;
@@ -552,7 +552,7 @@ void __fastcall AIGENERAL_AllocMinionList(D2GameStrc* pGame, D2UnitStrc* pUnit, 
 void __fastcall AIGENERAL_FreeMinionList(D2UnitStrc* pUnit)
 {
     D2UnitStrc* pOwner = AIGENERAL_GetMinionOwner(pUnit);
-    if (!pOwner || sub_GetUnitTypeOrInvalid(pOwner) != UNIT_MONSTER)
+    if (!pOwner || UNITS_GetUnitType(pOwner) != UNIT_MONSTER)
         return;
 
     D2AiControlStrc* pOwnerControl = AIGENERAL_GetAiControlFromUnit(pOwner);
@@ -565,7 +565,7 @@ void __fastcall AIGENERAL_FreeMinionList(D2UnitStrc* pUnit)
         if (pList->dwMinionGUID == nUnitGUID)
         {
             D2UnitStrc* pMinion = SUNIT_GetServerUnit(pGame, UNIT_MONSTER, pList->dwMinionGUID);
-            if (sub_GetUnitTypeOrInvalid(pMinion) == UNIT_MONSTER)
+            if (UNITS_GetUnitType(pMinion) == UNIT_MONSTER)
             {
                 D2AiControlStrc* pMinionControl = AIGENERAL_GetAiControlFromUnit(pMinion);
                 pMinionControl->dwOwnerGUIDEx = -1;
@@ -593,7 +593,7 @@ void __fastcall AIGENERAL_DetachOwnedMinions(D2UnitStrc* pUnit)
  if(!control || !control->pGame) return;
  D2UnitStrc* owner=SUNIT_GetServerUnit(control->pGame,control->dwOwnerTypeEx,control->dwOwnerGUIDEx);
  if(!owner || owner!=pUnit) return;
- const int ownerType=sub_GetUnitTypeOrInvalid(owner);
+ const int ownerType=UNITS_GetUnitType(owner);
  if(ownerType!=UNIT_MONSTER) return;
  D2AiControlStrc* ownerControl=AIGENERAL_GetAiControlFromUnit(owner);
  D2MinionListStrc* node=ownerControl->pMinionList;
@@ -601,7 +601,7 @@ void __fastcall AIGENERAL_DetachOwnedMinions(D2UnitStrc* pUnit)
  while(node) {
   D2MinionListStrc* next=node->pNext;
   D2UnitStrc* minion=SUNIT_GetServerUnit(game,UNIT_MONSTER,node->dwMinionGUID);
-  const int type=sub_GetUnitTypeOrInvalid(minion);
+  const int type=UNITS_GetUnitType(minion);
   if(type==UNIT_MONSTER) {
    D2AiControlStrc* minionControl=AIGENERAL_GetAiControlFromUnit(minion);
    minionControl->dwOwnerGUIDEx=-1;

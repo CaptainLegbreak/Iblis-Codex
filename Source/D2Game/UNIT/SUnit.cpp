@@ -1375,7 +1375,7 @@ void __fastcall D2GAME_SetSparkChest(D2UnitStrc* pUnit, unsigned char nSparkChes
     pUnit->bSparkChest = nSparkChest;
 }
 
-inline int sub_0044BE50(D2UnitStrc* pUnit)
+inline int UNITS_GetUnitType(D2UnitStrc* pUnit)
 {
     return pUnit ? pUnit->dwUnitType : UNIT_INVALID;
 }
@@ -1503,7 +1503,7 @@ int __fastcall SUNIT_AreUnitsHostile(D2GameStrc* pGame, D2UnitStrc* pUnit, D2Uni
     }
 
     D2UnitStrc* i = pTarget;
-    while (sub_0044BE50(i) == 1)
+    while (UNITS_GetUnitType(i) == 1)
     {
         D2UnitStrc* pOwner = AIGENERAL_GetMinionOwner(i);
         if (!pOwner || pOwner == i)
@@ -1592,7 +1592,7 @@ static void __stdcall SUNIT_UpdateAlignmentRegion(D2UnitStrc* pUnit, int nAlignm
     }
 }
 
-static inline D2MonsterDataStrc* sub_00554670_GetMonsterData(D2UnitStrc* pUnit)
+static inline D2MonsterDataStrc* SUNIT_GetMonsterDataInline(D2UnitStrc* pUnit)
 {
     if (pUnit && pUnit->dwUnitType == UNIT_MONSTER)
     {
@@ -1681,7 +1681,7 @@ void __fastcall SUNIT_SynchronizeRoomClients(D2GameStrc* pGame, D2UnitStrc* pUni
     const int nUnitType = pUnit ? pUnit->dwUnitType : UNIT_INVALID;
     if (nUnitType == UNIT_MONSTER)
     {
-        D2MonsterDataStrc* pMonsterData = sub_00554670_GetMonsterData(pUnit);
+        D2MonsterDataStrc* pMonsterData = SUNIT_GetMonsterDataInline(pUnit);
         if (pMonsterData)
         {
             pMonsterData->pVision = 0;
