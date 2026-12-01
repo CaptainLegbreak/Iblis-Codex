@@ -935,30 +935,20 @@ void __fastcall D2Win_10131_GetTextDimensions(const Unicode* pText, int* pWidth,
 // Returns whether the font can draw a character: 0 for the colour-code prefix 0xFF, else the character's bit in its
 // row of gaFontCharValidBits.
 // 0x00502550
-unsigned int __fastcall FONT_IsCharValid(unsigned char nCharCode)
+unsigned int __fastcall FONT_IsCharValid(char nCharCode)
 {
-    if (Unicode(nCharCode).isPipe())
+    if (Unicode((unsigned char)nCharCode).isPipe())
     {
         return 0;
     }
 
-    // stands for the original not knowing the character's range: it masks the row with 7 and checks it against 8 (the identical arms, the identical-arm if and the __assume keep that shape)
-    const unsigned int nRowChar = nCharCode ? nCharCode : nCharCode;
-    const unsigned int dwOffset = (nRowChar >> 5) & 7;
+    // Shape from Diablo II Hausos 1.00, MIT (D2WinFontIsValidChar): the character is a signed char, and the row is
+    // found by division and remainder, which is why the original still checks the row against 8.
+    const unsigned int dwOffset = (unsigned int)nCharCode / 32 % 8;
     D2_ASSERT(dwOffset < 8, 0x4D8);
-    const int nShift = nCharCode % 32;
-    unsigned int dwWord = gaFontCharValidBits[dwOffset];
-    if (dwOffset)
-    {
-        dwWord >>= nShift;
-    }
-    else
-    {
-        dwWord >>= nShift;
-    }
-    const int nBits = (unsigned char)dwWord;
-    __assume(nBits != 0x80000000);
-    return nBits & 1;
+    if ((gaFontCharValidBits[dwOffset] >> ((unsigned char)nCharCode % 32)) & 1)
+        return 1;
+    return 0;
 }
 
 // 0x005025C0

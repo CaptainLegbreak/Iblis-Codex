@@ -806,26 +806,29 @@ void __fastcall DIALOG_DestroyDialog(void* pRes)
 void __fastcall DIALOG_DrawDialog(D2ClientDialogStrc* pDialog)
 {
     D2_ASSERT(pDialog, 0x48E);
+    // Shape from Diablo II Hausos 1.00, MIT (UIDialogDraw): the function works on a second pointer set after the
+    // assert. With it nLineX gets ebx and nLineY stays in its stack slot, as in the original.
+    D2ClientDialogStrc* pDlg = pDialog;
 
     D2GfxDataStrc tContext;
     memset(&tContext, 0, sizeof(tContext));
 
-    ++pDialog->nState;
+    ++pDlg->nState;
 
     tContext.nDirection = 0;
     D2RectStrc tRect;
-    tRect.nTop = pDialog->nY;
-    tRect.nLeft = pDialog->nX;
-    tRect.nRight = pDialog->nX + pDialog->nWidth - 1;
-    tRect.nBottom = pDialog->nY + pDialog->nHeight - 1;
+    tRect.nTop = pDlg->nY;
+    tRect.nLeft = pDlg->nX;
+    tRect.nRight = pDlg->nX + pDlg->nWidth - 1;
+    tRect.nBottom = pDlg->nY + pDlg->nHeight - 1;
 
-    if (pDialog->bDrawCel)
+    if (pDlg->bDrawCel)
     {
-        if (pDialog->pCelFile)
+        if (pDlg->pCelFile)
         {
-            tContext.pCelFile = pDialog->pCelFile;
+            tContext.pCelFile = pDlg->pCelFile;
             tContext.nFrame = 0;
-            TEXTURE_CelDraw(&tContext, pDialog->nX, pDialog->nY + pDialog->nHeight, -1, 5, 0);
+            TEXTURE_CelDraw(&tContext, pDlg->nX, pDlg->nY + pDlg->nHeight, -1, 5, 0);
         }
     }
     else
@@ -834,7 +837,7 @@ void __fastcall DIALOG_DrawDialog(D2ClientDialogStrc* pDialog)
         UI_DrawRectangleBorder(&tRect);
     }
 
-    for (D2DialogWidgetNodeStrc* pNode = pDialog->pWidgets; pNode; pNode = pNode->pNext)
+    for (D2DialogWidgetNodeStrc* pNode = pDlg->pWidgets; pNode; pNode = pNode->pNext)
     {
         if (pNode->pWidget)
         {
@@ -844,29 +847,21 @@ void __fastcall DIALOG_DrawDialog(D2ClientDialogStrc* pDialog)
 
     const int nOldFont = D2Win_10127_SetFont(1);
     int nOffsetY = 0;
-    for (int i = 0; i < pDialog->nLines; ++i)
+    for (int i = 0; i < pDlg->nLines; ++i)
     {
-        D2DialogLineStrc* pLine = &pDialog->pLines[i];
+        D2DialogLineStrc* pLine = &pDlg->pLines[i];
         int nColor = pLine->nType;
         D2Win_10127_SetFont(pLine->nFont);
-        int nLineY = pDialog->nY;
-        // volatile: what it changes is which of nLineY and nLineX gets ebx. Read through the cast,
-        // nOffsetY is not a register candidate, so this block references six candidates and not
-        // seven; a variable's priority here is its uses times that number, nLineY has more uses in
-        // this block and nLineX more after it, and with six nLineX comes out ahead by 4 and takes
-        // ebx with nLineY kept in its stack slot, as in the original (with seven it is the reverse).
-        // 18 plain forms of the two sums and their declarations leave the count at seven.
-        nLineY += *(volatile int*)&nOffsetY;
-        nLineY += pLine->nHeight;
-        const int nLineX = pLine->nX + pDialog->nX;
-        if (pDialog->nHover == i)
+        const int nLineX = pLine->nX + pDlg->nX;
+        const int nLineY = pLine->nHeight + nOffsetY + pDlg->nY;
+        if (pDlg->nHover == i)
         {
-            if (pDialog->nMode == 1)
+            if (pDlg->nMode == 1)
             {
                 nColor = 3;
             }
 
-            if (pDialog->nMode == 2)
+            if (pDlg->nMode == 2)
             {
                 tContext.pCelFile = UI_GetFocusCel();
                 tContext.nFrame = gnSelectionFrame % 7;

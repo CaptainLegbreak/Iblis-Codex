@@ -161,7 +161,13 @@ ASSUME_RE = re.compile(r'\b(%s)\b' % '|'.join(ASSUME_MACROS))
 # original's bytes, so the source had them.
 # 0x5852E0 OBJMODE_MainObeliskHandler (D2Game ObjMode.cpp), case 2: the original loads hObject->dwAnimMode at 0x58534C
 # and never reads the register again. The load is what is left of a test whose two arms compiled to the same code.
-ARMS_ORIGINAL = {0x0044CD70, 0x0044EFA0, 0x006BD780, 0x005E3930, 0x005852E0}
+# 0x5AF170 MISSMODE_SrvDo16_FrozenOrbNova (D2Game MissMode.cpp): the negated Y is set in a nested branch whose three
+# arms all say `nNegY = -nNewY`. The shape is from Diablo II Hausos 1.00 (MIT), a byte-identical 1.00 under VC6, which
+# has the same branch in the same spot (MissModeModeFrozenOrbNova); so two compilers ten years apart both need a
+# branch there, and the source had one. In 1.14d a single `if (nNewY > 0)` with two equal arms gives the same bytes,
+# a branch on nNewX alone does not, and no branch is 4 of 88 instructions off (73 plain forms). Until 2026-11-30 an
+# empty loop stood there and the function was in DEAD_ORIGINAL.
+ARMS_ORIGINAL = {0x0044CD70, 0x0044EFA0, 0x006BD780, 0x005E3930, 0x005852E0, 0x005AF170}
 # A volatile local the original had. 0x4027C0 LOGMANAGER_DbgHelpThreadProc (Fog, the /GL crash-handler run) begins
 # `mov dword ptr [ebp-4],0; mov eax,[ebp-4]` with eax then unused, before the call to the thread-name helper. About 80
 # plain forms (in its /EHa file, in the /GL unit and in a standalone cl /GL + link /LTCG build) delete a read nobody
@@ -199,26 +205,28 @@ def unused_computation(b):
 
 
 # An unused computation that stands for one the original had, whose only use its release build compiled out (the user
-# left the choice to lane 13, 2026-11-30). In 0x4F82D0 CMNSUBTILE_DrawBlendVisTile (D2Gfx Window.cpp), 0x5AF170
-# MISSMODE_SrvDo16_FrozenOrbNova (D2Game MissMode.cpp) and 0x651040 DATATBLS_ComputeMonStatsDepths (D2Common
-# MonsterTbls.cpp) the original's code is what the compiler emits when a statement stands at one spot until late in
-# optimization and is then deleted: 136 of 175, 4 of 88 and 3 of 37 instructions differ without it, and 203, 73 and 39
-# plain forms of the surrounding code did not give them. What the statement says does not matter, only where it
-# stands and that the optimizer, not the front end, deletes it:
-#  - equal: every counted loop with an empty body tried there (15 of 17: constant or variable bound, over the pixel
-#    run, the rows, the frames, the records); in MissMode and MonsterTbls also every unused local set from `a && b`,
-#    `a || b` or `c ? x : y` (8 of 8), in Window none of those (0 of 4), so there it was a loop; and the `__assume`
-#    these three carried before, with any condition.
+# left the choice to lane 13, 2026-11-30). In 0x4F82D0 CMNSUBTILE_DrawBlendVisTile (D2Gfx Window.cpp) and 0x651040
+# DATATBLS_ComputeMonStatsDepths (D2Common MonsterTbls.cpp) the original's code is what the compiler emits when a
+# statement stands at one spot until late in optimization and is then deleted: 136 of 175 and 3 of 37 instructions
+# differ without it, and 203 and 39 plain forms of the surrounding code did not give them. What the statement says
+# does not matter, only where it stands and that the optimizer, not the front end, deletes it:
+#  - equal: every counted loop with an empty body tried at the spot (constant or variable bound, over the pixel run,
+#    the rows, the records), at 2 of 71 and 2 of 21 statement boundaries; in MonsterTbls also every unused local set
+#    from `a && b`, `a || b` or `c ? x : y` (4 of 4), in Window none of those (0 of 4), so there it was a loop; and
+#    the `__assume` both carried before, with any condition.
 #  - not equal: `do { } while (0)`, `while (0) { }`, `for (; 0;) { }`, `if (0) { }`, an empty `if` or `switch` on a
 #    variable, an empty block, `__noop(...)`, `(void)x`, `(void)(a && b)`, an unused local set from one comparison,
-#    an empty or identity inline function.
+#    an empty or identity inline function, an assert the compiler can prove (0 of 5 each).
 # No macro in the tree (3,006 definitions) expands to nothing or to an empty loop, so the use that was compiled out is
 # not in our headers. That the original has such leftovers is in its bytes where the loop walks memory and so could
 # not be deleted: 0x49F88F-0x49F897 in TEXT_HandleChatPacket steps through a wide string to its end and uses nothing
 # of it, and 0x465B0A onward in CUNIT_ResetUnitTables walks every unit of four tables and does nothing with them. A
 # counted loop or an unused local of the same kind leaves no bytes, only the changed order these functions show. The
-# source has an empty counted loop at each of the three and says there what is not known: what the original computed,
-# and (outside Window) whether it was a loop or a local.
+# source has an empty counted loop at each and says there what is not known: what the original computed, and (in
+# MonsterTbls) whether it was a loop or a local. Diablo II Hausos 1.00 was looked up for both (2026-11-30): its body
+# of the Window function (CmnSubtileBlitBlockAlpha) is not equal here in 10 forms, and 1.00 has no MonStats depths.
+# 0x5AF170 MISSMODE_SrvDo16_FrozenOrbNova was a third until Hausos showed the branch that stood there; it is in
+# ARMS_ORIGINAL now.
 # Two more on the same evidence (the coordinator, 2026-11-30 11:30 PT: a function joins when its construct comes out,
 # an unused computation at one spot is equal, and every plain form tried is not). Both had a volatile read. In each a
 # local is loaded, the unused computation stands after it, and then the local is used; the local then stays a
@@ -231,9 +239,10 @@ def unused_computation(b):
 # minion range test: equal at 1 of 46 boundaries with an empty loop, with an unused local set from a condition, with
 # the unused result of the inline record lookup, and with 3 of 3 asserts the compiler can prove; 6 plain forms of the
 # range test are not equal. The original loads the count into ecx before the comparison.
-# Not in the set, because it does not meet that bar: 0x4B8100 DIALOG_DrawDialog is equal with an empty loop at 34 of
-# its 52 boundaries, so the loop there marks no spot; it keeps its volatile read and counts as forced.
-DEAD_ORIGINAL = {0x004F82D0, 0x005AF170, 0x00651040, 0x0065EA50, 0x005B2830}
+# 1.00 has neither function in a comparable form (no ItemStatCost value shift, no minion columns in MonStats).
+# Never in the set, because it did not meet that bar: 0x4B8100 DIALOG_DrawDialog was equal with an empty loop at 34
+# of its 52 boundaries, so the loop there marked no spot. It is plain since Hausos showed its second pointer.
+DEAD_ORIGINAL = {0x004F82D0, 0x00651040, 0x0065EA50, 0x005B2830}
 
 
 def constructs(a):
