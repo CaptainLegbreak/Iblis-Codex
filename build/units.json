@@ -32281,7 +32281,7 @@
     {
      "va": "0x00502550",
      "length": 105,
-     "name": "?FONT_IsCharValid@@YIIE@Z"
+     "name": "?FONT_IsCharValid@@YIID@Z"
     },
     {
      "va": "0x005025C0",

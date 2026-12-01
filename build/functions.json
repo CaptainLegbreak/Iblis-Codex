@@ -6389,7 +6389,7 @@
   ["0x005023B0", 207, "verified"],
   ["0x00502480", 155, "verified", "?FONT_DrawHighlightedText@@YIXPBUUnicode@@HHHHH@Z"],
   ["0x00502520", 34, "verified", "?D2Win_10131_GetTextDimensions@@YIXPBUUnicode@@PAH1@Z"],
-  ["0x00502550", 105, "verified", "?FONT_IsCharValid@@YIIE@Z"],
+  ["0x00502550", 105, "verified", "?FONT_IsCharValid@@YIID@Z"],
   ["0x005025C0", 186, "verified", "?FONT_DrawTextWithBackground@@YIXPBUUnicode@@HHHHHH@Z"],
   ["0x00502680", 200, "verified", "?D2Win_10134_DrawCellFile@@YIXPAUD2CelFileStrc@@HHHHH@Z"],
   ["0x00502750", 324, "verified"],
