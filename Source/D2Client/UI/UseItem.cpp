@@ -83,8 +83,6 @@ extern const char gszUseItemCpp[]; // 0x006DAB50
 #endif
 extern "C" void* __cdecl memset(void*,int,D2_SIZE_T);
 
-void __stdcall TEXTURE_CelDraw(D2GfxDataStrc* pData, int nXPos, int nYPos, unsigned int dwGamma, int eDrawMode, unsigned char* pPalette); // 0x004F6480
-
 void* gpUpgradeCel; // 0x007C5494
 
 void* gpHoradricBackCel; // 0x007C5498

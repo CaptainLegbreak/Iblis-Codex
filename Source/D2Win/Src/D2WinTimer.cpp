@@ -60,12 +60,12 @@ int __fastcall TIMER_UpdateDefault(D2WinControlStrc* pControl);                 
 
 int __fastcall TIMER_UpdateRepeating(D2WinControlStrc* pControl);                                                    // 0x004FD8F0
 
-void __stdcall CONTROL_RemoveFromList(void* pArg); // 0x004F9310
+int __stdcall CONTROL_RemoveFromList(D2WinControlStrc* pControl); // 0x004F9310
 
 // 0x004FD820
-void __fastcall TIMER_Destroy(void* pArg)
+int __fastcall TIMER_Destroy(D2WinControlStrc* pControl)
 {
-    CONTROL_RemoveFromList(pArg);
+    return CONTROL_RemoveFromList(pControl);
 }
 
 // 0x004FD830

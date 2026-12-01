@@ -20,6 +20,7 @@
 #include "D2GfxApi.h"
 #include "D2CMPApi.h"
 #include "D2HellApi.h"
+#include "D2GfxDecls.h"
 
 struct D2CelFileStrc;
 
@@ -51,7 +52,7 @@ D2CharStrc* __fastcall FONT_GetCharInfoByIndex(unsigned short wChar);           
 D2CharStrc* __fastcall FONT_FindCharInfo(unsigned short wChar);                                                  // 0x00501690
 
 
-void __fastcall UNICODE_ToUnicode(wchar_t* pDest, const char* szSource, int nLength);                  // 0x00526320
+Unicode* __fastcall UNICODE_ToUnicode(Unicode* pDest, const char* szSource, int nLength);                  // 0x00526320
 
 extern "C" const char gszDataGlobal[];                                                             // 0x006D4118
 
@@ -81,7 +82,6 @@ unsigned int gdwLastShiftedTickCount;                                           
 bool gbKoreanFonts;                                                                                // 0x00841EC6
 
 struct D2CelStrc;
-void __stdcall TEXTURE_CelDrawEx(D2GfxDataStrc* pData, int nXPos, int nYPos, int nSkipLines, int nDrawLines, int eDrawMode); // 0x004F64E0
 extern "C" const char gszD2WinFontSourceFile[]; // 0x006DC9FC
 
 // build: symbol ??__EgwszFramedText@@YAXXZ 0x006CAE20
@@ -1326,9 +1326,9 @@ void __fastcall D2Win_10115_FONT()
     gpFontCache = &gatFontCache[1];
     memset(gwszFramedText, 0, 0x800);
     *(unsigned short*)szFile = 'c';
-    UNICODE_ToUnicode((wchar_t*)gwszColorCode_008426E0, szFile, 2);
+    UNICODE_ToUnicode(gwszColorCode_008426E0, szFile, 2);
     *(unsigned short*)szFile = 'm';
-    UNICODE_ToUnicode((wchar_t*)gwszMonsterCode_008426DC, szFile, 2);
+    UNICODE_ToUnicode(gwszMonsterCode_008426DC, szFile, 2);
 }
 
 // 0x00502EF0

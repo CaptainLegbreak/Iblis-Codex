@@ -13,6 +13,7 @@
 #include "D2WinApi2.h"
 #include "D2ClientDecls.h"
 #include "D2LangDecls.h"
+#include "D2GfxApi.h"
 
 struct Unicode;
 struct D2ButtonStringStrc;
@@ -141,7 +142,6 @@ public:
 #define D2_SIZE_T unsigned int
 #endif
 extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
-void __stdcall TEXTURE_CelDraw(D2GfxDataStrc* pData, int nXPos, int nYPos, unsigned int dwGamma, int eDrawMode, unsigned char* pPalette); // 0x004F6480
 extern D2ButtonStringStrc gaButtonStrings[]; // 0x007275A8
 
 // build: symbol ??1ButtonImplementation@@UAE@XZ 0x004BABF0
@@ -375,7 +375,7 @@ ButtonImplementation::ButtonImplementation(int nX, int nY, int nStringSlot, int 
     unk0x2C = 0;
     D2GfxDataStrc tContext;
     memset(&tContext, 0, sizeof(tContext));
-    tContext.pCelFile = sub_00454600();
+    tContext.pCelFile = GAME_GetBuySellButtonCells();
     tContext.nDirection = 0;
     tContext.nFrame = nBaseFrame;
     D2CelStrc* pCel = CelGetHandle(&tContext);
@@ -392,7 +392,7 @@ void ButtonImplementation::Draw()
 {
     D2GfxDataStrc tCelContext;
     memset(&tCelContext, 0, sizeof(tCelContext));
-    tCelContext.pCelFile = sub_00454600();
+    tCelContext.pCelFile = GAME_GetBuySellButtonCells();
     tCelContext.nFrame = f_20 + nBaseFrame;
     tCelContext.nDirection = 0;
     TEXTURE_CelDraw(&tCelContext, nX, nY, -1, 5, 0);

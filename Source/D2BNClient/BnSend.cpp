@@ -2034,7 +2034,7 @@ struct D2CDKeyHash26Strc
     unsigned int nServerToken;
     int nProduct;
     int nValue1;
-    unsigned char abPrivate[12];
+    char abPrivate[12];
 };
 
 struct D2AuthCheck2Strc

@@ -111,7 +111,7 @@ int gnGlideDebugX; // 0x008800D0
 
 int gnGlideDebugY; // 0x008800D4
 
-void** gppGlideDebugBuffer; // 0x00880454
+struct D2GlideDebugCellStrc** gppGlideDebugBuffer; // 0x00880454
 
 unsigned int gnGlideBinkY; // 0x00880C04
 
@@ -183,7 +183,7 @@ extern int gaDDrawCapsTypes[8];                                                 
 D2PaletteTableStrc* gpGfxPaletteView;                                                                      // 0x007C9150
 
 
-int __stdcall SRegLoadData(const char* szKeyName, const char* szValueName, unsigned int nFlags, void* pBuffer, unsigned int nBufferSize, unsigned int* pnBytesRead); // 0x00414DE0
+int __stdcall SRegLoadData(const char* szKeyName, const char* szValueName, unsigned int nFlags, void* pBuffer, unsigned long nBufferSize, unsigned long* pnBytesRead); // 0x00414DE0
 
 int gbDDrawPlatformFlag; // 0x0088125C
 
@@ -226,7 +226,7 @@ int __fastcall DDCORE_Detect(void* hInstance)
             return 1;
         }
 
-        unsigned int nSize = sizeof(gabDDrawDeviceGuid);
+        unsigned long nSize = sizeof(gabDDrawDeviceGuid);
         if (SRegLoadData(szKey, "GUID", 0, gabDDrawDeviceGuid, sizeof(gabDDrawDeviceGuid), &nSize)
             && nSize == sizeof(gabDDrawDeviceGuid))
         {

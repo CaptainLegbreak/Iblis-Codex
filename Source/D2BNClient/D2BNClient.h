@@ -61,19 +61,19 @@ int __fastcall BNDOWNLOAD_SendGetFileTime(const char* szText, int nValue); // 0x
 void __fastcall BNDOWNLOAD_RequestDownload(int nType, int nSubType, unsigned int nArg1, unsigned int nArg2, const D2FileTimeStrc* pFileTime, const char* szFile, const char* szLink); // 0x0051F910
 int __fastcall BNDOWNLOAD_WaitForReply(unsigned char nReply); // 0x00520B70
 int __fastcall BNDOWNLOAD_IsReplyReceived(unsigned char nReply); // 0x00520BF0
-void __fastcall BNDOWNLOAD_DecodeCDKey(const char* szKey, void* pArg2, void* pArg3, void* pArg4); // 0x00522AE0
+void __fastcall BNDOWNLOAD_DecodeCDKey(const char* szKey, int* pProduct, int* pPublic, char* pPrivate); // 0x00522AE0
 int __stdcall SFileAuthenticateArchive(void* hArchive, unsigned int* pnResult); // 0x004172F0
 int __stdcall SFileCloseArchive(void* hArchive); // 0x00419A80
 int __stdcall SFileLoadFile(const char* szFileName, void** ppBuffer, unsigned int* pSize, unsigned int nExtraSize, void* pOverlapped); // 0x0041B650
 int __stdcall SFileOpenArchive(const char* szMpqName, int nPriority, unsigned int dwFlags, void** phMpq); // 0x0041BA60
 int __stdcall SFileOpenFileEx(void* hMpq, const char* szFileName, unsigned int dwFlags, void** phFile); // 0x004192F0
 int __stdcall SLogCreate(const char* szFileName, unsigned long dwFlags, void** phLog); // 0x0041FD40
-int __stdcall SRegLoadData(const char* szKeyName, const char* szValueName, unsigned int nFlags, void* pBuffer, unsigned int nBufferSize, unsigned int* pnBytesRead); // 0x00414DE0
+int __stdcall SRegLoadData(const char* szKeyName, const char* szValueName, unsigned int nFlags, void* pBuffer, unsigned long nBufferSize, unsigned long* pnBytesRead); // 0x00414DE0
 unsigned int __stdcall SStrPack(char* dest, const char* source, unsigned int limit); // 0x00413800
 int __cdecl BNDOWNLOAD_ConfigureLog(int nMode, int nValue); // 0x00518C70
 void __cdecl sub_00520AD0_SetDisconnected(); // 0x00520AD0
 void __fastcall FOG_SOCKET_Destroy(FSafeSock* pSafeSock); // 0x0040DBD0
-void __fastcall BNDOWNLOAD_HashBuffer(unsigned char* pDigest, const void* pData, unsigned int nLength); // 0x005209D0
+void __fastcall BNDOWNLOAD_HashBuffer(void* pDigest, const void* pData, unsigned int nLength); // 0x005209D0
 extern "C" void __fastcall BNDOWNLOAD_ClearReply(unsigned char nSlot); // 0x00520C00
 void __stdcall SLogClose(void* hLog); // 0x0041FD00
 void __stdcall SErrSetLastError(unsigned int dwErrCode); // 0x0041C340

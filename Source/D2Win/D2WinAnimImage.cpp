@@ -55,12 +55,12 @@ int __stdcall CONTROL_AppendToList(D2WinControlStrc* pControl); // 0x004F9210
 
 extern const unsigned int gdwBitMasks[];                                                                          // 0x006CE268
 
-void __stdcall CONTROL_RemoveFromList(void* pArg); // 0x004F9310
+int __stdcall CONTROL_RemoveFromList(D2WinControlStrc* pControl); // 0x004F9310
 
 // 0x00500300
-void __fastcall ANIMIMAGE_Destroy(void* pArg)
+int __fastcall ANIMIMAGE_Destroy(D2WinControlStrc* pControl)
 {
-    CONTROL_RemoveFromList(pArg);
+    return CONTROL_RemoveFromList(pControl);
 }
 
 // 0x00500310

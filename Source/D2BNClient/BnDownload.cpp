@@ -1750,8 +1750,9 @@ void __fastcall BNDOWNLOAD_HashTransform(D2BnetHashContextStrc* context)
 }
 
 // 0x005209D0
-void __fastcall BNDOWNLOAD_HashBuffer(unsigned int* pOut, const void* pData, unsigned int nSize)
+void __fastcall BNDOWNLOAD_HashBuffer(void* pDigest, const void* pData, unsigned int nSize)
 {
+    unsigned int* const pOut = static_cast<unsigned int*>(pDigest);
     D2BnetHashContextStrc tContext;
     tContext.state[0] = 0x67452301;
     tContext.state[1] = 0xEFCDAB89;

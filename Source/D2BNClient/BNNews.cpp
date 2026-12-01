@@ -492,7 +492,7 @@ void sub_W11_EmitDeleteStormArray408(D2StormArray408Strc* pArray)
 }
 
 // 0x0051DF90
-int __fastcall BNNEWS_TryDecodeCDKey(const char* szKey, void* pArg2, void* pArg3, void* pArg4)
+int __fastcall BNNEWS_TryDecodeCDKey(const char* szKey, int* pArg2, int* pArg3, char* pArg4)
 {
     if (!szKey)
         return 0;

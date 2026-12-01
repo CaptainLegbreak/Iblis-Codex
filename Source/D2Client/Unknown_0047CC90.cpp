@@ -520,13 +520,6 @@ struct D2OptionEntryStrc;
 
 struct D2EscMenuUIStateStrc;
 
-void __stdcall TEXTURE_CelDraw(D2GfxDataStrc* pData, int nXPos, int nYPos, unsigned int dwGamma, int eDrawMode, unsigned char* pPalette); // 0x004F6480
-
-
-
-
-
-
 extern D2OptionHeaderStrc gtMainOptionHeader; // 0x00713044
 
 extern D2EscMenuUIStateStrc gaEscMenuUIState[38]; // 0x00713058
