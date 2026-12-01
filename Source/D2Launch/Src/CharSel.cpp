@@ -231,7 +231,7 @@ void __cdecl CHARSEL_UpdateButtons();                                           
 
 int __stdcall CONTROL_SetFocusedEditBox(D2WinEditBoxStrc* pEditBox); // 0x004F91C0
 
-void __stdcall sub_004FA590_RunLoop(D2LaunchCallback pfnCallback);                                          // 0x004FA590
+int __stdcall D2Win_RunMessageLoop(D2LaunchCallback pfnCallback);                                          // 0x004FA590
 
 void __fastcall sub_004FB740(D2WinControlStrc* pList, int nA, int nB);                                      // 0x004FB740
 
@@ -397,7 +397,7 @@ void __fastcall TEXTBOX_AddUtf8TextColored(D2WinControlStrc* pTextBox, const cha
 
 void __cdecl CHARSEL_ShowMessage(); // 0x0043A5D0
 
-void __cdecl sub_00438F70(); // 0x00438F70
+int __cdecl CHARSEL_ScanCharFiles(); // 0x00438F70
 
 extern D2ComInterfaceStrc* gpFuncTable; // 0x0077ABF0
 
@@ -932,7 +932,7 @@ void __cdecl CHARSEL_FreeCharEntry()
     {
         if (!gpCharEntry_00779DC0->nState)
             sub_005041B0_Destroy(gpCharEntry_00779DC0->pCellFile, 1);
-        sub_0040B3C0(gpCharEntry_00779DC0, ".\\Src\\CharSel.cpp", 0x2A1, 0);
+        FOG_Free(gpCharEntry_00779DC0, ".\\Src\\CharSel.cpp", 0x2A1, 0);
         gpCharEntry_00779DC0 = 0;
     }
 }
@@ -1398,7 +1398,7 @@ void __cdecl CHARSEL_FreeCharList()
     {
         D2LaunchCharEntryStrc* pNext = pEntry->pNext;
         sub_005041B0_Destroy(pEntry->pCellFile, 1);
-        sub_0040B3C0(pEntry, ".\\Src\\CharSel.cpp", 0x518, 0);
+        FOG_Free(pEntry, ".\\Src\\CharSel.cpp", 0x518, 0);
         pEntry = pNext;
     }
     gpCharList = 0;
@@ -1409,7 +1409,7 @@ void __cdecl CHARSEL_FreeCharList()
     {
         if (!gpCharEntry_00779DC0->nState)
             sub_005041B0_Destroy(gpCharEntry_00779DC0->pCellFile, 1);
-        sub_0040B3C0(gpCharEntry_00779DC0, ".\\Src\\CharSel.cpp", 0x2A1, 0);
+        FOG_Free(gpCharEntry_00779DC0, ".\\Src\\CharSel.cpp", 0x2A1, 0);
         gpCharEntry_00779DC0 = 0;
     }
 }
@@ -2230,7 +2230,7 @@ void __cdecl CHARSEL_RefreshCharEntry()
     {
         if (!gpCharEntry_00779DC0->nState)
             sub_005041B0_Destroy(gpCharEntry_00779DC0->pCellFile, 1);
-        sub_0040B3C0(gpCharEntry_00779DC0, ".\\Src\\CharSel.cpp", 0x2A1, 0);
+        FOG_Free(gpCharEntry_00779DC0, ".\\Src\\CharSel.cpp", 0x2A1, 0);
         gpCharEntry_00779DC0 = 0;
     }
     sub_004FB6A0_ClearText(gpCharNameText);
@@ -2548,7 +2548,7 @@ void __fastcall CHARSEL_UseName(char* szName)
         CHARSEL_FreeCharList();
         if (!FOG_IsExpansion())
             CHARSEL_ShowMessage();
-        sub_00438F70();
+        CHARSEL_ScanCharFiles();
     }
     CHARSEL_Redraw();
     CHARSEL_RefreshCharList();

@@ -740,7 +740,7 @@ void __cdecl COMCALLBACK_BuildCreateScreen()
     if (MCPCONNECT_QueryAddress())
     {
         gpMaxPlayerControl = CONTROL_Create(&gtMaxPlayersEditInit);
-        sub_004FFE10_SetTextA(gpMaxPlayerControl, gszMaxPlayersText);
+        EDITBOX_SetAnsiText(gpMaxPlayerControl, gszMaxPlayersText);
         sub_004FDD50_SetMaxLength(gpMaxPlayerControl, 3);
         EDITBOX_SetKeyFilter(static_cast<D2WinEditBoxStrc*>(gpMaxPlayerControl), D2Win_10078_IsNumber);
         EDITBOX_SetChangeCallback(static_cast<D2WinEditBoxStrc*>(gpMaxPlayerControl), CHATDLG_OnMaxPlayersEnter);
@@ -748,7 +748,7 @@ void __cdecl COMCALLBACK_BuildCreateScreen()
         BUTTON_SetIsPressed(static_cast<D2WinButtonStrc*>(gpLevelDiffCheck), 1);
         gpLevelDiffBoxImage = CONTROL_Create(&gtLevelDiffBoxImageInit);
         gpLevelDiffEdit = CONTROL_Create(&gtLevelDiffEditInit);
-        sub_004FFE10_SetTextA(gpLevelDiffEdit, gszLevelDiffText);
+        EDITBOX_SetAnsiText(gpLevelDiffEdit, gszLevelDiffText);
         sub_004FDD50_SetMaxLength(gpLevelDiffEdit, 3);
         EDITBOX_SetKeyFilter(static_cast<D2WinEditBoxStrc*>(gpLevelDiffEdit), D2Win_10078_IsNumber);
         EDITBOX_SetChangeCallback(static_cast<D2WinEditBoxStrc*>(gpLevelDiffEdit), CHATDLG_OnLevelDiffEnter);
