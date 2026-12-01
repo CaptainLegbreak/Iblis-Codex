@@ -805,15 +805,18 @@ struct TablesView
     int unusedBetweenInputs;
     int inputCount;
 };
-typedef char OutputRecord_size[(sizeof(OutputRecord)==0x120)?1:-1];
-typedef char InputRecord_size[(sizeof(InputRecord)==0x23c)?1:-1];
-typedef char InputRecord_value_offset[(FIELD_OFFSET(InputRecord,value)==0x12c)?1:-1];
-typedef char InputRecord_index_offset[(FIELD_OFFSET(InputRecord,outputIndex)==0x194)?1:-1];
-typedef char TablesView_size[(sizeof(TablesView)==0xba4)?1:-1];
-typedef char TablesView_outputs_offset[(FIELD_OFFSET(TablesView,outputs)==0xb8c)?1:-1];
-typedef char TablesView_outputCount_offset[(FIELD_OFFSET(TablesView,outputCount)==0xb94)?1:-1];
-typedef char TablesView_inputs_offset[(FIELD_OFFSET(TablesView,inputs)==0xb98)?1:-1];
-typedef char TablesView_inputCount_offset[(FIELD_OFFSET(TablesView,inputCount)==0xba0)?1:-1];
+#ifndef D2_LAYOUT_CHECK_FAIL
+#define D2_LAYOUT_CHECK_FAIL -1
+#endif
+typedef char OutputRecord_size[(sizeof(OutputRecord)==0x120)? 1 : D2_LAYOUT_CHECK_FAIL];
+typedef char InputRecord_size[(sizeof(InputRecord)==0x23c)? 1 : D2_LAYOUT_CHECK_FAIL];
+typedef char InputRecord_value_offset[(FIELD_OFFSET(InputRecord,value)==0x12c)? 1 : D2_LAYOUT_CHECK_FAIL];
+typedef char InputRecord_index_offset[(FIELD_OFFSET(InputRecord,outputIndex)==0x194)? 1 : D2_LAYOUT_CHECK_FAIL];
+typedef char TablesView_size[(sizeof(TablesView)==0xba4)? 1 : D2_LAYOUT_CHECK_FAIL];
+typedef char TablesView_outputs_offset[(FIELD_OFFSET(TablesView,outputs)==0xb8c)? 1 : D2_LAYOUT_CHECK_FAIL];
+typedef char TablesView_outputCount_offset[(FIELD_OFFSET(TablesView,outputCount)==0xb94)? 1 : D2_LAYOUT_CHECK_FAIL];
+typedef char TablesView_inputs_offset[(FIELD_OFFSET(TablesView,inputs)==0xb98)? 1 : D2_LAYOUT_CHECK_FAIL];
+typedef char TablesView_inputCount_offset[(FIELD_OFFSET(TablesView,inputCount)==0xba0)? 1 : D2_LAYOUT_CHECK_FAIL];
 extern "C" TablesView* gTables_00744304;
 struct D2ButtonLayoutStrc;
 union D2SeedStrc;

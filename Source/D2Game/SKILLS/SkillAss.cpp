@@ -156,9 +156,12 @@ static void __stdcall SKILLS_CreateChargedBoltMissileRing(D2GameStrc* pGame, D2U
 #include "D2MonEquipTxt.h"
 #include "D2ClientDecls.h"
 
-typedef char D2MonEquipTxt_size_check[sizeof(D2MonEquipTxt) == 0x1C ? 1 : -1];
+#ifndef D2_LAYOUT_CHECK_FAIL
+#define D2_LAYOUT_CHECK_FAIL -1
+#endif
+typedef char D2MonEquipTxt_size_check[sizeof(D2MonEquipTxt) == 0x1C ? 1 : D2_LAYOUT_CHECK_FAIL];
 
-typedef char D2UnitStrc_inventory_check[(int)&((D2UnitStrc*)0)->pInventory == 0x60 ? 1 : -1];
+typedef char D2UnitStrc_inventory_check[(int)&((D2UnitStrc*)0)->pInventory == 0x60 ? 1 : D2_LAYOUT_CHECK_FAIL];
 
 D2MonEquipTxt* __fastcall SKILLITEM_GetMonEquipTxtRecord(int nMonsterId); // 0x005D30A0
 

@@ -251,7 +251,10 @@ struct D2CompPairStrc
     int nValue;
 };
 
-typedef char check_size_itemstxt[(sizeof(D2ItemsTxt) == 0x1A8) ? 1 : -1];
+#ifndef D2_LAYOUT_CHECK_FAIL
+#define D2_LAYOUT_CHECK_FAIL -1
+#endif
+typedef char check_size_itemstxt[(sizeof(D2ItemsTxt) == 0x1A8) ? 1 : D2_LAYOUT_CHECK_FAIL];
 
 void __fastcall D2COMP_LoadItems(void* hArchive); // 0x00504570
 

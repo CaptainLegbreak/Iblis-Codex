@@ -56,39 +56,42 @@ struct TypedRecord
 
 extern "C" TablesPartial* sgptDataTables; // 0x00744304
 
-typedef char check_FieldRecord_value[FIELD_OFFSET(FieldRecord, value) == 0xDC ? 1 : -1];
+#ifndef D2_LAYOUT_CHECK_FAIL
+#define D2_LAYOUT_CHECK_FAIL -1
+#endif
+typedef char check_FieldRecord_value[FIELD_OFFSET(FieldRecord, value) == 0xDC ? 1 : D2_LAYOUT_CHECK_FAIL];
 
-typedef char check_FieldRecord_size[sizeof(FieldRecord) == 0xDC + 4 ? 1 : -1];
+typedef char check_FieldRecord_size[sizeof(FieldRecord) == 0xDC + 4 ? 1 : D2_LAYOUT_CHECK_FAIL];
 
-typedef char check_ThreeFieldRecord_first[FIELD_OFFSET(ThreeFieldRecord, first) == 0x64 ? 1 : -1];
+typedef char check_ThreeFieldRecord_first[FIELD_OFFSET(ThreeFieldRecord, first) == 0x64 ? 1 : D2_LAYOUT_CHECK_FAIL];
 
-typedef char check_ThreeFieldRecord_second[FIELD_OFFSET(ThreeFieldRecord, second) == 0x68 ? 1 : -1];
+typedef char check_ThreeFieldRecord_second[FIELD_OFFSET(ThreeFieldRecord, second) == 0x68 ? 1 : D2_LAYOUT_CHECK_FAIL];
 
-typedef char check_ThreeFieldRecord_valid[FIELD_OFFSET(ThreeFieldRecord, valid) == 0x6C ? 1 : -1];
+typedef char check_ThreeFieldRecord_valid[FIELD_OFFSET(ThreeFieldRecord, valid) == 0x6C ? 1 : D2_LAYOUT_CHECK_FAIL];
 
-typedef char check_ThreeFieldRecord_size[sizeof(ThreeFieldRecord) == 0x6C + 4 ? 1 : -1];
+typedef char check_ThreeFieldRecord_size[sizeof(ThreeFieldRecord) == 0x6C + 4 ? 1 : D2_LAYOUT_CHECK_FAIL];
 
-typedef char check_FlagsRecord_flags[FIELD_OFFSET(FlagsRecord, flags) == 0x60 ? 1 : -1];
+typedef char check_FlagsRecord_flags[FIELD_OFFSET(FlagsRecord, flags) == 0x60 ? 1 : D2_LAYOUT_CHECK_FAIL];
 
-typedef char check_FlagsRecord_size[sizeof(FlagsRecord) == 0x60 + 4 ? 1 : -1];
+typedef char check_FlagsRecord_size[sizeof(FlagsRecord) == 0x60 + 4 ? 1 : D2_LAYOUT_CHECK_FAIL];
 
-typedef char check_TableRow_size[sizeof(TableRow) == 0xE4 ? 1 : -1];
+typedef char check_TableRow_size[sizeof(TableRow) == 0xE4 ? 1 : D2_LAYOUT_CHECK_FAIL];
 
-typedef char check_TablesPartial_rows[FIELD_OFFSET(TablesPartial, rows) == 0xBF8 ? 1 : -1];
+typedef char check_TablesPartial_rows[FIELD_OFFSET(TablesPartial, rows) == 0xBF8 ? 1 : D2_LAYOUT_CHECK_FAIL];
 
-typedef char check_TablesPartial_count[FIELD_OFFSET(TablesPartial, count) == 0xBFC ? 1 : -1];
+typedef char check_TablesPartial_count[FIELD_OFFSET(TablesPartial, count) == 0xBFC ? 1 : D2_LAYOUT_CHECK_FAIL];
 
-typedef char check_TablesPartial_size[sizeof(TablesPartial) == 0xBFC + 4 ? 1 : -1];
+typedef char check_TablesPartial_size[sizeof(TablesPartial) == 0xBFC + 4 ? 1 : D2_LAYOUT_CHECK_FAIL];
 
-typedef char check_TypedRecord_type[FIELD_OFFSET(TypedRecord, type) == 0 ? 1 : -1];
+typedef char check_TypedRecord_type[FIELD_OFFSET(TypedRecord, type) == 0 ? 1 : D2_LAYOUT_CHECK_FAIL];
 
-typedef char check_TypedRecord_data[FIELD_OFFSET(TypedRecord, data) == 0x14 ? 1 : -1];
+typedef char check_TypedRecord_data[FIELD_OFFSET(TypedRecord, data) == 0x14 ? 1 : D2_LAYOUT_CHECK_FAIL];
 
-typedef char check_TypedRecord_size[sizeof(TypedRecord) == 0x14 + 4 ? 1 : -1];
+typedef char check_TypedRecord_size[sizeof(TypedRecord) == 0x14 + 4 ? 1 : D2_LAYOUT_CHECK_FAIL];
 
-typedef char check_NestedData_value[FIELD_OFFSET(NestedData, value) == 0 ? 1 : -1];
+typedef char check_NestedData_value[FIELD_OFFSET(NestedData, value) == 0 ? 1 : D2_LAYOUT_CHECK_FAIL];
 
-typedef char check_NestedData_size[sizeof(NestedData) == 4 ? 1 : -1];
+typedef char check_NestedData_size[sizeof(NestedData) == 4 ? 1 : D2_LAYOUT_CHECK_FAIL];
 
 struct D2UnkEntry8Strc
 {

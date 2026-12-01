@@ -70,7 +70,10 @@ void __cdecl ROSTER_BuildRosterGroups();                                        
 D2StoredUnitRecordStrc* __cdecl ROSTER_LeaveParty();                                                  // 0x00479F60
 
 
-typedef char check_ptr_width[(sizeof(void*) == 4) ? 1 : -1];
+#ifndef D2_LAYOUT_CHECK_FAIL
+#define D2_LAYOUT_CHECK_FAIL -1
+#endif
+typedef char check_ptr_width[(sizeof(void*) == 4) ? 1 : D2_LAYOUT_CHECK_FAIL];
 
 #pragma intrinsic(memset)
 

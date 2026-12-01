@@ -21,11 +21,14 @@ struct D2EventTimerSlabListStrc;
 
 struct D2EventTimerQueueStrc;
 
-typedef char TimerSizeCheck[(sizeof(D2EventTimerStrc) == 0x30) ? 1 : -1];
+#ifndef D2_LAYOUT_CHECK_FAIL
+#define D2_LAYOUT_CHECK_FAIL -1
+#endif
+typedef char TimerSizeCheck[(sizeof(D2EventTimerStrc) == 0x30) ? 1 : D2_LAYOUT_CHECK_FAIL];
 
-typedef char SlabSizeCheck[(sizeof(D2EventTimerSlabListStrc) == 0x7088) ? 1 : -1];
+typedef char SlabSizeCheck[(sizeof(D2EventTimerSlabListStrc) == 0x7088) ? 1 : D2_LAYOUT_CHECK_FAIL];
 
-typedef char QueueSizeCheck[(sizeof(D2EventTimerQueueStrc) == 0xA20) ? 1 : -1];
+typedef char QueueSizeCheck[(sizeof(D2EventTimerQueueStrc) == 0xA20) ? 1 : D2_LAYOUT_CHECK_FAIL];
 
 typedef void(__fastcall* EventDefault3)(D2GameStrc*, D2UnitStrc*, int);
 

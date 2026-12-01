@@ -184,11 +184,14 @@ void __stdcall UNITFINDS_InitializeUnitFindData(D2PoolSystemStrc* pMemPool, D2Un
 
 typedef void (__fastcall* SKILLS_AREAEFFECTFN)(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nSkillLevel, int nParam);
 
-typedef char H15_CheckSkillsTxtSize[sizeof(D2SkillsTxt) == 0x23C ? 1 : -1];
+#ifndef D2_LAYOUT_CHECK_FAIL
+#define D2_LAYOUT_CHECK_FAIL -1
+#endif
+typedef char H15_CheckSkillsTxtSize[sizeof(D2SkillsTxt) == 0x23C ? 1 : D2_LAYOUT_CHECK_FAIL];
 
-typedef char H15_CheckUnitFlags[(int)&((D2UnitStrc*)0)->dwFlags == 0xC4 ? 1 : -1];
+typedef char H15_CheckUnitFlags[(int)&((D2UnitStrc*)0)->dwFlags == 0xC4 ? 1 : D2_LAYOUT_CHECK_FAIL];
 
-typedef char H15_CheckSkillsCount[(int)&((D2DataTablesStrc*)0)->nSkillsTxtRecordCount == 0xBA0 ? 1 : -1];
+typedef char H15_CheckSkillsCount[(int)&((D2DataTablesStrc*)0)->nSkillsTxtRecordCount == 0xBA0 ? 1 : D2_LAYOUT_CHECK_FAIL];
 
 enum
 {
@@ -274,7 +277,7 @@ extern const int gnRandomElemTypes[4]; // 0x006E1278
 
 typedef void (__fastcall* CurseCallbackFunc)(D2GameStrc*, D2UnitStrc*, D2UnitStrc*, int);
 
-typedef char SkillsRecordSize[sizeof(D2SkillsTxt) == 0x23C ? 1 : -1];
+typedef char SkillsRecordSize[sizeof(D2SkillsTxt) == 0x23C ? 1 : D2_LAYOUT_CHECK_FAIL];
 
 typedef int (__fastcall* SkillStartFunc)(D2GameStrc*, D2UnitStrc*, int, int);
 
@@ -396,13 +399,13 @@ extern const unsigned int gdwInvBitMasks[]; // 0x006CE2E8
 struct D2PlayerDataStrc;
 struct D2SaveHeaderStrc;
 
-typedef char M195_CheckUnitFlags[(int)&((D2UnitStrc*)0)->dwFlags == 0xC4 ? 1 : -1];
+typedef char M195_CheckUnitFlags[(int)&((D2UnitStrc*)0)->dwFlags == 0xC4 ? 1 : D2_LAYOUT_CHECK_FAIL];
 
-typedef char M195_CheckUnitMode[(int)&((D2UnitStrc*)0)->dwAnimMode == 0x10 ? 1 : -1];
+typedef char M195_CheckUnitMode[(int)&((D2UnitStrc*)0)->dwAnimMode == 0x10 ? 1 : D2_LAYOUT_CHECK_FAIL];
 
-typedef char M195_CheckMonStatsFlags[(int)&((D2MonStatsTxt*)0)->nMonStatsFlags == 0x0C ? 1 : -1];
+typedef char M195_CheckMonStatsFlags[(int)&((D2MonStatsTxt*)0)->nMonStatsFlags == 0x0C ? 1 : D2_LAYOUT_CHECK_FAIL];
 
-typedef char M195_CheckMissilesFlags[(int)&((D2MissilesTxt*)0)->nMissileFlags == 0x04 ? 1 : -1];
+typedef char M195_CheckMissilesFlags[(int)&((D2MissilesTxt*)0)->nMissileFlags == 0x04 ? 1 : D2_LAYOUT_CHECK_FAIL];
 
 enum
 {

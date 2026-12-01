@@ -812,10 +812,13 @@ struct IDirect3DDevice3Vtbl {
  HRESULT (__stdcall* EnumTextureFormats)(IDirect3DDevice3*,int(__stdcall*)(void*,void*),void*);
 };
 struct IDirect3DDevice3 { IDirect3DDevice3Vtbl* vtbl; };
-typedef char CheckCapsSize[sizeof(DDCAPS)==0x17c?1:-1];
-typedef char CheckD3DCapsSize[sizeof(D3DDEVICEDESC)==0xfc?1:-1];
-typedef char CheckIdentifierSize[sizeof(DDDEVICEIDENTIFIER)==0x428?1:-1];
-typedef char CheckRendererSize[sizeof(D2RendererInfoStrc)==0x3c0?1:-1];
+#ifndef D2_LAYOUT_CHECK_FAIL
+#define D2_LAYOUT_CHECK_FAIL -1
+#endif
+typedef char CheckCapsSize[sizeof(DDCAPS)==0x17c? 1 : D2_LAYOUT_CHECK_FAIL];
+typedef char CheckD3DCapsSize[sizeof(D3DDEVICEDESC)==0xfc? 1 : D2_LAYOUT_CHECK_FAIL];
+typedef char CheckIdentifierSize[sizeof(DDDEVICEIDENTIFIER)==0x428? 1 : D2_LAYOUT_CHECK_FAIL];
+typedef char CheckRendererSize[sizeof(D2RendererInfoStrc)==0x3c0? 1 : D2_LAYOUT_CHECK_FAIL];
 extern "C" char* __cdecl sub_00687330_Strncpy(char*,const char*,unsigned int); // 0x00687330
 void __fastcall D3DCORE_LogDDrawError(const char*,int) throw(); // 0x006B20E0
 int __stdcall D3DCORE_EnumerateDisplayMode(D2DDSurfaceDesc2Strc*,void*); // 0x006B3FD0

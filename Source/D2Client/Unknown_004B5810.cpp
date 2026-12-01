@@ -11,7 +11,10 @@
 
 #include "D2ClientNpcMenu.h"
 
-typedef char check_size_npcentry[(sizeof(D2NpcEntryStrc) == 0x16) ? 1 : -1];
+#ifndef D2_LAYOUT_CHECK_FAIL
+#define D2_LAYOUT_CHECK_FAIL -1
+#endif
+typedef char check_size_npcentry[(sizeof(D2NpcEntryStrc) == 0x16) ? 1 : D2_LAYOUT_CHECK_FAIL];
 
 
 

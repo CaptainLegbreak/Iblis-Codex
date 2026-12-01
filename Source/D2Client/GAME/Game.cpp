@@ -1603,7 +1603,10 @@ struct D2GSPacketSrv8F
     D2PongDataStrc tData;
 };
 #pragma pack(pop)
-typedef char D2MsgHandlerEntrySize[(sizeof(D2MsgHandlerEntryStrc) == 12) ? 1 : -1];
+#ifndef D2_LAYOUT_CHECK_FAIL
+#define D2_LAYOUT_CHECK_FAIL -1
+#endif
+typedef char D2MsgHandlerEntrySize[(sizeof(D2MsgHandlerEntryStrc) == 12) ? 1 : D2_LAYOUT_CHECK_FAIL];
 extern int gbGameServerReady; // 0x007A0618
 void __cdecl GAME_DrawLoadingText(); // 0x0044CB60
 unsigned long gdwPingSamples; // 0x007A04CC

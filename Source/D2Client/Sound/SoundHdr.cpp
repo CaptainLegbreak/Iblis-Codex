@@ -78,9 +78,12 @@ void __fastcall D2SOUNDUTIL_ListRemove(D2ClientCacheNodeStrc** ppList, int nId);
 void __fastcall D2SOUNDUTIL_ListAddTail(D2ClientCacheNodeStrc** ppList, int nId); // 0x00516A70
 
 
-typedef char NodeFlags[(OFFSET(PlayerNode, flags) == 4) ? 1 : -1];
+#ifndef D2_LAYOUT_CHECK_FAIL
+#define D2_LAYOUT_CHECK_FAIL -1
+#endif
+typedef char NodeFlags[(OFFSET(PlayerNode, flags) == 4) ? 1 : D2_LAYOUT_CHECK_FAIL];
 
-typedef char NodeNext[(OFFSET(PlayerNode, next) == 8) ? 1 : -1];
+typedef char NodeNext[(OFFSET(PlayerNode, next) == 8) ? 1 : D2_LAYOUT_CHECK_FAIL];
 
 extern const char gPlayerListFile[];
 

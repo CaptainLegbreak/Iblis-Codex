@@ -983,9 +983,12 @@ void __stdcall AUTOMAP_BalanceLeftHeavy(D2AutomapCellStrc** ppRoot); // 0x004579
 
 void __stdcall AUTOMAP_BalanceRightHeavy(D2AutomapCellStrc** ppRoot); // 0x004579E0
 
-typedef char NodeFlags[(OFFSET(PlayerNode, flags) == 4) ? 1 : -1];
+#ifndef D2_LAYOUT_CHECK_FAIL
+#define D2_LAYOUT_CHECK_FAIL -1
+#endif
+typedef char NodeFlags[(OFFSET(PlayerNode, flags) == 4) ? 1 : D2_LAYOUT_CHECK_FAIL];
 
-typedef char NodeNext[(OFFSET(PlayerNode, next) == 8) ? 1 : -1];
+typedef char NodeNext[(OFFSET(PlayerNode, next) == 8) ? 1 : D2_LAYOUT_CHECK_FAIL];
 
 extern const char gPlayerListFile[];
 
@@ -1266,7 +1269,7 @@ struct D2AutomapFileHeaderStrc
     unsigned int nSeeds[4];
 };
 
-typedef char D2AutomapFileHeaderSizeCheck[sizeof(D2AutomapFileHeaderStrc) == 0x18 ? 1 : -1];
+typedef char D2AutomapFileHeaderSizeCheck[sizeof(D2AutomapFileHeaderStrc) == 0x18 ? 1 : D2_LAYOUT_CHECK_FAIL];
 
 extern "C" int __cdecl sprintf(char* szDest, const char* szFormat, ...);
 

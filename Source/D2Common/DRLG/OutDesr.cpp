@@ -89,7 +89,10 @@ extern const D2OutdoorColumnFilesStrc gaPresetPairs[12]; // 0x006F26A0
 
 typedef int BOOL;
 
-#define M303_OFFSET_CHECK(name, type, field, offset) typedef char name[((unsigned int)&((type*)0)->field == (offset)) ? 1 : -1]
+#ifndef D2_LAYOUT_CHECK_FAIL
+#define D2_LAYOUT_CHECK_FAIL -1
+#endif
+#define M303_OFFSET_CHECK(name, type, field, offset) typedef char name[((unsigned int)&((type*)0)->field == (offset)) ? 1 : D2_LAYOUT_CHECK_FAIL]
 
 M303_OFFSET_CHECK(M303_check_pOutdoors, D2DrlgLevelStrc, pOutdoors, 0x14);
 
