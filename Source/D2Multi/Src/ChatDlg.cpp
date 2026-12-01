@@ -407,10 +407,7 @@ int __stdcall sub_0043EB00_OnErrorDone(int nArg); // 0x0043EB00
 
 unsigned long gdwConnectTime;                                                                      // 0x0077BBF0
 
-struct UnicodeChar : Unicode
-{
-    UnicodeChar(); // 0x0042F530
-};
+#include "D2UnicodeChar.h"
 
 extern "C" void __fastcall BUTTON_SetBaseFrame(D2WinButtonStrc* pButton, int nValue); // 0x00500B20
 
@@ -688,7 +685,7 @@ void __cdecl CHATDLG_FreeChatCellFile(); // 0x0043DCE0
 
 struct Character;
 
-struct Character { signed char value; };
+#include "D2CharacterName.h"
 
 enum { FIRST_PRINTABLE = 32, AFTER_PRINTABLE = 128 };
 
