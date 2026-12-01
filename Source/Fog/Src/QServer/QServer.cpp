@@ -490,7 +490,7 @@ int D2QueueServerStrc::RefreshRecord(unsigned int nKey)
 }
 
 // 0x006BE9F0
-int __fastcall QSERVER_CheckRecordThreshold(D2QueueServerStrc* table, const unsigned int* keyPointer)
+int __fastcall QSERVER_CheckRecordThreshold(D2QueueServerStrc* table, const unsigned long* keyPointer)
 {
     if (table->nLimit < 0) return 0;
     unsigned int key = *keyPointer;
@@ -1653,7 +1653,7 @@ int __stdcall sub_CallSite_SendToKey(D2QueueServerStrc* pServer, unsigned int nK
 }
 
 // 0x006C0800
-int __fastcall QSERVER_BanAddress(D2QueueServerStrc* pServer, unsigned int* pAddress, const char* szFile, int nLine)
+int __fastcall QSERVER_BanAddress(D2QueueServerStrc* pServer, unsigned long* pAddress, const char* szFile, int nLine)
 {
     unsigned int nAddress = *pAddress;
     unsigned int nBucket = pServer->nMask & nAddress;
