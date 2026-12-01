@@ -23,6 +23,8 @@
 #include "D2WinApi.h"
 #include "D2ClientApi.h"
 #include "D2BNClientApi.h"
+#include "D2LaunchDecls.h"
+#include "D2LaunchApi.h"
 
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
 
@@ -44,17 +46,11 @@ D2ComInterfaceStrc* __cdecl sub_00518C00();                                     
 
 
 
-void __fastcall MAINMENUS_SetValue(int nValue); // 0x0042FF10
-
 D2ComInterfaceStrc* gpFuncTable; // 0x0077ABF0
-
-extern int gfCharSelCancelled; // 0x0077AC04
 
 static int gbBattleNetConnected; // 0x0077AC08
 
 static int gbConnecting; // 0x0077AC0C
-
-int __stdcall sub_00436E90_AlwaysOne(int nArg); // 0x00436E90
 
 int __stdcall CHARSEL_OnLogonTick(int nArg); // 0x0043B890
 
@@ -64,8 +60,6 @@ int __fastcall CHARSEL_HandleStatus(D2StatusStrc* pStatus); // 0x0043B9F0
 
 extern "C" __declspec(dllimport) int __stdcall TerminateProcess(void* hProcess, unsigned int nExitCode); // 0x006CC274
 
-
-int __stdcall MAINMENUS_UpdateConnectStatus(int nArg); // 0x004374F0
 
 int __stdcall CHARSEL_OnDownloadTick(int nArg); // 0x0043B850
 
@@ -189,8 +183,6 @@ void __fastcall MAINMENUS_ShowTwoTexts(const Unicode* pText1, const Unicode* pTe
 void __fastcall MAINMENUS_ShowThreeTexts(const Unicode* pText1, const Unicode* pText2, const Unicode* pText3, D2LaunchDoneFn pfnDone); // 0x004331C0
 void __fastcall MAINMENUS_ShowFourTexts(const Unicode* pText1, const Unicode* pText2, const Unicode* pText3, const Unicode* pText4, D2LaunchDoneFn pfnDone); // 0x004332B0
 extern int gnLogonRetries; // 0x0070CC4C
-extern char gszLastAccount[16]; // 0x0077ABF4
-
 // build: symbol ?strncpy@Unicode@@SIPAU1@PAU1@PBU1@H@Z 0x00526790
 // build: symbol ?win2Unicode@Unicode@@SIPAU1@PAU1@PBDH@Z 0x00526F20
 // build: symbol ??_H@YGXPAXIHP6EPAX0@Z@Z 0x00403040

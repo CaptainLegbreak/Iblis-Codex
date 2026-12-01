@@ -32,6 +32,7 @@
 #include "D2LaunchApi.h"
 #include "D2GfxApi.h"
 #include "D2GlideApi.h"
+#include "D2LaunchDecls.h"
 
 typedef long (__stdcall* WNDPROC)(void* hWnd, unsigned int uMsg, unsigned int wParam, long lParam);
 
@@ -373,8 +374,6 @@ void __fastcall sub_0042E6A0(void (__cdecl* pfnCallback)()); // 0x0042E6A0
 
 // WINDOW_PlayCutscene is void, but the original D2Win export returns the eax it leaves (a tail call).
 typedef int (__stdcall* D2WinVoidResultFn)();
-
-extern D2WinControlStrc* gpButton; // 0x007799E4
 
 extern int gnResolution; // 0x007D55B8
 
