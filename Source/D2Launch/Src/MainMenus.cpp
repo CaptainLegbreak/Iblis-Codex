@@ -969,9 +969,12 @@ struct D2MenuListStrc
     int nCount;
 };
 
-extern "C" unsigned int __cdecl strlen(const char* szText);
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" D2_SIZE_T __cdecl strlen(const char* szText);
 
-extern "C" void __cdecl qsort(void* pBase, unsigned int nCount, unsigned int nSize, int (__cdecl* pfnCompare)(const void*, const void*)); // 0x00685B50
+extern "C" void __cdecl qsort(void* pBase, D2_SIZE_T nCount, D2_SIZE_T nSize, int (__cdecl* pfnCompare)(const void*, const void*)); // 0x00685B50
 
 
 int __cdecl MAINMENUS_CompareNames(const void* pEntry1, const void* pEntry2); // 0x00430B00

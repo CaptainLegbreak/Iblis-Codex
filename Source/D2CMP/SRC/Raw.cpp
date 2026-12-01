@@ -3,7 +3,10 @@
 #include "CELLIST.h"
 #include "FogApi.h"
 #include "D2CMPDecls.h"
-extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize);                          // 0x006829C0
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, D2_SIZE_T nSize);                          // 0x006829C0
 // 0x0060D190
 void __fastcall RawBuildCelFile(CELLIST* pList, D2CelFileStrc* pCelFile)
 {

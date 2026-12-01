@@ -33,9 +33,12 @@ extern "C" __declspec(noreturn) void __cdecl exit(int nCode);                   
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount();                                    // 0x006CC260
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);                                // 0x00681EF0
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize);                                // 0x00681EF0
 
-extern "C" unsigned int __cdecl strlen(const char* szString);
+extern "C" D2_SIZE_T __cdecl strlen(const char* szString);
 
 extern "C" char* __cdecl strcpy(char* szDest, const char* szSource);
 
@@ -118,7 +121,10 @@ int gnFramedTextY;                                                              
 int __fastcall FONT_GetPartialTextWidth(const Unicode* wszText, int nTextLength);                                        // 0x005017D0
 
 
-typedef unsigned int size_t;
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+typedef D2_SIZE_T size_t;
 
 static int FONT_GetMaxLineWidth(const Unicode* pText); // 0x00501840
 

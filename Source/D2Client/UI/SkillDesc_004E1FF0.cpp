@@ -56,7 +56,10 @@ struct D2DifficultyLevelsTxt;
 
 typedef void (__fastcall* StatListRemoveCallback)(D2UnitStrc* pUnit, int nState, D2StatListStrc* pStatList);
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize);
 
 
 enum

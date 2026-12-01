@@ -28,7 +28,10 @@ struct D2SetItemsTxt;
 
 extern "C" int __cdecl strcmp(const char* sz1, const char* sz2);
 
-extern "C" unsigned int __cdecl strlen(const char* szString);
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" D2_SIZE_T __cdecl strlen(const char* szString);
 
 extern "C" int __stdcall FOG_GetLinkIndexByCode(D2TxtLinkStrc* pLink, unsigned int nCode, int bLogError); // 0x006BD130
 

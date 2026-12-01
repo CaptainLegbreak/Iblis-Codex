@@ -130,7 +130,10 @@ struct Message : TSLinkedNode<Message>
 }
 
 // build: symbol ??2@YAPAXIPAX@Z 0x0040EB20
-inline void* operator new(unsigned int, void* pWhere) throw()
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+inline void* operator new(D2_SIZE_T, void* pWhere) throw()
 {
     return pWhere;
 }
@@ -193,7 +196,7 @@ template TSLink<LogManager::Message>::~TSLink();
 template TSLink<LogManager::Message>* TSList<LogManager::Message>::Link(const LogManager::Message*);
 template void TSList<LogManager::Message>::UnlinkNode(LogManager::Message*);
 
-extern "C" void* __cdecl memcpy(void* pDest, const void* pSource, unsigned int nSize); // 0x006829C0
+extern "C" void* __cdecl memcpy(void* pDest, const void* pSource, D2_SIZE_T nSize); // 0x006829C0
 
 void __fastcall LOGMANAGER_WriteLogV(const char* szPrefix, int nArg2, int nArg3, const char* szFormat, va_list args); // 0x00410340
 
@@ -212,7 +215,7 @@ struct D2LogDumpStrc
     char szLabel[1];
 };
 
-extern "C" unsigned int __cdecl strlen(const char* szString);
+extern "C" D2_SIZE_T __cdecl strlen(const char* szString);
 
 extern "C" int __cdecl strcmp(const char* szA, const char* szB);
 

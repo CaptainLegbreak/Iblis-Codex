@@ -8,7 +8,10 @@ struct Unicode { unsigned short wChar; };
 #pragma pack(push,1)
 struct D2WaypointEntryStrc { int nLevelId; unsigned char bEnabled; };
 #pragma pack(pop)
-extern "C" void* __cdecl memset(void*,int,unsigned int);
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memset(void*,int,D2_SIZE_T);
 void __cdecl TEXT_LoadWaypointPanelCels(); // 0x0049C580
 int __cdecl CUNIT_IsPlayerDeadOrMissing(); // 0x00463DF0
 int __fastcall UI_SetUIVar(unsigned int nUIVar, unsigned int nState, int nArg); // 0x00455F20

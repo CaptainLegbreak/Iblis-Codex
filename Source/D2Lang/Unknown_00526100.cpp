@@ -4,7 +4,10 @@
 
 struct D2UtfConvertSpecStrc;
 
-extern "C" unsigned int __cdecl strlen(const char* sz);
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" D2_SIZE_T __cdecl strlen(const char* sz);
 
 
 extern D2UtfConvertSpecStrc gaUtf8ConvertTable[7]; // 0x007309B8

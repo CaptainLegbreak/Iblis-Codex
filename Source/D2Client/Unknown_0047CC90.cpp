@@ -33,9 +33,12 @@ struct Unicode;
 
 extern "C" __declspec(dllimport) unsigned short __stdcall GetSystemDefaultLangID(); // 0x006CC354
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
 
-extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize);
+extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, D2_SIZE_T nSize);
 
 int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
 
@@ -199,9 +202,9 @@ void* gpSlotCells; // 0x007BC964
 
 
 
-extern "C" unsigned int __cdecl strlen(const char* szString);
+extern "C" D2_SIZE_T __cdecl strlen(const char* szString);
 
-extern "C" char* __cdecl strncpy(char* szDest, const char* szSource, unsigned int nCount);                  // 0x00687330
+extern "C" char* __cdecl strncpy(char* szDest, const char* szSource, D2_SIZE_T nCount);                  // 0x00687330
 
 
 
@@ -591,7 +594,7 @@ extern Unicode gawszChatHistory_007BB840[8][257];                               
 #define D2_MAX(a, b) ((a) > (b) ? (a) : (b))
 
 
-extern "C" char* __cdecl strncpy(char* szDest, const char* szSource, unsigned int nCount); // 0x00687330
+extern "C" char* __cdecl strncpy(char* szDest, const char* szSource, D2_SIZE_T nCount); // 0x00687330
 
 
 

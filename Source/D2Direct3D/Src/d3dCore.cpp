@@ -368,7 +368,10 @@ extern const char gAgpError[]; // 0x006FBA1C
 
 extern "C" __declspec(noreturn) void __cdecl exit(int); // 0x00681E09
 
-extern "C" void* __cdecl memset(void*,int,unsigned int); // 0x00681EF0
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memset(void*,int,D2_SIZE_T); // 0x00681EF0
 
 extern "C" __declspec(dllimport) int __stdcall MoveWindow(void*,int,int,int,int,int); // 0x006CC444
 
@@ -550,7 +553,7 @@ extern unsigned long gdwRenderFlags; // 0x0096F3A8
 extern int gnGammaScale;                                                                           // 0x0074C020
 
 
-extern "C" void* __cdecl memcpy(void* pDest, const void* pSource, unsigned int nBytes);
+extern "C" void* __cdecl memcpy(void* pDest, const void* pSource, D2_SIZE_T nBytes);
 
 D2ComObject006B5550Strc* gpObject_00970E64; // 0x00970E64
 
@@ -635,9 +638,9 @@ extern int gnGammaScale; // 0x0074C020
 
 void __fastcall D3DCORE_LogDDrawError(const char* szMessage, int nResult); // 0x006B20E0
 
-extern "C" void* __cdecl memcpy(void* pDest, const void* pSource, unsigned int nBytes);
+extern "C" void* __cdecl memcpy(void* pDest, const void* pSource, D2_SIZE_T nBytes);
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
 
 struct D2ComObjectVtbl006B3730Strc
 {
@@ -873,7 +876,7 @@ extern const char gszEnumDirectDrawCreateFailed[]; // 0x006FBED8
 extern const char gszMaxDisplayCountFormat[]; // 0x006FBEFC
 
 extern "C" char* __cdecl strcpy(char*, const char*);
-extern "C" void* __cdecl memset(void*, int, unsigned int);
+extern "C" void* __cdecl memset(void*, int, D2_SIZE_T);
 
 // build: symbol ??_7Thank_you@Define_the_symbol__ATL_MIXED@@6B@ 0x006FAFFC
 struct D2FloorCacheStrc;
@@ -2450,7 +2453,7 @@ extern "C" const char gszEmptyAssertText; // 0x006CC837
 
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
 
 
 void __fastcall D3DCORE_LogDDrawError(const char* szWhere, int hResult); // 0x006B20E0

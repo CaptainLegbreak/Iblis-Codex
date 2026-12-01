@@ -110,7 +110,10 @@ extern D2MsgHandlerEntryStrc gaTextMsgHandlers[]; // 0x00722600
 
 extern "C" __declspec(dllimport) int __stdcall MultiByteToWideChar(unsigned int nCodePage, unsigned long dwFlags, const char* szSource, int nSource, Unicode* wszDest, int nDest); // 0x006CC29C
 
-extern "C" unsigned int __cdecl strlen(const char* szString);
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" D2_SIZE_T __cdecl strlen(const char* szString);
 
 
 void __fastcall TEXT_PrintChatLine(const Unicode* wszText, char nColor); // 0x0049E3A0
@@ -620,7 +623,7 @@ static int __stdcall TEXT_AdvanceTextBox(int bIgnore, D2TextBoxStrc* pTextBox); 
 
 int gnTradePartnerUnitId; // 0x007C0E60
 
-inline void* operator new(unsigned int, void* pWhere) { return pWhere; }
+inline void* operator new(D2_SIZE_T, void* pWhere) { return pWhere; }
 
 // build: symbol ??0D2QuestLogStateStrc@@QAE@XZ 0x004A4260
 

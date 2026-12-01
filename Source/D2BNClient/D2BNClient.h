@@ -34,8 +34,11 @@ extern "C" const char gszConfiguration[]; // 0x006DEC7C
 extern "C" const char gszDiabloGateways[]; // 0x006DEC8C
 extern "C" const char gszOverrideGateways[]; // 0x006DECAC
 extern "C" const char gszWritingDefaultGateways[]; // 0x006DED24
-extern "C" int __cdecl _strnicmp(const char* szString1, const char* szString2, unsigned int nCount); // 0x00686040
-extern "C" int __cdecl _vsnprintf(char* szDest, unsigned int nCount, const char* szFormat, char* pArgs); // 0x00682F22
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" int __cdecl _strnicmp(const char* szString1, const char* szString2, D2_SIZE_T nCount); // 0x00686040
+extern "C" int __cdecl _vsnprintf(char* szDest, D2_SIZE_T nCount, const char* szFormat, char* pArgs); // 0x00682F22
 extern "C" int __cdecl sprintf(char* szDest, const char* szFormat, ...); // 0x006823FD
 extern "C" int __cdecl toupper(int nChar); // 0x00685385
 extern "C" int __stdcall WSAGetLastError(); // 0x006B0168
@@ -138,7 +141,10 @@ struct D2TimeZoneInformationStrc
 
 #include "D2FogSafeSock.h"
 
-typedef unsigned int size_t;
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+typedef D2_SIZE_T size_t;
 struct D2CDKeyInfoStrc;
 void __fastcall sub_00518BC0_Field00(void* pArg); // 0x00518BC0
 void __cdecl BNDOWNLOAD_LogPrintf(const char* szFormat, ...); // 0x00518D40

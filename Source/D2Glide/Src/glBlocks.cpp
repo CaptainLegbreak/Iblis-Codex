@@ -22,7 +22,10 @@ extern void (__stdcall* gpfnGrTexSource)(int nTmu, int nStartAddress, int nEvenO
 
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
 
 extern D2GlideTileCacheStrc gtGlideTileCache; // 0x0087EB48
 
@@ -37,7 +40,7 @@ extern unsigned char* gpGlideFloorDecodeBuffer; // 0x00880C00
 extern D2GlideFloorCacheStrc gtGlideFloorCache; // 0x0087EB68
 
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode);
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize);
 
 void __fastcall GLFLOORCACHE_FloorCacheRemove(D2GlideFloorCacheStrc* pCache, int nIndex); // 0x0050F750
 

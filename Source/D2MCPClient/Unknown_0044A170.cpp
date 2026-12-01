@@ -92,7 +92,10 @@ extern "C" const char gszEmptyAssertText; // 0x006CC837
 
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
-extern "C" unsigned int __cdecl strlen(const char* pString);
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" D2_SIZE_T __cdecl strlen(const char* pString);
 
 unsigned short gwMcpRequestId; // 0x00798F8C
 
@@ -173,7 +176,7 @@ int __fastcall WINMAIN_SendMcpPacket0C(const char* szText);
 int __fastcall WINMAIN_SendMcpCharRank(const char* szName, int nB, int nC); // 0x0044AAE0
 
 
-extern "C" void* __cdecl memcpy(void*,const void*,unsigned int);
+extern "C" void* __cdecl memcpy(void*,const void*,D2_SIZE_T);
 
 typedef void (__fastcall* PacketCallback)(int,int,int,unsigned char,const unsigned char*);
 
@@ -366,7 +369,7 @@ int __fastcall WINMAIN_HandleMcpJoinGame(D2McpIncoming04Strc* pPacket, int nSize
     return 1;
 }
 
-extern "C" void* __cdecl memmove(void* pDst, const void* pSrc, unsigned int nSize); // 0x00683840
+extern "C" void* __cdecl memmove(void* pDst, const void* pSrc, D2_SIZE_T nSize); // 0x00683840
 
 int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
 

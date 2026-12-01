@@ -11,7 +11,10 @@
 
 extern "C" const char gszEmptyAssertText; // 0x006CC837
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
 
 static inline int sub_006C8A60_Clip(int nValue, int nSize)
 {
@@ -109,7 +112,7 @@ void __fastcall GDI_SetPixel(int nX, int nY, unsigned char nValue)
 struct tagPOINT;
 extern "C" const char gszEmptyAssertText; // 0x006CC837
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
 extern int gnRenderHeight; // 0x007C913C
 
 void __fastcall GDI_UtilFilledRect(tagRECT* pRect, unsigned char nColor); // 0x006C90E0

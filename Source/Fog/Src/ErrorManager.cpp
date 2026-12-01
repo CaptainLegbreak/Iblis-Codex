@@ -19,7 +19,10 @@
 #include "CrashyReport.h"
 
 struct D2PoolSystemStrc;
-typedef unsigned int size_t;
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+typedef D2_SIZE_T size_t;
 
 typedef char* va_list;
 
@@ -97,7 +100,7 @@ struct D2ProcessEntryStrc;
 
 void __cdecl ERRORMANAGER_StartDbgHelpWorker(); // 0x00402980
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
 
 typedef long (__stdcall* D2KnownFolderPathFn)(const D2GuidStrc* pFolderId, unsigned long dwFlags, void* hToken, wchar_t** pwszPath);
 
