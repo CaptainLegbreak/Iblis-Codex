@@ -9,6 +9,8 @@ Lane 11's part of COORDINATOR "LANES 1 AND 11: NEW CHATS": (a) different_identif
 
 ### Ready
 
+- lane11/inline-names-2 7070f4963 (on main #567 402b2ba80; replaces inline-names-1, which conflicted with #567): about 50 file-local helpers named sub_<VA>_<Verb> or after another module's address take descriptive names, no headers but D2DDrawDecls.h/D2GdiDecls.h's DrawClippedLine. D2Game: the unit-type/unit-id getters become UNITS_GetUnitType / UNITS_GetUnitId (as in the files that had them), plus EVENT_InitializeTimer, TASK_IsEmptyGameExpired, PLAYERPETS_GetPetList, ...; then D2CMP, D2Common, D2DDraw, D2Gdi, D2Lang, D2Multi, D2Win, Fog, Storm. **VERIFIED 06af6f549ba449de5dfbfb099e5de7ad95fbf21c**; borrowed code 0, data 199 B. Link debt 4,738 -> 4,738 (#567 baseline; these names are file-local), rose: none. auditguard: no rise; namecount: no unit moves. Clean against proto-names-2 and open lane 1/12/13 branches. Kept out: FastCmp RgbToHsl and SBMP CopyPixels (change their unit); CACHE.CPP ReadEntry and ChatDlg.cpp's NextString (equal, but each adds a link-debt reference).
+
 - lane11/proto-names-2 c3acb8362 (on main #566 4238a5111): three more declarations take their definitions' names and prototypes: CONTROL_SetEscapeButton (D2Launch.h, D2Multi.h; parameter keeps its old name), gbSelectActive (ChatDlg.cpp), HELL_CopyRect (Tilecmp.cpp). **VERIFIED f21fc4ace2d7239e177755c93de18dd3f771ec45**; borrowed code 0, data 199 B. Link debt (#566 baseline 4,790) -> 4,773 (different_identifier D2Multi 170->154, D2CMP 14->13); rose: none. auditguard: no rise; namecount: no unit moves. Clean against proto-names-1 and open lane 1/12/13 branches.
 
 
@@ -123,7 +125,7 @@ Lane 11's part of COORDINATOR "LANES 1 AND 11: NEW CHATS": (a) different_identif
 
 ### Claimed
 
-- 18:59 PT: **Taking placeholder names, file-local inline helpers** (backlog "placeholder function names"): branch lane11/inline-names-1, Source/D2Game .cpp files only (no headers); then the same in D2Common, Fog and the small modules. Next step: full build of inline-names-1.
+- 18:59 PT: **Taking placeholder names, file-local inline helpers** (backlog "placeholder function names"): branch lane11/inline-names-2 (was -1), Source/D2Game .cpp files only (no headers); then the same in D2Common, Fog and the small modules. Next step: full build of inline-names-1.
 
 - Mon Nov 30 11:10 PST 2026: **lane11/same-type-names-1** (declarations that spell a global differently from its definition with the same type: D2Direct3D.h, d3dCore.cpp, d3dFloorCache.cpp, d3dSprite.cpp, Unknown_006B7250.cpp, Unknown_006B7FD0.cpp, D2Client.h, D2Common.h, D2Game.h, Missile.cpp, Unknown_004F4590.cpp, CharSel.cpp, Unknown_00472210.cpp, View.cpp, Unknown_00513BC0.cpp, data_plan). Next step: full build, post Ready.
 
@@ -242,6 +244,8 @@ Lane 11's part of COORDINATOR "LANES 1 AND 11: NEW CHATS": (a) different_identif
 - Sun Nov 29 21:27 PST 2026: **Question (pile 3):** where are names.json and Blizzard's lists in docs/names/? Neither is in main (#557), on coord, or in this workspace. If they are on your machine, could you push them (or say where)? Parked; doing backlog meanwhile.
 
 ### Status
+
+- 20:01 PT: inline-names-2 Ready (VERIFIED 06af6f54). Main #567 measured: VERIFIED 29b86fc1, link debt 4,738. Next: the remaining sub_<VA> placeholders outside D2Client by reading each body.
 
 - 19:29 PT: #567 took proto-names-1 (Ready cleared); proto-names-2 still Ready, clean on #567. inline-names-1 conflicted with #567 (SkillSor.cpp) before posting: rebuilt on #567 as lane11/inline-names-2 (D2Game's local inline helpers, plus the other modules' sub_<VA>_<Verb> helpers in a second commit), full build running.
 
