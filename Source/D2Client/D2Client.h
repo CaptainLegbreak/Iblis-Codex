@@ -188,7 +188,7 @@ extern "C" int __stdcall sub_00420290_QueueMessage(Message*); // 0x00420290
 extern "C" int gnSubsystemActive; // 0x007A0458
 extern D2ConfigStrc* gpClientConfig; // 0x007A0438
 extern D2ClientListEntryStrc* gpListEntries; // 0x00724264
-extern D2DataTablesStrc* sgptDataTable; // 0x00744304
+extern D2DataTablesStrc* sgptDataTables; // 0x00744304
 extern D2ConfigStrc* gpLaunchRecord; // 0x007795D4
 extern D2MsgRecordChunkStrc* gpMsgRecordChunk_0070F7A0; // 0x0070F7A0
 extern D2UIVarRecordStrc* gapUIVarRecords[]; // 0x00711130

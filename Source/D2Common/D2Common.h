@@ -93,7 +93,7 @@ extern "C" void __cdecl _chkstk(); // 0x006831B0
 extern "C" void __cdecl qsort(void* pBase, unsigned int nCount, unsigned int nSize, int (__cdecl* pfCompare)(const void*, const void*)); // 0x00685B50
 extern "C" void __stdcall sub_00622E90_EndWeapon(Unit*, int); // 0x00622E90
 extern "C" void __stdcall sub_00623C80_BeginWeapon(Unit*, int); // 0x00623C80
-extern D2DataTablesStrc* sgptDataTable; // 0x00744304
+extern D2DataTablesStrc* sgptDataTables; // 0x00744304
 extern D2TxtLinkStrc* gpSoundsLinker; // 0x0096BDC8
 extern D2TxtLinkStrc* gTxtLink_0096C7CC; // 0x0096C7CC
 extern D2TxtLinkStrc* gTxtLink_0096C800; // 0x0096C800
