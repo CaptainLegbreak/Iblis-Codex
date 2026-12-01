@@ -1275,7 +1275,10 @@ void __cdecl CMDTBL_SaveHotkeyFile(); // 0x00469780
 
 void __cdecl CMDTBL_BindMouseHotkeys(); // 0x004694A0
 
-extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize);
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, D2_SIZE_T nSize);
 
 
 void __stdcall CMDTBL_LoadKeyConfig(int bInstallDir); // 0x004698D0
@@ -1298,7 +1301,7 @@ struct Unicode;
 // build: symbol ??__EgwszKeyText_007A741C@@YAXXZ 0x006CAAD0
 Unicode gwszKeyText_007A741C[4]; // 0x007A741C
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize);
 
 const Unicode* __fastcall CMDTBL_GetKeyText(int nKey, int nArg2); // 0x00469DE0
 

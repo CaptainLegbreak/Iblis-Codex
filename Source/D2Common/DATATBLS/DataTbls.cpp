@@ -46,9 +46,12 @@ struct D2RunesTxt;
 
 struct D2RuneDataTbl;
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
 
-extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize); // 0x006829C0
+extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, D2_SIZE_T nSize); // 0x006829C0
 
 extern "C" _iobuf* __cdecl fopen(const char* szFileName, const char* szMode); // 0x0068239A
 
@@ -108,9 +111,9 @@ void* __fastcall DATATBLS_ReadExcelFile(void* hArchive, const char* szName, cons
 extern "C" const char gszBinExtension[]; // 0x006DCC68
 
 
-extern "C" char* __cdecl strncpy(char*, const char*, unsigned int); // 0x00687330
+extern "C" char* __cdecl strncpy(char*, const char*, D2_SIZE_T); // 0x00687330
 
-extern "C" int __cdecl _snprintf(char*, unsigned int, const char*, ...); // 0x006831DB
+extern "C" int __cdecl _snprintf(char*, D2_SIZE_T, const char*, ...); // 0x006831DB
 
 extern "C" char* __cdecl sub_006883F8_Copy(char*, const char*); // 0x006883F8
 
@@ -301,7 +304,10 @@ extern "C" const char gszTxtField_Druid[]; // 0x006E06D8
 
 extern "C" const char gszTxtField_Assassin[]; // 0x006E06CC
 
-typedef unsigned int size_t;
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+typedef D2_SIZE_T size_t;
 
 
 int __stdcall FOG_AddLinkCode(void* pLinker, unsigned nCode); // 0x006BD230

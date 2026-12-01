@@ -53,7 +53,10 @@ extern "C" int __cdecl sprintf(char* szDest, const char* szFormat, ...); // 0x00
 extern "C" int __cdecl tolower(int nChar); // 0x0068523E
 extern "C" int __cdecl toupper(int nChar); // 0x00685385
 extern "C" void __cdecl srand(unsigned int nSeed); // 0x00687454
-extern "C" void* __cdecl memmove(void* pDst, const void* pSrc, unsigned int nSize); // 0x00683840
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memmove(void* pDst, const void* pSrc, D2_SIZE_T nSize); // 0x00683840
 extern D2CelFileStrc* gpChatBackground; // 0x0077BC04
 extern D2ComInterfaceStrc* gpFuncTable; // 0x0077ABF0
 extern D2LaunchCharEntryStrc* gpCharList; // 0x00779DBC
@@ -146,7 +149,7 @@ void __fastcall sub_00500B20_SetValue(D2WinControlStrc* pControl, int nValue); /
 void __stdcall D2Win_10030_CONTROL_ToggleFourthFlag(D2WinControlStrc* pControl, int bSet); // 0x004FA420
 extern "C" void __stdcall SMemZero(void* pLocation, unsigned int nLength); // 0x0041D300
 void __stdcall sub_004F9160_SetLoopValue(int nValue); // 0x004F9160
-void __stdcall sub_004FA450_SetActive(D2WinControlStrc* pControl); // 0x004FA450
+void __stdcall CONTROL_SetEscapeButton(void* pControl); // 0x004FA450
 void __stdcall sub_00504F80_UpdateComposite(D2CompositeUnitStrc* pComposite, int nToken, int nMode, unsigned char* pComponents, unsigned char* pColors); // 0x00504F80
 void __stdcall D2COMP_SetDirection(D2CompositeUnitStrc* ptUnit, unsigned char nValue); // 0x005051A0
 void __stdcall D2COMP_SetFrame(D2CompositeUnitStrc* ptUnit, int nFrame); // 0x00505260
@@ -170,7 +173,10 @@ typedef void (__cdecl* D2LaunchDoneFn)();
 
 #include "D2Win32Types.h"
 
-typedef unsigned int size_t;
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+typedef D2_SIZE_T size_t;
 
 
 void __cdecl CHATDLG_RefreshChatScreen(); // 0x0043FBD0

@@ -40,6 +40,7 @@
 #include "D2GameDecls.h"
 #include "D2CMPDecls.h"
 #include "D2DDrawDecls.h"
+#include "D2LangDecls.h"
 // build: symbol _gaszLanguageNames 0x00711EF4
 
 struct D2PoolSystemStrc;
@@ -97,7 +98,10 @@ void __stdcall DUNGEON_GameSubtileToClientCoords(int* pX, int* pY);             
 
 #define UNIT_TILE 5
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize);
 
 
 
@@ -337,8 +341,6 @@ extern "C" void* gpClhFileData; // 0x00882750
 
 const Unicode* __fastcall CUNIT_GetMonsterName(D2UnitStrc* pUnit); // 0x00463810
 
-int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
-
 D2MonStatsTxt* __fastcall DATATBLS_GetMonStatsTxtRecord(int nMonsterId); // 0x00451F80
 
 const Unicode* __fastcall sub_00464A30_GetWarpName(D2ActiveRoomStrc* pRoom, D2UnitStrc* pTile); // 0x00464A30
@@ -474,7 +476,7 @@ int __fastcall CUNIT_IsPetSkillTarget(D2UnitStrc* pUnit, D2UnitStrc* pTarget); /
 
 
 
-extern "C" void* __cdecl memmove(void*, const void*, unsigned int); // 0x00683840
+extern "C" void* __cdecl memmove(void*, const void*, D2_SIZE_T); // 0x00683840
 
 static int __stdcall CUNIT_IsInObjectSelectBox(int nY, D2ObjectsTxt* pObjectsTxtRecord, D2UnitStrc* pUnit, int nX);
 

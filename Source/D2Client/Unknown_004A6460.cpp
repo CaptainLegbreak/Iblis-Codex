@@ -41,6 +41,7 @@
 #include "D2ClientDecls.h"
 #include "D2ClientApi.h"
 #include "D2HellApi.h"
+#include "D2LangDecls.h"
 
 #define OFFSET(T,F) ((unsigned int)&(((T*)0)->F))
 
@@ -101,7 +102,10 @@ extern D2MsgHandlerEntryStrc gaTextMsgHandlers[]; // 0x00722600
 
 extern "C" __declspec(dllimport) int __stdcall MultiByteToWideChar(unsigned int nCodePage, unsigned long dwFlags, const char* szSource, int nSource, Unicode* wszDest, int nDest); // 0x006CC29C
 
-extern "C" unsigned int __cdecl strlen(const char* szString);
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" D2_SIZE_T __cdecl strlen(const char* szString);
 
 
 Unicode* __fastcall sub_005267E0(Unicode* pDest, const Unicode* pSource); // 0x005267E0
@@ -118,20 +122,6 @@ static bool TEXT_IsLanguageCompatible(int nLangId);
 
 
 void __fastcall SOUNDINST_ArmHint(int nKey, int nGroup, int nOffset, unsigned int nCount); // 0x004B9EF0
-
-int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
-
-
-
-
-
-
-
-
-
-
-
-
 
 // build: symbol _sgptSoundHeaderTable 0x007BC9A0
 
@@ -456,7 +446,7 @@ extern D2RectStrc gtTextRect_007BF1D0; // 0x007BF1D0
 static int __stdcall TEXT_AdvanceTextBox(int bIgnore, D2TextBoxStrc* pTextBox); // 0x004A0770
 
 
-inline void* operator new(unsigned int, void* pWhere) { return pWhere; }
+inline void* operator new(D2_SIZE_T, void* pWhere) { return pWhere; }
 
 // build: symbol ??0D2QuestLogStateStrc@@QAE@XZ 0x004A4260
 

@@ -140,7 +140,10 @@ void __fastcall D2GAME_PACKETS_SendPacket0x07(D2ClientStrc* pClient, int nAreaId
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(); // 0x006CC260
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
 
 int __stdcall UNITS_GetUnitSizeX(D2UnitStrc* pUnit); // 0x00620510
 
@@ -2028,7 +2031,7 @@ D2StatListStrc* __fastcall OBJMODE_ApplyShrineCurse(D2UnitStrc* pUnit, D2UnitStr
     return SKILLS_ApplyStateEffect(&curse);
 }
 
-static inline D2CharStatsTxt* sub_00583740_GetCharStatsRecord(int nClassId)
+static inline D2CharStatsTxt* OBJMODE_GetCharStatsTxtRecord(int nClassId)
 {
     return (nClassId >= 0 && nClassId < sgptDataTables->nCharStatsTxtRecordCount) ? &sgptDataTables->pCharStatsTxt[nClassId] : 0;
 }
@@ -3847,7 +3850,7 @@ static void __stdcall OBJMODE_GetToHitPercentage(int* pToHit, int nSkillLevel, D
     const int nUnitType = !pUnit ? 6 : pUnit->dwUnitType;
     if (nUnitType == 0)
     {
-        D2CharStatsTxt* pCharStatsTxtRecord = sub_00583740_GetCharStatsRecord(pUnit->dwClassId);
+        D2CharStatsTxt* pCharStatsTxtRecord = OBJMODE_GetCharStatsTxtRecord(pUnit->dwClassId);
 
         if (pCharStatsTxtRecord)
         {

@@ -62,6 +62,7 @@ extern D2NpcButtonStrc gaNpcButtons[4]; // 0x007BC9E0
 #include "D2WinApi.h"
 #include "FogApi2.h"
 #include "D2WinApi2.h"
+#include "D2LangDecls.h"
 
 
 
@@ -140,8 +141,6 @@ void __stdcall TEXT_KeyUpMsg(SMSGHANDLER_PARAMS* pMsg); // 0x004A1770
 void __cdecl MONSTER_BeginTradeWait(); // 0x004B8CB0
 
 void __fastcall sub_004DC2B0(void* pResource); // 0x004DC2B0
-
-int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
 
 Unicode* __fastcall sub_005267E0(Unicode* pDest, const Unicode* pSource); // 0x005267E0
 
@@ -468,16 +467,15 @@ extern int gbStashGoldButtonDown; // 0x007BCE34
 
 static int __stdcall INV_IsMouseInBox(int nLeft, int nBottom, int nWidth, int nHeight); // 0x00486820
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
 
 extern "C" size_t __cdecl strlen(const char* szString);
 
 
 void __fastcall PLAYER_SetPanelSlide(int nMode); // 0x0045AEA0
-
-Unicode* __fastcall UNICODE_FindSubstring(const Unicode* pString, const Unicode* pPattern); // 0x00526940
-
-
 
 void __fastcall TEXT_DrawCenteredText(int nLeft, int nY, int nRight, const Unicode* wszText, int nColor); // 0x004A7080
 
@@ -1296,7 +1294,10 @@ struct D2SendPacket6BStrc
     unsigned char nHeader;
 };
 
-typedef unsigned int size_t;
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+typedef D2_SIZE_T size_t;
 #include "D2PanelTab.h"
 D2CelFileStrc* __cdecl GAME_GetBuySellButtonCells(); // 0x00454600
 

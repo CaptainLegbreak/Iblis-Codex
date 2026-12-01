@@ -105,7 +105,10 @@ extern "C" const char gszEmptyAssertText; // 0x006CC837
 
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
 
 extern const D2MonModeInfoTableStrc gtMonsterModeEventPolicies[]; // 0x006E23D0
 
@@ -839,7 +842,7 @@ static inline int UNITS_GetUnitYPosition(D2UnitStrc* pUnit)
     }
 }
 
-static __forceinline void sub_005A6B70_GetTargetCoords(D2UnitStrc* pTarget, D2DynamicPathStrc* pPath, int* pX, int* pY)
+static __forceinline void MONSTERMODE_GetTargetCoords(D2UnitStrc* pTarget, D2DynamicPathStrc* pPath, int* pX, int* pY)
 {
     if (!pTarget)
     {
@@ -863,7 +866,7 @@ void __stdcall MONSTERMODE_FireMissileVolley(D2GameStrc* pGame, D2UnitStrc* pUni
         D2UnitStrc* pTarget = SUNIT_GetTargetUnit(pGame, pUnit);
         int nX;
         int nY;
-        sub_005A6B70_GetTargetCoords(pTarget, pPath, &nX, &nY);
+        MONSTERMODE_GetTargetCoords(pTarget, pPath, &nX, &nY);
 
         int nOffsetX = 5;
         int nOffsetY = 5;

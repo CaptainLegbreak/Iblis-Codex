@@ -48,7 +48,10 @@ struct D2UnitTargetStrc;
 
 
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize);
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount();
 

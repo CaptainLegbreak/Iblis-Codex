@@ -176,7 +176,10 @@ extern "C" const unsigned char gabExponent[]; // 0x006D8D14
 extern "C" const unsigned char gabModulus[]; // 0x006D8D18
 extern "C" int __cdecl SStrPrintf(char* szDest, unsigned int nMaxCount, const char* szFormat, ...); // 0x00413A40
 extern "C" int __cdecl _stricmp(const char* szString1, const char* szString2); // 0x006841E9
-extern "C" int __cdecl _strnicmp(const char* szString1, const char* szString2, unsigned int nCount); // 0x00686040
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" int __cdecl _strnicmp(const char* szString1, const char* szString2, D2_SIZE_T nCount); // 0x00686040
 extern "C" int __cdecl fclose(_iobuf* pFile); // 0x00681FDC
 extern "C" int __cdecl isdigit(int c); // 0x00686F0F
 extern "C" int __cdecl isspace(int c); // 0x00687006
@@ -468,7 +471,7 @@ int __fastcall CONTROL_IsEnabled(D2WinControlStrc* pControl); // 0x004F9710
 int __fastcall D2Win_10127_SetFont(int nFontSize); // 0x00502EF0
 int __cdecl D2SOUND_IsEaxEnabled(); // 0x00513B70
 int __fastcall sub_00514C90_GetSoundMode(); // 0x00514C90
-int __fastcall STRTABLE_LoadStringTables(void* pArg, int nArg); // 0x005259C0
+int __fastcall STRTABLE_LoadStringTables(D2PoolSystemStrc* pMemPool, const char* szLanguage, int bExpansion); // 0x005259C0
 int __fastcall SERVER_GetServerPacketSize(unsigned char* pPacket, unsigned int nLength, int* pSize); // 0x0052B920
 int __fastcall uncompress(void* pDest, unsigned int* pDestSize, const void* pSource, unsigned int nSourceSize); // 0x006C79C0
 int __stdcall COLLISION_RayTrace(D2ActiveRoomStrc* pRoom, D2CoordStrc* pBegin, D2CoordStrc* pEnd, int nCollisionMask); // 0x0064E260
@@ -1896,7 +1899,10 @@ struct D2WeatherParticleStrc
     short pad0x26;
 };
 
-typedef unsigned int size_t;
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+typedef D2_SIZE_T size_t;
 
 typedef unsigned short u16;
 

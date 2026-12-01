@@ -171,7 +171,10 @@ int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char*
 D2UnitStrc* __fastcall SUNIT_GetServerUnit(D2GameStrc* pGame, int nUnitType, int nUnitGUID); // 0x00552F60
 
 
-extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize);
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, D2_SIZE_T nSize);
 
 void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
 
@@ -189,7 +192,7 @@ struct D2PartyExpStrc
     int nLevelSum;
 };
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
 
 
 typedef void(__fastcall* PartyCallbackFunction)(D2GameStrc*, D2UnitStrc*, void*);
@@ -1539,7 +1542,7 @@ static inline D2MonStatsTxt* SUNITDMG_GetMonStatsTxtRecordFromUnit(D2UnitStrc* p
     return 0;
 }
 
-static __forceinline int sub_0057C420_GetConvertedUnitType(D2UnitStrc* pAttacker)
+static __forceinline int SUNITDMG_GetConvertedUnitType(D2UnitStrc* pAttacker)
 {
     const int nTypeValue = !pAttacker ? 6 : pAttacker->dwUnitType;
     int nUnitType = nTypeValue;
@@ -1599,7 +1602,7 @@ static void __stdcall SUNITDMG_ApplyLeech(D2UnitStrc* pDefender, D2UnitStrc* pAt
     }
     else if (!pAttacker || pAttacker->dwUnitType != UNIT_MONSTER || !MONSTERS_GetHirelingTypeId(pAttacker))
     {
-        if (sub_0057C420_GetConvertedUnitType(pAttacker))
+        if (SUNITDMG_GetConvertedUnitType(pAttacker))
         {
             const int nMana = STATLIST_UnitGetStatValue(pDefender, STAT_MANA, 0);
             const int nStamina = STATLIST_UnitGetStatValue(pDefender, STAT_STAMINA, 0);
@@ -3162,7 +3165,7 @@ int __fastcall SUNITDMG_SetMissileDamageFlagsForNearbyUnits(D2GameStrc* pGame, D
     return bResult;
 }
 
-static inline int sub_0044BE50(D2UnitStrc* pUnit)
+static inline int UNITS_GetUnitType(D2UnitStrc* pUnit)
 {
     if (!pUnit)
     {
@@ -3213,7 +3216,7 @@ unsigned short __fastcall SUNITDMG_GetResultFlags(D2GameStrc* pGame, D2UnitStrc*
         break;
     }
 
-    int nRange = sub_0044BE50(pAttacker) == UNIT_MONSTER ? 3 : 1;
+    int nRange = UNITS_GetUnitType(pAttacker) == UNIT_MONSTER ? 3 : 1;
     if (nRangeOffset)
     {
         nRange -= UNITS_GetMeleeRange(pAttacker) + nRangeOffset;

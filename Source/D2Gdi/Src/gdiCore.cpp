@@ -17,8 +17,6 @@
 
 extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(D2CriticalSectionStrc* pCriticalSection);
 
-extern D2GfxSettingsStrc* gpGfxSettings; // 0x007C9148
-
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(D2CriticalSectionStrc* pCriticalSection);
 
 
@@ -78,11 +76,12 @@ extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(D2CriticalS
 
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(D2CriticalSectionStrc* pCriticalSection);
 
-extern int gbRenderPaused;                                                                                        // 0x007C9144
-
 extern "C" __declspec(dllimport) unsigned int __stdcall SetPaletteEntries(void* hPalette, unsigned int nStart, unsigned int nEntries, const tagPALETTEENTRY* pEntries);
 
-extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize);
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, D2_SIZE_T nSize);
 
 extern D2RgbQuad006C7FA0Strc gatGdiColors[256];                                                                // 0x00989C40
 
@@ -106,8 +105,6 @@ void __cdecl GDICORE_PerspectiveClearScale(); // 0x006C80A0
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
-
-extern int gnRenderWidth; // 0x007C9138
 
 struct D2CelStrc;
 
@@ -185,7 +182,6 @@ int __cdecl GDICORE_SetOption(); // 0x006C8100
 int __cdecl GDICORE_GetCacheResults(); // 0x006C8190
 D2TileDrawFunctionsStrc* __cdecl GDICORE_GetTileDrawFunctions(); // 0x006C8240
 void __stdcall GDICORE_CelDrawHilight(int nUnused1, int nUnused2); // 0x006C88A0
-extern int gnRenderWidth; // 0x007C9138
 extern unsigned char* gpPixels_007C9154; // 0x007C9154
 
 
@@ -251,9 +247,6 @@ extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(D2CriticalS
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(D2CriticalSectionStrc* pCriticalSection);
 extern "C" const char gszEmptyAssertText; // 0x006CC837
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
-extern int gbRenderPaused; // 0x007C9144
-
-
 extern "C" __declspec(dllimport) void* __stdcall GetDC(void* hWnd);
 extern "C" __declspec(dllimport) int __stdcall ReleaseDC(void* hWnd, void* hDC);
 extern "C" __declspec(dllimport) void* __stdcall CreateCompatibleDC(void* hDC);
@@ -269,7 +262,7 @@ extern void* ghPalette; // 0x0098A160
 
 
 extern "C" __declspec(dllimport) unsigned int __stdcall SetPaletteEntries(void* hPalette, unsigned int nStart, unsigned int nEntries, const tagPALETTEENTRY* pEntries);
-extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize);
+extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, D2_SIZE_T nSize);
 extern D2RgbQuad006C7FA0Strc gatGdiColors[256]; // 0x00989C40
 extern tagPALETTEENTRY gatGamePalette[256]; // 0x007C8CC8
 

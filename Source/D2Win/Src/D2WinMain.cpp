@@ -32,6 +32,7 @@
 #include "D2LaunchApi.h"
 #include "D2GfxApi.h"
 #include "D2GlideApi.h"
+#include "D2LangDecls.h"
 
 typedef long (__stdcall* WNDPROC)(void* hWnd, unsigned int uMsg, unsigned int wParam, long lParam);
 
@@ -47,7 +48,10 @@ struct D2GfxDataStrc;
 
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
 
 extern "C" __declspec(dllimport) int __stdcall GetWindowRect(void* hWnd, tagRECT* lpRect); // 0x006CC4BC
 
@@ -230,8 +234,6 @@ int __fastcall D2Win_10121_GetTextWidth(const Unicode* wszText); // 0x00501820
 void __fastcall D2Win_10131_GetTextDimensions(const Unicode* pText, int* pWidth, int* pHeight); // 0x00502520
 
 
-int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
-
 int gnRenderMode; // 0x007D5590
 
 extern D2WinPopUpStrc* gpPopUp; // 0x0087E974
@@ -400,7 +402,7 @@ extern "C" const char gszD2SfxMpq[]; // 0x006DC764
 
 extern "C" const char gszD2DataMpq[]; // 0x006DC770
 
-extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize); // 0x006829C0
+extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, D2_SIZE_T nSize); // 0x006829C0
 
 void __stdcall D2GFX_SetPalette(tagPALETTEENTRY* pPalette); // 0x004F63D0
 

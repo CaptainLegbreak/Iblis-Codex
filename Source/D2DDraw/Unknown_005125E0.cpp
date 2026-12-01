@@ -17,10 +17,13 @@ struct D2TileLightStrc;
 
 extern "C" __declspec(dllimport) int __stdcall wvsprintfA(char* szDest, const char* szFormat, char* args); // 0x006CC4AC
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize);
 
 // 0x00512A50
-void __fastcall sub_00512A50_DrawLine(D2CoordPairStrc* pFrom, D2CoordPairStrc* pTo, unsigned char nColor)
+void __fastcall D2DDRAW_DrawClippedLine(D2CoordPairStrc* pFrom, D2CoordPairStrc* pTo, unsigned char nColor)
 {
     const int nStartX = pTo->nX;
     const int nStartY = pTo->nY;

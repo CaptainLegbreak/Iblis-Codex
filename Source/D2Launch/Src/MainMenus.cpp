@@ -43,6 +43,7 @@
 #include "D2LanguageNames.h"
 // build: symbol _gaszLanguageNames 0x00708970
 #include "D2WinControls.h"
+#include "D2LangDecls.h"
 
 int __stdcall MAINMENUS_AskEmailRegistration(int nArg); // 0x00436C90
 
@@ -204,10 +205,6 @@ int __stdcall D2Win_RunMessageLoop(D2LaunchCallback pfnCallback); // 0x004FA590
 void __cdecl MAINMENUS_CreateArchivePopup(); // 0x00431970
 
 int gnLoaderFlag; // 0x007798E0
-
-int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
-
-
 
 extern D2WinControlStrc* gpControl_007799D4; // 0x007799D4
 
@@ -969,9 +966,12 @@ struct D2MenuListStrc
     int nCount;
 };
 
-extern "C" unsigned int __cdecl strlen(const char* szText);
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" D2_SIZE_T __cdecl strlen(const char* szText);
 
-extern "C" void __cdecl qsort(void* pBase, unsigned int nCount, unsigned int nSize, int (__cdecl* pfnCompare)(const void*, const void*)); // 0x00685B50
+extern "C" void __cdecl qsort(void* pBase, D2_SIZE_T nCount, D2_SIZE_T nSize, int (__cdecl* pfnCompare)(const void*, const void*)); // 0x00685B50
 
 
 int __cdecl MAINMENUS_CompareNames(const void* pEntry1, const void* pEntry2); // 0x00430B00

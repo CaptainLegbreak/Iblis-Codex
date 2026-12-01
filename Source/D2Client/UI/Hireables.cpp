@@ -15,12 +15,16 @@
 #include "StormApi.h"
 #include "D2CommonApi2.h"
 #include "D2WinApi2.h"
+#include "D2LangDecls.h"
 
 #define D2_FREE_PANEL_CEL(pCel) if (pCel) { ARCHIVE_FreeClientCellFile(pCel); pCel = 0; }
 
 struct D2PetTypeTxt;
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
 
 
 
@@ -302,9 +306,6 @@ static void __stdcall HIREABLES_DrawRosterName(const char* szName, int nX, int n
 }
 
 struct D2UnitStrc;
-
-
-int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
 
 
 // 0x00493100

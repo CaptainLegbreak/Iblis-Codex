@@ -23,6 +23,7 @@
 #include "D2MonTypeTxt.h"
 #include "D2ClientDecls.h"
 #include "D2ClientApi.h"
+#include "D2LangDecls.h"
 
 #define UNIT_ITEM 4
 
@@ -56,7 +57,10 @@ struct D2DifficultyLevelsTxt;
 
 typedef void (__fastcall* StatListRemoveCallback)(D2UnitStrc* pUnit, int nState, D2StatListStrc* pStatList);
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize);
 
 
 enum
@@ -108,9 +112,6 @@ extern "C" int __fastcall SKILLDESC_RandomInRange(int nMin, int nMax); // 0x004E
 
 
 extern const int gaSetMaskToBonusMappingTable[0x40]; // 0x006DBD90
-
-
-int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
 
 
 extern const unsigned int gdwBitMasks[]; // 0x006CE268

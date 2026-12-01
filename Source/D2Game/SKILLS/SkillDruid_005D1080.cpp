@@ -54,7 +54,10 @@ typedef void(__fastcall* StatListRemoveCallback)(D2UnitStrc* pUnit, int nState, 
 
 
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
 
 
 
@@ -955,4 +958,4 @@ int __fastcall SKILLS_CanImpregnateTarget(D2UnitStrc* pUnit, D2UnitStrc* pTarget
     return STATLIST_GetUnitAlignment(pTarget) != 2;
 }
 
-#include "gen/data/Source/D2Game/Unknown_005D1080.inc"
+#include "gen/data/Source/D2Game/SKILLS/SkillDruid_005D1080.inc"

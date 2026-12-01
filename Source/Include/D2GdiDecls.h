@@ -14,7 +14,7 @@ void __fastcall GDICORE_GdiDebugPrintf(int nX, int nY, const char* szFormat, cha
 void __stdcall GDICORE_DebugDraw(int nUnused1, int nUnused2); // 0x006C8A40
 void __fastcall GDICORE_DrawAlpha(int nArg1, int nArg2, int a, int b, int c, unsigned char nAlpha); // 0x006C8C00
 void __fastcall GDI_DrawLine(int nX1, int nY1, int nX2, int nY2, unsigned char nColor, int nUnused); // 0x006C8C80
-void __fastcall sub_006C8DA0_DrawLine(D2CoordPairStrc* pFrom, D2CoordPairStrc* pTo, unsigned char nColor); // 0x006C8DA0
+void __fastcall D2GDI_DrawClippedLine(D2CoordPairStrc* pFrom, D2CoordPairStrc* pTo, unsigned char nColor); // 0x006C8DA0
 void __fastcall GDI_UtilDiamond(tagRECT* pRect, int nValue); // 0x006C8F70
 void __fastcall GDI_UtilRect(tagRECT* pRect, int nColor); // 0x006C9030
 void __fastcall GDI_UtilFilledRect(tagRECT* pRect, int nColor); // 0x006C90E0

@@ -11,6 +11,7 @@
 #include "D2WinApi.h"
 #include "D2WinControls.h"
 #include "D2WinApi2.h"
+#include "D2LangDecls.h"
 
 struct D2ComInterfaceStrc;
 
@@ -36,8 +37,6 @@ int __cdecl CHARSEL_IsCancelled(); // 0x0043B830
 void __cdecl MAINMENUS_DestroyControls(); // 0x0042F3F0
 
 
-
-int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
 
 extern D2ConfigStrc* gpLaunchRecord; // 0x007795D4
 

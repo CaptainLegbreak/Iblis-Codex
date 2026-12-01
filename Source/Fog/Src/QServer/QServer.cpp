@@ -28,9 +28,12 @@ extern const char gszHackListSizeFormat[]; // 0x006FC4B0
 
 extern unsigned long gdwLastHackListLog; // 0x00989C34
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
 
-extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize); // 0x006829C0
+extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, D2_SIZE_T nSize); // 0x006829C0
 
 
 extern "C" char* __stdcall inet_ntoa(D2InAddrStrc); // 0x006B013E
@@ -137,7 +140,7 @@ extern "C" void _ReadWriteBarrier(void);
 
 #pragma intrinsic(_ReadWriteBarrier)
 
-extern "C" void* __cdecl memmove(void*,const void*,unsigned int); // 0x00683840
+extern "C" void* __cdecl memmove(void*,const void*,D2_SIZE_T); // 0x00683840
 
 extern const char gszQServerCppFile[]; // 0x006FC460
 
@@ -562,7 +565,7 @@ int __stdcall FOG_PopQueuedMessage(D2QueueServerStrc* pQueue, int nIndex, void* 
     return nResult;
 }
 
-static inline int sub_006BEBC0_WaitHandle(D2QueueServerStrc* pServer, unsigned long dwMilliseconds)
+static inline int QSERVER_WaitHandle(D2QueueServerStrc* pServer, unsigned long dwMilliseconds)
 {
     if (!pServer->bAltSend)
         return WaitForSingleObject(pServer->hEvent, dwMilliseconds);
@@ -575,7 +578,7 @@ int __stdcall FOG_WaitForMessages(D2QueueServerStrc* pServer, unsigned long dwMi
     if (pServer->bAltSend)
 // build: symbol ?QSERVERNT_ServiceSlots@* 0x006C30D0
         return QSERVERNT_ServiceSlots(pServer, dwMilliseconds);
-    return !sub_006BEBC0_WaitHandle(pServer, dwMilliseconds);
+    return !QSERVER_WaitHandle(pServer, dwMilliseconds);
 }
 
 // 0x006BEC00

@@ -108,7 +108,10 @@ void __fastcall MISSMODE_CreateCairnPortal(D2GameStrc* pGame, D2UnitStrc* pMissi
 
 typedef void(__fastcall* MissileInitFunc)(D2UnitStrc* pMissile, int nUnused);
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
 
 struct D2HitFunc22ParamStrc
 {
@@ -4855,12 +4858,20 @@ int __fastcall MISSMODE_SrvDo16_FrozenOrbNova(D2GameStrc* pGame, D2UnitStrc* pMi
     {
         int nNewX = MISSILE_GetTargetX(pMissile);
         int nNewY = MISSILE_GetTargetY(pMissile);
+        // A branch whose arms all agree: shape from Diablo II Hausos 1.00, MIT (MissModeModeFrozenOrbNova). The
+        // compiler deletes the tests and keeps one negation, but only after they have shaped the code; a single
+        // `if (nNewY > 0)` with the same two arms gives the same bytes. See ARMS_ORIGINAL in tools/status.py.
+        int nNegY;
+        if (nNewX > 0)
+        {
+            if (nNewY > 0)
+                nNegY = -nNewY;
+            else
+                nNegY = -nNewY;
+        }
+        else
+            nNegY = -nNewY;
         const int nOldX = nNewX;
-        const int nNegY = -nNewY;
-        // The original computed something here that its release build never uses: a loop left with nothing to do,
-        // like this one, or a local set from a condition (`a && b`, `c ? x : y`) that only a debug check read.
-        // Which of the two, and what it said, is not known. See DEAD_ORIGINAL in tools/status.py.
-        for (int k = 0; k < nFrames; ++k) { }
         nNewX = (nNegY + nNewX) / 2;
         nNewY = (nOldX + nNewY) / 2;
         PATH_SetTargetPos(pMissile->pDynamicPath, CLIENTS_GetUnitX(pMissile) + nNewX, CLIENTS_GetUnitY(pMissile) + nNewY);

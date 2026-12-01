@@ -38,6 +38,7 @@ struct D2TextPanelStrc;
 
 
 #include "D2TxtItems.h"
+#include "D2LangDecls.h"
 
 struct D2Block1;
 
@@ -59,7 +60,10 @@ struct D2OrbSmoothStrc
     int nPrevTick;
 };
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
 
 
 
@@ -212,8 +216,6 @@ const Unicode* __fastcall CMDTBL_GetKeyName(int nA, int nB);                    
 
 
 Unicode* __fastcall sub_005267E0(Unicode* pDst, const Unicode* pSrc);                                     // 0x005267E0
-
-int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
 
 int __stdcall ITEMS_CheckItemFlag(D2UnitStrc* pItem, unsigned int dwFlag, int nLine, const char* szFile);  // 0x006280A0
 

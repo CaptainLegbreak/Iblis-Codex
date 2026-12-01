@@ -2896,12 +2896,12 @@
    "lang": "cpp",
    "state": "included"
   },
-  "Source/D2Common/Unknown_00668510.cpp": {
+  "Source/D2Common/DATATBLS/HoradricCube_00668510.cpp": {
    "bytes": 65,
    "definitions": 5,
    "externs": [],
    "fn_types": {},
-   "include": "gen/data/Source/D2Common/Unknown_00668510.inc",
+   "include": "gen/data/Source/D2Common/DATATBLS/HoradricCube_00668510.inc",
    "lang": "cpp",
    "state": "included"
   },
@@ -2946,12 +2946,12 @@
    "state": "sourced",
    "sourced": 57
   },
-  "Source/D2Common/Unknown_00674040.cpp": {
+  "Source/D2Common/DRLG/Outdoors_00674040.cpp": {
    "bytes": 32,
    "definitions": 1,
    "externs": [],
    "fn_types": {},
-   "include": "gen/data/Source/D2Common/Unknown_00674040.inc",
+   "include": "gen/data/Source/D2Common/DRLG/Outdoors_00674040.inc",
    "lang": "cpp",
    "state": "included"
   },
@@ -3916,7 +3916,7 @@
    "lang": "cpp",
    "state": "included"
   },
-  "Source/D2Common/Unknown_00664530.cpp": {
+  "Source/D2Common/DATATBLS/OverlayTbls_00664530.cpp": {
    "bytes": 0,
    "definitions": 0,
    "lang": "cpp",
@@ -3932,7 +3932,7 @@
    "lang": "cpp",
    "state": "included"
   },
-  "Source/D2Common/Unknown_0066A1A0.cpp": {
+  "Source/D2Common/DATATBLS/HoradricCube_0066A1A0.cpp": {
    "bytes": 0,
    "definitions": 0,
    "lang": "cpp",
@@ -3948,14 +3948,14 @@
    "lang": "cpp",
    "state": "included"
   },
-  "Source/D2Common/Unknown_0063F690.cpp": {
+  "Source/D2Common/DATATBLS/ObjectsTbls.cpp": {
    "bytes": 0,
    "definitions": 0,
    "lang": "cpp",
    "state": "sourced",
    "sourced": 0
   },
-  "Source/D2Common/Unknown_00640F20.cpp": {
+  "Source/D2Common/DATATBLS/ObjectsTbls_00640F20.cpp": {
    "bytes": 0,
    "definitions": 0,
    "lang": "cpp",
@@ -4140,12 +4140,12 @@
    "lang": "cpp",
    "state": "included"
   },
-  "Source/D2Game/Unknown_005D1080.cpp": {
+  "Source/D2Game/SKILLS/SkillDruid_005D1080.cpp": {
    "bytes": 32,
    "definitions": 2,
    "externs": [],
    "fn_types": {},
-   "include": "gen/data/Source/D2Game/Unknown_005D1080.inc",
+   "include": "gen/data/Source/D2Game/SKILLS/SkillDruid_005D1080.inc",
    "lang": "cpp",
    "state": "included"
   },
@@ -4199,12 +4199,12 @@
    "lang": "cpp",
    "state": "included"
   },
-  "Source/D2Game/Unknown_005EFB80.cpp": {
+  "Source/D2Game/Ai/AiThink_005EFB80.cpp": {
    "bytes": 300,
    "definitions": 5,
    "externs": [],
    "fn_types": {},
-   "include": "gen/data/Source/D2Game/Unknown_005EFB80.inc",
+   "include": "gen/data/Source/D2Game/Ai/AiThink_005EFB80.inc",
    "lang": "cpp",
    "state": "included"
   },
@@ -102136,7 +102136,7 @@
    "cname": null,
    "declared": true,
    "decorated": null,
-   "file": "Source/D2Game/Unknown_005D1080.cpp",
+   "file": "Source/D2Game/SKILLS/SkillDruid_005D1080.cpp",
    "form": "declared",
    "fwd": null,
    "head": "extern const int gnVolleyOffsetX[4] = ",
@@ -102166,7 +102166,7 @@
    "cname": null,
    "declared": true,
    "decorated": null,
-   "file": "Source/D2Game/Unknown_005D1080.cpp",
+   "file": "Source/D2Game/SKILLS/SkillDruid_005D1080.cpp",
    "form": "declared",
    "fwd": null,
    "head": "extern const int gnVolleyOffsetY[4] = ",
@@ -104115,7 +104115,7 @@
    "cname": "gData_00741DCC",
    "declared": false,
    "decorated": null,
-   "file": "Source/D2Game/Unknown_005EFB80.cpp",
+   "file": "Source/D2Game/Ai/AiThink_005EFB80.cpp",
    "form": "bytes",
    "name": "gData_00741DCC",
    "pointers": [
@@ -104253,7 +104253,7 @@
    "cname": "gData_00741E08",
    "declared": false,
    "decorated": null,
-   "file": "Source/D2Game/Unknown_005EFB80.cpp",
+   "file": "Source/D2Game/Ai/AiThink_005EFB80.cpp",
    "form": "bytes",
    "name": "gData_00741E08",
    "pointers": [
@@ -104391,7 +104391,7 @@
    "cname": "gData_00741E44",
    "declared": false,
    "decorated": null,
-   "file": "Source/D2Game/Unknown_005EFB80.cpp",
+   "file": "Source/D2Game/Ai/AiThink_005EFB80.cpp",
    "form": "bytes",
    "name": "gData_00741E44",
    "pointers": [
@@ -104529,7 +104529,7 @@
    "cname": "gData_00741E80",
    "declared": false,
    "decorated": null,
-   "file": "Source/D2Game/Unknown_005EFB80.cpp",
+   "file": "Source/D2Game/Ai/AiThink_005EFB80.cpp",
    "form": "bytes",
    "name": "gData_00741E80",
    "pointers": [
@@ -104667,7 +104667,7 @@
    "cname": "gData_00741EBC",
    "declared": false,
    "decorated": null,
-   "file": "Source/D2Game/Unknown_005EFB80.cpp",
+   "file": "Source/D2Game/Ai/AiThink_005EFB80.cpp",
    "form": "bytes",
    "name": "gData_00741EBC",
    "pointers": [
@@ -129152,7 +129152,7 @@
    "cname": null,
    "declared": true,
    "decorated": null,
-   "file": "Source/D2Common/Unknown_00668510.cpp",
+   "file": "Source/D2Common/DATATBLS/HoradricCube_00668510.cpp",
    "fill": 3,
    "form": "declared",
    "fwd": null,
@@ -129183,7 +129183,7 @@
    "cname": null,
    "declared": true,
    "decorated": null,
-   "file": "Source/D2Common/Unknown_00668510.cpp",
+   "file": "Source/D2Common/DATATBLS/HoradricCube_00668510.cpp",
    "fill": 2,
    "form": "declared",
    "fwd": null,
@@ -129285,7 +129285,7 @@
    "cname": null,
    "declared": true,
    "decorated": null,
-   "file": "Source/D2Common/Unknown_00668510.cpp",
+   "file": "Source/D2Common/DATATBLS/HoradricCube_00668510.cpp",
    "fill": 28,
    "form": "declared",
    "fwd": null,
@@ -129316,7 +129316,7 @@
    "cname": null,
    "declared": true,
    "decorated": null,
-   "file": "Source/D2Common/Unknown_00668510.cpp",
+   "file": "Source/D2Common/DATATBLS/HoradricCube_00668510.cpp",
    "fill": 20,
    "form": "declared",
    "fwd": null,
@@ -129347,7 +129347,7 @@
    "cname": null,
    "declared": true,
    "decorated": null,
-   "file": "Source/D2Common/Unknown_00668510.cpp",
+   "file": "Source/D2Common/DATATBLS/HoradricCube_00668510.cpp",
    "fill": 12,
    "form": "declared",
    "fwd": null,
@@ -133943,7 +133943,7 @@
    "cname": null,
    "declared": true,
    "decorated": null,
-   "file": "Source/D2Common/Unknown_00674040.cpp",
+   "file": "Source/D2Common/DRLG/Outdoors_00674040.cpp",
    "fill": 4,
    "form": "declared",
    "fwd": null,

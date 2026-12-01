@@ -376,7 +376,7 @@ void __fastcall D3D_DrawBox(int nX1, int nY1, int nX2, int nY2, unsigned char nC
 struct D2Point006B7F20Strc;
 extern "C" __declspec(noreturn) void __cdecl exit(int); // 0x00681E09
 
-void __fastcall D3D_DrawBox(int nLeft, int nTop, int nRight, int nBottom, int nValue, int nMode); // 0x006B77B0
+void __fastcall D3D_DrawBox(int nX1, int nY1, int nX2, int nY2, unsigned char nColor, int nMode); // 0x006B77B0
 
 struct D2Point006B7F20Strc
 {

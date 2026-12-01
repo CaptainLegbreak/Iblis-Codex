@@ -16,6 +16,7 @@
 #include "D2GameApi.h"
 #include "D2GdiApi.h"
 #include "D2GdiDecls.h"
+#include "D2GlideDecls.h"
 
 extern "C" __declspec(dllimport) long __stdcall RegCloseKey(void* hKey);
 extern "C" __declspec(dllimport) long __stdcall RegCreateKeyExA(void* hKey, const char* lpSubKey, unsigned long Reserved, char* lpClass, unsigned long dwOptions, unsigned long samDesired, void* lpSecurityAttributes, void** phkResult, unsigned long* lpdwDisposition);
@@ -301,8 +302,6 @@ extern unsigned long gnWidth; // 0x007C9138
 
 extern unsigned long gnHeight; // 0x007C913C
 
-extern int gbRenderPaused; // 0x007C9144
-
 extern WindowOptions* gpOptions; // 0x007C9148
 
 extern Draw* gpDraw; // 0x00970E60
@@ -368,7 +367,10 @@ extern const char gAgpError[]; // 0x006FBA1C
 
 extern "C" __declspec(noreturn) void __cdecl exit(int); // 0x00681E09
 
-extern "C" void* __cdecl memset(void*,int,unsigned int); // 0x00681EF0
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memset(void*,int,D2_SIZE_T); // 0x00681EF0
 
 extern "C" __declspec(dllimport) int __stdcall MoveWindow(void*,int,int,int,int,int); // 0x006CC444
 
@@ -550,7 +552,7 @@ extern unsigned long gdwRenderFlags; // 0x0096F3A8
 extern int gnGammaScale;                                                                           // 0x0074C020
 
 
-extern "C" void* __cdecl memcpy(void* pDest, const void* pSource, unsigned int nBytes);
+extern "C" void* __cdecl memcpy(void* pDest, const void* pSource, D2_SIZE_T nBytes);
 
 D2ComObject006B5550Strc* gpObject_00970E64; // 0x00970E64
 
@@ -598,9 +600,11 @@ struct D2Cache006BA830Strc
 
 void __fastcall sub_006BA830_FreeCache(D2Cache006BA830Strc* pCache, int bFree); // 0x006BA830
 
-void __fastcall D3DSUBTILECACHE_SubtileCacheDestroy(D2Object006BADC0Strc* pObject, int bFree); // 0x006BADC0
+struct D2SubtilePoolStrc;
+void __fastcall D3DSUBTILECACHE_SubtileCacheDestroy(D2SubtilePoolStrc* pPool, int bReleaseAll); // 0x006BADC0
 
-void __fastcall D3DFLOORCACHE_FloorCacheDestroy(D2Object006BB3E0Strc* pObject, int bFree); // 0x006BB3E0
+struct D2FloorPoolStrc;
+void __fastcall D3DFLOORCACHE_FloorCacheDestroy(D2FloorPoolStrc* pPool, int bReleaseAll); // 0x006BB3E0
 
 
 extern D2Object006BADC0Strc gtSubtileCache; // 0x0096FC80
@@ -635,9 +639,9 @@ extern int gnGammaScale; // 0x0074C020
 
 void __fastcall D3DCORE_LogDDrawError(const char* szMessage, int nResult); // 0x006B20E0
 
-extern "C" void* __cdecl memcpy(void* pDest, const void* pSource, unsigned int nBytes);
+extern "C" void* __cdecl memcpy(void* pDest, const void* pSource, D2_SIZE_T nBytes);
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
 
 struct D2ComObjectVtbl006B3730Strc
 {
@@ -873,7 +877,7 @@ extern const char gszEnumDirectDrawCreateFailed[]; // 0x006FBED8
 extern const char gszMaxDisplayCountFormat[]; // 0x006FBEFC
 
 extern "C" char* __cdecl strcpy(char*, const char*);
-extern "C" void* __cdecl memset(void*, int, unsigned int);
+extern "C" void* __cdecl memset(void*, int, D2_SIZE_T);
 
 // build: symbol ??_7Thank_you@Define_the_symbol__ATL_MIXED@@6B@ 0x006FAFFC
 struct D2FloorCacheStrc;
@@ -2450,7 +2454,7 @@ extern "C" const char gszEmptyAssertText; // 0x006CC837
 
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
 
 
 void __fastcall D3DCORE_LogDDrawError(const char* szWhere, int hResult); // 0x006B20E0
@@ -2493,10 +2497,6 @@ int gnFloorTextureHeight; // 0x009702B8
 extern int gnDeviceTextureFlag; // 0x00970E4C
 int gnBytesPerPixel; // 0x00970E80
 extern unsigned int gPrimaryBudget; // 0x007C90C8
-extern unsigned int gnTileCacheSize; // 0x007C90D4
-extern unsigned int gnTexCacheSize1; // 0x007C90E0
-extern unsigned int gnTexCacheSize2; // 0x007C90E4
-extern unsigned int gnTexCacheSize3; // 0x007C90E8
 extern BufferPool gTilePool; // 0x0096FC9C
 extern BufferPool gAuxiliaryPool; // 0x0096FC80
 BufferPool gLargePool; // 0x00970EC8

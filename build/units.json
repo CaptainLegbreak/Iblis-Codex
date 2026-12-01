@@ -32281,7 +32281,7 @@
     {
      "va": "0x00502550",
      "length": 105,
-     "name": "?FONT_IsCharValid@@YIIE@Z"
+     "name": "?FONT_IsCharValid@@YIID@Z"
     },
     {
      "va": "0x005025C0",
@@ -54072,7 +54072,7 @@
    ]
   },
   {
-   "file": "Source/D2Game/Unknown_005EFB80.cpp",
+   "file": "Source/D2Game/Ai/AiThink_005EFB80.cpp",
    "rank": 0,
    "functions": [
     {
@@ -56300,7 +56300,7 @@
    ]
   },
   {
-   "file": "Source/D2Game/Unknown_005FD850.cpp",
+   "file": "Source/D2Game/SKILLS/SkillItem_005FD850.cpp",
    "rank": 0,
    "functions": [
     {
@@ -56670,7 +56670,7 @@
    ]
   },
   {
-   "file": "Source/D2Game/Unknown_005D1080.cpp",
+   "file": "Source/D2Game/SKILLS/SkillDruid_005D1080.cpp",
    "rank": 0,
    "functions": [
     {
@@ -66260,7 +66260,7 @@
    ]
   },
   {
-   "file": "Source/D2Common/Unknown_0063F690.cpp",
+   "file": "Source/D2Common/DATATBLS/ObjectsTbls.cpp",
    "rank": 0,
    "functions": [
     {
@@ -66702,7 +66702,7 @@
    ]
   },
   {
-   "file": "Source/D2Common/Unknown_00640F20.cpp",
+   "file": "Source/D2Common/DATATBLS/ObjectsTbls_00640F20.cpp",
    "rank": 0,
    "functions": [
     {
@@ -70245,7 +70245,7 @@
    ]
   },
   {
-   "file": "Source/D2Common/Unknown_00664530.cpp",
+   "file": "Source/D2Common/DATATBLS/OverlayTbls_00664530.cpp",
    "rank": 0,
    "functions": [
     {
@@ -70616,7 +70616,7 @@
    ]
   },
   {
-   "file": "Source/D2Common/Unknown_00668510.cpp",
+   "file": "Source/D2Common/DATATBLS/HoradricCube_00668510.cpp",
    "rank": 0,
    "functions": [
     {
@@ -70673,7 +70673,7 @@
    ]
   },
   {
-   "file": "Source/D2Common/Unknown_0066A1A0.cpp",
+   "file": "Source/D2Common/DATATBLS/HoradricCube_0066A1A0.cpp",
    "rank": 0,
    "functions": [
     {
@@ -71504,7 +71504,7 @@
    ]
   },
   {
-   "file": "Source/D2Common/Unknown_00674040.cpp",
+   "file": "Source/D2Common/DRLG/Outdoors_00674040.cpp",
    "rank": 0,
    "functions": [
     {

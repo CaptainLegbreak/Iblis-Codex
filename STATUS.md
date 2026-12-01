@@ -43,12 +43,12 @@ How far the sources are from reading like the original source tree. Byte matchin
 | | |
 |---|---|
 | Compilation units | 507 |
-| … in a file with its original name, whole | 328 |
-| … pieces of an original file still split (in 9 files) | 24 |
-| … placeholder files (`Unknown_<address>.cpp`), original file not yet known | 155 |
-| Record definitions private to a source file (`struct`/`union` in a .cpp) | 931 |
+| … in a file with its original name, whole | 322 |
+| … pieces of an original file still split (in 16 files) | 39 |
+| … placeholder files (`Unknown_<address>.cpp`), original file not yet known | 146 |
+| Record definitions private to a source file (`struct`/`union` in a .cpp) | 925 |
 | Unnamed fields (`unk0x..`) in the shared headers | 45 |
-| Functions with a construct that only forces code generation (volatile tricks, `#pragma optimize`, `__assume`, identical `if`/`else` arms, self-assignments, unused computations) | 25 |
+| Functions with a construct that only forces code generation (volatile tricks, `#pragma optimize`, `__assume`, identical `if`/`else` arms, self-assignments, unused computations) | 22 |
 | Calling-convention shims | 20 |
 | Context copies kept only so the compiler inlines or emits as the original did (`// build: context`) | 2 |
 | `__declspec(noinline)` / `__forceinline` | 1 / 132 |
@@ -211,11 +211,9 @@ Not listed one by one: 0 functions are compiled with `/GS-` and 63 with `/EHsc` 
 | 0x00474160 | DLIGHTMAP_MakeLightEntry | `D2Client/DRAW/dLightMap.cpp` | volatile read or qualifier |
 | 0x00477170 | PALSHIFT_LoadPalShift | `D2Client/GAME/PalShift.cpp` | #pragma optimize (original) |
 | 0x004A9870 | SPELLSEL_DrawSkillSlot | `D2Client/UI/spellsel.cpp` | volatile read or qualifier |
-| 0x004B8100 | DIALOG_DrawDialog | `D2Client/UI/dialog.cpp` | volatile read or qualifier |
 | 0x004EB290 | SKILLDESC_DrawElemDamage | `D2Client/UI/SkillDesc.cpp` | volatile read or qualifier |
 | 0x004F2BE0 | SKILLDESC_InitCurvingMissilePath | `D2Client/UI/SkillDesc.cpp` | volatile read or qualifier |
 | 0x004F82D0 | CMNSUBTILE_DrawBlendVisTile | `D2Gfx/SRC/Window.cpp` | unused computation (its use compiled out in the original) |
-| 0x00502550 | FONT_IsCharValid | `D2Win/Src/D2WinFont.cpp` | __assume, identical if/else arms |
 | 0x005179B3 | HELL_CopyRect | `D2Hell/SRC/Fault.cpp` | inline assembly |
 | 0x00517A36 | HELL_CompareMemory | `D2Hell/SRC/Fault.cpp` | inline assembly |
 | 0x00517ABB | HELL_FindLowestSetBit | `D2Hell/SRC/Fault.cpp` | inline assembly |
@@ -339,10 +337,9 @@ Not listed one by one: 0 functions are compiled with `/GS-` and 63 with `/EHsc` 
 | 0x00563FE0 | D2GAME_Transmogrify | `D2Game/ITEMS/ItemMode.cpp` | compiler option /Ob2 |
 | 0x00564CA0 | sub_00564CA0_Return1 | `D2Game/ITEMS/ItemMode.cpp` | compiler option /Ob2 |
 | 0x00579090 | SUNITNPC_RefillNpcStore | `D2Game/UNIT/SUNITNPC.CPP` | volatile read or qualifier |
-| 0x00580C20 | PLRMODE_UpdateMovement | `D2Game/PLAYER/PlrModes.cpp` | volatile read or qualifier, identical if/else arms |
 | 0x005852E0 | OBJMODE_MainObeliskHandler | `D2Game/OBJECTS/ObjMode.cpp` | identical if/else arms (original) |
 | 0x005A5690 | PARTYSCREEN_SendEventUpdateToClient | `D2Game/PLAYER/PartyScreen.cpp` | volatile read or qualifier |
-| 0x005AF170 | MISSMODE_SrvDo16_FrozenOrbNova | `D2Game/MISSILES/MissMode.cpp` | unused computation (its use compiled out in the original) |
+| 0x005AF170 | MISSMODE_SrvDo16_FrozenOrbNova | `D2Game/MISSILES/MissMode.cpp` | identical if/else arms (original) |
 | 0x005B0FF0 | D2GAME_AICORE_MinionLeash | `D2Game/Ai/AiThink.cpp` | volatile read or qualifier |
 | 0x005B2830 | MONSTERSPAWN_SpawnMinionParty | `D2Game/MONSTER/MonsterSpawn.cpp` | unused computation (its use compiled out in the original) |
 | 0x005B2A00 | D2GAME_SpawnNormalMonster | `D2Game/MONSTER/MonsterSpawn.cpp` | volatile read or qualifier, identical if/else arms |

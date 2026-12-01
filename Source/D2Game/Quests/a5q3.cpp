@@ -159,7 +159,10 @@ int __fastcall ACT5Q3_RemoveDrehyaIced(D2GameStrc*, D2UnitStrc*, void*); // 0x00
 
 
 
-extern "C" void* __cdecl memset(void*, int, unsigned int);
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memset(void*, int, D2_SIZE_T);
 
 #define QUEST_A5Q3_PRISONOFICE 33
 

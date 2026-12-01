@@ -435,7 +435,10 @@ struct D2StormOverlappedStrc;
 
 int __stdcall SFileReadFileEx2(void* hFile, unsigned char* buffer, unsigned int size, unsigned int* read, D2StormOverlappedStrc* overlap, int nArg6, void* callback); // 0x0041AAD0
 
-inline void* operator new(unsigned int, void* pWhere) throw();
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+inline void* operator new(D2_SIZE_T, void* pWhere) throw();
 
 static int GetArchiveRec(void* hArchive, ARCHIVEREC** ppRec); // 0x00415930
 
@@ -698,7 +701,7 @@ void __fastcall sub_M103_Emit_00415740(D2SFileRecordViewStrc* pRecord, D2SFileOt
 
 static REQUEST* gpCurrentRequest_0077902C; // 0x0077902C
 
-inline void* operator new(unsigned int, void* pWhere) throw()
+inline void* operator new(D2_SIZE_T, void* pWhere) throw()
 {
     return pWhere;
 }
@@ -4036,7 +4039,7 @@ int __stdcall SFileOpenArchive(const char* szMpqName, int nPriority, unsigned in
     return nResult;
 }
 
-static __forceinline int sub_004192F0_OpenDiskFile(const char* szFileName, unsigned int dwFlags, void** phFile, const char* szPath)
+static __forceinline int SFILE_OpenDiskFile(const char* szFileName, unsigned int dwFlags, void** phFile, const char* szPath)
 {
     void* hFile = CreateFileA(szPath, 0x80000000, 1, 0, 3, 0x8000000, 0);
     if (hFile != (void*)-1)
@@ -4135,7 +4138,7 @@ int __stdcall SFileOpenFileEx(void* hMpq, const char* szFileName, unsigned int d
     {
         if (nFound == 2)
         {
-            nResult = sub_004192F0_OpenDiskFile(szFileName, dwFlags, phFile, szPath);
+            nResult = SFILE_OpenDiskFile(szFileName, dwFlags, phFile, szPath);
         }
         else if (dwFlags & 4)
         {

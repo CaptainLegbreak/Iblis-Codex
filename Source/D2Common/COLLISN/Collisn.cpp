@@ -65,7 +65,10 @@ void __fastcall DUNGEON_SetCollisionGridInRoom(D2ActiveRoomStrc* pRoom, D2RoomCo
 
 void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
 
 
 
@@ -140,7 +143,7 @@ static void __fastcall COLLISION_ResetCollisionMaskForBigPattern(D2ActiveRoomStr
 
 static void __fastcall COLLISION_SetCollisionMaskCross(D2ActiveRoomStrc* pRoom, int nX, int nY, unsigned short nMask); // 0x0064DC80
 
-static void __fastcall sub_0064DDB0_SetCollisionMask(D2ActiveRoomStrc* pRoom, int nX, int nY, unsigned short nMask);
+static void __fastcall COLLISION_SetCollisionMaskInline(D2ActiveRoomStrc* pRoom, int nX, int nY, unsigned short nMask);
 
 static void __fastcall COLLISION_SetCollisionMaskForSquare(D2ActiveRoomStrc* pRoom, int nX, int nY, unsigned short nMask); // 0x0064DDF0
 
@@ -1135,15 +1138,15 @@ void __stdcall COLLISION_ResetMaskWithSizeXY(D2ActiveRoomStrc* pRoom, int nX, in
 // 0x0064DC80
 static void __fastcall COLLISION_SetCollisionMaskCross(D2ActiveRoomStrc* pRoom, int nX, int nY, unsigned short nMask)
 {
-    sub_0064DDB0_SetCollisionMask(pRoom, nX - 1, nY, nMask);
-    sub_0064DDB0_SetCollisionMask(pRoom, nX, nY, nMask);
-    sub_0064DDB0_SetCollisionMask(pRoom, nX + 1, nY, nMask);
-    sub_0064DDB0_SetCollisionMask(pRoom, nX, nY - 1, nMask);
-    sub_0064DDB0_SetCollisionMask(pRoom, nX, nY + 1, nMask);
+    COLLISION_SetCollisionMaskInline(pRoom, nX - 1, nY, nMask);
+    COLLISION_SetCollisionMaskInline(pRoom, nX, nY, nMask);
+    COLLISION_SetCollisionMaskInline(pRoom, nX + 1, nY, nMask);
+    COLLISION_SetCollisionMaskInline(pRoom, nX, nY - 1, nMask);
+    COLLISION_SetCollisionMaskInline(pRoom, nX, nY + 1, nMask);
 }
 
 // 0x0064DDB0
-static inline void __fastcall sub_0064DDB0_SetCollisionMask(D2ActiveRoomStrc* pRoom, int nX, int nY, unsigned short nMask)
+static inline void __fastcall COLLISION_SetCollisionMaskInline(D2ActiveRoomStrc* pRoom, int nX, int nY, unsigned short nMask)
 {
     pRoom = COLLISION_GetRoomBySubTileCoordinates(pRoom, nX, nY);
     if (pRoom)
@@ -1634,7 +1637,7 @@ void __stdcall COLLISION_SetMaskWithSize(D2ActiveRoomStrc* pRoom, int nX, int nY
     switch (nUnitSize)
     {
     case 1:
-        sub_0064DDB0_SetCollisionMask(pRoom, nX, nY, nMask);
+        COLLISION_SetCollisionMaskInline(pRoom, nX, nY, nMask);
         break;
 
     case 2:
@@ -1659,7 +1662,7 @@ void __stdcall COLLISION_SetMaskWithPattern(D2ActiveRoomStrc* pRoom, int nX, int
         COLLISION_SetCollisionMaskCross(pRoom, nX, nY, nMask);
         if (nMask)
         {
-            sub_0064DDB0_SetCollisionMask(pRoom, nX, nY, MASK_NO_PATH);
+            COLLISION_SetCollisionMaskInline(pRoom, nX, nY, MASK_NO_PATH);
         }
         break;
 
@@ -1675,7 +1678,7 @@ void __stdcall COLLISION_SetMaskWithPattern(D2ActiveRoomStrc* pRoom, int nX, int
         COLLISION_SetCollisionMaskCross(pRoom, nX, nY, nMask);
         if (nMask)
         {
-            sub_0064DDB0_SetCollisionMask(pRoom, nX, nY, MASK_PET);
+            COLLISION_SetCollisionMaskInline(pRoom, nX, nY, MASK_PET);
         }
         break;
 

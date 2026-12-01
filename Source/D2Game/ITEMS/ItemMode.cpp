@@ -194,7 +194,10 @@ int __stdcall ITEMS_CheckIfSocketable(D2UnitStrc* pItem); // 0x00629900
 
 unsigned int __stdcall INVENTORY_GetItemCount(D2InventoryStrc* pInventory); // 0x0063CD60
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
 
 
 int __stdcall ITEMS_CheckIfThrowable(D2UnitStrc* pItem); // 0x0062BA80
@@ -1098,7 +1101,7 @@ static __declspec(noinline) int ITEMMODE_IsSkillUsable(D2UnitStrc* pUnit, D2Skil
     return 1;
 }
 
-static int sub_0044BE50(D2UnitStrc* pUnit)
+static int UNITS_GetUnitType(D2UnitStrc* pUnit)
 {
     return pUnit ? pUnit->dwUnitType : UNIT_INVALID;
 }
@@ -1116,7 +1119,7 @@ static inline D2InventoryStrc* GetUnitInventory(D2UnitStrc* pUnit)
 // 0x0055C2C0
 void __fastcall sITEMSAddStatsList(D2GameStrc* pGame, D2UnitStrc* pItem, D2UnitStrc* pUnit, int bAllowBrokenItemStats)
 {
-    if (!pUnit || sub_0044BE50(pItem) != 4)
+    if (!pUnit || UNITS_GetUnitType(pItem) != 4)
     {
         return;
     }
@@ -2373,7 +2376,7 @@ static inline int UNITS_GetUnitId(D2UnitStrc* pUnit)
     return !pUnit ? -1 : pUnit->dwUnitId;
 }
 
-static inline int sub_0044BE50_Inline(D2UnitStrc* pUnit)
+static inline int UNITS_GetUnitTypeInline(D2UnitStrc* pUnit)
 {
     return !pUnit ? 6 : pUnit->dwUnitType;
 }
@@ -2935,7 +2938,7 @@ static void __stdcall ITEMMODE_DecrementBookScrollSkillQuantity(D2UnitStrc* pUni
 
         SKILLS_SetQuantity(pSkill, nQuantity);
         const int nUnitId = UNITS_GetUnitId(pUnit);
-        const int nUnitType = sub_0044BE50_Inline(pUnit);
+        const int nUnitType = UNITS_GetUnitTypeInline(pUnit);
         D2GAME_PACKETS_SendPacket0x22(UnitGetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0xFC2), nUnitType, nUnitId, nSkillId, nQuantity);
     }
     else
