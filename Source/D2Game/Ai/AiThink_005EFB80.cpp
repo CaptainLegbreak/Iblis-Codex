@@ -6851,4 +6851,4 @@ int __fastcall AITHINK_GetTrapArrowVariant(D2GameStrc* pGame, D2UnitStrc* pUnit)
     return pMonsterRegion->nTrapVariant;
 }
 
-#include "gen/data/Source/D2Game/Unknown_005EFB80.inc"
+#include "gen/data/Source/D2Game/Ai/AiThink_005EFB80.inc"
