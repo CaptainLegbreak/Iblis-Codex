@@ -41,6 +41,7 @@
 #include "D2GameApi.h"
 #include "D2MCPClientApi.h"
 #include "D2LangDecls.h"
+#include "D2LaunchDecls.h"
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
@@ -273,8 +274,6 @@ struct D2Warden47F930Strc;
 struct D2GameStrc;
 
 struct D2AutomapRecordStrc;
-
-extern int gfCharSelCancelled; // 0x0077AC04
 
 extern int gdwGlobal_0077BBF8; // 0x0077BBF8
 

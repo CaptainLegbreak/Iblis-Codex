@@ -214,7 +214,7 @@ extern D2WinControlStrc* gpNewPasswordConfirmEdit; // 0x007799C4
 extern D2WinControlStrc* gpNewPasswordEdit; // 0x007799C8
 D2UnitStrc* __stdcall DUNGEON_GetFirstUnitInRoom(D2ActiveRoomStrc* ptRoom); // 0x00619EA0
 extern char gszBattleNetIP[]; // 0x0070F028
-extern char gszOldPassword[]; // 0x00779550
+extern char gszOldPassword[24]; // 0x00779550
 extern const char gszCUnitFile[]; // 0x006D6A48
 extern const char gszDataGlobal_006D4118[]; // 0x006D4118
 extern const char gszEmptyString[]; // 0x006CC837
@@ -244,7 +244,7 @@ extern int gaBeltKeys[4]; // 0x00722404
 extern int gaCofModes[]; // 0x00712AC4
 extern int gaPlayerModes[]; // 0x00712AA0
 extern const int gaSetPropIds[]; // 0x006DBD70
-extern int ganRowValues_007799FC[]; // 0x007799FC
+extern int ganRowValues_007799FC[8]; // 0x007799FC
 extern int gbMiniPanelButtonDown; // 0x007BEFD0
 extern int gbSmallPanel; // 0x007BC978
 extern int gbExitApplication; // 0x0070EE8C
