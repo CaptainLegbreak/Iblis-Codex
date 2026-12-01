@@ -159,7 +159,7 @@ void __stdcall BNGatewayAccess::SetCurGateway(int nGateway)
 void BNGatewayAccess::GetGatewayList(const char* szValueName)
 {
     D2_ASSERT(!m_pGatewayList, 0x146);
-    unsigned int nSize = 0;
+    unsigned long nSize = 0;
     if (!SRegLoadData("Configuration", szValueName, 0x82, 0, 0, &nSize) || !nSize)
         return;
     m_nGatewayListSize = nSize;
