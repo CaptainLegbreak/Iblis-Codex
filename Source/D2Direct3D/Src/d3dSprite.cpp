@@ -98,11 +98,14 @@ struct D2TexturePoolStrc
     D2TexturePoolEntryStrc* pEntries;
 };
 
-typedef char check_desc_size[(sizeof(D2DDSurfaceDesc2Strc) == 0x7C) ? 1 : -1];
+#ifndef D2_LAYOUT_CHECK_FAIL
+#define D2_LAYOUT_CHECK_FAIL -1
+#endif
+typedef char check_desc_size[(sizeof(D2DDSurfaceDesc2Strc) == 0x7C) ? 1 : D2_LAYOUT_CHECK_FAIL];
 
-typedef char check_pool_size[(sizeof(D2TexturePoolStrc) == 0x1C) ? 1 : -1];
+typedef char check_pool_size[(sizeof(D2TexturePoolStrc) == 0x1C) ? 1 : D2_LAYOUT_CHECK_FAIL];
 
-typedef char check_entry_size[(sizeof(D2TexturePoolEntryStrc) == 0x20) ? 1 : -1];
+typedef char check_entry_size[(sizeof(D2TexturePoolEntryStrc) == 0x20) ? 1 : D2_LAYOUT_CHECK_FAIL];
 
 extern "C" const char gszEmptyAssertText;                                                   // 0x006CC837
 

@@ -42,9 +42,12 @@ void __fastcall SCMD_RegisterMsgHandlers(int hWnd, D2MsgHandlerEntryStrc* pTable
 
 Unicode* __fastcall sub_005267E0(Unicode* pDst, const Unicode* pSrc); // 0x005267E0
 
-typedef char check_int_width[(sizeof(int) == 4) ? 1 : -1];
+#ifndef D2_LAYOUT_CHECK_FAIL
+#define D2_LAYOUT_CHECK_FAIL -1
+#endif
+typedef char check_int_width[(sizeof(int) == 4) ? 1 : D2_LAYOUT_CHECK_FAIL];
 
-typedef char check_ptr_width[(sizeof(void*) == 4) ? 1 : -1];
+typedef char check_ptr_width[(sizeof(void*) == 4) ? 1 : D2_LAYOUT_CHECK_FAIL];
 
 
 #include "D2MonLvlTxt.h"
@@ -53,16 +56,16 @@ typedef char check_ptr_width[(sizeof(void*) == 4) ? 1 : -1];
 
 
 
-typedef char check_states_size[(sizeof(D2StatesTxt) == 0x3C) ? 1 : -1];
+typedef char check_states_size[(sizeof(D2StatesTxt) == 0x3C) ? 1 : D2_LAYOUT_CHECK_FAIL];
 
 
-typedef char check_skills_size[(sizeof(D2SkillsTxt) == 0x23C) ? 1 : -1];
+typedef char check_skills_size[(sizeof(D2SkillsTxt) == 0x23C) ? 1 : D2_LAYOUT_CHECK_FAIL];
 
-typedef char check_charstats_size[(sizeof(D2CharStatsTxt) == 0xC4) ? 1 : -1];
+typedef char check_charstats_size[(sizeof(D2CharStatsTxt) == 0xC4) ? 1 : D2_LAYOUT_CHECK_FAIL];
 
-typedef char check_pettype_size[(sizeof(D2PetTypeTxt) == 0xE0) ? 1 : -1];
+typedef char check_pettype_size[(sizeof(D2PetTypeTxt) == 0xE0) ? 1 : D2_LAYOUT_CHECK_FAIL];
 
-typedef char check_itemtypes_size[(sizeof(D2ItemTypesTxt) == 0xE4) ? 1 : -1];
+typedef char check_itemtypes_size[(sizeof(D2ItemTypesTxt) == 0xE4) ? 1 : D2_LAYOUT_CHECK_FAIL];
 
 
 struct D2WinMsgStrc;

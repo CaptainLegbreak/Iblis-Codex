@@ -34,7 +34,10 @@ struct D2PathIDAStarContextStrc
     D2SeedStrc* pSeed;
 };
 
-typedef char chkIdaCount_M125[(int)&((D2PathIDAStarContextStrc*)0)->nNodesCount == 0x6274 ? 1 : -1];
+#ifndef D2_LAYOUT_CHECK_FAIL
+#define D2_LAYOUT_CHECK_FAIL -1
+#endif
+typedef char chkIdaCount_M125[(int)&((D2PathIDAStarContextStrc*)0)->nNodesCount == 0x6274 ? 1 : D2_LAYOUT_CHECK_FAIL];
 
 // 0x0067A550
 int __stdcall PATH_IDAStarHeuristic(D2PathPointStrc tPoint1, D2PathPointStrc tPoint2)

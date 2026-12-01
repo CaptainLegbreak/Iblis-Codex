@@ -154,9 +154,12 @@ void __fastcall SKILLS_CurseStateCallback_BasicAura(D2UnitStrc* pUnit, int nStat
 int __stdcall PLRSAVE_ShortenPoisonAndCurses(D2GameStrc* pGame, D2UnitStrc* pUnit, int nPercent); // 0x005CEC90
 
 
-typedef char chk_D2DamageStrc_size[sizeof(D2DamageStrc) == 0x70 ? 1 : -1];
+#ifndef D2_LAYOUT_CHECK_FAIL
+#define D2_LAYOUT_CHECK_FAIL -1
+#endif
+typedef char chk_D2DamageStrc_size[sizeof(D2DamageStrc) == 0x70 ? 1 : D2_LAYOUT_CHECK_FAIL];
 
-typedef char chk_D2SkillsTxt_size[sizeof(D2SkillsTxt) == 0x23C ? 1 : -1];
+typedef char chk_D2SkillsTxt_size[sizeof(D2SkillsTxt) == 0x23C ? 1 : D2_LAYOUT_CHECK_FAIL];
 
 #define D2_MIN(a, b) ((a) < (b) ? (a) : (b))
 

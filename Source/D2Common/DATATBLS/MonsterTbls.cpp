@@ -165,13 +165,16 @@ struct D2TCExShortStrc
 
 #include "D2ItemDataTbl.h"
 
-typedef char check_D2ItemTypesTxt_size[sizeof(D2ItemTypesTxt) == 0xE4 ? 1 : -1];
+#ifndef D2_LAYOUT_CHECK_FAIL
+#define D2_LAYOUT_CHECK_FAIL -1
+#endif
+typedef char check_D2ItemTypesTxt_size[sizeof(D2ItemTypesTxt) == 0xE4 ? 1 : D2_LAYOUT_CHECK_FAIL];
 
-typedef char check_D2ItemsTxt_size[sizeof(D2ItemsTxt) == 0x1A8 ? 1 : -1];
+typedef char check_D2ItemsTxt_size[sizeof(D2ItemsTxt) == 0x1A8 ? 1 : D2_LAYOUT_CHECK_FAIL];
 
-typedef char check_D2TCExInfoStrc_size[sizeof(D2TCExInfoStrc) == 0x1C ? 1 : -1];
+typedef char check_D2TCExInfoStrc_size[sizeof(D2TCExInfoStrc) == 0x1C ? 1 : D2_LAYOUT_CHECK_FAIL];
 
-typedef char check_D2TCExShortStrc_size[sizeof(D2TCExShortStrc) == 0x2C ? 1 : -1];
+typedef char check_D2TCExShortStrc_size[sizeof(D2TCExShortStrc) == 0x2C ? 1 : D2_LAYOUT_CHECK_FAIL];
 
 extern unsigned short gwTreasureClassItemTypes; // 0x0096D4B0
 
@@ -198,9 +201,9 @@ struct D2TreasureClassExTxt
     int nProb[10];
 };
 
-typedef char check_D2TreasureClassExTxt_size[sizeof(D2TreasureClassExTxt) == 0x2E0 ? 1 : -1];
+typedef char check_D2TreasureClassExTxt_size[sizeof(D2TreasureClassExTxt) == 0x2E0 ? 1 : D2_LAYOUT_CHECK_FAIL];
 
-typedef char check_D2SetItemsTxt_size[sizeof(D2SetItemsTxt) == 0x1B8 ? 1 : -1];
+typedef char check_D2SetItemsTxt_size[sizeof(D2SetItemsTxt) == 0x1B8 ? 1 : D2_LAYOUT_CHECK_FAIL];
 
 extern "C" int __cdecl strcmp(const char* sz1, const char* sz2);
 

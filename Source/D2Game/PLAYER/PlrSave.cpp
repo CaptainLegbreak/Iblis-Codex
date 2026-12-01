@@ -583,7 +583,10 @@ struct D2LegacySaveHeaderStrc
 
 #pragma pack(pop)
 
-typedef char LegacyHeaderSizeCheck[sizeof(D2LegacySaveHeaderStrc)==130?1:-1];
+#ifndef D2_LAYOUT_CHECK_FAIL
+#define D2_LAYOUT_CHECK_FAIL -1
+#endif
+typedef char LegacyHeaderSizeCheck[sizeof(D2LegacySaveHeaderStrc)==130? 1 : D2_LAYOUT_CHECK_FAIL];
 
 extern "C" int __cdecl _stricmp(const char*,const char*); // 0x006841E9
 

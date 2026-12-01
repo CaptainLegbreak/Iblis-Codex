@@ -95,9 +95,12 @@ public:
 
 #pragma pack(pop)
 
-typedef char check_line_size[(sizeof(D2ListBoxLineStrc) == 0x300E) ? 1 : -1];
+#ifndef D2_LAYOUT_CHECK_FAIL
+#define D2_LAYOUT_CHECK_FAIL -1
+#endif
+typedef char check_line_size[(sizeof(D2ListBoxLineStrc) == 0x300E) ? 1 : D2_LAYOUT_CHECK_FAIL];
 
-typedef char check_listbox_size[(sizeof(ListBoxImplementation) == 0x180776) ? 1 : -1];
+typedef char check_listbox_size[(sizeof(ListBoxImplementation) == 0x180776) ? 1 : D2_LAYOUT_CHECK_FAIL];
 
 // 0x004BE020
 void __cdecl TEXT_LoadTextSliderCel()

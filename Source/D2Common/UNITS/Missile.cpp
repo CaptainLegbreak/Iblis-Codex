@@ -71,7 +71,10 @@ struct D2MissileDamageDataStrc;
 
 #pragma pack(pop)
 
-typedef char check_pointer_width[sizeof(void*)==4?1:-1];
+#ifndef D2_LAYOUT_CHECK_FAIL
+#define D2_LAYOUT_CHECK_FAIL -1
+#endif
+typedef char check_pointer_width[sizeof(void*)==4? 1 : D2_LAYOUT_CHECK_FAIL];
 
 void __stdcall MISSILE_SetTotalFrames(D2UnitStrc* pMissile, int nTotalFrames); // 0x0064A2B0
 

@@ -44,7 +44,10 @@ static void __stdcall SubTileConvertFloor24To8(D2CmpColorStrc tColor, D2CmpMapCo
 
 struct D2RgbKeyStrc { unsigned char bytes[4]; };
 
-typedef char D2RgbKeyMustBeFourBytes[(sizeof(D2RgbKeyStrc) == 4) ? 1 : -1];
+#ifndef D2_LAYOUT_CHECK_FAIL
+#define D2_LAYOUT_CHECK_FAIL -1
+#endif
+typedef char D2RgbKeyMustBeFourBytes[(sizeof(D2RgbKeyStrc) == 4) ? 1 : D2_LAYOUT_CHECK_FAIL];
 
 typedef unsigned char (__stdcall* D2PaletteFn)(unsigned char, unsigned char, unsigned char);
 

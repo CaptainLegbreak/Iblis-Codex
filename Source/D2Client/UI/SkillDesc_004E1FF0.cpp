@@ -89,11 +89,14 @@ void __stdcall STATLIST_SetStatRemoveCallback(D2StatListStrc* pStatList, StatLis
 
 
 
-typedef char check_scalar_width[(sizeof(unsigned int) == 4 && sizeof(int) == 4) ? 1 : -1];
+#ifndef D2_LAYOUT_CHECK_FAIL
+#define D2_LAYOUT_CHECK_FAIL -1
+#endif
+typedef char check_scalar_width[(sizeof(unsigned int) == 4 && sizeof(int) == 4) ? 1 : D2_LAYOUT_CHECK_FAIL];
 
-typedef char check_int_width[sizeof(int)==4?1:-1];
+typedef char check_int_width[sizeof(int)==4? 1 : D2_LAYOUT_CHECK_FAIL];
 
-typedef char check_uint_width[sizeof(unsigned int)==4?1:-1];
+typedef char check_uint_width[sizeof(unsigned int)==4? 1 : D2_LAYOUT_CHECK_FAIL];
 
 
 
@@ -116,9 +119,9 @@ int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
 extern const unsigned int gdwBitMasks[]; // 0x006CE268
 
 
-typedef char chkSkillsTxt_M125[sizeof(D2SkillsTxt) == 0x23C ? 1 : -1];
+typedef char chkSkillsTxt_M125[sizeof(D2SkillsTxt) == 0x23C ? 1 : D2_LAYOUT_CHECK_FAIL];
 
-typedef char chkSkillDescTxt_M125[sizeof(D2SkillDescTxt) == 0x120 ? 1 : -1];
+typedef char chkSkillDescTxt_M125[sizeof(D2SkillDescTxt) == 0x120 ? 1 : D2_LAYOUT_CHECK_FAIL];
 
 
 

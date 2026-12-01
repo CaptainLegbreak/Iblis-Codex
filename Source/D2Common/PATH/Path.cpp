@@ -123,9 +123,12 @@ static void PATH_FindValidTargetCoordsByMovingOrthogonally(D2PathInfoStrc* pPath
 
 static BOOL PATH_PreparePathTargetForPathUpdate(D2PathInfoStrc* pPathInfo);
 
-typedef char check_pointer_width[sizeof(void*)==4?1:-1];
+#ifndef D2_LAYOUT_CHECK_FAIL
+#define D2_LAYOUT_CHECK_FAIL -1
+#endif
+typedef char check_pointer_width[sizeof(void*)==4? 1 : D2_LAYOUT_CHECK_FAIL];
 
-typedef char check_word_width[sizeof(unsigned short)==2?1:-1];
+typedef char check_word_width[sizeof(unsigned short)==2? 1 : D2_LAYOUT_CHECK_FAIL];
 
 struct DirectionRecord
 {
@@ -134,11 +137,11 @@ struct DirectionRecord
     int angle;
 };
 
-typedef char check_DirectionRecord_y[OFFSET(DirectionRecord,y)==4?1:-1];
+typedef char check_DirectionRecord_y[OFFSET(DirectionRecord,y)==4? 1 : D2_LAYOUT_CHECK_FAIL];
 
-typedef char check_DirectionRecord_angle[OFFSET(DirectionRecord,angle)==8?1:-1];
+typedef char check_DirectionRecord_angle[OFFSET(DirectionRecord,angle)==8? 1 : D2_LAYOUT_CHECK_FAIL];
 
-typedef char check_DirectionRecord_size[sizeof(DirectionRecord)==12?1:-1];
+typedef char check_DirectionRecord_size[sizeof(DirectionRecord)==12? 1 : D2_LAYOUT_CHECK_FAIL];
 
 // build: symbol ?gaTanToDirectionTable@* 0x006EB7E0
 extern const DirectionRecord gaTanToDirectionTable[128];

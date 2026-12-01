@@ -113,15 +113,18 @@ struct D2OwnerStrc_004CA990
     D2LinkStrc_004CA990* pLink;
 };
 
-typedef char check_ptr_width[(sizeof(void*) == 4) ? 1 : -1];
+#ifndef D2_LAYOUT_CHECK_FAIL
+#define D2_LAYOUT_CHECK_FAIL -1
+#endif
+typedef char check_ptr_width[(sizeof(void*) == 4) ? 1 : D2_LAYOUT_CHECK_FAIL];
 
-typedef char check_size_entry[(sizeof(D2StoredUnitRecordStrc) == 0x67) ? 1 : -1];
+typedef char check_size_entry[(sizeof(D2StoredUnitRecordStrc) == 0x67) ? 1 : D2_LAYOUT_CHECK_FAIL];
 
-typedef char check_size_ctrl[(sizeof(ROSTER_SetCtrlState) == 0x60) ? 1 : -1];
+typedef char check_size_ctrl[(sizeof(ROSTER_SetCtrlState) == 0x60) ? 1 : D2_LAYOUT_CHECK_FAIL];
 
-typedef char check_size_client[(sizeof(D2ClientStrc) == 0x3D8) ? 1 : -1];
+typedef char check_size_client[(sizeof(D2ClientStrc) == 0x3D8) ? 1 : D2_LAYOUT_CHECK_FAIL];
 
-typedef char check_size_owner[(sizeof(D2OwnerStrc_004CA990) == 0x7C) ? 1 : -1];
+typedef char check_size_owner[(sizeof(D2OwnerStrc_004CA990) == 0x7C) ? 1 : D2_LAYOUT_CHECK_FAIL];
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(void); // 0x006CC260
 

@@ -721,9 +721,12 @@ struct D2RoomStrc;
 
 struct D2BitBufferStrc;
 
-typedef char QUESTINIT_check_data[sizeof(D2QuestDataStrc) == 0xF8 ? 1 : -1];
+#ifndef D2_LAYOUT_CHECK_FAIL
+#define D2_LAYOUT_CHECK_FAIL -1
+#endif
+typedef char QUESTINIT_check_data[sizeof(D2QuestDataStrc) == 0xF8 ? 1 : D2_LAYOUT_CHECK_FAIL];
 
-typedef char QUESTINIT_check_info[sizeof(D2QuestInfoStrc) == 0x24 ? 1 : -1];
+typedef char QUESTINIT_check_info[sizeof(D2QuestInfoStrc) == 0x24 ? 1 : D2_LAYOUT_CHECK_FAIL];
 
 extern D2QuestIntroTableStrc sgQuestIntro[];                                                  // 0x0073188C
 

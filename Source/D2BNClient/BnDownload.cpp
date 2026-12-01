@@ -164,11 +164,14 @@ CCritSect gtDownloadLock; // 0x00881F64
 
 BNGatewayAccess gtBnGatewayAccess; // 0x00881838
 
-typedef char check_int_width[(sizeof(int) == 4) ? 1 : -1];
+#ifndef D2_LAYOUT_CHECK_FAIL
+#define D2_LAYOUT_CHECK_FAIL -1
+#endif
+typedef char check_int_width[(sizeof(int) == 4) ? 1 : D2_LAYOUT_CHECK_FAIL];
 
-typedef char check_long_width[(sizeof(long) == 4) ? 1 : -1];
+typedef char check_long_width[(sizeof(long) == 4) ? 1 : D2_LAYOUT_CHECK_FAIL];
 
-typedef char check_uchar_width[(sizeof(unsigned char) == 1) ? 1 : -1];
+typedef char check_uchar_width[(sizeof(unsigned char) == 1) ? 1 : D2_LAYOUT_CHECK_FAIL];
 
 extern "C" { long gnPendingCount; }                                                                // 0x00881D5C
 

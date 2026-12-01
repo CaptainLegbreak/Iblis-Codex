@@ -290,26 +290,29 @@ int __stdcall ITEMS_CheckItemFlag(D2UnitStrc* pItem, unsigned int dwFlag, int nL
 
 unsigned char __stdcall ITEMS_GetAllowedGemSocketsFromItemId(int nItemId);
 
-typedef char check_int_width[(sizeof(int) == 4) ? 1 : -1];
+#ifndef D2_LAYOUT_CHECK_FAIL
+#define D2_LAYOUT_CHECK_FAIL -1
+#endif
+typedef char check_int_width[(sizeof(int) == 4) ? 1 : D2_LAYOUT_CHECK_FAIL];
 
-typedef char check_ptr_width[(sizeof(void*) == 4) ? 1 : -1];
+typedef char check_ptr_width[(sizeof(void*) == 4) ? 1 : D2_LAYOUT_CHECK_FAIL];
 
 struct D2MonLvlTxt
 {
     char unk0x00[0x78];
 };
 
-typedef char check_states_size[(sizeof(D2StatesTxt) == 0x3C) ? 1 : -1];
+typedef char check_states_size[(sizeof(D2StatesTxt) == 0x3C) ? 1 : D2_LAYOUT_CHECK_FAIL];
 
-typedef char check_monlvl_size[(sizeof(D2MonLvlTxt) == 0x78) ? 1 : -1];
+typedef char check_monlvl_size[(sizeof(D2MonLvlTxt) == 0x78) ? 1 : D2_LAYOUT_CHECK_FAIL];
 
-typedef char check_skills_size[(sizeof(D2SkillsTxt) == 0x23C) ? 1 : -1];
+typedef char check_skills_size[(sizeof(D2SkillsTxt) == 0x23C) ? 1 : D2_LAYOUT_CHECK_FAIL];
 
-typedef char check_charstats_size[(sizeof(D2CharStatsTxt) == 0xC4) ? 1 : -1];
+typedef char check_charstats_size[(sizeof(D2CharStatsTxt) == 0xC4) ? 1 : D2_LAYOUT_CHECK_FAIL];
 
-typedef char check_pettype_size[(sizeof(D2PetTypeTxt) == 0xE0) ? 1 : -1];
+typedef char check_pettype_size[(sizeof(D2PetTypeTxt) == 0xE0) ? 1 : D2_LAYOUT_CHECK_FAIL];
 
-typedef char check_itemtypes_size[(sizeof(D2ItemTypesTxt) == 0xE4) ? 1 : -1];
+typedef char check_itemtypes_size[(sizeof(D2ItemTypesTxt) == 0xE4) ? 1 : D2_LAYOUT_CHECK_FAIL];
 
 #define STAT_DURABILITY 72
 
@@ -496,7 +499,7 @@ int __stdcall ITEMS_DecodeItemBitstreamComplete(D2UnitStrc* pItem, D2BitBufferSt
 
 static int __stdcall ITEMS_DecodeItemBitstreamCompact(D2UnitStrc* pItem, D2BitBufferStrc* pBuffer, int bCheckForHeader, unsigned int dwVersion);
 
-typedef char check_D2RunesTxt_size[sizeof(D2RunesTxt) == 0x120 ? 1 : -1];
+typedef char check_D2RunesTxt_size[sizeof(D2RunesTxt) == 0x120 ? 1 : D2_LAYOUT_CHECK_FAIL];
 
 D2RuneDataTbl* __fastcall DATATBLS_GetRuneDataTables(); // 0x00639CB0
 

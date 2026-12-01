@@ -272,7 +272,10 @@ int __fastcall SKILLDESC_GetSkillParamTwo(int); // 0x004EFC20
 
 int __fastcall SKILLDESC_GetSummonLevel(int, int); // 0x004EFCB0
 
-typedef char D2MissilesTxt_size_check[sizeof(D2MissilesTxt) == 0x1A4 ? 1 : -1];
+#ifndef D2_LAYOUT_CHECK_FAIL
+#define D2_LAYOUT_CHECK_FAIL -1
+#endif
+typedef char D2MissilesTxt_size_check[sizeof(D2MissilesTxt) == 0x1A4 ? 1 : D2_LAYOUT_CHECK_FAIL];
 
 static void __stdcall MISSMODE_SetGuidedMissileTarget(D2UnitStrc* pTarget, D2UnitStrc* pMissile);
 

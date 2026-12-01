@@ -161,7 +161,10 @@ struct D2GfxLightStrc;
 
 
 
-typedef char chk_D2SkillsTxt_size[sizeof(D2SkillsTxt) == 0x23C ? 1 : -1];
+#ifndef D2_LAYOUT_CHECK_FAIL
+#define D2_LAYOUT_CHECK_FAIL -1
+#endif
+typedef char chk_D2SkillsTxt_size[sizeof(D2SkillsTxt) == 0x23C ? 1 : D2_LAYOUT_CHECK_FAIL];
 
 #define STATEMASK_REMHIT 6
 
@@ -2203,9 +2206,9 @@ int __fastcall SKILLS_RollMonFrenzyDamage(D2GameStrc*, D2UnitStrc*, D2UnitStrc*,
 enum { UNIT_FLAG = 0x40 };
 
 
-typedef char D2SkillsTxtSizeCheck[sizeof(D2SkillsTxt) == 0x23C ? 1 : -1];
+typedef char D2SkillsTxtSizeCheck[sizeof(D2SkillsTxt) == 0x23C ? 1 : D2_LAYOUT_CHECK_FAIL];
 
-typedef char D2UnkNecSkillStrcSizeCheck[sizeof(D2UnkNecSkillStrc) == 0x68 ? 1 : -1];
+typedef char D2UnkNecSkillStrcSizeCheck[sizeof(D2UnkNecSkillStrc) == 0x68 ? 1 : D2_LAYOUT_CHECK_FAIL];
 
 extern const int gaMonCurseIds[5]; // 0x006E3228
 

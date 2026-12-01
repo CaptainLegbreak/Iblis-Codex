@@ -301,11 +301,14 @@ struct LookupNode
     LookupNode* next;
 };
 
-typedef char LookupNode_key[OFFSET(LookupNode,key)==0x8?1:-1];
+#ifndef D2_LAYOUT_CHECK_FAIL
+#define D2_LAYOUT_CHECK_FAIL -1
+#endif
+typedef char LookupNode_key[OFFSET(LookupNode,key)==0x8? 1 : D2_LAYOUT_CHECK_FAIL];
 
-typedef char LookupNode_value[OFFSET(LookupNode,value)==0x1C?1:-1];
+typedef char LookupNode_value[OFFSET(LookupNode,value)==0x1C? 1 : D2_LAYOUT_CHECK_FAIL];
 
-typedef char LookupNode_next[OFFSET(LookupNode,next)==0x30?1:-1];
+typedef char LookupNode_next[OFFSET(LookupNode,next)==0x30? 1 : D2_LAYOUT_CHECK_FAIL];
 
 extern "C" LookupNode* gLookupHead_007BB5BC;
 

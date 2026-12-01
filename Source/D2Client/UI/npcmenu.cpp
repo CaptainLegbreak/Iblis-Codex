@@ -141,7 +141,10 @@ extern D2NpcQuestHandlerStrc gaNpcHandlers[]; // 0x007253E0
 
 extern D2NpcIndexStrc gaNpcIndex[]; // 0x00726C48
 
-typedef char check_size_npcentry[(sizeof(D2NpcEntryStrc) == 0x16) ? 1 : -1];
+#ifndef D2_LAYOUT_CHECK_FAIL
+#define D2_LAYOUT_CHECK_FAIL -1
+#endif
+typedef char check_size_npcentry[(sizeof(D2NpcEntryStrc) == 0x16) ? 1 : D2_LAYOUT_CHECK_FAIL];
 
 class D2NpcTradeObjStrc
 {
@@ -324,9 +327,9 @@ void __fastcall sub_00526F20_ToUnicode(Unicode* pDst, const char* szSrc, int nMa
 // build: symbol ??__EgwszCost_007C0DF5@@YAXXZ 0x006CAD10
 Unicode gwszCost_007C0DF5[40]; // 0x007C0DF5
 
-typedef char sub_I16_AssertUnitSeed[(int)&((D2UnitStrc*)0)->pSeed == 0x20 ? 1 : -1];
+typedef char sub_I16_AssertUnitSeed[(int)&((D2UnitStrc*)0)->pSeed == 0x20 ? 1 : D2_LAYOUT_CHECK_FAIL];
 
-typedef char sub_I16_AssertUnitInventory[(int)&((D2UnitStrc*)0)->pInventory == 0x60 ? 1 : -1];
+typedef char sub_I16_AssertUnitInventory[(int)&((D2UnitStrc*)0)->pInventory == 0x60 ? 1 : D2_LAYOUT_CHECK_FAIL];
 
 const Unicode* __fastcall CUNIT_GetUnitName(D2UnitStrc* pUnit); // 0x00464A60
 
@@ -353,7 +356,7 @@ void __cdecl TEXT_ClearTextPanel();                                             
 
 
 
-typedef char check_size_npcindex[(sizeof(D2NpcIndexStrc) == 0x27) ? 1 : -1];
+typedef char check_size_npcindex[(sizeof(D2NpcIndexStrc) == 0x27) ? 1 : D2_LAYOUT_CHECK_FAIL];
 
 void __cdecl GAME_ResetMouseState(); // 0x0044DA40
 
@@ -498,7 +501,7 @@ struct D2ClientDialogStrc;
 
 typedef int (__cdecl* D2MenuHandler)();
 
-typedef char CheckNpcIndexSize[sizeof(D2NpcIndexStrc)==39?1:-1];
+typedef char CheckNpcIndexSize[sizeof(D2NpcIndexStrc)==39? 1 : D2_LAYOUT_CHECK_FAIL];
 
 
 
