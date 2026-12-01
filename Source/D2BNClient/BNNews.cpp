@@ -17,43 +17,17 @@ struct D2FileTimeStrc;
 
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
-struct D2Storm408ElemStrc
-{
-    unsigned int nFlags;
-    unsigned int nStamp;
-    char szText[0x400];
-};
+#include "D2Storm408Elem.h"
 
 extern "C" const char gszTypeNewsTableItem_0072FF8C[]; // 0x0072FF8C
 
-struct D2StormArray408Strc
+#include "D2StormArray408.h"
+
+inline D2StormArray408Strc::~D2StormArray408Strc()
 {
-    unsigned int m_alloc;
-    unsigned int m_count;
-    D2Storm408ElemStrc* m_data;
-    unsigned int m_chunk;
-    D2Storm408ElemStrc* BNNEWS_At(unsigned int nIndex); // 0x0051D2A0
-    unsigned int CalcChunkSize(unsigned int nCount);                                           // 0x0051D2F0
-    void ReallocData(unsigned int nCount);                                                     // 0x0051D5D0
-    void BNNEWS_Reserve(unsigned int nCount, int bRound); // 0x0051D6D0
-    void BNNEWS_Grow(unsigned int nCount); // 0x0051D7F0
-    D2StormArray408Strc* sub_0051D2C0_InitBase();
-    void sub_0051D570_FreeData();
-    void sub_0051D670_FreeData();
-    D2StormArray408Strc* sub_0051D690_Init();
-    void sub_0051D6A0_Clear();
-    D2StormArray408Strc* sub_0051D720_Init();
-    void sub_0051D730_FreeData();
-    D2Storm408ElemStrc* sub_0051D7A0_New();
-    void ReserveInline(unsigned int nCount, int bRound);
-    ~D2StormArray408Strc()
-    {
-        if (m_data)
-            SMemFree(m_data, gszTypeNewsTableItem_0072FF8C, -2, 0);
-    }
-    static void operator delete(void* pMemory);
-    void BNNEWS_SetCount(unsigned int nCount); // 0x0051D810
-};
+    if (m_data)
+        SMemFree(m_data, gszTypeNewsTableItem_0072FF8C, -2, 0);
+}
 
 int gbNewsActive; // 0x00881C24
 

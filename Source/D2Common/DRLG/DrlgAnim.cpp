@@ -42,34 +42,6 @@ static void __fastcall DRLGANIM_AllocAnimationTileGrid(D2DrlgRoomStrc* pDrlgRoom
 
 static inline int GetMapTileLayer(unsigned int nMapTileFlags) { return int((nMapTileFlags & 0x1C000) >> 14) - 1; }
 
-struct D2CommonStormSlotListBStrc;
-
-struct D2CommonStormSlotArrayBStrc
-{
-    unsigned int m_alloc;
-    unsigned int m_count;
-    D2CommonStormSlotListBStrc* m_data;
-    unsigned int m_chunk;
-
-    ~D2CommonStormSlotArrayBStrc();                                                                         // 0x0060F950
-};
-
-struct D2CommonStormSlotGrowArrayBStrc : D2CommonStormSlotArrayBStrc
-{
-    ~D2CommonStormSlotGrowArrayBStrc();
-};
-
-struct D2CommonStormZero6105F0Strc
-{
-    int unk0x00;
-    int n0x04;
-    int n0x08;
-    int n0x0C;
-    int n0x10;
-    int n0x14;
-    D2CommonStormZero6105F0Strc();
-};
-
 extern const int gnTileTypeTable[];                                                                // 0x006EEF88
 
 
