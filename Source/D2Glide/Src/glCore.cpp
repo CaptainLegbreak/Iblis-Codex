@@ -20,6 +20,8 @@
 #include "D2DDrawApi.h"
 #include "D2GameApi.h"
 #include "D2GdiApi.h"
+#include "D2GlideDecls.h"
+#include "D2GlideApi.h"
 
 extern int gbGlideDrawing; // 0x0087EFE4
 
@@ -216,8 +218,6 @@ void (__stdcall* gpfnGrDrawVertexArrayContiguous)(int nMode, int nCount, void* p
 extern void (__stdcall* gpfnGrTexDownloadTable)(int nType, void* pData);                         // 0x0087EB40
 
 void (__stdcall* gpfnGrChromakeyMode)(int bEnable);                                                       // 0x0087EB8C
-
-int __fastcall GLSMACK_SetSmackTexAddresses(int nBase, int nAlign); // 0x0050DFE0
 
 // The three texture caches, by cache id - 1 (cache ids run from 1).
 D2GlideTexCacheStrc gaGlideTexCaches[3]; // 0x0087F068
@@ -1190,25 +1190,7 @@ int __fastcall GLCORE_Init(D2GfxSettingsStrc* pSettings, D2TileDrawFunctionsStrc
 // The entry points of the Glide renderer, which D2Gfx selects by video mode (gapGraphicsInterfaces).
 extern D2GraphicsInterfaceStrc gtGlideGraphicsInterface; // 0x0072F178
 
-void __fastcall GLIDE_DebugDraw(const unsigned int*, const unsigned int*, int, int); // 0x0050BEF0
-void __fastcall GLIDE_UtilDiamond(tagRECT*, int); // 0x0050C3A0
-void __fastcall GLIDE_UtilPoint(tagPOINT*, unsigned char, int); // 0x0050C630
-void __fastcall GLIDE_UtilRect(tagRECT*, int); // 0x0050C490
-void __fastcall GLSMACK_CloseSmacker(D2SmackRecordStrc* pRecord); // 0x0050E040
-void __fastcall GLSMACK_DecodeSmacker(const char*, D2SmackRecordStrc*, unsigned char); // 0x0050E5D0
-void __fastcall GLSMACK_PlaySmacker(D2SmackRecordStrc* pRecord); // 0x0050E7F0
-int __fastcall GLSPRITE_CelDraw(D2GfxDataStrc*, int, int, unsigned int, int, int); // 0x0050B0D0
-void __fastcall GLSPRITE_CelDrawClipped(D2GfxDataStrc*, int, int, const D2BoundsStrc*, int); // 0x0050B500
-int __fastcall GLSPRITE_CelDrawColor(D2GfxDataStrc*, int, int, unsigned int, int, int); // 0x0050B190
-void __fastcall GLSPRITE_CelDrawEx(D2GfxDataStrc*, int, int, unsigned int, unsigned int, int); // 0x0050B230
-void __fastcall GLSPRITE_CelDrawHilight(D2GfxDataStrc*, int, int, int); // 0x0050B720
-int __fastcall GLSPRITE_CelFlatSpriteDraw(D2GfxDataStrc*, int, int, unsigned int, int, int, unsigned char*); // 0x0050ACC0
-void __fastcall GLIDE_DrawBoxAlpha(int, int, int, int, unsigned int, unsigned char); // 0x0050C0F0
-void __fastcall GLIDE_UtilFilledRect(tagRECT*, int); // 0x0050C5E0
-int __fastcall GLIDE_TileDrawTrans(D2TileLibraryEntryStrc*, int, int, D2GfxLightStrc*, int, unsigned char); // 0x0050D490
 struct D2TileVertexStrc;
-void __fastcall GLIDE_FloorTileDraw(void*, const D2TileVertexStrc*, int, int, int, int, unsigned char, int, int); // 0x0050D6A0
-
 extern const char gszInsufficientTextureMemory[76] = "\t\tDoesn't have enough video memory (3.5 MB) to adequately run Diablo II!\n"; // 0x006DD480
 
 extern "C" const char* gData_0072F13C[15] = { // 0x0072F13C
