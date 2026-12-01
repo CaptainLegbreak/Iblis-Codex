@@ -1927,7 +1927,7 @@ inline int __stdcall PATH_GetFootprintCollisionMask(D2DynamicPathStrc* pDynamicP
     return pDynamicPath->nFootprintCollisionMask;
 }
 
-static __forceinline int sub_00649FF0_GetCollisionPattern(D2UnitStrc* pUnit)
+static __forceinline int PATH_GetCollisionPatternInline(D2UnitStrc* pUnit)
 {
     int nPattern = D2Common_11281_CollisionPatternFromSize(pUnit, UNITS_GetUnitSizeX(pUnit));
     const int nBaseId = CUNIT_GetMonsterBaseId(pUnit);
@@ -1960,7 +1960,7 @@ void __stdcall PATH_SetUnitAliveCollision(D2UnitStrc* pUnit, int bSkip)
     D2DynamicPathStrc* pDynamicPath = pUnit->pDynamicPath;
     if (PATH_GetFootprintCollisionMask(pDynamicPath) == 0x8000)
     {
-        nValue = sub_00649FF0_GetCollisionPattern(pUnit);
+        nValue = PATH_GetCollisionPatternInline(pUnit);
         if (UNITS_GetRoom(pUnit))
         {
             PATH_RemoveCollisionFootprintForUnit(pUnit, 1);

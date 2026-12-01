@@ -57,7 +57,7 @@ static inline int sub_00444E70_HasProgress(unsigned short wFlags, unsigned int n
     return (wFlags & 0x1F00u) >= nClassic;
 }
 
-static inline char* sub_00444E70_NextString(char* p)
+static inline char* CHATDLG_NextString(char* p)
 {
     D2_ASSERT(p, 0xAD);
     while (*p)

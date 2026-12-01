@@ -38,7 +38,7 @@ extern int gbDDrawSmackRemapReady;                                              
 
 static void* gpDDrawSmackBuffer; // 0x008816B0
 
-static inline void sub_00513380_RemapSpan(unsigned char* pDst, const unsigned char* pSrc, int nCount)
+static inline void DDSMACK_RemapSpan(unsigned char* pDst, const unsigned char* pSrc, int nCount)
 {
     while (nCount)
     {
@@ -59,7 +59,7 @@ static void __stdcall DDSMACK_RemapRows(int nWidth, D2SmackRecordStrc* pRect, un
     while (nLeft)
     {
         --nLeft;
-        sub_00513380_RemapSpan(pDst, pSrc, nWidth);
+        DDSMACK_RemapSpan(pDst, pSrc, nWidth);
         pDst += gnRenderWidth;
         pSrc += nWidth;
     }

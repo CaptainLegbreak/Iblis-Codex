@@ -562,7 +562,7 @@ int __stdcall FOG_PopQueuedMessage(D2QueueServerStrc* pQueue, int nIndex, void* 
     return nResult;
 }
 
-static inline int sub_006BEBC0_WaitHandle(D2QueueServerStrc* pServer, unsigned long dwMilliseconds)
+static inline int QSERVER_WaitHandle(D2QueueServerStrc* pServer, unsigned long dwMilliseconds)
 {
     if (!pServer->bAltSend)
         return WaitForSingleObject(pServer->hEvent, dwMilliseconds);
@@ -575,7 +575,7 @@ int __stdcall FOG_WaitForMessages(D2QueueServerStrc* pServer, unsigned long dwMi
     if (pServer->bAltSend)
 // build: symbol ?QSERVERNT_ServiceSlots@* 0x006C30D0
         return QSERVERNT_ServiceSlots(pServer, dwMilliseconds);
-    return !sub_006BEBC0_WaitHandle(pServer, dwMilliseconds);
+    return !QSERVER_WaitHandle(pServer, dwMilliseconds);
 }
 
 // 0x006BEC00

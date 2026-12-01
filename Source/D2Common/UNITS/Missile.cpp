@@ -597,7 +597,7 @@ static void MISSILE_ScaleElements(D2MissileDamageDataStrc* damage, int factor)
 }
 
 // 0x0064ABA0
-static int sub_0064ABA0_ElementBonus(D2UnitStrc* unit, int kind, int amount)
+static int MISSILE_GetElementBonus(D2UnitStrc* unit, int kind, int amount)
 {
     int bonus;
     switch (kind)
@@ -1203,8 +1203,8 @@ void __stdcall MISSILE_CalculateDamageData(D2MissileDamageDataStrc* pMissileDama
         elementLength = MISSILE_GetElementalLength(pMissile, pOwner, missileId, nLevel);
         if (pMissilesTxtRecord->nMissileFlags[1] & gdwBitMasks[0])
         {
-            elementMin += sub_0064ABA0_ElementBonus(pOwner, element, elementMin);
-            elementMax += sub_0064ABA0_ElementBonus(pOwner, element, elementMax);
+            elementMin += MISSILE_GetElementBonus(pOwner, element, elementMin);
+            elementMax += MISSILE_GetElementBonus(pOwner, element, elementMax);
         }
     }
     else

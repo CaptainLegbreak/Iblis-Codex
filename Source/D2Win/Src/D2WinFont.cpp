@@ -861,7 +861,7 @@ void __fastcall FONT_DrawTextFromCache(const Unicode* pText, int nX, int nY)
     D2Win_10126_DrawTextFromCache(pText, nX, nY);
 }
 
-static inline void sub_005023B0_GetTextDimensions(const Unicode* pText, int* pWidth, int* pHeight)
+static inline void FONT_GetTextDimensionsInline(const Unicode* pText, int* pWidth, int* pHeight)
 {
     *pWidth = FONT_GetMaxLineWidth(pText) + 8;
     *pHeight = FONT_GetTextHeight(pText);
@@ -872,7 +872,7 @@ void __fastcall FONT_DrawTextWithBox(const Unicode* wszText, int nX, int nY, uns
 {
     int nTextWidth = 0;
     int nTextHeight = 0;
-    sub_005023B0_GetTextDimensions(wszText, &nTextWidth, &nTextHeight);
+    FONT_GetTextDimensionsInline(wszText, &nTextWidth, &nTextHeight);
 
     nY += 2;
 

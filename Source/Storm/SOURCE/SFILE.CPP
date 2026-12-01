@@ -4036,7 +4036,7 @@ int __stdcall SFileOpenArchive(const char* szMpqName, int nPriority, unsigned in
     return nResult;
 }
 
-static __forceinline int sub_004192F0_OpenDiskFile(const char* szFileName, unsigned int dwFlags, void** phFile, const char* szPath)
+static __forceinline int SFILE_OpenDiskFile(const char* szFileName, unsigned int dwFlags, void** phFile, const char* szPath)
 {
     void* hFile = CreateFileA(szPath, 0x80000000, 1, 0, 3, 0x8000000, 0);
     if (hFile != (void*)-1)
@@ -4135,7 +4135,7 @@ int __stdcall SFileOpenFileEx(void* hMpq, const char* szFileName, unsigned int d
     {
         if (nFound == 2)
         {
-            nResult = sub_004192F0_OpenDiskFile(szFileName, dwFlags, phFile, szPath);
+            nResult = SFILE_OpenDiskFile(szFileName, dwFlags, phFile, szPath);
         }
         else if (dwFlags & 4)
         {
