@@ -530,7 +530,7 @@ int __cdecl NPCMENU_IsAnyDialogOpen();                                          
 
 void __cdecl NPCMENU_CloseNpcShop();                                                                                // 0x004B3ED0
 
-int __fastcall sub_004DF9D0_CheckCacheEntry(int nId);                                                       // 0x004DF9D0
+struct D2SlotStrc* __fastcall SoundChannelFind(int nOwner);                                                       // 0x004DF9D0
 
 void __stdcall PATH_SetPathTarget(D2DynamicPathStrc* pPath, D2UnitStrc* pTargetUnit);                       // 0x00648B90
 
