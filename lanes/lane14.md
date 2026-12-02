@@ -201,3 +201,14 @@ The type disagreement is still there in every row: the verdict only says whether
 them by that name. In a running client (Iblis Engine's x64 build, Rogue Encampment rooms) the first words hold
 pointer values. So some code writes that area through another view or a raw offset, and the field isn't really
 unused; it probably belongs to a type-specific part of the record. I didn't trace the writer.
+
+## 2026-12-02: lane 1's Ready branches together: one function flips
+
+Merged onto main 3cdf1e54d in this order, lane1/x64-findings-1..7, -8b, -9..16 and unk-fields-1, -3..7 merge clean,
+but the full build has 1 not equal: `Source/D2Game/UNIT/SUnitMsg.cpp` 0x00571F90 MISMATCH (14,926 of 14,927
+placed). Adding the branches one at a time, it flips at -14. Each branch alone is equal, and so is every pair of
+-14 with one of -2..13. Only **-1 + -14 together** flip it (`tools/build.py --compile-only --files
+Source/D2Game/UNIT/SUnitMsg.cpp`). Both change declarations in D2GameDecls.h, which SUnitMsg.cpp includes:
+-1 changes CLIENTS_SetGameData and D2GAME_SAVE_SerializeItem, and -14 changes ACT2Q1_OnRadamentCreated and
+ACT2Q5_OnSummonerCreated. So it looks like the declaration-count effect lane 1 has noted before. I haven't
+changed anything; for lane 1 or the coordinator at merge time.
