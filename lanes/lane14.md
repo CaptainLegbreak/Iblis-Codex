@@ -194,3 +194,10 @@ definition uses the value, and both signatures. Verdicts:
 - **x86 Warden module**: `WARDENCLIENT_ProcessWardenRequest`.
 
 The type disagreement is still there in every row: the verdict only says whether a 64-bit build loses the value.
+
+## 2026-12-02: D2DrlgRoomStrc::unused0x6C is in use
+
+`Include/D2Drlg.h` names the room record's words from 0x6C on `int unused0x6C[31]`, and nothing in Source/ writes
+them by that name. In a running client (Iblis Engine's x64 build, Rogue Encampment rooms) the first words hold
+pointer values. So some code writes that area through another view or a raw offset, and the field isn't really
+unused; it probably belongs to a type-specific part of the record. I didn't trace the writer.
