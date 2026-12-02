@@ -204,7 +204,7 @@ void __fastcall VIEW_PrepareView(D2ViewStrc* pView, int nArg); // 0x00476140
 D2ViewStrc* __cdecl VIEW_CreateView(); // 0x00476B10
 void __fastcall VIEW_AdjustViewPos(int* pX, int* pY); // 0x00476D40
 unsigned char* __cdecl DLIGHTMAP_GetLocalBloodPalette(); // 0x00477680
-void __fastcall VIEW_SetGamma(void* pArg); // 0x004776C0
+void __fastcall VIEW_SetGamma(int nGamma); // 0x004776C0
 void __cdecl sub_004776E0_SetModeValuesOne(); // 0x004776E0
 void __cdecl INV_SetRenderModeGlide(); // 0x004776F0
 void __cdecl INV_SetRenderModeOpenGL(); // 0x00477700
