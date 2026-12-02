@@ -1118,16 +1118,16 @@ static void SOUNDINST_RefreshHint(D2ClientSoundStrc* pSound)
 }
 
 // 0x004BA790
-void __fastcall SOUNDINST_UpdateUnitHint(D2UnitStrc* pUnit, D2UnitStrc* pOther, int bForce)
+void __fastcall SOUNDINST_UpdateUnitHint(int nSfxHandle, D2UnitStrc* pOther, int bForce)
 {
-    D2_ASSERT(pUnit && pOther, 0xCE);
-    UNITSND_RemoveUnitHint(pOther, (int)pUnit);
+    D2_ASSERT(nSfxHandle && pOther, 0xCE);
+    UNITSND_RemoveUnitHint(pOther, nSfxHandle);
     D2SoundNodeStrc* pNode;
     D2ClientSoundStrc* pSound;
     for (pNode = gpSoundList_007C5458; pNode; pNode = pNode->pNext)
     {
         pSound = pNode->pSound;
-        if (pSound->nHandle == (int)pUnit)
+        if (pSound->nHandle == nSfxHandle)
             break;
     }
     if (!pNode)

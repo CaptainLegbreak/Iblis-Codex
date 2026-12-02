@@ -127,7 +127,7 @@ int __fastcall SOUNDINST_PlaySound(int nSoundId, D2UnitStrc* pUnit, int nDelay, 
 
 int __fastcall SOUNDINST_GetSoundIdByHandle(void* pKey); // 0x004B9CA0
 
-void __fastcall SOUNDINST_UpdateUnitHint(void* pUnitSfx, D2UnitStrc* pUnit, int bForce); // 0x004BA790
+void __fastcall SOUNDINST_UpdateUnitHint(int nSfxHandle, D2UnitStrc* pUnit, int bForce); // 0x004BA790
 
 
 
@@ -536,7 +536,7 @@ static int MISSILE_UseCharge(D2UnitStrc* pUnit); // 0x004CD310
 
 
 
-void __fastcall SOUNDINST_StopSound(void* pUnitSfx);                                                                 // 0x004BA840
+void __fastcall SOUNDINST_StopSound(int nSfxHandle);                                                                 // 0x004BA840
 
 
 static void __stdcall MISSILE_RollPierce(D2UnitStrc* pOwner, D2UnitStrc* pMissile); // 0x004CD420
@@ -1113,7 +1113,7 @@ extern const int gaRingOffsetX[64]; // 0x006DB440
 #define LIGHT_LIMIT 60
 
 
-void __fastcall SOUNDINST_UpdateUnitHint(D2UnitStrc* pUnit, D2UnitStrc* pOther, int bForce); // 0x004BA790
+void __fastcall SOUNDINST_UpdateUnitHint(int nSfxHandle, D2UnitStrc* pUnit, int bForce); // 0x004BA790
 
 struct D2OwnerStrc_004CA990;
 
@@ -2186,10 +2186,10 @@ void __fastcall MISSILE_CltDoDefault(D2UnitStrc* pMissile)
     D2MissilesTxt* pMissilesTxtRecord = SKILLS_GetMissilesTxtRecord(pMissile->dwClassId);
     if (pMissilesTxtRecord && (short)pMissilesTxtRecord->wTravelSound >= 0)
     {
-        void* pUnitSfx = UNITSND_FindUnitSfxInRange(pMissile, (short)pMissilesTxtRecord->wTravelSound);
-        if (pUnitSfx)
+        const int nSfxHandle = UNITSND_FindUnitSfxInRange(pMissile, (short)pMissilesTxtRecord->wTravelSound);
+        if (nSfxHandle)
         {
-            SOUNDINST_UpdateUnitHint(pUnitSfx, pMissile, 0);
+            SOUNDINST_UpdateUnitHint(nSfxHandle, pMissile, 0);
         }
     }
 
@@ -2312,9 +2312,9 @@ void __fastcall MISSILE_CltDoLightGrow(D2UnitStrc* pMissile)
 
     if (nFrames == nParam0 - 2)
     {
-        void* pHint = UNITSND_GetLinkFirst(pMissile);
-        if (pHint)
-            SOUNDINST_UpdateUnitHint(pHint, pMissile, 1);
+        const int nSfxHandle = UNITSND_GetLinkFirst(pMissile);
+        if (nSfxHandle)
+            SOUNDINST_UpdateUnitHint(nSfxHandle, pMissile, 1);
 
         if (pMissilesTxtRecord->wProgSound > 0)
             SOUNDINST_PlaySound(pMissilesTxtRecord->wProgSound, pMissile, 0, 0, 0);
@@ -6032,9 +6032,9 @@ D2UnitStrc* __fastcall MISSILE_CltMissileHit(D2UnitStrc* pMissile, D2UnitStrc* p
         const short nProgSfx = pMissilesTxtRecord->wTravelSound;
         if (nProgSfx >= 0)
         {
-            void* pUnitSfx = UNITSND_FindUnitSfxInRange(pMissile, nProgSfx);
-            if (pUnitSfx)
-                SOUNDINST_UpdateUnitHint(pUnitSfx, pMissile, 0);
+            const int nSfxHandle = UNITSND_FindUnitSfxInRange(pMissile, nProgSfx);
+            if (nSfxHandle)
+                SOUNDINST_UpdateUnitHint(nSfxHandle, pMissile, 0);
         }
 
         D2R01LightStrc* pLight = UNITS_ResetLightMap(pMissile);
@@ -6439,10 +6439,10 @@ D2UnitStrc* __fastcall MISSILE_CreateClientMissile(D2MissileStrc* pMissileParams
             SOUNDINST_PlaySound(nSound, pMissile, 0, 0, 0);
             if (pMissileParams->pOwner)
             {
-                void* pUnitSfx = UNITSND_FindUnitSfxInRange(pMissileParams->pOwner, 0x13A);
-                if (pUnitSfx)
+                const int nSfxHandle = UNITSND_FindUnitSfxInRange(pMissileParams->pOwner, 0x13A);
+                if (nSfxHandle)
                 {
-                    SOUNDINST_StopSound(pUnitSfx);
+                    SOUNDINST_StopSound(nSfxHandle);
                 }
             }
         }
