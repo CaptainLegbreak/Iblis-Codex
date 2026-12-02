@@ -110,42 +110,23 @@ delete what is done. The queue is in COORDINATOR.md under "LANE 14 QUEUE".
 - Sat Nov 28 00:40 PST 2026: on Codex (the user, 00:30 PT). Read the queue, lane 13's 23:00 rule, the other lanes' Claimed lines. Queue item 1, D2Common first. **How I'm reading the evidence:** D2Common's language-name table (60 bytes, 15 pointers) is copied once into every object that includes its header, and the copies sit in .data in link order, so they mark objects: 19 of the 20 D2Common placeholders hold their own copy, so they are separate objects and can't join a neighbour; only Unknown_00627250.cpp (0x6275B0, between two StatsEx.cpp runs, no copy) joins StatsEx.cpp. No 1.14d path string names any of them (every D2Common path string already has its file), so the names come from D2MOO where all of an object's D2MOO-placed functions sit in one D2MOO file whose name isn't one of D2MOO's own spellings (D2Seed/D2StatList-style `D2*.cpp`, and its `*sTbls.cpp` DataTbls names, which differ from Blizzard's Arena/BeltTbls/LvlTbls/Sequence): PATH/AStar.cpp (0x67ADC0, 12 of 13), PATH/IDAStar.cpp (0x67A550), PATH/PathWF.cpp (0x67B9C0), PATH/PathMisc.cpp (0x679380). The rest gets listed with the reason.
 - Mon Nov 30 18:50 PST 2026: **M1 passes** (user's PC and here): the engine Game.exe plays 1.14d 1:1 — all PORT_RUN.md checks, 13 replay cases identical, TCP/IP with stock both ways. Ready for review, in merge order: Codex lane14/link-1 (VERIFIED tree 292ce4e33); Iblis-Engine #62 abi-model, #63 comdat-any, #64 static-export, #65 emit-traps, #68 fixed-base, #66 PORT_RUN.md, #67 replay, #61 PORT_PLATFORM.md. After they merge I resync the engine to Codex main and regenerate the link lists.
 - Mon Nov 30 19:45 PST 2026: **Iblis-64** (the raw 64-bit port, a separate repo by the owner's decision; Iblis-Engine stays the 32-bit port). Its first x64 compile of Codex ce6a7ea is measured in Iblis-64 docs/X64_MEASURE.md (PR #3). Source fixes it calls for, all byte-exact on the 2005 build, for whichever lanes take them: (1) the 16 `typedef unsigned int size_t;` → the compiler's `size_t`, plus `operator new`/CRT declarations with `size_t` (unblocks 39 files); (2) one layout-check macro set with in-memory size/offset checks under a 32-bit-layout switch and wire/file checks always on, `D2_CHECK_OFFSET` via `offsetof` (29 files); (3) 14 inline-assembly sites as intrinsics/C++; (4) 1,184 pointer truncations + 819 widenings, by module. Also: Codex PR #568 relicenses Codex to GPLv3 (the owner's decision; matches Iblis-Engine and Iblis-64).
-- Tue Dec  1 15:25 PST 2026: **Iblis-64 steps 1 and 2 done** (nothing in Codex). The last pointer sites (patch 0012, Iblis-64 #9): 514/514 compile; the 37 C4311 and 14 C4312 left are layout checks or measured integers. The layouts that leave the process stay 1.14d's (0013–0016, #10–#13): every layout check is hard on x64 unless its structure only lives in memory (464 checks); packets and saves hold no pointers and all their checks hold; the file formats 1.14d loads in place (`.bin` LvlSub/Sets, DC6, DT1, the COF pack) are converted on load and written in the 1.14d format. Next: the x64 link (step 3).
-- Tue Dec  1 17:54 PST 2026: **Iblis-64: the x64 Game.exe links** (nothing in Codex). Iblis-64 #15 (CMake build, the engine's link lists made to speak x64: x86 map names translated, an x64 call/width check, no 1.14d .bss image) and #16 (patch 0018: what that check found, ~100 places where the source reaches a function or global through a declaration of another width: int arguments for pointers, int globals holding pointers, pointers returned as int, x86 register-placed calls). 0 unresolved, 0 duplicates; the patched tree still compiles for x86 514/514. A first wine run faults in Storm's AllocBlock: running it is next.
 
-## 2026-12-01: Iblis-64 at the main menu
+## 2026-12-01: source findings from the x64 build
 
-The x64 Game.exe (Iblis-64 PR #17) runs under Wine in windowed GDI mode and draws the 1.14d main menu, with no faults. Three runtime fixes as Iblis-64 patches: Storm small-block heap links and header size (0019), Fog pool-block clear over x64 padding (0020), and CelDraw blend tables at pointer width (0021). Codex is untouched. Next: PLAN step 5 (Bink/Smacker/IJL replacements; movies are stubbed now).
+Disagreements in the reconstruction that 1.14d's x86 build hides. Each still builds byte-exact as it is; they are
+listed for the lanes that fix declarations. (Iblis-64's own progress is in that repo's docs and PRs.)
 
-## 2026-12-01: Iblis-64 plays 1.14d's movies (step 5, Bink and IJL)
-
-Iblis-64 PR #18: x64/video replaces binkw32 and ijl11. FFmpeg's Bink decoder is ported to C++ (LGPL 2.1+). It is frame-exact with ffmpeg on all nine 1.14d movies, and its copies are pixel-exact with the user's 32-bit binkw32.dll (whose copy modes, surface types and YUV→RGB tables were measured). Screenshots go through WIC. Patch 0022 fixes the MSG/SYSTEM_INFO record sizes; PeekMessage overran the stack. Smacker (bnet ad banner) is still stubbed. Next: pointer-wide window-message parameters.
-
-## 2026-12-01: Iblis-64 reaches character selection and the game session
-
-Iblis-64 PRs #19 and #20 (patches 0023–0026). Window-message parameters are now pointer-wide. Several records shared between modules and Windows now share one x64 layout. Values held in x86's 4-byte slots are fixed (D2Hell's callback, arguments read by address, the launch-state and cursor tables). Driven with XTEST: menu → Single Player → character selection → `GAME_RunGameSession`, with no faults; the session then exits cleanly, which is the next thing to find. Follow-up: audit the generated data blobs read through pointer-holding types (61 candidates; `tools/x64_blob.py`).
-
-**For Codex:** `gaItemWeaponClass` in D2Win/Src/D2Comp.cpp is declared `[254]`, but 1.14d's array spans 0x0087E430–0x0087E82C (255 entries), and the item table writes index 254. The x86 bss image hides the overrun, since the extra slot is the array's own last one.
-
-## 2026-12-01: Iblis-64 PR #21 merged: x64 in game
-- The x64 build plays from the main menu into the Rogue Encampment in single player, and the character walks. No fault is logged.
-- Patches added:
-  - 0027 converts the generated pointer blobs.
-  - 0028 fixes the Win32 mirrors, the Storm-template views, a cleared global block, allocations sized by constants (`D2_X86_SIZE`), local partial views, and pointers that crossed `int` declarations.
-- For Codex, these are not x64 problems but source disagreements that 1.14d's linker hides:
-  - 60 alias pairs where a declaration and its definition disagree between `int` and a pointer. Examples: `SPELLSEL_GetSkillIconCel` declared `int` in Hireables.cpp; `CelDrawShadow`'s table is `int` in CelCmp.cpp but `unsigned char*` in gdiCore.cpp; `GFX_GetNodeValue` returns a union's `int` member for a pointer.
-  - `D2ClientNotifyStrc` holds function slots typed `int unused[]`.
-  - `D2LaunchFuncsStrc::pfnSendRealmList` is `int`.
-- Open in Iblis-64:
-  - The globes draw empty.
-  - The remaining alias pairs need review.
-  - Local views without a header twin still need checking.
-  - Smacker is still a stub.
-
-## 2026-12-01: Iblis-64 PR #22 merged: globes (0029)
-- **What was wrong:** the life and mana globes drew empty on x64.
-- **Cause:** an argument-order dependency. `GDICORE_DrawImageRows` (gdiCore.cpp) passes `nDrawHeight` as an argument. In the same call it also passes `&nDrawHeight` to `GDICORE_GetSetting`, which writes into it. `DDRAW_CelDrawEx` does the same with `&rows`. These calls only work because x86 pushes arguments right to left.
-- **For Codex:** a reconstruction that keeps these calls depends on evaluation order, which C++ leaves unspecified.
-- **Fix:** on x64 the count is read into a local before the call.
-- **Checked:** a scan of the tree finds no other call of this shape.
-- **Against stock 1.14d:** run the same way (`-w`), stock now draws the same HUD as the x64 build.
+- **`gaItemWeaponClass` is one entry short.** D2Win/Src/D2Comp.cpp declares it `[254]`; 1.14d's array spans
+  0x0087E430–0x0087E82C (255 entries) and the item table writes index 254.
+- **Declarations that disagree with their definitions between `int` and a pointer** (60 pairs bound by alias, as
+  `return` or parameter). Examples: Hireables.cpp declares `SPELLSEL_GetSkillIconCel` as returning `int`; it returns
+  `void*`. CelCmp.cpp's `CelDrawShadow` takes the shadow table as `int nTable`; gdiCore.cpp declares it
+  `unsigned char*`. SCmd.cpp declares `PLRSKILLS_SetStateStat` as returning `int`; it returns `D2StatListStrc*`.
+  Gfx.cpp's `GFX_GetNodeValue` returns a union's `int` member where the caller uses it as a pointer.
+- **Function-pointer slots typed `int`.** `D2ClientNotifyStrc` (D2ClientUi.h) pads its function slots with
+  `int unused[]`; `D2LaunchFuncsStrc::pfnSendRealmList` (D2MultiTypes.h) is `int`, while D2ComInterface.h types it
+  as a function pointer.
+- **Calls that depend on argument evaluation order.** `GDICORE_DrawImageRows` (gdiCore.cpp) passes `nDrawHeight`
+  and, in the same call, `&nDrawHeight` to `GDICORE_GetSetting`, which writes it; `DDRAW_CelDrawEx`
+  (D2DDraw/Unknown_00511DF0.cpp) does the same with `rows`. They match 1.14d only because x86 pushes right to left;
+  C++ leaves the order unspecified.
