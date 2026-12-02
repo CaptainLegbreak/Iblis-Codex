@@ -141,3 +141,11 @@ Iblis-64 PRs #19 and #20 (patches 0023–0026). Window-message parameters are no
   - The remaining alias pairs need review.
   - Local views without a header twin still need checking.
   - Smacker is still a stub.
+
+## 2026-12-01: Iblis-64 PR #22 merged: globes (0029)
+- **What was wrong:** the life and mana globes drew empty on x64.
+- **Cause:** an argument-order dependency. `GDICORE_DrawImageRows` (gdiCore.cpp) passes `nDrawHeight` as an argument. In the same call it also passes `&nDrawHeight` to `GDICORE_GetSetting`, which writes into it. `DDRAW_CelDrawEx` does the same with `&rows`. These calls only work because x86 pushes arguments right to left.
+- **For Codex:** a reconstruction that keeps these calls depends on evaluation order, which C++ leaves unspecified.
+- **Fix:** on x64 the count is read into a local before the call.
+- **Checked:** a scan of the tree finds no other call of this shape.
+- **Against stock 1.14d:** run the same way (`-w`), stock now draws the same HUD as the x64 build.
