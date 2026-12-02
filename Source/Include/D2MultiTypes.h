@@ -65,7 +65,7 @@ struct D2LaunchFuncsStrc
     int (__fastcall* pfnChangePassword)(const char*, const char*, const char*); // 0x9C
     int (__fastcall* pfnGetChangePasswordResult)(int* pResult); // 0xA0
     const char* (__fastcall* pfnQueryAdUrl)(void*); // 0xA4
-    void (__fastcall* pfnLoadBNetNews)(void (__fastcall*)(void*, void*), void (__cdecl*)(void)); // 0xA8
+    void (__fastcall* pfnLoadBNetNews)(int (__fastcall*)(unsigned int, const char*), void (__cdecl*)(void)); // 0xA8
     void (__fastcall* pfnFreeBNetNews)(void); // 0xAC
 };
 
