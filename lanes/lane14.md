@@ -120,3 +120,9 @@ The x64 Game.exe (Iblis-64 PR #17) runs under Wine in windowed GDI mode and draw
 ## 2026-12-01: Iblis-64 plays 1.14d's movies (step 5, Bink and IJL)
 
 Iblis-64 PR #18: x64/video replaces binkw32 and ijl11. FFmpeg's Bink decoder is ported to C++ (LGPL 2.1+). It is frame-exact with ffmpeg on all nine 1.14d movies, and its copies are pixel-exact with the user's 32-bit binkw32.dll (whose copy modes, surface types and YUV→RGB tables were measured). Screenshots go through WIC. Patch 0022 fixes the MSG/SYSTEM_INFO record sizes; PeekMessage overran the stack. Smacker (bnet ad banner) is still stubbed. Next: pointer-wide window-message parameters.
+
+## 2026-12-01: Iblis-64 reaches character selection and the game session
+
+Iblis-64 PRs #19 and #20 (patches 0023–0026). Window-message parameters are now pointer-wide. Several records shared between modules and Windows now share one x64 layout. Values held in x86's 4-byte slots are fixed (D2Hell's callback, arguments read by address, the launch-state and cursor tables). Driven with XTEST: menu → Single Player → character selection → `GAME_RunGameSession`, with no faults; the session then exits cleanly, which is the next thing to find. Follow-up: audit the generated data blobs read through pointer-holding types (61 candidates; `tools/x64_blob.py`).
+
+**For Codex:** `gaItemWeaponClass` in D2Win/Src/D2Comp.cpp is declared `[254]`, but 1.14d's array spans 0x0087E430–0x0087E82C (255 entries), and the item table writes index 254. The x86 bss image hides the overrun, since the extra slot is the array's own last one.
