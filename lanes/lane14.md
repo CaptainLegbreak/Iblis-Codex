@@ -123,6 +123,14 @@ listed for the lanes that fix declarations. (Iblis-64's own progress is in that 
   `void*`. CelCmp.cpp's `CelDrawShadow` takes the shadow table as `int nTable`; gdiCore.cpp declares it
   `unsigned char*`. SCmd.cpp declares `PLRSKILLS_SetStateStat` as returning `int`; it returns `D2StatListStrc*`.
   Gfx.cpp's `GFX_GetNodeValue` returns a union's `int` member where the caller uses it as a pointer.
+  Reviewed one by one, these carry a real pointer through an `int` parameter of the definition:
+  - `AUTOMAP_UpdatePathAndMove` (Player.cpp `nArg1`, a room).
+  - `MISSILE_InitMissileUnit` (Missile.cpp `nArg`, a room).
+  - `CUNITEVENT_AddCltUnitEvent` (`nParam3`, the callback).
+  - `CUNITEVENT_RunCltUnitEvents` (`nArg1`, the missile unit).
+  - `CHATDLG_RequestCharCreate` (McpConnect.cpp `nA`, the name).
+
+  Most of the others carry integers or are never read.
 - **Function-pointer slots typed `int`.** `D2ClientNotifyStrc` (D2ClientUi.h) pads its function slots with
   `int unused[]`; `D2LaunchFuncsStrc::pfnSendRealmList` (D2MultiTypes.h) is `int`, while D2ComInterface.h types it
   as a function pointer.
