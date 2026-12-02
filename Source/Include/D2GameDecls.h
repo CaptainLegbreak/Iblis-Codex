@@ -72,10 +72,10 @@ void __fastcall sSrvSendGameInit(int nClientId, char* szGameName, unsigned char 
 void __fastcall PLRSAVE_EnableSaveFileWriting(int nValue); // 0x00530F30
 int __stdcall D2GAME_SAVE_SerializeItem(D2UnitStrc* pItem, unsigned char* pBitstream, unsigned int nBitstreamSize, int bUseTradeInventory, int nUnused, int bSizing); // 0x005316D0
 D2UnitStrc* __stdcall DEBUG_GetUnitFromTypeAndGUID(int nUnitType, int nUnitGUID); // 0x00534650
-void __fastcall DEBUG_ReportHitChance(int nUnused1, int nUnused2, int nUnused3, int nUnused4, int nUnused5); // 0x005347B0
-void __fastcall DEBUG_Stub6(int nUnused1, int nUnused2, int nUnused3, int nUnused4, int nUnused5, int nUnused6); // 0x005347C0
-void __fastcall DEBUG_Stub9(int nUnused1, int nUnused2, int nUnused3, int nUnused4, int nUnused5, int nUnused6, int nUnused7, int nUnused8, int nUnused9); // 0x005347D0
-void __fastcall DEBUG_ReportAbsorb(int nUnused1, int nUnused2, int nUnused3, int nUnused4, int nUnused5); // 0x005347E0
+void __fastcall DEBUG_ReportHitChance(D2GameStrc* pGame, D2UnitStrc* pAttacker, D2UnitStrc* pDefender, int nChance, int nRand); // 0x005347B0
+void __fastcall DEBUG_Stub6(D2GameStrc* pGame, D2UnitStrc* pAttacker, D2UnitStrc* pDefender, int nChance, int nRand, const char* szText); // 0x005347C0
+void __fastcall DEBUG_Stub9(D2GameStrc* pGame, D2UnitStrc* pAttacker, D2UnitStrc* pDefender, int nDamage, int nResistance, int nReduction, int nAmount, const char* szName, unsigned char nFlags); // 0x005347D0
+void __fastcall DEBUG_ReportAbsorb(D2GameStrc* pGame, D2UnitStrc* pAttacker, D2UnitStrc* pDefender, int nAbsorbed, const char* szName); // 0x005347E0
 void __fastcall PLAYER_ClearTargetIfMatch(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget); // 0x00534AB0
 void __fastcall PLAYER_CreateStartItemsFromCharStatsTxt(D2UnitStrc* pPlayer, D2GameStrc* pGame, void* pUnused); // 0x00534F10
 void __fastcall PLAYER_StopInteractions(D2GameStrc* pGame, D2UnitStrc* pUnit); // 0x005350F0
