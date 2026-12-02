@@ -1101,7 +1101,7 @@ int __cdecl FOG_CreateNewPoolSystem(D2PoolSystemStrc** ppPoolSystem, const char*
 
 
 
-void __fastcall GAME_DrawGameView(void* pArg);                                                                   // 0x0044C990
+void __fastcall GAME_DrawGameView(int bNoCursor);                                                                   // 0x0044C990
 
 
 
