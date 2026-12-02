@@ -146,6 +146,12 @@ listed for the lanes that fix declarations. (Iblis-64's own progress is in that 
     It is defined `__stdcall (pMissile, pTarget, pDamage)`.
   - `SpinnerImplementation::OnLButtonDown` (Unknown_004BBE10.cpp) is `EDITBOX_HandleSpinnerPress`, which is
     declared `__fastcall (D2ButtonPairStrc*, int, SMSGHANDLER_PARAMS*)`.
+- **A string copied through an `int`.** In Storm SCMD.CPP, `OptionInfoStrc::nValue` is an `int`. It receives
+  `CMDDEF`'s `nValue`/`szValue` union for string options, so the option handlers that read the string (`-set`, via
+  `D2SCmdParamsStrc::szValue` at 0x18) read a pointer from an `int` field.
+- **Local stand-ins for shared records.** ItemMode.cpp declares its own `Game`, `Unit` and `StaticPath` structures
+  (padding, then `expansion`, `id`, `path`, `inventory`, `flags`) in place of `D2GameStrc`, `D2UnitStrc` and
+  `D2StaticPathStrc`. CharSel.cpp's `D2LaunchCharSelectStrc` is a padded view of `D2ConfigStrc`.
 - **A parameter of the wrong record type.** `CLIENTS_SetGameData(D2ClientStrc*)` (Clients.cpp) is called with the
   game (`(D2ClientStrc*)pGame` in Game.cpp). The client fields it writes (`nValue_088`, `nValue_08C`,
   `szAccount[3]`) are the game's `pClientList`, `nClients` and `pClientInfo`.
