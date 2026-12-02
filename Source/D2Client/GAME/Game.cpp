@@ -3175,9 +3175,9 @@ void __fastcall GAME_SetPlayCinematic(int nValue)
 }
 
 // 0x0044D540
-int __cdecl GAME_GetComInterface()
+D2ComInterfaceStrc* __cdecl GAME_GetComInterface()
 {
-    return gdwGlobal_007A05F4;
+    return gpComInterface;
 }
 
 // 0x0044D550

@@ -1,4 +1,3 @@
-struct D2ClientInterfaceStrc;
 struct D2LowQualityItemsTxt;
 struct D2CelFileStrc;
 struct Unicode;
@@ -743,7 +742,7 @@ D2ClientServiceStrc* gpService; // 0x007BC998
 
 int gdwGlobal_007BEEFC; // 0x007BEEFC
 
-D2ClientInterfaceStrc* __cdecl GAME_GetComInterface();                                           // 0x0044D540
+D2ComInterfaceStrc* __cdecl GAME_GetComInterface();                                           // 0x0044D540
 
 int __cdecl CHAT_HasClassOverride();                                                                // 0x0047AA30
 
@@ -1546,11 +1545,7 @@ void __cdecl INV_SendLeaveGame()
     }
 }
 
-struct D2ClientInterfaceStrc
-{
-    char unk0x00[0x5C];
-    int (__cdecl* pfnGetVersion)();
-};
+#include "D2ComInterface.h"
 
 // 0x00477F70
 void __fastcall INV_SendGameLogon(unsigned short wJoinId, int nServerHash)
