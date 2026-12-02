@@ -155,3 +155,28 @@ listed for the lanes that fix declarations. (Iblis-64's own progress is in that 
 - **A parameter of the wrong record type.** `CLIENTS_SetGameData(D2ClientStrc*)` (Clients.cpp) is called with the
   game (`(D2ClientStrc*)pGame` in Game.cpp). The client fields it writes (`nValue_088`, `nValue_08C`,
   `szAccount[3]`) are the game's `pClientList`, `nClients` and `pClientInfo`.
+- **One address defined in two places.** 19 addresses are each defined in two or more files, as a static in one
+  and a global in another, or under two names. 1.14d has one variable at each address. Examples:
+  - `gnSaveBufferSize` (0x007A5228): a static in SCmd.cpp and a global in Game.cpp.
+  - `gpHoverItem` (0x007BCBF4): a static in inv.cpp and a global in inv_0048DD90.cpp, which also keeps its own
+    `gnInvMouseX`/`gnInvMouseY` and three cel archives (`void*` in inv.cpp).
+  - `gbTradeAccepted` and the stash and cube button flags: a static in each of inv.cpp, inv_0048BC10.cpp and
+    inv_0048DD90.cpp.
+  - `gnAutomapScale` and `gnAutomapOffsetY`: in automap.cpp and Object.cpp.
+  - Two names for one address: text.cpp's `gbWaypointClosePressed` is Unknown_0049BB40.cpp's `gbGlobal_007BF06C`,
+    and text_004A10E0.cpp's `gnHandlersSet_007BF27C` is WardenClient.cpp's `gbTextHandlersRegistered`.
+
+  Iblis-64's `tools/x64_shared.py` lists all of them, with the copies each file uses.
+- **Initializers split across the next global.** In Unknown_0047CC90.cpp, five `D2OptionHeaderStrc`s are
+  initialized with their count only (`gtMainOptionHeader = { 3 }`, and the Video, VideoRes, Automap and
+  AutomapMode headers). The rest of each header is the `gData_` blob at the next address: for the main menu,
+  `{ 3, 50, 39, 51 }`. `gtOptionsHeader` and `gtSoundOptionHeader` are already whole.
+- **Field globals declared separately.** ItemTbls.cpp's `gpWeaponsTxt`, `gnWeaponsTxtRecordCount`, `gpArmorTxt`,
+  `gnArmorTxtRecordCount` and `gpMiscTxt` (0x0096CA60–0x0096CA70) are `gItemDataTables`'s fields 0x08–0x18.
+  D2Game's random item picks read them as `pItemDataTbl->pArmor` and so on. dialog.cpp's `gnGlobal_007273F4` and
+  `gnGlobal_00727400` are the `nId` (key, 27) of `gaDialogHandlers[0]` and `[1]`, which `DIALOG_LoadDialogHotkeys`
+  rebinds.
+- **A list freed as the wrong record type.** In D2QServer.h, `pFreeClients` and `pFreeMessages` share a slot, and
+  the list holds freed `D2MessageStrc`s. `FOG_ShutdownServer` (QServer.cpp) frees it through
+  `D2QClientStrc::pNextQueued`, which is at the same offset as `D2MessageStrc::pNext` (0x5BC). Nothing else uses
+  `pFreeClients`.
