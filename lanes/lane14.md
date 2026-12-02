@@ -130,3 +130,14 @@ listed for the lanes that fix declarations. (Iblis-64's own progress is in that 
   and, in the same call, `&nDrawHeight` to `GDICORE_GetSetting`, which writes it; `DDRAW_CelDrawEx`
   (D2DDraw/Unknown_00511DF0.cpp) does the same with `rows`. They match 1.14d only because x86 pushes right to left;
   C++ leaves the order unspecified.
+- **Declarations with extra leading arguments.** These references bind by alias to definitions with fewer
+  arguments, and only match because x86 ignores `ecx`/`edx`:
+  - `D2GAME_SAVE_SerializeItem` is declared `__fastcall (pGame, pPlayer, pItem, …)` in PlrSave.cpp and PlrSave2.cpp.
+    It is defined `__stdcall (pItem, …)`.
+  - `MISSMODE_FillDamageParams` is declared `__fastcall (pGame, pOwner, pMissile, pUnit, pDamage)` in MissMode.cpp.
+    It is defined `__stdcall (pMissile, pTarget, pDamage)`.
+  - `SpinnerImplementation::OnLButtonDown` (Unknown_004BBE10.cpp) is `EDITBOX_HandleSpinnerPress`, which is
+    declared `__fastcall (D2ButtonPairStrc*, int, SMSGHANDLER_PARAMS*)`.
+- **A parameter of the wrong record type.** `CLIENTS_SetGameData(D2ClientStrc*)` (Clients.cpp) is called with the
+  game (`(D2ClientStrc*)pGame` in Game.cpp). The client fields it writes (`nValue_088`, `nValue_08C`,
+  `szAccount[3]`) are the game's `pClientList`, `nClients` and `pClientInfo`.
