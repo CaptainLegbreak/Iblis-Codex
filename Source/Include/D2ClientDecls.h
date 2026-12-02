@@ -105,8 +105,8 @@ void __fastcall UI_BuildItemHoverName(D2UnitStrc* pUnit, Unicode* pOut, int nMax
 void __fastcall UI_DrawRectangleBorder(D2RectStrc* pRect); // 0x00452E50
 int __fastcall GAME_GetUIVarState(unsigned int nUIVar); // 0x004538D0
 int __fastcall UI_GetUIVarUnchecked(int nUIVar); // 0x00453A90
-int __cdecl UI_GetPentspinCel(); // 0x00453AA0
-int __cdecl UI_GetFocusCel(); // 0x00453AB0
+D2CelFileStrc* __cdecl UI_GetPentspinCel(); // 0x00453AA0
+D2CelFileStrc* __cdecl UI_GetFocusCel(); // 0x00453AB0
 void __cdecl UI_SendMouseMove(); // 0x00453B00
 const Unicode* __fastcall UI_GetLevelName(int nLevelId); // 0x00453E70
 void __cdecl UI_CancelCursorItemUse(); // 0x00453EC0
@@ -203,7 +203,7 @@ void __fastcall VIEW_SetViewPos(D2ViewStrc* pView, int nX, int nY); // 0x004760A
 void __fastcall VIEW_PrepareView(D2ViewStrc* pView, int nArg); // 0x00476140
 D2ViewStrc* __cdecl VIEW_CreateView(); // 0x00476B10
 void __fastcall VIEW_AdjustViewPos(int* pX, int* pY); // 0x00476D40
-int __cdecl DLIGHTMAP_GetLocalBloodPalette(); // 0x00477680
+unsigned char* __cdecl DLIGHTMAP_GetLocalBloodPalette(); // 0x00477680
 void __fastcall VIEW_SetGamma(void* pArg); // 0x004776C0
 void __cdecl sub_004776E0_SetModeValuesOne(); // 0x004776E0
 void __cdecl INV_SetRenderModeGlide(); // 0x004776F0
@@ -331,7 +331,7 @@ void __fastcall TEXT_PrintChatLine(const Unicode* wszText, char nColor); // 0x00
 void __fastcall TEXT_PrintPartyText(const Unicode* wszText, char nColor); // 0x0049E5C0
 void __fastcall TEXT_HandleEventMessage(D2GSPacketSrv5A* pPacket); // 0x0049EB10
 void __fastcall TEXT_ClearHoverText(D2PacketSize06Strc* pPacket); // 0x0049F8C0
-int __cdecl DLIGHTMAP_GetTextHeader(); // 0x0049F900
+struct D2TextHeaderStrc* __cdecl DLIGHTMAP_GetTextHeader(); // 0x0049F900
 const Unicode* __fastcall TEXT_GetTextString(unsigned short nId); // 0x0049F910
 void __fastcall TEXT_AcceptWordPacket(D2GSPacketSrv50* pPacket); // 0x0049FF60
 void __fastcall TEXT_OpenTextData(D2UnitStrc* pUnit, D2ItemsTxt* pTextData); // 0x0049FF90

@@ -42,12 +42,12 @@ int __fastcall INV_RollUnitValue(D2UnitStrc* pUnit, unsigned short nOffset)
     return (unsigned int)SEED_RollRandomNumber(pSeed) % 30 + 9;
 }
 
-extern int gpBloodRemap; // 0x007BB384
+extern void* gpBloodRemap; // 0x007BB384
 
 // 0x00477680
-int __cdecl DLIGHTMAP_GetLocalBloodPalette()
+unsigned char* __cdecl DLIGHTMAP_GetLocalBloodPalette()
 {
-    return gpBloodRemap;
+    return static_cast<unsigned char*>(gpBloodRemap);
 }
 
 // 0x00477690
