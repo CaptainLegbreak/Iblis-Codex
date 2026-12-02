@@ -126,3 +126,18 @@ Iblis-64 PR #18: x64/video replaces binkw32 and ijl11. FFmpeg's Bink decoder is 
 Iblis-64 PRs #19 and #20 (patches 0023–0026). Window-message parameters are now pointer-wide. Several records shared between modules and Windows now share one x64 layout. Values held in x86's 4-byte slots are fixed (D2Hell's callback, arguments read by address, the launch-state and cursor tables). Driven with XTEST: menu → Single Player → character selection → `GAME_RunGameSession`, with no faults; the session then exits cleanly, which is the next thing to find. Follow-up: audit the generated data blobs read through pointer-holding types (61 candidates; `tools/x64_blob.py`).
 
 **For Codex:** `gaItemWeaponClass` in D2Win/Src/D2Comp.cpp is declared `[254]`, but 1.14d's array spans 0x0087E430–0x0087E82C (255 entries), and the item table writes index 254. The x86 bss image hides the overrun, since the extra slot is the array's own last one.
+
+## 2026-12-01: Iblis-64 PR #21 merged: x64 in game
+- The x64 build plays from the main menu into the Rogue Encampment in single player, and the character walks. No fault is logged.
+- Patches added:
+  - 0027 converts the generated pointer blobs.
+  - 0028 fixes the Win32 mirrors, the Storm-template views, a cleared global block, allocations sized by constants (`D2_X86_SIZE`), local partial views, and pointers that crossed `int` declarations.
+- For Codex, these are not x64 problems but source disagreements that 1.14d's linker hides:
+  - 60 alias pairs where a declaration and its definition disagree between `int` and a pointer. Examples: `SPELLSEL_GetSkillIconCel` declared `int` in Hireables.cpp; `CelDrawShadow`'s table is `int` in CelCmp.cpp but `unsigned char*` in gdiCore.cpp; `GFX_GetNodeValue` returns a union's `int` member for a pointer.
+  - `D2ClientNotifyStrc` holds function slots typed `int unused[]`.
+  - `D2LaunchFuncsStrc::pfnSendRealmList` is `int`.
+- Open in Iblis-64:
+  - The globes draw empty.
+  - The remaining alias pairs need review.
+  - Local views without a header twin still need checking.
+  - Smacker is still a stub.
