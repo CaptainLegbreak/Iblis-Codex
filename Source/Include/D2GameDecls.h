@@ -70,7 +70,7 @@ void __fastcall SrvJoinGame(int dwClientId, unsigned short nGameId, int nClass, 
 int __stdcall GAME_UpdateGamesProgress(int bLimitCatchUp); // 0x0052FC20
 void __fastcall sSrvSendGameInit(int nClientId, char* szGameName, unsigned char nGameType, unsigned char nCharTemplate, const char* szClientName, int nArena, unsigned int nFlags, int nArenaTemplate, int nUnused1, int nUnused2, unsigned char nDifficulty, unsigned char nLocale, int nUnused3, int nUnused4); // 0x00530BF0
 void __fastcall PLRSAVE_EnableSaveFileWriting(int nValue); // 0x00530F30
-int __stdcall D2GAME_SAVE_SerializeItem(D2UnitStrc* pItem, unsigned char* pBitstream, unsigned int nBitstreamSize, int bUseTradeInventory, int nUnused, int bSizing); // 0x005316D0
+int __fastcall D2GAME_SAVE_SerializeItem(D2GameStrc* pGame, D2UnitStrc* pPlayer, D2UnitStrc* pItem, unsigned char* pBitstream, unsigned int nBitstreamSize, int bUseTradeInventory, int nUnused, int bSizing); // 0x005316D0
 D2UnitStrc* __stdcall DEBUG_GetUnitFromTypeAndGUID(int nUnitType, int nUnitGUID); // 0x00534650
 void __fastcall DEBUG_ReportHitChance(int nUnused1, int nUnused2, int nUnused3, int nUnused4, int nUnused5); // 0x005347B0
 void __fastcall DEBUG_Stub6(int nUnused1, int nUnused2, int nUnused3, int nUnused4, int nUnused5, int nUnused6); // 0x005347C0
