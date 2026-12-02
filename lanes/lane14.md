@@ -180,3 +180,17 @@ listed for the lanes that fix declarations. (Iblis-64's own progress is in that 
   the list holds freed `D2MessageStrc`s. `FOG_ShutdownServer` (QServer.cpp) frees it through
   `D2QClientStrc::pNextQueued`, which is at the same offset as `D2MessageStrc::pNext` (0x5BC). Nothing else uses
   `pFreeClients`.
+
+## 2026-12-02: lanes/lane14/intptr-pairs.tsv (for lane 1, item 4)
+
+The 60 int/pointer pairs bound by link alias, one row per parameter or return that differs (73 rows). Columns:
+function, position (`ret` or `pN`), the declaration's type, the definition's type, a verdict from reading how the
+definition uses the value, and both signatures. Verdicts:
+- **carries a real pointer**: the nine lane 1 has mostly done in x64-findings-1 to -6.
+- **never read**, **integer in a pointer slot**, **this as first argument**, **low half of a pointer-wide return is
+  the value**: the value survives either type.
+- **extra leading arguments (alias unused)**: `D2GAME_SAVE_SerializeItem`.
+- **function pointer in an int global nothing reads**: `MAINMENUS_SetGatewayValue`.
+- **x86 Warden module**: `WARDENCLIENT_ProcessWardenRequest`.
+
+The type disagreement is still there in every row: the verdict only says whether a 64-bit build loses the value.
