@@ -440,7 +440,7 @@ int __fastcall GFXUTIL_GetOverlayFrameCount(D2UnitStrc* pUnit, D2UnitOverlayStrc
 void __fastcall GFXUTIL_GetUnitCelSize(D2UnitStrc* pUnit, int nArg40, int nArg0, unsigned int* pWidth, unsigned int* pHeight); // 0x004DBEA0
 void __cdecl GFXUTIL_ClearFadeTimer(); // 0x004DC0A0
 D2CltUnitEventStrc* __fastcall CUNITEVENT_AddCltUnitEvent(D2UnitStrc* pUnit, int nType, int nParam1, int nParam2, int nParam3, int nParam4, int nParam5); // 0x004DC110
-int __fastcall CUNITEVENT_RunCltUnitEvents(int nType, D2UnitStrc* pUnit, int nArg1, int nArg2); // 0x004DC210
+int __fastcall CUNITEVENT_RunCltUnitEvents(int nType, D2UnitStrc* pUnit, D2UnitStrc* pOther, int nArg2); // 0x004DC210
 void __fastcall sub_004DC7B0_DrawUnitByType(D2UnitStrc* pUnit, int nColor, int bForce); // 0x004DC7B0
 void __fastcall SOUNDHDR_UpdateLevelSong(unsigned int dwTick); // 0x004DCAA0
 void __fastcall ITEM_ShowTimedHint(int nSoundId, int nDelayA, int nDelayC, unsigned int nIndex, int nArgE, int nDelayF, int nArgG); // 0x004DCD40
