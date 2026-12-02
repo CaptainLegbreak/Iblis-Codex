@@ -4037,7 +4037,7 @@ void __fastcall GAME_ShowLoadingMessage(int nIndex)
 }
 
 // 0x0044E400
-int __stdcall GAME_LoadingTimerCallback(void* pArg)
+int __stdcall GAME_LoadingTimerCallback(int nUnused)
 {
     int bResult = 0;
     if (GAME_IsTimerExpired(&gtLoadingTimer))

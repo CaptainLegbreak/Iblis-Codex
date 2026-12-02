@@ -360,7 +360,7 @@ int __cdecl NPCMENU_GetUseItemMode(); // 0x004B1670
 void __fastcall NPCMENU_SendNpcAction(int nArg); // 0x004B2370
 void __fastcall NPCMENU_OnNpcPacketStoreSubId(D2GSPacketSrv50* pPacket); // 0x004B25C0
 void __fastcall NPCMENU_CopyQuestBuffer(unsigned char* pBuffer); // 0x004B2620
-void __fastcall NPCMENU_SetInvRequest(int nUnused); // 0x004B2640
+void __fastcall NPCMENU_SetInvRequest(D2UnitStrc* pUnit); // 0x004B2640
 void __fastcall NPCMENU_FinishPendingAction(int nUnitId); // 0x004B29E0
 void __fastcall sub_004B2A00_FinishPendingAction(int nUnitId); // 0x004B2A00
 void __fastcall sub_004B2A20_FinishPendingAction(int nUnitId); // 0x004B2A20
@@ -465,7 +465,7 @@ void __fastcall SKILLDESC_BuildItemPropText(D2UnitStrc* pItem, int nArg, int nAr
 void __fastcall SKILLDESC_BuildSocketFillerText(D2UnitStrc* pItem, Unicode* pBuffer, int nSize); // 0x004E6850
 void __fastcall SKILLDESC_DrawTwoTexts(const Unicode* wszText1, const Unicode* wszText2, int nLeft, int nY, int nRight, int nColor1, int nColor2); // 0x004E9870
 void __fastcall SKILLDESC_DrawSkillWeaponLine(D2UnitStrc* pUnit, D2SkillStrc* pSkill, D2SkillsTxt* pSkillsTxt, int nSkillLevel, int nLeft, int nY, int nRight); // 0x004EA010
-void __fastcall SKILLDESC_ToggleStateOff(D2UnitStrc* pUnit, int nState, int nSkillLevel); // 0x004F2440
+void __fastcall SKILLDESC_ToggleStateOff(D2UnitStrc* pUnit, int nState, D2StatListStrc* pStatList); // 0x004F2440
 void __cdecl OBJECTS_InitFunction70_Unused(); // 0x00587830
 extern "C" D2MonLvlTxt* __fastcall MISSILES_GetMonLvlTxtRecord(int nLevel); // 0x005A0000
 extern "C" int __fastcall SKILLS_GetSkillsTxtParam7(int nSkillId); // 0x005C8BC0
