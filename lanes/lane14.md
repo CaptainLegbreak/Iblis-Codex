@@ -116,3 +116,7 @@ delete what is done. The queue is in COORDINATOR.md under "LANE 14 QUEUE".
 ## 2026-12-01: Iblis-64 at the main menu
 
 The x64 Game.exe (Iblis-64 PR #17) runs under Wine in windowed GDI mode and draws the 1.14d main menu, with no faults. Three runtime fixes as Iblis-64 patches: Storm small-block heap links and header size (0019), Fog pool-block clear over x64 padding (0020), and CelDraw blend tables at pointer width (0021). Codex is untouched. Next: PLAN step 5 (Bink/Smacker/IJL replacements; movies are stubbed now).
+
+## 2026-12-01: Iblis-64 plays 1.14d's movies (step 5, Bink and IJL)
+
+Iblis-64 PR #18: x64/video replaces binkw32 and ijl11. FFmpeg's Bink decoder is ported to C++ (LGPL 2.1+). It is frame-exact with ffmpeg on all nine 1.14d movies, and its copies are pixel-exact with the user's 32-bit binkw32.dll (whose copy modes, surface types and YUV→RGB tables were measured). Screenshots go through WIC. Patch 0022 fixes the MSG/SYSTEM_INFO record sizes; PeekMessage overran the stack. Smacker (bnet ad banner) is still stubbed. Next: pointer-wide window-message parameters.
