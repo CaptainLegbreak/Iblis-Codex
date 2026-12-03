@@ -4296,7 +4296,7 @@ static int __stdcall SKILLDESC_AddElemDamageOverTime(D2UnitStrc* pUnit, Unicode*
 
 
 
-D2UnitStrc* __fastcall SKILLS_ScanFindUnit(D2UnitStrc* pUnit, int nX, int nY, int nRange, int nArg5, int nUnitId, int nArg7); // 0x004C5EB0
+D2UnitStrc* __fastcall SKILLS_ScanFindUnit(D2UnitStrc* pUnit, int nX, int nY, int nRange, int nArg5, int nUnitId, int* pOut); // 0x004C5EB0
 
 
 
