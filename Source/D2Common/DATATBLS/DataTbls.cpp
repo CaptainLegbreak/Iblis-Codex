@@ -1770,10 +1770,7 @@ void __stdcall DATATBLS_LoadSkills_SkillDescTxt(void* hArchive)
     DATATBLS_GetBinFileHandle(hArchive, "skilldesccode", &sgtDataTables.pSkillDescCode, &sgtDataTables.nSkillDescCodeSize, &sgtDataTables.nSkillDescCodeSizeEx);
 
     sgtDataTables.nClassSkillCount = (int*)FOG_AllocPool(0, 7 * sizeof(int), ".\\DATATBLS\\DataTbls.cpp", 1366, 0);
-    for (int nClass = 0; nClass < 7; ++nClass)
-    {
-        sgtDataTables.nClassSkillCount[nClass] = 0;
-    }
+    memset(sgtDataTables.nClassSkillCount, 0, 7 * sizeof(int));
 
     int nSkillId;
     for (nSkillId = 0; nSkillId < sgtDataTables.nSkillsTxtRecordCount; ++nSkillId)
@@ -1784,23 +1781,10 @@ void __stdcall DATATBLS_LoadSkills_SkillDescTxt(void* hArchive)
             ++sgtDataTables.nClassSkillCount[pSkillsTxtRecord->nCharClass];
         }
 
-        if (nSkillId > 0)
+        if (pSkillsTxtRecord->nPassiveState >= 0)
         {
-            if (pSkillsTxtRecord->nPassiveState < 0)
-            {
-                goto NextSkill;
-            }
+            ++sgtDataTables.nPassiveSkills;
         }
-        else
-        {
-            if (pSkillsTxtRecord->nPassiveState < 0)
-            {
-                goto NextSkill;
-            }
-        }
-        ++sgtDataTables.nPassiveSkills;
-NextSkill:
-        ;
     }
 
     sgtDataTables.nHighestClassSkillCount = 0;
