@@ -9,7 +9,7 @@ Scope: D2Client's 61 `Unknown_<VA>.cpp` files (Blizzard file names from `__FILE_
 
 ### Status
 
-- Thu Dec 3 13:58 PST 2026: forced-2 and forced-3 still Ready (main at #574). Two more read (Left in place): dLightMap.cpp 0x474160 (mode and intensity must be variables that start right after the last call; 15 forms) and d3dCore.cpp 0x6B38A0 (three loop registers rotated; the counter is 27 points under the source pointer; 14 forms). Every forced function is now read except DataTbls.cpp 0x613F80 and MonsterSpawn.cpp 0x5B2A00 (looked at, not started). None of the ten read today is plain yet; what each needs is under Left in place.
+- Thu Dec 3 13:58 PST 2026: forced-2 and forced-3 still Ready (main at #574). Two more read (Left in place): dLightMap.cpp 0x474160 (mode and intensity must be variables that start right after the last call; 15 forms) and d3dCore.cpp 0x6B38A0 (three loop registers rotated; the counter is 27 points under the source pointer; 14 forms). Every forced function is now read except DataTbls.cpp 0x613F80 and MonsterSpawn.cpp 0x5B2A00 (looked at, not started). None of the seven read since noon is plain yet; what each needs is under Left in place.
 
 - Thu Dec 3 13:50 PST 2026: forced-2 and forced-3 still Ready (main at #574). Two more read (Left in place): LvlTbls.cpp 0x61F500 (plain loop gives the image's instructions with other registers; two candidates sit one and eleven points under the bar that ends round 1) and OutPlace.cpp 0x677880 (the self-assignment works only as the first use of the key's address in the loop body). MonsterSpawn.cpp 0x5B2A00 looked at, not started. Unread: dLightMap.cpp 0x474160, DataTbls.cpp 0x613F80, d3dCore.cpp 0x6B38A0. Listed count unchanged at 22 with forced-2.
 
