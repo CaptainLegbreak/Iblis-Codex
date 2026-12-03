@@ -84,6 +84,13 @@ struct D2SrvDo142Strc
 };
 
 extern D2DataTablesStrc* sgptDataTables; // 0x00744304
+// A second declaration of the tables pointer, read only for the loop bound of the two progressive-charge damage loops
+// (0x005D3AC0, 0x005D3BA0). The image reloads the pointer at the top of each loop body instead of reusing the load the
+// loop test has just made, and a second symbol for the bound is the only plain form that compiles so: with one symbol
+// the allocator carries the test's load into the body (a round-5 piece in eax). D2MOO writes its three loops over the
+// progressive states alike, and 1.14d itself reuses the load in the third (0x005D5220), so the original read this
+// bound through another declaration or accessor of the pointer. If that accessor is found, it replaces this line.
+extern D2DataTablesStrc* sgptProgressiveStateTables; // 0x00744304
 
 extern const unsigned int gdwBitMasks[]; // 0x006CE268
 
@@ -309,10 +316,6 @@ static int __stdcall SKILLS_AddProgressiveCharge(D2GameStrc* pGame, int nSkillId
 
 
 void __stdcall SKILLS_ApplyProgressiveElementalConversion(D2UnitStrc* pUnit, D2StatListStrc* pStatList, D2DamageStrc* pDamage); // 0x005D3970
-
-// volatile only reproduces the original reloading the table pointer at each access in this loop (0x005D3AC0; plain form
-// 191/211, the pointer is kept in a register across the loop, as in 0x005D3BA0)
-#define VOLATILE_DATATABLES (*(D2DataTablesStrc* volatile*)&sgptDataTables)
 
 inline D2SkillsTxt* SKILLS_GetSkillsTxtRecord(int nSkillId)
 {
@@ -1488,15 +1491,15 @@ void __fastcall SKILLS_ApplyProgressivePhysicalDamageBonus(D2UnitStrc* pUnit, D2
         return;
     }
 
-    for (int i = 0; i < VOLATILE_DATATABLES->nProgressiveStates; ++i)
+    for (int i = 0; i < sgptProgressiveStateTables->nProgressiveStates; ++i)
     {
-        if (STATES_CheckState(pUnit, VOLATILE_DATATABLES->pProgressiveStates[i]))
+        if (STATES_CheckState(pUnit, sgptDataTables->pProgressiveStates[i]))
         {
-            D2StatListStrc* pStatList = STATLIST_GetStatListFromUnitAndState(pUnit, VOLATILE_DATATABLES->pProgressiveStates[i]);
+            D2StatListStrc* pStatList = STATLIST_GetStatListFromUnitAndState(pUnit, sgptDataTables->pProgressiveStates[i]);
             if (pStatList)
             {
                 const int nSkillId = STATLIST_GetStatValue(pStatList, STAT_MODIFIERLIST_SKILL, 0);
-                if (nSkillId > 0 && nSkillId < VOLATILE_DATATABLES->nSkillsTxtRecordCount)
+                if (nSkillId > 0 && nSkillId < sgptDataTables->nSkillsTxtRecordCount)
                 {
 // build: symbol ?SCMD_GetSkillsTxtRecord@* 0x0045C4B0
                     D2SkillsTxt* pSkillsTxtRecord = SCMD_GetSkillsTxtRecord(nSkillId);
@@ -1523,13 +1526,9 @@ void __fastcall SKILLS_ApplyProgressiveLeechAndElementalDamage(D2UnitStrc* pUnit
         return;
     }
 
-    for (int i = 0; i < sgptDataTables->nProgressiveStates; ++i)
+    for (int i = 0; i < sgptProgressiveStateTables->nProgressiveStates; ++i)
     {
-
-        // volatile only reproduces the original reloading the table pointer here instead of reusing the loop test's load.
-        // Reading (c2force, plain form 251/258): the tables pointer gets a round-5 piece (priority 30) from the loop test into this
-        // use; with that piece not coloured (--mem 5:sgptDataTables) the function is equal. Same pattern as 0x005D3AC0 below.
-        if (STATES_CheckState(pUnit, (*(D2DataTablesStrc* volatile*)&sgptDataTables)->pProgressiveStates[i]))
+        if (STATES_CheckState(pUnit, sgptDataTables->pProgressiveStates[i]))
         {
             D2StatListStrc* pStatList = STATLIST_GetStatListFromUnitAndState(pUnit, SKILLS_GetProgressiveState(i));
             if (pStatList)
