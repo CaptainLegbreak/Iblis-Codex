@@ -393,7 +393,7 @@ void __fastcall MONSTER_SetValue(unsigned long nValue, bool bFirst); // 0x004B90
 int __cdecl MONSTER_GetSecondaryTradeGold(); // 0x004B90F0
 int __cdecl MONSTER_GetPrimaryTradeGold(); // 0x004B9100
 int __fastcall SOUNDINST_IsTypeOneSound(int nKey); // 0x004B9590
-void* __fastcall SOUNDINST_FindSoundHandle(int nHintId); // 0x004B9610
+int __fastcall SOUNDINST_FindSoundHandle(int nHintId); // 0x004B9610
 int __fastcall SOUNDINST_PlaySound(int nSoundId, D2UnitStrc* pUnit, int nDelay, int nArg3, int nArg4); // 0x004B9A00
 void __fastcall SOUNDINST_SetValue(int nKey, int nValue); // 0x004B9B50
 int __fastcall SOUNDINST_HasActiveHint(int nKey); // 0x004B9BE0

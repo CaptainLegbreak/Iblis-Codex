@@ -194,14 +194,14 @@ int __fastcall SOUNDINST_IsHintPlaying(int nKey)
 }
 
 // 0x004B9610
-void* __fastcall SOUNDINST_FindSoundHandle(int nHintId)
+int __fastcall SOUNDINST_FindSoundHandle(int nHintId)
 {
     for (D2SoundNodeStrc* pNode = gpSoundList_007C5458; pNode; pNode = pNode->pNext)
     {
         D2ClientSoundStrc* pEntry = pNode->pSound;
         if (pEntry->nSoundId == nHintId)
         {
-            return (void*)pEntry->nHandle;
+            return pEntry->nHandle;
         }
     }
     return 0;
