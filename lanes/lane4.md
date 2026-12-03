@@ -9,6 +9,8 @@ Scope: D2Client's 61 `Unknown_<VA>.cpp` files (Blizzard file names from `__FILE_
 
 ### Status
 
+- Thu Dec 3 14:45 PST 2026: forced-2, forced-3 and forced-4 Ready (main at #574). SkillDesc.cpp 0x4EB290 again (the one-point case): the point sits in the three blocks before the level is first read; six shapes of the early returns build the same code as plain. tools/variants.py at depth 1 over 0x4EB290, 0x61F500, 0x6B38A0, 0x474160 and 0x4A9870: 159 forms, none equal.
+
 - Thu Dec 3 14:31 PST 2026: forced-2, forced-3 and forced-4 Ready (main at #574). MonsterSpawn.cpp 0x5B2A00 read (Left in place): the tail construct is only a frame-slot tie (two locals need a ninth counted reference; the code is already byte-equal without it apart from 30 offsets), the arm constructs keep nX in esi against the seed pointer. Every listed function has now been read; one is plain (0x613F80), the rest have what they need written down.
 
 - Thu Dec 3 14:26 PST 2026: forced-4 posted: DataTbls.cpp 0x613F80 is plain (listed count 22 -> 21). forced-2 and forced-3 still Ready (main at #574). What did it was the statement ahead of the loop, not the loop; trying the same on the other loop cases, then MonsterSpawn.cpp 0x5B2A00.
