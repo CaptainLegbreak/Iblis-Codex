@@ -9,6 +9,8 @@ Scope: D2Client's 61 `Unknown_<VA>.cpp` files (Blizzard file names from `__FILE_
 
 ### Status
 
+- Thu Dec  3 08:15 PST 2026: no ruling yet on the SkillAss question; forced-1 still Ready (main at #573). Read AiThink.cpp 0x5B0FF0 (a 21-point gap, pAiControl 43 against pGame 22: not a small rewrite) and Items.cpp 0x62FFF0 (one identical-arms branch on pBuffer inside a 1,729-byte function; removing it moves 460 bytes). Ran tools/variants.py over SUNITNPC.CPP 0x579090 from the plain form: 75 generated forms, none equal. Ten functions read; none plain yet.
+
 - Thu Dec  3 07:30 PST 2026: no ruling yet on the SkillAss question; forced-1 still Ready (main at #573). Game.cpp 0x52C900 read (Left in place): a four-point contest for ebx between pNext and pGame; 5 loop shapes all give the same numbers. Next: AiThink.cpp 0x5B0FF0, SkillDesc.cpp 0x4EB290.
 
 - Thu Dec  3 06:55 PST 2026: no ruling yet on the SkillAss question; forced-1 still Ready (main at #573). Looked for the real source of the second symbol: D2MOO writes all three progressive-state loops alike, and our third one (0x5D5220, plain, equal) does reuse the test's load in the image, so 1.14d itself treats 0x5D3AC0/0x5D3BA0 differently from 0x5D5220. The early-continue shape of 0x5D5220 does not change 0x5D3BA0 (1 form). Next: the other functions that reload a global or field.
