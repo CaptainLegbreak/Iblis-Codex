@@ -456,7 +456,7 @@ inline int UNITS_CanBeAttackedInline(D2UnitStrc* pUnit)
 }
 
 
-void __stdcall PATH_AllocDynamicPath(int nArg1, int nArg2, int nArg3, int nArg4, D2UnitStrc* pUnit, int nArg6); // 0x00649D00
+void __stdcall PATH_AllocDynamicPath(D2PoolSystemStrc* pMemPool, D2ActiveRoomStrc* pRoom, int nX, int nY, D2UnitStrc* pUnit, int bSetFlag); // 0x00649D00
 
 // 0x004CC800
 static inline int __stdcall MISSILE_CheckDistanceAndLineOfSight(int nMaxDistanceSq, int nX, int nY, D2ActiveRoomStrc* pRoom, int nOffsetX, int nOffsetY)
@@ -1031,7 +1031,7 @@ int __fastcall MISSILE_CltCanMissileDestroy(D2UnitStrc* pUnit, void* pArgument)
 }
 
 // 0x004CD0A0
-void __fastcall MISSILE_InitMissileUnit(D2UnitStrc* pMissile, int nArg, int nTargetX, int nTargetY, int nUnused)
+void __fastcall MISSILE_InitMissileUnit(D2UnitStrc* pMissile, D2ActiveRoomStrc* pRoom, int nTargetX, int nTargetY, int nUnused)
 {
     if (!pMissile)
     {
@@ -1046,7 +1046,7 @@ void __fastcall MISSILE_InitMissileUnit(D2UnitStrc* pMissile, int nArg, int nTar
 
     MISSILE_AllocMissileData(pMissile);
     UNITS_ChangeAnimMode(pMissile, pMissilesTxtRecord->nCollideType);
-    PATH_AllocDynamicPath(0, nArg, nTargetX, nTargetY, pMissile, 1);
+    PATH_AllocDynamicPath(0, pRoom, nTargetX, nTargetY, pMissile, 1);
 
     D2DynamicPathStrc* pDynamicPath = pMissile->pDynamicPath;
     if (pMissilesTxtRecord->nCollision)
