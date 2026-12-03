@@ -403,7 +403,7 @@ int __fastcall SOUNDINST_CompareSounds(D2ClientSoundStrc* pA, D2ClientSoundStrc*
 int __fastcall SOUNDINST_IsNearPlayer(D2UnitStrc* pUnit); // 0x004B9E10
 int __fastcall SOUNDINST_HasUnitSound(D2UnitStrc* pUnit); // 0x004B9E90
 void __fastcall SOUNDINST_UpdateSounds(unsigned int nTick); // 0x004BA020
-void __fastcall SOUNDINST_UpdateUnitHint(D2UnitStrc* pUnit, D2UnitStrc* pOther, int bForce); // 0x004BA790
+void __fastcall SOUNDINST_UpdateUnitHint(int nSfxHandle, D2UnitStrc* pUnit, int bForce); // 0x004BA790
 void __fastcall SOUNDINST_StopSound(int nHandle); // 0x004BA840
 int __fastcall PANEL_CountLinesInView(D2TextPanelStrc* pPanel); // 0x004BE340
 int __cdecl sub_004BF9B0_Return0(); // 0x004BF9B0
