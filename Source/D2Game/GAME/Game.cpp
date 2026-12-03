@@ -762,7 +762,7 @@ void __fastcall D2GAME_SetSkills(int pUnit, int nSkillId, int nSkillLevel, int b
 
 
 
-void __stdcall DUNGEON_GetAdjacentRoomsListFromRoom(D2ActiveRoomStrc* pRoom, D2ActiveRoomStrc*** pppRoomList, unsigned int* pnNumRooms); // 0x00619790
+void __stdcall DUNGEON_GetAdjacentRoomsListFromRoom(D2ActiveRoomStrc* pRoom, D2ActiveRoomStrc*** pppRoomList, int* pnNumRooms); // 0x00619790
 
 
 #define CLIENTS_MAX_UPDATES 55u
@@ -3590,7 +3590,7 @@ void __fastcall GAME_SendUnitRemovalToClient(D2ClientStrc* pClient, D2UnitStrc* 
     D2_ASSERT(pClientRoom, 5566);
 
     D2ActiveRoomStrc** ppRoomList;
-    unsigned int nNumRooms;
+    int nNumRooms;
     DUNGEON_GetAdjacentRoomsListFromRoom(pClientRoom, &ppRoomList, &nNumRooms);
 
     for (unsigned int i = 0; i < nNumRooms; ++i)
