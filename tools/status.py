@@ -245,6 +245,28 @@ def unused_computation(b):
 DEAD_ORIGINAL = {0x004F82D0, 0x00651040, 0x0065EA50, 0x005B2830}
 
 
+# A volatile read behind a macro is still a volatile read: every `#define NAME ...volatile...` in the sources, and the
+# functions that use NAME, count as the construct itself (0x005D3AC0 and 0x004ED150 were hidden this way).
+def volatile_macros():
+    names = set()
+    for dirpath, _, files in os.walk(os.path.join(ROOT, 'Source')):
+        for f in files:
+            if not f.lower().endswith(('.cpp', '.h', '.inl')):
+                continue
+            try:
+                text = open(os.path.join(dirpath, f), encoding='latin-1').read()
+            except OSError:
+                continue
+            for m in re.finditer(r'(?m)^[ \t]*#[ \t]*define[ \t]+(\w+)(?:\([^)]*\))?((?:[^\n\\]|\\\n|\\.)*)', text):
+                if re.search(r'\bvolatile\b', m.group(2)):
+                    names.add(m.group(1))
+    return names
+
+
+VOLATILE_MACROS = volatile_macros()
+VOLATILE_MACRO_RE = re.compile(r'\b(?:%s)\b' % '|'.join(sorted(VOLATILE_MACROS))) if VOLATILE_MACROS else None
+
+
 def constructs(a):
     u = OWNER.get(a)
     if not u:
@@ -254,7 +276,7 @@ def constructs(a):
         out.append('calling-convention shim')
     out += flag_notes(u)
     b = BODY.get(a, '')
-    if re.search(r'\bvolatile\b', b):
+    if re.search(r'\bvolatile\b', b) or (VOLATILE_MACROS and VOLATILE_MACRO_RE.search(b)):
         out.append(FORCING[0] + ' (original)' if a in VOLATILE_ORIGINAL else FORCING[0])
     if '#pragma optimize' in b or a in PRAGMA_OFF:
         out.append(FORCING[1] + ' (original)' if a in PRAGMA_ORIGINAL else FORCING[1])
