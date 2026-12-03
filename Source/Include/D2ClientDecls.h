@@ -72,7 +72,7 @@ unsigned int __cdecl GAME_GetPingAverage(); // 0x0044CE70
 void __cdecl GAME_SetCinematicPlayed(); // 0x0044D510
 void __cdecl GAME_RequestExit(); // 0x0044D520
 void __fastcall GAME_SetPlayCinematic(int nValue); // 0x0044D530
-int __cdecl GAME_GetComInterface(); // 0x0044D540
+struct D2ComInterfaceStrc* __cdecl GAME_GetComInterface(); // 0x0044D540
 int __cdecl GAME_IsExitPending(); // 0x0044DA30
 void __cdecl GAME_ResetMouseState(); // 0x0044DA40
 void __cdecl GAME_ResetMouseButtons(); // 0x0044DA70
