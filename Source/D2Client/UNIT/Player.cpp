@@ -275,9 +275,9 @@ void __cdecl GAME_ResetMouseState(); // 0x0044DA40
 
 
 
-int __fastcall SKILLS_StartSkillOnUnit(D2UnitStrc*, D2SkillRefStrc*); // 0x004C6EB0
+int __fastcall SKILLS_StartSkillOnUnit(D2UnitStrc*, D2ClientSkillArgsStrc*); // 0x004C6EB0
 
-int __fastcall SKILLS_StartSkillAtPos(D2UnitStrc*, D2SkillRefStrc*); // 0x004C6F40
+int __fastcall SKILLS_StartSkillAtPos(D2UnitStrc*, D2ClientSkillArgsStrc*); // 0x004C6F40
 
 
 void __stdcall UNITS_SetUsedSkill(D2UnitStrc*, D2SkillStrc*); // 0x00620210
@@ -842,11 +842,11 @@ int __fastcall PLAYER_ApplyUnitCommand(int nCommand, D2UnitStrc* pUnit, D2UnitTa
     switch (nCommand)
     {
     case 22:
-        if (PLAYER_RefreshSkillRef(0, pUnit, (D2SkillRefStrc*)pTarget) && SKILLS_StartSkillOnUnit(pUnit, (D2SkillRefStrc*)pTarget)) return 1;
+        if (PLAYER_RefreshSkillRef(0, pUnit, (D2SkillRefStrc*)pTarget) && SKILLS_StartSkillOnUnit(pUnit, (D2ClientSkillArgsStrc*)pTarget)) return 1;
         PLAYER_SetModeAndSync(1, pUnit, nNeutralMode);
         return 0;
     case 21:
-        if (PLAYER_RefreshSkillRef(0, pUnit, (D2SkillRefStrc*)pTarget) && SKILLS_StartSkillAtPos(pUnit, (D2SkillRefStrc*)pTarget)) return 1;
+        if (PLAYER_RefreshSkillRef(0, pUnit, (D2SkillRefStrc*)pTarget) && SKILLS_StartSkillAtPos(pUnit, (D2ClientSkillArgsStrc*)pTarget)) return 1;
         PLAYER_SetModeAndSync(1, pUnit, nNeutralMode);
         return 0;
     case 1:
@@ -2337,11 +2337,11 @@ static inline int PLAYER_QueueMoveInline(int nCommand, D2UnitStrc* pUnit, D2Unit
     switch (nCommand)
     {
     case 22:
-        if (PLAYER_RefreshSkillRef(0, pUnit, (D2SkillRefStrc*)pTarget) && SKILLS_StartSkillOnUnit(pUnit, (D2SkillRefStrc*)pTarget)) return 1;
+        if (PLAYER_RefreshSkillRef(0, pUnit, (D2SkillRefStrc*)pTarget) && SKILLS_StartSkillOnUnit(pUnit, (D2ClientSkillArgsStrc*)pTarget)) return 1;
         PLAYER_SetModeAndSync(1, pUnit, nNeutralMode);
         return 0;
     case 21:
-        if (PLAYER_RefreshSkillRef(0, pUnit, (D2SkillRefStrc*)pTarget) && SKILLS_StartSkillAtPos(pUnit, (D2SkillRefStrc*)pTarget)) return 1;
+        if (PLAYER_RefreshSkillRef(0, pUnit, (D2SkillRefStrc*)pTarget) && SKILLS_StartSkillAtPos(pUnit, (D2ClientSkillArgsStrc*)pTarget)) return 1;
         PLAYER_SetModeAndSync(1, pUnit, nNeutralMode);
         return 0;
     case 1:
