@@ -1156,7 +1156,7 @@ void __fastcall NPCMENU_CopyQuestBuffer(unsigned char* pBuffer)
 }
 
 // 0x004B2640
-void __fastcall NPCMENU_SetInvRequest(int nUnused)
+void __fastcall NPCMENU_SetInvRequest(D2UnitStrc* pUnit)
 {
     INV_SetRequest();
 }

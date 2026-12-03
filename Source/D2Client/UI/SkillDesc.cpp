@@ -4031,7 +4031,7 @@ int __fastcall SKILLDESC_IsAuraStateOff(D2UnitStrc* pUnit, int nSkillId, int nSk
 }
 
 // 0x004F2440
-void __fastcall SKILLDESC_ToggleStateOff(D2UnitStrc* pUnit, int nState, int nSkillLevel)
+void __fastcall SKILLDESC_ToggleStateOff(D2UnitStrc* pUnit, int nState, D2StatListStrc* pStatList)
 {
     STATES_ToggleState(pUnit, nState, 0);
 }
