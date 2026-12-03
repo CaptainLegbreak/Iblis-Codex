@@ -142,7 +142,7 @@ void __fastcall SOUNDINST_ArmHint(int nKey, int nGroup, int nOffset, unsigned in
 D2TextBoxStrc* __stdcall CHAT_GetUsedFromHoverMsg(D2HoverTextStrc* pHoverMsg); // 0x00661200
 
 
-void __stdcall TEXT_FreeTextHeader(int nHandle); // 0x006612A0
+void __stdcall TEXT_FreeTextHeader(D2TextHeaderStrc* pTextHeader); // 0x006612A0
 
 unsigned long gdwTextEndTick; // 0x007BF1AC
 
@@ -2512,9 +2512,9 @@ void __fastcall TEXT_ClearHoverText(D2PacketSize06Strc* pPacket)
 }
 
 // 0x0049F900
-int __cdecl DLIGHTMAP_GetTextHeader()
+D2TextHeaderStrc* __cdecl DLIGHTMAP_GetTextHeader()
 {
-    return gdwGlobal_007BF250;
+    return gpTextHeader;
 }
 
 // 0x0049F910
@@ -3029,10 +3029,10 @@ inline D2TextBoxStrc* __fastcall TEXT_CreateTextBox(const Unicode* wszText, int 
 // 0x004A0680
 void __cdecl TEXT_FreeTextResources()
 {
-    if (gdwGlobal_007BF250)
+    if (gpTextHeader)
     {
-        TEXT_FreeTextHeader(gdwGlobal_007BF250);
-        gdwGlobal_007BF250 = 0;
+        TEXT_FreeTextHeader(gpTextHeader);
+        gpTextHeader = 0;
     }
     if (gpTextBox)
     {

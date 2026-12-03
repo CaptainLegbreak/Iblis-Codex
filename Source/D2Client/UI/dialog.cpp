@@ -128,7 +128,7 @@ void __stdcall DIALOG_LButtonDownMsg(SMSGHANDLER_PARAMS* pMsg);
 void __fastcall AUTOMAP_DrawFramedBox(int nX, int nY, int nWidth, int nHeight, int nArg5, int nArg6); // 0x0046EFD0
 
 
-void* __cdecl UI_GetFocusCel(); // 0x00453AB0
+D2CelFileStrc* __cdecl UI_GetFocusCel(); // 0x00453AB0
 
 int gnSelectionFrame; // 0x007C0E50
 
