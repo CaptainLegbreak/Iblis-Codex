@@ -9,6 +9,8 @@ Scope: D2Client's 61 `Unknown_<VA>.cpp` files (Blizzard file names from `__FILE_
 
 ### Status
 
+- Thu Dec 3 12:52 PST 2026: forced-2 and forced-3 still Ready (main at #574). SkillAss.cpp 0x5D4680, 120 more forms read: the two rolls before the loop are the ordinary roll helper used twice (the first roll's stores drop out, as in the image), so the two seed-copy helpers are not needed. What is left is the first step alone: plain builds it up in nStep (base, minus 3q, plus the low word: four references, +152), the image builds it in the low word and stores once (+38). The loop's step takes the image's shape only when sign, first step and loop step all go through the limited-roll helper; the first step never does. Pointer/reference out-helper, shared turn variable, read-back and whole-seed stores: no change.
+
 - Thu Dec  3 12:24 PST 2026: forced-2 and forced-3 still Ready (main at #574). SkillAss.cpp 0x5D4680 read and half-way: with each remainder in its own local the first 100 instructions match (pSeed esi, pMissile edi); nStep still takes a register (Left in place; 15 forms).
 
 - Thu Dec  3 12:12 PST 2026: forced-3 posted (a helper copy removed from 0x4ED150; its volatile stays). forced-2 still Ready. 0x4ED150 read: nine points (Left in place).
