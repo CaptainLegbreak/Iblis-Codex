@@ -6341,29 +6341,6 @@ static void __stdcall SKILLDESC_GetElemDamage(D2UnitStrc* pUnit, int* pMin, int*
     *pMax += nMax;
 }
 
-static __forceinline int ApplyPercentRef_150(const int& nValue, int nPercent)
-{
-    if (nValue > 0x100000)
-    {
-        if (100 > (nValue >> 4))
-        {
-            return (int)(nValue * (__int64)nPercent / 100);
-        }
-        return nPercent * (nValue / 100);
-    }
-
-    if (nPercent > 0x10000)
-    {
-        if (100 > (nPercent >> 4))
-        {
-            return (int)(nValue * (__int64)nPercent / 100);
-        }
-        return nValue * (nPercent / 100);
-    }
-
-    return nPercent * nValue / 100;
-}
-
 
 
 // 0x004EAE70
@@ -6452,7 +6429,7 @@ int __stdcall SKILLDESC_AddSummonDamageBonus(D2UnitStrc* pUnit, Unicode* wszText
         {
             nPercent = -90;
         }
-        nMin += ApplyPercentRef_150(nMin, nPercent);
+        nMin += ApplyPercentChecked(nMin, nPercent);
         nMax += ApplyPercentChecked(nMax, nPercent);
     }
 
