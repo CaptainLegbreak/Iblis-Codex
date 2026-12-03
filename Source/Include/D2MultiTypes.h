@@ -39,7 +39,7 @@ struct D2LaunchFuncsStrc
     int (__fastcall* pfnRefreshGame)(char*, char*, const char*, int); // 0x34
     D2LaunchGameListStrc* (__fastcall* pfQueryGames)(const char*, const char*, int, int); // 0x38
     int (__fastcall* pfnNotifyJoinedGame)(char*, char*); // 0x3C
-    int pfnSendRealmList; // 0x40
+    struct D2MenuListStrc* (__fastcall* pfnSendRealmList)(int); // 0x40
     D2LaunchPayloadStrc* (__fastcall* pfnLogonRealm)(char*, const char*); // 0x44
     int (__fastcall* pfn0x48)(unsigned long* pValue); // 0x48
     int (__stdcall* pfnGetPatchState)(void); // 0x4C
