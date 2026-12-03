@@ -9,6 +9,8 @@ Scope: D2Client's 61 `Unknown_<VA>.cpp` files (Blizzard file names from `__FILE_
 
 ### Status
 
+- Thu Dec  3 06:55 PST 2026: no ruling yet on the SkillAss question; forced-1 still Ready (main at #573). Looked for the real source of the second symbol: D2MOO writes all three progressive-state loops alike, and our third one (0x5D5220, plain, equal) does reuse the test's load in the image, so 1.14d itself treats 0x5D3AC0/0x5D3BA0 differently from 0x5D5220. The early-continue shape of 0x5D5220 does not change 0x5D3BA0 (1 form). Next: the other functions that reload a global or field.
+
 - Thu Dec  3 06:20 PST 2026: forced-1 still Ready (main at #573). SkillAss.cpp 0x5D3BA0 and its sibling 0x5D3AC0: both are equal with no volatile when the loop bound alone is read through a second name for the tables pointer (Questions). 0x5D3AC0 hides four volatile reads in a macro that status.py does not count, so the real count is 23. AiUtil.cpp 0x5DD370 read, not tried further (lane 13 has 67 forms on it).
 
 - Thu Dec  3 05:45 PST 2026: forced-1 still Ready (main at #573). Drlg.cpp 0x6419F0 read and tried (7 forms, none equal; Left in place). Five functions read so far, none plain yet. Next: spellsel.cpp 0x4A9870, AiUtil.cpp 0x5DD370.
