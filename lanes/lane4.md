@@ -9,7 +9,7 @@ Scope: D2Client's 61 `Unknown_<VA>.cpp` files (Blizzard file names from `__FILE_
 
 ### Status
 
-- Thu Dec  3 12:20 PST 2026: #574 took forced-1. forced-2 posted (ruling A+B): two functions plain; the status rule uncovers 0x4ED150, so the listed count stays 22. Next: SkillDesc.cpp 0x4EB290 (one point) and the new 0x4ED150, same file and same level parameter.
+- Thu Dec  3 11:45 PST 2026: #574 took forced-1. forced-2 posted (ruling A+B): two functions plain; the status rule uncovers 0x4ED150, so the listed count stays 22. Next: SkillDesc.cpp 0x4EB290 (one point) and the new 0x4ED150, same file and same level parameter.
 
 - Thu Dec  3 09:35 PST 2026: no ruling yet on the SkillAss question; forced-1 still Ready (main at #573). SkillDesc.cpp 0x4EB290 read: it is one priority point from plain (Left in place; 9 forms). The SkillItem guess is refuted (pGame at +4 still loads late). Twelve functions read; none plain yet.
 
