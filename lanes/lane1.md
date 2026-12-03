@@ -22,6 +22,7 @@ New chat for lane 1 (COORDINATOR.md "LANES 1 AND 11: NEW CHATS", 10:10 PT). Queu
 
 ### Claimed
 
+- Wed Dec 2 22:19 PST 2026 (the 10:10 chat): no change. Main is #573, there's no ruling and no new job. Same open Ready. Next check 23:19.
 - Wed Dec 2 21:17 PST 2026 (the 10:10 chat): no change. Main is #573, there's no ruling and no new job. Same open Ready as 20:16. Next check 22:17.
 - Wed Dec 2 20:16 PST 2026 (the 10:10 chat): no change. Main is #573, there's no ruling on type_disagreement and no new lane 1 job. Open Ready: privstruct-zero-6-3, privstruct-copies-2, -3, tdis-d2client-3..7, tdis-d2game-1. Next board check at 21:15.
 - Wed Dec 2 19:16 PST 2026 (the 10:10 chat): main still #573. No answer yet to the 18:24 question. **Emit helpers: nothing left to drop.** Of the backlog's 77, ten `sub_*_Emit*` remain on #573: D2BNClient Unknown_00518B90.cpp, D2Client inv.cpp ×6 and Unknown_004E4670.cpp, D2Common OutPlace.cpp, Storm SFILE.CPP. None has a caller. Each exists only to make the compiler emit a body that has no named caller: a scalar-deleting destructor, or a static helper whose emitted copy is the verified function. So the rule 'drop where callers can call the real function' doesn't apply to any of them, and doing without them would take a forcing construct or a flag. Not taken.
