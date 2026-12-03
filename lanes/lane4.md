@@ -9,6 +9,8 @@ Scope: D2Client's 61 `Unknown_<VA>.cpp` files (Blizzard file names from `__FILE_
 
 ### Status
 
+- Thu Dec  3 05:05 PST 2026: forced-1 still Ready (main has not moved since #573). PartyScreen.cpp 0x5A5690 read: the image holds the event type in dl from entry; plain forms, and an int parameter narrowed into a local before the memset, all sink the load to its first use (3 forms). Next: Drlg.cpp 0x6419F0, spellsel.cpp 0x4A9870.
+
 - Thu Dec  3 04:14 PST 2026: forced functions, first pass. Ready: forced-1 (Load untied from 0x518300's construct; count still 22). Three functions read with c2prio/c2temps, each with a measured target (Left in place): SUNITNPC.CPP 0x579090, BNetGW.cpp 0x518300, Unknown_00521BF0.cpp 0x522C30. No plain form yet for any of them.
 
 - Thu Dec  3 03:10 PST 2026: back on, from the user (03:07 PT): start on the 22 forced-construct functions. Lane 13 has been quiet since Mon 21:33, so I take them from its readings (COORDINATOR.md, lanes/lane13.md). Branches lane4/forced-<n>. First: the ones lane 13 had not worked by hand (Items.cpp 0x0062FFF0, MonsterSpawn.cpp 0x005B2A00, SUNITNPC.CPP 0x00579090).
