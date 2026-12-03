@@ -415,9 +415,9 @@ int EditBoxImplementation::OnKeyDown(SMSGHANDLER_PARAMS* pMsg)
 
     const char nChar = (char)pMsg->wParam;
     int bAccepted;
-    if (unk0x04)
+    if (nFilterProc)
     {
-        bAccepted = ((EDITBOX_FILTER)unk0x04)(this, pMsg);
+        bAccepted = ((EDITBOX_FILTER)nFilterProc)(this, pMsg);
     }
     else if (bNumeric)
     {
@@ -521,7 +521,7 @@ int EditBoxImplementation::OnKeyDown(SMSGHANDLER_PARAMS* pMsg)
             }
         }
 
-        if (!unk0x04 && UNICODE_StrLen(pText))
+        if (!nFilterProc && UNICODE_StrLen(pText))
         {
             if (bNumeric)
             {
@@ -579,7 +579,7 @@ int EditBoxImplementation::MsgSlot08(SMSGHANDLER_PARAMS* pMsg)
 // 0x004BB980
 inline void EditBoxImplementation::sub_004BB980_SetUnk04(int nValue)
 {
-    unk0x04 = nValue;
+    nFilterProc = nValue;
 }
 
 // build: symbol ?SetTextWidth@EditBoxImplementation@@UAEXH@Z 0x004BB990
@@ -794,7 +794,7 @@ EditBoxImplementation::EditBoxImplementation(int nX, int nY, int nTextWidth, int
         unk0x56 = 0;
     }
     bAllowRepeat = 0;
-    unk0x04 = 0;
+    nFilterProc = 0;
 }
 
 // 0x004BBD80
