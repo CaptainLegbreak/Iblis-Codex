@@ -66,12 +66,12 @@ int gnRecordInitSeed;                                                           
 void __cdecl RECORD_AddRecordChunk()
 {
     D2MsgRecordChunkStrc* pChunk = (D2MsgRecordChunkStrc*)FOG_Alloc(sizeof(D2MsgRecordChunkStrc), ".\\GAME\\Record.cpp", 0x35, 0);
-    D2MsgRecordChunkStrc* pOld = gpMsgRecordChunk_0070F7A0;
+    D2MsgRecordChunkStrc* pOld = gpMsgRecordChunk;
     pChunk->nCount = 0;
     pChunk->nIndex = 0;
     pOld->pNext = pChunk;
     pChunk->pNext = 0;
-    gpMsgRecordChunk_0070F7A0 = pChunk;
+    gpMsgRecordChunk = pChunk;
 }
 
 
@@ -79,9 +79,9 @@ void __cdecl RECORD_AddRecordChunk()
 // 0x00451450
 void __stdcall RECORD_RecordMessage(unsigned int uMessage, unsigned int wParam, int lParam)
 {
-    if (gpMsgRecordChunk_0070F7A0->nCount >= 500)
+    if (gpMsgRecordChunk->nCount >= 500)
         RECORD_AddRecordChunk();
-    D2MsgRecordStrc* pRecord = &gpMsgRecordChunk_0070F7A0->tRecords[gpMsgRecordChunk_0070F7A0->nCount++];
+    D2MsgRecordStrc* pRecord = &gpMsgRecordChunk->tRecords[gpMsgRecordChunk->nCount++];
     pRecord->nTick = GAME_GetTickCounter();
     pRecord->uMessage = uMessage;
     pRecord->wParam = wParam;
@@ -144,7 +144,7 @@ void __cdecl RECORD_WriteRecordFile()
     CloseHandle(hFile);
 }
 
-static D2MsgRecordChunkStrc* gpMsgRecordChunk; // 0x0070F7A0
+extern D2MsgRecordChunkStrc* gpMsgRecordChunk; // 0x0070F7A0
 
 // 0x00451710
 void __cdecl RECORD_LoadRecordFile()
@@ -298,7 +298,7 @@ void __cdecl RECORD_ReplayRecords()
 {
     if (!gbRecordPlaying)
         return;
-    if (!gpMsgRecordChunk_0070F7A0)
+    if (!gpMsgRecordChunk)
         return;
     const int nNow = GAME_GetTickCounter();
     if (nNow >= gnReplayEndTick)
@@ -306,7 +306,7 @@ void __cdecl RECORD_ReplayRecords()
         gbRecordPlaying = 0;
         return;
     }
-    D2MsgRecordChunkStrc* pChunk = gpMsgRecordChunk_0070F7A0;
+    D2MsgRecordChunkStrc* pChunk = gpMsgRecordChunk;
     D2_ASSERT(pChunk->nIndex < 500, 0x189);
     if (!pChunk->pNext && pChunk->nCount == pChunk->nIndex)
         return;
@@ -314,14 +314,14 @@ void __cdecl RECORD_ReplayRecords()
     while (pRecord->nTick <= nNow)
     {
         RECORD_DispatchRecordedMessage(pRecord);
-        pChunk = gpMsgRecordChunk_0070F7A0;
+        pChunk = gpMsgRecordChunk;
         pChunk->nIndex++;
         if (!pChunk->pNext && pChunk->nCount == pChunk->nIndex)
             return;
         if (pChunk->nIndex >= 500)
         {
             pChunk = pChunk->pNext;
-            gpMsgRecordChunk_0070F7A0 = pChunk;
+            gpMsgRecordChunk = pChunk;
         }
         if (!pChunk)
             return;
