@@ -182,5 +182,5 @@ Reconstructed with AI assistance.
 
 ## Licence
 
-MIT (`LICENSE`). Parts of the sources are adapted from D2MOO (`NOTICE-D2MOO.txt`) and from zlib (`NOTICE-ZLIB.txt`).
+GPLv3 (`LICENSE`), as Iblis-Engine and Iblis-64 (the owner's decision, Nov 30 2026; earlier versions were MIT). Parts of the sources are adapted from D2MOO (MIT, `NOTICE-D2MOO.txt`) and from zlib (`NOTICE-ZLIB.txt`); those notices stay with the parts they cover.
 Diablo II is a trademark of Blizzard Entertainment; this project is not affiliated with or endorsed by Blizzard.
