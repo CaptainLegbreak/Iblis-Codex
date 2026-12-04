@@ -43,6 +43,16 @@ the other never meet. Iblis-64 found these (its `tools/split_globals.py`, copied
   (0x00494F30) is equal only with `gbHelpCloseButtonDown` static, and the two functions that read it as
   `gdwGlobal_007BEEFC` (inv.cpp's global) were not tried with the static.
 
+- 0x007BF06C (sg-join-5): Unknown_0049BB40.cpp's `char gbGlobal_007BF06C` is now `bool gbWaypointClosePressed`, the
+  name it and text_0049C9C0.cpp already declared `extern`, so those externs have a definition. text.cpp keeps its own
+  static copy: 0x0049D010 is equal only with it static.
+- Tried in sg-join-5 and left split, because every unit flips whichever copy is made the one definition:
+  - `gnAutomapOffsetY` 0x007A519C: Object.cpp's static, extern or non-static, flips 0x00457830.
+  - `gnSaveBufferSize` 0x007A5228: SCmd.cpp's static, extern or non-static, flips 0x0045C620.
+  - `gbPanelButtonDown` 0x007BCE90: inv.cpp's static, extern or non-static, flips 0x00489190, 0x004912A0, 0x00491D20.
+  - 0x007BF27C (`gbTextHandlersRegistered` / `gnHandlersSet_007BF27C`): non-static in WardenClient.cpp flips
+    0x004A1320; non-static or extern in text_004A10E0.cpp flips 0x004A10E0. text.cpp's extern still has no definition.
+
 ## Why the rest can't be fixed by declaration alone
 
 Every other address needs the variable `static` in each unit that uses it: making it `extern` in any one of them
@@ -79,7 +89,7 @@ ordinary build has to bind the copies itself (Iblis-64 does, in its patches).
 | 0x007BCBD8 | defined 2 times | `gnInvMouseY` D2Client/GAME/RosterPets.cpp:77 (static)<br>`gnInvMouseY` D2Client/UI/inv.cpp:247 (static) |
 | 0x007BCE90 | defined 2 times | `gbPanelButtonDown` D2Client/GAME/RosterPets.cpp:66<br>`gbPanelButtonDown` D2Client/UI/inv.cpp:818 (static) |
 | 0x007BEEFC | defined 2 times | `gbHelpCloseButtonDown` D2Client/UI/Hireables.cpp:586 (static)<br>`gdwGlobal_007BEEFC` D2Client/UI/inv.cpp:754 |
-| 0x007BF06C | defined 2 times | `gbWaypointClosePressed` D2Client/UI/text.cpp:498 (static)<br>`gbGlobal_007BF06C` D2Client/Unknown_0049BB40.cpp:135 |
+| 0x007BF06C | defined 2 times | `gbWaypointClosePressed` D2Client/UI/text.cpp:498 (static)<br>`gbWaypointClosePressed` D2Client/Unknown_0049BB40.cpp:135 |
 | 0x007BF27C | defined 2 times | `gnHandlersSet_007BF27C` D2Client/UI/text_004A10E0.cpp:30 (static)<br>`gbTextHandlersRegistered` D2Client/WARDEN/WardenClient.cpp:243 (static) |
 | 0x00880450 | defined 2 times | `gnGlideDebugFontTmu` D2Glide/Src/glDebugFont.cpp:82 (static)<br>`gnGlideDebugFontTmu` D2Glide/Unknown_0050BD30.cpp:58 |
 | 0x00880B6C | defined 2 times | `gpnPerspectiveTable` D2Glide/Src/glPerspective.cpp:57 (static)<br>`gpnPerspectiveTable` D2Glide/Src/glVertex.cpp:9 |

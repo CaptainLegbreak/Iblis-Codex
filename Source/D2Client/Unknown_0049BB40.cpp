@@ -132,7 +132,7 @@ void __stdcall TEXT_OnRosterMouseDown(SMSGHANDLER_PARAMS* pMsg)
     pMsg->bReturn = 0;
 }
 
-char gbGlobal_007BF06C; // 0x007BF06C
+bool gbWaypointClosePressed; // 0x007BF06C
 
 // 0x0049C470
 static inline bool TEXT_IsPointInRect(int nX, int nY)
@@ -150,7 +150,7 @@ int __stdcall sub_M113_Emit_0049C470(int nX, int nY)
 // 0x0049C560
 void __cdecl TEXT_ResetSelection()
 {
-    gbGlobal_007BF06C = 0;
+    gbWaypointClosePressed = 0;
     gnWaypointSelected = -1;
 }
 
