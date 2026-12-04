@@ -16,7 +16,7 @@ New chat for lane 1 (COORDINATOR.md "LANES 1 AND 11: NEW CHATS", 10:10 PT). Queu
 
 ### Claimed
 
-- Fri Dec 4 14:21 PST 2026 (the 10:10 chat): sg-join-4 Ready (31 -> 29), stacked on sg-join-3. Next: gnAutomapOffsetY, gnSaveBufferSize, gbPanelButtonDown, gbWaypointClosePressed, gnHandlersSet.
+- Fri Dec 4 14:06 PST 2026 (the 10:10 chat): sg-join-4 Ready (31 -> 29), stacked on sg-join-3. Next: gnAutomapOffsetY, gnSaveBufferSize, gbPanelButtonDown, gbWaypointClosePressed, gnHandlersSet.
 - Fri Dec 4 13:31 PST 2026 (the 10:10 chat): sg-join-3 Ready (48 -> 31). Left in D2Client (11): pairs where both copies are used, or the used copy is static while another file declares it extern. Those are gbBattleNetConnected (D2Launch), gnAutomapOffsetY, gnSaveBufferSize, gnInvMouseX/Y, gbPanelButtonDown, the Hireables pairs 0x007BEED4/EEFC/EF04 under two names, gbWaypointClosePressed and gnHandlersSet. Next: the Hireables pairs (one name per address, and the definition in the file that uses it).
 - Fri Dec 4 13:30 PST 2026 (the 10:10 chat): #576 took sg-join-1 and -2, so their Ready lines are cleared. sg-fix-1 Ready (4 of the 8 inventory definitions restored; the other 4 flip as non-static, see the Ready line). Every join from now on posts the ordinary build's LINK_DEBT before and after. Next: the weather join (Gfx.cpp + Unknown_00472210.cpp).
 - Fri Dec 4 10:58 PST 2026 (the 10:10 chat): sg-join-2 Ready, stacked on sg-join-1, so inv's three files are one and the split globals are at 48. Next: Gfx.cpp + Unknown_00472210.cpp (weather).
