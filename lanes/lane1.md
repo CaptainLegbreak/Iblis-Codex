@@ -19,6 +19,7 @@ New chat for lane 1 (COORDINATOR.md "LANES 1 AND 11: NEW CHATS", 10:10 PT). Queu
 
 ### Claimed
 
+- Fri Dec 4 15:58 PST 2026 (the 10:10 chat): no change. Main is #576, there's no new lane 1 job, and these are open to merge in order: sg-fix-1, sg-join-3..7. Next check 16:58.
 - Fri Dec 4 14:57 PST 2026 (the 10:10 chat): **split-globals pile closed at 15 (from 72).** Ready, to merge in this order: sg-fix-1 (independent), then sg-join-3, -4, -5, -6, -7 (stacked).
   - With sg-fix-1, the ordinary build goes from 4984 to about 4200 refs. sg-fix-1 alone takes it to 4216, and sg-join-3..7 take another 29 off: duplicate_data falls 70 -> 42, and unsourced_data 804 -> 162 comes from sg-fix-1.
   - The 15 left, all listed with reasons in docs/SPLIT_GLOBALS.md:
