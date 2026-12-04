@@ -18,6 +18,13 @@ the other never meet. Iblis-64 found these (its `tools/split_globals.py`, copied
 - 0x0070F7A0: Record.cpp's message-record chunk pointer (one static with the plan's initialiser).
 - 0x00731010: Game.cpp's frame rate (the plan's unused second definition dropped).
 
+## Joined
+
+- inv_0048BC10.cpp into inv.cpp: its one function, `INV_DrawRecipeScroll` (0x0048BC10), is now the last function of
+  inv.cpp, which already held the statics it shares. inv_0048BC10.cpp's copies of the inventory, stash, trade and
+  cube button statics went with the file (17 addresses; 0x007BCE18, 0x007BCE38, 0x007BCE40 and 0x007BCE48 still
+  have a copy in inv_0048DD90.cpp).
+
 ## Why the rest can't be fixed by declaration alone
 
 Every other address needs the variable `static` in each unit that uses it: making it `extern` in any one of them
@@ -30,7 +37,7 @@ and text_004A10E0.cpp; and so on. Pairs across modules (D2Launch and D2Multi, D2
 Clients.cpp, Game.cpp and objrgn.cpp) say the same functions are in the wrong file. Until a pair is joined, the
 ordinary build has to bind the copies itself (Iblis-64 does, in its patches).
 
-## Remaining (72)
+## Remaining (57)
 
 | Address | Finding | Definitions in Source/ |
 |---|---|---|
@@ -65,30 +72,15 @@ ordinary build has to bind the copies itself (Iblis-64 does, in its patches).
 | 0x007BCA4C | defined 3 times | `gnInvMouseX` D2Client/GAME/RosterPets.cpp:78 (static)<br>`gnInvMouseX` D2Client/UI/inv.cpp:241<br>`gnInvMouseX` D2Client/UI/inv_0048DD90.cpp:493 (static) |
 | 0x007BCBD8 | defined 3 times | `gnInvMouseY` D2Client/GAME/RosterPets.cpp:80 (static)<br>`gnInvMouseY` D2Client/UI/inv.cpp:243<br>`gnInvMouseY` D2Client/UI/inv_0048DD90.cpp:498 (static) |
 | 0x007BCBE4 | defined 2 times | `gbHoverInGrid` D2Client/UI/inv.cpp:178 (static)<br>`gbHoverInGrid` D2Client/UI/inv_0048DD90.cpp:244 |
-| 0x007BCBE8 | defined 2 times | `gbHoverInBodyLoc` D2Client/UI/inv.cpp:245 (static)<br>`gbHoverInBodyLoc` D2Client/UI/inv_0048BC10.cpp:126 (static) |
 | 0x007BCBF4 | defined 2 times | `gpHoverItem` D2Client/UI/inv.cpp:94 (static)<br>`gpHoverItem` D2Client/UI/inv_0048DD90.cpp:250 |
-| 0x007BCBF8 | defined 2 times | `gpLastHoverItem` D2Client/UI/inv.cpp:247 (static)<br>`gpLastHoverItem` D2Client/UI/inv_0048BC10.cpp:128 (static) |
-| 0x007BCC20 | defined 2 times | `gnHoverBodyLoc` D2Client/UI/inv.cpp:715 (static)<br>`gnHoverBodyLoc` D2Client/UI/inv_0048BC10.cpp:130 (static) |
 | 0x007BCC2C | defined 2 times | `gArchiveA` D2Client/UI/inv.cpp:849<br>`gArchiveA` D2Client/UI/inv_0048DD90.cpp:370 (static) |
 | 0x007BCC30 | defined 2 times | `gUiArchive` D2Client/UI/inv.cpp:861<br>`gUiArchive` D2Client/UI/inv_0048DD90.cpp:372 (static) |
 | 0x007BCC3C | defined 2 times | `gArchiveB` D2Client/UI/inv.cpp:851<br>`gArchiveB` D2Client/UI/inv_0048DD90.cpp:374 (static) |
-| 0x007BCC44 | defined 2 times | `gnSelectedShopButtonKey` D2Client/UI/inv.cpp:717 (static)<br>`gnSelectedShopButtonKey` D2Client/UI/inv_0048BC10.cpp:132 (static) |
-| 0x007BCC50 | defined 2 times | `gbCubeItemClicked` D2Client/UI/inv.cpp:793 (static)<br>`gbCubeItemClicked` D2Client/UI/inv_0048BC10.cpp:134 (static) |
-| 0x007BCE18 | defined 3 times | `gbTradeAccepted` D2Client/UI/inv.cpp:825 (static)<br>`gbTradeAccepted` D2Client/UI/inv_0048BC10.cpp:136 (static)<br>`gbTradeAccepted` D2Client/UI/inv_0048DD90.cpp:422 (static) |
-| 0x007BCE1C | defined 2 times | `gbTradeCancelClicked` D2Client/UI/inv.cpp:827<br>`gbTradeCancelClicked` D2Client/UI/inv_0048BC10.cpp:138 (static) |
-| 0x007BCE20 | defined 2 times | `gbTradeAcceptButtonDown` D2Client/UI/inv.cpp:829 (static)<br>`gbTradeAcceptButtonDown` D2Client/UI/inv_0048BC10.cpp:140 (static) |
-| 0x007BCE24 | defined 2 times | `gbTradeCancelButtonDown` D2Client/UI/inv.cpp:831 (static)<br>`gbTradeCancelButtonDown` D2Client/UI/inv_0048BC10.cpp:142 (static) |
-| 0x007BCE30 | defined 2 times | `gbInvGoldButtonDown` D2Client/UI/inv.cpp:253 (static)<br>`gbInvGoldButtonDown` D2Client/UI/inv_0048BC10.cpp:144 (static) |
-| 0x007BCE34 | defined 2 times | `gbStashGoldButtonDown` D2Client/UI/inv.cpp:721 (static)<br>`gbStashGoldButtonDown` D2Client/UI/inv_0048BC10.cpp:146 (static) |
-| 0x007BCE38 | defined 3 times | `gbStashButtonDown` D2Client/UI/inv.cpp:723 (static)<br>`gbStashButtonDown` D2Client/UI/inv_0048BC10.cpp:148 (static)<br>`gbStashButtonDown` D2Client/UI/inv_0048DD90.cpp:428 (static) |
-| 0x007BCE3C | defined 2 times | `gbStashButtonClicked` D2Client/UI/inv.cpp:725 (static)<br>`gbStashButtonClicked` D2Client/UI/inv_0048BC10.cpp:150 (static) |
-| 0x007BCE40 | defined 3 times | `gbCubeButtonDown` D2Client/UI/inv.cpp:853 (static)<br>`gbCubeButtonDown` D2Client/UI/inv_0048BC10.cpp:250 (static)<br>`gbCubeButtonDown` D2Client/UI/inv_0048DD90.cpp:430 (static) |
-| 0x007BCE44 | defined 2 times | `gbCubeButtonClicked` D2Client/UI/inv.cpp:855 (static)<br>`gbCubeButtonClicked` D2Client/UI/inv_0048BC10.cpp:252 (static) |
-| 0x007BCE48 | defined 3 times | `gbCubeCloseButtonDown` D2Client/UI/inv.cpp:857 (static)<br>`gbCubeCloseButtonDown` D2Client/UI/inv_0048BC10.cpp:254 (static)<br>`gbCubeCloseButtonDown` D2Client/UI/inv_0048DD90.cpp:432 (static) |
-| 0x007BCE4C | defined 2 times | `gbCubeCloseClicked` D2Client/UI/inv.cpp:859 (static)<br>`gbCubeCloseClicked` D2Client/UI/inv_0048BC10.cpp:256 (static) |
+| 0x007BCE18 | defined 2 times | `gbTradeAccepted` D2Client/UI/inv.cpp:825 (static)<br>`gbTradeAccepted` D2Client/UI/inv_0048DD90.cpp:422 (static) |
+| 0x007BCE38 | defined 2 times | `gbStashButtonDown` D2Client/UI/inv.cpp:723 (static)<br>`gbStashButtonDown` D2Client/UI/inv_0048DD90.cpp:428 (static) |
+| 0x007BCE40 | defined 2 times | `gbCubeButtonDown` D2Client/UI/inv.cpp:853 (static)<br>`gbCubeButtonDown` D2Client/UI/inv_0048DD90.cpp:430 (static) |
+| 0x007BCE48 | defined 2 times | `gbCubeCloseButtonDown` D2Client/UI/inv.cpp:857 (static)<br>`gbCubeCloseButtonDown` D2Client/UI/inv_0048DD90.cpp:432 (static) |
 | 0x007BCE90 | defined 2 times | `gbPanelButtonDown` D2Client/GAME/RosterPets.cpp:66<br>`gbPanelButtonDown` D2Client/UI/inv.cpp:815 (static) |
-| 0x007BCE94 | defined 2 times | `gnGlobal_007BCE94` D2Client/UI/inv.cpp:727 (static)<br>`gnGlobal_007BCE94` D2Client/UI/inv_0048BC10.cpp:152 (static) |
-| 0x007BCE9C | defined 2 times | `gbPanelButtonClicked` D2Client/UI/inv.cpp:257 (static)<br>`gbPanelButtonClicked` D2Client/UI/inv_0048BC10.cpp:154 (static) |
 | 0x007BEECC | defined 3 times | `gnPetIconPopupState` D2Client/GAME/View.cpp:118 (static)<br>`gnPetIconPopupState` D2Client/UI/Hireables.cpp:42 (static)<br>`gnPetIconPopupState` D2Client/WARDEN/WardenClient.cpp:235 (static) |
 | 0x007BEED4 | defined 3 times | `gnPopupX` D2Client/GAME/View.cpp:253 (static)<br>`gnPopupX` D2Client/UI/Hireables.cpp:136 (static)<br>`gnGlobal_007BEED4` D2Client/WARDEN/WardenClient.cpp:246 |
 | 0x007BEEFC | defined 2 times | `gbHelpCloseButtonDown` D2Client/UI/Hireables.cpp:586 (static)<br>`gdwGlobal_007BEEFC` D2Client/UI/inv.cpp:743 |

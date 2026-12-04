@@ -14074,6 +14074,10 @@
      "name": "INV_OpenRecipeScroll"
     },
     {
+     "va": "0x0048BC10",
+     "length": 361
+    },
+    {
      "va": "0x0048BD80",
      "length": 105,
      "name": "INV_CloseRecipeScrollClickMsg"
@@ -14218,16 +14222,6 @@
      "va": "0x00483350",
      "length": 6,
      "name": "?INV_IsCinematicBusy@@YAEXZ"
-    }
-   ]
-  },
-  {
-   "file": "Source/D2Client/UI/inv_0048BC10.cpp",
-   "rank": 0,
-   "functions": [
-    {
-     "va": "0x0048BC10",
-     "length": 361
     }
    ]
   },

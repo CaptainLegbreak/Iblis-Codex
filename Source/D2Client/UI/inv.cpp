@@ -8972,4 +8972,40 @@ void __stdcall sub_P09_Emit_00486670(Unicode* pText)
     INV_AppendSocketedGemLetters(pText, gpHoverItem);
 }
 
+// 0x0048BC10
+void __stdcall INV_DrawRecipeScroll()
+{
+    D2GfxDataStrc tContext;
+
+    if (!GAME_IsExpansion() || !GAME_GetUIVarState(UI_RECIPESCROLL))
+    {
+        return;
+    }
+
+    if (!gpRecipeScrollCel)
+    {
+        gpRecipeScrollCel = GAME_LoadUiCelFile("menu\\recipescroll");
+        if (!gpRecipeScrollCel)
+        {
+            return;
+        }
+    }
+
+    memset(&tContext, 0, sizeof(tContext));
+    tContext.pCelFile = gpRecipeScrollCel;
+    tContext.nDirection = 0;
+    tContext.nFrame = 0;
+    TEXTURE_CelDraw(&tContext, gnPanelOffsetX, gnScreenHeight + gnPanelOffsetY - 224, -1, DRAWMODE_NORMAL, 0);
+    tContext.nFrame = 1;
+    TEXTURE_CelDraw(&tContext, gnPanelOffsetX + 256, gnScreenHeight + gnPanelOffsetY - 224, -1, DRAWMODE_NORMAL, 0);
+    tContext.nFrame = 2;
+    TEXTURE_CelDraw(&tContext, gnPanelOffsetX, gnScreenHeight + gnPanelOffsetY - 48, -1, DRAWMODE_NORMAL, 0);
+    tContext.nFrame = 3;
+    TEXTURE_CelDraw(&tContext, gnPanelOffsetX + 256, gnScreenHeight + gnPanelOffsetY - 48, -1, DRAWMODE_NORMAL, 0);
+
+    const int nOldSize = D2Win_10127_SetFont(4);
+    D2Win_10117_DrawText(gwszRecipeScrollText, gnPanelOffsetX + 80, 130 - gnPanelOffsetY, gnRecipeScrollColor, 0);
+    D2Win_10127_SetFont(nOldSize);
+}
+
 #include "gen/data/Source/D2Client/UI/inv.inc"
