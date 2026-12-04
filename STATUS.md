@@ -17,8 +17,8 @@ Bytes of the built Game.exe by origin:
 
 | Origin | Bytes |
 |---|---:|
-| game code and data compiled from Source/ | 2,860,570 |
-| initialised data generated from your Game.exe (build/data_plan.json) | 216,592 |
+| game code and data compiled from Source/ | 2,860,574 |
+| initialised data generated from your Game.exe (build/data_plan.json) | 216,588 |
 | C runtime (libcmt.lib, placed by identity) | 239,663 |
 | import thunks and the import address table | 3,782 |
 | headers, import and export tables, relocations, checksum | 163,407 |
