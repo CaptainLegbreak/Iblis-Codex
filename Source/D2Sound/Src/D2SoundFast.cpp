@@ -23,7 +23,6 @@ struct D2SoundStrc;
 
 
 
-D2SoundStrc* gpSoundChannel;                                                                       // 0x00881794
 
 D2SoundStrc* gapWaveSlots[8]; // 0x008817DC
 

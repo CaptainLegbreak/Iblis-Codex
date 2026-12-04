@@ -1730,9 +1730,7 @@ struct D2GameHashListStrc;
 
 extern "C" const char gszGameSourceFile; // 0x006D5D1C
 
-static unsigned int gnPeakMemoryUsageInLast10s; // 0x00883D48
 
-static unsigned int gnPreviousMemUsageTick; // 0x00883D68
 
 
 struct D2PoolSystemStrc;

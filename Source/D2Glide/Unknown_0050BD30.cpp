@@ -55,7 +55,6 @@ extern void (__stdcall* gpfnGrDrawVertexArray)(int nMode, int nCount, void** ppV
 
 
 
-int gnGlideDebugFontTmu; // 0x00880450
 
 static void GLIDE_DrawPointCross(unsigned int dwColor, int nX, int nY); // 0x0050BD30
 

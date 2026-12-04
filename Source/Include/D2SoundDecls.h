@@ -22,7 +22,6 @@ extern D2DSound3DBufferStrc* gp3DBuffer; // 0x00881740
 extern D2DSoundBufferStrc* gpEaxBuffer; // 0x00881744
 extern int gbSoundEnumDone; // 0x00881780
 extern int gbCheckCrlds3d; // 0x0088178C
-extern D2SoundStrc* gpSoundChannel; // 0x00881794
 extern int gbChannelFlag; // 0x0088179C
 extern int gnChannelTableSel; // 0x008817A4
 extern int gbChannelTableInit; // 0x008817A8

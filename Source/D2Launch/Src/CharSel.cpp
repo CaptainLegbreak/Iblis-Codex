@@ -257,11 +257,8 @@ int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
 extern D2WinControlStrc* gpGatewayList;                                                                // 0x00779590
 
 
-D2WinControlStrc* gpList_0077995C;                                                                          // 0x0077995C
 
-D2WinControlStrc* gpList_00779960;                                                                          // 0x00779960
 
-D2WinControlStrc* gpList_00779964;                                                                          // 0x00779964
 
 extern int gnListPos;                                                                              // 0x0077996C
 
@@ -2630,7 +2627,6 @@ int __stdcall CHARSEL_OnName(SMSGHANDLER_PARAMS* pMsg)
 }
 
 int gfCharSelCancelled; // 0x0077AC04
-static int gbConnecting; // 0x0077AC0C
 
 int __stdcall CHARSEL_OnDownloadTick(int nArg); // 0x0043B850
 

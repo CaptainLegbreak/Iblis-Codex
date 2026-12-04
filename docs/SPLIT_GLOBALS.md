@@ -53,6 +53,14 @@ the other never meet. Iblis-64 found these (its `tools/split_globals.py`, copied
   - 0x007BF27C (`gbTextHandlersRegistered` / `gnHandlersSet_007BF27C`): non-static in WardenClient.cpp flips
     0x004A1320; non-static or extern in text_004A10E0.cpp flips 0x004A10E0. text.cpp's extern still has no definition.
 
+- Unused copies dropped outside D2Client (sg-join-6): CharSel_0042E600.cpp's five statics (CharSel.cpp has the code),
+  CharSel.cpp's `gbConnecting` (Unknown_0043B7A0.cpp has the code) and its three `gpList_*` globals (MainMenus.cpp's
+  `gpCredits*` lists), Unknown_0050BD30.cpp's `gnGlideDebugFontTmu` (glDebugFont.cpp), D2SoundFast.cpp's
+  `gpSoundChannel` and its D2SoundDecls.h extern (Unknown_00513BC0.cpp), and D2Game's Clients.cpp and objrgn.cpp copies
+  of the two memory-usage statics (Game.cpp).
+- `gpnPerspectiveTable` 0x00880B6C stays two: glPerspective.cpp reads it through D2GlideDecls.h's extern in its first
+  functions and through its own static after that, so glVertex.cpp's global is what the extern binds to.
+
 ## Why the rest can't be fixed by declaration alone
 
 Every other address needs the variable `static` in each unit that uses it: making it `extern` in any one of them
@@ -65,24 +73,15 @@ and text_004A10E0.cpp; and so on. Pairs across modules (D2Launch and D2Multi, D2
 Clients.cpp, Game.cpp and objrgn.cpp) say the same functions are in the wrong file. Until a pair is joined, the
 ordinary build has to bind the copies itself (Iblis-64 does, in its patches).
 
-## Remaining (29)
+## Remaining (16)
 
 | Address | Finding | Definitions in Source/ |
 |---|---|---|
-| 0x0077995C | defined 2 times | `gpList_0077995C` D2Launch/Src/CharSel.cpp:260<br>`gpCreditsLeftList` D2Launch/Src/MainMenus.cpp:2582 |
-| 0x00779960 | defined 2 times | `gpList_00779960` D2Launch/Src/CharSel.cpp:262<br>`gpCreditsRightList` D2Launch/Src/MainMenus.cpp:2584 |
-| 0x00779964 | defined 2 times | `gpList_00779964` D2Launch/Src/CharSel.cpp:264<br>`gpCreditsList` D2Launch/Src/MainMenus.cpp:2497 |
 | 0x00779988 | defined 2 times | `gppSlots` D2Launch/Src/CharSel.cpp:85<br>`gppSlots` D2Launch/Src/MainMenus.cpp:152 (static) |
-| 0x00779C6C | defined 2 times | `gbFlag_00779C6C` D2Launch/Src/CharSel.cpp:92 (static)<br>`gbFlag_00779C6C` D2Launch/Src/CharSel_0042E600.cpp:58 (static) |
-| 0x00779DC4 | defined 2 times | `gnCharEntryCount` D2Launch/Src/CharSel.cpp:76 (static)<br>`gnCharEntryCount` D2Launch/Src/CharSel_0042E600.cpp:47 (static) |
-| 0x00779DC8 | defined 2 times | `gnTopRow` D2Launch/Src/CharSel.cpp:139 (static)<br>`gnTopRow` D2Launch/Src/CharSel_0042E600.cpp:80 (static) |
-| 0x00779DCC | defined 2 times | `gnLastValue` D2Launch/Src/CharSel.cpp:184 (static)<br>`gnLastValue` D2Launch/Src/CharSel_0042E600.cpp:98 (static) |
-| 0x00779DD0 | defined 2 times | `gpControl_00779DD0` D2Launch/Src/CharSel.cpp:182 (static)<br>`gpControl_00779DD0` D2Launch/Src/CharSel_0042E600.cpp:97 (static) |
 | 0x00779DD4 | defined 2 times | `gpCharSelectText` D2Launch/Src/CharSel.cpp:180 (static)<br>`gpCharSelectText` D2Multi/Src/ComCallback.cpp:213 |
-| 0x00779DDC | defined 2 times | `gnCounter_00779DDC` D2Launch/Src/CharSel.cpp:1651<br>`gnCounter` D2Multi/Src/ComCallback.cpp:217 |
+| 0x00779DDC | defined 2 times | `gnCounter_00779DDC` D2Launch/Src/CharSel.cpp:1648<br>`gnCounter` D2Multi/Src/ComCallback.cpp:217 |
 | 0x0077AC08 | defined 2 times | `gbBattleNetConnected` D2Client/GAME/Game.cpp:1029<br>`gbBattleNetConnected` D2Launch/Unknown_0043B7A0.cpp:53 (static) |
-| 0x0077AC0C | defined 2 times | `gbConnecting` D2Launch/Src/CharSel.cpp:2633 (static)<br>`gbConnecting` D2Launch/Unknown_0043B7A0.cpp:55 (static) |
-| 0x0077BDB0 | defined 2 times | `gpChatQueueTail` D2Launch/Src/CharSel.cpp:319<br>`gpChatQueueTail` D2Multi/Src/ChatDlg.cpp:462 (static) |
+| 0x0077BDB0 | defined 2 times | `gpChatQueueTail` D2Launch/Src/CharSel.cpp:316<br>`gpChatQueueTail` D2Multi/Src/ChatDlg.cpp:462 (static) |
 | 0x007A519C | defined 2 times | `gnAutomapOffsetY` D2Client/UI/automap.cpp:1294<br>`gnAutomapOffsetY` D2Client/UNIT/Object.cpp:31 (static) |
 | 0x007A5228 | defined 2 times | `gnSaveBufferSize` D2Client/GAME/Game.cpp:1508<br>`gnSaveBufferSize` D2Client/GAME/SCmd.cpp:591 (static) |
 | 0x007BCA4C | defined 2 times | `gnInvMouseX` D2Client/GAME/RosterPets.cpp:75 (static)<br>`gnInvMouseX` D2Client/UI/inv.cpp:245 (static) |
@@ -91,10 +90,6 @@ ordinary build has to bind the copies itself (Iblis-64 does, in its patches).
 | 0x007BEEFC | defined 2 times | `gbHelpCloseButtonDown` D2Client/UI/Hireables.cpp:586 (static)<br>`gdwGlobal_007BEEFC` D2Client/UI/inv.cpp:754 |
 | 0x007BF06C | defined 2 times | `gbWaypointClosePressed` D2Client/UI/text.cpp:498 (static)<br>`gbWaypointClosePressed` D2Client/Unknown_0049BB40.cpp:135 |
 | 0x007BF27C | defined 2 times | `gnHandlersSet_007BF27C` D2Client/UI/text_004A10E0.cpp:30 (static)<br>`gbTextHandlersRegistered` D2Client/WARDEN/WardenClient.cpp:243 (static) |
-| 0x00880450 | defined 2 times | `gnGlideDebugFontTmu` D2Glide/Src/glDebugFont.cpp:82 (static)<br>`gnGlideDebugFontTmu` D2Glide/Unknown_0050BD30.cpp:58 |
 | 0x00880B6C | defined 2 times | `gpnPerspectiveTable` D2Glide/Src/glPerspective.cpp:57 (static)<br>`gpnPerspectiveTable` D2Glide/Src/glVertex.cpp:9 |
-| 0x00881794 | defined 2 times | `gpSoundChannel` D2Sound/Src/D2SoundFast.cpp:26<br>`gpSoundChannel` D2Sound/Unknown_00513BC0.cpp:47 (static) |
-| 0x00883D48 | defined 3 times | `gnPeakMemoryUsageInLast10s` D2Game/GAME/Clients.cpp:1733 (static)<br>`gnPeakMemoryUsageInLast10s` D2Game/GAME/Game.cpp:676 (static)<br>`gnPeakMemoryUsageInLast10s` D2Game/OBJECTS/objrgn.cpp:374 (static) |
-| 0x00883D68 | defined 3 times | `gnPreviousMemUsageTick` D2Game/GAME/Clients.cpp:1735 (static)<br>`gnPreviousMemUsageTick` D2Game/GAME/Game.cpp:678 (static)<br>`gnPreviousMemUsageTick` D2Game/OBJECTS/objrgn.cpp:376 (static) |
 | 0x0088CB18 | defined 2 times | `gnCmpPoolArg` D2CMP/SRC/CelCmp.cpp:968<br>`gnCmpPoolArg` D2CMP/SRC/SpriteCache.cpp:276 (static) |
 | 0x008ADBB4 | defined 2 times | `gpTileRecords` D2CMP/SRC/TileProjects.cpp:7 (static)<br>`gpTileRecords` D2CMP/Unknown_006008D0.cpp:33 (static) |

@@ -44,7 +44,6 @@ struct Unicode
 };
 extern "C" char* __cdecl strstr(const char* szString, const char* szSubString); // 0x00686900
 extern "C" int __stdcall CHARSEL_CreateNotice(const Unicode* pTitle, const Unicode* pText, int nState, unsigned char nSel); // 0x0043A460
-static int gnCharEntryCount; // 0x00779DC4
 extern int gnSelectionB; // 0x0070CC08
 extern "C" int __cdecl strcmp(const char* sz1, const char* sz2);
 int __fastcall MAINMENUS_ShowOptionDescription(unsigned int nArg, int nMode, int nStringId1, int nStringId2); // 0x004307A0
@@ -55,7 +54,6 @@ extern void** gppSlots; // 0x00779988
 extern int gnSlotCount; // 0x0077998C
 int __cdecl MAINMENUS_FreeSlots(); // 0x00430A20
 extern D2CharSelCacheStrc* gpCharSelCache; // 0x00779DE8
-static int gbFlag_00779C6C;             // 0x00779C6C
 extern char gszCharName[]; // 0x00779B68
 #include "D2GridCell.h"
 typedef void (__stdcall* D2RecordHandlerFn)(int nArg1, int nArg2, int nArg3);
@@ -77,7 +75,6 @@ extern void* gpAutomapContext; // 0x007A5164
 extern D2GridCellStrc gtGridCells_007B0E68[]; // 0x007B0E68
 void __stdcall CHARSEL_AddToScrollValue(int nDelta); // 0x00439E60
 int __stdcall CHARSEL_HandleListKey(SMSGHANDLER_PARAMS* pMsg); // 0x00439E90
-static int gnTopRow; // 0x00779DC8
 void __fastcall MAINMENUS_ShowText(const Unicode* pText, D2LaunchDoneFn pfnDone); // 0x00433450
 extern int gnBusy; // 0x00779DAC
 extern "C" unsigned int __cdecl strlen(const char* sz);
@@ -94,8 +91,6 @@ extern D2WinControlStrc* gpControl_007799F8;                                    
 extern D2WinControlStrc* gapRowControls[8];                                                                     // 0x00779A20
 extern void* gapRowControlsX[8];                                                                          // 0x00779B40
 extern int gnSelected;         // 0x0070CC00
-static D2WinControlStrc* gpControl_00779DD0;        // 0x00779DD0
-static int gnLastValue;        // 0x00779DCC
 int __stdcall CHARSEL_OnCreateAccountTick(int nArg); // 0x0043B8E0
 int __stdcall CHARSEL_OnChangePasswordTick(int nArg); // 0x0043B940
 extern D2RecordHandlerFn gpfnPrevHandler; // 0x007A2764
