@@ -381,7 +381,7 @@ void __stdcall WARDENCLIENT_HandlePetIconClick(SMSGHANDLER_PARAMS* pMsg)
     const int nX = pMsg->nXpos;
     const int nY = pMsg->nYpos;
     pMsg->bReturn = 0;
-    const int bHit = gnPetIconPopupState != 2 && InBox(nX, nY, gnGlobal_007BEED4, gnGlobal_007BEED4 + 0x2E, 0x18, 0x18 + 0x24);
+    const int bHit = gnPetIconPopupState != 2 && InBox(nX, nY, gnPopupX, gnPopupX + 0x2E, 0x18, 0x18 + 0x24);
     if (!bHit)
     {
         gdwPopupTick = 0;
@@ -872,6 +872,8 @@ void __cdecl HIREABLES_DrawKeyHelp()
     D2Win_10117_DrawText(wszText, gnScreenWidth - nWidth / 2 - 0x3A, gnScreenHeight - 0xC5, 0, 0);
 }
 
+static int gbHelpButtonPressed; // 0x007BEF04
+
 // 0x00495180
 void __cdecl VIEW_DrawHelpButtons()
 {
@@ -892,7 +894,7 @@ void __cdecl VIEW_DrawHelpButtons()
         tContext.nFrame = 0;
         sub_004F6480(&tContext, gnScreenWidth - 0x4B, gnScreenHeight - 0xA0, -1, 5, 0);
         tContext.pCelFile = gpLevelCel;
-        tContext.nFrame = gnGlobal_007BEF04 != 0;
+        tContext.nFrame = gbHelpButtonPressed != 0;
         sub_004F6480(&tContext, gnScreenWidth - 0x48, gnScreenHeight - 0xA4, -1, 5, 0);
     }
     else
@@ -903,7 +905,6 @@ void __cdecl VIEW_DrawHelpButtons()
 
 extern int gnGlobal_00722310; // 0x00722310
 
-static int gbHelpButtonPressed; // 0x007BEF04
 
 // 0x004952B0
 void __stdcall HIREABLES_ButtonDownMsg(SMSGHANDLER_PARAMS* pMsg)

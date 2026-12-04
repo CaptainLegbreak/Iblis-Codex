@@ -242,7 +242,6 @@ int gnTextLeft; // 0x007BF278
 
 static int gbTextHandlersRegistered; // 0x007BF27C
 
-int gnGlobal_007BEED4; // 0x007BEED4
 
 void* gpWardenBuffer; // 0x007BC988
 

@@ -162,7 +162,6 @@ int gaStarSpeed[256]; // 0x007B9130
 
 static void VIEW_UpdateShakeSound(int nIntensity); // 0x004769D0
 
-int gnGlobal_007BEF04; // 0x007BEF04
 
 int gbHelpButtonVisible; // 0x007BEF08
 

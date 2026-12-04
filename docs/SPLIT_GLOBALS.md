@@ -37,6 +37,12 @@ the other never meet. Iblis-64 found these (its `tools/split_globals.py`, copied
   View.cpp's `gpRosterPets`/`gnPetIconPopupState`/`gnPopupX`, WardenClient.cpp's `gnPetIconPopupState`, text.cpp's
   four dialog statics (dialog.cpp has the code) and SCmd.cpp's three `gnViewEffect*` (View.cpp has the code).
 
+- Hireables.cpp's two names for one address (sg-join-4): `gnPopupX` (0x007BEED4) and `gbHelpButtonPressed`
+  (0x007BEF04) are the only names and definitions. Hireables.cpp had also read each through an `extern` to an unused
+  global of another name in WardenClient.cpp and View.cpp. 0x007BEEFC keeps both: ROSTERPETS_HandleHelpButtonDown
+  (0x00494F30) is equal only with `gbHelpCloseButtonDown` static, and the two functions that read it as
+  `gdwGlobal_007BEEFC` (inv.cpp's global) were not tried with the static.
+
 ## Why the rest can't be fixed by declaration alone
 
 Every other address needs the variable `static` in each unit that uses it: making it `extern` in any one of them
@@ -49,7 +55,7 @@ and text_004A10E0.cpp; and so on. Pairs across modules (D2Launch and D2Multi, D2
 Clients.cpp, Game.cpp and objrgn.cpp) say the same functions are in the wrong file. Until a pair is joined, the
 ordinary build has to bind the copies itself (Iblis-64 does, in its patches).
 
-## Remaining (31)
+## Remaining (29)
 
 | Address | Finding | Definitions in Source/ |
 |---|---|---|
@@ -72,9 +78,7 @@ ordinary build has to bind the copies itself (Iblis-64 does, in its patches).
 | 0x007BCA4C | defined 2 times | `gnInvMouseX` D2Client/GAME/RosterPets.cpp:75 (static)<br>`gnInvMouseX` D2Client/UI/inv.cpp:245 (static) |
 | 0x007BCBD8 | defined 2 times | `gnInvMouseY` D2Client/GAME/RosterPets.cpp:77 (static)<br>`gnInvMouseY` D2Client/UI/inv.cpp:247 (static) |
 | 0x007BCE90 | defined 2 times | `gbPanelButtonDown` D2Client/GAME/RosterPets.cpp:66<br>`gbPanelButtonDown` D2Client/UI/inv.cpp:818 (static) |
-| 0x007BEED4 | defined 2 times | `gnPopupX` D2Client/UI/Hireables.cpp:136 (static)<br>`gnGlobal_007BEED4` D2Client/WARDEN/WardenClient.cpp:245 |
 | 0x007BEEFC | defined 2 times | `gbHelpCloseButtonDown` D2Client/UI/Hireables.cpp:586 (static)<br>`gdwGlobal_007BEEFC` D2Client/UI/inv.cpp:754 |
-| 0x007BEF04 | defined 2 times | `gnGlobal_007BEF04` D2Client/GAME/View.cpp:165<br>`gbHelpButtonPressed` D2Client/UI/Hireables.cpp:906 (static) |
 | 0x007BF06C | defined 2 times | `gbWaypointClosePressed` D2Client/UI/text.cpp:498 (static)<br>`gbGlobal_007BF06C` D2Client/Unknown_0049BB40.cpp:135 |
 | 0x007BF27C | defined 2 times | `gnHandlersSet_007BF27C` D2Client/UI/text_004A10E0.cpp:30 (static)<br>`gbTextHandlersRegistered` D2Client/WARDEN/WardenClient.cpp:243 (static) |
 | 0x00880450 | defined 2 times | `gnGlideDebugFontTmu` D2Glide/Src/glDebugFont.cpp:82 (static)<br>`gnGlideDebugFontTmu` D2Glide/Unknown_0050BD30.cpp:58 |

@@ -1068,11 +1068,9 @@ extern unsigned char gnLifeColorHigh; // 0x007BEED0
 extern unsigned char gnLifeColorMid; // 0x007BEED1
 extern unsigned char gnLifeColorLow; // 0x007BEED2
 extern unsigned char gbLifeColorsInit; // 0x007BEED3
-extern int gnGlobal_007BEED4; // 0x007BEED4
 extern unsigned char gbOpenMercInvPending; // 0x007BEEE4
 extern unsigned char gnHelpShadeColor; // 0x007BEEF8
 extern int gdwGlobal_007BEEFC; // 0x007BEEFC
-extern int gnGlobal_007BEF04; // 0x007BEF04
 extern int gbHelpButtonVisible; // 0x007BEF08
 extern void* gpBorderFrameCel; // 0x007BEF18
 extern void* gpCtrlPnl7Cel; // 0x007BEF1C
