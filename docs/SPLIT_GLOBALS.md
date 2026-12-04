@@ -61,6 +61,16 @@ the other never meet. Iblis-64 found these (its `tools/split_globals.py`, copied
 - `gpnPerspectiveTable` 0x00880B6C stays two: glPerspective.cpp reads it through D2GlideDecls.h's extern in its first
   functions and through its own static after that, so glVertex.cpp's global is what the extern binds to.
 
+- Unknown_006008D0.cpp into TileProjects.cpp (sg-join-7): its three functions (0x006008D0 D2CMPIterateAllTiles,
+  0x006009C0 D2CMP_LoadItemPalShift and 0x00600B80 D2CMP_LoadItemPalShifts, the first two under its
+  `#pragma optimize("", off)`) follow TileProjects.cpp's four, on its one static `gpTileRecords`. CelCmp.cpp's
+  `extern` of it still has no definition: TileProjects.cpp's copy non-static flips 0x00600790.
+- Tried in sg-join-7 and left split (both directions flip):
+  - `gppSlots` 0x00779988: MainMenus.cpp's static, extern or non-static, flips 0x00434060 (CharSel.cpp's global is
+    what CharSel_0042E600.cpp and CharSel_0042FFE0.cpp bind to).
+  - `gnCmpPoolArg` 0x0088CB18: SpriteCache.cpp's static, extern or non-static, flips 0x005FE010.
+  - `gpnPerspectiveTable` 0x00880B6C: glPerspective.cpp's static as extern flips 0x0050DE10.
+
 ## Why the rest can't be fixed by declaration alone
 
 Every other address needs the variable `static` in each unit that uses it: making it `extern` in any one of them
@@ -73,7 +83,7 @@ and text_004A10E0.cpp; and so on. Pairs across modules (D2Launch and D2Multi, D2
 Clients.cpp, Game.cpp and objrgn.cpp) say the same functions are in the wrong file. Until a pair is joined, the
 ordinary build has to bind the copies itself (Iblis-64 does, in its patches).
 
-## Remaining (16)
+## Remaining (15)
 
 | Address | Finding | Definitions in Source/ |
 |---|---|---|
@@ -92,4 +102,3 @@ ordinary build has to bind the copies itself (Iblis-64 does, in its patches).
 | 0x007BF27C | defined 2 times | `gnHandlersSet_007BF27C` D2Client/UI/text_004A10E0.cpp:30 (static)<br>`gbTextHandlersRegistered` D2Client/WARDEN/WardenClient.cpp:243 (static) |
 | 0x00880B6C | defined 2 times | `gpnPerspectiveTable` D2Glide/Src/glPerspective.cpp:57 (static)<br>`gpnPerspectiveTable` D2Glide/Src/glVertex.cpp:9 |
 | 0x0088CB18 | defined 2 times | `gnCmpPoolArg` D2CMP/SRC/CelCmp.cpp:968<br>`gnCmpPoolArg` D2CMP/SRC/SpriteCache.cpp:276 (static) |
-| 0x008ADBB4 | defined 2 times | `gpTileRecords` D2CMP/SRC/TileProjects.cpp:7 (static)<br>`gpTileRecords` D2CMP/Unknown_006008D0.cpp:33 (static) |
