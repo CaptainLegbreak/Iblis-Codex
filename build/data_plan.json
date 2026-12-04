@@ -1261,7 +1261,7 @@
   },
   "Source/D2Game/GAME/Game.cpp": {
    "bytes": 626,
-   "definitions": 12,
+   "definitions": 11,
    "externs": [
     "extern \"C\" void __cdecl sub_00548090(); // 0x00548090",
     "extern \"C\" void __cdecl sub_005482A0(); // 0x005482A0",
@@ -24702,14 +24702,14 @@
    "file": "Source/D2Client/GAME/Record.cpp",
    "form": "declared",
    "fwd": null,
-   "head": "extern D2MsgRecordChunkStrc* gpMsgRecordChunk_0070F7A0 = ",
+   "head": "static D2MsgRecordChunkStrc* gpMsgRecordChunk = ",
    "model": {
     "fn": false,
     "k": "ptr",
     "size": 4,
     "spell": "D2MsgRecordChunkStrc*"
    },
-   "name": "gpMsgRecordChunk_0070F7A0",
+   "name": "gpMsgRecordChunk",
    "pointers": [
     [
      0,
@@ -78455,31 +78455,6 @@
    "file": "Source/D2Game/GAME/Game.cpp",
    "form": "declared",
    "fwd": null,
-   "head": "extern int gdwGlobal_00731010 = ",
-   "model": {
-    "k": "prim",
-    "kind": "s",
-    "name": "int",
-    "size": 4
-   },
-   "name": "gdwGlobal_00731010",
-   "pointers": [],
-   "region": "data",
-   "size": 4,
-   "stars": 0,
-   "struct": null,
-   "tail": "; // 0x00731010",
-   "type": "int",
-   "va": "0x00731010"
-  },
-  {
-   "alias": false,
-   "cname": null,
-   "declared": true,
-   "decorated": null,
-   "file": "Source/D2Game/GAME/Game.cpp",
-   "form": "declared",
-   "fwd": null,
    "head": "extern int gbFixedCpuTargetRatio = ",
    "model": {
     "k": "prim",
@@ -85040,14 +85015,14 @@
    "file": "Source/D2Game/OBJECTS/Objects.cpp",
    "form": "declared",
    "fwd": null,
-   "head": "extern int gnCount_00731D90 = ",
+   "head": "static int gnUrnClusterIdCount = ",
    "model": {
     "k": "prim",
     "kind": "s",
     "name": "int",
     "size": 4
    },
-   "name": "gnCount_00731D90",
+   "name": "gnUrnClusterIdCount",
    "pointers": [],
    "region": "data",
    "size": 4,

@@ -190,7 +190,7 @@ extern D2ConfigStrc* gpClientConfig; // 0x007A0438
 extern D2ClientListEntryStrc* gpListEntries; // 0x00724264
 extern D2DataTablesStrc* sgptDataTables; // 0x00744304
 extern D2ConfigStrc* gpLaunchRecord; // 0x007795D4
-extern D2MsgRecordChunkStrc* gpMsgRecordChunk_0070F7A0; // 0x0070F7A0
+extern D2MsgRecordChunkStrc* gpMsgRecordChunk; // 0x0070F7A0
 extern D2UIVarRecordStrc* gapUIVarRecords[]; // 0x00711130
 extern D2UnitStrc* gpBeltItemB_007BEFAC; // 0x007BEFAC
 extern D2UnitStrc* gpEventUnit_007C0C5C; // 0x007C0C5C
