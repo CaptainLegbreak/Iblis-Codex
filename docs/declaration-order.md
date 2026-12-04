@@ -129,6 +129,21 @@ The case that showed this: with `gbCompileTxt` as the last member of `D2DataTabl
 function's globals to fields one at a time found the cause: it is equal when `gbCompileTxt` is a global of its own,
 which is what the game has. A flip that survives all 64 counts is evidence about the source, not noise.
 
+## When it is a callee's declaration
+
+Before counting names for a function that is equal in one file and not in another with the same text, compare how
+the two files declare what it calls.
+
+- **The calling convention is part of a callee's decorated name, and the caller's code can depend on that name**, even
+  where the callee takes no arguments and its own bytes are the same either way. `INV_DrawInventoryPanel`
+  (0x0048EDF0) pushed one argument an instruction late for as long as inv.cpp declared `INV_GetPanelY` `__cdecl`;
+  the piece file it came from said `__stdcall`. No count moves this: it was unequal at all 22 shifts probed.
+- **An `inline` function is expanded only while the caller's budget lasts.** Call it by name at every site and the
+  compiler expands the first sites and calls the rest, as the original did. A copy written out by hand is not
+  counted, so a later call is then expanded where the image calls it (`INV_OnStashButtonUp`, 0x00492310).
+- **A definition that is not `inline` tells the caller which registers the callee leaves alone**; an `inline` one
+  does not. `INV_HandlePanelClick` (0x004912A0) reuses ecx and edx after calling 0x00483AB0.
+
 ## Known cases
 
 The Pinned column is what `tools/namecount.py --unpinned` checks. `` `name` N of LO-HI `` means the name is declared
@@ -139,11 +154,11 @@ that starts with "no" marks a function no pin can protect.
 |---|---|---|---|---|
 | `UNITSND_GetHitSounds` (0x004CA560) | D2Client/UNIT/UnitSnd.cpp | `gszEmptyAssertText` | `gszEmptyAssertText` 48 of 34-55 | never |
 | `CHARSEL_Redraw` (0x00439210) | D2Launch/Src/CharSel.cpp | `gszLevelFormat`, `gszEmptyAssertText`, `gszNameTagFormat` | `gszLevelFormat` 26 of 16-33; `gszEmptyAssertText` 43 of 34-58; `gszNameTagFormat` 56 of 51-58 | never |
-| `INV_DrawItemTooltip` (0x0048DD90) | D2Client/UI/inv_0048DD90.cpp | `gszEmptyAssertText`, `NPCMENU_ClearUnicode` (its prototype) | `gszEmptyAssertText` 17 of 17-33; `NPCMENU_ClearUnicode` 33 of 33-76 | never |
+| `INV_DrawItemTooltip` (0x0048DD90) | D2Client/UI/inv.cpp | `gszEmptyAssertText`, and the count ahead of `INV_GetClassNameText`'s definition (0x00484A70, a few hundred lines below its forward declaration): 1 or 3 names added above it went unequal at 23 ahead of `gszEmptyAssertText`, 2 to 8 went equal | `gszEmptyAssertText` 23 of 17-33; `INV_GetClassNameText`'s forward declaration among the static prototypes (sg-join-2) | 2 to 8 names added ahead of the first include or of 0x00484A70 equal; added after line ~2400 or ahead of the function itself, unequal |
 | 0x004E89A0 | D2Client/UI/SkillDesc.cpp | `gaElemDamageStats` and `gaElemDamageColors` together (lane 2's finding) | `gaElemDamageStats` 2 of 1-5; `gaElemDamageColors` 3 of 2-6 | at 0 of 9 shifts probed (1, 5, 13 ... 61) |
 | `SFileReadFileEx2` (0x0041AAD0) | Storm/SOURCE/SFILE.CPP | something created when `Storm::SFile::ARCHIVEREC` (D2SFileTypes.h) is completed, most likely the `"delete"` literal of its in-class `operator delete`: names added inside the class, even after its last member, move it; names after the class do not | no: the literal cannot be pinned. Equal from 17 names fewer to 6 more ahead of it (measured against lane15/storm-source; lane15/storm-small adds 4, Storm.h being the only header ahead of D2SFileTypes.h) | at 17 of 64 shifts, at the class end |
 | 0x0048BC10 | D2Client/UI/inv.cpp (its last function; it was inv_0048BC10.cpp until sg-join-1) | `gwszRecipeScrollText` and its own string literals | no: the literals cannot be pinned. At the end of inv.cpp it is equal as it stands | not re-probed since the join |
-| 0x00488100, 0x00488B00 | D2Client/UI/inv.cpp | `gszFormatD` for the first (unequal with 32 to 40 names ahead, mod 64); `gaNpcButtons` for the second (equal only with 2 to 33 ahead) | `gszFormatD` 12 of 0-31; `gaNpcButtons` 18 of 2-33 | at 0 of 22 shifts probed (1, 5, 9 ... 63, after the first include and after the last); before the pin, at 10 of 16 |
+| 0x00488100, 0x00488B00 | D2Client/UI/inv.cpp | `gszFormatD` for the first (unequal with 32 to 40 names ahead, mod 64); `gaNpcButtons` for the second (equal only with 2 to 33 ahead) | `gszFormatD` 10 of 0-31; `gaNpcButtons` 16 of 2-33 | at 0 of 22 shifts probed (1, 5, 9 ... 63, after the first include and after the last); before the pin, at 10 of 16 |
 | 0x006571A0 | D2Common/DATATBLS/MonsterTbls.cpp | `gszTxtField_mS1`, `sgtDataTables`, the `sub_00555C90_GetItemTypesTxtRecord` prototype | no: the prototype is D2Common.h's, and pinning it above the includes did not hold | at 3 of 16 shifts probed |
 | `DATATBLS_LoadRareSuffix_PrefixTxt` (0x00633F40) | D2Common/DATATBLS/ItemTbls.cpp | `sgtRareItemModsDataTblDesc` and its own string literals | no: the literals cannot be pinned. A cast removed from an earlier function in the file can flip it too | at 7 of 9 shifts probed |
 | `DATATBLS_LoadMissilesTxt` (0x00661B20) | D2Common/DATATBLS/MissileTbls.cpp | the 147 gszTxtField_ strings of its table together, and the three names after them (`gszMissilesTxtName`, `gszMissCodeName`, `gszMissileTblsSourceFile`): 32 unused names placed anywhere inside the string block flip it | `gszTxtField_Missile` 30 of 30-30; `gszMissilesTxtName` 184 of 184-184; `gszMissCodeName` 185 of 185-185; `gszMissileTblsSourceFile` 186 of 186-186 (the whole block moved above the includes, 2026-11-29; shifting the block by k from 53 ahead was equal only at 3, 4, 6, 30 and 32 mod 64) | never (63 shifts after the first include, 9 before each include) |

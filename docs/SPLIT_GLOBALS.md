@@ -25,6 +25,11 @@ the other never meet. Iblis-64 found these (its `tools/split_globals.py`, copied
   cube button statics went with the file (17 addresses; 0x007BCE18, 0x007BCE38, 0x007BCE40 and 0x007BCE48 still
   have a copy in inv_0048DD90.cpp).
 
+- inv_0048DD90.cpp into inv.cpp: its five placed functions (0x0048DD90 INV_DrawItemTooltip, 0x0048EDF0
+  INV_DrawInventoryPanel, 0x004922A0, 0x00492310, 0x004929F0) are in inv.cpp in address order, on the static
+  helpers and statics inv.cpp already had; the piece's copies of them and of the inventory statics went with the
+  file.
+
 ## Why the rest can't be fixed by declaration alone
 
 Every other address needs the variable `static` in each unit that uses it: making it `extern` in any one of them
@@ -37,7 +42,7 @@ and text_004A10E0.cpp; and so on. Pairs across modules (D2Launch and D2Multi, D2
 Clients.cpp, Game.cpp and objrgn.cpp) say the same functions are in the wrong file. Until a pair is joined, the
 ordinary build has to bind the copies itself (Iblis-64 does, in its patches).
 
-## Remaining (57)
+## Remaining (48)
 
 | Address | Finding | Definitions in Source/ |
 |---|---|---|
@@ -69,21 +74,12 @@ ordinary build has to bind the copies itself (Iblis-64 does, in its patches).
 | 0x007B8D1C | defined 2 times | `gnViewEffectFadeOut` D2Client/GAME/SCmd.cpp:614<br>`gnViewEffectFadeOut` D2Client/GAME/View.cpp:146 (static) |
 | 0x007BB5BC | defined 2 times | `gpRosterPets` D2Client/GAME/RosterPets.cpp:74 (static)<br>`gpRosterPets` D2Client/GAME/View.cpp:226 (static) |
 | 0x007BB5F0 | defined 2 times | `gnImeState` D2Client/GAME/RosterPets.cpp:76 (static)<br>`gnImeState` D2Client/UI/chat.cpp:402 (static) |
-| 0x007BCA4C | defined 3 times | `gnInvMouseX` D2Client/GAME/RosterPets.cpp:78 (static)<br>`gnInvMouseX` D2Client/UI/inv.cpp:241<br>`gnInvMouseX` D2Client/UI/inv_0048DD90.cpp:493 (static) |
-| 0x007BCBD8 | defined 3 times | `gnInvMouseY` D2Client/GAME/RosterPets.cpp:80 (static)<br>`gnInvMouseY` D2Client/UI/inv.cpp:243<br>`gnInvMouseY` D2Client/UI/inv_0048DD90.cpp:498 (static) |
-| 0x007BCBE4 | defined 2 times | `gbHoverInGrid` D2Client/UI/inv.cpp:178 (static)<br>`gbHoverInGrid` D2Client/UI/inv_0048DD90.cpp:244 |
-| 0x007BCBF4 | defined 2 times | `gpHoverItem` D2Client/UI/inv.cpp:94 (static)<br>`gpHoverItem` D2Client/UI/inv_0048DD90.cpp:250 |
-| 0x007BCC2C | defined 2 times | `gArchiveA` D2Client/UI/inv.cpp:849<br>`gArchiveA` D2Client/UI/inv_0048DD90.cpp:370 (static) |
-| 0x007BCC30 | defined 2 times | `gUiArchive` D2Client/UI/inv.cpp:861<br>`gUiArchive` D2Client/UI/inv_0048DD90.cpp:372 (static) |
-| 0x007BCC3C | defined 2 times | `gArchiveB` D2Client/UI/inv.cpp:851<br>`gArchiveB` D2Client/UI/inv_0048DD90.cpp:374 (static) |
-| 0x007BCE18 | defined 2 times | `gbTradeAccepted` D2Client/UI/inv.cpp:825 (static)<br>`gbTradeAccepted` D2Client/UI/inv_0048DD90.cpp:422 (static) |
-| 0x007BCE38 | defined 2 times | `gbStashButtonDown` D2Client/UI/inv.cpp:723 (static)<br>`gbStashButtonDown` D2Client/UI/inv_0048DD90.cpp:428 (static) |
-| 0x007BCE40 | defined 2 times | `gbCubeButtonDown` D2Client/UI/inv.cpp:853 (static)<br>`gbCubeButtonDown` D2Client/UI/inv_0048DD90.cpp:430 (static) |
-| 0x007BCE48 | defined 2 times | `gbCubeCloseButtonDown` D2Client/UI/inv.cpp:857 (static)<br>`gbCubeCloseButtonDown` D2Client/UI/inv_0048DD90.cpp:432 (static) |
-| 0x007BCE90 | defined 2 times | `gbPanelButtonDown` D2Client/GAME/RosterPets.cpp:66<br>`gbPanelButtonDown` D2Client/UI/inv.cpp:815 (static) |
+| 0x007BCA4C | defined 2 times | `gnInvMouseX` D2Client/GAME/RosterPets.cpp:78 (static)<br>`gnInvMouseX` D2Client/UI/inv.cpp:245 (static) |
+| 0x007BCBD8 | defined 2 times | `gnInvMouseY` D2Client/GAME/RosterPets.cpp:80 (static)<br>`gnInvMouseY` D2Client/UI/inv.cpp:247 (static) |
+| 0x007BCE90 | defined 2 times | `gbPanelButtonDown` D2Client/GAME/RosterPets.cpp:66<br>`gbPanelButtonDown` D2Client/UI/inv.cpp:818 (static) |
 | 0x007BEECC | defined 3 times | `gnPetIconPopupState` D2Client/GAME/View.cpp:118 (static)<br>`gnPetIconPopupState` D2Client/UI/Hireables.cpp:42 (static)<br>`gnPetIconPopupState` D2Client/WARDEN/WardenClient.cpp:235 (static) |
 | 0x007BEED4 | defined 3 times | `gnPopupX` D2Client/GAME/View.cpp:253 (static)<br>`gnPopupX` D2Client/UI/Hireables.cpp:136 (static)<br>`gnGlobal_007BEED4` D2Client/WARDEN/WardenClient.cpp:246 |
-| 0x007BEEFC | defined 2 times | `gbHelpCloseButtonDown` D2Client/UI/Hireables.cpp:586 (static)<br>`gdwGlobal_007BEEFC` D2Client/UI/inv.cpp:743 |
+| 0x007BEEFC | defined 2 times | `gbHelpCloseButtonDown` D2Client/UI/Hireables.cpp:586 (static)<br>`gdwGlobal_007BEEFC` D2Client/UI/inv.cpp:754 |
 | 0x007BEF04 | defined 2 times | `gnGlobal_007BEF04` D2Client/GAME/View.cpp:166<br>`gbHelpButtonPressed` D2Client/UI/Hireables.cpp:906 (static) |
 | 0x007BF06C | defined 2 times | `gbWaypointClosePressed` D2Client/UI/text.cpp:498 (static)<br>`gbGlobal_007BF06C` D2Client/Unknown_0049BB40.cpp:135 |
 | 0x007BF27C | defined 2 times | `gnHandlersSet_007BF27C` D2Client/UI/text_004A10E0.cpp:30 (static)<br>`gbTextHandlersRegistered` D2Client/WARDEN/WardenClient.cpp:244 (static) |
